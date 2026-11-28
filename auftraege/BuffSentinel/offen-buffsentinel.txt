@@ -811,3 +811,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     klassen in Forever, Standard AUS; Schlachtzug ohne leere Reihen, Gegenprobe rot). Prüfliste: RASTER ersetzt OPT – einverstanden (OPT im
     Spiel am 27.11. abgenommen). blizzMax für die Messfrage – gut. Offen: T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff), danach Standard EIN.
     Nächster Auftrag: BS-TIMER1 (Schritt 1 Messung zuerst).
+
+>>> AUFTRAG BS-RASTER1-ON HOCH – Entscheid des Nutzers 28.11. 22:15 (Supervisor 22:18): Klick-Raster anmachen, damit Offizier A es testen kann,
+    wenn er wieder online ist. In Forever für Reinigungsklassen Standard EIN, JETZT (vor T270). Wer es ausgeschaltet hat, bleibt aus
+    (nur der Standard ändert sich: gespeichert nil -> an). Nur Forever, nur Klassen mit Reinigungszauber; alles andere unverändert.
+    Neue Version zuerst announce/ + Bericht; nach "ANGENOMMEN" SOFORT nach download/ (alte Zip im selben Commit entfernen), damit Offizier A
+    sie über den Uploader automatisch bekommt. Beim ersten Anzeigen eine kurze Chatzeile: "Neu: Klick-Raster zum Reinigen – Klick auf einen
+    Spieler wirkt deinen Reinigungszauber. Ausschalten: /bsen > Anzeige". Tests: Standard an für Priester/Druide/Schamane/Paladin/Magier in
+    Forever, aus für Krieger/Schurke, gespeichertes "aus" bleibt aus, ausserhalb Forever unverändert; Attribute nur ausserhalb des Kampfs (T268).
