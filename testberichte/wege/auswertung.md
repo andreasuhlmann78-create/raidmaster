@@ -318,7 +318,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 378, Knoten 327, zusammenhängende Teile 1
+- Wegstücke 409, Knoten 328, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 60.3,23.5, aber 20× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -387,7 +387,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3302, Knoten 1179, zusammenhängende Teile 3
+- Wegstücke 3305, Knoten 1179, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1177 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
@@ -415,9 +415,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Flusslande (2548)
 
-- Wegstücke 4197, Knoten 2654, zusammenhängende Teile 13
+- Wegstücke 4230, Knoten 2658, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 2593 Knoten, Bereich 16–88 / 15–97
+  - Teil 1: 2597 Knoten, Bereich 16–88 / 15–97
   - Teil 2: 15 Knoten, Bereich 88–89 / 26–32
   - Teil 3: 6 Knoten, Bereich 58–58 / 32–33
   - Teil 4: 6 Knoten, Bereich 79–80 / 30–32
@@ -983,3 +983,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 7853 | 1434 | 27.6,77.5 -> 27.6,77.4 | 0.1 % | klein |
 | 2857 | 1454 | 76.0,24.2 -> 76.0,24.5 | 0.3 % | klein |
 | 3413 | 1454 | 75.5,25.4 -> 75.7,25.3 | 0.2 % | klein |
+| 5624 | 1458 | kein Ort im Datenpaket -> 54.5,69.1 | - | fehlt im Datenpaket |
