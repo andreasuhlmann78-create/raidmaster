@@ -1,0 +1,37 @@
+AHSentinel 0.65.440 – Sniper-Prio (Entscheid 19:28): AHS-SN-TAKT2, AHS-SN-RASTE1, SN-LAG2-Teil – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 28.11.2026
+
+1. AHS-SN-TAKT2 – BEFUND FALSCH (begründet, Ursache aus Spieldaten belegt). Es gibt keinen Rückfall bei Suchen ohne Treffer.
+   db.sniper.takt, je Suche Gründe in s; Gruppen nach Grund (Median Abstand):
+     PC 11:02 (0.65.437, 298 Suchen): ohne Halt/Nachlauf 46× 0,72 s · Nachlauf n 80× 2,04 s · Halt h 164× 3,18 s · h+n 7× 7,3 s
+     PC 19:29 (0.65.439, 114 Suchen ab 18:13): ohne Halt/Nachlauf 35× 0,73 s · Nachlauf n 22× 2,09 s · Halt h 40× 1,68 s · h+n 16× 3,10 s
+     -> Suchen ohne Halt: Median 0,74 s (19:29) = Ziel ≤ 0,8 s, gleich 0.65.375 (0,73 s). Gründe dort a = 0,50 (Server nicht bereit),
+        e = 0,20 (Antwort), c = 0 (eigene Bremse) – wie 22.11.
+   Die "1,63 s" aus meinem Bericht 0.65.438 waren der MITTELWERT aller Suchen ohne Halt INKLUSIVE Nachlauf (Median 1,99) – meine
+   ungenaue Zahl, aus der der Befund entstand. Nachlauf n ≈ 1,0 s (+ e ≈ 0,5 s) trifft fast nur Ziele mit 300+ Angeboten (11:02: Kapuze 7048
+   50×, Ältestenhandschuhe 7366 35×; 19:29: Kapuze 35×): altes AH liefert 50 je Seite (LegacyAH.lua PAGE_SIZE, bis 10 Seiten), "voll" erst
+   nach der letzten Seite, sonst wartet PollSearch, bis die Liste 0,75 s ruhig ist (Sniper.lua, gleiche Regel wie 0.65.375 Z. 1961–1962).
+   Verdacht, zu messen: die Ziele der Messung 22.11. hatten weniger als 50 Angebote. Eine Abkürzung "letztes Angebot über Max -> fertig"
+   habe ich gebaut und wieder verworfen: das alte AH sortiert die Seiten nicht nach Preis (LegacyAH ruft keine Sortierung) – unbelegt.
+   Halt h nach Entscheid (3 s neu / 1,5 s Wiederholung) – 19:29 Median h = 1,48 s: wirkt.
+
+2. AHS-SN-RASTE1
+   (1) Belegt im Code: Einzel-Auktionen kauft Sn:Buy mit EINEM C.PlaceBid je Raste (ein auctionID, Sniper.lua Sn:Buy plan.kind == "item");
+       Massenkauf über alle Angebote gibt es nur für Waren (r.commodity, ConfirmCommoditiesPurchase) – im alten AH von Forever gibt es keine
+       Waren (LegacyAH GetNumCommoditySearchResults = 0). Der Text "38 Angebote auf einmal" kam von MIR (0.65.438) und war falsch.
+       Frage an den Nutzer 28.11. ~19:45 -> Entscheid "Text richtigstellen": "Kaufbar jetzt: 38 Stück für … – 38 Angebote, je Raste eins".
+       Knopf "Kaufen: 1× …" und "Nächster Kauf: 1 Stück" waren richtig. Nachbau s354: 0.65.439 FAIL ("auf einmal"), 0.65.440 PASS; eine Raste
+       kauft 1 (beide Stände).
+   (2) Spieldaten 19:29: db.sniper.stats bought 9 (pieces 9) seit Tagesbeginn; alle drei Ziele bought 0, spent 0; 4247 und 14194 um 19:16
+       neu angelegt, 7048 seit 11:10 ohne Kauf. Die 9 Käufe gehören zu früheren/gelöschten Zielen -> Stand 0/1000 RICHTIG. Die Zeile sagt es
+       jetzt: "Alle Ziele, auch gelöschte · Heute: …".
+   (3) Nachbau mit Spieldaten 19:29 (zz_ov1): alle drei Ziele über dem Verkaufswert – Kapuze Max 12s79 / Wert 12s16 (63 c), Lederhandschuhe
+       19s25 / 10s49 (8s76), Regenmacherkordel 18s80 / 10s61 (8s19) -> overValue bei allen drei gesetzt (gelber Max + Tooltip "jeder Kauf
+       verliert ca. …"), overWarned true bei allen drei.
+
+3. SN-LAG2 (Teil, mitgeliefert): PollSearch liest die Angebote einmal, wenn die Suche fertig ist (vorher je Abfrage alle neu); Ziel-Zeilen
+   rechnen Anzeige-Felder erst beim Lesen (GetTargets 231 -> 60 ms, GetActiveTargets 197 -> 57 ms je 60 s, s266 SNIP_PROF 330 Angebote).
+   Reiter-Neuaufbau im Nachbau verrauscht (21–40 ms beide Stände) – nicht belegt verbessert, weiter offen.
+
+TESTS: s353 (Messung), s354 neu. Sniper-Satz 36 Szenarien: 34 PASS (s1/s4 rot wie in fail439). FULL 0.65.440 folgt allein.
+addon_check AHSentinel-0.65.440.zip: OK.

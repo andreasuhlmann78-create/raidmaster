@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 28.11.2026 13:51 · Version 0.65.439 (Discord, angenommen Code 12:40); 0.65.440 in Arbeit; CurseForge 0.65.423
+## Stand 28.11.2026 19:45 · Version 0.65.440 (Discord); 0.65.439 angenommen (Code); CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE; Nachlieferung Rechner B: eigener Zweig).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
@@ -10,11 +10,12 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436:
  je Funktion SINGLE=Mod:Fn. PC-Daten entpackt: /tmp/claude-0/tb1/pc_cur.lua (27.11. 23:17).
 
 ## Gerade in Arbeit
-- AHS-SN-LAG2 (Arbeitskopie, nicht veröffentlicht): (1) PollSearch liest die Angebote erst, wenn die Suche fertig ist (vorher bei
-  jeder Abfrage alle neu); (2) Ziel-Zeilen (TargetEntry) rechnen die Anzeige-Felder erst beim Lesen (ENTRY_MT): GetTargets 231 -> 60 ms,
-  GetActiveTargets 197 -> 57 ms je 60 s (s266 SNIP_PROF, 330 Angebote). Zeiten im Nachbau stark verrauscht (os.clock + GC): Empfänger
-  längster 20–29 -> 16–17 ms, Reiter längster unklar (21–40 ms beide). Nächster Schritt: Reiter listings:SetData (330 Zeilen) messen über
-  KB/Tabellen statt ms, Tabellen je Antwort wiederverwenden (Speicher-Pendel), dann T459. Nachbau s353 (LAG_L, S353_SHOW=1).
+- SNIPER HAT PRIO (Entscheid 19:28), Masterplan ruht bis zur Abnahme im Spiel.
+- 0.65.440: TAKT2 als falsch belegt (ohne Halt Median 0,74 s; 1,63 war Mittelwert inkl. Nachlauf bei 300+ Angeboten/Seiten),
+  RASTE1 (Text "je Raste eins", Entscheid; Tageszeile "Alle Ziele, auch gelöschte"; Warnung über Wert bei allen 3 belegt), SN-LAG2-Teil.
+  Tests s353/s354. FULL 0.65.440 allein (sim_full440.txt).
+- Offen Sniper: SN-UX1 (4) Stand zählt nach echtem Kauf hoch (im Spiel zeigen); Nachlauf bei Mehrseiten-Ergebnissen (Verdacht, messen:
+  Seitenzahl/Zeit je Seite ins Takt-Protokoll); Reiter-Neuaufbau 330 Angebote (LAG2).
 
 ## Nächste Schritte (Reihenfolge = Masterplan Supervisor 28.11. 10:20, verbindlich)
 1. (FULL 0.65.439: 364/67, fail439.txt.) Jetzt Schritt 2 Rest (T459, SN-LAG2, SP1 d), dann 2b-Rest (DE-MSG1 u. a.).
@@ -31,6 +32,8 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436:
 - CurseForge-Antwort AHS-CF-1 (EN, Bericht 09:07) wartet auf OK des Nutzers – nicht selbst posten.
 
 ## Entscheide des Nutzers seit letztem Stand
+- 28.11. ~19:45: Sniper-Raste bei Einzel-Auktionen: Text richtigstellen (eine Raste = ein Angebot), kein Mehrfachkauf je Raste.
+- 28.11. 19:28 (über Supervisor): Sniper hat Prio, Masterplan ruht.
 - 28.11. ~12:05: Preissprung (> 150 % Median, < 24 Std.) -> Wiederverkauf höchstens Median. Ohne Angebotsliste: Regel F1 bleibt, Grund anzeigen.
 - 28.11. 11:39 (über Supervisor): unrealistische Zahl in einer Anzeige = HOCH.
 - 28.11. ~11:20/11:45: Sniper-Suchtakt: neuer Treffer 3 s Halt, Wiederholung desselben Treffers 1,5 s (2. Frage mit Messreihe; 1. Wahl "Halt nur 1×" ohne Risiko-Angabe gefragt).
