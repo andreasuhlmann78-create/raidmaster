@@ -7996,3 +7996,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
         setzt der Nutzer selbst (Entscheid 15:49, "nie bevormunden") – also nur prüfen, dass die Warnung "jeder Kauf verliert ca. …" bei
         jedem Ziel über dem Verkaufswert steht (Lederhandschuhe ja, Seidenkapuze/Regenmacherkordel?).
     Vor dem Masterplan. Bericht mit Bildern/Nachbau; offene Frage an den Nutzer stellen, falls (1) anders gemeint war.
+
+>>> BEFUND AHS-SN-TAKT2 HOCH – RÜCKFALL im Suchtakt (Supervisor 28.11. 19:35, Nutzer: "erinnere dich, als der Sniper super lief – als ich
+    das geschrieben habe" = 27.11. 19:17 "es hat ja mal super funktioniert", gemeint 0.65.375):
+    0.65.375 (Messung SN-T 22.11. 09:30, 300 Suchen, Orgrimmar voll): Abstand Median 0,73 s (Min 0,70), davon Server nicht bereit 0,50 s,
+      Antwort 0,20 s, eigene Bremse 0,00 s; ~80 Suchen/Min.; 3 Ziele 35/29/36 %; 0 Fehler. Treffer-Halt nur bei Treffern.
+    0.65.437 (eigene Messung AHS, Spieldaten 28.11. 11:02, 300 Suchen): OHNE Treffer-Halt 128 Suchen Ø 1,63 s, Antwort Ø 0,29 s;
+      je Ziel Ø 7,6/8,7 s.
+    -> Ohne Treffer ist eine Suche heute mehr als DOPPELT so langsam wie mit 0.65.375. Die Antwort des Servers ist gleich schnell (0,2–0,3 s),
+       also kommt die Differenz (~0,9 s je Suche) NICHT vom Server. Meine Aussage im Chat 19:23 ("~1,6 s ist die Server-Grenze") war damit
+       FALSCH (Supervisor-Fehler, korrigiert).
+    Auftrag: aus db.sniper.takt beider Stände (oder Nachbau) je Grund (a Server/b NAME_WAIT/c eigene Bremse/d Intervall/e Antwort/n Nachlauf/
+    h Halt/o andere Arbeit) Median vergleichen und die Ursache mit Datei:Zeile und Version belegen (Verdacht, zu messen: Nachlauf "Liste
+    0,75 s ruhig bzw. mind. 1 s", RATE1-Zählung/Varianten 0.65.430–432, Ruhemodus-Tick, Kaufplan je Suche). Ziel: ohne Treffer wieder
+    Median ≤ 0,8 s (wie 0.65.375), Halt nach Entscheid (3 s neu / 1,5 s Wiederholung), 0 Fehler, Grenze nie erreicht. Nachbau + Gegenprobe
+    0.65.375, dann Messung im Spiel (SN-T2-Abschnitt in /ahs protokoll). Vor dem Masterplan, zusammen mit AHS-SN-RASTE1.
