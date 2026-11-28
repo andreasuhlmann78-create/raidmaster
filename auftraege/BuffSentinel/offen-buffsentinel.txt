@@ -787,3 +787,22 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     4. Nach bestandenem T270 (Supervisor nimmt ab): Standard EIN für Klassen mit Reinigungszauber in Forever (Priester, Druide, Schamane,
        Paladin, Magier) – andere Klassen sehen es nicht.
     Bericht mit Nachbau/Tests wie üblich. Version zuerst nur announce/ (DL-ABN).
+
+>>> AUFTRAG BS-TIMER1 HOCH – Entscheid des Nutzers 28.11. 21:18 (Supervisor 21:20): eigene Buffs im Kampf per Zähler statt per Aura.
+    Wortlaut: "ein Counter, der angeht, wenn ich buffe, und wenn der Buff weg ist, dann meldet es sich … kannst es ja so aussehen lassen wie das
+    echte Icon … wiederholen". Anlass: Schlachtruf (Krieger) lief im Kampf aus, BuffSentinel zeigte nichts (Auren im Kampf gesperrt, BS-M1-b).
+    SCHRITT 1 – MESSEN (zuerst, nur lesen): Ist bei UNIT_SPELLCAST_SUCCEEDED("player") die spellID im Kampf lesbar oder geschützt
+    (BS:UNIT_SPELLCAST_SUCCEEDED Display.lua:1276 verwirft geschützte IDs)? Je Kampf zählen: lesbar n / geschützt n. Ergebnis über den Uploader.
+    Ausserdem: Dauer je Buff und Rang ausserhalb des Kampfs aus der Aura lesen (dort lesbar) und je Zauber/Rang merken – nicht raten.
+    SCHRITT 2 – BAUEN (nur wenn Schritt 1 "lesbar" belegt):
+    - Zähler startet beim eigenen erfolgreichen Zauber eines Buffs aus der Liste (zuerst: Schlachtruf; dann alle eigenen Selbst-/Gruppenbuffs
+      mit fester Dauer, z. B. Inneres Feuer, Dämonenhaut, Eisrüstung, Blitzschlagschild …). Dauer = gemessene Dauer (Schritt 1).
+    - Anzeige: Symbol wie der echte Buff (dieselbe Textur aus dem Zauber), Restzeit als Zahl/Abklingkreis, sichtbar im Kampf.
+    - Bei Ablauf (und kurz davor, z. B. 5 s, einstellbar): Meldung im Stil von BuffSentinel (Symbol leuchtet + Ton wie bisher, wenn Ton an),
+      WIEDERHOLT sich (z. B. alle 10 s, einstellbar) bis der Buff neu gewirkt wird oder der Kampf endet.
+    - Ehrlich: Tooltip "geschätzt nach deinem letzten Zauber – im Kampf kann WoW Forever den Buff nicht zeigen". Neustart des Zählers bei
+      erneutem Zauber; Zurücksetzen bei Tod; ausserhalb des Kampfs gilt wie bisher die echte Aura (Zähler gleicht sich daran ab).
+    - Leistung: ≤ 1 ms je Bild, kein OnUpdate je Bild ohne aktiven Zähler. Keine Namen. Texte alle Locales, CHANGELOG EN/DE.
+    - Tests: Nachbau (Zauber -> Zähler -> Meldung -> Wiederholung -> neu gewirkt stoppt; Tod setzt zurück; geschützte ID -> kein Zähler),
+      Gegenprobe 0.9.69. Ingametest mit Anleitung (Krieger, Schlachtruf im Kampf auslaufen lassen).
+    Reihenfolge: nach BS-RASTER1 Teil 1 (Freischaltung) – Messung (Schritt 1) darf in dieselbe Version.
