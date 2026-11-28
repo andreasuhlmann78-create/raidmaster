@@ -2263,3 +2263,9 @@ LP-I3 RÜCKSCHRITT (HOCH): T155 Ø 29,20 ms (3.13.18: 19,13; Nachbau 3.13.19: 8,
 >>> PAUSE – Entscheid des Nutzers 28.11. 11:07: "wir machen mit LP Montag oder Dienstag weiter". LevelPilot pausiert bis Montag 30.11. bzw.
     Dienstag 1.12. Keine neue Version, keine Ingametests. Offen bleibt alles oben (Ingametest 3.13.35 kalt, LP-T261-REST, LP-TAKT-16,
     LP-TAKT-ZU1, 2 Bilder > 40 ms, Protokoll-Hinweise). Stand in berichte/LevelPilot/stand-aktuell.md sichern, dann anhalten.
+
+>>> BEFUND LP-GEF99 HOCH (für Montag; Regel 11:39 "unrealistische Zahl = HOCH") – Bild Nutzer 28.11. 16:56 (Krieger Stufe 30, Gnomeregan/
+    Undercity, Ziel Schlingendorntal): Reiseplan "Annehmen: Willkommen im Dschungel … Reise ~15:31: 6.0 km laufen · Vorsicht: Gegner bis Stufe 99
+    auf dem Weg". Stufe 99 gibt es nicht (Höchststufe 60; vermutlich Platzhalter für ?? / Boss / Wache als 99 o. ä.). Ursache belegen (welche
+    Gefahren-Zelle, welcher NPC, Quelle der Stufe) und so anzeigen, wie es ist ("Elite/Wachen auf dem Weg" bzw. echte Stufe). Dazu in derselben
+    Ansicht "Zone: noch nicht gemessen" und "15:31" für 6 km laufen (≈ 6,4 yd/s) prüfen. Test + Gegenprobe. Erst nach der Pause.
