@@ -1122,3 +1122,9 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
        Aktualisieren der Addons durch den Uploader (Text an B: "danach aktualisiert er sich und die Addons selbst") hat LevelPilot NICHT erneuert.
        Verdacht, zu messen: Auto-Update nur für CurseForge-Addons oder nur nach Neustart des Uploaders. Belegen (Uploader-Code, Datei:Zeile) und
        beheben oder dem Nutzer sagen, was B tun muss. Keine Namen/Rechnernamen ins Repo.
+
+>>> UPLOADER OFFIZIER B – zweiter Anlauf 28.11. 19:47 (Supervisor 19:52): Upload kam an ("Daten Rechner B 28.11. 19:47"), aber WIEDER mit dem
+    ALTEN Uploader: GitHub-Aktivität 18:47:29Z nur refs/heads/main (kein sicherung), stand.json ohne Feld "uploader". Handinstallation 2.3.30
+    hat also noch nicht gegriffen (alte uploader.bat bzw. alter Ordner läuft). Daten gesichert: Zweig nachlieferung-rechner-b-2026-11-28 =
+    14b487a (der nächste Upload eines aktuellen Uploaders setzt main wieder auf sicherung, Bs Stand wäre sonst weg). Nutzer informiert,
+    Prüfschritte an B: Fenstertitel "Uploader 2.3.30"? richtiger Ordner/Verknüpfung? alle Dateien der Zip ersetzt?
