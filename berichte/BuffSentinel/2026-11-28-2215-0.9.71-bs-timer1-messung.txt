@@ -1,0 +1,16 @@
+Version 0.9.71 – Testversion NUR in announce/ (DL-ABN): announce/buffsentinel__buffsentinel-0.9.71.BuffSentinel.zip, md5 96c5255d963585803a799b32a2e434d2.
+Enthält 0.9.70 (BS-RASTER1, noch ungeprüft). download/ unverändert 0.9.69. Umgesetzt, zur Prüfung.
+
+BS-TIMER1 SCHRITT 1 – MESSEN (nur lesen; läuft mit der Messung BS-M1, also Option "Beim Verbessern helfen", Standard ein, alle Spieler):
+- a) Im Kampf: jedes UNIT_SPELLCAST_SUCCEEDED("player") wird gezählt, BEVOR Display.lua geschützte IDs verwirft: ID lesbar / geschützt / nil,
+     dazu "davon bekannte Buffs" (lesbare ID, für die b) schon eine Dauer kennt). Ablage je Kampf in BuffSentinelDB.m1 runs[i].src.cast,
+     Text "eigene Zauber im Kampf: ID lesbar n · geschützt n · nil n · davon bekannte Buffs n"; im Protokoll unter "cast".
+- b) Ausserhalb des Kampfs: bei jedem Lesen der eigenen Auren (ScanPlayerAuras, dort lesbar) die Dauer eigener Buffs je Zauber-ID (= Zauber und
+     Rang) in BuffSentinelDB.m1.buffDur[ID] = Sekunden (0,1 s genau). Nur Quelle "player", nur Dauer > 0, nur lesbare ID, nie im Kampf,
+     höchstens 60 IDs, keine Namen. Protokoll: "Buff-Dauer eigener Buffs (Zauber-ID=Sekunden …)".
+- Kosten: a) ein Zähler je Zauber im Kampf; b) eine Schleife über die gelesenen Auren (≤ 40) nur ausserhalb des Kampfs.
+- T269 erweitert (g): Zauber zählen (lesbar 1, geschützt 1, nil 1, fremde Einheit nicht), Dauer nur ausserhalb des Kampfs, nur eigene, nur > 0,
+  nur lesbare ID (1 von 4 Einträgen gespeichert). GEGENPROBE (Mutation: Kampf- und Quellen-Prüfung entfernt) -> T269 FEHLER "dur".
+- Ergebnis aus dem Spiel: noch keines – braucht Kämpfe mit 0.9.71 (Krieger: Schlachtruf im Kampf wirken). Schritt 2 (Zähler bauen) erst, wenn
+  "lesbar" belegt ist.
+Belege: Nachbau 8/8 PASS, addon_check OK.
