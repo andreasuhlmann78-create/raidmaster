@@ -11,6 +11,12 @@ INSTALLATION
   Ohne Addon kann man trotzdem bieten (!bid 50) und DKP abfragen (!dkp).
 - Öffnen: Minimap-Knopf oder /rm.
 
+NEU IN 3.0.54 – Symbolleiste je Ort (RM-MB1, vorerst nur im Testmodus)
+- Neue Auswahl "Symbolleiste zeigen: Immer / In Instanzen / Aus" (Optionen > Symbole & Leisten). Standard "Immer".
+  "In Instanzen" = nur in Dungeons und Schlachtzügen; geprüft beim Betreten der Welt und bei Gebietswechsel, im Kampf nach dem Kampf nachgeholt.
+- Vorerst nur im Testmodus (/gsdev) sichtbar. Für alle anderen bleibt alles wie in 3.0.53 (Schalter "Markierungsleiste").
+- Bisherige Einstellung gilt weiter: an = "Immer", aus = "Aus".
+
 NEU IN 3.0.53 – nur noch nützliche Texte (ST1)
 - Beim Einloggen genau eine kurze Zeile: "RaidMaster 3.0.53 – /rm öffnet das Fenster" (ohne Spielversion, Build und Sprache).
 - Hinweise (z. B. "Neuere Spielversion als getestet", "kein Plündermeister", neue RaidMaster-Version) kommen nur noch einmal.

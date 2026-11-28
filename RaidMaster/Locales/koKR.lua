@@ -898,3 +898,7 @@ L["Alle Einstellungen von RaidMaster stehen im eigenen Fenster (auch: /rm option
 L["RaidMaster %s – /rm öffnet das Fenster"] = "RaidMaster %s – /rm 으로 창을 엽니다"
 L["Ein Fehler ist aufgetreten – er wird automatisch gemeldet."] = "오류가 발생했습니다 – 자동으로 보고됩니다."
 L["Mithelfen"] = "함께 돕기"
+L["Symbolleiste zeigen"] = "아이콘 바 표시"
+L["Wann die Markierungsleiste erscheint: immer, nur in Dungeons und Schlachtzügen oder nie."] = "징표 바 표시 시점: 항상, 던전과 공격대에서만, 또는 표시 안 함."
+L["Immer"] = "항상"
+L["In Instanzen"] = "인스턴스에서"

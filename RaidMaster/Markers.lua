@@ -562,6 +562,35 @@ local function CreateBar()
 	return f
 end
 
+---------------------------------------------------------------------------
+-- RM-MB1 (Entscheid des Nutzers 28.11.2026 20:09/20:10): "Symbolleiste zeigen: immer / nur in Instanzen / aus".
+-- NUR im Testmodus des Entwicklers (GoldSentinelDev, RM.IsDev). Gespeichert wie bisher in markerBar (an/aus, auch der
+-- Minimap-Rechtsklick) plus markerBarMode ("always" | "instance" | "off"). Alte Werte gelten weiter:
+-- markerBar true -> "immer", false -> "aus". Ohne Testmodus zählt nur markerBar – genau wie vor 3.0.54.
+---------------------------------------------------------------------------
+M.simInstance = nil        -- Test-Werkzeug: nil = echte Erkennung, true/false = vorspielen
+
+-- In einer Gruppen- oder Schlachtzug-Instanz (Dungeon/Raid)?
+function M.InGroupInstance()
+	if M.simInstance ~= nil then return M.simInstance end
+	local f = API("IsInInstance")
+	if type(f) ~= "function" then return false end
+	local inside, kind = f()
+	return (inside and (kind == "party" or kind == "raid")) and true or false
+end
+
+function M.BarMode()
+	if not C().markerBar then return "off" end
+	if RM.IsDev() and C().markerBarMode == "instance" then return "instance" end
+	return "always"
+end
+
+function M.SetBarMode(v)
+	if v ~= "always" and v ~= "instance" and v ~= "off" then return end
+	C().markerBarMode = v
+	C().markerBar = v ~= "off"
+end
+
 function M.UpdateBar()
 	if not RM.db then return end
 	-- WoW Forever: die Leiste hat sichere Knöpfe – im Kampf weder anlegen noch zeigen/verstecken (blockiert),
@@ -569,7 +598,9 @@ function M.UpdateBar()
 	if M.SecureOnly() and Locked() then M.pendingBar = true return end
 	M.pendingBar = nil
 	-- die kleine Symbolleiste sehen nur Raidleiter und Co-Raidleiter
-	local show = C().markerBar and M.IsMarkerLead()
+	-- RM-MB1 (3.0.54): im Testmodus des Entwicklers zusätzlich "nur in Instanzen"; für alle anderen wie bisher
+	local mode = M.BarMode()
+	local show = mode ~= "off" and M.IsMarkerLead() and (mode ~= "instance" or M.InGroupInstance())
 	if show then
 		bar = bar or CreateBar()
 		bar:Show()
@@ -577,6 +608,9 @@ function M.UpdateBar()
 		bar:Hide()
 	end
 end
+
+-- Test-Werkzeug: ist die Leiste gerade sichtbar?
+function M.BarShown() return (bar ~= nil and bar:IsShown()) and true or false end
 
 function M.ToggleBar()
 	C().markerBar = not C().markerBar
@@ -587,6 +621,10 @@ end
 RM.Listen("LOGIN", function() M.UpdateBar(); if M.SecureOnly() then RefreshSecure() end end)
 RM.On("GROUP_ROSTER_UPDATE", function() M.UpdateBar() end)
 RM.On("PARTY_LEADER_CHANGED", function() M.UpdateBar() end)
+-- RM-MB1: Ort neu prüfen (nur im Testmodus – für alle anderen ändert sich nichts)
+function M.PlaceChanged() if RM.IsDev() then M.UpdateBar() end end
+RM.On("PLAYER_ENTERING_WORLD", function() M.PlaceChanged() end)
+RM.On("ZONE_CHANGED_NEW_AREA", function() M.PlaceChanged() end)
 RM.Listen("CONFIG_CHANGED", function() M.UpdateBar(); if M.SecureOnly() then RefreshSecure() end end)
 RM.On("UPDATE_BINDINGS", function() if M.SecureOnly() then M.ApplyKeys() end end)
 RM.On("PLAYER_REGEN_ENABLED", function()

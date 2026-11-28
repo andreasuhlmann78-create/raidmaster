@@ -19,8 +19,8 @@ RM.GLOBAL = setmetatable({}, {
 })
 RaidMaster = RM.GLOBAL
 
-RM.VERSION = "3.0.53"
-RM.VERSION_NUM = 30053
+RM.VERSION = "3.0.54"
+RM.VERSION_NUM = 30054
 RM.PREFIX = "RaidMstr"
 
 ---------------------------------------------------------------------------

@@ -896,3 +896,7 @@ L["Alle Einstellungen von RaidMaster stehen im eigenen Fenster (auch: /rm option
 L["RaidMaster %s – /rm öffnet das Fenster"] = "RaidMaster %s – /rm apre la finestra"
 L["Ein Fehler ist aufgetreten – er wird automatisch gemeldet."] = "Si è verificato un errore: viene segnalato automaticamente."
 L["Mithelfen"] = "Contribuire"
+L["Symbolleiste zeigen"] = "Barra icone visibile"
+L["Wann die Markierungsleiste erscheint: immer, nur in Dungeons und Schlachtzügen oder nie."] = "Quando appare la barra icone: sempre, solo in spedizioni e incursioni, oppure mai."
+L["Immer"] = "Sempre"
+L["In Instanzen"] = "In istanza"

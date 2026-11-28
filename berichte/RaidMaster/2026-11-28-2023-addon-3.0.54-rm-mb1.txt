@@ -1,0 +1,30 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 28.11.2026
+Thema: RM-MB1 Symbolleiste je Ort (Entscheide des Nutzers 28.11. 20:09 und 20:10) – RaidMaster 3.0.54. Status: umgesetzt, zur Prüfung.
+Veröffentlicht nach DL-ABN NUR in announce/ (raid-addon__raidmaster-3.0.54.RaidMaster.zip + .md), NICHT in download/, README unverändert.
+md5 der Zip: 029c1f397a194424b0d1221f3067d6bc (72 Dateien, gleiche Dateiliste wie RaidMaster-3.0.53.zip).
+
+1. Umsetzung
+   - Markers.lua: M.BarMode() = "off" wenn markerBar aus; "instance" nur wenn RM.IsDev() und markerBarMode == "instance"; sonst "always".
+     M.UpdateBar: Leiste = BarMode ~= "off" and M.IsMarkerLead() and (BarMode ~= "instance" or M.InGroupInstance()).
+     M.InGroupInstance() = IsInInstance() mit Typ party/raid (über RM.API, Test-Werkzeug M.simInstance).
+     Ohne Testmodus ist BarMode genau "markerBar an/aus" -> Formel identisch mit 3.0.53 (markerBar and IsMarkerLead, ortsunabhängig).
+   - Ort neu prüfen: PLAYER_ENTERING_WORLD und ZONE_CHANGED_NEW_AREA -> M.PlaceChanged() rechnet NUR im Testmodus (ohne Testmodus 0 Aufrufe).
+   - Kampf (sichere Knöpfe, Forever): unverändert über M.pendingBar – im Kampf nichts zeigen/verstecken, nach PLAYER_REGEN_ENABLED nachholen.
+   - Speicherung: markerBar bleibt der An/Aus-Schalter (auch Minimap-Rechtsklick); neu markerBarMode ("always"|"instance"|"off").
+     M.SetBarMode setzt beide. Alte Werte: markerBar true -> "Immer", false -> "Aus" (abgeleitet, keine Umschreibung der Daten nötig).
+     Minimap-Rechtsklick aus "In Instanzen": aus -> wieder "In Instanzen" (Wahl bleibt erhalten).
+   - Optionen (Symbole & Leisten): Testmodus -> Auswahl "Symbolleiste zeigen: Immer / In Instanzen / Aus" (Standard "Immer"), der Schalter
+     "Markierungsleiste" ist dann ausgeblendet; ohne Testmodus genau der alte Schalter, die Auswahl ist unsichtbar. Freischaltung nur über
+     GoldSentinelDev (RM.IsDev) – keine Namen im Code.
+   - Texte in allen 10 Sprachdateien; LIESMICH.txt / README_EN.txt Abschnitt 3.0.54 (DE/EN). Version 3.0.54 (TOC, RM.VERSION, VERSION_NUM).
+2. Tests (eigene, Hinweise – keine Freigabe)
+   - Neu T210 (Bereich J): Nachbau 24 Fälle Testmodus(ja/nein) × Modus(3) × Instanz(ja/nein) × Leiter(ja/nein); ohne Testmodus mit gesetztem
+     markerBarMode = Formel 3.0.53 (Gegenprobe alte Version). Kampf 6 Fälle (Modus × Instanz): unverändert + vorgemerkt, danach nachgeholt.
+     Ortswechsel rechnet ohne Testmodus 0×, im Testmodus 1×. Alte Werte true/false, Minimap-Schalter. Optionen je Modus, Standard "always".
+   - Gegenprobe des Tests: mit der alten Formel in UpdateBar meldet T210 FEHLER ("Testmodus true, instance, Instanz false, Leiter true: Leiste true").
+   - T194 (Optionen): markerBarMode in die Liste aufgenommen, markerBar wird nach dem Durchklicken zurückgesetzt; n alt 62 = n neu 62, OK.
+   - Offline-Testroutine (berichte/RaidMaster/offline): Forever deDE 151 OK / enUS 153 / zhCN 153 OK, Classic Era (11509) 155 OK – je FEHLER 0, ALLE OK.
+   - addon_check RaidMaster-3.0.54.zip: OK (mit lupa, alle gemeinsamen Tests bestanden).
+3. Im Spiel zu prüfen (Nutzer, Testmodus an): Optionen > Symbole & Leisten > "In Instanzen"; draussen als Leiter keine Leiste, in Dungeon/Raid
+   Leiste da; Betreten im Kampf -> erscheint nach dem Kampf. Verdacht, zu messen: ob ZONE_CHANGED_NEW_AREA in WoW Forever beim Betreten
+   einer Instanz zusätzlich kommt (PLAYER_ENTERING_WORLD kommt dort sicher – Ladebildschirm).

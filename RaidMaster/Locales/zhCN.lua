@@ -896,3 +896,7 @@ L["Alle Einstellungen von RaidMaster stehen im eigenen Fenster (auch: /rm option
 L["RaidMaster %s – /rm öffnet das Fenster"] = "RaidMaster %s – /rm 打开窗口"
 L["Ein Fehler ist aufgetreten – er wird automatisch gemeldet."] = "发生了错误——将自动报告。"
 L["Mithelfen"] = "一起帮忙"
+L["Symbolleiste zeigen"] = "显示图标栏"
+L["Wann die Markierungsleiste erscheint: immer, nur in Dungeons und Schlachtzügen oder nie."] = "标记栏何时显示：始终、仅在地下城和团队副本中，或从不。"
+L["Immer"] = "始终"
+L["In Instanzen"] = "副本内"

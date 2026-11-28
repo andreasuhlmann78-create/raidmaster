@@ -288,7 +288,14 @@ Def("einladen", { kind = "drop", key = "adChannel", label = L["Kanal für die We
 
 -- Symbole & Leisten --------------------------------------------------------
 CToggle("symbole", "markerBar", L["Markierungsleiste"], L["Markierungsleiste anzeigen"], "lead",
-	{ after = function() RM.Fire("CONFIG_CHANGED") end })
+	{ after = function() RM.Fire("CONFIG_CHANGED") end, cond = function() return not RM.IsDev() end })
+-- RM-MB1 (3.0.54, Entscheid 28.11. 20:09/20:10): nur im Testmodus des Entwicklers – ersetzt dort den Schalter oben
+CChoice("symbole", "markerBarMode", L["Symbolleiste zeigen"],
+	L["Wann die Markierungsleiste erscheint: immer, nur in Dungeons und Schlachtzügen oder nie."], "lead",
+	{ { "always", L["Immer"] }, { "instance", L["In Instanzen"] }, { "off", L["Aus"] } },
+	{ def = "always", cond = function() return RM.IsDev() end,
+	  get = function() return RM.Markers.BarMode() end, set = function(v) RM.Markers.SetBarMode(v) end,
+	  after = function() RM.Fire("CONFIG_CHANGED") end })
 CToggle("symbole", "markerLocked", L["Leiste fixieren"], L["Die Markierungsleiste lässt sich nicht mehr verschieben."], "lead")
 Def("symbole", { kind = "drop", key = "markerTemplate", label = L["Vorlage für „Auto“"], access = "lead",
 	tip = L["Welche Symbole 'Auto' setzt. Vorlagen der Bosse nach Raid geordnet."],

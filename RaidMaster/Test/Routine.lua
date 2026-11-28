@@ -3968,6 +3968,103 @@ local function AreaJ(t, G)
 		end)
 	end)
 
+	-- RM-MB1 (3.0.54, Entscheid des Nutzers 28.11.2026 20:09/20:10): "Symbolleiste zeigen: immer / nur in Instanzen / aus" – NUR im
+	-- Testmodus des Entwicklers. Nachbau: Modus × Instanz × Leiter × Kampf (nachgeholt); Gegenprobe ohne Testmodus = Formel bis 3.0.53
+	-- (markerBar and Leiter, ortsunabhängig), auch wenn markerBarMode gesetzt ist; Umstellung alter Werte; Optionen je Modus.
+	t:Check("T210", "J", "RM-MB1 Symbolleiste je Ort (nur Testmodus; Gegenprobe ohne Testmodus wie 3.0.53)", function()
+		local M, O, C = RM.Markers, RM.Opt, RM.db.config
+		local u = {}
+		local dev, lead = false, false
+		local mb0, mode0, si0, sc0 = C.markerBar, C.markerBarMode, M.simInstance, RM.simCombat
+		local n, nCombat = 0, 0
+		local function Fake()
+			Swap(u, RM, "IsDev", function() return dev end)
+			Swap(u, M, "IsMarkerLead", function() return lead end)
+		end
+		return Guard(function()
+			Fake()
+			RM.simCombat = nil
+			-- (a) Nachbau ohne Kampf
+			for _, d in ipairs({ false, true }) do
+				for _, m in ipairs({ "always", "instance", "off" }) do
+					for _, inst in ipairs({ false, true }) do
+						for _, l in ipairs({ false, true }) do
+							dev, lead, M.simInstance = d, l, inst
+							-- ohne Testmodus: alter Schalter + (ignorierter) neuer Wert -> Formel bis 3.0.53
+							C.markerBar, C.markerBarMode = m ~= "off", m
+							M.UpdateBar()
+							local want
+							if d then want = m ~= "off" and l and (m ~= "instance" or inst)
+							else want = (m ~= "off") and l end
+							n = n + 1
+							if M.BarShown() ~= (want and true or false) then
+								return false, string.format("Testmodus %s, %s, Instanz %s, Leiter %s: Leiste %s", tostring(d), m, tostring(inst), tostring(l), tostring(M.BarShown())), tostring(want)
+							end
+						end
+					end
+				end
+			end
+			-- (b) Kampf (sichere Knöpfe): nicht zeigen/verstecken, nach dem Kampf nachholen
+			Swap(u, M, "simSecure", true)
+			dev, lead = true, true
+			for _, m in ipairs({ "always", "instance", "off" }) do
+				for _, inst in ipairs({ false, true }) do
+					C.markerBar, C.markerBarMode, M.simInstance = true, "always", false
+					RM.simCombat = nil
+					M.UpdateBar()
+					local before = M.BarShown()
+					RM.simCombat = true
+					M.SetBarMode(m); M.simInstance = inst
+					M.UpdateBar(); M.PlaceChanged()
+					if M.BarShown() ~= before or not M.pendingBar then return false, "im Kampf " .. m .. ": Leiste geändert oder nicht vorgemerkt", "unverändert, nachgeholt" end
+					RM.simCombat = nil
+					if M.pendingBar then M.UpdateBar() end                    -- wie PLAYER_REGEN_ENABLED
+					local want = m ~= "off" and (m ~= "instance" or inst)
+					nCombat = nCombat + 1
+					if M.BarShown() ~= want or M.pendingBar then return false, "nach dem Kampf " .. m .. "/" .. tostring(inst) .. ": " .. tostring(M.BarShown()), tostring(want) end
+				end
+			end
+			Undo(u); u = {}; Fake()
+			-- (c) Ortswechsel: nur im Testmodus wird neu gerechnet
+			local calls = 0
+			Swap(u, M, "UpdateBar", function() calls = calls + 1 end)
+			dev = false; M.PlaceChanged()
+			if calls ~= 0 then return false, "Ortswechsel ohne Testmodus rechnet " .. calls .. "x", "0 (wie 3.0.53)" end
+			dev = true; M.PlaceChanged()
+			if calls ~= 1 then return false, "Ortswechsel im Testmodus " .. calls .. "x", "1" end
+			Undo(u); u = {}; Fake()
+			-- (d) alte Werte: true -> immer, false -> aus; Minimap-Schalter behält "nur in Instanzen"
+			dev = true
+			C.markerBar, C.markerBarMode = true, nil
+			if M.BarMode() ~= "always" then return false, "markerBar=true -> " .. M.BarMode(), "always" end
+			C.markerBar = false
+			if M.BarMode() ~= "off" then return false, "markerBar=false -> " .. M.BarMode(), "off" end
+			M.SetBarMode("instance")
+			M.ToggleBar(); local m1 = M.BarMode()
+			M.ToggleBar(); local m2 = M.BarMode()
+			if m1 ~= "off" or m2 ~= "instance" then return false, "Minimap-Schalter: " .. m1 .. " -> " .. m2, "off -> instance" end
+			-- (e) Optionen: im Testmodus Auswahl statt Schalter, sonst Schalter wie bisher; Standard "immer"
+			local dBar, dMode
+			for _, d in ipairs(O.DEFS) do
+				if d.key == "markerBar" then dBar = d elseif d.key == "markerBarMode" then dMode = d end
+			end
+			if not (dBar and dMode) then return false, "Optionen fehlen", "markerBar + markerBarMode" end
+			Swap(u, RM.Test, "role", "raidlead")
+			dev = true
+			local v1, v2 = O.Visible(dBar), O.Visible(dMode)
+			dev = false
+			local v3, v4 = O.Visible(dBar), O.Visible(dMode)
+			if v1 or not v2 then return false, "Testmodus: Schalter " .. tostring(v1) .. ", Auswahl " .. tostring(v2), "Auswahl statt Schalter" end
+			if not v3 or v4 then return false, "ohne Testmodus: Schalter " .. tostring(v3) .. ", Auswahl " .. tostring(v4), "Schalter wie bisher" end
+			if O.DefaultOf(dMode) ~= "always" then return false, "Standard " .. tostring(O.DefaultOf(dMode)), "always" end
+			return true, string.format("Nachbau %d Fälle (Testmodus × Modus × Instanz × Leiter), Kampf %d Fälle nachgeholt, Ortswechsel nur im Testmodus, alte Werte übernommen, Optionen je Modus; Gegenprobe ohne Testmodus = 3.0.53", n, nCombat)
+		end, function()
+			Undo(u)
+			C.markerBar, C.markerBarMode, M.simInstance, RM.simCombat = mb0, mode0, si0, sc0
+			pcall(M.UpdateBar)
+		end)
+	end)
+
 	-- 3.0.45 (Lesbarkeit L3): dieselbe DKP-Zahl in der Liste, im Tooltip der Zeile, in der Antwort auf "!dkp" und in DKP.Get;
 	-- die Kopfzeile "Gesamt" = Summe der Zeilen (L4 an der echten Anzeige). Testmodus-Daten, Flüstern nur über RM.Whisper.
 	local function SameNumber(rows, tipOf, chatOf, getOf)
@@ -4239,7 +4336,7 @@ local function AreaJ(t, G)
 		{ "welcome", "raid" }, { "fireResMin", "raid" }, { "coreHound", "raid" },
 		{ "autoInvite", "signup" }, { "autoInviteMinutes", "signup" }, { "autoGroups", "signup" },
 		{ "adChannel", "ad" }, { "adAutoInvite", "ad" },
-		{ "markerTemplate", "lboss" }, { "markerBar", "lboss" }, { "markerLocked", "lboss" }, { "autoTemplate", "lboss" }, { "bossBar", "lboss" },
+		{ "markerTemplate", "lboss" }, { "markerBar", "lboss" }, { "markerBarMode", "lboss" }, { "markerLocked", "lboss" }, { "autoTemplate", "lboss" }, { "bossBar", "lboss" },
 		{ "specScan", "specs" },
 		{ "cmdHint" }, { "readyCheckGame" }, { "firstKillScreenshot" },
 	}
@@ -4284,6 +4381,7 @@ local function AreaJ(t, G)
 		local saved = 0
 		local wasShown = Shown(MainFrame())
 		local wasPage = UI.main and UI.main.current
+		local markerBar0 = RM.db.config.markerBar      -- RM-MB1 (3.0.54): die Auswahl markerBarMode schaltet markerBar mit
 		return Guard(function()
 			-- (a) n alt = n neu, jede Option genau einmal
 			local count, oldPage = {}, {}
@@ -4429,6 +4527,7 @@ local function AreaJ(t, G)
 				#OPT_OLD, nNew, #O.AREAS, table.concat(perArea, ", "), maxMs, #skipped > 0 and table.concat(skipped, ", ") or "–")
 		end, function()
 			Undo(u)
+			RM.db.config.markerBar = markerBar0
 			T.role = "raidlead"
 			if UI.main then
 				if wasPage then pcall(UI.ShowPage, wasPage) end
@@ -5243,7 +5342,7 @@ local function AreaL(t, G)
 			{ "TR-ALLE Sicherung", "T189" }, { "Tooltip-Platzierung (Ingame T155)", "T190" }, { "HUD-Ausnahme (Ingame T156)", "T191" }, { "Beschriftungen passen (Ingame T158)", "T192" }, { "Testdaten nie für andere Addons", "T193" },
 			{ "OPT-ALLE Optionen-Fenster", "T194" }, { "Spieler ohne Testbefehle", "T195" },
 			{ "DEV-SICHT Entwickler nur im Entwicklermodus", "T196" }, { "Werbung Platzhalter als ?", "T197" },
-			{ "Livedaten-Wächter Gegenprobe", "T198" }, { "Lesbarkeit L1/L8", "T199" }, { "Lesbarkeit Gegenprobe", "T200" }, { "RM-I2 Klassenfarben lesbar", "T201" }, { "RM-I2 Item-Qualitätsfarben lesbar", "T202" }, { "RM-UMG1 Umgebung erkennen (Gegenprobe)", "T203" }, { "L4 Summen gehen auf", "T204" }, { "L3 gleiche DKP-Zahl überall", "T205" }, { "RM-TAINT1 Fenster weichen aus", "T206" }, { "RM-K2 Ausweichen im Ablauf", "T208" }, { "ST1 Spieler-Texte", "T209" }, { "RM-I1 Speicher je Addon", "T116" },
+			{ "Livedaten-Wächter Gegenprobe", "T198" }, { "Lesbarkeit L1/L8", "T199" }, { "Lesbarkeit Gegenprobe", "T200" }, { "RM-I2 Klassenfarben lesbar", "T201" }, { "RM-I2 Item-Qualitätsfarben lesbar", "T202" }, { "RM-UMG1 Umgebung erkennen (Gegenprobe)", "T203" }, { "L4 Summen gehen auf", "T204" }, { "L3 gleiche DKP-Zahl überall", "T205" }, { "RM-TAINT1 Fenster weichen aus", "T206" }, { "RM-K2 Ausweichen im Ablauf", "T208" }, { "ST1 Spieler-Texte", "T209" }, { "RM-MB1 Symbolleiste je Ort", "T210" }, { "RM-I1 Speicher je Addon", "T116" },
 			{ "RM-TF-1 kein Fehlerfenster", "T120" }, { "T-BL4 echtes Eingabefeld", "T169" } }
 		local only = R.only
 		local have, missing = 0, {}

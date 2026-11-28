@@ -23,6 +23,12 @@ MAIN FEATURES
 - Every raid has its own DKP pool; boss kills are detected and booked automatically.
 - Raid target icon bar.
 
+WHAT'S NEW IN 3.0.54 – icon bar per location (RM-MB1, test mode only for now)
+- New choice "Show icon bar: Always / In instances / Off" (Options > Markers & bars). Default "Always".
+  "In instances" = only in dungeons and raids; checked when entering the world and on zone change, in combat it is applied after combat.
+- For now only visible in test mode (/gsdev). For everyone else nothing changes compared to 3.0.53 (switch "Marker bar").
+- Your previous setting stays valid: on = "Always", off = "Off".
+
 WHAT'S NEW IN 3.0.53 – only useful texts (ST1)
 - At login exactly one short line: "RaidMaster 3.0.53 – /rm opens the window" (no game version, build or language).
 - Hints (e.g. "newer game version than tested", "no master looter", new RaidMaster version) now appear only once.
