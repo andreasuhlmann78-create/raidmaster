@@ -1,0 +1,32 @@
+{
+ "addon": "ThreatSentinel",
+ "counts": {},
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 45,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [
+  {
+   "count": 72,
+   "first": 1795872666,
+   "last": 1795877200,
+   "msg": "Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel')",
+   "stack": "[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:382: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:381>\n[tail call]: ?\n[tail call]: ?\n[tail call]: ?\n[C]: ?\n[Interface/AddOns/ThreatSentinel/Messung.lua]:313: in function 'ReadPlate'\n...",
+   "version": "2.5.31",
+   "wo": "Lua"
+  }
+ ],
+ "f": 1,
+ "id": "ThreatSentinel-1795880925-5167da-1",
+ "kind": "fehler",
+ "time": 1795880925,
+ "version": "2.5.31"
+}

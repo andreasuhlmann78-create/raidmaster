@@ -1,37 +1,37 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-11-28 13:02 UTC
+Ausgewertet: 2026-11-28 16:04 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 27.11.2026 21:08 UTC | 0.65.424 | forever 1.60.1 (Interface 16001) | 9 | 0 | 1 | 0 | 4 |
+| AHSentinel | 27.11.2026 21:08 UTC | 0.65.424 | forever 1.60.1 (Interface 16001) | 9 | 0 | 1 | 0 | 0 |
 | BuffSentinel | 27.11.2026 21:08 UTC | 0.9.69 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 0 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 1 |
 | LevelPilot | 28.11.2026 09:31 UTC | 3.13.34 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 24 |
 | RaidMaster | 25.11.2026 13:44 UTC | 3.0.49 | forever 1.60.1 (Interface 16001) | 10 | 0 | 0 | 0 | 0 |
-| ThreatSentinel | 24.11.2026 18:41 UTC | 2.5.30 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 0 |
+| ThreatSentinel | 24.11.2026 18:41 UTC | 2.5.30 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 72 |
 
 ## Diagnose-Protokolle (GSDIAG1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
 | AHSentinel | 293 | `testberichte/diagnose/AHSentinel/0.65.439-48fa3e5573b4.txt` |
-| BuffSentinel | 243 | `testberichte/diagnose/BuffSentinel/0.9.69-f616a950c2fd.txt` |
+| BuffSentinel | 244 | `testberichte/diagnose/BuffSentinel/0.9.69-f616a950c2fd.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 76 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 357 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 245 | `testberichte/diagnose/LevelPilot/3.13.35-5d09c08cca9c.txt` |
-| ProfessionSentinel | 327 | `testberichte/diagnose/ProfessionSentinel/0.9.102-ccc9aac22485.txt` |
-| ThreatSentinel | 299 | `testberichte/diagnose/ThreatSentinel/2.5.31-f48be9c1afe2.txt` |
+| GuildSentinel | 358 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 246 | `testberichte/diagnose/LevelPilot/3.13.35-5d09c08cca9c.txt` |
+| ProfessionSentinel | 328 | `testberichte/diagnose/ProfessionSentinel/0.9.102-ccc9aac22485.txt` |
+| ThreatSentinel | 300 | `testberichte/diagnose/ThreatSentinel/2.5.31-f48be9c1afe2.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 391 | `testberichte/wege/LevelPilot/LevelPilot-wege-1795870242-2cd57b.json` |
+| LevelPilot | 392 | `testberichte/wege/LevelPilot/LevelPilot-wege-1795880925-e8bacc.json` |
 
 ## AHSentinel
 
@@ -103,9 +103,6 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 **Testlauf 0.65.424 · forever 1.60.1 (Interface 16001) · 27.11.2026 21:08 UTC** – OK 9 · FEHLER 0 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
 - [SKIP] T100 D – Alter Händler-Weg (grund: nur im alten Client (Classic Era, TBC))
-
-**Fehler im Spiel (letzte 7 Tage)**
-- 4× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.65.354 · forever 1.60.1 (Interface 16001) · zuletzt 21.11.2026 14:31 UTC
 
 ## BuffSentinel
 
@@ -513,3 +510,6 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [SKIP] T186 K – Oberfläche mit offenen Blizzard-Fenstern (grund: wartet auf ein Spielfenster – läuft nach dem Lauf von selbst (siehe Zusammenfassung))
 
 **Testlauf 2.5.30 · forever 1.60.1 (Interface 16001) · 24.11.2026 18:41 UTC** – OK 1 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
+
+**Fehler im Spiel (letzte 7 Tage)**
+- 72× `Lua`: Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel') – Version 2.5.31 · forever 1.60.1 (Interface 16001) · zuletzt 28.11.2026 14:46 UTC
