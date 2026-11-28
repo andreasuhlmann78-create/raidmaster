@@ -205,7 +205,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Vorgebirge von Hillsbrad (1424)
 
-- Wegstücke 922, Knoten 1306, zusammenhängende Teile 3
+- Wegstücke 923, Knoten 1306, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1293 Knoten, Bereich 27–71 / 10–79
   - Teil 2: 11 Knoten, Bereich 31–33 / 20–26
@@ -1006,3 +1006,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 2817 | 1418 | 42.4,52.9 -> 42.4,53.1 | 0.2 % | klein |
 | 2055 | 1458 | 48.8,69.3 -> 48.5,69.7 | 0.5 % | klein |
 | 15350 | 1458 | 58.3,97.9 -> 58.0,97.7 | 0.4 % | klein |
+| 2399 | 1424 | 63.8,20.8 -> 63.7,20.8 | 0.1 % | klein |

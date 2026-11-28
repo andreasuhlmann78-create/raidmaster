@@ -1,0 +1,87 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 45,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1795901843-898aa3",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 2399,
+   "map": 1424,
+   "new": [
+    63.7,
+    20.8
+   ],
+   "old": [
+    63.8,
+    20.8
+   ],
+   "t": 1795901690
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 45,
+   "m": 1424,
+   "q": 2933,
+   "t": 1795901598
+  },
+  {
+   "a": "A",
+   "l": 45,
+   "m": 1424,
+   "q": 2934,
+   "t": 1795901598
+  }
+ ],
+ "time": 1795901843,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 9,
+     "p": [
+      60.2,
+      19.1,
+      60.6,
+      19.2,
+      60.8,
+      19.7,
+      61.2,
+      20,
+      61.3,
+      19.5,
+      62.1,
+      19.8
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1424,
+   "name": "Vorgebirge von Hillsbrad"
+  }
+ ]
+}
