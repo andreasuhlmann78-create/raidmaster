@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 28.11.2026 22:05 · Version 0.65.441 (Discord); 0.65.440 angenommen (Code); CurseForge 0.65.423
+## Stand 28.11.2026 22:36 · Version 0.65.441 (Discord, angenommen Code 22:15); 0.65.442 in Arbeit; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE; Nachlieferung Rechner B: eigener Zweig).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
@@ -10,10 +10,12 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436:
  je Funktion SINGLE=Mod:Fn. PC-Daten entpackt: /tmp/claude-0/tb1/pc_cur.lua (27.11. 23:17).
 
 ## Gerade in Arbeit
-- SNIPER HAT PRIO (19:28), Reihenfolge 21:49: BRW1, BIG1, LAG3, RUHE2; danach Spieltest (1 Ziel, dann 3 Ziele, je 3 Min.).
-- 0.65.441: BRW1 (Browse-Zeilen je Suche gemerkt s355 3250->500 Zeilen; ITEMINFO_LOADED gesammelt 0,3 s + Messzeile), BIG1 nur Messung
-  (Takt z/v/s/t/y; Ursache: altes AH blättert alle Seiten), RUHE2 falsch (Sniper war aus). FULL 0.65.441 allein (sim_full441.txt).
-- Nächstes: LAG3 (Einlesen 500 Angebote in Portionen, FinishSearch schrittweise); nach Spieltest BIG1 entscheiden (y=1 -> früh aufhören).
+- SNIPER HAT PRIO. Spieltest des Nutzers mit 0.65.441 steht aus (1 Ziel / 3 Ziele je 3 Min., Einkauf-Suche, /ahs protokoll, /reload).
+  Danach: Takt-Zeilen z/v/s/t/y auswerten (BIG1: y=1 -> nach erster Seite über Max aufhören), BRW1 im Spiel ≤ 40 ms?
+- Arbeitskopie (NICHT veröffentlicht, erst nach Spieltest, damit 0.65.441 die Messbasis bleibt): AHS-SN-LAG3 ReadListings prüft den
+  Filter einmal je Link statt je Angebot (s353: ItemPasses 15579 -> 47 in 60 s). Zeiten im Nachbau verrauscht; Rest der Zeit ist
+  Speicherbereinigung (ui-refresh ~20 ms "mit Speicherbereinigung") -> nächster Schritt Müll je Suche senken (Angebots-Tabellen).
+- FULL 0.65.441: 368/67, keine neue Rot-Stelle (fail441.txt).
 
 ## Nächste Schritte (Reihenfolge = Masterplan Supervisor 28.11. 10:20, verbindlich)
 1. (FULL 0.65.439: 364/67, fail439.txt.) Jetzt Schritt 2 Rest (T459, SN-LAG2, SP1 d), dann 2b-Rest (DE-MSG1 u. a.).
