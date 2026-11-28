@@ -1,16 +1,17 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 28.11.2026 19:43 · Version 0.9.70 (Testversion nur announce/, md5 e8d00d35…)
-download/ = 0.9.69 (angenommen). 0.9.70: BS-RASTER1 – Klick-Raster für alle sichtbar (Forever + Reinigungsklassen, Standard aus), Untergruppen
-wie Blizzard (ohne leere Reihen), Messung blizzMax je Kampf, Prüflisten-Punkt RASTER ersetzt OPT. Bericht 2026-11-28-1943-0.9.70-bs-raster1.txt.
-BS-M1-b belegt (Supervisor 28.11.): Auren im Kampf in Forever gesperrt -> keine Markierung möglich.
+## Stand 28.11.2026 22:15 · Version 0.9.71 (Testversion nur announce/, md5 96c5255d…)
+download/ = 0.9.69 (angenommen). 0.9.70 BS-RASTER1 (ungeprüft), 0.9.71 BS-TIMER1 Schritt 1 Messung (src.cast je Kampf, m1.buffDur).
+Bericht 2026-11-28 …-0.9.71-bs-timer1-messung.txt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.70 abwarten; nach ANGENOMMEN: prom.sh 0.9.70 (download/, md5 gleich, README).
+1. Prüfung 0.9.70/0.9.71 abwarten; nach ANGENOMMEN: prom.sh <v> (download/, md5 gleich, README).
 2. T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
+2b. BS-TIMER1: Messung "cast" (Zauber-ID im Kampf lesbar?) + buffDur aus Daten auswerten; NUR wenn lesbar: Schritt 2 (Zähler, Symbol wie echter
+   Buff, Meldung bei Ablauf + Wiederholung, Tooltip "geschätzt", Tod setzt zurück, ≤1 ms, Tests + Gegenprobe, Ingametest Krieger).
 3. Nach bestandenem T270 + Annahme: Standard EIN für Reinigungsklassen in Forever (BS-RASTER1 Punkt 4).
 4. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
 5. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
@@ -20,6 +21,7 @@ Nichts angefangen.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 28.11. 21:18 (über Supervisor, BS-TIMER1): Buff-Zähler im Kampf, zuerst messen.
 - 28.11. 19:35 (über Supervisor, BS-RASTER1): "ok bringen … wenn es fertig ist, sag es mir".
 - 27.11. ~07:25 (über Supervisor, DL-ABN): "Nach Abnahme nach download/".
 - 27.11. 08:27–09:23 (über Supervisor, ST1): nur nützliche Spieler-Texte (A Einlog-Zeile, B Mithelfen, C Fehler 1×, D Messwerte nur Protokoll, E Tipps 1×).
