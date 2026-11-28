@@ -1,6 +1,6 @@
 # Stand Supervisor (Prüf-Sitzung)
 
-## Stand 28.11.2026 11:10 · AHS 0.65.437 · PS 0.9.101 · LP 3.13.35 (Pause)
+## Stand 28.11.2026 19:15 · AHS 0.65.439 (0.65.440 in Arbeit) · PS 0.9.102 (Pause bis Mo) · LP 3.13.35 (Pause bis Mo/Di) · TS 2.5.31
 
 ## Gerade in Arbeit
 - Nichts offen in Arbeit; warte auf neue Berichte (AHS, PS) und Spieltests des Nutzers.
@@ -21,6 +21,8 @@
 - Idee für später: Homepage für die Gilde.
 
 ## Entscheide des Nutzers seit letztem Stand (in entscheide.md eingetragen)
+- 14:00 ThreatSentinel: weiter messen (TS-M1-c), kein Umbau. 11:39 unrealistische Zahlen = HOCH. 11:25 PS Pause bis Montag.
+- AHS-Sitzung: ROT1 1,5 s bei Wiederholung; LB-AH1 Sprung höchstens Median, F1 bleibt mit Grund.
 - 10:36 AHS Sniper: zwei Ziele mit Treffer wechseln weiter alle 3 s (SN-Z4 bleibt).
 - 11:07 LevelPilot pausiert bis Montag/Dienstag.
 - 10:12 Max-Preise im Sniper hat der Nutzer selbst geändert (Klärung, kein Entscheid).
