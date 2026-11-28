@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 28.11.2026 19:45 · Version 0.65.440 (Discord); 0.65.439 angenommen (Code); CurseForge 0.65.423
+## Stand 28.11.2026 22:05 · Version 0.65.441 (Discord); 0.65.440 angenommen (Code); CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE; Nachlieferung Rechner B: eigener Zweig).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
@@ -10,12 +10,10 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436:
  je Funktion SINGLE=Mod:Fn. PC-Daten entpackt: /tmp/claude-0/tb1/pc_cur.lua (27.11. 23:17).
 
 ## Gerade in Arbeit
-- SNIPER HAT PRIO (Entscheid 19:28), Masterplan ruht bis zur Abnahme im Spiel.
-- 0.65.440: TAKT2 als falsch belegt (ohne Halt Median 0,74 s; 1,63 war Mittelwert inkl. Nachlauf bei 300+ Angeboten/Seiten),
-  RASTE1 (Text "je Raste eins", Entscheid; Tageszeile "Alle Ziele, auch gelöschte"; Warnung über Wert bei allen 3 belegt), SN-LAG2-Teil.
-  Tests s353/s354. FULL 0.65.440 allein (sim_full440.txt).
-- Offen Sniper: SN-UX1 (4) Stand zählt nach echtem Kauf hoch (im Spiel zeigen); Nachlauf bei Mehrseiten-Ergebnissen (Verdacht, messen:
-  Seitenzahl/Zeit je Seite ins Takt-Protokoll); Reiter-Neuaufbau 330 Angebote (LAG2).
+- SNIPER HAT PRIO (19:28), Reihenfolge 21:49: BRW1, BIG1, LAG3, RUHE2; danach Spieltest (1 Ziel, dann 3 Ziele, je 3 Min.).
+- 0.65.441: BRW1 (Browse-Zeilen je Suche gemerkt s355 3250->500 Zeilen; ITEMINFO_LOADED gesammelt 0,3 s + Messzeile), BIG1 nur Messung
+  (Takt z/v/s/t/y; Ursache: altes AH blättert alle Seiten), RUHE2 falsch (Sniper war aus). FULL 0.65.441 allein (sim_full441.txt).
+- Nächstes: LAG3 (Einlesen 500 Angebote in Portionen, FinishSearch schrittweise); nach Spieltest BIG1 entscheiden (y=1 -> früh aufhören).
 
 ## Nächste Schritte (Reihenfolge = Masterplan Supervisor 28.11. 10:20, verbindlich)
 1. (FULL 0.65.439: 364/67, fail439.txt.) Jetzt Schritt 2 Rest (T459, SN-LAG2, SP1 d), dann 2b-Rest (DE-MSG1 u. a.).

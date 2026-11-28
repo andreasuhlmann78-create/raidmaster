@@ -1,0 +1,29 @@
+AHSentinel 0.65.441 – Reihenfolge 21:49: AHS-PERF-BRW1 HOCH, AHS-SN-BIG1, AHS-SN-RUHE2 (LAG3 offen) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 28.11.2026
+
+1. AHS-PERF-BRW1 HOCH
+   (a) Buy.lua:1126 BROWSE_RESULTS 46–82 ms – Ursache belegt im Code + Nachbau s355 (altes AH, 500 verschiedene Items, 10 Seiten): B:Poll
+       las bei JEDER neuen Seite den ganzen Zwischenstand neu (ReadBrowse: je Zeile ItemInfo, Name, A:GetMarketPercent) -> 3250 gelesene
+       Zeilen für 500. Jetzt merkt sich die Suche jede fertige Zeile (Schlüssel itemKey/Preis/Menge/eigen; Zeilen mit noch unbekannter
+       Qualität nicht) -> 500 Zeilen gelesen, längster B:Poll 19,0 -> 9,0 ms (Nachbau; Spiel ~4–5× langsamer -> erwartet ~35–40 statt
+       46–82 ms – Verdacht, im Spiel zu messen; ReadBrowse/Merge der ganzen Liste bleibt je Seite).
+   (b) UI_Buy.lua:1020 ITEMINFO_LOADED 26–42 ms (11× in 3 s, Spieldaten 21:34:53–21:35:02) – NICHT nachgebaut: ein Neuzeichnen mit 500
+       Zeilen kostet im Nachbau 1,7 ms. Gemacht: Ereignisse gesammelt (höchstens ein Neuzeichnen je 0,3 s statt je Item) + Messzeile
+       LANGSAM "Einkauf nach Item-Daten: … ms · Zeilen · offene Qualität" ab 16 ms. Ursache der Einzeldauer: Verdacht, zu messen.
+2. AHS-SN-BIG1 – Ursache belegt (Nachbau s356, altes AH, 303 Angebote = 7 Seiten): die Item-Suche blättert im alten AH JEDE Seite
+   (LegacyAH AUCTION_ITEM_LIST_UPDATE: "if not q.full then q.wantMore = true"), "voll" erst nach der letzten; der Nachlauf n ist das Lesen
+   der Seiten 2–10 (Takt-Zeile Nachbau: e=0,40, n=3,00 bei 0,5-s-Drossel). Gegen meine Annahme im Bericht 0.65.440 ("Server liefert nicht
+   voll") – korrigiert. Abkürzung "nach erster Seite über Max aufhören" nur, wenn die Seiten nach Stückpreis kommen – unbelegt (LegacyAH
+   ruft keine Sortierung). Darum jetzt NUR Messung: Takt-Zeile je Suche z (Angebote), v (voll 1/0), s/t (Seiten gelesen/gesamt), y (1 =
+   Seiten nach Stückpreis aufsteigend). Nach dem Spieltest entscheiden: ist y=1 belegt -> aufhören ab erster Seite über Max (Ziel ≤ 1,2 s);
+   sonst Sortierung "Stückpreis" anfordern (nur wenn das alte AH sie kennt – messen). Kein Treffer geht so verloren.
+3. AHS-SN-RUHE2 – BEFUND FALSCH (belegt, Spieldaten 21:41): die Takt-Zeile 21:35:14 sagt "andere Arbeit 22,78 s · andere Arbeit: aus" –
+   Sn:BlockReason "aus" = Sniper-Modus war AUS (db.armed false). SNIPER-RUHE "Ruhemodus aus nach 244 s" 21:34:51 = Sniper aus (QuietOn
+   braucht ModeArmed), "Ruhemodus an" 21:35:14 = wieder an. Ausschalten nur über den Knopf (Sn:Toggle) oder "Alle Ziele erfüllt" – kein
+   Ziel erfüllt. Die Item-Anfragen/ledger:index liefen in der Pause, hielten den Sniper aber nicht auf.
+4. AHS-SN-LAG3 (Einlesen 16–26 ms bei 500 Angeboten) – noch offen: seit 0.65.440 wird je Suche EINMAL gelesen; Portionen über mehrere Bilder
+   brauchen ein schrittweises FinishSearch – nächster Schritt.
+
+TESTS: s355, s356 neu (0.65.440 FAIL -> 0.65.441 PASS). Einkauf+Sniper-Satz 53 Szenarien: 0.65.440 48, 0.65.441 50 PASS – einzige Änderung
+s355/s356; rot in beiden s1, s4, s10_buy_priority (alle in fail440). FULL 0.65.441 folgt allein.
+addon_check AHSentinel-0.65.441.zip: OK.
