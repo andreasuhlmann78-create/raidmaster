@@ -1,0 +1,240 @@
+AHSentinel-Protokoll v0.65.440 · 28.11. 21:41:08
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  28.11. 21:30:18 L32 WARRIOR v0.65.440
+  28.11. 21:28:16 L32 WARRIOR v0.65.440
+  28.11. 21:23:23 L32 WARRIOR v0.65.440
+  28.11. 21:10:46 L31 WARRIOR v0.65.440
+  28.11. 19:44:09 L31 WARRIOR v0.65.439
+  28.11. 19:17:42 L10 PRIEST v0.65.439
+  28.11. 19:14:03 L10 PRIEST v0.65.439
+  28.11. 18:25:52 L31 WARRIOR v0.65.439
+  28.11. 16:15:25 L30 WARRIOR v0.65.439
+  28.11. 13:50:19 L30 WARRIOR v0.65.439
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 2 Std., 7589 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: GUILD · Mitspieler (1 Std.): AHSentinel 1, BuffSentinel 1, GoldSentinelMarkt 1, GoldSentinelTest 1, GuildSentinel 1, LevelPilot 1, LevelPilotG 1, ThreatSentinel 1
+  SYNC gesendet 71 · empfangen 294 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 5 (mit Sync 2: 5, pausiert 2) · gesendet 2 · weitergegeben 0 · offline 2 · Listen 2 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 300 Suchen · Abstand Median 0.75 s, Min 0.67 s, Max 23.10 s
+    Zeitraum 28.11. 21:34–21:41 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.52 s, Min 0.23 s, Max 0.56 s je Suche
+    NAME_WAIT: Median 0.00 s, Min 0.00 s, Max 3.05 s je Suche
+    eigene Bremse/Abstand: Median 0.05 s, Min 0.00 s, Max 0.12 s je Suche
+    Antwort des Servers: Median 0.21 s, Min 0.10 s, Max 0.86 s je Suche
+    Nachlauf nach Antwort: Median 0.00 s, Min 0.00 s, Max 1.56 s je Suche
+    andere Arbeit: Median 0.00 s, Min 0.00 s, Max 22.78 s je Suche
+    Suchen je Ziel: Bronzene Stulpen mit Versilberung 102 (34 %) · Lederhandschuhe des Hügelwächters 99 (33 %) · Überragende Handschuhe 99 (33 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 10, teil 185, bewegt 4, unbekannt 82
+    Stapel- statt Stückpreis: 9 – Item 12547 eigen 205200/fremd 491648 (Alter 585/41 Min., g, Teil, Menge 3); Item 12547 eigen 205200/fremd 491648 (Alter 598/53 Min., g, Teil, Menge 3); Item 6046 eigen 205000/fremd 1590000 (Alter 163/58 Min., g, Teil, Menge 8); Item 13099 eigen 5000/fremd 12200 (Alter 163/58 Min., g, Teil, Menge 2); Item 6046 eigen 205000/fremd 1590000 (Alter 165/60 Min., g, Teil, Menge 8)
+    Teil-Scan: 185 – Item 17057 eigen 7/fremd 18 (Alter 55/13 Min., g, Teil, Menge 1322); Item 12012 eigen 4000/fremd 8850 (Alter 55/13 Min., g, Teil, Menge 75); Item 2575 eigen 140/fremd 60 (Alter 55/13 Min., g, Teil, Menge 67); Item 15124 eigen 848/fremd 3000 (Alter 57/15 Min., g, Teil, Menge 27); Item 3836 eigen 4539/fremd 9997 (Alter 57/15 Min., g, Teil, Menge 23)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 5363 eigen 400/fremd 9999 (Alter 1364/4 Min., g, Voll, Menge 1); Item 6304 eigen 100/fremd 1000 (Alter 1364/4 Min., g, Voll, Menge 1)
+    unbekannt: 4 – Item 10273 eigen 55554/fremd 149900 (Alter 112/4 Min., g, Voll, Menge 2); Item 10390 eigen 60000/fremd 170100 (Alter 112/4 Min., g, Voll, Menge 2); Item 284228 eigen 24499/fremd 400000 (Alter 112/4 Min., g, Voll, Menge 2); Item 287001 eigen 28000/fremd 89900 (Alter 112/4 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=false, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=false, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Einträge (200, neueste zuerst)
+[28.11. 21:41:08] SNIPER-RUHE Ruhemodus aus nach 353 s
+[28.11. 21:41:02] ABSATZ Item 858 · Q 756 (vollscan) · S 86.2 (measured) · S roh 86.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 8.8 · N 7.0 · kaum
+[28.11. 21:41:02] ABSATZ Item 929 · Q 647 (scan, Q gesamt) · S 159.9 (measured) · S roh 159.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.1 · N 7.0
+[28.11. 21:40:57] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 17 ms
+[28.11. 21:40:54] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 22 ms
+[28.11. 21:40:54] LANGSAM Sniper Angebote lesen: 471 Angebote (Einzel-Auktionen) · 18 ms · 0.04 ms je Angebot · 18 ms
+[28.11. 21:40:53] SNIPER-SUCHE Ziel 3483 · Angebote 200 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:40:50] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 21 ms
+[28.11. 21:40:50] LANGSAM Sniper Angebote lesen: 471 Angebote (Einzel-Auktionen) · 17 ms · 0.04 ms je Angebot · 17 ms
+[28.11. 21:40:48] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 26 ms
+[28.11. 21:40:48] LANGSAM Sniper Angebote lesen: 471 Angebote (Einzel-Auktionen) · 23 ms · 0.05 ms je Angebot · 23 ms
+[28.11. 21:40:41] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:40:30] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 19 ms
+[28.11. 21:40:25] SNIPER-SUCHE Ziel 9806 · Angebote 18 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:40:23] SNIPER-SUCHE Ziel 4247 · Angebote 471 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:40:21] SNIPER-NAME Item 9806: 3 von 20 Suchschlüsseln gelesen (gemerkt neu), zusammen 14 Angebote
+[28.11. 21:40:20] SNIPER-NAME ×7 Item 9806: Suche per Name "Überragende Handschuhe" -> 20 Ergebnisse, 20 Varianten dieses Items (Stufe/Suffix): 27/14330 ab 1499, 27/14335 ab 1499, 27/14300 ab 1499, 27/14339 ab 1499, 27/14327 ab 1500
+[28.11. 21:40:18] SYNC gesendet 2, empfangen 110, verworfen 0 · Kanal verweigert 0
+[28.11. 21:40:14] SNIPER-RUHE Speicher 795952 KB (+99384 KB in 60 s) · Suchen 50
+[28.11. 21:39:57] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:39:53] SNIPER-SUCHE Ziel 3483 · Angebote 200 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:39:23] SNIPER-SUCHE Ziel 9806 · Angebote 18 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:39:21] SNIPER-SUCHE Ziel 4247 · Angebote 481 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:39:14] SNIPER-RUHE Speicher 696568 KB (-93721 KB in 60 s) · Suchen 50
+[28.11. 21:39:13] ABSATZ Item 6657 · Q 5256 (scan, Q gesamt) · S 786.0 (measured) · S roh 786.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 6.7 · N 7.0
+[28.11. 21:39:13] ABSATZ Item 3531 · Q 0 (vollscan) · S 45.3 (measured) · S roh 45.3 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[28.11. 21:38:56] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 17 ms
+[28.11. 21:38:53] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 24 ms
+[28.11. 21:38:53] LANGSAM Sniper Angebote lesen: 487 Angebote (Einzel-Auktionen) · 22 ms · 0.04 ms je Angebot · 22 ms
+[28.11. 21:38:52] SNIPER-SUCHE Ziel 3483 · Angebote 193 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:38:49] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 21 ms
+[28.11. 21:38:49] LANGSAM Sniper Angebote lesen: 490 Angebote (Einzel-Auktionen) · 18 ms · 0.04 ms je Angebot · 18 ms
+[28.11. 21:38:28] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 18 ms
+[28.11. 21:38:22] SNIPER-SUCHE Ziel 9806 · Angebote 14 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:38:20] SNIPER-SUCHE Ziel 4247 · Angebote 501 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:38:14] SNIPER-RUHE Speicher 790289 KB (+104525 KB in 60 s) · Suchen 51
+[28.11. 21:38:02] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 18 ms
+[28.11. 21:37:51] SNIPER-SUCHE Ziel 3483 · Angebote 207 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:37:27] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 24 ms
+[28.11. 21:37:21] SNIPER-SUCHE Ziel 9806 · Angebote 14 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:37:19] SNIPER-SUCHE Ziel 4247 · Angebote 501 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:37:16] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:37:14] SNIPER-RUHE Speicher 685764 KB (-103696 KB in 60 s) · Suchen 50
+[28.11. 21:37:11] SNIPER-TAKT Abstand 2.14 s · Server nicht bereit 0.50 s, Antwort des Servers 0.61 s, Nachlauf nach Antwort 1.03 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:37:05] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:37:04] SNIPER-TAKT Abstand 2.02 s · Server nicht bereit 0.52 s, eigene Bremse/Abstand 0.11 s, Antwort des Servers 0.33 s, Nachlauf nach Antwort 1.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:37:02] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 17 ms
+[28.11. 21:37:01] SNIPER-TAKT Abstand 2.20 s · Server nicht bereit 0.52 s, Antwort des Servers 0.63 s, Nachlauf nach Antwort 1.04 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:58] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 26 ms
+[28.11. 21:36:58] LANGSAM Sniper Angebote lesen: 501 Angebote (Einzel-Auktionen) · 24 ms · 0.05 ms je Angebot · 24 ms
+[28.11. 21:36:57] SNIPER-TAKT Abstand 2.09 s · Server nicht bereit 0.52 s, Antwort des Servers 0.64 s, Nachlauf nach Antwort 0.93 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:54] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 22 ms
+[28.11. 21:36:54] LANGSAM Sniper Angebote lesen: 501 Angebote (Einzel-Auktionen) · 19 ms · 0.04 ms je Angebot · 19 ms
+[28.11. 21:36:53] SNIPER-TAKT Abstand 2.22 s · Server nicht bereit 0.55 s, Antwort des Servers 0.63 s, Nachlauf nach Antwort 1.05 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:51] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 17 ms
+[28.11. 21:36:50] SNIPER-SUCHE Ziel 3483 · Angebote 204 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:36:50] SNIPER-TAKT Abstand 2.20 s · Server nicht bereit 0.52 s, Antwort des Servers 0.62 s, Nachlauf nach Antwort 1.05 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:47] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 18 ms
+[28.11. 21:36:46] SNIPER-TAKT Abstand 2.11 s · Server nicht bereit 0.53 s, Antwort des Servers 0.53 s, Nachlauf nach Antwort 1.05 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:42] SNIPER-TAKT Abstand 2.20 s · Server nicht bereit 0.54 s, Antwort des Servers 0.62 s, Nachlauf nach Antwort 1.04 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:40] LANGSAM ×2 Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:36:35] SNIPER-TAKT Abstand 2.11 s · Server nicht bereit 0.53 s, eigene Bremse/Abstand 0.10 s, Antwort des Servers 0.42 s, Nachlauf nach Antwort 1.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:32] SNIPER-TAKT Abstand 2.24 s · Server nicht bereit 0.52 s, Antwort des Servers 0.64 s, Nachlauf nach Antwort 1.07 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:29] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:36:28] SNIPER-TAKT Abstand 2.02 s · Server nicht bereit 0.53 s, eigene Bremse/Abstand 0.11 s, Antwort des Servers 0.33 s, Nachlauf nach Antwort 1.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:26] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:36:24] SNIPER-TAKT Abstand 2.19 s · Server nicht bereit 0.52 s, Antwort des Servers 0.64 s, Nachlauf nach Antwort 1.03 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:21] SNIPER-TAKT Abstand 2.03 s · Server nicht bereit 0.53 s, Antwort des Servers 0.43 s, Nachlauf nach Antwort 1.07 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:20] SNIPER-SUCHE Ziel 9806 · Angebote 19 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:36:18] SNIPER-SUCHE Ziel 4247 · Angebote 502 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:36:17] SNIPER-TAKT Abstand 2.06 s · Server nicht bereit 0.54 s, eigene Bremse/Abstand 0.11 s, Antwort des Servers 0.54 s, Nachlauf nach Antwort 0.87 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:14] SNIPER-RUHE Speicher 789460 KB (+102236 KB in 60 s) · Suchen 49
+[28.11. 21:36:14] SNIPER-TAKT Abstand 2.22 s · Server nicht bereit 0.54 s, Antwort des Servers 0.62 s, Nachlauf nach Antwort 1.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:11] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 18 ms
+[28.11. 21:36:10] SNIPER-TAKT Abstand 2.12 s · Server nicht bereit 0.53 s, eigene Bremse/Abstand 0.10 s, Antwort des Servers 0.43 s, Nachlauf nach Antwort 1.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:36:07] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:36:03] SNIPER-TAKT Abstand 2.01 s · Server nicht bereit 0.53 s, Antwort des Servers 0.42 s, Nachlauf nach Antwort 1.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:59] SNIPER-TAKT Abstand 2.36 s · Server nicht bereit 0.42 s, Antwort des Servers 0.86 s, Nachlauf nach Antwort 1.08 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:56] SNIPER-TAKT Abstand 2.03 s · Server nicht bereit 0.51 s, Antwort des Servers 0.45 s, Nachlauf nach Antwort 1.07 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:52] SNIPER-TAKT Abstand 2.20 s · Server nicht bereit 0.53 s, Antwort des Servers 0.62 s, Nachlauf nach Antwort 1.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:49] SNIPER-SUCHE Ziel 3483 · Angebote 204 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:35:48] SNIPER-TAKT Abstand 2.24 s · Server nicht bereit 0.52 s, Antwort des Servers 0.64 s, Nachlauf nach Antwort 1.08 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:45] SNIPER-TAKT Abstand 2.21 s · Server nicht bereit 0.54 s, eigene Bremse/Abstand 0.10 s, Antwort des Servers 0.52 s, Nachlauf nach Antwort 1.05 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:41] SNIPER-TAKT Abstand 2.01 s · Server nicht bereit 0.53 s, Antwort des Servers 0.42 s, Nachlauf nach Antwort 1.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:38] SNIPER-TAKT Abstand 2.11 s · Server nicht bereit 0.54 s, Antwort des Servers 0.53 s, Nachlauf nach Antwort 1.04 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:35] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 17 ms
+[28.11. 21:35:34] SNIPER-TAKT Abstand 2.03 s · Server nicht bereit 0.53 s, Antwort des Servers 0.43 s, Nachlauf nach Antwort 1.07 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:30] SNIPER-TAKT Abstand 2.18 s · Server nicht bereit 0.53 s, Antwort des Servers 0.63 s, Nachlauf nach Antwort 1.02 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:27] SNIPER-TAKT Abstand 2.09 s · Server nicht bereit 0.43 s, eigene Bremse/Abstand 0.11 s, Antwort des Servers 0.63 s, Nachlauf nach Antwort 0.92 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:23] SNIPER-TAKT Abstand 2.19 s · Server nicht bereit 0.53 s, eigene Bremse/Abstand 0.10 s, Antwort des Servers 0.53 s, Nachlauf nach Antwort 1.03 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:19] SNIPER-TAKT Abstand 3.79 s · Server nicht bereit 0.53 s, NAME_WAIT 3.05 s, Antwort des Servers 0.21 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:19] SNIPER-SUCHE Ziel 9806 · Angebote 14 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:35:19] SNIPER-NAME Item 9806: 3 von 20 Suchschlüsseln gelesen (gemerkt neu), zusammen 14 Angebote
+[28.11. 21:35:17] SNIPER-NAME Item 9806: per Name 10 Angebote (Variante 27/14330) -> ab jetzt per Name
+[28.11. 21:35:17] SNIPER-NAME ×7 Item 9806: Suche per Name "Überragende Handschuhe" -> 20 Ergebnisse, 20 Varianten dieses Items (Stufe/Suffix): 27/14330 ab 1499, 27/14335 ab 1499, 27/14300 ab 1499, 27/14327 ab 1500, 27/14299 ab 2068
+[28.11. 21:35:16] SNIPER-NAME Item 9806: Suche mit allgemeinem Schlüssel (0/0) leer -> Suche per Name "Überragende Handschuhe" (gewartet 0.5 s)
+[28.11. 21:35:15] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 16 ms
+[28.11. 21:35:15] SNIPER-SUCHE Ziel 4247 · Angebote 500 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:35:14] SNIPER-TAKT Abstand 23.10 s · Server nicht bereit 0.23 s, Antwort des Servers 0.10 s, andere Arbeit 22.78 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[28.11. 21:35:14] SNIPER-RUHE Ruhemodus an
+[28.11. 21:35:03] ENTZAUBERWERT Item 9837 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:35:03] ABSATZ Item 9837 · Q 72 (scan, Q gesamt) · S 5.1 (market, gelernt) · S roh 9.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 14.4 · N 7.0 · kaum
+[28.11. 21:35:02] ENTZAUBERWERT Item 9796 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:35:02] ABSATZ Item 9796 · Q 44 (scan, Q gesamt) · S 7.7 (market, gelernt) · S roh 14.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.9 · N 7.0
+[28.11. 21:35:02] ENTZAUBERWERT Item 4711 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:35:02] ABSATZ Item 4711 · Q 23 (scan, Q gesamt) · S 3.9 (market, gelernt) · S roh 7.4 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 6.2 · N 7.0
+[28.11. 21:35:02] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 39 ms
+[28.11. 21:35:02] ENTZAUBERWERT Item 6613 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:35:02] ABSATZ Item 6613 · Q 38 (scan, Q gesamt) · S 5.0 (market, gelernt) · S roh 9.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 7.8 · N 7.0 · kaum
+[28.11. 21:35:02] ENTZAUBERWERT Item 9806 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:35:02] ABSATZ Item 9806 · Q 0 (vollscan) · S 12.3 (measured) · S roh 12.3 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.1 · N 1.0
+[28.11. 21:35:02] ENTZAUBERWERT Item 3719 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:35:02] ABSATZ Item 3719 · Q 51 (vollscan) · S 44.7 (measured) · S roh 44.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.2 · N 7.0
+[28.11. 21:35:01] ENTZAUBERWERT Item 4714 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:35:01] ABSATZ Item 4714 · Q 4 (vollscan) · S 4.2 (measured) · S roh 4.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.2 · N 7.0
+[28.11. 21:34:57] LANGSAM Hintergrund-Aufgabe ui-refresh · 0 Schritte · längster Schritt 16 ms bis UI_Main.lua:2088 · mit Speicherbereinigung (davon Bereinigung ~15 ms, Schritt sonst ~0.4 ms) · 19 ms
+[28.11. 21:34:56] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 38 ms
+[28.11. 21:34:56] PREISPRUEFUNG Item 10978 · Schlüssel allgemein (Stufe 20, Suffix 0, Haustier 0) · 66 Angebote · Scan 1605 Stück · 0.2 s · Antwort
+[28.11. 21:34:56] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 42 ms
+[28.11. 21:34:56] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 38 ms
+[28.11. 21:34:55] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 36 ms
+[28.11. 21:34:55] PREISPRUEFUNG Item 11134 · Schlüssel allgemein (Stufe 30, Suffix 0, Haustier 0) · 38 Angebote · Scan 2907 Stück · 0.1 s · Antwort
+[28.11. 21:34:55] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 32 ms
+[28.11. 21:34:55] LANGSAM Hintergrund-Aufgabe cache:warm-today · 0 Schritte · längster Schritt 21 ms bis Comfort.lua:847 · 24 ms
+[28.11. 21:34:55] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 26 ms
+[28.11. 21:34:54] PREISPRUEFUNG Item 10998 · Schlüssel allgemein (Stufe 20, Suffix 0, Haustier 0) · 52 Angebote · Scan 3479 Stück · 0.1 s · Antwort
+[28.11. 21:34:54] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 33 ms
+[28.11. 21:34:54] ENTZAUBERWERT Item 4247 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:34:54] ABSATZ Item 4247 · Q 0 (vollscan) · S 36.3 (measured) · S roh 36.3 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[28.11. 21:34:54] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 33 ms
+[28.11. 21:34:54] PREISPRUEFUNG Item 11139 · Schlüssel allgemein (Stufe 35, Suffix 0, Haustier 0) · 37 Angebote · Scan 726 Stück · 0.2 s · Antwort
+[28.11. 21:34:54] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 33 ms
+[28.11. 21:34:53] ENTZAUBERWERT Item 7048 · eigene Ø aus 1429 · 11083 75% × 1.52 à 475, 11082 20% × 1.51 à 1671, 11084 6% × 1.00 à 5708 · brutto 1424 · netto 1353
+[28.11. 21:34:53] ABSATZ Item 7048 · Q 0 (vollscan) · S 81.5 (measured) · S roh 81.5 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[28.11. 21:34:53] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 33 ms
+[28.11. 21:34:53] PREISPRUEFUNG Item 11135 · Schlüssel allgemein (Stufe 35, Suffix 0, Haustier 0) · 42 Angebote · Scan 584 Stück · 0.2 s · Antwort
+[28.11. 21:34:53] LANGSAM Empfänger UI_Buy.lua:1020 von ITEMINFO_LOADED · 34 ms
+[28.11. 21:34:52] ITEMINFO neue Item-Anfragen 428 (zurückgestellt 0) · je Aufgabe: - 6, cache:warm 1, ledger:index 296, ui-refresh 125
+[28.11. 21:34:52] SUCHEN Grenze erreicht: 81 in 60 s (max je Minute = 90)
+[28.11. 21:34:51] SNIPER-RUHE Ruhemodus aus nach 244 s
+[28.11. 21:34:48] SNIPER-SUCHE Ziel 3483 · Angebote 208 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:34:47] SNIPER-RUHE Speicher 754610 KB (-103961 KB in 60 s) · Suchen 82
+[28.11. 21:33:48] LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS · 20 ms
+[28.11. 21:33:48] SNIPER-SUCHE Ziel 3483 · Angebote 217 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:33:48] LANGSAM Sniper Angebote lesen: 217 Angebote (Einzel-Auktionen) · 17 ms · 0.08 ms je Angebot · 17 ms
+[28.11. 21:33:47] SNIPER-RUHE Speicher 858571 KB (+97412 KB in 60 s) · Suchen 81
+[28.11. 21:32:48] SNIPER-SUCHE Ziel 3483 · Angebote 232 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:32:47] SNIPER-RUHE Speicher 761159 KB (-98953 KB in 60 s) · Suchen 81
+[28.11. 21:32:12] SYNC-ABWEICHUNG Item 20552 · eigen 3999 (vor 166 Min.) · fremd 15000 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 1 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:12] SYNC-ABWEICHUNG Item 17187 · eigen 1599 (vor 605 Min.) · fremd 8897 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 1 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:11] SYNC-ABWEICHUNG Item 2149 · eigen 1400 (vor 166 Min.) · fremd 9000 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 1 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:10] SYNC-ABWEICHUNG Item 17061 · eigen 42549 (vor 166 Min.) · fremd 249064 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 2 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:09] SYNC-ABWEICHUNG Item 2208 · eigen 2000 (vor 166 Min.) · fremd 109900 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 2 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:08] SYNC-ABWEICHUNG Item 12547 · eigen 205200 (vor 605 Min.) · fremd 491648 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 3 · Stück/Stapel Stapelpreis · Variante - · Version nicht übertragen · Ursache stapel
+[28.11. 21:32:08] SYNC-ABWEICHUNG Item 6125 · eigen 800 (vor 166 Min.) · fremd 4500 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 3 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:08] SYNC-ABWEICHUNG Item 4576 · eigen 1300 (vor 166 Min.) · fremd 3000 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 3 · Stück/Stapel Stapelpreis · Variante - · Version nicht übertragen · Ursache stapel
+[28.11. 21:32:08] SYNC-ABWEICHUNG Item 2653 · eigen 76 (vor 605 Min.) · fremd 800 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 3 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:08] SYNC-ABWEICHUNG Item 2020 · eigen 50000 (vor 166 Min.) · fremd 14555 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 3 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:08] SYNC-ABWEICHUNG Item 1370 · eigen 5555 (vor 605 Min.) · fremd 1900 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 3 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:08] SYNC-ABWEICHUNG Item 839 · eigen 1349 (vor 605 Min.) · fremd 5000 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 3 · Stück/Stapel Stapelpreis · Variante - · Version nicht übertragen · Ursache stapel
+[28.11. 21:32:07] SYNC-ABWEICHUNG Item 287006 · eigen 32593 (vor 166 Min.) · fremd 71092 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 4 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:06] SYNC-ABWEICHUNG Item 15807 · eigen 22500 (vor 166 Min.) · fremd 10000 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 4 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:32:06] SYNC-ABWEICHUNG Item 15019 · eigen 1000 (vor 166 Min.) · fremd 3900 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 4 · Stück/Stapel Stapelpreis · Variante - · Version nicht übertragen · Ursache stapel
+[28.11. 21:32:06] SYNC-ABWEICHUNG Item 14654 · eigen 4280 (vor 166 Min.) · fremd 47072 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 4 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:51] SYNC-ABWEICHUNG Item 14248 · eigen 4300 (vor 165 Min.) · fremd 9949 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 6 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:48] SYNC-ABWEICHUNG Item 279537 · eigen 300 (vor 165 Min.) · fremd 998 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 8 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:47] SYNC-ABWEICHUNG Item 6046 · eigen 205000 (vor 165 Min.) · fremd 1590000 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 8 · Stück/Stapel Stapelpreis · Variante - · Version nicht übertragen · Ursache stapel
+[28.11. 21:31:47] SYNC-ABWEICHUNG Item 5783 · eigen 5288 (vor 165 Min.) · fremd 13387 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 8 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:47] SNIPER-RUHE Speicher 860112 KB (+53021 KB in 60 s) · Suchen 81
+[28.11. 21:31:47] SNIPER-SUCHE Ziel 3483 · Angebote 232 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:31:45] SYNC-ABWEICHUNG Item 14782 · eigen 5000 (vor 605 Min.) · fremd 14999 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 10 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:43] SYNC-ABWEICHUNG Item 15541 · eigen 9962 (vor 165 Min.) · fremd 4062 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 11 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:43] SYNC-ABWEICHUNG Item 14435 · eigen 3997 (vor 165 Min.) · fremd 13400 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 11 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:28] SYNC-ABWEICHUNG Item 14899 · eigen 8800 (vor 165 Min.) · fremd 19099 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 17 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:27] SYNC-ABWEICHUNG Item 16044 · eigen 37000 (vor 165 Min.) · fremd 14900 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 18 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:24] SYNC-ABWEICHUNG Item 2682 · eigen 200 (vor 165 Min.) · fremd 600 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 20 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:23] SYNC-ABWEICHUNG Item 8345 · eigen 13000 (vor 165 Min.) · fremd 52498 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 21 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:21] SYNC-ABWEICHUNG Item 7740 · eigen 1070 (vor 165 Min.) · fremd 370 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 23 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:20] SYNC-ABWEICHUNG Item 5568 · eigen 7 (vor 165 Min.) · fremd 49 (vor 60 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 24 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:19] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[28.11. 21:31:17] SYNC-ABWEICHUNG Item 15513 · eigen 1400 (vor 165 Min.) · fremd 3792 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 28 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:16] SYNC-ABWEICHUNG Item 2966 · eigen 14900 (vor 165 Min.) · fremd 2500 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 29 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:14] SYNC-ABWEICHUNG Item 10088 · eigen 4100 (vor 165 Min.) · fremd 9899 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 32 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:10] SYNC-ABWEICHUNG Item 3836 · eigen 4539 (vor 165 Min.) · fremd 9995 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 38 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:09] SYNC-ABWEICHUNG Item 2894 · eigen 1800 (vor 985 Min.) · fremd 5000 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 40 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:04] SYNC-ABWEICHUNG Item 264092 · eigen 103 (vor 165 Min.) · fremd 1500 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 50 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:31:01] SYNC-ABWEICHUNG Item 264230 · eigen 19898 (vor 165 Min.) · fremd 9900 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 58 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:30:57] SYNC-ABWEICHUNG Item 12012 · eigen 4000 (vor 165 Min.) · fremd 8955 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 76 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:30:57] SYNC-ABWEICHUNG Item 264073 · eigen 99 (vor 165 Min.) · fremd 2100 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 78 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:30:56] SYNC-ABWEICHUNG Item 6344 · eigen 1939 (vor 165 Min.) · fremd 800 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 79 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:30:47] SYNC-ABWEICHUNG Item 264140 · eigen 590 (vor 164 Min.) · fremd 188 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 113 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:30:47] SNIPER-RUHE Ruhemodus an
+[28.11. 21:30:46] SNIPER-RUHE Ruhemodus aus nach 25 s
+[28.11. 21:30:46] SYNC-ABWEICHUNG Item 264125 · eigen 2 (vor 164 Min.) · fremd 6 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 124 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[28.11. 21:30:46] SNIPER-SUCHE Ziel 3483 · Angebote 232 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[28.11. 21:30:45] LANGSAM Empfänger Buy.lua:1126 von BROWSE_RESULTS · 81 ms
+[28.11. 21:30:45] LANGSAM Empfänger Buy.lua:1126 von BROWSE_RESULTS · 82 ms
+[28.11. 21:30:44] SYNC-ABWEICHUNG Item 2871 · eigen 188 (vor 164 Min.) · fremd 499 (vor 59 Min.) · Weg g · Absender #1g0imfd · Teil-Scan · Menge 173 · Stück/Stapel Stückpreis · Variante - · Version nicht übertragen · Ursache teil
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
