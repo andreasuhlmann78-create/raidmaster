@@ -50,7 +50,17 @@ function M_GetWidth() return 140 end
 function M_GetCenter() return 0, 0 end
 function M_GetFrameLevel() return 1 end
 function M_GetEffectiveScale() return 1 end
-function M_GetPoint() return "CENTER", nil, "CENTER", 0, 0 end
+-- 0.9.70 (T268 Reihenfolge Klick-Raster): letzter Ankerpunkt wird gemerkt
+function M_SetPoint(self, p, rel, rp, x, y)
+  if type(rel) ~= "table" then x, y, rel, rp = rel, rp, nil, p end
+  self._pt = { p, rel, rp or p, x or 0, y or 0 }
+end
+function M_ClearAllPoints(self) self._pt = nil end
+function M_GetPoint(self)
+  local t = self and self._pt
+  if t then return t[1], t[2], t[3], t[4], t[5] end
+  return "CENTER", nil, "CENTER", 0, 0
+end
 function M_GetText() return "" end
 function M_GetName(self) return self._name end
 function CreateFrame(kind, name, parent, template)
