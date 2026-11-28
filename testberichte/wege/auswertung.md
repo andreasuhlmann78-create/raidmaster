@@ -4,10 +4,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1607, Knoten 1121, zusammenhängende Teile 10
+- Wegstücke 1612, Knoten 1121, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1017 Knoten, Bereich 35–67 / 8–75
-  - Teil 2: 64 Knoten, Bereich 46–59 / 84–98
+  - Teil 2: 64 Knoten, Bereich 46–60 / 84–98
   - Teil 3: 14 Knoten, Bereich 44–46 / 57–60
   - Teil 4: 8 Knoten, Bereich 34–37 / 42–44
   - Teil 5: 5 Knoten, Bereich 46–48 / 44–44
@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4022, Knoten 1534, zusammenhängende Teile 27
+- Wegstücke 4032, Knoten 1534, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1466 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -114,7 +114,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 193, Knoten 429, zusammenhängende Teile 8
+- Wegstücke 194, Knoten 429, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 368 Knoten, Bereich 3–57 / 32–93
   - Teil 2: 18 Knoten, Bereich 28–30 / 57–65
@@ -127,7 +127,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2221, Knoten 1243, zusammenhängende Teile 18
+- Wegstücke 2228, Knoten 1243, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1200 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
@@ -233,14 +233,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2739, Knoten 1134, zusammenhängende Teile 1
+- Wegstücke 2758, Knoten 1134, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 168, Knoten 688, zusammenhängende Teile 6
+- Wegstücke 170, Knoten 688, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 452 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
@@ -333,7 +333,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2047, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2057, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -363,7 +363,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1068, Knoten 799, zusammenhängende Teile 8
+- Wegstücke 1081, Knoten 799, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 751 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 16 Knoten, Bereich 11–21 / 17–35
@@ -396,9 +396,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3326, Knoten 1180, zusammenhängende Teile 3
+- Wegstücke 3342, Knoten 1186, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1178 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1184 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4
@@ -1007,3 +1007,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 2055 | 1458 | 48.8,69.3 -> 48.5,69.7 | 0.5 % | klein |
 | 15350 | 1458 | 58.3,97.9 -> 58.0,97.7 | 0.4 % | klein |
 | 2399 | 1424 | 63.8,20.8 -> 63.7,20.8 | 0.1 % | klein |
+| 988 | 1435 | 48.7,55.6 -> 48.5,55.5 | 0.2 % | klein |
+| 3026 | 1456 | 50.7,53.1 -> 51.3,52.9 | 0.6 % | klein |
+| 3399 | 1454 | 57.4,54.0 -> 57.6,53.7 | 0.4 % | klein |
+| 4556 | 1458 | 61.5,41.8 -> 61.6,41.3 | 0.5 % | klein |
+| 4609 | 1458 | 50.9,74.6 -> 51.4,74.4 | 0.5 % | klein |
+| 6522 | 1458 | 54.8,76.3 -> 54.5,76.6 | 0.4 % | klein |
+| 6986 | 1454 | 59.5,36.6 -> 59.5,36.7 | 0.1 % | klein |
+| 8125 | 1446 | 52.6,28.1 -> 52.6,28.1 | 0.0 % | klein |
+| 11835 | 1458 | kein Ort im Datenpaket -> 46.6,71.9 | - | fehlt im Datenpaket |
+| 12807 | 1435 | 48.6,55.3 -> 48.5,55.4 | 0.1 % | klein |
+| 270038 | 1458 | kein Ort im Datenpaket -> 49.0,69.8 | - | fehlt im Datenpaket |
