@@ -8040,3 +8040,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     - AHS-SN-RUHE2 NIEDRIG: nach "Ruhemodus aus nach 244 s" (21:34:51, Ziele bearbeitet) ruht der Sniper 23 s ("andere Arbeit 22,78 s":
       428 Item-Anfragen, ledger:index 296, ui-refresh 125, Preisprüfung, Entzauberwert). Belegen, ob das nötig ist; sonst Sniper zuerst.
     - Hinweis (Messung, kein Befund): Speicher beim Snipen +/- ~100 MB je 60 s (SNIPER-RUHE-Zeilen) – Müll je Suche; mit LAG3 mitprüfen.
+
+>>> REIHENFOLGE (Entscheid des Nutzers 28.11. 21:49, Supervisor 21:52): Wechsel-Verhalten bleibt wie es ist. Jetzt umsetzen, eine Version:
+    1. AHS-PERF-BRW1 HOCH (Buy.lua:1126 BROWSE_RESULTS 46–82 ms, UI_Buy.lua:1020 ITEMINFO_LOADED bis 42 ms)
+    2. AHS-SN-BIG1 (grosse Ziele ~2,1 s je Suche)  3. AHS-SN-LAG3 (Einlesen 16–26 ms)  4. AHS-SN-RUHE2 (23 s Pause nach Ziel-Bearbeitung)
+    Danach Spieltest des Nutzers (gleicher Ablauf wie Messung 21:34: 1 Ziel, dann 3 Ziele, je 3 Min., /ahs protokoll + /reload).
+    Masterplan ruht weiter bis zur Sniper-Abnahme.
