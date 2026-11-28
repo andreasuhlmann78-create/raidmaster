@@ -1,0 +1,26 @@
+Version 0.9.70 – Testversion NUR in announce/ (DL-ABN): announce/buffsentinel__buffsentinel-0.9.70.BuffSentinel.zip,
+md5 e8d00d3546e03b31e952ddb8b328640a. download/ unverändert (0.9.69, angenommen). Umgesetzt, zur Prüfung.
+Grundlage: Auftrag BS-RASTER1 (Entscheid des Nutzers 28.11. 19:35) + Messergebnis BS-M1-b (Supervisor 19:45: Auren im Kampf gesperrt).
+
+1. Ohne Entwicklermodus einschaltbar – belegt:
+   - Option "dispel.foreverGrid" (Optionen > Anzeige) ohne "dev = true"; sichtbar nur in WoW Forever und nur für Klassen mit Reinigungszauber
+     (BS:ResolveDispelSpells(true) nicht leer: Priester, Druide, Schamane, Paladin, Magier). Standard AUS (bis T270), gespeicherter Schlüssel gleich.
+   - Text (ST1): "Klick-Raster zum Reinigen" / Tooltip: ein Knopf je Gruppenmitglied …, im Kampf zeigt das Spiel Addons nicht, wer betroffen ist –
+     das zeigen die Blizzard-Gruppenrahmen, BuffSentinel zaubert nie selbst. Seite Reinigen: Satz "nur im Entwicklermodus" entfernt.
+   - Keine Markierung im Kampf (BS-M1-b belegt: nicht möglich). Hinweiszeile im Kampf und Mausover-Makros bleiben.
+   - T268 (g): Option ohne Entwicklermodus sichtbar für Priester und Magier, unsichtbar für Krieger und Schurke; T272 (keine Entwicklerwörter) OK.
+2. Nr. 4 Reihenfolge wie die Blizzard-Rahmen: Gruppe = Spieler, party1–4 (wie bisher). Schlachtzug = eine Reihe je BELEGTER Untergruppe, aufsteigend,
+   ohne leere Reihen (vorher: Reihe = Untergruppen-Nummer, also Lücken), darin nach Raid-Nummer; GetRaidRosterInfo über BS.API (prüfbar).
+   T268 (h): Untergruppen 1,1,3,3,3,4,1 -> 3 Reihen, gleicher Abstand, raid7 in Reihe 1. GEGENPROBE (Mutation: Reihe = Untergruppen-Nummer) ->
+   T268 FEHLER "order". Grösse der Knöpfe unverändert (nicht wie Blizzard – Verdacht: Blizzard-Rahmen sind breiter; nicht gemessen, nichts geändert).
+   Nr. 5/6 nicht gemacht (eigener Entscheid).
+3. T270 / Prüfliste: Punkt "RASTER" (Forever: Klick-Raster zum Reinigen) ERSETZT "OPT" (Optionen am Bild), weil die Liste höchstens 14 Punkte fasst
+   (gemeinsames Fenster, ROWS = 14). Begründung: "Mithelfen"/Optionen hat der Nutzer am 27.11. 11:18 im Spiel gesehen (ST1 B abgenommen); falls die
+   Prüfung OPT weiter braucht, bitte melden – dann nehme ich einen anderen Punkt heraus. T270 (Client-Anleitung) Text angepasst.
+   Messfrage BS-M1-b: NEU je Kampf "blizzMax" – Blizzard-Gruppenrahmen bei jedem UNIT_AURA der Gruppe angesehen (höchstens 1× je Sekunde), das Höchste
+   gemerkt: "Proben n · höchstens mit Debuff x · höchstens mit bannbarem Debuff y". Im T270-Kampf (sicher ein bannbarer Debuff) heisst dann
+   y > 0: Blizzard-Rahmen zeigen ihn (nur Addons können Auren nicht lesen); y = 0: auch die Rahmen-Anzeige ist für Addons nicht erkennbar.
+   Inhalt von UNIT_AURA ("harmful") bleibt geschützt (384× belegt) – dafür gibt es keinen lesbaren Weg. T269 prüft blizzMax mit.
+4. Standard EIN für Reinigungsklassen erst nach bestandenem T270 und Annahme – nicht in dieser Version.
+NIEDRIG aus der Abnahme 27.11.: "Namen: auch Fremde" -> "Namen mit Fremden teilen" (28-Zeichen-Grenze T260; Tooltip erklärt Gilde/Gruppe).
+Belege: Nachbau 8/8 PASS (250 forever), Attrappe merkt jetzt SetPoint (T51 grün, aus der Liste der erwarteten Abweichungen); addon_check OK.
