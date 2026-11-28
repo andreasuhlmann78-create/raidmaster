@@ -114,7 +114,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 39, Knoten 257, zusammenhängende Teile 1
+- Wegstücke 69, Knoten 294, zusammenhängende Teile 2
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 290 Knoten, Bereich 3–56 / 32–93
+  - Teil 2: 4 Knoten, Bereich 23–24 / 52–54
 
 ## Tirisfal (1420)
 
@@ -318,7 +321,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 510, Knoten 329, zusammenhängende Teile 1
+- Wegstücke 524, Knoten 329, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 60.3,23.5, aber 28× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -387,7 +390,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3314, Knoten 1179, zusammenhängende Teile 3
+- Wegstücke 3318, Knoten 1179, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1177 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
@@ -415,9 +418,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Flusslande (2548)
 
-- Wegstücke 4420, Knoten 2660, zusammenhängende Teile 13
+- Wegstücke 4428, Knoten 2661, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 2599 Knoten, Bereich 16–88 / 15–97
+  - Teil 1: 2600 Knoten, Bereich 16–88 / 15–97
   - Teil 2: 15 Knoten, Bereich 88–89 / 26–32
   - Teil 3: 6 Knoten, Bereich 58–58 / 32–33
   - Teil 4: 6 Knoten, Bereich 79–80 / 30–32
