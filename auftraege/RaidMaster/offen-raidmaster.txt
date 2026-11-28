@@ -1142,3 +1142,4 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     gemeinsame GoldSentinelDev (Dev:IsDev(), Konto-Prüfsumme – keine Namen im Code/Repo). Für alle anderen bleibt alles wie heute (Schalter
     markerBar, Leiste ortsunabhängig), sie sehen die neue Auswahl nicht. Beim Nutzer Standard "immer". Tests zusätzlich: IsDev aus -> Verhalten
     und Optionen exakt wie die alte Version (Gegenprobe).
+    ERLEDIGT 20:15: Rechner B lädt mit Uploader 2.3.30 hoch (Upload 28.11. 20:11, Aktivität sicherung+main 19:12:04Z/05Z, stand.json "uploader": "2.3.30", 11 Dateien). Ab jetzt bleiben Bs Daten erhalten und stabile Addons aus download/ werden automatisch installiert. Überwachung beendet.
