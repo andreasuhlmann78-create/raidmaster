@@ -1,14 +1,14 @@
 # BuffSentinel – Stand der Sitzung
 
 ## Stand 28.11.2026 22:15 · Version 0.9.71 (Testversion nur announce/, md5 96c5255d…)
-download/ = 0.9.69 (angenommen). 0.9.70 BS-RASTER1 (ungeprüft), 0.9.71 BS-TIMER1 Schritt 1 Messung (src.cast je Kampf, m1.buffDur).
+download/ = 0.9.70 (angenommen 22:15, md5 e8d00d35…). 0.9.70 BS-RASTER1 (Code angenommen, T270 offen), 0.9.71 BS-TIMER1 Schritt 1 Messung (src.cast je Kampf, m1.buffDur).
 Bericht 2026-11-28 …-0.9.71-bs-timer1-messung.txt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.70/0.9.71 abwarten; nach ANGENOMMEN: prom.sh <v> (download/, md5 gleich, README).
+1. Prüfung 0.9.71 abwarten; nach ANGENOMMEN: prom.sh 0.9.71 (download/, md5 gleich, README).
 2. T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
 2b. BS-TIMER1: Messung "cast" (Zauber-ID im Kampf lesbar?) + buffDur aus Daten auswerten; NUR wenn lesbar: Schritt 2 (Zähler, Symbol wie echter
    Buff, Meldung bei Ablauf + Wiederholung, Tooltip "geschätzt", Tod setzt zurück, ≤1 ms, Tests + Gegenprobe, Ingametest Krieger).
