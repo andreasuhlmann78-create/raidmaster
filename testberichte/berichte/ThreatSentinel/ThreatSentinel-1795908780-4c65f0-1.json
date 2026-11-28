@@ -1,0 +1,31 @@
+{
+ "addon": "ThreatSentinel",
+ "counts": {},
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 45,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [
+  {
+   "count": 174,
+   "msg": "Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel')",
+   "nur_zaehler": true,
+   "version": "2.5.31",
+   "vorher": 130,
+   "wo": "Lua"
+  }
+ ],
+ "f": 1,
+ "id": "ThreatSentinel-1795908780-4c65f0-1",
+ "kind": "fehler",
+ "time": 1795908780,
+ "version": "2.5.31"
+}

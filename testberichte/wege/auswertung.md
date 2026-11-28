@@ -83,9 +83,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Alteracgebirge (1416)
 
-- Wegstücke 258, Knoten 574, zusammenhängende Teile 10
+- Wegstücke 261, Knoten 576, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 417 Knoten, Bereich 9–58 / 50–87
+  - Teil 1: 419 Knoten, Bereich 9–58 / 50–87
   - Teil 2: 48 Knoten, Bereich 22–31 / 20–33
   - Teil 3: 41 Knoten, Bereich 21–36 / 8–27
   - Teil 4: 38 Knoten, Bereich 16–22 / 88–93
@@ -160,9 +160,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Silberwald (1421)
 
-- Wegstücke 620, Knoten 907, zusammenhängende Teile 9
+- Wegstücke 633, Knoten 912, zusammenhängende Teile 9
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 736 Knoten, Bereich 34–80 / 5–74
+  - Teil 1: 741 Knoten, Bereich 34–80 / 5–74
   - Teil 2: 119 Knoten, Bereich 55–65 / 57–78
   - Teil 3: 17 Knoten, Bereich 55–58 / 45–50
   - Teil 4: 11 Knoten, Bereich 58–61 / 8–14
@@ -333,7 +333,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2057, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2060, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -358,7 +358,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 852× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 869× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
