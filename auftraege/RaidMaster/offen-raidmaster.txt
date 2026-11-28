@@ -1129,3 +1129,12 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     14b487a (der nächste Upload eines aktuellen Uploaders setzt main wieder auf sicherung, Bs Stand wäre sonst weg). Nutzer informiert,
     Prüfschritte an B: Fenstertitel "Uploader 2.3.30"? richtiger Ordner/Verknüpfung? alle Dateien der Zip ersetzt?
     Nachprüfung 19:58: kein weiterer Upload von Rechner B; main um 19:48 wie erwartet auf sicherung zurückgesetzt (Bs Stand nur noch im Zweig nachlieferung-rechner-b-2026-11-28). Weiter alle 15 Min. bis 21:00.
+
+>>> AUFTRAG RM-MB1 MITTEL – Symbolleiste je Ort (Entscheid des Nutzers 28.11. 20:09, Supervisor 20:12):
+    Heute (Markers.lua M.UpdateBar): Leiste sichtbar = C().markerBar and M.IsMarkerLead() – ortsunabhängig.
+    Neu: Einstellung "Symbolleiste zeigen: immer / nur in Instanzen / aus" (ersetzt den Schalter markerBar; alte Werte übernehmen:
+    true -> "immer", false -> "aus"). STANDARD "immer" (Entscheid). "nur in Instanzen" = IsInInstance() mit Typ party/raid; neu prüfen bei
+    PLAYER_ENTERING_WORLD und ZONE_CHANGED_NEW_AREA. Bedingung Leiter/Co-Leiter (M.IsMarkerLead) bleibt. Forever: sichere Knöpfe – im Kampf
+    nicht zeigen/verstecken, über M.pendingBar nach dem Kampf nachholen (wie heute). Texte EN/DE (alle Locales), CHANGELOG EN/DE.
+    Tests: Nachbau je Modus × (Instanz ja/nein) × (Leiter ja/nein) × (Kampf ja/nein -> nachgeholt), Gegenprobe alte Version, Umstellung alter
+    Einstellung. Version zuerst nur announce/ (DL-ABN).

@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 20:09 | RaidMaster Symbolleiste (Schlachtzugsymbole): neue Einstellung "immer / nur in Instanzen / aus" – Standard: "immer" | Auftrag RM-MB1: Einstellung bauen, Standard "immer" (wie heute); "nur in Instanzen" zeigt die Leiste nur in Dungeon/Schlachtzug; Bedingung Leiter/Co-Leiter bleibt. |
 | 19:35 | BuffSentinel Klick-Raster (nach Messung BS-M1-b: Debuffs im Kampf in Forever nicht lesbar): "ok bringen … wenn es fertig ist, sag es mir" | Raster fertig machen und für Forever bringen (ohne Markierung, ehrlicher Hinweis auf Blizzard-Rahmen, Mausover-Makros). Standard EIN erst nach bestandenem Ingametest T270 (Entscheid 24.11.). Supervisor meldet dem Nutzer, sobald es bereit ist. |
 | 19:28 | AHSentinel: "Sniper hat Prio" (nach Befunden AHS-SN-TAKT2 Rückfall Suchtakt und AHS-SN-RASTE1 Massenkauf-Anzeige) | AHS arbeitet zuerst NUR am Sniper (TAKT2, RASTE1, Rest SN-UX1 4), bis der Nutzer ihn im Spiel abnimmt; Masterplan und 2b-Rest ruhen bis dahin. |
 | 14:00 | ThreatSentinel nach TS-M1 (Bedrohung in Forever nur als Stufe 0–3 lesbar, Prozent/Abstand/Kampflog geschützt): "3" = weiter messen | Kein Umbau jetzt. Messung TS-M1 läuft weiter (auch Schlachtzug, andere Instanzen/Rollen); Umbau-Entscheid erst nach mehr Daten (Auftrag TS-M1-c). |
