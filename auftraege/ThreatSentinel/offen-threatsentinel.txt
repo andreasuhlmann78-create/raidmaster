@@ -638,3 +638,21 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Ziel: mindestens je 10 Kämpfe als Tank und als DD in Instanz, dazu Schlachtzug sobald möglich. Ändert sich der Zugriff (z. B. nach einem
     Client-Update, Build ≠ 71139), sofort eine Zeile "ZUGRIFF GEÄNDERT" im Protokoll. Dazu die Deutung des Kampfs 13:45 (sit=nil, Gruppe 3).
     Kein Code für die Anzeige ändern, bis der Nutzer entscheidet.
+
+>>> BEFUND TS-M1-ERR1 HOCH (Lua-Fehler bei allen Spielern, im Kampf) – Bild Nutzer 28.11. 20:14 (Krieger Tank, Kral von Razorfen, 2.5.31),
+    Supervisor 21:16:
+    "Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel')",
+    Count 2. Stack: ReadPlate (313) < FightPass (338) < Messung.lua:364.
+    Ursache (Code 2.5.31, gelesen): M1:ReadPlate – pcall(API.UnitIsUnit, e.unit.."target", "player") liefert in Forever manchmal einen
+    GESCHÜTZTEN Wahrheitswert (Messung selbst: tMe=g 11×). Zeile 313 "local me = okU and isMe or nil" testet ihn mit "and/or" -> Fehler.
+    ns.IsSecret(me) wird erst in Zeile 314 geprüft – zu spät.
+    Folge: m1Collect ist Standard EIN (Core.lua:40) und 2.5.31 liegt in download/ -> JEDER Spieler mit Namensplaketten kann diesen Fehler im
+    Kampf bekommen (Fenster "Lua-Fehler" mitten im Dungeon). Der Fehler entsteht im Messcode, nicht in der Anzeige.
+    Auftrag (vor allem anderen, auch vor TS-M1-c):
+    1. Jeden Wert aus pcall/API, der geschützt sein kann, ZUERST mit ns.IsSecret prüfen, bevor er in and/or/if/not/== landet – in
+       ReadPlate (isMe, shown) und im ganzen Messung.lua (alle Stellen suchen, Liste im Bericht mit Datei:Zeile).
+    2. Messcode komplett in Fehlerschutz: ein Fehler in der Messung darf NIE ein Lua-Fehler-Fenster erzeugen (z. B. M1:FightPass in pcall,
+       Fehler nur zählen + 1 Zeile im Protokoll, Messung für die Sitzung abschalten).
+    3. Nachbau mit geschütztem Wert für UnitIsUnit (Mock: issecretvalue -> true, boolescher Test wirft) + Gegenprobe 2.5.31 (muss rot sein).
+    4. Neue Version zuerst announce/, nach Annahme SOFORT nach download/ (ersetzt die fehlerhafte 2.5.31 bei allen Mitspielern).
+    Bis dahin: Hinweis an den Nutzer – die Messung lässt sich in den Optionen (Mithelfen) ausschalten.
