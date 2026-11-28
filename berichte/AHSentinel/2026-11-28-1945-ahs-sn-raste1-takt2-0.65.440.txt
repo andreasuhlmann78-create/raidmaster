@@ -35,3 +35,5 @@ Projekt-Sitzung AHSentinel, 28.11.2026
 
 TESTS: s353 (Messung), s354 neu. Sniper-Satz 36 Szenarien: 34 PASS (s1/s4 rot wie in fail439). FULL 0.65.440 folgt allein.
 addon_check AHSentinel-0.65.440.zip: OK.
+
+NACHTRAG 28.11. 20:36: FULL 0.65.440 allein: 364 PASS / 69 FAIL. Neu rot gegen 0.65.439: s264_pd7_portions (Bild 41,7 ms > 16) und s272_testroutine_alles (Zeitüberschreitung). Beide allein wiederholt, je 2× in 0.65.439 und 0.65.440: alle 8 Läufe PASS (s264 längstes Bild 0.65.440 13,3/9,8 ms, 0.65.439 11,5/7,6 ms) -> Zeitrauschen im Gesamtlauf, keine Code-Ursache (s264 misst die Verdichtung AHAnalyzerPro.lua:1717, nicht vom Sniper berührt). Sonst keine neue Rot-Stelle.
