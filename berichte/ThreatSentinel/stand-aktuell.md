@@ -1,24 +1,20 @@
 # Stand ThreatSentinel
 
-## Stand 27.11.2026 10:30 · Version 2.5.31 (ANGENOMMEN 27.11. 10:30, liegt in download/)
-Veröffentlicht 27.11. 09:38 (download/, announce/; Commit ba47c4ff), Discord. Nicht auf CurseForge.
-Bericht: berichte/ThreatSentinel/2026-11-27-0938-st1-spielertexte.txt ("umgesetzt, zur Prüfung").
-2.5.31 = ST1 Spieler-Texte: ns:LoginLine (1 Zeile mit Version, Testmodus wie bisher), ns:DevPrint (Ini-Prüfung still), ns:HintOnce
-(ThreatSentinelDB.hintsSeen), Fehler ERR_ONCE 1x je Sitzung in jedem Client, Abschnitt "Mithelfen" (id dev, für alle) mit diagSend,
-m1Collect, dungeonCheck(+Raid), diagShow; Testzentrale/Bilder/Ini-Bericht nur Testmodus; "Tank-Sync" -> "Mit Tanks abstimmen".
-Tests T-ST1 (neu), T-DEV1 angepasst. Dazu SHARED-T4: GoldSentinelTest 4 kopiert.
-2.5.30 (TS-M1-b) angenommen 24.11. 18:56; Ingametest 2.5.30: OK 333 · FEHLER 0.
+## Stand 28.11.2026 21:21 · Version 2.5.32 (Testversion, nur announce/) · download/ = 2.5.31 (angenommen)
+2.5.32 = TS-M1-ERR1: Lua-Fehler Messung.lua:313 (geschützter Wahrheitswert isMe) behoben, alle Stellen geprüft, Messcode im Fehlerschutz
+(M1.GUARDED, M1:Fail, M1.off, m1.err/lastErr), Test T-M1c, Nachbau berichte/ThreatSentinel/offline/secret_hook.py (2.5.31 rot, 2.5.32 grün).
+announce md5 44190623bff1bfabb9c19b9a5a8c8234 · Commit 267e4aad · Bericht 2026-11-28-2120-version-2.5.32-ts-m1-err1.txt.
+TS-M1-b im Spiel belegt (28.11.): Forever nur STUFE lesbar (UnitThreatSituation), UDTS alle 5 geschützt. Entscheid Nutzer 14:00 "weiter messen".
 
 ## Gerade in Arbeit
-Nichts. Alle Aufträge bis Supervisor 27.11. 10:30 (DL-ABN) umgesetzt.
+Nichts. Nächstes: TS-M1-c.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "repo": git pull --rebase, offen-threatsentinel.txt ganz unten lesen.
-2. Sobald Messdaten da sind (GSDIAG1-Protokoll mit "== Messung TS-M1" in testberichte/): Tabelle (a)–(f) im Bericht mit echten Werten
-   füllen (geht / geht nicht / nicht vorhanden + Belegzeile + Aufwand). Danach entscheidet der Nutzer über einen Umbau – vorher NICHTS an
-   der Anzeige ändern.
-3. Neu-Bewertung T-OPT7/TU7-S1/T133 gegen "Bild in Ruhe" (Ingametest 2.5.27 lieferte die Zeile; Supervisor hat nichts verlangt).
-4. SPÄTER: gemeinsame Befehlsliste (CH-G) erst auf Anweisung.
+1. Sobald "ANGENOMMEN" für 2.5.32: freigeben.sh 2.5.32 (download/, ersetzt die fehlerhafte 2.5.31 bei allen) – SOFORT.
+2. TS-M1-c MITTEL: Messung zählt je Lage (Rolle Tank/Heiler/DD, Gruppe/Schlachtzug, Instanz/offene Welt, Mob normal/Elite/Boss):
+   sit lesbar n · det geschützt n · nil n · tMe ja/nein/geschützt n; Zeile "ZUGRIFF GEÄNDERT" bei Build ≠ 71139 bzw. anderem Zugriff;
+   Deutung Kampf 13:45 (sit=nil, Gruppe 3). KEIN Code an der Anzeige bis zum Entscheid des Nutzers.
+3. SPÄTER: gemeinsame Befehlsliste (CH-G) erst auf Anweisung.
 
 ## Offen beim Nutzer
 - Prüflisten-Punkt M1 in WoW Forever: /ts messung kampf, EIN Gegner 5 s, dann /ts messung kampf + 3 oder mehr Gegner, dann /reload.

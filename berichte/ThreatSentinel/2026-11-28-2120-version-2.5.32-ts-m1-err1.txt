@@ -1,0 +1,35 @@
+BERICHT ThreatSentinel 2.5.32 – 28.11.2026 21:20 – TS-M1-ERR1 HOCH
+Projekt: ThreatSentinel · Version 2.5.32 · Status: umgesetzt, zur Prüfung
+Veröffentlicht: NUR announce/ (Discord-Testversion) nach DL-ABN: announce/threatsentinel__threatsentinel-2.5.32.ThreatSentinel.zip,
+md5 44190623bff1bfabb9c19b9a5a8c8234. download/ enthält weiter 2.5.31 – nach "ANGENOMMEN" für 2.5.32 lege ich SOFORT dieselbe Zip nach download/.
+addon_check: "## ThreatSentinel-2.5.32.zip: OK", kein FEHLER, keine WARNUNG. Commit 267e4aad.
+Bis dahin für den Nutzer: Optionen > Mithelfen > "Addon verbessern helfen" aus = keine Messung, kein Fehler.
+
+1) Ursache (bestätigt, Nachbau unten): M1:ReadPlate, 2.5.31 Messung.lua:313 "local me = okU and isMe or nil" – isMe aus
+   pcall(UnitIsUnit("…target", "player")) ist in Forever manchmal ein geschützter Wahrheitswert -> "and/or" wirft. Prüfung erst in Zeile 314.
+
+2) Alle Stellen in Messung.lua, an denen ein Wert aus pcall/API geschützt sein kann (Zeilen 2.5.32), und wie er jetzt behandelt wird:
+   - 196–203 M1:Plates: plate:IsForbidden() jetzt in pcall + ns.Safe (vorher "plate.IsForbidden and plate:IsForbidden()" -> direkt in "not");
+     namePlateUnitToken zuerst ns.IsSecret, erst dann Ersatz uf.unit (vorher "a or b" mit ungeprüftem a); UnitCanAttack über ns.Safe (schon so).
+   - 315–323 M1:ReadPlate: isMe – GEÄNDERT: "if not okU or isMe == nil … elseif ns.IsSecret(isMe) … elseif isMe" (Vergleich mit nil ist
+     erlaubt, der Wahrheitstest kommt erst nach IsSecret). shown (aggroHighlight:IsShown): schon "IsSecret vor Test" – unverändert.
+   - 537 M1:OwnPlate (Befehl): "okSh and shown and not IsSecret(shown)" -> "okSh and not ns.IsSecret(shown) and shown" (gleicher Fehler wie 313,
+     nur im Befehl /ts messung kampf).
+   - geprüft, unverändert richtig: Kind() 78 (nur == nil vor IsSecret), Bool() 104, Call() 88 (nur pcall-ok), ReadCVars 216, OnInstance 241,
+     ReadSources 283/287/297/298 (status nur ~= nil und als Argument; isMe/shown über Bool), BeginFight 353, OnCombatLog 437 (sub zuerst
+     IsSecret), PassThrough 476–499 (scaled/sit/r nur ~= nil), OwnPlate 526 (a), center() 543 (x/y zuerst IsSecret).
+3) Fehlerschutz (Schritt 2): M1.GUARDED = OnInstance, BeginFight, FightPass, EndFight, OnThreatEvent, OnCombatLog, CommandPass, Arm, Show –
+   jede in pcall (Messung.lua ab 724). Fehler: gezählt (M1.failCount, ThreatSentinelDB.m1.err, m1.lastErr = Zeit/Version/Stelle/Text),
+   EINE Zeile ns.Diag("M1-FEHLER", …) im Protokoll, Messung für die Sitzung aus (M1.off), kein Chat, kein Fehler-Fenster. /ts messung und das
+   Protokoll zeigen "MESSFEHLER n (zuletzt …)".
+4) Nachbau mit geschütztem Wert (Schritt 3) – berichte/ThreatSentinel/offline/secret_hook.py <Messung.lua>:
+   Lua 5.1 hat keinen Haken für Wahrheitstests; darum wirft ein Zeilen-Haken wie der Client, sobald in der ausgeführten Zeile eine lokale
+   Variable mit geschütztem Wert in and/or/not/if/elseif/then steht (Vergleiche ==/~=/</> und Aufruf-Argumente zählen nicht).
+   UnitIsUnit und aggroHighlight:IsShown liefern einen geschützten Wahrheitswert, UnitDetailedThreatSituation geschützte Werte, 2 Plaketten.
+   - 2.5.31 (Gegenprobe, rot): "Durchlauf false (Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value))"
+     – genau der Fehler aus dem Bild des Nutzers.
+   - 2.5.32: "Durchlauf true · geschützte Tests gefunden 0 · gespeichert: Teile aggroHighlight 2 · aggroHighlight g: g 2 | tMe g".
+   Test T-M1c (neu, Bereich U, auch im Spiel): unerwarteter Fehler mitten im Messcode -> "kein Fehler-Fenster true, aus true, gezählt 1,
+   Protokoll 1/1, gespeichert 1, Gegenprobe wirft true" (Gegenprobe = dieselbe Funktion ungeschützt über M1._raw wirft).
+   T-M1/T-M1b weiter grün. Offline alles: Forever 318/324, Era 322/328 – je 6 bekannte Nachbildungsfälle, ausserhalb 0.
+5) TS-M1-c (Zählen je Lage, "ZUGRIFF GEÄNDERT", Deutung Kampf 13:45) folgt als nächste Version – ERR1 ging vor.
