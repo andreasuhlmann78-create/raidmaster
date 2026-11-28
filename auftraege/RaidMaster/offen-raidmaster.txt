@@ -1138,3 +1138,7 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     nicht zeigen/verstecken, über M.pendingBar nach dem Kampf nachholen (wie heute). Texte EN/DE (alle Locales), CHANGELOG EN/DE.
     Tests: Nachbau je Modus × (Instanz ja/nein) × (Leiter ja/nein) × (Kampf ja/nein -> nachgeholt), Gegenprobe alte Version, Umstellung alter
     Einstellung. Version zuerst nur announce/ (DL-ABN).
+    NACHTRAG RM-MB1 (Entscheid des Nutzers 20:10, Wahl 3 "nur bei mir"): Die neue Einstellung gibt es NUR für den Nutzer. Freischaltung über das
+    gemeinsame GoldSentinelDev (Dev:IsDev(), Konto-Prüfsumme – keine Namen im Code/Repo). Für alle anderen bleibt alles wie heute (Schalter
+    markerBar, Leiste ortsunabhängig), sie sehen die neue Auswahl nicht. Beim Nutzer Standard "immer". Tests zusätzlich: IsDev aus -> Verhalten
+    und Optionen exakt wie die alte Version (Gegenprobe).
