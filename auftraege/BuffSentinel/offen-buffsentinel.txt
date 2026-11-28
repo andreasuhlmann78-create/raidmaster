@@ -773,3 +773,17 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     braucht einen Kampf, in dem sicher ein bannbarer Debuff (Gift/Krankheit/Magie) auf einem Gruppenmitglied lag. BS: im Protokoll je Kampf die
     Zahl UNIT_AURA mit "harmful" (soweit lesbar) bzw. ein Hinweis "Debuff-Ereignis gesehen ja/nein" ergänzen, damit das unterscheidbar wird.
     Entscheid zum Raster (Standard an/aus) liegt beim Nutzer – Frage gestellt.
+
+>>> AUFTRAG BS-RASTER1 HOCH – Entscheid des Nutzers 28.11. 19:35 "ok bringen … wenn es fertig ist, sag es mir" (Supervisor 19:37):
+    Klick-Raster für Forever fertig machen und bringen. Grundlage: Messung BS-M1-b (Auren im Kampf gesperrt) -> KEINE Markierung, Hinweiszeile
+    "Im Kampf: wer betroffen ist, zeigen die Blizzard-Gruppenrahmen" bleibt; Mausover-Makros zum Kopieren bleiben.
+    1. Prüfen und belegen, dass das Raster ohne Entwicklermodus einschaltbar ist (heute dev = true) – Option für alle sichtbar, Standard AUS
+       bis zum Ingametest; Text verständlich (ST1-Regeln).
+    2. Aus der Liste "was sonst noch möglich" (Bericht 24.11. 14:08) gleich mitnehmen: Nr. 4 Raster nach Untergruppen ordnen, Grösse/Reihenfolge
+       wie die Blizzard-Rahmen (Aufwand klein). Nr. 5 (Tastenbelegung) und 6 (Gegner entzaubern) NICHT – eigener Entscheid später.
+    3. Ingametest T270 mit Anleitung im Spiel (Prüfliste, Testmodus): Gruppe, ein Mitglied mit Fluch/Gift/Krankheit/Magie, Klick im und
+       ausserhalb des Kampfes -> Debuff weg, keine "Aktion blockiert", kein Lua-Fehler, Raster bleibt im Kampf unverändert (Gruppe wechselt -> "?").
+       Dazu die Messfrage aus BS-M1-b ("mit bannbarem Debuff 0" – kein Debuff oder nicht sichtbar?) in demselben Kampf beantworten.
+    4. Nach bestandenem T270 (Supervisor nimmt ab): Standard EIN für Klassen mit Reinigungszauber in Forever (Priester, Druide, Schamane,
+       Paladin, Magier) – andere Klassen sehen es nicht.
+    Bericht mit Nachbau/Tests wie üblich. Version zuerst nur announce/ (DL-ABN).
