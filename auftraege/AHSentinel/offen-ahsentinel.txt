@@ -8011,3 +8011,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     0,75 s ruhig bzw. mind. 1 s", RATE1-Zählung/Varianten 0.65.430–432, Ruhemodus-Tick, Kaufplan je Suche). Ziel: ohne Treffer wieder
     Median ≤ 0,8 s (wie 0.65.375), Halt nach Entscheid (3 s neu / 1,5 s Wiederholung), 0 Fehler, Grenze nie erreicht. Nachbau + Gegenprobe
     0.65.375, dann Messung im Spiel (SN-T2-Abschnitt in /ahs protokoll). Vor dem Masterplan, zusammen mit AHS-SN-RASTE1.
+
+>>> PRIO – Entscheid des Nutzers 28.11. 19:28: "Sniper hat Prio". AHSentinel arbeitet ab jetzt NUR am Sniper, Reihenfolge:
+    1. AHS-SN-TAKT2 HOCH (Rückfall Suchtakt 0,73 s -> 1,63 s, Ursache belegen, zurück auf ≤ 0,8 s ohne Treffer)
+    2. AHS-SN-RASTE1 HOCH (Knopf/Zeile nennen, was die Raste kauft: 38× statt 1×; Massenkauf belegen)
+    3. Rest SN-UX1 (4) Stand links zählt nach echtem Kauf hoch – im Spiel zeigen
+    Danach Abnahme im Spiel durch den Nutzer. Masterplan (Schritt 2 Rest, 2b) RUHT bis zur Abnahme. Andere HOCH-Punkte ohne Sniper-Bezug
+    (TT-DE2/LB-AH1 sind umgesetzt) warten ebenfalls.
