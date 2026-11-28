@@ -756,3 +756,20 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     "Fehler an Entwickler senden" (alle an), "Weitere (3)", "Standard". ST1 Teil B im Spiel ABGENOMMEN. Einlog-Zeile im Testmodus lang (so gewollt, Entscheid 08:54).
     NIEDRIG: "Namen: auch Fremde" ist knapp – verständlicher z. B. "Zaubernamen auch mit Spielern ausserhalb von Gilde und Gruppe teilen" (Tooltip hat es schon) –
     beim nächsten Mal.
+
+>>> BS-M1-b MESSUNG IM SPIEL BELEGT – Supervisor 28.11. 19:45, Daten Offizier A (Priester L44/45, Heiler, BuffSentinel 0.9.69, Upload 28.11. 19:28)
+    und Rechner des Nutzers (Krieger, DD, 0.9.69, 19:17). Beide Gruppe 3 (mit Druide), Forever 1.60.1 Build 16001.
+    Offizier A: 425 Kampf-Messungen (20 einzeln + 405 zusammengefasst), Kosten je Bild max 0,19 ms, über 1 ms 0 von 3834 – OK. Keine Namen.
+    ERGEBNIS (für beide Rechner gleich):
+    - Im Kampf ist JEDER Lese-Weg für Auren gesperrt: idx, idxRAID, slots, C_UnitAuras, AuraUtil.ForEachAura -> "Fehler(gesperrt)" 402 von 405
+      (je 1× lesbar, 2× nil – ausserhalb Kampf/Übergang). UnitDebuff fehlt in Forever. ShouldAurasBeSecret = true.
+    - UNIT_AURA-Ereignisse kommen (z. B. 34 je Kampf), aber ihr Inhalt (isFullUpdate/addedAuras) ist geschützt (384×).
+    - Blizzard-Gruppenrahmen: gefunden 5, gezeigt 3, "mit Debuff 0 / mit bannbarem Debuff 0" in allen Kämpfen.
+    Folgerung (belegt): In Forever kann ein Addon im Kampf NICHT erkennen, wer einen bannbaren Debuff hat. Eine automatische Markierung
+    "diesen Spieler reinigen" ist damit unmöglich (Entscheid 24.11. 13:52: Markierung nur wenn ohne eigenen Entscheid möglich -> entfällt).
+    Möglich bleibt nur Teil B: Klick-Raster (sichere Knöpfe, Klick = Zauber auf den Spieler, ohne Auto-Zauber); den Debuff sieht der Spieler an
+    Blizzards eigenen Rahmen.
+    OFFEN (zu messen): Ob "mit bannbarem Debuff 0" heisst "kein bannbarer Debuff im Kampf" oder "Blizzard-Rahmen zeigen es Addons nicht" –
+    braucht einen Kampf, in dem sicher ein bannbarer Debuff (Gift/Krankheit/Magie) auf einem Gruppenmitglied lag. BS: im Protokoll je Kampf die
+    Zahl UNIT_AURA mit "harmful" (soweit lesbar) bzw. ein Hinweis "Debuff-Ereignis gesehen ja/nein" ergänzen, damit das unterscheidbar wird.
+    Entscheid zum Raster (Standard an/aus) liegt beim Nutzer – Frage gestellt.
