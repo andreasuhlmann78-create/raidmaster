@@ -8018,3 +8018,25 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     3. Rest SN-UX1 (4) Stand links zählt nach echtem Kauf hoch – im Spiel zeigen
     Danach Abnahme im Spiel durch den Nutzer. Masterplan (Schritt 2 Rest, 2b) RUHT bis zur Abnahme. Andere HOCH-Punkte ohne Sniper-Bezug
     (TT-DE2/LB-AH1 sind umgesetzt) warten ebenfalls.
+
+>>> 0.65.440 – Supervisor 28.11. 21:50: ANGENOMMEN (Code), addon_check OK. FULL 364/69, 2 neue Rot-Stellen als Zeitrauschen belegt (8 Einzelläufe PASS).
+    - AHS-SN-TAKT2: BEFUND FALSCH – Begründung angenommen. Bestätigt durch die Messung des Nutzers heute 21:34–21:40 (0.65.440, Spiel im
+      Vordergrund 100 %): 300 Suchen, Abstand Median 0,74 s (Min 0,67), Server nicht bereit 0,52, Antwort 0,21, eigene Bremse 0,00 – gleich
+      0.65.375 (0,73). Mein Befund stützte sich auf den Mittelwert 1,63 s aus Bericht 0.65.438 (inkl. Nachlauf). TAKT2 geschlossen.
+      Eine-Ziel-Lauf: 81 Suchen/Min. (= 0,74 s) – nahe an der eigenen Grenze 90/Min. ("SUCHEN Grenze erreicht: 81 in 60 s" 21:34:52 – Text
+      "erreicht" bei 81 von 90 ist irreführend -> "nahe an der Grenze", NIEDRIG).
+    - AHS-SN-RASTE1: angenommen (Entscheid des Nutzers in der AHS-Sitzung, in entscheide.md übernommen); Stand 0/1000 richtig belegt.
+    NEU aus der Messung 21:34–21:40 (3 Ziele, 0 Treffer):
+    - AHS-SN-BIG1 MITTEL: Ziele mit vielen Angeboten kosten je Suche ~2,1 s statt 0,74 s (30 Takt-Zeilen 21:35–21:37: Nachlauf 0,92–1,08 s +
+      Antwort 0,4–0,9 s; Lederhandschuhe 4247 ~500 Angebote, Stulpen 3483 ~200). Folge: mit 3 Zielen nur 49–51 Suchen/Min. statt 81.
+      Vorschlag prüfen und belegen: Nachlauf endet, sobald alle Seiten da sind (Seitenzahl aus der ersten Antwort, 50 je Seite) statt "0,75 s
+      ruhig"; oder ab Seite 1 nur so viele Seiten lesen, bis ein Angebot über Max kommt – NUR wenn belegt ist, dass die Seiten nach Preis
+      sortiert sind (Bericht sagt: unbelegt -> erst messen, nicht raten). Ziel: grosse Ziele ≤ 1,2 s je Suche, 0 verpasste Treffer.
+    - AHS-SN-LAG3 MITTEL (Teil von SN-LAG2): "LANGSAM Empfänger Sniper.lua:4773 von SEARCH_RESULTS" 16–26 ms, 17× in 5 Min.; "Sniper Angebote
+      lesen: 501 Angebote · 24 ms". Über 16 ms je Bild – Lesen in Portionen ≤ 16 ms.
+    - AHS-PERF-BRW1 HOCH (> 40 ms): 21:30:40–45 "LANGSAM Empfänger Buy.lua:1126 von BROWSE_RESULTS" 46/47/47/48/59/66/79/81/82 ms (9× in 5 s);
+      21:34:53–56 "UI_Buy.lua:1020 von ITEMINFO_LOADED" 26–42 ms (11×, davon 42 ms). Beim Wechsel in den Einkauf/Sniper (Ziele anlegen).
+      Ursache mit Datei:Zeile belegen, in Portionen teilen. Vor dem Masterplan (Regel HOCH: Ruckeln > 40 ms).
+    - AHS-SN-RUHE2 NIEDRIG: nach "Ruhemodus aus nach 244 s" (21:34:51, Ziele bearbeitet) ruht der Sniper 23 s ("andere Arbeit 22,78 s":
+      428 Item-Anfragen, ledger:index 296, ui-refresh 125, Preisprüfung, Entzauberwert). Belegen, ob das nötig ist; sonst Sniper zuerst.
+    - Hinweis (Messung, kein Befund): Speicher beim Snipen +/- ~100 MB je 60 s (SNIPER-RUHE-Zeilen) – Müll je Suche; mit LAG3 mitprüfen.
