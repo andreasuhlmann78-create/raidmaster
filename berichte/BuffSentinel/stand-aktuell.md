@@ -1,17 +1,18 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 27.11.2026 10:27 · Version 0.9.69
-0.9.69 ANGENOMMEN (ST1, 27.11. 10:30), Abnahme im Spiel offen; liegt in download/ (einzige BS-Zip). DL-ABN umgesetzt (Bericht 2026-11-27 …-dl-abn-ablauf.txt).
-REGEL DL-ABN: neue Version zuerst NUR announce/ (Anhang …BuffSentinel.zip), download/ erst nach "ANGENOMMEN" für genau diese Version (prom.sh).
+## Stand 28.11.2026 19:43 · Version 0.9.70 (Testversion nur announce/, md5 e8d00d35…)
+download/ = 0.9.69 (angenommen). 0.9.70: BS-RASTER1 – Klick-Raster für alle sichtbar (Forever + Reinigungsklassen, Standard aus), Untergruppen
+wie Blizzard (ohne leere Reihen), Messung blizzMax je Kampf, Prüflisten-Punkt RASTER ersetzt OPT. Bericht 2026-11-28-1943-0.9.70-bs-raster1.txt.
+BS-M1-b belegt (Supervisor 28.11.): Auren im Kampf in Forever gesperrt -> keine Markierung möglich.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.67 (Supervisor); Messdaten BS-M1 aus goldsentinel-daten (m1 in BuffSentinel.lua) – Auswertung Supervisor, ich kann mitlesen.
-2. Nutzer: T270 Klick-Raster im Spiel (Gruppe, Entwicklermodus), T134, T106 (Raid 40).
-3. Danach Nutzer-Entscheid zur Liste 1–6 (Bericht 24.11. 14:08) anhand der Kampfmessungen.
-4. BS-P1: Befund GoldSentinelMarkt.DiagLines (gemeinsame Datei) liegt beim Supervisor; eigener Teil erledigt.
+1. Prüfung 0.9.70 abwarten; nach ANGENOMMEN: prom.sh 0.9.70 (download/, md5 gleich, README).
+2. T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
+3. Nach bestandenem T270 + Annahme: Standard EIN für Reinigungsklassen in Forever (BS-RASTER1 Punkt 4).
+4. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
 5. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
 
 ## Offen beim Nutzer
@@ -19,6 +20,7 @@ Nichts angefangen.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 28.11. 19:35 (über Supervisor, BS-RASTER1): "ok bringen … wenn es fertig ist, sag es mir".
 - 27.11. ~07:25 (über Supervisor, DL-ABN): "Nach Abnahme nach download/".
 - 27.11. 08:27–09:23 (über Supervisor, ST1): nur nützliche Spieler-Texte (A Einlog-Zeile, B Mithelfen, C Fehler 1×, D Messwerte nur Protokoll, E Tipps 1×).
 - 26.11. 11:57 (Chat): "Du darfst das Daten-Repo goldsentinel-daten lesen".
