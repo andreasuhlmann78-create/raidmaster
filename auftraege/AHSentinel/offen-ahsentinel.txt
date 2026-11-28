@@ -8046,3 +8046,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     2. AHS-SN-BIG1 (grosse Ziele ~2,1 s je Suche)  3. AHS-SN-LAG3 (Einlesen 16–26 ms)  4. AHS-SN-RUHE2 (23 s Pause nach Ziel-Bearbeitung)
     Danach Spieltest des Nutzers (gleicher Ablauf wie Messung 21:34: 1 Ziel, dann 3 Ziele, je 3 Min., /ahs protokoll + /reload).
     Masterplan ruht weiter bis zur Sniper-Abnahme.
+
+>>> 0.65.441 – Supervisor 28.11. 22:15: ANGENOMMEN (Code), addon_check OK. BRW1 (a) Ursache belegt (Neulesen je Seite), Nachbau 19 -> 9 ms;
+    (b) gebündelt + Messzeile – im Spiel zu messen (Soll ≤ 40 ms, Ziel ≤ 16). BIG1: Ursache belegt (alle Seiten werden geblättert), Abkürzung
+    erst nach Messung y (Sortierung) – richtig, nicht raten. RUHE2: BEFUND FALSCH – angenommen (Sniper war 23 s AUS). LAG3 weiter offen.
+    SPIELTEST (Nutzer, /reload): wie 21:34 – 1 Ziel 3 Min., dann 3 Ziele (mit einem grossen, z. B. Lederhandschuhe ~500 Angebote) 3 Min.;
+    einmal in Einkauf suchen (viele Ergebnisse); dann /ahs protokoll + /reload. Prüfe: keine "LANGSAM Buy.lua … BROWSE_RESULTS" > 40 ms,
+    Takt-Zeilen mit z/v/s/t/y.

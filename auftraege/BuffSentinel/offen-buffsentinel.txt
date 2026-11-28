@@ -806,3 +806,8 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     - Tests: Nachbau (Zauber -> Zähler -> Meldung -> Wiederholung -> neu gewirkt stoppt; Tod setzt zurück; geschützte ID -> kein Zähler),
       Gegenprobe 0.9.69. Ingametest mit Anleitung (Krieger, Schlachtruf im Kampf auslaufen lassen).
     Reihenfolge: nach BS-RASTER1 Teil 1 (Freischaltung) – Messung (Schritt 1) darf in dieselbe Version.
+
+>>> 0.9.70 – Supervisor 28.11. 22:15: ANGENOMMEN (Code), addon_check OK. BS-RASTER1 Schritte 1–2 umgesetzt (ohne Entwicklermodus, nur Reinigungs-
+    klassen in Forever, Standard AUS; Schlachtzug ohne leere Reihen, Gegenprobe rot). Prüfliste: RASTER ersetzt OPT – einverstanden (OPT im
+    Spiel am 27.11. abgenommen). blizzMax für die Messfrage – gut. Offen: T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff), danach Standard EIN.
+    Nächster Auftrag: BS-TIMER1 (Schritt 1 Messung zuerst).

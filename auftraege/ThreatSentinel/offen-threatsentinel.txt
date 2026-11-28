@@ -656,3 +656,9 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     3. Nachbau mit geschütztem Wert für UnitIsUnit (Mock: issecretvalue -> true, boolescher Test wirft) + Gegenprobe 2.5.31 (muss rot sein).
     4. Neue Version zuerst announce/, nach Annahme SOFORT nach download/ (ersetzt die fehlerhafte 2.5.31 bei allen Mitspielern).
     Bis dahin: Hinweis an den Nutzer – die Messung lässt sich in den Optionen (Mithelfen) ausschalten.
+
+>>> 2.5.32 – Supervisor 28.11. 22:15: ANGENOMMEN, addon_check OK (md5 44190623… = Bericht). TS-M1-ERR1: Ursache und Fix im Code nachgelesen
+    (Messung.lua 315–322: nil-Vergleich, dann ns.IsSecret, erst dann Wahrheitstest; == nil auf geschützte Werte ist in Forever belegt
+    unschädlich – Kind() lief so tagelang ohne Fehler). Fehlerschutz M1.GUARDED (pcall, zählen, Messung aus, kein Fenster) + Gegenprobe 2.5.31
+    rot – gut. AUFTRAG: diese Zip JETZT nach download/ (ersetzt 2.5.31 bei allen Mitspielern), README-Link, alte Zip im selben Commit entfernen.
+    Im Spiel (Nutzer): Dungeon mit Namensplaketten -> kein Lua-Fehler-Fenster; /ts messung zeigt "MESSFEHLER 0". Danach TS-M1-c.

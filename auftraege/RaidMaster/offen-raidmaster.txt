@@ -1143,3 +1143,7 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     markerBar, Leiste ortsunabhängig), sie sehen die neue Auswahl nicht. Beim Nutzer Standard "immer". Tests zusätzlich: IsDev aus -> Verhalten
     und Optionen exakt wie die alte Version (Gegenprobe).
     ERLEDIGT 20:15: Rechner B lädt mit Uploader 2.3.30 hoch (Upload 28.11. 20:11, Aktivität sicherung+main 19:12:04Z/05Z, stand.json "uploader": "2.3.30", 11 Dateien). Ab jetzt bleiben Bs Daten erhalten und stabile Addons aus download/ werden automatisch installiert. Überwachung beendet.
+
+>>> 3.0.54 – Supervisor 28.11. 22:15: ANGENOMMEN (Code), addon_check OK. RM-MB1: ohne Freischaltung Formel identisch mit 3.0.53 (Gegenprobe), Auswahl
+    nur über GoldSentinelDev:IsDev() (Konto-Prüfsumme, auch ohne eingeschalteten Entwicklermodus) – entspricht "nur bei mir". Im Spiel (Nutzer):
+    Optionen > Symbole & Leisten > "In Instanzen"; draussen als Leiter keine Leiste, im Dungeon da; offen: kommt ZONE_CHANGED_NEW_AREA beim Betreten.
