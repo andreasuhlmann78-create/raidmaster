@@ -1,0 +1,29 @@
+forever 1.60.1 71139|16001|2026-11-28 20:31
+ProfessionSentinel 0.9.100 – Diagnose-Protokoll · 28.11.2026 20:31
+Client forever 1.60.1 (71139) · Interface 16001 · Sprache deDE
+Sitzungen: 116 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=trainers, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 0 angefragt, 4 ausgeführt
+  Langsamste Wege dieser Sitzung: Aufgabe heute 6.4 ms ×1006 · Aufgabe alarm 2.7 ms ×1 · Aufgabe rezepte-api 1 2.3 ms ×14 · Alles neu (erster Teil) 0.3 ms ×4 · Neuaufbau (Teil) 0.2 ms ×4 · Rezept-Alarm (Scan-Ereignis) 0.0 ms ×1 · Aufgabe treffer 0.0 ms ×1 · Lebenslinien im Berufsfenster 0.0 ms ×4
+  Hintergrund-Aufgaben: alarm ×1, Teil max 2.7 ms · heute ×15, Teil max 6.4 ms · rezepte-api 1 ×14, Teil max 2.3 ms · treffer ×1, Teil max 0.0 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 10: 78 neu, 0 gemerkt · Lauf 11: 78 neu, 0 gemerkt · Lauf 12: 65 neu, 13 gemerkt · Lauf 13: 78 neu, 0 gemerkt · Lauf 14: 78 neu, 0 gemerkt · Lauf 15: 0 neu, 78 gemerkt
+  WorthUpTo vergessen: 20:29:07 ledger (31 Antworten) · 20:29:11 ledger (78 Antworten) · 20:29:21 Händler: Kauf/Verkauf (78 Antworten) · 20:29:34 ledger (0 Antworten) · 20:29:37 ledger (65 Antworten) · 20:29:41 ledger (78 Antworten) · 20:31:02 ledger (78 Antworten) · 20:31:22 scan (78 Antworten)
+  WorthUpTo ohne Antwort (nil, nach 10 Min. neu gefragt): Gewächshaus, Räucherkerze, Einfaches Lagerfeuerset, Glitschhautmakrele, Glänzender Kleinfisch, Manabrunnen, Trank der Raserei, Fischglas, Gewächshaus, Räucherkerze
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (9, neueste zuerst, höchstens 200)
+[28.11. 20:28:39] AUFBAU ×14 direkt · 14 Anfragen · 0.3 ms (zuletzt 0.0 ms) (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[28.11. 16:46:23] AUFBAU ×522 TRADE_SKILL_SHOW · 1624 Anfragen · 15.4 ms
+[28.11. 13:27:17] AUFBAU ×249 Scan · 250 Anfragen · 19.4 ms
+[21.11. 20:42:23] KAUF Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[10.11. 10:02:39] AUFBAU Herstellen fertig · 1 Anfragen · 0.1 ms
+[09.11. 17:00:49] AUFBAU ×779 TRADE_SKILL_LIST_UPDATE · 1110 Anfragen · 12.9 ms
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms

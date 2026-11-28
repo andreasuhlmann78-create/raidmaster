@@ -1,0 +1,393 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "DRUID",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 44,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1795894286-183a9c",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 2785,
+   "map": 1418,
+   "new": [
+    51.3,
+    76.7
+   ],
+   "old": [
+    51.4,
+    76.9
+   ],
+   "t": 1795894095
+  },
+  {
+   "id": 2817,
+   "map": 1418,
+   "new": [
+    42.4,
+    53.1
+   ],
+   "old": [
+    42.4,
+    52.9
+   ],
+   "t": 1795893964
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 44,
+   "m": 1418,
+   "q": 2258,
+   "t": 1795893790
+  },
+  {
+   "a": "A",
+   "l": 44,
+   "m": 1418,
+   "q": 2202,
+   "t": 1795893795
+  },
+  {
+   "a": "A",
+   "l": 44,
+   "m": 1418,
+   "q": 2418,
+   "t": 1795893967
+  },
+  {
+   "a": "A",
+   "l": 44,
+   "m": 1418,
+   "q": 709,
+   "t": 1795894096
+  }
+ ],
+ "time": 1795894286,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1418|o|Illusionenebene",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|"
+     ],
+     "n": 1,
+     "p": [
+      24.5,
+      74.9,
+      23.9,
+      75.6,
+      23.3,
+      76,
+      22.8,
+      75.8,
+      22.2,
+      75.8,
+      21.6,
+      75.9,
+      21,
+      75.9,
+      20.4,
+      76,
+      19.9,
+      76.4,
+      19.5,
+      76.8,
+      19.1,
+      77.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|o|Illusionenebene",
+      "1418|o|Illusionenebene",
+      "1418|o|Illusionenebene",
+      "1418|o|Illusionenebene",
+      "1418|o|Illusionenebene",
+      "1418|o|Illusionenebene",
+      "1418|o|Illusionenebene"
+     ],
+     "n": 1,
+     "p": [
+      32.4,
+      72.2,
+      32.6,
+      73,
+      32.9,
+      73.6,
+      33.5,
+      73.5,
+      34.1,
+      73.2,
+      34.5,
+      72.8,
+      34.4,
+      72
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|"
+     ],
+     "n": 1,
+     "p": [
+      20.6,
+      78.9,
+      21.1,
+      79.3,
+      21.6,
+      79.7,
+      22.1,
+      79.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Apocryphans Ruheplatz",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|Das Staubbecken",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|",
+      "1418|o|Kargath",
+      "1418|o|Kargath",
+      "1418|o|Kargath",
+      "1418|o|Kargath",
+      "1418|o|Kargath"
+     ],
+     "n": 3,
+     "p": [
+      19.2,
+      62.8,
+      19.7,
+      62.4,
+      20.1,
+      61.9,
+      20.3,
+      61.2,
+      20.4,
+      60.3,
+      20.3,
+      59.5,
+      20.1,
+      58.6,
+      20,
+      57.7,
+      19.9,
+      56.9,
+      19.7,
+      56,
+      19.3,
+      55.3,
+      19,
+      54.6,
+      18.7,
+      53.8,
+      18.6,
+      53,
+      18.7,
+      52.1,
+      18.3,
+      51.3,
+      18.4,
+      50.3,
+      18,
+      49.7,
+      17.9,
+      48.9,
+      17.7,
+      48.1,
+      17.5,
+      47.4,
+      17.5,
+      46.5,
+      16.7,
+      46,
+      16.1,
+      45.6,
+      15.6,
+      45.3,
+      15,
+      45,
+      14.4,
+      44.1,
+      13.8,
+      44,
+      13.2,
+      43.9,
+      12.6,
+      43.7,
+      12,
+      43.5,
+      11.4,
+      43.3,
+      10.8,
+      43.1,
+      10.2,
+      43.2,
+      9.5,
+      43.3,
+      8.9,
+      43.4,
+      8.3,
+      43.6,
+      7.7,
+      44,
+      7.2,
+      44.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe",
+      "1418|o|Agmondkuppe"
+     ],
+     "n": 2,
+     "p": [
+      51.3,
+      76.1,
+      51.5,
+      75.5,
+      51.1,
+      74.8,
+      51.1,
+      73.6,
+      51.2,
+      72.5,
+      50.8,
+      72.8,
+      50.3,
+      73.2,
+      49.7,
+      73.5,
+      49.1,
+      73.5,
+      48.5,
+      73.5,
+      47.9,
+      73.5,
+      47.3,
+      73.5,
+      46.7,
+      73.5,
+      46.1,
+      73.5,
+      45.7,
+      73.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|d|Kargath",
+      "1418|d|Kargath"
+     ],
+     "n": 1,
+     "p": [
+      3.6,
+      46.7,
+      2.6,
+      46.2
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1418,
+   "name": "Ödland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 19,
+     "p": [
+      44.9,
+      60.2,
+      44.9,
+      62.2,
+      45.6,
+      64.1
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1456,
+   "name": "Thunder Bluff"
+  }
+ ]
+}

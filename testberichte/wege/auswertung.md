@@ -114,14 +114,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 153, Knoten 376, zusammenhängende Teile 6
+- Wegstücke 159, Knoten 424, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 337 Knoten, Bereich 3–57 / 32–93
+  - Teil 1: 364 Knoten, Bereich 3–57 / 32–93
   - Teil 2: 18 Knoten, Bereich 28–30 / 57–65
-  - Teil 3: 7 Knoten, Bereich 34–36 / 57–61
-  - Teil 4: 6 Knoten, Bereich 24–27 / 72–75
-  - Teil 5: 5 Knoten, Bereich 61–63 / 58–59
-  - Teil 6: 3 Knoten, Bereich 56–57 / 66–67
+  - Teil 3: 16 Knoten, Bereich 19–27 / 72–77
+  - Teil 4: 7 Knoten, Bereich 34–36 / 57–61
+  - Teil 5: 7 Knoten, Bereich 32–34 / 72–74
+  - Teil 6: 5 Knoten, Bereich 61–63 / 58–59
+  - Teil 7: 4 Knoten, Bereich 21–22 / 79–80
+  - Teil 8: 3 Knoten, Bereich 56–57 / 66–67
 
 ## Tirisfal (1420)
 
@@ -361,7 +363,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1061, Knoten 799, zusammenhängende Teile 8
+- Wegstücke 1062, Knoten 799, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 751 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 16 Knoten, Bereich 11–21 / 17–35
@@ -1000,3 +1002,5 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 248196 | 1413 | kein Ort im Datenpaket -> 49.9,29.6 | - | fehlt im Datenpaket |
 | 256386 | 1413 | kein Ort im Datenpaket -> 50.2,29.3 | - | fehlt im Datenpaket |
 | 256675 | 2548 | kein Ort im Datenpaket -> 58.0,45.1 | - | fehlt im Datenpaket |
+| 2785 | 1418 | 51.4,76.9 -> 51.3,76.7 | 0.2 % | klein |
+| 2817 | 1418 | 42.4,52.9 -> 42.4,53.1 | 0.2 % | klein |
