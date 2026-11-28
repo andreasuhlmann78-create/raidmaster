@@ -224,7 +224,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2664, Knoten 1134, zusammenhängende Teile 1
+- Wegstücke 2681, Knoten 1134, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -324,9 +324,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 1780, Knoten 1023, zusammenhängende Teile 3
+- Wegstücke 1833, Knoten 1027, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1018 Knoten, Bereich 22–82 / 19–95
+  - Teil 1: 1022 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
   - Teil 3: 2 Knoten, Bereich 42–44 / 30–30
 - **Ausreisser:** Wegstück 1: Sprung 4.3 % von 72.1,31.0 nach 70.9,35.1
@@ -349,7 +349,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 689× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 731× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
@@ -981,3 +981,5 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 6987 | 1454 | 59.7,36.9 -> 59.6,36.9 | 0.1 % | klein |
 | 3413 | 1454 | 75.5,25.4 -> 75.7,25.1 | 0.4 % | klein |
 | 7853 | 1434 | 27.6,77.5 -> 27.6,77.4 | 0.1 % | klein |
+| 2857 | 1454 | 76.0,24.2 -> 76.0,24.5 | 0.3 % | klein |
+| 3413 | 1454 | 75.5,25.4 -> 75.7,25.3 | 0.2 % | klein |

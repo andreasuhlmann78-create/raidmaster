@@ -1,6 +1,6 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-11-28 17:41 UTC
+Ausgewertet: 2026-11-28 17:46 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
@@ -12,26 +12,26 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | LevelPilot | 28.11.2026 09:31 UTC | 3.13.34 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 24 |
 | RaidMaster | 25.11.2026 13:44 UTC | 3.0.49 | forever 1.60.1 (Interface 16001) | 10 | 0 | 0 | 0 | 0 |
-| ThreatSentinel | 24.11.2026 18:41 UTC | 2.5.30 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 132 |
+| ThreatSentinel | 24.11.2026 18:41 UTC | 2.5.30 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 262 |
 
 ## Diagnose-Protokolle (GSDIAG1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
 | AHSentinel | 294 | `testberichte/diagnose/AHSentinel/0.65.439-4937633b2c05.txt` |
-| BuffSentinel | 245 | `testberichte/diagnose/BuffSentinel/0.9.69-f616a950c2fd.txt` |
+| BuffSentinel | 246 | `testberichte/diagnose/BuffSentinel/0.9.69-f616a950c2fd.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 77 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 359 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 247 | `testberichte/diagnose/LevelPilot/3.13.35-5d09c08cca9c.txt` |
-| ProfessionSentinel | 329 | `testberichte/diagnose/ProfessionSentinel/0.9.102-dff022da9de9.txt` |
-| ThreatSentinel | 301 | `testberichte/diagnose/ThreatSentinel/2.5.31-f48be9c1afe2.txt` |
+| GuildSentinel | 360 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 248 | `testberichte/diagnose/LevelPilot/3.13.35-5d09c08cca9c.txt` |
+| ProfessionSentinel | 330 | `testberichte/diagnose/ProfessionSentinel/0.9.102-dff022da9de9.txt` |
+| ThreatSentinel | 302 | `testberichte/diagnose/ThreatSentinel/2.5.31-f48be9c1afe2.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 393 | `testberichte/wege/LevelPilot/LevelPilot-wege-1795886745-f88da2.json` |
+| LevelPilot | 395 | `testberichte/wege/LevelPilot/LevelPilot-wege-1795887762-b769c8.json` |
 
 ## AHSentinel
 
@@ -512,4 +512,4 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 **Testlauf 2.5.30 · forever 1.60.1 (Interface 16001) · 24.11.2026 18:41 UTC** – OK 1 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 132× `Lua`: Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel') – Version 2.5.31 · forever 1.60.1 (Interface 16001) · zuletzt 28.11.2026 17:23 UTC
+- 262× `Lua`: Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel') – Version 2.5.31 · forever 1.60.1 (Interface 16001) · zuletzt 28.11.2026 17:27 UTC
