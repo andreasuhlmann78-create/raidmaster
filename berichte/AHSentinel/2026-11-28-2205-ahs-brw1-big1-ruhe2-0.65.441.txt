@@ -27,3 +27,5 @@ Projekt-Sitzung AHSentinel, 28.11.2026
 TESTS: s355, s356 neu (0.65.440 FAIL -> 0.65.441 PASS). Einkauf+Sniper-Satz 53 Szenarien: 0.65.440 48, 0.65.441 50 PASS – einzige Änderung
 s355/s356; rot in beiden s1, s4, s10_buy_priority (alle in fail440). FULL 0.65.441 folgt allein.
 addon_check AHSentinel-0.65.441.zip: OK.
+
+NACHTRAG 28.11. 22:35: FULL 0.65.441 allein: 368 PASS / 67 FAIL. Gegen 0.65.440 keine neue Rot-Stelle; s264_pd7_portions und s272_testroutine_alles (in 0.65.440 Zeitrauschen) wieder PASS; s355/s356 neu PASS.
