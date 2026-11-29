@@ -205,9 +205,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Vorgebirge von Hillsbrad (1424)
 
-- Wegstücke 1367, Knoten 1532, zusammenhängende Teile 6
+- Wegstücke 1369, Knoten 1534, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1506 Knoten, Bereich 26–90 / 10–79
+  - Teil 1: 1508 Knoten, Bereich 26–90 / 10–79
   - Teil 2: 11 Knoten, Bereich 31–33 / 20–26
   - Teil 3: 7 Knoten, Bereich 41–43 / 41–42
   - Teil 4: 3 Knoten, Bereich 38–38 / 30–31
@@ -220,12 +220,11 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 24, Knoten 203, zusammenhängende Teile 4
+- Wegstücke 65, Knoten 332, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 101 Knoten, Bereich 24–53 / 55–70
-  - Teil 2: 48 Knoten, Bereich 55–68 / 53–70
-  - Teil 3: 37 Knoten, Bereich 6–18 / 52–62
-  - Teil 4: 17 Knoten, Bereich 18–23 / 54–58
+  - Teil 1: 277 Knoten, Bereich 24–82 / 53–82
+  - Teil 2: 38 Knoten, Bereich 6–18 / 52–62
+  - Teil 3: 17 Knoten, Bereich 18–23 / 54–58
 
 ## Dun Morogh (1426)
 
@@ -345,7 +344,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2060, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2062, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -408,9 +407,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3360, Knoten 1191, zusammenhängende Teile 3
+- Wegstücke 3362, Knoten 1193, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1189 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1191 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4
@@ -1053,3 +1052,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 2215 | 1424 | 62.3,20.5 -> 62.2,20.2 | 0.3 % | klein |
 | 2230 | 1424 | 61.6,19.1 -> 61.5,19.3 | 0.2 % | klein |
 | 6491 | 1424 | kein Ort im Datenpaket -> 63.7,19.7 | - | fehlt im Datenpaket |
+| 4314 | 1425 | 81.7,81.8 -> 81.7,81.9 | 0.1 % | klein |
