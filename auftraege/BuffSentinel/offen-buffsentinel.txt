@@ -828,3 +828,10 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Standard nil = an (nur Forever + Reinigungsklasse), eigene Wahl über foreverGridSet bleibt, Umstellung einmalig, Gegenprobe rot – gut;
     die ehrlich benannte Einschränkung (13-h-Fenster, nur Testspieler) ist annehmbar. AUFTRAG: 0.9.72 JETZT nach download/ (Offizier A
     bekommt es über den Uploader). Im Spiel: T270 durch Offizier A (Priester, Gruppe, bannbarer Debuff), Nutzer meldet das Ergebnis.
+
+>>> BS-TIMER1 SCHRITT 1 BELEGT – Supervisor 29.11. 10:55 (Daten-Repo, Upload 10:09, Rechner des Nutzers, Krieger, 0.9.72)
+    Zauber-ID bei UNIT_SPELLCAST_SUCCEEDED("player") im Kampf: 19 Kämpfe, LESBAR 196 · geschützt 0 · nil 0 · davon bekannte Buffs 7.
+    Gemessene Dauer eigener Buffs (ausserhalb des Kampfs, m1.buffDur): 11549 = 180 s (Schlachtruf), 2479 = 30, 29131 = 10, 435 = 24,
+    3268 = 7, 402975 = 20, 1248406 = 900. Nur die gemessenen Werte verwenden; fehlt eine ID/Rang: kein Zähler, bis sie gemessen ist.
+    Hinweis: 180 s weicht von der Classic-Dauer ab -> genau deshalb aus der Aura messen, nicht aus einer Tabelle.
+    Damit ist "lesbar" belegt -> SCHRITT 2 (BAUEN) FREIGEGEBEN wie oben beschrieben (Schlachtruf zuerst). Nutzer fragt 29.11. 10:47 erneut danach.
