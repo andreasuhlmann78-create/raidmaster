@@ -127,9 +127,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2228, Knoten 1243, zusammenhängende Teile 18
+- Wegstücke 2235, Knoten 1244, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1200 Knoten, Bereich 25–86 / 21–78
+  - Teil 1: 1201 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
   - Teil 3: 7 Knoten, Bereich 58–59 / 81–83
   - Teil 4: 4 Knoten, Bereich 58–60 / 81–82
@@ -352,7 +352,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2130, Knoten 1033, zusammenhängende Teile 3
+- Wegstücke 2139, Knoten 1033, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1028 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -415,9 +415,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3363, Knoten 1193, zusammenhängende Teile 3
+- Wegstücke 3372, Knoten 1198, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1191 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1196 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4
@@ -1100,3 +1100,8 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 9356 | 1418 | 2.8,45.9 -> 2.9,45.9 | 0.1 % | klein |
 | 3305 | 1427 | 34.8,30.9 -> 34.9,30.6 | 0.3 % | klein |
 | 9356 | 1418 | 2.8,45.9 -> 3.0,46.0 | 0.2 % | klein |
+| 2995 | 1456 | 47.0,49.8 -> 46.8,49.9 | 0.2 % | klein |
+| 3009 | 1456 | 46.6,33.2 -> 46.6,33.4 | 0.2 % | klein |
+| 3084 | 1456 | kein Ort im Datenpaket -> 46.3,42.7 | - | fehlt im Datenpaket |
+| 3978 | 1456 | 34.4,46.9 -> 34.5,47.1 | 0.2 % | klein |
+| 5651 | 1458 | 62.3,48.6 -> 62.8,48.9 | 0.6 % | klein |

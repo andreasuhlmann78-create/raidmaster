@@ -1,0 +1,982 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 46,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1795986875-b4684e",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 2995,
+   "map": 1456,
+   "new": [
+    46.8,
+    49.9
+   ],
+   "old": [
+    47,
+    49.8
+   ],
+   "t": 1795984214
+  },
+  {
+   "id": 3009,
+   "map": 1456,
+   "new": [
+    46.6,
+    33.4
+   ],
+   "old": [
+    46.6,
+    33.2
+   ],
+   "t": 1795983744
+  },
+  {
+   "id": 3084,
+   "map": 1456,
+   "new": [
+    46.3,
+    42.7
+   ],
+   "nopack": true,
+   "t": 1795984066
+  },
+  {
+   "id": 3978,
+   "map": 1456,
+   "new": [
+    34.5,
+    47.1
+   ],
+   "old": [
+    34.4,
+    46.9
+   ],
+   "t": 1795983653
+  },
+  {
+   "id": 5651,
+   "map": 1458,
+   "new": [
+    62.8,
+    48.9
+   ],
+   "old": [
+    62.3,
+    48.6
+   ],
+   "t": 1795986515
+  }
+ ],
+ "qo": [
+  {
+   "a": "A",
+   "l": 45,
+   "q": 2278,
+   "t": 1795982560
+  },
+  {
+   "a": "T",
+   "l": 45,
+   "q": 2278,
+   "t": 1795982625
+  },
+  {
+   "a": "A",
+   "l": 45,
+   "q": 2280,
+   "t": 1795982625
+  },
+  {
+   "a": "T",
+   "l": 45,
+   "m": 1454,
+   "q": 2283,
+   "t": 1795982963
+  },
+  {
+   "a": "A",
+   "l": 45,
+   "m": 1454,
+   "q": 2284,
+   "t": 1795982963
+  },
+  {
+   "a": "T",
+   "l": 45,
+   "m": 1456,
+   "q": 2280,
+   "t": 1795983653
+  },
+  {
+   "a": "A",
+   "l": 45,
+   "m": 1456,
+   "q": 2440,
+   "t": 1795983653
+  },
+  {
+   "a": "T",
+   "l": 45,
+   "m": 1456,
+   "q": 2440,
+   "t": 1795983748
+  },
+  {
+   "a": "T",
+   "l": 45,
+   "m": 1458,
+   "q": 2342,
+   "t": 1795986515
+  }
+ ],
+ "time": 1795986875,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 6,
+     "p": [
+      61.8,
+      63.8,
+      61.8,
+      64.2,
+      61.9,
+      65
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 18,
+     "p": [
+      49,
+      60.8,
+      48.8,
+      60.4,
+      48.6,
+      60.5,
+      48.3,
+      60,
+      48.1,
+      59.9,
+      47.7,
+      59.5,
+      47.4,
+      59.4,
+      47,
+      59,
+      46.8,
+      58.7,
+      46.6,
+      58.5,
+      46.2,
+      58.3,
+      45.8,
+      57.9,
+      45.6,
+      58,
+      45.4,
+      57.6,
+      45,
+      57.2,
+      44.6,
+      56.8,
+      44.6,
+      56.6,
+      44.3,
+      56.3,
+      44.1,
+      56.1,
+      43.7,
+      55.7,
+      43.5,
+      55.5,
+      43.3,
+      55.1,
+      43.2,
+      55,
+      42.9,
+      54.6,
+      42.8,
+      54.4,
+      42.5,
+      54.4,
+      42.1,
+      53.8,
+      41.8,
+      53.5,
+      41.9,
+      53,
+      41.6,
+      52.6,
+      41.3,
+      52.1,
+      41.1,
+      51.9,
+      40.7,
+      51.4,
+      40.5,
+      50.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 17,
+     "p": [
+      29.6,
+      30.2,
+      29.8,
+      30.6,
+      30,
+      31,
+      30.1,
+      31.5,
+      30.3,
+      31.9,
+      30.4,
+      32.4,
+      30.6,
+      32.8,
+      30.8,
+      33.3,
+      31.1,
+      33.8,
+      31.2,
+      34.2,
+      31.4,
+      34.8,
+      31.7,
+      35.1,
+      32,
+      35.7,
+      32,
+      36.1,
+      32.3,
+      36.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 10,
+     "p": [
+      32.5,
+      36.9,
+      32.3,
+      36.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 10,
+     "p": [
+      32.3,
+      36.3,
+      32.3,
+      36.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 12,
+     "p": [
+      32.3,
+      36.7,
+      32.5,
+      37,
+      32.8,
+      37.5,
+      32.9,
+      38,
+      33.1,
+      38.2,
+      33.2,
+      38.5,
+      33.4,
+      38.8,
+      33.6,
+      39.2,
+      33.9,
+      39.4,
+      34.1,
+      40,
+      34.2,
+      40.4,
+      34.6,
+      41.1,
+      34.8,
+      41.2,
+      34.9,
+      41.7,
+      35.3,
+      41.9,
+      35.5,
+      42.4,
+      35.8,
+      43,
+      36,
+      43.2,
+      36.2,
+      43.6,
+      36.5,
+      44.2,
+      36.7,
+      44.4,
+      36.8,
+      45.1,
+      37.2,
+      45.4,
+      37.4,
+      45.7,
+      37.7,
+      46.2,
+      37.9,
+      46.6,
+      38.2,
+      46.9,
+      38.4,
+      47.4,
+      38.6,
+      47.8,
+      38.8,
+      48,
+      39,
+      48.4,
+      39.2,
+      48.8,
+      39.5,
+      49.3,
+      39.9,
+      49.9,
+      40.1,
+      50.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 12,
+     "p": [
+      53.6,
+      62.4,
+      53.1,
+      62.2,
+      52.9,
+      62.3,
+      52.6,
+      62.1,
+      52.3,
+      62.2,
+      52.1,
+      62,
+      51.5,
+      61.9,
+      51.3,
+      61.8,
+      51,
+      61.7,
+      50.6,
+      61.4,
+      50.3,
+      61.4,
+      50,
+      61.4,
+      49.5,
+      61.1
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1420,
+   "name": "Tirisfal"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      ""
+     ],
+     "n": 4,
+     "p": [
+      60.3,
+      50.2,
+      60.5,
+      48.3,
+      60.5,
+      46.3,
+      60.4,
+      45,
+      60.5,
+      43.9,
+      60.3,
+      42.5,
+      60.1,
+      40.8,
+      59,
+      40.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 16,
+     "p": [
+      51,
+      69.7,
+      52.1,
+      69.9,
+      53,
+      69.9,
+      54,
+      69.6,
+      54.3,
+      68.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 27,
+     "p": [
+      60.7,
+      51.4,
+      60.4,
+      52.7,
+      60.5,
+      54,
+      59.4,
+      55.1,
+      58.8,
+      56.3,
+      57.6,
+      57.3,
+      56.9,
+      57.7,
+      55.4,
+      57.8,
+      54.9,
+      57.4,
+      53.2,
+      57.2,
+      52.1,
+      57.8,
+      51.6,
+      59.3,
+      50.6,
+      59.4,
+      50.2,
+      60.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1454|d|Die Gasse",
+      "1454|o|Die Gasse"
+     ],
+     "n": 2,
+     "p": [
+      58.5,
+      37.9,
+      59.2,
+      37.4,
+      59.1,
+      38.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      ""
+     ],
+     "n": 3,
+     "p": [
+      49.1,
+      61.2,
+      47.9,
+      62.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse"
+     ],
+     "n": 2,
+     "p": [
+      60.3,
+      50.2,
+      60.7,
+      51.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 2,
+     "p": [
+      49.1,
+      61.2,
+      50.2,
+      60.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "",
+      ""
+     ],
+     "n": 2,
+     "p": [
+      45.6,
+      63.9,
+      46.8,
+      62.7,
+      47.9,
+      62.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      58.5,
+      37.9,
+      59,
+      40.2
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Undercity",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 29,
+     "p": [
+      66.3,
+      1.7,
+      65.3,
+      3.4,
+      66.4,
+      4.6,
+      66.2,
+      6.4,
+      66.2,
+      9,
+      67.1,
+      11,
+      66.9,
+      12.7,
+      66.1,
+      15.9,
+      66,
+      19.5,
+      66.9,
+      20.7,
+      68.1,
+      23.8,
+      67.9,
+      25.3,
+      66,
+      27.6,
+      66.1,
+      30,
+      66.3,
+      31.6,
+      66.1,
+      34.6,
+      67.1,
+      38.1,
+      67.8,
+      39.6,
+      67.2,
+      41.2,
+      66.8,
+      43,
+      66.1,
+      46.1,
+      65.6,
+      49.2,
+      65.9,
+      52.7,
+      67.4,
+      55.7,
+      68.3,
+      52.7,
+      67.6,
+      50.7,
+      66.7,
+      50,
+      64.5,
+      49.9,
+      63.6,
+      48.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1458|o|Die Kanäle"
+     ],
+     "n": 1,
+     "p": [
+      47.1,
+      41.1,
+      48.3,
+      40.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Kriegsviertel",
+      "1458|o|Das Kriegsviertel",
+      "1458|o|Das Kriegsviertel",
+      "1458|o|Das Kriegsviertel",
+      "1458|o|Das Kriegsviertel"
+     ],
+     "n": 5,
+     "p": [
+      46.7,
+      19.7,
+      46.1,
+      21.4,
+      45.6,
+      23.6,
+      46.6,
+      25.4,
+      47.4,
+      28.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 8,
+     "p": [
+      64,
+      47.8,
+      63.6,
+      48.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Undercity",
+      "1458|o|Undercity",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle"
+     ],
+     "n": 25,
+     "p": [
+      63.6,
+      48.7,
+      61.9,
+      49.7,
+      60.2,
+      49.1,
+      58.8,
+      45.9,
+      58.1,
+      43.2,
+      56.7,
+      43.7,
+      55.2,
+      43.3,
+      53.2,
+      44.4,
+      52.3,
+      41.5,
+      49.8,
+      41.7,
+      48.3,
+      40.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Das Kriegsviertel",
+      "1458|o|Das Kriegsviertel"
+     ],
+     "n": 2,
+     "p": [
+      48.3,
+      40.4,
+      47.6,
+      39,
+      48.5,
+      34.8,
+      48.7,
+      33
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Kriegsviertel",
+      "",
+      "1458|o|Das Kriegsviertel"
+     ],
+     "n": 1,
+     "p": [
+      47.4,
+      28.3,
+      48.4,
+      28.2,
+      48.7,
+      33
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Kriegsviertel",
+      "1458|o|Das Kriegsviertel",
+      "1458|o|Das Kriegsviertel"
+     ],
+     "n": 2,
+     "p": [
+      47.4,
+      28.3,
+      48.2,
+      30.6,
+      48.7,
+      33
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1458|o|Das Kriegsviertel"
+     ],
+     "n": 1,
+     "p": [
+      49.6,
+      34,
+      48.7,
+      33
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  }
+ ]
+}
