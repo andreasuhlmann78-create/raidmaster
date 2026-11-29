@@ -114,16 +114,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 247, Knoten 614, zusammenhängende Teile 13
+- Wegstücke 262, Knoten 639, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 447 Knoten, Bereich 3–57 / 32–93
-  - Teil 2: 42 Knoten, Bereich 39–56 / 11–22
+  - Teil 2: 84 Knoten, Bereich 32–56 / 9–22
   - Teil 3: 42 Knoten, Bereich 56–68 / 23–45
-  - Teil 4: 19 Knoten, Bereich 32–38 / 11–18
-  - Teil 5: 16 Knoten, Bereich 19–27 / 72–77
-  - Teil 6: 16 Knoten, Bereich 48–52 / 24–33
-  - Teil 7: 7 Knoten, Bereich 34–36 / 57–61
-  - Teil 8: 7 Knoten, Bereich 32–34 / 72–74
+  - Teil 4: 16 Knoten, Bereich 19–27 / 72–77
+  - Teil 5: 16 Knoten, Bereich 48–52 / 24–33
+  - Teil 6: 7 Knoten, Bereich 34–36 / 57–61
+  - Teil 7: 7 Knoten, Bereich 32–34 / 72–74
+  - Teil 8: 6 Knoten, Bereich 61–63 / 58–59
 
 ## Tirisfal (1420)
 
@@ -286,15 +286,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1241, Knoten 1905, zusammenhängende Teile 7
+- Wegstücke 1271, Knoten 1970, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1878 Knoten, Bereich 9–89 / 18–98
+  - Teil 1: 1944 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–39 / 54–56
   - Teil 3: 7 Knoten, Bereich 10–12 / 13–14
   - Teil 4: 4 Knoten, Bereich 26–26 / 31–33
   - Teil 5: 3 Knoten, Bereich 32–32 / 23–24
   - Teil 6: 2 Knoten, Bereich 31–31 / 51–51
-  - Teil 7: 1 Knoten, Bereich 78–78 / 78–78
 - **Widerspruch:** gesperrt (FEST) bei 40.9,35.4, aber 19× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -1087,3 +1086,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 4454 | 1441 | 78.1,77.1 -> 78.0,77.1 | 0.1 % | klein |
 | 4629 | 1441 | 81.6,78.0 -> 81.6,77.9 | 0.1 % | klein |
 | 4630 | 1441 | 80.2,75.9 -> 80.1,75.9 | 0.1 % | klein |
+| 6496 | 1441 | 77.3,77.0 -> 77.4,77.0 | 0.1 % | klein |

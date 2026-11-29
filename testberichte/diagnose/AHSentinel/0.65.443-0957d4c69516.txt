@@ -1,0 +1,239 @@
+AHSentinel-Protokoll v0.65.443 · 29.11. 17:18:47
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  29.11. 16:54:25 L33 WARRIOR v0.65.443
+  29.11. 16:37:27 L33 WARRIOR v0.65.443
+  29.11. 16:17:46 L33 WARRIOR v0.65.443
+  29.11. 15:27:19 L33 WARRIOR v0.65.443
+  29.11. 15:06:53 L33 WARRIOR v0.65.443
+  29.11. 14:44:08 L33 WARRIOR v0.65.443
+  29.11. 14:43:30 L1 WARRIOR v0.65.443
+  29.11. 14:36:48 L33 WARRIOR v0.65.443
+  29.11. 14:34:04 L33 WARRIOR v0.65.443
+  29.11. 14:08:55 L33 WARRIOR v0.65.443
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 3 Std., 7599 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: keiner · Mitspieler (1 Std.): AHSentinel 1, BuffSentinel 1, GoldSentinelMarkt 1, GoldSentinelTest 1, GuildSentinel 1, LevelPilot 1, LevelPilotG 1, ThreatSentinel 1
+  SYNC gesendet 216 · empfangen 240 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 5 (mit Sync 2: 5, pausiert 2) · gesendet 6 · weitergegeben 0 · offline 3 · Listen 6 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 300 Suchen · Abstand Median 0.70 s, Min 0.70 s, Max 174.39 s
+    Zeitraum 29.11. 08:15–08:22 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.41 s, Min 0.00 s, Max 2.43 s je Suche
+    eigene Bremse/Abstand: Median 0.10 s, Min 0.00 s, Max 0.31 s je Suche
+    Antwort des Servers: Median 0.11 s, Min 0.10 s, Max 2.00 s je Suche
+    andere Arbeit: Median 0.00 s, Min 0.00 s, Max 167.95 s je Suche
+    bereit (Tick): Median 0.00 s, Min 0.00 s, Max 3.51 s je Suche
+    Suchen je Ziel: i:3719 42 (14 %) · i:4338 173 (58 %) · i:7048 49 (16 %) · w:247786 36 (12 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 14, teil 313, bewegt 6, unbekannt 89
+    Stapel- statt Stückpreis: 9 – Item 6046 eigen 205000/fremd 1590000 (Alter 165/60 Min., g, Teil, Menge 8); Item 15019 eigen 1000/fremd 3900 (Alter 166/60 Min., g, Teil, Menge 4); Item 839 eigen 1349/fremd 5000 (Alter 605/60 Min., g, Teil, Menge 3); Item 4576 eigen 1300/fremd 3000 (Alter 166/60 Min., g, Teil, Menge 3); Item 12547 eigen 205200/fremd 491648 (Alter 605/60 Min., g, Teil, Menge 3)
+    Teil-Scan: 182 – Item 14334 eigen 70099/fremd 240528 (Alter 164/58 Min., g, Teil, Menge 1); Item 14793 eigen 13000/fremd 50500 (Alter 164/58 Min., g, Teil, Menge 1); Item 14838 eigen 4250/fremd 294256 (Alter 164/58 Min., g, Teil, Menge 1); Item 15942 eigen 38271/fremd 245216 (Alter 164/58 Min., g, Teil, Menge 1); Item 286753 eigen 3500/fremd 500 (Alter 164/58 Min., g, Teil, Menge 1)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 6096 eigen 245/fremd 100 (Alter 995/32 Min., g, Voll, Menge 1); Item 277047 eigen 8470/fremd 19999 (Alter 996/32 Min., g, Voll, Menge 1)
+    unbekannt: 7 – Item 12838 eigen 47640/fremd 149999 (Alter 70/32 Min., g, Voll, Menge 5); Item 5368 eigen 500/fremd 99 (Alter 70/32 Min., g, Voll, Menge 4); Item 3612 eigen 1900/fremd 8903 (Alter 70/32 Min., g, Voll, Menge 2); Item 14674 eigen 10000/fremd 26000 (Alter 70/32 Min., g, Voll, Menge 2); Item 24222 eigen 59297/fremd 149998 (Alter 70/32 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=false, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=false, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Einträge (200, neueste zuerst)
+[29.11. 17:18:21] ENTZAUBERWERT Item 4321 · eigene Ø aus 1429 · 11083 75% × 1.52 à 517, 11082 20% × 1.51 à 2031, 11084 6% × 1.00 à 5487 · brutto 1573 · netto 1494
+[29.11. 17:18:21] DE-CHANCEN Gruppe 2:4:a · Tabelle 11083 75%/11082 20%/11084 5% · echt 11083 75%/11082 20%/11084 6% (1429)
+[29.11. 17:18:21] ABSATZ Item 4321 · Q 17 (vollscan) · S 11.0 (market, gelernt) · S roh 16.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.1 · N 7.0
+[29.11. 17:17:49] ABSATZ Item 729 · Q 1928 (vollscan) · S 82.7 (measured) · S roh 82.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 11.4 · N 7.0 · kaum
+[29.11. 17:15:59] ABSATZ Item 2772 · Q 0 (vollscan) · S 291.0 (measured) · S roh 291.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 17:14:37] ABSATZ Item 248691 · Q 0 (vollscan) · S 63.1 (measured) · S roh 63.1 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 0.0 · N 1.0
+[29.11. 17:14:24] SYNC gesendet 2, empfangen 11, verworfen 0 · Kanal verweigert 0
+[29.11. 17:08:33] ABSATZ Item 4470 · Q 146 (vollscan) · S 272.5 (measured) · S roh 272.5 · Deckel - · eigene Quote 2/3 · Laufzeit 2 Std. · W 0.5 · N 1.5
+[29.11. 17:08:33] ABSATZ Item 6300 · Q 107 (scan, Q gesamt) · S 9.8 (market, gelernt) · S roh 23.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.4 · N 7.0
+[29.11. 17:08:32] ABSATZ Item 6362 · Q 40 (vollscan) · S 270.6 (measured) · S roh 270.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.1 · N 1.0
+[29.11. 17:08:32] ABSATZ Item 3399 · Q 32 (scan, Q gesamt) · S 2.0 (market, gelernt) · S roh 4.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 7.9 · N 7.0 · kaum
+[29.11. 17:08:32] ABSATZ Item 11386 · Q 52 (scan, Q gesamt) · S 7.5 (market, gelernt) · S roh 17.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 3.4 · N 7.0
+[29.11. 17:08:32] ABSATZ Item 4471 · Q 73 (scan, Q gesamt) · S 33.0 (measured) · S roh 33.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.1 · N 7.0
+[29.11. 17:08:31] ABSATZ Item 5116 · Q 162 (vollscan) · S 112.6 (measured) · S roh 112.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.4 · N 7.0
+[29.11. 17:08:31] ABSATZ Item 19937 · Q 74 (scan, Q gesamt) · S 3.6 (market, gelernt) · S roh 8.4 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 10.3 · N 7.0 · kaum
+[29.11. 17:06:35] ABSATZ Item 4556 · Q 331 (scan, Q gesamt) · S 30.2 (market, gelernt) · S roh 71.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.4 · N 7.0
+[29.11. 17:04:24] SYNC gesendet 2, empfangen 11, verworfen 0 · Kanal verweigert 0
+[29.11. 17:01:49] ENTZAUBERWERT Item 6472 · Tabelle · 10978 100% × 1.00 à 425 · brutto 439 · netto 418
+[29.11. 17:01:49] DE-CHANCEN Gruppe 3:1 · Tabelle 10978 100% · echt 10978 - (0)
+[29.11. 17:01:39] ABSATZ Item 12037 · Q 0 (vollscan) · S 41.2 (measured) · S roh 41.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 17:01:39] ABSATZ Item 11384 · Q 14 (scan, Q gesamt) · S 3.0 (market, gelernt) · S roh 7.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 2.4 · N 7.0
+[29.11. 17:01:37] ABSATZ Item 19938 · Q 52 (scan, Q gesamt) · S 5.4 (market, gelernt) · S roh 12.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.8 · N 7.0
+[29.11. 17:01:37] ABSATZ Item 4093 · Q 104 (scan, Q gesamt) · S 7.6 (market, gelernt) · S roh 17.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 6.8 · N 7.0
+[29.11. 17:01:37] ABSATZ Item 6302 · Q 98 (scan, Q gesamt) · S 22.2 (market, gelernt) · S roh 52.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 2.2 · N 7.0
+[29.11. 17:01:37] ABSATZ Item 4245 · Q 0 (vollscan) · S 79.5 (measured) · S roh 79.5 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 17:00:44] ABSATZ Item 4555 · Q 484 (scan, Q gesamt) · S 41.0 (market, gelernt) · S roh 96.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.8 · N 7.0
+[29.11. 16:57:59] ABSATZ Item 1702 · Q 124 (scan, Q gesamt) · S 14.6 (market, gelernt) · S roh 34.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.2 · N 7.0
+[29.11. 16:56:53] ABSATZ Item 11385 · Q 33 (scan, Q gesamt) · S 2.9 (market, gelernt) · S roh 6.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.7 · N 7.0
+[29.11. 16:56:31] ABSATZ Item 1701 · Q 143 (scan, Q gesamt) · S 18.2 (market, gelernt) · S roh 42.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 3.9 · N 7.0
+[29.11. 16:56:21] ABSATZ Item 929 · Q 30 (vollscan) · S 136.9 (measured) · S roh 136.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.2 · N 2.0
+[29.11. 16:56:21] ABSATZ Item 858 · Q 679 (vollscan) · S 73.0 (measured) · S roh 73.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 6.5 · N 7.0
+[29.11. 16:56:21] ABSATZ Item 6657 · Q 13428 (scan, Q gesamt) · S 786.0 (measured) · S roh 786.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 12.0 · N 7.0 · kaum
+[29.11. 16:55:54] PD7 Preisverlauf verdichtet: 304845 -> 304830 Zeilen (~12503 -> ~12502 KB)
+[29.11. 16:55:26] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[29.11. 16:55:09] ABSATZ Item 6451 · Q 4384 (vollscan) · S 37.6 (measured) · S roh 37.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 81.5 · N 7.0 · kaum
+[29.11. 16:55:07] ENTZAUBERWERT Item 6220 · Tabelle · 11084 100% × 1.00 à 5487 · brutto 5679 · netto 5395
+[29.11. 16:55:07] DE-CHANCEN Gruppe 3:2 · Tabelle 11084 100% · echt 11084 100% (2)
+[29.11. 16:55:07] ABSATZ Item 4593 · Q 39 (vollscan) · S 671.7 (measured) · S roh 671.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:55:07] ABSATZ Item 3665 · Q 692 (vollscan) · S 114.8 (market, gelernt) · S roh 295.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.2 · N 7.0
+[29.11. 16:54:30] SYNC Weg=GUILD
+[29.11. 16:54:27] PD7 PD7 geladen: 0 Items, 0 Einträge geprüft, 0 Fehler · Zustand active
+[29.11. 16:54:27] ABSATZ-UNPLAUSIBEL Item 4322 · 48.1/Tag · Quelle gemessen
+[29.11. 16:54:27] ABSATZ-UNPLAUSIBEL Item 12425 · 54.2/Tag · Quelle geschätzt
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 20750 · 196.3/Tag · Quelle geschätzt
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 2309 · 32.4/Tag · Quelle geschätzt
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 3012 · 45.5/Tag · Quelle geschätzt
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 211784 · 93.2/Tag · Quelle geschätzt
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 4339 · 778.8/Tag · Quelle geschätzt
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 15869 · 324.0/Tag · Quelle geschätzt
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 6241 · 51.8/Tag · Quelle gemessen
+[29.11. 16:54:26] ABSATZ-UNPLAUSIBEL Item 3485 · 70.1/Tag · Quelle gemessen
+[29.11. 16:54:25] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[29.11. 16:54:25] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[29.11. 16:54:18] GOLD-LOGOUT GetMoney beim Ausloggen 120038 · beim Verlassen der Welt 120038 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 120038
+[29.11. 16:52:56] ABSATZ Item 1702 · Q 124 (scan, Q gesamt) · S 14.8 (market, gelernt) · S roh 34.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.1 · N 7.0
+[29.11. 16:51:48] ABSATZ Item 248686 · Q 85 (vollscan) · S 52.1 (measured) · S roh 52.1 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 1.2 · N 2.0
+[29.11. 16:50:03] ABSATZ Item 4555 · Q 484 (scan, Q gesamt) · S 41.9 (market, gelernt) · S roh 96.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.7 · N 7.0
+[29.11. 16:48:44] ABSATZ Item 4556 · Q 331 (scan, Q gesamt) · S 30.8 (market, gelernt) · S roh 71.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.3 · N 7.0
+[29.11. 16:48:00] ABSATZ Item 4538 · Q 172 (vollscan) · S 33.6 (measured) · S roh 33.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 3.6 · N 7.0
+[29.11. 16:47:26] SYNC gesendet 2, empfangen 1, verworfen 0 · Kanal verweigert 0
+[29.11. 16:43:59] ABSATZ Item 1701 · Q 143 (scan, Q gesamt) · S 18.5 (market, gelernt) · S roh 42.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 3.8 · N 7.0
+[29.11. 16:42:10] ABSATZ Item 858 · Q 679 (vollscan) · S 73.0 (measured) · S roh 73.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 6.5 · N 7.0
+[29.11. 16:41:21] ENTZAUBERWERT Item 6220 · Tabelle · 11084 100% × 1.00 à 5487 · brutto 5679 · netto 5395
+[29.11. 16:41:21] DE-CHANCEN Gruppe 3:2 · Tabelle 11084 100% · echt 11084 100% (2)
+[29.11. 16:41:20] ENTZAUBERWERT Item 6472 · Tabelle · 10978 100% × 1.00 à 425 · brutto 439 · netto 418
+[29.11. 16:41:20] DE-CHANCEN Gruppe 3:1 · Tabelle 10978 100% · echt 10978 - (0)
+[29.11. 16:41:20] ABSATZ Item 4593 · Q 39 (vollscan) · S 671.7 (measured) · S roh 671.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:41:20] ABSATZ Item 3665 · Q 692 (vollscan) · S 116.4 (market, gelernt) · S roh 295.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.2 · N 7.0
+[29.11. 16:40:52] ABSATZ Item 6657 · Q 13428 (scan, Q gesamt) · S 786.0 (measured) · S roh 786.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 12.0 · N 7.0 · kaum
+[29.11. 16:39:48] ABSATZ Item 12037 · Q 0 (vollscan) · S 41.2 (measured) · S roh 41.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:39:33] ABSATZ Item 929 · Q 30 (vollscan) · S 136.9 (measured) · S roh 136.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.2 · N 2.0
+[29.11. 16:38:57] ABSATZ Item 6451 · Q 4384 (vollscan) · S 37.6 (measured) · S roh 37.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 81.5 · N 7.0 · kaum
+[29.11. 16:37:53] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[29.11. 16:37:33] UI-PREBUILD Reiter buy vorgebaut · Fenster 2.4 ms · Reiter bauen 13.7 ms · erstes Anzeigen 1.4 ms · fertig 7.1 s nach dem Laden
+[29.11. 16:37:32] SYNC Weg=GUILD
+[29.11. 16:37:29] PD7 PD7 geladen: 0 Items, 0 Einträge geprüft, 0 Fehler · Zustand active
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 2309 · 32.4/Tag · Quelle geschätzt
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 20750 · 196.3/Tag · Quelle geschätzt
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 12425 · 54.2/Tag · Quelle geschätzt
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 4322 · 48.1/Tag · Quelle gemessen
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 3012 · 45.5/Tag · Quelle geschätzt
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 211784 · 93.2/Tag · Quelle geschätzt
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 4339 · 778.8/Tag · Quelle geschätzt
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 15869 · 324.0/Tag · Quelle geschätzt
+[29.11. 16:37:28] ABSATZ-UNPLAUSIBEL Item 6241 · 51.8/Tag · Quelle gemessen
+[29.11. 16:37:27] ABSATZ-UNPLAUSIBEL Item 3485 · 70.1/Tag · Quelle gemessen
+[29.11. 16:37:27] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[29.11. 16:37:27] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[29.11. 16:37:20] GOLD-LOGOUT GetMoney beim Ausloggen 117538 · beim Verlassen der Welt 117538 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 117538
+[29.11. 16:36:41] ABSATZ Item 4093 · Q 104 (scan, Q gesamt) · S 7.8 (market, gelernt) · S roh 17.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 6.6 · N 7.0
+[29.11. 16:33:43] ABSATZ Item 4593 · Q 39 (vollscan) · S 671.7 (measured) · S roh 671.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:33:43] ABSATZ Item 3665 · Q 692 (vollscan) · S 72.1 (market, gelernt) · S roh 295.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 6.7 · N 7.0
+[29.11. 16:33:42] ABSATZ Item 19938 · Q 52 (scan, Q gesamt) · S 5.6 (market, gelernt) · S roh 12.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.7 · N 7.0
+[29.11. 16:33:42] ABSATZ Item 12037 · Q 0 (vollscan) · S 41.2 (measured) · S roh 41.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:27:45] SYNC gesendet 2, empfangen 11, verworfen 0 · Kanal verweigert 0
+[29.11. 16:25:49] ABSATZ Item 1702 · Q 124 (scan, Q gesamt) · S 14.9 (market, gelernt) · S roh 34.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.1 · N 7.0
+[29.11. 16:25:38] ABSATZ Item 4538 · Q 172 (vollscan) · S 33.6 (measured) · S roh 33.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 3.6 · N 7.0
+[29.11. 16:24:37] ENTZAUBERWERT Item 6220 · Tabelle · 11084 100% × 1.00 à 5487 · brutto 5679 · netto 5395
+[29.11. 16:24:37] DE-CHANCEN Gruppe 3:2 · Tabelle 11084 100% · echt 11084 100% (2)
+[29.11. 16:24:20] ABSATZ Item 4555 · Q 484 (scan, Q gesamt) · S 42.0 (market, gelernt) · S roh 96.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.7 · N 7.0
+[29.11. 16:21:56] ABSATZ Item 858 · Q 679 (vollscan) · S 73.0 (measured) · S roh 73.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 6.5 · N 7.0
+[29.11. 16:21:42] ABSATZ Item 11386 · Q 52 (scan, Q gesamt) · S 7.7 (market, gelernt) · S roh 17.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 3.4 · N 7.0
+[29.11. 16:20:06] ABSATZ Item 929 · Q 30 (vollscan) · S 136.9 (measured) · S roh 136.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.2 · N 2.0
+[29.11. 16:20:06] ABSATZ Item 6451 · Q 4384 (vollscan) · S 37.6 (measured) · S roh 37.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 81.5 · N 7.0 · kaum
+[29.11. 16:20:06] ABSATZ Item 6657 · Q 13428 (scan, Q gesamt) · S 786.0 (measured) · S roh 786.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 12.0 · N 7.0 · kaum
+[29.11. 16:18:20] ABSATZ Item 279968 · Q 107 (scan, Q gesamt) · S 31.7 (market, gelernt) · S roh 129.6 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 2.4 · N 3.0
+[29.11. 16:18:20] ABSATZ Item 6290 · Q 0 (vollscan) · S 1775.4 (measured) · S roh 1775.4 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 0.0 · N 1.0
+[29.11. 16:18:20] ABSATZ Item 279981 · Q 5057 (scan, Q gesamt) · S 134.3 (market, gelernt) · S roh 549.6 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 26.4 · N 7.0 · kaum
+[29.11. 16:18:20] ABSATZ Item 4592 · Q 6703 (scan, Q gesamt) · S 1561.5 (measured) · S roh 1561.5 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 3.0 · N 4.0
+[29.11. 16:18:01] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[29.11. 16:17:56] ABBRECHEN AUCTION_CANCELED auctionID 344324116 (erwartet nil) -> unerwartet, nichts geändert
+[29.11. 16:17:53] UI-PREBUILD Reiter buy vorgebaut · Fenster 2.4 ms · Reiter bauen 13.1 ms · erstes Anzeigen 1.3 ms · fertig 7.6 s nach dem Laden
+[29.11. 16:17:51] SYNC Weg=GUILD
+[29.11. 16:17:48] PD7 PD7 geladen: 0 Items, 0 Einträge geprüft, 0 Fehler · Zustand active
+[29.11. 16:17:48] ABSATZ-UNPLAUSIBEL Item 4322 · 48.1/Tag · Quelle gemessen
+[29.11. 16:17:48] ABSATZ-UNPLAUSIBEL Item 20750 · 196.3/Tag · Quelle geschätzt
+[29.11. 16:17:48] ABSATZ-UNPLAUSIBEL Item 2309 · 32.4/Tag · Quelle geschätzt
+[29.11. 16:17:48] ABSATZ-UNPLAUSIBEL Item 12425 · 54.2/Tag · Quelle geschätzt
+[29.11. 16:17:48] ABSATZ-UNPLAUSIBEL Item 3012 · 45.5/Tag · Quelle geschätzt
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 211784 · 93.2/Tag · Quelle geschätzt
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 4339 · 778.8/Tag · Quelle geschätzt
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 15869 · 324.0/Tag · Quelle geschätzt
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 6241 · 51.8/Tag · Quelle gemessen
+[29.11. 16:17:47] ABSATZ-UNPLAUSIBEL Item 3485 · 70.1/Tag · Quelle gemessen
+[29.11. 16:17:46] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[29.11. 16:17:46] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[29.11. 16:17:39] GOLD-LOGOUT GetMoney beim Ausloggen 117538 · beim Verlassen der Welt 117538 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 117538
+[29.11. 16:17:19] SYNC gesendet 19, empfangen 9, verworfen 0 · Kanal verweigert 0
+[29.11. 16:15:41] ABBRECHEN ×2 AUCTION_CANCELED auctionID 344320790 (erwartet nil) -> unerwartet, nichts geändert
+[29.11. 16:12:06] ENTZAUBERWERT Item 6472 · Tabelle · 10978 100% × 1.00 à 425 · brutto 439 · netto 418
+[29.11. 16:12:06] DE-CHANCEN Gruppe 3:1 · Tabelle 10978 100% · echt 10978 - (0)
+[29.11. 16:11:52] API-LANGSAM WorthUpTo 250500: 5.5 ms +525 KB · Speicher vorher 732.1 MB · Bereinigung im Aufruf nein · 2674 s nach dem Laden · Item im Client nein · Lohnt-Zwischenspeicher gleich · Buchungs-Index neu 0 · Aufgabe forecast-eval · Testroutine nein · Teile: Lohnt bis 0.0 ms +0 KB · DE Weg 0.0 ms +0 KB · DE Iteminfo ja 0.1 ms +1 KB ×9 · Mat Preis 0.3 ms +6 KB ×12 · Mat Marktwert 0.0 ms +0 KB ×12 · Mat Verlauf 0.0 ms +0 KB ×12 · Mat Leiter 2.4 ms +213 KB ×12 · DE tatsächlich 0.5 ms +33 KB ×2 · DE geschätzt 0.0 ms +3 KB ×2 · DE Korrektur 0.2 ms +4 KB ×2 · DE Wert 0.5 ms +34 KB · DE Alter 0.0 ms +4 KB · Kern-Wert 5.3 ms +516 KB · Materialien 0.2 ms +9 KB · 5 ms
+[29.11. 16:10:28] ABSATZ Item 6290 · Q 0 (vollscan) · S 1775.4 (measured) · S roh 1775.4 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 0.0 · N 1.0
+[29.11. 16:10:26] ABSATZ Item 118 · Q 113 (vollscan) · S 433.0 (measured) · S roh 433.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.2 · N 3.0
+[29.11. 16:09:50] ABSATZ Item 5956 · Q 50 (scan, Q gesamt) · S 6.1 (market, gelernt) · S roh 10.7 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 5.8 · N 6.0
+[29.11. 16:09:50] ABSATZ Item 3577 · Q 165 (vollscan) · S 111.9 (measured) · S roh 111.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.5 · N 7.0
+[29.11. 16:09:48] ABSATZ Item 2840 · Q 0 (vollscan) · S 824.0 (measured) · S roh 824.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:09:48] ABSATZ Item 279967 · Q 0 (vollscan) · S 163.6 (measured) · S roh 163.6 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 0.0 · N 1.0
+[29.11. 16:09:48] ABSATZ Item 2455 · Q 0 (vollscan) · S 75.5 (measured) · S roh 75.5 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:09:47] ABSATZ Item 2458 · Q 456 (vollscan) · S 88.2 (measured) · S roh 88.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 3.6 · N 7.0
+[29.11. 16:09:47] ABSATZ Item 5997 · Q 3375 (vollscan) · S 538.4 (measured) · S roh 538.4 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.4 · N 7.0
+[29.11. 16:09:19] ABSATZ Item 5498 · Q 0 (vollscan) · S 89.8 (measured) · S roh 89.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:09:19] ABSATZ Item 5500 · Q 0 (vollscan) · S 29.9 (measured) · S roh 29.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:07:19] SYNC gesendet 19, empfangen 9, verworfen 0 · Kanal verweigert 0
+[29.11. 16:06:18] POST-ZEILEN Briefe 6 · Zeilen 4 · Items 5
+[29.11. 16:06:16] RECHNUNG Item 1478 · Menge 1 (Feld 5 1, Feld 11 1) · Feld 4 578 · consignment 28 · deposit 3 · Post-Gold 553 · gesamt 578 · Stück 578 · Feld 4 = Gesamt: ja
+[29.11. 16:06:16] WERT Gruppe 0 · Item 1478 · vorhergesagt 2 · echt 578 · Abweichung -100 %
+[29.11. 16:06:00] ABBRECHEN AUCTION_CANCELED auctionID 0 (erwartet nil) -> unerwartet, nichts geändert
+[29.11. 16:06:00] KAUF-DOPPELT Kauf-Ereignis ohne passende eigene Kaufmeldung (Buchung über die Rechnung)
+[29.11. 16:05:51] PREIS-ALT AH offen · letzter Scan - · Waren im Vollscan - · Hauptmaterialien 11083: 0.1 Std., 10940: 0.1 Std., 11082: 0.1 Std. · 0 frisch geholt
+[29.11. 16:05:49] ITEMINFO neue Item-Anfragen 2825 (zurückgestellt 54867) · je Aufgabe: - 6, cache:warm 53, cache:warm-today 200, forecast-eval 2080, learn:factor 1, names 1, ui-refresh 483, ui:prebuild 1
+[29.11. 16:05:37] ABBRECHEN AUCTION_CANCELED auctionID 344277799 (erwartet nil) -> unerwartet, nichts geändert
+[29.11. 16:05:33] ABBRECHEN AUCTION_CANCELED auctionID 344325548 (erwartet nil) -> unerwartet, nichts geändert
+[29.11. 16:05:29] ENTZAUBERWERT Item 7957 · Tabelle · 10939 75% × 1.50 à 486, 11083 20% × 1.50 à 517, 11084 5% × 1.00 à 5487 · brutto 1011 · netto 961
+[29.11. 16:05:29] DE-CHANCEN Gruppe 2:4:w · Tabelle 11083 20%/10939 75%/11084 5% · echt 11083 -/10939 -/11084 - (0)
+[29.11. 16:05:29] ABSATZ Item 7957 · Q 71 (scan, Q gesamt) · S 37.4 (measured) · S roh 37.4 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.3 · N 7.0
+[29.11. 16:05:14] VERKAUFEN-LISTE 1 Min.: 16 Aufrufe in 10 s (SELLER_CHANGED 11, direkt 3, AH_STATE 2) · Einträge 20 · AH offen ja · Ø/max ms: gesamt 4.3/6.4, Serie 1.7/3.0 (Kandidaten 1.7/2.9, davon Taschen leicht 1.7/2.9), Taschen voll 1.8/2.6, SetData 0.7/0.8, Rest 0.1/0.3 · 6 ms
+[29.11. 16:05:04] PREIS-ALT AH offen · letzter Scan - · Waren im Vollscan - · Hauptmaterialien 11083: 0.1 Std., 10940: 0.1 Std., 11082: 0.1 Std. · 0 frisch geholt
+[29.11. 16:04:45] ITEMINFO neue Item-Anfragen 684 (zurückgestellt 16851) · je Aufgabe: - 6, cache:warm 53, cache:warm-today 200, forecast-eval 13, learn:factor 1, names 1, ui-refresh 409, ui:prebuild 1
+[29.11. 16:04:44] ABBRECHEN AUCTION_CANCELED auctionID 344428658 (erwartet nil) -> unerwartet, nichts geändert
+[29.11. 16:04:41] ABBRECHEN AUCTION_CANCELED auctionID 344428854 (erwartet nil) -> unerwartet, nichts geändert
+[29.11. 16:04:32] ENTZAUBERWERT Item 2868 · eigene Ø aus 68 · 10940 84% × 5.00 à 166, 10998 10% × 1.57 à 632, 10978 6% × 1.00 à 425 · brutto 867 · netto 824
+[29.11. 16:04:32] DE-CHANCEN Gruppe 2:3:a · Tabelle 10940 75%/10998 20%/10978 5% · echt 10940 84%/10998 10%/10978 6% (68)
+[29.11. 16:04:32] ABSATZ Item 2868 · Q 0 (vollscan) · S 52.5 (measured) · S roh 52.5 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 16:04:27] PREIS-ALT AH offen · letzter Scan - · Waren im Vollscan - · Hauptmaterialien 11083: 0.1 Std., 10940: 0.1 Std., 11082: 0.1 Std. · 0 frisch geholt
+[29.11. 16:04:25] PREISPRUEFUNG Item 2459 · Schlüssel tasche (Stufe 15, Suffix 0, Haustier 0) · 30 Angebote · Scan 824 Stück · 0.1 s · Antwort
+[29.11. 16:04:25] PREISPRUEFUNG Item 264055 · Schlüssel tasche (Stufe 1, Suffix 0, Haustier 0) · 13 Angebote · Scan 80 Stück · 0.1 s · Antwort
+[29.11. 16:04:24] PREISPRUEFUNG Item 3665 · Schlüssel tasche (Stufe 25, Suffix 0, Haustier 0) · 5 Angebote · Scan 1135 Stück · 0.1 s · Antwort
+[29.11. 16:04:23] PREISPRUEFUNG Item 4306 · Schlüssel tasche (Stufe 30, Suffix 0, Haustier 0) · 117 Angebote · Scan 26740 Stück · 0.1 s · Antwort
+[29.11. 16:04:22] AH-STATE AH geöffnet · gesamt 9.8 ms · Kern/Reiter 0.2 · Fenster 9.0 (neu geöffnet, Reiter sell) · Statuszeile 0.6 · mit Speicherbereinigung · Teile: Reiter füllen (sell) 5.4 · Vor-dem-Start 1.9 · Reiter zeigen 0.7 · kleine Teile (9) 0.4 · Rest (nicht zugeordnet) 0.6 · zugeordnet 93 % · Lücke in: Show 0.5 · 10 ms
+[29.11. 16:04:19] API-LANGSAM WorthUpTo 250500: 4.3 ms +261 KB · Speicher vorher 849.9 MB · Bereinigung im Aufruf nein · 2221 s nach dem Laden · Item im Client nein · Lohnt-Zwischenspeicher gleich · Buchungs-Index neu 0 · Aufgabe forecast-eval · Testroutine nein · Teile: Lohnt bis 0.0 ms +0 KB · DE Weg 0.0 ms +0 KB · DE Iteminfo ja 0.1 ms +1 KB ×9 · Mat Preis 0.3 ms +6 KB ×12 · Mat Marktwert 0.0 ms +0 KB ×12 · Mat Verlauf 0.0 ms +0 KB ×12 · Mat Leiter 2.4 ms +206 KB ×12 · DE tatsächlich 0.5 ms +33 KB ×2 · DE geschätzt 0.0 ms +3 KB ×2 · DE Korrektur 0.2 ms +4 KB ×2 · DE Wert 0.6 ms +34 KB · DE Alter 0.0 ms +4 KB · Kern-Wert 4.2 ms +252 KB · Materialien 0.2 ms +9 KB · 4 ms
+[29.11. 16:04:13] AH-STATE AH geöffnet · gesamt 8.4 ms · Kern/Reiter 0.2 · Fenster 7.7 (neu geöffnet, Reiter sell) · Statuszeile 0.6 · Teile: Reiter füllen (sell) 5.2 · Reiter zeigen 0.7 · Vor-dem-Start 0.7 · kleine Teile (9) 0.6 · Rest (nicht zugeordnet) 0.5 · zugeordnet 94 % · Lücke in: Show 0.5 · 8 ms
+[29.11. 16:03:37] ENTZAUBERWERT Item 7914 · eigene Ø aus 47 · 11083 81% × 3.89 à 517, 11134 17% × 1.75 à 790, 11138 2% × 1.00 à 778 · brutto 1978 · netto 1879
+[29.11. 16:03:37] DE-CHANCEN Gruppe 2:5:a · Tabelle 11083 75%/11134 20%/11138 5% · echt 11083 81%/11134 17%/11138 2% (47)
+[29.11. 16:03:37] ABSATZ Item 7914 · Q 41 (scan, Q gesamt) · S 2.2 (market, gelernt) · S roh 4.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 9.3 · N 7.0 · kaum
+[29.11. 16:03:37] ITEMINFO neue Item-Anfragen 275 (zurückgestellt 1558) · je Aufgabe: - 6, cache:warm 53, cache:warm-today 200, forecast-eval 13, learn:factor 1, names 1, ui:prebuild 1
+[29.11. 16:03:37] ABSATZ Item 7979 · Q 3 (scan, Q gesamt) · S 1.2 (market, gelernt) · S roh 2.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.6 · N 7.0
+[29.11. 16:00:40] ABBRECHEN AUCTION_CANCELED auctionID 344318566 (erwartet nil) -> unerwartet, nichts geändert
+[29.11. 15:59:50] ABSATZ Item 6256 · Q 47 (scan, Q gesamt) · S 4.5 (market, gelernt) · S roh 7.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 7.5 · N 7.0 · kaum
+[29.11. 15:59:44] ABSATZ Item 4538 · Q 172 (vollscan) · S 33.6 (measured) · S roh 33.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 3.6 · N 7.0
+[29.11. 15:59:44] ABSATZ Item 4471 · Q 73 (scan, Q gesamt) · S 33.0 (measured) · S roh 33.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.1 · N 7.0
+[29.11. 15:59:43] VERKAUFEN-LISTE 1 Min.: 180 Aufrufe in 42 s (SELLER_CHANGED 131, direkt 49) · Einträge 21 · AH offen ja · Ø/max ms: gesamt 4.2/11.4, Serie 1.5/2.3 (Kandidaten 1.5/2.2, davon Taschen leicht 1.4/2.2), Taschen voll 1.5/2.7, SetData 0.6/1.0, Rest 0.7/8.0 · 11 ms
+[29.11. 15:59:42] ENTZAUBERWERT Item 4321 · eigene Ø aus 1429 · 11083 75% × 1.52 à 517, 11082 20% × 1.51 à 2031, 11084 6% × 1.00 à 5487 · brutto 1573 · netto 1494
+[29.11. 15:59:42] DE-CHANCEN Gruppe 2:4:a · Tabelle 11083 75%/11082 20%/11084 5% · echt 11083 75%/11082 20%/11084 6% (1429)
+[29.11. 15:59:42] ABSATZ Item 4321 · Q 17 (vollscan) · S 9.6 (market, gelernt) · S roh 16.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.3 · N 7.0
+[29.11. 15:59:31] ABBRECHEN AUCTION_CANCELED auctionID 344322399 (erwartet nil) -> unerwartet, nichts geändert
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
