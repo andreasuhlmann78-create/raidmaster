@@ -8,8 +8,8 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 ## AHSentinel-0.65.423.zip: OK (1 Warnungen)
 - **WARNUNG** Version 0.65.423 in download/ wartet auf CurseForge 18:00 – Discord hat schon 0.65.441 (gewollt, Entscheid 15.11. 13:16)
 
-## BuffSentinel-0.9.70.zip: OK (1 Warnungen)
-- **WARNUNG** Version 0.9.70 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.71 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
+## BuffSentinel-0.9.71.zip: OK (1 Warnungen)
+- **WARNUNG** Version 0.9.71 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.72 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
 ## GuildSentinel-0.9.66.zip: OK
 
@@ -22,7 +22,8 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 ## RaidMaster-3.0.53.zip: OK (1 Warnungen)
 - **WARNUNG** Version 3.0.53 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 3.0.54 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
-## ThreatSentinel-2.5.32.zip: OK
+## ThreatSentinel-2.5.32.zip: OK (1 Warnungen)
+- **WARNUNG** Version 2.5.32 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 2.5.33 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
 ## ahsentinel__ahsentinel-0.65.441.AHSentinel.zip: OK
 
