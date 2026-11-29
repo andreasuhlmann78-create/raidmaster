@@ -1,18 +1,19 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 28.11.2026 22:15 · Version 0.9.71 (Testversion nur announce/, md5 96c5255d…)
-download/ = 0.9.70 (angenommen 22:15, md5 e8d00d35…). 0.9.70 BS-RASTER1 (Code angenommen, T270 offen), 0.9.71 BS-TIMER1 Schritt 1 Messung (src.cast je Kampf, m1.buffDur).
-Bericht 2026-11-28 …-0.9.71-bs-timer1-messung.txt.
+## Stand 29.11.2026 08:14 · Version 0.9.72 (nur announce/, md5 7ab1897f…)
+download/ = 0.9.71 (angenommen 29.11. 08:10). 0.9.72: BS-RASTER1-ON – Klick-Raster Standard EIN (Forever, Reinigungsklassen; nil = an,
+eigene Wahl foreverGridSet bleibt; Umstellung MigrateRasterOn), Chatzeile einmal. NACH ANNAHME SOFORT prom.sh 0.9.72 (Offizier A wartet).
+Bericht 2026-11-29 …-0.9.72-bs-raster1-on.txt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.71 abwarten; nach ANGENOMMEN: prom.sh 0.9.71 (download/, md5 gleich, README).
+1. Prüfung 0.9.72 abwarten; nach ANGENOMMEN SOFORT: prom.sh 0.9.72 (download/, md5 gleich, README) – Uploader bringt es Offizier A.
 2. T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
 2b. BS-TIMER1: Messung "cast" (Zauber-ID im Kampf lesbar?) + buffDur aus Daten auswerten; NUR wenn lesbar: Schritt 2 (Zähler, Symbol wie echter
    Buff, Meldung bei Ablauf + Wiederholung, Tooltip "geschätzt", Tod setzt zurück, ≤1 ms, Tests + Gegenprobe, Ingametest Krieger).
-3. Nach bestandenem T270 + Annahme: Standard EIN für Reinigungsklassen in Forever (BS-RASTER1 Punkt 4).
+3. (erledigt in 0.9.72: Standard EIN, vorgezogen auf Entscheid 22:15)
 4. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
 5. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
 
@@ -21,6 +22,7 @@ Nichts angefangen.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 28.11. 22:15 (über Supervisor, BS-RASTER1-ON): Raster Standard EIN jetzt, vor T270; nach Annahme sofort download/.
 - 28.11. 21:18 (über Supervisor, BS-TIMER1): Buff-Zähler im Kampf, zuerst messen.
 - 28.11. 19:35 (über Supervisor, BS-RASTER1): "ok bringen … wenn es fertig ist, sag es mir".
 - 27.11. ~07:25 (über Supervisor, DL-ABN): "Nach Abnahme nach download/".
