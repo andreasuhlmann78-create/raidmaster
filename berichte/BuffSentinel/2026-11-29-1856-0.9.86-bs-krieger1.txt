@@ -1,0 +1,26 @@
+BuffSentinel 0.9.86 – AUFTRAG BS-KRIEGER1 (Entscheid 18:49) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 c94c525d680ae2f0e88d81929f01b46e. Enthält 0.9.84/0.9.85 (ungeprüft).
+
+1) WAFFE Krieger: Data/Warrior.lua neue Einträge wstone_mh / wstone_oh (kind buff, weapon main/off, items = alle, weaponItems je Waffenart),
+   max = 1 (Era/Forever – die ID-Listen sind die Era/Forever-Gegenstände; TBC/Wrath-Steine fehlen in der Liste, darum dort kein Feld statt halb).
+   - Gegenstands-IDs BELEGT aus Spieldaten (ProfessionSentinel 0.9.100 Data_Era/Data_Forever, Kategorie "Waffensteine"/"Waffenöle"):
+     Wetzstein 18262 Elementar, 12404 Verdichtet, 7964 Robust, 2871 Schwer, 2863 Grob, 2862 Rau; Gewichtsstein 12643, 7965, 3241, 3240, 3239;
+     Öl 3829 Frostöl, 3824 Schattenöl. Reihenfolge = bester zuerst (BestItem nimmt den ersten in den Taschen).
+   - Waffenart BELEGT (warcraft.wiki.gg "Edged", abgerufen 29.11.): Klingen = Dolch, Ein-/Zweihandschwert, Ein-/Zweihandaxt, Stangenwaffe
+     (+ Kriegsgleve); NICHT Klinge = Streitkolben, Stab, Faustwaffe -> Gewichtsstein. Wetzsteine "bladed weapon" (auch Elementarwetzstein,
+     wiki); Schattenöl "melee weapon" -> Öle für jede Nahkampfwaffe. Umsetzung BS.WeaponKind(slot) über GetItemInfoInstant (Klasse 2,
+     Unterklasse 0/1/6/7/8/9/15 Klinge, 4/5/10/13 stumpf). Verdacht, im Spiel zu messen: Classic-Tooltip des Elementarwetzsteins (Wiki zeigt
+     heutigen Text) – im Zweifel bekommt eine stumpfe Waffe nur Gewichtssteine/Öle angeboten (nichts Falsches).
+   - Feld nur mit Gegenstand (e.itemID) oder schon aufgetragen (GetWeaponEnchantInfo, Restzeit in der Buffleiste); fehlt es mit Vorrat: rot,
+     Klick "/use item:ID" + "/use 16|17" (bestehender Weg der Gifte, Attribute nur bei Layout ausserhalb der Sperre). Taschen nur bei
+     BAG_UPDATE_DELAYED/UNIT_INVENTORY_CHANGED (bestehender Layout-Weg; Kosten in der bestehenden Taschen-Messung "Vorrat je Taschen-Ereignis").
+2) GRUNDSATZ alle Klassen: EvalBuff (Waffenzweig mit items) ohne itemID -> kein Alarm (vorher Schurke "kein Gift in den Taschen" rot);
+   Buffleiste (BS-LEISTE1) zeigt Gegenstands-Felder nur mit itemID oder wirkender Verzauberung (BS.BarItemOK; im Kampf letzter Stand).
+   Schamanen-Waffenverzauberungen sind Zauber -> unverändert. Lagen-Erwartung (T200/T251/T252) angepasst: Gegenstands-Feld ohne Taschen nie.
+3) FÄHIGKEITEN Blutrausch/Berserkerwut: NICHT in die Buffleiste (Vorschlag Supervisor übernommen) – keine Dauer-Buffs, die Abklingzeit zeigen
+   die Zahlen auf den Aktionsknöpfen (BS-CD1). Kein Grund für ein eigenes Feld gesehen.
+TESTS: T282 neu (Schwert ohne Stein -> kein Feld; Wetzstein in Tasche -> rot; aufgetragen 30 min -> kein Alarm, Leiste "30m"; Tasche leer +
+aufgetragen -> "30m"; Streitkolben + nur Wetzstein -> kein Feld; + Gewichtsstein -> Feld; Faustwaffe + Schattenöl -> Feld; Schurke ohne Gift ->
+kein Alarm/Feld). Gegenproben je rot: Grundsatz in EvalBuff weg -> none,blunt,rogue; Waffenart weg -> blunt,weight; Leisten-Prüfung weg ->
+none,blunt,rogue. Nachbau 8/8 PASS, addon_check OK.
+Nächster Punkt: BS-WAFFE1 (Fenster Waffenwechsel).
