@@ -19,3 +19,5 @@ TESTS: s358 neu (0.65.442 FAIL: Knopf "Suchen", Sprung zur Liste; 0.65.443 PASS:
 geändert -> neue Suche). Einkauf-Satz 22 Szenarien: 0.65.442 18, 0.65.443 19 PASS – einzige Änderung s358; rot in beiden s10_buy_priority,
 s3_ledger_buys, s6_vendor_buy (alle in fail442).
 addon_check AHSentinel-0.65.443.zip: OK. FULL 0.65.443 folgt allein.
+
+NACHTRAG 29.11. 09:30: FULL 0.65.443 allein: 370 PASS / 67 FAIL. Gegen 0.65.442 keine neue Rot-Stelle; s197 (angepasst an DEF-OFF1) und s358 neu PASS.
