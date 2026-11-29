@@ -1,0 +1,26 @@
+AHSentinel 0.65.450 – AHS-VEN-GW1 (Händler-Tooltip "Gewinn") – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Tooltip.lua, 10 Locales (+ Version/CHANGELOG).
+
+AHS-VEN-GW1 – Formel BELEGT (Tooltip.lua TT:LivePrice/TT:ProfitLine, AHAnalyzerPro.lua A:BestWay/A:ChooseWay, A:ScanMerchant):
+  Gewinn je Stück = bester Weg nach Gebühren (max aus Entzaubern netto, realer AH-Verkaufswert A:RealValue [nach Gebühr, Einzahlungsrisiko, Absatz],
+  Händler-Ankauf) − Händler-Verkaufspreis JE STÜCK (A.db.vendorBuy = Preis / Stapelgrösse, kleinster gesehener Preis).
+  Nachrechnung mit den Spieldaten 29.11. 20:22 (Simulator mit SVIN, Messung zz_vengw1; Preise von heute, nicht vom 28.11.):
+    Item                         Händler/St.  Ankauf  Markt  Median  RealValue  bester Weg  Gewinn
+    Essenz der Pein (8923)       200          50      70     59      55         55 AH       −145
+    Leere Phiole (3371)          4            1       5      7       4          4 AH        0
+    Staub der Verschlechterung   100          25      200    129     184        184 AH      +84
+    Verbleite Phiole (3372)      36           10      42     42      34         34 AH       −2
+    Kristallphiole (8925)        500          100     445    445     393        393 AH      −107
+    Staub des Verfalls (2928)    18           5       26     29      19         19 AH       +1
+    Essenz des Schmerzes (2930)  50           12      23     23      16         16 AH       −34
+    Blendungspulver (5530)       –            125     2500   169     2339       –           – (kein Händlerpreis gespeichert)
+  Jede Zeile geht auf (Gewinn = bester Weg − Händler/St.). Die Erwartungen im Befund nahmen teils den STAPEL-Preis (Leere Phiole "20c" = 5 Stück)
+  und den Marktpreis statt des realen Verkaufswerts; Abweichungen vom 28.11. (z. B. Staub der Verschlechterung −75c) passen zu "bester Weg =
+  Händler-Ankauf 25c" bei damals tieferem realen AH-Wert (25 − 100 = −75) – Verdacht, die Werte vom 28.11. liegen nicht mehr vor. Verdacht "Ankaufspreis statt Verkaufspreis": NICHT bestätigt.
+  Änderung: am Händlerfenster heisst die Zeile "Beim Händler kaufen, <Weg>: ±x / Stück" (Weg: "im AH verkaufen (nach Gebühren)", "an den Händler
+  zurück", "entzaubern"). Rechnung unverändert. Test s372 (Leere Phiole 20c für 5 -> 4c je Stück, Zeile nennt Händlerkauf und Weg).
+TESTS: FULL 0.65.450 (allein): 424 PASS / 24 FAIL – keine neue Rot-Stelle gegen 0.65.449, s43 wieder grün; neu s372 PASS.
+  addon_check AHSentinel-0.65.450.zip: OK (0 WARNUNG).
+Weiter: Hinweis 23:25 T126 (Scan-Portion an 16 ms) messen; DE-WID1 (Kopie fertig, Test s373) folgt als 0.65.451.

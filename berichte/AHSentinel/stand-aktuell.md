@@ -1,23 +1,23 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 29.11.2026 23:10 · Version 0.65.449 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 29.11.2026 23:45 · Version 0.65.450 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.449: 422/25 (s43 T126 Schwankung) -> fail449.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.450: 424/24 -> fail450.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Entscheid 20:39: HEUTE ABEND keine Sniper-Dateien (Sniper.lua, UI_Sniper.lua, Watcher.lua). Geparkt bis 30.11.:
   /tmp/claude-0/park_sn446/ (Sniper.lua mit ROT2-Nachtrag NoteFront/FrontAcc + CHANGELOG-Text), /tmp/claude-0/halt1 (Halt ab Wechsel,
   frontSince), /tmp/claude-0/pre1 (PRE1 + UX3 UI_Sniper, Locales "veraltet"/Vorschlag), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446/447/448 ANGENOMMEN. 0.65.449 (MW-AUSR, BH-QUOTE, BH-LEER in Le:Stats, MA4-Drossel) veröffentlicht 23:10. FULL 449: 24 rot.
-- 0.65.450 in Kopie /tmp/claude-0/ven (ungetestet): AHS-VEN-GW1 Händler-Zeile "Beim Händler kaufen, <Weg>: ±x / Stück" (Tooltip.lua
-  AddProfitLine, TT.WAY_TEXT, 4 Locale-Schlüssel). Test /tmp/claude-0/fix/s372.lua. Messung zz_vengw1 in /tmp/claude-0/sim2 (SVIN pc_2022).
+- 0.65.446–449 ANGENOMMEN. 0.65.450 (VEN-GW1 Händler-Zeile) veröffentlicht 23:45. FULL 450: 424/24 (fail450.txt).
+- 0.65.451 in Kopie /tmp/claude-0/dew (ungetestet): AHS-DE-WID1 (DEBuy.lua Meldung mit Quelle/Weg, UI_MarketView "neuester Preis", Locales).
+  Test /tmp/claude-0/fix/s373.lua. Danach Hinweis 23:25: T126 messen (A.longStep gc/base, s43 mehrfach).
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. 0.65.450 aus ven übernehmen (Tooltip.lua + Locales), s372 einfügen, Tests, FULL, veröffentlichen.
+1. 0.65.451 aus dew übernehmen (DEBuy.lua, UI_MarketView.lua, Locales), s373 einfügen, Tests, FULL, veröffentlichen. Dann T126 messen.
 2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
