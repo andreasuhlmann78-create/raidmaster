@@ -1,0 +1,634 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 32,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1795941227-01f144",
+ "kind": "wege",
+ "npc": [],
+ "time": 1795941227,
+ "version": "3.13.35",
+ "zones": [
+  {
+   "edges": [
+    {
+     "n": 2,
+     "p": [
+      38.7,
+      11.7,
+      39.2,
+      11.8,
+      39.7,
+      12.1,
+      40.3,
+      12.1,
+      40.8,
+      12.1,
+      41.4,
+      12.1,
+      41.9,
+      11.8,
+      42.6,
+      10.9,
+      43.2,
+      11.1,
+      43.5,
+      11.8,
+      43.9,
+      12.2,
+      44.5,
+      12.4,
+      45.4,
+      13,
+      45.9,
+      13.1,
+      46.6,
+      13.3,
+      47.1,
+      12.9,
+      47.8,
+      13.4,
+      48.4,
+      13.2,
+      48.9,
+      13.1,
+      49.4,
+      12.4,
+      49.7,
+      13
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      38.1,
+      11.8,
+      37.6,
+      11.7,
+      37.1,
+      11.7,
+      36.6,
+      12.1,
+      36.1,
+      12.3,
+      35.6,
+      12,
+      35.3,
+      11.2
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1418,
+   "name": "Ödland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 2,
+     "p": [
+      44.9,
+      25.6,
+      45,
+      26.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 3,
+     "p": [
+      44.9,
+      25.6,
+      45.1,
+      26.1,
+      45,
+      26.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      44.9,
+      25.6,
+      44.2,
+      25.1,
+      43.6,
+      25.5,
+      43.5,
+      26.2,
+      43.6,
+      26.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 5,
+     "p": [
+      44.8,
+      27.6,
+      45.1,
+      27.2,
+      45,
+      26.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      44.8,
+      27.6,
+      45,
+      26.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 8,
+     "p": [
+      44.8,
+      27.6,
+      44.8,
+      28.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      43,
+      33,
+      42.4,
+      33.2,
+      42.1,
+      33.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 3,
+     "p": [
+      43,
+      33,
+      42.1,
+      33.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 6,
+     "p": [
+      43,
+      33,
+      42.7,
+      32.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 3,
+     "p": [
+      42.1,
+      33.3,
+      41.9,
+      32.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      42.1,
+      33.3,
+      41.7,
+      32.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 2,
+     "p": [
+      41.7,
+      32.9,
+      41.9,
+      32.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 2,
+     "p": [
+      41.7,
+      32.9,
+      42.2,
+      32.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 2,
+     "p": [
+      42,
+      31.7,
+      41.9,
+      32.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 2,
+     "p": [
+      42,
+      31.7,
+      42.1,
+      31.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      42,
+      31.7,
+      42.2,
+      32.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      42.1,
+      31.1,
+      41.8,
+      30.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      42.1,
+      31.1,
+      42.2,
+      32.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      42.1,
+      31.1,
+      42.3,
+      31.6,
+      42.2,
+      32.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      42.1,
+      31.1,
+      43,
+      31.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      42.1,
+      31.1,
+      41.9,
+      32.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      42.6,
+      31.1,
+      43,
+      31.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      42.2,
+      32.1,
+      42.9,
+      32.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      42.2,
+      32.1,
+      41.9,
+      32.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 7,
+     "p": [
+      44,
+      30.1,
+      43.6,
+      30.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      44,
+      30.1,
+      44.7,
+      29.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 5,
+     "p": [
+      44,
+      30.1,
+      44.4,
+      30,
+      44.7,
+      30.3,
+      44.7,
+      29.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 8,
+     "p": [
+      43.6,
+      30.4,
+      43.2,
+      30.9,
+      43,
+      31.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 2,
+     "p": [
+      43.6,
+      30.4,
+      43,
+      31.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 5,
+     "p": [
+      43,
+      31.4,
+      42.9,
+      32.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 5,
+     "p": [
+      43,
+      31.4,
+      42.7,
+      32.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 3,
+     "p": [
+      42.9,
+      32.1,
+      42.7,
+      32.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      44.7,
+      29.4,
+      44.8,
+      28.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 7,
+     "p": [
+      44.7,
+      29.4,
+      44.7,
+      28.8,
+      44.8,
+      28.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 1,
+     "p": [
+      43.8,
+      27.5,
+      44.2,
+      27,
+      44.6,
+      26.7,
+      45,
+      26.5
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1424,
+   "name": "Vorgebirge von Hillsbrad"
+  }
+ ]
+}
