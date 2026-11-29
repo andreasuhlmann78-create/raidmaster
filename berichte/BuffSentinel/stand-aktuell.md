@@ -6,7 +6,7 @@ Ungeprüft: 0.9.84 (BS-TIMER1-REP0: Wiederholung Standard aus, T273 rep0, T219/T
 Einzelziel-Buff nur bei Ziel ich, ZAEHLER Ziel-Zählung, T281). Bericht ...-1844-0.9.83-download-0.9.84-0.9.85.
 
 ## Gerade in Arbeit
-Workflow "Addon-Prüfung" zum download-Stand 0.9.83 abwarten (Läufe wurden durch spätere Pushes abgelöst).
+Nichts angefangen. Workflow "Addon-Prüfung" mit download/ 0.9.83 grün (Lauf zum 0.9.85-Commit, frühere abgelöst).
 
 ## Nächste Schritte (Reihenfolge)
 1. Prüfung 0.9.84/0.9.85; nach ANGENOMMEN: prom.sh <höchste>.
