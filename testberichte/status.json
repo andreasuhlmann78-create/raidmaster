@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-11-29T19:47:56Z",
+ "ausgewertet": "2026-11-29T19:59:35Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -142,7 +142,7 @@
    ]
   },
   "ProfessionSentinel": {
-   "berichte": 23,
+   "berichte": 24,
    "letzter_test": {
     "id": "ProfessionSentinel-1795619120-a44af4-5",
     "version": "0.9.85",
@@ -184,6 +184,20 @@
       "forever 1.60.1 (Interface 16001)"
      ],
      "stack": "[C]: in function 'pcall'\n[Interface/AddOns/ProfessionSentinel/GoldSentinelTest.lua]:407: in function <...rface/AddOns/ProfessionSentinel/GoldSentinelTest.lua:400>\n[C]: in function 'resume'\n[Interface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua]:470: in function <...rface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua:453>\n[C]: in function 'pcall'\n[Interface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua]:524: in function 'Tick'\n[Interface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua]:541: in function <...rface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua:541>\n"
+    },
+    {
+     "addon": "ProfessionSentinel",
+     "art": "spiel",
+     "wo": "Lua",
+     "msg": "Interface/AddOns/ProfessionSentinel/TrainerRanks.lua:82: attempt to index local 'guid' (a secret string value, while execution tainted by 'ProfessionSentinel')",
+     "anzahl": 3,
+     "versionen": [
+      "0.9.100"
+     ],
+     "clients": [
+      "forever 1.60.1 (Interface 16001)"
+     ],
+     "stack": "[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:382: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:381>\n[tail call]: ?\n[tail call]: ?\n[tail call]: ?\n[C]: ?\n[Interface/AddOns/ProfessionSentinel/TrainerRanks.lua]:82: in function 'OnTrainerShow'\n[Interface/AddOns/ProfessionSentinel/TrainerRanks.lua]:268: in function <Interface/AddOns/ProfessionSentinel/TrainerRanks.lua:266>\n"
     }
    ]
   },
@@ -338,6 +352,20 @@
    "stack": "[C]: in function 'pcall'\n[Interface/AddOns/ProfessionSentinel/GoldSentinelTest.lua]:407: in function <...rface/AddOns/ProfessionSentinel/GoldSentinelTest.lua:400>\n[C]: in function 'resume'\n[Interface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua]:470: in function <...rface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua:453>\n[C]: in function 'pcall'\n[Interface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua]:524: in function 'Tick'\n[Interface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua]:541: in function <...rface/AddOns/ProfessionSentinel/GoldSentinelTakt.lua:541>\n"
   },
   {
+   "addon": "ProfessionSentinel",
+   "art": "spiel",
+   "wo": "Lua",
+   "msg": "Interface/AddOns/ProfessionSentinel/TrainerRanks.lua:82: attempt to index local 'guid' (a secret string value, while execution tainted by 'ProfessionSentinel')",
+   "anzahl": 3,
+   "versionen": [
+    "0.9.100"
+   ],
+   "clients": [
+    "forever 1.60.1 (Interface 16001)"
+   ],
+   "stack": "[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:382: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:381>\n[tail call]: ?\n[tail call]: ?\n[tail call]: ?\n[C]: ?\n[Interface/AddOns/ProfessionSentinel/TrainerRanks.lua]:82: in function 'OnTrainerShow'\n[Interface/AddOns/ProfessionSentinel/TrainerRanks.lua]:268: in function <Interface/AddOns/ProfessionSentinel/TrainerRanks.lua:266>\n"
+  },
+  {
    "addon": "ThreatSentinel",
    "art": "spiel",
    "wo": "Lua",
@@ -359,7 +387,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.445-df4e79cab6d1.txt"
    },
    "BuffSentinel": {
-    "anzahl": 290,
+    "anzahl": 291,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.88-a652bd97c5d1.txt"
    },
    "GSMesstest": {
@@ -371,26 +399,26 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 404,
+    "anzahl": 405,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 292,
+    "anzahl": 293,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 374,
+    "anzahl": 375,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 346,
+    "anzahl": 347,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 442,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1795979021-749d62.json"
+    "anzahl": 443,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1795981425-ac0628.json"
    }
   }
  }

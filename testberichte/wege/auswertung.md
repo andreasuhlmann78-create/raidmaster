@@ -114,14 +114,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 387, Knoten 894, zusammenhängende Teile 18
+- Wegstücke 484, Knoten 902, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 559 Knoten, Bereich 2–61 / 32–93
-  - Teil 2: 201 Knoten, Bereich 32–56 / 7–41
+  - Teil 1: 562 Knoten, Bereich 3–61 / 32–93
+  - Teil 2: 203 Knoten, Bereich 32–56 / 7–41
   - Teil 3: 42 Knoten, Bereich 56–68 / 23–45
-  - Teil 4: 18 Knoten, Bereich 58–62 / 49–55
+  - Teil 4: 23 Knoten, Bereich 58–62 / 49–55
   - Teil 5: 16 Knoten, Bereich 19–27 / 72–77
-  - Teil 6: 15 Knoten, Bereich 52–54 / 19–26
+  - Teil 6: 15 Knoten, Bereich 53–54 / 19–26
   - Teil 7: 7 Knoten, Bereich 34–36 / 57–61
   - Teil 8: 7 Knoten, Bereich 32–34 / 72–74
 
@@ -245,7 +245,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2767, Knoten 1137, zusammenhängende Teile 1
+- Wegstücke 2771, Knoten 1137, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -286,7 +286,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1434, Knoten 2017, zusammenhängende Teile 6
+- Wegstücke 1440, Knoten 2017, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1991 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–40 / 54–56
@@ -352,7 +352,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2112, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2124, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -377,7 +377,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 935× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 974× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
@@ -1093,3 +1093,8 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 8736 | 1446 | 52.3,27.7 -> 52.3,27.7 | 0.0 % | klein |
 | 15077 | 1434 | 27.4,76.9 -> 27.4,76.9 | 0.0 % | klein |
 | 15078 | 1434 | 26.7,76.4 -> 27.4,76.9 | 0.9 % | klein |
+| 2785 | 1418 | 51.4,76.9 -> 51.3,76.6 | 0.3 % | klein |
+| 2817 | 1418 | 42.4,52.9 -> 42.2,53.0 | 0.2 % | klein |
+| 6491 | 1418 | kein Ort im Datenpaket -> 56.8,24.8 | - | fehlt im Datenpaket |
+| 6868 | 1418 | 2.4,46.1 -> 2.5,46.1 | 0.1 % | klein |
+| 9356 | 1418 | 2.8,45.9 -> 2.9,45.9 | 0.1 % | klein |
