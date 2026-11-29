@@ -1010,3 +1010,18 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
        Grund für ein Feld sieht: im Bericht begründen, Nutzer entscheidet.
     Tests: Nachbau Krieger ohne Wetzstein -> kein Waffen-Feld; Wetzstein in Tasche, nichts auf Waffe -> rot; aufgetragen -> Restzeit; Tasche leer + aufgetragen
     -> Restzeit; Stumpfwaffe + nur Wetzstein -> kein Feld. Gegenproben rot. Locales EN/DE, CHANGELOG. Reihenfolge: nach BS-TIMER1-REP0 und ZIEL1.
+
+>>> AUFTRAG BS-WAFFE1 (Entscheid des Nutzers 29.11. 18:53, Auswahl): kleines Fenster zum Waffenwechsel (Waffen, Schild, Nebenhand, Distanz)
+    Wortlaut: "ich möchte ein kleines UI um Waffen zu wechseln bzw. Schild etc." Auswahl: in BuffSentinel · Sätze selbst speichern · auch im Kampf.
+    - Sätze: Spieler rüstet aus und drückt "Satz speichern" (2–3 Sätze, z. B. "Zweihand", "Einhand + Schild", "Zwei Waffen"). Gespeichert je Charakter:
+      Item-ID + Platz (Haupthand 16, Nebenhand 17, Distanz 18); bei gleichen Items mehrfach im Beutel: das erste passende. Keine Namen ins Repo.
+    - Fenster: je Satz ein kleiner Knopf (Symbol der Haupthand), aktiver Satz hervorgehoben; Shift+ziehen verschiebt (wie Buffleiste); Option an/aus.
+      Fehlt ein Teil eines Satzes in Taschen und am Körper -> Knopf grau mit Hinweis (Grundsatz 18:49: nichts anbieten, was nicht da ist).
+    - Wechsel: SecureActionButton (type "macro", macrotext "/equipslot 16 …" bzw. "/equip …") – Attribute NUR ausserhalb der Kampfsperre setzen;
+      im Kampf nur klicken. Ändern sich Taschen/Sätze im Kampf: Aktualisierung nach PLAYER_REGEN_ENABLED nachholen.
+    SCHRITT 1 – MESSEN (zuerst, mit Testknopf): Geht der Wechsel per sicherem Knopf im Kampf in WoW Forever (ADDON_ACTION_BLOCKED? Fehlermeldung?
+      Waffe gewechselt ja/nein)? Ausserhalb genauso. Protokollzeile WAFFE je Wechsel (Ort Kampf/ausserhalb, Erfolg, Dauer bis PLAYER_EQUIPMENT_CHANGED).
+      Geht es im Kampf nicht: berichten, nicht umgehen; Nutzer entscheidet neu.
+    SCHRITT 2 – Bauen wie oben. Leistung: Taschen nur bei BAG_UPDATE_DELAYED / PLAYER_EQUIPMENT_CHANGED lesen, ≤ 1 ms.
+    Tests: Nachbau Satz speichern/laden, Teil fehlt -> grau, Attribut-Änderung im Kampf -> 0 (zurückgestellt), Kampfende holt nach, Gegenproben rot.
+    Reihenfolge: nach BS-TIMER1-REP0, BS-TIMER1-ZIEL1, BS-KRIEGER1. Messung (Schritt 1) darf früher in eine Version.
