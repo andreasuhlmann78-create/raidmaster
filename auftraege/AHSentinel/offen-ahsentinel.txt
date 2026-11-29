@@ -8131,3 +8131,31 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     PRÄZISIERUNG AHS-BUY-NAV1 (Supervisor 08:31, nach Frage des Nutzers "der Sniper aktualisiert sowieso von selbst?"): Die Sniper-Ansicht
     NICHT anfassen – sie lädt bei eingeschaltetem Sniper von selbst (reihum ~0,7 s, "gesucht vor x Sek."). Damit berührt NAV1 den Sniper nicht
     (SN-SCHUTZ: "berührt nein" belegen). Nur Einkauf, Wächter, Schnäppchen, Markt, Verkaufen.
+
+>>> 0.65.442 + 0.65.443 – Supervisor 29.11. 09:15: BEIDE ANGENOMMEN (Code geprüft, addon_check 0.65.443 OK; 0.65.442 nur "niedriger als 0.65.443" = Folge der
+    Reihenfolge, kein Fehler im Inhalt). SN-SCHUTZ eingehalten, selbst nachgeprüft: git diff 0.65.441..0.65.443 ändert nur AHAnalyzerPro.lua, Buy.lua,
+    UI_Buy.lua, Locales, CHANGELOG, toc – Sniper.lua, LegacyAH.lua, UI_Sniper.lua, Watcher.lua 0 Zeilen. Berichtzeile "SN-SCHUTZ: berührt …" vorhanden.
+    - AHS-DEF-OFF1: A:StartOff beim Laden und bei jedem AH-Öffnen (nicht in der Testroutine) – richtig. Siehe Befund AHS-DEF-OFF2 unten.
+    - AHS-BUY-WAIT1 (a)(b): Text nennt den wahren Grund (Wächter-Schnäppchen) – richtig. (c) und SN-WAE1 bleiben offen (eigene Version unter SN-SCHUTZ).
+    - AHS-PERF-BRW1 (Teil): RefreshLater ab 400 Zeilen; Nachbau 32,3 -> 12,2 ms. Bleibt OFFEN bis zur Messung im Spiel (Ziel ≤ 40 ms längstes Bild,
+      16 ms üblich); table.sort 3300 Zeilen bleibt synchron – Verdacht, zu messen.
+    - AHS-BUY-NAV1: Item-Ansicht "Aktualisieren" lädt das Item neu, Ansicht bleibt; Suchfeld geändert -> "Suchen". Sniper-Ansicht unberührt. Richtig.
+      Bleibt bis zum Spieltest offen.
+    - AHS-SN-LAG3 zurückgestellt (Sniper.lua, eigene Version) – einverstanden.
+
+>>> BEFUND AHS-DEF-OFF2 (MITTEL, neu 29.11. 09:15) – "aus" ist beim erneuten AH-Öffnen nicht ganz aus
+    A:StartOff setzt nur db.watcher.enabled = false, ruft aber nicht W:SetEnabled(false) (Watcher.lua Z. 96–107: Abort + ClearTargets +
+    WATCHER_CHANGED). Die Wächter-Schnäppchen in Sn.extra (Sniper.lua Z. 66, nur im Speicher) bleiben deshalb nach Schliessen und erneutem Öffnen des
+    AH stehen, bis W:Cleanup sie nach TARGET_LIFE 120 s (Watcher.lua Z. 30) wegräumt. In dieser Zeit liefert Sn:IsArmed (Sniper.lua Z. 4244–4249) über
+    HasExtraTargets TRUE -> der Sniper sucht/kauft Wächter-Funde, obwohl Sniper UND Wächter "aus" zeigen; Kauf-Taste/Mausrad können belegt sein
+    (ApplyBindings). Genau das Bild vom Spieltest 08:11 ("Warte …", Sniper aus).
+    Beim Laden (/reload) tritt es nicht auf (Sn.extra leer).
+    Auftrag: in A:StartOff den Wächter über W:SetEnabled(false) bzw. W:Abort() + W:ClearTargets() ausschalten (nur Watcher/AHAnalyzerPro, Sniper.lua
+    nicht anfassen), kein Chat dazu. Nachbau: Wächter an -> Fund in Sn.extra -> AH zu -> AH auf innerhalb 120 s -> Sn:IsArmed() == false, keine
+    SNIPER-SUCHE, keine Override-Bindung. Vorher FAIL / nachher PASS belegen. SN-SCHUTZ: Sniper-Takt-Nachbau vorher/nachher wie in 0.65.442.
+
+>>> SPIELTEST für den Nutzer (0.65.443, ab sofort im Discord): (1) /reload und AH öffnen -> Sniper und Wächter aus, Chatzeile 1×.
+    (2) Sniper einschalten, 1 Min laufen lassen -> /ahs protokoll, SN-T2 Median ≤ 0,8 s (Referenz 0,70–0,74 s).
+    (3) Einkauf: Stoff suchen, Leinenstoff öffnen -> längstes Bild (BRW1) ≤ 40 ms, Item erscheint ohne 4 s Wartezeit.
+    (4) In der Item-Ansicht "Aktualisieren" -> Ansicht bleibt, Angebote frisch. Suchfeld ändern -> Knopf "Suchen" -> Liste.
+    CurseForge/download: erst 18:00 (AHSentinel steht in curseforge/projects.json).
