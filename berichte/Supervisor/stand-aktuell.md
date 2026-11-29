@@ -1,29 +1,27 @@
-# Stand Supervisor – 29.11.2026 08:30
+# Stand Supervisor – 29.11.2026 18:31
 
 ## Gerade in Arbeit
-- AHSentinel 0.65.442 in Arbeit (BRW1, BUY-WAIT1, SN-WAE1, DEF-OFF1, BUY-NAV1, LAG3, BIG1). Prüfung streng nach SN-SCHUTZ:
-  Takt vorher/nachher ≤0.8 s (Median SN-T2), Sniper-Satz ohne neues Rot, Berichtzeile "SN-SCHUTZ: berührt …" – fehlt sie: ablehnen.
+- Warten auf Berichte: AHSentinel (AHS-SN-ROT2 HOCH, BRW1 HOCH, PREIS-GR1, ABS-UNPL1, CAN2), BuffSentinel-Spieltest 0.9.83 (Ton).
 
 ## Nächste Schritte (Reihenfolge)
-1. Bericht AHS 0.65.442 prüfen (SN-SCHUTZ, addon_check, Code gegen Entscheide).
-2. ThreatSentinel: 2.5.33 nach download/ (Auftrag 08:35 offen, download/ hat noch 2.5.32). Danach md5 gegen announce prüfen.
-3. Nach /reload-Upload des Nutzers: BIG1 Sortierfeld y aus den Daten auswerten.
-4. Montag: ProfessionSentinel (PS-DL 0.9.101/0.9.102, offene Befunde) und LevelPilot (3.13.35 kalt, LP-GEF99 HOCH, T261 1143 ms).
+1. AHS-Bericht prüfen: ROT2 nur Auswahl des vorderen Treffers (SN-SCHUTZ), Nachbau mit 3 Zielen je ~33 % vorne; Takt ≤ 0,8 s.
+2. BS 0.9.83: Ton bei Vorwarnung/Ablauf/Wiederholung im Kampf (ZAEHLER "Ton gespielt"), dann 0.9.83 -> download/.
+3. TS 2.5.34 nach download/ (seit 09:55 offen, mehrfach angestossen) – nachfassen.
+4. Montag: ProfessionSentinel und LevelPilot (Pause bis Mo/Di).
 
 ## Offen beim Nutzer
-- Wächter-Leuchten: nur gesicherte Tipps / nicht während Sniper / beides / so lassen?
-- CurseForge CF-1 Antwort; Preisverlauf-Graph ja/nein.
-- Offizier A: T270 Raster-Test mit BuffSentinel 0.9.72.
-- Nutzer: Krieger-Kämpfe mit Schlachtruf für BS-TIMER1-Daten.
+- AHS Spieltest Punkt 4: bleibt die Item-Ansicht bei "Aktualisieren" offen?
+- Wächter-Leuchten (nur gesicherte Tipps / nicht während Sniper / so lassen).
+- CurseForge-Kommentar Preisverlauf-Graph unbeantwortet.
+- Offizier A: T270 Raster-Test (BS).
 
 ## Entscheide des Nutzers seit letztem Stand (alle in shared/wissen/entscheide.md)
-- 29.11. 08:19/08:20/08:26: Wächter und Sniper per Default aus; Sniper mit äusserster Vorsicht (SN-SCHUTZ, kein Rückschritt);
-  "Item neu suchen" als Grundsatz in allen Reitern (AHS-BUY-NAV1, Sniper-Ansicht ausgenommen).
-- 28.11.: Sniper hat Prio (19:28); TS weiter messen (TS-M1-c); Klick-Raster für Offizier A einschalten.
+- 13:02 BS Buffleiste immer, Shift ziehen · 13:31/14:40 BS Abklingzeit-Zahlen auf Aktionsknöpfen · 15:52 im Kampf selbst zählen
+- 17:19 Zähler-Ablauf muss hörbar sein · 18:06 AHS heute nicht auf CurseForge
 
 ## Wichtig zu wissen
-- BuffSentinel 0.9.72 (Klick-Raster EIN) in download/, md5 7ab1897f… = announce.
-- ThreatSentinel 2.5.32 in download/ (Lua-Fehler-Fix), 2.5.33 angenommen, nur announce.
-- Sniper-Takt belegt: Median 0.70–0.74 s ohne Treffer (wie 0.65.375). Halt 3 s / 1.5 s Wiederholung.
-- Uploader Rechner B läuft (2.3.30). Daten-Repo Zweig nachlieferung-rechner-b-2026-11-28 = Sicherung.
-- PS und LP pausieren bis Montag/Dienstag.
+- Forever: Zauber-Abklingzeit und Auren im Kampf geschützt; eigene Zauber-ID im Kampf lesbar (BS-TIMER1/CD1 bauen darauf).
+- BS 0.9.83 angenommen (Code), Leistung Abklingzeit im Spiel 0,7–0,9 ms; download/ noch 0.9.72.
+- TS 2.5.34 angenommen (Lage S/G), Gruppen-Erkennung im Spiel belegt; "Ziel ich" draussen lesbar, Instanz Verdacht geschützt.
+- AHS 0.65.443: Takt Median 0,71 s; Treffer nicht reihum vorne (ROT2); download/CurseForge 0.65.423.
+- Neue Prüfregeln E 29.11.: Sniper je Ziel "vorne" zählen; gezählte Meldung ist kein Ton-Beleg.
