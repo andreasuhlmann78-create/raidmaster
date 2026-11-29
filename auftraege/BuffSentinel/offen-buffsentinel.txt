@@ -1136,3 +1136,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Leucht-Rahmen/Glanz wie Blizzards Proc-Leuchten bzw. das Leuchten der Buffleiste), nicht nur Farbe/Text. Ausserhalb des Kampfs sofort, sobald ein
     entfernbarer Debuff gefunden wird; im Kampf nur bei belegtem lesbarem Weg (siehe oben, Messung Namensplaketten/Gruppenrahmen). Nur Bild, keine
     sicheren Attribute im Kampf. Nächster Punkt von BuffSentinel.
+
+>>> 0.9.91 in download/ – Supervisor 29.11. 20:45: GEPRÜFT, md5 47ddb3d8… = announce. ERLEDIGT.
+>>> 0.9.92 + 0.9.93 (BS-RASTER-GLOW1 + Nachtrag 20:37) – Supervisor 29.11. 20:45: ANGENOMMEN (Code), addon_check 0.9.93 OK (0 WARNUNG).
+    A) Stand vorher ehrlich belegt (Leuchten nur bei "wichtig"); jetzt leuchtet jeder Debuff, den ICH entfernen kann, pulsierend wie die Buffleiste, Farbe der
+       Art, wichtig rot; nur Bild (im Kampf erlaubt). Richtig.
+    B) Im Kampf NICHT gebaut, nur Messung "plaketten" (≤ 1×/s) und "Sichtbarkeit geschützt" an den Gruppenrahmen – richtig (nicht raten).
+    SPIELTEST später (Entscheid 20:35/20:38: nebenher): ausserhalb des Kampfs ein Gruppenmitglied mit entfernbarem Debuff -> Icon pulsiert; im Kampf
+    mit Reinigungsklasse (Offizier A) und Namensplaketten an -> Zeile "plaketten" im Upload (Behälter gefunden? Symbol lesbar/geschützt?).
