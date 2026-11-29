@@ -1,15 +1,15 @@
 # BuffSentinel – Stand der Sitzung
 
 ## Stand 29.11.2026 08:14 · Version 0.9.72 (nur announce/, md5 7ab1897f…)
-download/ = 0.9.71 (angenommen 29.11. 08:10). 0.9.72: BS-RASTER1-ON – Klick-Raster Standard EIN (Forever, Reinigungsklassen; nil = an,
-eigene Wahl foreverGridSet bleibt; Umstellung MigrateRasterOn), Chatzeile einmal. NACH ANNAHME SOFORT prom.sh 0.9.72 (Offizier A wartet).
+download/ = 0.9.72 (angenommen 29.11. 08:35, md5 7ab1897f…). 0.9.72: BS-RASTER1-ON – Klick-Raster Standard EIN (Forever, Reinigungsklassen; nil = an,
+eigene Wahl foreverGridSet bleibt; Umstellung MigrateRasterOn), Chatzeile einmal. In download/ seit 29.11. 08:36 (Offizier A bekommt es über den Uploader).
 Bericht 2026-11-29 …-0.9.72-bs-raster1-on.txt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.72 abwarten; nach ANGENOMMEN SOFORT: prom.sh 0.9.72 (download/, md5 gleich, README) – Uploader bringt es Offizier A.
+1. T270 im Spiel (Offizier A, Priester, Gruppe, bannbarer Debuff) – Nutzer meldet; dann blizzMax/cast-Messung auswerten.
 2. T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
 2b. BS-TIMER1: Messung "cast" (Zauber-ID im Kampf lesbar?) + buffDur aus Daten auswerten; NUR wenn lesbar: Schritt 2 (Zähler, Symbol wie echter
    Buff, Meldung bei Ablauf + Wiederholung, Tooltip "geschätzt", Tod setzt zurück, ≤1 ms, Tests + Gegenprobe, Ingametest Krieger).
