@@ -965,3 +965,12 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     4) Nachbau: Ton "buff" aus -> Zähler-Ablauf spielt trotzdem den Zähler-Ton (vorher FAIL / nachher PASS); proc-Ton 1 s vor Ablauf -> Ablauf-Ton
        kommt trotzdem. Gegenproben rot.
     Spieltest danach: Schlachtruf im Kampf auslaufen lassen -> Ton bei Vorwarnung, Ablauf, Wiederholung hörbar; Protokoll "Ton gespielt".
+
+>>> 0.9.83 (BS-TIMER1-TON1) – Supervisor 29.11. 17:55: ANGENOMMEN (Code), addon_check OK (0 WARNUNG), md5 025ca818… = Bericht.
+    Eigene Ton-Art "bufftimer" Standard AN (greift auch bei bestehenden Spielern, base.on nil -> def.on), nicht an "buff" gekoppelt, Vorrang vor
+    anderen Tönen, Ton-Zählung gespielt/aus/gedrosselt in ZAEHLER. Abweichung "gleiche Art 0,5 s statt 4 s" EINVERSTANDEN – Begründung stimmt
+    (Vorwarnung 3 s hätte den Ablauf verschluckt).
+    LEISTUNG 0.9.82 selbst nachgeprüft (Daten-Repo, Upload 17:29, Kämpfe 17:11–17:15): längster Rahmen 0,8–0,9 ms, ABKLING Durchsichten max
+    0,67–0,73 ms, Takt max 0,04–0,13 ms, über 16 ms 0, Abweichung max 0,1 s -> Leistungsziel ≤ 1 ms im Spiel ERREICHT.
+    Offen bis Spieltest: Ton hörbar bei Vorwarnung/Ablauf/Wiederholung (ZAEHLER "Ton gespielt" > 0), Wiederholung alle 10 s im Kampf.
+    Danach 0.9.83 -> download/.
