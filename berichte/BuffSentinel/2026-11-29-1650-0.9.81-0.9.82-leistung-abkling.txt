@@ -1,0 +1,25 @@
+BuffSentinel 0.9.81 + 0.9.82 – Leistung Abklingzeit-Zahlen (eigene Auswertung der Daten 0.9.80) · umgesetzt, zur Prüfung
+Testversionen nur announce/ (DL-ABN): 0.9.81 md5 360df4540183f5dfe6c04c8dd6aeab25, 0.9.82 md5 cef01d3d45ed78b140374d7286a3fed2.
+
+DATEN (goldsentinel-daten, Desktop des Nutzers, Upload 16:44, 0.9.80, Krieger, 16:27–16:36, 14 Kämpfe):
+- ABKLING-Abgleich: geschätzt beim Ende 0–3 je Kampf, verglichen = geschätzt, Abweichung Mittel 0,0–0,1 s, max 0,1 s. Schätzung im Spiel belegt
+  genau (für die gemessenen Zauber; Zurücksetzen durch Talente kam nicht vor).
+- Login-Zeile: 96 Aktionsknöpfe gefunden, countdownForCooldowns = 0 (Blizzard-Ziffern aus) -> Verdacht "Blizzard zeichnet geschützte Werte"
+  weiter offen; Test braucht die Option einmal an (T279-Punkt des Supervisors).
+- LEISTUNG (Problem): Durchsicht der Knöpfe 1,13–2,38 ms (Ziel <= 1 ms) und längster Rahmen ACTIONBAR_UPDATE_COOLDOWN 2,7–4,7 ms in allen
+  Kämpfen 16:21–16:36. Ursachen: (a) volle Durchsicht in einem Bild über alle sichtbaren Knöpfe (im Kampf ~40 geschützte Lesungen umsonst);
+  (b) die Mess-Probe aus 0.9.78 (auch alle 5 s noch ~2,7 ms, im selben Handler). Schon 0.9.78/0.9.79 zeigten 1,8–3,0 ms (Probe alle 0,5 s).
+- T274 nebenbei: Kampf 16:28 Rest beim Kampfbeginn 10,9 s -> Vorwarnung 1 + Ablauf 1 IM Kampf, danach neu gewirkt (Wiederholung 0, weil vor
+  10 s neu gewirkt). Kampf 16:30: Vorwarnung 1 im Kampf. Wiederholung alle 10 s im Kampf weiter nicht belegt.
+
+UMSETZUNG:
+- 0.9.81 CDNum.lua: Durchsicht in Stücken mit Zeitbudget 0,5 ms je Bild (mindestens ein Knopf, Rest im nächsten Takt 0,1 s; laufende Zahlen
+  als Menge CD.run statt Liste). Im Kampf: Platz einmal geschützt gelesen -> bis Kampfende/Belegungswechsel nicht neu lesen (nur Schätzung;
+  Belegungswechsel leert die Merker). Kampfende: sofort volle echte Durchsicht (Abgleich). ABKLING zusätzlich "im Kampf übersprungen".
+  SelfTest T219: ResolveEntries je Aufruf auf eigenes Bild (T250 einmal rot 12,8 ms durch Speicherbereinigung, wie T218 in 0.9.73).
+- 0.9.82 Messung.lua: Probe BS-CD1 Schritt 1 im Spiel aus (M1.CD_ON = false, auch kein Hook mehr); Messfrage beantwortet, Zählung echt/geschützt
+  liefert ABKLING.
+TESTS: T278 neu "skip" (zweite Durchsicht im Kampf: 1 API-Aufruf statt 4, Zahlen gleich) und "budget" (Uhr +0,3 ms je Messung: Durchsicht in
+2 Takten, vollständig, max <= Budget + 1 Schritt). T276 "offGame" (im Spiel aus -> nichts gezählt). Gegenproben je rot: Überspringen weg ->
+skip; Budget weg -> budget. Nachbau 8/8 PASS, addon_check OK.
+ZU MESSEN (nächster Upload): LEISTUNG je Kampf sollte ACTIONBAR_UPDATE_COOLDOWN deutlich unter 1 ms zeigen; ABKLING "Durchsichten max" <= ~0,6 ms.
