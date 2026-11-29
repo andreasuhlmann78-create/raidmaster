@@ -8053,3 +8053,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     SPIELTEST (Nutzer, /reload): wie 21:34 – 1 Ziel 3 Min., dann 3 Ziele (mit einem grossen, z. B. Lederhandschuhe ~500 Angebote) 3 Min.;
     einmal in Einkauf suchen (viele Ergebnisse); dann /ahs protokoll + /reload. Prüfe: keine "LANGSAM Buy.lua … BROWSE_RESULTS" > 40 ms,
     Takt-Zeilen mit z/v/s/t/y.
+
+>>> MT-Prüfung 29.11.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:38) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-11-29-0541-markt-tabellen.txt. Tests 20/20, 22/22, 6/6; neue Fassung lädt (lupa), 10 737 Bytes,
+    keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 47 Zellen, p 0..1, n >= 30 – ok. Fallzahlen weiter unter 16.11. (7 Zellen): Entzaubern 2:4:a n 1279 -> 825,
+    2:1:a 750 -> 602; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9, bis 0.8 425 -> 293; Verkauf de:1 11 -> 2, de:5 34 -> 21.
+    Gegen 28.11. fällt KEINE Fallzahl (2:4:a 816 -> 825, 2:1:a 599 -> 602, 2:6:a 250 -> 266, Kaufen bis 0.9 648 -> 649, darüber 70 -> 81).
+    PC-Journal weiter voll (D/P/B 1679/176/1145 = 3000; D 1687 -> 1679). Laptop-Journal seit 24.11. unverändert (1698/172/1132).
+    KERN-ABGLEICH 29.11.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL) – kein Befund.

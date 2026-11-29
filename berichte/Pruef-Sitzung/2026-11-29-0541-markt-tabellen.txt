@@ -1,0 +1,61 @@
+Markt-Tabellen täglich – 29.11.2026 (geplante Aufgabe, Lauf 05:38 MEZ)
+=====================================================================
+Ergebnis: Tabelle NICHT committet – Entscheid des Nutzers 25.11. 06:31 ("16.11. behalten", Fallzahl-Regel gilt weiter; 7 Zellen liegen weiter
+unter der Repo-Fassung 16.11.). Gegen gestern fällt keine Fallzahl. Befund "MT-Prüfung 29.11.2026" unten in auftraege/AHSentinel/offen-ahsentinel.txt,
+Zeile im nachrichten-log. Committet: testberichte/markt/kern/2026-11-29.md, dieser Bericht, die Einträge. Repo-Tabelle bleibt Stand 16.11.
+
+Datenlage
+- Daten-Repo main: neuester Commit 28.11. 22:38 MEZ (< 36 Std.). tage/ 21.–28.11. (neu: 28.11. JD5SLR5, NVITMSE, M6UO3AL).
+- 22 Stände, alle 4 Rechner; aktuell/ alle 4 gepackt (.lua.gz, JD5SLR5 neu gepackt statt ungepackt):
+    aktuell/  AUSPLUSLAPTOP, DESKTOP-NVITMSE, DESKTOP-JD5SLR5, MININT-M6UO3AL (alle gepackt)
+    tage/21.11. JD5, M6U · 22.11. JD5, NVITMSE, M6U (ungepackt) · 23.11. Laptop (gepackt), M6U (ungepackt) · 24.11. Laptop, NVITMSE
+         · 25.11. Laptop · 26.11. Laptop, M6U · 27.11. Laptop, NVITMSE, M6U · 28.11. JD5, NVITMSE, M6U (alle gepackt)
+- Journal je Stand aktuell (D/P/B, t ältester–neuester): Laptop 1698/172/1132 (577766–592483, seit 24.11. unverändert);
+  NVITMSE 1679/176/1145 (577787–598136; voll: 3000); JD5 –/171/19 (571812–598236); M6U 158/77/34 (572125–598202).
+- Tests: test_kern_daten.py 20/20, test_markt_tabellen_alle.py 22/22, test_sv_gz.py 6/6.
+
+Prüfung der neu gerechneten Fassung (nur im Arbeitsordner, verworfen)
+- Lädt in Lua (lupa) ok · 10 737 Bytes < 50 KB ok · keine Spieler-, Rechner- oder Realm-Namen (nur Zahlen und Schlüssel) ok ·
+  Zustände nur offen/durch ok · kern: markt 30 (p 0.0095–0.1045, n ab 567), gilde 47 (p 0.0094–0.7535, n ab 30) ok · Teil alle: 2 Tage, weggelassen 0.
+- NICHT ok (Fallzahl-Regel): 7 Zellen weiter unter 16.11. (unten). Gegen gestern steigt jede Fallzahl oder bleibt gleich.
+
+Wellen je Band (Repo 16.11. -> heute; gestern gerechnet in Klammern)
+  5-25   steigt 0.649 -> offen 1.109 (offen 1.109)
+  26-35  durch  0.149 -> offen 1.037 (offen 1.037)
+  36-45  offen  0.230 -> durch 0.977 (offen 0.977)   <- Zustand gegen gestern geändert
+  46-55  offen  0.453 -> offen 1.153 (offen 1.177)
+  56-60  offen  0.449 -> durch 1.115 (offen 1.131)   <- Zustand gegen gestern geändert
+  Alle 10 Tage. (Entspricht der gestern nur im Arbeitsordner gerechneten Variante mit Nachlieferung Rechner B.)
+
+Entzaubern (Repo 16.11. -> heute; n, nKauf, Tabelle, Gewinn, Mindest; gestern n in Klammern)
+  2:4:a 1279/1205/0.965/0.258/0.20 -> 825/770/0.971/0.225/0.20   (816; n unter 16.11.)
+  2:1:a 750/0/1.007/–/0.20         -> 602/0/0.990/–/0.20         (599; n unter 16.11.)
+  2:6:a 124/62/0.950/0.199/0.30    -> 266/225/1.012/0.275/0.20   (250)
+  2:3:a 20/0/0.947/–/0.20          -> 96/0/1.009/–/0.20          (96)
+  2:5:a 48/35/1.030/0.167/0.30 (46) · 2:7:a n 13 (3), Tabelle 1.026 · 2:2:a n 4, 2:3:w n 1, 3:2–3:5 n 2–3 (n < 5, nicht gewertet)
+  Mindestgewinn je Gruppe: 0.20 ausser 2:5:a 0.30, 2:2:a und 2:3:w 0.25.
+
+Kaufstufen (Repo -> heute; n, Gewinn; gestern n in Klammern)
+  bis 0.6  21 +52.7 %  -> 1 +12 566.7 % (1; Einzelfall, n < 5)
+  bis 0.7  155 +39.5 % -> 9 +58.1 %     (9)
+  bis 0.8  425 +30.7 % -> 293 +31.9 %   (293)
+  bis 0.9  598 +17.5 % -> 649 +22.5 %   (648)
+  darüber  15 −6.5 %   -> 81 +4.5 %     (70; gestern +6.5 %)
+
+Verkaufsquoten (heute; Stufen bis 0.90/0.97/1.03/1.10/darüber, n und Quote)
+  de:     2 0.500 · 25 0.400 · 61 0.641 · 11 0.309 · 21 0.613   (gestern 2/23/59/11/21)
+  misc:   41 0.581 · 17 0.647 · 27 0.667 · 18 0.667 · 34 0.735   (gestern 39/16/25/16/31)
+  consum: 31 0.742 · 8 0.750 · 11 0.455 · 3 0.667 · 17 0.812    (gestern 29/8/8/2/15)
+  kleine n: cloth 4/5/12/4/2, gear2 5/2/6/2/6, herb 2/5/4/3/5, leather 1/2/3/2/4, gear3 1/–/1, metal 2 (bis 0.90) + 1 (darüber)
+
+Teil kern: 3 Quellen, 77 Zellen (markt 30, gilde 47; gestern 30/47).
+  Weg markt weitergegeben (Brier 0.0279 < 0.0299, n 1 045 626; 0.0534 < 0.0572; 0.0573 < 0.0581).
+  Weg gilde weitergegeben (0.0842 < 0.0873; 0.0907 < 0.1009; 0.0901 < 0.0999).
+
+Kern-Abgleich (testberichte/markt/kern/2026-11-29.md)
+  Zellen, die nicht aufgehen: JD5 0, NVITMSE 0, M6U 0 (Ziel 0). "Kern hält ältere Fälle": 0 / 4 / 5 (kein Fehler, KERN-S1b).
+  Verkauf ausserhalb 95 %: JD5 1, NVITMSE 3, M6U 1. -> kein KERN-ABGLEICH-Befund.
+
+Änderungen gegen gestern: Fallzahlen steigen (2:4:a +9, 2:1:a +3, 2:6:a +16, 2:7:a +10, Kaufen darüber +11, Verkauf misc/consum/de +2…+3);
+  Wellen 36-45 und 56-60 offen -> durch. PC-Journal voll (D 1687 -> 1679 durch Ring); 2:1:a trotzdem +3 durch neue Stände 28.11.
+Zweige nachlieferung-rechner-b-* nicht gelesen (Anweisung nimmt nur main; siehe Hinweis gestern).
