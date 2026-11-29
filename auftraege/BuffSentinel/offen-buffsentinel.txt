@@ -1112,3 +1112,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
        Rahmen im Kampf ein lesbares Zeichen setzt (z. B. Sichtbarkeit des Debuff-Symbols / dispelDebuffFrames:IsShown, Rahmenfarbe) – nur lesen, Wert geschützt?
        Zeigt die Messung einen lesbaren Weg: leuchten im Kampf darüber. Sonst: berichten, nichts raten; im Kampf bleibt es beim Klick-Raster ohne Markierung.
     Reihenfolge: nach BS-RASTER-TXT1 (HOCH) und BS-RASTER-LAY1. Messung (B) darf in dieselbe Version wie A.
+
+>>> T270 / Klick-Raster im Spiel – Supervisor 29.11. 20:35, Nutzer 20:30 (Bericht von Offizier A): "er hat bei den Namensplaketten von WoW die Debuffs
+    gesehen und dann den Knopf gedrückt". -> Klick-Raster im Spiel benutzt: Reinigen per Knopf funktioniert (Aussage, Protokoll/Upload von Offizier A
+    folgt zur Bestätigung). Wie erwartet sah er im Kampf WER betroffen ist nicht über BuffSentinel, sondern über Blizzard (hier: Namensplaketten).
+    HINWEIS für BS-RASTER-GLOW1 (B): Offizier A nutzt die NAMENSPLAKETTEN, nicht die Gruppenrahmen – das erklärt die Messung "blizzRahmen … mit Debuff 0".
+    Messung um Namensplaketten erweitern (nur lesen): Zeigt Blizzards Plakette eines befreundeten Spielers im Kampf ein Debuff-Symbol, ist dann z. B. die
+    Sichtbarkeit des Symbol-Rahmens (IsShown) lesbar oder geschützt? Je Kampf zählen (lesbar/geschützt, mit bannbarem Debuff ja/nein falls lesbar).
+    Nur wenn lesbar: Leuchten im Kampf darüber. Nicht raten.
