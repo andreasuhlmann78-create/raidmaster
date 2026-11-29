@@ -848,3 +848,15 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     muss die 180 s neu lernen). (2) Im Kampf erneut wirken -> Symbol mit Restzeit erscheint. (3) So lange kämpfen (mehrere Kämpfe ohne Pause), bis er
     abläuft -> 5 s vorher Leuchten + Ton, beim Ablauf Meldung, danach alle 10 s, bis neu gewirkt. (4) /bsen protokoll -> Zeile ZAEHLER mitschicken.
     download/ bleibt 0.9.72 bis T274 bestanden (dann 0.9.74 -> download/).
+
+>>> 0.9.75 (BS-LEISTE1) + 0.9.76 – Supervisor 29.11. 13:40: ANGENOMMEN (Code), addon_check 0.9.76 OK (0 WARNUNG). Entscheid 13:02 in
+    shared/wissen/entscheide.md übertragen.
+    Geprüft: Ziehen nur ausserhalb der Sperre (DragStart Display.lua Z. 420), Shift = Leiste, Strg+Shift = Button; im Kampf nur Bild/Alpha der schon
+    sichtbaren sicheren Knöpfe, kein Show/Hide/Attribut unter der Sperre; Restzeit im Kampf nur aus dem Zähler, sonst letzter Stand (nichts geraten);
+    kein Doppelsymbol. 0.9.76: Zähler-Rahmen bei jedem Draw an BS.anchors.buff (nicht geschützter Rahmen, im Kampf erlaubt) – Hinweis 13:20 ERLEDIGT.
+    HINWEIS (klein): DragStop prüft die Sperre nicht. Beginnt ein Kampf WÄHREND des Ziehens (Shift gedrückt, Maus unten), ruft StopMovingOrSizing
+    am sicheren Knopf/Anker unter der Sperre -> Verdacht auf ADDON_ACTION_BLOCKED, zu messen. Vorschlag: bei PLAYER_REGEN_DISABLED laufendes Ziehen
+    vorher beenden (noch ohne Sperre) und speichern. Nachbau dazu. Nicht dringend.
+    SPIELTEST (Nutzer, 0.9.76): T274 (Schlachtruf-Zähler, siehe 13:20 – Restzeit jetzt IN der Buffleiste) + BS-LEISTE1: ausserhalb des Kampfs vorhandene
+    Buffs normal mit Restzeit, fehlende rot; im Kampf bleibt die Leiste stehen, Klick wirkt; Shift+ziehen ganze Leiste, Strg+Shift ein Knopf.
+    Danach 0.9.76 -> download/.
