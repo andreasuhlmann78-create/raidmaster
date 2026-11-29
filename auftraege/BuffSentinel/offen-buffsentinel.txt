@@ -1042,3 +1042,13 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
       Verdacht, zu messen, ob /equipslot die Form item:<ID> in Forever annimmt (Zeile WAFFE "gewechselt"/"keine Änderung").
     SPIELTEST (Nutzer, 0.9.87): T284 – zwei Sätze per Rechtsklick speichern (z. B. Zweihand / Einhand+Schild), ausserhalb und IM Kampf wechseln, auch
     zweimal im selben Kampf; Krieger-Waffenfeld mit Wetzstein in der Tasche (rot -> Klick trägt auf -> Restzeit). Danach Upload (Zeilen WAFFE, ZAEHLER).
+
+>>> SPIELTEST T284 (Teil) – Supervisor 29.11. 19:25, 3 Bildschirmfotos des Nutzers 19:19–19:20 (0.9.87, Krieger)
+    Belegt: 3 Sätze per Rechtsklick gespeichert (Chat "Waffensatz 3 gespeichert"), Fenster mit 3 Knöpfen, Tooltip richtig und verständlich
+    ("Linksklick: anlegen (auch im Kampf) · Rechtsklick: aktuelle Ausrüstung speichern · Shift + ziehen: verschieben"). Satz 1 = Säbel + Dornenstachel +
+    Blaster, Satz 2 = derselbe Inhalt, Satz 3 = Säbel + Arktischer Rundschild + Blaster.
+    HINWEIS BS-WAFFE1-UX1 (klein): Alle drei Knöpfe zeigen dasselbe Symbol (Haupthand = Säbel), nur die kleine Ziffer unterscheidet. Bei gleicher Haupthand
+    (typisch Krieger: Einhand + Nebenhand vs. Einhand + Schild) ist nicht zu sehen, welcher Knopf was anlegt. Vorschlag: auf dem Knopf das Symbol des
+    Teils zeigen, das die Sätze unterscheidet (z. B. Nebenhand/Schild klein in der Ecke oder geteiltes Symbol). Ausserdem beim Speichern melden, wenn der
+    Satz genau einem anderen gleicht ("gleich wie Satz 1"). Nur Bild/Text, keine sicheren Attribute im Kampf.
+    Offen: Wechsel selbst (ausserhalb, im Kampf, zweimal im Kampf) – Nutzer gefragt; Upload mit Zeilen WAFFE.
