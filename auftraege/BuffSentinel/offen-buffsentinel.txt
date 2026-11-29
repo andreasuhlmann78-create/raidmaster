@@ -1076,3 +1076,10 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Knöpfe 50 px, Grösse 0,8–1,6, SetScale nur ausserhalb der Sperre. Richtig.
     DOWNLOAD ERST NACH SPIELTEST T284/T285: Def und Off speichern (Def = Dolch + Schild, Off = Schwert + Dolch), Off->Def->Off ausserhalb und im Kampf
     (zweimal im selben Kampf), Symbole Schild/Schwert sichtbar, Zeilen WAFFE "gewechselt" (nicht "teilweise") im Upload.
+
+>>> SPIELTEST T285 (Teil) – Supervisor 29.11. 19:45: Bildschirmfotos 19:38 zeigten 3 GLEICHE Sätze (Säbel + Rundschild + Blaster = angelegt) -> Klick
+    ohne Wirkung war richtig (nichts zu wechseln), Meldung "gleich wie Satz 2" kam, Symbol fiel richtig auf die Haupthand zurück. Nach Anleitung
+    (Def/Off verschieden speichern) Nutzer 19:40: "funktioniert". -> Wechsel per Knopf im Spiel BELEGT (Ort Kampf/ausserhalb noch nicht bestätigt).
+    Offen bis download/: Wechsel IM Kampf (auch zweimal) + Upload mit Zeilen WAFFE "gewechselt".
+    HINWEIS (klein, Psychologie): Bei einem Satz, der genau der angelegten Ausrüstung gleicht, gibt ein Linksklick keine Rückmeldung -> der Spieler denkt
+    "passiert nichts". Vorschlag: Linksklick auf den schon aktiven Satz -> kurze Chatzeile "Waffensatz N ist schon angelegt" (Messzeile hat das schon).
