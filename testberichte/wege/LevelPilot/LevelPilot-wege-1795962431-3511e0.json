@@ -1,0 +1,411 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 33,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [
+  {
+   "blocked": false,
+   "map": 1441,
+   "t": 1795962088,
+   "x": 27.2,
+   "y": 54.1
+  }
+ ],
+ "id": "LevelPilot-wege-1795962431-3511e0",
+ "kind": "wege",
+ "npc": [],
+ "time": 1795962431,
+ "version": "3.13.35",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 1,
+     "p": [
+      26.2,
+      55.9,
+      26.5,
+      56.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 7,
+     "p": [
+      26.2,
+      55.9,
+      26.6,
+      56,
+      26.7,
+      55.5,
+      27,
+      55.2,
+      27.2,
+      54.8,
+      27.2,
+      54.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 3,
+     "p": [
+      26.2,
+      55.9,
+      26,
+      55.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 4,
+     "p": [
+      26,
+      55.5,
+      25.9,
+      55
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 1,
+     "p": [
+      26,
+      55.5,
+      26.3,
+      55.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 2,
+     "p": [
+      26,
+      55.5,
+      26.4,
+      55.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|"
+     ],
+     "n": 1,
+     "p": [
+      39.6,
+      55.9,
+      39.3,
+      55.7,
+      39,
+      56.2,
+      39,
+      55.8,
+      38.5,
+      55.7,
+      37.9,
+      55.9,
+      37.5,
+      56,
+      37.3,
+      55.6,
+      37.5,
+      55,
+      37.5,
+      54.5,
+      37.6,
+      54.1,
+      37.4,
+      53.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon"
+     ],
+     "n": 1,
+     "p": [
+      30.7,
+      51.3,
+      31,
+      51.1,
+      31.2,
+      50.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon"
+     ],
+     "n": 2,
+     "p": [
+      25.6,
+      45.5,
+      25.7,
+      45.9,
+      25.9,
+      46.3,
+      26.1,
+      46.7,
+      26.2,
+      47.1,
+      26.3,
+      47.5,
+      26.6,
+      47.9,
+      26.9,
+      48.1,
+      27.4,
+      48.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon"
+     ],
+     "n": 2,
+     "p": [
+      27.6,
+      49.5,
+      28,
+      49.4,
+      27.7,
+      49.1,
+      27.4,
+      48.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 6,
+     "p": [
+      27.6,
+      49.5,
+      27.7,
+      50,
+      28,
+      50.4,
+      28.2,
+      50.8,
+      28.5,
+      51,
+      28.7,
+      51.3,
+      28.1,
+      51.2,
+      27.8,
+      51.1,
+      27.5,
+      51,
+      27.2,
+      51.5,
+      27.1,
+      51.9,
+      27,
+      52.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon"
+     ],
+     "n": 3,
+     "p": [
+      27.6,
+      49.5,
+      27.4,
+      48.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Der Kreischende Canyon",
+      "1441|o|Der Kreischende Canyon"
+     ],
+     "n": 2,
+     "p": [
+      27.4,
+      48.8,
+      27.1,
+      48.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 5,
+     "p": [
+      26.4,
+      52.4,
+      26.2,
+      52.8,
+      26.4,
+      53.2,
+      26.6,
+      53.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Freiwindposten",
+      "1441|o|Freiwindposten",
+      "1441|o|Freiwindposten",
+      "1441|o|Freiwindposten",
+      "1441|o|Freiwindposten"
+     ],
+     "n": 2,
+     "p": [
+      47,
+      49,
+      46.7,
+      49.3,
+      46.4,
+      49.5,
+      46,
+      49.4,
+      45.9,
+      49.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 4,
+     "p": [
+      26.9,
+      53.7,
+      27.2,
+      53.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern",
+      "1441|d|Bau der Wildfedern"
+     ],
+     "n": 1,
+     "p": [
+      26.3,
+      55.3,
+      26.4,
+      55.6,
+      26.6,
+      56
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1441|o|Der Kreischende Canyon",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      28,
+      49.4,
+      28.2,
+      49.1
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1441,
+   "name": "Tausend Nadeln"
+  }
+ ]
+}

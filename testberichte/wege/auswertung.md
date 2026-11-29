@@ -286,11 +286,13 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1141, Knoten 1761, zusammenhängende Teile 3
+- Wegstücke 1159, Knoten 1776, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1756 Knoten, Bereich 10–89 / 18–98
-  - Teil 2: 4 Knoten, Bereich 26–26 / 31–33
-  - Teil 3: 1 Knoten, Bereich 78–78 / 78–78
+  - Teil 1: 1759 Knoten, Bereich 10–89 / 18–98
+  - Teil 2: 10 Knoten, Bereich 37–39 / 54–56
+  - Teil 3: 4 Knoten, Bereich 26–26 / 31–33
+  - Teil 4: 2 Knoten, Bereich 31–31 / 51–51
+  - Teil 5: 1 Knoten, Bereich 78–78 / 78–78
 - **Widerspruch:** gesperrt (FEST) bei 40.9,35.4, aber 19× gelaufen
 - Gesperrte Wegstücke: 1
 
