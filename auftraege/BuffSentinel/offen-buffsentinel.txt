@@ -1052,3 +1052,15 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Teils zeigen, das die Sätze unterscheidet (z. B. Nebenhand/Schild klein in der Ecke oder geteiltes Symbol). Ausserdem beim Speichern melden, wenn der
     Satz genau einem anderen gleicht ("gleich wie Satz 1"). Nur Bild/Text, keine sicheren Attribute im Kampf.
     Offen: Wechsel selbst (ausserhalb, im Kampf, zweimal im Kampf) – Nutzer gefragt; Upload mit Zeilen WAFFE.
+
+>>> AUFTRAG BS-WAFFE2 (Entscheid des Nutzers 29.11. 19:24 "ja", ersetzt Hinweis WAFFE1-UX1) – Waffensätze klar erkennbar und Handwechsel sicher
+    Fall des Nutzers (Krieger): DEF = Dolch in der Haupthand (schnell, Wut/Aggro) + Schild; OFF = Schwert in der Haupthand + Dolch in der Nebenhand.
+    Der Dolch WECHSELT die Hand -> Sätze (mehrere Plätze) bleiben das Modell.
+    1) Symbol: Jeder Knopf zeigt das Teil, das NUR in diesem Satz vorkommt (Def -> Schild, Off -> Schwert); gibt es keins, das Haupthand-Teil. Kleine Ziffer bleibt.
+    2) Gleicher Satz: Speichern meldet "gleich wie Satz N" (Satz trotzdem speichern oder abweisen – im Bericht begründen).
+    3) Reihenfolge beim Wechsel, damit ein Teil, das die Hand wechselt, zuerst an seinen neuen Platz kommt: Makro je Satz in einer Reihenfolge, die in
+       beiden Richtungen stimmt (Off->Def: Dolch nach 16, dann Schild nach 17; Def->Off: Schwert nach 16, dann Dolch nach 17). Freier Taschenplatz nötig ->
+       vor dem Klick prüfen (ausserhalb des Kampfs) bzw. Meldung, wenn der Wechsel unvollständig blieb (WAFFE "teilweise").
+    4) Aktiver Satz hervorgehoben (schon da) – auch nach Teilwechsel richtig.
+    Nachbau: genau dieser Fall (Schwert/Dolch/Schild), Off->Def->Off ausserhalb und unter Sperre (Makro unverändert), zweimal im Kampf; Taschen voll ->
+    "teilweise". Im Spiel zu messen: /equipslot mit einem Teil, das gerade in der anderen Hand steckt (Tausch der Hände) – Zeile WAFFE.

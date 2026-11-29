@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 19:24 | BuffSentinel Waffenwechsel präzisiert: Def = Dolch Haupthand (schnell, Wut/Aggro) + Schild; Off = Schwert Haupthand + Dolch Nebenhand. Supervisor-Vorschlag "Sätze bleiben, 2 Knöpfe Def/Off, Symbol = unterscheidendes Teil, richtige Reihenfolge, aktiver hervorgehoben, Hinweis bei gleichem Satz" -> Nutzer "ja" | Auftrag BS-WAFFE2 (ersetzt UX1). Idee "ein Knopf = ein Item" verworfen (Dolch wechselt die Hand). |
 | 18:53 | BuffSentinel Waffenwechsel: "ich möchte ein kleines UI um Waffen zu wechseln bzw. Schild etc." – Auswahl: in BuffSentinel, Sätze selbst speichern, auch im Kampf | Auftrag BS-WAFFE1 (zuerst messen, ob Wechsel per sicherem Knopf im Kampf in Forever geht). |
 | 18:49 | BuffSentinel Krieger-Leiste: mehr Felder ja ("können wir machen"), aber "BuffSentinel soll kurz in die Taschen schauen, ob die Spieler sowas in der Tasche haben, sonst gar nicht erst anzeigen" | Auftrag BS-KRIEGER1: Waffen-Verbesserung (Wetzstein/Gewichtsstein/Öl) nur bei Vorrat in den Taschen oder schon aufgetragen; Fähigkeiten nur wenn erlernt. Grundsatz gilt für alle Gegenstands-Felder aller Klassen. |
 | 18:35 | BuffSentinel Buff-Zähler: "muss es aber auch nicht.. 1 mal reicht" (Frage: Ton alle 10 s nach dem Ablauf wiederholen?) | Wiederholung nach dem Ablauf ENTFÄLLT als Standard (ÜBERHOLT: Wiederholung alle 10 s aus Entscheid 28.11.). Vorwarnung und Ablauf bleiben je 1×. Auftrag BS-TIMER1-REP0. |
