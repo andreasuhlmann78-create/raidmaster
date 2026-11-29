@@ -1,15 +1,15 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 12:01 · Version 0.9.74 (Testversion nur announce/, md5 21945998…)
-download/ = 0.9.72 (angenommen). 0.9.73 (Buff-Zähler) und 0.9.74 (Nachbesserung aus Protokoll 11:50) ungeprüft. 0.9.74: Zähler nur für
-eingeschaltete Buff-Einträge (T.Tracked, timerDurV=2 leert alte Liste), Ablauf meldet immer, Protokollzeile ZAEHLER je Kampf; T273 erweitert.
-Bericht 2026-11-29-1159-0.9.74-bs-timer1-nachbesserung.txt.
+## Stand 29.11.2026 13:45 · Version 0.9.75 (Testversion nur announce/, md5 41806997…)
+download/ = 0.9.72 (angenommen). Ungeprüft: 0.9.73 (Buff-Zähler), 0.9.74 (Zähler nur überwachte Buffs, ZAEHLER-Zeile), 0.9.75 (BS-LEISTE1
+Buffleiste immer zeigen, auch im Kampf; Shift = ganze Leiste, Strg+Shift = einzeln; Option buffBarAll nil = an; T275, T126 angepasst).
+Bericht 2026-11-29-…-0.9.75-bs-leiste1-buffleiste.txt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.73/0.9.74; nach ANGENOMMEN der höchsten: prom.sh <v>. T274 im Spiel (Krieger, Schlachtruf >180 s im Kampf, Zeile ZAEHLER).
+1. Prüfung 0.9.73–0.9.75; nach ANGENOMMEN der höchsten: prom.sh <v>. Im Spiel: Buffleiste + T274 (Schlachtruf >180 s im Kampf).
 2. T270 im Spiel (Offizier A, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
 3. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
 4. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
@@ -19,6 +19,8 @@ Nichts angefangen.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 13:02 (Chat, BS-LEISTE1): "buffleiste immer anzeigen und mit shift verschiebbar"; Auswahl: alle Buffs, vorhandene normal mit
+  Restzeit; im Kampf sichtbar mit Zähler; Shift = ganze Leiste, Strg+Shift = einzeln.
 - 28.11. 22:15 (über Supervisor, BS-RASTER1-ON): Raster Standard EIN jetzt, vor T270; nach Annahme sofort download/.
 - 28.11. 21:18 (über Supervisor, BS-TIMER1): Buff-Zähler im Kampf, zuerst messen.
 - 28.11. 19:35 (über Supervisor, BS-RASTER1): "ok bringen … wenn es fertig ist, sag es mir".
