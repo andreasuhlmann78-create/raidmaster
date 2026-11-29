@@ -1,0 +1,10 @@
+BuffSentinel 0.9.95 – BEFUND BS-GLOW1-RATE (MITTEL, Supervisor 21:15) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 4eb0d8abecfb628a34da8fc1da4c5726. Befund richtig: 0.9.94 wertete ein gezeigtes Kind ohne Kennzeichen als
+Debuff (Raten). download/ bleibt 0.9.93 (0.9.94 laut Auflage erst nach diesem Fix).
+- Dispel.lua BS.PlateDebuff: "yes" nur bei POSITIVEM Merkmal: isDebuff == true ODER isHarmful == true ODER filter == "HARMFUL" (jeweils lesbar;
+  geschützter Merkmalswert -> "secret"). Gezeigtes Kind ohne Merkmal -> "unknown": gezählt, KEIN Leuchten. Kein Merkmal "isBuff" mehr nötig.
+- Zählung je Kampf + Zeile RASTER zusätzlich "Symbol ohne Debuff-Merkmal (nicht geleuchtet) n".
+- Verdacht, zu messen: welche Felder Blizzards Plaketten-Kinder in Forever tragen. Zeigt RASTER nur "ohne Merkmal", leuchtet im Kampf nichts
+  (selbstprüfend); dann die Feldnamen im Spiel nachsehen (eigener Messauftrag, nichts geraten).
+- T289: "yes" = Kind mit isDebuff; neu "plain" = gezeigt ohne Merkmal -> nicht leuchten; Zählung 2/1/1/unknown 2 bei 6 Proben; Zeile.
+  Vorher/nachher: alte Regel (ohne Merkmal = Debuff) -> glow,count,line rot; neu grün. Nachbau 8/8 PASS, addon_check OK.
