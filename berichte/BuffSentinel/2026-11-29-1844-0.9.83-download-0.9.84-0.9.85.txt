@@ -1,0 +1,31 @@
+BuffSentinel – 0.9.83 nach download/ + 0.9.84 (BS-TIMER1-REP0) + 0.9.85 (BS-TIMER1-ZIEL1) · umgesetzt, zur Prüfung
+
+1) 0.9.83 -> download/ (DL-ABN frei laut offen 18:35, T274 bestanden): prom.sh – download/BuffSentinel-0.9.83.zip, md5 025ca818… = Anhang,
+   ältere BuffSentinel-Zips aus download/ entfernt, README-Link 0.9.83, addon_check OK, auf origin/main geprüft. Workflows: die Läufe zum
+   download-Commit wurden von späteren Pushes abgelöst (cancelled, Gleichlauf-Sperre); der jeweils neueste Lauf "Addon-Prüfung" prüft denselben
+   download/-Stand – Ergebnis siehe Stand.
+
+2) 0.9.84 BS-TIMER1-REP0 (Entscheid 18:35 "1 mal reicht"), md5 7759528d1ecf3524739a63a7958a730d:
+   - Timer.lua T.Every(): nil/0 = keine Wiederholung (Standard). Nach Ablauf nextAlert = NEVER (math.huge), Wiederholungszweig nur mit every.
+     Vorwarnung 1× und Ablauf 1× (Ton "bufftimer") bleiben. Gespeicherter Wert > 0 (selbst eingestellt) bleibt erhalten.
+   - Option "Buff-Zähler: Wiederholung": Werte aus/5/10/15/20/30/60 s, Standard aus (speichert nil bei "aus"). Tipps EN/DE angepasst, T274_HOW.
+   - T273 "rep0": Standard -> Vorwarnung + Ablauf, danach 60 s still. Gegenprobe (Standard wieder 10 s) -> rep0 rot. T280 stellt für die
+     Wiederholungs-Prüfung 10 s selbst ein.
+   - Nebenbei: T250 im Nachbau wieder einmal rot (T223 8,4 ms, Speicherbereinigung wie T219) -> Find-Helfer in T219/T223 auf eigene Bilder.
+
+3) 0.9.85 BS-TIMER1-ZIEL1 (Befund 18:40), md5 84ad2c4079fd74e22baeeb952457f7b9:
+   - Messen + Regel zusammen (nur lesen): UNIT_SPELLCAST_SENT(unit, target, castGUID, spellID) -> Ziel je castGUID: "self" (ohne Ziel oder
+     mein Name, auch Name-Realm), "other", "secret" (geschützt); je Kampf gezählt in ZAEHLER ("Ziel ich / andere / geschützt").
+     UNIT_SPELLCAST_SUCCEEDED gibt castGUID an Timer:OnCast weiter.
+   - Einzelziel-Zauber = Zauber data.spell eines Gruppenbuff-Eintrags (data.group; z. B. Seelenstärke, Arkane Intelligenz, Mal der Wildnis,
+     Segen); der Gruppenzauber (groupSpell) trifft immer auch mich und bleibt wie bisher. Einzelziel-Zauber startet/setzt den eigenen Zähler nur
+     bei Ziel "self"; "other", "secret" oder ohne SENT -> eigener Zähler unverändert (gezählt "Einzelziel-Buff nicht auf mich").
+     Selbstbuffs/Rufe (Schlachtruf) unverändert.
+   - T281 neu (Sim Forever): Mitspieler / geschützt / ohne SENT -> Zähler unverändert (3 gezählt); Ziel ich und ohne Ziel -> neu; Schlachtruf
+     wie bisher; Zählung und Zeile; castGUID-Merker aufgeräumt. Gegenproben je rot: Ziel-Regel weg -> kept,count; fremder Name als "self" ->
+     kept,count. Erster Lauf von rel2 scheiterte (T281 lief in era/tbc/retail ohne Forever-Simulation -> Zähler aus) -> Test in Sim("forever"),
+     Versionsschritt zurückgenommen, dann sauber veröffentlicht. Dabei gefunden: OnSent rief eine erst später definierte lokale Funktion (im
+     Spiel still im pcall verschluckt) -> T.InFight.
+   Nachbau 8/8 PASS (beide Versionen), addon_check OK.
+   ZU MESSEN im Spiel: ob das Ziel in UNIT_SPELLCAST_SENT im Kampf in Forever lesbar ist (ZAEHLER "Ziel ... geschützt"). Ist es geschützt,
+   bekommen Einzelziel-Buffs im Kampf keinen Zähler-Neustart (eigener läuft weiter) – das ist die verlangte Regel "nicht raten".
