@@ -1120,3 +1120,13 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Messung um Namensplaketten erweitern (nur lesen): Zeigt Blizzards Plakette eines befreundeten Spielers im Kampf ein Debuff-Symbol, ist dann z. B. die
     Sichtbarkeit des Symbol-Rahmens (IsShown) lesbar oder geschützt? Je Kampf zählen (lesbar/geschützt, mit bannbarem Debuff ja/nein falls lesbar).
     Nur wenn lesbar: Leuchten im Kampf darüber. Nicht raten.
+
+>>> 0.9.89 (RASTER-TXT1) + 0.9.90 (Waffe "schon angelegt") + 0.9.91 (RASTER-LAY1) – Supervisor 29.11. 20:40: ANGENOMMEN (Code), addon_check 0.9.91 OK
+    (0 WARNUNG); 0.9.89 nur "niedriger als 0.9.91" = Reihenfolge, kein Inhaltsfehler.
+    - TXT1: eigene Version, nur das (wie verlangt); Zeile nie gebaut/gezeigt, alte versteckt; Optionen-Text bleibt. ERLEDIGT nach Code; im Spiel: Zeile weg.
+    - 0.9.90: Chatzeile "Waffensatz N ist schon angelegt" – Hinweis 19:45 ERLEDIGT nach Code.
+    - LAY1: Gitter (perLine 1–10, Reihe je Gruppe), Wachsrichtung (unten/oben = Reihen, rechts/links = Spalten – deckt horizontal/vertikal ab), Tanks
+      zuerst (Rolle bzw. MAINTANK, geschützt -> unverändert), Abstand 0–10; Grösse über bestehende Option "Grösse: Reinigen" (keine Doppelung –
+      einverstanden). Nur ausserhalb der Sperre, nachgeholt. Richtig.
+    DOWNLOAD ERST NACH SPIELTEST (wie 0.9.88): Waffensätze im Kampf (T285) + Raster-Anordnung einmal einstellen (z. B. Wachsrichtung rechts, Tanks zuerst) +
+    Text über dem Raster im Kampf weg. Danach 0.9.91 (bzw. die dann neueste angenommene) -> download/.
