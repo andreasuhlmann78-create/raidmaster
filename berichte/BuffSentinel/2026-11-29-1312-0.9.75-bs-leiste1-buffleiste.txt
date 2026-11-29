@@ -1,0 +1,31 @@
+BuffSentinel 0.9.75 – BS-LEISTE1 Buffleiste immer zeigen · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 41806997d75f3829f40d48ef28387858. download/ bleibt 0.9.72; 0.9.73/0.9.74 ungeprüft (in 0.9.75 enthalten).
+
+ENTSCHEID DES NUTZERS (Chat 29.11. 13:02, bitte in shared/wissen/entscheide.md übernehmen):
+Wortlaut: "wär cool wenn buffsentinel die buffleiste immer anzeigt und sie mit shift verschiebbar wäre".
+Rückfragen beantwortet (Auswahl des Nutzers): (1) alle überwachten Buffs immer, vorhandene normal mit Restzeit, fehlende rot + leuchtend wie
+bisher; (2) im Kampf sichtbar bleiben, Restzeit vom Buff-Zähler, Klick wirkt den Buff; (3) Shift + ziehen = ganze Leiste, Strg + Shift =
+einzelner Button.
+
+UMSETZUNG:
+- Option db.buffBarAll (Anzeige, "Buffleiste immer zeigen"), nil = an, Standard-Knopf setzt nil.
+- Nur Buff-Einträge mit Zustand (BS.BarEligible: Selbst-, Gruppen-, Waffenbuff). Reine Warnungen (Totems, Seelenstein, Aufladungen,
+  Haltbarkeit, Begleiter, Vorrat) wie bisher nur bei Bedarf.
+- Refresh: Erinnerung (bisherige Auswertung) unverändert -> rot, Text, Leuchten, Ton. Sonst "still": sichtbar, kein Ton, kein Leuchten,
+  Beschriftung aus; vorhanden = normal + Restzeit (Aura ausserhalb des Kampfs; Waffe aus GetWeaponEnchantInfo), fehlend = grau.
+- Gesperrter Kampf (Forever): keine Auswertung (wie bisher); Restzeit aus Timer.ForNames (BS-TIMER1), Vorwarnung/abgelaufen leuchtet,
+  abgelaufen "!" grau; ohne Zähler gilt der letzte Stand vor dem Kampf (nichts geraten). Alpha 1 unter der Sperre.
+- HideAllForCombat lässt sichtbare Buttons der Buffleiste stehen (Alpha 1 = sichtbar, also keine unsichtbaren Klickfänger); alle anderen
+  wie bisher weg. Gruppenbuff ohne Fehlende: Ziel "player" (nur ausserhalb der Sperre).
+- Timer.lua: Zähler-Symbol nur noch für Buffs, die nicht in der Leiste stehen (kein doppeltes Symbol); a.name gespeichert; Tooltip der
+  Leiste zeigt im Kampf mit Zähler TIMER_TIP.
+- Ziehen: Shift = Gruppe (Anker), Strg + Shift = einzelner Button (über BS.API, im Test nachstellbar). Testmodus unverändert.
+
+TESTS: T275 neu (BarState vorhanden/fehlend/Erinnerung/Kampf mit und ohne Zähler, Eignung, Option, Ziehen, ganzer Refresh still/Alarm/
+Sperre/Option aus, kein Doppelsymbol). T126 angepasst (Option aus: alles weg wie bisher; an: keine unsichtbaren Buttons, Buffleiste bleibt
+vollständig stehen). T76 und Kampf-Bericht (T76/T126 im Spiel) zählen sichtbare Buffleisten-Buttons nicht als Fehler. Lage-Tests (RefreshWith)
+laufen ohne Buffleiste (prüfen weiter die Erinnerung). Gegenproben je rot: Ziehen alt -> drag; still aus -> refresh; Doppelsymbol -> noDouble;
+Buffleiste ganz aus -> refresh; Verstecken bei Kampfbeginn -> T126 (0/1). Nachbau 8/8 PASS, addon_check OK, Dateiliste gleich.
+
+IM SPIEL (offen, Nutzer): Buffleiste ausserhalb des Kampfs (vorhanden mit Restzeit, fehlend rot), im Kampf stehen bleiben + Klick wirkt,
+Shift + ziehen ganze Leiste, Strg + Shift einzeln. Mit T274 kombinierbar (Schlachtruf-Zähler jetzt in der Leiste).
