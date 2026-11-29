@@ -1,22 +1,25 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 20:26 · Version 0.9.90 (Testversion nur announce/, md5 1e413573…)
+## Stand 29.11.2026 20:35 · Version 0.9.92 (Testversion nur announce/, md5 f0728ae6…)
 download/ = 0.9.87. ANGENOMMEN (Code): 0.9.88 – download erst nach Spieltest T284/T285 (Wechsel im Kampf, WAFFE "gewechselt" im Upload).
-Ungeprüft: 0.9.89 (BS-RASTER-TXT1, T268 noteOut), 0.9.90 (Waffensatz "schon angelegt" im Chat, T283). Berichte ...-0.9.89, ...-0.9.90.
+Ungeprüft: 0.9.89 (RASTER-TXT1), 0.9.90 (Waffensatz schon angelegt), 0.9.91 (RASTER-LAY1 Anordnung, T286), 0.9.92 (RASTER-GLOW1: Leuchten
+ausserhalb bei jedem entfernbaren Debuff, Messung plaketten + Sichtbarkeit geschützt, T287/T288). Berichte ...-0.9.89 bis ...-0.9.92.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.89/0.9.90.
-2. Nutzer: Waffenwechsel im Kampf (zweimal), Upload WAFFE; dann höchste angenommene -> download/.
-3. ZAEHLER Ziel-Zählung, Krieger-Waffenfeld im Spiel. T279 Blizzard-Ziffern. T270. Später Nr. 5/6; T249, T149.
+1. Prüfung 0.9.89–0.9.92.
+2. Nutzer/Offizier A: T288 (Leuchten ausserhalb; im Kampf Zeile plaketten), Waffenwechsel im Kampf (WAFFE), ZAEHLER Ziel-Zählung.
+3. plaketten auswerten: lesbar -> Leuchten im Kampf darüber bauen; geschützt/kein Behälter -> berichten.
+4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
 - Ingametest 0.9.65; T270 in einer Gruppe.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 20:24 (RASTER-LAY1) Anordnung "ok so machen"; 20:28 (RASTER-GLOW1) "leuchten, sobald etwas gefunden wurde".
 - 29.11. 20:21 (BS-RASTER-TXT1): Textzeile über dem Klick-Raster im Kampf weg – hoch, sofort, nur das.
 - 29.11. 19:24 (BS-WAFFE2): Sätze erkennbar, Handwechsel sicher; 19:25 "Icons dürfen bisschen grösser sein".
 - 29.11. 18:49 (BS-KRIEGER1): Felder nur mit Vorrat in der Tasche oder wirkend (alle Klassen). 18:53 (BS-WAFFE1): Waffenwechsel-Fenster, Sätze selbst speichern, auch im Kampf.
