@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 20:45 | BuffSentinel GLOW1: "Zusatz: falls es geht mit der Namensplakette, sofort ingame übernehmen, ok?" | Leuchten im Kampf über die Namensplakette jetzt schon bauen, aber selbstprüfend: nur wenn der gelesene Wert im Spiel lesbar ist (nicht geschützt) UND ein Debuff-Symbol sichtbar ist, leuchtet der Knopf; geschützt/unbekannt -> nichts. Kein weiterer Entscheid nötig. |
 | 20:39 | AHSentinel: "es gibt keine Änderungen am Sniper im Moment … nur heute Abend, danach gilt der normale Sniperschutz" | HEUTE ABEND (29.11.) keine Änderung an Sniper.lua, UI_Sniper.lua, Watcher.lua (Sniper-Punkte ROT2, VORNE-Messung, UX3, PRE1 ruhen bis morgen). Ab morgen wieder normaler SN-SCHUTZ. |
 | 20:38 | AHSentinel: "für heute Abend sind die Ingame-Tests für AHS ausgesetzt … er soll weitermachen" | Heute Abend keine Spieltests für AHS; AHS arbeitet die Reihenfolge (offen-ahsentinel.txt, dann Masterplan) ohne Warten auf Spieltests ab. Prüfung nur nach Code/Nachbau ("ANGENOMMEN (Code)"), Spieltests später. CurseForge/download weiter erst nach Spieltest bzw. 18:00-Regel. |
 | 20:35 | BuffSentinel: "weiter machen ohne Test" (auf die Bedingung "Download erst nach Spieltest" für 0.9.88–0.9.91) | 0.9.91 sofort nach download/ frei, ohne Spieltest; BuffSentinel macht mit dem nächsten Punkt weiter (BS-RASTER-GLOW1). Spieltests später nebenher. |

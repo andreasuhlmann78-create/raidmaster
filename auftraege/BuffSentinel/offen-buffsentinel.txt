@@ -1144,3 +1144,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     B) Im Kampf NICHT gebaut, nur Messung "plaketten" (≤ 1×/s) und "Sichtbarkeit geschützt" an den Gruppenrahmen – richtig (nicht raten).
     SPIELTEST später (Entscheid 20:35/20:38: nebenher): ausserhalb des Kampfs ein Gruppenmitglied mit entfernbarem Debuff -> Icon pulsiert; im Kampf
     mit Reinigungsklasse (Offizier A) und Namensplaketten an -> Zeile "plaketten" im Upload (Behälter gefunden? Symbol lesbar/geschützt?).
+>>> ENTSCHEID DES NUTZERS 29.11. 20:45 – BS-RASTER-GLOW1 (B): "falls es geht mit der Namensplakette, sofort ingame übernehmen, ok?"
+    -> Nicht auf die Auswertung warten: Leuchten IM KAMPF über die Namensplakette jetzt bauen, SELBSTPRÜFEND zur Laufzeit:
+       - je befreundetem Spieler mit Plakette: Aura-Behälter gefunden, Sichtbarkeit des Debuff-Symbols LESBAR (BS.IsSecret = nein) und gezeigt -> sein
+         Raster-Knopf leuchtet (Farbe: wenn Art nicht lesbar -> neutrale Leuchtfarbe, nicht raten welche Art);
+       - geschützt, kein Behälter, keine Plakette -> NICHTS (kein Leuchten, keine Vermutung).
+       - nur Bild (Leuchten/Animation), keine sicheren Attribute im Kampf; Probe gedrosselt (≤ 1×/s je Gruppe, ≤ 1 ms je Probe, Messung im Protokoll).
+       - Zählung im Protokoll: Leuchten im Kampf durch Plakette n×, wegen geschützt verworfen n×.
+    Ob es in Forever greift, zeigt der Spieltest (Offizier A) – greift es nicht, bleibt alles wie bisher (selbstprüfend). Nachbau lesbar/geschützt/ohne Behälter, Gegenproben rot.
