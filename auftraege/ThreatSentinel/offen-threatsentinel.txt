@@ -698,3 +698,10 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     in m1.lagenAlt mit Vermerk – richtig, nichts geraten. Rolle "D" nur für Klassen ohne Heilung – einverstanden.
     Die 17 übrigen Kämpfe (lagenAlt) bucht die Prüf-Sitzung bei der Auswertung als ?-S-W (Nutzer 09:40: allein) – kein Auftrag ans Addon.
     AUFTRAG: 2.5.34 nach download/ (DL-ABN), 2.5.33 dort entfernen. Danach weiter Daten sammeln (Instanz-Kämpfe fehlen).
+
+>>> DATEN 2.5.34 – Supervisor 29.11. 10:40 (Upload 10:09, Rechner des Nutzers, Krieger draussen; 2.5.34 aus Discord installiert)
+    Umbuchung wirkt wie beschrieben: m1.lagenV 2, lagenMig 20; lagenAlt (v 2.5.33) "?-G-W" 80/79/79/1/69/11/0 mit Vermerk; neu gezählt:
+    ?-S-W 20 (umgebucht), D-S-W 32, D-G-W 7 (group 2 = 2 Mitspieler, Kämpfe 10:06–10:09). Rolle D für Krieger greift. Fehler 0, Kosten max 0,28 ms.
+    Die 60 übrigen Alt-Kämpfe (80 − 20) sind laut Nutzer allein -> bei der Auswertung als ?-S-W gezählt.
+    Offen: Waren 10:06–10:09 wirklich 2 Mitspieler in der Gruppe? Frage an den Nutzer gestellt. Wenn nein: GetNumGroupMembers liefert falsch -> neuer Befund.
+    2.5.34 nach download/ weiterhin offen (download hat 2.5.33).
