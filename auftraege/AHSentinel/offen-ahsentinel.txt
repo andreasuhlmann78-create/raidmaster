@@ -8101,3 +8101,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     startet aus. Belegen, wo der Zustand heute gespeichert und beim Start übernommen wird (Datei:Zeile), Gegenprobe alte Version. Chatzeile beim
     Öffnen des AH höchstens einmal je Sitzung, falls Ziele vorhanden: "Sniper ist aus – einschalten mit dem Knopf oben". Tests + Nachbau.
     Zusammen mit BRW1 in die nächste Version (vor dem Masterplan).
+
+>>> REGEL SN-SCHUTZ (Entscheid des Nutzers 29.11. 08:20 "den Sniper mit äusserster Vorsicht behandeln … ich will nicht wieder einen Rückschritt",
+    Supervisor 08:30) – gilt ab sofort für JEDE Version:
+    1. Referenz = 0.65.441, im Spiel gemessen 29.11. 08:15–08:19: Takt Median 0,70 s ohne Halt, Server nicht bereit 0,40, Antwort 0,11, eigene
+       Bremse 0,10, Ziele reihum, Fehler 0; Wechsel-Verhalten nach Entscheiden 10:36/21:49; Halt 3 s neu / 1,5 s Wiederholung; Budget hält.
+    2. Jede Änderung an Sniper.lua, LegacyAH-Suchweg, Ruhemodus, Drossel/SUCHEN-Grenze, Kauf (Sn:Buy) oder Sniper-Anzeige NUR mit:
+       a) Takt-Nachbau vorher (0.65.441) / nachher mit echten Spieldaten: Median ohne Halt ≤ 0,8 s, Anteil je Ziel reihum, Fehler 0;
+       b) ganzem Sniper-Satz (alle s-Szenarien zum Sniper) ohne NEUE Rot-Stelle gegen 0.65.441;
+       c) im Bericht eine Zeile "SN-SCHUTZ: berührt ja/nein – Takt vorher/nachher …, Sniper-Satz …".
+    3. Änderungen NUR für den Sniper nie mit anderen grossen Umbauten in derselben Version mischen; kleine Schritte.
+    4. Im Zweifel nicht ändern, sondern messen und fragen.
+    Supervisor prüft 2a–2c bei jeder Annahme; fehlt die Zeile oder ist der Takt schlechter: ABGELEHNT.
+    Laufende Aufträge BRW1 (Einkauf), BUY-WAIT1, SN-WAE1, DEF-OFF1 berühren den Sniper-Weg -> alle unter SN-SCHUTZ.

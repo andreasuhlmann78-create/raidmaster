@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 08:20 | AHSentinel Sniper: "Wichtig: den Sniper mit äusserster Vorsicht behandeln … ich will nicht wieder einen Rückschritt" | Regel SN-SCHUTZ (siehe offen-ahsentinel): jede Änderung, die Sniper.lua oder seinen Suchweg berührt, nur mit Takt-Nachbau vorher/nachher (Median ohne Halt ≤ 0,8 s, 0 Fehler, reihum) und Sniper-Satz ohne neue Rot-Stelle; Supervisor prüft das bei jeder Annahme. |
 | 08:19 | AHSentinel: "Wächter war an … per default Wächter und Sniper aus" | Sniper und Wächter starten AUS (nach Login/Reload/AH öffnen), der Spieler schaltet sie bewusst ein; Auftrag AHS-DEF-OFF1. |
 
 ## 28.11.2026
