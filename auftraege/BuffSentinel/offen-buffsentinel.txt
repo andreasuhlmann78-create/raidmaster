@@ -941,3 +941,12 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     umgekehrt) – keine doppelten Ziffern.
     SPIELTEST T279 (Nutzer, 0.9.80): ausserhalb Zauber mit Abklingzeit wirken (Zahl erscheint, lernt Dauer), Trank; dann Kämpfe mit diesen
     Zaubern (Zahl läuft geschätzt weiter); nach Kampf /bsen protokoll -> ABKLING (Abweichung, ms). Zusammen mit T274 (Schlachtruf im Kampf auslaufen).
+
+>>> 0.9.81 + 0.9.82 – Supervisor 29.11. 17:05: ANGENOMMEN (Code), addon_check 0.9.82 OK (0 WARNUNG). Eigene Auswertung der Leistung richtig
+    erkannt (Durchsicht in einem Bild + Messprobe); Zeitbudget 0,5 ms/Bild, geschützte Plätze im Kampf nicht neu lesen, Messprobe aus.
+    LEISTUNG BLEIBT OFFEN bis zur Messung im Spiel: Upload 16:54 lief noch mit 0.9.80 (Sitzung 16:37) -> längster Rahmen
+    ACTIONBAR_UPDATE_COOLDOWN 2,7–4,0 ms, einmal 7,9 ms (16:41, Durchsichten max 7,78 ms). Ziel mit 0.9.82: ≤ 1 ms (Abklingzeit), kein Bild > 16 ms.
+    DATEN 0.9.80 (16:37–16:53, 26 Kämpfe): Schätzung im Kampf GENAU – Abweichung Mittel 0,0–0,1 s, max 0,1 s in allen Kämpfen (verglichen = geschätzt
+    beim Ende, nichts verloren). Blizzard-Ziffern-Option countdownForCooldowns = 0 (aus) – Verdacht "Blizzard zeichnet geschützte Werte" weiter offen.
+    T274: Kampf 16:40 "Vorwarnung 1, Ablauf 1" IM Kampf -> Vorwarnung + Ablauf im Kampf im Spiel BELEGT; 16:50 Vorwarnung im Kampf, 16:48
+    Vorwarnung ausserhalb. Wiederholung alle 10 s weiterhin NICHT belegt (in 16:40 endete der Kampf vor 10 s nach dem Ablauf?) -> letzter offener Punkt T274.
