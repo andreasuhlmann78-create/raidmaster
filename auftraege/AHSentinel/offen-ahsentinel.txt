@@ -8184,3 +8184,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
         ob er irgendwo angezeigt oder in Empfehlungen/Preise eingerechnet wird. Wenn ja: HOCH, sofort sperren (nicht anzeigen, nicht rechnen).
     FRAGE (Verdacht, zu messen): 18:09:30 rund 60× "ABBRECHEN AUCTION_CANCELED … (erwartet nil) -> unerwartet, nichts geändert". Nutzer gefragt, ob er
         um 18:09 viele eigene Auktionen abgebrochen hat (womit). Wenn mit AHS: AHS erkennt eigene Abbrüche nicht -> Befund.
+    >>> Nachtrag 18:25: Nutzer "habe gar nicht abgebrochen". -> Die ~60 AUCTION_CANCELED um 18:09:30 kamen NICHT vom Nutzer. AHS hat richtig nichts
+        entfernt und nichts gebucht (Seller.lua Z. 1983 CancelForeign -> "unerwartet"). Gold-Sicherheit: kein Schaden belegt.
+        AUFTRAG AHS-CAN2 (NIEDRIG, Messung): Quelle belegen – kommt das Ereignis nativ vom Client (Seller.lua Z. 2193 Reg("AUCTION_CANCELED") mit
+        auctionID) oder aus LegacyAH.lua Z. 776 (ERR_AUCTION_REMOVED)? Die IDs 344521713–344525894 liegen dicht beieinander: Sind es eigene Auktionen
+        (mit der eigenen Auktionsliste vergleichen) oder fremde? Protokollzeile um "Quelle" und "eigene ja/nein" ergänzen. Kein Verhalten ändern.
