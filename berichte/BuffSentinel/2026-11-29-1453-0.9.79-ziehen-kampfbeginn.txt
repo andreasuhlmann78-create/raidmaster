@@ -1,0 +1,14 @@
+BuffSentinel 0.9.79 – Hinweis Supervisor 29.11. 13:40 (DragStop unter Sperre) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 0c69f0799809c25bfeaaa5a833640f54. Enthält 0.9.77 und 0.9.78 (ungeprüft).
+
+UMSETZUNG (Display.lua, Core.lua):
+- DragStop (Knopf) und OnDragStop (Anker) tun unter der Kampfsperre nichts mehr (merken stopPending), kein StopMovingOrSizing am sicheren
+  Knopf/Anker unter der Sperre.
+- Neu BS:EndDrags(): beendet laufendes Ziehen (Knöpfe mit dragging, Anker mit moving) und speichert – nur ohne Sperre. Aufruf in
+  PLAYER_REGEN_DISABLED (vor der Sperre, wie vorgeschlagen) und in PLAYER_REGEN_ENABLED (falls die Sperre vor dem Ereignis kam).
+- Anker merken moving beim Start (OnDragStart), damit EndDrags sie findet.
+
+TEST: T275 neu "dragFight": Ziehen läuft, Maus los unter Sperre -> kein Stop, pending; EndDrags unter Sperre -> 0; ohne Sperre -> Stop 1×,
+Leiste gespeichert (Position 11/22), Zustand zurückgesetzt; Kampfbeginn und -ende rufen EndDrags (2 Aufrufe). Gegenprobe (Sperr-Prüfung in
+DragStop weg) -> dragFight rot. Nachbau 8/8 PASS, addon_check OK.
+Verdacht ADDON_ACTION_BLOCKED selbst nicht im Spiel gemessen (nur vorbeugend; im Protokoll würde es als blockiert gezählt, T134).
