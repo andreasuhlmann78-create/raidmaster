@@ -1,0 +1,23 @@
+AHSentinel 0.65.448 – AHS-TT-WEG (Masterplan 2b, ohne Sniper-Dateien) + weitere veraltete Tests – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Tooltip.lua, 10 Locales (+ Version/CHANGELOG).
+
+1) AHS-TT-WEG (MITTEL, Psychologie): Ursache belegt – Tooltip.lua TT:AddHeadBlock (Verzauberer-Zweig) schrieb die Kopfzeile "Gewinn %s" allein aus
+   der Entzauber-Rechnung (TT:RealCalc: net − buy), ohne Weg und ohne den Händler-Weg zu vergleichen. Der Schnäppchen-Reiter "Händlerpreis" rechnet
+   Händler − Kaufpreis (A:VendorDeals). Darum rot −21s05 im Tooltip und +9c im Reiter für denselben Kauf.
+   Änderung: Kopf "Entzaubern: Gewinn …"; ist Händler − Kaufpreis ≥ 0 und grösser als der Entzauber-Gewinn, steht oben grün "Beim Händler: Gewinn …",
+   Entzaubern grau darunter. Händlerpreis nur bestätigt + plausibel (dieselbe Regel wie A:VendorDeals: nicht aus der Tabelle, A:VendorPlausible).
+   Rechnungen unverändert. Nachbau s369 (Nähte TT:RealCalc/IsEnchanter/GetVendorPrice, Werte aus dem Befund: Kauf 27s32, Entzaubern netto 6s27,
+   Händler 27s41): Kopf "Beim Händler: Gewinn +9c" + grau "Entzaubern: Gewinn −21s05"; Händler 10s -> nur "Entzaubern: Gewinn −21s05".
+   Nebenwirkung belegt: s6_disenchant (seit ≥ 0.65.389 rot, "Tooltip nennt Entzaubern") jetzt grün.
+2) Tests (nur Tests): s22_testdata, s22_testdata_legacy, s24_report_0610 (Auftrag 21.11. 14:58: EIN Knopf, alle Post mit Gold/Gegenständen) und
+   s70_cmd_hint (gemessen: "/ahs pro" findet beim normalen Spieler "gewinnfenster" (CF2, Stichwort profit), nicht "protokoll" – TEST-DEV1 hält;
+   Test prüft jetzt "protokoll nicht in der Liste" statt "0 Treffer"). Alle gegen 0.65.447 einzeln PASS (Commits im Code-Repo).
+   Offen und NICHT angepasst: s59_tooltip_variant_a, s8_de_learn – prüfen alte Tooltip-Texte ("Gewinn: ", Zeile "Materialien" allein, "Verkaufen:"
+   bei Kräutern); der Tooltip wurde mit B1–B7/TT-DE (21.11.) umgebaut. Welche Erwartung gilt, kläre ich mit den Entscheiden, bevor ich sie ändere.
+TESTS: FULL 0.65.448: 417 PASS / 28 FAIL. Gegen 0.65.447: 19 neu grün (Test-Reparaturen + s341 + s43 Schwankung + s6_disenchant),
+  neu rot 3: s42_testroutine_auto, s42b_testroutine_ah_open, s272_testroutine_alles – alle durch Testroutine-Prüfung T964 (B6), die die Kopfzeile am
+  ZEILENANFANG mit "Gewinn %s" suchte; jetzt beginnt sie mit dem Weg -> T964 sucht "Entzaubern: Gewinn %s" (TestRoutine.lua). Danach alle drei PASS
+  (+ s369). Damit 25 rot (fail448 minus diese 3).
+  addon_check AHSentinel-0.65.448.zip: OK (0 WARNUNG).

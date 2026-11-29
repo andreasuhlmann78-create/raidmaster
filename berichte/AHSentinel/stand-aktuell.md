@@ -1,23 +1,24 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 29.11.2026 22:00 · Version 0.65.447 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 29.11.2026 22:45 · Version 0.65.448 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.447: 400/44 (s341 danach behoben, s43 T126 Zeitschwankung) -> fail447.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.448: 417/28 (3 Testroutine danach behoben) -> fail448.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Entscheid 20:39: HEUTE ABEND keine Sniper-Dateien (Sniper.lua, UI_Sniper.lua, Watcher.lua). Geparkt bis 30.11.:
   /tmp/claude-0/park_sn446/ (Sniper.lua mit ROT2-Nachtrag NoteFront/FrontAcc + CHANGELOG-Text), /tmp/claude-0/halt1 (Halt ab Wechsel,
   frontSince), /tmp/claude-0/pre1 (PRE1 + UX3 UI_Sniper, Locales "veraltet"/Vorschlag), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446 (BUCH-W1, 25 Tests) ANGENOMMEN 21:45. 0.65.447 (MR4-T, SP-MENGE; s367/s368) veröffentlicht 22:00, beim Supervisor.
-- Vorbereitet: /tmp/claude-0/fix/fix_history.py (history() 3601 s, 13 Tests, u. a. 5 rote Wächter-Tests) – laufen lassen, vorher/nachher.
+- 0.65.446/447 ANGENOMMEN (21:45/22:20). 0.65.448 (TT-WEG, T964) veröffentlicht 22:45, beim Supervisor. FULL 448: 25 rot.
+- 0.65.449 in Kopie /tmp/claude-0/mwa (ungetestet): MW-AUSR (Tooltip, s370), BH-QUOTE (UI_Ledger, Test-Anpassung fix_quote.py),
+  BH-LEER (UI.ItemName "Item #ID", s371), MA4-Stufen über A:ItemInfoAllowed (Hinweis Supervisor 22:20). Tests: /tmp/claude-0/fix/s370.lua, s371.lua.
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. fix_history.py anwenden und messen.
-2. 26 rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
+1. 0.65.449 aus mwa übernehmen (nur Tooltip.lua, UI_Ledger.lua, UI_Main.lua, Waves.lua, Locales, TestRoutine bleibt), Tests, FULL, veröffentlichen.
+2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
    gekauft 52), PRE1, UX3, dann BUY-WAIT1 (c), SN-WAE1, LAG3-Patch.
