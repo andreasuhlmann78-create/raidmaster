@@ -1,14 +1,14 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 20:24 · Version 0.9.89 (Testversion nur announce/, md5 2d4a4465…)
+## Stand 29.11.2026 20:26 · Version 0.9.90 (Testversion nur announce/, md5 1e413573…)
 download/ = 0.9.87. ANGENOMMEN (Code): 0.9.88 – download erst nach Spieltest T284/T285 (Wechsel im Kampf, WAFFE "gewechselt" im Upload).
-Ungeprüft: 0.9.89 (BS-RASTER-TXT1: Textzeile über dem Klick-Raster nie mehr, T268 noteOut). Bericht ...-0.9.89-bs-raster-txt1.
+Ungeprüft: 0.9.89 (BS-RASTER-TXT1, T268 noteOut), 0.9.90 (Waffensatz "schon angelegt" im Chat, T283). Berichte ...-0.9.89, ...-0.9.90.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.89; danach (nicht in 0.9.89!) Hinweis Supervisor 19:45: Linksklick auf schon aktiven Waffensatz -> Chatzeile "schon angelegt".
+1. Prüfung 0.9.89/0.9.90.
 2. Nutzer: Waffenwechsel im Kampf (zweimal), Upload WAFFE; dann höchste angenommene -> download/.
 3. ZAEHLER Ziel-Zählung, Krieger-Waffenfeld im Spiel. T279 Blizzard-Ziffern. T270. Später Nr. 5/6; T249, T149.
 
