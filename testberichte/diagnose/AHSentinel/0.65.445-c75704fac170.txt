@@ -1,0 +1,239 @@
+AHSentinel-Protokoll v0.65.445 · 29.11. 20:22:15
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  29.11. 20:03:49 L34 WARRIOR v0.65.445
+  29.11. 19:52:21 L34 WARRIOR v0.65.445
+  29.11. 19:37:11 L34 WARRIOR v0.65.444
+  29.11. 19:18:15 L34 WARRIOR v0.65.444
+  29.11. 18:37:05 L34 WARRIOR v0.65.443
+  29.11. 18:15:10 L34 WARRIOR v0.65.443
+  29.11. 17:57:50 L34 WARRIOR v0.65.443
+  29.11. 17:44:13 L34 WARRIOR v0.65.443
+  29.11. 16:54:25 L33 WARRIOR v0.65.443
+  29.11. 16:37:27 L33 WARRIOR v0.65.443
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 40 Min., 7603 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: GUILD · Mitspieler (1 Std.): AHSentinel 2, BuffSentinel 2, GoldSentinelMarkt 2, GoldSentinelTest 2, GuildSentinel 2, LevelPilot 2, LevelPilotG 2, ThreatSentinel 2
+  SYNC gesendet 151 · empfangen 226 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 6 (mit Sync 2: 6, pausiert 0) · gesendet 5 · weitergegeben 0 · offline 1 · Listen 4 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 300 Suchen · Abstand Median 1.44 s, Min 0.69 s, Max 97.94 s
+    Zeitraum 29.11. 20:04–20:12 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.11 s, Min 0.00 s, Max 0.61 s je Suche
+    eigene Bremse/Abstand: Median 0.00 s, Min 0.00 s, Max 0.11 s je Suche
+    Antwort des Servers: Median 0.21 s, Min 0.10 s, Max 0.53 s je Suche
+    Treffer-Halt: Median 1.13 s, Min 0.00 s, Max 2.09 s je Suche
+    andere Arbeit: Median 0.00 s, Min 0.00 s, Max 96.58 s je Suche
+    Suchen je Ziel: Leinenstoff 96 (32 %) · Magiestoff 101 (34 %) · Wollstoff 103 (34 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 14, teil 344, bewegt 6, unbekannt 111
+    Stapel- statt Stückpreis: 5 – Item 12547 eigen 205200/fremd 491648 (Alter 605/60 Min., g, Teil, Menge 3); Item 6046 eigen 205000/fremd 1590000 (Alter 176/71 Min., g, Teil, Menge 8); Item 13099 eigen 5000/fremd 12200 (Alter 177/71 Min., g, Teil, Menge 2); Item 13016 eigen 10599/fremd 29999 (Alter 44/6 Min., g, Teil, Menge 3); Item 252844 eigen 6999/fremd 19999 (Alter 70/32 Min., g, Voll, Menge 3)
+    Teil-Scan: 164 – Item 2208 eigen 2000/fremd 109900 (Alter 166/60 Min., g, Teil, Menge 2); Item 17061 eigen 42549/fremd 249064 (Alter 166/60 Min., g, Teil, Menge 2); Item 2149 eigen 1400/fremd 9000 (Alter 166/60 Min., g, Teil, Menge 1); Item 17187 eigen 1599/fremd 8897 (Alter 605/60 Min., g, Teil, Menge 1); Item 20552 eigen 3999/fremd 15000 (Alter 166/60 Min., g, Teil, Menge 1)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 6096 eigen 245/fremd 100 (Alter 995/32 Min., g, Voll, Menge 1); Item 277047 eigen 8470/fremd 19999 (Alter 996/32 Min., g, Voll, Menge 1)
+    unbekannt: 29 – Item 12838 eigen 47640/fremd 149999 (Alter 70/32 Min., g, Voll, Menge 5); Item 5368 eigen 500/fremd 99 (Alter 70/32 Min., g, Voll, Menge 4); Item 3612 eigen 1900/fremd 8903 (Alter 70/32 Min., g, Voll, Menge 2); Item 14674 eigen 10000/fremd 26000 (Alter 70/32 Min., g, Voll, Menge 2); Item 24222 eigen 59297/fremd 149998 (Alter 70/32 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=false, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=false, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Einträge (200, neueste zuerst)
+[29.11. 20:13:48] SYNC gesendet 23, empfangen 3, verworfen 0 · Kanal verweigert 0
+[29.11. 20:13:03] SNIPER Treffer 35 · weg 35 · Ø Suche>Treffer 142 ms
+[29.11. 20:12:59] SNIPER-RUHE Ruhemodus aus nach 115 s
+[29.11. 20:12:48] SNIPER-SUCHE Ziel 4338 · Angebote 85 · Treffer ≤ Max 78 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:12:46] SNIPER-VORNE 62 s · 2589 23% · 2592 47% · 4338 29%
+[29.11. 20:12:46] SNIPER-SUCHE Ziel 2592 · Angebote 95 · Treffer ≤ Max 87 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:12:03] SNIPER-SUCHE Ziel 2589 · Angebote 74 · Treffer ≤ Max 23 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:12:03] SNIPER Treffer 37 · weg 37 · Ø Suche>Treffer 153 ms
+[29.11. 20:12:03] SNIPER-RUHE Speicher 752747 KB (-126564 KB in 60 s) · Suchen 41
+[29.11. 20:11:45] SNIPER-SUCHE Ziel 2592 · Angebote 96 · Treffer ≤ Max 88 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:11:44] SNIPER-VORNE 61 s · 2589 19% · 2592 66% · 4338 15%
+[29.11. 20:11:44] SNIPER-SUCHE Ziel 4338 · Angebote 83 · Treffer ≤ Max 76 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:11:03] SNIPER Treffer 1 · weg 1 · Ø Suche>Treffer 125 ms
+[29.11. 20:11:03] SNIPER-SUCHE Ziel 2589 · Angebote 76 · Treffer ≤ Max 25 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:11:03] SNIPER-RUHE Ruhemodus an
+[29.11. 20:10:59] WARNSCHUTZ Item 4338 · Preis 2000 · Vergleich 275 (Sniper-Ziel über Verkaufswert) · gewarnt
+[29.11. 20:10:43] SNIPER-SUCHE Ziel 4338 · Angebote 88 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:10:42] SNIPER-VORNE 106 s · 2589 5% · 2592 95%
+[29.11. 20:10:42] SNIPER-SUCHE Ziel 2592 · Angebote 90 · Treffer ≤ Max 82 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:09:13] SNIPER Treffer 23 · weg 23 · Ø Suche>Treffer 140 ms
+[29.11. 20:09:10] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 0) · je Aufgabe: - 6, cache:warm 50, cache:warm-today 137, forecast-eval 2, names 5
+[29.11. 20:09:10] ABSATZ-UNPLAUSIBEL Item 279957 · 26.1/Tag · Quelle geschätzt
+[29.11. 20:09:05] SNIPER-RUHE Ruhemodus aus nach 312 s
+[29.11. 20:09:01] SNIPER-SUCHE Ziel 2592 · Angebote 93 · Treffer ≤ Max 85 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:08:59] SNIPER-SUCHE Ziel 4338 · Angebote 91 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:08:56] SNIPER-VORNE 61 s · 2589 61% · 2592 39%
+[29.11. 20:08:53] SNIPER-RUHE Speicher 717564 KB (+40550 KB in 60 s) · Suchen 45
+[29.11. 20:08:34] SNIPER-SUCHE Ziel 2589 · Angebote 77 · Treffer ≤ Max 25 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:08:13] SNIPER Treffer 31 · weg 31 · Ø Suche>Treffer 136 ms
+[29.11. 20:07:59] SNIPER-SUCHE Ziel 2592 · Angebote 91 · Treffer ≤ Max 83 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:07:58] SNIPER-SUCHE Ziel 4338 · Angebote 91 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:07:55] SNIPER-VORNE 61 s · 2589 60% · 2592 40%
+[29.11. 20:07:53] SNIPER-RUHE Speicher 677014 KB (-147568 KB in 60 s) · Suchen 44
+[29.11. 20:07:29] SNIPER-SUCHE Ziel 2589 · Angebote 76 · Treffer ≤ Max 25 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:07:13] SNIPER Treffer 29 · weg 29 · Ø Suche>Treffer 161 ms
+[29.11. 20:06:59] SNIPER-SUCHE Ziel 2592 · Angebote 91 · Treffer ≤ Max 83 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:06:58] SNIPER-SUCHE Ziel 4338 · Angebote 88 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:06:55] SNIPER-VORNE 61 s · 2589 55% · 2592 45%
+[29.11. 20:06:53] SNIPER-RUHE Speicher 824582 KB (+47257 KB in 60 s) · Suchen 44
+[29.11. 20:06:28] SNIPER-SUCHE Ziel 2589 · Angebote 76 · Treffer ≤ Max 25 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:06:13] SNIPER Treffer 30 · weg 30 · Ø Suche>Treffer 151 ms
+[29.11. 20:05:58] SNIPER-SUCHE Ziel 2592 · Angebote 91 · Treffer ≤ Max 83 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:05:57] SNIPER-SUCHE Ziel 4338 · Angebote 88 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:05:54] SNIPER-VORNE 61 s · 2589 63% · 2592 37%
+[29.11. 20:05:53] SNIPER-RUHE Speicher 777325 KB (+84341 KB in 60 s) · Suchen 45
+[29.11. 20:05:40] SNIPER-TAKT Abstand 2.23 s · Antwort des Servers 0.21 s, Treffer-Halt 2.01 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:37] SNIPER-TAKT Abstand 2.23 s · Antwort des Servers 0.21 s, Treffer-Halt 2.02 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:32] SNIPER-TAKT Abstand 2.22 s · Antwort des Servers 0.22 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:29] SNIPER-TAKT Abstand 2.19 s · Antwort des Servers 0.21 s, Treffer-Halt 1.98 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:27] SNIPER-SUCHE Ziel 2589 · Angebote 76 · Treffer ≤ Max 25 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:05:26] SNIPER-TAKT Abstand 2.29 s · Antwort des Servers 0.21 s, Treffer-Halt 2.09 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:19] SNIPER-TAKT Abstand 2.22 s · Antwort des Servers 0.21 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:16] SNIPER-TAKT Abstand 2.22 s · Antwort des Servers 0.21 s, Treffer-Halt 2.01 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:13] SNIPER Treffer 14 · weg 14 · Ø Suche>Treffer 143 ms
+[29.11. 20:05:11] SNIPER-TAKT Abstand 2.30 s · Antwort des Servers 0.31 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:08] SNIPER-TAKT Abstand 2.13 s · Antwort des Servers 0.11 s, Treffer-Halt 2.02 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:05:04] SNIPER-TAKT Abstand 2.21 s · Antwort des Servers 0.21 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:59] SNIPER-TAKT Abstand 2.23 s · Antwort des Servers 0.21 s, Treffer-Halt 2.02 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:57] SNIPER-SUCHE Ziel 2592 · Angebote 89 · Treffer ≤ Max 81 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:04:56] SNIPER-SUCHE Ziel 4338 · Angebote 83 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:04:56] SNIPER-TAKT Abstand 2.17 s · Antwort des Servers 0.10 s, Treffer-Halt 2.06 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:53] SNIPER-VORNE 60 s · 2589 28% · 2592 72%
+[29.11. 20:04:53] SNIPER-RUHE Speicher 692984 KB (-53740 KB in 60 s) · Suchen 43
+[29.11. 20:04:51] SNIPER-TAKT Abstand 2.11 s · Antwort des Servers 0.11 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:48] SNIPER-TAKT Abstand 2.13 s · Antwort des Servers 0.11 s, Treffer-Halt 2.03 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:46] SNIPER-TAKT Abstand 2.19 s · Antwort des Servers 0.20 s, Treffer-Halt 1.99 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:44] SNIPER-TAKT Abstand 2.30 s · Antwort des Servers 0.21 s, Treffer-Halt 2.09 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:41] SNIPER-TAKT Abstand 2.20 s · Antwort des Servers 0.20 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:36] SNIPER-TAKT Abstand 2.21 s · Antwort des Servers 0.21 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:34] SNIPER-TAKT Abstand 2.22 s · Antwort des Servers 0.21 s, Treffer-Halt 2.01 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:30] SNIPER-TAKT Abstand 2.22 s · Antwort des Servers 0.22 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:28] SNIPER-TAKT Abstand 2.22 s · Antwort des Servers 0.21 s, Treffer-Halt 2.01 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:28] WARNSCHUTZ Item 2592 · Preis 2260 · Vergleich 169 (Sniper-Ziel über Verkaufswert) · gewarnt
+[29.11. 20:04:26] SNIPER-TAKT Abstand 2.24 s · Antwort des Servers 0.22 s, Treffer-Halt 2.02 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:24] SNIPER-SUCHE Ziel 2589 · Angebote 74 · Treffer ≤ Max 23 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:04:24] SNIPER-TAKT Abstand 2.14 s · Antwort des Servers 0.13 s, Treffer-Halt 2.01 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:22] SNIPER-TAKT ×2 Abstand 2.21 s · Antwort des Servers 0.21 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:12] SNIPER Treffer 1 · weg 1 · Ø Suche>Treffer 97 ms
+[29.11. 20:04:11] SNIPER-TAKT Abstand 2.20 s · Antwort des Servers 0.20 s, Treffer-Halt 2.00 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:08] SNIPER-TAKT Abstand 2.23 s · Antwort des Servers 0.21 s, Treffer-Halt 2.02 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:04:04] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[29.11. 20:04:02] SNIPER-TAKT Abstand 2.20 s · Antwort des Servers 0.22 s, Treffer-Halt 1.98 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:03:59] SNIPER-TAKT Abstand 2.12 s · Antwort des Servers 0.10 s, Treffer-Halt 2.02 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:03:56] PREIS-ALT AH offen · letzter Scan - · Waren im Vollscan - · Hauptmaterialien 11083: 0.3 Std., 10940: 0.3 Std., 11082: 0.3 Std. · 0 frisch geholt
+[29.11. 20:03:56] SNIPER-TAKT Abstand 2.14 s · Antwort des Servers 0.12 s, Treffer-Halt 2.01 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 20:03:54] SNIPER-SUCHE Ziel 2592 · Angebote 94 · Treffer ≤ Max 11 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:03:54] SYNC Weg=GUILD
+[29.11. 20:03:53] SNIPER-SUCHE Ziel 4338 · Angebote 81 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:03:53] SUCHEN max je Minute = 90 (Sniper hat Vorrang, andere bis 80)
+[29.11. 20:03:53] SNIPER-RUHE Ruhemodus an
+[29.11. 20:03:52] ABSATZ Item 2589 · Q 246 (vollscan) · S 1024.6 (measured) · S roh 1024.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.2 · N 3.0
+[29.11. 20:03:52] ABSATZ Item 4338 · Q 1176 (vollscan) · S 702.5 (measured) · S roh 702.5 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.7 · N 7.0
+[29.11. 20:03:52] ABSATZ Item 2592 · Q 0 (vollscan) · S 684.1 (measured) · S roh 684.1 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[29.11. 20:03:51] AH-STATE erstes Öffnen der Sitzung · vorgebaut: nein · AH geöffnet · gesamt 15.9 ms · Kern/Reiter 0.4 · Fenster 15.0 (neu geöffnet, Reiter sniper) · Statuszeile 0.5 · Teile: Reiter aufbauen/umhängen (sniper) 6.1 · Reiter füllen (sniper) 2.8 · Vor-dem-Start 0.8 · kleine Teile (9) 0.4 · Rest (nicht zugeordnet) 4.9 · zugeordnet 67 % · Lücke in: Show 4.9 · 16 ms
+[29.11. 20:03:51] PD7 PD7 geladen: 0 Items, 0 Einträge geprüft, 0 Fehler · Zustand active
+[29.11. 20:03:51] ABSATZ-UNPLAUSIBEL Item 18600 · 223.5/Tag · Quelle gemessen
+[29.11. 20:03:51] ABSATZ-UNPLAUSIBEL Item 7279 · 74.3/Tag · Quelle gemessen
+[29.11. 20:03:51] ABSATZ-UNPLAUSIBEL Item 7026 · 166.8/Tag · Quelle gemessen
+[29.11. 20:03:51] ABSATZ-UNPLAUSIBEL Item 1251 · 749.9/Tag · Quelle geschätzt
+[29.11. 20:03:51] ABSATZ-UNPLAUSIBEL Item 2457 · 1574.4/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 11225 · 146.3/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 4382 · 1458.0/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 4246 · 87.7/Tag · Quelle geschätzt
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 254018 · 105.6/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 16083 · 181.2/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 274964 · 4366.0/Tag · Quelle gemessen, Angebot veraltet
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 6211 · 110.2/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 253667 · 159.1/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 2862 · 2808.2/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 279968 · 2928.9/Tag · Quelle gemessen
+[29.11. 20:03:50] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[29.11. 20:03:49] ABSATZ-UNPLAUSIBEL Item 6369 · 160.9/Tag · Quelle gemessen
+[29.11. 20:03:49] ABSATZ-UNPLAUSIBEL Item 3465 · 51154.4/Tag · Quelle gemessen
+[29.11. 20:03:49] ABSATZ-UNPLAUSIBEL Item 4385 · 50.6/Tag · Quelle gemessen
+[29.11. 20:03:49] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[29.11. 20:03:49] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[29.11. 20:03:41] GOLD-LOGOUT GetMoney beim Ausloggen 150331 · beim Verlassen der Welt 150331 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 150331
+[29.11. 20:02:20] SYNC gesendet 23, empfangen 9, verworfen 0 · Kanal verweigert 0
+[29.11. 20:01:46] SNIPER Treffer 22 · weg 22 · Ø Suche>Treffer 148 ms
+[29.11. 20:01:31] SNIPER-RUHE Ruhemodus aus nach 302 s
+[29.11. 20:01:29] SNIPER-RUHE Speicher 703354 KB (+40396 KB in 60 s) · Suchen 37
+[29.11. 20:00:50] SNIPER-SUCHE Ziel 2592 · Angebote 92 · Treffer ≤ Max 9 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:00:48] SNIPER-VORNE 62 s · 2592 50% · 4338 50%
+[29.11. 20:00:46] SNIPER Treffer 20 · weg 20 · Ø Suche>Treffer 175 ms
+[29.11. 20:00:39] SNIPER-SUCHE Ziel 4338 · Angebote 74 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 20:00:29] SNIPER-RUHE Speicher 662958 KB (-104157 KB in 60 s) · Suchen 40
+[29.11. 19:59:48] SNIPER-SUCHE Ziel 2592 · Angebote 92 · Treffer ≤ Max 8 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:59:46] SNIPER-VORNE 62 s · 2592 49% · 4338 51%
+[29.11. 19:59:46] SNIPER Treffer 25 · weg 25 · Ø Suche>Treffer 163 ms
+[29.11. 19:59:39] SNIPER-SUCHE Ziel 4338 · Angebote 75 · Treffer ≤ Max 1 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:59:29] SNIPER-RUHE Speicher 767115 KB (+37306 KB in 60 s) · Suchen 35
+[29.11. 19:58:47] SNIPER-SUCHE Ziel 2592 · Angebote 89 · Treffer ≤ Max 7 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:58:46] SNIPER Treffer 25 · weg 25 · Ø Suche>Treffer 163 ms
+[29.11. 19:58:44] SNIPER-VORNE 60 s · 2592 57% · 4338 43%
+[29.11. 19:58:39] SNIPER-SUCHE Ziel 4338 · Angebote 76 · Treffer ≤ Max 3 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:58:29] SNIPER-RUHE Speicher 729809 KB (+43623 KB in 60 s) · Suchen 37
+[29.11. 19:57:51] WARNSCHUTZ Item 2592 · Preis 260 · Vergleich 236 (Sniper-Ziel über Verkaufswert) · gewarnt
+[29.11. 19:57:46] SNIPER Treffer 11 · weg 11 · Ø Suche>Treffer 216 ms
+[29.11. 19:57:46] SNIPER-SUCHE Ziel 2592 · Angebote 89 · Treffer ≤ Max 2 · gekauft 0 · Sperre treffer · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:57:44] SNIPER-VORNE 61 s · 2592 75% · 4338 25%
+[29.11. 19:57:44] WARNSCHUTZ Item 4338 · Preis 390 · Vergleich 383 (Sniper-Ziel über Verkaufswert) · gewarnt
+[29.11. 19:57:36] SNIPER-SUCHE Ziel 4338 · Angebote 76 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:57:29] SNIPER-RUHE Speicher 686186 KB (-65642 KB in 60 s) · Suchen 38
+[29.11. 19:56:46] SNIPER Treffer 1 · weg 1 · Ø Suche>Treffer 66 ms
+[29.11. 19:56:44] SNIPER-VORNE 60 s · 2592 100%
+[29.11. 19:56:44] SNIPER-SUCHE Ziel 2592 · Angebote 91 · Treffer ≤ Max 2 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:56:34] SNIPER-SUCHE Ziel 4338 · Angebote 87 · Treffer ≤ Max 0 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:56:29] SNIPER-RUHE Ruhemodus an
+[29.11. 19:56:28] WARNSCHUTZ Item 4338 · Preis 380 · Vergleich 361 (Sniper-Ziel über Verkaufswert) · gewarnt
+[29.11. 19:56:09] ABSATZ Item 8544 · Q 2773 (scan, Q gesamt) · S 74.0 (market, gelernt) · S roh 222.1 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 26.2 · N 7.0 · kaum
+[29.11. 19:55:44] SNIPER-VORNE 103 s · 2589 62% · 2592 22% · i:4338 16%
+[29.11. 19:55:44] SNIPER-SUCHE Ziel 2592 · Angebote 91 · Treffer ≤ Max 2 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:55:44] SNIPER-TAKT Abstand 46.23 s · Server nicht bereit 0.42 s, Antwort des Servers 0.20 s, Treffer-Halt 2.53 s, andere Arbeit 43.08 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:55:42] WARNSCHUTZ Item 2592 · Preis 250 · Vergleich 205 (Sniper-Ziel über Verkaufswert) · gewarnt
+[29.11. 19:55:09] ITEMINFO neue Item-Anfragen 237 (zurückgestellt 5320) · je Aufgabe: - 6, cache:warm-today 200, forecast-eval 22, pd7 9
+[29.11. 19:55:03] SNIPER Treffer 9 · gekauft 3, weg 6 · Ø Suche>Treffer 244 ms, Treffer>Reserv. 3158 ms, Reserv.>bereit 122 ms, bereit>bestätigt 197 ms, bestätigt>gekauft 562 ms
+[29.11. 19:55:01] ABBRECHEN AUCTION_CANCELED auctionID 0 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[29.11. 19:55:01] KAUF-DOPPELT Kauf-Ereignis ohne passende eigene Kaufmeldung (Buchung über die Rechnung)
+[29.11. 19:55:01] SNIPER-RUHE Ruhemodus aus nach 6 s
+[29.11. 19:55:01] KAUF gewonnen · 1x für 26 · +7348 ms seit Treffer
+[29.11. 19:55:01] KAUF Raste übergangen · Kauf läuft noch · +7335 ms seit Treffer
+[29.11. 19:55:00] KAUF Raste übergangen · Kauf läuft noch · +7293 ms seit Treffer
+[29.11. 19:55:00] KAUF gesendet · 1x für 26 · +6861 ms seit Treffer
+[29.11. 19:55:00] KAUF Preis vom Server · 1x, Stück 26, gesamt 26 · +6562 ms seit Treffer
+[29.11. 19:55:00] SNIPER-RAD Mausrad über AHAnalyzerProWindow · Kaufen mit both · gekauft
+[29.11. 19:55:00] KAUF reserviert · 1x Item 2589, erwartet 26 · +6387 ms seit Treffer
+[29.11. 19:54:57] SNIPER-TAKT Abstand 2.15 s · Antwort des Servers 0.21 s, Treffer-Halt 1.94 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:55] SNIPER-TAKT Abstand 2.12 s · Antwort des Servers 0.12 s, Treffer-Halt 0.95 s, andere Arbeit 1.05 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:54] SNIPER-RUHE Ruhemodus an
+[29.11. 19:54:53] SNIPER-TAKT Abstand 8.41 s · Antwort des Servers 0.13 s, andere Arbeit 8.28 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:45] SNIPER-TAKT Abstand 2.29 s · Antwort des Servers 0.24 s, andere Arbeit 2.05 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:42] SNIPER-TAKT Abstand 6.40 s · Antwort des Servers 0.64 s, andere Arbeit 5.76 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:35] SNIPER-TAKT Abstand 10.35 s · Antwort des Servers 0.15 s, andere Arbeit 10.20 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:23] SNIPER-TAKT Abstand 9.51 s · Antwort des Servers 0.26 s, andere Arbeit 9.25 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:14] SNIPER-SUCHE Ziel 2592 · Angebote 93 · Treffer ≤ Max 5 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:54:14] SNIPER-TAKT Abstand 9.59 s · Server nicht bereit 0.20 s, Antwort des Servers 0.21 s, Treffer-Halt 1.99 s, andere Arbeit 7.19 s · andere Arbeit: aus · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:07] ITEMINFO neue Item-Anfragen 207 (zurückgestellt 5320) · je Aufgabe: - 6, cache:warm-today 200, pd7 1
+[29.11. 19:54:07] PD7 Preisverlauf verdichtet: 314851 -> 314838 Zeilen (~12913 -> ~12913 KB)
+[29.11. 19:54:06] SNIPER-RUHE Ruhemodus aus nach 63 s
+[29.11. 19:54:06] KAUF gewonnen · 1x für 26 · +2208 ms seit Treffer
+[29.11. 19:54:06] ABBRECHEN AUCTION_CANCELED auctionID 0 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[29.11. 19:54:06] KAUF-DOPPELT Kauf-Ereignis ohne passende eigene Kaufmeldung (Buchung über die Rechnung)
+[29.11. 19:54:06] KAUF Raste übergangen · Kauf läuft noch · +2185 ms seit Treffer
+[29.11. 19:54:06] KAUF Raste übergangen · Kauf läuft noch · +1890 ms seit Treffer
+[29.11. 19:54:06] KAUF Raste übergangen · Kauf läuft noch · +1866 ms seit Treffer
+[29.11. 19:54:06] KAUF Raste übergangen · Kauf läuft noch · +1840 ms seit Treffer
+[29.11. 19:54:06] KAUF Raste übergangen · Kauf läuft noch · +1817 ms seit Treffer
+[29.11. 19:54:06] KAUF gesendet · 1x für 26 · +1490 ms seit Treffer
+[29.11. 19:54:06] KAUF Preis vom Server · 1x, Stück 26, gesamt 26 · +1475 ms seit Treffer
+[29.11. 19:54:06] SNIPER-RAD Mausrad über AHAnalyzerProWindow.content.1af74295340.targets.1af742a7050 · Kaufen mit both · gekauft
+[29.11. 19:54:06] KAUF reserviert · 1x Item 2589, erwartet 26 · +1416 ms seit Treffer
+[29.11. 19:54:04] SNIPER-SUCHE Ziel 2589 · Angebote 76 · Treffer ≤ Max 5 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[29.11. 19:54:04] SNIPER-TAKT Abstand 3.77 s · Server nicht bereit 1.50 s, Antwort des Servers 0.65 s, Treffer-Halt 1.62 s · Intervall-Einstellung 0 s · pace-Abstand 0.00 s
+[29.11. 19:54:03] ABBRECHEN AUCTION_CANCELED auctionID 0 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[29.11. 19:54:03] KAUF-DOPPELT Kauf-Ereignis ohne passende eigene Kaufmeldung (Buchung über die Rechnung)
+[29.11. 19:54:03] KAUF gewonnen · 1x für 428 · +2561 ms seit Treffer
+[29.11. 19:54:03] KAUF Raste übergangen · Kauf läuft noch · +2538 ms seit Treffer
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
