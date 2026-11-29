@@ -1,0 +1,19 @@
+BuffSentinel 0.9.92 – AUFTRAG BS-RASTER-GLOW1 (Nutzer 20:28, Hinweis 20:35) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 f0728ae6b6d14a5d790fb8bbf8aad10f. Enthält 0.9.89–0.9.91 (ungeprüft).
+
+A) AUSSERHALB DES KAMPFS – Stand vorher (belegt aus Code 0.9.91, Dispel.lua RefreshDispel): bei einem Fund wechselten Symbol und Rahmenfarbe
+   (Art), LEUCHTEN aber nur bei "wichtigen" Schlachtzugs-Debuffs (IMPORTANT). Also NICHT wie gewünscht.
+   Jetzt: jeder Debuff, den ICH entfernen kann (r.types, ohne AVOID), lässt den Knopf leuchten – Farbe der Art (TYPE_COLORS), wichtige rot.
+   Gilt in Forever ausserhalb des Kampfs (Auren lesbar) und in Clients mit lesbaren Auren. Ton: bestehende Art "Debuff zum Entfernen"
+   (Standard aus) bzw. "Wichtiger Schlachtzugs-Debuff" – keine neue Ton-Art nötig (verlangte Eigenschaft "eigene Art, Standard aus" erfüllt).
+B) IM KAMPF – nur Messung (nichts geraten, Leuchten im Kampf NICHT gebaut):
+   - Neu Messquelle "plaketten" (BS-M1, je Kampf, Probe höchstens 1×/s bei UNIT_AURA der Gruppe): C_NamePlate.GetNamePlates, befreundete
+     Spieler (UnitIsPlayer + UnitIsFriend; geschützt gezählt), gezeigte Kinder im Aura-Behälter der Plakette (UnitFrame.BuffFrame bzw.
+     AurasFrame/aurasFrame), IsShown geschützt gezählt, gefundener Behälter. Zeile: "Proben · befreundete Spieler höchstens (geschützt) · mit
+     Symbol höchstens · Symbol geschützt · Behälter".
+   - blizzMax zusätzlich "Sichtbarkeit geschützt" (IsShown der debuff-/dispelDebuffFrames der Gruppenrahmen geschützt?).
+   Verdacht, zu messen: ob Classic-Namensplaketten befreundeter Spieler überhaupt Debuff-Symbole zeigen (Blizzard-Einstellung), und ob der Behälter
+   so heisst. "Behälter -" im Protokoll = nicht gefunden -> dann Rahmen-Namen im Spiel nachsehen (nächster Schritt).
+TESTS: T287 neu (A: Gift -> leuchtet in Art-Farbe, nicht rot; ohne Debuff aus. B: 4 Plaketten, 3 befreundete Spieler, 1 mit Symbol, 1 Symbol
+geschützt, Behälter BuffFrame), T288 (im Spiel). Gegenproben je rot: altes Leuchten nur bei wichtig -> glow; geschützte Zählung weg -> plates.
+Nachbau 8/8 PASS, addon_check OK.
