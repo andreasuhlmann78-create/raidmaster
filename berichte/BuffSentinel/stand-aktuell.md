@@ -1,19 +1,17 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 13:35 · Version 0.9.76 (Testversion nur announce/, md5 f398f740…)
-download/ = 0.9.72. 0.9.73+0.9.74 ANGENOMMEN (Supervisor 13:20) – nach download/ erst, wenn T274 im Spiel bestanden ist (dann höchste
-angenommene Version). Ungeprüft: 0.9.75 (BS-LEISTE1 Buffleiste immer zeigen, Shift = ganze Leiste) und 0.9.76 (Zähler-Rahmen am Buff-Anker,
-T:Anchor, Hinweis Supervisor). Berichte 2026-11-29-1312-…-bs-leiste1, 2026-11-29-1335-0.9.76-timer-anker.
+## Stand 29.11.2026 14:46 · Version 0.9.77 (Testversion nur announce/, md5 0c62d58d…)
+download/ = 0.9.72. ANGENOMMEN: 0.9.73–0.9.76 (Code); download/ erst nach T274 im Spiel bestanden. Ungeprüft: 0.9.77 (BS-TIMER1-WARN1:
+Vorwarnung auch ausserhalb des Kampfs, Ablauf vor dem Kampf -> sofort beim Kampfbeginn, ZAEHLER mit Rest/erster Takt). Bericht ...-1445-0.9.77.
 
 ## Gerade in Arbeit
-Nichts angefangen.
+BS-CD1 Schritt 1 (Messung Abklingzeit auf Aktionsknöpfen im Kampf lesbar?) – als nächste Version.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.75/0.9.76. Im Spiel T274 (Schlachtruf ausserhalb wirken, dann >180 s im Kampf, Zeile ZAEHLER) + Buffleiste.
-   Nach T274 bestanden + ANGENOMMEN: prom.sh <höchste angenommene Version>.
-2. T270 im Spiel (Offizier A, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
-3. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
-4. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
+1. BS-CD1 Schritt 1 messen (GetActionCooldown / GetSpellCooldown / Cooldown-Hook, je Kampf + ausserhalb), Version + Bericht.
+2. Spieltest Nutzer: T274 + WARN1 (Vorwarnung zwischen und in Kämpfen, Wiederholung 10 s) + Buffleiste. Danach höchste angenommene -> download/.
+3. Hinweis Supervisor (klein): DragStop unter Sperre – laufendes Ziehen bei PLAYER_REGEN_DISABLED vorher beenden + speichern.
+4. T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, Prüfliste von Hand, T149.
 
 ## Offen beim Nutzer
 - Ingametest 0.9.65; T270 in einer Gruppe.
