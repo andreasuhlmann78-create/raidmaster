@@ -1,6 +1,6 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 13:45 · Version 0.9.75 (Testversion nur announce/, md5 41806997…)
+## Stand 29.11.2026 13:12 · Version 0.9.75 (Testversion nur announce/, md5 41806997…)
 download/ = 0.9.72 (angenommen). Ungeprüft: 0.9.73 (Buff-Zähler), 0.9.74 (Zähler nur überwachte Buffs, ZAEHLER-Zeile), 0.9.75 (BS-LEISTE1
 Buffleiste immer zeigen, auch im Kampf; Shift = ganze Leiste, Strg+Shift = einzeln; Option buffBarAll nil = an; T275, T126 angepasst).
 Bericht 2026-11-29-…-0.9.75-bs-leiste1-buffleiste.txt.
