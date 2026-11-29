@@ -302,3 +302,10 @@ die es dort gibt.
   addon_check.py (WARNUNG DL-ABN für alle Addons) + Test. REGEL: Wer eine neue Ablauf-Regel einführt, prüft sofort, ob addon_check/Workflow
   sie mitträgt (Probelauf mit einer Zip im neuen Zustand), und schaut nach JEDER Annahme UND nach jeder eigenen Anweisung in den Workflow.
 
+- E 29.11.2026 (Sniper-Treffer nicht reihum, vom Nutzer gefunden 18:21, NICHT vom Supervisor): Spieltest 0.65.443 nur am Such-Takt (Median
+  0,71 s) gemessen und als bestanden gemeldet; die Treffer von i:14752 kamen in 26 von 30 Runden nie nach vorne (AHS-SN-ROT2). REGEL: Bei
+  mehreren Sniper-Zielen mit Treffer aus db.sniper.takt je Ziel zählen, wie oft nach seiner Suche ein Treffer-Halt folgt bzw. sein Treffer vorne
+  stand – jedes Ziel muss etwa gleich oft vorne sein. Median allein ist kein Beleg für "reihum".
+- E 29.11.2026 (BS-Zähler ohne Ton, vom Nutzer gefunden 17:19): Protokoll zählte "Ablauf 1" und wurde als Beleg genommen, obwohl der Ton
+  aus war. REGEL: Eine gezählte Meldung ist kein Beleg, dass der Spieler sie hört/sieht – prüfen, ob Ton/Anzeige an der Stelle wirklich
+  ausgegeben wird (Einstellung, Drosselung), oder es im Spieltest fragen.
