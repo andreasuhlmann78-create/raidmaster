@@ -8074,3 +8074,23 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     B:OthersBusy -> Sn:IsBusy() = (self.search ~= nil) Sniper.lua. Also läuft eine SNIPER-Suche, obwohl der Sniper aus ist. Belegen, wer sie
     startet (Wächter über die Sniper-Suche? Rest-Suche nach dem Ausschalten, die nicht abgebrochen wird? Preisprüfung?). Erwartet: Sniper aus ->
     keine Sniper-Suche; der Einkauf-Klick hat Vorrang (B:Blocks) und zeigt sofort Seite 1. Wenn der Wächter der Grund ist: "Warte auf den Wächter".
+
+>>> SPIELTEST 0.65.441 – /ahs protokoll Nutzer 29.11. 08:19 (Spiel im Vordergrund 100 %), Supervisor 08:25:
+    BESTANDEN: Sniper-Takt 300 Suchen 08:15–08:19 Median 0,70 s (Min 0,70), Server nicht bereit 0,40, Antwort 0,11, eigene Bremse 0,10 – Tempo
+    wie 0.65.375. Fehler 0. Ziele reihum (Einzel-Lauf Magiestoff 183, dann 4 Ziele je 36–44).
+    NICHT BESTANDEN / OFFEN:
+    - AHS-PERF-BRW1 HOCH bleibt: 08:16:56–08:17:02 "LANGSAM Empfänger Buy.lua:1143 von BROWSE_RESULTS" 21/32/34/39/77/48/27/38/43 ms – 3× über
+      40 ms (77, 48, 43). Dazu "Einkauf nach Item-Daten" 17–26 ms bei 2620–3293 Zeilen (neue Messzeile wirkt, Ursache = Neuzeichnen von bis zu
+      3293 Zeilen) und "UI_Buy.lua:1008 BUY_CHANGED" 17–23 ms je Seite. Nachbau "9 ms" trifft das Spiel nicht – mit echter Zeilenzahl (3293)
+      nachbauen. Ziel: kein Bild > 40 ms, Ziel 16 ms (nur sichtbare Zeilen zeichnen, Liste in Portionen).
+    - AHS-BUY-WAIT1 belegt aus dem Protokoll: 08:10:56–08:12:12 SNIPER-SUCHE mit Zielen 15422, 247786, 13758, 731, 5784, 2447 (keine Sniper-Ziele
+      des Nutzers) bei "Sniper: aus", je "Antwort des Servers 8,0 s" ("Suche ohne Antwort", "Suche braucht Raste/Taste: ohne Tastendruck 3
+      gesendet, 0 beantwortet"). Die Sniper-Suchmaschine läuft also ohne Sniper (Wächter/Prüfung "selbsttätig möglich"?) und hält den Einkauf je
+      8 s auf ("Warte auf den Sniper"). Belegen, wer sie startet; Sniper aus = keine Suche über die Sniper-Maschine; Probe ohne Antwort ≤ 2 s.
+    - AHS-SN-WAE1 MITTEL (neu): 08:14:40 SNIPER-TAKT "Abstand 74,62 s · andere Arbeit 55,64 s · andere Arbeit: Wächter" und 08:13:25 / 08:12:03
+      "andere Arbeit: Einkauf" 59,41 / 40,74 s. Einkauf-Vorrang ist gewollt (B:Blocks); aber der Wächter darf den Sniper nicht 55 s aufhalten –
+      im Ruhemodus pausiert der Wächter (SN-RUHE1 b "keine eigenen AH-Anfragen ausser dem Sniper"). Ursache belegen (Ruhemodus war 08:14:39 erst
+      "an" – vorher lief der Wächter?). Soll: Sniper AN -> Wächter-Abfragen warten.
+    - AHS-SN-BIG1: Takt-Felder z/v/s/t/y kommen nur in den Daten (Upload) – Auswertung nach dem /reload-Upload.
+    - Hinweis: Speicher je 60 s weiter ±85–97 MB (SNIPER-RUHE), "SUCHEN Grenze erreicht: 84/85 in 60 s" (Text, siehe NIEDRIG 28.11.).
+    WÄCHTER-LEUCHTEN: Frage an den Nutzer offen (nur gesicherte Tipps / nicht während Sniper / beides / so lassen).
