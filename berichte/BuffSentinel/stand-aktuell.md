@@ -1,15 +1,16 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 14:46 · Version 0.9.77 (Testversion nur announce/, md5 0c62d58d…)
-download/ = 0.9.72. ANGENOMMEN: 0.9.73–0.9.76 (Code); download/ erst nach T274 im Spiel bestanden. Ungeprüft: 0.9.77 (BS-TIMER1-WARN1:
-Vorwarnung auch ausserhalb des Kampfs, Ablauf vor dem Kampf -> sofort beim Kampfbeginn, ZAEHLER mit Rest/erster Takt). Bericht ...-1445-0.9.77.
+## Stand 29.11.2026 14:50 · Version 0.9.78 (Testversion nur announce/, md5 60aea739…)
+download/ = 0.9.72. ANGENOMMEN: 0.9.73–0.9.76 (Code); download/ erst nach T274 im Spiel bestanden. Ungeprüft: 0.9.77 (BS-TIMER1-WARN1),
+0.9.78 (BS-CD1 Schritt 1: Messung Abklingzeit Aktionsknöpfe, Zeilen aktionCD/aktionCDaus, T276/T277). Berichte ...-1445-0.9.77, ...-0.9.78.
 
 ## Gerade in Arbeit
-BS-CD1 Schritt 1 (Messung Abklingzeit auf Aktionsknöpfen im Kampf lesbar?) – als nächste Version.
+Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. BS-CD1 Schritt 1 messen (GetActionCooldown / GetSpellCooldown / Cooldown-Hook, je Kampf + ausserhalb), Version + Bericht.
-2. Spieltest Nutzer: T274 + WARN1 (Vorwarnung zwischen und in Kämpfen, Wiederholung 10 s) + Buffleiste. Danach höchste angenommene -> download/.
+1. Spieltest Nutzer (0.9.78): T274 + WARN1 (Vorwarnung zwischen/in Kämpfen, Wiederholung 10 s) + Buffleiste + T277 (Abklingzeiten).
+   Danach höchste angenommene Version -> download/ (prom.sh).
+2. BS-CD1 Schritt 2 erst mit belegtem Weg aus T277 (im Kampf lesbar?); sonst berichten, Nutzer entscheidet.
 3. Hinweis Supervisor (klein): DragStop unter Sperre – laufendes Ziehen bei PLAYER_REGEN_DISABLED vorher beenden + speichern.
 4. T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, Prüfliste von Hand, T149.
 
