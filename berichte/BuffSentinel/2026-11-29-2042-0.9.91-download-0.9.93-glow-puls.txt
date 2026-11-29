@@ -1,0 +1,8 @@
+BuffSentinel – 0.9.91 nach download/ (Entscheid 20:35) + 0.9.93 (GLOW1 Nachtrag 20:37) · umgesetzt, zur Prüfung
+1) 0.9.91 -> download/ (ANGENOMMEN 20:40, Entscheid "weiter machen ohne Test"): prom.sh, download/BuffSentinel-0.9.91.zip, md5 47ddb3d8… = Anhang,
+   0.9.87 entfernt, README-Link. addon_check: OK, 1 WARNUNG = "Discord hat schon die Testversion 0.9.92" (gewollt nach DL-ABN, kein Inhaltsfehler).
+2) 0.9.93, md5 ec3bd4edb94987a314a3506b4f528f01 (enthält 0.9.92): Nutzer 20:37 "das Icon muss leuchten". Raster-Knopf bekommt dasselbe
+   pulsierende Leuchten wie die Buffleiste (Rahmen UI-ActionButton-Border, ADD, Animation Alpha 1 <-> 0,25, 0,45 s, BOUNCE); Farbe = Art,
+   wichtig = rot. Dispel.lua CellGlow(c, an/aus) statt glow:Show/Hide an allen vier Stellen; nur Bild (Textur + Animation, im Kampf erlaubt).
+   Im Kampf leuchtet weiterhin nur, was gefunden wird – in Forever gibt es dort keinen Fund (Auren geschützt), Messung plaketten läuft.
+   T287 "glow" prüft zusätzlich Pulsieren an/aus; Gegenprobe (Pulsieren nie) -> glow rot. Nachbau 8/8 PASS, addon_check OK.
