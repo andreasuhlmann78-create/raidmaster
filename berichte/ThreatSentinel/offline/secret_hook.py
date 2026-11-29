@@ -71,6 +71,11 @@ ns.API = {
   IsInInstance = function() return true, "party" end,
   GetInstanceInfo = function() return "x", "party", 1, "n", 5, 0, false, 47 end,
   InCombatLockdown = function() return true end,
+  -- TS-M1-c: Lage und Mob-Art, ebenfalls geschützt (strengster Fall)
+  UnitLevel = function() return SN end,
+  UnitClassification = function() return SB end,
+  UnitAffectingCombat = function() return SB end,
+  IsInRaid = function() return SB end,
   debugprofilestop = function() return os.clock() * 1000 end,
 }
 local chunk = assert(loadstring(M1SRC, "=Messung.lua"))
