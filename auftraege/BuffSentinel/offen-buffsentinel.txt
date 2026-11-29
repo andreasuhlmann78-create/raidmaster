@@ -819,3 +819,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     sie über den Uploader automatisch bekommt. Beim ersten Anzeigen eine kurze Chatzeile: "Neu: Klick-Raster zum Reinigen – Klick auf einen
     Spieler wirkt deinen Reinigungszauber. Ausschalten: /bsen > Anzeige". Tests: Standard an für Priester/Druide/Schamane/Paladin/Magier in
     Forever, aus für Krieger/Schurke, gespeichertes "aus" bleibt aus, ausserhalb Forever unverändert; Attribute nur ausserhalb des Kampfs (T268).
+
+>>> 0.9.71 – Supervisor 29.11. 08:10: ANGENOMMEN (Code), addon_check OK. BS-TIMER1 Schritt 1 (Messung: Zauber-ID im Kampf lesbar/geschützt/nil,
+    Buff-Dauer je ID ausserhalb des Kampfs, nur eigene, keine Namen; T269 mit Gegenprobe rot) – gut. Daten im Spiel stehen aus (Nutzer: Krieger,
+    Schlachtruf im Kampf). WEITER ZUERST: BS-RASTER1-ON (Raster Standard EIN, Entscheid 22:15) als 0.9.72 inkl. 0.9.71 -> nach Annahme download/.
