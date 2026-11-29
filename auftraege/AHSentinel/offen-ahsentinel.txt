@@ -8128,3 +8128,6 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     in der Item-Ansicht den Text im Suchfeld GEÄNDERT und drückt Enter/Suchen -> neue Suche (er will etwas anderes). Alle Reiter mit Suche
     durchgehen (Einkauf, Sniper-Ansicht rechts, Wächter, Schnäppchen, Markt, Verkaufen) und gleich machen; Liste im Bericht je Reiter: vorher/
     nachher. MITTEL, nicht unter Sniper-Kern – aber Sniper-Ansicht berührt -> SN-SCHUTZ-Zeile Pflicht.
+    PRÄZISIERUNG AHS-BUY-NAV1 (Supervisor 08:31, nach Frage des Nutzers "der Sniper aktualisiert sowieso von selbst?"): Die Sniper-Ansicht
+    NICHT anfassen – sie lädt bei eingeschaltetem Sniper von selbst (reihum ~0,7 s, "gesucht vor x Sek."). Damit berührt NAV1 den Sniper nicht
+    (SN-SCHUTZ: "berührt nein" belegen). Nur Einkauf, Wächter, Schnäppchen, Markt, Verkaufen.
