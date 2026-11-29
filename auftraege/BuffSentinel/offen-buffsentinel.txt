@@ -835,3 +835,16 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     3268 = 7, 402975 = 20, 1248406 = 900. Nur die gemessenen Werte verwenden; fehlt eine ID/Rang: kein Zähler, bis sie gemessen ist.
     Hinweis: 180 s weicht von der Classic-Dauer ab -> genau deshalb aus der Aura messen, nicht aus einer Tabelle.
     Damit ist "lesbar" belegt -> SCHRITT 2 (BAUEN) FREIGEGEBEN wie oben beschrieben (Schlachtruf zuerst). Nutzer fragt 29.11. 10:47 erneut danach.
+
+>>> 0.9.73 + 0.9.74 (BS-TIMER1 Schritt 2) – Supervisor 29.11. 13:20: ANGENOMMEN (Code), addon_check 0.9.74 OK (0 WARNUNG), md5 21945998… = Bericht.
+    Geprüft Timer.lua (neu, 289 Z.): Dauer nur gemessen (timerDur, kein Raten; fehlt -> kein Zähler), nur eingeschaltete Buff-Einträge (T.Tracked),
+    Zähler beim eigenen Zauber (OnCast, geschützte ID -> nichts), Ablauf meldet immer + Wiederholung alle 10 s, kein OnUpdate, Ticker 0,2 s nur im
+    Kampf mit laufendem Zähler, kein sicherer Rahmen, keine Namen gespeichert, Protokollzeile ZAEHLER je Kampf. Die eigene Nachbesserung
+    (Blutrausch-Fehlalarm, stummer Ablauf) ist richtig erkannt und belegt (Gegenproben rot).
+    HINWEIS (klein, kein Hindernis): Timer.lua MakeFrame – wird der Rahmen zum ersten Mal im Kampf gebaut, sitzt er für die ganze Sitzung in der
+    Bildschirmmitte (−120), weil später nie neu verankert wird. Ein nicht sicherer Rahmen darf auch im Kampf an den Anker gesetzt werden – bitte
+    bei der nächsten Version beim Kampfende (oder immer) neu an BS.anchors.buff setzen, Nachbau dazu.
+    SPIELTEST T274 (Nutzer, Krieger, 0.9.74 aus Discord): (1) Schlachtruf AUSSERHALB des Kampfs wirken (0.9.74 hat die Dauer-Liste geleert und
+    muss die 180 s neu lernen). (2) Im Kampf erneut wirken -> Symbol mit Restzeit erscheint. (3) So lange kämpfen (mehrere Kämpfe ohne Pause), bis er
+    abläuft -> 5 s vorher Leuchten + Ton, beim Ablauf Meldung, danach alle 10 s, bis neu gewirkt. (4) /bsen protokoll -> Zeile ZAEHLER mitschicken.
+    download/ bleibt 0.9.72 bis T274 bestanden (dann 0.9.74 -> download/).
