@@ -1025,3 +1025,8 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     SCHRITT 2 – Bauen wie oben. Leistung: Taschen nur bei BAG_UPDATE_DELAYED / PLAYER_EQUIPMENT_CHANGED lesen, ≤ 1 ms.
     Tests: Nachbau Satz speichern/laden, Teil fehlt -> grau, Attribut-Änderung im Kampf -> 0 (zurückgestellt), Kampfende holt nach, Gegenproben rot.
     Reihenfolge: nach BS-TIMER1-REP0, BS-TIMER1-ZIEL1, BS-KRIEGER1. Messung (Schritt 1) darf früher in eine Version.
+    >>> Nachtrag 18:56 (Nutzer 18:54): "wenn ich in der Tasche das Item anklicke, dann geht es im Kampf" -> In Forever lässt das Spiel den Waffenwechsel
+        im Kampf zu (Klick in der Tasche = UseContainerItem, gesicherter Weg). Hinweis für Schritt 1: denselben Weg nehmen – SecureActionButton
+        type "item" mit "bag slot" (bzw. "item" = Item-ID/Name), Attribute ausserhalb der Sperre. Messung bleibt Pflicht (Addon-Knopf statt Blizzard-Tasche),
+        sollte aber bestehen. Nach dem Wechsel liegen die Teile in anderen Taschenplätzen -> Attribute erst ausserhalb der Sperre neu setzen; im Kampf daher
+        "item"-Attribut per Item-ID statt Taschenplatz verwenden, damit ein zweiter Wechsel im selben Kampf trifft (im Nachbau belegen).
