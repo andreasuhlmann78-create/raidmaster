@@ -8285,3 +8285,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Vorschlag über dem Verkaufswert: die bestehende Warnung sofort im Formular zeigen (nicht erst beim Setzen). Gold: nichts ändern am Kauf-Schutz
     ("Preis vom Server" vor jedem Kauf). Nachbau: Scan 2s15, Suche eben 2s50 -> Vorschlag 2s50 + "jetzt im AH"; ohne Suche -> 2s15 + "Scan vor X Min.".
     Kein Sniper-Kern (Sniper.lua) nötig – nur UI_Sniper.lua/Locale; SN-SCHUTZ trotzdem: Takt-Nachbau unverändert belegen.
+
+>>> SPIELTEST 0.65.445 (Teil) – Supervisor 29.11. 20:10 (Protokoll des Nutzers 20:01, Sitzung ab 19:52:21, Stoff-Ziele 2589/2592/4338, Fehler 0)
+    Kauf/Raste: 6 Käufe 19:53:08–19:55:01 (645, 1131, 248, 428, 26, 26 Kupfer), alle per Raste "gekauft". Einmal "Server noch nicht bereit – Raste
+    wartet" (19:53:06), Kauf 1 s später erfolgreich. Kein gescheiterter Kauf -> Verdacht "kein Halt bei wartendem Treffer" im Spiel bisher NICHT belegt,
+    Nachbau-Messung (Auftrag 19:55) bleibt Pflicht.
+    SNIPER-VORNE (neu, kommt an): 3 Ziele 19:54:01 "2589 53 % · 2592 13 % · 4338 35 %", 19:55:44 (103 s) "2589 62 % · 2592 22 % · i:4338 16 %";
+    danach 2 Ziele 75/25, 57/43, 51/49, 50/50. -> Mit 3 Zielen NOCH UNGLEICH (Ziel 33 ± 10 nicht erreicht). Vorbehalt: in diesen Minuten liefen Käufe
+    (vordere Reservierung/Raste hält den Treffer vorne, Z. 2610–2611), Leinenstoff wurde 19:55 erfüllt, und nicht jedes Ziel hatte bei jeder Suche Treffer
+    (4338 teils 0 ≤ Max). Der Anteil "vorne" ist ohne "Anteil mit Treffer" nicht beurteilbar.
+    AUFTRAG (klein): SNIPER-VORNE um "Ziele mit Treffer in dieser Minute (Sekunden je Ziel)" ergänzen und Zeit mit laufendem Kauf/Reservierung getrennt
+    ausweisen, damit "reihum" fair gemessen wird (Anteil vorne / Anteil mit Treffer). Prüfung erst danach oder mit Takt-Protokoll-Upload.
+    SN-T2 Median 2,10 s im Fenster 19:47–20:01: fast nur Suchen mit Treffer (Waren-Halt ~2,0 s, wie 0.65.444 19:46) – kein Rückschritt erkennbar; Takt
+    ohne Treffer in diesem Fenster nicht messbar.
