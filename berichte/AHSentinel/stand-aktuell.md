@@ -1,23 +1,22 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 29.11.2026 23:45 · Version 0.65.450 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 00:20 · Version 0.65.451 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.450: 424/24 -> fail450.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.451: 425/24 -> fail451.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Entscheid 20:39: HEUTE ABEND keine Sniper-Dateien (Sniper.lua, UI_Sniper.lua, Watcher.lua). Geparkt bis 30.11.:
   /tmp/claude-0/park_sn446/ (Sniper.lua mit ROT2-Nachtrag NoteFront/FrontAcc + CHANGELOG-Text), /tmp/claude-0/halt1 (Halt ab Wechsel,
   frontSince), /tmp/claude-0/pre1 (PRE1 + UX3 UI_Sniper, Locales "veraltet"/Vorschlag), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446–449 ANGENOMMEN. 0.65.450 (VEN-GW1 Händler-Zeile) veröffentlicht 23:45. FULL 450: 424/24 (fail450.txt).
-- 0.65.451 in Kopie /tmp/claude-0/dew (ungetestet): AHS-DE-WID1 (DEBuy.lua Meldung mit Quelle/Weg, UI_MarketView "neuester Preis", Locales).
-  Test /tmp/claude-0/fix/s373.lua. Danach Hinweis 23:25: T126 messen (A.longStep gc/base, s43 mehrfach).
+- 0.65.446–449 ANGENOMMEN. 0.65.450 (VEN-GW1), 0.65.451 (DE-WID1) veröffentlicht, beim Supervisor. FULL 451: 425/24 (fail451.txt).
+- T126-Messung (Hinweis 23:25) als Bericht abgelegt: Überschreitung allein durch Speicherbereinigung; Vorschlag T126 ohne GC-Bilder wartet auf Freigabe.
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. 0.65.451 aus dew übernehmen (DEBuy.lua, UI_MarketView.lua, Locales), s373 einfügen, Tests, FULL, veröffentlichen. Dann T126 messen.
+1. Masterplan 2b ohne Sniper: MKT-WID2 (Markt > Heute), PROF-SP1 (+ CHAT-PROFIT Zahl), Einkauf-Zeilen beschriften, Eigenbedarf-Buchung, Lager-Anteil "de".
 2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
@@ -30,7 +29,7 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT 
 - CurseForge-Antwort AHS-CF-1 (EN) wartet auf OK des Nutzers – nicht selbst posten.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 29.11. 20:42: heute alle 15 Min. ins Repo schauen (Wecker per send_later, kettet sich selbst bis Mitternacht).
+- 29.11. 20:42: am 29.11. alle 15 Min. ins Repo schauen (Wecker bis Mitternacht, erledigt).
 - 29.11. 20:39: heute Abend keine Änderungen am Sniper; ab morgen normaler SN-SCHUTZ.
 - 29.11. 20:38: heute keine AHS-Spieltests; weiterarbeiten, Belege über Nachbau.
 - 29.11. 20:16/20:17: ohne Pause Punkt für Punkt, danach Masterplan.
