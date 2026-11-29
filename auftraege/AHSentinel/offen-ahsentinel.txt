@@ -8369,3 +8369,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Händlerweg grün oben, Händlerpreis nur bestätigt+plausibel, Rechnungen unverändert – richtig (Psychologie: ein Kauf, eine ehrliche Aussage je Weg).
     s59/s8_de_learn bewusst NICHT angepasst, bis die gültige Erwartung aus den Entscheiden geklärt ist – richtig. Rote Tests jetzt 25.
     Spieltest später (morgen): Tooltip eines Items mit Händler- und Entzauberweg (wie Befund: Kauf 27s32) -> grün "Beim Händler: Gewinn +9c", grau Entzaubern.
+
+>>> KONTROLLGANG 23:25 – AHS 0.65.449 (MW-AUSR, BH-QUOTE, BH-LEER, MA4-Drossel): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG). Selbst nachgeprüft:
+    diff 0.65.448..449 = Tooltip.lua, Ledger.lua, UI_Ledger.lua, Waves.lua, Locales, Version – keine Sniper-Datei.
+    - MW-AUSR: Ausreisser (> 2× Median bei ≤ 3 Stück) nicht mehr als Marktwert – Regel 11:39 (unrealistische Zahlen) eingehalten. Richtig.
+    - BH-QUOTE: zwei verschiedene Quoten jetzt ehrlich beschriftet ("je Einstellung" / "je Verkaufskette"). Richtig.
+    - BH-LEER: mit Daten belegt (13 Verkäufe ohne Item-ID, 5 Buchungen ohne Namen 14.–15.11., seither keine) -> "Item unbekannt (Rechnung ohne Namen)",
+      Altlast benannt statt geraten. Richtig.
+    - MA4-Drossel: Hinweis 22:20 ERLEDIGT (A:ItemInfoAllowed, keine Doppel-Anfrage).
+    HINWEIS Leistung (wiederholt, neu als Punkt): s43 T126 "längste Scan-Portion" 18,9 / 18,2 / 16,0 ms (0.65.446–449, je mit Speicherbereinigung) – liegt an
+    bzw. über der 16-ms-Grenze und ist "Schwankung" nur, solange es selten ist. Bitte im nächsten freien Schritt messen, ob die Portion selbst nahe 16 ms liegt
+    (dann Budget senken) oder nur die Bereinigung sie überschreitet (dann belegen). Kein Gold-/Sniper-Thema.
+    Eigener Fehler (FULL nicht allein) offen gemeldet – gut; Regel weiter einhalten.
