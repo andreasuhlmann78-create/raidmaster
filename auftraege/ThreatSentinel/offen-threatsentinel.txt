@@ -689,3 +689,5 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     beginnen. Nachbau: allein -> S, mit 1 Mitspieler -> G, Schlachtzug -> R. Anzeige unverändert (Entscheid 28.11. 14:00).
     Hinweis (kein Befund): Rolle "?" bei Krieger ausserhalb Verteidigungshaltung ohne zugewiesene Rolle (Core.lua ns:MyRole Z. 944–954) –
     für das Ziel "Tank in Instanz" reicht Verteidigungshaltung (-> TANK); DD-Krieger bleiben "?" – bitte im Bericht sagen, ob das gewollt ist.
+    >>> Nachtrag 09:40: Der Nutzer bestätigt "ich bin alleine unterwegs" -> TS-M1-LAGE1 BELEGT: alle 37 Kämpfe heute waren allein (gehören zu ?-S-W).
+        Umbuchen ist damit belegt: die 37 Kämpfe dieser Rechner-Daten von ?-G-W nach ?-S-W (nur Kämpfe mit group=1).
