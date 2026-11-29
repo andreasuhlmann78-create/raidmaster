@@ -1,25 +1,25 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 14:53 · Version 0.9.79 (Testversion nur announce/, md5 0c69f079…)
-download/ = 0.9.72. ANGENOMMEN: 0.9.73–0.9.76 (Code); download/ erst nach T274 im Spiel bestanden. Ungeprüft: 0.9.77 (BS-TIMER1-WARN1),
-0.9.78 (BS-CD1 Schritt 1: Messung Abklingzeit Aktionsknöpfe, aktionCD/aktionCDaus, T276/T277), 0.9.79 (Ziehen bei Kampfbeginn beenden,
-BS:EndDrags, Hinweis 13:40). Berichte ...-1445-0.9.77, ...-0.9.78, ...-0.9.79.
+## Stand 29.11.2026 16:07 · Version 0.9.80 (Testversion nur announce/, md5 369e1b34…)
+download/ = 0.9.72. ANGENOMMEN (Code): 0.9.73–0.9.79; download/ erst nach T274 im Spiel bestanden (Ablauf + Wiederholung im Kampf offen).
+Ungeprüft: 0.9.80 (BS-CD1 Schritt 2: CDNum.lua, Zahl auf Aktionsknöpfen, im Kampf geschätzt ab eigenem Zauber, ABKLING-Zeile, T278/T279;
+Optionen cdNum/cdNumRed in Hilfen; Messung 0.9.78 jetzt 5 s/10 s). Bericht ...-0.9.80-bs-cd1-zahl.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Spieltest Nutzer (0.9.79): T274 + WARN1 (Vorwarnung zwischen/in Kämpfen, Wiederholung 10 s) + Buffleiste + T277 (Abklingzeiten).
+1. Spieltest Nutzer (0.9.80): T274 (Schlachtruf im Kampf auslaufen: Vorwarnung, Ablauf, alle 10 s) + T279 (Abklingzahlen) + Buffleiste.
    Danach höchste angenommene Version -> download/ (prom.sh).
-2. BS-CD1 Schritt 2 erst mit belegtem Weg aus T277 (im Kampf lesbar?); sonst berichten, Nutzer entscheidet.
-3. (erledigt in 0.9.79: DragStop unter Sperre)
-4. T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, Prüfliste von Hand, T149.
+2. ABKLING-Zeilen auswerten (Abweichung, Kosten <= 1 ms?, Blizzard-CVar countdownForCooldowns -> evtl. exakter Weg, Nutzer-Entscheid).
+3. T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, Prüfliste von Hand, T149.
 
 ## Offen beim Nutzer
 - Ingametest 0.9.65; T270 in einer Gruppe.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 16:02 (über Supervisor, BS-CD1): "Selbst zählen" – im Kampf geschätzt ab eigenem Zauber, nach dem Kampf echt abgleichen.
 - 29.11. 13:02 (Chat, BS-LEISTE1): "buffleiste immer anzeigen und mit shift verschiebbar"; Auswahl: alle Buffs, vorhandene normal mit
   Restzeit; im Kampf sichtbar mit Zähler; Shift = ganze Leiste, Strg+Shift = einzeln.
 - 28.11. 22:15 (über Supervisor, BS-RASTER1-ON): Raster Standard EIN jetzt, vor T270; nach Annahme sofort download/.
