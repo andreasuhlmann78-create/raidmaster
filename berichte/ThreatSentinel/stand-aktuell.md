@@ -1,10 +1,10 @@
 # Stand ThreatSentinel
 
-## Stand 29.11.2026 08:45 · Version 2.5.33 (ANGENOMMEN 29.11. 08:35, liegt in download/ seit 08:37, Commit 05de13a3, Workflow grün)
-2.5.32 (TS-M1-ERR1) angenommen 28.11. 22:15 und nach download/ (fd76c993, md5 44190623…, Addon-Prüfung grün).
-2.5.33 = TS-M1-c: m1.lagen ("Rolle-Gruppe-Ort" T/H/D-S/G/R-I/W), m1.mobArten (n/e/b/g/?), Zähler "Kämpfe/sit lesbar/det geschützt/nil/
-Ziel ich ja/nein/geschützt", m1.access + accessLog + Diag "M1-ZUGRIFF" (ZUGRIFF GEÄNDERT), Mob-Wahl mit Bedrohung, bis 2 Wiederholungen
-wenn sitP=nil, Test T-M1d. announce md5 7b654d75b4f53b665679353656e3d30f · Commit 31f85585 · Bericht 2026-11-29-0812-version-2.5.33-ts-m1-c.txt.
+## Stand 29.11.2026 09:36 · Version 2.5.34 (Testversion, nur announce/) · download/ = 2.5.33 (angenommen)
+2.5.34 = TS-M1-LAGE1: Gruppe = Mitspieler ohne Spieler (GetNumGroupMembers, groupV 2), S/G/R/?, DD-Klassen ohne Rolle -> D (nur Messung),
+2.5.33-Zähler -> m1.lagenAlt, Ringpuffer-Kämpfe belegbar neu gezählt (M1.MigrateLagen, lagenV 2, lagenMig). Test T-M1e.
+announce md5 dac1793ed81c96237db4174865b831fc · Commit da573822 · Bericht 2026-11-29-0934-version-2.5.34-ts-m1-lage1.txt.
+Daten 29.11. 09:09: 2.5.33 fehlerfrei (37 Kämpfe, errors 0, Kosten max 0,14 ms), Zugriff sit=l det=g; tMe draussen lesbar (Verdacht: Instanz geschützt).
 
 ## Gerade in Arbeit
 Nichts.

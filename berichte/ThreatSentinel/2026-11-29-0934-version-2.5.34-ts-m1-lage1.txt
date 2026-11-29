@@ -1,0 +1,29 @@
+BERICHT ThreatSentinel 2.5.34 – 29.11.2026 09:34 – TS-M1-LAGE1
+Projekt: ThreatSentinel · Status: umgesetzt, zur Prüfung
+NUR announce/ (Testversion): announce/threatsentinel__threatsentinel-2.5.34.ThreatSentinel.zip, md5 dac1793ed81c96237db4174865b831fc,
+Commit da573822. addon_check "## ThreatSentinel-2.5.34.zip: OK", kein FEHLER, keine WARNUNG. download/ bleibt 2.5.33 bis "ANGENOMMEN".
+Anzeige unverändert (Entscheid 28.11. 14:00) – nur Messung.lua (+ Tests, CHANGELOG).
+
+1) Befund richtig (Code nachgelesen): Messung.lua 2.5.33 Z. 380–381 zählte ns.groupUnits, das immer "player" enthält -> allein = 1 -> "G".
+2) Neu: Gruppe = Mitspieler OHNE den Spieler aus GetNumGroupMembers() (in einer Gruppe zählt das Spiel den Spieler mit, allein 0):
+   0 -> S, ≥ 1 -> G, IsInRaid -> R; geschützt/nicht lesbar -> "?". Gespeichert als group (Mitspieler) + groupV = 2.
+3) Umbuchen (belegbar): Beim ersten Laden von 2.5.34 (M1:Store -> M1.MigrateLagen, einmal, m1.lagenV = 2):
+   - Die alten Summen (m1.lagen/m1.mobArten aus 2.5.33) gehen unverändert nach m1.lagenAlt (v 2.5.33, Vermerk "Gruppe falsch (allein zählte
+     als G) – nur zur Einsicht"), weil darin auch Kämpfe stecken, die nicht mehr einzeln im Ringpuffer stehen (beim Nutzer 37 gezählt, 20 im
+     Puffer) – deren Gruppe lässt sich aus den Daten des Addons nicht belegen.
+   - Belegbar sind die Kämpfe im Ringpuffer (je Kampf group gespeichert): group − 1 = Mitspieler, Lage neu gesetzt, Zähler daraus neu gezählt
+     (m1.lagenMig = Anzahl). Beim Nutzer: 20 Kämpfe mit group 1 -> "?-S-W". Die Rolle alter Kämpfe bleibt wie gespeichert ("?");
+     nur neue Kämpfe bekommen die Regel aus 4).
+   - Die übrigen 17 Kämpfe des Nutzers (laut Nutzer 09:40 ebenfalls allein) kann die Prüf-Sitzung im Daten-Repo aus lagenAlt umbuchen;
+     das Addon bucht nur, was es selbst belegen kann.
+4) Rolle "?" (Hinweis): nicht gewollt für das Ziel "DD in Instanz". Neu: liefert ns:MyRole keine Rolle, zählt eine Klasse, die nicht heilen
+   kann (Krieger, Schurke, Magier, Hexenmeister, Jäger), in der Messung als DD ("D"); Krieger in Verteidigungshaltung bleibt TANK. Heil-Klassen
+   (Priester, Druide, Paladin, Schamane) ohne Rolle bleiben "?" – dort wäre DD/Heiler geraten. Nur Messung, ns:MyRole selbst unverändert.
+5) Tests (umgesetzt, zur Prüfung):
+   - T-M1e (neu): "allein S, 1 Mitspieler G, Schlachtzug R, geschützt ? · S 2/2/2/0/2/0/0, G nil, T-G-I 1/1/1/0/1/0/0, alt 37/36/36/1/33/4/0,
+     belegt 3, Lauf ?-S-W-n/0 · zweimal 2/2/2/0/2/0/0/3" (zweites Laden bucht nicht noch einmal um).
+   - Gegenprobe: alte Zählung (groupUnits) in einer Kopie -> T-M1e FEHLER "allein G, 1 Mitspieler G, Schlachtzug R, geschützt G …".
+   - secret_hook.py jetzt auch mit geschütztem GetNumGroupMembers: "geschützte Tests gefunden 0".
+   - Offline alles: Forever 320/326, Era 324/330 – je 6 bekannte Nachbildungsfälle, ausserhalb 0.
+6) Zur Auswertung 09:35: "Ziel des Mobs ist ich" draussen lesbar, in Instanzen geschützt – Verdacht, zu messen; die Lage-Zähler (tMe je Lage)
+   liefern das mit den nächsten Instanz-Kämpfen getrennt nach I/W.
