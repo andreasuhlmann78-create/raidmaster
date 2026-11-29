@@ -1,22 +1,23 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 19:31 · Version 0.9.88 (Testversion nur announce/, md5 2402c63e…)
-download/ = 0.9.87 (angenommen 19:25, prom.sh 19:27). Ungeprüft: 0.9.88 (BS-WAFFE2: Symbol eindeutiges Teil, gleich-wie-Meldung,
-Platzprüfung + "teilweise", Knöpfe 50 px + Grösse 0,8–1,6, T285). Bericht ...-0.9.87-download-0.9.88-bs-waffe2.
+## Stand 29.11.2026 20:24 · Version 0.9.89 (Testversion nur announce/, md5 2d4a4465…)
+download/ = 0.9.87. ANGENOMMEN (Code): 0.9.88 – download erst nach Spieltest T284/T285 (Wechsel im Kampf, WAFFE "gewechselt" im Upload).
+Ungeprüft: 0.9.89 (BS-RASTER-TXT1: Textzeile über dem Klick-Raster nie mehr, T268 noteOut). Bericht ...-0.9.89-bs-raster-txt1.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.88; nach ANGENOMMEN: prom.sh 0.9.88.
-2. Nutzer im Spiel: T284/T285 (DEF/OFF wechseln, auch im Kampf, Zeile WAFFE), Krieger-Waffenfeld, ZAEHLER Ziel-Zählung.
-3. T279 Blizzard-Ziffern-Option (Nutzer). T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, T149.
+1. Prüfung 0.9.89; danach (nicht in 0.9.89!) Hinweis Supervisor 19:45: Linksklick auf schon aktiven Waffensatz -> Chatzeile "schon angelegt".
+2. Nutzer: Waffenwechsel im Kampf (zweimal), Upload WAFFE; dann höchste angenommene -> download/.
+3. ZAEHLER Ziel-Zählung, Krieger-Waffenfeld im Spiel. T279 Blizzard-Ziffern. T270. Später Nr. 5/6; T249, T149.
 
 ## Offen beim Nutzer
 - Ingametest 0.9.65; T270 in einer Gruppe.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 20:21 (BS-RASTER-TXT1): Textzeile über dem Klick-Raster im Kampf weg – hoch, sofort, nur das.
 - 29.11. 19:24 (BS-WAFFE2): Sätze erkennbar, Handwechsel sicher; 19:25 "Icons dürfen bisschen grösser sein".
 - 29.11. 18:49 (BS-KRIEGER1): Felder nur mit Vorrat in der Tasche oder wirkend (alle Klassen). 18:53 (BS-WAFFE1): Waffenwechsel-Fenster, Sätze selbst speichern, auch im Kampf.
 - 29.11. 18:35 (über Supervisor, BS-TIMER1-REP0): "1 mal reicht" – keine Wiederholung nach Ablauf im Standard.
