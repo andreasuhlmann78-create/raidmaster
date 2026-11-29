@@ -1,18 +1,18 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 11:00 · Version 0.9.73 (Testversion nur announce/, md5 c33fc466…)
-download/ = 0.9.72 (angenommen). 0.9.73: BS-TIMER1 Schritt 2 – Buff-Zähler im Kampf (Timer.lua: Start bei eigenem Zauber mit gemessener Dauer
-gdb.timerDur, Warnung 5 s, Wiederholung 10 s, Tod setzt zurück, Ticker nur im Kampf), T273/T274. Bericht 2026-11-29 …-0.9.73-bs-timer1-zaehler.txt.
+## Stand 29.11.2026 12:01 · Version 0.9.74 (Testversion nur announce/, md5 21945998…)
+download/ = 0.9.72 (angenommen). 0.9.73 (Buff-Zähler) und 0.9.74 (Nachbesserung aus Protokoll 11:50) ungeprüft. 0.9.74: Zähler nur für
+eingeschaltete Buff-Einträge (T.Tracked, timerDurV=2 leert alte Liste), Ablauf meldet immer, Protokollzeile ZAEHLER je Kampf; T273 erweitert.
+Bericht 2026-11-29-1159-0.9.74-bs-timer1-nachbesserung.txt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.73; nach ANGENOMMEN: prom.sh 0.9.73. T274 im Spiel (Krieger, Schlachtruf). T270 (Offizier A).
-2. T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
-3. (erledigt in 0.9.72: Standard EIN, vorgezogen auf Entscheid 22:15)
-4. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
-5. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
+1. Prüfung 0.9.73/0.9.74; nach ANGENOMMEN der höchsten: prom.sh <v>. T274 im Spiel (Krieger, Schlachtruf >180 s im Kampf, Zeile ZAEHLER).
+2. T270 im Spiel (Offizier A, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
+3. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
+4. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
 
 ## Offen beim Nutzer
 - Ingametest 0.9.65; T270 in einer Gruppe.
