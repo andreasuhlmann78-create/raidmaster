@@ -1,0 +1,8 @@
+BuffSentinel 0.9.89 – AUFTRAG BS-RASTER-TXT1 (HOCH, Entscheid 20:21, nur das) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 2d4a446565faa3c71a48c45a7a691aa5. Eigene Version, nichts anderes geändert (Dispel.lua, SelfTest.lua,
+CHANGELOG EN/DE, Versionsnummer).
+- Dispel.lua ForeverNote: baut die Zeile nicht mehr und zeigt sie nie; eine schon gebaute (alte Sitzung) wird versteckt. Aufruf in RefreshDispel
+  bleibt (versteckt nur). L.DISPEL_FOREVER_COMBAT bleibt in den Locales (ungenutzt), DISPEL_FOREVER_INFO in den Optionen unverändert.
+- T268: "fight" erwartet jetzt KEINE sichtbare Zeile unter der Sperre; neu "noteOut": sichtbar gemachte alte Zeile wird ausserhalb und im Kampf
+  versteckt. Gegenprobe (Zeile zeigen) -> noteOut rot. Nachbau 8/8 PASS, addon_check OK.
+Offene Punkte (Hinweis "schon angelegt"-Rückmeldung u. a.) bewusst NICHT in dieser Version (Auftrag "nur das") – kommen als nächstes.
