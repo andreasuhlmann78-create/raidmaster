@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 28.11.2026 22:36 · Version 0.65.441 (Discord, angenommen Code 22:15); 0.65.442 in Arbeit; CurseForge 0.65.423
+## Stand 29.11.2026 08:26 · Version 0.65.441 (Discord, angenommen; Spieltest Takt BESTANDEN = Referenz SN-SCHUTZ); 0.65.442 in Arbeit
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE; Nachlieferung Rechner B: eigener Zweig).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
@@ -10,12 +10,13 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436:
  je Funktion SINGLE=Mod:Fn. PC-Daten entpackt: /tmp/claude-0/tb1/pc_cur.lua (27.11. 23:17).
 
 ## Gerade in Arbeit
-- SNIPER HAT PRIO. Spieltest des Nutzers mit 0.65.441 steht aus (1 Ziel / 3 Ziele je 3 Min., Einkauf-Suche, /ahs protokoll, /reload).
-  Danach: Takt-Zeilen z/v/s/t/y auswerten (BIG1: y=1 -> nach erster Seite über Max aufhören), BRW1 im Spiel ≤ 40 ms?
-- Arbeitskopie (NICHT veröffentlicht, erst nach Spieltest, damit 0.65.441 die Messbasis bleibt): AHS-SN-LAG3 ReadListings prüft den
-  Filter einmal je Link statt je Angebot (s353: ItemPasses 15579 -> 47 in 60 s). Zeiten im Nachbau verrauscht; Rest der Zeit ist
-  Speicherbereinigung (ui-refresh ~20 ms "mit Speicherbereinigung") -> nächster Schritt Müll je Suche senken (Angebots-Tabellen).
-- FULL 0.65.441: 368/67, keine neue Rot-Stelle (fail441.txt).
+- REGEL SN-SCHUTZ (Entscheid 08:20): jede Änderung am Sniper-Weg nur mit Takt-Nachbau vorher/nachher (≤ 0,8 s), ganzem Sniper-Satz ohne neue
+  Rot-Stelle gegen 0.65.441, Zeile "SN-SCHUTZ: …" im Bericht; Sniper-Änderungen nie mit grossen Umbauten mischen.
+- 0.65.442 (Arbeitskopie, Sniper.lua = 0.65.441 unverändert): DEF-OFF1 (A:StartOff: Laden + AH-Öffnen -> armed/enabled aus, Chatzeile 1×;
+  s357), BRW1 (BUY_CHANGED/ITEMINFO bei > 400 Zeilen -> UI:RefreshLater in Portionen; s355 SNAP_N=2300: längstes Bild 32 -> 12 ms),
+  BUY-WAIT1 (a) Text "Warte auf den Wächter (prüft ein Schnäppchen)" (Sn.extra/ Sniper aus), (b) "Lade Angebote ..." statt "Keine Angebote."
+  FULL läuft (sim_full442.txt). (c) 8-s-Suche ohne Antwort und SN-WAE1 = Sniper.lua -> eigene Version unter SN-SCHUTZ.
+- Zurückgestellt (Patch /tmp/claude-0/lag3_itempasses.patch): LAG3 ItemPasses je Link – Sniper.lua, eigene Version unter SN-SCHUTZ.
 
 ## Nächste Schritte (Reihenfolge = Masterplan Supervisor 28.11. 10:20, verbindlich)
 1. (FULL 0.65.439: 364/67, fail439.txt.) Jetzt Schritt 2 Rest (T459, SN-LAG2, SP1 d), dann 2b-Rest (DE-MSG1 u. a.).
@@ -32,6 +33,8 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436:
 - CurseForge-Antwort AHS-CF-1 (EN, Bericht 09:07) wartet auf OK des Nutzers – nicht selbst posten.
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 08:19: Sniper und Wächter starten aus (Login, /reload, AH öffnen) – AHS-DEF-OFF1.
+- 29.11. 08:20: Regel SN-SCHUTZ (Sniper ohne Rückschritt, Referenz 0.65.441).
 - 28.11. ~19:45: Sniper-Raste bei Einzel-Auktionen: Text richtigstellen (eine Raste = ein Angebot), kein Mehrfachkauf je Raste.
 - 28.11. 19:28 (über Supervisor): Sniper hat Prio, Masterplan ruht.
 - 28.11. ~12:05: Preissprung (> 150 % Median, < 24 Std.) -> Wiederverkauf höchstens Median. Ohne Angebotsliste: Regel F1 bleibt, Grund anzeigen.
