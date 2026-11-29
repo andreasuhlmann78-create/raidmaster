@@ -8254,3 +8254,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     >>> KORREKTUR Supervisor 20:03: Es sind 9 Käufe "gewonnen" (19:47:37 230, 19:47:49 350, 19:47:56 19, 19:48:45 698, 19:48:49 69, 19:48:56 720,
         19:49:11 69, 19:49:17 717, 19:49:19 696), zusammen 3 568 Kupfer = 35s 68c (nachgerechnet). Meine Zeilen oben "8 Käufe" und "2 868" sind falsch;
         auch "8× zeitgleich" heisst richtig 9×.
+    >>> NACHTRAG AHS-BUCH-W1 – Supervisor 20:08 (Protokoll 19:52, Briefkasten 19:51:35): Für 6 der 9 Käufe kam die Kauf-Rechnung und wurde als
+        "KAUF-DOPPELT verhindert: Rechnung schon gebucht" erkannt (2592 1×230, 4338 1×350, 4338 2×698, 2589 3×69 ×2, 2592 3×717) -> diese Käufe WAREN
+        beim Kauf schon gebucht und wurden nicht doppelt gebucht. Verdacht "Gold-Abgang fehlt" damit für diese 6 entkräftet. Offen: die 3 übrigen
+        (19:47:56 2589 1×19, 19:48:56 2592 3×720, 19:49:19 4338 2×696) – Rechnung im nächsten Briefkasten-Durchgang prüfen (gleiche Zeile erwartet).
+        Rest des Auftrags: Die Meldung beim Kauf "Kauf-Ereignis ohne passende eigene Kaufmeldung (Buchung über die Rechnung)" ist IRREFÜHREND, wenn der
+        Kauf schon gebucht ist (Ledger.lua Z. 2116–2127 prüft nur nicht gebuchte lp/bp; auctionID 0 bei Waren passt nie). Text/Weg so ändern, dass bei
+        schon gebuchtem Kauf "schon gebucht (Ware, auctionID 0)" steht. Einstufung: NIEDRIG (Protokoll), nicht Gold – sofern die 3 übrigen ebenso passen.
