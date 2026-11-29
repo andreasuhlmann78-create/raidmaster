@@ -1,0 +1,19 @@
+AHSentinel – Hinweis Supervisor 23:25 (s43 T126 "längste Scan-Portion" an/über 16 ms): Messung – umgesetzt, zur Prüfung (nur Messung, kein Code)
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+Frage: liegt die Portion selbst nahe 16 ms (dann Budget senken) oder überschreitet nur die Speicherbereinigung (dann belegen)?
+Messung: s43_testroutine_server 5× hintereinander auf 0.65.450 (Simulator allein), dazu die vorhandene LANGSAM-Zeile (AHAnalyzerPro.lua A:Pause/
+NoteLongStep: "davon Bereinigung ~x ms, Schritt sonst ~y ms" = Schrittzeit minus gleitender Mittelwert derselben Aufgabe ohne Bereinigung).
+  Lauf  T126   Mittel der 3 längsten  längste  Aufgabe des längsten Bilds         über 8 ms  davon mit Bereinigung  LANGSAM-Zeile
+  1     PASS   6,2 ms                 14,3 ms  ui-refresh (UI_Main.lua:2088)      1          1                      -
+  2     FAIL   6,0 ms                 16,1 ms  ui-refresh (UI_Main.lua:2088)      1          1                      Schritt 14 ms, davon Bereinigung ~14, sonst ~0,0
+  3     FAIL   6,4 ms                 18,9 ms  ui-refresh (UI_Main.lua:2088)      1          1                      Schritt 17 ms, davon Bereinigung ~17, sonst ~0,0
+  4     FAIL   6,2 ms                 17,6 ms  ui:overview-movers                 1          1                      -
+  5     PASS   6,2 ms                  8,9 ms  ui:overview-movers                 1          1                      -
+Ergebnis (belegt für den Simulator): In JEDEM Lauf gibt es genau EIN Bild über 8 ms, und dieses enthält eine Speicherbereinigung. Der Schritt selbst
+  braucht ohne Bereinigung ~0 ms (gleitender Mittelwert derselben Aufgabe); die 14–17 ms sind die Bereinigung. Sie trifft die Aufgabe, die gerade
+  läuft (mal ui-refresh, mal ui:overview-movers). Die Portionen selbst liegen weit unter der Grenze (Mittel der 3 längsten 6,0–6,4 ms ≤ 8).
+  -> Budget senken hilft NICHT (die Bereinigung ist ein unteilbarer Schritt von Lua). Kein Fehler der Portionierung.
+Offen (Verdacht, zu messen): im Spiel ist der Lua-Speicher ~500 MB statt im Simulator wenige MB – dort kann eine Bereinigung länger dauern; die
+  LANGSAM-Zeile nennt den Anteil schon ("davon Bereinigung ~x ms"). Vorschlag zur Prüfung: T126 bewertet die längste Portion OHNE Bereinigungs-Bild
+  (Bilder mit Bereinigung getrennt ausweisen, wie "über 8 ms: n, davon mit Bereinigung m"). Ändere ich erst nach Freigabe (Prüfregel des Supervisors).
