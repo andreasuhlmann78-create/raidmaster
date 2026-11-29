@@ -1,0 +1,212 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 34,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1795978335-a303fb",
+ "kind": "wege",
+ "npc": [],
+ "time": 1795978335,
+ "version": "3.13.35",
+ "zones": [
+  {
+   "edges": [
+    {
+     "n": 3,
+     "p": [
+      47.5,
+      13.4,
+      48.1,
+      13.4,
+      48.1,
+      12.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      47.5,
+      13.4,
+      48.1,
+      12.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      47.5,
+      13.4,
+      47,
+      13.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      48.6,
+      13,
+      48.1,
+      12.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      50.2,
+      12.3,
+      49.8,
+      11.7,
+      49.2,
+      11.4,
+      48.7,
+      12.1,
+      48.1,
+      12.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      47.4,
+      11.1,
+      47.6,
+      11.8,
+      47.1,
+      12,
+      46.5,
+      12.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      46.6,
+      12.9,
+      46,
+      12.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      45.6,
+      12.3,
+      45.8,
+      13.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      45.6,
+      12.3,
+      45.1,
+      12.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      45.6,
+      12.3,
+      46,
+      12.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      45.1,
+      12.3,
+      45.8,
+      13.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      45.1,
+      12.3,
+      44.8,
+      12.9,
+      45.3,
+      13,
+      45.8,
+      13.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      46,
+      12.3,
+      45.8,
+      13.1
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1418,
+   "name": "Ödland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 8,
+     "p": [
+      54.9,
+      62.7,
+      54.1,
+      63.8,
+      53.4,
+      64.9,
+      52.8,
+      66.3,
+      52.3,
+      67.7,
+      51.5,
+      68.3,
+      50.9,
+      69.7
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
