@@ -871,3 +871,6 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     "erster Tick nach Kampfbeginn (ms)" erweitern; Nachbau Kampfbeginn mit Rest 3 s -> Vorwarnung muss kommen.
     Wiederholung (alle 10 s) im Spiel NICHT belegt (neu gewirkt vor 10 s). Rückfrage an den Nutzer läuft (Ton/Leuchten 5 s vorher gesehen?).
     T274 damit noch NICHT bestanden: offen Vorwarnung + Wiederholung. download/ bleibt 0.9.72.
+    >>> Nachtrag 14:42: Nutzer bestätigt "kam keine vorwahrung" -> BEFUND BS-TIMER1-WARN1 (HOCH, belegt durch Protokoll 14:05 + Nutzer):
+        Vorwarnung 5 s vor Ablauf kommt im Spiel nicht. Ursache belegen (Messzeilen wie oben), beheben, Nachbau vorher FAIL / nachher PASS,
+        dann erneuter Spieltest (Vorwarnung + Wiederholung alle 10 s).
