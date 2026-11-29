@@ -286,15 +286,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1206, Knoten 1824, zusammenhängende Teile 7
+- Wegstücke 1220, Knoten 1860, zusammenhängende Teile 9
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1797 Knoten, Bereich 9–89 / 18–98
+  - Teil 1: 1818 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–39 / 54–56
-  - Teil 3: 7 Knoten, Bereich 10–12 / 13–14
-  - Teil 4: 4 Knoten, Bereich 26–26 / 31–33
-  - Teil 5: 3 Knoten, Bereich 32–32 / 23–24
-  - Teil 6: 2 Knoten, Bereich 31–31 / 51–51
-  - Teil 7: 1 Knoten, Bereich 78–78 / 78–78
+  - Teil 3: 10 Knoten, Bereich 87–88 / 75–79
+  - Teil 4: 7 Knoten, Bereich 10–12 / 13–14
+  - Teil 5: 5 Knoten, Bereich 83–84 / 66–67
+  - Teil 6: 4 Knoten, Bereich 26–26 / 31–33
+  - Teil 7: 3 Knoten, Bereich 32–32 / 23–24
+  - Teil 8: 2 Knoten, Bereich 31–31 / 51–51
 - **Widerspruch:** gesperrt (FEST) bei 40.9,35.4, aber 19× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -344,9 +345,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 536, Knoten 424, zusammenhängende Teile 2
+- Wegstücke 537, Knoten 428, zusammenhängende Teile 2
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 360 Knoten, Bereich 39–79 / 17–39
+  - Teil 1: 364 Knoten, Bereich 39–79 / 17–39
   - Teil 2: 64 Knoten, Bereich 58–60 / 41–65
 - **Widerspruch:** gesperrt (FEST) bei 60.3,23.5, aber 28× gelaufen
 - Gesperrte Wegstücke: 1
@@ -1082,3 +1083,8 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 7790 | 1454 | 79.2,22.4 -> 79.1,22.2 | 0.2 % | klein |
 | 8020 | 1444 | 75.5,44.4 -> 75.4,44.3 | 0.1 % | klein |
 | 10428 | 1441 | 21.5,32.4 -> 21.5,32.5 | 0.1 % | klein |
+| 4452 | 1441 | 77.8,77.3 -> 77.7,77.3 | 0.1 % | klein |
+| 4453 | 1441 | 78.1,77.1 -> 78.1,77.1 | 0.0 % | klein |
+| 4454 | 1441 | 78.1,77.1 -> 78.0,77.1 | 0.1 % | klein |
+| 4629 | 1441 | 81.6,78.0 -> 81.6,77.9 | 0.1 % | klein |
+| 4630 | 1441 | 80.2,75.9 -> 80.1,75.9 | 0.1 % | klein |
