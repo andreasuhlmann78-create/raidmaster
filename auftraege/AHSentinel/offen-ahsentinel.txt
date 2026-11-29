@@ -8122,3 +8122,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     (Angebote frisch, wie "Aktualisieren") statt die Ansicht zu verlassen – ENTSCHEID DES NUTZERS ABWARTEN, dann umsetzen. Nicht HOCH.
     Dazu im selben Bild wieder AHS-BUY-WAIT1 (b): "Angebote werden geladen …" und gleichzeitig "Keine Angebote." in der Liste.
     Tooltip Zornprankenschultern nachgerechnet: Entzauberwert 74s86 − Marktwert (Scan) 87s70 × 0,95 = 83s32 -> −8s46 – geht auf.
+    ENTSCHEID ZU AHS-BUY-NAV1 (Nutzer 29.11. 08:26, Supervisor 08:30) – GRUNDSATZ für alle Fenster/Reiter: Der Such-/Aktualisieren-Knopf lädt
+    frisch, was gerade angezeigt wird, und die Ansicht bleibt. Item-Ansicht: Knopf heisst "Aktualisieren" und lädt die Angebote dieses Items
+    neu (kein Sprung zur Liste; zur Liste nur "< Zurück"). Liste: "Suchen" = neue Suche mit dem Suchfeld (wie heute). Ausnahme: hat der Spieler
+    in der Item-Ansicht den Text im Suchfeld GEÄNDERT und drückt Enter/Suchen -> neue Suche (er will etwas anderes). Alle Reiter mit Suche
+    durchgehen (Einkauf, Sniper-Ansicht rechts, Wächter, Schnäppchen, Markt, Verkaufen) und gleich machen; Liste im Bericht je Reiter: vorher/
+    nachher. MITTEL, nicht unter Sniper-Kern – aber Sniper-Ansicht berührt -> SN-SCHUTZ-Zeile Pflicht.
