@@ -1,0 +1,36 @@
+BuffSentinel 0.9.80 – AUFTRAG BS-CD1 SCHRITT 2 (Entscheid des Nutzers 16:02 "selbst zählen") · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 369e1b344e4ee7fd505a0921704c9ad0. download/ bleibt 0.9.72 (bis T274).
+
+UMSETZUNG – neue Datei CDNum.lua (toc nach Timer.lua), Hooks in Core.lua (Ereignisse, Kampfgrenzen, Login) und Display.lua (Zauber):
+- Knöpfe: Standard-Leisten ActionButton, MultiBarBottomLeft/-Right, MultiBarRight/-Left, MultiBar5–7 (je 1–12). Je Knopf ein eigener,
+  nicht geschützter Kind-Rahmen ohne Maus (SetAllPoints, Ebene +5) mit FontString Mitte, Grösse 42 % der Knopfbreite, OUTLINE.
+  Keine Attribute, kein Show/Hide an Blizzard-Knöpfen (Test zählt das: 0). Bartender/Dominos: nicht angefasst (keine Zahl).
+- Platz je Knopf: btn.action bzw. Attribut "action" (nur lesen); Zauber-ID: GetActionInfo "spell" oder "macro" über GetMacroSpell
+  (Zwischenspeicher, nach ACTIONBAR_SLOT_CHANGED/PAGE_CHANGED/UPDATE_BONUS_ACTIONBAR leer).
+- Echt, wenn lesbar (ausserhalb immer, Gegenstände auch im Kampf): GetActionCooldown(Platz); Dauer <= 1,5 s (GCD) nie. Dabei Dauer je
+  Zauber-ID gelernt (gdb.cdDur, nur > 1,5 s, max 200 IDs, keine Tabelle).
+- Geschützt (Forever, Zauber im Kampf): UNIT_SPELLCAST_SUCCEEDED "player" mit gelernter Dauer -> Zähler je Zauber-ID, gilt für alle Knöpfe
+  mit dem Zauber; schon vor dem Kampf laufende Abklingzeit zählt weiter (aus der echten Lesung). Ohne gelernte Dauer: keine Zahl.
+- Anzeige: >=1 h "2h", >=60 s "3m" (aufgerundet), >=3 s ganze Sekunden (aufgerundet), darunter eine Nachkommastelle; weiss, letzte 5 s rot
+  (Option cdNumRed, Weitere). Anzahl unten rechts nicht verdeckt (Text mittig). Option cdNum (Hilfen), nil = an.
+- Abgleich: Kampfende merkt geschätzte Enden; erste echte Lesung je Zauber danach -> Abweichung |geschätzt - echt| (Rest jeweils ab jetzt);
+  nach 5 s bzw. beim nächsten Kampfbeginn Protokollzeile ABKLING: geschätzt gestartet, geschätzt beim Ende, verglichen, Abweichung
+  Mittel/max, Lesungen echt/geschützt, Durchsichten (max ms), Takt max ms. Keine Namen/IDs.
+- Leistung: kein OnUpdate. Ticker 0,1 s nur solange eine Zahl läuft oder eine Durchsicht ansteht; der Takt schreibt nur Texte der laufenden
+  Knöpfe (keine API, Test: 0 Aufrufe). Volle Durchsicht nur nach Ereignissen, gebündelt höchstens alle 0,25 s, nur sichtbare Knöpfe
+  (2 API-Aufrufe je Knopf). Kosten im Protokoll (ABKLING) – Ziel <= 1 ms, im Spiel zu messen (Verdacht: deutlich darunter).
+- Messung 0.9.78 seltener: im Kampf alle 5 s, ausserhalb alle 10 s.
+- Beim Login eine Zeile ABKLING: Anzahl gefundener Knöpfe und Blizzards CVar countdownForCooldowns (nur gelesen).
+  HINWEIS (Verdacht, zu messen): Blizzard-Cooldown-Rahmen können geschützte Werte selbst als Ziffern zeichnen, wenn diese Option an ist.
+  Wäre das in Forever so, gäbe es eine exakte Zahl im Kampf ohne Schätzung (dann doppelte Ziffern -> unsere Option aus). Nicht geändert,
+  nur gemeldet; Entscheid wäre beim Nutzer.
+
+BEKANNTE GRENZEN (im Kampf, geschätzt): Zurücksetzen durch Talente/Fähigkeiten (z. B. Abklingzeit-Reset) und Verkürzungen im Kampf
+sieht BuffSentinel nicht – die Zahl läuft weiter, bis nach dem Kampf abgeglichen wird; geteilte Abklingzeiten (z. B. Kategorie) nur, wenn
+der Zauber selbst gewirkt wurde; Zauber ohne vorher gelernte Dauer: keine Zahl.
+
+TESTS: T278 neu (ausserhalb 2 min "2m", GCD leer, Gegenstand 55, Dauer gelernt; rot bei 5 s und 1.5; Takt ohne API; Ablauf -> leer, Ticker
+aus; Kampf: eigener Zauber -> zwei Knöpfe "2m", Gegenstand direkt 50, ungelernt keine Zahl; Abweichung 1,0 s, Zeile ohne IDs; Option aus ->
+leer; 0 Eingriffe an Knöpfen; Format). T276 an die seltenere Messung angepasst. Gegenproben je rot: GCD-Grenze -> out; ungelernte Dauer
+geraten -> fight,cmp; Takt liest API -> red; Abgleich weg -> cmp; Rot aus -> red. Nachbau 8/8 PASS, addon_check OK.
+IM SPIEL (T279, Nutzer): siehe Testroutine; danach /bsen protokoll -> ABKLING.
