@@ -860,3 +860,14 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     SPIELTEST (Nutzer, 0.9.76): T274 (Schlachtruf-Zähler, siehe 13:20 – Restzeit jetzt IN der Buffleiste) + BS-LEISTE1: ausserhalb des Kampfs vorhandene
     Buffs normal mit Restzeit, fehlende rot; im Kampf bleibt die Leiste stehen, Klick wirkt; Shift+ziehen ganze Leiste, Strg+Shift ein Knopf.
     Danach 0.9.76 -> download/.
+
+>>> SPIELTEST T274 – Supervisor 29.11. 14:40 (Daten-Repo, Upload 14:34, Krieger L33, 0.9.74 ab 13:11, 0.9.76 ab 14:08; Protokoll v0.9.76 14:33)
+    Belegt: 9 Kämpfe mit ZAEHLER-Zeile (13:54–14:09), alle "angezeigt ja", Zauber-ID 11549 (Schlachtruf, 180 s gelernt). Abgleich "vor dem Kampf"
+    greift (pre 1 in 6 Kämpfen), Start durch Zauber im Kampf greift (cast 1 in 5 Kämpfen), neu gewirkt erkannt (13:55, 14:05). Fehler 0,
+    Leistung längstes Bild 0,3 ms, über 16 ms 0. cast im Kampf weiter lesbar (zusätzlich 149, geschützt 0).
+    AUFFÄLLIG – Kampf 14:05 (0.9.74): "Meldungen 1 (Vorwarnung 0, Ablauf 1, Wiederholung 0) · neu gewirkt 1". Der Ablauf meldete sich, die
+    Vorwarnung 5 s vorher NICHT. Tick (Timer.lua) warnt bei 0 < Rest ≤ 5 s mit 0,2-s-Takt; fehlt sie, war der Rest beim ersten Tick schon ≤ 0
+    oder der Ticker lief in diesen 5 s nicht. Verdacht, zu messen (Ursache belegen, nicht raten): ZAEHLER-Zeile um "Rest beim Kampfbeginn" und
+    "erster Tick nach Kampfbeginn (ms)" erweitern; Nachbau Kampfbeginn mit Rest 3 s -> Vorwarnung muss kommen.
+    Wiederholung (alle 10 s) im Spiel NICHT belegt (neu gewirkt vor 10 s). Rückfrage an den Nutzer läuft (Ton/Leuchten 5 s vorher gesehen?).
+    T274 damit noch NICHT bestanden: offen Vorwarnung + Wiederholung. download/ bleibt 0.9.72.
