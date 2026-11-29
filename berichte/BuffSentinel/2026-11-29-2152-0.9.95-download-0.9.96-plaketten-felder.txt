@@ -1,0 +1,9 @@
+BuffSentinel – 0.9.95 nach download/ + 0.9.96 (Hinweis Supervisor 21:45) · umgesetzt, zur Prüfung
+1) 0.9.95 -> download/ (ANGENOMMEN 21:45, frei nach Entscheid 20:35): prom.sh, md5 4eb0d8ab… = Anhang, 0.9.93 entfernt, README, addon_check OK.
+2) 0.9.96 (Testversion nur announce/, md5 siehe Stand): Hinweis "Zeile RASTER zeigt, welche Merkmale Blizzards Plaketten in Forever tragen" –
+   bisher zeigte RASTER nur Zählungen, keine Merkmale. Neu BS.NotePlateFields: je gezeigtem Plaketten-Symbol (während der gedrosselten Probe)
+   werden bekannte Felder (isDebuff, isHarmful, isBuff, filter, auraInstanceID, debuffType, dispelName, Border, Icon, Cooldown, unit) per rawget
+   geprüft und als "Name(Art)" gesammelt (Art: Lua-Typ oder "geschützt"; keine Werte, keine Namen). Zeile RASTER am Kampfende: "Symbol-Felder ...".
+   Damit lässt sich am nächsten Upload ablesen, ob ein positives Debuff-Merkmal existiert (sonst Feldnamen gezielt nachmessen).
+TEST: T289 "line" prüft die Feldliste (auraInstanceID(number) isBuff(boolean) isDebuff(boolean)); Gegenprobe (Sammeln weg) -> line rot.
+Nachbau 8/8 PASS, addon_check OK.
