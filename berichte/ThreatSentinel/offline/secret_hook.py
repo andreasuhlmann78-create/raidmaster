@@ -76,6 +76,7 @@ ns.API = {
   UnitClassification = function() return SB end,
   UnitAffectingCombat = function() return SB end,
   IsInRaid = function() return SB end,
+  GetNumGroupMembers = function() return SN end,
   debugprofilestop = function() return os.clock() * 1000 end,
 }
 local chunk = assert(loadstring(M1SRC, "=Messung.lua"))
