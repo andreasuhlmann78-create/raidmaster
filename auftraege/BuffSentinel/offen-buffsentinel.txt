@@ -1132,3 +1132,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Text über dem Raster im Kampf weg. Danach 0.9.91 (bzw. die dann neueste angenommene) -> download/.
 >>> ENTSCHEID DES NUTZERS 29.11. 20:35: "weiter machen ohne Test". -> 0.9.91 JETZT nach download/ (DL-ABN frei, Bedingung Spieltest aufgehoben, auch für 0.9.88),
     ältere BuffSentinel-Zips dort entfernen. Dann sofort weiter mit BS-RASTER-GLOW1. Spieltests (T285, Raster-Anordnung, Text weg) später nebenher.
+>>> Nachtrag BS-RASTER-GLOW1 (Nutzer 29.11. 20:37 "das Icon muss leuchten"): Sichtbar ist das LEUCHTEN DES ICONS selbst (Knopf im Klick-Raster mit
+    Leucht-Rahmen/Glanz wie Blizzards Proc-Leuchten bzw. das Leuchten der Buffleiste), nicht nur Farbe/Text. Ausserhalb des Kampfs sofort, sobald ein
+    entfernbarer Debuff gefunden wird; im Kampf nur bei belegtem lesbarem Weg (siehe oben, Messung Namensplaketten/Gruppenrahmen). Nur Bild, keine
+    sicheren Attribute im Kampf. Nächster Punkt von BuffSentinel.
