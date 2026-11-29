@@ -974,3 +974,8 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     0,67–0,73 ms, Takt max 0,04–0,13 ms, über 16 ms 0, Abweichung max 0,1 s -> Leistungsziel ≤ 1 ms im Spiel ERREICHT.
     Offen bis Spieltest: Ton hörbar bei Vorwarnung/Ablauf/Wiederholung (ZAEHLER "Ton gespielt" > 0), Wiederholung alle 10 s im Kampf.
     Danach 0.9.83 -> download/.
+
+>>> SPIELTEST 0.9.83 – Supervisor 29.11. 18:35: Nutzer 18:32 "das Mini-UI für den Schlachtruf funktioniert und der Sound ertönt".
+    -> BS-TIMER1-TON1 im Spiel BESTANDEN (Ton hörbar), Zähler-Anzeige im Kampf BESTANDEN (auch Daten 13:54–18:00, "angezeigt ja").
+    Noch nicht belegt: Wiederholung alle 10 s nach dem Ablauf im Kampf (in keinem Kampf bisher; Daten-Upload nach dem Test fehlt noch, letzter 18:15).
+    Sobald ein Upload ZAEHLER mit "Wiederholung ≥ 1" und "Ton gespielt" zeigt (oder der Nutzer es bestätigt): T274 bestanden -> 0.9.83 nach download/.
