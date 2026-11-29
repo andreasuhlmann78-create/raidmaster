@@ -1,17 +1,18 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 14:50 · Version 0.9.78 (Testversion nur announce/, md5 60aea739…)
+## Stand 29.11.2026 14:53 · Version 0.9.79 (Testversion nur announce/, md5 0c69f079…)
 download/ = 0.9.72. ANGENOMMEN: 0.9.73–0.9.76 (Code); download/ erst nach T274 im Spiel bestanden. Ungeprüft: 0.9.77 (BS-TIMER1-WARN1),
-0.9.78 (BS-CD1 Schritt 1: Messung Abklingzeit Aktionsknöpfe, Zeilen aktionCD/aktionCDaus, T276/T277). Berichte ...-1445-0.9.77, ...-0.9.78.
+0.9.78 (BS-CD1 Schritt 1: Messung Abklingzeit Aktionsknöpfe, aktionCD/aktionCDaus, T276/T277), 0.9.79 (Ziehen bei Kampfbeginn beenden,
+BS:EndDrags, Hinweis 13:40). Berichte ...-1445-0.9.77, ...-0.9.78, ...-0.9.79.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Spieltest Nutzer (0.9.78): T274 + WARN1 (Vorwarnung zwischen/in Kämpfen, Wiederholung 10 s) + Buffleiste + T277 (Abklingzeiten).
+1. Spieltest Nutzer (0.9.79): T274 + WARN1 (Vorwarnung zwischen/in Kämpfen, Wiederholung 10 s) + Buffleiste + T277 (Abklingzeiten).
    Danach höchste angenommene Version -> download/ (prom.sh).
 2. BS-CD1 Schritt 2 erst mit belegtem Weg aus T277 (im Kampf lesbar?); sonst berichten, Nutzer entscheidet.
-3. Hinweis Supervisor (klein): DragStop unter Sperre – laufendes Ziehen bei PLAYER_REGEN_DISABLED vorher beenden + speichern.
+3. (erledigt in 0.9.79: DragStop unter Sperre)
 4. T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, Prüfliste von Hand, T149.
 
 ## Offen beim Nutzer
