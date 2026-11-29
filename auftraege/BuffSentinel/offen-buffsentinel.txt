@@ -950,3 +950,18 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     beim Ende, nichts verloren). Blizzard-Ziffern-Option countdownForCooldowns = 0 (aus) – Verdacht "Blizzard zeichnet geschützte Werte" weiter offen.
     T274: Kampf 16:40 "Vorwarnung 1, Ablauf 1" IM Kampf -> Vorwarnung + Ablauf im Kampf im Spiel BELEGT; 16:50 Vorwarnung im Kampf, 16:48
     Vorwarnung ausserhalb. Wiederholung alle 10 s weiterhin NICHT belegt (in 16:40 endete der Kampf vor 10 s nach dem Ablauf?) -> letzter offener Punkt T274.
+
+>>> BEFUND BS-TIMER1-TON1 (HOCH, Nutzer 29.11. 17:19 "wichtig.. wenn der Schlachtruf ausläuft ertönt keine Warnung") – Ursache BELEGT
+    Timer.lua Alert() (0.9.82 Z. ~201) ruft BS.PlayAlert("buff"). Ton-Art "buff" ist im Standard AUS (Sounds.lua Z. 18 on = false) und beim Nutzer
+    gespeichert aus (Daten 16:54: soundBase.buff.on = false). PlayAlert (Display.lua Z. 66–68) bricht dann ohne Ton ab. Das Protokoll zählt die
+    Meldung trotzdem (Alert zählt VOR PlayAlert) -> "Vorwarnung 1, Ablauf 1" (Kampf 16:40) ohne Ton. Zusätzlich kann die Drosselung (SOUND_ANY 3 s
+    über alle Arten, SOUND_SAME 4 s) den Ton schlucken.
+    Auftrag:
+    1) Eigene Ton-Art für den Buff-Zähler (z. B. "bufftimer", Name "Buff läuft ab (Zähler)"), STANDARD AN, gut hörbarer Ton (z. B. RAID_WARNING),
+       in den Ton-Optionen ein-/ausschaltbar und wählbar. NICHT an "Gruppenbuff fehlt" (buff) koppeln. Bestehende Spieler: neue Art startet AN
+       (Entscheid 17:19), auch wenn "buff" aus ist.
+    2) Ablauf darf von der Drosselung nicht verschluckt werden (Ablauf und Wiederholung haben Vorrang; höchstens gleiche Art 4 s).
+    3) Protokoll ehrlich: ZAEHLER zählt je Meldung "Ton gespielt / aus / gedrosselt"; Meldung ohne Ton erkennbar.
+    4) Nachbau: Ton "buff" aus -> Zähler-Ablauf spielt trotzdem den Zähler-Ton (vorher FAIL / nachher PASS); proc-Ton 1 s vor Ablauf -> Ablauf-Ton
+       kommt trotzdem. Gegenproben rot.
+    Spieltest danach: Schlachtruf im Kampf auslaufen lassen -> Ton bei Vorwarnung, Ablauf, Wiederholung hörbar; Protokoll "Ton gespielt".
