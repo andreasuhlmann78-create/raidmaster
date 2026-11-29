@@ -1,0 +1,40 @@
+AHSentinel 0.65.446 – AHS-BUCH-W1 (Meldungstext) + Reparatur veralteter Tests – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert (= 0.65.445). Geändert: nur Ledger.lua (+ Version/CHANGELOG).
+  Entscheid des Nutzers 20:39 (heute keine Sniper-Änderungen) eingehalten: der Sniper-Stand für ROT2-Nachtrag/PRE1/UX3 ist geparkt (ab 30.11.).
+
+1) AHS-BUCH-W1 – BELEGT mit den Spieldaten 29.11. 20:22 (Kassenbuch db.ledger + Protokoll):
+   - Alle 9 Käufe 19:47:38–19:49:20 stehen je GENAU EINMAL im Kassenbuch, Quelle sniper: 230, 350, 19, 698, 69, 720, 69, 717, 696 = 3 568 Kupfer
+     (nachgerechnet; gleich der Korrektur des Supervisors 20:03). Die drei offenen (19:47:57 2589 1×19, 19:48:56 2592 3×720, 19:49:20 4338 2×696)
+     sind dabei. Ebenso 19:53–19:55 (645, 1131, 248, 428, 26, 26). Kein Gold-Abgang fehlt -> NICHT Gold, nur Meldungstext.
+   - Ursache der Meldung: Forever schickt AUCTION_HOUSE_PURCHASE_COMPLETED mit auctionID 0. Le:OnPurchaseEvent (Ledger.lua) sucht über die auctionID
+     -> passt nie -> "KAUF-DOPPELT Kauf-Ereignis ohne passende eigene Kaufmeldung (Buchung über die Rechnung)". Gebucht wird tatsächlich über
+     SNIPER_PURCHASE_DONE -> Le:BookMeasured nach der Gold-Messung (holdBook, ~1 s später; Zeitstempel im Kassenbuch 1 s nach "gewonnen").
+   - Änderung: bei auctionID 0 und eigenem Kauf < 15 s: "KAUF Kauf-Ereignis (Ware, auctionID 0): schon gebucht" bzw. "… wird nach der
+     Gold-Messung gebucht". Ohne eigenen Kauf bleibt die alte Meldung. Buchung unverändert. Test s365 (gebucht / wartend / ohne Kauf).
+2) AHS-CAN2 (Messung): in den Daten 20:22 kommt "AUCTION_CANCELED auctionID 0 · Quelle Spiel · eigene nein" 3× – jedes Mal in derselben Sekunde
+   wie ein eigener Kauf "gewonnen" (19:54:03, 19:54:06, 19:55:01). Der Fall mit echten IDs (18:09:30) kam nicht wieder – Quelle dort weiter offen.
+3) AHS-PERF-BRW1: keine neuen Spieldaten (Daten 20:22 ohne "Einkauf-Seite"/Empfänger-Zeilen; Einkauf im Spieltest nicht benutzt). Nachbau s355
+   mit Spielgrössen (4622 Angebote, Schnappschuss 3600): B:Poll längster 2,6 ms, längstes Bild 15,0 ms – trifft die Spielwerte weiter nicht.
+   Bleibt HOCH/offen bis zum Spieltest (Entscheid 20:38: heute keine Spieltests).
+4) Rote Tests (Hinweis Supervisor 0.65.445: 67 rot ohne Begründung): 25 davon waren VERALTETE TESTS nach Entscheiden des Nutzers, jetzt repariert
+   (nur Tests, kein Code), alle im FULL grün:
+   - CF2 (21.11.: Gewinn-Fenster nur auf Klick, Knopf "AHS"): Tests setzen craftAutoOpen = true -> smoke_all (11 Sprachen), s4_craft_panel,
+     s4_craft_nodata, s57_craft_throttle, s64_craft_data_gap, s14_missing_mats, s48_spieltest, s217_ps_dock.
+   - TT3/G4 (21.11.: Marktwert ab 3 Preisen in 14 Tagen, je Stunde EIN Wert): Scans lagen in EINER Stunde -> neue Testhilfe T.history() (gleiche
+     Preise 2 und 4 Std. früher) bzw. Scans 3601 s auseinander -> s12_bid_deals, s1_market_deals, s291, s295, s4_lists_prices_sniper, s1_sniper_charts.
+   - s302_yield_check: die eine "Verletzung" erzeugt T907 ABSICHTLICH (prüft die Erkennung, TestRoutine.lua Z. 10971) -> vom Zählen ausgenommen.
+   Verbleibend 42 rot (FULL 0.65.446), je Gruppe mit Ursache:
+   [A] 5: Marktwert erst ab 3 Preisen in 14 Tagen, je Stunde EIN Wert (TT3 21.11. 09:20, G4 21.11. 16:25) – Test füttert nur einen Scan/eine Stunde; Reparatur mit T.history noch nicht ausreichend (anderer Grund dahinter, zu messen)
+       s1_market_tab, s1_median_robust, s1_tooltip, s215_ws_paths, s95_ws_guard
+   [C] 5: EIN Knopf "Post abholen" für alle Post (Auftrag 21.11. 14:58) – Test erwartet die alte Trennung AH-Post/andere Post
+       s22_testdata, s22_testdata_legacy, s24_report_0610, s25_languages, s6_mail_collect
+   [D] 6: V1/V1c (Entscheide 21.11. 08:23–08:54): Vorschlag = günstigstes fremdes Angebot − 1c, keine Unterbieten-Modi, keine Silberrundung, kein "Trotzdem einstellen" am Knopf – Test erwartet alte Regeln
+       s12_price_guard, s2_undercut_modes, s2_vendor_warning, s314_t49_silber_rund, s47_deposit_measure, s79_silver_test
+   [?] 26: Ursache noch nicht belegt – Verdacht, zu messen
+       s10_buy_priority, s216_feed_memory, s23_profit, s241_mr11_scan_hint@enUS, s241_mr11_scan_hint@koKR, s241_mr11_scan_hint@zhCN, s241_mr11_scan_hint@zhTW, s294_sandbox_pending_vollscan, s31_today_modern, s323_bait_bg_owned_first, s327_watcher_read_on_event, s3_ledger_buys, s3_ledger_sales, s59_tooltip_variant_a, s65_post_item_error, s6_batch, s6_disenchant, s6_vendor_buy, s70_cmd_hint, s75_forecast_journal, s77_learn, s8_de_learn, s9_bait_scan, s9_watcher, s9_watcher_fallback, s9_watcher_filters
+   Die 26 unter [?] messe ich als Nächstes (Simulator frei); bis dahin gelten sie als NICHT begründet.
+TESTS: FULL 0.65.446 (ohne die geparkten Sniper-Tests s363/s364): 400 PASS / 42 FAIL – keine neue Rot-Stelle gegen 0.65.445, 25 neu grün.
+  Neu: s365 (BUCH-W1), s366 (Rasten reihum, Messung für morgen: 0.65.445-Sniper 60 Rasten, nicht bereit 7, gekauft 14/19/19, abgelehnt 0).
+  addon_check AHSentinel-0.65.446.zip: OK (0 WARNUNG).

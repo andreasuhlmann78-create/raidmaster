@@ -1,49 +1,44 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 29.11.2026 19:37 · Version 0.65.445 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 29.11.2026 21:18 · Version 0.65.446 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
- lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE; Nachlieferung Rechner B: eigener Zweig).
+ lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
- erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md – stand.md VORHER aus dem Repo übernehmen!).
-Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436: 361/67, keine neue Rot-Stelle (fail436.txt). Eigene Prüfliste: bei Act:Business-Änderungen s54/s55 mitlaufen.
- Echte Daten im Sim: HORDE=1, Ausgaben eigener Szenarien nur mit TR_TEXT=1. KB-Messung "Lohnt bis": zz_api4 NOTB=1 (sonst +21 KB Messhülle),
- je Funktion SINGLE=Mod:Fn. PC-Daten entpackt: /tmp/claude-0/tb1/pc_cur.lua (27.11. 23:17).
+ erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
+Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
+ FULL 0.65.446: 400/42, fail446n.txt (25 veraltete Tests repariert). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
-- REGEL SN-SCHUTZ (08:20). 0.65.444 (BRW1 Teil 2, PREIS-GR1, ABS-UNPL1, CAN2) und 0.65.445 (SN-ROT2: Sn:LongestAwayHit, SNIPER-VORNE;
-  Nachbau s360 48/7/45 -> 35/36/29 %, Takt gleich) beim Supervisor. FULL 445: 372/67, keine neue Rot-Stelle.
-- Spieltest nötig: Einkauf-Seite (Messzeile), SNIPER-VORNE ~33 % je Ziel.
-- Danach Sniper-Version unter SN-SCHUTZ: BUY-WAIT1 (c) Probe ≤ 2 s, SN-WAE1, LAG3-Patch (/tmp/claude-0/lag3_itempasses.patch).
+- Entscheid 20:39: HEUTE ABEND keine Sniper-Dateien (Sniper.lua, UI_Sniper.lua, Watcher.lua). Geparkt bis 30.11.:
+  /tmp/claude-0/park_sn446/ (Sniper.lua mit ROT2-Nachtrag NoteFront/FrontAcc + CHANGELOG-Text), /tmp/claude-0/halt1 (Halt ab Wechsel,
+  frontSince), /tmp/claude-0/pre1 (PRE1 + UX3 UI_Sniper, Locales "veraltet"/Vorschlag), Tests park_sn446/scen_s363_s364.lua.
+- 0.65.447 in Kopie /tmp/claude-0/mr4 (noch ungetestet): AHS-MR4-T (Waves.lua: db.reqLevel, Anfrage fehlender Stufen, Wiederholung
+  nach 10 Min., Protokoll MA4) + AHS-SP-MENGE (UI_Profit: Spalte "Gewinn/St. max", Zeilen-Tooltip Spanne/Summe). Tests vorbereitet:
+  /tmp/claude-0/fix/s367.lua, s368.lua (in scenarios_new.lua einfügen).
 
-## Nächste Schritte (Reihenfolge = Masterplan Supervisor 28.11. 10:20, verbindlich)
-1. (FULL 0.65.439: 364/67, fail439.txt.) Jetzt Schritt 2 Rest (T459, SN-LAG2, SP1 d), dann 2b-Rest (DE-MSG1 u. a.).
-2. Schritt 2 Rest: T459 Nachlauf-Speicher + AHS-SN-LAG2 (SEARCH_RESULTS 16–35 ms, Tabellen wiederverwenden) + AHS-SP1 (d).
-3. Schritt 2b Rest in Masterplan-Reihenfolge: MR4-T (ma4log leer; Verdacht ReqLevel ohne Item-Cache), SP-MENGE, TT-WEG, MW-AUSR, BH-QUOTE,
-   BH-LEER, DE-WID1, MKT-WID2, PROF-SP1 (+ CHAT-PROFIT Zahl 14/22), VEN-GW1 (8 Fälle), SN-LB1, Einkauf-Zeilen beschriften, Eigenbedarf-Buchung,
-   Lager-Anteil "de".
-4. R1–R7, dann Abnahme-Prüfliste, dann 0.66.0. Neue Befunde nur vor den Plan, wenn HOCH (Gold, Absturz, Ruckeln > 40 ms, Kauf falsch).
-5. Regel CF 18:00 / DL-ABN: download/ nur angenommene Version UND Bestätigung des Nutzers im Chat (AskUserQuestion).
+## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
+1. 0.65.447: mr4-Kopie in Arbeitskopie, s367/s368 einfügen, laufen lassen, FULL, veröffentlichen.
+2. 26 rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
+3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
+4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
+   gekauft 52), PRE1, UX3, dann BUY-WAIT1 (c), SN-WAE1, LAG3-Patch.
+5. BRW1 (HOCH) wartet auf Spieltest (Messzeilen "Einkauf-Seite" sind da); heute keine Spieltests (Entscheid 20:38).
+6. CF 18:00 / DL-ABN: download/ nur angenommene Version UND Bestätigung des Nutzers (AskUserQuestion). Heute: nein (18:06).
 
 ## Offen beim Nutzer
-- Ingametest: API-LANGSAM-Zeilen (≤ 2 ms, ≤ 50 KB), Blendungspulver/Gift-Tooltip + "ruht · gebunden", Einkauf > Seltenheit (ganz sichtbar,
-  Klick daneben schliesst, Restzeit gefüllt), Protokollzeile UI-DD1.
-- CurseForge-Antwort AHS-CF-1 (EN, Bericht 09:07) wartet auf OK des Nutzers – nicht selbst posten.
+- Spieltests ausgesetzt für heute. Später: Einkauf-Seite (BRW1), SNIPER-VORNE, Raste ohne "nicht bereit".
+- CurseForge-Antwort AHS-CF-1 (EN) wartet auf OK des Nutzers – nicht selbst posten.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 29.11. 18:06: CurseForge heute NICHT hochladen (bleibt 0.65.423).
-- 29.11. 08:19: Sniper und Wächter starten aus (Login, /reload, AH öffnen) – AHS-DEF-OFF1.
-- 29.11. 08:20: Regel SN-SCHUTZ (Sniper ohne Rückschritt, Referenz 0.65.441).
-- 28.11. ~19:45: Sniper-Raste bei Einzel-Auktionen: Text richtigstellen (eine Raste = ein Angebot), kein Mehrfachkauf je Raste.
-- 28.11. 19:28 (über Supervisor): Sniper hat Prio, Masterplan ruht.
-- 28.11. ~12:05: Preissprung (> 150 % Median, < 24 Std.) -> Wiederverkauf höchstens Median. Ohne Angebotsliste: Regel F1 bleibt, Grund anzeigen.
-- 28.11. 11:39 (über Supervisor): unrealistische Zahl in einer Anzeige = HOCH.
-- 28.11. ~11:20/11:45: Sniper-Suchtakt: neuer Treffer 3 s Halt, Wiederholung desselben Treffers 1,5 s (2. Frage mit Messreihe; 1. Wahl "Halt nur 1×" ohne Risiko-Angabe gefragt).
-- 28.11. 10:36: Sniper mit 2 Zielen mit Treffer: weiter alle 3 s wechseln (SN-Z4 bleibt, nicht stehen lassen).
-- 28.11. 04:55: Anzeige-Befunde = Schritt 2b (nach 2, vor R1–R7), keiner darf verloren gehen, jeder mit Test + Abnahme-Bild.
-- 28.11. 05:03: Eine Raste kauft ALLE Angebote des Treffers (Massenkauf) – gewollt, nicht ändern.
+- 29.11. 20:42: heute alle 15 Min. ins Repo schauen (Wecker per send_later, kettet sich selbst bis Mitternacht).
+- 29.11. 20:39: heute Abend keine Änderungen am Sniper; ab morgen normaler SN-SCHUTZ.
+- 29.11. 20:38: heute keine AHS-Spieltests; weiterarbeiten, Belege über Nachbau.
+- 29.11. 20:16/20:17: ohne Pause Punkt für Punkt, danach Masterplan.
+- 29.11. 18:06: CurseForge heute nicht (bleibt 0.65.423).
 
 ## Wichtig zu wissen
-- Sn:ForgetTarget(key) räumt beim Löschen alles des Ziels. Sn:SetTarget 5. Wert f.zweck/f.quelle. A:VendorDealsChatText(n).
-- A:BindOnPickup(id): 30 Min. Zwischenspeicher (Zahl, negativ = gebunden). VS:Ladder savedLad je Text (max 400).
-- Sniper-Anzeige: UI_Sniper self.shownR = rechts gezeigtes Ergebnis; Sn.printedAt[Ziel|Angebot]. Letzte Tests T1043–T1049; neue Tests vor "Chk(\"T1043\"" o. ä. einfügen; Index-Einträge vor "AHS-BP1".
-- Nie Blizzard-Globale in Tests ersetzen (Taint). Nie etwas in announce/ löschen. CHANGELOG.de.md je Version Pflicht.
+- BUCH-W1 belegt: Forever schickt Kauf-Ereignis mit auctionID 0; gebucht wird über SNIPER_PURCHASE_DONE -> Le:BookMeasured (~1 s).
+- Testhilfe T.history() (common.lua): Preise 2/4 Std. früher eintragen (TT3/G4 brauchen 3 Stunden-Werte).
+- Tests mit Gewinn-Fenster brauchen A.db.settings.craftAutoOpen = true (CF2).
+- Zwischenstände der Tests: Zweig wip-tests-446 (AHAnalyzerPro) – nach Veröffentlichung überholt.
+- Nie Blizzard-Globale in Tests ersetzen (Naht A.apiOverride). Nie etwas in announce/ löschen. CHANGELOG.de.md je Version Pflicht.
