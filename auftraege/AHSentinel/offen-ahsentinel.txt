@@ -8070,3 +8070,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     (c) 4 s bis zur Anzeige: belegen, woraus (Wartezeit auf den Wächter/Sniper-Ruhe? Blättern aller Seiten wie BIG1 – 9830 Stück ≈ viele Seiten?).
         Ziel: erste Seite sofort zeigen (sortiert nach Stückpreis, sobald sie da ist), Rest nachladen.
     Messung kommt mit /ahs protokoll des laufenden Tests (Zeilen BROWSE/LANGSAM).
+    NACHTRAG AHS-BUY-WAIT1 (Supervisor 08:17, zweiter Fall Magiestoff 08:13, wieder "Sniper: aus", Wächter an): Text kommt aus Buy.lua:278
+    B:OthersBusy -> Sn:IsBusy() = (self.search ~= nil) Sniper.lua. Also läuft eine SNIPER-Suche, obwohl der Sniper aus ist. Belegen, wer sie
+    startet (Wächter über die Sniper-Suche? Rest-Suche nach dem Ausschalten, die nicht abgebrochen wird? Preisprüfung?). Erwartet: Sniper aus ->
+    keine Sniper-Suche; der Einkauf-Klick hat Vorrang (B:Blocks) und zeigt sofort Seite 1. Wenn der Wächter der Grund ist: "Warte auf den Wächter".
