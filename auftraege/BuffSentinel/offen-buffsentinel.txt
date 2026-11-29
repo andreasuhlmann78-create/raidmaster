@@ -913,3 +913,18 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
        vermutlich direkt lesbar, mit laufendem Trank im Kampf zu bestätigen.
     HINWEIS Leistung: Messprobe im Kampf max 2,75 ms (alle 0,5 s) – für die Messung tragbar, darf so NICHT in die Anzeige (Ziel ≤ 1 ms/Bild).
     Messung nach Entscheid wieder auf "selten" bzw. aus.
+
+>>> ENTSCHEID DES NUTZERS 29.11. 16:02 (Auswahl): "Selbst zählen" -> BS-CD1 SCHRITT 2 FREIGEGEBEN, so:
+    - AUSSERHALB des Kampfs: echte Werte (GetActionCooldown / GetSpellCooldown / Item, dort lesbar). GCD (≤ 1,5 s) nie anzeigen.
+    - Dauer je Zauber-ID ausserhalb des Kampfs aus der echten Abklingzeit lernen (nur Werte > 1,5 s; keine Tabelle, nicht raten; fehlt sie -> im Kampf
+      keine Zahl für diesen Zauber).
+    - IM KAMPF: beim eigenen Zauber (UNIT_SPELLCAST_SUCCEEDED "player", ID lesbar) Zähler für alle Knöpfe mit diesem Zauber starten. Läuft beim
+      Kampfbeginn schon eine Abklingzeit (ausserhalb gelesen), weiterzählen. Gegenstände: im Kampf direkt lesen, wenn lesbar (Messung bestätigt mit
+      laufendem Trank), sonst wie Zauber.
+    - Kennzeichnung: Tooltip/Option sagt ehrlich "im Kampf geschätzt nach deinem letzten Zauber". Nach dem Kampf sofort mit echten Werten abgleichen.
+    - Bekannte Grenzen im Bericht nennen (Zurücksetzen durch Talente/Fähigkeiten, Abklingzeit-Änderungen im Kampf); Abweichung messen: beim
+      Kampfende geschätzter Rest vs. echter Rest je Zauber -> Protokollzeile (Mittel/max Abweichung, Anzahl), keine Namen.
+    - Anzeige wie Auftrag BS-CD1 (Zahl gross mitte, weiss, letzte 5 s rot, Anzahl unten rechts frei, Option). Nur Bild, nichts an sicheren Knöpfen.
+    - Leistung: ein Ticker nur solange eine Zahl läuft; ≤ 1 ms je Bild bei 120 Plätzen (gemessen im Protokoll). Messprobe aus 0.9.78 danach
+      seltener (nicht alle 0,5 s im Kampf).
+    Reihenfolge: zuerst Spieltest T274 abwarten ist NICHT nötig – parallel bauen.
