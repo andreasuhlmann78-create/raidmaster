@@ -8274,3 +8274,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     UNKLAR (zu messen): Ziel Wollstoff "0/1 · Rest 3" und Kopf "noch 1 Stück, 3 Budget" – Münzsymbol im Bild nicht eindeutig (3 Kupfer oder 3 Silber?).
     Bei 3 Kupfer Budget wäre 2s 37c nie kaufbar, die Zeile sagt aber "kaufbar". Bitte Budget-Anzeige mit Einheit (z. B. "3s") und Budget-Prüfung in
     "kaufbar" belegen.
+
+>>> BEFUND AHS-SN-PRE1 (MITTEL, Nutzer 29.11. 19:59 "was kostet ein Stück in der Auktion und was steht beim Sniper drin – müsste das nicht mindestens derselbe sein?")
+    Bilder 19:55–19:56 (0.65.445): Einkauf-Liste (frisch gesucht) Wollstoff 2s 50c/Stück, Magiestoff 4s 19c/Stück; Sniper-Formular nach "Als Sniper-Ziel"
+    Max/Stück Wollstoff 2s 15c, Magiestoff 3s 80c – also 14 % bzw. 9 % UNTER dem Preis, der eben im AH stand. Meldung darunter: "(Vorschlag = aktueller Preis)".
+    Ursache (Code): UI_Sniper.lua Z. 625–633 p:Prefill setzt max = A:GetCurrent(itemID) (AHAnalyzerPro.lua Z. 1949 = neuester GESPEICHERTER Preis, hier
+    Vollscan vor 14 Min. bzw. Sync), nicht den Preis der gerade sichtbaren Suche. Der Text verspricht "aktueller Preis" -> Anzeige und Wert widersprechen sich.
+    Auftrag: Vorschlag = günstigster Stückpreis der frischesten Quelle: zuerst Ergebnis einer Suche zu diesem Item (Einkauf/Sniper/Preisprüfung) jünger als
+    ~2 Min., sonst gespeicherter Preis. Text nennt Quelle und Alter ("Vorschlag = günstigster Preis jetzt im AH" bzw. "… vom Scan vor 14 Min."). Liegt der
+    Vorschlag über dem Verkaufswert: die bestehende Warnung sofort im Formular zeigen (nicht erst beim Setzen). Gold: nichts ändern am Kauf-Schutz
+    ("Preis vom Server" vor jedem Kauf). Nachbau: Scan 2s15, Suche eben 2s50 -> Vorschlag 2s50 + "jetzt im AH"; ohne Suche -> 2s15 + "Scan vor X Min.".
+    Kein Sniper-Kern (Sniper.lua) nötig – nur UI_Sniper.lua/Locale; SN-SCHUTZ trotzdem: Takt-Nachbau unverändert belegen.
