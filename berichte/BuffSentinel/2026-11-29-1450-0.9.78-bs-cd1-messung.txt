@@ -1,0 +1,23 @@
+BuffSentinel 0.9.78 – AUFTRAG BS-CD1 SCHRITT 1 (Messung, nur lesen) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 60aea7391faf498cc65514eaed6916c9. Enthält 0.9.77 (WARN1, ungeprüft).
+
+UMSETZUNG (Messung.lua, Core.lua):
+- Ereignis ACTIONBAR_UPDATE_COOLDOWN -> M1:OnActionCD(), nur mit Option "Messung mithelfen" (m1.collect), nie in der Testroutine.
+  Gedrosselt je Lage getrennt: im Kampf höchstens alle 0,5 s, ausserhalb alle 2 s.
+- Je Probe alle belegten Plätze 1–120 (HasAction): a) GetActionCooldown(Platz); b) Zauber-Platz (GetActionInfo "spell"):
+  C_Spell.GetSpellCooldown bzw. GetSpellCooldown; c) Gegenstand-Platz: C_Container.GetItemCooldown bzw. GetItemCooldown.
+  Art je Wert: lesbar / läuft (lesbar und Dauer > 1,5 s, also nicht nur GCD) / geschützt / nil / Fehler.
+- d) hooksecurefunc (nur zählen) auf SetCooldown, SetCooldownFromDurationObject, SetCooldownFromExpirationTime der Cooldown-Rahmen der
+  Standard-Knöpfe (ActionButton, MultiBarBottomLeft/-Right, MultiBarRight/-Left, MultiBar5–7, je 1–12): Art der Werte, die Blizzard dem
+  Ziffernblatt gibt. Keine Änderung an Knöpfen, keine Attribute.
+- Protokoll (Messung BS-M1, je Kampf): aktionCD = im Kampf, aktionCDaus = ausserhalb seit dem letzten Kampf. Nur Arten und Anzahlen,
+  keine Namen/IDs; Kosten je Probe (max ms) in der Zeile und in der Kostenzählung von M1.
+
+TEST T276 (Nachbau): im Kampf geschützt (Aktion 2, Zauber 1, Gegenstand 1), ausserhalb 2 min = läuft, GCD 1,5 s = nur lesbar, API-Fehler
+gezählt, Text ohne Zauber-/Gegenstands-IDs, Drosselung, Kampfbeginn übernimmt die Zählung von ausserhalb, Hook zählt geschützt je Methode,
+Livedaten (gdb.m1) unverändert. Gegenproben je rot: Geschützt-Erkennung weg -> fight,text,flow; Drosselung weg -> flow; Übernahme beim
+Kampfbeginn weg -> flow; GCD-Grenze weg -> out. Dabei gefunden und behoben: eine gemeinsame Drosselung hätte die erste Kampf-Probe
+verschluckt (getrennt je Lage). Nachbau 8/8 PASS, addon_check OK.
+
+IM SPIEL (T277, Nutzer): ausserhalb ein paar Zauber + Trank mit Abklingzeit, dann einige Kämpfe mit Zaubern mit Abklingzeit;
+/bsen protokoll -> aktionCD / aktionCDaus. Schritt 2 (Zahl auf den Knöpfen) erst mit belegtem Weg.
