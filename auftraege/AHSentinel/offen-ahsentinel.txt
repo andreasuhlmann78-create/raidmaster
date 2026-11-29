@@ -8381,3 +8381,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     bzw. über der 16-ms-Grenze und ist "Schwankung" nur, solange es selten ist. Bitte im nächsten freien Schritt messen, ob die Portion selbst nahe 16 ms liegt
     (dann Budget senken) oder nur die Bereinigung sie überschreitet (dann belegen). Kein Gold-/Sniper-Thema.
     Eigener Fehler (FULL nicht allein) offen gemeldet – gut; Regel weiter einhalten.
+
+>>> KONTROLLGANG 23:58 – AHS 0.65.450 (AHS-VEN-GW1): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG). diff 0.65.449..450 = Tooltip.lua, Locales, Version.
+    Tabelle unabhängig nachgerechnet: alle 7 Zeilen gehen auf (Gewinn = bester Weg − Händler/Stück: 55−200=−145, 4−4=0, 184−100=+84, 34−36=−2,
+    393−500=−107, 19−18=+1, 16−50=−34; bester Weg = max(Entzaubern, RealValue, Ankauf) stimmt je Zeile). Verdacht "Ankauf statt Verkauf" nicht bestätigt;
+    Befund-Erwartungen nahmen teils den Stapelpreis – ehrlich erklärt. Neue Beschriftung "Beim Händler kaufen, <Weg>: ±x / Stück" – richtig.
+>>> T126-Messung (23:54): BELEGT im Simulator – die Überschreitung ist allein die Speicherbereinigung (Schritt ohne Bereinigung ~0 ms, Portionen Mittel 6,0–6,4 ms).
+    FREIGABE Vorschlag: T126 bewertet die längste Portion OHNE Bilder mit Bereinigung; Bilder mit Bereinigung getrennt ausweisen ("über 8 ms: n, davon mit
+    Bereinigung m", längste Bereinigung x ms). Zusatz: die längste Bereinigung bekommt eine eigene Warnschwelle (z. B. > 40 ms -> WARNUNG im Testbericht), damit
+    ein Speicherproblem (im Spiel ~500 MB) nicht unsichtbar wird. Im Spiel weiter über die LANGSAM-Zeile messen ("davon Bereinigung ~x ms").
