@@ -1,0 +1,22 @@
+BuffSentinel 0.9.83 – BEFUND BS-TIMER1-TON1 (HOCH, Entscheid 17:19) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 025ca818ada2e9911fef8c2c656e2aa9.
+
+UMSETZUNG (Ursache wie vom Supervisor belegt: Alert -> PlayAlert("buff"), Art "buff" Standard/gespeichert aus):
+1) Sounds.lua: neue Ton-Art "bufftimer" (L.SOUND_BUFF_TIMER, Optionen-Zeile "Buff läuft ab (Zähler)" in Töne, nach der Hupe), Standard AN,
+   Ton RAID_WARNING, wählbar/vorhörbar/ausschaltbar wie alle Arten (soundBase/soundSpecs). Bestehende Spieler: keine gespeicherte Einstellung
+   für die neue Art -> Standard AN greift (SoundSetting: base.on nil -> def.on). Nicht an "buff" gekoppelt.
+2) Display.lua PlayAlert(kind, force, prio): prio = keine Drosselung durch andere Töne (SOUND_ANY 3 s entfällt), gleiche Art nur gegen
+   Doppelung im selben Augenblick (0,5 s). Rückgabe "played"/"off"/"throttled". Timer.lua Alert nutzt PlayAlert("bufftimer", nil, true)
+   für Vorwarnung, Ablauf, Wiederholung (im Kampf) und Vorwarnung ausserhalb.
+   Abweichung vom Auftrag (begründet): Auftrag erlaubt "höchstens gleiche Art 4 s". Bei Vorwarnung 3 s (Option) lägen Vorwarnung und
+   Ablauf nur 3 s auseinander -> 4 s hätten den Ablauf verschluckt. Darum 0,5 s (nur echte Doppelung, z. B. zwei Buffs im selben Takt).
+3) ZAEHLER zusätzlich: "Ton gespielt / aus / gedrosselt" je Kampf.
+TESTS: T280 neu (Ton "buff" aus -> Zähler spielt; proc-Ton 1 s vorher -> Ablauf spielt; zwei im selben Augenblick -> 1 gedrosselt; Art aus ->
+"aus" gezählt, kein Ton; Zeile; Standard an). Vorher/nachher: mit PlayAlert("buff") wie 0.9.82 -> buffOff,prio,same,off rot; Vorrang weg ->
+prio,same,off rot. T220 (Standardwerte) und T273 (Zähler) angepasst. Nachbau 8/8 PASS, addon_check OK.
+
+LEISTUNG 0.9.82 IM SPIEL GEMESSEN (Upload 17:45, Sitzung 17:18? bzw. Kämpfe 17:09–17:15, 0.9.82, Krieger):
+- LEISTUNG längster Rahmen 0,7–0,9 ms (ACTIONBAR_UPDATE_COOLDOWN, UNIT_SPELLCAST_SUCCEEDED, ACTIONBAR_SLOT_CHANGED) – vorher 2,7–7,9 ms.
+- ABKLING Durchsichten max 0,66–0,73 ms, Takt max 0,04–0,13 ms, im Kampf übersprungen 492–893 Lesungen je Kampf; Abweichung weiter max 0,1 s.
+  -> Ziel <= 1 ms im Spiel erreicht (Messung, nicht Freigabe).
+SPIELTEST (Nutzer): Schlachtruf im Kampf auslaufen, 10 s nicht neu wirken -> Ton bei Vorwarnung, Ablauf, Wiederholung; ZAEHLER "Ton gespielt".
