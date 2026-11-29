@@ -1083,3 +1083,10 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Offen bis download/: Wechsel IM Kampf (auch zweimal) + Upload mit Zeilen WAFFE "gewechselt".
     HINWEIS (klein, Psychologie): Bei einem Satz, der genau der angelegten Ausrüstung gleicht, gibt ein Linksklick keine Rückmeldung -> der Spieler denkt
     "passiert nichts". Vorschlag: Linksklick auf den schon aktiven Satz -> kurze Chatzeile "Waffensatz N ist schon angelegt" (Messzeile hat das schon).
+
+>>> AUFTRAG BS-RASTER-TXT1 – HOCH, SOFORT, NUR DAS (Entscheid des Nutzers 29.11. 20:21)
+    Wortlaut: «Im Kampf: wer betroffen ist, zeigen die Blizzard-Gruppenrahmen» – "ja, der soll verschwinden … hoch … sofort und nur das".
+    Umsetzung: Die Zeile über dem Forever-Klick-Raster (Dispel.lua ForeverNote, Z. ~392–405, L.DISPEL_FOREVER_COMBAT) wird NIE mehr angezeigt
+    (Aufrufe entfernen bzw. ForeverNote zeigt nichts; schon gebaute FontString verstecken). Sonst NICHTS ändern (keine anderen Punkte in diese Version,
+    Erklärung in den Optionen DISPEL_FOREVER_INFO bleibt). Test anpassen (Text nie sichtbar, im Kampf und ausserhalb), Gegenprobe rot, CHANGELOG EN/DE.
+    Eigene Version, sofort vor allen anderen offenen Punkten.
