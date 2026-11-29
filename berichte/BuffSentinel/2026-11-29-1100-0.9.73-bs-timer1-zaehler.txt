@@ -1,0 +1,29 @@
+Version 0.9.73 – Testversion NUR in announce/ (DL-ABN): announce/buffsentinel__buffsentinel-0.9.73.BuffSentinel.zip, md5 c33fc46679b90d4a2237aa52d6775bc9.
+download/ unverändert 0.9.72 (angenommen). Umgesetzt, zur Prüfung. Grundlage: Schritt 1 belegt (Supervisor 29.11. 10:55: 196 lesbar, 0 geschützt).
+
+BS-TIMER1 SCHRITT 2 – BAUEN (neue Datei Timer.lua; Hooks in Display.lua UNIT_SPELLCAST_SUCCEEDED + ScanPlayerAuras, Core.lua Kampf/Tod):
+- Start: eigener erfolgreicher Zauber (UNIT_SPELLCAST_SUCCEEDED "player") mit LESBARER Zauber-ID, für die eine GEMESSENE Dauer vorliegt.
+  Dauer nur aus der echten Aura ausserhalb des Kampfs (BuffSentinelDB.timerDur[ID] = Sekunden, eigene Buffs, Quelle player, > 0, höchstens 60 IDs,
+  unabhängig von der Messoption). Fehlt die ID/der Rang: kein Zähler (nicht raten). Damit "alle eigenen Buffs mit fester Dauer", Schlachtruf
+  eingeschlossen (11549 = 180 s wird beim ersten Wirken ausserhalb des Kampfs gemessen). Geschützte ID -> kein Zähler.
+- Nur wo Auren im Kampf gesperrt sind: BS:Locked() und nicht Retail (= WoW Forever). Option "Buff-Zähler im Kampf" (Optionen > Hilfen,
+  Standard an), Weitere: "warnen vorher" (Standard 5 s, aus/3/5/10/15/30), "Wiederholung" (Standard 10 s, 5–60).
+- Anzeige: eigener, NICHT sicherer Rahmen (BuffSentinelTimer) unter dem Buff-Anker, nur im Kampf; je Zähler Symbol des Zaubers
+  (GetSpellTexture), Abklingkreis (CooldownFrameTemplate), Restzeit; abgelaufen: entsättigt + "!". Tooltip: Zauber + "Geschätzt nach deinem
+  letzten Zauber – im Kampf kann WoW Forever den Buff nicht zeigen."
+- Meldung: kurz vor Ablauf (Warnung) und bei Ablauf leuchtet das Symbol + Ton "Buff" (PlayAlert, wie bisher, wenn an); danach wiederholt alle
+  N s, bis neu gewirkt (Zähler neu) oder Kampfende (abgelaufene weg, Anzeige aus). Tod (PLAYER_DEAD, neu registriert) -> alle Zähler weg.
+- Ausserhalb des Kampfs gilt die echte Aura: Zähler gleichen sich an ihrem Ablauf an (auch vor dem Kampf gewirkte Buffs laufen im Kampf
+  weiter); Aura weg -> Zähler weg.
+- Leistung: kein OnUpdate; C_Timer.NewTicker(0,2 s) nur im Kampf UND nur mit laufendem Zähler, sonst abgebrochen. Je Schritt eine Schleife
+  über die laufenden Zähler (wenige). Keine Namen gespeichert.
+- T273 (Nachbau, Uhr/Kampf nachgestellt, Sim forever): Zauber -> Zähler + Ticker; Meldungen 0/1/1/1/2/3 (vor Ablauf, nicht doppelt, Ablauf
+  ohne Doppelmeldung, Wiederholung 10 s, 10 s); neu gewirkt -> keine Meldung mehr; Tod -> leer, Ticker weg; geschützte/unbekannte ID -> nichts;
+  Option aus -> nichts; ausserhalb des Kampfs Abgleich an der Aura (Start 1320 bei Ablauf 1500), fremde Quelle nicht gelernt, kein Ticker;
+  Sim era -> kein Zähler; gespeichert nur Zahl -> Zahl. GEGENPROBE (Mutation: Wiederholung und Sperr-Prüfung entfernt) -> FEHLER
+  "alert,off,era" (Meldungen 0/1/1/1/1/1). Gegenprobe 0.9.69/0.9.72: dort gibt es keinen Zähler (Timer.lua fehlt) -> FEHLER "Timer.lua".
+- T274 (im Client, Anleitung Krieger/Schlachtruf). Prüfliste voll (14) – kein Punkt ersetzt; T274 steht in der Testroutine.
+- Beim Nachbau gefunden: T250 (Rechenzeit je Bild) 3 von 4 Läufen rot – T218 bis 16 ms. Ursache belegt: 7 × ResolveEntries in einem Bild; nach
+  vollem collectgarbage je 0,3–0,5 ms wie 0.9.72, ohne kam die Arbeit des schrittweisen Aufräumens (GC, mehr Speicher durch die neue Datei)
+  dazu. Testhilfe: je Klasse ein Bild (Selftest.Slice) -> 4/4 grün, längstes Bild 4,1–4,4 ms. Kein Spielweg betroffen (nur Testroutine).
+- Locales EN/DE (9 neue Schlüssel), CHANGELOG EN/DE. Nachbau 8/8 PASS, addon_check OK.
