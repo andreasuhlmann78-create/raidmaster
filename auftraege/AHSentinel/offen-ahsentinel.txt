@@ -8224,3 +8224,17 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     HINWEIS: "FULL 371 PASS / 67 FAIL" – 67 rote Tests im Gesamtlauf (gleich wie 0.65.443). Bitte im nächsten Bericht auflisten, welche das sind und warum
     sie rot bleiben dürfen (bekannt/Umgebung) – rote Tests ohne Begründung sind keine Grundlage.
     Nächster Punkt AHS: AHS-SN-ROT2 HOCH (0.65.445, unter SN-SCHUTZ).
+
+>>> 0.65.445 (AHS-SN-ROT2) – Supervisor 29.11. 19:55: ANGENOMMEN ALS TESTVERSION (Code), addon_check OK (0 WARNUNG). SN-SCHUTZ selbst nachgeprüft:
+    diff 0.65.444..445 = nur Sniper.lua (Wechselzweig FinishSearch Z. 2616–2635, NoteFront, LongestAwayHit, VorneLog) + Version/CHANGELOG/AHAnalyzerPro
+    (Version). Berichtzeile "SN-SCHUTZ: berührt JA" vorhanden, Takt-Nachbau vorher/nachher gleich, Sniper-Satz ohne neues Rot (s360 FAIL -> PASS).
+    VERDACHT (zu messen, Bedingung vor CurseForge/download): Übernimmt ein WARTENDER Treffer (pick ~= newResult), gilt für den Halt self.result.time
+    = Zeit seiner alten Suche (bis RESULT_FRESH 30 s alt, Z. 43). Prüfung Z. 4490–4497 "Now() - rt < h2" ist dann oft schon falsch -> KEIN Treffer-Halt
+    für diesen Treffer -> die nächste Suche geht sofort raus -> eine Raste auf den neuen vorderen Treffer kann die Drossel belegt finden ("Server noch
+    nicht bereit", vgl. s345/GSL1-1), und das Angebot ist älter (evtl. schon weg). Das wäre ein Rückschritt bei Kauf/Raste, obwohl der Halt-Code nicht
+    geändert wurde.
+    Auftrag: s360 um "Raste auf den vorderen Treffer" erweitern (z. B. alle 2 s eine Raste): Rasten nicht bereit / gekauft / tot je Ziel, 0.65.444 gegen
+    0.65.445 – darf nicht schlechter werden. Wenn schlechter: beim Wechsel auf einen wartenden Treffer den Halt wie für einen neuen Treffer an der
+    Wechselzeit messen (nicht an der alten Suchzeit) – nur unter SN-SCHUTZ, Takt-Nachbau gleich.
+    SPIELTEST (Nutzer, 0.65.445): 3 Ziele mit Treffern (wie 18:14) 2–3 Min laufen lassen, ein paar Rasten auf vordere Treffer (billige Ware oder Max knapp),
+    dann /ahs protokoll: SNIPER-VORNE je Ziel ~33 %, SN-T2 Median ≤ 0,8 s, Raste ohne "Server nicht bereit". Ich zähle zusätzlich "Halt nach Suche je Ziel".
