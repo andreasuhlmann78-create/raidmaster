@@ -245,7 +245,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2760, Knoten 1134, zusammenhängende Teile 1
+- Wegstücke 2763, Knoten 1137, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -286,9 +286,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1427, Knoten 2008, zusammenhängende Teile 6
+- Wegstücke 1429, Knoten 2016, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1982 Knoten, Bereich 9–89 / 18–98
+  - Teil 1: 1990 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–40 / 54–56
   - Teil 3: 7 Knoten, Bereich 10–12 / 13–14
   - Teil 4: 4 Knoten, Bereich 26–26 / 31–33
@@ -352,7 +352,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2098, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2103, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -377,7 +377,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 898× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 903× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
