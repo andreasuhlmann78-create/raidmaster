@@ -1,0 +1,21 @@
+0.9.71 ANGENOMMEN (29.11. 08:10) -> nach download/ gebracht: download/BuffSentinel-0.9.71.zip, md5 96c5255d963585803a799b32a2e434d2 (= announce-Anhang),
+0.9.70 im selben Commit entfernt, README-Link 0.9.71.
+
+Version 0.9.72 – NUR announce/: announce/buffsentinel__buffsentinel-0.9.72.BuffSentinel.zip, md5 7ab1897f7694afe6340d766a6dbf7b3b. Enthält 0.9.71.
+Nach "ANGENOMMEN" sofort nach download/ (Skript prom.sh: md5 gleich, ältere Zip im selben Commit raus, README). Umgesetzt, zur Prüfung.
+
+BS-RASTER1-ON (Entscheid des Nutzers 28.11. 22:15):
+- Standard EIN nur in WoW Forever (ForeverGridOn: isForever, nicht Retail, Locked) und nur, wenn die Klasse Reinigungszauber hat (sonst ist die
+  Liste leer und das Raster nicht aktiv; Option dort unsichtbar wie in 0.9.70). Ausserhalb Forever unverändert.
+- Gespeichert: foreverGrid nil = Standard (EIN), true/false = Wahl des Spielers; Schalter merkt zusätzlich foreverGridSet = true.
+  Der Standard "foreverGrid = false" stand bis 0.9.71 über CopyDefaults in JEDEM Profil (keine Wahl des Spielers) -> einmalige Umstellung
+  BS.MigrateRasterOn (beim Laden, Flag rasterOnV1): false ohne foreverGridSet -> nil (= an); mit foreverGridSet bleibt false.
+  Einschränkung (ehrlich): wer in 0.9.70/0.9.71 (Option für alle sichtbar seit 28.11. 19:43) selbst EIN- und wieder AUSgeschaltet hat, ist nicht
+  von einem Standard-"aus" zu unterscheiden und bekommt das Raster wieder an. Zeitfenster ~13 h, nur Testspieler.
+- Erstes Anzeigen: genau einmal die Chatzeile "Neu: Klick-Raster zum Reinigen – Klick auf einen Spieler wirkt deinen Reinigungszauber.
+  Ausschalten: /bsen > Anzeige" (BS.TipOnce "raster", wie ST1 E). Optionen: Schalter zeigt "an" bei nil; "Standard" (Anzeige) setzt nil.
+- Attribute weiterhin nur ausserhalb des Kampfs (LayoutDispel bricht bei Kampfsperre ab; T268 (c)).
+- T268 erweitert: nil -> aktiv, false -> aus (gespeichertes aus bleibt aus); Standard an für Priester/Druide/Schamane/Paladin/Magier, aus für
+  Krieger/Schurke; ausserhalb Forever (Sim era) nil -> kein Raster; Umstellung (3 Fälle: Standard-false -> nil, eigene Wahl bleibt, nur einmal).
+  GEGENPROBE (Mutation = alte Regel "nur true ist an", wie 0.9.71) -> T268 FEHLER "std,defOn".
+- Prüfliste RASTER: Schritt 1 "ist an (Standard)". Nachbau 8/8 PASS, addon_check OK.
