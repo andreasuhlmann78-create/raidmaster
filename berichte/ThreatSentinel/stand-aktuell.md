@@ -1,6 +1,6 @@
 # Stand ThreatSentinel
 
-## Stand 29.11.2026 08:13 · Version 2.5.33 (Testversion, nur announce/) · download/ = 2.5.32 (angenommen, seit 29.11. 08:06)
+## Stand 29.11.2026 08:45 · Version 2.5.33 (ANGENOMMEN 29.11. 08:35, liegt in download/ seit 08:37, Commit 05de13a3, Workflow grün)
 2.5.32 (TS-M1-ERR1) angenommen 28.11. 22:15 und nach download/ (fd76c993, md5 44190623…, Addon-Prüfung grün).
 2.5.33 = TS-M1-c: m1.lagen ("Rolle-Gruppe-Ort" T/H/D-S/G/R-I/W), m1.mobArten (n/e/b/g/?), Zähler "Kämpfe/sit lesbar/det geschützt/nil/
 Ziel ich ja/nein/geschützt", m1.access + accessLog + Diag "M1-ZUGRIFF" (ZUGRIFF GEÄNDERT), Mob-Wahl mit Bedrohung, bis 2 Wiederholungen
@@ -10,7 +10,7 @@ wenn sitP=nil, Test T-M1d. announce md5 7b654d75b4f53b665679353656e3d30f · Comm
 Nichts.
 
 ## Nächste Schritte (Reihenfolge)
-1. Sobald "ANGENOMMEN" für 2.5.33: freigeben.sh 2.5.33 (download/), Workflow "Addon-Prüfung" grün prüfen.
+1. Bei neuer Version: publish.sh (nur announce/), nach "ANGENOMMEN" freigeben.sh <Version>, Workflow grün prüfen.
 2. Mit neuen Messdaten (Uploader): Ziel je 10 Kämpfe Tank und DD in Instanz, Schlachtzug – Auswertung je Lage im Bericht.
    KEIN Code an der Anzeige bis zum Entscheid des Nutzers.
 3. SPÄTER: gemeinsame Befehlsliste (CH-G) erst auf Anweisung.

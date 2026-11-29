@@ -1,0 +1,7 @@
+BERICHT ThreatSentinel – 29.11.2026 – 2.5.33 nach download/ (DL-ABN)
+Projekt: ThreatSentinel · Version 2.5.33 · Status: umgesetzt, zur Prüfung
+- Auftrag 29.11. 08:35 ("2.5.33 nach download/"): erledigt, Commit 05de13a3.
+- download/ThreatSentinel-2.5.33.zip md5 7b654d75b4f53b665679353656e3d30f = announce/threatsentinel__threatsentinel-2.5.33.ThreatSentinel.zip.
+- download/ThreatSentinel-2.5.32.zip im selben Commit entfernt; README-Link 2.5.33. Workflow "Addon-Prüfung" für 05de13a3: success.
+- Ab jetzt läuft die Messung TS-M1-c bei allen Mitspielern mit dem Uploader (Option "Addon verbessern helfen", Standard an). Kein Code-Auftrag
+  offen; nächster Schritt: Auswertung der Lagen, sobald Daten da sind. Anzeige unverändert bis zum Entscheid des Nutzers.
