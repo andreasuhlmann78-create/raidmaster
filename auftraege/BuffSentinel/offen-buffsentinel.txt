@@ -1067,3 +1067,12 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     >>> Nachtrag 19:27 (Nutzer 19:25 "die Icons dürfen bisschen grösser sein"): Knöpfe des Waffenwechsel-Fensters grösser – Vorschlag etwa so gross wie die
         Knöpfe der Buffleiste (heute deutlich kleiner, Bildschirmfoto 19:19), dazu Grösse im Optionen-Menü einstellbar (wie andere Gruppen, z. B. 0,8–1,6).
         Teil von BS-WAFFE2.
+
+>>> 0.9.87 in download/ – Supervisor 29.11. 19:40: GEPRÜFT, md5 9881de27… = announce. Regelkonform (ANGENOMMEN 19:25). Hinweis für mich: Wenn ein
+    Spieltest vor dem Download nötig ist, schreibe ich ab jetzt ausdrücklich "download erst nach Spieltest" in die Annahme (bei 0.9.87 fehlte das).
+>>> 0.9.88 (BS-WAFFE2 + Nachtrag 19:27) – Supervisor 29.11. 19:40: ANGENOMMEN (Code), addon_check OK (0 WARNUNG), md5 2402c63e… = Bericht.
+    Symbol = Teil, das nur in diesem Satz vorkommt (Def -> Schild, Off -> Schwert); gleicher Satz wird gespeichert + gemeldet (Begründung einverstanden);
+    Reihenfolge 16 -> 17 -> 18 in beide Richtungen nachgespielt; Platzprüfung vor dem Klick, Ergebnis "gewechselt"/"teilweise"; aktiv aus echtem Zustand;
+    Knöpfe 50 px, Grösse 0,8–1,6, SetScale nur ausserhalb der Sperre. Richtig.
+    DOWNLOAD ERST NACH SPIELTEST T284/T285: Def und Off speichern (Def = Dolch + Schild, Off = Schwert + Dolch), Off->Def->Off ausserhalb und im Kampf
+    (zweimal im selben Kampf), Symbole Schild/Schwert sichtbar, Zeilen WAFFE "gewechselt" (nicht "teilweise") im Upload.
