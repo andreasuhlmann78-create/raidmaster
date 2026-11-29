@@ -114,16 +114,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 328, Knoten 740, zusammenhängende Teile 16
+- Wegstücke 364, Knoten 848, zusammenhängende Teile 19
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 474 Knoten, Bereich 2–61 / 32–93
+  - Teil 1: 559 Knoten, Bereich 2–61 / 32–93
   - Teil 2: 166 Knoten, Bereich 32–56 / 9–41
   - Teil 3: 42 Knoten, Bereich 56–68 / 23–45
-  - Teil 4: 16 Knoten, Bereich 19–27 / 72–77
-  - Teil 5: 7 Knoten, Bereich 34–36 / 57–61
-  - Teil 6: 7 Knoten, Bereich 32–34 / 72–74
-  - Teil 7: 6 Knoten, Bereich 61–63 / 58–59
-  - Teil 8: 4 Knoten, Bereich 21–22 / 79–80
+  - Teil 4: 18 Knoten, Bereich 58–62 / 49–55
+  - Teil 5: 16 Knoten, Bereich 19–27 / 72–77
+  - Teil 6: 7 Knoten, Bereich 34–36 / 57–61
+  - Teil 7: 7 Knoten, Bereich 32–34 / 72–74
+  - Teil 8: 6 Knoten, Bereich 61–63 / 58–59
 
 ## Tirisfal (1420)
 
