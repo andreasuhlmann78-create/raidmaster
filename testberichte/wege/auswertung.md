@@ -286,9 +286,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1397, Knoten 1978, zusammenhängende Teile 6
+- Wegstücke 1407, Knoten 2003, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1952 Knoten, Bereich 9–89 / 18–98
+  - Teil 1: 1977 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–40 / 54–56
   - Teil 3: 7 Knoten, Bereich 10–12 / 13–14
   - Teil 4: 4 Knoten, Bereich 26–26 / 31–33
