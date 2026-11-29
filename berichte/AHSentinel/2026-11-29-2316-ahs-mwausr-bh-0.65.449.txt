@@ -1,0 +1,25 @@
+AHSentinel 0.65.449 – AHS-MW-AUSR, AHS-BH-QUOTE, AHS-BH-LEER (Masterplan 2b) + MA4-Drossel (Hinweis 22:20) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Tooltip.lua, UI_Ledger.lua, Ledger.lua, Waves.lua, 10 Locales.
+
+1) AHS-MW-AUSR: Tooltip TT:AddHeadBlock zeigte "Marktwert (Scan vor x)" = A:GetCurrent ohne Plausibilität. Jetzt: Scan-Preis > 2× Median (TT.MW_OUTLIER_X)
+   bei höchstens 3 Stück (TT.MW_OUTLIER_QTY) -> grau "(n Stück – kein Marktwert)". Nachbau s370 mit den Befund-Werten (Median 2s80, 1 Stück 12s24):
+   "12s24 (1 Stück – kein Marktwert)"; Gegenprobe 20 Stück 12s24 -> normale Zeile.
+2) AHS-BH-QUOTE: belegt – Statistik (UI_Ledger, Le:Stats) zählt JEDE Einstellung (Abbruch + neu = 2 Einstellungen), Details (Books EB-DET-1,
+   Forecast ChainSellRate) je Verkaufskette (einmal). Gleicher Zeitraum. Beschriftung jetzt "Verkaufsquote je Einstellung" / "… je Verkaufskette".
+   Test s6_stats angepasst (Text), PASS.
+3) AHS-BH-LEER: belegt mit Spieldaten 29.11. 20:22 – db.ledger: 390 Verkäufe, 13 ohne Item-ID, davon Name LEER mit zusammen 94 Stück (= Zeile
+   "– 94 – 1s71"). Le:Stats gruppierte nach e.name = "" -> Zeile ohne Namen. Jetzt "Item unbekannt (Rechnung ohne Namen)". Warum die Rechnung
+   keinen Namen hatte: alle 5 Buchungen ohne Namen stammen vom 14.11. 16:43 bis 15.11. 11:51 (Quelle mail), seither KEINE mehr – vermutlich ein
+   damals behobener Lesefehler der Rechnung; als Altlast benannt statt geraten. Nachbau s371.
+4) Hinweis Supervisor 22:20 (Leistung MR4-T): W:ReqLevel rief GetItemInfo direkt (ohne A:ItemInfoAllowed) und forderte zusätzlich per
+   A:RequestItemInfo an (doppelt). Jetzt über A:ItemInfoAllowed (höchstens ITEM_REQ_PER_S = 200 neue Anfragen je Sekunde, gemeinsam mit allen
+   Aufgaben, Zähler je Aufgabe im ITEMINFO-Protokoll), keine zweite Anfrage. Antworten verarbeitet UI_Main gesammelt (ITEMINFO_LOADED alle 0,3 s).
+   s367 weiter PASS.
+5) Tests: s1_tooltip (Zeile heisst "Marktwert (Scan vor …)", vorher "Preis") angepasst -> PASS.
+TESTS: FULL 0.65.449: 422 PASS / 25 FAIL. Gegen 0.65.448: neu grün s1_tooltip + die 3 Testroutine-Tests (T964 schon in 448 behoben); neu rot nur
+  s43_testroutine_server (T126 längste Scan-Portion 16,0 ms bei Grenze 16, mit Speicherbereinigung) – Wiederholung PASS, dieselbe Schwankung wie bei
+  0.65.446/447. EIGENER FEHLER: während dieses FULL lief kurz eine Messung (zz_vengw1, Spieldaten) im Simulator – gegen die Regel "FULL allein";
+  die einzige Abweichung ist die bekannte Zeitschwankung, Wiederholung grün. Damit 24 rot.
+  addon_check AHSentinel-0.65.449.zip: OK (0 WARNUNG).
