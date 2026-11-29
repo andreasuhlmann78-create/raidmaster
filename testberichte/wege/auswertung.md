@@ -114,16 +114,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 211, Knoten 546, zusammenhängende Teile 14
+- Wegstücke 215, Knoten 602, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 368 Knoten, Bereich 3–57 / 32–93
+  - Teil 1: 442 Knoten, Bereich 3–57 / 32–93
   - Teil 2: 41 Knoten, Bereich 56–68 / 23–45
   - Teil 3: 38 Knoten, Bereich 39–56 / 11–22
-  - Teil 4: 18 Knoten, Bereich 28–30 / 57–65
-  - Teil 5: 18 Knoten, Bereich 32–38 / 11–18
-  - Teil 6: 16 Knoten, Bereich 19–27 / 72–77
-  - Teil 7: 15 Knoten, Bereich 48–52 / 24–33
-  - Teil 8: 7 Knoten, Bereich 34–36 / 57–61
+  - Teil 4: 18 Knoten, Bereich 32–38 / 11–18
+  - Teil 5: 16 Knoten, Bereich 19–27 / 72–77
+  - Teil 6: 15 Knoten, Bereich 48–52 / 24–33
+  - Teil 7: 7 Knoten, Bereich 34–36 / 57–61
+  - Teil 8: 7 Knoten, Bereich 32–34 / 72–74
 
 ## Tirisfal (1420)
 
@@ -205,14 +205,17 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Vorgebirge von Hillsbrad (1424)
 
-- Wegstücke 1047, Knoten 1319, zusammenhängende Teile 3
+- Wegstücke 1116, Knoten 1388, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1306 Knoten, Bereich 27–71 / 10–79
+  - Teil 1: 1362 Knoten, Bereich 27–71 / 10–79
   - Teil 2: 11 Knoten, Bereich 31–33 / 20–26
-  - Teil 3: 2 Knoten, Bereich 56–56 / 47–48
+  - Teil 3: 7 Knoten, Bereich 41–43 / 41–42
+  - Teil 4: 3 Knoten, Bereich 38–38 / 30–31
+  - Teil 5: 3 Knoten, Bereich 33–34 / 56–57
+  - Teil 6: 2 Knoten, Bereich 56–56 / 47–48
 - **Ausreisser:** Wegstück 1: Sprung 5.2 % von 61.8,39.2 nach 62.0,34.0
 - **Ausreisser:** Wegstück 675: Sprung 4.4 % von 56.7,66.2 nach 59.5,62.8
-- **Widerspruch:** gesperrt (FEST) bei 44.7,27.9, aber 159× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 44.7,27.9, aber 171× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Dun Morogh (1426)
