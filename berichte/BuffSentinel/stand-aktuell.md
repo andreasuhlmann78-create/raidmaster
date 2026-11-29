@@ -1,24 +1,24 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 16:50 · Version 0.9.82 (Testversion nur announce/, md5 cef01d3d…)
-download/ = 0.9.72. ANGENOMMEN (Code): 0.9.73–0.9.80; download/ erst nach T274 im Spiel bestanden (Wiederholung 10 s im Kampf noch offen;
-Vorwarnung + Ablauf im Kampf 16:28 belegt). Ungeprüft: 0.9.81 (CDNum Zeitbudget 0,5 ms, Kampf ohne Neulesen geschützter Plätze, T219-Slice),
-0.9.82 (Messprobe BS-CD1 Schritt 1 aus: kostete 2,7–4,7 ms). Bericht ...-0.9.81-0.9.82-leistung-abkling.
+## Stand 29.11.2026 17:48 · Version 0.9.83 (Testversion nur announce/, md5 025ca818…)
+download/ = 0.9.72. ANGENOMMEN (Code): 0.9.73–0.9.82; download/ erst nach T274 im Spiel bestanden (Wiederholung 10 s + jetzt Ton).
+Ungeprüft: 0.9.83 (BS-TIMER1-TON1: Ton-Art "bufftimer" Standard an, PlayAlert prio, ZAEHLER Ton gespielt/aus/gedrosselt, T280).
+Leistung 0.9.82 im Spiel gemessen: längster Rahmen 0,7–0,9 ms, Durchsicht max 0,73 ms. Bericht ...-0.9.83-bs-timer1-ton1.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Nächster Upload: LEISTUNG ACTIONBAR_UPDATE_COOLDOWN < 1 ms? ABKLING Durchsicht max <= ~0,6 ms? Sonst weiter senken.
-2. Spieltest Nutzer: T274 Wiederholung (Schlachtruf im Kampf auslaufen, >10 s nicht neu wirken), T279 inkl. Blizzard-Ziffern-Option einmal an.
-   Danach höchste angenommene Version -> download/ (prom.sh).
-3. T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, Prüfliste von Hand, T149.
+1. Spieltest Nutzer (0.9.83): Schlachtruf im Kampf auslaufen, 10 s nicht neu wirken -> Ton Vorwarnung/Ablauf/Wiederholung (T274/T280);
+   T279 Blizzard-Ziffern-Option einmal an. Danach höchste angenommene Version -> download/ (prom.sh).
+2. T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, Prüfliste von Hand, T149.
 
 ## Offen beim Nutzer
 - Ingametest 0.9.65; T270 in einer Gruppe.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 17:19 (über Supervisor, BS-TIMER1-TON1): Zähler-Ton eigene Art, Standard AN auch für bisherige Spieler.
 - 29.11. 16:02 (über Supervisor, BS-CD1): "Selbst zählen" – im Kampf geschätzt ab eigenem Zauber, nach dem Kampf echt abgleichen.
 - 29.11. 13:02 (Chat, BS-LEISTE1): "buffleiste immer anzeigen und mit shift verschiebbar"; Auswahl: alle Buffs, vorhandene normal mit
   Restzeit; im Kampf sichtbar mit Zähler; Shift = ganze Leiste, Strg+Shift = einzeln.
