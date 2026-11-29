@@ -8094,3 +8094,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     - AHS-SN-BIG1: Takt-Felder z/v/s/t/y kommen nur in den Daten (Upload) – Auswertung nach dem /reload-Upload.
     - Hinweis: Speicher je 60 s weiter ±85–97 MB (SNIPER-RUHE), "SUCHEN Grenze erreicht: 84/85 in 60 s" (Text, siehe NIEDRIG 28.11.).
     WÄCHTER-LEUCHTEN: Frage an den Nutzer offen (nur gesicherte Tipps / nicht während Sniper / beides / so lassen).
+
+>>> AUFTRAG AHS-DEF-OFF1 HOCH – Entscheid des Nutzers 29.11. 08:19 (Supervisor 08:27): "Wächter war an … per default Wächter und Sniper aus".
+    Sniper und Wächter sind beim Start AUS: nach Login, /reload und beim Öffnen des Auktionshauses – der Spieler schaltet sie jedes Mal bewusst
+    ein (Knöpfe oben "Sniper"/"Wächter"). Gespeicherte Ziele, Max-Preise, Budgets und Einstellungen bleiben erhalten – nur der An/Aus-Zustand
+    startet aus. Belegen, wo der Zustand heute gespeichert und beim Start übernommen wird (Datei:Zeile), Gegenprobe alte Version. Chatzeile beim
+    Öffnen des AH höchstens einmal je Sitzung, falls Ziele vorhanden: "Sniper ist aus – einschalten mit dem Knopf oben". Tests + Nachbau.
+    Zusammen mit BRW1 in die nächste Version (vor dem Masterplan).

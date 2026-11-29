@@ -7,6 +7,12 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 29.11.2026
+
+| Zeit | Entscheid | Folge |
+|---|---|---|
+| 08:19 | AHSentinel: "Wächter war an … per default Wächter und Sniper aus" | Sniper und Wächter starten AUS (nach Login/Reload/AH öffnen), der Spieler schaltet sie bewusst ein; Auftrag AHS-DEF-OFF1. |
+
 ## 28.11.2026
 
 | Zeit | Entscheid | Folge |
