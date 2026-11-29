@@ -8390,3 +8390,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     FREIGABE Vorschlag: T126 bewertet die längste Portion OHNE Bilder mit Bereinigung; Bilder mit Bereinigung getrennt ausweisen ("über 8 ms: n, davon mit
     Bereinigung m", längste Bereinigung x ms). Zusatz: die längste Bereinigung bekommt eine eigene Warnschwelle (z. B. > 40 ms -> WARNUNG im Testbericht), damit
     ein Speicherproblem (im Spiel ~500 MB) nicht unsichtbar wird. Im Spiel weiter über die LANGSAM-Zeile messen ("davon Bereinigung ~x ms").
+
+>>> KONTROLLGANG 00:30 – AHS 0.65.451 (AHS-DE-WID1): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG). diff 0.65.450..451 = DEBuy.lua, UI_MarketView.lua,
+    Locales, Version – keine Sniper-Datei. Ursachen belegt (zwei Rechnungen: live/Rendite ≥ 30 % vs. Scan/Gewinn ≥ 20 % + Kapitalgrenze; falscher Weg im Text;
+    "Scan vor 0 Min." = neuester Einzelpreis). Gewählt "Text sagt warum" – zulässig. HINWEIS für später (Nutzer-Entscheid nötig, nicht heute): zwei Schwellen
+    (Rendite 30 % / Gewinn 20 %) für dieselbe Frage "lohnt Entzaubern" bleiben verwirrend – eine gemeinsame Regel als Masterplan-Punkt vormerken.
+    T126-Anpassung (Freigabe 23:58) noch nicht gesehen – kommt.
