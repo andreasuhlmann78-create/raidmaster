@@ -1,0 +1,26 @@
+AHSentinel 0.65.444 – AHS-PERF-BRW1 HOCH (Teil 2), AHS-PREIS-GR1, AHS-ABS-UNPL1, AHS-CAN2 – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+SN-SCHUTZ: berührt nein – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert gegen 0.65.443 (diff 0). LegacyAH.lua: eine Zeile im Zweig
+  ERR_AUCTION_REMOVED (AH.cancelSrc für das Abbruch-Protokoll), nicht im Such-Weg. AHS-SN-ROT2 (Sniper) kommt getrennt in 0.65.445.
+
+1. AHS-PERF-BRW1 (Spieltest 0.65.443 18:10: "Empfänger Buy.lua:1153 von BROWSE_RESULTS" 17–80 ms, 1940–4622 Zeilen) – belegt im Code: der
+   Empfänger ist B:Poll; je neuer Seite baute er SYNCHRON den Zwischenstand: ReadBrowse über alle Browse-Zeilen (je Zeile Schlüssel/Gedächtnis)
+   + Merge mit dem Scan-Schnappschuss (bis 3600 Zeilen) + BUY_CHANGED. RefreshLater (0.65.442) verschob nur das Zeichnen. Jetzt: Zwischenstand
+   als Hintergrund-Aufgabe "buy-partial" (A:Job, Pause je 100 gelesene / 500 zusammengeführte Zeilen; nur wenn die Suche noch dieselbe ist).
+   Nachbau s355 (SNAP_N=3600, 1000 live, 20 Seiten): B:Poll längster 5,6–5,8 -> 3,0–4,9 ms. Der Nachbau trifft die Spielzeiten NICHT (sim
+   ~6 ms, Spiel bis 80 ms) – darum neu: LANGSAM "Einkauf-Seite: … ms · Seite x/y · läuft/fertig · Zeilen" je Seite über 16 ms. Verdacht,
+   zu messen: Rest im Spiel ist das Endergebnis (fertig, synchron) oder die Speicherbereinigung. Bleibt offen bis zum Spieltest.
+2. AHS-PREIS-GR1 – Ursache belegt (Code + Rechnung): Se:CheckPrice setzt pr.lowestOther ohne Lockangebote (l.bait, "Lockangebote zählen
+   nicht"), Se:V1Price nahm sie mit. 9899 entsteht nur so: in Kupfer V1 = Stufe − 1c -> Stufe 9900; Silberstufen sind Vielfache von 100
+   (9899 unmöglich); lowestOther 10000 -> die 9900-Stufe war kein fremdes Nicht-Lock-Angebot (eigene werden über q abgezogen) -> Lockangebot.
+   Jetzt überspringt V1Price l.bait. T1052 (Lockangebot 99s, fremd ab 1g): Vorschlag ≥ Grenze, nicht 9899.
+3. AHS-ABS-UNPL1 – nicht HOCH (belegt): "ABSATZ-UNPLAUSIBEL … Quelle gemessen" schreibt A:NoteImplausible, wenn VS:MeasuredRate die Messung
+   VERWIRFT (K2: > 2 × Ø-Menge bzw. > 25 % des Angebots je Std.) – MeasuredRate gibt dann nil, PerDayInfo/SalesRate nehmen die Schätzung.
+   Die 16 853/Tag stehen in keiner Anzeige und keiner Rechnung. Einzige Stelle mit dem Rohwert: Protokoll-Vergleich "20 meistgehandelte"
+   (Vollscan.lua) – dort hiess eine verworfene, lange genug gemessene Rate "(zu kurz)", jetzt "(unplausibel, verworfen)".
+4. AHS-CAN2 (Messung): Abbruch-Protokoll "… nichts geändert · Quelle Spiel|Systemmeldung (offene Aktion …) · eigene ja|nein|unbekannt"
+   (eigene = auctionID in der eigenen Auktionsliste Se.owned). Kein Verhalten geändert.
+
+TESTS: T1052 neu. FULL 0.65.444 allein: 371 PASS / 67 FAIL, keine neue Rot-Stelle gegen 0.65.443 (s359 PASS).
+addon_check AHSentinel-0.65.444.zip: OK.

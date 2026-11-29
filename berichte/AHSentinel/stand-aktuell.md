@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 29.11.2026 18:06 · Version 0.65.443 (Discord, angenommen Code); CurseForge 0.65.423 (heute nicht hochgeladen)
+## Stand 29.11.2026 19:02 · Version 0.65.444 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE; Nachlieferung Rechner B: eigener Zweig).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
@@ -10,11 +10,11 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436:
  je Funktion SINGLE=Mod:Fn. PC-Daten entpackt: /tmp/claude-0/tb1/pc_cur.lua (27.11. 23:17).
 
 ## Gerade in Arbeit
-- REGEL SN-SCHUTZ (08:20): Sniper-Weg nur mit Takt vorher/nachher, ganzem Sniper-Satz (39 Szen., s. snschutz_*.txt), Zeile im Bericht.
-- 0.65.442: DEF-OFF1 (A:StartOff), BRW1 Teil (RefreshLater > 400 Zeilen), BUY-WAIT1 (a)(b). Sniper.lua = 0.65.441.
-- 0.65.443: AHS-BUY-NAV1 (s358). FULL 0.65.443: 370/67, keine neue Rot-Stelle. AHS-DEF-OFF2 falsch (geschlossen 09:55, s359).
-- Spieltest des Nutzers mit 0.65.443 noch nicht gemeldet (Prüfpunkte im offen-*.txt).
-- Als Nächstes: eigene Sniper-Version unter SN-SCHUTZ: BUY-WAIT1 (c) Probe ≤ 2 s, SN-WAE1 (Wächter hält Sniper 55 s), LAG3-Patch.
+- REGEL SN-SCHUTZ (08:20). Spieltest 0.65.443: Takt bestanden (0,71 s), DEF-OFF1 bestanden, BRW1 NICHT bestanden (bis 80 ms).
+- 0.65.444: BRW1 Teil 2 (Zwischenstand im Hintergrund "buy-partial" + Messzeile "Einkauf-Seite"), PREIS-GR1 (V1Price ohne Lockangebote,
+  T1052), ABS-UNPL1 nicht HOCH (verworfen), CAN2 Messzeile. FULL 371/67, keine neue Rot-Stelle.
+- JETZT: 0.65.445 nur Sniper AHS-SN-ROT2 (Kopie /tmp/claude-0/rot2: Sn:LongestAwayHit, Sn.frontLast, SNIPER-VORNE je Minute). Nachbau
+  s360 zeigt bisher nur 7048 vorne (100 %) in BEIDEN Ständen -> Nachbau prüfen (14752/9806 ohne Treffer?), dann SN-SCHUTZ-Vergleich.
 
 ## Nächste Schritte (Reihenfolge = Masterplan Supervisor 28.11. 10:20, verbindlich)
 1. (FULL 0.65.439: 364/67, fail439.txt.) Jetzt Schritt 2 Rest (T459, SN-LAG2, SP1 d), dann 2b-Rest (DE-MSG1 u. a.).
