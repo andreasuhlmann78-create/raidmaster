@@ -1,0 +1,26 @@
+AHSentinel 0.65.445 – AHS-SN-ROT2 HOCH (nur Sniper, eigene Version nach SN-SCHUTZ) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+SN-SCHUTZ: berührt JA – nur Sniper.lua (FinishSearch-Wechselzweig, Sn:NoteFront, neu Sn:LongestAwayHit, Sn:VorneLog). Sonst nichts geändert
+  (diff gegen 0.65.444: Sniper.lua + Version/CHANGELOG). Takt-Nachbau vorher/nachher gleich: s351 56 Suchen, Treffer-Ziel Ø alle 3,3 s,
+  max 4,7 s, Dauer je Suche 0,30 s, Chat 1; s345 Rasten nicht bereit 1, Kapuze 8, Stulpen 5 (beide Stände identisch). Ganzer Sniper-Satz 40
+  Szenarien: 0.65.444 35, 0.65.445 36 PASS – einzige Änderung s360 FAIL -> PASS; rot in beiden s1, s4, s9_bait_scan, s323 (alle in fail444).
+  Such-Takt, HIT_HOLD/HIT_HOLD_REPEAT, Kauf, Raste nicht angefasst.
+
+Ursache (Befund des Supervisors, nachgebaut): nach ROTATE_S = 3 s übernahm IMMER der Treffer der eben fertigen Suche; endete eine Suche
+  innerhalb der 3 s, wurde ihr Treffer nur angehängt. Bei fester Rundenlänge rastet das ein.
+Änderung: im Wechselzweig (nicht "front") wählt Sn:LongestAwayHit unter der eben fertigen Suche und allen wartenden frischen Treffern den,
+  dessen Ziel am LÄNGSTEN nicht vorne war (Sn.frontLast[Ziel], von Sn:NoteFront bei jedem Stand gesetzt; nie vorne = 0). Ist der gewählte
+  wartende Treffer nicht mehr kaufbar (PlanNext nil), gilt wie bisher die eben fertige Suche. Ziele ohne Treffer fallen über DropQueued
+  (nicht frisch) aus der Warteschlange.
+Protokoll (4): je Minute "SNIPER-VORNE <Sek.> s · <Item-ID> <Anteil> % · …" (nur wenn etwas vorne stand).
+
+NACHBAU s360 (3 Ziele mit Dauertreffer, wie Takt 18:14: 320 / 9 / 3 Angebote unter Max; Ziel mit 320 Angeboten wie im alten AH: erste 50
+  sofort, ganze Liste nach 2,6 s; die anderen 0,2 / 1,2 s – neue Simulator-Naht Sim.AH.answerDelay), 120 s, Anteil vorne (Sn.frontKey alle 0,1 s):
+  0.65.444: 48 % · 7 % · 45 %  -> FAIL (wie im Spiel: 14752 4 von 30)
+  0.65.445: 35 % · 36 % · 29 %  -> PASS (33 ± 10)
+Ein zweiter Nachbau im simulierten alten AH (s361) taugte nicht (Suchen alle 10 s, nur ein Ziel gefunden) – verworfen, nicht im Satz.
+Im Spiel zu belegen: SNIPER-VORNE je Ziel ~33 %; "Halt nach Suche je Ziel" zählen (Prüfregel Supervisor).
+
+TESTS: s360 neu, Sim-Naht answerDelay. FULL 0.65.445 allein: 372 PASS / 67 FAIL, keine neue Rot-Stelle gegen 0.65.444 (s360 neu PASS).
+addon_check AHSentinel-0.65.445.zip: OK.
