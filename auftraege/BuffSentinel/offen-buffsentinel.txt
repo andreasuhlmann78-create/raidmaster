@@ -1152,3 +1152,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
        - nur Bild (Leuchten/Animation), keine sicheren Attribute im Kampf; Probe gedrosselt (≤ 1×/s je Gruppe, ≤ 1 ms je Probe, Messung im Protokoll).
        - Zählung im Protokoll: Leuchten im Kampf durch Plakette n×, wegen geschützt verworfen n×.
     Ob es in Forever greift, zeigt der Spieltest (Offizier A) – greift es nicht, bleibt alles wie bisher (selbstprüfend). Nachbau lesbar/geschützt/ohne Behälter, Gegenproben rot.
+
+>>> 0.9.93 in download/ – Supervisor 29.11. 21:15 (Kontrollgang): GEPRÜFT, md5 ec3bd4ed… = announce. ERLEDIGT.
+>>> 0.9.94 (GLOW1 B, Entscheid 20:45) – Supervisor 21:15: ANGENOMMEN MIT AUFLAGE (Code), addon_check OK (0 WARNUNG). Selbstprüfend, gedrosselt, nur Bild, Zählung – gut.
+    BEFUND BS-GLOW1-RATE (MITTEL, vor download/): BS.PlateDebuff wertet ein gezeigtes Kind OHNE Kennzeichen als Debuff ("isBuff ~= true" -> "yes"). Der
+    Bericht nennt selbst den Verdacht, dass Kinder ohne Kennzeichen auch Buffs sein können -> dann leuchtet der Knopf bei jedem Spieler mit Buff (z. B.
+    Seelenstärke) = Fehlalarm im Kampf und genau das Raten, das der Entscheid 20:45 ausschliesst ("nur wenn lesbar … sonst nichts").
+    Auftrag: nur ein POSITIVES Debuff-Merkmal zählt (z. B. isDebuff/isHarmful = true, Debuff-Rahmen/-Rand sichtbar, Filter "HARMFUL"); ohne Merkmal -> "unknown",
+    gezählt, KEIN Leuchten. Nachbau: Buff ohne Kennzeichen -> nicht leuchten (vorher FAIL / nachher PASS). Erst danach nach download/.
