@@ -1,0 +1,19 @@
+BuffSentinel 0.9.91 – AUFTRAG BS-RASTER-LAY1 (Entscheid 20:24) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 47ddb3d8e5dcd30fa4d8dbd538ab83c9. Enthält 0.9.89/0.9.90 (ungeprüft).
+
+UMSETZUNG (Dispel.lua LayoutDispel, Options.lua Anzeige > Weitere, Locales):
+1) Gitter: db.dispel.perLine 1–10 (Standard 5); db.dispel.byGroup (nil = an): im Schlachtzug eine Linie je belegter Untergruppe (aufsteigend),
+   jede Linie nach perLine umbrochen; aus: eine Liste. Gruppe (5) wie bisher eine Reihe.
+2) Wachsrichtung db.dispel.grow: down (Standard, wie bisher), up (BOTTOMLEFT, Reihen nach oben), right (Spalten nach rechts), left (TOPRIGHT,
+   Spalten nach links). "horizontal/vertikal" (Nutzer 20:23) steckt darin: unten/oben = waagrechte Reihen, rechts/links = senkrechte Spalten.
+   Hinweis: eine eigene Option horizontal/vertikal gab es in BuffSentinel bisher nicht – darum keine zusätzliche Option, um Doppelungen zu vermeiden.
+3) Reihenfolge db.dispel.order: role (Standard) = Tank 1, Heiler 2, Rest/unbekannt 3, gleichrangig in Gruppen-Reihenfolge (Rolle aus
+   UnitGroupRolesAssigned; im Schlachtzug zusätzlich GetRaidRosterInfo 10. Wert "MAINTANK"; geschützt -> unbekannt = unverändert); group; class.
+4) Abstand db.dispel.gap 0–10 px (Standard 4). GRÖSSE: bestehende Option "Grösse: Reinigen" (groupScale.dispel, 0,5–2,0 wie die anderen
+   Gruppen) – keine zweite Grössen-Option (begründet: gleiche Wirkung, sonst zwei Regler für dasselbe).
+Regel: LayoutDispel kehrt unter der Sperre sofort zurück (keine Attribute/Punkte), Optionen setzen pendingLayout -> nach PLAYER_REGEN_ENABLED.
+Leistung: Neuaufbau gemessen (debugprofilestop), neuer Höchstwert >= 0,5 ms -> Protokollzeile RASTER "Neuaufbau: n Spieler, r Reihen, x ms".
+TESTS: T286 neu (Gruppe: Tanks zuerst 4,3,1,2,5 und Positionen; nach Gruppe; Schlachtzug 20 = 4 Reihen; ohne Reihe je Gruppe 10 je Reihe -> 2;
+nicht volle Gruppen 3+5; Wachsrichtung oben/rechts/links; Abstand 10; Sperre ohne Änderung, danach nachgeholt). T268 (bisherige Reihenfolge)
+weiter grün. Gegenproben je rot: Rollen-Sortierung -> role; Reihe je Gruppe -> partial; Richtung rechts -> grow; Abstand -> gap,lock.
+Nachbau 8/8 PASS, addon_check OK. Nächster Punkt: BS-RASTER-GLOW1 (neu im Repo).
