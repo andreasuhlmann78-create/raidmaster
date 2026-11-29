@@ -1,23 +1,25 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 18:47 · Version 0.9.85 (Testversion nur announce/, md5 84ad2c40…)
-download/ = 0.9.83 (angenommen, T274 bestanden, 18:37 per prom.sh). ANGENOMMEN (Code): bis 0.9.83.
-Ungeprüft: 0.9.84 (BS-TIMER1-REP0: Wiederholung Standard aus, T273 rep0, T219/T223 Slice), 0.9.85 (BS-TIMER1-ZIEL1: UNIT_SPELLCAST_SENT-Ziel,
-Einzelziel-Buff nur bei Ziel ich, ZAEHLER Ziel-Zählung, T281). Bericht ...-1844-0.9.83-download-0.9.84-0.9.85.
+## Stand 29.11.2026 18:57 · Version 0.9.86 (Testversion nur announce/, md5 c94c525d…)
+download/ = 0.9.83 (angenommen, 18:37 per prom.sh, Addon-Prüfung grün). ANGENOMMEN (Code): bis 0.9.83.
+Ungeprüft: 0.9.84 (REP0), 0.9.85 (ZIEL1), 0.9.86 (BS-KRIEGER1: wstone_mh/oh, BS.WeaponKind, Grundsatz Gegenstands-Felder alle Klassen, T282).
+Berichte ...-1844-..., ...-1856-0.9.86-bs-krieger1.
 
 ## Gerade in Arbeit
-Nichts angefangen. Workflow "Addon-Prüfung" mit download/ 0.9.83 grün (Lauf zum 0.9.85-Commit, frühere abgelöst).
+BS-WAFFE1 (Fenster Waffenwechsel, Sätze speichern, auch im Kampf) – Messung + Bau.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.84/0.9.85; nach ANGENOMMEN: prom.sh <höchste>.
-2. Nächster Upload: ZAEHLER "Ziel ich/andere/geschützt" (ist das Ziel im Kampf lesbar?), Ton gespielt, keine Wiederholung.
-3. T279 Blizzard-Ziffern-Option einmal an (Nutzer). T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, T149.
+1. BS-WAFFE1: SecureActionButton je Satz, WAFFE-Protokollzeile (Kampf/ausserhalb, Erfolg, Dauer), Tests; Version + Bericht.
+2. Prüfung 0.9.84–0.9.86; nach ANGENOMMEN: prom.sh <höchste>.
+3. Nächster Upload: ZAEHLER Ziel ich/andere/geschützt; Krieger-Waffenfeld im Spiel (T282 im Spiel).
+4. T279 Blizzard-Ziffern-Option (Nutzer). T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
 - Ingametest 0.9.65; T270 in einer Gruppe.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 18:49 (BS-KRIEGER1): Felder nur mit Vorrat in der Tasche oder wirkend (alle Klassen). 18:53 (BS-WAFFE1): Waffenwechsel-Fenster, Sätze selbst speichern, auch im Kampf.
 - 29.11. 18:35 (über Supervisor, BS-TIMER1-REP0): "1 mal reicht" – keine Wiederholung nach Ablauf im Standard.
 - 29.11. 17:19 (über Supervisor, BS-TIMER1-TON1): Zähler-Ton eigene Art, Standard AN auch für bisherige Spieler.
 - 29.11. 16:02 (über Supervisor, BS-CD1): "Selbst zählen" – im Kampf geschätzt ab eigenem Zauber, nach dem Kampf echt abgleichen.
