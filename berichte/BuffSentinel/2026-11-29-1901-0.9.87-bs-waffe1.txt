@@ -1,0 +1,24 @@
+BuffSentinel 0.9.87 – AUFTRAG BS-WAFFE1 (Entscheid 18:53, Nachtrag 18:56) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 9881de27ed6477509c2e01c418bb37f5. Dateiliste: neu Gear.lua (toc nach CDNum.lua).
+
+ABWEICHUNG VON DER REIHENFOLGE (begründet): Schritt 1 (Messung) und Schritt 2 (Bau) in einer Version. Der Messknopf IST der Satz-Knopf
+(SecureActionButton, type1 "macro", "/equipslot <Platz> item:<ID>") – ein eigener Testknopf hätte denselben Weg genommen. Jeder Klick misst
+(Protokollzeile WAFFE). Zeigt die Messung im Kampf "blockiert" oder "keine Änderung": berichte ich, nichts umgehen, Nutzer entscheidet.
+
+UMSETZUNG (Gear.lua, Core.lua, Options.lua):
+- Sätze: bis 3 je Charakter-Profil (db.gearSets[i].items[16|17|18] = Item-ID oder false), nur IDs. Rechtsklick (PostClick, nur ausserhalb
+  der Sperre) speichert die aktuelle Ausrüstung; ohne Haupthand kein Satz.
+- Knöpfe: SecureActionButtonTemplate je Satz im Rahmen BuffSentinelGear; Klicks wie die Buff-Knöpfe (ActionButtonUseKeyDown beachtet).
+  Makro je Satz nur aus IDs ("item:ID" statt Taschenplatz, Hinweis 18:56 -> zweiter Wechsel im selben Kampf trifft). Attribute nur
+  ausserhalb der Sperre (sonst pending, PLAYER_REGEN_ENABLED holt nach); Bild (Symbol, grau, Markierung aktiv) jederzeit.
+- Zustand: aktiv (alle Plätze wie gespeichert), bereit, fehlt (Teil weder angelegt noch in den Taschen -> grau, Tooltip "fehlt"), leer
+  (halb durchsichtig, Tooltip erklärt Rechtsklick). Shift + ziehen verschiebt (db.gearPos). Option gearWin (Hilfen), nil = an.
+- Messung: PreClick merkt Zeit + Kampf; PLAYER_EQUIPMENT_CHANGED (16/17/18) -> "gewechselt" mit ms; ADDON_ACTION_BLOCKED (BuffSentinel)
+  -> "blockiert"; nach 3 s ohne Änderung -> "keine Änderung" bzw. "schon angelegt". Zeile WAFFE ins Protokoll (keine Namen).
+- Leistung: kein OnUpdate; Bild nur bei BAG_UPDATE_DELAYED / PLAYER_EQUIPMENT_CHANGED / Speichern (3 Knöpfe, je bis 3 GetItemCount).
+TESTS: T283 neu (Speichern nur IDs + Makro; aktiv/bereit/fehlt/leer; unter Sperre kein Speichern und keine Attribute, nach dem Kampf
+nachgeholt inkl. Satz 2 aus drei Plätzen; Messzeile gewechselt 250 ms im Kampf / blockiert / schon angelegt; Option aus -> Fenster weg),
+T284 (im Spiel, Nutzer). Gegenproben je rot: Sperre beim Speichern weg -> lockSave,after; Sperre bei Attributen weg -> lockAttr; Fehlt-Prüfung
+weg -> state; Messung weg -> log. Nachbau 8/8 PASS, addon_check OK.
+OFFEN/VERDACHT: Satz mit Zweihand und leerer Nebenhand verlässt sich darauf, dass das Anlegen der Zweihand den Schild in die Tasche legt
+(braucht freien Taschenplatz); zwei gleiche Einhandwaffen (gleiche ID) – Verhalten von /equipslot mit derselben ID im Spiel zu prüfen (T284).
