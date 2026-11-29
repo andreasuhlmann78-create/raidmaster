@@ -1,17 +1,17 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 16:07 · Version 0.9.80 (Testversion nur announce/, md5 369e1b34…)
-download/ = 0.9.72. ANGENOMMEN (Code): 0.9.73–0.9.79; download/ erst nach T274 im Spiel bestanden (Ablauf + Wiederholung im Kampf offen).
-Ungeprüft: 0.9.80 (BS-CD1 Schritt 2: CDNum.lua, Zahl auf Aktionsknöpfen, im Kampf geschätzt ab eigenem Zauber, ABKLING-Zeile, T278/T279;
-Optionen cdNum/cdNumRed in Hilfen; Messung 0.9.78 jetzt 5 s/10 s). Bericht ...-0.9.80-bs-cd1-zahl.
+## Stand 29.11.2026 16:50 · Version 0.9.82 (Testversion nur announce/, md5 cef01d3d…)
+download/ = 0.9.72. ANGENOMMEN (Code): 0.9.73–0.9.80; download/ erst nach T274 im Spiel bestanden (Wiederholung 10 s im Kampf noch offen;
+Vorwarnung + Ablauf im Kampf 16:28 belegt). Ungeprüft: 0.9.81 (CDNum Zeitbudget 0,5 ms, Kampf ohne Neulesen geschützter Plätze, T219-Slice),
+0.9.82 (Messprobe BS-CD1 Schritt 1 aus: kostete 2,7–4,7 ms). Bericht ...-0.9.81-0.9.82-leistung-abkling.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Spieltest Nutzer (0.9.80): T274 (Schlachtruf im Kampf auslaufen: Vorwarnung, Ablauf, alle 10 s) + T279 (Abklingzahlen) + Buffleiste.
+1. Nächster Upload: LEISTUNG ACTIONBAR_UPDATE_COOLDOWN < 1 ms? ABKLING Durchsicht max <= ~0,6 ms? Sonst weiter senken.
+2. Spieltest Nutzer: T274 Wiederholung (Schlachtruf im Kampf auslaufen, >10 s nicht neu wirken), T279 inkl. Blizzard-Ziffern-Option einmal an.
    Danach höchste angenommene Version -> download/ (prom.sh).
-2. ABKLING-Zeilen auswerten (Abweichung, Kosten <= 1 ms?, Blizzard-CVar countdownForCooldowns -> evtl. exakter Weg, Nutzer-Entscheid).
 3. T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, Prüfliste von Hand, T149.
 
 ## Offen beim Nutzer
