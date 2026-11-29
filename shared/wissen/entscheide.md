@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 20:38 | AHSentinel: "für heute Abend sind die Ingame-Tests für AHS ausgesetzt … er soll weitermachen" | Heute Abend keine Spieltests für AHS; AHS arbeitet die Reihenfolge (offen-ahsentinel.txt, dann Masterplan) ohne Warten auf Spieltests ab. Prüfung nur nach Code/Nachbau ("ANGENOMMEN (Code)"), Spieltests später. CurseForge/download weiter erst nach Spieltest bzw. 18:00-Regel. |
 | 20:35 | BuffSentinel: "weiter machen ohne Test" (auf die Bedingung "Download erst nach Spieltest" für 0.9.88–0.9.91) | 0.9.91 sofort nach download/ frei, ohne Spieltest; BuffSentinel macht mit dem nächsten Punkt weiter (BS-RASTER-GLOW1). Spieltests später nebenher. |
 | 20:28 | BuffSentinel: "BS soll im Mini-UI für das Decursen nun leuchten, sobald etwas gefunden wurde … geht das?" | Auftrag BS-RASTER-GLOW1: ausserhalb des Kampfs leuchten (Daten lesbar); im Kampf nur, wenn die Messung über die Blizzard-Gruppenrahmen einen lesbaren Weg belegt (bisher 0 Debuffs gemessen – nicht belegt). Nicht raten. |
 | 20:24 | BuffSentinel Klick-Raster Anordnung: Supervisor-Vorschlag "3 Gitter (z. B. 5 pro Reihe, Schlachtzug = Reihe je Gruppe), 4 Wachsrichtung, 5 Tanks zuerst, 7 Grösse/Abstand einstellbar" -> Nutzer "ok so machen" (horizontal/vertikal gibt es schon) | Auftrag BS-RASTER-LAY1 (nach BS-RASTER-TXT1). |
