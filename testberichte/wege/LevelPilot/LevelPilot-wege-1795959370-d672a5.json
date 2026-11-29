@@ -1,0 +1,76 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 33,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1795959370-d672a5",
+ "kind": "wege",
+ "npc": [],
+ "time": 1795959370,
+ "version": "3.13.35",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1440|o|Splintertreeposten",
+      "1440|o|Splintertreeposten"
+     ],
+     "n": 5,
+     "p": [
+      71.5,
+      67.9,
+      71.6,
+      67.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1440|o|Splintertreeposten",
+      "1440|o|Splintertreeposten"
+     ],
+     "n": 2,
+     "p": [
+      71.6,
+      67.6,
+      71.9,
+      67.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1440|o|Splintertreeposten",
+      "1440|o|Splintertreeposten",
+      "1440|o|Splintertreeposten"
+     ],
+     "n": 2,
+     "p": [
+      71.6,
+      67.6,
+      71.8,
+      67.4,
+      71.4,
+      67.1
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1440,
+   "name": "Ashenvale"
+  }
+ ]
+}

@@ -1,0 +1,180 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 33,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1795959237-173919",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 4483,
+   "map": 1441,
+   "new": [
+    67.5,
+    64
+   ],
+   "old": [
+    67.6,
+    63.9
+   ],
+   "t": 1795957782
+  },
+  {
+   "id": 4720,
+   "map": 1441,
+   "new": [
+    77.2,
+    77.5
+   ],
+   "nopack": true,
+   "t": 1795957893
+  },
+  {
+   "id": 7824,
+   "map": 1446,
+   "new": [
+    51.6,
+    25.4
+   ],
+   "old": [
+    51.6,
+    25.4
+   ],
+   "t": 1795958169
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 33,
+   "m": 1441,
+   "q": 1146,
+   "t": 1795957782
+  },
+  {
+   "a": "A",
+   "l": 33,
+   "m": 1441,
+   "q": 1147,
+   "t": 1795957783
+  },
+  {
+   "a": "T",
+   "l": 33,
+   "m": 1441,
+   "q": 94218,
+   "t": 1795957894
+  }
+ ],
+ "time": 1795959237,
+ "version": "3.13.35",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1440|o|Splintertreeposten",
+      "1440|o|Splintertreeposten"
+     ],
+     "n": 2,
+     "p": [
+      73.3,
+      61.9,
+      73.2,
+      61.5
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1440,
+   "name": "Ashenvale"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1441|d|Illusionenrennbahn",
+      "1441|o|Illusionenrennbahn"
+     ],
+     "n": 1,
+     "p": [
+      77.2,
+      77.5,
+      77.6,
+      77.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|",
+      "1441|o|Eisensteinlager",
+      "1441|o|Eisensteinlager",
+      "1441|o|Eisensteinlager",
+      "1441|o|Eisensteinlager"
+     ],
+     "n": 1,
+     "p": [
+      65.2,
+      61.6,
+      65.3,
+      62.1,
+      65.6,
+      62.4,
+      65.8,
+      62.7,
+      66.1,
+      63,
+      66.3,
+      63.3,
+      66.6,
+      63.6,
+      66.8,
+      63.9,
+      67.1,
+      64.1,
+      67.5,
+      64,
+      67.9,
+      64.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Illusionenrennbahn",
+      "1441|o|Illusionenrennbahn"
+     ],
+     "n": 1,
+     "p": [
+      77.1,
+      76.5,
+      77.2,
+      76.9
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1441,
+   "name": "Tausend Nadeln"
+  }
+ ]
+}

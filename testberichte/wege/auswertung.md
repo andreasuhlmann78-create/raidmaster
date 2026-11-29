@@ -271,9 +271,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ashenvale (1440)
 
-- Wegstücke 457, Knoten 515, zusammenhängende Teile 13
+- Wegstücke 461, Knoten 516, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 246 Knoten, Bereich 43–77 / 58–77
+  - Teil 1: 247 Knoten, Bereich 43–77 / 58–77
   - Teil 2: 61 Knoten, Bereich 10–16 / 15–35
   - Teil 3: 56 Knoten, Bereich 14–27 / 30–44
   - Teil 4: 50 Knoten, Bereich 33–41 / 30–37
@@ -286,10 +286,11 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1138, Knoten 1755, zusammenhängende Teile 2
+- Wegstücke 1141, Knoten 1761, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1751 Knoten, Bereich 10–89 / 18–98
+  - Teil 1: 1756 Knoten, Bereich 10–89 / 18–98
   - Teil 2: 4 Knoten, Bereich 26–26 / 31–33
+  - Teil 3: 1 Knoten, Bereich 78–78 / 78–78
 - **Widerspruch:** gesperrt (FEST) bei 40.9,35.4, aber 19× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -345,7 +346,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2087, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2089, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1062,3 +1063,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 5087 | 1445 | 36.5,30.8 -> 36.5,30.9 | 0.1 % | klein |
 | 10941 | 1441 | 21.4,32.6 -> 21.5,32.6 | 0.1 % | klein |
 | 11899 | 1445 | 35.6,31.9 -> 35.6,31.8 | 0.1 % | klein |
+| 4483 | 1441 | 67.6,63.9 -> 67.5,64.0 | 0.1 % | klein |
+| 4720 | 1441 | kein Ort im Datenpaket -> 77.2,77.5 | - | fehlt im Datenpaket |
+| 7824 | 1446 | 51.6,25.4 -> 51.6,25.4 | 0.0 % | klein |
+| 257315 | 1440 | kein Ort im Datenpaket -> 60.3,72.6 | - | fehlt im Datenpaket |
