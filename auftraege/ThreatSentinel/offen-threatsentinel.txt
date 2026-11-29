@@ -669,3 +669,23 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     AUFTRAG: 2.5.33 nach download/ (Messung soll bei allen Mitspielern laufen). Dann Daten sammeln (Nutzer/Offiziere spielen normal).
 >>> 2.5.33 in download/ – Supervisor 29.11. 08:45: GEPRÜFT. download/ThreatSentinel-2.5.33.zip md5 7b654d75… = announce, Addon-Prüfung grün.
     Auftrag "2.5.33 nach download/" ERLEDIGT. Weiter: TS-M1-c Daten sammeln (Nutzer/Offiziere spielen normal, danach Upload).
+
+>>> AUSWERTUNG Daten TS-M1-c – Supervisor 29.11. 09:35 (Daten-Repo, Upload 09:09 Rechner des Nutzers; andere Rechner noch 2.5.31)
+    2.5.33 läuft fehlerfrei: 37 Kämpfe gezählt, 20 im Ringpuffer (08:43–09:08), errors 0, blocked 0, Kosten je Messung max 0,14 ms
+    (m1.cost max über alle Versionen 0,28 ms). Zugriff gleich: "1.60.1 · Build 71139 sit=l det=g", keine ZUGRIFF-GEÄNDERT-Zeile.
+    Lage (Zähler "?-G-W" = 37/36/36/1/33/4/0), alle Mob-Art n (normal), Klasse Krieger, draussen:
+    - Stufe (UnitThreatSituation Spieler+Mob) lesbar 36/37; UnitDetailedThreatSituation geschützt 36/37 (wie M1-b).
+    - 1 Kampf ohne Bezug (sit=nil): 08:59, Wiederholung griff (gemessen 4,5 s nach Kampfbeginn), Mob "erste", sitP lesbar ->
+      der Spieler hatte Bedrohung, aber auf keinem Mob mit Plakette. Verdacht, zu messen (Mob ausserhalb der Plaketten-Reichweite).
+    - NEU: "Ziel des Mobs ist ich" (UnitIsUnit(<mob>target, player), Messung.lua Z. 290) draussen LESBAR: 37/37 (ja 33, nein 4, geschützt 0).
+      Gegenprobe aus 2.5.31-Daten: Rechner Offizier A (Priester, Instanz 90): 15/19 geschützt, 4 nein; Rechner B (Druide, draussen): 20/20 lesbar.
+      -> Verdacht, zu messen: in Instanzen geschützt, in der offenen Welt lesbar. Mit 2.5.33 in einer Instanz bestätigen (Ziel TS-M1-c).
+
+>>> BEFUND TS-M1-LAGE1 (MITTEL, neu 29.11. 09:35) – Lage "Gruppe" ist falsch: allein zählt als G
+    Messung.lua Z. 380–381 zählt ns.groupUnits; das enthält immer "player" (Core.lua Z. 11 ns.groupUnits = { "player" }, Z. 919). group ist
+    deshalb allein = 1 -> LageKey Z. 436 "(f.group or 0) > 0 and G" -> nie "S". Beleg: alle 20 Kämpfe heute group=1, Lage ?-G-W, obwohl allein.
+    Auftrag: Gruppe = Mitspieler ohne Spieler und ohne Begleiter (z. B. Einheiten ohne "player"/"pet", oder GetNumGroupMembers() > 1, geschützt
+    -> "?"); die schon gezählten Lagen "?-G-W" in "?-S-W" umbuchen nur, wenn belegbar (Kämpfe mit group=1) – sonst Zähler mit Versionsvermerk neu
+    beginnen. Nachbau: allein -> S, mit 1 Mitspieler -> G, Schlachtzug -> R. Anzeige unverändert (Entscheid 28.11. 14:00).
+    Hinweis (kein Befund): Rolle "?" bei Krieger ausserhalb Verteidigungshaltung ohne zugewiesene Rolle (Core.lua ns:MyRole Z. 944–954) –
+    für das Ziel "Tank in Instanz" reicht Verteidigungshaltung (-> TANK); DD-Krieger bleiben "?" – bitte im Bericht sagen, ob das gewollt ist.
