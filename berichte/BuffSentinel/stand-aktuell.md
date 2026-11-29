@@ -1,7 +1,7 @@
 # BuffSentinel – Stand der Sitzung
 
 ## Stand 29.11.2026 18:47 · Version 0.9.85 (Testversion nur announce/, md5 84ad2c40…)
-download/ = 0.9.83 (angenommen, T274 bestanden, 18:4x per prom.sh). ANGENOMMEN (Code): bis 0.9.83.
+download/ = 0.9.83 (angenommen, T274 bestanden, 18:37 per prom.sh). ANGENOMMEN (Code): bis 0.9.83.
 Ungeprüft: 0.9.84 (BS-TIMER1-REP0: Wiederholung Standard aus, T273 rep0, T219/T223 Slice), 0.9.85 (BS-TIMER1-ZIEL1: UNIT_SPELLCAST_SENT-Ziel,
 Einzelziel-Buff nur bei Ziel ich, ZAEHLER Ziel-Zählung, T281). Bericht ...-1844-0.9.83-download-0.9.84-0.9.85.
 
