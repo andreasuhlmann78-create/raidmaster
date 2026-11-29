@@ -984,3 +984,14 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     AUFTRAG BS-TIMER1-REP0 (niedrig): Wiederholung nach dem Ablauf im Standard AUS (Option "wiederholen alle … s" bleibt, Standard 0 = aus);
         Vorwarnung 1× und Ablauf 1× bleiben (Ton "bufftimer"). Bestehende Spieler: nur wer die Wiederholung selbst eingestellt hat, behält sie.
         Nachbau: Standard -> nach Ablauf kein weiterer Ton (vorher FAIL / nachher PASS). Locales, CHANGELOG.
+
+>>> BEFUND BS-TIMER1-ZIEL1 (MITTEL, neu 29.11. 18:40, Frage des Nutzers "werden auch andere Klassen berücksichtigt?")
+    Der Zähler gilt klassenunabhängig für EIGENE überwachte Buffs (T.Tracked, Dauer aus eigener Aura src "player") – gut.
+    Lücke (Code 0.9.83 belegt): Display.lua Z. 1354 -> Timer.lua Z. 119 T:OnCast(spellID) startet den Zähler bei JEDEM eigenen Zauber mit dieser ID,
+    ohne Ziel. Wirkt ein Priester/Magier/Druide/Paladin einen EINZELZIEL-Buff (z. B. Seelenstärke, Arkane Intelligenz, Mal der Wildnis, Segen) im
+    Kampf auf einen MITSPIELER, setzt BuffSentinel den EIGENEN Zähler zurück, obwohl der eigene Buff weiterläuft -> eigener Ablauf wird verpasst
+    (Zähler zeigt volle Zeit, Vorwarnung/Ablauf kommen zu spät). Schlachtruf (Gruppe inkl. selbst) und reine Selbstbuffs sind nicht betroffen.
+    Auftrag: 1) Messen (nur lesen), ob das Ziel des eigenen Zaubers im Kampf lesbar ist (UNIT_SPELLCAST_SENT target, UnitIsUnit("target","player"),
+    Ziel-GUID; geschützt/lesbar je Kampf zählen). 2) Lesbar -> Zähler nur bei Ziel = ich (oder Gruppenzauber). Geschützt -> für Einzelziel-Buffs, die
+    auch auf andere gehen können, im Kampf KEINEN Zähler starten/zurücksetzen (nicht raten), reine Selbst-/Gruppenbuffs weiter. Nachbau: Seelenstärke auf
+    Mitspieler im Kampf -> eigener Zähler unverändert (vorher FAIL / nachher PASS). Kein Hindernis für 0.9.83 -> download/ (Krieger nicht betroffen).
