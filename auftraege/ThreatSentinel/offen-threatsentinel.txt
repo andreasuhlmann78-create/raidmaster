@@ -691,3 +691,10 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     für das Ziel "Tank in Instanz" reicht Verteidigungshaltung (-> TANK); DD-Krieger bleiben "?" – bitte im Bericht sagen, ob das gewollt ist.
     >>> Nachtrag 09:40: Der Nutzer bestätigt "ich bin alleine unterwegs" -> TS-M1-LAGE1 BELEGT: alle 37 Kämpfe heute waren allein (gehören zu ?-S-W).
         Umbuchen ist damit belegt: die 37 Kämpfe dieser Rechner-Daten von ?-G-W nach ?-S-W (nur Kämpfe mit group=1).
+
+>>> 2.5.34 (TS-M1-LAGE1) – Supervisor 29.11. 09:55: ANGENOMMEN. addon_check OK, keine WARNUNG. Geändert gegen 2.5.33 nur Messung.lua,
+    TestRoutineTU.lua, Core.lua (nur Versionsnummer) – Anzeige unberührt (Entscheid 28.11. 14:00). Code geprüft: Messung.lua Z. 417–418
+    Mitspieler = GetNumGroupMembers − 1 (allein 0), geschützt -> "?"; Lage Z. 483 S/G/R/?; Umbuchung nur der Kämpfe im Ringpuffer, Altsumme
+    in m1.lagenAlt mit Vermerk – richtig, nichts geraten. Rolle "D" nur für Klassen ohne Heilung – einverstanden.
+    Die 17 übrigen Kämpfe (lagenAlt) bucht die Prüf-Sitzung bei der Auswertung als ?-S-W (Nutzer 09:40: allein) – kein Auftrag ans Addon.
+    AUFTRAG: 2.5.34 nach download/ (DL-ABN), 2.5.33 dort entfernen. Danach weiter Daten sammeln (Instanz-Kämpfe fehlen).

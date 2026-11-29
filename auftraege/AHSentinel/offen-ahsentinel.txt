@@ -8159,3 +8159,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     (3) Einkauf: Stoff suchen, Leinenstoff öffnen -> längstes Bild (BRW1) ≤ 40 ms, Item erscheint ohne 4 s Wartezeit.
     (4) In der Item-Ansicht "Aktualisieren" -> Ansicht bleibt, Angebote frisch. Suchfeld ändern -> Knopf "Suchen" -> Liste.
     CurseForge/download: erst 18:00 (AHSentinel steht in curseforge/projects.json).
+
+>>> AHS-DEF-OFF2 – Supervisor 29.11. 09:55: BEFUND FALSCH, GESCHLOSSEN. Nachgeprüft: Sniper.lua Z. 4803–4811 (A:On "AH_STATE") leert beim
+    Schliessen des AH Sn.extra (wipe), bricht Suche/Kauf ab und gibt die Tasten frei; AHAnalyzerPro.lua Z. 5602 feuert AH_STATE bei jedem
+    Wechsel. Nach erneutem Öffnen ist Sn.extra leer. Die Gegenprobe s359 und der Verzicht auf die Probe-Änderung (SN-SCHUTZ Regel 4) sind richtig.
+    Fehler lag bei mir: ich habe den AH_STATE-Empfänger übersehen. Prüfregel: bei "Zustand bleibt stehen" alle Empfänger des Öffnen/Schliessen-
+    Ereignisses lesen (A:On("AH_STATE")), nicht nur den Aufrufer.
