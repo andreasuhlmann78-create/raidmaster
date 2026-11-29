@@ -891,3 +891,25 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Leistung: kein OnUpdate je Knopf; ein gemeinsamer Ticker (z. B. 0,1–0,2 s) nur solange eine Abklingzeit läuft; ≤ 1 ms je Bild bei 72 Knöpfen.
     Tests: Nachbau (Zauber mit 2 min, GCD ignoriert, Gegenstand, Ablauf -> Zahl weg, Anzahl bleibt, Option aus), Gegenproben rot. Locales, CHANGELOG.
     Reihenfolge: NACH BS-TIMER1-WARN1 (HOCH). Messung (Schritt 1) darf in dieselbe Version wie WARN1.
+
+>>> 0.9.77 + 0.9.78 + 0.9.79 – Supervisor 29.11. 16:00: ANGENOMMEN (Code), addon_check 0.9.79 OK (0 WARNUNG).
+    0.9.77 WARN1: Ursache als Mechanismus belegt (5-s-Zone lag ausserhalb des Kampfs, dort lief kein Ticker); Ticker ausserhalb nur bis zur
+    Vorwarnung, Ablauf ausserhalb still, im nächsten Kampf sofort "Ablauf"; ZAEHLER mit Messwerten. Richtig.
+    0.9.78 BS-CD1 Schritt 1: nur lesen, gedrosselt, hooksecurefunc nur zählen, keine Namen/IDs. Richtig.
+    0.9.79 EndDrags vor/nach der Sperre – Hinweis 13:40 ERLEDIGT (im Spiel nicht gemessen, vorbeugend).
+
+>>> DATEN 0.9.79 – Supervisor 29.11. 16:00 (Upload 15:27, Krieger L33, 19 Kämpfe mit ZAEHLER 15:09–15:26; Fehler 0)
+    WARN1: ZAEHLER-Messwerte kommen an (Rest beim Kampfbeginn 22,7–171,5 s, erster Takt 0–150 ms; bei Start durch Zauber erster Takt
+    = Zeit bis zum Zauber). "Vorwarnungen ausserhalb 1" im Kampf 15:12 -> Vorwarnung ausserhalb des Kampfs im Spiel BELEGT. Ablauf IM Kampf kam in
+    diesen Kämpfen nicht vor (kleinster Rest 22,7 s) -> Vorwarnung im Kampf, Ablauf im Kampf, Wiederholung alle 10 s weiter OFFEN (T274).
+    BS-CD1 SCHRITT 1 – ERGEBNIS (6 Kämpfe mit aktionCD, 4 mit aktionCDaus):
+    - AUSSERHALB des Kampfs alles lesbar: Aktion 1360/1360, Zauber 976/976, Gegenstand 224/224, Rahmen SetCooldown lesbar 2; "läuft" 6 belegt.
+    - IM KAMPF: Zauber-Abklingzeit GESCHÜTZT 4636/4636 (C_Spell/GetSpellCooldown). Aktion (GetActionCooldown) geschützt 5472, lesbar 988
+      (Anteil = etwa die Gegenstands-Plätze, "läuft" 0). Gegenstand lesbar 1054 ("läuft" 0 – kein Trank mit laufender Abklingzeit gemessen).
+      Blizzards eigener Rahmen bekommt im Kampf geschützte Werte (SetCooldown geschützt 2482).
+    -> Zahl für ZAUBER im Kampf NICHT direkt lesbar. Nicht raten: Entscheid des Nutzers nötig (Frage 29.11. 16:00 gestellt). Möglicher Weg (nur mit
+       Entscheid): wie BS-TIMER1 – Dauer der Abklingzeit ausserhalb des Kampfs messen (lesbar), im Kampf beim eigenen Zauber (ID lesbar) selbst
+       zählen, als "geschätzt" gekennzeichnet; Grenzen: Zurücksetzen durch Talente/Fähigkeiten, Abklingzeit-Verkürzung im Kampf. Gegenstände:
+       vermutlich direkt lesbar, mit laufendem Trank im Kampf zu bestätigen.
+    HINWEIS Leistung: Messprobe im Kampf max 2,75 ms (alle 0,5 s) – für die Messung tragbar, darf so NICHT in die Anzeige (Ziel ≤ 1 ms/Bild).
+    Messung nach Entscheid wieder auf "selten" bzw. aus.
