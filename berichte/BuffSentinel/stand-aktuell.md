@@ -1,18 +1,15 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 08:29 · Version 0.9.72 (in download/, angenommen, md5 7ab1897f…)
-download/ = 0.9.72 (angenommen 29.11. 08:35, md5 7ab1897f…). 0.9.72: BS-RASTER1-ON – Klick-Raster Standard EIN (Forever, Reinigungsklassen; nil = an,
-eigene Wahl foreverGridSet bleibt; Umstellung MigrateRasterOn), Chatzeile einmal. In download/ seit 29.11. 08:36 (Offizier A bekommt es über den Uploader).
-Bericht 2026-11-29 …-0.9.72-bs-raster1-on.txt.
+## Stand 29.11.2026 11:00 · Version 0.9.73 (Testversion nur announce/, md5 c33fc466…)
+download/ = 0.9.72 (angenommen). 0.9.73: BS-TIMER1 Schritt 2 – Buff-Zähler im Kampf (Timer.lua: Start bei eigenem Zauber mit gemessener Dauer
+gdb.timerDur, Warnung 5 s, Wiederholung 10 s, Tod setzt zurück, Ticker nur im Kampf), T273/T274. Bericht 2026-11-29 …-0.9.73-bs-timer1-zaehler.txt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. T270 im Spiel (Offizier A, Priester, Gruppe, bannbarer Debuff) – Nutzer meldet; dann blizzMax/cast-Messung auswerten.
+1. Prüfung 0.9.73; nach ANGENOMMEN: prom.sh 0.9.73. T274 im Spiel (Krieger, Schlachtruf). T270 (Offizier A).
 2. T270 im Spiel (Nutzer, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
-2b. BS-TIMER1: Messung "cast" (Zauber-ID im Kampf lesbar?) + buffDur aus Daten auswerten; NUR wenn lesbar: Schritt 2 (Zähler, Symbol wie echter
-   Buff, Meldung bei Ablauf + Wiederholung, Tooltip "geschätzt", Tod setzt zurück, ≤1 ms, Tests + Gegenprobe, Ingametest Krieger).
 3. (erledigt in 0.9.72: Standard EIN, vorgezogen auf Entscheid 22:15)
 4. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
 5. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
