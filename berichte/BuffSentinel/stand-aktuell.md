@@ -1,7 +1,7 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 22:26 · Version 0.9.96 (in download/, angenommen 22:20)
-download/ = 0.9.96 (= neueste Version). Keine offenen Aufträge. Wecker: alle 15 min ins Repo bis 23:45 (send_later, Nutzer 20:42).
+## Stand 29.11.2026 23:48 · Version 0.9.96 (in download/, angenommen 22:20)
+download/ = 0.9.96 (= neueste Version). Keine offenen Aufträge. Wecker (Nutzer 20:42) beendet: letzter Blick 23:48.
 
 ## Gerade in Arbeit
 Nichts angefangen.
