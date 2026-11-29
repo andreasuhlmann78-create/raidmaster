@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-11-29T14:29:02Z (Commit fe6011f), Server: Alpine Vanguard
+Geprüft: 2026-11-29T14:30:41Z (Commit ecc5359), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -23,7 +23,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 25 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.1.md | #barrow-taktik | 100 % | 25 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 25 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.79.md | #buffsentinel | 100 % | 35 Min. |
+| ✅ ok | buffsentinel__buffsentinel-0.9.79.md | #buffsentinel | 100 % | 37 Min. |
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 17 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.66.md | #guildsentinel | 100 % | 2 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.1.md | #hyjal-taktik | 100 % | 25 Tage |
