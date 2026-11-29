@@ -1,0 +1,29 @@
+AHSentinel 0.65.447 – AHS-MR4-T + AHS-SP-MENGE (Masterplan 2b, ohne Sniper-Dateien) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Waves.lua, UI_Profit.lua, 10 Locales (+ Version/CHANGELOG).
+
+1) AHS-MR4-T (MITTEL, "Marktrichtung je Stufe: noch zu wenig Daten (0 von 5 Tagen)" trotz Wochen Scans)
+   BELEGT aus den Spieldaten 29.11. 20:22: db.ma4log ist LEER – es war noch NIE ein Stufenband belegt (W:LogBands schreibt nur belegte Bänder).
+   Code: die Stufe kam nur aus GetItemInfo (W:ReqLevel). Ohne Item-Cache liefert es nil -> Item ohne Band. W:LevelBands rechnet EINMAL je Tag
+   (meist direkt nach dem Login, Cache kalt) und behält das Ergebnis bis Mitternacht.
+   Dass genau das im Spiel die Ursache ist: VERDACHT, zu messen – dafür neue Protokollzeile "MA4 Stufenbänder: n Items, ohne Stufe m (x %)".
+   Änderung (Waves.lua): gelesene Stufen in db.reqLevel (0 = keine Stufe; nicht während der Testroutine), fehlende per A:RequestItemInfo
+   (höchstens 300 je Rechnung), fehlt mehr als 10 % die Stufe -> Ergebnis gilt nur 10 Min., dann neu; ins Tageslog erst bei vollständiger Rechnung.
+   Nachbau s367: 60 Items Stufe 10, 8 Tage Preise, kalter Cache (nur 5 bekannt, Naht A.apiOverride): "ohne Stufe 55 von 60" -> nicht belegt,
+   Wiederholung geplant; Cache warm, nach 601 s: Band 1–25 belegt, 8 Tage, 60 Items; Stufe gespeichert und ohne GetItemInfo lesbar.
+2) AHS-SP-MENGE (MITTEL, "Menge × Gewinn/Stück ≠ Gewinn gesamt")
+   BELEGT (AHAnalyzerPro.lua A:VendorDeals): Menge = Σ Stück der Preisstufen UNTER dem Händlerpreis (der Verdacht "Menge zählt alle Angebote" trifft
+   NICHT zu), Gewinn gesamt = Σ (Händler − Stufenpreis) × Stück, Gewinn/Stück = Händler − günstigstes Stück (= BESTES Stück). Teurere Stufen
+   bringen weniger -> Menge × bestes ≥ Summe (z. B. Beulenhammer 20 × 9c = 1s80 > 1s56).
+   Änderung (UI_Profit.lua): im Händler-Modus Spalte "Gewinn/St. max" mit Erklärung; Zeilen-Tooltip "x Stück unter dem Händlerpreis, Gewinn je
+   Stück a bis b, zusammen y" + bis 6 Preisstufen "n × Preis -> je Gewinn". Rechnung selbst unverändert.
+   Nachbau s368 (gemischte Preise 1×1s00, 5×1s20, 3×1s30, 2×1s60, Händler 1s50): Menge 9, Gewinn gesamt 260 = 50 + 150 + 60, max 50; je Zeile
+   Σ Stück = Menge und Σ Gewinn = Gewinn gesamt; Tooltip nennt Spanne und Summe.
+TESTS: FULL 0.65.447: 400 PASS / 44 FAIL gegen 0.65.446 (42): neu rot s341_ovf1_format und s43_testroutine_server.
+  - s341 (Regel AHS-OVF1): Waves.lua nutzt jetzt string.format (MA4-Zeile) -> "local string = A.SafeString or string" ergänzt, danach PASS.
+  - s43 T126 (längste Scan-Portion 18,9 ms > 16, mit Speicherbereinigung): Zeitschwankung, nicht durch 0.65.447 – Wiederholung 0.65.447 PASS,
+    dieselbe Wiederholung auf 0.65.446 FAIL (18,2 ms). Gemeldet, nicht verändert.
+  Nach der OVF1-Ergänzung nochmals: s341, s43, s367, s243_mr4_lage, s241_mr11_scan_hint, s42_testroutine_auto alle PASS. Damit 42 rot wie 0.65.446.
+  addon_check AHSentinel-0.65.447.zip: OK (0 WARNUNG).
+Weiter (heute ohne Sniper): 26 rote Tests [?] messen, dann Masterplan 2b (TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, …).
