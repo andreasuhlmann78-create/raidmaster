@@ -8114,3 +8114,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     4. Im Zweifel nicht ändern, sondern messen und fragen.
     Supervisor prüft 2a–2c bei jeder Annahme; fehlt die Zeile oder ist der Takt schlechter: ABGELEHNT.
     Laufende Aufträge BRW1 (Einkauf), BUY-WAIT1, SN-WAE1, DEF-OFF1 berühren den Sniper-Weg -> alle unter SN-SCHUTZ.
+
+>>> BEFUND AHS-BUY-NAV1 MITTEL – Bilder + Aussage Nutzer 29.11. 08:22–08:24 (0.65.441, Sniper und Wächter aus), Supervisor 08:28:
+    Einkauf: Suche (Rüstung, ab Stufe 47, Grün–Episch) -> Liste 1/98; Klick auf ein Item -> Item-Ansicht (z. B. Schwadroneursarmschienen).
+    Klickt der Spieler dort wieder auf "Suchen", springt AHS zurück auf die Ergebnisliste der ursprünglichen Suche (Nutzer: "springt ein
+    Fenster zurück"). Erwartung des Nutzers (Frage gestellt, Antwort folgt): "Suchen" in der Item-Ansicht soll dieses Item neu suchen
+    (Angebote frisch, wie "Aktualisieren") statt die Ansicht zu verlassen – ENTSCHEID DES NUTZERS ABWARTEN, dann umsetzen. Nicht HOCH.
+    Dazu im selben Bild wieder AHS-BUY-WAIT1 (b): "Angebote werden geladen …" und gleichzeitig "Keine Angebote." in der Liste.
+    Tooltip Zornprankenschultern nachgerechnet: Entzauberwert 74s86 − Marktwert (Scan) 87s70 × 0,95 = 83s32 -> −8s46 – geht auf.
