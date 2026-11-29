@@ -1,0 +1,16 @@
+BuffSentinel – 0.9.93 nach download/ + 0.9.94 (BS-RASTER-GLOW1 B, Entscheid 20:45) · umgesetzt, zur Prüfung
+1) 0.9.93 -> download/ (ANGENOMMEN 20:45; Entscheid 20:35 ohne Spieltest): prom.sh, md5 ec3bd4ed… = Anhang, 0.9.91 entfernt, README-Link,
+   addon_check OK.
+2) 0.9.94 (Dispel.lua, Core.lua, Locales), md5 e3278d8698368176027f76b9dfc8f1c0:
+   - BS.PlateDebuff(unit): C_NamePlate.GetNamePlateForUnit(unit) -> Aura-Behälter (UnitFrame.BuffFrame / AurasFrame / aurasFrame) -> Kinder:
+     IsShown geschützt -> "secret"; gezeigt und nicht als Buff ausgewiesen (isBuff ~= true, filter ~= "HELPFUL") -> "yes"; sonst "no";
+     Plakette/Behälter fehlt -> "none". Selbstprüfend: nur "yes" lässt leuchten.
+   - RefreshDispel im Kampf (Forever): Probe aller Raster-Einheiten höchstens 1×/s (BS:PlateProbe), Knopf leuchtet pulsierend in neutraler
+     Farbe (Art nicht lesbar -> nicht geraten), sonst aus. Nur Bild (CellGlow: Textur + Animation), keine Attribute.
+   - Zählung je Kampf (Kampfbeginn neu, Kampfende Zeile RASTER): Proben, Leuchten durch Plakette, verworfen (geschützt), keine Plakette/kein
+     Behälter/kein Symbol, max ms je Probe.
+   VERDACHT, ZU MESSEN: ob GetNamePlateForUnit("partyN"/"raidN") die Plakette liefert und ob die befreundete Plakette Debuffs im Behälter zeigt;
+   ob Kinder ohne isBuff-Kennzeichen auch eigene Buffs sein können (dann Fehl-Leuchten) – Spieltest Offizier A mit Zeile RASTER/plaketten.
+TESTS: T289 neu (lesbar -> leuchtet; geschützt / keine Plakette / nur Buff -> nicht; Drosselung 1×/s; Zählung 2/1/2 bei 5 Proben; Zeile).
+Gegenproben je rot: geschützt als Fund -> glow,count,line; Buff-Kennzeichen ignoriert -> glow,count,line; Drosselung weg -> throttle,count,line.
+Nachbau 8/8 PASS, addon_check OK.
