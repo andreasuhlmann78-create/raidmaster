@@ -1030,3 +1030,15 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
         type "item" mit "bag slot" (bzw. "item" = Item-ID/Name), Attribute ausserhalb der Sperre. Messung bleibt Pflicht (Addon-Knopf statt Blizzard-Tasche),
         sollte aber bestehen. Nach dem Wechsel liegen die Teile in anderen Taschenplätzen -> Attribute erst ausserhalb der Sperre neu setzen; im Kampf daher
         "item"-Attribut per Item-ID statt Taschenplatz verwenden, damit ein zweiter Wechsel im selben Kampf trifft (im Nachbau belegen).
+
+>>> 0.9.83 in download/ – Supervisor 29.11. 19:25: GEPRÜFT, md5 025ca818… = announce. ERLEDIGT.
+>>> 0.9.84 (REP0) + 0.9.85 (ZIEL1) + 0.9.86 (KRIEGER1) + 0.9.87 (WAFFE1) – Supervisor 29.11. 19:25: ANGENOMMEN (Code), addon_check 0.9.87 OK (0 WARNUNG).
+    - REP0: Standard keine Wiederholung, eigene Einstellung bleibt. Richtig.
+    - ZIEL1: Ziel aus UNIT_SPELLCAST_SENT je castGUID, Einzelziel-Buff nur bei "ich", sonst Zähler unverändert (nicht raten). Richtig. Zu messen: Ziel im
+      Kampf lesbar? (ZAEHLER "Ziel ich/andere/geschützt").
+    - KRIEGER1: Gegenstands-IDs und Waffenart mit Quelle belegt; Grundsatz "nur mit Vorrat/aufgetragen" für alle Klassen; Blutrausch/Berserkerwut nicht in
+      die Leiste (Vorschlag übernommen). Richtig. Hinweis: Schurke verliert damit den Alarm "kein Gift in den Taschen" – entspricht dem Entscheid 18:49.
+    - WAFFE1: Abweichung "Messung und Bau in einer Version" EINVERSTANDEN (Satz-Knopf ist der Messknopf). Makro "/equipslot <Platz> item:<ID>":
+      Verdacht, zu messen, ob /equipslot die Form item:<ID> in Forever annimmt (Zeile WAFFE "gewechselt"/"keine Änderung").
+    SPIELTEST (Nutzer, 0.9.87): T284 – zwei Sätze per Rechtsklick speichern (z. B. Zweihand / Einhand+Schild), ausserhalb und IM Kampf wechseln, auch
+    zweimal im selben Kampf; Krieger-Waffenfeld mit Wetzstein in der Tasche (rot -> Klick trägt auf -> Restzeit). Danach Upload (Zeilen WAFFE, ZAEHLER).

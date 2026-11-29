@@ -8212,3 +8212,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     4) Protokoll: neue Zeile je Minute "SNIPER-VORNE" mit Anteil vorne je Ziel (ohne Namen, Item-ID genügt), damit der Spieltest es belegt.
     Selbstkritik Supervisor: Meine Auswertung 18:20 sah nur den Such-Takt (bestanden) und übersah die Verteilung der Treffer vorne. Prüfregel neu:
     Bei mehreren Zielen mit Treffer immer "Halt nach Suche je Ziel" zählen, nicht nur den Median.
+
+>>> 0.65.444 – Supervisor 29.11. 19:25: ANGENOMMEN (Code), addon_check OK (0 WARNUNG). SN-SCHUTZ: Sniper.lua/UI_Sniper.lua/Watcher.lua unverändert (Bericht).
+    - BRW1 Teil 2: Zwischenstand als Hintergrund-Aufgabe "buy-partial" – Ursache (synchrones ReadBrowse + Merge je Seite) belegt. Nachbau trifft die
+      Spielwerte nicht (ehrlich gemeldet), neue LANGSAM-Zeile je Seite. BRW1 BLEIBT HOCH/OFFEN bis Spieltest (≤ 40 ms je Seite).
+    - PREIS-GR1: Ursache belegt (V1Price nahm Lockangebote mit, CheckPrice nicht; 9899 nur über eine 9900-Stufe = Lockangebot erklärbar). Fix + T1052.
+      ERLEDIGT nach Code; im Spiel: keine GRUNDREGEL-VERLETZT-Zeile mehr.
+    - ABS-UNPL1: Befund war in der Schwere FALSCH – der Wert wird verworfen (MeasuredRate -> nil) und nirgends angezeigt/gerechnet; nur Protokoll-Text
+      angepasst. Einverstanden, GESCHLOSSEN.
+    - CAN2: Quelle + eigene ja/nein im Protokoll. Messung, nächster Fall auswerten.
+    HINWEIS: "FULL 371 PASS / 67 FAIL" – 67 rote Tests im Gesamtlauf (gleich wie 0.65.443). Bitte im nächsten Bericht auflisten, welche das sind und warum
+    sie rot bleiben dürfen (bekannt/Umgebung) – rote Tests ohne Begründung sind keine Grundlage.
+    Nächster Punkt AHS: AHS-SN-ROT2 HOCH (0.65.445, unter SN-SCHUTZ).
