@@ -979,3 +979,8 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     -> BS-TIMER1-TON1 im Spiel BESTANDEN (Ton hörbar), Zähler-Anzeige im Kampf BESTANDEN (auch Daten 13:54–18:00, "angezeigt ja").
     Noch nicht belegt: Wiederholung alle 10 s nach dem Ablauf im Kampf (in keinem Kampf bisher; Daten-Upload nach dem Test fehlt noch, letzter 18:15).
     Sobald ein Upload ZAEHLER mit "Wiederholung ≥ 1" und "Ton gespielt" zeigt (oder der Nutzer es bestätigt): T274 bestanden -> 0.9.83 nach download/.
+    >>> ENTSCHEID DES NUTZERS 18:35: "muss es aber auch nicht.. 1 mal reicht" -> keine Wiederholung nach dem Ablauf nötig.
+        T274 damit BESTANDEN (Anzeige + Ton im Spiel, Vorwarnung/Ablauf im Kampf belegt). AUFTRAG: 0.9.83 -> download/ (DL-ABN frei).
+    AUFTRAG BS-TIMER1-REP0 (niedrig): Wiederholung nach dem Ablauf im Standard AUS (Option "wiederholen alle … s" bleibt, Standard 0 = aus);
+        Vorwarnung 1× und Ablauf 1× bleiben (Ton "bufftimer"). Bestehende Spieler: nur wer die Wiederholung selbst eingestellt hat, behält sie.
+        Nachbau: Standard -> nach Ablauf kein weiterer Ton (vorher FAIL / nachher PASS). Locales, CHANGELOG.

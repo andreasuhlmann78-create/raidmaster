@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 18:35 | BuffSentinel Buff-Zähler: "muss es aber auch nicht.. 1 mal reicht" (Frage: Ton alle 10 s nach dem Ablauf wiederholen?) | Wiederholung nach dem Ablauf ENTFÄLLT als Standard (ÜBERHOLT: Wiederholung alle 10 s aus Entscheid 28.11.). Vorwarnung und Ablauf bleiben je 1×. Auftrag BS-TIMER1-REP0. |
 | 18:06 | AHSentinel: CurseForge heute NICHT hochladen (aufgenommen von der AHS-Sitzung, Stand 18:06) | CurseForge/download bleibt 0.65.423 bis zum nächsten 18:00-Termin. |
 | 17:19 | BuffSentinel: "wichtig.. wenn der Schlachtruf ausläuft ertönt keine Warnung" | Ablauf des Buff-Zählers muss HÖRBAR sein. Befund BS-TIMER1-TON1 HOCH: eigene Ton-Art für den Zähler, Standard AN. |
 | 15:52 | BuffSentinel BS-CD1: Zauber-Abklingzeit ist im Kampf in Forever geschützt (gemessen 4636/4636) -> Nutzer wählt "Selbst zählen" | Wie BS-TIMER1: Dauer ausserhalb des Kampfs messen, im Kampf ab dem eigenen Zauber (ID lesbar) selbst zählen, als geschätzt kennzeichnen; ausserhalb des Kampfs echte Werte. Auftrag BS-CD1 Schritt 2. |
