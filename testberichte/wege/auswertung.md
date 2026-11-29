@@ -4,9 +4,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1612, Knoten 1121, zusammenhängende Teile 10
+- Wegstücke 1620, Knoten 1135, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1017 Knoten, Bereich 35–67 / 8–75
+  - Teil 1: 1031 Knoten, Bereich 35–67 / 8–75
   - Teil 2: 64 Knoten, Bereich 46–60 / 84–98
   - Teil 3: 14 Knoten, Bereich 44–46 / 57–60
   - Teil 4: 8 Knoten, Bereich 34–37 / 42–44
@@ -205,9 +205,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Vorgebirge von Hillsbrad (1424)
 
-- Wegstücke 1369, Knoten 1534, zusammenhängende Teile 6
+- Wegstücke 1374, Knoten 1569, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1508 Knoten, Bereich 26–90 / 10–79
+  - Teil 1: 1543 Knoten, Bereich 26–90 / 10–79
   - Teil 2: 11 Knoten, Bereich 31–33 / 20–26
   - Teil 3: 7 Knoten, Bereich 41–43 / 41–42
   - Teil 4: 3 Knoten, Bereich 38–38 / 30–31
@@ -220,11 +220,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 65, Knoten 332, zusammenhängende Teile 3
+- Wegstücke 78, Knoten 367, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 277 Knoten, Bereich 24–82 / 53–82
+  - Teil 1: 283 Knoten, Bereich 24–82 / 53–82
   - Teil 2: 38 Knoten, Bereich 6–18 / 52–62
-  - Teil 3: 17 Knoten, Bereich 18–23 / 54–58
+  - Teil 3: 29 Knoten, Bereich 31–35 / 67–74
+  - Teil 4: 17 Knoten, Bereich 18–23 / 54–58
 
 ## Dun Morogh (1426)
 
@@ -344,7 +345,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2062, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2071, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -369,12 +370,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 869× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 888× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1084, Knoten 799, zusammenhängende Teile 8
+- Wegstücke 1086, Knoten 799, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 751 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 16 Knoten, Bereich 11–21 / 17–35
@@ -1053,3 +1054,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 2230 | 1424 | 61.6,19.1 -> 61.5,19.3 | 0.2 % | klein |
 | 6491 | 1424 | kein Ort im Datenpaket -> 63.7,19.7 | - | fehlt im Datenpaket |
 | 4314 | 1425 | 81.7,81.8 -> 81.7,81.9 | 0.1 % | klein |
+| 2216 | 1424 | 61.4,19.1 -> 61.5,19.2 | 0.1 % | klein |
