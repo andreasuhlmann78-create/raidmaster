@@ -1,17 +1,15 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 19:01 · Version 0.9.87 (Testversion nur announce/, md5 9881de27…)
-download/ = 0.9.83 (angenommen, 18:37 per prom.sh, Addon-Prüfung grün). ANGENOMMEN (Code): bis 0.9.83.
-Ungeprüft: 0.9.84 (REP0), 0.9.85 (ZIEL1), 0.9.86 (KRIEGER1), 0.9.87 (BS-WAFFE1: Gear.lua, 3 Sätze, sichere Knöpfe "/equipslot item:ID",
-Messzeile WAFFE, T283/T284). Berichte ...-1844, ...-1856-0.9.86, ...-0.9.87-bs-waffe1.
+## Stand 29.11.2026 19:31 · Version 0.9.88 (Testversion nur announce/, md5 2402c63e…)
+download/ = 0.9.87 (angenommen 19:25, prom.sh 19:27). Ungeprüft: 0.9.88 (BS-WAFFE2: Symbol eindeutiges Teil, gleich-wie-Meldung,
+Platzprüfung + "teilweise", Knöpfe 50 px + Grösse 0,8–1,6, T285). Bericht ...-0.9.87-download-0.9.88-bs-waffe2.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.84–0.9.87; nach ANGENOMMEN: prom.sh <höchste>.
-2. Nutzer im Spiel: T284 (Waffenwechsel im Kampf, Zeile WAFFE), Krieger-Waffenfeld (Wetzstein), ZAEHLER Ziel-Zählung.
-   Zeigt WAFFE im Kampf "blockiert"/"keine Änderung": berichten, Nutzer entscheidet.
+1. Prüfung 0.9.88; nach ANGENOMMEN: prom.sh 0.9.88.
+2. Nutzer im Spiel: T284/T285 (DEF/OFF wechseln, auch im Kampf, Zeile WAFFE), Krieger-Waffenfeld, ZAEHLER Ziel-Zählung.
 3. T279 Blizzard-Ziffern-Option (Nutzer). T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
@@ -19,6 +17,7 @@ Nichts angefangen.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 19:24 (BS-WAFFE2): Sätze erkennbar, Handwechsel sicher; 19:25 "Icons dürfen bisschen grösser sein".
 - 29.11. 18:49 (BS-KRIEGER1): Felder nur mit Vorrat in der Tasche oder wirkend (alle Klassen). 18:53 (BS-WAFFE1): Waffenwechsel-Fenster, Sätze selbst speichern, auch im Kampf.
 - 29.11. 18:35 (über Supervisor, BS-TIMER1-REP0): "1 mal reicht" – keine Wiederholung nach Ablauf im Standard.
 - 29.11. 17:19 (über Supervisor, BS-TIMER1-TON1): Zähler-Ton eigene Art, Standard AN auch für bisherige Spieler.
