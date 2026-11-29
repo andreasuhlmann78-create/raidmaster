@@ -1,0 +1,337 @@
+BuffSentinel-Protokoll v0.9.79 · 29.11. 16:17
+Client deDE · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  29.11. 15:27 L33 WARRIOR v0.9.79 forever
+  29.11. 15:06 L33 WARRIOR v0.9.79 forever
+  29.11. 14:44 L33 WARRIOR v0.9.76 forever
+  29.11. 14:43 L1 WARRIOR v0.9.76 forever
+  29.11. 14:36 L33 WARRIOR v0.9.76 forever
+  29.11. 14:34 L33 WARRIOR v0.9.76 forever
+  29.11. 14:08 L33 WARRIOR v0.9.76 forever
+  29.11. 13:11 L33 WARRIOR v0.9.74 forever
+  29.11. 13:04 L1 WARRIOR v0.9.74 forever
+  29.11. 13:02 L33 WARRIOR v0.9.74 forever
+
+== Diagnose
+  Fehler in dieser Sitzung: 0
+  Version forever · Sperren: ja · Kampflog: nein · Aurenzugriff verweigert: 0
+  PRÜFLISTE BuffSentinel: 3 von 14 erledigt
+    DURA auto 22.11. 16:51 – durability 25%
+    READY auto 20.11. 19:31 – alles bereit
+    PERF auto 20.11. 19:26 – 0.1 ms, 0/177
+    JAEGER offen
+    PET offen
+    INFIRE offen
+    HEXER offen
+    TOTEM offen
+    WAFFE offen
+    REAG offen
+    RESTOCK offen
+    RF offen
+    ENTZ offen
+    RASTER offen
+  Leistung im letzten Kampf: Kampf: längster Rahmen durch BuffSentinel 2.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 30 Rahmen
+  Vorrat je Taschen-Ereignis: 123 Ereignisse, Mittel 0.00 ms, höchstens 0.01 ms
+  MARKT-NETZ: v10 · an · Scans mitgelesen 0 · gesendet/empfangen 0/0 · gespeicherte Items 6612
+  MARKT-NETZ v10 · an · Addons: AHSentinel, BuffSentinel, GuildSentinel, LevelPilot, ProfessionSentinel, RaidMaster, ThreatSentinel
+  MARKT-NETZ Scans 0 (davon vom Host übergeben 0; zuletzt 0 Auktionen, 0 Items, 0 ms in 0 Bildern) · Vergleiche 0 · abgebrochen 0
+  MARKT-NETZ Items 7513 (eigen 7315, Netz 198, Absatz gemessen 1062) · gesendet 0 · empfangen 0 · angenommen 0 · Warteschlange 0
+  MARKT-NETZ verworfen: nichts
+  MARKT-NETZ Test-IDs entfernt: 0
+  SYNC GoldSentinelSync 3 · Wege: GUILD · Mitspieler (1 Std.): AHSentinel 1, BuffSentinel 1, GoldSentinelMarkt 1, GoldSentinelTest 1, GuildSentinel 1, LevelPilot 1, LevelPilotG 1, ThreatSentinel 1
+  SYNC gesendet 921 · empfangen 428 · verworfen: nopath 1 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 7 (mit Sync 2: 7, pausiert 2) · gesendet 17 · weitergegeben 0 · offline 9 · Listen 10 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  SYNC BuffSentinel gesendet 30 · empfangen 23
+  BS-M1 Messung Reinigen (BuffSentinelDB.m1, nur lesen, Option ein): Addon 0.9.79 · Build 16001 · zuletzt 29.11. 15:55 · Durchläufe 14 (+518 zusammengefasst) · Kosten je Bild max 3.41 ms, über 1 ms: 858 von 5662 · Grösse ~19756 Byte
+  - kampf 29.11. 15:55 v0.9.79 b16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.08 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 9 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 6 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      aktionCD: Proben 9 · Plätze 765 · Aktion lesbar 117 (läuft 0) geschützt 648 · Zauber geschützt 549 · Gegenstand lesbar 126 (läuft 18) · Rahmen SetCooldown=geschützt 340 · max 1.87 ms
+      aktionCDaus: Proben 1 · Plätze 85 · Aktion lesbar 85 (läuft 5) · Zauber lesbar 61 (läuft 5) · Gegenstand lesbar 14 (läuft 0) · Rahmen SetCooldown=lesbar 2 · max 1.78 ms
+      unitAura: Ereignisse 14 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 29.11. 15:54 v0.9.79 b16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.15 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 10 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 18 · geschützt 0 · nil 0 · davon bekannte Buffs 1
+      aktionCD: Proben 19 · Plätze 1615 · Aktion lesbar 247 (läuft 0) geschützt 1368 · Zauber geschützt 1159 · Gegenstand lesbar 266 (läuft 0) · Rahmen SetCooldown=geschützt 588 · max 1.73 ms
+      aktionCDaus: Proben 18 · Plätze 1530 · Aktion lesbar 1530 (läuft 28) · Zauber lesbar 1098 (läuft 28) · Gegenstand lesbar 252 (läuft 0) · Rahmen SetCooldown=lesbar 13 · max 2.74 ms
+      unitAura: Ereignisse 12 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 29.11. 15:52 v0.9.79 b16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.08 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 4 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 10 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      aktionCD: Proben 11 · Plätze 935 · Aktion lesbar 143 (läuft 0) geschützt 792 · Zauber geschützt 671 · Gegenstand lesbar 154 (läuft 0) · Rahmen SetCooldown=geschützt 404 · max 1.98 ms
+      unitAura: Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 29.11. 15:52 v0.9.79 b16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 5 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 7 · geschützt 0 · nil 0 · davon bekannte Buffs 1
+      aktionCD: Proben 9 · Plätze 765 · Aktion lesbar 117 (läuft 0) geschützt 648 · Zauber geschützt 549 · Gegenstand lesbar 126 (läuft 0) · Rahmen SetCooldown=geschützt 358 · max 2.20 ms
+      aktionCDaus: Proben 136 · Plätze 11560 · Aktion lesbar 11560 (läuft 24) · Zauber lesbar 8296 (läuft 24) · Gegenstand lesbar 1904 (läuft 0) · Rahmen SetCooldown=lesbar 8 · max 3.41 ms
+      unitAura: Ereignisse 6 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 29.11. 15:38 v0.9.79 b16001 · party 2 · player:WARRIOR/party:ROGUE · Rolle DAMAGER · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 2, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 1 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 4 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      aktionCD: Proben 3 · Plätze 255 · Aktion lesbar 39 (läuft 0) geschützt 216 · Zauber geschützt 183 · Gegenstand lesbar 42 (läuft 0) · Rahmen SetCooldown=geschützt 191 · max 1.86 ms
+      aktionCDaus: Proben 4 · Plätze 340 · Aktion lesbar 340 (läuft 19) · Zauber lesbar 244 (läuft 19) · Gegenstand lesbar 56 (läuft 0) · Rahmen SetCooldown=lesbar 100 · max 2.20 ms
+      unitAura: Ereignisse 2 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 29.11. 15:36 v0.9.79 b16001 · party 3 · player:WARRIOR/party:ROGUE · Rolle DAMAGER · max 0.08 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 3, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 8 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 9 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      aktionCD: Proben 9 · Plätze 765 · Aktion lesbar 117 (läuft 0) geschützt 648 · Zauber geschützt 549 · Gegenstand lesbar 126 (läuft 0) · Rahmen SetCooldown=geschützt 291 · max 2.08 ms
+      unitAura: Ereignisse 10 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+    zusammengefasst: idx: Fehler 514, lesbar 1, nil 3 · idxRAID: Fehler 514, nil 4 · slots: Fehler 514, lesbar 1, nil 3 · unitAuras: Fehler 514, lesbar 1, sonst 3 · instanceID: lesbar 1, sonst 517 · forEach: Fehler 514, lesbar 1, sonst 3 · unitDebuff: fehlt 518 · blizzRahmen: sonst 518 · blizzMax: sonst 334 · cast: geschützt 334 · aktionCD: geschützt 25 · aktionCDaus: lesbar 18 · unitAura: geschützt 506, sonst 7 · namen: sonst 5 · cvars: fehlt 5 · rahmen: fehlt 5
+    Buff-Dauer eigener Buffs (Zauber-ID=Sekunden, ausserhalb des Kampfs gelesen): 435=24, 2479=30, 3268=7, 11549=180, 12976=20, 29131=10, 402975=20, 1248406=900
+
+== Einträge (200, neueste zuerst)
+[29.11. 16:17] SYNC ×3 gesendet 30, empfangen 23, verworfen 0
+[29.11. 15:56] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 30 Rahmen
+[29.11. 15:55] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 160.0 s · erster Takt 35 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:55] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 222 Rahmen
+[29.11. 15:55] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 1 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 33.1 s · erster Takt 66 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:55] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 1.8 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 435 Rahmen
+[29.11. 15:52] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 164.1 s · erster Takt 45 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:52] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.1 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 151 Rahmen
+[29.11. 15:52] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn - · erster Takt 8730 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:52] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.3 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 224 Rahmen
+[29.11. 15:47] SYNC gesendet 30, empfangen 23, verworfen 0
+[29.11. 15:38] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 1.9 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 82 Rahmen
+[29.11. 15:37] SYNC gesendet 30, empfangen 23, verworfen 0
+[29.11. 15:36] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.2 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 211 Rahmen
+[29.11. 15:35] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 1 (Vorwarnung 0, Ablauf 1, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 2.3 s · erster Takt 206 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 1
+[29.11. 15:35] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 106 Rahmen
+[29.11. 15:34] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 41.6 s · erster Takt 173 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:34] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.4 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 134 Rahmen
+[29.11. 15:34] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 86.6 s · erster Takt 26 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:34] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.1 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 96 Rahmen
+[29.11. 15:33] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 147.4 s · erster Takt 182 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:33] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.7 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 104 Rahmen
+[29.11. 15:32] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn - · erster Takt 4219 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 1
+[29.11. 15:32] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 93 Rahmen
+[29.11. 15:30] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 52.4 s · erster Takt 106 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:30] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 262 Rahmen
+[29.11. 15:28] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn - · erster Takt 4186 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 363 Rahmen
+[29.11. 15:27] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[29.11. 15:26] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 22.7 s · erster Takt 111 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 222 Rahmen
+[29.11. 15:26] SYNC gesendet 30, empfangen 14, verworfen 0
+[29.11. 15:26] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 71.7 s · erster Takt 98 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 1.9 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 219 Rahmen
+[29.11. 15:25] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 89.5 s · erster Takt 117 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 166 Rahmen
+[29.11. 15:25] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 124.3 s · erster Takt 22 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.4 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 272 Rahmen
+[29.11. 15:24] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn - · erster Takt 11147 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:24] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.1 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 512 Rahmen
+[29.11. 15:23] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 321 Rahmen
+[29.11. 15:22] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 134 Rahmen
+[29.11. 15:22] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.1 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 92 Rahmen
+[29.11. 15:22] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.1 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 88 Rahmen
+[29.11. 15:20] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 46.7 s · erster Takt 31 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 179 Rahmen
+[29.11. 15:20] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 68.3 s · erster Takt 73 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 169 Rahmen
+[29.11. 15:20] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 89.8 s · erster Takt 55 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 249 Rahmen
+[29.11. 15:19] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 153.3 s · erster Takt 127 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:19] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 292 Rahmen
+[29.11. 15:18] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 171.5 s · erster Takt 0 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 220 Rahmen
+[29.11. 15:18] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn - · erster Takt 5063 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 150 Rahmen
+[29.11. 15:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 1.9 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 85 Rahmen
+[29.11. 15:17] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 152 Rahmen
+[29.11. 15:16] SYNC gesendet 18, empfangen 14, verworfen 0
+[29.11. 15:16] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 1.9 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 189 Rahmen
+[29.11. 15:15] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 1.9 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 18 Rahmen
+[29.11. 15:14] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 58.5 s · erster Takt 57 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:14] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.1 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 191 Rahmen
+[29.11. 15:13] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 152.2 s · erster Takt 150 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:13] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 1.9 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 204 Rahmen
+[29.11. 15:12] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn - · erster Takt 17439 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 1
+[29.11. 15:12] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.3 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 254 Rahmen
+[29.11. 15:11] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 71.7 s · erster Takt 105 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:11] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 3.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 378 Rahmen
+[29.11. 15:10] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 97.6 s · erster Takt 73 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:10] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.8 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 195 Rahmen
+[29.11. 15:10] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 127.9 s · erster Takt 40 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:10] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 206 Rahmen
+[29.11. 15:09] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 165.3 s · erster Takt 29 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:09] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 382 Rahmen
+[29.11. 15:09] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn - · erster Takt 5713 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0
+[29.11. 15:09] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 2.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 244 Rahmen
+[29.11. 15:06] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[29.11. 15:04] SYNC ×2 gesendet 6, empfangen 6, verworfen 0
+[29.11. 14:44] SYNC ×4 Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[29.11. 14:28] SYNC gesendet 11, empfangen 16, verworfen 0
+[29.11. 14:18] SYNC gesendet 6, empfangen 8, verworfen 0
+[29.11. 14:12] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 98 Rahmen
+[29.11. 14:09] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549
+[29.11. 14:09] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 130 Rahmen
+[29.11. 14:08] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[29.11. 14:08] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549
+[29.11. 14:08] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 164 Rahmen
+[29.11. 14:07] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549
+[29.11. 14:07] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 1673 Rahmen
+[29.11. 14:05] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 1 · Meldungen 1 (Vorwarnung 0, Ablauf 1, Wiederholung 0) · neu gewirkt 1 · angezeigt ja · Zauber-IDs 11549
+[29.11. 14:05] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 488 Rahmen
+[29.11. 14:04] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549
+[29.11. 14:04] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 731 Rahmen
+[29.11. 14:02] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 0 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549
+[29.11. 14:02] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 856 Rahmen
+[29.11. 14:01] SYNC gesendet 28, empfangen 31, verworfen 0
+[29.11. 13:55] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 1 · angezeigt ja · Zauber-IDs 11549
+[29.11. 13:55] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 277 Rahmen
+[29.11. 13:54] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549
+[29.11. 13:54] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (Refresh), über 16 ms: 0 von 61 Rahmen
+[29.11. 13:54] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549
+[29.11. 13:54] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 122 Rahmen
+[29.11. 13:52] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 370 Rahmen
+[29.11. 13:51] SYNC gesendet 16, empfangen 23, verworfen 0
+[29.11. 13:50] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 494 Rahmen
+[29.11. 13:41] SYNC gesendet 16, empfangen 23, verworfen 0
+[29.11. 13:31] SYNC ×2 gesendet 11, empfangen 17, verworfen 0
+[29.11. 13:11] SYNC ×3 Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[29.11. 12:55] SYNC ×2 gesendet 33, empfangen 39, verworfen 0
+[29.11. 12:35] SYNC gesendet 23, empfangen 24, verworfen 0
+[29.11. 12:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 751 Rahmen
+[29.11. 12:25] SYNC gesendet 23, empfangen 24, verworfen 0
+[29.11. 12:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 353 Rahmen
+[29.11. 12:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 734 Rahmen
+[29.11. 12:23] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 789 Rahmen
+[29.11. 12:22] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 679 Rahmen
+[29.11. 12:21] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 383 Rahmen
+[29.11. 12:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 341 Rahmen
+[29.11. 12:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 336 Rahmen
+[29.11. 12:19] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 402 Rahmen
+[29.11. 12:19] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 332 Rahmen
+[29.11. 12:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 1050 Rahmen
+[29.11. 12:16] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 431 Rahmen
+[29.11. 12:16] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 329 Rahmen
+[29.11. 12:15] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 345 Rahmen
+[29.11. 12:15] SYNC gesendet 23, empfangen 24, verworfen 0
+[29.11. 12:15] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 439 Rahmen
+[29.11. 12:14] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 354 Rahmen
+[29.11. 12:13] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 350 Rahmen
+[29.11. 12:13] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 391 Rahmen
+[29.11. 12:12] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 351 Rahmen
+[29.11. 12:12] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 301 Rahmen
+[29.11. 12:11] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (Refresh), über 16 ms: 0 von 630 Rahmen
+[29.11. 12:10] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 783 Rahmen
+[29.11. 12:09] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 477 Rahmen
+[29.11. 12:08] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 631 Rahmen
+[29.11. 12:07] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 314 Rahmen
+[29.11. 12:06] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 212 Rahmen
+[29.11. 12:05] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 190 Rahmen
+[29.11. 12:05] SYNC gesendet 11, empfangen 16, verworfen 0
+[29.11. 12:05] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 237 Rahmen
+[29.11. 12:04] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 192 Rahmen
+[29.11. 12:04] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 198 Rahmen
+[29.11. 12:04] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 262 Rahmen
+[29.11. 12:02] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 173 Rahmen
+[29.11. 12:02] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 176 Rahmen
+[29.11. 11:59] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 256 Rahmen
+[29.11. 11:58] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 250 Rahmen
+[29.11. 11:55] SYNC gesendet 11, empfangen 16, verworfen 0
+[29.11. 11:51] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 270 Rahmen
+[29.11. 11:45] SYNC gesendet 6, empfangen 8, verworfen 0
+[29.11. 11:42] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 129 Rahmen
+[29.11. 11:41] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 301 Rahmen
+[29.11. 11:41] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 151 Rahmen
+[29.11. 11:40] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 161 Rahmen
+[29.11. 11:39] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 151 Rahmen
+[29.11. 11:39] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 168 Rahmen
+[29.11. 11:39] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 201 Rahmen
+[29.11. 11:38] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 233 Rahmen
+[29.11. 11:38] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 190 Rahmen
+[29.11. 11:38] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 187 Rahmen
+[29.11. 11:37] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 266 Rahmen
+[29.11. 11:37] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 575 Rahmen
+[29.11. 11:36] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 223 Rahmen
+[29.11. 11:35] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 167 Rahmen
+[29.11. 11:35] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_AURA), über 16 ms: 0 von 165 Rahmen
+[29.11. 11:35] SYNC gesendet 6, empfangen 8, verworfen 0
+[29.11. 11:35] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (Refresh), über 16 ms: 0 von 222 Rahmen
+[29.11. 11:35] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 214 Rahmen
+[29.11. 11:34] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 202 Rahmen
+[29.11. 11:34] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 196 Rahmen
+[29.11. 11:33] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 172 Rahmen
+[29.11. 11:33] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 218 Rahmen
+[29.11. 11:32] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 738 Rahmen
+[29.11. 11:31] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 180 Rahmen
+[29.11. 11:31] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 211 Rahmen
+[29.11. 11:30] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 376 Rahmen
+[29.11. 11:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 192 Rahmen
+[29.11. 11:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 223 Rahmen
+[29.11. 11:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 216 Rahmen
+[29.11. 11:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 164 Rahmen
+[29.11. 11:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 194 Rahmen
+[29.11. 11:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 161 Rahmen
+[29.11. 11:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 139 Rahmen
+[29.11. 11:27] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 169 Rahmen
+[29.11. 11:27] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 199 Rahmen
+[29.11. 11:27] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 254 Rahmen
+[29.11. 11:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 166 Rahmen
+[29.11. 11:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 202 Rahmen
+[29.11. 11:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 374 Rahmen
+[29.11. 11:25] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[29.11. 11:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 251 Rahmen
+[29.11. 11:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 311 Rahmen
+[29.11. 11:17] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 275 Rahmen
+[29.11. 11:17] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 276 Rahmen
+[29.11. 11:16] SYNC gesendet 40, empfangen 31, verworfen 6 (duplicate 6)
+[29.11. 11:15] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 381 Rahmen
+[29.11. 11:14] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (Refresh), über 16 ms: 0 von 120 Rahmen
+[29.11. 11:14] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.1 ms (UNIT_AURA), über 16 ms: 0 von 111 Rahmen

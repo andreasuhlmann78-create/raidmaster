@@ -286,13 +286,15 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1159, Knoten 1776, zusammenhängende Teile 5
+- Wegstücke 1206, Knoten 1824, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1759 Knoten, Bereich 10–89 / 18–98
+  - Teil 1: 1797 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–39 / 54–56
-  - Teil 3: 4 Knoten, Bereich 26–26 / 31–33
-  - Teil 4: 2 Knoten, Bereich 31–31 / 51–51
-  - Teil 5: 1 Knoten, Bereich 78–78 / 78–78
+  - Teil 3: 7 Knoten, Bereich 10–12 / 13–14
+  - Teil 4: 4 Knoten, Bereich 26–26 / 31–33
+  - Teil 5: 3 Knoten, Bereich 32–32 / 23–24
+  - Teil 6: 2 Knoten, Bereich 31–31 / 51–51
+  - Teil 7: 1 Knoten, Bereich 78–78 / 78–78
 - **Widerspruch:** gesperrt (FEST) bei 40.9,35.4, aber 19× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -323,9 +325,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Feralas (1444)
 
-- Wegstücke 89, Knoten 237, zusammenhängende Teile 8
+- Wegstücke 90, Knoten 261, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 205 Knoten, Bereich 45–77 / 2–58
+  - Teil 1: 229 Knoten, Bereich 45–87 / 2–58
   - Teil 2: 8 Knoten, Bereich 72–73 / 38–39
   - Teil 3: 6 Knoten, Bereich 71–72 / 54–55
   - Teil 4: 5 Knoten, Bereich 52–53 / 57–58
@@ -336,19 +338,22 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 121, Knoten 583, zusammenhängende Teile 1
+- Wegstücke 122, Knoten 602, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 61.4,39.1, aber 6× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Tanaris (1446)
 
-- Wegstücke 524, Knoten 329, zusammenhängende Teile 1
+- Wegstücke 536, Knoten 424, zusammenhängende Teile 2
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 360 Knoten, Bereich 39–79 / 17–39
+  - Teil 2: 64 Knoten, Bereich 58–60 / 41–65
 - **Widerspruch:** gesperrt (FEST) bei 60.3,23.5, aber 28× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2089, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2090, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1073,3 +1078,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 10377 | 1441 | 44.9,48.9 -> 44.9,49.1 | 0.2 % | klein |
 | 10537 | 1441 | 45.7,50.7 -> 45.7,50.7 | 0.0 % | klein |
 | 10539 | 1441 | 44.6,50.3 -> 44.7,50.3 | 0.1 % | klein |
+| 6491 | 1441 | kein Ort im Datenpaket -> 30.5,23.5 | - | fehlt im Datenpaket |
+| 7790 | 1454 | 79.2,22.4 -> 79.1,22.2 | 0.2 % | klein |
+| 8020 | 1444 | 75.5,44.4 -> 75.4,44.3 | 0.1 % | klein |
+| 10428 | 1441 | 21.5,32.4 -> 21.5,32.5 | 0.1 % | klein |
