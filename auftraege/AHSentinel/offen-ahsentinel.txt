@@ -8342,3 +8342,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 
 >>> KONTROLLGANG Supervisor 29.11. 21:15: AHSentinel STEHT – letzter Commit 19:37 ("AHSentinel 0.65.445: Discord-Ankündigung und Bericht"), seither nichts.
     Offene Reihenfolge für heute Abend siehe Entscheid 20:39 (BRW1 zuerst, keine Sniper-Dateien). Nutzer um Anstoss gebeten (20:45).
+
+>>> KONTROLLGANG 21:45 – AHSentinel läuft wieder (0.65.446 um 21:18).
+>>> 0.65.446 – Supervisor 29.11. 21:45: ANGENOMMEN (Code), addon_check OK (0 WARNUNG). Selbst nachgeprüft: diff 0.65.445..446 = Ledger.lua + Version
+    (AHAnalyzerPro.lua/toc/CHANGELOG); Sniper.lua/UI_Sniper.lua/Watcher.lua unverändert -> Entscheid 20:39 eingehalten.
+    - AHS-BUCH-W1: mit Kassenbuch BELEGT – alle 9 Käufe 19:47–19:49 (3 568 Kupfer) und 6 Käufe 19:53–19:55 je genau einmal gebucht (Quelle sniper,
+      Buchung über Gold-Messung). Kein Gold-Fehler; Meldungstext bei auctionID 0 korrigiert. ERLEDIGT nach Code.
+    - AHS-CAN2: auctionID 0 = immer zeitgleich mit eigenem Waren-Kauf; Fall 18:09:30 (echte IDs) weiter offen – Messung läuft.
+    - 67 rote Tests: 25 als veraltete Tests nach Nutzer-Entscheiden belegt und repariert (nur Tests); 16 mit Gruppe/Ursache begründet ([A] 5, [C] 5,
+      [D] 6); 26 [?] noch NICHT begründet -> Auftrag läuft (nächster Punkt). Gut so – ehrlich als "nicht begründet" markiert.
+    - Neu s366 (Rasten reihum, 0.65.445-Sniper, 60 Rasten: nicht bereit 7) – Messung für morgen (ROT2/Halt-Verdacht), heute nichts am Sniper.
+    - BRW1 bleibt HOCH/offen (Spieltest morgen; Nachbau trifft Spielwerte nicht).

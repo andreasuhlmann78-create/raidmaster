@@ -1160,3 +1160,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Seelenstärke) = Fehlalarm im Kampf und genau das Raten, das der Entscheid 20:45 ausschliesst ("nur wenn lesbar … sonst nichts").
     Auftrag: nur ein POSITIVES Debuff-Merkmal zählt (z. B. isDebuff/isHarmful = true, Debuff-Rahmen/-Rand sichtbar, Filter "HARMFUL"); ohne Merkmal -> "unknown",
     gezählt, KEIN Leuchten. Nachbau: Buff ohne Kennzeichen -> nicht leuchten (vorher FAIL / nachher PASS). Erst danach nach download/.
+
+>>> 0.9.95 (BS-GLOW1-RATE) – Supervisor 29.11. 21:45: ANGENOMMEN (Code), addon_check OK (0 WARNUNG). Nur positives Debuff-Merkmal (isDebuff/isHarmful/
+    HARMFUL, lesbar) lässt leuchten; ohne Merkmal "unknown" gezählt, kein Leuchten; Gegenprobe alte Regel rot. Befund ERLEDIGT. -> 0.9.95 nach download/ frei
+    (Entscheid 20:35, ohne Spieltest). Spieltest später: Zeile RASTER zeigt, welche Merkmale Blizzards Plaketten in Forever tragen.
