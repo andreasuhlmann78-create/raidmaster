@@ -8061,3 +8061,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Gegen 28.11. fällt KEINE Fallzahl (2:4:a 816 -> 825, 2:1:a 599 -> 602, 2:6:a 250 -> 266, Kaufen bis 0.9 648 -> 649, darüber 70 -> 81).
     PC-Journal weiter voll (D/P/B 1679/176/1145 = 3000; D 1687 -> 1679). Laptop-Journal seit 24.11. unverändert (1698/172/1132).
     KERN-ABGLEICH 29.11.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL) – kein Befund.
+
+>>> SPIELTEST 0.65.441 Einkauf – Bilder + Aussage Nutzer 29.11. 08:11 (Supervisor 08:14): Suche "Leinenstoff" -> Liste (Leinenstoff 9830, Ballen 4044)
+    sofort da. Klick auf Leinenstoff -> Ansicht zeigt "Warte auf den Sniper …" und "Keine Angebote.", erst nach ca. 4 s erscheinen die Angebote.
+    BEFUND AHS-BUY-WAIT1 MITTEL:
+    (a) "Warte auf den Sniper" obwohl oben "Sniper: aus" (Wächter: an). Text muss den wahren Grund nennen (Wächter? Drossel? Seiten laden?).
+    (b) "Keine Angebote." während noch geladen wird – falsch (Psychologie: Spieler denkt, es gibt nichts). Soll: "Lade Angebote … Seite x/y".
+    (c) 4 s bis zur Anzeige: belegen, woraus (Wartezeit auf den Wächter/Sniper-Ruhe? Blättern aller Seiten wie BIG1 – 9830 Stück ≈ viele Seiten?).
+        Ziel: erste Seite sofort zeigen (sortiert nach Stückpreis, sobald sie da ist), Rest nachladen.
+    Messung kommt mit /ahs protokoll des laufenden Tests (Zeilen BROWSE/LANGSAM).
