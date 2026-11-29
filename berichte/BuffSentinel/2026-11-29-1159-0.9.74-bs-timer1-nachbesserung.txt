@@ -1,0 +1,27 @@
+BuffSentinel 0.9.74 – BS-TIMER1 Nachbesserung · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 219459980ccfd727ea7907d3bc34feed. download/ bleibt 0.9.72; 0.9.73 ist ebenfalls noch ungeprüft
+(0.9.74 enthält 0.9.73 vollständig).
+
+ANLASS: Protokoll des Nutzers 29.11. 11:50 (0.9.73, Krieger L32, 7 Kämpfe 11:25–11:42).
+- cast: Zauber-ID im Kampf lesbar 51, geschützt 0, nil 0 (bestätigt Schritt 1 erneut); "davon bekannte Buffs 1" (Kampf 11:41).
+- Kämpfe kurz; Schlachtruf (11549) dauert 180 s -> im Protokoll ist kein Ablauf im Kampf belegt; T274 noch offen.
+- 0.9.73 schrieb nichts über den Zähler ins Protokoll -> ob er angezeigt wurde, ist aus dem Protokoll NICHT belegbar.
+
+BEFUNDE AN 0.9.73 (eigene Durchsicht, mit Beleg im Nachbau):
+1) Zu breit gelernt: Timer.Learn nahm JEDE eigene Aura mit Quelle "player" (Protokoll buffDur: 29131 Blutrausch 10 s, 2479 30 s, 435, 3268,
+   402975, 1248406). Läuft so eine Aura beim Kampfbeginn (z. B. Blutrausch vor dem Zug), legte der Abgleich einen Zähler an, der im Kampf
+   abläuft und alle 10 s meldet = Fehlalarm. Auftrag sagt "Buff aus der Liste".
+   -> Fix: nur Auren eingeschalteter Buff-Einträge (BS.entries, kind "buff", auraNames; Krieger: battleshout 6673-Reihe). Lernen, Abgleich
+   und Start beim Zauber (Name über die Zauber-ID) prüfen das. Alte Liste gdb.timerDur einmal geleert (timerDurV = 2).
+2) Ablauf stumm: Lag die Vorwarnung keine 10 s zurück (Standard 5 s/10 s -> immer), meldete der Ablauf selbst nichts (T273 hatte das sogar
+   als erwartet festgeschrieben: 0/1/1/1/2/3). Auftrag: "Bei Ablauf (und kurz davor)". -> Fix: Ablauf meldet immer, danach alle 10 s.
+   Neu erwartet: 0/1/1/2/2/3/4 (Warnung 176 s, Ablauf 180 s, Wiederholung 190 s und 200 s).
+3) Protokoll: neue Zeile ZAEHLER je Kampf mit Zähler (gestartet durch Zauber / vor dem Kampf, Meldungen Vorwarnung/Ablauf/Wiederholung,
+   neu gewirkt, angezeigt ja/nein, Zauber-IDs; keine Namen). Damit ist T274 künftig aus dem Protokoll belegbar.
+
+TESTS: T273 erweitert (log, only, migr; Alarmfolge neu). Gegenproben je einzeln rot: Filter beim Lernen weg -> only; Ablaufmeldung weg ->
+alert,log; Umstellung weg -> migr; Namensprüfung beim Zauber weg -> only; Zähler "neu gewirkt" kaputt -> log. Nachbau 8/8 PASS
+(forever/era/tbc/retail × enUS/deDE), addon_check OK, Dateiliste unverändert.
+
+IM SPIEL (T274, offen): Schlachtruf einmal ausserhalb des Kampfs wirken (Dauer neu lernen), dann im Kampf wirken und über 180 s kämpfen
+(oder mehrere Kämpfe ohne Pause); danach /bsen protokoll -> Zeile ZAEHLER.
