@@ -1,0 +1,13 @@
+BuffSentinel 0.9.76 – Hinweis Supervisor 29.11. 13:20 (Timer.lua MakeFrame) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 f398f7403ed5b27072f9bdcb7a35ba5a. Enthält 0.9.75 (BS-LEISTE1, Bericht 2026-11-29-1312, noch
+ungeprüft). download/ bleibt 0.9.72 (laut Auftrag: 0.9.74 nach download/ erst nach bestandenem T274).
+
+UMSETZUNG: neue Funktion T:Anchor() – setzt den (nicht geschützten) Zähler-Rahmen unter BS.anchors.buff (TOPLEFT an BOTTOMLEFT, 0, -6),
+ohne Anker in die Mitte; merkt sich f.anchoredTo und setzt nur bei Änderung neu. Aufruf beim Bau (MakeFrame) und bei jedem Draw, also
+auch im Kampf (nicht geschützter Rahmen; die Lockdown-Bedingung aus 0.9.73 ist weg). Da der Rahmen relativ zum Anker sitzt, folgt er
+auch dem Verschieben der Leiste (Shift + ziehen, 0.9.75).
+Hinweis zu 0.9.75: Steht der Buff in der Buffleiste, zeigt die Leiste die Restzeit; der Zähler-Rahmen erscheint dann nur noch für Buffs,
+die nicht in der Leiste stehen (bzw. wenn "Buffleiste immer zeigen" aus ist).
+
+TEST: T273 neu "anchor": Rahmen in die Mitte gesetzt (anchoredTo = UIParent), Draw unter Kampfsperre -> GetPoint relativ = Buff-Anker.
+Gegenprobe (Aufruf im Draw entfernt) -> rot "anchor". Nachbau 8/8 PASS, addon_check OK, Dateiliste gleich.
