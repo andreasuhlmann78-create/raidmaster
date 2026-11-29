@@ -21,8 +21,7 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 ## RaidMaster-3.0.53.zip: OK (1 Warnungen)
 - **WARNUNG** Version 3.0.53 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 3.0.54 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
-## ThreatSentinel-2.5.32.zip: OK (1 Warnungen)
-- **WARNUNG** Version 2.5.32 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 2.5.33 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
+## ThreatSentinel-2.5.33.zip: OK
 
 ## ahsentinel__ahsentinel-0.65.441.AHSentinel.zip: OK
 
