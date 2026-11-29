@@ -1,34 +1,29 @@
-# Stand Supervisor (Prüf-Sitzung)
-
-## Stand 28.11.2026 19:15 · AHS 0.65.439 (0.65.440 in Arbeit) · PS 0.9.102 (Pause bis Mo) · LP 3.13.35 (Pause bis Mo/Di) · TS 2.5.31
+# Stand Supervisor – 29.11.2026 08:30
 
 ## Gerade in Arbeit
-- Nichts offen in Arbeit; warte auf neue Berichte (AHS, PS) und Spieltests des Nutzers.
+- AHSentinel 0.65.442 in Arbeit (BRW1, BUY-WAIT1, SN-WAE1, DEF-OFF1, BUY-NAV1, LAG3, BIG1). Prüfung streng nach SN-SCHUTZ:
+  Takt vorher/nachher ≤0.8 s (Median SN-T2), Sniper-Satz ohne neues Rot, Berichtzeile "SN-SCHUTZ: berührt …" – fehlt sie: ablehnen.
 
 ## Nächste Schritte (Reihenfolge)
-1. AHS 0.65.437 Spieltest SN-UX1 (Nutzer, Sniper AN mit 2–3 Zielen): Anzeige = Kauf, kein Ziel ohne Treffer rechts, Wechsel >= 3 s,
-   Chat <= 1 Zeile/Ziel/30 s, keine rote Zeile bei Enter. Dann SN-UX1 schliessen.
-2. PS: Bericht zu PS-SK3 (Magiestoffballen "Skill ?" im Plan – Rückschritt seit 04:47?). Wenn nicht neu: PS-DL 0.9.101 frei.
-   Weitere PS-Punkte: PS-PERF-NB1 (22 ms), PS-P4, PS-REZ-ZAHL (362/369), PS-PLAN-KOST, PS-VAL-VK1, PS-VAL-LB2, PS-VAL-HV1.
-3. AHS nach Masterplan (Nachtrag 10:20): Schritt 2 Rest (T459 + SN-LAG2 + SP1), dann 2b Rest (inkl. AHS-DE-MSG1 neu 11:08).
-4. LP ab Montag 30.11./Dienstag 1.12.: Ingametest 3.13.35 kalt (T261 < 1000 ms), LP-T261-REST, LP-TAKT-16.
+1. Bericht AHS 0.65.442 prüfen (SN-SCHUTZ, addon_check, Code gegen Entscheide).
+2. ThreatSentinel: 2.5.33 nach download/ (Auftrag 08:35 offen, download/ hat noch 2.5.32). Danach md5 gegen announce prüfen.
+3. Nach /reload-Upload des Nutzers: BIG1 Sortierfeld y aus den Daten auswerten.
+4. Montag: ProfessionSentinel (PS-DL 0.9.101/0.9.102, offene Befunde) und LevelPilot (3.13.35 kalt, LP-GEF99 HOCH, T261 1143 ms).
 
 ## Offen beim Nutzer
-- CurseForge: englische Antwort an Spieler CF-1 posten? (wartet auf OK)
-- Preisverlauf-Graph im Tooltip als Option (Standard aus)?
-- Homezugriff: Uploader-Zip 2.3.30 nochmals an Offizier B?
-- Spieltests: AHS 0.65.437 Sniper; PS Flut-Tooltip erst, wenn ein Rezept Flut hat (blockiert nicht).
-- Idee für später: Homepage für die Gilde.
+- Wächter-Leuchten: nur gesicherte Tipps / nicht während Sniper / beides / so lassen?
+- CurseForge CF-1 Antwort; Preisverlauf-Graph ja/nein.
+- Offizier A: T270 Raster-Test mit BuffSentinel 0.9.72.
+- Nutzer: Krieger-Kämpfe mit Schlachtruf für BS-TIMER1-Daten.
 
-## Entscheide des Nutzers seit letztem Stand (in entscheide.md eingetragen)
-- 14:00 ThreatSentinel: weiter messen (TS-M1-c), kein Umbau. 11:39 unrealistische Zahlen = HOCH. 11:25 PS Pause bis Montag.
-- AHS-Sitzung: ROT1 1,5 s bei Wiederholung; LB-AH1 Sprung höchstens Median, F1 bleibt mit Grund.
-- 10:36 AHS Sniper: zwei Ziele mit Treffer wechseln weiter alle 3 s (SN-Z4 bleibt).
-- 11:07 LevelPilot pausiert bis Montag/Dienstag.
-- 10:12 Max-Preise im Sniper hat der Nutzer selbst geändert (Klärung, kein Entscheid).
+## Entscheide des Nutzers seit letztem Stand (alle in shared/wissen/entscheide.md)
+- 29.11. 08:19/08:20/08:26: Wächter und Sniper per Default aus; Sniper mit äusserster Vorsicht (SN-SCHUTZ, kein Rückschritt);
+  "Item neu suchen" als Grundsatz in allen Reitern (AHS-BUY-NAV1, Sniper-Ansicht ausgenommen).
+- 28.11.: Sniper hat Prio (19:28); TS weiter messen (TS-M1-c); Klick-Raster für Offizier A einschalten.
 
 ## Wichtig zu wissen
-- Heute geprüft: PS 0.9.101 im Spiel (Rezepte, Plan Skillen, Gold) – OVL1/REZ1 bestanden; LP 3.13.34 im Spiel (FRZ1, T155 erledigt;
-  T261 1143 ms) -> 3.13.35 angenommen, 3.13.34 in download/ (md5 geprüft).
-- "Lohnt bis" beim Weg Händler = Händlerpreis / 1,2 (Kern.lua K:LohntBis, VENDOR_MIN_GAIN) – kein Fehler.
-- addon_check auf download/-Zips kann > 120 s dauern: einzeln mit timeout 110 oder md5 gegen announce vergleichen.
+- BuffSentinel 0.9.72 (Klick-Raster EIN) in download/, md5 7ab1897f… = announce.
+- ThreatSentinel 2.5.32 in download/ (Lua-Fehler-Fix), 2.5.33 angenommen, nur announce.
+- Sniper-Takt belegt: Median 0.70–0.74 s ohne Treffer (wie 0.65.375). Halt 3 s / 1.5 s Wiederholung.
+- Uploader Rechner B läuft (2.3.30). Daten-Repo Zweig nachlieferung-rechner-b-2026-11-28 = Sicherung.
+- PS und LP pausieren bis Montag/Dienstag.
