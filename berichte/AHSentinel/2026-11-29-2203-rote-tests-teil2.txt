@@ -1,0 +1,22 @@
+AHSentinel – rote Tests: 12 weitere veraltete Tests repariert (nur Tests, Code 0.65.447 unverändert) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026 (Auftrag Liste/Begründung der roten Tests, Reihenfolge 20:39 Punkt 4)
+
+Commit im Code-Repo (nur tests/wowsim/scenarios_new.lua), je Test einzeln gegen 0.65.447 gelaufen, alle PASS:
+- TT3/G4 (21.11.: Marktwert ab 3 Preisen in 14 Tagen, je Stunde EIN Wert): Testhilfe history() scannte 4× im Abstand 901 s (gut 1 Stunde) ->
+  jetzt 3601 s. Betrifft 13 Tests; vorher rot: s323_bait_bg_owned_first, s327_watcher_read_on_event, s9_bait_scan, s9_watcher_fallback,
+  s9_watcher_filters, s9_watcher -> alle grün; die übrigen 7 (s11_watcher_frequency, s320, s325, s53, s8_de_prior, s9_ema, s9_watcher_tip)
+  bleiben grün. Belegt per Messlauf: dieselben Tests mit Stunden-Preisen nach jedem Scan (Probe AUTOHIST) -> grün.
+- T.history() nach dem Scan: s23_profit, s6_vendor_buy, s1_market_tab (dort vor dem 0.7-Scan, sonst wäre der Marktwert schon tief).
+- s1_median_robust: Erwartung "Rückfall auf die letzten 3 Preise = 2100" widerspricht TT3 (unter 3 Preisen in 14 Tagen kein Marktwert) -> nil;
+  Folgeprüfung mit drei Preisen in drei Stunden (G4).
+- s6_mail_collect, s25_languages (Auftrag 21.11. 14:58 "alles abholen"): der Briefkasten holt beim Öffnen von selbst ALLE Post (ausser Nachnahme),
+  ein Knopf "Post abholen". Gemessen: der Test nahm den Goldstand erst NACH dem automatischen Abholen (5000 aus der Freundes-Post schon drin) ->
+  Goldstand jetzt vor dem Öffnen, erwartet 9540 + 5000. Kein Fehler im Addon (Chat: "Post abgeholt: 14540, 3 Items").
+- s25_languages: Tooltip-Zeile heisst "Marktwert (Median 14 Tage)" / "Market value (14-day median)" (vorher "Preis"/"Price").
+- s9_watcher: Grund der grauen Zeile nennt seit der Lern-Anzeige den Stand "Weiterverkauf lernt noch (0 von 20 Fällen)" -> Prüfung auf den Anfang.
+
+Stand rote Tests nach FULL 0.65.447 (42 nach OVF1-Nachtrag) minus diese 12 (+ s6_mail_collect, s25): erwartet 30 rot. Bestätigung im nächsten FULL.
+Weiter offen und ehrlich NICHT begründet: s10_buy_priority, s216_feed_memory (Zeitmessung 11–12 ms > 10, Simulator), s241_mr11 (enUS/koKR/zhCN/zhTW),
+s294, s31_today_modern, s3_ledger_buys, s3_ledger_sales, s59, s65, s6_batch, s6_disenchant, s70_cmd_hint, s75, s77_learn, s8_de_learn,
+s1_tooltip, s215_ws_paths, s95_ws_guard (Messlauf: NICHT TT3) sowie Gruppe D (V1, 6 Tests, Erwartungen alter Verkaufsregeln) und
+s22_testdata/_legacy, s24_report_0610 (Post-Knopf, noch anzupassen).
