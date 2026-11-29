@@ -8261,3 +8261,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
         Rest des Auftrags: Die Meldung beim Kauf "Kauf-Ereignis ohne passende eigene Kaufmeldung (Buchung über die Rechnung)" ist IRREFÜHREND, wenn der
         Kauf schon gebucht ist (Ledger.lua Z. 2116–2127 prüft nur nicht gebuchte lp/bp; auctionID 0 bei Waren passt nie). Text/Weg so ändern, dass bei
         schon gebuchtem Kauf "schon gebucht (Ware, auctionID 0)" steht. Einstufung: NIEDRIG (Protokoll), nicht Gold – sofern die 3 übrigen ebenso passen.
+
+>>> BILDER 0.65.445 – Supervisor 29.11. 20:15 (4 Bildschirmfotos des Nutzers 19:55–19:56, Sniper-Reiter)
+    Gut: Ziel erfüllt -> "Alle Ziele erfüllt - Sniper-Modus aus" (Chat), Ziel Leinenstoff 1/1 "Menge erreicht" je Zeile; Warnung bei Max über
+    Verkaufswert ("Wollstoff: Max-Preis 2s 50 liegt über dem Verkaufswert – jeder Kauf verliert ca. 45c/Stück") und Kopfzeile "Jetzt teuer – verkaufen".
+    WIDERSPRUCH AHS-SN-UX3 (MITTEL, Psychologie – Anzeige sagt zweierlei): Bild 19:56:20, Sniper-Modus AUS, Ziel Wollstoff 0/1:
+    - links "Kein Treffer", unten rechts "Ergebnis ist veraltet – neue Suche nötig",
+    - gleichzeitig rechts erste Zeile 2s 37c "1 von 78 · kaufbar" und Chat "Treffer: 1x Wollstoff für 2s 37c – Mausrad zum Kaufen".
+    Der Spieler weiss nicht, ob er jetzt kaufen kann. Belegen: Was tut eine Raste in genau diesem Zustand (Sniper aus, Ergebnis 35 s alt)? Dann EINE Aussage
+    überall: entweder "kaufbar" + Treffer links + Chat, oder "veraltet – neu suchen" ohne "kaufbar" und ohne Chat-Aufforderung. Gold-Sicherheit: nie auf ein
+    veraltetes Angebot kaufen lassen, ohne den Preis vom Server neu zu holen (KAUF "Preis vom Server" ist der Schutz – belegen, dass er auch hier greift).
+    UNKLAR (zu messen): Ziel Wollstoff "0/1 · Rest 3" und Kopf "noch 1 Stück, 3 Budget" – Münzsymbol im Bild nicht eindeutig (3 Kupfer oder 3 Silber?).
+    Bei 3 Kupfer Budget wäre 2s 37c nie kaufbar, die Zeile sagt aber "kaufbar". Bitte Budget-Anzeige mit Einheit (z. B. "3s") und Budget-Prüfung in
+    "kaufbar" belegen.
