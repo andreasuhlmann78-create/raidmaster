@@ -823,3 +823,8 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
 >>> 0.9.71 – Supervisor 29.11. 08:10: ANGENOMMEN (Code), addon_check OK. BS-TIMER1 Schritt 1 (Messung: Zauber-ID im Kampf lesbar/geschützt/nil,
     Buff-Dauer je ID ausserhalb des Kampfs, nur eigene, keine Namen; T269 mit Gegenprobe rot) – gut. Daten im Spiel stehen aus (Nutzer: Krieger,
     Schlachtruf im Kampf). WEITER ZUERST: BS-RASTER1-ON (Raster Standard EIN, Entscheid 22:15) als 0.9.72 inkl. 0.9.71 -> nach Annahme download/.
+
+>>> 0.9.72 – Supervisor 29.11. 08:35: ANGENOMMEN, addon_check OK. download/BuffSentinel-0.9.71.zip geprüft (md5 96c5255d… = announce). BS-RASTER1-ON:
+    Standard nil = an (nur Forever + Reinigungsklasse), eigene Wahl über foreverGridSet bleibt, Umstellung einmalig, Gegenprobe rot – gut;
+    die ehrlich benannte Einschränkung (13-h-Fenster, nur Testspieler) ist annehmbar. AUFTRAG: 0.9.72 JETZT nach download/ (Offizier A
+    bekommt es über den Uploader). Im Spiel: T270 durch Offizier A (Priester, Gruppe, bannbarer Debuff), Nutzer meldet das Ergebnis.
