@@ -1090,3 +1090,14 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     (Aufrufe entfernen bzw. ForeverNote zeigt nichts; schon gebaute FontString verstecken). Sonst NICHTS ändern (keine anderen Punkte in diese Version,
     Erklärung in den Optionen DISPEL_FOREVER_INFO bleibt). Test anpassen (Text nie sichtbar, im Kampf und ausserhalb), Gegenprobe rot, CHANGELOG EN/DE.
     Eigene Version, sofort vor allen anderen offenen Punkten.
+
+>>> AUFTRAG BS-RASTER-LAY1 (Entscheid des Nutzers 29.11. 20:24 "ok so machen") – Anordnung Klick-Raster (Reinigen), NACH BS-RASTER-TXT1
+    Bestehend bleibt: horizontal / vertikal (Nutzer 20:23).
+    1) GITTER: Knöpfe je Reihe einstellbar (z. B. 1–10, Standard 5). Im Schlachtzug Option "Reihe je Gruppe" (Gruppe 1 oben, 2 darunter …).
+    2) WACHSRICHTUNG: neue Knöpfe nach unten / oben / links / rechts ab dem Anker (Raster stösst nicht an andere Fenster).
+    3) REIHENFOLGE: Standard "Tanks zuerst" (Rolle TANK; in Forever ohne Rollen: Rolle aus BS-Erkennung bzw. Gruppenrolle, sonst unverändert), dann Heiler,
+       dann DDs; Alternative "nach Gruppe" / "nach Klasse" wählbar.
+    4) GRÖSSE und ABSTAND der Knöpfe einstellbar (wie Waffenknöpfe, z. B. Grösse 0,8–1,6, Abstand 0–10 px).
+    Regel: Umordnen, Grösse, Attribute nur AUSSERHALB der Kampfsperre (sichere Knöpfe); Änderung im Kampf -> nach PLAYER_REGEN_ENABLED nachholen.
+    Optionen unter Anzeige > Klick-Raster, Locales EN/DE, CHANGELOG. Nachbau: 5er-Gruppe, 20er-Schlachtzug (4 Reihen), Wachsrichtung je 4, Tanks zuerst,
+    Umordnen unter Sperre -> 0 Änderungen, nachgeholt. Leistung ≤ 1 ms je Neuaufbau (Protokoll).
