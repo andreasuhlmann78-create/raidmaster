@@ -1,0 +1,32 @@
+AHSentinel 0.65.442 – AHS-DEF-OFF1 HOCH, AHS-PERF-BRW1 HOCH (Teil), AHS-BUY-WAIT1 (a)(b) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+SN-SCHUTZ: berührt ja (DEF-OFF1 setzt den An/Aus-Zustand; BUY-WAIT1 liest Sn.search/Sn.extra nur für den Text) – Sniper.lua und LegacyAH.lua
+  UNVERÄNDERT gegen 0.65.441 (diff 0 Zeilen; geändert nur AHAnalyzerPro.lua, Buy.lua, UI_Buy.lua, Locales, CHANGELOG). Takt-Nachbau vorher/
+  nachher: s351 (3 Ziele, 60 s) 0.65.441 und 0.65.442 gleich: 56 Suchen, Treffer-Ziel Ø alle 3,3 s, Dauer je Suche 0,30 s, Chat 1; s345 gleich
+  (Rasten nicht bereit 1, Kapuze 8, Stulpen 5). Ganzer Sniper-Satz 39 Szenarien: 0.65.441 34, 0.65.442 35 PASS – einzige Änderung s197 (siehe
+  unten), keine neue Rot-Stelle. Spieldaten-Takt: Sniper-Weg unverändert -> gleich der Referenz 08:15–08:19 (Median 0,70 s).
+  Achtung im Spiel: der Sniper muss nach jedem AH-Öffnen bewusst eingeschaltet werden (Entscheid).
+
+1. AHS-DEF-OFF1 – belegt: der Zustand steht in db.sniper.armed (Sniper.lua Sn:SetArmed Z. 4284) und db.watcher.enabled (Watcher.lua
+   W:SetEnabled Z. 99), beide SavedVariables, beim Start und AH-Öffnen bisher unverändert übernommen (Sn:IsArmed Z. 4277 liest db.armed).
+   Jetzt A:StartOff (AHAnalyzerPro.lua, vor A:SetAHOpenState): beim ADDON_LOADED nach A:InitDB ("laden") und bei jedem Öffnen des AH ("ah",
+   nicht während der Testroutine) -> armed/enabled = false, Protokoll START-AUS, Chatzeile "Sniper ist aus – einschalten mit dem Knopf oben"
+   höchstens einmal je Sitzung, wenn Ziele da sind. Ziele/Max/Budgets/Einstellungen unverändert. Nachbau s357: 0.65.441 FAIL (bleibt an),
+   0.65.442 PASS (aus, Ziel bleibt, Zeile 1×, zweites Öffnen keine zweite Zeile, Laden setzt aus). s197 an den Entscheid angepasst
+   (prüfte "Sniper bleibt nach erneutem AH-Öffnen an"): jetzt "startet aus" + Spieler schaltet ein.
+2. AHS-PERF-BRW1 (Teil) – Nachbau s355 mit echter Grösse (SNAP_N=2300 Scan-Zeilen + 1000 Live = 3300 wie 08:16 "2620–3293 Zeilen"):
+   jede Seite zeichnete die GANZE Liste synchron neu (BUY_CHANGED -> panel:Refresh -> SetData/Sort 3300 Zeilen, im Empfänger B:Poll).
+   Jetzt: über 400 Zeilen -> UI:RefreshLater ("ui-refresh", Portionen, Sortierschlüssel je 200 Zeilen eine Pause, ≤ 1×/s); ebenso beim
+   Nachladen von Item-Daten. Nachbau: längstes Bild während der Suche 32,3 -> 12,2 ms, B:Poll längster 30,0 -> 7,6 ms. Im Spiel zu messen
+   (Ziel ≤ 40 ms, 16 ms): das Sortieren selbst (table.sort 3300) bleibt ein Stück.
+3. AHS-BUY-WAIT1 (a): die Suche bei "Sniper: aus" war die Prüfung eines WÄCHTER-Schnäppchens (Sn.extra, e.watch; Sn:IsArmed über
+   HasExtraTargets) – Text jetzt "Warte auf den Wächter (prüft ein Schnäppchen) …" (Buy.lua B:OthersBusy). (b) Item-Ansicht beim Laden:
+   "Lade Angebote …" bzw. der Wartegrund statt "Keine Angebote." (alle drei Tabellen). (c) 8-s-Probe ohne Antwort und AHS-SN-WAE1 liegen in
+   Sniper.lua -> eigene Version unter SN-SCHUTZ (nicht gemischt). Mit DEF-OFF1 startet der Wächter aus -> der Fall tritt nur bei bewusst
+   eingeschaltetem Wächter auf.
+4. Zurückgestellt (SN-SCHUTZ Regel 3): AHS-SN-LAG3 ItemPasses je Link (Sniper.lua) – eigene Version.
+
+TESTS: s357 neu, s355 erweitert (SNAP_N, längstes Bild), s197 angepasst. FULL 0.65.442 (Arbeitsstand): 368 PASS / 68 FAIL, einzige neue
+Rot-Stelle s197 (Entscheid, angepasst -> PASS; 0.65.441 mit neuem s197 FAIL wie erwartet).
+addon_check AHSentinel-0.65.442.zip: OK. (Rot im Sniper-Satz in beiden Ständen: s1, s4, s9_bait_scan, s323 – alle in fail441.)

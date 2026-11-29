@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 29.11.2026 08:26 · Version 0.65.441 (Discord, angenommen; Spieltest Takt BESTANDEN = Referenz SN-SCHUTZ); 0.65.442 in Arbeit
+## Stand 29.11.2026 08:59 · Version 0.65.442 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE; Nachlieferung Rechner B: eigener Zweig).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
@@ -10,13 +10,10 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN (pgrep run_all.sh leer). FULL 0.65.436:
  je Funktion SINGLE=Mod:Fn. PC-Daten entpackt: /tmp/claude-0/tb1/pc_cur.lua (27.11. 23:17).
 
 ## Gerade in Arbeit
-- REGEL SN-SCHUTZ (Entscheid 08:20): jede Änderung am Sniper-Weg nur mit Takt-Nachbau vorher/nachher (≤ 0,8 s), ganzem Sniper-Satz ohne neue
-  Rot-Stelle gegen 0.65.441, Zeile "SN-SCHUTZ: …" im Bericht; Sniper-Änderungen nie mit grossen Umbauten mischen.
-- 0.65.442 (Arbeitskopie, Sniper.lua = 0.65.441 unverändert): DEF-OFF1 (A:StartOff: Laden + AH-Öffnen -> armed/enabled aus, Chatzeile 1×;
-  s357), BRW1 (BUY_CHANGED/ITEMINFO bei > 400 Zeilen -> UI:RefreshLater in Portionen; s355 SNAP_N=2300: längstes Bild 32 -> 12 ms),
-  BUY-WAIT1 (a) Text "Warte auf den Wächter (prüft ein Schnäppchen)" (Sn.extra/ Sniper aus), (b) "Lade Angebote ..." statt "Keine Angebote."
-  FULL läuft (sim_full442.txt). (c) 8-s-Suche ohne Antwort und SN-WAE1 = Sniper.lua -> eigene Version unter SN-SCHUTZ.
-- Zurückgestellt (Patch /tmp/claude-0/lag3_itempasses.patch): LAG3 ItemPasses je Link – Sniper.lua, eigene Version unter SN-SCHUTZ.
+- REGEL SN-SCHUTZ (08:20): Sniper-Weg nur mit Takt vorher/nachher, ganzem Sniper-Satz (39 Szen., s. snschutz_*.txt), Zeile im Bericht.
+- 0.65.442: DEF-OFF1 (A:StartOff), BRW1 Teil (RefreshLater > 400 Zeilen), BUY-WAIT1 (a)(b). Sniper.lua = 0.65.441.
+- Als Nächstes: AHS-BUY-NAV1 (Entscheid 08:26: Suchknopf in Item-Ansicht = Aktualisieren; Einkauf, Wächter, Schnäppchen, Markt,
+  Verkaufen; Sniper-Ansicht NICHT). Danach eigene Sniper-Version unter SN-SCHUTZ: BUY-WAIT1 (c) Probe ≤ 2 s, SN-WAE1, LAG3-Patch.
 
 ## Nächste Schritte (Reihenfolge = Masterplan Supervisor 28.11. 10:20, verbindlich)
 1. (FULL 0.65.439: 364/67, fail439.txt.) Jetzt Schritt 2 Rest (T459, SN-LAG2, SP1 d), dann 2b-Rest (DE-MSG1 u. a.).
