@@ -2,9 +2,9 @@ BuffSentinel 0.9.74 – BS-TIMER1 Nachbesserung · umgesetzt, zur Prüfung
 Testversion nur announce/ (DL-ABN), md5 219459980ccfd727ea7907d3bc34feed. download/ bleibt 0.9.72; 0.9.73 ist ebenfalls noch ungeprüft
 (0.9.74 enthält 0.9.73 vollständig).
 
-ANLASS: Protokoll des Nutzers 29.11. 11:50 (0.9.73, Krieger L32, 7 Kämpfe 11:25–11:42).
-- cast: Zauber-ID im Kampf lesbar 51, geschützt 0, nil 0 (bestätigt Schritt 1 erneut); "davon bekannte Buffs 1" (Kampf 11:41).
-- Kämpfe kurz; Schlachtruf (11549) dauert 180 s -> im Protokoll ist kein Ablauf im Kampf belegt; T274 noch offen.
+ANLASS: Protokoll des Nutzers 29.11. 11:50 (0.9.73, Krieger L32, Sitzung ab 11:25; ausführlich gezeigt die letzten 6 Kämpfe 11:39–11:42).
+- cast: Zauber-ID im Kampf lesbar 51 (8+12+8+8+8+7), geschützt 0, nil 0 (bestätigt Schritt 1 erneut); "davon bekannte Buffs 1" (Kampf 11:41).
+- Schlachtruf (11549) dauert 180 s; ob er im Kampf ablief, zeigt das Protokoll nicht (Verdacht: Kämpfe kürzer, zu messen); T274 offen.
 - 0.9.73 schrieb nichts über den Zähler ins Protokoll -> ob er angezeigt wurde, ist aus dem Protokoll NICHT belegbar.
 
 BEFUNDE AN 0.9.73 (eigene Durchsicht, mit Beleg im Nachbau):
