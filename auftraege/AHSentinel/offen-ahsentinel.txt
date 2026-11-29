@@ -8353,3 +8353,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       [D] 6); 26 [?] noch NICHT begründet -> Auftrag läuft (nächster Punkt). Gut so – ehrlich als "nicht begründet" markiert.
     - Neu s366 (Rasten reihum, 0.65.445-Sniper, 60 Rasten: nicht bereit 7) – Messung für morgen (ROT2/Halt-Verdacht), heute nichts am Sniper.
     - BRW1 bleibt HOCH/offen (Spieltest morgen; Nachbau trifft Spielwerte nicht).
+
+>>> KONTROLLGANG 22:20 – AHS 0.65.447 + Bericht rote Tests Teil 2. Supervisor: ANGENOMMEN (Code), addon_check OK (0 WARNUNG). Selbst nachgeprüft: diff 0.65.446..447 =
+    Waves.lua, UI_Profit.lua, 10 Locales, Version – keine Sniper-Datei (Entscheid 20:39 eingehalten).
+    - AHS-MR4-T: Ursache als Verdacht ehrlich benannt (Stufe nur aus GetItemInfo, Tagesrechnung bei kaltem Cache), Fix mit gespeicherter Stufe + Nachholen,
+      neue Messzeile "MA4 Stufenbänder". Im Spiel zu belegen (Zeile im nächsten Protokoll; Band belegt nach 1 Tag). HINWEIS Leistung: bis 300 Item-Anfragen je
+      Rechnung – über die bestehende ITEMINFO-Drosselung? Im Bericht belegen (LANGSAM-Zeilen nach Login prüfen).
+    - AHS-SP-MENGE: Rechnung belegt korrekt (Menge × bestes Stück ≥ Summe ist richtig, kein Fehler), Anzeige ehrlicher (Spalte "Gewinn/St. max",
+      Tooltip mit Stufen). Richtig (Psychologie: Einzelfall statt Summe, nichts geschönt).
+    - Rote Tests: weitere 12 als veraltet belegt und repariert (nur Tests); erwartet 30 rot, Rest ehrlich "nicht begründet". Weiter so.
