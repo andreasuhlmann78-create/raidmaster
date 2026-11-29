@@ -874,3 +874,20 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     >>> Nachtrag 14:42: Nutzer bestätigt "kam keine vorwahrung" -> BEFUND BS-TIMER1-WARN1 (HOCH, belegt durch Protokoll 14:05 + Nutzer):
         Vorwarnung 5 s vor Ablauf kommt im Spiel nicht. Ursache belegen (Messzeilen wie oben), beheben, Nachbau vorher FAIL / nachher PASS,
         dann erneuter Spieltest (Vorwarnung + Wiederholung alle 10 s).
+
+>>> AUFTRAG BS-CD1 (Entscheid des Nutzers 29.11. 13:31 + 14:40, Supervisor 14:45): Abklingzeit als Zahl DIREKT AUF DEN AKTIONSKNÖPFEN
+    Wortlaut: "es soll direkt auf den Aktionen erscheinen und zwar egal ob im Kampf oder nicht" (Bild: Standard-Aktionsleisten, nur Ziffernblatt,
+    keine Zahl). Gilt für jeden Knopf der Aktionsleisten mit Abklingzeit (Zauber, Gegenstände/Tränke, Makros mit Zauber).
+    - Zahl gross mitten auf dem Knopf (Restzeit: ab 60 s "3m", darunter Sekunden; unter 3 s mit einer Nachkommastelle erlaubt). Die Anzahl
+      unten rechts (z. B. 16, 11, 7) bleibt unverändert und darf nicht verdeckt werden. Weiss; letzte 5 s rot (Vorschlag Supervisor, Nutzer kann
+      ändern -> Option). Globale Abklingzeit (≤ 1,5 s) NICHT anzeigen. Option "Abklingzeit auf Aktionsknöpfen" (Standard an).
+    - Nur Bild: keine sicheren Knöpfe ändern (keine Attribute, kein Show/Hide der Blizzard-Knöpfe), eigene FontString/Overlay auf einem eigenen,
+      nicht geschützten Rahmen oder per hooksecurefunc auf das Cooldown-Objekt des Knopfs. Andere Leisten-Addons (Bartender/Dominos) nicht
+      nötig, aber nicht kaputt machen.
+    SCHRITT 1 – MESSEN (zuerst, nur lesen, wie BS-TIMER1): Sind Start/Dauer der Abklingzeit im Kampf in Forever lesbar oder geschützt?
+      Je Kampf zählen: GetActionCooldown(slot) lesbar/geschützt/nil, C_Spell.GetSpellCooldown bzw. GetSpellCooldown lesbar/geschützt, und ob
+      das Cooldown-Objekt des Knopfs (SetCooldown-Hook) Werte liefert, die lesbar sind. Ausserhalb des Kampfs dasselbe. Protokollzeile je Kampf.
+    SCHRITT 2 – BAUEN (nur mit belegtem Weg; ist im Kampf alles geschützt: berichten, NICHT raten, Nutzer entscheidet neu).
+    Leistung: kein OnUpdate je Knopf; ein gemeinsamer Ticker (z. B. 0,1–0,2 s) nur solange eine Abklingzeit läuft; ≤ 1 ms je Bild bei 72 Knöpfen.
+    Tests: Nachbau (Zauber mit 2 min, GCD ignoriert, Gegenstand, Ablauf -> Zahl weg, Anzahl bleibt, Option aus), Gegenproben rot. Locales, CHANGELOG.
+    Reihenfolge: NACH BS-TIMER1-WARN1 (HOCH). Messung (Schritt 1) darf in dieselbe Version wie WARN1.
