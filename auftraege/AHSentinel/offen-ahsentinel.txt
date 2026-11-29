@@ -8189,3 +8189,5 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
         AUFTRAG AHS-CAN2 (NIEDRIG, Messung): Quelle belegen – kommt das Ereignis nativ vom Client (Seller.lua Z. 2193 Reg("AUCTION_CANCELED") mit
         auctionID) oder aus LegacyAH.lua Z. 776 (ERR_AUCTION_REMOVED)? Die IDs 344521713–344525894 liegen dicht beieinander: Sind es eigene Auktionen
         (mit der eigenen Auktionsliste vergleichen) oder fremde? Protokollzeile um "Quelle" und "eigene ja/nein" ergänzen. Kein Verhalten ändern.
+    >>> Nachtrag 18:28: Nutzer bestätigt "ja waren beide aus" -> Spieltest (1) AHS-DEF-OFF1 (Sniper und Wächter beim AH-Öffnen aus) BESTANDEN.
+        Offen aus dem Spieltest: (3) BRW1 (HOCH, nicht bestanden), (4) "Aktualisieren" in der Item-Ansicht (Nutzer noch gefragt).
