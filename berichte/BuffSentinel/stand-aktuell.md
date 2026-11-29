@@ -1,14 +1,13 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 21:52 · Version 0.9.96 (Testversion nur announce/, md5 91111dc3…)
-download/ = 0.9.95 (angenommen 21:45, prom.sh). Ungeprüft: 0.9.96 (RASTER-Zeile nennt Felder der Plaketten-Symbole, T289 line).
-Bericht ...-0.9.95-download-0.9.96-plaketten-felder. Wecker: alle 15 min ins Repo bis 23:45 (send_later, Nutzer 20:42).
+## Stand 29.11.2026 22:26 · Version 0.9.96 (in download/, angenommen 22:20)
+download/ = 0.9.96 (= neueste Version). Keine offenen Aufträge. Wecker: alle 15 min ins Repo bis 23:45 (send_later, Nutzer 20:42).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.96; nach ANGENOMMEN: prom.sh 0.9.96.
+1. Auf neue Aufträge warten (Wecker); Uploads auswerten (RASTER-Felder, WAFFE, ZAEHLER Ziel).
 2. Nutzer/Offizier A: T288 (Leuchten ausserhalb; im Kampf Zeile plaketten), Waffenwechsel im Kampf (WAFFE), ZAEHLER Ziel-Zählung.
 3. Zeilen RASTER/plaketten auswerten (greift das Plaketten-Leuchten? Fehl-Leuchten durch Buffs?).
 4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
