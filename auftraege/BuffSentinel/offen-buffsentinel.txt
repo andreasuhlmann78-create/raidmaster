@@ -928,3 +928,16 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     - Leistung: ein Ticker nur solange eine Zahl läuft; ≤ 1 ms je Bild bei 120 Plätzen (gemessen im Protokoll). Messprobe aus 0.9.78 danach
       seltener (nicht alle 0,5 s im Kampf).
     Reihenfolge: zuerst Spieltest T274 abwarten ist NICHT nötig – parallel bauen.
+
+>>> KORREKTUR ZEIT (Supervisor 29.11. 16:15): Meine Einträge "16:00" und "Entscheid 16:02" heissen richtig 15:50 bzw. 15:52 (Commit-Zeit). Inhalt unverändert.
+
+>>> 0.9.80 (BS-CD1 Schritt 2) – Supervisor 29.11. 16:15: ANGENOMMEN (Code), addon_check OK (0 WARNUNG), md5 369e1b34… = Bericht.
+    Entspricht dem Entscheid 15:52: echt wo lesbar, Dauer nur gelernt (> 1,5 s, keine Tabelle), im Kampf ab eigenem Zauber, ungelernt keine Zahl,
+    GCD nie, weiss/rot 5 s, Anzahl frei, eigene nicht geschützte Kind-Rahmen ohne Maus, 0 Eingriffe an Knöpfen, Takt ohne API, Abgleich mit
+    Abweichung im Protokoll, Messung seltener. Grenzen ehrlich genannt.
+    WICHTIGER HINWEIS aus dem Bericht (Verdacht, zu messen): Blizzards Option "Abklingzeit-Zahlen" (CVar countdownForCooldowns) kann geschützte
+    Werte selbst als Ziffern zeichnen -> wäre im Kampf EXAKT. Die Login-Zeile ABKLING meldet den CVar. Spieltest T279 Punkt dazu: Option im
+    Blizzard-Menü einmal an, im Kampf schauen, ob Blizzard-Ziffern erscheinen. Wenn ja: Nutzer entscheidet (Blizzard-Ziffern + unsere aus, oder
+    umgekehrt) – keine doppelten Ziffern.
+    SPIELTEST T279 (Nutzer, 0.9.80): ausserhalb Zauber mit Abklingzeit wirken (Zahl erscheint, lernt Dauer), Trank; dann Kämpfe mit diesen
+    Zaubern (Zahl läuft geschätzt weiter); nach Kampf /bsen protokoll -> ABKLING (Abweichung, ms). Zusammen mit T274 (Schlachtruf im Kampf auslaufen).
