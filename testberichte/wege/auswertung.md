@@ -1067,3 +1067,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 4720 | 1441 | kein Ort im Datenpaket -> 77.2,77.5 | - | fehlt im Datenpaket |
 | 7824 | 1446 | 51.6,25.4 -> 51.6,25.4 | 0.0 % | klein |
 | 257315 | 1440 | kein Ort im Datenpaket -> 60.3,72.6 | - | fehlt im Datenpaket |
+| 4877 | 1441 | 46.2,51.5 -> 46.1,51.4 | 0.1 % | klein |
+| 10377 | 1441 | 44.9,48.9 -> 44.9,49.1 | 0.2 % | klein |
+| 10537 | 1441 | 45.7,50.7 -> 45.7,50.7 | 0.0 % | klein |
+| 10539 | 1441 | 44.6,50.3 -> 44.7,50.3 | 0.1 % | klein |
