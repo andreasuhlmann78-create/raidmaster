@@ -1,6 +1,6 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 08:14 · Version 0.9.72 (nur announce/, md5 7ab1897f…)
+## Stand 29.11.2026 08:29 · Version 0.9.72 (in download/, angenommen, md5 7ab1897f…)
 download/ = 0.9.72 (angenommen 29.11. 08:35, md5 7ab1897f…). 0.9.72: BS-RASTER1-ON – Klick-Raster Standard EIN (Forever, Reinigungsklassen; nil = an,
 eigene Wahl foreverGridSet bleibt; Umstellung MigrateRasterOn), Chatzeile einmal. In download/ seit 29.11. 08:36 (Offizier A bekommt es über den Uploader).
 Bericht 2026-11-29 …-0.9.72-bs-raster1-on.txt.
