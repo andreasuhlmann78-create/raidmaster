@@ -1,0 +1,33 @@
+BuffSentinel 0.9.77 – Befund BS-TIMER1-WARN1 (Supervisor 29.11. 14:40/14:42) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 0c62d58de5e910059a22dfb54ff06bf5. Enthält 0.9.75/0.9.76.
+
+URSACHE (aus Code + Protokoll 14:05 + Nachbau; Sekunden-Messung im Spiel folgt mit der neuen ZAEHLER-Zeile):
+- Kampf 14:05: vor dem Kampf 1 (Zähler aus dem Abgleich), Ablauf 1, Vorwarnung 0, neu gewirkt 1. Kampf 14:04 davor: Meldungen 0, also
+  lief der Zähler 14:04 im Kampf noch nicht in die 5-s-Zone. Cast 14:02 + 180 s = ca. 14:05.
+- Im Kampf tickt der Zähler alle 0,2 s; die Vorwarnung kommt bei jedem Takt mit 0 < Rest <= 5 s. Nachbau mit 0.9.76-Timer.lua: Kampfbeginn
+  mit Rest 3 s -> Vorwarnung kommt beim ersten Takt (w1 = ja). Der Fall "Ticker läuft im Kampf nicht" ist zudem durch die Daten
+  ausgeschlossen: Kämpfe nur mit "vor dem Kampf" zeigen "angezeigt ja", das geht nur, wenn CombatStart mit InFight = wahr lief (dort
+  startet auch der Ticker).
+- Ablauf ohne Vorwarnung ist im Code von 0.9.74–0.9.76 nur möglich, wenn der erste Takt im Kampf Rest <= 0 sah: die 5-s-Zone (und der
+  Ablauf) lagen AUSSERHALB des Kampfs. Ausserhalb gab es keinen Ticker (nur im Kampf) -> keine Vorwarnung; der Zähler blieb stehen
+  (Aura-Scan direkt nach dem Kampf gesperrt, auraHoldUntil) und meldete beim nächsten Kampfbeginn "Ablauf". Nachbau 0.9.76: w2
+  (Vorwarnung ausserhalb) = nein, w3 (Kampfbeginn nach Ablauf) = nein.
+  -> belegt als Mechanismus; die genaue Sekunde zeigt der nächste Spieltest (Rest beim Kampfbeginn <= 0 bzw. "Vorwarnungen ausserhalb").
+
+UMSETZUNG (Timer.lua, Display.lua BarState):
+- Ticker auch ausserhalb des Kampfs, aber nur solange eine Vorwarnung aussteht (danach wieder aus). Ausserhalb: Vorwarnung einmal
+  (Ton "Buff" wenn an, Leuchten in der Buffleiste); Ablauf ausserhalb still markiert (dort meldet die normale Erinnerung), im nächsten
+  Kampf beim ersten Takt sofort "Ablauf" (nicht erst nach 10 s). Wiederholung nur im Kampf (wie Entscheid 28.11.).
+- Abgleich an der echten Aura setzt den Meldestand nur zurück, wenn der Buff wirklich neu läuft (Start > 0,5 s anders) – sonst käme die
+  Vorwarnung bei jeder anderen Aura-Änderung neu.
+- ZAEHLER-Zeile + Messwerte (Wunsch Supervisor): Rest beim Kampfbeginn, erster Takt (ms), beim Kampfbeginn schon abgelaufen, Vorwarnungen
+  ausserhalb.
+
+TESTS: T273 neu "warn1" (w1 Kampfbeginn Rest 3 s -> Vorwarnung + Messwerte; w2 ausserhalb Vorwarnung einmal, gleicher Abgleich setzt nicht
+zurück, Ticker danach aus; w3 ausserhalb abgelaufen -> erster Takt im Kampf "Ablauf", Zeile enthält Rest/erster Takt 200 ms/1/1) und
+"sync" angepasst (ausserhalb wartet der Ticker auf die Vorwarnung, Buff weg -> Ticker aus). Vorher/nachher: mit Timer.lua aus 0.9.76
+warn1 FEHLER (w1 ja – nur Messwerte fehlen –, w2 nein, w3 nein), mit 0.9.77 OK. Nachbau 8/8 PASS, addon_check OK.
+
+SPIELTEST (Nutzer): Schlachtruf wirken, zwischen Kämpfen auslaufen lassen (Vorwarnung 5 s vorher, Buffleiste leuchtet) und einmal im
+Kampf auslaufen lassen (Vorwarnung, Ablauf, alle 10 s Wiederholung); /bsen protokoll -> ZAEHLER mit neuen Werten.
+Nächster Punkt: BS-CD1 (neu im Repo 29.11.).
