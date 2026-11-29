@@ -8191,3 +8191,24 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
         (mit der eigenen Auktionsliste vergleichen) oder fremde? Protokollzeile um "Quelle" und "eigene ja/nein" ergänzen. Kein Verhalten ändern.
     >>> Nachtrag 18:28: Nutzer bestätigt "ja waren beide aus" -> Spieltest (1) AHS-DEF-OFF1 (Sniper und Wächter beim AH-Öffnen aus) BESTANDEN.
         Offen aus dem Spieltest: (3) BRW1 (HOCH, nicht bestanden), (4) "Aktualisieren" in der Item-Ansicht (Nutzer noch gefragt).
+
+>>> BEFUND AHS-SN-ROT2 (HOCH, Sniper, SN-SCHUTZ) – Supervisor 29.11. 18:35, Hinweis des Nutzers 18:21 "schau ob im Sniper die Items reihum getroffen wurden"
+    Daten: Takt-Protokoll db.sniper.takt (Daten-Repo, Upload 18:15, 0.65.443), letzte 90 Suchen bis 18:14:55, 3 Ziele i:7048 (Max 1878), i:14752
+    (Max 2049), i:9806 (Max 2011), alle mit Treffern bei JEDER Suche (SNIPER-SUCHE: 7048 316–326 ≤ Max, 14752 8–9 ≤ Max, 9806 2–3 ≤ Max).
+    - SUCHE reihum: JA, streng 7048 -> 14752 -> 9806 -> 7048 … (je 30). Takt ohne Halt 0,70–0,80 s.
+    - TREFFER vorne/Halt: NEIN. Nach der Suche von i:9806 folgte ein Treffer-Halt 29 von 30, nach i:7048 17 von 30, nach i:14752 NUR 4 von 30.
+      -> Der Treffer von 14752 kam fast nie nach vorne (Anzeige/Raste), obwohl er bei jeder Suche da war.
+    Ursache (Code, belegt aus Sniper.lua 0.65.443): FinishSearch Z. 2608–2619: der vordere Treffer bleibt ROTATE_S = 3 s; endet eine Suche innerhalb
+    der 3 s, wird ihr Treffer nur angehängt (QueueHit) und self.result = prevResult. Der Halt (Z. 4441–4446) misst an self.result.time (dem alten
+    Treffer) -> kein Halt, nächste Suche. Gewechselt wird nur, wenn GENAU beim Ende einer Suche die 3 s um sind -> "der Treffer der eben fertigen
+    Suche" übernimmt. Bei 3 Zielen und einer Runde von ~5–6 s rastet das in einen festen Takt ein: immer dieselben Ziele kommen beim Ablauf der 3 s
+    gerade an die Reihe (9806, 7048), 14752 fast nie. Wechsel nach "eben fertig" statt nach "am längsten nicht vorne" = nicht reihum.
+    Auftrag (nur unter SN-SCHUTZ, Regeln wie 29.11. 08:20):
+    1) Beim Wechsel nach ROTATE_S den wartenden Treffer nehmen, der am LÄNGSTEN nicht vorne war (Warteschlange der Treffer, je Ziel), nicht den der
+       eben fertigen Suche. Ein Ziel ohne Treffer fällt aus der Warteschlange.
+    2) Nichts am Such-Takt, an HIT_HOLD/HIT_HOLD_REPEAT, Kauf, Raste ändern ausser dieser Auswahl.
+    3) Nachbau mit genau diesen Daten (3 Ziele, Dauertreffer, Runde 0,7/3,1/1,7 s): vorher 14752 vorne ≤ 15 % (FAIL), nachher jedes Ziel 33 % ± 10 %
+       (PASS); SN-Satz ohne neues Rot; Takt-Nachbau vorher/nachher gleich (Median ≤ 0,8 s ohne Treffer). Berichtzeile "SN-SCHUTZ: berührt …".
+    4) Protokoll: neue Zeile je Minute "SNIPER-VORNE" mit Anteil vorne je Ziel (ohne Namen, Item-ID genügt), damit der Spieltest es belegt.
+    Selbstkritik Supervisor: Meine Auswertung 18:20 sah nur den Such-Takt (bestanden) und übersah die Verteilung der Treffer vorne. Prüfregel neu:
+    Bei mehreren Zielen mit Treffer immer "Halt nach Suche je Ziel" zählen, nicht nur den Median.
