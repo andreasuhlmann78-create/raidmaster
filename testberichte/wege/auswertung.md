@@ -114,16 +114,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 194, Knoten 429, zusammenhängende Teile 8
+- Wegstücke 199, Knoten 494, zusammenhängende Teile 11
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 368 Knoten, Bereich 3–57 / 32–93
-  - Teil 2: 18 Knoten, Bereich 28–30 / 57–65
-  - Teil 3: 16 Knoten, Bereich 19–27 / 72–77
-  - Teil 4: 7 Knoten, Bereich 34–36 / 57–61
-  - Teil 5: 7 Knoten, Bereich 32–34 / 72–74
-  - Teil 6: 6 Knoten, Bereich 61–63 / 58–59
-  - Teil 7: 4 Knoten, Bereich 21–22 / 79–80
-  - Teil 8: 3 Knoten, Bereich 56–57 / 66–67
+  - Teil 2: 41 Knoten, Bereich 56–68 / 23–45
+  - Teil 3: 18 Knoten, Bereich 28–30 / 57–65
+  - Teil 4: 17 Knoten, Bereich 50–56 / 13–22
+  - Teil 5: 16 Knoten, Bereich 19–27 / 72–77
+  - Teil 6: 7 Knoten, Bereich 34–36 / 57–61
+  - Teil 7: 7 Knoten, Bereich 32–34 / 72–74
+  - Teil 8: 7 Knoten, Bereich 45–49 / 12–13
 
 ## Tirisfal (1420)
 
@@ -205,9 +205,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Vorgebirge von Hillsbrad (1424)
 
-- Wegstücke 923, Knoten 1306, zusammenhängende Teile 3
+- Wegstücke 952, Knoten 1312, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1293 Knoten, Bereich 27–71 / 10–79
+  - Teil 1: 1299 Knoten, Bereich 27–71 / 10–79
   - Teil 2: 11 Knoten, Bereich 31–33 / 20–26
   - Teil 3: 2 Knoten, Bereich 56–56 / 47–48
 - **Ausreisser:** Wegstück 1: Sprung 5.2 % von 61.8,39.2 nach 62.0,34.0
@@ -396,7 +396,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3342, Knoten 1186, zusammenhängende Teile 3
+- Wegstücke 3345, Knoten 1186, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1184 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
@@ -1018,3 +1018,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 11835 | 1458 | kein Ort im Datenpaket -> 46.6,71.9 | - | fehlt im Datenpaket |
 | 12807 | 1435 | 48.6,55.3 -> 48.5,55.4 | 0.1 % | klein |
 | 270038 | 1458 | kein Ort im Datenpaket -> 49.0,69.8 | - | fehlt im Datenpaket |
+| 2216 | 1424 | 61.4,19.1 -> 61.5,19.2 | 0.1 % | klein |
+| 2278 | 1424 | 62.6,20.7 -> 62.6,20.5 | 0.2 % | klein |
+| 2393 | 1424 | 62.3,19.0 -> 62.3,19.2 | 0.2 % | klein |
+| 2410 | 1424 | 61.6,20.9 -> 61.6,20.8 | 0.1 % | klein |
+| 2419 | 1424 | 62.8,20.2 -> 62.7,20.3 | 0.1 % | klein |
+| 2429 | 1424 | 63.9,19.7 -> 63.8,19.6 | 0.1 % | klein |
+| 2437 | 1424 | 61.5,20.9 -> 61.6,20.9 | 0.1 % | klein |
+| 2770 | 1424 | 61.9,19.6 -> 61.8,19.7 | 0.1 % | klein |
+| 4551 | 1458 | 63.3,48.6 -> 63.2,48.2 | 0.4 % | klein |
