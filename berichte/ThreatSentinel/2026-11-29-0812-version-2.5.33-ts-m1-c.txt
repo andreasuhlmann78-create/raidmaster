@@ -1,0 +1,39 @@
+BERICHT ThreatSentinel 2.5.33 – 29.11.2026 08:12 – DL-ABN 2.5.32 + TS-M1-c
+Projekt: ThreatSentinel · Status: umgesetzt, zur Prüfung
+
+A) 2.5.32 nach download/ (Auftrag 28.11. 22:15): erledigt 29.11. 08:06, Commit fd76c993.
+   download/ThreatSentinel-2.5.32.zip md5 44190623bff1bfabb9c19b9a5a8c8234 = announce/…-2.5.32.ThreatSentinel.zip; 2.5.31 im selben Commit
+   entfernt, README-Link 2.5.32. Workflow "Addon-Prüfung" für fd76c993: success.
+
+B) 2.5.33 = TS-M1-c – NUR announce/ (Testversion): announce/threatsentinel__threatsentinel-2.5.33.ThreatSentinel.zip,
+   md5 7b654d75b4f53b665679353656e3d30f, Commit 31f85585. addon_check "## ThreatSentinel-2.5.33.zip: OK", kein FEHLER, keine WARNUNG.
+   An der Anzeige NICHTS geändert (Entscheid 28.11. 14:00) – nur Messung.lua (+ Tests, CHANGELOG).
+   1. Zählen je Lage (ThreatSentinelDB.m1.lagen, Schlüssel "Rolle-Gruppe-Ort": Rolle T/H/D/?, Gruppe S allein/G Gruppe/R Schlachtzug,
+      Ort I Instanz/W offene Welt) und je Mob-Art (m1.mobArten: n normal, e Elite, b Boss = Stufe -1 oder worldboss, g geschützt, ? unbekannt).
+      Wert je Schlüssel: "Kämpfe/sit lesbar/det geschützt/nil/Ziel ich ja/nein/geschützt". Diese Zähler bleiben, auch wenn ein Kampf
+      aus dem Ringpuffer (20) fällt. Ausgabe im Protokoll: "Lagen (…)", "Mob-Art (…)", "Ziel TS-M1-c: Tank in Instanz n/10 · DD in Instanz
+      n/10 · Schlachtzug n". Je Kampf neu: "Lage T-G-I-e · gemessen x s nach Kampfbeginn · Mob gewählt: Bedrohung/im Kampf/erste".
+   2. ZUGRIFF GEÄNDERT: m1.access = { Build, Art von sit, Art von det } (nil zählt nicht). Weicht ein Kampf ab (Build ≠ gespeichert oder
+      sit/det von geschützt <-> lesbar): Zeile ns.Diag("M1-ZUGRIFF", "ZUGRIFF GEÄNDERT: <alt> -> <neu>") ins Protokoll, dazu m1.accessLog
+      (höchstens 5) – steht auch in /ts messung. Heutiger Stand im Protokoll: "Zugriff: 1.60.1 · Build 71139 sit=l det=g".
+   3. Deutung Kampf 28.11. 13:45 (Krieger Tank, Instanz 47, Gruppe 3; Daten testberichte/diagnose/ThreatSentinel/2.5.31-298b60526140.txt):
+      sit=nil, det=nil, UND sitP=nil (UnitThreatSituation("player") ohne Mob) – der Spieler hatte im Messzeitpunkt (1,5 s nach Kampfbeginn)
+      auf KEINEM Mob Bedrohung. Danach lief der Kampf normal weiter (LIST_UPDATE 186, 2059 Bilder). Ebenso 13:33: sit=nil/det=nil, aber
+      sitP lesbar -> der Spieler hatte Bedrohung, aber nicht auf plates[1].
+      Ursache im Code (belegt): (1) Die Messung nahm plates[1] = irgendeinen angreifbaren Mob mit Plakette, nicht zwingend einen im Kampf;
+      (2) der Zeitpunkt war fest 1,5 s – wird der Kampf von einem anderen ausgelöst (Gruppenmitglied zieht, Heilung auf dich im Kampf),
+      ist der Tank zu dem Zeitpunkt noch auf keiner Bedrohungsliste. Welcher der beiden Auslöser 13:45 war: Verdacht, zu messen.
+      (3) Zusätzlich fehlen 13:45 (und weiteren Kämpfen) die Zeile (b) und die Kosten: dort brach ReadPlate am Fehler TS-M1-ERR1 ab
+      (tMe=g) – passt zum Befund von 20:14.
+      Abhilfe in 2.5.33 (nur Messung): hat der Spieler noch keine Bedrohung (sitP = nil), bis zu 2× nach je 3 s noch einmal messen; als Mob
+      zuerst einer mit Bedrohungs-Stufe für den Spieler, sonst einer im Kampf, sonst der erste – "Mob gewählt" und "gemessen x s nach
+      Kampfbeginn" stehen je Kampf im Protokoll. Ein nil-Kampf ist damit "kein Bezug zum Mob" und von "geschützt" klar getrennt.
+   4. Grösse: tank/st/sc/raw/val fallen weg (stehen schon in det mit 5 Rückgaben). Ungünstigster Fall gemessen (T-M1d): 20 Kämpfe alle
+      Quellen lesbar + ALLE 24 Lagen + 5 Mob-Arten mit 3-stelligen Zählern + 5 Zugriffs-Zeilen = 11 929 Byte ≤ 20 480.
+   Tests (umgesetzt, zur Prüfung):
+   - T-M1d (neu, Nachbau, 3 Kämpfe Tank/Gruppe/Instanz/Elite, 2× geschützt, 1× lesbar): "Lage T-G-I 3/1/2/0/3/0/0, Mob e 3/1/2/0/3/0/0,
+     Zugriff gleich 0 Zeilen, geändert 1/1, jetzt l/l, Lauf T-G-I-e, Ziel-Zeile true, ZUGRIFF-Zeile true, Grösse ≤ 20 KB true"
+     (Gegenprobe: zwei Kämpfe mit gleichem Zugriff -> 0 Zeilen; erst der dritte mit anderem Zugriff -> 1).
+   - secret_hook.py (berichte/ThreatSentinel/offline/) jetzt auch mit geschütztem UnitLevel/UnitClassification/UnitAffectingCombat/IsInRaid:
+     2.5.33 "geschützte Tests gefunden 0"; 2.5.31 weiter rot (Zeile 313).
+   - T-M1/T-M1b/T-M1c grün. Offline alles: Forever 319/325, Era 323/329 – je 6 bekannte Nachbildungsfälle, ausserhalb 0.
