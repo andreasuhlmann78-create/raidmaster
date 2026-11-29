@@ -1,0 +1,312 @@
+BuffSentinel-Protokoll v0.9.83 · 29.11. 21:12
+Client deDE · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  29.11. 18:57 L46 DRUID v0.9.83 forever
+  29.11. 17:51 L46 DRUID v0.9.72 forever
+  29.11. 14:04 L45 DRUID v0.9.72 forever
+  29.11. 13:18 L44 DRUID v0.9.72 forever
+  29.11. 12:41 L44 DRUID v0.9.72 forever
+  29.11. 08:25 L44 DRUID v0.9.71 forever
+  28.11. 20:31 L44 DRUID v0.9.69 forever
+  28.11. 20:11 L44 DRUID v0.9.69 forever
+  28.11. 19:41 L43 DRUID v0.9.69 forever
+  28.11. 19:41 L43 DRUID v0.9.69 forever
+
+== Diagnose
+  Fehler in dieser Sitzung: 0
+  Version forever · Sperren: ja · Kampflog: nein · Aurenzugriff verweigert: 0
+  Leistung im letzten Kampf: Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 1652 Rahmen
+  Vorrat je Taschen-Ereignis: 97 Ereignisse, Mittel 0.68 ms, höchstens 1.89 ms
+  MARKT-NETZ: v10 · an · Scans mitgelesen 0 · gesendet/empfangen 0/194 · gespeicherte Items 0
+  MARKT-NETZ v10 · an · Addons: AHSentinel, BuffSentinel, GuildSentinel, LevelPilot, ProfessionSentinel, RaidMaster, ThreatSentinel
+  MARKT-NETZ Scans 0 (davon vom Host übergeben 0; zuletzt 0 Auktionen, 0 Items, 0 ms in 0 Bildern) · Vergleiche 0 · abgebrochen 0
+  MARKT-NETZ Items 7469 (eigen 3518, Netz 3951, Absatz gemessen 763) · gesendet 0 · empfangen 194 · angenommen 1713 · Warteschlange 0
+  MARKT-NETZ verworfen: ausreisser 31
+  MARKT-NETZ Test-IDs entfernt: 0
+  SYNC GoldSentinelSync 3 · Wege: keiner · Mitspieler (1 Std.): AHSentinel 4, BuffSentinel 4, GoldSentinelMarkt 4, GoldSentinelTest 4, GuildSentinel 4, LevelPilot 4, LevelPilotG 4, ThreatSentinel 4
+  SYNC gesendet 12509 · empfangen 10243 · verworfen: duplicate 735 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 6 (mit Sync 2: 6, pausiert 3) · gesendet 39 · weitergegeben 0 · offline 20 · Listen 28 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  SYNC BuffSentinel gesendet 155 · empfangen 94
+  BS-M1 Messung Reinigen (BuffSentinelDB.m1, nur lesen, Option ein): Addon 0.9.83 · Build 16001 · zuletzt 29.11. 21:00 · Durchläufe 19 (+388 zusammengefasst) · Kosten je Bild max 0.35 ms, über 1 ms: 0 von 3681 · Grösse ~19755 Byte
+  - kampf 29.11. 21:00 v0.9.83 b16001 · party 5 · player:DRUID/party:PRIEST · Rolle TANK · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 5, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 55 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 41 · geschützt 0 · nil 0 · davon bekannte Buffs 2
+      unitAura: Ereignisse 152 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 29.11. 21:00 v0.9.83 b16001 · party 5 · player:DRUID/party:PRIEST · Rolle TANK · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 5, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 4 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 0 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 6 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 29.11. 20:58 v0.9.83 b16001 · party 5 · player:DRUID/party:PRIEST · Rolle TANK · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 5, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 22 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 25 · geschützt 0 · nil 0 · davon bekannte Buffs 1
+      unitAura: Ereignisse 57 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 29.11. 20:58 v0.9.83 b16001 · party 5 · player:DRUID/party:PRIEST · Rolle TANK · max 0.08 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 5, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 8 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 8 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 20 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 29.11. 20:58 v0.9.83 b16001 · party 5 · player:DRUID/party:PRIEST · Rolle TANK · max 0.13 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 5, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 17 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 18 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 45 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 29.11. 20:57 v0.9.83 b16001 · party 5 · player:DRUID/party:PRIEST · Rolle TANK · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 5, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 7 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0
+      cast: eigene Zauber im Kampf: ID lesbar 6 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 21 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+    zusammengefasst: idx: Fehler 382, lesbar 3, nil 3 · idxRAID: Fehler 382, nil 6 · slots: Fehler 382, lesbar 3, nil 3 · unitAuras: Fehler 382, lesbar 3, sonst 3 · instanceID: lesbar 3, sonst 385 · forEach: Fehler 382, lesbar 3, sonst 3 · unitDebuff: fehlt 388 · blizzRahmen: sonst 388 · blizzMax: sonst 346 · cast: geschützt 346 · unitAura: geschützt 381, sonst 1 · namen: sonst 6 · cvars: fehlt 6 · rahmen: fehlt 6
+    Buff-Dauer eigener Buffs (Zauber-ID=Sekunden, ausserhalb des Kampfs gelesen): 1129=30, 1135=30, 1850=15, 2479=30, 2893=8, 5229=10, 8098=1800, 8907=3600, 8910=12, 9750=21, 9756=600, 9821=15, 9839=12, 11334=3600, 11348=3600, 16812=45, 16870=15, 22812=15, 22842=10, 25722=900, 429959=7200, 1229739=60, 1229741=3600, 1248406=900
+
+== Einträge (200, neueste zuerst)
+[29.11. 21:07] SYNC gesendet 155, empfangen 94, verworfen 40 (duplicate 40)
+[29.11. 21:02] ABKLING Kampf: geschätzt gestartet 9, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 196 geschützt 384 · Durchsichten 99 (max 0.57 ms), Takt max 0.24 ms · im Kampf übersprungen (schon geschützt) 5000
+[29.11. 21:02] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 5 (Vorwarnung 1, Ablauf 1, Wiederholung 3) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 66.4 s · erster Takt 69 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton
+[29.11. 21:02] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 1652 Rahmen
+[29.11. 21:00] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 10 geschützt 54 · Durchsichten 6 (max 0.50 ms), Takt max 0.00 ms · im Kampf übersprungen (schon geschützt) 216
+[29.11. 21:00] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 78.6 s · erster Takt 19 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton
+[29.11. 21:00] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 140 Rahmen
+[29.11. 20:59] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 128 geschützt 165 · Durchsichten 65 (max 0.52 ms), Takt max 0.12 ms · im Kampf übersprungen (schon geschützt) 3355
+[29.11. 20:59] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 165.0 s · erster Takt 186 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:59] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 684 Rahmen
+[29.11. 20:58] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 30 geschützt 55 · Durchsichten 16 (max 0.51 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 771
+[29.11. 20:58] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 186.0 s · erster Takt 167 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:58] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 231 Rahmen
+[29.11. 20:58] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 101 geschützt 110 · Durchsichten 51 (max 0.52 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 2651
+[29.11. 20:58] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 218.8 s · erster Takt 29 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:58] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 533 Rahmen
+[29.11. 20:57] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 22 geschützt 55 · Durchsichten 12 (max 0.52 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 554
+[29.11. 20:57] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 238.9 s · erster Takt 180 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:57] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 217 Rahmen
+[29.11. 20:57] SYNC gesendet 155, empfangen 94, verworfen 40 (duplicate 40)
+[29.11. 20:57] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 128 geschützt 110 · Durchsichten 65 (max 0.52 ms), Takt max 0.07 ms · im Kampf übersprungen (schon geschützt) 3412
+[29.11. 20:57] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 290.6 s · erster Takt 128 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:57] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 815 Rahmen
+[29.11. 20:56] ABKLING Kampf: geschätzt gestartet 8, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 118 geschützt 218 · Durchsichten 60 (max 0.52 ms), Takt max 0.39 ms · im Kampf übersprungen (schon geschützt) 3028
+[29.11. 20:56] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 382.5 s · erster Takt 54 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:56] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 974 Rahmen
+[29.11. 20:55] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 36 geschützt 110 · Durchsichten 19 (max 0.53 ms), Takt max 0.10 ms · im Kampf übersprungen (schon geschützt) 880
+[29.11. 20:55] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 407.2 s · erster Takt 74 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:55] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 348 Rahmen
+[29.11. 20:54] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 163 geschützt 116 · Durchsichten 82 (max 0.52 ms), Takt max 0.10 ms · im Kampf übersprungen (schon geschützt) 4345
+[29.11. 20:54] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 479.4 s · erster Takt 152 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:54] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 824 Rahmen
+[29.11. 20:53] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 120 geschützt 55 · Durchsichten 61 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 3250
+[29.11. 20:53] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 521.3 s · erster Takt 147 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:53] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 659 Rahmen
+[29.11. 20:52] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 112 geschützt 110 · Durchsichten 57 (max 0.52 ms), Takt max 0.23 ms · im Kampf übersprungen (schon geschützt) 2971
+[29.11. 20:52] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 559.5 s · erster Takt 144 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:52] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 688 Rahmen
+[29.11. 20:51] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 161 geschützt 178 · Durchsichten 81 (max 0.52 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 4235
+[29.11. 20:51] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 5 (Vorwarnung 1, Ablauf 1, Wiederholung 3) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 9.0 s · erster Takt 185 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton
+[29.11. 20:51] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 799 Rahmen
+[29.11. 20:50] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 26 geschützt 55 · Durchsichten 14 (max 0.52 ms), Takt max 0.14 ms · im Kampf übersprungen (schon geschützt) 660
+[29.11. 20:50] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 27.4 s · erster Takt 103 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:50] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 218 Rahmen
+[29.11. 20:50] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 78 geschützt 110 · Durchsichten 40 (max 0.55 ms), Takt max 0.07 ms · im Kampf übersprungen (schon geschützt) 2035
+[29.11. 20:50] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 72.3 s · erster Takt 180 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:50] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 449 Rahmen
+[29.11. 20:49] ABKLING Kampf: geschätzt gestartet 6, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 156 geschützt 220 · Durchsichten 78 (max 0.52 ms), Takt max 0.23 ms · im Kampf übersprungen (schon geschützt) 4070
+[29.11. 20:49] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 131.6 s · erster Takt 98 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:49] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 870 Rahmen
+[29.11. 20:48] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 140 geschützt 110 · Durchsichten 71 (max 0.52 ms), Takt max 0.11 ms · im Kampf übersprungen (schon geschützt) 3740
+[29.11. 20:48] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 198.1 s · erster Takt 17 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:48] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 808 Rahmen
+[29.11. 20:47] SYNC gesendet 139, empfangen 89, verworfen 35 (duplicate 35)
+[29.11. 20:47] ABKLING Kampf: geschätzt gestartet 11, geschätzt beim Ende 8, verglichen 8, Abweichung Mittel 0.1 s max 0.2 s · Lesungen echt 218 geschützt 275 · Durchsichten 110 (max 0.55 ms), Takt max 0.12 ms · im Kampf übersprungen (schon geschützt) 5723
+[29.11. 20:47] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 271.3 s · erster Takt 174 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:47] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 936 Rahmen
+[29.11. 20:46] ABKLING Kampf: geschätzt gestartet 8, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 176 geschützt 55 · Durchsichten 89 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 4785
+[29.11. 20:46] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 334.5 s · erster Takt 36 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:46] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 956 Rahmen
+[29.11. 20:45] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 122 geschützt 55 · Durchsichten 61 (max 0.58 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 3300
+[29.11. 20:45] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 369.8 s · erster Takt 131 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:45] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (Refresh), über 16 ms: 0 von 569 Rahmen
+[29.11. 20:44] ABKLING Kampf: geschätzt gestartet 7, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 140 geschützt 220 · Durchsichten 71 (max 0.61 ms), Takt max 0.10 ms · im Kampf übersprungen (schon geschützt) 3633
+[29.11. 20:44] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 436.9 s · erster Takt 96 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:44] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 821 Rahmen
+[29.11. 20:43] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 38 geschützt 165 · Durchsichten 20 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 884
+[29.11. 20:43] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 485.3 s · erster Takt 0 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton
+[29.11. 20:43] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 245 Rahmen
+[29.11. 20:42] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 120 geschützt 165 · Durchsichten 60 (max 0.55 ms), Takt max 0.11 ms · im Kampf übersprungen (schon geschützt) 3135
+[29.11. 20:42] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 525.5 s · erster Takt 14 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:42] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (Refresh), über 16 ms: 0 von 718 Rahmen
+[29.11. 20:42] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 90 geschützt 110 · Durchsichten 46 (max 0.52 ms), Takt max 0.17 ms · im Kampf übersprungen (schon geschützt) 2365
+[29.11. 20:41] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 557.5 s · erster Takt 175 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:41] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 479 Rahmen
+[29.11. 20:40] ABKLING Kampf: geschätzt gestartet 10, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 276 geschützt 275 · Durchsichten 139 (max 0.52 ms), Takt max 0.21 ms · im Kampf übersprungen (schon geschützt) 7317
+[29.11. 20:40] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907 · Rest beim Kampfbeginn 1442.9 s · erster Takt 11 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton ge
+[29.11. 20:40] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 1392 Rahmen
+[29.11. 20:39] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 117 geschützt 220 · Durchsichten 59 (max 0.52 ms), Takt max 0.12 ms · im Kampf übersprungen (schon geschützt) 2977
+[29.11. 20:39] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 3 (Vorwarnung 1, Ablauf 1, Wiederholung 1) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 23.6 s · erster Takt 119 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:39] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 649 Rahmen
+[29.11. 20:37] SYNC gesendet 123, empfangen 79, verworfen 30 (duplicate 30)
+[29.11. 20:31] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 52 geschützt 165 · Durchsichten 27 (max 0.51 ms), Takt max 0.16 ms · im Kampf übersprungen (schon geschützt) 1265
+[29.11. 20:31] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 445.5 s · erster Takt 165 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:31] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 289 Rahmen
+[29.11. 20:30] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 100 geschützt 55 · Durchsichten 51 (max 0.51 ms), Takt max 0.12 ms · im Kampf übersprungen (schon geschützt) 2698
+[29.11. 20:30] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 505.5 s · erster Takt 0 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton
+[29.11. 20:30] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 481 Rahmen
+[29.11. 20:30] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 46 geschützt 55 · Durchsichten 24 (max 0.52 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 1213
+[29.11. 20:30] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 530.5 s · erster Takt 20 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:30] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 363 Rahmen
+[29.11. 20:29] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 65 geschützt 117 · Durchsichten 33 (max 0.52 ms), Takt max 0.10 ms · im Kampf übersprungen (schon geschützt) 1650
+[29.11. 20:29] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 568.4 s · erster Takt 92 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 438 Rahmen
+[29.11. 20:28] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 226 geschützt 385 · Durchsichten 113 (max 0.57 ms), Takt max 0.10 ms · im Kampf übersprungen (schon geschützt) 5830
+[29.11. 20:28] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 4 (Vorwarnung 1, Ablauf 1, Wiederholung 2) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 34.4 s · erster Takt 147 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (BAG_UPDATE_DELAYED), über 16 ms: 0 von 1174 Rahmen
+[29.11. 20:27] SYNC gesendet 123, empfangen 79, verworfen 30 (duplicate 30)
+[29.11. 20:27] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 90 geschützt 55 · Durchsichten 46 (max 0.51 ms), Takt max 0.06 ms · im Kampf übersprungen (schon geschützt) 2424
+[29.11. 20:27] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 82.3 s · erster Takt 149 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:27] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 467 Rahmen
+[29.11. 20:26] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 38 geschützt 111 · Durchsichten 20 (max 0.56 ms), Takt max 0.24 ms · im Kampf übersprungen (schon geschützt) 935
+[29.11. 20:26] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 101.1 s · erster Takt 88 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 240 Rahmen
+[29.11. 20:26] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 102 geschützt 55 · Durchsichten 51 (max 0.52 ms), Takt max 0.22 ms · im Kampf übersprungen (schon geschützt) 2750
+[29.11. 20:26] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 144.3 s · erster Takt 16 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (Refresh), über 16 ms: 0 von 574 Rahmen
+[29.11. 20:25] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 182 geschützt 220 · Durchsichten 91 (max 0.53 ms), Takt max 0.23 ms · im Kampf übersprungen (schon geschützt) 4785
+[29.11. 20:25] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 206.7 s · erster Takt 37 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 1013 Rahmen
+[29.11. 20:24] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 114 geschützt 165 · Durchsichten 57 (max 0.53 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 2970
+[29.11. 20:24] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 250.8 s · erster Takt 40 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:24] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 684 Rahmen
+[29.11. 20:23] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 6 geschützt 55 · Durchsichten 3 (max 0.52 ms), Takt max 0.15 ms · im Kampf übersprungen (schon geschützt) 110
+[29.11. 20:23] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 280.4 s · erster Takt 198 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:23] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (Refresh), über 16 ms: 0 von 147 Rahmen
+[29.11. 20:23] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 58 geschützt 165 · Durchsichten 29 (max 0.53 ms), Takt max 0.23 ms · im Kampf übersprungen (schon geschützt) 1430
+[29.11. 20:23] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 310.2 s · erster Takt 9 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton
+[29.11. 20:23] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 427 Rahmen
+[29.11. 20:23] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 22 geschützt 55 · Durchsichten 11 (max 0.53 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 550
+[29.11. 20:22] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 330.4 s · erster Takt 123 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:22] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 178 Rahmen
+[29.11. 20:22] ABKLING Kampf: geschätzt gestartet 8, geschätzt beim Ende 5, verglichen 5, Abweichung Mittel 0.0 s max 0.2 s · Lesungen echt 158 geschützt 165 · Durchsichten 79 (max 0.52 ms), Takt max 0.23 ms · im Kampf übersprungen (schon geschützt) 4180
+[29.11. 20:22] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 390.3 s · erster Takt 45 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:22] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 834 Rahmen
+[29.11. 20:21] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 142 geschützt 55 · Durchsichten 72 (max 0.51 ms), Takt max 0.10 ms · im Kampf übersprungen (schon geschützt) 3854
+[29.11. 20:21] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 439.1 s · erster Takt 150 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:21] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 715 Rahmen
+[29.11. 20:20] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 70 geschützt 165 · Durchsichten 35 (max 0.52 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 1760
+[29.11. 20:20] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 463.6 s · erster Takt 88 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 366 Rahmen
+[29.11. 20:20] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 64 geschützt 165 · Durchsichten 32 (max 0.53 ms), Takt max 0.21 ms · im Kampf übersprungen (schon geschützt) 1595
+[29.11. 20:20] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 523.6 s · erster Takt 14 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 524 Rahmen
+[29.11. 20:18] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 50 geschützt 110 · Durchsichten 26 (max 0.52 ms), Takt max 0.11 ms · im Kampf übersprungen (schon geschützt) 1265
+[29.11. 20:18] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 594.1 s · erster Takt 89 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 351 Rahmen
+[29.11. 20:18] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 80 geschützt 110 · Durchsichten 40 (max 0.52 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 2090
+[29.11. 20:18] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 2 (Vorwarnung 1, Ablauf 1, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 23.1 s · erster Takt 120 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 532 Rahmen
+[29.11. 20:17] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 122 geschützt 110 · Durchsichten 61 (max 0.51 ms), Takt max 0.22 ms · im Kampf übersprungen (schon geschützt) 3245
+[29.11. 20:17] SYNC gesendet 107, empfangen 69, verworfen 26 (duplicate 26)
+[29.11. 20:17] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 57.2 s · erster Takt 0 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton 
+[29.11. 20:17] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 577 Rahmen
+[29.11. 20:16] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 70 geschützt 55 · Durchsichten 36 (max 0.51 ms), Takt max 0.02 ms · im Kampf übersprungen (schon geschützt) 1870
+[29.11. 20:16] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 129.0 s · erster Takt 67 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:16] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 427 Rahmen
+[29.11. 20:15] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 90 geschützt 110 · Durchsichten 46 (max 0.52 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 2365
+[29.11. 20:15] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 165.8 s · erster Takt 38 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:15] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 536 Rahmen
+[29.11. 20:14] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 96 geschützt 111 · Durchsichten 49 (max 0.52 ms), Takt max 0.12 ms · im Kampf übersprungen (schon geschützt) 2530
+[29.11. 20:14] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 244.3 s · erster Takt 151 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:14] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 577 Rahmen
+[29.11. 20:14] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 38 geschützt 55 · Durchsichten 20 (max 0.51 ms), Takt max 0.19 ms · im Kampf übersprungen (schon geschützt) 993
+[29.11. 20:14] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 270.8 s · erster Takt 75 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:14] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 300 Rahmen
+[29.11. 20:13] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 114 geschützt 55 · Durchsichten 58 (max 0.49 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 3083
+[29.11. 20:13] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 310.8 s · erster Takt 52 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:13] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 647 Rahmen
+[29.11. 20:12] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 232 geschützt 165 · Durchsichten 116 (max 0.52 ms), Takt max 0.10 ms · im Kampf übersprungen (schon geschützt) 6215
+[29.11. 20:12] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 392.2 s · erster Takt 9 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton
+[29.11. 20:12] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 1378 Rahmen
+[29.11. 20:11] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 60 geschützt 165 · Durchsichten 31 (max 0.52 ms), Takt max 0.02 ms · im Kampf übersprungen (schon geschützt) 1485
+[29.11. 20:11] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 409.6 s · erster Takt 102 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:11] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 267 Rahmen
+[29.11. 20:11] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 160 geschützt 55 · Durchsichten 81 (max 0.52 ms), Takt max 0.09 ms · im Kampf übersprungen (schon geschützt) 4347
+[29.11. 20:11] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 478.5 s · erster Takt 90 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:11] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 877 Rahmen
+[29.11. 20:10] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 104 geschützt 110 · Durchsichten 53 (max 0.51 ms), Takt max 0.11 ms · im Kampf übersprungen (schon geschützt) 2755
+[29.11. 20:10] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 520.7 s · erster Takt 63 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:10] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 627 Rahmen
+[29.11. 20:09] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 104 geschützt 55 · Durchsichten 53 (max 0.48 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 2811
+[29.11. 20:09] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 558.3 s · erster Takt 165 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 20:09] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (Refresh), über 16 ms: 0 von 585 Rahmen
+[29.11. 20:08] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 110 geschützt 110 · Durchsichten 55 (max 0.51 ms), Takt max 0.20 ms · im Kampf übersprungen (schon geschützt) 2915
+[29.11. 20:08] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 593.1 s · erster Takt 197 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 1 · T
+[29.11. 20:08] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (Refresh), über 16 ms: 0 von 587 Rahmen
+[29.11. 20:07] SYNC gesendet 107, empfangen 69, verworfen 26 (duplicate 26)
+[29.11. 20:03] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 86 geschützt 55 · Durchsichten 44 (max 0.51 ms), Takt max 0.11 ms · im Kampf übersprungen (schon geschützt) 2310
+[29.11. 20:03] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 288.0 s · erster Takt 84 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 20:03] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 437 Rahmen
+[29.11. 20:03] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 50 geschützt 110 · Durchsichten 25 (max 0.52 ms), Takt max 0.02 ms · im Kampf übersprungen (schon geschützt) 1265
+[29.11. 20:03] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 314.9 s · erster Takt 165 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 1 · T
+[29.11. 20:03] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 261 Rahmen
+[29.11. 19:57] SYNC gesendet 91, empfangen 59, verworfen 22 (duplicate 22)
+[29.11. 19:47] SYNC ×2 gesendet 57, empfangen 39, verworfen 13 (duplicate 13)
+[29.11. 19:27] SYNC gesendet 41, empfangen 29, verworfen 9 (duplicate 9)
+[29.11. 19:21] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 54 geschützt 47 · Durchsichten 7 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 242
+[29.11. 19:21] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 327.8 s · erster Takt 70 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · To
+[29.11. 19:21] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 175 Rahmen
+[29.11. 19:17] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 95 geschützt 101 · Durchsichten 25 (max 0.50 ms), Takt max 0.01 ms · im Kampf übersprungen (schon geschützt) 1176
+[29.11. 19:17] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 544.8 s · erster Takt 102 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · T
+[29.11. 19:17] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 345 Rahmen
+[29.11. 19:17] SYNC gesendet 25, empfangen 19, verworfen 5 (duplicate 5)
+[29.11. 19:10] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 63 geschützt 47 · Durchsichten 8 (max 0.50 ms), Takt max 0.01 ms · im Kampf übersprungen (schon geschützt) 282
+[29.11. 19:10] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907 · Rest beim Kampfbeginn 454.8 s · erster Takt 147 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton ge
+[29.11. 19:10] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 170 Rahmen
+[29.11. 19:10] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 59 geschützt 94 · Durchsichten 6 (max 0.51 ms), Takt max 0.01 ms · im Kampf übersprungen (schon geschützt) 141
+[29.11. 19:09] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 2 (Vorwarnung 1, Ablauf 1, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 8907,9756 · Rest beim Kampfbeginn 6.9 s · erster Takt 77 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton 
+[29.11. 19:09] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 148 Rahmen
