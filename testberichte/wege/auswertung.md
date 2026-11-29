@@ -114,9 +114,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 246, Knoten 613, zusammenhängende Teile 13
+- Wegstücke 247, Knoten 614, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 446 Knoten, Bereich 3–57 / 32–93
+  - Teil 1: 447 Knoten, Bereich 3–57 / 32–93
   - Teil 2: 42 Knoten, Bereich 39–56 / 11–22
   - Teil 3: 42 Knoten, Bereich 56–68 / 23–45
   - Teil 4: 19 Knoten, Bereich 32–38 / 11–18
@@ -245,7 +245,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2758, Knoten 1134, zusammenhängende Teile 1
+- Wegstücke 2759, Knoten 1134, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -286,16 +286,15 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1220, Knoten 1860, zusammenhängende Teile 9
+- Wegstücke 1241, Knoten 1905, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1818 Knoten, Bereich 9–89 / 18–98
+  - Teil 1: 1878 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–39 / 54–56
-  - Teil 3: 10 Knoten, Bereich 87–88 / 75–79
-  - Teil 4: 7 Knoten, Bereich 10–12 / 13–14
-  - Teil 5: 5 Knoten, Bereich 83–84 / 66–67
-  - Teil 6: 4 Knoten, Bereich 26–26 / 31–33
-  - Teil 7: 3 Knoten, Bereich 32–32 / 23–24
-  - Teil 8: 2 Knoten, Bereich 31–31 / 51–51
+  - Teil 3: 7 Knoten, Bereich 10–12 / 13–14
+  - Teil 4: 4 Knoten, Bereich 26–26 / 31–33
+  - Teil 5: 3 Knoten, Bereich 32–32 / 23–24
+  - Teil 6: 2 Knoten, Bereich 31–31 / 51–51
+  - Teil 7: 1 Knoten, Bereich 78–78 / 78–78
 - **Widerspruch:** gesperrt (FEST) bei 40.9,35.4, aber 19× gelaufen
 - Gesperrte Wegstücke: 1
 
