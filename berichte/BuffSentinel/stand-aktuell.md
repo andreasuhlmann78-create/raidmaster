@@ -1,14 +1,14 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 21:18 · Version 0.9.95 (Testversion nur announce/, md5 4eb0d8ab…)
-download/ = 0.9.93. 0.9.94 ANGENOMMEN MIT AUFLAGE (BS-GLOW1-RATE) -> 0.9.95 behebt sie (nur positives Debuff-Merkmal, sonst "unknown", T289).
-Ungeprüft: 0.9.95. Bericht ...-0.9.95-bs-glow1-rate. Wecker: alle 15 min ins Repo bis 23:45 (send_later, Nutzer 20:42).
+## Stand 29.11.2026 21:52 · Version 0.9.96 (Testversion nur announce/, md5 91111dc3…)
+download/ = 0.9.95 (angenommen 21:45, prom.sh). Ungeprüft: 0.9.96 (RASTER-Zeile nennt Felder der Plaketten-Symbole, T289 line).
+Bericht ...-0.9.95-download-0.9.96-plaketten-felder. Wecker: alle 15 min ins Repo bis 23:45 (send_later, Nutzer 20:42).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.95; nach ANGENOMMEN: prom.sh 0.9.95.
+1. Prüfung 0.9.96; nach ANGENOMMEN: prom.sh 0.9.96.
 2. Nutzer/Offizier A: T288 (Leuchten ausserhalb; im Kampf Zeile plaketten), Waffenwechsel im Kampf (WAFFE), ZAEHLER Ziel-Zählung.
 3. Zeilen RASTER/plaketten auswerten (greift das Plaketten-Leuchten? Fehl-Leuchten durch Buffs?).
 4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
