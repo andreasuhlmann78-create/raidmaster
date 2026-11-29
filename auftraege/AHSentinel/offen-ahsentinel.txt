@@ -8165,3 +8165,22 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Wechsel. Nach erneutem Öffnen ist Sn.extra leer. Die Gegenprobe s359 und der Verzicht auf die Probe-Änderung (SN-SCHUTZ Regel 4) sind richtig.
     Fehler lag bei mir: ich habe den AH_STATE-Empfänger übersehen. Prüfregel: bei "Zustand bleibt stehen" alle Empfänger des Öffnen/Schliessen-
     Ereignisses lesen (A:On("AH_STATE")), nicht nur den Aufrufer.
+
+>>> SPIELTEST 0.65.443 – Supervisor 29.11. 18:20 (Protokoll des Nutzers 18:12, Krieger L34, AH offen, Fehler 0)
+    (2) Sniper-Takt SN-T2: 299 Suchen 08:16–18:12, Median 0,71 s, Min 0,70 s -> SN-SCHUTZ gehalten (Referenz 0,70–0,74 s). BESTANDEN.
+        Mit Treffer ~3 s je Suche (Antwort ~0,5 + Nachlauf ~1,0 "Liste ruhig" + Treffer-Halt 1,5) = so gebaut (Sniper.lua Z. 4470), kein Befund.
+    (3) AHS-PERF-BRW1 – NICHT BESTANDEN, bleibt HOCH: 18:10:14–18:10:31 je Seite "LANGSAM Empfänger Buy.lua:1153 von BROWSE_RESULTS" 17–80 ms
+        (21 Zeilen, 14× über 30 ms, max 80 ms), dazu "Einkauf nach Item-Daten" 22–33 ms (1940–4622 Zeilen). Ziel ≤ 40 ms längstes Bild.
+        Ursache im Empfänger Buy.lua Z. 1152–1154 (B:Poll je Seite) belegen – RefreshLater (0.65.442) greift dort offenbar nicht. Nachbau mit
+        4622 Zeilen / 20 Seiten, vorher FAIL / nachher PASS.
+    (1)/(4) Default aus und "Aktualisieren" in der Item-Ansicht: aus dem Protokoll nicht belegbar -> Nutzer gefragt.
+    AHS-SN-LAG3 (zurückgestellt, Sniper.lua) – neue Messwerte: "LANGSAM Empfänger Sniper.lua:4786 von SEARCH_RESULTS" 17/18/20 ms (Ziel 7048 mit
+        335–345 Angeboten). Nur Messung, Änderung nur unter SN-SCHUTZ.
+    NEU – BEFUND AHS-PREIS-GR1 (MITTEL, Gold): "GRUNDREGEL VERLETZT Item 18225 · Vorschlag 9899 unter günstigstem 10000 − Unterbietung (9900)".
+        Der Preisvorschlag liegt 1c unter der erlaubten Grenze. Die eigene Prüfung erkennt es, aber der Vorschlag entsteht trotzdem. Ursache (Rundung?)
+        belegen, Vorschlag darf nie unter günstigstem − Unterbietung liegen; Nachbau mit 10000/100.
+    NEU – BEFUND AHS-ABS-UNPL1 (HOCH nach Regel 28.11. 11:39, falls angezeigt): "ABSATZ-UNPLAUSIBEL Item 3464 · 16853.2/Tag · Quelle gemessen" (dazu
+        17034 190,5/Tag, 10498 46,9/Tag geschätzt). Eine GEMESSENE Absatzrate von 16 853/Tag ist unrealistisch. Belegen: woher der Messwert kommt,
+        ob er irgendwo angezeigt oder in Empfehlungen/Preise eingerechnet wird. Wenn ja: HOCH, sofort sperren (nicht anzeigen, nicht rechnen).
+    FRAGE (Verdacht, zu messen): 18:09:30 rund 60× "ABBRECHEN AUCTION_CANCELED … (erwartet nil) -> unerwartet, nichts geändert". Nutzer gefragt, ob er
+        um 18:09 viele eigene Auktionen abgebrochen hat (womit). Wenn mit AHS: AHS erkennt eigene Abbrüche nicht -> Befund.

@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 18:06 | AHSentinel: CurseForge heute NICHT hochladen (aufgenommen von der AHS-Sitzung, Stand 18:06) | CurseForge/download bleibt 0.65.423 bis zum nächsten 18:00-Termin. |
 | 17:19 | BuffSentinel: "wichtig.. wenn der Schlachtruf ausläuft ertönt keine Warnung" | Ablauf des Buff-Zählers muss HÖRBAR sein. Befund BS-TIMER1-TON1 HOCH: eigene Ton-Art für den Zähler, Standard AN. |
 | 15:52 | BuffSentinel BS-CD1: Zauber-Abklingzeit ist im Kampf in Forever geschützt (gemessen 4636/4636) -> Nutzer wählt "Selbst zählen" | Wie BS-TIMER1: Dauer ausserhalb des Kampfs messen, im Kampf ab dem eigenen Zauber (ID lesbar) selbst zählen, als geschätzt kennzeichnen; ausserhalb des Kampfs echte Werte. Auftrag BS-CD1 Schritt 2. |
 | 13:31 | BuffSentinel: Abklingzeiten "direkt auf den Aktionen … egal ob im Kampf oder nicht" (Bild Aktionsleisten); 14:40 "wann kommen die Cooldown-Anzeige für die Fähigkeiten?" = weitergeben | Auftrag BS-CD1: Zahl der Restzeit mitten auf jedem Aktionsknopf, im Kampf und ausserhalb, alle Zauber/Gegenstände mit Abklingzeit; Anzahl unten rechts bleibt. Farbe: Supervisor-Vorschlag weiss, letzte 5 s rot (Nutzer kann ändern). Zuerst messen (Forever-Sperre). |
