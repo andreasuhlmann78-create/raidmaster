@@ -1101,3 +1101,14 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Regel: Umordnen, Grösse, Attribute nur AUSSERHALB der Kampfsperre (sichere Knöpfe); Änderung im Kampf -> nach PLAYER_REGEN_ENABLED nachholen.
     Optionen unter Anzeige > Klick-Raster, Locales EN/DE, CHANGELOG. Nachbau: 5er-Gruppe, 20er-Schlachtzug (4 Reihen), Wachsrichtung je 4, Tanks zuerst,
     Umordnen unter Sperre -> 0 Änderungen, nachgeholt. Leistung ≤ 1 ms je Neuaufbau (Protokoll).
+
+>>> AUFTRAG BS-RASTER-GLOW1 (Nutzer 29.11. 20:28 "BS soll im Mini-UI für das Decursen nun leuchten, sobald etwas gefunden wurde – geht das?")
+    A) AUSSERHALB des Kampfs (Auren lesbar): Knopf des Betroffenen LEUCHTET (wie Buffleiste), solange er einen Debuff hat, den ICH entfernen kann; Ton optional
+       (eigene Ton-Art, Standard aus). Wenn das heute schon so ist: im Bericht belegen.
+    B) IM Kampf (Forever: Auren geschützt): NUR wenn belegt. Daten bisher (Daten-Repo 29.11. 20:30): Messung "blizzRahmen" auf allen Rechnern, Offizier A
+       (Priester, Gruppe, 7 Rahmen gezeigt, 30 Proben): "mit Debuff 0, mit bannbarem Debuff 0" – es kam nie ein Debuff vor ODER die Rahmen verraten ihn nicht.
+       Nicht belegt -> erst messen: gezielter Test (Offizier A oder Nutzer mit Priester/Magier/Druide/Paladin) gegen Gegner, die Gift/Krankheit/Fluch/Magie
+       auf Gruppenmitglieder legen, Blizzard-Einstellung "Nur bannbare Schwächungszauber anzeigen" AN, Gruppenrahmen sichtbar. Ausserdem prüfen, ob Blizzards
+       Rahmen im Kampf ein lesbares Zeichen setzt (z. B. Sichtbarkeit des Debuff-Symbols / dispelDebuffFrames:IsShown, Rahmenfarbe) – nur lesen, Wert geschützt?
+       Zeigt die Messung einen lesbaren Weg: leuchten im Kampf darüber. Sonst: berichten, nichts raten; im Kampf bleibt es beim Klick-Raster ohne Markierung.
+    Reihenfolge: nach BS-RASTER-TXT1 (HOCH) und BS-RASTER-LAY1. Messung (B) darf in dieselbe Version wie A.

@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 20:28 | BuffSentinel: "BS soll im Mini-UI für das Decursen nun leuchten, sobald etwas gefunden wurde … geht das?" | Auftrag BS-RASTER-GLOW1: ausserhalb des Kampfs leuchten (Daten lesbar); im Kampf nur, wenn die Messung über die Blizzard-Gruppenrahmen einen lesbaren Weg belegt (bisher 0 Debuffs gemessen – nicht belegt). Nicht raten. |
 | 20:24 | BuffSentinel Klick-Raster Anordnung: Supervisor-Vorschlag "3 Gitter (z. B. 5 pro Reihe, Schlachtzug = Reihe je Gruppe), 4 Wachsrichtung, 5 Tanks zuerst, 7 Grösse/Abstand einstellbar" -> Nutzer "ok so machen" (horizontal/vertikal gibt es schon) | Auftrag BS-RASTER-LAY1 (nach BS-RASTER-TXT1). |
 | 20:21 | BuffSentinel: Text über dem Klick-Raster im Kampf «Im Kampf: wer betroffen ist, zeigen die Blizzard-Gruppenrahmen» – "der soll verschwinden … hoch … sofort und nur das" | Auftrag BS-RASTER-TXT1 HOCH, eigene Version nur mit dieser Änderung. |
 | 20:17 | AHSentinel: "AHS darf keine Pause machen, bis die Nutzung verbraucht ist" | Die AHS-Sitzung arbeitet ohne Pause Punkt für Punkt (Reihenfolge offen-ahsentinel.txt, dann Masterplan), bis die Nutzung aufgebraucht ist. Erste Direktive (Perfektion) und SN-SCHUTZ gelten weiter – nicht hetzen, nicht schludern. Vor der Grenze Stand sichern (stand-aktuell.md). |
