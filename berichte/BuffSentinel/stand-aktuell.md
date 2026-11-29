@@ -1,18 +1,18 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 18:57 · Version 0.9.86 (Testversion nur announce/, md5 c94c525d…)
+## Stand 29.11.2026 19:01 · Version 0.9.87 (Testversion nur announce/, md5 9881de27…)
 download/ = 0.9.83 (angenommen, 18:37 per prom.sh, Addon-Prüfung grün). ANGENOMMEN (Code): bis 0.9.83.
-Ungeprüft: 0.9.84 (REP0), 0.9.85 (ZIEL1), 0.9.86 (BS-KRIEGER1: wstone_mh/oh, BS.WeaponKind, Grundsatz Gegenstands-Felder alle Klassen, T282).
-Berichte ...-1844-..., ...-1856-0.9.86-bs-krieger1.
+Ungeprüft: 0.9.84 (REP0), 0.9.85 (ZIEL1), 0.9.86 (KRIEGER1), 0.9.87 (BS-WAFFE1: Gear.lua, 3 Sätze, sichere Knöpfe "/equipslot item:ID",
+Messzeile WAFFE, T283/T284). Berichte ...-1844, ...-1856-0.9.86, ...-0.9.87-bs-waffe1.
 
 ## Gerade in Arbeit
-BS-WAFFE1 (Fenster Waffenwechsel, Sätze speichern, auch im Kampf) – Messung + Bau.
+Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. BS-WAFFE1: SecureActionButton je Satz, WAFFE-Protokollzeile (Kampf/ausserhalb, Erfolg, Dauer), Tests; Version + Bericht.
-2. Prüfung 0.9.84–0.9.86; nach ANGENOMMEN: prom.sh <höchste>.
-3. Nächster Upload: ZAEHLER Ziel ich/andere/geschützt; Krieger-Waffenfeld im Spiel (T282 im Spiel).
-4. T279 Blizzard-Ziffern-Option (Nutzer). T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, T149.
+1. Prüfung 0.9.84–0.9.87; nach ANGENOMMEN: prom.sh <höchste>.
+2. Nutzer im Spiel: T284 (Waffenwechsel im Kampf, Zeile WAFFE), Krieger-Waffenfeld (Wetzstein), ZAEHLER Ziel-Zählung.
+   Zeigt WAFFE im Kampf "blockiert"/"keine Änderung": berichten, Nutzer entscheidet.
+3. T279 Blizzard-Ziffern-Option (Nutzer). T270 (Offizier A). Später: Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
 - Ingametest 0.9.65; T270 in einer Gruppe.
