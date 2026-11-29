@@ -1,16 +1,16 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 20:42 · Version 0.9.93 (Testversion nur announce/, md5 ec3bd4ed…)
-download/ = 0.9.91 (angenommen 20:40, Entscheid 20:35 ohne Spieltest; WARNUNG "Discord hat 0.9.92" gewollt).
-Ungeprüft: 0.9.92 (RASTER-GLOW1: Leuchten ausserhalb, Messung plaketten), 0.9.93 (Leuchten pulsiert wie Buffleiste). Berichte ...-0.9.92, ...-0.9.93.
+## Stand 29.11.2026 20:52 · Version 0.9.94 (Testversion nur announce/, md5 e3278d86…)
+download/ = 0.9.93 (angenommen 20:45, prom.sh). Ungeprüft: 0.9.94 (RASTER-GLOW1 B: Leuchten im Kampf über Namensplakette, selbstprüfend,
+Zeile RASTER je Kampf, T289). Bericht ...-0.9.93-download-0.9.94-glow1b. Wecker: alle 15 min ins Repo bis 23:45 (send_later, Nutzer 20:42).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.92/0.9.93; nach ANGENOMMEN: prom.sh <höchste>.
+1. Prüfung 0.9.94; nach ANGENOMMEN: prom.sh 0.9.94.
 2. Nutzer/Offizier A: T288 (Leuchten ausserhalb; im Kampf Zeile plaketten), Waffenwechsel im Kampf (WAFFE), ZAEHLER Ziel-Zählung.
-3. plaketten auswerten: lesbar -> Leuchten im Kampf darüber bauen; geschützt/kein Behälter -> berichten.
+3. Zeilen RASTER/plaketten auswerten (greift das Plaketten-Leuchten? Fehl-Leuchten durch Buffs?).
 4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
@@ -18,6 +18,7 @@ Nichts angefangen.
 - (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 29.11. 20:42 Wecker alle 15 min ins Repo (heute). 20:45 "falls es geht mit der Namensplakette, sofort ingame übernehmen".
 - 29.11. 20:35 "weiter machen ohne Test" (download ohne Spieltest); 20:37 "das Icon muss leuchten".
 - 29.11. 20:24 (RASTER-LAY1) Anordnung "ok so machen"; 20:28 (RASTER-GLOW1) "leuchten, sobald etwas gefunden wurde".
 - 29.11. 20:21 (BS-RASTER-TXT1): Textzeile über dem Klick-Raster im Kampf weg – hoch, sofort, nur das.
