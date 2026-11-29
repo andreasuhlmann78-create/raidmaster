@@ -15,7 +15,7 @@ TESTS: T280 neu (Ton "buff" aus -> Zähler spielt; proc-Ton 1 s vorher -> Ablauf
 "aus" gezählt, kein Ton; Zeile; Standard an). Vorher/nachher: mit PlayAlert("buff") wie 0.9.82 -> buffOff,prio,same,off rot; Vorrang weg ->
 prio,same,off rot. T220 (Standardwerte) und T273 (Zähler) angepasst. Nachbau 8/8 PASS, addon_check OK.
 
-LEISTUNG 0.9.82 IM SPIEL GEMESSEN (Upload 17:45, Sitzung 17:18? bzw. Kämpfe 17:09–17:15, 0.9.82, Krieger):
+LEISTUNG 0.9.82 IM SPIEL GEMESSEN (Upload 17:45, Kämpfe 17:09–17:15 mit 0.9.82, Krieger):
 - LEISTUNG längster Rahmen 0,7–0,9 ms (ACTIONBAR_UPDATE_COOLDOWN, UNIT_SPELLCAST_SUCCEEDED, ACTIONBAR_SLOT_CHANGED) – vorher 2,7–7,9 ms.
 - ABKLING Durchsichten max 0,66–0,73 ms, Takt max 0,04–0,13 ms, im Kampf übersprungen 492–893 Lesungen je Kampf; Abweichung weiter max 0,1 s.
   -> Ziel <= 1 ms im Spiel erreicht (Messung, nicht Freigabe).
