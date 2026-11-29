@@ -995,3 +995,18 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Ziel-GUID; geschützt/lesbar je Kampf zählen). 2) Lesbar -> Zähler nur bei Ziel = ich (oder Gruppenzauber). Geschützt -> für Einzelziel-Buffs, die
     auch auf andere gehen können, im Kampf KEINEN Zähler starten/zurücksetzen (nicht raten), reine Selbst-/Gruppenbuffs weiter. Nachbau: Seelenstärke auf
     Mitspieler im Kampf -> eigener Zähler unverändert (vorher FAIL / nachher PASS). Kein Hindernis für 0.9.83 -> download/ (Krieger nicht betroffen).
+
+>>> AUFTRAG BS-KRIEGER1 (Entscheid des Nutzers 29.11. 18:49) – mehr Felder in der Buffleiste für Krieger, nur wenn sinnvoll vorhanden
+    Wortlaut: "ja können wir machen, aber BuffSentinel soll kurz in die Taschen schauen, ob die Spieler sowas in der Tasche haben, sonst gar nicht erst anzeigen".
+    1) WAFFE (Krieger, Haupt- und Nebenhand): Wetzstein / Gewichtsstein / Waffenöl. Feld NUR, wenn (a) schon etwas auf der Waffe ist (GetWeaponEnchantInfo,
+       Restzeit anzeigen) oder (b) mindestens ein passender Gegenstand in den Taschen liegt (Wetzstein für Klingen, Gewichtsstein für Stumpfwaffen; nur
+       Gegenstände, die der Spieler auf diese Waffe auftragen kann). Fehlt beides: kein Feld, kein Alarm. Fehlt es und liegt Vorrat in der Tasche: rot wie
+       andere fehlende Buffs, Klick trägt auf (ausserhalb des Kampfs; sichere Knöpfe nur ausserhalb der Sperre ändern).
+    2) GRUNDSATZ für ALLE Klassen: jedes Feld, das auf einem Gegenstand beruht (Waffenöl, Zauberöl, Gifte, Wetzsteine, Tränke/Elixiere falls überwacht),
+       erscheint nur, wenn der Gegenstand in den Taschen liegt oder schon wirkt. Taschen nur bei BAG_UPDATE_DELAYED lesen (gebündelt, kein Lesen je Bild),
+       Kosten ins Protokoll (Ziel ≤ 1 ms).
+    3) FÄHIGKEITEN (Blutrausch, Berserkerwut): KEINE Dauer-Buffs, darum NICHT als "fehlend/rot" melden (kein Nörgeln). Nur wenn erlernt (IsSpellKnown)
+       – Vorschlag Supervisor: gar nicht in die Buffleiste, die Abklingzeit zeigen schon die Zahlen auf den Aktionsknöpfen (BS-CD1). Falls BuffSentinel einen
+       Grund für ein Feld sieht: im Bericht begründen, Nutzer entscheidet.
+    Tests: Nachbau Krieger ohne Wetzstein -> kein Waffen-Feld; Wetzstein in Tasche, nichts auf Waffe -> rot; aufgetragen -> Restzeit; Tasche leer + aufgetragen
+    -> Restzeit; Stumpfwaffe + nur Wetzstein -> kein Feld. Gegenproben rot. Locales EN/DE, CHANGELOG. Reihenfolge: nach BS-TIMER1-REP0 und ZIEL1.
