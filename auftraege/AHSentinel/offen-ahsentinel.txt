@@ -8298,3 +8298,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     ausweisen, damit "reihum" fair gemessen wird (Anteil vorne / Anteil mit Treffer). Prüfung erst danach oder mit Takt-Protokoll-Upload.
     SN-T2 Median 2,10 s im Fenster 19:47–20:01: fast nur Suchen mit Treffer (Waren-Halt ~2,0 s, wie 0.65.444 19:46) – kein Rückschritt erkennbar; Takt
     ohne Treffer in diesem Fenster nicht messbar.
+
+>>> SPIELTEST 0.65.445 SAUBER (ohne Kauf) – Supervisor 29.11. 20:20 (Protokoll des Nutzers 20:09, 20:03:53–20:09:13)
+    Lage: 3 Ziele gesucht; Treffer nur bei 2 Zielen: 2589 (23–25 ≤ Max) und 2592 (81–85 ≤ Max, Max für den Test hoch, WARNSCHUTZ 22s 60c); 4338 bei
+    JEDER Suche 0 ≤ Max (kann nicht vorne sein). Fair = 50 / 50.
+    SNIPER-VORNE je Minute (2589 / 2592): 28/72 · 63/37 · 55/45 · 60/40 · 61/39 -> Mittel der letzten 4: 2589 ~60 %, 2592 ~40 %.
+    Bewertung: DEUTLICH BESSER als 0.65.443 (dort bekam ein Ziel 4 von 30 = 13 %); kein Ziel verhungert. Aber NOCH NICHT AUSGEGLICHEN: 2589 systematisch
+    ~10 Punkte zu viel (4 von 5 Minuten 55–63 %). Verdacht, zu belegen: Reihenfolge 2589 -> 4338 (ohne Treffer, kurz) -> 2592: der Wechsel geschieht nur am
+    Ende einer Suche nach ROTATE_S; die kurze Suche ohne Treffer liegt hinter 2589 -> 2589 bleibt in jeder Runde länger vorne.
+    AHS-SN-ROT2 bleibt OFFEN (jetzt MITTEL statt HOCH – kein Ziel mehr ausgehungert). Ziel bleibt: jedes Ziel MIT Treffer ±10 % seines fairen Anteils je Minute.
+    Nachbau genau dieser Lage (2 Ziele mit Dauertreffer + 1 Ziel ohne Treffer dazwischen) -> vorher ~60/40 (FAIL), nachher 50 ± 10 (PASS). Weg frei wählbar
+    (z. B. beim Wechsel nach Vorne-ZEIT statt nach "zuletzt vorne"), nur unter SN-SCHUTZ (Takt-Nachbau gleich, Sniper-Satz ohne neues Rot).
+    Takt: Suchen mit Treffer 2,1–2,3 s (Waren-Halt 2 s), SN-T2 Median 1,40 s (Mischung mit/ohne Treffer) – kein Rückschritt. Raste in diesem Test nicht geprüft
+    (bewusst kein Kauf); Kauf-/Raste-Ergebnis aus 19:53–19:55 gilt (6/6 gekauft).
