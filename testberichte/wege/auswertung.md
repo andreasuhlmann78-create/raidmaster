@@ -114,16 +114,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 364, Knoten 848, zusammenhängende Teile 19
+- Wegstücke 366, Knoten 860, zusammenhängende Teile 20
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 559 Knoten, Bereich 2–61 / 32–93
-  - Teil 2: 166 Knoten, Bereich 32–56 / 9–41
+  - Teil 2: 169 Knoten, Bereich 32–56 / 9–41
   - Teil 3: 42 Knoten, Bereich 56–68 / 23–45
   - Teil 4: 18 Knoten, Bereich 58–62 / 49–55
   - Teil 5: 16 Knoten, Bereich 19–27 / 72–77
-  - Teil 6: 7 Knoten, Bereich 34–36 / 57–61
-  - Teil 7: 7 Knoten, Bereich 32–34 / 72–74
-  - Teil 8: 6 Knoten, Bereich 61–63 / 58–59
+  - Teil 6: 9 Knoten, Bereich 53–54 / 19–26
+  - Teil 7: 7 Knoten, Bereich 34–36 / 57–61
+  - Teil 8: 7 Knoten, Bereich 32–34 / 72–74
 
 ## Tirisfal (1420)
 
@@ -352,7 +352,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2109, Knoten 1032, zusammenhängende Teile 3
+- Wegstücke 2110, Knoten 1032, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1027 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
