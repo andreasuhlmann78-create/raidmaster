@@ -1,15 +1,16 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 13:12 · Version 0.9.75 (Testversion nur announce/, md5 41806997…)
-download/ = 0.9.72 (angenommen). Ungeprüft: 0.9.73 (Buff-Zähler), 0.9.74 (Zähler nur überwachte Buffs, ZAEHLER-Zeile), 0.9.75 (BS-LEISTE1
-Buffleiste immer zeigen, auch im Kampf; Shift = ganze Leiste, Strg+Shift = einzeln; Option buffBarAll nil = an; T275, T126 angepasst).
-Bericht 2026-11-29-…-0.9.75-bs-leiste1-buffleiste.txt.
+## Stand 29.11.2026 13:35 · Version 0.9.76 (Testversion nur announce/, md5 f398f740…)
+download/ = 0.9.72. 0.9.73+0.9.74 ANGENOMMEN (Supervisor 13:20) – nach download/ erst, wenn T274 im Spiel bestanden ist (dann höchste
+angenommene Version). Ungeprüft: 0.9.75 (BS-LEISTE1 Buffleiste immer zeigen, Shift = ganze Leiste) und 0.9.76 (Zähler-Rahmen am Buff-Anker,
+T:Anchor, Hinweis Supervisor). Berichte 2026-11-29-1312-…-bs-leiste1, 2026-11-29-1335-0.9.76-timer-anker.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfung 0.9.73–0.9.75; nach ANGENOMMEN der höchsten: prom.sh <v>. Im Spiel: Buffleiste + T274 (Schlachtruf >180 s im Kampf).
+1. Prüfung 0.9.75/0.9.76. Im Spiel T274 (Schlachtruf ausserhalb wirken, dann >180 s im Kampf, Zeile ZAEHLER) + Buffleiste.
+   Nach T274 bestanden + ANGENOMMEN: prom.sh <höchste angenommene Version>.
 2. T270 im Spiel (Offizier A, Gruppe mit bannbarem Debuff) + blizzMax-Zeile auswerten (Messfrage BS-M1-b).
 3. Später (eigener Entscheid): Nr. 5 Tastenbelegung, Nr. 6 Gegner entzaubern.
 4. T249 Zeilenmessung, Prüfliste von Hand; T149 PC zu Hause.
