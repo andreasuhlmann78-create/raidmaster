@@ -1,0 +1,16 @@
+AHSentinel – AHS-DEF-OFF2 MITTEL: BEFUND FALSCH (begründet, belegt) – keine Code-Änderung
+Projekt-Sitzung AHSentinel, 29.11.2026
+
+Befund: A:StartOff setzt nur db.watcher.enabled; Wächter-Funde in Sn.extra blieben nach AH zu -> AH auf bis TARGET_LIFE 120 s stehen,
+Sn:IsArmed über HasExtraTargets wahr.
+
+Belegt im Code: Sniper.lua Empfänger AH_STATE (A:On("AH_STATE"), Z. 4803–4811): bei AH ZU "Sn.search = nil; Sn:CancelPending(); wipe(Sn.extra)"
+und danach Sn:ApplyBindings() (Kauf-Taste/Mausrad frei). A:SetAHOpenState(false) feuert AH_STATE bei jedem Schliessen (AHAnalyzerPro.lua
+Z. 5607). Nach dem erneuten Öffnen ist Sn.extra also leer, Sn:IsArmed ohne db.armed falsch; beim Laden ist Sn.extra ohnehin leer.
+
+Gegenprobe Nachbau s359 (Wächter an, Fund wie Watcher.lua W:Candidate mit kaufbarem Angebot 40 ≤ Max 50, Sim:CloseAH, 5 s, Sim:OpenAH):
+  0.65.443: Funde vorher 1 · nach AH zu 0 · nach Öffnen 0 · Wächter aus · Sn:IsArmed() false · keine Sniper-Suche in 5 s -> PASS
+  (gleich mit einer Probe-Änderung "W:SetEnabled(false) in A:StartOff" – die ich deshalb wieder verworfen habe: unnötig, SN-SCHUTZ Regel 4).
+Das Bild 08:11 ("Warte …" bei Sniper aus) war 0.65.441 mit Wächter AN (DEF-OFF1 noch nicht da): der Wächter fand Schnäppchen bei offenem AH,
+der Sniper prüfte sie (BUY-WAIT1 (a), Text seit 0.65.442 richtig).
+SN-SCHUTZ: berührt nein (keine Änderung).
