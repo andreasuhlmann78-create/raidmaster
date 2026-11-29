@@ -1,0 +1,5 @@
+BuffSentinel 0.9.90 – Hinweis Supervisor 29.11. 19:45 (Psychologie, Waffenwechsel) · umgesetzt, zur Prüfung
+Testversion nur announce/ (DL-ABN), md5 1e413573122b6a1d815bdf29bfecfc3d. Enthält 0.9.89 (BS-RASTER-TXT1, eigene Version davor wie verlangt).
+- Gear.lua PreClick: Linksklick auf einen Satz, der genau angelegt ist (G.State "active") -> Chatzeile "Waffensatz N ist schon angelegt."
+  (L.GEAR_ALREADY_MSG EN/DE). Messzeile WAFFE "schon angelegt" wie bisher. Nur Text, keine sicheren Attribute.
+- T283 "log" prüft zusätzlich die Chatzeile; Gegenprobe (Meldung weg) -> log rot. Nachbau 8/8 PASS, addon_check OK.
