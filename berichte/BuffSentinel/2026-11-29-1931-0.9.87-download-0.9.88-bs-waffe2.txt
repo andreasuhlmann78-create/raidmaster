@@ -1,0 +1,25 @@
+BuffSentinel – 0.9.87 nach download/ + 0.9.88 (BS-WAFFE2, Entscheid 19:24, Nachtrag 19:27) · umgesetzt, zur Prüfung
+
+1) 0.9.87 -> download/ (ANGENOMMEN 19:25 laut offen): prom.sh, download/BuffSentinel-0.9.87.zip, md5 9881de27… = Anhang, 0.9.83 entfernt,
+   README-Link, addon_check OK, auf origin/main geprüft.
+
+2) 0.9.88 BS-WAFFE2, md5 2402c63eb0dae448f7c2dd92b54d6138 (Gear.lua, Options.lua, Locales):
+   1) Symbol: G.IconItem(i) = erstes Teil (16, 17, 18), das in keinem anderen Satz vorkommt; sonst Haupthand. Fall des Nutzers: DEF (Dolch +
+      Schild) -> Schild, OFF (Schwert + Dolch) -> Schwert. Kleine Ziffer bleibt.
+   2) Gleicher Satz: Speichern SPEICHERT und meldet "Waffensatz N ist gleich wie Satz M". Begründung: der Spieler hat bewusst rechts geklickt
+      (z. B. Satz vorbereiten, später ändern); Abweisen hätte einen Klick ohne Wirkung ergeben. Die Meldung macht es sichtbar.
+   3) Reihenfolge: Makro immer 16, dann 17, dann 18 (war schon so, jetzt begründet und geprüft): ein Teil, das die Hand wechselt, kommt so zuerst
+      an seinen neuen Platz; das verdrängte Teil geht in den frei gewordenen Taschenplatz bzw. die andere Hand. In beiden Richtungen nachgespielt.
+      Taschenplatz: G.NeedSlots (angelegte Teile, die im Satz nicht vorkommen, minus Teile aus der Tasche) gegen freie Plätze (Taschen 0–4,
+      normale Taschen) – vor dem Klick (PreClick) Hinweis im Chat, den sicheren Klick hält BuffSentinel nicht auf. Ergebnis jetzt nach 0,5 s
+      nach der ersten Änderung (mehrere Plätze kommen nacheinander): Satz ganz angelegt -> "gewechselt", sonst "teilweise" + Chat-Hinweis;
+      Protokoll WAFFE mit ms bis zur ersten Änderung.
+   4) Aktiver Satz: Hervorhebung aus dem echten Zustand (G.State) -> auch nach Teilwechsel richtig.
+   Nachtrag 19:27: Knöpfe 50 px (wie die Buffleiste, vorher 30), Option "Waffenwechsel: Grösse" 0,8–1,6 (Hilfen > Weitere), Grösse per SetScale
+   nur ausserhalb der Sperre.
+TESTS: T285 neu (Fall des Nutzers: Symbol Schild/Schwert; Makro 16 vor 17; OFF->DEF->OFF->DEF nachgespielt (Hände tauschen) -> jeweils aktiv;
+Sperre: Makro unverändert, nachgeholt; gleicher Satz gemeldet; Taschen voll -> Hinweis 1 Platz + "teilweise" 300 ms + Chat; Grösse begrenzt).
+T283 an das Ergebnis nach dem Setzen angepasst. Gegenproben je rot: Symbol -> icon; Meldung gleich -> same; Platzprüfung -> partial;
+"teilweise" -> partial; Grössengrenze -> scale. Nachbau 8/8 PASS, addon_check OK.
+VERDACHT, IM SPIEL ZU MESSEN: Das Verhalten von /equipslot beim Händetausch (Teil steckt in der anderen Hand) ist im Nachbau so nachgestellt,
+wie es das Spiel nach meinem Wissen macht – Beleg erst durch die Zeile WAFFE ("gewechselt" vs. "teilweise") im Spiel.
