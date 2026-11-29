@@ -8362,3 +8362,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     - AHS-SP-MENGE: Rechnung belegt korrekt (Menge × bestes Stück ≥ Summe ist richtig, kein Fehler), Anzeige ehrlicher (Spalte "Gewinn/St. max",
       Tooltip mit Stufen). Richtig (Psychologie: Einzelfall statt Summe, nichts geschönt).
     - Rote Tests: weitere 12 als veraltet belegt und repariert (nur Tests); erwartet 30 rot, Rest ehrlich "nicht begründet". Weiter so.
+
+>>> KONTROLLGANG 22:55 – AHS 0.65.448 (AHS-TT-WEG): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG). Selbst nachgeprüft: diff 0.65.447..448 = Tooltip.lua,
+    TestRoutine.lua (T964 Suchtext), 10 Locales, Version – keine Sniper-Datei.
+    Ursache belegt (Kopfzeile "Gewinn" nur aus Entzauber-Rechnung, ohne Weg; Reiter rechnet Händlerweg). Jetzt Kopf mit Weg ("Entzaubern: Gewinn …"), besserer
+    Händlerweg grün oben, Händlerpreis nur bestätigt+plausibel, Rechnungen unverändert – richtig (Psychologie: ein Kauf, eine ehrliche Aussage je Weg).
+    s59/s8_de_learn bewusst NICHT angepasst, bis die gültige Erwartung aus den Entscheiden geklärt ist – richtig. Rote Tests jetzt 25.
+    Spieltest später (morgen): Tooltip eines Items mit Händler- und Entzauberweg (wie Befund: Kauf 27s32) -> grün "Beim Händler: Gewinn +9c", grau Entzaubern.
