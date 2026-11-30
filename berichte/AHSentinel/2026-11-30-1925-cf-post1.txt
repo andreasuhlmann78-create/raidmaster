@@ -1,0 +1,67 @@
+BERICHT AHSentinel – AHS-CF-POST1 HOCH (CurseForge "post geht nicht", Stand 0.65.423) + Antwortvorschläge CF · 30.11.2026 19:25
+Projekt-Sitzung AHSentinel. Kein Addon-Code geändert; nur Tests (ahanalyzerpro f5f866d: s395_post_frisch, s395b_post_frisch_rand).
+SN-SCHUTZ: berührt NEIN.
+
+1) WEG "EINSTELLEN" (POST) – 0.65.423 und 0.65.472 sind gleich
+   - UI_Sell.lua p:Post() und Seller.lua Se:Post() sind in 0.65.423 und 0.65.472 Zeichen für Zeichen gleich (diff beider Funktionen leer).
+     0.65.472 verhält sich also beim Einstellen nicht anders.
+   - Was beim 1. Klick passiert (Seller.lua Se:Post ab Zeile 1389), in dieser Reihenfolge. Jeder Halt zeigt eine Meldung unter dem Knopf,
+     rot bei Fehlern:
+     a) AH nicht offen / kein Item / kein Preis (< 1 Kupfer) -> "Please enter a price per item (gold, silver, copper)."
+     b) letztes Einstellen < 5 s her -> "Waiting for the last listing to be confirmed ..."
+     c) W2-E: Einstellgebühr > 10 % vom Preis (Standard feeWarnPct 10, Seller.lua 1257) -> "Warning: the deposit … Click again …",
+        erst der 2. Klick (innert 15 s, gleicher Preis) stellt ein.
+     d) PostCommodity/PostItem (pcall). Bei ADDON_ACTION_BLOCKED -> "Posting needs a click – please click Post again."
+        Bei Lua-Fehler -> "Posting failed – details in the test log."
+   - V1-Rückfrage/Warnschutz-Fenster gibt es im Verkaufen-Fenster nicht mehr (p:Post: wsHit immer false, Se.wsBypass = true).
+
+2) NACHBAU "frischer Spieler, enUS, 1 Item einstellen" (kein Scan, keine Daten, kein Entwicklermodus; modernes AH = Nachbau-Client)
+   s395 auf 0.65.423 und 0.65.472, enUS und deDE – alles gleich, alle PASS:
+     Ware (Friedensblume 60):        Vorschlag 9c,     1. Klick -> 60 eingestellt, "Posted: 60x … for 9each"
+     Einzelstück (Testgegenstand 3): Vorschlag 2g18s14, 1. Klick -> 1 eingestellt
+     Ware (Eisenerz 15):             Vorschlag 60s25,  1. Klick -> 15 eingestellt
+   s395b (Randfälle, enUS, Forever an und aus gleich):
+     Item OHNE fremdes Angebot:  Preis geprüft, Vorschlag LEER, Hinweiszeile LEER, Gebühr "-".
+                                 1. und 2. Klick -> nichts eingestellt, rot "Please enter a price per item (gold, silver, copper)."
+     grünes Item knapp über Händlerpreis: 1. Klick stellt ein (Gebühr 7s50 < 10 %).
+   Belegt: Im modernen AH stellt der 1. Klick ein, sobald ein Preis im Feld steht. Für Neue gibt es genau einen stillen Stolperstein:
+   Items, die sonst niemand anbietet. Dort bleibt das Preisfeld leer, und kein Satz erklärt, warum.
+
+3) BEFUNDE (belegt) – zur Entscheidung, nichts gebaut
+   P1 (MITTEL) Item ohne fremdes Angebot: kein Vorschlag, die Hinweiszeile bleibt leer (s395b). Der Spieler klickt "Post" und liest nur
+      "Please enter a price".
+      Vorschlag: Hinweis "Nobody else sells this – enter your own price". Ein Vorschlag aus dem Händlerpreis nur mit Entscheid (V1 "nie bevormunden").
+   P2 (MITTEL) "Posting failed – details in the test log.": Das Protokoll ist für normale Spieler nicht erreichbar.
+      "/ahs log" ist dev = true (AHAnalyzerPro.lua 6207), und A:RequireDev() sperrt es (Zeile 6315).
+      Die eigentliche Fehlermeldung (Se:LogPostError) sieht der Spieler nie.
+      Vorschlag: den kurzen Grund direkt in die Meldung (ohne rohe Lua-Zeile).
+   P3 (Verdacht, zu messen) Altes Auktionshaus (Classic Era 1.15, TBC Anniversary – A.AH_LEGACY, LegacyAH.lua 490–560) ist im Nachbau NICHT
+      abgebildet (der Nachbau ist immer modernes AH). Dort andere Wege:
+      - ClickAuctionSellItemButton, dann GetAuctionSellItemInfo. Ist der Wert nil -> "Could not place the item in the sell slot." -> Meldung P2.
+      - PostAuction; wird es gesperrt -> "click Post again", womöglich bei jedem Klick.
+      - Gebühr bis zum ersten echten Einstellen nur geschätzt (DEPOSIT_GUESS 15/30/60 % vom Händlerpreis) -> bei billigen Items öfter c) "Click again".
+      Welche Spielversion der CurseForge-Spieler hat, ist unbekannt (der Kommentar ist abgeschnitten). Ohne seine Meldung lässt sich
+      die Ursache nicht belegen.
+      Nächster Schritt (vorgeschlagen, nur Tests): Nachbau des alten AH (Legacy-Client) in tests/wowsim, dann s395 dort.
+
+4) ANTWORT-VORSCHLAG CurseForge (EN, NICHT gepostet – der Nutzer entscheidet und postet; ohne Spielernamen):
+   "Hi, thanks for trying AHSentinel and for the report! Posting works like this: select the item on the left, the addon checks the current
+    price (a suggested price appears in the price field), then click "Post" once. If an item cannot be posted, a short message appears right
+    under the Post button – could you tell me what it says? Two common cases: if nobody else is selling the item, there is no suggested price
+    and you need to type your own price first; if the deposit is more than 10 % of your price, the addon asks once and the second click posts.
+    It would also help to know which game version you play (Classic Era, Anniversary, MoP Classic or Retail) and whether you see a Lua error.
+    Thanks!"
+
+5) ANTWORT-VORSCHLAG Kommentar 27.11. ("price history graph force show", AHS-CF-1) – angepasst an CurseForge-Stand 0.65.423:
+   Der Vorschlag vom 28.11. (Bericht 2026-11-28-0907) sagte "removed in 0.65.435". CurseForge hat aber 0.65.423, dort steht die wirkungslose
+   Einstellung noch (UI_Main.lua 3736 w.ttChartBtn). Neu:
+   "Hi, thanks for the report! Since version 0.65.360 the item tooltip no longer shows the price history chart (it shows how the price is
+    calculated instead). The setting "Price chart in tooltip" was left behind by mistake and has no effect – it is removed in the next update.
+    To see the price history: Alt+click an item in your bags or an item link in chat (with the auction house closed) opens the price
+    history window; in the auction house window, clicking an item in the overview list opens it as well."
+   Belegt: Alt-Klick Comfort.lua 28–42 (AH zu -> UI:OpenChart, AH offen -> Einkauf); Klick in der Übersicht UI_Overview.lua 67
+   ("Tip: click an item to open its price history.").
+   Offen beim Nutzer weiter: Graph im Tooltip wieder als Wahl (TT7 rückgängig)? Ohne Entscheid wird nichts gebaut.
+
+TESTS: s395/s395b PASS (enUS + deDE, auf 0.65.423 und 0.65.472). Keine neue Version, keine Zip.
+Umgesetzt, zur Prüfung.
