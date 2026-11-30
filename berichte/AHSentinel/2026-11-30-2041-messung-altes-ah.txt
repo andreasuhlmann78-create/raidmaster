@@ -71,3 +71,15 @@ NACHTRAG 23:12 – Sniper-Waren und Wächter im alten AH (nur Tests/Messung)
      - "Raste kauft": Der Test arbeitet mit Waren-Rasten wie im neuen AH.
      - "10 Königsblut gekauft": Der Test zählt die Taschen, im alten AH kommt die Ware per Post.
      Wächter-/Sniper-Dateien nicht angefasst (SN-SCHUTZ).
+
+NACHTRAG 00:33 – weitere Classic-Wege im Nachbau (ahanalyzerpro c535b7b, 05fd064, b58b066; nur Tests), alle im alten und neuen AH grün:
+   - s207_post_block: PostAuction gesperrt (ADDON_ACTION_BLOCKED).
+     -> "Einstellen braucht einen Klick – bitte nochmal …", keine Warte-Sperre, nächster Klick stellt ein. Diagnose mit "altes AH true".
+   - s65_post_item_error: Server lehnt Einzelstück ab.
+     -> echte Meldung des Spiels, nichts offen. Im Protokoll steht nur der Fehlertext, kein Code, weil Classic keinen liefert.
+   - s6_batch: Serie im alten AH.
+     -> Waren nur in ganzen Stapeln (Se:BatchQty "altes AH: ganze Stapel"): 59 Friedensblumen -> 2 x 20, 19 bleiben, 4 Auktionen.
+   HINWEIS NIEDRIG (Text, zur Entscheidung):
+     - Die Zusammenfassung "Serie beendet: 3 eingestellt" zählt Einstell-Klicke, nicht Auktionen (hier 4).
+     - Der angebrochene Stapel (19) bleibt ohne eigenen Satz in der Tasche.
+     - Vorschlag: eine Chatzeile "Friedensblume: 19 behalten (kein voller Stapel)". Kein Bau ohne Freigabe.
