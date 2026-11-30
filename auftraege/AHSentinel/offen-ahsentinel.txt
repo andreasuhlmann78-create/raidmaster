@@ -8572,3 +8572,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     3) T560 lief in diesem Teil nicht (gehört zum Auto-Teil). Bestätigung des Testfehlers braucht "/ahs testroutine" (ganz) MIT offenem AH – später.
     Vollscan 07:2x (2. der Sitzung): eigene Arbeit je Bild höchstens 7 ms (07:15: 35 ms) – gut; Speicher 609 534 -> 742 531 KB (+133 MB), 0 Bereinigungen.
     SK1-h Verlauf je Scan +143 / +160 / +54 / +17 / +97 MB -> AHS-TSK1h (MITTEL, oben) mit diesen Zahlen belegen.
+
+>>> TESTROUTINE IM SPIEL 0.65.461 GANZ, AH offen (Nutzer 30.11. 07:47, im Hintergrund) – Supervisor 07:55: OK 1077 · FEHLER 4 · übersprungen 34 ·
+    Client 17 · Sandbox OK · 205 s.
+    T560 GRÜN (nicht in der Fehlerliste) -> Nachtrag 07:32 BESTÄTIGT: um 07:17 war es der Test (AH zu, Server "nicht bereit"), KEIN Sniper-Rückschritt.
+      AHS-T560 bleibt NIEDRIG (Test legt QueryReady fest, damit er nicht vom AH-Zustand abhängt).
+    T1046 wieder rot wie erwartet (Testfehler Leinenstoff = Rezept-Zutat, AHS-T1046). T72 wieder rot (AHS-T72).
+    NEU rot (um 07:17 mit 0.65.460 grün):
+    - T908 CSV-Export als Hintergrund-Aufgabe: längstes Bild csv:export 27,4 ms (Ziel < 16). MITTEL AHS-T908: Portion belegen und verkleinern;
+      Lauf bei ~30 Bildern/s im Hintergrund – im Bericht zeigen, ob die 27 ms eigene Arbeit sind (nicht Rest/Spiel).
+    - T750 UI-CLEAN1: 15 Befunde "abgeschnitten" (dazu 96 gekürzt mit Tooltip, kein Fehler), geprüft 164 von 164 Ansichten MIT offenem AH (07:17
+      lief ohne AH -> weniger Ansichten). Je Ansicht u. a. "Markt > Markt > Überfüllt: 28". MITTEL AHS-T750c: die 15 Stellen aus dem Bericht (Zeile
+      T750 im Testbericht 07:47) einzeln belegen und beheben (Psychologie: abgeschnittener Text = Spieler versteht die Empfehlung nicht).
+    Vollscan-Takt 07:2x gemessen: längstes eigenes Bild 6,2 ms (ui-refresh), über 16/40 ms: 0/0 – gut.
