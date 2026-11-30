@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 17:10 · Version 0.65.472 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 17:45 · Version 0.65.472 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung). Arbeitskopie /home/claude/AHSentinel (= 0.65.472). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
  <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
@@ -11,7 +11,7 @@ Spieldaten Laptop 30.11. 08:04: /tmp/claude-0/lap0804/a (SavedVariables). Eigene
 
 ## Gerade in Arbeit
 - 0.65.471 veröffentlicht (s216-Ursache NoteStackMem behoben), zur Prüfung. 0.65.463–0.65.470 angenommen.
-- 0.65.472 veröffentlicht (SN-LB1, freigegeben 16:29), zur Prüfung; FULL 478/0 ganz grün. SN-ROT3 Varianten gemessen (Bericht 17:10): Spielbild mit ROT3_HOLD=1 nachgestellt (49,7/24,1/26,2), Variante (a) 36/32/32 bei gleichem SN-SCHUTZ -> empfohlen, Einbau erst nach Spielzeile SNIPER-WECHSEL. Kopie /tmp/claude-0/rot3v/va.
+- 0.65.472 (SN-LB1) ANGENOMMEN 17:36; FULL 478/0 ganz grün. SN-ROT3 Varianten gemessen (Bericht 17:10): Spielbild mit ROT3_HOLD=1 nachgestellt (49,7/24,1/26,2), Variante (a) 36/32/32 bei gleichem SN-SCHUTZ. ENTSCHEID Supervisor 17:36: (a) einbauen, sobald Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 zeigt; dann s393 (/tmp/claude-0/s393_test.lua) + voller SN-SCHUTZ, danach 2. Spieltest vor download/. Kopie /tmp/claude-0/rot3v/va.
 - SN-ROT3 (HOCH): Nachbau-Befund mit SNIPER-WECHSEL: bei Waren laufen alle Wechsel über PromoteHit (grösster Abstand), "am längsten nicht vorne"
   greift nie (Frische 3 s = ROTATE_S). Spieltest Abend (3 Ziele 3–5 Min.), dann Auswahl-Varianten unter SN-SCHUTZ (s366 ≥ 52, s345 ≥ 8, nicht bereit ≤ 7).
 
