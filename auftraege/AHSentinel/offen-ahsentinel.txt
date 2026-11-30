@@ -8560,3 +8560,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     -> T560 von HOCH auf NIEDRIG (Verdacht TESTFEHLER, kein Sniper-Rückschritt). AUFTRAG AHS-T560: WithSB legt A.QueryReady (und ItemGate, falls nötig)
        fest und setzt zurück; Gegenprobe "Server nicht bereit -> kein Kauf, Grund im Status". Bestätigung: nächster Lauf "/ahs testroutine server"
        mit offenem AH muss T560 grün zeigen. Sniper-Code NICHT ändern.
+
+>>> TESTROUTINE IM SPIEL 0.65.461 Teil "server" (Nutzer 30.11. 07:31, AH offen, im Hintergrund, ~30 Bilder/s) – Supervisor 07:37: OK 66 · FEHLER 2 ·
+    übersprungen 3 · Sandbox OK. T37/T42/T50/T52 grün (Warenkauf simuliert, Vorab-Reservierung kauft nie ohne Klick, Serie, Unterboten).
+    1) T126 (Scan-Auswertung in Portionen) – ROT, diesmal NICHT durch Speicherbereinigung: mittlere der 3 längsten 8,5 ms (Ziel ≤ 8), längste ohne
+       Bereinigung 11,2 ms (≤ 16 ok); Verursacher cache:today:10 11 ms, selftest:Suche nach Namen 9 ms, forecast-eval 8 ms; 0 der 3 mit Bereinigung.
+       Die T126-Anpassung 0.65.452 wirkt (Bereinigung getrennt), der Rest ist echt. AUFTRAG AHS-T126b MITTEL: cache:today-Portion verkleinern (Ziel ≤ 8 ms
+       im Spiel), und klären, ob "selftest:Suche nach Namen" (Arbeit der Testroutine selbst) in T126 mitzählen darf – wenn nein, ausnehmen und im
+       Text nennen. Vorbehalt: Lauf mit ~30 Bildern/s im Hintergrund (Nutzer arbeitet) – im Bericht berücksichtigen, nicht als Ausrede.
+    2) T72 wieder rot (gleich wie 07:17, "Stelle 2x Seidenstoffballen her" ohne Knopf) -> AHS-T72 wie oben.
+    3) T560 lief in diesem Teil nicht (gehört zum Auto-Teil). Bestätigung des Testfehlers braucht "/ahs testroutine" (ganz) MIT offenem AH – später.
+    Vollscan 07:2x (2. der Sitzung): eigene Arbeit je Bild höchstens 7 ms (07:15: 35 ms) – gut; Speicher 609 534 -> 742 531 KB (+133 MB), 0 Bereinigungen.
+    SK1-h Verlauf je Scan +143 / +160 / +54 / +17 / +97 MB -> AHS-TSK1h (MITTEL, oben) mit diesen Zahlen belegen.
