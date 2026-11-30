@@ -1,12 +1,12 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-11-30 06:03 UTC
+Ausgewertet: 2026-11-30 06:39 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 27.11.2026 21:08 UTC | 0.65.424 | forever 1.60.1 (Interface 16001) | 9 | 0 | 1 | 0 | 0 |
+| AHSentinel | 30.11.2026 06:31 UTC | 0.65.461 | forever 1.60.1 (Interface 16001) | 66 | 2 | 3 | 0 | 0 |
 | BuffSentinel | 27.11.2026 21:08 UTC | 0.9.69 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 0 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 9574 |
 | LevelPilot | 28.11.2026 09:31 UTC | 3.13.34 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
@@ -18,26 +18,32 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 325 | `testberichte/diagnose/AHSentinel/0.65.460-5ee255e05335.txt` |
-| BuffSentinel | 295 | `testberichte/diagnose/BuffSentinel/0.9.96-b2b753d13b48.txt` |
+| AHSentinel | 326 | `testberichte/diagnose/AHSentinel/0.65.461-f2e9a8d39a9d.txt` |
+| BuffSentinel | 296 | `testberichte/diagnose/BuffSentinel/0.9.96-b2b753d13b48.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 106 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 409 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 297 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
-| ProfessionSentinel | 379 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 351 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GuildSentinel | 410 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 298 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
+| ProfessionSentinel | 380 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 352 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 446 | `testberichte/wege/LevelPilot/LevelPilot-wege-1795990362-3eda66.json` |
+| LevelPilot | 447 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796019848-ada656.json` |
 
 ## AHSentinel
 
-**Testlauf 0.65.398 · forever 1.60.1 (Interface 16001) · 25.11.2026 12:01 UTC** – OK 1055 · FEHLER 6 · übersprungen 33 · im Client prüfen 17 · Sandbox OK
+**Testlauf 0.65.419 · forever 1.60.1 (Interface 16001) · 27.11.2026 11:26 UTC** – OK 11 · FEHLER 0 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
+- [SKIP] T99 D – Alte Berufe-API (grund: nur im alten Client (Classic Era, TBC))
+
+**Testlauf 0.65.424 · forever 1.60.1 (Interface 16001) · 27.11.2026 21:08 UTC** – OK 9 · FEHLER 0 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
+- [SKIP] T100 D – Alter Händler-Weg (grund: nur im alten Client (Classic Era, TBC))
+
+**Testlauf 0.65.460 · forever 1.60.1 (Interface 16001) · 30.11.2026 06:17 UTC** – OK 1079 · FEHLER 4 · übersprungen 32 · im Client prüfen 17 · Sandbox OK
 - [CLIENT] T08c A – Berufe-Weiche (Forever) (anleitung: /dump GetNumTradeSkills – muss nil sein, sonst liest das Addon die alte Liste)
-- [FEHLER] T14 B – Auswertungen: Verkaufbarkeit (ergebnis: Interface/AddOns/AHSentinel/SelfTest.lua:819: unplausibel: Instabiles Magiepartikel (1972/Tag bei Ø 0 angeboten) | erwartet: bestanden)
+- [FEHLER] T72 B – Auswertungen: Heute tun (ergebnis: Interface/AddOns/AHSentinel/SelfTest.lua:858: kein Knopf für: Stelle 2x Seidenstoffballen her (+3s 18c je Stück) | erwartet: bestanden)
 - [SKIP] T36 B – Handel (simuliert): Gebot (grund: Waren haben keine Gebote)
 - [SKIP] T31.36 B – Befehle test*/testmodus (grund: würde die laufende Routine stören)
 - [CLIENT] T143b J – Alter Ordner AHAnalyzerPro zusätzlich vorhanden (anleitung: Ordner AddOns\AHAnalyzerPro (bis 0.61) zusätzlich aktivieren: genau eine Meldung 'Bitte den alten Ordner ... löschen', keine doppelten /ahs-Befehle, keine Lua-Fehler)
@@ -75,34 +81,27 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [SKIP] T746 J – EK-X1 Knopf X im Einkauf (grund: HALB: Reiter Einkauf einmal öffnen)
 - [SKIP] T202 J – Kategorie-Liste behält die Scroll-Position (grund: HALB: Reiter Einkauf einmal öffnen)
 - [CLIENT] T338 K – T-G6 Bereich K in allen Kombinationen (anleitung: Klassisch/Modern × 100/130 % × enGB/deDE: je /ahs testroutine k (nichts abgeschnitten/überlagert))
-- [SKIP] TSK1a Q – SELBSTKONTROLLE im Spiel: Händler (grund: seit 0.65.398 noch keine Fälle · seit 0.65.398: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 57 Fälle · 2 Abweichungen)
+- [SKIP] TSK1a Q – SELBSTKONTROLLE im Spiel: Händler (grund: seit 0.65.460 noch keine Fälle · seit 0.65.460: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 82 Fälle · 4 Abweichungen)
 - [SKIP] TSK1b Q – SELBSTKONTROLLE im Spiel: Post (grund: noch keine Fälle im Spiel)
-- [SKIP] TSK1c Q – SELBSTKONTROLLE im Spiel: Auktionshaus (grund: seit 0.65.398 noch keine Fälle · seit 0.65.398: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 96 Fälle · 9 Abweichungen)
 - [SKIP] TSK1d Q – SELBSTKONTROLLE im Spiel: Handel mit Spielern (grund: noch keine Fälle im Spiel)
-- [SKIP] TSK1g Q – SELBSTKONTROLLE im Spiel: Verkaufen-Fenster (grund: seit 0.65.398 noch keine Fälle · seit 0.65.398: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 318 Fälle · 0 Abweichungen)
-- [FEHLER] TSK1h Q – SELBSTKONTROLLE im Spiel: Vollscan (ergebnis: seit 0.65.398: 1 Fälle · 0 stimmig · 1 Abweichungen · älter: 46 Fälle · 23 Abweichungen · zuletzt 25.11. 12:05 Speicher bleibend +26474 KB (bereinigt; Stand am Ende 706701 KB, vorher 712407 KB, -5706 KB) · Bereinigungen 13 · Lücke 81 ms | erwartet: seit der aktuellen Version 0 Abweichungen)
-- [SKIP] TSK1j Q – SELBSTKONTROLLE im Spiel: Entzaubern-Knopf (grund: seit 0.65.398 noch keine Fälle · seit 0.65.398: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 190 Fälle · 6 Abweichungen)
+- [SKIP] TSK1g Q – SELBSTKONTROLLE im Spiel: Verkaufen-Fenster (grund: seit 0.65.460 noch keine Fälle · seit 0.65.460: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 397 Fälle · 0 Abweichungen)
+- [FEHLER] TSK1h Q – SELBSTKONTROLLE im Spiel: Vollscan (ergebnis: seit 0.65.460: 1 Fälle · 0 stimmig · 1 Abweichungen · älter: 59 Fälle · 30 Abweichungen · zuletzt 30.11. 07:15 Speicher bleibend +156269 KB (Ende, unsicher; Stand am Ende 747863 KB, vorher 591594 KB, +156269 KB) · Bereinigungen 13 · Lücke 59 ms · 2. Vollscan seit dem Laden | erwartet: seit der aktuellen Version 0 Abweichungen)
+- [SKIP] TSK1j Q – SELBSTKONTROLLE im Spiel: Entzaubern-Knopf (grund: seit 0.65.460 noch keine Fälle · seit 0.65.460: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 225 Fälle · 6 Abweichungen)
+- [FEHLER] T1046 M – AHS-PS-EIG1: Sniper-Ziel mit f.zweck = "eigenbedarf" (Schnittstelle) -> keine Verlust-Warnung (kein Max über Wert, kein… (ergebnis: Eigenbedarf: Zweck eigenbedarf, über Wert nil, Achtung-Zeilen 0, Hinweis true · ohne Feld: Zweck nil, über Wert 10, Achtung-Zeilen 0 | erwartet: Eigenbedarf: Zweck eigenbedarf, über Wert nil, Achtung-Zeilen 0, Hinweis true · ohne Feld: Zweck nil, über Wert 10, Achtung-Zeilen 1)
+- [FEHLER] T560 M – T-SB2 "Ja" -> Budget + ursprünglicher Betrag (1000 -> 2000), nächster Dreh kauft (kein Kauf aus der Abfrage) (ergebnis: Budget 2000 · Käufe nach Ja 0 · nach Dreh 0 (Menge nil) | erwartet: 2000 · 0 · 1 (5))
 - [SKIP] T989 M – VL1/VL3: erster Aufbau -> eine Zeile VERKAUFEN-LISTE mit allen Schritten (Rest = gesamt − Serie − Taschen voll − S… (grund: Reiter Verkaufen nicht aufgebaut)
 - [SKIP] T990 M – VS1: Feld ohne eigene Eingabe = aktueller Vorschlag (6s91 -> 3s99); eigene Eingabe bleibt; Setzen durch AHSentinel gilt … (grund: Reiter Verkaufen nicht aufgebaut)
 - [SKIP] T1001 M – W2E-b: hohe Einzahlung (5s bei 10s, Schwelle 10 %) – Verkaufen-Fenster, Serie, Neu einstellen, Heute tun: je 1. Klick … (grund: Wege nicht aufgebaut)
 - [SKIP] T1016 M – AHS-CF1-UI a): ausser dem aktiven Reiter ist kein Reiter gezeigt (Gegenprobe: ein gezeigter fremder Reiter wird gezählt… (grund: fremde Reiter gezeigt 0, Gegenprobe +1 | Auktionshaus: nicht offen bzw. ohne Abdeckung (im Spiel prüfen))
-- [FEHLER] T000 - – Ablauf der Routine (lua: integer overflow attempting to store 10526315689)
-- [FEHLER] T000 - – Ablauf der Routine (lua: integer overflow attempting to store 10526315689)
-- [FEHLER] T000 - – Ablauf der Routine (lua: integer overflow attempting to store 10526315689)
-- [FEHLER] T750 U – UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht… (ergebnis: 1 Befunde · dazu 117 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 161 von 161 Ansichten · dazu 2 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 1 · gekürzt (Tooltip) 117 · je Ansicht: Markt > Markt > Überfüllt: 36 · Fens… | erwartet: 0 Befunde · geprüft m von m)
 - [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Beste Rezepte / Gewinn am Berufsfenster: nur mit offenem Berufsfenster · Post-Kn… (anleitung: Berufsfenster öffnen bzw. am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde))
 - [CLIENT] T197 K – Gewinn-Fenster am Berufsfenster (anleitung: Berufsfenster öffnen (mit und ohne ProfessionSentinel), dann /ahs testroutine k: T192 ohne "überdeckt", T195 ohne Fehler)
 
-**Testlauf 0.65.400 · forever 1.60.1 (Interface 16001) · 25.11.2026 14:15 UTC** – OK 68 · FEHLER 0 · übersprungen 3 · im Client prüfen 0 · Sandbox FEHLER: 1 Pfade, wiederhergestellt in 2 Durchgängen (vollständig): sniper.armed
+**Testlauf 0.65.461 · forever 1.60.1 (Interface 16001) · 30.11.2026 06:31 UTC** – OK 66 · FEHLER 2 · übersprungen 3 · im Client prüfen 0 · Sandbox OK
+- [FEHLER] T72 B – Auswertungen: Heute tun (ergebnis: Interface/AddOns/AHSentinel/SelfTest.lua:858: kein Knopf für: Stelle 2x Seidenstoffballen her (+3s 18c je Stück) | erwartet: bestanden)
 - [SKIP] T36 B – Handel (simuliert): Gebot (grund: Waren haben keine Gebote)
 - [SKIP] T27 B – Einbindung ins Auktionshaus (grund: Einbindung in den Optionen aus)
+- [FEHLER] T126 H – Scan-Auswertung in Portionen (ergebnis: mittlere der 3 längsten Portionen 8.5 ms (längste ohne Bereinigung 11.2 ms, höchstens 16) · cache:today:10 11 ms, selftest:Suche nach Namen 9 ms, forecast-eval 8 ms in 323 Frames · über 8 ms: 3, davon mit Speicherbereinigung 0 · Bilder mit Speicherbereinigung 12 (nicht bewertet), längste 6.0… | erwartet: <= 8 ms, längste <= 16 ms)
 - [SKIP] T98 D – Server-Wege altes AH (grund: nur im alten Client (Classic Era, TBC))
-
-**Testlauf 0.65.419 · forever 1.60.1 (Interface 16001) · 27.11.2026 11:26 UTC** – OK 11 · FEHLER 0 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
-- [SKIP] T99 D – Alte Berufe-API (grund: nur im alten Client (Classic Era, TBC))
-
-**Testlauf 0.65.424 · forever 1.60.1 (Interface 16001) · 27.11.2026 21:08 UTC** – OK 9 · FEHLER 0 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
-- [SKIP] T100 D – Alter Händler-Weg (grund: nur im alten Client (Classic Era, TBC))
 
 ## BuffSentinel
 

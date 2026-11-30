@@ -415,11 +415,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3377, Knoten 1198, zusammenhängende Teile 3
+- Wegstücke 3378, Knoten 1200, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1196 Knoten, Bereich 44–86 / 0–98
-  - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
-  - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
+  - Teil 2: 2 Knoten, Bereich 62–64 / 36–37
+  - Teil 3: 1 Knoten, Bereich 59–59 / 25–25
+  - Teil 4: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4
 - **Ausreisser:** Wegstück 2: Sprung 6.2 % von 46.4,72.8 nach 45.4,78.9
 - **Ausreisser:** Wegstück 3: Sprung 9.8 % von 46.4,72.8 nach 51.7,64.6
