@@ -1,0 +1,21 @@
+AHSentinel 0.65.461 – AHS-SN-ROT2 Nachtrag: nur Messung SNIPER-VORNE (Auswahl NICHT geändert) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt JA – nur Sniper.lua (Sn:NoteFront Zählung, Sn:VorneLog Text). Such-Takt, Halt, Kauf, Raste, Auswahl unverändert.
+  Takt-Nachbau vorher (0.65.460) / nachher (0.65.461), Spiel-nah (s366: 3 Ziele 320/9/3 Treffer, Antwortzeiten 2,6/0,2/1,2 s, 60 Rasten):
+    s366 Rasten 60 · nicht bereit 7 / 7 · gekauft 14/19/19 = 52 / 14/19/19 = 52 · abgelehnt 0 / 0  (gleich, Basis 0.65.445: 52)
+    s360 vorne 35/36/29 % / 35/36/29 % · s351 Treffer-Ziel Ø alle 3,3 s / 3,3 s · s345 Kapuze 8 / 8, Stulpen 5 / 5
+  Sniper-Satz: 46 Sniper-Szenarien im FULL alle PASS (s381 neu).
+
+1) Umgesetzt (Nachträge Supervisor 20:10/20:20/20:25): SNIPER-VORNE zählt nur Suchzeit zwischen zwei Ständen, die höchstens VORNE_GAP_S = 5 s
+   auseinander liegen; längere Lücke = "Pause", Zeit mit laufendem Kauf (pending/inFlight) = "Kauf"; je Ziel "Treffer x s" (vorne oder wartend
+   mit frischem Treffer). Zeile: "<Sek.> s · Suchzeit x s · <Item> n% (Treffer y s) · … · Kauf k s · Pause p s". Test s381 (2 s vorne, 10 s
+   Lücke, 1 s Kauf -> 2/2/10/1 und Zeile); FAIL mit 0.65.460.
+2) NICHT umgesetzt, gemessen (SN-SCHUTZ Regel 4 "im Zweifel nicht ändern, sondern messen und fragen"):
+   a) Auswahl beim Wechsel nach gleitender Vorne-Zeit (Halbwertszeit 60 s, geparkt seit 29.11.): fairer (s360 34/32/34 statt 35/36/29), aber
+      s366 nicht bereit 10 statt 7, gekauft 49 statt 52 (15/18/16), s345 Kapuze 7 statt 8 -> weniger Käufe = Rückschritt -> verworfen.
+   b) Verdacht Halt (Supervisor 19:55: Halt ab Wechsel zählen, Sn.frontSince): zusätzlich zu a) nicht bereit 13, gekauft 46 (15/15/16) ->
+      Verdacht im Nachbau WIDERLEGT (Halt ab Wechsel verschlechtert) -> verworfen.
+   Ziel "jedes Ziel ±10 % seines fairen Anteils" ist im Nachbau mit 0.65.445-Auswahl erfüllt (35/36/29 bei 33 ± 10); im Spiel mit der neuen
+   SNIPER-VORNE-Zeile messen (ohne Pausen), dann entscheiden. Frage: Spieltest mit 0.65.461 abwarten?
+TESTS: FULL 0.65.461 453 PASS / 4 FAIL, Fail-Liste = 0.65.460 (keine neue Rot-Stelle). addon_check: OK · md5 d7926689b57d6ddbb542ee55d78ce849.

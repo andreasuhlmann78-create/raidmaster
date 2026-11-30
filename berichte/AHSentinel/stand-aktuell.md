@@ -1,17 +1,17 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 06:26 · Version 0.65.460 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 07:02 · Version 0.65.461 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.460 mit Tests von 06:40: 452/4 -> fail460b.txt; FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.461: 453/4 -> fail461.txt; FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Sniper-Dateien: ab 30.11. nur unter SN-SCHUTZ. Geparkt: /tmp/claude-0/park_sn446/ (ROT2-Nachtrag), /tmp/claude-0/halt1 (Halt ab Wechsel),
   /tmp/claude-0/pre1 (PRE1 + UX3), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446–451 ANGENOMMEN; 0.65.452–460 veröffentlicht, zur Prüfung.
+- 0.65.446–460 ANGENOMMEN (Supervisor 06:35); 0.65.461 veröffentlicht (nur Messzeile SNIPER-VORNE), zur Prüfung.
 - 0.65.456 veröffentlicht: REN2 Punkt 2 (Anteil "de" je Posten p.dn/p.dk, auch "mix"), Test s377.
 - 0.65.457 veröffentlicht: PS-EIG1 Eigenbedarf als Anteil je Posten p.oq/p.oc (Abweichung von b): statt Art "own"), Le:PurchaseZweck
   liest Sniper-Ziel (Sniper.lua unverändert), Test s378. Antwort des Supervisors zur Abweichung abwarten, nicht blockierend.
@@ -22,7 +22,7 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT 
   s2_undercut_modes (Frage Unterbieten-Knopf im Repo, Vorschlag a: Knopf entfernen), s59/s8_de_learn (Erwartung offen), s216 (CPU-Zeit).
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. Antworten des Supervisors abwarten (Eigenbedarf-Abweichung b, Unterbieten-Knopf) – nicht blockierend; dann ab Tag SN-SCHUTZ-Punkte (geparkt). Messhilfe /tmp/claude-0/runv.lua (zeigt jede Prüfung).
+1. AHS-UC1 (Unterbieten-Knopf weg, Entscheid 06:31), dann BH-REN2b, EIG1b, s59/s8_de_learn bis Mittag, MU3-1..3; Sniper: UX3/PRE1 je einzeln mit s366.
 2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
@@ -35,6 +35,8 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT 
 - CurseForge-Antwort AHS-CF-1 (EN) wartet auf OK des Nutzers – nicht selbst posten.
 
 ## Entscheide des Nutzers seit letztem Stand
+- 30.11. 06:50: interner Wecker – alle 15 Min. ins Repo bis 18:00 (send_later-Kette).
+- 30.11. 06:31: Unterbieten-Knopf entfernen (AHS-UC1).
 - 29.11. 20:42: am 29.11. alle 15 Min. ins Repo schauen (Wecker bis Mitternacht, erledigt).
 - 29.11. 20:39: heute Abend keine Änderungen am Sniper; ab morgen normaler SN-SCHUTZ.
 - 29.11. 20:38: heute keine AHS-Spieltests; weiterarbeiten, Belege über Nachbau.
