@@ -8643,3 +8643,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     nur billige Zähler im Such-Weg, Ausgabe höchstens 1×/Min., s366 = 52/60, s345 = 8, s360 unverändert vorher/nachher im Bericht.
     Danach Spieltest (Abend): gleiche 3 Ziele 3–5 Min. -> Ursache belegen, erst dann Auswahl-Varianten (Ziel gleich oft, Entscheid 08:07).
     Nicht warten: parallel nächste Punkte (MKT-WID2 Bild folgt abends; T72 s385 gesehen, T908, T750c, T126b, T560/T1046, MU3-1).
+
+>>> KONTROLLGANG 09:48 – AHS 0.65.464 (T560, T1046, T72, T908-Messung): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG).
+    md5 announce 14a4b5ef… – im Bericht FEHLT die md5 (Prüfregel: immer angeben). GitHub-Release v0.65.464 selbst geladen (8 820 035 Bytes): Inhalt GLEICH
+    der announce-Zip. diff 0.65.463..464 = TestRoutine.lua, Today.lua, Version – keine Sniper-Datei. Nachbau selbst: s385, s366, s345, s42 PASS.
+    T72: Ursache belegt (Art "chaincraft" ohne Beschriftung, Zeile nur mit Rezept + Zutaten in den Taschen) – Behebung richtig.
+    T908: erst Messzeile CSV-ZEIT – richtig (erst messen). Spieltest: einmal CSV-Export, dann Protokoll.
+    AHS-T750c – Antwort auf die Bitte: der Testbericht schneidet die Zeile auch im JSON ab ("Überfüllt: 28 · Fens…", Feld ergebnis). Ein Bild hilft
+      nicht bei 15 Stellen. AUFTRAG: T750 soll jede Befund-Stelle zusätzlich als eigene Protokollzeile UI-CLEAN (Ansicht · Element · Text · Breite
+      gebraucht/da, höchstens 40 Zeilen je Lauf) schreiben, damit sie vollständig über Upload/Protokoll ankommt. Danach Spieltest "/ahs testroutine ui"
+      mit offenem AH -> Liste kommt im Protokoll.
