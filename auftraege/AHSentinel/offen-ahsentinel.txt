@@ -8706,3 +8706,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       rot: "AH/watchlist: Button innerhalb (868..938 x 76..100)" und "Fenster/watchlist" – ein Knopf der Watchlist ragt in Russisch aus dem Rahmen.
       Belegen (welcher Knopf, welcher Text), beheben, Test. HINWEIS: der FULL-Lauf prüft das Layout nur in deDE – s10_layout_fill in allen 10 Sprachen
       in den FULL aufnehmen (Regel "nichts abgeschnitten" gilt für jede Sprache).
+
+>>> KONTROLLGANG 14:21 – AHS 0.65.470 (Abnahme-Runde, 7 Prüflisten-Punkte 8–14): Supervisor ANGENOMMEN (Code), md5 a1c86412… = Bericht, GitHub-Release-
+    Inhalt GLEICH, diff = Pruefliste.lua, TestRoutine.lua, Version – keine Sniper-Datei. Beide Ergänzungen 13:08 drin (Punkt 8 Ruckeln/LANGSAM, Punkt 11
+    Weg zum Zustand "?" mit Überspringen). Nachbau selbst: s42 PASS.
+>>> AHS-LAY-RU1 – Bericht 13:57: AHS hat RECHT, mein Befund 13:42 war FALSCH. Ursache selbst nachgelesen: tests/wowsim/layout_lib.lua schätzte die Breite
+    aus #text = UTF-8-Bytes (Kyrillisch 2 Byte/Zeichen -> doppelt so breit). Neuer Stand zählt Zeichen; s10_layout_fill ruRU/zhCN/koKR mit 0.65.470 selbst
+    PASS. Gegenprobe (künstlich lange Beschriftung -> rot) laut Bericht vorhanden. -> GESCHLOSSEN (Testfehler). s10 jetzt in allen Sprachen im FULL – gut.
+    Prüfregel E 30.11. ergänzt (Befund aus dem Nachbau in anderer Sprache erst nach Prüfung der Mess-Hilfe auf UTF-8 melden).

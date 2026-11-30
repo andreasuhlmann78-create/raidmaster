@@ -315,3 +315,6 @@ die es dort gibt.
 - E 30.11.2026 (Testroutine im Spiel, T560/T1046): Ein im Spiel roter Test ist erst ein Befund, wenn geklärt ist, ob der Test vom Spielzustand abhängt
   (AH offen/zu, Server bereit, Rezepte der Figur). REGEL: zuerst im Testcode nachsehen, welche Spiel-Funktionen er NICHT ersetzt; dann mit dem
   passenden Zustand wiederholen lassen, bevor ein Rückschritt gemeldet wird.
+- E 30.11.2026 (AHS-LAY-RU1, Supervisor-Fehlbefund 13:42): s10_layout_fill ruRU rot kam vom Nachbau (Breite aus #text = UTF-8-BYTES), nicht vom Addon.
+  REGEL: Ein Layout-Befund, der nur in einer Sprache mit Nicht-ASCII-Schrift (ru, ko, zh) auftritt, erst melden, wenn die Mess-Hilfe Zeichen statt Bytes
+  zählt (Gegenprobe: dieselbe Beschriftung in ASCII gleicher Zeichenzahl) – sonst als "Verdacht, zu messen" formulieren.
