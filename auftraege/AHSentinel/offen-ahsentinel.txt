@@ -8507,3 +8507,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       Tooltip, Test mit beiden Items.
     NEU AHS-TT-TXT2 NIEDRIG (Psychologie, Einheitlichkeit): Items ohne Entzaubern zeigen "Gewinn: +1 / Stück · Händler: 50", Items mit Entzaubern
       "Beim Händler: Gewinn +13". Ein Wortlaut für denselben Weg ("Beim Händler: Gewinn +1 / Stück").
+
+>>> SPIELTEST 0.65.460 – Schritt 5 Scan + Händler-Zahl (Supervisor 30.11. 07:18; 5 Bilder des Nutzers 07:15:58–07:16:25):
+    Schnell-Vollscan 75,8 s, 7041 Items. Chat "27 Items unter Händlerpreis", Liste danach "27 Einträge" -> AHS-CHAT-PROFIT diesmal GLEICH (Fall 14 vs 22
+      nicht nachgestellt). Unmittelbar nach dem Scan (07:14, Bild 1–2) zeigte die offene Liste noch 31 (vorheriger Stand), eine Minute später 27 –
+      passt zum Verdacht der Projekt-Sitzung (Nachprüfungen ändern die Zahl nach dem Chat). VENDOR-ZAHL-Zeilen: Protokoll folgt mit Schritt 6.
+    AHS-PROF-SP1 (2) zusätzlich BESTANDEN mit 27 Einträgen: Seite 2 = 11 Zeilen (27 − 16), letzte Seite unvollständig, keine Wiederholung.
+    Nachgerechnet (geht auf): Waldläuferumhang 5 × 9 = 45; Box 1,1146 × 7s27 = 8s10 · 0,3123 × 20s97 = 6s55 · 0,0544 × 21s90 = 1s19 · 15s84 − 79 = 15s05
+      − 42s29 = −27s24. Bogenschützen-Langbogen 5 × 2 + 1 × 1 = 11; Box 8s30 + 3s33 + 39 = 12s02 − 60 − 1 (Einzahlungsrisiko) = 11s41 − 40s59 = −29s18.
+      Kleiner roter Beutel 26 × 1 = 26.
+    TT-TXT2 bestätigt (Kleiner roter Beutel "Gewinn: +1 / Stück · Händler: 2s50" gegen "Beim Händler: Gewinn +9" beim Umhang).
