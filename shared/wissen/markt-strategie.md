@@ -533,6 +533,8 @@ Neuer Reiter: Lage (Bänder) / Mein Lager / Chancen / Trefferzeile – Auftrag a
   nach 3 Tagen Anstieg > 15 %: Umkehr 61 %, weiter steigend 21 %.
   Folge (vorläufig, Startwoche enthalten, wöchentlich wiederholen): fallend -> zügig verkaufen; steigend -> Spitze,
   jetzt verkaufen, nie kaufen/halten.
+  **ÜBERHOLT auf Item-Ebene: "fallend -> zügig verkaufen" (30.11., Markt-Überwachung Woche 4, vom Supervisor geprüft):** nach 3 Tagen Fall
+  dreht der Preis jetzt öfter (44 %) als er weiter fällt (35 %). Keine Item-Regel "nach Fall weiter fallend" bauen. "Spitze = verkaufen" bleibt.
 - **Messaufträge:** MA1 Verkauf vs. Abbruch (Relist-Erkennung, eigene Auktionen als Wahrheit), MA2 Empfehlungs-
   Protokoll, MA3 Händlerpreis, MA4 Bänder, MA5 Entzauber-Nachkalkulation, MA6 Trend-Rückblick (Prüf-Sitzung).
 - **Entscheid des Nutzers 13.11. 06:18: Rechenkern statt Spielstile, streng überwacht.** "Das Addon ist nicht nur für
@@ -670,6 +672,28 @@ Brauchbar erst nach ≥ 3 Wochen und gleicher Richtung ≥ 80 %; die Spanne lieg
   Wert/1,2 bleibt der Gewinn unter 20 %, über 0,85 fast null. Einzelkäufe mit Gewinn nur 27–33 % – bei Zufallsbeute zählt nur Summe/Summe.
 - Herstellen (gleiche Methode 13. gegen 15.11.): Rezepte > 10 % Gewinn 1–124 45 -> 35 %, 125–224 63 -> 56 %, 225–300 72 -> 69 %.
   Tiefe Rezepte verlieren weiter an Boden.
+
+**GEMESSEN 23.11. (Markt-Überwachung Woche 3, Entwurf 10:20, vom Supervisor erst 30.11. 06:50 übertragen – Versäumnis; alle 4 Rechner, volle Tage bis 22.11.):**
+- MA6: neu 16.–22.11. nach 3 Tagen Fall > 15 % weiter 42 % / gleich 20 % / dreht 38 % (n 14'384, 5'504 Items); Anstieg > 15 % dreht 75 %
+  (n 10'850). Gesamt 09.–22.11.: Fall 44/22/33 (n 28'736), Anstieg 18/9/73 (n 15'567). Nachrechnung 30.11. bis 22.11.: 45/22/34 – trifft ±1.
+- MA4 Kettenindex (benötigte Stufe, 4'790 Items): 46–60 −1,7 %/Tag (19.–22.11.; Vorwoche −13,7 %/Tag), 1–25 −0,3 %, 26–45 −0,1 %/Tag.
+  Die Levelwelle ist durch – alle Bänder fast seitwärts.
+- Entzaubern (16.–22.11., 271 Käufe): +31,2 %, Erlös/ev +7,6 %; über 0,9 × ev +7,8 % (n 66).
+- Herstellen (15. gegen 22.11.): Rezepte > 10 % Gewinn 1–124 36 -> 36 %, 125–224 58 -> 35 %, 225–300 69 -> 51 %.
+- Absatz nach MU1-5: über ganzem Angebot nur noch 0,2–0,9 % der gemessenen Items (Vorwoche 3,9 %).
+
+**GEMESSEN 30.11. (Markt-Überwachung Woche 4, Entwurf 05:55, vom Supervisor 30.11. geprüft – MU3-1 selbst nachgerechnet; alle 4 Rechner, bis 29.11. 22:14):**
+- MA6: neu 23.–29.11. nach 3 Tagen Fall > 15 % weiter 35 % / gleich 21 % / dreht 44 % (n 12'873, 5'505 Items; nur gleichgerichtete 3-Tage-Fälle
+  33/23/44, n 4'801 – Rauschen erklärt es nicht allein). Umkehr nach Fall Woche für Woche 24 -> 32 -> 38 -> 44 % (Warngrenze 40 % überschritten).
+  Anstieg > 15 % dreht 77 % (n 12'648) – "Spitze = verkaufen, nie kaufen/halten" 4 Wochen 61–77 %.
+- MA4 Kettenindex (4'867 Items) 22.->29.11.: 1–25 −0,7 %/Tag, 26–45 −0,3 %/Tag, 46–60 −1,4 %/Tag (−9,7 % in 7 Tagen). Langsamer Abwärtstrend,
+  keine Welle. RK6-Annahme −5 %/Tag ist für alle Bänder zu steil (MU3-3).
+- Käufe mit ev (fast nur Entzaubern) 10.–29.11. je Kaufpreis/ev (1'037 fertig): ≤ 0,7 +61 % · 0,7–0,8 +32 % · 0,8–0,9 +22 % · > 0,9 +5 %;
+  Erlös/ev im Mittel +1 %. Addon (kauf_preisstufe 0.65.424) stimmt auf ≤ 2 Punkte.
+- Herstellen (22. gegen 29.11.): Rezepte > 10 % Gewinn 1–124 36 -> 34 %, 125–224 34 -> 52 %, 225–300 51 -> 33 %.
+- Einstellen: verkauft 52 % gegen vorhergesagt 64 % (n 95) – Prognose weiter zu optimistisch.
+- Messmethode: Fehler/Treffer je Kauftag nur nach Σev gewichtet oder ab Mindestumfang werten – Kleinsttage bestimmen sonst die Kennzahl
+  (Nachrechnung Supervisor: 8 Kauftage ungewichtet 86 %, gewichtet 6 %).
 
 ## 8h. Wyckoff auf das Auktionshaus übertragen (Auftrag des Nutzers 14.11. 15:11 "beschäftige dich mit Wyckoff") – HYPOTHESE
 Wyckoff (Börse, ~1930): Preise laufen in Phasen Akkumulation -> Aufschwung (Markup) -> Verteilung (Distribution) -> Abschwung

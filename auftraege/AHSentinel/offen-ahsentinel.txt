@@ -8445,3 +8445,22 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Rote Tests 4 (Bericht 06:26): s2_undercut_modes -> Entscheid 06:31 (AHS-UC1); s59/s8_de_learn -> AHS klärt selbst gegen die Entscheide (eigene
     Zusage 22:42) – bitte bis heute Mittag mit Beleg; s216 CPU-Zeit Nachbau bleibt "Verdacht, zu messen".
     Nächste Reihenfolge AHS (heute, SN-SCHUTZ normal): AHS-UC1, dann Sniper-Punkte ROT2/VORNE (s381 gesehen)/Halt/UX3/PRE1 je einzeln mit s366-Vergleich.
+
+>>> MARKT-ÜBERWACHUNG 30.11.2026 (Entwurf berichte/Markt-Ueberwachung/2026-11-30-0555, vom Supervisor 06:50 geprüft und übertragen).
+    Geprüft: Code 0.65.460 (MK:Quote ungewichtet Z. 222–229, TRUTH_WAIT 600, RK6_FALL_PER_DAY 0.05) bestätigt; MU3-1-Zahlen mit dem Skript auf
+    den 4 aktuellen Ständen selbst nachgerechnet: 8 Kauftage, ungewichtet 86 %, nach ev gewichtet 6 % (Σ|rv−ev| 7,97g / Σev 134,24g) – geht auf.
+    Versäumnis Supervisor: Entwurf 23.11. (MU2-1..4) war nicht übertragen; MU2-1 = MU3-2 unten, MU2-2 erledigt (AHS-MR4-T 0.65.447),
+    MU2-3 als Beobachtung geschlossen (7 Tage 0 Fehler), MU2-4 ersetzt durch MU3-4. Gehirn-Blöcke 23.11. und 30.11. jetzt in markt-strategie.md 8g.
+    Einreihen NACH AHS-UC1 und den Sniper-Punkten von heute; keiner berührt den Sniper-Suchweg.
+    MU3-1 MITTEL – Ü1-Kennzahl je Weg (MK:ResolveSnipeDE/MK:Quote/MK:WayState): Tage ungewichtet -> 1-Kauf-Tag zählt wie 726 Käufe; Freigabe/
+      Sperre und "Ü2 VERFEHLT" hängen an Kleinsttagen. ENTSCHEID SUPERVISOR: (1) Fehler = Σ|rv − ev| / Σev über die gewerteten Tage; (2) Treffer
+      bleibt Summe/Summe (KF2); (3) ein Kauftag wird erst gewertet ab ≥ 5 abgeschlossenen Käufen UND Σev ≥ 1g (Startwert, VERDACHT – im Bericht
+      mit den eigenen Daten zeigen, wie viele Tage dadurch wegfallen); kleinere Tage werden zum nächsten Kauftag desselben Wegs geschlagen.
+      Gilt für alle Wege. Alte Speicherstände: vorhandene Tageswerte ohne Gewicht nicht mitmitteln (neu ab Umstellung zählen, sichtbar "lernt").
+      Test T-MU3-1: {726 Käufe 2 %, 1 Kauf 279 %} -> Fehler ≤ 3 %; 1-Kauf-Tag allein nicht gewertet; Gegenprobe zwei grosse Tage unverändert.
+    MU3-2 MITTEL (= MU2-1) – MA1 zählt nie (db.core.ma1 n = 0 auf 4 Rechnern bei 49 eigenen Verkäufen/Woche). Ursache Verdacht: truthWait (600 s,
+      nur im Speicher) verfällt, bevor die Vermutung entsteht. ZUERST MESSEN: Diag-Zähler "MA1 Wahrheit verfallen / Vermutung ohne Wahrheit /
+      gepaart" (höchstens 1 Zeile je 10 Min.). Erst mit Beleg ändern (truthWait bis zum geplanten Auktionsende, in db.core gesichert). Test T-MU2-1.
+    MU3-3 NIEDRIG – RK6 −5 %/Tag gegen gemessen −0,3 bis −1,7 %/Tag: Fall je Tag aus der Band-Kette (ma4log, letzte 4 Datentage), −5 % nur
+      Obergrenze, ohne zwei belegte Tage 0 %. Test T-MU3-3 (Kette −1,5 %/Tag, 2 Tage -> Faktor 0,97).
+    MU3-4 NIEDRIG (nur Wissen) – keine Item-Regel "nach Fall weiter fallend" einbauen (dreht 44 % / weiter 35 %).
