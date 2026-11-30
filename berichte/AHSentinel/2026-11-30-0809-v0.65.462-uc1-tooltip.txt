@@ -1,0 +1,33 @@
+AHSentinel 0.65.462 – AHS-UC1 Unterbieten-Knopf entfernt + MKT-WID2 (3) Nachtrag (Spieltest) + BH-REN2b + EIG1b – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Seller.lua, UI_Sell.lua, AHAnalyzerPro.lua (Standardwert),
+TestRoutine.lua (T290, Standardwerte-Zeile), UI_Main.lua (Tooltip), Books.lua, 10 Locales. Sniper-Satz: 46 Sniper-Szenarien im FULL alle PASS.
+
+Umsetzung:
+- UI_Sell.lua: Knopf p.undercutBtn entfernt (Mindestpreis-Knopf jetzt direkt neben "Vorschlag"); Beschriftung in p:UpdateSummary entfernt.
+  Platz: "Vorschlag" 74 -> 120, "Min" 40 -> 82 px (Zeile wie vorher 206/208 px, s10_layout_fill; erster FULL zeigte "frei 56").
+  smoke_all klickte den Knopf (Test angepasst).
+- Seller.lua: Se.UNDERCUT, Se:UndercutLabel, Se:CycleUndercut entfernt. Se:Undercut(price) = V1-Regel: unter Se.V1_SAME_BELOW (20c) derselbe
+  Preis, sonst 1 Kupfer darunter – gilt damit an ALLEN Aufrufern: UI_Sell.lua Klick auf Angebot, Seller.lua Neu-Einstellen/Unterboten und
+  Preisprüfungs-Gründe, Learn.lua (Neu-Einstellen), MarketCore.lua (Heute/Markt). Vorschlag weiter Se:V1Price (unverändert).
+- AHAnalyzerPro.lua: Standardwert seller.undercut entfernt; alte SavedVariables mit undercut = "p1"/"p5" bleiben liegen und werden nicht gelesen.
+- Beleg grep "undercut" (ohne Locales, ohne undercutBatch): kein Lesen von db.seller.undercut mehr. Übrig nur fremde Bedeutungen: Comfort.lua:917 /
+  Today.lua:332/444 (Zeilenart "undercut" = unterbotene eigene Auktion), Kern.lua:462/477 (Parameter Marktwelle), UI_Main.lua Hilfe-Text (englisch,
+  "suggestion undercuts the lowest listing" – stimmt weiter), Diag.lua:128 (Liste erlaubter Einstellungs-Namen fürs Protokoll, liest nichts aus seller).
+- Locales: keine neuen Schlüssel; die alten Knopf-Texte ("1 %", "5 %", Tooltip) werden nicht mehr benutzt (bleiben in den Locales, schaden nicht).
+Test s2_undercut_modes neu: alter Speicherstand undercut = "p5", kein Knopf, Vorschlag = Se:Suggest, Klick auf Angebot = V1 (1c darunter),
+  Undercut(19) = 19, Undercut(2000) = 1999. PASS mit 0.65.462, FAIL mit 0.65.461 (Knopf da, 899 statt 946, 18/1900).
+
+MKT-WID2 (3) Nachtrag (Spieltest 0.65.460 Schritt 2, HOCH: weiter durchscheinend, Supervisor 06:51):
+- Verdacht, zu messen: die Hintergrund-Grafik des Tooltips ist selbst halbdurchsichtig – SetCenterColor mit Alpha 1 ändert daran nichts (der Nachbau
+  prüfte nur den Ersatz-Tooltip). Behebung: UI:OpaqueTooltip legt zusätzlich eine eigene volle Farbfläche (SetColorTexture 0.03/0.03/0.05/1,
+  BACKGROUND −8, 3 px innerhalb) auf den Tooltip, nur bei AHSentinel-Tooltips sichtbar, beim Verbergen (OnHide) wieder weg.
+- Messzeile TOOLTIP-HG einmal je Sitzung: Farbe/Alpha und Grafik der NineSlice-Mitte (bzw. Backdrop), Tooltip-Alpha, eigene Fläche sichtbar –
+  belegt im Spiel, woran es lag. Test s380 (Ersatz-Tooltip mit CreateTexture): Fläche BACKGROUND −8, Alpha 1, 2 Ankerpunkte, sichtbar, beim
+  Verbergen weg. Prüfregel Supervisor beachtet: deckend erst mit Bild aus dem Spiel bestätigt – bitte Markt > Heute, Zeile mit Tooltip, Bild.
+BH-REN2b (Hinweis 06:35): Books.lua Put – alter "mix"-Posten ohne dn mit dq: vor der neuen Buchung dn/dk aus dq (Durchschnitt der Handelsware).
+  s382: 10/1000 mix, dq 3 -> + Entzaubern 4/2000 -> dn 7 / dk 2300 (vorher 4/2000).
+EIG1b (Hinweis 06:35): verkaufter Eigenbedarf in BK:Summary byType unter eigener Art "own" = L["Eigenbedarf (verkauft)"] (10 Locales) statt
+  "unknown"; s378 angepasst (own +100, flip +800, unknown nil), s382 (own 0, flip 400). Rendite-Tabelle (Sonstiges) unverändert.
+TESTS: FULL 0.65.462 455 PASS / 3 FAIL (s59, s8_de_learn, s216), keine neue Rot-Stelle, neu grün s2_undercut_modes. addon_check: OK · md5 1e94e0ba4a92fb314df99aca29ad840b.
