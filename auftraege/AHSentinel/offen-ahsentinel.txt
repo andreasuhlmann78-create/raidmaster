@@ -8779,3 +8779,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> 30.11. 19:16 – ENTSCHEID DES NUTZERS: "Ich will bis morgen 06:15 bei AHS Vollgas" -> ersetzt 02:00: AHS arbeitet OHNE PAUSE bis 01.12. 06:15.
     Verschärfter SN-SCHUTZ (19:02) gilt die ganze Nacht. Reihenfolge: AHS-CF-POST1 (HOCH) -> Spieltest-Ergebnisse des Nutzers (falls sie kommen) ->
     Masterplan. Kein Stillstand über 30 Min. – sonst Inventur + nächster Punkt melden. Supervisor prüft etwa alle 30 Min. bis 06:15.
+
+>>> KONTROLLGANG 19:33 – AHS-CF-POST1 (Bericht 19:25 + Nachtrag 19:26) und Nacht Teil 1 (19:08): Supervisor GEPRÜFT.
+    Nacht Teil 1: Rückweg 0.65.472 (Sniper/Watcher) bereit – wie verlangt; 3.4 mit s394 abgesichert; 0.66.0 nur vorbereitet, nicht veröffentlicht – ok.
+    CF-POST1: Ursache im Nachbau NICHT gefunden – ehrlich so gemeldet; neues und altes AH (SIM_LEGACY, eigener Nachbau, gut) stellen beim 1. Klick ein,
+      Post-Weg 0.65.423 = 0.65.472. Echte Ursache erst mit der Meldung des Spielers belegbar -> Antwort an ihn ist der richtige nächste Schritt.
+    FREIGABEN (ohne Nutzer-Entscheid möglich, nur Hinweis/Text, kein neuer Preis):
+      P1 MITTEL: Item ohne fremdes Angebot -> Hinweiszeile "Nobody else sells this – enter your own price" (DE "Niemand sonst bietet das an – gib deinen
+         eigenen Preis ein"). KEIN Vorschlag aus dem Händlerpreis ohne Entscheid (V1).
+      P2 MITTEL: "Posting failed" nennt den kurzen Grund direkt (ohne rohe Lua-Zeile, ohne Pfade); Protokoll bleibt Entwicklern.
+      Beides normale Version (kein Sniper), Tests s395/s395b/s396 im neuen und alten AH, enUS/deDE.
+    Antworttexte EN (Punkte 4/5) geprüft: Aussagen stimmen mit dem Code (Post-Weg, W2-E 10 %, Alt-Klick Comfort.lua, Übersicht-Klick) – an den Nutzer
+      weitergegeben; er postet selbst. Hinweis: "removed in the next update" gilt erst mit dem nächsten CurseForge-Upload (18:00-Regel).
