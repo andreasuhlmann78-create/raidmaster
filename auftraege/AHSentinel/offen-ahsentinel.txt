@@ -8399,3 +8399,21 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 
 >>> KONTROLLGANG 00:57 (letzter heute Nacht): seit 0.65.451 (00:26) nichts Neues von AHSentinel und BuffSentinel. Die T126-Anpassung (Freigabe 23:58) fehlt noch;
     sie ist mit der nächsten Version zu liefern. Keine weiteren Kontrollgänge heute Nacht.
+
+>>> MT-Prüfung 30.11.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:38) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-11-30-0543-markt-tabellen.txt. Tests 20/20, 22/22, 6/6; neue Fassung lädt (lupa), 11 174 Bytes,
+    keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 49 Zellen, p 0..1, n >= 30 – ok. Fallzahlen weiter unter 16.11. (7 Zellen): Entzaubern 2:4:a 1279 -> 825,
+    2:1:a 750 -> 600; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9, bis 0.8 425 -> 293; Verkauf de:1 11 -> 2, de:5 34 -> 21.
+    BEFUND MT-30a (gegen 29.11. fällt 2:1:a 602 -> 600; Ursache belegt, kein fehlender Stand – alle 4 Rechner geliefert, gepackt):
+      Schlüssel D (t 577833, Item 4343, ev 166) steht in allen älteren NVITMSE-/Laptop-Ständen 3-mal (3 Entzauberungen in derselben Minute), im neuesten
+      Stand aktuell/NVITMSE (29.11., Journal bis t 599642) nur noch 1-mal – der Ring (3000) hat 2 der 3 gleichen Einträge am alten Rand verdrängt.
+      merge_journals nimmt einen Schlüssel mit ALLEN Vorkommen aus dem NEUESTEN Stand, der ihn hat -> 3 werden zu 1. Nachgerechnet: ohne die Stände
+      vom 29.11. kommt genau 602 heraus (= gestern), Schlüsselmenge gleich, nur diese Anzahl weicht ab. Nur Befund (Werkzeug addon-check/marktanalyse,
+      Zuständigkeit Supervisor); Vorschlag zur Prüfung: je Schlüssel die grösste Anzahl über alle Stände nehmen statt die des neuesten.
+    BEFUND MT-30b (Speicher): Aufruf mit allen 25 Dateien wurde nach ~2 Min. vom System beendet (rc 137, 8 GB, kein Swap). 4 Dateien sind
+      byte-gleiche Kopien (aktuell = tage/29.11. für JD5SLR5, NVITMSE, M6UO3AL; Laptop aktuell = tage/27.11.) -> mit 21 Dateien gerechnet, Ergebnis
+      inhaltlich identisch (Merge/newest_stores entfernen Gleiches ohnehin), Spitze ~6,0 GB. Bei weiter wachsender Zahl der Stände reicht der Speicher bald
+      nicht mehr: Werkzeug sollte Stände einzeln lesen und freigeben (Journale/Reihen als Python-Daten) oder Gleiches vorab weglassen.
+    Gegen 29.11. sonst keine fallende Fallzahl (Kaufen darüber 81 -> 85, Verkauf misc/consum/cloth/gear2/herb/leather steigen). Wellen: 26-35 offen 1.037 -> 0.987,
+    46-55 offen -> durch 0.965, 36-45/56-60 durch, 5-25 offen 1.093.
+    KERN-ABGLEICH 30.11.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL) – kein Befund.

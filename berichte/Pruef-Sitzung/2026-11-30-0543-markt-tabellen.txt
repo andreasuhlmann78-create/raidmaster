@@ -1,0 +1,75 @@
+Markt-Tabellen täglich – 30.11.2026 (geplante Aufgabe, Lauf 05:38 MEZ)
+=====================================================================
+Ergebnis: Tabelle NICHT committet – Entscheid des Nutzers 25.11. 06:31 ("16.11. behalten", Fallzahl-Regel gilt weiter; 7 Zellen liegen weiter
+unter der Repo-Fassung 16.11.). Zwei Befunde: MT-30a (2:1:a fällt gegen gestern 602 -> 600, Ursache belegt) und MT-30b (Speicher).
+Eintrag "MT-Prüfung 30.11.2026" unten in auftraege/AHSentinel/offen-ahsentinel.txt, Zeile im nachrichten-log.
+Committet: testberichte/markt/kern/2026-11-30.md, dieser Bericht, die Einträge. Repo-Tabelle bleibt Stand 16.11.
+
+Datenlage
+- Daten-Repo main: neuester Commit 29.11. 22:15 MEZ (< 36 Std.). tage/ 21.–29.11. (neu: 29.11. JD5SLR5, NVITMSE, M6UO3AL).
+- 25 Dateien, alle 4 Rechner; aktuell/ alle 4 gepackt (.lua.gz). tage/: 21.11. JD5, M6U · 22.11. JD5, NVITMSE, M6U (ungepackt) ·
+  23.11. Laptop (gepackt), M6U (ungepackt) · 24.11. Laptop, NVITMSE · 25.11. Laptop · 26.11. Laptop, M6U · 27.11. Laptop, NVITMSE, M6U ·
+  28.11. JD5, NVITMSE, M6U · 29.11. JD5, NVITMSE, M6U (ab 24.11. alle gepackt).
+- Gerechnet mit 21 Dateien: 4 sind byte-gleich (Inhalt entpackt per md5 verglichen): aktuell = tage/29.11. für JD5, NVITMSE, M6U;
+  Laptop aktuell = tage/27.11. Mit allen 25 wurde der Lauf vom System beendet (rc 137, Speicher 8 GB, kein Swap) – siehe MT-30b.
+  Weglassen gleicher Kopien ändert nichts am Ergebnis (merge_journals/newest_stores werten Gleiches nur einmal).
+- Journal je Stand aktuell (D/P/B, t ältester–neuester): Laptop 1698/172/1132 (577766–592483, seit 24.11. unverändert);
+  NVITMSE 1626/211/1163 (577833–599642; voll 3000); JD5 0/181/38 (571812–598380); M6U 160/83/37 (572125–599711).
+- Tests: test_kern_daten.py 20/20, test_markt_tabellen_alle.py 22/22, test_sv_gz.py 6/6.
+
+Prüfung der neu gerechneten Fassung (nur im Arbeitsordner, verworfen)
+- Lädt in Lua (lupa) ok · 11 174 Bytes < 50 KB ok · keine Spieler-, Rechner- oder Realm-Namen (nur Zahlen und Schlüssel) ok ·
+  Zustände nur offen/durch ok · kern: markt 30, gilde 49 Zellen, alle p 0..1 und n >= 30 ok · Teil alle: 2 Tage, weggelassen 0.
+- NICHT ok (Fallzahl-Regel): 7 Zellen weiter unter 16.11.; gegen gestern fällt 2:1:a um 2 (MT-30a).
+
+Wellen je Band (Repo 16.11. -> heute; gestern in Klammern)
+  5-25   steigt 0.649 -> offen 1.093 (offen 1.109)
+  26-35  durch  0.149 -> offen 0.987 (offen 1.037)
+  36-45  offen  0.230 -> durch 0.980 (durch 0.977)
+  46-55  offen  0.453 -> durch 0.965 (offen 1.153)   <- Zustand gegen gestern geändert
+  56-60  offen  0.449 -> durch 1.047 (durch 1.115)
+  Alle 10 Tage.
+
+Entzaubern (Repo 16.11. -> heute; n, nKauf, Tabelle, Gewinn, Mindest; gestern n in Klammern)
+  2:4:a 1279/1205/0.965/0.258/0.20 -> 825/770/0.971/0.225/0.20   (825; n unter 16.11.)
+  2:1:a 750/0/1.007/–/0.20         -> 600/0/0.991/–/0.20         (602; n unter 16.11. und gegen gestern -2, MT-30a)
+  2:6:a 124/62/0.950/0.199/0.30    -> 266/225/1.012/0.275/0.20   (266)
+  2:3:a 20/0/0.947/–/0.20          -> 96/0/1.009/–/0.20          (96)
+  2:5:a 48/35/1.030/0.167/0.30 (48) · 2:7:a n 13 (13), Tabelle 1.026 · 2:2:a n 4, 2:3:w n 1, 2:8:a n 1, 3:2–3:6 n 1–3 (n < 5, nicht gewertet)
+  Mindestgewinn je Gruppe: 0.20 ausser 2:5:a 0.30, 2:2:a / 2:3:w / 2:8:a 0.25.
+
+Kaufstufen (Repo -> heute; n, Gewinn; gestern n in Klammern)
+  bis 0.6  21 +52.7 %  -> 1 +12 566.7 % (1; Einzelfall, n < 5)
+  bis 0.7  155 +39.5 % -> 9 +58.1 %     (9)
+  bis 0.8  425 +30.7 % -> 293 +31.9 %   (293)
+  bis 0.9  598 +17.5 % -> 649 +22.5 %   (649)
+  darüber  15 −6.5 %   -> 85 +4.8 %     (81)
+
+Verkaufsquoten (heute; n je Stufe bis 0.90/0.97/1.03/1.10/darüber; gestern in Klammern)
+  de:     2 · 25 · 61 · 11 · 21        (2/25/61/11/21)
+  misc:   46 · 21 · 31 · 23 · 41       (41/17/27/18/34)
+  consum: 32 · 10 · 11 · 4 · 25        (31/8/11/3/17)
+  kleine n: cloth 4/5/13/5/2, gear2 6/2/6/2/9, herb 2/5/4/3/7, leather 1/3/4/2/4, gear3 1/1, metal 2/1/1
+
+Teil kern: 3 Quellen, 79 Zellen (markt 30, gilde 49; gestern 30/47).
+  Weg markt weitergegeben (Brier 0.0279 < 0.0299, n 1 045 626; 0.0534 < 0.0572; 0.0573 < 0.0581).
+  Weg gilde weitergegeben (0.0843 < 0.0878; 0.0907 < 0.1009; 0.0901 < 0.1000).
+
+Kern-Abgleich (testberichte/markt/kern/2026-11-30.md)
+  Zellen, die nicht aufgehen: JD5 0, NVITMSE 0, M6U 0 (Ziel 0). "Kern hält ältere Fälle": 0 / 4 / 5 (kein Fehler, KERN-S1b).
+  Verkauf ausserhalb 95 %: JD5 1, NVITMSE 2, M6U 1. -> kein KERN-ABGLEICH-Befund.
+
+Befund MT-30a (2:1:a 602 -> 600) – Ursache belegt
+  Nachgerechnet mit denselben Funktionen: ohne die Stände vom 29.11. ergibt sich genau 602 (= gestern; auch alle anderen Zahlen von gestern).
+  Schlüsselmenge 2:1:a gestern = heute; einzig Schlüssel D (t 577833, Item 4343, ev 166) zählt gestern 3, heute 1: in allen älteren
+  NVITMSE-/Laptop-Ständen steht er 3-mal, im neuesten Stand aktuell/NVITMSE nur 1-mal – dessen ältester Journal-Eintrag ist genau t 577833,
+  der Ring (3000) hat 2 der 3 gleichen Einträge verdrängt. merge_journals übernimmt einen Schlüssel mit allen Vorkommen aus dem neuesten
+  Stand, der ihn hat -> 3 werden zu 1. Kein fehlender Stand. Vorschlag zur Prüfung (Supervisor): je Schlüssel die grösste Anzahl über alle Stände.
+
+Befund MT-30b (Speicher)
+  25 Dateien -> rc 137 nach ~2 Min. Mit 21 Dateien Spitze ~6,0 GB (Kern-Abgleich ~4,6 GB) von 8 GB. Mit jedem Tag kommen bis 4 Stände dazu;
+  das Werkzeug hält alle Lua-Laufzeiten gleichzeitig. Vorschlag: Stände einzeln lesen und freigeben bzw. byte-gleiche Kopien vorab weglassen.
+
+Änderungen gegen gestern: Fallzahlen steigen oder bleiben, ausser 2:1:a -2 (MT-30a). Kaufen darüber +4; Verkauf misc +4…+7, consum +1…+8.
+  Welle 46-55 offen -> durch. Kern gilde 47 -> 49 Zellen. NVITMSE-Journal voll (D 1679 -> 1626, P/B steigen).
+Zweige nachlieferung-rechner-b-* nicht gelesen (Anweisung nimmt nur main).
