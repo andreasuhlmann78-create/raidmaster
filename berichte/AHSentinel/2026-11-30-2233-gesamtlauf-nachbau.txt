@@ -1,0 +1,14 @@
+BERICHT AHSentinel – Gesamtlauf nach den Nachbau-Erweiterungen des Abends · 30.11.2026 22:33
+Projekt-Sitzung AHSentinel. Nur Tests (ahanalyzerpro bis bbcc88a), kein Addon-Code. SN-SCHUTZ: berührt NEIN.
+
+FULL=1 run_all.sh auf 0.65.473 (Kopie /tmp/claude-0/ahs473, md5 der Zip 811f9cd9d4fc6484659c1bc1111732b1): 499 Läufe, 499 PASS, 0 rot.
+Davon 14 Läufe im alten AH (#altesAH):
+- s395, s395b, s396, s397
+- s2_undercut_cancel, s93_cancel_partial_sold
+- s10_buy_tab, s13_ilvl_filter, s12_bid_deals
+- sniper_item, s10_buy_item, s1_vendor_deals
+- s2_sold, s3_ledger_sales
+Dazu enUS-Läufe für s395b und s396.
+Die Änderungen am Nachbau (Legacy-Modus, Haken Sim.postRaiseRaw/legacySellSlotFails, BuyOwnAuction mit Legacy-Nummern, Sim.plain, T.bought)
+lassen alle bisherigen Szenarien im neuen AH grün.
+Umgesetzt (nur Tests), zur Prüfung.
