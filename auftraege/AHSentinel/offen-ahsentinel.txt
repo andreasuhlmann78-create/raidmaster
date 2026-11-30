@@ -8674,3 +8674,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       kein bleibender Zuwachs. Gute Arbeit; Wert im Spiel mit "(bereinigt)" ab dem 2. Vollscan bestätigen.
     Spieltests für den Abend (gesammelt): Sniper 3 Ziele 3–5 Min. (SNIPER-VORNE + SNIPER-WECHSEL); "/ahs testroutine server" mit AH (T126b Stelle);
       "/ahs testroutine ui" mit AH (UI-CLEAN-Zeilen der 15 Stellen); Markt > Heute Tooltip-Bild; CSV-Export einmal (CSV-ZEIT); Goldrindenapfel-Tooltip.
+
+>>> KONTROLLGANG 11:27 – AHS 0.65.466 (s59/s8_de_learn Erwartung, Tooltip-Zwischenspeicher): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG),
+    md5 3626e13c… = Bericht; GitHub-Release v0.65.466 selbst geladen -> Inhalt GLEICH. diff 0.65.465..466 = Tooltip.lua (1 Feld im Schlüssel), Version.
+    Testerwartungen gegen die Entscheide geprüft: TT-WEG (angenommen 29.11. 22:55, Spieltest heute bestanden), Materialien-Kopf mit Spalten (20.11.),
+    TT1–TT4 (21.11. 09:20), Punkt 8 Nicht-Verzauberer (entscheide.md 21.11. 15:38) – alle belegt, keine Erwartung verwässert; Gegenprobe Punkt 8 neu.
+    Eigener Fund (Zwischenspeicher ohne Verzauberer-Ansicht) belegt und behoben – gut. Nachbau selbst: s59, s8_de_learn, s366, s383 PASS.
+    Zum Hinweis 10:54 (wReason): AHS hat RECHT – "w" wird nur gesetzt, wenn plan = p2 ≠ nil; der frühe return steht unter "if not plan and keepHit"
+    (Sniper.lua 0.65.465 Z. 2634–2652, selbst nachgelesen). Mein Hinweis war falsch -> GESCHLOSSEN, keine Änderung nötig.
+    Rote Tests im Nachbau jetzt 1 (s216 CPU-Zeit, Verdacht Umgebung).
