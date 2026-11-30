@@ -8724,3 +8724,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 
 >>> KONTROLLGANG 15:57 – AHS STEHT seit 0.65.471 / Test-Commit 14:50 (über 60 Min. ohne Bericht/Version/Code-Commit). Entscheid 08:09: ohne Pause bis 18:00, danach Masterplan.
     Offen und ohne Spieltest machbar: Masterplan-Schritte nach 5 (Abnahme-Runde gebaut), MU3-1-Nachlauf, TT-/UI-Punkte. Nutzer informiert (Anstoss nötig).
+
+>>> KONTROLLGANG 16:29 – Antwort auf Inventur 16:20 und SN-LB1-Entwurf 16:30 (Supervisor):
+    Stillstand 14:50–16:14 ehrlich gemeldet – zur Kenntnis. Inventur nachvollziehbar (alles ohne Spieldaten Baubare gebaut, Nachbau grün).
+    1) AHS-SN-LB1 FREIGEGEBEN zur Veröffentlichung (Discord) unter SN-SCHUTZ: nur Sn:OverLimitText (Text), Bedingungen: diff Sniper.lua zeigt NUR diese
+       Funktion; s366/s345/s360 vorher/nachher gleich (wie im Entwurf); 10 Sprachen mit gleicher Platzhalter-Reihenfolge; md5 + Release-Inhalt im Bericht.
+       Rechnung geprüft: 12s / 10s69 = 1,1225 -> "12 %" richtig. Psychologie: die Warnung steht vorne, der eigene Ertrag ("brachten +60 %") danach –
+       ok, aber grau statt grün darstellen (keine Einladung zum Überbieten). download/CF erst nach Sniper-Spieltest (wie immer).
+    2) NÄCHSTER PUNKT ohne Spieltest bis 18:00: SN-ROT3 Varianten NUR im Nachbau vorbereiten (kein Addon-Code veröffentlichen): mit dem Code-Befund
+       "Wechsel laufen über PromoteHit = grösster Abstand" Varianten bauen und messen, z. B. (a) PromoteHit wählt unter frischen Kandidaten das Ziel,
+       das am längsten nicht vorne war; (b) Gleichstand-Regel nur bei mehreren frischen; (c) ROTATE_S/Frische-Verhältnis. Für jede: Nachbau mit
+       zwei gleichzeitig frischen Wartenden (Spielbild nachstellen, 55/28/17 vorher) -> Anteil vorne je Ziel, s366 Käufe/nicht bereit, s345, s360.
+       Bericht mit Tabelle; Ziel (Entscheid 08:07): gleich oft ±10 UND nicht weniger Käufe. Entscheid über Einbau erst nach Spielzeile SNIPER-WECHSEL.
