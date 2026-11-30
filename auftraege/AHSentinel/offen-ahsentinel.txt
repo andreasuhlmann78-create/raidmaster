@@ -8518,7 +8518,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       Kleiner roter Beutel 26 × 1 = 26.
     TT-TXT2 bestätigt (Kleiner roter Beutel "Gewinn: +1 / Stück · Händler: 2s50" gegen "Beim Händler: Gewinn +9" beim Umhang).
 
->>> PRÜFUNG 30.11. 07:25 – AHS 0.65.461 (AHS-SN-ROT2 Nachtrag, nur Messung SNIPER-VORNE): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG).
+>>> PRÜFUNG 30.11. 07:22 – AHS 0.65.461 (AHS-SN-ROT2 Nachtrag, nur Messung SNIPER-VORNE): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG).
     SN-SCHUTZ geprüft: diff 0.65.460..461 = nur Sniper.lua (Sn:NoteFront, Sn:VorneLog, Konstante VORNE_GAP_S) + Version/CHANGELOG. Zeile für Zeile
     gelesen: frontLast/frontKey/frontSince werden wie in 0.65.460 gesetzt -> Auswahl unverändert; neu nur Zählung (Pause > 5 s, Kauf, Treffer-Zeit);
     hitQueue ist auf Modulebene angelegt, ResultFresh vor NoteFront definiert -> kein nil-Fehler. Nachbau selbst gelaufen (Tests origin/main gegen Zip
