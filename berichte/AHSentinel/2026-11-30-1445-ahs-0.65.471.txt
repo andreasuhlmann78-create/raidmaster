@@ -1,0 +1,18 @@
+AHSentinel 0.65.471 – letzter roter Test s216: Ursache belegt (NoteStackMem nach dem Vollscan am Stück) und behoben – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Sniper-Satz: 47 von 47 Sniper-Szenarien PASS.
+Geändert: AHAnalyzerPro.lua (A:StackMemSize), Vollscan.lua (Aufruf über A:PCall), Version, CHANGELOG EN/DE; Test s392.
+
+s216 war seit Tagen rot ("Aufgabe fullscan längstes Bild Median 12–14 ms ≤ 10"), bisher als CPU-Schwankung geführt. Belegt mit der neuen Stelle-Messung
+(T126b, ab 2 ms): in allen 8 Läufen war der längste Schritt "bis Ende fullscan" (9,5–17 ms) – also nach der letzten Pause des Vollscans. Zeitmessung
+der Teile im Nachbau: VS:MEnd 0,0 ms, A:NoteStackMem("nach Vollscan") 13,7 / 15,7 ms am Stück. Ursache: A:StackMemSize baute je Eintrag von
+db.stackMem (tausende) eine Zeichenkette (string.format "\t[k] = v,\n"), nur um ihre Länge zu zählen.
+Behebung: Länge aus den Ziffern (8 + Ziffern(k) + Ziffern(v) für ganze Zahlen ≥ 0, sonst wie bisher über die Zeichenkette), A:Pause je 2000
+Einträge, Aufruf im Vollscan über A:PCall (darf in der Aufgabe pausieren). Ergebnis gleich: Test s392 vergleicht mit der alten Rechnung (Kanten 0, 9,
+10, 99, 100, 123456789012, 1,5, −1, Text-Schlüssel, 5000 Einträge) -> gleiche Zahlen; ohne neue Zeichenketten (< 50 KB). s216 jetzt PASS,
+s87_fullscan_measure PASS.
+Im Gesamtlauf (jetzt 478 Läufe, s10_layout_fill in allen Sprachen) ist s216 grün. Neu einmal rot: s10_quality_picker "Charts: nur epische Items
+(4 von 0)" – einzeln danach 3× grün (0.65.471) und 2× grün (0.65.470); kein Bezug zur Änderung (NoteStackMem läuft nur nach dem Vollscan).
+Verdacht, zu messen: zeitabhängiger Test (Charts-Liste vor dem Neuaufbau gelesen). Ich beobachte ihn in den nächsten Gesamtläufen.
+TESTS: FULL 478 Läufe: 477 PASS, 1 rot (s10_quality_picker, einzeln 5× grün, s.o.); s216 neu grün. addon_check: AHSentinel-0.65.471.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: 043c8f9c7a0a82ab807434561d765ca6.

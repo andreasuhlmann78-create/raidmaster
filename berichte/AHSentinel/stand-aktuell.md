@@ -1,23 +1,23 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 14:00 · Version 0.65.470 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 14:45 · Version 0.65.471 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
- lesen; Zweig sicherung). Arbeitskopie /home/claude/AHSentinel (= 0.65.470). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
+ lesen; Zweig sicherung). Arbeitskopie /home/claude/AHSentinel (= 0.65.471). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
  <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
-Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL weder scenarios_new.lua noch run_all.sh ändern. FULL 0.65.470: 466/1 (nur s216).
+Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL weder scenarios_new.lua noch run_all.sh ändern. FULL 0.65.471: 477/1 (s10_quality_picker einmal rot, einzeln 5× grün – beobachten); s216 grün.
  Seit 13:57 läuft s10_layout_fill im FULL in allen 10 Sprachen (+10 Läufe).
 Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpacken, diff -rq). Im Bericht IMMER md5 der Zip angeben.
 Spieldaten Laptop 30.11. 08:04: /tmp/claude-0/lap0804/a (SavedVariables). Eigene-Daten-Skript MU3-1: /tmp/claude-0/mu31/sde.lua.
 
 ## Gerade in Arbeit
-- 0.65.470 veröffentlicht (Abnahme-Runde: 7 Prüflisten-Punkte), zur Prüfung. 0.65.463–0.65.469 angenommen.
-- AHS-LAY-RU1: Ursache im Layout-Nachbau belegt (Bytes statt Zeichen), nur Test behoben (layout_lib, run_all), Bericht 13:57 – zur Prüfung.
+- 0.65.471 veröffentlicht (s216-Ursache NoteStackMem behoben), zur Prüfung. 0.65.463–0.65.470 angenommen.
+- AHS-LAY-RU1: vom Supervisor als Testfehler bestätigt (13:57/14:2x).
 - SN-ROT3 (HOCH): Nachbau-Befund mit SNIPER-WECHSEL: bei Waren laufen alle Wechsel über PromoteHit (grösster Abstand), "am längsten nicht vorne"
   greift nie (Frische 3 s = ROTATE_S). Spieltest Abend (3 Ziele 3–5 Min.), dann Auswahl-Varianten unter SN-SCHUTZ (s366 ≥ 52, s345 ≥ 8, nicht bereit ≤ 7).
 
 ## Nächste Schritte (Reihenfolge Entscheid 08:10, Masterplan 28.11.)
 1. Abnahme-Runde im Spiel (Nutzer, Prüfliste 14 Punkte) -> danach 0.66.0 "Rechenkern fertig".
-2. Bis dahin Masterplan Schritt 3 (Gehirn): 3.1 Kern-Abgleich "Zellen, die nicht aufgehen" auf 0 – Ursache belegen (Journal vs. Kern).
+2. Bis dahin Masterplan Schritt 3 (Gehirn): 3.1 seit 26.11. bei 0 (erledigt); nächste 3.4 Testbericht MARKT-KERN auf Vollständigkeit prüfen.
 3. Nach Spieldaten: T459-Verursacher, T126b ("Heute tun"-Schritt), SN-ROT3 Auswahl-Varianten (SN-SCHUTZ), SN-LB1/SN-LAG2 (Sniper).
 
 ## Offen beim Nutzer
