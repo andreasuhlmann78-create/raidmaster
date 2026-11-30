@@ -1,0 +1,46 @@
+BuffSentinel 0.9.97 – BS-LEIST-INV1, BS-GLOW1-MESS, BS-PLAK1 Schritt 1 (Messen) – umgesetzt, zur Prüfung
+Testversion in announce/ (Discord), download/ erst nach Annahme.
+
+1) BS-LEIST-INV1 (HOCH) – 124,1 ms bei UNIT_INVENTORY_CHANGED (Offizier-Rechner, Priester L46, Kampf 30.11. 18:25, 20 Rahmen)
+   Beleg aus dem Protokoll und dem Code:
+   - Im Kampf tut der Handler UNIT_INVENTORY_CHANGED nur eines: BS:UpdateSupply() (Layout läuft nur ohne Sperre). Die 124 ms lagen also
+     in UpdateSupply oder in etwas, das während dieses Aufrufs lief.
+   - UpdateSupply zählt beim Priester u. a. Getränke über BS.ForEachBagItem: für JEDEN belegten Taschenplatz C_Container.GetContainerItemInfo,
+     das je Platz eine neue Tabelle anlegt (Müll für die Speicherbereinigung). Gift-Liste wurde zusätzlich je Ereignis neu gebaut.
+   - In den übrigen Kämpfen desselben Protokolls ist UNIT_INVENTORY_CHANGED 9× der teuerste Teil mit 1,4–1,8 ms (über dem Ziel 1 ms);
+     "Vorrat je Taschen-Ereignis": 135 Ereignisse, Mittel 0,71 ms, höchstens 1,51 ms.
+   - Verdacht, zu messen: die 124 ms (70× der übliche Wert, gleiche Code-Strecke) waren eine Speicherbereinigung, die während unseres Aufrufs
+     lief (Lua-Speicher ist für alle Addons gemeinsam; AHSentinel-Daten sind gross). Belegt ist das NICHT. Deshalb neu gemessen (Punkt c).
+   Umgesetzt:
+   a) Im Kampf zählt das Ereignis nicht mehr selbst: BS:SupplySoon() merkt "neu zählen" vor und stellt EINEN Zeitgeber (2 s); weitere Ereignisse
+      werden zusammengelegt. Der Zeitgeber läuft immer ab (keine Sperre ohne Zeitlimit). Kampfende (PLAYER_REGEN_ENABLED) holt Vorgemerktes
+      nach; ein danach ablaufender Zeitgeber zählt nicht doppelt. Ausserhalb des Kampfs sofort wie bisher. Gilt auch für BAG_UPDATE_DELAYED.
+   b) ForEachBagItem(fn, want): Anzahl nur für die gesuchten Gegenstände lesen (Getränke, Gifte, Tierfutter). Gift-Menge einmal je Zweig.
+   c) Messung: Zeile LEISTUNG zusätzlich "Lua-Speicher im längsten Rahmen ±n KB (negativ = Speicherbereinigung lief darin)" und
+      "Vorrat im Kampf: Ereignisse n, gezählt m (gebündelt)". UNIT_INVENTORY_CHANGED zählt jetzt auch in "Vorrat je Taschen-Ereignis".
+   Nachbau (T290): volle Taschen 100 Plätze, echte Zählung mit Getränke-Eintrag 0,009 ms (Ziel ≤ 1 ms); ohne Filter 100 Lesungen, mit Filter 1.
+
+2) BS-GLOW1-MESS und BS-PLAK1 Schritt 1 (nur messen, nichts verstellt; Option erst mit Beleg)
+   Neue Zeile PLAKETTE je Kampf (wenn das Raster im Kampf geprobt hat):
+   "Kampf: Freundes-Plaketten (nameplateShowFriends) <Wert> · Ort draussen | Instanz (<Art>) · Gruppen-Einheiten n · sichtbare Plaketten max n
+    (davon freundlich max n) · je Einheit und Probe: Plakette lesbar n, gesperrt (forbidden) n, keine Plakette n, kein Aura-Behälter n,
+    Behälter ohne Symbol n"
+   - Einstellung und Ort beim Kampfbeginn gelesen (C_CVar.GetCVar/GetCVar, IsInInstance), nie SetCVar (Test zählt SetCVar-Aufrufe = 0).
+   - "keine Plakette/kein Behälter/kein Symbol" der Zeile RASTER ist jetzt nach Grund aufgeteilt; Leuchten weiter nur mit positivem Merkmal.
+   - Draussen/Instanz getrennt: jede Zeile trägt den Ort.
+   Spielanleitung für Nutzer/Offizier (bitte so testen):
+   1. 0.9.97 installieren, /reload.
+   2. Esc > Optionen > Oberfläche > Namen/Namensplaketten: "Freundliche Spieler" (Namensplaketten für Freunde) EINSCHALTEN (Taste Umschalt+V).
+   3. In einer Gruppe 1 Kampf DRAUSSEN, am besten gegen Gegner mit Gift oder Fluch (Klick-Raster an).
+   4. 1 Kampf im DUNGEON (gleiche Einstellung).
+   5. /bs protokoll bzw. Upload. Dann zeigen die Zeilen PLAKETTE und RASTER, ob die Plaketten draussen/in der Instanz lesbar oder gesperrt sind
+      und ob ein Debuff-Symbol mit Merkmal kommt.
+   Erst mit diesem Beleg baue ich die Option "Plaketten für Freunde automatisch" (Standard aus).
+
+3) Nebenbefund, behoben: Protokollzeilen wurden bei 300 Zeichen abgeschnitten. Die Zeile ZAEHLER ist ~470 Zeichen lang – im Upload endet sie
+   mit "· To"; Ton (gespielt/aus/gedrosselt) und Ziel (ich/andere/geschützt) fehlten deshalb in allen Uploads. Grenze jetzt 600, darüber
+   sichtbar mit "..." gekürzt.
+
+Tests: T290, T291 neu (Nachbau grün, alle Zweige/Sprachen über rel2: 8 Durchläufe). Gegenproben rot: Filter weg -> T290 filter; Ereignis zählt
+sofort -> T290 rot; Nachholen weg -> catchup/free; "gesperrt" weg -> T291 line; Grenze 300 -> T290 long.
+addon_check buffsentinel__buffsentinel-0.9.97.BuffSentinel.zip: OK. Nachbau 8× PASS. md5 77741f40…
