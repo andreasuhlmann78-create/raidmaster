@@ -8756,3 +8756,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     berichte/Supervisor/stand-aktuell.md) kommen über den Supervisor. Ohne Spieldaten: Masterplan weiter (Schritt 3 Gehirn 3.4 Testbericht MARKT-KERN
     Vollständigkeit, dann Schritt 6 Vorbereitung 0.66.0 ohne Veröffentlichung), Hinweise aus heutigen Prüfungen, eigene Funde mit Beleg.
     Kein Stillstand über 30 Min.: steht nichts an, Inventur und nächsten Punkt melden. Supervisor prüft etwa alle 30 Min. bis 02:00.
+
+>>> 30.11. 19:03 – ENTSCHEID DES NUTZERS (Vorrang für heute Nacht): "Beim Sniper aber sehr vorsichtig sein, nicht dass wir ein Rollback machen müssen".
+    SN-SCHUTZ VERSCHÄRFT bis 02:00:
+    - Sniper-Dateien (Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua) nur, wenn ausdrücklich freigegeben; je Version höchstens EINE Sniper-
+      Änderung und NICHTS anderes in derselben Version (sauberer Rückweg).
+    - Vorher/nachher im Bericht: s366 (Rasten/nicht bereit/gekauft), s345, s360, s381, s388 und Sniper-Satz; diff Sniper.lua vollständig im Bericht.
+    - Rückweg bereit: Sniper.lua/UI_Sniper.lua der letzten angenommenen Version (0.65.472) als Kopie; Pfad im Bericht.
+    - SN-ROT3 Variante (a): erst wenn die Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 zeigt UND der Supervisor freigibt; dann als eigene Version
+      mit s393. Danach KEIN weiterer Sniper-Schritt bis zum Sniper-Spieltest des Nutzers.
+    - Im Zweifel nicht bauen, sondern messen und fragen. Alle übrigen Arbeiten (Masterplan, Nicht-Sniper) normal weiter.
