@@ -48,3 +48,14 @@ Projekt-Sitzung AHSentinel. Nur Tests, kein Addon-Code. SN-SCHUTZ: berührt NEIN
    - Nachbau für Suchfilter und Gebote im alten AH. Nur nötig, wenn diese Wege für Classic-Spieler geprüft werden sollen.
    - Sonst Masterplan.
 Umgesetzt (nur Tests), zur Prüfung.
+
+NACHTRAG – Nachbau altes AH erweitert (ahanalyzerpro 7a56ea5, nur Tests)
+   - Neu im Nachbau des alten AH:
+     - QueryAuctionItems beachtet Stufe und Kategorie-Filter wie im Classic-Client.
+     - Gebote: Startgebot, Mindesterhöhung 5 %, eigenes Höchstgebot.
+   - Gruppe f) war damit eine Lücke im Nachbau, kein Fehler im Addon. Im alten AH jetzt grün:
+     - s10_buy_tab (Kategorie Leder, Klassenfilter gesendet)
+     - s13_ilvl_filter (Stufe von–bis)
+     - s12_bid_deals (Gebot weit unter Wert gemerkt, Profit-Ansicht Gebote)
+     Alle drei laufen jetzt im Gesamtlauf auch mit SIM_LEGACY=1.
+   - s10_buy_item im alten AH: Gebot abgeben jetzt grün. Rot bleibt nur "gekauft" in den Taschen, weil die Ware im Classic-Client per Post kommt (Nachbau).
