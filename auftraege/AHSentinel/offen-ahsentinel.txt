@@ -8529,3 +8529,24 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Pause"; fair = Anteil vorne ≈ Anteil der Treffer-Zeit, ±10). NICHT warten: weiter mit AHS-UC1, dann TT-VEN2, MKT-WID2 (3) Tooltip, MU3-1.
     download/ und CurseForge: 0.65.461 erst nach diesem Sniper-Spieltest (Sniper-Datei geändert).
     Spieltest des Nutzers läuft (Schritte 1–5 oben); Testroutine 0.65.460 lief im Hintergrund – Ergebnis kommt mit dem nächsten Hochladen.
+
+>>> TESTROUTINE IM SPIEL 0.65.460 (Nutzer 30.11. 07:17, Priester L10, Auto-Teil, AH zu) – Supervisor 07:30: OK 1079 · FEHLER 4 · übersprungen 32 ·
+    Client 17 · Sandbox OK · 233 s. Letzter voller Auto-Lauf im Spiel war 0.65.400 (1 FEHLER) -> T72, T1046, T560 sind seither neu rot. T126 NICHT
+    gelaufen (HALB, AH zu) -> braucht "/ahs testroutine server" mit offenem AH (Spieltest später).
+    1) T1046 (AHS-PS-EIG1, Gegenprobe "ohne Feld: Achtung-Zeilen 0 statt 1") – Ursache im Code BELEGT, TESTFEHLER: Sniper.lua 379–383 zeigt bei
+       Max über Wert für eine Rezept-Zutat (Sn:IsReagent) bewusst nur grau "Zutat für deine Rezepte" (SN-B3) und KEINE Achtung-Zeile. Der Test nimmt
+       Item 2589 (Leinenstoff) – im Spiel kennt die Figur Rezepte mit Leinenstoff, im Nachbau nicht. AUFTRAG AHS-T1046 NIEDRIG: Test mit einem Item,
+       das keine Zutat ist, bzw. Sn.IsReagent im Test festlegen (und zurücksetzen); Addon-Verhalten unverändert lassen.
+    2) T560 (T-SB2 "Ja" -> nächster Dreh kauft) – HOCH (Sniper, SN-SCHUTZ): im Spiel "Budget 2000 · Käufe nach Ja 0 · nach Dreh 0 (Menge nil)", in
+       0.65.400 im Spiel grün. Der Test ersetzt Buy/GetTarget/Money/IsAHOpen, also hängt es an etwas, das im Spiel anders ist (Verdacht, zu messen:
+       Sniper aus [Bild 06:49 "Sniper: aus"], Kampf-/Takt-Sperre, HIT_HOLD/Treffer-Halt seit 0.65.44x, lastPress, Sn.inFlight). Zuerst BELEGEN, ob ein
+       echter Spieler nach "Budget auffüllen? Ja" beim nächsten Dreh kauft – wenn nicht, ist das ein Sniper-Rückschritt seit 0.65.400 (Bisect gegen die
+       angenommenen Sniper-Versionen im Nachbau mit Sniper aus/an). Bericht mit Beleg, erst dann ändern.
+    3) T72 (Heute tun: "kein Knopf für: Stelle 2x Seidenstoffballen her (+3s18 je Stück)") – MITTEL: Zeile ohne Knopf (Bild 06:49 zeigt Herstellen-Zeilen
+       sonst mit "Zutaten kaufen (1)"). Verdacht, zu messen: Figur ohne Schneiderei/Rezept -> kein Knopf, dann darf die Zeile gar nicht kommen (oder ehrlich
+       "Rezept fehlt"); Test erwartet Knopf. Belegen, eine Regel, Test.
+    4) TSK1h (Vollscan-Selbstkontrolle) – bekannt (älter 59 Fälle/30 Abweichungen), aber Wert deutlich höher: "Speicher bleibend +156 269 KB (Ende,
+       unsicher)" gegen +26 474 KB am 23.11.; Vollscan-Messung 650 372 -> 747 863 KB, neu angelegt je Schritt Preisverlauf+Neuaufbau 40 950, Verdichtung
+       30 627, Nachlauf 29 112, Einlesen 16 811 KB. Eigene Arbeit je Bild höchstens 35 ms (Ziel ≤ 16). MITTEL: "bleibend" sauber messen (nach zwei
+       Bereinigungs-Runden, wie Text sagt "nicht gemessen") und Verursacher nennen; Verdacht, nicht Befund.
+    Gut: Rechnungen Ketten (5542: 2349 + 180 + 715 = 3244, 4642 − 3244 = 1398 = 43 %) gehen auf; Kaufen je Stufe deckt sich mit Markt-Überwachung (≤ 2 Punkte).
