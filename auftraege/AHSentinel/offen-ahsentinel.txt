@@ -8471,3 +8471,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     grossen Listen (z. B. "Leder", viele Seiten) erneut beobachten – bei LANGSAM-Zeile > 40 ms wieder öffnen.
     Nebenbefunde: MA4-Zeile zeigt jetzt Werte ("7603 Items, ohne Stufe 0") – AHS-MR4-T wirkt im Spiel (Band-Werte erst nach 1 Tag). AH-STATE erstes
     Öffnen 19,8 ms (8 s nach Login, vor dem Vorbauen) – harmlos, kein Auftrag.
+
+>>> SPIELTEST 0.65.460 – Schritt 2 Markt > Heute (Supervisor 30.11. 06:51; 3 Bilder des Nutzers 06:49:25–06:49:31, Priester L10):
+    AHS-MKT-WID2 (3) Tooltip deckend: NICHT BESTANDEN – HOCH (sichtbar). In allen 3 Bildern scheint die Tabelle durch den Zeilen-Tooltip
+      (vergrössert: "Aktualisieren", "Stand", "Verkaufen", "Zutaten fehlen: 3", Zeilentexte deutlich lesbar unter dem Tooltip). Der Rahmen ist neu
+      (goldener Rand), der Hintergrund aber weiterhin halbdurchsichtig. Damit ist der eigene Verdacht aus 0.65.458 ("Client setzt Hintergrund beim
+      nächsten SetOwner selbst neu") wahrscheinlich – zu belegen: Reihenfolge SetOwner/AddLine/Show gegen OpaqueTooltip prüfen, Farbe NACH dem Show
+      setzen (bzw. NineSlice Center Alpha), und im Protokoll eine Messzeile "TOOLTIP-HG" mit gelesener Farbe/Alpha nach dem Anzeigen. Der Nachbau s380
+      prüft nur den Ersatz-Tooltip – Prüfregel: deckend erst mit Bild aus dem Spiel bestätigen.
+    BESTANDEN (Bild): MKT-WID2 (1) "nicht kaufen · Preis 1s97 über deiner Kaufgrenze 1s48"; Preisleiter mit Einheiten "1s97: 46 St. · 1s98: 66 St. …";
+      Verlust-Warnung Makelloses Leder richtig (Kauf-Marktwert 3s39 × 0,75 = 2s54 > aktuell; 32s32 / 14 = 2s31 netto ≈ 2s43 brutto < 2s54).
+    Nachgerechnet (Bild): Große Adeptenrobe 5 × 5s75 = 28s75 (Zahl-Spalte), 28s75 / (5 × 42s80 = 2g14) = 13s43 je 1g (Tooltip) – geht auf.
+      Grüne Leinenarmschienen 5 × 1s36 = 6s80, 6s80 / (5 × 3s27 = 16s35) = 41s59 je 1g – geht auf.
+    Nicht prüfbar: Kauf-Vorschlag über Budget (keine Kaufzeile in der Liste, Kapitalbedarf 2g46s70 von 45g42s14).
