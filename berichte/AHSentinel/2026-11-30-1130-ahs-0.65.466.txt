@@ -1,0 +1,32 @@
+AHSentinel 0.65.466 – s59 / s8_de_learn: gültige Erwartung aus den Entscheiden belegt (nur Tests) + eigener Fund Tooltip-Zwischenspeicher – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Sniper-Satz: 47 von 47 Sniper-Szenarien PASS.
+Geändert: Tooltip.lua (eine Zeile im Zwischenspeicher-Schlüssel), Version, CHANGELOG EN/DE; Tests s59, s8_de_learn (tests/wowsim).
+
+1) s59 / s8_de_learn (Auftrag "bis Mittag die gültige Erwartung gegen die Entscheide belegen"). Tooltips im Nachbau gedruckt (Debug-Szenario):
+   s59 ohne Shift: "Entzaubern: Gewinn −4 7 19" · "Marktwert (Median 14 Tage) nicht bekannt" · "Marktwert (Scan vor 1 Min.) 4 95 14" ·
+   "Materialien || Vorgabe Ø Preis" + 3 Materialzeilen. Friedensblume (2447): nur die zwei Marktwert-Zeilen.
+   s8 (AH zu, nach 40 Entzauberungen): "Entzauberwert 91 92" + Marktwert-Zeilen, KEINE Material-Tabelle.
+   Die 7 roten Prüfungen gegen die Entscheide:
+   a) "Gewinn: " (s59 V1, s8 Urteil) – veraltet durch AHS-TT-WEG (0.65.448, angenommen 29.11. 22:55, Spieltest 30.11. 06:54 BESTANDEN): der Kopf nennt
+      den Weg ("Entzaubern: Gewinn …"), kein nackter "Gewinn:". Neue Erwartung: "Entzaubern: Gewinn " und kein "Lohnt bis".
+   b) "\nMaterialien\n" (s59) – veraltet durch TT-DE1 (15.11.) + AUFTRAG TOOLTIP ENTZAUBERN 20.11. Punkt 2: Kopf "Materialien" MIT den Spalten
+      Vorgabe / Ø / Preis in derselben Zeile. Neue Erwartung: Zeile "Materialien || …" mit "Vorgabe".
+   c) "V5: nur Verkaufen" (s59) – veraltet durch AUFTRAG TOOLTIP 21.11. 09:20 (TT1–TT4): "Marktwert (Scan hh:mm)" oben ersetzt "Verkaufen:"; der
+      Händler bleibt nur, wenn er mehr zahlt. Neue Erwartung: "Marktwert (Scan" da, "Verkaufen:" nicht, keine Entzauber-Zeilen.
+   d) s8: Materialblock/Entzauberungswert (Ø 40) fehlten, weil die Figur im Nachbau KEINE lesbare Verzauberkunst hat -> Punkt 8 (Nutzer 21.11.
+      15:38: Nicht-Verzauberer nur "Entzauberwert x", Verzauberer UNVERÄNDERT). Wer 40-mal entzaubert, ist Verzauberer -> der Test setzt jetzt die
+      Verzauberer-Ansicht ausdrücklich (TT.testEnchanter = true). Danach alle 21 Prüfungen grün, auch "(Ø 40)" mit Shift (Erwartung unverändert).
+      s59 ebenso (Variante A = Verzauberer-Ansicht) + NEUE Gegenprobe Punkt 8: Nicht-Verzauberer -> nur "Entzauberwert", keine Materialien, kein Gewinn.
+   Ergebnis: s59 12/12, s8_de_learn 21/21 grün. Rot bleibt nur s216 (CPU-Zeit, bekannt).
+2) EIGENER FUND (durch die neue Gegenprobe): Der Tooltip-Zwischenspeicher (TT:CacheKey) unterschied Verzauberer- und Nicht-Verzauberer-Ansicht
+   nicht. Belegt im Nachbau: Ansicht Verzauberer, dann testEnchanter = false -> auch nach 5 s noch Gewinn + Material-Tabelle (CACHE_TTL 10 s). Im
+   Spiel: in den ersten Sekunden nach dem Login gilt die Figur als Verzauberer, solange der Beruf nicht lesbar ist (D:EnchanterView, SKILL_GRACE) –
+   ein dann gezeigter Tooltip blieb bis 10 s in der falschen Ansicht. Behebung: IsEnchanter im Schlüssel (ein Feld). Gegenprobe s59 grün.
+3) Zum HINWEIS NIEDRIG 10:54 (wReason "w" vor frühem return): im Code nicht erreichbar – "w" wird nur gesetzt, wenn p2 (Plan des gewählten
+   wartenden Treffers) da ist, dann gilt plan = p2 ≠ nil; der frühe return steht unter "if not plan and keepHit" (Sniper.lua 0.65.465,
+   Zeilen 2636 und 2645). Darum keine Änderung an Sniper.lua (SN-SCHUTZ); beim nächsten Sniper-Schritt räume ich es trotzdem mit auf.
+4) Masterplan Schritt 2 Rest, T459 (in Arbeit, nächste Version): "ausserhalb von Aufgaben" wird je Herkunft (Ereignisname bzw. eigenes Skript/
+   Zeitgeber mit Datei:Zeile) gezählt und in der Messzeile genannt.
+TESTS: FULL 464 Szenarien: 463 PASS, 1 rot (s216_feed_memory – CPU-Zeit, bekannt); neu grün s59_tooltip_variant_a, s8_de_learn. addon_check: AHSentinel-0.65.466.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: 3626e13cc1e4707958159d47ceb31ec5.
