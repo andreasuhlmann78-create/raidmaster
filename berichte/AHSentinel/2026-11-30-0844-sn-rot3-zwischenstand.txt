@@ -14,3 +14,10 @@ Verdacht, zu messen (nicht belegt): Abhängigkeit von der Reihenfolge (2592 dire
   bei ~2,15 s je Suche fällt der Wechsel immer auf die 2. Suche danach; welches Ziel dann "frisch" in der Warteschlange ist, hängt vom Takt ab).
 Nächster Schritt: Nachbau mit genau den Antwortzeiten/Halten je Ziel aus SNIPER-TAKT und Warteschlange/Frische je Wechsel protokollieren, bis
   55/28/17 erscheint; erst dann Varianten der Auswahl (gleich oft, s366 ≥ 52, s345 Kapuze ≥ 8, nicht bereit ≤ 7). Keine Auswahl-Änderung vorher.
+NACHTRAG (Nachbau-Varianten, gleiche Datei): 2589 nie Treffer -> 0 / 53,2 / 46,8 %; Antwortzeiten je Ziel verschieden (0,15/0,15/0,4 · 0,15/0,4/0,15 ·
+  0,3/0,1/0,2, 2589 halb ohne Treffer) -> B/C 42/42 · 44/41 · 41/39 %. Die Reihenfolge und die Antwortzeiten allein erklären 55/28 NICHT.
+  Code-Befund: Waren-Treffer gelten nur 3 s (RESULT_FRESH_COMMODITY); beim Wechsel (frühestens ROTATE_S 3 s, nur am Ende einer Suche) sind bei
+  ~2,15 s je Suche nur die eben fertige und die vorige Suche Kandidaten. Nächster Verdacht, zu messen: wechselnde Angebote (neuer Treffer -> Halt
+  HIT_HOLD 3 s statt 1,5 s) je Ziel verschieden häufig -> Phase der Wechsel verschoben. Dazu fehlt im Protokoll je Suche "neuer/gleicher Treffer".
+  Vorschlag (nur Messung, Sniper-Verhalten unverändert): Messzeile SNIPER-WECHSEL je Minute – Wechsel je Ziel, Kandidaten (neu/vorige/abgelaufen),
+  Halt neu/Wiederholung je Ziel. Bitte freigeben; ohne Freigabe baue ich am Sniper nichts.
