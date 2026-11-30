@@ -66,7 +66,7 @@ SN-SCHUTZ: berührt NEIN.
 TESTS: s395/s395b PASS (enUS + deDE, auf 0.65.423 und 0.65.472). Keine neue Version, keine Zip.
 Umgesetzt, zur Prüfung.
 
-NACHTRAG 19:50 – Nachbau altes Auktionshaus (P3) steht (ahanalyzerpro 68f69cc, nur Tests)
+NACHTRAG 19:26 – Nachbau altes Auktionshaus (P3) steht (ahanalyzerpro 68f69cc, nur Tests)
    - tests/wowsim: SIM_LEGACY=1 bildet den alten Client nach (ohne C_AuctionHouse.SendBrowseQuery -> LegacyAH.lua aktiv). Nachgebaut:
      - QueryAuctionItems / GetAuctionItemInfo, 50 je Seite, mit Drossel
      - Zeiger + ClickAuctionSellItemButton (Verkaufsfeld), GetAuctionSellItemInfo
