@@ -1,0 +1,22 @@
+FRAGE AHSentinel – Unterbieten-Knopf im Verkaufen-Fenster wirkt nicht auf den Vorschlag (aus rotem Test s2_undercut_modes) · 30.11.2026
+Projekt-Sitzung AHSentinel, Stand 0.65.460. Nur Befund und Frage, kein Code geändert.
+
+Befund (belegt, Nachbau + Code):
+- Verkaufen-Fenster, Knopf rechts neben "Vorschlag" (UI_Sell.lua p.undercutBtn, Tooltip "Um wie viel das günstigste Angebot unterboten wird
+  (Klick: wechseln)") schaltet A.db.seller.undercut um: 1 Kupfer / 1 % / 5 % (Seller.lua Se:CycleUndercut, Se:Undercut).
+- Der Preisvorschlag des Fensters kommt seit V1 (Entscheid des Nutzers 21.11. 08:23–08:28) aus Se:V1Price: günstigstes Angebot, bei 1–5 Stück
+  nächste Stufe, unter 20c gleicher Preis, sonst 1c darunter – der Modus wird dort NICHT gelesen. Nachbau s2_undercut_modes: Modus 1 % und 5 %
+  -> Vorschlag bleibt 900 (erwartet 891 / 855).
+- Der Modus wirkt weiter an anderen Stellen: Klick auf ein Angebot in der Liste (UI_Sell.lua:152), Neu-Einstellen/Unterboten (Seller.lua:1832,
+  Learn.lua:487), Heute/Markt (MarketCore.lua:923), Preisprüfungs-Gründe (Seller.lua:877/914/1195/1213).
+- Folge für den Spieler: Knopf ändert die Beschriftung, aber nicht den Vorschlag – gleiches Muster wie AHS-CF-1 (Einstellung ohne Wirkung).
+
+Frage (Entscheid nötig, kein Bau ohne Antwort):
+  a) Knopf entfernen und überall V1 (1c darunter bzw. Regeln oben) – Modus wird nicht mehr gelesen; oder
+  b) Knopf behalten, V1Price nutzt den Modus beim "sonst 1c darunter" (1 % / 5 % darunter); oder
+  c) Knopf behalten, Tooltip ehrlich: "gilt für Klick auf ein Angebot und Neu-Einstellen, nicht für den Vorschlag".
+Vorschlag der Projekt-Sitzung: a) (eine Regel, kein toter Knopf; V1 "nie bevormunden" bleibt, Preis von Hand jederzeit möglich).
+
+Weitere rote Tests [D] (V1/V1c, 0.65.460 FULL 446/10) bleiben bis zur Klärung unverändert: s2_vendor_warning, s12_price_guard, s95_ws_guard,
+s215_ws_paths (erwarten "Trotzdem einstellen"/Bestätigungsfenster – V1 hat sie ersetzt, W2-E nur Gebühr), s314_t49_silber_rund (Marktpreis 395
+statt 396 – Ursache noch nicht belegt), s79_silver_test (Messreihe – noch nicht belegt). s59/s8_de_learn Erwartung offen; s216 CPU-Zeit.
