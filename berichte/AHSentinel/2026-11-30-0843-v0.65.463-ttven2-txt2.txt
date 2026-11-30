@@ -1,0 +1,19 @@
+AHSentinel 0.65.463 – AHS-TT-VEN2 + AHS-TT-TXT2 (Spieltest 0.65.460 Schritt 4/5) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Tooltip.lua, UI_Main.lua (UI:Table Zeilen-OnEnter/OnLeave),
+10 Locales (1 Schlüssel). Sniper-Satz: 46 Sniper-Szenarien im FULL alle PASS.
+Diese Version ersetzt das GitHub-Release v0.65.462 (enthielt diese Teile ungetestet, Nachtrag 08:10).
+
+1) AHS-TT-VEN2 (Goldrindenapfel: Liste ja, Tooltip nur "Händler: 50"). Belegt im Code: der Kaufpreis der Zeile (TT.buyContext) galt nur während
+   SetHyperlink in UI:Table OnEnter, die Zusatzzeilen (cfg.tooltipLines) wurden einmal angehängt. Baut der Client den Tooltip danach neu auf
+   (Item erst nach dem Hover geladen; Tooltip.lua erkennt das schon an der Zeilenzahl, Kommentar "bauen den Tooltip neu auf"), fehlten beide.
+   Verdacht, zu messen: genau das geschah beim Apfel (Spinnenfleisch war schon geladen) – Messzeile TOOLTIP-NEU (höchstens 1×/Min.) belegt es im Spiel.
+   Behebung: UI:Table setzt TT.rowCtx { owner = Zeile, itemID, Kaufpreis, Zusatzzeilen }; Tooltip.lua nimmt beim Neuaufbau (Besitzer = Zeile, nicht
+   während OnEnter) Kaufpreis und Zusatzzeilen wieder auf; OnLeave löscht den Kontext. Andere Tooltips (anderer Besitzer) bekommen nichts.
+   Test s383: Zusatzzeile beim Zeigen, Kontext (Kaufpreis 10), nach Neuaufbau (ClearLines + SetHyperlink) Zusatzzeile wieder da, TOOLTIP-NEU,
+   Kontext beim Verlassen weg, Gegenprobe anderer Besitzer ohne Zusatzzeile. FAIL mit 0.65.462 (3 von 7).
+2) AHS-TT-TXT2: TT:ProfitLine – Weg "vendor" -> L["Beim Händler: Gewinn %s / Stück"] (wie Kopfzeile TT-WEG), sonst unverändert "Gewinn: %s / Stück".
+   Test s384 (Händler -> neuer Wortlaut, Gegenprobe Verkaufen unverändert). FAIL mit 0.65.462.
+TESTS: FULL 0.65.463 457 PASS / 3 FAIL (s59, s8_de_learn, s216 wie 0.65.462), keine neue Rot-Stelle. addon_check: OK · md5 368f25ca00dcb5d1a7b5d3ef104771c8.
+RELEASE-ASSET: Vergleich Release-Inhalt gegen diese Zip folgt als Nachtrag in derselben Datei (Release wird erst nach dem Push gebaut).

@@ -1,18 +1,19 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 08:08 · Version 0.65.462 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 08:42 · Version 0.65.463 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.462: 455/3 -> fail462.txt; FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.463: 457/3 -> fail463.txt; pub.sh braucht SRC=<getestete Kopie>, wenn die Arbeitskopie weiter ist; FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Sniper-Dateien: ab 30.11. nur unter SN-SCHUTZ. Geparkt: /tmp/claude-0/park_sn446/ (ROT2-Nachtrag), /tmp/claude-0/halt1 (Halt ab Wechsel),
   /tmp/claude-0/pre1 (PRE1 + UX3), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446–461 ANGENOMMEN; 0.65.462 veröffentlicht (UC1, Tooltip-Farbfläche, REN2b, EIG1b), zur Prüfung.
-- In Arbeitskopie für 0.65.463 (ungetestet): TT-VEN2 (TT.rowCtx, Messzeile TOOLTIP-NEU, Test /tmp/claude-0/s383_test.lua), TT-TXT2.
+- 0.65.446–462 ANGENOMMEN; 0.65.463 veröffentlicht (TT-VEN2, TT-TXT2), zur Prüfung; Release-Inhalt gegen Zip belegen.
+- Arbeitskopie für 0.65.464 (ungetestet): T560/T1046 (nur Tests), T72 (chaincraft-Beschriftung, Test /tmp/claude-0/s385_test.lua), T908 (Messzeile CSV-ZEIT).
+- SN-ROT3 (HOCH): Nachbau-Szenario /tmp/claude-0/rot3/zz_rot3.lua (Spielbild 55/28/17 nachstellen), dann Auswahl suchen (gleich oft, s366 ≥ 52).
 - 0.65.456 veröffentlicht: REN2 Punkt 2 (Anteil "de" je Posten p.dn/p.dk, auch "mix"), Test s377.
 - 0.65.457 veröffentlicht: PS-EIG1 Eigenbedarf als Anteil je Posten p.oq/p.oc (Abweichung von b): statt Art "own"), Le:PurchaseZweck
   liest Sniper-Ziel (Sniper.lua unverändert), Test s378. Antwort des Supervisors zur Abweichung abwarten, nicht blockierend.
@@ -23,7 +24,7 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT 
   s2_undercut_modes (Frage Unterbieten-Knopf im Repo, Vorschlag a: Knopf entfernen), s59/s8_de_learn (Erwartung offen), s216 (CPU-Zeit).
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. 0.65.463 (TT-VEN2/TXT2), dann T1046, T560 (nur Tests), T72, T126b (cache:today), T908 (csv), T750c (15 abgeschnitten), TSK1h, MU3-1..3; s59/s8_de_learn bis Mittag. Sniper-Auswahl erst nach Spieltest 0.65.461.
+1. SN-ROT3 Nachbau, dann 0.65.464 (T1046, T560 (nur Tests), T72, T126b (cache:today), T908 (csv), T750c (15 abgeschnitten), TSK1h, MU3-1..3; s59/s8_de_learn bis Mittag. Sniper-Auswahl erst nach Spieltest 0.65.461.
 2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
