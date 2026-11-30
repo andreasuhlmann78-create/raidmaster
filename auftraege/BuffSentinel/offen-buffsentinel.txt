@@ -1180,3 +1180,15 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
        16 ms: 1 von 20 Rahmen". Ziel BS ≤ 1 ms je Rahmen, nie über 16 ms. Verdacht: Waffensatz/Taschen-Prüfung (WAFFE1/2, Taschen-Blick) liest bei
        UNIT_INVENTORY_CHANGED am Stück. Belegen (welche Funktion, welche Schleife), in Portionen oder gedrosselt, Nachbau mit vollen Taschen, Test ≤ 1 ms.
     Übrige 48 Kämpfe: längster Rahmen meist ≤ 0,5 ms – gut.
+
+>>> 30.11. 19:23 – ENTSCHEID DES NUTZERS -> AUFTRAG BS-PLAK1 (MITTEL, Reihenfolge: nach BS-LEIST-INV1):
+    Frage des Nutzers: "Kann man über BS einstellen, dass die Plaketten an sind, sobald man in den Kampf kommt?" – Antwort Supervisor: im Kampf darf ein Addon
+    die Einstellung nicht ändern (Kampfsperre); vorher ja. Nutzer: "Ja bitte" zu "zuerst messen, dann Option".
+    1) MESSEN (zuerst, kein Bau der Option vorher): Zeile RASTER/eigene Zeile PLAKETTE: CVar nameplateShowFriends (Wert), Anzahl sichtbarer freundlicher
+       Plaketten, davon lesbar / gesperrt (forbidden bzw. geschützt), getrennt nach "draussen" und "Instanz" (IsInInstance). Verdacht, zu messen: im modernen
+       Client sind freundliche Plaketten in Dungeons/Raids für Addons gesperrt – gilt das in Forever? Spielanleitung für Nutzer/Offizier in den Bericht
+       (Plaketten für Freunde einschalten, 1 Kampf draussen, 1 Kampf im Dungeon, /bs protokoll bzw. Upload).
+    2) ERST MIT BELEG: Option "Plaketten für Freunde automatisch" (Standard AUS, Spieler schaltet selbst ein). Setzt nameplateShowFriends nur ausserhalb des
+       Kampfs (Gruppe/Instanz betreten, PLAYER_REGEN_ENABLED), nie im Kampf (InCombatLockdown -> warten); merkt den alten Wert und stellt ihn beim Verlassen
+       der Gruppe/Instanz wieder her; keine Sperre ohne Zeitlimit; Locales EN/DE; Tests (Kampf -> nichts gesetzt, danach nachgeholt; alter Wert zurück).
+       Ist das Lesen in Instanzen gesperrt: Option nur für draussen anbieten und das ehrlich im Text sagen.
