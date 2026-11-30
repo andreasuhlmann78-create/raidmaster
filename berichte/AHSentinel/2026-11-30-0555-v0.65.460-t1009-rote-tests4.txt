@@ -1,0 +1,16 @@
+AHSentinel 0.65.460 – Testroutine T1009 legte echtes Protokoll an (s294) + rote Tests Teil 4 – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – nur TestRoutine.lua (T1009) geändert. Sniper-Satz: 45 Sniper-Szenarien im FULL alle PASS.
+
+1) s294 Sandbox "FEHLER: 1 Pfade … diag" – Ursache BELEGT (Nachbau mit Wächter auf A.db: Zuweisung db.diag mit Aufrufstapel): T1009 (AHS-I7)
+   ruft als Gegenprobe "ausserhalb der Routine" D.Store() auf; Diag.lua Store legt A.db.diag an, wenn es fehlt (Entwickler ohne Protokoll) ->
+   echte Daten verändert, Vergleich meldet "diag". Behebung: T1009 merkt vorher, ob A.db.diag da war, und entfernt ein dabei neu angelegtes.
+   s294 PASS ("Sandbox OK"); Prüfung T1009 selbst unverändert (true|1|true).
+2) s241 ×4 Sprachen (enUS/koKR/zhCN/zhTW): Hinweis "Vollscan …" fehlte in der Kopfzeile. Belegt: T750 (Ingametest 0.65.388/389,
+   UI_MarketView.lua p:LageText) – Teile, die nicht in die Breite passen, stehen im Tooltip der Kopfzeile (p.lageMore, "Weitere Angaben").
+   In längeren Sprachen passt der Scan-Hinweis nicht -> Tooltip. Test zählt jetzt Kopfzeile + Tooltip-Teile (nur Test).
+3) Weiter rot (begründet): [D] V1/F2 s2_undercut_modes, s2_vendor_warning, s12, s95, s215, s314, s79 (Entscheid V1 21.11.: keine Bestätigung/kein
+   zweiter Klick, F2 ganze Silber – Tests erwarten alte Abläufe; Anpassung nach Klärung der gültigen Erwartung je Fall); s59/s8_de_learn (Erwartung
+   aus den Entscheiden offen, wie Supervisor 22:55); s216 (CPU-Zeit Vollscan-Bild 11,6 ms Median gegen 10 ms, Umgebung – Verdacht, zu messen).
+TESTS: FULL 0.65.460 446 PASS / 10 FAIL (vorher 15), keine neue Rot-Stelle, neu grün s241 ×4, s294. addon_check: OK · md5 a3bc1f228e27076207d62085e5597e57.
