@@ -7,6 +7,12 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 30.11.2026
+
+| Zeit | Entscheid | Folge |
+|---|---|---|
+| 06:31 | AHSentinel Verkaufen-Fenster, Unterbieten-Knopf (1 Kupfer / 1 % / 5 %) wirkt seit V1 nicht auf den Vorschlag: "Knopf entfernen" (Variante a, Frage 30.11. 05:55). | Knopf weg; überall eine Regel V1 (günstigstes Angebot, 1–5 Stück nächste Stufe, unter 20c gleicher Preis, sonst 1c darunter) – auch beim Klick auf ein Angebot, Neu-Einstellen/Unterboten, Heute/Markt und Preisprüfungs-Gründe. Preis von Hand bleibt jederzeit möglich. Alte Einstellung db.seller.undercut nicht mehr lesen (alte Clients nicht brechen). Test s2_undercut_modes neu: kein Knopf, V1 überall. |
+
 ## 29.11.2026
 
 | Zeit | Entscheid | Folge |

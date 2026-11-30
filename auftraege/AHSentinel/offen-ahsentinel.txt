@@ -8417,3 +8417,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Gegen 29.11. sonst keine fallende Fallzahl (Kaufen darüber 81 -> 85, Verkauf misc/consum/cloth/gear2/herb/leather steigen). Wellen: 26-35 offen 1.037 -> 0.987,
     46-55 offen -> durch 0.965, 36-45/56-60 durch, 5-25 offen 1.093.
     KERN-ABGLEICH 30.11.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL) – kein Befund.
+
+>>> 30.11. 06:31 – ENTSCHEID DES NUTZERS zur Frage 05:55 (Unterbieten-Knopf): Variante a) "Knopf entfernen".
+    AUFTRAG AHS-UC1 (mittel): Knopf im Verkaufen-Fenster entfernen; an ALLEN Stellen, die den Modus lesen (UI_Sell.lua Klick auf Angebot,
+    Seller.lua Neu-Einstellen/Unterboten + Preisprüfungs-Gründe, Learn.lua, MarketCore.lua Heute/Markt), gilt V1 (Se:V1Price). Preis von Hand
+    bleibt. db.seller.undercut nicht mehr lesen, alte SavedVariables dürfen nicht stören. Locales/CHANGELOG EN/DE. Test s2_undercut_modes neu
+    (kein Knopf; Klick auf Angebot = V1). Keine Sniper-Datei. Beleg im Bericht: grep, dass "undercut"-Modus nirgends mehr gelesen wird.
