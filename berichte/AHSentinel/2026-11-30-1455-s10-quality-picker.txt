@@ -1,0 +1,8 @@
+AHSentinel – Nachtrag zu 0.65.471: s10_quality_picker (einmal rot im Gesamtlauf) – nur Test robuster, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026 14:55
+
+Befund: "Charts: nur epische Items (4 von 0)" – n0 = 0 heisst: die Charts-Liste war nach dem festen Warten von 1 s noch nicht gebaut (sie entsteht im
+Hintergrund, Aufgabe ui:chartlist, 0.65.333). Verdacht (nicht gemessen): seit R1–R7 (0.65.468) stehen gelegentlich mehr Neuaufbau-Aufgaben vorher in
+der Reihe. Für den Spieler: die Liste erscheint etwas später, nichts falsch. Einzeln 5× grün.
+Änderung nur im Test (Code-Repo tests/wowsim, auf origin/main): warten, bis die Liste da ist (T.waitFor, Zeitlimit 10 s), statt fest 1 s; danach 3× grün.
+Kein Addon-Code geändert.
