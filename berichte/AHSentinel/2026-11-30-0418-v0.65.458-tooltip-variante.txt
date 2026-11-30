@@ -1,0 +1,22 @@
+AHSentinel 0.65.458 – AHS-MKT-WID2 (3) Tooltip deckend + Messzeile Einkauf-Zeilenbeschriftung (AHS-SN-FIND1 Punkt 4) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt JA (nur Anzeige) – Sniper.lua, UI_Sniper.lua, Watcher.lua, LegacyAH.lua unverändert. UI_Main.lua UI:Table (auch Sniper-Liste)
+macht den Zeilen-Tooltip deckend; Buy.lua (Einkauf, BRW1-Bereich) schreibt am Ende einer Suche eine Protokollzeile (nur lesen).
+Takt-Nachbau s366 (Rasten reihum, 60 Rasten): 0.65.457 52 gekauft / 0 abgelehnt, 0.65.458 52 / 0 – gleich (Basis 0.65.445: 52). Sniper-Satz: 45 Sniper-Szenarien im FULL alle PASS, keine neue Rot-Stelle gegen 0.65.457.
+
+1) AHS-MKT-WID2 (3) – Tooltip über der Tabelle durchscheinend (Bild 28.11. 05:39). Belegt: Markt > Heute zeigt den Zeilen-Tooltip über
+   UI_MarketView.lua onHover mit dem gemeinsamen GameTooltip (Blizzard-Hintergrund nicht deckend); die übrigen Fenster über UI:AnchorTooltip.
+   Umsetzung (UI_Main.lua UI:OpaqueTooltip/UI:RestoreTooltip): Hintergrund 0.03/0.03/0.05/1 wie die Rechnungs-Box (Tooltip.lua TT:CalcBox,
+   AHS-TT-DE2 c); vorher wird die Farbe gelesen (NineSlice.Center:GetVertexColor bzw. GetBackdropColor) und beim Verbergen (HookScript OnHide)
+   genau zurückgesetzt -> Welt-/Taschen-Tooltips und andere Addons unverändert. Aufgerufen in UI:AnchorTooltip und nach onHover jeder Tabellenzeile.
+   Verdacht, zu messen (im Spiel): ob der Client den Hintergrund beim nächsten SetOwner selbst neu setzt (dann wäre die Rücksetzung doppelt, harmlos).
+   Test s380 (Ersatz-Tooltip, kein Blizzard-Global ersetzt): deckend, Hook, genau alter Hintergrund zurück, zweiter Aufruf speichert nicht die
+   eigene Farbe, Gegenprobe Rahmen ohne Hintergrund; Tabellenzeile mit onHover ruft OpaqueTooltip. FAIL mit 0.65.457.
+2) AHS-SN-FIND1 Punkt 4 (Einkauf-Zeilenbeschriftung, "Messauftrag ok, Vorschlag abwarten"): Messzeile EINKAUF-VARIANTE (Buy.lua B:NoteVariants)
+   am Ende einer Einkauf-Suche: "n Items in mehreren Zeilen · Item <ID>: k Zeilen [Itemstufe/Suffix Name | …]" mit dem Namen je Schlüssel aus
+   C_AuctionHouse.GetItemKeyInfo ("nil" = Client hat noch keine Daten, "-" = Funktion fehlt); höchstens 3 Items × 4 Schlüssel, 1× je 60 s,
+   nicht in der Testroutine; Liste unverändert. Test s379. Im Spiel (Nutzer): Einkauf nach "Ältestenhandschuhe" o. ä. Ausrüstung mit Suffix ->
+   Protokoll EINKAUF-VARIANTE an den Supervisor; danach Vorschlag zur Beschriftung (Name mit Suffix oder "Variante n (Stufe x)").
+3) 0.65.457 Eigenbedarf: Abweichung b) (Anteil statt Art "own") steht im Bericht 0341 – Antwort des Supervisors offen, nicht blockierend.
+TESTS: FULL 0.65.458 432 PASS / 24 FAIL, Fail-Liste = 0.65.457 (keine neue Rot-Stelle), s379 + s380 PASS. addon_check: OK · md5 adc68aa8776e0e69e0e91ec6d7fa7f05.
