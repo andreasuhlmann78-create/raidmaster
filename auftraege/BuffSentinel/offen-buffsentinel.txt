@@ -1167,3 +1167,16 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
 
 >>> KONTROLLGANG 22:20: 0.9.95 in download/ GEPRÜFT (md5 4eb0d8ab… = announce). 0.9.96 (Felder der Plaketten-Symbole in Zeile RASTER, nur Namen + Art, keine
     Werte) ANGENOMMEN (Code), addon_check OK (0 WARNUNG). Frei für download/ (Entscheid 20:35). Spieltest später liefert die Feldnamen.
+
+>>> SPIELDATEN OFFIZIER-RECHNER (Daten-Repo, Upload 30.11. 18:32; Protokoll 17:15–18:30, BuffSentinel 0.9.96, 49 Kämpfe) – Supervisor 19:20:
+    1) BS-GLOW1 Plakette – ERGEBNIS IM SPIEL: in ALLEN 49 Kämpfen "Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein
+       Behälter/kein Symbol = 5 × Proben" (z. B. 133 Proben -> 665) · "Symbol-Felder -". Je Probe fanden sich für alle 5 Gruppen-Einheiten KEINE Plakette
+       bzw. kein Debuff-Behälter. Die Messung ist günstig (max 0,19 ms). Verdacht, zu messen: freundliche Namensplaketten sind beim Offizier im Kampf nicht
+       eingeblendet (Blizzard-Einstellung "Namensplaketten: Freundlich"), oder Forever-Plaketten haben keinen Buff/Debuff-Behälter für Spieler. Unklar
+       auch, ob in diesen Kämpfen überhaupt ein entfernbarer Debuff lag. AUFTRAG BS-GLOW1-MESS (MITTEL): Zeile RASTER um "Plaketten sichtbar n / Einheiten
+       n" und "freundliche Plaketten an/aus (CVar nameplateShowFriends)" ergänzen; dem Nutzer/Offizier eine Spielanleitung vorschlagen (freundliche
+       Plaketten einschalten, dann ein Kampf mit Gift/Fluch). Leuchten weiter nur mit positivem Merkmal (Entscheid 20:45).
+    2) NEU BS-LEIST-INV1 HOCH (Leistung): Zeile LEISTUNG 30.11. 18:25 "Kampf: längster Rahmen durch BuffSentinel 124,1 ms (UNIT_INVENTORY_CHANGED), über
+       16 ms: 1 von 20 Rahmen". Ziel BS ≤ 1 ms je Rahmen, nie über 16 ms. Verdacht: Waffensatz/Taschen-Prüfung (WAFFE1/2, Taschen-Blick) liest bei
+       UNIT_INVENTORY_CHANGED am Stück. Belegen (welche Funktion, welche Schleife), in Portionen oder gedrosselt, Nachbau mit vollen Taschen, Test ≤ 1 ms.
+    Übrige 48 Kämpfe: längster Rahmen meist ≤ 0,5 ms – gut.
