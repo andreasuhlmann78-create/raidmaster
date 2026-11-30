@@ -51,4 +51,5 @@ Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpa
 - pub.sh stasht lokale Änderungen in ahanalyzerpro – Szenarien der nächsten Version vorher beiseitelegen.
 - Release-Assets lassen sich aus dieser Sitzung nicht ändern; Zip immer aus der getesteten Kopie (SRC).
 - Nachbau: Standard modernes AH; altes AH mit SIM_LEGACY=1 (Name "#altesAH"); T.bought(id) zählt im alten AH die Käufe (Ware per Post).
+- Geldbeträge in Messausgaben nur mit Sim.plain(...) lesen (zeigt g/s/c); Sim.strip entfernt die Münz-Symbole (Fehler 9s/9c am 30.11.).
 - Nie Blizzard-Globale in Tests ersetzen (Naht A.apiOverride). Nie etwas in announce/ löschen. CHANGELOG.de.md je Version Pflicht.
