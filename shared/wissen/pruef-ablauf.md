@@ -309,3 +309,9 @@ die es dort gibt.
 - E 29.11.2026 (BS-Zähler ohne Ton, vom Nutzer gefunden 17:19): Protokoll zählte "Ablauf 1" und wurde als Beleg genommen, obwohl der Ton
   aus war. REGEL: Eine gezählte Meldung ist kein Beleg, dass der Spieler sie hört/sieht – prüfen, ob Ton/Anzeige an der Stelle wirklich
   ausgegeben wird (Einstellung, Drosselung), oder es im Spieltest fragen.
+- E 30.11.2026 (AHS 0.65.462, von der Projekt-Sitzung selbst gemeldet): GitHub-Release-Asset enthielt ungetestete Teile, die announce-Zip nicht.
+  REGEL: Bei jeder Annahme announce-Zip (md5) = md5 im Bericht prüfen; gibt es ein GitHub-Release, dessen Asset-Grösse/md5 gegen die announce-Zip
+  vergleichen (gh release view <tag> --json assets). Weicht es ab: nicht annehmen, bis ein korrektes Asset bzw. eine Folgeversion da ist.
+- E 30.11.2026 (Testroutine im Spiel, T560/T1046): Ein im Spiel roter Test ist erst ein Befund, wenn geklärt ist, ob der Test vom Spielzustand abhängt
+  (AH offen/zu, Server bereit, Rezepte der Figur). REGEL: zuerst im Testcode nachsehen, welche Spiel-Funktionen er NICHT ersetzt; dann mit dem
+  passenden Zustand wiederholen lassen, bevor ein Rückschritt gemeldet wird.

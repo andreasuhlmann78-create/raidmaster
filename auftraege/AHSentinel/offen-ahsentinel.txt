@@ -8622,3 +8622,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     08:07 "gleich oft ohne weniger Käufe") -> AHS-TT-VEN2 -> AHS-MKT-WID2 (3) Tooltip deckend (HOCH sichtbar) -> Test-Aufträge T560/T1046 (niedrig),
     T72, T908, T750c, T126b, TSK1h -> MU3-1, MU3-2 (erst messen) -> TT-TXT2, BH-REN2b, EIG1b, MU3-3. Ist nichts mehr offen: Masterplan (ohne
     Sniper-Dateien ausser SN-ROT3). Nicht auf Spieltests warten; Spieltest-Punkte sammelt der Supervisor. Supervisor prüft etwa alle 30 Min. bis 18:00.
+
+>>> PRÜFUNG 30.11. 08:20 – AHS 0.65.462 (AHS-UC1, MKT-WID2 (3) Nachtrag, BH-REN2b, EIG1b): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG),
+    md5 announce-Zip 1e94e0ba… = Bericht. SN-SCHUTZ: diff 0.65.461..462 ohne Sniper-/Watcher-Datei. Zip enthält KEIN "AHS-TT-VEN2" (richtig).
+    UC1: db.seller.undercut wird nirgends mehr gelesen (nur Kommentar Seller.lua:677) – Entscheid 06:31 erfüllt.
+    Nachbau selbst gelaufen (Tests origin/main gegen Zip 0.65.462): s2_undercut_modes, s380, s382, s378, s366, s10_layout_fill – alle PASS.
+    Tooltip deckend: bleibt OFFEN bis Bild aus dem Spiel (Prüfregel); Messzeile TOOLTIP-HG im nächsten Protokoll lesen.
+    Release-Fehler (Nachtrag 08:10): offen ehrlich gemeldet – gut. Das GitHub-Release v0.65.462 (8 818 265 Bytes) weicht von der announce-Zip ab und
+    enthält ungetestete Teile; 0.65.463 muss es ersetzen. Neue Prüfregel E 30.11. (Release-Asset gegen announce-Zip). pub.sh-Sperre: richtig.
+    Hinweis an AHS: die Sitzung darf Releases nicht ändern -> im 0.65.463-Bericht Release-Asset-md5 = Zip-md5 belegen.
