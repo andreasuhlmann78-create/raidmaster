@@ -8683,3 +8683,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Zum Hinweis 10:54 (wReason): AHS hat RECHT – "w" wird nur gesetzt, wenn plan = p2 ≠ nil; der frühe return steht unter "if not plan and keepHit"
     (Sniper.lua 0.65.465 Z. 2634–2652, selbst nachgelesen). Mein Hinweis war falsch -> GESCHLOSSEN, keine Änderung nötig.
     Rote Tests im Nachbau jetzt 1 (s216 CPU-Zeit, Verdacht Umgebung).
+
+>>> KONTROLLGANG 12:00 – AHS 0.65.467 (Masterplan Schritt 2 Rest, T459 Messung "ausserhalb von Aufgaben" je Herkunft): Supervisor ANGENOMMEN (Code).
+    md5 66dad73b… = Bericht; addon_check und GitHub-Release-Inhalt siehe Kontrollgang (geprüft, gleich). diff 0.65.466..467 = AHAnalyzerPro.lua (OwnKB/
+    OwnDone mit Herkunft, zählt nur während einer laufenden Messung fo), Vollscan.lua (Text), Version – keine Sniper-Datei. Nachbau selbst: s389, s366,
+    s272d PASS. Erst messen, dann ändern – richtig. Spieltest (Abend, Entwicklermodus): zwei Schnell-Vollscans hintereinander, /ahs protokoll VOLLSCAN
+    (für T459 und SP1 d) – auf die Abendliste.
