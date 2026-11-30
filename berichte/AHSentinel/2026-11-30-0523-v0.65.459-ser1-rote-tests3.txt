@@ -1,0 +1,26 @@
+AHSentinel 0.65.459 – AHS-SER1 (Serie bleibt bei Warnschutz stehen) + rote Tests Teil 3 – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Seller.lua (Se:BatchStep). Sniper-Satz: 45 Sniper-Szenarien im FULL alle PASS.
+
+1) AHS-SER1 (neu, aus dem roten Test s6_batch belegt): Serie "alle mit Preis" blieb beim ersten Item mit Warnschutz-Treffer stehen. Messung
+   (Nachbau, 12 Klicks): jeder Klick "Achtung: 60s25 liegt 503 % über dem günstigsten Angebot (10s) … Nicht eingestellt – Preis im Verkaufen-
+   Fenster prüfen", Serie-Position blieb 1/3, 0 eingestellt. Ursache (Seller.lua): Se:BatchStep ruft Se:Post; Se:Post lehnt mit dem Warnschutz
+   WS1 (Se:SellWarning) ab (return false), BatchStep rückt nur bei ok weiter -> Endlosschleife auf einem Item.
+   Behebung: dieselbe Prüfung VOR dem Einstellen in BatchStep -> überspringen mit Grund "Warnschutz: <Text>" (wie Preisschutz/Händler), nie
+   eingestellt. Gold-Sicherheit: nichts wird billiger/teurer eingestellt, nur übersprungen. s6_batch: Serie beendet, 3 Auktionen, Eisenerz
+   übersprungen mit Grund; FAIL mit 0.65.458 (Serie hängt).
+2) Rote Tests Teil 3 (nur Tests, Ursachen belegt):
+   - Nachbau GetInboxInvoiceInfo: Menge in Feld 10 statt Feld 11 (PM1, Befund 22.11. 08:50: Forever Feld 10 = etaMin, Feld 11 = Menge) ->
+     Kauf-/Verkaufsrechnungen mit Menge 1 -> Teil-Zuordnung. Nachbau korrigiert -> s3_ledger_buys, s3_ledger_sales, s75_forecast_journal grün
+     (FULL 0.65.458 mit neuem Nachbau: 435/21, keine neue Rot-Stelle).
+   - s47: Einzahlung in Forever aus dem Händlerpreis (Regel 9.11., Friedensblume 24 Std. 6c) -> bei 5s 1 % statt angenommener 20 %; Test rechnet
+     den Preis jetzt aus der Einzahlung (25 %) und prüft genau die Zeile "Einstellgebühr … = 25 % vom Preis".
+   - s65: W2-E (Entscheid 23.11. 07:41): Gebühr 2s10 = 105 % vom Preis -> erst der zweite Klick stellt ein; Test prüft die Rückfrage und klickt zweimal.
+   - s31: QuickSell unter dem Einkaufspreis -> Warnschutz WS1 stellt nicht ein (mit Grund) – im Test geprüft, danach Warnschutz aus wie s47/s65.
+   - s77: TT3/G4 (T.history) und P8 (Befund 21.11. 14:55: Prüfung mit 0 Angeboten -> kein Preis, nie Marktwert ohne Prüfung).
+   - s10: SN-SCAN1 (c): nicht angeklickte Preisprüfungen warten im Sniper-Ruhemodus QUIET_WAIT 60 s, dann je QUIET_GAP 30 s (gemessen: 3 Prüfungen
+     bis ~130 s) -> Zeitlimit aus den Konstanten statt fest 30 s.
+   Weiter rot: [D] V1/F2-Erwartungen (s2_undercut_modes, s2_vendor_warning, s12, s95, s215, s314, s79 – alte Bestätigung/Rundung, Entscheid V1 21.11.);
+   s59/s8_de_learn (Erwartung offen); s216 (Zeit), s241 ×4 (Sprachen), s294 (Sandbox-Pfad "diag" – Verdacht, zu messen).
+TESTS: FULL 0.65.459 441 PASS / 15 FAIL (vorher 24), keine neue Rot-Stelle, neu grün s3_ledger_buys, s3_ledger_sales, s75, s10, s31, s47, s65, s6_batch, s77. addon_check: OK · md5 d2c32fab0c97a2ae374240029bc70d4c.

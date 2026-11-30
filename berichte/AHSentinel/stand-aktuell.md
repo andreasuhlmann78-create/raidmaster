@@ -1,25 +1,27 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 04:17 · Version 0.65.458 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 05:22 · Version 0.65.459 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.458: 432/24 -> fail458.txt (= 457); FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.459: 441/15 -> fail459.txt (Nachbau-Rechnung Feld 11 korrigiert); FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Sniper-Dateien: ab 30.11. nur unter SN-SCHUTZ. Geparkt: /tmp/claude-0/park_sn446/ (ROT2-Nachtrag), /tmp/claude-0/halt1 (Halt ab Wechsel),
   /tmp/claude-0/pre1 (PRE1 + UX3), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446–451 ANGENOMMEN; 0.65.452–458 veröffentlicht, zur Prüfung.
+- 0.65.446–451 ANGENOMMEN; 0.65.452–459 veröffentlicht, zur Prüfung.
 - 0.65.456 veröffentlicht: REN2 Punkt 2 (Anteil "de" je Posten p.dn/p.dk, auch "mix"), Test s377.
 - 0.65.457 veröffentlicht: PS-EIG1 Eigenbedarf als Anteil je Posten p.oq/p.oc (Abweichung von b): statt Art "own"), Le:PurchaseZweck
   liest Sniper-Ziel (Sniper.lua unverändert), Test s378. Antwort des Supervisors zur Abweichung abwarten, nicht blockierend.
 - 0.65.458 veröffentlicht: MKT-WID2 (3) Tooltip deckend (UI:OpaqueTooltip, Farbe zurück beim Verbergen), Messzeile EINKAUF-VARIANTE
   (SN-FIND1 Punkt 4, wartet auf Spieldaten). MKT-WID2 "2x": in 0.65.429 alle Wege mit Gold-Grenze -> Ursache offen, Verdacht zu messen.
+- 0.65.459 veröffentlicht: AHS-SER1 Serie überspringt bei Warnschutz (blieb stehen). Rote Tests 24 -> 15 (9 belegt, Tests angepasst).
+  Rest: [D] V1/F2 s2_undercut_modes, s2_vendor_warning, s12, s95, s215, s314, s79; s59/s8_de_learn offen; s216, s241×4, s294 (Sandbox "diag").
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. Rote Tests [?] einzeln messen (runv.lua: /tmp/claude-0/runv.lua zeigt jede Prüfung), dann Masterplan-Rest.
+1. s294 Sandbox-Pfad "diag" messen; dann ab Tag SN-SCHUTZ-Punkte (geparkt). Messhilfe /tmp/claude-0/runv.lua (zeigt jede Prüfung).
 2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
