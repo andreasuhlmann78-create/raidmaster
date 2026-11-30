@@ -1,0 +1,50 @@
+BERICHT AHSentinel – Messung: ganze Testreihe im nachgebauten alten Auktionshaus (Classic Era / Anniversary) · 30.11.2026 20:41
+Projekt-Sitzung AHSentinel. Nur Tests, kein Addon-Code. SN-SCHUTZ: berührt NEIN.
+
+1) NEU IM NACHBAU (ahanalyzerpro 68f69cc + 1764486)
+   SIM_LEGACY=1 bildet zusätzlich zum Einstellen nach:
+   - Kaufen: PlaceAuctionBid auf die aktuelle Liste. Die Ware kommt wie im Classic-Client per Post, nicht direkt in die Taschen.
+     Bei weggekauftem Angebot UI_ERROR_MESSAGE "Item nicht gefunden".
+   - Abbrechen: CancelAuction(index) auf die Liste "owner", ERR_AUCTION_REMOVED.
+   Neuer Test s397_kauf_alt_neu, im alten und neuen AH grün:
+   - Sofortkauf bezahlt genau den Preis und meldet "Gekauft".
+   - Ist das Angebot weg, kommt "Angebot ist weg", kein Gold geht weg, kein falsches "Gekauft".
+   Abbrechen im alten AH grün: s2_undercut_cancel, s93_cancel_partial_sold, s3_ledger_cancel.
+   Gesamtlauf: s397 (alt), s2_undercut_cancel (alt) und s93 (alt) zusätzlich.
+
+2) MESSUNG: run_all.sh mit SIM_LEGACY=1 auf 0.65.473 (nicht FULL): 408 PASS, 83 rot.
+   Die roten Läufe sind fast alle Tests, die etwas prüfen, das es nur im NEUEN AH gibt, oder Lücken des Nachbaus.
+   Einzeln belegt habe ich nur die mit * markierten Fälle. Die übrigen sind nach dem ersten Fehlertext eingeordnet, das ist ein Verdacht.
+   a) Vollscan (ReplicateItems) gibt es im alten AH nicht – Vollscan.lua 74 "if A.AH_LEGACY then return false". Erwartet.
+      s76, s87, s92, s198, s212, s216, s224, s241 (11 Sprachen), s262, s272, s272d, s276, s277, s279, s313, s316, s389, s40, s42, s42b, s9_speed.
+   b) Waren-Kauf in Rasten (Preis anfragen/bestätigen, StartCommoditiesPurchase) gibt es im alten AH nicht – LegacyAH.lua 471 Waren = 0.
+      Sniper-Waren-Rotation usw. Erwartet.
+      s10_buy_commodity, s208, sniper_commodity, s9_instant_buy, s9_instant_fallback, s58, s3_ledger_buys, s9_watcher*, s9_bait_*, s51,
+      s345, s349, s351, s360, s362, s388, s4_lists_prices_sniper, s209, s11_*, s256, s258, s49, s88, s271, s327.
+   c) Kauf kommt per Post statt in die Taschen (Nachbau wie Classic; Tests zählen die Taschen):
+      - sniper_item*: "Testgegenstand 5 gekauft 0" in den Taschen, Kauf und Gold stimmen.
+      - s10_buy_item*: dazu sind Gebote im alten Nachbau nicht abgebildet.
+      - s1_vendor_deals.
+   d) Test-Hilfen, die mit IDs des neuen AH arbeiten:
+      - s73_buy_gone*: Der Test entfernt das Angebot über die Nummer des neuen AH. Im alten AH hat LegacyAH eigene Nummern, also war nichts
+        weg und der Kauf ging regulär durch. Der richtige Test dazu ist s397 (grün).
+      - s2_sold, s3_ledger_sales: Sim:BuyOwnAuction findet die eigene Auktion nicht.
+      - s67, s259.
+   e) Gebühr im alten AH geschätzt ("ca."), dadurch andere Rückfragen: s2_sell_commodity, s2_vendor_warning, s6_batch*, s215, s207, s65,
+      s270, s71, s79, s31.
+   f) Suchfilter (Kategorie, iLvl) im Nachbau nicht abgebildet (QueryAuctionItems übergeht Filter): s10_buy_tab, s13_ilvl_filter, s12_bid_deals.
+
+3) BEFUND (belegt), zur Entscheidung – betrifft auch das neue AH
+   W2-E (Rückfrage, wenn die Einstellgebühr mehr als 10 % vom Preis ist) fragt auch bei 1 Kupfer Gebühr.
+   s6_batch* im alten AH: Friedensblume, Preis 9c, Gebühr geschätzt "ca. 1c" = 11 %.
+   -> "Achtung: Die Einstellgebühr 1c ist 11 % vom Preis. Nochmals klicken …". Der 1. Klick stellt nicht ein.
+   Code: Seller.lua Se:FeeTooHigh, nur Prozent, keine Mindestgebühr.
+   Bei billigen Waren (Preis unter 10c) löst jede Gebühr ab 1c die Rückfrage aus. Neue Spieler stellen oft genau solche Sachen ein.
+   Das passt zum CurseForge-Kommentar "post geht nicht", ist aber nicht belegt, dass es seine Ursache ist.
+   Vorschlag (braucht Entscheid, W2-E ist Entscheid 23.11. 07:41): Rückfrage nur, wenn die Gebühr zusätzlich mindestens 1s beträgt
+   (oder eine andere Grenze nach Wahl).
+
+4) NÄCHSTES
+   - Nachbau für Suchfilter und Gebote im alten AH. Nur nötig, wenn diese Wege für Classic-Spieler geprüft werden sollen.
+   - Sonst Masterplan.
+Umgesetzt (nur Tests), zur Prüfung.
