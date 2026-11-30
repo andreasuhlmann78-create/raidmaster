@@ -59,7 +59,7 @@ NACHTRAG – Nachbau altes AH erweitert (ahanalyzerpro 7a56ea5, nur Tests)
      Alle drei laufen jetzt im Gesamtlauf auch mit SIM_LEGACY=1.
    - s10_buy_item im alten AH: Gebot abgeben jetzt grün. Rot bleibt nur "gekauft" in den Taschen, weil die Ware im Classic-Client per Post kommt (Nachbau).
 
-NACHTRAG 23:15 – Sniper-Waren und Wächter im alten AH (nur Tests/Messung)
+NACHTRAG 23:12 – Sniper-Waren und Wächter im alten AH (nur Tests/Messung)
    - sniper_commodity läuft jetzt auch im alten AH (ahanalyzerpro d6fd66e) und ist grün:
      - 1 Raste kauft den 10er-Stapel Friedensblume zu 5s je Stück, Kosten genau 50s, Zähler 10.
      - Danach schaltet sich der Sniper aus, eine 2. Raste kauft nichts mehr.
