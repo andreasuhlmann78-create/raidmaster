@@ -1,21 +1,23 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 01:00 · Version 0.65.452 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 02:00 · Version 0.65.453 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.452: 425/24 -> fail452.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.453: 426/24 -> fail453.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Entscheid 20:39: HEUTE ABEND keine Sniper-Dateien (Sniper.lua, UI_Sniper.lua, Watcher.lua). Geparkt bis 30.11.:
   /tmp/claude-0/park_sn446/ (Sniper.lua mit ROT2-Nachtrag NoteFront/FrontAcc + CHANGELOG-Text), /tmp/claude-0/halt1 (Halt ab Wechsel,
   frontSince), /tmp/claude-0/pre1 (PRE1 + UX3 UI_Sniper, Locales "veraltet"/Vorschlag), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446–450 ANGENOMMEN. 0.65.451 (DE-WID1), 0.65.452 (T126 ohne GC-Bilder, Freigabe 23:58) veröffentlicht. FULL 452: 425/24.
+- 0.65.446–450 ANGENOMMEN. 0.65.451 (DE-WID1), 0.65.452 (T126 ohne GC), 0.65.453 (MKT-WID2 Teil 1) veröffentlicht. FULL 453: 426/24.
+- 0.65.454 in Kopie /tmp/claude-0/mkt2 (ungetestet): MKT-WID2 Teil 2 – Preisleiter "%s: %d St." (UI_MarketView DetailLines), BuildFlip ohne
+  Zeile über der Grenze je Item (math.max(1) entfernt). Test /tmp/claude-0/fix/s375.lua. Offen: "2x" im Bild unerklärt; (3) Tooltip deckend.
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. Masterplan 2b ohne Sniper: MKT-WID2 (Markt > Heute), PROF-SP1 (+ CHAT-PROFIT Zahl), Einkauf-Zeilen beschriften, Eigenbedarf-Buchung, Lager-Anteil "de".
+1. 0.65.454 aus mkt2 (UI_MarketView.lua + Locales), s375, FULL. Dann Masterplan 2b: PROF-SP1 (+ CHAT-PROFIT Zahl), Einkauf-Zeilen, Eigenbedarf, Lager "de".
 2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,

@@ -1,0 +1,18 @@
+AHSentinel 0.65.453 – AHS-MKT-WID2 Teil 1 (Markt > Heute, Widerspruch "gefallen"/Trend, "liegen lassen") – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Learn.lua, UI_MarketView.lua, 10 Locales.
+
+AHS-MKT-WID2 (1) – belegt mit Spieldaten 29.11. 20:22 (Simulator mit SVIN, Messung zz_mktwid2), Item 16653 Schredderanleitung - Seite 9:
+  Preisverlauf 28.11.: 05:06 = 2s84 (78 St.), 05:35 = 30s (66 St.), 06:11 = 30s, 10:03 = 8s98, … 29.11. 19:43 = 1s97. Kauf-Marktwert (Kauf-Journal
+  mv0) 4s19, 56 Stück. Zur Bildzeit 05:39 also: Median 2s84 (< 4s19 × 0,75 = 3s14 -> "gefallen"), Scan-Preis 30s (Trend +1496 %),
+  "jetzt verkaufen bringt" = A:NetSale(30s × 56) = 168 000 − 5 % = 159 600 = 15g96 (geht auf).
+  Ursache (Learn.lua Ln:LossWarnings): "gefallen" = Median jetzt < Kauf-Marktwert × 0,75; der Verkaufswert aber aus dem aktuellen Scan-Preis.
+  Lag der aktuelle Preis über dem Kauf-Marktwert, war die "Verlust"-Warnung falsch (Verkaufen jetzt wäre Gewinn).
+  Änderung: liegt A:GetCurrent ≥ Verlustgrenze (Kauf-Marktwert × 0,75), keine Verlust-Warnung. Test s374 (30s -> keine; 2s50 -> Warnung bleibt).
+  "liegen lassen – Preis 30s über deiner Kaufgrenze 22s79": Kauf-Empfehlung (UI_MarketView Verdikt) -> heisst jetzt "nicht kaufen" (2 Stellen:
+  Flip-Prüfung "nein" und Preis über Kaufgrenze). Andere "liegen lassen" (gebunden, zu wenig Daten, Absatz zu klein) unverändert.
+  Noch offen aus MKT-WID2: Preisleiter-Zeile "30: 16 · 38: 60 …" beschriften (Stelle im Code noch nicht gefunden), (2) Kapitalbedarf/25-%-Grenze bei
+  "Kaufe 2x Buchband … bis 19g83", (3) durchscheinender Tooltip über der Tabelle. Folgen als Teil 2.
+TESTS: FULL 0.65.453 (allein): 426 PASS / 24 FAIL – keine neue Rot-Stelle gegen 0.65.452; neu s374 PASS.
+  addon_check AHSentinel-0.65.453.zip: OK (0 WARNUNG).
