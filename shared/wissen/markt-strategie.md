@@ -673,7 +673,7 @@ Brauchbar erst nach ≥ 3 Wochen und gleicher Richtung ≥ 80 %; die Spanne lieg
 - Herstellen (gleiche Methode 13. gegen 15.11.): Rezepte > 10 % Gewinn 1–124 45 -> 35 %, 125–224 63 -> 56 %, 225–300 72 -> 69 %.
   Tiefe Rezepte verlieren weiter an Boden.
 
-**GEMESSEN 23.11. (Markt-Überwachung Woche 3, Entwurf 10:20, vom Supervisor erst 30.11. 06:50 übertragen – Versäumnis; alle 4 Rechner, volle Tage bis 22.11.):**
+**GEMESSEN 23.11. (Markt-Überwachung Woche 3, Entwurf 10:20, vom Supervisor erst 30.11. 06:42 übertragen – Versäumnis; alle 4 Rechner, volle Tage bis 22.11.):**
 - MA6: neu 16.–22.11. nach 3 Tagen Fall > 15 % weiter 42 % / gleich 20 % / dreht 38 % (n 14'384, 5'504 Items); Anstieg > 15 % dreht 75 %
   (n 10'850). Gesamt 09.–22.11.: Fall 44/22/33 (n 28'736), Anstieg 18/9/73 (n 15'567). Nachrechnung 30.11. bis 22.11.: 45/22/34 – trifft ±1.
 - MA4 Kettenindex (benötigte Stufe, 4'790 Items): 46–60 −1,7 %/Tag (19.–22.11.; Vorwoche −13,7 %/Tag), 1–25 −0,3 %, 26–45 −0,1 %/Tag.
