@@ -1,0 +1,198 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+BERICHT MARKT-ÜBERWACHUNG AHSENTINEL (wöchentlich) AN DIE PRÜF-SITZUNG
+Stand: 30.11.2026 05:55 · Sitzung: geplante Aufgabe "AHSentinel Markt-Überwachung" · Lauf 3 (Vorwoche: 2026-11-23-1020-entwurf)
+Daten: privates Daten-Repo, Commit 0c232ce (neuester Stand 29.11. 22:14). 21 Stände Forever (aktuell + tage/21.–29.11., 4 Doppel
+nach Prüfsumme entfernt), 4 Rechner (2 Nutzer-PCs, 2 Offiziere). Nur Märkte "|Horde", Sicherungsmärkte (mergedInto) übersprungen,
+Preispunkte ohne Doppelte (Item, Zeit): 7'634 Items, 922'956 Punkte, 05.11.–29.11. 22:14. Gerechnet bis 29.11. (letzter Tag zu ~92 %;
+Kontrolle ohne 29.11. siehe a). Journale ohne Doppelte zusammengeführt: 1'251 Käufe B (10.11.–29.11.), 1'868 Entzauberungen D, 481 Einstellungen P.
+Neuester Testbericht mit MARKT-KERN: 0.65.424, 27.11. 22:08 (Nutzer-PC). Code im Repo: 0.65.459 (nur gelesen).
+Werkzeug: gleiches Skript wie 23.11. (Wochengrenzen jetzt aus dem Enddatum: Woche = bis−6 … bis), Entwurf daneben
+(2026-11-30-0555-entwurf-markt_ueberwachung.py, dazu …-entwurf-snipe_tage.py für MU3-1). Stufen aus QuestieDB data/Forever/foreverItemDB.lua
+(öffentlich), Rezepte aus ProfessionSentinel Data_Forever.lua (0.9.88, 26.11.).
+
+Vorrang-Regel beachtet (CLAUDE.md, hinweis-routinen-supervisor-2026-11-14): NICHTS in auftraege/, nichts ins Log, nichts in
+shared/wissen/, keine Nachricht verschickt. HINWEIS: Der Entwurf vom 23.11. (MU2-1 bis MU2-4, Gehirn 8g) ist noch NICHT übertragen
+(kein "MU2-" in offen-ahsentinel.txt, 8g endet beim 16.11.). Was davon weiter gilt, steht unten bei C.
+
+=====================================================================================================================
+A) MESSWERTE
+=====================================================================================================================
+
+a) MA6 Trend-Rückblick (je Item Tagesmedian Mindestpreis; Fall/Anstieg = Tag 3 gegen Tag 0 > 15 %; nächster Tag weiter/gleich ±2 %/dreht)
+
+   Ergebnistag                       | 3 Tage Fall > 15 %                     | 3 Tage Anstieg > 15 %
+   ----------------------------------+----------------------------------------+-------------------------------------
+   gesamt 09.–29.11.                 | n 41'293 (7'126 It.) 42 / 21 / 37      | n 28'393 (6'492 It.) 16 /  9 / 75
+   letzte 14 Tage 16.–29.11.         | n 26'890 (6'527 It.) 39 / 20 / 41      | n 23'828 (6'352 It.) 16 /  8 / 76
+   bis 22.11. (Nachrechnung Vorw.)   | n 28'420             45 / 22 / 34      | n 15'745             18 /  8 / 74
+   NEU 23.–29.11.                    | n 12'873 (5'505 It.) 35 / 21 / 44      | n 12'648 (5'551 It.) 14 /  9 / 77
+   NEU ohne 29.11. (23.–28.)         | n 10'896             35 / 22 / 44      |
+   NEU, nur gleichgerichtet 3 Tage   | n  4'801             33 / 23 / 44      | n    593             16 /  8 / 75
+   Fall "dreht" je Tag 23.–29.11.: 48 · 49 · 34 · 50 · 47 · 34 · 47 % (je 1'521–2'086 Fälle; 28.11. "gleich" 37 %).
+   Verlauf Fall "dreht" je Woche: 24 % (13.11.) -> 32 % (16.11.) -> 38 % (23.11.) -> 44 % (30.11.).
+   -> Nachrechnung bis 22.11. trifft die Vorwoche (44/22/33) auf ±1 Punkt.
+   -> REGEL GEDREHT: Nach 3 Tagen Fall > 15 % dreht der Preis jetzt öfter (44 %) als er weiter fällt (35 %). Warngrenze 40 % im
+      Wochenmittel überschritten, an 5 von 7 Tagen > 40 %. "Fall setzt sich fort" gilt auf Item-Ebene nicht mehr (MU3-4).
+      Anstieg: dreht 77 % – "Spitze = verkaufen, nie kaufen/halten" bleibt stark belegt (4. Woche in Folge 67–77 %).
+   Vorbehalt wie bisher: Mindestpreis-Rauschen (ein billiges Angebot = "Fall", das am nächsten Tag "dreht"). Auch gleichgerichtete
+   3-Tage-Fälle (jeder Tag tiefer, n 4'801) drehen zu 44 % – das Rauschen erklärt es also nicht allein.
+
+b) Stufenbänder MA4 (Band = benötigte Stufe; ohne Stufe Material-Zuordnung). KETTE = Produkt der Tagesmediane Tag/Vortag
+   derselben Items, ≥ 20 Paare. Index 1,00 = erster belegter Tag.
+
+   Band   Items (Mat.)  22.    23.    24.    25.    26.    27.    28.    29.    Paare 29.  Woche 22.->29.   Trend 26.–29.  Vorwoche
+   1–25   1'910 (28)    0,551  0,551  0,551  0,537  0,530  0,527  0,526  0,524  1'760      −4,9 % (−0,7/Tag) −0,6 %/Tag     −0,3 %/Tag
+   26–45  1'803 (36)    0,104  0,104  0,104  0,104  0,102  0,102  0,102  0,102  1'736      −1,9 % (−0,3/Tag) −0,4 %/Tag     −0,1 %/Tag
+   46–60  1'154 (25)    0,268  0,265  0,261  0,260  0,260  0,253  0,250  0,242  1'119      −9,7 % (−1,4/Tag) −1,7 %/Tag     −1,7 %/Tag
+   (Tage: 1–25 und 26–45 je 24, 46–60 21.) Tag/Vortag 46–60: −1,0 · −1,8 · −0,3 · 0,0 · −2,6 · −1,2 · −3,0 %.
+   -> Alle Bänder fallen leicht weiter, keines "in der Welle" (> 15 % in 2 Tagen). 46–60 am stärksten, gegen Wochenende wieder etwas
+      schneller (−3,0 % am 29.11.). Rechnet man wie das Addon (3 Tage < −5 % und letzter Tag < 0), wäre 46–60 am 29.11. "fällt"
+      (26.->29. −6,9 %) – das Addon setzte dann RK6 −5 %/Tag an, gemessen sind −1,4 bis −1,7 %/Tag (MU3-3).
+   Im Spiel: Testberichte 0.65.385–0.65.424 zeigen "MA4 Stufenbänder: wird berechnet"; Wellen-Zeile (andere Rechnung, 10 Tage) liefert
+   Werte. Ursache Cache-Stufe (MU2-2 vom 23.11.) hat AHS als AHS-MR4-T in 0.65.447 behoben (Supervisor 22:20 angenommen, Spieltest offen).
+
+c) MARKT-KERN Ü1 (0.65.424, 27.11. 22:08; gleich in 0.65.398–0.65.424 seit 25.11. 13:01):
+   flip 0 · snipe 8 Fälle, Treffer 63 %, Fehler 45 % · de 12 Fälle, Treffer 83 %, Fehler 10 % · craft 0 · vendor 0 – alle "lernt".
+   (Vorwoche 0.65.355: snipe 2 / 50 % / 9 %, de 10 / 100 % / 7 %; 0.65.385–0.65.396: snipe 5 / 40 % / 43 %.)
+   MA1: geprüft 0, Fehlerquote – (MU3-2). MA3: 2'124 Händlerpreise bestätigt, abweichend 0. MA4: "wird berechnet" (s. b).
+   RK6: "gemessen: noch keine zwei Tage mit belegtem Band". MR7: noch keine Vorhersage geprüft. V4 Tages-/Wochenzyklus: nicht belegt.
+   Lua-Fehler: testberichte/status.md "Fehler im Spiel (7 Tage)" AHSentinel 0; errors in allen Berichten 23.–27.11. leer.
+   Nach 27.11. (0.65.425–0.65.459) kein Testbericht mit MARKT-KERN (Spieltests am 29.11. ausgesetzt, Entscheid 20:38).
+
+d) Eigene Nachprüfung (Journal aller Stände, Woche 23.–29.11.; Käufe je Tag: 4 / 2 / 0 / 0 / 4 / 41 / 33)
+   Entzaubern (Weg d): 15 Käufe, 12 abgeschlossen, Einsatz 1,59g -> Erlös 1,43g = −10,0 %; mit Gewinn 17 %. Erlös/ev −14,8 %.
+     11 von 12 fertigen Käufen über 0,9 × ev gekauft (Item 7048 9×, 28.11.). ZU WENIG FÄLLE (1,6g) – kein Befund, nur Hinweis H1.
+     Vorher (10.–22.11.): 1'020 Käufe, 1'016 fertig, 109,29g -> 135,85g = +24,3 %, Erlös/ev +1,4 % (Vorhersage trifft im Mittel).
+   Flippen (Weg e): 48 Käufe, 1 fertig – nicht messbar. Händler (Weg v): 21 Käufe, 1 fertig – nicht messbar. Herstellen: keine Käufe.
+   Quellen der Woche: Sniper 27 (12 fertig, −10 %), Post 38, Hand 19.
+   Je Kaufpreis/ev, alle Käufe mit ev 10.–29.11. (fast nur Weg d) (eigene Rechnung gegen Testbericht kauf_preisstufe 0.65.424):
+     ≤ 0,7   eigen +60,9 % (10 fertig)   Addon +58 % (N 9)
+     0,7–0,8 eigen +31,9 % (293)         Addon +32 % (N 293)
+     0,8–0,9 eigen +22,5 % (649)         Addon +22 % (N 647)
+     > 0,9   eigen  +4,8 % (85)          Addon  +7 % (N 68)
+     -> deckt sich (Abweichung ≤ 2 Punkte, Fallzahlen fast gleich). Addon "Entzaubern 1'480, Gewinn je Gold 0,28" gegen eigene
+        Rechnung Weg d 10.–29.11. 0,24 (1'028 fertig): 14 % Abstand – knapp unter der Grenze 15 %, kein Befund.
+   Einstellungen (P) Woche: 109 (Dauer 2 Std. 45 / 8 Std. 22 / 24 Std. 42); verkauft 49, abgelaufen 46, offen 14. Gewertet 95:
+     verkauft 52 %, vorhergesagt 64 % (Vorwoche 66 gegen 72 %) – zu optimistisch um 12 Punkte. Testbericht: "80–100 %: 84 Fälle,
+     vorhergesagt Ø 97 %, verkauft 32 %" – bekannt (offen-ahsentinel 6329, Anzeige grau "lernt noch"), kein neuer Befund.
+
+e) Absatz-Plausibilität (fullScan.sold je Stand; gemessen = ≥ 3 Paare und ≥ 3 Tage; Angebot = Preisleiter qty; Abbruch-Faktor own)
+   Rechner         gemessen  Faktor  > Angebot (nach Faktor)  roh   Ü3 > 25 %/Std.  Zähler "unplausibel" > 0
+   Nutzer-PC 1        536    0,452   2 (0,4 %)                11    0               365 von 1'297
+   Nutzer-PC 2        555    0,441   2 (0,4 %)                 3    0               394 von 1'371
+   Offizier 1         399    0,625   0                          0    0               0 von 798
+   Offizier 2         465    1,0*    0                          0    0               127 von 1'018     (*nur 4 eigene Fälle -> Faktor 1)
+   Vorwoche 0,2–0,9 %, davor 3,9 %. Beispiele (Absatz/Tag gegen Angebot, Item-ID): 1251 140/66 · 7957 37/26 · 4312 7/2 · 14578 4/3.
+   -> MU1-5 wirkt weiter. T14 "Instabiles Magiepartikel 1972/Tag bei Ø 0" (0.65.398) ist erledigt (offen-ahsentinel 6964).
+   Der Zähler "unplausibel" bleibt bei 28–29 % der Items auf den Nutzer-PCs – Ursache weiter Verdacht (Abbruch/Neu-Einstellen).
+
+f) Herstellen-Stichprobe (Koch 185 + Alchemie 171; Band nach Lernstufe; Produkt = Tagesmedian × 0,95 × Mittel(min,max);
+   Zutaten = min(AH, Händlerpreis); nur Rezepte mit allen Preisen)
+   Anteil Rezepte > 10 % Gewinn:   Stufe 1–124      125–224       225–300
+   Preise 22.11. (Nachrechnung)     43/119 (36 %)    21/62 (34 %)  48/94 (51 %)   (Vorwoche gemeldet 36 / 35 / 51 % – passt)
+   Preise 29.11.                    40/118 (34 %)    33/63 (52 %)  31/94 (33 %)
+   -> Mittlere Rezepte erholen sich (+18 Punkte), hohe fallen weiter (−18 Punkte, seit 15.11.: 69 -> 51 -> 33 %), tiefe stabil.
+      Ü3: 6 von 275 > 300 %, 11 < −90 % (Vorwoche 8 / 14) – gehören grau ("Daten prüfen").
+
+=====================================================================================================================
+B) GRENZWERTE (Ü2) – eingehalten?
+=====================================================================================================================
+   Trefferquote ≥ 60 % je freigegebenem Weg ........ kein Weg freigegeben (alle "lernt"); zur Info snipe 63 %, de 83 %
+   Fehler "Lohnt bis" ≤ 15 % ......................... de 10 % JA · snipe 45 % NEIN laut Addon – Messfehler der Kennzahl (MU3-1);
+                                                       ev-gewichtet 6 %; eigene Rechnung Erlös/ev 10.–22.11. +1,4 % JA
+   MA1-Fehlerquote ≤ 20 % ............................ NICHT MESSBAR – MA1 n = 0 auf allen 4 Rechnern (MU3-2)
+   0 Lua-Fehler ...................................... JA (7 Tage 0; ADDON_ACTION_FORBIDDEN vom 21.11. nicht wieder aufgetreten)
+   Ü3 Absatz > 25 %/Std. ............................. 0 Items – JA
+   Trend-Regel gedreht (Fall dreht > 40 %)? .......... JA – 44 % im Wochenmittel, dreht > weiter (MU3-4)
+
+=====================================================================================================================
+C) BEFUNDE (Vorschlag für offen-ahsentinel.txt, Abschnitt "MARKT-ÜBERWACHUNG 30.11.2026")
+=====================================================================================================================
+Kein HOCH: keine Empfehlung des Addons hat nachweislich Gold gekostet. Reihenfolge nach Schwere. Einreihen hinter die laufende
+Reihenfolge des Nutzers (offen-ahsentinel, dann Masterplan; SN-SCHUTZ gilt – keiner dieser Punkte berührt den Sniper-Suchweg).
+
+MU3-1 MITTEL (belegt: Code + Nachrechnung) – Ü1-Kennzahl "snipe" (Entzauber-Kauftage) ungewichtet: Kleinsttage verzerren Fehler und Quote.
+  Beleg: MarketCore.lua (0.65.459) MK:ResolveSnipeDE Z. 159–218: je Kauftag Fehler e = |Σrv − Σev| / Σev und Treffer = Σrv/Σcost ≥ 1,2;
+  MK:Quote Z. 222–229 mittelt die Tage OHNE Gewicht; MK:WayState (232–245) gibt frei/sperrt nur nach dieser Tages-Quote (20 Fälle, 60 %). Ein Tag mit 1 Kauf (0,13g) zählt gleich viel wie ein Tag mit 726 Käufen (63g).
+  Nachrechnung (zusammengeführtes Journal, gleiche Formel, 8 Kauftage 14.–28.11.): Tage 16.11. (3 Käufe, Fehler 144 %), 20.11. (7, 187 %),
+  27.11. (1, 279 %), 28.11. (9, 52 %) gegen 15.11. (726, 2 %) und 21.11. (250, 5 %) -> ungewichtet 86 %, ev-gewichtet 6 %.
+  Das Addon zeigt 45 % (andere Tagesauswahl je Rechner, gleicher Mechanismus). Folge: Sobald "snipe" 20 Fälle hat, zählt ein
+  1-Kauf-Tag mit Zufallsbeute für Freigabe/Sperre gleich viel wie ein Grosskauftag, und die Zeile "Ü2 VERFEHLT … Fehler über 15 %"
+  (MarketCore.lua 796) erscheint wegen Kleinsttagen – ein guter Weg kann gesperrt, ein schlechter freigegeben werden. Unrealistische Zahl in einer Anzeige/Prüfzeile (vgl. Entscheid 28.11. 11:39).
+  Lösung (Vorschlag, Supervisor entscheidet die Schwelle): (1) Fehler gewichtet = Σ|rv − ev| / Σev über die gewerteten Tage (bzw. je Tag
+  mit Gewicht Σev); (2) Kauftag erst werten ab Mindestumfang (z. B. ≥ 5 abgeschlossene Käufe UND Σev ≥ 1g – Schwelle zu messen),
+  kleinere Tage zum nächsten Kauftag schlagen; (3) Treffer bleibt Summe/Summe (KF2). Gleiche Prüfung für die anderen Wege (MK:Quote).
+  Test T-MU3-1: Tage {726 Käufe Fehler 2 %, 1 Kauf Fehler 279 %} -> gewichteter Fehler ≤ 3 %; 1-Kauf-Tag allein wird nicht gewertet.
+
+MU3-2 MITTEL (belegt: Daten + Code; Ursache Verdacht, zu messen) – MA1 zählt im Spiel weiterhin nie (= MU2-1 vom 23.11., unverändert).
+  Beleg: db.core.ma1 n = 0 / wrong = 0 auf ALLEN 4 Rechnern (Stand 29.11.); Ü1 "MA1 eigene Auktionen geprüft 0" in allen Berichten
+  0.65.385–0.65.424. In der Woche 109 eigene Einstellungen, 49 verkauft, 46 abgelaufen (Journal P). Code 0.65.459: MK.TRUTH_WAIT = 600
+  (MarketCore.lua 395) und Aufräumen nach 600 s (456) unverändert. Ursache, Messauftrag, Lösung und Test T-MU2-1 wie im Entwurf 23.11.
+  (truthWait verfällt, bevor die Vermutung beim nächsten Lesen der eigenen Auktionen entsteht; Zustand nur im Speicher).
+  Folge: Absatz-Ansichten (Flippen, Lücken, Überfüllt) bleiben für immer "lernt noch (n von 30)" – MA1 ist der Schlüssel dazu.
+
+MU3-3 NIEDRIG (gemessen) – RK6-Annahme −5 %/Tag ist 3× zu steil, sobald die Bänder im Spiel belegt sind.
+  Beleg: Kettenindex 22.->29.11.: 46–60 −1,4 %/Tag (letzte 4 Tage −1,7), 1–25 −0,7, 26–45 −0,3 %/Tag. Mit AHS-MR4-T (0.65.447) werden die
+  Bänder belegt; nach W:Direction (Waves.lua 163–171, MA4_FALL 5 % in 3 Tagen) wäre 46–60 am 29.11. "fällt" -> MK:HoldFactor
+  (MarketCore.lua 561–576) senkt den Wert um 5 % je Tag bis zum nächsten Login statt um ~1,5 %. Kein Goldverlust (zu vorsichtig),
+  aber "Lohnt bis" für 46–60-Ware mit Haltedauer zu tief -> verpasste Käufe.
+  Lösung: RK6-F1 umsetzen, wie angelegt: Fall je Tag aus dem gemessenen Ketten-Verlauf des Bands (ma4log, letzte 4 Datentage),
+  −5 % nur noch als Obergrenze; ohne zwei belegte Tage 0 %. Test T-MU3-3: Band-Kette −1,5 %/Tag, 2 Tage bis Login -> Faktor 0,97 (nicht 0,90).
+
+MU3-4 NIEDRIG (gemessen; nur Gehirn, kein Code-Auftrag) – Trend-Regel auf Item-Ebene gedreht.
+  Fall > 15 % in 3 Tagen: nächster Tag dreht 44 % / weiter 35 % (n 12'873, 23.–29.11.). Das Addon verwendet keine Item-Regel "fällt weiter"
+  (gesucht: nur Band-Richtung RK6/UI_MarketView 277–284 und Trends 7/30 Tage) – nichts zu ändern. Bitte auch künftig KEINE Item-Regel
+  "nach Fall weiter fallend" einbauen. "Spitze = verkaufen" bleibt (Anstieg dreht 77 %).
+
+Erledigt bzw. nicht mehr offen aus dem Entwurf 23.11. (Supervisor bitte bestätigen):
+  MU2-2 (MA4 immer 0 Items) -> von AHS selbst als AHS-MR4-T in 0.65.447 behoben (Spieltest offen). Nicht mehr übertragen.
+  MU2-3 (ADDON_ACTION_FORBIDDEN 21.11.) -> 7 Tage 0 Fehler im Spiel; als Beobachtung schliessen, wieder öffnen bei neuem Auftreten.
+  MU2-4 -> ersetzt durch MU3-4 (Grenze überschritten). Hinweis zur Fassung 23.11.: RK6 ist eine BAND-Regel, die Item-Regel MA6 wirkt
+  nicht auf RK6 – der Vorschlag "RK6-Annahme streichen" ist darum falsch adressiert; richtig ist MU3-3.
+
+H1 HINWEIS (kein Auftrag) – Entzaubern diese Woche nur 15 Käufe (1,59g): −10 %, 11 von 12 über 0,9 × ev (Item 7048 9× am 28.11.).
+  Zu wenig Fälle für eine Aussage; über 0,9 × ev bleibt die Rendite auch langfristig tief (+4,8 %, n 85). Addon warnt (MU1-3).
+H2 HINWEIS – Herstellen 225–300: Anteil > 10 % Gewinn 69 -> 51 -> 33 % in zwei Wochen. Nur Gehirn.
+H3 HINWEIS – Kein Testbericht mit MARKT-KERN seit 0.65.424 (27.11.). Nächster Lauf braucht Ü1 einer Version ≥ 0.65.447 (MA4-Zeile).
+
+=====================================================================================================================
+D) VORSCHLAG GEHIRN (shared/wissen/markt-strategie.md, 8g – vom Supervisor einzutragen; dazu der noch offene Block vom 23.11.)
+=====================================================================================================================
+**GEMESSEN 30.11. (Markt-Überwachung Woche 4, alle 4 Rechner, Tagesmedian Mindestpreis, bis 29.11. 22:14):**
+- MA6: neu 23.–29.11. nach 3 Tagen Fall > 15 % weiter 35 % / gleich 21 % / dreht 44 % (n 12'873, 5'505 Items; gleichgerichtet 33/23/44,
+  n 4'801). Umkehr nach Fall Woche für Woche 24 -> 32 -> 38 -> 44 %. **ÜBERHOLT: "fallend -> zügig verkaufen" auf Item-Ebene (13.11.)** –
+  nach 3 Tagen Fall ist die Richtung des nächsten Tages offen (eher Umkehr). Anstieg > 15 % dreht 77 % (n 12'648): "Spitze = verkaufen,
+  nie kaufen/halten" bleibt (4 Wochen 61–77 %).
+- MA4 Kettenindex (benötigte Stufe, 4'867 Items) 22.->29.11.: 1–25 −0,7 %/Tag, 26–45 −0,3 %/Tag, 46–60 −1,4 %/Tag (−9,7 % in 7 Tagen).
+  Langsamer Abwärtstrend in allen Bändern, keine Welle. RK6-Annahme −5 %/Tag ist für alle Bänder zu steil.
+- Käufe mit ev (fast nur Entzaubern) 10.–29.11. je Kaufpreis/ev (n 1'037 fertig): ≤ 0,7 +61 % · 0,7–0,8 +32 % · 0,8–0,9 +22 % · > 0,9 +5 %; Erlös/ev im Mittel +1 %
+  (Vorhersage trifft in der Summe). Addon-Zahlen (kauf_preisstufe) stimmen auf ≤ 2 Punkte.
+- Herstellen (gleiche Methode 22. gegen 29.11.): Rezepte > 10 % Gewinn 1–124 36 -> 34 %, 125–224 34 -> 52 %, 225–300 51 -> 33 %.
+- Einstellen: verkauft 52 % gegen vorhergesagt 64 % (n 95) – Prognose weiter zu optimistisch.
+- Messmethode: Trefferquote/Fehler je Kauftag nur gewichtet (Σev) oder ab Mindestumfang – sonst bestimmen Kleinsttage die Kennzahl (MU3-1).
+
+=====================================================================================================================
+E) VORGESCHLAGENE NACHRICHT AN DIE AHSENTINEL-SITZUNG (erst nach Freigabe durch den Supervisor)
+=====================================================================================================================
+Erst laufende Arbeit fertig machen. Reihenfolge des Nutzers gilt vor (offen-ahsentinel, dann Masterplan). SN-SCHUTZ: nichts davon berührt Sniper.lua.
+Markt-Überwachung 30.11. – zwei Punkte MITTEL, zwei NIEDRIG:
+1. MU3-1 Ü1-Kennzahl snipe: Fehler/Quote je Kauftag ungewichtet (MK:ResolveSnipeDE, MK:Quote) – Kleinsttage (1 Kauf, 0,13g) zählen wie
+   726 Käufe. Addon 45 %, gewichtet 6 %. Fehler gewichtet nach Σev rechnen, Tage erst ab Mindestumfang werten. Test T-MU3-1.
+2. MU3-2 (= MU2-1) MA1 zählt nie (n = 0 auf 4 Rechnern, 49 eigene Verkäufe in der Woche). TRUTH_WAIT 600 s noch im Code. Zuerst messen
+   (Diag-Zähler "Wahrheit verfallen"), dann truthWait bis zum geplanten Ende und in db.core sichern. Test T-MU2-1.
+3. MU3-3 (NIEDRIG) RK6 −5 %/Tag gegen gemessen −0,3 bis −1,7 %/Tag: Fall je Tag aus der Band-Kette (ma4log), −5 % nur als Obergrenze. Test T-MU3-3.
+4. MU3-4 (NIEDRIG) Keine Item-Regel "nach Fall weiter fallend" einbauen – gemessen dreht der Preis öfter (44 %) als er weiter fällt (35 %).
+git pull --rebase und auftraege/AHSentinel/offen-ahsentinel.txt lesen; Bericht in berichte/AHSentinel/.
+
+=====================================================================================================================
+F) WERKZEUG UND NÄCHSTER LAUF
+=====================================================================================================================
+Werkzeug weiter nur als Entwurf (Entscheid Supervisor 16.11.: addon-check/marktanalyse/markt_ueberwachung.py – fehlt noch).
+Änderung gegen 23.11.: Wochengrenzen aus dem Enddatum (keine festen Daten mehr), Stand-Dateien als entpackte Kopien (Daten-Repo
+liefert jetzt .lua.gz). Aufruf: python3 -I <skript> <foreverItemDB.lua> <Data_Forever.lua> <bis JJJJ-MM-TT> <AHSentinel.lua …> > aus.json
+MU3-1-Nachrechnung: python3 -I 2026-11-30-0555-entwurf-snipe_tage.py <AHSentinel.lua …>
+Hinweis gespeicherte Anweisung (wie 23.11.): sie nennt markets["<Realm>|Horde"] (seit 0.65.364 "Alle|Horde", hier so gerechnet) und
+verlangt Einträge in auftraege/ und Log – nach Vorrang-Regel nur Entwurf. Bitte anpassen.
+Nächster Lauf (07.12.): gleiche Messungen; erwartet Ü1 ≥ 0.65.447 mit belegten Bändern, MA1 > 0 (falls MU3-2 umgesetzt). Vor dem Raid 9.12.
+zusätzlich Verbrauchsgüter/Resistenz-Material beobachten (vermutete nächste Welle, 8g).
