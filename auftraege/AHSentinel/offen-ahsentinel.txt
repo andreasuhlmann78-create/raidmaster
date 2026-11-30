@@ -8530,7 +8530,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     download/ und CurseForge: 0.65.461 erst nach diesem Sniper-Spieltest (Sniper-Datei geändert).
     Spieltest des Nutzers läuft (Schritte 1–5 oben); Testroutine 0.65.460 lief im Hintergrund – Ergebnis kommt mit dem nächsten Hochladen.
 
->>> TESTROUTINE IM SPIEL 0.65.460 (Nutzer 30.11. 07:17, Priester L10, Auto-Teil, AH zu) – Supervisor 07:30: OK 1079 · FEHLER 4 · übersprungen 32 ·
+>>> TESTROUTINE IM SPIEL 0.65.460 (Nutzer 30.11. 07:17, Priester L10, Auto-Teil, AH zu) – Supervisor 07:25: OK 1079 · FEHLER 4 · übersprungen 32 ·
     Client 17 · Sandbox OK · 233 s. Letzter voller Auto-Lauf im Spiel war 0.65.400 (1 FEHLER) -> T72, T1046, T560 sind seither neu rot. T126 NICHT
     gelaufen (HALB, AH zu) -> braucht "/ahs testroutine server" mit offenem AH (Spieltest später).
     1) T1046 (AHS-PS-EIG1, Gegenprobe "ohne Feld: Achtung-Zeilen 0 statt 1") – Ursache im Code BELEGT, TESTFEHLER: Sniper.lua 379–383 zeigt bei
