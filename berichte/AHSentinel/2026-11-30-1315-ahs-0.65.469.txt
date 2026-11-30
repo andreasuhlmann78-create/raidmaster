@@ -1,0 +1,12 @@
+AHSentinel 0.65.469 – R6b "Stand hh:mm" auch im Auktionshaus-Fenster – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Sniper-Satz: 47 von 47 Sniper-Szenarien PASS.
+Geändert: UI_Main.lua (UI:TabTitle legt parent.standLabel an; Neuaufbau setzt es), Version, CHANGELOG EN/DE; Test s390 (+1 Prüfung).
+
+R6b (offen aus 0.65.468): Im Auktionshaus-Fenster gibt es keine Statuszeile. Jetzt trägt jeder Reiter-Titel (UI:TabTitle) rechts hinter seiner
+Titel-Linie ein kleines graues Feld "Stand hh:mm" (leer bis zum ersten Neuaufbau), gesetzt im selben Schritt wie UI.standAt (ui-refresh).
+Platz geprüft im Nachbau: s10_layout_fill 456/456 und smoke_all 48/48 grün (keine Überlappung/kein Abschneiden gemeldet). Im Spiel mit
+"/ahs testroutine ui" (UI-CLEAN) zu bestätigen – Verdacht auf Platzmangel nur bei sehr langen Titeln in anderen Sprachen (zu messen).
+Nebenbei: Vorschlag Abnahme-Runde (Masterplan Schritt 5) liegt zur Freigabe in berichte/AHSentinel/2026-11-30-1240-vorschlag-abnahme-runde.txt.
+TESTS: FULL 467 Szenarien: 466 PASS, 1 rot (s216_feed_memory – CPU-Zeit, bekannt). addon_check: AHSentinel-0.65.469.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: 23a68c1a34d3bea91b6ef60b1dc0959f.
