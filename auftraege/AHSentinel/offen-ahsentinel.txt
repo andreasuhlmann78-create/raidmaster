@@ -8791,3 +8791,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       Beides normale Version (kein Sniper), Tests s395/s395b/s396 im neuen und alten AH, enUS/deDE.
     Antworttexte EN (Punkte 4/5) geprüft: Aussagen stimmen mit dem Code (Post-Weg, W2-E 10 %, Alt-Klick Comfort.lua, Übersicht-Klick) – an den Nutzer
       weitergegeben; er postet selbst. Hinweis: "removed in the next update" gilt erst mit dem nächsten CurseForge-Upload (18:00-Regel).
+
+>>> KONTROLLGANG 20:07 – AHS 0.65.473 (CF-POST1 P1/P2): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG), md5 811f9cd9… = Bericht, GitHub-
+    Release-Inhalt GLEICH. diff = Seller.lua, UI_Sell.lua, Locales, Version – Sniper/Watcher-Dateien unverändert (wie berichtet, cmp gegen Rückweg 472).
+    Nachbau selbst: s395, s395b, s396, s366, s10_layout_fill PASS; altes AH + enUS: s395, s396 PASS. Kein Preis gesetzt, nichts gesperrt (V1) – ok.
+    Gesamtlauf 487/487. Spieltest (später): ein Item ohne fremdes Angebot ins Verkaufen-Fenster legen -> gelber Hinweis.

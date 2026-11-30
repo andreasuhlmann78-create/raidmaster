@@ -1192,3 +1192,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
        Kampfs (Gruppe/Instanz betreten, PLAYER_REGEN_ENABLED), nie im Kampf (InCombatLockdown -> warten); merkt den alten Wert und stellt ihn beim Verlassen
        der Gruppe/Instanz wieder her; keine Sperre ohne Zeitlimit; Locales EN/DE; Tests (Kampf -> nichts gesetzt, danach nachgeholt; alter Wert zurück).
        Ist das Lesen in Instanzen gesperrt: Option nur für draussen anbieten und das ehrlich im Text sagen.
+
+>>> KONTROLLGANG 20:07 – BS 0.9.97 (BS-LEIST-INV1, BS-GLOW1-MESS, BS-PLAK1 Schritt 1): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG),
+    md5 77741f40… = Bericht. diff 0.9.96..97 = Core.lua, Diag.lua, Dispel.lua, SelfTest.lua, Locales, Version.
+    Selbst gelesen: BS:SupplySoon bündelt im Kampf mit EINEM Zeitgeber (2 s), RunSupplyQueued setzt supplyTimer zurück, Kampfende holt nach – keine
+    Sperre ohne Zeitlimit; ohne C_Timer wartet es aufs Kampfende (supplyDirty). Im Addon KEIN SetCVar (nur im Test als Zähler) – Messung verstellt
+    nichts, wie verlangt. Ursache der 124 ms ehrlich als Verdacht (Speicherbereinigung) gemeldet; neue Messung "Lua-Speicher im längsten Rahmen" belegt
+    es beim nächsten Upload. Nebenbefund Zeilen bei 300 Zeichen abgeschnitten (Ton/Ziel fehlten) – gut gefunden, behoben.
+    Frei für download/ (Entscheid 29.11. 20:35). Spielanleitung PLAKETTE an Nutzer/Offizier weitergegeben.
