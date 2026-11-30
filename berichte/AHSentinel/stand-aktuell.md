@@ -1,8 +1,8 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 14:45 · Version 0.65.471 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 16:20 · Version 0.65.471 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
- lesen; Zweig sicherung). Arbeitskopie /home/claude/AHSentinel (= 0.65.471). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
+ lesen; Zweig sicherung). Arbeitskopie /home/claude/AHSentinel (= 0.65.471 + ENTWURF SN-LB1 in Sniper.lua/TestRoutine/Locales, NICHT freigegeben; Rückweg /tmp/claude-0/ahs471). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
  <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL weder scenarios_new.lua noch run_all.sh ändern. FULL 0.65.471: 477/1 (s10_quality_picker einmal rot, einzeln 5× grün – beobachten); s216 grün.
  Seit 13:57 läuft s10_layout_fill im FULL in allen 10 Sprachen (+10 Läufe).
@@ -11,7 +11,7 @@ Spieldaten Laptop 30.11. 08:04: /tmp/claude-0/lap0804/a (SavedVariables). Eigene
 
 ## Gerade in Arbeit
 - 0.65.471 veröffentlicht (s216-Ursache NoteStackMem behoben), zur Prüfung. 0.65.463–0.65.470 angenommen.
-- AHS-LAY-RU1: vom Supervisor als Testfehler bestätigt (13:57/14:2x).
+- 0.65.471 angenommen (14:54). Inventur Masterplan 16:20: alles ohne Spieldaten Baubare ist gebaut. SN-LB1 als Entwurf (Bericht 16:30), wartet auf Freigabe.
 - SN-ROT3 (HOCH): Nachbau-Befund mit SNIPER-WECHSEL: bei Waren laufen alle Wechsel über PromoteHit (grösster Abstand), "am längsten nicht vorne"
   greift nie (Frische 3 s = ROTATE_S). Spieltest Abend (3 Ziele 3–5 Min.), dann Auswahl-Varianten unter SN-SCHUTZ (s366 ≥ 52, s345 ≥ 8, nicht bereit ≤ 7).
 
