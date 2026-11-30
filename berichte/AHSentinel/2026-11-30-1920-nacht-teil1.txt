@@ -1,0 +1,15 @@
+AHSentinel – Nacht bis 02:00 (Entscheide 19:01/19:03), Teil 1 – zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026 19:20
+
+1) Entscheide 19:01 (weiter bis 02:00) und 19:03 (SN-SCHUTZ verschärft) gelesen. Rückweg bereit: Sniper.lua, UI_Sniper.lua, Watcher.lua,
+   UI_Watcher.lua von 0.65.472 als Kopie in /tmp/claude-0/rueckweg472/ (Arbeitskopie Sniper.lua = 0.65.472, cmp geprüft). Keine Sniper-Änderung geplant
+   bis zur Spielzeile SNIPER-WECHSEL + Freigabe; Variante (a) dann als EIGENE Version mit s393, nichts anderes darin.
+2) Masterplan 3.4 "Testbericht MARKT-KERN vollständig" geprüft und mit Test abgesichert (nur Test, Code-Repo tests/wowsim, auf origin/main):
+   s394: je Weg Treffer + Brier gegen Grundlinie (mit 12 Fällen), Weg ohne Fälle "noch keine Fälle", Fälle je Tag eigen/Markt/Gilde, Datenstufe "alle
+   Spieler", geeichter Anteil je Gruppe mit n für alle 9 Gruppen – 6/6 grün. Kein Addon-Code nötig (Kern.lua 395/501/518/529 deckt alles ab).
+3) Schritt 6 Vorbereitung 0.66.0 (OHNE Veröffentlichung): Bedingungsliste und CHANGELOG-Entwurf liegen in /tmp/claude-0/rel/066/ (bedingungen.txt,
+   changelog-entwurf.md). Plan: 0.66.0 = nur Versionsnummer + CHANGELOG + eigener Bericht mit MARKT-KERN-Auszug, erst nach Abnahme-Runde und
+   Schritt 2 im Spiel; nur abgenommene Punkte im Text.
+4) ZEITKRITISCH aus dem Masterplan (Raid 9.12., Hinweis ab 4.12.): "Vorräte vor Raid-Abenden" ist gebaut (RaidSupply.lua, T847, Phase 8 Punkt 3) –
+   nichts offen; im Spiel ab 4.12. sichtbar, wenn ein Termin im RaidMaster steht.
+Nächster Punkt: Hinweise aus den heutigen Prüfungen nachgehen (Kontrollgänge 30.11.: offene "Verdacht, zu messen"-Punkte) und eigene Funde mit Beleg.
