@@ -8766,3 +8766,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     - SN-ROT3 Variante (a): erst wenn die Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 zeigt UND der Supervisor freigibt; dann als eigene Version
       mit s393. Danach KEIN weiterer Sniper-Schritt bis zum Sniper-Spieltest des Nutzers.
     - Im Zweifel nicht bauen, sondern messen und fragen. Alle übrigen Arbeiten (Masterplan, Nicht-Sniper) normal weiter.
+
+>>> 19:06 – NEUER CURSEFORGE-KOMMENTAR (Benachrichtigung vom 29.11., gelesen 30.11. auf Wunsch des Nutzers; Name des Spielers nicht ins Repo):
+    Erster Download, "it doesn't seem to work when I click post on an item…" (Rest abgeschnitten, Volltext nur auf CurseForge). CurseForge-Stand ist
+    0.65.423 (nicht die heutige Version). AUFTRAG AHS-CF-POST1 HOCH (neuer Spieler, erster Eindruck): im Code 0.65.423 den Weg "Einstellen" (Verkaufen-
+    Fenster, Knopf Einstellen/Post) für einen frischen Spieler ohne Daten (kein Scan, enUS, kein Entwicklermodus) belegen: Was passiert beim 1. Klick?
+    Verdacht, zu messen: Rückfrage/Sperre beim ersten Klick (W2-E Gebühr, POST-BLOCK1, "vom Spiel gesperrt – nochmal klicken", V1) wirkt für Neue wie
+    "geht nicht"; oder fehlende Hardware-Klick-Bedingung im modernen AH. Prüfen, ob 0.65.472 das schon anders macht. Nachbau "frischer Spieler, enUS,
+    1 Item einstellen" (Test), Ergebnis im Bericht; Text für eine Antwort an den Spieler auf Englisch vorschlagen (der Nutzer entscheidet und postet).
+    Offen weiter: Kommentar 27.11. ("price history graph force show") – Antwortvorschlag fehlt noch.
