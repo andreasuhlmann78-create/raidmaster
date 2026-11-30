@@ -1,7 +1,7 @@
 # Stand Supervisor – 30.11.2026 06:35
 
 ## Gerade in Arbeit
-- Morgen 30.11.: AHS 0.65.452–460 geprüft und angenommen (06:50). Entscheid 06:31 Unterbieten-Knopf weg (AHS-UC1).
+- Morgen 30.11.: AHS 0.65.452–460 geprüft und angenommen (06:35). Entscheid 06:31 Unterbieten-Knopf weg (AHS-UC1).
 
 ## Nächste Schritte (Reihenfolge)
 1. AHS: AHS-UC1, Hinweise BH-REN2b/EIG1b (niedrig), s59/s8 Erwartung (AHS klärt).

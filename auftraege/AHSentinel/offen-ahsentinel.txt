@@ -8424,7 +8424,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     bleibt. db.seller.undercut nicht mehr lesen, alte SavedVariables dürfen nicht stören. Locales/CHANGELOG EN/DE. Test s2_undercut_modes neu
     (kein Knopf; Klick auf Angebot = V1). Keine Sniper-Datei. Beleg im Bericht: grep, dass "undercut"-Modus nirgends mehr gelesen wird.
 
->>> PRÜFUNG 30.11. 06:50 – AHS 0.65.452 bis 0.65.460 (Nachtarbeit): Supervisor ANGENOMMEN (Code), addon_check 0.65.460 OK (0 WARNUNG).
+>>> PRÜFUNG 30.11. 06:35 – AHS 0.65.452 bis 0.65.460 (Nachtarbeit): Supervisor ANGENOMMEN (Code), addon_check 0.65.460 OK (0 WARNUNG).
     SN-SCHUTZ: diff 0.65.451..460 – Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, SniperTest.lua UNVERÄNDERT (Entscheid 20:39 eingehalten).
     Nachbau selbst gelaufen (Tests Stand 91ae9d0 gegen Zip 0.65.460): s377, s378, s374, s375, s376, s6_batch, s380, s43, s366, s294, s11 – alle PASS.
     - 0.65.452 T126: Bereinigungs-Bilder getrennt, Warnung ab 40 ms im Text. Frage "Warnung rot machen?": NEIN – Text genügt (Bereinigung macht der
