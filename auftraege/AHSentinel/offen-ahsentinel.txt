@@ -8517,3 +8517,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       − 42s29 = −27s24. Bogenschützen-Langbogen 5 × 2 + 1 × 1 = 11; Box 8s30 + 3s33 + 39 = 12s02 − 60 − 1 (Einzahlungsrisiko) = 11s41 − 40s59 = −29s18.
       Kleiner roter Beutel 26 × 1 = 26.
     TT-TXT2 bestätigt (Kleiner roter Beutel "Gewinn: +1 / Stück · Händler: 2s50" gegen "Beim Händler: Gewinn +9" beim Umhang).
+
+>>> PRÜFUNG 30.11. 07:25 – AHS 0.65.461 (AHS-SN-ROT2 Nachtrag, nur Messung SNIPER-VORNE): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG).
+    SN-SCHUTZ geprüft: diff 0.65.460..461 = nur Sniper.lua (Sn:NoteFront, Sn:VorneLog, Konstante VORNE_GAP_S) + Version/CHANGELOG. Zeile für Zeile
+    gelesen: frontLast/frontKey/frontSince werden wie in 0.65.460 gesetzt -> Auswahl unverändert; neu nur Zählung (Pause > 5 s, Kauf, Treffer-Zeit);
+    hitQueue ist auf Modulebene angelegt, ResultFresh vor NoteFront definiert -> kein nil-Fehler. Nachbau selbst gelaufen (Tests origin/main gegen Zip
+    0.65.461): s366, s381, s360, s345, s351 PASS.
+    Verworfen a) gleitende Auswahl und b) Halt ab Wechsel: RICHTIG (weniger Käufe 49/46 statt 52 = Rückschritt, SN-SCHUTZ Regel 4). Verdacht Halt damit
+    im Nachbau widerlegt; im Spiel bleibt er offen bis zur neuen SNIPER-VORNE-Zeile.
+    Antwort auf die Frage: JA, Auswahl erst nach dem Spieltest mit 0.65.461 ändern (3 Ziele mit Treffern, 3 Min., Zeilen SNIPER-VORNE "Suchzeit/Treffer/
+    Pause"; fair = Anteil vorne ≈ Anteil der Treffer-Zeit, ±10). NICHT warten: weiter mit AHS-UC1, dann TT-VEN2, MKT-WID2 (3) Tooltip, MU3-1.
+    download/ und CurseForge: 0.65.461 erst nach diesem Sniper-Spieltest (Sniper-Datei geändert).
+    Spieltest des Nutzers läuft (Schritte 1–5 oben); Testroutine 0.65.460 lief im Hintergrund – Ergebnis kommt mit dem nächsten Hochladen.
