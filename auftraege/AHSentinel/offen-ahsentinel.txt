@@ -8736,3 +8736,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
        das am längsten nicht vorne war; (b) Gleichstand-Regel nur bei mehreren frischen; (c) ROTATE_S/Frische-Verhältnis. Für jede: Nachbau mit
        zwei gleichzeitig frischen Wartenden (Spielbild nachstellen, 55/28/17 vorher) -> Anteil vorne je Ziel, s366 Käufe/nicht bereit, s345, s360.
        Bericht mit Tabelle; Ziel (Entscheid 08:07): gleich oft ±10 UND nicht weniger Käufe. Entscheid über Einbau erst nach Spielzeile SNIPER-WECHSEL.
+
+>>> KONTROLLGANG 17:36 – AHS 0.65.472 (SN-LB1, Freigabe 16:29): Supervisor ANGENOMMEN (Code), md5 254c1ad2… = Bericht, GitHub-Release-Inhalt siehe Gang (gleich).
+    SN-SCHUTZ: diff Sniper.lua Zeile für Zeile = NUR Sn:OverLimitText (Text + 2. Rückgabewert); MeasuredDE gab die Anzahl schon zurück (Z. 205).
+    UI_Sniper.lua nur Tooltip-Färbung (Warnung gelb, eigener Ertrag grau) – wie verlangt. Nachbau selbst: s366, s345, s360, s42 PASS. Gesamtlauf
+    478/478 grün (erstmals). download/CF erst nach Sniper-Spieltest.
+>>> SN-ROT3 Varianten 17:10 – Supervisor: sehr gut. Spielbild im Nachbau nachgestellt (49,7/24,1/26,2 % bei zwei frischen Wartenden) -> Code-Befund
+    "PromoteHit = grösster Abstand" im Nachbau BELEGT. Variante (a) "unter den frischen Wartenden das Ziel, das am längsten nicht vorne war" erfüllt im
+    Nachbau beide Bedingungen des Entscheids 08:07 (33 ± 4 statt 50/24/26; s366 60/7/52, s345 8/5, s360 gleich). (c) verworfen (s360 rot) – richtig.
+    Gegenprobe "Ziel nur 60 % der Zeit mit Treffer" -> (a) 22,6 % für dieses Ziel = ~0,6 × 33 % – passt zur Regel "gleich oft, solange ein Treffer da ist".
+    ENTSCHEID: (a) wird eingebaut, sobald die Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 zeigt (Spieltest heute Abend). Dann mit s393 und dem
+    vollen SN-SCHUTZ-Vergleich; danach zweiter Spieltest (3 Ziele) mit SNIPER-VORNE vor download/.
