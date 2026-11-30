@@ -1,23 +1,21 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 12:00 · Version 0.65.467 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 12:45 · Version 0.65.468 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung). Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt>
  "<Text>" "<Berichtsdatei>" (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
-Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern. FULL 0.65.467: 464/1 (nur s216) -> fail467.txt.
+Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern. FULL 0.65.468: 466/1 (nur s216) -> fail468.txt.
 Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpacken, diff -rq). Im Bericht IMMER md5 der Zip angeben.
 Spieldaten Laptop 30.11. 08:04: /tmp/claude-0/lap0804/a (SavedVariables). Eigene-Daten-Skript MU3-1: /tmp/claude-0/mu31/sde.lua.
 
 ## Gerade in Arbeit
-- 0.65.467 veröffentlicht (T459 Messung je Herkunft), zur Prüfung. 0.65.466 angenommen (11:3x, Hinweis wReason zurückgenommen).
-- Arbeitskopie 0.65.468 (ungetestet): R1–R7 Teil 1 (UI_Main: Spielereignisse -> RefreshLater("spiel"), R3 Sniper/Wächter aus, R4 Fokus/Tooltip/
-  Serie warten max. 30 s, R6 "Stand hh:mm" in der Statuszeile, Locale "Stand %s" 10×). Test /tmp/claude-0/s390_test.lua. R5 (Laden mit Zeitlimit) offen.
+- 0.65.468 veröffentlicht (R1–R7: Reiter aktualisieren sich selbst; R6b im AH-Fenster offen), zur Prüfung. 0.65.467 angenommen.
 - SN-ROT3 (HOCH): Nachbau-Befund mit SNIPER-WECHSEL: bei Waren laufen alle Wechsel über PromoteHit (grösster Abstand), "am längsten nicht vorne"
   greift nie (Frische 3 s = ROTATE_S). Spieltest Abend (3 Ziele 3–5 Min.), dann Auswahl-Varianten unter SN-SCHUTZ (s366 ≥ 52, s345 ≥ 8, nicht bereit ≤ 7).
 
 ## Nächste Schritte (Reihenfolge Entscheid 08:10)
-1. R1–R7 fertig (Teil 1 testen, R5), dann T459-Verursacher nach Spiel-Messung; SP1 (d) Spiel; SN-LAG2 erst unter SN-SCHUTZ.
-2. Schritt 2b Rest ohne Sniper-Dateien (SN-LB1 ist Sniper-Text -> mit dem nächsten Sniper-Schritt), dann R1–R7 (Reiter aktualisieren sich selbst).
+1. Masterplan weiter: Abnahme-Runde vorbereiten (Prüfliste je Punkt), T459-Verursacher nach Spiel-Messung; SP1 (d) Spiel; SN-LAG2/SN-LB1 erst unter SN-SCHUTZ.
+2. R6b (Stand hh:mm im AH-Fenster) nach Platz-Prüfung; Scroll/Auswahl beim Neuaufbau im Spiel bestätigen.
 3. T126b: Schritt in "Heute tun" verkleinern, sobald der Spiel-Lauf die Stelle nennt.
 
 ## Offen beim Nutzer

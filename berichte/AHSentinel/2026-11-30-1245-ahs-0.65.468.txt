@@ -1,0 +1,26 @@
+AHSentinel 0.65.468 – Masterplan 4.5 R1–R7 "alle Reiter aktualisieren sich selbst" (Auftrag 21.11. 09:21/15:50) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert (R3: Sniper/Wächter bekommen keine neuen Auslöser). Sniper-Satz: 47 von 47 Sniper-Szenarien PASS.
+Geändert: UI_Main.lua (RefreshLater mit Grund, R4-Sperre, R6 Stand, Ereignis-Rahmen), UI_Auctions.lua (R5), 10 Locales (2 Texte), Version, CHANGELOG
+EN/DE; Tests s390, s391.
+
+R1 Spielereignisse OWNED_AUCTIONS_UPDATED, AUCTION_HOUSE_AUCTION_CREATED, MAIL_INBOX_UPDATE, BAG_UPDATE_DELAYED, PLAYER_MONEY,
+   COMMODITY_PURCHASE_SUCCEEDED und die eigenen LEDGER_CHANGED (Verkauf/Kauf gebucht, "Käufer gefunden") und SELLER_CHANGED (Preisprüfung, eigene
+   Auktionen gelesen) -> UI:RefreshLater("spiel"). Derselbe Weg wie bisher (Aufgabe ui-refresh, nur sichtbarer Reiter, höchstens 1× je Sekunde, in
+   Portionen) – kein eigener Zeitgeber, keine Dauer-Abfrage.
+R2 Nur der sichtbare Reiter (tab.id == activeTab) über sein panel:Refresh (baut den sichtbaren Unterreiter); beim Öffnen wie bisher frisch.
+R3 UI.NO_GAME_REFRESH = { sniper, watcher }: Grund "spiel" setzt dort nichts (Drossel RefreshAuto unverändert); DATA_CHANGED wie bisher.
+R4 UI:RefreshBlocked(): Eingabefeld im Fenster mit Fokus, Tooltip mit Besitzer im Fenster, laufende Verkaufs-Serie (Reiter Verkaufen) -> Neuaufbau
+   wartet; Zeitlimit REFRESH_DEFER_MAX = 30 s (keine Sperre ohne Zeitlimit), danach wie bisher (Felder mit Fokus schützen die Reiter selbst).
+   Scroll/Auswahl/Seite: an panel:Refresh nichts geändert; dass alle Reiter sie beim Neuaufbau behalten, ist NICHT einzeln geprüft – Verdacht, zu
+   messen (Spieltest: in Buchhaltung/Meine Auktionen scrollen, Gold ändern, Position bleibt?).
+R5 Meine Auktionen: "Eigene Auktionen werden geladen …" verschwindet, sobald die Liste nach der Abfrage da ist (Se.ownedTime ≥ Se.ownedQueried);
+   ohne Antwort nach OWNED_WAIT_S = 10 s "Keine Antwort vom Server – bitte „Aktualisieren“ klicken." (Knopf bleibt). Ein einmaliger C_Timer
+   nach dem Klick sieht nach Ablauf nach (kein Abfragen).
+R6 "Stand hh:mm" je Reiter (UI.standAt, gesetzt nach jedem Neuaufbau) in der Statuszeile des eigenen Fensters. Im Auktionshaus-Fenster gibt es
+   keine Statuszeile – dort NICHT eingebaut (Platz/Überlappung erst mit T750 prüfen) -> offen als R6b, Vorschlag: rechts neben dem Reiter-Titel.
+R7 20 Ereignisse in 1 s -> 1 Neuaufbau (s390); Neuaufbau bleibt in Portionen (T126-Takt unverändert).
+Tests: s390 (20 -> 1, Stand, Fokus wartet, Fokus weg -> nachgeholt, Zeitlimit 30 s, Sniper keiner, Fenster zu keiner, Statuszeile eigenes Fenster),
+   s391 (geladen -> weg mit Antwort ohne Klick; ohne Antwort Hinweis nach 10 s; Knopf bleibt). Dazu s366 (52/60, nicht bereit 7) und s10_layout_fill.
+TESTS: FULL 467 Szenarien: 466 PASS, 1 rot (s216_feed_memory – CPU-Zeit, bekannt); neu s390, s391 PASS. addon_check: AHSentinel-0.65.468.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: f5a05f867436f5d9407714d7b9e1fb7a.
