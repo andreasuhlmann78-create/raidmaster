@@ -1,12 +1,12 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 05:54 · Version 0.65.460 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 06:26 · Version 0.65.460 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.460: 446/10 -> fail460.txt; FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.460 mit Tests von 06:40: 452/4 -> fail460b.txt; FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Sniper-Dateien: ab 30.11. nur unter SN-SCHUTZ. Geparkt: /tmp/claude-0/park_sn446/ (ROT2-Nachtrag), /tmp/claude-0/halt1 (Halt ab Wechsel),
@@ -18,11 +18,11 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT 
 - 0.65.458 veröffentlicht: MKT-WID2 (3) Tooltip deckend (UI:OpaqueTooltip, Farbe zurück beim Verbergen), Messzeile EINKAUF-VARIANTE
   (SN-FIND1 Punkt 4, wartet auf Spieldaten). MKT-WID2 "2x": in 0.65.429 alle Wege mit Gold-Grenze -> Ursache offen, Verdacht zu messen.
 - 0.65.459 veröffentlicht: AHS-SER1 Serie überspringt bei Warnschutz (blieb stehen). Rote Tests 24 -> 15 (9 belegt, Tests angepasst).
-- 0.65.460 veröffentlicht: T1009 legte echtes db.diag an (s294 belegt), s241 ×4 (T750 Tooltip-Teile) nur Test. Rot jetzt 10:
-  [D] V1/F2 s2_undercut_modes, s2_vendor_warning, s12, s95, s215, s314, s79; s59/s8_de_learn offen; s216 (CPU-Zeit).
+- 0.65.460 veröffentlicht: T1009 legte echtes db.diag an (s294 belegt). Danach nur Tests (V1/V1c/W2-E/TT3): Rot jetzt 4 –
+  s2_undercut_modes (Frage Unterbieten-Knopf im Repo, Vorschlag a: Knopf entfernen), s59/s8_de_learn (Erwartung offen), s216 (CPU-Zeit).
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. [D]-Tests: gültige Erwartung je Fall aus entscheide.md (V1 21.11., F2) belegen; dann ab Tag SN-SCHUTZ-Punkte (geparkt). Messhilfe /tmp/claude-0/runv.lua (zeigt jede Prüfung).
+1. Antworten des Supervisors abwarten (Eigenbedarf-Abweichung b, Unterbieten-Knopf) – nicht blockierend; dann ab Tag SN-SCHUTZ-Punkte (geparkt). Messhilfe /tmp/claude-0/runv.lua (zeigt jede Prüfung).
 2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
