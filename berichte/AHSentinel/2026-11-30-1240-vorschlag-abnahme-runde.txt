@@ -1,0 +1,19 @@
+AHSentinel – Vorschlag Abnahme-Runde (Masterplan Schritt 5 "Abnahme-Runde mit dem Nutzer, Prüfliste je Punkt OK/nicht OK") – zur Freigabe
+Projekt-Sitzung AHSentinel, 30.11.2026 12:40
+
+Stand: Masterplan Schritt 2b ohne Sniper-Dateien erledigt (Rest SN-LB1 = Sniper-Text, mit dem nächsten Sniper-Schritt), 4.5 R1–R7 in 0.65.468.
+Nächster Plan-Schritt ist die Abnahme-Runde. Die Prüfliste im Spiel (Pruefliste.lua, nur Entwicklermodus) hat heute 7 Punkte (Platz bis 14).
+Vorschlag: 7 neue Punkte, je mit Text nach Abschnitt B (Wo / Schritte / was du siehst / Kosten), since = nächste Version; automatisch
+prüfbares bleibt in "/ahs testroutine alles".
+ 1. REITER-SELBST (R1–R7, 0.65.468): Buchhaltung offen, beim Händler etwas kaufen/verkaufen -> Zahlen ändern sich ohne Klick, unten
+    "Stand hh:mm" neu; dabei in der Liste nach unten scrollen -> Position bleibt. Kein Gold nötig (Händler-Rückkauf).
+ 2. MEINE-AUKT (R5): Verkaufen > Meine Auktionen, "Aktualisieren" -> "Eigene Auktionen werden geladen …" verschwindet von allein.
+ 3. POST-ALLES (Masterplan 4.3, 0.65.362): am Briefkasten "Alles abholen" -> alle Briefe weg, Chat je Brief eine Zeile + Summe.
+ 4. TB181-4 (4.2): Meine Auktionen mit Preis "?" -> "Nächste unterbotene abbrechen" grau, Tooltip "Preise werden noch geprüft".
+ 5. TT-DE2 (5.1): Berufsfenster offen, Maus auf ein herstellbares entzauberbares Item -> "Herstellkosten (Rezept)".
+ 6. MEIN-LAGER (5.2 MR2): Markt > "Mein Lager" -> Liste der eigenen Waren mit Empfehlung.
+ 7. VOLLSCAN-2X (T459 + SP1 d): zwei Schnell-Vollscans hintereinander, dann /ahs protokoll VOLLSCAN -> Zeile "ausserhalb von Aufgaben … (davon …)"
+    und "bleibend … (bereinigt)".
+ Nicht als Punkt (Messung im Protokoll, Abend): SNIPER-WECHSEL (3 Ziele 3–5 Min.), CSV-ZEIT, UI-CLEAN ("/ahs testroutine ui").
+Frage an die Prüf-Sitzung: so freigeben (dann baue ich die 7 Punkte mit Test T880-Zeilenprüfung), oder andere Auswahl/Reihenfolge?
+Bis zur Antwort arbeite ich weiter: R6b (Stand im AH-Fenster) mit Platz-Prüfung, dann T126b sobald die Spielzeile da ist.
