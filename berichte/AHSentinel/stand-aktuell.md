@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 08:45 · Version 0.65.463 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 08:42 · Version 0.65.463 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
@@ -13,10 +13,7 @@ Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT 
   /tmp/claude-0/pre1 (PRE1 + UX3), Tests park_sn446/scen_s363_s364.lua.
 - 0.65.446–462 ANGENOMMEN; 0.65.463 veröffentlicht (TT-VEN2, TT-TXT2), zur Prüfung; Release-Inhalt gegen Zip belegen.
 - Arbeitskopie für 0.65.464 (ungetestet): T560/T1046 (nur Tests), T72 (chaincraft-Beschriftung, Test /tmp/claude-0/s385_test.lua), T908 (Messzeile CSV-ZEIT).
-- SN-ROT3 (HOCH): Zwischenstand im Repo (berichte 30.11. sn-rot3-zwischenstand). Szenario /tmp/claude-0/rot3/scenarios_with_rot3.lua (zz_rot3,
-  ROT3_FLAP/ROT3_DELAY/ROT3_T). Spiel: Takt 2,15 s (Halt 1,8–2,0), vorne 2592 55 / 4338 28 / 2589 17. Nachbau: B≈C, 2589 klein nur mit FLAP.
-  Wichtig: Waren-Treffer frisch nur 3 s (RESULT_FRESH_COMMODITY) -> beim Wechsel (≥ ROTATE_S 3 s, Ende einer Suche) nur neue + vorige Suche
-  Kandidat. Verdacht: kurze Suche ohne Treffer (2589 ohne Halt) verschiebt die Phase -> B/C ungleich. Daten Laptop 08:04: /tmp/claude-0/lap0804/a.
+- SN-ROT3 (HOCH): Nachbau-Szenario /tmp/claude-0/rot3/zz_rot3.lua (Spielbild 55/28/17 nachstellen), dann Auswahl suchen (gleich oft, s366 ≥ 52).
 - 0.65.456 veröffentlicht: REN2 Punkt 2 (Anteil "de" je Posten p.dn/p.dk, auch "mix"), Test s377.
 - 0.65.457 veröffentlicht: PS-EIG1 Eigenbedarf als Anteil je Posten p.oq/p.oc (Abweichung von b): statt Art "own"), Le:PurchaseZweck
   liest Sniper-Ziel (Sniper.lua unverändert), Test s378. Antwort des Supervisors zur Abweichung abwarten, nicht blockierend.

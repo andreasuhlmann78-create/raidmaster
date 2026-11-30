@@ -1,0 +1,23 @@
+AHSentinel 0.65.464 – AHS-T560, AHS-T1046 (nur Tests), AHS-T72, AHS-T908 (Messzeile) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert (T560/T1046 ändern nur TestRoutine.lua, Sniper-Code wie Auftrag nicht).
+Geändert: TestRoutine.lua, Today.lua, AHAnalyzerPro.lua. Sniper-Satz: 46 von 46 Sniper-Szenarien PASS.
+
+1) AHS-T560 (NIEDRIG, Testfehler bestätigt 07:47): WithSB legt A.QueryReady fest (zurückgesetzt); Gegenprobe im selben Test "Server nicht bereit ->
+   Käufe 0". Ergebnistext: "… · Server nicht bereit: Käufe 0". Nachbau Testroutine ganz: T560 PASS.
+2) AHS-T1046 (NIEDRIG): Test legt Sn.IsReagent = false fest (Leinenstoff ist im Spiel Rezept-Zutat -> SN-B3 bewusst ohne Achtung-Zeile), zurückgesetzt.
+   Addon-Verhalten unverändert. Nachbau: T1046 PASS.
+3) AHS-T72 (MITTEL): "kein Knopf für: Stelle 2x Seidenstoffballen her" – belegt im Code (Today.lua T:Label): Herstell-Arten craft (Schritt-Text/
+   Herstellen) und owncraft (Zutaten) haben eine Beschriftung, nur "chaincraft" (Comfort.lua, Herstellen aus der Kette, ohne Aktion) nicht -> SelfTest
+   T72 "kein Knopf". Die Zeile erscheint nur, wenn die Figur das Rezept kennt (Ke:Recipes = Cr:KnownRecipes) und die Zutaten in den Taschen hat
+   (n aus den Taschen, Comfort.lua K:ChainUse) -> keine Zeile ohne Rezept. Regel: wie owncraft ohne fehlende Zutaten "Alles da - herstellen", inaktiv.
+   Test s385 (Beschriftung, inaktiv, Gegenprobe owncraft gleich).
+4) AHS-T908 (MITTEL): Testbericht 07:47 "längster Schritt 27.4 ms bis Ende csv:export" = letzter Schritt der Aufgabe = ShowCSV (Fenster, Text setzen,
+   nach YieldNow). Verdacht, zu messen: SetText von ~1 MB im Bearbeitungsfeld. Messzeile CSV-ZEIT einmal je Export: Items, KB, Liste, Sortieren
+   (samt Pausen), längste Format-Portion, Zusammenfügen (table.concat), Fenster – ab dem nächsten Export im Spiel belegt. Noch keine Änderung am
+   Ablauf (Fenster-Text lässt sich nicht in Portionen setzen; Vorschlag nach der Messung). Nachbau T908 PASS (1,8 ms, kleine Daten).
+5) AHS-T750c: Testbericht 07:47 (testberichte/…1796021482…) schneidet die Liste der 15 Stellen ab ("Überfüllt: 28 · Fens…") – bitte die vollständige
+   Zeile T750 (oder Bild) liefern; ohne sie kann ich die 15 Stellen nicht einzeln belegen.
+6) AHS-SN-ROT3: Zwischenstand und Nachbau-Varianten in berichte/AHSentinel/*sn-rot3-zwischenstand.txt; Vorschlag Messzeile SNIPER-WECHSEL zur Freigabe.
+TESTS: FULL 461 Szenarien: 458 PASS, 3 rot (s59_tooltip_variant_a, s8_de_learn, s216_feed_memory – dieselben wie 0.65.463, keine neuen). addon_check: AHSentinel-0.65.464.zip: OK (kein FEHLER).
