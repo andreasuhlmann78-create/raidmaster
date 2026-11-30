@@ -65,3 +65,22 @@ SN-SCHUTZ: berührt NEIN.
 
 TESTS: s395/s395b PASS (enUS + deDE, auf 0.65.423 und 0.65.472). Keine neue Version, keine Zip.
 Umgesetzt, zur Prüfung.
+
+NACHTRAG 19:50 – Nachbau altes Auktionshaus (P3) steht (ahanalyzerpro 68f69cc, nur Tests)
+   - tests/wowsim: SIM_LEGACY=1 bildet den alten Client nach (ohne C_AuctionHouse.SendBrowseQuery -> LegacyAH.lua aktiv). Nachgebaut:
+     - QueryAuctionItems / GetAuctionItemInfo, 50 je Seite, mit Drossel
+     - Zeiger + ClickAuctionSellItemButton (Verkaufsfeld), GetAuctionSellItemInfo
+     - PostAuction (nur bei Klick, sonst Fehler wie im Spiel), CalculateAuctionDeposit
+     - ERR_AUCTION_STARTED je Auktion, eigene Auktionen (owner)
+   - s395 im alten AH (0.65.423 und 0.65.472, enUS): A.AH_LEGACY = true. Der 1. Klick stellt jedes Mal ein.
+     Aufrufe: Friedensblume Stapel 20 x 3, Testgegenstand 1 x 1, Eisenerz 15 x 1 (je Klick genau ein PostAuction).
+   - s395b im alten AH ohne Forever: wie im neuen AH. Ohne Angebot kommt "Please enter a price", das grüne Item stellt beim 1. Klick ein
+     (geschätzte Gebühr "approx. 7s50" < 10 %).
+   - Gesamtlauf: run_all.sh fährt s395 und s395b zusätzlich mit SIM_LEGACY=1 und enUS (Name mit "#altesAH").
+   Ergebnis P3: Auch im nachgebauten alten AH stellt der 1. Klick ein. Weiter ein Verdacht bleiben nur Eigenheiten des echten Clients,
+   die der Nachbau nicht kennt:
+     - Sperrt Classic Era PostAuction?
+     - Braucht ClickAuctionSellItemButton den Blizzard-Reiter "Auktionen"?
+   Das belegt nur ein Spieltest auf Classic Era/Anniversary oder die Meldung des Spielers.
+   Nebenbefund (kein Fehler): bekannte Szenarien im alten AH weichen erwartbar ab (Gebühr "approx.", 3 Stapel = 3 Auktionen).
+   s2_vendor_warning fragt dort nicht nach, weil die geschätzte Gebühr anders ist.
