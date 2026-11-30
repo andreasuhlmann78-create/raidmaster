@@ -58,3 +58,16 @@ NACHTRAG – Nachbau altes AH erweitert (ahanalyzerpro 7a56ea5, nur Tests)
      - s12_bid_deals (Gebot weit unter Wert gemerkt, Profit-Ansicht Gebote)
      Alle drei laufen jetzt im Gesamtlauf auch mit SIM_LEGACY=1.
    - s10_buy_item im alten AH: Gebot abgeben jetzt grün. Rot bleibt nur "gekauft" in den Taschen, weil die Ware im Classic-Client per Post kommt (Nachbau).
+
+NACHTRAG 23:15 – Sniper-Waren und Wächter im alten AH (nur Tests/Messung)
+   - sniper_commodity läuft jetzt auch im alten AH (ahanalyzerpro d6fd66e) und ist grün:
+     - 1 Raste kauft den 10er-Stapel Friedensblume zu 5s je Stück, Kosten genau 50s, Zähler 10.
+     - Danach schaltet sich der Sniper aus, eine 2. Raste kauft nichts mehr.
+   - s9_watcher im alten AH (Messung): Ein einzelnes Eisenerz zu 5s vor teureren Angeboten gilt im neuen AH als "Lockangebot", im alten AH
+     als "kaufbar".
+     Das ist erwartet und kein Fehler. Im neuen AH kauft man Waren nur über die Preisleiter (die Menge zieht teurere Stufen mit). Im alten AH
+     kauft man genau diesen einen Stapel zum angezeigten Preis.
+     Die übrigen roten Punkte von s9_watcher im alten AH:
+     - "Raste kauft": Der Test arbeitet mit Waren-Rasten wie im neuen AH.
+     - "10 Königsblut gekauft": Der Test zählt die Taschen, im alten AH kommt die Ware per Post.
+     Wächter-/Sniper-Dateien nicht angefasst (SN-SCHUTZ).
