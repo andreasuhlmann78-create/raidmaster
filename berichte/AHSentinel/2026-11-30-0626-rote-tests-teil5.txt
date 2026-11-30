@@ -1,0 +1,21 @@
+BERICHT AHSentinel – rote Tests Teil 5 (nur Tests, Code 0.65.460 unverändert) – umgesetzt, zur Prüfung · 30.11.2026
+Projekt-Sitzung AHSentinel.
+
+Ergebnis: FULL mit 0.65.460 und den angepassten Tests 452 PASS / 4 FAIL (morgens 24). Keine neue Rot-Stelle; alle Anpassungen im Repo
+AHAnalyzerPro tests/wowsim (scenarios_new.lua, wowsim.lua). Sniper-Szenarien alle PASS.
+
+Seit 0.65.460 angepasst (Ursache je Fall belegt, Entscheid genannt):
+- s314_t49_silber_rund: Sim:FillMarket legt eigene Angebote des Items an (base 389 × (1 + Rand × 0,05)) – Wert hängt von der Zufallsfolge ab
+  (395 statt 396). Geprüft wird jetzt "kein ganzes Silber"; T49 selbst PASS.
+- s79_silver_test: V1c (Entscheid 21.11. 08:54 "Immer exakt mit Kupfer", Se:SilverOnly = false) – RoundPrice(199) = 199 statt 100.
+- s2_vendor_warning: TT3/G4 (T.history fehlte -> kein Marktwert -> keine Marktwert-Warnung); V1: kein "Trotzdem einstellen", gesperrt wird nur
+  wegen W2-E (Gebühr 22 %) – Test prüft Rückfrage und Knopf "Einstellen".
+- s12_price_guard: V1 – Preisschutz nur Hinweis, erster Klick stellt ein (Gebühren-Rückfrage hier aus, die prüfen s47/s65).
+- s95_ws_guard: WS1/WS2-Fenster durch V1 ersetzt – neu: Hinweis im Fenster, erster Klick stellt ein, kein Fenster, Schlachtzugswarnung bei
+  einem vom Spieler gesetzten Preis unter allen Angeboten (V1a, Se:SetHandPrice).
+- s215_ws_paths: ohne Warnfenster; zu billig stellt beim ersten Klick ein; vom Spiel gesperrt -> "nochmal klicken", nächster Klick stellt ein.
+
+Weiter rot (4):
+- s2_undercut_modes: Frage an Supervisor/Nutzer (Bericht 2026-11-30-*-frage-unterbieten-knopf.txt) – Knopf wirkt nicht auf den V1-Vorschlag.
+- s59_tooltip_variant_a, s8_de_learn: gültige Erwartung aus den Entscheiden offen (wie Supervisor 22:55).
+- s216_feed_memory: CPU-Zeit (längstes Vollscan-Bild Median 11,6 ms gegen Grenze 10 ms im Nachbau) – Umgebung, Verdacht, zu messen.
