@@ -1,0 +1,16 @@
+AHSentinel 0.65.472 – AHS-SN-LB1 (Freigabe 16:29): Text "Max über Lohnt bis" verständlich, eigener Ertrag grau – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt JA (freigegeben 16:29, nur Text). diff Sniper.lua 0.65.471 -> 472: NUR Sn:OverLimitText (Text, dazu 2. Rückgabewert "mit eigenem
+Ertrag"); UI_Sniper.lua: nur die Tooltip-Zeile (Teil nach " – " grau, wenn der eigene Ertrag dasteht, Warnung vorne weiter gelb). Auswahl, Takt,
+Halt, Kauf unverändert. Vorher/nachher (Nachbau): s366 "Rasten 60 · nicht bereit 7 · gekauft 14/19/19 (zusammen 52)" = gleich; s345 Kapuze 8 /
+Stulpen 5, Anzeige 162/135 = gleich; s360 Wort für Wort gleich (950101 35 %, 950102 36 %, 950103 29 %). Sniper-Satz: 47 von 47 Sniper-Szenarien PASS.
+Geändert: Sniper.lua, UI_Sniper.lua, TestRoutine.lua (T833), 10 Locales (2 Texte), Version, CHANGELOG EN/DE.
+
+Texte (Beispiel Kapuze Max 12s, Lohnt bis 10s69, 12/10,69 = 1,1225 -> 12 %):
+ "Max 12s liegt 12 % über Lohnt bis (10s69) – deine 5 Käufe hier brachten +60 %" (Teil nach " – " grau)
+ "Max 12s liegt 12 % über Lohnt bis (10s69) – Käufe darüber bringen zu wenig Gewinn"
+Platzhalter-Reihenfolge (Max, Prozent, Lohnt bis, Anzahl, Ertrag) in allen 10 Sprachen gleich – mit lua string.format je Sprache nachgeprüft.
+T833 (MU1-3) erwartet die neuen Texte (Max 1200 über 1000 = 20 %; 2 Käufe -> zu wenig Gewinn; 3 Käufe -> "deine 3 Käufe hier brachten +2 %").
+download/CurseForge erst nach Sniper-Spieltest (wie angeordnet).
+TESTS: FULL 478 Läufe: 478 PASS, 0 rot (erstmals ganz grün). addon_check: AHSentinel-0.65.472.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: 254c1ad266051d02f9178dd35faf4dc8.
