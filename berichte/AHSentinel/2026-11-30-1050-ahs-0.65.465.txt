@@ -1,0 +1,64 @@
+AHSentinel 0.65.465 – AHS-MU3-1, MU3-2, MU3-3, AHS-T126b (Messung + Regel), AHS-TSK1h (Ursache belegt, Messung repariert), AHS-SN-ROT3 Messzeile SNIPER-WECHSEL, AHS-T750c (UI-CLEAN-Zeilen) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt JA (Sniper.lua, nur Zähler für SNIPER-WECHSEL, freigegeben 09:14). diff Sniper.lua 0.65.464 -> 465: 57 Zeilen, davon EINE
+  entfernte (NoteFront "if k ~= self.frontKey then … end" als Block mit Zähler, gleiche Wirkung); sonst nur neue Zeilen (WechselCount/WechselCands/
+  WechselLog, wReason, wFresh). Auswahl, Takt, Halt, Kauf unverändert. Vorher/nachher (Nachbau): s366 "Rasten 60 · nicht bereit 7 · gekauft 14/19/19
+  (zusammen 52)" = gleich; s345 Kapuze 8 / Stulpen 5, Anzeige 162/135 = gleich; s360 alle Prüfzeilen Wort für Wort gleich (950101 35 %, 950102 36 %,
+  950103 29 %). Sniper-Satz: 47 von 47 Sniper-Szenarien PASS (46 + s388).
+Geändert: Sniper.lua (nur Zähler), MarketCore.lua, Waves.lua, AHAnalyzerPro.lua (Aufgaben-Messung T126), Vollscan.lua, SelfCheck.lua, TestRoutine.lua, CHANGELOG EN/DE.
+
+1) AHS-MU3-1 (Entzauber-Kauftage, Sniper/Wächter):
+   (1) Fehler je Weg gewichtet: MK:AddWeightedErr speichert je gewertetem Fall |Wahrheit − Vorhersage| (gedeckelt 10 × Vorhersage) und die Vorhersage
+       (höchstens LAST Fälle); MK:Quote liefert als 3. Wert Σ|a| / Σp. Alte Tagesquote (Treffer ja/nein) unverändert.
+   (3) Kauftag zählt erst ab SDE_MIN_N = 5 abgeschlossenen Käufen UND Σev ≥ SDE_MIN_EV = 1g; kleinere Tage gehen als Übertrag (db.sdeCarry) zum
+       nächsten Kauftag (Zähler db.sdeCarried). Startwerte = VERDACHT, hier mit eigenen Daten belegt:
+   EIGENE DATEN (Laptop-SavedVariables 30.11. 08:04, Journal, 1025 Entzauber-Käufe Sniper/Wächter, 8 Kauftage; Skript nachgerechnet, Tagesgrenze Zürich):
+     14.11. n 23 ev 26692 rv 22683 -> gewertet 15,0 % · 15.11. n 726 ev 781932 rv 764096 -> 2,3 % · 16.11. n 3 (ev 3210) -> geschlagen
+     20.11. n 7 + Übertrag 3 = 10 (ev 11988, rv 33036) -> 175,6 % · 21.11. n 250 -> 5,3 % · 24.11. n 2 -> geschlagen · 27.11. n 1 -> geschlagen
+     28.11. n 9 + Übertrag 3 = 12 -> 14,8 %.
+     -> bisher 8 Tage gewertet, neu 5 (3 Tage unter der Schwelle zum nächsten Kauftag geschlagen, keiner verloren). Gewichteter Fehler über alle
+        gewerteten Tage 5,4 % (Σ|rv−ev| / Σev). Das bisherige Mittel der Tagesfehler (8 Tage, 2,0 % bis 278,7 %) lag bei 85,8 %.
+     Hinweis (kein Befund): der Tag 20.11. bleibt mit 175,6 % auffällig (rv 25217 auf ev 8778 schon ohne Übertrag) – Verdacht, zu messen: Wahrheit
+     enthält dort Verkäufe zu einem viel höheren Preis als die Vorhersage (Ware gehalten?). Gewichtet trägt er 1,6 der 5,4 Punkte bei (Vorhersage 0,9 % der Summe).
+   Test s386 (T-MU3-1: {726 Käufe 2 %, 1 Kauf 279 %} -> ≤ 3 %, 1-Kauf-Tag allein nicht gewertet, Übertrag gemerkt, Gegenprobe zwei grosse Tage 10,0 %).
+2) AHS-MU3-2 (MA1 zählt nie – zuerst messen): Zähler MK.ma1c geschätzt / bestätigt / davon vor der Vermutung (früh) / abgelaufen / gepaart, Protokoll
+   "MA1" höchstens alle 600 s und nur bei Änderung. Verhalten (wann ein Fall zählt) unverändert. Test s387 (2 3 2 1 2; MA1 zählt 2 Fälle).
+   Nächster Schritt erst mit den Zahlen aus dem Spiel (Verdacht aus dem Code: Wahrheit kommt vor der Vermutung -> wartet bis TRUTH_WAIT).
+3) AHS-MU3-3 (RK6 −5 %/Tag gegen gemessen −0,3 bis −1,7 %/Tag): W:BandFallPerDay(key) aus db.ma4log – neueste Kette des Bands, letzte bis 4
+   Datentage, Fall je Tag = 1 − (Index_letzter / Index_erster)^(1/Tage); steigt -> 0. MK:HoldFactor: Abzug je Tag = min(5 %, gemessener Fall), ohne
+   zwei belegte Datentage 0 %; 4. Rückgabewert = verwendeter Fall. T1053 (neu): Kette −1,5 %/Tag, 2 Tage -> 0,97; ein Datentag -> 1,00; −8 %/Tag ->
+   Obergrenze -> 0,90; früher Sturz, letzte 4 Tage flach -> 1,00; steigend -> 1,00. T807 angepasst (gemessen 8 %/Tag -> 5 %, Erwartung 0,90 wie bisher).
+   Rechnung unabhängig nachgerechnet (lua, ohne Addon): 0,015 / nil / 0,08 / 0 / 0.
+4) AHS-T126b: Im Spiel 07:31 stand "cache:today:10 11 ms" OHNE Stelle – belegt im Code: die Stelle wird nur für Einzelschritte über 8 ms gemerkt
+   (LONG_STEP_MS); das Bild war 11 ms aus mehreren kürzeren Schritten (X5 schätzt den nächsten Schritt aus dem letzten). Darum noch KEINE Änderung an
+   "Heute tun" (Ursache nicht belegt). Neu: während der T126-Messung wird die Stelle schon ab 2 ms gemerkt; T126 nennt je Aufgabe über der Grenze
+   "(Schritt x ms bis Datei:Zeile)". "selftest:Suche nach Namen" ist Arbeit der Testroutine selbst (läuft im normalen Spiel nie) -> zählt nicht
+   mehr, steht als "Arbeit der Testroutine selbst nicht gezählt (längste x ms)" im Ergebnis. Bitte nächsten Lauf "/ahs testroutine server" mit
+   offenem AH – dann belege ich den Schritt in "Heute tun" und verkleinere ihn.
+5) AHS-TSK1h: Ursache des "+156 269 KB (Ende, unsicher)" BELEGT im Code: SC:OnScan vergleicht den Boden (zwei Bereinigungs-Runden, VS:MeasureFloor)
+   nur, wenn VS:FloorWanted() wahr ist – das hing am Prüflisten-Punkt VOLLSCAN, der seit 0.65.305 entfernt ist. Seither wurde ausserhalb der
+   Testroutine NIE bleibend gemessen; alle 5 Werte im Protokoll des Laptops 30.11. 08:04 (+46 197 / +46 874 / +79 049 / +106 402 / +156 269 KB) stehen mit "Ende, unsicher" – = Lua-Speicher
+   VOR der Bereinigung, also mit Abfall – kein bleibender Zuwachs. Jetzt: im Entwicklermodus (nur dort läuft SK1-h) misst jeder Vollscan den Boden
+   (Portionen ≤ 4 ms, Zeitlimit FLOOR_MAX_S); ab dem 2. Vollscan "bleibend … (bereinigt)". Über der Grenze nennt SK1-h die grössten eigenen neuen
+   Posten als "Verdacht, zu messen (neu angelegt, nicht bleibend)". T858 erweitert (Entwicklermodus bleibend / sonst direkt).
+6) AHS-SN-ROT3 Messzeile SNIPER-WECHSEL (Freigabe 09:14): je Minute "Wechsel n (w gewählt wartend, n Suche gewählt, a vorne abgelaufen, p vorne ohne
+   Plan, g nachgerückt nach Abstand (davon aus mehreren), s sonst) · nicht gewechselt · wartend beim Wechsel frisch/abgelaufen · je Ziel hin x
+   (w n a p g s) Halt neu/Wdh". Zähler nur in FinishSearch/PromoteHit/NoteFront (Additionen, eine Schleife über die Warteschlange beim Wechsel).
+   NEU BELEGT im Nachbau (zz_rot3, 3 Waren-Ziele mit Dauertreffer, 125 s): ALLE Wechsel laufen über PromoteHit (g 24 von 24, je aus EINEM wartenden
+   Treffer), keiner über die Auswahl "am längsten nicht vorne" (w 0, n 0). Grund im Code: der vordere Waren-Treffer ist nur 3 s frisch
+   (RESULT_FRESH_COMMODITY), ROTATE_S ist ebenfalls 3 s -> wenn der Wechsel erlaubt wäre, ist der vordere schon abgelaufen, keepHit ist falsch, und
+   PromoteHit setzt den wartenden Treffer mit dem GRÖSSTEN Abstand zum Max nach vorne (Sn:HitGap, anteilig (Max − günstigster) / Max), nicht den am längsten nicht vorne. Im Nachbau ist
+   immer nur einer frisch wartend -> fair (33/33/33). Verdacht, zu messen: im Spiel warten zeitweise ZWEI frisch (dann gewinnt der grössere Abstand –
+   2592 Wollstoff hat 60+ Treffer unter Max) -> 55/28/17. Die Zeile zeigt das direkt ("davon aus mehreren", g je Ziel). Spieltest: 3 Ziele 3–5 Min.
+   Rechenmodell (feste Reihenfolge, Abstand 1,5–3,1 s) und Nachbau: 33/33/33. Test s388 (Zeile nach 1 Min., Summe hin = Wechsel, Gründe ergeben die
+   Wechsel, Halt je Ziel, vorne je Ziel 33 ± 10 %).
+7) AHS-T750c (Kontrollgang 09:48): UIA.LogFindings schreibt jede Befund-Stelle von T750 (ohne "gekürzt (Tooltip)") als Zeile
+   "n/gesamt · Ansicht · Art · Element/Text/Breite" (Text der Befunde wie bisher, z. B. "'Menge' in Zelle (Platz 40 px, Text 52 px)"), höchstens
+   TR.UI_CLEAN_MAX = 40 je Lauf. Belegt im Code: während der Routine schreibt das Protokoll in die Sandbox (Diag Store, TR.running/finishing) – darum
+   vorgemerkt und erst nach dem Abschluss (TR:Finish, finishing = nil) ins ECHTE Protokoll geschrieben (TR:FlushUIClean, 1/n oben). T1054 (neu).
+8) Tests an Entscheide angepasst (keine Code-Abweichung): T887 setzt den gewichteten Fehler (MU3-1: Quote nimmt nur noch errA/errP, alte Einzel-Fehler
+   werden nicht mitgemittelt – zählt neu ab 0.65.465); T832 schaltet die MU3-1-Schwelle im Test aus (MU1-2-Regel; Schwelle prüft s386); s272d: ein
+   normaler Scan misst bleibend jetzt im Entwicklermodus (TSK1h) – Erwartung so, Gegenprobe ohne SK1H_FLOOR.
+   Hinweis zu MU3-1: Nach dem Update steht der Fehler je Weg auf "–", bis neue Fälle gewertet sind (bewusst keine Mischung alt/neu).
+TESTS: FULL 464 Szenarien: 461 PASS, 3 rot (s59_tooltip_variant_a, s8_de_learn, s216_feed_memory – dieselben wie 0.65.464, keine neuen; neu s386, s387, s388 PASS). addon_check: AHSentinel-0.65.465.zip: OK (kein FEHLER). md5 der Zip: e39c2264c71885870051ba8c564c6ff3 (Nachtrag: md5 0.65.464 = 14a4b5ef…, wie vom Supervisor gemessen – im Bericht 464 vergessen).
