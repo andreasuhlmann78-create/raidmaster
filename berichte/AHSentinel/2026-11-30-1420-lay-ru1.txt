@@ -1,0 +1,14 @@
+AHSentinel – AHS-LAY-RU1 (Kontrollgang 13:42): Ursache belegt – Fehler im Layout-NACHBAU, nicht im Addon – Test behoben, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026 14:20
+
+Befund: s10_layout_fill mit SIM_LOCALE=ruRU rot: "AH/watchlist: Button innerhalb (868..938 x 76..100)" = Knopf "Очистить" (Leeren) der Watchlist.
+Ursache BELEGT (tests/wowsim/layout_lib.lua Zeile 17): die Layout-Prüfung schätzte die Breite einer Beschriftung als #text × 6 – #text zählt in Lua
+die UTF-8-BYTES. Kyrillische Zeichen haben 2 Byte -> "Купить <" (8 Zeichen) zählte als 14 -> jede russische Beschriftung doppelt so breit. Das
+Spiel (GetStringWidth) und der Simulator (Sim.TextWidth) zählen Zeichen. Messung im Nachbau mit der echten Zeichenbreite: Zeile der Watchlist
+braucht 857 px von 928 (Beschriftungen 45/50 px) – passt; "Очистить" endet weit innerhalb des Rahmens.
+Behebung (nur Test, kein Addon-Code): layout_lib zählt Zeichen (CJK/Hangul wie Sim.TextWidth × 1,9). Ergebnis s10_layout_fill: alle 10 Sprachen
+PASS (deDE, enUS, frFR, esES, esMX, ptBR, itIT, ruRU, koKR, zhCN, zhTW). GEGENPROBE: ruRU-Beschriftung "Kaufen <" künstlich lang -> s10 wieder rot
+(Speichern 876..976, Leeren 982..1052) – die Prüfung erkennt echte Überstände weiter.
+Dazu wie angeordnet: s10_layout_fill läuft im Gesamtlauf jetzt in allen Sprachen (run_all.sh, Sprach-Schleife).
+Commit im Code-Repo (nur tests/wowsim): "Tests: AHS-LAY-RU1 – Layout-Nachbau zählt Zeichen statt UTF-8-Bytes …", auf origin/main geprüft.
+Keine neue Addon-Version nötig (0.65.470 unverändert).
