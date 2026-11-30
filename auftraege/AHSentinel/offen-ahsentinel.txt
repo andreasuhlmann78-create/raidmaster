@@ -8550,3 +8550,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
        30 627, Nachlauf 29 112, Einlesen 16 811 KB. Eigene Arbeit je Bild höchstens 35 ms (Ziel ≤ 16). MITTEL: "bleibend" sauber messen (nach zwei
        Bereinigungs-Runden, wie Text sagt "nicht gemessen") und Verursacher nennen; Verdacht, nicht Befund.
     Gut: Rechnungen Ketten (5542: 2349 + 180 + 715 = 3244, 4642 − 3244 = 1398 = 43 %) gehen auf; Kaufen je Stufe deckt sich mit Markt-Überwachung (≤ 2 Punkte).
+
+>>> NACHTRAG 07:33 zu T560 (Supervisor, Code selbst durchgesehen – "nicht warten"): wahrscheinliche Ursache BELEGT im Code, Bestätigung im Spiel offen.
+    Sn:OnTriggerInner (Sniper.lua 0.65.461, Block GSL1-1) sendet einen Kauf nur, wenn A:QueryReady() wahr ist; A:QueryReady fragt
+    C_AuctionHouse.IsThrottledMessageSystemReady. WithSB (TestRoutine.lua 17148) ersetzt Buy/GetTarget/Money/IsAHOpen, aber NICHT A.QueryReady.
+    Nach "Ja" gibt es einen Plan -> Prüfung QueryReady -> im Spiel mit geschlossenem AH (Lauf 07:17) vermutlich "nicht bereit" -> Raste still
+    übergangen -> Käufe 0, plan nil. T559 (Abfrage) braucht QueryReady nicht -> grün; passt genau zum Bild. Die Sperre gibt es seit 0.65.382 (auch in
+    0.65.400) -> damals vermutlich AH offen bzw. Server bereit.
+    -> T560 von HOCH auf NIEDRIG (Verdacht TESTFEHLER, kein Sniper-Rückschritt). AUFTRAG AHS-T560: WithSB legt A.QueryReady (und ItemGate, falls nötig)
+       fest und setzt zurück; Gegenprobe "Server nicht bereit -> kein Kauf, Grund im Status". Bestätigung: nächster Lauf "/ahs testroutine server"
+       mit offenem AH muss T560 grün zeigen. Sniper-Code NICHT ändern.
