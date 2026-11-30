@@ -1,0 +1,18 @@
+AHSentinel 0.65.454 – AHS-MKT-WID2 Teil 2 (Kauf-Vorschlag über dem Budget, Preisleiter) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: UI_MarketView.lua, 10 Locales.
+
+AHS-MKT-WID2 (2) "Kaufe 2x Buchband der Schnelligkeit bis 19g83" bei 45g58 Gold (Grenze je Item 10 % = 4g55):
+  Ursache belegt (UI_MarketView.lua MV:BuildFlip): qty = math.max(1, math.min(qty, floor(cap / Preis))) – das math.max(1, …) liess IMMER mindestens
+  1 Stück zu, auch wenn 1 Stück schon über der Grenze lag (Heute in Comfort.lua prüft dagegen d.price × qty ≤ itemCap und hätte die Zeile verworfen).
+  Änderung: ein Stück über der Grenze -> keine Zeile. Test s375 (Gold 45g58: 19g83 -> keine Zeile; 2g -> 2 Stück, 4g ≤ 4g55).
+  OFFEN, ehrlich: Warum im Bild "2x" stand, erklärt der Code nicht (mit math.max(1, …) wäre es 1×) – Verdacht, zu messen (anderer Goldstand zur
+  Rechenzeit? Zeile aus einem älteren Zwischenspeicher?). Nach dieser Änderung entsteht die Zeile bei 19g83 in keinem Fall mehr.
+AHS-MKT-WID2 (1) Rest: Preisleiter "30: 16 · 38: 60 …" -> "30s: 16 St. · 38s: 60 St." (MV:DetailLines, Schlüssel "%s: %d St.").
+Noch offen: (3) durchscheinender Tooltip über der Tabelle (deckender Hintergrund, vgl. LP-UI-AC1).
+TESTS: FULL 0.65.454 (allein): 427 PASS / 24 FAIL – keine neue Rot-Stelle gegen 0.65.453; neu s375 PASS.
+  addon_check AHSentinel-0.65.454.zip: OK (0 WARNUNG).
+Nächste Version (in Kopie gebaut): AHS-PROF-SP1 (2) Seite 2 wiederholt Zeilen (UI:Table GoToPage füllte immer eine volle Seite) + Test s376.
+AHS-PROF-SP1 (1) = SP-MENGE (0.65.447, angenommen). CHAT-PROFIT Zahl 14 vs 22: Verdacht (Chat zählt bei Scan-Ende, Liste beim Öffnen inkl.
+Nachprüfungen danach) – Messzeile folgt.
