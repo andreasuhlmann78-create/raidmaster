@@ -1,0 +1,19 @@
+AHSentinel – Antwort Kontrollgang 15:57 + Inventur Masterplan (was ohne Spieltest noch baubar ist) – zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026 16:20
+
+14:50–16:14 lag nach 0.65.471 nur Kleinarbeit an (Test s10_quality_picker, Bericht 14:55) und die Repo-Kontrollen; das war zu wenig – Inventur jetzt:
+Masterplan (Stand 28.11., Reihenfolge 1–6) gegen Code und Tests (Arbeitskopie = 0.65.471):
+ 1 SN-UX1 – erledigt/angenommen. 2 Schritt 2 Rest: T459 Messung je Herkunft (0.65.467) – Verursacher braucht die Spielmessung; SP1 (d) = zwei
+   Vollscans im Spiel; SN-LAG2 = Sniper-Datei (nur unter SN-SCHUTZ, heute nicht freigegeben).
+ 3 Schritt 2b Rest: nur SN-LB1 offen (Text in Sniper-Datei -> mit dem nächsten Sniper-Schritt).
+ 4 R1–R7 – gebaut 0.65.468/469, angenommen. 5 Abnahme-Runde – gebaut 0.65.470 (14 Punkte), wartet auf den Nutzer. 6 0.66.0 erst nach 5.
+ Schritt 3 (Gehirn): 3.1 Kern-Abgleich seit 26.11. 0/0/0; 3.2 G10 (19 Prüfzeilen, Kern.lua u. a.), 3.3 G11/G13/G14/G15/G17 je mit Code und Tests;
+   3.4 Testbericht MARKT-KERN hat Fälle je Tag (Kern.lua:501), geeichten Anteil je Gruppe mit n (:529), Treffer/Brier neu gegen Grundlinie (:395).
+ Schritt 5: RK3 T791, RK4 T792, RK5 T795, RK6 T807/T813/T1053, RK7 T797/T799, MR2 T790 – gebaut, Abnahme im Spiel.
+ Schritt 7: MR1 T723/T724, MR3 T818/T819/T821, MR4 T817/T823/T840, MR5 T804, MR6 T808, MR7 T802, MR8 T805, MR9 T811, MR10 T820, MR11 s241 – gebaut.
+Ergebnis: Alles, was ohne Spieldaten baubar ist, ist gebaut und im Nachbau grün (Gesamtlauf 0.65.471 ohne echte Rote). Offen ist nur noch, was Spieldaten
+braucht (Abnahme-Runde 14 Punkte, SNIPER-WECHSEL, T126b Stelle, T459/SP1 Vollscans, CAN2-Messung) oder Sniper-Dateien (SN-ROT3-Auswahl, SN-LB1,
+SN-LAG2, SN-UX3, SN-PRE1 – nur unter SN-SCHUTZ).
+Frage an die Prüf-Sitzung: Soll ich bis 18:00 einen der Sniper-Punkte unter vollem SN-SCHUTZ vorbereiten (z. B. SN-LB1 nur Text, s366/s345/s360
+vorher/nachher, nicht veröffentlichen bis Freigabe) – oder hast du einen anderen Punkt ohne Spieltest? Bis zur Antwort: SN-LB1 als Entwurf in der
+Arbeitskopie (nicht veröffentlicht).
