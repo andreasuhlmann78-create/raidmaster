@@ -1,0 +1,13 @@
+AHSentinel – AHS-SN-LB1 als ENTWURF (Sniper.lua, nur Text) – nicht veröffentlicht, wartet auf Freigabe (SN-SCHUTZ)
+Projekt-Sitzung AHSentinel, 30.11.2026 16:30
+
+Beleg (Sniper.lua 0.65.471, Sn:OverLimitText/Sn:MeasuredDE): "+60 %" war der gemessene Ertrag der EIGENEN bisherigen Entzauber-Käufe dieses Items
+(Σ Erlös / Σ Kaufpreis − 1, ab 3 Käufen, Journal), nicht der Abstand von Max zu "Lohnt bis" (12s gegen 10s69 = +12 %).
+Entwurf (beide Stellen gleich aufgebaut, ohne Rechnen lesbar):
+ mit eigenen Käufen: "Max 12s liegt 12 % über Lohnt bis (10s69) – deine 5 Käufe hier brachten +60 %"
+ ohne:               "Max 12s liegt 12 % über Lohnt bis (10s69) – Käufe darüber bringen zu wenig Gewinn"
+10 Sprachen (Platzhalter-Reihenfolge in allen gleich, mit lua nachgeprüft). Nur Text – Auswahl, Takt, Halt, Kauf unverändert (diff: nur
+Sn:OverLimitText, 15 Zeilen). SN-SCHUTZ vorher/nachher: s366 60 Rasten · nicht bereit 7 · gekauft 52 (14/19/19) = gleich; s345 Kapuze 8 / Stulpen 5 =
+gleich; s360 Wort für Wort gleich. T833 angepasst und grün (s42 0 FEHLER).
+Liegt NUR in der Arbeitskopie. Bei Freigabe kommt es mit der nächsten Version (Gesamtlauf davor); ohne Freigabe nehme ich es vor jeder Veröffentlichung
+wieder heraus (Kopie /tmp der Version 0.65.471 als Rückweg).
