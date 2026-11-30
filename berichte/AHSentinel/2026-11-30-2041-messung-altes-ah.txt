@@ -34,15 +34,14 @@ Projekt-Sitzung AHSentinel. Nur Tests, kein Addon-Code. SN-SCHUTZ: berührt NEIN
       s270, s71, s79, s31.
    f) Suchfilter (Kategorie, iLvl) im Nachbau nicht abgebildet (QueryAuctionItems übergeht Filter): s10_buy_tab, s13_ilvl_filter, s12_bid_deals.
 
-3) BEFUND (belegt), zur Entscheidung – betrifft auch das neue AH
-   W2-E (Rückfrage, wenn die Einstellgebühr mehr als 10 % vom Preis ist) fragt auch bei 1 Kupfer Gebühr.
-   s6_batch* im alten AH: Friedensblume, Preis 9c, Gebühr geschätzt "ca. 1c" = 11 %.
-   -> "Achtung: Die Einstellgebühr 1c ist 11 % vom Preis. Nochmals klicken …". Der 1. Klick stellt nicht ein.
-   Code: Seller.lua Se:FeeTooHigh, nur Prozent, keine Mindestgebühr.
-   Bei billigen Waren (Preis unter 10c) löst jede Gebühr ab 1c die Rückfrage aus. Neue Spieler stellen oft genau solche Sachen ein.
-   Das passt zum CurseForge-Kommentar "post geht nicht", ist aber nicht belegt, dass es seine Ursache ist.
-   Vorschlag (braucht Entscheid, W2-E ist Entscheid 23.11. 07:41): Rückfrage nur, wenn die Gebühr zusätzlich mindestens 1s beträgt
-   (oder eine andere Grenze nach Wahl).
+3) BEFUND ZURÜCKGEZOGEN (Korrektur 21:40 – Einheit falsch gelesen)
+   Ich hatte geschrieben: W2-E fragt auch bei 1 Kupfer Gebühr (Friedensblume "Preis 9c, Gebühr ca. 1c"). Das ist FALSCH.
+   Im Nachbau-Text werden die Münz-Symbole entfernt. "9" war 900 Kupfer = 9s, "ca. 1" war die Gebühr in Silber.
+   Gegenprobe: Mit einer Entwurfs-Mindestgebühr von 100 Kupfer fragt W2-E dort weiter nach. Also ist die Gebühr mindestens 1s.
+   Das passt zur Forever-Regel "Einzahlung mind. 1s je Auktion" (LegacyAH.lua EstimateDeposit -> A:ListingDeposit).
+   Richtig ist: Preis 9s, Gebühr 1s = 11 % -> Rückfrage genau nach W2-E (Entscheid 23.11. 07:41). Kein Fehler.
+   Damit entfällt auch der Vorschlag "Mindestgebühr". Es ist kein Entscheid nötig.
+   s6_batch und s2_vendor_warning im alten AH bleiben Abweichungen der geschätzten Gebühr (Gruppe e), kein Fehler im Addon.
 
 4) NÄCHSTES
    - Nachbau für Suchfilter und Gebote im alten AH. Nur nötig, wenn diese Wege für Classic-Spieler geprüft werden sollen.

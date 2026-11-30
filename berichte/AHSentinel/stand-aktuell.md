@@ -15,8 +15,8 @@ Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpa
   - grün im alten AH, im Gesamtlauf: s395/s395b/s396/s397, s10_buy_tab, s13, s12, sniper_item, s10_buy_item, s1_vendor_deals,
     s2_sold, s3_ledger_sales, s2_undercut_cancel, s93
   - Messung ganze Reihe (Bericht 20:41 + Nachtrag): rot nur Nur-neu-AH-Tests (Vollscan, Waren-Rasten) bzw. bekannte Test-Hilfen.
-- BEFUND zur Entscheidung (Bericht 20:41 Punkt 3): W2-E fragt auch bei 1c Gebühr (Preis < 10c).
-  Vorschlag: Rückfrage nur ab einer Mindestgebühr (z. B. 1s).
+- Bericht 20:41 Punkt 3 ZURÜCKGEZOGEN (21:40): Es war Preis 9s / Gebühr 1s, nicht 9c / 1c (Münz-Symbole im Nachbau-Text entfernt).
+  W2-E arbeitet wie entschieden. Kein Entscheid nötig.
 - SN-ROT3 Variante (a) vorbereitet: Kopie /tmp/claude-0/rot3v/va, Test /tmp/claude-0/s393_test.lua, Rückweg /tmp/claude-0/rueckweg472/.
   Einbau NUR wenn die Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 zeigt UND der Supervisor freigibt, als eigene Version.
 
