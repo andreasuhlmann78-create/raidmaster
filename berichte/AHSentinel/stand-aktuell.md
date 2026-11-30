@@ -1,10 +1,10 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 19:30 · Version 0.65.472 (Discord); Referenz SN-SCHUTZ 0.65.472; CurseForge 0.65.423
+## Stand 30.11.2026 20:05 · Version 0.65.473 (Discord); Referenz SN-SCHUTZ 0.65.472; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen). Arbeitskopie /home/claude/AHSentinel (= 0.65.472). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
  <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
-Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL weder scenarios_new.lua noch run_all.sh ändern. FULL 0.65.472: 478/478 grün.
+Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL weder scenarios_new.lua noch run_all.sh ändern. FULL 0.65.473: 487/487 grün (mit altem AH und enUS für s395/s395b/s396).
 Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpacken, diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
@@ -15,13 +15,13 @@ Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpa
   - P2: "details in the test log" – das Protokoll ist für Spieler nicht erreichbar.
   - P3 (Verdacht): altes AH (Legacy) ist im Nachbau nicht abgebildet.
   - Je ein EN-Antwortvorschlag für den Post-Kommentar und für den Kommentar 27.11. (Graph) steht im Bericht.
-- Nächster Schritt: Nachbau des alten AH (Legacy-Client: QueryAuctionItems, ClickAuctionSellItemButton, PostAuction) in tests/wowsim,
-  dann s395 auf Legacy (nur Tests, kein Addon-Code).
+- Legacy-Nachbau steht (SIM_LEGACY=1, ahanalyzerpro 68f69cc): 1. Klick stellt auch im alten AH ein. P1/P2 (Freigabe 19:33) als
+  0.65.473 veröffentlicht, FULL 487/487, md5 811f9cd9d4fc6484659c1bc1111732b1 – zur Prüfung.
 - SN-ROT3 Variante (a) vorbereitet: Kopie /tmp/claude-0/rot3v/va, Test /tmp/claude-0/s393_test.lua, Rückweg /tmp/claude-0/rueckweg472/.
   Einbau NUR wenn die Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 zeigt UND der Supervisor freigibt, als eigene Version.
 
 ## Nächste Schritte (Reihenfolge Entscheid 19:16)
-1. AHS-CF-POST1: Legacy-Nachbau, Ergebnis nachreichen. P1/P2 nur nach Entscheid bauen.
+1. AHS-CF-POST1: erledigt bis zur Meldung des Spielers (Antworttexte beim Nutzer).
 2. Spieltest-Ergebnisse des Nutzers, falls sie über den Supervisor kommen:
    - T126b, T459-Verursacher, SP1 (d), CAN2
    - SNIPER-WECHSEL -> SN-ROT3 (a)
@@ -50,6 +50,6 @@ Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpa
 ## Wichtig zu wissen
 - pub.sh stasht lokale Änderungen in ahanalyzerpro – Szenarien der nächsten Version vorher beiseitelegen.
 - Release-Assets lassen sich aus dieser Sitzung nicht ändern; Zip immer aus der getesteten Kopie (SRC).
-- Nachbau = immer modernes AH; alter AH-Weg (LegacyAH.lua) ist ungetestet, bis der Legacy-Nachbau steht.
+- Nachbau: Standard modernes AH; altes AH mit SIM_LEGACY=1 (nur Einstellen/Suche voll nachgebaut, Kauf/Abbrechen noch nicht).
 - Nie Blizzard-Globale in Tests ersetzen (Naht A.apiOverride). Nie etwas in announce/ löschen. CHANGELOG.de.md je Version Pflicht.
 - Alter Wecker trig_01FC7Z… (Text "02:00") ließ sich nicht löschen. Er feuert einmal; aus ihm KEINEN neuen Wecker stellen (die Kette läuft über den neuen).
