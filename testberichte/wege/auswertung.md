@@ -114,7 +114,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 546, Knoten 929, zusammenhängende Teile 18
+- Wegstücke 552, Knoten 929, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 587 Knoten, Bereich 3–61 / 32–93
   - Teil 2: 203 Knoten, Bereich 32–56 / 7–41
