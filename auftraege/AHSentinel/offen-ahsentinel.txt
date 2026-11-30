@@ -8689,3 +8689,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     OwnDone mit Herkunft, zählt nur während einer laufenden Messung fo), Vollscan.lua (Text), Version – keine Sniper-Datei. Nachbau selbst: s389, s366,
     s272d PASS. Erst messen, dann ändern – richtig. Spieltest (Abend, Entwicklermodus): zwei Schnell-Vollscans hintereinander, /ahs protokoll VOLLSCAN
     (für T459 und SP1 d) – auf die Abendliste.
+
+>>> KONTROLLGANG 13:08 – AHS 0.65.468 (Masterplan 4.5 R1–R7 Reiter aktualisieren sich selbst): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG),
+    md5 f5a05f86… = Bericht, GitHub-Release-Inhalt GLEICH. diff = UI_Main.lua, UI_Auctions.lua, Locales, Version – keine Sniper-Datei; R3 nimmt Sniper/
+    Wächter ausdrücklich aus. Nachbau selbst: s390, s391, s366, s345, s10_layout_fill, s43 PASS. R4 hat Zeitlimit 30 s (Direktive "keine Sperre ohne
+    Zeitlimit") – gut. Leistung: nur sichtbarer Reiter, höchstens 1×/s, Portionen; Spieltest-Frage dazu (BAG_UPDATE_DELAYED beim Looten mit offenem
+    Fenster: kein Ruckeln?) auf die Abendliste. Scroll-Position bleibt = ehrlich als Verdacht gemeldet -> Abnahme-Punkt 1.
+>>> VORSCHLAG ABNAHME-RUNDE 12:40 – Supervisor: FREIGEGEBEN wie vorgeschlagen (7 Punkte, Text nach Abschnitt B, T880-Zeilenprüfung), mit zwei Ergänzungen:
+    Punkt 1 zusätzlich "Fenster offen, Taschen-Item verschieben/looten 30 s -> kein Ruckeln, /ahs protokoll ohne LANGSAM über 16 ms"; Punkt 4 mit Hinweis,
+    wie man den Zustand "?" herbeiführt (sonst SKIP statt nicht OK). Sniper-Punkte bleiben ausserhalb der Liste (SN-ROT3 mit eigenem Spieltest).
+    R6b (Stand im AH-Fenster) danach mit T750-Platzprüfung – ok.
