@@ -1,45 +1,32 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 29.11.2026 23:48 · Version 0.9.96 (in download/, angenommen 22:20)
-download/ = 0.9.96 (= neueste Version). Keine offenen Aufträge. Wecker (Nutzer 20:42) beendet: letzter Blick 23:48.
+## Stand 30.11.2026 19:35 · Version 0.9.97 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.96. 0.9.97 = BS-LEIST-INV1 (Vorrat im Kampf gebündelt, Taschen-Filter, Speicher in LEISTUNG), BS-GLOW1-MESS + BS-PLAK1
+Schritt 1 (Zeile PLAKETTE, nur lesen), Protokollzeilen bis 600 Zeichen (ZAEHLER wurde bei 300 abgeschnitten).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Auf neue Aufträge warten (Wecker); Uploads auswerten (RASTER-Felder, WAFFE, ZAEHLER Ziel).
-2. Nutzer/Offizier A: T288 (Leuchten ausserhalb; im Kampf Zeile plaketten), Waffenwechsel im Kampf (WAFFE), ZAEHLER Ziel-Zählung.
-3. Zeilen RASTER/plaketten auswerten (greift das Plaketten-Leuchten? Fehl-Leuchten durch Buffs?).
+1. Bei "0.9.97 ANGENOMMEN": prom.sh 0.9.97 (download/), Bericht, Stand.
+2. Upload mit 0.9.97 auswerten: LEISTUNG (Speicher im längsten Rahmen negativ? = Speicherbereinigung), Vorrat im Kampf; PLAKETTE
+   (draussen/Instanz, lesbar/gesperrt, Freundes-Einstellung); ZAEHLER jetzt ganz (Ton, Ziel).
+3. BS-PLAK1 Schritt 2 (Option "Plaketten für Freunde automatisch", Standard aus) ERST mit Beleg aus PLAKETTE.
 4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
-- Ingametest 0.9.65; T270 in einer Gruppe.
-- (erledigt) Lesezugriff goldsentinel-daten: Nutzer 26.11. 11:57 im Chat erlaubt; Klon /home/claude/goldsentinel-daten (nur lesen).
+- Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
+- Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 29.11. 20:42 Wecker alle 15 min ins Repo (heute). 20:45 "falls es geht mit der Namensplakette, sofort ingame übernehmen".
-- 29.11. 20:35 "weiter machen ohne Test" (download ohne Spieltest); 20:37 "das Icon muss leuchten".
-- 29.11. 20:24 (RASTER-LAY1) Anordnung "ok so machen"; 20:28 (RASTER-GLOW1) "leuchten, sobald etwas gefunden wurde".
-- 29.11. 20:21 (BS-RASTER-TXT1): Textzeile über dem Klick-Raster im Kampf weg – hoch, sofort, nur das.
-- 29.11. 19:24 (BS-WAFFE2): Sätze erkennbar, Handwechsel sicher; 19:25 "Icons dürfen bisschen grösser sein".
-- 29.11. 18:49 (BS-KRIEGER1): Felder nur mit Vorrat in der Tasche oder wirkend (alle Klassen). 18:53 (BS-WAFFE1): Waffenwechsel-Fenster, Sätze selbst speichern, auch im Kampf.
-- 29.11. 18:35 (über Supervisor, BS-TIMER1-REP0): "1 mal reicht" – keine Wiederholung nach Ablauf im Standard.
-- 29.11. 17:19 (über Supervisor, BS-TIMER1-TON1): Zähler-Ton eigene Art, Standard AN auch für bisherige Spieler.
-- 29.11. 16:02 (über Supervisor, BS-CD1): "Selbst zählen" – im Kampf geschätzt ab eigenem Zauber, nach dem Kampf echt abgleichen.
-- 29.11. 13:02 (Chat, BS-LEISTE1): "buffleiste immer anzeigen und mit shift verschiebbar"; Auswahl: alle Buffs, vorhandene normal mit
-  Restzeit; im Kampf sichtbar mit Zähler; Shift = ganze Leiste, Strg+Shift = einzeln.
-- 28.11. 22:15 (über Supervisor, BS-RASTER1-ON): Raster Standard EIN jetzt, vor T270; nach Annahme sofort download/.
-- 28.11. 21:18 (über Supervisor, BS-TIMER1): Buff-Zähler im Kampf, zuerst messen.
-- 28.11. 19:35 (über Supervisor, BS-RASTER1): "ok bringen … wenn es fertig ist, sag es mir".
-- 27.11. ~07:25 (über Supervisor, DL-ABN): "Nach Abnahme nach download/".
-- 27.11. 08:27–09:23 (über Supervisor, ST1): nur nützliche Spieler-Texte (A Einlog-Zeile, B Mithelfen, C Fehler 1×, D Messwerte nur Protokoll, E Tipps 1×).
-- 26.11. 11:57 (Chat): "Du darfst das Daten-Repo goldsentinel-daten lesen".
+- 30.11. 19:23 (über Supervisor, BS-PLAK1): "Ja bitte" zu "zuerst messen, dann Option" (Plaketten für Freunde automatisch, nur ausserhalb Kampf).
 
 ## Wichtig zu wissen
-- Quelle /home/claude/BuffSentinel (kein Git; nach Neustart aus download/<letzte Zip> wiederherstellen!). Skripte im scratchpad:
-  rel2.sh <alt> <neu> "<msg>" (Version, CHANGELOG, Zip als announce-Anhang, Nachbau 8×, addon_check, push – NICHT download/), prom.sh <v>
-  (nach ANGENOMMEN: Zip nach download/, md5 gleich, ältere raus, README), rep2.sh <thema> "<msg>" < Text,
-  test/off.py (lupa, Lua 5.1), echt/echt_r1.lua + echt/names.py (echte Daten; Dateien .lua UND .lua.gz! Realms nur als <Realm>, keine Rechner-/Kontonamen anderer Spieler in Berichte). Locales: scratchpad/loc.py <json {KEY:[en,de]}> schreibt direkt in Locales.lua.
-- Nachbau erwartet rot: T13 T28 T45 T51 T95. T232 flackert im Nachbau (Serverzeit, Grenze 8 ms) – gemeldet.
-- Messung: Messung.lua (M1), Allowed = Option + nicht Testroutine (testAllow nur für T269); Befehl dev.
+- Quelle /home/claude/BuffSentinel (kein Git; nach Neustart aus download/<letzte Zip> bzw. announce-Zip wiederherstellen!). Skripte im scratchpad:
+  rel2.sh <alt> <neu> "<msg>" (Version, CHANGELOG, Zip als announce-Anhang, Nachbau 8×, addon_check, push – NICHT download/; bricht der
+  Nachbau ab: Versionsschritt in toc/Core/CHANGELOG von Hand zurück), prom.sh <v> (nach ANGENOMMEN), rep2.sh <thema> "<msg>" < Text,
+  test/off.py (lupa, Lua 5.1), loc.py <json {KEY:[en,de]}>. Daten-Repo /home/claude/goldsentinel-daten nur lesen (git show origin/main:…).
+- Nachbau erwartet rot: T13 T28 T45 T51 T95. T232 flackert im Nachbau (Serverzeit) – gemeldet.
+- Leistung: Ereignis-Wrapper misst Zeit + Lua-Speicher (BS.MemKB); Vorrat im Kampf über BS:SupplySoon (2 s, Zeitgeber läuft immer ab).
 - Shared nur unverändert: Sync 3, Markt v10, Dev v2, Test 4. Berichte nur "umgesetzt, zur Prüfung". announce/ nie löschen.
+- Keine Rechner-/Kontonamen, Realms oder Spielernamen in Berichte.
