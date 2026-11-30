@@ -1,0 +1,14 @@
+BERICHT AHSentinel – Messung Verdacht "seit R1–R7 kommt die Charts-Liste später" (Kontrollgang 14:54) · 30.11.2026 22:40
+Projekt-Sitzung AHSentinel. Nur Messung im Nachbau, kein Code. SN-SCHUTZ: berührt NEIN.
+
+Aufbau (wie s10_quality_picker):
+- frischer Start, Markt, Scan, /ahp, Sniper-Ziel setzen
+- dann zum ERSTEN Mal den Reiter Charts öffnen
+- gemessen wird die Nachbau-Zeit, bis die Item-Liste Einträge hat (Takt 0,02 s), je Version 6 Läufe
+  0.65.467 (vor R1–R7): 0,34 / 0,28 / 0,36 / 0,28 / 0,32 / 0,26 s
+  0.65.473 (mit R1–R7): 0,26 / 0,28 / 0,28 / 0,36 / 0,26 / 0,36 s
+  Bei weiteren Wechseln (Sniper -> Charts, 5×) erscheint die Liste in beiden Versionen nach 0,02 s.
+Ergebnis: Im Nachbau kein Unterschied (beide 0,26–0,36 s). Der Verdacht ist dort NICHT bestätigt.
+Der eine rote Lauf "4 von 0" (Gesamtlauf 0.65.471) war ein Test mit fest 1 s Warten. Er ist seit 14:50 auf Warten bis zur Liste umgestellt.
+Im Spiel weiter beobachten (Abnahme-Punkt 8), denn dort laufen mehr Daten und Aufgaben als im Nachbau.
+Messszenario: /tmp/claude-0/simd2 (dbg_chartfirst, dbg_chartlist), nicht im Repo (nur Messung).
