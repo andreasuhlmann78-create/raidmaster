@@ -8464,3 +8464,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     MU3-3 NIEDRIG – RK6 −5 %/Tag gegen gemessen −0,3 bis −1,7 %/Tag: Fall je Tag aus der Band-Kette (ma4log, letzte 4 Datentage), −5 % nur
       Obergrenze, ohne zwei belegte Tage 0 %. Test T-MU3-3 (Kette −1,5 %/Tag, 2 Tage -> Faktor 0,97).
     MU3-4 NIEDRIG (nur Wissen) – keine Item-Regel "nach Fall weiter fallend" einbauen (dreht 44 % / weiter 35 %).
+
+>>> SPIELTEST 0.65.460 – Schritt 1 AHS-PERF-BRW1 (Supervisor 30.11. 06:49; Protokoll des Nutzers 06:48:04, Priester L10, AH offen, Fehler 0):
+    Nutzer bestätigt: Einkauf "Leinenstoff" gesucht und mehrere Seiten geblättert. Protokoll: KEINE Zeile "LANGSAM Einkauf-Seite" (Buy.lua BROWSE_RESULTS
+    schreibt sie ab 16 ms) -> jede Seite ≤ 16 ms, Ziel ≤ 40 ms. AHS-PERF-BRW1: BESTANDEN (Spieltest). Vorbehalt: kleine Suche (Leinenstoff); bei
+    grossen Listen (z. B. "Leder", viele Seiten) erneut beobachten – bei LANGSAM-Zeile > 40 ms wieder öffnen.
+    Nebenbefunde: MA4-Zeile zeigt jetzt Werte ("7603 Items, ohne Stufe 0") – AHS-MR4-T wirkt im Spiel (Band-Werte erst nach 1 Tag). AH-STATE erstes
+    Öffnen 19,8 ms (8 s nach Login, vor dem Vorbauen) – harmlos, kein Auftrag.
