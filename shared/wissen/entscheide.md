@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 08:06 | AHSentinel Sniper SN-ROT2 (Spieltest 08:03: Wollstoff 55 % vorne statt fair 37 %, Magiestoff 28 % statt 40 %): "Erst dritten Weg suchen" – nicht sofort gerecht auf Kosten der Käufe, nicht so lassen. | AHS sucht eine Auswahl, die im Spiel fair ist (jedes Ziel ±10 Punkte seiner Treffer-Zeit) UND im Nachbau nicht weniger kauft (s366 ≥ 52 von 60, s345 Kapuze ≥ 8). Erst wenn nachweislich keine solche Auswahl geht, entscheidet der Nutzer zwischen fair und Käufen. Nachbau muss vorher das Spielbild 55/28/17 nachstellen. |
 | 06:31 | AHSentinel Verkaufen-Fenster, Unterbieten-Knopf (1 Kupfer / 1 % / 5 %) wirkt seit V1 nicht auf den Vorschlag: "Knopf entfernen" (Variante a, Frage 30.11. 05:55). | Knopf weg; überall eine Regel V1 (günstigstes Angebot, 1–5 Stück nächste Stufe, unter 20c gleicher Preis, sonst 1c darunter) – auch beim Klick auf ein Angebot, Neu-Einstellen/Unterboten, Heute/Markt und Preisprüfungs-Gründe. Preis von Hand bleibt jederzeit möglich. Alte Einstellung db.seller.undercut nicht mehr lesen (alte Clients nicht brechen). Test s2_undercut_modes neu: kein Knopf, V1 überall. |
 
 ## 29.11.2026
