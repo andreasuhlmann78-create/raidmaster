@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 21:33 · Version 0.65.473 (Discord); Referenz SN-SCHUTZ 0.65.472; CurseForge 0.65.423
+## Stand 30.11.2026 23:46 · Version 0.65.473 (Discord); Referenz SN-SCHUTZ 0.65.472; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen). Arbeitskopie /home/claude/AHSentinel (= 0.65.473). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
  <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
@@ -10,11 +10,9 @@ Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpa
 ## Gerade in Arbeit
 - Nachtschicht bis 01.12. 06:15 (Entscheid 19:16). Wecker alle 15 Min. (send_later), Supervisor-Kontrollgang ~30 Min.
 - 0.65.473 (CF-POST1 P1/P2) ANGENOMMEN 20:07. CF-POST1 Ursache beim Spieler offen. EN-Antworttexte liegen beim Nutzer (Bericht 19:25).
-- Nachbau altes AH (SIM_LEGACY=1, ahanalyzerpro bis a4cef16), nur Tests:
-  - nachgebaut: Einstellen, Suche mit Filtern, Kaufen (Ware per Post), Gebote, Abbrechen, Verkauf (Status verkauft, Rechnung)
-  - grün im alten AH, im Gesamtlauf: s395/s395b/s396/s397, s10_buy_tab, s13, s12, sniper_item, s10_buy_item, s1_vendor_deals,
-    s2_sold, s3_ledger_sales, s2_undercut_cancel, s93
-  - Messung ganze Reihe (Bericht 20:41 + Nachtrag): rot nur Nur-neu-AH-Tests (Vollscan, Waren-Rasten) bzw. bekannte Test-Hilfen.
+- Nachbau altes AH (SIM_LEGACY=1, ahanalyzerpro bis fee588d), nur Tests: Einstellen, Suche mit Filtern, getAll nur alle 15 Min.
+  (sonst seitenweise), Kaufen (Ware per Post), Gebote, Abbrechen, Verkauf/Rechnung. 16 Legacy-Läufe im Gesamtlauf, alle grün;
+  FULL 499/499 (22:33). Messberichte 20:41 (+Nachträge), 22:40 (Charts-Liste: kein Unterschied 467/473).
 - Bericht 20:41 Punkt 3 ZURÜCKGEZOGEN (21:40): Es war Preis 9s / Gebühr 1s, nicht 9c / 1c (Münz-Symbole im Nachbau-Text entfernt).
   W2-E arbeitet wie entschieden. Kein Entscheid nötig.
 - SN-ROT3 Variante (a) vorbereitet: Kopie /tmp/claude-0/rot3v/va, Test /tmp/claude-0/s393_test.lua, Rückweg /tmp/claude-0/rueckweg472/.
