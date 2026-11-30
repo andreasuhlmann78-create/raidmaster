@@ -1,0 +1,16 @@
+ZWISCHENSTAND AHS-SN-ROT3 (HOCH, Sniper, SN-SCHUTZ) – nur Analyse/Nachbau, KEIN Code geändert · 30.11.2026
+Projekt-Sitzung AHSentinel.
+
+Spieldaten (Laptop-Sicherung 30.11. 08:04, Protokoll 0.65.461, 07:59–08:03):
+- SNIPER-TAKT je Suche: Abstand 2,10–2,20 s = Antwort 0,10–0,20 s + Treffer-Halt 1,80–2,00 s (+ "Server nicht bereit" 0,1–0,2 s, im Halt enthalten).
+  -> Takt bei Dauertreffer ~2,15 s je Suche (nicht 0,8 s); SNIPER-RUHE "Suchen 43" je Minute (Median-Abstand 1,44 s über den ganzen Zeitraum).
+- SNIPER-VORNE je Minute (vorne % / Treffer s): 2589 25/53 · 15/25 · 10/12 · 20/32 – 2592 52/49 · 55/48 · 59/53 · 53/49 – 4338 23/60 · 30/52 · 31/46 · 27/53.
+- SNIPER-SUCHE: 2589 11–14 Treffer ≤ Max, 4338 65–67, 2592 60–65; Reihenfolge der Suchen 2589 -> 4338 -> 2592.
+Nachbau (eigenes Szenario zz_rot3, 3 Waren-Ziele, Antwort 0,15 s, 180 s; Datei /tmp/claude-0/rot3, noch nicht im Satz):
+- alle 3 mit Dauertreffer: 33,7 / 33,4 / 32,9 % – Spielbild NICHT nachgestellt (Takt im Nachbau ~2,3 s je Suche, passt zum Spiel).
+- 2589 mit Treffer nur zeitweise (je 20 s 5/10/15 s ohne Treffer): 25/39/36 · 20/41/39 · 10/47/43 – erklärt den kleinen Anteil von 2589
+  (Spiel: weniger Treffer-Zeit), aber NICHT den Unterschied 2592 55 % gegen 4338 28 % bei gleicher Treffer-Zeit.
+Verdacht, zu messen (nicht belegt): Abhängigkeit von der Reihenfolge (2592 direkt nach 4338; Wechsel nur beim Ende einer Suche nach ROTATE_S 3 s ->
+  bei ~2,15 s je Suche fällt der Wechsel immer auf die 2. Suche danach; welches Ziel dann "frisch" in der Warteschlange ist, hängt vom Takt ab).
+Nächster Schritt: Nachbau mit genau den Antwortzeiten/Halten je Ziel aus SNIPER-TAKT und Warteschlange/Frische je Wechsel protokollieren, bis
+  55/28/17 erscheint; erst dann Varianten der Auswahl (gleich oft, s366 ≥ 52, s345 Kapuze ≥ 8, nicht bereit ≤ 7). Keine Auswahl-Änderung vorher.
