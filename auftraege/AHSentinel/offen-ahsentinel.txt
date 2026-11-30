@@ -8699,3 +8699,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Punkt 1 zusätzlich "Fenster offen, Taschen-Item verschieben/looten 30 s -> kein Ruckeln, /ahs protokoll ohne LANGSAM über 16 ms"; Punkt 4 mit Hinweis,
     wie man den Zustand "?" herbeiführt (sonst SKIP statt nicht OK). Sniper-Punkte bleiben ausserhalb der Liste (SN-ROT3 mit eigenem Spieltest).
     R6b (Stand im AH-Fenster) danach mit T750-Platzprüfung – ok.
+
+>>> KONTROLLGANG 13:42 – AHS 0.65.469 (R6b Stand hh:mm im AH-Fenster): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG), md5 23a68c1a… = Bericht,
+    GitHub-Release-Inhalt GLEICH. diff = UI_Main.lua, Version – keine Sniper-Datei. Nachbau selbst: s390 PASS, s10_layout_fill deDE/enUS/frFR PASS.
+    NEU AHS-LAY-RU1 NIEDRIG (eigener Fund Supervisor, NICHT durch 0.65.469 – schon 0.65.460 und 0.65.468 gleich): s10_layout_fill mit SIM_LOCALE=ruRU
+      rot: "AH/watchlist: Button innerhalb (868..938 x 76..100)" und "Fenster/watchlist" – ein Knopf der Watchlist ragt in Russisch aus dem Rahmen.
+      Belegen (welcher Knopf, welcher Text), beheben, Test. HINWEIS: der FULL-Lauf prüft das Layout nur in deDE – s10_layout_fill in allen 10 Sprachen
+      in den FULL aufnehmen (Regel "nichts abgeschnitten" gilt für jede Sprache).
