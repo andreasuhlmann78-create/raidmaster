@@ -1,19 +1,18 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 00:20 · Version 0.65.451 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 01:00 · Version 0.65.452 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.451: 425/24 -> fail451.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.452: 425/24 -> fail452.txt; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Entscheid 20:39: HEUTE ABEND keine Sniper-Dateien (Sniper.lua, UI_Sniper.lua, Watcher.lua). Geparkt bis 30.11.:
   /tmp/claude-0/park_sn446/ (Sniper.lua mit ROT2-Nachtrag NoteFront/FrontAcc + CHANGELOG-Text), /tmp/claude-0/halt1 (Halt ab Wechsel,
   frontSince), /tmp/claude-0/pre1 (PRE1 + UX3 UI_Sniper, Locales "veraltet"/Vorschlag), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446–449 ANGENOMMEN. 0.65.450 (VEN-GW1), 0.65.451 (DE-WID1) veröffentlicht, beim Supervisor. FULL 451: 425/24 (fail451.txt).
-- T126-Messung (Hinweis 23:25) als Bericht abgelegt: Überschreitung allein durch Speicherbereinigung; Vorschlag T126 ohne GC-Bilder wartet auf Freigabe.
+- 0.65.446–450 ANGENOMMEN. 0.65.451 (DE-WID1), 0.65.452 (T126 ohne GC-Bilder, Freigabe 23:58) veröffentlicht. FULL 452: 425/24.
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
 1. Masterplan 2b ohne Sniper: MKT-WID2 (Markt > Heute), PROF-SP1 (+ CHAT-PROFIT Zahl), Einkauf-Zeilen beschriften, Eigenbedarf-Buchung, Lager-Anteil "de".

@@ -1,0 +1,16 @@
+AHSentinel 0.65.452 – T126 ohne Bereinigungs-Bilder (Freigabe Supervisor 23:58) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: AHAnalyzerPro.lua (nur Messung der Hintergrund-Bilder,
+A.jobMeasure – läuft nur, wenn die Testroutine misst), TestRoutine.lua (T126, T889). Kein Spieler-Verhalten.
+
+Umsetzung der Freigabe (Messung 23:54: Überschreitung allein durch die Speicherbereinigung):
+- A.jobMeasure trennt Bilder MIT Bereinigung (m.nGC, m.maxGC) von Bildern OHNE (m.maxNoGC, m.top = drei längste ohne Bereinigung).
+- TR.T126Ok: mittlere der 3 längsten (ohne Bereinigung) ≤ 8 UND längste ohne Bereinigung ≤ 16.
+- Ergebnistext: "… (längste ohne Bereinigung x ms) … · Bilder mit Speicherbereinigung n (nicht bewertet), längste y ms" – ab TR.T126_GC_WARN = 40 ms
+  zusätzlich "– WARNUNG: über 40 ms". Die Testroutine kennt keinen Status WARNUNG (nur PASS/FAIL/SKIP/CLIENT) – darum steht die Warnung im Text
+  der Zeile; soll sie stattdessen rot werden, bitte sagen.
+- T889 um zwei Fälle ergänzt: Bereinigungs-Bild 19 ms bei längster ohne Bereinigung 8 -> besteht; längste OHNE Bereinigung 20 -> rot.
+Nachbau: s43 3× -> T126 PASS (längste ohne Bereinigung 6,1–6,3 ms; Bereinigung 15,0/16,0/17,3 ms getrennt ausgewiesen); s42 (T889) PASS.
+TESTS: FULL 0.65.452 (allein): 425 PASS / 24 FAIL – keine neue Rot-Stelle gegen 0.65.451 (s43 grün).
+  addon_check AHSentinel-0.65.452.zip: OK (0 WARNUNG).
