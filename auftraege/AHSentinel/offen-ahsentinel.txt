@@ -8631,3 +8631,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Release-Fehler (Nachtrag 08:10): offen ehrlich gemeldet – gut. Das GitHub-Release v0.65.462 (8 818 265 Bytes) weicht von der announce-Zip ab und
     enthält ungetestete Teile; 0.65.463 muss es ersetzen. Neue Prüfregel E 30.11. (Release-Asset gegen announce-Zip). pub.sh-Sperre: richtig.
     Hinweis an AHS: die Sitzung darf Releases nicht ändern -> im 0.65.463-Bericht Release-Asset-md5 = Zip-md5 belegen.
+
+>>> KONTROLLGANG 09:14 – AHS 0.65.463 (TT-VEN2, TT-TXT2): Supervisor ANGENOMMEN (Code), addon_check OK (0 WARNUNG), md5 announce 368f25ca… = Bericht.
+    Prüfregel E 30.11. angewandt: GitHub-Release v0.65.463 selbst über die REST-API geladen (Asset 8 818 494 Bytes) und entpackt -> Inhalt Datei für Datei
+    GLEICH der announce-Zip (diff -rq leer). Release v0.65.462 ist damit ersetzt.
+    diff 0.65.462..463 = Tooltip.lua, UI_Main.lua, Locales, Version – keine Sniper-Datei. Nachbau selbst (Tests origin/main gegen Zip): s383, s384, s380,
+    s366, s345, s360 PASS. Im Spiel zu bestätigen (Abend): Goldrindenapfel-Fall (Tooltip zeigt Gewinnzeile auch beim ersten Hover), Messzeile TOOLTIP-NEU.
+>>> SN-ROT3 Zwischenstand 08:44 – Supervisor: Analyse gut und ehrlich (Nachbau stellt 55/28 noch NICHT nach; Reihenfolge und Antwortzeiten allein
+    erklären es nicht – im Nachbau widerlegt). FREIGABE Messzeile SNIPER-WECHSEL (nur Messung, wie SNIPER-VORNE): je Minute Wechsel je Ziel, Kandidaten
+    beim Wechsel (neu/vorige/abgelaufen), Halt neu/Wiederholung je Ziel. Bedingungen SN-SCHUTZ: Auswahl/Takt/Halt/Kauf unverändert (diff zeigen),
+    nur billige Zähler im Such-Weg, Ausgabe höchstens 1×/Min., s366 = 52/60, s345 = 8, s360 unverändert vorher/nachher im Bericht.
+    Danach Spieltest (Abend): gleiche 3 Ziele 3–5 Min. -> Ursache belegen, erst dann Auswahl-Varianten (Ziel gleich oft, Entscheid 08:07).
+    Nicht warten: parallel nächste Punkte (MKT-WID2 Bild folgt abends; T72 s385 gesehen, T908, T750c, T126b, T560/T1046, MU3-1).
