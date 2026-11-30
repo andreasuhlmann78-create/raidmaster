@@ -1,0 +1,19 @@
+AHSentinel – Zwischenstand 10:28 (Antwort auf Kontrollgang 10:19): KEIN Stillstand – 0.65.465 ist fertig gebaut und läuft im Gesamt-Nachbau
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+Seit 09:23 in der Arbeitskopie umgesetzt (alles in EINER Version, damit nur ein Gesamtlauf nötig ist; Gesamtlauf läuft allein, ~35 Min.):
+- SNIPER-WECHSEL (Freigabe 09:14): nur Zähler, Auswahl/Takt/Halt/Kauf unverändert. SN-SCHUTZ vorher/nachher gleich: s366 60 Rasten · nicht
+  bereit 7 · gekauft 52 (14/19/19); s345 Kapuze 8 / Stulpen 5; s360 Wort für Wort gleich. Test s388.
+  NEU BELEGT im Nachbau mit der Zeile: ALLE Wechsel laufen über PromoteHit (vorderer Waren-Treffer nach 3 s abgelaufen = ROTATE_S 3 s ->
+  wartender Treffer mit dem grössten Abstand zum Max rückt nach), die Auswahl "am längsten nicht vorne" greift bei Waren nie. Verdacht, zu
+  messen: im Spiel warten zeitweise zwei frisch -> der grössere Abstand gewinnt (55/28/17). Die Zeile zeigt es im Spieltest direkt.
+- T750c: jede Befund-Stelle als Protokollzeile UI-CLEAN (n/gesamt · Ansicht · Art · Text/Breite), höchstens 40; erst nach dem Abschluss der Routine
+  ins echte Protokoll (während der Routine schreibt Diag in die Sandbox – belegt). Test T1054.
+- T126b: Stelle schon ab 2 ms (die 11 ms bestanden aus mehreren Schritten unter 8 ms -> keine Stelle, belegt); Arbeit der Testroutine selbst zählt
+  nicht mehr. "Heute tun" erst nach Spiel-Lauf mit Stelle ändern.
+- TSK1h: Ursache BELEGT – Boden wird seit 0.65.305 ausserhalb der Testroutine nie gemessen (FloorWanted hing am entfernten Prüflisten-Punkt), alle
+  Spielwerte "Ende, unsicher" = vor der Bereinigung. Jetzt im Entwicklermodus nach jedem Vollscan gemessen. T858 erweitert.
+- MU3-1 (eigene Daten: 8 Kauftage -> 5 gewertet, 3 zum nächsten geschlagen; gewichteter Fehler 5,4 % statt Mittel 85,8 %), MU3-2 (Zähler MA1),
+  MU3-3 (Fall je Tag aus Band-Kette, T1053).
+Erster Gesamtlauf zeigte 4 neue Rote (T887, T832 an MU3-1 angepasst; s272d an TSK1h angepasst) – behoben, Einzelläufe grün; zweiter Gesamtlauf
+läuft (178 von 464). Danach Zip, addon_check, md5 und Bericht 0.65.465. Danach s59/s8_de_learn (Erwartung gegen Entscheid TT 21.11.).
