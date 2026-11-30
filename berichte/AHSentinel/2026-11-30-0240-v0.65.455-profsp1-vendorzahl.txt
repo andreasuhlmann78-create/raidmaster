@@ -1,0 +1,16 @@
+AHSentinel 0.65.455 – AHS-PROF-SP1 (2) Seiten + Messzeile AHS-CHAT-PROFIT (Zahl) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: UI_Main.lua (UI:Table), AHAnalyzerPro.lua (Messzeile), UI_Profit.lua.
+Hinweis: UI:Table gilt für ALLE Listen; Sniper-Liste nutzt sie auch (Anzeige), Kauf/Raste/Takt unberührt.
+
+1) AHS-PROF-SP1 (2) – belegt (UI_Main.lua t:GoToPage): offset = min(maxOffset, (Seite − 1) × Zeilen) mit maxOffset = Einträge − Zeilen -> die
+   letzte Seite wurde immer voll gemacht (22 Einträge, 16 Zeilen: Seite 2 = 7–22). Jetzt: Seiten-Klick setzt offset = (Seite − 1) × Zeilen (t.pageOffset),
+   Render lässt das zu (letzte Seite darf unvollständig sein); Mausrad und Ziehen am Balken blättern wie bisher zeilenweise bis zum Ende (ohne Leerzeilen).
+   Test s376 (22 Einträge: Seite 2 = 17–22, Rest leer, 2/2; Mausrad 3 Zeilen; bis zum Ende: Zeile 16 = 22). s11_table_pages PASS.
+2) AHS-PROF-SP1 (1) = AHS-SP-MENGE, in 0.65.447 umgesetzt und angenommen (Spalte "Gewinn/St. max", Tooltip Spanne/Summe).
+3) AHS-CHAT-PROFIT (Zahl 14 vs 22) – Ursache NICHT belegt. Code: Chat = A:FindVendorDeals am Scan-Ende (AHAnalyzerPro.lua, nach dem Anstoss der
+   Nachprüfungen), Liste = dieselbe Funktion beim Öffnen, dann mit den inzwischen nachgeprüften Preisen (Quelle "suche") und der letzten Einkauf-Suche.
+   Verdacht, zu messen: die Nachprüfungen nach dem Chat ändern die Zahl. Neue Protokollzeile "VENDOR-ZAHL <Anlass>: n Items · Quellen scan x, suche y,
+   angebote z" (Chat nach Scan / Liste Händlerpreis, höchstens 1× je 30 s je Anlass). Im Spiel: Scan, Chat-Zahl, Liste öffnen -> beide Zeilen vergleichen.
+TESTS: FULL 0.65.455 428 PASS / 24 FAIL, Fail-Liste = 0.65.454 (keine neue Rot-Stelle). addon_check: OK · md5 164619f5e86541a474c8ccf8604c0729.
