@@ -1,0 +1,19 @@
+AHSentinel 0.65.467 – Masterplan Schritt 2 Rest: AHS-T459 Nachlauf-Speicher "ausserhalb von Aufgaben" je Herkunft (Messung) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Sniper-Satz: 47 von 47 Sniper-Szenarien PASS.
+Geändert: AHAnalyzerPro.lua (OwnKB/OwnDone/TimeFrame: Herkunft mitzählen), Vollscan.lua (VS.OutText, MFinal), Version, CHANGELOG EN/DE; Test s389.
+
+1) AHS-T459 (Supervisor 28.11. 05:50: "Nachlauf-Speicher 89 976 KB ausserhalb von Aufgaben je Schritt aufschlüsseln"). Belegt im Code: der Wert ist
+   m.ownKB − Σ je Aufgabe; ownKB zählt dazu jeden eigenen Ereignis-Aufruf (A:TimeFrame) und jedes eigene Skript/jeden Zeitgeber (OwnWrap) – aber ohne
+   Herkunft. Jetzt: OwnKB(fo, kb0, tag) zählt je Herkunft in fo.byOut (Ereignisname, bei Skripten/Zeitgebern die Hülle -> Datei:Zeile erst beim
+   Text, keine neue Zeichenkette je Aufruf); Messzeile "… ausserhalb von Aufgaben X (davon <grösste 5> · n weitere; Ereignisse/Skripte zusammen Y)".
+   Nachbau (s389, Schnell-Vollscan): "eigener neuer Speicher 8415 KB · je Aufgabe names 5220 · core:realcheck 1861 · cache:today 532 · fullscan 403 ·
+   de:matdiag 190 · ausserhalb von Aufgaben 7 (davon REPLICATE_ITEM_LIST_UPDATE 3 · Seller.lua:2300 2 · …; zusammen 5)". Im Nachbau ist der Rest
+   klein (7 KB); die 89 976 KB im Spiel kommen also aus etwas, das der Nachbau nicht hat – Verdacht, zu messen. Die nächste Vollscan-Messung im
+   Spiel (Entwicklermodus, /ahs protokoll VOLLSCAN "Messung …") nennt die Herkunft direkt; dann Verursacher belegen und beheben.
+   Rest (X − Y, im Nachbau 2 KB): Zeit zwischen den gemessenen Aufrufen im Aufgaben-Takt selbst (Messcode des Bild-Zählers) – Verdacht, klein.
+   Test s389: Text mit festen Zahlen (grösste 5, Rest, Summe) + echter Schnell-Vollscan im Nachbau (Zeile mit Aufteilung).
+2) AHS-SP1 (d) braucht zwei Vollscans im Spiel (kein Code) – bitte mit der T459-Messung zusammen: zwei Schnell-Vollscans hintereinander im
+   Entwicklermodus, dann /ahs protokoll VOLLSCAN.
+TESTS: FULL 465 Szenarien: 464 PASS, 1 rot (s216_feed_memory – CPU-Zeit, bekannt); neu s389 PASS. addon_check: AHSentinel-0.65.467.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: 66dad73b36842e82aad916d92d697f06.
