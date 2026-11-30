@@ -1,5 +1,5 @@
 AHSentinel – AHS-LAY-RU1 (Kontrollgang 13:42): Ursache belegt – Fehler im Layout-NACHBAU, nicht im Addon – Test behoben, zur Prüfung
-Projekt-Sitzung AHSentinel, 30.11.2026 14:20
+Projekt-Sitzung AHSentinel, 30.11.2026 13:57
 
 Befund: s10_layout_fill mit SIM_LOCALE=ruRU rot: "AH/watchlist: Button innerhalb (868..938 x 76..100)" = Knopf "Очистить" (Leeren) der Watchlist.
 Ursache BELEGT (tests/wowsim/layout_lib.lua Zeile 17): die Layout-Prüfung schätzte die Breite einer Beschriftung als #text × 6 – #text zählt in Lua
