@@ -1,0 +1,20 @@
+AHSentinel 0.65.470 – Masterplan Schritt 5: Abnahme-Runde, 7 neue Prüflisten-Punkte (Freigabe 13:08 mit Ergänzungen) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert; keine Sniper-Punkte (wie angeordnet). Sniper-Satz: 47 von 47 Sniper-Szenarien PASS.
+Geändert: Pruefliste.lua (7 Punkte, since 0.65.470), TestRoutine.lua (T880 und T836 auf 14 Punkte), Version, CHANGELOG EN/DE.
+
+Neue Punkte (Text nach Abschnitt B: Wo / nummerierte Schritte / was du siehst / Kosten; T880 rechnet die Zeilen bei 90 Zeichen nach, ≤ 9):
+ 8 REITER-SELBST – Händler, /ahs, Buchhaltung, nach unten scrollen, graues Item verkaufen, 30 s Taschen-Items verschieben (Ergänzung 13:08) ->
+   ohne Klick neue Zahlen, "Stand hh:mm" = jetzt, Liste bleibt unten, kein Ruckeln, /ahs protokoll ohne LANGSAM über 16 ms.
+ 9 MEINE-AUKT – Verkaufen > Meine Auktionen > Aktualisieren -> "Eigene Auktionen werden geladen ..." verschwindet von selbst, "Stand hh:mm".
+10 POST-ALLES – Briefkasten "Alles abholen" -> alle Briefe abgeholt, je Brief eine Chatzeile + Summe.
+11 ABBRECHEN-GRAU (TB181-4) – mit Weg zum Zustand "?" (Ergänzung 13:08): /reload, Meine Auktionen, sofort "Aktualisieren", Maus auf
+   "Nächste unterbotene abbrechen"; steht nirgends "?": überspringen -> grau, Tooltip "Preise werden noch geprüft – gleich nochmals".
+12 TT-REZEPT (TT-DE2) – Berufsfenster, Maus auf entzauberbares Rezept-Ergebnis -> "Herstellkosten (Rezept)" statt "Kaufpreis im AH (Scan)".
+13 MEIN-LAGER (MR2) – Markt > "Mein Lager" -> eigene Waren mit Empfehlung.
+14 VOLLSCAN-2X (T459 + SP1 d) – zweimal "Markt scannen", dann /ahs protokoll -> "ausserhalb von Aufgaben … (davon …)" und "bleibend … (bereinigt)".
+Alle Knopf- und Texte aus dem Code übernommen (Locale/UI-Dateien), keine Fachwörter (T880-Liste). Die Punkte werden nur von Hand abgehakt
+("Nicht OK" wie bisher); automatische Hit-Orte gibt es dafür nicht.
+Tests: T880 (14 Punkte, Abschnitt B, ≤ 9 Zeilen) und T836 (14 Punkte, 6 von 14 erledigt, Fenster springt zum ersten offenen = Schritt 7) grün in s42.
+TESTS: FULL 467 Szenarien: 466 PASS, 1 rot (s216_feed_memory – CPU-Zeit, bekannt). addon_check: AHSentinel-0.65.470.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: a1c86412d9bf7c53ed16720bbd8c8498.
