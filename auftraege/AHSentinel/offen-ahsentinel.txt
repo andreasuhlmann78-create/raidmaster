@@ -8423,3 +8423,25 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Seller.lua Neu-Einstellen/Unterboten + Preisprüfungs-Gründe, Learn.lua, MarketCore.lua Heute/Markt), gilt V1 (Se:V1Price). Preis von Hand
     bleibt. db.seller.undercut nicht mehr lesen, alte SavedVariables dürfen nicht stören. Locales/CHANGELOG EN/DE. Test s2_undercut_modes neu
     (kein Knopf; Klick auf Angebot = V1). Keine Sniper-Datei. Beleg im Bericht: grep, dass "undercut"-Modus nirgends mehr gelesen wird.
+
+>>> PRÜFUNG 30.11. 06:50 – AHS 0.65.452 bis 0.65.460 (Nachtarbeit): Supervisor ANGENOMMEN (Code), addon_check 0.65.460 OK (0 WARNUNG).
+    SN-SCHUTZ: diff 0.65.451..460 – Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, SniperTest.lua UNVERÄNDERT (Entscheid 20:39 eingehalten).
+    Nachbau selbst gelaufen (Tests Stand 91ae9d0 gegen Zip 0.65.460): s377, s378, s374, s375, s376, s6_batch, s380, s43, s366, s294, s11 – alle PASS.
+    - 0.65.452 T126: Bereinigungs-Bilder getrennt, Warnung ab 40 ms im Text. Frage "Warnung rot machen?": NEIN – Text genügt (Bereinigung macht der
+      Client, nicht AHS; eine rote Zeile würde Spieler ohne Handlungsmöglichkeit erschrecken). Bleibt so.
+    - 0.65.453/454 MKT-WID2 (1)–(2): Ursachen belegt, Rechnung 30s × 56 − 5 % = 15g96 nachgerechnet, geht auf. Verdacht "2x statt 1x" bleibt Messauftrag.
+    - 0.65.455 PROF-SP1 (2) Seiten: richtig; UI:Table auch Sniper-Liste (nur Anzeige), s366 gleich 52/0. VENDOR-ZAHL = Messzeile, im Spiel vergleichen.
+    - 0.65.456 BH-REN2 Punkt 2: Put/Take/Rückbuchungen/Twink/HBBuyback Zeile für Zeile gelesen – Anteil dn/dk bleibt erhalten (Take: dn vor p.q-Abzug,
+      volle Menge -> ganzer Anteil). HINWEIS NIEDRIG (AHS-BH-REN2b): Übergangsfall alter "mix"-Posten mit dq (ohne dn) + neue "de"-Buchung ->
+      Put setzt dn = nur neue Menge, DEShare nimmt dann den dn-Zweig und lässt den alten dq-Anteil fallen ("Lager aus Entzaubern" zu klein).
+      Vorschlag: in Put bei p.bt=="mix" und dn==nil und dq>0 zuerst dn/dk aus dq (wie DEShare-Altzweig) setzen. Test mit Gegenprobe.
+    - 0.65.457 PS-EIG1: ABWEICHUNG (Anteil oq/oc statt Art "own") ANGENOMMEN – Begründung belegt (zweite Art macht "mix", Handel und Eigenbedarf
+      desselben Items wären untrennbar); buchhaltung.md (2) eingehalten: s378 zeigt eine own-Buchung je Stück, Summe der Arten = Kopfzeile.
+      HINWEIS NIEDRIG (AHS-EIG1b): verkaufter Eigenbedarf steht in der Kopfzeile je Art unter "unbekannt" – für den Spieler unklar; Bezeichnung
+      "Eigenbedarf (verkauft)" o. ä. (Psychologie: Einzelfall verständlich). Im Spiel (Nutzer): ProfessionSentinel-Ziel kaufen, herstellen.
+    - 0.65.458: Tooltip deckend mit exakter Rücksetzung (s380); EINKAUF-VARIANTE nur lesen, 60-s-Sperre vor der Schleife – BRW1-Last vernachlässigbar.
+    - 0.65.459 SER1: Serie überspringt statt hängen; Gold-Sicherheit: nur Überspringen, nie anderer Preis. Richtig.
+    - 0.65.460 T1009 Sandbox: Ursache belegt, Behebung richtig.
+    Rote Tests 4 (Bericht 06:26): s2_undercut_modes -> Entscheid 06:31 (AHS-UC1); s59/s8_de_learn -> AHS klärt selbst gegen die Entscheide (eigene
+    Zusage 22:42) – bitte bis heute Mittag mit Beleg; s216 CPU-Zeit Nachbau bleibt "Verdacht, zu messen".
+    Nächste Reihenfolge AHS (heute, SN-SCHUTZ normal): AHS-UC1, dann Sniper-Punkte ROT2/VORNE (s381 gesehen)/Halt/UX3/PRE1 je einzeln mit s366-Vergleich.
