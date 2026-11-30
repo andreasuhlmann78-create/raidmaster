@@ -8585,3 +8585,20 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       lief ohne AH -> weniger Ansichten). Je Ansicht u. a. "Markt > Markt > Überfüllt: 28". MITTEL AHS-T750c: die 15 Stellen aus dem Bericht (Zeile
       T750 im Testbericht 07:47) einzeln belegen und beheben (Psychologie: abgeschnittener Text = Spieler versteht die Empfehlung nicht).
     Vollscan-Takt 07:2x gemessen: längstes eigenes Bild 6,2 ms (ui-refresh), über 16/40 ms: 0/0 – gut.
+
+>>> SPIELTEST 0.65.461 SNIPER-VORNE (Protokoll des Nutzers 08:03:58; Sniper 07:59–08:03, 3 Ziele 2589/2592/4338, ohne Kauf, AH offen,
+    Spiel im Vordergrund) – Supervisor 08:06:
+    Neue Zeile wirkt: 4 Minuten-Zeilen, Suchzeit 61–62 s, Pause 0 s, Kauf 0 s -> Messung sauber (Pausen-Fehler von gestern ausgeschlossen).
+    Suchen je Ziel gleich verteilt (99/100/101 = 33/33/34 %).
+    ERGEBNIS (selbst nachgerechnet, Summe 4 Min.):          vorne Ø    Treffer-Zeit (Anteil)   Abweichung
+       2589 Leinenstoff (11–14 Treffer ≤ Max)            17,5 %     122 s (22,9 %)          −5,4  (in ±10)
+       2592 Wollstoff   (60–65)                          54,8 %     199 s (37,4 %)          +17,4 (NICHT fair)
+       4338 Magiestoff  (65–67)                          27,8 %     211 s (39,7 %)          −11,9 (NICHT fair)
+       je Minute vorne/fair: 2592 52/30 · 55/38 · 59/48 · 53/37; 4338 23/37 · 30/42 · 31/41 · 27/40.
+    -> AHS-SN-ROT2: im Spiel NICHT BESTANDEN, jetzt sauber belegt. Wollstoff steht dauerhaft rund 17 Punkte zu oft vorne, Magiestoff 12 zu selten –
+       obwohl beide gleich viele Suchen und Treffer haben. Die Auswahl "am längsten nicht vorne" (0.65.445) ist im Spiel nicht fair.
+    Kauf 08:03:56: reserviert 1× Wollstoff erwartet 262, Preis vom Server 262 – stimmt.
+    Weiter: Entscheid des Nutzers zur Abwägung "fair reihum" gegen "Käufe im Nachbau" folgt (Frage 08:06). Bis dahin KEINE Änderung an der Auswahl.
+    AUFTRAG an AHS (Analyse, kein Code): mit diesem Protokoll belegen, WARUM Wollstoff vorne bleibt (Reihenfolge der Suchen 2589 -> 4338 -> 2592, Treffer
+    von 2592 kommt zuletzt und ist darum beim Wechsel immer der frischeste? Halt 2 s je Suche?), und den Nachbau s360/s366 so einstellen, dass er dieses
+    Bild (55/28/17) nachstellt – sonst taugt der Nachbau nicht als Beleg für eine neue Auswahl.
