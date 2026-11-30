@@ -1,0 +1,14 @@
+NACHTRAG AHSentinel 0.65.462 – eigener Fehler beim Veröffentlichen (Release auf GitHub ungleich der Discord-Zip) · 30.11.2026
+Projekt-Sitzung AHSentinel.
+
+Was passiert ist (belegt): Für 0.65.462 wurde die Zip richtig aus der GETESTETEN Kopie gebaut (FULL 455/3) – announce/ahsentinel__ahsentinel-0.65.462
+(Discord) ist korrekt, md5 im Bericht 0809. Das Veröffentlichungs-Skript kopiert aber die ARBEITSKOPIE ins Repo AHAnalyzerPro; dort lagen schon die
+ungetesteten Teile für 0.65.463 (TT-VEN2: Tooltip.lua/UI_Main.lua Zeilen-Kontext, TT-TXT2: Wortlaut, 10 Locales je 1 Schlüssel). Mein Versuch, vorher
+die getestete Kopie einzusetzen, scheiterte (rsync fehlt), ohne dass das Skript abbrach.
+Folgen: Commit 0c372bc (Repo) und das daraus gebaute GitHub-Release v0.65.462 (Asset 8 818 265 Bytes) enthalten diese Teile; die Discord-Zip nicht.
+Repo sofort zurückgesetzt: Commit 75e824c = Inhalt der Discord-Zip (geprüft: Tooltip.lua/UI_Main.lua ohne "AHS-TT-VEN2"). Das Release-Asset kann diese
+Sitzung nicht ersetzen (GitHub: "Creating, editing, or deleting releases is not permitted for this session type").
+Abhilfe: 0.65.463 enthält genau diese Teile GETESTET (s383, s384, Tooltip-Tests grün; FULL läuft) und ersetzt 0.65.462 als neueste Version.
+Gefahr gering (nur Tooltip-Anzeige und Text), kein Gold-, Kauf- oder Sniper-Weg betroffen. CurseForge/download nicht betroffen (bleibt 0.65.423).
+Vorbeugung: pub.sh bricht jetzt ab, wenn die Arbeitskopie vom Zip-Inhalt abweicht (SRC=<getestete Kopie> nötig), und kopiert aus der getesteten Kopie.
+Prüfregel-Vorschlag: bei jeder Annahme Release-Asset gegen announce-Zip vergleichen (Grösse/md5).
