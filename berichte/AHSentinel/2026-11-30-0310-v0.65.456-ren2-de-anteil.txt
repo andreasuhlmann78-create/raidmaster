@@ -1,0 +1,26 @@
+AHSentinel 0.65.456 – AHS-BH-REN2 Punkt 2 (Anteil "de" je Kostenbasis-Posten, auch "mix") – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Geändert: Books.lua, Activity.lua (nur Buchhaltung).
+
+Auftrag (Freigabe Supervisor 28.11. 09:10, NIEDRIG): Anteil "de" je Kostenbasis-Posten mitführen (auch bei "mix"), damit "Lager aus Entzaubern"
+stimmt; Test mit gemischtem Posten + Gegenprobe; buchhaltung.md Punkt 3 (Umbuchung) einhalten.
+
+1) Ursache (belegt, Activity.lua Act:DEStock bis 0.65.455): gezählt wurden nur Posten mit Art p.bt == "de". Mischt sich ein Entzauber-Posten mit
+   gekaufter Ware, wird p.bt = "mix" (Books.lua Put) -> sein ganzer Entzauber-Anteil fiel aus "Lager aus Entzaubern".
+2) Umsetzung:
+   - Books.lua Put: neue Felder je Posten p.dn (Stück aus Entzaubern) und p.dk (ihr umgebuchter Einstand = Kostenbasis nach Punkt 3). Eine "de"-Buchung
+     zählt ganz; ein reiner "de"-Posten (auch alter ohne dn) wird vor dem Mischen ganz als Anteil gesetzt (dn = q, dk = c).
+   - Take nimmt dn/dk anteilig mit (wie p.dq/p.dv beim Halten-Verlust) und gibt sie zurück; Verkaufsbuchungen (ausstehend, Rechnung, summiert) speichern
+     dn/dk; Rückbuchungen (Fehlbestand zurück, Rückkauf beim Händler inkl. Teil-Rückkauf, Reparaturen L1b/doppelt ausstehend) legen sie wieder dazu;
+     Post an Twink (BP2) trägt den Anteil zum Twink.
+   - Activity.lua Act:DEShare(p): reiner "de"-Posten ganz; "mix" mit dn: dn Stück / dk (höchstens Bestand/Einstand); alter "mix" ohne dn mit p.dq
+     (Preis beim Entzaubern bekannt): dq Stück zum Durchschnitts-Einstand. Act:DEStock summiert DEShare.
+   - Einstand der Verkäufe unverändert (Durchschnitt des Postens) -> Gewinn, Kopfzeile und Rendite-Tabelle rechnen genau wie vorher.
+3) Gegenprobe mit den Spieldaten 29.11. 20:22 (PC): kein Posten mit Art "de", 9 "mix"-Posten (259 Stück), keiner mit p.dq und keiner aus einer
+   Entzauber-Buchung -> "Lager aus Entzaubern" 0 vorher und nachher; die Änderung wirkt erst bei neuen gemischten Posten.
+4) Test s377 (neu): 10 Staub gekauft (1000) + Waffe (2000) entzaubert -> 4 Staub: Posten "mix" 14 / 3000, Anteil 4 / 2000 (vorher 0);
+   Verkauf 7: Einstand 1500 (Durchschnitt unverändert), Anteil 2 / 1000 in der Buchung, Rest 7 / 1500 davon 2 / 1000; Post an Twink: Anteil 2 / 1000
+   beim Twink; Gegenproben: gekaufter Posten 0, alter reiner "de"-Posten ganz, alter "mix" ohne dn mit dq: Durchschnitt, alter "de" + Kauf: alter
+   Bestand ganz; Summe 7 / 1400. PASS mit 0.65.456, FAIL mit 0.65.455. s54_de_window / s55_craft_own_mats PASS.
+TESTS: FULL 0.65.456 429 PASS / 24 FAIL, Fail-Liste = 0.65.455 (keine neue Rot-Stelle), s377 PASS. addon_check: OK · md5 9484524dbcf4e601467cc9ba80c1e7dc.

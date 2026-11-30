@@ -1,24 +1,23 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 30.11.2026 02:39 · Version 0.65.455 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
+## Stand 30.11.2026 03:09 · Version 0.65.456 (Discord); Referenz SN-SCHUTZ 0.65.441; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen; Zweig sicherung: aktuell/<RECHNER>/forever/konto-*/AHSentinel.lua.gz; PC = DESKTOP-NVITMSE).
 Arbeitskopie /home/claude/AHSentinel. Veröffentlichen: /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord;
  erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL scenarios_new.lua NICHT ändern (jedes Szenario lädt die Datei neu).
- FULL 0.65.455: 428/24 -> fail455.txt (= 454); s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
+ FULL 0.65.456: 429/24 -> fail456.txt (= 455); FULL-Befehl: cd tests/wowsim; FULL=1 bash run_all.sh <Kopie>; s43 schwankt (T126 18–19 ms mit GC). Spieldaten 20:22 entpackt: /tmp/claude-0/tb1/pc_2022/a.
 
 ## Gerade in Arbeit
 - Sniper-Dateien: ab 30.11. nur unter SN-SCHUTZ. Geparkt: /tmp/claude-0/park_sn446/ (ROT2-Nachtrag), /tmp/claude-0/halt1 (Halt ab Wechsel),
   /tmp/claude-0/pre1 (PRE1 + UX3), Tests park_sn446/scen_s363_s364.lua.
-- 0.65.446–451 ANGENOMMEN; 0.65.452–455 veröffentlicht, zur Prüfung.
-- 0.65.456 in Kopie /tmp/claude-0/dew2 (REN2 Punkt 2: Anteil "de" je Posten p.dn/p.dk, auch "mix"), Test /tmp/claude-0/s377_test.lua, Changelog
-  /tmp/claude-0/cl456.py. Echte Daten 29.11.: kein Entzauber-Lager, 9 mix-Posten ohne Entzaubern -> Anzeige unverändert.
+- 0.65.446–451 ANGENOMMEN; 0.65.452–456 veröffentlicht, zur Prüfung.
+- 0.65.456 veröffentlicht: REN2 Punkt 2 (Anteil "de" je Posten p.dn/p.dk, auch "mix"), Test s377.
 - 0.65.457 in Kopie /tmp/claude-0/eig (auf dew2): PS-EIG1 Eigenbedarf als Anteil je Posten p.oq/p.oc (statt Art "own", die beim Mischen
   zu "mix" würde), Ledger Le:PurchaseZweck liest Sniper-Ziel (Sniper.lua unverändert), Test /tmp/claude-0/s378_test.lua. Ungetestet.
 
 ## Nächste Schritte (Reihenfolge Entscheid 20:39, danach Masterplan)
-1. 0.65.456 (s377 + FULL), dann 0.65.457 Eigenbedarf (s378 + FULL, s54/s55 mitprüfen). Danach Einkauf-Zeilen beschriften, MKT-WID2 (3).
+1. 0.65.457 Eigenbedarf (Kopie eig = 456 + Eigenbedarf) (s378 + FULL, s54/s55 mitprüfen). Danach Einkauf-Zeilen beschriften, MKT-WID2 (3).
 2. rote Tests [?] messen und begründen/reparieren (Liste im Bericht 0.65.446). Probe Marktwert: /tmp/claude-0/probe (MVPROBE=1).
 3. Masterplan 2b ohne Sniper-Dateien: TT-WEG, MW-AUSR, BH-QUOTE, BH-LEER, DE-WID1, MKT-WID2, PROF-SP1, VEN-GW1, SN-LB1 (Sniper? prüfen) …
 4. Ab 30.11. unter SN-SCHUTZ: ROT2-Nachtrag (geparkt) + Halt ab Wechsel (s366 vorher/nachher; Basis 0.65.445: 60 Rasten, nicht bereit 7,
