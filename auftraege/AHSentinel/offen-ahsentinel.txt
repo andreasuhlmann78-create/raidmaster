@@ -8714,3 +8714,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     aus #text = UTF-8-Bytes (Kyrillisch 2 Byte/Zeichen -> doppelt so breit). Neuer Stand zählt Zeichen; s10_layout_fill ruRU/zhCN/koKR mit 0.65.470 selbst
     PASS. Gegenprobe (künstlich lange Beschriftung -> rot) laut Bericht vorhanden. -> GESCHLOSSEN (Testfehler). s10 jetzt in allen Sprachen im FULL – gut.
     Prüfregel E 30.11. ergänzt (Befund aus dem Nachbau in anderer Sprache erst nach Prüfung der Mess-Hilfe auf UTF-8 melden).
+
+>>> KONTROLLGANG 14:54 – AHS 0.65.471 (s216-Ursache NoteStackMem): Supervisor ANGENOMMEN (Code), md5 043c8f9c… = Bericht, GitHub-Release-Inhalt GLEICH,
+    diff = AHAnalyzerPro.lua, Vollscan.lua, Version – keine Sniper-Datei. Ursache BELEGT (StackMemSize baute je Eintrag eine Zeichenkette nur zum Zählen,
+    13–16 ms am Stück nach dem Vollscan) – damit ist "s216 = CPU-Schwankung/Umgebung" (bisher Verdacht) WIDERLEGT, gute Arbeit. Ergebnis gleich (s392
+    vergleicht mit alter Rechnung inkl. Kanten). Nachbau selbst: s392, s216, s87, s10_quality_picker, s366 PASS -> Nachbau jetzt ohne rote Tests.
+    Nachtrag s10_quality_picker (nur Test, Warten auf die Liste statt fest 1 s): ok. Verdacht "seit R1–R7 mehr Neuaufbau-Aufgaben vor ui:chartlist"
+    im Blick behalten – im Spiel prüfen, ob die Charts-Liste spürbar später kommt (Abnahme-Punkt 8 mit beobachten).
