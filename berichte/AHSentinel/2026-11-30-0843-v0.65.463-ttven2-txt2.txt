@@ -17,3 +17,6 @@ Diese Version ersetzt das GitHub-Release v0.65.462 (enthielt diese Teile ungetes
    Test s384 (Händler -> neuer Wortlaut, Gegenprobe Verkaufen unverändert). FAIL mit 0.65.462.
 TESTS: FULL 0.65.463 457 PASS / 3 FAIL (s59, s8_de_learn, s216 wie 0.65.462), keine neue Rot-Stelle. addon_check: OK · md5 368f25ca00dcb5d1a7b5d3ef104771c8.
 RELEASE-ASSET: Vergleich Release-Inhalt gegen diese Zip folgt als Nachtrag in derselben Datei (Release wird erst nach dem Push gebaut).
+NACHTRAG RELEASE-ASSET (08:43): GitHub-Release v0.65.463 (Ziel-Commit 5bce1ec, Asset 8 818 494 Bytes, md5 03c6b448…) heruntergeladen und entpackt,
+  ebenso announce-Zip (md5 368f25ca…): 112 / 112 Dateien, diff -rq ohne Unterschied -> INHALT GLEICH. md5 der Zip-Dateien ist verschieden, weil der
+  Workflow selbst packt (Zeitstempel/Reihenfolge) – Inhalt Datei für Datei identisch. Repo-Dateien = getestete Kopie (cmp aller *.lua/*.toc/*.md).
