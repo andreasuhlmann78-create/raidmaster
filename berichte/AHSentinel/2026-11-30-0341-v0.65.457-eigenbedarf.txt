@@ -1,0 +1,35 @@
+AHSentinel 0.65.457 – AHS-PS-EIG1 Buchung Eigenbedarf (Vorschlag a–e aus 0.65.435) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 30.11.2026
+
+SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert. Ledger.lua LIEST nur Sn:GetTarget(key).zweck beim Buchen eines Kaufs
+(nach dem Kauf, ausserhalb von Suche/Kauf/Takt). Geändert: Books.lua, Activity.lua, Ledger.lua, Merge.lua, UI_Ledger.lua, 10 Locales (1 Schlüssel).
+
+Freigabe Supervisor 28.11. 10:10: "FREIGEGEBEN wie vorgeschlagen (buchhaltung.md: Eigenbedarf nicht im Handelsgewinn, je Stück genau eine own-Buchung,
+Summe der Arten = Kopfzeile bleibt)". buchhaltung.md Grundsatz (2) gelesen.
+
+ABWEICHUNG vom Vorschlag b) (bitte prüfen): statt einer eigenen Art "own" ein Eigenbedarf-ANTEIL je Kostenbasis-Posten (p.oq Stück, p.oc Einstand).
+Grund (belegt, Books.lua Put): eine zweite Art im selben Posten wird zu "mix" – Eigenbedarf und Handelsware desselben Items (z. B. Erz zum Skillen und
+Erz zum Flippen) wären danach nicht mehr zu trennen. Mit dem Anteil bleibt die Handelsware unberührt (Durchschnitt nur über sie).
+
+Umsetzung:
+a) Ledger.lua Le:PurchaseZweck(p): p.zweck oder Sniper-Ziel (Schlüssel p.key, Schnittstelle zweck = "eigenbedarf") -> Ledger-Eintrag e.zweck ->
+   BK:OnBuy(…, zweck). War die Rechnung schneller (KAUF-DOPPELT a, als Handelsware gebucht): BK:MarkOwn bucht die Stück zum Eigenbedarf um.
+b) BK:OnBuy mit Zweck: Posten wie bisher (Art flip), dazu p.oq/p.oc; Kaufbuchung own = 1. BK:StockValues zählt nur Handelsware; Eigenbedarf
+   getrennt (BK.stockOwn) -> neue Zeile "Eigenbedarf im Lager (kein Handel): %d Stück · Einstand %s" unter "Lager (dieser Charakter)".
+c) Verbrauch: BK:OnCraft nimmt Zutaten zuerst aus dem Eigenbedarf -> Buchung own "verbraucht" (src craft), Produkt ohne diese Kosten; Rest wie bisher.
+   EB1 BK:CheckOwnUse (Anlegen): zuerst Eigenbedarf, dann Handelsware, EINE own-Buchung "angelegt" je Stück (done-Zähler wie bisher).
+   Lager-Abgleich BK:CorrectStock: Fehlendes zuerst aus dem Eigenbedarf (own "verbraucht", keine Fehlbestand-Meldung).
+d) Verkauf: Take nimmt zuerst Handelsware, erst danach Eigenbedarf (Buchung e.oq/e.oc). Rendite (Act:BusinessBooks): dieser Anteil unter "Sonstiges";
+   Kopfzeile je Art (BK:Summary byType) unter "unbekannt". Erlös/Einstand/Gewinn gesamt unverändert.
+e) Kopfzeile: Eigenbedarf (verbraucht/angelegt) ist s.ownUse (EB1), nicht im Handelsgewinn; Summe der Arten = Kopfzeile (Test).
+   Post an Twink trägt den Anteil mit (auch im xfer-Protokoll); Zusammenführen zweier Rechner (Merge.lua) führt ihn mit (Kauf own, own/craft, Verkauf).
+   "Lager aus Entzaubern" (0.65.456) zählt den Eigenbedarf-Anteil nie.
+Ohne Zweck: alle Wege rechnen wie bisher (oq = 0 -> Take/Put/StockValues identisch).
+
+Test s378 (neu, 22 Prüfungen): Kauf ohne Zweck = wie bisher; Kauf 5 Erz mit Zweck -> 5 / 1000 Eigenbedarf, Lagerwert unverändert; Herstellen mit 7 Erz
+-> genau eine own-Buchung "verbraucht 5 / 1000", Produkt Einstand 200; Summary ownUse 1000 (5 Stück), Gewinn 0; Helm (1 Eigenbedarf 500 + 1 Handel 700)
+anlegen -> eine own-Buchung 500, zweiter Abgleich keine; Verkauf 10 (8 Handel + 2 Eigenbedarf) -> Sonstiges 400 / 300, Flippen 1600 / 800, Summe der
+Arten = Kopfzeile, byType unbekannt +100 / flip +800; MarkOwn 3 von 4; Zweck aus Sniper-Ziel bzw. am Kauf. PASS mit 0.65.457, FAIL mit 0.65.456.
+65 Buchhaltungs-Szenarien einzeln: keine neue Rot-Stelle gegen 0.65.456 (persist_b nur mit Partner, wie bisher).
+Im Spiel prüfen (Nutzer): ProfessionSentinel-Ziel kaufen, herstellen -> Buchhaltung: kein Verlust "Herstellen", Eigenbedarf steigt.
+TESTS: FULL 0.65.457 430 PASS / 24 FAIL, Fail-Liste = 0.65.456 (keine neue Rot-Stelle), s377 + s378 PASS. addon_check: OK · md5 f05b2efd8dff459c6f1b123a54621d34.
