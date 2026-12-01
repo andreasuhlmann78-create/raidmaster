@@ -1,44 +1,33 @@
 {
- "ausgewertet": "2026-12-01T15:35:45Z",
+ "ausgewertet": "2026-12-01T16:13:43Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
-   "berichte": 187,
+   "berichte": 189,
    "letzter_test": {
-    "id": "AHSentinel-1796121783-de50f3-1",
-    "version": "0.65.480",
-    "time": 1796121672,
+    "id": "AHSentinel-1796141392-af19b1-1",
+    "version": "0.65.486",
+    "time": 1796141296,
     "counts": {
      "client": 0,
-     "fehler": 1,
-     "ok": 6,
+     "fehler": 0,
+     "ok": 7,
      "uebersprungen": 1
     }
    },
-   "fehler_tests": [
-    {
-     "addon": "AHSentinel",
-     "art": "test",
-     "version": "0.65.480",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T750",
-     "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
-     "detail": "ergebnis: 15 Befunde · dazu 101 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 168 von 168 Ansichten) · je Art: abgeschnitten 15 · gekürzt (Tooltip) 101 · je Ansicht: Fenster > Preisverlauf: 20 · Markt > Markt > Flippen: 20 · Verkaufen > Einstellen: 12 ·… | erwartet: 0 Befunde · geprüft m von m",
-     "bericht": "AHSentinel-1796121783-de50f3-1"
-    }
-   ],
+   "fehler_tests": [],
    "fehler_spiel": []
   },
   "BuffSentinel": {
-   "berichte": 19,
+   "berichte": 20,
    "letzter_test": {
-    "id": "BuffSentinel-1796129337-823648-1",
-    "version": "0.9.100",
-    "time": 1796129316,
+    "id": "BuffSentinel-1796139907-81d05f-1",
+    "version": "0.9.101",
+    "time": 1796139878,
     "counts": {
      "client": 16,
-     "fehler": 7,
-     "ok": 238,
+     "fehler": 3,
+     "ok": 242,
      "uebersprungen": 11
     }
    },
@@ -46,72 +35,32 @@
     {
      "addon": "BuffSentinel",
      "art": "test",
-     "version": "0.9.100",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T29",
-     "name": "Ereignisse",
-     "detail": "ergebnis: fehlt:  · nach Kampfbeginn sichtbar: 1 · in diesem Client unbekannt: LEARNED_SPELL_IN_TAB",
-     "bericht": "BuffSentinel-1796129337-823648-1"
-    },
-    {
-     "addon": "BuffSentinel",
-     "art": "test",
-     "version": "0.9.100",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T294",
-     "name": "Protokollfenster zeigt den Text (zurückgelesen), zweites Öffnen, gekürzt statt leer (BS-PROT-LEER)",
-     "detail": "ergebnis: falsch: real · Fenster 0/40877 true",
-     "bericht": "BuffSentinel-1796129337-823648-1"
-    },
-    {
-     "addon": "BuffSentinel",
-     "art": "test",
-     "version": "0.9.100",
+     "version": "0.9.101",
      "client": "forever 1.60.1 (Interface 16001)",
      "id": "T286",
      "name": "Raster-Anordnung: je Reihe, Gruppen, Richtung, Tanks zuerst, Abstand (BS-RASTER-LAY1)",
-     "detail": "ergebnis: falsch: role,raid,flat,partial,grow",
-     "bericht": "BuffSentinel-1796129337-823648-1"
+     "detail": "ergebnis: falsch: role,raid,flat,partial,grow · role o=43125 p4=TOPLEFT 14.000000953674/-22.000001907349 x3=76.000007629395 y1=-22.000001907349 aktiv=true n=7 · raid x6=14.000000953674 y6=-78 y16=-190 · grow up=BOTTOMLEFT 76.000007629395/8.0000009536743 right=TOPLEFT 14.000000953674/-78 left=TOPRIGHT -14.0…",
+     "bericht": "BuffSentinel-1796139907-81d05f-1"
     },
     {
      "addon": "BuffSentinel",
      "art": "test",
-     "version": "0.9.100",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T285",
-     "name": "Waffensätze: Dolch wechselt die Hand (DEF/OFF), Symbol, gleicher Satz, teilweise (BS-WAFFE2)",
-     "detail": "ergebnis: falsch: partial · nil",
-     "bericht": "BuffSentinel-1796129337-823648-1"
-    },
-    {
-     "addon": "BuffSentinel",
-     "art": "test",
-     "version": "0.9.100",
+     "version": "0.9.101",
      "client": "forever 1.60.1 (Interface 16001)",
      "id": "T88",
      "name": "Neuinstallation",
-     "detail": "",
-     "bericht": "BuffSentinel-1796129337-823648-1"
+     "detail": "ergebnis: falsch: profil=false,auto{enabled=true,share=true}",
+     "bericht": "BuffSentinel-1796139907-81d05f-1"
     },
     {
      "addon": "BuffSentinel",
      "art": "test",
-     "version": "0.9.100",
+     "version": "0.9.101",
      "client": "forever 1.60.1 (Interface 16001)",
      "id": "T162",
      "name": "Regressionen: jeder Befund hat einen Test, der gelaufen ist",
-     "detail": "ergebnis: Regressionen: 50 von 50 vorhanden · FEHLER: 0.9.7-T29 LEARNED_SPELL_IN_TAB fehlt in Forever; BS-WAFFE2 Sätze erkennbar, Handwechsel, teilweise (29.11. 19:24); BS-RASTER-LAY1 Raster-Anordnung (29.11. 20:24)",
-     "bericht": "BuffSentinel-1796129337-823648-1"
-    },
-    {
-     "addon": "BuffSentinel",
-     "art": "test",
-     "version": "0.9.100",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T250",
-     "name": "Eigene Rechenzeit je Bild der Testroutine (Last des Spiels nicht mitgezählt)",
-     "detail": "ergebnis: längste eigene Rechenzeit 43.9 ms (T294), Median der drei längsten 28.2 ms · höchstens 40 ms: nein · höchstens 2× Median: ja",
-     "bericht": "BuffSentinel-1796129337-823648-1"
+     "detail": "ergebnis: Regressionen: 50 von 50 vorhanden · FEHLER: BS-RASTER-LAY1 Raster-Anordnung (29.11. 20:24)",
+     "bericht": "BuffSentinel-1796139907-81d05f-1"
     }
    ],
    "fehler_spiel": [
@@ -373,84 +322,34 @@
  },
  "offen": [
   {
-   "addon": "AHSentinel",
-   "art": "test",
-   "version": "0.65.480",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T750",
-   "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
-   "detail": "ergebnis: 15 Befunde · dazu 101 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 168 von 168 Ansichten) · je Art: abgeschnitten 15 · gekürzt (Tooltip) 101 · je Ansicht: Fenster > Preisverlauf: 20 · Markt > Markt > Flippen: 20 · Verkaufen > Einstellen: 12 ·… | erwartet: 0 Befunde · geprüft m von m",
-   "bericht": "AHSentinel-1796121783-de50f3-1"
-  },
-  {
    "addon": "BuffSentinel",
    "art": "test",
-   "version": "0.9.100",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T29",
-   "name": "Ereignisse",
-   "detail": "ergebnis: fehlt:  · nach Kampfbeginn sichtbar: 1 · in diesem Client unbekannt: LEARNED_SPELL_IN_TAB",
-   "bericht": "BuffSentinel-1796129337-823648-1"
-  },
-  {
-   "addon": "BuffSentinel",
-   "art": "test",
-   "version": "0.9.100",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T294",
-   "name": "Protokollfenster zeigt den Text (zurückgelesen), zweites Öffnen, gekürzt statt leer (BS-PROT-LEER)",
-   "detail": "ergebnis: falsch: real · Fenster 0/40877 true",
-   "bericht": "BuffSentinel-1796129337-823648-1"
-  },
-  {
-   "addon": "BuffSentinel",
-   "art": "test",
-   "version": "0.9.100",
+   "version": "0.9.101",
    "client": "forever 1.60.1 (Interface 16001)",
    "id": "T286",
    "name": "Raster-Anordnung: je Reihe, Gruppen, Richtung, Tanks zuerst, Abstand (BS-RASTER-LAY1)",
-   "detail": "ergebnis: falsch: role,raid,flat,partial,grow",
-   "bericht": "BuffSentinel-1796129337-823648-1"
+   "detail": "ergebnis: falsch: role,raid,flat,partial,grow · role o=43125 p4=TOPLEFT 14.000000953674/-22.000001907349 x3=76.000007629395 y1=-22.000001907349 aktiv=true n=7 · raid x6=14.000000953674 y6=-78 y16=-190 · grow up=BOTTOMLEFT 76.000007629395/8.0000009536743 right=TOPLEFT 14.000000953674/-78 left=TOPRIGHT -14.0…",
+   "bericht": "BuffSentinel-1796139907-81d05f-1"
   },
   {
    "addon": "BuffSentinel",
    "art": "test",
-   "version": "0.9.100",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T285",
-   "name": "Waffensätze: Dolch wechselt die Hand (DEF/OFF), Symbol, gleicher Satz, teilweise (BS-WAFFE2)",
-   "detail": "ergebnis: falsch: partial · nil",
-   "bericht": "BuffSentinel-1796129337-823648-1"
-  },
-  {
-   "addon": "BuffSentinel",
-   "art": "test",
-   "version": "0.9.100",
+   "version": "0.9.101",
    "client": "forever 1.60.1 (Interface 16001)",
    "id": "T88",
    "name": "Neuinstallation",
-   "detail": "",
-   "bericht": "BuffSentinel-1796129337-823648-1"
+   "detail": "ergebnis: falsch: profil=false,auto{enabled=true,share=true}",
+   "bericht": "BuffSentinel-1796139907-81d05f-1"
   },
   {
    "addon": "BuffSentinel",
    "art": "test",
-   "version": "0.9.100",
+   "version": "0.9.101",
    "client": "forever 1.60.1 (Interface 16001)",
    "id": "T162",
    "name": "Regressionen: jeder Befund hat einen Test, der gelaufen ist",
-   "detail": "ergebnis: Regressionen: 50 von 50 vorhanden · FEHLER: 0.9.7-T29 LEARNED_SPELL_IN_TAB fehlt in Forever; BS-WAFFE2 Sätze erkennbar, Handwechsel, teilweise (29.11. 19:24); BS-RASTER-LAY1 Raster-Anordnung (29.11. 20:24)",
-   "bericht": "BuffSentinel-1796129337-823648-1"
-  },
-  {
-   "addon": "BuffSentinel",
-   "art": "test",
-   "version": "0.9.100",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T250",
-   "name": "Eigene Rechenzeit je Bild der Testroutine (Last des Spiels nicht mitgezählt)",
-   "detail": "ergebnis: längste eigene Rechenzeit 43.9 ms (T294), Median der drei längsten 28.2 ms · höchstens 40 ms: nein · höchstens 2× Median: ja",
-   "bericht": "BuffSentinel-1796129337-823648-1"
+   "detail": "ergebnis: Regressionen: 50 von 50 vorhanden · FEHLER: BS-RASTER-LAY1 Raster-Anordnung (29.11. 20:24)",
+   "bericht": "BuffSentinel-1796139907-81d05f-1"
   },
   {
    "addon": "BuffSentinel",
@@ -624,11 +523,11 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 344,
-    "neueste": "testberichte/diagnose/AHSentinel/0.65.483-e4add4005e1f.txt"
+    "anzahl": 345,
+    "neueste": "testberichte/diagnose/AHSentinel/0.65.486-aca977dc3d89.txt"
    },
    "BuffSentinel": {
-    "anzahl": 315,
+    "anzahl": 316,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.101-bca85e47fe99.txt"
    },
    "GSMesstest": {
@@ -640,26 +539,26 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 429,
+    "anzahl": 430,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 317,
+    "anzahl": 318,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 399,
+    "anzahl": 400,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 371,
+    "anzahl": 372,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 449,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796111277-29989b.json"
+    "anzahl": 450,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796141515-e15e45.json"
    }
   }
  }
