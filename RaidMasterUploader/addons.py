@@ -45,7 +45,7 @@ FOLDERS = ("announce", "download")       # Reihenfolge = Vorrang bei gleicher Ve
 STABLE_FOLDERS = ("download",)           # RM-UPD2: Kanal "stabil" (Standard) – nur abgenommene Zips
 CHECK_SECONDS = 300
 RETRY_MINUTES = (1, 2, 4, 8, 16)         # danach Ruhe bis zur nächsten Version bzw. zum Neustart
-NEVER = {"gsmesstest"}                   # nie installieren (Messwerkzeuge u. ä.), Kleinschreibung
+NEVER = {"gsmesstest", "ahsentinel_fremd"}   # nie installieren (Messwerkzeuge; UP-FREMD1: die Datei schreibt der Uploader selbst)
 MAX_ZIP = 60 * 1024 * 1024               # grösste erlaubte Zip (Schutz gegen Fehlgriffe)
 CONFIG_KEY = "addons_auto_installieren"
 PATH_KEY = "addons_pfad"

@@ -12,6 +12,9 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    Addons-automatisch-aus.bat, then restart the uploader.
 6. Start it automatically with Windows: press Windows key + R, type shell:startup and put a
    shortcut to uploader.bat into the folder that opens.
+7. Market prices (from 2.3.31): once an hour the uploader fetches market prices from AHledger (ahledger.com) for AHSentinel
+   (folder AddOns\AHSentinel_Fremd, "Prices from AHledger") – only until 09 Dec 2026, then it empties the file. To switch it off:
+   double-click Fremdpreise-aus.bat (on: Fremdpreise-an.bat), then restart the uploader. New installations: off.
 
 After every /reload or logout, DKP, loot, assignments and specs show up in Discord within a few
 seconds. In the game, the page "Discord" (or /rm discord) shows the full step-by-step guide.

@@ -846,6 +846,8 @@ class Daten:
                      **({"update": dict(self.d["update"])} if isinstance(self.d.get("update"), dict) else {}),   # UP-UPD1
                      **({"einstellungen": dict(self.d["einstellungen"])}                                     # RM-UPD3
                         if isinstance(self.d.get("einstellungen"), dict) else {}),
+                     **({"fremd": dict(self.d["fremd"])}             # UP-FREMD1 Stufe A: nur Abgleich-Statistik, keine Fremdpreise
+                        if isinstance(self.d.get("fremd"), dict) else {}),
                      "tage": {"anzahl": len(tage), "von": tage[0] if tage else "", "bis": tage[-1] if tage else "",
                               "grenze_tage": DAYS_KEEP, "grenze_mb": REPO_MAX // (1024 * 1024)}}   # UP-TAGE
         self.days_now = tage

@@ -72,8 +72,9 @@ import daten  # noqa: E402  (Daten für die Prüf-Sitzung, ab 2.3.0)
 import addons  # noqa: E402  (UP-AUTO1: neue Addon-Versionen selbst installieren, ab 2.3.21, Standard aus)
 import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "j", ab 2.3.24)
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
+import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31, bis 09.12.2026)
 
-VERSION = "2.3.30"
+VERSION = "2.3.31"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400
@@ -136,7 +137,8 @@ def load_config() -> dict:
 # UP-AUTO1: setzt nur der Nutzer (Datei bzw. .bat); UP-CFG1: die Kanal-Adressen kommen nur aus der Datei (Übernahme aus dem
 # Download-Ordner schreibt sie dort) – ein laufender Uploader (Stand vom Start) überschreibt keinen dieser Schlüssel.
 USER_KEYS = ("addons_auto_installieren", "addons_pfad", "einstellungen_aus_downloads", "downloads_pfad",
-             "webhook_url", "test_webhook_url", "bot_id", "addons_auto_gewaehlt", "addons_kanal")
+             "webhook_url", "test_webhook_url", "bot_id", "addons_auto_gewaehlt", "addons_kanal",
+             "fremdpreise")                    # UP-FREMD1 (2.3.31): Fremdpreise-an.bat / -aus.bat
 
 
 def save_config(cfg: dict, keep_user_keys: bool = True):
@@ -183,6 +185,31 @@ def addons_channel(arg: str):
     save_config(cfg, keep_user_keys=False)
     print("Addons: " + ("auch TESTVERSIONEN (Discord) installieren" if arg == "an" else "nur STABILE Versionen installieren") +
           ". Gilt ab dem nächsten Start des Uploaders (Uploader-Fenster schliessen und neu starten).")
+
+
+def fremd_toggle(arg: str):
+    """UP-FREMD1: Fremdpreise-an.bat / -aus.bat – Marktpreise von AHledger für AHSentinel holen (höchstens 1x je Stunde)."""
+    if arg not in ("an", "aus"):
+        print("Aufruf: uploader.py --fremdpreise an|aus")
+        return
+    cfg = load_config()
+    cfg[fremd.CONFIG_KEY] = arg == "an"
+    save_config(cfg, keep_user_keys=False)
+    print("Fremdpreise von AHledger (ahledger.com) für AHSentinel: " + ("AN" if arg == "an" else "AUS") +
+          ". Gilt ab dem nächsten Start des Uploaders (Uploader-Fenster schliessen und neu starten).")
+
+
+def fremd_default(cfg: dict) -> dict:
+    """UP-FREMD1: fehlt der Schalter (erster Start mit 2.3.31), einmal festlegen – bestehende Installation an, neue aus."""
+    if fremd.CONFIG_KEY in cfg:
+        return cfg
+    cfg = dict(cfg)
+    cfg[fremd.CONFIG_KEY] = fremd.default_for(cfg)
+    try:
+        save_config(cfg, keep_user_keys=False)
+    except OSError:
+        pass
+    return cfg
 
 
 def starter_syncing() -> bool:
@@ -1185,6 +1212,11 @@ def main():
         addons_channel(sys.argv[i] if i < len(sys.argv) else "")
         input("Enter zum Beenden ...")
         return
+    if "--fremdpreise" in sys.argv:
+        i = sys.argv.index("--fremdpreise") + 1
+        fremd_toggle(sys.argv[i] if i < len(sys.argv) else "")
+        input("Enter zum Beenden ...")
+        return
     if "--daten-testen" in sys.argv:
         conf, problem = daten.read_config(HERE)
         if conf:
@@ -1215,7 +1247,7 @@ def main():
     if len(starts) > 1:
         log("Hinweis: Im Windows-Autostart stehen mehrere Uploader-Einträge (" + ", ".join(starts) + ") – "
             "Autostart-einrichten.bat einmal ausführen, dann bleibt nur einer.")
-    cfg = load_config()
+    cfg = fremd_default(load_config())               # UP-FREMD1: vor choose_path (das speichert den Pfad bei neuen Installationen)
     stored = cfg.get("savedvariables_path") or ""
     had_stored = bool(stored) and os.path.isfile(stored)
     path = choose_path(cfg)
@@ -1271,6 +1303,12 @@ def main():
         kanal = "auch Testversionen (Discord)" if addons.channel_folders(cfg) == addons.FOLDERS else "nur stabile Versionen"
         log(f"Addons: neue Versionen werden automatisch installiert ({kanal}, alle {addons.CHECK_SECONDS // 60} Min.) in "
             f"{adir or 'unbekannt – addons_pfad eintragen'}. Ausschalten: Addons-automatisch-aus.bat.")
+    fremder = None
+    if fremd.enabled(cfg):                               # UP-FREMD1: Marktpreise von AHledger für AHSentinel (bis 09.12.2026)
+        roots_f = dict(syncer.roots) if syncer is not None else sync.find_roots()
+        fremder = fremd.Fremd(cfg, reporter.st, lambda: save_state(reporter.st), log, VERSION,
+                              addons.forever_addons_dir(cfg, roots_f), os.path.dirname(os.path.abspath(path)),
+                              get=lambda url, headers: addons.http_get(url, headers, ctx=ctx))
     next_sync, last_status, status_text = time.time() + SYNC_TICK, time.time(), ""
     conf_seen = sync_config_mtime()
     next_lock = time.time() + SYNC_LOCK_EVERY
@@ -1292,6 +1330,8 @@ def main():
                 path = new
                 last_sent = 0.0
                 reporter.set_folder(os.path.dirname(os.path.abspath(path)))
+                if fremder is not None:
+                    fremder.sv_dir = os.path.dirname(os.path.abspath(path))
                 log("Überwache: " + path)
         gs_file = guildsentinel_path(cfg, path)
         try:
@@ -1364,6 +1404,12 @@ def main():
                 return
         except Exception as e:  # noqa: BLE001
             log(f"Update: {e}")
+        # UP-FREMD1: höchstens 1 Abruf je Stunde; Fehler stören nichts anderes
+        if fremder is not None:
+            try:
+                fremder.tick()
+            except Exception as e:  # noqa: BLE001
+                log(f"Fremdpreise: {e.__class__.__name__}")
         # UP-AUTO1: nach dem Hochladen, im selben Ablauf (nie gleichzeitig); Fehler stören nichts anderes
         if installer is not None:
             try:

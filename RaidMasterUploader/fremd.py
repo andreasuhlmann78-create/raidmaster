@@ -1,0 +1,469 @@
+"""UP-FREMD1 (ab 2.3.31): Fremdpreise von AHledger über den Uploader (im Spiel gibt es kein Internet).
+
+Entscheide des Nutzers 01.12.2026: 05:05 "Wir verfolgen Update über den Uploader", 06:22 "Wir übernehmen die Preise, solange wir dürfen!",
+06:27 "bei den Offizieren bitte auch", 06:29 Offiziere sind informiert (keine eigene Meldung im Uploader).
+
+Quelle (Doku https://ahledger.com/developers, gelesen 01.12.2026): GET https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu
+  Klartext. Kopfzeile "AHL1|<Markt mit />|<Unixzeit>|<Anzahl Zeilen>", danach je Item eine Zeile mit 9 Feldern, getrennt mit ":":
+    1 Item-ID · 2 Median (Kupfer) · 3 Minimum Buyout (Kupfer) · 4 Menge · 5 Median 7 Tage · 6 Median 30 Tage · 7 Tief 30 Tage ·
+    8 Hoch 30 Tage · 9 geschätzt verkaufte Stück je Tag x10 (3600 = 360/Tag, 4 = 0,4/Tag). Leeres Feld = unbekannt.
+  ETag (unverändert -> 304, kostet nichts), Cache 1 Min., 429 mit Retry-After. Nennung: "Prices from AHledger (ahledger.com)".
+  Bedingungen: nie als eigenen Scan ausgeben; ab 10.12.2026 nichts über die Cache-Zeit hinaus speichern.
+
+Ablauf (nur wenn der Schalter "fremdpreise" in uploader_config.json an ist):
+  * höchstens 1 Abruf je Stunde (auch nach Fehlern), mit If-None-Match und User-Agent mit der Uploader-Version; 429/503 -> nicht vor
+    Retry-After (mindestens 1 Stunde).
+  * Kopfzeile und JEDE Zeile werden geprüft (AHL1, Markt, Zeit, Anzahl = Zeilen, 9 Felder, nur Zahlen). Sonst wird nichts geschrieben.
+  * Stufe A: Abgleich IM SPEICHER gegen den neuesten eigenen Scan (AHSentinel.lua neben RaidMaster.lua: markets["Alle|Horde"].own.data
+    .price/.qty, .t). Nur die Statistik (Zeile GSFREMD1) geht ins Fenster und in die Daten-Lieferung – keine Fremdpreise.
+  * Stufe B: Datei <AddOns>/AHSentinel_Fremd/Fremd.lua (eigenes Mini-Addon, NICHT die SavedVariables) mit der globalen Tabelle
+    AHSentinelFremdDB; AHSentinel liest sie beim Einloggen bzw. /reload. Erst Zwischendatei, dann umbenennen (nie eine halbe Datei).
+  * HARTE FRIST: ab 09.12.2026 23:00 UTC (= 10.12. 00:00 Zürich) holt der Uploader nichts mehr und LEERT die Datei (items = {},
+    abgelaufen = true). Zeit aus der Systemuhr (UTC), nicht aus der Datei. Verlängern nur mit schriftlicher Erlaubnis/Lizenz von
+    AHledger (Eintrag des Supervisors) – dann mit einer neuen Uploader-Version.
+  Fehler (kein Netz, 429, 503, kaputte Tabelle, leere Tabelle, AddOns-Ordner fehlt) -> eine Zeile im Fenster, sonst läuft alles weiter.
+"""
+from __future__ import annotations
+
+import email.utils
+import os
+import re
+import time
+
+CONFIG_KEY = "fremdpreise"
+URL = "https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu"
+MARKT = "forever.pvp.horde.eu"
+KOPF_MARKT = "forever/pvp/horde/eu"
+NENNUNG = "Prices from AHledger (ahledger.com)"
+FRIST = 1796857200                 # 09.12.2026 23:00:00 UTC = 10.12.2026 00:00 Zürich (calendar.timegm, im Test geprüft)
+INTERVALL = 3600                   # höchstens 1 Abruf je Stunde
+ADDON = "AHSentinel_Fremd"
+LUA = "Fremd.lua"
+FELDER = ("minBuyout", "median", "menge", "absatzTag")
+EIGENER_MARKT = "Alle|Horde"       # unser Markt = EU PvP Horde (belegt über Mengen, Supervisor 01.12. 06:15)
+MAX_BYTES = 8 * 1024 * 1024        # grösser = verworfen (heute ~310 KB)
+TOC_INTERFACE = "11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50504, 120105"   # wie AHSentinel.toc
+
+KOPF_RE = re.compile(r"^AHL1\|([a-z0-9/]+)\|(\d{9,11})\|(\d{1,7})$")
+ZAHL_RE = re.compile(r"^\d{0,15}$")
+
+
+def enabled(cfg: dict) -> bool:
+    return cfg.get(CONFIG_KEY) is True
+
+
+def default_for(cfg: dict) -> bool:
+    """Erster Start mit 2.3.31: bestehende Installation (Pfad zu RaidMaster.lua schon gespeichert = Nutzer und Offiziere) -> AN;
+    neue Installation -> AUS (Entscheid 06:27: Offiziere an, Standard für neue Installationen aus)."""
+    return bool(cfg.get("savedvariables_path"))
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Tabelle lesen
+# ---------------------------------------------------------------------------------------------------------------------------
+def parse_table(body: bytes, now: float) -> tuple[int, dict[int, tuple]]:
+    """(Datenzeit, {id: (median, minBuyout, menge, med7, med30, tief30, hoch30, absatz_x10)}). Wirft ValueError(Grund)."""
+    if not body:
+        raise ValueError("leere Antwort")
+    if len(body) > MAX_BYTES:
+        raise ValueError(f"zu gross ({len(body)} Byte)")
+    try:
+        text = body.decode("ascii")
+    except UnicodeDecodeError:
+        raise ValueError("kein Klartext (Zeichen ausserhalb ASCII)") from None
+    lines = text.replace("\r\n", "\n").split("\n")
+    while lines and lines[-1] == "":
+        lines.pop()
+    if not lines:
+        raise ValueError("leere Antwort")
+    m = KOPF_RE.match(lines[0])
+    if not m:
+        raise ValueError("Kopfzeile ungültig")
+    if m.group(1) != KOPF_MARKT:
+        raise ValueError(f"anderer Markt ({m.group(1)})")
+    stand, anzahl = int(m.group(2)), int(m.group(3))
+    if stand < 1_700_000_000 or stand > now + 86400:
+        raise ValueError("Datenzeit unplausibel")
+    rows = lines[1:]
+    if anzahl != len(rows):
+        raise ValueError(f"Anzahl im Kopf {anzahl}, Zeilen {len(rows)}")
+    if anzahl == 0:
+        raise ValueError("leere Tabelle")
+    items: dict[int, tuple] = {}
+    for i, row in enumerate(rows, 2):
+        f = row.split(":")
+        if len(f) != 9 or not all(ZAHL_RE.match(x) for x in f) or not f[0]:
+            raise ValueError(f"Zeile {i} ungültig")
+        iid = int(f[0])
+        if iid <= 0 or iid in items:
+            raise ValueError(f"Zeile {i}: Item-ID {iid} ungültig oder doppelt")
+        items[iid] = tuple(int(x) if x != "" else None for x in f[1:])
+    return stand, items
+
+
+def retry_after(headers: dict, now: float) -> int:
+    """Sekunden aus Retry-After (Zahl oder HTTP-Datum); 0, wenn keine Angabe."""
+    v = None
+    for k, x in (headers or {}).items():
+        if str(k).lower() == "retry-after":
+            v = str(x).strip()
+    if not v:
+        return 0
+    if v.isdigit():
+        return int(v)
+    try:
+        d = email.utils.parsedate_to_datetime(v)
+        return max(0, int(d.timestamp() - now))
+    except (TypeError, ValueError, OverflowError):
+        return 0
+
+
+def header(headers: dict, name: str) -> str:
+    for k, x in (headers or {}).items():
+        if str(k).lower() == name.lower():
+            return str(x)
+    return ""
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Stufe A: eigener Scan aus AHSentinel.lua (nur lesen)
+# ---------------------------------------------------------------------------------------------------------------------------
+_TOKEN = re.compile(rb'"(?:[^"\\]|\\.)*"|[{}]')
+
+
+def _block_end(text: bytes, open_idx: int) -> int:
+    """Index der passenden schliessenden Klammer zur "{" bei open_idx (Zeichenketten werden übersprungen)."""
+    depth = 0
+    for m in _TOKEN.finditer(text, open_idx):
+        t = m.group(0)
+        if t == b"{":
+            depth += 1
+        elif t == b"}":
+            depth -= 1
+            if depth == 0:
+                return m.start()
+    raise ValueError("Klammer nicht geschlossen")
+
+
+def _child(text: bytes, open_idx: int, key: bytes) -> int | None:
+    """Index der "{" von ["key"] = { … } direkt (Tiefe 1) in der Tabelle, deren "{" bei open_idx steht. Läuft nur bis zum Fund bzw.
+    bis zum Ende dieser Tabelle (grosse Nachbar-Tabellen wie der Preisverlauf werden so nur bei Bedarf durchlaufen)."""
+    depth = 0
+    for m in _TOKEN.finditer(text, open_idx):
+        t = m.group(0)
+        if t == b"{":
+            depth += 1
+        elif t == b"}":
+            depth -= 1
+            if depth == 0:
+                return None
+        elif depth == 1 and t == b'"' + key + b'"' and text[m.start() - 1:m.start()] == b"[":
+            rest = re.match(rb'\]\s*=\s*\{', text[m.end():m.end() + 16])
+            if rest:
+                return m.end() + rest.end() - 1
+    return None
+
+
+def _number_at_depth1(text: bytes, open_idx: int, key: bytes) -> int | None:
+    depth = 0
+    for m in _TOKEN.finditer(text, open_idx):
+        t = m.group(0)
+        if t == b"{":
+            depth += 1
+        elif t == b"}":
+            depth -= 1
+            if depth == 0:
+                return None
+        elif depth == 1 and t == b'"' + key + b'"' and text[m.start() - 1:m.start()] == b"[":
+            n = re.match(rb'\]\s*=\s*(\d+)', text[m.end():m.end() + 32])
+            if n:
+                return int(n.group(1))
+    return None
+
+
+_ENTRY = re.compile(rb'\[(\d+)\]\s*=\s*(-?\d+(?:\.\d+)?|true|false)')
+
+
+def _entries(text: bytes, a: int, b: int) -> dict[int, bytes]:
+    return {int(m.group(1)): m.group(2) for m in _ENTRY.finditer(text, a, b)}
+
+
+def read_own_scan(sv_path: str) -> tuple[int, dict[int, int], dict[int, int], set] | None:
+    """(Scan-Zeit, price, qty, unbestätigt) aus AHSentinelDB.markets["Alle|Horde"].own – None, wenn nicht vorhanden."""
+    try:
+        with open(sv_path, "rb") as f:
+            text = f.read()
+    except OSError:
+        return None
+    i = text.find(b'["markets"]')
+    if i < 0:
+        return None
+    m0 = re.match(rb'\["markets"\]\s*=\s*\{', text[i:i + 32])
+    if not m0:
+        return None
+    mk = _child(text, i + m0.end() - 1, EIGENER_MARKT.encode())
+    own = _child(text, mk, b"own") if mk is not None else None
+    if own is None:
+        return None
+    data = _child(text, own, b"data")
+    t = _number_at_depth1(text, own, b"t")
+    if data is None or not t:
+        return None
+    pr, qt, uu = _child(text, data, b"price"), _child(text, data, b"qty"), _child(text, data, b"u")
+    if pr is None or qt is None:
+        return None
+    price = {k: int(v) for k, v in _entries(text, pr, _block_end(text, pr)).items() if v.lstrip(b"-").isdigit()}
+    qty = {k: int(v) for k, v in _entries(text, qt, _block_end(text, qt)).items() if v.lstrip(b"-").isdigit()}
+    unconf = ({k for k, v in _entries(text, uu, _block_end(text, uu)).items() if v == b"true"} if uu is not None else set())
+    return t, price, qty, unconf
+
+
+def _quantile(sorted_vals: list[float], q: float) -> float:
+    """Nächster Rang (nearest rank): Wert an Stelle ceil(q·n)."""
+    n = len(sorted_vals)
+    k = max(1, -(-int(q * n * 1_000_000) // 1_000_000))
+    return sorted_vals[min(n, k) - 1]
+
+
+def compare(stand: int, items: dict[int, tuple], own: tuple | None) -> dict:
+    """Stufe A: Abweichung unser price (günstigster Stückpreis im eigenen Scan, A:ProcessScan) gegen AHledger minBuyout (Feld 3),
+    Menge unser qty (Summe totalQuantity) gegen AHledger Menge (Feld 4). Unbestätigte eigene Preise (u) zählen nicht mit."""
+    out = {"ahledger_zeit": int(stand), "ahledger_items": len(items)}
+    if not own:
+        out["eigener_scan"] = "fehlt"
+        return out
+    t, price, qty, unconf = own
+    out.update({"scan_zeit": int(t), "scan_items": len(price), "abstand_min": int(round((stand - t) / 60))})
+    dev, ratio, big = [], [], []
+    skipped_u = 0
+    for iid, row in items.items():
+        mb = row[1]
+        p = price.get(iid)
+        if not mb or not p or p <= 0:
+            continue
+        if iid in unconf:
+            skipped_u += 1
+            continue
+        d = (p - mb) / mb
+        dev.append(d)
+        big.append((abs(d), iid, d))
+        q, aq = qty.get(iid), row[2]
+        if q and aq:
+            ratio.append(q / aq)
+    out["gemeinsam"] = len(dev)
+    out["unbestaetigt_ausgelassen"] = skipped_u
+    if dev:
+        sd = sorted(dev)
+        sa = sorted(abs(x) for x in dev)
+        out["median_abw_prozent"] = round(_quantile(sd, 0.5) * 100, 1)
+        out["median_betrag_prozent"] = round(_quantile(sa, 0.5) * 100, 1)
+        out["q90_betrag_prozent"] = round(_quantile(sa, 0.9) * 100, 1)
+        out["innerhalb_10_prozent"] = sum(1 for x in sa if x <= 0.10)
+    if ratio:
+        out["median_mengen_verhaeltnis"] = round(_quantile(sorted(ratio), 0.5), 3)
+    big.sort(key=lambda x: (-x[0], x[1]))
+    out["groesste"] = [[iid, round(d * 100, 1)] for _a, iid, d in big[:10]]
+    return out
+
+
+def gsfremd_line(st: dict) -> str:
+    """GSFREMD1|1|ahledger_zeit|scan_zeit|gemeinsam|median %||abw.| 90 %|Mengen-Verhältnis|id:%;id:%… – nur Zahlen, keine Namen."""
+    g = ";".join(f"{i}:{p}" for i, p in st.get("groesste") or [])
+    return "GSFREMD1|1|{}|{}|{}|{}|{}|{}|{}".format(
+        st.get("ahledger_zeit", ""), st.get("scan_zeit", ""), st.get("gemeinsam", 0),
+        st.get("median_abw_prozent", ""), st.get("q90_betrag_prozent", ""), st.get("median_mengen_verhaeltnis", ""), g)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Stufe B: Datei für AHSentinel
+# ---------------------------------------------------------------------------------------------------------------------------
+def _num(v) -> str:
+    if v is None:
+        return "nil"
+    if isinstance(v, float):
+        return repr(int(v)) if v == int(v) else repr(round(v, 1))
+    return str(int(v))
+
+
+def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None, abgelaufen: bool = False) -> str:
+    out = ["-- Vom RaidMaster-Uploader geschrieben (UP-FREMD1). Nicht von Hand ändern – wird bis zu einmal je Stunde ersetzt.",
+           "-- " + NENNUNG + ". Nicht als eigener Scan verwenden. Gilt nur bis \"ablauf\" (09.12.2026 23:00 UTC).",
+           "AHSentinelFremdDB = {",
+           "\tformat = 1,",
+           '\tquelle = "AHledger",',
+           f'\tmarkt = "{MARKT}",',
+           f'\tnennung = "{NENNUNG}",',
+           f"\tstand = {int(stand)},",
+           f"\tgeholt = {int(geholt)},",
+           f"\tablauf = {FRIST},",
+           f"\tabgelaufen = {'true' if abgelaufen else 'false'},",
+           '\tfelder = { "minBuyout", "median", "menge", "absatzTag" },   -- absatzTag = geschätzt verkaufte Stück je Tag (AHledger)',
+           "\titems = {"]
+    for iid in sorted(items or {}):
+        r = items[iid]
+        absatz = None if r[7] is None else r[7] / 10
+        out.append(f"\t\t[{iid}] = {{ {_num(r[1])}, {_num(r[0])}, {_num(r[2])}, {_num(absatz)} }},")
+    out.append("\t},")
+    out.append("}")
+    return "\n".join(out) + "\n"
+
+
+def toc_text() -> str:
+    return ("## Interface: " + TOC_INTERFACE + "\n"
+            "## Title: AHSentinel_Fremd\n"
+            "## Notes: Market prices from AHledger (ahledger.com) for AHSentinel - written by the RaidMaster uploader\n"
+            "## Notes-deDE: Marktpreise von AHledger (ahledger.com) für AHSentinel - vom RaidMaster-Uploader geschrieben\n"
+            "## Version: 1\n"
+            "## Author: GoldSentinel\n"
+            "## X-Credits: " + NENNUNG + "\n"
+            + LUA + "\n")
+
+
+def _write_atomic(path: str, data: bytes):
+    tmp = path + ".gsneu"
+    with open(tmp, "wb") as f:
+        f.write(data)
+    os.replace(tmp, path)
+    with open(path, "rb") as f:
+        if f.read() != data:
+            raise OSError(f"{os.path.basename(path)}: nach dem Schreiben nicht gleich")
+
+
+def write_addon(addons_dir: str, text: str) -> int:
+    """Schreibt <AddOns>/AHSentinel_Fremd/{.toc, Fremd.lua}. Gibt die Bytes von Fremd.lua zurück."""
+    folder = os.path.join(addons_dir, ADDON)
+    os.makedirs(folder, exist_ok=True)
+    toc = os.path.join(folder, ADDON + ".toc")
+    want = toc_text().encode("utf-8")
+    try:
+        with open(toc, "rb") as f:
+            same = f.read() == want
+    except OSError:
+        same = False
+    data = text.encode("utf-8")
+    _write_atomic(os.path.join(folder, LUA), data)           # zuerst die Daten, dann (falls nötig) die .toc
+    if not same:
+        _write_atomic(toc, want)
+    return len(data)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# Ablauf im Uploader
+# ---------------------------------------------------------------------------------------------------------------------------
+class Fremd:
+    """Zustand in st["fremd"] (uploader_state.json): etag, letzter/naechster Abruf, Ergebnis. Statistik in st["daten"]["fremd"]."""
+
+    def __init__(self, cfg: dict, st: dict, save, log, version: str, addons_dir: str | None, sv_dir: str | None,
+                 get=None, clock=time.time):
+        self.cfg, self.st, self.save, self.log = cfg, st, save, log
+        self.version = version
+        self.addons_dir = addons_dir
+        self.sv_dir = sv_dir
+        self.get = get
+        self.clock = clock
+        self.s = st.setdefault("fremd", {})
+        self.said: set = set()
+
+    def enabled(self) -> bool:
+        return enabled(self.cfg)
+
+    def _say_once(self, key: str, msg: str):
+        if key not in self.said:
+            self.said.add(key)
+            self.log(msg)
+
+    def lua_path(self) -> str | None:
+        return os.path.join(self.addons_dir, ADDON, LUA) if self.addons_dir else None
+
+    def _expire(self, now: float) -> str:
+        """B3: nach der Frist nichts mehr holen, Datei leeren (einmal)."""
+        p = self.lua_path()
+        if self.s.get("geleert") or not p or not os.path.isfile(p):
+            self._say_once("frist", "Fremdpreise: Frist abgelaufen (09.12.2026 23:00 UTC) – keine Abrufe mehr.")
+            return "abgelaufen"
+        try:
+            write_addon(self.addons_dir, lua_text(0, int(now), {}, abgelaufen=True))
+            self.s["geleert"] = int(now)
+            self.s["status"] = "abgelaufen, Datei geleert"
+            self.save()
+            self.log("Fremdpreise: Frist abgelaufen (09.12.2026 23:00 UTC) – Datei geleert, keine Abrufe mehr.")
+        except OSError as e:
+            self._say_once("frist-fehler", f"Fremdpreise: Datei konnte nicht geleert werden ({e.__class__.__name__}) – neuer Versuch.")
+            return "fehler"
+        return "geleert"
+
+    def tick(self) -> str | None:
+        """Ein Schritt im Hauptablauf. Rückgabe zum Testen: None (nichts zu tun) oder ein Kurzwort."""
+        if not self.enabled():
+            return None
+        now = self.clock()
+        if now >= FRIST:
+            return self._expire(now)
+        if now < float(self.s.get("naechster") or 0):
+            return None
+        self.s["letzter"] = int(now)
+        self.s["naechster"] = int(now + INTERVALL)
+        headers = {"User-Agent": f"RaidMasterUploader/{self.version} (GoldSentinel guild tool; +https://github.com/andreasuhlmann78-create/raidmaster)",
+                   "Accept": "text/plain"}
+        p = self.lua_path()
+        if self.s.get("etag") and p and os.path.isfile(p):
+            headers["If-None-Match"] = self.s["etag"]
+        try:
+            status, h, body = self.get(URL, headers)
+        except Exception as e:  # noqa: BLE001 – Netzfehler: eine Zeile, weiter
+            self.s["status"] = f"kein Netz ({e.__class__.__name__})"
+            self.save()
+            self.log(f"Fremdpreise: Abruf nicht möglich ({e.__class__.__name__}) – nächster Versuch in 1 Std.")
+            return "netz"
+        if status == 304:
+            self.s["status"] = "unverändert (304)"
+            self.save()
+            return "304"
+        if status in (429, 503):
+            wait = max(INTERVALL, retry_after(h, now))
+            self.s["naechster"] = int(now + wait)
+            self.s["status"] = f"HTTP {status}, warte {wait // 60} Min."
+            self.save()
+            self.log(f"Fremdpreise: AHledger antwortet {status} – nächster Versuch in {wait // 60} Min.")
+            return str(status)
+        if status != 200:
+            self.s["status"] = f"HTTP {status}"
+            self.save()
+            self.log(f"Fremdpreise: AHledger antwortet {status} – nächster Versuch in 1 Std.")
+            return str(status)
+        try:
+            stand, items = parse_table(body, now)
+        except ValueError as e:
+            self.s["status"] = f"Tabelle verworfen ({e})"
+            self.save()
+            self.log(f"Fremdpreise: Tabelle verworfen ({e}) – nichts geschrieben.")
+            return "verworfen"
+        # Stufe A: Abgleich im Speicher
+        own = None
+        if self.sv_dir:
+            try:
+                own = read_own_scan(os.path.join(self.sv_dir, "AHSentinel.lua"))
+            except (ValueError, MemoryError):
+                own = None
+        stat = compare(stand, items, own)
+        stat["zeile"] = gsfremd_line(stat)
+        self.st.setdefault("daten", {})["fremd"] = stat
+        # Stufe B: Datei für AHSentinel
+        wrote = 0
+        if not self.addons_dir or not os.path.isdir(self.addons_dir):
+            self._say_once("adir", "Fremdpreise: AddOns-Ordner von Forever unbekannt – Datei für AHSentinel nicht geschrieben "
+                                   "(addons_pfad in uploader_config.json eintragen).")
+        else:
+            try:
+                wrote = write_addon(self.addons_dir, lua_text(stand, int(now), items))
+            except OSError as e:
+                self.log(f"Fremdpreise: Datei für AHSentinel nicht geschrieben ({e.__class__.__name__}).")
+        etag = header(h, "ETag")
+        if etag and wrote:
+            self.s["etag"] = etag
+        self.s.update({"status": "ok", "stand": int(stand), "items": len(items), "bytes": len(body), "datei_bytes": wrote})
+        self.save()
+        self.log(f"Fremdpreise: {len(items)} Items von AHledger (Stand {time.strftime('%d.%m. %H:%M', time.localtime(stand))}, "
+                 f"{len(body) // 1024} KB) – {'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. "
+                 f"Abgleich: {stat['zeile']}")
+        return "ok"
