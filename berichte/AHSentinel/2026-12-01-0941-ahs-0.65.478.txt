@@ -1,0 +1,53 @@
+AHSentinel 0.65.478 – AHS-T126c (names/cache:warm, overview-movers, forecast-eval) – umgesetzt, zur Prüfung
+Zeit 09:41 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua sind gleich wie in 0.65.477 (cmp).
+
+1) MESSUNG (Spieldaten Laptop 07:44, Markt Alle|Horde, 7'627 Items, Nachbau)
+   - cache:warm baut die eingebaute Namensliste (deDE) für nur 3 Namen ohne Cache: 33'223 Namen, 33–39 ms in Portionen, +5,3 MB Speicher
+     (Zeile NAMEN-AUFBAU). Ein Schritt (200 Namen) 0,2 ms – die 17–19 ms im Spiel entstehen im Nachbau NICHT.
+   - Längste Schritte je Aufgabe (Addon-eigene Schrittmessung, LONG_STEP_MS 0,5, 2 Läufe):
+     forecast-eval 2,4–2,5 ms (je 100 Einträge, 3'000 Einträge), ui:overview-movers 0,7 ms, cache:itemlist 0,6 ms, pd7 1,1 ms,
+     cache:warm-today 0,7 ms. Auch overview-movers und forecast-eval sind im Nachbau nicht lang.
+   - "0 Schritte" in der LANGSAM-Zeile heisst NICHT "Schleife ohne Pause": der Schritt, der das Bild abgibt, setzt den Zähler auf 0
+     (s402 zeigt dasselbe Bild "0 Schritte · längster Schritt 20 ms"). Es war also genau EIN langer Schritt im Bild.
+   - Verdacht, zu messen: im Spiel fällt in diesen Schritt Arbeit, die nicht die eigene ist – Speicherbereinigung oder das Vergrössern
+     der Lua-String-Tabelle (33'000 neue Strings bei ~700 MB Lua-Speicher; das Umhängen aller Strings ist unteilbar). Belegen kann das nur
+     die neue Speicherangabe im Spiel (siehe 2a): ein grosser Sprung (MB) ohne eigene Arbeit spräche für die String-Tabelle.
+   Hinweis: meine erste eigene Messung (os.clock je Aufgabe) zeigte forecast-eval 228 ms und cache:warm-today 93–161 ms – das waren
+   Messfehler (Zeit über Bilder bzw. über A:PCall-Unteraufgaben gezählt). Mit der Addon-eigenen Schrittmessung: Werte oben.
+
+2) GEÄNDERT
+   a) AHAnalyzerPro.lua (Messen statt vermuten, Auftrag Punkt 1):
+      - A:Pause merkt zum langen Schritt den Speicherzuwachs (KB) und die Namen ohne Cache (Zähler A.nameMiss in A:GetClientItemName).
+      - LANGSAM-Zeile: "· Speicher im Schritt +x KB · n Namen ohne Cache"; T126-Ergebnis (TestRoutine) nennt beides beim Schritt.
+   b) Names.lua (Auftrag Punkt 2):
+      - N:BuiltinGet: die ersten 40 Abfragen je Sprache direkt im Textblock (plain find, 0,17 ms Treffer / 0,33 ms kein Treffer auf 1 MB),
+        ohne die ganze Tabelle zu bauen. Erst ab mehr Abfragen (Anzeige in anderer Sprache, Sync) wird die Tabelle gebaut.
+        Gleiches Ergebnis belegt: alle 10 Blöcke beginnen mit "\n", jede ID genau einmal, sortiert (geprüft); s402 vergleicht 37 IDs
+        (erste, letzte, Mitte, unbekannte, 0,5, Text) direkt gegen Tabelle: 0 Abweichungen.
+      - Mit den Spieldaten 07:44: cache:warm baut die Namensliste nicht mehr (keine NAMEN-AUFBAU-Zeile, 0 LANGSAM).
+      - N:BuiltinTable: Pause alle 50 statt 200 Namen; Zeile NAMEN-AUFBAU (Sprache, Namen, ms gesamt, Speicher ±).
+   c) Forecast.lua: EVAL_STEP 50 statt 100 (Schritt im Nachbau dann ~1,2 ms).
+   d) Version, CHANGELOG EN/DE.
+   overview-movers (UI_Overview.lua:113) pausiert schon je Item (Schritt 0,7 ms) – nicht geändert; die neue Zeile zeigt im Spiel, was dort
+   im Schritt passiert.
+
+3) TESTS (ahanalyzerpro)
+   - s402_t126c_messung (neu, 17 Prüfungen): LANGSAM mit "+220 KB" und "3 Namen ohne Cache"; Pause alle 50 Namen (Pausen ≥ Namen/50);
+     NAMEN-AUFBAU-Zeile; direkte Abfrage = Tabelle; nach 41 Abfragen ist die Tabelle gebaut.
+   - Gegenprobe: s402 auf 0.65.477 rot (5 von 11 Prüfungen des ersten Teils).
+   FULL 0.65.478 (Kopie /tmp/claude-0/ahs478): 514/514 PASS, mit allen Läufen im alten AH (#altesAH) und enUS.
+   addon_check: OK.
+   Zip AHSentinel-0.65.478.zip md5 d8f9680c3bf1bd8b830821c2baca07ba (113 Dateien).
+
+4) BITTE IM SPIEL (T126 erneut): nach /reload die LANGSAM-Zeilen von cache:warm / overview-movers / forecast-eval mit
+   "Speicher im Schritt" und "Namen ohne Cache" – damit ist die Ursache belegt oder ausgeschlossen.
+
+5) ZU AHS-ABS-PL1 (HOCH, als Nächstes – schon gelesen, Nachbau folgt)
+   Ort in den SavedVariables: AHSentinelDB.fullScan.sold[itemID] = "rate;pairs;first;last;early;expired;pe;pd;bad;oldRate" (Vollscan.lua EncodeSold).
+   Angezeigt "gemessen" = rate × VS:CancelFactor(itemID). Item 3465 in den Spieldaten 07:44: rate 51154,36, 16 Paare.
+   Die beiden Werte gehen exakt auf: 51154,36 × 15/34 (eigene Auktionen own.sold/own.gone = 15/34 = 0,441) = 22'568; 51154,36 × 1,0 = 51'154.
+   calShared ist leer (0 Einträge). Verdacht, zu messen: SO:RealCancelFactor der Gruppe springt zwischen "unter 30 Fällen" (-> Rückfall 0,441)
+   und "≥ 30 Fälle, alle verkauft" (-> 1,0), je nachdem, ob GetItemInfo die Items schon kennt (Fc:Group gibt sonst "misc").

@@ -1,18 +1,20 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 08:56 · Version 0.65.477 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.477.
+## Stand 01.12.2026 09:41 · Version 0.65.478 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.478.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
-- FULL=1 nur auf Kopie und ALLEIN. FULL 0.65.477: 513/513 grün, mit 20+ Läufen im alten AH (#altesAH) und enUS-Tests.
+- FULL=1 nur auf Kopie und ALLEIN. FULL 0.65.478: 514/514 grün, mit 20+ Läufen im alten AH (#altesAH) und enUS-Tests.
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
-- 0.65.476 SN-ROT3 (a) ANGENOMMEN 08:10, 2. Sniper-Spieltest erfüllt (35/33/32 %), FREI für download/ -> geplante Aufgabe 17:50 legt nach download/ (18:00).
-- 0.65.477 AHS-FREMD1 (Fremdpreise AHledger, Tooltip, bis 09.12.) veröffentlicht, zur Prüfung.
-- Reihenfolge danach (Supervisor 08:10): AHS-T126c -> AHS-T750d -> AHS-ABS-PL1 (Spieldaten 07:44 in /tmp/claude-0/lap0744).
+- 0.65.476 SN-ROT3 (a) ANGENOMMEN, FREI für download/ -> geplante Aufgabe 17:50 legt nach download/ (18:00).
+- 0.65.477 AHS-FREMD1 ANGENOMMEN 09:15 (frei für download/). 0.65.478 AHS-T126c (Namensliste direkt statt Aufbau, LANGSAM mit Speicher/Namen ohne Cache, EVAL_STEP 50) zur Prüfung.
+- Als Nächstes: AHS-ABS-PL1 HOCH (Voraussetzung MA-ABS-VGL1, Entscheid 09:29; Spieldaten 07:44 in /tmp/claude-0/lap0744; Verdacht CancelFactor 15/34 vs 1,0)
+  -> AHS-T750d (S2-Ursache: Hinweis "Auktionshaus öffnen…" hängt an Kopfzeile, nur AH zu) -> T750e.
   Hinweise NIEDRIG: CSV Trend_30T leer (27 Tage < 30), AH-STATE 16,8 ms vor Vorbau, Kommentar wReason "g" anpassen.
+  Debug-Szenarien mit echten Daten: /tmp/claude-0/simd2 (dbg_warm_echt, dbg_steps_echt; SV_FILE=/tmp/claude-0/lap0744/AHSentinel.lua).
 
 ## Nächste Schritte (Reihenfolge)
 1. Spieltest-Ergebnisse des Nutzers (über den Supervisor). Danach je nach Ergebnis:
