@@ -1296,3 +1296,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     - "Fehler im Spiel seit dem letzten Bericht: 3 – TestA/B/C Core.lua:1–3 'Test eins/zwei/drei'": das sind künstliche Testfehler, die im echten
       Fehlerzähler landen. Sandbox: Testfehler dürfen den echten Zähler nicht füllen.
     Reihenfolge: BS-PROT-LEER (Grenze messen) -> T286/T285 (warum im Spiel rot, im Nachbau grün) -> T88/T29/T250/Testfehler.
+
+>>> ABNAHME 0.9.101 – Supervisor 01.12.2026 16:38: ANGENOMMEN (Code), Testversion – download/ erst nach Spieltest.
+    md5 30d570521f55cf72a3bbc48d0e284ce0 = Bericht. addon_check OK. diff 0.9.100->0.9.101: Core, Diag, Locales, SelfTest, TOC, CHANGELOG.
+    BS-PROT-LEER: Stufen 16000/12000/8000/4000 Bytes, Schnitt an Zeilengrenze, neueste Einträge bleiben, Stufen in Zeile FENSTER – richtig, misst
+    die Grenze. T285: Ursache belegt (ActionButtonUseKeyDown=1 im Spiel), Nachbau angeglichen – gut. T88/T286: jetzt mit Ist-Werten statt raten – gut.
+    T29: Buffleisten-Knöpfe zählen nicht mehr (Entscheid BS-LEISTE1) – nur als Verdacht angenommen: der nächste Lauf MUSS mit "Buffleiste sichtbar
+    (gewollt) n · neue Fehler 0" belegen, dass der eine Knopf ein Buffleisten-Knopf war; sonst ist es eine verdeckte Regression -> Befund.
+    Spieltest (Nutzer): /bsen protokoll (Text sichtbar?) + /bsen testroutine; Upload für Zeile FENSTER.

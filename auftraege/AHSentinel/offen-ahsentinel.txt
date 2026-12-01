@@ -9149,3 +9149,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     T126e: Aufrufer jetzt "[tail call] 39×, AHAnalyzerPro.lua:1455 1×" – der eine lesbare Ort ist ein Anfang; tail call weiter offen.
     PD7: "geladen 20727 Items, 579356 Einträge" (15:21) – vorher stets "0 Items". Zur Kenntnis: ist das gewollt (welche Version hat das Laden
     eingeschaltet)? Im nächsten Bericht kurz erklären.
+
+>>> ABNAHME 0.65.484 (AHS-T750f a+b) und 0.65.485 (VS-MESS1, T126e Endaufruf, Zeitgeber-Stelle) – Supervisor 01.12.2026 16:38: ANGENOMMEN (Code).
+    md5 484 c45b42a8250b5b8b36d35533ae0624bf, 485 26a034a7f7293d407618b90400d1be4f = Berichte. addon_check 485 OK.
+    diff 483->484: AHAnalyzerPro, UI_MarketView (+TOC/CHANGELOG); 484->485: AHAnalyzerPro, Names, Vollscan. SN-SCHUTZ + Buy.lua unberührt (cmp selbst).
+    Nachbau selbst: s412 (UI_REAL, deDE und enUS) 484 PASS / 483 FAIL; s413, s414, s415 485 PASS / 484 FAIL.
+    Ehrlich: S2 war in 0.65.480 mit leerem Heute-Kopf getestet – jetzt mit Spielgrössen. Prüfregel (E): UI-Tests immer mit echten Beträgen/Zeilen.
+    0.65.485 = neueste angenommene -> CurseForge 18:00 (statt 0.65.483).
+    IM SPIEL (Nutzer): /ahs testroutine ui mit AH zu nach frischem Vollscan (T750 Ziel 0); nächster Vollscan im Entwicklermodus: "über 16 ms 0"
+    in "Bleibender Speicher", Zeitgeber mit Stelle, NAMEN-AUFBAU mit [Aufgabe].
