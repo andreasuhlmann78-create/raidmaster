@@ -1,0 +1,23 @@
+AHSentinel 0.65.486 – AHS-T126f ("fullscan Schritt 20 ms bis Vollscan.lua:1965 (+4 MB)") – Messung, umgesetzt, zur Prüfung
+Zeit 16:35 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.485 (cmp).
+
+1) WAS DIE STELLE IST
+   Vollscan.lua:1965 (0.65.483) = A:Pause am Ende der Item-Schleife von VS:Track. Ein Schritt = ein verfolgtes Item: Compare mit dem
+   letzten Scan, UpdateSold, MarketPairs (Einzelauktionen), Sigs/EncodeSigs, Preisleiter-Text, M1b.
+2) NACHBAU MIT DEN SPIELDATEN 12:04 (582 verfolgte Items, Auktionen aus den gespeicherten Signaturen wiederhergestellt, Paar 15 Min.)
+   Längster Schritt 1,35 ms (+5 KB). Grösste Items: 6338 (1'310 Auktionen), 1081 (1'211), 20745 (1'035).
+   Damit NICHT nachgestellt: Spiel 20 ms und +4 MB. Verdacht, zu messen: (a) im Spiel ist die Auktionsliste eines Items grösser als in den
+   gespeicherten Signaturen (sie fassen gleiche Auktionen zusammen); (b) Speicherbereinigung im Schritt (die Zeile zeigt +4 MB, also eher
+   eigene Anlage); (c) MarketPairs für ein grosses Einzelauktions-Item.
+3) GEÄNDERT (nur Messung)
+   VS:Track setzt je Item eine Markierung (A.stepTag = itemID, nur für die eigene Aufgabe); NoteLongStep übernimmt sie, die LANGSAM-Zeile
+   nennt "· bei <itemID>". Markierungen einer anderen Aufgabe werden nicht übernommen. Damit belegt das nächste Protokoll das Item.
+4) TESTS (ahanalyzerpro)
+   - s416_t126f_item_im_schritt (neu, 6): 20-ms-Schritt mit Markierung -> "bei 2589"; andere Aufgabe mit fremder Markierung -> ohne "bei".
+     Gegenprobe 0.65.485 ROT.
+   FULL 0.65.486 (Kopie /tmp/claude-0/ahs486, allein): 534/534 PASS (auch s261 diesmal grün).
+   addon_check: OK.
+   Zip AHSentinel-0.65.486.zip md5 a19a875000f936dfd185c06868ff151e (113 Dateien).
