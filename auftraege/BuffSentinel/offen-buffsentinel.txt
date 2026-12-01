@@ -1271,3 +1271,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Genau die Restlücke aus der Abnahme: entweder GetText liefert den Text zurück (dann griff die Kürzung nicht) oder Höhe/Breite falsch.
     Zeile FENSTER aus dem nächsten Upload belegt, welcher Fall (Supervisor liest sie nach). Bis dahin nichts raten.
     Vergleich: das Testroutinen-Fenster derselben Funktion (ShowReport) zeigt Text? – im Bericht beantworten (Nachbau kann das nicht).
+    BELEG Supervisor 13:47 (Upload 13:27): "[01.12. 13:25] FENSTER Fenster „BuffSentinel – Diagnose-Protokoll“: Text 40981 Zeichen, zurückgelesen 0,
+    Höhe 340 · nicht angenommen, gekürzt auf 15539 Zeichen, zurückgelesen 0".
+    -> Die LÄNGE ist es NICHT: auch 15'539 Zeichen kommen mit 0 zurück. Das Textfeld nimmt im Spiel gar nichts an (oder etwas leert es sofort).
+    Verdacht, zu messen (nicht raten): (1) ein OnTextChanged/OnChar-Skript am Feld (z. B. "nur lesen" durch Zurücksetzen auf einen gemerkten Text,
+    der zu diesem Zeitpunkt noch leer ist); (2) SetMaxLetters/GetMaxLetters; (3) SetText in WoW Forever auf ein Feld, das gerade Fokus hat.
+    Nächste Version (eigene, HOCH, vor allem anderen bei BS): Zeile FENSTER zusätzlich mit: GetMaxLetters, ob OnTextChanged/OnChar/OnEditFocus-
+    Skripte gesetzt sind, Probe SetText("Test") -> GetText-Länge, Probe nach ClearFocus. Erst nach diesem Beleg die eigentliche Korrektur.
+    Bitte auch prüfen, ob das Testroutinen-Fenster (gleiche Funktion) im Spiel Text zeigt – Nutzer gefragt.

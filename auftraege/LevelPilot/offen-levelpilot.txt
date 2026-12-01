@@ -2279,3 +2279,13 @@ LP-I3 RÜCKSCHRITT (HOCH): T155 Ø 29,20 ms (3.13.18: 19,13; Nachbau 3.13.19: 8,
     Lua gesamt in den Sitzungen bis 839/863 MB (11:05) – stammt aus dem AHS-Vollscan, nicht LP.
     Pause des Nutzers endet heute (Dienstag). Offen wie oben: Ingametest 3.13.35 kalt (/lp testroutine kalt -> /reload -> 60 s -> /lp testroutine alles),
     LP-GEF99 HOCH, LP-T261-REST, LP-TAKT-16.
+
+>>> INGAMETEST 3.13.35 KALT + ALLES (Nutzer 13:28, berichte/Supervisor/2026-12-01-1328-lp-testroutine-alles-3.13.35.txt) – Supervisor 13:47:
+    OK 340 · FEHLER 0 · übersprungen 10 · im Client 54 · Fehlerzähler 0 · echte Daten unverändert · 1002 s (Zeitlimit 1800).
+    T261 BESTANDEN im Spiel, kalt ("erstes (Ablage leer/neu)"): erste 60 s 905 ms (Soll < 1000), längster 21 ms; Neuplanungen 6 (vorher 91) –
+    LP:Coalesce wirkt. Auslöser vollständig (Planner.lua:2789 3, :2776 2, :2787 1). T261 (a)+(b) ERLEDIGT. Reserve knapp (905) -> LP-T261-REST bleibt NIEDRIG.
+    LP-TAKT-16 jetzt MITTEL: Bild über 40 ms: 1 – T352 42,1 ms (Ziel ≤ 40); Schritte über 16 ms: 14 (T352 42, T21 31, T30 24, T291 24, T270 23, T292 23,
+    T128 22, T221 21, T263 21, T234 20, Sandbox 19, T267 19 …). Mit T352 beginnen.
+    Offen: "ganze Bilder über 40 ms: 116, davon durch Spiel/Umgebung 112" -> die 4 übrigen mit Schritt nennen (Auftrag 28.11., noch nicht umgesetzt).
+    Reisen: grösste Budget-Überschreitung 7,9 ms bei Graph.lua:1602 (< 1611 < 1626 < Virtual.lua:417 < 616) – zur Kenntnis, Teil von TAKT-16.
+    Pause ist vorbei; Reihenfolge: LP-GEF99 HOCH -> LP-TAKT-16 (T352) -> 4 Bilder benennen -> LP-T261-REST -> LP-SPEI1.
