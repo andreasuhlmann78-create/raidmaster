@@ -1,0 +1,220 @@
+ZUSAMMENFASSUNG: OK (7 OK, 0 übersprungen, 1 im Client)
+Im Spiel noch tun: nichts für diesen Teil
+Prognose-Trefferquote: 46 % (N 288)
+Gemessener Absatz verfügbar für 1041 Items
+Speicher Prognose/Vollscan/Lernen: 765 KB
+
+AHSentinel 0.65.485 – Testroutine · 01.12.2026 16:48
+Client 1.60.1 (71139) · Interface 16001 · forever · PRIEST 10 · Sprache deDE
+GoldSentinelGame: Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+OK 7 · FEHLER 0 · übersprungen 0 · im Client prüfen 1 · 110325 ms
+Sandbox (echte Daten unverändert): OK
+  [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Post-Knöpfe am Briefkasten: nur am Briefkasten · Beste Rezepte / Gewinn am Beruf… | Am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde)
+Nicht automatisiert: 1 (übersprungen oder im Client prüfen)
+Im Client prüfen:
+  U T750b UI-CLEAN1 Ansichten mit Spielzustand: Post-Knöpfe am Briefkasten: nur am Briefkasten · Beste Rezepte / Gewinn am Berufsfenster: übersprungen – ProfessionSentinel zeigt die Liste (Entscheid 15.11.)
+Sprache: deDE · Addon-Sprache: deDE · Auktionshaus: modern
+Entzauber-Daten unverändert: deStats 6 Gruppen/2605/2605/4166 · deLog 2000/3274 · deShared 1 · deBuys 0
+Entzaubern (echte Daten):
+  Gruppe grün 5-15 Rüstung (2:1:a): 767 eigene, 1 geteilt
+    10940: 603/767 = 78.6 % · Tabelle 80 % · Menge 904 · Ø 1.50
+    10938: 164/767 = 21.4 % · Tabelle 20 % · Menge 257 · Ø 1.57
+  Gruppe grün 16-20 Rüstung (2:2:a): 1 eigene, 4 geteilt
+    10940: 1/1 = 100.0 % · Tabelle 75 % · Menge 2 · Ø 2.00
+  Gruppe grün 21-25 Rüstung (2:3:a): 68 eigene, 0 geteilt
+    10998: 7/68 = 10.3 % · Tabelle 20 % · Menge 11 · Ø 1.57
+    10940: 57/68 = 83.8 % · Tabelle 75 % · Menge 285 · Ø 5.00
+    10978: 4/68 = 5.9 % · Tabelle 5 % · Menge 4 · Ø 1.00
+  Gruppe grün 26-30 Rüstung (2:4:a): 1385 eigene, 44 geteilt
+    11082: 271/1385 = 19.6 % · Tabelle 20 % · Menge 411 · Ø 1.52
+    11084: 78/1385 = 5.6 % · Tabelle 5 % · Menge 78 · Ø 1.00
+    11083: 1036/1385 = 74.8 % · Tabelle 75 % · Menge 1575 · Ø 1.52
+  Gruppe grün 31-35 Rüstung (2:5:a): 35 eigene, 12 geteilt
+    11083: 28/35 = 80.0 % · Tabelle 75 % · Menge 110 · Ø 3.93
+    11134: 7/35 = 20.0 % · Tabelle 20 % · Menge 12 · Ø 1.71
+  Gruppe grün 36-40 Rüstung (2:6:a): 349 eigene, 25 geteilt
+    11139: 19/349 = 5.4 % · Tabelle 5 % · Menge 19 · Ø 1.00
+    11135: 71/349 = 20.3 % · Tabelle 20 % · Menge 109 · Ø 1.54
+    11137: 259/349 = 74.2 % · Tabelle 75 % · Menge 389 · Ø 1.50
+  Erklärung gelernt/Verlauf: gelernt 2605 (Summe deStats.n) · Verlauf 2000 (ohne 0 abgelehnte) · Unterschied 605 = Ergebnisse vor dem Verlauf (ab 13.11.) bzw. Verlauf gekürzt; geteilte (94) zählen nur in deShared
+  Dauer bis Verkauf je Material: 10938: Median 0.2 Std. (3 Verkäufe) · 10940: Median 0.0 Std. (6 Verkäufe) · 10978: Median 0.3 Std. (2 Verkäufe) · 10998: Median 0.2 Std. (2 Verkäufe) · 11082: Median 0.3 Std. (10 Verkäufe) · 11083: Median 0.3 Std. (14 Verkäufe) · 11084: Median 1.8 Std. (6 Verkäufe) · 11134: Median 0.2 Std. (2 Verkäufe) · 11135: Median 0.3 Std. (4 Verkäufe) · 11137: Median 0.2 Std. (7 Verkäufe) · 11139: Median 0.2 Std. (3 Verkäufe)
+  Aufkauf erkannt (D6, Startwerte Menge -70 % in 6 Std., Preis +50 %): keiner
+  Zählkontrolle heute: Verlauf 0 · gezählt 0 · verpasst 0 · abgelehnt 0
+  Plausibilität: OK
+Prognose-Güte (echte Daten):
+  Fälle gesamt 3000 (Einstellen 211, Kaufen 1164, Entzaubern 1625) · mit Ergebnis 2866 · offen 0 · unbekannt 0 · abgebrochen 17
+  Doppel 0 · beiseitegelegt 28
+  Zuverlässigkeit: 0–20 %: 12 Fälle, vorhergesagt Ø 12 %, verkauft 75 % | 20–40 %: 49 Fälle, vorhergesagt Ø 33 %, verkauft 67 % | 40–60 %: 65 Fälle, vorhergesagt Ø 51 %, verkauft 52 % | 60–80 %: 71 Fälle, vorhergesagt Ø 67 %, verkauft 52 % | 80–100 %: 91 Fälle, vorhergesagt Ø 97 %, verkauft 38 %
+  Brier gesamt 0.389 (N 288, 0 = perfekt, 0,25 = Münzwurf) · zutreffend 46 % · je Gruppe: Staub/Essenz/Splitter 0.367 (188), Tränke/Verbrauch 0.421 (24), Ausrüstung grün 0.400 (21), Sonstiges 0.469 (40)
+  Kalibrierung: Faktor 0.79 (verkauft / vorhergesagt, angewendet) · nicht kalibriert – Prozent grau "lernt noch"
+  PR1 Ketten: 168 (verkauft 65 %, offen 0) · Einstellungen je Kette Median 1.00, Ø 1.3 · Neu-Einstellungen 43 · Preis letzte/erste Einstellung Median 0.99
+  PR2 Prognose neu (Preisstufe) gegen alt: Treffer neu 53 % / alt 64 % / immer-nein 39 % · Brier neu 0.281 / alt 0.298 (N 145) · Abbrüche unterboten 0 / anderer Grund 0 · unterboten während der Laufzeit 54
+  TB138-4 Klasse 80–100 %: vor 0.65.128 keine Fälle · ab 0.65.128 (Chance je Preisstufe) vorhergesagt 96 %, verkauft 38 %, Brier 0.593 (N 42)
+  MARKT-KERN Verkaufschance: Treffer neu 61 % / Grundlinie (immer nein) 52 % / alt 48 % · Brier neu 0.236 / Grundlinie 0.477 / alt 0.377 · n 288 · seit 10.11. · Anzeige: grau – Brier zu hoch
+  MARKT-KERN Markt (fremde Auktionen, KERN-T1): Treffer neu 94 % / Grundlinie (immer nein) 94 % / alt - · Brier neu 0.031 / Grundlinie 0.034 / alt - · n 1294838 · seit 15.11. · Anzeige: Zahl
+  MARKT-KERN Gilde (geteilte Zähler, KERN-T1): Treffer neu 91 % / Grundlinie (immer nein) 91 % / alt - · Brier neu 0.084 / Grundlinie 0.088 / alt - · n 43815 · seit 10.11. · Anzeige: Zahl
+  MARKT-KERN Fälle je Tag (letzte 7 Tage): eigen 22.5 (2 Tage) · Markt 119727.2 (5 Tage) · Gilde 11.8 (4 Tage)
+  MARKT-KERN alle Spieler (Vorwissen Absatz, k = 2): Horde 0 Items (0 mit Absatz, mind. 0 Spieler) · Allianz 0 Items (0 mit Absatz, mind. 0 Spieler) · 1 Tage · eigene Seite Horde
+  MARKT-KERN geeichter Anteil verkauft je Gruppe (eigene vorzeitig weg, k = 2, Vorwissen 0.44): de 0.98 (n 59) · cloth 0.72 (n 2) · leather 0.44 (n 0) · metal 0.63 (n 1) · herb 0.78 (n 3) · consum 0.93 (n 15) · gear2 0.86 (n 6) · gear3 0.44 (n 0) · misc 0.96 (n 24)
+  MARKT-KERN Wettlauf (M-WL1, fremde Auktionen): unterboten 4 % verkauft (n 940055) · nicht unterboten 7 % (n 354783) · Ø Fall-Länge 25 Min.
+  MARKT-KERN Tabellen (A2): erstellt 16.11. 04:57, Daten bis 15.11. 19:10 · Teile: wellen, verkauf, entzaubern, kaufen, alle (Horde 0, Allianz 0 Items), kern (21 Zellen: markt 21)
+  MARKT-KERN Kaufen je Stufe (V2, Kaufpreis/Wert -> Gewinn): ≤0.6 +53 % (eigen n 10, vorhergesagt +40 % / realisiert +53 %) · ≤0.7 +45 % (eigen n 88, vorhergesagt +42 % / realisiert +45 %) · ≤0.8 +33 % (eigen n 316, vorhergesagt +35 % / realisiert +34 %) · ≤0.9 +26 % (eigen n 394, vorhergesagt +20 % / realisiert +25 %) · ≤∞ +4 % (eigen n 86, vorhergesagt +3 % / realisiert +4 %) · Grenze bei Mindestgewinn 20/25/30 %: 0.90/0.90/0.80 × Wert
+  MARKT-KERN Wellen (V3, "welle" -> jetzt verkaufen): 5-25 offen (eigen) · 26-35 durch (eigen) · 36-45 durch (eigen) · 46-55 durch (eigen) · 56-60 durch (eigen)
+  MARKT-KERN Ketten (eingeschaltet, Serie 20): 7 mit Gewinn ≥ 20 % · 6264 verk. +2835 (66 %, Kosten 4290, Wert 7125) | 2580 verk. +223 (119 %, Kosten 187, Wert 410) | 4307 verk. +183 (108 %, Kosten 169, Wert 352) | 4343 verk. +165 (98 %, Kosten 169, Wert 334) | 4305 verk. +140 (20 %, Kosten 692, Wert 832) | 4308 verk. +117 (34 %, Kosten 346, Wert 463) | 279972 verk. +24 (27 %, Kosten 89, Wert 113) · nicht gezeigt: Verlust 14, unter Mindestgewinn 4 · gerechnet 01.12. 16:48
+    Nachrechnung 6264: Zutaten: 5× 2997 à 777.0 (selbst hergestellt, 2 eigene) = 3885 [aus 3× 2592 à 259.0 für 1 Stück]; 3× 2321 à 90.0 (Händler) = 270; 3× 2604 à 45.0 (Händler) = 135 · Kosten 4290 · Werte: verk. 7125, ent. 637, Händler 884 · Weg verk. · Gewinn +2835 (66 %)
+    Nachrechnung 2580: Zutaten: 2× 2996 à 80.0 (selbst hergestellt, 1 eigene) = 160 [aus 2× 2589 à 40.0 für 1 Stück]; 3× 2320 à 9.0 (Händler) = 27 · Kosten 187 · Werte: verk. 410, ent. 210, Händler 67 · Weg verk. · Gewinn +223 (119 %)
+    Nachrechnung 4307: Zutaten: 2× 2996 à 80.0 (selbst hergestellt, 1 eigene) = 160 [aus 2× 2589 à 40.0 für 1 Stück]; 1× 2320 à 9.0 (Händler) = 9 · Kosten 169 · Werte: verk. 352, ent. 210, Händler 29 · Weg verk. · Gewinn +183 (108 %)
+    Nachrechnung 4343: Zutaten: 2× 2996 à 80.0 (selbst hergestellt, 1 eigene) = 160 [aus 2× 2589 à 40.0 für 1 Stück]; 1× 2320 à 9.0 (Händler) = 9 · Kosten 169 · Werte: verk. 334, ent. 210, Händler 60 · Weg verk. · Gewinn +165 (98 %)
+    Nachrechnung 4305: Zutaten: 4× 4306 à 173.0 (AH, 4 eigene) = 692 · Kosten 692 · Werte: verk. 832, ent. -, Händler 600 · Weg verk. · Gewinn +140 (20 %)
+    Nachrechnung 4308: Zutaten: 3× 2996 à 80.0 (selbst hergestellt, 1 eigene) = 240 [aus 2× 2589 à 40.0 für 1 Stück]; 2× 2320 à 9.0 (Händler) = 18; 1× 2605 à 87.7 (AH) = 88 · Kosten 346 · Werte: verk. 463, ent. 210, Händler 45 · Weg verk. · Gewinn +117 (34 %)
+    Nachrechnung 279972: Zutaten: 1× 2996 à 80.0 (selbst hergestellt, 1 eigene) = 80 [aus 2× 2589 à 40.0 für 1 Stück]; 1× 2320 à 9.0 (Händler) = 9 · Kosten 89 · Werte: verk. 113, ent. -, Händler 0 · Weg verk. · Gewinn +24 (27 %)
+  SK1-l Weg Herstellen -> Entzaubern -> Verkauf: 199 Kettenteile entzaubert · 238 Material-Verkäufe · realisiert +307682
+  SK1-l Ketten vorhergesagt/realisiert: 239 Verkäufe · 184 mit Gewinn · 55 ohne (Material 11083 aus Entzaubern: realisiert -1010 | Material 11083 aus Entzaubern: realisiert -2524 | Material 11083 aus Entzaubern: realisiert -883)
+  MARKT-KERN Lohnt bis (S3, ein Wert über alle Wege): 60 Items · bester Weg ah 46, haendler 14 · ohne AH-Weg crash 1, noladder 8 · Anzeigen gleich 60 / mit anderer Zahl 0
+  MARKT-KERN Speicher: 209 Zellen · 1226 Tages-Töpfe · ~164 KB (Ziel < 300 KB)
+  MARKT-NETZ: Version 10 · an · Vollscans mitgelesen 1 · weitergegeben (Feed) 1 · Vergleiche 1 · gesendet 14 · empfangen 0 (angenommen 0) · Speicher ~609 KB
+  R4 Wellen je Band: 5-25 offen (10 Tage, Index 1.36) | 26-35 durch (10 Tage, Index 0.78) | 36-45 durch (10 Tage, Index 0.88) | 46-55 durch (10 Tage, Index 1.00) | 56-60 durch (10 Tage, Index 0.96)
+  SN-M Käufe je Preisstufe (Kaufpreis/Wert, Gewinn gesamt): ≤ 0,7: +58 % (N 9) | 0,7–0,8: +32 % (N 293) | 0,8–0,9: +22 % (N 648) | > 0,9: +5 % (N 80)
+  PR1 Abbrüche (zensiert, zählen nicht): 17, davon unterboten 0 · ohne Abbrüche: zutreffend 46 %, vorhergesagt 65 %, verkauft 51 % (N 288) · alt mit Abbrüchen: zutreffend 44 %, vorhergesagt 66 %, verkauft 48 % (N 305)
+  PR1 je Preisstufe (Preis/Marktwert): ≤ 0,90: verkauft 44 % (N 39) | 0,90–0,97: verkauft 41 % (N 45) | 0,97–1,03: verkauft 57 % (N 101) | 1,03–1,10: verkauft 50 % (N 23) | > 1,10: verkauft 54 % (N 80)
+  Dauer: Median tatsächlich/vorhergesagt 0.12 (N 144) · später als vorhergesagt 18 %
+  Erlös: Median erzielt/vorhergesagt 1.00 (N 153)
+  Käufe: offen 134 (heute Wert 93 73 56 für Einsatz 39 43 56) · Einstellen/Flip: 12, mit Gewinn 25 %, Gewinn je Gold 0.00 · Entzaubern: 1492, mit Gewinn 33 %, Gewinn je Gold 0.27 · Quellen: buy 21 (43 % mit Gewinn), mail 3 (67 % mit Gewinn), sniper 1480 (32 % mit Gewinn)
+  Entzaubern: Beute/Vorhersage (Summen) 2:1:a 1.01 (754), 2:3:a 1.03 (68), 2:4:a 0.97 (1315), 2:5:a 1.02 (35), 2:6:a 1.00 (349) · Gewinn gesamt je Gruppe: 2:4 Gewinn gesamt +28 % (1230 Käufe, Chance 1.02, Menge 1.01) -> 20 % (gemessen gut) | 2:5 Gewinn gesamt +17 % (35 Käufe, Chance 1.02, Menge 1.13) -> 30 % (gemessen schlecht) | 2:6 Gewinn gesamt +26 % (287 Käufe, Chance 1.01, Menge 1.01) -> 20 % (gemessen gut) · Nebeninfo Zufallsbeute: Einzelfälle unter Kaufpreis 66 % (1552)
+  Entzaubern zerlegt: 2:1:a Chance 1.01 × Menge 1.01 × Rest (Preis u. a.) 0.99 = 1.01 | 2:3:a Chance 0.96 × Menge 1.01 × Rest (Preis u. a.) 1.06 = 1.03 | 2:4:a Chance 1.02 × Menge 1.01 × Rest (Preis u. a.) 0.94 = 0.97 | 2:5:a Chance 1.02 × Menge 1.13 × Rest (Preis u. a.) 0.88 = 1.02 | 2:6:a Chance 1.01 × Menge 1.01 × Rest (Preis u. a.) 0.98 = 1.00
+  P-Diagnose Staub/Essenz/Splitter (114 Fälle, neueste zuerst: Item vorhergesagt eingestellt/verkauft Ergebnis (Herkunft)): 11137 41% 2/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11139 41% 1/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11084 64% 1/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11083 64% 13/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11135 100% 7/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11137 44% 36/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11139 100% 3/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11135 35% 3/3 1.00 (Rechnung/Meldung (alles verkauft), inv) | 11137 38% 17/17 1.00 (Rechnung/Meldung (alles verkauft), inv) | 10940 58% 68/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11083 35% 11/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 10998 58% 3/0 0.00 (Ablauf (Briefkasten, nichts verkauft))
+  Selbstkorrektur: lernt erst mit Fällen ab 11.11.2026 19:30 (Zuordnung der Rechnungen behoben in 0.65.88; ältere Fälle nur in der Anzeige)
+  M1 ReplicateItems: da (ReplicateItems, GetNumReplicateItems, GetReplicateItemInfo, GetReplicateItemTimeLeft) · M2 Ware: auctionID:n,containsAccountItem:b,containsOwnerItem:b,itemID:n,numOwnerItems:n,owners,quantity:n,timeLeftSeconds:n,totalNumberOfOwners:n,unitPrice:n · M2 Ausrüstung: auctionID:n,buyoutAmount:n,containsAccountItem:b,containsOwnerItem:b,containsSocketedItem:b,itemKey:t,itemLink:s,owners,quantity:n,timeLeft:n,totalNumberOfOwners:n
+  Speicher: Journal 214 KB (3000 Einträge) + Zusammenfassung 4 KB = 217 KB (Ziel < 300 KB) · Stundenwerte M3 29 KB (184 Items)
+Vollscan (echte Daten):
+  Verfügbar ja · Option an · Altes Auktionshaus nein
+  Letzter Vollscan: 326936 Auktionen (326922 gültig), 7130 Items · M1d 3530 ms in 3141 Portionen, längste eigene Lese-Portion 3.8 ms (Ziel ≤ 8; ganzes Bild siehe Vollscan-Messung) · eigener neuer Speicher beim Lesen 25595 KB (46 Portionen mit Bereinigung nicht zählbar)
+  M1c Drosselung: 227 Min.→neue Liste (233250, 15.4s) · 29 Min.→neue Liste (243831, 16.0s) · 23 Min.→neue Liste (249936, 15.6s) · 169 Min.→neue Liste (302529, 20.4s) · 18 Min.→neue Liste (307405, 19.1s) · 18 Min.→neue Liste (311875, 20.2s) · 45 Min.→neue Liste (321046, 21.2s) · 33 Min.→neue Liste (326936, 21.7s)
+  M1b Restzeit-Stufen (eigene Auktionen): Stufe 1: 0.4–0.4 Std. (1) · Stufe 2: 0.6–2.0 Std. (46) · Stufe 3: 0.0–2.0 Std. (48) · Stufe 4: 0.6–1.7 Std. (8)
+  Absatz gemessen: 1394 Items verfolgt, 1041 mit ≥ 3 Tagen · Abbruch-Faktor 0.44 (eigene vorzeitig weg 34, davon verkauft 15)
+  Abbruch-Faktor aus echten Verkäufen (ab 30 Fällen je Gruppe, ersetzt den Wert oben): noch keine Gruppe
+  Vergleich (20 meistgehandelte): 4251: gemessen 192.7 · 6× unplausibel · geschätzt 114.8 | 2589: gemessen 3189.1 · geschätzt 5181.2 | 7048: gemessen 128.2 · 2× unplausibel · geschätzt 91.7 | 3483: gemessen 68.0 · 5× unplausibel · geschätzt 93.1 | 5966: gemessen 113.8 · 5× unplausibel · geschätzt 161.9 | 6040: gemessen 146.6 · 4× unplausibel · geschätzt 133.2 | 11083: gemessen 570.2 · 3× unplausibel · geschätzt 1720.1 | 10940: gemessen 2062.2 · 5× unplausibel · geschätzt 1963.6 | 11082: gemessen 228.3 · 4× unplausibel · geschätzt 362.7 | 10938: gemessen 1183.9 · 3× unplausibel · geschätzt 2164.5 | 11084: gemessen 302.5 · 4× unplausibel · geschätzt 464.1 | 11135: gemessen 127.2 · 5× unplausibel · geschätzt 283.0 | 11137: gemessen 850.4 · 5× unplausibel · geschätzt 2604.4 | 3835: gemessen 176.0 · 2× unplausibel · geschätzt 158.2 | 14578: gemessen 6.3 · 3× unplausibel · geschätzt 7.3 | 14580: gemessen 7.9 · 4× unplausibel · geschätzt 6.5 | 6338: gemessen 187.4 · 2× unplausibel · geschätzt 189.0 | 11139: gemessen 45.3 · 3× unplausibel · geschätzt 137.0 | 6418: gemessen 19.6 · 2× unplausibel · geschätzt 9.9 | 6393: gemessen 11.2 · 2× unplausibel · geschätzt 12.2
+Vollscan-Messung:
+  Warten auf Server: 21736 ms, längster Frame 54 ms
+  Ereignis-Aufruf: 0 ms, längster Frame 3 ms
+  Einlesen: 93853 ms, längster Frame 53 ms
+  Verdichtung: 709 ms, längster Frame 42 ms
+  Verfolgung V4: 12945 ms, längster Frame 51 ms
+  Preisverlauf+Neuaufbau: 3142 ms, längster Frame 61 ms
+  Nachlauf: 0 ms, längster Frame 76 ms
+  längste Lücke zwischen zwei Frames: 76 ms (Nachlauf)
+  langsamster Empfänger nach dem Scan: keiner über 1 ms
+  Bilder/s laut Spiel (GetFramerate, Mittelwert, kein Einzelbild) vorher 58 · Warten auf Server Ø 37 / min 30 · längstes Bild 54 ms · Ereignis-Aufruf Ø 30 / min 30 · längstes Bild 31 ms · Einlesen Ø 34 / min 30 · längstes Bild 53 ms · Verdichtung Ø 31 / min 30 · längstes Bild 42 ms · Verfolgung V4 Ø 32 / min 30 · längstes Bild 51 ms · Preisverlauf+Neuaufbau Ø 36 / min 33 · längstes Bild 61 ms · Nachlauf Ø 30 / min 28 · längstes Bild 76 ms · Frames über 33 ms: 2455 von 4787 (Budget je Frame 2 ms)
+  Speicher tiefster Stand 509728 KB · bleibend (nach zwei Bereinigungs-Runden) 538164 KB · neu angelegt je Schritt (mindestens, ganzer Lua-Speicher, KB): Einlesen 51136 · Preisverlauf+Neuaufbau 46290 · Verdichtung 37763 · Nachlauf 19820 · Verfolgung V4 11601 (15 Bilder mit Bereinigung nicht zählbar)
+  2455 Bilder über 33 ms: eigene Arbeit Ø 1.9 ms (höchstens 51) · Rest Ø 32.7 ms (Spiel/andere Addons) · Item-Antworten 15639 · mit Bereinigung 13
+  326936 Auktionen (326922 gültig) · 7130 Items · Speicher 616328 -> 560956 KB (höchstens 635708) · Speicherbereinigungen 15
+Lern-Datenbank (echte Daten):
+  Lernen an · Ausprobieren aus
+  Fälle je Gruppe und Preislage: Staub/Essenz/Splitter 188 Fälle | Stoff 6 Fälle | Leder 1 Fälle | Erz/Barren/Stein 3 Fälle | Kräuter 5 Fälle | Tränke/Verbrauch 24 Fälle | Ausrüstung grün 21 Fälle | Sonstiges 40 Fälle
+  Selbstkorrektur (alt 1,00 -> neu): consum Dauer 0.70 Chance 0.70 (N 12) · de Dauer 0.30 Chance 0.75 (N 114) · gear2 Dauer 0.70 Chance 0.70 (N 17) · misc Dauer 0.49 Chance 0.57 (N 24)
+  Markt-Absatz: alt "halb verkauft" + Deckel 20 % · gelernter Faktor je Gruppe: Staub/Essenz/Splitter 0.25 (30 Items), Stoff 0.21 (16 Items), Leder 0.12 (45 Items), Erz/Barren/Stein 0.19 (33 Items), Kräuter 0.14 (39 Items), Tränke/Verbrauch 0.38 (293 Items), Ausrüstung grün 0.67 (250 Items), Ausrüstung blau+ 1.00 (6 Items), Sonstiges 0.29 (327 Items)
+  Preisgrenzen (10 meistgehandelte): 11083: Min 2 · Normal 4 5 · Max 5 6 | 10940: Min 1 36 · Normal 1 14 · Max 1 43 | 11082: Min 2 · Normal 16 10 · Max 20 13 | 10938: Min 1 24 · Normal 1 76 · Max 2 20
+  Kauf-Sicherheit: Entzaubern DE30b: Mindestgewinn je Gruppe 20/25/30 % (gut gemessen/ungemessen – Tabelle verlässlich: 20/schlecht), höchstens 90 % vom Wert, Sicherheitsmarge 10 % (N 1492), kein Budget · Flip Marge 20 % (N 12), Budget 11 67 66 von 11 67 66 · Händler Marge 20 % (N 0), Budget 11 67 66 von 11 67 66
+  Geteilt von 3 Spielern · Rhythmus für 195 Items · Speicher 42 KB (Ziel < 1024 KB)
+Markt-Reiter (echte Daten):
+  Zeilen je Ansicht: Heute 10 · Mein Lager 20 · Flippen 18 · Händler 0 · Lücken 20 · Überfüllt 20 · Trends 20 · Entzaubern 0
+  Index: heute +3.0 % · 7 Tage -4.6 % (30 Waren im Korb)
+Buchhaltung neu (BP1–BP7):
+  Stichtag 11.11. 16:42 · Gewinn 642636 (Erlös 1928690 − eingesetzt 1296199 − Gebühren 2930) · 735 Verkäufe (14 ausstehend) · Lager Einstand 32170 / Markt 37571 (27 Items)
+  Buchungen 7994 (Kürzen vor dem Stichtag ab 4000, danach ab 20000) · älteste 14.11. 14:20 · nach dem Stichtag gekürzt 0 · Verdacht: vor 0.65.190 nach dem Stichtag gekürzt (älteste Buchung liegt nach dem Stichtag)
+  Verloren (vor 0.65.190 nach dem Stichtag gekürzt, laut Post-Rechnungen): 30 Verkäufe, Erlös 502260 (netto) – nicht in den Summen oben (Einstand unbekannt)
+  BH-AUS unterwegs 50772 (14 Buchungen, älter als 24 Std. ohne Rechnung 14 = 50772) · durch Rechnung ersetzt 2 · Gold-Stände 3 Figuren, Einstand 3 Figuren
+  BH-AUS Reparatur 14.11. 00:59 (Version 0.65.125): aufgelöst 53 Buchungen (340 Stück) · Gewinn alt 434927 -> neu 240086 · danach ausstehend 0
+  BH-AUS-3 Phantom-Ware 14.11. 07:35 (Version 0.65.138): 12 Buchungen · Lager -30 Stück · Einstand 18980 auf Rechnungen · Gewinn 240957 -> 221977
+  BH-AUS-3 Lager mehr als vorhanden (diese Figur, Taschen+Bank-Abbild+Auktionen, Bank bekannt): Item 279972: Lager 36, vorhanden 23 (+13) · Item 7048: Lager 10, vorhanden 0 (+10) · Item 4251: Lager 6, vorhanden 0 (+6) · Item 11134: Lager 4, vorhanden 0 (+4) · Item 2589: Lager 2, vorhanden 0 (+2) · Item 2997: Lager 4, vorhanden 2 (+2) · Item 6338: Lager 2, vorhanden 1 (+1) · Item 2515: Lager 2, vorhanden 1 (+1)
+  BH-AUS Gold-Abstimmung (TB125-7: 3 Figuren, ab 11.11. 19:30, nur Zeitraum mit Gold-Ständen): Gold +444131 · Buchhaltung +315849 · nicht gebucht +128282 · unterwegs 50772
+  TB138-2 Geldfluss (17 Tage gemessen): Handel gemessen +242242 · gebucht +321008 · Lücke -78766 (2.2 % vom Umsatz 3552594, Ziel ≤ 1 %) · ausserhalb Handel +175580 · sonst +5375
+    Lücke 21.11.: Handel -113671 · gebucht -1646 · Lücke -112025 · sonst +2706 (ah -64007 · post -98880 · haendler +49216 · lehrer -2520 · flug -660 · beute +2879 · quest +11900 · spielerpost +100000 · sonst +2706)
+    Lücke 21.11.: Handel +41327 · gebucht +140053 · Lücke -98726 · sonst +0 (ah -426654 · post +467981 · spielerpost +80000)
+    Lücke 15.11.: Handel -85975 · gebucht -163917 · Lücke +77942 · sonst +0 (ah -792128 · post +636334 · haendler +69819)
+    Lücke 28.11.: Handel +54321 · gebucht +35631 · Lücke +18690 · sonst +0 (ah -19246 · post +25197 · haendler +48370 · lehrer -10800 · flug -672 · quest +4000)
+    Lücke 21.11.: Handel +15831 · gebucht -249 · Lücke +16080 · sonst +0 (ah -249 · post +16080)
+  EB1 Eigenbedarf (angelegt/verbraucht): 41 Stück · 63863 · Fehlbestand (fehlt): 2064 Stück · 308712 · verschickt an andere: 182 Stück · 57525 (alles nicht im Handelsgewinn)
+  DE-AUFT1 Entzauber-Ausbeute (tatsächlich − erwartet, im Handelsgewinn): +13075 aus 433 Entzauberungen · Regel gilt seit 15.11. 18:11
+  BH-ANZ Einzahlen: hinterlegt 278 · verfallen (Aufwand, gesamt) 2930 · gezahlt minus zurück (Gold-Fluss) 3208
+  TS111.3 grösste Lagerposten: Item 7048 10×1064=10640 (Einstand 11145) | Item 4251 6×1161=6966 (Einstand 5568) | Item 6662 9×627=5643 (Einstand 3402) | Item 279972 36×104=3744 (Einstand 3431) | Item 11134 4×797=3188 (Einstand 3676)
+  B1 Verzögerung verkauft -> Rechnung: Median 79 Min. (305 Fälle)
+  VERKAUF-MELDUNG: geschützt 0 · lesbar 0 (Systemmeldungen dieser Sitzung)
+  AB8 alter Einstand übernommen: 0 Stück
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 12:42 · Version 0.65.360 · Anzahl 1 · Item 11139 · Einstand 1817 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 12:40) und eigenen Auktionen; letzter Zugang 21.11. 12:40
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 18:59 · Version 0.65.368 · Anzahl 2 · Item 4592 · Einstand 24 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 16:03) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 18:59 · Version 0.65.368 · Anzahl 1 · Item 5101 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 16:03) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 18:59 · Version 0.65.368 · Anzahl 1 · Item 858 · Einstand 25 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 16:03) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 19:43 · Version 0.65.371 · Anzahl 6 · Item 10940 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 18:39) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand zurückgenommen (Ware angekommen) · 21.11. 19:43 · Version 0.65.371 · Anzahl 6 · Item 10940 · Einstand 0
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 21:03 · Version 0.65.375 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 20:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 21:11 · Version 0.65.375 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 20:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 21:12 · Version 0.65.375 · Anzahl 1 · Item 6657 · Einstand 365 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 20:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 22:04 · Version 0.65.375 · Anzahl 1 · Item 6657 · Einstand 365 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 21:19) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 22:08 · Version 0.65.375 · Anzahl 1 · Item 858 · Einstand 25 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 21:19) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 22:09 · Version 0.65.375 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 21:19) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 22:26 · Version 0.65.375 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 21:19) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 21.11. 22:26 · Version 0.65.375 · Anzahl 1 · Item 6657 · Einstand 365 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 21.11. 21:19) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 07:57 · Version 0.65.375 · Anzahl 8 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 06:25) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 07:57 · Version 0.65.375 · Anzahl 7 · Item 4592 · Einstand 86 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 06:25) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 07:57 · Version 0.65.375 · Anzahl 1 · Item 4593 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 06:25) und eigenen Auktionen; letzter Zugang 21.11. 12:52
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 07:57 · Version 0.65.375 · Anzahl 1 · Item 6657 · Einstand 365 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 06:25) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 07:59 · Version 0.65.375 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 06:25) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 08:13 · Version 0.65.375 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 06:25) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 08:14 · Version 0.65.375 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 06:25) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 09:21 · Version 0.65.375 · Anzahl 27 · Item 16651 · Einstand 174 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang 22.11. 08:41
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 09:21 · Version 0.65.375 · Anzahl 55 · Item 16653 · Einstand 381 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang 22.11. 08:44
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 09:21 · Version 0.65.375 · Anzahl 36 · Item 16650 · Einstand 100 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang 22.11. 08:41
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 09:21 · Version 0.65.375 · Anzahl 33 · Item 16656 · Einstand 1746 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang 22.11. 08:38
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 09:21 · Version 0.65.375 · Anzahl 33 · Item 16647 · Einstand 172 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang 22.11. 08:39
+  Reparatur Fehlbestand zurückgenommen (Ware angekommen) · 22.11. 09:21 · Version 0.65.375 · Anzahl 1 · Item 3531 · Einstand 0
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:00 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:04 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:06 · Version 0.65.377 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:07 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:08 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:09 · Version 0.65.377 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:13 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:14 · Version 0.65.377 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:20 · Version 0.65.377 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:22 · Version 0.65.377 · Anzahl 1 · Item 4592 · Einstand 12 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:23 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:28 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:30 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:35 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:51 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 10:54 · Version 0.65.377 · Anzahl 1 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 08:46) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand zurückgenommen (Ware angekommen) · 22.11. 12:26 · Version 0.65.381 · Anzahl 1 · Item 858 · Einstand 25
+  Reparatur Fehlbestand zurückgenommen (Ware angekommen) · 22.11. 12:26 · Version 0.65.381 · Anzahl 1 · Item 3531 · Einstand 0
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 15:37 · Version 0.65.381 · Anzahl 1 · Item 3468 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 12:34) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 15:37 · Version 0.65.381 · Anzahl 5 · Item 3531 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 12:34) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 15:37 · Version 0.65.381 · Anzahl 1 · Item 6657 · Einstand 365 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 12:34) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 15:37 · Version 0.65.381 · Anzahl 2 · Item 4592 · Einstand 25 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 12:34) und eigenen Auktionen; letzter Zugang -
+  Reparatur Fehlbestand ausgebucht (Lager-Abgleich) · 22.11. 15:37 · Version 0.65.381 · Anzahl 10 · Item 4593 · Einstand 0 · Grund: nicht in Taschen, Bank, Briefkasten (Abbild 22.11. 12:34) und eigenen Auktionen; letzter Zugang 21.11. 12:52
+  L1c gesicherte Buchungen: 0
+  PD7 Zustand active · zuletzt gespeichert 21705 Items, ~28939 KB -> 9761 KB · zuletzt geladen 20720 Items, 579076 Einträge, 0 Fehler, OK
+  PD7 Grösse (geschätzt): Preisverlauf 369589 Zeilen ~15158 KB · Rhythmus ~1888 KB · Prognose ~174 KB · Buchungen ~273 KB
+  PD7 letzte Verdichtung 01.12. 16:21 (Version 0.65.485): 362459 -> 362459 Zeilen (~14866 -> ~14866 KB)
+  A7 Post-Geld je Verkauf (beim Abholen gemessen): 195 · = Kaufpreis − Gebühr + Anzahlung 27 · = Kaufpreis − Gebühr 0 · anders 168 (zuletzt: Post 1362 · Kaufpreis 2 − Gebühr 71 · Anzahlung 1)
+SELBSTKONTROLLE (SK1, passiv im Spiel) seit 14.11. 13:35
+  SK1-a Händler: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 82 Fälle · 4 Abweichungen · zuletzt 29.11. 15:58 Gold -2249 · gebucht +0 · Rest -2249
+  SK1-b Post: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 0 Fälle · 0 Abweichungen
+  SK1-c Auktionshaus: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 121 Fälle · 9 Abweichungen · zuletzt 15.11. 09:01 Gold -398 · gebucht +0 · Differenz -398
+  SK1-d Handel mit Spielern: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 0 Fälle · 0 Abweichungen
+  SK1-e Tagesbilanz: 17 Fälle · 7 stimmig · 10 Abweichungen · FEHLER
+    21.11.: Handel -113671 · gebucht -1646 · Lücke -112025
+    21.11.: Handel +41327 · gebucht +140053 · Lücke -98726
+    15.11.: Handel -85975 · gebucht -163917 · Lücke +77942
+  SK1-f Lager: 27 Fälle · 17 stimmig · 10 Abweichungen · FEHLER · mehr vorhanden als gebucht (ohne Einkauf): 2 Items · fehlt gebucht 2127 Stück / später zurückgenommen 63 (30 Tage)
+    Item 4251: Lager 6 · vorhanden 0
+    Item 7048: Lager 10 · vorhanden 0
+    Item 11134: Lager 4 · vorhanden 0
+  SK1-g Verkaufen-Fenster: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 397 Fälle · 0 Abweichungen
+  SK1-h Vollscan: 1 Fälle · 1 stimmig · 0 Abweichungen · stimmig (seit 0.65.485) · älter: 65 Fälle · 34 Abweichungen · zuletzt 01.12. 16:14 Speicher bleibend +29530 KB (bereinigt; Stand am Ende 645842 KB, vorher 571012 KB, +74830 KB) · Bereinigungen 17 · Lücke 69 ms · 2. Vollscan seit dem Laden · Verdacht, zu messen (neu angelegt, nicht bleibend): Preisverlauf+Neuaufbau 48345 · Einlesen 35664 · Verdichtung 34644 · Warten auf Server 20138 · Nachlauf 18757 (17 Bilder mit Bereinigung nicht zählbar) · letzte Scans: 14:52 686757->775232 KB GC 11 Lücke 101 ms | 15:11 685567->693920 KB GC 13 Lücke 77 ms | 15:29 588828->571012 KB GC 19 Lücke 68 ms | 16:14 608815->645842 KB GC 17 Lücke 69 ms | 16:47 616328->560955 KB GC 15 Lücke 76 ms
+  SK1-j Entzaubern-Knopf: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 230 Fälle · 6 Abweichungen · zuletzt 14.11. 16:57 Knopf sichtbar · verdeckt etwas · n 24 / Fenster 24
+  SK1-k Verteilung beim Entzaubern: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 0 Fälle · 0 Abweichungen
+  SK1-m Herstellen gebucht: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 2454 Fälle · 281 Abweichungen · zuletzt 22.11. 11:11 Herstellen ohne Rezept: Zauber 3278 (Schwerer Wollverband)
+  SK1-o Sniper-Kauf ≤ Max: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 49 Fälle · 0 Abweichungen
+  SK1-p Beste Rezepte nicht leer: 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 728 Fälle · 0 Abweichungen
+  SK1-q Gewinn erwartet (Verkaufen): 0 Fälle · 0 stimmig · 0 Abweichungen · noch keine Fälle (seit 0.65.485) · älter: 326 Fälle · 0 Abweichungen
+  SK1-r Heute tun: Einsatz je Item: 6 Fälle · 6 stimmig · 0 Abweichungen · stimmig

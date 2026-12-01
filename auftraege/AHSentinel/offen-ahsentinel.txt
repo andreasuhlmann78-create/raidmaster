@@ -9158,3 +9158,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     0.65.485 = neueste angenommene -> CurseForge 18:00 (statt 0.65.483).
     IM SPIEL (Nutzer): /ahs testroutine ui mit AH zu nach frischem Vollscan (T750 Ziel 0); nächster Vollscan im Entwicklermodus: "über 16 ms 0"
     in "Bleibender Speicher", Zeitgeber mit Stelle, NAMEN-AUFBAU mit [Aufgabe].
+
+>>> SPIELTEST UI 0.65.485 nach Vollscan 16:47 (Nutzer 16:48, berichte/Supervisor/2026-12-01-1648-testroutine-ui-0.65.485.txt) – Supervisor 16:51:
+    T750 IM SPIEL OK (FEHLER 0) mit echten Daten: Heute 10 Zeilen, Flippen 18, Lücken 20 – AHS-T750f im Spiel BELEGT. Offen nur T750b am Briefkasten.
+    "langsamster Empfänger nach dem Scan: keiner über 1 ms" – VS-HALT1-Messung wirkt.
+    Zur Kenntnis / Verdacht, zu messen: Vollscan-Messung "eigene Arbeit Ø 1,9 ms (höchstens 51)" und "Verfolgung V4 längster Frame 51 ms" –
+    passt zu T126f (VS:Track, ein Item am Stück). Mit 0.65.486 nennt die LANGSAM-Zeile das Item -> im nächsten Protokoll belegen.
+    Frage NIEDRIG: "Lohnt bis … ohne AH-Weg crash 1, noladder 8" – was heisst "crash" (Preissturz-Sperre?) – im nächsten Bericht in einem Satz erklären.
+
+>>> ABNAHME 0.65.486 (AHS-T126f Messung) – Supervisor 16:51: ANGENOMMEN (Code). md5 a19a875000f936dfd185c06868ff151e = Bericht. addon_check OK.
+    diff 485->486: AHAnalyzerPro, Vollscan (+TOC/CHANGELOG). SN-SCHUTZ + Buy unberührt (cmp). s416 486 PASS / 485 FAIL (selbst).
+    Nur Messung, ehrlich "nicht nachgestellt" gemeldet – gut. 0.65.486 = neueste angenommene -> CurseForge 18:00.
