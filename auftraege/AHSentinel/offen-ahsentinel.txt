@@ -9251,3 +9251,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Nachbau selbst: s420 488 FAIL / 489 PASS (deDE + enUS), s74 488 FAIL / 489 PASS. Leistung im Nachbau 0,82 ms max (Ziel ≤ 2) – im Spiel T933c.
     Zur Kenntnis: s74-Erwartung nach dem FULL angepasst, FULL nicht wiederholt – vertretbar (nur Testerwartung), nächstes Mal FULL neu.
     CF-Antwort 2 bleibt wie freigegeben ("option planned"); ist 0.65.489 auf CurseForge, Satz "now available as option" nur mit Freigabe des Nutzers.
+
+>>> ABNAHME 0.65.490 (AHS-FREMD3 Stufe 1 + AHS-FREMD2) – Supervisor 01.12.2026 19:47 (Nachtrunde): ANGENOMMEN (Code).
+    md5 56e2cd213314b77329787f6ca20dab15 = Bericht. addon_check OK. diff 489->490: AHAnalyzerPro, Fremd, Tooltip, TestRoutine, Locales, TOC, CHANGELOG.
+    Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller unberührt (cmp selbst); A:GetMarketValue unverändert nur eigene Daten – Zusage an AHledger eingehalten.
+    Nachbau selbst: s422 490 PASS / 489 FAIL; s401_fremd_ahledger 490 PASS / 489 FAIL (Frist entfällt). Über 24 Std. alte AHledger-Werte in keiner Rechnung – gut.
+    50/50 und 6-Std.-Grenze als Startwert angenommen (Entscheid 17:33 "stützen"); Gewichtung nach MA-ABS-VGL1 nachführen.
+    STUFE 2 FREIGEGEBEN (im Rahmen des Entscheids 17:33): Vergleichswert über MarketValueBlend in Markt-Details, Übersicht, Einkaufslisten und als
+    Stütze bei fehlender Preisleiter in FlipCheck/Lohnt-bis. Bedingungen: Quelle sichtbar ("aus AHledger"), Flip-Vorschlag aus AHledger-Stütze nur als
+    Vorschlag mit Hinweis "Angebot vor dem Kauf prüfen", Kauf weiter nur über echtes Angebot; Sniper/Wächter/Kauf/Einstellen/Buchhaltung/Sync/Entzauber-Kauf NICHT.
+    Test mit Gegenprobe; LOHNT1-Fall (noladder nach /reload) mit AHledger-Stütze nachstellen.
