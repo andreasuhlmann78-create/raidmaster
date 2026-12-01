@@ -1,13 +1,13 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-01 13:02 UTC
+Ausgewertet: 2026-12-01 13:23 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
 | AHSentinel | 01.12.2026 10:41 UTC | 0.65.480 | forever 1.60.1 (Interface 16001) | 6 | 1 | 1 | 0 | 0 |
-| BuffSentinel | 27.11.2026 21:08 UTC | 0.9.69 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 0 |
+| BuffSentinel | 01.12.2026 12:48 UTC | 0.9.100 | forever 1.60.1 (Interface 16001) | 238 | 7 | 11 | 16 | 3 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 9574 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 11 |
@@ -18,14 +18,14 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 340 | `testberichte/diagnose/AHSentinel/0.65.481-a88231be9bf2.txt` |
-| BuffSentinel | 311 | `testberichte/diagnose/BuffSentinel/0.9.100-c26634fe02f5.txt` |
+| AHSentinel | 341 | `testberichte/diagnose/AHSentinel/0.65.482-a9f216bf511d.txt` |
+| BuffSentinel | 312 | `testberichte/diagnose/BuffSentinel/0.9.100-c26634fe02f5.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 106 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 425 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 313 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
-| ProfessionSentinel | 395 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 367 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GuildSentinel | 426 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 314 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
+| ProfessionSentinel | 396 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 368 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
@@ -54,29 +54,6 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [SKIP] T750b U – UI-CLEAN1 Ansichten mit Spielzustand (grund: Beste Rezepte / Gewinn am Berufsfenster: übersprungen – ProfessionSentinel zeigt die Liste (Entscheid 15.11.))
 
 ## BuffSentinel
-
-**Testlauf 0.9.63 · forever 1.60.1 (Interface 16001) · 24.11.2026 12:44 UTC** – OK 224 · FEHLER 0 · übersprungen 11 · im Client prüfen 10 · Sandbox OK
-- [CLIENT] T14 B – Talente in Forever lesbar? (anleitung: talentsReadable=false mainSpec=0 – /dump BuffSentinel.talentsReadable, BuffSentinel.mainSpec – siehe T74)
-- [SKIP] T33 B – Debuffs reinigen (Testdaten) (grund: Reinigen-Raster in Forever/Retail aus)
-- [CLIENT] T46 B – Töne hören (anleitung: Optionen > Warntöne > Anhören je Zeile und 'Sounds testen' in der Anordnen-Leiste: alle 7 Töne hörbar)
-- [SKIP] T247 B – Händlerdaten im echten Spiel (grund: wartet auf Händler – passiert von selbst beim nächsten Händler-Besuch (Entwicklermodus, 7 Tage))
-- [SKIP] T80 D – Auren auf dem alten Weg (grund: kein UnitBuff – moderner Client)
-- [SKIP] T81 D – Zauber auf dem alten Weg (grund: kein UnitBuff – moderner Client)
-- [SKIP] T82 D – Zauberbuch auf dem alten Weg (grund: kein UnitBuff – moderner Client)
-- [SKIP] T83 D – Gegenstände auf dem alten Weg (grund: kein UnitBuff – moderner Client)
-- [SKIP] T84 D – Kampflog-Auslöser (grund: kein UnitBuff – moderner Client)
-- [SKIP] T85 D – Hauptbaum nur in Cata (grund: kein UnitBuff – moderner Client)
-- [SKIP] T87 D – Alter Kampfweg unverändert (grund: kein UnitBuff – moderner Client)
-- [SKIP] T86 D – Fraktion in Era (grund: nur Classic Era)
-- [CLIENT] T99 F – Nicht-deutscher Client (anleitung: einmal mit enUS-Client: Optionen öffnen, alle Seiten, Testmodus – Klassennamen aus LOCALIZED_CLASS_NAMES_MALE, Zauber in Client-Sprache, kein Fehler)
-- [SKIP] T103 G – Andere Addons des Nutzers (grund: BuffSentinel hat keine Schnittstelle zu anderen GoldSentinel-Addons)
-- [CLIENT] T104 G – Mehrere GoldSentinel-Addons gleichzeitig (anleitung: BuffSentinel mit RaidMaster, GuildSentinel, ThreatSentinel, ProfessionSentinel laden: /gsgame eine Zeile, /reload ohne Lua-Fehler, /bsen fehler 'keine Fehler')
-- [CLIENT] T106 H – RefreshGroup im Raid 40 (anleitung: im Raid /bsen testroutine leistung – Mittel < 5 ms)
-- [CLIENT] T129 J – Klicks nach /reload im Kampf (anleitung: im Kampf /reload, danach dorthin klicken, wo die Buttons waren: kein Zauber)
-- [CLIENT] T147 J – Diagnose-Protokoll im Spiel (anleitung: /bsen protokoll öffnet ein Fenster mit markierbarem Text; nach /reload liegt BuffSentinelDB.diagExport (beginnt mit GSDIAG1) in den SavedVariables)
-- [CLIENT] T133 J – Interface-Nummer im Client (anleitung: /dump select(4, GetBuildInfo()) – steht die Zahl in '## Interface' von BuffSentinel.toc? Addon nicht als 'veraltet')
-- [CLIENT] T134 J – Ablauf im Forever-Client (anleitung: Buff-Erinnerung vor dem Pull · im Kampf kein Lua-Fehler · /reload, Fehlerliste leer (/bsen testroutine kampf))
-- [CLIENT] T135 J – Gegenprobe alter Client (anleitung: Classic Era oder TBC Anniversary: Proc im Kampf, Execute unter 20 %, Dispel im Kampf, Cooldown beim Pull – alles wie vorher; /bsen fehler 'Sperren: nein')
 
 **Testlauf 0.9.64 · forever 1.60.1 (Interface 16001) · 25.11.2026 07:54 UTC** – OK 226 · FEHLER 0 · übersprungen 11 · im Client prüfen 11 · Sandbox OK
 - [CLIENT] T14 B – Talente in Forever lesbar? (anleitung: talentsReadable=false mainSpec=0 – /dump BuffSentinel.talentsReadable, BuffSentinel.mainSpec – siehe T74)
@@ -127,6 +104,47 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [CLIENT] T135 J – Gegenprobe alter Client (anleitung: Classic Era oder TBC Anniversary: Proc im Kampf, Execute unter 20 %, Dispel im Kampf, Cooldown beim Pull – alles wie vorher; /bsen fehler 'Sperren: nein')
 
 **Testlauf 0.9.69 · forever 1.60.1 (Interface 16001) · 27.11.2026 21:08 UTC** – OK 1 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
+
+**Testlauf 0.9.100 · forever 1.60.1 (Interface 16001) · 01.12.2026 12:48 UTC** – OK 238 · FEHLER 7 · übersprungen 11 · im Client prüfen 16 · Sandbox OK
+- [CLIENT] T14 B – Talente in Forever lesbar? (anleitung: talentsReadable=false mainSpec=0 – /dump BuffSentinel.talentsReadable, BuffSentinel.mainSpec – siehe T74)
+- [FEHLER] T29 B – Ereignisse (ergebnis: fehlt:  · nach Kampfbeginn sichtbar: 1 · in diesem Client unbekannt: LEARNED_SPELL_IN_TAB)
+- [CLIENT] T270 B – Klick-Raster in Forever im Spiel (Entwicklermodus) (anleitung: Optionen > Anzeige > Klick-Raster zum Reinigen an. In der Gruppe: ein Mitglied hat Fluch/Gift/Krankheit/Magie, die du entfernen kannst – seinen Knopf mit der Maustaste aus dem Tooltip klicken, ausserhalb und im Kampf. Erwartet: Debuff weg, keine Meldung „Aktion blockiert“, kein Lua-Fehler, das…)
+- [CLIENT] T274 B – Buff-Zähler im Kampf im Spiel (Krieger, Schlachtruf) (anleitung: Krieger in WoW Forever: ausserhalb des Kampfs einmal Schlachtruf wirken (BuffSentinel misst die Dauer). Dann im Kampf Schlachtruf wirken und weiterkämpfen, bis er ausläuft (über 3 Min.). Erwartet: Schlachtruf bleibt in der Buffleiste mit Restzeit; Ton „Buff läuft ab (Zähler)“ + Leuchten ein…)
+- [CLIENT] T277 B – Abklingzeit-Messung im Spiel (Aktionsknöpfe, im und ausserhalb des Kampfs) (anleitung: WoW Forever: ausserhalb des Kampfs ein paar Zauber und einen Gegenstand mit Abklingzeit benutzen (z. B. Trank), dann einige Kämpfe mit Zaubern mit Abklingzeit. Danach /bsen protokoll: Zeilen aktionCD (im Kampf) und aktionCDaus (ausserhalb davor).)
+- [CLIENT] T279 B – Abklingzeit-Zahlen im Spiel (im und ausserhalb des Kampfs) (anleitung: WoW Forever: ausserhalb des Kampfs Zauber mit Abklingzeit einmal benutzen (BuffSentinel lernt die Dauer): Zahl mitten auf dem Knopf, letzte 5 s rot, nicht bei der globalen Abklingzeit, Anzahl unten rechts bleibt sichtbar. Dann im Kampf: Zahl nach jedem Zauber, auch auf einem zweiten Knopf mit demsel…)
+- [CLIENT] T288 B – Leuchten im Spiel + Messung Namensplaketten im Kampf (anleitung: Priester/Magier/Druide/Paladin in einer Gruppe: ausserhalb des Kampfs ein Mitspieler mit einem Debuff, den du entfernen kannst -> Knopf leuchtet (Farbe der Art). Im Kampf gegen Gegner mit Gift/Fluch/Krankheit: Blizzard-Option „Nur bannbare Schwächungszauber anzeigen“ an, befreundete Namensplake…)
+- [FEHLER] T294 B – Protokollfenster zeigt den Text (zurückgelesen), zweites Öffnen, gekürzt statt leer (BS-PROT-LEER) (ergebnis: falsch: real · Fenster 0/40877 true)
+- [FEHLER] T286 B – Raster-Anordnung: je Reihe, Gruppen, Richtung, Tanks zuerst, Abstand (BS-RASTER-LAY1) (ergebnis: falsch: role,raid,flat,partial,grow)
+- [CLIENT] T284 B – Waffenwechsel im Spiel (im und ausserhalb des Kampfs) (anleitung: Z. B. Zweihänder anlegen, Rechtsklick auf Satz 1; Einhand + Schild anlegen, Rechtsklick auf Satz 2. Satz 1/2 ausserhalb und im Kampf links anklicken. Erwartet: Waffen wechseln, aktiver Satz hervorgehoben. Danach /bsen protokoll: Zeilen WAFFE (gewechselt, ms).)
+- [FEHLER] T285 B – Waffensätze: Dolch wechselt die Hand (DEF/OFF), Symbol, gleicher Satz, teilweise (BS-WAFFE2) (ergebnis: falsch: partial · nil)
+- [SKIP] T33 B – Debuffs reinigen (Testdaten) (grund: Forever/Retail: Debuffs im Kampf geschützt – keine Markierung im Kampf (Forever-Klick-Raster: T268))
+- [CLIENT] T46 B – Töne hören (anleitung: Optionen > Warntöne > Anhören je Zeile und 'Sounds testen' in der Anordnen-Leiste: alle 7 Töne hörbar)
+- [SKIP] T247 B – Händlerdaten im echten Spiel (grund: wartet auf Händler – passiert von selbst beim nächsten Händler-Besuch (Entwicklermodus, 7 Tage))
+- [SKIP] T80 D – Auren auf dem alten Weg (grund: kein UnitBuff – moderner Client)
+- [SKIP] T81 D – Zauber auf dem alten Weg (grund: kein UnitBuff – moderner Client)
+- [SKIP] T82 D – Zauberbuch auf dem alten Weg (grund: kein UnitBuff – moderner Client)
+- [SKIP] T83 D – Gegenstände auf dem alten Weg (grund: kein UnitBuff – moderner Client)
+- [SKIP] T84 D – Kampflog-Auslöser (grund: kein UnitBuff – moderner Client)
+- [SKIP] T85 D – Hauptbaum nur in Cata (grund: kein UnitBuff – moderner Client)
+- [SKIP] T87 D – Alter Kampfweg unverändert (grund: kein UnitBuff – moderner Client)
+- [SKIP] T86 D – Fraktion in Era (grund: nur Classic Era)
+- [FEHLER] T88 E – Neuinstallation
+- [CLIENT] T99 F – Nicht-deutscher Client (anleitung: einmal mit enUS-Client: Optionen öffnen, alle Seiten, Testmodus – Klassennamen aus LOCALIZED_CLASS_NAMES_MALE, Zauber in Client-Sprache, kein Fehler)
+- [SKIP] T103 G – Andere Addons des Nutzers (grund: BuffSentinel hat keine Schnittstelle zu anderen GoldSentinel-Addons)
+- [CLIENT] T104 G – Mehrere GoldSentinel-Addons gleichzeitig (anleitung: BuffSentinel mit RaidMaster, GuildSentinel, ThreatSentinel, ProfessionSentinel laden: /gsgame eine Zeile, /reload ohne Lua-Fehler, /bsen fehler 'keine Fehler')
+- [CLIENT] T106 H – RefreshGroup im Raid 40 (anleitung: im Raid /bsen testroutine leistung – Mittel < 5 ms)
+- [CLIENT] T129 J – Klicks nach /reload im Kampf (anleitung: im Kampf /reload, danach dorthin klicken, wo die Buttons waren: kein Zauber)
+- [CLIENT] T147 J – Diagnose-Protokoll im Spiel (anleitung: /bsen protokoll öffnet ein Fenster mit markierbarem Text; nach /reload liegt BuffSentinelDB.diagExport (beginnt mit GSDIAG1) in den SavedVariables)
+- [CLIENT] T133 J – Interface-Nummer im Client (anleitung: /dump select(4, GetBuildInfo()) – steht die Zahl in '## Interface' von BuffSentinel.toc? Addon nicht als 'veraltet')
+- [CLIENT] T134 J – Ablauf im Forever-Client (anleitung: Buff-Erinnerung vor dem Pull · im Kampf kein Lua-Fehler · /reload, Fehlerliste leer (/bsen testroutine kampf))
+- [CLIENT] T135 J – Gegenprobe alter Client (anleitung: Classic Era oder TBC Anniversary: Proc im Kampf, Execute unter 20 %, Dispel im Kampf, Cooldown beim Pull – alles wie vorher; /bsen fehler 'Sperren: nein')
+- [FEHLER] T162 Q – Regressionen: jeder Befund hat einen Test, der gelaufen ist (ergebnis: Regressionen: 50 von 50 vorhanden · FEHLER: 0.9.7-T29 LEARNED_SPELL_IN_TAB fehlt in Forever; BS-WAFFE2 Sätze erkennbar, Handwechsel, teilweise (29.11. 19:24); BS-RASTER-LAY1 Raster-Anordnung (29.11. 20:24))
+- [FEHLER] T250 H – Eigene Rechenzeit je Bild der Testroutine (Last des Spiels nicht mitgezählt) (ergebnis: längste eigene Rechenzeit 43.9 ms (T294), Median der drei längsten 28.2 ms · höchstens 40 ms: nein · höchstens 2× Median: ja)
+
+**Fehler im Spiel (letzte 7 Tage)**
+- 1× `TestB`: Core.lua:2: Test zwei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
+- 1× `TestC`: Core.lua:3: Test drei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
+- 1× `TestA`: Core.lua:1: Test eins – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
 
 ## GuildSentinel
 
