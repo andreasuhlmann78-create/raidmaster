@@ -1249,3 +1249,9 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Die Daten kommen per Upload an (Zeile PLAKETTE 09:58 belegt), also liegt der Fehler in der Anzeige (Textfeld/Höhe/SetText vor Show?).
     Ursache belegen (Nachbau mit Forever-Bedingungen, Fenster zum zweiten Mal öffnen, nach /reload), Test, der leeres Feld rot meldet. Eigene Version
     NACH dem Plaketten-Spieltest. Im Bild sind die Freundes-Plaketten an (Spieler mit Plaketten sichtbar); Zeile PLAKETTE kommt mit dem nächsten Upload.
+
+>>> SPIELTEST 0.9.99 PLAKETTEN (Nutzer 11:32) – Supervisor 11:33: BESTANDEN im Spiel.
+    Nutzer: Umschalt+V aus -> /reload -> Freundes-Plaketten "ja sind an" (von selbst wieder eingeschaltet).
+    Die Zeile PLAKETTE "automatisch eingeschaltet (… = 0, nachher 1)" ist noch nicht hochgeladen (letzter Upload 11:14, dort 3× "schon an") –
+    Supervisor liest sie im nächsten Upload nach und trägt sie hier ein. Weicht sie ab, sofort Befund.
+    0.9.99 FREI für download/ (Offiziere bekommen es so). BS-PROT-LEER (Fenster leer) bleibt offen, eigene Version.
