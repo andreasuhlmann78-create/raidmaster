@@ -1,0 +1,44 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR
+
+Geplante Aufgabe "AHledger-Antwort im Gmail prüfen" – Lauf 01.12.2026 17:22 (Europe/Zurich)
+
+Eingang der Antwort: 01.12.2026, 16:05 (Europe/Zurich) = 15:05 UTC
+Betreff: "Re: [AHledger contact] API access: GoldSentinel team (AHSentinel)"
+Absender: AHledger (offizielle Kontaktadresse der Domain ahledger.com) – echte Antwort auf die Anfrage über das Kontaktformular vom 01.12.2026.
+
+KERN: Erlaubnis JA – ohne Lizenz, kostenlos, vor UND nach dem 10.12.2026.
+
+Inhalt (in eigenen Worten):
+1. Cache-Regel: Die Regel soll nur Archive, Datensätze und Preisverläufe verhindern. Die jeweils neueste
+   Preistabelle in der Datendatei des Addons zu halten und bei jedem Abruf zu ersetzen, ist erlaubt
+   (so arbeite auch das eigene AHledger-Addon). Bedingungen:
+   - Nur die neueste Tabelle behalten; keine älteren Kopien, kein Preisverlauf aus aufeinanderfolgenden Tabellen.
+   - Höchstens 1 Abruf pro Stunde und Markt, mit If-None-Match (ETag), Retry-After beachten.
+   - Alter der Daten im Spiel anzeigen (alte Preise nie als aktuell zeigen, wenn die App z. B. einen Tag nicht lief).
+   - Quellenangabe im Spiel genau: "Prices from AHledger (ahledger.com)"; Link auf Addon-Seite und im Readme.
+   - Nur als zweite Quelle, nie als eigener Scan ausgeben.
+2. Lizenz: Keine nötig, solange das Addon kostenlos ist (keine Werbung, keine Abos, keine Bezahlfunktionen).
+   Ändert sich das: vorher an AHledger schreiben; dann Tarif "Site" oder "Product" je nach Nutzung,
+   mit Partner-Rabatt bei Quellenangabe.
+3. API-Schlüssel: Keinen verwenden (weder einen gemeinsamen noch je Spieler). Der Preistabellen-Endpunkt ist ohne
+   Schlüssel offen. Stattdessen einen User-Agent mit App-Name und Version senden, z. B. "AHSentinel/1.0".
+4. Bitte von AHledger (keine Pflicht): Im Readme erwähnen, dass Spieler bei ahledger.com eigene Scans beitragen
+   können (hält die EU-PvP-Horde-Daten frisch).
+5. Weitere Märkte: dieselbe Antwort gilt für jeden Markt.
+Kosten: keine. Fristen: keine neuen. Rückfragen von AHledger: keine. Keine Aufforderung zu Links/Downloads/Datenversand
+in der Mail (nichts davon ausgeführt).
+
+Bedeutung für den Supervisor-Entscheid "AHledger-Preise nur bis 09.12.2026 23:00 UTC, danach nur mit schriftlicher
+Erlaubnis oder Lizenz":
+- Die schriftliche Erlaubnis liegt jetzt per E-Mail vor. Die Befristung bis 09.12. kann damit entfallen –
+  sofern AHSentinel die Bedingungen oben einhält (Verdacht, zu prüfen: ob die heutige Umsetzung alle erfüllt,
+  v. a. Datenalter-Anzeige, genauer Quellentext, nur neueste Tabelle, User-Agent, kein Schlüssel).
+- Die Erlaubnis hängt daran, dass das Addon kostenlos bleibt.
+
+Entscheide beim Nutzer:
+a) Erlaubnis annehmen und die Befristung 09.12. aufheben (Supervisor-Entscheid anpassen)?
+b) Bedingungen als Auftrag an AHSentinel geben (Quellentext, Datenalter, User-Agent, kein Schlüssel, nur neueste Tabelle)?
+c) Der Bitte nachkommen und im Readme auf Scan-Beiträge bei ahledger.com hinweisen?
+d) Ob und wie AHledger eine Antwort/einen Dank erhält (diese Aufgabe hat nichts beantwortet).
+e) Weitere Märkte nutzen (laut Antwort ebenfalls erlaubt)?
+f) Geplante Aufgabe "AHledger-Antwort im Gmail prüfen" beenden (Antwort ist da)?
