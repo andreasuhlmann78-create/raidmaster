@@ -8862,3 +8862,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     F5 Tests: mit/ohne Datei, abgelaufen, anderer Markt, kaputte Tabelle; Leistung (Laden 7'000 Items ohne Ruckeln, leistung.md); Locales/CHANGELOG
        EN/DE (Nennung "Prices from AHledger" bleibt englisch).
     Erst NACH dem Sniper-Spieltest/SN-ROT3 oder als eigene Version ohne Sniper-Änderung. Bericht "umgesetzt, zur Prüfung".
+
+>>> SN-ROT3 (a) FREIGEGEBEN – Supervisor 01.12.2026 07:15 (Spieltest des Nutzers 0.65.475, 06:43–07:10, AH offen, WoW im Hintergrund, Protokoll
+    berichte/Supervisor/2026-12-01-0710-protokoll-sniper-spieltest.txt). Bedingung erfüllt: SNIPER-WECHSEL "davon aus mehreren" in ALLEN 26 Minuten > 0
+    (Summe 360, je Minute 10–15). Befund belegt die Ursache SN-ROT3: Suchen je Ziel gleich (100/100/100), aber vorne im Mittel 2592 Wollstoff 52,7 %,
+    2589 Leinenstoff 23,6 %, 4338 Magiestoff 23,5 %; Wollstoff kommt nur über "g nachgerückt nach Abstand" (grösste Lücke, 72 Treffer), Leinenstoff
+    nur über "n Suche gewählt". Hintergrund-Drossel 0 % (0 von 300 Suchen unter 15 Bilder/s), Abstand Median 1,45 s. gekauft 0 (im Hintergrund kein Klick).
+    AUFTRAG: Variante (a) wie vorbereitet (Bericht 2026-12-01-0317) als EIGENE Version 0.65.476, NUR diese Änderung (SN-SCHUTZ verschärft):
+    Rückweg 0.65.475 sichern; vorher/nachher s366/s345/s360/s381/s388 + s393; Bericht mit Zahlen. Ziel im Spiel: vorne je Ziel ~33 % ±8 %,
+    Käufe nicht weniger. AHS-FREMD1 NICHT in dieselbe Version.
+    Danach 2. Sniper-Spieltest beim Nutzer (gleiche 3 Ziele, mit Kaufklick wenn möglich).
+    HINWEIS NIEDRIG (zu messen, kein Befund): SNIPER-RUHE Speicher steigt ~24 MB je Minute und fällt alle ~6–7 Min. um ~110–140 MB (GC),
+    Bereich 530–700 MB; kein Anstieg über 26 Min. (kein Leck sichtbar). Prüfen, woher ~24 MB/Min. Müll bei 42 Suchen/Min. kommen (leistung.md).

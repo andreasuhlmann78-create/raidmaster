@@ -1,0 +1,240 @@
+Diagnose für die Addon-Prüfung (der Text ist auf Deutsch).
+
+AHSentinel-Protokoll v0.65.475 · 01.12. 07:10:21
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  01.12. 06:34:33 L10 PRIEST v0.65.475
+  30.11. 08:04:12 L10 PRIEST v0.65.461
+  30.11. 07:59:03 L10 PRIEST v0.65.461
+  30.11. 07:37:07 L10 PRIEST v0.65.461
+  30.11. 07:24:14 L10 PRIEST v0.65.461
+  30.11. 06:48:22 L10 PRIEST v0.65.460
+  30.11. 06:46:57 L10 PRIEST v0.65.460
+  29.11. 20:22:23 L34 WARRIOR v0.65.445
+  29.11. 20:03:49 L34 WARRIOR v0.65.445
+  29.11. 19:52:21 L34 WARRIOR v0.65.445
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 23 Std., 7621 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: GUILD · Mitspieler (1 Std.): AHSentinel 0, BuffSentinel 0, GoldSentinelMarkt 0, GoldSentinelTest 0, GuildSentinel 0, LevelPilot 0, LevelPilotG 0, ThreatSentinel 0
+  SYNC gesendet 116 · empfangen 0 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 4 (mit Sync 2: 4, pausiert 2) · gesendet 7 · weitergegeben 0 · offline 4 · Listen 6 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster true, Auktionshaus true, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 300 Suchen · Abstand Median 1.45 s, Min 0.70 s, Max 2.20 s
+    Zeitraum 01.12. 07:03–07:10 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.20 s, Min 0.00 s, Max 0.50 s je Suche
+    eigene Bremse/Abstand: Median 0.00 s, Min 0.00 s, Max 0.30 s je Suche
+    Antwort des Servers: Median 0.10 s, Min 0.10 s, Max 0.20 s je Suche
+    Treffer-Halt: Median 1.10 s, Min 0.00 s, Max 2.00 s je Suche
+    Suchen je Ziel: Leinenstoff 100 (33 %) · Magiestoff 100 (33 %) · Wollstoff 100 (33 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 13, teil 344, bewegt 2, unbekannt 29
+    Stapel- statt Stückpreis: 5 – Item 12547 eigen 205200/fremd 491648 (Alter 605/60 Min., g, Teil, Menge 3); Item 6046 eigen 205000/fremd 1590000 (Alter 176/71 Min., g, Teil, Menge 8); Item 13099 eigen 5000/fremd 12200 (Alter 177/71 Min., g, Teil, Menge 2); Item 13016 eigen 10599/fremd 29999 (Alter 44/6 Min., g, Teil, Menge 3); Item 252844 eigen 6999/fremd 19999 (Alter 70/32 Min., g, Voll, Menge 3)
+    Teil-Scan: 164 – Item 2208 eigen 2000/fremd 109900 (Alter 166/60 Min., g, Teil, Menge 2); Item 17061 eigen 42549/fremd 249064 (Alter 166/60 Min., g, Teil, Menge 2); Item 2149 eigen 1400/fremd 9000 (Alter 166/60 Min., g, Teil, Menge 1); Item 17187 eigen 1599/fremd 8897 (Alter 605/60 Min., g, Teil, Menge 1); Item 20552 eigen 3999/fremd 15000 (Alter 166/60 Min., g, Teil, Menge 1)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 6096 eigen 245/fremd 100 (Alter 995/32 Min., g, Voll, Menge 1); Item 277047 eigen 8470/fremd 19999 (Alter 996/32 Min., g, Voll, Menge 1)
+    unbekannt: 29 – Item 12838 eigen 47640/fremd 149999 (Alter 70/32 Min., g, Voll, Menge 5); Item 5368 eigen 500/fremd 99 (Alter 70/32 Min., g, Voll, Menge 4); Item 3612 eigen 1900/fremd 8903 (Alter 70/32 Min., g, Voll, Menge 2); Item 14674 eigen 10000/fremd 26000 (Alter 70/32 Min., g, Voll, Menge 2); Item 24222 eigen 59297/fremd 149998 (Alter 70/32 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=false, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=false, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Einträge (200, neueste zuerst)
+[01.12. 07:10:19] SNIPER-RUHE Ruhemodus aus nach 2133 s
+[01.12. 07:10:18] ABSATZ Item 2592 · Q 939 (vollscan) · S 695.5 (measured) · S roh 695.5 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.4 · N 7.0
+[01.12. 07:10:15] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 51 s) · 2592 55% (Treffer 49 s) · 4338 20% (Treffer 61 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:10:15] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:09:57] SNIPER-WECHSEL 61 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 34 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 3/Wdh 12 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 5/Wdh 10 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 2/Wdh 12
+[01.12. 07:09:48] SNIPER Treffer 43 · weg 43 · Ø Suche>Treffer 98 ms
+[01.12. 07:09:46] SNIPER-RUHE Speicher 608157 KB (+24403 KB in 60 s) · Suchen 42
+[01.12. 07:09:39] SNIPER-SUCHE Ziel 2592 · Angebote 84 · Treffer ≤ Max 72 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:09:34] SNIPER-SUCHE Ziel 4338 · Angebote 78 · Treffer ≤ Max 70 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:09:14] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 50 s) · 2592 53% (Treffer 48 s) · 4338 21% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:09:11] SNIPER-SUCHE Ziel 2589 · Angebote 38 · Treffer ≤ Max 14 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:08:55] SNIPER-WECHSEL 60 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 14), s sonst 0) · nicht gewechselt 32 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 1/Wdh 13 · 2592 hin 9 (w0 n0 a0 p0 g9 s0) Halt neu 1/Wdh 13 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 2/Wdh 12
+[01.12. 07:08:48] SNIPER Treffer 41 · weg 41 · Ø Suche>Treffer 110 ms
+[01.12. 07:08:46] SNIPER-RUHE Speicher 583754 KB (+23425 KB in 60 s) · Suchen 42
+[01.12. 07:08:35] SNIPER-SUCHE Ziel 2592 · Angebote 85 · Treffer ≤ Max 73 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:08:30] SNIPER-SUCHE Ziel 4338 · Angebote 78 · Treffer ≤ Max 70 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:08:13] SNIPER-VORNE 60 s · Suchzeit 60 s · 2589 22% (Treffer 51 s) · 2592 54% (Treffer 49 s) · 4338 24% (Treffer 59 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:08:07] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:07:55] SNIPER-WECHSEL 60 s · Wechsel 18 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 13 (davon aus mehreren 13), s sonst 0) · nicht gewechselt 33 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 2/Wdh 12 · 2592 hin 9 (w0 n0 a0 p0 g9 s0) Halt neu 1/Wdh 13 · 4338 hin 4 (w0 n0 a0 p0 g4 s0) Halt neu 3/Wdh 12
+[01.12. 07:07:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 110 ms
+[01.12. 07:07:46] SNIPER-RUHE Speicher 560329 KB (-142025 KB in 60 s) · Suchen 42
+[01.12. 07:07:31] SNIPER-SUCHE Ziel 2592 · Angebote 84 · Treffer ≤ Max 72 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:07:26] SNIPER-SUCHE Ziel 4338 · Angebote 80 · Treffer ≤ Max 72 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:07:13] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 24% (Treffer 50 s) · 2592 53% (Treffer 48 s) · 4338 23% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:07:03] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:06:54] SNIPER-WECHSEL 60 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 34 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 0/Wdh 15 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 1/Wdh 13 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 2/Wdh 12
+[01.12. 07:06:48] SNIPER Treffer 43 · weg 43 · Ø Suche>Treffer 106 ms
+[01.12. 07:06:46] SNIPER-RUHE Speicher 702354 KB (+23720 KB in 60 s) · Suchen 43
+[01.12. 07:06:27] SNIPER-SUCHE Ziel 2592 · Angebote 84 · Treffer ≤ Max 72 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:06:21] SNIPER-SUCHE Ziel 4338 · Angebote 78 · Treffer ≤ Max 70 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:06:12] SNIPER-VORNE 60 s · Suchzeit 60 s · 2589 25% (Treffer 49 s) · 2592 56% (Treffer 48 s) · 4338 19% (Treffer 59 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:05:59] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:05:52] SNIPER-WECHSEL 60 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 4, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 35 · wartend beim Wechsel frisch 4, abgelaufen 0 · 2589 hin 4 (w0 n4 a0 p0 g0 s0) Halt neu 0/Wdh 14 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 0/Wdh 15 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 1/Wdh 14
+[01.12. 07:05:48] SNIPER Treffer 41 · weg 41 · Ø Suche>Treffer 109 ms
+[01.12. 07:05:46] SNIPER-RUHE Speicher 678634 KB (+66947 KB in 60 s) · Suchen 41
+[01.12. 07:05:23] SNIPER-SUCHE Ziel 2592 · Angebote 84 · Treffer ≤ Max 72 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:05:17] SNIPER-SUCHE Ziel 4338 · Angebote 76 · Treffer ≤ Max 68 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:05:12] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 52 s) · 2592 52% (Treffer 48 s) · 4338 23% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:04:54] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:04:54] PD7 Preisverlauf verdichtet: 314703 -> 305291 Zeilen (~12907 -> ~12521 KB)
+[01.12. 07:04:49] SNIPER-WECHSEL 62 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 35 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 3/Wdh 12 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 0/Wdh 15 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 2/Wdh 13
+[01.12. 07:04:48] SNIPER Treffer 43 · weg 43 · Ø Suche>Treffer 103 ms
+[01.12. 07:04:46] SNIPER-RUHE Speicher 611687 KB (+23342 KB in 60 s) · Suchen 42
+[01.12. 07:04:33] SYNC gesendet 64, empfangen 0, verworfen 0 · Kanal verweigert 0
+[01.12. 07:04:19] SNIPER-SUCHE Ziel 2592 · Angebote 84 · Treffer ≤ Max 72 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:04:13] SNIPER-SUCHE Ziel 4338 · Angebote 77 · Treffer ≤ Max 69 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:04:11] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 20% (Treffer 51 s) · 2592 56% (Treffer 51 s) · 4338 23% (Treffer 61 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:03:50] SNIPER-SUCHE Ziel 2589 · Angebote 39 · Treffer ≤ Max 15 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:03:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 108 ms
+[01.12. 07:03:46] SNIPER-RUHE Speicher 588345 KB (+23442 KB in 60 s) · Suchen 43
+[01.12. 07:03:45] SNIPER-WECHSEL 62 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 35 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 0/Wdh 15 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 0/Wdh 15 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 1/Wdh 14
+[01.12. 07:03:15] SNIPER-SUCHE Ziel 2592 · Angebote 84 · Treffer ≤ Max 72 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:03:09] SNIPER-VORNE 60 s · Suchzeit 60 s · 2589 25% (Treffer 50 s) · 2592 52% (Treffer 48 s) · 4338 23% (Treffer 59 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:03:09] SNIPER-SUCHE Ziel 4338 · Angebote 76 · Treffer ≤ Max 68 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:02:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 100 ms
+[01.12. 07:02:46] SNIPER-SUCHE Ziel 2589 · Angebote 38 · Treffer ≤ Max 14 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:02:46] SNIPER-RUHE Speicher 564903 KB (+23806 KB in 60 s) · Suchen 42
+[01.12. 07:02:41] SNIPER-WECHSEL 61 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 34 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 1/Wdh 14 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 4/Wdh 11 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 1/Wdh 13
+[01.12. 07:02:11] SNIPER-SUCHE Ziel 2592 · Angebote 87 · Treffer ≤ Max 75 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:02:09] SNIPER-VORNE 60 s · Suchzeit 60 s · 2589 25% (Treffer 50 s) · 2592 55% (Treffer 47 s) · 4338 19% (Treffer 59 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:02:05] SNIPER-SUCHE Ziel 4338 · Angebote 76 · Treffer ≤ Max 68 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:01:48] SNIPER Treffer 43 · weg 43 · Ø Suche>Treffer 114 ms
+[01.12. 07:01:46] SNIPER-RUHE Speicher 541098 KB (-129569 KB in 60 s) · Suchen 42
+[01.12. 07:01:42] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:01:40] SNIPER-WECHSEL 61 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 14), s sonst 0) · nicht gewechselt 33 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 0/Wdh 14 · 2592 hin 9 (w0 n0 a0 p0 g9 s0) Halt neu 2/Wdh 12 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 0/Wdh 15
+[01.12. 07:01:09] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 53 s) · 2592 52% (Treffer 48 s) · 4338 23% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:01:07] SNIPER-SUCHE Ziel 2592 · Angebote 83 · Treffer ≤ Max 71 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:01:01] SNIPER-SUCHE Ziel 4338 · Angebote 77 · Treffer ≤ Max 69 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:00:48] SNIPER Treffer 39 · weg 39 · Ø Suche>Treffer 120 ms
+[01.12. 07:00:46] SNIPER-RUHE Speicher 670667 KB (+23598 KB in 60 s) · Suchen 42
+[01.12. 07:00:42] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 07:00:38] SNIPER-WECHSEL 62 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 12), s sonst 0) · nicht gewechselt 31 · wartend beim Wechsel frisch 3, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 0/Wdh 15 · 2592 hin 9 (w0 n0 a0 p0 g9 s0) Halt neu 1/Wdh 12 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 2/Wdh 11
+[01.12. 07:00:08] SNIPER-VORNE 62 s · Suchzeit 62 s · 2589 25% (Treffer 49 s) · 2592 49% (Treffer 46 s) · 4338 26% (Treffer 51 s) · Kauf 0 s · Pause 0 s
+[01.12. 07:00:03] SNIPER-SUCHE Ziel 2592 · Angebote 85 · Treffer ≤ Max 73 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:59:57] SNIPER-SUCHE Ziel 4338 · Angebote 77 · Treffer ≤ Max 68 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:59:48] SNIPER Treffer 41 · weg 41 · Ø Suche>Treffer 109 ms
+[01.12. 06:59:45] SNIPER-RUHE Speicher 647069 KB (+24313 KB in 60 s) · Suchen 42
+[01.12. 06:59:38] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:59:34] SNIPER-WECHSEL 62 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 35 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 0/Wdh 15 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 3/Wdh 12 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 4/Wdh 11
+[01.12. 06:59:06] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 52 s) · 2592 52% (Treffer 48 s) · 4338 23% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:58:58] SNIPER-SUCHE Ziel 2592 · Angebote 85 · Treffer ≤ Max 73 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:58:53] SNIPER-SUCHE Ziel 4338 · Angebote 72 · Treffer ≤ Max 64 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:58:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 99 ms
+[01.12. 06:58:45] SNIPER-RUHE Speicher 622756 KB (+24154 KB in 60 s) · Suchen 43
+[01.12. 06:58:35] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:58:30] SNIPER-WECHSEL 62 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 35 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 0/Wdh 15 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 2/Wdh 13 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 0/Wdh 15
+[01.12. 06:58:05] SNIPER-VORNE 62 s · Suchzeit 62 s · 2589 21% (Treffer 51 s) · 2592 56% (Treffer 51 s) · 4338 23% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:57:55] SNIPER-SUCHE Ziel 2592 · Angebote 84 · Treffer ≤ Max 72 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:57:49] SNIPER-SUCHE Ziel 4338 · Angebote 77 · Treffer ≤ Max 69 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:57:48] SNIPER Treffer 43 · weg 43 · Ø Suche>Treffer 112 ms
+[01.12. 06:57:45] SNIPER-RUHE Speicher 598602 KB (+24367 KB in 60 s) · Suchen 42
+[01.12. 06:57:31] SNIPER-SUCHE Ziel 2589 · Angebote 37 · Treffer ≤ Max 13 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:57:26] SNIPER-WECHSEL 61 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 34 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 2/Wdh 13 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 2/Wdh 13 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 4/Wdh 10
+[01.12. 06:57:03] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 23% (Treffer 51 s) · 2592 53% (Treffer 49 s) · 4338 23% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:56:51] SNIPER-SUCHE Ziel 2592 · Angebote 85 · Treffer ≤ Max 73 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:56:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 116 ms
+[01.12. 06:56:45] SNIPER-RUHE Speicher 574235 KB (+24120 KB in 60 s) · Suchen 43
+[01.12. 06:56:45] SNIPER-SUCHE Ziel 4338 · Angebote 77 · Treffer ≤ Max 69 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:56:31] SNIPER-SUCHE Ziel 2589 · Angebote 39 · Treffer ≤ Max 15 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:56:25] SNIPER-WECHSEL 61 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 14), s sonst 0) · nicht gewechselt 33 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 2/Wdh 12 · 2592 hin 9 (w0 n0 a0 p0 g9 s0) Halt neu 2/Wdh 12 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 3/Wdh 12
+[01.12. 06:56:02] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 50 s) · 2592 55% (Treffer 48 s) · 4338 20% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:55:48] SNIPER Treffer 43 · weg 43 · Ø Suche>Treffer 111 ms
+[01.12. 06:55:47] SNIPER-SUCHE Ziel 2592 · Angebote 86 · Treffer ≤ Max 74 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:55:45] SNIPER-RUHE Speicher 550115 KB (-107494 KB in 60 s) · Suchen 42
+[01.12. 06:55:41] SNIPER-SUCHE Ziel 4338 · Angebote 79 · Treffer ≤ Max 71 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:55:31] SNIPER-SUCHE Ziel 2589 · Angebote 41 · Treffer ≤ Max 17 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:55:23] SNIPER-WECHSEL 60 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 14), s sonst 0) · nicht gewechselt 33 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 1/Wdh 14 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 2/Wdh 12 · 4338 hin 4 (w0 n0 a0 p0 g4 s0) Halt neu 1/Wdh 13
+[01.12. 06:55:01] SNIPER-VORNE 62 s · Suchzeit 62 s · 2589 25% (Treffer 51 s) · 2592 54% (Treffer 49 s) · 4338 21% (Treffer 58 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:54:48] SNIPER Treffer 40 · weg 40 · Ø Suche>Treffer 103 ms
+[01.12. 06:54:45] SNIPER-RUHE Speicher 657609 KB (+3170 KB in 60 s) · Suchen 42
+[01.12. 06:54:43] SNIPER-SUCHE Ziel 2592 · Angebote 86 · Treffer ≤ Max 74 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:54:37] SNIPER-SUCHE Ziel 4338 · Angebote 79 · Treffer ≤ Max 71 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:54:33] SYNC gesendet 43, empfangen 0, verworfen 0 · Kanal verweigert 0
+[01.12. 06:54:28] SNIPER-SUCHE Ziel 2589 · Angebote 40 · Treffer ≤ Max 16 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:54:23] SNIPER-WECHSEL 61 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 12), s sonst 0) · nicht gewechselt 30 · wartend beim Wechsel frisch 3, abgelaufen 0 · 2589 hin 5 (w0 n4 a0 p0 g1 s0) Halt neu 2/Wdh 12 · 2592 hin 9 (w0 n0 a0 p0 g9 s0) Halt neu 0/Wdh 15 · 4338 hin 5 (w0 n1 a0 p0 g4 s0) Halt neu 2/Wdh 9
+[01.12. 06:53:59] SNIPER-VORNE 60 s · Suchzeit 60 s · 2589 27% (Treffer 49 s) · 2592 49% (Treffer 52 s) · 4338 24% (Treffer 45 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:53:48] SNIPER Treffer 41 · weg 41 · Ø Suche>Treffer 96 ms
+[01.12. 06:53:45] SNIPER-RUHE Speicher 654439 KB (+25338 KB in 60 s) · Suchen 43
+[01.12. 06:53:40] SNIPER-SUCHE Ziel 2592 · Angebote 85 · Treffer ≤ Max 73 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:53:34] SNIPER-SUCHE Ziel 4338 · Angebote 77 · Treffer ≤ Max 69 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:53:24] SNIPER-SUCHE Ziel 2589 · Angebote 45 · Treffer ≤ Max 21 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:53:21] SNIPER-WECHSEL 60 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 14), s sonst 0) · nicht gewechselt 33 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 1/Wdh 13 · 2592 hin 9 (w0 n0 a0 p0 g9 s0) Halt neu 0/Wdh 14 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 0/Wdh 15
+[01.12. 06:52:58] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 50 s) · 2592 54% (Treffer 48 s) · 4338 20% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:52:48] SNIPER Treffer 41 · weg 41 · Ø Suche>Treffer 105 ms
+[01.12. 06:52:45] SNIPER-RUHE Speicher 629102 KB (+24440 KB in 60 s) · Suchen 41
+[01.12. 06:52:36] SNIPER-SUCHE Ziel 2592 · Angebote 85 · Treffer ≤ Max 73 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:52:30] SNIPER-SUCHE Ziel 4338 · Angebote 77 · Treffer ≤ Max 69 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:52:20] SNIPER-WECHSEL 61 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 14), s sonst 0) · nicht gewechselt 34 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 3/Wdh 12 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 0/Wdh 15 · 4338 hin 4 (w0 n0 a0 p0 g4 s0) Halt neu 0/Wdh 14
+[01.12. 06:52:20] SNIPER-SUCHE Ziel 2589 · Angebote 46 · Treffer ≤ Max 22 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:51:57] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 20% (Treffer 45 s) · 2592 53% (Treffer 50 s) · 4338 27% (Treffer 58 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:51:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 109 ms
+[01.12. 06:51:45] SNIPER-RUHE Speicher 604662 KB (+25109 KB in 60 s) · Suchen 44
+[01.12. 06:51:32] SNIPER-SUCHE Ziel 2592 · Angebote 85 · Treffer ≤ Max 73 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:51:30] SNIPER-SUCHE Ziel 4338 · Angebote 77 · Treffer ≤ Max 69 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:51:20] SNIPER-SUCHE Ziel 2589 · Angebote 46 · Treffer ≤ Max 22 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:51:17] SNIPER-WECHSEL 62 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 14), s sonst 0) · nicht gewechselt 34 · wartend beim Wechsel frisch 4, abgelaufen 0 · 2589 hin 4 (w0 n4 a0 p0 g0 s0) Halt neu 0/Wdh 13 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 2/Wdh 13 · 4338 hin 6 (w0 n1 a0 p0 g5 s0) Halt neu 2/Wdh 14
+[01.12. 06:50:56] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 51 s) · 2592 55% (Treffer 48 s) · 4338 20% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:50:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 114 ms
+[01.12. 06:50:45] SNIPER-RUHE Speicher 579553 KB (+24108 KB in 60 s) · Suchen 41
+[01.12. 06:50:28] SNIPER-SUCHE Ziel 2592 · Angebote 83 · Treffer ≤ Max 71 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:50:28] SNIPER-SUCHE Ziel 4338 · Angebote 76 · Treffer ≤ Max 68 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:50:18] SNIPER-SUCHE Ziel 2589 · Angebote 45 · Treffer ≤ Max 21 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:50:13] SNIPER-WECHSEL 60 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 14), s sonst 0) · nicht gewechselt 32 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 6 (w0 n5 a0 p0 g1 s0) Halt neu 2/Wdh 12 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 1/Wdh 13 · 4338 hin 4 (w0 n0 a0 p0 g4 s0) Halt neu 1/Wdh 13
+[01.12. 06:49:55] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 24% (Treffer 52 s) · 2592 55% (Treffer 49 s) · 4338 22% (Treffer 57 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:49:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 114 ms
+[01.12. 06:49:48] PREISPRUEFUNG Item 10978 · Schlüssel allgemein (Stufe 20, Suffix 0, Haustier 0) · 48 Angebote · Scan 1579 Stück · 0.1 s · Antwort
+[01.12. 06:49:45] SNIPER-RUHE Speicher 555445 KB (+22511 KB in 60 s) · Suchen 42
+[01.12. 06:49:26] SNIPER-SUCHE Ziel 4338 · Angebote 74 · Treffer ≤ Max 66 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:49:24] SNIPER-SUCHE Ziel 2592 · Angebote 85 · Treffer ≤ Max 73 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:49:16] SNIPER-SUCHE Ziel 2589 · Angebote 45 · Treffer ≤ Max 21 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:49:12] SNIPER-WECHSEL 60 s · Wechsel 18 (w gewählt wartend 1, n Suche gewählt 6, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 11 (davon aus mehreren 10), s sonst 0) · nicht gewechselt 30 · wartend beim Wechsel frisch 7, abgelaufen 0 · 2589 hin 4 (w0 n4 a0 p0 g0 s0) Halt neu 1/Wdh 14 · 2592 hin 8 (w0 n2 a0 p0 g6 s0) Halt neu 2/Wdh 12 · 4338 hin 6 (w1 n0 a0 p0 g5 s0) Halt neu 0/Wdh 14
+[01.12. 06:48:53] SNIPER-VORNE 60 s · Suchzeit 60 s · 2589 21% (Treffer 52 s) · 2592 46% (Treffer 45 s) · 4338 33% (Treffer 56 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:48:48] SNIPER Treffer 41 · weg 41 · Ø Suche>Treffer 111 ms
+[01.12. 06:48:48] PREISPRUEFUNG Item 11134 · Schlüssel allgemein (Stufe 30, Suffix 0, Haustier 0) · 61 Angebote · Scan 754 Stück · 0.1 s · Antwort
+[01.12. 06:48:45] SNIPER-RUHE Speicher 532934 KB (-128533 KB in 60 s) · Suchen 42
+[01.12. 06:48:26] SNIPER-SUCHE Ziel 4338 · Angebote 74 · Treffer ≤ Max 66 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:48:23] SNIPER-SUCHE Ziel 2592 · Angebote 87 · Treffer ≤ Max 75 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:48:18] PREISPRUEFUNG Item 10998 · Schlüssel allgemein (Stufe 20, Suffix 0, Haustier 0) · 23 Angebote · Scan 1679 Stück · 0.1 s · Antwort
+[01.12. 06:48:16] SNIPER-SUCHE Ziel 2589 · Angebote 44 · Treffer ≤ Max 20 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:48:11] SNIPER-WECHSEL 61 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 13), s sonst 0) · nicht gewechselt 32 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 4 (w0 n4 a0 p0 g0 s0) Halt neu 0/Wdh 14 · 2592 hin 9 (w0 n1 a0 p0 g8 s0) Halt neu 1/Wdh 13 · 4338 hin 6 (w0 n0 a0 p0 g6 s0) Halt neu 1/Wdh 13
+[01.12. 06:47:53] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 48 s) · 2592 38% (Treffer 33 s) · 4338 37% (Treffer 56 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:47:48] SNIPER Treffer 39 · weg 39 · Ø Suche>Treffer 107 ms
+[01.12. 06:47:45] SNIPER-RUHE Speicher 661467 KB (+25592 KB in 60 s) · Suchen 44
+[01.12. 06:47:22] SNIPER-SUCHE Ziel 2592 · Angebote 87 · Treffer ≤ Max 75 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:47:22] SNIPER-SUCHE Ziel 4338 · Angebote 75 · Treffer ≤ Max 67 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:47:12] SNIPER-SUCHE Ziel 2589 · Angebote 44 · Treffer ≤ Max 20 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:47:09] SNIPER-WECHSEL 62 s · Wechsel 19 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 14 (davon aus mehreren 13), s sonst 0) · nicht gewechselt 32 · wartend beim Wechsel frisch 3, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 2/Wdh 13 · 2592 hin 8 (w0 n0 a0 p0 g8 s0) Halt neu 0/Wdh 11 · 4338 hin 6 (w0 n0 a0 p0 g6 s0) Halt neu 1/Wdh 15
+[01.12. 06:46:52] SNIPER-VORNE 60 s · Suchzeit 60 s · 2589 25% (Treffer 52 s) · 2592 51% (Treffer 48 s) · 4338 24% (Treffer 59 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:46:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 118 ms
+[01.12. 06:46:45] SNIPER-RUHE Speicher 635875 KB (+24651 KB in 60 s) · Suchen 41
+[01.12. 06:46:21] SNIPER-SUCHE Ziel 2592 · Angebote 86 · Treffer ≤ Max 74 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:46:20] SNIPER-SUCHE Ziel 4338 · Angebote 74 · Treffer ≤ Max 66 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:46:18] PREISPRUEFUNG Item 11139 · Schlüssel allgemein (Stufe 35, Suffix 0, Haustier 0) · 87 Angebote · Scan 528 Stück · 0.1 s · Antwort
+[01.12. 06:46:10] SNIPER-SUCHE Ziel 2589 · Angebote 44 · Treffer ≤ Max 20 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:46:05] SNIPER-WECHSEL 61 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 34 · wartend beim Wechsel frisch 5, abgelaufen 0 · 2589 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 0/Wdh 15 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 0/Wdh 15 · 4338 hin 5 (w0 n0 a0 p0 g5 s0) Halt neu 0/Wdh 14
+[01.12. 06:45:52] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 20% (Treffer 50 s) · 2592 56% (Treffer 50 s) · 4338 23% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:45:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 110 ms
+[01.12. 06:45:45] SNIPER-RUHE Speicher 611224 KB (+25933 KB in 60 s) · Suchen 43
+[01.12. 06:45:17] SNIPER-SUCHE Ziel 2592 · Angebote 86 · Treffer ≤ Max 74 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:45:16] SNIPER-SUCHE Ziel 4338 · Angebote 74 · Treffer ≤ Max 66 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:45:06] SNIPER-SUCHE Ziel 2589 · Angebote 44 · Treffer ≤ Max 20 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:45:03] SNIPER-WECHSEL 61 s · Wechsel 18 (w gewählt wartend 0, n Suche gewählt 6, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 12 (davon aus mehreren 10), s sonst 0) · nicht gewechselt 29 · wartend beim Wechsel frisch 4, abgelaufen 0 · 2589 hin 4 (w0 n4 a0 p0 g0 s0) Halt neu 1/Wdh 10 · 2592 hin 9 (w0 n0 a0 p0 g9 s0) Halt neu 0/Wdh 15 · 4338 hin 5 (w0 n2 a0 p0 g3 s0) Halt neu 1/Wdh 14
+[01.12. 06:44:52] SNIPER-VORNE 60 s · Suchzeit 60 s · 2589 15% (Treffer 33 s) · 2592 55% (Treffer 50 s) · 4338 30% (Treffer 51 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:44:48] SNIPER Treffer 39 · weg 39 · Ø Suche>Treffer 110 ms
+[01.12. 06:44:48] PREISPRUEFUNG Item 11135 · Schlüssel allgemein (Stufe 35, Suffix 0, Haustier 0) · 63 Angebote · Scan 292 Stück · 0.1 s · Antwort
+[01.12. 06:44:45] SNIPER-RUHE Speicher 585291 KB (+25369 KB in 60 s) · Suchen 43
+[01.12. 06:44:33] SYNC gesendet 23, empfangen 0, verworfen 0 · Kanal verweigert 0
+[01.12. 06:44:13] SNIPER-SUCHE Ziel 2592 · Angebote 86 · Treffer ≤ Max 74 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:44:12] SNIPER-SUCHE Ziel 4338 · Angebote 73 · Treffer ≤ Max 65 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:44:03] SNIPER-SUCHE Ziel 2589 · Angebote 45 · Treffer ≤ Max 20 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:44:00] SNIPER-WECHSEL 62 s · Wechsel 20 (w gewählt wartend 0, n Suche gewählt 5, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 15 (davon aus mehreren 15), s sonst 0) · nicht gewechselt 34 · wartend beim Wechsel frisch 4, abgelaufen 0 · 2589 hin 4 (w0 n4 a0 p0 g0 s0) Halt neu 3/Wdh 11 · 2592 hin 10 (w0 n0 a0 p0 g10 s0) Halt neu 0/Wdh 15 · 4338 hin 6 (w0 n1 a0 p0 g5 s0) Halt neu 3/Wdh 12
+[01.12. 06:43:51] SNIPER-VORNE 61 s · Suchzeit 61 s · 2589 25% (Treffer 51 s) · 2592 55% (Treffer 48 s) · 4338 20% (Treffer 60 s) · Kauf 0 s · Pause 0 s
+[01.12. 06:43:48] SNIPER Treffer 42 · weg 42 · Ø Suche>Treffer 101 ms
+[01.12. 06:43:47] PREISPRUEFUNG Item 11084 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 36 Angebote · Scan 544 Stück · 0.1 s · Antwort
+[01.12. 06:43:45] SNIPER-RUHE Speicher 559922 KB (+24361 KB in 60 s) · Suchen 42
+[01.12. 06:43:11] SNIPER-SUCHE Ziel 2592 · Angebote 86 · Treffer ≤ Max 74 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:43:10] SNIPER-SUCHE Ziel 4338 · Angebote 72 · Treffer ≤ Max 64 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[01.12. 06:43:00] SNIPER-SUCHE Ziel 2589 · Angebote 45 · Treffer ≤ Max 21 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
