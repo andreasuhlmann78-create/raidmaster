@@ -1,0 +1,32 @@
+AHSentinel 0.65.487 – AHS-VGL-DIAG2 (AHledger-Regel in VGL-DIAG) + PD7 erklärt – umgesetzt, zur Prüfung
+Zeit 17:15 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.486 (cmp).
+
+1) AHS-VGL-DIAG2 – Zeile VGL-DIAG zusätzlich "verkauft (AHledger-Regel) n Stück" (neben weg/neu/umgestellt):
+   - Verschwundene Auktionen, ausser "kurz" (vorher kürzeste Restzeit-Stufe = wahrscheinlich abgelaufen).
+   - 0 für eine verschwundene Auktion, wenn eine BILLIGERE derselben Ware liegen blieb (vorher und jetzt da) – sie war nicht die günstigste,
+     gilt als zurückgezogen.
+   - Abzüglich neu eingestellter STÜCK zum gleichen oder tieferen Stückpreis (Stück, nicht Auktionen; billigste neue zuerst, verschwundene
+     aufsteigend nach Stückpreis – Ergebnis unabhängig von der Reihenfolge).
+   Annahme zur Prüfung: "kurz" zähle ich NICHT als verkauft (AHledger kennt die Restzeit nicht – die Regel dort zählt sie mit). Soll die
+   Zeile die reine AHledger-Zahl zeigen (mit kurzen), bitte melden; dann wird es eine dritte Zahl.
+   Beispiel s410 (von Hand): weg X1 20@1010, X3 20@1030, X4 20@1040 (X2 kurz ausgenommen); liegen geblieben 1050/1060 nicht billiger;
+   neu 5@900, 20@1025, 20@1035 -> X1 20−5 = 15, X3 0, X4 0 -> 15 Stück. Zweites Item 2592: 10@600 weg, 10@500 blieb liegen -> 0.
+2) PD7 – warum jetzt "geladen 20727 Items" (vorher stets 0)
+   Spieldaten 07:44 und 12:04: pd7.state "active" seit 13.11. 13:53 (Version 0.65.110 – dein Entscheid PD7, CHANGELOG 0.65.110), aber
+   lastOut jedes Mal 0 Items (06:43, 11:03). Ein Ausloggen schreibt nur Pakete, die in der Sitzung vorher vorbereitet wurden (Aufgabe
+   "pd7:prepare", 120 s nach dem Laden bzw. 60 s nach einem Scan; PD7.lua P:OnLogout nimmt nur P.cache). Belegt: keine Code-Änderung an
+   PD7 seit 0.65.399. Verdacht, zu messen: die Vorbereitung wurde in diesen Sitzungen nicht fertig (Aufgabe "pd7…" steht in A.QUIET_JOBS
+   und wartet im Sniper-Ruhemodus; nach /reload unter 2 Min. startet sie nie). Heute 15:1x lief eine Sitzung lang genug ohne Sniper.
+   Jetzt belegbar: Zeile "PD7 vorbereitet: n Items, … in s" und lastOut.why ("nicht vorbereitet" / "Vorbereitung lief noch" / "Pakete
+   passten nicht zum Verlauf"), auch in "/ahs pd7". Verhalten unverändert.
+3) TESTS (ahanalyzerpro)
+   - s410_vgl_diag erweitert (9 Prüfungen): "verkauft (AHledger-Regel) 15 Stück" und "… 0 Stück". Gegenprobe 0.65.486 ROT (2).
+   - s417_pd7_grund (neu, 10): ohne Vorbereitung 0 Pakete mit Grund "nicht vorbereitet" (auch /ahs pd7), nach Vorbereitung Zeile und Pakete.
+     Gegenprobe 0.65.486 ROT (3).
+   FULL 0.65.487 (Kopie /tmp/claude-0/ahs487, allein): 535/535 PASS.
+   addon_check: OK.
+   Zip AHSentinel-0.65.487.zip md5 dea5abc3c97f8c08dfc5558085baa3cf (113 Dateien).
+4) OFFEN (nächste Version): LANGSAM "Empfänger UI_Main.lua:5604 von AH_STATE · 17 ms" (erstes AH-Öffnen), T126e "[tail call] 39×".
