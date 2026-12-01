@@ -1,18 +1,18 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 11:02 · Version 0.65.480 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.480.
+## Stand 01.12.2026 11:42 · Version 0.65.481 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.481.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
-- FULL=1 nur auf Kopie und ALLEIN. FULL 0.65.480: 517/518 (s404 Testfehler ohne UI_REAL, korrigiert, einzeln grün), mit 20+ Läufen im alten AH (#altesAH) und enUS-Tests.
+- FULL=1 nur auf Kopie und ALLEIN. FULL 0.65.481: 521/521 grün, mit 20+ Läufen im alten AH (#altesAH), enUS und UI_REAL (s404).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
 - 0.65.476 SN-ROT3 (a) ANGENOMMEN, FREI für download/ -> geplante Aufgabe 17:50 legt nach download/ (18:00).
-- 0.65.477 ANGENOMMEN 09:15. Zur Prüfung: 0.65.478 AHS-T126c, 0.65.479 AHS-ABS-PL1 (Fc:Group über GetItemInfoInstant), 0.65.480 AHS-T750d/e.
-  Feld Absatz: AHSentinelDB.fullScan.sold[id] "rate;pairs;first;last;…", gemessen = rate × CancelFactor.
-  T750d: s404 (UI_REAL=1, feste Beispieldaten) ist der Massstab; offen "Kaufen > Schnäppchen: 18" (UI-CLEAN-Zeilen nötig).
+- ANGENOMMEN: 0.65.477, 0.65.478 (T126c, Spieltest beim Nutzer), 0.65.479 (ABS-PL1, CurseForge 18:00 falls T126 nichts Neues).
+- Zur Prüfung: 0.65.480 AHS-T750d/e, 0.65.481 AHS-ABS-PL2 (echter Gruppenfaktor erst mit Abbruch; c=0 in Spieldaten belegt richtig).
+  Offen T750d: "Kaufen > Schnäppchen: 18" (UI-CLEAN-Zeilen nötig). Frage im Bericht 481 Punkt 5: eigener Faktor auf Markt angewendet.
 - Als Nächstes: Hinweise NIEDRIG; Abnahme-Runde 0.66.0 vorbereiten.
   Hinweise NIEDRIG: CSV Trend_30T leer (27 Tage < 30), AH-STATE 16,8 ms vor Vorbau, Kommentar wReason "g" anpassen.
   Debug-Szenarien mit echten Daten: /tmp/claude-0/simd2 (dbg_warm_echt, dbg_steps_echt; SV_FILE=/tmp/claude-0/lap0744/AHSentinel.lua).

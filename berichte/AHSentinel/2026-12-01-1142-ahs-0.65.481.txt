@@ -1,0 +1,42 @@
+AHSentinel 0.65.481 – AHS-ABS-PL2 (alle Gruppen 0 abgebrochen) + PL3 (gear2/gear3) – umgesetzt, zur Prüfung
+Zeit 11:42 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.480 (cmp).
+
+1) WERDEN ABBRÜCHE GEZÄHLT? – JA (belegt, Nachbau)
+   Weg: Brief "Auktion abgebrochen" -> Mailer.lua M:DescribeMail (IsRemovedMail) -> SO:NoteResult("cancelled") -> saleObs.res "t;b;n;…".
+   Gezählt wird beim Abholen über AHS ("Post abholen"/automatisch, M:NoteMail vor dem Leeren) – genau wie die Verkäufe ("v").
+   s405 (neu): einstellen (Friedensblume 20), abbrechen mit X im Reiter Auktionen, Post abholen -> saleObs.res[2447] = "…;b;20;0;;900",
+   Gruppe: 1 abgebrochen. Modernes und altes AH (#altesAH) PASS.
+
+2) SPIELDATEN 07:44 – c=0 STIMMT DORT (belegt aus zwei unabhängigen Quellen)
+   calFrom = 23.11. 12:11 UTC (Fälle davor zählen nicht, G10-a).
+   saleObs.res: "b" 10 Fälle, ALLE vor calFrom (21.11. 19:11–19:24); ab calFrom: v 39, b 0, a 2.
+   books.log (Anzahlung verfallen): "abbruch-fenster" 19 (alle vor calFrom), "abbruch" 0; ab calFrom 0. "ablauf" 14, davon 2 ab calFrom
+     (= die 2 "a" oben – der Brief-Weg zählt also in diesem Zeitraum).
+   fullScan.own: gone 34, sold 15 -> 19 vorzeitig weg ohne Verkauf = die 19 "abbruch-fenster" vor dem 23.11.
+   Ergebnis: seit 23.11. wurde keine eigene Auktion abgebrochen; c=0 ist in diesen Daten richtig, kein Erfassungsfehler.
+   Trotzdem gilt (Auftrag): ohne beobachteten Abbruch ist ein Gruppenfaktor 1,0 nicht belegt.
+
+3) GEÄNDERT
+   SaleOutcome.lua SO:RealCancelFactor: echter Gruppenfaktor erst, wenn in der Gruppe mindestens 1 Abbruch beobachtet ist (x.c > 0);
+   sonst nil -> Rückfall VS:CancelFactor (eigene vorzeitig verschwundene Auktionen, Spieldaten 15/34). Mit dem ersten Abbruch "echt".
+   Version, CHANGELOG EN/DE.
+   Folge in den Spieldaten 07:44: keine Gruppe "echt", alle Rückfall 0,441 -> kein Sprung ×2,267 beim 30. Fall.
+
+4) PL3 (NIEDRIG) gear2/gear3 – Fallzahlen aus den Spieldaten ab calFrom
+   39 Fälle insgesamt auf 35 Items; Ausrüstung nur 2 (14569 Borstenlederbindungen, 14747 Titanische Stulpen, je 1 verkauft).
+   gear2 + gear3 zusammen 2 Fälle – weit unter 30. Mit 3) brauchte es dazu noch einen Abbruch in der Gruppe. Beleg genügt (Auftrag).
+
+5) HINWEIS ZUR BEDEUTUNG (zur Entscheidung, nichts gebaut)
+   Der Gruppenfaktor misst "wie viel von MEINEN vorzeitig verschwundenen Auktionen verkauft war". Angewendet wird er auf ALLE vorzeitig
+   verschwundenen Angebote im Vollscan (auch fremde Abbrüche). Wer selten abbricht, bekommt einen hohen Faktor, obwohl andere Verkäufer
+   abbrechen. Verdacht, zu messen (MA-ABS-VGL1 kann es zeigen): eigene Abbruchquote ≠ Abbruchquote des Markts.
+
+6) TESTS (ahanalyzerpro)
+   - s405_abs_pl2_abbruch_gezaehlt (neu, 7 Prüfungen), modern + altes AH: PASS auf 0.65.480 und 0.65.481 (der Weg war schon da).
+   - s405b_abs_pl2_echt_nur_mit_abbruch (neu, 5 Prüfungen): 30/0 -> kein echter Faktor; 29/1 -> echt 29/30. Gegenprobe 0.65.480 ROT.
+   FULL 0.65.481 (Kopie /tmp/claude-0/ahs481): 521/521 PASS (mit altem AH, enUS, s404 UI_REAL).
+   addon_check: OK.
+   Zip AHSentinel-0.65.481.zip md5 ca1b48b3ee7e5ba6b3b65aecb76d1032 (113 Dateien).
