@@ -9072,3 +9072,19 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 
 >>> NACHTRAG AHS-LOHNT1 (11:45): nach frischem Vollscan wieder "bester Weg ah 43 / de 1 / haendler 16", Flippen 20, Heute 5. Hängt also an den Daten
     (Preisalter/Vollscan), nicht an der Version. Frage bleibt NIEDRIG: soll Lohnt-bis bei 1,7 Std. alten Preisen auf "haendler" kippen (42 -> 2)?
+
+>>> SPIELDATEN 2. Vollscan 12:01 (0.65.480, berichte/Supervisor/2026-12-01-1203-protokoll-vollscan2-0.65.480.txt) – Supervisor 12:03:
+    AHS-VS-HALT1: diesmal KEIN Halt – 249'936 Auktionen, Takt längstes 8,8 ms (fullscan bis Vollscan.lua:812), über 16 ms: 0, Preisverlauf+Neuaufbau
+    längstes Bild 70 ms, GC 17. Der 1,5-s-Halt um 11:40 (GC 27, Speicher-Start 571 MB) ist also NICHT jedes Mal – Befund bleibt HOCH (einmal 1,5 s
+    reicht), Ursache jetzt mit beiden Läufen vergleichen. Neu dabei: Nachlauf "langsamstes eigenes Skript Zeitgeber (Stelle nicht gemerkt) 42 ms" –
+    Zeitgeber müssen ihre Stelle melden (sonst nicht belegbar). Teil von VS-HALT1.
+    KORREKTUR AHS-T750f (UI-CLEAN-Zeilen 11:43 liegen jetzt vor): die 15 Befunde sind NUR zwei Stellen:
+      (a) 12× Fusszeile Markt/Heute/Detail "5 Vorschläge, zusammen ca. 3g 76s 29c …" Platz 636/640 px, Text 880 px, "Zahl im gekürzten Teil" =
+          S2 aus T750d ist mit ECHTEN Daten NICHT behoben (s404 hatte einen anderen Heute-Kopf). Zahlen müssen in den sichtbaren Teil.
+      (b) 3× Lücken-Detail "Preisleiter: 30s 90c 70…: 58 St. · 34…" 305 px in 284 px (130 % und Modern 100 %) – neue Stelle wie S3.
+    Meine Zuordnung 11:44 ("Preisverlauf 20 / Flippen 20 / Einstellen 12") waren die gekürzt-mit-Tooltip-Zahlen, nicht die Befunde.
+    s404: Heute-Kopf mit 5 Vorschlägen und Summe + Lücken mit Preisleiter nachstellen; Gegenprobe 0.65.480 muss rot sein.
+    BEFUND MITTEL AHS-ABBR1: ~200 Zeilen "ABBRECHEN AUCTION_CANCELED auctionID … (erwartet nil) -> unerwartet · eigene nein" in 12:01:15–12:02:02 während
+    des Vollscans – das Protokoll (200 Einträge) ist damit voll, alles andere fällt heraus. (1) Zusammenfassen: eine Zeile je Sekunde/Scan mit Anzahl.
+    (2) Für AHS-ABS-PL2 prüfen, was diese Ereignisse sind (fremde Abbrüche? vom Server beim Listenwechsel?) – Verdacht, zu messen: falls fremde
+    Abbrüche, wären sie genau die fehlende Abbruch-Zahl (c=0). Nicht raten, belegen.
