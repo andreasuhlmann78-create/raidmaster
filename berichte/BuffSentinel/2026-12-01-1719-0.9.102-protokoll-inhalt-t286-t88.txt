@@ -1,0 +1,23 @@
+BuffSentinel 0.9.102 – BS-PROT-INHALT, T286, T88 – umgesetzt, zur Prüfung. Dazu: 0.9.101 nach Freigabe 16:45 nach download/ befördert.
+Testversion 0.9.102 in announce/ (Discord), download/ erst nach Annahme.
+
+Pflicht aus der Abnahme 0.9.101 – T29-Beleg aus dem Upload 17:13 (Laptop): "Buffleiste sichtbar (gewollt) 1 · neue Fehler 0 · in diesem Client
+unbekannt: LEARNED_SPELL_IN_TAB" – Status OK. Damit belegt: der eine sichtbare Knopf in 0.9.100 war ein Buffleisten-Knopf (gewollt, BS-LEISTE1).
+
+1) BS-PROT-INHALT – Fehler meinerseits: der Bericht 0.9.101 versprach "neueste Einträge stehen oben und bleiben". Falsch: die Einträge stehen
+   NACH dem Diagnose-Teil; gekürzt wird hinten -> die Einträge fielen zuerst weg. Umgesetzt:
+   - BS.DiagText(true) für das Fenster: BS-M1 nur Zusammenfassung (M1:Lines mit 0 Durchläufen, Blöcke nur im Upload), Diagnose-Teil höchstens
+     BS.DIAG_WIN_SECTION_MAX = 2 500 Bytes ("… (weitere Diagnose im Upload)"), danach die Einträge, neueste zuerst. Upload (DiagExport) unverändert.
+   - T295 Nachbau mit echten Grössen: BS-M1 6 Kampf-Blöcke (~8 KB samt übriger Diagnose) + 200 Einträge, Textfeld höchstens 8 000 Bytes.
+     Erwartet: EINTRAG 200 und 150 im Fenster, BS-M1-Blöcke nur im Upload, Diagnose begrenzt. Gegenprobe im Test selbst (Text wie 0.9.101):
+     neueste Zeile fehlt. Gegenprobe Code 0.9.101 (Fenster-Form entfernt): T295 rot "newest,short,upload,cap".
+2) T286 – Ursache BELEGT aus den Ist-Werten (Upload 17:13): "p4=TOPLEFT 14.000000953674/-22.000001907349 x3=76.000007629395 …". Reihenfolge
+   (o=43125), Ankerpunkte und Lage stimmen; der Client liefert GetPoint-Versätze mit Rundungsrest, der Test verglich genau (==). Kein Fehler im
+   Addon. Korrektur: Test rundet auf 1/100 Pixel.
+3) T88 – "profil=false, auto{enabled=true,share=true}". Mechanismus im Nachbau BELEGT: Selftest.key wird mit der ECHTEN Datenbank gebildet
+   (Realm notfalls aus vorhandenen Profilen, BS-B1); die Neuinstallation hat keine Profile -> bei leerem GetRealmName heisst ihr Profil "Name-".
+   Nachgestellt (GetRealmName = ""): alter Vergleich mit Selftest.key -> genau "profil=false". Dass GetRealmName in Forever leer sein kann, zeigt
+   der Upload (3 Profile mit leerem Realm neben 3 mit Realm). Verdacht, zu messen: ob er auch zur Testzeit leer ist – der Test nennt bei Rot
+   jetzt "realmLeer=…, gleichTestKey=…". Korrektur: Vergleich mit dem Schlüssel, den InitDB für diese Datenbank bildet; zusätzlich Teilprüfung
+   Neuinstallation mit leerem Realm (Profil angelegt und aktiv). Am Addon nichts falsch (leerer Realm wird über BS-R1 später zusammengeführt).
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.102.BuffSentinel.zip: OK. md5 3141517b…
