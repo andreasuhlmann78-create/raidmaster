@@ -1,0 +1,28 @@
+AHSentinel 0.65.484 – AHS-T750f (a) Fusszeile Markt/Heute, (b) Preisleiter im Detail – umgesetzt, zur Prüfung
+Zeit 15:20 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.483 (cmp).
+
+1) (a) FUSSZEILE (12× "5 Vorschläge, zusammen ca. 3g 76s 29c …" 880 px in 636/640 px, Zahl im gekürzten Teil)
+   Ursache (belegt, Nachbau mit Spielgrössen 5 Vorschläge 3g 76s 29c, Kapital 12g 34s 56c von 1234g 56s 78c, AH zu, UI_REAL):
+   schon OHNE den angehängten Satz waren die Zahlen 638 px breit (Platz im Nachbau 618/622 px) – in 0.65.480 (T750d S2) hatte ich nur den
+   Satz gekürzt (Tooltip), die Zahlen davor waren mit echten Beträgen schon zu breit. s404 hatte einen leeren Heute-Kopf ("0 Vorschläge").
+   Jetzt: Beträge kompakt (A:FormatMoney(…, true): ab 1g ohne Kupfer, ab 100g nur Gold; "ca." ist ohnehin gerundet), am Ende nur "AH zu";
+   im Tooltip der Zeile: ganze Zeile, genaue Beträge, Satz "Auktionshaus öffnen, um Käufe direkt auszuführen".
+   Nachbau danach: Zahlen 526 px (deDE) / 543 px (enUS) bei 618 px.
+2) (b) PREISLEITER (3× "Preisleiter: 30s 90c 70…: 58 St. · 34…" 305 px in 284 px, 130 % und Modern 100 %)
+   MV:DetailLines(itemID, fits): fits misst mit der ersten Detailzeile (gleiche Schrift und Breite). Je Zeile (höchstens 2, die Zahl der
+   9 Detailzeilen bleibt) nur so viele Stufen, wie ganz hineinpassen; die erste Stufe einer Zeile immer. Der Rest steht im Tooltip des
+   Detailbereichs ("Preisleiter: … <Rest>"). Nachbau mit 30s 90c/34s 70c/38s 10c/42s 50c: Zeile 1 eine Stufe, Zeile 2 zwei, 1 im Tooltip;
+   keine Zeile gekürzt. Ohne fits (DE-Ansicht, Tests) wie bisher.
+3) TESTS (ahanalyzerpro)
+   - s412_t750f_fuss_leiter (neu, 7) in run_all mit UI_REAL=1, deDE und enUS: "AH zu" am Ende, langer Satz nicht in der Zeile, Zahlen ganz
+     sichtbar, keine Detailzeile gekürzt, alle 4 Stufen in Zeilen + Tooltip. Gegenprobe 0.65.483 ROT (4 bzw. 5 Fehler).
+   FULL 0.65.484 (Kopie /tmp/claude-0/ahs484, allein): 528 von 530 PASS. Rot: s261 (bekannte 16-ms-Grenze, siehe Bericht 0.65.483) und
+     s272_testroutine_alles (Zeitüberschreitung 300 s). s272 danach allein gemessen: 0.65.481 264 s / 307 s, 0.65.482 279 s, 0.65.483 267 s,
+     0.65.484 297 / 303 / 290 s – alle PASS (28 Prüfungen); dieselbe Streuung auf 0.65.481 -> Last der Maschine, kein Versionsunterschied.
+     Testseitig: s272 eigene Grenze 600 s in run_all.sh (wie s274; ahanalyzerpro).
+   addon_check: OK.
+   Zip AHSentinel-0.65.484.zip md5 c45b42a8250b5b8b36d35533ae0624bf (113 Dateien).
+   Im Spiel bitte: /ahs testroutine ui mit AH zu und echten Daten (Heute mit Vorschlägen, Lücken-Detail) -> T750 Ziel 0 Befunde.

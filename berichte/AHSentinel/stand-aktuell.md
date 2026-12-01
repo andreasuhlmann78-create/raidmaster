@@ -1,19 +1,19 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 14:05 · Version 0.65.483 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.483.
+## Stand 01.12.2026 15:20 · Version 0.65.484 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.484.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
-- FULL=1 nur auf Kopie und ALLEIN (01.12. 12:2x einmal verletzt, Lauf verworfen). FULL 0.65.483: 526/527 (s261 Zeitgrenze, wackelt auch auf 481/482), mit 20+ Läufen im alten AH (#altesAH), enUS und UI_REAL (s404).
+- FULL=1 nur auf Kopie und ALLEIN (01.12. 12:2x einmal verletzt, Lauf verworfen). FULL 0.65.484: 528/530 (s261 Grenze, s272 Zeitlimit jetzt 600 s), mit 20+ Läufen im alten AH (#altesAH), enUS und UI_REAL (s404).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
 - 0.65.476 SN-ROT3 (a) ANGENOMMEN, FREI für download/ -> geplante Aufgabe 17:50 legt nach download/ (18:00).
 - ANGENOMMEN: 477, 478, 479, 480 (im Spiel: T126c, PL1, T750d belegt). CF 18:00: neueste angenommene.
 - ANGENOMMEN auch 0.65.481. Zur Prüfung: 0.65.482 VS-HALT1 (Item-Liste nach Scan async; Takt "1164 ms bis :221" belegt), ABBR1, T126d, T126e, LOHNT1.
-- 0.65.483: ABBR1 (1) gesehene auctionIDs aus Suchen, AHS-VGL-DIAG (5 Items, weg/neu/umgestellt) zur Prüfung.
-- Danach: AHS-T750f (Fusszeile Zahlen sichtbar, Lücken-Preisleiter), Zeitgeber-Stelle (VS-HALT1 Rest).
+- 0.65.483: ABBR1 (1) + AHS-VGL-DIAG; 0.65.484: AHS-T750f (Fusszeile kompakt, Preisleiter nach Breite) – beide zur Prüfung.
+- Danach: Zeitgeber-Stelle (VS-HALT1 Rest), Vorschlag AHS-T261 (s261 Bild 1 wackelt um 16 ms).
   Hinweise NIEDRIG: CSV Trend_30T leer (27 Tage < 30), AH-STATE 16,8 ms vor Vorbau, Kommentar wReason "g" anpassen.
   Debug-Szenarien mit echten Daten: /tmp/claude-0/simd2 (dbg_warm_echt, dbg_steps_echt; SV_FILE=/tmp/claude-0/lap0744/AHSentinel.lua).
 
