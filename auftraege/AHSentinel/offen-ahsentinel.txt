@@ -8951,3 +8951,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Im Spiel: Nutzer hat 0.65.476 seit 08:03 installiert. 2. SNIPER-SPIELTEST (gleiche 3 Ziele 2589/2592/4338, 10+ Min., mit Kaufklick wenn möglich)
     entscheidet; Ziel vorne je Ziel 33 % ± 8 %, Käufe nicht weniger. download/ und CurseForge erst NACH diesem Spieltest.
     Reihenfolge danach: AHS-FREMD1 (eigene Version) -> AHS-T126c -> AHS-T750d -> AHS-ABS-PL1.
+
+>>> 2. SNIPER-SPIELTEST 0.65.476 (Nutzer 08:11–08:32, gleiche 3 Ziele, berichte/Supervisor/2026-12-01-0832-protokoll-sniper-spieltest2-0.65.476.txt)
+    – Supervisor 08:35: SN-ROT3 ERFÜLLT.
+    Vorne im Mittel (20 Minuten): Wollstoff 2592 35,0 % (29–43) · Magiestoff 4338 32,8 % (29–38) · Leinenstoff 2589 32,2 % (20–38).
+    Vorher 0.65.475: 52,7 / 23,5 / 23,6 %. Ziel 33 % ± 8 % im Mittel: eingehalten. Suchen je Ziel 100/100/100. Treffer je Minute ~40 (vorher ~42),
+    "davon aus mehreren" 239 in 20 Min. Hintergrund-Drossel 7 % (20 von 300, WoW kurz minimiert). Keine Lua-Fehler.
+    gekauft 0 in beiden Tests (Hintergrund, kein Kaufklick) -> "Käufe nicht weniger" nicht messbar; Kaufprüfung (≤ Max) ist im Code unverändert,
+    nur die Reihenfolge vorne. Beim nächsten echten Sniper-Einsatz SK1-o (Sniper-Kauf ≤ Max) und Käufe/Stunde lesen.
+    FREIGABE: 0.65.476 darf nach download/ (CurseForge wie üblich um 18:00).
