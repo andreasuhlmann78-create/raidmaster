@@ -1,19 +1,18 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 07:47 · Version 0.65.476 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.476.
+## Stand 01.12.2026 08:56 · Version 0.65.477 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.477.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
-- FULL=1 nur auf Kopie und ALLEIN. FULL 0.65.476: 511/511 grün, mit 20+ Läufen im alten AH (#altesAH) und enUS-Tests.
+- FULL=1 nur auf Kopie und ALLEIN. FULL 0.65.477: 513/513 grün, mit 20+ Läufen im alten AH (#altesAH) und enUS-Tests.
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
-- 0.65.476 SN-ROT3 (a) (Freigabe 07:15 nach Sniper-Spieltest) veröffentlicht, zur Prüfung. Rückweg /tmp/claude-0/rueckweg475/.
-  Danach 2. Sniper-Spieltest beim Nutzer (3 Ziele, mit Kaufklick). KEIN weiterer Sniper-Schritt bis dahin.
-- AHS-FREMD1 (HOCH, Fremdpreise AHledger bis 09.12.): gebaut in /tmp/claude-0/fremd477 (Fremd.lua, Tooltip-Zeile, TOC, 2 Texte),
-  Test s401 (in /tmp/claude-0/simd2) grün deDE/enUS/ruRU. Kommt als 0.65.477 (eigene Version, kein Sniper).
-- Danach AHS-T126c (MITTEL): names / overview-movers in Schritte ≤ 8 ms; Absatz-Ausreisser 3465 ansehen; T750 wartet auf UI-CLEAN-Zeilen.
+- 0.65.476 SN-ROT3 (a) ANGENOMMEN 08:10, 2. Sniper-Spieltest erfüllt (35/33/32 %), FREI für download/ -> geplante Aufgabe 17:50 legt nach download/ (18:00).
+- 0.65.477 AHS-FREMD1 (Fremdpreise AHledger, Tooltip, bis 09.12.) veröffentlicht, zur Prüfung.
+- Reihenfolge danach (Supervisor 08:10): AHS-T126c -> AHS-T750d -> AHS-ABS-PL1 (Spieldaten 07:44 in /tmp/claude-0/lap0744).
+  Hinweise NIEDRIG: CSV Trend_30T leer (27 Tage < 30), AH-STATE 16,8 ms vor Vorbau, Kommentar wReason "g" anpassen.
 
 ## Nächste Schritte (Reihenfolge)
 1. Spieltest-Ergebnisse des Nutzers (über den Supervisor). Danach je nach Ergebnis:
