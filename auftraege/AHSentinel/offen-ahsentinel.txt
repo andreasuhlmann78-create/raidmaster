@@ -9169,3 +9169,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> ABNAHME 0.65.486 (AHS-T126f Messung) – Supervisor 16:51: ANGENOMMEN (Code). md5 a19a875000f936dfd185c06868ff151e = Bericht. addon_check OK.
     diff 485->486: AHAnalyzerPro, Vollscan (+TOC/CHANGELOG). SN-SCHUTZ + Buy unberührt (cmp). s416 486 PASS / 485 FAIL (selbst).
     Nur Messung, ehrlich "nicht nachgestellt" gemeldet – gut. 0.65.486 = neueste angenommene -> CurseForge 18:00.
+
+>>> SPIELTEST UI 0.65.486 am Briefkasten (Nutzer 17:08, berichte/Supervisor/2026-12-01-1708-testroutine-ui-briefkasten-0.65.486.txt) – Supervisor 17:12:
+    T750 OK, T750b am Briefkasten ohne Befund (nur noch PS-Skip) -> UI-CLEAN1 im Spiel vollständig 0 Befunde. ERLEDIGT bis auf neue Befunde.
+    ZEITGEBER-STELLE BELEGT (0.65.485 wirkt): "langsamstes eigenes Skript API.lua:694 45 ms", ausserhalb von Aufgaben "API.lua:694 2160 KB".
+    API.lua:694 = C_Timer.After(API.THROTTLE, API.Flush) -> API.Flush ruft die Abonnenten der Schnittstelle (SCAN_FINISHED -> "scan").
+    AUFTRAG AHS-API-FLUSH1 MITTEL: in API.Flush je Abonnent Zeit + Speicher messen und den langsamsten mit Addon-Namen in die Vollscan-Messung
+    schreiben. Ist es ein anderes Addon (PS/LP/BS/…), meldet der Supervisor es dort; ist es AHS selbst: Abgabe in Portionen. Ziel Bild ≤ 16 ms.
+    AHS-LOHNT1 jetzt MITTEL (Beleg aus dieser Zeile): nach /reload "bester Weg ah 3, de 2, haendler 55 · ohne AH-Weg … noladder 54", Flippen 2
+    (16:48 vor dem Reload: ah 46, noladder 8, Flippen 18). Letzter Vollscan 16:47 = 21 Min. alt, trotzdem fehlt die Preisleiter bei 54 von 60.
+    Verdacht, zu messen: die Vollscan-Leiter wird nicht gespeichert bzw. nach dem Laden nicht wiederhergestellt -> nach jedem /reload kippen
+    Empfehlungen und Flippen, bis neu gesucht/gescannt wird. Belegen (Nachbau: Vollscan, /reload simulieren, noladder zählen), dann beheben
+    oder begründen. Der Spieler sieht sonst je nach Ladezeitpunkt andere Ratschläge.
