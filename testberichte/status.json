@@ -1,32 +1,21 @@
 {
- "ausgewertet": "2026-12-01T10:21:04Z",
+ "ausgewertet": "2026-12-01T10:47:26Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
-   "berichte": 185,
+   "berichte": 186,
    "letzter_test": {
-    "id": "AHSentinel-1796119784-e95eee-1",
-    "version": "0.65.479",
-    "time": 1796119572,
+    "id": "AHSentinel-1796121257-589da5-1",
+    "version": "0.65.480",
+    "time": 1796121159,
     "counts": {
-     "client": 0,
-     "fehler": 1,
-     "ok": 67,
-     "uebersprungen": 3
+     "client": 1,
+     "fehler": 0,
+     "ok": 7,
+     "uebersprungen": 0
     }
    },
-   "fehler_tests": [
-    {
-     "addon": "AHSentinel",
-     "art": "test",
-     "version": "0.65.479",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T126",
-     "name": "Scan-Auswertung in Portionen",
-     "detail": "ergebnis: mittlere der 3 längsten Portionen 9.4 ms (längste ohne Bereinigung 10.9 ms, höchstens 16) · act:report:all 11 ms (Schritt 3.5 ms bis Activity.lua:384, +72 KB), act:report:today 9 ms (Schritt 2.6 ms bis Activity.lua:384, +63 KB) in 552 Frames · über 8 ms: 2, davon mit Speicherbereinigung 0 · B… | erwartet: <= 8 ms, längste <= 16 ms",
-     "bericht": "AHSentinel-1796119784-e95eee-1"
-    }
-   ],
+   "fehler_tests": [],
    "fehler_spiel": []
   },
   "BuffSentinel": {
@@ -260,16 +249,6 @@
  },
  "offen": [
   {
-   "addon": "AHSentinel",
-   "art": "test",
-   "version": "0.65.479",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T126",
-   "name": "Scan-Auswertung in Portionen",
-   "detail": "ergebnis: mittlere der 3 längsten Portionen 9.4 ms (längste ohne Bereinigung 10.9 ms, höchstens 16) · act:report:all 11 ms (Schritt 3.5 ms bis Activity.lua:384, +72 KB), act:report:today 9 ms (Schritt 2.6 ms bis Activity.lua:384, +63 KB) in 552 Frames · über 8 ms: 2, davon mit Speicherbereinigung 0 · B… | erwartet: <= 8 ms, längste <= 16 ms",
-   "bericht": "AHSentinel-1796119784-e95eee-1"
-  },
-  {
    "addon": "GuildSentinel",
    "art": "spiel",
    "wo": "Lua",
@@ -400,12 +379,12 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 335,
-    "neueste": "testberichte/diagnose/AHSentinel/0.65.479-5ec20bf6ab48.txt"
+    "anzahl": 336,
+    "neueste": "testberichte/diagnose/AHSentinel/0.65.480-a8a56ce0acff.txt"
    },
    "BuffSentinel": {
-    "anzahl": 306,
-    "neueste": "testberichte/diagnose/BuffSentinel/0.9.99-87f7849558b2.txt"
+    "anzahl": 307,
+    "neueste": "testberichte/diagnose/BuffSentinel/0.9.99-eb23f8b7573e.txt"
    },
    "GSMesstest": {
     "anzahl": 25,
@@ -416,19 +395,19 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 420,
+    "anzahl": 421,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 308,
+    "anzahl": 309,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 390,
+    "anzahl": 391,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 362,
+    "anzahl": 363,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
