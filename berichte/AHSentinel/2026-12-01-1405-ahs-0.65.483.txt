@@ -1,0 +1,35 @@
+AHSentinel 0.65.483 – AHS-ABBR1 (1) Zuordnung + (2) AHS-VGL-DIAG – umgesetzt, zur Prüfung
+Zeit 14:05 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.482 (cmp).
+
+1) AHS-ABBR1 (1) – was sind die ~200 "eigene nein"? Was belegbar ist und was nicht
+   - Die Vollscan-Liste hat KEINE auctionID und keinen Besitzer (C_AuctionHouse.GetReplicateItemInfo; so schon im Kopf von Vollscan.lua
+     belegt: "ohne Besitzer, ohne auctionID"). Der verlangte Abgleich "ID im Scan davor da, danach weg" ist darum mit IDs nicht möglich.
+   - auctionIDs gibt es nur in Suchergebnissen von Einzel-Auktionen (GetItemSearchResultInfo; Waren/Commodities haben keine).
+     Neu: A:NoteSeenAuction merkt sie aus den Suchen von Verkaufen/Preisprüfung (Seller.lua ReadListings) und Kaufen/Sniper (Buy.lua
+     ReadListings), zwei Generationen à 10'000, nur Zahlen. Die Zusammenfassungs-Zeile nennt "davon in eigenen Suchen gesehen n (Items …)".
+   - Damit belegt das nächste Protokoll: sind die gemeldeten IDs Auktionen, die wir in Suchen gesehen haben (= fremde Auktionen, die
+     verschwinden), oder unbekannte. Bis dahin: Verdacht, zu messen.
+2) AHS-VGL-DIAG (Supervisor 12:07) – je Vollscan-Paar für 2589, 2592, 4338, 10940, 11083 eine Zeile VGL-DIAG:
+   "Item … · x Min. seit dem Scan davor · vorher n Auktionen/Stück · jetzt … · weg a/q (davon kurz …) · neu b/q · davon umgestellt c/q".
+   Ohne auctionID ist eine Auktion (Stückzahl, Sofortkauf); gleiche Paare als Menge verglichen (weg = vorher − jetzt, neu = jetzt − vorher).
+   "kurz" = vorher Restzeit-Stufe 1 (kürzeste, wie s.st[1]) = wahrscheinlich abgelaufen. "umgestellt" = zu einer verschwundenen (nicht kurzen)
+   Auktion eine neue mit gleicher Stückzahl und gleichem oder billigerem Stückpreis; Zuordnung aufsteigend nach Stückpreis, je die billigste
+   freie neue (grösstmögliche Zahl, unabhängig von der Reihenfolge). Grenze: zwei gleiche Auktionen (gleiche Stückzahl und gleicher Preis)
+   sind nicht unterscheidbar – verschwindet eine und kommt eine gleiche neu, zählt das weder als weg noch als neu.
+   Nur Protokoll, keine Entscheidung, kein gespeicherter Wert (Vergleich im Speicher, nach /reload beginnt er neu).
+3) Kleinigkeit: Kommentar in AHAnalyzerPro.lua (VS-HALT1) nannte "0.65.483", ausgeliefert in 0.65.482 – berichtigt (nur Kommentar).
+4) TESTS (ahanalyzerpro)
+   - s410_vgl_diag (neu, 7): 6 Auktionen Leinenstoff, dazwischen 1 verkauft, 1 abgelaufen (kurz), 2 billiger neu, 1 neu ->
+     "vorher 6 Auktionen/120 Stück · jetzt 5/85 · weg 4/80 (davon kurz 1/20) · neu 3/45 · davon umgestellt 2/40" (von Hand nachgerechnet).
+     Gegenprobe 0.65.482 ROT.
+   - s411_abbr1_gesehen (neu, 4): echte Suche liefert die auctionID, AUCTION_CANCELED dafür + eine unbekannte -> "gesehen 1 (Items 900003)".
+     Gegenprobe 0.65.482 ROT.
+   FULL 0.65.483 (Kopie /tmp/claude-0/ahs483, allein): 526 von 527 PASS. Rot nur s261_watch_de_load (längstes Bild 22 ms, Grenze 16).
+     Kein Befund dieser Version: danach je 4 Einzelläufe 0.65.482: 16/13/14/16 ms, 0.65.483: 13/17/13/17 ms – immer Bild 1 (Start des
+     Ladens), schwankt um die Grenze, schon auf 0.65.481 17 ms. Vorschlag: eigener Punkt AHS-T261 (Bild 1 der Wächter-Ladung unter 16 ms
+     bringen oder Grenze begründen) – nach Freigabe.
+   addon_check: OK.
+   Zip AHSentinel-0.65.483.zip md5 ee9aedcbf1bd7d602fcdf3f2eea77abd (113 Dateien).
