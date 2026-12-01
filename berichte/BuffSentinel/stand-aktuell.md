@@ -1,20 +1,21 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 01.12.2026 12:10 · Version 0.9.100 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.99 (Plaketten-Spieltest bestanden 11:33). Forever-Einstellung heisst nameplateShowFriendlyPlayers (belegt).
-0.9.100 = BS-PROT-LEER: Fenster zeigen vor Text, Rücklesen, gekürzt statt leer, Zeile FENSTER (Ursache noch Verdacht).
+## Stand 01.12.2026 14:45 · Version 0.9.101 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.99. 0.9.100 Spieltest: Fenster leer (Textfeld nimmt >8 KB nicht). 0.9.101 = Kürzung in Stufen 16/12/8/4 KB + Sitzungsgrenze,
+Testroutine: T285 (GetCVarBool, belegt), T29 (Buffleiste gewollt), T88/T286 Ist-Werte, Testfehler TEST:, T294 in Bildern.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "0.9.100 ANGENOMMEN": prom.sh 0.9.100 (vorher git status sauber! prom.sh bricht bei ungestageten Änderungen vor dem Push ab).
-2. Upload nach 0.9.100: Zeile FENSTER (zurückgelesen = gesetzt? gekürzt? Höhe) -> Ursache BS-PROT-LEER belegen; Zeile PLAKETTE "automatisch
-   eingeschaltet … nachher 1" (Supervisor trägt nach); LEISTUNG (Speicher im längsten Rahmen), PLAKETTE im Gruppenkampf (Leuchten lesbar?).
-3. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
+1. Bei "0.9.101 ANGENOMMEN" und Spieltest: prom.sh 0.9.101 (vorher git status sauber!).
+2. Upload/Testroutine nach 0.9.101: Zeile FENSTER (Stufen -> Grenze), T286 Ist-Werte -> Ursache belegen und beheben; T29 (Buffleiste n,
+   neue Fehler n), T88 falsche Werte, T250.
+3. Offene Messungen: PLAKETTE im Gruppenkampf (Leuchten lesbar?), LEISTUNG Speicher im längsten Rahmen.
+4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
-- Spieltest 0.9.100: /bsen protokoll öffnen (zweimal) -> Text drin? Upload.
+- Spieltest 0.9.101: /bsen protokoll (Text sichtbar?) + Testroutine, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
