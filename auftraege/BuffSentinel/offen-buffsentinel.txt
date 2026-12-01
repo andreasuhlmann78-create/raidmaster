@@ -1257,3 +1257,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     0.9.99 FREI für download/ (Offiziere bekommen es so). BS-PROT-LEER (Fenster leer) bleibt offen, eigene Version.
     NACHTRAG Supervisor 12:07: Zeile im Upload 12:04 BELEGT: "[01.12. 11:32] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Einloggen/Gebiet,
     Einstellung nameplateShowFriendlyPlayers = 0, nachher 1)" und dasselbe 11:37. BS-PLAK1 im Spiel bestätigt. Erledigt.
+
+>>> ABNAHME 0.9.100 (BS-PROT-LEER) – Supervisor 01.12.2026 13:16: ANGENOMMEN (Code), Testversion – download/ erst nach Spieltest.
+    md5 cec952cc4fd370fb173aea568ec66fb7 = Bericht. addon_check OK. diff 0.9.99->0.9.100: Core, Locales, SelfTest, TOC, CHANGELOG.
+    Selbst gelesen (SelfTest.lua ShowReport/FillReport): erst zeigen, dann Text; Starthöhe 340; Rücklesen mit pcall; Kürzung nur an Zeilengrenze
+    (kein halbes UTF-8-Zeichen); Zeile FENSTER je Öffnen (nicht in der Testroutine). Ursache ehrlich als Verdacht gekennzeichnet – gut.
+    Restlücke (zur Kenntnis): liest GetText den vollen Text zurück, das Feld zeichnet ihn aber trotzdem nicht, greift die Kürzung nicht – dann
+    zeigt die Zeile FENSTER (Höhe) den Fall; im Spieltest darauf achten.
+    0.9.99 in download/ geprüft (BuffSentinel-0.9.99.zip vorhanden). Spieltest: /bsen protokoll zweimal öffnen -> Text sichtbar? + Zeile FENSTER im Upload.
