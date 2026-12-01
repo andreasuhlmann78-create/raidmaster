@@ -1,0 +1,27 @@
+BERICHT AHSentinel – Inventur Masterplan (Nacht-Hinweis 21:58 Punkt 3) · 01.12.2026 22:18
+Projekt-Sitzung AHSentinel.
+
+STAND
+- Angenommen heute: 0.65.474 bis 0.65.493 (20 Versionen), CurseForge 18:00: 0.65.486 (Datei-ID 9951412).
+- Zur Prüfung: 0.65.494 (CSV30, s6_batch enUS; FULL läuft allein). In Arbeit: 0.65.495 AHS-AHSTATE2 (Einkauf-Reiter geteilt bauen).
+- Gesamtlauf zuletzt grün: 0.65.493 543/543.
+
+0.66.0 "RECHENKERN FERTIG" – BEDINGUNGEN (Masterplan 5.4 / Reihenfolge 28.11.)
+[ ] Schritt 2 im Spiel grün (T459/SP1 d Vollscans, Stabilität)             -> Spieltest (Nutzer)
+[ ] Abnahme-Runde: 14 Prüflisten-Punkte OK                                   -> Spieltest (Nutzer, Entwicklermodus, /ahs pruefliste)
+[ ] 5.1 TT-DE2 (TT-REZEPT), 5.2 MR2 (MEIN-LAGER), 5.3 RK3–RK8 im Spiel       -> Spieltest
+[x] 3.4 Testbericht MARKT-KERN vollständig (s394, 30.11. 19:05)
+[x] Nachbau-Gesamtlauf ganz grün (0.65.493: 543/543, 20+ Läufe altes AH, enUS ohne deutsche Reste)
+[ ] Sniper-Spieltest SN-ROT3 (a) – keine Bedingung, aber keine Sniper-Änderung in 0.66.0 selbst
+Ablauf: 0.66.0 = letzte angenommene 0.65.x + nur Versionsnummer/CHANGELOG, eigener Bericht mit MARKT-KERN-Auszug. NICHT veröffentlichen
+ohne Abnahme-Runde. CHANGELOG-Entwurf nachgeführt (AHledger 0.65.490/492, Preisverlauf im Tooltip 0.65.489).
+
+OHNE SPIEL MACHBAR – ERLEDIGT HEUTE NACHT
+- T261 (Testursache belegt), T126e (Auslöser belegt), FC-EVAL1 (Messpunkt), CSV30, s6_batch sprachneutral, AH-KALT Bild 2 gemessen (buy 14,3 ms).
+
+WARTET AUF SPIEL-DATEN (Entwicklermodus, nach /reload):
+- AH sofort öffnen -> AH-KALT (Bild 2 nach 0.65.495 geteilt), LANGSAM forecast-eval -> Stelle (Vorbereitung/Schleife),
+  /ahs testroutine server -> "Lohnt bis … noladder" (mit AHledger-Stütze kleiner), Vollscan -> "über 16 ms 0", T933c (Verlauf ≤ 2 ms).
+WARTET AUF FREIGABE:
+- Kommentar wReason "g" in Sniper.lua (SN-SCHUTZ, Umgebung hat die Änderung gesperrt) – bitte ausdrücklich freigeben.
+- AHledger-Felder med7/med30/tief30/hoch30: RaidMaster-Uploader schreibt sie noch nicht (AHS liest sie nach Namen, sobald da).
