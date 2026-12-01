@@ -9138,3 +9138,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     - "Zeitgeber (Stelle nicht gemerkt) 43 ms" im Nachlauf weiterhin (2. Mal) – gehört zu VS-HALT1-Rest, Stelle melden lassen.
     - fullscan Schritt 20 ms bis Vollscan.lua:1965 (+4 MB) beim Scan 14:52 – knapp über 16, zur Kenntnis (T126d-Familie).
     Reihenfolge danach: AHS-VS-MESS1 -> T750f -> T126e/Zeitgeber -> T261.
+
+>>> SPIELDATEN 2. Scanpaar VGL-DIAG (Protokoll Nutzer 16:20, berichte/Supervisor/2026-12-01-1620-protokoll-vgl-diag2-0.65.483.txt) – Supervisor 16:21:
+    Auswertung in shared/wissen/markt-strategie.md: Obergrenze schwankt 47-fach (Leinen 42'215 -> 896/Tag), weil grosse Verkäufer mit anderer
+    Stückzahl neu einstellen. AUFTRAG AHS-VGL-DIAG2 MITTEL (nur Protokoll): in VGL-DIAG zusätzlich die AHledger-Regel auf Warenebene:
+    "verkauft (AHledger-Regel)": verschwundene Stück, abzüglich neu eingestellter Stück zum gleichen oder tieferen Stückpreis im selben Paar,
+    und 0, wenn eine billigere Auktion derselben Ware liegen blieb. Beide Zahlen nebeneinander. Test mit von Hand gerechnetem Beispiel + Gegenprobe.
+    Weitere Beobachtungen: VS-HALT1 bleibt behoben (15:27 und 16:12, längstes Bild 20,6 / 8,2 ms). VS-MESS1 bestätigt (16:14 vollscan:boden 31 ms).
+    NEU NIEDRIG: "LANGSAM Empfänger UI_Main.lua:5604 von AH_STATE · 17 ms" beim ersten AH-Öffnen 15:26 (Vor-dem-Start 10,9 ms) – über 16 ms.
+    T126e: Aufrufer jetzt "[tail call] 39×, AHAnalyzerPro.lua:1455 1×" – der eine lesbare Ort ist ein Anfang; tail call weiter offen.
+    PD7: "geladen 20727 Items, 579356 Einträge" (15:21) – vorher stets "0 Items". Zur Kenntnis: ist das gewollt (welche Version hat das Laden
+    eingeschaltet)? Im nächsten Bericht kurz erklären.

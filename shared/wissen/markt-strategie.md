@@ -234,6 +234,13 @@ AHledger-Methode unbelegt (API: sales.method -> Glossar; windowDays 7, coveredHo
      Obergrenze (42'215) – passt zu seinen Filtern. AHS gemessen (2'010) liegt 21× darunter -> Verdacht bestätigt sich: AHS-Wert eher viel zu tief.
      Gegenrichtung: Seltsamer Staub 0 Verkäufe in 19 Min., AHS sagt 1'750/Tag. EINE Stichprobe von 19 Min. (Dienstag 15 Uhr) – nicht hochrechnen
      als Urteil. Weiter messen: mehrere Paare über den Tag (morgens/abends), dann Median. Erst danach Entscheid über die AHS-Formel.
+   SCHRITT 4 ZWEITE MESSUNG 01.12. 16:21 (Vollscans 15:29 und 16:14 = 45 Min.):
+     Leinen 28 Stück Rest (-> 896/Tag) · Woll 4'353 (-> 139'296) · Magie 761 (-> 24'352) · Staub 889 (-> 28'448) · Seelenstaub 1'653 (-> 52'896).
+     Leinen 42'215 -> 896/Tag, Staub 0 -> 28'448/Tag zwischen zwei Messungen: Die Obergrenze schwankt um das 47-fache. Grund (belegt aus den
+     Zeilen): grosse Verkäufer ziehen ganze Bestände zurück und stellen sie mit ANDERER Stückzahl neu ein (Woll: weg 4'819 / neu 4'371;
+     Leinen: neu 8'802 in 123 Auktionen). "umgestellt" (gleiche Stückzahl) fängt das nicht. ERGEBNIS: Diese Obergrenze taugt NICHT als
+     Absatzschätzung. Nötig ist die AHledger-Regel auf Warenebene (verschwundene Menge nur als verkauft, wenn im selben Paar keine neue Menge
+     zum gleichen oder tieferen Stückpreis dazukam und nichts Billigeres liegen blieb) – Auftrag AHS-VGL-DIAG2.
 
 - **M1:** Gibt es in WoW Forever `C_AuctionHouse.ReplicateItems` / `GetNumReplicateItems` / `GetReplicateItemInfo`?
   Wie oft erlaubt? Nur Existenz und Grösse ins Protokoll, keine Namen.
