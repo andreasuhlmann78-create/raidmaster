@@ -93,6 +93,10 @@ NACHTRAG 01:06 – Messung: deutsche Reste in der englischen Oberfläche (CurseF
    In allen 9 weiteren Sprachen ebenfalls nichts. Zusatztreffer, alle kein Fehler:
    - ptBR 4: portugiesische Texte mit "das"/"do"
    - zhCN/zhTW 1: Item-Name des Nachbaus "Klinge der Brutalitaet"
-   Nicht geprüft: Tooltips, die erst beim Darüberfahren zusammengesetzt werden, und die Unterreiter. Messszenario /tmp/claude-0/simd2 dbg_german,
+   Ergänzt 01:45: auch die Tooltips, die erst beim Darüberfahren entstehen.
+   - In jedem Reiter alle sichtbaren Rahmen mit OnEnter überfahren: 775 Rahmen, davon 513 mit Tooltip.
+   - Die GameTooltip-Zeilen in allen 10 Sprachen geprüft -> keine deutschen Reste.
+   - Einziger Treffer: ptBR, portugiesisch "das bolsas", kein Fehler.
+   Nicht geprüft: Unterreiter. Messszenario /tmp/claude-0/simd2 dbg_german,
    nicht im Repo.
    Zum s.o. "1c"-Fehler: Ab jetzt lese ich Geld nur mit Sim.plain (zeigt g/s/c).
