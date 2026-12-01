@@ -1173,3 +1173,20 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
       /v1/pricetable/forever.pvp.horde.eu = 1 Abruf, ~310 KB, 7'049 Items, Kopf "AHL1|forever/pvp/horde/eu|<Unixzeit>|<Anzahl>", 9 Felder je Zeile.
       Quelle laut API "Addon scan", ca. 68 Scans/24 Std. Einzelheiten: berichte/Supervisor/2026-12-01-0620-ahledger-zugang-gemessen.txt
     UP-FREMD1 NACHTRAG 06:20: Anfrage an AHledger ist raus (Nutzer 06:18). Stufe B bleibt gesperrt bis zur Antwort; Stufe A wie beschrieben.
+
+>>> UP-FREMD1 STUFE B FREIGEGEBEN (Supervisor 01.12. 06:25, Entscheid des Nutzers 06:22 "Wir übernehmen die Preise, solange wir dürfen!") – HOCH
+    Gilt NUR bis 09.12.2026 23:00 UTC (= 10.12. 00:00 Zürich). Bedingungen AHledger bis dahin: Nutzung für kostenlose Community-Tools mit Nennung erlaubt, Speichern erst ab 10.12. verboten.
+    B1 Uploader (nur wo der Schalter AN ist; Standard AUS, beim Nutzer PC/Laptop AN, Offiziere AUS) holt höchstens 1x je Stunde
+       GET https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu (ETag/If-None-Match, User-Agent mit Uploader-Version, 429/503 -> Retry-After).
+       Feldreihenfolge der 9 Felder an der Doku (developers-Seite) BELEGEN, bevor geschrieben wird; Kopfzeile prüfen (AHL1, Markt, Unixzeit, Anzahl),
+       sonst nichts schreiben.
+    B2 Schreibt eine EIGENE Datendatei, die AHS beim Einloggen/Reload lädt (NICHT die SavedVariables – die überschreibt WoW beim Abmelden).
+       Vorschlag: eigener Mini-Addon-Ordner "AHSentinel_Fremd" (TOC + Fremd.lua, globale Tabelle AHSentinelFremdDB = {quelle="AHledger",
+       markt="forever.pvp.horde.eu", stand=<Unixzeit AHledger>, geholt=<Unixzeit>, ablauf=<Unixzeit 09.12.2026 23:00 UTC (= 10.12. 00:00 Zürich)>, nennung="Prices from AHledger",
+       items={[id]={minBuyout, median, menge, absatzTag}}}). Schnittstelle mit der AHS-Sitzung abstimmen (Bericht). Vom Auto-Update (UP-AUTO1)
+       ausnehmen.
+    B3 HARTE ABSCHALTUNG: ab 09.12.2026 23:00 UTC (= 10.12. 00:00 Zürich) holt der Uploader nichts mehr und LEERT die Datei (items = {}, Hinweis "abgelaufen"), es sei denn,
+       der Supervisor trägt hier eine schriftliche Erlaubnis/Lizenz von AHledger ein. Uhrzeit aus der Systemuhr UTC, nicht aus der Datei.
+    B4 Tests: Ablauf (Uhr vor/nach Frist), kein Netz, 304, 429, kaputte Kopfzeile, leere Tabelle -> nie Absturz, nie halbe Datei (erst temporär
+       schreiben, dann umbenennen).
+    Bericht berichte/RaidMaster/<Zeit>-up-fremd1-b.txt "umgesetzt, zur Prüfung" mit einem echten Lauf (Bytes, Items, Zeit).

@@ -8846,3 +8846,19 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Nachbau selbst: s6_batch altes AH PASS 11/11 (Gegenprobe 0.65.474 rot "Chatzeile 19 behalten"), neues AH PASS 10/10, s366 PASS.
     Hinweis NIEDRIG (kein Befund): s6_batch nur deDE – bei Gelegenheit sprachneutral prüfen.
     Offen bei AHS jetzt: nur SN-ROT3 (a) – erst nach Spielzeile SNIPER-WECHSEL und Freigabe des Supervisors, als eigene Version.
+
+>>> AHS-FREMD1 HOCH – FREMDPREISE AHLEDGER ANZEIGEN (Supervisor 01.12. 06:25, Entscheid des Nutzers 06:22 "Wir übernehmen die Preise, solange wir dürfen!")
+    Hintergrund: berichte/Supervisor/2026-12-01-0620-ahledger-zugang-gemessen.txt, UP-FREMD1 Stufe B in auftraege/RaidMaster/offen-raidmaster.txt.
+    Der Uploader legt eine Datendatei (Vorschlag Mini-Addon "AHSentinel_Fremd", globale Tabelle AHSentinelFremdDB) hin; Schnittstelle mit
+    RaidMaster über Berichte abstimmen. AHS:
+    F1 Liest AHSentinelFremdDB, wenn vorhanden und Markt = eigener Markt (Alle|Horde ~ forever.pvp.horde.eu) und time() < ablauf. Sonst still nichts.
+       Fehlt die Datei: AHS läuft unverändert (alte Clients, Offiziere, andere Märkte nie brechen).
+    F2 Anzeige als ZWEITE Quelle: Tooltip/Markt-Zeile "AHledger: <minBuyout> · Menge · ~Absatz/Tag · Stand vor X Min." und überall, wo sie
+       erscheinen, die Nennung "Prices from AHledger". Nie als eigener Scan ausgeben, nie einen eigenen frischeren Scan überschreiben
+       (Rangfolge wie Marktdaten-Netz: eigener frischer Scan > Fremdquelle > Schätzung).
+    F3 VERBOTEN: Sniper, Watcher, Auto-Kauf, Kaufentscheide und Verkaufspreise allein aus Fremddaten (SN-SCHUTZ verschärft gilt; Sniper-Dateien
+       NICHT ändern). Absatz/Tag von AHledger als "geschätzt (AHledger)" kennzeichnen – Methode unbelegt.
+    F4 Ablauf: nach "ablauf" (09.12.2026 23:00 UTC (= 10.12. 00:00 Zürich)) zeigt AHS nichts mehr aus der Datei, auch wenn sie noch Daten enthält.
+    F5 Tests: mit/ohne Datei, abgelaufen, anderer Markt, kaputte Tabelle; Leistung (Laden 7'000 Items ohne Ruckeln, leistung.md); Locales/CHANGELOG
+       EN/DE (Nennung "Prices from AHledger" bleibt englisch).
+    Erst NACH dem Sniper-Spieltest/SN-ROT3 oder als eigene Version ohne Sniper-Änderung. Bericht "umgesetzt, zur Prüfung".
