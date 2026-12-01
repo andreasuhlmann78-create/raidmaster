@@ -1,12 +1,12 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-01 06:36 UTC
+Ausgewertet: 2026-12-01 06:58 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 01.12.2026 06:28 UTC | 0.65.475 | forever 1.60.1 (Interface 16001) | 6 | 1 | 0 | 1 | 0 |
+| AHSentinel | 01.12.2026 06:39 UTC | 0.65.475 | forever 1.60.1 (Interface 16001) | 6 | 1 | 0 | 1 | 0 |
 | BuffSentinel | 27.11.2026 21:08 UTC | 0.9.69 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 0 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 9574 |
 | LevelPilot | 28.11.2026 09:31 UTC | 3.13.34 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
@@ -18,14 +18,14 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 328 | `testberichte/diagnose/AHSentinel/0.65.475-5c01113dfd39.txt` |
-| BuffSentinel | 299 | `testberichte/diagnose/BuffSentinel/0.9.97-a240d25920ac.txt` |
+| AHSentinel | 329 | `testberichte/diagnose/AHSentinel/0.65.475-ed6148256942.txt` |
+| BuffSentinel | 300 | `testberichte/diagnose/BuffSentinel/0.9.98-af8e1e78e020.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 106 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 413 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 301 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
-| ProfessionSentinel | 383 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 355 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GuildSentinel | 414 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 302 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
+| ProfessionSentinel | 384 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 356 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
@@ -150,8 +150,8 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Beste Rezepte / Gewinn am Berufsfenster: nur mit offenem Berufsfenster · Post-Kn… (anleitung: Berufsfenster öffnen bzw. am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde))
 - [CLIENT] T197 K – Gewinn-Fenster am Berufsfenster (anleitung: Berufsfenster öffnen (mit und ohne ProfessionSentinel), dann /ahs testroutine k: T192 ohne "überdeckt", T195 ohne Fehler)
 
-**Testlauf 0.65.475 · forever 1.60.1 (Interface 16001) · 01.12.2026 06:28 UTC** – OK 6 · FEHLER 1 · übersprungen 0 · im Client prüfen 1 · Sandbox OK
-- [FEHLER] T750 U – UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht… (ergebnis: 8 Befunde · dazu 119 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 164 von 164 Ansichten · dazu 2 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 8 · gekürzt (Tooltip) 119 · je Ansicht: Fenster > Detail-Ansicht Markt: 12 · M… | erwartet: 0 Befunde · geprüft m von m)
+**Testlauf 0.65.475 · forever 1.60.1 (Interface 16001) · 01.12.2026 06:39 UTC** – OK 6 · FEHLER 1 · übersprungen 0 · im Client prüfen 1 · Sandbox OK
+- [FEHLER] T750 U – UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht… (ergebnis: 28 Befunde · dazu 140 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 151 von 156 Ansichten · dazu 2 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 28 · gekürzt (Tooltip) 140 · je Ansicht: Fenster > Preisverlauf: 46 · Fenster > … | erwartet: 0 Befunde · geprüft m von m)
 - [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Beste Rezepte / Gewinn am Berufsfenster: nur mit offenem Berufsfenster · Post-Kn… (anleitung: Berufsfenster öffnen bzw. am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde))
 
 ## BuffSentinel
