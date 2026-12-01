@@ -1,20 +1,21 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 01.12.2026 07:21 · Version 0.9.98 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.97. 0.9.98 = BS-PLAK1 Schritt 2: Freundes-Plaketten automatisch an (Option „Freundes-Plaketten an“, Standard an,
-nur ausserhalb Kampf, alter Wert db.plateOld zurück beim Ausschalten, Hinweis einmal). Upload 01.12. 07:10 (0.9.97, L10, ohne Kampf): nichts auszuwerten.
+## Stand 01.12.2026 09:01 · Version 0.9.99 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.97. 0.9.98 angenommen, aber wegen Befund HOCH (Plaketten im Spiel nicht an) NICHT befördert. 0.9.99 = Korrektur: jede
+PLAKETTE-Zeile belegt den Ausgang + Liste der Einstellungen nameplate+friend, Ersatzname nameplateShowFriendlyPlayers, Rücklesen.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "0.9.98 ANGENOMMEN": prom.sh 0.9.98, Stand.
+1. Bei "0.9.99 ANGENOMMEN": prom.sh 0.9.99, Stand. Upload danach: Zeile PLAKETTE lesen (welche Einstellung, Ausgang) -> Ursache belegen.
 2. Upload mit 0.9.97/98 auswerten: LEISTUNG (Speicher im längsten Rahmen negativ? = Speicherbereinigung), Vorrat im Kampf; PLAKETTE
    (draussen/Instanz, lesbar/gesperrt, Freundes-Einstellung); ZAEHLER jetzt ganz (Ton, Ziel).
 3. PLAKETTE: Lesen in Instanzen gesperrt? (betrifft nur Leuchten); CVar je Figur oder Konto (Verdacht, zu messen).
 4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
+- Spieltest 0.9.99: Umschalt+V aus -> /reload -> Plaketten von selbst an? Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
