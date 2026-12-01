@@ -1,0 +1,30 @@
+BuffSentinel 0.9.101 – BS-PROT-LEER (Grenze Textfeld) + Abweichungen Spiel/Nachbau der Testroutine 0.9.100 – umgesetzt, zur Prüfung
+Testversion in announce/ (Discord), download/ erst nach Annahme.
+
+1) BS-PROT-LEER – Belege (Supervisor 13:47/14:09): 40 981 und 15 539 Zeichen -> zurückgelesen 0; Testroutinen-Bericht ~8 000 Bytes wird gezeigt.
+   Verdacht, zu messen: Grenze des Textfelds in Forever zwischen 8 und 15,5 KB (Bytes).
+   Umgesetzt: BS.FillReport kürzt in Stufen 16000/12000/8000/4000 Bytes (Lua-Länge = Bytes), bis das Feld annimmt; Schnitt immer an einer
+   Zeilengrenze (nie mitten in einem Zeichen), neueste Einträge stehen oben und bleiben, Hinweis "(Der Text war zu lang … ganzes Protokoll im
+   Upload)". Die erste angenommene Stufe gilt für die Sitzung (BS.reportLimit): spätere Öffnungen versuchen den zu langen Text nicht mehr.
+   Zeile FENSTER zusätzlich: "· Stufen 16000:0 12000:0 8000:7980 (Bytes:zurückgelesen)" -> der nächste Upload belegt die Grenze auf 4 KB genau.
+   T294: Stufen, Zeilengrenze, neueste Zeile bleibt, zweites Öffnen (nur noch 1 Versuch), Feld nimmt nichts -> alle Stufen 0 erkannt; jeder
+   Versuch im eigenen Bild (Selftest.Slice) gegen T250 43,9 ms.
+2) T285 – Ursache BELEGT und im Nachbau nachgestellt: Gear PreClick übergeht (richtig) den Klick, dessen "down" nicht zur Einstellung
+   ActionButtonUseKeyDown passt. Im Spiel ist sie 1 -> der Test-Klick PreClick(…, false) wurde übergangen -> kein Versuch -> G.last nil
+   ("partial · nil"). Der Nachbau hatte GetCVarBool gar nicht -> grün. Korrektur: der Test stellt GetCVarBool fest ein; Nachbau-Nachbildung
+   GetCVarBool wie im Spiel ergänzt. Gegenprobe: ohne Test-Korrektur meldet der Nachbau jetzt genau "partial · nil" (wie das Spiel).
+   Am Addon nichts falsch (Taste-unten-Verhalten ist gewollt).
+3) T29 – Der Befund nannte LEARNED_SPELL_IN_TAB; das ist nur der Zusatz "unbekannt" (richtig, Forever hat LEARNED_SPELL_IN_SKILL_LINE, das
+   angemeldet ist). Rot war die Prüfung "nach Kampfbeginn sichtbar: 1" (Forever = Locked): seit BS-LEISTE1 bleiben Buffleisten-Knöpfe im Kampf
+   GEWOLLT stehen. Verdacht, zu messen: der eine Knopf war ein Buffleisten-Knopf. Korrektur: solche Knöpfe zählen nicht (gleiche Regel BarOK wie
+   die anderen Leisten-Tests); Ausgabe nennt jetzt "Buffleiste sichtbar (gewollt) n · neue Fehler n" -> belegt beim nächsten Lauf.
+   T162 (Regression 0.9.7-T29) hängt an T29.
+4) T286 – Ursache NICHT gefunden (Code ist im Spiel und Nachbau derselbe; Rollen/Roster/Klasse kommen über die API-Überlagerung). Statt raten:
+   bei Rot schreibt der Test jetzt die Ist-Werte mit (Reihenfolge, Ankerpunkt und Versatz von Platz 4/3/1, Raster aktiv, Zellenzahl, Schlachtzug-
+   und Richtungswerte). Bitte Testroutine im Spiel erneut – dann ist die Ursache belegbar.
+5) T88 – meldete nur "falsch" ohne Text: jetzt jede Bedingung einzeln, die falschen mit Wert (z. B. "auto.enabled=false" und auto{…}).
+6) Testfehler im echten Zähler – Ursache: T272 nutzte "TestA/B/C" und "Test eins…"; die vorhandene Bereinigung (CleanTestErrors) erkennt nur
+   "TEST"/"TEST:"/"absichtlich". Jetzt "TEST:A…", Text "TEST: … absichtlich" -> wird wie die übrigen Testfehler weggeräumt.
+7) Protokollzeilen über 600 Bytes: Schnitt nie mitten in einem UTF-8-Zeichen.
+Bitte im Spiel: /bsen protokoll (Text sichtbar? Zeile FENSTER mit Stufen) und Testroutine (T29/T88/T285/T286/T294/T250, Fehler-im-Spiel-Liste).
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.101.BuffSentinel.zip: OK. md5 30d57052…
