@@ -9102,3 +9102,22 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     (2) AHS-VGL-DIAG: für 2589, 2592, 4338, 10940, 11083 je Vollscan-Paar eine Zeile: Auktionen weg (vorzeitig) / neu / "weg und gleich-billiger neu"
         (Umstellen, AHledger-Regel) – per auctionID, Stückzahlen. Nur Protokoll, keine Entscheidung.
     Reihenfolge: AHS-VS-HALT1 -> AHS-ABBR1 -> T750f -> T126d -> T126e/LOHNT1.
+
+>>> ABNAHME 0.65.482 (AHS-VS-HALT1 HOCH, ABBR1 Zusammenfassung, T126d, T126e, LOHNT1) – Supervisor 01.12.2026 14:40: ANGENOMMEN (Code).
+    md5 5a46d63684559e26fe759d7ff0cf8f8b = Bericht. addon_check: nur "niedriger als 0.65.483" (erwartet). SN-SCHUTZ unberührt (cmp selbst).
+    VS-HALT1 Ursache nachvollziehbar belegt (Takt "1164 ms bis AHAnalyzerPro.lua:221" = FireSpread, Empfänger BuildItemList ohne Zwischenstand
+    kurz nach dem Laden; 12:01 24 Min. nach dem Laden -> kein Halt). Fix async + "langsamster Empfänger" in der Messung – gut.
+    Nachbau selbst: s406, s407, s408, s409, s402 auf 482 PASS, Gegenprobe 481 alle FAIL.
+    Regelverstoss (Tests parallel zum FULL) offen gemeldet, Lauf verworfen und allein wiederholt – in Ordnung.
+    Im Spiel zu belegen: Vollscan kurz (≤ 3 Min.) nach dem Laden -> kein Bild > 100 ms, Zeile "langsamster Empfänger".
+
+>>> ABNAHME 0.65.483 (ABBR1 (1) gesehen-Zuordnung + AHS-VGL-DIAG) – Supervisor 14:40: ANGENOMMEN (Code).
+    md5 ee9aedcbf1bd7d602fcdf3f2eea77abd = Bericht. addon_check OK. diff 482->483: AHAnalyzerPro, Buy, Seller, Vollscan, TOC, CHANGELOG.
+    Buy.lua: nur 1 Zeile A:NoteSeenAuction im Lesen der Suchergebnisse (auch vom Sniper genutzt) – reine Merkliste (2×10'000 Zahlen), keine
+    Verhaltensänderung, SN-Dateien unberührt. Zur Kenntnis, kein Verstoss gegen SN-SCHUTZ.
+    Nachbau selbst: s410, s411 auf 483 PASS, Gegenprobe 482 FAIL.
+    Grenze VGL-DIAG ehrlich benannt (ohne auctionID: gleiche Stückzahl+Preis nicht unterscheidbar). Für Schritt 4 reicht das als Messung.
+    AHS-T261 (Wächter-Laden Bild 1 um 16 ms, schwankt) als eigener Punkt NIEDRIG freigegeben – nach T750f.
+    0.65.483 = neueste angenommene -> CurseForge 18:00.
+    IM SPIEL (Nutzer): zwei Vollscans in DERSELBEN Sitzung (ohne /reload dazwischen), 20–60 Min. Abstand, erster ≤ 3 Min. nach dem Laden;
+    danach /ahs protokoll -> Zeilen VGL-DIAG, AUCTION_CANCELED … "gesehen", "langsamster Empfänger".
