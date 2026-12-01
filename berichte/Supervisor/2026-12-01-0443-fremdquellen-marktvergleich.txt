@@ -1,0 +1,46 @@
+BERICHT SUPERVISOR – Fremdquellen für Forever-Preise (BootyBayBroker und andere), 01.12.2026
+Auftrag des Nutzers 01.12.: "Ja schaue alles genau an." (BootyBayBroker als Prüfquelle und als Konkurrenz)
+
+1. WELCHE QUELLEN ES GIBT (Stand 01.12., aus Websuche und Seitenabruf)
+- BootyBayBroker: Website + Companion-Addon (CurseForge, Retail/Forever) + Desktop-App, die Scans hochlädt.
+  Forever-Märkte je Region x Regelwerk x Fraktion; Daten "stündlich" bzw. aus Spieler-Scans.
+  Addon: Scan, Preise im Tooltip und in den Taschen, Einkaufslisten, geführtes Einstellen, Handwerk, Kassenbuch, Übersicht.
+- AHledger: Spieler-Scans per Addon + Sync. Offene API ohne Schlüssel (api.ahledger.com), Markt-ID forever.pvp.horde.eu.
+  Felder: minBuyout, Median, Menge, 7/30/90-Tage-Median, GESCHÄTZTER TAGESABSATZ, beste Kauf-/Verkaufsstunden,
+  Schnäppchen unter 30-Tage-Median, Entzauberwert, Handwerksmargen. EU PvP Horde: "7,152 priced".
+  Bedingungen: frei für persönliche/Community-Nutzung mit Nennung; ab 10.12.2026 keine Speicherung über die Cache-Zeit,
+  ohne Schlüssel 30 Abfragen/Min.; Archive/Modelle nur mit Bezahl-Lizenz.
+- Weitere Seiten (wowauctions.net, wowauctionhouse.com, azerothauctions.com, wowfah.com, forevergoblin.trade, outof.games)
+  geben an, stündlich aus der offiziellen Blizzard-Auktions-API zu lesen. wowfah zeigt auch "Sold 24h".
+  -> Verdacht, zu prüfen: Blizzard liefert Forever-AH-Daten stündlich über die offizielle API.
+
+2. PREISVERGLEICH UNSER MARKT "Alle|Horde" (Realm-Kennung CAMWOW EU4 Realm 6 PvP) gegen "EU PvP Horde"
+Unser Scan: AUSPLUSLAPTOP, lastScanTime 30.11. 07:32 Zürich (06:32 UTC), Feld markets.Alle|Horde.own.data.price/qty.
+| Gegenstand            | unser Preis / Menge | fremd EU PvP Horde (Zeitpunkt)                         |
+| Fremdartiger Staub    | 1s30c / 10'359      | AHledger 1s33c / 5'922 (Seite 30.11./01.12.); 19.11.: 1s38c / 10'932 |
+| Seelenstaub           | 4s75c / 5'121       | forevergoblin 4s17c / 4'591 (20.11.); wowauctionhouse 4s41c (ohne Zeit) |
+| Expertenkochbuch      | 1g04s / 77          | BootyBayBroker 98s05c, 119 Angebote (30.11. 14:39 UTC) |
+| Magiestoff            | 4s32c / 8'035       | kein EU-PvP-Horde-Wert gefunden (nur "billigstes EU-Haus" 3s33c) |
+Ergebnis: Mengen und Preise liegen in derselben Grössenordnung -> unser Markt entspricht EU PvP Horde (belegt über Mengen).
+Abweichungen 2 bis 14 % bei UNTERSCHIEDLICHEN Zeitpunkten -> kein Befund gegen unsere Scans. Verdacht, zu messen:
+Abgleich zur selben Stunde (unser Scan-Zeitpunkt gegen AHledger-Serie derselben Stunde), mindestens 20 Gegenstände.
+Hinweis: unser "price" ist ein eigener Kennwert von AHS (nicht zwingend minBuyout); vor jedem Abgleich klären, welches Feld
+welchem fremden Feld entspricht (Regel: Zahlen müssen exakt aufgehen).
+
+3. KONKURRENZ – WAS DIE ANDEREN HABEN, AHSENTINEL (noch) NICHT oder anders
+- Absatzschätzung je Tag (AHledger, wowfah). Unser schwächster Datenpunkt laut markt-strategie.md -> grösster Nutzen.
+- Beste Stunde zum Kaufen/Verkaufen (AHledger /timing).
+- Stündliche Daten ohne eigenen Scan (Blizzard-API-Seiten) -> AHS-Nutzer ohne Vollscan hätten trotzdem Preise.
+- Vergleich Allianz/Horde/Neutral (Blackwater) und Arbitrage über das neutrale Haus.
+- Wöchentliche Berichte (Gewinner/Verlierer gegen 7-Tage-Median).
+AHS ist dafür stärker bei: Sniper, Buchhaltung/Kostenbasis, Gold-Sicherheit, Leistung im Spiel (eigene Messungen) –
+Fremdseiten können im Spiel nicht kaufen und kennen das eigene Lager nicht.
+
+4. VORSCHLÄGE (NUR VORSCHLAG – Entscheid des Nutzers nötig, kein Auftrag)
+V1 Prüfquelle für die Markt-Überwachung: AHledger-Preistabelle forever.pvp.horde.eu einmal täglich gegen unseren letzten Scan
+   abgleichen (nur Abweichung melden, nichts speichern über die Cache-Zeit -> Bedingungen ab 10.12. eingehalten).
+V2 Uploader (PC) holt Fremdpreise und Absatzschätzung und legt sie AHS als Zweitquelle hin (im Spiel kein Internet).
+   Lizenzfrage offen: Bedingungen verbieten Speichern/Archivieren ab 10.12. ohne Lizenz -> ohne Klärung NICHT bauen.
+V3 Eigene Absatzschätzung aus unseren Scans (Mengenabgang zwischen zwei Scans) gegen die AHledger-Schätzung messen.
+Offene Messung: Abruf der AHledger-API aus der Sitzung war nachts nicht möglich (Freigabe nötig, Nutzer nicht da).
+BootyBayBroker-Seite selbst ist für Abrufe gesperrt; nur Suchauszüge lesbar.
