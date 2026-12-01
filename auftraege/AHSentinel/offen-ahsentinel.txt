@@ -8931,3 +8931,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     HINWEIS NIEDRIG: Spalte Trend_30T_% ist in 399 von 399 Zeilen LEER. Wahrscheinlich Spielzustand (Server-Start 04.11. = 27 Tage Verlauf < 30) –
     im Bericht belegen; dann Kopf/Tooltip "leer bis 30 Tage Verlauf" oder Spalte erst zeigen, wenn Daten da sind. Nach 04.12. erneut prüfen.
     T908 (CSV-ZEIT-Zeile): kommt mit dem nächsten /ahs protokoll des Nutzers.
+
+>>> SPIELDATEN 08:01 (Protokoll 0.65.475, berichte/Supervisor/2026-12-01-0801-protokoll-0.65.475.txt) – Supervisor 08:05:
+    - T908 CSV-ZEIT DA: "7627 Items, 686 KB · Liste 1,3 ms · Sortieren 118,5 ms (samt Pausen) · längste Format-Portion 3,7 ms · Zusammenfügen 2,5 ms ·
+      Fenster 12,6 ms" -> alle Einzelbilder unter 16 ms, Portionen unter 8 ms. Aus Sicht Supervisor IN ORDNUNG (Abnahme T908 nach Code-Prüfung).
+    - Weitere Stelle für AHS-T126c: "LANGSAM Hintergrund-Aufgabe forecast-eval · längster Schritt 18 ms bis Forecast.lua:885" (07:50:59).
+    - HINWEIS NIEDRIG: AH 1 s nach /reload geöffnet (vor dem Vorbau, "vorgebaut: nein") -> AH-STATE 16,8 ms, "LANGSAM Empfänger UI_Main.lua:5604 von
+      AH_STATE 17 ms". Spielzustand (Vorbau erst nach ~9 s fertig) – knapp über 16 ms; prüfen, ob der Vorbau bei AH-Öffnen sofort vorgezogen/geteilt wird.
+    - AHS-ABS-PL1 BELEG: Item 3465 "gemessen" springt zwischen den Ladevorgängen hin und her: 22'568 (07:22, 07:24, 07:50, 07:53) und 51'154 (07:32,
+      07:43); ebenso 4359 1'632 <-> 3'699, 279968 1'292 <-> 2'929. Zwei Zustände -> Wert hängt von etwas ab, das beim Laden wechselt (Scan-Stand?
+      Rechenreihenfolge? Zeitbasis?). Ursache belegen.
