@@ -9236,3 +9236,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> CF-ANTWORTEN – Supervisor 01.12. 18:12: NICHT GEPOSTET. CurseForge hat 0.65.486 (Bericht AHS, Datei-ID 9951412), aber kein Browser erreichbar
     (Laptop-Browser getrennt, Chrome-Erweiterung nicht verbunden). Die freigegebenen Texte bleiben unverändert; Supervisor postet sie, sobald der
     Laptop wieder verbunden ist (Morgenrunde 06:05 erneut versuchen). AHS-Sitzung: weiterhin nicht selbst posten.
+
+>>> ABNAHME 0.65.488 (AHS-LOHNT1 + AHS-API-FLUSH1) – Supervisor 01.12.2026 18:42 (Nachtrunde): ANGENOMMEN (Code).
+    md5 89c3df72fb76adfe4d20d221a74221c5 = Bericht. addon_check OK. diff 487->488: AHAnalyzerPro, API, Vollscan (+TOC/CHANGELOG). SN-SCHUTZ + Buy unberührt.
+    Ursache LOHNT1 belegt (gespeichert nur 582 verfolgte Leitern von 7'630). Selbst gelesen: VS:SaveLadAll flache Kopie nur beim Ausloggen,
+    nicht in der Testroutine; VS:Ladder nutzt ladAll nur ohne Vollscan in der Sitzung, Zerlegen mit Cache und Obergrenze – gut.
+    Nachbau selbst: s418, s419 auf 488 PASS, Gegenprobe 487 FAIL. "crash" = Preissturz-Sperre – erklärt, danke.
+    Zur Kenntnis: SavedVariables +~660 KB (ladAll) – im nächsten Upload Grösse von AHSentinel.lua nennen (Speicher-/Ladezeit beobachten).
+    Im Spiel (Nutzer, morgen): Vollscan -> /reload -> /ahs testroutine server: noladder bleibt nahe dem Wert vor dem Reload.
