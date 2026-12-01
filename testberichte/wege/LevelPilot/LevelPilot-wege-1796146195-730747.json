@@ -1,0 +1,148 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 46,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796146195-730747",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796146195,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1418|d|Uldaman",
+      "1418|d|Uldaman",
+      "1418|d|Grabung eins",
+      "1418|d|Grabung eins",
+      "1418|d|Grabung eins",
+      "1418|d|Grabung eins"
+     ],
+     "n": 3,
+     "p": [
+      38,
+      14.7,
+      37.5,
+      14.2,
+      36.8,
+      14.2,
+      36.7,
+      13.4,
+      36.9,
+      11.8,
+      36.2,
+      12
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|d|Grabung eins",
+      "1418|d|Grabung eins"
+     ],
+     "n": 4,
+     "p": [
+      35.2,
+      10.9,
+      35.2,
+      11.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|d|Grabung eins",
+      "1418|d|Grabung eins"
+     ],
+     "n": 1,
+     "p": [
+      35.2,
+      11.7,
+      36.2,
+      12
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|d|Grabung eins",
+      "1418|d|Grabung eins",
+      "1418|d|Grabung eins",
+      "1418|d|Grabung eins"
+     ],
+     "n": 2,
+     "p": [
+      35.2,
+      11.7,
+      35.2,
+      12.6,
+      35.8,
+      12.3,
+      36.2,
+      12
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|d|Kargath",
+      "1418|d|Kargath",
+      "1418|o|Kargath"
+     ],
+     "n": 6,
+     "p": [
+      3.1,
+      46.3,
+      3.6,
+      46.7,
+      4.1,
+      46.9
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1418,
+   "name": "Ödland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 54,
+     "p": [
+      52.1,
+      69.9,
+      53,
+      69.9,
+      53.4,
+      69,
+      54.3,
+      68.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
