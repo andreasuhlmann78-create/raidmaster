@@ -1,0 +1,44 @@
+AHSentinel 0.65.479 – AHS-ABS-PL1 (gemessener Absatz wechselt je Laden, Faktor 2,267) – umgesetzt, zur Prüfung
+Zeit 10:19 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.478 (cmp).
+
+1) FELD IN DEN SAVEDVARIABLES (für MA-ABS-VGL1 / UP-FREMD1-A2)
+   AHSentinelDB.fullScan.sold[itemID] = "rate;pairs;first;last;early;expired;pe;pd;bad;oldRate" (Vollscan.lua EncodeSold/DecodeSold).
+   - rate = rohe Messung "vorzeitig weg je Tag" (Stück/Tag), geglättet (Halbwertszeit HALF_DAYS); pairs = Scan-Paare; first/last = Zeitraum (Unix).
+   - Angezeigt "gemessen" = rate × VS:CancelFactor(itemID) (Vollscan.lua VS:MeasuredRate), nur ab MEASURED_PAIRS und MEASURED_DAYS,
+     plausibel nach K2; in der Planung VS:SalesRate (gemischt mit "alle Spieler", höchstens das aktuelle Angebot).
+   - Faktor: SO:RealCancelFactor(Gruppe) ab 30 echten Fällen (AHSentinelDB.saleObs.res, + calShared der Gilde), sonst
+     fullScan.own.sold / fullScan.own.gone (eigene vorzeitig verschwundene Auktionen).
+   Für den Vergleich mit AHledger also: rate × Faktor (Faktor steht nicht in der Datei; mit diesen Spieldaten 15/34 = 0,441, siehe 2).
+
+2) URSACHE (belegt, Nachbau mit den Spieldaten 07:44)
+   Item 3465 "Explosivgeschoss" (Projektil -> Gruppe misc): rate 51154,36.
+   - 22'568 = 51154,36 × 15/34 (Rückfall: eigene Auktionen 15 von 34 verkauft).
+   - 51'154 = 51154,36 × 1,0 (Gruppe misc "echt": 30 Fälle, 30 verkauft).
+   Nachbau mit den Spieldaten (dbg_abs_pl1): Items, die der Client noch nicht geladen hat (GetItemInfo leer), zählten in Fc:Group als "misc".
+   Dann: Gruppen misc=30/0, cloth=2/0, de=4/0, herb=3/0 -> misc erreicht genau CAL_MIN 30 -> Faktor 1,0 "echt".
+   Sobald der Client die Items kennt, wandern sie in ihre Gruppen -> misc unter 30 -> Rückfall 15/34.
+   Damit hängt der Wert davon ab, wie viele Items der Client im Moment der Rechnung schon kennt – ohne neue Scandaten.
+   Welcher Zustand um 07:22/07:24 (klein) bzw. 07:32/07:43 (gross) galt, ist nicht belegt (Verdacht, zu messen: nach /reload sind mehr Items
+   im Client-Cache als nach dem Neustart); belegt ist, dass genau diese zwei Werte entstehen und warum.
+   Alle genannten Ausreisser gehen mit demselben Faktor 2,267 exakt auf: 4359 1'632 -> 3'699, 279968 1'292 -> 2'929, 274964 1'926 -> 4'366.
+   Darum wuchs die Liste "gemessen"-Ausreisser von 13 auf 37: mit Faktor 1,0 lagen mehr misc-Items über der Plausibilitätsgrenze (K2).
+
+3) GEÄNDERT
+   - Forecast.lua Fc:Group: kennt GetItemInfo das Item noch nicht, kommt Klasse/Unterklasse aus GetItemInfoInstant (Client-Datenbank,
+     ohne Laden) und die Gruppe wird gemerkt. Ausrüstung (Klasse 2/4) braucht die Qualität: bis zum Laden "gear2", nicht gemerkt
+     (vorher "misc"). Restverdacht, zu messen: ein episches/blaues Ausrüstungsteil kann bis zum Laden als gear2 statt gear3 zählen.
+   - Version, CHANGELOG EN/DE.
+   Folge für 3465 in den Spieldaten: misc bleibt unter 30 -> gemessen = 22'568/Tag (Faktor 15/34), unabhängig vom Ladezustand.
+   Hinweis (kein Befund, zur Kenntnis): alle Gruppen in den Spieldaten haben 0 "abgebrochen" (c=0). Ein "echter" Gruppenfaktor ist
+   damit immer 1,0. Ob das stimmt oder Abbrüche nicht erfasst werden: Verdacht, zu messen (AHS-Post-Scan, Briefe "abgebrochen").
+
+4) TESTS (ahanalyzerpro)
+   - s403_abs_pl1_gruppe (neu, 7 Prüfungen): Testgeschoss (Klasse 6) + 4 Stoffe, alle "nicht geladen"; 10 + 24 Verkäufe, eigene 15/34.
+     0.65.479: ungeladen und geladen gleich (cloth=24/0 misc=10/0, Faktor 0,441).
+     Gegenprobe 0.65.478: ungeladen misc=34/0 Faktor 1 "echt", geladen 0,441 -> ROT (4 Fehler) – genau der Wechsel aus dem Spiel.
+   FULL 0.65.479 (Kopie /tmp/claude-0/ahs479): 515/515 PASS, mit den Läufen im alten AH (#altesAH) und enUS.
+   addon_check: OK.
+   Zip AHSentinel-0.65.479.zip md5 7debd90962acff0824795e7397dab0b6 (113 Dateien).
