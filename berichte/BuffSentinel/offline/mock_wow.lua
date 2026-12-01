@@ -61,7 +61,9 @@ function M_GetPoint(self)
   if t then return t[1], t[2], t[3], t[4], t[5] end
   return "CENTER", nil, "CENTER", 0, 0
 end
-function M_GetText() return "" end
+-- 0.9.100 (T294, BS-PROT-LEER): SetText/GetText merken den Text (vorher lieferte GetText immer "")
+function M_SetText(self, t) self._text = t end
+function M_GetText(self) return self and self._text or "" end
 function M_GetName(self) return self._name end
 function CreateFrame(kind, name, parent, template)
   local o = newObj(kind); o._name = name; if name then _G[name] = o end
