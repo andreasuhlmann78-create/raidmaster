@@ -8965,3 +8965,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     geprüft 168 von 168 Ansichten (Post-Knöpfe jetzt dabei, T750b nur noch "Beste Rezepte/Berufsfenster" offen). T750: 20 abgeschnitten (+127 gekürzt
     mit Tooltip), AH zu, grösste Ansicht "Detail-Ansicht Markt: 16". Ob die Post-Ansicht eigene Befunde hat: UI-CLEAN-Zeilen im nächsten Protokoll.
     Gehört zu AHS-T750d. Die "5 von 156 nicht geprüft" vom 07:39 sind hier 0 – die 5 waren offenbar die Briefkasten-Ansichten (Spielzustand); im Bericht bestätigen.
+    NACHTRAG 08:45: 3. Lauf testroutine ui 08:38 (Nutzer: mit Berufsfenster, berichte/Supervisor/2026-12-01-0838-testroutine-ui-beruf-0.65.476.txt):
+    T750b weiterhin "im Client" (Beste Rezepte nicht geprüft), T750 24 abgeschnitten (+155 gekürzt mit Tooltip), Ansichten u. a. "Preisverlauf: 25 ·
+    Kaufen > S…". Beim Nutzer nachgefragt, ob das Berufsfenster während des ganzen Laufs offen war. Falls ja: Erkennung "Berufsfenster offen" in T750b
+    prüfen (Befund). Befundzahl schwankt je Lauf (8/28/20/24) – hängt an den angezeigten Daten; T750d soll mit festen Beispieldaten prüfbar sein.
