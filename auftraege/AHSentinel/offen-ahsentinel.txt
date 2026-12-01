@@ -8896,3 +8896,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     - HINWEIS NIEDRIG (zu prüfen): ABSATZ-UNPLAUSIBEL Item 3465 22'568,1/Tag "Quelle gemessen" – gemessener Absatz offensichtlich falsch (Ausreisser
       in der Mengenverfolgung?). Bei AHS-T126c oder MN-Absatz mit ansehen; Ursache belegen, nicht raten.
     - testroutine ui: Ergebnis NICHT im Protokoll (keine UI-CLEAN-Zeilen) – beim Nutzer nachgefragt.
+
+>>> SPIELDATEN testroutine ui 0.65.475 (07:28, berichte/Supervisor/2026-12-01-0728-testroutine-ui-0.65.475.txt) – Supervisor 07:35:
+    OK 6 · FEHLER 1 · im Client 1. T750 ROT: 8 Befunde "abgeschnitten" (+119 gekürzt mit Tooltip, kein FEHLER), 164/164 Ansichten, Klassisch+Modern,
+    100+130 %, deDE; je Ansicht beginnt mit "Fenster > Detail-Ansicht Markt: 12 · M…" (Zeile gekürzt). Einzelstellen fehlen noch -> UI-CLEAN-Zeilen aus
+    /ahs protokoll beim Nutzer angefragt. Vor jedem Befund Prüfregel E 30.11. (UTF-8-Breite, Spielzustand). T750b (Berufsfenster/Briefkasten) im Client offen.
+    Nebenbei: Vollscan-Takt diesmal längstes Bild 6,3 ms (cache:today:10), über 16 ms: 0 – T126 rot betrifft die Auswertung, nicht das Lesen.
