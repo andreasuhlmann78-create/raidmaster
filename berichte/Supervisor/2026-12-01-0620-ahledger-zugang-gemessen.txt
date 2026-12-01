@@ -1,0 +1,36 @@
+BERICHT SUPERVISOR – Zugang zu den Forever-AH-Daten über AHledger, GEMESSEN 01.12.2026 06:15 Zürich (Laptop, interner Browser)
+Wunsch des Nutzers 06:10: "schaue nach wegen dem Zugang zu den AH-Daten der Server von WoW Forever". Prices from AHledger (https://ahledger.com).
+
+ZUGANG: GEHT. Vom Laptop (interner Browser) ohne Schlüssel, Antwort 200. Aus der Cloud nicht (robots/Proxy) -> Abruf muss vom PC/Laptop
+kommen = Uploader (passt zu UP-FREMD1).
+- /v1/markets: 40 Märkte, darunter forever.pvp.horde.eu ("PvP Horde EU") = unser Markt.
+- /v1/pricetable/forever.pvp.horde.eu: EIN Abruf, 310'245 Byte Klartext, 7'049 Items, Kopfzeile "AHL1|forever/pvp/horde/eu|<Unixzeit>|<Anzahl>",
+  je Zeile 9 Felder mit ":" (Bedeutung laut Doku: ID, Median, minBuyout, Menge, Mediane, 30-Tage-Tief/Hoch, Tagesabsatz x10 – Reihenfolge
+  vor dem Einbau an der Doku belegen).
+- /v1/prices/…/2589?range=24h: Quelle "Addon scan" (= Spieler-Scans, NICHT Blizzard-API). 68 Scans in 24 Std. für EU PvP Horde (ca. alle
+  10–60 Min., Lücken bis ~1 Std. nachts). Letzter Scan 05:00:26 UTC. Cache-Control max-age=60.
+- Absatz: "sales" = {estimatedPerDay, windowDays 7, coveredHours 98.9, method: Glossar}. Methode unbekannt -> Verdacht, zu messen
+  (Leinenstoff 30'656/Tag bei 22'760 Stück im Angebot – plausibel prüfen gegen unsere Mengenabgänge, MN-Absatzmessung).
+
+VERGLEICH (AHledger minBuyout 01.12. 05:00 UTC vs. AHS "price" unser Scan Laptop 30.11. 06:32 UTC, Kupfer; 22,5 Std. auseinander)
+| Item | AHledger minBuyout / Menge | AHS price / Menge |
+| Leinenstoff 2589 | 28 / 22'760 | 35 / 17'454 |
+| Wollstoff 2592 | 260 / 9'662 | 259 / 6'874 |
+| Seidenstoff 4306 | 197 / 18'623 | 200 / 15'634 |
+| Magiestoff 4338 | 419 / 13'144 | 432 / 8'035 |
+| Magiestoffballen 4339 | 2'220 / 2'196 | 2'200 / 2'339 |
+| Fremdartiger Staub 10940 | 146 / 5'531 | 130 / 10'359 |
+| Seelenstaub 11083 | 424 / 3'077 | 475 / 5'121 |
+| Visionenstaub 11137 | 769 / 5'874 | 727 / 4'319 |
+| Essenz des Untodes 12808 | 2'544 / 407 | 2'598 / 634 |
+| Runenstoff 14047 | 485 / 17'954 | 501 / 14'840 |
+| Teufelsstoff 14256 | 8'894 / 336 | 8'509 / 372 |
+| Expertenkochbuch 16072 | 9'499 / 47 | 10'400 / 77 |
+Ergebnis: 12/12 gleiche Grössenordnung, Preise meist innerhalb ±10 % -> AHS "price" liegt nahe minBuyout; gleicher Markt belegt.
+Kein Befund (Zeitabstand 22,5 Std.). Genauer Abgleich gleiche Stunde = Stufe A von UP-FREMD1.
+
+FOLGERUNG
+- Die Daten sind DEUTLICH frischer und dichter als unsere eigenen Scans (68 Scans/Tag vs. unsere wenigen Vollscans) und bringen einen
+  Absatzwert mit. Für AHS wäre das die stärkste Zweitquelle.
+- Hürde bleibt die Lizenz für Stufe B (Speichern über die Cache-Zeit ab 10.12.).
+- MN8 (Blizzard-API) bleibt unberührt: AHledger nutzt Spieler-Scans ("Addon scan"), kein Hinweis, dass Blizzard Forever liefert.

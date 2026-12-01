@@ -1168,3 +1168,7 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
       Erlaubnis bzw. Lizenz von AHledger nicht zulässig (Datei überdauert die Cache-Zeit).
     Tests: ohne Netz / 429 / 503 / leere Tabelle / Markt null -> Uploader läuft normal weiter, eine Zeile im Log, kein Absturz.
     Bericht: berichte/RaidMaster/<Zeit>-up-fremd1.txt "umgesetzt, zur Prüfung" mit Messwerten eines echten Laufs.
+
+    UP-FREMD1 NACHTRAG (Supervisor 01.12. 06:20, gemessen vom Laptop): Abruf GEHT von einem Rechner des Nutzers ohne Schlüssel (200); aus der Cloud nicht.
+      /v1/pricetable/forever.pvp.horde.eu = 1 Abruf, ~310 KB, 7'049 Items, Kopf "AHL1|forever/pvp/horde/eu|<Unixzeit>|<Anzahl>", 9 Felder je Zeile.
+      Quelle laut API "Addon scan", ca. 68 Scans/24 Std. Einzelheiten: berichte/Supervisor/2026-12-01-0620-ahledger-zugang-gemessen.txt
