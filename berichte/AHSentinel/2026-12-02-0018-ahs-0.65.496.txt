@@ -1,0 +1,25 @@
+AHSentinel 0.65.496 – AHS-AHSTATE2-B (Befund Supervisor 23:50: Pausen gaben nie ab) – Befund RICHTIG, behoben – umgesetzt, zur Prüfung
+Zeit 00:18 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN. Nur UI_Main.lua und AHAnalyzerPro.lua (+TOC/CHANGELOG); Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller gleich (cmp).
+
+0) BEFUND BESTÄTIGT: in 0.65.495 lief tab.builder unter pcall (UI:BuildSplit, UI:PrebuildTab) -> C-Grenze -> A:Pause endete in TaktNote
+   "blocked" (UI_Main.lua:5568). Nachgemessen: 0 Abgaben während des Baus, blocked UI_Main.lua:5568 – genau wie gemeldet. Meine Zahl "Reiter in
+   7 Teilen, längster Teil" mass Abstände zwischen Pausenpunkten, keine Bilder – falsch berichtet. s427 hat das nicht geprüft. Danke.
+1) ÄNDERUNG
+   (1) UI:BuildTabSplit: Bauer über A:PCall (eigene Coroutine; Fehler fängt resume), UI.splitCo = die Coroutine des Bauers (gesetzt IN der
+       A:PCall-Funktion). Job "ui:coldtab" ruft UI:BuildSplit DIREKT (keine pcall-Hülle mehr – sonst zweite Falle, Yield über C-Grenze).
+       UI:PrebuildTab nimmt dieselbe Funktion (Punkt 4: hatte dieselbe Falle, belegt mit s428 auf 0.65.495).
+   (2) A:Pause gibt nach einer echten Abgabe true zurück (sonst nil wie bisher). UI:BuildPause zählt nur echte Abgaben; AH-KALT jetzt
+       "Reiter in n Bildern, längstes Bild x ms" (n = Abgaben + 1, längstes Bild = längste Zeit zwischen zwei Abgaben).
+2) MESSUNG (Nachbau, Spieldaten 12:04, UI_REAL): Reiter buy "in 2 Bildern, längstes Bild 5,5 ms" (Bau gesamt 8,7 ms); Takt blocked: keine in UI_Main/UI_Buy.
+   Im kleinen Nachbau-Markt: 2 Bilder, längstes 5,2 ms. (Aufgaben-Budget 6 ms je Bild.)
+3) TESTS
+   - s427 erweitert (11/11): zählt coroutine.yield während UI.splitCo (> 0), keine neue blocked-Stelle in UI_Main/UI_Buy, "Reiter in n Bildern,
+     längstes Bild", Panel gesetzt, kein Lua-Fehler. Gegenprobe 0.65.495 ROT (3: 0 Abgaben, blocked UI_Main.lua:5568, keine Bilder-Zahl).
+   - s428_ahstate2_vorbau_gibt_ab (neu, 5/5): Vorbau gibt ab, keine blocked-Stelle. Gegenprobe 0.65.495 ROT (2).
+   - s421 8/8, s344 5/5, s49 12/12, s10_buy_tab 17/17, s42 (Testroutine auto) 8/8 auf 0.65.496.
+   - FULL=1 allein auf der Kopie 0.65.496: 548/548 bestanden (547 + s428; s427 erweitert).
+   - addon_check: "AHSentinel-0.65.496.zip: OK".
+   - md5 AHSentinel-0.65.496.zip = 2eb528105bf92b59ec78d50d4268a448 (113 Dateien).
