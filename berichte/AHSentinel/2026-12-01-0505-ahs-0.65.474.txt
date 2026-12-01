@@ -1,0 +1,41 @@
+AHSentinel 0.65.474 – AHS-W2E2 (Entscheid des Nutzers 01.12. 04:07 "Erst ab 1s Gebühr fragen") – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN.
+- Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua sind gleich wie in 0.65.472/473 (cmp gegen /tmp/claude-0/rueckweg472/).
+- Sniper-Satz: 49 von 49 PASS (47 Sniper-Szenarien + sniper_item/sniper_commodity im alten AH); s366 Rasten 60 · nicht bereit 7 · gekauft 14/19/19 (52), s345, s360 PASS wie 0.65.473.
+
+Geändert:
+- Seller.lua: Se.FEE_ASK_MIN = 100; Se:FeeTooHigh gibt unter 1s nil zurück. Das gilt für alle Wege über Se:FeeAsk/Se:Post: Verkaufen-Fenster,
+  Serie, Neu einstellen, Heute tun, Messreihe. Auch die Hinweiszeile "Einstellgebühr x = y % vom Preis" (ebenfalls Se:FeeTooHigh) erscheint erst ab 1s.
+- UI_Main.lua: Tooltip "Warnung Einstellgebühr" nennt die Mindestgebühr (FormatMoney(Se.FEE_ASK_MIN)); neuer Text in 10 Sprachen.
+- TestRoutine.lua:
+  - T998 auf Beträge ab 1s umgestellt (Preis 10s, Gebühr 5s / 50c)
+  - T1055 neu: 1c bei 9c -> keine Rückfrage, 99c bei 5s -> keine, 1s bei 5s -> Rückfrage, 1s bei 10g -> keine
+  - Auftragsliste W2E2 -> T1055
+- Version, CHANGELOG EN/DE.
+Tests (ahanalyzerpro):
+- s400_w2e2_mindestgebuehr (neu): neues und altes AH, deDE und enUS.
+  - Eisenerz 5 Stück für 60c, Gebühr 1s12c = 37 % -> der 1. Klick fragt, der 2. stellt ein.
+  - Friedensblume 1 Stück für 9c, Gebühr 1c -> der 1. Klick stellt ein.
+  - Forever mit Mindesteinzahlung 1c: billige Einzahlung unter 1s -> keine Rückfrage.
+- s47_deposit_measure: angepasst auf 20 Stück (Einzahlung 1s20c, 25 %), weil 6c Gebühr nicht mehr warnt.
+Gegenprobe:
+- s400 auf 0.65.473 rot: der 1c-Fall fragt (in allen 4 Varianten).
+- T998/T1055 grün auf 0.65.474.
+
+WICHTIG – Annahme im Auftrag stimmt nicht (belegt):
+Im Nachtrag 04:08 steht: "Forever verlangt ohnehin mind. 1s je Auktion -> der Entscheid ändert in Forever NICHTS".
+Das ist nach den Spieldaten des Nutzers nicht mehr so:
+- SavedVariables Laptop 30.11. 08:04 (/tmp/claude-0/lap0804/a): ["minDeposit"] = 1.
+  Diesen Wert setzt nur Se:MeasureMinDeposit (Seller.lua), wenn im Spiel eine Einzahlung unter 1s abgezogen wurde (Forever, Formel unter 1s).
+- Das passt zu wirtschaft-forever.md Zeile 39: Mindest-Einzahlung 1c, angekündigt für die Wartung 17./18.11.
+  In der Tabelle steht noch "1s gilt noch (13.11.)", ein "nach dem 17.11. nachmessen" ist dort nicht nachgetragen.
+Folge: W2E2 wirkt AUCH in Forever. Billige Items mit Einzahlung unter 1s (z. B. 2-Std.-Auktion eines Items mit kleinem Händlerpreis) fragen
+nicht mehr. Das ist genau der Entscheid des Nutzers.
+Den Code-Kommentar in Seller.lua habe ich entsprechend geschrieben ("gilt für alle Clients, auch Forever").
+Auch meine Korrektur 21:40 ("passt zur Forever-Regel mind. 1s") stimmt nur für den Nachbau, der mit dem Startwert 1s arbeitet. Im Spiel gilt jetzt 1c.
+Vorschlag an die Prüf-Sitzung: wirtschaft-forever.md Zeile 38/39 auf "seit 17./18.11. 1c (gemessen, db.minDeposit = 1 am 30.11.)" nachführen.
+Die CF-Antwort darf "deposit more than 10 % and at least 1s" sagen. Das gilt ab 0.65.474, CurseForge hat noch 0.65.423.
+
+TESTS: FULL 510 Läufe: 510 PASS, 0 rot. addon_check: AHSentinel-0.65.474.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: c42968d50b66f44bc0546282a7c73cc3.
