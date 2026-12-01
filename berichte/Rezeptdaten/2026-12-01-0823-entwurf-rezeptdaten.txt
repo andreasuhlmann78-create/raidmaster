@@ -1,0 +1,65 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update», Lauf 01.12.2026 07:22 (MEZ)
+Geplante Version: 0.9.103 (höchste veröffentlichte: 0.9.102 – GitHub-Release v0.9.102,
+announce/professionsentinel__professionsentinel-0.9.102.md)
+Branch: entwurf-2026-12-01 im ProfessionSentinel-Repo, Commit 4115bd8 (Basis main 90d1d13 = 0.9.102)
+NICHT auf main, kein Release, nichts in announce/ oder download/ (Vorrang-Regel, Entscheid 14.11. 08:55).
+ACHTUNG Versionsnummer: Erscheint vor dem Zusammenführen von der ProfessionSentinel-Sitzung eine 0.9.103, muss dieser Entwurf eine
+Nummer höher (nur TOC x4, Core.lua ns.VERSION, CHANGELOG-Überschriften EN/DE).
+
+1. Datenstand dieses Laufs
+- Clients: Forever 1.60.1.71139 (unverändert), Era 1.15.9.70576 (unverändert), Retail 12.1.7.71138 (main: 12.1.5.70961)
+- QuestieDB: 3d6ad7a vom 29.11.2026 (main: 498734b vom 25.11.)
+- report.md (nur Forever): "No changes since the last run." CHANGES=0. Client-Rezepte Forever 2495.
+- Rezepte: Forever 2316, Era 1267 (unverändert), Retail 10173 (main 10172, +1)
+- git diff gegen main: Data_Forever.lua und Data_Era.lua nur Kopfzeilen (je 2+/2-); Data_Retail.lua Kopfzeilen + Inhalt
+  (3 geänderte Zeilen, 1 neue Zeile). Deshalb trotz CHANGES=0 ein Entwurf (Schritt 4 greift nur, wenn sich ausser den
+  Kopfzeilen nichts ändert).
+
+2. Inhalt (nur Retail; Forever und Era: 0 neue Rezepte/Quellen/Händler/Drops/Lehrer, 0 geänderte Stufen)
+- NEUES REZEPT: Forschungstafel der Arkanistin (Arcanist's Research Board, Spell 1317428, Inschriftenkunde der Verheerten
+  Inseln, Kategorie Hausdekoration), erlernbar 65, gelb/grün/grau 85/92/100; Material 10x 251767, 15x 129032, 5x 127037,
+  5x 129034, 1x 123918 (Item-IDs aus der Datenzeile).
+- Geänderte Stufen (3, alle Hausdekoration):
+  - Alchemistenflasche der Arakkoa (1273064, Alchemie der Scherbenwelt): erlernbar 40 -> 50, gelb/grün/grau 60/67/75 -> 70/72/75
+  - Alchemistengemisch der Arakkoa (1273070, Alchemie der Scherbenwelt): erlernbar 40 -> 50, gelb/grün/grau 60/67/75 -> 70/72/75
+  - Anima-betriebener Amboss (1315292, Schmiedekunst der Schattenlande): erlernbar 65 -> 75, gelb/grün/grau 85/92/100 -> 95/97/100
+- Neue Quellen/Händler/Drops/Lehrer: 0 (alle Spielversionen).
+- Interface-Nummer: 120105 -> 120107 in ProfessionSentinel_Mainline.toc und ProfessionSentinel.toc (erste Zahl).
+  Abgeleitet aus dem Retail-Build 12.1.7 nach dem Schema 12.1.5 -> 120105 – Verdacht, im Retail-Client zu bestätigen
+  (Addon-Liste "veraltet"?).
+
+3. Prüfungen
+3a) Lua 5.1 (lupa.luajit21, loadstring, ns.RecipeRows): Forever 2316, Era 1267, Retail 10173 Rezepte, kein Einbruch;
+    0 Zeilen gelb > grün oder grün > grau (Spalten 8/9/10); ns.Trainers[165] Forever 31, Era 30; ns.Crates Forever 30. OK
+3b) python3 -I tests/run_smoketest.py: Exit 0 vor und nach dem Versionswechsel. Interne Testroutine im Mock (beide Läufe gleich):
+    forever OK 237 · FEHLER 29 · übersprungen 23, era OK 224 · FEHLER 26 · übersprungen 44, retail OK 220 · FEHLER 26 · übersprungen 49;
+    alle Marker (SELFTEST, DEV LOCK, GOAL ASK, PLAN, NEW070, TODAY, AUTOTEST, FAVOR) OK, check_actions OK.
+    Die FEHLER-Zählerstände der Mock-Testroutine wurden in diesem Lauf nicht gegen main verglichen (Daten-Änderung betrifft nur 4 Retail-Zeilen).
+3c) python3 -I tests/run_offline.py ProfessionSentinel: Exit 0 vor und nach dem Versionswechsel.
+    forever OK 267 / FEHLER 0, era OK 248 / FEHLER 0, retail OK 244 / FEHLER 0; Fehlerfenster des Spiels je 0;
+    Sandbox unverändert; keine echte Aktion im Mock.
+
+4. Vorbereiteter Discord-Beitrag (für announce/, erst nach Freigabe)
+📦 **ProfessionSentinel 0.9.103** – Rezeptdaten für Retail-Patch 12.1.7
+- Retail: neues Wohnraum-Rezept **Forschungstafel der Arkanistin** (Inschriftenkunde)
+- Retail: korrigierte Fertigkeitsstufen für Alchemistenflasche und Alchemistengemisch der Arakkoa sowie den Anima-betriebenen Amboss
+- Retail: Addon für Patch 12.1.7 markiert – erscheint nicht mehr als veraltet
+- Datenquellen auf dem Stand vom 29.11.2026; WoW Forever und Classic Era unverändert
+Installation: ZIP herunterladen, entpacken und den Ordner **ProfessionSentinel** in `Interface/AddOns` ersetzen. Deine Einstellungen bleiben erhalten.
+
+5. Datenstand-Absatz (python3 -I pipeline/datenstand.py ~/ps-work/library.json 0.9.103)
+**📊 Datenstand**
+Stand: Client-Build 1.60.1.71139 · Quellen vom 29.11.2026 · Addon-Version 0.9.103
+**2316 Rezepte**, davon **1059 neu in WoW Forever**:
+Lederverarbeitung 549 · Schmiedekunst 469 · Schneiderei 438 · Ingenieurskunst 253 · Verzauberkunst 234 · Alchimie 185 · Kochkunst 128 · Erste Hilfe 32 · Bergbau 18 · Überlebenskunst 1 · Angeln 3 · Kräuterkunde 3 · Kürschnerei 3
+Quellen: 800 Rezepte vom Händler · 531 als Drop/Weltdrop · 76 aus Quests · 438 vom Lehrer · bei **479** ist die Quelle noch nicht erfasst (meist neue Forever-Rezepte)
+
+6. Für den Supervisor
+- Branch entwurf-2026-12-01 prüfen und zusammenführen; ZIP bauen, addon_check, Release, announce/ + download/.
+- Ältere Branches entwurf-2026-11-24/-25/-26 sind überholt (deren Daten stehen schon auf main).
+- README.md "## Features (0.9.68)" nicht geändert (steht nicht auf der alten Version 0.9.102).
+- GoldSentinel*.lua unverändert. pipeline/ unverändert (nur pipeline/state/snapshot.json aktualisiert).
+- Pipeline-Lauf ohne Ladefehler (Forever-NPCs 1373, die npcRanks-Korrektur ist auf main).
+- Der Lauf dauerte länger als üblich, weil der Smoketest je Spielversion ca. 10 Minuten braucht (zwei Kerne).
