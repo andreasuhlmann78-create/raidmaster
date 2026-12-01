@@ -1234,3 +1234,5 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     im Spiel NICHT. Ursache belegen, nicht raten: Mögliche Wege laut Code: PlateGet() nil ("nocvar", CVar-Name/Zugriff in Forever anders?), Option
     db.plateAuto false, Ereignis nicht registriert, Testroutine-Sperre ("nur ohne laufende Testroutine") hängt. BS-PLAK1-c (Zeile für jeden Ausgang)
     sofort mitbauen; im Nachbau mit Forever-Bedingungen (C_CVar vorhanden? GetCVar?) prüfen. Eigene Version, vor allem anderen.
+    NACHTRAG 08:55: Nutzer hat die Freundes-Plaketten 08:53 von Hand eingeschaltet (ohne vorherigen /reload-Beleg). Spieltest der Korrektur später:
+    Shift+V aus -> /reload -> Plaketten müssen von selbst an sein + Zeile PLAKETTE "automatisch eingeschaltet (Anlass login, vorher 0)".
