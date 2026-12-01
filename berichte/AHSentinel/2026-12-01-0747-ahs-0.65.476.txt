@@ -1,0 +1,34 @@
+AHSentinel 0.65.476 – SN-ROT3 Variante (a) (Freigabe Supervisor 01.12. 07:15 nach Sniper-Spieltest) – umgesetzt, zur Prüfung
+Projekt-Sitzung AHSentinel, 01.12.2026 07:47
+
+SN-SCHUTZ (verschärft): berührt JA – genau EINE Sniper-Änderung, sonst nichts.
+- Geändert: Sniper.lua (nur Sn:PromoteHit), Version, CHANGELOG EN/DE.
+- Nicht geändert: UI_Sniper.lua, Watcher.lua, UI_Watcher.lua (byte-gleich 0.65.475).
+- Rückweg: /tmp/claude-0/rueckweg475/ (Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua von 0.65.475).
+diff Sniper.lua 0.65.475 -> 0.65.476 (vollständig):
+  3069c3069,3072
+  <     local bi, bg = nil, -1
+  ---
+  >     -- SN-ROT3 (a) (Freigabe Supervisor 01.12. 07:15 nach Spieltest: Wollstoff 52,7 % vorne über "nach Abstand"): unter den frischen Wartenden
+  >     -- das Ziel, das am längsten nicht vorne war (Sn.frontLast), Gleichstand -> grösserer Abstand (vorher nur grösster Abstand)
+  >     local fl = self.frontLast or {}
+  >     local bi, bt, bg = nil, math.huge, -1
+  3071,3072c3074,3075
+  <         local g = self:HitGap(r)
+  <         if g > bg then bi, bg = i, g end
+  ---
+  >         local tq, g = fl[r.key] or 0, self:HitGap(r)
+  >         if tq < bt or (tq == bt and g > bg) then bi, bt, bg = i, tq, g end
+Sn.frontLast[key] = Zeit, zu der das Ziel zuletzt vorne war (bestehend seit 0.65.445, Sniper.lua 3094–3118). Nie vorne = 0 -> kommt zuerst.
+
+Vorher (0.65.475) / nachher (0.65.476), Nachbau:
+  s366: Rasten 60 · nicht bereit 7 · gekauft 14/19/19 (52)        / gleich
+  s345: Kapuze 8 / Stulpen 5, Anzeige 162/135                      / gleich
+  s360: 950101 35 % · 950102 36 % · 950103 29 %                   / gleich
+  s381: vorne 2 s, Treffer 2 s, Pause 10 s, Kauf 1 s              / gleich
+  s388: Wechsel 24, je Ziel vorne 33 ± 10 %                       / gleich
+  s393: 49,7 / 24,1 / 26,2 % (ROT)                                / 36,2 / 31,7 / 32,2 % (PASS)
+Spiel (Spieltest 06:43–07:10 auf 0.65.475): Wollstoff 52,7 %, Leinenstoff 23,6 %, Magiestoff 23,5 %. Ziel ~33 % ± 8 % je Ziel, Käufe nicht weniger.
+-> 2. Sniper-Spieltest beim Nutzer (gleiche 3 Ziele, mit Kaufklick wenn möglich).
+Test s393 im Repo (ahanalyzerpro); läuft im Gesamtlauf.
+TESTS: FULL 511 Läufe: 511 PASS, 0 rot. Sniper-Satz 50 von 50 PASS (47 + s393 + 2 im alten AH). addon_check: AHSentinel-0.65.476.zip: OK (0 WARNUNG, kein FEHLER). md5 der Zip: bc729072740a727370c7e6faa0312d4d.

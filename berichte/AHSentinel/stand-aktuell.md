@@ -1,21 +1,19 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 06:15 · Version 0.65.475 (Discord); Referenz SN-SCHUTZ 0.65.472 (Sniper-Dateien seither byte-gleich); CurseForge 0.65.423
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.475.
+## Stand 01.12.2026 07:47 · Version 0.65.476 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.476.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
-- FULL=1 nur auf Kopie und ALLEIN. FULL 0.65.475: 510/510 grün, mit 20+ Läufen im alten AH (#altesAH) und enUS-Tests.
+- FULL=1 nur auf Kopie und ALLEIN. FULL 0.65.476: 511/511 grün, mit 20+ Läufen im alten AH (#altesAH) und enUS-Tests.
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
-- Nachtschicht (Entscheid 19:16, bis 06:15) beendet.
-  - 0.65.473 (CF-POST1 P1/P2), 0.65.474 (AHS-W2E2) und 0.65.475 (AHS-SER2) sind alle vom Supervisor ANGENOMMEN (20:07 / 05:20 / 05:50).
-- Offen bei AHS nur SN-ROT3 Variante (a). Fertig vorbereitet (Bericht 2026-12-01-0317):
-  - diff nur Sn:PromoteHit
-  - Kopien /tmp/claude-0/va473 und /tmp/claude-0/rot3v/va, Test /tmp/claude-0/s393_test.lua, Rückweg /tmp/claude-0/rueckweg472/
-  - Einbau NUR nach Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 UND Freigabe Supervisor
-  - eigene Version mit neuer Nummer (0.65.476+), nichts anderes darin
+- 0.65.476 SN-ROT3 (a) (Freigabe 07:15 nach Sniper-Spieltest) veröffentlicht, zur Prüfung. Rückweg /tmp/claude-0/rueckweg475/.
+  Danach 2. Sniper-Spieltest beim Nutzer (3 Ziele, mit Kaufklick). KEIN weiterer Sniper-Schritt bis dahin.
+- AHS-FREMD1 (HOCH, Fremdpreise AHledger bis 09.12.): gebaut in /tmp/claude-0/fremd477 (Fremd.lua, Tooltip-Zeile, TOC, 2 Texte),
+  Test s401 (in /tmp/claude-0/simd2) grün deDE/enUS/ruRU. Kommt als 0.65.477 (eigene Version, kein Sniper).
+- Danach AHS-T126c (MITTEL): names / overview-movers in Schritte ≤ 8 ms; Absatz-Ausreisser 3465 ansehen; T750 wartet auf UI-CLEAN-Zeilen.
 
 ## Nächste Schritte (Reihenfolge)
 1. Spieltest-Ergebnisse des Nutzers (über den Supervisor). Danach je nach Ergebnis:
