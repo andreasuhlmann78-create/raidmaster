@@ -1,0 +1,11 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 01.12.2026 07:10
+Thema: Uploader 2.3.31 (UP-FREMD1 Stufe A+B) nach Abnahme 06:55 auf main. Status: umgesetzt, zur Prüfung.
+
+- Zweig pruefung/uploader-2.3.31 auf aktuellen main gebracht (rebase), dann main per fast-forward übernommen. Commit auf main: b34c12bd.
+- Unterschied Zweig gegen main vor dem Übernehmen: NUR RaidMasterUploader/ (9 Dateien) + download/RaidMasterUploader.zip – nichts sonst.
+  BuffSentinel-0.9.97.zip in download/ und Bericht 0645 bleiben (geprüft: git ls-tree origin/main download/, Bericht vorhanden).
+- download/RaidMasterUploader.zip auf origin/main: md5 4d3a081ed5dabe5ee1099ef379b14ba1 (gleich wie auf dem Prüfzweig, Bericht 0645).
+- RaidMasterUploader/uploader.py auf origin/main: VERSION = "2.3.31". Uploader-Tests nach dem Rebase: 235 bestanden (+11 Teilfälle).
+- Ab jetzt aktualisieren sich die Uploader selbst (ab 2.3.24, höchstens 1 Versuch je Stunde).
+- Hinweis an den Nutzer weitergegeben: nach dem Update WoW einmal neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen).
+- Nächster Schritt: ersten echten Lauf beim Nutzer (stand.json "fremd", Abgleich gleiche Stunde) im nächsten Bericht nachreichen.
