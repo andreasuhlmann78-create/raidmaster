@@ -1,0 +1,12 @@
+AHS-T261 (Wächter-Laden, Bild 1 um 16 ms, schwankt) – Ursache belegt, Test korrigiert – umgesetzt, zur Prüfung
+Zeit 20:39 (Europe/Zurich). Projekt-Sitzung AHSentinel. Keine Addon-Änderung (nur Test s261 in ahanalyzerpro).
+
+1) MESSUNG (0.65.492, Nachbau, je Bild aufgeschlüsselt nach Zeitgeber/OnUpdate):
+   Bild 1 ganz 13–15 ms (5 Läufe) = AHS-Aufgabe watcher:de-check 5,0 ms (A.lastJobFrame) + OnUpdate GoldSentinelSync.lua:825 8–10 ms.
+   GoldSentinelSync.Tick selbst gemessen: 0,0–0,1 ms (Hello/NetTick/Pump je < 0,5 ms, keine offenen Pings).
+   Ohne das collectgarbage("collect") des Tests direkt vor der Runde: Bild 1 = 5,5 ms (2 Läufe), GoldSentinelSync-OnUpdate unter 0,5 ms.
+   -> Die 8–10 ms sind die erste Speicheranforderung des Nachbau-Prozesses nach dem vollständigen collect (trifft das erste OnUpdate, das
+      Speicher anlegt), nicht AHS und nicht GoldSentinelSync. Verdacht, zu messen: Effekt des Speicher-Allokators (Seiten neu anfordern).
+2) TEST s261: ein leeres Bild nach dem collect; geprüft wird die AHS-Rechenzeit je Bild (A.lastJobFrame.d ≤ 16 ms), das ganze Nachbau-Bild
+   ist Auskunft. 3 Läufe: Aufgabe höchstens 6,2 / 7,6 / 8,1 ms, ganzes Bild 6–8 ms. PASS.
+3) Im Spiel unverändert: WAECHTER-LAST misst die Wächter-Rechenzeit je Bild (Ziel ≤ 50, Spiel bisher 6 ms).
