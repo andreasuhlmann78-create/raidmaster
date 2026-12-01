@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 17:21 | "Ich will, dass AHS nach der Veröffentlichung weiterarbeitet … wie gestern" | AHS arbeitet nach 18:00 ohne Pause weiter bis 02.12. 06:15 (wie 30.11. 19:16), SN-SCHUTZ verschärft gilt weiter, Reihenfolge offen-ahsentinel (LOHNT1 -> TT7b -> API-FLUSH1 -> VGL-DIAG2 -> kleine Punkte), danach Masterplan. Supervisor prüft etwa alle 30 Min. bis 06:15. Ende 06:15 ist Lesart des Supervisors ("wie gestern") – Nutzer kann ändern. |
 | 17:16 | "Soll der Preisverlauf im Tooltip wieder einschaltbar sein? – ja" (AHS, Frage aus CF-1 / TT7) | AHS-TT7b: Einstellung "Preisverlauf 7 Tage im Tooltip", Standard AUS (Entscheid 21.11. 09:18 bleibt Grundeinstellung) |
 | 09:29 | "Ja plan das ein, ich will wissen, ob dies so ist" – Absatz AHledger (~30'425/Tag Leinenstoff) gegen eigene Messung (~2'010/Tag) prüfen | Messauftrag MA-ABS-VGL1 in markt-strategie.md §7; UP-FREMD1-A2 an RaidMaster; Voraussetzung AHS-ABS-PL1 |
 | 07:11 | BuffSentinel: "BS soll automatisch die Freundes-Namensplaketten anmachen ... und nicht darauf warten, dass der Offizier das macht" | ÜBERHOLT 30.11. 19:23 (Option Standard AUS, erst messen): BS-PLAK1 jetzt bauen, Option STANDARD AN, setzt nameplateShowFriends ausserhalb des Kampfs, alter Wert nur beim Ausschalten der Option zurück. Messung läuft weiter. |
