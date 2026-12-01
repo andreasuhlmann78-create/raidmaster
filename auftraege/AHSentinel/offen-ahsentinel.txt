@@ -8874,3 +8874,17 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Danach 2. Sniper-Spieltest beim Nutzer (gleiche 3 Ziele, mit Kaufklick wenn möglich).
     HINWEIS NIEDRIG (zu messen, kein Befund): SNIPER-RUHE Speicher steigt ~24 MB je Minute und fällt alle ~6–7 Min. um ~110–140 MB (GC),
     Bereich 530–700 MB; kein Anstieg über 26 Min. (kein Leck sichtbar). Prüfen, woher ~24 MB/Min. Müll bei 42 Suchen/Min. kommen (leistung.md).
+
+>>> SPIELDATEN T126b – Supervisor 01.12.2026 07:25 ("/ahs testroutine server" 0.65.475, Laptop, AH offen, 07:18; Datei
+    berichte/Supervisor/2026-12-01-0718-testroutine-server-0.65.475.txt): 67 OK · 1 FEHLER · 3 übersprungen.
+    T126 H ROT: mittlere der 3 längsten Portionen 10,5 ms (soll ≤ 8), längste ohne Bereinigung 16,1 ms (soll ≤ 16) in 624 Frames. STELLEN (T126b, erstmals da):
+      - names 16 ms, Schritt 15,2 ms "bis Ende names"
+      - ui:overview-movers 10 ms, Schritt 8,4 ms bis UI_Overview.lua:113
+      - act:report:all 10 ms, Schritt 3,6 ms bis Activity.lua:384
+    AUFTRAG AHS-T126c MITTEL (nach SN-ROT3-Version, nicht in dieselbe): (1) Zuerst Spielzustand prüfen (Prüfregel E 30.11.): hängt "names" von nicht
+    zwischengespeicherten Itemnamen ab (GetItemInfo-Antworten 45 Min. nach Login, Laptop, 30 Bilder/s)? Messen statt vermuten (Zahl der Namen ohne Cache je
+    Portion in die Zeile). (2) names in Teilschritte ≤ 8 ms zerlegen (Zeitbudget je Bild, wie Vollscan-Lesen), overview-movers ab UI_Overview.lua:113
+    ebenso. (3) Nachbau mit echter Grösse (7'055 Items) + T126 im Spiel erneut. Früheres Ergebnis (8 Läufe 30.11.): längster Schritt "bis Ende fullscan"
+    9,5–17 ms – jetzt anderer Ort, beides im Bericht erklären.
+    Übrige Zeilen (Hinweis, kein neuer Auftrag): SK1-e/-f/-n FEHLER sind die bekannten Altlasten (Tagesbilanz 15./21.11., Lager 3 Items, Verkaufsdauer);
+    Prognose-Klasse 80–100 % vorhergesagt 97 % / verkauft 38 % (bekannt TB138-4, Anzeige grau "lernt noch"). Keine neuen Lua-Fehler.
