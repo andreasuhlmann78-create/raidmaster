@@ -1,0 +1,26 @@
+BuffSentinel 0.9.98 – BS-PLAK1 Schritt 2 (Entscheid des Nutzers 01.12. 07:11) – umgesetzt, zur Prüfung
+Testversion in announce/ (Discord), download/ erst nach Annahme.
+
+Umgesetzt (Dispel.lua Abschnitt BS-PLAK1, Core.lua Ereignisse, Options.lua, Locales EN/DE, CHANGELOG EN/DE):
+- Option "Freundes-Plaketten an" / "Friendly nameplates on" unter Hilfen, STANDARD AN (db.plateAuto nil = an). Beschriftung kurz wegen T260
+  (höchstens 28 Zeichen); der Tooltip erklärt Zweck und Rückstellung.
+- BS:PlateAutoApply(anlass): setzt nameplateShowFriends = 1 (C_CVar.SetCVar, sonst SetCVar) nur ausserhalb der Sperre. Anlässe:
+  PLAYER_ENTERING_WORLD (Einloggen/Reload/Instanz), GROUP_ROSTER_UPDATE (Gruppe/Schlachtzug), PLAYER_REGEN_ENABLED (nachholen), Option eingeschaltet.
+  Ist sie schon 1: nichts (kein Setzen, kein Merken). Im Kampf: nur vormerken (plateAutoPending), Kampfende setzt. Keine Sperre ohne Zeitlimit,
+  kein Ereignis auf CVar-Änderungen -> keine Dauerschleife, höchstens 1 Setzen je Anlass.
+- Alter Wert: db.plateOld EINMAL beim ersten Setzen. Option aus -> BS:PlateAutoRestore stellt ihn zurück (im Kampf vorgemerkt, Kampfende holt nach).
+  Kein Zurückstellen beim Verlassen von Gruppe/Instanz (wie verlangt).
+- Spieler stellt sie selbst aus (db.plateSet = BS hat schon gesetzt, jetzt nicht 1): beim nächsten Anlass wieder an und EINMAL im Chat
+  (TipOnce "plateAuto"): "Namensplaketten für Freunde wieder eingeschaltet – das macht die Option „Freundes-Plaketten an“ (/bsen > Optionen > Hilfen).
+  Willst du sie nicht, schalte diese Option aus."
+- Protokoll: Zeile PLAKETTE "Freundes-Plaketten automatisch eingeschaltet (Anlass …, vorher …)" bzw. "Option aus: Freundes-Plaketten zurück auf …".
+- Alte Clients ohne die Einstellung (kein C_CVar/GetCVar oder Wert nil): still nichts ("nocvar").
+- Während der Testroutine setzt BS nichts an echten Einstellungen (Aufrufe in den Ereignissen nur ohne laufende Testroutine).
+
+Verdacht, zu messen: ob nameplateShowFriends je Figur oder je Konto gespeichert wird. BS merkt den alten Wert je Figur (BuffSentinelDB); ist die
+Einstellung kontoweit, stellt das Ausschalten auf der zweiten Figur evtl. "1" zurück. Das Protokoll (Zeile PLAKETTE "vorher …") zeigt es.
+
+Tests: T292 neu (Login -> gesetzt; schon an -> nichts; im Kampf -> nichts, Kampfende setzt + Hinweis einmal; Option aus im Kampf -> vorgemerkt,
+Kampfende stellt "0" zurück; Option aus -> kein Setzen mehr; war schon an -> nichts gemerkt, nichts zurück; ohne Einstellung -> kein Fehler;
+SetCVar-Zähler 4 für den ganzen Ablauf). Gegenproben rot: Kampf-Prüfung weg, Hinweis weg, Zurückstellen weg, "schon an" weg, Standard aus.
+Nachbau 8× PASS (forever/era/tbc/retail × enUS/deDE). addon_check buffsentinel__buffsentinel-0.9.98.BuffSentinel.zip: OK. md5 03cc61e1…
