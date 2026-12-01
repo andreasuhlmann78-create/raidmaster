@@ -9218,3 +9218,17 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     - Readme/CurseForge-Beschreibung: Link ahledger.com + Satz "Players can contribute scans at ahledger.com" (Bitte von AHledger).
     - Fristlogik "ablauf" (falls in AHS gelesen) entfernen, ohne alte Uploader-Dateien zu brechen.
     Reihenfolge: nach AHS-TT7b.
+
+>>> ENTSCHEID NUTZER 01.12. 17:34 + AUFTRAG AHS-FREMD3 HOCH (ersetzt in AHS-FREMD2 nur den Punkt "nur zweite Quelle: kein Marktwert liest A.Fremd"):
+    "Wir halten uns daran (Bedingungen AHledger) … stützen die Preise aber mit Ledger." AHS rechnet ab jetzt mit BEIDEN Quellen:
+    - Marktwert / Median / Preisspanne: eigene Daten, wenn frisch; AHledger (median, med7, low30/high30) stützt bzw. ist massgebend, wenn die eigenen
+      Daten alt sind (Grenze begründen, z. B. eigener Scan > 6 Std.) oder fehlen. Gewichtung offenlegen (Tooltip/Detail: "aus eigenem Scan" /
+      "aus AHledger" / "gemischt").
+    - Absatz: eigene Messung und AHledger-Absatz gemischt (Vorschlag mit Begründung; MA-ABS-VGL1 läuft weiter – Gewichtung später nach Messung anpassen).
+    - Sniper, Kaufen, Einstell-Vorschlag im Moment des Klicks: NUR echte, aktuelle Angebote (Suche/Scan). AHledger darf dort höchstens den
+      Vergleichswert liefern, nie allein entscheiden (Zusage an AHledger: "never used on its own to buy or sell automatically").
+    - Nennung "Prices from AHledger (ahledger.com)" und Alter der Daten überall, wo ein Wert aus AHledger kommt.
+    - Kein Preisverlauf aus AHledger-Daten (bleibt).
+    - SN-SCHUTZ: Sniper NICHT anfassen (er nutzt AHledger nicht).
+    Tests: frische eigene Daten -> eigener Wert; alte/fehlende -> AHledger mit Nennung; Sniper unverändert (cmp); Gegenprobe.
+    Reihenfolge: nach AHS-LOHNT1 (passt dazu: fehlende Preisleiter -> AHledger als Stütze), vor TT7b.
