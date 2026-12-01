@@ -1,21 +1,20 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 01.12.2026 14:45 · Version 0.9.101 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.99. 0.9.100 Spieltest: Fenster leer (Textfeld nimmt >8 KB nicht). 0.9.101 = Kürzung in Stufen 16/12/8/4 KB + Sitzungsgrenze,
-Testroutine: T285 (GetCVarBool, belegt), T29 (Buffleiste gewollt), T88/T286 Ist-Werte, Testfehler TEST:, T294 in Bildern.
+## Stand 01.12.2026 17:19 · Version 0.9.102 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.101 (Fenster zeigt Text, Testroutine 7->3 Fehler). 0.9.102 = BS-PROT-INHALT (Fenster: Diagnose kurz, neueste Einträge),
+T286 Rundungsrest GetPoint (belegt), T88 Profilschlüssel bei leerem Realm (Mechanismus im Nachbau belegt).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "0.9.101 ANGENOMMEN" und Spieltest: prom.sh 0.9.101 (vorher git status sauber!).
-2. Upload/Testroutine nach 0.9.101: Zeile FENSTER (Stufen -> Grenze), T286 Ist-Werte -> Ursache belegen und beheben; T29 (Buffleiste n,
-   neue Fehler n), T88 falsche Werte, T250.
+1. Bei "0.9.102 ANGENOMMEN" + Spieltest: prom.sh 0.9.102 (vorher git status sauber!).
+2. Testroutine 0.9.102 im Spiel: T286, T88 (bei Rot: realmLeer/gleichTestKey), T162; Fenster: neueste Einträge sichtbar?
 3. Offene Messungen: PLAKETTE im Gruppenkampf (Leuchten lesbar?), LEISTUNG Speicher im längsten Rahmen.
 4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
-- Spieltest 0.9.101: /bsen protokoll (Text sichtbar?) + Testroutine, Upload.
+- Spieltest 0.9.102: /bsen protokoll (neueste Einträge oben?) + Testroutine, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
