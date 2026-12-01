@@ -1,0 +1,239 @@
+AHSentinel-Protokoll v0.65.481 · 01.12. 13:23:32
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  01.12. 13:14:23 L10 PRIEST v0.65.481
+  01.12. 13:13:55 L10 PRIEST v0.65.481
+  01.12. 12:03:17 L10 PRIEST v0.65.481
+  01.12. 11:37:28 L10 PRIEST v0.65.480
+  01.12. 11:32:25 L10 PRIEST v0.65.480
+  01.12. 11:32:02 L10 PRIEST v0.65.480
+  01.12. 11:13:41 L10 PRIEST v0.65.480
+  01.12. 11:05:44 L10 PRIEST v0.65.479
+  01.12. 11:04:03 L10 PRIEST v0.65.479
+  01.12. 09:24:21 L10 PRIEST v0.65.477
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 1 Std., 7630 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: keiner · Mitspieler (1 Std.): AHSentinel 0, BuffSentinel 0, GoldSentinelMarkt 0, GoldSentinelTest 0, GuildSentinel 0, LevelPilot 0, LevelPilotG 0, ThreatSentinel 0
+  SYNC gesendet 23 · empfangen 0 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 4 (mit Sync 2: 4, pausiert 1) · gesendet 2 · weitergegeben 0 · offline 1 · Listen 1 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 300 Suchen · Abstand Median 1.50 s, Min 0.67 s, Max 4.00 s
+    Zeitraum 01.12. 08:24–08:32 · minimiert/Hintergrund (unter 15 Bilder/s): 7 % (20 von 300)
+    Server nicht bereit: Median 0.20 s, Min 0.00 s, Max 0.68 s je Suche
+    NAME_WAIT: Median 0.00 s, Min 0.00 s, Max 1.00 s je Suche
+    eigene Bremse/Abstand: Median 0.00 s, Min 0.00 s, Max 0.69 s je Suche
+    Antwort des Servers: Median 0.10 s, Min 0.10 s, Max 1.00 s je Suche
+    Treffer-Halt: Median 1.10 s, Min 0.00 s, Max 2.67 s je Suche
+    Suchen je Ziel: Leinenstoff 100 (33 %) · Magiestoff 100 (33 %) · Wollstoff 100 (33 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 13, teil 344, bewegt 2, unbekannt 29
+    Stapel- statt Stückpreis: 5 – Item 12547 eigen 205200/fremd 491648 (Alter 605/60 Min., g, Teil, Menge 3); Item 6046 eigen 205000/fremd 1590000 (Alter 176/71 Min., g, Teil, Menge 8); Item 13099 eigen 5000/fremd 12200 (Alter 177/71 Min., g, Teil, Menge 2); Item 13016 eigen 10599/fremd 29999 (Alter 44/6 Min., g, Teil, Menge 3); Item 252844 eigen 6999/fremd 19999 (Alter 70/32 Min., g, Voll, Menge 3)
+    Teil-Scan: 164 – Item 2208 eigen 2000/fremd 109900 (Alter 166/60 Min., g, Teil, Menge 2); Item 17061 eigen 42549/fremd 249064 (Alter 166/60 Min., g, Teil, Menge 2); Item 2149 eigen 1400/fremd 9000 (Alter 166/60 Min., g, Teil, Menge 1); Item 17187 eigen 1599/fremd 8897 (Alter 605/60 Min., g, Teil, Menge 1); Item 20552 eigen 3999/fremd 15000 (Alter 166/60 Min., g, Teil, Menge 1)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 6096 eigen 245/fremd 100 (Alter 995/32 Min., g, Voll, Menge 1); Item 277047 eigen 8470/fremd 19999 (Alter 996/32 Min., g, Voll, Menge 1)
+    unbekannt: 29 – Item 12838 eigen 47640/fremd 149999 (Alter 70/32 Min., g, Voll, Menge 5); Item 5368 eigen 500/fremd 99 (Alter 70/32 Min., g, Voll, Menge 4); Item 3612 eigen 1900/fremd 8903 (Alter 70/32 Min., g, Voll, Menge 2); Item 14674 eigen 10000/fremd 26000 (Alter 70/32 Min., g, Voll, Menge 2); Item 24222 eigen 59297/fremd 149998 (Alter 70/32 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=false, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=false, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Einträge (200, neueste zuerst)
+[01.12. 13:23:32] ITEMINFO neue Item-Anfragen 219 (zurückgestellt 5144) · je Aufgabe: cache:warm 18, cache:warm-today 200, pd7 1
+[01.12. 13:15:53] PD7 Preisverlauf verdichtet: 340930 -> 340918 Zeilen (~13983 -> ~13982 KB)
+[01.12. 13:14:39] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 0) · je Aufgabe: cache:warm 18, cache:warm-today 182
+[01.12. 13:14:39] FLIP-WIDERSPRUCH Item 2589 · Liste bis 28 / 38 · Detail buy bis nil / nil
+[01.12. 13:14:39] ABSATZ-UNPLAUSIBEL Item 269739 · 8.1/Tag · Quelle geschätzt
+[01.12. 13:14:39] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[01.12. 13:14:33] MA4 Stufenbänder: 7630 Items, ohne Stufe 0 (0 %)
+[01.12. 13:14:33] UI-PREBUILD Reiter buy vorgebaut · Fenster 3.5 ms · Reiter bauen 13.6 ms · erstes Anzeigen 1.3 ms · fertig 10.4 s nach dem Laden
+[01.12. 13:14:33] NAMEN-AUFBAU deDE · 33223 Namen · 337 ms gesamt (mit Pausen) · Speicher +5635 KB
+[01.12. 13:14:28] SYNC Weg=GUILD
+[01.12. 13:14:28] ABSATZ-UNPLAUSIBEL Item 2583 · 14.0/Tag · Quelle geschätzt
+[01.12. 13:14:26] PD7 PD7 geladen: 0 Items, 0 Einträge geprüft, 0 Fehler · Zustand active
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 3829 · 166.9/Tag · Quelle geschätzt
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 4384 · 109.2/Tag · Quelle geschätzt
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 14378 · 12.3/Tag · Quelle geschätzt
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 5478 · 50.2/Tag · Quelle geschätzt
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 2572 · 10.4/Tag · Quelle geschätzt
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 4246 · 73.6/Tag · Quelle geschätzt
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 3719 · 104.0/Tag · Quelle geschätzt
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 4373 · 36.2/Tag · Quelle geschätzt
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[01.12. 13:14:25] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[01.12. 13:14:24] ABSATZ-UNPLAUSIBEL Item 3174 · 508.6/Tag · Quelle geschätzt
+[01.12. 13:14:24] ABSATZ-UNPLAUSIBEL Item 5770 · 35.5/Tag · Quelle gemessen
+[01.12. 13:14:24] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[01.12. 13:14:24] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[01.12. 13:14:24] ABSATZ-UNPLAUSIBEL Item 264083 · 52.3/Tag · Quelle gemessen
+[01.12. 13:14:24] ABSATZ-UNPLAUSIBEL Item 4250 · 36.1/Tag · Quelle gemessen
+[01.12. 13:14:24] ABSATZ-UNPLAUSIBEL Item 4249 · 51.8/Tag · Quelle geschätzt
+[01.12. 13:14:24] ABSATZ-UNPLAUSIBEL Item 8175 · 45.4/Tag · Quelle geschätzt
+[01.12. 13:14:24] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[01.12. 13:14:23] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[01.12. 13:14:17] GOLD-LOGOUT GetMoney beim Ausloggen 467066 · beim Verlassen der Welt 467066 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 467066
+[01.12. 13:14:15] MA4 Stufenbänder: 7630 Items, ohne Stufe 0 (0 %)
+[01.12. 13:14:15] UI-PREBUILD Reiter buy vorgebaut · Fenster 3.2 ms · Reiter bauen 13.6 ms · erstes Anzeigen 1.2 ms · fertig 19.7 s nach dem Laden
+[01.12. 13:14:15] NAMEN-AUFBAU deDE · 33223 Namen · 231 ms gesamt (mit Pausen) · Speicher +5632 KB
+[01.12. 13:14:11] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[01.12. 13:14:08] PD7 PD7 geladen: 18008 Items, 489048 Einträge geprüft, 0 Fehler · Zustand active
+[01.12. 13:14:01] SYNC Weg=GUILD
+[01.12. 13:14:01] ABSATZ-UNPLAUSIBEL Item 2583 · 14.0/Tag · Quelle geschätzt
+[01.12. 13:13:59] API-LANGSAM WorthUpTo 279972: 5.3 ms +152 KB · Speicher vorher 461.8 MB · Bereinigung im Aufruf nein · 4 s nach dem Laden · Item im Client nein · Lohnt-Zwischenspeicher neu · Buchungs-Index neu 1 · Aufgabe pd7:load · Testroutine nein · Teile: DE Fertigkeit eigene 0.0 ms +0 KB · DE Fertigkeit Konto 0.1 ms +0 KB · DE Weg 0.2 ms +1 KB · DE Iteminfo ja 0.0 ms +0 KB · DE tatsächlich 0.3 ms +0 KB · DE geschätzt 0.0 ms +0 KB · DE Wert 0.3 ms +1 KB · Entzaubern 0.6 ms +2 KB · Wiederverkauf 4.5 ms +142 KB · Händler 0.0 ms +0 KB · Lohnt bis 5.1 ms +146 KB · 5 ms
+[01.12. 13:13:59] ABSATZ-UNPLAUSIBEL Item 5478 · 50.2/Tag · Quelle geschätzt
+[01.12. 13:13:59] ABSATZ-UNPLAUSIBEL Item 14378 · 12.3/Tag · Quelle geschätzt
+[01.12. 13:13:59] ABSATZ-UNPLAUSIBEL Item 4384 · 109.2/Tag · Quelle geschätzt
+[01.12. 13:13:59] ABSATZ-UNPLAUSIBEL Item 3829 · 166.9/Tag · Quelle geschätzt
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 2572 · 10.4/Tag · Quelle geschätzt
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 4246 · 73.6/Tag · Quelle geschätzt
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 3719 · 104.0/Tag · Quelle geschätzt
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 4373 · 36.2/Tag · Quelle geschätzt
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 3174 · 508.6/Tag · Quelle geschätzt
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 5770 · 35.5/Tag · Quelle gemessen
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[01.12. 13:13:58] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[01.12. 13:13:57] ABSATZ-UNPLAUSIBEL Item 264083 · 52.3/Tag · Quelle gemessen
+[01.12. 13:13:57] ABSATZ-UNPLAUSIBEL Item 4250 · 36.1/Tag · Quelle gemessen
+[01.12. 13:13:57] ABSATZ-UNPLAUSIBEL Item 4249 · 51.8/Tag · Quelle geschätzt
+[01.12. 13:13:57] ABSATZ-UNPLAUSIBEL Item 8175 · 45.4/Tag · Quelle geschätzt
+[01.12. 13:13:56] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: nein (Erst-Login ja)
+[01.12. 13:13:55] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[01.12. 12:03:22] GOLD-LOGOUT GetMoney beim Ausloggen 0 · beim Verlassen der Welt 0 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 467066
+[01.12. 12:03:21] ABSATZ-UNPLAUSIBEL Item 2583 · 14.0/Tag · Quelle geschätzt
+[01.12. 12:03:20] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[01.12. 12:03:20] ABSATZ-UNPLAUSIBEL Item 3829 · 166.9/Tag · Quelle geschätzt
+[01.12. 12:03:19] ABSATZ-UNPLAUSIBEL Item 4384 · 109.2/Tag · Quelle geschätzt
+[01.12. 12:03:19] ABSATZ-UNPLAUSIBEL Item 14378 · 12.3/Tag · Quelle geschätzt
+[01.12. 12:03:19] ABSATZ-UNPLAUSIBEL Item 5478 · 50.2/Tag · Quelle geschätzt
+[01.12. 12:03:19] ABSATZ-UNPLAUSIBEL Item 2572 · 10.4/Tag · Quelle geschätzt
+[01.12. 12:03:19] ABSATZ-UNPLAUSIBEL Item 4246 · 73.6/Tag · Quelle geschätzt
+[01.12. 12:03:19] ABSATZ-UNPLAUSIBEL Item 3719 · 104.0/Tag · Quelle geschätzt
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 4373 · 36.2/Tag · Quelle geschätzt
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 3174 · 508.6/Tag · Quelle geschätzt
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 5770 · 35.5/Tag · Quelle gemessen
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 264083 · 52.3/Tag · Quelle gemessen
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 4250 · 36.1/Tag · Quelle gemessen
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 4249 · 51.8/Tag · Quelle geschätzt
+[01.12. 12:03:18] ABSATZ-UNPLAUSIBEL Item 8175 · 45.4/Tag · Quelle geschätzt
+[01.12. 12:03:17] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[01.12. 12:03:17] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[01.12. 12:03:11] GOLD-LOGOUT GetMoney beim Ausloggen 467066 · beim Verlassen der Welt 467066 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 467066
+[01.12. 12:03:08] VOLLSCAN Bleibender Speicher nach dem Scan 606296 KB (2 Runden, 120 Schritte, 2.4 s, längster Schritt 13 ms bei 1024)
+[01.12. 12:03:07] ABSATZ Item 2455 · Q 128 (vollscan) · S 65.7 (measured) · S roh 65.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.4 · N 7.0
+[01.12. 12:03:03] ABSATZ-UNPLAUSIBEL Item 4246 · 73.6/Tag · Quelle geschätzt
+[01.12. 12:03:03] ABSATZ-UNPLAUSIBEL Item 3719 · 104.0/Tag · Quelle geschätzt
+[01.12. 12:03:03] ABSATZ-UNPLAUSIBEL Item 5770 · 35.5/Tag · Quelle gemessen
+[01.12. 12:03:03] ABSATZ-UNPLAUSIBEL Item 264083 · 52.3/Tag · Quelle gemessen
+[01.12. 12:03:03] ABSATZ-UNPLAUSIBEL Item 4250 · 36.1/Tag · Quelle gemessen
+[01.12. 12:03:03] ABSATZ-UNPLAUSIBEL Item 4249 · 51.8/Tag · Quelle geschätzt
+[01.12. 12:03:03] ABSATZ-UNPLAUSIBEL Item 8175 · 45.4/Tag · Quelle geschätzt
+[01.12. 12:03:03] MATERIAL-PREIS Item 11176 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 16202 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11175 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 10978 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 10939 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11177 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 16203 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 14344 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 10938 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11178 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11139 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11084 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11138 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 20725 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 10998 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11083 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11137 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11082 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 16204 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11174 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11135 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 14343 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 11134 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:03] MATERIAL-PREIS Item 10940 · Quelle ah · Alter 0 Min. · sicher
+[01.12. 12:03:01] PREISPRUEFUNG Item 260798 · Schlüssel allgemein (Stufe 35, Suffix 0, Haustier 0) · 2 Angebote · Scan 27 Stück · 0.1 s · Antwort
+[01.12. 12:03:00] PREISPRUEFUNG Item 12184 · Schlüssel allgemein (Stufe 30, Suffix 0, Haustier 0) · 25 Angebote · Scan 781 Stück · 0.2 s · Antwort
+[01.12. 12:02:59] VOLLSCAN Messung 249936 Auktionen · 7076 Items · Lücke 85 ms (Nachlauf: Speicherbereinigung nein · Ereignis keins (> 16 ms) · Aufgaben 6 ms (cache:itemlist, 0 Schritte) · Bild: eigene Arbeit 48 ms (Aufgaben 6, davon Lesen beim Server 0.0, Ereignisse 0 in 57 Aufrufen, Skripte/Zeitgeber 42) · Rest 37 ms (Spiel/andere Addons) · Item-Antworten 28 · Speicher 687605 -> 689755 KB (+2150, davon eigener 2027 KB) · langsamstes eigenes Skript Zeitgeber (Stelle nicht gemerkt) 42 ms · danach bereinigt 0 KB) · Speicher 737023->681088 KB (tiefster 624819) · GC 17 · Warten auf Server 15650/65; Ereignis-Aufruf 0/2; Einlesen 78554/62; Verdichtung 676/62; Verfolgung V4 10246/59; Preisverlauf+Neuaufbau 4748/70; Nachlauf 0/85 · neu je Schritt Preisverlauf+Neuaufbau 37026 · Einlesen 27742 · Verdichtung 27291 · Nachlauf 17020 · Verfolgung V4 9116 (17 Bilder mit Bereinigung nicht zählbar) · davon eigener neuer Speicher 19632 KB · je Aufgabe fullscan 16690 · cache:itemlist 352 · ui-refresh 17 · ausserhalb von Aufgaben 2573 (davon Zeitgeber (Stelle nicht gemerkt) 2024 · Rahmen AHAnalyzerProWindow 238 · AUCTION_CANCELED 104 · Seller.lua:2331 85 · UI_Main.lua:808 65 · 7 weitere 57; Ereignisse/Skripte zusammen 2572) · je Schritt Einlesen 5290 · Verfolgung V4 4789 · Preisverlauf+Neuaufbau 4464 · Verdichtung 2588 · Nachlauf 2446, 72 eigene Aufrufe mit Bereinigung nicht zählbar · Takt: 3671 Bilder · längstes 8.8 ms (fullscan bis Vollscan.lua:812) · über 5/16/40 ms: 105/0/0 · Abgabe nicht möglich 0 (Activity.lua:384) · gescheitert 0 (cache:warm)
+[01.12. 12:02:59] PREISPRUEFUNG Item 250938 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 1 Angebote · Scan 13 Stück · 0.1 s · Antwort
+[01.12. 12:02:59] PREIS-ALT nach Scan · letzter Scan Vollscan · Waren im Vollscan 1286 · Hauptmaterialien 11083: 0.0 Std., 10940: 0.0 Std., 11082: 0.0 Std. · 0 frisch geholt
+[01.12. 12:02:58] PREISPRUEFUNG Item 4102 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[01.12. 12:02:58] API-LANGSAM WorthUpTo 2580: 5.8 ms +258 KB · Speicher vorher 672.0 MB · Bereinigung im Aufruf nein · 1532 s nach dem Laden · Item im Client nein · Lohnt-Zwischenspeicher gleich · Buchungs-Index neu 0 · Aufgabe cache:itemlist · Testroutine nein · Teile: DE Weg 0.0 ms +0 KB ×2 · DE Iteminfo ja 0.0 ms +0 KB ×3 · Mat Preis 1.2 ms +6 KB ×12 · Mat Marktwert 0.0 ms +0 KB ×12 · Mat Verlauf 0.0 ms +0 KB ×12 · Mat Leiter 2.3 ms +166 KB ×12 · DE tatsächlich 0.7 ms +44 KB ×3 · DE Korrektur 0.5 ms +26 KB ×3 · DE Wert 1.2 ms +63 KB ×2 · DE Alter 0.1 ms +9 KB ×2 · DE Iteminfo nein 0.0 ms +0 KB ×6 · Entzaubern 5.1 ms +222 KB · Wiederverkauf 0.2 ms +10 KB · Händler 0.0 ms +0 KB · Lohnt bis 5.4 ms +234 KB · Kern-Wert 0.2 ms +12 KB · Materialien 0.1 ms +12 KB · 6 ms
+[01.12. 12:02:58] ITEMINFO neue Item-Anfragen 1389 (zurückgestellt 21163) · je Aufgabe: act:report:today 77, cache:itemlist 2, cache:profit:de:20:0 199, cache:warm 102, cache:warm-today 200, core:realcheck 1, forecast-eval 1, learn:factor 6, market:crowded 1, market:d
+[01.12. 12:02:58] PREISPRUEFUNG Item 18227 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 8 Stück · 0.1 s · Antwort
+[01.12. 12:02:57] PREISPRUEFUNG Item 813 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[01.12. 12:02:56] VENDOR-ZAHL Chat nach Scan: 72 Items · Quellen vollscan 72
+[01.12. 12:02:56] PREISPRUEFUNG Item 20416 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 1 Stück · 0.1 s · Antwort
+[01.12. 12:02:55] PREISPRUEFUNG Item 13362 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 3 Stück · 0.2 s · Antwort
+[01.12. 12:02:54] PREISPRUEFUNG Item 252671 · Schlüssel allgemein (Stufe 5, Suffix 0, Haustier 0) · 1 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[01.12. 12:02:54] PREISPRUEFUNG Item 18230 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 1 Stück · 0.2 s · Antwort
+[01.12. 12:02:46] VOLLSCAN Absatz unplausibel: Item 2313 · 1757/Tag bei Ø 757 im AH (6.2 Std.)
+[01.12. 12:02:41] VOLLSCAN M1d 249936 Auktionen gelesen (249935 gültig) · 2991 ms in 2642 Portionen · längster Frame 2.0 ms · 7076 Items
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376742189 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741951 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741937 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741882 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741711 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741694 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741319 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741299 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741211 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741184 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741142 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741085 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741082 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741074 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376741032 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740994 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740959 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740957 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740931 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740907 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740859 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740836 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740788 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740791 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740777 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740728 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740658 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740608 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740497 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740420 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740403 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740320 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740244 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740067 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376740026 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739996 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739974 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739933 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739903 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739869 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739741 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739735 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739732 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739602 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739554 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739407 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739385 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739219 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739216 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739145 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739108 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739084 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739077 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376739069 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376738898 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376738831 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376738817 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376738758 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376738380 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376738304 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[01.12. 12:02:02] ABBRECHEN AUCTION_CANCELED auctionID 376738276 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene nein
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
