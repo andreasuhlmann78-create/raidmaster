@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 06:27 | "Bei den Offizieren bitte auch" – Fremdpreise (AHledger) auch bei den Offizieren | UP-FREMD1 Schalter bei Offizieren AN, Hinweis in LIESMICH/README_EN und Uploader-Meldung; Frist 09.12. 23:00 UTC gilt auch dort |
 | 06:22 | "Wir übernehmen die Preise, solange wir dürfen!" – AHledger-Preise (EU PvP Horde) werden in AHS übernommen, solange die Bedingungen es erlauben | UP-FREMD1 Stufe B FREIGEGEBEN bis 09.12.2026 23:00 UTC (= 10.12. 00:00 Zürich) (ab 10.12. Speicherverbot über Cache-Zeit); danach nur weiter, wenn AHledger schriftlich erlaubt oder Lizenz. Harte Abschaltung im Uploader UND in AHS. Nennung "Prices from AHledger" Pflicht. Auftrag AHS-FREMD1 an AHSentinel. |
 | 06:18 | Anfrage an AHledger ("ja schreib die Anfrage", Nutzer hat sie 06:18 selbst über das Kontaktformular, Thema API access, abgeschickt): Erlaubnis zum Zwischenspeichern der Preistabelle in AHS bzw. welche Lizenz (Site 29 $ / Product 99 $, Partner -50 %) | Stufe B von UP-FREMD1 wartet auf die Antwort; Stufe A (Abgleich ohne Speichern) läuft weiter. Antwort kommt an die E-Mail des Nutzers. |
 | 05:05 | "Wir verfolgen Update über den Uploader" – Fremdpreise (AHledger, EU PvP Horde) holt der Uploader am PC, da im Spiel kein Internet | UP-FREMD1 an RaidMaster: Stufe A sofort (nur Abgleich-Statistik, keine Fremdpreise gespeichert – Bedingungen AHledger ab 10.12.); Stufe B (Fremdpreise/Absatz für AHS) erst nach Lizenzklärung durch den Nutzer |

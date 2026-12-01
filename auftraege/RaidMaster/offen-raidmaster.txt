@@ -1190,3 +1190,6 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     B4 Tests: Ablauf (Uhr vor/nach Frist), kein Netz, 304, 429, kaputte Kopfzeile, leere Tabelle -> nie Absturz, nie halbe Datei (erst temporär
        schreiben, dann umbenennen).
     Bericht berichte/RaidMaster/<Zeit>-up-fremd1-b.txt "umgesetzt, zur Prüfung" mit einem echten Lauf (Bytes, Items, Zeit).
+    UP-FREMD1 ÄNDERUNG 06:30 (Entscheid des Nutzers 06:27 "bei den Offizieren bitte auch"): Schalter Fremdpreise auch bei den OFFIZIEREN AN
+      (Standard für neue Installationen bleibt AUS; Offiziere bekommen ihn mit ihrer Konfiguration an). In LIESMICH/README_EN und in der Meldung
+      des Uploaders einen Satz: "Holt einmal pro Stunde Marktpreise von AHledger (ahledger.com) – abschaltbar". Frist und Abschaltung B3 gelten auch dort.
