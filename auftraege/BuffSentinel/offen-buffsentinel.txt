@@ -1243,3 +1243,9 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     eine Zeile, Liste der Konsolen-Einstellungen (pcall, nur lesen), Ersatzname, Rücklesen, Fehler gezählt statt verschluckt. Nie FriendlyNPCs – gut.
     download/ ERST NACH SPIELTEST (vorige Version wirkte im Spiel nicht): Shift+V aus -> /reload -> von selbst an + Zeile PLAKETTE (/bsen protokoll).
     0.9.98 nicht nach download/ – richtig.
+
+>>> BEFUND MITTEL BS-PROT-LEER (Supervisor 01.12.2026 11:05, Bildschirmfoto Nutzer 11:05, 0.9.99): Fenster "/bsen protokoll" ist LEER – nur Titel und
+    Hinweiszeile "Strg+A, Strg+C …", kein Text, Bildlaufleiste ohne Inhalt. Zum zweiten Mal (Nutzer schon 09:3x: "das protokoll ist lehr").
+    Die Daten kommen per Upload an (Zeile PLAKETTE 09:58 belegt), also liegt der Fehler in der Anzeige (Textfeld/Höhe/SetText vor Show?).
+    Ursache belegen (Nachbau mit Forever-Bedingungen, Fenster zum zweiten Mal öffnen, nach /reload), Test, der leeres Feld rot meldet. Eigene Version
+    NACH dem Plaketten-Spieltest. Im Bild sind die Freundes-Plaketten an (Spieler mit Plaketten sichtbar); Zeile PLAKETTE kommt mit dem nächsten Upload.
