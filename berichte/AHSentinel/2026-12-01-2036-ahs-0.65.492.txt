@@ -1,0 +1,27 @@
+AHSentinel 0.65.492 – AHS-FREMD3 Stufe 2 (AHledger-Stütze in Flippen, Lohnt bis, Markt-Details, Übersicht, Einkaufslisten) – umgesetzt, zur Prüfung
+Zeit 20:36 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026 (Freigabe Supervisor 19:47)
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua gleich wie in 0.65.491 (cmp). Sniper und Wächter
+rufen weder A:FlipCheck noch K:LohntBis (grep belegt); A:GetMarketValue unverändert nur eigene Daten.
+
+1) FlipCheck (AHAnalyzerPro.lua): ohne Preisleiter (bisher "noladder") und mit AHledger ≤ 24 Std. -> Wiederverkauf = min(AHledger Median 7 Tage
+   bzw. Median, eigener Marktwert), r.fremd = true + Alter; F2-Mengenprüfung entfällt dort (keine Leiter) -> Vorschlag nur mit Hinweis. Ohne AHledger
+   wie bisher "noladder". Kein Kauf aus FlipCheck: gekauft wird weiter nur über ein echtes Angebot im Kauf-Weg.
+2) Anzeige der Quelle:
+   - Markt-Reiter Empfehlung (MV:Advice): "Wiederverkauf x aus AHledger (Stand vor y), Gewinn ~z für n Stück – Angebot vor dem Kauf prüfen".
+   - Lohnt bis (Kern): best.ahFremd; API-Hinweis (6. Wert) "Wiederverkauf aus AHledger (Prices from AHledger, ahledger.com) – Angebot vor dem
+     Kauf prüfen". Heute tun/Flippen-Liste: d.fremd gemerkt (Comfort FlipRowCheck, Extras GetFlipDeals).
+   - Markt-Details (MV:DetailLines): Marktwert aus MarketValueBlend mit "(aus AHledger)" / "(gemischt mit AHledger)".
+   - Übersicht (UI_Overview): Vergleichswert gegen Mondpreise aus MarketValueBlend (nur Filter, keine Entscheidung).
+   - Einkaufslisten: Kosten ohne Angebot aus gestütztem Marktwert grau mit "≈", Quelle im Spalten-Tooltip.
+3) GEFUNDEN UND VERHINDERT: Einkaufslisten legen mit "Sniper-Ziele" Ziele mit Max = Marktwert × Toleranz an (Li:ToSniper). Mit dem
+   gestützten Marktwert wäre AHledger in den Sniper geflossen. Jetzt nimmt dieser Weg nur marketOwn (eigene Daten) – Zusage an AHledger.
+4) TESTS
+   - s423_fremd3_stufe2 (neu, 9/9): LOHNT1-Fall (keine Preisleiter) ohne AHledger -> noladder; mit AHledger (med7 80, eigen 40) -> fremd, Wiederverkauf
+     40; Lohnt bis kennt den AH-Weg; Markt-Details "(gemischt mit AHledger)" bei eigenem Scan 7 Std. alt; Liste merkt marketOwn. Gegenprobe 0.65.491 ROT (5).
+   - FULL=1 allein auf der Kopie 0.65.492: 541/541 bestanden (540 + s423; mit altem AH, enUS und UI_REAL).
+   - addon_check: "AHSentinel-0.65.492.zip: OK".
+   - md5 AHSentinel-0.65.492.zip = 1e0aebffb0d08ea67c2d2f6eeb6322a0 (113 Dateien).
+5) Im Spiel (Forever, Horde, Uploader mit AHledger): /reload -> /ahs testroutine server: "Lohnt bis … ohne AH-Weg noladder" deutlich kleiner als
+   vor 0.65.492; Markt-Reiter-Details eines Items ohne Vollscan zeigen die Quelle.
