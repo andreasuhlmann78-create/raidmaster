@@ -33,6 +33,11 @@ Welche Werkzeuge hat diese Sitzung wirklich? (Browser auf dem Handy? Nur Web-Abr
 Ergebnis als erste Zeilen in berichte/Handyzugriff/stand-aktuell.md. Fehlt ein Browser: dem Nutzer sagen, was geht und was nicht
 (Hinweis: Claude in Chrome läuft laut Messung 30.11. NICHT auf dem Handy-Chrome). Nicht raten.
 
+STAND 01.12. 05:05 (Supervisor): SCHRITT 0 gemessen (berichte/Supervisor/2026-12-01-0500-handy-werkzeuge-h1.txt):
+  kein Browser auf dem Handy, Web-Abruf nur aus der Cloud (AHledger robots_disallowed, BootyBayBroker client_error), Push 403.
+  -> H1 ZURÜCKGESTELLT bis PC oder Laptop mit Desktop-App läuft. Rolle offen: Entscheid des Nutzers, ob die Sitzung bleibt
+     (dann nur Handy-Funktionen auf Wunsch + raidmaster für Push freigeben) oder aufgelöst wird.
+
 AUFTRAG H1 – Fremdpreise EU PvP Horde lesen (Supervisor 01.12. 04:58, Hintergrund: berichte/Supervisor/2026-12-01-0443-fremdquellen-marktvergleich.txt)
   1. Diese Seiten öffnen und NUR lesen (Zeitpunkt der Daten notieren):
      - https://api.ahledger.com/v1/tooltip/forever.pvp.horde.eu?items=10940,11083,4338,16072,2589,2592,4306,11137,4339,14047,14256,12808

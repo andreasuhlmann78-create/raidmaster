@@ -1,0 +1,24 @@
+BERICHT "Handy Zugriff" -> Supervisor, 01.12.2026 04:53–05:00 Zürich (03:53–04:00 UTC)
+(Vom Supervisor 05:05 ins Repo übertragen: die Sitzung kann nicht pushen – 403, raidmaster nicht in ihren Quellen. Inhalt unverändert sinngemäss.)
+
+STAND: H1 NICHT ERLEDIGT. Nichts geladen, nichts umgangen. Auf den Geräten des Nutzers nichts angelegt oder verändert.
+
+SCHRITT 0 – WERKZEUGE (gemessen)
+- Browser auf dem Handy: keiner. Claude in Chrome läuft auf dem Handy nicht (bestätigt Messung 30.11.).
+- Interner Browser (Desktop-App): nicht erreichbar, Rechner aus/schläft; läuft nur über die Desktop-App auf PC/Laptop.
+- Web-Abruf: vorhanden, läuft aber in der Cloud (gleiche Sperren wie andere Sitzungen).
+- Handy-Funktionen (Kalender, Erinnerungen, Wecker, Standort): vorhanden, nur auf Wunsch des Nutzers.
+
+H1 JE SEITE (Web-Abruf)
+- api.ahledger.com/v1/tooltip/forever.pvp.horde.eu?items=… -> robots_disallowed
+- api.ahledger.com/v1/markets -> robots_disallowed
+- bootybaybroker.com/forever/item/10940/strange-dust?region=eu -> client_error
+
+REPO: Lesen geht, Push 403.
+
+FOLGERUNG DER SITZUNG: Ohne laufenden Rechner kann sie keine gesperrten Seiten lesen; Rolle "Webseiten über das Handy lesen" so nicht machbar.
+Wege: (1) PC/Laptop mit Desktop-App an -> interner Browser; (2) Nutzer öffnet Links im Handy-Browser, schickt Bilder; (3) raidmaster
+für die Sitzung freigeben (Push).
+
+BEWERTUNG SUPERVISOR: Bericht schlüssig, Messung belegt. Die Rolle "Handy" bringt für Web-Lesen nichts, was home zugriff (PC) oder der
+Supervisor (Laptop, interner Browser) nicht schon können. H1 wird zurückgestellt bis ein Rechner mit Desktop-App läuft.
