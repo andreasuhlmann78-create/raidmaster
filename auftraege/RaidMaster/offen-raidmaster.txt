@@ -1147,3 +1147,24 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
 >>> 3.0.54 – Supervisor 28.11. 22:15: ANGENOMMEN (Code), addon_check OK. RM-MB1: ohne Freischaltung Formel identisch mit 3.0.53 (Gegenprobe), Auswahl
     nur über GoldSentinelDev:IsDev() (Konto-Prüfsumme, auch ohne eingeschalteten Entwicklermodus) – entspricht "nur bei mir". Im Spiel (Nutzer):
     Optionen > Symbole & Leisten > "In Instanzen"; draussen als Leiter keine Leiste, im Dungeon da; offen: kommt ZONE_CHANGED_NEW_AREA beim Betreten.
+
+>>> UP-FREMD1 MITTEL – FREMDPREISE ÜBER DEN UPLOADER (Supervisor 01.12.2026 05:10, Entscheid des Nutzers 05:05: "Wir verfolgen Update über den Uploader")
+    Hintergrund: berichte/Supervisor/2026-12-01-0443-fremdquellen-marktvergleich.txt (+ Nachtrag MN8: Blizzard-API kennt Forever nicht).
+    Im Spiel gibt es kein Internet -> der Uploader (PC) holt die Daten. Quelle: AHledger-API (offen, ohne Schlüssel für Lesen),
+    Markt forever.pvp.horde.eu (= unser Markt "Alle|Horde", belegt über Mengen), Endpunkt GET https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu
+    (Klartext, Kopfzeile + je Item: ID, Median, minBuyout, Menge, Mediane, 30-Tage-Tief/Hoch, geschätzter Tagesabsatz x10; ETag; Cache 1 Min.).
+    BEDINGUNGEN (developers-Seite, gelesen 01.12.): frei für persönliche/Community-Tools MIT Nennung "Prices from AHledger" (Link);
+    ab 10.12.2026: ohne Schlüssel 30 Abfragen/Min., NICHTS über die Cache-Zeit hinaus speichern, keine Archive/Datensätze ohne Bezahl-Lizenz,
+    Daten nicht als eigenen Scan ausgeben. -> Deshalb zwei Stufen:
+    STUFE A (jetzt bauen, regelkonform): Uploader holt die Preistabelle höchstens 1x je Lauf/Stunde (ETag, User-Agent mit Uploader-Version,
+      Retry-After bei 429/503 beachten), gleicht sie IM SPEICHER gegen den neuesten eigenen Scan (markets.Alle|Horde.own.data.price/qty aus
+      AHSentinel-SavedVariables) ab und schreibt NUR die Abgleich-Statistik (keine Fremdpreise): Datenzeit AHledger, Datenzeit unser Scan,
+      Anzahl gemeinsamer Items, Median/90%-Quantil der Abweichung minBuyout vs. unser price, Mengen-Verhältnis, 10 grösste Abweichungen
+      nur als Item-ID + Prozent. Ziel: Zeile "GSFREMD1|…" im Testbericht/Daten-Repo wie GSDIAG1. Vorher klären und im Bericht belegen,
+      welches AHS-Feld ("price") welchem AHledger-Feld entspricht (Regel: Zahlen müssen exakt aufgehen).
+      Schalter in der lokalen Uploader-Konfiguration (Standard AUS; beim Nutzer auf PC/Laptop AN), Offiziere AUS. Nie Konten/Namen senden.
+    STUFE B (NICHT bauen, bis der Nutzer die Lizenz geklärt hat): Fremdpreise + Absatzschätzung als Datei für AHS (AHS liest sie beim Login;
+      Anzeige "Fremdquelle AHledger, Stand hh:mm", nie Kauf/Verkauf allein daraus – Regel Marktdaten-Netz). Ab 10.12. ohne schriftliche
+      Erlaubnis bzw. Lizenz von AHledger nicht zulässig (Datei überdauert die Cache-Zeit).
+    Tests: ohne Netz / 429 / 503 / leere Tabelle / Markt null -> Uploader läuft normal weiter, eine Zeile im Log, kein Absturz.
+    Bericht: berichte/RaidMaster/<Zeit>-up-fremd1.txt "umgesetzt, zur Prüfung" mit Messwerten eines echten Laufs.
