@@ -1,0 +1,86 @@
+AHSentinel 0.65.482 – AHS-VS-HALT1 (HOCH) + AHS-ABBR1 + AHS-T126d + AHS-T126e + AHS-LOHNT1 – umgesetzt, zur Prüfung
+Zeit 13:26 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.481 (cmp).
+
+0) AHS-VS-HALT1 (HOCH) – URSACHE BELEGT
+   Quelle: Spieldaten 12:04 (goldsentinel-daten f6b1fab). Die LANGSAM-Zeile des Scans 11:40 war aus dem Protokoll verdrängt (ABBR1),
+   aber zwei Stellen haben überlebt:
+   - Testbericht-Feld vollscan_luecke: "1511 ms (Preisverlauf+Neuaufbau) · Speicherbereinigung nein · … · Bild: eigene Arbeit 1170 ms
+     (Aufgaben 1164, …) · Rest 341 ms" -> keine Bereinigung, die Zeit ist eine Hintergrund-Aufgabe.
+   - Takt-Zeile: "längstes 1164.1 ms (fullscan bis AHAnalyzerPro.lua:221) … gescheitert 1 (cache:warm)".
+     AHAnalyzerPro.lua:221 (0.65.480) = A:Pause in A:FireSpread zwischen zwei Empfängern von SCAN_FINISHED/DATA_CHANGED. In FireSpread
+     läuft jeder Empfänger mit yieldOK = false (pcall, kein Abgeben) -> ein Empfänger hat 1,16 s am Stück gerechnet.
+   Welcher: Nachbau mit den Spieldaten 12:04 (Markt Alle|Horde, 7'630 Items), Item-Liste NICHT im Zwischenspeicher (wie direkt nach dem
+   Laden, cache:warm noch nicht fertig), dann fullscan -> FireSpread("SCAN_FINISHED"):
+     0.65.480: Takt "längstes 130.4 ms (fullscan bis AHAnalyzerPro.lua:221)", LANGSAM "Empfänger #1 AHAnalyzerPro.lua:4685 von SCAN_FINISHED · 130 ms"
+     = dieselbe Stelle wie im Spiel. Empfänger #1 = A:On("SCAN_FINISHED", A:BuildItemList): A:CachedValue rechnet ohne vorhandenen
+     Zwischenstand SOFORT (BuildItemRows über alle Items). Mit vorhandenem (altem) Zwischenstand nur 1,4 ms (Aufgabe cache:itemlist).
+     Spiel/Nachbau ~9× (1164/130 ms) – wie bei T126c (Spiel langsamer, ~700 MB Lua-Speicher).
+   Warum nur manchmal: 11:40 lag ~3 Min. nach dem Laden (Laden 11:37:26, aus "1532 s nach dem Laden" um 12:02:58); Takt "gescheitert 1
+   (cache:warm)" = cache:warm war im Mess-Fenster noch unterwegs (im Scan zurückgestellt) -> die Liste fehlte. 12:01 (24 Min. nach dem
+   Laden): Liste da -> kein Halt (Spiel 12:01: längstes Bild 70 ms). Der Speicher-Start 571 MB/27 Bereinigungen sind Begleitumstand,
+   nicht die Ursache (Bild ohne Bereinigung).
+   Andere Empfänger: im Nachbau mit den Spieldaten alle 17+3 unter 2 ms (sie starten Aufgaben oder Zeitgeber).
+   Fix: Empfänger ruft A:CachedValue(…, async = true) -> immer Aufgabe cache:itemlist in Portionen. Nachbau 0.65.482: Takt "längstes 6.0 ms
+   (cache:itemlist)", keine LANGSAM-Zeile.
+   Dazu (Belegbarkeit): A:FireSpread merkt während einer Vollscan-Messung den langsamsten Empfänger (> 1 ms) -> Zeile "langsamster
+   Empfänger nach dem Scan" in der Vollscan-Messung, in der VOLLSCAN-Messungszeile und in db.vsLastMeasure (mit gapStep/gapWhy, überlebt
+   ein volles Protokoll). "Zeitgeber (Stelle nicht gemerkt) 42 ms" (12:01): nicht in dieser Version – Verdacht, zu messen, eigener Schritt.
+
+0b) AHS-ABBR1 – Protokoll voll
+   Seller.lua Se:OnCanceled: unerwartete/fremde AUCTION_CANCELED ohne eigene Auktion (und ohne eigenen offenen Abbruch) -> EINE Zeile je Serie
+   (bis 10 s Ruhe): "AUCTION_CANCELED n× in s s -> unerwartet … · eigene nein · während Vollscan ja/nein · auctionID min–max".
+   Eigene/erwartete Abbrüche wie bisher je eine Zeile.
+   Teil (2) für ABS-PL2 (was sind sie?): nicht belegt. Die neue Zeile nennt "während Vollscan" und den ID-Bereich; der Vollscan merkt sich
+   keine auctionIDs (nur Mengen/Preise je Item), ein Abgleich "im Scan gesehen?" bräuchte einen eigenen Schritt. Verdacht, zu messen.
+
+1) AHS-T126d – URSACHE (belegt, Code + Nachbau mit den Spieldaten 07:44)
+   Activity.lua Act:BusinessBooks rief MaybePause nur alle 200 Buchungen; MaybePause gab erst nach 100 Aufrufen ab -> ein Schritt = bis zu
+   20'000 Buchungen, d. h. das ganze Log (7'995) am Stück. Danach BK:DepositStatus (nochmals das ganze Log) über pcall, ohne Pause.
+   Nachbau mit den Spieldaten, längster Schritt act:report:all (Addon-eigene Schrittmessung, A.LONG_STEP_MS 0,3):
+     0.65.481: 3,77 / 3,85 / 3,88 ms (+59 KB) "bis Activity.lua:384 < :482"  (Spiel 11:06: 3,5 ms +72 KB)
+     nur MaybePause je Buchung, alle 25: 1,80–2,51 ms, jetzt "bis :389 < :487" = der Teil davor ist DepositStatus (+53 KB)
+     0.65.482 (dazu DepositStatus in Portionen): KEIN Schritt über 0,3 ms in 3 Läufen (act:report:all und :today); 1'314 Pausen.
+   Ergebnis gleich: investiert 1'296'199 · Erlös 1'941'765 · Gewinn 645'566 (0.65.481 und 0.65.482 identisch).
+2) GEÄNDERT
+   - Activity.lua: Act.PAUSE_EVERY = 25; MaybePause je Buchung in BusinessBooks (vorher alle 200).
+     DepositStatus in der eigenen Aufgabe über A:PCall (eigene Coroutine, Pausen gehen durch); ausserhalb wie bisher pcall am Stück.
+   - Books.lua BK:DepositStatus(db, from, to, pauseEvery): optional alle n Buchungen A:Pause; ohne Parameter unverändert.
+   - Names.lua (T126e): Aufrufer der direkten Abfragen (Datei:Zeile ausserhalb Names.lua, A.StepWhere) gezählt; NAMEN-AUFBAU nennt
+     "ausgelöst von <Ort der 41. Abfrage> · direkt vorher: <häufigste 3 Aufrufer>". Nachbau mit den Spieldaten + UI-PREBUILD Reiter buy:
+     keine NAMEN-AUFBAU-Zeile (der Nachbau kennt die Items nicht wie der Client) – die neue Zeile belegt es im Spiel.
+   - Version, CHANGELOG EN/DE.
+3) AHS-LOHNT1 (Beobachtung 11:06 -> 11:32) – was es NICHT ist (belegt) und was bleibt
+   - Nicht Code: diff 479->480 nur Anzeige (wie Supervisor).
+   - Nicht die gelernte Marge: beide Protokolle "Flip Marge 20 % (N 12), Budget 11 67 66 von 11" gleich.
+   - Nicht das Alter der Preisleiter: letzter Vollscan 01.12. 07:21 (fullScan.lastGood), Grenze VS.QUEUE_AGE 48 Std.
+   - "bester Weg ah" hängt am AH-Weg K:LohntBis -> A:FlipCheck: Preisleiter (OfferLadder: Suche ≤ 1 Std. und nicht älter als der letzte
+     Preis, sonst Vollscan-Leiter), Absatz, Flut-Sperre (Menge jetzt vs. Ø 14 Tage), FlipLimitFromNet. AH offen/zu kommt direkt NICHT vor.
+   - Verdacht, zu messen (1): die Zeile nimmt die ersten 60 passenden von höchstens 240 Items aus pairs(marketData) – keine feste Auswahl;
+     nach neuem Laden/neuen Daten können es andere Items sein. Dann ist "ah 42 -> 2" kein Wechsel, sondern andere Items.
+   - Verdacht, zu messen (2): frische Such-Leitern (≤ 1 Std.) entstehen nur bei offenem AH (Testroutine server 11:06); die Flut-Sperre
+     und der Absatz hängen an den Preisen der letzten Suchen.
+   UMGESETZT (Kern.lua K:LohntCheck): Auswahl sortiert nach Item-ID (erste 240), Zeile nennt "ohne AH-Weg <Grund> n".
+   Beleg für Verdacht (1): s407 auf 0.65.481 – dieselben Marktdaten in anders aufgebauter Tabelle -> ANDERE Items und andere Verteilung
+   (de 22/haendler 38 statt de 11/haendler 49) -> ROT; 0.65.482 gleich.
+   Nachtrag Supervisor 11:45 (nach frischem Vollscan wieder ah 43): passt zu "hängt an den Daten". Frage NIEDRIG (bei 1,7 Std. alten Preisen
+   auf haendler kippen?) bleibt beim Nutzer; die Zeile zeigt jetzt den Grund (z. B. noladder).
+4) TESTS (ahanalyzerpro)
+   - s406_t126d_act_portionen (neu): 8'000 Buchungen -> ≥ 640 Pausen (2 × 8000/25), Gewinn und verfallene Einzahlungen gleich wie am Stück.
+     Gegenprobe 0.65.481: 0 Pausen -> ROT.
+   - s402 um T126e erweitert (19 Prüfungen): "ausgelöst von scenarios_new.lua:…" und "40×". Gegenprobe 0.65.481 ROT.
+   - s407_lohnt1_feste_auswahl (neu, 5): Gegenprobe 0.65.481 ROT (3 Fehler).
+   - s408_vs_halt1_itemlist (neu, 7): Empfänger baut die Liste nicht am Stück, Aufgabe cache:itemlist, Messung nennt den Empfänger.
+     Gegenprobe 0.65.481 ROT (3 Fehler).
+   - s409_abbr1_zusammengefasst (neu, 5): 150 Meldungen -> 1 Zeile "150×" mit ID-Bereich, neue Serie nach 10 s. Gegenprobe 0.65.481 ROT.
+   REGELVERSTOSS (zur Kenntnis): Ich habe während eines FULL-Laufs (erste Kopie 0.65.482) Szenarien angehängt und Einzeltests laufen lassen.
+   Den Lauf habe ich abgebrochen und verworfen (s261 war dabei einmal rot: längstes Bild 16 ms bei Grenze 16; auch meine 3 Wiederholungen
+   liefen noch parallel zum FULL: 16/15/14 ms – nicht verwertbar). Massgeblich ist der neue FULL unten, allein gelaufen.
+   FULL 0.65.482 (Kopie /tmp/claude-0/ahs482, neu nach der ABBR1-Korrektur, allein): 525/525 PASS.
+     Vorheriger allein gelaufener FULL: 4 rot – s42/s42b (T1042/T580: Zusammenfassung schluckte "eigener Kauf"; jetzt nur "unerwartet" und
+     erste Meldung über CancelLog), s272 einmal Zeitüberschreitung, s261 (Grenze 16 ms; auf 0.65.481 einzeln ebenfalls 17 ms – bekannte
+     knappe Zeitgrenze, kein Befund dieser Version).
+   addon_check: OK.
+   Zip AHSentinel-0.65.482.zip md5 5a46d63684559e26fe759d7ff0cf8f8b (113 Dateien).
