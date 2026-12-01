@@ -9208,3 +9208,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     "kurz" nicht als verkauft: einverstanden (wir kennen die Restzeit, AHledger nicht) – keine dritte Zahl nötig.
     CURSEFORGE 18:00 BLEIBT 0.65.486 (nicht 487): der vom Nutzer freigegebene CF-Antworttext nennt "0.65.486"; 487 enthält nur Messzeilen.
     0.65.487 geht mit der nächsten CF-Runde.
+
+>>> AUFTRAG AHS-FREMD2 MITTEL (Supervisor 01.12.2026 17:27, Entscheid Nutzer siehe shared/wissen/entscheide.md): AHledger hat die Nutzung schriftlich erlaubt
+    (gratis, auch nach 10.12., solange AHS kostenlos bleibt). Bedingungen für AHS belegen bzw. umsetzen:
+    - Nennung im Spiel GENAU "Prices from AHledger (ahledger.com)" (deutsch daneben erlaubt: "Preise von AHledger (ahledger.com)").
+    - ALTER der Daten sichtbar (z. B. "Stand vor 3 Std."); über 24 Std. deutlich als alt markieren – nie alte Preise als aktuell zeigen.
+    - Nur zweite Quelle: kein Kauf/Verkauf/Marktwert/Sniper liest A.Fremd (wie FREMD1 F2) – mit Test belegen.
+    - KEIN Preisverlauf aus AHledger-Daten in AHS (nichts in PD7/history/Charts aus A.Fremd).
+    - Readme/CurseForge-Beschreibung: Link ahledger.com + Satz "Players can contribute scans at ahledger.com" (Bitte von AHledger).
+    - Fristlogik "ablauf" (falls in AHS gelesen) entfernen, ohne alte Uploader-Dateien zu brechen.
+    Reihenfolge: nach AHS-TT7b.

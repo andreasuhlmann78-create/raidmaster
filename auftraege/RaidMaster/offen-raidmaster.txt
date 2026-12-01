@@ -1213,3 +1213,16 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
 >>> HINWEIS UP-FREMD1-A2 (Supervisor 01.12.2026 11:00): AHS-ABS-PL1 ist in 0.65.479 behoben. Feld laut AHS-Bericht:
     AHSentinelDB.fullScan.sold[itemID] = "rate;pairs;first;last;early;expired;pe;pd;bad;oldRate"; angezeigt = rate x Faktor (Faktor steht nicht
     in der Datei). Vergleich deshalb mit rate UND Faktor-Spalte "nicht verfügbar" bauen; AHS-ABS-PL2 (Abbrüche c=0) ist noch offen – Auswertung erst danach.
+
+>>> AUFTRAG UP-FREMD1-C HOCH (Supervisor 01.12.2026 17:27, Entscheid Nutzer siehe shared/wissen/entscheide.md): AHledger hat die Nutzung SCHRIFTLICH erlaubt
+    (Mail 01.12. 16:05, gratis, auch nach 10.12., solange das Addon kostenlos ist). Damit:
+    C1 Frist B3 (09.12.2026 23:00 UTC, FRIST 1796857200) und die harte Abschaltung ENTFALLEN. Feld "ablauf" entfernen oder leer; Tests B4 entsprechend.
+    C2 Bedingungen von AHledger belegen bzw. umsetzen:
+       - Nur die NEUESTE Tabelle in AHSentinel_Fremd (bei jedem Abruf ersetzen, keine älteren Kopien, keine Sammlung in daten.py/Stufe A ausser Statistik).
+       - Höchstens 1 Abruf pro Stunde und Markt, If-None-Match (ETag), Retry-After beachten.
+       - KEIN API-Schlüssel (weder gemeinsam noch je Spieler).
+       - User-Agent mit App-Name und Version senden, z. B. "RaidMasterUploader/2.3.x (AHSentinel)".
+       - Feld nennung = "Prices from AHledger (ahledger.com)".
+       - LIESMICH/README_EN: Link ahledger.com + Satz, dass Spieler bei ahledger.com eigene Scans beitragen können (Bitte von AHledger).
+    Prüfregel: Upload/Stufe A darf KEINE Folge von Tabellen sammeln (kein Preisverlauf aus AHledger-Daten).
+    Bericht "umgesetzt, zur Prüfung" mit Testbelegen (304/429/Retry-After/User-Agent im Kopf).
