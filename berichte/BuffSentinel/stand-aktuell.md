@@ -1,22 +1,20 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 01.12.2026 10:56 · Version 0.9.99 (Testversion, Code angenommen 09:16, download/ erst nach Spieltest)
-download/ = 0.9.97. 0.9.98 angenommen, aber wegen Befund HOCH (Plaketten im Spiel nicht an) NICHT befördert. 0.9.99 = Korrektur: jede
-PLAKETTE-Zeile belegt den Ausgang + Liste der Einstellungen nameplate+friend, Ersatzname nameplateShowFriendlyPlayers, Rücklesen.
+## Stand 01.12.2026 12:10 · Version 0.9.100 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.99 (Plaketten-Spieltest bestanden 11:33). Forever-Einstellung heisst nameplateShowFriendlyPlayers (belegt).
+0.9.100 = BS-PROT-LEER: Fenster zeigen vor Text, Rücklesen, gekürzt statt leer, Zeile FENSTER (Ursache noch Verdacht).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Ursache belegt (Upload 09:58): Forever hat nameplateShowFriends NICHT, sondern nameplateShowFriendlyPlayers. Nach Spieltest
-   (Zeile "automatisch eingeschaltet … nachher 1") prom.sh 0.9.99.
-2. Upload mit 0.9.97/98 auswerten: LEISTUNG (Speicher im längsten Rahmen negativ? = Speicherbereinigung), Vorrat im Kampf; PLAKETTE
-   (draussen/Instanz, lesbar/gesperrt, Freundes-Einstellung); ZAEHLER jetzt ganz (Ton, Ziel).
-3. PLAKETTE: Lesen in Instanzen gesperrt? (betrifft nur Leuchten); CVar je Figur oder Konto (Verdacht, zu messen).
-4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
+1. Bei "0.9.100 ANGENOMMEN": prom.sh 0.9.100 (vorher git status sauber! prom.sh bricht bei ungestageten Änderungen vor dem Push ab).
+2. Upload nach 0.9.100: Zeile FENSTER (zurückgelesen = gesetzt? gekürzt? Höhe) -> Ursache BS-PROT-LEER belegen; Zeile PLAKETTE "automatisch
+   eingeschaltet … nachher 1" (Supervisor trägt nach); LEISTUNG (Speicher im längsten Rahmen), PLAKETTE im Gruppenkampf (Leuchten lesbar?).
+3. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
-- Spieltest 0.9.99: Umschalt+V aus -> /reload -> Plaketten von selbst an? Upload.
+- Spieltest 0.9.100: /bsen protokoll öffnen (zweimal) -> Text drin? Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
