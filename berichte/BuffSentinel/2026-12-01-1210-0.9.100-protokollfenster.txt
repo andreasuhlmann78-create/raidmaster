@@ -1,0 +1,24 @@
+BuffSentinel 0.9.100 – BS-PROT-LEER (Befund MITTEL 01.12. 11:05: /bsen protokoll leer) – umgesetzt, zur Prüfung
+Dazu: 0.9.99 nach Freigabe 11:33 nach download/ befördert (md5 18844383…).
+
+Was belegt ist:
+- Der Text selbst ist in Ordnung: Upload 12:04 (Laptop), diagExport = 40 687 Bytes, 326 Zeilen, gültiges UTF-8, keine "|"-Steuerfolgen (die zwei
+  "|" gehören nur zum Export-Präfix), keine Nullbytes. Ein kaputtes Zeichen als Ursache ist damit ausgeschlossen.
+- Das Fenster ist Selftest:ShowReport (dasselbe wie der Testroutinen-Bericht): mehrzeiliges EditBox als Bildlauf-Kind, Breite 590, KEINE Höhe gesetzt,
+  Text gesetzt, BEVOR das Fenster gezeigt wird.
+- Seit 0.9.97 sind Protokollzeilen bis 600 statt 300 Zeichen lang -> der Text ist deutlich länger geworden. Zeitlich passt das zu "leer" ab 0.9.98/99.
+Verdacht, zu messen (nicht belegt, Darstellung im Client kann ich nicht nachbauen): das Textfeld nimmt den langen Text nicht an bzw. zeichnet ihn
+mit Höhe 0 nicht. Deshalb belegt 0.9.100 es selbst:
+Umgesetzt:
+a) Fenster zuerst zeigen, dann Text setzen; Textfeld hat eine Starthöhe (340), danach UpdateScrollChildRect und Bildlauf nach oben.
+b) BS.FillReport: Text setzen und mit GetText zurücklesen. Kommt nichts an (0 Zeichen), wird an der letzten Zeilengrenze auf 16 000 Zeichen gekürzt
+   (nie mitten in einem Zeichen) + Hinweis "(Der Text war zu lang … Das ganze Protokoll geht mit dem Upload mit.)" und erneut gesetzt.
+c) Jedes Öffnen schreibt die Zeile FENSTER: "Fenster „<Titel>“: Text n Zeichen, zurückgelesen m, Höhe h[ · nicht angenommen, gekürzt auf k Zeichen,
+   zurückgelesen j]". Damit zeigt der nächste Upload, ob der Client den Text annimmt (m = n), ob gekürzt werden musste, und die Höhe.
+   (Nicht während der Testroutine.)
+Spieltest: /bsen protokoll öffnen (gern zweimal) -> steht Text drin? Dann Upload (Zeile FENSTER).
+Tests: T294 neu (echtes Fenster mit echtem Protokoll zweimal: zurückgelesen = gesetzt oder gekürzt mit Inhalt – im Spiel der rote Fall bei leerem Feld;
+Textfeld nimmt nur kurze Texte: gekürzt an Zeilengrenze + Hinweis; kurzer Text ungekürzt; Textfeld nimmt nichts: got 0/got2 0 erkannt).
+Gegenproben rot: Ersatz weg, Kürzung nicht an Zeilengrenze, Rücklesen durch Länge ersetzt.
+Nachbau-Nachbildung (offline/mock_wow.lua): SetText/GetText merken jetzt den Text (vorher GetText immer "").
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.100.BuffSentinel.zip: OK. md5 cec952cc…
