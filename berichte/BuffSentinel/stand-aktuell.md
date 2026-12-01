@@ -1,6 +1,6 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 01.12.2026 09:01 · Version 0.9.99 (Testversion in announce/, wartet auf Annahme)
+## Stand 01.12.2026 10:56 · Version 0.9.99 (Testversion, Code angenommen 09:16, download/ erst nach Spieltest)
 download/ = 0.9.97. 0.9.98 angenommen, aber wegen Befund HOCH (Plaketten im Spiel nicht an) NICHT befördert. 0.9.99 = Korrektur: jede
 PLAKETTE-Zeile belegt den Ausgang + Liste der Einstellungen nameplate+friend, Ersatzname nameplateShowFriendlyPlayers, Rücklesen.
 
@@ -8,7 +8,8 @@ PLAKETTE-Zeile belegt den Ausgang + Liste der Einstellungen nameplate+friend, Er
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "0.9.99 ANGENOMMEN": prom.sh 0.9.99, Stand. Upload danach: Zeile PLAKETTE lesen (welche Einstellung, Ausgang) -> Ursache belegen.
+1. Ursache belegt (Upload 09:58): Forever hat nameplateShowFriends NICHT, sondern nameplateShowFriendlyPlayers. Nach Spieltest
+   (Zeile "automatisch eingeschaltet … nachher 1") prom.sh 0.9.99.
 2. Upload mit 0.9.97/98 auswerten: LEISTUNG (Speicher im längsten Rahmen negativ? = Speicherbereinigung), Vorrat im Kampf; PLAKETTE
    (draussen/Instanz, lesbar/gesperrt, Freundes-Einstellung); ZAEHLER jetzt ganz (Ton, Ziel).
 3. PLAKETTE: Lesen in Instanzen gesperrt? (betrifft nur Leuchten); CVar je Figur oder Konto (Verdacht, zu messen).
