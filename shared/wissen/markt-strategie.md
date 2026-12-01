@@ -205,6 +205,12 @@ AHledger-Methode unbelegt (API: sales.method -> Glossar; windowDays 7, coveredHo
    je Item mit ≥ 3 Tagen eigener Messung).
 4. Unabhängige Gegenprobe (Supervisor): 5 Waren (2589, 2592, 4338, 10940, 11083) aus zwei Vollscans im Abstand ≤ 1 Std. – Mengenabgang aus langer
    Restzeit = Obergrenze Verkauf – gegen beide Zahlen halten.
+   SCHRITT 2 ERLEDIGT 01.12. 09:35 (Glossar https://ahledger.com/glossary, "Auction house sales speed", gelesen im Laptop-Browser): AHledger zählt Stück,
+   die VOR Ablauf aus dem AH verschwinden, aus Vollscans im Abstand 20–60 Min.; als verkauft nur, wenn in den 2 folgenden Scans weg, nicht abgelaufen
+   sein konnte, nichts Billigeres derselben Ware liegen blieb und kein neues Angebot gleich/billiger kam (Umstellen). Verkauf/Abbruch nicht
+   unterscheidbar -> "Schätzung", laut AHledger eher zu tief. Fenster 7 Tage (14 bei wenig Scans).
+   VERDACHT, ZU MESSEN: AHS misst aus viel selteneren eigenen Vollscans (Stunden auseinander) und multipliziert mit Abbruch-Faktor 0,44 -> Angebote,
+   die zwischen zwei eigenen Scans kommen und gehen, sieht AHS nie -> eigener Wert eher zu TIEF. Das würde einen Teil des Faktors 15 erklären.
 5. 3 Tage nach Schritt 1 auswerten; Ergebnis hier unter "GEMESSEN" mit Zahlen. Bis dahin gilt: AHledger-Absatz nur Anzeige "(geschätzt)", nie Entscheid.
 
 - **M1:** Gibt es in WoW Forever `C_AuctionHouse.ReplicateItems` / `GetNumReplicateItems` / `GetReplicateItemInfo`?
