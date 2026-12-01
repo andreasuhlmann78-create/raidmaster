@@ -1,0 +1,24 @@
+AHSentinel 0.65.494 – Nacht-Hinweis 21:58 Punkt 1 (Hinweise NIEDRIG): AHS-CSV30, s6_batch sprachneutral; wReason-Kommentar NICHT geändert – umgesetzt, zur Prüfung
+Zeit 22:38 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua gleich wie 0.65.493 (cmp). Nur AHAnalyzerPro.lua + 10 Locales (+TOC/CHANGELOG).
+
+1) AHS-CSV30 (Hinweis NIEDRIG: Trend_30T_% in 399 von 399 Zeilen leer, Verlauf 27 Tage): A:BuildCSV schreibt ohne 30-Tage-Trend, wenn der älteste
+   Preis des Items jünger als 30 Tage ist, "unter 30 Tage Verlauf (n)" (n = Tage seit dem ältesten Preis, 10 Sprachen); mit längerem Verlauf wie
+   bisher Zahl bzw. leer (z. B. kein Vergleichspreis). Weiter 13 Felder; Zahlen bleiben Text ("%.0f", CF3). T988 (Testroutine) unverändert grün
+   (Test-Items ohne Verlauf -> leer).
+2) s6_batch sprachneutral (Hinweis NIEDRIG 30.11. 05:50): Texte über A.L ("Trotzdem einstellen", "Serie beendet: …", "Warnschutz", "über dem
+   günstigsten Angebot", Item-Name über A:GetItemName) statt deutscher Literale; run_all.sh neu: s6_batch SIM_LOCALE=enUS und SIM_LEGACY=1 SIM_LOCALE=enUS.
+   Ergebnis: deDE 10/10, enUS 10/10, altes AH 11/11, altes AH enUS 11/11.
+3) Kommentar wReason "g" (Sniper.lua:3082, Hinweis NIEDRIG): NICHT geändert. Sniper.lua fällt unter SN-SCHUTZ (nur mit Freigabe, je Version
+   höchstens eine Sniper-Änderung mit Vergleich s366/s345/s360/s381/s388); der Versuch, nur den Kommentar zu ändern, wurde von der Umgebung
+   gesperrt. Supervisor 22:30: NICHT freigegeben, SN-SCHUTZ bleibt (Frage an den Nutzer morgen 06:15) – unverändert gelassen, dann als einzige Sniper-Änderung einer eigenen Version mit dem Vergleich.
+   Vorgeschlagener Text: "Wechsel über PromoteHit (am längsten nicht vorne, Gleichstand: grösster Abstand – SN-ROT3 a)".
+4) TESTS: s426_csv_trend30 (neu, 5/5): Item mit ältestem Preis vor 10 Tagen -> "unter 30 Tage Verlauf (10)"; Item mit 40 Tagen -> kein Grund-Text.
+   Gegenprobe 0.65.493 ROT (Feld leer).
+   - FULL=1 allein auf der Kopie 0.65.494: 546/546 bestanden (543 + s426 + s6_batch enUS/altes AH enUS).
+   - addon_check: "AHSentinel-0.65.494.zip: OK".
+   - md5 AHSentinel-0.65.494.zip = 87da387770dc84e496b42fdeb9aa73be (113 Dateien).
+5) Nacht-Hinweis Punkt 2 (AH-KALT Bild 2 vorsorglich messen, Nachbau mit Spieldaten 12:04, UI_REAL): Reiter "buy" bauen 14,3 ms (Fenster 1,6,
+   Anzeigen 5,5), Reiter "overview" 2,5 ms. Über 12 ms -> Einkauf-Reiter wird in 0.65.495 in sich geteilt (eigener Bericht).
