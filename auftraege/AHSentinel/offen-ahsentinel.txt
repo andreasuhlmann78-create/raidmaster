@@ -8907,3 +8907,21 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     "Fenster > Preisverlauf: 46". Mit AH offen 8 / 164 von 164. Unterschied AH offen/zu erklären (andere Ansichten oder andere Daten?). Einzelstellen
     weiter aus UI-CLEAN-Zeilen (/ahs protokoll) beim Nutzer angefragt. AUFTRAG AHS-T750d MITTEL (nach SN-ROT3-Version): alle 28 + 8 Stellen beheben
     (UTF-8-Breite prüfen, Prüfregel E 30.11.), 156 von 156 prüfbar machen, Ziel 0 Befunde in beiden Zuständen.
+
+>>> UI-CLEAN-STELLEN DA (Protokoll 07:44, berichte/Supervisor/2026-12-01-0744-protokoll-ui-clean-0.65.475.txt) – Supervisor 07:50. Gehört zu AHS-T750d.
+    Die 8 (AH offen) und 28 (AH zu) Befunde sind nur 4 verschiedene Stellen, je Aussehen/Grösse wiederholt:
+    S1 (nur AH zu, 16x) Markt-Tabelle (marketview > table > Button, Platz 120 px, Text 229 px): 'unplausibel: Gewinn > 300 % – Daten prüfen' – Zahl im
+       gekürzten Teil. Kurzer Zellentext (z. B. "unplausibel") + voller Satz im Tooltip.
+    S2 (nur AH zu, 8x) Kopfzeile Markt/Heute/Detail (marketview, Platz 636/640 px, Text 880 px): '10 Vorschläge, zusammen ca. 7g 50s 73c'.
+       VERDACHT, ZU MESSEN (Prüfregel E 30.11.): 880 px für ~40 Zeichen + 3 Münzsymbole ist unplausibel – Breitenmessung mit Münz-Texturen (|T…|t) bzw.
+       verstecktem Rest im String prüfen, bevor gekürzt wird.
+    S3 (beide, 4x) Markt > Mein Lager Detail (Platz 284 px, Text 299 px): 'Du (30 Tage): 2 verkauft · Quote 2/2 · Einkauf Ø 4g…' – Zeile umbrechen
+       oder Detailfeld breiter.
+    S4 (beide, 4x) Buchhaltung > Entzaubern Zahlen-Spalte (Platz 118 px, Text 120 px): '1155 (105g 9s 36c)' – Spalte +4 px oder ohne Kupfer.
+    Warum S1/S2 nur bei AH zu: Spielzustand (andere Daten in Heute/Markt ohne AH?) im Bericht belegen.
+    BELEG für AHS-T126c: bei jedem Laden "LANGSAM Hintergrund-Aufgabe cache:warm · längster Schritt 17–19 ms bis Names.lua:233" (07:24, 07:32, 07:43) –
+       derselbe Ort wie T126 "names 15,2 ms". Unabhängig vom Spielzustand (3 von 3 Ladevorgängen) -> Befund, nicht Zufall.
+    ABSATZ-UNPLAUSIBEL HOCHGESTUFT auf MITTEL: Item 3465 "gemessen" 22'568/Tag (07:22, 07:24) -> 51'154/Tag (07:32, 07:43) innerhalb 10 Min. ohne neuen
+       Vollscan; Liste der "gemessen"-Ausreisser von 13 auf 37 Items gewachsen (u. a. 4359 1'632 -> 3'699, 279968 1'292 -> 2'929, 274964 1'926 -> 4'366).
+       Gemessener Absatz darf sich ohne neue Scandaten nicht verdoppeln -> Ursache in der Absatz-Rechnung (Zeitbasis/Division?) belegen. Eigener Auftrag
+       AHS-ABS-PL1, nach SN-ROT3-Version.
