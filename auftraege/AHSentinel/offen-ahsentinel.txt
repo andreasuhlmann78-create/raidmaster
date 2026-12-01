@@ -8969,3 +8969,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     T750b weiterhin "im Client" (Beste Rezepte nicht geprüft), T750 24 abgeschnitten (+155 gekürzt mit Tooltip), Ansichten u. a. "Preisverlauf: 25 ·
     Kaufen > S…". Beim Nutzer nachgefragt, ob das Berufsfenster während des ganzen Laufs offen war. Falls ja: Erkennung "Berufsfenster offen" in T750b
     prüfen (Befund). Befundzahl schwankt je Lauf (8/28/20/24) – hängt an den angezeigten Daten; T750d soll mit festen Beispieldaten prüfbar sein.
+
+>>> T750b URSACHE GEKLÄRT (Supervisor 08:50; testroutine ui 08:43 mit offenem Schneiderei-Fenster, Bild des Nutzers 08:43:44 zeigt Berufsfenster offen,
+    berichte/Supervisor/2026-12-01-0843-testroutine-ui-schneiderei-0.65.476.txt): "Beste Rezepte / Gewinn am Berufsfenster" bleibt "im Client", weil AHS
+    sein Gewinn-Fenster laut Entscheid 15.11. 19:29 NUR zeigt, wenn ProfessionSentinel NICHT installiert ist – beim Nutzer ist PS installiert (Bild:
+    PS-Rangliste am Berufsfenster). Kein Fehler der Anzeige.
+    AUFTRAG AHS-T750e NIEDRIG: T750b soll diesen Zustand erkennen und die Ansicht als "übersprungen – ProfessionSentinel zeigt die Liste (Entscheid
+    15.11.)" melden statt "im Client prüfen" (sonst bleibt der Punkt für PS-Nutzer ewig offen). Prüfung der AHS-Ansicht nur im Nachbau ohne PS.
+    Dieser Lauf: 21 abgeschnitten, grösste Ansicht "Kaufen > Schnäppchen: 18" (neu gegenüber vorher) -> in AHS-T750d mit aufnehmen.
