@@ -1,0 +1,29 @@
+AHSentinel 0.65.485 – AHS-VS-MESS1 + AHS-T126e (Endaufruf) + Zeitgeber-Stelle (VS-HALT1 Rest) – umgesetzt, zur Prüfung
+Zeit 15:59 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.484 (cmp).
+
+1) AHS-VS-MESS1 (vollscan:boden 32/21/20 ms, "längster Schritt 32 ms bei 4096")
+   Ursache (Code): VS:MeasureFloor verdoppelte die Schrittgrösse nach jedem kurzen Schritt (bis 65536 KB) und halbierte nur nach einem zu
+   langen – bei ~700 MB Lua-Speicher entstehen so immer wieder Schritte von 4096 KB = 20–32 ms.
+   Jetzt: höchstens FLOOR_K_MAX = 512 KB je Schritt; nach einem zu langen Schritt (> 4 ms) wächst die Grösse in dieser Messung nicht mehr.
+   Die Zeile nennt "über 16 ms n". Grenze (Verdacht, zu messen): die unteilbare Endphase einer Bereinigungs-Runde bleibt ein Schritt –
+   ob sie im Spiel unter 16 ms bleibt, zeigt die neue Zahl. Nur Entwicklermodus/Testroutine (wie bisher, VS:FloorWanted).
+2) AHS-T126e – "ausgelöst von [tail call]: ?" im Spiel
+   Names.lua Caller(): Stufen mit "tail call" oder ohne Datei werden übersprungen (bis Stufe 10), dazu "[Aufgabe]" (Name der laufenden
+   Hintergrund-Aufgabe, nur wenn wirklich eine läuft). Damit nennt die Zeile mindestens die Aufgabe.
+3) VS-HALT1 Rest – "Zeitgeber (Stelle nicht gemerkt) 42/43 ms" im Nachlauf
+   Ursache (Code): die Stelle einer Hülle wird nur beim Laden gemerkt (DefAt nur ohne A.db, wegen 0,15 ms je Hülle) – Zeitgeber, die nach
+   dem Scan angelegt werden, haben keine. Jetzt auch während einer Vollscan-Messung (A.frameOwn) – genau dort wird sie gebraucht.
+4) TESTS (ahanalyzerpro)
+   - s413_vs_mess1_boden (neu, 6): Testnaht floorStep (1 ms bis 1024 KB, darüber 30 ms): 0.65.485 grösste Schrittgrösse 512, 0 Schritte
+     über 16 ms; Gegenprobe 0.65.484: bis 2048 KB, 148 Schritte à 30 ms -> ROT.
+   - s414_t126e_endaufruf (neu, 7): Aufruf über zwei Endaufrufe in Aufgabe "t126e-test" -> Zeile mit "[t126e-test]", Datei:Zeile, ohne
+     "tail call". Gegenprobe 0.65.484 ROT (3).
+   - s415_zeitgeber_stelle (neu, 5): Zeitgeber während der Messung angelegt, 20 ms -> Stelle "Testmodul.lua:123" (debugstack-Naht).
+     Gegenprobe 0.65.484 ROT (Stelle fehlt, Nachbau fiel auf debug.getinfo zurück).
+   FULL 0.65.485 (Kopie /tmp/claude-0/ahs485, allein): 532 von 533 PASS; rot nur s261 (17 ms, bekannte 16-ms-Grenze, wackelt auch auf 0.65.481–0.65.484).
+   addon_check: OK.
+   Zip AHSentinel-0.65.485.zip md5 26a034a7f7293d407618b90400d1be4f (113 Dateien).
+5) ZUR KENNTNIS: "fullscan Schritt 20 ms bis Vollscan.lua:1965 (+4 MB)" (Scan 14:52) – noch nicht angefasst (T126d-Familie, nächster Schritt).
