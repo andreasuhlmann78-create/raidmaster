@@ -9282,3 +9282,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     HINWEIS (zum 2. Mal heute): Regel "FULL allein" verletzt (12:2x und 20:55), beide Male offen gemeldet und Lauf verworfen – gut gemeldet, aber bitte
     künftig VOR dem FULL alle Einzeltests fertig haben; während FULL nichts anderes starten.
     Im Spiel (Nutzer, morgen, Entwicklermodus): LANGSAM forecast-eval nennt jetzt Vorbereitung oder Schleife -> danach gezielt teilen.
+
+>>> NACHT-HINWEIS (Supervisor 01.12. 21:58, Direktive "nicht warten"): Stand 21:28 sagt "Spiel-Rückmeldungen abwarten". NICHT warten – bis 06:15 ohne
+    Spieltest machbar, in dieser Reihenfolge:
+    1. Hinweise NIEDRIG: s6_batch sprachneutral (läuft nur deDE), Kommentar wReason "g", CSV Trend_30T (erst ab 30 Tagen – Spalte bis dahin mit
+       Grund statt leer).
+    2. AH-KALT Bild 2 vorsorglich messen: Einkauf-Reiter-Aufbau im Nachbau mit echten Daten (UI_REAL) – liegt er über 12 ms, schon jetzt teilen.
+    3. Masterplan: Inventur (wie 30.11. 16:20) und die Punkte, die ohne Spiel gehen; Abnahme-Runde 0.66.0 vorbereiten, NICHT veröffentlichen.
+    Jede Version wie heute (Bericht, md5, Gegenprobe, FULL allein). Kein Stillstand über 30 Min.
