@@ -9052,3 +9052,23 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     ah 42 / haendler 18 -> ah 2 / de 1 / haendler 57 und Markt-Reiter Flippen 11 -> 0, Heute 10 -> 8. Code 479->480 berührt das nicht (diff selbst:
     nur Anzeige S1–S4). Verdacht: hängt am Zustand AH offen/zu oder am Preisalter. Im nächsten Bericht kurz belegen, woran "bester Weg ah" hängt –
     wenn am AH-Zustand: ist das gewollt (Lohnt-bis sollte nicht vom offenen Fenster abhängen)?
+
+>>> BEFUND HOCH AHS-VS-HALT1 (Supervisor 11:45, Testroutine ui 0.65.480 11:41 nach Vollscan 11:40, berichte/Supervisor/2026-12-01-1141-testroutine-ui-vollscan-0.65.480.txt):
+    Vollscan-Messung "Preisverlauf+Neuaufbau: 11106 ms, längster Frame 1511 ms  FEHLER > 1 s" – Spiel steht 1,5 s still.
+    "eigene Arbeit Ø 2.7 ms (höchstens 1170)" -> mindestens 1170 ms davon ist AHS selbst (keine reine Bereinigung). Dazu "längste eigene Lese-Portion
+    20.3 ms (Ziel ≤ 8)". Vorheriger Scan (233'250 Auktionen) im selben Schritt: längster Frame 62 ms, Lese-Portion 1,7 ms.
+    Unterschied: 243'831 Auktionen (+4,5 %), 27 Bereinigungen (vorher 0), Speicher-Start 571 MB statt 663 MB, PD7 333'854 Zeilen.
+    Ursache belegen, nicht raten: welcher Aufruf hält 1,17 s am Stück (Schritt "bis Datei:Zeile" wie bei LANGSAM)? Verdacht, zu messen: ein Teil von
+    Preisverlauf/Neuaufbau ohne Pause, der erst über einer Grösse greift (Zeilen PD7, Items) – oder eine Bereinigung, die der eigenen Arbeit zugerechnet wird.
+    Nachbau mit den Spieldaten des nächsten Uploads (nach 2. Vollscan). Test, der > 1 s rot meldet. Gegenprobe. VOR allem anderen (vor ABS-PL2).
+    SN-SCHUTZ beachten (nur Vollscan-Teil ändern).
+
+>>> BEFUND MITTEL AHS-T750f (gleiche Datei): T750 bei AH zu wieder ROT, 15 "abgeschnitten" (+101 gekürzt mit Tooltip): je Ansicht
+    "Fenster > Preisverlauf: 20 · Markt > Markt > Flippen: 20 · Verkaufen > Einstellen: 12 ·…" (Zeile im Spiel bei ~180 Zeichen abgeschnitten).
+    11:32 (0 Befunde) hatte Flippen 0 Zeilen – jetzt nach frischem Vollscan 20 Zeilen: die Stellen zeigen sich erst mit echten Zeilen.
+    s404 um Flippen/Preisverlauf/Einstellen mit gefüllten Zeilen erweitern; die volle Liste der 15 steht in /ahs protokoll (UI-CLEAN-Zeilen) –
+    Supervisor fordert sie beim Nutzer an.
+    T750b am Briefkasten: jetzt kein "im Client" mehr, nur PS-Skip -> Post-Knöpfe ohne Befund.
+
+>>> NACHTRAG AHS-LOHNT1 (11:45): nach frischem Vollscan wieder "bester Weg ah 43 / de 1 / haendler 16", Flippen 20, Heute 5. Hängt also an den Daten
+    (Preisalter/Vollscan), nicht an der Version. Frage bleibt NIEDRIG: soll Lohnt-bis bei 1,7 Std. alten Preisen auf "haendler" kippen (42 -> 2)?
