@@ -1,0 +1,14 @@
+BERICHT AHSentinel – Gesamtlauf nach den Test-Erweiterungen der Nacht · 01.12.2026 03:00
+Projekt-Sitzung AHSentinel. Nur Tests (ahanalyzerpro bis c07f189), kein Addon-Code. SN-SCHUTZ: berührt NEIN.
+
+FULL=1 run_all.sh auf 0.65.473 (md5 der Zip 811f9cd9d4fc6484659c1bc1111732b1): 508 Läufe, 508 PASS, 0 rot.
+Der erste Lauf um 02:10 brach durch einen Neustart der Arbeitsumgebung ab. Dieser Lauf wurde neu gestartet.
+Neu seit dem Bericht 22:33 (499/499):
+- Läufe im alten AH (#altesAH): 20
+  - neu: sniper_commodity, s398_alt_seitenweise, s207_post_block, s65_post_item_error, s6_batch, s215_ws_paths
+- s399_en_keine_deutschen_reste@enUS (Reiter, Chat, 198 feste Tooltips, Tooltips beim Überfahren)
+  Gegenprobe: entfernte englische Übersetzung "Einstellen" -> rot.
+Einzelheiten und Befunde: Messbericht 2026-11-30-2041-messung-altes-ah.txt mit Nachträgen.
+- offen beim Supervisor: HINWEIS NIEDRIG "Serie im alten AH: angebrochener Stapel ohne eigenen Satz"
+- zurückgezogen: Befund W2-E "1c" (war 9s/1s)
+Umgesetzt (nur Tests), zur Prüfung.
