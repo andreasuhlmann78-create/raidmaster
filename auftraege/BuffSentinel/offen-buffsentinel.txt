@@ -1265,3 +1265,9 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Restlücke (zur Kenntnis): liest GetText den vollen Text zurück, das Feld zeichnet ihn aber trotzdem nicht, greift die Kürzung nicht – dann
     zeigt die Zeile FENSTER (Höhe) den Fall; im Spieltest darauf achten.
     0.9.99 in download/ geprüft (BuffSentinel-0.9.99.zip vorhanden). Spieltest: /bsen protokoll zweimal öffnen -> Text sichtbar? + Zeile FENSTER im Upload.
+
+>>> SPIELTEST 0.9.100 (Bild Nutzer 13:24, Version laut Nutzer richtig) – Supervisor 13:26: BS-PROT-LEER NICHT BEHOBEN.
+    Fenster "/bsen protokoll" weiterhin leer, nur Schreibmarke oben links im Textfeld sichtbar (Feld hat Fokus, zeigt aber keinen Text).
+    Genau die Restlücke aus der Abnahme: entweder GetText liefert den Text zurück (dann griff die Kürzung nicht) oder Höhe/Breite falsch.
+    Zeile FENSTER aus dem nächsten Upload belegt, welcher Fall (Supervisor liest sie nach). Bis dahin nichts raten.
+    Vergleich: das Testroutinen-Fenster derselben Funktion (ShowReport) zeigt Text? – im Bericht beantworten (Nachbau kann das nicht).
