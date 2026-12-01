@@ -105,6 +105,7 @@ dann Messauftrag statt Regel.
   ergänzen (Abschnitt E), damit er nicht wieder durchrutscht.
 
 ## E. Prüfregeln aus Fehlern (fortlaufend)
+- 01.12.2026 (Nachtrag W2-E 04:08, falsch "Forever verlangt ohnehin 1s"): Bevor eine Spielregel als geltend in einen Auftrag geht, in wirtschaft-forever.md prüfen, ob dort ein offenes "nachmessen"/"angekündigt" steht, und die Messfelder der Addons in den Spieldaten lesen (z. B. AHS db.minDeposit). Angekündigte Regeländerungen nach dem Datum aktiv nachmessen, nicht liegen lassen.
 - 23.11. Lua-Fehler "Märkte vereinen" (G2) lief seit 21.11. 34× im Protokoll, ohne dass eine Prüfung ihn meldete. REGEL: bei JEDER Prüfung
   alle FEHLER-Zeilen aller Diagnosen seit der letzten geprüften Version zählen (grep " FEHLER "), jede Art einem Auftrag zuordnen.
   Testdaten müssen die echte Form der Daten haben (hier lastOwnScan = Tabelle, nicht Zahl) – im Bericht prüfen, womit getestet wurde.

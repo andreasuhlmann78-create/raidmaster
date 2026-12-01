@@ -8816,3 +8816,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       gelesen, sinnvoll; SN-SCHUTZ-Zahlen gleich, s393 grün. FREIGABE bleibt an die Spielzeile SNIPER-WECHSEL gebunden (Entscheid 19:02/19:03).
     - Hinweis NIEDRIG Serie (angebrochener Stapel ohne eigenen Satz): als AHS-SER2 NIEDRIG aufnehmen.
     Bis 06:15: AHS-W2E2 (niedrig) bauen, dann AHS-SER2; Sniper unverändert.
+
+>>> ABNAHME 0.65.474 (AHS-W2E2) – Supervisor 01.12.2026 05:20: ANGENOMMEN.
+    Geprüft selbst: addon_check OK (0 WARNUNG, kein FEHLER); md5 Zip c42968d50b66f44bc0546282a7c73cc3 = Bericht; GitHub-Release v0.65.474 = Zip
+    (diff -rq leer); diff 473->474 nur Seller.lua (FEE_ASK_MIN=100, Rückgabe nil unter 1s, nil-sicher nach bestehender Prüfung), UI_Main, Locales,
+    TestRoutine, TOC, CHANGELOG. SN-SCHUTZ: Sniper.lua/UI_Sniper.lua/Watcher.lua/UI_Watcher.lua byte-gleich 0.65.473.
+    Nachbau selbst: s400 PASS 7/7 (Gegenprobe 0.65.473 rot: 1c-Fall fragt), s47 PASS 10/10, s366 PASS, s345 PASS, s360 PASS.
+    BEFUND DES SUPERVISORS WAR FALSCH (AHS hat recht, belegt): "Forever verlangt ohnehin 1s" (Nachtrag 04:08) ist seit der Wartung 17./18.11.
+    überholt; Spieldaten 30.11. 08:04 UND 18:33 db.minDeposit = 1. wirtschaft-forever.md nachgeführt, Prüfregel E 01.12. ergänzt.
+    CF-Antwort darf ab Veröffentlichung auf CurseForge "more than 10 % and at least 1s" sagen. download/ wie üblich (CF 18:00).
+    Offen bei AHS: AHS-SER2 (NIEDRIG). SN-ROT3 (a) weiter erst nach Spielzeile SNIPER-WECHSEL – neue Versionsnummer dafür (nicht mehr 474).
