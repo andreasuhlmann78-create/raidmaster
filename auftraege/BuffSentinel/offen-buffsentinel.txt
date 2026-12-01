@@ -1324,3 +1324,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     - T162 hängt an T286.
     DOWNLOAD: 0.9.101 FREI für download/ (Protokollfenster im Spiel behoben, kein neuer HOCH-Befund; T286/T88 bestanden schon vorher).
     Reihenfolge: BS-PROT-INHALT -> T286 -> T88.
+
+>>> ABNAHME 0.9.102 (BS-PROT-INHALT, T286, T88) – Supervisor 01.12.2026 17:24: ANGENOMMEN (Code), Testversion – download/ nach Spieltest.
+    md5 3141517b12f0053845a910a2ca119e25 = Bericht. addon_check OK. diff 0.9.101->0.9.102: Core, Diag, Locales, SelfTest, TOC, CHANGELOG.
+    T29-Beleg aus dem Upload nachgereicht ("Buffleiste sichtbar (gewollt) 1 · neue Fehler 0") – Pflicht erfüllt.
+    BS-PROT-INHALT: eigener Fehler offen benannt; Fenster-Form (BS-M1 nur Zusammenfassung, Diagnose ≤ 2'500 Bytes, dann neueste Einträge) – richtig.
+    T286: Rundungsrest im Client (14.000000953674) aus den Ist-Werten belegt – Test rundet auf 1/100 px, am Addon nichts falsch. Angenommen.
+    T88: leerer Realm in Forever belegt (Upload 3 Profile ohne Realm) – Test an InitDB-Schlüssel angeglichen + Teilprüfung leerer Realm. Angenommen.
+    Spieltest (Nutzer): /bsen protokoll -> oben die neuesten Einträge; /bsen testroutine -> T286/T88/T162 grün.

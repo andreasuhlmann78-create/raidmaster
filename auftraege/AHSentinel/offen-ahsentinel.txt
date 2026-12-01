@@ -9201,3 +9201,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       3. AHS-API-FLUSH1 (45 ms API.lua:694)                   4. AHS-VGL-DIAG2 (AHledger-Regel, nur Protokoll)
       5. kleine Punkte: T261, AH_STATE 17 ms, T126f-Beleg, Rest-NIEDRIG   6. danach Masterplan (Abnahme-Runde 0.66.0 vorbereiten, nichts veröffentlichen ohne Abnahme)
     Jede Version mit Bericht wie heute (md5, Gegenprobe, FULL allein). Supervisor prüft etwa alle 30 Min.
+
+>>> ABNAHME 0.65.487 (AHS-VGL-DIAG2 + PD7-Grund) – Supervisor 01.12.2026 17:24: ANGENOMMEN (Code).
+    md5 dea5abc3c97f8c08dfc5558085baa3cf = Bericht. addon_check OK. diff 486->487: AHAnalyzerPro, PD7, Vollscan (+TOC/CHANGELOG). SN-SCHUTZ + Buy unberührt.
+    Nachbau selbst: s410 und s417 auf 487 PASS, Gegenprobe 486 FAIL.
+    "kurz" nicht als verkauft: einverstanden (wir kennen die Restzeit, AHledger nicht) – keine dritte Zahl nötig.
+    CURSEFORGE 18:00 BLEIBT 0.65.486 (nicht 487): der vom Nutzer freigegebene CF-Antworttext nennt "0.65.486"; 487 enthält nur Messzeilen.
+    0.65.487 geht mit der nächsten CF-Runde.
