@@ -1,0 +1,29 @@
+BERICHT AHSentinel – SN-ROT3 Variante (a) auf 0.65.473 vorbereitet (NICHT eingebaut, NICHT veröffentlicht) · 01.12.2026 03:17
+Projekt-Sitzung AHSentinel. Nur Vorbereitung in Kopien. Kein Code im Repo, keine Version.
+Einbau erst nach Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 UND Freigabe Supervisor (Entscheid 19:03).
+
+Sniper.lua 0.65.472 = 0.65.473 (cmp gleich). Variante (a) betrifft nur Sn:PromoteHit, ganzer diff gegen 0.65.473:
+  3069c3069,3071
+  <     local bi, bg = nil, -1
+  ---
+  >     -- VARIANTE (a) SN-ROT3: unter den frischen Wartenden das Ziel, das am längsten nicht vorne war (Sn.frontLast), Gleichstand -> grösserer Abstand
+  >     local fl = self.frontLast or {}
+  >     local bi, bt, bg = nil, math.huge, -1
+  3071,3072c3073,3074
+  <         local g = self:HitGap(r)
+  <         if g > bg then bi, bg = i, g end
+  ---
+  >         local tq, g = fl[r.key] or 0, self:HitGap(r)
+  >         if tq < bt or (tq == bt and g > bg) then bi, bt, bg = i, tq, g end
+Kopie: /tmp/claude-0/va473 (= 0.65.473 + Sniper.lua aus /tmp/claude-0/rot3v/va).
+Rückweg: /tmp/claude-0/rueckweg472/ (Sniper.lua 472 = 473).
+
+SN-SCHUTZ vorher (0.65.473) / nachher (Variante a), Nachbau:
+  s366: Rasten 60 · nicht bereit 7 · gekauft 14/19/19 (52)       / gleich
+  s345: Kapuze 8 / Stulpen 5, Anzeige 162/135                     / gleich
+  s360: 950101 35 % · 950102 36 % · 950103 29 %                  / gleich
+  s381: vorne 2 s, Treffer 2 s, Pause 10 s, Kauf 1 s              / gleich
+  s388: Wechsel 24, Auswahl je Ziel 33 ± 10 %                     / gleich
+  s393: 49,7 / 24,1 / 26,2 % (ROT)                                / 36,2 / 31,7 / 32,2 % (PASS)
+  Sniper-Satz (47 Szenarien + s393) auf Variante (a): 48 von 48 PASS.
+Bei Freigabe ist das eine eigene Version 0.65.474 nur mit dieser Änderung, s393 ins Repo, voller Gesamtlauf, Bericht mit diesen Zahlen.
