@@ -1,12 +1,12 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-01 10:47 UTC
+Ausgewertet: 2026-12-01 11:18 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 01.12.2026 10:32 UTC | 0.65.480 | forever 1.60.1 (Interface 16001) | 7 | 0 | 0 | 1 | 0 |
+| AHSentinel | 01.12.2026 10:41 UTC | 0.65.480 | forever 1.60.1 (Interface 16001) | 6 | 1 | 1 | 0 | 0 |
 | BuffSentinel | 27.11.2026 21:08 UTC | 0.9.69 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 0 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 9574 |
 | LevelPilot | 28.11.2026 09:31 UTC | 3.13.34 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
@@ -18,14 +18,14 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 336 | `testberichte/diagnose/AHSentinel/0.65.480-a8a56ce0acff.txt` |
-| BuffSentinel | 307 | `testberichte/diagnose/BuffSentinel/0.9.99-eb23f8b7573e.txt` |
+| AHSentinel | 337 | `testberichte/diagnose/AHSentinel/0.65.481-1148d3d4c1c6.txt` |
+| BuffSentinel | 308 | `testberichte/diagnose/BuffSentinel/0.9.99-eb23f8b7573e.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 106 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 421 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 309 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
-| ProfessionSentinel | 391 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 363 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GuildSentinel | 422 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 310 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
+| ProfessionSentinel | 392 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 364 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
@@ -49,8 +49,9 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [FEHLER] T126 H – Scan-Auswertung in Portionen (ergebnis: mittlere der 3 längsten Portionen 9.4 ms (längste ohne Bereinigung 10.9 ms, höchstens 16) · act:report:all 11 ms (Schritt 3.5 ms bis Activity.lua:384, +72 KB), act:report:today 9 ms (Schritt 2.6 ms bis Activity.lua:384, +63 KB) in 552 Frames · über 8 ms: 2, davon mit Speicherbereinigung 0 · B… | erwartet: <= 8 ms, längste <= 16 ms)
 - [SKIP] T98 D – Server-Wege altes AH (grund: nur im alten Client (Classic Era, TBC))
 
-**Testlauf 0.65.480 · forever 1.60.1 (Interface 16001) · 01.12.2026 10:32 UTC** – OK 7 · FEHLER 0 · übersprungen 0 · im Client prüfen 1 · Sandbox OK
-- [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Post-Knöpfe am Briefkasten: nur am Briefkasten · Beste Rezepte / Gewinn am Beruf… (anleitung: Am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde))
+**Testlauf 0.65.480 · forever 1.60.1 (Interface 16001) · 01.12.2026 10:41 UTC** – OK 6 · FEHLER 1 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
+- [FEHLER] T750 U – UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht… (ergebnis: 15 Befunde · dazu 101 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 168 von 168 Ansichten) · je Art: abgeschnitten 15 · gekürzt (Tooltip) 101 · je Ansicht: Fenster > Preisverlauf: 20 · Markt > Markt > Flippen: 20 · Verkaufen > Einstellen: 12 ·… | erwartet: 0 Befunde · geprüft m von m)
+- [SKIP] T750b U – UI-CLEAN1 Ansichten mit Spielzustand (grund: Beste Rezepte / Gewinn am Berufsfenster: übersprungen – ProfessionSentinel zeigt die Liste (Entscheid 15.11.))
 
 ## BuffSentinel
 

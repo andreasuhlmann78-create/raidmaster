@@ -1,21 +1,32 @@
 {
- "ausgewertet": "2026-12-01T10:47:26Z",
+ "ausgewertet": "2026-12-01T11:18:47Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
-   "berichte": 186,
+   "berichte": 187,
    "letzter_test": {
-    "id": "AHSentinel-1796121257-589da5-1",
+    "id": "AHSentinel-1796121783-de50f3-1",
     "version": "0.65.480",
-    "time": 1796121159,
+    "time": 1796121672,
     "counts": {
-     "client": 1,
-     "fehler": 0,
-     "ok": 7,
-     "uebersprungen": 0
+     "client": 0,
+     "fehler": 1,
+     "ok": 6,
+     "uebersprungen": 1
     }
    },
-   "fehler_tests": [],
+   "fehler_tests": [
+    {
+     "addon": "AHSentinel",
+     "art": "test",
+     "version": "0.65.480",
+     "client": "forever 1.60.1 (Interface 16001)",
+     "id": "T750",
+     "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
+     "detail": "ergebnis: 15 Befunde · dazu 101 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 168 von 168 Ansichten) · je Art: abgeschnitten 15 · gekürzt (Tooltip) 101 · je Ansicht: Fenster > Preisverlauf: 20 · Markt > Markt > Flippen: 20 · Verkaufen > Einstellen: 12 ·… | erwartet: 0 Befunde · geprüft m von m",
+     "bericht": "AHSentinel-1796121783-de50f3-1"
+    }
+   ],
    "fehler_spiel": []
   },
   "BuffSentinel": {
@@ -249,6 +260,16 @@
  },
  "offen": [
   {
+   "addon": "AHSentinel",
+   "art": "test",
+   "version": "0.65.480",
+   "client": "forever 1.60.1 (Interface 16001)",
+   "id": "T750",
+   "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
+   "detail": "ergebnis: 15 Befunde · dazu 101 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 168 von 168 Ansichten) · je Art: abgeschnitten 15 · gekürzt (Tooltip) 101 · je Ansicht: Fenster > Preisverlauf: 20 · Markt > Markt > Flippen: 20 · Verkaufen > Einstellen: 12 ·… | erwartet: 0 Befunde · geprüft m von m",
+   "bericht": "AHSentinel-1796121783-de50f3-1"
+  },
+  {
    "addon": "GuildSentinel",
    "art": "spiel",
    "wo": "Lua",
@@ -379,11 +400,11 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 336,
-    "neueste": "testberichte/diagnose/AHSentinel/0.65.480-a8a56ce0acff.txt"
+    "anzahl": 337,
+    "neueste": "testberichte/diagnose/AHSentinel/0.65.481-1148d3d4c1c6.txt"
    },
    "BuffSentinel": {
-    "anzahl": 307,
+    "anzahl": 308,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.99-eb23f8b7573e.txt"
    },
    "GSMesstest": {
@@ -395,19 +416,19 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 421,
+    "anzahl": 422,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 309,
+    "anzahl": 310,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 391,
+    "anzahl": 392,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 363,
+    "anzahl": 364,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
