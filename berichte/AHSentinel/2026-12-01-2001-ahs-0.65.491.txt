@@ -1,0 +1,27 @@
+AHSentinel 0.65.491 – AHS-AHSTATE1 (kaltes Öffnen mit dem AH in Bildern) – umgesetzt, zur Prüfung
+Zeit 20:01 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.490 (cmp). Nur UI_Main.lua (+TOC/CHANGELOG).
+
+1) URSACHE (belegt aus den Ingametests, Hinweis NIEDRIG Supervisor 01.12.)
+   testberichte/diagnose/AHSentinel/0.65.480-…: "[11:32:30] AH-STATE erstes Öffnen der Sitzung · vorgebaut: nein · gesamt 27.2 ms · Fenster 25.9
+   (neu geöffnet, Reiter buy) · Reiter aufbauen/umhängen (buy) 15.3 · Reiter füllen (buy) 4.4 · Lücke in: Show 4.6" + "LANGSAM Empfänger
+   UI_Main.lua:5604 von AH_STATE · 27 ms"; ebenso 07:50 17 ms. AH 1 s nach /reload geöffnet -> Vorbau (ui:prebuild, PREBUILD_DELAY 2 s) noch nicht
+   gelaufen -> Fenster anlegen, Reiter bauen und anzeigen in EINEM Bild im Empfänger AH_STATE.
+2) ÄNDERUNG (UI_Main.lua)
+   UI:OnAHStateAuto: ist der Reiter, der beim Öffnen gezeigt wird (aktiver, sonst zuletzt benutzter, sonst erster), noch nicht gebaut
+   (UI:ColdTarget), öffnet UI:ColdOpen das Fenster in drei Bildern über C_Timer.After(0): (1) EnsureFrame, (2) Reiter bauen (verborgen, wie der
+   Vorbau), (3) UI:Show (nur noch umhängen + füllen). Abbruch, wenn inzwischen das AH zu ist, das Fenster von Hand geöffnet wurde oder ein Kampf
+   beginnt (AH zu erhöht coldSeq). Ein Fehler in einem Schritt bricht nicht ab (Schritt 3 öffnet wie bisher). Nicht in der Testroutine.
+   Protokoll "AH-KALT … · Fenster x ms · Reiter bauen y ms · Anzeigen z ms" (je Bild). Mit Vorbau: unverändert (ein Bild, 0,7–8 ms).
+   Erwartung im Spiel (Verdacht, zu messen): Bild 2 ≈ 15 ms (Reiter bauen, ein pcall – nicht weiter teilbar ohne den Reiter selbst zu teilen),
+   Bild 3 ≈ 9 ms. Ist Bild 2 über 16 ms: als nächster Schritt den Einkauf-Reiter in sich teilen.
+3) TESTS
+   - s421_ahstate1_kalt_geteilt (neu, 8/8): im AH-STATE-Bild weder Reiter gebaut noch Fenster gezeigt (AH-STATE gesamt 0,2 ms), nach wenigen
+     Bildern offen mit Reiter, AH-KALT "fertig", AH zu -> Fenster zu, AH auf+sofort zu -> bleibt zu. Gegenprobe 0.65.490 ROT, S421_ALT=1 ROT (3).
+   - s49_open_with_ah 12/12, s344_w1_prebuild 5/5 auf 0.65.491.
+   - FULL=1 allein auf der Kopie 0.65.491: 540/540 bestanden (539 + s421; mit altem AH, enUS und UI_REAL).
+   - addon_check: "AHSentinel-0.65.491.zip: OK".
+   - md5 AHSentinel-0.65.491.zip = f996447f7208efeed3d475a075044afd (113 Dateien).
+4) Im Spiel bitte: /reload, sofort (vor ~5 s) das AH öffnen -> /ahs protokoll: Zeile AH-KALT mit drei Zeiten; kein LANGSAM von AH_STATE.

@@ -1,19 +1,16 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 19:24 · Version 0.65.490 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.486
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.491 AHSTATE1 (= /tmp/claude-0/ahs491, s421 grün).
+## Stand 01.12.2026 20:01 · Version 0.65.491 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.486
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.492 (= /tmp/claude-0/ahs492).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
-- FULL=1 nur auf Kopie und ALLEIN (01.12. 12:2x einmal verletzt, Lauf verworfen). FULL 0.65.490: 539/539, mit 20+ Läufen im alten AH (#altesAH), enUS und UI_REAL (s404).
+- FULL=1 nur auf Kopie und ALLEIN (01.12. 12:2x einmal verletzt, Lauf verworfen). FULL 0.65.491: 540/540, mit 20+ Läufen im alten AH (#altesAH), enUS und UI_REAL (s404).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
-- 0.65.476 SN-ROT3 (a) ANGENOMMEN, FREI für download/ -> geplante Aufgabe 17:50 legt nach download/ (18:00).
-- ANGENOMMEN: 477, 478, 479, 480 (im Spiel: T126c, PL1, T750d belegt). CF 18:00: neueste angenommene.
-- ANGENOMMEN auch 0.65.481. Zur Prüfung: 0.65.482 VS-HALT1 (Item-Liste nach Scan async; Takt "1164 ms bis :221" belegt), ABBR1, T126d, T126e, LOHNT1.
-- ANGENOMMEN bis 0.65.489 (CF 18:00 hochgeladen: 0.65.486, Datei-ID 9951412). Zur Prüfung: 0.65.490 (FREMD2 + FREMD3 Stufe 1; Stufe 2 = Vorschlag im Bericht, wartet auf Supervisor). Supervisor 18:42: Grösse AHSentinel.lua (ladAll ~+660 KB) im nächsten Upload nennen. Entscheid 17:21: durcharbeiten bis 02.12. 06:15, Wecker alle 15 Min. (send_later).
-- Danach: AHSTATE1 (Patch scratchpad/ahstate1.patch), AH_STATE-Empfänger UI_Main.lua:5604 17 ms (NIEDRIG), T126e tail call 39×, AHS-T261 (NIEDRIG). 17:50 geplante Aufgabe download/. Im Spiel: 2 Vollscans je Sitzung (Supervisor 14:40).
+- ANGENOMMEN bis 0.65.490 (CF 18:00 hochgeladen: 0.65.486, Datei-ID 9951412). Zur Prüfung: 0.65.491 (AHSTATE1). In Arbeit: 0.65.492 FREMD3 Stufe 2 (freigegeben 19:47; s423 grün). Supervisor 18:42: Grösse AHSentinel.lua (ladAll ~+660 KB) im nächsten Upload nennen. Entscheid 17:21: durcharbeiten bis 02.12. 06:15, Wecker alle 15 Min. (send_later).
+- Danach: T126e tail call 39×, AHS-T261 (NIEDRIG). Im Spiel: 2 Vollscans je Sitzung (Supervisor 14:40).
   Hinweise NIEDRIG: CSV Trend_30T leer (27 Tage < 30), AH-STATE 16,8 ms vor Vorbau, Kommentar wReason "g" anpassen.
   Debug-Szenarien mit echten Daten: /tmp/claude-0/simd2 (dbg_warm_echt, dbg_steps_echt; SV_FILE=/tmp/claude-0/lap0744/AHSentinel.lua).
 
