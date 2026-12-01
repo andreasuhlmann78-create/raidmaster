@@ -2269,3 +2269,13 @@ LP-I3 RÜCKSCHRITT (HOCH): T155 Ø 29,20 ms (3.13.18: 19,13; Nachbau 3.13.19: 8,
     auf dem Weg". Stufe 99 gibt es nicht (Höchststufe 60; vermutlich Platzhalter für ?? / Boss / Wache als 99 o. ä.). Ursache belegen (welche
     Gefahren-Zelle, welcher NPC, Quelle der Stufe) und so anzeigen, wie es ist ("Elite/Wachen auf dem Weg" bzw. echte Stufe). Dazu in derselben
     Ansicht "Zone: noch nicht gemessen" und "15:31" für 6 km laufen (≈ 6,4 yd/s) prüfen. Test + Gegenprobe. Erst nach der Pause.
+
+>>> SPIELDATEN LP-Protokoll 3.13.35 (Nutzer 01.12. 13:14, berichte/Supervisor/2026-12-01-1314-lp-protokoll-3.13.35.txt) – Supervisor 13:15:
+    Kein neuer Befund. Letzter Fehler: keiner. Die "6 neuen Auffälligkeiten" sind SYNC-Sammelzeilen (11:38, 11:57) und ältere Einträge.
+    Erste 60 s nach dem Einloggen (normales Laden, keine Testroutine): Summe 777 ms (route 327, Wegnetz 229, plan 69, Wegsuche 46, Start 38,
+    Assistent 38 …) – unter 1000. "Start max 18 ms (über 16)" gehört zu LP-TAKT-16.
+    Kleinigkeit NIEDRIG LP-SPEI1: Kopf "Lua gesamt max ?" und "SPEICHER LevelPilot aktuell ? · Speicher-Messung noch keine" – Messung fehlt beim
+    Öffnen des Protokolls; entweder messen oder die Zeile weglassen (kein "?").
+    Lua gesamt in den Sitzungen bis 839/863 MB (11:05) – stammt aus dem AHS-Vollscan, nicht LP.
+    Pause des Nutzers endet heute (Dienstag). Offen wie oben: Ingametest 3.13.35 kalt (/lp testroutine kalt -> /reload -> 60 s -> /lp testroutine alles),
+    LP-GEF99 HOCH, LP-T261-REST, LP-TAKT-16.
