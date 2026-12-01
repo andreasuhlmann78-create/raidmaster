@@ -1,0 +1,29 @@
+AHSentinel 0.65.495 – AHS-AHSTATE2 (Einkauf-Reiter beim kalten Öffnen und Vorbau geteilt bauen) – umgesetzt, zur Prüfung
+Zeit 23:12 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026 (Nacht-Hinweis Supervisor 21:58 Punkt 2)
+
+SN-SCHUTZ: berührt NEIN. Nur UI_Main.lua und UI_Buy.lua (+TOC/CHANGELOG); Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller gleich wie 0.65.494 (cmp).
+
+1) MESSUNG VORHER (Nachbau mit Spieldaten 12:04, UI_REAL, dbg_ahkalt): AH-KALT 0.65.494 "Reiter buy bauen 14,3 ms" in einem Bild (Fenster 1,6,
+   Anzeigen 5,5); overview 2,5 ms. Aufschlüsselung des Baus (Stichproben): fast alles in UI:Table (Zeilen und Zellen der 6 Tabellen des Einkaufs).
+2) ÄNDERUNG
+   - UI:BuildPause(): Pause nach Zeitbudget, NUR in der Aufgabe, die gerade einen Reiter geteilt baut (UI.splitCo = laufende Coroutine);
+     überall sonst (SelectTab von Hand, Testroutine, andere Aufgaben) wirkungslos -> dort wie bisher am Stück.
+   - UI_Buy BuildBuy: UI:BuildPause() vor jeder der 6 Tabellen (cats, results, deTable, tiers, items, stacks).
+   - UI:ColdOpen Schritt 2: Reiter bauen als Aufgabe "ui:coldtab", vorne in die Schlange (sonst warten Laden/Prognose davor), über
+     UI:BuildSplit (A:PCall); danach Schritt 3 (Anzeigen) im nächsten Bild. Wurde der Reiter während der Pausen anderswo gebaut (z. B. von Hand
+     geöffnet), wird der eigene verworfen (kein doppeltes Panel). UI:PrebuildTab (Aufgabe ui:prebuild) teilt genauso, mit derselben Prüfung.
+   - AH-KALT nennt zusätzlich "Reiter in n Teilen, längster Teil x ms"; "Reiter bauen" ist jetzt die Zeit über alle Bilder.
+3) MESSUNG NACHHER (gleiche Daten): Reiter buy in 7 Teilen, längster Teil 1,8 ms (Bau gesamt 10,5 ms über mehrere Bilder, je Bild höchstens
+   das Aufgaben-Budget 6 ms); overview unverändert 1 Teil 1,8 ms.
+4) TESTS
+   - s427_ahstate2_einkauf_geteilt (neu, 9/9): kaltes Öffnen mit Einkauf -> 6 Pausenpunkte, AH-KALT nennt die Teile, eine lange andere Aufgabe
+     (400 × 2 ms) ist danach noch nicht fertig (Reiter vorne in der Schlange), Fenster offen mit Einkauf; SelectTab von Hand baut sofort.
+     Gegenprobe 0.65.494 ROT (2: 0 Pausenpunkte, keine Teile).
+   - s421 8/8, s344 5/5, s49 12/12, s10_buy_tab 17/17 auf 0.65.495.
+   - FULL=1 allein auf der Kopie 0.65.495: 547/547 bestanden (546 + s427).
+   - addon_check: "AHSentinel-0.65.495.zip: OK".
+   - md5 AHSentinel-0.65.495.zip = 7a128a84454c5c92e1990e296c7755ec (113 Dateien).
+4b) ALLE ANDEREN REITER kalt gemessen (gleiche Daten, UI_REAL, 0.65.495): sell 3,3 · ledger 7,1 · marketview 3,9 · auctions 2,9 · profit 4,7 ·
+   overview 2,5 · watchlist 2,6 ms (Reiter bauen, ein Teil) – alle unter 12 ms, keine Teilung nötig. Sniper/Wächter nicht gemessen (SN-SCHUTZ).
+5) Im Spiel (Entwicklermodus): /reload, sofort AH öffnen (Einkauf zuletzt benutzt) -> AH-KALT "Reiter in 7 Teilen, längster Teil …"; kein LANGSAM.
