@@ -4,7 +4,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1665, Knoten 1135, zusammenhängende Teile 10
+- Wegstücke 1666, Knoten 1135, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1031 Knoten, Bereich 35–67 / 8–75
   - Teil 2: 64 Knoten, Bereich 46–60 / 84–98
@@ -352,7 +352,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2142, Knoten 1033, zusammenhängende Teile 3
+- Wegstücke 2143, Knoten 1033, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1028 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30

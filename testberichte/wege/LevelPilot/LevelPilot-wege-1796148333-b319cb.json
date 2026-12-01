@@ -1,0 +1,104 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 46,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796148333-b319cb",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796148333,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1411|o|",
+      "1411|o|",
+      "1411|o|",
+      "1411|o|",
+      "1411|o|",
+      "1411|o|"
+     ],
+     "n": 6,
+     "p": [
+      46,
+      14.4,
+      45.9,
+      13.9,
+      45.8,
+      13.4,
+      45.8,
+      13,
+      45.6,
+      12.6,
+      45.7,
+      12
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1411,
+   "name": "Durotar"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Orgrimmar",
+      "1454|o|Orgrimmar",
+      "1454|o|Orgrimmar",
+      "1454|o|Orgrimmar",
+      "1454|o|Orgrimmar",
+      "1454|o|Orgrimmar",
+      "1454|o|Orgrimmar",
+      "1454|o|Orgrimmar"
+     ],
+     "n": 37,
+     "p": [
+      52.2,
+      79.5,
+      52.1,
+      81.4,
+      52.4,
+      82.9,
+      52.5,
+      85,
+      52.9,
+      86.8,
+      52.3,
+      88.9,
+      51.4,
+      89.2,
+      50.5,
+      89.6,
+      49.1,
+      90.6,
+      48.7,
+      91.9,
+      49.4,
+      93.5
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
