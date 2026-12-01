@@ -9035,3 +9035,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Spieldaten, Gegenprobe 0.65.480. Speicherzuwachs je Schritt (+72 KB) mit nennen. Danach T126 im Spiel erneut.
     Übrige Zeilen ohne neuen Befund: SK1-e/SK1-f/SK1-n FEHLER sind ältere Fälle (laufende Aufträge); "Abbruch-Faktor aus echten Verkäufen:
     noch keine Gruppe" = erwartet nach PL1 (0.65.479). Gemessen 2589 = 2'010,4/Tag (für MA-ABS-VGL1 Schritt 4 vermerkt).
+
+>>> SPIELDATEN Protokoll 0.65.479 (Nutzer 11:13, berichte/Supervisor/2026-12-01-1113-protokoll-0.65.479.txt) – Supervisor 11:13:
+    AHS-T126c IM SPIEL BELEGT: Laden 11:04 und 11:05 ohne jede LANGSAM-Zeile. Vorher bei JEDEM Laden "cache:warm 17–20 ms bis Names.lua:233"
+    (08:48, 08:51, 08:54, 09:24 – 4 von 4).
+    AHS-ABS-PL1 IM SPIEL: Item 3465 bei beiden Ladevorgängen 22'568,1/Tag (kein Sprung). Erst 2 Ladevorgänge – beim nächsten Neustart nochmals ansehen.
+    HINWEIS NIEDRIG AHS-T126e: NAMEN-AUFBAU läuft im Spiel trotzdem bei jedem Laden (deDE 33'223 Namen, 168 bzw. 333 ms in Pausen, +5,6 MB),
+    jeweils zur selben Sekunde wie UI-PREBUILD (Reiter buy). Im Nachbau mit den Spieldaten 07:44 baute cache:warm die Liste nicht. Verdacht, zu messen:
+    das Vorbauen des Reiters fragt mehr als 40 Namen ab. Kein Ruckeln (keine LANGSAM-Zeile), aber 5,6 MB bleibend – belegen, wer die 41. Abfrage
+    stellt (Zähler je Aufrufer in NAMEN-AUFBAU), dann entscheiden. Reihenfolge: nach T126d.
