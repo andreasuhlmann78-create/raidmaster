@@ -1,10 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 27.11.2026 21:40 · Bot 1.5.203 (DC-UPL2/3 umgesetzt, zur Prüfung); DC-ANN2 ausgeführt
+## Stand 01.12.2026 08:22 · Bot 1.5.203 (vom Supervisor angenommen, DC-UPL1–4/DC-ANN2 erledigt)
 
 ## Gerade in Arbeit
-- nichts. Berichte 2026-11-27-2120-dc-ann2.txt, 2026-11-27-2140-dc-upl2-3-4.txt. Offen: Ergebnis Addon-/Discord-Prüfung
-  nach 4230edd8; launcher.py wirkt erst nach systemctl restart raidmaster.
+- nichts. AHledger-Gmail geprüft (Bericht 2026-12-01-0817-ahledger-gmail.txt: keine Antwort).
+- Geplante Aufgabe "AHledger-Antwort im Gmail prüfen (alle 4 Std.)" eingerichtet: schreibt nur bei Antwort einen Entwurf
+  in berichte/AHledger-Mail/ (Supervisor-Regel), schaltet sich nach 10.12. selbst ab.
+- launcher.py 1.5.203 wirkt erst nach sudo systemctl restart raidmaster (beim Nutzer).
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).
@@ -15,6 +17,7 @@
 - nichts. Token "github_actions_token" hat der Nutzer 25.11. 14:43 selbst auf dem Server eingetragen (Bot lief da 1.5.197).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 01.12. 08:15 "prüfe mein Gmail auf Eingänge von AHledger und melde es Supervisor"; 08:20 "ja prüfe es alle 4 stunden".
 - 27.11. 20:58 "Nur die letzten 3 behalten" (announce/*.zip je Addon 3 neueste + stabile; .md bleiben) -> DC-ANN2.
 - 26.11. 12:59 "der dc bot braucht mir die neuste version vom raidmaster addon nicht mehr zu senden via pm im dc" -> /addon-pn.
 - 25.11. ~13:50 (RaidMaster-Sitzung, via Supervisor D-CI2): Bot stösst den Testberichte-Workflow an, Token trägt der Nutzer ein.
@@ -46,7 +49,7 @@
 - Discord im eingebauten Browser des Nutzers (sein Konto). Nur lesen, ausser auf Auftrag. Kanal öffnen: Strg+K, Name, Return.
 - Verboten: #mc-dkp leeren, "Server zurücksetzen", Rolle Mitglied automatisch vergeben, config.json, uploader_config.json,
   daten_config.json oder token.txt lesen bzw. ändern, Passwörter tippen.
-- Nutzung sparen: keine Wecker, kurze Berichte.
+- Nutzung sparen: keine Wecker, kurze Berichte (Ausnahme auf Wunsch: AHledger-Prüfung alle 4 Std. bis 10.12.).
 - config.json: save_config behält ab 1.5.197 vom Nutzer neu eingetragene Schlüssel.
 - D-UPALT/D-UPMIN1: nötige Version = max(mindestversion.txt, 2.3.23) ab neueste 2.3.23; state.json "upalt_pn", "upalt_gemeldet", "uploader_geschickt"; erster Lauf mit 2.3.20 = alte Rechner gelten als informiert.
 - Tests: python3 -m unittest discover -s tests (in RaidMasterBot/). Befehlsliste: tests/test_befehle_liste.py --schreiben.
