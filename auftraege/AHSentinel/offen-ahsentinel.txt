@@ -8888,3 +8888,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     9,5–17 ms – jetzt anderer Ort, beides im Bericht erklären.
     Übrige Zeilen (Hinweis, kein neuer Auftrag): SK1-e/-f/-n FEHLER sind die bekannten Altlasten (Tagesbilanz 15./21.11., Lager 3 Items, Verkaufsdauer);
     Prognose-Klasse 80–100 % vorhergesagt 97 % / verkauft 38 % (bekannt TB138-4, Anzeige grau "lernt noch"). Keine neuen Lua-Fehler.
+
+>>> SPIELDATEN 07:24 (Protokoll 0.65.475, berichte/Supervisor/2026-12-01-0724-protokoll-0.65.475.txt) – Supervisor 07:28:
+    - MKT-WID2 Punkt 3 (Tooltip deckend?): TOOLTIP-HG 07:18:56 "NineSlice-Mitte 0.03/0.03/0.05/1.00 · Tooltip-Alpha 1.00 · eigene Fläche sichtbar" ->
+      Messung sagt DECKEND (Alpha 1.00). Bild des Nutzers bleibt Bestätigung, kein offener Befund mehr aus der Messung.
+    - AH-STATE erstes Öffnen 8,2 ms (vorgebaut ja) – gut.
+    - HINWEIS NIEDRIG (zu prüfen): ABSATZ-UNPLAUSIBEL Item 3465 22'568,1/Tag "Quelle gemessen" – gemessener Absatz offensichtlich falsch (Ausreisser
+      in der Mengenverfolgung?). Bei AHS-T126c oder MN-Absatz mit ansehen; Ursache belegen, nicht raten.
+    - testroutine ui: Ergebnis NICHT im Protokoll (keine UI-CLEAN-Zeilen) – beim Nutzer nachgefragt.
