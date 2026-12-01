@@ -223,6 +223,17 @@ AHledger-Methode unbelegt (API: sales.method -> Glossar; windowDays 7, coveredHo
    NÄCHSTER SCHRITT: AHS-ABBR1 (HOCH): ~200 AUCTION_CANCELED-Ereignisse "eigene nein" je Vollscan – wenn das fremde Abbrüche sind, liefert das Spiel
    die Abbrüche direkt (Verdacht, zu messen). Dazu AHS-VGL-DIAG: für die 5 Waren je Scanpaar Anzahl Auktionen weg / neu / weg-und-gleich-wieder-da
    (per auctionID) ins Protokoll – erst damit ist Schritt 4 möglich.
+   SCHRITT 4 ERSTE MESSUNG 01.12. 15:18 (AHS 0.65.483 VGL-DIAG, Vollscans 14:52 und 15:11 = 19 Min., berichte/Supervisor/2026-12-01-1517-…):
+     Ware            weg (Stück)  davon kurz  umgestellt  Rest (= verkauft ODER fremd abgebrochen)  -> je Tag   AHS gemessen  AHledger
+     Leinen 2589        562           3           2          557                                       42'215       2'010       30'425
+     Woll 2592        2'171          82           0        2'089                                      158'324         –           –
+     Magie 4338       1'637          41          71        1'525                                      115'579         –           –
+     Staub 10940        446         446           0            0                                            0       1'750           –
+     Seelenstaub 11083  747           0           0          747                                       56'615         586           –
+     LESART: "Rest" ist eine OBERGRENZE für Verkäufe (fremde Abbrüche ohne gleiche Neu-Einstellung sind darin). AHledger (30'425) liegt UNTER der
+     Obergrenze (42'215) – passt zu seinen Filtern. AHS gemessen (2'010) liegt 21× darunter -> Verdacht bestätigt sich: AHS-Wert eher viel zu tief.
+     Gegenrichtung: Seltsamer Staub 0 Verkäufe in 19 Min., AHS sagt 1'750/Tag. EINE Stichprobe von 19 Min. (Dienstag 15 Uhr) – nicht hochrechnen
+     als Urteil. Weiter messen: mehrere Paare über den Tag (morgens/abends), dann Median. Erst danach Entscheid über die AHS-Formel.
 
 - **M1:** Gibt es in WoW Forever `C_AuctionHouse.ReplicateItems` / `GetNumReplicateItems` / `GetReplicateItemInfo`?
   Wie oft erlaubt? Nur Existenz und Grösse ins Protokoll, keine Namen.

@@ -9121,3 +9121,20 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     0.65.483 = neueste angenommene -> CurseForge 18:00.
     IM SPIEL (Nutzer): zwei Vollscans in DERSELBEN Sitzung (ohne /reload dazwischen), 20–60 Min. Abstand, erster ≤ 3 Min. nach dem Laden;
     danach /ahs protokoll -> Zeilen VGL-DIAG, AUCTION_CANCELED … "gesehen", "langsamster Empfänger".
+
+>>> SPIELDATEN 0.65.483 (Protokoll Nutzer 15:17, berichte/Supervisor/2026-12-01-1517-protokoll-vgl-diag-0.65.483.txt) – Supervisor 15:18:
+    AHS-VS-HALT1 IM SPIEL BEHOBEN: Vollscan 14:50, 15 s nach dem Laden (14:49:46) – Takt längstes 19,6 ms, Lücke 101 ms nur "Warten auf Server"
+    (eigene Arbeit 0). Zweiter Scan 15:09: längstes 7,9 ms, 0 über 16 ms. Kein Halt mehr.
+    VGL-DIAG wirkt (5 Zeilen). Auswertung in shared/wissen/markt-strategie.md (Leinen-Obergrenze 42'215/Tag gegen AHS 2'010).
+    ABBR1 "gesehen": alle Serien "davon in eigenen Suchen gesehen 0" – Aussage schwach (nur wenige Preisprüfungen). Auffällig: je Scan DREI Serien
+    in drei festen ID-Bereichen (~362,0–362,3 Mio., ~375,5 Mio., ~378,6–378,8 Mio.), jedes Mal zur gleichen Stelle im Scan. Verdacht, zu messen:
+    Ereignisse des Listen-Abrufs, keine echten Abbrüche. Nicht für Absatz verwenden.
+    NEUE BEFUNDE:
+    - AHS-VS-MESS1 MITTEL: die Messung "Bleibender Speicher nach dem Scan" erzeugt selbst Ruckler: LANGSAM vollscan:boden 32/21/20 ms (15:11) und
+      18 ms (14:52), "mit Speicherbereinigung ~18–31 ms", "längster Schritt 32 ms bei 4096". Die Messung darf das Spiel nicht über 16 ms halten –
+      kleinere Bereinigungs-Schritte oder nur im Testmodus.
+    - AHS-T126e NIEDRIG: NAMEN-AUFBAU "ausgelöst von [tail call]: ? · direkt vorher: [tail call]: ? 40×" – der Ort ist im Spiel nicht lesbar
+      (Endaufruf). Aufrufer anders ermitteln (Stufe höher / Name der Aufgabe A.curTask). Der Nachbau zeigte "scenarios_new.lua" – Nachbau ≠ Spiel.
+    - "Zeitgeber (Stelle nicht gemerkt) 43 ms" im Nachlauf weiterhin (2. Mal) – gehört zu VS-HALT1-Rest, Stelle melden lassen.
+    - fullscan Schritt 20 ms bis Vollscan.lua:1965 (+4 MB) beim Scan 14:52 – knapp über 16, zur Kenntnis (T126d-Familie).
+    Reihenfolge danach: AHS-VS-MESS1 -> T750f -> T126e/Zeitgeber -> T261.
