@@ -8902,3 +8902,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     100+130 %, deDE; je Ansicht beginnt mit "Fenster > Detail-Ansicht Markt: 12 · M…" (Zeile gekürzt). Einzelstellen fehlen noch -> UI-CLEAN-Zeilen aus
     /ahs protokoll beim Nutzer angefragt. Vor jedem Befund Prüfregel E 30.11. (UTF-8-Breite, Spielzustand). T750b (Berufsfenster/Briefkasten) im Client offen.
     Nebenbei: Vollscan-Takt diesmal längstes Bild 6,3 ms (cache:today:10), über 16 ms: 0 – T126 rot betrifft die Auswertung, nicht das Lesen.
+    NACHTRAG 07:45: 2. Lauf testroutine ui 07:39 mit AH ZU (berichte/Supervisor/2026-12-01-0739-testroutine-ui-ah-zu-0.65.475.txt): T750 28 abgeschnitten
+    (+140 gekürzt mit Tooltip), geprüft 151 von 156 Ansichten (5 nicht geprüft – welche und warum? im Bericht nennen), grösste Ansicht
+    "Fenster > Preisverlauf: 46". Mit AH offen 8 / 164 von 164. Unterschied AH offen/zu erklären (andere Ansichten oder andere Daten?). Einzelstellen
+    weiter aus UI-CLEAN-Zeilen (/ahs protokoll) beim Nutzer angefragt. AUFTRAG AHS-T750d MITTEL (nach SN-ROT3-Version): alle 28 + 8 Stellen beheben
+    (UTF-8-Breite prüfen, Prüfregel E 30.11.), 156 von 156 prüfbar machen, Ziel 0 Befunde in beiden Zuständen.
