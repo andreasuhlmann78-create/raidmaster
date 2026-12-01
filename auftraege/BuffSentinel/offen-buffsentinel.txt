@@ -1200,3 +1200,19 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     nichts, wie verlangt. Ursache der 124 ms ehrlich als Verdacht (Speicherbereinigung) gemeldet; neue Messung "Lua-Speicher im längsten Rahmen" belegt
     es beim nächsten Upload. Nebenbefund Zeilen bei 300 Zeichen abgeschnitten (Ton/Ziel fehlten) – gut gefunden, behoben.
     Frei für download/ (Entscheid 29.11. 20:35). Spielanleitung PLAKETTE an Nutzer/Offizier weitergegeben.
+
+>>> BS-PLAK1 GEÄNDERT – Entscheid des Nutzers 01.12.2026 07:11: "BS soll automatisch die Freundes-Namensplaketten anmachen ... und nicht darauf warten,
+    dass der Offizier das macht." (Supervisor 07:15) – HOCH, nächste BS-Version.
+    Schritt 2 JETZT bauen, NICHT mehr auf die Messung/den Spieltest des Offiziers warten. Die Messung (Zeile PLAKETTE, 0.9.97) läuft im Hintergrund weiter.
+    - Option "Plaketten für Freunde automatisch" STANDARD AN (vorher: AUS). Spieler kann sie ausschalten.
+    - BS setzt nameplateShowFriends = 1 selbst, nur ausserhalb des Kampfs: beim Einloggen/Reload, Gruppe/Schlachtzug beitreten, Instanz betreten,
+      PLAYER_REGEN_ENABLED (nachholen, wenn im Kampf verhindert). Nie im Kampf (InCombatLockdown -> merken und nach Kampfende setzen). Keine Sperre ohne Zeitlimit.
+    - Alten Wert EINMAL merken (SavedVariables) und beim Ausschalten der Option wiederherstellen. (Ob beim Verlassen von Gruppe/Instanz zurückgestellt wird:
+      NEIN – der Nutzer will sie an haben; nur beim Ausschalten der Option zurück.)
+    - Stellt der Spieler sie selbst aus (Shift+V / Einstellung) während die Option an ist: beim nächsten Anlass wieder an – und EINMAL im Chat sagen, dass
+      die BS-Option das tut und wo man sie ausschaltet (kein Kampf gegen den Spieler ohne Erklärung).
+    - Gilt für alle BS-Nutzer (Offiziere inklusive), alte Clients ohne die CVar: still nichts.
+    - Locales EN/DE (+ übrige Sprachen wie üblich), CHANGELOG EN/DE: "Friendly nameplates are now switched on automatically (option, on by default)".
+    - Tests: Login aus Kampf -> gesetzt; im Kampf -> nichts, nach Kampfende gesetzt; Option aus -> alter Wert zurück; ohne CVar -> kein Fehler;
+      Zähler SetCVar im Test (keine Dauerschleife, höchstens 1 Setzen je Anlass).
+    Ob das Lesen der Plaketten in Instanzen gesperrt ist, betrifft nur das Leuchten (BS-RASTER-GLOW1), nicht das Einschalten – das bleibt Messauftrag.
