@@ -1,0 +1,34 @@
+AHSentinel 0.65.489 – AHS-TT7b (Preisverlauf 7 Tage im Tooltip als Einstellung, Standard aus) – umgesetzt, zur Prüfung
+Zeit 18:49 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.488 (cmp).
+
+1) AHS-TT7b (Entscheid des Nutzers 01.12. 17:16)
+   - Neue Einstellung Optionen > Tooltip "Preisverlauf 7 Tage im Tooltip" (Knopf an/aus), Standard AUS. Eigener Schlüssel settings.tooltipChart
+     (nicht der alte tooltipChartDays: der steht in vorhandenen Dateien noch auf 7 und hätte den Verlauf ungefragt eingeschaltet).
+   - WIRKUNG (Ursache CF-1 war eine Einstellung ohne Wirkung): Tooltip.lua liest TT:ChartOn() bei JEDEM Aufbau des Item-Tooltips (Haupt-Tooltips
+     wie vor TT7) -> an: TT:ShowChart(tooltip, item, 7), aus: HideChart. Umschalten wirkt beim nächsten Überfahren, ohne /reload; Ausschalten
+     schliesst ein offenes Verlauf-Fenster sofort.
+   - Rechnung (TT2) rechts bleibt; muss sie nach unten ausweichen (kein Platz links/rechts), kommt sie unter den Verlauf statt darüber.
+   - Texte DE/EN und alle 9 weiteren Sprachen; CHANGELOG EN/DE.
+2) LEISTUNG (Ziel ≤ 2 ms je Anzeige)
+   Nachbau mit echten Spieldaten (12:04, 7'382 Items mit Verlauf, die 200 mit den meisten Einträgen, Szenario dbg_tt_chart):
+   TT:ShowChart je Item längster 0,82 ms (Item 2592, 105 Einträge), Mittel 0,26 ms. Ganzer Tooltip-Aufbau mit Verlauf längster 0,54 ms,
+   Mittel 0,23 ms; ohne Verlauf (Zeilen aus dem Zwischenspeicher) Mittel 0,03 ms. Das Diagramm wird nur bei anderem Item/anderen Daten neu
+   gezeichnet (drawKey). Im Spiel misst T933c dasselbe (bis 40 Items, Ziel ≤ 2 ms).
+3) TESTS
+   - Testroutine: T30.04 (Option schaltet an/aus/zurück), T933 (Grundeinstellung: kein Verlauf), T933b (an -> 7 Tage, aus -> keiner + zu, ohne
+     /reload), T933c (bis 40 echte Items, echt gezeichnet, längster ≤ 2 ms – im Spiel). Optionen-Zeilen 54 -> 55.
+   - Erster FULL-Lauf (18:10) fand in s272 (Testroutine im Nachbau) zwei rote Prüfungen – abgebrochen, behoben, FULL neu:
+     T839: neue Optionszeile stand in keinem Bereich (UI.OPT_SECTIONS hatte noch den alten Namen "Preisverlauf im Tooltip") -> "ohne Bereich 1",
+     "Allgemein" 15 Zeilen. Jetzt im Bereich "Anzeige & Tooltip" (9 Zeilen). T933b: Testfehler (SetOwner/Hide räumen den Verlauf immer auf und
+     wurden mitgezählt) -> nur der Aufbau zählt. s42 danach 8/8.
+   - s420_tt7b_verlauf_tooltip (neu): 12/12 – Grundeinstellung aus = kein Verlauf; an = Verlauf unter dem Tooltip, Titel "Preisverlauf (7 Tage)"; Klick in den Optionen -> aus, sofort kein Verlauf; wieder an -> sofort da. Gegenprobe 0.65.488 ROT (3: kein Verlauf, kein Titel, keine Optionszeile).
+   - FULL=1 allein (zweiter Lauf) auf der Kopie 0.65.489: 537/538 – rot nur s74_options_rows (erwartete noch 54 Optionszeilen; mit TT7b sind
+     es 55 = gewollt). Nur die Erwartung im Test auf 55 gesetzt (Code unverändert); s74 danach 0.65.489 GRÜN 58/58, 0.65.488 ROT (4).
+     FULL nicht wiederholt (Änderung nur im Test, alle übrigen 537 unverändert grün).
+   - addon_check: "AHSentinel-0.65.489.zip: OK".
+   - md5 AHSentinel-0.65.489.zip = ddfa553f1c0f678dc1a4f821c2c3067d (113 Dateien).
+4) CurseForge-Antworttext: Satz zur Einstellung ergänzen, sobald 0.65.489 auf CurseForge ist (Supervisor/Nutzer).
+5) Im Spiel bitte: Optionen > "Preisverlauf 7 Tage im Tooltip" an -> Item überfahren (Verlauf unter dem Tooltip), aus -> weg; /ahs testroutine ui (T933b/c).
