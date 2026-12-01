@@ -8960,3 +8960,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     gekauft 0 in beiden Tests (Hintergrund, kein Kaufklick) -> "Käufe nicht weniger" nicht messbar; Kaufprüfung (≤ Max) ist im Code unverändert,
     nur die Reihenfolge vorne. Beim nächsten echten Sniper-Einsatz SK1-o (Sniper-Kauf ≤ Max) und Käufe/Stunde lesen.
     FREIGABE: 0.65.476 darf nach download/ (CurseForge wie üblich um 18:00).
+
+>>> testroutine ui am BRIEFKASTEN 0.65.476 (08:34, berichte/Supervisor/2026-12-01-0834-testroutine-ui-briefkasten-0.65.476.txt) – Supervisor 08:40:
+    geprüft 168 von 168 Ansichten (Post-Knöpfe jetzt dabei, T750b nur noch "Beste Rezepte/Berufsfenster" offen). T750: 20 abgeschnitten (+127 gekürzt
+    mit Tooltip), AH zu, grösste Ansicht "Detail-Ansicht Markt: 16". Ob die Post-Ansicht eigene Befunde hat: UI-CLEAN-Zeilen im nächsten Protokoll.
+    Gehört zu AHS-T750d. Die "5 von 156 nicht geprüft" vom 07:39 sind hier 0 – die 5 waren offenbar die Briefkasten-Ansichten (Spielzustand); im Bericht bestätigen.
