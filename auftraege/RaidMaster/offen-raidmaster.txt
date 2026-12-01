@@ -1195,3 +1195,12 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
       des Uploaders einen Satz: "Holt einmal pro Stunde Marktpreise von AHledger (ahledger.com) – abschaltbar". Frist und Abschaltung B3 gelten auch dort.
     UP-FREMD1 ÄNDERUNG 06:31 (Nutzer 06:29: "den Offizieren ist das egal, ich hab schon mit ihnen darüber gesprochen"): Offiziere sind informiert.
       KEINE eigene Meldung im Uploader nötig; nur eine Zeile in LIESMICH/README_EN (Quelle AHledger, abschaltbar) bleibt.
+
+>>> ABNAHME UP-FREMD1 Stufe A+B (Uploader 2.3.31, Prüfzweig pruefung/uploader-2.3.31, Commit 3aec6727) – Supervisor 01.12.2026 06:55: ANGENOMMEN.
+    Selbst geprüft: Uploader-Tests 235 bestanden (+11 Teilfälle), auf dem Zweig ausgeführt. FRIST 1796857200 = Wed Dec 9 23:00:00 UTC 2026 (date -u).
+    Feldreihenfolge (Feld 3 = minBuyout = AHS own.data.price) passt zu meiner Messung 0620 (Leinenstoff 28/39 Median, unser 35).
+    Schreiben über .gsneu + os.replace (keine halbe Datei); AHSentinel_Fremd in addons.NEVER (Auto-Update fasst es nicht an); Stufe A schickt nur
+    Statistik (daten.py "fremd"). Schalter: bestehende Installation AN (Nutzer + Offiziere), neue AUS – entspricht Entscheiden 06:22/06:27/06:29.
+    VOR DEM ZUSAMMENFÜHREN: Zweig auf aktuellen main bringen (rebase) – der Zweig ist älter als main (BuffSentinel 0.9.97 in download/,
+    Bericht 0645); ein Merge darf 0.9.97 und den Bericht NICHT zurückdrehen. Danach md5 von download/RaidMasterUploader.zip im Bericht nennen.
+    Hinweis für den Nutzer (aus Bericht Punkt 6, Verdacht, zu messen): Neuer Addon-Ordner AHSentinel_Fremd -> WoW einmal NEU STARTEN, nicht nur /reload.
