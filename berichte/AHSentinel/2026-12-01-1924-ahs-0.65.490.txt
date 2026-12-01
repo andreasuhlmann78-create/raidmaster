@@ -1,0 +1,46 @@
+AHSentinel 0.65.490 – AHS-FREMD3 (Preise mit AHledger stützen, Stufe 1) + AHS-FREMD2 (Frist weg, Alter, Nennung) – umgesetzt, zur Prüfung
+Zeit 19:24 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.489 (cmp). Sniper/Wächter/Kauf/Einstellen rufen
+weiter A:GetMarketValue = nur eigene Daten (unverändert, Test).
+
+1) AHS-FREMD2
+   - Frist entfernt: Fremd.lua liest ablauf/abgelaufen nicht mehr (F.ABLAUF_MAX weg). Alte Uploader-Dateien (mit ablauf, auch abgelaufen=true) und
+     neue (ohne ablauf) gelten. Format 1 bleibt; Spalten werden nach db.felder (Namen) gelesen -> alte 4 Spalten und neue 8 Spalten gehen beide.
+   - Nennung genau "Prices from AHledger (ahledger.com)" in jeder AHledger-Zeile. Alter immer sichtbar ("Stand vor x"); über 24 Std. orange
+     "alt, nicht in Rechnungen" – solche Werte gehen in keine Rechnung (F:MarketPrice nil, Absatz nil).
+   - Kein Preisverlauf: Fremd.lua schreibt nichts (nur lesen) – nichts in history/PD7/Charts.
+   - Readme: Abschnitt "Preise von AHledger / Prices from AHledger" mit ahledger.com und "Players can contribute scans at ahledger.com"; derselbe
+     Satz im CHANGELOG/Announce. CurseForge-Beschreibung: Text liegt im CHANGELOG, Eintrag macht der Nutzer.
+2) AHS-FREMD3 (Stufe 1)
+   - A:MarketValueBlend(item) -> Wert, Quelle, Info:
+     eigener Marktwert UND neuester eigener Preis ≤ 6 Std.                -> eigen
+     eigener Marktwert, eigener Preis > 6 Std., AHledger ≤ 24 Std.         -> gemischt = (eigen + AHledger) / 2
+     eigener Marktwert, AHledger fehlt/alt                                -> eigen
+     kein eigener Marktwert, AHledger ≤ 24 Std.                            -> AHledger (Median 7 Tage, sonst Median; nie minBuyout = Einzelangebot)
+     Grenze 6 Std.: Vorschlag des Supervisors; der 14-Tage-Median wird erst mit neuen Preisen bewegt, nach 6 Std. ohne eigenen Scan ist der
+     aktuelle Markt eher bei AHledger (laufend aus vielen Scans). 50/50: keine Messung, welche Quelle genauer ist -> gleich gewichtet, bis
+     MA-ABS-VGL1/Abweichungs-Statistik des Uploaders (median_abw_prozent) eine Gewichtung belegt. Verdacht, zu messen.
+   - Tooltip: Marktwert-Zeile aus MarketValueBlend (auch bei Items ganz ohne eigene Preise: statt "noch keine Preisdaten" der AHledger-Marktwert); Quelle in der Zeile ("Marktwert (AHledger, Stand vor x)" / "Marktwert (gemischt: eigener Scan
+     vor x + AHledger)"), bei gemischt die Rechnung in der Rechnungs-Box ("eigener … und AHledger …, je 50 %").
+   - Absatz (A:PerDayInfo, genutzt von Heute tun und Markt-Reiter): gemessen + AHledger -> Mittel je 50 % ("gemischt"); nur geschätzt (eigene
+     Faustregel aus dem Angebot) -> AHledger allein ("AHledger (geschätzt, Stand vor x)"); ohne AHledger wie bisher.
+   - Stufe 2 (Vorschlag, bitte bestätigen): Vergleichswert über MarketValueBlend auch in Markt-Reiter-Details (UI_MarketView:1172), Übersicht
+     (UI_Overview:121), Einkaufslisten (ShoppingLists:131) und als Stütze bei fehlender Preisleiter in FlipCheck/Lohnt-bis (nur Vergleichswert,
+     Kauf weiter nur echtes Angebot). NICHT: Sniper, Wächter, Kauf, Einstell-Vorschlag, Buchhaltung, Sync (sendet nur eigene Daten), Entzauber-Kauf.
+   - AHledger liefert med7/med30/tief30/hoch30 (fremd.py parse_table), der Uploader schreibt heute nur 4 Felder -> AHS liest die neuen nach Namen,
+     sobald RaidMaster sie in felder ergänzt (Hinweis an RaidMaster/UP-FREMD1-C). Bis dahin nimmt AHS den Median.
+3) TESTS
+   - s422_fremd3_stuetze (neu, 15/15): ohne ablauf / alte Datei mit ablauf vorbei + abgelaufen=true -> Daten gelten; alte 4 Spalten nach Namen;
+     eigen frisch -> eigen; eigen 7 Std. alt (eigen 40, med7 41) -> 41 gemischt; ohne eigene Daten -> 1100 ahledger; AHledger 25 Std. alt -> nil +
+     Tooltip "alt, nicht in Rechnungen"; Tooltip "Marktwert (AHledger, Stand vor 1 Std.)" + Nennung; GetMarketValue ohne eigene Daten nil;
+     Absatz ohne eigene Messung 12 (AHledger). Gegenprobe 0.65.489 ROT (5 + Abbruch: MarketValueBlend fehlt).
+   - AHledger-Zeile im Tooltip zeigt wie in FREMD1 das günstigste Angebot (minBuyout), daneben Stück, Absatz, Alter.
+   - s401 angepasst (Frist entfällt: ablauf vorbei/abgelaufen/ohne ablauf -> Daten gelten).
+   - Hinweis Supervisor 18:42 (Grösse AHSentinel.lua): letzter Upload im Repo ist von 12:04 (vor 0.65.488) = 32,7 MB (32'706'164 Byte). Mit ladAll
+     erwartet ~+0,66 MB (~2 %); messbar erst mit dem nächsten Upload nach Logout mit 0.65.488 oder neuer – nenne ich dann.
+   - Testroutine T1056 (im Spiel, Forever-Horde): Item ohne eigene Preise -> 1100 ahledger, alt -> nil, GetMarketValue nil.
+   - FULL=1 allein auf der Kopie 0.65.490: 539/539 bestanden (537 + s422 + angepasster s401; mit altem AH, enUS und UI_REAL).
+   - addon_check: "AHSentinel-0.65.490.zip: OK".
+   - md5 AHSentinel-0.65.490.zip = 56e2cd213314b77329787f6ca20dab15 (113 Dateien).
