@@ -1,0 +1,57 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 01.12.2026
+Thema: UP-FREMD1 Stufe A + B (Entscheide 05:05, 06:22, 06:27, 06:29) – Uploader 2.3.31. Status: umgesetzt, zur Prüfung.
+Nach DL-ABN NUR auf Zweig pruefung/uploader-2.3.31 (Commit 3aec6727), main unverändert (Uploader 2.3.30).
+download/RaidMasterUploader.zip auf dem Zweig: md5 4d3a081ed5dabe5ee1099ef379b14ba1 (24 Einträge, neu fremd.py, Fremdpreise-an/-aus.bat).
+Dazu: RaidMaster 3.0.54 nach download/ (angenommen 28.11. 22:15), gleiche Zip md5 029c1f39…, README-Link, 3.0.53 entfernt.
+
+1. Feldreihenfolge BELEGT (Doku https://ahledger.com/developers, gelesen 01.12.): Kopf "AHL1|Markt|Unixzeit|Zeilen";
+   je Zeile 9 Felder mit ":": 1 Item-ID, 2 Median, 3 Minimum Buyout, 4 Menge, 5 Median 7 Tage, 6 Median 30 Tage, 7 Tief 30 T,
+   8 Hoch 30 T, 9 geschätzt verkaufte Stück/Tag x10 (3600 = 360/Tag). Preise in Kupfer, leeres Feld = unbekannt.
+   Nennung laut Doku, wo kein Link klickbar ist: "Prices from AHledger (ahledger.com)" – so in Datei und .toc (statt nur "Prices from AHledger").
+   Gegenstück AHS (AHAnalyzerPro.lua A:ProcessScan, ab Zeile 5280): markets["Alle|Horde"].own.data.price = günstigster Stückpreis
+   (r.minPrice bzw. buyoutPrice) = AHledger Feld 3; .qty = Summe totalQuantity = Feld 4; .u = unbestätigt (nicht mitgezählt); .t = Scan-Zeit.
+   Gegenprobe gegen die Tabelle des Supervisors (0620): eigener Scan 30.11. liefert Leinenstoff 35/17'454, Runenstoff 501/14'840 – gleich.
+
+2. Umsetzung (RaidMasterUploader/fremd.py, eingebunden in uploader.py)
+   - Schalter "fremdpreise" in uploader_config.json (Nutzer-Schlüssel, Fremdpreise-an.bat / -aus.bat). Fehlt er (erster Start mit 2.3.31):
+     bestehende Installation (Pfad zu RaidMaster.lua schon gespeichert) -> AN, neue Installation -> AUS. Damit sind Nutzer PC/Laptop und
+     Offiziere AN ohne Bot-Änderung, neue Installationen AUS. Keine eigene Meldung an Offiziere (06:29), nur LIESMICH/README_EN Punkt 7.
+   - Abruf höchstens 1x je Stunde (auch nach Fehlern), If-None-Match nur, wenn die Datei da ist; User-Agent "RaidMasterUploader/<Version>
+     (GoldSentinel guild tool; Repo-Link)"; 429/503 -> max(1 Std., Retry-After). Netzfehler/anderer Status -> eine Zeile, weiter.
+   - Prüfung: ASCII, Kopf AHL1 + Markt forever/pvp/horde/eu + Zeit plausibel + Anzahl = Zeilen > 0, JEDE Zeile 9 Zahlenfelder, IDs eindeutig.
+     Sonst "Tabelle verworfen" – nichts geschrieben, alte Datei und ETag bleiben.
+   - Stufe A: AHSentinel.lua neben der überwachten RaidMaster.lua wird nur gelesen (Klammer-Scanner, 53-MB-Datei in 0,04 s); Statistik
+     nach st["daten"]["fremd"] -> stand.json "fremd" im Daten-Repo und ins Fenster als Zeile GSFREMD1. Nur Zahlen/Item-IDs:
+     GSFREMD1|1|AHledger-Zeit|Scan-Zeit|gemeinsam|Median Abw. %|90%-Quantil |Abw.| %|Median Mengen-Verhältnis|10x id:%.
+     Quantile = nächster Rang. Keine Fremdpreise in der Lieferung (Test prüft das).
+   - Stufe B: <AddOns>/AHSentinel_Fremd/AHSentinel_Fremd.toc (Interface wie AHSentinel.toc, Version 1) + Fremd.lua, Zwischendatei .gsneu,
+     dann umbenennen und zurücklesen. Vom Auto-Update ausgenommen (addons.NEVER "ahsentinel_fremd"; eine AHS-Zip löscht nie fremde Dateien).
+   - B3 Frist: FRIST = 1796857200 = 09.12.2026 23:00 UTC (Test rechnet mit calendar.timegm nach). Ab dann kein Abruf mehr, Datei einmal
+     geleert (items = {}, abgelaufen = true). Uhr = Systemuhr. Verlängerung nur mit neuer Uploader-Version nach Eintrag einer Erlaubnis.
+
+3. SCHNITTSTELLE FÜR AHS (AHS-FREMD1) – globale Tabelle, beim Laden des Mini-Addons gesetzt:
+   AHSentinelFremdDB = { format = 1, quelle = "AHledger", markt = "forever.pvp.horde.eu", nennung = "Prices from AHledger (ahledger.com)",
+     stand = <Unixzeit der AHledger-Daten>, geholt = <Unixzeit Abruf>, ablauf = 1796857200, abgelaufen = false|true,
+     felder = { "minBuyout", "median", "menge", "absatzTag" },
+     items = { [itemID] = { minBuyout, median, menge, absatzTag }, ... } }
+   Kupfer; absatzTag = Stück/Tag (Kommazahl, Feld 9 / 10); unbekannte Werte = nil (Zugriff nur über [1]..[4], nie über #).
+   Kein Abhängigkeits-Eintrag in einer .toc nötig. AHS soll zusätzlich selbst time() < ablauf prüfen (F4).
+
+4. Tests (eigene, Hinweise – keine Freigabe): tests/test_fremd.py 23 Tests + 11 Teilfälle: Feldreihenfolge, 11 kaputte Tabellen,
+   1x/Std., 304 + If-None-Match, ohne Datei kein If-None-Match, 429 Retry-After 2 Std., 503 mindestens 1 Std., kein Netz, kaputte Tabelle
+   lässt alte Datei und ETag, leere Tabelle, Schalter aus/fehlt, Frist (1 s vorher noch Abruf, ab Frist geleert, danach 30 Tage kein
+   Abruf), Frist ohne Datei, AddOns-Ordner fehlt (Stufe A läuft), eigener Scan fehlt, anderer Markt zuerst + Klammer in Text,
+   unbestätigte zählen nicht, Quantile von Hand nachgerechnet, Datei gültiges Lua (luac5.1 + lua5.1 dofile), 7'049 Items laden 6,6 ms
+   (lua5.1, offline). Alle Uploader-Tests: 235 bestanden. addon_check --report: Exit 0, kein FEHLER.
+
+5. ECHTER LAUF (01.12. ~06:42, vom verbundenen Rechner; aus der Cloud ist AHledger nicht erreichbar):
+   Lauf 1: 200, 309'959 Byte, 7'044 Items, Stand 01.12. 05:21 UTC, 0,18 s, Fremd.lua 266'271 Byte, ETag gemerkt.
+   Lauf 2 (+1 Std., If-None-Match): 304, 0,08 s, Datei bleibt. Cache-Control max-age=60; Antwort trägt Link rel="license".
+   Stufe A dort ohne eigenen Scan ("eigener_scan": "fehlt"). Abgleich mit 30 echten AHledger-Zeilen gegen unseren Scan 30.11. 06:34 UTC
+   (22,8 Std. auseinander, nur Beispiel): gemeinsam 30, Median Abw. +1,8 %, Median |Abw.| 5,4 %, 90 % 18,6 %, 19/30 innerhalb ±10 %,
+   Mengen-Verhältnis 0,869; grösste 765 +36,0 %, 13464 −21,6 %, 13465 −21,3 %. Leinenstoff von Hand: unser 35, minBuyout 30
+   (Feld 3; Feld 2 Median 39) -> (35−30)/30 = +16,7 %. Der richtige Abgleich zur selben Stunde kommt mit dem ersten Lauf beim Nutzer
+   (stand.json "fremd").
+
+6. Verdacht, zu messen: Ein NEUER Addon-Ordner (AHSentinel_Fremd) wird von WoW vermutlich erst nach einem Neustart des Spiels erkannt
+   (nicht mit /reload); danach genügt /reload für neue Preise. Im Spiel: Addon-Liste zeigt "AHSentinel_Fremd".
