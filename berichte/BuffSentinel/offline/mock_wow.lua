@@ -89,6 +89,8 @@ NOW = 100
 function GetTime() return NOW end
 function time() return os.time() end
 function GetCVar(k) if k == "ActionButtonUseKeyDown" then return "1" end end
+-- 0.9.101 (Abweichung Nachbau/Spiel T285): wie im Spiel liefert GetCVarBool die Einstellung als Wahrheitswert (ActionButtonUseKeyDown = an)
+function GetCVarBool(k) return GetCVar(k) == "1" end
 function PlaySound(id) SOUNDS = (SOUNDS or 0) + 1 end
 LOCKDOWN = false
 function InCombatLockdown() return LOCKDOWN end
