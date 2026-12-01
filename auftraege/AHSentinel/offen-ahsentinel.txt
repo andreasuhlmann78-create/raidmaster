@@ -9018,3 +9018,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Reihenfolge: PL2 vor T750d/e.
     NIEDRIG AHS-ABS-PL3: Ausrüstung ungeladen = gear2 (Restverdacht im Bericht). Gleicher Sprung möglich, wenn gear2/gear3 nahe 30 Fällen liegt.
     Im Bericht zu PL2 die Fallzahlen gear2/gear3 aus den Spieldaten nennen; liegen sie fern von 30, genügt das als Beleg.
+
+>>> ABNAHME 0.65.480 (AHS-T750d S1–S4 + AHS-T750e) – Supervisor 01.12.2026 11:08: ANGENOMMEN (Code), im Spiel mit /ahs testroutine ui zu bestätigen.
+    md5 11f657d3f423f2892d01f0b64a3501f7 = Bericht. addon_check OK. diff 479->480: AHAnalyzerPro, TestRoutine, UI_Ledger, UI_MarketView, TOC, CHANGELOG.
+    SN-SCHUTZ unberührt (cmp selbst). S4 nachgerechnet: Tag 113->97 + eigene 124->140 = 237 px, Gesamtbreite gleich.
+    Nachbau selbst: s404 auf 480 PASS in allen 3 Läufen (ohne UI_REAL, UI_REAL deDE, UI_REAL enUS); Gegenprobe 479 ROT (2 / 4 / 4 Fehler).
+    Hinweis Reihenfolge: 0.65.480 entstand vor dem Auftrag AHS-ABS-PL2 (10:58) – kein Verstoss. Jetzt PL2 als Nächstes.
+    Offen bleibt "Kaufen > Schnäppchen: 18" (nur aus UI-CLEAN-Zeilen des Spiels belegbar) – beim nächsten UI-Lauf mitliefern lassen.
