@@ -9275,3 +9275,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Nachbau selbst: s423 492 PASS / 491 FAIL; s418, s422 weiter PASS.
 >>> AHS-T261 (Bericht 20:39, nur Test) – Supervisor 20:54: ANGENOMMEN. Ursache (Allokator nach collect im Nachbau) belegt; s261 misst jetzt die AHS-Rechenzeit
     je Bild (Grenze 16 ms bleibt), ganzes Bild als Auskunft. Im Spiel gilt WAECHTER-LAST. Erledigt.
+
+>>> ABNAHME 0.65.493 (AHS-FC-EVAL1 Messung + AHS-T126e Auslöser) – Supervisor 01.12.2026 21:26 (Nachtrunde): ANGENOMMEN (Code).
+    md5 ac1bce0dc228deeb01257e9f249fc66a = Bericht. addon_check OK. diff 492->493: AHAnalyzerPro, Forecast, Names (+TOC/CHANGELOG). SN-SCHUTZ + Buy/Seller unberührt.
+    Nachbau selbst: s424 und s425 auf 493 PASS, Gegenprobe 492 FAIL. T126e: Auslöser N:LearnFromMarket (Names.lua:617) belegt – Aufbau bleibt (nötig), erledigt.
+    HINWEIS (zum 2. Mal heute): Regel "FULL allein" verletzt (12:2x und 20:55), beide Male offen gemeldet und Lauf verworfen – gut gemeldet, aber bitte
+    künftig VOR dem FULL alle Einzeltests fertig haben; während FULL nichts anderes starten.
+    Im Spiel (Nutzer, morgen, Entwicklermodus): LANGSAM forecast-eval nennt jetzt Vorbereitung oder Schleife -> danach gezielt teilen.
