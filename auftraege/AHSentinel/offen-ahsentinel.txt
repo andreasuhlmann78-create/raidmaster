@@ -9294,3 +9294,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> NACHTRUNDE 22:30 (Supervisor 01.12.): Inventur 22:18 gelesen – gut, weiter so. 0.65.494 noch nicht in announce/ -> Abnahme, sobald da. Kommentar wReason "g" in Sniper.lua: NICHT freigegeben – SN-SCHUTZ bleibt, nur der Nutzer kann ihn lockern (Frage geht morgen 06:15 an ihn). Bis dahin unverändert lassen und weiter mit 0.65.495 AHSTATE2.
 
 >>> ABNAHME 0.65.494 (Supervisor 01.12. 23:08): ANGENOMMEN. md5 87da387770dc84e496b42fdeb9aa73be = Bericht. diff gegen 0.65.493: AHAnalyzerPro.lua (Version + A:BuildCSV month(): Grund "unter 30 Tage Verlauf (n)" nur wenn ältester Preis < 30 Tage, sonst wie bisher), toc, CHANGELOG EN/DE, 10 Locales (Schlüssel in allen 10, enUS "under 30 days of history (%d)"). SN-SCHUTZ: Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller cmp gleich. s426_csv_trend30 selbst: 0.65.494 PASS 5/5, enUS PASS 5/5 (Text englisch); Gegenprobe 0.65.493 FAIL 1 (leer) -> Test greift. s6_batch@enUS PASS 10/10. addon_check OK, 0 FEHLER/WARNUNG. CSV-Hinweis NIEDRIG damit umgesetzt. CF bleibt 0.65.486 (Zip in announce/ noch da). Weiter mit 0.65.495 AHSTATE2.
+
+>>> PRÜFUNG 0.65.495 (Supervisor 01.12. 23:50): NICHT ANGENOMMEN – Ziel AHS-AHSTATE2 nicht erreicht (kein Schaden, kein Rückschritt; download/CF unberührt).
+  Belegt: md5 7a128a84… = Bericht; diff nur AHAnalyzerPro/UI_Main/UI_Buy/toc/CHANGELOG; SN-SCHUTZ cmp gleich; addon_check OK.
+  BEFUND AHS-AHSTATE2-B (HOCH für 0.66.0-Weg): Die 6 Pausenpunkte geben NIE ab. UI:BuildSplit ruft pcall(tab.builder, …) -> C-Grenze im
+  Stapel -> A:Pause() in UI:BuildPause (UI_Main.lua:5568) endet in TaktNote("blocked") statt yield. Gemessen (Nachbau, UI_REAL, eigener
+  Fühler: coroutine.yield gezählt, A.takt.blockedAt gelesen): "Pausenpunkte 6 · yields während splitCo 0 · blocked: UI_Main.lua:5568".
+  Der ganze Einkauf-Reiter läuft also weiter in EINEM Bild (hier 7,0–10,8 ms). "Reiter in 7 Teilen, längster Teil x ms" misst nur Abstände
+  zwischen Pausenpunkten, nicht Bilder -> irreführend (Perfektion: Zahl muss Bilder zählen).
+  s427 prüft das nicht (zählt Pausenpunkte und Schlangen-Reihenfolge, nicht Abgaben/Bilder) -> grün trotz Fehler.
+  ZWEITE FALLE: nach Wechsel auf A:PCall in BuildSplit würde die äussere pcall(A.PCall, …) in Job "ui:coldtab" (und Vorbau) selbst zur
+  C-Grenze: A:PCall macht coroutine.yield() innerhalb pcall -> "attempt to yield across C-call boundary" -> okB=false, kein Panel.
+  AUFTRAG: (1) Builder über A:PCall (nicht pcall) laufen lassen und die äusseren pcall-Hüllen entfernen bzw. A:PCall direkt aufrufen
+  (Fehler fängt resume). (2) AH-KALT zählt echte Bilder/Abgaben ("in n Bildern, längstes Bild x ms"). (3) s427 erweitern: yields > 0 während
+  UI.splitCo, A.takt.blockedAt ohne UI_Main/UI_Buy, panel gesetzt, kein Lua-Fehler; Gegenprobe 0.65.495 muss ROT sein. (4) Prüfen, ob der
+  Vorbau (UI:PrebuildTab) dieselbe Falle hat. Danach als 0.65.496 zur Prüfung.
