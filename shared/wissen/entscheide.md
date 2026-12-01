@@ -7,6 +7,12 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 01.12.2026
+
+| Zeit | Entscheid | Folge |
+|---|---|---|
+| 04:07 | AHSentinel W2-E (Rückfrage bei Einstellgebühr > 10 % vom Preis, Entscheid 23.11. 07:41): "Erst ab 1s Gebühr fragen" (Frage 30.11. 21:11, beantwortet 01.12. 04:07). | Rückfrage nur, wenn die Gebühr > 10 % vom Preis UND mindestens 1 Silber ist; darunter stellt der 1. Klick ein. Gilt für Verkaufen-Fenster, Serie, Neu einstellen, Heute tun (alle Wege von Se:FeeTooHigh). Tests mit 1c/99c/1s-Grenze, neues und altes AH. |
+
 ## 30.11.2026
 
 | Zeit | Entscheid | Folge |

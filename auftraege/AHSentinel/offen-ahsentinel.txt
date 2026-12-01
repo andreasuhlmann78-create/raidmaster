@@ -8796,3 +8796,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Release-Inhalt GLEICH. diff = Seller.lua, UI_Sell.lua, Locales, Version – Sniper/Watcher-Dateien unverändert (wie berichtet, cmp gegen Rückweg 472).
     Nachbau selbst: s395, s395b, s396, s366, s10_layout_fill PASS; altes AH + enUS: s395, s396 PASS. Kein Preis gesetzt, nichts gesperrt (V1) – ok.
     Gesamtlauf 487/487. Spieltest (später): ein Item ohne fremdes Angebot ins Verkaufen-Fenster legen -> gelber Hinweis.
+
+>>> 01.12. 04:07 – ENTSCHEID DES NUTZERS zu W2-E (Befund 30.11. 20:41, Gebühr 1c löst Rückfrage aus): "Erst ab 1s Gebühr fragen".
+    AUFTRAG AHS-W2E2 (MITTEL, kein Sniper): Se:FeeTooHigh fragt nur, wenn Gebühr > 10 % vom Preis UND Gebühr ≥ 1s (Konstante, z. B. Se.FEE_ASK_MIN = 100).
+    Alle Wege (Verkaufen-Fenster, Serie, Neu einstellen, Heute tun). Tests: 1c bei 9c -> kein Nachfragen, 1. Klick stellt ein; 99c bei 5s -> kein Nachfragen;
+    1s bei 5s -> Nachfragen; Gegenprobe alte Regel rot; neues und altes AH, enUS/deDE. Hinweis für die CF-Antwort: "deposit more than 10 % and at least 1s".
