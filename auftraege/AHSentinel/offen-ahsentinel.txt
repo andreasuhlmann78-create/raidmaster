@@ -8826,3 +8826,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     überholt; Spieldaten 30.11. 08:04 UND 18:33 db.minDeposit = 1. wirtschaft-forever.md nachgeführt, Prüfregel E 01.12. ergänzt.
     CF-Antwort darf ab Veröffentlichung auf CurseForge "more than 10 % and at least 1s" sagen. download/ wie üblich (CF 18:00).
     Offen bei AHS: AHS-SER2 (NIEDRIG). SN-ROT3 (a) weiter erst nach Spielzeile SNIPER-WECHSEL – neue Versionsnummer dafür (nicht mehr 474).
+
+>>> MT-Prüfung 01.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:39) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-01-0545-markt-tabellen.txt. Tests 20/20, 22/22, 6/6; neue Fassung lädt (lupa), 11 231 Bytes,
+    keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 49 Zellen, p 0..1, n >= 30 – ok. Fallzahlen weiter unter 16.11. (dieselben 7 Zellen wie 30.11.):
+    Entzaubern 2:4:a 1279 -> 825, 2:1:a 750 -> 600; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9, bis 0.8 425 -> 293; Verkauf de:1 11 -> 2, de:5 34 -> 21.
+    Gegen 30.11. keine fallende Fallzahl (2:1:a 600 = 600; 2:7:a 13 -> 14; misc 46/21/31/23/41 -> 47/23/32/23/42; consum 32/10/11/4/25 -> 32/11/13/4/27;
+    cloth 4 -> 5 in Stufe bis 0.90). Wellen: 26-35 offen 0.987 -> durch 1.043; 5-25 offen 1.002; 36-45/46-55/56-60 durch.
+    BEFUND MT-01a (Speicher, Fortsetzung MT-30b): 28 Dateien, davon 4 byte-gleiche Kopien (aktuell = tage/30.11. für Laptop, JD5SLR5, M6UO3AL;
+      NVITMSE aktuell = tage/29.11.) -> 24 eindeutige. Auch mit 24 Dateien vom System beendet (rc 137, 8 GB, kein Swap). Durchgelaufen erst mit einer
+      8-GB-Auslagerungsdatei im Arbeitsordner der Sitzung (rc 0). Ohne Werkzeug-Änderung (Stände einzeln lesen und freigeben) scheitert der Lauf
+      ab jetzt ohne diesen Behelf. Nur Befund (Werkzeug addon-check/marktanalyse, Zuständigkeit Supervisor).
+    KERN-ABGLEICH 01.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (Laptop, JD5SLR5, M6UO3AL – je Konto der neueste Stand) – kein Befund.
