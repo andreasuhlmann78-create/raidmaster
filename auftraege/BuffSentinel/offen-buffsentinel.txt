@@ -1224,3 +1224,9 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Zeitlimit, keine Schleife. Entspricht Entscheid 07:11 genau.
     Frei für download/ (Offiziere bekommen es so). Im Spiel bestätigen: Zeile PLAKETTE "automatisch eingeschaltet (Anlass …, vorher …)" im
     nächsten BS-Protokoll/Upload; Verdacht konto- vs. figurweit wie im Bericht -> Zeile "vorher" auf zweiter Figur lesen.
+
+>>> SPIELDATEN BS 0.9.98 (Protokoll Nutzer 08:51, berichte/Supervisor/2026-12-01-0851-bs-protokoll-0.9.98.txt) – Supervisor 08:55:
+    7 Sitzungen mit 0.9.98 (07:32–08:48), 0 Fehler, KEINE Zeile PLAKETTE. Nach Code heisst das: nameplateShowFriends war schon "1" (Rückgabe "already",
+    absichtlich ohne Zeile) – ODER PlateAutoApply lief nicht. Im Spiel so nicht unterscheidbar -> beim Nutzer nachgefragt (sieht er Freundes-Plaketten?).
+    AUFTRAG BS-PLAK1-c NIEDRIG: je Sitzung EINE Diagnosezeile auch für "already"/"off"/"nocvar"/"pending" (z. B. "PLAKETTE Freundes-Plaketten: schon an
+    (Anlass login)"), damit der Zustand im Protokoll belegbar ist. Kein Setzen, nur Zeile.
