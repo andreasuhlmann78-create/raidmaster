@@ -212,6 +212,17 @@ AHledger-Methode unbelegt (API: sales.method -> Glossar; windowDays 7, coveredHo
    VERDACHT, ZU MESSEN: AHS misst aus viel selteneren eigenen Vollscans (Stunden auseinander) und multipliziert mit Abbruch-Faktor 0,44 -> Angebote,
    die zwischen zwei eigenen Scans kommen und gehen, sieht AHS nie -> eigener Wert eher zu TIEF. Das würde einen Teil des Faktors 15 erklären.
 5. 3 Tage nach Schritt 1 auswerten; Ergebnis hier unter "GEMESSEN" mit Zahlen. Bis dahin gilt: AHledger-Absatz nur Anzeige "(geschätzt)", nie Entscheid.
+   SCHRITT 4 GEMESSEN 01.12. 12:07 (Supervisor, Upload Laptop 12:04, AHSentinelDB Preisverlauf "history" q/t/p je Scan):
+   - Vollscans 11:39:55 und 12:02:51 (23 Min.): Gesamtmenge Leinen 28'877 -> 30'025 (+1'148), Woll 17'273 -> 12'939 (-4'334), Magie 6'028 -> 6'345,
+     Seltsamer Staub 9'153 -> 9'979, Seelenstaub 4'492 -> 5'113. Gesamtmengen zeigen nur die NETTO-Änderung – Verkauf daraus NICHT bestimmbar.
+   - Sniper-Reihe 06:34–07:09 (alle ~2 Min., Warensuche Leinen/Woll/Magie): Summe der Rückgänge = MINDESTENS verschwunden:
+     Leinen 9'319 Stück in 35 Min. (gleichzeitig mind. 5'759 neu), Woll 2'633 (neu 1'022), Magie 4'663 (neu 3'680).
+     Hochgerechnet mind. 385'000 / 109'000 / 193'000 Stück "weg" pro Tag – das 13-fache von AHledger (30'425 Leinen) und 190-fache von AHS (2'010).
+   ERGEBNIS: Der Markt wird stark umgeschichtet (Abbrechen + neu Einstellen). "Verschwunden" ist fast nie "verkauft". Beide Zahlen (AHS, AHledger)
+   stehen und fallen mit der Trennung Verkauf/Abbruch. Die Upload-Daten enthalten keine Einzelauktionen -> unabhängige Gegenprobe so NICHT möglich.
+   NÄCHSTER SCHRITT: AHS-ABBR1 (HOCH): ~200 AUCTION_CANCELED-Ereignisse "eigene nein" je Vollscan – wenn das fremde Abbrüche sind, liefert das Spiel
+   die Abbrüche direkt (Verdacht, zu messen). Dazu AHS-VGL-DIAG: für die 5 Waren je Scanpaar Anzahl Auktionen weg / neu / weg-und-gleich-wieder-da
+   (per auctionID) ins Protokoll – erst damit ist Schritt 4 möglich.
 
 - **M1:** Gibt es in WoW Forever `C_AuctionHouse.ReplicateItems` / `GetNumReplicateItems` / `GetReplicateItemInfo`?
   Wie oft erlaubt? Nur Existenz und Grösse ins Protokoll, keine Namen.

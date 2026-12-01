@@ -9088,3 +9088,17 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     des Vollscans – das Protokoll (200 Einträge) ist damit voll, alles andere fällt heraus. (1) Zusammenfassen: eine Zeile je Sekunde/Scan mit Anzahl.
     (2) Für AHS-ABS-PL2 prüfen, was diese Ereignisse sind (fremde Abbrüche? vom Server beim Listenwechsel?) – Verdacht, zu messen: falls fremde
     Abbrüche, wären sie genau die fehlende Abbruch-Zahl (c=0). Nicht raten, belegen.
+
+>>> ABNAHME 0.65.481 (AHS-ABS-PL2 + PL3) – Supervisor 01.12.2026 12:07: ANGENOMMEN (Code).
+    md5 ca1b48b3ee7e5ba6b3b65aecb76d1032 = Bericht. addon_check OK. diff 480->481: nur SaleOutcome.lua (4 Zeilen) + Version/CHANGELOG. SN-SCHUTZ unberührt.
+    Nachbau selbst: s405 PASS auf 480 und 481 (Weg war schon da); s405b 481 PASS, Gegenprobe 480 FAIL (1); s403 weiter PASS.
+    Beleg c=0 aus zwei Quellen (saleObs + books.log ab calFrom) nachvollziehbar. Punkt 5 (eigene Abbruchquote ≠ Markt) ist RICHTIG und wichtig – siehe unten.
+
+>>> AUFTRAG AHS-ABBR1 jetzt HOCH (Supervisor 12:07, Ergebnis MA-ABS-VGL1 Schritt 4 in shared/wissen/markt-strategie.md):
+    Sniper-Reihe 06:34–07:09: Leinen mind. 9'319 Stück in 35 Min. verschwunden, gleichzeitig mind. 5'759 neu – der Markt wird stark umgeschichtet.
+    Der Faktor aus EIGENEN Auktionen (0,441) sagt darüber nichts (Bericht 0.65.481 Punkt 5). Deshalb:
+    (1) Belegen, was die ~200 AUCTION_CANCELED "eigene nein" je Vollscan sind (fremde Abbrüche? Listenwechsel?). Zählen je Scan, Beispiel-IDs gegen
+        die Vollscan-Liste davor/danach halten (war die ID im Scan davor da und ist sie danach weg?). Protokoll zusammenfassen (1 Zeile je Scan).
+    (2) AHS-VGL-DIAG: für 2589, 2592, 4338, 10940, 11083 je Vollscan-Paar eine Zeile: Auktionen weg (vorzeitig) / neu / "weg und gleich-billiger neu"
+        (Umstellen, AHledger-Regel) – per auctionID, Stückzahlen. Nur Protokoll, keine Entscheidung.
+    Reihenfolge: AHS-VS-HALT1 -> AHS-ABBR1 -> T750f -> T126d -> T126e/LOHNT1.
