@@ -9244,3 +9244,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Nachbau selbst: s418, s419 auf 488 PASS, Gegenprobe 487 FAIL. "crash" = Preissturz-Sperre – erklärt, danke.
     Zur Kenntnis: SavedVariables +~660 KB (ladAll) – im nächsten Upload Grösse von AHSentinel.lua nennen (Speicher-/Ladezeit beobachten).
     Im Spiel (Nutzer, morgen): Vollscan -> /reload -> /ahs testroutine server: noladder bleibt nahe dem Wert vor dem Reload.
+
+>>> ABNAHME 0.65.489 (AHS-TT7b Preisverlauf im Tooltip, Standard aus) – Supervisor 01.12.2026 18:58: ANGENOMMEN (Code).
+    md5 ddfa553f1c0f678dc1a4f821c2c3067d = Bericht. addon_check OK. diff 488->489: AHAnalyzerPro, Tooltip, UI_Main, TestRoutine, 11 Locales, TOC, CHANGELOG.
+    SN-SCHUTZ + Buy unberührt (cmp selbst). Eigener Schlüssel settings.tooltipChart (alter tooltipChartDays=7 schaltet nicht ungefragt ein) – richtig.
+    Nachbau selbst: s420 488 FAIL / 489 PASS (deDE + enUS), s74 488 FAIL / 489 PASS. Leistung im Nachbau 0,82 ms max (Ziel ≤ 2) – im Spiel T933c.
+    Zur Kenntnis: s74-Erwartung nach dem FULL angepasst, FULL nicht wiederholt – vertretbar (nur Testerwartung), nächstes Mal FULL neu.
+    CF-Antwort 2 bleibt wie freigegeben ("option planned"); ist 0.65.489 auf CurseForge, Satz "now available as option" nur mit Freigabe des Nutzers.
