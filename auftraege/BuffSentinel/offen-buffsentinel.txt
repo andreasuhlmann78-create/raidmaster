@@ -1216,3 +1216,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     - Tests: Login aus Kampf -> gesetzt; im Kampf -> nichts, nach Kampfende gesetzt; Option aus -> alter Wert zurück; ohne CVar -> kein Fehler;
       Zähler SetCVar im Test (keine Dauerschleife, höchstens 1 Setzen je Anlass).
     Ob das Lesen der Plaketten in Instanzen gesperrt ist, betrifft nur das Leuchten (BS-RASTER-GLOW1), nicht das Einschalten – das bleibt Messauftrag.
+
+>>> ABNAHME 0.9.98 (BS-PLAK1 Schritt 2, Freundes-Plaketten automatisch, Standard an) – Supervisor 01.12.2026 08:12: ANGENOMMEN (Code).
+    addon_check OK; md5 03cc61e1439b8913a9300a8adb5e6b72 = Bericht. diff 0.9.97->0.9.98: Core, Dispel, Options, Locales, SelfTest, TOC, CHANGELOG.
+    Selbst gelesen (Dispel.lua PlateAutoApply/Restore/CombatEnd): schon 1 -> nichts; im Kampf nur vormerken, Kampfende holt nach; alter Wert einmal
+    gemerkt, nur beim Ausschalten der Option zurück; Spieler stellt aus -> wieder an + Hinweis einmal (TipOnce); ohne CVar still. Keine Sperre ohne
+    Zeitlimit, keine Schleife. Entspricht Entscheid 07:11 genau.
+    Frei für download/ (Offiziere bekommen es so). Im Spiel bestätigen: Zeile PLAKETTE "automatisch eingeschaltet (Anlass …, vorher …)" im
+    nächsten BS-Protokoll/Upload; Verdacht konto- vs. figurweit wie im Bericht -> Zeile "vorher" auf zweiter Figur lesen.

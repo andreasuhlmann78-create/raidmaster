@@ -8941,3 +8941,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     - AHS-ABS-PL1 BELEG: Item 3465 "gemessen" springt zwischen den Ladevorgängen hin und her: 22'568 (07:22, 07:24, 07:50, 07:53) und 51'154 (07:32,
       07:43); ebenso 4359 1'632 <-> 3'699, 279968 1'292 <-> 2'929. Zwei Zustände -> Wert hängt von etwas ab, das beim Laden wechselt (Scan-Stand?
       Rechenreihenfolge? Zeitbasis?). Ursache belegen.
+
+>>> ABNAHME 0.65.476 (SN-ROT3 Variante a) – Supervisor 01.12.2026 08:10: ANGENOMMEN (Code), SN-SCHUTZ eingehalten.
+    Selbst geprüft: addon_check OK; md5 bc729072740a727370c7e6faa0312d4d = Bericht; GitHub-Release v0.65.476 = Zip (diff -rq leer).
+    diff 475->476: Sniper.lua NUR Sn:PromoteHit (Auswahl unter den Wartenden: frontLast kleinster, Gleichstand grösserer Abstand), Version, CHANGELOG.
+    UI_Sniper/Watcher/UI_Watcher byte-gleich. Kaufentscheid (≤ Max) unverändert – nur die Reihenfolge, welches Ziel vorne steht.
+    Nachbau selbst: s345, s360, s366, s381, s388, s393 PASS auf 476; s393 auf 475 ROT (950301 vorne 49,7 %) -> Gegenprobe stimmt.
+    Kleinigkeit NIEDRIG: Kommentar bei wReason = "g" sagt noch "grösster Abstand zum Max" – beim nächsten Mal anpassen (kein eigener Bau).
+    Im Spiel: Nutzer hat 0.65.476 seit 08:03 installiert. 2. SNIPER-SPIELTEST (gleiche 3 Ziele 2589/2592/4338, 10+ Min., mit Kaufklick wenn möglich)
+    entscheidet; Ziel vorne je Ziel 33 % ± 8 %, Käufe nicht weniger. download/ und CurseForge erst NACH diesem Spieltest.
+    Reihenfolge danach: AHS-FREMD1 (eigene Version) -> AHS-T126c -> AHS-T750d -> AHS-ABS-PL1.
