@@ -1,18 +1,17 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 30.11.2026 19:35 · Version 0.9.97 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.96. 0.9.97 = BS-LEIST-INV1 (Vorrat im Kampf gebündelt, Taschen-Filter, Speicher in LEISTUNG), BS-GLOW1-MESS + BS-PLAK1
-Schritt 1 (Zeile PLAKETTE, nur lesen), Protokollzeilen bis 600 Zeichen (ZAEHLER wurde bei 300 abgeschnitten).
+## Stand 01.12.2026 06:47 · Version 0.9.97 (in download/, angenommen 30.11. 20:07)
+download/ = 0.9.97 (= neueste Version). 0.9.97 = BS-LEIST-INV1 (Vorrat im Kampf gebündelt, Taschen-Filter, Speicher in LEISTUNG),
+BS-GLOW1-MESS + BS-PLAK1 Schritt 1 (Zeile PLAKETTE, nur lesen), Protokollzeilen bis 600 Zeichen. Keine offenen Aufträge. Seit 0.9.97 kein Upload.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "0.9.97 ANGENOMMEN": prom.sh 0.9.97 (download/), Bericht, Stand.
-2. Upload mit 0.9.97 auswerten: LEISTUNG (Speicher im längsten Rahmen negativ? = Speicherbereinigung), Vorrat im Kampf; PLAKETTE
+1. Upload mit 0.9.97 auswerten: LEISTUNG (Speicher im längsten Rahmen negativ? = Speicherbereinigung), Vorrat im Kampf; PLAKETTE
    (draussen/Instanz, lesbar/gesperrt, Freundes-Einstellung); ZAEHLER jetzt ganz (Ton, Ziel).
-3. BS-PLAK1 Schritt 2 (Option "Plaketten für Freunde automatisch", Standard aus) ERST mit Beleg aus PLAKETTE.
-4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
+2. BS-PLAK1 Schritt 2 (Option "Plaketten für Freunde automatisch", Standard aus) ERST mit Beleg aus PLAKETTE.
+3. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
