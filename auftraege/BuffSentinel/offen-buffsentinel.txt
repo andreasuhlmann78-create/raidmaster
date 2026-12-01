@@ -1236,3 +1236,10 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     sofort mitbauen; im Nachbau mit Forever-Bedingungen (C_CVar vorhanden? GetCVar?) prüfen. Eigene Version, vor allem anderen.
     NACHTRAG 08:55: Nutzer hat die Freundes-Plaketten 08:53 von Hand eingeschaltet (ohne vorherigen /reload-Beleg). Spieltest der Korrektur später:
     Shift+V aus -> /reload -> Plaketten müssen von selbst an sein + Zeile PLAKETTE "automatisch eingeschaltet (Anlass login, vorher 0)".
+
+>>> ABNAHME 0.9.99 (Befund HOCH Plaketten + BS-PLAK1-c) – Supervisor 01.12.2026 09:16: ANGENOMMEN (Code), Testversion.
+    addon_check OK; md5 1884438398d99b8913bd572838bcc92b = Bericht. diff 0.9.98->0.9.99: Core, Dispel, Locales, SelfTest, TOC, CHANGELOG.
+    Ehrlich: Ursache NICHT belegt (Verdacht "nocvar", Einstellungsname in Forever anders) – richtig als Verdacht gekennzeichnet. Jetzt jeder Ausgang
+    eine Zeile, Liste der Konsolen-Einstellungen (pcall, nur lesen), Ersatzname, Rücklesen, Fehler gezählt statt verschluckt. Nie FriendlyNPCs – gut.
+    download/ ERST NACH SPIELTEST (vorige Version wirkte im Spiel nicht): Shift+V aus -> /reload -> von selbst an + Zeile PLAKETTE (/bsen protokoll).
+    0.9.98 nicht nach download/ – richtig.

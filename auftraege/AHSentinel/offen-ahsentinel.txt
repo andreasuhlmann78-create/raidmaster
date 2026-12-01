@@ -8977,3 +8977,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     AUFTRAG AHS-T750e NIEDRIG: T750b soll diesen Zustand erkennen und die Ansicht als "übersprungen – ProfessionSentinel zeigt die Liste (Entscheid
     15.11.)" melden statt "im Client prüfen" (sonst bleibt der Punkt für PS-Nutzer ewig offen). Prüfung der AHS-Ansicht nur im Nachbau ohne PS.
     Dieser Lauf: 21 abgeschnitten, grösste Ansicht "Kaufen > Schnäppchen: 18" (neu gegenüber vorher) -> in AHS-T750d mit aufnehmen.
+
+>>> ABNAHME 0.65.477 (AHS-FREMD1, Fremdpreise AHledger im Tooltip) – Supervisor 01.12.2026 09:15: ANGENOMMEN (Code).
+    addon_check OK; md5 cd2c5b9f5681c3723caeba2a68554669 = Bericht; GitHub-Release v0.65.477 = Zip. diff 476->477: Fremd.lua neu (81 Zeilen), Tooltip.lua
+    (2 Aufrufe + Cache-Schlüssel), Locales, TOC, CHANGELOG. Sniper/UI_Sniper/Watcher/UI_Watcher byte-gleich (SN-SCHUTZ).
+    Selbst gelesen: F:DB prüft Format, abgelaufen, Markt, ablauf UND feste Obergrenze 1796857200 (09.12. 23:00 UTC), Forever, Horde, Alle|Horde, Region EU;
+    nur Tooltip-Anzeige (grau) mit Nennung "Prices from AHledger (ahledger.com)", Absatz "(geschätzt)"; kein Kauf/Verkauf/Marktwert liest A.Fremd.
+    Schnittstelle gegen Uploader 2.3.31 (fremd.py lua_text) abgeglichen: Reihenfolge {minBuyout, median, menge, absatzTag} passt (Feld 3, 2, 4, 9/10).
+    Nachbau selbst: s401 PASS 20/20 (deDE und enUS), Gegenprobe 0.65.476 ROT (5 von 12); s366 PASS.
+    Frei für download/ (CF 18:00). Im Spiel: nach Uploader 2.3.31 WoW EINMAL NEU STARTEN (neuer Ordner AHSentinel_Fremd), dann Tooltip eines Items
+    (z. B. Leinenstoff) -> graue Zeile "AHledger …". Reihenfolge danach: AHS-T126c -> AHS-T750d/e -> AHS-ABS-PL1.
