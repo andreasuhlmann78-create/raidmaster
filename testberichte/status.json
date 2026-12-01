@@ -1,13 +1,13 @@
 {
- "ausgewertet": "2026-12-01T07:47:59Z",
+ "ausgewertet": "2026-12-01T08:03:24Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
-   "berichte": 181,
+   "berichte": 184,
    "letzter_test": {
-    "id": "AHSentinel-1796107282-d3b844-1",
-    "version": "0.65.475",
-    "time": 1796107196,
+    "id": "AHSentinel-1796111126-7e5348-3",
+    "version": "0.65.476",
+    "time": 1796111033,
     "counts": {
      "client": 1,
      "fehler": 1,
@@ -19,12 +19,12 @@
     {
      "addon": "AHSentinel",
      "art": "test",
-     "version": "0.65.475",
+     "version": "0.65.476",
      "client": "forever 1.60.1 (Interface 16001)",
      "id": "T750",
      "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
-     "detail": "ergebnis: 28 Befunde · dazu 140 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 151 von 156 Ansichten · dazu 2 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 28 · gekürzt (Tooltip) 140 · je Ansicht: Fenster > Preisverlauf: 46 · Fenster > … | erwartet: 0 Befunde · geprüft m von m",
-     "bericht": "AHSentinel-1796107282-d3b844-1"
+     "detail": "ergebnis: 21 Befunde · dazu 136 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 164 von 164 Ansichten · dazu 2 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 21 · gekürzt (Tooltip) 136 · je Ansicht: Kaufen > Schnäppchen: 18 · Kaufen > Sc… | erwartet: 0 Befunde · geprüft m von m",
+     "bericht": "AHSentinel-1796111126-7e5348-3"
     }
    ],
    "fehler_spiel": []
@@ -263,12 +263,12 @@
   {
    "addon": "AHSentinel",
    "art": "test",
-   "version": "0.65.475",
+   "version": "0.65.476",
    "client": "forever 1.60.1 (Interface 16001)",
    "id": "T750",
    "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
-   "detail": "ergebnis: 28 Befunde · dazu 140 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 151 von 156 Ansichten · dazu 2 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 28 · gekürzt (Tooltip) 140 · je Ansicht: Fenster > Preisverlauf: 46 · Fenster > … | erwartet: 0 Befunde · geprüft m von m",
-   "bericht": "AHSentinel-1796107282-d3b844-1"
+   "detail": "ergebnis: 21 Befunde · dazu 136 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 164 von 164 Ansichten · dazu 2 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 21 · gekürzt (Tooltip) 136 · je Ansicht: Kaufen > Schnäppchen: 18 · Kaufen > Sc… | erwartet: 0 Befunde · geprüft m von m",
+   "bericht": "AHSentinel-1796111126-7e5348-3"
   },
   {
    "addon": "GuildSentinel",
@@ -402,11 +402,11 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 331,
+    "anzahl": 332,
     "neueste": "testberichte/diagnose/AHSentinel/0.65.476-81d0facaaea5.txt"
    },
    "BuffSentinel": {
-    "anzahl": 302,
+    "anzahl": 303,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.98-fa5c6446216b.txt"
    },
    "GSMesstest": {
@@ -418,26 +418,26 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 416,
+    "anzahl": 417,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 304,
+    "anzahl": 305,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 386,
+    "anzahl": 387,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 358,
+    "anzahl": 359,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 448,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796059935-32b38e.json"
+    "anzahl": 449,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796111277-29989b.json"
    }
   }
  }
