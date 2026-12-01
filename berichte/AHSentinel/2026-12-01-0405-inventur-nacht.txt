@@ -1,0 +1,28 @@
+BERICHT AHSentinel – Inventur der Nacht (Regel "kein Stillstand über 30 Min.") · 01.12.2026 04:05
+Projekt-Sitzung AHSentinel.
+
+Erledigt seit 19:16 (Reihenfolge Entscheid 19:16):
+- AHS-CF-POST1: belegt (Bericht 19:25)
+  - 0.65.473 mit P1/P2: veröffentlicht 20:05, angenommen 20:07
+  - Antworttexte EN liegen beim Nutzer
+- Nachbau des alten AH (Classic Era/Anniversary): Einstellen, Suche/Filter, getAll alle 15 Min., Kaufen, Gebote, Abbrechen, Verkauf,
+  Sperre, Serverfehler, Serie
+  - 20 Legacy-Läufe im Gesamtlauf
+  - kein Fehler im Addon gefunden; 1 Hinweis NIEDRIG: angebrochener Stapel in der Serie ohne eigenen Satz
+- Messungen:
+  - Charts-Liste vor/nach R1–R7 gleich
+  - deutsche Reste in allen 10 Sprachen: keine (fester Test s399)
+- Gesamtlauf 0.65.473: 508/508 (03:00)
+- SN-ROT3 (a) auf 0.65.473 fertig vorbereitet, nicht eingebaut (Bericht 03:17)
+
+Ohne Spieldaten, Freigabe oder Entscheid ist nichts Baubares mehr offen. Es warten:
+- Nutzer:
+  - Spieltests (Prüfliste 14 Punkte, Sniper 3 Ziele / SNIPER-WECHSEL, Testroutine server+ui, 2 Vollscans, CSV)
+  - CurseForge-Antworten posten
+  - Frage Graph im Tooltip
+- Supervisor (seit 20:07 kein Kontrollgang):
+  - Berichte 20:41 (+ Nachträge), 22:33, 22:40, 03:00, 03:17
+  - Hinweis NIEDRIG Serie
+- Nach Spieldaten: T126b, T459, SP1 (d), CAN2, SN-ROT3 (a) -> 0.66.0 nach Abnahme-Runde
+
+Nächster Punkt: weiter alle 15 Min. ins Repo schauen. Um 06:15 stand-aktuell.md neu schreiben (Entscheid 19:16).
