@@ -1312,3 +1312,15 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     (6 Kampf-Blöcke vom 29.11., ~5 KB). Die Zusage "neueste Einträge stehen oben und bleiben" stimmt im Spiel nicht – der Schnitt trifft den Teil
     davor. Für das Fenster: Kopf + Diagnose kurz (BS-M1 nur Zusammenfassungszeile, Blöcke nur im Upload), dann die neuesten Einträge, dann kürzen.
     Test im Nachbau mit echten Grössen (BS-M1 6 Blöcke + 200 Einträge, Grenze 8 KB) – Gegenprobe 0.9.101 muss rot sein.
+
+>>> SPIELTEST Testroutine 0.9.101 (Nutzer 16:44, berichte/Supervisor/2026-12-01-1644-bs-testroutine-0.9.101.txt) – Supervisor 16:45:
+    FEHLER 7 -> 3. Im Spiel jetzt OK: T294 (Fenster), T285 (Waffensätze), T29 (Ereignisse), T250 (längstes eigenes Bild 27,6 ms statt 43,9),
+    Testfehler nicht mehr im echten Zähler ("Fehler im Spiel" fehlt). T29: die Belegzeile "Buffleiste sichtbar (gewollt) n · neue Fehler 0" steht
+    nicht in der Zusammenfassung – im nächsten Bericht aus dem Upload nennen (Pflicht aus der Abnahme 0.9.101).
+    Offen (MITTEL, mit den neuen Ist-Werten jetzt belegbar):
+    - T286 Raster-Anordnung: "role o=43125 p4=TOPLEFT 14/-22 x3=76 y1=-22 aktiv=true n=7 · raid x6=14 y6=-78 y16=-190 · grow up=BOTTOMLEFT 76/8
+      right=TOPLEFT 14/-78 left=TOPRIGHT -14…" (Zeile im Spiel gekürzt – ganze Werte im Upload). Ursache daraus belegen, dann korrigieren.
+    - T88 Neuinstallation: "profil=false, auto{enabled=true,share=true}" – nach Neuinstallation fehlt das Profil. Ursache belegen.
+    - T162 hängt an T286.
+    DOWNLOAD: 0.9.101 FREI für download/ (Protokollfenster im Spiel behoben, kein neuer HOCH-Befund; T286/T88 bestanden schon vorher).
+    Reihenfolge: BS-PROT-INHALT -> T286 -> T88.
