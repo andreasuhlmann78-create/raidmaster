@@ -1,0 +1,32 @@
+BuffSentinel 0.9.99 – Befund HOCH 01.12. 08:53 (0.9.98 schaltet Freundes-Plaketten nicht ein) + BS-PLAK1-c – umgesetzt, zur Prüfung
+Testversion in announce/ (Discord), download/ erst nach Annahme.
+
+1) Ursache – was belegt ist, was nicht
+   Belegt (Upload 08:52, BuffSentinelDB des Laptops, 7 Sitzungen mit 0.9.98): im Profil gibt es KEIN plateSet und KEIN plateOld. PlateAutoApply
+   schreibt beides genau dann, wenn es gesetzt hat. Also wurde nie gesetzt; Ausgang war "nocvar", "already", "pending", "off" (Option nicht aus:
+   plateAuto fehlt = an) oder der Aufruf fiel weg bzw. ein Fehler wurde vom pcall verschluckt.
+   Belegt im Nachbau (Forever-Bedingungen: PLAYER_LOGIN, dann PLAYER_ENTERING_WORLD mit C_CVar-Nachbildung "0"): der Weg setzt auf "1".
+   Registrierung (PLAYER_LOGIN registriert, PEW kommt danach), db vorhanden, keine Sperre, Testroutine läuft nicht automatisch.
+   Verdacht, zu messen: nameplateShowFriends gibt es in WoW Forever nicht (C_CVar.GetCVar -> nil -> "nocvar", still). Das hätte genau dieses Bild.
+   GetCVar selbst geht (countdownForCooldowns = 0 wird jede Sitzung gelesen). Nicht belegt – deshalb 2).
+2) Umgesetzt
+   a) BS-PLAK1-c: jeder Ausgang EINE Zeile je Sitzung (gleicher Ausgang/Anlass/Wert nicht doppelt):
+      "PLAKETTE Freundes-Plaketten: <automatisch eingeschaltet | schon an | Option aus, nichts verstellt | Einstellung nicht gefunden, nichts verstellt |
+       im Kampf, für Kampfende vorgemerkt | Setzen vom Client abgelehnt | Testroutine läuft, nichts verstellt> (Anlass …, Einstellung <Name> = <Wert>,
+       nachher <zurückgelesen>)". Die erste Zeile der Sitzung hängt an: "Einstellungen mit nameplate+friend: <Name=Wert …>" (C_Console.GetAllCommands,
+       nur lesen) – damit steht im nächsten Upload, welche Einstellung der Client wirklich hat.
+   b) Einstellungsname: zuerst nameplateShowFriends, fehlt er: nameplateShowFriendlyPlayers (Verdacht, zu messen; die Liste aus a) belegt es).
+      Nie nameplateShowFriendlyNPCs (NPC-Plaketten wären unerwünscht).
+   c) Nach dem Setzen zurücklesen; nur "1" gilt als gesetzt, sonst "abgelehnt" (auch wenn SetCVar Erfolg meldet) und nicht als gesetzt gemerkt.
+   d) Ereignisse rufen BS:PlateAutoEvent: Fehler gehen an CountError (Fehlerliste), statt im pcall zu verschwinden; während der Testroutine eine Zeile
+      "Testroutine läuft" statt still nichts.
+   e) Messzeile des Kampfs (0.9.97) liest dieselbe gefundene Einstellung.
+3) Spieltest (Nutzer, bitte so):
+   Umschalt+V (Freundes-Plaketten aus) -> /reload -> Plaketten müssen von selbst an sein. Dann Upload. Erwartet: Zeile PLAKETTE "automatisch eingeschaltet
+   (Anlass Einloggen/Gebiet, Einstellung … = 0, nachher 1) · Einstellungen mit nameplate+friend: …". Bleiben sie aus, zeigt dieselbe Zeile den Grund.
+Tests: T293 neu (Ersatzname + Liste + Rücklesen; schon an einmal; abgelehnt; Erfolg gemeldet aber nicht übernommen -> abgelehnt; Option aus;
+Testroutine; Fehler gezählt; ohne Einstellung einmal). T292 angepasst (neue Zeile). Gegenproben rot: Doppelzeilen-Sperre weg, nur erster Name,
+Testroutine-Sperre weg, Fehlerzählung weg, Rücklesen weg.
+Nachbau 8× PASS (forever/era/tbc/retail × enUS/deDE). addon_check buffsentinel__buffsentinel-0.9.99.BuffSentinel.zip: OK. md5 18844383…
+Hinweis download/: 0.9.98 (angenommen 08:12) habe ich wegen des Befunds HOCH NICHT nach download/ befördert – sie bringt nichts Neues, das wirkt.
+download/ bleibt 0.9.97 bis zur Annahme von 0.9.99.
