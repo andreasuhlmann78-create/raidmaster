@@ -9309,3 +9309,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (Fehler fängt resume). (2) AH-KALT zählt echte Bilder/Abgaben ("in n Bildern, längstes Bild x ms"). (3) s427 erweitern: yields > 0 während
   UI.splitCo, A.takt.blockedAt ohne UI_Main/UI_Buy, panel gesetzt, kein Lua-Fehler; Gegenprobe 0.65.495 muss ROT sein. (4) Prüfen, ob der
   Vorbau (UI:PrebuildTab) dieselbe Falle hat. Danach als 0.65.496 zur Prüfung.
+
+>>> ABNAHME 0.65.496 (Supervisor 02.12. 00:45): ANGENOMMEN (AHS-AHSTATE2 + AHSTATE2-B umgesetzt im Nachbau; im Spiel zu bestätigen).
+  md5 2eb528105bf92b59ec78d50d4268a448 = Bericht. diff gegen 0.65.495: AHAnalyzerPro.lua (Version + A:Pause gibt true bei Abgabe – kein
+  anderer Aufrufer nutzt den Rückgabewert, grep), UI_Main.lua (BuildTabSplit über A:PCall, äussere pcall-Hülle in ui:coldtab weg, Vorbau
+  ebenso, AH-KALT "in n Bildern, längstes Bild x ms"), toc, CHANGELOG EN/DE. SN-SCHUTZ cmp gleich.
+  Eigener Fühler zz_probe_split (UI_REAL): 0.65.496 "yields während splitCo 2, kein blocked, Reiter in 2 Bildern, längstes Bild 5,6 ms"
+  (Reiter bauen 7,4 ms gesamt); Gegenprobe 0.65.495 "yields 0, blocked UI_Main.lua:5568". s427 11/11 + s428 5/5 PASS; Gegenprobe 0.65.495
+  FAIL 3 bzw. 2 -> Tests greifen jetzt. s10_buy_tab 17/17, s421 8/8, s344 5/5, s49 12/12. addon_check OK.
+  Im Spiel (Entwicklermodus): /reload, sofort AH öffnen mit Einkauf -> AH-KALT "Reiter in n Bildern, längstes Bild ≤ 12 ms", kein LANGSAM.
