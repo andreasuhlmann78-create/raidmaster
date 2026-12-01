@@ -9044,3 +9044,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     jeweils zur selben Sekunde wie UI-PREBUILD (Reiter buy). Im Nachbau mit den Spieldaten 07:44 baute cache:warm die Liste nicht. Verdacht, zu messen:
     das Vorbauen des Reiters fragt mehr als 40 Namen ab. Kein Ruckeln (keine LANGSAM-Zeile), aber 5,6 MB bleibend – belegen, wer die 41. Abfrage
     stellt (Zähler je Aufrufer in NAMEN-AUFBAU), dann entscheiden. Reihenfolge: nach T126d.
+
+>>> SPIELTEST UI 0.65.480 (Nutzer 11:32, berichte/Supervisor/2026-12-01-1132-testroutine-ui-0.65.480.txt) – Supervisor 11:37:
+    T750d IM SPIEL BELEGT: OK 7 · FEHLER 0 (vorher 08:43: 24 Befunde). T750e wirkt: "Beste Rezepte … übersprungen – ProfessionSentinel zeigt die Liste".
+    Offen nur T750b am Briefkasten (Nutzer stellt sich hin, dann erneut).
+    BEOBACHTUNG, Verdacht zu messen (NIEDRIG, AHS-LOHNT1): zwischen 11:06 (0.65.479) und 11:32 (0.65.480) wechselt "Lohnt bis (S3)" bester Weg
+    ah 42 / haendler 18 -> ah 2 / de 1 / haendler 57 und Markt-Reiter Flippen 11 -> 0, Heute 10 -> 8. Code 479->480 berührt das nicht (diff selbst:
+    nur Anzeige S1–S4). Verdacht: hängt am Zustand AH offen/zu oder am Preisalter. Im nächsten Bericht kurz belegen, woran "bester Weg ah" hängt –
+    wenn am AH-Zustand: ist das gewollt (Lohnt-bis sollte nicht vom offenen Fenster abhängen)?
