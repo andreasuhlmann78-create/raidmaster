@@ -1,25 +1,23 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 05:01 · Version 0.65.474 (Discord); Referenz SN-SCHUTZ 0.65.472; CurseForge 0.65.423
+## Stand 01.12.2026 05:35 · Version 0.65.475 (Discord); Referenz SN-SCHUTZ 0.65.472; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
- lesen). Arbeitskopie /home/claude/AHSentinel (= 0.65.474 + AHS-SER2 Entwurf). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
+ lesen). Arbeitskopie /home/claude/AHSentinel (= 0.65.475). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
  <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
-Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL weder scenarios_new.lua noch run_all.sh ändern. FULL 0.65.474: 510/510 grün (mit altem AH und enUS für s395/s395b/s396).
+Nachbau: FULL=1 nur auf Kopie und ALLEIN; während FULL weder scenarios_new.lua noch run_all.sh ändern. FULL 0.65.475: 510/510 grün (mit altem AH und enUS für s395/s395b/s396).
 Nach jedem Push: Release-Asset gegen Zip (gh api …/releases/assets/<id>, entpacken, diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
 - Nachtschicht bis 01.12. 06:15 (Entscheid 19:16). Wecker alle 15 Min.
-- 0.65.474 AHS-W2E2 (Entscheid 04:07 "erst ab 1s Gebühr fragen") veröffentlicht, zur Prüfung.
-  BELEGT: Forever-Mindesteinzahlung jetzt 1c (Spieldaten 30.11. db.minDeposit = 1) -> W2E2 wirkt auch in Forever.
-- AHS-SER2 (NIEDRIG): in der Arbeitskopie gebaut (Chatzeile "x behalten (kein voller Stapel)" im alten AH).
-  Im Nachbau mit Gegenprobe geprüft (/tmp/claude-0/simd2). Kommt als 0.65.475; Test-Ergänzung s6_batch noch ins Repo.
+- 0.65.474 AHS-W2E2 ANGENOMMEN 05:20 (Forever-Mindesteinzahlung 1c bestätigt, wirtschaft-forever.md nachgeführt).
+- 0.65.475 AHS-SER2 (Chatzeile "x behalten (kein voller Stapel)" im alten AH) veröffentlicht, zur Prüfung.
 - 0.65.473 (CF-POST1 P1/P2) angenommen 20:07.
 - Nachbau altes AH (SIM_LEGACY=1, ahanalyzerpro bis fee588d), nur Tests: Einstellen, Suche mit Filtern, getAll nur alle 15 Min.
   (sonst seitenweise), Kaufen (Ware per Post), Gebote, Abbrechen, Verkauf/Rechnung. 16 Legacy-Läufe im Gesamtlauf, alle grün;
   FULL 499/499 (22:33). Messberichte 20:41 (+Nachträge), 22:40 (Charts-Liste: kein Unterschied 467/473).
 - Bericht 20:41 Punkt 3 ZURÜCKGEZOGEN (21:40): Es war Preis 9s / Gebühr 1s, nicht 9c / 1c (Münz-Symbole im Nachbau-Text entfernt).
   W2-E arbeitet wie entschieden. Kein Entscheid nötig.
-- SN-ROT3 Variante (a) vorbereitet: Kopie /tmp/claude-0/rot3v/va, Test /tmp/claude-0/s393_test.lua, Rückweg /tmp/claude-0/rueckweg472/.
+- SN-ROT3 Variante (a) vorbereitet (neue Versionsnummer, nicht 474): Kopie /tmp/claude-0/va473 bzw. /tmp/claude-0/rot3v/va, Test /tmp/claude-0/s393_test.lua, Rückweg /tmp/claude-0/rueckweg472/.
   Einbau NUR wenn die Spielzeile SNIPER-WECHSEL "davon aus mehreren" > 0 zeigt UND der Supervisor freigibt, als eigene Version.
 
 ## Nächste Schritte (Reihenfolge Entscheid 19:16)
