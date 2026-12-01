@@ -1304,3 +1304,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     T29: Buffleisten-Knöpfe zählen nicht mehr (Entscheid BS-LEISTE1) – nur als Verdacht angenommen: der nächste Lauf MUSS mit "Buffleiste sichtbar
     (gewollt) n · neue Fehler 0" belegen, dass der eine Knopf ein Buffleisten-Knopf war; sonst ist es eine verdeckte Regression -> Befund.
     Spieltest (Nutzer): /bsen protokoll (Text sichtbar?) + /bsen testroutine; Upload für Zeile FENSTER.
+
+>>> SPIELTEST 0.9.101 /bsen protokoll (Nutzer 16:44, berichte/Supervisor/2026-12-01-1644-bs-protokoll-0.9.101.txt) – Supervisor 16:44:
+    BS-PROT-LEER IM SPIEL BEHOBEN: das Fenster zeigt Text (7'990 Bytes kopiert) mit Hinweis "Der Text war zu lang … ganzes Protokoll im Upload".
+    -> 0.9.101 frei für download/, sobald die Testroutine (T29-Beleg, T286 Ist-Werte) ohne neuen HOCH-Befund durch ist.
+    BEFUND MITTEL BS-PROT-INHALT: Im gekürzten Fenster steht KEIN einziger Eintrag. Der Platz geht an "== Diagnose" mit der alten Messung BS-M1
+    (6 Kampf-Blöcke vom 29.11., ~5 KB). Die Zusage "neueste Einträge stehen oben und bleiben" stimmt im Spiel nicht – der Schnitt trifft den Teil
+    davor. Für das Fenster: Kopf + Diagnose kurz (BS-M1 nur Zusammenfassungszeile, Blöcke nur im Upload), dann die neuesten Einträge, dann kürzen.
+    Test im Nachbau mit echten Grössen (BS-M1 6 Blöcke + 200 Einträge, Grenze 8 KB) – Gegenprobe 0.9.101 muss rot sein.
