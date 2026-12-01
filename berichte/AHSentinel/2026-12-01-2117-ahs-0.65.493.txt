@@ -1,0 +1,30 @@
+AHSentinel 0.65.493 – AHS-FC-EVAL1 (forecast-eval: Pause nach dem Vorbereiten, Messung) + AHS-T126e (Auslöser des Namensaufbaus) – umgesetzt, zur Prüfung
+Zeit 21:17 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026 (aus dem neuesten Protokoll im Repo, kein eigener Auftrag – Fortsetzung Hinweis T126c "forecast-eval")
+
+SN-SCHUTZ: berührt NEIN. Nur Forecast.lua und Names.lua (+TOC/CHANGELOG); Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller gleich wie 0.65.492 (cmp).
+
+1) BEFUND (testberichte/diagnose/AHSentinel/0.65.486-aca977dc3d89.txt): dreimal gleich "LANGSAM Hintergrund-Aufgabe forecast-eval · 0 Schritte ·
+   längster Schritt 18–19 ms bis Forecast.lua:902 · Speicher im Schritt +4103/+4104 KB" (16:20:40, 16:58:33 u. a.). Zeile 902 (0.65.486) = die
+   erste Pause in Fc:EvalCore nach 50 Einträgen -> der Schritt umfasst Daten holen, Kopie der Statistik (CopyCounts) und die ersten 50 Einträge.
+2) NACHBAU mit den Spieldaten 12:04 (dbg_fc_copy/dbg_fc_eval): forecastStats 6 Schlüssel/147 Einträge, Kopie 0,8 ms +11 KB; Data() 0,0 ms;
+   50 Einträge Decode 1,5 ms +3 KB. -> Die 4,1 MB / 19 ms sind NICHT nachgestellt. Verdacht, zu messen: im Spiel zählt collectgarbage("count")
+   den Speicher aller Addons; oder die Daten im Spiel sind andere als 12:04 (Uploader-Stand).
+3) ÄNDERUNG: in Fc:EvalCore eine Pause nach dem Vorbereiten (nur im Hintergrund, pause=true). Damit nennt die LANGSAM-Zeile im Spiel die Stelle
+   getrennt: Ende bei der neuen Pause = Vorbereitung; Ende bei der Pause in der Schleife = Einträge. Rechnung unverändert.
+3b) AHS-T126e – URSACHE BELEGT (Code + Nachbau): Protokoll 0.65.486 "NAMEN-AUFBAU deDE · 33223 Namen · 187–367 ms · ausgelöst von ? [names] ·
+   direkt vorher: ? [names] 38×". Die Aufgabe "names" (Names.lua, A:On SCAN_FINISHED/READY -> N:LearnFromMarket) fragt für JEDES Item im Markt
+   N:BuiltinGet; nach DIRECT_MAX (40) Einzelabfragen wird die ganze Liste gebaut (mit Pausen, kein langes Bild). Caller() übersprang alle
+   Names.lua-Stellen -> blieb "?". Jetzt: liegt der ganze Aufruf in Names.lua, nennt die Zeile die zweite Names.lua-Stelle (die erste ist die
+   Nachschlage-Funktion). Nachbau mit echtem Scan: vorher "ausgelöst von ? [names] · 40×" (= Spiel), jetzt "ausgelöst von Names.lua:617 [names]"
+   (= N:LearnFromMarket, BuiltinGet je Item). Der Aufbau selbst (33'223 Namen, +5 MB, einmal je Sitzung, in Pausen) bleibt – er ist für den
+   Vergleich mit der eingebauten Liste nötig.
+4) TESTS: s425_t126e_eigene_stelle (neu, 6/6), Gegenprobe 0.65.493 ohne T126e (Kopie vor der Änderung) ROT (2: "?" als Auslöser).
+   s424_fc_eval_pause (neu): leeres Journal -> genau eine Pause, Auswertung fertig. Gegenprobe 0.65.492 ROT (0 Pausen).
+   - EHRLICH: der erste FULL-Lauf 0.65.493 (20:55) wurde verworfen – ich habe währenddessen s425 laufen lassen (Regel "FULL allein" verletzt).
+     Abgebrochen bei 64, T126e mit in diese Version genommen, FULL neu allein gestartet.
+   - FULL=1 allein (neu) auf der Kopie 0.65.493: 543/543 bestanden (541 + s424 + s425; s261 korrigiert; mit altem AH, enUS und UI_REAL).
+   - addon_check: "AHSentinel-0.65.493.zip: OK".
+   - md5 AHSentinel-0.65.493.zip = ac1bce0dc228deeb01257e9f249fc66a (113 Dateien).
+5) Im Spiel (Entwicklermodus): nach dem Laden /ahs protokoll -> Zeile "LANGSAM … forecast-eval … bis Forecast.lua:<Zeile>" – die Zeile sagt,
+   welcher Teil die 19 ms / 4 MB hat; dann gezielt teilen.
