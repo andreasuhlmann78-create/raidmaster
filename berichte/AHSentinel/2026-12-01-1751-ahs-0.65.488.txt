@@ -1,0 +1,32 @@
+AHSentinel 0.65.488 – AHS-LOHNT1 (Leitern nach /reload) + AHS-API-FLUSH1 – umgesetzt, zur Prüfung
+Zeit 17:51 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.487 (cmp).
+
+1) AHS-LOHNT1 – URSACHE BELEGT (Code + Spieldaten 12:04 + Nachbau)
+   VS:Ladder liest (1) cmp.lad (Arbeitsspeicher, alle Items des letzten Vollscans), (2) mem, (3) fullScan.ladder (gespeichert). Gespeichert
+   wurden nur die VERFOLGTEN Items (VS:Track, st.ladder je Item des TrackedSet, Rest gelöscht): Spieldaten 12:04 = 582 Leitern bei 7'630
+   Items im Markt. Nach /reload ist (1) leer -> für ~92 % der Items keine Leiter -> A:FlipCheck "noladder" -> kein AH-Weg, Flippen fällt
+   weg. Genau das Bild 17:08 (noladder 54 von 60 nach Reload, 8 davor).
+   Fix: beim Ausloggen/Reload (PLAYER_LOGOUT) die Leiter-Texte ALLER Items des letzten Vollscans als fullScan.ladAll speichern (flache Kopie
+   der vorhandenen Texte, keine neuen Zeichenketten; ~93 Bytes je Item -> ~660 KB in der Datei bei 7'000 Items), Zeit = Scan-Zeit
+   (fullScan.ladAllT). VS:Ladder liest ladAll, solange in dieser Sitzung noch kein Vollscan im Speicher ist; Alter = Scan-Zeit (die
+   48-Std.-Grenze VS.QUEUE_AGE gilt wie bisher). Ohne Vollscan in einer Sitzung bleibt der vorige Stand. Nie in der Testroutine.
+   Zur Frage "crash": FlipBlocked "crash" = Preissturz-Sperre (A:IsCrashed): der letzte Preis liegt unter 60 % des Marktwerts
+   (CRASH_FACTOR 0,6) und der Preis davor (mindestens 6 Std. älter, innert 4 Tagen) ebenfalls – dann kein Flip.
+2) AHS-API-FLUSH1 – Abonnenten messen
+   API.Subscribe merkt die Stelle des Abonnenten (Addon/Datei:Zeile aus debugstack, erste Zeile ausserhalb von API.lua; Nachbau
+   debug.getinfo). API.Flush misst je Abonnent Zeit und Speicher; der langsamste -> Protokoll "API-FLUSH langsamster Abonnent <Addon/Datei:
+   Zeile> · Grund scan · x ms · Speicher ±KB · n Abonnenten" (ab 8 ms) und in die laufende Vollscan-Messung ("langsamster Abonnent der
+   Schnittstelle", Feld vollscan_api, VOLLSCAN-Messungszeile). Ist es ein anderes Addon: an den Supervisor; ist es AHS: Portionen.
+3) TESTS (ahanalyzerpro)
+   - s418_lohnt1_leiter_reload (neu, 10): Vollscan, Item ohne gespeicherte Leiter, PLAYER_LOGOUT, Arbeitsspeicher leer -> Leiter gleich
+     (Mindestpreis, Stufen), Alter = Scan, FlipCheck ohne "noladder". Gegenprobe 0.65.487 ROT (5).
+   - s419_api_flush1 (neu, 5): Abonnent "ProfessionSentinel/Core.lua:77" 12 ms -> Protokollzeile, Messung, Zeile in MeasureLines.
+     Gegenprobe 0.65.487 ROT (3).
+   - FULL=1 allein auf der Kopie 0.65.488: 537/537 bestanden (535 + s418 + s419), mit altem AH, enUS und UI_REAL.
+   - addon_check: "AHSentinel-0.65.488.zip: OK" (Tests der gemeinsamen Dateien bestanden).
+   - md5 AHSentinel-0.65.488.zip = 89c3df72fb76adfe4d20d221a74221c5 (113 Dateien).
+4) Im Spiel bitte: Vollscan, /reload, /ahs testroutine server -> Zeile "Lohnt bis … ohne AH-Weg noladder" sollte nahe dem Wert vor dem
+   Reload bleiben; Flippen-Zeilen gleich.

@@ -1,19 +1,19 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 17:15 · Version 0.65.487 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.487.
+## Stand 01.12.2026 17:51 · Version 0.65.488 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.423
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.488.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
-- FULL=1 nur auf Kopie und ALLEIN (01.12. 12:2x einmal verletzt, Lauf verworfen). FULL 0.65.487: 535/535 grün, mit 20+ Läufen im alten AH (#altesAH), enUS und UI_REAL (s404).
+- FULL=1 nur auf Kopie und ALLEIN (01.12. 12:2x einmal verletzt, Lauf verworfen). FULL 0.65.488: 537/537, mit 20+ Läufen im alten AH (#altesAH), enUS und UI_REAL (s404).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
 - 0.65.476 SN-ROT3 (a) ANGENOMMEN, FREI für download/ -> geplante Aufgabe 17:50 legt nach download/ (18:00).
 - ANGENOMMEN: 477, 478, 479, 480 (im Spiel: T126c, PL1, T750d belegt). CF 18:00: neueste angenommene.
 - ANGENOMMEN auch 0.65.481. Zur Prüfung: 0.65.482 VS-HALT1 (Item-Liste nach Scan async; Takt "1164 ms bis :221" belegt), ABBR1, T126d, T126e, LOHNT1.
-- ANGENOMMEN 482, 483 (CF 18:00: 0.65.483). Zur Prüfung: 0.65.484 (T750f), 0.65.485 (VS-MESS1, T126e, Zeitgeber-Stelle), 0.65.486 (T126f Item im Schritt), 0.65.487 (VGL-DIAG2 AHledger-Regel, PD7-Grund).
-- Danach: AH_STATE-Empfänger UI_Main.lua:5604 17 ms (NIEDRIG), T126e tail call 39×, AHS-T261 (NIEDRIG). Im Spiel: 2 Vollscans je Sitzung (Supervisor 14:40).
+- ANGENOMMEN bis 0.65.486 (CF 18:00: 0.65.486). Zur Prüfung: 0.65.487 (VGL-DIAG2, PD7-Grund), 0.65.488 (LOHNT1 Leitern nach Reload, API-FLUSH1).
+- Danach: 0.65.489 TT7b (Kopie /tmp/claude-0/ahs489 fertig), 0.65.490 FREMD2+FREMD3 (Arbeitskopie), dann AHSTATE1 (Patch scratchpad/ahstate1.patch), AH_STATE-Empfänger UI_Main.lua:5604 17 ms (NIEDRIG), T126e tail call 39×, AHS-T261 (NIEDRIG). 17:50 geplante Aufgabe download/. Im Spiel: 2 Vollscans je Sitzung (Supervisor 14:40).
   Hinweise NIEDRIG: CSV Trend_30T leer (27 Tage < 30), AH-STATE 16,8 ms vor Vorbau, Kommentar wReason "g" anpassen.
   Debug-Szenarien mit echten Daten: /tmp/claude-0/simd2 (dbg_warm_echt, dbg_steps_echt; SV_FILE=/tmp/claude-0/lap0744/AHSentinel.lua).
 
