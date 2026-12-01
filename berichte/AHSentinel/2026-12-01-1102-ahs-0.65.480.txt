@@ -1,0 +1,43 @@
+AHSentinel 0.65.480 – AHS-T750d (S1–S4 abgeschnitten, prüfbar mit festen Beispieldaten) + AHS-T750e – umgesetzt, zur Prüfung
+Zeit 11:02 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 01.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.lua gleich wie in 0.65.479 (cmp).
+
+1) NACHBAU MIT ECHTER TEXTBREITE (neu: s404, UI_REAL=1)
+   Der Nachbau hatte schon eine Textbreiten-Schätzung (Sim.TextWidth, FontString:IsTruncated), sie war aber nirgends eingeschaltet.
+   s404 fährt "/ahs testroutine ui" mit FESTEN Beispieldaten (Markt gefüllt und gescannt, AH danach zu; Entzaubern 1155 (105g 9s 36c)
+   und 9999 (999g 99s 99c); Detail "Du (30 Tage) … Einkauf Ø 4g99s99c"; eine Zeile "unplausibel: Gewinn > 300 %") in deDE und enUS.
+   0.65.479: 24 Befunde, alle vier Stellen aus dem Spiel nachgestellt (S2 773 px in 618/622 px, S3 347 in 284, S4 123 in 118, S1 235 in 120).
+   0.65.480: 0 Befunde (12 "gekürzt mit Tooltip" = die Fusszeile, Zahlen sichtbar), geprüft 164 von 164 Ansichten.
+
+2) GEÄNDERT
+   S1 UI_MarketView.lua, Markt-Tabelle Spalte "Stand": bei r.implausible nur "unplausibel"; der Grund ("Gewinn > 300 % – Daten prüfen")
+      als eigene Zeile im Tooltip der Zeile. "lernt noch (n von 20)" bleibt ganz.
+   S2 UI_MarketView.lua, Fusszeile (p.info). BELEGT, warum nur bei AH zu: dann hängt hinten "   |   Auktionshaus öffnen, um Käufe direkt
+      auszuführen" an (Zeile 1689). Die Zahlen stehen vorne (Heute-Kopf mit Kapitalbedarf ~550 px < 618 px) und bleiben sichtbar; der Rest
+      ist reiner Text -> gekürzt, die ganze Zeile im Tooltip (Mausbereich über der Zeile, uiaFullTip für T750). Keine "880 px"-Täuschung durch
+      Münz-Texturen: der Text war wirklich so lang.
+   S3 UI_MarketView.lua, Markt-Detail: "Einkauf Ø …" in eine zweite Zeile (wie Preisleiter/Gelernt).
+   S4 UI_Ledger.lua, Entzaubern: Spalte "eigene" 124 -> 140 px, "Tag" 113 -> 97 px (Datum braucht ~60 px).
+   T750e TestRoutine.lua: ist ProfessionSentinel aktiv (Cr:PSActive, PS-DOCK1), meldet die Ansicht "Beste Rezepte / Gewinn am Berufsfenster"
+      "übersprungen – ProfessionSentinel zeigt die Liste (Entscheid 15.11.)". Nur Briefkasten fehlt -> T750b weiter "im Client" (Hinweis nur
+      noch "Am Briefkasten stehen"); fehlt nichts sonst -> T750b SKIP. Die AHS-Ansicht prüft s187 (Nachbau ohne PS).
+   Version, CHANGELOG EN/DE.
+
+3) OFFEN AUS T750d
+   "Kaufen > Schnäppchen: 18" (Lauf 08:43): im Nachbau mit Beispieldaten 0 Befunde dort. Welche Texte das im Spiel sind, steht nur in den
+   UI-CLEAN-Zeilen (/ahs protokoll) – bitte beim nächsten Protokoll mitgeben, dann gezielt nachstellen.
+   "Warum S1 nur bei AH zu": nicht belegt. MK:MarkRows hängt nicht am AH-Zustand; Verdacht, zu messen: bei offenem AH zeigte die Ansicht
+   andere Zeilen (Lauf mit anderen Daten). Mit 0.65.480 ist die Zelle in beiden Zuständen kurz.
+   Befundzahl je Lauf (8/28/20/24) schwankt mit den Spieldaten – s404 ist der feste Massstab im Nachbau.
+
+4) TESTS (ahanalyzerpro)
+   - s404_t750d_ui_daten (neu, 10 Prüfungen) in run_all mit UI_REAL=1, deDE und enUS.
+   - Gegenprobe 0.65.479: ROT (24 Befunde, S1 gekürzt, T750b ohne PS-Grund).
+   FULL 0.65.480 (Kopie /tmp/claude-0/ahs480): 517 von 518 PASS. Der eine Fehlschlag war s404 im allgemeinen Lauf OHNE UI_REAL
+     (64 "überlappt" aus Platzhalter-Rechtecken – Fehler im Test, nicht im Addon). Test korrigiert (Befunde nur mit UI_REAL bewertet,
+     ahanalyzerpro), danach s404 einzeln auf derselben Kopie: ohne UI_REAL, UI_REAL deDE, UI_REAL enUS alle PASS; Gegenprobe 0.65.479 ROT.
+     Addon-Code zwischen FULL und Zip unverändert (diff -rq Arbeitskopie = Kopie).
+   addon_check: OK.
+   Zip AHSentinel-0.65.480.zip md5 11f657d3f423f2892d01f0b64a3501f7 (113 Dateien).
