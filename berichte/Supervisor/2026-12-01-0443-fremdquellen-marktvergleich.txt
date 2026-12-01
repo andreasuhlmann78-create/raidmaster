@@ -44,3 +44,9 @@ V2 Uploader (PC) holt Fremdpreise und Absatzschätzung und legt sie AHS als Zwei
 V3 Eigene Absatzschätzung aus unseren Scans (Mengenabgang zwischen zwei Scans) gegen die AHledger-Schätzung messen.
 Offene Messung: Abruf der AHledger-API aus der Sitzung war nachts nicht möglich (Freigabe nötig, Nutzer nicht da).
 BootyBayBroker-Seite selbst ist für Abrufe gesperrt; nur Suchauszüge lesbar.
+
+NACHTRAG 01.12. 04:55 – Blizzard-API schon gemessen (MN8, 13.11.2026)
+berichte/Discord/2026-11-13-1610-mn8-ergebnis.txt: Forever war in KEINEM Namespace der Blizzard Game Data API (EU);
+Forever-Namespaces -> 403/404. Folgerung damals: nur Spieler-Scans. Die Angaben der Fremdseiten ("stündlich aus der
+Blizzard-API") widersprechen dem -> entweder falsch, oder Blizzard hat Forever seither aufgenommen. Wiederholung der MN8-Messung
+(Werkzeug liegt auf dem Bot-Server, blizzard_api_check.py --list) ist der einzige Beleg. Vorschlag: als Auftrag ans Discord-Projekt.
