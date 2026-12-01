@@ -9181,3 +9181,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Verdacht, zu messen: die Vollscan-Leiter wird nicht gespeichert bzw. nach dem Laden nicht wiederhergestellt -> nach jedem /reload kippen
     Empfehlungen und Flippen, bis neu gesucht/gescannt wird. Belegen (Nachbau: Vollscan, /reload simulieren, noladder zählen), dann beheben
     oder begründen. Der Spieler sieht sonst je nach Ladezeitpunkt andere Ratschläge.
+
+>>> ENTSCHEID NUTZER 01.12. 17:16 + AUFTRAG AHS-TT7b MITTEL: "Soll der Preisverlauf im Tooltip wieder einschaltbar sein? – ja".
+    Neue Einstellung (Optionen > Tooltip): "Preisverlauf 7 Tage im Tooltip", Standard AUS – der Entscheid 21.11. 09:18 (TT7, nicht im Tooltip)
+    bleibt die Grundeinstellung; wer will, schaltet ihn ein. Die Einstellung muss WIRKEN (Ursache CF-1 war eine Einstellung ohne Wirkung).
+    Leistung: Tooltip-Aufbau mit Graph ≤ 2 ms je Anzeige (leistung.md), kein Ruckeln beim Überfahren vieler Items. Locales DE/EN, CHANGELOG EN/DE.
+    Tests: aus = kein Graph (wie heute), an = Graph sichtbar, Umschalten wirkt sofort ohne /reload, Gegenprobe. Im CurseForge-Antworttext (Bericht
+    2026-11-30-1925-cf-post1.txt) den Satz zur Einstellung ergänzen, sobald die Version auf CurseForge ist.
+    Reihenfolge: nach AHS-LOHNT1, vor API-FLUSH1.

@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 17:16 | "Soll der Preisverlauf im Tooltip wieder einschaltbar sein? – ja" (AHS, Frage aus CF-1 / TT7) | AHS-TT7b: Einstellung "Preisverlauf 7 Tage im Tooltip", Standard AUS (Entscheid 21.11. 09:18 bleibt Grundeinstellung) |
 | 09:29 | "Ja plan das ein, ich will wissen, ob dies so ist" – Absatz AHledger (~30'425/Tag Leinenstoff) gegen eigene Messung (~2'010/Tag) prüfen | Messauftrag MA-ABS-VGL1 in markt-strategie.md §7; UP-FREMD1-A2 an RaidMaster; Voraussetzung AHS-ABS-PL1 |
 | 07:11 | BuffSentinel: "BS soll automatisch die Freundes-Namensplaketten anmachen ... und nicht darauf warten, dass der Offizier das macht" | ÜBERHOLT 30.11. 19:23 (Option Standard AUS, erst messen): BS-PLAK1 jetzt bauen, Option STANDARD AN, setzt nameplateShowFriends ausserhalb des Kampfs, alter Wert nur beim Ausschalten der Option zurück. Messung läuft weiter. |
 | 06:29 | Offiziere sind über die Fremdpreise informiert und einverstanden ("ist ihnen egal") | UP-FREMD1: keine eigene Uploader-Meldung, nur Zeile in LIESMICH/README_EN |
