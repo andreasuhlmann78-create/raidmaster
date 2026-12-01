@@ -8994,3 +8994,27 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> MA-ABS-VGL1 (Entscheid des Nutzers 09:29): AHS-ABS-PL1 ist jetzt Voraussetzung für einen Messauftrag des Nutzers (Absatz AHledger ~30'425/Tag gegen
     AHS gemessen ~2'010/Tag bei Leinenstoff) – Priorität HOCH, direkt nach AHS-T126c. Im Bericht: Feldname/Ort des gemessenen Absatzes je Item in den
     SavedVariables nennen (für UP-FREMD1-A2).
+
+>>> ABNAHME 0.65.478 (AHS-T126c) – Supervisor 01.12.2026 11:00: ANGENOMMEN (Code), Ursache im Spiel noch zu belegen.
+    md5 d8f9680c3bf1bd8b830821c2baca07ba = Bericht. addon_check: nur FEHLER "niedriger als 0.65.479" (erwartet, 479 schon veröffentlicht).
+    diff 477->478: AHAnalyzerPro, Names, Forecast, TestRoutine, TOC, CHANGELOG. SN-SCHUTZ: Sniper/UI_Sniper/Watcher/UI_Watcher gleich (cmp, selbst).
+    Selbst gelesen Names.lua: direkte Suche "\n<ID>\t" im Textblock (plain), höchstens 40 je Sprache, danach Tabelle; Pause alle 50; Zeile NAMEN-AUFBAU.
+    Nachbau selbst: s402 auf 478 PASS 17/17; Gegenprobe 477 FAIL (10 Prüfungen, 6 Fehler – Bericht nennt "5 von 11 des ersten Teils"; Abbruch
+    an anderer Stelle, kein Befund, nur genauer zählen).
+    Spieltest beim Nutzer angestossen (11:00): /reload -> /ahs testroutine server -> /ahs protokoll, Zeilen LANGSAM mit "Speicher im Schritt"/"Namen ohne Cache".
+
+>>> ABNAHME 0.65.479 (AHS-ABS-PL1) – Supervisor 01.12.2026 11:00: ANGENOMMEN (Code).
+    md5 7debd90962acff0824795e7397dab0b6 = Bericht. addon_check OK. diff 478->479: nur Forecast.lua Fc:Group + Version/CHANGELOG. SN-SCHUTZ unberührt.
+    Selbst gelesen: GetItemInfoInstant-Rückgabe richtig abgezählt (pcall: ok, itemID, Typ, Untertyp, Platz, Symbol, classID, subclassID).
+    Rechnung selbst nachgerechnet: 51154,36 x 15/34 = 22'568,1; 51'154 / 22'568 = 2,267 = 34/15. Geht exakt auf.
+    Nachbau selbst: s403 auf 479 PASS 7/7; Gegenprobe 478 FAIL 4 von 7 – genau der Wechsel aus dem Spiel.
+    0.65.479 = neueste angenommene Version -> CurseForge 18:00, falls der Spieltest T126 nichts Neues zeigt.
+
+>>> AUFTRAG AHS-ABS-PL2 HOCH (aus Bericht 0.65.479 Punkt 3, Supervisor 11:00): "alle Gruppen 0 abgebrochen (c=0)".
+    Folge: Jede Gruppe mit 30 Fällen gilt als "echt" mit Faktor 1,0 und springt dann vom Rückfall 0,441 auf 1,0 (x2,267) – derselbe Sprung wie
+    PL1, nur später und dauerhaft. Das verfälscht MA-ABS-VGL1. Belegen, nicht raten: Werden Abbrüche (eigene zurückgezogene Auktionen, Brief
+    "abgebrochen" / Post-Scan) überhaupt in saleObs.res gezählt? Nachbau mit den Spieldaten 07:44 + Test mit 1 abgebrochenen eigenen Auktion.
+    Bis zur Klärung: Gruppenfaktor "echt" nur, wenn c>0 je beobachtet wurde ODER ausdrücklich belegt ist, dass c=0 stimmt – sonst Rückfall.
+    Reihenfolge: PL2 vor T750d/e.
+    NIEDRIG AHS-ABS-PL3: Ausrüstung ungeladen = gear2 (Restverdacht im Bericht). Gleicher Sprung möglich, wenn gear2/gear3 nahe 30 Fällen liegt.
+    Im Bericht zu PL2 die Fallzahlen gear2/gear3 aus den Spieldaten nennen; liegen sie fern von 30, genügt das als Beleg.

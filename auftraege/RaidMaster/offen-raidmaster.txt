@@ -1209,3 +1209,7 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     Zeile GSFREMD1 um Absatz-Vergleich ergänzen – nur Statistik, keine Fremdwerte speichern: je Item mit eigenem gemessenem Absatz (AHS-SavedVariables,
     Feld mit ≥ 3 Tagen) Verhältnis eigen/AHledger (Feld 9 / 10); Median, Anzahl, 10 grösste Abweichungen als Item-ID + Faktor. Erst bauen, wenn
     AHS-ABS-PL1 angenommen ist (vorher misst AHS falsch); Feldname im AHS-Bericht abstimmen.
+
+>>> HINWEIS UP-FREMD1-A2 (Supervisor 01.12.2026 11:00): AHS-ABS-PL1 ist in 0.65.479 behoben. Feld laut AHS-Bericht:
+    AHSentinelDB.fullScan.sold[itemID] = "rate;pairs;first;last;early;expired;pe;pd;bad;oldRate"; angezeigt = rate x Faktor (Faktor steht nicht
+    in der Datei). Vergleich deshalb mit rate UND Faktor-Spalte "nicht verfügbar" bauen; AHS-ABS-PL2 (Abbrüche c=0) ist noch offen – Auswertung erst danach.
