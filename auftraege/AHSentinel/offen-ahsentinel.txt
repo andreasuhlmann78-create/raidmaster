@@ -8801,3 +8801,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     AUFTRAG AHS-W2E2 (MITTEL, kein Sniper): Se:FeeTooHigh fragt nur, wenn Gebühr > 10 % vom Preis UND Gebühr ≥ 1s (Konstante, z. B. Se.FEE_ASK_MIN = 100).
     Alle Wege (Verkaufen-Fenster, Serie, Neu einstellen, Heute tun). Tests: 1c bei 9c -> kein Nachfragen, 1. Klick stellt ein; 99c bei 5s -> kein Nachfragen;
     1s bei 5s -> Nachfragen; Gegenprobe alte Regel rot; neues und altes AH, enUS/deDE. Hinweis für die CF-Antwort: "deposit more than 10 % and at least 1s".
+
+>>> 01.12. 04:08 – NACHTRAG SUPERVISOR zu AHS-W2E2 (ehrlich): Meine Frage 21:11 an den Nutzer stützte sich auf den Befund 20:41 (1c Gebühr). AHS hat ihn
+    um 21:32 ZURÜCKGEZOGEN (Preis 9s, Gebühr 1s – Münz-Symbole im Nachbau-Text fehlten). Forever verlangt ohnehin mind. 1s Einzahlung je Auktion ->
+    der Entscheid "erst ab 1s fragen" ändert in Forever NICHTS; er wirkt nur in Clients mit kleineren Gebühren (Classic Era/Anniversary, geschätzte
+    Gebühr). AHS-W2E2 deshalb NIEDRIG: trotzdem umsetzen (Entscheid steht), Tests wie oben; im Bericht belegen, dass Forever unverändert bleibt.
+    Prüfregel: Geldbeträge aus dem Nachbau-Text nur mit Einheit übernehmen (Sim.plain entfernt Münz-Symbole).
+>>> 01.12. 04:08 – NACHTPRÜFUNG SUPERVISOR (Kontrollgänge 21:11–04:07 ausgefallen: meine offene Frage an den Nutzer blockierte die Sitzung – eigener
+    Fehler, nicht von AHS). Berichte 20:41 (+Nachträge, Korrektur 21:32), 22:33, 22:40, 00:33, 01:06–01:39, 03:00, 03:17, 04:05 gelesen:
+    - Keine neue Version seit 0.65.473; nur Tests/Nachbau (ahanalyzerpro tests/wowsim). Nachbau altes AH umfangreich – kein Addon-Fehler gefunden. ok.
+    - Charts-Liste vor/nach R1–R7 im Nachbau gleich -> Verdacht 14:54 im Nachbau widerlegt (Spiel noch offen).
+    - Deutsche Reste in allen 10 Sprachen: keine (s399) – gut.
+    - SN-ROT3 (a) vorbereitet (03:17): diff nur Sn:PromoteHit (frontLast kleinster = am längsten nicht vorne, Gleichstand grösserer Abstand) –
+      gelesen, sinnvoll; SN-SCHUTZ-Zahlen gleich, s393 grün. FREIGABE bleibt an die Spielzeile SNIPER-WECHSEL gebunden (Entscheid 19:02/19:03).
+    - Hinweis NIEDRIG Serie (angebrochener Stapel ohne eigenen Satz): als AHS-SER2 NIEDRIG aufnehmen.
+    Bis 06:15: AHS-W2E2 (niedrig) bauen, dann AHS-SER2; Sniper unverändert.
