@@ -8925,3 +8925,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
        Vollscan; Liste der "gemessen"-Ausreisser von 13 auf 37 Items gewachsen (u. a. 4359 1'632 -> 3'699, 279968 1'292 -> 2'929, 274964 1'926 -> 4'366).
        Gemessener Absatz darf sich ohne neue Scandaten nicht verdoppeln -> Ursache in der Absatz-Rechnung (Zeitbasis/Division?) belegen. Eigener Auftrag
        AHS-ABS-PL1, nach SN-ROT3-Version.
+
+>>> CSV-EXPORT im Spiel 01.12. 07:52 (0.65.475, Nutzer hat die ersten 400 Zeilen geschickt; Datei nicht im Repo – enthält nur Preise, aber zu gross):
+    Export läuft, Kopf 13 Spalten, alle 399 Zeilen haben 13 Felder, Zahlen plausibel (Preis_Gold = Kupfer/10000, 2 Stellen).
+    HINWEIS NIEDRIG: Spalte Trend_30T_% ist in 399 von 399 Zeilen LEER. Wahrscheinlich Spielzustand (Server-Start 04.11. = 27 Tage Verlauf < 30) –
+    im Bericht belegen; dann Kopf/Tooltip "leer bis 30 Tage Verlauf" oder Spalte erst zeigen, wenn Daten da sind. Nach 04.12. erneut prüfen.
+    T908 (CSV-ZEIT-Zeile): kommt mit dem nächsten /ahs protokoll des Nutzers.
