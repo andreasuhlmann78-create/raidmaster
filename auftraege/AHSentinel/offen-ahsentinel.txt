@@ -9267,3 +9267,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Nachbau selbst: s421 491 PASS / 490 FAIL; s49 und s344 auf beiden PASS (kein Rückschritt).
     Ehrlich: Bild 2 (Reiter bauen) im Spiel evtl. ~15 ms – "Verdacht, zu messen" richtig gekennzeichnet. Im Spiel: /reload, sofort AH öffnen,
     Zeile AH-KALT lesen; über 16 ms -> Einkauf-Reiter in sich teilen.
+
+>>> ABNAHME 0.65.492 (AHS-FREMD3 Stufe 2) – Supervisor 01.12.2026 20:54 (Nachtrunde): ANGENOMMEN (Code).
+    md5 1e0aebffb0d08ea67c2d2f6eeb6322a0 = Bericht. addon_check OK. Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller unberührt (cmp selbst).
+    Selbst nachgeprüft, dass AHledger NICHT in automatisches Kaufen fliesst: Wege in den Sniper = Li:ToSniper (jetzt marketOwn – guter Fund, Punkt 3)
+    und Watcher Sn:AddExtraTarget (A:ResalePrice/ResaleBasis/SellOutlook – unverändert, lesen PerDayInfo/MarketValueBlend nicht).
+    Nachbau selbst: s423 492 PASS / 491 FAIL; s418, s422 weiter PASS.
+>>> AHS-T261 (Bericht 20:39, nur Test) – Supervisor 20:54: ANGENOMMEN. Ursache (Allokator nach collect im Nachbau) belegt; s261 misst jetzt die AHS-Rechenzeit
+    je Bild (Grenze 16 ms bleibt), ganzes Bild als Auskunft. Im Spiel gilt WAECHTER-LAST. Erledigt.
