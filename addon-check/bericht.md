@@ -8,7 +8,8 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 ## AHSentinel-0.65.423.zip: OK (1 Warnungen)
 - **WARNUNG** Version 0.65.423 in download/ wartet auf CurseForge 18:00 – Discord hat schon 0.65.475 (gewollt, Entscheid 15.11. 13:16)
 
-## BuffSentinel-0.9.97.zip: OK
+## BuffSentinel-0.9.97.zip: OK (1 Warnungen)
+- **WARNUNG** Version 0.9.97 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.98 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
 ## GuildSentinel-0.9.66.zip: OK
 
