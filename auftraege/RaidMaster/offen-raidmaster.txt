@@ -1193,3 +1193,5 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     UP-FREMD1 ÄNDERUNG 06:30 (Entscheid des Nutzers 06:27 "bei den Offizieren bitte auch"): Schalter Fremdpreise auch bei den OFFIZIEREN AN
       (Standard für neue Installationen bleibt AUS; Offiziere bekommen ihn mit ihrer Konfiguration an). In LIESMICH/README_EN und in der Meldung
       des Uploaders einen Satz: "Holt einmal pro Stunde Marktpreise von AHledger (ahledger.com) – abschaltbar". Frist und Abschaltung B3 gelten auch dort.
+    UP-FREMD1 ÄNDERUNG 06:31 (Nutzer 06:29: "den Offizieren ist das egal, ich hab schon mit ihnen darüber gesprochen"): Offiziere sind informiert.
+      KEINE eigene Meldung im Uploader nötig; nur eine Zeile in LIESMICH/README_EN (Quelle AHledger, abschaltbar) bleibt.
