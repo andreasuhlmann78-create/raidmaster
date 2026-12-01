@@ -9261,3 +9261,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Stütze bei fehlender Preisleiter in FlipCheck/Lohnt-bis. Bedingungen: Quelle sichtbar ("aus AHledger"), Flip-Vorschlag aus AHledger-Stütze nur als
     Vorschlag mit Hinweis "Angebot vor dem Kauf prüfen", Kauf weiter nur über echtes Angebot; Sniper/Wächter/Kauf/Einstellen/Buchhaltung/Sync/Entzauber-Kauf NICHT.
     Test mit Gegenprobe; LOHNT1-Fall (noladder nach /reload) mit AHledger-Stütze nachstellen.
+
+>>> ABNAHME 0.65.491 (AHS-AHSTATE1 kaltes Öffnen in drei Bildern) – Supervisor 01.12.2026 20:20 (Nachtrunde): ANGENOMMEN (Code).
+    md5 f996447f7208efeed3d475a075044afd = Bericht. addon_check OK. diff 490->491: AHAnalyzerPro, UI_Main (+TOC/CHANGELOG). SN-SCHUTZ + Buy/Seller unberührt.
+    Nachbau selbst: s421 491 PASS / 490 FAIL; s49 und s344 auf beiden PASS (kein Rückschritt).
+    Ehrlich: Bild 2 (Reiter bauen) im Spiel evtl. ~15 ms – "Verdacht, zu messen" richtig gekennzeichnet. Im Spiel: /reload, sofort AH öffnen,
+    Zeile AH-KALT lesen; über 16 ms -> Einkauf-Reiter in sich teilen.
