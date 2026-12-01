@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 01.12.2026 05:05 · Version 0.65.474 (Discord); Referenz SN-SCHUTZ 0.65.472; CurseForge 0.65.423
+## Stand 01.12.2026 05:01 · Version 0.65.474 (Discord); Referenz SN-SCHUTZ 0.65.472; CurseForge 0.65.423
 Repos: ahanalyzerpro (Code, schreiben; tests/ dort direkt pflegen), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur
  lesen). Arbeitskopie /home/claude/AHSentinel (= 0.65.474 + AHS-SER2 Entwurf). Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh
  <neu> <alt> "<Text>" "<Berichtsdatei>" (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
