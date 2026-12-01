@@ -9025,3 +9025,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Nachbau selbst: s404 auf 480 PASS in allen 3 Läufen (ohne UI_REAL, UI_REAL deDE, UI_REAL enUS); Gegenprobe 479 ROT (2 / 4 / 4 Fehler).
     Hinweis Reihenfolge: 0.65.480 entstand vor dem Auftrag AHS-ABS-PL2 (10:58) – kein Verstoss. Jetzt PL2 als Nächstes.
     Offen bleibt "Kaufen > Schnäppchen: 18" (nur aus UI-CLEAN-Zeilen des Spiels belegbar) – beim nächsten UI-Lauf mitliefern lassen.
+
+>>> SPIELTEST T126 auf 0.65.479 (Nutzer 11:06, berichte/Supervisor/2026-12-01-1106-testroutine-server-0.65.479.txt) – Supervisor 11:13:
+    T126c WIRKT IM SPIEL: names / cache:warm / forecast-eval / overview-movers stehen NICHT mehr unter den längsten Schritten (vorher names 15,2 ms).
+    T126 bleibt knapp ROT: mittlere der 3 längsten Portionen 9,4 ms (soll ≤ 8), längste 10,9 ms (≤ 16 ok), über 8 ms: 2, Bereinigung 0.
+    Neuer Ort: act:report:all Schritt 3,5 ms (+72 KB) und act:report:today 2,6 ms (+63 KB), beide "bis Activity.lua:384" = MaybePause
+    (Pause erst nach 100 Einträgen). Beide über A.T126_STEP_MS 2.
+    AUFTRAG AHS-T126d MITTEL (nach AHS-ABS-PL2): Activity MaybePause nach Zeit statt Zahl (oder alle 50) – Schritt ≤ 2 ms belegen, Nachbau mit den
+    Spieldaten, Gegenprobe 0.65.480. Speicherzuwachs je Schritt (+72 KB) mit nennen. Danach T126 im Spiel erneut.
+    Übrige Zeilen ohne neuen Befund: SK1-e/SK1-f/SK1-n FEHLER sind ältere Fälle (laufende Aufträge); "Abbruch-Faktor aus echten Verkäufen:
+    noch keine Gruppe" = erwartet nach PL1 (0.65.479). Gemessen 2589 = 2'010,4/Tag (für MA-ABS-VGL1 Schritt 4 vermerkt).
