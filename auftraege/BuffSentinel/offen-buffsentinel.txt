@@ -1279,3 +1279,20 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Nächste Version (eigene, HOCH, vor allem anderen bei BS): Zeile FENSTER zusätzlich mit: GetMaxLetters, ob OnTextChanged/OnChar/OnEditFocus-
     Skripte gesetzt sind, Probe SetText("Test") -> GetText-Länge, Probe nach ClearFocus. Erst nach diesem Beleg die eigentliche Korrektur.
     Bitte auch prüfen, ob das Testroutinen-Fenster (gleiche Funktion) im Spiel Text zeigt – Nutzer gefragt.
+
+>>> SPIELTEST Testroutine 0.9.100 (Nutzer 13:48, berichte/Supervisor/2026-12-01-1348-bs-testroutine-0.9.100.txt) – Supervisor 14:09:
+    WICHTIGER BELEG zu BS-PROT-LEER: das Testroutinen-Fenster (dieselbe ShowReport) ZEIGT Text – der Nutzer hat 7'973 Bytes daraus kopiert.
+    Also nimmt das Feld Text an: ~8'000 Bytes ja, 15'539 und 40'981 nein (zurückgelesen 0). Verdacht, zu messen: Grenze des Textfelds in Forever
+    zwischen 8 und 15,5 KB (Bytes, nicht Zeichen – Umlaute zählen doppelt). Nächste Version: Probe mit Stufen (4/8/12/16 KB) in der Zeile FENSTER
+    (zurückgelesen je Stufe), Rückfall-Kürzung auf die gemessene Grenze minus Reserve; im Fenster Hinweis "gekürzt, ganzes Protokoll im Upload".
+    T294 im Spiel FEHLER "Fenster 0/40877" – bestätigt den Befund, Test ist richtig.
+    WEITERE FEHLER IM SPIEL (Nachbau meldete 8× PASS – Abweichung Nachbau/Spiel ist selbst ein Befund, MITTEL):
+    - T286 Raster-Anordnung (BS-RASTER-LAY1): falsch "role,raid,flat,partial,grow" – alle Teilprüfungen rot im Spiel.
+    - T285 Waffensätze (BS-WAFFE2): falsch "partial · nil".
+    - T88 Neuinstallation: FEHLER ohne Text (Ausgabe leer – Meldung fehlt, auch das beheben).
+    - T29 LEARNED_SPELL_IN_TAB in Forever unbekannt (Regression 0.9.7-T29 meldet FEHLER) – Forever kennt das Ereignis nicht: Test an den Client anpassen
+      oder Ersatzereignis belegen, nicht still übergehen.
+    - T250: längste eigene Rechenzeit 43,9 ms (T294 – das Fenster-Öffnen mit 40 KB), Soll ≤ 40.
+    - "Fehler im Spiel seit dem letzten Bericht: 3 – TestA/B/C Core.lua:1–3 'Test eins/zwei/drei'": das sind künstliche Testfehler, die im echten
+      Fehlerzähler landen. Sandbox: Testfehler dürfen den echten Zähler nicht füllen.
+    Reihenfolge: BS-PROT-LEER (Grenze messen) -> T286/T285 (warum im Spiel rot, im Nachbau grün) -> T88/T29/T250/Testfehler.
