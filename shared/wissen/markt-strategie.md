@@ -196,6 +196,17 @@ Um zu erfahren, ob ein höherer Preis noch verkauft, gelegentlich leicht höher 
 
 ## 7. Messaufträge (offen)
 
+**MA-ABS-VGL1 (Entscheid des Nutzers 01.12.2026 09:29 "plan das ein, ich will wissen, ob dies so ist") – Absatz AHledger gegen eigene Messung.**
+Anlass: Leinenstoff 2589 – AHledger "~30'425/Tag (geschätzt)" (Tooltip 0.65.477, 09:27) gegen AHS "gemessen 2'010/Tag" (Testroutine 08:34) = Faktor ~15.
+AHledger-Methode unbelegt (API: sales.method -> Glossar; windowDays 7, coveredHours). Eigene Messung hat einen offenen Fehler (AHS-ABS-PL1). Ablauf:
+1. Voraussetzung: AHS-ABS-PL1 behoben und angenommen (gemessener Absatz stabil zwischen Ladevorgängen).
+2. AHledger-Glossar "estimated-sales" lesen (Supervisor, Laptop-Browser) -> Methode belegen (zählt es Abbrüche/Abläufe als Verkauf?).
+3. UP-FREMD1-A2 (RaidMaster): Zeile GSFREMD1 um Absatz-Vergleich ergänzen (nur Statistik: Median und 10 grösste Verhältnisse AHS-gemessen / AHledger
+   je Item mit ≥ 3 Tagen eigener Messung).
+4. Unabhängige Gegenprobe (Supervisor): 5 Waren (2589, 2592, 4338, 10940, 11083) aus zwei Vollscans im Abstand ≤ 1 Std. – Mengenabgang aus langer
+   Restzeit = Obergrenze Verkauf – gegen beide Zahlen halten.
+5. 3 Tage nach Schritt 1 auswerten; Ergebnis hier unter "GEMESSEN" mit Zahlen. Bis dahin gilt: AHledger-Absatz nur Anzeige "(geschätzt)", nie Entscheid.
+
 - **M1:** Gibt es in WoW Forever `C_AuctionHouse.ReplicateItems` / `GetNumReplicateItems` / `GetReplicateItemInfo`?
   Wie oft erlaubt? Nur Existenz und Grösse ins Protokoll, keine Namen.
   **10.11. 09:44 (GSMesstest 3, Forever 1.60.1): Die Funktionen GIBT ES** – ReplicateItems, GetNumReplicateItems,

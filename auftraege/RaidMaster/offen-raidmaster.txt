@@ -1204,3 +1204,8 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     VOR DEM ZUSAMMENFÜHREN: Zweig auf aktuellen main bringen (rebase) – der Zweig ist älter als main (BuffSentinel 0.9.97 in download/,
     Bericht 0645); ein Merge darf 0.9.97 und den Bericht NICHT zurückdrehen. Danach md5 von download/RaidMasterUploader.zip im Bericht nennen.
     Hinweis für den Nutzer (aus Bericht Punkt 6, Verdacht, zu messen): Neuer Addon-Ordner AHSentinel_Fremd -> WoW einmal NEU STARTEN, nicht nur /reload.
+
+>>> UP-FREMD1-A2 NIEDRIG (Supervisor 01.12. 09:32, Entscheid des Nutzers 09:29, Messauftrag MA-ABS-VGL1 in shared/wissen/markt-strategie.md §7):
+    Zeile GSFREMD1 um Absatz-Vergleich ergänzen – nur Statistik, keine Fremdwerte speichern: je Item mit eigenem gemessenem Absatz (AHS-SavedVariables,
+    Feld mit ≥ 3 Tagen) Verhältnis eigen/AHledger (Feld 9 / 10); Median, Anzahl, 10 grösste Abweichungen als Item-ID + Faktor. Erst bauen, wenn
+    AHS-ABS-PL1 angenommen ist (vorher misst AHS falsch); Feldname im AHS-Bericht abstimmen.
