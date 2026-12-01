@@ -1,0 +1,17 @@
+BuffSentinel 0.9.99 – Ursache Befund HOCH 01.12. jetzt belegt (Upload 09:58, Laptop, Sitzung 01.12. 09:24) – zur Prüfung
+
+Zeile PLAKETTE aus dem Spiel (0.9.99):
+  "Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Einstellungen mit
+   nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0
+   nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0
+   nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=1 nameplateShowFriendlyRealmName=1 nameplateShowOnlyNameForFriendlyPlayerUnits=0
+   nameplateUseClassColorForFrie..." (bei 600 Zeichen gekürzt, alphabetisch sortiert)
+Belegt:
+- WoW Forever hat KEINE Einstellung nameplateShowFriends (sie stünde alphabetisch zwischen ...FriendlyRealmName und ...OnlyNameFor... – fehlt).
+  0.9.98 las sie -> nil -> "nocvar" -> still nichts. Das war die Ursache.
+- Die Einstellung heisst in Forever nameplateShowFriendlyPlayers; 0.9.99 findet sie (Ersatzname) und liest sie.
+Noch offen (Spieltest): Bei 09:24 war sie schon 1 -> "schon an", Setzen kam noch nicht vor. Umschalt+V aus -> /reload -> Erwartung Zeile
+"automatisch eingeschaltet (… = 0, nachher 1)".
+Nebenbei für BS-GLOW1 (Verdacht, zu messen): nameplateShowDebuffsOnFriendly=1 und nameplateFriendlyPlayerAuraDisplay=C – der Client zeigt
+Debuffs auf Freundes-Plaketten an; ob die Symbole im Kampf lesbar sind, zeigt die Zeile PLAKETTE/RASTER eines Gruppenkampfs.
+Keine Code-Änderung. download/ bleibt 0.9.97 bis zum Spieltest (Supervisor 09:16).
