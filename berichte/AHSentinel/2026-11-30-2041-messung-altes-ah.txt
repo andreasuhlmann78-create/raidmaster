@@ -83,3 +83,11 @@ NACHTRAG 00:33 – weitere Classic-Wege im Nachbau (ahanalyzerpro c535b7b, 05fd0
      - Die Zusammenfassung "Serie beendet: 3 eingestellt" zählt Einstell-Klicke, nicht Auktionen (hier 4).
      - Der angebrochene Stapel (19) bleibt ohne eigenen Satz in der Tasche.
      - Vorschlag: eine Chatzeile "Friedensblume: 19 behalten (kein voller Stapel)". Kein Bau ohne Freigabe.
+
+NACHTRAG 01:06 – Messung: deutsche Reste in der englischen Oberfläche (CurseForge-Spieler, enUS)
+   Nachbau mit SIM_LOCALE=enUS. Geprüft wurden alle Reiter im AH-Fenster und das Verkaufen-Fenster mit gewähltem Item, dazu alle Chatzeilen.
+   Gesucht: Umlaute/ß und häufige deutsche Wörter (und, der, die, das, nicht, mit, für, ist, noch, wird, oder, Preis, Einstellen, Kaufen,
+   Verkauf, Gewinn, Stück, bei, auf, von). Item-Namen des Nachbaus (deutsch) habe ich vorher herausgenommen.
+   Ergebnis: 2 Treffer, beide aus dem Nachbau selbst: die Blizzard-Reiter "Kaufen"/"Verkaufen" setzt Sim:OpenAH. AHSentinel hat keine deutschen Reste.
+   Nicht geprüft: Tooltips (nur beim Darüberfahren) und Unterreiter. Messszenario /tmp/claude-0/simd2 dbg_german, nicht im Repo.
+   Zum s.o. "1c"-Fehler: Ab jetzt lese ich Geld nur mit Sim.plain (zeigt g/s/c).
