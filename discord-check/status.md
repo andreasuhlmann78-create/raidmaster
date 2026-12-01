@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-01T11:46:05Z (Commit 79cf0e6), Server: Alpine Vanguard
+Geprüft: 2026-12-01T13:02:30Z (Commit e6d84cc), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -19,11 +19,11 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 8 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 22 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.481.md | #ahsentinel | 100 % | 63 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.482.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 27 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.1.md | #barrow-taktik | 100 % | 27 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 27 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.100.md | #buffsentinel | 100 % | 35 Min. |
+| ✅ ok | buffsentinel__buffsentinel-0.9.100.md | #buffsentinel | 100 % | 112 Min. |
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 19 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.66.md | #guildsentinel | 100 % | 4 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.1.md | #hyjal-taktik | 100 % | 27 Tage |
