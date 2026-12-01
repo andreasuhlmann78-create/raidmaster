@@ -1,6 +1,6 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-01 08:03 UTC
+Ausgewertet: 2026-12-01 08:39 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
@@ -10,7 +10,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | BuffSentinel | 27.11.2026 21:08 UTC | 0.9.69 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 0 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 9574 |
 | LevelPilot | 28.11.2026 09:31 UTC | 3.13.34 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
-| ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 19 |
+| ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 13 |
 | RaidMaster | 25.11.2026 13:44 UTC | 3.0.49 | forever 1.60.1 (Interface 16001) | 10 | 0 | 0 | 0 | 0 |
 | ThreatSentinel | 24.11.2026 18:41 UTC | 2.5.30 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 554 |
 
@@ -18,14 +18,14 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 332 | `testberichte/diagnose/AHSentinel/0.65.476-81d0facaaea5.txt` |
-| BuffSentinel | 303 | `testberichte/diagnose/BuffSentinel/0.9.98-fa5c6446216b.txt` |
+| AHSentinel | 333 | `testberichte/diagnose/AHSentinel/0.65.476-fcd95a1c7a61.txt` |
+| BuffSentinel | 304 | `testberichte/diagnose/BuffSentinel/0.9.98-fa5c6446216b.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 106 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 417 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 305 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
-| ProfessionSentinel | 387 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 359 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GuildSentinel | 418 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 306 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
+| ProfessionSentinel | 388 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 360 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
@@ -439,7 +439,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [SKIP] S10 S – Shift+Klick öffnet das Mengenfenster (grund: beim Händler: Shift+Klick auf eine Ware, dann noch einmal mit offener Chat-Eingabe)
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 16× `ADDON_ACTION_BLOCKED`: resume() – Version 0.9.80, 0.9.81, 0.9.83, 0.9.85 · forever 1.60.1 (Interface 16001) · zuletzt 25.11.2026 15:03 UTC
+- 10× `ADDON_ACTION_BLOCKED`: resume() – Version 0.9.81, 0.9.83, 0.9.85 · forever 1.60.1 (Interface 16001) · zuletzt 25.11.2026 15:03 UTC
 - 3× `Lua`: Interface/AddOns/ProfessionSentinel/TrainerRanks.lua:82: attempt to index local 'guid' (a secret string value, while execution tainted by 'ProfessionSentinel') – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 29.11.2026 19:37 UTC
 
 ## RaidMaster
