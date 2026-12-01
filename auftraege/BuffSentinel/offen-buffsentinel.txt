@@ -1230,3 +1230,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     absichtlich ohne Zeile) – ODER PlateAutoApply lief nicht. Im Spiel so nicht unterscheidbar -> beim Nutzer nachgefragt (sieht er Freundes-Plaketten?).
     AUFTRAG BS-PLAK1-c NIEDRIG: je Sitzung EINE Diagnosezeile auch für "already"/"off"/"nocvar"/"pending" (z. B. "PLAKETTE Freundes-Plaketten: schon an
     (Anlass login)"), damit der Zustand im Protokoll belegbar ist. Kein Setzen, nur Zeile.
+    BEFUND HOCH (Nutzer 08:53): Im Spiel waren NUR die Feindes-Plaketten an, Freundes-Plaketten AUS – trotz 0.9.98 und 7 Ladevorgängen. BS-PLAK1 wirkt
+    im Spiel NICHT. Ursache belegen, nicht raten: Mögliche Wege laut Code: PlateGet() nil ("nocvar", CVar-Name/Zugriff in Forever anders?), Option
+    db.plateAuto false, Ereignis nicht registriert, Testroutine-Sperre ("nur ohne laufende Testroutine") hängt. BS-PLAK1-c (Zeile für jeden Ausgang)
+    sofort mitbauen; im Nachbau mit Forever-Bedingungen (C_CVar vorhanden? GetCVar?) prüfen. Eigene Version, vor allem anderen.
