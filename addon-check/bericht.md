@@ -19,8 +19,7 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 ## ProfessionSentinel-0.9.100.zip: OK (1 Warnungen)
 - **WARNUNG** Version 0.9.100 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.102 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
-## RaidMaster-3.0.53.zip: OK (1 Warnungen)
-- **WARNUNG** Version 3.0.53 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 3.0.54 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
+## RaidMaster-3.0.54.zip: OK
 
 ## ThreatSentinel-2.5.33.zip: OK (1 Warnungen)
 - **WARNUNG** Version 2.5.33 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 2.5.34 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
