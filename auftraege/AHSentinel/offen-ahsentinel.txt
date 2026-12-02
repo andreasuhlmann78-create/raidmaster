@@ -9471,3 +9471,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (OUTLIER_LOW 0,1×). Liegt nur EIN überteuertes Angebot im AH, wird es überall als Wert gezeigt (Tooltip, Markt, Profit?). Bitte auflisten,
   welche Anzeigen/Rechnungen A:RealPrice/PriceInfo ohne Gegenprüfung auf Marktwert nutzen, und mit Nachbau belegen, wo ein Einzel-Ausreisser
   nach oben durchschlägt. Lösung erst mit Abnahme (heisser Pfad).
+
+>>> SPIELTEST 0.65.500 Testroutine (Nutzer 02.12. 08:44, Kopie berichte/Supervisor/2026-12-02-0844-ahs-testroutine-0.65.500.txt): OK 67 · FEHLER 1 (T126 H).
+  AUFRUFER BELEGT (neue Zeile wirkt): "Händler-Rechnung zuletzt: (synchron, keine Aufgabe) Wandzeit 67 ms in 1 Bildern … 8123 ohne Erlaubnis ·
+  Aufrufer AHAnalyzerPro.lua:4726 < 4723 < 634 < UI_MarketView.lua:313". = MV:BuildVendor -> A:PCall(A.VendorFlipOffers) -> VendorDeals.
+  A:PCall läuft ausserhalb einer Aufgabe synchron (pcall). BEFUND AHS-T126i (HOCH): Markt-Reiter "Händler" baut synchron, 67 ms in einem Bild.
+  AUFTRAG: MV:BuildVendor (und alle MV:Build*-Wege, die VendorDeals/teure Rechnungen rufen) in eine Aufgabe bzw. aus dem Cache (CachedValue async,
+  "Wird berechnet …" wie Heute-Fenster 0.65.500). Gegenprobe s-Test: Ansicht Händler öffnen -> alt 1 Bild synchron, neu Aufgabe mit Abgaben.
+  T126 Rest: forecast-eval 9,8 ms (Schritt 5,3 bis Forecast.lua:907), act:report:all 9,7 / today 9,1 ms "kein Schritt über 2 ms" -> viele kleine
+  Schritte, Bild trotzdem > 8 ms: Budget-Vorausschau prüfen (wird nach Budget 6 ms noch weitergearbeitet? Messrahmen?). Mit Nachbau belegen.
+  HINWEIS: Ketten-Zeile zeigt weiter "279972 … 2457 %" mit "gerechnet 02.12. 06:46" = alter Cache vor 0.65.500. Nach Versionswechsel Ketten neu
+  rechnen (Cache mit Version verwerfen), sonst bleibt die falsche Empfehlung bis zur nächsten Rechnung stehen.
+  GUT: PD7 "gespeichert 21712 Items, 29380 -> 9899 KB, geladen 20716, 0 Fehler". noladder 6. Vollscan Nachlauf weiter 123 ms (VS-BLEIB1/Lücke offen).
