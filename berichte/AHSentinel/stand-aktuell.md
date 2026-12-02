@@ -1,17 +1,17 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 04:27 · Version 0.65.497 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.497 (= /tmp/claude-0/ahs497).
+## Stand 02.12.2026 04:51 · Version 0.65.498 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.498 (= /tmp/claude-0/ahs498).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
-- FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten. FULL 0.65.497: 549/549.
+- FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten. FULL 0.65.498: BESTANDEN 549 / FEHLGESCHLAGEN 0 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_tt_chart, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua).
 - Teilen in Bildern: nur über A:PCall (nie pcall darüber), Abgaben zählen (A:Pause gibt true) – Lehre aus 0.65.495.
 
 ## Gerade in Arbeit
-- Alle Versionen bis 0.65.496 angenommen (0.65.495 nicht – pcall-Grenze, in 0.65.496 behoben). Zur Prüfung: 0.65.497 (PD7-FERTIG).
+- Alle Versionen bis 0.65.496 angenommen (0.65.495 nicht – pcall-Grenze, in 0.65.496 behoben). Zur Prüfung: 0.65.497 (PD7-FERTIG), 0.65.498 (nur Sniper-Kommentar, Freigabe 04:30, Bytecode gleich).
 - Nacht-Hinweis 3 (03:06): SV-GROESSE1 gemessen (Bericht), Auftrag PD7-FERTIG -> 0.65.497; Nutzer 04:07 "Frag supervisor": Fragen Sniper-Kommentar + Markt-Sicherungen an den Supervisor (Bericht 04:0x).
 - Nacht-Hinweis 2 (01:15): (1) AH-STATE vor Vorbau gemessen (Bericht), (2) dieser Stand bereinigt, (3) Spieltest-Liste für 06:15.
 - Entscheid 17:21: durcharbeiten bis 02.12. 06:15, Wecker alle 15 Min. (send_later).
@@ -24,7 +24,7 @@ Nachbau:
 
 ## Offen beim Nutzer
 - Spieltest (Liste 06:15), Sniper 3 Ziele (SNIPER-VORNE/SNIPER-WECHSEL).
-- Freigabe SN-SCHUTZ für Kommentar wReason "g" in Sniper.lua (Supervisor 22:30: nur der Nutzer; Frage 06:15).
+- Markt-Sicherungen (8,6 MB): Entscheid Nutzer 02.12. 04:40 "Sicherungen werden noch nicht gelöscht" – bleiben, keine Lösch-Meldung, nichts automatisch löschen; SV-GROESSE1 6a ruht bis neuer Entscheid.
 - CF-Antworten (bezogen auf CF 0.65.486): Supervisor postet (Browser nötig); Satz "now available as option" (TT7b, 0.65.489) nur mit Freigabe.
 
 ## Entscheide des Nutzers seit letztem Stand

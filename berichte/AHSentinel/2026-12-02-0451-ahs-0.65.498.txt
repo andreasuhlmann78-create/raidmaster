@@ -1,0 +1,30 @@
+AHSentinel 0.65.498 – SN-SCHUTZ: nur Kommentar wReason "g" in Sniper.lua (Freigabe Supervisor 04:30 auf Frage 04:07) – umgesetzt, zur Prüfung
+Zeit 04:51 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt JA – genau eine Kommentarzeile, als einzige Änderung dieser Version (PD7-FERTIG ist in 0.65.497, nicht gemischt).
+Geänderte Dateien gegen 0.65.497: Sniper.lua (1 Zeile Kommentar), AHAnalyzerPro.lua (nur A.version), TOC, CHANGELOG EN/DE.
+UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua gleich (cmp).
+
+1) diff Sniper.lua 0.65.497 -> 0.65.498 (genau 1 Zeile):
+   3082c3082
+   <     self.wReason = "g"                                                     -- SNIPER-WECHSEL: Wechsel über PromoteHit (grösster Abstand zum Max)
+   ---
+   >     self.wReason = "g"                                                     -- SNIPER-WECHSEL: Wechsel über PromoteHit (am längsten nicht vorne, Gleichstand: grösster Abstand – SN-ROT3 a)
+   Code-Beleg (Sn:PromoteHit): Auswahl nach tq = fl[r.key] (am längsten nicht vorne), Gleichstand g = HitGap (grösster Abstand) – der alte
+   Kommentar "grösster Abstand zum Max" war seit SN-ROT3 (a) (0.65.476) falsch.
+2) Bytecode ohne Debug-Infos: luac5.1 -s für 0.65.497 und 0.65.498 -> cmp gleich, md5 beider = 6425d97f561d8862a71f54f93b2a430d.
+3) Sniper-Tests vorher (0.65.497) / nachher (0.65.498), identisch (diff leer):
+   vorher  RESULT PASS s366_snrot2_rasten_reihum checks=3 fails=0
+   vorher  RESULT PASS s345_snz4_zwei_ziele checks=7 fails=0
+   vorher  RESULT PASS s360_snrot2_reihum_vorne checks=4 fails=0
+   vorher  RESULT PASS s381_snvorne_pause_kauf checks=3 fails=0
+   vorher  RESULT PASS s388_sn_wechsel_messzeile checks=6 fails=0
+   nachher RESULT PASS s366_snrot2_rasten_reihum checks=3 fails=0
+   nachher RESULT PASS s345_snz4_zwei_ziele checks=7 fails=0
+   nachher RESULT PASS s360_snrot2_reihum_vorne checks=4 fails=0
+   nachher RESULT PASS s381_snvorne_pause_kauf checks=3 fails=0
+   nachher RESULT PASS s388_sn_wechsel_messzeile checks=6 fails=0
+   FULL=1 auf Kopie, ALLEIN (keine anderen Sims während des Laufs): BESTANDEN 549, FEHLGESCHLAGEN 0
+   addon_check AHSentinel-0.65.498.zip: OK, kein FEHLER
+   md5 AHSentinel-0.65.498.zip: 7076ea57a8490955409c523862c52320
