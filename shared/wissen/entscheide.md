@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 07:48 | Sniper-Max für Wollstoff (2592) und Magiestoff (4338) "ist extra so hoch, um Treffer zu provozieren" | Absicht für Tests (Treffer/Wechsel/Rad messen), kein Befund. Viele "Treffer ≤ Max" bei diesen Zielen nicht als Fehler werten. |
 | 07:19 | "Also dann machen wir das so … automatisieren was geht und der rest mache ich … es muss aber ganz klar sein was zu machen ist" (Prüfliste AHS) | Auftrag AHS-PL-AUTO: Prüfliste hakt Punkte selbst ab (erkannt beim normalen Spielen / Selbstprüfung bei offenem Fenster); nur echte Klicks (Kaufen, Einstellen) und Vollscan bleiben beim Nutzer, mit klarer Schritt-Anleitung je offenem Punkt. |
 | 04:40 | "Sicherungen werden noch nicht gelöscht" (alte Märkte "CAMWOW EU4 Realm 6 PvP\|Horde" und "\|Horde", 8,6 MB, mergedInto Alle\|Horde seit 21.11.) | Bleiben in der Speicherdatei; AHS baut keine Lösch-Meldung und löscht nichts automatisch. Erst auf neuen Entscheid. |
 
