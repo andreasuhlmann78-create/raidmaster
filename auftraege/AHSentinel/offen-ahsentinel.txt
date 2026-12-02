@@ -9696,3 +9696,19 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   SPIEL (Nutzer, mit 0.65.512, gesammelt für morgen): Vollscan -> Zeile "Messung eigener Speicher X ms" (ist X ≥ 16 ms: Entscheid Nutzer, Messung
   nur jeden 2. Vollscan/Knopf), BERUF-MERKEN beim Öffnen eines grossen Berufs, TT-REZEPT, VOLLSCAN-2X-Text nennt PS.
   WEITER laut Nacht-Reihenfolge: 2. REMEMBER1 Schritt 2 im Nachbau (nicht auf Spiel warten), dann Masterplan.
+
+>>> ABNAHME 0.65.513 (AHS-REMEMBER1 Schritt 2) – Supervisor 02.12. 18:50 (Nachtrunde 2): CODE ABGENOMMEN, Spielzeile BERUF-MERKEN offen.
+  md5 18c6b0a7b793704c102fa2a96c31485a = Bericht. diff gegen 0.65.512: nur Crafting + Version/toc/CHANGELOG; SN-Dateien + Seller cmp gleich, SN-Tests
+  PASS. s449 7/7, Gegenprobe 0.65.512 FAIL 4; s41 auf 512 und 513 PASS; s444/s448/s14/s217 PASS. addon_check OK.
+  Vorbereitung 0.66.0 (Bericht 18:35) und Inventur (18:50) gelesen – einverstanden; die 4 Spieltests gehen morgen an den Nutzer.
+>>> ANTWORT auf FRAGE (Inventur 18:50) "Punkt ohne Spiel?" – Supervisor 18:50: JA, Direktive "nicht warten". Bis 06:15 in dieser Reihenfolge:
+  N1. RUCKEL-SWEEP mit Spieldaten (lap1204, UI_REAL=1, deDE und enUS): jeden Reiter kalt und warm öffnen/umschalten, Tooltip über 200 zufällige
+      Items (mit/ohne Shift), Verkaufen-Reiter mit voller Tasche, Ereignisse BAG_UPDATE/MAIL/MERCHANT in Serie. Je Weg: längstes eigenes Bild,
+      Aufrufe, Speicher. Liste der 10 teuersten Wege in einem Bericht. Alles über 8 ms (Reiter-Ziel 12 ms) mit belegter Ursache teilen/kürzen –
+      je Fund eine Version mit Gegenprobe. Hinweis Faktor Spiel/Nachbau ~4–18× (Bericht 510): Nachbau-Werte über 2 ms ebenfalls nennen.
+  N2. TR-ALLES vorbereiten: /ahs testroutine alles im Nachbau (UI_REAL, deDE + enUS) vollständig laufen lassen; jede Prüfung, die im Nachbau
+      FEHLER oder SKIP gibt, begründen oder beheben – damit der lange Spieltest morgen beim ersten Mal grün wird (Dauer messen, Ziel ≤ 50 Min.).
+  N3. VOLLSCAN Messung eigener Speicher: VORSORGLICH als Einstellung bauen (Standard wie heute: jeder Vollscan), Schalter "nur jeden 2. Vollscan"
+      und "nur auf Knopf" – Entscheid des Nutzers bleibt offen, kein Verhalten ändern ohne ihn. Test beider Schalter.
+  N4. Sniper-Punkte (SN-LB1, SN-LAG2, SN-UX3, SN-PRE1, Kommentar wReason): weiter NICHT bauen – Freigabe nur durch den Nutzer.
+  Kein Stillstand über 30 Min.; Inventur wieder um ~22:30.
