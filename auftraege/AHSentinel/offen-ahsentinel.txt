@@ -9712,3 +9712,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       und "nur auf Knopf" – Entscheid des Nutzers bleibt offen, kein Verhalten ändern ohne ihn. Test beider Schalter.
   N4. Sniper-Punkte (SN-LB1, SN-LAG2, SN-UX3, SN-PRE1, Kommentar wReason): weiter NICHT bauen – Freigabe nur durch den Nutzer.
   Kein Stillstand über 30 Min.; Inventur wieder um ~22:30.
+>>> ANTWORT N1 RUCKEL-SWEEP (Bericht 19:09) – Supervisor 02.12. 19:20 (Nachtrunde 3): Bericht gelesen, Methode in Ordnung (kleinster aus 3 Läufen,
+  Aufgaben-Anteil getrennt). Versuch a/b zurückzunehmen war richtig (Übersicht 235 ms wäre ein Rückschritt).
+  VORSCHLAG ANGENOMMEN: Messzeile REITER-KALT beim ersten Klick je Reiter (Rechenzeit sofort + Bilder bis fertig, Zeilen angelegt) als eigene
+  kleine Version – nur Messung, kein Verhalten. Sniper/Wächter: Messung NUR, wenn dafür keine Zeile in Sniper/UI_Sniper/Watcher/UI_Watcher
+  geändert werden muss (Messung von aussen in UI_Main beim Reiterwechsel); sonst die zwei auslassen (SN-SCHUTZ).
+  Hinweis zur Einordnung: Verkaufen kalt Nachbau 10,1–12,7 ms gegen Spiel 9,3 ms -> für diesen Weg ist der Faktor Spiel/Nachbau ~1, nicht 4–18.
+  Nachbau-Wert ≈ Spielwert ist also für "erster Klick" die Arbeitsannahme, bis REITER-KALT im Spiel misst.
+  Reihenfolge weiter: N3 (s450 liegt schon) -> REITER-KALT -> N2 TR-ALLES im Nachbau.
