@@ -1,0 +1,46 @@
+AHSentinel 0.65.497 – AHS-PD7-FERTIG (Auftrag Supervisor 03:25) + Beleg "+4103 KB"-Schritte – umgesetzt, zur Prüfung
+Zeit 04:27 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN. Nur PD7.lua (+TOC/CHANGELOG); Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller gleich wie 0.65.496 (cmp).
+
+1) MESSUNG (Nachbau, SV 12:04, Zeit des Spiels gesetzt; dbg_pd7):
+   - Laden: 17'358 Items mit Paket (hz) -> pd7:load entpackt in < 10 s, "geladen 18'008 Items" (= Spiel 13:14 "PD7 geladen: 18008 Items").
+   - Vorbereiten 0.65.496: 346 Bilder (~11,5 s bei 30 B/s), Rechenzeit 2'184 ms, längstes Bild 19,9 ms; 21'728 Items, 615'326 alte Einträge.
+   - Ausloggen danach: 21'728 Items, ~28'843 KB -> 9'735 KB. Im Nachbau funktioniert PD7 also, wenn die Vorbereitung fertig wird.
+2) URSACHE "lastOut items 0" (Stand der Belege):
+   - BELEGT im Code: Vorbereiten startete erst 120 s nach READY (oder 60 s nach einem Scan) und packte bei jedem Einloggen ALLES neu
+     (~11 s Bilder im Nachbau, im Spiel mit anderen Aufgaben länger). "pd7" steht in A.QUIET_JOBS -> im Sniper-Ruhemodus (Sniper scharf + AH
+     offen) bis zu 30 Min. aufgeschoben (Sn.QUIET_MAX 1800). Endet die Sitzung vorher, schreibt OnLogout nichts (Cache leer).
+   - BELEGT in den Spieldaten: 01.12. 07:10–11:32 bei 14 Ladevorgängen "PD7 geladen: 0 Items" (Sitzungen ohne fertige Vorbereitung);
+     13:14 "geladen 18008 Items" (eine Sitzung wurde fertig).
+   - Welcher Weg im Spiel jeweils griff (zu kurz / Ruhemodus): Verdacht, zu messen – seit 0.65.487 steht der Grund in lastOut.why und im
+     Protokoll ("PD7 vorbereitet …", "/ahs pd7"); die SV 12:04 ist noch ohne diesen Grund.
+3) ÄNDERUNG (PD7.lua)
+   - Vorbereiten startet 15 s nach dem Entpacken (Ende pd7:load), also meist bevor der Sniper scharf ist; READY+120/Scan+60 bleiben als
+     Rückfall (mit Sperre: nicht nochmals innert 5 Min.).
+   - Pakete aus dem Laden werden gemerkt (nur im Speicher, schwache Schlüssel; nichts Neues in der Datei) und beim Vorbereiten
+     wiederverwendet, wenn der alte Teil gleich ist (Anzahl, letzter Zeitpunkt, Prüfsumme) und seither kein weiterer Eintrag alt wurde.
+   - Protokoll "PD7 vorbereitet … (davon n Pakete wiederverwendet)".
+   Ergebnis Nachbau gleiche Daten: 92 Bilder (~3 s) statt 346, Rechenzeit 576 statt 2'184 ms, längstes Bild 12,2 ms; Ausloggen 21'728 Items.
+4) DIE "+4103 KB / 15–19 ms"-SCHRITTE (forecast-eval Forecast.lua:902 im Spiel 3×, pd7:prepare im Nachbau PD7.lua:194) – URSACHE BELEGT:
+   Lua 5.1 verdoppelt seine interne Zeichenketten-Tabelle, sobald die Zahl aller Zeichenketten 2^18 = 262'144 übersteigt: +4'096 KB
+   (2^19 × 8 Byte) und Umhängen aller Zeichenketten. Eigener Nachweis (lua5.1, nur Zeichenketten anlegen): Sprung +4'096 KB genau bei der
+   262'145. Zeichenkette (+8'192 KB bei 524'289). Es trifft die Aufgabe, die gerade die Zeichenkette Nr. 262'145 anlegt – einmal je Stufe und
+   Sitzung, nicht die Rechenarbeit der Aufgabe (Schritt sonst 0,0–1,5 ms). Nicht vermeidbar ausser durch weniger Zeichenketten insgesamt.
+5) Vorschlag c) Lesestellen (nur Bericht): timing.items (2,0 MB) = JK2-Rhythmus je Item (Timing.lua: Zeitpunkt-Zeile im Tooltip, Heute tun);
+   fällt nach KEEP_DAYS ohne Angebot raus (Timing.lua:198). books.log (1,2 MB) = Buchungen (Books.lua: Buchhaltung, Kasse, Charaktere); hält
+   höchstens BK.LOG_MAX 4'000 Buchungen, gekürzt nur vor dem Stichtag. Beide von Rechnungen gelesen -> keine Kürzung ohne Abnahme.
+6) TESTS
+   - s429_pd7_fertig (neu, 8/8): Sitzung 1 packt 300 Items; Laden -> Vorbereitung läuft von selbst ≤ 30 s, 300 Pakete wiederverwendet,
+     Ausloggen 2 packt 300; Marktwert nach Packen + Laden gleich. Gegenprobe 0.65.496 ROT (3).
+   - s264 (500 Items), s417, s42 (Testroutine auto) auf 0.65.497 grün.
+   - Erster FULL (03:5x) 547/549: s427 und s428 rot mit "Abgaben 0, blocked keine" – auch auf 0.65.496 einzeln reproduziert: der Einkauf baute
+     im Nachbau in 6,0 ms und damit UNTER dem Bild-Budget 6 ms -> es gab legitim nichts abzugeben; die Tests hingen von der Rechnergeschwindigkeit
+     ab (mein Testfehler aus 0.65.496). Korrigiert: beide Tests setzen das Budget auf 0,5 ms -> jeder Pausenpunkt muss abgeben (12 Abgaben =
+     6 Punkte × innen/aussen). 0.65.497 und 0.65.496 grün, Gegenprobe 0.65.495 weiter ROT (0 Abgaben, blocked UI_Main.lua:5568). FULL neu allein.
+   - FULL=1 allein (neu, nach der Testkorrektur) auf der Kopie 0.65.497: 549/549 bestanden (548 + s429).
+   - addon_check: "AHSentinel-0.65.497.zip: OK".
+   - md5 AHSentinel-0.65.497.zip = d48a8f47ea76d041ab33f4de9e4d2cba (113 Dateien).
+7) Im Spiel: nach dem Einloggen ~20 s warten, dann /ahs pd7 -> "zuletzt gespeichert" nach dem nächsten Ausloggen > 0 Items; Protokoll
+   "PD7 vorbereitet … wiederverwendet".
