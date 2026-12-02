@@ -9422,3 +9422,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   4. Unsicher, ob im Spiel erlaubt (geschützte Aufrufe, Vollscan selbst starten): NICHT einbauen ohne Beleg; als "Nutzer tut" führen.
   5. SN-SCHUTZ: Erkennen im Sniper NUR über bestehende Ereignisse/Abonnements ausserhalb der Sniper-Dateien (kein Eingriff in Sniper.lua etc.).
   Tests: je Punkt Nachbau-Szenario "Anlass -> erledigt (erkannt)" und "Fehlfall -> Fehler (erkannt)", Gegenprobe 0.65.498.
+
+>>> ABNAHME 0.65.499 (AHS-T126g Portionen + Messung) – Supervisor 02.12. 07:35: ANGENOMMEN (Code), Ursache im Spiel noch offen.
+  md5 73fc14b6b740e2fd7f50efe9ce4dd7c2 = Bericht. diff gegen 0.65.498: AHAnalyzerPro, UI_Profit, TestRoutine (+toc/CHANGELOG). SN-SCHUTZ cmp gleich.
+  s430 11/11 + s43 15/15 PASS, Gegenprobe 0.65.498 FAIL 5 bzw. 1. s1 18/18, s224 23/23 auf beiden (Rechnung unverändert). addon_check OK.
+  Ehrlich gekennzeichnet: Ursache im Spiel NICHT belegt – die neue Zeile "Händler-Rechnung bei T126" (Abgaben / ohne Erlaubnis / blockiert)
+  muss sie liefern. Erinnerung AHSTATE2-B: im Spiel jeden Aufrufweg auf pcall/Fire-Hülle (yieldOK aus) prüfen.
+>>> ANTWORT VS-BLEIB1 (Supervisor 02.12. 07:35): Vorschlag a) FREIGEGEBEN mit Bedingungen: UpdateAddOnMemoryUsage nur bei Prüfliste/Testroutine,
+  nie im Kampf, nicht im selben Bild wie eine Vollscan-Portion; seine Dauer ausweisen und NICHT in T126/Lücke einrechnen. Ganzer Lua-Speicher
+  bleibt als Auskunft. b) Ziel bleibt ≤ 10 MB für AHSentinel selbst ab Scan 2 (Nachbau 5,8 MB inkl. zweitem Satz – erreichbar), kein Sonderfall.
+  c) Verlauf: keine Änderung. Nachlauf-Lücke: VOLLSCAN-Messzeile aus dem Spiel abwarten (Nutzer liefert /ahs protokoll VOLLSCAN).
