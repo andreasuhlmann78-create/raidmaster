@@ -1,0 +1,576 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 47,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1796235436-01be26",
+ "kind": "wege",
+ "lu": [
+  {
+   "best": true,
+   "f": 1.1,
+   "k": "1446:50.90,27.00:38.70,20.10",
+   "l": 800,
+   "m": 1446,
+   "n": 1,
+   "p": 1,
+   "s": 113,
+   "t": 1796232235,
+   "v": "3.13.34",
+   "w": 881
+  }
+ ],
+ "npc": [],
+ "qo": [
+  {
+   "a": "A",
+   "l": 47,
+   "q": 2770,
+   "t": 1796227621
+  },
+  {
+   "a": "A",
+   "l": 47,
+   "q": 351,
+   "t": 1796227889
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 1446,
+   "q": 2768,
+   "t": 1796232277
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 1446,
+   "q": 3527,
+   "t": 1796232441
+  },
+  {
+   "a": "A",
+   "l": 47,
+   "m": 1446,
+   "q": 4787,
+   "t": 1796232441
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 1441,
+   "q": 2770,
+   "t": 1796232682
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 1412,
+   "q": 96775,
+   "t": 1796233461
+  }
+ ],
+ "time": 1796235436,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1441|o|Illusionenrennbahn",
+      "1441|o|Illusionenrennbahn",
+      "1441|o|Illusionenrennbahn",
+      "1441|o|Illusionenrennbahn",
+      "1441|o|Illusionenrennbahn",
+      "1441|o|Illusionenrennbahn"
+     ],
+     "n": 2,
+     "p": [
+      78.2,
+      74.1,
+      78,
+      74.9,
+      78,
+      75.5,
+      78,
+      76,
+      78.2,
+      76.5,
+      78.4,
+      77.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1441|o|Illusionenrennbahn",
+      "1441|o|Illusionenrennbahn"
+     ],
+     "n": 1,
+     "p": [
+      78.3,
+      77.4,
+      78.3,
+      77.8
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1441,
+   "name": "Tausend Nadeln"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak"
+     ],
+     "n": 2,
+     "p": [
+      38.8,
+      20.2,
+      38.9,
+      20.5,
+      39,
+      20.8,
+      39.1,
+      21.1,
+      39.3,
+      21.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak"
+     ],
+     "n": 3,
+     "p": [
+      38.8,
+      20.2,
+      38.7,
+      19.9,
+      38.6,
+      20.3,
+      38.8,
+      20.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle"
+     ],
+     "n": 4,
+     "p": [
+      65.6,
+      22.9,
+      65.7,
+      22.7,
+      65.9,
+      22.6,
+      66.2,
+      22.5,
+      66.5,
+      22.6,
+      66.6,
+      22.4,
+      66.8,
+      22.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle"
+     ],
+     "n": 1,
+     "p": [
+      64.8,
+      23.3,
+      64.8,
+      23.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1446|d|Gadgetzan",
+      "1446|d|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 11,
+     "p": [
+      52.6,
+      28.1,
+      52.6,
+      27.9,
+      52.5,
+      27.9,
+      52.2,
+      27.9,
+      52.1,
+      28.2,
+      52.1,
+      28.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|",
+      "1446|o|",
+      "1446|o|",
+      "1446|o|",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Sandsorrow-Wache",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak"
+     ],
+     "n": 2,
+     "p": [
+      45.7,
+      26.6,
+      45.5,
+      26.5,
+      45.3,
+      26.5,
+      45.1,
+      26.4,
+      44.9,
+      26.3,
+      44.8,
+      26.2,
+      44.6,
+      26.1,
+      44.4,
+      26,
+      44.2,
+      25.9,
+      43.9,
+      25.8,
+      43.7,
+      25.8,
+      43.5,
+      25.7,
+      43.2,
+      25.5,
+      43,
+      25.4,
+      42.8,
+      25.3,
+      42.5,
+      25.2,
+      42.3,
+      25.1,
+      42.1,
+      25,
+      41.9,
+      24.8,
+      41.7,
+      24.5,
+      41.5,
+      24.2,
+      41.4,
+      24,
+      41.2,
+      23.7,
+      41,
+      23.5,
+      40.9,
+      23.2,
+      40.8,
+      23,
+      40.7,
+      22.7,
+      40.5,
+      22.5,
+      40.4,
+      22.3,
+      40.2,
+      22.1,
+      40,
+      21.9,
+      39.9,
+      21.7,
+      39.7,
+      21.6,
+      39.5,
+      21.6,
+      39.3,
+      21.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle",
+      "1446|o|",
+      "1446|o|",
+      "1446|o|",
+      "1446|o|",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen",
+      "1446|o|Noonshade-Ruinen"
+     ],
+     "n": 2,
+     "p": [
+      64.8,
+      23.1,
+      64.5,
+      23.3,
+      64.3,
+      23.2,
+      64.1,
+      23.3,
+      63.8,
+      23.6,
+      63.6,
+      23.6,
+      63.4,
+      23.6,
+      63.2,
+      23.6,
+      63,
+      23.6,
+      62.7,
+      23.9,
+      62.5,
+      24,
+      62.2,
+      24.1,
+      62,
+      24.2,
+      61.7,
+      24.3,
+      61.5,
+      24.4,
+      61.3,
+      24.5,
+      61,
+      24.5,
+      60.8,
+      24.6,
+      60.6,
+      24.7,
+      60.3,
+      24.8,
+      60.1,
+      24.9,
+      59.8,
+      25
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle"
+     ],
+     "n": 1,
+     "p": [
+      64.8,
+      23.1,
+      65,
+      23.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle",
+      "1446|o|Steamwheedle"
+     ],
+     "n": 1,
+     "p": [
+      64.8,
+      23.1,
+      65.1,
+      23,
+      65.4,
+      22.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 4,
+     "p": [
+      52.1,
+      28.4,
+      51.9,
+      28.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 1,
+     "p": [
+      52.1,
+      28.4,
+      52,
+      28.3,
+      51.7,
+      28.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 3,
+     "p": [
+      52.1,
+      28.4,
+      52.2,
+      28.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|d|Gadgetzan"
+     ],
+     "n": 1,
+     "p": [
+      52.1,
+      28.4,
+      52.2,
+      28.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak"
+     ],
+     "n": 1,
+     "p": [
+      39.3,
+      21.5,
+      39.3,
+      21.8,
+      39.1,
+      21.6,
+      39.3,
+      21.5
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1446,
+   "name": "Tanaris"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 55,
+     "p": [
+      52.1,
+      69.9,
+      53,
+      69.9,
+      53.4,
+      69,
+      54.3,
+      68.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}

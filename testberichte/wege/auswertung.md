@@ -286,9 +286,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1440, Knoten 2017, zusammenhängende Teile 6
+- Wegstücke 1442, Knoten 2018, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1991 Knoten, Bereich 9–89 / 18–98
+  - Teil 1: 1992 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–40 / 54–56
   - Teil 3: 7 Knoten, Bereich 10–12 / 13–14
   - Teil 4: 4 Knoten, Bereich 26–26 / 31–33
@@ -343,9 +343,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 621, Knoten 526, zusammenhängende Teile 5
+- Wegstücke 635, Knoten 536, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 452 Knoten, Bereich 39–79 / 17–39
+  - Teil 1: 462 Knoten, Bereich 39–79 / 17–39
   - Teil 2: 66 Knoten, Bereich 58–60 / 41–65
   - Teil 3: 4 Knoten, Bereich 65–66 / 33–33
   - Teil 4: 2 Knoten, Bereich 62–62 / 34–34
@@ -355,7 +355,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2145, Knoten 1033, zusammenhängende Teile 3
+- Wegstücke 2146, Knoten 1033, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1028 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
