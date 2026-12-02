@@ -1,0 +1,53 @@
+AHSentinel 0.65.501 – AHS-PL-AUTO (Prüfliste selbst abhaken + Chat-Liste) + AHS-VS-BLEIB1 a) (eigener Speicher) – umgesetzt, zur Prüfung
+Zeit 08:40 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua gleich wie 0.65.500 (cmp). Erkennen im Sniper unverändert
+(bestehende Hit-Orte SN-BTN1/SN-RAD-A/SN-RAD-B in Sniper.lua, nichts geändert).
+Geänderte Dateien gegen 0.65.500: Pruefliste.lua, Mailer.lua, UI_Auctions.lua, UI_MarketView.lua, Tooltip.lua, UI_Main.lua (ui-refresh + SetActive merkt
+Aussehen), Vollscan.lua (FloorWanted, MeasureFloor eigener Speicher, AddonKB über A:Global), SelfCheck.lua (OnScan/PLScan), TestRoutine.lua (T836 Soll),
+AHAnalyzerPro.lua (nur A.version), TOC, CHANGELOG EN/DE. Alles wirkt nur im Entwicklermodus (P:On), Spieler merken nichts.
+
+A) AHS-PL-AUTO – Stand je Punkt (14):
+  schon vorher selbst erkannt (unverändert): TR-ALLES (Testroutine), SN-BTN1, SN-RAD-B, SN-RAD-A (Sniper-Kauf mit Quelle Knopf/Rad, Max/Budget
+    geprüft), POST-WS, POST-TEUER (Seller nach Einstellen über den Weg), HAENDLER-GOLD (Extras: Gold beim Händler gemessen = erwartet je Stück).
+  NEU selbst erkannt (Beleg in der Notiz):
+   - POST-ALLES (Mailer M:Stop): "Alles abholen" lief bis zum Ende (kein Grund/Abbruch) und Briefe mit Zeile + Summe -> erledigt ("n Briefe, n Zeilen,
+     Summe, Items"); Gold/Items abgeholt ohne Zeile/Summe -> Fehler (erkannt). Angehalten/Briefkasten zu -> bleibt offen.
+   - MEINE-AUKT (UI_Auctions Refresh): "werden geladen" verschwand von selbst (Antwort nach Abfrage) -> erledigt ("nach x s, n Auktionen");
+     nach 10 s keine Antwort -> Fehler (erkannt). Je Abfrage einmal.
+   - ABBRECHEN-GRAU (UI_Auctions, Selbstprüfung bei offenem AH): "?" vorhanden, keine unterbotene -> Knopf muss GRAU aussehen (neu: SetActive merkt
+     activeLook), klickbar und Tooltip "Preise werden noch geprüft"; danach alle Preise geprüft -> erledigt (Anzahl "?", Sekunden). Sieht er rot aus /
+     gesperrt / falscher Tooltip -> Fehler (erkannt). Ohne "?" bleibt der Punkt offen (kein Anlass).
+   - MEIN-LAGER (UI_MarketView, Ansicht fertig): Zeilen alle mit Weg im Text und Knopf -> erledigt; Zeile ohne Empfehlung oder leer trotz Waren in
+     den Taschen -> Fehler (erkannt).
+   - TT-REZEPT (Tooltip RealCalc): im Berufsfenster vergleicht die Rechnung mit "Herstellkosten (Rezept)" -> erledigt (Item, Kosten). Fehlfall nicht
+     möglich (ohne Rezept zeigt sie keinen Kaufpreis -> bleibt offen).
+   - REITER-SELBST (UI_Main ui-refresh = Neuaufbau ohne Klick): Reiter Buchhaltung, eine gescrollte Liste blieb an ihrer Stelle, kein Bild > 16 ms
+     während des Neuaufbaus (A.takt.over16) -> erledigt ("Stand hh:mm, Liste Zeile n"); Liste sprang / Bild > 16 ms -> Fehler (erkannt). Ohne
+     gescrollte Liste kein Beleg -> offen.
+   - VOLLSCAN-2X: BELEG Fehler im alten Code: SK1-h meldete an "VOLLSCAN" (Punkt seit 0.65.305 entfernt) -> VOLLSCAN-2X wurde NIE abgehakt; FloorWanted
+     fragte ebenfalls "VOLLSCAN". Jetzt beide "VOLLSCAN-2X". T836-Soll entsprechend: 7 statt 6 von 14 (VOLLSCAN-2X=auto).
+  Klarheit: beim Öffnen der Prüfliste (/ahs prüfliste) im Chat "das tust du noch (n Punkte …)" nach Ort (Im Auktionshaus / Beim Händler / Am
+  Briefkasten / Im Berufsfenster), je Punkt EIN Satz (konkrete Handlung, kein Kürzel); Fehler-Punkte mit "(war Fehler – im Fenster erst
+  „Zurücksetzen“)"; alles erledigt -> "nichts mehr zu tun". Grund Chat: das Fenster ist die gemeinsame Datei GoldSentinelPruefliste.lua (shared/,
+  nicht änderbar) und hat keinen Platz für eine zweite Liste. Texte im Fenster (Wo/Schritte/Kosten, T880) unverändert.
+  Nicht eingebaut (Punkt 4): nichts startet einen Vollscan, Kauf oder Einstellen selbst – das bleibt "Nutzer tut".
+B) AHS-VS-BLEIB1 a) (Freigabe 07:35): MeasureFloor (läuft nur im Entwicklermodus/Prüfliste/Testroutine) misst nach den zwei Bereinigungs-Runden EINMAL den
+   eigenen Speicher (UpdateAddOnMemoryUsage + GetAddOnMemoryUsage("AHSentinel") über A:Global), nie im Kampf, nach A:YieldNow in einem eigenen Bild (nicht
+   im Bild einer Vollscan-Portion); Dauer als m.ownFloorMs ausgewiesen und als Arbeit der Messung (A.frameSelf) NICHT in T126 gezählt; die Lücke des
+   Scans ist da schon gemessen. SK1-h/VOLLSCAN-2X bewerten "AHSentinel bleibend" (Ziel ≤ 10 MB ab Scan 2), ganzer Lua-Speicher "(Auskunft)" dahinter.
+   Fehlt die eigene Messung (z. B. im Kampf), wie bisher Boden des ganzen Lua-Speichers.
+TESTS
+ - s433_pl_auto (neu, 34/34): Chat-Liste (14 offen, Orte in Reihenfolge, beim Öffnen im Chat); je Punkt Anlass -> erledigt mit Beleg und Fehlfall ->
+   Fehler (erkannt): POST-ALLES (auch: angehalten bleibt offen), MEINE-AUKT, ABBRECHEN-GRAU (Fehlfall: Knopf rot nachgestellt), MEIN-LAGER (2 Fehlfälle),
+   VOLLSCAN-2X (AHSentinel +5 MB bei Lua +30 MB -> erledigt; +13 MB bei Lua +1 MB -> Fehler), MeasureFloor misst eigenen Speicher genau einmal,
+   REITER-SELBST (Liste bleibt -> erledigt; springt -> Fehler). Gegenprobe 0.65.500: FAIL 13 (danach abgebrochen: PLStock fehlt).
+ - s434_pl_tt_rezept (neu, 7/7): ausserhalb Berufsfenster offen, im Berufsfenster erledigt mit Beleg. Gegenprobe 0.65.500: FAIL 2.
+ - s298/s294/s303/s290a (Teil m mit T836) PASS, s277 8/8, s262 12/12, s279 7/7, s276 19/19, s43 15/15.
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 554, FEHLGESCHLAGEN 0 (Einzeltests vorher)
+   addon_check AHSentinel-0.65.501.zip: OK, kein FEHLER
+   md5 AHSentinel-0.65.501.zip: cce35b88f993cc1b149c93241122a860
+IM SPIEL: /ahs prüfliste -> Chat-Liste; die Punkte haken sich beim normalen Spielen selbst ab. Für VOLLSCAN-2X zwei Vollscans ohne /reload (erste
+Messung mit eigenem Speicher erst ab 0.65.501 – der Vergleich braucht zwei Scans mit dieser Version).
+OFFEN: AHS-PROT-FILTER (NIEDRIG); Spiel-Messungen T126 (act:report, Aufrufer der Händler-Rechnung), Nachlauf-Lücke.

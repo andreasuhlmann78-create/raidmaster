@@ -1,30 +1,26 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 08:17 · Version 0.65.500 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 08:40 · Version 0.65.501 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.501 in Arbeit (PL-AUTO + VS-BLEIB1 a; Tests /tmp/claude-0/pl_tests.lua noch nicht im Repo); 0.65.500 = /tmp/claude-0/ahs500.
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.502 in Arbeit (PROT-FILTER in Diag.lua; Test /tmp/claude-0/prot_test.lua noch nicht im Repo); 0.65.501 = /tmp/claude-0/ahs501.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.500: 552/552 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.501: 554/554 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
 - Teilen in Bildern: nur über A:PCall (nie pcall darüber), Abgaben zählen (A:Pause gibt true) – Lehre aus 0.65.495.
 
 ## Gerade in Arbeit
-- 0.65.500 = T126h (Aufrufer/Wandzeit, hist:flat je Eintrag + A:PCall, Heute-Fenster async) + KETTE-MOND (Mondpreis > 3× / ≥ 1000 % nicht empfohlen).
-- 0.65.499 angenommen (07:35). act:report-Stellen im Spiel offen (neue Berichtszeile "T126 Aufgaben über der Grenze").
+- 0.65.501 = AHS-PL-AUTO (Prüfliste selbst abhaken, Chat-Liste) + VS-BLEIB1 a) (eigener Speicher am Boden). 0.65.500 (T126h, KETTE-MOND) zur Prüfung.
+- 0.65.502 = AHS-PROT-FILTER (Block "Wichtige Zeilen" je Art 10) – Code fertig, Test/FULL folgen.
 
 ## Nächste Schritte (Reihenfolge)
-1. AHS-PL-AUTO (HOCH, Entscheid Nutzer 07:19): 14 Prüflisten-Punkte so weit wie möglich selbst abhaken (erkannt mit Beleg); je offenem Punkt
-   "Das tust du / Daran siehst du's"; kurze Liste der Nutzer-Punkte im Chat (gemeinsames Fenster nicht änderbar). Tests je Punkt + Gegenprobe.
-2. VS-BLEIB1 a) (freigegeben 07:35): eigener Speicher am Boden (UpdateAddOnMemoryUsage nur Prüfliste/Testroutine, nie Kampf, nicht im
-   Vollscan-Bild, Dauer ausweisen, nicht in T126/Lücke) – Ziel ≤ 10 MB AHSentinel ab Scan 2.
-3. AHS-PROT-FILTER (NIEDRIG): /ahs protokoll liefert letzte VOLLSCAN/LANGSAM/AH-KALT immer mit.
-4. Nach Spiel-Messung: T126 act:report-Stellen, Händler-Rechnung-Aufrufer, Nachlauf-Lücke.
-5. Abnahme-Runde -> 0.66.0 (Entwurf /tmp/claude-0/rel/066/).
+1. 0.65.502 PROT-FILTER: Test s435 anhängen, Einzeltests, FULL allein, veröffentlichen.
+2. Nach Spiel-Messung: T126 act:report-Stellen (Zeile "T126 Aufgaben über der Grenze"), Aufrufer der Händler-Rechnung, Nachlauf-Lücke (VOLLSCAN-Zeile).
+3. Abnahme-Runde (Prüfliste, jetzt selbst abhakend) -> 0.66.0 (Entwurf /tmp/claude-0/rel/066/).
 
 ## Offen beim Nutzer
 - Spieltest (Liste oben), Sniper 3 Ziele (SNIPER-VORNE/SNIPER-WECHSEL), Grösse AHSentinel.lua nach dem Ausloggen nennen.
