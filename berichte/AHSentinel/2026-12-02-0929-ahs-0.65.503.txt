@@ -1,0 +1,30 @@
+AHSentinel 0.65.503 – AHS-T126i (synchroner Bericht, act:report blockiert, forecast-eval) + Ketten-Cache je Version – umgesetzt, zur Prüfung
+Zeit 09:29 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller gleich wie 0.65.502 (cmp).
+Geänderte Dateien gegen 0.65.502: UI_MarketView.lua (MV:Report noCompute, MV:CachedCount), TestRoutine.lua (Bericht mit Teil-B-Zahlen), Activity.lua
+(DEStock über A:PCall), Forecast.lua (EVAL_STEP 10), Ketten.lua (Version des Rechenstands), AHAnalyzerPro.lua (nur A.version), TOC, CHANGELOG EN/DE.
+
+1) T126i "Markt-Reiter Händler baut synchron" – ORT BELEGT, ABER KEIN SPIEL-WEG: Aufrufer UI_MarketView.lua:313 (0.65.500) = MV:BuildVendor; synchron
+   gerufen von MV:ReportCount <- MV:Report() <- TestRoutine.lua:2349 (TR-Abschluss "Markt-Reiter (Stufe 3 Teil B)", pcall(MV.Report) OHNE pre):
+   im Abschluss wurden alle 8 Ansichten noch einmal am Stück gerechnet (Gegenprobe 0.65.502: 8 synchrone Bau-Aufrufe "heute,de,lager,vendor,gaps,
+   crowded,trends,de"). Dieselbe Zeile "Händler-Rechnung zuletzt" stammt darum aus dem Bericht selbst. Im Spiel baut der Markt-Reiter über MV:Rows
+   immer als Aufgabe "market:<Ansicht>" (A:PCall) – geprüft: einzige Aufrufer von MV.BUILDERS sind MV:Rows (Aufgabe) und MV:ReportCount (nur
+   Testroutine Teil B in Aufgabe tr:t335:* bzw. jetzt nie mehr synchron).
+   Änderung: MV:Report(pre, noCompute=true) rechnet nie selbst (Zahl aus Teil B, sonst Zwischenspeicher der Ansicht, sonst "-"); TR merkt die
+   Teil-B-Zahlen (TR.mvPre) und übergibt sie; auch Teil B selbst (11578) ruft mit noCompute.
+2) T126 Rest – Budget/Messrahmen: RunJobs/A:Pause geben ab, sobald Bild-Zeit + letzter Schritt das Budget (6 ms) überschreiten. Bilder > 8 ms kommen
+   also nur von (a) einem langen Einzelschritt oder (b) Pausen, die NICHT abgeben dürfen (C-Grenze, "blockiert"). Beides belegt:
+   - act:report:all/today: Nachbau mit SV 12:04, Budget 0,3 ms: 19 Pausen "blockiert" bei Activity.lua MaybePause, Stapel MaybePause < DEStock <
+     [C] pcall < Act:Business -> DEStock lief immer am Stück. Fix: in der eigenen Aufgabe über A:PCall (Act.pauseCo auf die neue Coroutine).
+     Danach 0 blockiert, längstes Bild 1,4 -> 0,4 ms (Budget 0,3). s438: 0.65.502 16 blockiert / 0 Abgaben in DEStock, 0.65.503 0 blockiert.
+   - forecast-eval: "Schritt 5,3 ms bis Forecast.lua:907" = Pause alle EVAL_STEP=50 Einträge (Nachbau 1,5 ms je 50, Spiel 5,3 ms). Jetzt 10.
+3) Ketten-Cache (Hinweis 08:50): A.db.chains[Figur].v = Version; Ke:Saved() liefert einen Stand einer anderen Version nicht (keine Empfehlung,
+   Bericht: "Stand von Version x verworfen …"); nach READY + 20 s einmal neu gerechnet. s437: Gegenprobe 0.65.502 FAIL 3 (alte Zeile 279972 2457 %).
+TESTS: s436_t126i_bericht_synchron 6/6 (Gegenprobe 0.65.502 FAIL 2), s437_ketten_version 7/7 (FAIL 3), s438_t126i_actreport_forecast 6/6 (FAIL 3);
+   s432 7/7, s43 15/15, s272 28/28, s42 8/8, s298 5/5, s303 7/7, s75 15/15.
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 558, FEHLGESCHLAGEN 0
+   addon_check AHSentinel-0.65.503.zip: OK, kein FEHLER
+   md5 AHSentinel-0.65.503.zip: 3582dc2355251694e82d073febd8e06b
+OFFEN: AHS-PREIS-HOCH1 (Liste + Nachbau, Bericht folgt), Nachlauf-Lücke (VOLLSCAN-Zeile, jetzt mit PROT-FILTER im Protokoll).

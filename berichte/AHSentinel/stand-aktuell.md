@@ -1,27 +1,26 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 09:02 · Version 0.65.502 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 09:29 · Version 0.65.503 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.502 (= /tmp/claude-0/ahs502).
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.503 (= /tmp/claude-0/ahs503).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.502: 555/555 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.503: 558/558 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
 - Teilen in Bildern: nur über A:PCall (nie pcall darüber), Abgaben zählen (A:Pause gibt true) – Lehre aus 0.65.495.
 
 ## Gerade in Arbeit
-- 0.65.500 angenommen (08:50). Zur Prüfung: 0.65.501 (PL-AUTO, VS-BLEIB1 a), 0.65.502 (PROT-FILTER).
+- 0.65.503 = T126i (Bericht ohne synchrone Ansichten, DEStock A:PCall, EVAL_STEP 10) + Ketten-Cache je Version. Zur Prüfung: 0.65.501–0.65.503.
+- AHS-PREIS-HOCH1: Liste der Nutzer von PriceInfo/RealPrice fertig, Nachbau-Beleg folgt (Bericht).
 
 ## Nächste Schritte (Reihenfolge)
-1. AHS-T126i (HOCH): Aufrufer belegt UI_MarketView:313 (BuildVendor) synchron = TR-Abschluss TestRoutine.lua:2349 MV:Report() ohne pre ->
-   alle 8 Ansichten am Stück. Fix: Bericht mit vorgerechneten Zahlen/Cache, nie synchron rechnen; alle MV-Wege prüfen. Test + Gegenprobe.
-2. Ketten-Cache je Version verwerfen (Hinweis 08:50). 3. T126 Rest: forecast-eval 9,8 (Forecast.lua:907), act:report 9–10 ms bei Schritten < 2 ms
-   -> Budget-Vorausschau/Messrahmen belegen. 4. AHS-PREIS-HOCH1 (MITTEL): Liste der Nutzer von PriceInfo/RealPrice + Nachbau, Lösung nur mit Abnahme.
-5. Nachlauf-Lücke (VOLLSCAN-Zeile aus dem Spiel). 6. Abnahme-Runde -> 0.66.0.
+1. AHS-PREIS-HOCH1 (MITTEL): Nachbau (ein Angebot 17× Marktwert) je Anzeige belegen, Bericht mit Vorschlag – Umsetzung erst nach Abnahme.
+2. Nach Spiel-Messung: T126 (neue Zeile), Nachlauf-Lücke (VOLLSCAN-Block im Protokoll), VOLLSCAN-2X eigener Speicher.
+3. Abnahme-Runde (Prüfliste selbst abhakend) -> 0.66.0 (Entwurf /tmp/claude-0/rel/066/).
 
 ## Offen beim Nutzer
 - Spieltest (Liste oben), Sniper 3 Ziele (SNIPER-VORNE/SNIPER-WECHSEL), Grösse AHSentinel.lua nach dem Ausloggen nennen.
