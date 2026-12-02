@@ -1,13 +1,13 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 15:58 · Version 0.65.511 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 16:34 · Version 0.65.512 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.511 (= /tmp/claude-0/ahs511).
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.512 (= /tmp/claude-0/ahs512).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.511: 567/567 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.512: 568/568 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
@@ -17,11 +17,12 @@ Nachbau:
 - 0.65.506–509 ABGENOMMEN (Supervisor 14:50; 509 Code, im Spiel zu prüfen).
 - 0.65.510 = Bericht + Umsetzung: AHS-POSTED-REFRESH (SELLER_CHANGED 1× je Bild), AHS-AHKALT-SELL (BuildPause vor Tabellen + je Zeile,
   AH-KALT Rechenzeit/bis fertig getrennt), AHS-BODEN-51 (Auswertung eigenes Bild, Zeiten in der Zeile, LANGSAM "davon Messung"). s446; s427/s424 angepasst.
-- 0.65.511 = Warteschlange ohne doppelte Paare (s447). Zur Prüfung: 0.65.510/511.
+- 0.65.511 = Warteschlange ohne doppelte Paare (s447).
+- 0.65.512 = AHS-REMEMBER1 Schritt 1: Messung Cr:MeasuredRemember, Protokoll BERUF-MERKEN ab 8 ms (s448). Zur Prüfung: 510/511/512.
 
 ## Nächste Schritte (Reihenfolge)
 1. (erledigt 0.65.511: gleiche Paare in API.flushQueue übersprungen, s447) – Antwort Supervisor zu 510/511 abwarten.
-2. AHS-REMEMBER1 (MITTEL): erst Spiel-Messung (LANGSAM beim Öffnen Beruf ≥ 150 Rezepte), dann Cr:Remember in Portionen.
+2. AHS-REMEMBER1 Schritt 2: nach Spielzeile BERUF-MERKEN (Nutzer) Cr:Remember in Portionen (Job), wenn ≥ 8 ms.
 3. Spiel: TT-REZEPT (Beruf öffnen, warten, Maus über Item), VOLLSCAN-2X nennt PS, Boden-Zeiten. 4. Abnahme-Runde -> 0.66.0.
 
 ## Offen beim Nutzer

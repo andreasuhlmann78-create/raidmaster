@@ -1,0 +1,18 @@
+AHSentinel 0.65.512 – AHS-REMEMBER1 Schritt 1: Messung im Spiel möglich gemacht (Supervisor 14:50 "zuerst im Spiel messen") – umgesetzt, zur Prüfung
+Zeit 16:34 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+Bisher gab es KEINE Protokoll-Zeile für die Dauer von Cr:Remember (LANGSAM misst Ereignisse nur im Entwicklermodus über A.lastSlowEvent, ohne
+Protokoll) – die verlangte Spiel-Messung wäre leer geblieben. Darum zuerst die Messung:
+UMSETZUNG (Crafting.lua): Cr:MeasuredRemember(kind, why) statt pcall(Cr.Remember) an allen 3 Stellen (Öffnen, Listen-Ereignis modern/alt):
+  Dauer (debugprofilestop), Speicher, gemerkte Rezepte, Rezepte in der Liste -> Cr.lastRemember; ab Cr.REMEMBER_LOG_MS = 8 ms Protokoll
+  "BERUF-MERKEN Rezepte merken beim <Öffnen/Ereignis>: X ms in einem Bild · n Rezepte gemerkt von m in der Liste · Art … · Speicher …",
+  je Beruf+Listenlänge einmal je Sitzung. Diag.lua: BERUF-MERKEN in "Wichtige Zeilen" (KEEP_ORDER/KEEP_KINDS), damit die Zeile nicht verdrängt wird.
+  Verhalten sonst unverändert (Remember liest weiter am Stück) – die Teilung folgt nach der Messung (Schritt 2).
+TEST s448_remember1_messung (neu, 6/6): modern, 200 Rezepte à 0,1 ms: "24,1 ms in einem Bild · 200 Rezepte gemerkt von 200 · Art modern ·
+  Speicher +593 KB", nur einmal je Sitzung, im Block "Wichtige Zeilen". Gegenprobe 0.65.511: FAIL 4. s444/s435/s34 PASS.
+SN-SCHUTZ: SN-Dateien + Seller unverändert (diff -rq: nur Crafting, Diag, Version/toc/CHANGELOG); s345/s360/s366/s381/s388 vorher = nachher.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 568, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.512.zip: OK
+   md5 AHSentinel-0.65.512.zip: 453fb8da022f2333a3deb5213b298b0b
+FÜR DEN NUTZER (Spiel): Berufsfenster mit vielen Rezepten öffnen (z. B. Schneiderei/Alchemie ≥ 150), danach /ahs protokoll -> Zeile BERUF-MERKEN.
