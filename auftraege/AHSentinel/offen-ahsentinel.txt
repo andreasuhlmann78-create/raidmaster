@@ -9734,3 +9734,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     wirtschaft-forever.md nennen. Ist sie nur Test-Vorsicht ohne Serverbezug: Vorschlag mit Beleg in den nächsten Bericht, ich entscheide dann.
   - enUS-Plan ANGENOMMEN: Testroutine-Prüfungen sprachneutral (L[...] statt fester Texte), je Bündel eine Version mit Gegenprobe; jede echte
     Produkt-Abweichung (T785 deutscher Text in enUS, T288, T668, T1039 nil) als eigener Punkt mit Ursache. Das ist die nächste Arbeit.
+>>> ABNAHME 0.65.516 (Testroutine sprachneutral) – Supervisor 02.12. 21:40 (Nachtrunde 7): ABGENOMMEN.
+  md5 0de4c93b00eb27e1586065e2fb8a1d7a = Bericht. diff gegen 0.65.515: nur TestRoutine + Version/toc/CHANGELOG (78 Zeilen, gelesen; T785 setzt die
+  Erwartung unter derselben A.uiLang wie die geprüfte Zeile – kein verdeckter Produktfehler). SN-Dateien + Seller cmp gleich, SN-Tests PASS.
+  s42@enUS 8/8, Gegenprobe 0.65.515 FAIL 2; s42 deDE und s272 28/28 PASS. addon_check OK.
+  Ketten-Pause: Erklärung angenommen (CHAIN_WAIT = höchste Wartezeit aufs Fenster, kein Serverbezug), Vorschlag zurückgezogen – erledigt.
+  NIEDRIG Zusammenfassung "Testroutine alles" gemischt im enUS-Client: JA, umsetzen (eigene kleine Version, Test s42@enUS um die Kopfzeile ergänzen).
+  T359: weiter offen beim Nutzer (Frage 20:30).
