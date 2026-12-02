@@ -9539,3 +9539,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Bedingungen für den Punkt also: AH zu UND Scan < 30 Min. UND Rezept bekannt (CraftCost). Anleitung nennt "AH zu", aber nicht Scan-Alter und
   Rezept. -> Anleitung: "1. Markt scannen. 2. Auktionshaus schliessen. 3. Innerhalb 30 Min. Beruf öffnen, Maus auf ein Rezept, das du KENNST und
   dessen Ergebnis entzauberbar ist." Oder Hit unabhängig vom Scan-Alter (siehe PL-TTREZ). Nutzer bekommt die Schritte direkt vom Supervisor.
+
+>>> BEFUND AHS-PL-TEUER (HOCH, Prüfliste veraltet) – Supervisor 02.12. 10:50, Bild Nutzer 10:42: Nutzer hat POST-TEUER nach Anleitung gemacht
+  (Leinenstoff, Menge 1, 50g) -> "Eingestellt: 1x Leinenstoff für 50g/Stück", KEIN Fenster "Warnschutz". Code ist richtig nach Entscheid des Nutzers
+  21.11. 08:23–08:28 (V1 "nie die Spieler auf irgendeine Art bevormunden": keine Bestätigung, kein zweiter Klick; UI_Sell p:Post), aber die
+  Prüfliste POST-TEUER (seit 0.65.305) verlangt noch "Warnschutz: Preis anpassen". Punkt so nie erfüllbar, und er verleitet zu echten Auktionen.
+  AUFTRAG: POST-TEUER neu nach V1: Erwartung = Hinweiszeile "Viel zu teuer – verkauft sich bei …" sichtbar VOR dem Einstellen (und ob "Vorschlag"
+  den Preis zurücksetzt); selbst erkennen (Hinweis gezeigt + Preis danach angepasst ODER bewusst eingestellt). Anleitung ohne echtes Einstellen,
+  wenn möglich ("nicht auf Einstellen klicken"). Pruefliste.lua + TODO_SHORT. POST-WS ebenso gegen V1 prüfen.
+  Rest beim Nutzer: Auktion Leinenstoff 50g in "Meine Auktionen" abbrechen (Gebühr 1c).
