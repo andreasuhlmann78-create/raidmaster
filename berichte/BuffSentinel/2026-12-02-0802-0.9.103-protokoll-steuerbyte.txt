@@ -1,0 +1,29 @@
+BuffSentinel 0.9.103 – BS-PROT-LEER2 (HOCH, Rückschritt 0.9.102: Fenster wieder leer) – Ursache belegt, umgesetzt, zur Prüfung
+Testversion in announce/ (Discord), download/ bleibt 0.9.101.
+
+Ursache (belegt aus dem Upload 02.12. 07:54, echter diagExport 40 649 Bytes):
+- Im Text stehen 24 Steuerbytes 0x02, alle in Zeilen PLAKETTE bei "nameplateFriendlyPlayerAuraDisplay=\x02C". Das ist der echte Wert dieser
+  Client-Einstellung (Bitfeld mit Steuerbyte). 0.9.99 schreibt seit BS-PLAK1-c die Einstellungsliste roh ins Protokoll; Clean() entfernte nur
+  Farbcodes, |, \r, \n – keine Steuerbytes. Ein Textfeld mit 0x02 zeigt nichts an, GetText liefert 0 (FENSTER 07:51: alle Stufen 0).
+- Warum 0.9.101 Text zeigte: dort stand vor den Einträgen der lange Diagnose-Teil; erstes 0x02 erst bei Byte 8 800 -> die Stufe 8000 enthielt
+  keines (FENSTER 01.12. 16:44 "8000:7900"). 0.9.102 (BS-PROT-INHALT) holte die Einträge nach vorn -> das 0x02 der 4. Eintrags-Zeile
+  (PLAKETTE 07:38) lag in jeder Stufe, auch 4000. Das passt zum kopierten Fensterinhalt: genau 4 Einträge.
+- Der Widerspruch "gekürzt auf 0" aus dem Nachtrag: cutLen wird nur bei angenommener Stufe gesetzt; keine Stufe angenommen -> 0. Gesetzt war
+  der 4000er-Text trotzdem (Strg+A/Strg+C kopiert ihn), angezeigt/zurückgelesen wurde er wegen 0x02 nicht.
+Nachbau mit dem echten diagExport (Textfeld wie im Spiel: höchstens 8 000 Bytes, kein Steuerbyte):
+echter diagExport Upload 02.12. 07:54 (ohne Praefix): 40649 Bytes, erstes Steuerbyte bei 8800
+0.9.101 (ganze Form):   (0, '16000:0 12000:0 8000:7803')
+0.9.102 (Fenster-Form): (0, '16000:0 12000:0 8000:0 4000:3681')
+0.9.103 (Fenster-Form + Printable): (0, '16000:0 12000:0 8000:7936')
+  (Die Fenster-Form ist im Nachbau aus dem Export angenähert; deshalb nimmt dort 4000 noch an. Im Spiel lag das 0x02 innerhalb 4000 – belegt
+  durch die 4 kopierten Einträge.)
+Umgesetzt:
+a) BS.Printable(s, keepLines): Steuerbytes werden als "\x02" sichtbar geschrieben. Clean() nutzt es -> neue Protokollzeilen sauber.
+b) DiagText säubert auch schon gespeicherte alte Einträge (z, k, t) – die 24 vorhandenen Zeilen mit 0x02 kommen gesäubert ins Fenster.
+c) BS.FillReport säubert jeden Text vor dem Textfeld (behält \n, \t) – gilt auch für den Testbericht.
+d) Einstellungsliste PLAKETTE: Werte über BS.Printable ("nameplateFriendlyPlayerAuraDisplay=\x02C").
+Tests: T296 neu (Printable; alte gespeicherte Zeile mit 0x02 gesäubert; Fenstertext ohne Steuerbyte; Liste; Textfeld wie im Spiel zeigt 300 Zeilen
+mit 0x02 -> "12000:0 8000:7957"). Gegenproben rot: Säubern im Fenster weg -> "window · 12000:0 8000:0 4000:0" (genau das Spielbild);
+Clean ohne Printable -> stored,text; Liste roh -> discover.
+Spieltest: /reload, /bsen protokoll -> Text mit den neuesten Einträgen; FENSTER-Zeile im nächsten Upload (Stufe, zurückgelesen > 0).
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.103.BuffSentinel.zip: OK. md5 201fec5c…
