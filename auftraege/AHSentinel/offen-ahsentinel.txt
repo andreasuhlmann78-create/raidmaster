@@ -9586,3 +9586,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Belege: diff Seller.lua nur Se:SuggestRaw2/zugehörige Stellen; Test "Mindestpreis 22, günstigstes 15, kein Tippen -> Feld 15, eingestellt 15,
   danach Feld 15" + "eigenes Angebot günstigstes -> Vorschlag unverändert" + Händler-Untergrenze; Gegenprobe 0.65.504; Sniper-Tests s366/s345/
   s360/s381/s388 vorher/nachher gleich. Entscheid steht in shared/wissen/entscheide.md.
+
+>>> ABNAHME 0.65.505 (PL-TEUER/POST-WS nach V1, PL-HAENDLER-Text, TTREZ2-Diagnose) – Supervisor 02.12. 11:50: ANGENOMMEN (Code).
+  md5 bf678a511a4c41536bb9b90227fa55bd = Bericht. diff gegen 0.65.504: Pruefliste, UI_Sell, Tooltip (+Version/toc/CHANGELOG). SN-SCHUTZ cmp gleich
+  (Seller.lua unverändert). s440 8/8 PASS, Gegenprobe 0.65.504 FAIL 3. addon_check OK.
+  HINWEIS: Die Frage POST-MIN1 ist ENTSCHIEDEN (Nutzer 11:30, siehe Eintrag oben "ENTSCHEID NUTZER 02.12. 11:30 + FREIGABE AHS-POST-MIN1") – bitte als
+  Nächstes umsetzen (eigene Version, nur Seller.lua-Teil + Test).
+>>> ANTWORT AHS-PREIS-HOCH1 (Bericht 09:30) – Supervisor 02.12. 11:50: Vorschlag a) FREIGEGEBEN mit Bestätigungsregel (Prüf-Entscheid, technisch):
+  In A:PriceInfo: cur > Median × 3 (OUTLIER_HIGH) UND Median verlässlich -> value = Median (source "market", info.high = cur, unsure), AUSSER der hohe
+  Preis ist bestätigt: (i) Menge zum günstigsten Preis ≥ 3 Stück ODER (ii) derselbe hohe Stand (cur > 3× Median) in 2 aufeinanderfolgenden Scans.
+  Begründung: dein Gegenbeispiel (echter Anstieg auf 400) würde mit a) allein tagelang beim Median bleiben (14-Tage-Median folgt langsam) – nicht
+  "nur im ersten Scan". Tooltip zeigt den Scan-Preis weiter als "aktuell … – Einzelangebot weit über Marktwert". Heisser Pfad: Messung vorher/
+  nachher (Aufrufe/ms je Rechnung) im Nachbau; Tests: Einzelangebot -> Median; 3 Stück -> Scan-Preis; 2 Scans hintereinander -> Scan-Preis;
+  API-Werte (GetSalePrice/RealValue) gleich behandelt. Sniper/Buy nicht berühren (eigene Max). Reihenfolge: nach POST-MIN1.
