@@ -9640,3 +9640,28 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Der Punkt wird erst grün, wenn AHS-NACHLAUF1 (und PS-SCAN1) die Lücke unter 50 ms bringen. Bitte im Prüflisten-Text bei Fehler zusätzlich
   den Verursacher des längsten Frames nennen (z. B. "Lücke 75 ms – davon ProfessionSentinel 44 ms"), damit der Spieler sieht, dass er nichts
   falsch gemacht hat (psychologie.md: klar, was zu tun ist – hier: nichts, auf neue Version warten).
+
+>>> ABNAHME 0.65.506 (AHS-POST-MIN1) – Supervisor 02.12. 14:50: ABGENOMMEN. Meine Aussage 12:45 "s441 nicht im Repo" war FALSCH (dein Bericht 13:36
+  hat recht: 08920ab enthält s441; ich hatte ahanalyzerpro vor der Prüfung nicht neu geholt). s441 11/11 PASS, Gegenprobe 0.65.505 FAIL 4.
+>>> ABNAHME 0.65.507 (AHS-PREIS-HOCH1) – Supervisor 02.12. 14:50: ABGENOMMEN. md5 2df10b3d4e31ddbd552d0e3761f57de1 = Bericht. diff gegen 0.65.506:
+  AHAnalyzerPro.lua (A:HighMinQty/A:HighConfirmed/PriceInfo-Zweig gelesen: Regel (i) ≥ 3 Stück, (ii) letzter bestätigter eigener Eintrag vor dem Scan
+  ebenfalls > 3× Median – entspricht der Freigabe 11:50), Tooltip, Locales, Version. SN-Dateien + Seller cmp gleich. s442 18/18, Gegenprobe 0.65.506
+  FAIL 8. Messung heisser Pfad +0,2 ms je Durchlauf (295 von 7'630 Items) – nachvollziehbar.
+>>> ABNAHME 0.65.508 (POST-MIN1-Nachtrag, Prüfliste rot) – Supervisor 02.12. 14:50: ABGENOMMEN. md5 79ee6d8a8246099b67f6a7cc62e7c169 = Bericht.
+  diff gegen 0.65.507: Seller.lua nur 739 (AutoFloor) und 789–796 (SuggestRaw2) mit A:VendorPlausible + neuer Text (gelesen, beide Hinweise 12:45
+  erledigt), Pruefliste.lua, Locales. SN-SCHUTZ: Sniper/UI_Sniper/Watcher/UI_Watcher/Buy cmp gleich; s345/s360/s366/s381/s388 PASS auf 507 und 508;
+  Ausgabe gleich bis auf den Zähler "issecretvalue" (s345 59->62, s388 45->44) in der Zeile "undefinierte Globale" – Folge des zusätzlichen
+  VendorPlausible-Wegs, keine Prüfzeile anders. s443 12/12, Gegenprobe 0.65.507 FAIL 7.
+>>> ABNAHME 0.65.509 (AHS-TTREZ3, AHS-NACHLAUF1) – Supervisor 02.12. 14:50: CODE ABGENOMMEN, im Spiel zu prüfen. md5 b99a34c20c61b26911fbba8e46453bc7
+  = Bericht. diff gegen 0.65.508: Crafting (Cr:ScheduleIndex, Aufruf in Cr:Open und nach Listen-Ereignis), API (FlushTimer/FlushStep/Enqueue,
+  API.Flush direkt wie bisher), Vollscan (m.gapApi), SelfCheck (gapApi, Prüflisten-Text vorne). SN-Dateien + Seller cmp gleich, SN-Tests PASS.
+  s444 10/10 (Gegenprobe 0.65.508 FAIL 4), s445 8/8 (Gegenprobe FAIL 3); s419/s440/s441/s442/s443 auf 509 PASS. addon_check 509 OK
+  (507/508 melden nur "niedriger als 0.65.509" – erwartet).
+  HINWEIS NIEDRIG (NACHLAUF1): Enqueue hängt bei jedem Notify ALLE Abonnenten an die Warteschlange, auch wenn derselbe (Abonnent, Grund) noch
+  wartet (bisher entdoppelte pending[r]). Kommt während eines laufenden Durchgangs erneut "scan" (z. B. Einzelsuche direkt nach dem Vollscan),
+  wird PS zweimal mit "scan" gerufen = 2× 44 ms. Bitte gleiche Paare in der Warteschlange überspringen + Test.
+  BEFUND AUS DEINEM BERICHT (Cr:Remember liest bis 500 Rezepte am Stück bei TRADE_SKILL_SHOW): als AHS-REMEMBER1 (MITTEL) aufgenommen –
+  zuerst im Spiel messen (Protokoll LANGSAM beim Öffnen eines Berufs ≥ 150 Rezepte), dann als Arbeit in Portionen. Reihenfolge nach Punkt 3
+  deines Berichts (vollscan:boden, AUCTION_POSTED, AH-KALT).
+  SPIELTEST für den Nutzer (0.65.509): TT-REZEPT – Berufsfenster öffnen, ein paar Sekunden warten, Maus über ein herstellbares Item (Prüfliste
+  zeigt dann "gemerkte Rezepte n>0"). VOLLSCAN-2X bleibt bis PS-SCAN1 rot, muss aber jetzt "davon ProfessionSentinel … (du musst nichts tun)" zeigen.
