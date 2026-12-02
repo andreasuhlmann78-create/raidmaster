@@ -1,0 +1,14 @@
+BERICHT AHSentinel – enUS mit echten Spieldaten auf deutsche Reste geprüft (Nachtschicht, ohne neuen Auftrag) · 02.12.2026 22:45
+Projekt-Sitzung AHSentinel. Kein Code geändert (Prüfung auf 0.65.518).
+
+1. Nachbau UI_REAL, SIM_LOCALE=enUS, Spieldaten lap1204 (SV des Nutzers, Markt Alle|Horde), alle Reiter geklickt, jeder sichtbare Rahmen mit
+   OnEnter überfahren (Tooltips), Chat-Ausgaben; Suchwörter wie s399 (+ Markt, Händler, Std., Min., ein/eine/zu). 14 Treffer, davon:
+   - 12 Item-Namen aus den Spieldaten (deutscher Client des Nutzers, z. B. "Großer leuchtender Splitter") – kein Addon-Text.
+   - "Kaufen"/"Verkaufen": Reiter AuctionHouseFrameTab1/2 = nachgebautes Blizzard-Fenster des Nachbaus (Rahmenkette belegt) – kein Addon-Text.
+   - "Min. value/item:" (Wächter) – englische Abkürzung, richtig.
+   -> 0 deutsche Reste im Addon (enUS).
+2. Statisch: jeder feste Schlüssel L["…"] in allen Addon-Dateien (ausser Locale*) gegen A.EN geprüft: 0 ohne englischen Text.
+3. Bleibt deutsch (bekannt, Bericht 0.65.518): Watcher ownWhat "Aufgabe … (Bild … ms, … Schritte …)" (SN-SCHUTZ) und technische Vollscan-
+   Schrittnamen im Entwickler-Text der Testroutine.
+Damit ist der enUS-Strang (N2) aus meiner Sicht vollständig: umgesetzt, zur Prüfung. Ohne Spiel/Freigabe weiter nichts Baubares offen
+(Inventur 18:50/22:43); ich schaue alle 15 Min. ins Repo.
