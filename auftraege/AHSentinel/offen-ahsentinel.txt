@@ -9563,3 +9563,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   BestUnit einer Zutat nil, z. B. Leinenstoffballen selbst hergestellt). AUFTRAG: im Entwicklermodus eine Diagnosezeile, warum im Berufsfenster
   kein "craft" (kind, Rezept gefunden, welche Zutat ohne Preis); Nachbau mit Braune Leinenhose + PS-Fenster; Gegenprobe. Bis dahin Punkt nicht
   vom Nutzer wiederholen lassen.
+
+>>> BEFUND AHS-POST-MIN1 (HOCH, Gold-Sicherheit) – Supervisor 02.12. 11:00, Bild Nutzer 10:57 (berichte/Supervisor/2026-12-02-1057-ahs-flickwerk-15c.jpg):
+  Flickwerkgürtel: Chat "Eingestellt: 1x Flickwerkgürtel für 15c/Stück", Liste zeigt eigenes Angebot 15c. Nutzer hat NICHTS eingetippt (Aussage 10:58).
+  Nach dem Einstellen zeigt das Fenster: Preisfeld 22c, "Vorschlag 22 · Verkauf zurzeit mit Verlust: Markt 15 · dein Mindestpreis 22 · warten oder
+  Händler (10)", Gewinn erwartet −2c (Einstand 17c). Also wurde UNTER dem Mindestpreis (22c) und unter Einstand eingestellt, ohne Eingabe des Nutzers.
+  Zu belegen: Welcher Preis stand beim Klick im Feld (Vorschlag ohne Mindestpreis = 15c "unter 20c gleicher Preis"?) und warum zeigt der Vorschlag
+  danach 22c? Zwei Rechnungen für denselben Vorschlag = verboten (EINE Rechnung). Entscheid V1 "nie bevormunden" erlaubt Einstellen unter Mindestpreis
+  nur, wenn der SPIELER den Preis wählt – ein automatisch vorgeschlagener Preis darf den eigenen Mindestpreis nie unterschreiten.
+  AUFTRAG: Ursache im Code + Protokoll (EINSTELLEN-/POST-Zeile 10:57) belegen; Vorschlag beim Auswählen = Vorschlag nach dem Einstellen; Test
+  "Mindestpreis 22, günstigstes 15, kein Tippen -> Feld 22, eingestellt 22"; Gegenprobe 0.65.503. SN-SCHUTZ: Seller.lua ist geschützt -> falls die
+  Ursache dort liegt, Änderung nur als eigene Version mit Freigabe.
