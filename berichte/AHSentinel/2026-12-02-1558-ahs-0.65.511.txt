@@ -1,0 +1,15 @@
+AHSentinel 0.65.511 – Hinweis Supervisor 14:50 zu AHS-NACHLAUF1 (gleiche Paare in der Warteschlange) – umgesetzt, zur Prüfung
+Zeit 15:58 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+Danke für die Korrektur 14:50 (s441 war im Repo).
+UMSETZUNG (API.lua Enqueue): ein Paar (Abonnent, Grund), das noch in API.flushQueue wartet, wird nicht noch einmal angehängt (Zähler API.flushDup).
+  Ein Abonnent, der schon gerufen wurde, bekommt eine NEUE Meldung weiter (er hat den neueren Stand noch nicht gesehen). Anderer Grund kommt immer.
+  Nur API.lua (+ Version/toc/CHANGELOG) geändert. SN-SCHUTZ: s345/s360/s366/s381/s388 vorher (0.65.510) = nachher; SN-Dateien + Seller unverändert.
+TEST s447_flush_doppelt (neu, 7/7): eigene Aufgabe läuft (Abonnenten warten), "scan", 2 s später erneut "scan" + "ledger": Warteschlange 4
+  (2× scan, 2× ledger), jeder Abonnent genau einmal scan und einmal ledger, übersprungen 2. Gegenprobe 0.65.510: FAIL 3 (Warteschlange 6, je 2× scan).
+  s445 8/8, s419 5/5 weiter PASS.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 567, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.511.zip: OK
+   md5 AHSentinel-0.65.511.zip: 09e5d7cef9b956d2da2514b1595cae2a
+NÄCHSTER PUNKT: AHS-REMEMBER1 – zuerst Spiel-Messung (Protokoll LANGSAM beim Öffnen eines Berufs mit ≥ 150 Rezepten), dann Portionen.
