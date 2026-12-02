@@ -1,27 +1,28 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 12:58 · Version 0.65.507 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 13:36 · Version 0.65.508 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.507 (= /tmp/claude-0/ahs507).
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.508 (= /tmp/claude-0/ahs508); in Arbeit 0.65.509 in /home/claude/AHSentinel.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.507: 562/562 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.508: 563/563 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
 - Teilen in Bildern: nur über A:PCall (nie pcall darüber), Abgaben zählen (A:Pause gibt true) – Lehre aus 0.65.495.
 
 ## Gerade in Arbeit
-- 0.65.507 = AHS-PREIS-HOCH1 (A:PriceInfo: > 3× Median, Median verlässlich, nicht bestätigt -> Median; A:HighConfirmed: >= 3 Stück
-  günstigste Stufe oder 2 eigene Scans hoch). Echte Daten: 17 Items Median, 278 bleiben (177 Menge, 93 zwei Scans, 8 unsicher). Zur Prüfung: 0.65.506/507.
-- Messskript: /tmp/claude-0/simd2 dbg_ph_mess (PriceInfo-Zeit, Aufteilung).
+- 0.65.508 = Nacharbeit POST-MIN1 (VendorPlausible in SuggestRaw2 + AutoFloor, Text "Händler zahlt"), Prüfliste rot NICHT einstellen.
+- 0.65.509 (gebaut, Tests offen): AHS-TTREZ3 (Cr:ScheduleIndex, Job craft-index bei Öffnen/LIST_UPDATE; s444),
+  AHS-NACHLAUF1 (API.FlushTimer je Bild ein Abonnent, nie mit eigenen Aufgaben, max 10 s; m.gapApi; PLScan nennt Addon; s445).
+  Zur Prüfung: 0.65.506/507/508.
 
 ## Nächste Schritte (Reihenfolge)
-1. Antwort Supervisor zu 0.65.506/507 abwarten, Befunde zuerst.
-2. PL-TTREZ2: Diagnosezeile TT-REZEPT aus dem Spiel abwarten -> gezielt beheben.
-3. Spiel-Messungen T126/Nachlauf. 4. Abnahme-Runde -> 0.66.0.
+1. 0.65.509: s444/s445 + Gegenprobe, Sniper-Tests, FULL, veröffentlichen.
+2. Bericht dazu: vollscan:boden 51/83 ms, UI_Sell AUCTION_POSTED 18 ms, AH-KALT Verkaufen-Reiter 21,2 ms – Ursache gemessen + Plan.
+3. PL-TTREZ2/TTREZ3 im Spiel erneut. 4. Spiel-Messungen T126. 5. Abnahme-Runde -> 0.66.0.
 
 ## Offen beim Nutzer
 - Leinenstoff-Auktion 50g (Test 10:42) in „Meine Auktionen“ abbrechen; TT-REZEPT-Diagnosezeile schicken.

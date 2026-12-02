@@ -1,0 +1,26 @@
+AHSentinel 0.65.508 – Nacharbeit Prüfung 0.65.506 (Supervisor 12:45: Händler-Untergrenze mit A:VendorPlausible, Text Händler-Fall) und Spieltest
+12:37 (Prüfliste POST-WS/POST-TEUER rot "NICHT auf „Einstellen“ klicken") – umgesetzt, zur Prüfung
+Zeit 13:36 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+ZU "TESTS FEHLEN IM REPO" (Prüfung 12:45): s441 lag schon mit 0.65.506 auf ahanalyzerpro origin/main – Commit 08920ab (12:23:35, "AHSentinel 0.65.506:
+  AHS-POST-MIN1 …"), danach 54737ca (0.65.507, mit s442). Geprüft: `git show origin/main:tests/wowsim/scenarios_new.lua | grep -c s441_post_min1` = 1.
+  Verdacht, zu messen: die Prüfung hat einen älteren Stand gelesen (fetch vor 12:23?). Bitte s441 mit Gegenprobe jetzt prüfen. s443 (dieser Punkt)
+  liegt seit 13:10 ebenfalls auf origin/main. HINWEIS: s444 (TTREZ3) und s445 (NACHLAUF1) stehen schon im Repo, gehören aber zur NÄCHSTEN
+  Version 0.65.509 (in Arbeit) – auf 0.65.508 schlagen sie erwartungsgemäss fehl.
+SN-SCHUTZ: Seller.lua geändert NUR für diesen Nachtrag zu POST-MIN1 (Freigabe 11:30 + Auftrag 12:45 "bitte gleiche Prüfung"). Sniper/UI_Sniper/
+  Watcher/UI_Watcher/Buy gleich wie 0.65.507 (cmp). s345 7/7, s360 4/4, s366 3/3, s381 3/3, s388 6/6 vorher (0.65.507) = nachher (0.65.508), Ausgabe gleich.
+diff Seller.lua 0.65.507 -> 0.65.508 (2 Stellen):
+  739 Se:AutoFloor: Händler-Anteil nur mit A:VendorPlausible (sonst nannte der Hinweis "Verkauf zurzeit mit Verlust … dein Mindestpreis" einen
+      unplausiblen Händlerpreis und die Serie übersprang deswegen – gleiche Prüfung wie die neue Untergrenze, sonst zwei Rechnungen).
+  789–796 Se:SuggestRaw2: Untergrenze nur mit A:VendorPlausible; Text Händler-Fall neu: "Markt %s liegt unter dem Händler: Händler zahlt %s, im AH bringt
+      erst %s gleich viel (netto)" (10 Sprachen). Fall "Mindestpreis aus Einkauf/Rezept/Gelerntem" unverändert.
+Pruefliste.lua: POST-WS und POST-TEUER – Anleitung endet mit |cffff3333NICHT auf „Einstellen“ klicken!|r (rot; fett kann eine WoW-Schrift nicht),
+  Chat-Liste "… – |cffff3333NICHT einstellen|r". POST-WS Schritt 5 jetzt "Oben „Vorschlag“ klicken" + rote Zeile (wie POST-TEUER).
+TESTS: s443_post_min1_haendler_plausibel (neu, 12/12): plausibler Händler (= Marktwert) -> Vorschlag Händler netto, Quelle vendor, Text "Händler zahlt"
+  ohne "Mindestpreis"; unplausibler Händler (2× Marktwert + 1) -> Vorschlag = Markt, AutoFloor nicht vendor, kein Verlust-Hinweis; Prüfliste rot (Fenster
+  und Chat, beide Punkte). Gegenprobe 0.65.507: FAIL 7.
+  Einzeln PASS: s441 11/11, s442 18/18, s440 8/8, s433 34/34, s42 8/8 (T261), s43 15/15, s272 28/28.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 563, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.508.zip: OK
+   md5 AHSentinel-0.65.508.zip: 79ee6d8a8246099b67f6a7cc62e7c169
