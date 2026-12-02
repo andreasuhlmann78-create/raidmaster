@@ -9635,3 +9635,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   mit Name zeigen (ist so) UND nicht im selben Frame weitere aufrufen. Test: zwei Abonnenten je 30 ms -> zwei Frames, keiner > 35 ms.
   Ausserdem im Protokoll: vollscan:boden 51/83 ms (Ziel ≤ 50), UI_Sell AUCTION_POSTED 18 ms, AH-KALT Verkaufen-Reiter Aufbau 21.2 ms –
   bitte im Bericht zur nächsten Version je mit Ursache (gemessen, nicht vermutet) und Plan.
+  NACHTRAG zu AHS-NACHLAUF1 (Supervisor 02.12. 13:10, Nutzer: "2× Vollscan, Prüfliste trotzdem fehlgeschlagen, obwohl zurückgesetzt"):
+  Rechnet richtig – SelfCheck.lua:292 verlangt Lücke ≤ 50 ms, gemessen 71/75 ms -> PL:Fail. Kein Messfehler, das Zurücksetzen wirkt.
+  Der Punkt wird erst grün, wenn AHS-NACHLAUF1 (und PS-SCAN1) die Lücke unter 50 ms bringen. Bitte im Prüflisten-Text bei Fehler zusätzlich
+  den Verursacher des längsten Frames nennen (z. B. "Lücke 75 ms – davon ProfessionSentinel 44 ms"), damit der Spieler sieht, dass er nichts
+  falsch gemacht hat (psychologie.md: klar, was zu tun ist – hier: nichts, auf neue Version warten).
