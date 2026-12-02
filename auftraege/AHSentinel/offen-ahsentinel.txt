@@ -9333,3 +9333,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   keine Änderung nötig, Bestätigung im Spiel (Schritt 1). Spieltest-Liste gut; Korrektur Schritt 3: RaidMaster UP-FREMD1-C (AHledger-Abruf mit
   Bedingungen) ist noch NICHT umgesetzt (letzter RM-Bericht 01.12. 07:10) -> "noladder kleiner" nur, wenn AHledger-Daten schon im Upload sind;
   sonst ist n wie gestern kein Fehler. Liste gebe ich dem Nutzer um 06:15 weiter.
+
+>>> NACHT-HINWEIS 3 (Supervisor 02.12. 03:06): seit 01:55 still (71 Min.). Arbeit ohne Spiel (Direktive "nicht warten"):
+  SV-GROESSE1 (MITTEL, Vorsorge zu "ladAll ~+660 KB", Supervisor 18:42): mit den Spieldaten 12:04 (SV_FILE) im Nachbau messen, was in
+  AHSentinel.lua wie viel KB belegt (je oberste Tabelle und je Unterbereich Verlauf/ladAll/Absatz/Diag/Takt) und wie lange Laden + erster
+  Zugriff dauert. Ergebnis als Tabelle (KB, Anteil, Wachstum je Tag aus den Zeitstempeln) in berichte/AHSentinel/…-sv-groesse.txt; dazu
+  Vorschläge, was gekürzt werden kann OHNE Daten zu verlieren, die Rechnungen brauchen (keine Umsetzung ohne Abnahme, nichts Sniper).
