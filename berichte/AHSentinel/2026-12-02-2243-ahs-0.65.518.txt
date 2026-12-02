@@ -1,0 +1,33 @@
+AHSentinel 0.65.518 – N2 Nacharbeit: Detailtexte der Schritte von „Testroutine alles“ über L (enUS) – umgesetzt, zur Prüfung
+Zeit 22:43 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026 (Nachtschicht)
+
+ANLASS: Rest aus Bericht 0.65.517 (OFFEN NIEDRIG): im enUS-Client blieben die Detailtexte einzelner Schritte deutsch.
+GEÄNDERT (nur TestRoutine.lua + 10 Locale-Dateien + Version/toc/CHANGELOG; Produkt-Code unverändert; deDE = Schlüssel, Text wörtlich wie vorher):
+  Wächter-Schritt: Zeile "%d Runden in %.0f Min. · längste Wächter-Rechenzeit je Bild …", " – keine Runde (…)", "keine Runde", "Wächter nicht geladen".
+  TR:VollscanResult: "bleibend %+d KB (%s; Ziel ≤ %d) · …", Art über L[rec.how] ("bereinigt", "Ende, unsicher"; "AHSentinel" bleibt Name),
+    "kein Vergleich mit einem Scan davor (…)". Vollscan-Schritt: "Vollscan nicht geladen", "Selbstkontrolle nicht verfügbar (…)",
+    "Zeitlimit %d Min. erreicht", " (Server-Abstand noch %d Min.)", "Scan ohne Messung nach 10 Min.".
+  Vorgemerkte Schritte (PendResolve): "%d OK, %d FEHLER, %d übersprungen, Sandbox %s".
+  TR:AllHelp: "%s %d Gruppen, %d Befehle, %d doppelt" mit L["deutsch"]/L["englisch"] (geht auch als Notiz in die Prüfliste HILFE-GRP).
+  17 neue Schlüssel in allen 10 Locale-Dateien (Platzhalter je Sprache gegen den Schlüssel geprüft, gleiche Reihenfolge).
+ERGEBNIS:
+  NEU s452_tr_details_sprache: 0.65.518 deDE PASS 6/6 (Texte wörtlich wie vorher), enUS PASS 6/6 (keine deutschen Wörter, Vollscan- und Hilfe-Zeile
+  wörtlich englisch). Gegenprobe 0.65.517: deDE PASS, enUS FAIL 3. s453 (Zusammenfassung) de/enUS PASS; s42 de/enUS PASS 8/8; s272 PASS 28/28.
+  Nachbau TR-ALLES UI_REAL enUS: Schritt 3 "German 4 groups, 47 commands, 0 duplicates · English …", Schritt 5 "56 rounds in 1 min · longest
+  watcher work per frame 3 ms …", Schritt 7 "lasting -16 KB (cleaned up; target ≤ 10240) …"; einziger FEHLER weiter T359. Dauer 7,0 Min.
+ZU "nur zusammen mit T858/T863/s272 anpassen" (Supervisor 22:15): nicht nötig – geprüft statt angenommen. T858 prüft floorInfo aus Vollscan
+  ("%d Runden, %d Schritte"), T863 die Prüflisten-Zeile WAECHTER-FUND aus W:HurdleLine – beide lesen keinen der geänderten Texte. s272 läuft deDE,
+  dort liefert L den Schlüssel = alten Text wörtlich (s452 deDE prüft genau das). Belege: s272 PASS 28/28, s42 deDE/enUS PASS (T858/T863 im Teil
+  "auto" grün), Nachbau TR-ALLES enUS: T858/T863 kein FEHLER (einziger FEHLER T359). Gegenprobe s452 auf 0.65.517: deDE PASS, enUS FAIL 3.
+BLEIBT DEUTSCH (begründet, nicht gebaut):
+  - "Aufgabe watcher:de-check (Bild 3 ms, 102 Schritte, …)" kommt aus Watcher.lua:1003 (m.ownWhat) -> SN-SCHUTZ, nur mit Freigabe.
+  - Name des Vollscan-Schritts in "längste Lücke … (Verfolgung V4; …)" ist die technische Schritt-Kennung aus Vollscan (wie "watcher:de-check");
+    Übersetzung würde Protokoll-Vergleiche über Sprachen brechen -> bewusst nicht übersetzt.
+SN-SCHUTZ: Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller cmp gleich mit 0.65.517; s345/s360/s366/s381/s388 vorher = nachher.
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 578, FEHLGESCHLAGEN 0 (= 572 von 0.65.517 + s452/s453 je deDE/enUS + 2 im ersten Durchlauf)
+   addon_check: AHSentinel-0.65.518.zip: OK
+   md5 AHSentinel-0.65.518.zip: 886f62c7cfb18c2ad279433cf81c9b35
+INVENTUR NACHT (22:43): Abnahmen bis 0.65.517 ohne Befund. Ohne Spiel/Freigabe offen wie Inventur 18:50 (Abnahme-Runde 0.66.0, Spielzeilen
+  BERUF-MERKEN / REITER-KALT / Messung eigener Speicher, T359 und Sniper-Punkte unter SN-SCHUTZ). Der enUS-Strang der Testroutine ist damit fertig
+  (Rest begründet oben). Nächste Arbeit ohne neuen Auftrag: enUS-Nachbau weiterer Bereiche (Reiter-Texte UI_REAL, wie s399) auf deutsche Reste.
