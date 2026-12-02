@@ -1,0 +1,30 @@
+AHS SV-GROESSE1 (Nacht-Hinweis 3, Supervisor 03:06) – Messung AHSentinel.lua (Spieldaten 01.12. 12:04, 32'706'164 Byte) – nur Messung + Vorschläge
+Projekt-Sitzung AHSentinel, 02.12.2026. Keine Änderung am Addon. Gemessen in der gespeicherten Textform (Byte je Bereich, Zeilen gezählt).
+
+1) OBERSTE TABELLEN (KB / Anteil)
+   markets 24'956 KB 78,1 % | timing 2'016 6,3 % | books 1'261 3,9 % | ledger 801 2,5 % | gsMarkt 621 1,9 % | fullScan 455 1,4 % | names 330 1,0 %
+   gsTest 251 0,8 % | forecast 180 0,6 % | deLog 166 0,5 % | vendorPrices 146 | namesSent 128 | tb1bBackup 91 | stackMem 88 | activity 69 | kern 61
+   | diag 43 | sniper 40 | learn 39 | diagExport 31 | Rest < 30 KB je Tabelle.
+2) UNTERBEREICHE
+   markets.Alle|Horde 16'368 KB (data 16'052, own 315) – der aktive gemeinsame Markt (7'630 Items).
+   markets."CAMWOW EU4 Realm 6 PvP|Horde" 6'458 KB (data 5'997, own 461) und markets."|Horde" 2'131 KB (data 1'669, own 461): beide mit
+     mergedInto = "Alle|Horde" seit 21.11. 18:38/18:58 – SICHERUNGEN der Zusammenführung G2, von keiner Rechnung gelesen. Zusammen 8'589 KB = 26 %.
+   Im aktiven Markt: Verlaufseinträge als Tabellen {t,p,q,c,s} 11'825 KB (220'799 Einträge, ~54,8 Byte je Eintrag); PD7-Pakete (hz) 2'005 KB
+     (3'714 Items, 120'132 Einträge, ~17,1 Byte je Eintrag); Rest (Namen, Kopf je Item) 2'536 KB.
+   timing.items 2'015 KB · books.log 1'210 KB · ledger.entries 677 KB, ledger.seen 108 KB · gsMarkt.export 343 + gsMarkt.f 278 KB ·
+   fullScan.sigs 296, .sold 88, .ladder 61 KB (ladAll noch nicht in diesen Daten – kommt mit 0.65.488+, erwartet ~+0,66 MB).
+3) WACHSTUM (aus den Zeitstempeln der ungepackten Einträge im aktiven Markt, je Tag): 28.11. 31'473 · 29.11. 27'274 · 30.11. 21'188 ·
+   01.12. (bis 12:02) 42'487 Einträge -> ~1,2–2,3 MB/Tag ungepackt; nach PD7 (> 48 Std.) ~0,4–0,7 MB/Tag.
+4) PD7 PACKT ZU WENIG (belegt): db.pd7.state = "active", aber lastOut 12:02 "items 0" (auch lastIn 0). 129'871 der 220'799 ungepackten Einträge
+   sind älter als 48 Std. (vor dem neuesten Eintrag 01.12. 12:02) und wären packbar. Ursache laut Code: P:Prepare startet 60–120 s nach dem
+   Laden als Aufgabe in Portionen; endet die Sitzung (Logout/Reload) vorher oder ist die Aufgabe aufgeschoben (Sniper-Ruhemodus), schreibt
+   OnLogout keine Pakete (Grund jetzt im Protokoll seit 0.65.487: "Vorbereitung lief noch"/"nicht vorbereitet").
+5) LADEN (Nachbau, Lua 5.1, gleiche Datei – im Spiel anders): Laden + Start 877 ms, Markt aktivieren 0 ms (7'630 Items), erste Item-Liste
+   794 ms in Portionen, Lua-Speicher danach 208 MB. Hinweis: die Datei von 07:44 (anderer Upload) hatte 53,2 MB.
+6) VORSCHLÄGE (ohne Datenverlust für Rechnungen; KEINE Umsetzung ohne Abnahme; nichts Sniper)
+   a) Sicherungen der zusammengeführten Märkte (8,6 MB, 26 %) entfernen: es gibt schon "/ahs markt sicherung löschen" (nur auf Wunsch).
+      Vorschlag: Nutzer führt es einmal aus ODER AHS fragt einmal (Meldung "Sicherung seit 11 Tagen ungenutzt – löschen?"). Nur mit Entscheid.
+   b) PD7 fertig bekommen (~4,8 MB): Vorbereitung früher/vorrangig (nicht im Ruhemodus aufschieben, Budget klein halten) oder beim Ausloggen
+      die fehlenden Items synchron packen, wenn wenige (nein bei vielen: Logout-Zeit). Erst messen: Protokoll "PD7 vorbereitet … in x s".
+   c) timing.items (2,0 MB), books.log (1,2 MB), gsMarkt.export (0,3 MB): Inhalt und Lesestellen prüfen (Kürzung nur, was keine Rechnung liest).
+   d) Wachstum beobachten: Grösse je Upload ins Protokoll (Supervisor-Wunsch 18:42).
