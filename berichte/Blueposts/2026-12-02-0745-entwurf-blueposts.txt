@@ -1,0 +1,71 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe "Blueposts", Lauf 02.12.2026 07:45 MEZ (06:45 UTC). Letzter Stand: 01.12.2026 21:40 MEZ.
+Quellen: Blizzard-Tracker posts.json diesmal nicht freigegeben. Direkt gelesen: US-Thread 2403040 (Titel jetzt
+"WoW: Forever Hotfixes - December 1, 2026", Kaivax #17, 01.12.2026 21:58:48 UTC) und EU-Thread 639885 (Kaivax #16,
+01.12.2026 22:00:18 UTC). Einzelheiten der Punkte über bluetracker.gg (Spiegel) gelesen und mit dem Blizzard-Post
+gegengeprüft (Kategorien und Inhalt stimmen überein). Websuche/Seramate: sonst kein neuer WoW-Forever-Blue-Post seit 25.11.
+Keine Schwere HOCH. Ein Punkt MITTEL (ProfessionSentinel Rezeptdaten), sonst NIEDRIG.
+
+NEUER BLUE-POST
+Kaivax "WoW: Forever Hotfixes – December 1, 2026" (aktiv, Hotfix)
+  https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/2403040/17
+  https://eu.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-1-2026/639885/16
+  Nichts zu Auktionshaus, Einzahlung, Post, Händlerpreisen, Addon-API/Interface, Chat, Gilde, Raid-Sperren, Wartung,
+  Schliesskassetten-Fix oder Rückkehr der Schurkengifte zu BoE.
+
+1) ProfessionSentinel – MITTEL (Vorschlag BP-2026-12-02-1, Rezeptdaten falsch)
+   In eigenen Worten: Kochkunst – Zangenhappen (Pincer Bites) und Himmelswallsoufflé (Skywall Souffle) brauchen jetzt
+   Milde Gewürze (2678) statt Herkömmlichem Mehl (10284); Himmelswallsoufflé braucht nur noch 1 Kleines Ei (6889) statt 2.
+   Ingenieurskunst – SAF-T-Griffe (SAF-T Tabs) und SAF-T-Kupferbombe brauchen Leinenstoff (2589) statt Leinenumhang (2570).
+   Betroffen (geprüft, main 90d1d13 = 0.9.102), ProfessionSentinel/Data_Forever.lua:
+     Z. 2026 SAF-T-Griffe        {2570,1,249409,1}                  -> {2589,1,249409,1}
+     Z. 2028 SAF-T-Kupferbombe   {2840,1,4359,1,4357,2,2570,1,260784,2} -> 2570 durch 2589 ersetzen
+     Z. 2067 Himmelswallsoufflé  {6889,2,10284,1}                   -> {6889,1,2678,1}
+     Z. 2068 Zangenhappen        {2675,1,10284,1}                   -> {2675,1,2678,1}
+   Menge der Milden Gewürze und Leinenstoff nennt der Post nicht ("instead of") -> Verdacht 1 Stück, im Client messen.
+   Folge heute: falsche Materialliste, Einkaufsliste und Herstellkosten (Leinenumhang statt 1 Leinenstoff = deutlich zu
+   teuer; Mehl 50c Händler statt Gewürze) – kein Lua-Fehler.
+   Wichtig: Serverseitiger Hotfix, Client-Build bleibt 1.60.1.71139. Die Rezeptdaten-Routine liest die Client-Daten und hat
+   am 01.12. "No changes" gemeldet -> sie fängt das voraussichtlich NICHT ab (Verdacht, zu messen). ProfessionSentinel
+   liest Materialien nicht aus dem Client (kein GetTradeSkillReagentInfo im Code gefunden).
+   Lösung: Daten korrigieren (Hotfix-Überschreibung, die die Routine nicht zurücksetzt) oder besser beim Öffnen des
+   Berufsfensters Materialien aus dem Client lesen und Abweichungen zur Datei vorziehen/melden.
+   Test T-BP-2026-12-02-1: Datenprüfung – die 4 Rezepte haben die neuen Materialien; Nachbau: erneuter Daten-Export
+   überschreibt die Korrektur nicht.
+   AHSentinel: Rezepte nicht in eigenen Daten (nur Namen/Testdaten) -> nur Hinweis NIEDRIG: Leinenumhang verliert Nachfrage
+   als Ingenieur-Material, Milde Gewürze/Leinenstoff etwas mehr.
+
+2) AHSentinel / ProfessionSentinel – NIEDRIG (Hinweis Markt)
+   Verbände, Essen und Heiltränke heilen 25 % mehr, Getränke geben 25 % mehr Mana; Ausdauer gibt 15 statt 10 Leben je
+   Punkt über 20; Gegner draussen +20 % Schaden, Dungeons 50+ +10 %. Verdacht (zu messen): mehr Nachfrage nach Essen,
+   Verbänden, Tränken. Nur beobachten, keine Regel.
+   Gegenstände: Don Rodrigos Ring ohne Klassenbeschränkung; Don Julios und Don Rodrigos Ring teilen eine Einzigartig-Kategorie;
+   Magierschnur (Undermine Reals) jetzt auch für Priester/Hexenmeister.
+
+3) BuffSentinel – NIEDRIG (Hinweis): Schamane Windzorn-Totem gibt die Angriffskraft jetzt beim Angriff (Bezug
+   BP-2026-11-13-1); Untote "Berührung des Grabes" nicht mehr auf Ziele mit brechbarer Kontrolle/Wurzeln; Frigid Power
+   bannbar; Hexenmeister Dämonenopfer bleibt nach Einloggen mit Demonic-Pact-Begleiter; Magier-Procs (Klarsichtigkeit,
+   Heating Up, Fingers of Frost) korrigiert.
+
+4) ThreatSentinel – NIEDRIG (Hinweis): Druide Demoralisierendes Gebrüll markiert (tapt) jetzt Ziele; Katzen-Wilde
+   Attacke bricht Schleichen nicht mehr; Gepanzerter Rüstungsfisch (Plated Armorfish): Rüstung nicht mehr mit Bär
+   multipliziert; Blutungen (z. B. Barman Shanker) nicht mehr von Rüstung beeinflusst. Mehr Leben -> Bedrohungs-Prozent
+   unverändert, nur Hinweis.
+
+5) LevelPilot – NIEDRIG (Hinweis): Gegner draussen +20 % Schaden (Gefahrenhinweise/Gruppen-Empfehlung); Questfixes
+   Tanaris "Tanaris Field Sampling" (Model 4711-FTZ Power Source bleibt nicht mehr in der Tasche), Düstermarschen
+   "The Return of the King?"; Executor Asharell, Furze.
+
+6) RaidMaster / Discord – NIEDRIG: nichts zu Raids/Sperren. Stratholme: Beute von Jarien/Sothos an die Gruppe;
+   Düsterbruch/Scholo/Strath Respawn-Fixes. Keine Aktion.
+
+VORGEMERKTE TERMINE (unverändert offen)
+- Schliesskassetten-Fix: weiter nicht gemeldet.
+- Schurkengifte/Blendungspulver BoP: Rückkehr zu BoE weiter nicht gemeldet.
+- Mindest-Einzahlung 1c: weiter keine Blizzard-Bestätigung.
+
+VORGESCHLAGENE NACHRICHT (nur ProfessionSentinel, nach Freigabe):
+"Neuer Hinweis der Prüf-Sitzung aus Blizzard-Posts: git pull --rebase und auftraege/ProfessionSentinel/offen-professionsentinel.txt
+Punkt BP-2026-12-02-1 lesen. Hotfix 1.12.: 4 Rezepte mit neuen Materialien (Zangenhappen, Himmelswallsoufflé, SAF-T-Griffe,
+SAF-T-Kupferbombe) – Data_Forever.lua korrigieren, Menge im Client messen. Danach Bericht in berichte/ProfessionSentinel/."
