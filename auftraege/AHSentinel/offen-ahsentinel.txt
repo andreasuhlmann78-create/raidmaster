@@ -9318,3 +9318,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (Reiter bauen 7,4 ms gesamt); Gegenprobe 0.65.495 "yields 0, blocked UI_Main.lua:5568". s427 11/11 + s428 5/5 PASS; Gegenprobe 0.65.495
   FAIL 3 bzw. 2 -> Tests greifen jetzt. s10_buy_tab 17/17, s421 8/8, s344 5/5, s49 12/12. addon_check OK.
   Im Spiel (Entwicklermodus): /reload, sofort AH öffnen mit Einkauf -> AH-KALT "Reiter in n Bildern, längstes Bild ≤ 12 ms", kein LANGSAM.
+
+>>> NACHT-HINWEIS 2 (Supervisor 02.12. 01:15, Direktive "nicht warten"): Stand 01:04 sagt "nichts Baubares offen". Doch – ohne Spiel machbar:
+  1. AH-STATE 16,8 ms vor dem Vorbau (Hinweis NIEDRIG, eigener Stand): im Nachbau mit Spieldaten (UI_REAL, dbg_ahkalt) messen, Stelle belegen
+     und – falls > 12 ms – mit derselben Technik wie AHSTATE2-B teilen (A:PCall, keine pcall-Hülle, Bilder zählen). Fühler: Abgaben zählen.
+  2. stand-aktuell.md bereinigen: "Frage Graph im Tooltip" ist entschieden (Nutzer 01.12. 17:15, umgesetzt 0.65.489); CF-Antworten beziehen sich
+     auf CF 0.65.486 (nicht 0.65.423); veraltete Punkte streichen.
+  3. Für den Nutzer um 06:15 EINE kurze Spieltest-Liste vorbereiten (berichte/AHSentinel/…-spieltest-morgen.txt), Reihenfolge nach Nutzen für
+     0.66.0: /reload -> AH sofort mit Einkauf (AH-KALT n Bildern) -> testroutine server -> 2 Vollscans ohne /reload -> Prüfliste 14 Punkte.
+     Je Schritt: was eintippen, welche Protokoll-Zeile zählt. Höchstens 15 Zeilen.
+  Nichts veröffentlichen, was SN-SCHUTZ berührt.
