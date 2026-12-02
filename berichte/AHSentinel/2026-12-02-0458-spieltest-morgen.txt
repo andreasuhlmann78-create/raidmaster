@@ -1,0 +1,14 @@
+SPIELTEST AHSentinel 0.65.498 – für den Nutzer (06:15), ersetzt die Liste von 01:21 (neu: PD7-Punkt, Sniper-Frage erledigt). Entwicklermodus an.
+1. Einloggen, /reload, SOFORT das Auktionshaus öffnen (zuletzt Reiter Einkauf). Zählt: /ahs protokoll -> "AH-KALT … Reiter in n Bildern,
+   längstes Bild x ms" (Ziel: jedes Bild ≤ 12 ms) und KEINE Zeile "LANGSAM Empfänger … von AH_STATE".
+2. Ca. 30 s warten. Zählt: "PD7 vorbereitet: … Items … in x s (davon n Pakete wiederverwendet)" (kommt ~15 s nach dem Laden; neu 0.65.497)
+   und, falls vorhanden, "LANGSAM … forecast-eval … bis Forecast.lua:<Zeile>" (sagt, wo der lange Schritt liegt).
+3. /ahs testroutine server. Zählt: "Lohnt bis … ohne AH-Weg … noladder n". n kleiner als 54 nur, wenn AHledger-Daten schon im Upload sind
+   (RaidMaster UP-FREMD1-C) – sonst ist n wie gestern KEIN Fehler.
+4. /ahs vollscan, warten bis fertig, OHNE /reload frühestens 15 Min. später ein zweites /ahs vollscan. Zählt: "VOLLSCAN Bleibender Speicher …
+   über 16 ms 0" und "VOLLSCAN Messung … Lücke …".
+5. /ahs prüfliste -> die 14 Punkte der Abnahme-Runde der Reihe nach abhaken (Bedingung für 0.66.0).
+6. Ausloggen (speichert), wieder einloggen, /ahs pd7. Zählt: "zuletzt gespeichert <n> Items" mit n > 0 (vorher stets 0) – Beleg PD7-FERTIG.
+   Dazu bitte die Grösse von AHSentinel.lua nennen (Sicherungen bleiben, Entscheid 04:40 – also keine Abnahme durch Löschen erwartet).
+Optional: Optionen > "Preisverlauf 7 Tage im Tooltip" an -> Item überfahren (Verlauf da), aus -> weg; /ahs testroutine ui (T933b/c).
+Erstellt 04:58 (Projekt-Sitzung AHSentinel), umgesetzt, zur Prüfung.
