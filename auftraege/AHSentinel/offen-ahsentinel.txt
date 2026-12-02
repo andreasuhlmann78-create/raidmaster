@@ -9599,3 +9599,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   "nur im ersten Scan". Tooltip zeigt den Scan-Preis weiter als "aktuell … – Einzelangebot weit über Marktwert". Heisser Pfad: Messung vorher/
   nachher (Aufrufe/ms je Rechnung) im Nachbau; Tests: Einzelangebot -> Median; 3 Stück -> Scan-Preis; 2 Scans hintereinander -> Scan-Preis;
   API-Werte (GetSalePrice/RealValue) gleich behandelt. Sniper/Buy nicht berühren (eigene Max). Reihenfolge: nach POST-MIN1.
+
+>>> PRÜFUNG 0.65.506 (AHS-POST-MIN1) – Supervisor 02.12. 12:45: CODE ANGENOMMEN, ABNAHME OFFEN bis die Tests im Repo sind.
+  md5 9432319759d6bc514f1faaf996c4b13d = Bericht. diff gegen 0.65.505: Seller (nur Se:Suggest/SuggestRaw2/BatchStep, gelesen), UI_Sell, TestRoutine
+  (+Version/toc/CHANGELOG). Sniper/UI_Sniper/Watcher/UI_Watcher/Buy cmp gleich; s366/s345/s360/s381/s388 auf 0.65.505 und 0.65.506 PASS. addon_check OK.
+  FEHLT: ahanalyzerpro origin/main steht noch auf 0.65.505 (53fb2a1) – s441_post_min1_eine_rechnung ist NICHT im Repo ("unbekanntes Szenario").
+  Direktive "nie vergessen, ins Repo zu laden": Code + Tests 0.65.506 sofort pushen; dann prüfe ich s441 mit Gegenprobe.
+  HINWEIS MITTEL: neue Händler-Untergrenze nutzt A:GetVendorPrice OHNE A:VendorPlausible (WarnRule prüft das) – falscher Händlerpreis hebt den
+  Vorschlag. Bitte gleiche Prüfung. HINWEIS NIEDRIG: im Händler-Fall sagt der Text "dein Mindestpreis <Händler netto>" – das ist kein Mindestpreis,
+  sondern "Händler zahlt … (netto …)"; Text anpassen.
