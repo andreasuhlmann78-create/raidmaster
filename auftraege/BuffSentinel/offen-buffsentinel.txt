@@ -1339,3 +1339,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
   dann neueste Einträge) – dabei geht die Kürzung/Rücklese-Prüfung offenbar verloren. Die FENSTER-Zeile zum Öffnen 07:52 kommt mit dem
   nächsten Upload (nach /reload) – auswerten. AUFTRAG: Ursache im Code belegen (welche Stufe, zurückgelesen?), Nachbau mit dem echten
   diagExport aus dem Upload 07:38 (40'000+ Zeichen), Fenster muss Text zeigen; Gegenprobe 0.9.101 (Text) / 0.9.102 (leer). download/ bleibt 0.9.101.
+  NACHTRAG 07:58 (Nutzer hat den Fensterinhalt per Strg+A/Strg+C kopiert und geschickt, 07:53):
+  - FENSTER-Zeile: "[02.12. 07:51] Fenster „BuffSentinel – Diagnose-Protokoll“: Text 35659 Zeichen, zurückgelesen 0, Höhe 340 · nicht angenommen,
+    gekürzt auf 0 Zeichen, zurückgelesen 0 · Stufen 16000:0 12000:0 8000:0 4000:0".
+  - ABER: der kopierte Text ist die neue gekürzte Form (~4 KB: Kopf, Diagnose bis BS-M1 "zusammengefasst", "… (weitere Diagnose im Upload)",
+    4 Einträge, Hinweis "Der Text war zu lang …"). Der Text steht also im Feld, wird aber NICHT angezeigt, und GetText meldet 0.
+  -> Widerspruch belegen: (a) "gekürzt auf 0" obwohl ~4 KB im Feld (Zählung/Rücklesen im selben Bild wie SetText? Rücklesen vor dem Zeichnen?),
+     (b) warum nichts sichtbar (Höhe 340 vs. Textmenge, Scroll-Kind nicht neu gemessen, Schrift/Zeilen?). In 0.9.101 (Stufe 8000 -> 7900) sichtbar.
+     Nur 4 Einträge statt "neueste Einträge" bis zur Grenze – Platz nicht genutzt.
