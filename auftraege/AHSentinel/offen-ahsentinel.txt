@@ -9406,3 +9406,19 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     BEFUND AHS-VS-BLEIB1 (MITTEL, Bedingung 0.66.0): bleibender Speicher je Vollscan 2,6× über Ziel; Nachlauf-Lücke 81 ms (Testroutine 06:26:
     Nachlauf längstes Bild 83 ms, Warten auf Server 92 ms). Im Nachbau mit SV 12:04 zwei Vollscans ohne /reload: welche Tabellen bleiben
     (je Bereich KB, wie SV-GROESSE1), Nachlauf-Schritt mit Stelle belegen. Mit T459/SP1 d abgleichen. Lösung mit Gegenprobe.
+
+>>> ENTSCHEID NUTZER 02.12. 07:19 + AUFTRAG AHS-PL-AUTO (HOCH, vor Abnahme-Runde 0.66.0):
+  "Automatisieren was geht, der Rest mache ich – es muss aber ganz klar sein, was zu machen ist."
+  1. Jeder der 14 Punkte wird so weit wie möglich SELBST abgehakt (wie heute SN-RAD-B/POST-WS "erledigt (erkannt)"):
+     - automatisch sobald der Anlass eintritt: REITER-SELBST, MEINE-AUKT, MEIN-LAGER, ABBRECHEN-GRAU (Selbstprüfung bei offenem AH-Fenster),
+       POST-ALLES (beim Briefkasten), HAENDLER-GOLD (beim Händler; Verkauf läuft schon über Extras.lua UseContainerItem – im Spiel belegen),
+       TT-REZEPT (Nutzer öffnet Berufsfenster, Prüfung selbst), TR-ALLES (Testroutine), VOLLSCAN-2X (Messung selbst, Nutzer scannt 2×).
+     - "erkannt" beim normalen Spielen: SN-BTN1, SN-RAD-A/B (Kauf), POST-WS, POST-TEUER (Einstellen) – Kauf/Einstellen braucht den echten Klick.
+     Erkannt = belegte Bedingung (z. B. Kauf mit Knopf + Gold-/Buchungsabgleich), nicht nur "Ereignis kam". Fehlschlag -> "Fehler (erkannt)" mit Grund.
+  2. KLARHEIT (Pflicht): Für jeden noch offenen Punkt EIN Satz "Das tust du: …" (konkrete Handlung, wo, was klicken) und "Daran siehst du's: …".
+     Oben eine kurze Liste nur der offenen Punkte, die der Nutzer selbst tun muss, in sinnvoller Reihenfolge (z. B. "Beim nächsten Händler",
+     "Im AH: ein günstiges Item kaufen"). Keine Fachbegriffe ohne Erklärung, keine Codes als einzige Bezeichnung. Psychologie.md beachten.
+  3. Was das Addon selbst abgehakt hat, steht mit Beleg (Zeit, Wert) da; "OK/Nicht OK" nur noch für Punkte ohne Beleg.
+  4. Unsicher, ob im Spiel erlaubt (geschützte Aufrufe, Vollscan selbst starten): NICHT einbauen ohne Beleg; als "Nutzer tut" führen.
+  5. SN-SCHUTZ: Erkennen im Sniper NUR über bestehende Ereignisse/Abonnements ausserhalb der Sniper-Dateien (kein Eingriff in Sniper.lua etc.).
+  Tests: je Punkt Nachbau-Szenario "Anlass -> erledigt (erkannt)" und "Fehlfall -> Fehler (erkannt)", Gegenprobe 0.65.498.
