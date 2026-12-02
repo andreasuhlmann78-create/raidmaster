@@ -9532,3 +9532,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   10:30 dagegen "1 Fälle · 1 stimmig (seit 0.65.503)". Nach der Umbenennung (0.65.501) wird offenbar der alte, nachgeholte Wert auf VOLLSCAN-2X
   gebucht. AUFTRAG: nur Messungen ab 0.65.501 (eigener Speicher) werten; alte "nachgeholt"-Notiz verwerfen; Test mit gespeicherter alter Notiz ->
   bleibt offen bzw. neue Messung gewinnt. Gegenprobe 0.65.503.
+
+>>> NACHTRAG PL-TTREZ + SN-RAD-A (Bild Nutzer 02.12. 10:38, 7 von 14): SN-RAD-A im Spiel erledigt (Chat "SN-RAD-A erledigt (erkannt) – Mausrad-Raste
+  bei wartendem Treffer gesperrt"). TT-REZEPT zweiter Versuch wieder offen: Tooltip zeigt "Kaufpreis im AH (Scan)" statt "Herstellkosten (Rezept)",
+  Scan diesmal frisch (8 Min.). Ursache belegt: TT:InCraftWindow() = Cr.kind ~= nil AND NOT A:IsAHOpen() – das Auktionshaus war offen.
+  Bedingungen für den Punkt also: AH zu UND Scan < 30 Min. UND Rezept bekannt (CraftCost). Anleitung nennt "AH zu", aber nicht Scan-Alter und
+  Rezept. -> Anleitung: "1. Markt scannen. 2. Auktionshaus schliessen. 3. Innerhalb 30 Min. Beruf öffnen, Maus auf ein Rezept, das du KENNST und
+  dessen Ergebnis entzauberbar ist." Oder Hit unabhängig vom Scan-Alter (siehe PL-TTREZ). Nutzer bekommt die Schritte direkt vom Supervisor.
