@@ -9383,3 +9383,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     BEFUND MT-02a (Speicher, Fortsetzung MT-30b/MT-01a): ohne Auslagerung rc 137 (8 GB, kein Swap). Mit 10-GB-Auslagerungsdatei: 30 Dateien rc 0 (57 s),
       26 eindeutige rc 0 (46 s), Ergebnis byte-gleich bis auf "erstellt". Nur Befund (Werkzeug addon-check/marktanalyse, Zuständigkeit Supervisor).
     KERN-ABGLEICH 02.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (Laptop, JD5SLR5, M6UO3AL – je Konto der neueste Stand) – kein Befund.
+
+>>> SPIELTEST 0.65.498 Testroutine (Nutzer 02.12. 06:26, Kopie berichte/Supervisor/2026-12-02-0626-ahs-testroutine-0.65.498.txt): OK 67 · FEHLER 1 · SKIP 3.
+  GUT: "Lohnt bis … ohne AH-Weg crash 2, noladder 6" (gestern 54) -> AHS-LOHNT1 im Spiel bestätigt (ladAll nach Laden). PD7 "zuletzt gespeichert
+  8445 Items, 14590 -> 5013 KB, geladen 7481 Items, 0 Fehler" – PD7 packt wieder (welche Version beim letzten Ausloggen: nach nächstem Ausloggen
+  mit 0.65.498 nochmals lesen).
+  BEFUND AHS-T126g (MITTEL): T126 H rot – "scan 35 ms (Schritt 33,1 ms bis AHAnalyzerPro.lua:5516, +1112 KB)". 5516 ist die Pause NACH
+  self:FindVendorDeals() + Chat-Zeile -> FindVendorDeals läuft am Stück (~33 ms). Dazu "cache:profit:vendor:20:0 Schritt 14,9 ms bis
+  UI_Profit.lua:464" = VendorDeals() ebenfalls am Stück vor der Schleife, und "cache:today:10 Schritt 17,3 ms bis Comfort.lua:8…" (Zeile
+  abgeschnitten -> im Nachbau mit SV belegen). AUFTRAG: FindVendorDeals/VendorDeals in Portionen (A:Pause je n Items, im Takt der Aufgabe;
+  keine pcall-Hülle dazwischen – Lehre AHSTATE2-B), Ergebnis gleich (Test: Liste vorher/nachher identisch), Schritt ≤ 8 ms im Nachbau mit
+  SV 12:04; Gegenprobe 0.65.498. Danach cache:today-Stelle belegen.
