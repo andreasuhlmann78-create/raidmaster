@@ -1,0 +1,50 @@
+AHSentinel 0.65.507 – AHS-PREIS-HOCH1 (Einzelangebot weit über dem Median -> Median, mit Bestätigungsregel; Freigabe Supervisor 02.12. 11:50) – umgesetzt, zur Prüfung
+Zeit 12:58 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+UMSETZUNG (AHAnalyzerPro.lua A:PriceInfo, nur der Zweig "im letzten Scan"): cur > Median × OUTLIER_HIGH (3) UND nicht bestätigt UND A:IsReliable
+  (Liquidität nicht "gering") -> value = Median, source "market", info.high = cur, info.unsure = true. Genau 3× = Scan-Preis (Grenze ">" wie bei Ketten).
+  Bestätigt (A:HighConfirmed): (i) Menge zum günstigsten Preis >= 3 (A.HIGH_CONFIRM_QTY) – aus dem eigenen Scan mit Leiter (db.lastOwnScan.data
+  minQty, nur derselbe Scan: Zeit ± SCAN_SLACK und Preis gleich) oder aus der Einzelsuche (Seller.prices: Angebote genau zu diesem Preis, eigene
+  und Lockangebote abgezogen). Menge unbekannt (normaler Scan ohne Leiter: der Verlauf speichert nur die GESAMTmenge) zählt NICHT als Bestätigung
+  -> dann (ii). (ii) der letzte bestätigte EIGENE Eintrag vor diesem Scan (älter als SCAN_SLACK) liegt ebenfalls über 3× Median; unbestätigte
+  (Lockangebot-Prüfung) und fremde (Sync) Einträge zählen nicht.
+  Schutz nach unten, noCurrent (Profit-Reiter), GetMarketValue/Blend/MatPrice unverändert. API: RealPrice/RealValue/GetSalePrice laufen über PriceInfo
+  -> gleich behandelt (GetSalePrice 2. Wert = info.current bleibt der Scan-Preis).
+  Tooltip.lua: Kopfzeile "Marktwert (Scan vor …)" grau + "(Einzelangebot weit über Marktwert)" wenn info.high (die bestehende Regel AHS-MW-AUSR
+  "(n Stück – kein Marktwert)" bei ≤ 3 Stück und > 2× hat Vorrang); Shift-Zeile "günstigstes Angebot (Einzelangebot weit über Marktwert)".
+  Locales: neuer Text in allen 10 Sprachen. Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller gleich wie 0.65.506 (cmp) – nicht berührt.
+  Hinweis: Sniper nutzt A:BestWay/RealValue nur für die Warnung "Max über Wert" und die Notiz (Anzeige), nicht für Kauf-Grenzen.
+SN-SCHUTZ-Tests vorher (0.65.506) / nachher (0.65.507) identisch: s345 7/7, s360 4/4, s366 3/3, s381 3/3, s388 6/6 (Ausgabe gleich).
+TESTS: s442_preis_hoch1_einzelangebot (neu, 18/18): Einzelangebot -> Median (RealPrice/GetSalePrice/RealValue/BestWay/Crafting UnitPrice);
+  Leiter 3 Stück -> Scan-Preis, 2 von 5 -> Median; Einzelsuche 3 fremde -> Scan-Preis, 3 davon 2 eigene -> Median; 2 Scans hoch -> Scan-Preis,
+  vorheriger hoher Eintrag unbestätigt -> Median, vorher 300 -> Median; Median unsicher (Mondpreis-Median 9g99s90, A:IsOddPrice -> "gering")
+  -> Scan-Preis wie bisher; Schutz nach unten unverändert; genau 3× -> Scan-Preis; noCurrent unverändert; Tooltip-Kopf mit Hinweis.
+  Gegenprobe 0.65.506: FAIL 8.
+MESSUNG heisser Pfad (Nachbau echte Spieldaten lap1204, 7'630 Items, os.clock, bester aus 25 Durchläufen, 2 Läufe je Version):
+  Items über 3× Median im letzten Scan: 295 (3,9 %). Nur diese 295: 0.65.506 0,54/0,55 ms je Durchlauf (1,8 µs je Aufruf), 0.65.507 0,75/0,78 ms
+  (2,6 µs je Aufruf) -> +0,2 ms je Durchlauf über alle Items. Alle 7'630: 506 16,3/23,6 ms, 507 21,7/23,7 ms (Streuung des Nachbaus grösser als der
+  Unterschied; die Aufteilung oben ist die belastbare Zahl). Übrige 7'335 Items: ein Vergleich mehr, sonst gleicher Weg.
+  Ergebnis auf den echten Daten: 17 Items Median statt Scan-Preis; 278 bleiben beim Scan-Preis (bestätigt Menge 177, bestätigt 2 Scans 93, Median
+  unsicher 8). Die 17 (Scan / Median / Menge der günstigsten Stufe):
+   Item 1484 · Scan 199999 · Median 59800 (3.3×) · Menge günstigste Stufe 2
+   Item 1714 · Scan 119098 · Median 29500 (4.0×) · Menge günstigste Stufe 1
+   Item 2959 · Scan 2000 · Median 390 (5.1×) · Menge günstigste Stufe nil
+   Item 2992 · Scan 3800 · Median 700 (5.4×) · Menge günstigste Stufe 1
+   Item 4302 · Scan 40300 · Median 5800 (6.9×) · Menge günstigste Stufe 1
+   Item 4710 · Scan 2599 · Median 700 (3.7×) · Menge günstigste Stufe 1
+   Item 6531 · Scan 8999 · Median 519 (17.3×) · Menge günstigste Stufe 1
+   Item 6570 · Scan 2005 · Median 668 (3.0×) · Menge günstigste Stufe 2
+   Item 7736 · Scan 250000 · Median 65000 (3.8×) · Menge günstigste Stufe 2
+   Item 10263 · Scan 109000 · Median 30000 (3.6×) · Menge günstigste Stufe 1
+   Item 11152 · Scan 31000 · Median 1049 (29.6×) · Menge günstigste Stufe 1
+   Item 13045 · Scan 190096 · Median 52000 (3.7×) · Menge günstigste Stufe 1
+   Item 14931 · Scan 222576 · Median 50000 (4.5×) · Menge günstigste Stufe 2
+   Item 16736 · Scan 189992 · Median 29398 (6.5×) · Menge günstigste Stufe 1
+   Item 260631 · Scan 599 · Median 158 (3.8×) · Menge günstigste Stufe nil
+   Item 286755 · Scan 100800 · Median 8500 (11.9×) · Menge günstigste Stufe 1
+   Item 286997 · Scan 169000 · Median 41500 (4.1×) · Menge günstigste Stufe 1
+   Items 7630 · PriceInfo je Durchlauf (bester aus 25) 25.3 ms = 3.32 µs je Aufruf · Werte 7630 · Median statt Scan (high) 17 · hoch, aber Scan-Preis (bestätigt/unsicher) 278
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 562, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.507.zip: OK
+   md5 AHSentinel-0.65.507.zip: 2df10b3d4e31ddbd552d0e3761f57de1

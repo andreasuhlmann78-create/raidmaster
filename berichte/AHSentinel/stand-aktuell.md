@@ -1,24 +1,25 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 12:24 · Version 0.65.506 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 12:58 · Version 0.65.507 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.506 (= /tmp/claude-0/ahs506).
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.507 (= /tmp/claude-0/ahs507).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.506: 561/561 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.507: 562/562 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
 - Teilen in Bildern: nur über A:PCall (nie pcall darüber), Abgaben zählen (A:Pause gibt true) – Lehre aus 0.65.495.
 
 ## Gerade in Arbeit
-- 0.65.506 = AHS-POST-MIN1 (EINE Rechnung Se:SuggestRaw2, Entscheid 11:30 Option b, Freigabe Seller.lua). Zur Prüfung: 0.65.506.
-- Neu im Repo: Abnahme 0.65.505 + Freigabe PREIS-HOCH1 mit Bestätigungsregel (d00b2e21) -> als Nächstes lesen und umsetzen.
+- 0.65.507 = AHS-PREIS-HOCH1 (A:PriceInfo: > 3× Median, Median verlässlich, nicht bestätigt -> Median; A:HighConfirmed: >= 3 Stück
+  günstigste Stufe oder 2 eigene Scans hoch). Echte Daten: 17 Items Median, 278 bleiben (177 Menge, 93 zwei Scans, 8 unsicher). Zur Prüfung: 0.65.506/507.
+- Messskript: /tmp/claude-0/simd2 dbg_ph_mess (PriceInfo-Zeit, Aufteilung).
 
 ## Nächste Schritte (Reihenfolge)
-1. PREIS-HOCH1 nach Freigabe (Bestätigungsregel) – eigene Version.
+1. Antwort Supervisor zu 0.65.506/507 abwarten, Befunde zuerst.
 2. PL-TTREZ2: Diagnosezeile TT-REZEPT aus dem Spiel abwarten -> gezielt beheben.
 3. Spiel-Messungen T126/Nachlauf. 4. Abnahme-Runde -> 0.66.0.
 
@@ -30,6 +31,7 @@ Nachbau:
 - CurseForge: nächste Datei nur 18:00 und nur nach Freigabe des Supervisors (download/).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 02.12. 11:50 (Supervisor, Prüf-Entscheid): PREIS-HOCH1 Vorschlag a + Bestätigungsregel -> 0.65.507.
 - 02.12. 11:30: Verkaufsvorschlag nach V1, Mindestpreis nur Hinweis (POST-MIN1 Option b) -> 0.65.506.
 - 02.12. 04:40: "Sicherungen werden noch nicht gelöscht" (Markt-Sicherungen 8,6 MB bleiben).
 - 02.12. 04:07: "Frag supervisor" -> Sniper-Kommentar freigegeben (0.65.498, nur Kommentar, Bytecode gleich).
