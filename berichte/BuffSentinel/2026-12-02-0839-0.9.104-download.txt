@@ -1,0 +1,6 @@
+BuffSentinel 0.9.104 in download/ – nach Freigabe 02.12. 08:3x befördert (addon_check OK, ersetzt 0.9.101).
+
+Rest NIEDRIG "Schritte T25 182 ms / T27 97 ms – bei Gelegenheit in Bilder teilen": geprüft, keine Änderung nötig.
+Beleg: die Kopfzeile nennt "Schritte über 16 ms GESAMT" (Locale TR_PORTIONS) = Summe über alle Bilder eines Testschritts, nicht ein Bild.
+T25 ruft nach JEDEM der 110 Klicks Selftest.Slice() (eigene Bilder), T27 nach jeder Klasse/Spezialisierung. Das teuerste Einzelbild der
+ganzen Testroutine war 33,1 ms (T294, T250 bestanden ≤ 40). Es läuft kein Spiel-Code davon im echten Spiel.
