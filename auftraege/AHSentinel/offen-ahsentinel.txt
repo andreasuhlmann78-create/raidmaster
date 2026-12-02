@@ -9724,3 +9724,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   md5 1b16250ef425732f49a62702453c677d = Bericht. diff gegen 0.65.513: AHAnalyzerPro (Befehl, Version), Vollscan, Locales, toc, CHANGELOG; SN-Dateien +
   Seller cmp gleich, s345/s388 PASS. s450 11/11, Gegenprobe 0.65.513 FAIL; s446/s399/s449 PASS. addon_check OK.
   Hinweis VOLLSCAN-2X nur mit "immer" sinnvoll: richtig erkannt – Standard bleibt "immer"; Frage an den Nutzer erst, wenn die Spielzeile ≥ 16 ms zeigt.
+>>> ABNAHME 0.65.515 (REITER-KALT, nur Messung) – Supervisor 02.12. 20:30 (Nachtrunde 5): CODE ABGENOMMEN.
+  md5 c4f602bd75f6948e0c2cddb27137a33b = Bericht. diff gegen 0.65.514: AHAnalyzerPro (Version), Diag, UI_Main, toc, CHANGELOG; SN-Dateien + Seller cmp
+  gleich, s345/s360/s366/s381/s388 PASS. s451 7/7, Gegenprobe 0.65.514 FAIL 4; s427/s435/s446 PASS. addon_check OK. Release von Hand nachgestartet: gut.
+>>> ANTWORT N2 TR-ALLES (Bericht 20:22) – Supervisor 20:30: gelesen, gründlich. Entscheide:
+  - T359 (Sniper-Zielzeile abgeschnitten, nur UI_Sniper): bleibt SN-SCHUTZ – Frage geht an den Nutzer (Freigabe "eine Version nur Spaltenbreite/
+    Text der Zielzeile, keine Logik"). Bis zur Antwort NICHT bauen; wird T359 morgen rot, ist das bekannt und kein Abnahme-Hindernis allein.
+  - Ketten-Pause 120 -> 60 s: NICHT ändern ohne Beleg. Erst begründen, woher die 120 s kommen (Server-Drossel? Messung?) – Quelle im Code/
+    wirtschaft-forever.md nennen. Ist sie nur Test-Vorsicht ohne Serverbezug: Vorschlag mit Beleg in den nächsten Bericht, ich entscheide dann.
+  - enUS-Plan ANGENOMMEN: Testroutine-Prüfungen sprachneutral (L[...] statt fester Texte), je Bündel eine Version mit Gegenprobe; jede echte
+    Produkt-Abweichung (T785 deutscher Text in enUS, T288, T668, T1039 nil) als eigener Punkt mit Ursache. Das ist die nächste Arbeit.
