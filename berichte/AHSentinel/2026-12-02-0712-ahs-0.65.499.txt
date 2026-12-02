@@ -1,0 +1,42 @@
+AHSentinel 0.65.499 – AHS-T126g (Händler-Rechnung in Portionen + Messung im Spiel) – umgesetzt, zur Prüfung
+Zeit 07:12 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua gleich wie 0.65.498 (cmp).
+Geänderte Dateien gegen 0.65.498: AHAnalyzerPro.lua (VendorDeals, FindVendorDeals, LogVendorCount, ProcessBest Chatzeile, A.version), UI_Profit.lua
+(Zeilenbau Händlerpreis), TestRoutine.lua (Berichtszeilen "Händler-Rechnung bei T126" / "zuletzt"), TOC, CHANGELOG EN/DE.
+
+1) BEFUND (Spiel 06:26, T126): "scan Schritt 33,1 ms bis AHAnalyzerPro.lua:5516 (+1112 KB)", "cache:profit:vendor Schritt 14,9 ms bis
+   UI_Profit.lua:464 (+586 KB)", "cache:today Schritt 17,3 ms bis Comfort.lua:8…". Alle drei Stellen rufen dieselbe Rechnung A:VendorDeals
+   (5507 FindVendorDeals; UI_Profit.lua:327 FindVendorDeals; Comfort.lua:819 VendorFlipOffers -> VendorDeals) und enden an der ersten Pause danach.
+2) MESSUNG NACHBAU (Spieldaten SV 12:04, NOW gesetzt, 0.65.498; Debug-Szenarien dbg_vendor, dbg_vendor2, dbg_pb, dbg_today, dbg_s43sv):
+   - A:FindVendorDeals direkt (ohne Aufgabe): 15–41 ms, +681 KB (7'630 Items, 7'141 frisch) – Grössenordnung wie im Spiel 33 ms.
+   - Dieselbe Rechnung in einer Aufgabe: 7'631 Pausen, 6–9 Bilder, längstes Bild 6,3–7,4 ms, längster Schritt 0,1 ms. Die Schleife über den
+     letzten Scan gibt also ab.
+   - Scan-Auswertung (ProcessBest in Aufgabe "scan"): längstes Bild 6,1 ms. Teil server der Testroutine mit den Spieldaten: T126 PASS
+     (mittlere 6,8 ms, längste 7,6 ms). "Heute tun" (cache:today): längster Schritt 0,5 ms (Comfort.lua:1106), längstes Bild 6,5 ms.
+   - Letzte Suche im Einkauf (Schleife 2, vorher OHNE Pause): 72/300/1'000 Einträge unter Händlerpreis -> längstes Bild 6,7–7,0 ms.
+3) URSACHE – NICHT BELEGT (Verdacht, zu messen): Im Spiel lief die ganze Rechnung offenbar in einem Schritt (Dauer und Speicher passen zum
+   ganzen Aufruf); im Nachbau gibt dieselbe Schleife ab. Mögliche Gründe: (a) A:Pause durfte dort nicht abgeben (yieldOK aus), (b) C-Grenze
+   im Stapel (blockiert), (c) ein Abschnitt ohne Pause (Suche im Einkauf, Namen, Kopie, Zeilenbau) war im Spiel teuer. (c) ist jetzt behoben,
+   (a)/(b) misst die neue Zeile.
+4) ÄNDERUNG
+   - A:VendorDeals: Pause je Eintrag auch in der Schleife "letzte Suche" und beim Namen je Treffer (vorher am Stück); Pause bei "Angebote".
+   - A:FindVendorDeals: Pause je Treffer (Kopie). UI_Profit (Händlerpreis): Pause je Zeile. ProcessBest: Chatzeile und Messzeile je eigene Portion.
+   - Messung je Aufruf (A.vendorTempo, ohne Uhr je Eintrag – Uhr nur je Abschnitt; mit Uhr je Eintrag waren es +50 % Rechenzeit im Nachbau,
+     daher verworfen): Zeit je Abschnitt (scan/suche/angebote/namen) mit Abgaben darin, Pausen gesamt, echte Abgaben, Pausen OHNE Erlaubnis
+     (yieldOK aus), blockiert (C-Grenze). Steht (i) in der Zeile VENDOR-ZAHL ("Chat nach Scan", "Liste Händlerpreis"), (ii) im Bericht der
+     Testroutine als eigene ungekürzte Zeilen "Händler-Rechnung bei T126: …" und "Händler-Rechnung zuletzt: …" (die T126-Zeile wird nach
+     300 Zeichen gekürzt). LANGSAM nennt den Abschnitt ("bei Händler:scan/suche/…/chat/protokoll").
+   - Rechenzeit direkt 0.65.498 / 0.65.499 (je 3 Läufe, 2 Messreihen): 15–21 / 18–19 ms (Lauf 2–3, Rauschen der Maschine), also kein messbarer Mehraufwand.
+5) TESTS
+   - s430_vendor_portionen (neu, 11/11): 400 Händlerwaren aus der letzten Suche; höchstens 4 Händlerpreis-Abfragen zwischen zwei Pausen
+     (Uhr-unabhängig), Ergebnis in der Aufgabe = direkt (Item, Preis, Menge, Gewinn), je Eintrag eine Pause, Messung vorhanden, Profit-Reiter
+     400 Zeilen mit Pausen beim Zeilenbau. Gegenprobe 0.65.498: FAIL 5 (800 Abfragen am Stück, 0 Pausen, keine Messung, Zeilenbau ohne Pausen).
+   - s43_testroutine_server (+1 Prüfung, 15/15): Bericht enthält "Händler-Rechnung bei T126: …" mit Abgaben. Gegenprobe 0.65.498: FAIL 1.
+   - s1_vendor_deals 18/18, s224_hp2_vendor_ladder 23/23 (Rechnung unverändert).
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 550, FEHLGESCHLAGEN 0 (alle Einzeltests vorher)
+   addon_check AHSentinel-0.65.499.zip: OK, kein FEHLER
+   md5 AHSentinel-0.65.499.zip: 73fc14b6b740e2fd7f50efe9ce4dd7c2
+6) IM SPIEL ZU PRÜFEN: /ahs testroutine server -> im Bericht die Zeile "Händler-Rechnung bei T126" (Abschnitt mit viel Zeit und 0 Abgaben,
+   "ohne Erlaubnis" oder "blockiert" > 0 = Ursache) und T126 selbst. Danach gezielt nachbessern.

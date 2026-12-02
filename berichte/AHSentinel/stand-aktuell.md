@@ -1,24 +1,28 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 06:16 · Version 0.65.498 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
-Schichtende der Nachtarbeit (Entscheid 01.12. 17:21/17:36: durcharbeiten bis 02.12. 06:15). Kein 15-Min.-Wecker mehr gestellt.
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.498 (= /tmp/claude-0/ahs498).
+## Stand 02.12.2026 07:12 · Version 0.65.499 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.499 (= /tmp/claude-0/ahs499).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.498: 549/549 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.499: 550/550 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
 - Teilen in Bildern: nur über A:PCall (nie pcall darüber), Abgaben zählen (A:Pause gibt true) – Lehre aus 0.65.495.
 
 ## Gerade in Arbeit
-- Nichts. Alle Versionen bis 0.65.498 angenommen (0.65.495 nicht – pcall-Grenze, in 0.65.496 behoben).
+- AHS-T126g (Spiel 06:26): 0.65.499 = Händler-Rechnung in allen Schleifen in Portionen + Messung (VENDOR-ZAHL, Bericht "Händler-Rechnung bei T126").
+  Ursache im Spiel NICHT belegt (Nachbau gibt ab) – nächster Spieltest liefert die Messung. Alle Versionen bis 0.65.498 angenommen.
 - Nacht 01.12./02.12.: 0.65.489 (TT7b) … 0.65.498; Nacht-Hinweise 1–3 erledigt; AHS-PD7-BILD: Begründung angenommen (05:35), keine Änderung,
   nur bei Ruckeln im Spiel wieder aufnehmen.
 
 ## Nächste Schritte (Reihenfolge)
+0a. AHS-VS-BLEIB1 (Supervisor 06:5x, MITTEL, Bedingung 0.66.0): bleibender Speicher je Vollscan +26 MB (Ziel ≤ 10 MB), Nachlauf-Lücke 81 ms –
+    im Nachbau mit SV 12:04 zwei Vollscans ohne /reload messen (je Bereich KB), Nachlauf-Stelle belegen, Lösung mit Gegenprobe.
+0b. Nach Spiel-Messung T126g: Abschnitt mit viel Zeit/0 Abgaben bzw. "ohne Erlaubnis"/"blockiert" gezielt beheben.
 1. Spieltest des Nutzers – Liste berichte/AHSentinel/2026-12-02-0458-spieltest-morgen.txt (Stand 0.65.498, 6 Schritte). Danach je nach Ergebnis:
    AH-KALT > 12 ms je Bild -> Einkauf feiner teilen; forecast-eval-Stelle -> dort teilen; PD7 "zuletzt gespeichert" > 0 prüfen;
    LANGSAM pd7:prepare mit Speicher-Sprung -> PD7-BILD wieder aufnehmen; noladder nur kleiner, wenn AHledger-Daten im Upload (RM UP-FREMD1-C).
