@@ -1,0 +1,15 @@
+AHSentinel 0.65.502 – AHS-PROT-FILTER (wichtige Protokollzeilen immer mitliefern) – umgesetzt, zur Prüfung
+Zeit 09:02 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN (nur Diag.lua + Version/TOC/CHANGELOG gegen 0.65.501).
+URSACHE (Protokoll 07:37 ohne VOLLSCAN-Zeile): D:Add hält höchstens D.MAX = 200 Einträge und entfernt beim Kürzen die ältesten Nicht-FEHLER-
+Einträge – 200 SNIPER-Zeilen in 17 Min. verdrängten die VOLLSCAN-Messzeile aus dem Speicher selbst (nicht nur aus der Anzeige).
+ÄNDERUNG: D:Add behält die Arten VOLLSCAN, LANGSAM, AH-KALT zusätzlich in db.diag.keep[Art] (je Art die neuesten 10, nur Text/Zeit/ms); D:Text
+zeigt sie als eigenen Block "== Wichtige Zeilen (je Art die letzten 10 …)" vor der Liste. Sandbox der Testroutine wie bisher getrennt (Store).
+Speicher: höchstens 30 kurze Zeilen zusätzlich. Export/Upload (D:Export) enthält den Block (gleicher Text, EXPORT_MAX unverändert).
+TESTS: s435_prot_filter (neu, 7/7): 1× VOLLSCAN/LANGSAM/AH-KALT, dann 250 SNIPER und 15 VOLLSCAN -> Block da, LANGSAM und AH-KALT noch da, die
+neuesten 10 VOLLSCAN da, je Art höchstens 10, Liste unten 200. Gegenprobe 0.65.501: FAIL 4. s47 10/10, s48 12/12.
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 555, FEHLGESCHLAGEN 0
+   addon_check AHSentinel-0.65.502.zip: OK, kein FEHLER
+   md5 AHSentinel-0.65.502.zip: a91950f8656bd4b4154d0cce5753dad2
