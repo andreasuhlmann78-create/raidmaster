@@ -9432,3 +9432,21 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   nie im Kampf, nicht im selben Bild wie eine Vollscan-Portion; seine Dauer ausweisen und NICHT in T126/Lücke einrechnen. Ganzer Lua-Speicher
   bleibt als Auskunft. b) Ziel bleibt ≤ 10 MB für AHSentinel selbst ab Scan 2 (Nachbau 5,8 MB inkl. zweitem Satz – erreichbar), kein Sonderfall.
   c) Verlauf: keine Änderung. Nachlauf-Lücke: VOLLSCAN-Messzeile aus dem Spiel abwarten (Nutzer liefert /ahs protokoll VOLLSCAN).
+
+>>> SPIELTEST 0.65.499 Testroutine (Nutzer 02.12. 07:30, Kopie berichte/Supervisor/2026-12-02-0730-ahs-testroutine-0.65.499.txt): OK 67 · FEHLER 1.
+  GUT: PD7-FERTIG im Spiel bestätigt ("zuletzt gespeichert 14695 Items, 17497 -> 5781 KB · geladen 14694 Items, 0 Fehler"). LOHNT1 weiter gut
+  (noladder 6, crash 0). T126 H stark besser (mittlere 10,4 ms statt 20,1; längste 11,1 ≤ 16 ok), aber noch rot (mittlere ≤ 8).
+  BEFUND AHS-T126h (HOCH) – URSACHE BELEGT durch die neue Zeile: "Händler-Rechnung zuletzt: (cache:today:10) 63 ms in 1 Bildern … 8129 Pausen,
+  0 abgegeben, 8129 OHNE ERLAUBNIS, 0 blockiert". Ein Aufrufweg von cache:today/VendorDeals läuft mit yieldOK aus (synchroner Aufruf ausserhalb
+  einer Aufgabe oder innerhalb A:Fire) -> 63 ms am Stück. In der Testroutine-Aufgabe dagegen "11 abgegeben, 0 ohne Erlaubnis". AUFTRAG:
+  (1) Zeile um den Aufrufer erweitern, wenn "ohne Erlaubnis" > 0 (StepWhere/Stapel: wer rief die Rechnung synchron?). (2) Diesen Weg in eine
+  Aufgabe verlegen bzw. Ergebnis aus dem Cache liefern statt neu rechnen. Gegenprobe im Nachbau: synchroner Aufruf -> alt 1 Bild, neu Aufgabe.
+  (3) Anzeige "1004 ms in 12 Bildern": sagen, ob Wandzeit oder eigene Rechenzeit (sonst missverständlich).
+  T126 H Rest: act:report:all 11 ms, act:report:today 10 ms, hist:flat 9 ms -> Stellen belegen, auf ≤ 8 ms teilen.
+  BEFUND AHS-KETTE-MOND (HOCH, falsche Empfehlung): "MARKT-KERN Ketten … 279972 verk. +1892 (2457 %, Kosten 77, Wert 1969)". Dasselbe Item hat
+  Marktwert 112 (TS111.3 "Item 279972 36×112") und gestern Ketten-Wert 113. Kette nimmt einen anderen, 17× höheren Verkaufswert (Ausreisser/
+  Mondpreis?) und zeigt ihn als Empfehlung. Profit-Reiter blendet ≥ 1000 % aus (WithoutAbsurd), die Ketten nicht. AUFTRAG: Quelle des
+  Ketten-Verkaufswerts belegen (gleiche Rechnung wie Marktwert/MarketValueBlend?), gleiche Plausibilitätsregel wie Profit, Test mit
+  Ausreisser-Angebot -> keine Empfehlung; Gegenprobe 0.65.499.
+  VOLLSCAN: Nachlauf längster Frame 128 ms (eigene Arbeit 0 ms) – zu VS-BLEIB1/Lücke; 06:46-Scan SK1-h "Lücke 75 ms". Bitte die Messzeile
+  der Lücke (eigene Arbeit / Ereignis / Aufgaben / Rest) im Nachlauf auswerten, sobald vorhanden.
