@@ -1,0 +1,32 @@
+BERICHT AHSentinel – N2 TR-ALLES im Nachbau (Supervisor 18:50) · 02.12.2026 20:22
+Projekt-Sitzung AHSentinel. Version 0.65.515. Szenario dbg_tralles (= s272_testroutine_alles mit Ausgabe aller Zeilen ≠ OK), UI_REAL=1
+(echte Layout-Nachbildung), deDE zweimal, enUS einmal. Ausgaben: /tmp/claude-0/tralles_de.txt, tralles_de2.txt, tralles_en.txt (Arbeitsordner).
+
+ERGEBNIS deDE (massgeblich für den Spieltest morgen, Client des Nutzers deutsch)
+  "Testroutine alles: 5 von 9 bestanden, 2 FEHLER, 1 nicht prüfbar (Prüfungen: 1177 OK, 1 FEHLER, 53 übersprungen) · noch offen 1"
+  FEHLER 1: T359 (Teil auto, Bereich K) "Sniper-Zielzeile nicht abgeschnitten": im Nachbau mit echter Layout-Nachbildung ist die kurze Form
+    "50/100 · Budget 5g aufgebraucht" abgeschnitten (enUS: "paused until 23:59 · 10 failed buys"). Ohne UI_REAL (FULL/s272) nicht prüfbar.
+    Spiel: zuletzt 21.11. FEHLER (Testbericht 1794914752), seither nicht gelaufen. Behebung nur in UI_Sniper.lua (Spaltenbreite/Text der
+    Zielzeile) -> SN-SCHUTZ: NICHT gebaut. FRAGE: Freigabe (Nutzer) für eine Sniper-Version nur mit Spaltenbreite? Sonst wird T359 morgen rot.
+  FEHLER 2 (Teil 7 VOLLSCAN): "längste Lücke 237 ms (Nachlauf)" – im Nachbau grob (Sim-Bilder), im Spiel wegen PS-SCAN1 rot (bekannt, Nachtrag
+    NACHLAUF1); nach 0.65.509/510 nennt der Punkt das andere Addon. Kein neuer Befund.
+  nicht prüfbar: Teil 8 Berufsfenster (kein Beruf im Nachbau). offen: Teil 9 Händler (läuft beim nächsten Händler-Besuch selbst).
+  53 übersprungen – alle mit Grund aus der Umgebung, keiner im Spiel zu erwarten, der nicht dort selbst prüfbar ist:
+    alter Client/Classic-Funktion fehlt im Nachbau (T03, T97, T98, T101, T130, T143, T53), BugGrabber-Schutz (T131), leere Tasche/keine Gebote
+    (T36, T48, T49), "HALB: Fenster öffnen" (T27, T37, T42, T50, T52, T126, T59b, T99, T100, T124, T147, T148, T161, T186, T202, T746 – im Lauf
+    "alles" holt die Kette Fenster-Schritte selbst nach), ohne PS/Auctionator (T119, T120), Markt-Kern ohne Fälle (TSK1a–j), Daten fehlen
+    (T136, T145, T201, T933c, T989, T990, T1001, T1016, T1056), Workflow-Prüfung im raidmaster (T144), S4 echter Testkauf = Handprüfliste (T616).
+  18 CLIENT = Hinweise "nur im echten Client" (Berufsfenster, Gewinn-Fenster neben PS) – zählen nicht.
+DAUER: Nachbau 7,2–7,3 Min. mit verkürzten Wartezeiten (Kette 4 s statt 120 s, Sniper-Beobachtung 10 s statt 120 s, Wächter 40 s statt 180 s,
+  Vollscan-Abstand 20 s statt 15 Min.). Hochgerechnet aufs Spiel (SCHÄTZUNG, Verdacht – zu messen): 7,3 + 8×1,9 (Kette) + ~4 (Sniper) + 2,3
+  (Wächter) + 14,7 (Abstand Vollscan) ≈ 44 Min., dazu die echte Dauer zweier Vollscans im Spiel (je einige Minuten) -> ~50 Min. Grenzfall.
+  Der Hauptteil ist der Server-Abstand zwischen den 2 Vollscans (VS.MIN_GAP 15 Min., M1c "vermutet") und die 8 Ketten-Pausen à 2 Min.
+  Vorschlag (Entscheid): Ketten-Pause 120 -> 60 s (spart ~8 Min.) – nicht gebaut.
+enUS (19 FEHLER, NICHT für morgen relevant): fast alle sind Prüfungen der Testroutine mit DEUTSCHEN Erwartungstexten oder Mustern, die im Englischen
+  anders lauten – Produkt richtig, Test sprachabhängig. Belegt: T470/T940 (Test sucht "Profit +" gross, Tooltip "Disenchant: profit +" klein),
+  T848 (erwartet "Alltag,Einstellungen,Hilfe" fest), T244 (Kategorie-Namen "Alle/Waffen/Äxte" fest), T354/T355 ("verkauft"), T435 ("Stufe 29",
+  "Stück"), T437 ("mit altem Preis gerechnet"), T520 ("eigenen"), T778 ("Ruhemodus"), T273 (Muster aus "Marktwert (Scan vor %s)").
+  Noch zu klären (nächste Arbeit): T785 (ist deutsch "Heute: 433 Treffer" bei englischem soll – Übersetzung vorhanden, Verdacht Testreihenfolge/
+  Spracheinstellung im Lauf), T288 (Eingabefeld-Haken "nein" in enUS), T378, T668 ("grau false"), T839, T896, T1039 ("Prüfung lieferte nil"),
+  T359 (Pausen-Zeile abgeschnitten, s. o.). Plan: Testroutine-Prüfungen sprachneutral (L[...] statt fester Texte) als eigene Version(en), danach
+  enUS-Lauf grün – jede gefundene echte Produkt-Abweichung als eigener Punkt.
