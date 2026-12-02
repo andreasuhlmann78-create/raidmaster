@@ -1,0 +1,22 @@
+AHSentinel 0.65.513 – AHS-REMEMBER1 Schritt 2 (Entscheid Nutzer 17:47: nicht auf die Spielzeile warten): Rezepte merken in Portionen – umgesetzt, zur Prüfung
+Zeit 18:31 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026 (Nachtschicht bis 03.12. 06:15)
+
+UMSETZUNG (nur Crafting.lua + Version/toc/CHANGELOG):
+  Cr:MeasuredRemember(kind, why, onDone) -> A:Job("craft-remember"): Cr:Remember über A:PCall, je Rezept Cr:RememberPause() (= A:Pause, misst
+  die Stücke: Summe, Bilder, längstes Stück). Fenster inzwischen zu/anderer Beruf -> nichts gemerkt (onDone(false)).
+  Reihenfolge: craft-remember vor craft-index (beide als Arbeit, FIFO) – der Index liest danach aus dem Zwischenspeicher.
+  Moderner Weg (LIST_UPDATE): rememberedAt erst im Abschluss gesetzt (n > 0) wie bisher; eine Arbeit zur Zeit (Cr.rememberBusy), Sperre
+  höchstens 10 s (ersetzt A:Job eine wartende Arbeit, käme deren Abschluss nie). Alter Weg (TRADE/CRAFT_UPDATE): 5-s-Bremse sofort wie bisher.
+  Testroutine: sofort wie bisher (T146 prüft das Merken direkt im Ereignis).
+  Protokoll BERUF-MERKEN (bleibt für die Spiel-Bestätigung): "Rezepte merken beim Öffnen: Rechenzeit X ms in n Bildern, längstes Stück Y ms · …".
+TESTS: s449_remember1_portionen (neu, 7/7): 520 Rezepte à 0,1 ms: Bild TRADE_SKILL_SHOW 0,1 ms (vorher 60,8 ms), Merken Rechenzeit 61,5 ms in
+  11 Bildern, längstes Stück 6,0 ms, Aufgaben-Bild max 6,0 ms, 500 gemerkt (Datenbank der Figur), Protokoll mit Bildern; Fenster sofort zu -> kein
+  Fehler. Gegenprobe 0.65.512: FAIL 4 (Bild 60,8 ms, "in einem Bild").
+  s448 jetzt "27,3 ms in 5 Bildern, längstes Stück 6,0 ms". s41 angepasst (wartet 0,5 s auf die Arbeit; auf 0.65.512 weiter PASS).
+  Einzeln PASS: s14, s217, s272e, s315, s317, s32, s34, s39, s41, s444, s447, s45, s48, s4_craft_nodata, s4_craft_panel, s55, s57, s64, s6.
+SN-SCHUTZ: SN-Dateien + Seller unverändert (diff -rq: nur Crafting + Version/toc/CHANGELOG); s345/s360/s366/s381/s388 vorher = nachher.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 569, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.513.zip: OK
+   md5 AHSentinel-0.65.513.zip: 18c6b0a7b793704c102fa2a96c31485a
+Spiel (Bestätigung): Beruf mit vielen Rezepten öffnen -> /ahs protokoll, Zeile BERUF-MERKEN (Bilder, längstes Stück).
