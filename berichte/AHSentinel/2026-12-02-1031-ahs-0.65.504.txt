@@ -1,0 +1,17 @@
+AHSentinel 0.65.504 – AHS-PL-TTREZ (TT-REZEPT auch bei „Scan alt“) + Hinweis 09:15 (Text erst nach P:On) – umgesetzt, zur Prüfung
+Zeit 10:31 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN (nur Tooltip.lua, Pruefliste.lua + Version/TOC/CHANGELOG gegen 0.65.503).
+URSACHE (Befund Supervisor 10:15, Code belegt): der Hit stand im Block "if buy and buy > 0 and not res.old" (Zeile mit „Herstellkosten (Rezept)“);
+bei „Scan alt“ (res.old, ein Preis der Rechnung älter als 30 Min.) wird der Vergleich ausgeblendet -> kein Hit, obwohl die Rechnung die
+Rezept-Kosten genommen hatte (how == "craft").
+ÄNDERUNG: Hit direkt nach der Alters-Prüfung, unabhängig vom Alter; Bedingung how == "craft", buy > 0, Prüfliste an (P:On() ZUERST – erst danach
+wird der Text gebaut: Hinweis 09:15). Beleg: "Berufsfenster, Item n: Rechnung nimmt „Herstellkosten (Rezept)“ x statt AH-Kaufpreis
+(Vergleich wegen altem Scan ausgeblendet)". Anleitung (Fenster) und Chat-Liste: "(grünes Item)"; Fenster-Erwartung nennt „Scan alt“.
+TESTS: s439_pl_ttrez_alt (neu, 5/5): Scan 3 Std. alt -> res.old, Punkt erledigt, Beleg nennt den alten Scan. Gegenprobe 0.65.503: FAIL 2.
+   s434 7/7, s433 34/34, s298 5/5 (Teil m mit T880 Fenstertext ≤ 9 Zeilen), s303 7/7.
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 559, FEHLGESCHLAGEN 0
+   addon_check AHSentinel-0.65.504.zip: OK, kein FEHLER
+   md5 AHSentinel-0.65.504.zip: e31245f3e415efe50165fb352e36980c
+Im Spiel: Berufsfenster öffnen, Maus auf ein grünes Rezept – auch mit altem Scan wird TT-REZEPT jetzt erledigt.
