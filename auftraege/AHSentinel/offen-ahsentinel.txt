@@ -9614,3 +9614,24 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   ("Händler zahlt 5c – mehr als hier", "Stopp – tiefer als alle anderen Angebote!") sichtbar; Nutzer hat danach bewusst "Einstellen" geklickt (nicht
   Enter) -> 1c verkauft, gewollt. Enter im Preisfeld stellt NICHT ein (Nutzer bestätigt). Ob POST-WS abgehakt wurde: im nächsten Prüflisten-Bild.
   Anleitung POST-WS bitte mit "NICHT auf Einstellen klicken" fett/rot am Ende (wie POST-TEUER).
+
+>>> BEFUND AHS-TTREZ3 (MITTEL, Supervisor 02.12. 13:05, Protokoll Nutzer v0.65.506 12:59:56, Ursache im Code belegt):
+  Protokoll: "TT-REZEPT Item 4307/2580/4343: Vergleich keiner statt Herstellkosten · Fenster offen true, kind modern, AH offen false,
+  Händlerfenster false · gemerkte Rezepte 0, dieses NICHT gefunden". InCraftWindow ist also wahr – die Bedingung stimmt, es fehlt das Rezept.
+  Ursache (0.65.506 gelesen): Tooltip (API.lua:89/623, Seller.lua:720) ruft Cr:RecipeIndex(nil, true) = NUR Zwischenspeicher. Den Speicher füllt
+  allein Crafting.lua:347, und das läuft nur über die Hintergrund-Arbeit von "Beste Rezepte" (Crafting.lua:377, KETTE). Ist die Tafel zu, aus
+  oder noch nicht gelaufen (oder ein anderes Addon zeigt das Berufsfenster), bleibt der Speicher leer -> "gemerkte Rezepte 0" -> kein Herstellpreis.
+  Gleiche Lücke wie EK-1 (Crafting.lua:1457ff.), dort mit RecipeByName gelöst.
+  Auftrag: Beim Öffnen/Ändern des Berufsfensters (TRADE_SKILL_SHOW / LIST_UPDATE, auch kind modern) den Index in einer eigenen A:Job-Arbeit
+  aufbauen, verteilt über Frames (Budget wie Beste Rezepte, kein Frame > 8 ms), unabhängig davon, ob die Tafel offen ist. Tooltip bleibt
+  cachedOnly (kein Lesen im Tooltip). Test: Fenster offen, Tafel aus -> nach Job Herstellkosten im Tooltip; Gegenprobe 0.65.506 = "keiner";
+  Leistung: längster Frame des Jobs messen (modern, ≥ 150 Rezepte). Prüfliste TT-REZEPT danach im Spiel erneut.
+
+>>> BEFUND AHS-NACHLAUF1 (MITTEL, Supervisor 02.12. 13:05, dasselbe Protokoll): Vollscan-Nachlauf längster Frame 71/75 ms.
+  Langsamstes eigenes Skript im Frame: API.lua:743 (C_Timer.After -> API.Flush) 45 ms = Abonnent ProfessionSentinel PriceSource.lua:795
+  44.5 ms (Grund scan, +1886 KB). API.Flush ruft alle Abonnenten im SELBEN Frame. Das ist zuerst ein PS-Befund (PS-SCAN1, bei PS eingetragen),
+  aber AHS muss den eigenen Frame schützen: Abonnenten je Frame einzeln aufrufen (einer pro Frame, nächster per C_Timer.After(0)) und den
+  Flush nicht in denselben Frame wie den Scan-Abschluss legen. FLUSH_SLOW_MS = 8 misst schon – bitte langsame Abonnenten im Protokoll
+  mit Name zeigen (ist so) UND nicht im selben Frame weitere aufrufen. Test: zwei Abonnenten je 30 ms -> zwei Frames, keiner > 35 ms.
+  Ausserdem im Protokoll: vollscan:boden 51/83 ms (Ziel ≤ 50), UI_Sell AUCTION_POSTED 18 ms, AH-KALT Verkaufen-Reiter Aufbau 21.2 ms –
+  bitte im Bericht zur nächsten Version je mit Ursache (gemessen, nicht vermutet) und Plan.

@@ -1259,3 +1259,7 @@ PS-TQ1-b MITTEL (Leistung, im Code gefunden): MK.CheckDisenchanted läuft über 
   0,1–0,2 ms (+5–7 KB). Ein Empfänger des AHS-Ereignisses "scan" läuft also 32 ms am Stück in einem Bild (Ziel ≤ 8 ms je Bild).
   AUFTRAG: Stelle PriceSource.lua:795 belegen (was wird nach einem Scan neu gerechnet, warum diesmal 32 ms/1,6 MB – z. B. Neuaufbau aller Rezeptpreise
   nach Vollscan?), Arbeit in Portionen/Hintergrund verlegen, Nachbau mit Gegenprobe. Kopie des Berichts: berichte/Supervisor/2026-12-02-1030-ahs-testroutine-0.65.503.txt.
+
+>>> NACHTRAG PS-SCAN1 (Supervisor 02.12. 13:05, AHS-Protokoll 0.65.506 12:59 im Spiel): PriceSource.lua:795 als AHS-API-Abonnent nach
+  Vollscan erneut 44.5 ms im Frame (+1886 KB Speicher), zuvor 32–44 ms. Bleibt MITTEL/HOCH für Leistung: die Arbeit nach "scan" bitte in eine
+  verteilte Arbeit (kein Frame > 8 ms) zerlegen, Speicher-Zuwachs begründen (Tabellen wiederverwenden). Test mit echter Scan-Grösse.
