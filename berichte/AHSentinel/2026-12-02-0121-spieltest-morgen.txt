@@ -2,7 +2,8 @@ SPIELTEST AHSentinel 0.65.496 – für den Nutzer (06:15), Entwicklermodus an, R
 1. Einloggen, /reload, SOFORT das Auktionshaus öffnen (zuletzt Reiter Einkauf). Zählt: /ahs protokoll -> Zeile "AH-KALT … Reiter in n Bildern,
    längstes Bild x ms" (Ziel: jedes Bild ≤ 12 ms) und KEINE Zeile "LANGSAM Empfänger … von AH_STATE".
 2. Kurz warten (ca. 30 s). Zählt: Zeile "LANGSAM … forecast-eval … bis Forecast.lua:<Zeile>" (falls vorhanden) – sagt, wo der lange Schritt liegt.
-3. /ahs testroutine server. Zählt: Zeile "Lohnt bis … ohne AH-Weg … noladder n" (mit AHledger-Uploader: n deutlich kleiner als gestern 54).
+3. /ahs testroutine server. Zählt: Zeile "Lohnt bis … ohne AH-Weg … noladder n". Nur wenn AHledger-Daten im Upload sind (RaidMaster UP-FREMD1-C
+   noch offen) ist n kleiner als gestern 54 – sonst ist n wie gestern KEIN Fehler (Hinweis Supervisor 01:45).
 4. /ahs vollscan, warten bis fertig, OHNE /reload ein zweites /ahs vollscan (frühestens 15 Min. später). Zählt: "VOLLSCAN Bleibender Speicher …
    über 16 ms 0" und "VOLLSCAN Messung … Lücke …".
 5. /ahs prüfliste -> die 14 Punkte der Abnahme-Runde der Reihe nach abhaken (Bedingung für 0.66.0).
