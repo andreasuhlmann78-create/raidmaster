@@ -1,0 +1,238 @@
+AHSentinel-Protokoll v0.65.500 · 02.12. 08:48:38
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  02.12. 08:43:56 L10 PRIEST v0.65.500
+  02.12. 08:35:23 L10 PRIEST v0.65.500
+  02.12. 08:34:09 L10 PRIEST v0.65.500
+  02.12. 07:59:30 L10 PRIEST v0.65.499
+  02.12. 07:53:26 L10 PRIEST v0.65.499
+  02.12. 07:38:10 L10 PRIEST v0.65.499
+  02.12. 07:30:16 L10 PRIEST v0.65.499
+  02.12. 06:47:50 L10 PRIEST v0.65.498
+  02.12. 06:25:53 L10 PRIEST v0.65.498
+  02.12. 06:25:22 L10 PRIEST v0.65.498
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 3 Min., 7638 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: GUILD · Mitspieler (1 Std.): AHSentinel 0, BuffSentinel 0, GoldSentinelMarkt 0, GoldSentinelTest 0, GuildSentinel 0, LevelPilot 0, LevelPilotG 0, ThreatSentinel 0
+  SYNC gesendet 334 · empfangen 0 · verworfen: test 2 · Warteschlange 9 · Kanal verweigert 0
+  NETZ an · bekannt 4 (mit Sync 2: 4, pausiert 1) · gesendet 4 · weitergegeben 0 · offline 1 · Listen 2 · Warteschlange 0 · gespeichert ja · im Test angehalten 2
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 300 Suchen · Abstand Median 2.10 s, Min 0.67 s, Max 2.58 s
+    Zeitraum 02.12. 07:09–07:17 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.00 s, Min 0.00 s, Max 0.50 s je Suche
+    eigene Bremse/Abstand: Median 0.00 s, Min 0.00 s, Max 0.30 s je Suche
+    Antwort des Servers: Median 0.10 s, Min 0.10 s, Max 0.55 s je Suche
+    Treffer-Halt: Median 2.00 s, Min 0.00 s, Max 2.31 s je Suche
+    Suchen je Ziel: Magiestoff 150 (50 %) · Wollstoff 150 (50 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 13, teil 344, bewegt 2, unbekannt 29
+    Stapel- statt Stückpreis: 5 – Item 12547 eigen 205200/fremd 491648 (Alter 605/60 Min., g, Teil, Menge 3); Item 6046 eigen 205000/fremd 1590000 (Alter 176/71 Min., g, Teil, Menge 8); Item 13099 eigen 5000/fremd 12200 (Alter 177/71 Min., g, Teil, Menge 2); Item 13016 eigen 10599/fremd 29999 (Alter 44/6 Min., g, Teil, Menge 3); Item 252844 eigen 6999/fremd 19999 (Alter 70/32 Min., g, Voll, Menge 3)
+    Teil-Scan: 164 – Item 2208 eigen 2000/fremd 109900 (Alter 166/60 Min., g, Teil, Menge 2); Item 17061 eigen 42549/fremd 249064 (Alter 166/60 Min., g, Teil, Menge 2); Item 2149 eigen 1400/fremd 9000 (Alter 166/60 Min., g, Teil, Menge 1); Item 17187 eigen 1599/fremd 8897 (Alter 605/60 Min., g, Teil, Menge 1); Item 20552 eigen 3999/fremd 15000 (Alter 166/60 Min., g, Teil, Menge 1)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 6096 eigen 245/fremd 100 (Alter 995/32 Min., g, Voll, Menge 1); Item 277047 eigen 8470/fremd 19999 (Alter 996/32 Min., g, Voll, Menge 1)
+    unbekannt: 29 – Item 12838 eigen 47640/fremd 149999 (Alter 70/32 Min., g, Voll, Menge 5); Item 5368 eigen 500/fremd 99 (Alter 70/32 Min., g, Voll, Menge 4); Item 3612 eigen 1900/fremd 8903 (Alter 70/32 Min., g, Voll, Menge 2); Item 14674 eigen 10000/fremd 26000 (Alter 70/32 Min., g, Voll, Menge 2); Item 24222 eigen 59297/fremd 149998 (Alter 70/32 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=false, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=false, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Einträge (200, neueste zuerst)
+[02.12. 08:47:22] PREISPRUEFUNG Item 7098 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 8 Stück · 0.1 s · Antwort
+[02.12. 08:47:21] PREISPRUEFUNG Item 3767 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[02.12. 08:47:20] PREISPRUEFUNG Item 18225 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 4 Stück · 0.1 s · Antwort
+[02.12. 08:47:20] PREISPRUEFUNG Item 13306 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 7 Angebote · Scan 29 Stück · 0.2 s · Antwort
+[02.12. 08:47:19] PREISPRUEFUNG Item 5529 · Schlüssel allgemein (Stufe 30, Suffix 0, Haustier 0) · 1 Angebote · Scan 2 Stück · 0.1 s · Antwort
+[02.12. 08:47:18] PREISPRUEFUNG Item 255154 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 1 Stück · 0.1 s · Antwort
+[02.12. 08:47:17] PREISPRUEFUNG Item 1703 · Schlüssel allgemein (Stufe 35, Suffix 0, Haustier 0) · 11 Angebote · Scan 138 Stück · 0.1 s · Antwort
+[02.12. 08:47:16] PREISPRUEFUNG Item 217716 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 1 Stück · 0.2 s · Antwort
+[02.12. 08:47:16] PREISPRUEFUNG Item 15869 · Schlüssel allgemein+stufe0 (Stufe 0, Suffix 0, Haustier 0) · 0 Angebote · Scan 645 Stück · 8.7 s · Zeitlimit
+[02.12. 08:47:15] ABSATZ-UNPLAUSIBEL Item 1687 · 11.8/Tag · Quelle geschätzt
+[02.12. 08:47:15] ABSATZ-UNPLAUSIBEL Item 13888 · 987.9/Tag · Quelle geschätzt
+[02.12. 08:47:14] ABSATZ-UNPLAUSIBEL Item 8956 · 148.9/Tag · Quelle geschätzt
+[02.12. 08:47:14] ABSATZ-UNPLAUSIBEL Item 255721 · 59.7/Tag · Quelle geschätzt
+[02.12. 08:47:14] MARKTWERT-CHECK Item 732: Scan 408 seit 25 Std. über 150 % des Marktwerts 140
+[02.12. 08:44:11] PREISPRUEFUNG Item 11084 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 24 Angebote · Scan 790 Stück · 0.2 s · Antwort
+[02.12. 08:44:10] PREISPRUEFUNG Item 10938 · Schlüssel allgemein (Stufe 10, Suffix 0, Haustier 0) · 23 Angebote · Scan 6198 Stück · 0.1 s · Antwort
+[02.12. 08:44:10] MA4 Stufenbänder: 7638 Items, ohne Stufe 0 (0 %)
+[02.12. 08:44:10] NAMEN-AUFBAU deDE · 33223 Namen · 605 ms gesamt (mit Pausen) · Speicher -762 KB · ausgelöst von Names.lua:617 [names] · direkt vorher: Names.lua:617 [names] 40×
+[02.12. 08:44:09] PREISPRUEFUNG Item 11137 · Schlüssel allgemein (Stufe 35, Suffix 0, Haustier 0) · 17 Angebote · Scan 3317 Stück · 0.1 s · Antwort
+[02.12. 08:44:09] TOOLTIP-HG NineSlice-Mitte 0.03/0.03/0.05/1.00 · Grafik 4185455 · Tooltip-Alpha 1.00 · eigene Fläche sichtbar
+[02.12. 08:44:08] PREISPRUEFUNG Item 11082 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 25 Angebote · Scan 1223 Stück · 0.1 s · Antwort
+[02.12. 08:44:08] PREISPRUEFUNG Item 10940 · Schlüssel allgemein (Stufe 10, Suffix 0, Haustier 0) · 22 Angebote · Scan 8042 Stück · 0.2 s · Antwort
+[02.12. 08:44:07] PREISPRUEFUNG Item 11083 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 63 Angebote · Scan 6217 Stück · 0.1 s · Antwort
+[02.12. 08:44:07] SUCHEN max je Minute = 90 (Sniper hat Vorrang, andere bis 80)
+[02.12. 08:44:07] PREIS-ALT AH offen · letzter Scan - · Waren im Vollscan - · Hauptmaterialien 11083: 1.2 Std., 10940: 1.2 Std., 11082: 1.2 Std. · 11 frisch geholt
+[02.12. 08:44:04] PD7 PD7 geladen: 20716 Items, 586474 Einträge geprüft, 0 Fehler · Zustand active
+[02.12. 08:44:02] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter sniper nicht vorgebaut) · fertig · Fenster 3.6 ms · Reiter bauen 7.4 ms · Anzeigen 7.0 ms · Reiter in 1 Bildern, längstes Bild 7.0 ms
+[02.12. 08:44:02] AH-STATE erstes Öffnen der Sitzung · vorgebaut: nein · AH geöffnet · gesamt 0.5 ms · Kern/Reiter 0.5 · Fenster 0.0 (unverändert, Reiter -) · Statuszeile 0.0 · Teile: kleine Teile (1) 0.0 · Rest (nicht zugeordnet) 0.0 · zugeordnet 100 % · 1 ms
+[02.12. 08:44:01] SYNC Weg=GUILD
+[02.12. 08:44:01] LANGSAM Hintergrund-Aufgabe pd7:load · 0 Schritte · längster Schritt 21 ms bis PD7.lua:346 · Speicher im Schritt +4425 KB · 24 ms
+[02.12. 08:44:00] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 18600 · 98.6/Tag · Quelle gemessen
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 21071 · 758.7/Tag · Quelle geschätzt
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 11144 · 112.1/Tag · Quelle geschätzt
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 2577 · 63.1/Tag · Quelle gemessen
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 2572 · 13.1/Tag · Quelle geschätzt
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 10008 · 43.5/Tag · Quelle geschätzt
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 22246 · 54.0/Tag · Quelle gemessen
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 252479 · 48.1/Tag · Quelle geschätzt
+[02.12. 08:43:58] ABSATZ-UNPLAUSIBEL Item 7372 · 41.0/Tag · Quelle geschätzt
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 2311 · 21.1/Tag · Quelle geschätzt
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 10498 · 30.0/Tag · Quelle geschätzt
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 814 · 222.0/Tag · Quelle geschätzt
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 7057 · 77.4/Tag · Quelle gemessen
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 2302 · 36.9/Tag · Quelle geschätzt
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 4242 · 29.4/Tag · Quelle geschätzt
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 12206 · 601.6/Tag · Quelle geschätzt
+[02.12. 08:43:57] ABSATZ-UNPLAUSIBEL Item 10047 · 75.6/Tag · Quelle geschätzt
+[02.12. 08:43:56] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[02.12. 08:43:56] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[02.12. 08:43:51] GOLD-LOGOUT GetMoney beim Ausloggen 466996 · beim Verlassen der Welt 466996 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 466996
+[02.12. 08:43:51] ITEMINFO neue Item-Anfragen 204 (zurückgestellt 5115) · je Aufgabe: cache:warm-today 200, pd7 1, pd7:load 3
+[02.12. 08:36:53] PD7 Preisverlauf verdichtet: 376560 -> 376557 Zeilen (~15444 -> ~15444 KB)
+[02.12. 08:35:53] PD7 vorbereitet: 21712 Items, 626776 alte Einträge, 9899 KB in 2 s (davon 21712 Pakete wiederverwendet)
+[02.12. 08:35:45] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 0) · je Aufgabe: cache:warm-today 197, pd7:load 3
+[02.12. 08:35:45] ABSATZ-UNPLAUSIBEL Item 250540 · 9.3/Tag · Quelle geschätzt
+[02.12. 08:35:45] ABSATZ-UNPLAUSIBEL Item 277003 · 30.1/Tag · Quelle geschätzt
+[02.12. 08:35:45] ABSATZ-UNPLAUSIBEL Item 252574 · 9.1/Tag · Quelle geschätzt
+[02.12. 08:35:45] ABSATZ-UNPLAUSIBEL Item 250932 · 125.6/Tag · Quelle geschätzt
+[02.12. 08:35:43] MA4 Stufenbänder: 7638 Items, ohne Stufe 0 (0 %)
+[02.12. 08:35:43] UI-PREBUILD Reiter sniper vorgebaut · Fenster 3.5 ms · Reiter bauen 7.3 ms · erstes Anzeigen 1.3 ms · fertig 20.7 s nach dem Laden
+[02.12. 08:35:42] NAMEN-AUFBAU deDE · 33223 Namen · 366 ms gesamt (mit Pausen) · Speicher +5255 KB · ausgelöst von Names.lua:617 [names] · direkt vorher: Names.lua:617 [names] 40×
+[02.12. 08:35:38] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[02.12. 08:35:36] PD7 PD7 geladen: 20715 Items, 586430 Einträge geprüft, 0 Fehler · Zustand active
+[02.12. 08:35:29] LANGSAM Hintergrund-Aufgabe pd7:load · 0 Schritte · längster Schritt 23 ms bis PD7.lua:346 · Speicher im Schritt +4405 KB · 26 ms
+[02.12. 08:35:28] SYNC Weg=GUILD
+[02.12. 08:35:26] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[02.12. 08:35:26] ABSATZ-UNPLAUSIBEL Item 2577 · 63.1/Tag · Quelle gemessen
+[02.12. 08:35:26] ABSATZ-UNPLAUSIBEL Item 21071 · 758.7/Tag · Quelle geschätzt
+[02.12. 08:35:25] ABSATZ-UNPLAUSIBEL Item 11144 · 112.1/Tag · Quelle geschätzt
+[02.12. 08:35:25] ABSATZ-UNPLAUSIBEL Item 18600 · 98.6/Tag · Quelle gemessen
+[02.12. 08:35:25] ABSATZ-UNPLAUSIBEL Item 2572 · 13.1/Tag · Quelle geschätzt
+[02.12. 08:35:25] ABSATZ-UNPLAUSIBEL Item 10008 · 43.5/Tag · Quelle geschätzt
+[02.12. 08:35:25] ABSATZ-UNPLAUSIBEL Item 22246 · 54.0/Tag · Quelle gemessen
+[02.12. 08:35:25] ABSATZ-UNPLAUSIBEL Item 252479 · 48.1/Tag · Quelle geschätzt
+[02.12. 08:35:25] ABSATZ-UNPLAUSIBEL Item 7372 · 41.0/Tag · Quelle geschätzt
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 2311 · 21.1/Tag · Quelle geschätzt
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 10498 · 30.0/Tag · Quelle geschätzt
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 814 · 222.0/Tag · Quelle geschätzt
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 7057 · 77.4/Tag · Quelle gemessen
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 2302 · 36.9/Tag · Quelle geschätzt
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 4242 · 29.4/Tag · Quelle geschätzt
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 12206 · 601.6/Tag · Quelle geschätzt
+[02.12. 08:35:24] ABSATZ-UNPLAUSIBEL Item 10047 · 75.6/Tag · Quelle geschätzt
+[02.12. 08:35:23] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[02.12. 08:35:23] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[02.12. 08:35:17] GOLD-LOGOUT GetMoney beim Ausloggen 466996 · beim Verlassen der Welt 466996 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 466996
+[02.12. 08:34:37] PD7 vorbereitet: 21712 Items, 626776 alte Einträge, 9899 KB in 2 s (davon 21712 Pakete wiederverwendet)
+[02.12. 08:34:28] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 0) · je Aufgabe: cache:warm-today 199, pd7:load 1
+[02.12. 08:34:28] ABSATZ-UNPLAUSIBEL Item 252574 · 9.1/Tag · Quelle geschätzt
+[02.12. 08:34:28] ABSATZ-UNPLAUSIBEL Item 277003 · 30.1/Tag · Quelle geschätzt
+[02.12. 08:34:28] ABSATZ-UNPLAUSIBEL Item 250540 · 9.3/Tag · Quelle geschätzt
+[02.12. 08:34:27] ABSATZ-UNPLAUSIBEL Item 250932 · 125.6/Tag · Quelle geschätzt
+[02.12. 08:34:26] MA4 Stufenbänder: 7638 Items, ohne Stufe 0 (0 %)
+[02.12. 08:34:26] UI-PREBUILD Reiter sniper vorgebaut · Fenster 4.1 ms · Reiter bauen 7.9 ms · erstes Anzeigen 1.1 ms · fertig 17.6 s nach dem Laden
+[02.12. 08:34:26] NAMEN-AUFBAU deDE · 33223 Namen · 262 ms gesamt (mit Pausen) · Speicher -61818 KB · ausgelöst von Names.lua:617 [names] · direkt vorher: Names.lua:617 [names] 40×
+[02.12. 08:34:24] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[02.12. 08:34:21] PD7 PD7 geladen: 20717 Items, 586513 Einträge geprüft, 0 Fehler · Zustand active
+[02.12. 08:34:14] SYNC Weg=GUILD
+[02.12. 08:34:13] LANGSAM Hintergrund-Aufgabe pd7:load · 0 Schritte · längster Schritt 21 ms bis PD7.lua:346 · Speicher im Schritt +4407 KB · 21 ms
+[02.12. 08:34:11] ABSATZ-UNPLAUSIBEL Item 18600 · 98.6/Tag · Quelle gemessen
+[02.12. 08:34:11] ABSATZ-UNPLAUSIBEL Item 21071 · 758.7/Tag · Quelle geschätzt
+[02.12. 08:34:11] ABSATZ-UNPLAUSIBEL Item 11144 · 112.1/Tag · Quelle geschätzt
+[02.12. 08:34:11] ABSATZ-UNPLAUSIBEL Item 2577 · 63.1/Tag · Quelle gemessen
+[02.12. 08:34:11] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[02.12. 08:34:11] ABSATZ-UNPLAUSIBEL Item 2572 · 13.1/Tag · Quelle geschätzt
+[02.12. 08:34:11] ABSATZ-UNPLAUSIBEL Item 10008 · 43.5/Tag · Quelle geschätzt
+[02.12. 08:34:11] ABSATZ-UNPLAUSIBEL Item 22246 · 54.0/Tag · Quelle gemessen
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 252479 · 48.1/Tag · Quelle geschätzt
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 7372 · 41.0/Tag · Quelle geschätzt
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 2311 · 21.1/Tag · Quelle geschätzt
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 10498 · 30.0/Tag · Quelle geschätzt
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 814 · 222.0/Tag · Quelle geschätzt
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 7057 · 77.4/Tag · Quelle gemessen
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 2302 · 36.9/Tag · Quelle geschätzt
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 4242 · 29.4/Tag · Quelle geschätzt
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 12206 · 601.6/Tag · Quelle geschätzt
+[02.12. 08:34:10] ABSATZ-UNPLAUSIBEL Item 10047 · 75.6/Tag · Quelle geschätzt
+[02.12. 08:34:09] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[02.12. 08:34:09] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[02.12. 08:34:03] GOLD-LOGOUT GetMoney beim Ausloggen 466996 · beim Verlassen der Welt 466996 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 466996
+[02.12. 08:34:03] ITEMINFO neue Item-Anfragen 203 (zurückgestellt 5118) · je Aufgabe: cache:warm-today 200, pd7 1, pd7:load 2
+[02.12. 08:29:29] SYNC ×3 gesendet 2, empfangen 0, verworfen 0 · Kanal verweigert 0
+[02.12. 08:00:59] PD7 Preisverlauf verdichtet: 376563 -> 376560 Zeilen (~15444 -> ~15444 KB)
+[02.12. 07:59:59] PD7 vorbereitet: 21712 Items, 626776 alte Einträge, 9899 KB in 2 s (davon 21707 Pakete wiederverwendet)
+[02.12. 07:59:51] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 0) · je Aufgabe: cache:warm-today 198, pd7:load 2
+[02.12. 07:59:51] ABSATZ-UNPLAUSIBEL Item 250540 · 9.3/Tag · Quelle geschätzt
+[02.12. 07:59:51] ABSATZ-UNPLAUSIBEL Item 277003 · 30.1/Tag · Quelle geschätzt
+[02.12. 07:59:51] ABSATZ-UNPLAUSIBEL Item 252574 · 9.1/Tag · Quelle geschätzt
+[02.12. 07:59:50] ABSATZ-UNPLAUSIBEL Item 250932 · 125.6/Tag · Quelle geschätzt
+[02.12. 07:59:49] MA4 Stufenbänder: 7638 Items, ohne Stufe 0 (0 %)
+[02.12. 07:59:49] UI-PREBUILD Reiter sniper vorgebaut · Fenster 3.8 ms · Reiter bauen 7.5 ms · erstes Anzeigen 1.3 ms · fertig 19.9 s nach dem Laden
+[02.12. 07:59:48] NAMEN-AUFBAU deDE · 33223 Namen · 363 ms gesamt (mit Pausen) · Speicher +5159 KB · ausgelöst von Names.lua:617 [names] · direkt vorher: Names.lua:617 [names] 40×
+[02.12. 07:59:45] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[02.12. 07:59:42] PD7 PD7 geladen: 20716 Items, 586476 Einträge geprüft, 0 Fehler · Zustand active
+[02.12. 07:59:35] LANGSAM Hintergrund-Aufgabe pd7:load · 0 Schritte · längster Schritt 22 ms bis PD7.lua:346 · Speicher im Schritt +4456 KB · 22 ms
+[02.12. 07:59:35] SYNC Weg=GUILD
+[02.12. 07:59:32] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[02.12. 07:59:32] ABSATZ-UNPLAUSIBEL Item 2577 · 63.1/Tag · Quelle gemessen
+[02.12. 07:59:32] ABSATZ-UNPLAUSIBEL Item 21071 · 758.7/Tag · Quelle geschätzt
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 11144 · 112.1/Tag · Quelle geschätzt
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 18600 · 98.6/Tag · Quelle gemessen
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 2572 · 13.1/Tag · Quelle geschätzt
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 10008 · 43.5/Tag · Quelle geschätzt
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 22246 · 54.0/Tag · Quelle gemessen
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 252479 · 48.1/Tag · Quelle geschätzt
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 7372 · 41.0/Tag · Quelle geschätzt
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 2311 · 21.1/Tag · Quelle geschätzt
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[02.12. 07:59:31] ABSATZ-UNPLAUSIBEL Item 10498 · 30.0/Tag · Quelle geschätzt
+[02.12. 07:59:30] ABSATZ-UNPLAUSIBEL Item 814 · 222.0/Tag · Quelle geschätzt
+[02.12. 07:59:30] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[02.12. 07:59:30] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[02.12. 07:59:30] ABSATZ-UNPLAUSIBEL Item 7057 · 77.4/Tag · Quelle gemessen
+[02.12. 07:59:30] ABSATZ-UNPLAUSIBEL Item 2302 · 36.9/Tag · Quelle geschätzt
+[02.12. 07:59:30] ABSATZ-UNPLAUSIBEL Item 4242 · 29.4/Tag · Quelle geschätzt
+[02.12. 07:59:30] ABSATZ-UNPLAUSIBEL Item 12206 · 601.6/Tag · Quelle geschätzt
+[02.12. 07:59:30] ABSATZ-UNPLAUSIBEL Item 10047 · 75.6/Tag · Quelle geschätzt
+[02.12. 07:59:30] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[02.12. 07:59:30] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[02.12. 07:59:24] GOLD-LOGOUT GetMoney beim Ausloggen 466996 · beim Verlassen der Welt 466996 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 466996
+[02.12. 07:59:24] ITEMINFO neue Item-Anfragen 203 (zurückgestellt 5128) · je Aufgabe: cache:warm-today 200, pd7 1, pd7:load 2
+[02.12. 07:54:55] PD7 Preisverlauf verdichtet: 376577 -> 376563 Zeilen (~15445 -> ~15444 KB)
+[02.12. 07:53:59] PD7 vorbereitet: 21708 Items, 626609 alte Einträge, 9897 KB in 10 s (davon 14829 Pakete wiederverwendet)
+[02.12. 07:53:44] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 0) · je Aufgabe: cache:warm-today 198, pd7:load 2
+[02.12. 07:53:44] ABSATZ-UNPLAUSIBEL Item 252574 · 9.1/Tag · Quelle geschätzt
+[02.12. 07:53:43] ABSATZ-UNPLAUSIBEL Item 277003 · 30.1/Tag · Quelle geschätzt
+[02.12. 07:53:43] ABSATZ-UNPLAUSIBEL Item 250540 · 9.3/Tag · Quelle geschätzt
+[02.12. 07:53:43] ABSATZ-UNPLAUSIBEL Item 250932 · 125.6/Tag · Quelle geschätzt
+[02.12. 07:53:42] MA4 Stufenbänder: 7638 Items, ohne Stufe 0 (0 %)
+[02.12. 07:53:41] UI-PREBUILD Reiter sniper vorgebaut · Fenster 3.4 ms · Reiter bauen 7.5 ms · erstes Anzeigen 1.5 ms · fertig 16.5 s nach dem Laden
+[02.12. 07:53:41] NAMEN-AUFBAU deDE · 33223 Namen · 335 ms gesamt (mit Pausen) · Speicher +5211 KB · ausgelöst von Names.lua:617 [names] · direkt vorher: Names.lua:617 [names] 40×
+[02.12. 07:53:41] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[02.12. 07:53:34] PD7 PD7 geladen: 14828 Items, 377638 Einträge geprüft, 0 Fehler · Zustand active
+[02.12. 07:53:31] SYNC Weg=GUILD
+[02.12. 07:53:29] API-LANGSAM WorthUpTo 5542: 4.1 ms +117 KB · Speicher vorher 535.5 MB · Bereinigung im Aufruf nein · 4 s nach dem Laden · Item im Client nein · Lohnt-Zwischenspeicher gleich · Buchungs-Index neu 0 · Aufgabe pd7:load · Testroutine nein · Teile: DE Weg 0.0 ms +0 KB · DE Iteminfo ja 0.2 ms +0 KB ×9 · Mat Preis 0.1 ms +2 KB ×3 · Mat Marktwert 0.0 ms +0 KB ×3 · Mat Verlauf 0.0 ms +0 KB ×3 · Mat Leiter 1.0 ms +35 KB ×3 · DE tatsächlich 0.4 ms +17 KB · DE geschätzt 0.9 ms +29 KB · DE Korrektur 0.6 ms +18 KB · DE Wert 1.9 ms +65 KB · DE Alter 0.1 ms +6 KB · Entzaubern 3.6 ms +82 KB · Wiederverkauf 0.5 ms +33 KB · Händler 0.0 ms +0 KB · Lohnt bis 4.1 ms +117 KB · 4 ms
+[02.12. 07:53:28] ABSATZ-UNPLAUSIBEL Item 18600 · 98.6/Tag · Quelle gemessen
+[02.12. 07:53:28] ABSATZ-UNPLAUSIBEL Item 21071 · 758.7/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 11144 · 112.1/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 2577 · 63.1/Tag · Quelle gemessen
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 2572 · 13.1/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 10008 · 43.5/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 22246 · 54.0/Tag · Quelle gemessen
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
