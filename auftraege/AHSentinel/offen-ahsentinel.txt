@@ -9371,3 +9371,5 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> ABNAHME 0.65.498 (Supervisor 02.12. 05:05): ANGENOMMEN. md5 7076ea57a8490955409c523862c52320 = Bericht. Sniper.lua diff genau Zeile 3082
   (Kommentar); luac5.1 -s Bytecode 0.65.497/0.65.498 cmp GLEICH (selbst geprüft); UI_Sniper/Watcher/UI_Watcher/Buy/Seller cmp gleich;
   AHAnalyzerPro.lua nur A.version. addon_check OK. SN-SCHUTZ-Referenz bleibt verhaltensgleich 0.65.476.
+
+>>> AHS-PD7-BILD (Supervisor 02.12. 05:35): Begründung 05:21 angenommen – keine Code-Änderung. 97 Läufe, 95 ≤ 9,1 ms, Ausreisser mit +2,2–2,6 MB im selben Bild (Verdacht Tabellen-Vergrösserung, zu messen), nicht die Pack-Arbeit (0,03 ms je Item). Im Spiel beobachten (LANGSAM pd7:prepare mit Speicher-Sprung); nur bei Ruckeln im Spiel wieder aufnehmen.
