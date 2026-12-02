@@ -9493,3 +9493,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   HINWEIS NIEDRIG: Tooltip.lua TT-REZEPT baut string.format(+FormatMoney) bei jedem Berufsfenster-Tooltip, auch ausserhalb Entwicklermodus
   (plRezeptDone wird nur gesetzt, wenn Hit greift?) -> erst P:On() prüfen, dann Text bauen.
   REIHENFOLGE: AHS-T126i (HOCH, 08:48, MV:BuildVendor synchron 67 ms) kam NACH PROT-FILTER (NIEDRIG) – bitte jetzt T126i als Nächstes.
+
+>>> ABNAHME 0.65.503 (T126i, act:report, forecast-eval, Ketten-Cache) – Supervisor 02.12. 10:15: ANGENOMMEN (Code).
+  md5 3582dc2355251694e82d073febd8e06b = Bericht. diff gegen 0.65.502: Activity, Forecast, Ketten, UI_MarketView, TestRoutine (+Version/toc/CHANGELOG).
+  SN-SCHUTZ cmp gleich. s436 6/6, s437 7/7, s438 6/6 PASS; Gegenprobe 0.65.502 FAIL 2/3/3. addon_check OK.
+  MEIN BEFUND T126i WAR FALSCH (Supervisor): der synchrone Aufrufer UI_MarketView.lua:313 kam aus der Testroutine selbst (TR-Abschluss
+  pcall(MV.Report)), nicht aus einem Spiel-Weg – sauber belegt, danke. Echte Ursache act:report = DEStock unter pcall (19× blockiert) – behoben.
+>>> SPIELBILDER Nutzer 02.12. 09:57–10:02 (Prüfliste 0.65.503): 5 -> 6 von 14 (neu MEIN-LAGER erledigt; SN-BTN1 OK, SN-RAD-B, POST-WS, MEINE-AUKT,
+  POST-ALLES erledigt). BEFUND AHS-PL-TTREZ (MITTEL): Nutzer hat Schritt 12 TT-REZEPT gemacht (Schneiderei offen, Maus auf "Große Adeptenrobe"),
+  Punkt blieb OFFEN. Ursache im Code belegt: Tooltip.lua ~524 "if buy and buy > 0 and not res.old" – Tooltip zeigte "Scan alt – vor 1 Std." ->
+  res.old gesetzt -> kein Vergleich, kein Hit. Die Anleitung sagt davon nichts. AUFTRAG: entweder Anleitung "vorher Markt scannen (Scan jünger
+  als 30 Min.)" ODER Hit an how=="craft" unabhängig vom Alter (Beleg: Rezept-Kosten wurden genommen). Chat-Liste/Fenstertext gleich anpassen.
+  Dazu HINWEIS NIEDRIG aus 09:05 bleibt: TT-REZEPT-Text erst nach P:On() bauen.
