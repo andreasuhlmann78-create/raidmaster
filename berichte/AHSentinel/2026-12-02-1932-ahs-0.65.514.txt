@@ -1,0 +1,19 @@
+AHSentinel 0.65.514 – N3 (Supervisor 18:50): Messung eigener Speicher als Einstellung (VORSORGLICH, Standard unverändert) – umgesetzt, zur Prüfung
+Zeit 19:32 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026 (Nachtschicht)
+
+UMSETZUNG: Vollscan.lua VS:OwnMemMode() aus A.db.settings.vsOwnMem: "immer" (Standard und bei ungültigem Wert), "jeder2" (1., 3., 5. Boden-Messung
+  der Sitzung, Zähler VS.ownMemN), "knopf" (nur nach "/ahs speichermessung jetzt", einmal, danach wieder aus). Übersprungen -> Zeile "Bleibender
+  Speicher … · Messung eigener Speicher übersprungen (Einstellung jeder2|knopf)". Befehl /ahs speichermessung immer|jeder2|knopf|jetzt (nur
+  Entwicklermodus; ohne Wert: Auskunft, Unsinn ändert nichts). Texte in allen 10 Sprachen. Verhalten ohne Einstellung GLEICH wie 0.65.513.
+  HINWEIS für den Entscheid des Nutzers: "jeder2" und "knopf" lassen beim 2. Vollscan den eigenen Speicher weg – VOLLSCAN-2X vergleicht dann
+  wieder den ganzen Lua-Speicher (Rückfall wie vor 0.65.501), d. h. für die Abnahme VOLLSCAN-2X "immer" lassen.
+TEST s450_n3_speichermessung_schalter (neu, 11/11): Standard immer; Befehl jeder2 -> gemessen/übersprungen/gemessen + Zeile; knopf ohne Anfrage
+  nie, mit "jetzt" genau einmal; zurück auf immer; Unsinn/ungültiger Wert -> immer. Gegenprobe 0.65.513 FAIL (VS:OwnMemMode fehlt).
+  s446, s413, s399 (enUS ohne deutsche Reste) PASS.
+SN-SCHUTZ: SN-Dateien + Seller unverändert (diff -rq: AHAnalyzerPro (Befehl+Version), Vollscan, 10 Locales, toc, CHANGELOG); s345/s360/s366/s381/s388
+  vorher = nachher.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 570, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.514.zip: OK
+   md5 AHSentinel-0.65.514.zip: 1b16250ef425732f49a62702453c677d
+NÄCHSTE VERSION 0.65.515: REITER-KALT (Freigabe 19:20, nur Messung; Test s451 liegt schon im Repo, gehört zu 0.65.515), danach N2 TR-ALLES.
