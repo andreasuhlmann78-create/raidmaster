@@ -9608,3 +9608,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   HINWEIS MITTEL: neue Händler-Untergrenze nutzt A:GetVendorPrice OHNE A:VendorPlausible (WarnRule prüft das) – falscher Händlerpreis hebt den
   Vorschlag. Bitte gleiche Prüfung. HINWEIS NIEDRIG: im Händler-Fall sagt der Text "dein Mindestpreis <Händler netto>" – das ist kein Mindestpreis,
   sondern "Händler zahlt … (netto …)"; Text anpassen.
+
+>>> SPIELTEST 0.65.506 (Bilder Nutzer 02.12. 12:37–12:39): POST-TEUER erledigt (Chat "Hinweis ‚Viel zu teuer' bei 50g gezeigt, ‚Vorschlag' setzte 2s 50c
+  (Item 2592)"); Vorschlag 2s50 = günstigstes 2s51 − 1c (Regel ≥ 20c, Entscheid 11:30) – richtig. 1c-Test Schwacher Heiltrank: beide roten Zeilen
+  ("Händler zahlt 5c – mehr als hier", "Stopp – tiefer als alle anderen Angebote!") sichtbar; Nutzer hat danach bewusst "Einstellen" geklickt (nicht
+  Enter) -> 1c verkauft, gewollt. Enter im Preisfeld stellt NICHT ein (Nutzer bestätigt). Ob POST-WS abgehakt wurde: im nächsten Prüflisten-Bild.
+  Anleitung POST-WS bitte mit "NICHT auf Einstellen klicken" fett/rot am Ende (wie POST-TEUER).
