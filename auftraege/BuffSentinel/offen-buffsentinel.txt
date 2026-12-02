@@ -1347,3 +1347,11 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
   -> Widerspruch belegen: (a) "gekürzt auf 0" obwohl ~4 KB im Feld (Zählung/Rücklesen im selben Bild wie SetText? Rücklesen vor dem Zeichnen?),
      (b) warum nichts sichtbar (Höhe 340 vs. Textmenge, Scroll-Kind nicht neu gemessen, Schrift/Zeilen?). In 0.9.101 (Stufe 8000 -> 7900) sichtbar.
      Nur 4 Einträge statt "neueste Einträge" bis zur Grenze – Platz nicht genutzt.
+
+>>> SPIELTEST 0.9.102 Testroutine (Nutzer 02.12. 07:57, Fenster-Kopie): OK 245 · FEHLER 1 · übersprungen 11 · im Client prüfen 16.
+  - Die FEHLER-Zeile steht NICHT im gekürzten Fenster (nur CLIENT/SKIP-Zeilen, dann "Der Text war zu lang …"). BEFUND BS-TB-KURZ (MITTEL):
+    beim Kürzen des Testberichts zuerst FEHLER-Zeilen behalten, dann CLIENT, dann SKIP/OK. Wer im Fenster liest, muss den Fehler sehen.
+  - Verdacht, zu messen: der eine FEHLER ist T250 (längste eigene Rechenzeit, Soll ≤ 40 ms): Kopfzeile "längste eigene Rechenzeit in einem
+    Bild 66,5 ms (T295)", T294 31,3 ms; gestern 27,6 ms. T295 neu/teurer in 0.9.102? -> im vollständigen Bericht (Upload) belegen.
+  - Schritte über 16 ms: T25 170, T27 110, T295 66, T294 35, T48 29, T269 27, T259 23, T18 22 – Testschritte; nur bewerten, was im echten Spiel läuft.
+  download/ bleibt 0.9.101 (BS-PROT-LEER2 + dieser Punkt).
