@@ -1,0 +1,36 @@
+AHSentinel 0.65.509 – AHS-TTREZ3 (Rezept-Index ohne Tafel) + AHS-NACHLAUF1 (Abonnenten je Bild einer) – umgesetzt, zur Prüfung
+Zeit 14:11 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller gleich wie 0.65.508 (cmp). s345/s360/s366/s381/s388 vorher = nachher (Ausgabe gleich).
+Geändert: Crafting.lua, API.lua, Vollscan.lua (1 Stelle), SelfCheck.lua (2 Stellen), Version/toc/CHANGELOG.
+
+1) AHS-TTREZ3 (Crafting.lua): Cr:ScheduleIndex -> A:Job("craft-index"): Cr:RecipeIndex(kind) über A:PCall (pausiert je Rezept über A:Pause).
+   Angestossen in Cr:Open (TRADE_SKILL_SHOW/CRAFT_SHOW, VOR der Prüfung, ob die Tafel gezeigt wird) und nach jedem Listen-Ereignis
+   (TRADE_SKILL_LIST_UPDATE/UPDATE/CRAFT_UPDATE …). Mehrere Ereignisse = eine Arbeit (A:Job ersetzt die noch nicht begonnene gleichen Namens).
+   Tooltip unverändert cachedOnly. Cr.indexBuilt { n, ms, builds, reason } als Messwert.
+   Test s444_ttrez3_index_ohne_tafel (neu, 10/10): modern, 800 Rezepte, Lesen 0,1 ms je Rezept, Tafel AUS (nur Knopf): Index 800 Rezepte in
+   9 Bildern, längstes Bild der Aufgabe 6,0 ms (≤ 8), Herstellkosten im Tooltip (TT:CraftCost) da; 30× TRADE_SKILL_LIST_UPDATE -> 1 Arbeit.
+   Gegenprobe 0.65.508: FAIL 4 (kein Index, keine Herstellkosten).
+   BEFUND NEBENBEI (schon vorher so, nicht Teil dieses Punkts; Verdacht, zu messen): Cr:Remember liest beim Öffnen des Berufsfensters bis zu
+   500 Rezepte am Stück im Bild von TRADE_SKILL_SHOW (im Nachbau mit 0,1 ms je Rezept 64,5 ms). Die Kosten von C_TradeSkillUI.GetRecipeSchematic
+   im Spiel sind nicht gemessen. Vorschlag: Remember ebenfalls als Arbeit in Portionen (nach Abnahme) – Messung im Spiel: Protokoll LANGSAM/T459
+   beim Öffnen eines Berufs mit ≥ 150 Rezepten.
+2) AHS-NACHLAUF1 (API.lua): API.Notify -> Zeitgeber API.FlushTimer (bisher API.Flush): Warteschlange (Abonnent, Grund); API.FlushStep ruft je
+   Bild EINEN Abonnenten, den nächsten per C_Timer.After(0). Laufen in diesem Bild AHSentinel-Aufgaben (A.jobs nicht leer oder A.lastJobFrame.t
+   = GetTime()), ein Bild später – höchstens API.FLUSH_WAIT_MAX = 10 s je Abonnent (keine Sperre ohne Zeitlimit). Zeit/Speicher je Abonnent
+   wie bisher, Protokoll API-FLUSH mit "je Bild einer (n Bilder, k× aufgeschoben)". API.Flush() (direkter Aufruf, nur Testroutine/Nachbau) bleibt
+   sofort (T-Prüfung der Testroutine unverändert). Abgemeldete Abonnenten werden übersprungen.
+   Vollscan.lua: im längsten Bild prüft die Messung mit derselben Uhr (A.budgetClock/debugprofilestop), ob ein Abonnent darin lief (m.gapApi).
+   SelfCheck.lua: rec.gapApi; Prüfliste VOLLSCAN-2X beginnt dann mit "Lücke 75 ms – davon ProfessionSentinel 44 ms (anderes Addon, du musst
+   nichts tun) · …" (vorne, die Notiz behält 200 Zeichen).
+   Test s445_nachlauf1_flush_je_bild (neu, 8/8): 2 Abonnenten je 30 ms -> 2 Bilder, längstes Bild ≤ 35 ms; Aufgabe über 8 Bilder -> kein
+   Abonnent im selben Bild; dauernde Aufgabe -> spätestens nach Drosselung + 10 s trotzdem aufgerufen; Prüfliste nennt das Addon; Vollscan-
+   Messung erkennt den Abonnenten im längsten Bild. Gegenprobe 0.65.508: FAIL 3 (beide im selben Bild 5003, 60,2 ms). s419 5/5 weiter PASS.
+   Hinweis: der 44-ms-Aufruf selbst ist ProfessionSentinel (PS-SCAN1) – AHS trennt ihn nur von der eigenen Arbeit; das Bild bleibt ~45 ms,
+   bis PS ihn teilt. VOLLSCAN-2X wird darum erst nach PS-SCAN1 grün.
+3) NOCH OFFEN (nächster Bericht, Messung statt Vermutung): vollscan:boden 51/83 ms, UI_Sell AUCTION_POSTED 18 ms, AH-KALT Verkaufen-Reiter
+   21,2 ms – Ursache und Plan folgen nach Nachbau mit Spieldaten.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 565, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.509.zip: OK
+   md5 AHSentinel-0.65.509.zip: b99a34c20c61b26911fbba8e46453bc7
