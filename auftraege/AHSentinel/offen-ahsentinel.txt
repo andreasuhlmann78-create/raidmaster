@@ -9745,3 +9745,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   md5 e62f33db5d9227d1c4413f5316bd74e8 = Bericht. diff gegen 0.65.516: TestRoutine, 10 Locales, Version/toc/CHANGELOG; SN-Dateien + Seller cmp gleich,
   s345/s388 PASS. s453 deDE 6/6 (516 PASS, erwartet), enUS 7/7, Gegenprobe 0.65.516 enUS FAIL 2; s272 28/28, s399 PASS. addon_check OK.
   Detailtexte (s452, 0.65.518): einverstanden, NIEDRIG – nur zusammen mit den Prüfungen T858/T863/s272 anpassen, je Gegenprobe.
+>>> ABNAHME 0.65.518 (Detailtexte TR alles über L) – Supervisor 02.12. 22:55 (Nachtrunde 9): ABGENOMMEN.
+  md5 886f62c7cfb18c2ad279433cf81c9b35 = Bericht. diff gegen 0.65.517: TestRoutine, 10 Locales, Version/toc/CHANGELOG; SN-Dateien + Seller cmp gleich,
+  s345/s388 PASS. s452 deDE 6/6 (517 PASS, erwartet), enUS 6/6, Gegenprobe 0.65.517 enUS FAIL 3; s453@enUS, s272 PASS. addon_check OK.
+  T858/T863 "geprüft statt angenommen": Begründung angenommen. Bleibt deutsch (Watcher.lua m.ownWhat, Schritt-Kennungen): einverstanden.
+  Nächste Arbeit "enUS-Nachbau weiterer Bereiche (Reiter-Texte UI_REAL) auf deutsche Reste": JA – mit Liste der Funde im Bericht, je Bündel eine
+  Version mit Gegenprobe; Funde in Sniper/UI_Sniper/Watcher/UI_Watcher nur auflisten (SN-SCHUTZ).
