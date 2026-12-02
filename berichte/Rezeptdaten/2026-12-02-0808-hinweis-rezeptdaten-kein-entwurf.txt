@@ -1,0 +1,41 @@
+HINWEIS – KEIN ENTWURF (geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update», Lauf 02.12.2026 07:22 MEZ)
+
+Ergebnis: Kein Entwurf, kein Branch, nichts committet im ProfessionSentinel-Repo (git checkout -- .).
+Grund: Die Retail-Daten dieses Laufs sind durch unvollständige Downloads von wago.tools beschädigt.
+
+1. Datenstand
+- Clients: Forever 1.60.1.71139 (unverändert), Era 1.15.9.70576 (unverändert), Retail 12.1.7.71240
+  (main: 12.1.5.70961; Entwurf 2026-12-01: 12.1.7.71138)
+- QuestieDB: e0908f7 vom 02.12.2026
+- report.md (nur Forever): "No changes since the last run." CHANGES=0. Client-Rezepte Forever 2495.
+- Rezepte: Forever 2316, Era 1267, Retail 10173 – wie im Entwurf vom 01.12.
+- Forever und Era: nur Kopfzeilen geändert.
+
+2. Befund Retail (belegt)
+- git diff Data_Retail.lua gegen main: 288 Zeilen alt / 289 neu. Davon 1 neues Rezept (Forschungstafel der Arkanistin, 1317428 –
+  schon im Entwurf 2026-12-01). Bei 231 Rezepten fehlen neu rs= und bp= der Rezept-Items (z. B. 258025 Sonnenfeuerseidenfutter:
+  {id=258025,rs=50,bp=2500000} -> {id=258025}); dadurch ändern sich bei 282 Zeilen auch "erlernbar" (z. B. 50 -> 1) und die
+  letzte Spalte (z. B. 50 -> 60/70). bp= in Data_Retail.lua: 3989 (main) -> 3758.
+- Ursache 1: wow_ItemSparse_enUS.csv im Lauf mitten in einer Zeile abgeschnitten (43,9 MB, höchste ID 220108, letzte Zeile
+  unvollständig). Erneuter Download derselben Datei: 52,3 MB, 176744 Zeilen, höchste ID 290355, vollständig.
+  pipeline/update.sh startet die Downloads mit "&" und "wait" ohne Exit-Prüfung: ein Abbruch (--max-time 300) fällt nicht auf.
+- Ursache 2: wow_ItemSparse_deDE.csv für 12.1.7.71240 endet bei ID 241345 (160650 Zeilen, alle Zeilen vollständig), zweimal
+  byte-gleich geladen (48590318 Bytes). build_library.py liest rs/bp aus der deDE-Tabelle; alle 284 betroffenen Rezept-Items
+  (IDs 243052–284263) fehlen dort. Verdacht, zu messen: wago.tools liefert deDE für diesen Build unvollständig (Server-Grenze
+  oder deDE noch nicht fertig extrahiert) – beim nächsten Lauf prüfen.
+
+3. Prüfungen
+3a) Lua 5.1 (lupa.luajit21) auf den Daten dieses Laufs: Forever 2316, Era 1267, Retail 10173 Rezepte; 0 Zeilen gelb > grün oder
+    grün > grau; ns.Trainers[165] Forever 31, Era 30; ns.Crates Forever 30. Formal OK – der Datenfehler oben fällt durch 3a nicht auf.
+3b) python3 -I tests/run_smoketest.py (main, unverändert): Exit 0. Mock-Testroutine forever OK 237 · FEHLER 29 · übersprungen 23,
+    era OK 224 · FEHLER 26 · übersprungen 44, retail OK 220 · FEHLER 26 · übersprungen 49 (gleich wie 01.12.); alle Marker OK,
+    check_actions OK.
+3c) python3 -I tests/run_offline.py ProfessionSentinel (main): Exit 0. forever OK 267 · FEHLER 0, era OK 248 · FEHLER 0,
+    retail OK 245 · FEHLER 0.
+
+4. Vorschläge an den Supervisor (nicht umgesetzt – die geplante Aufgabe ändert keinen Programmcode)
+- update.sh: Exit-Codes der Hintergrund-Downloads prüfen (je PID "wait $pid || exit 1") und jede CSV auf vollständige letzte Zeile
+  bzw. Spaltenzahl prüfen.
+- build_library.py/Prüfung 3a: Einbruch von rs=/bp= (oder fehlende Rezept-Items in ItemSparse) als FEHLER werten; rs/bp ggf. aus
+  enUS nehmen, wenn deDE die Zeile nicht hat.
+- Entwurf entwurf-2026-12-01 (Commit 4115bd8) bleibt gültig und unverändert; dieser Lauf ersetzt ihn nicht.
