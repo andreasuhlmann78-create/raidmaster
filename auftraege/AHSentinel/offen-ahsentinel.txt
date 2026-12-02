@@ -9548,3 +9548,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   den Preis zurücksetzt); selbst erkennen (Hinweis gezeigt + Preis danach angepasst ODER bewusst eingestellt). Anleitung ohne echtes Einstellen,
   wenn möglich ("nicht auf Einstellen klicken"). Pruefliste.lua + TODO_SHORT. POST-WS ebenso gegen V1 prüfen.
   Rest beim Nutzer: Auktion Leinenstoff 50g in "Meine Auktionen" abbrechen (Gebühr 1c).
+
+>>> HINWEIS AHS-PL-HAENDLER (NIEDRIG, Nutzer 02.12. 10:47): HAENDLER-GOLD nicht machbar, weil LevelPilot beim Händler graue Items sofort selbst verkauft
+  (LevelPilot Comfort.lua MERCHANT_SHOW -> C:SellGrey, Option autoSellGrey ab Werk an, "/lp grau") und der AHS-Knopf beim Nutzer aus ist
+  (vendorButton=false, Standard hängt an LevelPilot). Anleitung ergänzen: "Ist LevelPilot an: vorher /lp grau (Autoverkauf aus), danach wieder an;
+  AHS-Optionen 'Knopf beim Händler' an". Oder Punkt als "nicht nötig – LevelPilot verkauft graue Items" führen, wenn LevelPilot geladen und autoSellGrey an.
