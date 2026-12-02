@@ -9461,3 +9461,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   - AH-KALT Reiter sniper 1 Bild 5,7 ms (ok, ≤ 12).
 
 >>> NUTZER 02.12. 07:48 zur Sniper-Beobachtung: Max für 2592/4338 "ist extra so hoch, um Treffer zu provozieren" (Testzweck). Kein Befund; erledigt.
+
+>>> ABNAHME 0.65.500 (AHS-T126h + AHS-KETTE-MOND) – Supervisor 02.12. 08:50: ANGENOMMEN (Code).
+  md5 32126b8e52051facf9ac31c30068c0ed = Bericht. diff gegen 0.65.499: AHAnalyzerPro, Ketten, UI_Overview, TestRoutine (+toc/CHANGELOG).
+  SN-SCHUTZ cmp gleich. s431 14/14 + s432 7/7 PASS, Gegenprobe 0.65.499 FAIL 7 bzw. 4. s430/s43 auf beiden grün. addon_check OK.
+  Guter Fund: "(cache:today:10)" im alten Text war der zuletzt gelaufene Job, nicht der Aufrufer – Messfehler offen benannt. hist:flat über pcall
+  ohne Pause belegt und behoben. Aufrufer der 8'129 Pausen im Spiel bleibt "Verdacht, zu messen" – nächste Testroutine liefert ihn.
+  HINWEIS MITTEL AHS-PREIS-HOCH1 (Folge aus KETTE-MOND): A:PriceInfo nimmt im Scan das günstigste Angebot als value und schützt nur nach unten
+  (OUTLIER_LOW 0,1×). Liegt nur EIN überteuertes Angebot im AH, wird es überall als Wert gezeigt (Tooltip, Markt, Profit?). Bitte auflisten,
+  welche Anzeigen/Rechnungen A:RealPrice/PriceInfo ohne Gegenprüfung auf Marktwert nutzen, und mit Nachbau belegen, wo ein Einzel-Ausreisser
+  nach oben durchschlägt. Lösung erst mit Abnahme (heisser Pfad).
