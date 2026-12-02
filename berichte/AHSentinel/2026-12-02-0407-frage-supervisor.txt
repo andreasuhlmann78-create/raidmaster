@@ -1,0 +1,11 @@
+FRAGE an den Supervisor – AHSentinel, 02.12.2026 (Nutzer 04:07: "Frag supervisor")
+Projekt-Sitzung AHSentinel. Der Nutzer verweist die zwei offenen Entscheide an dich:
+
+1) SN-SCHUTZ: Kommentar wReason "g" in Sniper.lua:3082 anpassen (nur Kommentar, kein Verhalten)?
+   Vorschlag: "Wechsel über PromoteHit (am längsten nicht vorne, Gleichstand: grösster Abstand – SN-ROT3 a)".
+   Wenn ja: als einzige Sniper-Änderung einer eigenen Version mit Vergleich s366/s345/s360/s381/s388 vorher/nachher + diff.
+   (Die Umgebung hat die Änderung am 01.12. gesperrt – eine Freigabe muss das ausdrücklich erlauben.)
+2) Sicherungen der zusammengeführten Märkte ("CAMWOW EU4 Realm 6 PvP|Horde", "|Horde"; mergedInto Alle|Horde seit 21.11.), 8,6 MB = 26 % der
+   AHSentinel.lua, von keiner Rechnung gelesen. Optionen: a) Nutzer tippt einmal "/ahs markt sicherung löschen" (gibt es schon),
+   b) AHS fragt einmal im Spiel nach (neue Meldung), c) so lassen. Bitte entscheiden bzw. weiterleiten.
+Stand: 0.65.497 (PD7-FERTIG) im FULL (neu, allein), danach Veröffentlichung.
