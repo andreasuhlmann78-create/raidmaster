@@ -1,15 +1,15 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-02 08:10 UTC
+Ausgewertet: 2026-12-02 09:18 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
 | AHSentinel | 02.12.2026 07:44 UTC | 0.65.500 | forever 1.60.1 (Interface 16001) | 67 | 1 | 3 | 0 | 0 |
-| BuffSentinel | 02.12.2026 07:34 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 248 | 0 | 11 | 16 | 3 |
+| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 3 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 9574 |
-| LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
+| LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 11 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 7 |
 | RaidMaster | 25.11.2026 13:44 UTC | 3.0.49 | forever 1.60.1 (Interface 16001) | 10 | 0 | 0 | 0 | 0 |
 | ThreatSentinel | 24.11.2026 18:41 UTC | 2.5.30 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 554 |
@@ -18,20 +18,20 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 351 | `testberichte/diagnose/AHSentinel/0.65.501-c0b2f0b48968.txt` |
-| BuffSentinel | 325 | `testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt` |
+| AHSentinel | 352 | `testberichte/diagnose/AHSentinel/0.65.503-8e3b6a9b753b.txt` |
+| BuffSentinel | 326 | `testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 106 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 439 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 327 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
-| ProfessionSentinel | 409 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 381 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GuildSentinel | 440 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 328 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
+| ProfessionSentinel | 410 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 382 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 454 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796189147-4bdb54.json` |
+| LevelPilot | 455 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796202193-51c580.json` |
 
 ## AHSentinel
 
@@ -156,34 +156,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [CLIENT] T135 J – Gegenprobe alter Client (anleitung: Classic Era oder TBC Anniversary: Proc im Kampf, Execute unter 20 %, Dispel im Kampf, Cooldown beim Pull – alles wie vorher; /bsen fehler 'Sperren: nein')
 - [FEHLER] T250 H – Eigene Rechenzeit je Bild der Testroutine (Last des Spiels nicht mitgezählt) (ergebnis: längste eigene Rechenzeit 66.5 ms (T295), Median der drei längsten 31.3 ms · höchstens 40 ms: nein · höchstens 2× Median: nein)
 
-**Testlauf 0.9.104 · forever 1.60.1 (Interface 16001) · 02.12.2026 07:34 UTC** – OK 248 · FEHLER 0 · übersprungen 11 · im Client prüfen 16 · Sandbox OK
-- [CLIENT] T14 B – Talente in Forever lesbar? (anleitung: talentsReadable=false mainSpec=0 – /dump BuffSentinel.talentsReadable, BuffSentinel.mainSpec – siehe T74)
-- [CLIENT] T270 B – Klick-Raster in Forever im Spiel (Entwicklermodus) (anleitung: Optionen > Anzeige > Klick-Raster zum Reinigen an. In der Gruppe: ein Mitglied hat Fluch/Gift/Krankheit/Magie, die du entfernen kannst – seinen Knopf mit der Maustaste aus dem Tooltip klicken, ausserhalb und im Kampf. Erwartet: Debuff weg, keine Meldung „Aktion blockiert“, kein Lua-Fehler, das…)
-- [CLIENT] T274 B – Buff-Zähler im Kampf im Spiel (Krieger, Schlachtruf) (anleitung: Krieger in WoW Forever: ausserhalb des Kampfs einmal Schlachtruf wirken (BuffSentinel misst die Dauer). Dann im Kampf Schlachtruf wirken und weiterkämpfen, bis er ausläuft (über 3 Min.). Erwartet: Schlachtruf bleibt in der Buffleiste mit Restzeit; Ton „Buff läuft ab (Zähler)“ + Leuchten ein…)
-- [CLIENT] T277 B – Abklingzeit-Messung im Spiel (Aktionsknöpfe, im und ausserhalb des Kampfs) (anleitung: WoW Forever: ausserhalb des Kampfs ein paar Zauber und einen Gegenstand mit Abklingzeit benutzen (z. B. Trank), dann einige Kämpfe mit Zaubern mit Abklingzeit. Danach /bsen protokoll: Zeilen aktionCD (im Kampf) und aktionCDaus (ausserhalb davor).)
-- [CLIENT] T279 B – Abklingzeit-Zahlen im Spiel (im und ausserhalb des Kampfs) (anleitung: WoW Forever: ausserhalb des Kampfs Zauber mit Abklingzeit einmal benutzen (BuffSentinel lernt die Dauer): Zahl mitten auf dem Knopf, letzte 5 s rot, nicht bei der globalen Abklingzeit, Anzahl unten rechts bleibt sichtbar. Dann im Kampf: Zahl nach jedem Zauber, auch auf einem zweiten Knopf mit demsel…)
-- [CLIENT] T288 B – Leuchten im Spiel + Messung Namensplaketten im Kampf (anleitung: Priester/Magier/Druide/Paladin in einer Gruppe: ausserhalb des Kampfs ein Mitspieler mit einem Debuff, den du entfernen kannst -> Knopf leuchtet (Farbe der Art). Im Kampf gegen Gegner mit Gift/Fluch/Krankheit: Blizzard-Option „Nur bannbare Schwächungszauber anzeigen“ an, befreundete Namensplake…)
-- [CLIENT] T284 B – Waffenwechsel im Spiel (im und ausserhalb des Kampfs) (anleitung: Z. B. Zweihänder anlegen, Rechtsklick auf Satz 1; Einhand + Schild anlegen, Rechtsklick auf Satz 2. Satz 1/2 ausserhalb und im Kampf links anklicken. Erwartet: Waffen wechseln, aktiver Satz hervorgehoben. Danach /bsen protokoll: Zeilen WAFFE (gewechselt, ms).)
-- [SKIP] T33 B – Debuffs reinigen (Testdaten) (grund: Forever/Retail: Debuffs im Kampf geschützt – keine Markierung im Kampf (Forever-Klick-Raster: T268))
-- [CLIENT] T46 B – Töne hören (anleitung: Optionen > Warntöne > Anhören je Zeile und 'Sounds testen' in der Anordnen-Leiste: alle 7 Töne hörbar)
-- [SKIP] T247 B – Händlerdaten im echten Spiel (grund: wartet auf Händler – passiert von selbst beim nächsten Händler-Besuch (Entwicklermodus, 7 Tage))
-- [SKIP] T80 D – Auren auf dem alten Weg (grund: kein UnitBuff – moderner Client)
-- [SKIP] T81 D – Zauber auf dem alten Weg (grund: kein UnitBuff – moderner Client)
-- [SKIP] T82 D – Zauberbuch auf dem alten Weg (grund: kein UnitBuff – moderner Client)
-- [SKIP] T83 D – Gegenstände auf dem alten Weg (grund: kein UnitBuff – moderner Client)
-- [SKIP] T84 D – Kampflog-Auslöser (grund: kein UnitBuff – moderner Client)
-- [SKIP] T85 D – Hauptbaum nur in Cata (grund: kein UnitBuff – moderner Client)
-- [SKIP] T87 D – Alter Kampfweg unverändert (grund: kein UnitBuff – moderner Client)
-- [SKIP] T86 D – Fraktion in Era (grund: nur Classic Era)
-- [CLIENT] T99 F – Nicht-deutscher Client (anleitung: einmal mit enUS-Client: Optionen öffnen, alle Seiten, Testmodus – Klassennamen aus LOCALIZED_CLASS_NAMES_MALE, Zauber in Client-Sprache, kein Fehler)
-- [SKIP] T103 G – Andere Addons des Nutzers (grund: BuffSentinel hat keine Schnittstelle zu anderen GoldSentinel-Addons)
-- [CLIENT] T104 G – Mehrere GoldSentinel-Addons gleichzeitig (anleitung: BuffSentinel mit RaidMaster, GuildSentinel, ThreatSentinel, ProfessionSentinel laden: /gsgame eine Zeile, /reload ohne Lua-Fehler, /bsen fehler 'keine Fehler')
-- [CLIENT] T106 H – RefreshGroup im Raid 40 (anleitung: im Raid /bsen testroutine leistung – Mittel < 5 ms)
-- [CLIENT] T129 J – Klicks nach /reload im Kampf (anleitung: im Kampf /reload, danach dorthin klicken, wo die Buttons waren: kein Zauber)
-- [CLIENT] T147 J – Diagnose-Protokoll im Spiel (anleitung: /bsen protokoll öffnet ein Fenster mit markierbarem Text; nach /reload liegt BuffSentinelDB.diagExport (beginnt mit GSDIAG1) in den SavedVariables)
-- [CLIENT] T133 J – Interface-Nummer im Client (anleitung: /dump select(4, GetBuildInfo()) – steht die Zahl in '## Interface' von BuffSentinel.toc? Addon nicht als 'veraltet')
-- [CLIENT] T134 J – Ablauf im Forever-Client (anleitung: Buff-Erinnerung vor dem Pull · im Kampf kein Lua-Fehler · /reload, Fehlerliste leer (/bsen testroutine kampf))
-- [CLIENT] T135 J – Gegenprobe alter Client (anleitung: Classic Era oder TBC Anniversary: Proc im Kampf, Execute unter 20 %, Dispel im Kampf, Cooldown beim Pull – alles wie vorher; /bsen fehler 'Sperren: nein')
+**Testlauf 0.9.104 · forever 1.60.1 (Interface 16001) · 02.12.2026 09:00 UTC** – OK 1 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
 
 **Fehler im Spiel (letzte 7 Tage)**
 - 1× `TestB`: Core.lua:2: Test zwei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
@@ -348,8 +321,8 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 **Testlauf 3.13.35 · forever 1.60.1 (Interface 16001) · 01.12.2026 12:41 UTC** – OK 11 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 12× `Fire PLAN_CHANGED`: attempt to yield across metamethod/C-call boundary – Version 3.13.13, 3.13.14 · forever 1.60.1 (Interface 16001) · zuletzt 25.11.2026 13:02 UTC
-- 3× `Testroutine`: Zeitlimit 1800 s – Version 3.13.13, 3.13.14 · forever 1.60.1 (Interface 16001) · zuletzt 25.11.2026 13:02 UTC
+- 7× `Fire PLAN_CHANGED`: attempt to yield across metamethod/C-call boundary – Version 3.13.14 · forever 1.60.1 (Interface 16001) · zuletzt 25.11.2026 13:02 UTC
+- 2× `Testroutine`: Zeitlimit 1800 s – Version 3.13.14 · forever 1.60.1 (Interface 16001) · zuletzt 25.11.2026 13:02 UTC
 - 2× `Testroutine`: Ausloggen während der Testroutine – Version 3.13.17, 3.13.31 · forever 1.60.1 (Interface 16001) · zuletzt 28.11.2026 04:08 UTC
 
 ## ProfessionSentinel

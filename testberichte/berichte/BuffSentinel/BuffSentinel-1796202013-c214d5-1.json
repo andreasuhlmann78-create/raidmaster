@@ -1,0 +1,39 @@
+{
+ "addon": "BuffSentinel",
+ "counts": {
+  "client": 0,
+  "fehler": 0,
+  "ok": 1,
+  "uebersprungen": 0
+ },
+ "dur_ms": 1,
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [],
+ "f": 1,
+ "id": "BuffSentinel-1796202013-c214d5-1",
+ "kind": "test",
+ "nachgeholt": "nachgeholt zum Lauf von Version 0.9.104 vom 02.12.2026 08:34",
+ "results": [
+  {
+   "bereich": "B",
+   "ergebnis": "31 Waren, Quelle C_MerchantFrame, Item-IDs gelesen 31 von 31, falsche Werte bei: -, Plan ohne Fehler: ja",
+   "id": "T247",
+   "ms": "0.5",
+   "name": "Händlerdaten im echten Spiel",
+   "status": "OK"
+  }
+ ],
+ "time": 1796202013,
+ "version": "0.9.104"
+}
