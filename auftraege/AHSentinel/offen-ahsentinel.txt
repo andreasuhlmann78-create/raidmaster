@@ -9665,3 +9665,19 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   deines Berichts (vollscan:boden, AUCTION_POSTED, AH-KALT).
   SPIELTEST für den Nutzer (0.65.509): TT-REZEPT – Berufsfenster öffnen, ein paar Sekunden warten, Maus über ein herstellbares Item (Prüfliste
   zeigt dann "gemerkte Rezepte n>0"). VOLLSCAN-2X bleibt bis PS-SCAN1 rot, muss aber jetzt "davon ProfessionSentinel … (du musst nichts tun)" zeigen.
+
+>>> ENTSCHEID NUTZER 02.12. 17:47: "Wie gestern … er soll wieder durcharbeiten!"
+    AHS arbeitet OHNE PAUSE weiter bis 03.12. 06:15 (wie 01.12. 17:21). Kein Stillstand über 30 Min. (Direktive "nicht warten"), eigenen Wecker
+    stellen (Bash "sleep 900" im Hintergrund, siehe hinweis-interner-wecker). SN-SCHUTZ verschärft gilt weiter (höchstens eine Sniper-Änderung je
+    Version, allein, nur mit Freigabe; im Zweifel nicht bauen). CURSEFORGE 18:00 HEUTE: NICHTS NEUES – bleibt 0.65.486 (Lesart Supervisor: 0.65.509
+    ist im Spiel noch nicht geprüft, 510–512 noch nicht abgenommen; neue CF-Datei erst mit der Abnahme-Runde 0.66.0). Discord wie immer sofort.
+    Reihenfolge:
+      1. Ergebnis der Prüfung 0.65.510/511/512 (kommt heute Abend in diese Datei) – Befunde daraus zuerst.
+      2. AHS-REMEMBER1 Schritt 2 NICHT auf die Spielzeile warten: Cr:Remember als Arbeit in Portionen (A:Job, A:PCall, kein Bild > 8 ms) im Nachbau
+         mit 500 Rezepten belegen; die Messzeile BERUF-MERKEN bleibt, damit das Spiel es bestätigt. Gegenprobe Vorversion.
+      3. Rest aus Bericht 0.65.509 Punkt 3, soweit nicht in 510 erledigt (vollscan:boden ≤ 50 ms, AUCTION_POSTED, AH-KALT Verkaufen) – je Messung
+         im Nachbau mit Spieldaten (lap1204), Ursache belegt.
+      4. Masterplan: Inventur (wie 30.11. 16:20) und Abnahme-Runde 0.66.0 VORBEREITEN (Liste der Spieltests für den Nutzer, Prüfliste vollständig) –
+         NICHT veröffentlichen ohne Abnahme.
+      5. Rest-NIEDRIG aus dieser Datei.
+    Jede Version wie heute (Bericht, md5, Gegenprobe, FULL allein, stand-aktuell.md). Supervisor prüft etwa alle 30 Min. bis 06:15.
