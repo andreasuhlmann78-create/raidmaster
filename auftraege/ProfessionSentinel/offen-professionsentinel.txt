@@ -1253,3 +1253,9 @@ PS-TQ1-b MITTEL (Leistung, im Code gefunden): MK.CheckDisenchanted läuft über 
     Hinweis an PS (Montag): "Gewinn: −5s24c / Stück" kommt aus AHSentinel (Tooltip.lua:1215), nicht aus PS – nichts zu tun.
     IM SPIEL (Montag): Lehrer Schneiderei öffnen -> Magiestoffballen "bei keinem besuchten Lehrer (1 besucht)", Plan ohne Magiestoffballen;
     Plan-Kopf "Noch zu kaufen"; Lohnt bis mit Weg; Post mit mehreren Briefen -> "ledger (gebündelt n)"; Berufsfenster -> "TEIL …".
+
+>>> BEFUND PS-SCAN1 (MITTEL, Supervisor 02.12. 10:40, aus AHS-Testroutine 0.65.503 im Spiel 10:30, WoW Forever):
+  "langsamster Abonnent der Schnittstelle: ProfessionSentinel/PriceSource.lua:795 (scan) 32,2 ms, +1607 KB". In den Läufen 06:26–08:44 waren es
+  0,1–0,2 ms (+5–7 KB). Ein Empfänger des AHS-Ereignisses "scan" läuft also 32 ms am Stück in einem Bild (Ziel ≤ 8 ms je Bild).
+  AUFTRAG: Stelle PriceSource.lua:795 belegen (was wird nach einem Scan neu gerechnet, warum diesmal 32 ms/1,6 MB – z. B. Neuaufbau aller Rezeptpreise
+  nach Vollscan?), Arbeit in Portionen/Hintergrund verlegen, Nachbau mit Gegenprobe. Kopie des Berichts: berichte/Supervisor/2026-12-02-1030-ahs-testroutine-0.65.503.txt.

@@ -9505,3 +9505,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   res.old gesetzt -> kein Vergleich, kein Hit. Die Anleitung sagt davon nichts. AUFTRAG: entweder Anleitung "vorher Markt scannen (Scan jünger
   als 30 Min.)" ODER Hit an how=="craft" unabhängig vom Alter (Beleg: Rezept-Kosten wurden genommen). Chat-Liste/Fenstertext gleich anpassen.
   Dazu HINWEIS NIEDRIG aus 09:05 bleibt: TT-REZEPT-Text erst nach P:On() bauen.
+
+>>> SPIELTEST 0.65.503 Testroutine (Nutzer 02.12. 10:30, Kopie berichte/Supervisor/2026-12-02-1030-ahs-testroutine-0.65.503.txt): OK 62 · FEHLER 1 (T126 H) · SKIP 7.
+  GUT (0.65.503 im Spiel bestätigt): Händler-Rechnung jetzt immer in Aufgabe ("cache:today:10 … 9 abgegeben, 0 ohne Erlaubnis"); forecast-eval und
+  act:report nicht mehr über der Grenze. Vollscan Nachlauf 58 ms (vorher 123). SK1-h, SK1-a, SK1-c, SK1-o stimmig. PD7 21713 Items -> 9900 KB.
+  BEFUND AHS-T126j (MITTEL): neue Spitzen "ui:chartlist 12,3 ms (Schritt 11,0 ms bis Names.lua:240, +58 KB)" und "ui:overview-movers 10,9 ms (kein
+  Schritt über 2 ms)". Names.lua:240 = Pause nur alle PAUSE_EVERY Namen im gmatch über den Namens-Blob -> im Spiel 11 ms zwischen zwei Pausen;
+  PAUSE_EVERY verkleinern oder nach Zeit pausieren. overview-movers: viele kleine Schritte, Bild > 8 ms -> wie act:report auf blockierte Pausen
+  (pcall-Hülle) prüfen. Nachbau mit SV, Gegenprobe.
+  BEOBACHTUNG Ketten: "0 mit Gewinn ≥ 20 % · nicht gezeigt: Daten fehlen 23 … gerechnet 10:30" – direkt nach dem Laden (READY + 20 s, Items noch
+  nicht geladen); laut Code folgt eine Neuberechnung. Bitte belegen, dass die Neuberechnung im Spiel kommt (Zeile im Protokoll), sonst zeigt die
+  Kette bis zur nächsten Rechnung nichts.
+  HINWEIS: Markt-Reiter-Zeilen jetzt "Mein Lager - · Flippen - …" (0.65.503 noCompute) – im Bericht dazuschreiben "noch nicht gerechnet", damit
+  "-" nicht wie ein Fehler aussieht.
+  FREMD: "langsamster Abonnent der Schnittstelle: ProfessionSentinel/PriceSource.lua:795 (scan) 32,2 ms, +1607 KB" (vorher 0,1–0,2 ms) – an
+  ProfessionSentinel weitergeleitet (PS-SCAN1).
