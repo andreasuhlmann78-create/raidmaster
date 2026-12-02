@@ -1,0 +1,44 @@
+AHSentinel 0.65.500 – AHS-T126h (Aufrufer/Wandzeit, hist:flat, Heute-Fenster) + AHS-KETTE-MOND – umgesetzt, zur Prüfung
+Zeit 08:17 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua gleich wie 0.65.499 (cmp).
+Geänderte Dateien gegen 0.65.499: AHAnalyzerPro.lua (VendorDeals-Messung, A:CallerText, HistFlatAll + Aufgabe hist:flat, A.version), Ketten.lua
+(Plausibilität), UI_Overview.lua (Fenster "Heute tun"), TestRoutine.lua (Berichtszeile "T126 Aufgaben über der Grenze"), TOC, CHANGELOG EN/DE.
+
+A) AHS-T126h
+ (1) Aufrufer: A:VendorDeals erkennt, ob es in einer Aufgabe läuft (Coroutine UND yieldOK). Sonst bzw. bei der ersten Pause ohne Erlaubnis
+     wird die Aufrufer-Kette (bis 4 × Datei:Zeile, debugstack/traceback) festgehalten: "Aufrufer …". Text: "(Aufgabe X)" / "(in Aufgabe X
+     ohne Erlaubnis zum Abgeben)" / "(synchron, keine Aufgabe)". BELEG für den Messfehler im alten Text: der Aufgabenname war bei einem
+     synchronen Aufruf der zuletzt gelaufene (A.currentJob bleibt stehen) – Gegenprobe 0.65.499 zeigt "(ledger:index)" für einen direkten
+     Aufruf. "(cache:today:10)" in der Zeile "zuletzt" 07:30 war also NICHT sicher diese Aufgabe.
+ (2) Synchrone Wege: im Code einziger Spiel-Weg ohne Aufgabe = altes Fenster "Heute tun" (UI:ShowTodayWindow, A:CachedValue synchron beim
+     ersten Mal und bei "Aktualisieren") -> jetzt async (Hintergrund, letzter Stand sofort, CACHE_UPDATED zeichnet neu, "Wird berechnet ...").
+     Das Fenster wird zurzeit von keinem Knopf geöffnet (UI:ShowToday öffnet Markt > Heute, schon async). Weitere direkte Aufrufe stehen nur
+     in Prüfungen der Testroutine (T184/T245/T…: A:VendorFlipOffers mit Ersatz-Daten). Wer die 8'129 Pausen im Spiel rief, zeigt die neue
+     Aufrufer-Angabe beim nächsten Lauf (Verdacht, zu messen: eine Prüfung der Testroutine mit vollen Daten).
+ (3) Zeit: "Wandzeit x ms in n Bildern, eigene Rechenzeit y ms" (eigene = Wandzeit ohne die Zeit zwischen Abgabe und Fortsetzen).
+ hist:flat (T126 9 ms) – URSACHE BELEGT: Nachbau SV 12:04: 7'630 Einträge, alle schon flach -> 0 Pausen, 3,0 ms in EINEM Bild (Spiel ~3× langsamer
+     = 9 ms). Die Pause stand nur nach einem Flachmachen; ausserdem rief die Aufgabe über pcall (C-Grenze, Lehre AHSTATE2-B). Jetzt Pause je
+     Eintrag, A:PCall.
+ act:report:all 11 / today 10 ms: Nachbau mit SV: 656 Pausen, alle Schritte < 0,1 ms, ganzer Bericht 4,1/4,2 ms in 1 Bild; mit Budget 0,3 ms
+     14–15 Abgaben, längstes Bild 0,7 ms (auch beide Berichte zugleich). Stelle im Spiel NICHT belegt – die T126-Zeile war nach 300 Zeichen
+     gekürzt. Neu: Zeile "T126 Aufgaben über der Grenze: …" im Bericht (alle Aufgaben, längster Schritt, Stelle, Speicher, ungekürzt).
+B) AHS-KETTE-MOND – Quelle belegt: Produktwert der Kette = Cr:EvalRecipe -> Cr:UnitPrice -> A:RealPrice -> A:PriceInfo: im Scan vorhanden ->
+   value = günstigstes Angebot (nur ein Schutz nach UNTEN, OUTLIER_LOW 0,1×). Rechnung: 2'073 × 0,95 (AH-Anteil) = 1'969 = "Wert 1969" -> das
+   einzige Angebot lag bei ~2'073 (18,5× Marktwert 112). Nachbau SV 12:04 für 279972: current 122, Median 110, RealValue 115 (= Wert 113 am
+   06:26). Änderung NUR in den Ketten (nicht in A:PriceInfo – heisser Pfad, alle Anzeigen): Verkaufswert je Stück > OUTLIER_HIGH (3×)
+   Marktwert -> "Mondpreis", nicht empfohlen; dazu dieselbe Regel wie Profit (A:IsAbsurdProfit ≥ 1000 %, A:IsOddPrice) -> "unglaubwürdig".
+   Beides nur gezählt (Testbericht "nicht gezeigt: …"). Hinweis: Ketten mit echtem Gewinn ≥ 1000 % fallen damit ebenfalls weg (wie im
+   Profit-Reiter). Entzaubern-Weg unverändert.
+TESTS
+ - s431_t126h_synchron_histflat (neu, 14/14): synchron -> "synchron, keine Aufgabe" + "Aufrufer …lua:n", Wandzeit/eigene Rechenzeit; in Aufgabe
+   "(Aufgabe t126h)" ohne Aufrufer; hist:flat je Eintrag eine Pause und echte Abgaben; Fenster Heute tun nie synchron. Gegenprobe 0.65.499: FAIL 7.
+ - s432_kette_mondpreis (neu, 7/7): Mondpreis 2072 bei Marktwert 112 -> nicht empfohlen, gezählt; normal 122 -> empfohlen; 950 aus 50
+   (1800 %) -> unglaubwürdig. Gegenprobe 0.65.499: FAIL 4.
+ - s430 11/11, s43 15/15, s1 18/18, s224 23/23, s429 8/8, s272 28/28, s42 8/8.
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 552, FEHLGESCHLAGEN 0 (Einzeltests vorher)
+   addon_check AHSentinel-0.65.500.zip: OK, kein FEHLER
+   md5 AHSentinel-0.65.500.zip: 32126b8e52051facf9ac31c30068c0ed
+OFFEN (Reihenfolge): AHS-PL-AUTO (HOCH), VS-BLEIB1 a) (freigegeben 07:35), AHS-PROT-FILTER. Im Spiel: Zeilen "Händler-Rechnung …" (Aufrufer) und
+"T126 Aufgaben über der Grenze" aus der nächsten Testroutine.
