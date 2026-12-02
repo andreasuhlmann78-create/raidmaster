@@ -9373,3 +9373,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   AHAnalyzerPro.lua nur A.version. addon_check OK. SN-SCHUTZ-Referenz bleibt verhaltensgleich 0.65.476.
 
 >>> AHS-PD7-BILD (Supervisor 02.12. 05:35): Begründung 05:21 angenommen – keine Code-Änderung. 97 Läufe, 95 ≤ 9,1 ms, Ausreisser mit +2,2–2,6 MB im selben Bild (Verdacht Tabellen-Vergrösserung, zu messen), nicht die Pack-Arbeit (0,03 ms je Item). Im Spiel beobachten (LANGSAM pd7:prepare mit Speicher-Sprung); nur bei Ruckeln im Spiel wieder aufnehmen.
+
+>>> MT-Prüfung 02.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:39) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-02-0544-markt-tabellen.txt. Tests 20/20, 22/22, 6/6; neue Fassung lädt (lupa), 11 232 Bytes,
+    keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 49 Zellen, p 0..1, n >= 30 – ok. Fallzahlen weiter unter 16.11. (dieselben 7 Zellen wie 01.12.):
+    Entzaubern 2:4:a 1279 -> 825, 2:1:a 750 -> 600; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9, bis 0.8 425 -> 293; Verkauf de:1 11 -> 2, de:5 34 -> 21.
+    Gegen 01.12. keine fallende Fallzahl (2:7:a 14 -> 15, sonst gleich). Wellen-Zustände gleich (5-25 offen, übrige durch); Indizes 5-25 1.002 -> 1.357,
+    26-35 1.043 -> 0.858, 36-45 0.986 -> 0.859, 46-55 1.049 -> 1.013, 56-60 1.070 -> 0.952.
+    BEFUND MT-02a (Speicher, Fortsetzung MT-30b/MT-01a): ohne Auslagerung rc 137 (8 GB, kein Swap). Mit 10-GB-Auslagerungsdatei: 30 Dateien rc 0 (57 s),
+      26 eindeutige rc 0 (46 s), Ergebnis byte-gleich bis auf "erstellt". Nur Befund (Werkzeug addon-check/marktanalyse, Zuständigkeit Supervisor).
+    KERN-ABGLEICH 02.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (Laptop, JD5SLR5, M6UO3AL – je Konto der neueste Stand) – kein Befund.
