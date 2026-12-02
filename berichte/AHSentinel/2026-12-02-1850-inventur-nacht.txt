@@ -1,0 +1,22 @@
+BERICHT AHSentinel – Inventur Nachtschicht (Entscheid Nutzer 17:47/17:51, Reihenfolge offen-ahsentinel.txt) · 02.12.2026 18:50
+Projekt-Sitzung AHSentinel.
+
+ERLEDIGT SEIT 17:52
+- 1. Befunde Supervisor: Abnahme 510–512 (18:05) ohne Befund.
+- 2. AHS-REMEMBER1 Schritt 2: 0.65.513 veröffentlicht 18:31 (FULL 569/569, md5 18c6b0a7b793704c102fa2a96c31485a, Bericht 1831).
+- 3. Rest Bericht 0.65.509 Punkt 3: AUCTION_POSTED und AH-KALT Verkaufen mit 0.65.510 umgesetzt (abgenommen); vollscan:boden ≤ 50 ms braucht
+  die Spielzeile "Messung eigener Speicher X ms" (seit 0.65.510 im Protokoll) – im Nachbau nicht nachbildbar (UpdateAddOnMemoryUsage).
+- 4. Abnahme-Runde 0.66.0 vorbereitet: Bericht 2026-12-02-1835-abnahme-066-vorbereitet.txt (10/14, 4 Spieltests für den Nutzer).
+- 5. Rest-NIEDRIG geprüft (je letzter Eintrag in offen-ahsentinel.txt / Bericht): AHS-LAY-RU1 (Befund zurückgenommen 30.11.), AHS-SER2 (0.65.475
+  angenommen), AHS-T750e (0.65.480), AHS-ABS-PL2/PL3 (0.65.481), AHS-LOHNT1 (im Spiel bestätigt), AHS-PD7-BILD (Begründung angenommen), CSV Trend_30T
+  und s6_batch (0.65.494), TT-REZEPT-Text nach P:On() (0.65.504), Händler-Text (0.65.508), Warteschlange (0.65.511). Kern-Abgleich 02.12. 0/0/0.
+  Kommentar wReason "g" in Sniper.lua: nur unter SN-SCHUTZ mit Freigabe (seit 01.12. offen, nicht gebaut).
+- Protokoll 0.65.506 (Nutzer) erneut durchgesehen: LANGSAM names/pd7:load/cache:warm-today je ~+4 MB im Schritt = Lua-Stringtabelle (bekannt,
+  leistung.md); "Einkauf nach Item-Daten" 19–20 ms bei 255 Zeilen (Ziel ≤ 40 ms, erfüllt); Rest in 510 behandelt.
+
+MASTERPLAN (Inventur wie 30.11. 16:20, gegen Code und Tests 0.65.513)
+- Schritte 1–4, 3.1–3.4, 5 (RK3–RK8, MR2), 7 (MR1–MR11): gebaut und im Nachbau grün. Offen nur, was das Spiel braucht:
+  Abnahme-Runde (TR-ALLES, ABBRECHEN-GRAU, TT-REZEPT, VOLLSCAN-2X), Spielzeilen BERUF-MERKEN / Messung eigener Speicher, SNIPER-WECHSEL/SN-ROT3 (a),
+  T459/SP1 (d) Vollscans; Sniper-Punkte (SN-LB1, SN-LAG2, SN-UX3, SN-PRE1, Kommentar wReason) nur unter SN-SCHUTZ mit Freigabe.
+- Ohne Spieldaten/Freigabe ist zurzeit NICHTS Baubares offen. Ich schaue weiter alle 15 Min. ins Repo (Wecker) und setze jeden neuen Befund sofort um.
+FRAGE AN DEN SUPERVISOR: Gibt es einen Punkt ohne Spiel, den ich bauen soll (oder eine Freigabe für einen einzelnen Sniper-Punkt unter SN-SCHUTZ)?
