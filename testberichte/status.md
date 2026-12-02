@@ -1,12 +1,12 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-02 05:41 UTC
+Ausgewertet: 2026-12-02 06:03 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 01.12.2026 16:08 UTC | 0.65.486 | forever 1.60.1 (Interface 16001) | 7 | 0 | 1 | 0 | 0 |
+| AHSentinel | 02.12.2026 05:26 UTC | 0.65.498 | forever 1.60.1 (Interface 16001) | 67 | 1 | 3 | 0 | 0 |
 | BuffSentinel | 01.12.2026 15:44 UTC | 0.9.101 | forever 1.60.1 (Interface 16001) | 242 | 3 | 11 | 16 | 3 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 9574 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 17 |
@@ -18,14 +18,14 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 346 | `testberichte/diagnose/AHSentinel/0.65.498-10533a6fad8d.txt` |
-| BuffSentinel | 320 | `testberichte/diagnose/BuffSentinel/0.9.102-d30a2d3fdc58.txt` |
+| AHSentinel | 347 | `testberichte/diagnose/AHSentinel/0.65.498-10533a6fad8d.txt` |
+| BuffSentinel | 321 | `testberichte/diagnose/BuffSentinel/0.9.102-d30a2d3fdc58.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 106 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 434 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 322 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
-| ProfessionSentinel | 404 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 376 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GuildSentinel | 435 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 323 | `testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt` |
+| ProfessionSentinel | 405 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 377 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
@@ -34,12 +34,6 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | LevelPilot | 454 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796189147-4bdb54.json` |
 
 ## AHSentinel
-
-**Testlauf 0.65.479 · forever 1.60.1 (Interface 16001) · 01.12.2026 10:06 UTC** – OK 67 · FEHLER 1 · übersprungen 3 · im Client prüfen 0 · Sandbox OK
-- [SKIP] T36 B – Handel (simuliert): Gebot (grund: Waren haben keine Gebote)
-- [SKIP] T27 B – Einbindung ins Auktionshaus (grund: Einbindung in den Optionen aus)
-- [FEHLER] T126 H – Scan-Auswertung in Portionen (ergebnis: mittlere der 3 längsten Portionen 9.4 ms (längste ohne Bereinigung 10.9 ms, höchstens 16) · act:report:all 11 ms (Schritt 3.5 ms bis Activity.lua:384, +72 KB), act:report:today 9 ms (Schritt 2.6 ms bis Activity.lua:384, +63 KB) in 552 Frames · über 8 ms: 2, davon mit Speicherbereinigung 0 · B… | erwartet: <= 8 ms, längste <= 16 ms)
-- [SKIP] T98 D – Server-Wege altes AH (grund: nur im alten Client (Classic Era, TBC))
 
 **Testlauf 0.65.480 · forever 1.60.1 (Interface 16001) · 01.12.2026 10:41 UTC** – OK 6 · FEHLER 1 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
 - [FEHLER] T750 U – UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht… (ergebnis: 15 Befunde · dazu 101 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 168 von 168 Ansichten) · je Art: abgeschnitten 15 · gekürzt (Tooltip) 101 · je Ansicht: Fenster > Preisverlauf: 20 · Markt > Markt > Flippen: 20 · Verkaufen > Einstellen: 12 ·… | erwartet: 0 Befunde · geprüft m von m)
@@ -50,6 +44,12 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 **Testlauf 0.65.486 · forever 1.60.1 (Interface 16001) · 01.12.2026 16:08 UTC** – OK 7 · FEHLER 0 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
 - [SKIP] T750b U – UI-CLEAN1 Ansichten mit Spielzustand (grund: Beste Rezepte / Gewinn am Berufsfenster: übersprungen – ProfessionSentinel zeigt die Liste (Entscheid 15.11.))
+
+**Testlauf 0.65.498 · forever 1.60.1 (Interface 16001) · 02.12.2026 05:26 UTC** – OK 67 · FEHLER 1 · übersprungen 3 · im Client prüfen 0 · Sandbox OK
+- [SKIP] T36 B – Handel (simuliert): Gebot (grund: Waren haben keine Gebote)
+- [SKIP] T27 B – Einbindung ins Auktionshaus (grund: Einbindung in den Optionen aus)
+- [FEHLER] T126 H – Scan-Auswertung in Portionen (ergebnis: mittlere der 3 längsten Portionen 20.1 ms (längste ohne Bereinigung 35.3 ms, höchstens 16) · scan 35 ms (Schritt 33.1 ms bis AHAnalyzerPro.lua:5516, +1112 KB), cache:profit:vendor:20:0 20 ms (Schritt 14.9 ms bis UI_Profit.lua:464, +586 KB), cache:today:10 19 ms (Schritt 17.3 ms bis Comfort.lua:8… | erwartet: <= 8 ms, längste <= 16 ms)
+- [SKIP] T98 D – Server-Wege altes AH (grund: nur im alten Client (Classic Era, TBC))
 
 ## BuffSentinel
 
