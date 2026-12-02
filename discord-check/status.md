@@ -1,8 +1,8 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-02T13:47:27Z (Commit bb67622), Server: Alpine Vanguard
+Geprüft: 2026-12-02T14:37:33Z (Commit 6689700), Server: Alpine Vanguard
 
-**Ergebnis: ✅ alles im Discord**
+**Ergebnis: ⏳ alles da oder unterwegs (Bot hat noch nicht abgeholt)**
 
 Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.
 
@@ -10,7 +10,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ✅ ok | AHSentinel | 0.65.486 | #ahsentinel | 2026-12-01 17:08 UTC | 20 Std. |
+| ✅ ok | AHSentinel | 0.65.486 | #ahsentinel | 2026-12-01 17:08 UTC | 21 Std. |
 | ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 3 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
@@ -19,11 +19,11 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 9 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 23 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.509.md | #ahsentinel | 100 % | 35 Min. |
+| ⏳ wartet | ahsentinel__ahsentinel-0.65.510.md | #ahsentinel | 22 % | 14 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 28 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.1.md | #barrow-taktik | 100 % | 28 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 28 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.104.md | #buffsentinel | 100 % | 6 Std. |
+| ✅ ok | buffsentinel__buffsentinel-0.9.104.md | #buffsentinel | 100 % | 7 Std. |
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 20 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.66.md | #guildsentinel | 100 % | 5 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.1.md | #hyjal-taktik | 100 % | 28 Tage |
@@ -38,6 +38,13 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 3 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 29 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.34.md | #threatsentinel | 100 % | 3 Tage |
+
+**announce/ahsentinel__ahsentinel-0.65.510.md** – fehlt im Discord:
+- `## AHSentinel 0.65.510`
+- `- Weniger Ruckeln beim Einstellen: nach "Einstellen" wird der Verkaufen-Reiter höchstens einmal je Bild neu gezeichnet (vorher bis zu 4× im selben Bild).`
+- `- Weniger Ruckeln beim Öffnen des AH: Reiter mit Tabellen (Verkaufen, Einkauf …) werden beim ersten Öffnen in kleineren Stücken aufgebaut, wenn ein Bild sonst z`
+- `- Weniger Ruckeln nach dem Vollscan (nur Entwickler/Prüfliste): die Auswertung der Speicher-Messung läuft in einem eigenen Bild; das Protokoll nennt jetzt alle `
+- `- Less stutter when posting: after "Post" the Sell tab is redrawn at most once per frame (before up to 4× in the same frame).`
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
