@@ -1,0 +1,12 @@
+AHS AH-STATE vor dem Vorbau (Nacht-Hinweis 2, Punkt 1; Hinweis NIEDRIG "AH-STATE 16,8 ms vor Vorbau") – gemessen, keine Änderung nötig – zur Prüfung
+Projekt-Sitzung AHSentinel, 02.12.2026.
+
+1) Herkunft: Ingametest 0.65.475 (01.12. 07:50) "AH 1 s nach /reload geöffnet, vorgebaut: nein -> AH-STATE 16,8 ms" und 0.65.480 (11:32) 27,2 ms
+   "Fenster 25,9 · Reiter aufbauen/umhängen (buy) 15,3 · füllen 4,4 · Lücke in Show 4,6" -> das war der kalte Fall, inzwischen AHSTATE1 (0.65.491,
+   drei Bilder) und AHSTATE2-B (0.65.496, Einkauf in Bildern mit echten Abgaben).
+2) Messung 0.65.496, Nachbau mit Spieldaten 12:04, UI_REAL (dbg_ahkalt), AH direkt nach dem Laden geöffnet (vorgebaut: nein):
+   - Reiter Einkauf: AH-STATE gesamt 0,3 ms (Kern/Reiter 0,2); AH-KALT: Fenster 1,0 · Reiter in 2 Bildern, längstes Bild 5,5 ms · Anzeigen 3,1 ms.
+   - Reiter Übersicht: AH-STATE 0,2 ms; Fenster 1,1 · 1 Bild 1,9 ms · Anzeigen 2,3 ms.
+   - Alle übrigen Reiter (Messung 23:10): bauen 2,5–7,1 ms in einem Bild.
+   -> Kein Bild über 12 ms; der Empfänger AH_STATE selbst ist 0,2–0,3 ms. Keine weitere Teilung nötig. Abgaben im Einkauf gezählt (s427/s428).
+3) Im Spiel zu bestätigen: Spieltest-Liste Schritt 1 (AH-KALT, kein LANGSAM von AH_STATE).
