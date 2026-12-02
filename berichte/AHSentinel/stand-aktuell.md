@@ -1,28 +1,31 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 10:31 · Version 0.65.504 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 11:39 · Version 0.65.505 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.504 (= /tmp/claude-0/ahs504).
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.505 (= /tmp/claude-0/ahs505).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.504: 559/559 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.505: 560/560 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
 - Teilen in Bildern: nur über A:PCall (nie pcall darüber), Abgaben zählen (A:Pause gibt true) – Lehre aus 0.65.495.
 
 ## Gerade in Arbeit
-- 0.65.504 = AHS-PL-TTREZ (TT-REZEPT auch bei „Scan alt“, Text erst nach P:On). 0.65.501–0.65.503 angenommen (bis 10:15).
-- AHS-PREIS-HOCH1: Bericht 09:4x liegt (Vorschlag a/b), Entscheid offen.
+- 0.65.505 = PL-TEUER (POST-WS/POST-TEUER nach V1, ohne Einstellen), PL-HAENDLER-Text, PL-TTREZ2-Diagnose. Zur Prüfung: 0.65.504/505.
+- AHS-POST-MIN1 (HOCH): Ursache belegt (zwei Rechnungen Se:SuggestRaw2), Frage a/b/c an den Supervisor (Nutzer 11:07 "frag supervisor");
+  Seller.lua = SN-SCHUTZ -> eigene Version nach Antwort/Freigabe.
+- AHS-PREIS-HOCH1: Entscheid offen.
 
 ## Nächste Schritte (Reihenfolge)
-1. AHS-PREIS-HOCH1: Entscheid zu Vorschlag a)/b) abwarten (Bericht liegt).
-2. Nach Spiel-Messung: T126 (neue Zeile), Nachlauf-Lücke (VOLLSCAN-Block im Protokoll), VOLLSCAN-2X eigener Speicher.
-3. Abnahme-Runde (Prüfliste selbst abhakend) -> 0.66.0 (Entwurf /tmp/claude-0/rel/066/).
+1. POST-MIN1 nach Antwort Supervisor: EINE Rechnung in Se:SuggestRaw2 (eigene Version, Freigabe Seller.lua), Test 22/15 + Gegenprobe.
+2. PL-TTREZ2: Diagnosezeile TT-REZEPT aus dem Spiel abwarten -> gezielt beheben.
+3. PREIS-HOCH1 nach Entscheid. 4. Spiel-Messungen T126/Nachlauf. 5. Abnahme-Runde -> 0.66.0.
 
 ## Offen beim Nutzer
+- Leinenstoff-Auktion 50g (Test 10:42) in „Meine Auktionen“ abbrechen; TT-REZEPT-Diagnosezeile schicken.
 - Spieltest (Liste oben), Sniper 3 Ziele (SNIPER-VORNE/SNIPER-WECHSEL), Grösse AHSentinel.lua nach dem Ausloggen nennen.
 - Markt-Sicherungen (8,6 MB): bleiben (Entscheid 04:40); SV-GROESSE1 6a ruht bis neuer Entscheid. Nichts löschen, keine Lösch-Meldung.
 - CF-Antworten (bezogen auf CF 0.65.486): Supervisor postet; Satz "now available as option" (TT7b, 0.65.489) nur mit Freigabe.

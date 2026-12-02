@@ -1,0 +1,28 @@
+AHSentinel 0.65.505 – AHS-PL-TEUER (POST-WS/POST-TEUER nach V1) + AHS-PL-HAENDLER (Text) + AHS-PL-TTREZ2 (Diagnose) – umgesetzt, zur Prüfung
+Zeit 11:39 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: berührt NEIN. Seller.lua/Sniper/UI_Sniper/Watcher/UI_Watcher/Buy gleich wie 0.65.504 (cmp). Erkennen in UI_Sell.lua (nicht geschützt).
+Geänderte Dateien: Pruefliste.lua (Texte), UI_Sell.lua (POST-WS/POST-TEUER erkennen), Tooltip.lua (TT-REZEPT-Diagnose), Version/TOC/CHANGELOG.
+A) AHS-PL-TEUER (HOCH): POST-WS und POST-TEUER verlangten noch das Fenster "Warnschutz" (seit V1 21.11. abgeschafft) – nie erfüllbar, verleiteten zu
+   echten Auktionen. NEU nach V1, OHNE echtes Einstellen:
+   - POST-WS "Zu billig: Warnung vor dem Einstellen": 1c tippen, Enter -> Schlachtzugswarnung „Stopp – tiefer als alle anderen Angebote!“ (rote Zeile),
+     kein Fenster; erkannt in UI_Sell UpdateSummary dort, wo die Warnung (nicht beim Tippen) ausgelöst wird -> erledigt mit Beleg (Preis, Item).
+   - POST-TEUER "Zu teuer: Hinweis und Vorschlag": 50g tippen, Enter -> orange „Viel zu teuer – verkauft sich bei …“; „Vorschlag“ setzt den Preis
+     zurück -> erledigt ("Hinweis bei 50g gezeigt, Vorschlag setzte x"); ist der Vorschlag selbst „viel zu teuer“ -> Fehler (erkannt). Bewusst trotz
+     Hinweis eingestellt (V1 erlaubt) -> ebenfalls erledigt mit Beleg. Anleitung: "NICHT Einstellen".
+   - Chat-Liste (TODO_SHORT) gleich angepasst. Fenstertexte nachgerechnet: ≤ 9 Zeilen (T880-Regel), "Wo:"/Schritte/Kosten.
+   - Rest beim Nutzer (aus 10:42): Leinenstoff 50g in „Meine Auktionen“ abbrechen.
+B) AHS-PL-HAENDLER (NIEDRIG): HAENDLER-GOLD-Text: "Ist LevelPilot an: vorher /lp grau (Autoverkauf aus), AHS-Option „Knopf beim Händler“ an …
+   danach /lp grau wieder an" (Fenster + Chat-Liste). (Punkt ist inzwischen erledigt, 10:56.)
+C) AHS-PL-TTREZ2 (MITTEL): Diagnosezeile TT-REZEPT (nur Entwicklermodus, je Item einmal je Sitzung), wenn im offenen Berufsfenster (Cr.tsOpen oder
+   Cr.kind) NICHT mit Herstellkosten gerechnet wurde: Vergleich (scan/vendor/list/keiner), Fenster offen, kind, AH offen, Händlerfenster, Zahl der
+   gemerkten Rezepte, Rezept gefunden/NICHT gefunden, Zutat ohne Preis (ID, Name). Verdacht, zu messen: ProfessionSentinel-Fenster -> Cr.kind/
+   RecipeIndex leer, oder Zutat (Leinenstoffballen selbst hergestellt) ohne BestUnit. Bitte nach dem Update einmal Maus auf die Braune Leinenhose
+   im Berufsfenster und die Zeile aus /ahs protokoll schicken; danach gezielt beheben. Bis dahin Punkt nicht wiederholen.
+TESTS: s440_pl_teuer_ttrez2 (neu, 8/8): 1c -> POST-WS erledigt ohne Einstellen; 50g -> "Viel zu teuer", "Vorschlag" -> POST-TEUER erledigt, nichts
+   eingestellt; Diagnose "Rezept NICHT gefunden". Gegenprobe 0.65.504: FAIL 3. s95 8/8, s96 9/9, s433 34/34, s434 7/7, s439 5/5, s298 5/5 (T880).
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 560, FEHLGESCHLAGEN 0
+   addon_check AHSentinel-0.65.505.zip: OK, kein FEHLER
+   md5 AHSentinel-0.65.505.zip: bf678a511a4c41536bb9b90227fa55bd
+OFFEN: AHS-POST-MIN1 – Frage an den Supervisor (Bericht …-frage-post-min1.txt, Nutzer "frag supervisor"); AHS-PREIS-HOCH1 Entscheid.
