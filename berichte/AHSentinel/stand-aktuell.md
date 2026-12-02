@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 07:12 · Version 0.65.499 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 07:19 · Version 0.65.499 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
 Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.499 (= /tmp/claude-0/ahs499).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
@@ -20,8 +20,8 @@ Nachbau:
   nur bei Ruckeln im Spiel wieder aufnehmen.
 
 ## Nächste Schritte (Reihenfolge)
-0a. AHS-VS-BLEIB1 (Supervisor 06:5x, MITTEL, Bedingung 0.66.0): bleibender Speicher je Vollscan +26 MB (Ziel ≤ 10 MB), Nachlauf-Lücke 81 ms –
-    im Nachbau mit SV 12:04 zwei Vollscans ohne /reload messen (je Bereich KB), Nachlauf-Stelle belegen, Lösung mit Gegenprobe.
+0a. AHS-VS-BLEIB1: gemessen (Bericht …-vs-bleib1.txt): AHSentinel Scan 2 +5,8 MB (2,5 MB zweiter Satz einmalig + Verlauf), Scan 3 +3,6 MB;
+    Spiel +26 MB = ganzer Lua-Speicher aller Addons (Verdacht). Vorschlag a) eigener Speicher am Boden (nur Prüfliste) -> ohne Antwort 0.65.500.
 0b. Nach Spiel-Messung T126g: Abschnitt mit viel Zeit/0 Abgaben bzw. "ohne Erlaubnis"/"blockiert" gezielt beheben.
 1. Spieltest des Nutzers – Liste berichte/AHSentinel/2026-12-02-0458-spieltest-morgen.txt (Stand 0.65.498, 6 Schritte). Danach je nach Ergebnis:
    AH-KALT > 12 ms je Bild -> Einkauf feiner teilen; forecast-eval-Stelle -> dort teilen; PD7 "zuletzt gespeichert" > 0 prüfen;
