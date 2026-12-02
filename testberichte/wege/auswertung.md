@@ -4,9 +4,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1686, Knoten 1178, zusammenhängende Teile 10
+- Wegstücke 1704, Knoten 1185, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1074 Knoten, Bereich 35–67 / 8–84
+  - Teil 1: 1081 Knoten, Bereich 35–67 / 8–84
   - Teil 2: 64 Knoten, Bereich 46–60 / 84–98
   - Teil 3: 14 Knoten, Bereich 44–46 / 57–60
   - Teil 4: 8 Knoten, Bereich 34–37 / 42–44
@@ -337,7 +337,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 133, Knoten 623, zusammenhängende Teile 1
+- Wegstücke 135, Knoten 633, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 61.4,39.1, aber 6× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -355,9 +355,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2146, Knoten 1033, zusammenhängende Teile 3
+- Wegstücke 2150, Knoten 1036, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1028 Knoten, Bereich 22–82 / 19–95
+  - Teil 1: 1031 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
   - Teil 3: 2 Knoten, Bereich 42–44 / 30–30
 - **Ausreisser:** Wegstück 1: Sprung 4.3 % von 72.1,31.0 nach 70.9,35.1
@@ -1118,3 +1118,5 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 7408 | 1446 | 52.5,28.5 -> 52.4,28.4 | 0.1 % | klein |
 | 7724 | 1446 | 50.2,27.5 -> 50.2,27.5 | 0.0 % | klein |
 | 11756 | 1446 | kein Ort im Datenpaket -> 51.2,27.9 | - | fehlt im Datenpaket |
+| 7311 | 1454 | 39.2,86.3 -> 39.1,85.7 | 0.6 % | klein |
+| 268557 | 1412 | kein Ort im Datenpaket -> 32.6,24.2 | - | fehlt im Datenpaket |
