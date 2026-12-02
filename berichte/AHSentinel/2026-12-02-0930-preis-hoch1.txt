@@ -1,0 +1,36 @@
+AHSentinel – AHS-PREIS-HOCH1 (Einzel-Ausreisser nach oben in A:PriceInfo) – Liste + Nachbau-Beleg + Vorschlag, KEINE Code-Änderung (Abnahme nötig)
+Projekt-Sitzung AHSentinel, 02.12.2026 09:30. Stand 0.65.503.
+
+1) URSACHE (Code): A:PriceInfo nimmt im Scan das günstigste Angebot als value (Quelle "ah"); Schutz nur nach UNTEN (cur < Median × OUTLIER_LOW 0,1
+   -> nächstes echtes Angebot bzw. Median). Nach OBEN keiner: liegt nur noch EIN überteuertes Angebot im AH (die günstigen sind verkauft),
+   wird es der Wert. A:RealPrice = PriceInfo.value; A:RealValue = RealPrice nach Gebühren/Neu-Einstellungen (Händler, wenn er mehr zahlt;
+   "selten" -> Händler).
+2) NACHBAU (Debug-Szenario dbg_preishoch, 0.65.503): Item mit Verlauf 39 Scans à 110–114c, Absatz hoch (300–420 Stück, wie 279972 im Spiel),
+   letzter Scan: EIN Angebot 2072c (18,5× Marktwert 112):
+   - A:PriceInfo value 2072 (Quelle ah, Median 112) · A:RealPrice 2072 · A:RealValue(1) 1969 (= 2072 × 0,95) · A:BestWay 1969/sell
+   - A:GetSalePrice (alte Schnittstelle, auch für andere Addons) 2072 · Cr:UnitPrice 2072 (Beste Rezepte / Ketten)
+   - GESCHÜTZT: A:RealPrice{noCurrent} 112 (Profit-Reiter Flippen/Markt), A:GetMarketValue 112, A:MarketValueBlend 112, D:MatPrice 112
+     (Entzauber-Materialien: Preisleiter/realistische Obergrenze), Ketten (0.65.500 KETTE-MOND).
+   - Gegenprobe wenig Absatz (20 Stück): RealValue 30 = Händler (Angebot "selten" -> Händler) – der Ausreisser schlägt also vor allem bei
+     gut verkauften Waren durch (genau dort, wo die günstigen schnell weg sind).
+3) BETROFFENE ANZEIGEN/RECHNUNGEN (alle Aufrufer von PriceInfo/RealPrice/RealValue ohne noCurrent, Stand Code 0.65.503):
+   hoch (Empfehlung/Gold):
+   - Tooltip Verkaufen-Wert/Rendite (Tooltip.lua RealValue 1107/1202, SellOutlook 957) – zeigt 1969 als Verkaufswert.
+   - Heute tun / Mein Lager / Bester Weg (AHAnalyzerPro BestWay, Comfort 372/929, UI_MarketView Stock) – "Verkaufen" mit 1969 statt Händler/Behalten.
+   - Beste Rezepte im Berufsfenster (Crafting UnitPrice 297/EvalRecipe 511) – Gewinn mit 2072 (Ketten schon geschützt, Beste Rezepte nicht).
+   - Extras Händler-Entscheidung (Extras 97: verkaufen beim Händler nur, wenn Händler > NetSale(RealPrice)) – ein Mondpreis verhindert den
+     Händler-Verkauf (Item bleibt liegen statt Gold).
+   mittel (Anzeige/Statistik): Lagerwert/Inventar (Extras 236, Comfort 372 Gildenbank), Buchhaltung Lagerwert (Books 453), DEWindow Verkaufswert
+     (DEWindow 276), Ledger Vorhersage beim Einstellen (Ledger 881), Sniper-Info (Sniper 3419, nur Anzeige – Sniper kauft nach eigenem Max).
+   Schnittstelle: API (ProfessionSentinel: A:RealPrice/RealValue/GetSalePrice) – andere Addons sehen 2072.
+   nicht betroffen: Profit-Reiter (noCurrent + WithoutAbsurd), Kauf-/Sniper-Grenzen (eigene Max), Entzauber-Materialwert (MatPrice), Ketten.
+4) VORSCHLAG (zur Abnahme, heisser Pfad – tausende Aufrufe je Rechnung):
+   a) In A:PriceInfo symmetrisch zum Schutz nach unten: cur > Median × OUTLIER_HIGH (3×) UND Median verlässlich (A:IsReliable / mind. n Scans)
+      -> value = Median, source "market", info.high = cur, info.unsure = true. Kosten: ein Vergleich je Aufruf (Median ist schon da).
+      Wirkung: Tooltip/Heute/Mein Lager/Beste Rezepte/Händler-Entscheidung/API sehen 112 statt 2072; der Scan-Preis bleibt als "aktuell" sichtbar
+      (Tooltip "aktuell 20s72 – Einzelangebot weit über Marktwert").
+   b) Alternative enger: nur wenn die Menge zum günstigsten Preis klein ist (≤ 2 Stück) – braucht minQty aus dem Scan (BestGet), mehr Aufwand.
+   Test-Plan: Nachbau wie oben -> alle Werte aus 3) = Median; Gegenprobe echter Preisanstieg (viele Angebote zu 300 nach Verlauf 112, ≥ 3 Scans)
+   -> nach dem Anstieg folgt der Median, a) greift dort nur im ersten Scan (bewusst: erst bestätigen, dann übernehmen) – bitte entscheiden, ob
+   das so gewollt ist (Entscheid Prüf-Sitzung/Nutzer).
+Keine Umsetzung ohne Abnahme.

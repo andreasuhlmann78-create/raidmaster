@@ -15,10 +15,10 @@ Nachbau:
 
 ## Gerade in Arbeit
 - 0.65.503 = T126i (Bericht ohne synchrone Ansichten, DEStock A:PCall, EVAL_STEP 10) + Ketten-Cache je Version. Zur Prüfung: 0.65.501–0.65.503.
-- AHS-PREIS-HOCH1: Liste der Nutzer von PriceInfo/RealPrice fertig, Nachbau-Beleg folgt (Bericht).
+- AHS-PREIS-HOCH1: Bericht …-preis-hoch1.txt (Liste, Nachbau: RealValue 1969 / BestWay sell / UnitPrice 2072), Vorschlag a) wartet auf Abnahme.
 
 ## Nächste Schritte (Reihenfolge)
-1. AHS-PREIS-HOCH1 (MITTEL): Nachbau (ein Angebot 17× Marktwert) je Anzeige belegen, Bericht mit Vorschlag – Umsetzung erst nach Abnahme.
+1. AHS-PREIS-HOCH1: Entscheid zu Vorschlag a)/b) abwarten (Bericht liegt). Arbeitskopie: TT-REZEPT erst P:On() (Hinweis 09:15) – kommt in 0.65.504.
 2. Nach Spiel-Messung: T126 (neue Zeile), Nachlauf-Lücke (VOLLSCAN-Block im Protokoll), VOLLSCAN-2X eigener Speicher.
 3. Abnahme-Runde (Prüfliste selbst abhakend) -> 0.66.0 (Entwurf /tmp/claude-0/rel/066/).
 
