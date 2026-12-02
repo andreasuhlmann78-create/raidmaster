@@ -343,10 +343,13 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 561, Knoten 430, zusammenhängende Teile 2
+- Wegstücke 621, Knoten 526, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 364 Knoten, Bereich 39–79 / 17–39
+  - Teil 1: 452 Knoten, Bereich 39–79 / 17–39
   - Teil 2: 66 Knoten, Bereich 58–60 / 41–65
+  - Teil 3: 4 Knoten, Bereich 65–66 / 33–33
+  - Teil 4: 2 Knoten, Bereich 62–62 / 34–34
+  - Teil 5: 2 Knoten, Bereich 60–60 / 39–40
 - **Widerspruch:** gesperrt (FEST) bei 60.3,23.5, aber 28× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -1111,3 +1114,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 7876 | 1446 | 51.6,26.8 -> 51.6,26.8 | 0.0 % | klein |
 | 8579 | 1446 | 67.0,22.4 -> 66.9,22.4 | 0.1 % | klein |
 | 8612 | 1444 | 59.0,51.1 -> 61.2,50.6 | 2.3 % | klein |
+| 5411 | 1446 | 51.5,28.8 -> 51.5,28.8 | 0.0 % | klein |
+| 7408 | 1446 | 52.5,28.5 -> 52.4,28.4 | 0.1 % | klein |
+| 7724 | 1446 | 50.2,27.5 -> 50.2,27.5 | 0.0 % | klein |
+| 11756 | 1446 | kein Ort im Datenpaket -> 51.2,27.9 | - | fehlt im Datenpaket |
