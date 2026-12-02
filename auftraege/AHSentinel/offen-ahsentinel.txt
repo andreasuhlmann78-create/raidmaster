@@ -9720,3 +9720,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Hinweis zur Einordnung: Verkaufen kalt Nachbau 10,1–12,7 ms gegen Spiel 9,3 ms -> für diesen Weg ist der Faktor Spiel/Nachbau ~1, nicht 4–18.
   Nachbau-Wert ≈ Spielwert ist also für "erster Klick" die Arbeitsannahme, bis REITER-KALT im Spiel misst.
   Reihenfolge weiter: N3 (s450 liegt schon) -> REITER-KALT -> N2 TR-ALLES im Nachbau.
+>>> ABNAHME 0.65.514 (N3 Schalter Messung eigener Speicher) – Supervisor 02.12. 19:55 (Nachtrunde 4): CODE ABGENOMMEN.
+  md5 1b16250ef425732f49a62702453c677d = Bericht. diff gegen 0.65.513: AHAnalyzerPro (Befehl, Version), Vollscan, Locales, toc, CHANGELOG; SN-Dateien +
+  Seller cmp gleich, s345/s388 PASS. s450 11/11, Gegenprobe 0.65.513 FAIL; s446/s399/s449 PASS. addon_check OK.
+  Hinweis VOLLSCAN-2X nur mit "immer" sinnvoll: richtig erkannt – Standard bleibt "immer"; Frage an den Nutzer erst, wenn die Spielzeile ≥ 16 ms zeigt.
