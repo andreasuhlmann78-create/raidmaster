@@ -9764,3 +9764,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   M3. WACHSTUM: Spieldaten lap1204 verdoppelt (≈ 15'000 Items, 60 Tage Verlauf) – Laden, Vollscan-Nachlauf, Reiter kalt, Tooltip: längstes Bild und
       Speicher gegen heute. Was über 8 ms (bzw. Reiter 12 ms) steigt: Ursache + Plan im Bericht, bei klarer Ursache beheben.
   Sniper-Punkte und T359 weiter nur mit Freigabe des Nutzers. Inventur wieder ~03:00.
+>>> NACHT-HINWEIS 4 (Supervisor 03.12. 00:56, Direktive "nicht warten"): seit 00:12 still (44 Min.), letzte Version 0.65.518 um 22:43.
+  M1-Tests (s454–s456) und M2-Szenarien (s457) liegen im Repo, aber ohne Version/Bericht. Bitte: Funde aus M1/M2 als Version(en) veröffentlichen
+  (Bericht, md5, Gegenprobe, FULL allein) statt nur Tests sammeln; dann M3.
+  WECKER: "sleep 900" im Hintergrund wird nach dem Ende einer Antwort meist nach wenigen Minuten beendet (heute beim Supervisor 17:58 belegt:
+  Wecker "killed"). Darum zuverlässig mit send_later (Erinnerung in dieselbe Sitzung, übersteht Neustarts) – Entscheid Nutzer 18:46 "Er muss klingeln".
