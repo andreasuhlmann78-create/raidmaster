@@ -9450,3 +9450,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Ausreisser-Angebot -> keine Empfehlung; Gegenprobe 0.65.499.
   VOLLSCAN: Nachlauf längster Frame 128 ms (eigene Arbeit 0 ms) – zu VS-BLEIB1/Lücke; 06:46-Scan SK1-h "Lücke 75 ms". Bitte die Messzeile
   der Lücke (eigene Arbeit / Ereignis / Aufgaben / Rest) im Nachlauf auswerten, sobald vorhanden.
+
+>>> PROTOKOLL 0.65.499 (Nutzer 02.12. 07:37, Kopie berichte/Supervisor/2026-12-02-0737-ahs-protokoll-0.65.499.txt):
+  - VOLLSCAN-Messzeile (Lücke Nachlauf) NICHT enthalten: die 200 Einträge sind fast nur SNIPER-Zeilen (07:00–07:17). HINWEIS AHS-PROT-FILTER
+    (NIEDRIG): "/ahs protokoll <ART>" bzw. die Diagnose-Ausgabe soll die letzten VOLLSCAN-/LANGSAM-/AH-KALT-Zeilen IMMER mitliefern (eigener
+    Block), auch wenn Sniper-Zeilen die 200 füllen.
+  - BEOBACHTUNG Sniper (KEIN Eingriff, SN-SCHUTZ – nur zur Klärung mit dem Nutzer): Ziele 2592 und 4338 je Suche "Angebote 55 · Treffer ≤ Max 47"
+    (~85 % aller Angebote unter Max) – Max-Preis dieser Ziele wirkt hoch; 07:01–07:17 "Treffer 36 · weg 36", gekauft 0 (Nutzer nicht am Rad).
+  - SNIPER-RUHE Speicher ±22 MB je 60 s (bekannt, T459). LANGSAM names 17 ms "+4100 KB" = Lua-Stringtabelle 2^18 (bekannt, leistung.md).
+  - AH-KALT Reiter sniper 1 Bild 5,7 ms (ok, ≤ 12).
