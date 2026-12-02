@@ -1,0 +1,27 @@
+AHSentinel – Hinweis AHS-PD7-BILD (Abnahme 0.65.497, Supervisor 02.12. 05:05: längstes Bild der Vorbereitung 12,2 ms, Ziel ≤ 12)
+Projekt-Sitzung AHSentinel, 02.12.2026 05:21. Stand 0.65.498 (PD7.lua gleich wie 0.65.497). KEINE Code-Änderung – Begründung mit Messung:
+
+1) WIE DIE VORBEREITUNG PORTIONIERT IST (Code PD7.lua:192–201, AHAnalyzerPro.lua:689–709)
+   - Eine Portion = EIN Item (A:Pause vor jedem Item). Wie viele Items in ein Bild kommen, entscheidet nur das allgemeine
+     Budget A.FRAME_BUDGET = 6 ms (mit Vorausschau: passt der nächste Schritt nicht mehr, wird schon vorher abgegeben).
+   - Ein Item kostet im Mittel 0,03 ms (671 ms Rechenzeit / 21'728 Items). "Portion 10 % kleiner" ist so nicht möglich (kleiner als
+     1 Item geht nicht); kleiner wäre nur das Budget – das würde aber nur die 6 ms senken, nicht die Ausreisser (siehe 3).
+2) MESSUNG (Nachbau, Spieldaten SV 12:04, NOW gesetzt, 0.65.498; neues Debug-Szenario dbg_pd7bild: Bildzeit, Items je Bild,
+   Speicher je Bild, Speicher-Sprünge > 1,5 MB je Hintergrund-Schritt und je OnUpdate/Timer mit Aufgabe)
+   - 97 Läufe Vorbereitung (dbg_pd7bild 82, dbg_pd7 15): typisches längstes Bild 6,3–7,4 ms; höchstens 9,1 ms in 95 Läufen.
+   - Über 12 ms: 1 von 97 (12,3 ms, Lauf 3 der ersten Reihe) – dazu die 12,2 ms aus dem Bericht 0.65.497.
+   - Beide Ausreisser und alle Bilder > 8 ms der ersten Reihe: im selben Bild +2,2 bis +2,6 MB Speicher auf einmal (übliche Bilder
+     +0,2 bis +0,6 MB). Kein einzelner pd7-Schritt über 8 ms (keine "LANGSAM … pd7"-Zeile; A.LONG_STEP_MS 8).
+   - Letzte Reihe 40 Läufe mit Speicher-Fühler je Schritt: 0 Bilder > 12 ms, kein Sprung > 1,5 MB während pd7:prepare, längstes 9,1 ms.
+     Sprünge > 1,5 MB gibt es nur VOR der Vorbereitung (pd7:load +1,7/+1,8 MB in 7–9 ms, ui:prebuild +1,8/+2,3 MB in 5–6 ms; beide < 12).
+3) URSACHE DER AUSREISSER – Verdacht, zu messen (NICHT belegt):
+   +2,5 MB in einem Bild passt genau zum Vergrössern einer Lua-Tabelle auf 65'536 Hash-Plätze (65'536 × 40 Byte = 2,56 MB) samt
+   Umhängen aller Schlüssel; wer die Tabelle vergrössert, ist offen (in 55 Läufen mit Fühler nicht mehr aufgetreten). Nicht die
+   Pack-Arbeit selbst (Schritt je Item 0,03 ms). Kleinere Portionen würden daran nichts ändern.
+4) VORSCHLAG
+   - Keine Änderung an PD7 (der Hinweis ist NIEDRIG, 95/97 Läufe ≤ 9,1 ms). Bestätigung im Spiel über das Protokoll: ein langer
+     pd7-Schritt erscheint als "LANGSAM … pd7:prepare … bis PD7.lua:<Zeile>" (mit Speicher-Sprung). Punkt 2 der Spieltest-Liste 04:58.
+   - Falls die Prüf-Sitzung trotzdem eine Änderung will: ein eigenes, kleineres Budget nur für pd7:prepare (z. B. 4 ms) ist möglich
+     (mehr Bilder: ~100 -> ~150, ~5 s statt ~3,3 s). Das senkt aber nur die normalen Bilder, nicht die seltenen +2,5-MB-Bilder.
+Debug-Szenario (nur Arbeitsordner, nicht im Repo-Test): dbg_pd7bild; Fühler PROF_MEM=1 in der Debug-Kopie des Nachbaus.
+umgesetzt, zur Prüfung (Messung, keine Code-Änderung).

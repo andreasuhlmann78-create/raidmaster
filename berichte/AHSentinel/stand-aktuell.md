@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 04:51 · Version 0.65.498 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 05:21 · Version 0.65.498 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.498 (= /tmp/claude-0/ahs498).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
@@ -11,7 +11,7 @@ Nachbau:
 - Teilen in Bildern: nur über A:PCall (nie pcall darüber), Abgaben zählen (A:Pause gibt true) – Lehre aus 0.65.495.
 
 ## Gerade in Arbeit
-- Alle Versionen bis 0.65.496 angenommen (0.65.495 nicht – pcall-Grenze, in 0.65.496 behoben). Zur Prüfung: 0.65.497 (PD7-FERTIG), 0.65.498 (nur Sniper-Kommentar, Freigabe 04:30, Bytecode gleich).
+- Alle Versionen bis 0.65.498 angenommen (0.65.495 nicht). Hinweis AHS-PD7-BILD (05:05) gemessen: 95/97 Läufe ≤ 9,1 ms, Ausreisser = +2,5-MB-Sprung (Verdacht Tabellen-Vergrösserung), keine Code-Änderung vorgeschlagen (Bericht …-pd7-bild.txt).
 - Nacht-Hinweis 3 (03:06): SV-GROESSE1 gemessen (Bericht), Auftrag PD7-FERTIG -> 0.65.497; Nutzer 04:07 "Frag supervisor": Fragen Sniper-Kommentar + Markt-Sicherungen an den Supervisor (Bericht 04:0x).
 - Nacht-Hinweis 2 (01:15): (1) AH-STATE vor Vorbau gemessen (Bericht), (2) dieser Stand bereinigt, (3) Spieltest-Liste für 06:15.
 - Entscheid 17:21: durcharbeiten bis 02.12. 06:15, Wecker alle 15 Min. (send_later).
