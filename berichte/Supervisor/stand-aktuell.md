@@ -1,31 +1,29 @@
 # Stand Supervisor (Prüf-Sitzung)
 
-## Stand 01.12.2026 17:35 · AHS 0.65.487 angenommen (CF 18:00 = 0.65.486) · BS 0.9.102 Testversion (download 0.9.101) · LP 3.13.35
+## Stand 02.12.2026 06:08 · AHS 0.65.498 angenommen (CF = 0.65.486) · BS 0.9.102 Testversion (download 0.9.101) · LP 3.13.35
 
 ## Gerade in Arbeit
-- Nacht bis 02.12. 06:15: AHS arbeitet ohne Pause (Entscheid 17:22/17:34). Supervisor prüft etwa alle 30 Min. (Kette per geplanter
-  Nachricht ab 18:40, Sicherheitsrunden 23:05 und 03:05, Morgenrunde 06:05 mit Zusammenfassung).
-- 18:10: CurseForge-Antworten (2 Texte, vom Nutzer 17:17 freigegeben) posten, NUR wenn CF 0.65.486 zeigt (Laptop-Browser).
+- Nacht 01./02.12. abgeschlossen (Nachtrunden alle 30 Min., Kette endet mit der Morgenrunde 06:05).
+- Nachtergebnis AHS: angenommen 0.65.494 (CSV30), 0.65.496 (AHSTATE2-B, Einkauf-Reiter echt in Bildern), 0.65.497 (PD7-FERTIG),
+  0.65.498 (nur Sniper-Kommentar, luac -s Bytecode gleich). NICHT angenommen 0.65.495 (Pausen blockiert durch pcall – durch .496 behoben).
+- AHS-PD7-BILD: Begründung 05:21 angenommen, keine Änderung (95/97 Läufe ≤ 9,1 ms).
+- Wissen: Lua-5.1-Stringtabelle 2^18 (+4096 KB) in shared/wissen/leistung.md.
 
 ## Nächste Schritte (Reihenfolge)
-1. Neue AHS-Versionen prüfen (md5, addon_check, diff, SN-SCHUTZ cmp, Nachbau mit Gegenprobe), annehmen/ablehnen in offen-ahsentinel.txt.
-2. AHS-Reihenfolge: LOHNT1 -> FREMD3 (Preise mit AHledger stützen) -> TT7b -> API-FLUSH1 -> FREMD2 -> kleine Punkte -> Masterplan.
-3. RaidMaster: UP-FREMD1-C (Frist weg, Bedingungen AHledger) prüfen, wenn Bericht kommt; UP-FREMD1-A2 danach.
-4. BS 0.9.102: Spieltest Nutzer, dann download/. LP: GEF99 HOCH -> TAKT-16 (T352) -> 4 Bilder benennen.
+1. Spieltest-Ergebnisse des Nutzers auswerten (Liste: berichte/AHSentinel/2026-12-02-0121-spieltest-morgen.txt, Stand 04:58).
+2. CF-Antworten (2 Texte, freigegeben 01.12. 17:17) posten, sobald ein Browser verbunden ist (02.12. 06:08 nicht verbunden) und CF 0.65.486 zeigt.
+3. RaidMaster UP-FREMD1-C (AHledger-Abruf mit Bedingungen) prüfen, wenn Bericht kommt (letzter RM-Bericht 01.12. 07:10).
+4. AHS: Abnahme-Runde 0.66.0 nach Spieltests; BS 0.9.102 Spieltest -> download; LP Pause (GEF99, TAKT-16).
 
 ## Offen beim Nutzer
-- Spieltest BS 0.9.102 (/bsen protokoll + testroutine).
-- Weitere Vollscan-Paare (ohne /reload) für MA-ABS-VGL1 (VGL-DIAG + AHledger-Regel ab 0.65.487).
+- AHS-Spieltest (6 Schritte, Liste oben), BS 0.9.102 (/bsen protokoll + testroutine).
+- CF-Antworten: Posten nur mit verbundenem Browser.
 
-## Entscheide des Nutzers seit letztem Stand (alle in shared/wissen/entscheide.md, 01.12.)
-- 17:15 Preisverlauf im Tooltip wieder als Einstellung (Standard aus) – AHS-TT7b.
-- 17:17 CF-Antworttexte freigegeben.
-- 17:22 AHS arbeitet nach 18:00 weiter bis 02.12. 06:15.
-- ~17:30 AHledger-Erlaubnis: Frist aufgehoben, Bedingungen umsetzen, Readme-Hinweis, Dankes-Mail (gesendet), Gmail-Prüfaufgabe gelöscht.
-- 17:33 "Preise mit AHledger stützen" – AHS-FREMD3 (Sniper/Kauf nur echte Angebote).
+## Entscheide des Nutzers seit letztem Stand (in shared/wissen/entscheide.md)
+- 02.12. 04:40: "Sicherungen werden noch nicht gelöscht" (Markt-Sicherungen 8,6 MB bleiben, keine Lösch-Meldung).
+- 02.12. 04:07 (über AHS): Fragen an Supervisor verwiesen -> Sniper-Kommentar mit Bytecode-Beleg freigegeben (0.65.498).
 
 ## Wichtig zu wissen
-- MA-ABS-VGL1: Obergrenze aus VGL-DIAG schwankt 47-fach (Umschichtung grosser Verkäufer) – nur AHledger-Regel-Zeile (0.65.487) weiter messen.
-- BS-PROT-LEER im Spiel behoben (0.9.101: Grenze Textfeld zwischen 8 und 15,5 KB).
-- AHS-VS-HALT1 im Spiel behoben (0.65.482); 45-ms-Stelle = API.lua:694 (API.Flush) -> AHS-API-FLUSH1.
+- Fühler AHSTATE2: /tmp/probe zz_probe_split (zählt yields während UI.splitCo, A.takt.blockedAt) – nur Arbeitsordner.
+- SV 12:04 = 32,7 MB, markets 78 %; PD7 packte vor 0.65.497 in vielen Sitzungen nichts.
 - Commit und Datei-Schreiben mit E-Mail-Adresse in getrennten Bash-Aufrufen (Datenschutz-Plugin).
