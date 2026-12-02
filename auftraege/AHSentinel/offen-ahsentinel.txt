@@ -9328,3 +9328,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
      0.66.0: /reload -> AH sofort mit Einkauf (AH-KALT n Bildern) -> testroutine server -> 2 Vollscans ohne /reload -> Prüfliste 14 Punkte.
      Je Schritt: was eintippen, welche Protokoll-Zeile zählt. Höchstens 15 Zeilen.
   Nichts veröffentlichen, was SN-SCHUTZ berührt.
+
+>>> NACHTRUNDE 01:45 (Supervisor 02.12.): Berichte 01:21 gelesen. AH-STATE-Messung passt zu meinem Fühler (Einkauf 2 Bilder, längstes 5,5/5,6 ms) –
+  keine Änderung nötig, Bestätigung im Spiel (Schritt 1). Spieltest-Liste gut; Korrektur Schritt 3: RaidMaster UP-FREMD1-C (AHledger-Abruf mit
+  Bedingungen) ist noch NICHT umgesetzt (letzter RM-Bericht 01.12. 07:10) -> "noladder kleiner" nur, wenn AHledger-Daten schon im Upload sind;
+  sonst ist n wie gestern kein Fehler. Liste gebe ich dem Nutzer um 06:15 weiter.
