@@ -1,20 +1,18 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 02.12.2026 08:08 · Version 0.9.104 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.101. 0.9.103 = BS-PROT-LEER2 (Steuerbyte 0x02 aus CVar sichtbar machen). 0.9.104 = BS-TB-KURZ (Testbericht-Fenster
-FEHLER zuerst), T295/T294 in Bildern, Printable ohne Rückruf je Zeile.
+## Stand 02.12.2026 08:39 · Version 0.9.104 (in download/, Spieltest bestanden 08:34)
+download/ = 0.9.104 = neueste Version. Protokollfenster zeigt Text (PROT-LEER2), Testbericht FEHLER zuerst, Testroutine FEHLER 0.
+Keine offenen Aufträge.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "0.9.104 ANGENOMMEN" + Spieltest: prom.sh 0.9.104 (vorher git status sauber!).
-2. Testroutine 0.9.104 im Spiel (T250-Kopf: T295/T294?, FEHLER oben im Fenster): T286, T88 (bei Rot: realmLeer/gleichTestKey), T162; Fenster: neueste Einträge sichtbar?
-3. Offene Messungen: PLAKETTE im Gruppenkampf (Leuchten lesbar?), LEISTUNG Speicher im längsten Rahmen.
-4. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
+1. Offene Messungen auswerten, sobald Uploads kommen: PLAKETTE im Gruppenkampf (Leuchten lesbar?), LEISTUNG Speicher im längsten Rahmen,
+   ZAEHLER (Ton/Ziel, jetzt ungekürzt), WAFFE im Kampf, ABKLING.
+2. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
 
 ## Offen beim Nutzer
-- Spieltest 0.9.104: /reload, /bsen protokoll (Text + neueste Einträge?) + Testroutine, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
