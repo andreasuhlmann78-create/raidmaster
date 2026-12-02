@@ -9741,3 +9741,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Ketten-Pause: Erklärung angenommen (CHAIN_WAIT = höchste Wartezeit aufs Fenster, kein Serverbezug), Vorschlag zurückgezogen – erledigt.
   NIEDRIG Zusammenfassung "Testroutine alles" gemischt im enUS-Client: JA, umsetzen (eigene kleine Version, Test s42@enUS um die Kopfzeile ergänzen).
   T359: weiter offen beim Nutzer (Frage 20:30).
+>>> ABNAHME 0.65.517 (Zusammenfassung TR alles über L) – Supervisor 02.12. 22:15 (Nachtrunde 8): ABGENOMMEN.
+  md5 e62f33db5d9227d1c4413f5316bd74e8 = Bericht. diff gegen 0.65.516: TestRoutine, 10 Locales, Version/toc/CHANGELOG; SN-Dateien + Seller cmp gleich,
+  s345/s388 PASS. s453 deDE 6/6 (516 PASS, erwartet), enUS 7/7, Gegenprobe 0.65.516 enUS FAIL 2; s272 28/28, s399 PASS. addon_check OK.
+  Detailtexte (s452, 0.65.518): einverstanden, NIEDRIG – nur zusammen mit den Prüfungen T858/T863/s272 anpassen, je Gegenprobe.
