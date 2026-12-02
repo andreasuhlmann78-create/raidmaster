@@ -1,13 +1,13 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 20:12 · Version 0.65.515 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 02.12.2026 21:14 · Version 0.65.516 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtarbeit bis 06:15 beendet; ab 06:32 wieder auf "repo" des Nutzers (kein Wecker).
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.515 (= /tmp/claude-0/ahs515).
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.516 (= /tmp/claude-0/ahs516); in Arbeit 0.65.517 (TR-Zusammenfassung über L) in /home/claude/AHSentinel.
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.515: 571/571 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.516: 572/572 (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
@@ -15,12 +15,13 @@ Nachbau:
 
 ## Gerade in Arbeit
 - NACHTSCHICHT bis 03.12. 06:15 (Entscheid Nutzer 17:47/17:51), Wecker sleep 900. CF bleibt 0.65.486.
-- Abgenommen (Code) bis 0.65.514 (19:55). 0.65.514 = N3 Schalter Messung eigener Speicher (/ahs speichermessung, Standard immer; s450).
+- Abgenommen (Code) bis 0.65.515 (20:30). 0.65.514 = N3 Schalter Messung eigener Speicher (/ahs speichermessung, Standard immer; s450).
 - N1 Ruckel-Sweep: Bericht 19:09 (Supervisor 19:20 einverstanden; Versuch Reiter-Klick geteilt zurückgenommen). REITER-KALT freigegeben.
+- 0.65.516 = Testroutine sprachneutral (17 Prüfungen, GainWord; s42_testroutine_auto@enUS im FULL). N2 Bericht 20:22; T359 wartet auf Freigabe Nutzer.
 - 0.65.515 veröffentlicht: UI:NoteKalt (Protokoll REITER-KALT beim ersten Bau je Reiter; UI.rowsMade; Diag KEEP), s451 PASS, Gegenprobe 514 FAIL 4.
 
 ## Nächste Schritte (Reihenfolge)
-1. N2 TR-ALLES (läuft: dbg_tralles deDE/enUS, /tmp/claude-0/tralles_*.txt) im Nachbau (deDE+enUS), FEHLER/SKIP begründen/beheben, Dauer ≤ 50 Min.
+1. 0.65.517 TR-Zusammenfassung über L (enUS-Lauf dbg_tralles prüft). Danach weitere sprachneutrale Bündel/echte enUS-Abweichungen. im Nachbau (deDE+enUS), FEHLER/SKIP begründen/beheben, Dauer ≤ 50 Min.
 3. Inventur ~22:30. Sniper-Punkte nur mit Freigabe Nutzer.
 
 ## Offen beim Nutzer

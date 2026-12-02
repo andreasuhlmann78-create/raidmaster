@@ -1,0 +1,32 @@
+AHSentinel 0.65.516 – N2 Nacharbeit: Testroutine sprachneutral (enUS-Lauf 19 FEHLER -> 1) – umgesetzt, zur Prüfung
+Zeit 21:14 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026 (Nachtschicht)
+
+URSACHE (belegt, Bericht N2 20:22): 17 Prüfungen der Testroutine erwarteten feste deutsche Texte/Muster; im englischen Client zeigte das Addon richtig
+  Englisch, die Prüfung schlug fälschlich an. NUR TestRoutine.lua geändert (+ Version/toc/CHANGELOG), Produkt-Code unverändert.
+GEÄNDERT (je Stelle Kommentar "N2 (enUS-Lauf 02.12.)"):
+  GainWord() (neu, oben): Wort vor dem Betrag aus L["Entzaubern: Gewinn %s"] ("Gewinn " / "profit ") statt L["Gewinn %s"] ("Profit " gross)
+    -> T273, T470, T940 und 2 weitere Stellen; deDE unverändert "Gewinn ".
+  T354/T355 Kopf "verkauft/erhalten" aus L["%d aktiv … %d verkauft (%s, erhalten %s)"]; T1039 Meldung aus L["Ein Fehler ist aufgetreten …"];
+  T848 Gruppennamen über A.CMD_GROUP_LABEL + L; T435 "(Stufe 29)" aus dem Zeilen-Format; T437 "Aufkauf bei" aus L; T520 why = L["nur deine eigenen
+  Angebote"]; T778 L["Ruhemodus"]; T244 L["Alle"]; T785 Erwartung unter A.uiLang = "deDE" wie die geprüfte Zeile (Dezimalkomma); T378 ohne Gross/klein;
+  T288 Befehlswort protokoll/log über A:FindCommand; T668 Texte aus L (UI_Sell); T896 L[" · noch offen: %d …"]; T839 Suchwort L["Mausrad"].
+ERGEBNIS Nachbau TR-ALLES UI_REAL enUS: 0.65.515 19 FEHLER -> 0.65.516 1 FEHLER (T359, s. u.), "1177 OK, 1 FEHLER, 53 übersprungen" = deDE.
+  s42_testroutine_auto@enUS: 0.65.516 PASS 8/8, Gegenprobe 0.65.515 FAIL 2 (T273, "…"-Feld) – jetzt fest im Gesamtlauf (run_all.sh).
+  deDE: s272_testroutine_alles PASS 28/28, s6_batch PASS.
+OFFEN (nicht gebaut):
+  - T359 (Sniper-Zeile abgeschnitten, deDE "50/100 · Budget 5g aufgebraucht", enUS "paused until 23:59 · 10 failed buys"): nur in UI_Sniper behebbar
+    -> SN-SCHUTZ, Freigabe des Nutzers nötig (Frage im Bericht N2).
+  - NIEDRIG (eigener Fund): die Zusammenfassung "Testroutine alles" ist im enUS-Client gemischt ("FEHLER – 1073 OK, 1 FEHLER, 47 übersprungen",
+    "bestanden", "Runden", "noch offen") – Teile der Zeilen ohne L[...]. Nur Entwicklermodus; nächste Version, wenn gewünscht.
+  - T288 "Eingabefeld eingehakt" war im enUS-Lauf 0.65.515 "nein" – im Lauf 0.65.516 kein FEHLER mehr (Verdacht: Lauf-Reihenfolge), beobachten.
+SN-SCHUTZ: SN-Dateien + Seller unverändert (diff -rq: nur TestRoutine, AHAnalyzerPro (Version), toc, CHANGELOG); s345/s360/s366/s381/s388 vorher = nachher.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 572, FEHLGESCHLAGEN 0 (neu: s42_testroutine_auto@enUS)
+   addon_check: AHSentinel-0.65.516.zip: OK
+   md5 AHSentinel-0.65.516.zip: 0de4c93b00eb27e1586065e2fb8a1d7a
+ANTWORT Ketten-Pause (Supervisor 20:30 "woher die 120 s?"): TR.CHAIN_WAIT = 120 (TestRoutine.lua:1194, Kommentar 1228) ist KEINE Pause zwischen den
+  Teilen, sondern die HÖCHSTE Wartezeit, bis der Spieler das nötige Fenster öffnet (AH/Berufsfenster; Händler 300 s, PL-305-1 "erst hinlaufen"),
+  sonst "nicht prüfbar" (TR:ChainWait, Prüfung waited > ChainWait in :1760). Kein Serverbezug, keine Drossel. Ist das Fenster schon offen, wartet nichts.
+  KORREKTUR meiner Schätzung in N2: die 8 × 1,9 Min. "Kette" fallen weg -> Spiel-Dauer etwa 7,3 + ~4 (Sniper-Beobachtung 120 s je Schritt) + 2,3
+  (Wächter 180 s) + 14,7 (Abstand der 2 Vollscans, VS.MIN_GAP 15 Min.) ≈ 28 Min. + Dauer zweier echter Vollscans + Zeit, bis Beruf/Händler offen
+  sind -> ~35 Min. (SCHÄTZUNG, im Spiel zu messen). Unter 50 Min.; keine Änderung nötig, Vorschlag 120 -> 60 s zurückgezogen.
