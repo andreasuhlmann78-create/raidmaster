@@ -1,0 +1,17 @@
+BuffSentinel 0.9.104 – BS-TB-KURZ (MITTEL) + T250-Verdacht T295 – umgesetzt, zur Prüfung
+Testversion in announce/ (Discord), download/ bleibt 0.9.101. Enthält 0.9.103 (BS-PROT-LEER2, Bericht 08:02).
+
+1) BS-TB-KURZ: Testbericht wird im Fenster gekürzt (Testbericht 07:53: "Text 6896, gekürzt auf 3934"), die Ergebniszeilen stehen in Testreihenfolge
+   -> die FEHLER-Zeile (T250, weit hinten) fiel weg. Der Text kommt aus der gemeinsamen Datei (GoldSentinelTest Run:Text, unverändert gelassen).
+   Umgesetzt in BuffSentinel: BS.ReportFailFirst ordnet NUR für das Fenster die Zeilen "  [STATUS] …" um: FEHLER, dann CLIENT, dann übrige
+   (stabil); Kopf (Version, Zählung, Sandbox) und Schluss ("Fehler im Spiel …", Prüfliste) bleiben an ihrer Stelle. Gespeicherter Bericht/Upload
+   unverändert.
+   T297: 120 CLIENT + 40 SKIP + 1 FEHLER am Ende; FEHLER steht nach dem Kopf an 3. Stelle, gekürzt (8 000 Bytes) sichtbar; Gegenprobe im Test
+   (ohne Umordnung) und im Code (Umordnung aus) -> rot "order,cut".
+2) T250 / T295 66,5 ms (Verdacht, zu messen): T295 machte 200 Protokolleinträge, zwei Protokolltexte (~22 KB) und zwei Fenster-Nachbauten in
+   EINEM Bild. Jetzt 5 Schritte auf eigenen Bildern (Selftest.Slice). Kein Spiel-Code betroffen (Testschritt). Messung im nächsten Lauf (T250-Kopf).
+3) Beim Veröffentlichen gefunden (Nachbau retail): T294 einzelne Bilder 9,5–13,5 ms > 2× Median (T250-Regel), nicht jedes Mal. Ursache: der
+   grosse Prüftext (3 000 Zeilen) in einem Bild, dazu rief BS.Printable (0.9.103) für JEDE Zeile die Ersatzfunktion (Muster %c traf \n).
+   Umgesetzt: Printable-Muster ohne \t/\n, ohne Treffer kein neuer Text (gilt auch im Spiel für jedes Fenster-Öffnen); T294 Aufbau/Prüfungen
+   auf eigenen Bildern. Danach retail enUS 6/6, forever/era/tbc je 2/2 grün; Veröffentlichung 8× PASS.
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.104.BuffSentinel.zip: OK. md5 c601118e…
