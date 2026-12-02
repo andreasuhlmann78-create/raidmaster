@@ -1,0 +1,32 @@
+BERICHT AHSentinel – N1 RUCKEL-SWEEP mit Spieldaten (Supervisor 18:50) · 02.12.2026 19:09
+Projekt-Sitzung AHSentinel. Nachbau: Spieldaten lap1204 (7'630 Items), UI_REAL=1, deDE, Version 0.65.513, 80 Items in der Tasche, Markt gefüllt.
+Messung (Szenario dbg_sweep, /tmp/claude-0/simd2): je Weg vorher RUHE (keine Hintergrund-Aufgabe), dann "sofort" = synchroner Teil (os.clock),
+"Bild danach" = längstes der folgenden 30–90 Sim-Bilder, dazu A.lastJobFrame.d = Rechenzeit der AHS-Aufgaben in diesem Bild. 3 Läufe, kleinster Wert.
+Ruhige Sim-Bilder kosten ~1–3 ms (Nachbildung von Frames/Layout in Lua, im Spiel in C).
+
+DIE 10 TEUERSTEN WEGE (kleinster Wert aus 3 Läufen, ms)
+ 1 Reiter Sniper erster Klick       sofort 15,7–16,8   (SN-SCHUTZ: nicht angefasst)
+ 2 BAG_UPDATE ×20 (Verkaufen offen) Bild 15,0–22,9; davon AHS-Aufgabe ui-refresh 2,5 ms. Rest = Nachbildung Layout (wowsim GetWidth/AbsRect, 140 von
+   ~180 Stichproben). Spiel (Protokoll 0.65.506 VERKAUFEN-LISTE): gesamt Ø 2,5–3,1 ms, max 11,5 ms -> im Spiel kein Befund.
+ 3 Reiter Buchhaltung erster Klick  sofort 12,8–15,1
+ 4 Reiter Profit erster Klick       sofort 11,7–14,9 (Ausreisser 30–41)
+ 5 Reiter Verkaufen erster Klick    sofort 10,1–12,7   (Spiel AH-KALT: 9,3 ms in 1 Bild)
+ 6 Reiter Markt erster Klick        sofort 10,2–10,9
+ 7 Reiter Auktionen erster Klick    sofort 6,6–9,8
+ 8 Reiter Wächter erster Klick      sofort 8,0–11,4    (SN-SCHUTZ: nicht angefasst)
+ 9 Reiter Watchlist erster Klick    sofort 7,8–8,5
+10 MAIL_INBOX_UPDATE ×10            Bild 6,4–9,9; davon Aufgabe ui-refresh 7,3 ms (ein Neuaufbau, Budget-Grenze)
+Weiter: Übersicht wechseln (warm) Bild 8,4–9,0 (ui:overview-movers 7,1 ms, Aufgabe), Verkaufen Item wählen sofort 6,2–8,0, Tooltip 200 Items je
+Item max 0,6 ms (Shift 1,3 ms), Reiter wechseln (warm) 3,8–7,0 sofort, MERCHANT 2,4–4,5. ALLE AHS-Hintergrund-Aufgaben blieben je Bild ≤ 7,3 ms
+(learn:factor 6,0, act:report:today 6,1, ma4 6,0, pd7:prepare 6,2, cache:warm-today 6,1, ui:overview-movers 7,1–8,4 im Ausreisser).
+
+URSACHE "erster Klick" (belegt, Stichproben dbg_tabprof): Anlegen der Tabellen-Zeilen (UI:Table/MakeRow, z. B. UI_Profit.lua:208 40 %) und erstes
+Füllen (SetData, UI_Profit.lua:493 26 %); Buchhaltung verteilt (UI_Ledger 197–677 + Books.lua 631–720).
+VERSUCH (nicht veröffentlicht, zurückgenommen): Klick auf einen ungebauten Reiter als Aufgabe geteilt bauen (UI:BuildSplit, wie das kalte Öffnen).
+  a) Nur bauen geteilt: das Anzeige-Bild füllt weiter am Stück -> Verkaufen 10,9–12,9 ms (vorher 10,1–12,7): KEIN Gewinn.
+  b) Bauen + Füllen in der Aufgabe: Verkaufen 6,6–8,3, Auktionen 5,4–6,9, Markt 8,6, Buchhaltung 11,0–11,8 – ABER Übersicht 235–253 ms (Refresh
+     rechnet in einer Aufgabe Zwischenspeicher am Stück statt im Hintergrund) und Profit 21–28 ms (Bau ohne Pausen). Zu riskant -> zurückgenommen.
+VORSCHLAG (Entscheid Supervisor): Füllen im Anzeige-Bild teilen geht nur je Reiter sauber (Refresh-Wege mit Pausen, Übersicht/Profit ausnehmen).
+  Nutzen im Spiel unbelegt (Spiel AH-KALT Verkaufen 9,3 ms). Ich würde zuerst die Spielzeile "Reiter aufbauen/umhängen" beim ersten Klick messen
+  lassen (vorhandene Messzeile AH-STATE gilt nur beim AH-Öffnen) – Messzeile REITER-KALT beim ersten Klick als eigene kleine Version?
+KEIN BEFUND: ui-refresh/BAG_UPDATE (Spiel unauffällig), Tooltip, Händler, Reiter warm, alle Hintergrund-Aufgaben.
