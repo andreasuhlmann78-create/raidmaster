@@ -1,0 +1,41 @@
+AHSentinel 0.65.510 – Bericht zu den drei Protokoll-Zeilen aus AHS-NACHLAUF1 (Supervisor 13:05: vollscan:boden 51/83 ms, UI_Sell AUCTION_POSTED
+18 ms, AH-KALT Verkaufen-Reiter 21,2 ms – "je mit Ursache, gemessen") + Umsetzung – umgesetzt, zur Prüfung
+Zeit 15:22 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+Quelle: testberichte/diagnose/AHSentinel/0.65.506-8c4bb1a6c9d5.txt (Protokoll des Nutzers). Nachbau: Spieldaten lap1204, UI_REAL=1.
+
+1) AUCTION_POSTED 18 ms (10:58:05, Version 0.65.504: UI_Sell.lua:1039 = RecheckSelected -> Se:CheckPrice) und IM SELBEN AUGENBLICK
+   "UI_Sell.lua:1043 von SELLER_CHANGED 17 ms" (= UI:RefreshActive des Verkaufen-Reiters).
+   URSACHE (Nachbau gemessen, dbg_postev): verschachtelt – der Empfänger löst die Preisprüfung aus, diese SELLER_CHANGED; im Bild des
+   Einstellens kam SELLER_CHANGED 4×, jedes Mal baute UI:RefreshActive den Reiter neu (Bilder 5004.50:1 · 5004.80:4 · 5005.10:2; zusammen
+   3,30 ms im Nachbau). Die 18 ms im Spiel = vor allem diese 4 Neuzeichnungen (Verhältnis Spiel/Nachbau ~4–18×, Taschen im Spiel voller).
+   UMSETZUNG (UI_Sell.lua): SELLER_CHANGED zeichnet höchstens EINMAL je Bild neu (C_Timer.After(0)); Testroutine sofort wie bisher.
+   Nachbau danach: 5004.55:1 · 5004.85:1 · 5005.15:1, zusammen 2,19 ms. Test s446 (3): höchstens 1 je Bild (Gegenprobe 0.65.509: 4).
+2) AH-KALT Verkaufen 21,2 ms (12:59:17): die Zeile mischte zwei Zahlen. "Reiter bauen 21,2" war die Zeit vom Start der Aufgabe bis fertig
+   INKLUSIVE Warten auf die Aufgabe; die Rechenzeit selbst: "in 1 Bildern, längstes Bild 9,3 ms" (10:58:38 dasselbe 5,6 ms).
+   URSACHE der 9,3 ms (Nachbau dbg_buybuild TAB=sell, Hook-Zählung): fast nur Anlegen der Zeilen-Teile der zwei Tabellen (UI_Main UI:Table ->
+   MakeRow: Frames/Schriften); der Verkaufen-Reiter hatte KEINE Pause (Einkauf hat 6) -> immer ein Bild.
+   UMSETZUNG: UI_Sell vor jeder Tabelle UI:BuildPause; UI_Main UI:Table nach jeder Zeile UI:BuildPause (wirkt nur beim geteilten Bau: Vorbau/
+   kaltes Öffnen; sonst tut sie nichts) -> gilt für alle Reiter mit Tabellen. AH-KALT-Zeile jetzt: "Reiter bauen Rechenzeit X ms · bis fertig
+   Y ms (mit Warten auf die Aufgabe)". s446 (2): Budget 0 -> Verkaufen in ≥ 11 Bildern; s427 angepasst (Pausen je Zeile; 13 Bilder, längstes
+   0,8 ms bei Budget 0,5 ms; vorher Soll "genau 6 Pausenpunkte").
+3) vollscan:boden 51/83 ms ("0 Schritte · längster Schritt 51 ms bis Ende vollscan:boden"): die Bereinigungs-Schritte selbst höchstens 7 ms
+   (Zeile 12:44:26 "längster Schritt 7 ms, über 16 ms 0"). "0 Schritte" = das letzte Stück NACH der letzten Pause: A:YieldNow -> Messung eigener
+   Speicher (UpdateAddOnMemoryUsage, alle Addons, seit 0.65.501) -> Protokoll -> Auswertung (SelfCheck:OnScan, Prüfliste) – alles in EINEM Bild.
+   VERDACHT, ZU MESSEN: der grösste Teil ist UpdateAddOnMemoryUsage (im Spiel teuer, im Nachbau nicht nachbildbar); die Dauer stand bisher nicht im
+   Protokoll. UMSETZUNG (Vollscan.lua): Auswertung in einem eigenen Bild (A:YieldNow); Zeile "Bleibender Speicher …" nennt jetzt "Messung eigener
+   Speicher X ms (eigenes Bild, nicht gezählt) · Auswertung Y ms (eigenes Bild)"; LANGSAM nennt "davon Arbeit der Messung Z ms (nicht gezählt)"
+   (A.frameSelf), damit die Zahl aufgeht. Bitte im Spiel: Protokoll nach dem nächsten Vollscan mit Prüfliste -> beide Zeiten.
+   Ist UpdateAddOnMemoryUsage ≥ 16 ms: Vorschlag, die Messung nur jeden 2. Vollscan oder nur auf Knopfdruck (Entscheid).
+TESTS: s446_bericht_boden_kalt_posted (neu, 10/10), Gegenprobe 0.65.509 FAIL 5. Einzeln PASS: s262, s263, s401, s402, s413, s415, s416, s421,
+   s427 (angepasst), s428, s433, s434, s435, s89, s441, s443, s2.
+   FULL 1 (erster Lauf): BESTANDEN 565, FEHLGESCHLAGEN 1 – s424_fc_eval_pause "erwartet 1 Pause, bekommen 25". Ursache belegt: der Test zählte
+   JEDE A:Pause im Zeitfenster; der Vorbau des Verkaufen-Reiters (ui:prebuild) pausiert ab dieser Version je Tabellenzeile und lief gleichzeitig.
+   Test zählt jetzt nur Pausen der eigenen Aufgabe (A.currentJob): 0.65.510 PASS (1 Pause), 0.65.509 PASS, Gegenprobe 0.65.492 FAIL (0) wie gewollt.
+   Danach FULL ganz neu (Regel):
+SN-SCHUTZ: Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller gleich wie 0.65.509 (cmp); s345/s360/s366/s381/s388 vorher = nachher.
+   FULL=1 auf Kopie, ALLEIN, ganz neu nach der Test-Änderung: BESTANDEN 566, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.510.zip: OK
+   md5 AHSentinel-0.65.510.zip: f5536dc0ec73a25a8ccfca35c4fdab9c
+NÄCHSTE VERSION 0.65.511: Hinweis 14:50 NACHLAUF1 (gleiche Paare Abonnent+Grund in der Warteschlange überspringen + Test); danach AHS-REMEMBER1
+   (zuerst Spiel-Messung).
