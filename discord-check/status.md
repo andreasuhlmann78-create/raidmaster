@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-01T23:54:01Z (Commit 024021b), Server: Alpine Vanguard
+Geprüft: 2026-12-02T04:27:42Z (Commit 56fbc06), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -10,7 +10,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ✅ ok | AHSentinel | 0.65.486 | #ahsentinel | 2026-12-01 17:08 UTC | 6 Std. |
+| ✅ ok | AHSentinel | 0.65.486 | #ahsentinel | 2026-12-01 17:08 UTC | 11 Std. |
 | ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 3 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
@@ -19,17 +19,17 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 8 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 22 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.496.md | #ahsentinel | 100 % | 35 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.498.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 27 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.1.md | #barrow-taktik | 100 % | 28 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 27 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.102.md | #buffsentinel | 100 % | 7 Std. |
+| ✅ ok | buffsentinel__buffsentinel-0.9.102.md | #buffsentinel | 100 % | 12 Std. |
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 19 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.66.md | #guildsentinel | 100 % | 4 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.1.md | #hyjal-taktik | 100 % | 28 Tage |
 | ✅ ok | levelpilot__levelpilot-3.13.35.md | #levelpilot | 100 % | 3 Tage |
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 13 Tage |
-| ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 30 Tage |
+| ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 31 Tage |
 | ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 28 Tage |
 | ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 34 Tage |
 | ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 35 Tage |
