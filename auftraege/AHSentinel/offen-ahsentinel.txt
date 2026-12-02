@@ -9553,3 +9553,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (LevelPilot Comfort.lua MERCHANT_SHOW -> C:SellGrey, Option autoSellGrey ab Werk an, "/lp grau") und der AHS-Knopf beim Nutzer aus ist
   (vendorButton=false, Standard hängt an LevelPilot). Anleitung ergänzen: "Ist LevelPilot an: vorher /lp grau (Autoverkauf aus), danach wieder an;
   AHS-Optionen 'Knopf beim Händler' an". Oder Punkt als "nicht nötig – LevelPilot verkauft graue Items" führen, wenn LevelPilot geladen und autoSellGrey an.
+
+>>> PRÜFLISTE 10:56 (Bild Nutzer): 9 von 14 – HAENDLER-GOLD (nach /lp grau aus, "Beim Händler verkauft: 2 Items für 20") und REITER-SELBST erledigt.
+  BEFUND AHS-PL-TTREZ2 (MITTEL): dritter Versuch TT-REZEPT wieder offen, diesmal ALLE Bedingungen erfüllt: AH zu, Scan vor 10 Min., Schneiderei offen,
+  Rezept bekannt (Braune Leinenhose steht in der Rezeptliste, Zutaten Leinenstoffballen + Grober Faden). Tooltip zeigt die B1-Form ("Entzaubern statt
+  verkaufen +19", Entzauberwert, Marktwert, AHledger, Materialien) OHNE "Herstellkosten (Rezept)". Nebenbei war ein Händlerfenster offen (Händler
+  verkauft das Item nicht -> v nil -> Zweig InCraftWindow). Also: entweder InCraftWindow() false (A.Crafting.kind nicht gesetzt – das Berufsfenster
+  ist hier das ProfessionSentinel-Fenster; wird AHS' Crafting über TRADE_SKILL_* trotzdem gefüllt?) oder CraftCost nil (RecipeIndex ohne das Rezept /
+  BestUnit einer Zutat nil, z. B. Leinenstoffballen selbst hergestellt). AUFTRAG: im Entwicklermodus eine Diagnosezeile, warum im Berufsfenster
+  kein "craft" (kind, Rezept gefunden, welche Zutat ohne Preis); Nachbau mit Braune Leinenhose + PS-Fenster; Gegenprobe. Bis dahin Punkt nicht
+  vom Nutzer wiederholen lassen.
