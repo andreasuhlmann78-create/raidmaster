@@ -9399,3 +9399,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   1) Antwort an Kommentar "click post ... doesn't post it" (2 Tage alt): Text Punkt 4 aus 2026-11-30-1925-cf-post1.txt unverändert.
   2) Antwort an Kommentar "force the price history graph" (4 Tage alt): Text Punkt 5 mit Anpassung "removed in the current version (0.65.486). An option to show the chart in the tooltip again is planned. Until then, …".
   Keine weiteren offenen Fragen auf CurseForge (35 Kommentare gelesen). Nachfassen: wenn TT7b (0.65.489+) auf CurseForge ist, kurz melden "option now available" – nur mit Freigabe des Nutzers.
+
+>>> PRÜFLISTE 0.65.498 (Bild Nutzer 02.12. 06:48): Stand 2 von 14 erledigt (SN-RAD-B, POST-WS erledigt/erkannt).
+  - TR-ALLES "Fehler (erkannt)" = T126 H aus der Testroutine 06:26 -> AHS-T126g (siehe oben). Bleibt rot bis zur Lösung.
+  - VOLLSCAN-2X (Notiz, nachgeholt): "FEHLER bleibend +26474 KB (bereinigt; Ziel ≤ 10240) · am Ende -5706 KB · längste Lücke 81 ms (Nachlauf)".
+    BEFUND AHS-VS-BLEIB1 (MITTEL, Bedingung 0.66.0): bleibender Speicher je Vollscan 2,6× über Ziel; Nachlauf-Lücke 81 ms (Testroutine 06:26:
+    Nachlauf längstes Bild 83 ms, Warten auf Server 92 ms). Im Nachbau mit SV 12:04 zwei Vollscans ohne /reload: welche Tabellen bleiben
+    (je Bereich KB, wie SV-GROESSE1), Nachlauf-Schritt mit Stelle belegen. Mit T459/SP1 d abgleichen. Lösung mit Gegenprobe.
