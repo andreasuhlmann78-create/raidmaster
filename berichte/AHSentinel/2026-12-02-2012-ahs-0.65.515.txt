@@ -15,3 +15,4 @@ SN-SCHUTZ: s345/s360/s366/s381/s388 vorher (0.65.514) = nachher; diff -rq: AHAna
    addon_check: AHSentinel-0.65.515.zip: OK
    md5 AHSentinel-0.65.515.zip: c4f602bd75f6948e0c2cddb27137a33b
 SPIEL (Nutzer): nach /reload jeden Reiter einmal anklicken, dann /ahs protokoll -> Zeilen REITER-KALT (Arbeitsannahme bis dahin: Nachbau ≈ Spiel).
+NACHTRAG 20:20: Der Push um 20:02 löste den Release-Workflow NICHT aus (kein Lauf in actions/runs); von Hand gestartet (workflow_dispatch) -> Release v0.65.515 da, Asset = Zip (diff -rq gleich).
