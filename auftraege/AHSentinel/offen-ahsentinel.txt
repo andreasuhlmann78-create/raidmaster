@@ -9520,3 +9520,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   "-" nicht wie ein Fehler aussieht.
   FREMD: "langsamster Abonnent der Schnittstelle: ProfessionSentinel/PriceSource.lua:795 (scan) 32,2 ms, +1607 KB" (vorher 0,1–0,2 ms) – an
   ProfessionSentinel weitergeleitet (PS-SCAN1).
+
+>>> SPIELBILDER Nutzer 02.12. 10:33–10:36 (Prüfliste 0.65.503, 6 von 14):
+  BEFUND AHS-PL-SNRADA (MITTEL, Anleitung): Nutzer: "Sniper nimmt die 1.50s nicht an bei Ziel setzen". Bild 10:36: Felder Leinenstoff / Menge 1 /
+  Max "1s 50c" / BUDGET "1s" -> rote Zeile "Das Budget ist kleiner als der Max.-Preis für ein Stück." -> Ziel bleibt bei 50c. Ursache = Budget-Feld
+  (vorbelegt/übrig), nicht der Max-Wert. Die Anleitung SN-RAD-A ("Ziel wie eben: Leinenstoff, 1.50s, Ziel setzen") sagt nichts zum Budget.
+  AUFTRAG (nur Pruefliste.lua/Chat-Liste, SN-SCHUTZ: Sniper NICHT ändern): Anleitung ergänzen "Budget-Feld leer lassen (oder mindestens 1s50)".
+  Vorschlag für später (SN-Änderung nur mit Freigabe): Meldung nennt, dass das Ziel NICHT gespeichert wurde.
+  BEFUND AHS-PL-VS2X (HOCH, falscher Fehler): VOLLSCAN-2X steht 10:33 auf "Fehler (erkannt)" mit Notiz "Vollscan zweimal: … (VOLLSCAN) nachgeholt:
+  FEHLER bleibend +26474 KB … längste Lücke 81 ms" = die ALTE Messung von 06:48 (0.65.498, ganzer Lua-Speicher). SK1-h meldet in der Testroutine
+  10:30 dagegen "1 Fälle · 1 stimmig (seit 0.65.503)". Nach der Umbenennung (0.65.501) wird offenbar der alte, nachgeholte Wert auf VOLLSCAN-2X
+  gebucht. AUFTRAG: nur Messungen ab 0.65.501 (eigener Speicher) werten; alte "nachgeholt"-Notiz verwerfen; Test mit gespeicherter alter Notiz ->
+  bleibt offen bzw. neue Messung gewinnt. Gegenprobe 0.65.503.
