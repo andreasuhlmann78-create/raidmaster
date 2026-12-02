@@ -1372,3 +1372,9 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
   Belegt damit auch rückwirkend: die leeren Fenster seit 0.9.99 (13:25 "15539 zurückgelesen 0") kamen vom Steuerbyte, nicht von der Länge.
   Bitte prüfen: Wird jetzt gar nicht mehr gekürzt (kein Hinweis "zu lang" im kopierten Text)? Dann FENSTER-Zeile im nächsten Upload belegen
   und die Stufen-Kürzung nur noch als Rückfall behalten. Offen: Testroutine 0.9.104 (FEHLER zuerst, T250).
+
+>>> SPIELTEST 0.9.104 Testroutine (Nutzer 02.12. 08:34, Kopie berichte/Supervisor/2026-12-02-0834-bs-testroutine-0.9.104.txt): OK 248 · FEHLER 0 ·
+  übersprungen 11 · im Client prüfen 16. T250 bestanden: längste eigene Rechenzeit 33,1 ms (T294, ≤ 40; vorher 66,5 T295 -> T295 jetzt 31,3).
+  Bericht diesmal ungekürzt im Fenster (bis Prüfliste). BS-PROT-LEER2, BS-TB-KURZ, T250 im Spiel bestätigt.
+  0.9.104 FREI für download/ (BS-Sitzung legt die Zip dort ab, addon_check vorher; download/ 0.9.101 ersetzen).
+  Rest NIEDRIG: Schritte T25 182 ms / T27 97 ms (Testschritte, nicht Spiel-Code) – bei Gelegenheit in Bilder teilen.
