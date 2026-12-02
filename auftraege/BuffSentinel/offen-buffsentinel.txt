@@ -1332,3 +1332,10 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     T286: Rundungsrest im Client (14.000000953674) aus den Ist-Werten belegt – Test rundet auf 1/100 px, am Addon nichts falsch. Angenommen.
     T88: leerer Realm in Forever belegt (Upload 3 Profile ohne Realm) – Test an InitDB-Schlüssel angeglichen + Teilprüfung leerer Realm. Angenommen.
     Spieltest (Nutzer): /bsen protokoll -> oben die neuesten Einträge; /bsen testroutine -> T286/T88/T162 grün.
+
+>>> SPIELTEST 0.9.102 (Bild Nutzer 02.12. 07:52) – Supervisor 07:55: BEFUND BS-PROT-LEER2 (HOCH, Rückschritt): "/bsen protokoll" zeigt wieder ein LEERES
+  Fenster. Version belegt 0.9.102 (Upload 07:38: Sitzungen 02.12. 06:25–07:30 "v0.9.102"). In 0.9.101 zeigte das Fenster 7'900 Zeichen
+  (FENSTER 01.12. 16:44 "Stufen 16000:0 12000:0 8000:7900"). 0.9.102 hat die Fenster-Form geändert (BS-PROT-INHALT: Diagnose ≤ 2'500 Bytes,
+  dann neueste Einträge) – dabei geht die Kürzung/Rücklese-Prüfung offenbar verloren. Die FENSTER-Zeile zum Öffnen 07:52 kommt mit dem
+  nächsten Upload (nach /reload) – auswerten. AUFTRAG: Ursache im Code belegen (welche Stufe, zurückgelesen?), Nachbau mit dem echten
+  diagExport aus dem Upload 07:38 (40'000+ Zeichen), Fenster muss Text zeigen; Gegenprobe 0.9.101 (Text) / 0.9.102 (leer). download/ bleibt 0.9.101.
