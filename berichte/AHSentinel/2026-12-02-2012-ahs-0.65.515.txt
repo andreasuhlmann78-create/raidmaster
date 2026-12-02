@@ -1,0 +1,17 @@
+AHSentinel 0.65.515 – REITER-KALT (Vorschlag N1, Freigabe Supervisor 19:20; nur Messung, kein Verhalten) – umgesetzt, zur Prüfung
+Zeit 20:12 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026 (Nachtschicht)
+
+UMSETZUNG (UI_Main.lua, Diag.lua): UI:SelectTab misst beim ERSTEN Bau eines Reiters (Bauer) und dem ersten Füllen (RefreshActive) mit debugprofilestop;
+  UI:NoteKalt -> Protokoll "REITER-KALT Reiter <id> zum ersten Mal: X ms in 1 Bild (bauen B, füllen F) · n Tabellen-Zeilen angelegt · Speicher …",
+  einmal je Reiter und Sitzung, nicht in der Testroutine. Zeilen: UI.rowsMade in UI:Table (Zähler). Diag: REITER-KALT in "Wichtige Zeilen".
+  Sniper/Wächter: gemessen von aussen in UI_Main (UI:SelectTab), keine Zeile in Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller (cmp gleich).
+  Reiter, die schon vorgebaut/kalt geteilt geöffnet wurden (AH-KALT, ui:prebuild), erzeugen keine Zeile (dort misst AH-KALT).
+TEST s451_reiter_kalt_messung (neu, 7/7): Verkaufen/Buchhaltung/Sniper/Wächter (+ Einkauf über die Gruppe): je genau eine Zeile, Felder vollständig,
+  gesamt ≥ bauen, zweiter Klick keine Zeile, im Block "Wichtige Zeilen". Nachbau-Ausgabe (ohne Spieldaten): sell 2,5 (bauen 1,9 / füllen 0,5, 21 Zeilen),
+  ledger 6,6 (78), buy 8,8 (94), sniper 4,8 (22), watcher 3,3 (14). Gegenprobe 0.65.514 FAIL 4. Einzeln PASS: s435, s427, s421, s446.
+SN-SCHUTZ: s345/s360/s366/s381/s388 vorher (0.65.514) = nachher; diff -rq: AHAnalyzerPro (Version), Diag, UI_Main, toc, CHANGELOG.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 571, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.515.zip: OK
+   md5 AHSentinel-0.65.515.zip: c4f602bd75f6948e0c2cddb27137a33b
+SPIEL (Nutzer): nach /reload jeden Reiter einmal anklicken, dann /ahs protokoll -> Zeilen REITER-KALT (Arbeitsannahme bis dahin: Nachbau ≈ Spiel).
