@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 00:18 · Version 0.65.496 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.486
+## Stand 02.12.2026 01:04 · Version 0.65.496 (Discord); Referenz SN-SCHUTZ 0.65.476 (SN-ROT3 a; Rückweg 0.65.475); CurseForge 0.65.486
 Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.496 (= /tmp/claude-0/ahs496).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
@@ -9,7 +9,7 @@ Nachbau:
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip angeben.
 
 ## Gerade in Arbeit
-- ANGENOMMEN bis 0.65.493 (CF 18:00 hochgeladen: 0.65.486, Datei-ID 9951412). ANGENOMMEN auch 0.65.494. 0.65.495 NICHT angenommen (Supervisor 23:50: Pausen gaben nie ab, pcall-Grenze – richtig). Zur Prüfung: 0.65.496 (AHSTATE2-B). Nacht-Hinweis 21:58: 1 erledigt (wReason-Kommentar: Supervisor 22:30 NICHT frei, Nutzer 06:15), 2 = 0.65.495, 3 Inventur 22:18 im Repo. T261 angenommen (erledigt). Supervisor 18:42: Grösse AHSentinel.lua (ladAll ~+660 KB) im nächsten Upload nennen. Entscheid 17:21: durcharbeiten bis 02.12. 06:15, Wecker alle 15 Min. (send_later).
+- ANGENOMMEN bis 0.65.493 (CF 18:00 hochgeladen: 0.65.486, Datei-ID 9951412). ANGENOMMEN auch 0.65.494. 0.65.495 NICHT angenommen (pcall-Grenze, Befund richtig); 0.65.496 ANGENOMMEN 00:45. Zur Prüfung: nichts offen. Ohne Spieldaten nichts Baubares offen. Nacht-Hinweis 21:58: 1 erledigt (wReason-Kommentar: Supervisor 22:30 NICHT frei, Nutzer 06:15), 2 = 0.65.495, 3 Inventur 22:18 im Repo. T261 angenommen (erledigt). Supervisor 18:42: Grösse AHSentinel.lua (ladAll ~+660 KB) im nächsten Upload nennen. Entscheid 17:21: durcharbeiten bis 02.12. 06:15, Wecker alle 15 Min. (send_later).
 - Danach: Spiel-Rückmeldungen abwarten (AH-KALT, FC-EVAL1-Stelle, Lohnt bis noladder), Masterplan 0.66.0. FULL 20:55 verworfen (s425 parallel). Im Spiel: 2 Vollscans je Sitzung (Supervisor 14:40).
   Hinweise NIEDRIG: CSV Trend_30T leer (27 Tage < 30), AH-STATE 16,8 ms vor Vorbau, Kommentar wReason "g" anpassen.
   Debug-Szenarien mit echten Daten: /tmp/claude-0/simd2 (dbg_warm_echt, dbg_steps_echt; SV_FILE=/tmp/claude-0/lap0744/AHSentinel.lua).
