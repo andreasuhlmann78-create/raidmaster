@@ -1,0 +1,26 @@
+AHSentinel 0.65.517 – N2 Nacharbeit: Zusammenfassung der Testroutine „alles“ über L (enUS) – umgesetzt, zur Prüfung
+Zeit 22:02 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026 (Nachtschicht)
+
+ANLASS: eigener Fund NIEDRIG aus Bericht 0.65.516 – im enUS-Client war die Zusammenfassung von "/ahs testroutine alles" gemischt
+  ("FEHLER – 1073 OK, 1 FEHLER, 47 übersprungen", "bestanden", "noch offen"): TR:AllLines setzte Zählertext und Statuswörter fest deutsch.
+GEÄNDERT (nur TestRoutine.lua + 10 Locale-Dateien + Version/toc/CHANGELOG; Produkt-Code unverändert):
+  TR:AllLines: Zählertext über L[" – %d OK, %d FEHLER, %d übersprungen, Sandbox %s"], Status über L["bestanden"|"FEHLER"|"nicht prüfbar"|
+  "abgebrochen"|"noch offen"], Zeile "Kette abgebrochen" über L. Neue Schlüssel in allen 10 Locale-Dateien (deDE = Schlüssel, unverändert).
+  T333 (prüft die Zeilen) erwartet jetzt L["nicht prüfbar"] statt des festen Worts – sonst im enUS-Lauf neu rot (vor der Änderung gefunden).
+ERGEBNIS:
+  Nachbau TR-ALLES UI_REAL enUS (dbg_tralles): "Test routine all: 5 of 9 passed … (checks: 1177 OK, 1 ERRORS, 53 skipped)", Zeilen
+  "passed – 7 OK, 0 ERRORS, 0 skipped, sandbox OK" usw.; einziger FEHLER weiter T359 (SN-SCHUTZ, Freigabe Nutzer offen). Dauer Nachbau 7,2 Min.
+  deDE unverändert: s272_testroutine_alles PASS 28/28; s42_testroutine_auto PASS 8/8, @enUS PASS 8/8.
+  NEU s453_tr_alles_zusammenfassung_sprache (Auftrag Supervisor 21:40 "Test um die Kopfzeile ergänzen"; eigenes Szenario statt s42, weil
+  s42 nur Teil "auto" laufen lässt und TR:AllLines erst mit TR.all rechnet): alle Status (bestanden/FEHLER/nicht prüfbar/noch offen/abgebrochen/
+  Kette abgebrochen) + Kopfzeile. 0.65.517 deDE PASS 6/6, enUS PASS 7/7; Gegenprobe 0.65.516 deDE PASS, enUS FAIL 2 (Kopf/Zeilen deutsch).
+  s453 kam NACH dem FULL in run_all.sh (Einzellauf oben); im FULL ab 0.65.518 fest dabei.
+OFFEN (nicht gebaut, NIEDRIG, nur Entwicklermodus): die Detailtexte einzelner Schritte bleiben deutsch (Wächter "56 Runden in 1 Min. · längste
+  Wächter-Rechenzeit …", HILFE-GRP "deutsch 4 Gruppen …", Vollscan "bleibend +12 KB …") – sie sind zugleich Protokoll-/Prüflisten-Text und
+  werden von Prüfungen (T858, T863, s272) wörtlich erwartet; Übersetzung wäre ein eigenes Bündel mit Anpassung dieser Prüfungen.
+SN-SCHUTZ: SN-Dateien + Seller unverändert (diff -rq gegen 0.65.516: nur TestRoutine, Locale*, AHAnalyzerPro (Version), toc, CHANGELOG);
+  s345/s360/s366/s381/s388 vorher = nachher.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 572, FEHLGESCHLAGEN 0 (Reihenfolge der Tests = 0.65.516)
+   addon_check: AHSentinel-0.65.517.zip: OK
+   md5 AHSentinel-0.65.517.zip: e62f33db5d9227d1c4413f5316bd74e8
