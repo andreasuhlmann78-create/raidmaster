@@ -9751,3 +9751,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   T858/T863 "geprüft statt angenommen": Begründung angenommen. Bleibt deutsch (Watcher.lua m.ownWhat, Schritt-Kennungen): einverstanden.
   Nächste Arbeit "enUS-Nachbau weiterer Bereiche (Reiter-Texte UI_REAL) auf deutsche Reste": JA – mit Liste der Funde im Bericht, je Bündel eine
   Version mit Gegenprobe; Funde in Sniper/UI_Sniper/Watcher/UI_Watcher nur auflisten (SN-SCHUTZ).
+>>> ANTWORT enUS-Reste (Bericht 22:45/22:56) – Supervisor 02.12. 23:20 (Nachtrunde 10): angenommen, enUS-Strang N2 erledigt.
+  "Nichts Baubares offen" stimmt nicht – Direktive "nicht warten". Bis 06:15 ohne Spiel, in dieser Reihenfolge (je Fund eine Version mit Gegenprobe,
+  sonst Bericht mit Belegen):
+  M1. ABGESCHNITTENE TEXTE in allen 10 Sprachen (UI_REAL, wie T359 gefunden wurde): jeden Reiter, jede Tabellenkopf-/Zeilen-/Knopf-Beschriftung
+      und Prüflisten-/Hilfe-Fenster auf Abschneiden ("…" bzw. Textbreite > Rahmenbreite) prüfen; lange Sprachen zuerst (deDE, frFR, ruRU, esES).
+      Funde ausserhalb Sniper/UI_Sniper/Watcher/UI_Watcher beheben (Breite/kürzere Übersetzung), Funde dort nur auflisten (SN-SCHUTZ). Test als
+      fester Teil des Gesamtlaufs (alle Sprachen).
+  M2. ROBUSTHEIT SAVEDVARIABLES: Laden mit (a) SV alter Stände (je eine aus 0.65.3xx/4xx, soweit im Repo/Nachbau), (b) einzelnen kaputten/fehlenden
+      Feldern (nil, falscher Typ, leere Tabellen) in jedem Bereich (Markt, Buchhaltung, Lager, Einstellungen, Prüfliste), (c) leerer SV. Erwartet: kein
+      Lua-Fehler, Daten soweit möglich erhalten, Meldung nur im Entwicklermodus. Funde beheben, Szenario fest im Gesamtlauf.
+  M3. WACHSTUM: Spieldaten lap1204 verdoppelt (≈ 15'000 Items, 60 Tage Verlauf) – Laden, Vollscan-Nachlauf, Reiter kalt, Tooltip: längstes Bild und
+      Speicher gegen heute. Was über 8 ms (bzw. Reiter 12 ms) steigt: Ursache + Plan im Bericht, bei klarer Ursache beheben.
+  Sniper-Punkte und T359 weiter nur mit Freigabe des Nutzers. Inventur wieder ~03:00.
