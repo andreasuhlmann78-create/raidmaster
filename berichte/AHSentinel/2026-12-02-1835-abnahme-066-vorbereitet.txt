@@ -1,0 +1,28 @@
+BERICHT AHSentinel – Abnahme-Runde 0.66.0 VORBEREITET (Masterplan 5.4, Nacht-Reihenfolge Punkt 4) · 02.12.2026 18:35
+Projekt-Sitzung AHSentinel. NICHT veröffentlicht – 0.66.0 erst nach Abnahme (CurseForge bleibt 0.65.486).
+
+STAND
+- Code abgenommen bis 0.65.512 (Supervisor 18:05). Zur Prüfung: 0.65.513 (REMEMBER1 Schritt 2).
+- Nachbau-Gesamtlauf: 0.65.513 569/569 (allein, 18:31).
+- Prüfliste (Entwicklermodus, /ahs pruefliste): 10 von 14 im Spiel erledigt (Stand Bilder Nutzer bis 12:39):
+  SN-BTN1, SN-RAD-B, SN-RAD-A, POST-WS, POST-TEUER, MEINE-AUKT, POST-ALLES, MEIN-LAGER, HAENDLER-GOLD, REITER-SELBST.
+
+0.66.0 – BEDINGUNGEN
+[ ] Prüfliste 14/14 – offen 4 (unten, Spieltests 1–4)
+[ ] Schritt 2 im Spiel grün: Vollscans ohne Ruckeln (VOLLSCAN-2X; hängt an PS-SCAN1 – ProfessionSentinel ~44 ms in einem Bild)
+[ ] 5.1 TT-DE2 = Punkt TT-REZEPT; 5.2 MR2 = MEIN-LAGER [x]; 5.3 RK3–RK8 im Spiel (Teil von TR-ALLES)
+[x] 3.4 Testbericht MARKT-KERN vollständig (s394)
+[x] Nachbau-Gesamtlauf ganz grün (0.65.513: 569/569, mit altem AH und enUS)
+[ ] Sniper-Spieltest SN-ROT3 (a) – keine Bedingung; 0.66.0 selbst ändert nichts am Sniper (SN-SCHUTZ)
+Ablauf: 0.66.0 = letzte abgenommene 0.65.x + nur Versionsnummer/CHANGELOG (Entwurf liegt bereit: Sammlung 0.65.476–0.65.51x), eigener Bericht.
+
+SPIELTESTS FÜR DEN NUTZER (Reihenfolge, je ~5 Min., Entwicklermodus an, neueste Version)
+1. TT-REZEPT: AH zu. Beruf mit vielen Rezepten öffnen (Schneiderei). 3 Sekunden warten. Maus auf ein Rezept (Ergebnis entzauberbar).
+   Erwartet: Tooltip mit Herstellkosten; Chat "TT-REZEPT erledigt (erkannt)". Danach /ahs protokoll -> Zeile BERUF-MERKEN (Bilder, längstes Stück).
+2. ABBRECHEN-GRAU: /reload, AH öffnen, oben „Meine Auktionen“, sofort „Aktualisieren“, Maus auf „Abbrechen“ (grau, solange Preise fehlen).
+3. TR-ALLES: AH offen, /ahs testroutine alles, nichts anklicken (dauert einige Minuten). Erwartet: 0 FEHLER (enthält RK3–RK8, T126).
+4. VOLLSCAN-2X: zwei Vollscans nacheinander. Erwartet bis PS-SCAN1: rot mit "davon ProfessionSentinel … (anderes Addon, du musst nichts tun)".
+   Danach /ahs protokoll -> "Bleibender Speicher … Messung eigener Speicher X ms" (X ≥ 16 ms -> Entscheid: nur jeden 2. Vollscan/Knopf).
+Nach jedem Punkt: Bild der Prüfliste (/ahs pruefliste) oder Protokoll ins Repo (Diagnose-Upload) – die Prüf-Sitzung wertet aus.
+
+NACH DEN SPIELTESTS (Sitzung AHS): Befunde beheben -> 0.66.0 nur Version/CHANGELOG -> Bericht -> Abnahme Supervisor -> CurseForge 18:00.
