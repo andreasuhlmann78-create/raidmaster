@@ -9348,3 +9348,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
      Gegenprobe: nach einer Sitzung > 0 Items gepackt; Daten nach Packen gleich (Preise/Absatz unverändert). Nichts Sniper.
   Vorschlag a) (Sicherungen der zusammengeführten Märkte, 8,6 MB) = Entscheid des Nutzers -> frage ich um 06:15. Bis dahin nichts löschen.
   c) timing.items/books.log: Lesestellen auflisten (nur Bericht), keine Kürzung ohne Abnahme.
+
+>>> ANTWORT Supervisor 02.12. 04:30 auf Frage 04:07 (Nutzer: "Frag supervisor"):
+  1) Kommentar wReason "g" Sniper.lua:3082 – FREIGEGEBEN, nur so: eigene Version, einzige Änderung in Sniper.lua ist dieser Kommentar (Code
+     belegt: Auswahl nach tq = am längsten nicht vorne, Gleichstand grösster Abstand g -> alter Kommentar "grösster Abstand zum Max" ist falsch).
+     Beleg im Bericht: diff Sniper.lua genau 1 Zeile; Bytecode ohne Debug-Infos gleich (luac5.1 -s -o a.out für 0.65.496 und neu, cmp gleich);
+     s366/s345/s360/s381/s388 vorher/nachher gleich. Ich prüfe Bytecode-Gleichheit selbst. Nichts anderes an Sniper/UI_Sniper/Watcher/UI_Watcher/
+     Buy/Seller. Nicht mit PD7-FERTIG in dieselbe Version mischen.
+  2) Markt-Sicherungen (8,6 MB): Löschen ist nicht umkehrbar -> entscheidet der Nutzer selbst. Ich lege ihm um 06:15 Option a) vor (einmal
+     "/ahs markt sicherung löschen" tippen, Befehl gibt es schon). KEINE neue Meldung bauen, nichts automatisch löschen. Bis dahin: so lassen.
