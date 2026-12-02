@@ -9574,3 +9574,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   AUFTRAG: Ursache im Code + Protokoll (EINSTELLEN-/POST-Zeile 10:57) belegen; Vorschlag beim Auswählen = Vorschlag nach dem Einstellen; Test
   "Mindestpreis 22, günstigstes 15, kein Tippen -> Feld 22, eingestellt 22"; Gegenprobe 0.65.503. SN-SCHUTZ: Seller.lua ist geschützt -> falls die
   Ursache dort liegt, Änderung nur als eigene Version mit Freigabe.
+
+>>> ABNAHME 0.65.504 (AHS-PL-TTREZ, TT-REZEPT auch bei altem Scan) – Supervisor 02.12. 11:35: ANGENOMMEN (Code). md5 e31245f3e415efe50165fb352e36980c = Bericht.
+  diff gegen 0.65.503: Tooltip, Pruefliste (+Version/toc/CHANGELOG). SN-SCHUTZ cmp gleich. s439 5/5 PASS, Gegenprobe 0.65.503 FAIL 2. s434 7/7. addon_check OK.
+  Offen bleibt AHS-PL-TTREZ2 (dritter Versuch 10:56 mit frischem Scan, AH zu: trotzdem keine Herstellkosten – Diagnosezeile nötig).
+>>> ENTSCHEID NUTZER 02.12. 11:30 + FREIGABE AHS-POST-MIN1 (HOCH) – Antwort auf Frage 11:07: Option b) "V1 bleibt", ausdrücklich bestätigt:
+  unter 20c gleicher Preis wie das günstigste Angebot, ab 20c 1c darunter, bei nur 1–5 Stück am günstigsten Preis die nächste Stufe, nie unter dem
+  Händlerpreis; Mindestpreis aus dem Einkauf NUR als Hinweis (gut sichtbar, z. B. "Verkauf mit Verlust: Einkauf 17c – warten oder Händler");
+  Vorschlag vor und nach dem Einstellen GLEICH (eine Rechnung, kein Sprung auf den Mindestpreis, auch wenn das eigene Angebot das günstigste ist).
+  FREIGABE SN-SCHUTZ: Seller.lua darf für GENAU diesen Punkt geändert werden, als eigene Version (nichts anderes in Sniper/Watcher/Buy/Seller).
+  Belege: diff Seller.lua nur Se:SuggestRaw2/zugehörige Stellen; Test "Mindestpreis 22, günstigstes 15, kein Tippen -> Feld 15, eingestellt 15,
+  danach Feld 15" + "eigenes Angebot günstigstes -> Vorschlag unverändert" + Händler-Untergrenze; Gegenprobe 0.65.504; Sniper-Tests s366/s345/
+  s360/s381/s388 vorher/nachher gleich. Entscheid steht in shared/wissen/entscheide.md.
