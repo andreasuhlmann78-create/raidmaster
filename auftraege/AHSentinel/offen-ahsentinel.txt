@@ -9483,3 +9483,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   HINWEIS: Ketten-Zeile zeigt weiter "279972 … 2457 %" mit "gerechnet 02.12. 06:46" = alter Cache vor 0.65.500. Nach Versionswechsel Ketten neu
   rechnen (Cache mit Version verwerfen), sonst bleibt die falsche Empfehlung bis zur nächsten Rechnung stehen.
   GUT: PD7 "gespeichert 21712 Items, 29380 -> 9899 KB, geladen 20716, 0 Fehler". noladder 6. Vollscan Nachlauf weiter 123 ms (VS-BLEIB1/Lücke offen).
+
+>>> ABNAHME 0.65.501 (AHS-PL-AUTO + VS-BLEIB1 a) und 0.65.502 (AHS-PROT-FILTER) – Supervisor 02.12. 09:15: ANGENOMMEN (Code).
+  md5 501 cce35b88f993cc1b149c93241122a860, 502 a91950f8656bd4b4154d0cce5753dad2 = Berichte. SN-SCHUTZ cmp 500->502 gleich; shared
+  GoldSentinelPruefliste.lua unverändert. diff 500->501: Pruefliste, Mailer, UI_Auctions, UI_MarketView, Tooltip, UI_Main, Vollscan, SelfCheck,
+  TestRoutine (+Version/toc/CHANGELOG); 501->502: nur Diag (+Version/toc/CHANGELOG).
+  s433 34/34, s434 7/7, s435 7/7 PASS; Gegenprobe 0.65.500: FAIL 13 / 2 / 4 (s435 auch auf 0.65.501 FAIL 4). s43 15/15, s47 10/10, s48 12/12. addon_check OK.
+  Guter Fund: VOLLSCAN-2X wurde seit 0.65.305 nie abgehakt (SK1-h meldete an "VOLLSCAN"). Chat-Liste statt Fenster wegen shared-Datei – richtig.
+  HINWEIS NIEDRIG: Tooltip.lua TT-REZEPT baut string.format(+FormatMoney) bei jedem Berufsfenster-Tooltip, auch ausserhalb Entwicklermodus
+  (plRezeptDone wird nur gesetzt, wenn Hit greift?) -> erst P:On() prüfen, dann Text bauen.
+  REIHENFOLGE: AHS-T126i (HOCH, 08:48, MV:BuildVendor synchron 67 ms) kam NACH PROT-FILTER (NIEDRIG) – bitte jetzt T126i als Nächstes.
