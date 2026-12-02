@@ -1355,3 +1355,14 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Bild 66,5 ms (T295)", T294 31,3 ms; gestern 27,6 ms. T295 neu/teurer in 0.9.102? -> im vollständigen Bericht (Upload) belegen.
   - Schritte über 16 ms: T25 170, T27 110, T295 66, T294 35, T48 29, T269 27, T259 23, T18 22 – Testschritte; nur bewerten, was im echten Spiel läuft.
   download/ bleibt 0.9.101 (BS-PROT-LEER2 + dieser Punkt).
+
+>>> ABNAHME 0.9.103 + 0.9.104 (Supervisor 02.12. 08:15): ANGENOMMEN (Code), Testversionen – download/ bleibt 0.9.101 bis Spieltest.
+  md5 0.9.103 201fec5ce45cb830b2ff51525c862a89, 0.9.104 c601118ecb4cd1fd00c19a8a9c93f440 = Berichte. 0.9.102 aus Git = 3141517b… (wie Abnahme).
+  BS-PROT-LEER2 Ursache selbst nachgeprüft: im Upload 07:38 (BuffSentinel.lua, Laptop forever) 46 rohe 0x02-Bytes – passt zu
+  "nameplateFriendlyPlayerAuraDisplay=\x02C". Sehr gute Ursachenarbeit (auch der Widerspruch "gekürzt auf 0" erklärt).
+  diff 0.9.102->103: Core, Diag (Printable/Clean/DiagText), Dispel (PLAKETTE-Liste über Printable), Locales, SelfTest, toc, CHANGELOG.
+  diff 0.9.103->104: Core, Diag (Printable ohne \t/\n, ohne Treffer kein neuer Text), Locales, SelfTest (T294/T295 in Bildern, T297), toc, CHANGELOG.
+  CTRL_KEEP "[%z\1-\8\11-\31\127]" lässt \t und \n stehen – richtig. ReportFailFirst nur fürs Fenster, Upload unverändert – richtig.
+  addon_check 0.9.104 OK (0.9.103 nur "niedriger als 0.9.104").
+  Im Spiel (0.9.104): /reload -> /bsen protokoll (Text sichtbar, FENSTER-Zeile mit Stufe und zurückgelesen > 0) -> /bsen testroutine
+  (FEHLER-Zeile steht vorn; T250 längstes eigenes Bild ≤ 40 ms).
