@@ -1,0 +1,36 @@
+AHSentinel – AHS-VS-BLEIB1 (bleibender Speicher je Vollscan, Nachlauf-Lücke) – Messung und Vorschlag, umgesetzt (Messung), zur Prüfung
+Projekt-Sitzung AHSentinel, 02.12.2026 07:19. Stand 0.65.499. Noch KEINE Code-Änderung (Entscheid nötig, siehe 5).
+
+1) NACHBAU (Spieldaten SV 12:04, 7'630 Items, je Item 33 Angebote = 252'780 Auktionen wie im Spiel 249'936; Ballast 150 MB;
+   neues Debug-Szenario dbg_vs2sv: drei Vollscans ohne /reload, je Scan Ende/Boden/Lücke, danach vollständige Bereinigung):
+   - bleibend (vollständige Bereinigung): Scan 2 +5'789 KB · Scan 3 +3'561 KB (Boden-Messung wie im Spiel: +8'423 / +3'674 KB).
+   - Mit 5 Angeboten je Item (38'300 Auktionen): Scan 2 +5'666 · Scan 3 +3'578 KB -> fast unabhängig von der Zahl der Auktionen.
+2) WAS BLEIBT (je Bereich, Freigeben-Messung: Feld auf nil, vollständige Bereinigung, Differenz):
+   nach Scan 1: VS.pool 18'272 KB (Vorrat der Lese-Tabellen je Item, VF1 b: absichtlich zwischen Scans wiederverwendet) · feedItems 2'022 ·
+     cmp 1'697 · bigCnt 320 · ladCache 317 · bigIds 128 KB.
+   nach Scan 2 NEU dazu: cmpSpare/zweiter Satz 1'280 KB + bestSpare 980 KB (Doppelpuffer AHS-SP1 b: der 2. Vollscan legt den Vorrats-Satz
+     EINMAL an, ab Scan 3 wird er wiederverwendet) + ladCache +226 KB = ~2,5 MB einmalig.
+   Einträge 2->3 (A.db/VS/A): nur db.marketData +38'300 Zahlen (je Item ein Verlaufseintrag à 5 Zahlen = die neuen Preise), sonst < 100.
+   -> Scan 2 = 2,5 MB einmalig (zweiter Satz) + Verlauf; Scan 3+ = nur Verlauf.
+3) WARUM DER VERLAUF MEHR ALS 0,6 MB JE SCAN BELEGT (belegt im Nachbau, Rechnung mit den SV-Längen, Szenario dbg_hfgrow):
+   38'300 Zahlen × 16 Byte = 0,6 MB. Lua 5.1 verdoppelt den Array-Teil einer Liste, wenn sie über eine Zweierpotenz wächst; die
+   Verlaufslisten aller Items wachsen im Gleichschritt (ein Eintrag je Scan), Länge Median 240 Zahlen. Gerechnet für die nächsten Scans
+   ab SV 12:04: Scan 1–3 je +3,0–3,5 MB (959/944/878 Listen über 256), dann weniger, um Scan 48–56 bis +6,8 MB (Listen über 512).
+   Das passt zum Nachbau Scan 3 (+3,6 MB). Daten, die Rechnungen brauchen – nicht kürzbar ohne Verlust; PD7 packt beim Ausloggen.
+4) SPIEL GEGEN NACHBAU: Im Spiel +26'474 KB (Prüfliste) bzw. +29'530 KB (SK1-h 01.12. 16:14, "2. Vollscan seit dem Laden").
+   - Die Boden-Messung (VS:MeasureFloor -> GCKB) ist der GANZE Lua-Speicher ALLER Addons (collectgarbage("count")); zwischen zwei
+     Vollscans (≥ 15 Min.) wächst auch der Speicher anderer Addons. AHSentinel selbst: Nachbau 5,8 MB (Scan 2) / 3,6 MB (Scan 3+).
+   - Verdacht, zu messen: der Rest (~20 MB) ist nicht AHSentinel. Beleg fehlt, weil im Spiel nur der ganze Lua-Speicher gemessen wird.
+   - Nachlauf-Lücke 81 ms: Testroutine 06:26 "Nachlauf: 0 ms, längster Frame 83 ms" = eigene Arbeit im Nachlauf 0 ms; das Bild ist
+     Spiel/andere Addons/Bereinigung (Spiel läuft mit 30 B/s: 2'044 von 3'244 Bildern > 33 ms). Nachbau: Lücke 38–43 ms, davon eigene Arbeit
+     1–7 ms ("Rest 33–36 ms" = Nachbau-Rahmen). Die Stelle der Lücke im Spiel steht in der Zeile "VOLLSCAN Messung … Lücke … (Nachlauf: …)"
+     (eigene Arbeit / Ereignis / Aufgaben / Rest) – bitte diese Zeile aus /ahs protokoll VOLLSCAN, dann belege ich sie genau.
+5) VORSCHLAG (Entscheid Prüf-Sitzung, vor Umsetzung):
+   a) Messung: am Ende von MeasureFloor (nur mit Prüfliste/Testroutine, nie im normalen Spiel) EINMAL den eigenen Speicher messen
+      (UpdateAddOnMemoryUsage + GetAddOnMemoryUsage("AHSentinel"); teuer, deshalb nur dort; Zeit ausgewiesen) und VOLLSCAN-2X/SK1-h auf
+      "AHSentinel bleibend" bewerten, den ganzen Lua-Speicher nur als Auskunft. Gegenprobe im Nachbau: Ballast wächst zwischen den Scans
+      um 20 MB -> alt FEHLER, neu ok; AHSentinel wächst um 12 MB -> neu FEHLER.
+   b) Ziel je Scan: Scan 2 enthält einmalig den zweiten Satz (~2,5 MB) -> Ziel ≤ 10 MB bleibt erreichbar; oder Bewertung erst ab Scan 3.
+   c) Verlauf: keine Änderung (Daten). Optional später: Verlaufslisten beim Laden mit Reserve anlegen (kein Gleichschritt) – nur mit Abnahme.
+   Ohne Antwort setze ich a) um (nur Messung, keine Wirkung im Spiel), mit Gegenprobe, als 0.65.500.
+Debug-Szenarien (Arbeitsordner): dbg_vs2sv (VS_PER, DROP=1/2), dbg_hfgrow.
