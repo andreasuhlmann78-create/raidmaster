@@ -1,6 +1,6 @@
 {
-  "geprueft": "2026-12-02T14:37:33Z",
-  "commit": "6689700",
+  "geprueft": "2026-12-02T15:34:21Z",
+  "commit": "e32e932",
   "ok": true,
   "fehler": null,
   "hinweis": "Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.",
@@ -8,155 +8,147 @@
     {
       "datei": "announce/addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md",
       "kanal": "addon-hilfe",
-      "seit_push_min": 13183,
+      "seit_push_min": 13240,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/ahsentinel__ahsentinel-0-vorstellung-1.8.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 33690,
+      "seit_push_min": 33747,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
-      "datei": "announce/ahsentinel__ahsentinel-0.65.510.md",
+      "datei": "announce/ahsentinel__ahsentinel-0.65.511.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 14,
-      "abdeckung": 0.222,
-      "status": "wartet",
-      "fehlende_zeilen": [
-        "## AHSentinel 0.65.510",
-        "- Weniger Ruckeln beim Einstellen: nach \"Einstellen\" wird der Verkaufen-Reiter höchstens einmal je Bild neu gezeichnet (vorher bis zu 4× im selben Bild).",
-        "- Weniger Ruckeln beim Öffnen des AH: Reiter mit Tabellen (Verkaufen, Einkauf …) werden beim ersten Öffnen in kleineren Stücken aufgebaut, wenn ein Bild sonst z",
-        "- Weniger Ruckeln nach dem Vollscan (nur Entwickler/Prüfliste): die Auswertung der Speicher-Messung läuft in einem eigenen Bild; das Protokoll nennt jetzt alle ",
-        "- Less stutter when posting: after \"Post\" the Sell tab is redrawn at most once per frame (before up to 4× in the same frame)."
-      ],
-      "status_eigentlich": "veraltet"
+      "seit_push_min": 35,
+      "abdeckung": 1.0,
+      "status": "ok"
     },
     {
       "datei": "announce/ahsentinel__ahsentinel-hilfe-1.0.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 40888,
+      "seit_push_min": 40945,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/barrow-taktik__uebersicht-1.1.md",
       "kanal": "barrow-taktik",
-      "seit_push_min": 41718,
+      "seit_push_min": 41775,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/buffsentinel__buffsentinel-0-vorstellung-12.md",
       "kanal": "buffsentinel",
-      "seit_push_min": 40838,
+      "seit_push_min": 40894,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/buffsentinel__buffsentinel-0.9.104.md",
       "kanal": "buffsentinel",
-      "seit_push_min": 449,
+      "seit_push_min": 506,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/guildsentinel__guildsentinel-0-vorstellung-19.md",
       "kanal": "guildsentinel",
-      "seit_push_min": 29217,
+      "seit_push_min": 29274,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/guildsentinel__guildsentinel-0.9.66.md",
       "kanal": "guildsentinel",
-      "seit_push_min": 7534,
+      "seit_push_min": 7591,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/hyjal-taktik__uebersicht-1.1.md",
       "kanal": "hyjal-taktik",
-      "seit_push_min": 41718,
+      "seit_push_min": 41775,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/levelpilot__levelpilot-3.13.35.md",
       "kanal": "levelpilot",
-      "seit_push_min": 6047,
+      "seit_push_min": 6104,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/levelpilot__levelpilot-uebersicht-3.12.94.md",
       "kanal": "levelpilot",
-      "seit_push_min": 20494,
+      "seit_push_min": 20551,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/lore__alpine-vanguard-vorstellung-1.0.md",
       "kanal": "lore",
-      "seit_push_min": 45441,
+      "seit_push_min": 45498,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/mc-feuerresi__feuerresi-1.1.md",
       "kanal": "mc-feuerresi",
-      "seit_push_min": 41718,
+      "seit_push_min": 41775,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/onyxia-feuerresi__feuerresi-1.0.md",
       "kanal": "onyxia-feuerresi",
-      "seit_push_min": 50860,
+      "seit_push_min": 50917,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/onyxia-taktik__onyxia-video-1.0.md",
       "kanal": "onyxia-taktik",
-      "seit_push_min": 52284,
+      "seit_push_min": 52341,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/professionsentinel__professionsentinel-0-vorstellung-1.27.md",
       "kanal": "professionsentinel",
-      "seit_push_min": 27966,
+      "seit_push_min": 28023,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/professionsentinel__professionsentinel-0.9.102.md",
       "kanal": "professionsentinel",
-      "seit_push_min": 5977,
+      "seit_push_min": 6033,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/raid-addon__raidmaster-3.0.54.md",
       "kanal": "raid-addon",
-      "seit_push_min": 5474,
+      "seit_push_min": 5530,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/threatsentinel__threatsentinel-0-vorstellung-2.2.md",
       "kanal": "threatsentinel",
-      "seit_push_min": 43146,
+      "seit_push_min": 43203,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/threatsentinel__threatsentinel-2.5.34.md",
       "kanal": "threatsentinel",
-      "seit_push_min": 4683,
+      "seit_push_min": 4740,
       "abdeckung": 1.0,
       "status": "ok"
     }
@@ -167,7 +159,7 @@
       "version": "0.65.486",
       "datei": "download/AHSentinel-0.65.486.zip",
       "kanal": "ahsentinel",
-      "seit_push_min": 1297,
+      "seit_push_min": 1354,
       "status": "ok",
       "gepostet": "2026-12-01 17:08 UTC",
       "anhang": [
@@ -179,7 +171,7 @@
       "version": "3.0.54",
       "datei": "RaidMaster/RaidMaster.toc",
       "kanal": "raid-addon",
-      "seit_push_min": 5474,
+      "seit_push_min": 5530,
       "status": "ok",
       "gepostet": "2026-11-27 09:01 UTC",
       "anhang": [
@@ -376,7 +368,7 @@
     }
   ],
   "server": "Alpine Vanguard",
-  "wartet": true,
+  "wartet": false,
   "bot": [
     {
       "pruefung": "Kanäle aus /raidmaster-einrichten",
