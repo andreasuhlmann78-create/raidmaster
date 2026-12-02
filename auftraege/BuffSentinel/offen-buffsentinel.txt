@@ -1366,3 +1366,9 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
   addon_check 0.9.104 OK (0.9.103 nur "niedriger als 0.9.104").
   Im Spiel (0.9.104): /reload -> /bsen protokoll (Text sichtbar, FENSTER-Zeile mit Stufe und zurückgelesen > 0) -> /bsen testroutine
   (FEHLER-Zeile steht vorn; T250 längstes eigenes Bild ≤ 40 ms).
+
+>>> SPIELTEST 0.9.104 Protokoll (Nutzer 02.12. 08:34, Kopie berichte/Supervisor/2026-12-02-0834-bs-protokoll-0.9.104.txt): BS-PROT-LEER2 IM SPIEL BEHOBEN.
+  Fenster zeigt Text; Nutzer hat Kopf, Diagnose und ALLE 200 Einträge kopiert (bis 29.11.), "nameplateFriendlyPlayerAuraDisplay=\x02C" lesbar.
+  Belegt damit auch rückwirkend: die leeren Fenster seit 0.9.99 (13:25 "15539 zurückgelesen 0") kamen vom Steuerbyte, nicht von der Länge.
+  Bitte prüfen: Wird jetzt gar nicht mehr gekürzt (kein Hinweis "zu lang" im kopierten Text)? Dann FENSTER-Zeile im nächsten Upload belegen
+  und die Stufen-Kürzung nur noch als Rückfall behalten. Offen: Testroutine 0.9.104 (FEHLER zuerst, T250).
