@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-02T06:45:43Z",
+ "ausgewertet": "2026-12-02T07:08:59Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -30,15 +30,15 @@
    "fehler_spiel": []
   },
   "BuffSentinel": {
-   "berichte": 20,
+   "berichte": 22,
    "letzter_test": {
-    "id": "BuffSentinel-1796139907-81d05f-1",
-    "version": "0.9.101",
-    "time": 1796139878,
+    "id": "BuffSentinel-1796194705-8dec3c-1",
+    "version": "0.9.102",
+    "time": 1796194673,
     "counts": {
      "client": 16,
-     "fehler": 3,
-     "ok": 242,
+     "fehler": 1,
+     "ok": 245,
      "uebersprungen": 11
     }
    },
@@ -46,32 +46,12 @@
     {
      "addon": "BuffSentinel",
      "art": "test",
-     "version": "0.9.101",
+     "version": "0.9.102",
      "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T286",
-     "name": "Raster-Anordnung: je Reihe, Gruppen, Richtung, Tanks zuerst, Abstand (BS-RASTER-LAY1)",
-     "detail": "ergebnis: falsch: role,raid,flat,partial,grow · role o=43125 p4=TOPLEFT 14.000000953674/-22.000001907349 x3=76.000007629395 y1=-22.000001907349 aktiv=true n=7 · raid x6=14.000000953674 y6=-78 y16=-190 · grow up=BOTTOMLEFT 76.000007629395/8.0000009536743 right=TOPLEFT 14.000000953674/-78 left=TOPRIGHT -14.0…",
-     "bericht": "BuffSentinel-1796139907-81d05f-1"
-    },
-    {
-     "addon": "BuffSentinel",
-     "art": "test",
-     "version": "0.9.101",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T88",
-     "name": "Neuinstallation",
-     "detail": "ergebnis: falsch: profil=false,auto{enabled=true,share=true}",
-     "bericht": "BuffSentinel-1796139907-81d05f-1"
-    },
-    {
-     "addon": "BuffSentinel",
-     "art": "test",
-     "version": "0.9.101",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T162",
-     "name": "Regressionen: jeder Befund hat einen Test, der gelaufen ist",
-     "detail": "ergebnis: Regressionen: 50 von 50 vorhanden · FEHLER: BS-RASTER-LAY1 Raster-Anordnung (29.11. 20:24)",
-     "bericht": "BuffSentinel-1796139907-81d05f-1"
+     "id": "T250",
+     "name": "Eigene Rechenzeit je Bild der Testroutine (Last des Spiels nicht mitgezählt)",
+     "detail": "ergebnis: längste eigene Rechenzeit 66.5 ms (T295), Median der drei längsten 31.3 ms · höchstens 40 ms: nein · höchstens 2× Median: nein",
+     "bericht": "BuffSentinel-1796194705-8dec3c-1"
     }
    ],
    "fehler_spiel": [
@@ -344,32 +324,12 @@
   {
    "addon": "BuffSentinel",
    "art": "test",
-   "version": "0.9.101",
+   "version": "0.9.102",
    "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T286",
-   "name": "Raster-Anordnung: je Reihe, Gruppen, Richtung, Tanks zuerst, Abstand (BS-RASTER-LAY1)",
-   "detail": "ergebnis: falsch: role,raid,flat,partial,grow · role o=43125 p4=TOPLEFT 14.000000953674/-22.000001907349 x3=76.000007629395 y1=-22.000001907349 aktiv=true n=7 · raid x6=14.000000953674 y6=-78 y16=-190 · grow up=BOTTOMLEFT 76.000007629395/8.0000009536743 right=TOPLEFT 14.000000953674/-78 left=TOPRIGHT -14.0…",
-   "bericht": "BuffSentinel-1796139907-81d05f-1"
-  },
-  {
-   "addon": "BuffSentinel",
-   "art": "test",
-   "version": "0.9.101",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T88",
-   "name": "Neuinstallation",
-   "detail": "ergebnis: falsch: profil=false,auto{enabled=true,share=true}",
-   "bericht": "BuffSentinel-1796139907-81d05f-1"
-  },
-  {
-   "addon": "BuffSentinel",
-   "art": "test",
-   "version": "0.9.101",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T162",
-   "name": "Regressionen: jeder Befund hat einen Test, der gelaufen ist",
-   "detail": "ergebnis: Regressionen: 50 von 50 vorhanden · FEHLER: BS-RASTER-LAY1 Raster-Anordnung (29.11. 20:24)",
-   "bericht": "BuffSentinel-1796139907-81d05f-1"
+   "id": "T250",
+   "name": "Eigene Rechenzeit je Bild der Testroutine (Last des Spiels nicht mitgezählt)",
+   "detail": "ergebnis: längste eigene Rechenzeit 66.5 ms (T295), Median der drei längsten 31.3 ms · höchstens 40 ms: nein · höchstens 2× Median: nein",
+   "bericht": "BuffSentinel-1796194705-8dec3c-1"
   },
   {
    "addon": "BuffSentinel",
@@ -542,12 +502,12 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 348,
+    "anzahl": 349,
     "neueste": "testberichte/diagnose/AHSentinel/0.65.499-fa16094f2df5.txt"
    },
    "BuffSentinel": {
-    "anzahl": 322,
-    "neueste": "testberichte/diagnose/BuffSentinel/0.9.102-d30a2d3fdc58.txt"
+    "anzahl": 323,
+    "neueste": "testberichte/diagnose/BuffSentinel/0.9.102-e29723238518.txt"
    },
    "GSMesstest": {
     "anzahl": 25,
@@ -558,19 +518,19 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 436,
+    "anzahl": 437,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 324,
+    "anzahl": 325,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 406,
+    "anzahl": 407,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 378,
+    "anzahl": 379,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },

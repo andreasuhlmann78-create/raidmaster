@@ -1,0 +1,238 @@
+AHSentinel-Protokoll v0.65.499 · 02.12. 07:59:24
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  02.12. 07:53:26 L10 PRIEST v0.65.499
+  02.12. 07:38:10 L10 PRIEST v0.65.499
+  02.12. 07:30:16 L10 PRIEST v0.65.499
+  02.12. 06:47:50 L10 PRIEST v0.65.498
+  02.12. 06:25:53 L10 PRIEST v0.65.498
+  02.12. 06:25:22 L10 PRIEST v0.65.498
+  01.12. 16:58:45 L10 PRIEST v0.65.486
+  01.12. 16:58:17 L10 PRIEST v0.65.486
+  01.12. 16:20:21 L10 PRIEST v0.65.485
+  01.12. 15:21:00 L10 PRIEST v0.65.483
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 27 Min., 7638 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: GUILD · Mitspieler (1 Std.): AHSentinel 0, BuffSentinel 0, GoldSentinelMarkt 0, GoldSentinelTest 0, GuildSentinel 0, LevelPilot 0, LevelPilotG 0, ThreatSentinel 0
+  SYNC gesendet 23 · empfangen 3 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 4 (mit Sync 2: 4, pausiert 2) · gesendet 3 · weitergegeben 0 · offline 2 · Listen 2 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 300 Suchen · Abstand Median 2.10 s, Min 0.67 s, Max 2.58 s
+    Zeitraum 02.12. 07:09–07:17 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.00 s, Min 0.00 s, Max 0.50 s je Suche
+    eigene Bremse/Abstand: Median 0.00 s, Min 0.00 s, Max 0.30 s je Suche
+    Antwort des Servers: Median 0.10 s, Min 0.10 s, Max 0.55 s je Suche
+    Treffer-Halt: Median 2.00 s, Min 0.00 s, Max 2.31 s je Suche
+    Suchen je Ziel: Magiestoff 150 (50 %) · Wollstoff 150 (50 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 13, teil 344, bewegt 2, unbekannt 29
+    Stapel- statt Stückpreis: 5 – Item 12547 eigen 205200/fremd 491648 (Alter 605/60 Min., g, Teil, Menge 3); Item 6046 eigen 205000/fremd 1590000 (Alter 176/71 Min., g, Teil, Menge 8); Item 13099 eigen 5000/fremd 12200 (Alter 177/71 Min., g, Teil, Menge 2); Item 13016 eigen 10599/fremd 29999 (Alter 44/6 Min., g, Teil, Menge 3); Item 252844 eigen 6999/fremd 19999 (Alter 70/32 Min., g, Voll, Menge 3)
+    Teil-Scan: 164 – Item 2208 eigen 2000/fremd 109900 (Alter 166/60 Min., g, Teil, Menge 2); Item 17061 eigen 42549/fremd 249064 (Alter 166/60 Min., g, Teil, Menge 2); Item 2149 eigen 1400/fremd 9000 (Alter 166/60 Min., g, Teil, Menge 1); Item 17187 eigen 1599/fremd 8897 (Alter 605/60 Min., g, Teil, Menge 1); Item 20552 eigen 3999/fremd 15000 (Alter 166/60 Min., g, Teil, Menge 1)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 6096 eigen 245/fremd 100 (Alter 995/32 Min., g, Voll, Menge 1); Item 277047 eigen 8470/fremd 19999 (Alter 996/32 Min., g, Voll, Menge 1)
+    unbekannt: 29 – Item 12838 eigen 47640/fremd 149999 (Alter 70/32 Min., g, Voll, Menge 5); Item 5368 eigen 500/fremd 99 (Alter 70/32 Min., g, Voll, Menge 4); Item 3612 eigen 1900/fremd 8903 (Alter 70/32 Min., g, Voll, Menge 2); Item 14674 eigen 10000/fremd 26000 (Alter 70/32 Min., g, Voll, Menge 2); Item 24222 eigen 59297/fremd 149998 (Alter 70/32 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=false, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=false, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Einträge (200, neueste zuerst)
+[02.12. 07:59:24] ITEMINFO neue Item-Anfragen 203 (zurückgestellt 5128) · je Aufgabe: cache:warm-today 200, pd7 1, pd7:load 2
+[02.12. 07:54:55] PD7 Preisverlauf verdichtet: 376577 -> 376563 Zeilen (~15445 -> ~15444 KB)
+[02.12. 07:53:59] PD7 vorbereitet: 21708 Items, 626609 alte Einträge, 9897 KB in 10 s (davon 14829 Pakete wiederverwendet)
+[02.12. 07:53:44] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 0) · je Aufgabe: cache:warm-today 198, pd7:load 2
+[02.12. 07:53:44] ABSATZ-UNPLAUSIBEL Item 252574 · 9.1/Tag · Quelle geschätzt
+[02.12. 07:53:43] ABSATZ-UNPLAUSIBEL Item 277003 · 30.1/Tag · Quelle geschätzt
+[02.12. 07:53:43] ABSATZ-UNPLAUSIBEL Item 250540 · 9.3/Tag · Quelle geschätzt
+[02.12. 07:53:43] ABSATZ-UNPLAUSIBEL Item 250932 · 125.6/Tag · Quelle geschätzt
+[02.12. 07:53:42] MA4 Stufenbänder: 7638 Items, ohne Stufe 0 (0 %)
+[02.12. 07:53:41] UI-PREBUILD Reiter sniper vorgebaut · Fenster 3.4 ms · Reiter bauen 7.5 ms · erstes Anzeigen 1.5 ms · fertig 16.5 s nach dem Laden
+[02.12. 07:53:41] NAMEN-AUFBAU deDE · 33223 Namen · 335 ms gesamt (mit Pausen) · Speicher +5211 KB · ausgelöst von Names.lua:617 [names] · direkt vorher: Names.lua:617 [names] 40×
+[02.12. 07:53:41] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[02.12. 07:53:34] PD7 PD7 geladen: 14828 Items, 377638 Einträge geprüft, 0 Fehler · Zustand active
+[02.12. 07:53:31] SYNC Weg=GUILD
+[02.12. 07:53:29] API-LANGSAM WorthUpTo 5542: 4.1 ms +117 KB · Speicher vorher 535.5 MB · Bereinigung im Aufruf nein · 4 s nach dem Laden · Item im Client nein · Lohnt-Zwischenspeicher gleich · Buchungs-Index neu 0 · Aufgabe pd7:load · Testroutine nein · Teile: DE Weg 0.0 ms +0 KB · DE Iteminfo ja 0.2 ms +0 KB ×9 · Mat Preis 0.1 ms +2 KB ×3 · Mat Marktwert 0.0 ms +0 KB ×3 · Mat Verlauf 0.0 ms +0 KB ×3 · Mat Leiter 1.0 ms +35 KB ×3 · DE tatsächlich 0.4 ms +17 KB · DE geschätzt 0.9 ms +29 KB · DE Korrektur 0.6 ms +18 KB · DE Wert 1.9 ms +65 KB · DE Alter 0.1 ms +6 KB · Entzaubern 3.6 ms +82 KB · Wiederverkauf 0.5 ms +33 KB · Händler 0.0 ms +0 KB · Lohnt bis 4.1 ms +117 KB · 4 ms
+[02.12. 07:53:28] ABSATZ-UNPLAUSIBEL Item 18600 · 98.6/Tag · Quelle gemessen
+[02.12. 07:53:28] ABSATZ-UNPLAUSIBEL Item 21071 · 758.7/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 11144 · 112.1/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 2577 · 63.1/Tag · Quelle gemessen
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 2572 · 13.1/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 10008 · 43.5/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 22246 · 54.0/Tag · Quelle gemessen
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 252479 · 48.1/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 7372 · 41.0/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 2311 · 21.1/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 10498 · 30.0/Tag · Quelle geschätzt
+[02.12. 07:53:27] ABSATZ-UNPLAUSIBEL Item 814 · 222.0/Tag · Quelle geschätzt
+[02.12. 07:53:26] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[02.12. 07:53:26] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[02.12. 07:53:26] ABSATZ-UNPLAUSIBEL Item 7057 · 77.4/Tag · Quelle gemessen
+[02.12. 07:53:26] ABSATZ-UNPLAUSIBEL Item 2302 · 36.9/Tag · Quelle geschätzt
+[02.12. 07:53:26] ABSATZ-UNPLAUSIBEL Item 4242 · 29.4/Tag · Quelle geschätzt
+[02.12. 07:53:26] ABSATZ-UNPLAUSIBEL Item 12206 · 601.6/Tag · Quelle geschätzt
+[02.12. 07:53:26] ABSATZ-UNPLAUSIBEL Item 10047 · 75.6/Tag · Quelle geschätzt
+[02.12. 07:53:26] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[02.12. 07:53:26] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[02.12. 07:53:19] GOLD-LOGOUT GetMoney beim Ausloggen 466996 · beim Verlassen der Welt 466996 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 466996
+[02.12. 07:53:19] ITEMINFO neue Item-Anfragen 204 (zurückgestellt 5120) · je Aufgabe: cache:warm-today 200, pd7 1, pd7:load 3
+[02.12. 07:48:09] SYNC gesendet 2, empfangen 0, verworfen 0 · Kanal verweigert 0
+[02.12. 07:39:46] PD7 Preisverlauf verdichtet: 383624 -> 376577 Zeilen (~15734 -> ~15445 KB)
+[02.12. 07:38:49] PD7 vorbereitet: 21703 Items, 633192 alte Einträge, 9986 KB in 10 s (davon 14814 Pakete wiederverwendet)
+[02.12. 07:38:33] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 0) · je Aufgabe: cache:warm-today 197, pd7:load 3
+[02.12. 07:38:33] ABSATZ-UNPLAUSIBEL Item 250540 · 9.4/Tag · Quelle geschätzt
+[02.12. 07:38:33] ABSATZ-UNPLAUSIBEL Item 277003 · 29.5/Tag · Quelle geschätzt
+[02.12. 07:38:33] ABSATZ-UNPLAUSIBEL Item 252574 · 9.1/Tag · Quelle geschätzt
+[02.12. 07:38:33] ABSATZ-UNPLAUSIBEL Item 250932 · 123.1/Tag · Quelle geschätzt
+[02.12. 07:38:31] MA4 Stufenbänder: 7638 Items, ohne Stufe 0 (0 %)
+[02.12. 07:38:31] UI-PREBUILD Reiter sniper vorgebaut · Fenster 4.0 ms · Reiter bauen 8.1 ms · erstes Anzeigen 1.3 ms · fertig 21.5 s nach dem Laden
+[02.12. 07:38:31] NAMEN-AUFBAU deDE · 33223 Namen · 332 ms gesamt (mit Pausen) · Speicher +5165 KB · ausgelöst von Names.lua:617 [names] · direkt vorher: Names.lua:617 [names] 40×
+[02.12. 07:38:25] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[02.12. 07:38:24] PD7 PD7 geladen: 20713 Items, 586335 Einträge geprüft, 0 Fehler · Zustand active
+[02.12. 07:38:17] LANGSAM Hintergrund-Aufgabe pd7:load · 0 Schritte · längster Schritt 23 ms bis PD7.lua:346 · Speicher im Schritt +4426 KB · 26 ms
+[02.12. 07:38:15] SYNC Weg=GUILD
+[02.12. 07:38:13] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[02.12. 07:38:13] ABSATZ-UNPLAUSIBEL Item 21071 · 769.9/Tag · Quelle geschätzt
+[02.12. 07:38:13] ABSATZ-UNPLAUSIBEL Item 11144 · 112.4/Tag · Quelle geschätzt
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 18600 · 98.6/Tag · Quelle gemessen
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 2572 · 13.2/Tag · Quelle geschätzt
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 10008 · 43.5/Tag · Quelle geschätzt
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 22246 · 54.0/Tag · Quelle gemessen
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 252479 · 48.6/Tag · Quelle geschätzt
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 7372 · 40.2/Tag · Quelle geschätzt
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 2311 · 21.1/Tag · Quelle geschätzt
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[02.12. 07:38:12] ABSATZ-UNPLAUSIBEL Item 10498 · 30.1/Tag · Quelle geschätzt
+[02.12. 07:38:11] ABSATZ-UNPLAUSIBEL Item 814 · 222.0/Tag · Quelle geschätzt
+[02.12. 07:38:11] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[02.12. 07:38:11] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[02.12. 07:38:11] ABSATZ-UNPLAUSIBEL Item 7057 · 77.4/Tag · Quelle gemessen
+[02.12. 07:38:11] ABSATZ-UNPLAUSIBEL Item 2302 · 38.4/Tag · Quelle geschätzt
+[02.12. 07:38:11] ABSATZ-UNPLAUSIBEL Item 4242 · 29.8/Tag · Quelle geschätzt
+[02.12. 07:38:11] ABSATZ-UNPLAUSIBEL Item 12206 · 595.9/Tag · Quelle geschätzt
+[02.12. 07:38:11] ABSATZ-UNPLAUSIBEL Item 10047 · 74.7/Tag · Quelle geschätzt
+[02.12. 07:38:11] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[02.12. 07:38:10] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[02.12. 07:38:04] GOLD-LOGOUT GetMoney beim Ausloggen 466996 · beim Verlassen der Welt 466996 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 466996
+[02.12. 07:37:58] ABSATZ Item 279972 · Q 136 (search) · S 27.6 (measured) · S roh 27.6 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 3.5 · N 4.0
+[02.12. 07:37:50] ABSATZ Item 118 · Q 259 (vollscan) · S 433.0 (measured) · S roh 433.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.4 · N 6.0
+[02.12. 07:33:51] PREISPRUEFUNG Item 4102 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 2 Stück · 0.1 s · Antwort
+[02.12. 07:33:50] PREISPRUEFUNG Item 5082 · Schlüssel allgemein (Stufe 10, Suffix 0, Haustier 0) · 33 Angebote · Scan 534 Stück · 0.1 s · Antwort
+[02.12. 07:33:49] PREISPRUEFUNG Item 3382 · Schlüssel allgemein (Stufe 8, Suffix 0, Haustier 0) · 3 Angebote · Scan 56 Stück · 0.1 s · Antwort
+[02.12. 07:33:49] PREISPRUEFUNG Item 18225 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 4 Stück · 0.1 s · Antwort
+[02.12. 07:33:48] PREISPRUEFUNG Item 813 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[02.12. 07:33:47] PREISPRUEFUNG Item 13306 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 7 Angebote · Scan 31 Stück · 0.1 s · Antwort
+[02.12. 07:33:46] PREISPRUEFUNG Item 5529 · Schlüssel allgemein (Stufe 30, Suffix 0, Haustier 0) · 1 Angebote · Scan 2 Stück · 0.1 s · Antwort
+[02.12. 07:33:46] PREISPRUEFUNG Item 255154 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 1 Stück · 0.1 s · Antwort
+[02.12. 07:33:45] PREISPRUEFUNG Item 3664 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 9 Angebote · Scan 721 Stück · 0.1 s · Antwort
+[02.12. 07:33:44] PREISPRUEFUNG Item 1703 · Schlüssel allgemein (Stufe 35, Suffix 0, Haustier 0) · 12 Angebote · Scan 116 Stück · 0.1 s · Antwort
+[02.12. 07:33:43] PREISPRUEFUNG Item 217716 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 1 Stück · 0.2 s · Antwort
+[02.12. 07:33:42] PREISPRUEFUNG Item 247242 · Schlüssel allgemein (Stufe 45, Suffix 0, Haustier 0) · 9 Angebote · Scan 322 Stück · 0.1 s · Antwort
+[02.12. 07:33:42] PREISPRUEFUNG Item 2251 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 18 Angebote · Scan 394 Stück · 0.2 s · Antwort
+[02.12. 07:33:41] PREISPRUEFUNG Item 275894 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 1 Stück · 0.1 s · Antwort
+[02.12. 07:33:40] PREISPRUEFUNG Item 260815 · Schlüssel allgemein (Stufe 57, Suffix 0, Haustier 0) · 2 Angebote · Scan 15 Stück · 0.1 s · Antwort
+[02.12. 07:33:39] PREISPRUEFUNG Item 3389 · Schlüssel allgemein (Stufe 26, Suffix 0, Haustier 0) · 21 Angebote · Scan 913 Stück · 0.2 s · Antwort
+[02.12. 07:33:38] PREISPRUEFUNG Item 2681 · Schlüssel allgemein (Stufe 10, Suffix 0, Haustier 0) · 10 Angebote · Scan 379 Stück · 0.2 s · Antwort
+[02.12. 07:33:37] PREISPRUEFUNG Item 255717 · Schlüssel allgemein (Stufe 26, Suffix 0, Haustier 0) · 2 Angebote · Scan 102 Stück · 0.1 s · Antwort
+[02.12. 07:33:37] PREISPRUEFUNG Item 269739 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 7 Stück · 0.2 s · Antwort
+[02.12. 07:33:36] PREISPRUEFUNG Item 11414 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 4 Stück · 0.1 s · Antwort
+[02.12. 07:33:35] PREISPRUEFUNG Item 1711 · Schlüssel allgemein (Stufe 30, Suffix 0, Haustier 0) · 29 Angebote · Scan 118 Stück · 0.2 s · Antwort
+[02.12. 07:33:35] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[02.12. 07:33:34] PREISPRUEFUNG Item 4877 · Schlüssel allgemein+stufe0 (Stufe 0, Suffix 0, Haustier 0) · 0 Angebote · Scan 48 Stück · 8.7 s · Zeitlimit
+[02.12. 07:33:34] ABSATZ-UNPLAUSIBEL Item 13935 · 1599.1/Tag · Quelle geschätzt
+[02.12. 07:33:34] ABSATZ-UNPLAUSIBEL Item 250380 · 7.4/Tag · Quelle geschätzt
+[02.12. 07:33:34] ABSATZ-UNPLAUSIBEL Item 7286 · 277.3/Tag · Quelle geschätzt
+[02.12. 07:33:34] ABSATZ-UNPLAUSIBEL Item 8343 · 655.1/Tag · Quelle geschätzt
+[02.12. 07:33:34] ABSATZ-UNPLAUSIBEL Item 250938 · 75.5/Tag · Quelle geschätzt
+[02.12. 07:33:34] ABSATZ-UNPLAUSIBEL Item 15872 · 6.5/Tag · Quelle geschätzt
+[02.12. 07:33:33] ABSATZ-UNPLAUSIBEL Item 18600 · 98.6/Tag · Quelle gemessen
+[02.12. 07:33:33] MARKTWERT-CHECK Item 732: Scan 408 seit 24 Std. über 150 % des Marktwerts 119
+[02.12. 07:30:27] LANGSAM Hintergrund-Aufgabe names · 0 Schritte · längster Schritt 17 ms bis Names.lua:240 · Speicher im Schritt +4100 KB · 18 ms
+[02.12. 07:30:26] PREISPRUEFUNG Item 10940 · Schlüssel allgemein (Stufe 10, Suffix 0, Haustier 0) · 17 Angebote · Scan 4807 Stück · 0.1 s · Antwort
+[02.12. 07:30:25] PREISPRUEFUNG Item 11083 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 57 Angebote · Scan 6907 Stück · 0.1 s · Antwort
+[02.12. 07:30:25] SUCHEN max je Minute = 90 (Sniper hat Vorrang, andere bis 80)
+[02.12. 07:30:25] PREIS-ALT AH offen · letzter Scan - · Waren im Vollscan - · Hauptmaterialien 11083: 0.7 Std., 10940: 0.7 Std., 11082: 0.7 Std. · 11 frisch geholt
+[02.12. 07:30:22] SYNC Weg=GUILD
+[02.12. 07:30:21] PD7 PD7 geladen: 14694 Items, 373276 Einträge geprüft, 0 Fehler · Zustand active
+[02.12. 07:30:20] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter sniper nicht vorgebaut) · fertig · Fenster 2.3 ms · Reiter bauen 7.3 ms · Anzeigen 5.3 ms · Reiter in 1 Bildern, längstes Bild 5.7 ms
+[02.12. 07:30:20] AH-STATE erstes Öffnen der Sitzung · vorgebaut: nein · AH geöffnet · gesamt 0.4 ms · Kern/Reiter 0.3 · Fenster 0.0 (unverändert, Reiter -) · Statuszeile 0.0 · Teile: kleine Teile (1) 0.0 · Rest (nicht zugeordnet) 0.0 · zugeordnet 100 % · 0 ms
+[02.12. 07:30:18] ABSATZ-UNPLAUSIBEL Item 21071 · 773.4/Tag · Quelle geschätzt
+[02.12. 07:30:18] ABSATZ-UNPLAUSIBEL Item 6662 · 341.3/Tag · Quelle geschätzt
+[02.12. 07:30:18] ABSATZ-UNPLAUSIBEL Item 6242 · 53.6/Tag · Quelle gemessen
+[02.12. 07:30:18] ABSATZ-UNPLAUSIBEL Item 10008 · 43.5/Tag · Quelle geschätzt
+[02.12. 07:30:18] ABSATZ-UNPLAUSIBEL Item 22246 · 54.0/Tag · Quelle gemessen
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 252479 · 48.8/Tag · Quelle geschätzt
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 117 · 249.4/Tag · Quelle geschätzt
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 17062 · 18.1/Tag · Quelle geschätzt
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 10498 · 30.1/Tag · Quelle geschätzt
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 814 · 222.5/Tag · Quelle geschätzt
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 7057 · 77.4/Tag · Quelle gemessen
+[02.12. 07:30:17] ABSATZ-UNPLAUSIBEL Item 2302 · 38.6/Tag · Quelle geschätzt
+[02.12. 07:30:17] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: ja (Erst-Login nein)
+[02.12. 07:30:16] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[02.12. 07:30:10] GOLD-LOGOUT GetMoney beim Ausloggen 466996 · beim Verlassen der Welt 466996 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 466996
+[02.12. 07:27:50] SYNC gesendet 64, empfangen 0, verworfen 0 · Kanal verweigert 0
+[02.12. 07:17:50] SYNC gesendet 44, empfangen 0, verworfen 0 · Kanal verweigert 0
+[02.12. 07:17:25] SNIPER Treffer 32 · weg 32 · Ø Suche>Treffer 113 ms
+[02.12. 07:17:20] ITEMINFO neue Item-Anfragen 442 (zurückgestellt 22527) · je Aufgabe: cache:warm-today 200, learn:factor 1, pd7:load 2, ui-refresh 239
+[02.12. 07:17:19] ABSATZ-UNPLAUSIBEL Item 814 · 222.5/Tag · Quelle geschätzt
+[02.12. 07:17:19] SNIPER-RUHE Ruhemodus aus nach 1076 s
+[02.12. 07:17:05] SNIPER-WECHSEL 60 s · Wechsel 12 (w gewählt wartend 0, n Suche gewählt 12, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 0 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 13 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 0/Wdh 18 · 4338 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 2/Wdh 17
+[02.12. 07:17:00] SNIPER-SUCHE Ziel 2592 · Angebote 56 · Treffer ≤ Max 48 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:16:55] SNIPER-SUCHE Ziel 4338 · Angebote 64 · Treffer ≤ Max 52 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:16:38] SNIPER-VORNE 60 s · Suchzeit 60 s · 2592 50% (Treffer 47 s) · 4338 50% (Treffer 47 s) · Kauf 0 s · Pause 0 s
+[02.12. 07:16:25] SNIPER Treffer 36 · weg 36 · Ø Suche>Treffer 123 ms
+[02.12. 07:16:23] SNIPER-RUHE Speicher 577049 KB (-96290 KB in 60 s) · Suchen 36
+[02.12. 07:16:03] SNIPER-WECHSEL 60 s · Wechsel 13 (w gewählt wartend 0, n Suche gewählt 12, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 1 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 13 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 7 (w0 n6 a0 p0 g1 s0) Halt neu 0/Wdh 19 · 4338 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 1/Wdh 17
+[02.12. 07:16:00] SNIPER-SUCHE Ziel 2592 · Angebote 56 · Treffer ≤ Max 48 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:15:55] SNIPER-SUCHE Ziel 4338 · Angebote 65 · Treffer ≤ Max 53 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:15:38] SNIPER-VORNE 60 s · Suchzeit 60 s · 2592 54% (Treffer 49 s) · 4338 46% (Treffer 45 s) · Kauf 0 s · Pause 0 s
+[02.12. 07:15:25] SNIPER Treffer 36 · weg 36 · Ø Suche>Treffer 107 ms
+[02.12. 07:15:23] SNIPER-RUHE Speicher 673338 KB (+22274 KB in 60 s) · Suchen 36
+[02.12. 07:15:00] SNIPER-WECHSEL 62 s · Wechsel 13 (w gewählt wartend 0, n Suche gewählt 13, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 0 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 12 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 2/Wdh 17 · 4338 hin 7 (w0 n7 a0 p0 g0 s0) Halt neu 4/Wdh 15
+[02.12. 07:14:58] SNIPER-SUCHE Ziel 2592 · Angebote 56 · Treffer ≤ Max 48 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:14:53] SNIPER-SUCHE Ziel 4338 · Angebote 65 · Treffer ≤ Max 53 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:14:38] SNIPER-VORNE 62 s · Suchzeit 62 s · 2592 52% (Treffer 49 s) · 4338 48% (Treffer 49 s) · Kauf 0 s · Pause 0 s
+[02.12. 07:14:25] SNIPER Treffer 36 · weg 36 · Ø Suche>Treffer 113 ms
+[02.12. 07:14:23] SNIPER-RUHE Speicher 651064 KB (+22375 KB in 60 s) · Suchen 37
+[02.12. 07:13:58] SNIPER-WECHSEL 60 s · Wechsel 12 (w gewählt wartend 0, n Suche gewählt 12, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 0 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 12 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 2/Wdh 16 · 4338 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 4/Wdh 14
+[02.12. 07:13:56] SNIPER-SUCHE Ziel 2592 · Angebote 56 · Treffer ≤ Max 48 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:13:51] SNIPER-SUCHE Ziel 4338 · Angebote 69 · Treffer ≤ Max 57 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:13:36] SNIPER-VORNE 61 s · Suchzeit 61 s · 2592 58% (Treffer 50 s) · 4338 42% (Treffer 34 s) · Kauf 0 s · Pause 0 s
+[02.12. 07:13:25] SNIPER Treffer 26 · weg 26 · Ø Suche>Treffer 112 ms
+[02.12. 07:13:23] SNIPER-RUHE Speicher 628689 KB (+22925 KB in 60 s) · Suchen 37
+[02.12. 07:12:56] SNIPER-WECHSEL 60 s · Wechsel 11 (w gewählt wartend 0, n Suche gewählt 10, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 1 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 10 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 6 (w0 n5 a0 p0 g1 s0) Halt neu 1/Wdh 19 · 4338 hin 5 (w0 n5 a0 p0 g0 s0) Halt neu 1/Wdh 13
+[02.12. 07:12:56] SNIPER-SUCHE Ziel 2592 · Angebote 54 · Treffer ≤ Max 46 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:12:51] SNIPER-SUCHE Ziel 4338 · Angebote 70 · Treffer ≤ Max 58 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:12:35] SNIPER-VORNE 62 s · Suchzeit 62 s · 2592 48% (Treffer 49 s) · 4338 52% (Treffer 49 s) · Kauf 0 s · Pause 0 s
+[02.12. 07:12:25] SNIPER Treffer 36 · weg 36 · Ø Suche>Treffer 116 ms
+[02.12. 07:12:23] SNIPER-RUHE Speicher 605764 KB (+22142 KB in 60 s) · Suchen 36
+[02.12. 07:11:55] SNIPER-SUCHE Ziel 2592 · Angebote 55 · Treffer ≤ Max 47 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:11:53] SNIPER-WECHSEL 62 s · Wechsel 13 (w gewählt wartend 0, n Suche gewählt 13, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 0 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 12 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 2/Wdh 17 · 4338 hin 7 (w0 n7 a0 p0 g0 s0) Halt neu 2/Wdh 17
+[02.12. 07:11:50] SNIPER-SUCHE Ziel 4338 · Angebote 69 · Treffer ≤ Max 57 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:11:33] SNIPER-VORNE 62 s · Suchzeit 62 s · 2592 52% (Treffer 49 s) · 4338 48% (Treffer 47 s) · Kauf 0 s · Pause 0 s
+[02.12. 07:11:25] SNIPER Treffer 36 · weg 36 · Ø Suche>Treffer 109 ms
+[02.12. 07:11:23] SNIPER-RUHE Speicher 583622 KB (+22514 KB in 60 s) · Suchen 36
+[02.12. 07:10:51] SNIPER-SUCHE Ziel 2592 · Angebote 53 · Treffer ≤ Max 45 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:10:50] SNIPER-WECHSEL 62 s · Wechsel 13 (w gewählt wartend 0, n Suche gewählt 13, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 0 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 13 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 7 (w0 n7 a0 p0 g0 s0) Halt neu 3/Wdh 16 · 4338 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 3/Wdh 16
+[02.12. 07:10:46] SNIPER-SUCHE Ziel 4338 · Angebote 67 · Treffer ≤ Max 55 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:10:31] SNIPER-VORNE 61 s · Suchzeit 61 s · 2592 50% (Treffer 47 s) · 4338 50% (Treffer 48 s) · Kauf 0 s · Pause 0 s
+[02.12. 07:10:25] SNIPER Treffer 36 · weg 36 · Ø Suche>Treffer 104 ms
+[02.12. 07:10:23] SNIPER-RUHE Speicher 561108 KB (-95923 KB in 60 s) · Suchen 36
+[02.12. 07:09:49] SNIPER-SUCHE Ziel 2592 · Angebote 53 · Treffer ≤ Max 45 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:09:46] SNIPER-WECHSEL 61 s · Wechsel 12 (w gewählt wartend 0, n Suche gewählt 12, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 0 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 13 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 3/Wdh 16 · 4338 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 2/Wdh 17
+[02.12. 07:09:46] SNIPER-SUCHE Ziel 4338 · Angebote 67 · Treffer ≤ Max 55 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:09:31] SNIPER-VORNE 60 s · Suchzeit 60 s · 2592 50% (Treffer 47 s) · 4338 50% (Treffer 47 s) · Kauf 0 s · Pause 0 s
+[02.12. 07:09:25] SNIPER Treffer 36 · weg 36 · Ø Suche>Treffer 117 ms
+[02.12. 07:09:23] SNIPER-RUHE Speicher 657031 KB (+23142 KB in 60 s) · Suchen 36
+[02.12. 07:08:45] SNIPER-SUCHE Ziel 2592 · Angebote 55 · Treffer ≤ Max 47 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[02.12. 07:08:43] SNIPER-WECHSEL 62 s · Wechsel 13 (w gewählt wartend 0, n Suche gewählt 13, a vorne abgelaufen 0, p vorne ohne Plan 0, g nachgerückt nach Abstand 0 (davon aus mehreren 0), s sonst 0) · nicht gewechselt 12 · wartend beim Wechsel frisch 0, abgelaufen 0 · 2592 hin 6 (w0 n6 a0 p0 g0 s0) Halt neu 0/Wdh 19 · 4338 hin 7 (w0 n7 a0 p0 g0 s0) Halt neu 2/Wdh 17
+[02.12. 07:08:43] SNIPER-SUCHE Ziel 4338 · Angebote 67 · Treffer ≤ Max 55 · gekauft 0 · Sperre - · tot wieder geliefert 0 (Sitzung 0)
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
