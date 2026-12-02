@@ -1,0 +1,25 @@
+AHSentinel 0.65.506 – AHS-POST-MIN1 (EINE Rechnung für den Verkaufsvorschlag, Entscheid des Nutzers 02.12. 11:30 Option b, Freigabe Seller.lua) – umgesetzt, zur Prüfung
+Zeit 12:24 (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02.12.2026
+
+SN-SCHUTZ: Seller.lua geändert NUR für diesen Punkt (Freigabe 11:30). Sniper/UI_Sniper/Watcher/UI_Watcher/Buy gleich wie 0.65.505 (cmp).
+Sniper-Tests vorher (0.65.505) / nachher (0.65.506) identisch: s366 3/3, s345 7/7, s360 4/4, s381 3/3, s388 6/6 (alle PASS, Ausgabe-Dateien gleich).
+diff Seller.lua 0.65.505 -> 0.65.506 (36 Zeilen, 4 Stellen): 750/759 Se:Suggest (5. Rückgabewert lossFloor durchreichen); 780–795 Se:SuggestRaw2
+(der zweite Weg "Vorschlag = automatischer Mindestpreis" entfällt; Händler netto = harte Untergrenze; Mindestpreis aus Einkauf/Rezept/Gelerntem
+nur Hinweis); 1629–1639 BatchStep (Serie überspringt wie bisher bei Markt unter dem Mindestpreis – Verhalten der Serie unverändert).
+Dazu UI_Sell.lua (Hinweis rot, Rang 1, solange der Preis unter dem Mindestpreis liegt) und TestRoutine.lua (Soll T261/T788 nach dem Entscheid).
+URSACHE (Bericht 11:07): zwei Wege in Se:SuggestRaw2 – frische Prüfung und eigenes Angebot nicht das günstigste -> Markt; sonst -> automatischer
+Mindestpreis. Flickwerkgürtel: vorher 15c, nach dem Einstellen (eigenes Angebot günstigstes) 22c.
+NEU: immer Markt (V1-Regel aus Se:SuggestRaw unverändert: unter 20c gleicher Preis, ab 20c 1c darunter, dünne Stufe 1–5 Stück übersprungen);
+nie unter Händlerpreis netto (ceil(Händler / (1 − AH-Anteil)), Quelle "vendor", atFloor true); Hand-Mindestpreis (Min-Knopf) bleibt Vorschlag
+wie bisher (Entscheid unberührt); Mindestpreis aus Einkauf (+ Mindestrendite)/Rezept/Gelerntem -> Text "Verkauf zurzeit mit Verlust: Markt …,
+dein Mindestpreis … – warten oder Händler (…)" als rote Zeile oben. Serie: überspringt weiterhin (kein automatischer Verkauf mit Verlust ohne Blick).
+Soll geändert (nach Entscheid): T261 "…/2400/true/cost/…" -> "…/1000/true/vendor/…" (Markt 800 < Händler netto 1000 -> 1000; 2400 nur Hinweis);
+T788 "Vorschlag 1141 · true" -> "Vorschlag 900 · false" (Markt 900, Mindestpreis 1141 Hinweis, Händler netto 694 darunter).
+TESTS: s441_post_min1_eine_rechnung (neu, 11/11): Mindestpreis = Markt + 7, kein Tippen -> Feld = Markt (900), roter Hinweis, eingestellt 900,
+   neue Preisprüfung mit eigenem Angebot -> Vorschlag 900 (gleich), Händler 2× Markt -> Vorschlag = Händler netto (vendor). Gegenprobe 0.65.505:
+   FAIL 4 (lossFloor fehlt, kein roter Hinweis, nach dem Einstellen 908 = Sprung, Händler-Grenze 908).
+   Alle 41 Szenarien mit Se:Suggest / Verkaufen-Reiter / Serie PASS; s42 8/8 (T261), s272 28/28, s43 15/15.
+   FULL=1 auf Kopie, ALLEIN (alle Einzeltests vorher): BESTANDEN 561, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.506.zip: OK
+   md5 AHSentinel-0.65.506.zip: 9432319759d6bc514f1faaf996c4b13d
