@@ -116,3 +116,8 @@ B6 shared/GoldSentinelTakt.lua Version 1 (Prüf-Sitzung, 17.11.2026, Entscheid d
 - EnvMeasure/EnvLine: Ort, Namensplaketten in Sicht, Ping, Bilder/s, Bildzeit in Ruhe, Speicherbereinigungen. Jede Testroutine misst
   das vor dem Lauf (env = 10) und schreibt die Zeile in den Bericht.
 - Vergleiche zwischen Testläufen nur bei ähnlicher Umgebung (gleicher Ort, ähnliche Ruhe-Bildzeit), sonst "nicht vergleichbar".
+
+
+## Lua-5.1-Zeichenkettentabelle (belegt AHS 02.12.2026, Supervisor übernommen)
+- Übersteigt die Zahl aller Zeichenketten 2^18 = 262'144, verdoppelt Lua 5.1 die interne Zeichenketten-Tabelle: +4'096 KB und Umhängen aller Zeichenketten in EINEM Schritt (15–19 ms im Spiel, z. B. forecast-eval Forecast.lua:902, pd7:prepare). Nächste Stufe bei 2^19 (+8'192 KB).
+- Trifft die Aufgabe, die gerade die Zeichenkette Nr. 262'145 anlegt – einmal je Stufe und Sitzung, nicht deren Rechenarbeit. Nur vermeidbar durch weniger Zeichenketten insgesamt. LANGSAM-Zeilen mit "+4103 KB" so deuten, nicht als Fehler der Aufgabe.

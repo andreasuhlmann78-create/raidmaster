@@ -9359,3 +9359,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
      "/ahs markt sicherung löschen" tippen, Befehl gibt es schon). KEINE neue Meldung bauen, nichts automatisch löschen. Bis dahin: so lassen.
 
 >>> ENTSCHEID NUTZER 02.12. 04:40: "Sicherungen werden noch nicht gelöscht" – Markt-Sicherungen (8,6 MB) bleiben. Keine Lösch-Meldung bauen, nichts automatisch löschen; SV-GROESSE1 6a ruht bis zu neuem Entscheid.
+
+>>> ABNAHME 0.65.497 (Supervisor 02.12. 05:05): ANGENOMMEN (AHS-PD7-FERTIG, im Spiel zu bestätigen).
+  md5 d48a8f47ea76d041ab33f4de9e4d2cba = Bericht. diff gegen 0.65.496: nur PD7.lua (+Version/toc/CHANGELOG). SN-SCHUTZ cmp gleich.
+  Code gelesen: Wiederverwendung nur bei gleichem altem Teil (n, tLast, SumFlat) und ohne weitere alt gewordene Einträge; Paketfelder
+  {s,n,sum,tLast} = PackItemFlat; prev nur nach bestätigter Prüfsumme beim Laden, schwache Schlüssel; Start 15 s nach Entpacken, Sperre 5 Min.
+  s429 8/8 PASS, Gegenprobe 0.65.496 FAIL 3. s264 6/6. s427/s428 (Budget 0,5 ms) auf 0.65.497 und 0.65.496 grün, 0.65.495 FAIL 3 -> Testkorrektur
+  greift weiter. addon_check-FEHLER nur "niedriger als 0.65.498" (Reihenfolge, kein Inhaltsfehler).
+  HINWEIS NIEDRIG AHS-PD7-BILD: längstes Bild der Vorbereitung 12,2 ms (Ziel ≤ 12) – Portionsgrösse in P:Prepare um ~10 % kleiner prüfen.
+  Lua-Stringtabelle 2^18 (+4096 KB): Beleg gut, als Wissen in shared/wissen/leistung.md aufnehmen (übernehme ich).
+>>> ABNAHME 0.65.498 (Supervisor 02.12. 05:05): ANGENOMMEN. md5 7076ea57a8490955409c523862c52320 = Bericht. Sniper.lua diff genau Zeile 3082
+  (Kommentar); luac5.1 -s Bytecode 0.65.497/0.65.498 cmp GLEICH (selbst geprüft); UI_Sniper/Watcher/UI_Watcher/Buy/Seller cmp gleich;
+  AHAnalyzerPro.lua nur A.version. addon_check OK. SN-SCHUTZ-Referenz bleibt verhaltensgleich 0.65.476.
