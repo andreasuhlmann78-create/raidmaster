@@ -1,0 +1,25 @@
+AHSentinel – AHS-POST-MIN1 (Flickwerkgürtel 15c unter Mindestpreis 22c) – URSACHE BELEGT (Code) + FRAGE an den Supervisor (Nutzer 11:07: "frag supervisor")
+Projekt-Sitzung AHSentinel, 02.12.2026 11:07. Stand 0.65.504. Keine Code-Änderung (Seller.lua = SN-SCHUTZ, Entscheid nötig).
+
+1) URSACHE (Seller.lua Se:SuggestRaw2, Zeilen 762–797 in 0.65.504):
+   - Beim Auswählen (frische Preisprüfung, günstigstes fremdes Angebot 15c, eigenes nicht günstiger): Zweig "v1" -> Vorschlag = MARKT (15c), der
+     automatische Mindestpreis (22c = Einstand 17c × 1,20 / 0,95 aufgerundet, Quelle "cost") nur als Text ("Verkauf zurzeit mit Verlust: Markt 15,
+     dein Mindestpreis 22 – warten oder Händler (10)"). Kommentar im Code: "V1 (Entscheid 21.11. 08:23–08:28 'nie bevormunden'): der Marktpreis
+     bleibt der Vorschlag; die Untergrenze ist nur Hinweis". entscheide.md 21.11. 08:23–08:28: "Verkaufspreis: günstigstes Angebot übernehmen, …,
+     unter 20c gleicher Preis …; 'nie die Spieler auf irgendeine Art bevormunden' – nur deutlicher Hinweis als Schlachtzugswarnung".
+     -> Das Feld stand auf 15c (Regelpreis, nicht getippt), "Einstellen" stellte 15c ein. Das ist V1 wie umgesetzt.
+   - NACH dem Einstellen: das eigene Angebot (15c) ist das günstigste (lowestOwn <= lowestOther) -> der v1-Zweig gilt nicht mehr -> zweiter Zweig
+     (VK-P1 b): Vorschlag = AUTOMATISCHER MINDESTPREIS 22c. Dazu SyncSuggestion setzt das Feld auf den neuen Vorschlag.
+     -> ZWEI RECHNUNGEN für denselben Vorschlag (je nachdem, ob das eigene Angebot das günstigste ist bzw. ob die Prüfung frisch ist): DAS ist
+     der Fehler (EINE Rechnung verletzt). Belegt im Code; die Protokollzeilen VORSCHLAG-FELD/AHS-POST von 10:57 bitte mitschicken, dann
+     belege ich die Zahlen auch im Spiel.
+   - Schlachtzugswarnung (Se:RaidWarn) kommt nach V1a nur bei einem vom SPIELER gesetzten Preis unter allen Angeboten – beim Regelpreis nie.
+     Unter Einstand gibt es die rote Zeile "Unter deinem Einkaufspreis (Ø … 30 Tage) – Verlust" (Rang 1), keine Warnung beim Klick.
+2) FRAGE (Nutzer verweist an den Supervisor): Welche Regel gilt für den VORGESCHLAGENEN Preis, wenn der Markt unter dem automatischen Mindestpreis
+   (Einstand + Mindestrendite bzw. Händler netto) liegt?
+   a) "Nie unter Mindestpreis": Vorschlag = max(Markt, Mindestpreis) (hier 22c); tiefer nur durch eigenes Tippen/Zeile anklicken; Hinweis "Markt 15c –
+      verkauft sich zu 22c evtl. nicht". (Weicht vom Wortlaut V1 "günstigstes Angebot übernehmen" ab – bräuchte Entscheid des Nutzers.)
+   b) "V1 bleibt": Vorschlag = Markt (15c), Mindestpreis nur Hinweis; behoben wird nur der Sprung (nach dem Einstellen ebenfalls Markt-Regel, kein 22c).
+   c) "Markt + Warnung": wie b), dazu beim Einstellen unter Einstand/Mindestpreis die Schlachtzugswarnung (ohne zweiten Klick, V1-konform).
+   In allen drei Fällen wird die zweite Rechnung beseitigt (EINE Rechnung: Vorschlag vorher = nachher). Test: "Mindestpreis 22, günstigstes 15,
+   kein Tippen" -> a) Feld 22 / b),c) Feld 15, nach dem Einstellen gleich; Gegenprobe 0.65.504. Seller.lua -> eigene Version mit Freigabe.
