@@ -185,7 +185,7 @@ def report_running(here: str, version: str, state: dict | None = None, now=time.
         return False
     if not isinstance(st, dict) or st.get("nach") != version or st.get("laeuft"):
         return False
-    st["laeuft"], st["pid"] = True, os.getpid()
+    st["laeuft"], st["pid"], st["gemeldet"] = True, os.getpid(), int(now())
     with open(p + ".tmp", "w", encoding="utf-8") as f:
         json.dump(st, f)
     os.replace(p + ".tmp", p)
@@ -195,6 +195,34 @@ def report_running(here: str, version: str, state: dict | None = None, now=time.
         zeit = 0
     if state is not None and st.get("von") and st.get("von") != version and 0 <= now() - zeit <= FRIST + 60:
         state.setdefault("daten", {})["update"] = {"von": st["von"], "nach": version, "ergebnis": "ok", "zeit": zeit}
+    return True
+
+
+def record_update(here: str, version: str, state: dict, now=time.time) -> bool:
+    """UP-UPD-FRIST (2.3.34): "läuft" wurde früh gemeldet (report_running ohne Zustand, vor der Suche). Sobald der Zustand geladen ist,
+    trägt die neue Version das gelungene Update ein – nur wenn DIESER Prozess gemeldet hat, die Übergabe frisch war (Meldung höchstens
+    FRIST + 60 s nach dem Start des Updates) und es ein Update war (von != nach). Einmal je Übergabe ("eingetragen")."""
+    p = status_path(here)
+    try:
+        with open(p, encoding="utf-8") as f:
+            st = json.load(f)
+    except (OSError, ValueError):
+        return False
+    if not isinstance(st, dict) or st.get("nach") != version or not st.get("laeuft") or st.get("eingetragen"):
+        return False
+    if st.get("pid") != os.getpid() or not st.get("von") or st.get("von") == version:
+        return False
+    try:
+        zeit, gemeldet = int(st.get("zeit") or 0), int(st.get("gemeldet") or 0)
+    except (TypeError, ValueError):
+        return False
+    if not (0 <= gemeldet - zeit <= FRIST + 60):
+        return False
+    state.setdefault("daten", {})["update"] = {"von": st["von"], "nach": version, "ergebnis": "ok", "zeit": zeit}
+    st["eingetragen"] = int(now())
+    with open(p + ".tmp", "w", encoding="utf-8") as f:
+        json.dump(st, f)
+    os.replace(p + ".tmp", p)
     return True
 
 

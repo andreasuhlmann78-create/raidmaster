@@ -53,6 +53,7 @@ gültiger Stand im Zweig "sicherung"). Der Abgleich PC/Laptop lädt ebenfalls na
 
 from __future__ import annotations
 
+import collections
 import glob
 import gzip
 import json
@@ -74,7 +75,7 @@ import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
 import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; Erlaubnis von AHledger, keine Frist ab 2.3.32)
 
-VERSION = "2.3.33"
+VERSION = "2.3.34"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400
@@ -223,21 +224,84 @@ def starter_syncing() -> bool:
         return False
 
 
-def find_saved_variables() -> list[str]:
-    """Sucht RaidMaster.lua in typischen WoW-Ordnern auf allen Laufwerken."""
-    pattern_tail = os.path.join("WTF", "Account", "*", "SavedVariables", "RaidMaster.lua")
-    roots = []
+SEARCH_LIMIT = 20.0               # UP-UPD-FRIST (2.3.34): höchstens so viele Sekunden Laufwerkssuche je Suche nach einer neueren Datei
+SEARCH_SKIP = {"windows", "$recycle.bin", "system volume information", "programdata", "recovery", "$windows.~bt", "$winreagent"}
+SV_TAIL = os.path.join("SavedVariables", "RaidMaster.lua")
+_SEARCH_CUT_SAID = False          # "nach 20 s beendet" bei der Suche alle 5 Min. nur einmal je Start melden
+
+
+def _drive_roots() -> list[str]:
     if os.name == "nt":
-        roots = [f"{d}:\\" for d in string.ascii_uppercase if os.path.exists(f"{d}:\\")]
-    else:
-        roots = [os.path.expanduser("~")]
-    found = set()
-    for root in roots:
-        for depth in range(0, 4):
-            middle = [root] + ["*"] * depth
-            for path in glob.glob(os.path.join(*middle, pattern_tail)):
-                found.add(os.path.normpath(path))
-    return sorted(found, key=lambda p: os.path.getmtime(p), reverse=True)
+        return [f"{d}:\\" for d in string.ascii_uppercase if os.path.exists(f"{d}:\\")]
+    return [os.path.expanduser("~")]
+
+
+def _sv_in(wow_dir: str) -> set[str]:
+    return {os.path.normpath(p) for p in glob.glob(os.path.join(wow_dir, "WTF", "Account", "*", SV_TAIL))}
+
+
+def known_wow_dirs(paths) -> list[str]:
+    """UP-UPD-FRIST (b): WoW-Ordner, die schon bekannt sind (aus der überwachten/gespeicherten RaidMaster.lua): der Ordner mit WTF,
+    seine Geschwister (andere Spielversionen wie _forever_/_anniversary_) und deren Unterordner eine Ebene tiefer."""
+    out: list[str] = []
+    for p in paths:
+        if not p:
+            continue
+        n = os.path.normpath(str(p))
+        i = n.lower().find(os.sep + "wtf" + os.sep)
+        if i <= 0:
+            continue
+        root = n[:i]
+        parent = os.path.dirname(root)
+        for d in (root, parent):
+            if d and d not in out:
+                out.append(d)
+    return out
+
+
+def search_saved_variables(known=(), limit: float | None = None, roots: list[str] | None = None, clock=time.monotonic):
+    """UP-UPD-FRIST (2.3.34): RaidMaster.lua suchen – zuerst die bekannten WoW-Ordner (schnell), dann die Laufwerke bis Tiefe 3 (wie bis
+    2.3.33), Breite zuerst, höchstens `limit` Sekunden. Rückgabe (Liste neueste zuerst, vollständig?, Sekunden)."""
+    t0 = clock()
+    found: set[str] = set()
+    for d in known:
+        found |= _sv_in(d)
+        try:
+            with os.scandir(d) as it:
+                for e in it:
+                    if e.is_dir(follow_symlinks=False):
+                        found |= _sv_in(e.path)
+        except OSError:
+            pass
+    complete = True
+    queue = collections.deque((r, 0) for r in (roots if roots is not None else _drive_roots()))
+    while queue:
+        if limit is not None and clock() - t0 > limit:
+            complete = False
+            break
+        d, depth = queue.popleft()
+        found |= _sv_in(d)
+        if depth >= 3:
+            continue
+        try:
+            with os.scandir(d) as it:
+                subs = sorted(e.path for e in it if e.is_dir(follow_symlinks=False) and not e.name.startswith(".")
+                              and e.name.lower() not in SEARCH_SKIP)
+        except OSError:
+            continue
+        queue.extend((x, depth + 1) for x in subs)
+
+    def mtime(p):
+        try:
+            return os.path.getmtime(p)
+        except OSError:
+            return 0.0
+    return sorted(found, key=mtime, reverse=True), complete, clock() - t0
+
+
+def find_saved_variables() -> list[str]:
+    """Sucht RaidMaster.lua in typischen WoW-Ordnern auf allen Laufwerken (ohne Zeitlimit – nur bei der ersten Einrichtung)."""
+    return search_saved_variables()[0]
 
 
 def choose_path(cfg: dict) -> str:
@@ -282,7 +346,15 @@ def newer_saved_variables(path: str, found: list[str] | None = None) -> str | No
     return None
 
 
-def switch_if_newer(cfg: dict, path: str, found: list[str] | None = None) -> str:
+def switch_if_newer(cfg: dict, path: str, found: list[str] | None = None, verbose: bool = False) -> str:
+    if found is None:
+        # UP-UPD-FRIST (b): bekannte Ordner zuerst, Laufwerkssuche höchstens SEARCH_LIMIT Sekunden, Dauer messen
+        found, complete, secs = search_saved_variables(known_wow_dirs([path, cfg.get("savedvariables_path")]), limit=SEARCH_LIMIT)
+        global _SEARCH_CUT_SAID
+        if verbose or (not complete and not _SEARCH_CUT_SAID):
+            _SEARCH_CUT_SAID = _SEARCH_CUT_SAID or not complete
+            log(f"Suche nach neuerer RaidMaster-Datei: {secs:.1f} s" + ("" if complete else
+                f" – nach {SEARCH_LIMIT:.0f} s beendet (bekannte WoW-Ordner geprüft, Rest beim nächsten Mal)") + ".")
     new = newer_saved_variables(path, found)
     if not new:
         return path
@@ -982,7 +1054,7 @@ def upload(cfg: dict, path: str, gs_raw: bytes | None = None) -> bool:
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 r.read()
-            log(f"Hochgeladen ({len(raw) // 1024} KB, gepackt {len(packed) // 1024} KB)."
+            log(f"An den Bot (Discord) hochgeladen ({len(raw) // 1024} KB, gepackt {len(packed) // 1024} KB)."   # UP-UPD-FRIST Hinweis
                 + (" Dazu der Gildenbank-Bestand aus GuildSentinel." if gs_packed else "")
                 + (f" Dazu {len(shots)} Erstkill-Screenshot(s)." if shots else ""))
             if shots:
@@ -1250,6 +1322,9 @@ def main():
             return
     import atexit
     atexit.register(sync.instance_release)
+    # UP-UPD-FRIST (2.3.34): "läuft" FRÜH melden – direkt nach der Instanz, vor jeder Suche und jedem Netz-Zugriff. Die alte Version
+    # wartet höchstens selfupdate.FRIST (60 s); die Suche nach RaidMaster.lua dauerte auf einem Rechner 71 s -> jedes Update zurückgerollt.
+    early_running = selfupdate.report_running(HERE, VERSION)
     starts = sync.startup_entries()
     if len(starts) > 1:
         log("Hinweis: Im Windows-Autostart stehen mehrere Uploader-Einträge (" + ", ".join(starts) + ") – "
@@ -1261,7 +1336,7 @@ def main():
     if had_stored:
         # gespeicherter Pfad: trotzdem suchen – nach dem Forever-Start liegt die aktuelle Datei woanders
         log("Prüfe, ob es eine neuere RaidMaster-Datei gibt (z. B. im Forever-Ordner) ...")
-        path = switch_if_newer(cfg, path)
+        path = switch_if_newer(cfg, path, verbose=True)
     log("Überwache: " + path)
     log("Fenster offen lassen. Nach /reload oder Ausloggen werden die Daten automatisch hochgeladen.")
     interval = max(3, int(cfg.get("check_seconds") or 10))
@@ -1291,7 +1366,9 @@ def main():
         log("Abgleich läuft automatisch: nach dem Beenden von WoW hoch, neuer Stand vom anderen Rechner sofort.")
     deliverer = make_daten(reporter.st, path, syncer)
     # UP-UPD1: diese Version meldet "läuft" (nach einem Update wartet die alte darauf), danach Rückfrage bei neuer Version
-    if selfupdate.report_running(HERE, VERSION, reporter.st):    # UP-UPD1-c: gelungenes Update in den eigenen Zustand
+    if early_running and selfupdate.record_update(HERE, VERSION, reporter.st):   # UP-UPD1-c: gelungenes Update in den Zustand
+        save_state(reporter.st)
+    elif selfupdate.report_running(HERE, VERSION, reporter.st):  # Sicherheitsnetz (Status erst jetzt da): wie bis 2.3.33
         save_state(reporter.st)
     ctx = daten.ssl_context()
     updater = selfupdate.SelfUpdate(

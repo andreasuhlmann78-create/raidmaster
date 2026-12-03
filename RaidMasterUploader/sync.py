@@ -933,8 +933,9 @@ class Sync:
         up = self.s.get("last_upload")
         newest = f"{r.get('machine', '?')} {fmt_time(r.get('time'))}" if r.get("seq") else "–"
         here = "NICHT aktuell" if self.remote_newer() else "aktuell"
-        line = (f"Abgleich: zuletzt hochgeladen {fmt_time(up)} ({self.s.get('last_upload_machine') or self.me})"
-                if up else "Abgleich: noch nichts hochgeladen")
+        # Hinweis Supervisor 03.12.: "hochgeladen" (Bot) und "hochgeladen" (Abgleich) lasen sich widersprüchlich -> klar trennen
+        line = (f"Abgleich PC/Laptop (#sync-daten): letzter geteilter Stand {fmt_time(up)} ({self.s.get('last_upload_machine') or self.me})"
+                if up else "Abgleich PC/Laptop (#sync-daten): noch kein Stand geteilt")
         line += f" · neuester Stand: {newest} · dieser Rechner {here}"
         if self.last_error:
             # UP-MSG1 (2.3.22): welcher Weg – der Abgleich läuft über Discord #sync-daten (nicht das Daten-Repo)
