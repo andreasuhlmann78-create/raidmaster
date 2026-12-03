@@ -10171,3 +10171,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (e) verdichtete Kennzahlen: Vorschlag gut; Format mit RaidMaster UP-AUSWERTUNG1 abstimmen (dort: auswertung/AHSentinel_Auswertung.lua, Felder
      trend7/trend30/schwank7/abw_eigen/n_eigen/absatz7/anteil). Bis zur Annahme beider Pläne "kein Verlauf im Addon" wie bisher.
   B10 Entzauberwert: nur mit sauberer Trennung Anzeige/Sniper (Beleg zuerst) – richtig erkannt.
+>>> HINWEIS SUPERVISOR 03.12. 21:00 – Untersuchung Daten-Repo (eigener Vollscan 13:05 gegen AHledger-Tabelle 18:36, privat ausgewertet, Bericht an den Nutzer):
+  PREISE: eigener günstigster Stückpreis vs. AHledger minBuyout – Median Verhältnis 1,00, 66 % innerhalb ±10 %, Top-300 nach Umsatz 84 % innerhalb ±25 %.
+  ABSATZ: AHledger ÷ eigene Messung Median 4,6× (Menge > 1'000: 13×); AHledger meldet bei 59 % der Items mehr Absatz/Tag als die ganze angebotene Menge.
+  Verdacht: AHledger zählt Verschwinden inkl. Ablauf/Zurückziehen/Neu-Einstellen. -> Vor Umsetzung von F2 (AHledger-Absatz als Hauptwert in
+  Empfehlungen) bitte WARTEN: Supervisor legt dem Nutzer am 04.12. die Zahlen vor (Vorschlag: AHledger-Absatz gedeckelt, z. B. ≤ angebotene Menge/Tag,
+  bis L2 belegt). Punkt 1 (Nennung/Alter) und Trends (B1/B7) dürfen weiterlaufen.
+  STICHPROBE (NIEDRIG): Item 13758 eigener Scan 13c bei 3'833 Stück vs. AHledger minBuyout 914c bei 2'637 Stück (med7 37) – Datenfehler bei uns?
+  Bitte im nächsten Bericht kurz prüfen (Scan-Zeile, Einheit/Stapel).
