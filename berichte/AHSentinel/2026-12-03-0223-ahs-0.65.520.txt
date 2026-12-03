@@ -1,0 +1,29 @@
+AHSentinel 0.65.520 – M2 Robustheit SavedVariables (Nachtarbeit Supervisor 02.12. 23:20) – umgesetzt, zur Prüfung
+Zeit 02:23 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel (Nachtschicht)
+
+VORGEHEN (Nachbau):
+  Grund-SV nach typischer Arbeit (s457_sv_basis: Scan, Verlauf, Taschen, Liste, Sniper-Ziel, Buchung) = 233 Felder (oberste Ebene + eine darunter).
+  s457_sv_kaputt: je Feld einzeln UND alle zusammen auf nil / leere Tabelle / Text / Zahl / wahr, dazu ganze SV leer/fehlend; danach Laden + typische
+  Arbeit (alle Reiter vor/nach Scan, AH auf/zu, Tooltip) -> kein Lua-Fehler, Datenbank bereit, alle anderen Tabellen gleich viele Einträge.
+  Zusätzlich lokal mit ECHTEN Spieldaten (lap1204, gekürzt auf je 300 Einträge – nicht im Repo, enthält Namen): die 135 Felder, die nur dort
+  vorkommen, je 5 Arten. (a) SV alter Versionen: mit dem Code aus git erzeugt (0.64.2, 0.65.100, 0.65.300, 0.65.400, 0.65.480; data/sv_alt_*.lua).
+FUNDE 0.65.519 (Gegenprobe, Art "Text"): 6 von 232 Einzelfeldern scheitern, z. B.
+  lastScanTime -> AHAnalyzerPro.lua:1360 "compare number with string"; settings/sniper (Zahl/Text) -> RepairDB bzw. InitDB "index field";
+  diag.entries -> Diag.lua:76 table.insert; vendorPrices -> Tooltip AHAnalyzerPro.lua:3664; settings.ahSize leer -> UI_Main.lua:3761 (w = nil).
+  Zusammen (oben/alle je Art) 0.65.519: 15 von 19 Fällen rot. Fehlende Felder (nil) waren schon in 0.65.519 überall sicher (232/232 einzeln).
+  (a) alte Versionen: KEIN Fund (alle 5 laden mit 0.65.519 und 0.65.520 ohne Fehler, Marktdaten/Buchungen/Design erhalten).
+URSACHE: InitDB füllt nur FEHLENDE Felder auf (FillDefaults); ein vorhandenes Feld mit falschem Typ blieb stehen und brach später.
+BEHOBEN (nur AHAnalyzerPro.lua): A:ShapeRepair vor FillDefaults – Feld mit falschem Typ -> nil (= wie fehlend: Standard bzw. neu angelegt), alles
+  andere bleibt. Form = Typen aus Grund-SV und echten Spieldaten (in beiden gleich), oberste Ebene + eine darunter; Behälter mit Namen als Schlüssel
+  (Charaktere, Märkte, Sprachen, Rezepte …) nur "jeder Eintrag eine Tabelle" – KEINE Namen im Code. Feste Formen: settings.ahSize/windowSize {w,h > 0},
+  windowPos {point, x, y}, deWindowPos {1..4}. dbVersion ausgenommen (eigene Umstellung). Reparatur nur im Protokoll: Art SV-REPARATUR
+  (Entwicklermodus, keine Chat-Meldung). Kosten mit echten Spieldaten 0,30 ms beim Laden, 0 Felder repariert (kein falscher Treffer).
+ERGEBNIS 0.65.520: Grund-SV einzeln 232 × 5 Arten = 1160/1160 PASS; echte Felder 135 × 5 = 675/675 PASS; zusammen 19/19 (run_all-Fälle) PASS;
+  s458 alte Versionen 5/5 PASS; s272 PASS 28/28. Gegenprobe 0.65.519: s457 4/19 PASS (15 rot), Einzelfelder Text 226/232.
+  Fest im Gesamtlauf: s457_sv_basis, 19 Fälle s457_sv_kaputt, s458 für 5 Versionen.
+SN-SCHUTZ: SN-Dateien + Seller + UI_Main unverändert (diff -rq gegen 0.65.519: nur AHAnalyzerPro.lua, toc, CHANGELOG); s345/s360/s366/s381/s388 vorher = nachher.
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 654, FEHLGESCHLAGEN 0 (ganz grün, wie verlangt)
+   addon_check: AHSentinel-0.65.520.zip: OK
+   md5 AHSentinel-0.65.520.zip: 5401e10d491d3fdf88cb7f3a09d951bf
+NÄCHSTES: M3 Wachstum (Spieldaten × 2).
