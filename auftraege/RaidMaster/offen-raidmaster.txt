@@ -1445,3 +1445,15 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   gegen REPO_MAX 1 GB (z. B. älter als 30 Tage auf Tageswerte verdichten), Lesen für AHS/Messungen (wie kommen Auswertungen ins Spiel – nur
   verdichtete Kennzahlen, nicht der ganze Verlauf), Actions-Minuten. Die Zweig-Tabelle "ahledger" (neueste, ohne Vorgänger) bleibt unverändert.
   Mit UP-FREMD-ZENTRAL zusammen bauen; Abnahme abwarten, erst danach scharf.
+>>> ENTSCHEIDE NUTZER 03.12. 19:56 zu UP-FREMD-ZENTRAL (Bericht 19:36) + neuer Auftrag UP-AUSWERTUNG1:
+  (1) WEG B: eigenes PRIVATES Repo nur für den Job (Abruf stündlich, Verlauf UP-FREMD-VERLAUF, Auswertung). Schreibt mit Geheimnis DATEN_TOKEN (fein
+      eingestellter Schlüssel: Contents Read+Write NUR für das Daten-Repo, Ablaufdatum setzen) nur Zweig "ahledger" (+ Verlauf-Ablage) im Daten-Repo;
+      main des Daten-Repos unberührt. Bitte eine ANLEITUNG für den Nutzer in berichte/RaidMaster/<Zeit>-anleitung-zentral-repo.txt: Schritt für Schritt
+      (Repo-Name-Vorschlag, privat, Schlüssel erstellen mit genau welchen Rechten, Geheimnis eintragen, Workflow-Datei – wie sie hineinkommt, "Run workflow"
+      für den Testlauf, wo das Ergebnis steht). Keine Schlüssel/Tokens in Dateien oder Commits, nie im öffentlichen Repo.
+  (2) UP-AUSWERTUNG1 (ja, PLAN ZUERST): im selben privaten Repo eine automatische Auswertung aus dem Verlauf (AHledger + eigene Scans im Daten-Repo):
+      Trend (7/30 Tage), Schwankung, Abweichung eigener Scan vs. AHledger je Item, Verkaufsmengen (gegen den L1-Zähler von AHS abgleichen) -> kleine
+      Ergebnisdatei (verdichtete Kennzahlen, Grösse begrenzt), die der Uploader ins Spiel bringt (Format mit AHS abstimmen: auftraege/AHSentinel
+      FREMD-MAX). Plan im Bericht: Kennzahlen mit Formel, Takt (z. B. täglich + nach Abruf), Grösse, Actions-Minuten zusammen mit dem stündlichen Abruf
+      (Kontingent!), Tests. Erst nach Prüfung bauen. AHledger-Absatz ins Gehirn weiter erst nach L2–L4 (AHS).
+  Reihenfolge: Anleitung (1) -> Testlauf durch den Nutzer -> Abnahme 2.3.37 -> Plan VERLAUF + AUSWERTUNG -> Bau.
