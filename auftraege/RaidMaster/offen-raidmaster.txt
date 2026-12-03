@@ -1309,3 +1309,10 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   bis zum nächsten Start) absichern: Start nach der frühen Meldung in try/except; bei Fehler in den ersten Minuten alte Version wiederherstellen
   (restore) und starten bzw. Fehler + Hinweis "Uploader neu starten" im Fenster und in #testberichte. Test: Absturz nach der Meldung -> alte Version läuft.
   Am Laptop prüft der Nutzer nach dem Update die neue Zeile "Suche nach neuerer RaidMaster-Datei: X s".
+>>> HINWEIS Laptop ohne Verbindung 03.12. 13:28–15:06 (Supervisor, Messung am Laptop mit Erlaubnis des Nutzers) – KEIN Fehler des Uploaders:
+  Ursache: Laptop ging über einen anderen Router als den Handy-Hotspot; dieses Netz liess TCP zu GitHub (alle Namen, Azure-Adressen 20.x) nicht durch
+  (curl: Connection timed out schon beim Verbindungsaufbau), Discord zeitweise ebenso; Google/PyPI/Microsoft gingen. Ping 1472 Bytes -f ok (MTU nicht).
+  Nach Wechsel auf den Hotspot 15:06: github.com, api.github.com, raw.githubusercontent.com, codeload.github.com, discord.com alle OK (140–490 ms).
+  VORSCHLAG (NIEDRIG, eigene Version, mit UP-UPD-NETZ zusammen möglich): Fehlermeldung "Keine Verbindung (… UNEXPECTED_EOF …)" nennt den ZIELHOST
+  und unterscheidet "Verbindungsaufbau läuft ab" / "TLS bricht ab"; wenn ALLE GitHub-Wege scheitern, aber ein Kontrollabruf (z. B. pypi.org) geht:
+  Zeile "GitHub ist aus diesem Netz nicht erreichbar (Firewall/Router?) – anderes Netz versuchen". Spart dem Nutzer die Fehlersuche.
