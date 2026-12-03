@@ -1,0 +1,16 @@
+AHSentinel – AHS-GEHIRN-LEDGER L1 (Absatz zuerst messen, MA-ABS-VGL1): Datenstand – Zwischenbericht, keine Version
+Zeit 10:41 (Europe/Zurich, 03.12.). Projekt-Sitzung AHSentinel.
+
+AUSWERTUNG: alle 33 Forever-Speicherdateien im Datenrepo (Zweig sicherung), Protokollzeilen VGL-DIAG ("Item … Min. seit dem Scan davor … weg …
+  (davon kurz …) … verkauft (AHledger-Regel) … Stück"), eindeutige Zeilen, Abstand 15–90 Min.
+ERGEBNIS: nur 5 eindeutige Zeilen = EIN Scan-Paar (15 Min.) für 5 Items – zu wenig für einen Faktor:
+  2589 Leinenstoff: "verkauft (AHledger-Regel)" hochgerechnet 76'224/Tag · weg ohne Kurz-Restzeit 167'712/Tag (eine Messung, ×96 hochgerechnet)
+  2592 Wollstoff 143'808/Tag · 226'080/Tag; 4338, 10940, 11083: verkauft 0, weg ohne kurz 86'880 / 30'528 / 38'688 je Tag.
+  Zum Vergleich (Auftrag): AHledger-Tabelle Leinenstoff ~30'425/Tag, eigene Messung ~2'010/Tag. Eine 15-Min.-Messung streut zu stark
+  (Hochrechnung ×96), daraus KEINE Regel (Perfektion: "jede Zahl geht auf" – hier nicht belegbar).
+GRUND: das Protokoll (diag.entries) hält nur die letzten Zeilen; VGL-DIAG steht pro Scan-Paar einmal, ältere fallen heraus.
+NÄCHSTER SCHRITT (Vorschlag, Messauftrag an den Nutzer/Spieltest): mehrere Vollscans im Abstand 15–30 Min. in EINER Sitzung (z. B. 4 Scans
+  = 3 Paare), danach /ahs protokoll bzw. Ausloggen; ich werte dieselben 5+ Items aus und vergleiche mit der neuesten AHledger-Tabelle (Faktor je
+  Gruppe, Streuung). Bis dahin geht AHledger-Absatz NICHT ins Gehirn (wie beauftragt). Alternativ (Code, eigene Version): VGL-DIAG verdichtet
+  (Summen je Item: Minuten, weg, kurz, verkauft) in einem kleinen eigenen Zähler speichern statt nur im Protokoll – damit sammeln sich Paare
+  über Tage, ohne Preislisten zu speichern (Grenze "nur Verdichtetes" eingehalten). Bitte entscheiden.
