@@ -1,0 +1,45 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 19:36
+Thema: UP-FREMD-ZENTRAL (HOCH, Entscheid 19:28, Zusatz 19:29) – Uploader 2.3.37 + zentraler Job. Status: gebaut, zur Prüfung; NICHT veröffentlicht,
+kein Zeitplan aktiv. Zwei Punkte brauchen einen Entscheid des Nutzers bzw. seine Hand (siehe 4).
+NUR auf Zweig pruefung/uploader-2.3.37 (Commit 59ed5202, Basis = main mit 2.3.36), main unverändert (2.3.36).
+Unterschied gegen main: RaidMasterUploader/ (daten.py, fremd.py, uploader.py, LIESMICH.txt, README_EN.txt, tests/test_daten.py, tests/test_zentral.py,
+NEU zentral/zentral.py, zentral/ahledger.yml) + download/RaidMasterUploader.zip md5 6ec362a59623139f3fd16a11c3b88b8e (25 Einträge; zentral/ ist NICHT in
+der Zip). Tests: 299 bestanden (+27 Teilfälle), py_compile ok, addon_check --report Exit 0, kein FEHLER.
+
+1. Zentraler Job (zentral/zentral.py, Python-Bordmittel, nutzt fremd.py/daten.py des Uploaders unverändert)
+   - Gleiche Regeln wie ein Uploader im Teilen-Modus (Fremd._tick_shared, me = "zentral"): Tabelle < 1 Std. -> nichts; Abruf eines anderen < 1 Std. oder
+     nicht_vor (Retry-After) -> nichts; "holt gerade" < 5 Min. -> nichts; sonst Vermerk, Nachlesen, Abruf mit If-None-Match aus fremd.json; 200 + gültig
+     (parse_table) -> Zweig "ahledger" = EIN Commit ohne Vorgänger (ahledger.txt + fremd.json, von = "zentral"); 304 -> nur Vermerk neu; 429/503 ->
+     nicht_vor für alle; ungültige Antwort -> NICHT geteilt (Exit 1). User-Agent "RaidMasterUploader/<Version> (AHSentinel)" (Version aus uploader.py).
+   - Protokoll: nur "Ergebnis, Status, Items, Weg" und die Fremdpreise-Zeile ohne Abgleich – nie Tabelleninhalt (Test: keine "2589:"-Zeile im Protokoll).
+   - Workflow-Vorlage zentral/ahledger.yml: workflow_dispatch; Zeitplan "17 * * * *" AUSKOMMENTIERT (erst nach ANGENOMMEN); permissions contents: write;
+     concurrency ahledger; timeout 5 Min.; keine Artefakte; holt den Code aus raidmaster an einem FESTEN Commit (RAIDMASTER_COMMIT beim Einsetzen ersetzen);
+     Ziel über GITHUB_TOKEN (Workflow im Daten-Repo) oder DATEN_REPO/DATEN_TOKEN (eigenes Job-Repo).
+2. Uploader 2.3.37 (fremd.py)
+   - Zentrale Tabelle (von = "zentral") gilt für Uploader bis 2 Std. (ZENTRAL_MAX = 7200): solange kein eigener Abruf; darüber das heutige Teilen/Selbstholen
+     (Reserve, inkl. DoH). Zeile: "Fremdpreise: zentrale Tabelle (Stand …) übernommen – n Items, für AHSentinel bereit."
+   - Reserve verdoppelt den zentralen Abruf nicht und umgekehrt: beide beachten "abruf" (< 1 Std.) und "nicht_vor" im Vermerk.
+   - daten.py: Dateien unter .github/ im Daten-Repo bleiben bei jeder Lieferung unverändert (nur nötig, falls der Workflow im Daten-Repo liegt).
+3. Tests (tests/test_zentral.py 9, test_daten.py +1)
+   - (b) 3 zentrale Läufe je 1 Std.: Kopf des Zweigs jedes Mal ohne Vorgänger, genau 2 Dateien; 3 Abrufe; 2. Lauf mit If-None-Match.
+   - zweiter Lauf in derselben Stunde -> kein zweiter Abruf; 304 -> Tabelle bleibt; 429 -> 1 Std. später "wartet".
+   - ungültige Antwort (Sperrseite) -> "verworfen", keine Tabelle geteilt.
+   - (d) Uploader: zentral frisch -> übernommen ohne eigenen Abruf, Zeile wie beauftragt; zentral 1,5 Std. alt -> weiterhin kein eigener Abruf;
+     GEGENPROBE 2.3.36 (Grenze 1 Std.) -> hätte bei 1,5 Std. selbst geholt (1 Abruf); zentral fällt aus -> 3 Uploader holen erst ab 2 Std., dann
+     höchstens 1 Abruf/Std. für alle (2:00, 3:00, 4:00); Reserve holte, zentraler Lauf 10 Min. später holt NICHT nochmal.
+   - .github/ bleibt bei Lieferung (Gegenprobe: andere fremde Datei fällt wie bisher weg). Vorlage: Zeitplan auskommentiert, keine Artefakte.
+4. OFFEN – nicht von hier aus möglich bzw. Entscheid nötig:
+   a) Testlauf (a) aus GitHub: Die Actions-Schnittstelle ist aus dieser Sitzung gesperrt ("Access to this GitHub Actions path is not permitted through
+      this proxy", HTTP 403) – ich kann keinen Lauf starten und kein Ergebnis/keine Minuten lesen. Der Nutzer muss "Run workflow" klicken; Ergebnis steht
+      dann im Zweig "ahledger" (von = "zentral", geholt) – das kann ich lesen.
+   b) Ort des Workflows: Uploader schreiben main bei jeder Lieferung als NEUEN Baum nur aus aktuell/, tage/, stand.json, LIESMICH.md (daten.py) – ein
+      Workflow auf main wird von jedem Uploader ≤ 2.3.36 gelöscht (Verdacht, zu messen: GitHub lehnt das Löschen einer Workflow-Datei mit einem Schlüssel
+      ohne "Workflows"-Recht ab -> dann scheitern deren Lieferungen ganz). Workflows laufen nur vom Standardzweig; den auf einen anderen Zweig zu stellen
+      lenkt neue Uploader dorthin (daten.py nimmt default_branch). Daher zwei Wege zur Wahl:
+      A) Workflow im Daten-Repo auf main – erst einsetzen, wenn alle Uploader 2.3.37 haben (behalten .github/); Risiko alter Uploader siehe oben.
+      B) EMPFOHLEN: eigenes privates Repo nur für den Job + Schlüssel DATEN_TOKEN (Contents: Read and write nur für das Daten-Repo) als Geheimnis;
+         schreibt nur den Zweig "ahledger", main bleibt unberührt, alte Uploader unberührt. Weicht vom Wortlaut "im Daten-Repo" ab -> Entscheid.
+   c) Actions-Minuten (Verdacht, zu messen nach dem Testlauf): ein Lauf ~20–40 s, abgerechnet wird je Job auf volle Minuten aufgerundet -> 1 Min./Lauf,
+      24 × 31 = 744 Min./Monat. Kontingent privater Repos: GitHub Free 2'000 Min./Monat (Pro 3'000) – Plan des Kontos unbekannt; Daten-Repo hat sonst
+      keine Workflows.
+5. Eigene AHledger-Abrufe in dieser Arbeit: keine (Hinweis Abnahme 16:55 beachtet; alles mit Nachbau).
