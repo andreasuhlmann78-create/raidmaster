@@ -10070,3 +10070,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Erwartet: Szenario, das genau diese Reihenfolge erzwingt (Item-Daten kommen während buy-final), auf 0.65.530 zeigen, ob die Zeile fehlt. Wenn ja:
   buy-final ordnet am Ende die in der Zwischenzeit entschiedenen Items ein (oder buy-qual wartet, solange s.finishing) – nur Buy.lua, Freigabe 06:20;
   Gegenprobe, Kauf-/SN-Tests Ausgabe gleich. Wenn nein: Beleg im Bericht.
+>>> ABNAHME 0.65.531 (AHS-VS-LECK1 c, T459 eigener Zuwachs getrennt + Datum im SK1-h) – Supervisor 03.12. 15:58: ABGENOMMEN. md5 06884b4b8947fd7db28d0ea54b2b98a3
+  = Bericht. diff -rq gegen 0.65.530: TestRoutine.lua, SelfCheck.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG; Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/UI_Buy/
+  Seller cmp gleich. Diff gelesen (TR 3528/3540/3825/3845/3847, SC 443) – nur Testroutine/Testbericht. Abfall-Rechnung nachgerechnet: 30'000 − 21'565 − 389
+  = 8'046 KB ✓. s471: 531 PASS 16/16, Gegenprobe 530 FAIL 8. Ausgabe 530 = 531: s345, s388, s470, s277. addon_check OK.
+  VS-LECK1 offen nur noch (b): Spieltest 3 Vollscans in EINER Sitzung (beim Nutzer).

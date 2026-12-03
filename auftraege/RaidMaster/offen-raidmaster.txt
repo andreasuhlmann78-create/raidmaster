@@ -1363,3 +1363,11 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   (Weg ohne Git-Verlauf, siehe Auftrag), nie im öffentlichen Repo, Alter + Nennung "Prices from AHledger (ahledger.com)" im Spiel.
   Alte Uploader (< neue Version) holen weiter selbst – darf nichts brechen. Fenster-Zeile nennt Quelle: "selbst geholt" / "geteilt von <Rechner-Nr.>"
   (keine Spielernamen ins Repo). Tests: 3 Rechner, nur einer holt je Stunde; Holer offline -> nächster holt; zwei gleichzeitig -> höchstens 1 Abruf.
+>>> ABNAHME Uploader 2.3.35 (UP-FREMD-TEIL gildenweit + UP-502-BAUM + UP-UPD-NETZ + Netz-/Reset-Meldungen; Prüfzweig Commit 418eee57) – Supervisor 03.12. 15:58:
+  ANGENOMMEN -> fast-forward main auf 418eee57, danach Bericht mit md5 der Zip auf main. Geprüft: VERSION 2.3.35; Zip md5 1364acfaa018320b74feddcebfeb896b
+  = Bericht; Zip-Inhalt = Code des Commits (uploader/fremd/daten/selfupdate/sync cmp gleich); Tests im Arbeitsbaum: 275 bestanden + 27 Teilfälle.
+  Weg gelesen: eigener Zweig "ahledger" im PRIVATEN Daten-Repo, jeder Schreibvorgang ein Commit ohne Vorgänger (force) -> kein Verlauf in Zweigen/Klonen;
+  Grenze ehrlich benannt (ersetzte Commits bis GitHub-GC über ihre Kennung abrufbar) – annehmbar, kein Archiv im Sinne der Bedingungen.
+  ≤ 1 Abruf/Std. für alle per Test über 3 Std. belegt, Gegenprobe ohne Teilen 3 Abrufe/Minute; Sperre "holt gerade" mit 5-Min.-Zeitlimit; 429/Retry-After gilt
+  für alle; Rechner-Nr. statt Namen. Alte Uploader holen weiter selbst (bis alle auf 2.3.35).
+  Im Feld zu bestätigen (Nutzer): Laptop-Fenster nach dem Update "Fremdpreise: … geteilt von Rechner <Nr.>" bzw. "selbst geholt".
