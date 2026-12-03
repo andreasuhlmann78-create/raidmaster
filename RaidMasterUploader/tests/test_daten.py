@@ -65,6 +65,7 @@ class FakeGitHub:
         self.ref_422 = None              # UP-422: Text, wenn GitHub das Setzen des Zweigs mit 422 ablehnen soll
         self.tree_posts = []             # UP-422-GROSS: alle Bäume, die angelegt werden sollten
         self.tree_timeout = None         # UP-422-GROSS: body -> True, wenn GitHub mit "request timed out" (422) antworten soll
+        self.tree_5xx, self.tree_5xx_code = None, 502   # UP-502-BAUM: body -> True, wenn GitHub mit 5xx antworten soll
 
     @property
     def ref(self):
@@ -147,6 +148,9 @@ class FakeGitHub:
             return Resp({"sha": sha})
         if path == "/git/trees" and method == "POST":
             self.tree_posts.append(body)
+            if self.tree_5xx and self.tree_5xx(body):           # UP-502-BAUM: "Server Error" beim Baum
+                raise daten.urllib.error.HTTPError(url, self.tree_5xx_code, "Server Error", {},
+                                                   io.BytesIO(json.dumps({"message": "Server Error"}).encode()))
             if self.tree_timeout and self.tree_timeout(body):   # UP-422-GROSS: GitHub-Zeitgrenze nachgebildet
                 raise self.err422(url, "Sorry, your request timed out. It's likely that your input was too large to process. "
                                        "Consider building the tree incrementally, or building the commits you need in a local clone "
@@ -726,13 +730,16 @@ class Einrichten(unittest.TestCase):
         import ssl as _ssl
         cert = daten.urllib.error.URLError(_ssl.SSLCertVerificationError(
             1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate"))
-        cases = [(cert, "Zertifikat für GitHub fehlt"),
+        cases = [(cert, "Zertifikat für api.github.com fehlt"),
                  (daten.urllib.error.URLError(daten.socket.gaierror(11001, "getaddrinfo failed")), "nicht auflösbar"),
-                 (daten.urllib.error.URLError(daten.socket.timeout("timed out")), "Zeitüberschreitung"),
+                 (daten.urllib.error.URLError(daten.socket.timeout("timed out")), "Verbindungsaufbau zu api.github.com läuft ab"),
+                 (TimeoutError("The read operation timed out"), "antwortet nicht (Zeitüberschreitung beim Lesen)"),
+                 (daten.urllib.error.URLError(_ssl.SSLEOFError(8, "[SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol")),
+                  "TLS-Verbindung zu api.github.com bricht ab"),
                  (daten.urllib.error.URLError(ConnectionRefusedError(10061, "refused")), "abgelehnt"),
                  (ConnectionResetError(10054, "reset"), "abgebrochen"),
                  (ValueError("Invalid header value"), "ungültige Zeichen"),
-                 (daten.urllib.error.URLError(OSError("Tunnel connection failed: 407")), "Netzfehler: OSError")]
+                 (daten.urllib.error.URLError(OSError("Tunnel connection failed: 407")), "Netzfehler (api.github.com): OSError")]
         api = daten.GitHubAPI("ich/goldsentinel-daten", TOKEN)
         seen = set()
         for exc, want in cases:
@@ -1170,6 +1177,65 @@ class UP422(ZweiRechner):
         self.assertIn("timed out", hit[0])
         self.assertNotIn(TOKEN, " ".join(logs))
         self.assertEqual(lap.last_error, "")
+
+    def test_up502_baum_dann_nur_unterschiede(self):
+        """UP-502-BAUM (2.3.35, Fenster Laptop 03.12. 12:10:28 und 15:09:24): 502/503/504 beim ganzen Baum -> sofort nur die
+        Unterschiede (base_tree), Lieferung gelingt. Gegenprobe 2.3.34: dort wäre "nichts geliefert" (kein zweiter Baum)."""
+        for code in (502, 503, 504):
+            with self.subTest(code):
+                lap, lr, logs = self.ausgangslage()
+                self.put(lr["_forever_/" + self.K], "AHSentinel.lua", f"AHSentinelDB = {{ 'x{code}' }}\n", T0 + 200)
+                before, n0 = len(self.gh.tree_posts), self.gh.commit_count()
+                self.gh.tree_5xx, self.gh.tree_5xx_code = (lambda body: "base_tree" not in body), code
+                self.drive(lap, T0 + 201, T0 + 240)
+                self.gh.tree_5xx = None
+                posts = self.gh.tree_posts[before:]
+                self.assertEqual(["base_tree" in b for b in posts], [False, True])
+                self.assertEqual(self.gh.commit_count(), n0 + 1)
+                self.assertIn(f"x{code}".encode(), self.gh.files()[f"aktuell/Laptop/forever/{daten.konto_id(self.K)}/AHSentinel.lua"])
+                self.assertEqual(len([l for l in logs if f"antwortet {code}" in l and "nur mit den Änderungen" in l]), 1, logs)
+                self.assertEqual(lap.last_error, "")
+                self.tearDown()
+                self.setUp()
+
+    def test_netz_kontrollabruf(self):
+        """Hinweis Supervisor 03.12. (NIEDRIG): GitHub aus diesem Netz nicht erreichbar, Internet schon -> eigene Zeile; höchstens alle 10 Min."""
+        t = [5000.0]
+        daten._control_last[0] = 0.0
+        self.assertIs(daten.control_reachable(get=lambda u: True, now=lambda: t[0]), True)
+        t[0] += 60
+        self.assertIsNone(daten.control_reachable(get=lambda u: True, now=lambda: t[0]))          # zu bald
+        t[0] += daten.CONTROL_EVERY
+        self.assertIs(daten.control_reachable(get=lambda u: (_ for _ in ()).throw(OSError()), now=lambda: t[0]), False)
+        daten._control_last[0] = 0.0
+        lap, lr, logs = self.ausgangslage()
+        self.put(lr["_forever_/" + self.K], "AHSentinel.lua", "AHSentinelDB = { 'z' }\n", T0 + 200)
+        self.gh.fail = daten.urllib.error.URLError(daten.socket.timeout("timed out"))
+        orig = daten.control_reachable
+        daten.control_reachable = lambda: True
+        try:
+            self.drive(lap, T0 + 201, T0 + 240)
+        finally:
+            daten.control_reachable = orig
+            self.gh.fail = None
+        self.assertTrue(any("Verbindungsaufbau zu api.github.com läuft ab" in l for l in logs), logs)
+        self.assertTrue(any("GitHub ist aus diesem Netz nicht erreichbar" in l for l in logs), logs)
+        self.assertIn("Verbindungsaufbau zu discord.com läuft ab",
+                      daten.describe_error(daten.urllib.error.URLError(daten.socket.timeout("timed out")), "discord.com"))
+        src = open(os.path.join(os.path.dirname(daten.__file__), "uploader.py"), encoding="utf-8").read()
+        self.assertIn("Keine Verbindung zum Bot: {daten.describe_error(e, host)}", src)
+        self.assertNotIn('log(f"Keine Verbindung ({e}).', src)
+
+    def test_up502_text_nennt_zeit(self):
+        """UP-502-BAUM (b): auch der kleine Baum scheitert -> Text nennt die Zeit statt nur "bei der nächsten Änderung"."""
+        lap, lr, logs = self.ausgangslage()
+        self.put(lr["_forever_/" + self.K], "AHSentinel.lua", "AHSentinelDB = { 'y' }\n", T0 + 200)
+        self.gh.tree_5xx = lambda body: True
+        self.drive(lap, T0 + 201, T0 + 240)
+        line = [l for l in logs if "nichts geliefert" in l]
+        self.assertTrue(line, logs)
+        self.assertIn(f"neuer Versuch spätestens in {daten.RETRY_SECONDS // 60} Min.", line[-1])
+        self.assertNotIn("neuer Versuch bei der nächsten Änderung.", " ".join(logs))
 
     def test_up422_gross_auch_unterschiede_zu_gross(self):
         """Schafft GitHub auch den kleinen Baum nicht: nichts geliefert, Meldung, später neuer Versuch – nie eine Schleife."""

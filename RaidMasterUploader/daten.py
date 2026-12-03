@@ -20,7 +20,7 @@ DU3 Wann: nach JEDEM Schreiben durch WoW (/reload, Ausloggen, Beenden): Änderun
     Commit. Dateien über 50 MB werden übersprungen und einmal gemeldet.
 DU4 Weg: GitHub-API (Git Data) mit urllib, keine Pflicht-Pakete. Fehler -> Meldung mit der ECHTEN Ursache (ab 2.3.1,
     T-DU9: Zertifikat, Namensauflösung, Zeitüberschreitung, Verbindung, ungültiger Token …; nie der Token), nichts kaputt,
-    neuer Versuch bei der nächsten Änderung (spätestens nach 5 Min.).
+    neuer Versuch spätestens nach 5 Min. (früher bei der nächsten Änderung).
     Zertifikate (T-DU9): Windows-Zertifikatsablage PLUS certifi. Fehlt certifi unter Windows, installiert der Uploader es
     einmal selbst ("py -m pip install --user certifi", Hinweis im Fenster). Keine Prüfung wird abgeschaltet.
 DU5 Anzeige: "Prüfung: zuletzt geliefert 19:36 (3 Dateien) · Repo 12,3 MB".
@@ -310,28 +310,53 @@ def ensure_certifi(log, run=subprocess.run, background: bool = True) -> bool | N
     return work()
 
 
-def describe_error(e: BaseException) -> str:
-    """T-DU9: die echte Ursache verständlich, ohne Token."""
+def describe_error(e: BaseException, host: str = "api.github.com") -> str:
+    """T-DU9: die echte Ursache verständlich, ohne Token. Hinweis Supervisor 03.12. (NIEDRIG): mit ZIELHOST und Unterscheidung
+    "Verbindungsaufbau läuft ab" / "TLS-Verbindung bricht ab" / "antwortet nicht" (Lesen)."""
     reason = getattr(e, "reason", e)
     text = f"{type(reason).__name__}: {reason}"
     low = text.lower()
     if isinstance(reason, ssl.SSLCertVerificationError) or "certificate_verify_failed" in low:
-        return ("Zertifikat für GitHub fehlt in Windows (CERTIFICATE_VERIFY_FAILED) – der Uploader installiert "
+        return (f"Zertifikat für {host} fehlt in Windows (CERTIFICATE_VERIFY_FAILED) – der Uploader installiert "
                 "certifi selbst; sonst von Hand: py -m pip install certifi, dann Uploader neu starten")
+    if isinstance(reason, (ssl.SSLEOFError, ssl.SSLZeroReturnError)) or "unexpected_eof" in low or "eof occurred" in low:
+        return f"TLS-Verbindung zu {host} bricht ab ({getattr(reason, 'reason', None) or type(reason).__name__}) – Router/Firewall?"
     if isinstance(reason, ssl.SSLError):
-        return f"SSL-Fehler bei GitHub ({getattr(reason, 'reason', None) or type(reason).__name__})"
+        return f"SSL-Fehler bei {host} ({getattr(reason, 'reason', None) or type(reason).__name__})"
     if isinstance(reason, socket.gaierror) or "getaddrinfo" in low or "name or service not known" in low:
-        return "api.github.com nicht auflösbar (kein Netz oder DNS-Problem)"
+        return f"{host} nicht auflösbar (kein Netz oder DNS-Problem)"
     if isinstance(reason, (socket.timeout, TimeoutError)) or "timed out" in low:
-        return "GitHub antwortet nicht (Zeitüberschreitung)"
+        if isinstance(e, urllib.error.URLError):
+            return f"Verbindungsaufbau zu {host} läuft ab (Zeitüberschreitung) – Netz/Firewall lässt {host} nicht durch?"
+        return f"{host} antwortet nicht (Zeitüberschreitung beim Lesen)"
     if isinstance(reason, ConnectionRefusedError):
-        return "Verbindung zu GitHub abgelehnt (Firewall oder Proxy?)"
+        return f"Verbindung zu {host} abgelehnt (Firewall oder Proxy?)"
     if isinstance(reason, (ConnectionResetError, ConnectionAbortedError)):
-        return "Verbindung zu GitHub abgebrochen (Firewall, Virenschutz oder Proxy?)"
+        return f"Verbindung zu {host} abgebrochen (Firewall, Virenschutz oder Proxy?)"
     if isinstance(e, ValueError) and "header" in low:
         return "Token enthält ungültige Zeichen – mit RECHTSKLICK einfügen (nicht Strg+V)"
     short = re.sub(r"(github_pat_|ghp_)[A-Za-z0-9_]+", "***", text)[:160]
-    return f"Netzfehler: {short}"
+    return f"Netzfehler ({host}): {short}"
+
+
+CONTROL_URL = "https://pypi.org/simple/"     # Kontrollabruf: geht das Internet, nur GitHub nicht?
+CONTROL_EVERY = 600
+_control_last = [0.0]
+
+
+def control_reachable(get=None, now=time.time) -> bool | None:
+    """Höchstens alle 10 Min. ein kurzer Kontrollabruf (pypi.org). True = Internet geht, None = nicht geprüft (zu bald)."""
+    if now() - _control_last[0] < CONTROL_EVERY:
+        return None
+    _control_last[0] = now()
+    try:
+        if get is not None:
+            return bool(get(CONTROL_URL))
+        req = urllib.request.Request(CONTROL_URL, method="HEAD", headers={"User-Agent": "RaidMasterUploader"})
+        with urllib.request.urlopen(req, timeout=8, context=ssl_context()) as r:
+            return 200 <= r.status < 400
+    except Exception:  # noqa: BLE001
+        return False
 
 
 class GitHubError(Exception):
@@ -1051,9 +1076,11 @@ class Daten:
                     self.api.set_ref(branch, commit)
                 except GitHubError as e:
                     named = set(re.findall(r"\b[0-9a-f]{40}\b", e.detail or ""))
-                    if (e.code == 422 and e.call == "Baum anlegen" and not incremental
-                            and re.search(r"timed out|too large", e.detail or str(e), re.I)):
-                        # UP-422-GROSS (2.3.33): GitHub schafft den ganzen Baum nicht in der Zeit -> sofort nur die Unterschiede
+                    if (e.call == "Baum anlegen" and not incremental
+                            and ((e.code == 422 and re.search(r"timed out|too large", e.detail or str(e), re.I))
+                                 or e.code in (502, 503, 504))):
+                        # UP-422-GROSS (2.3.33): GitHub schafft den ganzen Baum nicht in der Zeit -> sofort nur die Unterschiede;
+                        # UP-502-BAUM (2.3.35): ebenso bei 502/503/504 ("Server Error") beim ganzen Baum
                         incremental = True
                         self.log(f"Prüfung: {e} – lege den Baum jetzt nur mit den Änderungen an (GitHub-Empfehlung) und versuche es sofort erneut.")
                         continue
@@ -1080,7 +1107,12 @@ class Daten:
         except GitHubError as e:
             self.last_error = str(e)
             self.retry_at = now + RETRY_SECONDS
-            self.log(f"Prüfung: {e} – nichts geliefert, neuer Versuch bei der nächsten Änderung.")
+            # UP-502-BAUM (b): die Zeit nennen – neuer Versuch spätestens nach RETRY_SECONDS (früher bei einer neuen Änderung)
+            self.log(f"Prüfung: {e} – nichts geliefert, neuer Versuch spätestens in {RETRY_SECONDS // 60} Min. "
+                     f"(früher, sobald sich etwas ändert).")
+            if e.code is None and control_reachable():
+                self.log("GitHub ist aus diesem Netz nicht erreichbar, das Internet aber schon (Kontrollabruf pypi.org ok) – "
+                         "Firewall/Router? Anderes Netz versuchen (z. B. Handy-Hotspot).")
             if "certifi" in str(e) and sys.platform == "win32":
                 ensure_certifi(self.log)
             return False

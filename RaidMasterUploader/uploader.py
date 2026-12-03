@@ -64,6 +64,7 @@ import string
 import sys
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 
@@ -1075,7 +1076,8 @@ def upload(cfg: dict, path: str, gs_raw: bytes | None = None) -> bool:
             log(f"Discord antwortet mit Fehler {e.code}.")
             return False
         except (urllib.error.URLError, OSError) as e:
-            log(f"Keine Verbindung ({e}). Neuer Versuch später.")
+            host = urllib.parse.urlsplit(url).hostname or "discord.com"
+            log(f"Keine Verbindung zum Bot: {daten.describe_error(e, host)}. Neuer Versuch später.")
             return False
     return False
 
