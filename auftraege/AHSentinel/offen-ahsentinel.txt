@@ -10152,3 +10152,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   gewissen Stellen. Im Plan festlegen und begründen (Vorschlag: Readme/CurseForge-Seite mit Link, Hilfe/Über-Seite, Markt-Details, Tooltip – dort eine
   Zeile). An allen anderen Stellen genügt ein kurzer Quellen-Hinweis ("AHledger") + Alter; das ALTER bleibt bei jedem AHledger-Wert sichtbar
   (über 24 Std. orange, in keiner Rechnung). Eine Liste "Stelle -> volle Nennung / kurzer Hinweis" in den Plan.
+>>> ENTSCHEID NUTZER 03.12. 19:47 – Nennung AHledger festgelegt (Vorschlag Supervisor angenommen, keine eigene Freigabe der Liste mehr nötig):
+  volle Nennung "Prices from AHledger (ahledger.com)" NUR: Readme/CurseForge-Seite (mit Link), Hilfe/Über-Seite, Markt-Details, Tooltip (eine Zeile).
+  Überall sonst (Einkaufsliste, Empfehlungen, Verkaufsvorschlag, Heute tun, Listen …): kurzer Hinweis "AHledger" + Alter. Alter bei JEDEM AHledger-Wert
+  (über 24 Std. orange, in keiner Rechnung). In FREMD-MAX umsetzen; Test: jede Anzeige mit AHledger-Wert zeigt Alter, volle Nennung genau an den 4 Stellen.
