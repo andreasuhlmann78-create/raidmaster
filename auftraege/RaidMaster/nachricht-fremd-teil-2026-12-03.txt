@@ -1,0 +1,9 @@
+Neue Aufträge der Prüf-Sitzung (03.12. 15:40) – bitte zuerst git pull --rebase und auftraege/RaidMaster/offen-raidmaster.txt lesen.
+
+1. UP-FREMD-TEIL (HOCH, Entscheid Nutzer 15:20 + ERWEITERUNG 15:38): AHledger-Tabelle unter ALLEN Uploadern der Gilde teilen.
+   Erst geteilte Tabelle (< 1 Std.) im privaten Daten-Repo suchen, sonst selbst holen und teilen. Höchstens 1 Abruf/Std. für alle zusammen,
+   nur neueste Tabelle, KEIN Git-Verlauf/Archiv, nie öffentlich. Alte Uploader dürfen nicht brechen. Einzelheiten im Eintrag.
+2. UP-502-BAUM (MITTEL): 502/503/504 beim "Baum anlegen" -> sofort mit base_tree (nur Änderungen) neu; Text "neuer Versuch …" mit echter Zeit.
+3. UP-UPD-NETZ (MITTEL) und Netz-Meldung (NIEDRIG): Absturz nach der frühen Meldung absichern; Fehler nennen Zielhost, AHledger-Reset klar benennen.
+Zusätzlich Belege im Eintrag: 2.3.34 im Feld bestätigt (Laptop 15:08), AHledger setzt Verbindungen aus dem Hotspot zurück (15:16).
+Danach Bericht in berichte/RaidMaster/.
