@@ -120,6 +120,20 @@ def retry_after(headers: dict, now: float) -> int:
         return 0
 
 
+def net_reason(e: BaseException) -> str:
+    """UP-FREMD-URLERR: kurzer Grund eines Netzfehlers, z. B. "URLError: [SSL: CERTIFICATE_VERIFY_FAILED] …" oder
+    "URLError: [Errno 11001] getaddrinfo failed". Eine Zeile, höchstens 160 Zeichen, ohne Adressen mit Zugangsdaten."""
+    r = getattr(e, "reason", None)
+    inner = r if r is not None else e
+    text = str(inner) or inner.__class__.__name__
+    if r is not None and not isinstance(r, str):
+        text = f"{inner.__class__.__name__}: {text}" if inner.__class__.__name__ not in text else text
+    text = re.sub(r"https?://[^\s'\"]*@", "https://", text)      # nie Zugangsdaten aus einer Adresse
+    text = " ".join(text.split())
+    out = f"{e.__class__.__name__}: {text}" if text and e.__class__.__name__ not in text else (text or e.__class__.__name__)
+    return out[:160]
+
+
 def header(headers: dict, name: str) -> str:
     for k, x in (headers or {}).items():
         if str(k).lower() == name.lower():
@@ -395,9 +409,10 @@ class Fremd:
         try:
             status, h, body = self.get(URL, headers)
         except Exception as e:  # noqa: BLE001 – Netzfehler: eine Zeile, weiter
-            self.s["status"] = f"kein Netz ({e.__class__.__name__})"
+            why = net_reason(e)                          # UP-FREMD-URLERR (2.3.33): Grund nennen, nicht nur den Klassennamen
+            self.s["status"] = f"kein Netz ({why})"
             self.save()
-            self.log(f"Fremdpreise: Abruf nicht möglich ({e.__class__.__name__}) – nächster Versuch in 1 Std.")
+            self.log(f"Fremdpreise: Abruf nicht möglich ({why}) – nächster Versuch in 1 Std.")
             return "netz"
         if status == 304:
             self.s["status"] = "unverändert (304)"

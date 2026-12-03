@@ -383,6 +383,7 @@ class GitHubAPI:
     def __init__(self, repo: str, token: str, timeout: int = 180):
         self.repo, self._token, self.timeout = repo, token, timeout
         self._ctx = None
+        self.tree_of: dict[str, str] = {}      # UP-422-GROSS: Commit -> Baum (für base_tree)
 
     def _req(self, method: str, path: str, body: dict | None = None, ok404: bool = False):
         problem = token_problem(self._token)
@@ -447,6 +448,7 @@ class GitHubAPI:
         tsha = (commit.get("tree") or {}).get("sha")
         if not tsha:
             return []
+        self.tree_of[commit_sha] = str(tsha)
         tree = self._req("GET", f"/repos/{self.repo}/git/trees/{tsha}?recursive=1") or {}
         return [e for e in tree.get("tree") or [] if e.get("type") == "blob"]
 
@@ -462,8 +464,18 @@ class GitHubAPI:
                         {"content": base64.b64encode(data).decode("ascii"), "encoding": "base64"}) or {}
         return str(res.get("sha") or "")
 
-    def make_tree(self, entries: dict[str, str]) -> str:
-        body = {"tree": [{"path": p, "mode": "100644", "type": "blob", "sha": s} for p, s in sorted(entries.items())]}
+    def make_tree(self, entries: dict[str, str], base: str | None = None, old: dict[str, str] | None = None) -> str:
+        """Baum anlegen. UP-422-GROSS (2.3.33): mit base (Baum des Kopfs) und old (Pfad -> Prüfwert darin) nur die Unterschiede
+        schicken – geänderte/neue Pfade und gelöschte Pfade mit sha null (GitHub: "build the tree incrementally"). Ohne base der
+        ganze Baum wie bis 2.3.32 (Neuaufbau nach 422 und leeres Repo)."""
+        if base and old is not None:
+            diff = [{"path": p, "mode": "100644", "type": "blob", "sha": s} for p, s in sorted(entries.items()) if old.get(p) != s]
+            diff += [{"path": p, "mode": "100644", "type": "blob", "sha": None} for p in sorted(old) if p not in entries]
+            if not diff:
+                return base                                   # nichts geändert -> derselbe Baum
+            body = {"base_tree": base, "tree": diff}
+        else:
+            body = {"tree": [{"path": p, "mode": "100644", "type": "blob", "sha": s} for p, s in sorted(entries.items())]}
         return str((self._req("POST", f"/repos/{self.repo}/git/trees", body) or {}).get("sha") or "")
 
     def commit(self, message: str, tree: str) -> str:
@@ -936,6 +948,7 @@ class Daten:
             self.d["branch"] = branch
             cur_all = self._pack_all(self._read_files(files))
             strict, head_retried, rounds = False, False, 0
+            incremental = False                          # UP-422-GROSS: nach "timed out/too large" Baum nur mit Unterschieden
             while True:
                 rounds += 1
                 if rounds > 12:
@@ -1013,7 +1026,10 @@ class Daten:
                         continue_outer = False
                     if continue_outer:
                         continue
-                    tree = self.api.make_tree(entries)
+                    # UP-422-GROSS (2.3.33): normal der ganze Baum (GitHub prüft dabei jedes Objekt – Schutz UP-422); meldet GitHub
+                    # "request timed out … too large", nur noch die Unterschiede zum Baum des Kopfs (base_tree, "incrementally")
+                    base = self.api.tree_of.get(head) if incremental and head else None
+                    tree = self.api.make_tree(entries, base=base, old={p: e.get("sha") for p, e in old.items()} if base else None)
                     commit = self.api.commit(f"Daten {self.me} {fmt_time(now)}", tree)
                     if not tree or not commit:
                         raise GitHubError("GitHub hat den Stand nicht bestätigt")
@@ -1033,6 +1049,12 @@ class Daten:
                     self.api.set_ref(branch, commit)
                 except GitHubError as e:
                     named = set(re.findall(r"\b[0-9a-f]{40}\b", e.detail or ""))
+                    if (e.code == 422 and e.call == "Baum anlegen" and not incremental
+                            and re.search(r"timed out|too large", e.detail or str(e), re.I)):
+                        # UP-422-GROSS (2.3.33): GitHub schafft den ganzen Baum nicht in der Zeit -> sofort nur die Unterschiede
+                        incremental = True
+                        self.log(f"Prüfung: {e} – lege den Baum jetzt nur mit den Änderungen an (GitHub-Empfehlung) und versuche es sofort erneut.")
+                        continue
                     if e.code == 422 and not strict:
                         # UP-422 (3): einmal vom AKTUELLEN main neu aufbauen – nichts Gemerktes mehr verwenden
                         strict = True

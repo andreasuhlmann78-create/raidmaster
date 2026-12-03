@@ -192,6 +192,34 @@ class Ablauf(Base):
         self.clock[0] = NOW + 3600
         self.assertEqual(self.f.tick(), "ok")
 
+    def test_netzfehler_mit_grund(self):
+        # UP-FREMD-URLERR (2.3.33): das Fenster nennt den Grund, nicht nur "URLError"
+        import socket
+        import ssl
+        import urllib.error
+        cases = [
+            (urllib.error.URLError(ssl.SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: "
+                                                                   "unable to get local issuer certificate (_ssl.c:1006)")),
+             "CERTIFICATE_VERIFY_FAILED"),
+            (urllib.error.URLError(socket.gaierror(11001, "getaddrinfo failed")), "getaddrinfo failed"),
+            (urllib.error.URLError("timed out"), "timed out"),
+            (TimeoutError("The read operation timed out"), "TimeoutError: The read operation timed out"),
+            (urllib.error.URLError(ConnectionRefusedError(10061, "refused")), "ConnectionRefusedError"),
+            (urllib.error.URLError("Tunnel connection failed: 407 https://user:geheim@proxy.local:8080"), "Tunnel connection failed"),
+        ]
+        for k, (exc, want) in enumerate(cases):
+            with self.subTest(want):
+                self.logs.clear()
+                self.clock[0] = NOW + 3600 * k
+                self.net.answers.append(exc)
+                self.assertEqual(self.f.tick(), "netz")
+                line = [x for x in self.logs if "nicht möglich" in x]
+                self.assertEqual(len(line), 1, self.logs)
+                self.assertIn(want, line[0])
+                self.assertNotIn("geheim", line[0])
+                self.assertLessEqual(len(fremd.net_reason(exc)), 160)
+                self.assertIn(want, self.st["fremd"]["status"])
+
     def test_kaputte_tabelle_laesst_alte_datei(self):
         self.f.tick()
         before = self.lua()
