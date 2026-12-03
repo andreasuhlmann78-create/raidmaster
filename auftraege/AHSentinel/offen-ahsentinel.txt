@@ -10082,3 +10082,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Regeln unverändert: SN-SCHUTZ (Sniper/UI_Sniper/Watcher/UI_Watcher/Seller nur mit Freigabe; Buy.lua/UI_Buy.lua nur im Rahmen der Freigabe 06:20 "eng").
   NICHT ohne Entscheid: UI_Watcher 440 -> 425 (Freigabe offen), GEHIRN-LEDGER L1 Messweg (Entscheid offen). FULL allein, Gegenprobe je Test, Bericht je Version,
   stand-aktuell.md nach jedem Schritt. CurseForge: nichts Neues ohne Abnahme (bleibt 0.65.486, Lesart Supervisor). Supervisor prüft etwa alle 30 Min.
+>>> ENTSCHEIDE NUTZER 03.12. 16:03 (Nachtrag zum Durcharbeiten 15:59):
+  (1) FREIGABE UI_Watcher.lua: NUR die Breite des Wächter-Untertitels 440 -> 425 px (11 px Überdeckung). Sonst nichts in UI_Watcher.lua/Watcher.lua.
+      Eigene Version; diff = genau diese Zahl (+ Kommentar); Wächter-/SN-Tests VOLLSTÄNDIGE Ausgabe vorher = nachher; Text-Überdeckungs-Prüfung zeigt 0.
+  (2) AHS-GEHIRN-LEDGER L1 Messweg = "Zähler im Addon": VGL-DIAG je Scan-Paar verdichtet je Item (Minuten, weg, kurz, verkauft nach AHledger-Regel,
+      Stück) in einem kleinen eigenen Zähler speichern – keine Preislisten, kein Verlauf der AHledger-Tabelle, Grösse begrenzt (alte Paare verdichten/
+      verwerfen, Zahl im Bericht). AHledger-Absatz bleibt NICHT im Gehirn, bis L2–L4 belegt. Eigene Version, Test + Gegenprobe, Speicher gemessen.
+  Reihenfolge: nach 533 BUY-QUAL2 zuerst (1) (klein), dann (2), danach offene Befunde und Masterplan.
