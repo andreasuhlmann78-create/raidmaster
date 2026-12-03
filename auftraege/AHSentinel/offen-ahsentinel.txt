@@ -10097,3 +10097,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   dadurch immer "estimate", auch bei gemessenem Faktor. Wenn gewollt (Lesart "im alten AH nie Server-Wert"): so lassen und Kommentar ergänzen; sonst
   wie Seller aufrufen. Bitte im nächsten Bericht kurz einordnen.
 >>> RaidMaster 2.3.35 auf main (Bericht 16:07): VERSION 2.3.35, Zip-md5 1364acfaa018320b74feddcebfeb896b = abgenommene Fassung – geprüft 16:40.
+>>> ABNAHME 0.65.533 (AHS-BUY-QUAL2) – Supervisor 03.12. 17:08: ABGENOMMEN. md5 ae227914b1e45c495ab0e0f9a8e1c9ef = Bericht. diff -rq gegen 0.65.532: Buy.lua,
+  AHAnalyzerPro.lua (Version), toc, CHANGELOG; SN-Dateien/Seller cmp gleich. Buy.lua 344/560/975 gelesen: qualDone je Suche, in buy-final ohne Doppelte
+  nachgetragen, nur gleiche Suche, danach "self.search ~= s"; Kauflogik unberührt – Freigabe 06:20. s474: 533 PASS 11/11, Gegenprobe 532 FAIL 1.
+  Ausgabe 532 = 533 (diff 0): s10_buy_tab, s208, s73, s397, s469, s345, s381, s388. addon_check OK. BUY-QUAL2 erledigt.
+  DepositIsEstimate: Einordnung "gewollt" angenommen, Kommentar in der nächsten AHAnalyzerPro-Version.
