@@ -1,0 +1,8 @@
+Neuer Auftrag der Prüf-Sitzung (03.12. 12:41) – bitte zuerst git pull --rebase und auftraege/RaidMaster/offen-raidmaster.txt lesen.
+
+DRINGEND: UP-UPD-FRIST (HOCH). Auf dem Laptop scheitert jedes Selbst-Update (2.3.31 -> 2.3.32 um 12:09:37 zurückgerollt):
+die neue Version meldet "läuft" erst nach der Suche nach einer neueren RaidMaster-Datei (dort 71 s), die Frist ist 60 s.
+Gilt auch für 2.3.33 (Commit 5d16410e). Erwartet: "läuft" früh melden (vor Suche und Netz), Suche begrenzen und messen,
+Test mit langsamer Suche + Gegenprobe; 2.3.31 muss das Update mit seiner 60-s-Frist annehmen können.
+Zusammen mit 2.3.33 nach main. Dazu die Hinweise im selben Eintrag (Repo-Wachstum +22,7 MB je Lieferung, Text "hochgeladen").
+Danach Bericht in berichte/RaidMaster/.
