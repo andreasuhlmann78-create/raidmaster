@@ -911,6 +911,13 @@ Zyklen ab mehreren Monaten); vorher "vorläufig" markiert. Quellen: privater Ver
 - Wettbewerb: Unterbieten, Neu-Einstellen, Anzahl Verkäufer, Lockangebote.
 - Margen und Flip-Chancen mit Risiko (Schwankung, Umschlag), Saison-/Patch-Sprünge.
 Grenzen bleiben: eigener Scan Hauptquelle; Kauf/Sniper/Wächter/Einstellen nie allein aus AHledger; Belege vor Regeln (Abschnitt 0).
+IDEE DES NUTZERS (03.12.2026 20:18): Aus den Marktdaten ableiten, wie viele Spieler aktiv sind, und Wachstum/Schwund erkennen – und nutzen.
+Kennzahl AKTIVITÄTSINDEX (Messauftrag, als Hinweis, nicht als Zählung von Spielern): je Stunde Zahl der Auktionen gesamt, neu eingestellte
+Auktionen, verschwundene/verkaufte Menge, Zahl verschiedener Verkäufer (nur falls im eigenen Scan vorhanden – nie Namen speichern/ausgeben, nur die
+Anzahl), Umsatz in Gold. Ergibt Tagesgang (Hauptzeit) und Trend über Wochen (Wachstum/Schwund). Verzerrungen benennen: Händler/Bots stellen
+rund um die Uhr ein, Fraktions-AH, Wochenende/Ferien. Nutzen: Einstellzeit auf die Hauptzeit legen, Bestand an Wachstum/Schwund anpassen,
+Nachfrage-Prognose. Abgleich mit öffentlichen Angaben zur Serverbevölkerung, wo vorhanden.
+
 HYPOTHESE DES NUTZERS (03.12.2026 20:14, Messauftrag, noch KEINE Regel): "Marktzyklen wiederholen sich – im Kleinen wie im Grossen."
 Zu prüfen in der Händlersicht, je Ebene getrennt: Stunden (Tagesgang), Tage (Wochengang, Reset/Raidtage), Wochen bis Monate (Content-Phasen,
 Patches, Server-Ereignisse). Methode: Autokorrelation/saisonale Zerlegung der Preis- und Absatzreihen je Gruppe; gilt ein Muster nur, wenn es
