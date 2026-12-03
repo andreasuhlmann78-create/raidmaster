@@ -29,9 +29,9 @@ class Stop(Exception):
 
 
 def load_old_uploader(tmp):
-    """uploader.py so, wie er auf origin/main liegt (2.3.32 bzw. 2.3.33) – None, wenn git/Datei fehlt."""
+    """uploader.py von 2.3.32 (Commit b6155cc4, Stand vor UP-UPD-FRIST) – None, wenn git/Commit fehlt."""
     try:
-        src = subprocess.run(["git", "-C", HERE, "show", "origin/main:RaidMasterUploader/uploader.py"], capture_output=True,
+        src = subprocess.run(["git", "-C", HERE, "show", "b6155cc4:RaidMasterUploader/uploader.py"], capture_output=True,
                              check=True).stdout
     except (OSError, subprocess.CalledProcessError):
         return None
@@ -226,3 +226,91 @@ class Reihenfolge(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AbsturzNachMeldung(unittest.TestCase):
+    """UP-UPD-NETZ (2.3.35): neue Version meldet früh "läuft" und stürzt danach ab -> alte Version zurück und gestartet."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        alt = os.path.join(self.tmp, selfupdate.UPDATE_DIR, "alt")
+        os.makedirs(alt)
+        for name, old, new in (("uploader.py", "ALT", "NEU"), ("fremd.py", "alt-f", "neu-f"), ("uploader.bat", "bat-alt", "bat-neu")):
+            with open(os.path.join(alt, name), "w") as f:
+                f.write(old)
+            with open(os.path.join(self.tmp, name), "w") as f:
+                f.write(new)
+        self.calls = {"spawn": 0, "post": [], "release": 0}
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def status(self, **kw):
+        d = {"von": "2.3.34", "nach": "2.3.35", "zeit": 1000, "laeuft": True, "pid": os.getpid(), "gemeldet": 1001}
+        d.update(kw)
+        with open(selfupdate.status_path(self.tmp), "w") as f:
+            json.dump(d, f)
+
+    def crash(self, now=1100):
+        def spawn(here):
+            self.calls["spawn"] += 1
+
+        def release():
+            self.calls["release"] += 1
+        orig = up.log
+        up.log = lambda *a, **k: None
+        try:
+            return up.after_crash(RuntimeError("Absturz im Start"), here=self.tmp, version="2.3.35", now=lambda: now, spawn=spawn,
+                                  post=self.calls["post"].append, release=release)
+        finally:
+            up.log = orig
+
+    def read(self, name):
+        with open(os.path.join(self.tmp, name)) as f:
+            return f.read()
+
+    def test_frisches_update_alte_version_zurueck(self):
+        self.status()
+        self.assertEqual(self.crash(), "zurueck")
+        self.assertEqual((self.read("uploader.py"), self.read("fremd.py")), ("ALT", "alt-f"))
+        self.assertEqual(self.read("uploader.bat"), "bat-neu")                 # laufende .bat nie ersetzt
+        self.assertEqual((self.calls["spawn"], self.calls["release"]), (1, 1))
+        st = selfupdate.read_status(self.tmp)
+        self.assertEqual(st["zurueck"], 1100)
+        self.assertIn("RuntimeError: Absturz im Start", st["grund"])
+        self.assertEqual(len(self.calls["post"]), 1)
+        self.assertIn("alte Version 2.3.34 wiederhergestellt", self.calls["post"][0])
+        self.assertNotIn(self.tmp, self.calls["post"][0])                       # keine Pfade an Discord
+        self.assertEqual(self.crash(), "hinweis")                               # nur einmal je Übergabe
+
+    def test_gegenproben_nur_hinweis(self):
+        for kw, now, why in (({}, 1000 + up.CRASH_RESTORE_SECONDS + 1, "zu spät"), ({"pid": 1}, 1100, "anderer Prozess"),
+                             ({"von": "2.3.35"}, 1100, "kein Update (Neustart)"), ({"laeuft": False}, 1100, "nie gemeldet")):
+            with self.subTest(why):
+                self.status(**kw)
+                self.calls = {"spawn": 0, "post": [], "release": 0}
+                self.assertEqual(self.crash(now=now), "hinweis")
+                self.assertEqual(self.read("uploader.py"), "NEU")
+                self.assertEqual(self.calls["spawn"], 0)
+                self.assertIn("im Fenster steht", self.calls["post"][0])
+
+    def test_ohne_alte_dateien(self):
+        self.status()
+        shutil.rmtree(os.path.join(self.tmp, selfupdate.UPDATE_DIR, "alt"))
+        self.assertEqual(self.crash(), "hinweis")
+        self.assertEqual(self.calls["spawn"], 0)
+
+    def test_run_ruft_absturzbehandlung(self):
+        seen = []
+        orig_main, orig_after, orig_sleep = up.main, up.after_crash, up.time.sleep
+        up.main = lambda: (_ for _ in ()).throw(ValueError("kaputt"))
+        up.after_crash = lambda e: seen.append(str(e)) or "zurueck"
+        up.time.sleep = lambda s: None
+        try:
+            up.run()                                                            # "zurueck": kein Fehler nach aussen
+            up.after_crash = lambda e: seen.append(str(e)) or "hinweis"
+            with self.assertRaises(ValueError):
+                up.run()                                                        # "hinweis": Fehler bleibt sichtbar (pause in .bat)
+        finally:
+            up.main, up.after_crash, up.time.sleep = orig_main, orig_after, orig_sleep
+        self.assertEqual(seen, ["kaputt", "kaputt"])

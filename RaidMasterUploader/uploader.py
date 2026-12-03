@@ -75,7 +75,7 @@ import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
 import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; Erlaubnis von AHledger, keine Frist ab 2.3.32)
 
-VERSION = "2.3.34"
+VERSION = "2.3.35"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400
@@ -1517,8 +1517,82 @@ def main():
         time.sleep(min(interval, SYNC_TICK) if (syncer is not None or deliverer is not None) else interval)
 
 
-if __name__ == "__main__":
+CRASH_RESTORE_SECONDS = 600       # UP-UPD-NETZ: so lange nach einem Update gilt ein Absturz als "neue Version kaputt"
+
+
+def post_testbericht(cfg: dict, text: str) -> bool:
+    """UP-UPD-NETZ: eine kurze Zeile an #testberichte (test_webhook_url). Keine Namen, keine Pfade."""
+    url = (cfg or {}).get("test_webhook_url") or ""
+    if not url.startswith("https://"):
+        return False
+    body = json.dumps({"content": text[:1900], "allowed_mentions": {"parse": []}}).encode("utf-8")
+    req = urllib.request.Request(url, data=body, method="POST",
+                                 headers={"Content-Type": "application/json", "User-Agent": USER_AGENT})
+    try:
+        with urllib.request.urlopen(req, timeout=15) as r:
+            r.read()
+        return True
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def after_crash(e: BaseException, here: str = None, version: str = None, now=time.time, spawn=None, post=None,
+                release=None) -> str:
+    """UP-UPD-NETZ (2.3.35): die neue Version hat "läuft" früh gemeldet (UP-UPD-FRIST) und stürzt danach ab. War es ein frisches
+    Update DIESES Prozesses (höchstens CRASH_RESTORE_SECONDS alt, alte Dateien in _update/alt): alte Version wiederherstellen (ohne die
+    laufende uploader.bat), Instanz freigeben, alte Version starten -> "zurueck". Sonst nur Fehler + Hinweis "Uploader neu starten"
+    -> "hinweis". Beides auch als Zeile an #testberichte."""
+    here = here or HERE
+    version = version or VERSION
+    why = " ".join(f"{e.__class__.__name__}: {e}".split())[:200]
+    log(f"FEHLER beim Start von Uploader {version}: {why}")
+    try:                                         # nur lesen – load_config würde bei fehlender Datei auf Enter warten
+        with open(os.path.join(here, "uploader_config.json"), encoding="utf-8") as f:
+            cfg = json.load(f)
+        cfg = cfg if isinstance(cfg, dict) else {}
+    except (OSError, ValueError):
+        cfg = {}
+    post = post or (lambda text: post_testbericht(cfg, text))
+    st = selfupdate.read_status(here)
+    try:
+        age = now() - int(st.get("zeit") or 0)
+    except (TypeError, ValueError):
+        age = -1
+    fresh = (st.get("nach") == version and st.get("laeuft") and st.get("pid") == os.getpid() and st.get("von")
+             and st.get("von") != version and not st.get("zurueck") and 0 <= age <= CRASH_RESTORE_SECONDS
+             and os.path.isdir(os.path.join(here, selfupdate.UPDATE_DIR, "alt")))
+    if fresh:
+        try:
+            n = selfupdate.restore(here, skip=(selfupdate.RUNNING_BAT,))
+            st["zurueck"], st["grund"] = int(now()), why
+            with open(selfupdate.status_path(here) + ".tmp", "w", encoding="utf-8") as f:
+                json.dump(st, f)
+            os.replace(selfupdate.status_path(here) + ".tmp", selfupdate.status_path(here))
+            log(f"Die neue Version {version} ist nach dem Update abgestürzt – alte Version {st['von']} wiederhergestellt "
+                f"({n} Dateien) und wird gestartet.")
+            post(f"Uploader {version}: Start nach dem Update abgebrochen ({why}) – alte Version {st['von']} wiederhergestellt "
+                 f"und gestartet.")
+            (release or sync.instance_release)()
+            (spawn or selfupdate.spawn_same)(here)
+            return "zurueck"
+        except Exception as e2:  # noqa: BLE001
+            log(f"Alte Version konnte nicht wiederhergestellt werden ({e2.__class__.__name__}: {e2}).")
+    log("Bitte den Uploader neu starten (uploader.bat doppelklicken). Hilft das nicht: in Discord /uploader ausführen.")
+    post(f"Uploader {version}: Start abgebrochen ({why}) – im Fenster steht \"Uploader neu starten\".")
+    return "hinweis"
+
+
+def run():
     try:
         main()
     except KeyboardInterrupt:
         pass
+    except Exception as e:  # noqa: BLE001 – UP-UPD-NETZ
+        if after_crash(e) == "zurueck":
+            time.sleep(5)
+            return
+        raise
+
+
+if __name__ == "__main__":
+    run()

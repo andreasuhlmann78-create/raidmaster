@@ -155,12 +155,13 @@ def switch(here: str, files: dict[str, bytes], bat_free: bool = False) -> list[s
     return skipped
 
 
-def restore(here: str) -> int:
-    """Alte Version aus _update/alt zurück (nur Programmdateien). Liefert die Zahl der Dateien."""
+def restore(here: str, skip=()) -> int:
+    """Alte Version aus _update/alt zurück (nur Programmdateien). Liefert die Zahl der Dateien. skip: Namen, die bleiben
+    (UP-UPD-NETZ: die laufende uploader.bat nie ersetzen)."""
     alt = os.path.join(here, UPDATE_DIR, "alt")
     n = 0
     for name in sorted(os.listdir(alt)):
-        if name in NEVER_TOUCH:
+        if name in NEVER_TOUCH or name in skip:
             continue
         tmp = os.path.join(here, name + ".gsalt")
         shutil.copyfile(os.path.join(alt, name), tmp)
