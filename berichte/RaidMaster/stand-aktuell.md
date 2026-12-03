@@ -14,8 +14,9 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. UP-FREMD-ZENTRAL: Entscheid Nutzer Weg A/B (Bericht 1936 Punkt 4b) + Testlauf "Run workflow" durch den Nutzer (Actions-API hier gesperrt).
-2. Bei "ANGENOMMEN" für 2.3.37 (Zweig pruefung/uploader-2.3.37, 59ed5202, md5 6ec362a5): rebase, fast-forward, Workflow einsetzen (RAIDMASTER_COMMIT,
+1. UP-FREMD-ZENTRAL: Weg B entschieden (eigenes privates Job-Repo). Nutzer: Repo + Schlüssel DATEN_TOKEN + Variable DATEN_REPO, dann
+   "Run workflow" (Actions-API hier gesperrt); Ergebnis im Zweig "ahledger" lesen (von = zentral).
+2. Bei "ANGENOMMEN" für 2.3.37 (Zweig pruefung/uploader-2.3.37, 9180d523, md5 6ec362a5): rebase, fast-forward, Workflow einsetzen (RAIDMASTER_COMMIT,
    Zeitplan einkommentieren), Bericht. VORHER nichts veröffentlichen (Zusatz Nutzer 19:29).
 3. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -27,6 +28,7 @@
 - Bot-Schlüssel auf den Bot-Server (Discord-Projekt).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 03.12. ~19:47: Ort des zentralen Abrufs = eigenes privates Repo (Weg B).
 - 03.12. 19:28: AHledger zentral stündlich per GitHub Actions ins private Daten-Repo; 19:29: erst nach Abnahme veröffentlichen.
 - 03.12. 16:47: Uploader umgeht die Swisscom-Umleitung von AHledger (DoH, nur api.ahledger.com) – UP-FREMD-DOH.
 - 03.12. 15:20/15:38: AHledger-Tabelle unter ALLEN Uploadern der Gilde teilen (UP-FREMD-TEIL).

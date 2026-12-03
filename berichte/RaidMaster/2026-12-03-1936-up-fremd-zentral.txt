@@ -43,3 +43,11 @@ der Zip). Tests: 299 bestanden (+27 Teilfälle), py_compile ok, addon_check --re
       24 × 31 = 744 Min./Monat. Kontingent privater Repos: GitHub Free 2'000 Min./Monat (Pro 3'000) – Plan des Kontos unbekannt; Daten-Repo hat sonst
       keine Workflows.
 5. Eigene AHledger-Abrufe in dieser Arbeit: keine (Hinweis Abnahme 16:55 beachtet; alles mit Nachbau).
+
+NACHTRAG 19:49 – Entscheid des Nutzers (Frage ~19:37, Antwort ~19:47): "Eigenes privates Repo" (Weg B, empfohlen) statt Workflow im Daten-Repo.
+- Vorlage angepasst (Zweig pruefung/uploader-2.3.37, Commit 9180d523, auf aktuellem main): zentral/ahledger.yml für ein eigenes privates Job-Repo –
+  permissions contents: read, Ziel nur über Variable DATEN_REPO + Geheimnis DATEN_TOKEN (fein eingeschränkter Schlüssel: nur Daten-Repo, nur
+  "Contents: Read and write"), kein GITHUB_TOKEN-Schreibrecht. Zip unverändert md5 6ec362a5 (zentral/ ist nicht in der Zip). test_zentral 9 bestanden.
+- daten.py "behält .github/" bleibt drin (harmlos, schützt nur, falls je ein Workflow ins Daten-Repo kommt).
+- Für den Testlauf braucht es den Nutzer: privates Repo anlegen, Schlüssel anlegen und als Geheimnis DATEN_TOKEN eintragen, Variable DATEN_REPO,
+  Vorlage einsetzen (RAIDMASTER_COMMIT), "Run workflow" klicken (Actions-API hier gesperrt). Schlüssel und Passwörter fasse ich nicht an.
