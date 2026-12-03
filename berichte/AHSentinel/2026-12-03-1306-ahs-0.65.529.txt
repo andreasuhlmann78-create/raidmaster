@@ -1,0 +1,30 @@
+AHSentinel 0.65.529 – AHS-VS-LECK1 (a) Vergleich nur innerhalb einer Sitzung + Messzeit im Ergebnis (Rückmeldung Supervisor 03.12. 11:36:
+Vorschlag (a) angenommen, ZUSÄTZLICH MITTEL "alte Messzeile wie aktuell") – umgesetzt, zur Prüfung
+Zeit 13:06 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+UMSETZUNG (nur Entwicklermodus / Selbstkontrolle / Testroutine; normales Spiel unverändert):
+  - SelfCheck.lua: SC.SESSION = Kennung beim Laden der Datei (time() + GetTime() in ms). Jeder gespeicherte Scan bekommt sess und scanNo.
+    Liegt der Scan davor (≤ 6 Std.) in einer ANDEREN Sitzung oder hat keine Kennung (gespeichert vor 0.65.529): nicht bewertet – keine
+    SK1-h-Notiz, keine Prüfliste VOLLSCAN-2X, kein vorgemerkter Testroutinen-Schritt; Protokollzeile VOLLSCAN "Speicher bleibend: nicht bewertet –
+    N. Vollscan seit dem Laden (Aufbau); Vergleich ab dem 2. Vollscan dieser Sitzung". Über 6 Std.: wie bisher kein Vergleich.
+  - TestRoutine.lua TR:AllVollscan: 1 Scan nur, wenn der letzte gespeicherte aus DIESER Sitzung ist, sonst 2 (vorher hätte der 1. Scan einer
+    neuen Sitzung "kein Vergleich" ergeben).
+  - TestRoutine.lua TR:VollscanResult (TR-ALLES, "nachgeholt", Prüfliste aus der Testroutine): hängt immer " · TT.MM. hh:mm" der Messung an.
+    Wo die alte Zeile 25.11. genau erschien: Verdacht, zu messen (Zeile mit Uhrzeit fehlt mir). Gefunden beim Suchen (kommt in 0.65.531):
+    Testbericht SK1-h "letzte Scans" nannte nur hh:mm – ein Scan vom 25.11. sah aus wie heute.
+DIFF (0.65.528 -> 0.65.529): SelfCheck.lua (+11 Zeilen), TestRoutine.lua (VollscanResult +2, AllVollscan need), AHAnalyzerPro.lua (Version), toc, CHANGELOG.
+BELEGE:
+  - NEU s470_vs_leck1_sitzung (23 Prüfungen): a) Scan davor andere Sitzung -> grow nil, keine SK1-h-Notiz, kein PendScan, Zeile "nicht bewertet";
+    b) 2. Scan derselben Sitzung bewertet (Notiz + vorgemerkter Schritt); c) Eintrag ohne Kennung = andere Sitzung; d) > 6 Std. wie bisher, keine
+    Zeile; e) Ergebnis endet mit " · TT.MM. hh:mm"; f) AllVollscan 2 Scans bei anderer Sitzung/ohne Kennung, 1 bei dieser. 0.65.529 PASS 23/23;
+    Gegenprobe 0.65.528 FAIL 12.
+  - s277_tr_alle_vollscan_fuenf angepasst: die 5 eingespielten Scans tragen sess = SC.SESSION (liefen in dieser Sitzung) – sonst jetzt korrekt
+    2 Scans nötig und der Schritt "wartet". PASS auf 529 und 528.
+  - Alle Szenarien mit Scans/Selbstkontrolle einzeln: s216 s261 s262 s272c s272d s272w s294 s412 s433 s452 s92 s468 PASS.
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert (diff -rq gegen 0.65.528).
+  s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.528 = 0.65.529.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 714, FEHLGESCHLAGEN 0 (713 + s470; SHAPE-Meldung nur s459_a, gewollt).
+   addon_check: AHSentinel-0.65.529.zip: OK
+   md5 AHSentinel-0.65.529.zip: 37f7bcc49df0afb5a23e5c45fb358138
+NÄCHSTE: 0.65.530 AHS-BUY-QUAL1 (HOCH, Befund 12:52) – Code im Arbeitsordner, Test mit 9'191 Zeilen/721 offenen; danach 0.65.531 LECK1 (c).
