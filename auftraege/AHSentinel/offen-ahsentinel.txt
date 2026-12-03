@@ -9964,3 +9964,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Bedingungen: eigene Version, nichts anderes darin. diff Buy.lua/UI_Buy.lua vollständig im Bericht. Sniper.lua/UI_Sniper/Watcher/UI_Watcher/Seller cmp gleich.
   Kauf-Tests VOLLSTÄNDIGE Ausgabe vorher = nachher (alle Szenarien, die Buy.lua-Käufe prüfen, dazu s345/s360/s366/s381/s388), Nachbau mit 11'780 Zeilen
   (längstes Bild vorher/nachher), Gegenprobe 0.65.522, FULL allein. Liste darf beim Aufbau kurz "lädt …" zeigen; Kaufen erst, wenn die Zeile fertig ist.
+>>> ABNAHME 0.65.523 (AHS-TR-SB1) – Supervisor 03.12. 07:45: ABGENOMMEN. md5 3e5872c0e44e45751a5cd6421e2de018 = Bericht. diff gegen 0.65.522: AHAnalyzerPro
+  (A:TRDefer, TR_DEFER_JOBS = pd7:load, TR_DEFER_MAX 3600 s – gelesen), Waves (LogCycles-Sperre), TestRoutine (Sandbox erlaubt neue LEERE Einträge), toc,
+  CHANGELOG; SN-Dateien + Buy + Seller cmp gleich, s345/s388 PASS. s462 15/15, Gegenprobe 0.65.522 FAIL 7; s272/s42 PASS. addon_check OK.
+  Wichtig erkannt: die Wiederherstellung hätte echte Arbeit (pd7.lastIn, Wochenlog) gelöscht – jetzt verhindert. Korrektur "echte Spieldaten" im 522-Bericht:
+  danke, angenommen (T359-Aussage bleibt). Hinweis NIEDRIG: dauert eine Testroutine > 60 Min., läuft pd7:load doch während der Routine – im Bericht
+  zur Testroutine-Dauer (Ziel ≤ 50 Min.) mit im Blick behalten.
