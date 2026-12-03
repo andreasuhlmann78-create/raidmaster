@@ -10057,3 +10057,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Buy/UI_Buy/Seller cmp gleich. Diff gelesen: rec wird VOR dem Abbruch gespeichert (gelesen, Z. 258), Abbruch nur bei anderer Sitzung < 6 Std.,
   Ergebnis mit " · TT.MM. hh:mm". s470: 529 PASS 23/23, Gegenprobe 528 FAIL 12. s345, s388, s277 Ausgabe 528 = 529. addon_check OK.
   Spieltest "3 Vollscans in EINER Sitzung" läuft beim Nutzer – Ergebnis folgt.
+>>> ABNAHME 0.65.530 (AHS-BUY-QUAL1) – Supervisor 03.12. 14:24: ABGENOMMEN, mit Folgepunkt AHS-BUY-QUAL2 (MITTEL, unten). md5 0e847084b52d53a236626f259933e50b
+  = Bericht. diff -rq gegen 0.65.529: Buy.lua, UI_Buy.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG; Sniper/UI_Sniper/Watcher/UI_Watcher/Seller cmp gleich.
+  Buy.lua ResolveQualityPending/ResolveQualityLater gelesen: Menge "have" statt linearer Suche (neu aufgebaut bei Listenwechsel), CopyList statt unpack,
+  pend[id] = nil erst nach dem Entscheid, Abbruch bei neuer Suche, Aufgabe "buy-qual" mit Pause je 25 Items. Kauflogik nicht berührt – Freigabe 06:20.
+  s472: 530 PASS 20/20, Gegenprobe 529 FAIL 6. Ausgabe 529 = 530 (diff 0): s10_buy_tab, s10_buy_item, s13_ilvl_filter, s208, s73, s397, s469, s345, s381,
+  s388; s467 nur Zeitzeile. addon_check OK. (d) gemessen statt geändert – richtig so; Spiel klärt den Rest.
+>>> FOLGEPUNKT AHS-BUY-QUAL2 (MITTEL, Verdacht aus dem Code, zu belegen) – Wettlauf "buy-qual" gegen "buy-final" (seit 0.65.526 möglich):
+  buy-final liest beim Ende der Suche (ReadBrowse) – Zeilen mit noch unbekannter Seltenheit kommen NICHT in "live", sie warten in qualPending.
+  Wird eine davon NACH diesem Lesen, aber BEVOR buy-final fertig ist, von buy-qual eingeordnet, landet sie in der alten self.results; buy-final
+  ersetzt danach self.results durch Merge(snapshot, live) OHNE diese Zeile, und pend[id] ist schon gelöscht -> Item fehlt bis zur nächsten Suche.
+  Erwartet: Szenario, das genau diese Reihenfolge erzwingt (Item-Daten kommen während buy-final), auf 0.65.530 zeigen, ob die Zeile fehlt. Wenn ja:
+  buy-final ordnet am Ende die in der Zwischenzeit entschiedenen Items ein (oder buy-qual wartet, solange s.finishing) – nur Buy.lua, Freigabe 06:20;
+  Gegenprobe, Kauf-/SN-Tests Ausgabe gleich. Wenn nein: Beleg im Bericht.
