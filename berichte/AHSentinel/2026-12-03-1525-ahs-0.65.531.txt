@@ -1,0 +1,69 @@
+AHSentinel 0.65.531 – AHS-VS-LECK1 (c) T459 bewertet den eigenen bleibenden Zuwachs von AHSentinel, ganzer Lua-Speicher als Auskunft
+(Rückmeldung Supervisor 03.12. 11:36 "(c) gleiche Version erlaubt" – eigene kleine Version) + Testbericht SK1-h "letzte Scans" mit Datum
+(ZUSÄTZLICH MITTEL "alte Messzeile wie aktuell") – umgesetzt, zur Prüfung
+Zeit 15:25 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+UMSETZUNG (nur Entwicklermodus / Testroutine / Testbericht; normales Spiel unverändert):
+  - TestRoutine.lua Schritt Vollscan-Messung: nach collectgarbage("collect") vor dem Scan zusätzlich VS:AddonKB() (UpdateAddOnMemoryUsage +
+    GetAddOnMemoryUsage "AHSentinel", wie bei AHS-VS-BLEIB1); nach dem Scan nach derselben vollen Bereinigung noch einmal -> m.ownKeptKB.
+    Hilfswert danach weg (t459own0 = nil).
+  - T459: bewertet m.ownKeptKB, wenn gemessen (Grenze unverändert: ab dem 3. Scan ≤ 512 KB), sonst wie bisher m.keptKB. Text: "bleibender
+    Zuwachs AHSentinel N KB (eigener Speicher, bewertet; ganzer Lua-Speicher aller Addons + Spiel M KB, Auskunft; Testhilfe …)". Abfall = eigener
+    angelegt ohne gelesene − eigener bleibend (vorher − ganzer Lua bleibend: Abfall wurde 0, sobald andere Addons wuchsen).
+    Begründung: gleicher Massstab wie SK1-h seit AHS-VS-BLEIB1 (Entscheid "bewertet wird der eigene Speicher"); Spiel 3. Scan +20'285 KB ganzer
+    Lua-Speicher, Nachbau nur AHSentinel +389 KB (Bericht 10:40).
+  - SelfCheck.lua Testbericht SK1-h "letzte Scans": "TT.MM. hh:mm" statt nur "hh:mm" (ein Scan vom 25.11. sah sonst aus wie heute). Bei der Suche nach
+    der Stelle der 8 Tage alten Zeile: die Einträge der SK1-Beispielliste (k.ex) tragen das Datum schon (SC:Note), Prüfliste-Zeilen ebenfalls
+    (GoldSentinelPruefliste Zeile 164); TR-Ergebnis seit 0.65.529. Welche Anzeige es im Spiel war: Verdacht, zu messen (Zeile mit Uhrzeit fehlt).
+DIFF TestRoutine.lua (0.65.530 -> 0.65.531), vollständig:
+    3528c3528,3530
+    <         local kept = m.keptKB
+    ---
+    >         -- AHS-VS-LECK1 (c) (Supervisor 03.12. 11:36): bewertet wird der eigene bleibende Zuwachs von AHSentinel (m.ownKeptKB, wie SK1-h seit
+    >         -- AHS-VS-BLEIB1), der ganze Lua-Speicher (alle Addons + Spiel) steht als Auskunft dabei; ohne eigene Messung wie bisher der ganze
+    >         local kept = m.ownKeptKB or m.keptKB
+    3540c3542,3543
+    <         local two = kept and string.format("Abfall %.0f KB · bleibender Zuwachs %.0f KB (Testhilfe: volle Bereinigung vor/nach dem Scan)%s · ", waste, kept, note)
+    ---
+    >         local two = kept and (m.ownKeptKB and string.format("Abfall %.0f KB · bleibender Zuwachs AHSentinel %.0f KB (eigener Speicher, bewertet; ganzer Lua-Speicher aller Addons + Spiel %.0f KB, Auskunft; Testhilfe: volle Bereinigung vor/nach dem Scan)%s · ", waste, kept, m.keptKB or 0, note)
+    >             or string.format("Abfall %.0f KB · bleibender Zuwachs %.0f KB (Testhilfe: volle Bereinigung vor/nach dem Scan)%s · ", waste, kept, note))
+    3825a3829,3830
+    >         -- AHS-VS-LECK1 (c) (Supervisor 03.12. 11:36): eigener Speicher von AHSentinel (GetAddOnMemoryUsage) getrennt vom ganzen Lua-Speicher
+    >         self.t459own0 = VS.AddonKB and VS:AddonKB() or nil
+    3845a3851,3853
+    >                 -- AHS-VS-LECK1 (c): eigener bleibender Zuwachs (nach derselben vollen Bereinigung)
+    >                 local own1 = self.t459own0 and VS.AddonKB and VS:AddonKB() or nil
+    >                 if own1 then m.ownKeptKB = own1 - self.t459own0 end
+    3847c3855
+    <             self.t459kb0 = nil
+    ---
+    >             self.t459kb0, self.t459own0 = nil, nil
+DIFF SelfCheck.lua, vollständig:
+    443c443
+    <     for _, s in ipairs(st and st.scans or {}) do scans[#scans + 1] = string.format("%s %d->%d KB GC %d Lücke %d ms", date("%H:%M", s.t), s.before, s.after, s.gc, s.gap) end
+    ---
+    >     for _, s in ipairs(st and st.scans or {}) do scans[#scans + 1] = string.format("%s %d->%d KB GC %d Lücke %d ms", date("%d.%m. %H:%M", s.t), s.before, s.after, s.gc, s.gap) end   -- AHS-VS-LECK1: mit Datum (alte Scans sahen aus wie heutige)
+BELEGE:
+  - NEU s471_t459_eigen_getrennt (16 Prüfungen): a) Spielwerte ganzer Lua +20'285 KB, eigener +389 KB, 3. Scan -> T459 PASS, beide Zahlen im Text, kein
+    "Verdacht Leck"; b) eigener +2'000 KB -> Verdacht Leck (FEHLER); c) ohne eigene Messung wie bisher (ganzer Lua bewertet); d) Abfall = 30'000 −
+    21'565 − 389 = 8'046 KB (nachgerechnet); e) echter Ablauf Teil "server" mit GetAddOnMemoryUsage-Nachbildung: T459 nennt eigenen + ganzen Zuwachs,
+    vor/nach gemessen, Hilfswert weg; f) Testbericht "letzte Scans: 15.10. 08:30 600000->610000 …" (mit Datum). 0.65.531 PASS 16/16;
+    Gegenprobe 0.65.530 FAIL 8 (a 4×, d, e 2×, f).
+  - Alle Szenarien mit T459/Selbstkontrolle/Speicher einzeln 0.65.530 gegen 0.65.531: s198 s286 s312 s320 s327 s388 s389 s394 s407 s433 s437 s463 s92
+    s313 s326 PASS; Ausgabe gleich bis auf Zeit- und 1-KB-Speicherwerte (s92, s313, s389 "names 5325/5326").
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert; diff -rq gegen 0.65.530: nur SelfCheck.lua,
+  TestRoutine.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.530 = 0.65.531.
+FULL – ehrlich, zwei Läufe:
+  Lauf 1 (FULL=1 SHAPE_CHECK=1, allein): BESTANDEN 714, FEHLGESCHLAGEN 2:
+    - s264_pd7_portions: längster Schritt der Verdichtung 23,5 ms (Grenze 16). Danach allein je 17×: 0.65.530 rot 0/17, 0.65.531 rot 1/17 (22,9 ms),
+      sonst 6,4–11,3 ms. Code dieses Weges (AHAnalyzerPro.lua CompactHistory, je Item A:Pause) in beiden Versionen gleich (diff: nur Versionsnummer).
+      Verdacht, zu messen: einzelner Schritt mit grosser Speicherbereinigung. Kein Unterschied der Versionen belegbar; nichts geändert.
+    - s468_itemq_vollscan: "höchstens 50 neue Anfragen je Sekunde (54)". Prüf-Fehler, nicht Code-Fehler: die Drossel (0.65.527) ist ein Eimer mit
+      50/s UND Vorrat 10 – je volle Sekunde sind bis 60 regelgerecht; frühere Läufe ergaben je nach Takt 48, 50, 54. TEST GEÄNDERT: jetzt die genaue
+      Zusage des Eimers – in jedem Fenster von 1–10 s höchstens 50 × w + 10, und im Mittel ≤ 50/s. 0.65.531 PASS (knappstes Fenster 50 bzw. 52 in 1 s
+      bei Grenze 60); Gegenprobe 0.65.526 (vor ITEMQ1-B) FAIL (3'000 in 1 s).
+  Lauf 2 (nach der Test-Änderung, neu, allein): BESTANDEN 716, FEHLGESCHLAGEN 0 (715 + s471; SHAPE-Meldung nur s459_a, gewollt).
+   addon_check: AHSentinel-0.65.531.zip: OK
+   md5 AHSentinel-0.65.531.zip: 06884b4b8947fd7db28d0ea54b2b98a3
+NÄCHSTE: 0.65.532 AHS-DEP-QUELLE (Quelle "estimate" statt "blizzard" im alten AH), 0.65.533 AHS-BUY-QUAL2 (Wettlauf buy-qual/buy-final).
