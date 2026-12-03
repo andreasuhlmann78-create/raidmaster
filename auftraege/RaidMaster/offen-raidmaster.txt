@@ -1354,3 +1354,12 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   Festlegung: UP-FREMD-TEIL teilt NUR zwischen den Rechnern des Nutzers (PC/Laptop, #sync-daten-Abgleich). Offiziers-Rechner rufen weiter je selbst ab
   (eigene Installation, 1/Std.) – keine Weitergabe der Tabelle an andere Spieler (Bedingungen AHledger). Sobald die Offiziere auf ≥ 2.3.33 sind, zeigt
   fremd_status ihr Abruf-Ergebnis; bitte im nächsten Bericht je Rechner (ohne Namen) einordnen.
+>>> ERWEITERUNG UP-FREMD-TEIL (Entscheid des Nutzers 03.12. 15:38) – gilt für ALLE Uploader der Gilde (Nutzer + Offiziere, auch Offiziere unter sich).
+  ERSETZT im Nachtrag von 15:38 die Festlegung "teilt NUR zwischen PC/Laptop" und "Offiziers-Rechner rufen weiter je selbst ab".
+  Ablauf je Uploader (stündlich): 1) geteilte Tabelle im PRIVATEN Daten-Repo lesen; ist sie < 1 Std. alt -> übernehmen, KEIN eigener Abruf.
+  2) sonst selbst bei AHledger holen (If-None-Match/Retry-After), bei Erfolg sofort teilen (ersetzt die alte). 3) Gleichzeitigkeit: wer zuerst teilt,
+  gilt; ein zweiter Rechner, der dann eine frische sieht, holt nicht nochmal (kurze Sperre/Vermerk "holt gerade" mit Zeitlimit, keine Sperre ohne Ende).
+  Bedingungen unverändert Pflicht: ≤ 1 Abruf je Stunde und Markt für ALLE zusammen (Zählung im Bericht belegen), nur neueste Tabelle, kein Verlauf/Archiv
+  (Weg ohne Git-Verlauf, siehe Auftrag), nie im öffentlichen Repo, Alter + Nennung "Prices from AHledger (ahledger.com)" im Spiel.
+  Alte Uploader (< neue Version) holen weiter selbst – darf nichts brechen. Fenster-Zeile nennt Quelle: "selbst geholt" / "geteilt von <Rechner-Nr.>"
+  (keine Spielernamen ins Repo). Tests: 3 Rechner, nur einer holt je Stunde; Holer offline -> nächster holt; zwei gleichzeitig -> höchstens 1 Abruf.
