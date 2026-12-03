@@ -1,4 +1,6 @@
-# UP-FREMD-ZENTRAL (Entscheid des Nutzers 03.12.2026 19:28): AHledger-Tabelle stündlich in den Zweig "ahledger" des PRIVATEN Daten-Repos.
+# UP-FREMD-ZENTRAL (Entscheide des Nutzers 03.12.2026 19:28 und ~19:47 "eigenes privates Repo"): läuft in einem EIGENEN privaten Repo nur für
+# diesen Job und schreibt die AHledger-Tabelle stündlich in den Zweig "ahledger" des PRIVATEN Daten-Repos (Variable DATEN_REPO, Geheimnis DATEN_TOKEN:
+# fein eingeschränkter Schlüssel, nur Daten-Repo, nur "Contents: Read and write").
 # Vorlage aus raidmaster/RaidMasterUploader/zentral/ – erst nach "ANGENOMMEN" mit Zeitplan einsetzen (Zusatz Nutzer 19:29).
 # Keine Artefakte, keine Ausgabe der Tabelle; nur zentral.py aus dem öffentlichen raidmaster (fester Commit) wird geladen.
 name: AHledger zentral
@@ -7,7 +9,7 @@ on:
   # schedule:                      # ERST NACH ANGENOMMEN einschalten (Minute 17, nicht :00 – GitHub verschiebt volle Stunden oft)
   #   - cron: "17 * * * *"
 permissions:
-  contents: write                  # nur dieses Repo (GITHUB_TOKEN); im eigenen Job-Repo stattdessen DATEN_TOKEN
+  contents: read                   # dieses Job-Repo wird nicht beschrieben; geschrieben wird nur über DATEN_TOKEN ins Daten-Repo
 concurrency:
   group: ahledger
   cancel-in-progress: false
@@ -26,7 +28,6 @@ jobs:
           persist-credentials: false
       - name: AHledger holen und teilen
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           DATEN_REPO: ${{ vars.DATEN_REPO }}
           DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
         run: python3 rm/RaidMasterUploader/zentral/zentral.py

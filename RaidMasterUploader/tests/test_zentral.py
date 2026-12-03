@@ -153,7 +153,9 @@ class Zentral(unittest.TestCase):
         self.assertIn("workflow_dispatch", yml)
         self.assertIn('#   - cron: "17 * * * *"', yml)                         # Zeitplan erst nach Abnahme
         self.assertNotIn("upload-artifact", yml)
-        self.assertIn("contents: write", yml)
+        self.assertIn("contents: read", yml)                                # Job-Repo wird nicht beschrieben (Weg B)
+        self.assertIn("secrets.DATEN_TOKEN", yml)
+        self.assertNotIn("secrets.GITHUB_TOKEN", yml)
         self.assertFalse(os.path.exists(os.path.join(HERE, "..", ".github", "workflows", "ahledger.yml")))   # nie im öffentlichen Repo aktiv
 
 
