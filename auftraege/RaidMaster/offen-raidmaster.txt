@@ -1436,3 +1436,12 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
 >>> ZUSATZ UP-FREMD-ZENTRAL (Nutzer 03.12. 19:29): fertig bauen, dann auf die Abnahme des Supervisors WARTEN; erst nach "ANGENOMMEN" veröffentlichen
   (main/Workflow scharf schalten, Uploader-Zip). Bis dahin: Workflow nur auf dem Prüfzweig bzw. nur workflow_dispatch für den einen Testabruf, KEIN stündlicher
   Zeitplan aktiv, Uploader-Änderung nur auf dem Prüfzweig.
+>>> AUFTRAG UP-FREMD-VERLAUF (HOCH, Entscheid des Nutzers 03.12. 19:41) – Preisverlauf-Datenbank aus den AHledger-Tabellen im PRIVATEN Daten-Repo.
+  Hinweis zur Einordnung: bewusste Abweichung von der AHledger-Bedingung "kein Verlauf/Archiv" (Entscheid des Nutzers, AHledger wird nicht gefragt).
+  Deshalb streng: NUR privates Daten-Repo, nie raidmaster (öffentlich), nie Discord, nie an Dritte/Spieler ausser den eigenen Uploadern; keine Weitergabe
+  in Releases/Announce. Abrufe bleiben ≤ 1/Std. (der zentrale Abruf UP-FREMD-ZENTRAL schreibt den Verlauf mit, KEIN zusätzlicher Abruf).
+  Erst PLAN im Bericht (vor dem Bau, Supervisor nimmt an): Format (verdichtet je Item und Stunde: minBuyout, median, menge, absatzTag – keine Rohtabelle
+  doppelt), Ablage (eigener Zweig/Ordner im Daten-Repo, z. B. Tagesdateien gepackt), Grösse je Tag/Monat/Jahr gemessen an echten Tabellen, Grenze
+  gegen REPO_MAX 1 GB (z. B. älter als 30 Tage auf Tageswerte verdichten), Lesen für AHS/Messungen (wie kommen Auswertungen ins Spiel – nur
+  verdichtete Kennzahlen, nicht der ganze Verlauf), Actions-Minuten. Die Zweig-Tabelle "ahledger" (neueste, ohne Vorgänger) bleibt unverändert.
+  Mit UP-FREMD-ZENTRAL zusammen bauen; Abnahme abwarten, erst danach scharf.

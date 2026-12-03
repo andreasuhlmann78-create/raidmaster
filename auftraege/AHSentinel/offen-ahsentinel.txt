@@ -10140,3 +10140,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
         Gehirn (Prior/Startwert nach L2); Preis-Sicherungen (priceGuard).
     (c) Reihenfolge nach Nutzen, je Punkt Aufwand, betroffene Dateien (SN-Dateien markieren – brauchen Freigabe), Testidee.
   SCHRITT 2: nach Rückmeldung Supervisor/Entscheid Nutzer stufenweise umsetzen (je Punkt eine Version oder gebündelt nach FULL-PAR1-Regel).
+>>> NACHTRAG AHS-FREMD-MAX (Entscheide Nutzer 03.12. 19:39/19:41):
+  - KEINE Bremse aus AHledger in Sniper/Wächter/Einkauf (gestrichen). Warnungen/Anzeige weiter erlaubt.
+  - AUFTRAG AHS-FREMD-TREND (Punkt 1, ja): Trends aus den mitgelieferten AHledger-Werten messen und zeigen – aktueller Preis gegen med7/med30, Lage in
+    tief30..hoch30 (Prozent), Richtung (med7 vs med30), Ausreisser. Anzeige im Tooltip/Markt-Details/Empfehlungen mit Quelle + Alter. Gehört in den
+    FREMD-MAX-Plan (Schritt 1) und danach in die Umsetzung.
+  - Preisverlauf-DATENBANK aus AHledger baut RaidMaster im privaten Daten-Repo (UP-FREMD-VERLAUF, bewusste Abweichung von der AHledger-Bedingung,
+    Entscheid 19:41). Für AHS: im FREMD-MAX-Plan vorsehen, welche VERDICHTETEN Kennzahlen aus diesem Verlauf später ins Spiel kommen sollen (nicht der
+    ganze Verlauf in SavedVariables); "kein Verlauf aus AHledger in history/PD7/Charts" im Addon gilt weiter, bis der Plan angenommen ist.
