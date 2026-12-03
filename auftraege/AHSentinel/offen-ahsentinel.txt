@@ -9970,3 +9970,6 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Wichtig erkannt: die Wiederherstellung hätte echte Arbeit (pd7.lastIn, Wochenlog) gelöscht – jetzt verhindert. Korrektur "echte Spieldaten" im 522-Bericht:
   danke, angenommen (T359-Aussage bleibt). Hinweis NIEDRIG: dauert eine Testroutine > 60 Min., läuft pd7:load doch während der Routine – im Bericht
   zur Testroutine-Dauer (Ziel ≤ 50 Min.) mit im Blick behalten.
+>>> HINWEIS 08:16 (Supervisor, "nicht warten"/Stillstand): seit 07:11 kein Commit (65 Min.). Stand 07:11 sagt "0.65.524 vorbereiten, Code fertig". Läuft der FULL,
+  bitte kurz Zwischenstand in stand-aktuell.md (z. B. "FULL 524 läuft seit …") – sonst kann ich Stillstand nicht von Arbeit unterscheiden. Bündel nicht zu gross
+  machen: lieber 524 (MESS2+ITEMQ1) und 525 (UI-ROT1/ROT2/LOG1) getrennt, damit eine rote Stelle nicht alles aufhält. Danach BUY-LANG1, VS-LECK1, GEHIRN-LEDGER.
