@@ -15,6 +15,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
 7. Market prices (from 2.3.31): at most once an hour the uploader fetches market prices from AHledger for AHSentinel
    (folder AddOns\AHSentinel_Fremd, "Prices from AHledger (ahledger.com)"), with AHledger's permission. To switch it off:
    double-click Fremdpreise-aus.bat (on: Fremdpreise-an.bat), then restart the uploader. New installations: off.
+   From 2.3.35 all uploaders of the guild share the table via the private data repo: at most one fetch per hour for all,
+   the others take it over (window: "geteilt von Rechner <no.>").
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

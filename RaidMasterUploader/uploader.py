@@ -1408,7 +1408,11 @@ def main():
                               addons.forever_addons_dir(cfg, roots_f), os.path.dirname(os.path.abspath(path)),
                               # UP-FREMD-URLERR (2.3.33): Zertifikate bei jedem Versuch neu laden (certifi kann erst nach dem Start
                               # im Hintergrund installiert worden sein; Verdacht, zu messen: Zertifikatsfehler beim ersten Lauf)
-                              get=fremd_get)
+                              get=fremd_get,
+                              # UP-FREMD-TEIL (2.3.35): Tabelle über den Zweig "ahledger" im PRIVATEN Daten-Repo mit allen Uploadern teilen
+                              shared=(fremd.Shared(deliverer.api, fremd.machine_id(deliverer.me)) if deliverer is not None else None))
+        if deliverer is not None:
+            log(f"Fremdpreise: geteilte Tabelle aktiv (Rechner {fremd.machine_id(deliverer.me)}) – höchstens 1 Abruf je Stunde für alle.")
     next_sync, last_status, status_text = time.time() + SYNC_TICK, time.time(), ""
     conf_seen = sync_config_mtime()
     next_lock = time.time() + SYNC_LOCK_EVERY

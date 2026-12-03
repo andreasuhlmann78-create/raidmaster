@@ -29,6 +29,8 @@ Ablauf (nur wenn der Schalter "fremdpreise" in uploader_config.json an ist):
 from __future__ import annotations
 
 import email.utils
+import hashlib
+import json
 import os
 import re
 import time
@@ -451,12 +453,81 @@ def write_addon(addons_dir: str, text: str) -> int:
 # ---------------------------------------------------------------------------------------------------------------------------
 # Ablauf im Uploader
 # ---------------------------------------------------------------------------------------------------------------------------
+# ---------------------------------------------------------------------------------------------------------------------------
+# UP-FREMD-TEIL (2.3.35, Entscheide des Nutzers 03.12. 15:20 und 15:38): die AHledger-Tabelle unter ALLEN Uploadern der Gilde teilen
+# ---------------------------------------------------------------------------------------------------------------------------
+# Ort: PRIVATES Daten-Repo (goldsentinel-daten), eigener Zweig "ahledger" – NIE das öffentliche Repo raidmaster.
+# KEIN Verlauf/Archiv: jedes Schreiben ist EIN neuer Commit OHNE Vorgänger (parents []), der Zweig wird darauf gesetzt (force). Der Zweig
+# enthält so immer genau einen Commit mit genau einer Tabelle (ahledger.txt) und dem Vermerk (fremd.json). Frühere Commits hängen an
+# keinem Zweig mehr (Grenze: per Kennung bis zum Aufräumen durch GitHub noch abrufbar, in keinem Klon/Zweig enthalten).
+# Ablauf je Uploader (höchstens einmal je Stunde, versetzt um 0–119 s je Rechner):
+#   1) Vermerk lesen. Tabelle < 1 Std. (geholt) -> übernehmen, KEIN eigener Abruf.
+#   2) Hat irgendwer in der letzten Stunde eine HTTP-Antwort von AHledger bekommen (abruf) oder gilt Retry-After (nicht_vor) -> warten.
+#      Abrufe OHNE Antwort (Verbindung zurückgesetzt, Zeitüberschreitung – AHledger hat nichts erhalten) zählen nicht: dann darf der nächste.
+#   3) "holt gerade" eines anderen Rechners < 5 Min. -> warten (Sperre mit Zeitlimit, nie ohne Ende).
+#   4) Eigenen Vermerk "holt" schreiben, 3 s warten, nachlesen: nur wenn er noch gilt, selbst abrufen (wer zuerst vermerkt, gilt).
+#   5) Erfolg -> Tabelle teilen (ersetzt die alte); 304 -> geteilte Tabelle gilt weiter (geholt neu); sonst Vermerk freigeben.
+SHARE_BRANCH = "ahledger"
+SHARE_TABLE, SHARE_META = "ahledger.txt", "fremd.json"
+SHARE_LOCK = 300                   # Sekunden: so lange gilt "holt gerade"
+SHARE_VERIFY = 3                   # Sekunden zwischen Vermerk und Nachlesen
+SHARE_RECHECK = 300                # Sekunden: so oft nach einer geteilten Tabelle schauen, solange keine frische da ist (nur GitHub)
+
+
+def machine_id(name: str) -> str:
+    """Rechner-Nr. für Fenster und Vermerk: 4 Zeichen aus dem Rechnernamen (der Name selbst kommt nirgends hin)."""
+    return hashlib.sha1((name or "?").encode("utf-8")).hexdigest()[:4]
+
+
+def spread(me: str) -> int:
+    return int(me, 16) % 120 if re.fullmatch(r"[0-9a-f]{4}", me or "") else 60
+
+
+class Shared:
+    """Zugriff auf den Zweig "ahledger" im privaten Daten-Repo über daten.GitHubAPI (Token aus daten_config.json)."""
+
+    def __init__(self, api, me: str, sleep=time.sleep):
+        self.api, self.me, self.sleep = api, me, sleep
+
+    def read(self) -> tuple[dict, str | None]:
+        """(Vermerk, Kennung der Tabelle) – ({}, None), wenn noch nichts geteilt ist."""
+        head = self.api.head(SHARE_BRANCH)
+        if not head:
+            return {}, None
+        files = {e.get("path"): e.get("sha") for e in self.api.tree(head)}
+        meta = {}
+        if files.get(SHARE_META):
+            try:
+                meta = json.loads(self.api.blob_text(files[SHARE_META]).decode("utf-8"))
+            except ValueError:
+                meta = {}
+        return (meta if isinstance(meta, dict) else {}), files.get(SHARE_TABLE)
+
+    def table(self, sha: str) -> bytes:
+        return self.api.blob_text(sha)
+
+    def write(self, meta: dict, table_sha: str | None = None, table: bytes | None = None) -> str | None:
+        """Ersetzt den Zweig durch EINEN Commit ohne Vorgänger. Liefert die Kennung der Tabelle."""
+        if table is not None:
+            table_sha = self.api.blob(table)
+        files = {SHARE_META: self.api.blob(json.dumps(meta, sort_keys=True).encode("utf-8"))}
+        if table_sha:
+            files[SHARE_TABLE] = table_sha
+        commit = self.api.commit("AHledger-Tabelle (nur die neueste, ohne Verlauf)", self.api.make_tree(files))
+        if self.api.head(SHARE_BRANCH):
+            self.api.set_ref(SHARE_BRANCH, commit)
+        elif not self.api.create_ref(SHARE_BRANCH, commit):
+            self.api.set_ref(SHARE_BRANCH, commit)
+        return table_sha
+
+
 class Fremd:
     """Zustand in st["fremd"] (uploader_state.json): etag, letzter/naechster Abruf, Ergebnis. Statistik in st["daten"]["fremd"]."""
 
     def __init__(self, cfg: dict, st: dict, save, log, version: str, addons_dir: str | None, sv_dir: str | None,
-                 get=None, clock=time.time):
+                 get=None, clock=time.time, shared: Shared | None = None):
         self.cfg, self.st, self.save, self.log = cfg, st, save, log
+        self.shared = shared                       # UP-FREMD-TEIL: None = wie bis 2.3.34 (selbst holen, nicht teilen)
         self.version = version
         self.addons_dir = addons_dir
         self.sv_dir = sv_dir
@@ -491,13 +562,103 @@ class Fremd:
         now = self.clock()
         if now < float(self.s.get("naechster") or 0):
             return None
+        if self.shared is not None:
+            try:
+                return self._tick_shared(now)
+            except Exception as e:  # noqa: BLE001 – Daten-Repo nicht erreichbar: diese Runde wie bisher selbst holen
+                self._say_once("teilen", f"Fremdpreise: geteilte Tabelle nicht lesbar ({net_reason(e)}) – hole selbst.")
+        return self._tick_own(now)
+
+    # -- UP-FREMD-TEIL ------------------------------------------------------------------------------------------------------------
+    def _tick_shared(self, now: float) -> str:
+        sh, me = self.shared, self.shared.me
+        meta, tsha = sh.read()
+        geholt = float(meta.get("geholt") or 0)
+        later = spread(me)
+        if tsha and meta.get("markt") == MARKT and 0 <= now - geholt < INTERVALL:
+            self.s["naechster"] = int(max(now + 60, geholt + INTERVALL + later))
+            if meta.get("geholt") == self.s.get("uebernommen"):
+                return "aktuell"
+            body = sh.table(tsha)
+            try:
+                stand, items = parse_table(body, now)
+            except ValueError as e:
+                self.s["status"] = f"geteilte Tabelle verworfen ({e})"
+                self._done()
+                self.log(f"Fremdpreise: geteilte Tabelle verworfen ({e}) – nichts geschrieben.")
+                return "verworfen"
+            von = str(meta.get("von") or "?")
+            quelle = "selbst geholt" if von == me else f"geteilt von Rechner {von}"
+            self.s["uebernommen"] = meta.get("geholt")
+            self._apply(body, stand, items, now, quelle, geholt=int(geholt))
+            return "geteilt" if von != me else "aktuell"
+        wait_until = max(float(meta.get("nicht_vor") or 0), float(meta.get("abruf") or 0) + INTERVALL)
+        if now < wait_until:
+            self.s["naechster"] = int(wait_until + later)
+            return "wartet"
+        if 0 <= now - float(self.s.get("eigen") or 0) < INTERVALL:
+            # eigener Abruf-Versuch höchstens 1x je Stunde (auch ohne Antwort, z. B. 10054) – aber alle 5 Min. nach einer geteilten schauen
+            self.s["naechster"] = int(now + SHARE_RECHECK)
+            return "wartet"
+        holt, seit = meta.get("holt"), float(meta.get("seit") or 0)
+        if holt and holt != me and 0 <= now - seit < SHARE_LOCK:
+            self.s["naechster"] = int(seit + SHARE_LOCK + later)
+            return "wartet"
+        mark = int(now)
+        sh.write(dict(meta, holt=me, seit=mark), table_sha=tsha)
+        sh.sleep(SHARE_VERIFY)
+        meta2, tsha2 = sh.read()
+        if meta2.get("holt") != me or meta2.get("seit") != mark:
+            self.s["naechster"] = int(now + SHARE_LOCK + later)
+            return "wartet"
+        base = {k: v for k, v in meta2.items() if k not in ("holt", "seit")}
+        self.s["eigen"] = int(now)
+        res, h, body, stand, items = self._fetch(now, base.get("etag") if tsha2 else None)
+        if res == "netz":                                 # AHledger hat nichts erhalten -> sofort freigeben, der nächste darf
+            sh.write(dict(base, fehl=int(now)), table_sha=tsha2)
+            self.s["naechster"] = int(now + SHARE_RECHECK)   # bald nachsehen, ob ein anderer Rechner geteilt hat
+            return res
+        if res == "304" and tsha2:
+            sh.write(dict(base, geholt=int(now), abruf=int(now), von=me), table_sha=tsha2)
+            body = sh.table(tsha2)
+            try:
+                stand, items = parse_table(body, now)
+            except ValueError:
+                return res
+            self.s["uebernommen"] = int(now)
+            self._apply(body, stand, items, now, "selbst geholt (unverändert, 304)", geholt=int(now))
+            return res
+        if res != "ok":
+            extra = {"nicht_vor": int(self.s["naechster"])} if res in ("429", "503") else {}
+            sh.write(dict(base, abruf=int(now), **extra), table_sha=tsha2)
+            return res
+        self._apply(body, stand, items, now, "selbst geholt", geholt=int(now))
+        sh.write({"format": 1, "markt": MARKT, "stand": int(stand), "geholt": int(now), "abruf": int(now), "von": me,
+                  "etag": header(h, "ETag"), "nennung": NENNUNG}, table=body)
+        self.s["uebernommen"] = int(now)
+        return "ok"
+
+    # -- selbst holen (bis 2.3.34 der einzige Weg; ohne Daten-Repo weiterhin) -----------------------------------------------------
+    def _tick_own(self, now: float) -> str:
+        p = self.lua_path()
+        etag = self.s.get("etag") if (self.s.get("etag") and p and os.path.isfile(p)) else None
+        res, h, body, stand, items = self._fetch(now, etag)
+        if res != "ok":
+            return res
+        wrote = self._apply(body, stand, items, now, "selbst geholt", geholt=int(now))
+        e = header(h, "ETag")
+        if e and wrote:
+            self.s["etag"] = e
+        return "ok"
+
+    def _fetch(self, now: float, etag: str | None):
+        """Ein Abruf bei AHledger. (Ergebnis, Kopf, Inhalt, Stand, Items); Ergebnis "ok", "304", "netz", "429", "503", Status, "verworfen"."""
         self.s["letzter"] = int(now)
         self.s["naechster"] = int(now + INTERVALL)
         headers = {"User-Agent": f"RaidMasterUploader/{self.version} (AHSentinel)",          # UP-FREMD1-C: App-Name + Version, kein Schlüssel
                    "Accept": "text/plain"}
-        p = self.lua_path()
-        if self.s.get("etag") and p and os.path.isfile(p):
-            headers["If-None-Match"] = self.s["etag"]
+        if etag:
+            headers["If-None-Match"] = etag
         try:
             status, h, body = self.get(URL, headers)
         except Exception as e:  # noqa: BLE001 – Netzfehler: eine Zeile, weiter
@@ -511,31 +672,34 @@ class Fremd:
                          "ggf. die Preise; nächster Versuch in 1 Std.")
             else:
                 self.log(f"Fremdpreise: Abruf nicht möglich ({why}) – nächster Versuch in 1 Std.")
-            return "netz"
+            return "netz", {}, b"", 0, {}
         if status == 304:
             self.s["status"] = "unverändert (304)"
             self._done()
-            return "304"
+            return "304", h, b"", 0, {}
         if status in (429, 503):
             wait = max(INTERVALL, retry_after(h, now))
             self.s["naechster"] = int(now + wait)
             self.s["status"] = f"HTTP {status}, warte {wait // 60} Min."
             self._done()
             self.log(f"Fremdpreise: AHledger antwortet {status} – nächster Versuch in {wait // 60} Min.")
-            return str(status)
+            return str(status), h, b"", 0, {}
         if status != 200:
             self.s["status"] = f"HTTP {status}"
             self._done()
             self.log(f"Fremdpreise: AHledger antwortet {status} – nächster Versuch in 1 Std.")
-            return str(status)
+            return str(status), h, b"", 0, {}
         try:
             stand, items = parse_table(body, now)
         except ValueError as e:
             self.s["status"] = f"Tabelle verworfen ({e})"
             self._done()
             self.log(f"Fremdpreise: Tabelle verworfen ({e}) – nichts geschrieben.")
-            return "verworfen"
-        # Stufe A: Abgleich im Speicher
+            return "verworfen", h, b"", 0, {}
+        return "ok", h, body, stand, items
+
+    def _apply(self, body: bytes, stand: int, items: dict, now: float, quelle: str, geholt: int) -> int:
+        """Stufe A (Abgleich im Speicher) + Stufe B (Datei für AHSentinel) für eine geprüfte Tabelle – selbst geholt oder geteilt."""
         own = None
         if self.sv_dir:
             try:
@@ -544,24 +708,20 @@ class Fremd:
                 own = None
         stat = compare(stand, items, own)
         stat["zeile"] = gsfremd_line(stat)
+        stat["quelle"] = quelle
         self.st.setdefault("daten", {})["fremd"] = stat
-        # Stufe B: Datei für AHSentinel
         wrote = 0
         if not self.addons_dir or not os.path.isdir(self.addons_dir):
             self._say_once("adir", "Fremdpreise: AddOns-Ordner von Forever unbekannt – Datei für AHSentinel nicht geschrieben "
                                    "(addons_pfad in uploader_config.json eintragen).")
         else:
             try:
-                wrote = write_addon(self.addons_dir, lua_text(stand, int(now), items))
+                wrote = write_addon(self.addons_dir, lua_text(stand, geholt, items))
             except OSError as e:
                 self.log(f"Fremdpreise: Datei für AHSentinel nicht geschrieben ({e.__class__.__name__}).")
-        etag = header(h, "ETag")
-        if etag and wrote:
-            self.s["etag"] = etag
-        self.s.update({"status": "ok", "stand": int(stand), "items": len(items), "bytes": len(body), "datei_bytes": wrote,
-                       "ok_zeit": int(now)})
+        self.s.update({"status": "ok" if quelle.startswith("selbst") else f"ok ({quelle})", "stand": int(stand),
+                       "items": len(items), "bytes": len(body), "datei_bytes": wrote, "ok_zeit": int(now), "quelle": quelle})
         self._done()
-        self.log(f"Fremdpreise: {len(items)} Items von AHledger (Stand {time.strftime('%d.%m. %H:%M', time.localtime(stand))}, "
-                 f"{len(body) // 1024} KB) – {'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. "
-                 f"Abgleich: {stat['zeile']}")
-        return "ok"
+        self.log(f"Fremdpreise: {len(items)} Items von AHledger – {quelle} (Stand {time.strftime('%d.%m. %H:%M', time.localtime(stand))}, "
+                 f"{len(body) // 1024} KB) – {'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. Abgleich: {stat['zeile']}")
+        return wrote
