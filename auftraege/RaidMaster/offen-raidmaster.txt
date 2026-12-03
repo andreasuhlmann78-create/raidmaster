@@ -1243,3 +1243,18 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   neue test_fremd.py gegen 2.3.31: 5 FAIL. LIESMICH: Frist-Satz weg, Link + Beitrags-Satz da.
   -> Bitte jetzt wie bei 2.3.31 per fast-forward auf main (Selbst-Update der Nutzer), Bericht mit md5 auf main. Echter Abruf (User-Agent im Kopf,
   304) beim nächsten Lauf am Rechner des Nutzers nachreichen. UP-FREMD1-A2 bleibt wie beschrieben.
+
+>>> BEFUNDE AUS DEM UPLOADER-FENSTER (Bild Nutzer 03.12. 05:20, PC, Uploader 2.3.32 auf main) – Supervisor 05:30:
+  UP-FREMD-URLERR (HOCH): "05:18:33 Fremdpreise: Abruf nicht möglich (URLError) – nächster Versuch in 1 Std." – erster Lauf von 2.3.32 beim Nutzer.
+    2.3.31 holte am 01.12. echt (7'044 Items, 304 mit ETag). URLError = KEINE HTTP-Antwort (DNS, Verbindung, TLS/Zertifikat, Zeitlimit, Proxy) –
+    ein abgelehnter User-Agent wäre HTTPError 403, nicht URLError. Ursache belegen statt vermuten: fremd.py:397–400 nennt nur den Klassennamen.
+    Bitte (a) Meldung mit e.reason (gekürzt, ohne Geheimnisse), (b) Test, dass reason im Fenster erscheint, (c) beim nächsten Lauf am Rechner des
+    Nutzers echten Abruf mit Antwortcode/Grund belegen; falls nur vorübergehend (Netz beim Start), im Bericht mit Beleg sagen.
+  UP-422-GROSS (HOCH): "05:19:31 Prüfung: GitHub antwortet 422 (Baum anlegen: Sorry, your request timed out. It's likely that your input was too large
+    to process. Consider building the tree incrementally …) – baue vom aktuellen Stand im Daten-Repo neu auf und versuche es sofort erneut."
+    Daneben "Prüfung: zuletzt geliefert 29.11. 20:22 · Repo 278,7 MB". Ursache im Code: daten.py:465 make_tree schickt den GANZEN Baum (alle Dateien,
+    ohne base_tree); bei 278 MB läuft GitHub in die Zeitgrenze. Der Neuaufbau (UP-422 (3), daten.py:1036–1042) schickt wieder den ganzen Baum ->
+    scheitert voraussichtlich gleich (zu belegen: wie ging der zweite Versuch aus?). Folge: Testberichte/Diagnosen dieses Rechners kommen seit 29.11.
+    nicht an. Vorschlag: Baum mit base_tree = Baum des aktuellen Kopfs und nur den geänderten Pfaden (GitHub-Empfehlung "incrementally");
+    Test mit grossem Baum (Nachbau: Antwort 422 "too large" bei > N Einträgen ohne base_tree). Bitte zusätzlich: wächst das Daten-Repo weiter
+    (278,7 MB nach 9 Tagen)? Plan gegen Wachstum im Bericht (z. B. alte Lieferungen verdichten) – nur nach Entscheid des Nutzers löschen.
