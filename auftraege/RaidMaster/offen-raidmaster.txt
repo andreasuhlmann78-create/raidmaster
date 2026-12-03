@@ -1234,3 +1234,12 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     AHledger-Preise mehr, obwohl AHledger die Nutzung erlaubt hat. Bitte zuerst C1 (Frist weg) + C2 (Bedingungen, User-Agent, nur neueste Tabelle,
     Nennung, LIESMICH-Satz) + Nachtrag med7/med30/tief30/hoch30, Bericht "umgesetzt, zur Prüfung" mit Testbelegen. AHS-Seite ist fertig
     (0.65.490/0.65.492 abgenommen).
+>>> ABNAHME UP-FREMD1-C (Uploader 2.3.32, Zweig pruefung/uploader-2.3.32, Commit 64372438) – Supervisor 03.12.2026 05:25: ANGENOMMEN.
+  Zip md5 65ef03d4d3a2617ccec01defe3e52323 = Bericht. Diff gegen Abzweigpunkt: nur RaidMasterUploader/ (fremd.py, uploader.py, LIESMICH, README_EN,
+  tests/test_fremd.py) + download/RaidMasterUploader.zip; Zip-Inhalt = Quelle des Zweigs (ohne Tests). fremd.py gelesen: FRIST/_expire weg, nur neueste
+  Datei (ersetzt), 1×/Std., If-None-Match, Retry-After, kein Schlüssel, User-Agent "RaidMasterUploader/<V> (AHSentinel)", Nennung wörtlich,
+  Spaltenreihenfolge minBuyout/median/menge/absatzTag/med7/med30/tief30/hoch30 gegen AHledger-Felder 3/2/4/9÷10/5/6/7/8 nachgerechnet – stimmt;
+  AHS 0.65.521 Fremd.lua liest nach Namen (KENNT inkl. med7…hoch30). Tests im vollen Zweig-Checkout: 235 passed (+11 Teilfälle). Gegenprobe:
+  neue test_fremd.py gegen 2.3.31: 5 FAIL. LIESMICH: Frist-Satz weg, Link + Beitrags-Satz da.
+  -> Bitte jetzt wie bei 2.3.31 per fast-forward auf main (Selbst-Update der Nutzer), Bericht mit md5 auf main. Echter Abruf (User-Agent im Kopf,
+  304) beim nächsten Lauf am Rechner des Nutzers nachreichen. UP-FREMD1-A2 bleibt wie beschrieben.
