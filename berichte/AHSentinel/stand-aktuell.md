@@ -1,24 +1,25 @@
-# Stand 04.12.2026 00:01 · Version 0.65.542 veröffentlicht (B4a/B3/B12 Verkaufen-Fenster, zur Prüfung); 0.65.523–0.65.541 abgenommen
+# Stand 04.12.2026 00:33 · Version 0.65.543 veröffentlicht (B9 API.MaterialCost mit AHledger, zur Prüfung); 0.65.523–0.65.542 abgenommen
 
 ## Gerade in Arbeit
-- 0.65.543 FREMD-MAX B9: API.MaterialCost – Zutat ohne eigenen Preis -> AHledger Ø7 × Menge, source "ahledger" (nur API; Cr:BestUnit unverändert).
-  Kopie /tmp/claude-0/ahs543, Test scratchpad/s483.lua (noch nicht angehängt). ProfessionSentinel über neuen Quellwert informieren (Bericht -> Supervisor).
+- 0.65.544 B6: Flip-Zeilen (Heute tun, Markt-Reiter Flippen) mit "einstellen um R (AHledger, vor N)", Zelle "≈R" (F:RefText). Code in /tmp/claude-0/ahs544,
+  Test noch zu schreiben (12 Sprachen, Tooltip der Zeile, FlipCheck-Stütze).
 
 ## Nächste Schritte (Reihenfolge; durcharbeiten bis 04.12. 06:15)
-1. 0.65.543 B9: s483 anhängen + 12 Sprachen nicht nötig (keine Anzeige), Gegenprobe 542, Szenarien mit MaterialCost (s300, TestRoutine), FULL allein.
-2. B8 Markt-Reiter Spalte/Filter "unter Ø30" (UI_MarketView, 12 Sprachen T750).
-3. B4b Lagerwert: wartet auf Antwort zur Stelle (Plan im Bericht 542); ohne Antwort Tooltip der Lager-Zahl.
+1. 0.65.544 B6 Flip-Zeilen: Test, Gegenprobe 543, Szenarien Heute/Flippen, FULL allein.
+2. B4b Lagerwert: graue Zeile NUR im Tooltip der Lager-Zahl (angenommen 00:15), Test Ergebnis/Lagerwert vorher = nachher.
+3. B8 Ansicht "unter Ø30": Vorschlag im Bericht 543, wartet auf Annahme.
 4. F2 (AHledger-Absatz Hauptwert) WARTET auf Entscheid 04.12. GEHIRN-PLUS: Bau nach Start UP-AUSWERTUNG1.
+- Hinweis an ProfessionSentinel (neuer source "ahledger") steht im Bericht 543 – Weitergabe durch Supervisor.
 
 ## Offen beim Nutzer
 - Spieltests 04.12.: 3 Vollscans in EINER Sitzung (LECK1 b); Einkauf Rüstung ab Grün; Wächter-Untertitel; Verlust-Zeile beim Verkaufen;
   AHledger-Alter + Trend im Tooltip; Markt-Details "… weitere Zeile(n)"; Plausibilitäts-Zeile nach Vollscan; Verkaufen-Fenster Ø7-Hinweise.
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen (Supervisor 23:45: B5-Schwelle 50 % vorläufig passend, normaler Scan 95,3 %).
+- keine neuen (Supervisor 00:15: Kennzeilen + 542 abgenommen, B4b Tooltip der Lager-Zahl).
 
 ## Wichtig zu wissen
-- FULL: run_par.sh (PAR=2), Kennzeilen @zeit/@funktion (tools/par_plan.py, Test tools/test_par_plan.py). Während des FULL KEINE Lua-Läufe.
-- FULL mit dem Stand von ahs-tests-vorab im Arbeitsbaum laufen lassen (auf main fehlen neue Tests); vor pub.sh: checkout main, pull, merge --ff-only.
-- Protokoll (Diag) "neueste vorn"; T.scan läuft nicht über VS (VS:Start nehmen). Locale-Platzhalter-Reihenfolge = Schlüssel.
+- FULL: run_par.sh (PAR=2), Kennzeilen @zeit/@funktion. Während des FULL KEINE Lua-Läufe; Arbeitsbaum auf ahs-tests-vorab (neue Tests).
+- Vor pub.sh: checkout main, pull, merge --ff-only ahs-tests-vorab; danach ahs-tests-vorab neu auf main (checkout -B ahs-tests-vorab main).
+- Protokoll (Diag) "neueste vorn"; T.scan läuft nicht über VS. Locale-Platzhalter-Reihenfolge = Schlüssel.
 - Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo. pub.sh nur mit SRC=build.

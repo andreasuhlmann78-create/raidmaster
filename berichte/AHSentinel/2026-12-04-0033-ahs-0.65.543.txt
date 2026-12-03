@@ -1,0 +1,41 @@
+AHSentinel 0.65.543 – FREMD-MAX B9 (Plan 19:55 Punkt 6, angenommen 20:12): API.MaterialCost mit AHledger-Stütze, source "ahledger" – umgesetzt, zur Prüfung
+Zeit 00:33 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (API.lua, API.md; sonst nur Version/CHANGELOG)
+  - API.MaterialCost: liefert Cr:LadderCost für eine Zutat nil (kein Scan, kein Händler, kein Rezept), dann Kosten = F:MarketPrice (Ø7, sonst Median)
+    × Menge aus AHledger (Daten ≤ 24 Std., F:Get .alt), Listeneintrag source = "ahledger". Ohne gültige AHledger-Daten wie bisher nil.
+  - AHS-eigene Wege unverändert: Cr:BestUnit/Cr:LadderCost (Gewinn-Fenster, beste Rezepte, Sniper-Rezeptziele) lesen kein AHledger (s483 d).
+  - API.md (Vertrag): source-Werte "ah"/"vendor"/"craft"/"ahledger" mit Bedeutung und Bitte, die Quelle anzuzeigen.
+  - Zwischenspeicher (memo, E4): höchstens MEMO_KEEP 30 s – wird die AHledger-Tabelle genau dann älter als 24 Std., kann ein Wert noch bis 30 s stehen
+    (gleich wie heute bei BestWay/WorthUpTo mit AHledger, FREMD3); die Tabelle selbst kommt nur beim Laden.
+
+2. HINWEIS FÜR ProfessionSentinel (bitte über auftraege/ProfessionSentinel weitergeben): neuer source-Wert "ahledger" in der 2. Rückgabe von
+  API.MaterialCost. Wer source auf "ah"/"vendor"/"craft" prüft, sollte "ahledger" als "AHledger (Schätzung)" anzeigen oder wie "ah" behandeln.
+  Bisher lieferte AHS in diesem Fall nil (ganzes Rezept ohne Kosten) – ältere PS-Versionen bekommen jetzt einen Wert statt nil; kein Feld fällt weg.
+
+3. TESTS
+  s483_fremd_materialkosten (neu, 11 Prüfungen): a) ohne Tabelle nil; b) mit Tabelle Zutat 2 = 420 × 3 = 1'260 source "ahledger", gesamt = Zutat 1
+  (eigene Leiter, "ah") + 1'260 (gemessen 109'472 + 1'260 = 110'732); c) Tabelle 30 Std. alt -> nil; d) Cr:BestUnit/LadderCost für Zutat 2 bleiben nil;
+  e) 2 Produkte -> 420 × 6 = 2'520. PASS. Gegenprobe auf 0.65.542: FAIL 3.
+  Alle 11 Szenarien mit A.API/API.MaterialCost/NetSale/BestWay/Price (grep) auf 543 PASS; TestRoutine-API-Prüfungen (T-API, 9014 "unbekanntes Item nil")
+  im FULL.
+  FULL geteilt (run_par.sh, PAR=2, allein): 738 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'672 s · funktion 308 s mit 2 Arbeitern · zeit 1'360 s allein · Einheiten ohne Ausgabe 0).
+  Während des FULL keine anderen Lua-Läufe (nur Lesen/Text; Code für 544 in eigener Kopie geschrieben, nicht ausgeführt).
+
+4. B6-PRÜFUNG (statisch, alle Stellen mit MarketValueBlend/Fremd.Get/fremd im Code, grep) – EIN BEFUND, kommt in 0.65.544:
+  Flip-Zeilen "Kaufe n× X bis P, einstellen um R (~…/Tag, …)" in Heute tun (Comfort.lua:888) und Markt-Reiter Flippen (UI_MarketView.lua:168,
+  Zelle MV.CellText:1313 "bis P, einstellen um R"): R = d.ref kann der AHledger-Wiederverkauf sein (FlipCheck r.fremd, ohne eigene Leiter), Zeile und
+  Zelle nennen dann weder "AHledger" noch Alter (nur das Detail rechts, UI_MarketView:1129, tut es). Verstoss gegen Entscheid 19:45/19:47 (Alter bei jedem
+  AHledger-Wert). Plan 544: d.fremdAlter mitführen; Zeilentext "einstellen um R (AHledger, vor N)"; Zelle (244 px, 2 Zeilen) "einstellen um ≈R" + ganzer
+  Text im Tooltip der Zeile; Breite 12 Sprachen; Test mit FlipCheck-Stütze.
+  Übrige Stellen in Ordnung: Tooltip (Quelle + Alter), Markt-Details (538), Einkaufsliste (≈ + Alter in der Summe), API-Text (538 F3), Verkaufen-Fenster
+  (542), Übersicht Gewinner/Verlierer (UI_Overview:123 nutzt den Mischwert nur als Filter gegen Mondpreise, zeigt ihn nicht).
+  B8 (Markt-Reiter "Spalte/Filter unter Ø30"): der Markt-Reiter ist eine "Was tun"-Liste mit Ansichten, keine Preistabelle – eine neue Ansicht
+  "unter Ø30" wäre eine Kauf-EMPFEHLUNG auf Grund von AHledger (Preis eigen, Massstab AHledger). Vorschlag vor dem Bau: Ansicht nur im Expertenmodus,
+  Zeile "jetzt −X % zu Ø30 (AHledger, vor N)", Aktion "Details" (kein "Kaufen"), Grenze: eigener Preis ≤ 6 Std. – bitte annehmen/ablehnen.
+
+md5 Zip: 78955ad5efbe6740a5c83424eeae7fc3 (113 Dateien), addon_check: OK
+Abnahmen 00:15 gelesen (Kennzeilen, 542, B4b-Antwort: Tooltip der Lager-Zahl) -> B4b nach 544.
+NÄCHSTE: 0.65.544 B6 Flip-Zeilen mit AHledger + Alter; B8 nach Annahme (Vorschlag oben); B4b (Tooltip der Lager-Zahl, angenommen 00:15);
+F2 wartet auf Entscheid 04.12.
