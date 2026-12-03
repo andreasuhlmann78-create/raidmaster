@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 03.12.2026 13:35 · Addon 3.0.54 (stabil) · Uploader 2.3.34 (main) · 2.3.35 auf Prüfzweig
+## Stand 03.12.2026 15:19 · Addon 3.0.54 (stabil) · Uploader 2.3.34 (main, Laptop im Feld ok) · 2.3.35 auf Prüfzweig
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -14,7 +14,8 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "ANGENOMMEN" für 2.3.35 (UP-UPD-NETZ, Zweig pruefung/uploader-2.3.35, e30b660f, md5 5fb1fbeb): rebase, fast-forward, Bericht.
+1. Bei "ANGENOMMEN" für 2.3.35 (UP-UPD-NETZ + UP-502-BAUM + Netz-/Reset-Meldungen; Zweig pruefung/uploader-2.3.35, f5efcf47,
+   md5 7164c29c): rebase, fast-forward, Bericht. Berichte 1335 und 1519.
 2. Belegen: Laptop/PC auf 2.3.34 (stand.json "uploader"/"update"), Fensterzeile "Suche … X s"; PC: Fremdpreise-Diagnose.bat.
 3. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 

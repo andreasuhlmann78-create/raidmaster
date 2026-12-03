@@ -1,0 +1,29 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 15:19
+Thema: UP-502-BAUM (MITTEL) + Netz-Meldung (NIEDRIG, Hinweis 15:06) + Reset-Meldung AHledger (NIEDRIG, Beleg 15:16) – in Uploader 2.3.35
+zusammen mit UP-UPD-NETZ (Bericht 1335). Status: umgesetzt, zur Prüfung.
+NUR auf Zweig pruefung/uploader-2.3.35 (Commit f5efcf47, Basis = aktueller main mit 2.3.34), main unverändert (2.3.34). Ersetzt e30b660f/md5 5fb1fbeb.
+Unterschied gegen main: nur RaidMasterUploader/ (daten.py, fremd.py, selfupdate.py, uploader.py, tests/test_daten.py, tests/test_fremd.py,
+tests/test_upd_frist.py) + download/RaidMasterUploader.zip, md5 7164c29c081ef5193ef54db2c2599515 (25 Einträge).
+Tests: 262 bestanden (+27 Teilfälle), py_compile ok, addon_check --report Exit 0, kein FEHLER.
+
+1. UP-502-BAUM
+   a) daten.py: auf "nur Unterschiede" (base_tree) wird jetzt umgestellt bei "Baum anlegen" mit 422 + "timed out|too large" ODER 502/503/504 –
+      sofort, einmal, Zeile "Prüfung: GitHub antwortet 502 (Baum anlegen: Server Error) – lege den Baum jetzt nur mit den Änderungen an
+      (GitHub-Empfehlung) und versuche es sofort erneut."
+   b) Text: "– nichts geliefert, neuer Versuch spätestens in 5 Min. (früher, sobald sich etwas ändert)." (RETRY_SECONDS = 300; eine neue
+      Änderung setzt retry_at zurück). Kopf-Kommentar daten.py angepasst.
+   c) Tests: test_up502_baum_dann_nur_unterschiede (502/503/504 je Teilfall: 1. Baum ganz -> 5xx, 2. mit base_tree, Lieferung gelingt, Inhalt
+      geliefert, genau eine Zeile, last_error leer); test_up502_text_nennt_zeit (auch der kleine Baum 5xx -> Zeile nennt "spätestens in 5 Min.",
+      alter Text nicht mehr). GEGENPROBE: Bedingung wie 2.3.34 (nur 422) -> die 502-Tests schlagen fehl (3 FAIL).
+2. Netz-Meldung (Hinweis 15:06): describe_error(e, host) nennt den ZIELHOST und unterscheidet
+   "Verbindungsaufbau zu <host> läuft ab (Zeitüberschreitung) – Netz/Firewall lässt <host> nicht durch?" (URLError mit Timeout),
+   "<host> antwortet nicht (Zeitüberschreitung beim Lesen)" (TimeoutError beim Lesen),
+   "TLS-Verbindung zu <host> bricht ab (UNEXPECTED_EOF …) – Router/Firewall?" (SSLEOFError/UNEXPECTED_EOF),
+   abgelehnt/abgebrochen/DNS/Zertifikat jeweils mit Host. Bot-Upload: "Keine Verbindung zum Bot: <Grund mit discord.com>" (nur Hostname, nie
+   der Webhook). Scheitert GitHub ohne HTTP-Antwort: Kontrollabruf https://pypi.org/simple/ (HEAD, 8 s, höchstens alle 10 Min.); geht er:
+   "GitHub ist aus diesem Netz nicht erreichbar, das Internet aber schon (Kontrollabruf pypi.org ok) – Firewall/Router? Anderes Netz
+   versuchen (z. B. Handy-Hotspot)." Tests: DU9 erweitert (Verbindungsaufbau, Lesen, TLS-EOF, Host), test_netz_kontrollabruf.
+3. Reset-Meldung AHledger (Beleg 15:16): bei ConnectionResetError/10054/"reset by peer" im Fenster "Fremdpreise: AHledger setzt die
+   Verbindung aus diesem Netz zurück (<Grund>) – ein anderer Rechner liefert ggf. die Preise; nächster Versuch in 1 Std." Takt bleibt 1 Std.
+   Test test_verbindung_zurueckgesetzt (Meldung, 10054 im Text, nächster Versuch +3600, 10 Min. später kein Abruf).
+4. UP-UPD-NETZ unverändert wie Bericht 1335 (Absturz nach früher Meldung -> alte Version zurück und gestartet, sonst Hinweis).
