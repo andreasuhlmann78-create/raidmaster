@@ -1,0 +1,39 @@
+AHSentinel 0.65.532 – AHS-DEP-QUELLE: Quelle der Einzahlung im alten AH "estimate" statt "blizzard" (Supervisor 03.12. 10:05: "Quelle blizzard im
+alten AH = Schätzung – eigener Punkt, einverstanden") – umgesetzt, zur Prüfung
+Zeit 16:10 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+BEFUND (Code 0.65.531, Nachbau): A:ListingDeposit gab bei offenem AH für Waren die Quelle "blizzard" zurück, sobald AH.CalculateCommodityDeposit einen
+  Wert lieferte. Im alten AH (LegacyAH) ist das unsere eigene Schätzung (LegacyAH.EstimateDeposit: Händlerpreis × Faktor 0,15/0,30/0,60 bzw. gelernt;
+  in Forever die Formel über A:ListingDeposit). Wirkung (einzige Stelle, die die Quelle liest: API.lua API.Deposit): bei "blizzard" entfiel die Prüfung
+  "Händlerpreis bekannt" -> für eine Ware OHNE Händlerpreis in Forever lieferte API.Deposit die Mindest-Einzahlung (Nachbau: 20 Stück, 20 Auktionen à
+  1 -> 2'000 Kupfer) statt nil ("unbekannt", wie im Kommentar von API.Deposit vorgesehen). Beträge selbst: unverändert richtig.
+LÖSUNG (nur AHAnalyzerPro.lua A:ListingDeposit, eine Zeile): Quelle = "estimate", wenn A.AH_LEGACY oder AH.DepositIsEstimate vorhanden (nur LegacyAH),
+  sonst wie bisher "blizzard" (neues AH, Wert des Servers). Beträge unverändert; API.Deposit behandelt "estimate" wie "formula".
+  Wirkung auf GEBUCHTE Werte: keine – alle übrigen Aufrufer (Seller 1226/1854/1863, Learn 501, A:ExpectedDepositLoss, AHAnalyzerPro 2691/2736) lesen
+  nur den Betrag (erster Rückgabewert), nicht die Quelle (grep, Liste vollständig).
+DIFF AHAnalyzerPro.lua (0.65.531 -> 0.65.532), vollständig:
+    21c21
+    < A.version = "0.65.531"
+    ---
+    > A.version = "0.65.532"
+    4348c4348,4351
+    <         if ok and type(dep) == "number" and dep >= 0 then return dep * auctions, "blizzard" end
+    ---
+    >         -- AHS-DEP-QUELLE (…Kommentar 3 Zeilen…)
+    >         if ok and type(dep) == "number" and dep >= 0 then return dep * auctions, ((self.AH_LEGACY or AH.DepositIsEstimate) and "estimate" or "blizzard") end
+BELEGE:
+  - NEU s473_dep_quelle (Forever + altes AH, 11 Prüfungen): a) 3 Waren × 2/8/24 Std.: Beträge = Formel (unabhängig nachgerechnet: Händlerpreis × Menge ×
+    5 % je 2 Std., mind. 1s), Quelle 9× estimate, 0× blizzard; b) Ware ohne Händlerpreis: ListingDeposit 100 (estimate), API.Deposit nil; mit
+    Händlerpreis API.Deposit = Formel je Auktion × Auktionen (2'000 = 20 × 100); c) AH zu: "formula". 0.65.532 PASS 11/11; Gegenprobe 0.65.531 FAIL 3
+    (Quelle blizzard, API.Deposit ohne Händlerpreis 2'000 statt nil).
+  - NEU s473b_dep_quelle_neu (neues AH): Quelle weiter "blizzard" (156 für 2589, 20 Stück, 24 Std.) – 531 und 532 PASS.
+  - Gebühren-/Verkaufs-/Einstell-Szenarien VOLLSTÄNDIGE Ausgabe 0.65.531 = 0.65.532: s33_forever_fee, s400, s465, s47_deposit_measure, s2_sell_commodity,
+    s2_sell_items, s13_repost, s13_sell_fast, s52, s65, s207, s334, s395, s396, s441, s443; s466 nur die Quelle in der Werte-Zeile ("(blizzard)" ->
+    "(estimate)", alle Beträge gleich); s289 nur Zähler gelesener Globale.
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert; diff -rq gegen 0.65.531: nur AHAnalyzerPro.lua,
+  toc, CHANGELOG. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.531 = 0.65.532.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 718, FEHLGESCHLAGEN 0 (716 + s473 + s473b; SHAPE-Meldung nur s459_a, gewollt).
+   addon_check: AHSentinel-0.65.532.zip: OK
+   md5 AHSentinel-0.65.532.zip: aabdc983d47221ec61d09e87b60ad0e4
+NÄCHSTE: 0.65.533 AHS-BUY-QUAL2 (Wettlauf buy-qual/buy-final), dann 0.65.534 UI_Watcher Untertitel 440 -> 425 (Freigabe Nutzer 16:03), dann L1 Zähler.
