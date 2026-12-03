@@ -1,0 +1,43 @@
+LevelPilot 3.13.36 – Bericht an die Prüf-Sitzung: LP-GEF99 (HOCH, Bild Nutzer 28.11. 16:56)
+Stand 03.12.2026 05:48 · umgesetzt, zur Prüfung
+Zip: announce/levelpilot__levelpilot-3.13.36.LevelPilot.zip (md5 902f38668c3a52b3c16814550bd3ca5f, 2 875 850 Bytes)
+
+1. Ursache belegt: "Gegner bis Stufe 99"
+- Einzige Quelle für 99: Danger.lua D.TOWN = 99 ("Ort der anderen Fraktion (Wachen): Sperrgebiet für jedes Level"). Zwei Wege dahin:
+  (a) D:PathDanger -> D.PlaceHit: Strecke führt durch einen Ort aus D.BuildPlaces (Häufung ortsfester NPCs nur der anderen Fraktion);
+  (b) D:Build: Zelle mit Wache der anderen Fraktion (Elite/Boss oder ab Stufe 45) bekommt D.TOWN.
+  Planner.lua PlanPath übernahm den höchsten Wert als plan.danger.level, PlanText schrieb ihn als "Gegner bis Stufe %d". Kein NPC im
+  Datenpaket hat Stufe 99 – es ist der Platzhalter für Ort/Wachen.
+- Nachbau mit echten Daten (Krieger 30 Horde, Ziel Barnil Stonepot / Willkommen im Dschungel, Schlingendorntal 35,7 / 10,5): Wege von
+  Norden (Dämmerwald, Westfall) treffen den Ort im Schlingendorntal bei 38, 3 (7 NPCs, Radius 52 yd = Rebellenlager, Allianz) ->
+  alt "Gegner bis Stufe 99". Wege von Grom'gol / Beutebucht treffen ihn nicht (echte Stufen 35/45). Genauer Startpunkt des Bilds ist
+  nicht bekannt (keine Position im Upload) – dass es dieser Ort war, ist Verdacht, zu messen; die Ursache 99 = D.TOWN ist belegt.
+- Behebung: D:PathDanger liefert zusätzlich (5.) das höchste echte Mob-Level ohne D.TOWN und (6.) den getroffenen Ort; die ersten 4
+  Rückgaben bleiben gleich (Wegsuche Planner.lua:1693, virtuelle Reise Virtual.lua:362 unverändert). PlanPath merkt bei D.TOWN
+  danger.town, danger.map (Ort, sonst Geo:ZoneAt) und danger.mob (nur wenn >= Grenze). Neuer Text P.DangerText:
+  "Vorsicht: Weg durch einen Ort der anderen Fraktion (Wachen) – <Zone> <x>, <y>" (ohne bekannte Zone ohne Zusatz),
+  dazu bei echten Mobs ab Grenze eine zweite Zeile "Vorsicht: Gegner bis Stufe <echt> auf dem Weg". Ohne Ort: Text wie bisher.
+  Nachbau neu: "Vorsicht: Weg durch einen Ort der anderen Fraktion (Wachen) – <Zone> 38, 3".
+
+2. Dieselbe Ansicht geprüft
+- "15:31" für "6.0 km laufen": stimmt. LP:FormatDist rechnet Yards in Meter (× 0,9144): 6.0 km = ca. 6 520 Yards; Tempo zu Fuss
+  P.TRAVEL.run = 7 Yards/s (Grundtempo des Spiels) -> 6 520 / 7 = 931 s = 15:31. 6,4 ist m/s, nicht Yards/s (6,4 m/s = 7 yd/s).
+- "Zone: noch nicht gemessen": gewollt seit 3.13.8 LP-B2 (Session.lua Se:ZoneETA) – sobald in der Zone Annahmen/Abgaben anstehen,
+  zählen dafür 30 s Vorgabe ohne Messung, darum keine Zeitangabe. Kein Fehler.
+- Hinweis (nicht geändert, Vorschlag NIEDRIG): "Gegner bis Stufe N" enthält den Elite-Zuschlag (D.ELITE_BONUS = 2, Danger.lua MobLevel);
+  ein Elite der Stufe 63 erscheint als 65 (im Nachbau Westfall-Weg gesehen). Soll die Anzeige die echte Stufe mit "Elite" zeigen?
+
+3. Test
+- Neue Prüfung T405 (Bereich J), Nachbau ganze Routine: "Ort mit Zone, ohne 99 true · Ort + Mobs 36 zweite Zeile true · Gegenprobe
+  Stufe 40 wie bisher true · echter Ort (Welt 0, 23 NPCs): Stufe 99, Ort true, Mobs 5 · daneben: Stufe 0, Ort false · Strecke daneben
+  ohne Ort true". T322 (bisherige Gefahren-Prüfung) unverändert OK.
+- Sprachen: 2 neue Schlüssel in allen 9 Sprachen (esMX fällt auf esES zurück). CHANGELOG EN/DE.
+
+Prüfungen vor dem Push
+- Nachbau ganze Routine (Priester 10, Daten 28.11.): ALLE TESTS OK, längstes Bild 30,6 ms, über 40 ms 0, gesperrte Abgabe nur T353.
+  T261 im Nachbau 830 ms (3.13.35: 804; Streuung zwischen Läufen 702–1057, Änderung berührt die Einlog-Zeit nicht messbar).
+- addon_check: OK. Gemeinsame Dateien GoldSentinel*.lua mit cmp gleich shared/.
+- Offline-Routine (run_offline.py, diese Zip): 40 Läufe, 40 ohne FEHLER.
+
+LP-DL1 3.13.35: noch nicht – beim Ingametest 01.12. war LP-GEF99 (HOCH) offen. Nach Annahme von 3.13.36 und Ingametest ohne HOCH.
+Nächster Punkt: LP-TAKT-16 (T352 42,1 ms zuerst).

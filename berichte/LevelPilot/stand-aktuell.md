@@ -1,30 +1,31 @@
 # LevelPilot – Stand der Sitzung
 
-## Stand 28.11.2026 11:10 · Version 3.13.35 (angenommen 11:05, Code) · download/: 3.13.34 (geprüft) · PAUSE bis Mo 30.11./Di 1.12.
+## Stand 03.12.2026 05:48 · Version 3.13.36 (veröffentlicht, Discord; Prüfung offen) · download/: 3.13.34
 
 ## Gerade in Arbeit
-- PAUSE (Entscheid 11:07): keine neue Version, keine Ingametests, bis Montag/Dienstag nicht weiterarbeiten.
-- Nichts angefangen. 3.13.35 = T261: LP:Throttle plante je Ereignis doppelt (62 + 29 Nachholen in 60 s); neu LP:Coalesce, 3 s.
-  Nachbau Ereignis-Sturm: 94 -> 29 Neuplanungen. T404. Bericht 10:47. LP-DL1: download/ = 3.13.34.
+- Nichts angefangen. 3.13.36 = LP-GEF99 HOCH: "Stufe 99" = D.TOWN (Ort/Wachen der anderen Fraktion), jetzt als Ort mit Zone + echte
+  Mob-Stufe eigene Zeile. T405. Bericht 05:48. Pause (28.11.) ist vorbei; 3.13.35 Ingametest 01.12.: 340 OK, T261 im Spiel 905 ms.
 
-## Nächste Schritte (Reihenfolge)
-1. Ingametest 3.13.35 (kalt): T261 < 1000? (Erwartung 600–700, Verdacht, zu messen); Zeile "Neuplanung angestossen von".
-2. LP-T261-REST NIEDRIG: start 338 ms (Wegnetz, Gefahrenkarte), backup 159 ms – Nachbau 804, Ziel < 800 mit Reserve.
-3. Die 2 eigenen ganzen Bilder > 40 ms mit Schritt nennen; LP-TAKT-16 NIEDRIG (T352 zuerst); LP-TAKT-ZU1 MITTEL.
-4. Protokoll-Hinweise: "Planung bis 2314 ms", Abort-Stapel 05:08, "Sicherung 39,1 MB".
-5. Startwegnetz mit Haralds Zonen (Entscheid 05:35): Zonen von B ins Werkzeug, Route 1–60 ALT/NEU, dann EINE Version.
-6. MITTEL Grundregeln-Übergang; NIEDRIG LP-UI-AC1, Planner.lua:784; "Wo war ich?" offen.
+## Nächste Schritte (Reihenfolge, Supervisor 01.12./03.12.)
+1. LP-TAKT-16 MITTEL: T352 42,1 ms (Ziel <= 40) zuerst, dann T21 31, T30/T291 24, T270/T292 23 … in Portionen <= 16 ms.
+2. Die 4 eigenen ganzen Bilder > 40 ms (Ingametest 01.12.: 116, davon Spiel 112) mit Schritt nennen.
+3. LP-T261-REST NIEDRIG (Nachbau 804–830; start 345, backup 159).
+4. LP-SPEI1 NIEDRIG ("Lua gesamt max ?", "SPEICHER … ?" – messen oder weglassen).
+5. LP-AUFF1 NIEDRIG (SYNC-Zeilen nicht als neue Auffälligkeit, keine Chat-Aufforderung).
+6. Sicherung 42,7 MB erklären; Startwegnetz mit Haralds Zonen (Entscheid 28.11. 05:35); Grundregeln-Übergang; LP-UI-AC1.
+7. LP-DL1 3.13.35/36: nach Annahme und Ingametest ohne offenes HOCH.
 
 ## Offen beim Nutzer
-- Ingametest 3.13.35 kalt: /lp testroutine kalt, /reload, 60 s warten, /lp testroutine alles, danach /reload.
+- Ingametest 3.13.36 (normal reicht): Reiseplan zeigt keine 99 mehr; /lp testroutine alles.
 - Frage: "Wo war ich?" beim Einloggen – bleiben oder ab Werk aus?
+- Frage (Bericht 05:48): Gegner-Stufe mit Elite-Zuschlag +2 anzeigen oder echte Stufe + "Elite"?
 
 ## Entscheide des Nutzers seit letztem Stand
-- 28.11. 11:07: "wir machen mit LP Montag oder Dienstag weiter" – LevelPilot pausiert.
+- 28.11. 11:07: Pause bis Montag/Dienstag (vorbei).
 
 ## Wichtig zu wissen
-- Uploads: goldsentinel-daten origin/sicherung, aktuell/<Rechner>/forever/konto-5cb3d536/LevelPilot.lua.gz (PC DESKTOP-NVITMSE, Laptop AUSPLUSLAPTOP).
-  Upload 10:34: /home/claude/lpdaten-2811c. Nachbau: m2e.sh (Daten 2811a). Ereignis-Sturm: ev261.lua (EVGAP, EV). Route 1–60: r3.lua MAXL=60.
-- LP:Throttle ruft sofort + nach Wartezeit immer (doppelt) – für 23 Nutzer unverändert; Neuplanung nutzt LP:Coalesce.
-- Einlog-Messung: "×" = Portionen; "Starts je Auftrag" = Läufe. Im Nachbau laufen Aufträge am Stück (Jobs.sync), T261 dort ohne Ereignis-Sturm.
-- Wegdaten: seed_bauen.py zählt nur src "selbst", keine Doppelten; Probebau seedprobe2/Wege.lua (9 Zonen).
+- Uploads: goldsentinel-daten origin/sicherung, aktuell/<Rechner>/forever/konto-5cb3d536/LevelPilot.lua.gz; 03.12.: /home/claude/lpdaten-0312.
+- Nachbau: m2e.sh (Daten 2811a), ev261.lua (Ereignis-Sturm), gef99.lua (Krieger 30, Wege nach Nesingwary). Route 1–60: r3.lua MAXL=60.
+- LP:Throttle ruft doppelt – für 23 Nutzer unverändert; Neuplanung nutzt LP:Coalesce (3 s).
+- D.TOWN = 99 ist ein Platzhalter (Ort/Wachen), nie als Stufe anzeigen. PathDanger: 5. Rückgabe echtes Mob-Level, 6. Ort.
+- Einlog-Messung: "×" = Portionen; Nachbau läuft Aufträge am Stück (Jobs.sync).
