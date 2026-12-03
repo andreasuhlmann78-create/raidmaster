@@ -10125,3 +10125,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (2) BÜNDELN: sehr kleine Änderungen (eine Zahl, ein Text, ein Kommentar, ein Test ohne Code-Änderung) in die nächste Version mit, statt eigene Version
       mit eigenem FULL. Ausnahmen: HOCH-Befunde und Freigaben, die ausdrücklich "eigene Version" verlangen (z. B. SN-Dateien) – die bleiben einzeln.
   Gilt sofort für (2); (1) als eigene Version mit den Belegen, danach für alle weiteren.
+>>> AUFTRAG AHS-FREMD-MAX (HOCH, Entscheid Nutzer 03.12. 19:35 "AHledger-Daten bis zum Maximum einbinden") – im Rahmen der festen Grenzen.
+  GRENZEN (unverändert, nicht verhandelbar ohne neuen Entscheid): eigener Scan = Hauptquelle (19:33); Sniper/Wächter/Kaufen/Einstellen entscheiden im
+  Moment des Klicks NIE allein aus AHledger (A:GetMarketValue bleibt eigene Daten); AHledger > 24 Std. alt in keiner Rechnung; kein Verlauf/Archiv aus
+  AHledger (nichts in history/PD7/Charts/Ledger); Nennung "Prices from AHledger (ahledger.com)" + Alter sichtbar; Absatz ins Gehirn erst nach L2–L4.
+  Bald kommt die Tabelle stündlich 24/7 (UP-FREMD-ZENTRAL) – Daten sind dann fast immer < 1 Std. alt.
+  SCHRITT 1 (zuerst, eigener Bericht, KEINE Version nötig): BESTANDSAUFNAHME + PLAN in berichte/AHSentinel/<Zeit>-fremd-max-plan.txt:
+    (a) jede heutige Stelle, die AHledger liest (Datei:Zeile, was, welches Feld: minBuyout/median/menge/absatzTag/med7/med30/tief30/hoch30);
+    (b) jede Stelle, die AHledger NICHT nutzt, aber könnte – mit Nutzen für den Spieler (Gold, Sicherheit, Zeit) und Einstufung "erlaubt" / "nur als
+        Warnung" / "verboten (Grenze …)". Mindestens prüfen: Sicherheitsnetz Sniper/Wächter/Einkauf (WARNUNG, wenn eigener Marktwert stark von AHledger
+        abweicht – Teil-Scan, Lockangebot, Stapelpreis; ob eine BREMSE (Kauf zurückhalten, nie auslösen) erlaubt sein soll -> als Frage an den Nutzer);
+        Einstell-Vorschlag ohne frischen eigenen Scan; Items ohne eigenen Scan; Scan-Plausibilität (Teil-Scan-Erkennung); Heute tun / Empfehlungen /
+        Einkaufslisten; Tooltip med7/med30/tief30/hoch30; Markt-Reiter; Berufe/Crafting-Kosten (ProfessionSentinel über API?); Entzauberwert;
+        Gehirn (Prior/Startwert nach L2); Preis-Sicherungen (priceGuard).
+    (c) Reihenfolge nach Nutzen, je Punkt Aufwand, betroffene Dateien (SN-Dateien markieren – brauchen Freigabe), Testidee.
+  SCHRITT 2: nach Rückmeldung Supervisor/Entscheid Nutzer stufenweise umsetzen (je Punkt eine Version oder gebündelt nach FULL-PAR1-Regel).
