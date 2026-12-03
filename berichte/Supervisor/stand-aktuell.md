@@ -15,6 +15,7 @@
 4. RaidMaster offen: UP-UPD-NETZ erledigt in 2.3.35; Feldbelege 502->base_tree und erste echte Teilung ausstehend.
 
 ## Offen beim Nutzer
+- 04.12. ab ca. 06:15 Laptop (Swisscom-Hotspot): Uploader-Fenster zeigen – übernimmt er die geteilte Tabelle oder holt er selbst über DoH? (Feldbeleg DoH am Laptop fehlt noch). PC 18:16 übernommen, 502->base_tree belegt.
 - PC zu Hause: Uploader starten (2.3.32 -> 2.3.36), Bild vom Fenster (AHledger-Weg), danach /reload, Tooltip "Marktwert (AHledger, …)".
 - Offizier 2 (Rechner 1, 2.3.30, letzte Lieferung 30.11.): Uploader läuft nicht, obwohl er heute spielte – starten lassen.
 - Spieltests 04.12.: Einkauf Rüstung ab Grün (0.65.530), 3 Vollscans in EINER Sitzung (LECK1 b), "Item #…" nach Login, Einzahlung beim Einstellen.
