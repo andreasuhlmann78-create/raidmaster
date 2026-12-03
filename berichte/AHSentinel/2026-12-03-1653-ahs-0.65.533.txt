@@ -1,0 +1,51 @@
+AHSentinel 0.65.533 – AHS-BUY-QUAL2 (Folgepunkt Supervisor 14:24, MITTEL): Wettlauf buy-qual gegen buy-final – Zeile ging verloren; jetzt nimmt
+buy-final die in der Suche nachträglich eingeordneten Zeilen wieder auf (Freigabe 06:20 – nur Buy.lua, Kauflogik nicht berührt) – umgesetzt, zur Prüfung
+Zeit 16:53 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+VERDACHT BELEGT (Nachbau, Code 0.65.532): altes AH, 200 Live-Angebote + 1 Item, dessen Seltenheit der Client erst nach dem letzten Lesen kennt. Genau die
+  Reihenfolge des Befunds erzwungen (Einordnen in dem Moment, in dem buy-final in die Warteschlange kommt – live ist gelesen, Liste noch nicht ersetzt):
+  beim Abschluss offen = ja, dazwischen eingeordnet = 1, nach dem Ende in der Liste 0× (Item fehlt bis zur nächsten Suche). Mit 0.65.533: 1×.
+LÖSUNG (nur Buy.lua):
+  - B.qualDone = {} je Suche (zusammen mit qualPending in B:Search zurückgesetzt).
+  - B:ResolveQualityPending: jede eingeordnete Zeile der aktuellen Suche zusätzlich in qualDone[itemID].
+  - buy-final: nach dem Bilden der neuen Liste (live bzw. Merge aus Scan + live) die Zeilen aus qualDone dazu, die noch nicht drin sind (Menge der
+    itemIDs, A:Pause je 500 Zeilen), nur für dieselbe Suche (s.q == lastQuery); danach erneut "self.search ~= s"-Prüfung.
+DIFF Buy.lua (0.65.532 -> 0.65.533), vollständig:
+    344a345
+    >     self.qualDone = {}                    -- AHS-BUY-QUAL2: in dieser Suche nachträglich eingeordnete Zeilen
+    560a562,563
+    >                         -- AHS-BUY-QUAL2: merken - ersetzt buy-final danach die Liste (Merge aus Scan + live), kommt die Zeile dort wieder dazu
+    >                         if e.q == self.lastQuery then self.qualDone = self.qualDone or {}; self.qualDone[id] = r end
+    975a979,991
+    >             -- AHS-BUY-QUAL2 (Supervisor 14:24, Wettlauf buy-qual gegen buy-final): Zeilen, die buy-qual in dieser Suche eingeordnet hat, NACHDEM
+    >             -- live gelesen war (Seltenheit beim Lesen noch unbekannt -> nicht in live), fehlten nach dem Ersetzen der Liste. Jetzt dazu, ohne doppelte.
+    >             if self.qualDone and next(self.qualDone) and s.q == self.lastQuery then
+    >                 local have = {}
+    >                 for i, x in ipairs(results) do
+    >                     if x.itemID then have[x.itemID] = true end
+    >                     if i % 500 == 0 then A:Pause() end
+    >                 end
+    >                 for id, r in pairs(self.qualDone) do
+    >                     if not have[id] then results[#results + 1] = r; have[id] = true end
+    >                 end
+    >                 if self.search ~= s then return end
+    >             end
+BELEGE:
+  - NEU s474_buy_qual2_wettlauf (11 Prüfungen): Nachbau greift (offen beim Abschluss, 1 dazwischen eingeordnet), Item genau 1× in der Liste, alle 200
+    Live-Zeilen da; b) neue Suche (nur blau): keine grüne Zeile aus Suche 1. 0.65.533 PASS 11/11; Gegenprobe 0.65.532 FAIL 1 (Item 0×).
+  - Kauf-/Einkauf-Szenarien VOLLSTÄNDIGE Ausgabe 0.65.532 = 0.65.533: s10_buy_tab, s10_buy_commodity, s10_buy_item, s10_buy_legacy_pages, s10_buy_priority,
+    s11_buy_switch_fast, s11_buy_instant_snapshot, s12_bid_deals_legacy, s13_ilvl_filter, s73_buy_gone, s208, s352, s353, s355, s358, s397, s469;
+    s467 nur Zeitzeile (B:Search 1,9/2,0 ms); s472 nur Messwerte (längster Schritt 2,5/3,0 ms; Sortierung in einer Aufgabe 2×/1× – schwankt auch
+    zwischen zwei Läufen derselben Version: 0.65.533 zweimal gemessen 2× und 1×).
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Seller.lua unverändert; diff -rq gegen 0.65.532: nur Buy.lua, AHAnalyzerPro.lua
+  (Version), toc, CHANGELOG. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.532 = 0.65.533.
+EINORDNUNG HINWEIS DepositIsEstimate (Abnahme 0.65.532, NIEDRIG): gewollt so – Lesart "im alten AH nie Server-Wert". Auch mit gelerntem Faktor ist
+  der Betrag unsere Rechnung (Händlerpreis × gelernter Faktor), braucht also einen bekannten Händlerpreis – genau das prüft API.Deposit bei
+  "estimate". Seller/UI_Sell rufen DepositIsEstimate auf, weil sie dem Spieler "geschätzt" vs. "gemessen" ANZEIGEN; die Quelle von A:ListingDeposit
+  sagt nur "Server-Wert oder eigene Rechnung". Kommentar wird in der nächsten Version mit AHAnalyzerPro.lua-Änderung ergänzt (keine eigene Version
+  nur für einen Kommentar).
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 719, FEHLGESCHLAGEN 0 (718 + s474; SHAPE-Meldung nur s459_a, gewollt).
+   addon_check: AHSentinel-0.65.533.zip: OK
+   md5 AHSentinel-0.65.533.zip: ae227914b1e45c495ab0e0f9a8e1c9ef
+NÄCHSTE (Entscheid Nutzer 16:03): 0.65.534 UI_Watcher.lua nur Untertitel 440 -> 425 + Text-Überdeckung in T750 an; dann 0.65.535 L1 Zähler im Addon.
