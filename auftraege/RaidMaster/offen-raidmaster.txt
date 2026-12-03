@@ -1418,3 +1418,18 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> AUFTRAG UP-FREMD-ZENTRAL (HOCH, Entscheid des Nutzers 03.12. 19:28) – AHledger-Tabelle zentral und stündlich 24/7 ins private Daten-Repo.
+  Weg: GitHub Actions im PRIVATEN Daten-Repo (nie im öffentlichen raidmaster), Zeitplan stündlich (cron, Minute nicht :00 – z. B. :17, GitHub verschiebt
+  :00 oft), dazu workflow_dispatch zum Testen. Der Job holt https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu mit demselben User-Agent wie der
+  Uploader (App + Version), If-None-Match aus dem letzten fremd.json, beachtet Retry-After/429/503 (dann bis nicht_vor nichts) und schreibt bei 200 die
+  Tabelle in den Zweig "ahledger" im SELBEN Format wie 2.3.35/2.3.36 (ahledger.txt + fremd.json, EIN Commit ohne Vorgänger, force) – von = "zentral".
+  Bei 304: nur geholt/abruf im Vermerk erneuern (Tabelle bleibt). Gleiche Prüfungen wie im Uploader (parse_table: Kopf, Markt, Zeit, Anzahl, Felder) –
+  ungültige Antwort wird NICHT geteilt. Kein Schlüssel nötig; Schreiben über GITHUB_TOKEN mit contents: write nur für dieses Repo.
+  Uploader (neue Version): ruft AHledger NICHT mehr selbst, solange die zentrale Tabelle < 2 Std. alt ist; erst darüber greift das heutige Teilen/Selbstholen
+  (Reserve, inkl. DoH). Zeile: "Fremdpreise: zentrale Tabelle (Stand …) übernommen".
+  Bedingungen AHledger (entscheide.md 02.12. 17:27) Pflicht: insgesamt ≤ 1 Abruf/Std./Markt -> Uploader-Reserve darf den zentralen Abruf nicht verdoppeln
+  (Vermerk abruf beachten); nur neueste Tabelle, kein Verlauf (auch keine Artefakte/Logs mit der Tabelle in Actions!); Nennung/Alter im Spiel wie bisher.
+  Belege im Bericht: (a) ein manueller Lauf (workflow_dispatch) aus GitHub: HTTP-Status, Grösse, Items – zeigt, ob AHledger Abrufe aus GitHub durchlässt;
+  (b) Kopf des Zweigs ohne Vorgänger nach 3 Läufen; (c) Actions-Minuten je Lauf und hochgerechnet je Monat (Grenze privates Repo beachten);
+  (d) Uploader-Test: zentrale Tabelle frisch -> kein eigener Abruf; zentral 3 Std. alt -> Reserve greift, höchstens 1 Abruf/Std.; Gegenprobe 2.3.36.
+  Keine Workflow-Logs mit Tabelleninhalt; keine Spielernamen/Rechnernamen.
