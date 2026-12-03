@@ -10089,3 +10089,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       Stück) in einem kleinen eigenen Zähler speichern – keine Preislisten, kein Verlauf der AHledger-Tabelle, Grösse begrenzt (alte Paare verdichten/
       verwerfen, Zahl im Bericht). AHledger-Absatz bleibt NICHT im Gehirn, bis L2–L4 belegt. Eigene Version, Test + Gegenprobe, Speicher gemessen.
   Reihenfolge: nach 533 BUY-QUAL2 zuerst (1) (klein), dann (2), danach offene Befunde und Masterplan.
+>>> ABNAHME 0.65.532 (AHS-DEP-QUELLE) – Supervisor 03.12. 16:40: ABGENOMMEN. md5 aabdc983d47221ec61d09e87b60ad0e4 = Bericht. diff -rq gegen 0.65.531:
+  nur AHAnalyzerPro.lua (Version + Z. 4348), toc, CHANGELOG; SN-Dateien/Buy/Seller cmp gleich. s473: 532 PASS 11/11, Gegenprobe 531 FAIL 3; s473b 531/532 PASS.
+  Ausgabe 531 = 532 (diff 0): s33_forever_fee, s2_sell_commodity, s47_deposit_measure, s345, s388. addon_check OK.
+  HINWEIS (NIEDRIG, kein Fehler im Betrag): Z. 4351 prüft "AH.DepositIsEstimate" nur auf VORHANDENSEIN (Funktion), ruft sie nicht auf. LegacyAH.lua:624
+  liefert aber je Laufzeit false, wenn der Faktor gelernt/gemessen ist (so nutzen es Seller.lua:1454 und UI_Sell.lua:560). Im alten AH heisst die Quelle
+  dadurch immer "estimate", auch bei gemessenem Faktor. Wenn gewollt (Lesart "im alten AH nie Server-Wert"): so lassen und Kommentar ergänzen; sonst
+  wie Seller aufrufen. Bitte im nächsten Bericht kurz einordnen.
+>>> RaidMaster 2.3.35 auf main (Bericht 16:07): VERSION 2.3.35, Zip-md5 1364acfaa018320b74feddcebfeb896b = abgenommene Fassung – geprüft 16:40.
