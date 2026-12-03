@@ -1,24 +1,26 @@
-# Stand 03.12.2026 18:20 · Version 0.65.535 veröffentlicht (AHS-GEHIRN-LEDGER L1 Zähler, zur Prüfung); 0.65.523–0.65.534 abgenommen
+# Stand 03.12.2026 19:31 · Version 0.65.536 veröffentlicht (AHS-POST-HINW1, zur Prüfung); 0.65.523–0.65.535 abgenommen
 
 ## Gerade in Arbeit
-- 0.65.536 AHS-POST-HINW1: UI_Sell.lua – rote Zeile "Verkauf mit Verlust: Gewinn erwartet −X (Einstand Y aus dem Lager)" immer, wenn
-  Se:ExpectedProfit < 0 und die Einkaufs-Zeile (Se:Suggest lossF) nicht schon steht; Texte in 10 Sprachdateien (+ esMX). Seller.lua unverändert.
-  Code im Arbeitsordner, Test scratchpad/s476.lua. Einstand-Quelle belegt: Books:Position (Lager-Posten der Figur, Durchschnitt der Zugänge).
+- AHS-FULL-PAR1 (Entscheid Nutzer 19:15): FULL teilen – Funktion parallel (je Einheit eigene Kopie/SIM_TMP), Zeit danach allein.
+  Einteilung vorbereitet: /tmp/claude-0/par/klass.py (123 von 499 Zeit; Kriterien Uhr, ms-Grenze, Bild/Schritt, LANGSAM/Takt, Speicher je Bild,
+  Testroutine/Sniper-Test, messende Hilfsfunktionen). Einheiten mit gemeinsamen SIM_TMP-Dateien zusammen (Paare _a/_b/_c, sync, s4_lists, s457).
+  Umgebung: 2 Kerne -> Messung 1 und 2 parallele Läufe, Entscheid offen.
+- Gebündelt (Regel 2): AHS-PL-HANDOK im Arbeitsordner (Pruefliste.lua, Shape plMess), Test scratchpad/s477.lua.
 
-## Nächste Schritte (Reihenfolge, Entscheide Nutzer 15:59/16:03; durcharbeiten bis 04.12. 06:15)
-1. 0.65.536 POST-HINW1.
-2. Hand-OK über gemessenem FEHLER in der Prüfliste sichtbar (Pruefliste.lua, nicht die gemeinsame GoldSentinelPruefliste.lua).
-3. Rest-NIEDRIG aus offen-ahsentinel.txt; danach Masterplan umsetzen (je Punkt eine Version).
+## Nächste Schritte (Reihenfolge; durcharbeiten bis 04.12. 06:15)
+1. PAR1 + PL-HANDOK (eine Version, Belege a–d).
+2. L2 (Hinweis Abnahme 535: Paare nur innerhalb einer Sitzung – Paare/Tag belegen, ggf. Vorschlag).
+3. Rest-NIEDRIG aus offen-ahsentinel.txt; Masterplan umsetzen.
 
 ## Offen beim Nutzer
-- Spieltests erst 04.12.: 3 Vollscans in EINER Sitzung (LECK1 b); Einkauf Rüstung ab Grün; Wächter-Untertitel; Verlust-Zeile beim Verkaufen.
+- Spieltests 04.12.: 3 Vollscans in EINER Sitzung (LECK1 b); Einkauf Rüstung ab Grün; Wächter-Untertitel; Verlust-Zeile beim Verkaufen.
+- PAR1: 1 oder 2 parallele Läufe bei 2 Kernen (Zahlen im nächsten Bericht).
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen.
+- 19:15: Testläufe beschleunigen, beides umsetzen (FULL teilen; kleine Änderungen bündeln, sofort).
 
 ## Wichtig zu wissen
-- FULL allein; vor dem FULL alle Tests nach geänderten Texten/Abläufen durchsuchen; Text-Überdeckung in T750 an (12 Sprachen).
-- Stop-Hook verlangt Commit/Push: neue Tests während eines FULL auf Branch ahs-tests-vorab legen, nie unfertig auf main; vor pub.sh zurück auf main
-  (checkout main, pull, merge --ff-only ahs-tests-vorab).
-- s468 prüft die Eimer-Zusage; s264 selten rot (1/34 allein, Verdacht Speicherbereinigung, zu messen).
-- Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo. Arbeitsordner = 535 + POST-HINW1 -> pub.sh nur mit SRC=build.
+- FULL allein; vor dem FULL ALLE Szenarien suchen, die betroffene Felder lesen (535/536: Auswahl war zu eng – s3_ledger_buys fehlte).
+- Neue Tests während eines FULL auf Branch ahs-tests-vorab; vor pub.sh: checkout main, pull, merge --ff-only ahs-tests-vorab.
+- run_all.sh nie ändern, während ein FULL läuft (bash liest die Datei während des Laufs).
+- Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo. Arbeitsordner = 536 + PL-HANDOK -> pub.sh nur mit SRC=build.

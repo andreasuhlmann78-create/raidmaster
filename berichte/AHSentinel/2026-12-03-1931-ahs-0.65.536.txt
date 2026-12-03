@@ -1,0 +1,86 @@
+AHSentinel 0.65.536 – AHS-POST-HINW1 (MITTEL, Spieltest 0.65.521 03.12. 05:38): Verlust-Zeile immer, wenn "Gewinn erwartet" < 0 – gleiche Rechnung,
+Quelle des Einstands; nur UI_Sell.lua + Texte, Seller.lua unverändert (SN-SCHUTZ) – umgesetzt, zur Prüfung
+Zeit 19:31 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+BELEG URSACHE (Code 0.65.535 gelesen + Nachbau):
+  - Die rote Zeile "Verkauf zurzeit mit Verlust: Markt …, dein Mindestpreis …" kommt aus Seller.lua:800 (Se:Suggest -> lossF) und hängt am
+    Mindestpreis aus dem EINKAUF (Se:AutoFloor, "gekauft Ø"). "Gewinn erwartet" rechnet dagegen Se:ExpectedProfit = Erlös nach Gebühren −
+    erwartet verlorene Einstellgebühr − Lager-Einstand; der Einstand kommt aus Books:Position (Lager-Posten der Figur: Durchschnitt aller gebuchten
+    Zugänge – Einkauf, Herstellen, Post, Entzaubern). Ohne Einkaufspreis (Ahornsamenkorn im Spiel: Einstand 2s aus dem Lager) -> kein lossF -> keine
+    Zeile, obwohl "Gewinn erwartet −23c". Nachbau s476 auf 0.65.535: Gewinn erwartet −24g87s, Hinweis nur "Vorschlag … − 1c" (keine Verlust-Zeile).
+LÖSUNG (UI_Sell.lua, im Block der Hinweise nach dem lossF-Hinweis): ist final (= dieselbe Zahl wie die Zeile "Gewinn erwartet") < 0 und steht die
+  Einkaufs-Zeile nicht schon da -> rote Zeile Rang 1 "Verkauf mit Verlust: Gewinn erwartet −X (Einstand Y aus dem Lager)" bzw. ohne Einstand
+  "Verkauf mit Verlust: Gewinn erwartet −X". Nur Hinweis (Entscheid 02.12. 11:30), nichts gesperrt, Einstellen unverändert. Wortlaut beim Einkauf
+  (Leinenstoff, "dein Mindestpreis 42") bleibt wie entschieden. Texte: enUS (Locale.lua), frFR, esES, esMX, itIT, ptBR, ruRU, koKR, zhCN, zhTW.
+DIFF UI_Sell.lua (0.65.535 -> 0.65.536), vollständig:
+    649a650,663
+    >         -- AHS-POST-HINW1 (Spieltest 03.12. 05:38, MITTEL): "Gewinn erwartet" < 0 zeigte nur dann eine rote Verlust-Zeile, wenn ein EINKAUFSPREIS
+    >         -- bekannt war (Se:Suggest lossF, "gekauft Ø") - nicht beim Einstand aus dem Lager (Herstellen, Post, alter Bestand). Jetzt eine Regel mit
+    >         -- DERSELBEN Rechnung wie die Zeile "Gewinn erwartet" (final, stockCost aus Se:ExpectedProfit): ist sie negativ und steht die Einkaufs-Zeile
+    >         -- nicht schon da -> rote Zeile mit Betrag und Quelle des Einstands. Nur Hinweis (Entscheid 02.12. 11:30), nichts gesperrt.
+    >         -- ebenso die Zeile "Unter deinem Einkaufspreis (Ø …) – Verlust" weiter unten (gleiche Bedingung wie dort) - sonst zwei Verlust-Zeilen im
+    >         -- Hinweisfeld (2 Zeilen) und die genauere Einkaufs-Zeile fiele heraus (s3_ledger_buys)
+    >         local avgB = A.Ledger and A.Ledger:AverageBuyPrice(id, 30)
+    >         local lossShown = (okS and lossF and unit and unit < lossF) or (avgB and postQty > 0 and math.floor(net / postQty) < avgB)
+    >         if final < 0 and not lossShown then
+    >             local minus = "−" .. A:FormatMoney(-final)
+    >             local txt = (stockCost or 0) > 0 and string.format(L["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"], minus, A:FormatMoney(stockCost))
+    >                 or string.format(L["Verkauf mit Verlust: Gewinn erwartet %s"], minus)
+    >             add(1, "|cffff5544" .. txt .. "|r")
+    >         end
+TEXTE (je Sprachdatei 2 Zeilen neu, diff -u gekürzt):
+    Locale.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "Selling at a loss: expected profit %s (cost %s from stock)",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "Selling at a loss: expected profit %s",
+    Locale_frFR.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "Vente à perte : gain attendu %s (coût %s du stock)",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "Vente à perte : gain attendu %s",
+    Locale_esES.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "Venta con pérdida: ganancia esperada %s (coste %s del inventario)",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "Venta con pérdida: ganancia esperada %s",
+    Locale_esMX.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "Venta con pérdida: ganancia esperada %s (costo %s del inventario)",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "Venta con pérdida: ganancia esperada %s",
+    Locale_itIT.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "Vendita in perdita: guadagno previsto %s (costo %s dal magazzino)",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "Vendita in perdita: guadagno previsto %s",
+    Locale_ptBR.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "Venda com prejuízo: lucro esperado %s (custo %s do estoque)",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "Venda com prejuízo: lucro esperado %s",
+    Locale_ruRU.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "Продажа в убыток: ожидаемая прибыль %s (себестоимость %s со склада)",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "Продажа в убыток: ожидаемая прибыль %s",
+    Locale_koKR.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "손실 판매: 예상 이익 %s (재고 원가 %s)",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "손실 판매: 예상 이익 %s",
+    Locale_zhCN.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "亏本出售：预期利润 %s（库存成本 %s）",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "亏本出售：预期利润 %s",
+    Locale_zhTW.lua:
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s (Einstand %s aus dem Lager)"] = "虧本出售：預期利潤 %s（庫存成本 %s）",
+      >     ["Verkauf mit Verlust: Gewinn erwartet %s"] = "虧本出售：預期利潤 %s",
+BELEGE:
+  - NEU s476_post_hinw1_verlust_lager (10 Prüfungen): a) Einstand aus dem Lager, kein Einkauf -> Zeile mit DERSELBEN Zahl wie "Gewinn erwartet" und
+    dem Einstand; b) Gewinn ≥ 0 -> keine Zeile; c) negativ ohne Einstand -> Zeile ohne Einstand; d) Einkaufs-Fall -> die bisherige Zeile, keine zweite;
+    f) Ø Einkaufspreis aus der Buchhaltung über dem Erlös je Stück -> Zeile "Unter deinem Einkaufspreis …" bleibt, keine zweite; e) beide Texte in allen 10 anderen Sprachen übersetzt. 0.65.536 PASS 10/10 in ALLEN 11 Sprachen mit echter Textbreite (UI_REAL=1; deDE, enUS, frFR, esES,
+    esMX, itIT, ptBR, ruRU, koKR, zhCN, zhTW – im FULL als Schleife); Gegenprobe 0.65.535 FAIL 3 (a, c, e).
+    Hinweisfeld: misst jede Zeile (warnMeasure) und zeigt nur, was ganz passt, Rest über "mehr" – nichts wird abgeschnitten.
+  - Verkaufen-/Einstellen-Szenarien VOLLSTÄNDIGE Ausgabe 0.65.535 = 0.65.536 (diff 0): s2_sell_commodity, s2_sell_items, s13_repost, s13_sell_fast,
+    s13_vendor_sell, s14_sell_chance, s52, s65, s207, s334, s395, s396, s441, s443, s400, s33_forever_fee, s399_en_keine_deutschen_reste.
+  - s404 (T750, Text-Überdeckung an) in 12 Sprachen: 0 Befunde.
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert; diff -rq gegen 0.65.535: nur UI_Sell.lua, 10 Sprachdateien,
+  AHAnalyzerPro.lua (Version), toc, CHANGELOG. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.535 = 0.65.536.
+VERLAUF (ehrlich): FULL Lauf 1 rot – s3_ledger_buys "Warnung: unter Einkaufspreis". Ursache: die bestehende Zeile "Unter deinem Einkaufspreis (Ø … der
+  letzten 30 Tage) – Verlust" (Rang 1, weiter unten) fiel aus dem zweizeiligen Hinweisfeld, weil meine neue Zeile (auch Rang 1, früher eingereiht) den
+  Platz nahm – doppelte Verlust-Info. Meine Szenario-Auswahl vor dem FULL war zu eng (s3_ledger_buys fehlte). Behoben: die neue Zeile entfällt auch,
+  wenn die Einkaufspreis-Zeile gilt (gleiche Bedingung); Test-Teil f ergänzt; danach ALLE Szenarien, die das Hinweisfeld lesen (grep "warning",
+  "Verlust": s12, s23, s2_vendor_warning, s373, s374, s395, s395b, s396, s3_ledger_buys, s3_ledger_cancel, s440, s441, s443, s47, s89, s95, s97) und die
+  13 Verkaufen-Szenarien erneut: alle PASS, Ausgabe 0.65.535 = 0.65.536 (diff 0). s476 in 11 Sprachen PASS 10/10. FULL Lauf 2 neu, allein.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN (Lauf 2): BESTANDEN 731, FEHLGESCHLAGEN 0 (720 + s476 deDE + s476 in 10 weiteren Sprachen; SHAPE-Meldung nur
+   s459_a, gewollt).
+   addon_check: AHSentinel-0.65.536.zip: OK
+   md5 AHSentinel-0.65.536.zip: 919b17551f7e68cee7fc9b88c784ffec
+NÄCHSTE: AHS-FULL-PAR1 (Entscheid Nutzer 19:15; eigene Version mit Belegen a–d) – mit gebündelt (Regel (2)) AHS-PL-HANDOK (OK von Hand über
+  gemessenem FEHLER sichtbar, Pruefliste.lua). Hinweis zu PAR1: diese Umgebung hat 2 Kerne – "nproc − 1" = 1 paralleler Lauf (kein Gewinn); Messung
+  mit 1 und 2 parallelen Läufen folgt im Bericht zur Entscheidung.
