@@ -1470,3 +1470,15 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
       Warengruppe -> in UP-AUSWERTUNG1 "anteil"/Korrektur je Gruppe (nicht je Item) mitrechnen, Mindestdaten nennen.
   (5) Bau erst nach Testlauf (Nutzer 04.12.) und Abnahme 2.3.37. Anleitung geprüft: ok; Zusatz: Testlauf erst starten, wenn der letzte Abruf eines
       Uploaders > 1 Std. her ist (sonst Ergebnis "aktuell/wartet") – in der Anleitung ergänzen.
+>>> ERWEITERUNG UP-AUSWERTUNG1 (Entscheid des Nutzers 03.12. 20:10 "analysieren, sobald die Daten da sind – 24/7 und 365"):
+  - Takt: nach JEDEM neuen Datenstand – stündlicher AHledger-Abruf (UP-FREMD-ZENTRAL) und jede neue eigene Scan-Lieferung im Daten-Repo (main,
+    aktuell/*/forever/*/AHSentinel.lua.gz; Trigger: Job prüft stündlich, ob ein neuer Scan da ist). Dauerhaft, ohne Handarbeit.
+  - Inhalt MINDESTENS wie die Untersuchung des Supervisors 03.12. 21:00 (Skripte zur Orientierung: Daten aus markets["Alle|Horde"].data[id].history
+    letzter Eintrag = eigener Scan p/q/t, fullScan.sold = eigene Absatzmessung "rate;pairs;first;last;…"; AHledger-Feldfolge laut fremd.py):
+    (a) Abdeckung (gemeinsam / nur AHledger / nur eigen); (b) Preis eigen p vs. AHledger minBuyout (gleiche Grösse!) und eigener 7-/30-Tage-Median vs.
+    med7/med30 – Median-Verhältnis, Anteil ±10/±25 %, Faktor > 2, alle und Top-300 nach Umsatz; Zeitabstand der beiden Stände angeben;
+    (c) Absatz AHledger ÷ eigen (≥ 3 Paare, ≥ 3 Tage) gesamt und je Mengenklasse (<20, 20–100, 100–1000, >1000) und je Warengruppe, sobald verfügbar;
+    (d) Anteil Items mit AHledger-Absatz/Tag > angebotene Menge (1×, 2×, 5×); (e) grösste Ausreisser (Liste, nur IDs/Zahlen);
+    (f) Verlauf dieser Kennzahlen über die Zeit (wird die Lücke kleiner/grösser?) – aus dem privaten Verlauf.
+  - Ablage: privat im Daten-Repo (z. B. Zweig "ahledger" Ordner auswertung/: bericht-<Datum>.md täglich + kennzahlen.json laufend). Nie öffentlich.
+  - Der Supervisor liest die Ergebnisse bei seinen Runden und meldet Auffälliges dem Nutzer.
