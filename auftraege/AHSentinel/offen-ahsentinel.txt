@@ -10194,3 +10194,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (Entscheid 19:33: Kauf/Sniper/Wächter/Einstellen nie aus AHledger); Trennung Ln:LimitsShown (Anzeige) / Ln:Limits (Käufe, unverändert) so bauen,
   mit Test, der Zugriffe aus Kauf-Wegen zählt (= 0). Reihenfolge 10 so. Abschalten von learn:factor/forecast-eval nur bei Prüfstein gleich gut UND schneller.
   Gruppenbegriff: Fc:Group – Abbildungstabelle beim Bau an RaidMaster liefern (gleicher Test auf beiden Seiten).
+>>> ABNAHME 0.65.537 (AHS-FULL-PAR1 + AHS-PL-HANDOK) – Supervisor 03.12. 21:35: ABGENOMMEN. md5 92b247b05ddafee7c96674897ca7c659 = Bericht. diff -rq gegen 0.65.536:
+  Pruefliste.lua, AHAnalyzerPro.lua (Version, Shape plMess), toc, CHANGELOG; SN-Dateien, Buy/UI_Buy, Seller, GoldSentinelPruefliste.lua (gemeinsam) cmp gleich.
+  s477: 537 PASS 12/12, Gegenprobe 536 FAIL 4. Ausgabe 536 = 537: s433, s434, s345, s388. addon_check OK. (0.65.536 ist seit 19:55 abgenommen.)
+  FULL-PAR1: Belege (a)–(d) vollständig und schlüssig – 732/732 gleiche Namen/Reihenfolge/Ergebnisse, Abweichungen nur zeitabhängige Aufzählungen in 3
+  Zeit-Szenarien (auch seriell schwankend), unbekannter Name = Zeit, Gegenprobe gefunden. ENTSCHEID SUPERVISOR: PAR=2 auf 2 Kernen ERLAUBT (Zeit-Gruppe
+  läuft danach allein, also keine Messung betroffen) – als Standard in run_par.sh (Kommentar mit Begründung). Ab jetzt run_par.sh für jeden FULL.
+  Hinweis: Gewinn −23 % (38,5 -> 29,6 Min.), 80 % der Dauer ist die Zeit-Gruppe (124 Szenarien). Nächste Stufe (NIEDRIG, Vorschlag im nächsten Bericht):
+  Zeit-Szenarien prüfen, die nur wegen eines Textes ("81 ms" im Prüftext) drin sind (Fehltreffer) – sauber auszeichnen statt per grep raten.
