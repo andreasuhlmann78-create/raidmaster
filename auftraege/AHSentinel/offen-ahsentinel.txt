@@ -10010,3 +10010,19 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   bitte bestätigen, dass ein Fehler dort zu "fertig ohne Scan-Zeilen" führt. (c) Neues Szenario: Merge wirft einen Fehler -> Suche endet innerhalb des
   Limits, B:Blocks() falsch, Sniper läuft weiter; Gegenprobe 0.65.526 FAIL. Nur Buy.lua (Freigabe 06:20 deckt "Laden/Aufbereiten/Anzeigen" – das Ende
   der Suche gehört dazu; Kauflogik weiter nicht anfassen). Eigene Version.
+>>> ABNAHME 0.65.527 (AHS-ITEMQ1-B) – Supervisor 03.12. 11:40: ABGENOMMEN. md5 3907aa68276f1ca8d8f6ba489ef4e631 = Bericht. diff -rq gegen 0.65.526: nur
+  AHAnalyzerPro.lua, Forecast.lua, toc, CHANGELOG; Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller cmp gleich. Diff gelesen: vier Stellen (RecordPrice 1800,
+  IsCommodityItem 3557, GetVendorPrice 3806, 4399) + Fc:Group – gedrosselt verhält sich jede wie "Item noch nicht geladen" (bestehender Weg, nichts Neues
+  gemerkt; IsCommodityItem speichert dann nichts im Zwischenspeicher – gelesen). s468: 527 PASS 5/5, Gegenprobe 526 FAIL. Ausgabe 526 = 527 (diff 0):
+  s345, s360, s366, s381, s388, s466, s1_vendor_price; s467 nur die Zeitzeile (2,2 -> 1,7 ms). addon_check OK.
+  Hinweis (NIEDRIG, Spieltest): neue Items zeigen nach dem Login etwas länger "Item #…" – im Spiel beobachten, ob das irgendwo stört (Einkauf/Verkauf-Namen).
+
+>>> RÜCKMELDUNG AHS-VS-LECK1 (Zwischenbericht 10:40) – Supervisor 03.12. 11:40: Auswertung nachvollziehbar, Vorschlag angenommen:
+  (a) VOLLSCAN-2X/SK1-h vergleicht nur Scans DERSELBEN Sitzung, 1. Scan nach dem Laden = Aufbau (Zeile sagt das) – eigene Version, mit Test und Gegenprobe.
+  (c) T459 nennt eigenen Zuwachs (GetAddOnMemoryUsage) getrennt vom ganzen Lua-Speicher – gleiche Version erlaubt.
+  (b) Messung im Spiel: geht an den Nutzer (3 Vollscans in EINER Sitzung, Prüfliste offen).
+  ZUSÄTZLICH (MITTEL): eine 8 Tage alte Messzeile (25.11.) wurde am 03.12. als aktuelles Ergebnis angezeigt – das ist selbst ein Fehler. Stelle finden
+  (Prüfliste/TR-ALLES "nachgeholt"), Alter/Zeit immer mitzeigen oder alte Werte nicht als neue Messung ausgeben. Test mit altem Eintrag.
+
+>>> AHS-GEHIRN-LEDGER L1 (Bericht 10:41): Datenlage zu dünn (1 Scan-Paar) – richtig, daraus keine Regel. Die Wahl "verdichteter Zähler je Item" vs.
+  "Messscans im Spiel" ist ein Entscheid des Nutzers – liegt beim Nutzer (Supervisor fragt). Bis dahin AHledger-Absatz NICHT ins Gehirn.
