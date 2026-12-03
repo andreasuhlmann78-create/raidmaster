@@ -1,6 +1,8 @@
-# Stand 03.12.2026 10:40 · Version 0.65.526 veröffentlicht (AHS-BUY-LANG1, zur Prüfung); 0.65.523–0.65.525 abgenommen
+# Stand 03.12.2026 10:45 · Version 0.65.526 veröffentlicht; 0.65.527 (AHS-ITEMQ1-B) im FULL
 
 ## Gerade in Arbeit
+- 0.65.527 AHS-ITEMQ1-B: Ursache der "3485 Item-Antworten" belegt (Vollscan fragte über A:IsCommodityItem jedes unbekannte Item ohne Drossel:
+  7'569 im Nachbau; dazu Fc:Group, RecordPrice, GetVendorPrice). Alle vier über A:ItemInfoAllowed; s468 neu (527 PASS, 526 FAIL). FULL allein läuft.
 - AHS-VS-LECK1: Zwischenbericht abgelegt (Nachbau Spieldaten: Scan 3 +389 KB; Spiel 05:34/05:49 = verschiedene Sitzungen; "bereinigt"-Zeile
   = alter Wert vom 25.11.). Vorschlag (a)–(c) wartet auf Rückmeldung.
 - Antwort Einzahlungs-Buchungen abgelegt (keine Buchung durch den Kreis verfälscht; 303 alte 1s-Buchungen 05.–16.11. = alte Mindestgebühr).
