@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 16:54 | "Ich will, dass du von jetzt an dies überwachst" – Uploader aller Rechner (Nutzer + Offiziere) und das Teilen der AHledger-Tabelle | Supervisor prüft bei jeder Runde stand.json im Daten-Repo (Version, letzte Lieferung, Update, fremd_status/weg) und den Zweig "ahledger" (Stand, Holer, ohne Vorgänger) und meldet dem Nutzer Auffälliges (Rechner ohne Lieferung > 24 Std. trotz Spiel, Update gescheitert, AHledger-Fehler, Tabelle > 2 Std. alt). Keine Spielernamen ins Repo. |
 | 16:47 | Swisscom-DNS leitet api.ahledger.com um: "Uploader umgeht es" (nicht Swisscom melden) | Auftrag UP-FREMD-DOH an RaidMaster: NUR für api.ahledger.com, nur wenn der Abruf abbricht und der System-DNS keine Cloudflare-Adresse liefert -> Adresse über DNS-over-HTTPS holen und mit richtigem Namen (SNI/Zertifikat geprüft) verbinden. Alles andere bleibt beim System-DNS. Bedingungen AHledger unverändert. |
 | 16:03 | AHS-GEHIRN-LEDGER L1 Messweg: "Zähler im Addon" | AHS sammelt je Vollscan-Paar verdichtete Zahlen je Item (Minuten, weg, kurz, verkauft) in einem kleinen eigenen Zähler – keine Preislisten, kein Archiv; Auswertung erst, wenn genug Paare; AHledger-Absatz bleibt bis L4 draussen. |
 | 16:03 | Freigabe UI_Watcher.lua: NUR die Breite des Untertitels 440 -> 425 px | Sonst nichts in UI_Watcher/Watcher; Wächter-Tests Ausgabe vorher = nachher, eigene Version. |

@@ -1,31 +1,32 @@
 # Stand Supervisor (Prüf-Sitzung)
 
-## Stand 03.12.2026 11:37 · AHS 0.65.527 abgenommen (CF = 0.65.486) · LP 3.13.36 abgenommen · Uploader 2.3.32 (main), 2.3.33 abgenommen
+## Stand 03.12.2026 16:54 · AHS 0.65.532 abgenommen (CF = 0.65.486) · Uploader 2.3.36 angenommen (main 2.3.35, ff ausstehend) · LP 3.13.36
 
 ## Gerade in Arbeit
-- Arbeitsblock AHS bis 12:00 (Entscheid 04:45) beendet; AHS-FULL 0.65.528 (AHS-BUY-LANG2 Zeitlimit) läuft noch -> Prüfung, sobald veröffentlicht.
-- Wecker-Runden (send_later) beendet; letzte Runde 11:33.
+- AHS arbeitet durch bis 04.12. 06:15 (Entscheid 15:59). Erwartet: 0.65.533 BUY-QUAL2, 0.65.534 UI_Watcher 440->425 (NUR diese Zahl), dann L1-Zähler.
+- Wecker send_later alle 30 Min.; letzte Runde ca. 06:15 -> stand neu + Zusammenfassung an den Nutzer.
+- NEU (Entscheid 16:54): Uploader aller Rechner + AHledger-Teilen überwachen – jede Runde `python3 /home/claude/rechner_stand.py`
+  (liest stand.json + Zweig "ahledger" im Daten-Repo; nur Rechner-Nr., keine Namen). Auffälliges dem Nutzer melden.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.528 AHS-BUY-LANG2 prüfen: nur Buy.lua (Ende der Suche), Kauflogik unberührt, s469 Gegenprobe 526/527, Kauf-/SN-Tests Ausgabe gleich.
-2. AHS-VS-LECK1 Version (a)+(c) und alte Messzeile 25.11. als neu angezeigt (MITTEL) prüfen.
-3. AHS-DEP-REK Folge: Ledger bucht bei AUCTION_POSTED die Vorhersage statt der Messung, Plausibilitätsgrenze 10× – Zählung mit Spieldaten abwarten.
-4. RaidMaster: UP-FREMD-URLERR (Diagnose-Bat am PC), UP-422-GROSS.
-5. Offen AHS: POST-HINW1, Hand-OK über gemessenem FEHLER sichtbar machen; 0.66.0 erst nach Spieltests.
+1. Jede Runde: AHS-Versionen prüfen (md5, diff, SN-cmp, Test + Gegenprobe, Ausgabe gleich, addon_check), Uploader-Überwachung.
+2. Uploader 2.3.36 auf main bestätigen (md5 66bfcd80…), dann im Feld: PC (heute Abend) Zeile "über öffentlichen Namensdienst abgerufen".
+3. AHS: BUY-QUAL2, UI_Watcher-Zahl, L1-Zähler, offene Befunde (POST-HINW1, Hand-OK sichtbar), danach Masterplan.
+4. RaidMaster offen: UP-UPD-NETZ erledigt in 2.3.35; Feldbelege 502->base_tree und erste echte Teilung ausstehend.
 
 ## Offen beim Nutzer
-- Fremdpreise-Diagnose.bat am PC (Uploader URLError bei AHledger).
-- Freigabe UI_Watcher.lua 440 -> 425 px (Untertitel Wächter 11 px überdeckt).
-- Entscheid GEHIRN-LEDGER L1: verdichteter Zähler je Item im Addon ODER Messscans im Spiel.
-- Spieltests: Einkaufsliste Rüstung ab Grün (Ruckeln), 3 Vollscans in EINER Sitzung (Speicher), AHledger-Tooltip, Preisvorschlag unter 20c.
+- PC zu Hause: Uploader starten (2.3.32 -> 2.3.36), Bild vom Fenster (AHledger-Weg), danach /reload, Tooltip "Marktwert (AHledger, …)".
+- Offizier 2 (Rechner 1, 2.3.30, letzte Lieferung 30.11.): Uploader läuft nicht, obwohl er heute spielte – starten lassen.
+- Spieltests 04.12.: Einkauf Rüstung ab Grün (0.65.530), 3 Vollscans in EINER Sitzung (LECK1 b), "Item #…" nach Login, Einzahlung beim Einstellen.
 
 ## Entscheide des Nutzers seit letztem Stand (alle in shared/wissen/entscheide.md)
-- 03.12. 06:40 "ich bin weg … schau das ahs arbeitet" -> Wecker-Runden bis 12:00.
-- 03.12. 06:20 Freigabe Buy.lua eng (nur Laden/Aufbereiten/Anzeigen der Einkaufsliste, AHS-BUY-LANG1).
-- 03.12. 06:16 Eigene Speichermessung nur für Prüfliste/Test (AHS-VS-MESS2).
+- 16:54 Uploader aller Rechner + AHledger-Teilen überwachen.
+- 16:47 Swisscom-Umleitung von api.ahledger.com im Uploader umgehen (DoH nur für AHledger, Zertifikat geprüft) -> 2.3.36.
+- 16:03 Freigabe UI_Watcher NUR 440->425; L1-Messweg "Zähler im Addon".
+- 15:59 AHS durcharbeiten bis 04.12. 06:15. 15:38 AHledger-Tabelle gildenweit teilen (keine Mail an AHledger). 15:20 Teilen PC/Laptop.
 
 ## Wichtig zu wissen
-- Heute abgenommen: 0.65.522 (T359), 523 (TR-SB1), 524 (VS-MESS2/ITEMQ1/ROT1/ROT2/LOG1), 525 (DEP-REK: Einzahlung 18s statt 1s),
-  526 (BUY-LANG1, mit Befund BUY-LANG2), 527 (ITEMQ1-B: Item-Anfragen im Vollscan 7'569 -> 224 im Nachbau).
-- VS-LECK1: im Nachbau kein wachsendes Leck (Scan 3 +389 KB); Spielwerte verglichen verschiedene Sitzungen.
-- GEHIRN-LEDGER L1: nur 1 Scan-Paar in den Daten – keine Regel möglich; AHledger-Absatz bleibt draussen.
+- Laptop-Netzprobleme heute: (1) Router liess GitHub nicht durch (bis 15:06), (2) Swisscom-DNS leitet api.ahledger.com auf 195.186.4.216/217 um
+  (Reset); über Cloudflare 162.159.140.98 sofort 200 OK – belegt mit curl am Laptop.
+- Rechner-Zuordnung nur über Nummern (stand.json-Reihenfolge): 0 Laptop, 2 PC, 3 Offizier 1, 1 Offizier 2 (Zuordnung über Online-Zeiten, Verdacht).
+- Heute abgenommen: AHS 0.65.522–0.65.532; Uploader 2.3.33–2.3.36. Befunde: BUY-QUAL2 (Wettlauf), DepositIsEstimate-Hinweis (NIEDRIG).
