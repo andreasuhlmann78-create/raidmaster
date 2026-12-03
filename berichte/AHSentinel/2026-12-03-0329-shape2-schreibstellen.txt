@@ -1,0 +1,340 @@
+AHS-SHAPE2 b) Schreibstellen je Formfeld (statisch, 0.65.521). Spalten: Feld, erwarteter Typ, Anzahl erkannte Schreibstellen, Typen der rechten Seite (? = Ausdruck, einzeln durchgesehen).
+Felder mit 0 Stellen: Tabellen-Aufbau/andere Variable – abgedeckt durch SHAPE_CHECK im Gesamtlauf.
+
+accountId                          string   Schreibstellen   1 {'?': 1} 
+activity                           table    Schreibstellen   1 {'?': 1} 
+activity.crafts                    table    Schreibstellen   1 {'?': 1} 
+activity.days                      table    Schreibstellen   1 {'?': 1} 
+activity.lastPred                  table    Schreibstellen   0 {} 
+activity.lastSeen                  number   Schreibstellen   0 {} 
+activity.logins                    table    Schreibstellen   0 {} 
+activity.raidHintDay               number   Schreibstellen   0 {} 
+activity.rhythmLog                 table    Schreibstellen   0 {} 
+bids                               table    Schreibstellen   1 {'?': 1} 
+books                              table    Schreibstellen   1 {'?': 1} 
+books.a7                           table    Schreibstellen   0 {} 
+books.cb                           table    Schreibstellen   1 {'?': 1} 
+books.deyFrom                      number   Schreibstellen   0 {} 
+books.diffDay                      number   Schreibstellen   0 {} 
+books.flow                         table    Schreibstellen   0 {} 
+books.flowStart                    table    Schreibstellen   0 {} 
+books.gold                         table    Schreibstellen   1 {'?': 1} 
+books.inboxSnap                    table    Schreibstellen   0 {} 
+books.log                          table    Schreibstellen   1 {'?': 1} 
+books.mailSeen                     table    Schreibstellen   0 {} 
+books.oldUsed                      table    Schreibstellen   0 {} 
+books.opened                       table    Schreibstellen   1 {'?': 1} 
+books.ownEq                        table    Schreibstellen   0 {} 
+books.removedL1b                   table    Schreibstellen   0 {} 
+books.repairBHAUS                  table    Schreibstellen   0 {} 
+books.repairBHAUS3                 table    Schreibstellen   0 {} 
+books.repairBHAUS3Info             table    Schreibstellen   0 {} 
+books.repairBHAUSInfo              table    Schreibstellen   0 {} 
+books.repairLog                    table    Schreibstellen   0 {} 
+books.repairedAB8                  boolean  Schreibstellen   0 {} 
+books.repairedAB8b                 boolean  Schreibstellen   0 {} 
+books.repairedBHAUS                boolean  Schreibstellen   0 {} 
+books.repairedBHAUS2               boolean  Schreibstellen   0 {} 
+books.repairedBHAUS3               boolean  Schreibstellen   0 {} 
+books.repairedL1                   boolean  Schreibstellen   0 {} 
+books.repairedL1b                  boolean  Schreibstellen   0 {} 
+books.repairedL1c                  boolean  Schreibstellen   0 {} 
+books.seenSold                     table    Schreibstellen   1 {'?': 1} 
+books.since                        number   Schreibstellen   1 {'number': 1} 
+books.undoNP1411                   boolean  Schreibstellen   0 {} 
+books.undoTB1381                   boolean  Schreibstellen   0 {} 
+books.v                            number   Schreibstellen   0 {} 
+buyFavorites                       table    Schreibstellen   1 {'?': 1} 
+buyouts                            table    Schreibstellen   1 {'?': 1} 
+calFrom                            number   Schreibstellen   1 {'?': 1} 
+chains                             table    Schreibstellen   1 {'?': 1} 
+chars                              table    Schreibstellen   0 {} 
+compactLog                         table    Schreibstellen   1 {'table': 1} 
+compactLog.after                   number   Schreibstellen   0 {} 
+compactLog.before                  number   Schreibstellen   0 {} 
+compactLog.kb0                     number   Schreibstellen   0 {} 
+compactLog.kb1                     number   Schreibstellen   0 {} 
+compactLog.t                       number   Schreibstellen   0 {} 
+compactLog.v                       string   Schreibstellen   0 {} 
+core                               table    Schreibstellen   1 {'?': 1} 
+core.err                           table    Schreibstellen   0 {} 
+core.errA                          table    Schreibstellen   0 {} 
+core.errP                          table    Schreibstellen   1 {'?': 1} 
+core.locked                        table    Schreibstellen   1 {'?': 1} 
+core.ma1                           table    Schreibstellen   0 {} 
+core.recs                          table    Schreibstellen   0 {} 
+core.res                           table    Schreibstellen   0 {} 
+core.sde                           table    Schreibstellen   0 {} 
+core.snipeFix1                     number   Schreibstellen   1 {'nil': 1} 
+core.snipeFix2                     number   Schreibstellen   1 {'?': 1} 
+core.v                             number   Schreibstellen   0 {} 
+deBuys                             table    Schreibstellen   1 {'?': 1} 
+deCount                            table    Schreibstellen   1 {'?': 1} 
+deCount.counted                    number   Schreibstellen   0 {} 
+deCount.day                        number   Schreibstellen   0 {} 
+deCount.missed                     number   Schreibstellen   0 {} 
+deCount.since                      number   Schreibstellen   0 {} 
+deLog                              table    Schreibstellen   1 {'?': 1} 
+deMergeQueue                       table    Schreibstellen   1 {'number': 1} KONFLIKT
+deShared                           table    Schreibstellen   4 {'table': 2, '?': 2} 
+deStats                            table    Schreibstellen   4 {'?': 1, 'table': 3} 
+devSince                           table    Schreibstellen   1 {'table': 1} 
+devSince.t                         number   Schreibstellen   0 {} 
+diag                               table    Schreibstellen   1 {'table': 1} 
+diag.entries                       table    Schreibstellen   1 {'?': 1} 
+diag.keep                          table    Schreibstellen   0 {} 
+diag.sessions                      table    Schreibstellen   1 {'?': 1} 
+diagExport                         string   Schreibstellen   1 {'?': 1} 
+entwickler                         boolean  Schreibstellen   1 {'?': 1} 
+fixLog                             table    Schreibstellen   1 {'?': 1} 
+fixLog.L6                          table    Schreibstellen   0 {} 
+fixLog.PM1                         table    Schreibstellen   0 {} 
+fixLog.PM1c                        table    Schreibstellen   0 {} 
+fixLog.STAPEL                      table    Schreibstellen   0 {} 
+fixPM1c                            number   Schreibstellen   1 {'number': 1} 
+forecast                           table    Schreibstellen   1 {'?': 1} 
+forecast.dedupPD2                  boolean  Schreibstellen   1 {'boolean': 1} 
+forecast.dupMoved                  number   Schreibstellen   0 {} 
+forecast.dups                      table    Schreibstellen   0 {} 
+forecast.list                      table    Schreibstellen   1 {'?': 1} 
+forecast.m2                        table    Schreibstellen   0 {} 
+forecast.mail                      number   Schreibstellen   0 {} 
+forecast.v                         number   Schreibstellen   0 {} 
+forecast.vers                      table    Schreibstellen   0 {} 
+forecastHours                      table    Schreibstellen   1 {'table': 1} 
+forecastStats                      table    Schreibstellen   1 {'?': 1} 
+forecastStats.B                    table    Schreibstellen   0 {} 
+forecastStats.Bs                   table    Schreibstellen   0 {} 
+forecastStats.D                    table    Schreibstellen   0 {} 
+forecastStats.P                    table    Schreibstellen   0 {} 
+forecastStats.dropped              number   Schreibstellen   0 {} 
+forecastStats.v                    number   Schreibstellen   0 {} 
+fullScan                           table    Schreibstellen   1 {'?': 1} 
+fullScan.ladder                    table    Schreibstellen   0 {} 
+fullScan.lastCall                  number   Schreibstellen   0 {} 
+fullScan.lastGood                  number   Schreibstellen   0 {} 
+fullScan.lastGoodItems             number   Schreibstellen   0 {} 
+fullScan.m1b                       table    Schreibstellen   0 {} 
+fullScan.m1c                       table    Schreibstellen   0 {} 
+fullScan.m1d                       table    Schreibstellen   0 {} 
+fullScan.own                       table    Schreibstellen   0 {} 
+fullScan.sigs                      table    Schreibstellen   0 {} 
+fullScan.sold                      table    Schreibstellen   0 {} 
+fullScan.v                         number   Schreibstellen   0 {} 
+fullScan.vm                        table    Schreibstellen   0 {} 
+gsMarkt                            table    Schreibstellen   1 {'?': 1} 
+gsMarkt.export                     table    Schreibstellen   0 {} 
+gsMarkt.f                          table    Schreibstellen   0 {} 
+gsMarkt.v                          number   Schreibstellen   1 {'?': 1} 
+gsSync                             table    Schreibstellen   1 {'?': 1} 
+gsSync.book                        table    Schreibstellen   0 {} 
+gsTest                             table    Schreibstellen   1 {'table': 1} 
+gsTest.errors                      table    Schreibstellen   1 {'table': 1} 
+gsTest.lastFlush                   number   Schreibstellen   0 {} 
+gsTest.reports                     table    Schreibstellen   1 {'table': 1} 
+gsTest.share                       table    Schreibstellen   0 {} 
+guildBank                          table    Schreibstellen   1 {'?': 1} 
+homeRealm                          string   Schreibstellen   2 {'?': 2} 
+invoiceShared                      table    Schreibstellen   2 {'?': 1, 'nil': 1} 
+invoices                           table    Schreibstellen   1 {'?': 1} 
+kaufDoppeltFix                     table    Schreibstellen   0 {} 
+kaufDoppeltFix.amount              number   Schreibstellen   0 {} 
+kaufDoppeltFix.journal             number   Schreibstellen   0 {} 
+kaufDoppeltFix.journalBefore       number   Schreibstellen   0 {} 
+kaufDoppeltFix.ledger              number   Schreibstellen   0 {} 
+kaufDoppeltFix.ledgerBefore        number   Schreibstellen   0 {} 
+kaufDoppeltFix.t                   number   Schreibstellen   0 {} 
+kern                               table    Schreibstellen   1 {'table': 1} 
+kern.c                             table    Schreibstellen   0 {} 
+kern.e                             table    Schreibstellen   1 {'?': 1} 
+kern.filled                        number   Schreibstellen   0 {} 
+kern.filledBuy2                    number   Schreibstellen   0 {} 
+kern.filledSell3                   number   Schreibstellen   0 {} 
+kern.first                         table    Schreibstellen   0 {} 
+kern.mktLen                        table    Schreibstellen   0 {} 
+kern.pruned                        number   Schreibstellen   0 {} 
+kern.sh                            table    Schreibstellen   0 {} 
+kern.since                         number   Schreibstellen   0 {} 
+kern.v                             number   Schreibstellen   0 {} 
+lastOwnScan                        table    Schreibstellen   3 {'table': 2, '?': 1} 
+lastOwnScan.data                   table    Schreibstellen   0 {} 
+lastOwnScan.t                      number   Schreibstellen   0 {} 
+lastScanTime                       number   Schreibstellen   3 {'number': 3} 
+learn                              table    Schreibstellen   1 {'?': 1} 
+learn.corr                         table    Schreibstellen   0 {} 
+learn.corrCases                    number   Schreibstellen   0 {} 
+learn.exploreN                     number   Schreibstellen   0 {} 
+learn.lastCorr                     number   Schreibstellen   0 {} 
+learn.rhythm                       table    Schreibstellen   0 {} 
+learn.shared                       table    Schreibstellen   0 {} 
+learn.sharedCases                  number   Schreibstellen   0 {} 
+learn.v                            number   Schreibstellen   0 {} 
+learn.warned                       table    Schreibstellen   0 {} 
+learn.x7Since                      number   Schreibstellen   0 {} 
+ledger                             table    Schreibstellen   0 {} 
+ledger.archive                     table    Schreibstellen   1 {'?': 1} 
+ledger.entries                     table    Schreibstellen   2 {'?': 2} 
+ledger.fixL1                       number   Schreibstellen   0 {} 
+ledger.fixL2                       number   Schreibstellen   0 {} 
+ledger.fixL3                       number   Schreibstellen   0 {} 
+ledger.fixL4                       number   Schreibstellen   0 {} 
+ledger.fixL5                       number   Schreibstellen   0 {} 
+ledger.fixL6                       number   Schreibstellen   0 {} 
+ledger.fixL7                       number   Schreibstellen   0 {} 
+ledger.fixPM1                      number   Schreibstellen   0 {} 
+ledger.period                      string   Schreibstellen   1 {'?': 1} 
+ledger.removed                     table    Schreibstellen   0 {} 
+ledger.seen                        table    Schreibstellen   1 {'?': 1} 
+ledger.stock                       table    Schreibstellen   0 {} 
+ledger.view                        string   Schreibstellen   1 {'?': 1} 
+lists                              table    Schreibstellen   0 {} 
+lists.items                        table    Schreibstellen   0 {} 
+lists.tolerance                    number   Schreibstellen   0 {} 
+ma4log                             table    Schreibstellen   1 {'?': 1} 
+mailRules                          table    Schreibstellen   1 {'?': 1} 
+marketData                         table    Schreibstellen   3 {'table': 1, '?': 2} 
+markets                            table    Schreibstellen   2 {'?': 2} 
+marketsMigrated                    boolean  Schreibstellen   1 {'boolean': 1} 
+marketsUnited                      table    Schreibstellen   2 {'?': 2} 
+minDeposit                         number   Schreibstellen   3 {'?': 2, 'number': 1} 
+names                              table    Schreibstellen   0 {} 
+namesSent                          table    Schreibstellen   0 {} 
+ownedEnds                          table    Schreibstellen   3 {'?': 3} 
+ownedLeft                          table    Schreibstellen   1 {'?': 1} 
+ownedSeenT                         number   Schreibstellen   1 {'?': 1} 
+pd7                                table    Schreibstellen   1 {'?': 1} 
+pd7.lastIn                         table    Schreibstellen   1 {'table': 1} 
+pd7.lastOut                        table    Schreibstellen   1 {'table': 1} 
+pd7.state                          string   Schreibstellen   2 {'string': 2} 
+pd7.t                              number   Schreibstellen   1 {'?': 1} 
+pd7.v                              string   Schreibstellen   0 {} 
+pruefliste                         table    Schreibstellen   1 {'table': 1} 
+pruefliste.p                       table    Schreibstellen   1 {'table': 1} 
+recipes                            table    Schreibstellen   2 {'table': 1, '?': 1} 
+repost                             table    Schreibstellen   1 {'?': 1} 
+saleObs                            table    Schreibstellen   1 {'?': 1} 
+saleObs.depPairs                   table    Schreibstellen   0 {} 
+saleObs.pending                    table    Schreibstellen   1 {'?': 1} 
+saleObs.res                        table    Schreibstellen   1 {'?': 1} 
+scanLog                            table    Schreibstellen   0 {} 
+selfcheck                          table    Schreibstellen   1 {'table': 1} 
+selfcheck.k                        table    Schreibstellen   0 {} 
+selfcheck.scans                    table    Schreibstellen   1 {'?': 1} 
+selfcheck.since                    number   Schreibstellen   0 {} 
+selfcheck.v                        number   Schreibstellen   0 {} 
+seller                             table    Schreibstellen   0 {} 
+seller.duration                    number   Schreibstellen   1 {'?': 1} 
+seller.items                       table    Schreibstellen   0 {} 
+seller.undercut                    string   Schreibstellen   0 {} 
+settings                           table    Schreibstellen   0 {} 
+settings.ahIntegration             boolean  Schreibstellen   2 {'boolean': 1, '?': 1} 
+settings.ahSize                    table    Schreibstellen   1 {'table': 1} 
+settings.alertSound                boolean  Schreibstellen   1 {'boolean': 1} 
+settings.chartEMA                  boolean  Schreibstellen   1 {'boolean': 1} 
+settings.cmdHint                   boolean  Schreibstellen   1 {'boolean': 1} 
+settings.cmdUse                    table    Schreibstellen   1 {'?': 1} 
+settings.craftPanel                boolean  Schreibstellen   1 {'boolean': 1} 
+settings.deWindowPos               table    Schreibstellen   2 {'nil': 1, 'table': 1} 
+settings.detachedWindow            boolean  Schreibstellen   1 {'boolean': 1} 
+settings.fastScan                  boolean  Schreibstellen   1 {'boolean': 1} 
+settings.helpSeen                  boolean  Schreibstellen   2 {'boolean': 1, '?': 1} 
+settings.lastSub                   table    Schreibstellen   3 {'nil': 1, '?': 2} 
+settings.lastSummaryDay            string   Schreibstellen   1 {'?': 1} 
+settings.lastTab                   string   Schreibstellen   2 {'?': 2} 
+settings.learnExplore              boolean  Schreibstellen   1 {'boolean': 1} 
+settings.mailButtons               boolean  Schreibstellen   1 {'boolean': 1} 
+settings.marketExpert              boolean  Schreibstellen   1 {'boolean': 1} 
+settings.minQuantityForTrends      number   Schreibstellen   0 {} 
+settings.minimapAngle              number   Schreibstellen   4 {'number': 1, '?': 2, 'nil': 1} 
+settings.moneyStyle                string   Schreibstellen   1 {'boolean': 1} KONFLIKT
+settings.nameLocale                string   Schreibstellen   5 {'string': 2, '?': 3} 
+settings.nameLocaleChosen          boolean  Schreibstellen   1 {'boolean': 1} 
+settings.openWithAH                boolean  Schreibstellen   1 {'boolean': 1} 
+settings.priceGuard                number   Schreibstellen   1 {'?': 1} 
+settings.psHintHidden              boolean  Schreibstellen   1 {'boolean': 1} 
+settings.scale                     number   Schreibstellen   1 {'?': 1} 
+settings.sniperFilters             boolean  Schreibstellen   2 {'boolean': 2} 
+settings.sniperSignal              boolean  Schreibstellen   1 {'boolean': 1} 
+settings.sniperSignalColor         string   Schreibstellen   1 {'?': 1} 
+settings.theme                     string   Schreibstellen   1 {'?': 1} 
+settings.tooltipChars              boolean  Schreibstellen   1 {'boolean': 1} 
+settings.tooltipChart              boolean  Schreibstellen   1 {'boolean': 1} 
+settings.tooltipChartDays          number   Schreibstellen   0 {} 
+settings.tooltipDE                 boolean  Schreibstellen   1 {'boolean': 1} 
+settings.tooltipDEDetail           boolean  Schreibstellen   1 {'nil': 1} 
+settings.tooltipDEMode             string   Schreibstellen   1 {'?': 1} 
+settings.tooltipInfo               boolean  Schreibstellen   1 {'boolean': 1} 
+settings.tooltipVendor             boolean  Schreibstellen   1 {'boolean': 1} 
+settings.uiLanguage                string   Schreibstellen   0 {} 
+settings.vendorButton              boolean  Schreibstellen   1 {'boolean': 1} 
+settings.vendorFlipMin             number   Schreibstellen   1 {'?': 1} 
+settings.vsBudget                  number   Schreibstellen   1 {'?': 1} 
+settings.windowPos                 table    Schreibstellen   5 {'nil': 3, 'table': 2} 
+settings.windowSize                table    Schreibstellen   3 {'nil': 2, 'table': 1} 
+sniper                             table    Schreibstellen   0 {} 
+sniper.armed                       boolean  Schreibstellen   4 {'boolean': 2, '?': 1, 'table': 1} KONFLIKT
+sniper.bargains                    table    Schreibstellen   0 {} 
+sniper.binds                       table    Schreibstellen   0 {} 
+sniper.fastSearch                  boolean  Schreibstellen   1 {'boolean': 1} 
+sniper.imported                    boolean  Schreibstellen   0 {} 
+sniper.instantBuy                  boolean  Schreibstellen   0 {} 
+sniper.interval                    number   Schreibstellen   3 {'number': 3} 
+sniper.lastBuySummary              table    Schreibstellen   1 {'table': 1} 
+sniper.lastSession                 table    Schreibstellen   0 {} 
+sniper.needsKey                    boolean  Schreibstellen   0 {} 
+sniper.stats                       table    Schreibstellen   0 {} 
+sniper.takt                        table    Schreibstellen   0 {} 
+sniper.targets                     table    Schreibstellen   1 {'?': 1} 
+stFixAt                            number   Schreibstellen   1 {'number': 1} 
+stackMem                           table    Schreibstellen   3 {'?': 3} 
+stackMemLog                        table    Schreibstellen   1 {'?': 1} 
+sync                               table    Schreibstellen   0 {} 
+sync.dev                           table    Schreibstellen   1 {'?': 1} 
+sync.enabled                       boolean  Schreibstellen   1 {'boolean': 1} 
+sync.lastReceived                  number   Schreibstellen   1 {'?': 1} 
+sync.lastScanTimeReceived          number   Schreibstellen   2 {'?': 2} 
+sync.peers                         table    Schreibstellen   0 {} 
+sync.received                      number   Schreibstellen   1 {'?': 1} 
+sync.recv                          table    Schreibstellen   1 {'?': 1} 
+tb1bBackup                         table    Schreibstellen   1 {'?': 1} 
+timing                             table    Schreibstellen   1 {'?': 1} 
+timing.cases                       table    Schreibstellen   0 {} 
+timing.items                       table    Schreibstellen   0 {} 
+timing.res                         table    Schreibstellen   1 {'?': 1} 
+timing.v                           number   Schreibstellen   0 {} 
+totalScans                         number   Schreibstellen   1 {'?': 1} 
+trPending                          table    Schreibstellen   0 {} 
+trPending.done                     table    Schreibstellen   0 {} 
+trPending.run                      number   Schreibstellen   0 {} 
+trPending.runFehler                number   Schreibstellen   0 {} 
+trPending.runNicht                 number   Schreibstellen   0 {} 
+trPending.steps                    table    Schreibstellen   0 {} 
+uiFindingsLast                     table    Schreibstellen   0 {} 
+uiFindingsLast.lines               table    Schreibstellen   0 {} 
+uiFindingsLast.state               string   Schreibstellen   0 {} 
+uiFindingsLast.t                   number   Schreibstellen   0 {} 
+uiFindingsLast.total               number   Schreibstellen   0 {} 
+uiFindingsLast.version             string   Schreibstellen   0 {} 
+v4log                              table    Schreibstellen   1 {'?': 1} 
+vendorBuy                          table    Schreibstellen   0 {} 
+vendorCost                         table    Schreibstellen   1 {'?': 1} 
+vendorPrices                       table    Schreibstellen   0 {} 
+vendorShared                       table    Schreibstellen   1 {'?': 1} 
+vsLastMeasure                      table    Schreibstellen   2 {'table': 2} 
+vsLastMeasure.gapMax               number   Schreibstellen   0 {} 
+vsLastMeasure.gcN                  number   Schreibstellen   0 {} 
+vsLastMeasure.memAfter             number   Schreibstellen   0 {} 
+vsLastMeasure.memBefore            number   Schreibstellen   0 {} 
+vsLastMeasure.memMax               number   Schreibstellen   0 {} 
+vsLastMeasure.t                    number   Schreibstellen   0 {} 
+watcher                            table    Schreibstellen   0 {} 
+watcher.binds                      table    Schreibstellen   2 {'table': 1, '?': 1} 
+watcher.budget                     number   Schreibstellen   0 {} 
+watcher.cats                       table    Schreibstellen   0 {} 
+watcher.enabled                    boolean  Schreibstellen   1 {'boolean': 1} 
+watcher.found                      number   Schreibstellen   0 {} 
+watcher.minValue                   number   Schreibstellen   0 {} 
+watcher.mode                       string   Schreibstellen   1 {'string': 1} 
+watcher.threshold                  number   Schreibstellen   0 {} 
+watchlist                          table    Schreibstellen   0 {} 
+Felder mit Konflikt: 3 von 336
