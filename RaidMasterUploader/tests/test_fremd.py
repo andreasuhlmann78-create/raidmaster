@@ -1,7 +1,7 @@
 """UP-FREMD1 (2.3.31): Fremdpreise von AHledger – Tests nach B4 des Auftrags, mit Gegenproben.
 
 Nachbau: AHledger-Antworten im Speicher (200/304/429/503/Netzfehler/kaputte Tabellen), AddOns-Ordner und AHSentinel.lua in einem
-Arbeitsordner, Uhr zum Einstellen (vor/nach der Frist).
+Arbeitsordner, Uhr zum Einstellen. Ab 2.3.32 (UP-FREMD1-C): keine Frist mehr, 8 Spalten, User-Agent "RaidMasterUploader/<V> (AHSentinel)".
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ sys.path.insert(0, HERE)
 import fremd  # noqa: E402
 import addons  # noqa: E402
 
-NOW = 1796600000            # 06.12.2026 – vor der Frist
+NOW = 1796600000            # 06.12.2026
 
 
 def table(rows, stand=NOW - 300, markt="forever/pvp/horde/eu", count=None):
@@ -89,9 +89,12 @@ class Base(unittest.TestCase):
             return f.read()
 
 
-class Frist(unittest.TestCase):
-    def test_frist_ist_10_12_mitternacht_zuerich(self):
-        self.assertEqual(fremd.FRIST, calendar.timegm((2026, 12, 9, 23, 0, 0)))
+class KeineFrist(unittest.TestCase):
+    def test_frist_entfernt(self):
+        # UP-FREMD1-C C1: AHledger hat die Nutzung erlaubt – keine Frist, kein "ablauf"/"abgelaufen" mehr
+        self.assertFalse(hasattr(fremd, "FRIST"))
+        self.assertNotIn("ablauf", fremd.lua_text(NOW, NOW, {}))
+        self.assertEqual(calendar.timegm((2026, 12, 9, 23, 0, 0)), 1796857200)   # alte Frist (2.3.31), für test_nach_alter_frist
 
 
 class Tabelle(unittest.TestCase):
@@ -126,10 +129,12 @@ class Ablauf(Base):
         self.assertEqual(self.f.tick(), "ok")
         txt = self.lua()
         self.assertIn('nennung = "Prices from AHledger (ahledger.com)"', txt)
-        self.assertIn(f"ablauf = {fremd.FRIST}", txt)
-        self.assertIn("[2589] = { 28, 30, 22760, 30656 },", txt)       # minBuyout, Median, Menge, Absatz/Tag
-        self.assertIn("[16072] = { 9499, 10000, 47, 0.4 },", txt)
-        self.assertIn("[999999] = { nil, 100, nil, nil },", txt)
+        self.assertNotIn("ablauf", txt)
+        self.assertIn('felder = { "minBuyout", "median", "menge", "absatzTag", "med7", "med30", "tief30", "hoch30" },', txt)
+        # minBuyout (F3), Median (F2), Menge (F4), Absatz/Tag (F9/10), med7 (F5), med30 (F6), tief30 (F7), hoch30 (F8)
+        self.assertIn("[2589] = { 28, 30, 22760, 30656, 29, 31, 20, 40 },", txt)
+        self.assertIn("[16072] = { 9499, 10000, 47, 0.4, nil, nil, nil, 12000 },", txt)
+        self.assertIn("[999999] = { nil, 100, nil, nil, nil, nil, nil, nil },", txt)
         toc = open(os.path.join(self.adir, fremd.ADDON, fremd.ADDON + ".toc"), encoding="utf-8").read()
         self.assertIn("## Interface: 11508", toc)
         self.assertTrue(toc.rstrip().endswith("Fremd.lua"))
@@ -140,8 +145,10 @@ class Ablauf(Base):
         self.assertTrue(st["zeile"].startswith("GSFREMD1|1|"))
         self.assertEqual(st["groesste"][0], [2589, 25.0])        # (35-28)/28
         self.assertEqual(self.st["fremd"]["etag"], '"e1"')
-        ua = self.net.calls[0][1]["User-Agent"]
-        self.assertIn("2.3.31", ua)
+        hdr = self.net.calls[0][1]
+        self.assertEqual(hdr["User-Agent"], "RaidMasterUploader/2.3.31 (AHSentinel)")   # App-Name + Version (C2)
+        self.assertFalse([k for k in hdr if k.lower() in ("authorization", "x-api-key", "api-key")])   # kein API-Schlüssel
+        self.assertEqual(self.net.calls[0][0], "https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu")   # ohne ?key=
         self.assertNotIn("If-None-Match", self.net.calls[0][1])
         # keine Fremdpreise in der Daten-Lieferung
         self.assertNotIn("22760", json.dumps(st))
@@ -207,26 +214,29 @@ class Ablauf(Base):
         self.assertIsNone(f.tick())
         self.assertEqual(self.net.calls, [])
 
-    def test_frist_leert_datei_und_holt_nichts(self):
-        self.f.tick()
-        self.clock[0] = fremd.FRIST - 1
-        self.assertEqual(self.f.tick(), "ok")                        # 1 s vor der Frist: noch erlaubt
-        self.clock[0] = fremd.FRIST
-        n = len(self.net.calls)
-        self.assertEqual(self.f.tick(), "geleert")
-        txt = self.lua()
-        self.assertIn("abgelaufen = true", txt)
-        self.assertRegex(txt, r"items = \{\n\t\},")
-        self.assertEqual(self.f.tick(), "abgelaufen")
-        self.clock[0] = fremd.FRIST + 86400 * 30
-        self.assertEqual(self.f.tick(), "abgelaufen")
-        self.assertEqual(len(self.net.calls), n)                     # nach der Frist kein einziger Abruf
+    def test_nach_alter_frist_weiter(self):
+        # 2.3.31 hätte ab 09.12.2026 23:00 UTC (1796857200) geleert und nichts mehr geholt – ab 2.3.32 läuft es weiter
+        for t in (1796857200 - 3600, 1796857200, 1796857200 + 3600, 1796857200 + 86400 * 365):   # je 1 Std. oder mehr auseinander
+            self.clock[0] = t
+            self.assertEqual(self.f.tick(), "ok")
+        self.assertEqual(len(self.net.calls), 4)
+        self.assertIn("[2589] = { 28,", self.lua())
 
-    def test_frist_ohne_datei(self):
-        self.clock[0] = fremd.FRIST + 5
-        self.assertEqual(self.f.tick(), "abgelaufen")
-        self.assertEqual(self.net.calls, [])
-        self.assertFalse(os.path.exists(os.path.join(self.adir, fremd.ADDON)))
+    def test_nur_neueste_tabelle(self):
+        # C2: die Datei hält nur die neueste Tabelle – keine Kopien, keine Sammlung
+        self.f.tick()
+        self.clock[0] = NOW + 3600
+        self.net.answers.append((200, {"ETag": '"e2"'}, table(["14047:600:590:100:1:2:3:4:50"], stand=NOW + 3000)))
+        self.assertEqual(self.f.tick(), "ok")
+        txt = self.lua()
+        self.assertNotIn("[2589]", txt)
+        self.assertIn("[14047] = { 590, 600, 100, 5, 1, 2, 3, 4 },", txt)
+        self.assertIn(f"stand = {NOW + 3000},", txt)
+        self.assertEqual(sorted(os.listdir(os.path.join(self.adir, fremd.ADDON))), ["AHSentinel_Fremd.toc", "Fremd.lua"])
+        self.assertEqual(self.st["fremd"]["etag"], '"e2"')
+        # Statistik ersetzt, nicht angehängt (kein Verlauf aus AHledger-Daten)
+        self.assertNotIsInstance(self.st["daten"]["fremd"], list)
+        self.assertEqual(self.st["daten"]["fremd"]["ahledger_zeit"], NOW + 3000)
 
     def test_addons_ordner_fehlt(self):
         shutil.rmtree(self.adir)
@@ -279,12 +289,15 @@ class LuaGueltig(Base):
         lua = shutil.which("lua5.1") or shutil.which("lua")
         if lua:
             code = (f'dofile([[{p}]]); local d = AHSentinelFremdDB; local n = 0; for _ in pairs(d.items) do n = n + 1 end; '
-                    'print(n, d.items[2589][1], d.items[16072][4], d.items[999999][1] == nil, d.nennung)')
+                    'print(n, d.items[2589][1], d.items[16072][4], d.items[999999][1] == nil, d.items[16072][8], d.felder[5], d.ablauf == nil)')
             out = subprocess.run([lua, "-e", code], capture_output=True, text=True).stdout.split("\t")
             self.assertEqual(out[0], "4")
             self.assertEqual(out[1], "28")
             self.assertEqual(out[2], "0.4")
             self.assertEqual(out[3], "true")
+            self.assertEqual(out[4], "12000")
+            self.assertEqual(out[5], "med7")
+            self.assertEqual(out[6].strip(), "true")
 
     def test_7000_items_laden(self):
         lua = shutil.which("lua5.1") or shutil.which("lua")

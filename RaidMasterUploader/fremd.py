@@ -1,4 +1,4 @@
-"""UP-FREMD1 (ab 2.3.31): Fremdpreise von AHledger über den Uploader (im Spiel gibt es kein Internet).
+"""UP-FREMD1 (ab 2.3.31, UP-FREMD1-C ab 2.3.32): Fremdpreise von AHledger über den Uploader (im Spiel gibt es kein Internet).
 
 Entscheide des Nutzers 01.12.2026: 05:05 "Wir verfolgen Update über den Uploader", 06:22 "Wir übernehmen die Preise, solange wir dürfen!",
 06:27 "bei den Offizieren bitte auch", 06:29 Offiziere sind informiert (keine eigene Meldung im Uploader).
@@ -8,7 +8,11 @@ Quelle (Doku https://ahledger.com/developers, gelesen 01.12.2026): GET https://a
     1 Item-ID · 2 Median (Kupfer) · 3 Minimum Buyout (Kupfer) · 4 Menge · 5 Median 7 Tage · 6 Median 30 Tage · 7 Tief 30 Tage ·
     8 Hoch 30 Tage · 9 geschätzt verkaufte Stück je Tag x10 (3600 = 360/Tag, 4 = 0,4/Tag). Leeres Feld = unbekannt.
   ETag (unverändert -> 304, kostet nichts), Cache 1 Min., 429 mit Retry-After. Nennung: "Prices from AHledger (ahledger.com)".
-  Bedingungen: nie als eigenen Scan ausgeben; ab 10.12.2026 nichts über die Cache-Zeit hinaus speichern.
+  Erlaubnis (UP-FREMD1-C, Supervisor 01.12. 17:27): AHledger hat die Nutzung schriftlich erlaubt (Mail 01.12. 16:05, gratis, auch nach
+  10.12., solange das Addon kostenlos ist). Bedingungen: nur die NEUESTE Tabelle halten (Datei wird bei jedem Abruf ersetzt, keine Kopien,
+  keine Sammlung – Stufe A liefert nur Statistik), höchstens 1 Abruf je Stunde und Markt, ETag/If-None-Match, Retry-After beachten,
+  KEIN API-Schlüssel, User-Agent mit App-Name und Version ("RaidMasterUploader/<Version> (AHSentinel)"), Nennung
+  "Prices from AHledger (ahledger.com)"; nie als eigenen Scan ausgeben.
 
 Ablauf (nur wenn der Schalter "fremdpreise" in uploader_config.json an ist):
   * höchstens 1 Abruf je Stunde (auch nach Fehlern), mit If-None-Match und User-Agent mit der Uploader-Version; 429/503 -> nicht vor
@@ -18,9 +22,8 @@ Ablauf (nur wenn der Schalter "fremdpreise" in uploader_config.json an ist):
     .price/.qty, .t). Nur die Statistik (Zeile GSFREMD1) geht ins Fenster und in die Daten-Lieferung – keine Fremdpreise.
   * Stufe B: Datei <AddOns>/AHSentinel_Fremd/Fremd.lua (eigenes Mini-Addon, NICHT die SavedVariables) mit der globalen Tabelle
     AHSentinelFremdDB; AHSentinel liest sie beim Einloggen bzw. /reload. Erst Zwischendatei, dann umbenennen (nie eine halbe Datei).
-  * HARTE FRIST: ab 09.12.2026 23:00 UTC (= 10.12. 00:00 Zürich) holt der Uploader nichts mehr und LEERT die Datei (items = {},
-    abgelaufen = true). Zeit aus der Systemuhr (UTC), nicht aus der Datei. Verlängern nur mit schriftlicher Erlaubnis/Lizenz von
-    AHledger (Eintrag des Supervisors) – dann mit einer neuen Uploader-Version.
+  * Die Frist 09.12.2026 (2.3.31) ist mit der Erlaubnis ENTFALLEN (UP-FREMD1-C C1); "ablauf"/"abgelaufen" stehen nicht mehr in der Datei.
+  * Spalten der Datei (Namen in "felder", AHS liest nach Namen): minBuyout, median, menge, absatzTag, med7, med30, tief30, hoch30.
   Fehler (kein Netz, 429, 503, kaputte Tabelle, leere Tabelle, AddOns-Ordner fehlt) -> eine Zeile im Fenster, sonst läuft alles weiter.
 """
 from __future__ import annotations
@@ -35,11 +38,10 @@ URL = "https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu"
 MARKT = "forever.pvp.horde.eu"
 KOPF_MARKT = "forever/pvp/horde/eu"
 NENNUNG = "Prices from AHledger (ahledger.com)"
-FRIST = 1796857200                 # 09.12.2026 23:00:00 UTC = 10.12.2026 00:00 Zürich (calendar.timegm, im Test geprüft)
 INTERVALL = 3600                   # höchstens 1 Abruf je Stunde
 ADDON = "AHSentinel_Fremd"
 LUA = "Fremd.lua"
-FELDER = ("minBuyout", "median", "menge", "absatzTag")
+FELDER = ("minBuyout", "median", "menge", "absatzTag", "med7", "med30", "tief30", "hoch30")   # Reihenfolge in der Datei
 EIGENER_MARKT = "Alle|Horde"       # unser Markt = EU PvP Horde (belegt über Mengen, Supervisor 01.12. 06:15)
 MAX_BYTES = 8 * 1024 * 1024        # grösser = verworfen (heute ~310 KB)
 TOC_INTERFACE = "11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50504, 120105"   # wie AHSentinel.toc
@@ -285,9 +287,9 @@ def _num(v) -> str:
     return str(int(v))
 
 
-def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None, abgelaufen: bool = False) -> str:
+def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None) -> str:
     out = ["-- Vom RaidMaster-Uploader geschrieben (UP-FREMD1). Nicht von Hand ändern – wird bis zu einmal je Stunde ersetzt.",
-           "-- " + NENNUNG + ". Nicht als eigener Scan verwenden. Gilt nur bis \"ablauf\" (09.12.2026 23:00 UTC).",
+           "-- " + NENNUNG + ". Nur die neueste Tabelle, nicht als eigener Scan verwenden.",
            "AHSentinelFremdDB = {",
            "\tformat = 1,",
            '\tquelle = "AHledger",',
@@ -295,14 +297,15 @@ def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None, abgelaufen
            f'\tnennung = "{NENNUNG}",',
            f"\tstand = {int(stand)},",
            f"\tgeholt = {int(geholt)},",
-           f"\tablauf = {FRIST},",
-           f"\tabgelaufen = {'true' if abgelaufen else 'false'},",
-           '\tfelder = { "minBuyout", "median", "menge", "absatzTag" },   -- absatzTag = geschätzt verkaufte Stück je Tag (AHledger)',
+           "\tfelder = { " + ", ".join(f'"{x}"' for x in FELDER) + " },",
+           "\t-- Kupfer; absatzTag = geschätzt verkaufte Stück je Tag; med7/med30 = Median 7/30 Tage; tief30/hoch30 = Tief/Hoch 30 Tage; nil = unbekannt",
            "\titems = {"]
     for iid in sorted(items or {}):
         r = items[iid]
         absatz = None if r[7] is None else r[7] / 10
-        out.append(f"\t\t[{iid}] = {{ {_num(r[1])}, {_num(r[0])}, {_num(r[2])}, {_num(absatz)} }},")
+        # Feld 3 minBuyout, 2 median, 4 menge, 9/10 absatzTag, 5 med7, 6 med30, 7 tief30, 8 hoch30 (r = Felder 2..9)
+        out.append(f"\t\t[{iid}] = {{ {_num(r[1])}, {_num(r[0])}, {_num(r[2])}, {_num(absatz)}, "
+                   f"{_num(r[3])}, {_num(r[4])}, {_num(r[5])}, {_num(r[6])} }},")
     out.append("\t},")
     out.append("}")
     return "\n".join(out) + "\n"
@@ -375,35 +378,16 @@ class Fremd:
     def lua_path(self) -> str | None:
         return os.path.join(self.addons_dir, ADDON, LUA) if self.addons_dir else None
 
-    def _expire(self, now: float) -> str:
-        """B3: nach der Frist nichts mehr holen, Datei leeren (einmal)."""
-        p = self.lua_path()
-        if self.s.get("geleert") or not p or not os.path.isfile(p):
-            self._say_once("frist", "Fremdpreise: Frist abgelaufen (09.12.2026 23:00 UTC) – keine Abrufe mehr.")
-            return "abgelaufen"
-        try:
-            write_addon(self.addons_dir, lua_text(0, int(now), {}, abgelaufen=True))
-            self.s["geleert"] = int(now)
-            self.s["status"] = "abgelaufen, Datei geleert"
-            self.save()
-            self.log("Fremdpreise: Frist abgelaufen (09.12.2026 23:00 UTC) – Datei geleert, keine Abrufe mehr.")
-        except OSError as e:
-            self._say_once("frist-fehler", f"Fremdpreise: Datei konnte nicht geleert werden ({e.__class__.__name__}) – neuer Versuch.")
-            return "fehler"
-        return "geleert"
-
     def tick(self) -> str | None:
         """Ein Schritt im Hauptablauf. Rückgabe zum Testen: None (nichts zu tun) oder ein Kurzwort."""
         if not self.enabled():
             return None
         now = self.clock()
-        if now >= FRIST:
-            return self._expire(now)
         if now < float(self.s.get("naechster") or 0):
             return None
         self.s["letzter"] = int(now)
         self.s["naechster"] = int(now + INTERVALL)
-        headers = {"User-Agent": f"RaidMasterUploader/{self.version} (GoldSentinel guild tool; +https://github.com/andreasuhlmann78-create/raidmaster)",
+        headers = {"User-Agent": f"RaidMasterUploader/{self.version} (AHSentinel)",          # UP-FREMD1-C: App-Name + Version, kein Schlüssel
                    "Accept": "text/plain"}
         p = self.lua_path()
         if self.s.get("etag") and p and os.path.isfile(p):
