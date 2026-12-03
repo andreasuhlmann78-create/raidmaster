@@ -1279,22 +1279,22 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     -> fast-forward auf main (Selbst-Update), Bericht mit md5 auf main. Danach: Nutzer startet am PC Fremdpreise-Diagnose.bat (Text in den Chat);
     fremd_status je Rechner in stand.json belegt künftig Offizier-Rechner. UP-422-GROSS: base_tree nur nach Zeitgrenze – einverstanden.
     Wachstum Daten-Repo (C): Zahlen notiert; Löschen/Verdichten nur nach Entscheid des Nutzers (Frage bei Gelegenheit).
->>> BEFUND UP-UPD-FRIST (HOCH, neu 03.12. 12:38, Supervisor) – Selbst-Update 2.3.31 -> 2.3.32 auf dem Haupt-PC des Nutzers gescheitert, Ursache im Code belegt.
+>>> BEFUND UP-UPD-FRIST (HOCH, neu 03.12. 12:38, Supervisor) – Selbst-Update 2.3.31 -> 2.3.32 auf dem LAPTOP des Nutzers gescheitert, Ursache im Code belegt.
   Uploader-Fenster des Nutzers 03.12.: 12:06:05 Start 2.3.31 · 12:06:05 "Prüfe, ob es eine neuere RaidMaster-Datei gibt …" · 12:07:16 "Überwache: …"
   (= 71 s nur für diese Suche) · 12:08:31 "Neue Uploader-Version 2.3.32 – wird automatisch installiert" · 12:09:37 "Update fehlgeschlagen (neue Version
   meldet sich nicht innerhalb von 60 s) – alte Version 2.3.31 läuft weiter."
   Code (main 2.3.32 und Zweig 2.3.33 Commit 5d16410e gleich): selfupdate.FRIST = 60; die neue Version meldet "läuft" (selfupdate.report_running,
-  uploader.py ~1287/1294) ERST NACH choose_path + switch_if_newer (Suche nach neuerer RaidMaster.lua, hier 71 s) und Reporter-Aufbau. Auf diesem PC
-  braucht der Start also länger als die Frist -> JEDES Selbst-Update wird zurückgerollt; der PC bleibt auf 2.3.31 (2.3.32/2.3.33 kommen nie an).
+  uploader.py ~1287/1294) ERST NACH choose_path + switch_if_newer (Suche nach neuerer RaidMaster.lua, hier 71 s) und Reporter-Aufbau. Auf diesem Laptop
+  braucht der Start also länger als die Frist -> JEDES Selbst-Update wird zurückgerollt; der Laptop bleibt auf 2.3.31 (2.3.32/2.3.33 kommen nie an).
   Erwartet (eigene Version, bitte zusammen mit 2.3.33 nach main):
   (a) "läuft" FRÜH melden – direkt nach Sperre/Instanz (vor jeder Suche und jedem Netz-Zugriff), Rest danach;
   (b) die Suche switch_if_newer messen und begrenzen (Zeitlimit, bekannte WoW-Ordner zuerst; 71 s sind zu viel), Dauer im Fenster zeigen;
   (c) Test: Start mit künstlich langsamer Suche (> 60 s) -> Update gelingt; Gegenprobe 2.3.32 FAIL. Alte Versionen nie brechen: 2.3.31 muss das neue
       Update mit seiner 60-s-Frist annehmen können – darum zählt (a).
-  Bis dahin: Nutzer kann am PC von Hand aktualisieren (/uploader) – Hinweis an den Nutzer geht vom Supervisor.
->>> HINWEISE aus demselben Fenster (03.12. 12:06–12:29, Haupt-PC, Uploader 2.3.31):
-  - Fremdpreise: 12:09:37 "7039 Items von AHledger (Stand 03.12. 11:44, 302 KB) – für AHSentinel bereit" -> auf diesem PC KEIN URLError mehr (2.3.31).
-    UP-FREMD-URLERR: Verdacht, zu messen – war der Fehler 05:18 vorübergehend? Bitte im Bericht einordnen (Fehlerzeit, Version, Ursache laut Diagnose).
+  Bis dahin: Nutzer kann am Laptop von Hand aktualisieren (/uploader) – Hinweis an den Nutzer geht vom Supervisor.
+>>> HINWEISE aus demselben Fenster (03.12. 12:06–12:29, LAPTOP, Uploader 2.3.31; Korrektur 12:40: Bilder stammen vom Laptop, nicht vom PC):
+  - Fremdpreise: 12:09:37 "7039 Items von AHledger (Stand 03.12. 11:44, 302 KB) – für AHSentinel bereit" -> Laptop liefert wie bisher (passt zum Beleg "nur Laptop liefert").
+    UP-FREMD-URLERR auf dem PC bleibt OFFEN (Diagnose-Bat am PC steht aus).
   - Prüfung: 12:10:28 GitHub 502 "Baum anlegen: Server Error", 12:15:23 geliefert (18 Dateien, gepackt 9,3 MB statt 46,1 MB). Repo 317,9 MB -> 340,6 MB
     (+22,7 MB mit EINER Lieferung, 13 Tage von höchstens 30). MITTEL: Wachstum hochrechnen (bei 30 Tagen?), Grenze/Aufräumen belegen, damit UP-422 nicht
     wiederkommt.
