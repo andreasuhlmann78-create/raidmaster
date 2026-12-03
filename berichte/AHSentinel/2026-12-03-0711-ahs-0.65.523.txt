@@ -1,0 +1,42 @@
+AHSentinel 0.65.523 – AHS-TR-SB1 Sandbox der Testroutine (pd7.lastIn) – umgesetzt, zur Prüfung
+Zeit 07:11 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+URSACHE (belegt, Nachbau mit den Spieldaten des Nutzers, Code 0.65.522, Routine "auto" gleich nach dem Laden gestartet):
+  Sandbox FEHLER mit 9 Pfaden: v4log.13, v4log.14, v4log.15, recipes.<Charakter>, pd7.lastIn.items, .t, .result, .entries, gsMarkt.f.A.
+  Je Bild beobachtet, wann sich welcher Pfad ändert (welche Prüfung, welche Hintergrund-Aufgaben in der Warteschlange):
+  - pd7.lastIn: geschrieben im Schritt 130 (T908 wartet auf "csv:export") von der Aufgabe "pd7:load" – vom LOGIN angestossen (P:StartLoad bei
+    ADDON_LOADED), lief erst während der Routine (Aufgaben laufen der Reihe nach; im Spiel zusätzlich vom Sniper-Ruhemodus aufgeschoben: "pd7"
+    steht in QUIET_JOBS). P:OnLoad schreibt db.pd7.lastIn (und ggf. db.pd7.state) ins ECHTE db. Das ist der Befund aus dem Spiel.
+  - v4log.13-15: im selben Schritt von der Aufgabe "ma4" (Waves, Stufenbänder) – W:LogCycles sperrte Testroutine/Simulation nur, wenn das Log
+    noch FEHLTE; ein vorhandenes echtes Log bekam drei Einträge (W:LogBands hatte die Sperre richtig).
+  - recipes.<Charakter> = {} (ab T26i/T26e) und gsMarkt.f.A = {i={},t=0} (ab T117): leere Einträge beim ersten Lesen (Crafting-Rezeptliste des
+    Charakters, GoldSentinelMarkt Fac() je Fraktion) – keine Testdaten, aber als Änderung gemeldet. Im Spiel nicht aufgetreten (dort schon vorhanden).
+  Wichtig: Die Wiederherstellung stellte zwar alles zurück, VERLOR damit aber echte Arbeit: pd7.lastIn (Ergebnis des Ladens) und die Wochen-
+  Einträge im v4log wurden gelöscht (Gegenprobe s462 auf 0.65.522: "pd7.lastIn nach der Routine geschrieben" FEHLER, Wochenlog 1 statt 4).
+LÖSUNG:
+  1. AHAnalyzerPro.lua: A:TRDefer(j) im Aufgaben-Lauf (wie SnipeDefer/ScanDefer): Aufgaben in A.TR_DEFER_JOBS (zurzeit nur "pd7:load") warten,
+     solange die Testroutine läuft (A:InTestRoutine = läuft oder schliesst ab), auch begonnene zwischen zwei Schritten; alle anderen Aufgaben
+     laufen weiter (kein Stau, keine Wartezeit für Tests). Zeitlimit A.TR_DEFER_MAX = 3600 s ab dem ersten Aufschub (keine Sperre ohne Zeitlimit).
+     Solange pd7 nicht geladen ist, entpackt A:GetHistory je Item bei Bedarf (TB118-2, unverändert).
+  2. Waves.lua: W:LogCycles sperrt wie W:LogBands (ohne mitgegebenes Log nie während Testroutine/Simulation). Die Aufgabe "ma4" trägt während
+     der Routine nichts ins Log ein und merkt logLater; nach der Routine rechnet W:LevelBands neu und trägt ein (nichts geht verloren).
+  3. TestRoutine.lua (Sandbox-Vergleich): unter recipes.<Charakter> und gsMarkt.f.<Fraktion> ist ein NEUER LEERER Eintrag (nur leere Tabellen,
+     0, false, "") erlaubt (wie die bestehende LAZY-Liste für ganze Tabellen); mit Inhalt oder Test-Kennung weiter FEHLER.
+  Die Prüfungen selbst sind unverändert (keine Prüfung schreibt pd7.lastIn – es war der Hintergrund).
+BELEGE:
+  - Nachbau mit den Spieldaten (dbg, nicht im Repo – Daten mit Namen): 0.65.522 Sandbox FEHLER 9 Pfade (oben); 0.65.523 "SANDBOX OK", pd7:load
+    wartet sichtbar ("Aufgaben vorher [pd7:load]" bis zum Ende).
+  - NEU s462_tr_sandbox_hintergrund (pd7:load wie beim Login angestossen, Routine sofort; Wochenlog vorhanden): 0.65.523 PASS 15/15
+    (Sandbox OK, pd7.lastIn in keinem Bild der Routine, danach geladen; Wochenlog während der Routine 1, danach nachgetragen 4; LogCycles-Einheit).
+    Gegenprobe 0.65.522: FAIL 7 – "FEHLER: 5 Pfade … v4log.2, v4log.3, v4log.4, recipes.<Charakter>, pd7.lastIn".
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert (diff -rq gegen 0.65.522: nur AHAnalyzerPro.lua,
+  Waves.lua, TestRoutine.lua, toc, CHANGELOG). s345/s360/s366/s381/s388: VOLLSTÄNDIGE Ausgabe 0.65.522 = 0.65.523 (diff leer).
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 677, FEHLGESCHLAGEN 0 (SHAPE-Meldung nur s459_a, gewollt; 677 = 675 wie 0.65.522 + s462 zweimal: erster Durchgang aller Szenarien und eigene Zeile in run_all).
+   addon_check: AHSentinel-0.65.523.zip: OK
+   md5 AHSentinel-0.65.523.zip: 3e5872c0e44e45751a5cd6421e2de018
+KORREKTUR zum Bericht 0.65.522: dort stand "T359 in der Testroutine (Nachbau UI_REAL, echte Spieldaten)". Das stimmt nicht ganz: das dbg-Szenario
+  lud die Spieldatei NICHT (T.boot ohne opts.sv; SV_FILE allein wirkt dort nicht) – es lief mit den Daten der Nachbildung. Die Aussage zu T359 selbst
+  (Spalte breit genug, 1178 OK) bleibt, aber ohne "echte Spieldaten". Ab jetzt laden meine dbg-Szenarien die Datei ausdrücklich (T.boot({sv=…})),
+  wie hier bei AHS-TR-SB1.
+ALS NÄCHSTES: AHS-VS-MESS2 (Entscheid 06:16, schon gebaut, Test s463 bereit) -> 0.65.524; dann AHS-VS-LECK1 (Nachbau 3 Vollscans mit Spieldaten).
