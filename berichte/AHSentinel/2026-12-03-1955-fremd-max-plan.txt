@@ -1,0 +1,103 @@
+AHSentinel – AHS-FREMD-MAX Schritt 1: BESTANDSAUFNAHME + PLAN (Auftrag HOCH, Entscheide Nutzer 03.12. 19:35/19:39/19:41/19:45/19:47)
+Zeit 19:55 (Europe/Zurich, 03.12.). Projekt-Sitzung AHSentinel. Keine Version – nur Code gelesen (Stand 0.65.536/537). Zur Rückmeldung.
+
+GRENZEN (so verstanden, unverändert): eigener Scan = Hauptquelle; Sniper/Wächter/Kaufen/Einstellen entscheiden im Moment des Klicks NIE allein aus AHledger
+  (A:GetMarketValue bleibt eigene Daten); AHledger > 24 Std. in keiner Rechnung; kein Verlauf/Archiv aus AHledger im Addon (history/PD7/Charts/Ledger);
+  KEINE Bremse in Sniper/Wächter/Einkauf (19:39) – Warnung/Anzeige erlaubt; Absatz ins Gehirn erst nach L2–L4; Nennung voll nur an 4 Stellen (19:47).
+
+(a) HEUTE – jede Stelle, die AHledger liest (Datei:Zeile im Stand 0.65.536)
+  Quelle aller Werte: Fremd.lua F:Get (Z. 72) – liest AHSentinelFremdDB (Mini-Addon des Uploaders), nur gültig bei Format 1, Markt forever.pvp.horde.eu,
+  Forever + Horde + EU (F:DB Z. 38); Felder minBuyout/median/menge/absatzTag/med7/med30/tief30/hoch30; r.alt = älter als 24 Std. (oder ohne Zeit).
+  F:MarketPrice (Z. 89) = med7, sonst median (nie minBuyout); nil wenn alt.
+  1. Fremd.lua:100 A:MarketValueBlend – Marktwert aus beiden Quellen (eigen ≤ 6 Std. frisch -> eigen; sonst Mittel 50/50; ohne eigenen -> AHledger).
+     Leser: Tooltip.lua:297 (Zeile "Marktwert (AHledger …)", nur wenn Quelle ahledger) und Tooltip.lua:647/653 (Marktwert-Zeile mit Quelle);
+     ShoppingLists.lua:135 (Einkaufsliste: Marktwert als Ersatz ohne Angebot, grau ≈; Sniper-Ziele bleiben eigene Daten, Z. 132);
+     UI_MarketView.lua:1198 (Markt-Details: "(aus AHledger)"/"(gemischt mit AHledger)" OHNE Alter); UI_Overview.lua:123 (Übersicht: nur Prüfung gegen
+     Mondpreise im Preis-Ticker, kein angezeigter Wert). Felder: med7/median.
+  2. Fremd.lua:128 F:AddTooltipLines – Tooltip-Zeilen "AHledger: minBuyout · menge · ~absatzTag/Tag · Stand vor …" (+ tief30–hoch30 bei "alle"),
+     dazu die volle Nennung (Z. 144). Aufrufer Tooltip.lua:305 und :313. Felder: minBuyout (bzw. med7/median), menge, absatzTag, tief30, hoch30.
+  3. AHAnalyzerPro.lua:4170 A:PerDayInfo – Absatz/Tag: eigene Messung + absatzTag (Mittel 50/50), nur geschätzt -> AHledger allein. Leser:
+     Comfort.lua:878 (Heute tun / Empfehlungen), UI_MarketView.lua:157 und :633 (Markt-Reiter). Feld: absatzTag.
+     HINWEIS: das ist Absatz in ANZEIGE/Empfehlung (seit FREMD3, 01.12.) – nicht das "Gehirn" (Kern/Learn); im Plan bleibt Absatz im Gehirn gesperrt
+     bis L2–L4. Bitte bestätigen, dass PerDayInfo so bleiben darf.
+  4. AHAnalyzerPro.lua:3296 (FREMD3 Stufe 2) Flip/Wiederverkauf ohne eigene Preisleiter: Wiederverkauf = min(AHledger med7, eigener Marktwert), r.fremd
+     -> Hinweis "Angebot vor dem Kauf prüfen". Leser: Comfort.lua:725 (Heute tun), Kern.lua:941 (Weg "ah" mit ahFremd), API.lua:511 (API.BestWay:
+     Hinweistext mit voller Nennung), UI_Lists.lua:127/142 (Einkaufsliste ≈ grau, Spalten-Tooltip mit voller Nennung). Feld: med7/median.
+  5. Tooltip.lua:1870 Zwischenspeicher-Schlüssel (F:CacheStamp) – nur Neuaufbau, kein Wert.
+  Nennung heute (voll "Prices from AHledger (ahledger.com)"): Tooltip (Fremd.lua:144), API.lua:512 (BestWay-Hinweis), UI_Lists.lua:127 (Spalten-Tooltip).
+  NICHT AHledger (Wortgleichheit): Vollscan.lua VGL-DIAG/vglCount ("AHledger-Regel" = Zählregel, keine AHledger-Daten); UI_Main.lua:2518/4198 ("Fremde
+  Preise" = GoldSentinel-Sync anderer Spieler); SelfTest.lua:772 ("Fremd" = Sync-Absender).
+  Sniper/Wächter/Kaufen/Einstellen: lesen KEIN AHledger (A:GetMarketValue/A:RealPrice/OfferLadder – eigene Daten) ✓.
+
+(b) MÖGLICH – Stellen ohne AHledger, Nutzen, Einstufung (erlaubt / nur Warnung / verboten)
+  B1 Trends (AHS-FREMD-TREND, ja 19:39): aktueller Preis gegen med7/med30 (±%), Lage in tief30..hoch30 (0–100 %), Richtung med7 vs med30, Ausreisser
+     (aktuell < tief30 oder > hoch30). Nutzen: Gold (günstig/teuer erkennen), Zeit. ERLAUBT (Anzeige). Orte: Tooltip (eine Zeile), Markt-Details,
+     Empfehlungen/Heute tun (kurz "AHledger" + Alter). Dateien: Fremd.lua (F:Trend), Tooltip.lua, UI_MarketView.lua, Comfort.lua. Aufwand mittel.
+  B2 Sicherheitsnetz Sniper/Wächter/Einkauf: Warnung, wenn eigener Marktwert stark von AHledger med7 abweicht (z. B. Faktor > 2 – Teil-Scan, Lockangebot,
+     Stapelpreis). Nutzen: Sicherheit (Gold). NUR WARNUNG (keine Bremse, Entscheid 19:39). Dateien: Sniper.lua/UI_Sniper.lua/Watcher.lua/UI_Watcher.lua/
+     Buy.lua/UI_Buy.lua = SN-SCHUTZ -> FREIGABE NÖTIG. Alternative ohne SN-Dateien: Warnung im Tooltip und in der Markt-Ansicht (erlaubt, nicht im
+     Kauf-Fenster). Aufwand mittel; Frage an den Nutzer: Warnung auch im Sniper-/Wächter-Fenster (Freigabe der SN-Dateien, nur Anzeige)?
+  B3 Einstell-Vorschlag ohne frischen eigenen Scan: Hinweis "AHledger med7 X (vor N Std.)" neben dem Vorschlag, wenn die eigene Preisprüfung fehlt/alt.
+     Nutzen: Gold (nicht zu billig). NUR HINWEIS – der Vorschlag selbst bleibt aus der Preisprüfung (Grenze "Einstellen nie allein aus AHledger").
+     Datei: UI_Sell.lua (erlaubt), Seller.lua NICHT. Aufwand klein.
+  B4 Items ohne eigenen Scan: Markt-Reiter/Listen zeigen Wert aus A:MarketValueBlend (heute nur Tooltip/Einkauf/Details/Übersicht) – Lücken: Verkaufen-
+     Liste (Taschen-Werte), Buchhaltung "Lagerwert" (nur Anzeige, NICHT Buchung). ERLAUBT als Anzeige mit "AHledger" + Alter. Aufwand klein–mittel.
+  B5 Scan-Plausibilität (Teil-Scan-Erkennung): nach eigenem Vollscan Anzahl Items/Menge gegen AHledger "menge" der häufigsten Waren vergleichen;
+     stark weniger -> Protokoll + Hinweis "Scan unvollständig?". Nutzen: Sicherheit (falsche Marktwerte). ERLAUBT (Hinweis/Protokoll, keine Rechnung).
+     Datei: Vollscan.lua (nicht SN). Aufwand mittel.
+  B6 Heute tun / Empfehlungen / Einkaufslisten: heute schon über Blend/PerDayInfo/Flip-Stütze; offen: Trend-Kennzeichen (B1) und Alter je Wert
+     ("AHledger" + Alter) überall prüfen – Lücken siehe (d). ERLAUBT.
+  B7 Tooltip med7/med30/tief30/hoch30: heute nur tief30–hoch30 bei "alle". Vorschlag: eine Zeile "Ø7 X · Ø30 Y · Lage 35 %" (B1). ERLAUBT.
+  B8 Markt-Reiter: Spalte/Detail "AHledger Ø7 + Trend" je Item, Filter "unter Ø30". ERLAUBT. Datei UI_MarketView.lua. Aufwand mittel.
+  B9 Berufe/Crafting-Kosten (ProfessionSentinel über API): API.MaterialCost nutzt Cr:LadderCost (eigene Leiter). Vorschlag: ohne eigene Leiter
+     Stütze med7 mit Quelle "ahledger" in der Liste (source-Feld), PS zeigt Quelle. ERLAUBT als Anzeige/Planung (kein Kauf im Klick). Aufwand mittel;
+     API-Feld "source" ist schon da (neuer Wert "ahledger").
+  B10 Entzauberwert: Disenchant:DealValue nutzt eigene Materialpreise (GetMarketValue). Vorschlag: fehlt eigener Materialpreis -> med7 als Stütze,
+     Wert mit "≈ AHledger" markiert, NIE für den Entzauber-Kauf (Sniper/Ketten) – nur Anzeige "Entzaubern lohnt". NUR ANZEIGE; Disenchant.lua ist kein
+     SN-File, aber DealValue speist den Sniper -> Trennung nötig (eigene Funktion für Anzeige). Aufwand mittel–hoch.
+  B11 Gehirn (Prior/Startwert) – L2: Preis-Prior aus med7 mit Gewicht k/(k+n) (Auftrag GEHIRN-LEDGER L2) – erst nach Beleg L4 eingeschaltet.
+     ERLAUBT (Plan schon da). Absatz-Prior: gesperrt bis L2–L4 (Hinweis Abnahme 535: Paare nur innerhalb einer Sitzung – Paare/Tag zuerst belegen).
+  B12 Preis-Sicherungen (priceGuard, Seller.lua:1347): Warnung "Preis weit unter AHledger Ø7" beim Einstellen – Seller.lua = SN-SCHUTZ; Anzeige in
+     UI_Sell.lua (Hinweisfeld, erlaubt) möglich, keine Sperre. NUR WARNUNG.
+  VERBOTEN (Grenze): Kauf/Einstellen/Snipen/Wächter-Fund AUSLÖSEN oder BREMSEN aus AHledger; AHledger in history/PD7/Charts/Ledger; Werte > 24 Std.
+     in Rechnungen; Absatz im Gehirn vor L2–L4.
+
+(c) REIHENFOLGE nach Nutzen (je Punkt Aufwand, Dateien, Testidee)
+  1. NENNUNG/ALTER (Entscheid 19:47, Pflicht): Liste unten (d) umsetzen – kurze Nennung "AHledger" + Alter überall, volle Nennung nur an den 4 Stellen.
+     Aufwand klein. Dateien: API.lua:512, UI_Lists.lua:127 (volle -> kurze), Hilfe/Über-Seite (volle Nennung ergänzen), Readme/CurseForge-Text.
+     Test: jede Anzeige mit AHledger-Wert zeigt Alter (Nachbau mit Tabelle 2 Std. und 30 Std.), volle Nennung genau an 4 Stellen (Text-Suche in allen
+     Fenstern/Tooltips, alle Sprachen), über 24 Std. orange und in keiner Rechnung.
+  2. B1+B7 TRENDS (FREMD-TREND): F:Trend(itemID) -> { lage, vs7, vs30, richtung, ausreisser }; Tooltip-Zeile + Markt-Details. Aufwand mittel.
+     Test: feste Werte (cur 80, med7 100, med30 120, tief30 60, hoch30 160 -> Lage 20 %, −20 %/−33 %, fallend), alt -> keine Zeile; Tooltip-Zeit ≤ +0,2 ms.
+  3. B5 SCAN-PLAUSIBILITÄT: Teil-Scan-Hinweis. Aufwand mittel. Vollscan.lua. Test: Nachbau Scan mit 30 % der Waren -> Hinweis; voll -> keiner.
+  4. B4 Werte ohne eigenen Scan in Verkaufen-Liste/Lagerwert-Anzeige. Aufwand klein–mittel. UI_Sell.lua/UI_Ledger.lua (Anzeige, nicht Buchung).
+     Test: Item nur in AHledger -> Wert mit "AHledger" + Alter; Buchungen unverändert (Abgleich Kasse).
+  5. B3 Einstell-Hinweis + B12 Warnung "weit unter Ø7" (UI_Sell.lua, keine Seller.lua-Änderung). Aufwand klein. Test: Vorschlag unverändert, Hinweis da.
+  6. B9 Crafting-Kosten über API (source "ahledger"). Aufwand mittel. API.lua/Crafting.lua. Test: API.MaterialCost ohne Leiter -> Wert + Quelle.
+  7. B8 Markt-Reiter Spalte/Filter. Aufwand mittel. UI_MarketView.lua. Test: Spalte in 12 Sprachen ohne Überdeckung (T750).
+  8. B2 Warnung im Sniper/Wächter/Einkauf – NUR nach Freigabe der SN-Dateien (Frage an den Nutzer); bis dahin Tooltip/Markt-Ansicht (Teil von 2).
+  9. B10 Entzauberwert-Anzeige (Trennung Anzeige/Sniper zuerst belegen). Aufwand mittel–hoch.
+  10. B11 Gehirn L2 (eigener Auftrag GEHIRN-LEDGER, Beleg L4 vor dem Einschalten).
+  Je Punkt eine Version oder gebündelt nach FULL-PAR1-Regel; jeweils Heisser Pfad gemessen (Tooltip/Kern ≤ +0,2 ms), FULL, Gegenprobe.
+
+(d) NENNUNG – Liste "Stelle -> volle Nennung / kurzer Hinweis" (Entscheid 19:47)
+  VOLL "Prices from AHledger (ahledger.com)": Readme/CurseForge-Seite (mit Link) – README.md Z. 6–9 ✓ (CurseForge-Text prüfen); Hilfe/Über-Seite – fehlt heute, ergänzen;
+     Markt-Details (UI_MarketView) – heute keine Nennung, ergänzen; Tooltip (eine Zeile) – heute da (Fremd.lua:144) ✓.
+  KURZ "AHledger" + Alter: Einkaufsliste (UI_Lists.lua:127 heute VOLL -> kürzen), API.BestWay-Hinweis (API.lua:512 heute VOLL -> kürzen; Text geht an
+     andere Addons), Heute tun/Empfehlungen (Comfort: Quelle in l.src "AHledger (geschätzt, Stand vor …)" ✓ hat Alter), Markt-Reiter Absatz
+     (PerDayInfo-Text ✓ mit Alter), Übersicht (UI_Overview.lua:123 – kein angezeigter Wert, nur Mondpreis-Prüfung -> nichts nötig), Einkaufsliste Marktwert-Ersatz
+     (ShoppingLists.lua:135 – Quelle als ≈ grau, Alter nur im Spalten-Tooltip -> je Wert prüfen), Verkaufsvorschlag (heute kein AHledger).
+  ALTER heute: Tooltip ✓ (orange über 24 Std.), PerDayInfo ✓, Blend im Tooltip ✓; FEHLT: Markt-Details "(aus AHledger)" (UI_MarketView.lua:1205,
+     ohne Alter) und Einkaufsliste-Wert in der Zeile (ShoppingLists.lua:135, Alter nur im Spalten-Tooltip). -> Punkt 1 der Reihenfolge.
+
+(e) VERDICHTETE KENNZAHLEN aus dem privaten Verlauf (RaidMaster UP-FREMD-VERLAUF, Entscheid 19:41) – Vorschlag, was später ins Spiel darf
+  (nur verdichtet, je Item wenige Zahlen, keine Preisreihe in SavedVariables): Ø90/Ø180 Tage, Streuung (IQR in %), Wochentag-Faktor (7 Zahlen je
+  Warengruppe, nicht je Item), Saison-/Patch-Sprung (Datum + Faktor), Trefferquote "unter Ø30 gekauft -> später über Ø30 verkauft" je Gruppe.
+  Weg: Uploader schreibt sie in dieselbe Mini-Addon-Datei (neue Felder, Format 1 bleibt lesbar) – Fremd.lua KENNT erweitern. Grenze "kein Verlauf im
+  Addon" bleibt bis zur Annahme dieses Plans.
+
+FRAGEN
+  F1 B2: Warnung (nur Anzeige, keine Bremse) auch in Sniper/Wächter/Einkauf-Fenstern? -> braucht Freigabe der SN-Dateien (Nutzer).
+  F2 PerDayInfo (a3) mischt AHledger-Absatz seit FREMD3 in Anzeigen/Empfehlungen – so lassen (nicht Gehirn) oder bis L2–L4 auch dort aus?
+  F3 API.BestWay-Text an andere Addons: kurze Nennung genügt (Entscheid 19:47 "überall sonst") – richtig verstanden?
+NÄCHSTE: nach Rückmeldung Punkt 1 (Nennung/Alter) als Version; parallel läuft AHS-FULL-PAR1 (0.65.537).
