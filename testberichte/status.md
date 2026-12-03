@@ -1,6 +1,6 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-03 05:23 UTC
+Ausgewertet: 2026-12-03 11:24 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
@@ -9,7 +9,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | AHSentinel | 03.12.2026 05:04 UTC | 0.65.521 | forever 1.60.1 (Interface 16001) | 3 | 3 | 3 | 0 | 0 |
 | BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 3 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 9573 |
-| LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 2 |
+| LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 1 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 3 |
 | RaidMaster | 25.11.2026 13:44 UTC | 3.0.49 | forever 1.60.1 (Interface 16001) | 10 | 0 | 0 | 0 | 0 |
 | ThreatSentinel | 24.11.2026 18:41 UTC | 2.5.30 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 554 |
@@ -329,7 +329,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 **Testlauf 3.13.35 · forever 1.60.1 (Interface 16001) · 01.12.2026 12:41 UTC** – OK 11 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 2× `Testroutine`: Ausloggen während der Testroutine – Version 3.13.17, 3.13.31 · forever 1.60.1 (Interface 16001) · zuletzt 28.11.2026 04:08 UTC
+- 1× `Testroutine`: Ausloggen während der Testroutine – Version 3.13.31 · forever 1.60.1 (Interface 16001) · zuletzt 28.11.2026 04:08 UTC
 
 ## ProfessionSentinel
 

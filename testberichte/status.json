@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-03T05:23:09Z",
+ "ausgewertet": "2026-12-03T11:24:33Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -159,15 +159,14 @@
      "art": "spiel",
      "wo": "Testroutine",
      "msg": "Ausloggen während der Testroutine",
-     "anzahl": 2,
+     "anzahl": 1,
      "versionen": [
-      "3.13.17",
       "3.13.31"
      ],
      "clients": [
       "forever 1.60.1 (Interface 16001)"
      ],
-     "stack": "[C]: in function 'pcall'\n[Interface/AddOns/LevelPilot/Core.lua]:482: in function 'Report'\n[Interface/AddOns/LevelPilot/Core.lua]:605: in function <Interface/AddOns/LevelPilot/Core.lua:600>\n[tail call]: ?\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:12444: in function 'Abort'\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:12753: in function <Interface/AddOns/LevelPilot/TestRoutine.lua:12747>\n..."
+     "stack": "[C]: in function 'pcall'\n[Interface/AddOns/LevelPilot/Core.lua]:484: in function 'Report'\n[Interface/AddOns/LevelPilot/Core.lua]:607: in function <Interface/AddOns/LevelPilot/Core.lua:602>\n[tail call]: ?\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:12838: in function 'Abort'\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:13166: in function <Interface/AddOns/LevelPilot/TestRoutine.lua:13160>\n..."
     }
    ]
   },
@@ -353,15 +352,14 @@
    "art": "spiel",
    "wo": "Testroutine",
    "msg": "Ausloggen während der Testroutine",
-   "anzahl": 2,
+   "anzahl": 1,
    "versionen": [
-    "3.13.17",
     "3.13.31"
    ],
    "clients": [
     "forever 1.60.1 (Interface 16001)"
    ],
-   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/LevelPilot/Core.lua]:482: in function 'Report'\n[Interface/AddOns/LevelPilot/Core.lua]:605: in function <Interface/AddOns/LevelPilot/Core.lua:600>\n[tail call]: ?\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:12444: in function 'Abort'\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:12753: in function <Interface/AddOns/LevelPilot/TestRoutine.lua:12747>\n..."
+   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/LevelPilot/Core.lua]:484: in function 'Report'\n[Interface/AddOns/LevelPilot/Core.lua]:607: in function <Interface/AddOns/LevelPilot/Core.lua:602>\n[tail call]: ?\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:12838: in function 'Abort'\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:13166: in function <Interface/AddOns/LevelPilot/TestRoutine.lua:13160>\n..."
   },
   {
    "addon": "ProfessionSentinel",
