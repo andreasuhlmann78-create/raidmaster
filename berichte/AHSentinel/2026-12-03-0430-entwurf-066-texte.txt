@@ -1,0 +1,92 @@
+ENTWURF – 0.66.0-Texte (Nacht-Hinweis 5, C1) · 03.12.2026 04:30 · Projekt-Sitzung AHSentinel
+NICHTS VERÖFFENTLICHT. Grundlage: alle Änderungen 0.65.477 – 0.65.521 aus Spielersicht (psychologie.md: Nutzen zuerst, kein Fachwort, keine Kürzel).
+Hinweise: (1) Nur nennen, was bis zur Veröffentlichung im Spiel abgenommen ist – Punkte mit [Spiel] erst nach dem Spieltest stehen lassen.
+(2) Reine Entwickler-Änderungen (Testroutine, Prüfliste, Protokoll) bewusst weggelassen. (3) CurseForge-Spieler kennen nur 0.65.486 – der Text
+deckt das mit ab. (4) AHledger-Nennung ist Pflicht (Erlaubnis von AHledger), Wortlaut unverändert lassen.
+
+======================================================================================================
+A) CHANGELOG.de.md
+======================================================================================================
+## 0.66.0 – Rechenkern fertig
+> ⚠️ **Dies ist eine Beta-Version.** Bitte melde Fehler in den Kommentaren auf CurseForge,
+> am besten mit der Lua-Fehlermeldung und der WoW-Version, auf der du spielst.
+
+**Verlässlichere Preise und Empfehlungen**
+- Ein einzelnes, weit überteuertes Angebot verfälscht deine Werte nicht mehr: AHSentinel rechnet dann mit dem Marktwert, bis der hohe Preis bestätigt ist. Im Tooltip steht der Scan-Preis grau mit „(Einzelangebot weit über Marktwert)“.
+- Herstell-Ketten mit nur einem überteuerten Angebot oder unglaubwürdigem Gewinn werden nicht mehr empfohlen.
+- Der gemessene Absatz pro Tag bleibt gleich, egal wann du dich einloggst (vorher konnte er je nach Einloggen stark springen).
+- Empfehlungen wie Flippen und „Lohnt bis“ sind nach einem /reload sofort wieder da (die Preisleitern des letzten Vollscans werden gespeichert).
+- **Preise von AHledger (WoW Forever, Horde):** Sind deine eigenen Preise alt oder fehlen sie, stützen AHledger-Daten Marktwert, Absatz und Vorschläge – immer mit Quelle und Alter in der Zeile. Kaufen, Sniper, Wächter und Einstellen entscheiden weiter nur mit deinen eigenen Daten und echten Angeboten. Prices from AHledger (ahledger.com). Players can contribute scans at ahledger.com.
+
+**Verkaufen**
+- Der Preisvorschlag ist immer dieselbe, nachvollziehbare Rechnung – vor und nach dem Einstellen. Würdest du mit Verlust verkaufen, steht das als roter Hinweis da, nicht als Vorschlag.
+- Zahlt der Händler mehr als das Auktionshaus netto, sagt der Hinweis klar, ab welchem AH-Preis sich das Einstellen lohnt.
+
+**Flüssiger spielen**
+- Weniger Ruckeln: beim ersten Öffnen des Auktionshauses und der Reiter, nach dem Vollscan, beim Einstellen und beim Öffnen eines Berufsfensters – die Arbeit wird über mehrere Bilder verteilt.
+- Andere Addons, die AHSentinel benachrichtigt (z. B. ProfessionSentinel), laufen nicht mehr im selben Bild wie AHSentinel.
+- [Spiel] Kleinere Speicherdatei: der alte Preisverlauf wird auch in kurzen Sitzungen kompakt gespeichert.
+
+**Komfort**
+- Preisverlauf der letzten 7 Tage im Tooltip wieder als Einstellung (Optionen > Tooltip, Standard aus).
+- Herstellkosten im Tooltip des Berufsfensters auch ohne offenes Gewinn-Fenster.
+- Keine abgeschnittenen Texte mehr in Markt, Buchhaltung und Hilfe – geprüft in allen 10 Sprachen.
+- CSV-Export: die Spalte „Trend 30 Tage“ nennt bei kurzem Verlauf den Grund statt leer zu bleiben.
+
+**Sicherheit deiner Daten**
+- Ist ein einzelner Eintrag in den gespeicherten Daten beschädigt, lädt AHSentinel trotzdem ohne Fehler: nur dieser Eintrag wird zurückgesetzt, das Original bleibt als Sicherung erhalten.
+
+======================================================================================================
+B) CHANGELOG.md (English)
+======================================================================================================
+## 0.66.0 – Calculation core complete
+> ⚠️ **This is a beta version.** Please report errors in the comments on CurseForge,
+> ideally with the Lua error message and the WoW version you play on.
+
+**More reliable prices and recommendations**
+- A single, heavily overpriced listing no longer distorts your values: AHSentinel uses the market value until the high price is confirmed. The tooltip shows the scan price in grey with "(single offer far above market value)".
+- Crafting chains with only one overpriced listing or an implausible profit are no longer recommended.
+- Measured sales per day stay the same no matter when you log in (before, they could jump depending on the login).
+- Recommendations such as flipping and "worth it up to" are back right after a /reload (price ladders of the last full scan are saved).
+- **Prices from AHledger (WoW Forever, Horde):** when your own prices are old or missing, AHledger data supports market value, sales and suggestions – always with source and age shown. Buying, Sniper, Watcher and posting still decide only with your own data and real listings. Prices from AHledger (ahledger.com). Players can contribute scans at ahledger.com.
+
+**Selling**
+- The price suggestion is always the same, easy-to-follow calculation – before and after posting. If you would sell at a loss, a red note says so instead of suggesting it.
+- If a vendor pays more than the auction house nets you, the note clearly says from which AH price posting is worth it.
+
+**Smoother play**
+- Less stutter: when first opening the auction house and its tabs, after a full scan, when posting and when opening a profession window – the work is spread over several frames.
+- Other addons notified by AHSentinel (e.g. ProfessionSentinel) no longer run in the same frame as AHSentinel.
+- [game] Smaller saved-variables file: old price history is stored compactly even in short sessions.
+
+**Comfort**
+- 7-day price history in the tooltip is available again as an option (Options > Tooltip, off by default).
+- Crafting costs in the profession window tooltip even without the profit window open.
+- No more cut-off texts in Market, Accounting and Help – checked in all 10 languages.
+- CSV export: the "trend 30 days" column names the reason for short histories instead of staying empty.
+
+**Your data is safe**
+- If a single saved entry is damaged, AHSentinel still loads without errors: only that entry is reset, the original is kept as a backup.
+
+======================================================================================================
+C) DISCORD-ANKÜNDIGUNG (announce/ahsentinel__ahsentinel-0.66.0.md)
+======================================================================================================
+## AHSentinel 0.66.0 – Rechenkern fertig
+
+**Deutsch**
+Die wichtigsten Neuerungen seit 0.65.476:
+- Verlässlichere Werte: einzelne überteuerte Angebote und unglaubwürdige Gewinne verfälschen keine Empfehlung mehr; der Absatz springt nicht mehr.
+- Verkaufen: ein klarer, immer gleicher Preisvorschlag – Verlust und Händler-Alternative stehen deutlich daneben.
+- Flüssiger: weniger Ruckeln beim Öffnen des Auktionshauses, nach dem Scan, beim Einstellen und im Berufsfenster.
+- Preise von AHledger stützen Werte, wenn deine eigenen alt sind (WoW Forever, Horde) – Kaufen und Sniper bleiben bei deinen eigenen Daten. Prices from AHledger (ahledger.com).
+- Deine gespeicherten Daten sind robuster: ein beschädigter Eintrag stoppt das Laden nicht mehr, das Original bleibt gesichert.
+Alle Einzelheiten im Changelog.
+
+**English**
+Highlights since 0.65.476:
+- More reliable values: single overpriced listings and implausible profits no longer distort recommendations; sales per day no longer jump.
+- Selling: one clear, consistent price suggestion – loss and vendor alternative shown right next to it.
+- Smoother: less stutter when opening the auction house, after scans, when posting and in profession windows.
+- Prices from AHledger support your values when your own data is old (WoW Forever, Horde) – buying and Sniper stay on your own data. Prices from AHledger (ahledger.com).
+- Sturdier saved data: a damaged entry no longer stops loading, the original is kept as a backup.
+Full details in the changelog.
