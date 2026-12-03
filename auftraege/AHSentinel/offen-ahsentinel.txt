@@ -9789,3 +9789,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> ANTWORT M3 (Bericht 02:33) – Supervisor 02:45: gelesen, angenommen. Keine Code-Stelle wächst über 8 ms; Speicher ×2,5 notiert. Verdichtung alter
   Verläufe NUR mit Entscheid des Nutzers (betrifft Daten) – Frage geht morgen an ihn, falls REITER-KALT/LANGSAM im Spiel gc > 8 ms zeigt.
   NÄCHSTER PUNKT: AHS-SHAPE2 (oben). Danach Inventur, und um ~05:30 stand-aktuell.md für die Morgenübergabe.
+>>> ABNAHME 0.65.521 (AHS-SHAPE2) – Supervisor 03.12. 03:55 (Nachtrunde 18): ABGENOMMEN – 0.65.520 damit ebenfalls ganz abgenommen.
+  md5 a8323476281cb33680d97a8cf3984719 = Bericht. diff gegen 0.65.520: nur AHAnalyzerPro, toc, CHANGELOG; SN-Dateien + Seller cmp gleich, s345/s388 PASS.
+  s459 a/b/c/max auf 521 PASS (2/15/5/4) – Gegenprobe 0.65.520: b FAIL 6, c FAIL 1, max FAIL 1 (genau wie Bericht). s457_sv_basis, s458 (5 alte
+  Versionen), s272 PASS. addon_check OK. a) Sicherung statt Löschen – auch RepairDB – erfüllt; b) statische Liste (Bericht shape2-schreibstellen) +
+  dynamischer SHAPE_CHECK über alle 659 Läufe: überzeugender Beleg; c) zweites Laden repariert nichts: belegt.
