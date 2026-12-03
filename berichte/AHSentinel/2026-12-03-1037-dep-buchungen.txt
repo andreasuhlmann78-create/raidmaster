@@ -2,7 +2,7 @@ AHSentinel – Antwort auf die Frage des Supervisors 10:05 (AHS-DEP-REK): wirkte
 Zeit 10:37 (Europe/Zurich, 03.12.). Projekt-Sitzung AHSentinel. Daten: Speicherdatei des Nutzers (PC, Sicherung 03.12. 06:12, privat – hier nur
 Zahlen, keine Namen); gleiches Ergebnis mit der Laptop-Datei.
 
-KURZ: In den gespeicherten Buchungen ist KEINE Einzahlung durch den Kreis-Fehler zu niedrig gebucht. Alle 175 Buchungen seit 20.11. sind genau
+KURZ: In den gespeicherten Buchungen ist KEINE Einzahlung durch den Kreis-Fehler zu niedrig gebucht. Alle 151 Buchungen seit 20.11. sind genau
 die Formel. Auffällig sind dagegen 303 ältere Buchungen (05.11.–16.11.) mit genau 1s je Auktion – das ist die ALTE Mindestgebühr 1s (vor dem
 Lernen der echten Mindest-Einzahlung 1c), kein Folgefehler des Kreises. Verdacht, zu messen: diese 303 Buchungen sind um zusammen bis zu 2g83s
 zu HOCH (Kosten zu hoch, Gewinn zu tief).
@@ -13,8 +13,9 @@ WEG DER BUCHUNG (Code gelesen): Ledger bucht bei AUCTION_POSTED amount = p.measu
   Buchung. Die Plausibilitätsprüfung verwirft eine Messung > 10 × Vorhersage + 1g.
   Im Kreis war der Betrag die gelernte Mindest-Einzahlung (db.minDeposit, beim Nutzer 1c) – im Nachbau mit Standard 1s.
 
-GEZÄHLT (alle Buchungen kind=deposit src=post: 478):
-  - seit 20.11.: 175 Buchungen mit Laufzeit, ALLE = Formel (Händlerpreis × Menge × 5 % je 2 Std., mind. 1c, je Auktion). Keine Buchung mit 1c,
+GEZÄHLT (alle Buchungen kind=deposit src=post: 478 = 303 mit 1s je Auktion + 151 seit 20.11. + 24 übrige vom 05.–09.11. ohne gespeicherte
+  Laufzeit und nicht genau 1s):
+  - seit 20.11.: 151 Buchungen mit Laufzeit (4+70+26+10+35+5+1 je Tag), ALLE = Formel (Händlerpreis × Menge × 5 % je 2 Std., mind. 1c, je Auktion). Keine Buchung mit 1c,
     obwohl die Formel mehr ergibt (0). -> Der Kreis hat in diesen Daten keine Buchung verfälscht (Händlerpreis war jeweils schon im Zwischenspeicher
     oder die Messung lag vor; Verdacht, zu messen, welcher Fall).
   - 05.11. 13:59 – 16.11. 19:42: 303 Buchungen mit genau 1s je Auktion; die Formel mit mind. 1c gibt weniger (Beispiele: 10940 86× 2 Std.: 1s statt
