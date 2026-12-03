@@ -1371,3 +1371,9 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   ≤ 1 Abruf/Std. für alle per Test über 3 Std. belegt, Gegenprobe ohne Teilen 3 Abrufe/Minute; Sperre "holt gerade" mit 5-Min.-Zeitlimit; 429/Retry-After gilt
   für alle; Rechner-Nr. statt Namen. Alte Uploader holen weiter selbst (bis alle auf 2.3.35).
   Im Feld zu bestätigen (Nutzer): Laptop-Fenster nach dem Update "Fremdpreise: … geteilt von Rechner <Nr.>" bzw. "selbst geholt".
+>>> BELEG 2.3.35 im Feld (Laptop, 03.12. 16:09–16:11, Bild des Nutzers): Selbst-Update auf 2.3.35 gelungen (neues Fenster 2.3.35, Suche 0.0 s);
+  16:09:21 "Fremdpreise: geteilte Tabelle aktiv (Rechner 13aa) – höchstens 1 Abruf je Stunde für alle"; 16:11:27 neue Meldung wie beauftragt "AHledger setzt die
+  Verbindung aus diesem Netz zurück (… 10054) – ein anderer Rechner liefert ggf. die Preise; nächster Versuch in 1 Std." Noch offen im Feld: erste echte
+  Teilung (ein Rechner mit 2.3.35 in einem Netz, das AHledger durchlässt) und Lieferung nach 502 mit base_tree (Zeile im Fenster).
+  Frage (NIEDRIG): "geteilte Tabelle aktiv (Rechner 13aa)" erscheint, obwohl noch keine Tabelle geteilt sein kann (Laptop selbst gesperrt) – heisst die Zeile
+  "Teilen eingeschaltet, eigene Nr. 13aa"? Dann so formulieren, damit sie nicht wie "Tabelle vorhanden" gelesen wird.
