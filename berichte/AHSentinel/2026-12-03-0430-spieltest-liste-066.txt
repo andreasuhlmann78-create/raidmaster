@@ -1,0 +1,44 @@
+BERICHT AHSentinel – Spieltest-Liste 0.66.0, Stand 0.65.521 (Nacht-Hinweis 5, C2; ersetzt die Liste im Bericht 2026-12-02-1835) · 03.12.2026 04:30
+Projekt-Sitzung AHSentinel. Für den Nutzer: neueste Version (0.65.521), Entwicklermodus an. 8 Punkte, Reihenfolge nach Ort im Spiel.
+Nach allen Punkten EINMAL: /ahs protokoll (geht automatisch an die Prüfung) und ein Bild von /ahs prüfliste.
+
+UNTERWEGS (nach dem Einloggen, irgendwo)
+1. HILFE-HÖHE (0.65.519)
+   Tun: im Chat  /run AHAnalyzerPro.UI:ShowHelp("start")
+   Sehen: der ganze Text der Startseite steht ÜBER dem Knopf „Alles klar“, nichts überdeckt.
+   Schicken: Bild, falls Text den Knopf berührt (sonst nichts).
+
+AM BERUFSFENSTER (Auktionshaus zu)
+2. TT-REZEPT + BERUF-MERKEN (0.65.509/0.65.513)
+   Tun: Schneiderei (oder Beruf mit vielen Rezepten) öffnen, 3 Sekunden warten, Maus auf ein Rezept, dessen Ergebnis entzauberbar ist.
+   Sehen: Tooltip mit Herstellkosten („Herstellen statt Kaufen“); Chat „TT-REZEPT erledigt (erkannt)“; kein Ruckeln beim Öffnen.
+   Schicken: nichts extra – die Protokollzeile BERUF-MERKEN (Rechenzeit, Bilder, längstes Stück) kommt mit /ahs protokoll.
+
+IM AUKTIONSHAUS
+3. LEINENSTOFF-AUKTION (aus dem Test 02.12. 10:42)
+   Tun: „Meine Auktionen“ – die Leinenstoff-Auktion zu 50g abbrechen.
+   Sehen: Auktion weg. Schicken: nichts.
+4. ABBRECHEN-GRAU (0.65.501)
+   Tun: /reload, Auktionshaus öffnen, oben „Meine Auktionen“, sofort „Aktualisieren“, Maus auf „Abbrechen“.
+   Sehen: der Knopf ist grau, solange Preise fehlen, und wird danach normal.
+   Schicken: Bild der Prüfliste (Punkt hakt sich selbst ab).
+5. REITER-KALT (0.65.515)
+   Tun: direkt nach /reload jeden Reiter des AHSentinel-Fensters EINMAL anklicken (Übersicht, Kaufen, Markt, Verkaufen, Buchhaltung …).
+   Sehen: kein spürbares Hängen beim ersten Klick.
+   Schicken: nichts extra – je Reiter eine Zeile REITER-KALT (ms, Tabellen-Zeilen, Speicher) im Protokoll.
+6. VOLLSCAN-2X + Messung eigener Speicher (0.65.509/0.65.510/0.65.514)
+   Tun: Vollscan starten (/ahs vollscan), fertig laufen lassen, 15 Min. später den zweiten.
+   Sehen: kein Ruckeln während und nach dem Scan. Rot ist nur erlaubt mit „davon ProfessionSentinel … (anderes Addon, du musst nichts tun)“.
+   Schicken: nichts extra – Protokollzeile „Messung eigener Speicher X ms“ (bei X ≥ 16 ms entscheidet ihr: nur jeden 2. Vollscan / auf Knopf).
+7. TR-ALLES (letzter Punkt im AH, dauert einige Minuten)
+   Tun: Auktionshaus offen, /ahs testroutine alles, nichts anklicken bis die Zusammenfassung im Chat steht.
+   Sehen: Zusammenfassung „… 0 FEHLER“ (bekannt rot nur T359 Sniper-Zielzeile, wartet auf deine Freigabe).
+   Schicken: nichts extra – der Bericht geht mit der Testroutine an die Prüfung.
+
+ZUM SCHLUSS
+8. AUSLOGGEN / Grösse der Speicherdatei
+   Tun: normal ausloggen; Grösse von WTF\Account\<Konto>\SavedVariables\AHSentinel.lua ablesen.
+   Sehen/Schicken: die Grösse in MB (Vergleich mit 32 MB vom 01.12.; kompakter Preisverlauf).
+
+Danach (Sitzung AHS): Befunde beheben -> 0.66.0 nur Versionsnummer + Texte (Entwurf 2026-12-03-0430-entwurf-066-texte.txt) -> Bericht -> Abnahme
+Supervisor -> CurseForge um 18:00 nach Freigabe.
