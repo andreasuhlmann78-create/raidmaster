@@ -10115,3 +10115,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   HINWEIS (NIEDRIG, für L2): Paare entstehen nur INNERHALB einer Sitzung (vglPrev/vglPrevT liegen im Arbeitsspeicher, Z. 1900) und ohne Abstandsfilter –
   bei 1 Vollscan je Sitzung wächst der Zähler nicht. Die Minuten je Paar stehen im Ring, Filter (z. B. 15–90 Min.) also in L2 möglich. Bitte in L2 belegen,
   wie viele Paare je Tag tatsächlich entstehen; falls zu wenige: Vorschlag (eigene Scan-Zusammenfassung der 5 Items über /reload hinweg) zur Entscheidung.
+>>> AUFTRAG AHS-FULL-PAR1 (MITTEL, Entscheid Nutzer 03.12. 19:15 "beides umsetzen") – Testläufe schneller, OHNE weniger zu prüfen.
+  (1) FULL AUFTEILEN: Szenarien in zwei Gruppen – "Zeit" (alles, was Bild-/Schritt-ms, Takt, Ruckeln, Speicher je Bild, LANGSAM-Grenzen, SN-Takt bewertet;
+      Liste per grep + Kennzeichnung, im Zweifel "Zeit") läuft ALLEIN wie bisher; alle übrigen ("Funktion") parallel auf N Kernen (nproc − 1), jede auf
+      eigener Kopie des Addons/Arbeitsordners (keine geteilten Dateien). Reihenfolge: Funktion parallel, DANACH Zeit allein (nie gleichzeitig).
+      Pflicht-Belege im Bericht der Einführungs-Version: (a) Liste der Zeit-Gruppe mit Begründung je Kriterium; (b) EIN Durchlauf alt (seriell) und neu
+      (geteilt) auf derselben Version: gleiche Szenario-Namen, gleiche Zahl BESTANDEN/FEHLGESCHLAGEN, Ausgabe je Szenario gleich (ohne Zeitzahlen);
+      (c) Dauer alt/neu gemessen; (d) Gegenprobe: ein absichtlich eingebauter Fehler wird im geteilten Lauf gefunden. Der Ablauf-Befehl im Repo dokumentiert.
+  (2) BÜNDELN: sehr kleine Änderungen (eine Zahl, ein Text, ein Kommentar, ein Test ohne Code-Änderung) in die nächste Version mit, statt eigene Version
+      mit eigenem FULL. Ausnahmen: HOCH-Befunde und Freigaben, die ausdrücklich "eigene Version" verlangen (z. B. SN-Dateien) – die bleiben einzeln.
+  Gilt sofort für (2); (1) als eigene Version mit den Belegen, danach für alle weiteren.
