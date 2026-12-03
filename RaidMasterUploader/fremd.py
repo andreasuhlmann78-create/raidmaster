@@ -54,6 +54,11 @@ def enabled(cfg: dict) -> bool:
     return cfg.get(CONFIG_KEY) is True
 
 
+def mark_off(st: dict, version: str):
+    """UP-FREMD-URLERR: Schalter aus -> das steht auch in der Daten-Lieferung (stand.json "fremd_status")."""
+    st.setdefault("daten", {})["fremd_status"] = {"status": "Schalter aus", "letzter": 0, "ok": 0, "version": version}
+
+
 def default_for(cfg: dict) -> bool:
     """Erster Start mit 2.3.31: bestehende Installation (Pfad zu RaidMaster.lua schon gespeichert = Nutzer und Offiziere) -> AN;
     neue Installation -> AUS (Entscheid 06:27: Offiziere an, Standard für neue Installationen aus)."""
@@ -465,6 +470,14 @@ class Fremd:
     def lua_path(self) -> str | None:
         return os.path.join(self.addons_dir, ADDON, LUA) if self.addons_dir else None
 
+    def _done(self):
+        """UP-FREMD-URLERR (2.3.33): Ergebnis JEDES Abrufs auch in die Daten-Lieferung (stand.json "fremd_status"), damit je Rechner
+        belegbar ist, warum keine Preise kommen (Schalter aus, Netz/Zertifikat, HTTP-Status, Tabelle verworfen). Nur Text + Zeiten."""
+        self.st.setdefault("daten", {})["fremd_status"] = {
+            "status": str(self.s.get("status") or "")[:200], "letzter": int(self.s.get("letzter") or 0),
+            "ok": int(self.s.get("ok_zeit") or 0), "version": self.version}
+        self.save()
+
     def tick(self) -> str | None:
         """Ein Schritt im Hauptablauf. Rückgabe zum Testen: None (nichts zu tun) oder ein Kurzwort."""
         if not self.enabled():
@@ -484,30 +497,30 @@ class Fremd:
         except Exception as e:  # noqa: BLE001 – Netzfehler: eine Zeile, weiter
             why = net_reason(e)                          # UP-FREMD-URLERR (2.3.33): Grund nennen, nicht nur den Klassennamen
             self.s["status"] = f"kein Netz ({why})"
-            self.save()
+            self._done()
             self.log(f"Fremdpreise: Abruf nicht möglich ({why}) – nächster Versuch in 1 Std.")
             return "netz"
         if status == 304:
             self.s["status"] = "unverändert (304)"
-            self.save()
+            self._done()
             return "304"
         if status in (429, 503):
             wait = max(INTERVALL, retry_after(h, now))
             self.s["naechster"] = int(now + wait)
             self.s["status"] = f"HTTP {status}, warte {wait // 60} Min."
-            self.save()
+            self._done()
             self.log(f"Fremdpreise: AHledger antwortet {status} – nächster Versuch in {wait // 60} Min.")
             return str(status)
         if status != 200:
             self.s["status"] = f"HTTP {status}"
-            self.save()
+            self._done()
             self.log(f"Fremdpreise: AHledger antwortet {status} – nächster Versuch in 1 Std.")
             return str(status)
         try:
             stand, items = parse_table(body, now)
         except ValueError as e:
             self.s["status"] = f"Tabelle verworfen ({e})"
-            self.save()
+            self._done()
             self.log(f"Fremdpreise: Tabelle verworfen ({e}) – nichts geschrieben.")
             return "verworfen"
         # Stufe A: Abgleich im Speicher
@@ -533,8 +546,9 @@ class Fremd:
         etag = header(h, "ETag")
         if etag and wrote:
             self.s["etag"] = etag
-        self.s.update({"status": "ok", "stand": int(stand), "items": len(items), "bytes": len(body), "datei_bytes": wrote})
-        self.save()
+        self.s.update({"status": "ok", "stand": int(stand), "items": len(items), "bytes": len(body), "datei_bytes": wrote,
+                       "ok_zeit": int(now)})
+        self._done()
         self.log(f"Fremdpreise: {len(items)} Items von AHledger (Stand {time.strftime('%d.%m. %H:%M', time.localtime(stand))}, "
                  f"{len(body) // 1024} KB) – {'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. "
                  f"Abgleich: {stat['zeile']}")
