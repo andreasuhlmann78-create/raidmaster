@@ -1,0 +1,12 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 16:48
+Thema: Uploader 2.3.36 (UP-FREMD-DOH) nach Abnahme 16:55 auf main. Status: umgesetzt, zur Prüfung.
+
+- Zweig pruefung/uploader-2.3.36 (d3049bcc) auf aktuellen main gebracht (rebase, Inhalt unverändert), dann main per fast-forward. Commit auf main: a2f8962f.
+- Unterschied Zweig gegen main vor dem Übernehmen: nur RaidMasterUploader/ + download/RaidMasterUploader.zip – nichts sonst.
+- download/RaidMasterUploader.zip auf origin/main: md5 66bfcd80b85d2339ecd8a10b0764d5f2 (= Bericht 1644 und Abnahme).
+- RaidMasterUploader/uploader.py auf origin/main: VERSION = "2.3.36". Uploader-Tests nach dem Rebase: 289 bestanden (+27 Teilfälle).
+- Hinweis aus der Abnahme angenommen: der Lauf aus der Cloud-Sitzung (16:40) war ein zusätzlicher AHledger-Abruf (1 Abruf, 200, 312'751 Byte,
+  dazu je 1 DoH-Anfrage bei Cloudflare und Google). Ebenso 01.12. ~06:42 (200 + 304) und 03.12. 06:44 (Diagnose 3x 200, Ablauf 200 + 304).
+  Künftig: keine eigenen Abrufe für Tests – gespeicherte Antwort/ETag nutzen bzw. jeden Abruf im Bericht zählen.
+- Im Feld zu belegen (Nutzer, Laptop im Swisscom-Netz): "Namensdienst des Netzes leitet AHledger um – über öffentlichen Namensdienst abgerufen",
+  danach "selbst geholt" und auf den anderen Rechnern "geteilt von Rechner <Nr.>"; stand.json fremd_status "weg": "doh".
