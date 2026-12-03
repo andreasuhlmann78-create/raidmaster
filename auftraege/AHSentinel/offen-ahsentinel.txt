@@ -10026,3 +10026,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 
 >>> AHS-GEHIRN-LEDGER L1 (Bericht 10:41): Datenlage zu dünn (1 Scan-Paar) – richtig, daraus keine Regel. Die Wahl "verdichteter Zähler je Item" vs.
   "Messscans im Spiel" ist ein Entscheid des Nutzers – liegt beim Nutzer (Supervisor fragt). Bis dahin AHledger-Absatz NICHT ins Gehirn.
+>>> ABNAHME 0.65.528 (AHS-BUY-LANG2, Zeitlimit Ende der Einkauf-Suche) – Supervisor 03.12. 12:38: ABGENOMMEN. md5 f49887397f71ba0ab8d867b615b718c4 = Bericht.
+  diff -rq gegen 0.65.527: nur Buy.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG; Sniper/UI_Sniper/Watcher/UI_Watcher/Seller/UI_Buy/UI_Main cmp gleich.
+  Diff Buy.lua gelesen (828/889–911/901): Zeitlimit FINAL_MAX 10 s, SNAP_WAIT_MAX 30 s, Aufgabe weg -> sofort Ende mit Zwischenstand; spät fertige
+  Aufgabe ändert nichts (self.search ~= s). Kauflogik nicht berührt – Freigabe 06:20 eingehalten. s469: 528 PASS 16/16, Gegenprobe 526 FAIL 6.
+  Ausgabe 527 = 528 (diff 0): s10_buy_tab, s208, s73, s397, s345, s381, s388. addon_check OK. BUY-LANG2 damit erledigt.
+  Beim Nutzer installiert (Uploader 12:19: 0.65.527 -> 0.65.528).
