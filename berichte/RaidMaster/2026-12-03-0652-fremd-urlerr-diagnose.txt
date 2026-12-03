@@ -1,0 +1,40 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 06:52
+Thema: UP-FREMD-URLERR Nachtrag (bestätigt 06:42) und Beleg je Rechner (924b6e69, ce7f7575). Status: umgesetzt, zur Prüfung.
+Uploader 2.3.33 NUR auf Zweig pruefung/uploader-2.3.33 (Commit 5d16410e, auf aktuellem main), main unverändert (2.3.32).
+Unterschied gegen main: nur RaidMasterUploader/ (+ Fremdpreise-Diagnose.bat) + download/RaidMasterUploader.zip, md5
+230818c17adef4e9ce0220800eada46d (25 Einträge). Ersetzt den Stand aus Bericht 0528 (dort md5 75010efb, d354f3d2).
+Tests: 245 bestanden (+17 Teilfälle), py_compile ok, addon_check --report Exit 0, kein FEHLER.
+
+1. Wo holte 2.3.31 am 01.12. "echt"? – Richtigstellung:
+   Der "echte Lauf" in Bericht 0645 lief NICHT im Windows-Uploader, sondern mit fremd.py in einer Linux-Umgebung des damals verbundenen
+   Rechners (Python, eigene Zertifikate). Er belegt Feldreihenfolge, 200/304/ETag – nicht, dass Windows-Python am PC die Verbindung schafft.
+   Im echten Uploader belegt (stand.json, nur gelesen): NUR der Laptop liefert "fremd" (2.3.31, ab 01.12. 17:12, durchgehend).
+2. Je Rechner (stand.json aller 40 Lieferungen 01.12. 13:27 – 03.12. 06:12 durchgesehen, Namen nicht genannt):
+   - Laptop des Nutzers: 2.3.31, "fremd" in jeder Lieferung -> geht.
+   - PC des Nutzers: lief 29.11.–03.12. nicht; seit 03.12. 05:19 mit 2.3.32, 6 Lieferungen bis 06:12 ohne "fremd"; im Fenster 05:18 und ~06:18
+     URLError -> Abruf scheitert vor jeder HTTP-Antwort.
+   - Offizier-Rechner 2.3.31: 6 Lieferungen 01.12. 18:30 – 02.12. 20:42 (über 26 Std.), NIE "fremd". Schalter: bestehende Installation ->
+     an (Pfad steht in jeder Konfiguration, choose_path speichert ihn; einstellungen.py übernimmt nur webhook_url/test_webhook_url/bot_id und
+     lässt den Rest der Datei stehen). Da bei ~stündlichem Abruf in 26 Std. kein einziger Erfolg kam, Verdacht, zu messen: derselbe Fehler wie
+     am PC (Windows). Bisher NICHT belegbar, weil ein Fehlschlag nicht in die Lieferung kam -> neu "fremd_status" (Punkt 3d).
+   - Offizier-Rechner 2.3.30: letzte Lieferung 30.11. 17:53 (laut Nutzer offline) – kein Befund.
+3. Umgesetzt in 2.3.33 (zusätzlich zu Bericht 0528)
+   a) Grund im Fenster (Bericht 0528): z. B. "Abruf nicht möglich (URLError: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] …)".
+   b) Fremdpreise-Diagnose.bat (uploader.py --fremd-diagnose): ruft einmal ab und zeigt Uploader-Version, Python, Betriebssystem,
+      ssl.OPENSSL_VERSION, certifi ja/nein (+Pfad), Zahl der geladenen Windows-/System-Stammzertifikate, Proxy (nur http/https, Passwort als ***),
+      DNS-Adressen von api.ahledger.com und DREI Abrufe: Uploader-Zertifikate (Windows + certifi), nur Windows/System, nur certifi – mit
+      Status/Bytes/Zeit/Tabelle gültig bzw. Grund. Prüfung der Zertifikate bleibt IMMER an (Test prüft CERT_REQUIRED + check_hostname).
+      Ergebniszeile: "geht" / "geht nur mit …" / "Zertifikat wird nicht anerkannt (certifi fehlt …)" / "kein Abruf möglich". Schreibt nichts.
+      Vorher wird certifi (falls fehlt) wie bei Daten-Verbindung-testen.bat installiert. LIESMICH/README_EN Punkt 7: Hinweis auf die Bat.
+   c) Behebung je nach Grund: Zertifikate bei jedem Abruf neu laden; bei CERTIFICATE_VERIFY_FAILED und fehlendem certifi wird certifi einmal
+      nachinstalliert (ensure_certifi) – nie Prüfung abschalten. Weitere Behebung erst, wenn der Grund aus der Diagnose belegt ist.
+   d) NEU "fremd_status" in stand.json je Rechner: Ergebnis JEDES Abrufs ("ok", "kein Netz (<Grund>)", "HTTP 429 …", "Tabelle verworfen …",
+      "Schalter aus"), Zeit des letzten Versuchs, Zeit des letzten Erfolgs, Uploader-Version. Nur Text/Zeiten, keine Preise.
+      Damit ist ab 2.3.33 je Rechner belegbar: Schalter aus / Netz-Zertifikat / nie gelaufen.
+   Tests neu: Diagnose (Zertifikat abgelehnt ohne certifi, nur certifi geht, Proxy ohne Passwort), test_status_in_daten_lieferung
+   (Fehler -> Status mit Grund, Erfolg -> ok + Zeit, 429 -> letzter Erfolg bleibt, Schalter aus).
+4. Echter Abruf aus der Cloud-Sitzung (03.12. 06:44, Linux, jetzt erreichbar): Diagnose: Uploader/Windows-System/certifi je HTTP 200,
+   309'267 Byte, 0,17–0,46 s, 7'021 Items, Stand 03.12. 06:30. Fremd-Ablauf echt: Abruf 1 = 200, User-Agent "RaidMasterUploader/2.3.33
+   (AHSentinel)", ETag gemerkt, Datei 441'925 Byte mit felder (8 Spalten), ohne ablauf; Abruf 2 (+1 Std.) mit If-None-Match = 304, Datei
+   bleibt. (Belegt damit C2 im Netz; die Windows-Frage bleibt für die Diagnose am PC.) Testdatei danach gelöscht.
+5. Für den Nutzer (nach Annahme): am PC Fremdpreise-Diagnose.bat doppelklicken und den Text in den Chat geben.
