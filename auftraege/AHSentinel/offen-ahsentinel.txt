@@ -9907,3 +9907,19 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> ANTWORT AHS-TTREZ4 (Bericht 05:39) – Supervisor 05:58: ERLEDIGT ohne Version – siehe KORREKTUR 05:30 (Protokoll 05:27: Hexerrobe ist ein der Figur
   UNBEKANNTES Rezept, "dieses NICHT gefunden" richtig; Chat "TT-REZEPT erledigt (erkannt)" kam für Item 5766). Dein Nachbau kommt zum selben Schluss;
   s461 als Schutztest behalten. Weiter: T359 (Freigabe 04:45) – seit 04:49 nur der Test s460, bitte die Version jetzt fertig machen; danach AHS-GEHIRN-LEDGER.
+
+>>> SPIELTEST TR-ALLES 0.65.521 (Nutzer 03.12. 06:02, PC, deDE, modern) – Supervisor 06:10: 3 von 9 bestanden, 3 FEHLER (1192 OK, 6 FEHLER, 34 übersprungen), offen 3.
+  Teil 1 Auto: 4 FEHLER + SANDBOX FEHLER "3 Pfade, wiederhergestellt in 2 Durchgängen: pd7.lastIn.items, pd7.lastIn.t, pd7.lastIn.entries" -> eine Prüfung
+    schreibt ECHTE Daten (PD7) und die Sandbox musste reparieren. Befund AHS-TR-SB1 (HOCH, Datensicherheit): welche Prüfung? Ursache belegen, Prüfung
+    so bauen, dass pd7.lastIn nicht berührt wird; Test: Sandbox OK nach TR-ALLES im Nachbau mit Spieldaten. (Die 4 FEHLER-Zeilen fordere ich beim Nutzer an.)
+  Teil 2 Oberfläche: 1 FEHLER (vermutlich T359, Sniper-Zielzeile – Version mit Freigabe 04:45 noch nicht da; Zeile folgt).
+  Teil 6 AH: 1 FEHLER T459 T-VF2: "3. Vollscan der Sitzung · Abfall 4474 KB · bleibender Zuwachs 20285 KB (Testhilfe: volle Bereinigung vor/nach) · Verdacht
+    Leck · angelegt 24759 KB ohne gelesene Auktionen (gelesen 21565 KB)" – soll bleibend ≤ 512 KB. Zusammen mit VOLLSCAN-2X 05:48 (+26474 KB) = AHS-VS-LECK1
+    (HOCH): pro Vollscan bleiben ~20 MB. Ursache mit Spieldaten belegen (welche Tabelle wächst je Scan: Preisverlauf/PD7, Verfolgung V4, Absatz, Lern-DB,
+    learn:factor …), dann beheben. Erwartung nach Fix: 3 Vollscans hintereinander im Nachbau, bleibend ≤ 512 KB je Scan.
+  Vollscan-Messung (3. Scan): längste Lücke 94 ms im Nachlauf, aber "langsamster Abonnent: keiner gemessen", "12 Bilder über 33 ms: eigene Arbeit Ø 5,5 ms
+    (höchstens 11) · Rest Ø 51,7 ms (Spiel/andere Addons) · Item-Antworten 3485". Lua gesamt 912 -> 1028 MB (höchstens 1060 MB). Bitte belegen: kommt der
+    Rest aus den 3485 Item-Antworten (GET_ITEM_INFO_RECEIVED – AHS fragt sie an?) oder aus anderen Addons? Wenn AHS die Anfragen auslöst: drosseln/verteilen.
+  Gesehen, ohne neuen Befund: HILFE-GRP de/en ✓, Sniper S1–S13 31 OK ✓, Wächter 3 Min. längste Rechenzeit 6 ms ✓, Buchhaltung Lücke 2,2 % (Ziel ≤ 1 %, bekannt),
+    Prognose 80–100 % vorhergesagt 97 % / verkauft 38 % (TB138-4, bekannt), MARKT-KERN neu Brier 0,236 < Grundlinie 0,477 ✓.
+  Hinweis zur Lieferung: Testberichte vom PC kommen wegen UP-422-GROSS (RaidMaster) nicht ins Repo – Ergebnisse hier per Text des Nutzers.
