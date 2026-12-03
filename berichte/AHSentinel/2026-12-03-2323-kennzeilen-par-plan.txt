@@ -1,0 +1,33 @@
+AHSentinel – Kennzeilen @zeit/@funktion für tools/par_plan.py (Vorschlag Bericht 0.65.539 Punkt 3, angenommen Supervisor 03.12. 22:40) – umgesetzt, zur Prüfung
+Zeit 23:23 (Europe/Zurich, 03.12.). Projekt-Sitzung AHSentinel. Nur Testwerkzeug im Repo AHAnalyzerPro (tests/wowsim), kein Addon-Release.
+Commit 16d046d auf origin/main.
+
+1. REGEL (Kopf von tools/par_plan.py)
+  Im Kommentarblock direkt vor "S.name = function" eine Zeile:  -- @zeit: <Grund>   oder   -- @funktion: <Grund>
+  - @zeit -> Gruppe zeit (immer). @funktion -> Gruppe funktion, auch wenn grep trifft (nur für Fehltreffer).
+  - Ohne Kennzeile: grep (Kriterien K) wie bisher, unbekannter Name = zeit.
+  - PRÜFUNG mit Abbruch (stderr "FEHLER Kennzeile: …", Exit 2 -> run_par.sh bricht mit "FEHLER: tools/par_plan.py" ab):
+    @funktion bei Uhr im Szenario (os.clock/debugprofilestop/GetTimePreciseSec), bei Testroutine/Sniper-Test oder bei einer Hilfsfunktion mit Uhr;
+    Kennzeile ohne Grund. Eine Code-Zeile zwischen Kennzeile und S.name hebt die Kennzeile auf.
+  - Übersicht: python3 tools/par_plan.py --kennzeilen
+
+2. AUSGEZEICHNET (5 Szenarien, je Grund in der Kennzeile) – nur sichere Fehltreffer:
+  s286_tsk1v_schritte16  "40 Schritte über 16 ms" fester Text aus vorgegebenen Fällen
+  s434_pl_tt_rezept      "LANGSAM" nur im Kommentar
+  s435_prot_filter       LANGSAM-Zeile fest eingetragen (D:Add), nur gesucht
+  s452_tr_details_sprache "175 ms" fester Wert in der Übersetzungsprüfung (läuft 3× je Sprache)
+  s477_pl_handok         "Lücke 81 ms" fester Text in der Prüfliste
+  Bewusst NICHT ausgezeichnet (unsicher, bleiben zeit): s11 (Runden je Minute – Aufgaben-Budget nach echter Zeit), s309 (Abgabe-Budget 0,0001 ms),
+  s408 (waitFor mit Hintergrund-Aufgabe), s9/s10/s264/s402/s413/s416/s468 (messen Schritte/Bilder), alle Sniper-Szenarien s352–s380/s407.
+  Ergebnis: Zeit-Szenarien 126 -> 121.
+
+3. BELEGE
+  (a) tools/test_par_plan.py (neu, arbeitet auf Kopien): 7/7 – unverändert Exit 0; @funktion-Szenarien nicht in der Zeit-Liste; s479 (os.clock) bleibt zeit;
+      @funktion an s479 -> Exit 2 + FEHLER; Kennzeile ohne Grund -> Exit 2; @zeit an s480 wirkt; Code-Zeile dazwischen hebt auf.
+      Gegenprobe mit par_plan.py von vorher: FEHLER 3/7 (4 Punkte rot).
+  (b) Plan alt/neu (PLAN_OUT von run_all.sh, 736 Läufe): Einheiten und Reihenfolge gleich (cut -f2- identisch); geändert nur die Gruppe von 7 Einheiten
+      (s286, s434, s435, s452 ×3, s477) zeit -> funktion.
+  (c) Lastprobe: die 7 Läufe dreimal, je zwei gleichzeitig (wie Gruppe funktion) + s1_performance als Last daneben: 21/21 PASS.
+  Der nächste FULL (nächste Version) läuft mit der neuen Einteilung – Ergebnis im Bericht der Version.
+
+NÄCHSTE: FREMD-MAX B4, B3/B12, B9, B8 (Plan 19:55); F2 wartet auf Entscheid 04.12.; B5-Schwelle nach Messung.
