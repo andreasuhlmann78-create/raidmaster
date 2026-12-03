@@ -9775,3 +9775,17 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   s454@ruRU PASS, s272 PASS. addon_check OK. "todo" auf Spanisch/Portugiesisch als Fehlalarm erkannt und behoben: gut.
   FULL 627/1: der eine Fehlschlag ist s457_sv_kaputt (Test für 0.65.520, im FULL-Vorlauf mitgelaufen) – akzeptiert, da belegt; in 0.65.520 muss
   der FULL wieder ganz grün sein. Nacht-Hinweis 4 (00:56) damit erledigt.
+>>> PRÜFUNG 0.65.520 (M2 SV-Robustheit) – Supervisor 03.12. 02:45 (Nachtrunde 16): CODE ANGENOMMEN MIT NACHARBEIT (MITTEL, vor 0.66.0).
+  md5 5401e10d491d3fdf88cb7f3a09d951bf = Bericht. diff gegen 0.65.519: nur AHAnalyzerPro (A:ShapeRepair, Aufruf in InitDB, Protokoll SV-REPARATUR), toc,
+  CHANGELOG; SN-Dateien + Seller cmp gleich, s345/s388 PASS. s457_sv_basis/s457_sv_kaputt (Standardfall) und s458 (5 alte Versionen) PASS, s272 PASS.
+  FULL 654/654 ganz grün: gut. Ursache (FillDefaults füllt nur fehlende Felder) belegt.
+  NACHARBEIT AHS-SHAPE2 (Grund: Buchhaltung/Gold-Sicherheit "nichts geht verloren", buchhaltung.md):
+   a) ShapeRepair LÖSCHT bisher still. Ein entfernter Wert muss erhalten bleiben: in db.svRepairBackup[pfad] = { t, v (Original), ver } (höchstens
+      50 Einträge, älteste raus), Protokoll nennt die Sicherung. Gilt besonders für ledger.*, books.*, sniper.*, watcher.*, DB_SHAPE_DYN-Einträge.
+   b) Die Typ-Form stammt aus EINER Grund-SV + EINEM echten Spielstand. Beleg fehlt, dass der Code jedes der ~233 Felder nur mit diesem Typ (oder nil)
+      schreibt. Bitte statisch prüfen (alle Schreibstellen "<feld> =" je Pfad, auch Sync-Empfang/Import/Migrationen) und als Liste in den Bericht;
+      jedes Feld mit mehr als einem Typ -> aus der Form nehmen oder beide Typen zulassen. Besonders: Felder, die Sync/Import aus fremden SV füllen.
+   c) Test: Wert mit falschem Typ -> nach /reload Standard UND Original in svRepairBackup; zweiter /reload repariert nichts mehr (keine Schleife).
+>>> ANTWORT M3 (Bericht 02:33) – Supervisor 02:45: gelesen, angenommen. Keine Code-Stelle wächst über 8 ms; Speicher ×2,5 notiert. Verdichtung alter
+  Verläufe NUR mit Entscheid des Nutzers (betrifft Daten) – Frage geht morgen an ihn, falls REITER-KALT/LANGSAM im Spiel gc > 8 ms zeigt.
+  NÄCHSTER PUNKT: AHS-SHAPE2 (oben). Danach Inventur, und um ~05:30 stand-aktuell.md für die Morgenübergabe.
