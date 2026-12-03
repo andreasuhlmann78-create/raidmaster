@@ -1,0 +1,56 @@
+ANLEITUNG für den Nutzer – Job-Repo "AHledger zentral" einrichten (UP-FREMD-ZENTRAL, Weg B, Entscheid 03.12. 19:56)
+Stand 03.12.2026 19:56. Dauer etwa 10 Minuten. Keine Schlüssel in Dateien, Commits oder Chats – nur in GitHub selbst eintragen.
+
+Was am Ende läuft: Ein eigenes PRIVATES Repo holt (zuerst nur auf Knopfdruck, nach der Abnahme stündlich) die AHledger-Tabelle und legt sie
+in den Zweig "ahledger" deines privaten Daten-Repos goldsentinel-daten. main des Daten-Repos wird nie angefasst.
+
+SCHRITT 1 – Privates Repo anlegen
+  1. github.com öffnen, angemeldet als andreasuhlmann78-create. Oben rechts "+" -> "New repository".
+  2. Repository name: goldsentinel-ahledger (Vorschlag).
+  3. Unbedingt "Private" wählen.
+  4. Haken bei "Add a README file" setzen (dann ist das Repo nicht leer). Sonst nichts ändern. "Create repository".
+
+SCHRITT 2 – Schlüssel anlegen (nur für das Daten-Repo, nur Inhalte lesen/schreiben)
+  1. Oben rechts Profilbild -> Settings -> ganz unten links "Developer settings" -> "Personal access tokens" -> "Fine-grained tokens"
+     -> "Generate new token".
+  2. Token name: ahledger-zentral. Expiration: "Custom" -> ein Datum in 1 Jahr (z. B. 04.12.2027) – im Kalender notieren, dann neu anlegen.
+  3. Resource owner: andreasuhlmann78-create.
+  4. Repository access: "Only select repositories" -> NUR goldsentinel-daten auswählen (nicht das neue Repo, nicht raidmaster).
+  5. Permissions -> Repository permissions -> "Contents": "Read and write". ALLES andere bleibt "No access"
+     ("Metadata: Read-only" setzt GitHub automatisch – das ist richtig).
+  6. "Generate token". Den angezeigten Schlüssel (beginnt mit github_pat_) KOPIEREN – er wird nur einmal angezeigt.
+     Nicht in eine Datei speichern, nicht in den Chat schreiben; direkt in Schritt 3 einfügen.
+
+SCHRITT 3 – Schlüssel und Ziel im neuen Repo eintragen
+  1. Das neue Repo goldsentinel-ahledger öffnen -> "Settings" -> links "Secrets and variables" -> "Actions".
+  2. Reiter "Secrets" -> "New repository secret": Name: DATEN_TOKEN, Secret: den Schlüssel aus Schritt 2 einfügen -> "Add secret".
+  3. Reiter "Variables" -> "New repository variable": Name: DATEN_REPO, Value: andreasuhlmann78-create/goldsentinel-daten -> "Add variable".
+  4. Links "Actions" -> "General": bei "Actions permissions" muss "Allow all actions and reusable workflows" stehen (Standard) – sonst so setzen,
+     "Save". (Gebraucht wird nur actions/checkout.)
+
+SCHRITT 4 – Workflow-Datei hinein (eine der zwei Möglichkeiten)
+  A) Bequem: im Chat schreiben "Job-Repo ist angelegt". Ich lege die Datei .github/workflows/ahledger.yml hinein (falls mein Zugang das darf).
+  B) Selbst: im Repo "Add file" -> "Create new file". Als Name genau eintippen: .github/workflows/ahledger.yml
+     Inhalt: die Datei RaidMasterUploader/zentral/ahledger.yml vom Zweig pruefung/uploader-2.3.37 im Repo raidmaster
+     (github.com/andreasuhlmann78-create/raidmaster/blob/pruefung/uploader-2.3.37/RaidMasterUploader/zentral/ahledger.yml -> "Raw" -> alles kopieren)
+     einfügen und darin RAIDMASTER_COMMIT durch pruefung/uploader-2.3.37 ersetzen (für den Testlauf; nach der Abnahme setze ich dort den
+     festen Commit von main ein) -> "Commit changes".
+  Der stündliche Zeitplan bleibt in der Datei AUSKOMMENTIERT (# vor "schedule" und "cron") – er wird erst nach der Abnahme eingeschaltet.
+
+SCHRITT 5 – Testlauf (genau EIN Abruf bei AHledger)
+  1. Im neuen Repo oben "Actions" -> links "AHledger zentral" -> rechts "Run workflow" -> grüner Knopf "Run workflow".
+  2. Nach 1–2 Minuten: der Lauf hat einen grünen Haken (ok) oder ein rotes X. Anklicken -> "holen" -> Schritt "AHledger holen und teilen":
+     dort steht eine Zeile "AHledger zentral: Ergebnis …; Status …; Items …". Diese Zeile (und oben rechts die Laufzeit) in den Chat kopieren.
+     Die Tabelle selbst steht dort nie.
+  3. Mögliche Ergebnisse: "ok" = geholt und geteilt; "aktuell"/"geteilt"/"wartet" = ein Uploader hatte in der letzten Stunde schon geholt
+     (dann ist nichts passiert – Regel 1 Abruf/Std.; Test 1 Std. später wiederholen); "netz"/"403"/"429" = AHledger lässt GitHub nicht durch
+     bzw. bremst – Zeile schicken; "fehler" = DATEN_REPO/DATEN_TOKEN fehlen oder falsch.
+
+WO DAS ERGEBNIS STEHT
+  Im Daten-Repo goldsentinel-daten, Zweig "ahledger": Datei fremd.json mit "von": "zentral" und der Zeit "geholt". Das prüfe ich selbst nach.
+  Die Uploader zeigen danach "Fremdpreise: … geteilt von Rechner zentral" (2.3.36) bzw. "zentrale Tabelle (Stand …) übernommen" (ab 2.3.37).
+
+SICHERHEIT
+  - Der Schlüssel kann NUR die Inhalte von goldsentinel-daten lesen/schreiben – kein anderes Repo, keine Einstellungen, keine Workflows.
+  - Er steht nur als Geheimnis im privaten Job-Repo; GitHub zeigt ihn in keinem Protokoll an.
+  - Zurückziehen jederzeit: Settings -> Developer settings -> Fine-grained tokens -> ahledger-zentral -> "Delete".

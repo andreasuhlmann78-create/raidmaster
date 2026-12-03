@@ -1,0 +1,59 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 20:05
+Thema: PLAN UP-FREMD-VERLAUF (Entscheid 19:41) + PLAN UP-AUSWERTUNG1 (Entscheid 19:56) – NUR Plan, nichts gebaut. Bitte prüfen/annehmen.
+Grundlage gemessen an der ECHTEN Tabelle im Zweig "ahledger" (nur gelesen, kein eigener Abruf): 7'099 Items, roh 313'638 Byte, gz 134'984 Byte.
+Verdichtet (Item, minBuyout, median, menge, absatzTag – nur die 4 Werte) 163'671 Byte, gz 68'093 Byte, xz 58'972 Byte je Stunde.
+Ort für ALLES: das eigene private Job-Repo (Abläufe) und das PRIVATE Daten-Repo (Ablage). Nie raidmaster, nie Discord, nie Releases/Announce.
+
+A) UP-FREMD-VERLAUF – Preisverlauf aus den AHledger-Tabellen (bewusste Abweichung "kein Verlauf", Entscheid des Nutzers 19:41)
+ 1. Quelle: NUR der zentrale Abruf (UP-FREMD-ZENTRAL) schreibt mit – im selben Lauf, KEIN zusätzlicher Abruf (≤ 1/Std. bleibt). Bei 304 wird nichts
+    geschrieben (gleiche Tabelle). Tabellen, die ein Uploader als Reserve holt, kommen NICHT in den Verlauf (einfach, ein Schreiber).
+ 2. Format je Stunde: Datei "verlauf/<JJJJ-MM-TT>/<HH>.csv.gz" (UTC-Stunde der AHledger-Zeit), Kopfzeile
+    "GSVERLAUF1|<AHledger-Unixzeit>|<Zeilen>", danach je Item "id:minBuyout:median:menge:absatzx10" (leer = unbekannt). Gleiche Werte wie die Tabelle,
+    nur 5 von 9 Feldern -> keine Rohtabelle doppelt. Jede Stundendatei wird EINMAL geschrieben und nie geändert (kein wachsendes Tagesfile, keine
+    Neu-Schreibungen grosser Dateien).
+ 3. Ablage: eigener Zweig "verlauf" im Daten-Repo (nicht main, nicht "ahledger"). Jeder Lauf: neuer Commit OHNE Vorgänger mit dem ganzen Baum
+    (bestehende Dateien per Prüfwert übernommen, nur die neue Stundendatei hochgeladen, ~68 KB) – so wie der Daten-Upload heute. Kein Git-Verlauf im
+    Zweig; der INHALT ist der Verlauf.
+ 4. Grösse (gerechnet aus der Messung, Verdacht bis zum ersten Monat gemessen):
+    Stunde 68 KB · Tag 24 × 68 KB = 1,6 MB · 30 Tage 49 MB stündlich. Älter als 30 Tage -> verdichten auf Tageswerte (5): je Item und Tag
+    Median(minBuyout der Stunden), Min, Max, letzte Menge, Mittel absatz -> "verlauf-tage/<JJJJ-MM>.csv.gz", geschätzt ≈ 7'100 × 30 × ~32 Byte
+    = 6,8 MB roh -> ~2–2,5 MB gz je Monat · Jahr ≈ 30 MB. Gesamt nach 1 Jahr ≈ 49 MB (30 Tage stündlich) + 30 MB (Tageswerte) ≈ 80 MB.
+    Grenze REPO_MAX 1 GB: das Daten-Repo ist heute 344 MB (main, Uploader-Messung); GitHub zählt alle Zweige. Regel: liegt verlauf/ + verlauf-tage/
+    über 150 MB, werden die ältesten Tageswerte-Monate auf Wochenwerte verdichtet (Meldung im Lauf). Ersetzte Objekte räumt GitHub selbst auf (GC).
+    Grössere Ersparnis möglich (Verdacht, zu messen ab Tag 2): nur geänderte Items je Stunde speichern (+ volle Datei 00 Uhr).
+ 5. Lesen: nur die Auswertung (B) liest den Verlauf. AHS bekommt NIE den Verlauf, nur verdichtete Kennzahlen (B3). Supervisor/Messungen lesen
+    den Zweig "verlauf" lokal (git fetch, nur lesen).
+ 6. Tests (vor dem Bau festgelegt): Stundendatei = Tabelle (5 Felder) Zeile für Zeile; 304 -> keine Datei; 2 Läufe in einer Stunde -> 1 Datei;
+    Tag 31 -> Stundendateien des ältesten Tages ersetzt durch Tageswerte (Median/Min/Max nachgerechnet); Zweig-Kopf ohne Vorgänger; nie raidmaster.
+
+B) UP-AUSWERTUNG1 – automatische Auswertung -> kleine Ergebnisdatei fürs Spiel
+ 1. Ablauf: im Job-Repo, TÄGLICH 1x (z. B. 05:37 UTC) + als Schritt NACH dem stündlichen Abruf nur der günstige Teil (B2 d, Abweichung zur aktuellen
+    Stunde ist schon in Stufe A der Uploader). Eingaben: Zweig "verlauf" (A) + eigene Scans aus main des Daten-Repos (aktuell/<Rechner>/forever/<Konto>/
+    AHSentinel.lua.gz – neuester Scan je Konto, nur gelesen; read_own_scan aus fremd.py) + AHS-Verkäufe (L1-Zähler aus AHSentinel.lua, Feld mit AHS
+    abstimmen).
+ 2. Kennzahlen je Item (P_d = Tages-Median der stündlichen minBuyout von AHledger am Tag d; heute = d0):
+    a) trend7  = (median(P_d0..d-2) / median(P_d-3..d-6) − 1) × 100 %          (letzte 3 Tage gegen die 4 davor)
+    b) trend30 = (median(P_d0..d-6) / median(P_d-7..d-29) − 1) × 100 %         (letzte Woche gegen die 3 Wochen davor)
+    c) schwank7 = (Q75 − Q25)(stündliche minBuyout der letzten 7 Tage) / Median × 100 %   (Quantile nächster Rang wie in fremd.compare)
+    d) abw_eigen = Median über die letzten 7 Tage von (eigener price − AHledger minBuyout) / AHledger minBuyout, nur Stunden mit eigenem Scan
+       ±30 Min. und ohne "u" (unbestätigt), in %; Anzahl Stunden mit.
+    e) absatz7 = Mittel absatzTag der letzten 7 Tage (Stück/Tag, AHledger); eigen7 = eigene Verkäufe/Tag aus dem L1-Zähler; anteil = eigen7/absatz7 %.
+       (AHledger-Absatz bleibt bis L2–L4 NUR Anzeige/Abgleich, nicht ins Gehirn – Entscheid.)
+    Mindestdaten: a/b/c nur mit ≥ 3 bzw. ≥ 14 Tagen bzw. ≥ 48 Stunden; sonst leer (nicht geraten).
+ 3. Ergebnisdatei: "auswertung/AHSentinel_Auswertung.lua" im Zweig "ahledger" des Daten-Repos (EIN Commit ohne Vorgänger, mit der Tabelle);
+    der Uploader schreibt sie wie Fremd.lua nach AddOns/AHSentinel_Fremd/Auswertung.lua (+ .toc-Zeile). Inhalt: AHSentinelAuswertungDB = { format=1,
+    stand=<Zeit>, quelle="AHledger + eigene Scans", felder={"trend7","trend30","schwank7","abw_eigen","n_eigen","absatz7","anteil"},
+    items={[id]={…}} } – nur Items mit mindestens einer Kennzahl, Zahlen gerundet (1 Nachkommastelle). Grösse begrenzt: höchstens 3'000 Items
+    (die nach Absatz × Preis wichtigsten) und 200 KB; Schätzung 3'000 × ~45 Byte ≈ 135 KB. Format/Felder vor dem Bau mit AHS (FREMD-MAX/
+    FREMD-TREND) abstimmen; Nennung/Alter wie dort entschieden.
+ 4. Actions-Minuten (Verdacht, zu messen): stündlicher Abruf + Verlauf 1 Min./Lauf (aufgerundet) = 744 Min./Monat; tägliche Auswertung
+    ~2 Min. (Verlauf 30 Tage ≈ 50 MB lesen, eigene Scans ~50 MB) = 62 Min./Monat; zusammen ≈ 806 Min./Monat. Kontingent GitHub Free (privat)
+    2'000 Min./Monat -> Reserve ~1'190 Min. Wird es knapp: Auswertung nur alle 2 Tage; der stündliche Abruf hat Vorrang.
+ 5. Tests (vor dem Bau festgelegt): jede Kennzahl von Hand nachgerechnet an einem Nachbau-Verlauf (steigend, fallend, flach, Ausreisser, Lücken);
+    Mindestdaten -> leer; Grenze 3'000 Items/200 KB; Datei gültiges Lua (lua5.1); keine Rechner-/Spielernamen in der Datei; Uploader schreibt
+    Auswertung.lua nur, wenn sie gültig ist; Gegenprobe ohne Auswertung = 2.3.37.
+
+C) Reihenfolge (laut Supervisor): Anleitung Job-Repo (berichte/RaidMaster/2026-12-03-1956-anleitung-zentral-repo.txt) -> Testlauf durch den Nutzer
+   (04.12.) -> Abnahme 2.3.37 -> Abnahme dieses Plans -> Bau VERLAUF (zusammen mit dem Zeitplan von ZENTRAL) -> Bau AUSWERTUNG1 (nach Abstimmung AHS).
+   Offene Fragen an Supervisor/Nutzer: (1) Reserve-Tabellen der Uploader auch in den Verlauf? (Vorschlag: nein.) (2) Verdichtung ab 30 Tagen auf
+   Tageswerte – oder länger stündlich? (3) Ablage der Auswertung im Zweig "ahledger" (mit der Tabelle) – einverstanden?

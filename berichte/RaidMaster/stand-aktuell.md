@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 03.12.2026 19:36 · Addon 3.0.54 (stabil) · Uploader 2.3.36 (main, im Feld belegt) · 2.3.37 auf Prüfzweig
+## Stand 03.12.2026 20:05 · Addon 3.0.54 (stabil) · Uploader 2.3.36 (main) · 2.3.37 auf Prüfzweig (wartet auf Testlauf)
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -14,11 +14,11 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. UP-FREMD-ZENTRAL: Weg B entschieden (eigenes privates Job-Repo). Nutzer: Repo + Schlüssel DATEN_TOKEN + Variable DATEN_REPO, dann
-   "Run workflow" (Actions-API hier gesperrt); Ergebnis im Zweig "ahledger" lesen (von = zentral).
-2. Bei "ANGENOMMEN" für 2.3.37 (Zweig pruefung/uploader-2.3.37, 9180d523, md5 6ec362a5): rebase, fast-forward, Workflow einsetzen (RAIDMASTER_COMMIT,
-   Zeitplan einkommentieren), Bericht. VORHER nichts veröffentlichen (Zusatz Nutzer 19:29).
-3. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+1. 04.12.: Nutzer richtet Job-Repo ein (Anleitung 2026-12-03-1956-anleitung-zentral-repo.txt); Workflow hineinlegen, wenn er "angelegt" meldet;
+   Testlauf-Zeile auswerten + Zweig "ahledger" (von = zentral) lesen -> Bericht.
+2. Abnahme 2.3.37 (Zweig pruefung/uploader-2.3.37, 9180d523, md5 6ec362a5) -> rebase, fast-forward, Workflow fester Commit + Zeitplan.
+3. Plan VERLAUF + AUSWERTUNG1 (Bericht 2005) -> nach Abnahme bauen. Bis dahin nichts scharf.
+4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
@@ -28,6 +28,8 @@
 - Bot-Schlüssel auf den Bot-Server (Discord-Projekt).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 03.12. 19:41: Preisverlauf aus AHledger im privaten Daten-Repo (UP-FREMD-VERLAUF); 19:56: Weg B + Auswertung UP-AUSWERTUNG1 (Plan zuerst).
+- 03.12. 19:55: Nutzer erst 04.12. wieder am Rechner.
 - 03.12. ~19:47: Ort des zentralen Abrufs = eigenes privates Repo (Weg B).
 - 03.12. 19:28: AHledger zentral stündlich per GitHub Actions ins private Daten-Repo; 19:29: erst nach Abnahme veröffentlichen.
 - 03.12. 16:47: Uploader umgeht die Swisscom-Umleitung von AHledger (DoH, nur api.ahledger.com) – UP-FREMD-DOH.
