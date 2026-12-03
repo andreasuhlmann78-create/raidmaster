@@ -9956,3 +9956,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   s460 (UI_REAL) 22/22, Gegenprobe 0.65.521 FAIL 4. Namen jetzt gekürzt mit vollem Namen im Tooltip – entspricht TB196-2 ("Namen voll im Tooltip").
   Offener Regelverstoss im Bericht ehrlich gemeldet (erster FULL nicht allein) und durch neuen FULL allein 675/675 behoben – angenommen.
   Im Spiel: Sniper-Ziele mit langem Namen (z. B. "Großer gleißender Splitter") – Name mit "…", Tooltip zeigt ihn ganz; Stand-Spalte vollständig.
+
+>>> ENTSCHEID NUTZER 03.12. 06:20 + FREIGABE AHS-BUY-LANG1 (SN-SCHUTZ gelockert NUR hierfür): "Ja, eng".
+  Erlaubt: in Buy.lua (und UI_Buy.lua, falls nötig) NUR das Laden/Aufbereiten/Anzeigen der Einkaufsliste in Portionen verteilen (BROWSE_RESULTS-Empfänger
+  Buy.lua:1216, Aufgabe buy-partial Buy.lua:540, UI_Buy.lua:1081 ui-refresh), Ziel kein Bild > 8 ms bei 11'780 Zeilen. NICHT erlaubt: Kauflogik, Kauf-Knopf,
+  Preise, Grenzen, Bestätigungen, Budget, Sniper/Watcher/Seller – jede solche Zeile = nicht abgenommen.
+  Bedingungen: eigene Version, nichts anderes darin. diff Buy.lua/UI_Buy.lua vollständig im Bericht. Sniper.lua/UI_Sniper/Watcher/UI_Watcher/Seller cmp gleich.
+  Kauf-Tests VOLLSTÄNDIGE Ausgabe vorher = nachher (alle Szenarien, die Buy.lua-Käufe prüfen, dazu s345/s360/s366/s381/s388), Nachbau mit 11'780 Zeilen
+  (längstes Bild vorher/nachher), Gegenprobe 0.65.522, FULL allein. Liste darf beim Aufbau kurz "lädt …" zeigen; Kaufen erst, wenn die Zeile fertig ist.
