@@ -1,0 +1,282 @@
+AHSentinel-Protokoll v0.65.528 · 03.12. 13:10:23
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  03.12. 12:47:33 L10 PRIEST v0.65.528
+  03.12. 12:45:39 L10 PRIEST v0.65.528
+  03.12. 06:07:50 L10 PRIEST v0.65.521
+  03.12. 05:51:46 L10 PRIEST v0.65.521
+  03.12. 05:36:32 L10 PRIEST v0.65.521
+  03.12. 05:31:42 L10 PRIEST v0.65.521
+  03.12. 05:30:42 L10 PRIEST v0.65.521
+  03.12. 05:23:47 L10 PRIEST v0.65.521
+  02.12. 13:00:13 L10 PRIEST v0.65.506
+  02.12. 12:59:14 L10 PRIEST v0.65.506
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 6 Min., 7653 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: keiner · Mitspieler (1 Std.): AHSentinel 0, BuffSentinel 0, GoldSentinelMarkt 0, GoldSentinelTest 0, GuildSentinel 0, LevelPilot 0, LevelPilotG 0, ThreatSentinel 0
+  SYNC gesendet 1563 · empfangen 0 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 4 (mit Sync 2: 4, pausiert 2) · gesendet 5 · weitergegeben 0 · offline 5 · Listen 3 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 298 Suchen · Abstand Median 2.10 s, Min 0.67 s, Max 285.87 s
+    Zeitraum 02.12. 07:11–05:31 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.00 s, Min 0.00 s, Max 0.70 s je Suche
+    eigene Bremse/Abstand: Median 0.00 s, Min 0.00 s, Max 0.30 s je Suche
+    Antwort des Servers: Median 0.10 s, Min 0.08 s, Max 0.55 s je Suche
+    Treffer-Halt: Median 2.00 s, Min 0.00 s, Max 7.91 s je Suche
+    andere Arbeit: Median 0.00 s, Min 0.00 s, Max 212.89 s je Suche
+    bereit (Tick): Median 0.00 s, Min 0.00 s, Max 122.46 s je Suche
+    Suchen je Ziel: Leinenstoff 31 (10 %) · Magiestoff 142 (47 %) · Wollstoff 127 (42 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 13, teil 344, bewegt 2, unbekannt 29
+    Stapel- statt Stückpreis: 5 – Item 12547 eigen 205200/fremd 491648 (Alter 605/60 Min., g, Teil, Menge 3); Item 6046 eigen 205000/fremd 1590000 (Alter 176/71 Min., g, Teil, Menge 8); Item 13099 eigen 5000/fremd 12200 (Alter 177/71 Min., g, Teil, Menge 2); Item 13016 eigen 10599/fremd 29999 (Alter 44/6 Min., g, Teil, Menge 3); Item 252844 eigen 6999/fremd 19999 (Alter 70/32 Min., g, Voll, Menge 3)
+    Teil-Scan: 164 – Item 2208 eigen 2000/fremd 109900 (Alter 166/60 Min., g, Teil, Menge 2); Item 17061 eigen 42549/fremd 249064 (Alter 166/60 Min., g, Teil, Menge 2); Item 2149 eigen 1400/fremd 9000 (Alter 166/60 Min., g, Teil, Menge 1); Item 17187 eigen 1599/fremd 8897 (Alter 605/60 Min., g, Teil, Menge 1); Item 20552 eigen 3999/fremd 15000 (Alter 166/60 Min., g, Teil, Menge 1)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 6096 eigen 245/fremd 100 (Alter 995/32 Min., g, Voll, Menge 1); Item 277047 eigen 8470/fremd 19999 (Alter 996/32 Min., g, Voll, Menge 1)
+    unbekannt: 29 – Item 12838 eigen 47640/fremd 149999 (Alter 70/32 Min., g, Voll, Menge 5); Item 5368 eigen 500/fremd 99 (Alter 70/32 Min., g, Voll, Menge 4); Item 3612 eigen 1900/fremd 8903 (Alter 70/32 Min., g, Voll, Menge 2); Item 14674 eigen 10000/fremd 26000 (Alter 70/32 Min., g, Voll, Menge 2); Item 24222 eigen 59297/fremd 149998 (Alter 70/32 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=false, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=true, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Wichtige Zeilen (je Art die letzten 10, auch wenn andere Einträge die 200 füllen)
+[03.12. 13:06:03] VOLLSCAN Bleibender Speicher nach dem Scan 589407 KB (2 Runden, 1343 Schritte, 1.7 s, längster Schritt 7 ms bei 512, über 16 ms 0) · Messung eigener Speicher 48.8 ms (eigenes Bild, nicht gezählt) · Auswertung 0.2 ms (eigenes Bild)
+[03.12. 13:05:55] VOLLSCAN Messung 262519 Auktionen · 7119 Items · Lücke 56 ms (Warten auf Server: Speicherbereinigung nein · Ereignis keins (> 16 ms) · Aufgaben keine · Bild: eigene Arbeit 0 ms (Aufgaben 0, davon Lesen beim Server 0.0, Ereignisse 0 in 0 Aufrufen, Skripte/Zeitgeber 0) · Rest 56 ms (Spiel/andere Addons) · Item-Antworten 0 · Speicher 630500 -> 630502 KB (+2, davon eigener 0 KB) · danach bereinigt 0 KB) · Speicher 629752->624103 KB (tiefster 600125) · GC 18 · Warten auf Server 17087/56; Ereignis-Aufruf 0/2; Einlesen 83794/46; Verdichtung 534/49; Verfolgung V4 14500/49; Preisverlauf+Neuaufbau 2530/45; Nachlauf 0/45 · neu je Schritt Einlesen 47215 · Warten auf Server 23239 · Verdichtung 21673 · Verfolgung V4 18329 · Nachlauf 10641 (18 Bilder mit Bereinigung nicht zählbar) · davon eigener neuer Speicher 71046 KB · je Aufgabe fullscan 15740 · learn:factor 2659 · forecast-eval 773 · ui-refresh 477 · cache:itemlist 116 · ausserhalb von Aufgaben 51281 (davon UI_Buy.lua:1090 553 · Zeitgeber (Stelle nicht gemerkt) 493 · UI_Buy.lua:1090 477 · UI_Buy.lua:1090 477 · UI_Buy.lua:1090 475 · 180 weitere 48805; Ereignisse/Skripte zusammen 51280) · je Schritt Einlesen 19582 · Verdichtung 16431 · Verfolgung V4 14217 · Nachlauf 7739 · Preisverlauf+Neuaufbau 7096, 110 eigene Aufrufe mit Bereinigung nicht zählbar · Takt: 3405 Bilder · längstes 12.9 ms (ui-refresh bis UI_Main.lua:2274) · über 5/16/40 ms: 94/0/0 · Abgabe nicht möglich 0 · gescheitert 0
+[03.12. 13:05:34] VOLLSCAN M1d 262519 Auktionen gelesen (262498 gültig) · 2802 ms in 2513 Portionen · längster Frame 1.5 ms · 7119 Items
+[03.12. 13:04:01] VOLLSCAN M1c Abstand 906 s · neue Liste · 262519 Auktionen · Antwort nach 17.1 s
+[03.12. 12:50:42] VOLLSCAN Bleibender Speicher nach dem Scan 578098 KB (2 Runden, 298 Schritte, 1.1 s, längster Schritt 5 ms bei 512, über 16 ms 0) · Messung eigener Speicher 47.4 ms (eigenes Bild, nicht gezählt) · Auswertung 0.1 ms (eigenes Bild)
+[03.12. 12:50:34] VOLLSCAN Messung 257057 Auktionen · 7108 Items · Lücke 78 ms (Warten auf Server: Speicherbereinigung nein · Ereignis keins (> 16 ms) · Aufgaben keine · Bild: eigene Arbeit 0 ms (Aufgaben 0, davon Lesen beim Server 0.0, Ereignisse 0 in 0 Aufrufen, Skripte/Zeitgeber 0) · Rest 78 ms (Spiel/andere Addons) · Item-Antworten 0 · Speicher 686850 -> 687159 KB (+309, davon eigener 0 KB) · danach bereinigt 0 KB) · Speicher 636924->677627 KB (tiefster 578152) · GC 18 · Warten auf Server 15408/78; Ereignis-Aufruf 0/2; Einlesen 75960/57; Verdichtung 544/44; Verfolgung V4 9631/45; Preisverlauf+Neuaufbau 2464/48; Nachlauf 0/57 · neu je Schritt Warten auf Server 54244 · Einlesen 53484 · Verdichtung 23187 · Verfolgung V4 21439 · Nachlauf 13763 (18 Bilder mit Bereinigung nicht zählbar) · davon eigener neuer Speicher 91243 KB · je Aufgabe fullscan 40601 · learn:factor 2664 · pd7 1079 · forecast-eval 784 · ui-refresh 477 · ausserhalb von Aufgaben 45575 (davon UI_Buy.lua:1090 486 · UI_Buy.lua:1090 474 · UI_Buy.lua:1090 472 · UI_Buy.lua:1090 470 · UI_Buy.lua:1090 468 · 168 weitere 43204; Ereignisse/Skripte zusammen 45574) · je Schritt Einlesen 31570 · Verfolgung V4 18446 · Verdichtung 18360 · Preisverlauf+Neuaufbau 9909 · Nachlauf 8757, 111 eigene Aufrufe mit Bereinigung nicht zählbar · Takt: 3188 Bilder · längstes 21.6 ms (ui-refresh bis UI_Main.lua:2274) · über 5/16/40 ms: 92/1/0 · Abgabe nicht möglich 0 · gescheitert 0
+[03.12. 12:50:28] VOLLSCAN Absatz unplausibel: Item 4426 · 441/Tag bei Ø 217 im AH (7.8 Std.)
+[03.12. 12:50:28] VOLLSCAN Absatz unplausibel: Item 16112 · 525/Tag bei Ø 177 im AH (12.4 Std.)
+[03.12. 12:50:27] VOLLSCAN Absatz unplausibel: Item 4236 · 1007/Tag bei Ø 470 im AH (7.3 Std.)
+[03.12. 12:50:25] VOLLSCAN Absatz unplausibel: Item 6393 · 36/Tag bei Ø 16 im AH (7.3 Std.)
+[03.12. 13:06:03] LANGSAM Hintergrund-Aufgabe vollscan:boden · 0 Schritte · davon Arbeit der Messung 49 ms (nicht gezählt) · 49 ms
+[03.12. 12:50:46] LANGSAM Hintergrund-Aufgabe ui-refresh · 0 Schritte · längster Schritt 13 ms bis UI_Main.lua:2274 · Speicher im Schritt +458 KB · 16 ms
+[03.12. 12:50:42] LANGSAM Hintergrund-Aufgabe vollscan:boden · 0 Schritte · davon Arbeit der Messung 47 ms (nicht gezählt) · 47 ms
+[03.12. 12:50:33] LANGSAM Hintergrund-Aufgabe ui-refresh · 0 Schritte · längster Schritt 18 ms bis UI_Main.lua:2274 · Speicher im Schritt +458 KB · 22 ms
+[03.12. 12:50:32] LANGSAM Einkauf nach Item-Daten: 21 ms · 7519 Zeilen · offene Qualität 0 · 21 ms
+[03.12. 12:48:27] LANGSAM Empfänger Buy.lua:1269 von BROWSE_RESULTS · 33 ms
+[03.12. 12:48:27] LANGSAM Einkauf-Seite: 32 ms · Seite nil/nil · läuft · Zeilen 3012 · 32 ms
+[03.12. 12:48:19] LANGSAM Einkauf nach Item-Daten: 53 ms · 337 Zeilen · offene Qualität 0 · 53 ms
+[03.12. 12:48:19] LANGSAM Einkauf nach Item-Daten: 128 ms · 337 Zeilen · offene Qualität 0 · 128 ms
+[03.12. 12:48:19] LANGSAM Einkauf nach Item-Daten: 129 ms · 0 Zeilen · offene Qualität 0 · 129 ms
+[03.12. 12:45:53] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter buy nicht vorgebaut) · fertig · Fenster 3.1 ms · Reiter bauen Rechenzeit 14.8 ms · bis fertig 43.1 ms (mit Warten auf die Aufgabe) · Anzeigen 34.7 ms · Reiter in 3 Bildern, längstes Bild 5.9 ms
+[03.12. 05:51:47] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter buy nicht vorgebaut) · fertig · Fenster 2.2 ms · Reiter bauen Rechenzeit 13.0 ms · bis fertig 30.9 ms (mit Warten auf die Aufgabe) · Anzeigen 4.0 ms · Reiter in 2 Bildern, längstes Bild 7.0 ms
+[03.12. 05:36:34] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter ledger nicht vorgebaut) · fertig · Fenster 2.2 ms · Reiter bauen Rechenzeit 11.1 ms · bis fertig 28.9 ms (mit Warten auf die Aufgabe) · Anzeigen 10.9 ms · Reiter in 2 Bildern, längstes Bild 6.0 ms
+[03.12. 05:31:43] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter auctions nicht vorgebaut) · fertig · Fenster 2.1 ms · Reiter bauen Rechenzeit 4.0 ms · bis fertig 8.8 ms (mit Warten auf die Aufgabe) · Anzeigen 3.6 ms · Reiter in 1 Bildern, längstes Bild 4.0 ms
+[03.12. 05:30:44] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter auctions nicht vorgebaut) · fertig · Fenster 2.2 ms · Reiter bauen Rechenzeit 3.9 ms · bis fertig 9.0 ms (mit Warten auf die Aufgabe) · Anzeigen 3.6 ms · Reiter in 1 Bildern, längstes Bild 3.9 ms
+[02.12. 12:59:17] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter sell nicht vorgebaut) · fertig · Fenster 6.4 ms · Reiter bauen 21.2 ms · Anzeigen 11.3 ms · Reiter in 1 Bildern, längstes Bild 9.3 ms
+[02.12. 11:00:32] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter auctions nicht vorgebaut) · fertig · Fenster 4.6 ms · Reiter bauen 13.6 ms · Anzeigen 9.7 ms · Reiter in 1 Bildern, längstes Bild 8.3 ms
+[02.12. 10:59:17] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter auctions nicht vorgebaut) · fertig · Fenster 3.6 ms · Reiter bauen 6.3 ms · Anzeigen 5.7 ms · Reiter in 1 Bildern, längstes Bild 5.9 ms
+[02.12. 10:58:38] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter sell nicht vorgebaut) · fertig · Fenster 2.7 ms · Reiter bauen 6.3 ms · Anzeigen 6.7 ms · Reiter in 1 Bildern, längstes Bild 5.6 ms
+[03.12. 05:24:57] BERUF-MERKEN Rezepte merken beim TRADE_SKILL_DATA_SOURCE_CHANGED: Rechenzeit 13.7 ms in 3 Bildern, längstes Stück 6.5 ms · 25 Rezepte gemerkt von 25 in der Liste · Art modern · Speicher +4674 KB · 6 ms
+[03.12. 05:47:48] REITER-KALT Reiter watcher zum ersten Mal: 4.8 ms in 1 Bild (bauen 3.4, füllen 1.3) · 14 Tabellen-Zeilen angelegt · Speicher +373 KB · 5 ms
+[03.12. 05:47:45] REITER-KALT Reiter sniper zum ersten Mal: 9.1 ms in 1 Bild (bauen 7.2, füllen 1.8) · 22 Tabellen-Zeilen angelegt · Speicher +629 KB · 9 ms
+[03.12. 05:40:55] REITER-KALT Reiter buy zum ersten Mal: 13.2 ms in 1 Bild (bauen 11.9, füllen 1.1) · 94 Tabellen-Zeilen angelegt · Speicher +1481 KB · 13 ms
+[03.12. 05:40:54] REITER-KALT Reiter profit zum ersten Mal: 6.3 ms in 1 Bild (bauen 5.1, füllen 1.1) · 16 Tabellen-Zeilen angelegt · Speicher +467 KB · 6 ms
+[03.12. 05:36:40] REITER-KALT Reiter sell zum ersten Mal: 5.0 ms in 1 Bild (bauen 3.2, füllen 1.7) · 21 Tabellen-Zeilen angelegt · Speicher +482 KB · 5 ms
+[03.12. 05:36:37] REITER-KALT Reiter auctions zum ersten Mal: 4.7 ms in 1 Bild (bauen 3.6, füllen 1.0) · 16 Tabellen-Zeilen angelegt · Speicher +391 KB · 5 ms
+[03.12. 05:32:21] REITER-KALT Reiter ledger zum ersten Mal: 17.4 ms in 1 Bild (bauen 10.7, füllen 6.5) · 78 Tabellen-Zeilen angelegt · Speicher +1718 KB · 17 ms
+[03.12. 05:32:09] REITER-KALT Reiter marketview zum ersten Mal: 13.0 ms in 1 Bild (bauen 4.4, füllen 8.5) · 14 Tabellen-Zeilen angelegt · Speicher +1010 KB · 13 ms
+[03.12. 05:31:56] REITER-KALT Reiter profit zum ersten Mal: 5.4 ms in 1 Bild (bauen 4.3, füllen 0.9) · 16 Tabellen-Zeilen angelegt · Speicher +467 KB · 5 ms
+[03.12. 05:31:52] REITER-KALT Reiter watcher zum ersten Mal: 4.8 ms in 1 Bild (bauen 3.1, füllen 1.6) · 14 Tabellen-Zeilen angelegt · Speicher +373 KB · 5 ms
+
+== Einträge (200, neueste zuerst)
+[03.12. 13:07:32] SYNC gesendet 741, empfangen 0, verworfen 0 · Kanal verweigert 0
+[03.12. 13:07:02] PD7 vorbereitet: 21736 Items, 627885 alte Einträge, 9932 KB in 11 s (davon 14660 Pakete wiederverwendet)
+[03.12. 13:06:04] ABSATZ-UNPLAUSIBEL Item 279950 · 58.9/Tag · Quelle geschätzt
+[03.12. 13:06:04] ABSATZ-UNPLAUSIBEL Item 12162 · 6.8/Tag · Quelle geschätzt
+[03.12. 13:06:03] API-FLUSH langsamster Abonnent ProfessionSentinel/PriceSource.lua:795 · Grund scan · 46.2 ms · Speicher +2411 KB · 1 Abonnenten · je Bild einer (1 Bilder, 299× aufgeschoben wegen eigener Aufgaben)
+[03.12. 13:06:03] VOLLSCAN Bleibender Speicher nach dem Scan 589407 KB (2 Runden, 1343 Schritte, 1.7 s, längster Schritt 7 ms bei 512, über 16 ms 0) · Messung eigener Speicher 48.8 ms (eigenes Bild, nicht gezählt) · Auswertung 0.2 ms (eigenes Bild)
+[03.12. 13:06:03] PREISPRUEFUNG Item 257226 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 8 Stück · 0.1 s · Antwort
+[03.12. 13:06:03] LANGSAM Hintergrund-Aufgabe vollscan:boden · 0 Schritte · davon Arbeit der Messung 49 ms (nicht gezählt) · 49 ms
+[03.12. 13:06:02] PREISPRUEFUNG Item 13302 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 11 Angebote · Scan 46 Stück · 0.1 s · Antwort
+[03.12. 13:06:02] PREISPRUEFUNG Item 217716 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[03.12. 13:06:01] PREISPRUEFUNG Item 13364 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[03.12. 13:06:00] PREISPRUEFUNG Item 18227 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[03.12. 13:05:59] PREISPRUEFUNG Item 3767 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 5 Stück · 0.1 s · Antwort
+[03.12. 13:05:59] MATERIAL-PREIS Item 11176 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 16202 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11175 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 10978 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 10939 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11177 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 16203 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 14344 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 10938 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11178 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11139 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11084 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11138 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 20725 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 10998 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11083 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11137 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11082 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 16204 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11174 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11135 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 14343 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 11134 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] MATERIAL-PREIS Item 10940 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 13:05:59] PREISPRUEFUNG Item 20679 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 4 Angebote · Scan 17 Stück · 0.1 s · Antwort
+[03.12. 13:05:58] PREISPRUEFUNG Item 9335 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 7 Stück · 0.2 s · Antwort
+[03.12. 13:05:57] PREISPRUEFUNG Item 20552 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 10 Stück · 0.1 s · Antwort
+[03.12. 13:05:56] PREISPRUEFUNG Item 813 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 7 Angebote · Scan 7 Stück · 0.2 s · Antwort
+[03.12. 13:05:55] PREISPRUEFUNG Item 3179 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 2 Stück · 0.1 s · Antwort
+[03.12. 13:05:55] PREISPRUEFUNG Item 260927 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 2 Stück · 0.1 s · Antwort
+[03.12. 13:05:55] VOLLSCAN Messung 262519 Auktionen · 7119 Items · Lücke 56 ms (Warten auf Server: Speicherbereinigung nein · Ereignis keins (> 16 ms) · Aufgaben keine · Bild: eigene Arbeit 0 ms (Aufgaben 0, davon Lesen beim Server 0.0, Ereignisse 0 in 0 Aufrufen, Skripte/Zeitgeber 0) · Rest 56 ms (Spiel/andere Addons) · Item-Antworten 0 · Speicher 630500 -> 630502 KB (+2, davon eigener 0 KB) · danach bereinigt 0 KB) · Speicher 629752->624103 KB (tiefster 600125) · GC 18 · Warten auf Server 17087/56; Ereignis-Aufruf 0/2; Einlesen 83794/46; Verdichtung 534/49; Verfolgung V4 14500/49; Preisverlauf+Neuaufbau 2530/45; Nachlauf 0/45 · neu je Schritt Einlesen 47215 · Warten auf Server 23239 · Verdichtung 21673 · Verfolgung V4 18329 · Nachlauf 10641 (18 Bilder mit Bereinigung nicht zählbar) · davon eigener neuer Speicher 71046 KB · je Aufgabe fullscan 15740 · learn:factor 2659 · forecast-eval 773 · ui-refresh 477 · cache:itemlist 116 · ausserhalb von Aufgaben 51281 (davon UI_Buy.lua:1090 553 · Zeitgeber (Stelle nicht gemerkt) 493 · UI_Buy.lua:1090 477 · UI_Buy.lua:1090 477 · UI_Buy.lua:1090 475 · 180 weitere 48805; Ereignisse/Skripte zusammen 51280) · je Schritt Einlesen 19582 · Verdichtung 16431 · Verfolgung V4 14217 · Nachlauf 7739 · Preisverlauf+Neuaufbau 7096, 110 eigene Aufrufe mit Bereinigung nicht zählbar · Takt: 3405 Bilder · längstes 12.9 ms (ui-refresh bis UI_Main.lua:2274) · über 5/16/40 ms: 94/0/0 · Abgabe nicht möglich 0 · gescheitert 0
+[03.12. 13:05:54] PREIS-ALT nach Scan · letzter Scan Vollscan · Waren im Vollscan 1326 · Hauptmaterialien 11083: 0.0 Std., 10940: 0.0 Std., 11082: 0.0 Std. · 0 frisch geholt
+[03.12. 13:05:54] PREISPRUEFUNG Item 13307 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 9 Angebote · Scan 34 Stück · 0.1 s · Antwort
+[03.12. 13:05:53] PREISPRUEFUNG Item 18225 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 8 Stück · 0.2 s · Antwort
+[03.12. 13:05:53] ABSATZ-UNPLAUSIBEL Item 3239 · 590.0/Tag · Quelle gemessen
+[03.12. 13:05:53] ABSATZ-UNPLAUSIBEL Item 1205 · 143.9/Tag · Quelle geschätzt
+[03.12. 13:05:53] ABSATZ-UNPLAUSIBEL Item 213543 · 99.0/Tag · Quelle geschätzt
+[03.12. 13:05:52] PREISPRUEFUNG Item 24282 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 8 Angebote · Scan 10 Stück · 0.1 s · Antwort
+[03.12. 13:05:52] ABSATZ-UNPLAUSIBEL Item 10050 · 121.6/Tag · Quelle geschätzt
+[03.12. 13:05:52] ABSATZ-UNPLAUSIBEL Item 3302 · 7.2/Tag · Quelle geschätzt
+[03.12. 13:05:52] ABSATZ-UNPLAUSIBEL Item 3577 · 834.1/Tag · Quelle geschätzt
+[03.12. 13:05:52] ABSATZ-UNPLAUSIBEL Item 8191 · 34.6/Tag · Quelle geschätzt
+[03.12. 13:05:51] PREISPRUEFUNG Item 279950 · Schlüssel allgemein (Stufe 4, Suffix 0, Haustier 0) · 1 Angebote · Scan 46 Stück · 0.1 s · Antwort
+[03.12. 13:05:51] VENDOR-ZAHL Chat nach Scan: 82 Items · Quellen vollscan 82 · Händler-Rechnung (Aufgabe fullscan) Wandzeit 1426 ms in 44 Bildern, eigene Rechenzeit 86 ms [scan 1126 ms/34 ab · suche 299 ms/9 ab · angebote 0 ms/0 ab · namen 0 ms/0 ab] · 15254 Pausen, 43 abgegeben, 0 ohne Erlaubnis, 0 blockiert
+[03.12. 13:05:51] PREISPRUEFUNG Item 255154 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 1 Stück · 0.1 s · Antwort
+[03.12. 13:05:50] PREISPRUEFUNG Item 5363 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 4 Stück · 0.2 s · Antwort
+[03.12. 13:05:49] VGL-DIAG Item 11083 · 15 Min. seit dem Scan davor · vorher 73 Auktionen/2828 Stück · jetzt 39/2013 · weg 35/820 (davon kurz 3/33) · neu 1/5 · davon umgestellt 0/0 · verkauft (AHledger-Regel) 692 Stück
+[03.12. 13:05:49] VGL-DIAG Item 10940 · 15 Min. seit dem Scan davor · vorher 213 Auktionen/12079 Stück · jetzt 243/13186 · weg 4/363 (davon kurz 0/0) · neu 34/1470 · davon umgestellt 1/10 · verkauft (AHledger-Regel) 0 Stück
+[03.12. 13:05:49] VGL-DIAG Item 4338 · 15 Min. seit dem Scan davor · vorher 293 Auktionen/7743 Stück · jetzt 459/13254 · weg 43/937 (davon kurz 0/0) · neu 209/6448 · davon umgestellt 34/436 · verkauft (AHledger-Regel) 0 Stück
+[03.12. 13:05:49] VGL-DIAG Item 2592 · 15 Min. seit dem Scan davor · vorher 383 Auktionen/13448 Stück · jetzt 347/12602 · weg 43/1423 (davon kurz 18/402) · neu 7/577 · davon umgestellt 2/14 · verkauft (AHledger-Regel) 40 Stück
+[03.12. 13:05:49] VGL-DIAG Item 2589 · 15 Min. seit dem Scan davor · vorher 270 Auktionen/23285 Stück · jetzt 258/22833 · weg 24/827 (davon kurz 2/10) · neu 12/375 · davon umgestellt 0/0 · verkauft (AHledger-Regel) 630 Stück
+[03.12. 13:05:48] ITEMINFO neue Item-Anfragen 3053 (zurückgestellt 59374) · je Aufgabe: buy-partial 25, buy-snapshot 10, cache:itemlist 252, cache:today:10 98, cache:warm 225, core:realcheck 3, de:matdiag 11, forecast-eval 297, fullscan 1668, ketten:refresh 1, learn:f
+[03.12. 13:05:34] VOLLSCAN M1d 262519 Auktionen gelesen (262498 gültig) · 2802 ms in 2513 Portionen · längster Frame 1.5 ms · 7119 Items
+[03.12. 13:04:48] ITEMINFO neue Item-Anfragen 2392 (zurückgestellt 51068) · je Aufgabe: buy-partial 25, buy-snapshot 10, cache:itemlist 252, cache:today:10 98, cache:warm 225, core:realcheck 3, de:matdiag 11, forecast-eval 297, fullscan 1007, ketten:refresh 1, learn:f
+[03.12. 13:04:47] ABBRECHEN AUCTION_CANCELED 98× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 412877655–412886255 · davon in eigenen Suchen gesehen 0
+[03.12. 13:04:18] ABBRECHEN AUCTION_CANCELED 44× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 410661764–410662784 · davon in eigenen Suchen gesehen 0
+[03.12. 13:04:01] ABBRECHEN AUCTION_CANCELED 3× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 396474539–396475795 · davon in eigenen Suchen gesehen 0
+[03.12. 13:04:01] VOLLSCAN M1c Abstand 906 s · neue Liste · 262519 Auktionen · Antwort nach 17.1 s
+[03.12. 13:03:44] SCAN-START schnell · Weg Klick/Befehl · Sniper-Modus false · Ruhemodus false · AH offen true
+[03.12. 13:03:44] ITEMINFO neue Item-Anfragen 2051 (zurückgestellt 50165) · je Aufgabe: buy-partial 25, buy-snapshot 10, cache:itemlist 252, cache:today:10 98, cache:warm 225, core:realcheck 3, de:matdiag 11, forecast-eval 47, fullscan 916, ketten:refresh 1, learn:fac
+[03.12. 13:00:03] ITEMINFO neue Item-Anfragen 2047 (zurückgestellt 50165) · je Aufgabe: buy-partial 25, buy-snapshot 10, cache:itemlist 252, cache:today:10 98, cache:warm 225, core:realcheck 3, de:matdiag 11, forecast-eval 45, fullscan 916, ketten:refresh 1, learn:fac
+[03.12. 12:57:32] SYNC gesendet 359, empfangen 0, verworfen 0 · Kanal verweigert 0
+[03.12. 12:50:46] LANGSAM Hintergrund-Aufgabe ui-refresh · 0 Schritte · längster Schritt 13 ms bis UI_Main.lua:2274 · Speicher im Schritt +458 KB · 16 ms
+[03.12. 12:50:44] MA4 Stufenbänder: 7651 Items, ohne Stufe 0 (0 %)
+[03.12. 12:50:43] PREISPRUEFUNG Item 257226 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 8 Stück · 0.2 s · Antwort
+[03.12. 12:50:43] API-FLUSH langsamster Abonnent ProfessionSentinel/PriceSource.lua:795 · Grund scan · 49.9 ms · Speicher +2392 KB · 1 Abonnenten · je Bild einer (1 Bilder, 299× aufgeschoben wegen eigener Aufgaben)
+[03.12. 12:50:42] VOLLSCAN Bleibender Speicher nach dem Scan 578098 KB (2 Runden, 298 Schritte, 1.1 s, längster Schritt 5 ms bei 512, über 16 ms 0) · Messung eigener Speicher 47.4 ms (eigenes Bild, nicht gezählt) · Auswertung 0.1 ms (eigenes Bild)
+[03.12. 12:50:42] LANGSAM Hintergrund-Aufgabe vollscan:boden · 0 Schritte · davon Arbeit der Messung 47 ms (nicht gezählt) · 47 ms
+[03.12. 12:50:42] PREISPRUEFUNG Item 13302 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 11 Angebote · Scan 53 Stück · 0.1 s · Antwort
+[03.12. 12:50:41] PREISPRUEFUNG Item 6296 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 7 Angebote · Scan 36 Stück · 0.1 s · Antwort
+[03.12. 12:50:40] PREISPRUEFUNG Item 217716 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[03.12. 12:50:40] PREISPRUEFUNG Item 13364 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 7 Stück · 0.1 s · Antwort
+[03.12. 12:50:39] PREISPRUEFUNG Item 18227 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 13 Stück · 0.1 s · Antwort
+[03.12. 12:50:39] MATERIAL-PREIS Item 11176 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 16202 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11175 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 10978 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 10939 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11177 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 16203 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 14344 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 10938 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11178 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11139 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11084 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11138 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 20725 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 10998 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11083 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11137 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11082 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 16204 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11174 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11135 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 14343 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 11134 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:39] MATERIAL-PREIS Item 10940 · Quelle ah · Alter 0 Min. · sicher
+[03.12. 12:50:38] PREISPRUEFUNG Item 3767 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 4 Stück · 0.1 s · Antwort
+[03.12. 12:50:37] PREISPRUEFUNG Item 20679 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 4 Angebote · Scan 19 Stück · 0.1 s · Antwort
+[03.12. 12:50:36] PREISPRUEFUNG Item 5467 · Schlüssel allgemein (Stufe 10, Suffix 0, Haustier 0) · 18 Angebote · Scan 435 Stück · 0.1 s · Antwort
+[03.12. 12:50:36] PREISPRUEFUNG Item 9335 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 8 Stück · 0.1 s · Antwort
+[03.12. 12:50:35] PREISPRUEFUNG Item 813 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 7 Angebote · Scan 9 Stück · 0.1 s · Antwort
+[03.12. 12:50:34] PREISPRUEFUNG Item 3179 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[03.12. 12:50:34] VOLLSCAN Messung 257057 Auktionen · 7108 Items · Lücke 78 ms (Warten auf Server: Speicherbereinigung nein · Ereignis keins (> 16 ms) · Aufgaben keine · Bild: eigene Arbeit 0 ms (Aufgaben 0, davon Lesen beim Server 0.0, Ereignisse 0 in 0 Aufrufen, Skripte/Zeitgeber 0) · Rest 78 ms (Spiel/andere Addons) · Item-Antworten 0 · Speicher 686850 -> 687159 KB (+309, davon eigener 0 KB) · danach bereinigt 0 KB) · Speicher 636924->677627 KB (tiefster 578152) · GC 18 · Warten auf Server 15408/78; Ereignis-Aufruf 0/2; Einlesen 75960/57; Verdichtung 544/44; Verfolgung V4 9631/45; Preisverlauf+Neuaufbau 2464/48; Nachlauf 0/57 · neu je Schritt Warten auf Server 54244 · Einlesen 53484 · Verdichtung 23187 · Verfolgung V4 21439 · Nachlauf 13763 (18 Bilder mit Bereinigung nicht zählbar) · davon eigener neuer Speicher 91243 KB · je Aufgabe fullscan 40601 · learn:factor 2664 · pd7 1079 · forecast-eval 784 · ui-refresh 477 · ausserhalb von Aufgaben 45575 (davon UI_Buy.lua:1090 486 · UI_Buy.lua:1090 474 · UI_Buy.lua:1090 472 · UI_Buy.lua:1090 470 · UI_Buy.lua:1090 468 · 168 weitere 43204; Ereignisse/Skripte zusammen 45574) · je Schritt Einlesen 31570 · Verfolgung V4 18446 · Verdichtung 18360 · Preisverlauf+Neuaufbau 9909 · Nachlauf 8757, 111 eigene Aufrufe mit Bereinigung nicht zählbar · Takt: 3188 Bilder · längstes 21.6 ms (ui-refresh bis UI_Main.lua:2274) · über 5/16/40 ms: 92/1/0 · Abgabe nicht möglich 0 · gescheitert 0
+[03.12. 12:50:34] PREIS-ALT nach Scan · letzter Scan Vollscan · Waren im Vollscan 1324 · Hauptmaterialien 11083: 0.0 Std., 10940: 0.0 Std., 11082: 0.0 Std. · 0 frisch geholt
+[03.12. 12:50:33] PREISPRUEFUNG Item 260927 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 2 Stück · 0.1 s · Antwort
+[03.12. 12:50:33] LANGSAM Hintergrund-Aufgabe ui-refresh · 0 Schritte · längster Schritt 18 ms bis UI_Main.lua:2274 · Speicher im Schritt +458 KB · 22 ms
+[03.12. 12:50:33] ABSATZ-UNPLAUSIBEL Item 264118 · 104.3/Tag · Quelle gemessen
+[03.12. 12:50:33] ABSATZ-UNPLAUSIBEL Item 4320 · 74.0/Tag · Quelle gemessen
+[03.12. 12:50:33] PREISPRUEFUNG Item 13307 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 9 Angebote · Scan 117 Stück · 0.2 s · Antwort
+[03.12. 12:50:32] ABSATZ-UNPLAUSIBEL Item 1708 · 235.2/Tag · Quelle geschätzt
+[03.12. 12:50:32] ABSATZ-UNPLAUSIBEL Item 11394 · 9.9/Tag · Quelle geschätzt
+[03.12. 12:50:32] LANGSAM Einkauf nach Item-Daten: 21 ms · 7519 Zeilen · offene Qualität 0 · 21 ms
+[03.12. 12:50:32] ABSATZ-UNPLAUSIBEL Item 2862 · 1138.4/Tag · Quelle gemessen
+[03.12. 12:50:32] PREISPRUEFUNG Item 18225 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 5 Stück · 0.1 s · Antwort
+[03.12. 12:50:31] PREISPRUEFUNG Item 24282 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 8 Angebote · Scan 7 Stück · 0.1 s · Antwort
+[03.12. 12:50:31] VENDOR-ZAHL Chat nach Scan: 60 Items · Quellen vollscan 60 · Händler-Rechnung (Aufgabe fullscan) Wandzeit 1397 ms in 43 Bildern, eigene Rechenzeit 84 ms [scan 1072 ms/32 ab · suche 303 ms/9 ab · angebote 0 ms/0 ab · namen 21 ms/1 ab] · 15230 Pausen, 42 abgegeben, 0 ohne Erlaubnis, 0 blockiert
+[03.12. 12:50:30] PREISPRUEFUNG Item 255154 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 1 Stück · 0.2 s · Antwort
+[03.12. 12:50:29] PREISPRUEFUNG Item 5363 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 4 Stück · 0.1 s · Antwort
+[03.12. 12:50:28] VOLLSCAN Absatz unplausibel: Item 4426 · 441/Tag bei Ø 217 im AH (7.8 Std.)
+[03.12. 12:50:28] VOLLSCAN Absatz unplausibel: Item 16112 · 525/Tag bei Ø 177 im AH (12.4 Std.)
+[03.12. 12:50:27] VOLLSCAN Absatz unplausibel: Item 4236 · 1007/Tag bei Ø 470 im AH (7.3 Std.)
+[03.12. 12:50:25] VOLLSCAN Absatz unplausibel: Item 6393 · 36/Tag bei Ø 16 im AH (7.3 Std.)
+[03.12. 12:50:25] VOLLSCAN Absatz unplausibel: Item 4235 · 1281/Tag bei Ø 437 im AH (7.3 Std.)
+[03.12. 12:50:23] VOLLSCAN Absatz unplausibel: Item 6037 · 3399/Tag bei Ø 1104 im AH (7.9 Std.)
+[03.12. 12:50:23] VOLLSCAN Absatz unplausibel: Item 7919 · 721/Tag bei Ø 309 im AH (8.1 Std.)
+[03.12. 12:50:23] VOLLSCAN Absatz unplausibel: Item 5765 · 292/Tag bei Ø 122 im AH (10.1 Std.)
+[03.12. 12:50:23] VOLLSCAN Absatz unplausibel: Item 11394 · 13/Tag bei Ø 6 im AH (7.3 Std.)
+[03.12. 12:50:22] VOLLSCAN Absatz unplausibel: Item 14342 · 300/Tag bei Ø 135 im AH (11.5 Std.)
+[03.12. 12:50:22] VOLLSCAN Absatz unplausibel: Item 7974 · 5113/Tag bei Ø 2202 im AH (11.5 Std.)
+[03.12. 12:50:21] VOLLSCAN Absatz unplausibel: Item 3835 · 472/Tag bei Ø 195 im AH (7.3 Std.)
+[03.12. 12:50:21] VOLLSCAN Absatz unplausibel: Item 2776 · 3238/Tag bei Ø 899 im AH (11.3 Std.)
+[03.12. 12:50:21] VOLLSCAN Absatz unplausibel: Item 5500 · 994/Tag bei Ø 342 im AH (7.3 Std.)
+[03.12. 12:50:19] VOLLSCAN M1d 257057 Auktionen gelesen (257036 gültig) · 2787 ms in 2440 Portionen · längster Frame 2.5 ms · 7108 Items
+[03.12. 12:49:46] ITEMINFO neue Item-Anfragen 747 (zurückgestellt 8045) · je Aufgabe: buy-partial 25, buy-snapshot 10, cache:warm 225, forecast-eval 10, fullscan 77, learn:factor 79, pd7:load 49, pd7:prepare 10, ui-refresh 262
+[03.12. 12:49:32] ABBRECHEN AUCTION_CANCELED 119× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 412715586–412721992 · davon in eigenen Suchen gesehen 0
+[03.12. 12:49:07] ABBRECHEN AUCTION_CANCELED 11× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 410614443–410615253 · davon in eigenen Suchen gesehen 0
+[03.12. 12:48:57] ENTZAUBERWERT Item 3309 · Tabelle · 10940 83% × 2.46 à 151, 10939 13% × 1.50 à 591, 10978 3% × 1.00 à 470 · brutto 459 · netto 437
+[03.12. 12:48:57] DE-CHANCEN Gruppe 2:2:a · Tabelle 10940 75%/10939 20%/10978 5% · echt 10940 100%/10939 -/10978 - (5)
+[03.12. 12:48:57] ABSATZ Item 3309 · Q 0 (vollscan) · S 1.8 (measured) · S roh 1.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.4 · N 5.0
+[03.12. 12:48:55] ABSATZ Item 118 · Q 0 (vollscan) · S 371.6 (measured) · S roh 371.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.0 · N 1.0
+[03.12. 12:48:53] ABBRECHEN AUCTION_CANCELED 4× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 396290241–396291470 · davon in eigenen Suchen gesehen 0
+[03.12. 12:48:53] VOLLSCAN M1c Abstand 24313 s · neue Liste · 257057 Auktionen · Antwort nach 15.4 s
+[03.12. 12:48:40] ITEMINFO neue Item-Anfragen 441 (zurückgestellt 7049) · je Aufgabe: buy-partial 25, buy-snapshot 10, cache:warm 225, forecast-eval 10, learn:factor 79, pd7:load 49, pd7:prepare 10, ui-refresh 33
+[03.12. 12:48:38] SCAN-START schnell · Weg Klick/Befehl · Sniper-Modus false · Ruhemodus false · AH offen true
+[03.12. 12:48:36] ABSATZ Item 4338 · Q 267 (vollscan) · S 893.1 (measured) · S roh 893.1 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.3 · N 4.0
+[03.12. 12:48:36] ABSATZ Item 2589 · Q 0 (vollscan) · S 1261.0 (measured) · S roh 1261.0 · Deckel - · eigene Quote 3/3 · Laufzeit 2 Std. · W 0.0 · N 1.0
+[03.12. 12:48:27] EINKAUF-VARIANTE 515 Items in mehreren Zeilen · Item 10256: 14 Zeilen [61/14311 Abenteurerarmschienen der Ausdauer   61/14331 Abenteurerarmschienen der Bestie   61/14308 Abenteurerarmschienen der Beweglichkeit   61/14299 Abenteurerarmschienen der Eule] · Item 10262: 10 Zeilen [64/14308 Abenteurerbeinschützer der Beweglichkeit   64/14315 Abenteurerbeinschützer der Heilung   64/14313 Abenteurerbeinschützer der Macht   64/14455 Abenteurerbeinschützer des Affen] · Item 10258: 30 Zeilen [60/14311 Abenteurercape der Ausdauer   60/14331 Abenteurercape der Bestie   60/14308 Abenteurercape der Beweglichkeit   60/14299 Abenteurercape der Eule]
+[03.12. 12:48:27] LANGSAM Empfänger Buy.lua:1269 von BROWSE_RESULTS · 33 ms
+[03.12. 12:48:27] LANGSAM Einkauf-Seite: 32 ms · Seite nil/nil · läuft · Zeilen 3012 · 32 ms
+[03.12. 12:48:20] ENTZAUBERWERT Item 6240 · eigene Ø aus 768 · 10940 79% × 1.50 à 151, 10938 21% × 1.57 à 204 · brutto 260 · netto 247
+[03.12. 12:48:20] ABSATZ Item 6240 · Q 14 (vollscan) · S 41.3 (measured) · S roh 41.3 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.3 · N 4.0
+[03.12. 12:48:20] ENTZAUBERWERT Item 4307 · eigene Ø aus 768 · 10940 79% × 1.50 à 151, 10938 21% × 1.57 à 204 · brutto 260 · netto 247
+[03.12. 12:48:20] ABSATZ Item 4307 · Q 15 (vollscan) · S 37.6 (measured) · S roh 37.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.3 · N 4.0
+[03.12. 12:48:20] ENTZAUBERWERT Item 5957 · eigene Ø aus 768 · 10940 79% × 1.50 à 151, 10938 21% × 1.57 à 204 · brutto 260 · netto 247
+[03.12. 12:48:20] ABSATZ Item 5957 · Q 74 (vollscan) · S 13.1 (measured) · S roh 13.1 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.0 · N 7.0
+[03.12. 12:48:20] ENTZAUBERWERT Item 10047 · eigene Ø aus 768 · 10940 79% × 1.50 à 151, 10938 21% × 1.57 à 204 · brutto 260 · netto 247
+[03.12. 12:48:20] DE-CHANCEN Gruppe 2:1:a · Tabelle 10940 80%/10938 20% · echt 10940 79%/10938 21% (768)
+[03.12. 12:48:20] ABSATZ Item 10047 · Q 28 (vollscan) · S 34.6 (measured) · S roh 34.6 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.6 · N 7.0
+[03.12. 12:48:19] LANGSAM Einkauf nach Item-Daten: 53 ms · 337 Zeilen · offene Qualität 0 · 53 ms
+[03.12. 12:48:19] LANGSAM Einkauf nach Item-Daten: 128 ms · 337 Zeilen · offene Qualität 0 · 128 ms
+[03.12. 12:48:19] LANGSAM Einkauf nach Item-Daten: 129 ms · 0 Zeilen · offene Qualität 0 · 129 ms
+[03.12. 12:48:19] LANGSAM Einkauf nach Item-Daten: 88 ms · 0 Zeilen · offene Qualität 0 · 88 ms
+[03.12. 12:48:18] LANGSAM Einkauf nach Item-Daten: 46 ms · 0 Zeilen · offene Qualität 0 · 46 ms
+[03.12. 12:48:18] LANGSAM Einkauf nach Item-Daten: 147 ms · 0 Zeilen · offene Qualität 0 · 147 ms
+[03.12. 12:48:17] LANGSAM Einkauf nach Item-Daten: 64 ms · 0 Zeilen · offene Qualität 516 · 64 ms
+[03.12. 12:48:12] ABSATZ Item 7026 · Q 4 (vollscan) · S 55.2 (measured) · S roh 55.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.1 · N 1.0
+[03.12. 12:48:12] ABSATZ Item 10045 · Q 10 (vollscan) · S 15.0 (measured, unsicher) · S roh 15.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.5 · N 7.0
+[03.12. 12:48:12] ABSATZ Item 4344 · Q 11 (vollscan) · S 19.7 (measured) · S roh 19.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.4 · N 6.0
+[03.12. 12:48:12] ABSATZ Item 53 · Q 5 (vollscan) · S 1.2 (market, gelernt) · S roh 1.9 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 3.6 · N 4.0
+[03.12. 12:48:12] ABSATZ Item 2646 · Q 2 (vollscan) · S 1.0 (market, gelernt) · S roh 1.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 2.0 · N 7.0
+[03.12. 12:48:12] ABSATZ Item 1378 · Q 5 (vollscan) · S 1.8 (market, gelernt) · S roh 2.9 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 2.4 · N 3.0
+[03.12. 12:48:12] ABSATZ Item 7276 · Q 8 (vollscan) · S 18.0 (measured, unsicher) · S roh 18.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.3 · N 5.0
+[03.12. 12:48:12] ABSATZ Item 2644 · Q 2 (vollscan) · S 1.1 (market, gelernt) · S roh 1.8 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.9 · N 7.0
+[03.12. 12:48:12] ABSATZ Item 2580 · Q 18 (vollscan) · S 30.4 (measured) · S roh 30.4 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.4 · N 6.0
+[03.12. 12:48:08] UI-DD1 GLOBAL_MOUSE_DOWN vorhanden (Klick ausserhalb schliesst)
+[03.12. 12:48:07] TOOLTIP-HG NineSlice-Mitte 0.03/0.03/0.05/1.00 · Grafik 4185455 · Tooltip-Alpha 1.00 · eigene Fläche sichtbar
+[03.12. 12:48:07] SUCHEN max je Minute = 90 (Sniper hat Vorrang, andere bis 80)
+[03.12. 12:48:07] PREIS-ALT AH offen · letzter Scan - · Waren im Vollscan - · Hauptmaterialien 11083: 0.0 Std., 10940: 0.0 Std., 11082: 0.0 Std. · 0 frisch geholt
+[03.12. 12:48:02] LANGSAM Empfänger UI_Main.lua:5803 von AH_STATE · 22 ms
+[03.12. 12:48:02] AH-STATE erstes Öffnen der Sitzung · vorgebaut: ja · AH geöffnet · gesamt 21.8 ms · Kern/Reiter 0.4 · Fenster 20.9 (neu geöffnet, Reiter buy) · Statuszeile 0.6 · Teile: Vor-dem-Start 17.0 · Reiter zeigen 1.2 · Reiter füllen (buy) 0.9 · kleine Teile (9) 0.4 · Rest (nicht zugeordnet) 1.4 · zugeordnet 93 % · Lücke in: Show 1.3 · 22 ms
+[03.12. 12:48:00] PD7 vorbereitet: 21736 Items, 627885 alte Einträge, 9932 KB in 6 s (davon 14660 Pakete wiederverwendet)
+[03.12. 12:47:54] LANGSAM Hintergrund-Aufgabe pd7:prepare · 0 Schritte · längster Schritt 17 ms bis PD7.lua:201 · Speicher im Schritt +4107 KB · 21 ms
+[03.12. 12:47:48] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[03.12. 12:47:43] UI-PREBUILD Reiter buy vorgebaut · Fenster 2.8 ms · Reiter bauen 39.4 ms · erstes Anzeigen 1.3 ms · fertig 11.0 s nach dem Laden
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
