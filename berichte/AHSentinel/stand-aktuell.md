@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 03.12.2026 03:29 · Version 0.65.521 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 03.12.2026 03:58 · Version 0.65.521 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtschicht bis 03.12. 06:15 (Wecker sleep 900, Repo alle 15 Min.).
 Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.521 (= /tmp/claude-0/ahs521).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
@@ -15,7 +15,7 @@ Nachbau:
 
 ## Gerade in Arbeit
 - NACHTSCHICHT bis 03.12. 06:15 (Entscheid Nutzer 17:47/17:51), Wecker sleep 900. CF bleibt 0.65.486.
-- Abgenommen (Code) bis 0.65.520 (02:45, mit Nacharbeit AHS-SHAPE2 -> 0.65.521). Nachtarbeit Supervisor 23:20: M1 abgeschnittene Texte (0.65.519), M2 SV-Robustheit, M3 Wachstum; Inventur ~03:00. 0.65.514 = N3 Schalter Messung eigener Speicher (/ahs speichermessung, Standard immer; s450).
+- Abgenommen (Code) bis 0.65.521 (03:55; 0.65.520 damit ganz abgenommen). Nachtarbeit M1–M3 + AHS-SHAPE2 erledigt. Nachtarbeit Supervisor 23:20: M1 abgeschnittene Texte (0.65.519), M2 SV-Robustheit, M3 Wachstum; Inventur ~03:00. 0.65.514 = N3 Schalter Messung eigener Speicher (/ahs speichermessung, Standard immer; s450).
 - N1 Ruckel-Sweep: Bericht 19:09 (Supervisor 19:20 einverstanden; Versuch Reiter-Klick geteilt zurückgenommen). REITER-KALT freigegeben.
 - 0.65.521 = AHS-SHAPE2: A:SVBackup (svRepairBackup, max 50) in ShapeRepair+RepairDB, Typ-Beleg statisch+SHAPE_CHECK, s459.
 - 0.65.520 = M2: A:ShapeRepair (falscher Typ -> nil vor FillDefaults), Tests s457/s458 + data/sv_alt_*; Wecker jetzt send_later (Nacht-Hinweis 4).
