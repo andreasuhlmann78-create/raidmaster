@@ -9923,3 +9923,22 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Gesehen, ohne neuen Befund: HILFE-GRP de/en ✓, Sniper S1–S13 31 OK ✓, Wächter 3 Min. längste Rechenzeit 6 ms ✓, Buchhaltung Lücke 2,2 % (Ziel ≤ 1 %, bekannt),
     Prognose 80–100 % vorhergesagt 97 % / verkauft 38 % (TB138-4, bekannt), MARKT-KERN neu Brier 0,236 < Grundlinie 0,477 ✓.
   Hinweis zur Lieferung: Testberichte vom PC kommen wegen UP-422-GROSS (RaidMaster) nicht ins Repo – Ergebnisse hier per Text des Nutzers.
+>>> AUSWERTUNG PROTOKOLL v0.65.521 06:10:15 (Nutzer, PC) – Supervisor 06:15:
+  KORREKTUR 06:10: Teil 2 Oberfläche 1 FEHLER ist NICHT T359, sondern UI-CLEAN (4 Zeilen 05:55/05:56): Buchhaltung > Verlauf (logTable, Klassisch+Modern,
+    100+130 %): ein kyrillischer Figurenname (fremde Figur, Name hier bewusst nicht genannt) 106 px in 90 px – "Zahl gekürzt". Befund AHS-UI-LOG1 (NIEDRIG):
+    Namensspalte im Verlauf – mit "…" kürzen und vollen Namen im Tooltip (dann kein FEHLER) oder breiter; M1/s404 prüfte nur eigene Testdaten, nicht lange
+    Namen aus echten Daten -> Testfall mit 20-Zeichen-Namen (kyrillisch/koreanisch) ergänzen.
+  MESSUNG EIGENER SPEICHER im Spiel: 63,2 ms (05:34) und 67,5 ms (05:49) in EINEM Bild ("LANGSAM vollscan:boden · davon Arbeit der Messung 68 ms") – das ist
+    der "Mini-Ruckler am Schluss", den der Nutzer 05:34 spürte. ≥ 16 ms -> Entscheid des Nutzers nötig (Frage geht raus). Nur Entwicklermodus betroffen.
+  VOLLSCAN-2X "bereinigt" trotz gemessenem eigenem Speicher an beiden Scans (05:34 und 05:49 je "Messung eigener Speicher") -> bitte belegen, warum rec.own/
+    prev.own beim Vergleich fehlte (Zuordnung prev = 05:34? oder own nicht in rec gespeichert?). Teil von AHS-VS-LECK1.
+  ITEM-ANFRAGEN: "ITEMINFO neue Item-Anfragen 1140 (zurückgestellt 5137) · fullscan 496, forecast-eval 298, cache:warm-today 200, ui-refresh 80" direkt nach
+    dem Scan – passt zu "Rest 42–52 ms (Spiel/andere Addons) · Item-Antworten 3485" im Nachlauf. AHS löst die Anfragen aus -> AHS-ITEMQ1 (MITTEL): Anfragen
+    nach dem Vollscan über Zeit verteilen (z. B. ≤ 50 je Sekunde), Item-Antworten je Bild messen; Ziel: Rest im Nachlauf < 16 ms.
+  EINKAUF LANGSAM (05:44, Kaufen > Einkauf > Rüstung ab Grün): "Empfänger Buy.lua:1216 von BROWSE_RESULTS 79 ms", "Einkauf-Seite 79 ms · 11780 Zeilen",
+    "buy-partial längster Schritt 43 ms bis Buy.lua:540". Befund AHS-BUY-LANG1 (MITTEL): BROWSE_RESULTS-Empfänger und buy-partial in Portionen ≤ 8 ms;
+    Nachbau mit 11780 Zeilen, Gegenprobe 0.65.521. (Nutzer spürte nichts, Messung aber über 40 ms.)
+  VOLLSCAN 05:49 mit offenem Kaufen-Reiter: eigenes Skript UI_Buy.lua:1081 16 ms im längsten Bild (ui-refresh während des Scans) – mit AHS-BUY-LANG1 prüfen.
+  API-FLUSH wirkt wie gebaut: PS 33,2/36,8 ms allein im Bild, "255×/159× aufgeschoben wegen eigener Aufgaben" (PS-SCAN1 bleibt bei PS).
+  REITER-KALT im Spiel: ledger 17,4 · buy 13,2 · marketview 13,0 · sniper 9,1 · profit 5,4–6,3 · sell 5,0 · watcher 4,8 · auctions 4,7 ms – Reiter-Ziel 12 ms:
+    ledger/buy/marketview knapp drüber (Nachbau-Arbeitsannahme bestätigt). UI-PREBUILD buy 39,3 ms beim Laden (06:08:06) – bitte als Teil prüfen.
