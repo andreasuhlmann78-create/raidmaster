@@ -1,0 +1,182 @@
+AHSentinel 0.65.526 – AHS-BUY-LANG1 Einkaufsliste in Portionen (Freigabe Nutzer 06:20 "Ja, eng", eigene Version) – umgesetzt, zur Prüfung
+Zeit 10:35 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+NACHBAU (dbg mit den Spieldaten des Nutzers, altes AH, Rüstung Qualität 2–4, 2000 Live-Angebote > 20 Seiten -> Liste mit Scan-Zeilen aufgefüllt;
+  im Repo als s467 mit 1000 Live + 10'780 Scan = 11'780 Zeilen wie im Spiel). Ursachen, je gemessen (Code 0.65.525):
+  1. B:Search baute die Scan-Zeilen (B:Snapshot, alle Marktdaten) SYNCHRON im Klick: 55–60 ms (Spieldaten), 97–99 ms (s467).
+  2. Das Auffrischen des Einkaufs alle 0,5 s während der Suche (UI_Buy OnUpdate) rief p:Refresh() direkt im Hauptfaden: die ganze Liste
+     (bis 11'730 Zeilen) wurde OHNE Pausen sortiert – s467 zählt 21 solche Sortierungen; das war das längste Bild (Stichprobe: UI_Main.lua
+     Sortieren 1426–1457 aus UI_Buy.lua OnUpdate).
+  3. Abschluss der Suche (B:Poll, im Empfänger BROWSE_RESULTS bzw. Takt): Zusammenführen + Neuaufbau in EINEM Bild.
+  4. buy-partial: Pause nur je 100 gelesene Zeilen (Spiel: 43 ms bis Buy.lua:540); Sortieren: der letzte Zusammenführ-Durchgang (ein Block über
+     die ganze Liste) ohne Pause (16–22 ms "von UI_Main.lua:1458 bis :2269").
+LÖSUNG (nur Laden/Aufbereiten/Anzeigen; Kauflogik, Kauf-Knopf, Preise, Grenzen, Bestätigungen, Budget NICHT berührt):
+  Buy.lua: Scan-Zeilen als Hintergrund-Aufgabe "buy-snapshot" (IDs zuerst festhalten, je 20 Items A:Pause); das Ende der Suche wartet auf sie
+    (B:Poll, alle 0,1 s); Abschluss als Aufgabe "buy-final" (gelesen wird wie bisher im Augenblick des Endes, aus dem Merkzettel; Zusammenführen
+    mit Pausen, Neuaufbau in der Aufgabe); ReadBrowse im Hintergrund je 10 statt 100 Zeilen; AH zu -> laufende Scan-Zeilen verworfen.
+  UI_Buy.lua: Auffrischen alle 0,5 s bei grosser Liste (> BIG_ROWS = 400) über UI:RefreshLater (Hintergrund "ui-refresh") wie schon BUY_CHANGED;
+    BIG_ROWS/BuyRowsN dafür nur vor BuildBuy verschoben (Inhalt unverändert).
+  UI_Main.lua (Tabelle, nicht SN-Datei): Sortieren pausiert auch innerhalb eines Zusammenführ-Blocks (je 500 Vergleiche); SetData: A:Pause zwischen
+    Sortieren und Zeichnen. A:Pause wirkt nur in einer Hintergrund-Aufgabe und nur, wenn das Bild-Budget erreicht ist – kleine Tabellen und
+    Aufrufe ausserhalb von Aufgaben verhalten sich wie bisher; die Reihenfolge der Sortierung ist unverändert (gleicher Vergleich).
+  Sichtbar: bis die Scan-Zeilen fertig sind, zeigt die Liste kurz "Suche läuft …" bzw. die ersten Live-Treffer; Kaufen geht wie bisher über die
+    angeklickte (fertige) Zeile.
+DIFF Buy.lua (0.65.525 -> 0.65.526), vollständig:
+    356c356,358
+    <     self.snapshot = self:Snapshot(q)
+    ---
+    >     -- AHS-BUY-LANG1: Scan-Zeilen im Hintergrund (vorher hier synchron, 55–60 ms im Nachbau mit Spieldaten); bis sie da sind zeigt die Liste
+    >     -- "Suche läuft …" bzw. die ersten Live-Treffer. Das Endergebnis wartet auf diese Aufgabe (B:Poll), damit nichts fehlt.
+    >     self.snapshot = nil
+    357a360,367
+    >     self.snapFor = q
+    >     A:Job("buy-snapshot", function()
+    >         local snap = self:Snapshot(q)
+    >         if self.snapFor ~= q then return end                 -- neuere Suche: dieses Ergebnis nicht mehr zeigen
+    >         self.snapFor = nil
+    >         self.snapshot = snap
+    >         Changed()
+    >     end)
+    540c550,551
+    <         if paced and iR % 100 == 0 then A:Pause() end          -- AHS-PERF-BRW1: im Hintergrund je 100 Zeilen abgeben
+    ---
+    >         -- AHS-PERF-BRW1: im Hintergrund abgeben. AHS-BUY-LANG1 (Spiel: "buy-partial längster Schritt 43 ms bis Buy.lua:540"): je 10 statt je 100 Zeilen
+    >         if paced and iR % 10 == 0 then A:Pause() end
+    652c663,669
+    <     for id in pairs(db) do
+    ---
+    >     -- AHS-BUY-LANG1 (Spiel 03.12. 05:44, Rüstung ab Grün, 11'780 Zeilen; Nachbau mit Spieldaten: B:Search 55–60 ms in EINEM Bild): als Hintergrund-
+    >     -- Aufgabe "buy-snapshot" in Portionen. Erst die IDs festhalten (die Marktdaten können sich zwischen zwei Portionen ändern), dann je 20 Items
+    >     -- eine Pause (A:Pause gibt nur ab, wenn das Bild-Budget erreicht ist; ausserhalb einer Aufgabe nichts).
+    >     local ids = {}
+    >     for id in pairs(db) do ids[#ids + 1] = id end
+    >     for iID, id in ipairs(ids) do
+    >         if iID % 20 == 0 then A:Pause() end
+    872,875c889,895
+    <         self.search, self.partial = nil, nil
+    <         if s.probeFor then return self:ProbeDone(s) end
+    <         local live = ReadBrowse(s.q, s.rowMemo)
+    <         pcall(self.NoteVariants, self, live)                         -- AHS-SN-FIND1 Punkt 4: Messzeile (nur lesen)
+    ---
+    >         -- AHS-BUY-LANG1: Scan-Zeilen dieser Suche noch in Arbeit -> Ende erst danach (nächster Aufruf von B:Poll, alle 0,1 s)
+    >         if not s.probeFor and self.snapFor == s.q and A:HasJob("buy-snapshot") then return end
+    >         if s.finishing then return end                               -- AHS-BUY-LANG1: Abschluss läuft schon (Aufgabe buy-final)
+    >         if s.probeFor then
+    >             self.search, self.partial = nil, nil
+    >             return self:ProbeDone(s)
+    >         end
+    878,886c898,919
+    <         -- vollständig: nur, was jetzt wirklich im Auktionshaus ist; sonst mit Scan-Daten auffüllen
+    <         self.results = complete and live or Merge(self.snapshot, live)
+    <         self.snapshot = nil
+    <         self.resultsTime = time()
+    <         if #self.results > 0 and complete then
+    <             self.cache[QueryKey(s.q)] = { results = self.results, t = Now(), time = self.resultsTime }
+    <         end
+    <         self.message = (#self.results == 0) and L["Keine Angebote gefunden."] or nil
+    <         Changed()
+    ---
+    >         -- AHS-BUY-LANG1 (Nachbau mit Spieldaten, 8'147 Zeilen: das letzte Bild der Suche – Lesen, Zusammenführen und Neuaufbau mit Sortieren der
+    >         -- ganzen Liste – lag in EINEM Bild, ausserhalb einer Aufgabe konnte nichts pausieren): Abschluss als Hintergrund-Aufgabe "buy-final" in
+    >         -- Portionen. Bis sie fertig ist, gilt die Suche als laufend (Liste zeigt den Zwischenstand); eine neue Suche oder AH zu -> verworfen.
+    >         s.finishing = true
+    >         -- gelesen wird JETZT (wie bisher, Stand dieses Augenblicks; fast alles kommt aus dem Merkzettel rowMemo), nur der Rest in Portionen
+    >         local live = ReadBrowse(s.q, s.rowMemo)
+    >         A:Job("buy-final", function()
+    >             if self.search ~= s then return end
+    >             pcall(self.NoteVariants, self, live)                     -- AHS-SN-FIND1 Punkt 4: Messzeile (nur lesen)
+    >             -- vollständig: nur, was jetzt wirklich im Auktionshaus ist; sonst mit Scan-Daten auffüllen
+    >             local results = complete and live or Merge(self.snapshot, live, true)
+    >             if self.search ~= s then return end
+    >             self.search, self.partial = nil, nil
+    >             self.results = results
+    >             self.snapshot = nil
+    >             self.resultsTime = time()
+    >             if #self.results > 0 and complete then
+    >                 self.cache[QueryKey(s.q)] = { results = self.results, t = Now(), time = self.resultsTime }
+    >             end
+    >             self.message = (#self.results == 0) and L["Keine Angebote gefunden."] or nil
+    >             Changed()                                                -- Neuaufbau der Liste hier in der Aufgabe: Sortieren mit Pausen
+    >         end)
+    1240a1274
+    >         B.snapFor = nil                                   -- AHS-BUY-LANG1: Scan-Zeilen einer laufenden Aufgabe nicht mehr zeigen
+DIFF UI_Buy.lua, vollständig:
+    41a42,55
+    > -- AHS-PERF-BRW1 HOCH (Spieltest 0.65.441, 29.11. 08:16:56–08:17:02: "BROWSE_RESULTS" 21–77 ms, "BUY_CHANGED" 17–23 ms je Seite bei
+    > -- 2620–3293 Zeilen; Nachbau s355 SNAP_N=2300: Neuzeichnen 12–13 ms je Seite, im Spiel ~4×): jede Seite zeichnete die GANZE Liste (Scan-
+    > -- Schnappschuss + Live) synchron neu, mitten im Empfänger. Jetzt: grosse Liste (> BIG_ROWS Zeilen) -> Hintergrund-Neuaufbau "ui-refresh"
+    > -- (in Portionen: Sortierschlüssel je 200 Zeilen eine Pause, höchstens 1× je Sekunde). Kleine Listen und Einzelansichten wie bisher sofort.
+    > -- AHS-BUY-LANG1: hierher verschoben (vorher nach BuildBuy), damit auch das Auffrischen alle 0,5 s während der Suche sie nutzt
+    > local BIG_ROWS = 400
+    > local function BuyRowsN()
+    >     local B = A.Buy
+    >     if not B or B.detail then return 0 end
+    >     local busy = (B.search and B.search.kind == "browse") or (B.wanted and B.wanted.kind == "browse")
+    >     local list = busy and (B.partial or B.snapshot) or B.results
+    >     return type(list) == "table" and #list or 0
+    > end
+    > 
+    1012c1026,1030
+    <             if B.search or B.wanted or B.pending then self:Refresh() end
+    ---
+    >             -- AHS-BUY-LANG1 (Nachbau mit Spieldaten: dieses Auffrischen sortierte die ganze Liste, 8'147 Zeilen, alle 0,5 s im Hauptfaden, ohne
+    >             -- Pausen – das längste Bild der Suche): grosse Liste -> Hintergrund-Neuaufbau "ui-refresh" in Portionen, kleine wie bisher sofort
+    >             if B.search or B.wanted or B.pending then
+    >                 if BuyRowsN() > BIG_ROWS and UI.RefreshLater then UI:RefreshLater() else self:Refresh() end
+    >             end
+    1049,1060d1066
+    < -- AHS-PERF-BRW1 HOCH (Spieltest 0.65.441, 29.11. 08:16:56–08:17:02: "BROWSE_RESULTS" 21–77 ms, "BUY_CHANGED" 17–23 ms je Seite bei
+    < -- 2620–3293 Zeilen; Nachbau s355 SNAP_N=2300: Neuzeichnen 12–13 ms je Seite, im Spiel ~4×): jede Seite zeichnete die GANZE Liste (Scan-
+    < -- Schnappschuss + Live) synchron neu, mitten im Empfänger. Jetzt: grosse Liste (> BIG_ROWS Zeilen) -> Hintergrund-Neuaufbau "ui-refresh"
+    < -- (in Portionen: Sortierschlüssel je 200 Zeilen eine Pause, höchstens 1× je Sekunde). Kleine Listen und Einzelansichten wie bisher sofort.
+    < local BIG_ROWS = 400
+    < local function BuyRowsN()
+    <     local B = A.Buy
+    <     if not B or B.detail then return 0 end
+    <     local busy = (B.search and B.search.kind == "browse") or (B.wanted and B.wanted.kind == "browse")
+    <     local list = busy and (B.partial or B.snapshot) or B.results
+    <     return type(list) == "table" and #list or 0
+    < end
+DIFF UI_Main.lua, vollständig:
+    1450a1451,1454
+    >                         -- AHS-BUY-LANG1 (Nachbau Einkauf 8'147 Zeilen: "ui-refresh 16–22 ms von UI_Main.lua:1458 bis :2269"): der letzte Durchgang
+    >                         -- führt EINEN Block über die ganze Liste zusammen - die Pause nach jedem Block kam dort erst am Ende. Jetzt auch im Block.
+    >                         steps = steps + 1
+    >                         if steps > 500 then steps = 0; A:Pause() end
+    1474a1479
+    >         A:Pause()                     -- AHS-BUY-LANG1: Zeichnen in eigener Portion (in einer Aufgabe; sonst ohne Wirkung)
+BELEGE:
+  - NEU s467_buy_lang_portionen (altes AH, 11'780 Zeilen): 0.65.526 PASS 8/8 – B:Search 2,1 ms, 0 grosse Sortierungen im Hauptfaden, Ergebnis
+    11'780 = 1000 live + 10'780 Scan (genau), Liste vollständig und nach Preis sortiert. Gegenprobe 0.65.525 FAIL 2 (B:Search 99,0 ms, 21× im
+    Hauptfaden sortiert, grösste 11'730) und 0.65.522 FAIL 2 (97,5 ms, 21×).
+  - Nachbau mit Spieldaten (dbg, nicht im Repo): längstes Bild der Suche 0.65.525 36–111 ms -> 0.65.526 11–17 ms (Sim-Bild inkl. Nachbildung);
+    B:Search 57,6 -> 1,1–1,5 ms. Rest: Zeichnen ~7–9 ms im Nachbau, davon der grösste Teil Layout-Rechnung der Nachbildung (wowsim.lua),
+    Rest Buchhaltungs-Abfragen je sichtbarer Zeile – Verdacht, zu messen: im Spiel deutlich weniger (nur ~15 sichtbare Zeilen).
+  - Kauf-Tests: alle 24 Szenarien, die Einkauf/Kauf/Gebot/Suche prüfen (s9_watcher, s9_watcher_tip, s10_buy_tab, s10_buy_commodity, s10_buy_item,
+    s10_buy_legacy_pages, s12_bid_deals, s12_bid_deals_legacy, s13_ilvl_filter, s17_selftest_0605, s17_selftest_trade_sim_legacy, s21_report_0608,
+    s30_stacks_legacy, s73_buy_gone, s259_detail_suffix, s208_buy_button, s222_hp4_hidden, s256_btn_hold, s285_ui_clean_teil1,
+    s352_snbud1_gehalten, s353_snlag2_grosse_antwort, s354_snraste1_eins_je_raste, s355_brw1_browse_seiten, s465_ui_text_ueberdeckung):
+    VOLLSTÄNDIGE Ausgabe 0.65.525 = 0.65.526 (diff je 0 Zeilen), alle PASS. Dazu s10_buy_priority, s11_buy_switch_fast, s11_ah_zoom, s13_buy_ilvl,
+    s51_de_bulkbuy, s358_buynav1_aktualisieren, s397_kauf_alt_neu, s430_vendor_portionen: Ausgabe gleich, PASS.
+  - Test angepasst (gewollte Folge, Freigabe "Liste darf beim Aufbau kurz lädt … zeigen"): s11_buy_instant_snapshot prüfte "OHNE zu warten schon
+    Treffer da"; jetzt: Scan-Zeilen fertig nach ≤ 0,5 s (Nachbildung: wenige Bilder) und VOR dem Ende der Live-Suche, sonst gleich. 525 und 526 PASS
+    16/16. Ehrlich: meine Liste der Kauf-Szenarien hatte s11_buy_instant_snapshot nicht erfasst (andere Schreibweise) – FULL 1 fiel dort, wurde
+    abgebrochen; danach breiter gesucht (fromScan/snapshot/results.items/cats.rows/searchBtn: 9 weitere Szenarien, alle Ausgabe 525 = 526 ausser
+    s11_buy_instant_snapshot), FULL 2 neu und allein.
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Seller.lua cmp gleich 0.65.525; Buy.lua nur wie oben (Freigabe).
+  s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.525 = 0.65.526. diff -rq: nur Buy.lua, UI_Buy.lua, UI_Main.lua, AHAnalyzerPro.lua (nur
+  Versionsnummer), toc, CHANGELOG.
+  Hinweis: der Sniper wartet weiter, solange der Einkauf sucht (B:Blocks unverändert) – die Suche gilt jetzt bis zum Ende von buy-final als laufend
+  (wenige Bilder länger).
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN (2. Lauf): BESTANDEN 709, FEHLGESCHLAGEN 0 (707 + s467 zweimal; SHAPE-Meldung nur s459_a, gewollt).
+   addon_check: AHSentinel-0.65.526.zip: OK
+   md5 AHSentinel-0.65.526.zip: 803a76c882eaa7fee966758e53796653
+FRAGE SUPERVISOR 10:05 (gebuchte Einzahlungen, AHS-DEP-REK): Code-Befund (Verdacht, mit Spieldaten zu messen – nächster Schritt):
+  Ledger bucht bei AUCTION_POSTED amount = p.measured or p.deposit. p.measured wird SOFORT beim Ereignis gemessen (Gold vorher − nachher); das
+  Gold kommt oft erst danach – dann bucht der Ledger die VORHERSAGE p.deposit (Seller:Deposit -> LegacyAH -> A:ListingDeposit, in Forever bei
+  offenem AH bis 0.65.524 im Kreis = 1s). Die spätere Messung (0,5 s) geht nur ins Protokoll (RecordDeposit), nicht in die Buchung. Zusätzlich
+  verwirft die Plausibilitätsprüfung eine echte Messung > 10 × Vorhersage + 1g (bei Vorhersage 1s: jede Einzahlung über 1g10s).
+  Ausserdem: A:DefaultDuration/A:EvalHours verglichen d24 <= d0 mit den falschen Werten (beide 1s) -> "24 Std. kostet gleich viel" / immer 24 Std.
+  Nächster Bericht: Zählung in den Spieldaten (Buchungen "deposit/post" genau 1s je Auktion, Formel > 1s, je Tag) und Vorschlag zur Korrektur aus
+  der echten Gold-Bewegung (EINSTELLEN-Protokollzeilen "abgezogen …").

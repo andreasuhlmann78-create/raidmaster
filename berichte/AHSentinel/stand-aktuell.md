@@ -1,15 +1,13 @@
-# Stand 03.12.2026 09:39 · Version 0.65.525 veröffentlicht (AHS-DEP-REK, zur Prüfung)
+# Stand 03.12.2026 10:35 · Version 0.65.526 veröffentlicht (AHS-BUY-LANG1, zur Prüfung)
 
 ## Gerade in Arbeit
-- 0.65.526 AHS-BUY-LANG1 allein (Freigabe eng 06:20): Code in /tmp/claude-0/ahs526 (Buy.lua: Scan-Zeilen als Hintergrund-Aufgabe, Lesen je 10
-  Zeilen; UI_Main.lua: Sortieren pausiert im letzten Durchgang). Jetzt: Nachbau mit Spieldaten vorher/nachher, 24 Kauf-Szenarien Ausgabe gleich,
-  s345–s388, Gegenprobe 0.65.522, FULL allein.
+- Frage Supervisor 10:05: gebuchte Einzahlungen falsch (1s)? Code-Befund im Bericht 526; jetzt Zählung mit Spieldaten (/tmp/claude-0/ana/dep.lua).
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.526 BUY-LANG1.
-2. AHS-VS-LECK1 (dbg_leck bereit), "bereinigt"-Erklärung, Item-Antworten je Aufrufer (ITEMQ1-Folge).
+1. Einzahlungs-Buchungen zählen + Korrektur-Vorschlag (aus EINSTELLEN "abgezogen"), Bericht.
+2. AHS-VS-LECK1 (dbg_leck: 3 Vollscans mit Spieldaten), "bereinigt"-Erklärung, Item-Antworten je Aufrufer.
 3. AHS-GEHIRN-LEDGER L1.
-4. Quelle "blizzard" der Einzahlung im alten AH (Schätzung) – eigener Punkt.
+4. Quelle "blizzard" der Einzahlung im alten AH (Schätzung).
 
 ## Offen beim Nutzer
 - Freigabe UI_Watcher.lua eine Zahl (Untertitel Breite 440 -> 425).
@@ -19,5 +17,5 @@
 - keine neuen.
 
 ## Wichtig zu wissen
-- FULL allein – auch kein Nachlauf einzelner Tests während des FULL (Regelverstoss bei 525, ehrlich gemeldet).
+- FULL allein; vor dem FULL alle Tests nach geänderten Texten/Abläufen durchsuchen (fromScan/snapshot/results.items …).
 - addon_check ~2 Min.
