@@ -1,30 +1,50 @@
 {
- "ausgewertet": "2026-12-03T05:07:13Z",
+ "ausgewertet": "2026-12-03T05:23:09Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
-   "berichte": 193,
+   "berichte": 198,
    "letzter_test": {
-    "id": "AHSentinel-1796203881-6b7cf6-1",
-    "version": "0.65.503",
-    "time": 1796203831,
+    "id": "AHSentinel-1796274254-2c8ad3-5",
+    "version": "0.65.521",
+    "time": 1796274254,
     "counts": {
      "client": 0,
-     "fehler": 1,
-     "ok": 62,
-     "uebersprungen": 7
+     "fehler": 3,
+     "ok": 3,
+     "uebersprungen": 3
     }
    },
    "fehler_tests": [
     {
      "addon": "AHSentinel",
      "art": "test",
-     "version": "0.65.503",
+     "version": "0.65.521",
      "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T126",
-     "name": "Scan-Auswertung in Portionen",
-     "detail": "ergebnis: mittlere der 3 längsten Portionen 10.9 ms (längste ohne Bereinigung 12.3 ms, höchstens 16) · ui:chartlist 12 ms (Schritt 11.0 ms bis Names.lua:240, +58 KB), ui:overview-movers 11 ms in 412 Frames · über 8 ms: 8, davon mit Speicherbereinigung 0 · Bilder mit Speicherbereinigung 13 (nicht bewert… | erwartet: <= 8 ms, längste <= 16 ms",
-     "bericht": "AHSentinel-1796203881-6b7cf6-1"
+     "id": "ALLES-1",
+     "name": "Automatische Prüfungen (Regeln, Marktlagen-Nachbau TU1)",
+     "detail": "ergebnis:   1. Automatische Prüfungen (Regeln, Marktlagen-Nachbau TU1): FEHLER – 1088 OK, 4 FEHLER, 30 übersprungen, Sandbox FEHLER: 3 Pfade, wiederhergestellt in 2 Durchgängen (vollständig): pd7.lastIn.items, pd7.lastIn.t, pd7.lastIn.entries",
+     "bericht": "AHSentinel-1796274254-2c8ad3-5"
+    },
+    {
+     "addon": "AHSentinel",
+     "art": "test",
+     "version": "0.65.521",
+     "client": "forever 1.60.1 (Interface 16001)",
+     "id": "ALLES-2",
+     "name": "Oberflächen-Prüfung (alle Reiter)",
+     "detail": "ergebnis:   2. Oberflächen-Prüfung (alle Reiter): FEHLER – 6 OK, 1 FEHLER, 0 übersprungen, Sandbox OK",
+     "bericht": "AHSentinel-1796274254-2c8ad3-5"
+    },
+    {
+     "addon": "AHSentinel",
+     "art": "test",
+     "version": "0.65.521",
+     "client": "forever 1.60.1 (Interface 16001)",
+     "id": "ALLES-6",
+     "name": "Prüfungen am offenen Auktionshaus",
+     "detail": "ergebnis:   6. Prüfungen am offenen Auktionshaus: FEHLER – 67 OK, 1 FEHLER, 3 übersprungen, Sandbox OK",
+     "bericht": "AHSentinel-1796274254-2c8ad3-5"
     }
    ],
    "fehler_spiel": []
@@ -245,12 +265,32 @@
   {
    "addon": "AHSentinel",
    "art": "test",
-   "version": "0.65.503",
+   "version": "0.65.521",
    "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T126",
-   "name": "Scan-Auswertung in Portionen",
-   "detail": "ergebnis: mittlere der 3 längsten Portionen 10.9 ms (längste ohne Bereinigung 12.3 ms, höchstens 16) · ui:chartlist 12 ms (Schritt 11.0 ms bis Names.lua:240, +58 KB), ui:overview-movers 11 ms in 412 Frames · über 8 ms: 8, davon mit Speicherbereinigung 0 · Bilder mit Speicherbereinigung 13 (nicht bewert… | erwartet: <= 8 ms, längste <= 16 ms",
-   "bericht": "AHSentinel-1796203881-6b7cf6-1"
+   "id": "ALLES-1",
+   "name": "Automatische Prüfungen (Regeln, Marktlagen-Nachbau TU1)",
+   "detail": "ergebnis:   1. Automatische Prüfungen (Regeln, Marktlagen-Nachbau TU1): FEHLER – 1088 OK, 4 FEHLER, 30 übersprungen, Sandbox FEHLER: 3 Pfade, wiederhergestellt in 2 Durchgängen (vollständig): pd7.lastIn.items, pd7.lastIn.t, pd7.lastIn.entries",
+   "bericht": "AHSentinel-1796274254-2c8ad3-5"
+  },
+  {
+   "addon": "AHSentinel",
+   "art": "test",
+   "version": "0.65.521",
+   "client": "forever 1.60.1 (Interface 16001)",
+   "id": "ALLES-2",
+   "name": "Oberflächen-Prüfung (alle Reiter)",
+   "detail": "ergebnis:   2. Oberflächen-Prüfung (alle Reiter): FEHLER – 6 OK, 1 FEHLER, 0 übersprungen, Sandbox OK",
+   "bericht": "AHSentinel-1796274254-2c8ad3-5"
+  },
+  {
+   "addon": "AHSentinel",
+   "art": "test",
+   "version": "0.65.521",
+   "client": "forever 1.60.1 (Interface 16001)",
+   "id": "ALLES-6",
+   "name": "Prüfungen am offenen Auktionshaus",
+   "detail": "ergebnis:   6. Prüfungen am offenen Auktionshaus: FEHLER – 67 OK, 1 FEHLER, 3 übersprungen, Sandbox OK",
+   "bericht": "AHSentinel-1796274254-2c8ad3-5"
   },
   {
    "addon": "BuffSentinel",
@@ -365,11 +405,11 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 358,
+    "anzahl": 359,
     "neueste": "testberichte/diagnose/AHSentinel/0.65.521-fe8408bce020.txt"
    },
    "BuffSentinel": {
-    "anzahl": 335,
+    "anzahl": 336,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt"
    },
    "GSMesstest": {
@@ -377,23 +417,23 @@
     "neueste": "testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt"
    },
    "GSSniperLog": {
-    "anzahl": 109,
+    "anzahl": 110,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 449,
+    "anzahl": 450,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 337,
-    "neueste": "testberichte/diagnose/LevelPilot/3.13.35-fd0582bc5385.txt"
+    "anzahl": 338,
+    "neueste": "testberichte/diagnose/LevelPilot/3.13.36-e013a718b384.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 419,
+    "anzahl": 420,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 391,
+    "anzahl": 392,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
