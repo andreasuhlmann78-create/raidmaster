@@ -1,0 +1,38 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 20:30
+Thema: GEHIRN-PLUS (HOCH, Entscheid des Nutzers 03.12. 20:29 "Ok go") – PLAN, Teil RaidMaster (Cloud-Rechnung + Parameterdatei).
+Gemeinsamer Plan mit AHS: der AHS-Teil (Lesen/Anwenden im Spiel, Grenzen, Leistung) gehört in berichte/AHSentinel/<Zeit>-plan-gehirn-plus.txt – dort
+bitte auf diese Datei verweisen; hier wird auf den AHS-Plan verwiesen, sobald er da ist (noch nicht im Repo, 20:30). NUR Plan, nichts gebaut.
+Bau erst nach Prüfung und nach Start von UP-AUSWERTUNG1 (Plan 2030-plan-auswertung1-v2).
+
+1. Aufteilung (Vorschlag)
+   RaidMaster (Job-Repo + Uploader): alles Schwere in der Cloud – Kennzahlen (UP-AUSWERTUNG1), Startwerte (Prior), Tages-/Wochengang, Preis–Absatz-
+   Zusammenhang, Korrekturfaktoren je Warengruppe, Saison, Treffergüte. Ergebnis: EINE kleine Parameterdatei; der Uploader legt sie ins Spiel.
+   AHS: liest die Datei, wendet sie nur dort an, wo es seine Grenzen erlauben (eigener Scan = Hauptquelle; Klick-Entscheidungen nie allein aus
+   AHledger; > 24 Std. alt in keiner Rechnung), rechnet selbst weniger; liefert die Rückkopplung (Ledger, SaleOutcome, Forecast-Journal) wie heute
+   über die SavedVariables.
+2. Bausteine (Cloud-Teil)
+   (1) Prior je Item: Startpreis = gewichteter Mix aus AHledger med7/med30/tief30/hoch30 und eigener history (Gewicht nach Zahl eigener Beobachtungen
+       n: w_eigen = n/(n+k), k im Bau gemessen); Absatz-Prior erst nach Beleg L2–L4 (heute AHledger-Absatz 4,6× bzw. 13× über eigener Messung) –
+       bis dahin nur der Gruppen-Korrekturfaktor k_g aus UP-AUSWERTUNG1 3c, gekennzeichnet "vorläufig".
+   (2) Muster: Tages-/Wochengang je Gruppe (Mindestdaten wie AUSWERTUNG1 3g), Preis–Absatz-Zusammenhang (Elastizität je Gruppe, log-log-Regression,
+       nur mit ≥ 30 Paaren), Saison – nur als Faktoren je Gruppe/Stunde, nicht je Item.
+   (3) Rückkopplung/Prüfstein: aus Ledger/SaleOutcome/Forecast-Journal aller gelieferten SavedVariables die Treffergüte je Vorhersageart:
+       mittlerer absoluter Fehler (Preis), Trefferquote "verkauft in N Std." (Absatz), alt (heutiges Gehirn) gegen neu (mit Parametern) auf denselben
+       Fällen. Ein Parameter wird erst geliefert ("an"), wenn neu messbar besser ist (gleiche Regel wie GEHIRN-LEDGER L3/L4); sonst "aus" mit Grund.
+   (4) Scans der Offiziere: alle Rechner/Konten im Daten-Repo, nur Zahlen, Rechner nur als Nummer.
+3. Parameterdatei (Format-Vorschlag, mit AHS abstimmen)
+   AHSentinelParamDB = { format = 1, stand = <Unixzeit>, gueltig_bis = <stand + 24 Std.>, quelle = "Cloud-Auswertung",
+     gruppen = { [<gruppe>] = { k_absatz = 0.22, tag = {<24 Faktoren>}, woche = {<7 Faktoren>}, elast = -1.3, status = "vorläufig"|"belastbar",
+                 an = true|false } },
+     items = { [id] = { prior = 1234, w = 0.4, status = … } },        -- höchstens 3'000 Items
+     pruefung = { preis_mae_alt = …, preis_mae_neu = …, faelle = … } }
+   Grösse ≤ 150 KB (Items ≤ 3'000 × ~35 Byte ≈ 105 KB + Gruppen). Ablage wie Auswertung: Zweig "ahledger" Ordner auswertung/, Uploader legt sie nach
+   AddOns/AHSentinel_Fremd/Param.lua (gleiche Prüfungen: gültiges Lua, Grösse, Stand).
+4. Takt: Parameter täglich (schwerer Lauf UP-AUSWERTUNG1, 05:37 UTC); Prior-Teil auch stündlich nach neuer AHledger-Stunde (leicht). Minuten in der
+   Rechnung von AUSWERTUNG1 enthalten (+ ~1 Min./Tag für Prüfstein).
+5. Rückfall: fehlt die Datei, ist sie älter als gueltig_bis, ungültig oder "an = false" -> AHS rechnet wie heute (kein Unterschied für den Spieler);
+   Uploader schreibt nie eine halbe/ungültige Datei (Zwischendatei + Prüfung wie Fremd.lua).
+6. Tests (Cloud-Teil, vor dem Bau festgelegt): Prior-Formel an Nachbau nachgerechnet; Prüfstein alt/neu auf Nachbau, bei dem neu schlechter ist ->
+   "an = false"; Mindestdaten -> vorläufig; Grösse/Lua gültig; keine Namen; Rückfall-Fälle (fehlt/alt/ungültig) im Uploader.
+7. Offene Fragen an AHS/Supervisor: Gruppenbegriff (AHS-Warengruppe aus Item-Klasse/Unterklasse?); welche Gehirn-Stellen den Prior nehmen dürfen
+   (Liste von AHS); Feldnamen der Rückkopplung in den SavedVariables (Ledger, SaleOutcome, Forecast-Journal) – für den Bau von AHS bestätigen lassen.

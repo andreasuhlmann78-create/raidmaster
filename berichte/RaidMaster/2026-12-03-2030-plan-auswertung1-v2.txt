@@ -1,0 +1,74 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 20:30
+Thema: PLAN UP-AUSWERTUNG1 Fassung 2 (ersetzt Teil B aus Bericht 2005) – mit Rückmeldung Supervisor 20:12 und den Entscheiden/Nachträgen
+20:10 (24/7, nach jedem neuen Datenstand), 20:16 (Händlersicht stufenweise ab Tag 1), 20:18 (Aktivitätsindex). Teil A (VERLAUF) aus 2005 gilt
+mit den Änderungen unten. NUR Plan, nichts gebaut. Bau erst nach Testlauf (Nutzer 04.12.), Abnahme 2.3.37 und Annahme dieses Plans.
+Ort: Abläufe im privaten Job-Repo, Ablage im privaten Daten-Repo. Nie raidmaster, nie Discord. Nur Zahlen/Item-IDs, nie Namen.
+
+0. Änderungen an Teil A (VERLAUF) laut Rückmeldung
+   - Fehlende Stunde wird gekennzeichnet: Datei "verlauf/<Tag>/luecken.txt" mit "HH|Grund" (kein Abruf/304/Fehler/Reserve-Uploader), damit Kennzahlen
+     Lücken nicht als "Preis gleich" lesen. 304 -> Stunde = "gleich wie HH-1" (eigene Kennzeichnung, keine Kopie der Datei).
+   - Reserve-Tabellen nicht in den Verlauf; 30 Tage stündlich, danach Tageswerte; Auswertung im Zweig "ahledger" – wie angenommen.
+   - Tageswerte (ab Tag 31) je Item: Median/Q25/Q75 von AHledger "median", Min von minBuyout, letzte Menge, Mittel absatz, Zahl der Stunden.
+
+1. Takt (24/7, ohne Handarbeit)
+   - Der stündliche Job (nach dem Abruf, Minute 17) prüft zusätzlich, ob seit dem letzten Lauf ein NEUER eigener Scan im Daten-Repo liegt (main,
+     aktuell/*/forever/*/AHSentinel.lua.gz – Prüfwert des Blobs merken). Neue AHledger-Stunde ODER neuer Scan -> Auswertung "leicht" (Abschnitt 3 a–e,
+     1 Stand). Täglich 05:37 UTC zusätzlich "schwer" (Verläufe, Tages-/Wochengang, Abschnitt 3 f–h, Tagesbericht).
+   - Kein zweiter Abruf bei AHledger durch die Auswertung (liest nur Verlauf + Zweig "ahledger").
+
+2. Eingaben (nur lesen)
+   - AHledger: Verlauf (A) + aktuelle Tabelle (Felder 1–9 laut fremd.py: minBuyout, median, menge, med7, med30, tief30, hoch30, absatz×10).
+   - Eigene Scans: markets["Alle|Horde"].own (price = günstigster Stückpreis, qty, u, t) und data[id].history (letzter Eintrag = eigener Scan p/q/t);
+     fullScan.sold (eigene Absatzmessung "rate;pairs;first;last;…") und fullScan.ladder (Angebotsleiter je Item: Preisstufen mit Mengen).
+     Alle Rechner/Konten (Offiziere eingeschlossen, GEHIRN-PLUS 4) – zusammengeführt je Item, Rechner nur als Nummer.
+
+3. Kennzahlen (je Kennzahl: Formel · Mindestdaten · Begründung · "vorläufig" solange darunter)
+   a) Abdeckung: gemeinsam / nur AHledger / nur eigen (Anzahl Items). Ab 1 Stand.
+   b) Preis gleiche Grösse (Rückmeldung 2):
+      b1 = eigener minBuyout (own.price, ohne u) ÷ AHledger minBuyout (Feld 3) – gleiche Grösse "billigstes Angebot".
+      b2 = eigener 7-/30-Tage-Median (aus history) ÷ AHledger med7/med30 (Felder 5/6) – gleiche Grösse "Median über Tage".
+      Ausgabe: Median-Verhältnis, Anteil innerhalb ±10 / ±25 %, Anteil Faktor > 2, alle und Top-300 nach Umsatz (Umsatz = median × absatz);
+      immer mit Zeitabstand der beiden Stände (Minuten). Mindestdaten: b1 ab 1 gemeinsamen Stand mit Abstand ≤ 2 Std.; b2 ab 7 bzw. 30 Tagen history.
+   c) Absatz AHledger ÷ eigen: je Item nur mit ≥ 3 Paaren und ≥ 3 Tagen eigener Messung (fullScan.sold); gesamt, je Mengenklasse (<20, 20–100,
+      100–1000, >1000 angeboten) und je Warengruppe (sobald die Gruppe aus AHS/Item-Daten verfügbar). Korrekturfaktor je GRUPPE (Rückmeldung 4,
+      Entscheid 20:12): k_g = Median über Items der Gruppe von (eigen ÷ AHledger); Mindestdaten 10 Items mit ≥ 3 Paaren je Gruppe, sonst Klasse statt
+      Gruppe, sonst "kein Faktor". Ausgabe auch Streuung (Q25/Q75).
+   d) Absatz > Angebot: Anteil Items mit AHledger-Absatz/Tag > angebotene Menge × 1 / × 2 / × 5. Ab 1 Stand (Hinweis auf Mengen-Fehler).
+   e) Ausreisser: die 30 grössten Abweichungen aus b1/b2/c als Liste (nur IDs und Zahlen).
+   f) Verlauf dieser Kennzahlen über die Zeit (a–e je Tag) – wird die Lücke kleiner/grösser? Ab 2 Tagen, "vorläufig" bis 14 Tage.
+   g) Händlersicht stufenweise (Nachtrag 20:16), auf AHledger "median" (Rückmeldung 1; minBuyout nur informativ daneben):
+      - trend7/trend30 wie Bericht 2005, aber mit P_d = Tages-Median der stündlichen "median"; Mindestdaten 3 bzw. 14 Tage (darunter vorläufig ab 2/7).
+      - schwank7 = (Q75 − Q25)/Median der stündlichen "median", ab 48 Stunden (vorläufig ab 24).
+      - Tagesgang je Gruppe: mittlere Abweichung je Stunde vom Tagesmittel (in %), ab 3 Tagen vorläufig, ab 7 Tagen belastbar (jede Stunde ≥ 7×);
+        Begründung: eine Stunde braucht mehrere Wiederholungen gegen Zufall.
+      - Wochengang je Gruppe: je Wochentag, ab 3 Wochen vorläufig, ab 6 Wochen belastbar.
+      - Grosse Zyklen (Content/Patches): saisonale Zerlegung, frühestens ab 3 Monaten, nur als Hinweis.
+      - Hypothese "Zyklen wiederholen sich": Autokorrelation je Ebene; Muster gilt erst, wenn eine Vorhersage daraus messbar besser ist als "Preis bleibt"
+        (Prüfstein mittlerer absoluter Fehler, Rücktest am eigenen Verlauf).
+   h) Aktivitätsindex je Stunde (Idee 20:18), als Hinweis, nicht als Spielerzählung:
+      - aus AHledger: Summe Menge (Feld 4) über alle Items = Angebotsvolumen; Summe absatz×median = Umsatz/Tag (Schätzung AHledger);
+        Zahl Items mit Menge > 0. Jede Stunde verfügbar (Verlauf).
+      - aus eigenen Scans: Zahl Auktionen gesamt (Summe der Leiter-Stufen bzw. Auktionszahl, falls im Scan vorhanden – im Bau messen), neu eingestellt /
+        verschwunden zwischen zwei Vollscans (Differenz je Item und Preisstufe, verkauft vs. abgelaufen nicht unterscheidbar -> "verschwunden");
+        Zahl verschiedener Verkäufer NUR falls im Scan als Wert vorhanden, nur Anzahl – heute im Scan NICHT gefunden (fullScan.ladder hat keine Verkäufer).
+      - Tagesgang ab 3–7 Tagen, Trend über Wochen ab 3 Wochen. Verzerrungen im Bericht genannt: Händler/Bots stellen rund um die Uhr ein, Fraktions-AH,
+        Wochenende/Ferien, Lücken der eigenen Scans (nur wenn gescannt), AHledger-Absatz ist eine Schätzung (4,6× bzw. 13× über eigener Messung, 03.12.).
+
+4. Ausgaben (privat, Zweig "ahledger" Ordner auswertung/, ein Commit ohne Vorgänger mit der Tabelle)
+   - kennzahlen.json (laufend, jeder Lauf): a–e + Stand-Zeiten, Mindestdaten-Status je Kennzahl ("vorläufig"/"belastbar"), Lücken.
+   - bericht-<JJJJ-MM-TT>.md (täglich): Tabellen zu a–h, Verlauf f, Ausreisser – für Supervisor-Runden. Alte Tagesberichte: 30 Tage, dann gelöscht
+     (der Zweig hat keinen Verlauf; der Bericht ist eine Datei im Baum).
+   - Spiel-Datei "AHSentinel_Auswertung.lua" (für AHS, Format mit AHS/GEHIRN-PLUS abstimmen): höchstens 3'000 Items, 200 KB; Felder je Item
+     trend7, trend30, schwank7, b1, b2, k (Gruppenfaktor), Status; Uploader legt sie nach AddOns/AHSentinel_Fremd/ wie Fremd.lua.
+
+5. Grösse und Minuten (Verdacht, im Bau messen)
+   - Leichter Lauf (stündlich): Tabelle 314 KB + neueste Scans (je ~10 MB gz, nur bei neuem Scan) – ~20–40 s; täglicher schwerer Lauf ~2–4 Min.
+   - Minuten: Abruf+Verlauf+leicht 1 Min./Std. = 744/Monat (bleibt aufgerundet 1 Min., solange < 60 s); schwer 4 × 31 = 124; zusammen ~870/Monat
+     von 2'000 (GitHub Free privat). Über 60 s je Stundenlauf -> 2 Min. -> 1'488 + 124 = 1'612 – dann leichte Auswertung nur bei neuem Scan.
+   - Ablage: kennzahlen.json < 200 KB, Tagesbericht < 100 KB, Spiel-Datei ≤ 200 KB.
+
+6. Tests (vor dem Bau festgelegt)
+   - Jede Kennzahl an einem Nachbau (steigend/fallend/flach/Ausreisser/Lücken/304) von Hand nachgerechnet; gleiche Grösse in b1/b2 geprüft
+     (Test schlägt fehl, wenn minBuyout gegen median verglichen wird); Mindestdaten-Grenzen (genau darunter vorläufig, darauf belastbar).
+   - Aktivitätsindex: Differenz zweier Vollscans (neu/verschwunden) an Nachbau-Leitern nachgerechnet; keine Namen in irgendeiner Ausgabe (Test sucht).
+   - Grenzen 3'000 Items/200 KB; Spiel-Datei gültiges Lua; Lauf ohne neue Daten schreibt nichts; nie ein AHledger-Abruf aus der Auswertung (Zähler).

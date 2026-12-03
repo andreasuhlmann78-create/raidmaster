@@ -38,6 +38,9 @@ SCHRITT 4 – Workflow-Datei hinein (eine der zwei Möglichkeiten)
   Der stündliche Zeitplan bleibt in der Datei AUSKOMMENTIERT (# vor "schedule" und "cron") – er wird erst nach der Abnahme eingeschaltet.
 
 SCHRITT 5 – Testlauf (genau EIN Abruf bei AHledger)
+  0. ZUERST prüfen, dass der letzte Abruf eines Uploaders über 1 Std. her ist (sonst kommt "aktuell"/"wartet" und es wird nichts geholt –
+     Zusatz Supervisor 20:12): im Uploader-Fenster die letzte Zeile "Fremdpreise: … selbst geholt" bzw. "geteilt von Rechner …" ansehen – die Zeit
+     davor + 1 Std. abwarten. Einfacher: im Chat "Testlauf jetzt?" fragen, ich lese die Zeit im Zweig "ahledger" (geholt/abruf) nach.
   1. Im neuen Repo oben "Actions" -> links "AHledger zentral" -> rechts "Run workflow" -> grüner Knopf "Run workflow".
   2. Nach 1–2 Minuten: der Lauf hat einen grünen Haken (ok) oder ein rotes X. Anklicken -> "holen" -> Schritt "AHledger holen und teilen":
      dort steht eine Zeile "AHledger zentral: Ergebnis …; Status …; Items …". Diese Zeile (und oben rechts die Laufzeit) in den Chat kopieren.
