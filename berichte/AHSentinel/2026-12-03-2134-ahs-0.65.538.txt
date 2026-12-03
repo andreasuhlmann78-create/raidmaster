@@ -1,0 +1,61 @@
+AHSentinel 0.65.538 – AHS-FREMD-MAX Punkt 1 (Entscheid Nutzer 03.12. 19:45/19:47 + 20:12 F3): Nennung und Alter jedes AHledger-Werts –
+umgesetzt, zur Prüfung. Dazu: Stichprobe Item 13758 (Hinweis Supervisor 21:00) und ein Befund aus dem eigenen Test (Breite "gemischt").
+Zeit 21:34 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (nur Anzeige; keine Rechnung geändert – MarketValueBlend, FlipCheck, Kern-Werte unverändert)
+  - Fremd.lua: F:ShortAge(alter) -> "AHledger, vor <Alter>" (L-Schlüssel "AHledger, vor %s"), über 24 Std. (F.ALT_S) orange, ohne gültige Tabelle nil.
+  - VOLLE NENNUNG (F.NENNUNG "Prices from AHledger (ahledger.com)") nur an den 4 entschiedenen Stellen:
+      Readme/CurseForge (README.md, schon vorher) · Hilfe-Fenster (UI_Main ShowHelp: Fusszeile w.credit, nur mit gültiger Tabelle) ·
+      Markt-Details (UI_MarketView: Tooltip des Detailbereichs, Zeile "Prices from AHledger (ahledger.com) · AHledger, vor 2 Std.") ·
+      Item-Tooltip (Fremd F:AddTooltipLines, eine Zeile, wie bisher).
+    Beleg im Test s478 g): Literal "Prices from AHledger" im Code nur in F.NENNUNG; F.NENNUNG genau 3× benutzt (Tooltip, Markt-Details, Hilfe).
+  - KURZ "AHledger" + Alter überall sonst:
+      Markt-Details Zeile 2 (Menge-Zeile): "Menge N · Marktwert: [gemischt, ]AHledger, vor X" (Zeile 1 war in esES/esMX/itIT schon 291–297 px in 284 px).
+      Einkaufsliste: Spalten-Tooltip "≈ grau: Marktwert mit AHledger gestützt (Alter unten in der Summe)", Summenzeile "≈ = AHledger, vor X".
+      API (F3): BestWay/LohntBis-Text "Wiederverkauf aus AHledger (vor X) – Angebot vor dem Kauf prüfen" (Kern: best.ahFremdAlter).
+  - Locales: 5 neue Schlüssel in allen 10 Locale-Dateien (+ esMX), CHANGELOG DE/EN.
+
+2. BEFUND AUS DEM EIGENEN TEST (vor der Veröffentlichung behoben): Fall "gemischt" (eigener Scan > 6 Std. + AHledger) – Zeile 2 der Markt-Details
+  war mit "Menge 10" schon zu breit: deDE/enUS/enGB 325 px, frFR/ruRU 314, esES/esMX/ptBR 291, itIT 286 – Platz 284 px (UI_REAL, echte Textbreite).
+  Mit 5-stelliger Menge wäre auch der Fall "nur AHledger" übergelaufen. LÖSUNG: gemessene Abstufung wie die Preisleiter (fits() aus ShowDetail):
+    1. "Menge N · Marktwert: gemischt, AHledger, vor X"  2. ohne "Marktwert: "  3. "Menge N · ≈ AHledger, vor X".
+  Das Alter steht in jeder Stufe (Entscheid 19:47). Ohne fits (API/Tests ohne Fenster) immer Stufe 1.
+  Schlimmster Fall gemessen (s478 i2: Menge 99999, "vor 23 Std."), angezeigt:
+    deDE "Menge 99999 · ≈ AHledger, vor 23 Std." (Stufe 3) · enUS/enGB "Quantity 99999 · mixed, AHledger, 23 h ago" (Stufe 2) ·
+    frFR/ruRU Stufe 3 · esES/esMX/itIT/ptBR Stufe 2 · koKR/zhCN/zhTW Stufe 1 – alle 12 Sprachen ohne Abschneiden.
+
+3. TESTS
+  s478_fremd_nennung_alter (neu, 22 Prüfungen, 12 Sprachen mit UI_REAL): a) ShortAge + orange > 24 Std. b) Markt-Details Zeile + Tooltip mit voller Nennung
+  c) Item-Tooltip d) Hilfe-Fusszeile e) Einkaufsliste Summenzeile f) API-Text mit Alter (F3) g) Code-Prüfung 4 Stellen h) echte Breite
+  i) Fall gemischt i2) schlimmster Fall Breite.  Ergebnis: 12/12 Sprachen PASS.
+  Gegenprobe auf 0.65.537: FAIL (5 Fehler: ShortAge fehlt, Markt-Details ohne Alter, Hilfe ohne Fusszeile …) – der Test erkennt das Fehlen.
+  Angepasst: s423 erwartet "Marktwert: gemischt, AHledger, vor 1 Std." statt "(gemischt mit AHledger)" – PASS.
+  Alle Szenarien gesucht, die die geänderten Texte/Zeile 2 der Markt-Details lesen (grep DetailLines/lines[2]/"Menge %s" in scenarios_* und TestRoutine):
+  nur s423 betroffen.
+  FULL geteilt (SHAPE_CHECK=1 FULL=1 PAR=2 bash run_par.sh): 733 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'768 s · funktion 362 s mit 2 Arbeitern · zeit 1'403 s allein · Einheiten ohne Ausgabe 0).
+  OFFEN GEMELDET (mein Fehler, Regel "FULL allein"): neben dem FULL liefen 21:05–21:07 eine Dateisuche (abgebrochen, Funktionsgruppe) und ca. 21:08–21:11
+  Sprachläufe von s478/s479 (wahrscheinlich Anfang der Zeitgruppe). Ergebnis trotzdem 0 rot – Last kann Zeitprüfungen nur verschlechtern, nicht
+  verbessern; trotzdem künftig während des FULL keine anderen Lua-Läufe.
+
+4. STICHPROBE ITEM 13758 (Roher Rotkiemen, Hinweis 21:00): eigene Daten NICHT fehlerhaft (belegt), Abweichung liegt bei AHledger minBuyout (Verdacht, zu messen).
+  - Eigene Preisleiter aus dem Vollscan (echte SavedVariables, Stand pc0612, nur gelesen, nicht im Repo): bis 11c 349 · bis 12c 890 · bis 13c 1'138 · bis 14c 1'211 ·
+    bis 15c 1'786 · bis 16c 2'073 Stück (kumuliert, VS:LadderQueue) – Stückpreise (Vollscan.lua:1472 unit = Sofortkauf ÷ Menge des Angebots), über 2'000 Stück
+    bis 16c. Der günstigste eigene Stückpreis 11–13c ist damit auf vielen Angeboten belegt, kein Einheiten-/Stapelfehler.
+  - AHledger minBuyout 914c bei med7 37c: 914 ≈ 25× med7. Einzelangebot-Wert, Stapelpreis oder Rechenfehler bei AHledger – Verdacht, zu messen
+    (Vorschlag: im nächsten Vollscan Item 13758 mit der AHledger-Zeile vom selben Zeitpunkt vergleichen; die Cloud-Auswertung kann minBuyout/med7 > 10 als
+    "unplausibel" markieren).
+  - Auswirkung in AHS: Rechnungen nehmen med7/median, nie minBuyout (F:MarketPrice). minBuyout steht nur rechts in der grauen Tooltip-Zeile "AHledger"
+    (seit FREMD1). Vorschlag für B5 (Scan-Plausibilität): dort minBuyout nur zeigen, wenn minBuyout ≤ 3 × med7, sonst med7 – zur Entscheidung.
+
+5. VORMERKUNGEN (nicht in 538)
+  - CHANGELOG 538 DE/EN nennt die gestufte Kürzung (nach dem FULL ergänzt, nur Text, kein Test liest ihn).
+  - Aufräumen 0.65.539 (schon vorbereitet): zwei alte Locale-Schlüssel mit "(Prices from AHledger, ahledger.com)" (je Locale-Datei 2, zusammen 20 Zeilen) werden seit 538
+    nicht mehr benutzt (nie angezeigt) – entfernen.
+  - Befund (bestehend, nicht aus 538): Markt-Details hat 9 Zeilen; DetailLines kann 10 liefern (Preis, Menge, Trend, Preisleiter 2, Du, Einkauf Ø,
+    Gelernt 2, Warteschlange) – dann fehlt die letzte ("Warteschlange …") ohne Hinweis. Messauftrag: in einem Szenario mit allen Teilen belegen, dann Lösung
+    vorschlagen (z. B. Warteschlange in den Tooltip wie ladderMore).
+  - GEHIRN-PLUS: Rückmeldung 21:05 gelesen (F1 ja, F2 Sniper-Kaufgrenze verboten, Ln:LimitsShown getrennt). Bau nach Start UP-AUSWERTUNG1.
+
+md5 Zip: 1fd9552e284f8a1df8a0cec552f9afa9 (113 Dateien), addon_check: OK
+NÄCHSTE: FREMD-MAX Trends B1/B7; 0.65.539 Aufräumen Locale + Messung 9-Zeilen-Befund; F2 wartet auf Entscheid 04.12.
