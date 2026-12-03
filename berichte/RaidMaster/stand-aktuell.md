@@ -1,25 +1,23 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 03.12.2026 05:04 · Addon 3.0.54 (stabil) · Uploader 2.3.31 (main) · 2.3.32 auf Prüfzweig
+## Stand 03.12.2026 05:30 · Addon 3.0.54 (stabil) · Uploader 2.3.32 (main, angenommen 05:25)
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
 - AHledger-Feldreihenfolge an der Doku belegt; echter Lauf vom verbundenen Rechner: 7'044 Items, 310 KB, 304 mit ETag geht.
-- UP-FREMD1-C umgesetzt: Uploader 2.3.32 auf Zweig pruefung/uploader-2.3.32 (Commit 64372438, Zip md5 65ef03d4), Bericht
-  2026-12-03-0504-up-fremd1-c.txt – zur Prüfung. AHledger hat erlaubt: Frist weg, 8 Spalten, User-Agent mit App-Name.
-  WICHTIG: ohne Übernahme vor 09.12. 23:00 UTC leert 2.3.31 die Preise.
+- UP-FREMD1-C: Uploader 2.3.32 angenommen 05:25, rebased + fast-forward auf main (b6155cc4), Zip md5 65ef03d4. Frist weg,
+  8 Spalten, User-Agent mit App-Name. Berichte 0504 und 0530.
 - Offizier B läuft mit Uploader 2.3.30 (Supervisor 28.11. 20:15).
 
 ## Gerade in Arbeit
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "ANGENOMMEN" für 2.3.32: Zweig auf main rebasen, fast-forward, md5 nennen, Bericht.
-2. Ersten echten Lauf beim Nutzer in stand.json "fremd" (Abgleich gleiche Stunde) im Bericht nachreichen.
-3. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+1. Ersten echten Lauf (User-Agent, 304) beim Nutzer in stand.json "fremd" (Abgleich gleiche Stunde) im Bericht nachreichen.
+2. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
-- Nach dem Selbst-Update auf 2.3.31: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
+- Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 - Ingametest 3.0.54 (Testmodus): "In Instanzen" – draussen keine Leiste, im Dungeon da; kommt ZONE_CHANGED_NEW_AREA beim Betreten?
 - Ingametests 3.0.53: Einlog-Zeile, Mithelfen; RM-P1 Speicher; RM-K2.
 - Addons-Testversionen-an.bat auf den eigenen PCs ausführen.

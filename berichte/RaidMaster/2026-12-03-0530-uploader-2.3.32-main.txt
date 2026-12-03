@@ -1,0 +1,10 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 05:30
+Thema: Uploader 2.3.32 (UP-FREMD1-C) nach Abnahme 05:25 auf main. Status: umgesetzt, zur Prüfung.
+
+- Zweig pruefung/uploader-2.3.32 auf aktuellen main gebracht (rebase), dann main per fast-forward übernommen. Commit auf main: b6155cc4.
+- Unterschied Zweig gegen main vor dem Übernehmen: nur RaidMasterUploader/ (LIESMICH, README_EN, fremd.py, tests/test_fremd.py, uploader.py)
+  + download/RaidMasterUploader.zip – nichts sonst.
+- download/RaidMasterUploader.zip auf origin/main: md5 65ef03d4d3a2617ccec01defe3e52323 (= Bericht 0504 und Abnahme).
+- RaidMasterUploader/uploader.py auf origin/main: VERSION = "2.3.32". Uploader-Tests nach dem Rebase: 235 bestanden (+11 Teilfälle).
+- Die Uploader aktualisieren sich selbst (höchstens 1 Versuch je Stunde) – damit vor dem 09.12. 23:00 UTC keine Abschaltung mehr.
+- Offen: echter Abruf mit User-Agent "RaidMasterUploader/2.3.32 (AHSentinel)" und 304 beim nächsten Lauf am Rechner des Nutzers nachreichen.
