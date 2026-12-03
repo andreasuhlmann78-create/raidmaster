@@ -1316,3 +1316,6 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   VORSCHLAG (NIEDRIG, eigene Version, mit UP-UPD-NETZ zusammen möglich): Fehlermeldung "Keine Verbindung (… UNEXPECTED_EOF …)" nennt den ZIELHOST
   und unterscheidet "Verbindungsaufbau läuft ab" / "TLS bricht ab"; wenn ALLE GitHub-Wege scheitern, aber ein Kontrollabruf (z. B. pypi.org) geht:
   Zeile "GitHub ist aus diesem Netz nicht erreichbar (Firewall/Router?) – anderes Netz versuchen". Spart dem Nutzer die Fehlersuche.
+>>> BELEG 2.3.34 im Feld (Laptop, 03.12. 15:08, Bild des Nutzers): Selbst-Update 2.3.31 -> 2.3.34 gelungen (neues Fenster "RaidMaster-Uploader 2.3.34");
+  "Suche nach neuerer RaidMaster-Datei: 0.0 s" (vorher 71 s); Texte "An den Bot (Discord) hochgeladen" / "Abgleich PC/Laptop (#sync-daten)" wie beauftragt;
+  Addons AHSentinel 0.65.529 -> 0.65.530 installiert. UP-UPD-FRIST damit im Feld bestätigt. Offen: UP-UPD-NETZ (MITTEL), Netz-Meldung (NIEDRIG), PC auf 2.3.34.
