@@ -63,6 +63,8 @@ class FakeGitHub:
         self.fail, self.contexts, self.before_patch = None, [], None
         self.reject_blob = None          # UP-422: data -> Text, wenn GitHub die Datei mit 422 ablehnen soll
         self.ref_422 = None              # UP-422: Text, wenn GitHub das Setzen des Zweigs mit 422 ablehnen soll
+        self.tree_posts = []             # UP-422-GROSS: alle Bäume, die angelegt werden sollten
+        self.tree_timeout = None         # UP-422-GROSS: body -> True, wenn GitHub mit "request timed out" (422) antworten soll
 
     @property
     def ref(self):
@@ -144,12 +146,23 @@ class FakeGitHub:
             self.blobs[sha] = data
             return Resp({"sha": sha})
         if path == "/git/trees" and method == "POST":
-            assert "base_tree" not in body
+            self.tree_posts.append(body)
+            if self.tree_timeout and self.tree_timeout(body):   # UP-422-GROSS: GitHub-Zeitgrenze nachgebildet
+                raise self.err422(url, "Sorry, your request timed out. It's likely that your input was too large to process. "
+                                       "Consider building the tree incrementally, or building the commits you need in a local clone "
+                                       "of the repository and then pushing them to GitHub.")
             for e in body["tree"]:                       # wie GitHub: fehlendes Objekt -> 422 (Text nachgebildet)
-                if e["sha"] not in self.blobs:
+                if e["sha"] is not None and e["sha"] not in self.blobs:
                     raise self.err422(url, "GitRPC::BadObjectState", [f"tree.sha {e['sha']} is not a valid blob"])
+            files = dict(self.trees[body["base_tree"]]) if "base_tree" in body else {}
+            for e in body["tree"]:                       # base_tree: sha null löscht den Pfad (wie GitHub)
+                if e["sha"] is None:
+                    assert e["path"] in files, e["path"]
+                    files.pop(e["path"])
+                else:
+                    files[e["path"]] = e["sha"]
             t = self._id()
-            self.trees[t] = {e["path"]: e["sha"] for e in body["tree"]}
+            self.trees[t] = files
             return Resp({"sha": t})
         if path == "/git/commits" and method == "POST":
             c = self._id()
@@ -1023,6 +1036,45 @@ class UPDS2(ZweiRechner):
         self.assertEqual(json.loads(self.gh.files()["stand.json"])["Laptop"]["uploader"], "2.3.15")
 
 
+class BaumUnterschiede(unittest.TestCase):
+    """UP-422-GROSS: make_tree mit base schickt nur geänderte/neue Pfade und gelöschte mit sha null; ohne Änderung kein Aufruf."""
+
+    def setUp(self):
+        self.gh = FakeGitHub()
+        self.orig = daten.urllib.request.urlopen
+        daten.urllib.request.urlopen = self.gh
+        self.api = daten.GitHubAPI(self.gh.repo, TOKEN)
+        a, b, c = (daten.git_blob_sha(x) for x in (b"a", b"b", b"c"))
+        self.gh.blobs.update({a: b"a", b: b"b", c: b"c"})
+        self.sha = {"a": a, "b": b, "c": c}
+        self.gh.trees["T0"] = {"x/1": a, "x/2": b, "y/3": c}
+
+    def tearDown(self):
+        daten.urllib.request.urlopen = self.orig
+
+    def test_nur_unterschiede(self):
+        a, b, c = self.sha["a"], self.sha["b"], self.sha["c"]
+        old = {"x/1": a, "x/2": b, "y/3": c}
+        t = self.api.make_tree({"x/1": a, "x/2": c, "z/4": a}, base="T0", old=old)   # x/2 geändert, z/4 neu, y/3 gelöscht
+        body = self.gh.tree_posts[-1]
+        self.assertEqual(body["base_tree"], "T0")
+        self.assertEqual(sorted((e["path"], e["sha"]) for e in body["tree"]), [("x/2", c), ("y/3", None), ("z/4", a)])
+        self.assertEqual(self.gh.trees[t], {"x/1": a, "x/2": c, "z/4": a})
+
+    def test_ohne_aenderung_kein_aufruf(self):
+        a, b, c = self.sha["a"], self.sha["b"], self.sha["c"]
+        n = len(self.gh.tree_posts)
+        self.assertEqual(self.api.make_tree({"x/1": a, "x/2": b, "y/3": c}, base="T0", old={"x/1": a, "x/2": b, "y/3": c}), "T0")
+        self.assertEqual(len(self.gh.tree_posts), n)
+
+    def test_ohne_base_ganzer_baum(self):
+        a = self.sha["a"]
+        self.api.make_tree({"x/1": a, "q": a})
+        body = self.gh.tree_posts[-1]
+        self.assertNotIn("base_tree", body)
+        self.assertEqual(len(body["tree"]), 2)
+
+
 class UP422(ZweiRechner):
     """2.3.17 UP-422 (HOCH 23.11.): GitHub lehnt die Lieferung mit 422 ab. Der Uploader zeigt Aufruf + Text von GitHub und
     erholt sich: einmal vom aktuellen main neu aufbauen (alles neu schicken, fehlende Objekte nicht mehr verwenden); lehnt
@@ -1087,6 +1139,49 @@ class UP422(ZweiRechner):
         self.assertNotIn(TOKEN, " ".join(logs))
         self.assertTrue(any("nicht mehr übernommen" in l for l in logs), logs)
         self.assertEqual(lap.last_error, "")
+
+    def test_up422_gross_zeitgrenze_dann_nur_unterschiede(self):
+        """UP-422-GROSS (2.3.33, Fenster des Nutzers 03.12. 05:19): GitHub meldet beim ganzen Baum "request timed out … too large".
+        Sofort nur die Unterschiede (base_tree) – Ergebnis gleich wie mit dem ganzen Baum (Gegenprobe ohne Zeitgrenze)."""
+        lap, lr, logs = self.ausgangslage()
+        self.put(lr["_forever_/" + self.K], "AHSentinel.lua", "AHSentinelDB = { 'lap2' }\n", T0 + 200)
+        before_posts = len(self.gh.tree_posts)
+        self.gh.tree_timeout = lambda body: "base_tree" not in body          # ganzer Baum -> Zeitgrenze
+        n0 = self.gh.commit_count()
+        self.drive(lap, T0 + 201, T0 + 240)
+        posts = self.gh.tree_posts[before_posts:]
+        self.assertEqual(len(posts), 2, [("base_tree" in b, len(b["tree"])) for b in posts])
+        self.assertNotIn("base_tree", posts[0])
+        self.assertIn("base_tree", posts[1])
+        full = {e["path"] for e in posts[0]["tree"]}
+        diff = {e["path"] for e in posts[1]["tree"]}
+        self.assertLess(len(diff), len(full))                                 # nur Änderungen geschickt
+        self.assertIn(f"aktuell/Laptop/forever/{daten.konto_id(self.K)}/AHSentinel.lua.gz", diff)
+        self.assertIn("stand.json", diff)
+        self.assertEqual(self.gh.commit_count(), n0 + 1)
+        got = self.gh.raw_files()
+        self.assertEqual(set(got), full)                                      # gleiche Dateien wie der ganze Baum
+        self.assertEqual({p: daten.git_blob_sha(d) for p, d in got.items()},
+                         {e["path"]: e["sha"] for e in posts[0]["tree"]})     # Gegenprobe: Inhalt = ganzer Baum
+        self.assertIn(b"lap2", self.gh.files()[f"aktuell/Laptop/forever/{daten.konto_id(self.K)}/AHSentinel.lua"])
+        self.assertEqual(self.gh.raw_files("sicherung"), got)
+        hit = [l for l in logs if "nur mit den Änderungen" in l]
+        self.assertEqual(len(hit), 1, logs)
+        self.assertIn("timed out", hit[0])
+        self.assertNotIn(TOKEN, " ".join(logs))
+        self.assertEqual(lap.last_error, "")
+
+    def test_up422_gross_auch_unterschiede_zu_gross(self):
+        """Schafft GitHub auch den kleinen Baum nicht: nichts geliefert, Meldung, später neuer Versuch – nie eine Schleife."""
+        lap, lr, logs = self.ausgangslage()
+        self.put(lr["_forever_/" + self.K], "AHSentinel.lua", "AHSentinelDB = { 'lap3' }\n", T0 + 200)
+        self.gh.tree_timeout = lambda body: True
+        before_posts, n0 = len(self.gh.tree_posts), self.gh.commit_count()
+        self.drive(lap, T0 + 201, T0 + 240)
+        self.assertLessEqual(len(self.gh.tree_posts) - before_posts, 6)
+        self.assertEqual(self.gh.commit_count(), n0)
+        self.assertIn("timed out", lap.last_error)
+        self.assertNotIn(b"lap3", self.gh.files()[f"aktuell/Laptop/forever/{daten.konto_id(self.K)}/AHSentinel.lua"])
 
     def test_up422_eigene_datei_abgelehnt_rest_geliefert(self):
         lap, lr, logs = self.ausgangslage()
