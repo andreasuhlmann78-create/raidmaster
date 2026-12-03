@@ -910,3 +910,7 @@ UP-AUSWERTUNG1), wird der Markt aus Sicht eines Händlers ausgewertet. Leitfrage
 - Wettbewerb: Unterbieten, Neu-Einstellen, Anzahl Verkäufer, Lockangebote.
 - Margen und Flip-Chancen mit Risiko (Schwankung, Umschlag), Saison-/Patch-Sprünge.
 Grenzen bleiben: eigener Scan Hauptquelle; Kauf/Sniper/Wächter/Einstellen nie allein aus AHledger; Belege vor Regeln (Abschnitt 0).
+HYPOTHESE DES NUTZERS (03.12.2026 20:14, Messauftrag, noch KEINE Regel): "Marktzyklen wiederholen sich – im Kleinen wie im Grossen."
+Zu prüfen in der Händlersicht, je Ebene getrennt: Stunden (Tagesgang), Tage (Wochengang, Reset/Raidtage), Wochen bis Monate (Content-Phasen,
+Patches, Server-Ereignisse). Methode: Autokorrelation/saisonale Zerlegung der Preis- und Absatzreihen je Gruppe; gilt ein Muster nur, wenn es
+über mehrere Zyklen wiederkehrt und eine Vorhersage daraus messbar besser ist als "Preis bleibt" (Prüfstein, wie GEHIRN-LEDGER L3/L4).
