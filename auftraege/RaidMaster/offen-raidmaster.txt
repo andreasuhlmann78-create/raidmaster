@@ -1347,3 +1347,10 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     Rechner übernommen (Stand …)".
   Tests: Rechner A holt, B übernimmt ohne eigenen Abruf; beide gesperrt -> keine Abruf-Häufung; nur eine Tabelle vorhanden nach 3 Runden; alte Clients
   (2.3.34) laufen weiter. Eigene Version, Bericht mit Beleg "kein Verlauf".
+>>> NACHTRAG UP-FREMD-TEIL / Offiziers-Rechner (Supervisor 03.12. 15:38, Daten-Repo stand.json Stand 15:14):
+  Rechner im Daten-Repo: Laptop 2.3.34 (fremd + fremd_status, letzter Abruf: Reset 10054) · PC 2.3.32 (zuletzt 03.12. 06:12, kein fremd_status –
+  erst ab 2.3.33) · Offizier A 2.3.31 (zuletzt 02.12. 20:42, kein "fremd" – 2.3.31 meldet das Abruf-Ergebnis nicht; Vergleichsstatistik fehlt
+  vermutlich, weil dort kein AHS-Scan vorliegt – Verdacht, zu messen) · Offizier B 2.3.30 (zuletzt 30.11. 17:53, offline, kann AHledger noch nicht).
+  Festlegung: UP-FREMD-TEIL teilt NUR zwischen den Rechnern des Nutzers (PC/Laptop, #sync-daten-Abgleich). Offiziers-Rechner rufen weiter je selbst ab
+  (eigene Installation, 1/Std.) – keine Weitergabe der Tabelle an andere Spieler (Bedingungen AHledger). Sobald die Offiziere auf ≥ 2.3.33 sind, zeigt
+  fremd_status ihr Abruf-Ergebnis; bitte im nächsten Bericht je Rechner (ohne Namen) einordnen.
