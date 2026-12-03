@@ -9878,3 +9878,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (c) Bitte im Bericht erklären (zum Nachrechnen): Gewinn gesamt ≠ Gewinn/St. × Menge bei Gezackter Stern (21c × 21 = 4s41, gezeigt 3s30), Grüne Eisenschultern
       (7c × 31 = 2s17, gezeigt 1s97), Ritterstulpen (9c × 9 = 81c, gezeigt 61c); bei den 1c-Zeilen geht es auf. Verdacht, zu messen: "Gewinn/St." ist der beste
       Stückgewinn (günstigstes Angebot), "gesamt" summiert alle Angebote unter Händlerpreis – dann Spaltenkopf eindeutig benennen ("bester Gewinn/St.").
+>>> SPIELTEST VOLLSCAN-2X 0.65.521 (Bild Nutzer 03.12. 05:49:26, Prüfliste 12 von 14, zweiter Vollscan ~05:48): FEHLER (erkannt).
+  Notiz (TR-ALLES-Zeile, nachgeholt): "FEHLER bleibend +26474 KB (bereinigt; Ziel ≤ 10240) · am Ende −5706 KB · längste Lücke 81 ms (Nachlauf: Ziel ≤ …"
+  Chat: "ganzer Lua-Speicher +43635 KB (Auskunft)". Auffällig, bitte mit dem folgenden Protokoll belegen:
+   1. Art "bereinigt" statt "AHSentinel": der eigene Speicher (AHS-VS-BLEIB1 a, seit 0.65.501) wurde für diesen Vergleich NICHT benutzt (rec.own/prev.own fehlt?)
+      – Standard vsOwnMem "immer" (0.65.514). Warum fehlt own bei einem der beiden Scans (erster Scan nach dem Einloggen 05:34)?
+   2. Längste Lücke 81 ms – MEHR als 71/75 ms vor NACHLAUF1 (0.65.509). Steht im Prüflisten-Text "davon ProfessionSentinel …"? Wenn nicht: gapApi nicht
+      erkannt oder die Lücke ist nicht PS. Ursache belegen (Schritt/Skript im längsten Bild).
+  Nutzer startet jetzt TR-ALLES; /ahs protokoll folgt danach.
