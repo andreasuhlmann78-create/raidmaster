@@ -1333,3 +1333,17 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   des Uploaders (auch nicht Python/Zertifikat). Verdacht, zu messen: dieselbe Ursache beim URLError am PC (anderes Netz) – Diagnose-Bat dort zeigt es.
   Folge für den Code (NIEDRIG): bei Reset/10054 Meldung "AHledger lehnt Verbindungen aus diesem Netz ab – anderer Rechner liefert ggf." statt nur
   URLError; der 1-Std.-Takt bleibt (keine Abruf-Häufung gegen AHledger).
+>>> AUFTRAG UP-FREMD-TEIL (HOCH, Entscheid des Nutzers 03.12. 15:20 "Teilen PC↔Laptop") – AHledger-Tabelle zwischen den eigenen Rechnern teilen.
+  Anlass: AHledger setzt Verbindungen aus manchen Netzen zurück (Beleg 15:16, Laptop-Hotspot; vermutlich auch PC), aus anderen geht es.
+  Ziel: gelingt der Abruf auf EINEM Rechner, haben BEIDE die neueste Tabelle (und damit AHS im Spiel).
+  Pflicht (Bedingungen AHledger, entscheide.md 02.12. 17:27 – nicht verletzen):
+  - Insgesamt höchstens 1 Abruf je Stunde und Markt: ein Rechner, der eine geteilte Tabelle < 1 Std. alt sieht, ruft NICHT selbst ab
+    (If-None-Match/Retry-After wie bisher). Wer abruft, vermerkt Zeit + Rechner.
+  - NUR die neueste Tabelle, KEIN Verlauf/Archiv: Weg so wählen, dass alte Tabellen nicht aufbewahrt werden. Achtung: ein normaler Commit im
+    Daten-Repo behält jede Version im Git-Verlauf = Archiv -> nicht so. Möglich z. B.: eigener Zweig, jedes Mal als EIN neuer Commit ohne Vorgänger
+    ersetzt (force), oder #sync-daten mit Löschen der vorigen Nachricht – Weg begründen und belegen, dass danach nur noch EINE Tabelle abrufbar ist.
+  - Nichts öffentlich (Repo raidmaster ist öffentlich -> dort nie); Alter der Daten weiter mitgeben (AHS zeigt es im Spiel); Nennung unverändert.
+  - Übernommene Tabelle wird wie eine selbst geholte behandelt (gleiche Prüfungen: Format, Alter, Markt), Fenster-Zeile "Fremdpreise: … vom anderen
+    Rechner übernommen (Stand …)".
+  Tests: Rechner A holt, B übernimmt ohne eigenen Abruf; beide gesperrt -> keine Abruf-Häufung; nur eine Tabelle vorhanden nach 3 Runden; alte Clients
+  (2.3.34) laufen weiter. Eigene Version, Bericht mit Beleg "kein Verlauf".

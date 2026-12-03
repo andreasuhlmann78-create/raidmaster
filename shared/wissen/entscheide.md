@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 15:20 | AHledger-Preise trotz gesperrter Netze: Tabelle zwischen PC und Laptop teilen ("Teilen PC↔Laptop", nicht zentral in der Cloud) | Auftrag UP-FREMD-TEIL an RaidMaster: Rechner mit erfolgreichem Abruf teilt die NEUESTE Tabelle privat, der andere übernimmt sie; Bedingungen AHledger bleiben (≤ 1 Abruf/Std./Markt gesamt, kein Verlauf/Archiv, nichts öffentlich, Alter zeigen). Anlass: AHledger setzt Verbindungen aus dem Hotspot-Netz zurück (Messung 15:16). |
 | 06:20 | Freigabe Buy.lua für AHS-BUY-LANG1 (Einkaufsliste 79 ms bei 11'780 Zeilen): "Ja, eng" | SN-SCHUTZ nur dafür gelockert: nur Laden/Anzeigen der Liste in Portionen, keine Kauflogik/Preise/Grenzen; eigene Version, Kauf-Tests Ausgabe vorher = nachher. |
 | 06:16 | Messung eigener Speicher nach dem Vollscan (63–68 ms Ruckler, nur Entwicklermodus): "Nur für Prüfliste und Test" | Auftrag AHS-VS-MESS2: Messung nur, wenn VOLLSCAN-2X offen/Fehler oder Testroutine misst; neuer Standard "pruefung". |
 | 05:08 | "Ich will, dass die Ledgerdaten in das Gehirn einfliessen" – Vorschlag Supervisor (Startwert, Prüfstein, Absatz erst nach Messung, kein Archiv, nie allein entscheiden): "Ja mach das … ich will, dass das Gehirn schnell lernt" | Auftrag AHS-GEHIRN-LEDGER L1–L4 (HOCH, nach T359): L1 Absatz-Widerspruch messen, L2 AHledger als Startwert mit sinkendem Gewicht, L3 Prüfstein, L4 nur einschalten, wenn messbar besser. Bedingungen AHledger unverändert. |
