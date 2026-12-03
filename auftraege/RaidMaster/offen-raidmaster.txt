@@ -1300,3 +1300,12 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     wiederkommt.
   - NIEDRIG: 12:08:26 "Hochgeladen (263 KB …)" und gleich danach "Abgleich: zuletzt hochgeladen 02.12. 13:30 (anderer Rechner)" – zwei verschiedene
     "hochgeladen" (Bot vs. Abgleich #sync-daten) lesen sich widersprüchlich; Text unterscheiden.
+>>> ABNAHME Uploader 2.3.34 (UP-UPD-FRIST, enthält 2.3.33; Prüfzweig Commit bbf9ba52) – Supervisor 03.12. 13:16: ANGENOMMEN -> fast-forward main auf
+  bbf9ba52 (2.3.33 + 2.3.34 zusammen), danach Bericht mit md5 der Zip auf main. Geprüft: VERSION 2.3.34; Zip md5 d21ed367ee9fb18d4affa566cd855ec2 = Bericht;
+  Tests im Arbeitsbaum des Commits: 254 bestanden + 20 Teilfälle; report_running steht direkt nach instance_acquire/atexit, VOR Suche, Konfig und Netz
+  (gelesen); SEARCH_LIMIT 20 s, bekannte WoW-Ordner zuerst. Texte "An den Bot (Discord) hochgeladen" / "Abgleich PC/Laptop" – gut.
+  Repo-Wachstum: Erklärung nachvollziehbar (je Rechner und Tag, DAYS_KEEP 30, REPO_MAX 1 GB, Höchststand ~592 MB am 20.12.) – erledigt.
+  FOLGEPUNKT UP-UPD-NETZ (MITTEL, eigene Version, nicht dringend): das bewusste Risiko 1e (neue Version meldet früh, stürzt danach ab -> kein Uploader
+  bis zum nächsten Start) absichern: Start nach der frühen Meldung in try/except; bei Fehler in den ersten Minuten alte Version wiederherstellen
+  (restore) und starten bzw. Fehler + Hinweis "Uploader neu starten" im Fenster und in #testberichte. Test: Absturz nach der Meldung -> alte Version läuft.
+  Am Laptop prüft der Nutzer nach dem Update die neue Zeile "Suche nach neuerer RaidMaster-Datei: X s".

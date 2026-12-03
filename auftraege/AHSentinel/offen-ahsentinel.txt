@@ -10052,3 +10052,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       Supervisor nach Zahlen);
   (e) Test mit 9'191 Zeilen und 721 offenen Qualitäten: kein Bild > 16 ms aus diesem Weg, alle Items in der Liste, kein Fehler; Gegenprobe 0.65.528 FAIL.
   Kauf-/SN-Tests vollständige Ausgabe vorher = nachher, FULL allein.
+>>> ABNAHME 0.65.529 (AHS-VS-LECK1 a, Vergleich nur in derselben Sitzung + Messzeit) – Supervisor 03.12. 13:16: ABGENOMMEN. md5 37f7bcc49df0afb5a23e5c45fb358138
+  = Bericht. diff -rq gegen 0.65.528: SelfCheck.lua, TestRoutine.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG; Sniper/UI_Sniper/Watcher/UI_Watcher/
+  Buy/UI_Buy/Seller cmp gleich. Diff gelesen: rec wird VOR dem Abbruch gespeichert (gelesen, Z. 258), Abbruch nur bei anderer Sitzung < 6 Std.,
+  Ergebnis mit " · TT.MM. hh:mm". s470: 529 PASS 23/23, Gegenprobe 528 FAIL 12. s345, s388, s277 Ausgabe 528 = 529. addon_check OK.
+  Spieltest "3 Vollscans in EINER Sitzung" läuft beim Nutzer – Ergebnis folgt.
