@@ -1,0 +1,68 @@
+AHSentinel 0.65.527 – AHS-ITEMQ1-B Item-Anfragen im Vollscan nur über die Drossel – umgesetzt, zur Prüfung
+Zeit 11:29 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+ZUR FRAGE "3485 Item-Antworten bei 1140 Anfragen" (ITEMQ1-Folge): belegt im Nachbau mit den Spieldaten (Client kennt die Items nicht, wie nach dem
+  Login; jede erste Abfrage eines unbekannten Items = Server-Anfrage, gezählt mit Aufrufer):
+  - 0.65.526: EIN Vollscan -> 7'569 Server-Anfragen, ALLE aus der Aufgabe "fullscan" über A:IsCommodityItem (AHAnalyzerPro.lua:3557) – an der
+    Drossel A:ItemInfoAllowed vorbei (die zählte darum nur einen Teil: "1140"). Danach in 60 s 1'602 aus Fc:Group (Forecast.lua:273, Aufgaben
+    learn:factor / cache:warm-today) – ebenfalls ohne Drossel.
+  - Test s468 (3'000 neue Items, Vollscan + 60 s): 0.65.526 3'000 Anfragen in EINER Sekunde; weitere ungedrosselte Stellen gefunden:
+    A:RecordPrice (Name neuer Items) und A:GetVendorPrice.
+  -> AHSentinel löst die Antworten selbst aus (nicht andere Addons).
+LÖSUNG: an den vier Stellen fragt AHSentinel ein UNBEKANNTES Item nur noch über A:ItemInfoAllowed (50/s, gleichmässig). Darüber verhält es sich
+  wie bisher bei "noch nicht geladen" (GetItemInfo liefert dann ohnehin nil): IsCommodityItem -> gemerkte Stapelgrösse (stackMem); Fc:Group ->
+  GetItemInfoInstant (Klasse ohne Laden, Ausrüstung "gear2" nicht gemerkt); RecordPrice -> "Item #…", nächster Preis fragt wieder;
+  GetVendorPrice -> gemerkte Tabelle/Gilde (nächster Aufruf fragt wieder; nicht bei A.apiOverride.GetItemInfo der Prüfungen). Bekannte Items nie
+  begrenzt. Folge: Namen/Klassen neuer Items kommen etwas später (verteilt).
+DIFF AHAnalyzerPro.lua (0.65.526 -> 0.65.527), vollständig:
+    21c21
+    < A.version = "0.65.526"
+    ---
+    > A.version = "0.65.527"
+    1800c1800,1802
+    <         entry.name = (GetItemInfo and GetItemInfo(itemID)) or entry.name or ("Item #" .. itemID)
+    ---
+    >         -- AHS-ITEMQ1-B (s468: 2'938 Server-Anfragen in einer Sekunde aus dem Vollscan über diese Stelle bei neuen Items): nur über die Drossel;
+    >         -- sonst bleibt "Item #…" und der nächste Preis (nächster Scan) fragt wieder
+    >         entry.name = (GetItemInfo and (not self.ItemInfoAllowed or self:ItemInfoAllowed(itemID)) and GetItemInfo(itemID)) or entry.name or ("Item #" .. itemID)
+    3557c3559,3563
+    <     local stack = select(8, GetItemInfo(itemID))
+    ---
+    >     -- AHS-ITEMQ1-B (Nachbau mit Spieldaten, Client kennt die Items nicht: EIN Vollscan -> 7'569 Server-Anfragen, alle aus der Aufgabe "fullscan"
+    >     -- über diese Stelle, an der Drossel A:ItemInfoAllowed vorbei; im Spiel "Item-Antworten 3485" im Nachlauf): unbekannte Items nur noch über
+    >     -- die Drossel (50 je Sekunde, gleichmässig). Darüber diesmal wie "noch nicht geladen" (gemerkte Stapelgrösse, nicht gemerkt im Zwischenspeicher).
+    >     local stack
+    >     if not self.ItemInfoAllowed or self:ItemInfoAllowed(itemID) then stack = select(8, GetItemInfo(itemID)) end
+    3806a3813,3815
+    >     -- AHS-ITEMQ1-B (s468: 2'958 Server-Anfragen in einer Sekunde aus dem Vollscan über diese Stelle): unbekanntes Item nur über die Drossel;
+    >     -- sonst wie "noch nicht geladen" (gemerkte Tabelle unten, nächster Aufruf fragt wieder)
+    >     if GII and self.ItemInfoAllowed and not (self.apiOverride and self.apiOverride.GetItemInfo) and not self:ItemInfoAllowed(itemID) then GII = nil end
+    4399c4408,4409
+    <     if itemID and GetItemInfo then
+    ---
+    >     -- AHS-ITEMQ1-B: unbekanntes Item nur über die Drossel (sonst gemerkte Stapelgrösse unten)
+    >     if itemID and GetItemInfo and (not self.ItemInfoAllowed or self:ItemInfoAllowed(itemID)) then
+DIFF Forecast.lua, vollständig:
+    273c273,279
+    <     local ok, _, _, quality, _, _, _, _, _, _, _, _, classID, sub = pcall(GetItemInfo, itemID)
+    ---
+    >     -- AHS-ITEMQ1-B (Nachbau mit Spieldaten: 1'602 Server-Anfragen in 60 s nach dem Vollscan aus learn:factor/cache:warm-today über diese Stelle,
+    >     -- ohne Drossel): unbekanntes Item nur über A:ItemInfoAllowed (50 je Sekunde); darüber wie "noch nicht geladen" (GetItemInfoInstant unten)
+    >     local ok, quality, classID, sub = true, nil, nil, nil
+    >     if not A.ItemInfoAllowed or A:ItemInfoAllowed(itemID) then
+    >         local okG, _, _, q, _, _, _, _, _, _, _, _, cID, sID = pcall(GetItemInfo, itemID)
+    >         ok, quality, classID, sub = okG, q, cID, sID
+    >     end
+BELEGE:
+  - Nachbau mit Spieldaten (dbg, nicht im Repo): Server-Anfragen bis Scan-Ende 7'569 -> 224, mit 60 s Nachlauf 9'171 -> 318, alle gedrosselt.
+  - NEU s468_itemq_vollscan: 0.65.527 PASS (143 Anfragen, höchstens 50 je Sekunde); Gegenprobe 0.65.526 FAIL (3'000 in einer Sekunde).
+  - 24 Szenarien mit GetVendorPrice/IsCommodityItem/Gruppe/unbekannten Items (s1_vendor_price, s23×2, s33, s77, s94, s211, s214, s275, s314, s316,
+    s327, s328, s338, s368, s369, s403, s405, s405b, s430, s441, s443, s466, s467) auf 0.65.527 PASS.
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert (diff -rq gegen 0.65.526: nur AHAnalyzerPro.lua,
+  Forecast.lua, toc, CHANGELOG). s345/s360/s366/s381/s388: VOLLSTÄNDIGE Ausgabe 0.65.526 = 0.65.527.
+  Hinweis: weitere GetItemInfo-Stellen ohne Drossel (Seller.lua gesperrt, LegacyAH, Ketten, Ledger, UI_Main) feuerten im Vollscan-Nachbau nicht;
+  nicht geändert.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 711, FEHLGESCHLAGEN 0 (709 + s468 zweimal; SHAPE-Meldung nur s459_a, gewollt).
+   addon_check: AHSentinel-0.65.527.zip: OK
+   md5 AHSentinel-0.65.527.zip: 3907aa68276f1ca8d8f6ba489ef4e631
