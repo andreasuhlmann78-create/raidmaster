@@ -1,0 +1,60 @@
+AHSentinel 0.65.528 – AHS-BUY-LANG2 Ende einer grossen Einkauf-Suche mit Zeitlimit (Befund Supervisor 11:15; Freigabe 06:20 "Laden/Aufbereiten/
+Anzeigen" – nur Buy.lua) – umgesetzt, zur Prüfung
+Zeit 12:16 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+BEFUND BESTÄTIGT (Nachbau, Code 0.65.526): wirft die Aufgabe "buy-final" einen Fehler, bleibt self.search gesetzt – s469 zeigt "Blocks true",
+  "Suche läuft" bis zur nächsten Suche (Teil a); hängt die Aufgabe, ebenso (Teil a2: nach 48 s noch blockiert).
+  (b) Fehler in "buy-snapshot": schon 0.65.526 endet die Suche (A:HasJob wird falsch) – fertig OHNE Scan-Zeilen, nicht blockiert (s469 Teil b auch
+  auf 0.65.526 PASS) – bestätigt.
+LÖSUNG (nur Buy.lua, Kauflogik nicht berührt):
+  - s.finishing = Zeitpunkt (statt true). B:Poll: ist "buy-final" nicht mehr in der Warteschlange (Fehler) oder älter als B.FINAL_MAX = 10 s ->
+    Suche beenden: Ergebnis = Zwischenstand (B.partial, sonst bisherige Liste), self.search/partial = nil, Protokollzeile EINKAUF, Changed().
+    Eine später doch fertige Aufgabe prüft wie bisher "self.search ~= s" und ändert nichts mehr.
+  - Warten auf "buy-snapshot" höchstens B.SNAP_WAIT_MAX = 30 s, dann Ende ohne Scan-Zeilen (Aufgabe weg = sofort, wie bisher).
+DIFF Buy.lua (0.65.527 -> 0.65.528), vollständig:
+    828a829,831
+    > -- AHS-BUY-LANG2: Zeitlimits für das Ende einer grossen Suche (Aufgaben buy-snapshot / buy-final)
+    > B.SNAP_WAIT_MAX = 30
+    > B.FINAL_MAX = 10
+    889,891c892,911
+    <         -- AHS-BUY-LANG1: Scan-Zeilen dieser Suche noch in Arbeit -> Ende erst danach (nächster Aufruf von B:Poll, alle 0,1 s)
+    <         if not s.probeFor and self.snapFor == s.q and A:HasJob("buy-snapshot") then return end
+    <         if s.finishing then return end                               -- AHS-BUY-LANG1: Abschluss läuft schon (Aufgabe buy-final)
+    ---
+    >         -- AHS-BUY-LANG1: Scan-Zeilen dieser Suche noch in Arbeit -> Ende erst danach (nächster Aufruf von B:Poll, alle 0,1 s).
+    >         -- AHS-BUY-LANG2 (Supervisor 11:15, keine Sperre ohne Zeitlimit): höchstens SNAP_WAIT_MAX s warten; bricht die Aufgabe mit Fehler ab,
+    >         -- ist sie nicht mehr in der Warteschlange -> Ende ohne Scan-Zeilen (self.snapshot bleibt leer).
+    >         if not s.probeFor and self.snapFor == s.q and A:HasJob("buy-snapshot") then
+    >             s.snapWaitT = s.snapWaitT or now
+    >             if now - s.snapWaitT < self.SNAP_WAIT_MAX then return end
+    >         end
+    >         -- AHS-BUY-LANG1: Abschluss läuft schon (Aufgabe buy-final). AHS-BUY-LANG2: ist die Aufgabe weg (Fehler) oder älter als FINAL_MAX s,
+    >         -- Suche hier beenden (Zwischenstand bleibt als Ergebnis) – sonst bliebe "Suche läuft …" und B:Blocks() ohne Ende
+    >         if s.finishing then
+    >             if A:HasJob("buy-final") and now - s.finishing < self.FINAL_MAX then return end
+    >             if self.search == s then
+    >                 self.results = self.partial or self.results
+    >                 self.search, self.partial = nil, nil
+    >                 if A.Diag then pcall(A.Diag.Add, A.Diag, "EINKAUF", string.format("Abschluss der Suche nach %.1f s beendet (Aufgabe buy-final %s)",
+    >                     now - s.finishing, A:HasJob("buy-final") and "zu lange" or "nicht mehr da")) end
+    >                 Changed()
+    >             end
+    >             return
+    >         end
+    901c921
+    <         s.finishing = true
+    ---
+    >         s.finishing = now                                            -- AHS-BUY-LANG2: Zeitpunkt für das Zeitlimit
+BELEGE:
+  - NEU s469_buy_lang2_zeitlimit (altes AH, 1'100 Live + 300 Scan-Zeilen): (a) buy-final wirft Fehler -> Ende 0,1 s, 1'300 Zeilen bleiben, Blocks
+    falsch; (a2) buy-final hängt -> Ende nach 10,0 s, Blocks falsch; (b) buy-snapshot wirft -> fertig ohne Scan-Zeilen; (c) danach normale Suche
+    mit allen 300 Scan-Zeilen. 0.65.528 PASS 16/16; Gegenprobe 0.65.526 FAIL 6 ("Blocks true", Ende 18 s bzw. 48 s, kein Zwischenstand).
+  - Kauf-/Einkauf-Szenarien VOLLSTÄNDIGE Ausgabe 0.65.527 = 0.65.528 (diff 0): s10_buy_tab, s10_buy_commodity, s10_buy_item, s10_buy_legacy_pages,
+    s10_buy_priority, s11_buy_switch_fast, s11_buy_instant_snapshot, s12_bid_deals_legacy, s13_ilvl_filter, s73_buy_gone, s208_buy_button,
+    s352, s353, s355, s358, s397; s467 nur die Zeitzeile (B:Search 2,0 / 2,8 ms).
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Seller.lua unverändert; diff -rq gegen 0.65.527: nur Buy.lua, AHAnalyzerPro.lua
+  (Versionsnummer), toc, CHANGELOG. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.527 = 0.65.528.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 713, FEHLGESCHLAGEN 0 (711 + s469 zweimal; SHAPE-Meldung nur s459_a, gewollt).
+   addon_check: AHSentinel-0.65.528.zip: OK
+   md5 AHSentinel-0.65.528.zip: f49887397f71ba0ab8d867b615b718c4

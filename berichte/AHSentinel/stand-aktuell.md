@@ -1,24 +1,20 @@
-# Stand 03.12.2026 11:32 · Version 0.65.527 veröffentlicht (AHS-ITEMQ1-B, zur Prüfung); 0.65.528 (AHS-BUY-LANG2) im FULL · Ende des Arbeitsblocks 12:00
+# Stand 03.12.2026 12:16 · Version 0.65.528 veröffentlicht (AHS-BUY-LANG2, zur Prüfung); 0.65.523–0.65.527 abgenommen
 
 ## Gerade in Arbeit
-- 0.65.528 AHS-BUY-LANG2: Zeitlimit für das Ende einer grossen Einkauf-Suche (buy-final 10 s, buy-snapshot 30 s). Code + s469 fertig
-  (528 PASS 16/16, 526 FAIL 6), Kauf-Szenarien Ausgabe gleich. FULL allein läuft (/tmp/claude-0/sim_full528.txt); Bericht im scratchpad bereit.
-
-## Heute veröffentlicht (03.12.)
-- 0.65.519–0.65.522 (abgenommen), 0.65.523 TR-SB1, 0.65.524 MESS2/ITEMQ1/ROT1/ROT2/LOG1, 0.65.525 DEP-REK, 0.65.526 BUY-LANG1 (alle abgenommen),
-  0.65.527 ITEMQ1-B (zur Prüfung).
+- 0.65.529 AHS-VS-LECK1 (a) + Messzeit (Rückmeldung Supervisor 11:40): SelfCheck vergleicht nur Scans derselben Sitzung (1. Scan = Aufbau, nicht
+  bewertet), VollscanResult nennt die Messzeit. Code im Arbeitsordner; jetzt Tests anpassen (VS-KETTE-Szenario, s262) + neuer Test, FULL allein.
+  (c) T459 eigener Zuwachs getrennt: noch zu prüfen (Boden-Messung läuft nach T459) – eigener Schritt.
 
 ## Nächste Schritte (Reihenfolge)
-1. FULL 528 grün -> Zip, addon_check, Bericht, veröffentlichen, Asset prüfen.
-2. AHS-VS-LECK1: Vorschlag (a)–(c) – Rückmeldung offen (Zwischenbericht abgelegt).
-3. AHS-GEHIRN-LEDGER L1: Messweg-Entscheid offen (Bericht abgelegt).
-4. Quelle "blizzard" der Einzahlung im alten AH (Schätzung); Ledger-Buchung erst nach zweiter Gold-Messung (Seller gesperrt).
-5. Nach Freigabe: UI_Watcher.lua Untertitel 440 -> 425 + TextOverlaps in T750.
+1. 0.65.529 LECK1 (a) + Messzeit.
+2. LECK1 (c) T459 eigener Zuwachs.
+3. Quelle "blizzard" der Einzahlung im alten AH (Schätzung).
+4. Nach Freigabe: UI_Watcher.lua Untertitel 440 -> 425 + TextOverlaps in T750; L1 nach Entscheid Messweg.
 
 ## Offen beim Nutzer
 - Freigabe UI_Watcher.lua eine Zahl.
-- Messweg L1 (mehrere Vollscans in einer Sitzung ODER verdichteter Zähler).
-- Spieltests 0.65.523–0.65.528 (Selbsttest-Sandbox, Einkauf Rüstung ab Grün, Einzahlung im Verkaufen-Reiter, Rechner-Köpfe, ruhiger Vollscan).
+- Messweg L1 (verdichteter Zähler je Item ODER Messscans im Spiel).
+- Spiel: 3 Vollscans in EINER Sitzung mit offener Prüfliste (LECK1 b); "Item #…" nach dem Login beobachten.
 
 ## Entscheide des Nutzers seit letztem Stand
 - keine neuen.
