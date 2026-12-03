@@ -1,0 +1,34 @@
+AHSentinel 0.65.525 – AHS-DEP-REK Einzahlung im Kreis (Forever + altes AH, AH offen) – NEUER BEFUND, umgesetzt, zur Prüfung
+Zeit 09:39 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+GEFUNDEN beim Nachbau AHS-BUY-LANG1 mit Spieldaten (Einkauf 8'147 Zeilen, Zeichnen der Liste 26 ms, +911 KB in einem Schritt). Stichprobe der
+  Rechenzeit (debug-Haken) im Zeichnen: fast nur LegacyAH.lua:603/604/622 und AHAnalyzerPro.lua:4326–4333 (A:ListingDeposit). Stapel:
+  A:ListingDeposit -> pcall(AH.CalculateCommodityDeposit) -> LegacyAH.EstimateDeposit -> (Forever) A:ListingDeposit -> … im Kreis.
+URSACHE (belegt): im alten AH (A.AH = LegacyAH, also WoW Forever) ist AH.CalculateCommodityDeposit KEIN Blizzard-Wert, sondern unsere eigene
+  Schätzung; in Forever ruft sie wieder A:ListingDeposit. Bei offenem AH (A:IsAHOpen) entsteht ein Kreis bis zum Stapel-Überlauf (pcall fängt ihn).
+  Gemessen (Nachbau 0.65.524): EIN Aufruf -> 197 verschachtelte Aufrufe. FOLGE FÜR DIE BETRÄGE: tief im Kreis scheitert auch die Abfrage des
+  Händlerpreises (Stapel voll) -> Händlerpreis 0 -> Ergebnis immer die Mindest-Einzahlung 1s je Auktion, solange der Händlerpreis des Items noch
+  nicht zwischengespeichert war. Beispiel Nachbau: Item mit Händlerpreis 1s50, 20 Stück, 24 Std.: richtig 18s00, 0.65.524 gab 1s00.
+  Betroffen: alles, was bei offenem AH die Einzahlung rechnet (Verkaufen-Vorschau, Gebühren, Gewinne, Lernen, Schnittstelle für andere Addons
+  A:ListingDeposit/API). Seit wann: die beiden Stellen stehen spätestens seit 0.65.329 im Repo (ältere Geschichte nicht geprüft).
+LÖSUNG (AHAnalyzerPro.lua, A:ListingDeposit, eine Sperre): läuft schon eine Berechnung (self.inListingDeposit), geht der innere Aufruf direkt zur
+  Formel. Kein Kreis mehr (2 Aufrufe), Betrag = Formel, Quelle wie bisher ("blizzard" bei offenem AH – Hinweis unten). Sonst nichts geändert.
+  NICHT in dieser Version: Quelle "blizzard" ist im alten AH sachlich eine Schätzung (Verdacht, zu messen, wo sie angezeigt wird) – eigener Punkt.
+BELEGE:
+  - NEU s466_dep_rek (Forever, altes AH, AH offen; Beträge ZUERST nach dem Start gegen die unabhängig nachgerechnete Formel mit dem Händlerpreis der
+    Nachbildung, 4 Items × 2/8/24 Std.; danach Tiefe je Aufruf über 48 Fälle): 0.65.525 PASS 5/5 (Tiefe 2). Gegenprobe 0.65.524 FAIL 2:
+    "2772/24h 100 statt 1800 … (8 Fälle)" und "höchstens 2 verschachtelte Aufrufe (197)".
+  - Alle 22 Szenarien mit Einzahlung/Deposit (s2, s3×2, s4, s6×2, s14×2, s21, s23, s33, s35, s47, s75, s77, s97, s229, s287, s395b, s400, s405b, s406)
+    auf 0.65.525 PASS.
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert (diff -rq gegen 0.65.524: nur AHAnalyzerPro.lua,
+  toc, CHANGELOG). s345/s360/s366/s381/s388: VOLLSTÄNDIGE Ausgabe 0.65.524 = 0.65.525. Hinweis: die ANGEZEIGTEN Einzahlungen im Verkaufen-Reiter
+  (Seller.lua unverändert) werden in Forever bei offenem AH richtig statt 1s – gewollt, Folge der Rechnung.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN (2. Lauf): BESTANDEN 707, FEHLGESCHLAGEN 0 (705 + s466 zweimal: erster Durchgang und eigene Zeile; SHAPE-Meldung nur s459_a, gewollt; s264 diesmal 7,9 ms).
+   Ehrlich: FULL 1 fiel an s264_pd7_portions "kein Bild > 16 ms durch die Verdichtung (16.1 ms)" (522–524: 6,4–9,4 ms; PD7 berührt diese Änderung
+   nicht). Ich habe danach s264 auf 525/524 nachlaufen lassen, WÄHREND FULL 1 noch lief (Regelverstoss "FULL allein", meine Schuld) – darum FULL 1
+   abgebrochen und FULL 2 neu und allein gestartet. Nachlauf allein: 525 und 524 PASS.
+   addon_check: AHSentinel-0.65.525.zip: OK
+   md5 AHSentinel-0.65.525.zip: a980bef8c91262fe026a850c40e5eba3
+REIHENFOLGE: AHS-BUY-LANG1 kommt als 0.65.526 allein (Code steht bereit: Scan-Zeilen im Hintergrund statt 55–60 ms im Klick, Lesen je 10 statt
+  100 Zeilen, Sortieren pausiert auch im letzten Durchgang). Diese Version zuerst, weil sie das Zeichnen der grossen Liste direkt betrifft.
