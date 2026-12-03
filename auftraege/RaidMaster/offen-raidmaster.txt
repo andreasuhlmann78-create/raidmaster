@@ -1482,3 +1482,6 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     (f) Verlauf dieser Kennzahlen über die Zeit (wird die Lücke kleiner/grösser?) – aus dem privaten Verlauf.
   - Ablage: privat im Daten-Repo (z. B. Zweig "ahledger" Ordner auswertung/: bericht-<Datum>.md täglich + kennzahlen.json laufend). Nie öffentlich.
   - Der Supervisor liest die Ergebnisse bei seinen Runden und meldet Auffälliges dem Nutzer.
+>>> NACHTRAG UP-AUSWERTUNG1 (Nutzer 03.12. 20:16): Händlersicht STUFENWEISE ab dem ersten Tag, nicht erst nach 30 Tagen – je Kennzahl eigene Mindestdaten
+  (Tagesgang ab ~3–7 Tagen stündlicher Daten, Wochengang ab ~3 Wochen, grosse Zyklen ab Monaten); bis dahin "vorläufig" kennzeichnen. Im Plan je Kennzahl
+  die Mindestdaten nennen und begründen.

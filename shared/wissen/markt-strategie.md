@@ -902,8 +902,9 @@ Preise ändern sich – vor jeder Runde im Gewinn-Fenster prüfen. Messauftrag: 
 
 
 ## Ziel HÄNDLERSICHT – durchsichtiger Markt (Entscheid des Nutzers 03.12.2026 20:13)
-Sobald genug Daten und Auswertungen vorliegen (Schwelle im Plan, z. B. ≥ 30 Tage privater Verlauf aus AHledger + eigene Scans, UP-FREMD-VERLAUF/
-UP-AUSWERTUNG1), wird der Markt aus Sicht eines Händlers ausgewertet. Leitfragen:
+Der Markt wird aus Sicht eines Händlers ausgewertet – STUFENWEISE ab dem ersten Tag (Nutzer 20:16: "keine 30 Tage nötig, es kommen stündlich so viele
+Daten"): jede Kennzahl gilt, sobald IHRE Mindestdaten erreicht sind (Tagesgang ab ~3–7 Tagen stündlicher Daten, Wochengang ab ~3 Wochen, grosse
+Zyklen ab mehreren Monaten); vorher "vorläufig" markiert. Quellen: privater Verlauf aus AHledger + eigene Scans (UP-FREMD-VERLAUF/UP-AUSWERTUNG1). Leitfragen:
 - Angebot und Nachfrage je Item/Gruppe: wie viel kommt neu, wie viel verschwindet, wie viel wird wirklich verkauft (L1-Zähler!).
 - Zeitmuster: Tageszeit/Wochentag mit den besten Kauf- und Verkaufspreisen.
 - Preiselastizität: wie verändert sich der Absatz mit dem Preis (Verkaufsquote der eigenen Auktionen je Preislage).
