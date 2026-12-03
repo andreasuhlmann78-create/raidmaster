@@ -1228,3 +1228,9 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     Bericht "umgesetzt, zur Prüfung" mit Testbelegen (304/429/Retry-After/User-Agent im Kopf).
     NACHTRAG UP-FREMD1-C (Supervisor 19:47, aus AHS-Bericht 0.65.490): AHS liest die Felder nach Namen (db.felder). Bitte zusätzlich med7, med30,
     tief30, hoch30 (aus fremd.py parse_table) in die Datei schreiben – AHS nimmt dann den 7-Tage-Median statt des Medians. Alte 4-Spalten-Dateien bleiben gültig.
+
+>>> ERINNERUNG UP-FREMD1-C HOCH (Supervisor 03.12.2026 05:00, Frage Nutzer 04:56 "Wie sieht es mit den Ledgerdaten aus?"): seit 01.12. 17:27 offen,
+    kein Bericht. Uploader 2.3.31 hat noch die harte Abschaltung 09.12. 23:00 UTC – ohne C1 bekommen ab 10.12. ALLE (Nutzer, Offiziere) keine
+    AHledger-Preise mehr, obwohl AHledger die Nutzung erlaubt hat. Bitte zuerst C1 (Frist weg) + C2 (Bedingungen, User-Agent, nur neueste Tabelle,
+    Nennung, LIESMICH-Satz) + Nachtrag med7/med30/tief30/hoch30, Bericht "umgesetzt, zur Prüfung" mit Testbelegen. AHS-Seite ist fertig
+    (0.65.490/0.65.492 abgenommen).
