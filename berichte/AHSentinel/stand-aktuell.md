@@ -1,13 +1,13 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 03.12.2026 05:39 · Version 0.65.521 veröffentlicht, 0.65.522 (SN-T359) im Gesamtlauf (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 03.12.2026 06:14 · Version 0.65.522 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtschicht bis 03.12. 06:15 (Wecker sleep 900, Repo alle 15 Min.).
 Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.522 (= /tmp/claude-0/ahs522).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). FULL 0.65.522: erster Lauf 671/1 (s449 Zeitgrenze 8,6 ms – ich hatte währenddessen s461 laufen lassen, Regel verletzt) -> läuft neu, allein.
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.522: 675/675 (allein, mit SHAPE_CHECK=1).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
@@ -27,9 +27,9 @@ Nachbau:
 - 0.65.515 veröffentlicht: UI:NoteKalt (Protokoll REITER-KALT beim ersten Bau je Reiter; UI.rowsMade; Diag KEEP), s451 PASS, Gegenprobe 514 FAIL 4.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.522 veröffentlichen (nach FULL). 2. AHS-TTREZ4: Diagnosezeile TT-REZEPT aus /ahs protokoll des Nutzers -> Ursache -> Version (Nachbau s461 grün, Bericht 0539).
-3. AHS-GEHIRN-LEDGER (Entscheid Nutzer 05:08, HOCH): L1 Absatz messen (VGL-DIAG aus Uploads), L2 Startwert, L3 Prüfstein, L4 Nachweis MARKT-KERN.
-4. Spieltests: Nutzer erst ~12:00 zurück (Nachtrag 05:02); Liste 0430 (Hilfe bestanden, TT-REZEPT offen).
+1. HOCH aus Spieltest TR-ALLES 06:02: AHS-TR-SB1 (Prüfung schreibt pd7.lastIn), AHS-VS-LECK1 (~20 MB bleibend je Vollscan), Nachlauf 94 ms/Item-Antworten.
+2. AHS-UI-ROT1/ROT2 (NIEDRIG: Statuszeile unter Knopf Einkauf, Spaltenköpfe Schnäppchen, UIA Überdeckung).
+3. AHS-GEHIRN-LEDGER (Entscheid 05:08): L1 Absatz messen (Skript l1_vgl.py), L2–L4. TTREZ4 erledigt ohne Version (Supervisor 05:58).
 2. Weitere Sniper-Punkte nur mit Freigabe Nutzer (T359 freigegeben/umgesetzt). Achtung: 2 Neustarts des Rechners heute Nacht (Speicher?) – schwere Läufe einzeln. Wecker = send_later.
 
 ## Offen beim Nutzer

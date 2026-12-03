@@ -1,0 +1,39 @@
+AHSentinel 0.65.522 – SN-T359 Sniper-Zielzeile nicht abgeschnitten (Freigabe Nutzer 03.12. 04:45, eigene Version) – umgesetzt, zur Prüfung
+Zeit 06:14 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+URSACHE (belegt, Nachbau UI_REAL, 0.65.521): Spalte "Stand" der Ziel-Tabelle 184 px (Text 178 px Platz). Gebraucht: deDE "50/100 · Budget 5g
+  aufgebraucht" 179 px, enUS "paused until 23:59 · 10 failed buys" 196, frFR 207, esES 218, itIT 224/230 (999 Fehlkäufe), ptBR 202 px.
+  Mit grössten sinnvollen Werten (Menge 9999, Gold 99'999g): deDE "9998/9999 · Budget 99999g aufgebraucht" 218 px.
+LÖSUNG (nur Breite, nur UI_Sniper.lua – diff VOLLSTÄNDIG unten): "Stand" 184 -> 240, Name 170 -> 114. Die linke Spalte bleibt 448 px (nichts
+  anderes verschiebt sich, keine Logik, kein Text geändert). Folge: ein langer Zielname wird gekürzt – der ganze Name steht im Tooltip der Zeile
+  (UI-Prüfung wertet "gekürzt (Tooltip)", kein "abgeschnitten"; Regel UI-CLEAN1 "Zahlen nie gekürzt"). Text der Zeile (Sniper.lua/Locales)
+  bewusst NICHT geändert: die deutsche Form kommt aus Sniper.lua (gesperrt), Breite allein reicht für alle 12 Sprachen.
+  Alternative geprüft und verworfen: ganze linke Spalte breiter (448 -> 512) – verschiebt die rechte Seite (Angebote), bei kleinstem Fenster
+  (960 px) würde die Angebots-Tabelle schmaler; das wäre mehr als "nur die Zielzeile".
+DIFF UI_Sniper.lua (0.65.521 -> 0.65.522), vollständig:
+    316c316,319
+    <             { key = "name", title = L["Ziel"], width = 170 },                     -- TB196-2: Namen nicht abschneiden
+    ---
+    >             -- SN-T359 (Freigabe Nutzer 03.12. 04:45, nur Breite der Zielzeile): "Stand" 184 -> 240, Name 170 -> 114 (Spalte bleibt 448 breit).
+    >             -- Nachbau alle 12 Sprachen: längster Stand 230 px (itIT "pausa fino a 23:59 · 999 acquisti falliti"), deDE bis 218 px
+    >             -- ("9998/9999 · Budget 99999g aufgebraucht"); Zahlen nie gekürzt (UI-CLEAN1), ein langer Name wird gekürzt und steht im Tooltip.
+    >             { key = "name", title = L["Ziel"], width = 114 },
+    319c322
+    <             { key = "qty", title = L["Stand"], width = 184 },                     -- TB196-2: kurz "140/1000 · Rest 7g81"
+    ---
+    >             { key = "qty", title = L["Stand"], width = 240 },                     -- TB196-2: kurz "140/1000 · Rest 7g81"
+BELEGE:
+  - NEU s460_sn_zielzeile_sprachen (12 Sprachen, Klassisch+Modern, 7 Fälle je Sprache inkl. grösste Werte, dazu langer Name -> nur mit Tooltip
+    gekürzt, Tabelle ragt nicht aus dem Reiter): 0.65.522 alle 12 PASS 22/22; Gegenprobe 0.65.521: deDE FAIL 4, itIT FAIL 6 (ru/ko/zh schon grün).
+  - T359 in der Testroutine (Nachbau UI_REAL, echte Spieldaten): enUS und deDE "Prüfungen: 1178 OK, 0 FEHLER" (0.65.521: 1177 OK, 1 FEHLER = T359).
+    Der eine rote SCHRITT ist weiter der Vollscan (PS-SCAN1, ProfessionSentinel – unverändert, nicht T359).
+  - s272 PASS 28/28.
+SN-SCHUTZ: Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua cmp gleich mit 0.65.521. s345/s360/s366/s381/s388: VOLLSTÄNDIGE Ausgabe
+  vorher = nachher (diff leer, nicht nur RESULT-Zeilen). diff -rq gegen 0.65.521: nur UI_Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 675, FEHLGESCHLAGEN 0 (SHAPE-Meldung nur s459_a, gewollt).
+     Ehrlich: ein erster FULL (671/1, s449 "längstes Stück 8,6 ms > 8") lief NICHT allein – ich hatte währenddessen s461 im Nachbau gestartet
+     (Regelverstoss, meine Schuld; Crafting unverändert). Darum ganz neu und allein gelaufen.
+   addon_check: AHSentinel-0.65.522.zip: OK
+   md5 AHSentinel-0.65.522.zip: b13f2b992aee6cad24dd5782c2ae5aea
+0.66.0-TEXTE: Zeile "Keine abgeschnittenen Texte mehr …" um den Sniper ergänzt (Antwort Supervisor 04:55) – im Entwurf nachgetragen.
