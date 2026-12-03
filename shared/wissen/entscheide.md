@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 16:47 | Swisscom-DNS leitet api.ahledger.com um: "Uploader umgeht es" (nicht Swisscom melden) | Auftrag UP-FREMD-DOH an RaidMaster: NUR für api.ahledger.com, nur wenn der Abruf abbricht und der System-DNS keine Cloudflare-Adresse liefert -> Adresse über DNS-over-HTTPS holen und mit richtigem Namen (SNI/Zertifikat geprüft) verbinden. Alles andere bleibt beim System-DNS. Bedingungen AHledger unverändert. |
 | 16:03 | AHS-GEHIRN-LEDGER L1 Messweg: "Zähler im Addon" | AHS sammelt je Vollscan-Paar verdichtete Zahlen je Item (Minuten, weg, kurz, verkauft) in einem kleinen eigenen Zähler – keine Preislisten, kein Archiv; Auswertung erst, wenn genug Paare; AHledger-Absatz bleibt bis L4 draussen. |
 | 16:03 | Freigabe UI_Watcher.lua: NUR die Breite des Untertitels 440 -> 425 px | Sonst nichts in UI_Watcher/Watcher; Wächter-Tests Ausgabe vorher = nachher, eigene Version. |
 | 15:59 | "AHS soll weitermachen … wir testen morgen wieder … selber Befehl wie gestern … bis 06:15 durcharbeiten" | AHS arbeitet ohne Pause bis 04.12. 06:15 (wie 02.12. 17:47/17:51): Befunde des Supervisors zuerst, dann offene Punkte, danach Masterplan umsetzen (je Punkt eine Version). SN-SCHUTZ unverändert, Freigabe Buy.lua 06:20 (eng) gilt weiter. Spieltests erst am 04.12. Supervisor prüft etwa alle 30 Min. |

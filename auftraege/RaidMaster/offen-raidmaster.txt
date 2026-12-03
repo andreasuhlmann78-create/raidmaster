@@ -1387,3 +1387,14 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   Nicht AHledger, nicht der Uploader, nicht Python/Zertifikate. Verdacht, zu messen: PC zu Hause (Swisscom-Festnetz) hat dieselbe Ursache.
   Lösungswege -> Entscheid des Nutzers (Supervisor fragt): Meldung "fälschlich blockiert" an Swisscom; ODER Uploader löst NUR api.ahledger.com selbst über
   DNS-over-HTTPS (z. B. Cloudflare) auf, wenn der System-DNS auf eine Nicht-Cloudflare-Adresse zeigt und der Abruf abbricht. Bis Entscheid nichts bauen.
+>>> AUFTRAG UP-FREMD-DOH (HOCH, Entscheid des Nutzers 03.12. 16:47 "Uploader umgeht es") – Swisscom-Umleitung von api.ahledger.com umgehen.
+  NUR für api.ahledger.com (kein anderer Host, kein globales Umstellen des DNS):
+  1) Abruf wie bisher über den System-DNS. 2) Bricht er ab (Reset/TLS-Fehler/Zeitlimit) -> Adresse über DNS-over-HTTPS holen (z. B. https://cloudflare-dns.com/
+     dns-query und als zweite Quelle https://dns.google/resolve, JSON, A-Einträge), dann DIREKT mit dieser Adresse verbinden, aber mit dem echten Namen für
+     SNI, Host-Kopf und ZERTIFIKATSPRÜFUNG (gegen api.ahledger.com, nie abschalten). 3) Klappt es: DoH-Weg für diesen Rechner merken (nächster Abruf direkt
+     so, mit Zeitlimit z. B. 24 Std., dann wieder System-DNS zuerst). 4) Fenster-Zeile: "Fremdpreise: Namensdienst des Netzes leitet AHledger um – über
+     öffentlichen Namensdienst abgerufen". 5) fremd_status nennt den Weg (system/doh).
+  Pflicht: Bedingungen AHledger unverändert (≤ 1 Abruf/Std. für alle, If-None-Match/Retry-After, User-Agent); ein DoH-Versuch zählt als Abruf-Versuch;
+  keine Abruf-Häufung bei Fehlschlag. Python-Bordmittel (urllib/ssl/http.client) – keine neue Abhängigkeit ohne Grund.
+  Tests: System-DNS liefert Sperradresse -> DoH-Weg, Zertifikat wird geprüft (falsches Zertifikat -> Abbruch, kein Abruf ohne Prüfung); DoH nicht erreichbar ->
+  sauberer Fehler, kein zweiter Versuch in derselben Stunde; normaler DNS -> unverändert. Gegenprobe 2.3.35. Eigene Version, Bericht.
