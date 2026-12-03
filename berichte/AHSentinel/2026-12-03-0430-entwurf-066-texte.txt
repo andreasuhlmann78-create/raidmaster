@@ -1,5 +1,5 @@
 ENTWURF – 0.66.0-Texte (Nacht-Hinweis 5, C1) · 03.12.2026 04:30 · Projekt-Sitzung AHSentinel
-NICHTS VERÖFFENTLICHT. Grundlage: alle Änderungen 0.65.477 – 0.65.521 aus Spielersicht (psychologie.md: Nutzen zuerst, kein Fachwort, keine Kürzel).
+NICHTS VERÖFFENTLICHT. Nachtrag 0.65.522 (SN-T359): Sniper-Zielliste in der Zeile „abgeschnittene Texte“ ergänzt (Antwort Supervisor 04:55). Grundlage: alle Änderungen 0.65.477 – 0.65.521 aus Spielersicht (psychologie.md: Nutzen zuerst, kein Fachwort, keine Kürzel).
 Hinweise: (1) Nur nennen, was bis zur Veröffentlichung im Spiel abgenommen ist – Punkte mit [Spiel] erst nach dem Spieltest stehen lassen.
 (2) Reine Entwickler-Änderungen (Testroutine, Prüfliste, Protokoll) bewusst weggelassen. (3) CurseForge-Spieler kennen nur 0.65.486 – der Text
 deckt das mit ab. (4) AHledger-Nennung ist Pflicht (Erlaubnis von AHledger), Wortlaut unverändert lassen.
@@ -30,7 +30,7 @@ A) CHANGELOG.de.md
 **Komfort**
 - Preisverlauf der letzten 7 Tage im Tooltip wieder als Einstellung (Optionen > Anzeige & Tooltip, Standard aus).
 - Herstellkosten im Tooltip des Berufsfensters auch ohne offenes Gewinn-Fenster.
-- Keine abgeschnittenen Texte mehr in Markt, Buchhaltung und Hilfe – geprüft in allen 10 Sprachen.
+- Keine abgeschnittenen Texte mehr in Markt, Buchhaltung, Hilfe und in der Zielliste des Snipers – geprüft in allen 10 Sprachen.
 - CSV-Export: die Spalte „Trend_30T_%“ nennt bei kurzem Verlauf den Grund statt leer zu bleiben.
 
 **Sicherheit deiner Daten**
@@ -62,7 +62,7 @@ B) CHANGELOG.md (English)
 **Comfort**
 - 7-day price history in the tooltip is available again as an option ("7-day price chart in tooltip", off by default).
 - Crafting costs in the profession window tooltip even without the profit window open.
-- No more cut-off texts in Market, Accounting and Help – checked in all 10 languages.
+- No more cut-off texts in Market, Accounting, Help and the Sniper target list – checked in all 10 languages.
 - CSV export: the "Trend_30T_%" column names the reason for short histories instead of staying empty.
 
 **Your data is safe**
