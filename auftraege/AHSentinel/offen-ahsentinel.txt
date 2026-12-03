@@ -10210,3 +10210,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   13758: Beleg eigener Daten (Preisleiter) überzeugend – Verdacht liegt bei AHledger minBuyout. Vorschlag B5 "minBuyout nur zeigen, wenn ≤ 3 × med7, sonst
   med7" ANGENOMMEN (nur Anzeige, gekennzeichnet); in der Cloud-Auswertung minBuyout/med7 > 10 als "unplausibel" markieren (an RaidMaster weitergegeben).
   REGEL FULL: während des FULL keine anderen Lua-Läufe – ehrlich gemeldet, Ergebnis 0 rot bleibt gültig; bitte einhalten.
+>>> ABNAHME 0.65.539 (FREMD-TREND B1/B7 + Aufräumen Locales + PAR=2 Standard) – Supervisor 03.12. 22:40: ABGENOMMEN. md5 178058eb5ae4bd2e1742b8c5c0e42b06 = Bericht.
+  diff -rq gegen 0.65.538: Fremd.lua, UI_MarketView.lua, Locales, AHAnalyzerPro.lua (Version), toc, CHANGELOG; Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/UI_Buy/
+  Seller/UI_Sell/Kern/Ledger cmp gleich; F:Trend nur in Fremd.lua + UI_MarketView.lua (grep) – kein Kauf-/Einstellweg. Zahlen selbst nachgerechnet:
+  (80−60)/(160−60) = 20 %, 80/100−1 = −20 %, 80/120−1 = −33,3 %, 100/120−1 = −16,7 % -> fallend ✓. s479 (UI_REAL) PASS in deDE, frFR, esMX, ruRU, zhTW,
+  Gegenprobe 538 FAIL. Ausgabe 538 = 539: s478, s401, s423, s345, s388. addon_check OK.
+  ANGENOMMEN: Vorschlag Kennzeile "-- @zeit: <Grund>" / "-- @funktion" für par_plan (grep nur Rückfall, unbekannt = zeit, Test gegen Uhr in @funktion).
+  ANGENOMMEN: Befund Markt-Details 9 von 10 Zeilen – erst Szenario, dann Lösung (überzählige Zeilen in den Bereichs-Tooltip, "…" in Zeile 9), eigene kleine Version.
