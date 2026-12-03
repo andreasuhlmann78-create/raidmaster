@@ -10220,3 +10220,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> ABNAHME 0.65.540 (Markt-Details mehr als 9 Zeilen) – Supervisor 03.12. 23:10: ABGENOMMEN. md5 d7ea7870afd9a9d873ab95c8b261facc = Bericht. diff -rq gegen
   0.65.539: UI_MarketView.lua, Locales, AHAnalyzerPro.lua (Version), toc, CHANGELOG. s480 (UI_REAL): 540 PASS in deDE, frFR, esES, ruRU, Gegenprobe 539 FAIL 3.
   Ausgabe 539 = 540: s412_t750f_fuss_leiter, s478, s479, s345. addon_check OK. Lösung (Hinweiszeile 9 + Rest im Bereichs-Tooltip, Höhe fest) passt zu ladderMore.
+>>> ABNAHME 0.65.541 (FREMD-MAX B5 Plausibilität + minBuyout-Anzeige) – Supervisor 03.12. 23:45: ABGENOMMEN. md5 e6f0e169a45bdf16f7bc9b909462de84 = Bericht.
+  diff -rq gegen 0.65.540: Fremd.lua, Vollscan.lua, Locales, AHAnalyzerPro.lua (Version), toc, CHANGELOG; SN-Dateien/Buy/Seller cmp gleich. s481: 541 PASS 21/21
+  (deDE, koKR), Gegenprobe 540 FAIL. Ausgabe 540 = 541: s475, s345, s388; s479/s92 nur Zeit-/Bildzahlen. addon_check OK. Scan wird nie gebremst (d) ✓.
+  MESSUNG für die Schwelle (Supervisor, Daten-Repo): normaler eigener Vollscan 03.12. 13:05 gegen AHledger 18:36 (5½ Std. Abstand), Waren ≥ 100 Stück:
+  1'320 Waren, eigene Menge 2'903'050 von 3'045'573 = 95,3 %. Schwelle 50 % liegt damit weit unter einem normalen Scan – als vorläufig passend; endgültig
+  aus der Verteilung über viele Scans (Cloud-Auswertung, Protokollzeilen).
