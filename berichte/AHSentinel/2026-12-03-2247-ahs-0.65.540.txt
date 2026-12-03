@@ -1,0 +1,26 @@
+AHSentinel 0.65.540 – Befund Markt-Details mehr als 9 Zeilen (eigener Befund, Bericht 0.65.539 Punkt 4) – umgesetzt, zur Prüfung
+Zeit 22:47 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+1. BEFUND BELEGT (Szenario s480 auf 0.65.539): Item mit allen Teilen (Preis, Menge, Trend, Preisleiter 2 Zeilen, Du (30 Tage), Einkauf Ø, Gelernt 2 Zeilen,
+  Warteschlange) -> MV:DetailLines liefert 10 Zeilen, der Bereich hat 9 (UI_MarketView "for i = 1, 9"); ShowDetail setzte nur lines[1..9] ->
+  "Warteschlange · Absatz/Tag" fehlte in Anzeige UND Tooltip. 539: FAIL 3 (Warteschlange weder in Zeilen noch Tooltip, kein Hinweis).
+
+2. UMSETZUNG (UI_MarketView.lua, nur Anzeige; gilt für beide Ansichten, auch DE-Details)
+  - ShowDetail: mehr Zeilen als Platz -> Zeilen 9..n kommen nach MV.detailMore; Zeile 9 = "… n weitere Zeile(n) – Maus auf die Details".
+  - Tooltip des Bereichs (timeHover OnEnter) zeigt MV.detailMore (nach ladderMore, vor Trend/Nennung).
+  - MV.detailMore wird beim Start von ShowDetail und in ClearDetail geleert (kein Rest eines anderen Items im Tooltip).
+  - Mit 9 oder weniger Zeilen unverändert (s480 prüft Anzeige = DetailLines, kein Hinweis).
+  - 1 neuer Locale-Schlüssel in allen 10 Locale-Dateien (+ esMX); CHANGELOG DE/EN.
+  Warum Tooltip statt 10. Zeile: der Bereich ist mit Balken, 9 Zeilen, Empfehlung und Begründung gefüllt; eine 10. Zeile verschiebt Empfehlung/Begründung
+  (Ankerkette d.lines[#d.lines]) und die Fusszeile – so wie bei der Preisleiter (ladderMore, T750f) bleibt die Höhe fest.
+
+3. TESTS
+  s480_detail_zeilen_voll (neu, 9 Prüfungen, 12 Sprachen UI_REAL, Breite der Hinweiszeile gemessen): 12/12 PASS. Gegenprobe auf 0.65.539: FAIL 3.
+  Alle Szenarien mit ShowDetail/timeHover/detail.lines/ladderMore (grep): s412, s478, s479, s480 auf 540 PASS; TestRoutine (ShowDetail-Stellen) im FULL.
+  FULL geteilt (run_par.sh, PAR=2, allein): 735 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'829 s · funktion 334 s mit 2 Arbeitern · zeit 1'492 s allein · Einheiten ohne Ausgabe 0).
+  Während des FULL keine anderen Lua-Läufe (nur Text: Code für 541 geschrieben, Test als Datei vorbereitet, nicht ausgeführt).
+
+md5 Zip: d7ea7870afd9a9d873ab95c8b261facc (113 Dateien), addon_check: OK
+Abnahme 539 (22:40) gelesen; Kennzeilen @zeit/@funktion angenommen -> nach B5.
+NÄCHSTE: FREMD-MAX B5 Scan-Plausibilität + minBuyout-Anzeige nur ≤ 3 × med7 (angenommen 22:05); dann B4, B3/B12, B9, B8; F2 wartet auf 04.12.
