@@ -1,0 +1,135 @@
+AHSentinel 0.65.537 – AHS-FULL-PAR1 (Entscheid Nutzer 03.12. 19:15 "beides umsetzen"): FULL geteilt (Funktion parallel, Zeit danach allein) – mit den
+Belegen (a)–(d); gebündelt nach Regel (2): AHS-PL-HANDOK (Hinweis Supervisor 05:51, NIEDRIG) – umgesetzt, zur Prüfung
+Zeit 20:54 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+TEIL 1 – AHS-FULL-PAR1 (nur Test-Werkzeug im Repo AHAnalyzerPro, tests/wowsim; das Addon ist davon nicht betroffen)
+  ABLAUF-BEFEHL (im Repo dokumentiert, Kopf von tests/wowsim/run_par.sh):
+    SHAPE_CHECK=1 FULL=1 PAR=2 bash run_par.sh <Addon-Ordner>
+    1. Plan: run_all.sh mit PLAN_OUT -> dieselbe Liste (Name + Umgebung) in derselben Reihenfolge wie seriell (run() aus run_lib.sh schreibt nur).
+    2. tools/par_plan.py: Einheiten + Gruppe. 3. "funktion" parallel (PAR Arbeiter, je Arbeiter eigene Kopie des Addons, je Einheit eigener SIM_TMP).
+    4. DANACH "zeit" ALLEIN nacheinander (nie gleichzeitig mit 3). 5. Ausgabe in Plan-Reihenfolge, Zählung wie run_all.sh.
+    run_all.sh (seriell) bleibt und nutzt dieselbe run()-Stelle (run_lib.sh: Zeitlimits 300/600 s, s216 2 von 3) – eine Stelle, kein Auseinanderlaufen.
+    Vergleich: python3 tools/par_vergleich.py seriell.txt geteilt.txt
+  EINHEITEN (Dateien in SIM_TMP geteilt, belegt mit grep TMPDIR in allen Szenarien): persist_a+b, sync_send+recv, s3_ledger_persist_a+b,
+    s4_lists_basic+reload, s6_chars_a+b, s8_de_persist_a+b, s459_sv_backup_a+b+c, s270c_reload_a+b, s271d_sniper_s6_reload_a+b, s273_purge_test_ids_a+b,
+    s457_sv_basis + alle s457_sv_kaputt – je eine Einheit, darin nacheinander mit gemeinsamem SIM_TMP. s26_rename_migration schreibt/liest nur eigene Datei.
+  (a) ZEIT-GRUPPE (tools/par_plan.py, bei jedem Lauf neu bestimmt -> neue Tests automatisch eingeordnet; unbekannter Name = Zeit): 124 von 499 Szenarien.
+    Kriterium (je Szenario-Körper bzw. von ihm aufgerufene Hilfsfunktion; ein Szenario kann mehrere haben):
+           22 Bild/Frame/Schritt-Messung
+            3 Hilfsfunktion (misst selbst)
+           34 LANGSAM/Ruckeln/Takt
+           20 Speicher je Bild/Scan (collectgarbage count)
+           48 Testroutine/Sniper-Test (Prüfungen mit Zeitgrenzen)
+           36 Uhr (os.clock/debugprofilestop/GetTimePreciseSec)
+           33 ms-Grenze in einer Prüfung
+    Begründung je Kriterium: Uhr = misst echte Rechenzeit (os.clock/debugprofilestop), unter Parallel-Last verfälscht; ms-Grenze = Prüfung mit Zeitgrenze;
+    Bild/Frame/Schritt = Budget je Bild (A:Pause), hängt an echter Zeit; LANGSAM/Takt = Protokoll ab 16 ms bzw. Takt der Aufgaben; Speicher je Bild =
+    collectgarbage-Messung (Speicherbereinigung zeitabhängig); Testroutine/Sniper-Test = deren Prüfungen bewerten Rechenzeit je Bild (T126, T458, T617 …).
+    Im Zweifel Zeit: Fehltreffer bewusst drin (z. B. s477 wegen "81 ms" im Prüftext).
+    Namen der Zeit-Szenarien (vollständig):
+      dbg_m3_wachstum s10_layout_fill s10_scan_smooth s11_watcher_frequency s187_testroutine_ui_walk s190_testroutine_never_hangs s190b_scan_locked_in_test 
+      s198_kern_markt s1_performance s207_quiet_started s216_feed_memory s237_det_clock s261_watch_de_load s262_vs_mem s263_ui_sandbox_decount s264_pd7_port
+      ions s266_sniper_tab_cost s272_testroutine_alles s272b_testroutine_alles_stop s272c_alles_waechter_edge s272d_alles_vollscan s272e_alles_beruf_haendle
+      r s272w_waechter_vollscan s274_tr_window_portions s275_ruckel1_journal s276_vs_bild s277_tr_alle_vollscan_fuenf s278_tr_echte_daten s279_vs_einlesen_f
+      ehler s280_own_huellen s282_lang1 s284_e_sniper s286_tsk1v_schritte16 s289_keine_blizzard_globale s290a_sandbox_sniper_stats s290b_sandbox_sniper_foun
+      d s291_t49_preisschutz_ausreisser s292_taint_stacks s293_t20_server_ausgelastet s294_sandbox_pending_vollscan s295_preisschutz_widerspruch s296_t722_l
+      aengstes_bild s297_api_kosten s298_tu6_chg s299_t167_ps s301_e3_vorlaeufig s302_yield_check s303_takt s308_split_checks s309_debugstack_game s311_watc
+      h_round_portions s312_offer_ladder_newest s313_vs_own_memory s314_t49_silber_rund s318_sync_buch s326_vs_wer_testort s329_sniper_bg_tolerance s330_sni
+      per_own_time s330b_sniper_own_time_slow s331_reihum_server_wait s332_sniper_own_gc s335_sp1_gleichheit s339_sp3a_eval_gleich s340_sp3c_factor_gleich s
+      341_ovf1_format s343_sb1_sandbox_zaehlt s352_snbud1_gehalten s353_snlag2_grosse_antwort s354_snraste1_eins_je_raste s355_brw1_browse_seiten s356_snbig
+      1_alt_ah_grosses_ziel s359_defoff2_funde_weg s360_snrot2_reihum_vorne s380_mktwid2_tooltip_deckend s392_stackmem_size s401_fremd_ahledger s402_t126c_m
+      essung s404_t750d_ui_daten s407_lohnt1_feste_auswahl s408_vs_halt1_itemlist s413_vs_mess1_boden s415_zeitgeber_stelle s416_t126f_item_im_schritt s419_
+      api_flush1 s427_ahstate2_einkauf_geteilt s428_ahstate2_vorbau_gibt_ab s42_testroutine_auto s42b_testroutine_ah_open s42c_testroutine_t131_errorhandler
+       s430_vendor_portionen s431_t126h_synchron_histflat s433_pl_auto s434_pl_tt_rezept s435_prot_filter s438_t126i_actreport_forecast s43_testroutine_serv
+      er s444_ttrez3_index_ohne_tafel s445_nachlauf1_flush_je_bild s446_bericht_boden_kalt_posted s448_remember1_messung s449_remember1_portionen s44_catego
+      ries_from_game s44_testroutine_sniper s452_tr_details_sprache s458_sv_alt s45_testroutine_tempo s462_tr_sandbox_hintergrund s463_vs_mess2_pruefung s46
+      7_buy_lang_portionen s468_itemq_vollscan s470_vs_leck1_sitzung s471_t459_eigen_getrennt s472_buy_qual_portionen s475_l1_vgl_zaehler s477_pl_handok s60
+      _big_market s61_testroutine_stop s63_pcall_job_yield s88_job_portion_predict s88_testroutine_sniper_armed s92_fullscan_smooth s9_watcher_takt s9_watch
+      er_tip scan_large   (b) GLEICHHEIT auf derselben Version 0.65.537 (seriell run_all.sh, danach geteilt run_par.sh PAR=2, je allein auf der Maschine):
+    tools/par_vergleich.py: Läufe 732 / 732 · Namen gleich und gleiche Reihenfolge: ja · Ergebnis-Zeilen (PASS/FAIL, checks, fails) gleich: ja, 0 abweichend ·
+    BESTANDEN 732 / 732 · Ausgabe ohne Zahlen gleich: 729 von 732 – anders: s262_vs_mem, s274_tr_window_portions, s313_vs_own_memory; alle drei in der
+    Zeit-Gruppe (liefen in BEIDEN Läufen allein), Unterschied nur in zeitabhängigen Aufzählungen (welche Schritte/Bilder über der Grenze, Hinweiszeile
+    "Bild über … nur durch Speicherbereinigung"). Dieselben zwei (s262, s274) unterscheiden sich auch zwischen zwei SERIELLEN Läufen (0.65.536 Lauf 1/2).
+  (c) DAUER (Maschine: 2 Kerne, 7 GB): seriell 2'311 s (38,5 Min.) · geteilt 1'777 s (29,6 Min.) = −23 %: funktion 354 s (542 Einheiten, 2 Arbeiter),
+    zeit 1'420 s (159 Einheiten, allein). Die Zeit-Gruppe ist der grösste Teil (80 % der Dauer) – mehr Gewinn nur mit weniger Zeit-Szenarien, nicht mit
+    mehr Arbeitern. PAR: Auftrag sagt nproc − 1 = 1 (hier: gleich schnell wie seriell); gemessen mit PAR=2 (Funktion-Gruppe auf beiden Kernen, keine
+    Zeitmessung betroffen, weil die Zeit-Gruppe danach allein läuft). Standard in run_par.sh = nproc − 1 wie beauftragt; ich nutze PAR=2 –
+    BITTE ENTSCHEID (Supervisor/Nutzer): PAR=2 als Standard bei 2 Kernen erlauben?
+  (d) GEGENPROBE: Kopie 0.65.537 mit absichtlichem Fehler (UI_Sell.lua: Verlust-Zeile nie, "if false and …"), geteilter Lauf (PAR=2, Auswahl 8 Szenarien,
+    Funktion + Zeit + Paar persist_a/b): s476_post_hinw1_verlust_lager FAIL 2 (a, c) – gefunden in der parallelen Funktion-Gruppe; alle anderen PASS;
+    "BESTANDEN: 8 FEHLGESCHLAGEN: 1", Rückgabe ≠ 0.
+  Hinweis Repo: Test-Werkzeug und Tests lagen während der Läufe auf dem Branch ahs-tests-vorab (Stop-Hook); main bekommt sie mit dieser Version.
+
+TEIL 2 – AHS-PL-HANDOK (gebündelt, Regel 2): Pruefliste.lua (+ Shape "plMess=t"); GoldSentinelPruefliste.lua (gemeinsam) unverändert.
+  Vorher: "OK" von Hand verdeckte eine Fehl-Messung (VOLLSCAN-2X 03.12. 05:50), und P:Fail tat bei "ok" nichts – weitere Fehl-Messungen gingen still verloren.
+  Jetzt: db.plMess[id] = { t, n } – Fehl-Messung immer gemerkt (auch über OK), erkannter Erfolg löscht. Steht ein Punkt auf OK (von Hand) und die letzte
+  Messung ist FEHLER: Chat-Liste beim Öffnen nennt ihn "(OK von Hand – Messung FEHLER TT.MM. hh:mm: Notiz)", Testbericht bekommt darunter
+  "↳ OK von Hand – Messung FEHLER …". Das gemeinsame Fenster zeigt es NICHT (Datei shared, nicht meine) – wenn gewünscht: Supervisor in GoldSentinelPruefliste.
+  NEU s477_pl_handok (12 Prüfungen): a) Fehl-Messung -> OK von Hand -> Chat-Liste + Bericht zeigen es; b) weitere Fehl-Messung über OK gemerkt, Zustand bleibt
+  OK; c) erkannter Erfolg -> Hinweis weg; d) OK ohne Messung -> kein Hinweis; e) Merker nur in den Daten der Liste (testDB). 0.65.537 PASS 12/12; Gegenprobe
+  0.65.536 FAIL 4. Prüflisten-Szenarien 0.65.536 = 0.65.537 (diff 0, ausser Zeitwerten): s272, s272d, s272e, s279, s433, s434, s439, s440, s443, s445, s461,
+  s463; s216/s276 nur Zeit-/KB-Werte.
+DIFF Pruefliste.lua (0.65.536 -> 0.65.537), vollständig:
+    127a128,147
+    > -- AHS-PL-HANDOK (Hinweis Supervisor 03.12. 05:51, NIEDRIG): ein "OK" von Hand verdeckte einen gemessenen FEHLER (VOLLSCAN-2X: gemessen bleibend
+    > -- +26474 KB, Lücke 81 ms -> von Hand "OK" -> Liste zeigte nur noch OK; weitere Fehl-Messungen gingen still verloren, weil P:Fail bei "ok" nichts tut).
+    > -- Jetzt merkt sich AHSentinel die LETZTE Messung je Punkt selbst (db.plMess[id] = { t, n }, nur Zeit + kurze Notiz): FEHLER -> gemerkt (auch wenn der
+    > -- Punkt auf OK steht), erkannter Erfolg -> gelöscht. Steht ein Punkt auf "OK" (von Hand) und die letzte Messung ist FEHLER, nennen das die Chat-Liste
+    > -- beim Öffnen und der Testbericht ("OK von Hand – Messung FEHLER …"). Das gemeinsame Fenster (GoldSentinelPruefliste.lua) bleibt unverändert.
+    > function P:MessStore()
+    >     local db = self.testDB or A.db
+    >     if type(db) ~= "table" then return nil end
+    >     if type(db.plMess) ~= "table" then db.plMess = {} end
+    >     return db.plMess
+    > end
+    > function P:HandOverFail(id)
+    >     local l = self:List()
+    >     if not l then return nil end
+    >     if l:State(id) ~= "ok" then return nil end
+    >     local db = self.testDB or A.db
+    >     local m = type(db) == "table" and type(db.plMess) == "table" and db.plMess[id]
+    >     if type(m) ~= "table" then return nil end
+    >     return string.format("OK von Hand – Messung FEHLER %s%s", m.t and date("%d.%m. %H:%M", m.t) or "?", m.n and (": " .. m.n) or "")
+    > end
+    135c155,156
+    <         if st ~= "auto" and st ~= "ok" then
+    ---
+    >         local hand = self:HandOverFail(pt.id)                         -- AHS-PL-HANDOK: OK von Hand über gemessenem FEHLER bleibt in der Liste
+    >         if (st ~= "auto" and st ~= "ok") or hand then
+    138c159
+    <             table.insert(byPlace[t[1]], { text = t[2], fehler = (st == "fehler" or st == "nok") })
+    ---
+    >             table.insert(byPlace[t[1]], { text = t[2], fehler = (st == "fehler" or st == "nok"), hand = hand })
+    147c168,169
+    <                 out[#out + 1] = string.format("  %d. %s%s", n, x.text, x.fehler and " (war Fehler – im Fenster erst „Zurücksetzen“)" or "")
+    ---
+    >                 out[#out + 1] = string.format("  %d. %s%s", n, x.text, x.fehler and " (war Fehler – im Fenster erst „Zurücksetzen“)"
+    >                     or (x.hand and (" (" .. x.hand .. ")") or ""))
+    230a253,254
+    >     local ms = self:MessStore()                                      -- AHS-PL-HANDOK: erkannter Erfolg ersetzt eine gemerkte Fehl-Messung
+    >     if ms then ms[id] = nil end
+    247a272,273
+    >     local ms = self:MessStore()                                      -- AHS-PL-HANDOK: Fehl-Messung immer merken, auch über einem OK von Hand
+    >     if ms then ms[id] = { t = time(), n = note and tostring(note):sub(1, 200) or nil } end
+    283c309,318
+    <     return ok and lines or {}
+    ---
+    >     if not ok then return {} end
+    >     -- AHS-PL-HANDOK: OK von Hand über gemessenem FEHLER sichtbar (eigene Zeile direkt unter dem Punkt)
+    >     local out = {}
+    >     for _, line in ipairs(lines) do
+    >         out[#out + 1] = line
+    >         local id = line:match("^  (%S+) ok")
+    >         local hand = id and self:HandOverFail(id)
+    >         if hand then out[#out + 1] = "    ↳ " .. hand end
+    >     end
+    >     return out
+  AHAnalyzerPro.lua: Version + Shape-Liste "pd7=t plMess=t pruefliste=t".
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert; diff -rq gegen 0.65.536: nur Pruefliste.lua,
+  AHAnalyzerPro.lua, toc, CHANGELOG. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.536 = 0.65.537.
+   FULL=1 SHAPE_CHECK=1 seriell ALLEIN: BESTANDEN 732, FEHLGESCHLAGEN 0 (731 + s477; SHAPE-Meldung nur s459_a, gewollt); geteilt ebenso 732/0.
+   addon_check: AHSentinel-0.65.537.zip: OK
+   md5 AHSentinel-0.65.537.zip: 92b247b05ddafee7c96674897ca7c659
+ZUSÄTZLICH (seit dem letzten Bericht, eigene Berichte im Repo): FREMD-MAX Schritt 1 Plan (19:55, angenommen 20:12), GEHIRN-PLUS Plan Teil AHS (20:50).
+NÄCHSTE: 0.65.538 FREMD-MAX Punkt 1 Nennung/Alter (im Arbeitsordner, Test vorbereitet); F2 wartet auf Entscheid 04.12.; Stichprobe 13758 prüfen.
