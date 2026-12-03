@@ -1217,6 +1217,13 @@ def main():
         fremd_toggle(sys.argv[i] if i < len(sys.argv) else "")
         input("Enter zum Beenden ...")
         return
+    if "--fremd-diagnose" in sys.argv:                # UP-FREMD-URLERR (b): Fremdpreise-Diagnose.bat
+        if sys.platform == "win32":
+            daten.ensure_certifi(print, background=False)
+        fremd.diagnose(VERSION, out=print, ssl_context=daten.ssl_context, certifi_file=daten.certifi_file,
+                       get=lambda url, headers, ctx: addons.http_get(url, headers, ctx=ctx))
+        input("Enter zum Beenden ...")
+        return
     if "--daten-testen" in sys.argv:
         conf, problem = daten.read_config(HERE)
         if conf:
@@ -1304,13 +1311,23 @@ def main():
         log(f"Addons: neue Versionen werden automatisch installiert ({kanal}, alle {addons.CHECK_SECONDS // 60} Min.) in "
             f"{adir or 'unbekannt – addons_pfad eintragen'}. Ausschalten: Addons-automatisch-aus.bat.")
     fremder = None
+
+    def fremd_get(url, headers):
+        try:
+            return addons.http_get(url, headers, ctx=daten.ssl_context())
+        except OSError as e:
+            # UP-FREMD-URLERR (c): Zertifikat nicht anerkannt und certifi fehlt -> certifi einmal nachinstallieren (Prüfung bleibt an)
+            if "CERTIFICATE_VERIFY_FAILED" in str(e) and sys.platform == "win32" and not daten.certifi_file():
+                daten.ensure_certifi(log)
+            raise
+
     if fremd.enabled(cfg):                               # UP-FREMD1: Marktpreise von AHledger für AHSentinel (UP-FREMD1-C: ohne Frist)
         roots_f = dict(syncer.roots) if syncer is not None else sync.find_roots()
         fremder = fremd.Fremd(cfg, reporter.st, lambda: save_state(reporter.st), log, VERSION,
                               addons.forever_addons_dir(cfg, roots_f), os.path.dirname(os.path.abspath(path)),
                               # UP-FREMD-URLERR (2.3.33): Zertifikate bei jedem Versuch neu laden (certifi kann erst nach dem Start
                               # im Hintergrund installiert worden sein; Verdacht, zu messen: Zertifikatsfehler beim ersten Lauf)
-                              get=lambda url, headers: addons.http_get(url, headers, ctx=daten.ssl_context()))
+                              get=fremd_get)
     next_sync, last_status, status_text = time.time() + SYNC_TICK, time.time(), ""
     conf_seen = sync_config_mtime()
     next_lock = time.time() + SYNC_LOCK_EVERY

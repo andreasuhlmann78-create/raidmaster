@@ -344,6 +344,68 @@ class LuaGueltig(Base):
         print(f"\n  7049 Items: {os.path.getsize(p)} Byte, Laden {ms} ms (lua5.1 offline)")
 
 
+class Diagnose(unittest.TestCase):
+    """UP-FREMD-URLERR (b): Fremdpreise-Diagnose.bat – Grund, Python, OpenSSL, certifi; Prüfung der Zertifikate bleibt an."""
+
+    def run_diag(self, get, cf=None):
+        lines = []
+        res = fremd.diagnose("2.3.33", out=lines.append, ssl_context=None, certifi_file=lambda: cf, get=get,
+                             resolve=lambda h, p: [(0, 0, 0, "", ("192.0.2.1", 443))])
+        return res, "\n".join(lines)
+
+    def test_zertifikat_abgelehnt_ohne_certifi(self):
+        import ssl
+        import urllib.error
+
+        def get(url, headers, ctx):
+            self.assertEqual(ctx.verify_mode, ssl.CERT_REQUIRED)          # nie ohne Prüfung
+            self.assertTrue(ctx.check_hostname)
+            self.assertEqual(headers["User-Agent"], "RaidMasterUploader/2.3.33 (AHSentinel)")
+            raise urllib.error.URLError(ssl.SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed"))
+        res, text = self.run_diag(get)
+        self.assertIn("OpenSSL:", text)
+        self.assertIn("Python:", text)
+        self.assertIn("certifi: nein", text)
+        self.assertIn("DNS api.ahledger.com: 192.0.2.1", text)
+        self.assertEqual(len(res["abrufe"]), 2)                            # ohne certifi: Uploader + nur Windows
+        self.assertIn("CERTIFICATE_VERIFY_FAILED", text)
+        self.assertIn("Ergebnis: Zertifikat wird nicht anerkannt. certifi fehlt", text)
+
+    def test_nur_certifi_geht(self):
+        import ssl
+        import urllib.error
+        cf = fremd.__file__                                                  # irgendeine Datei – Kontext wird nicht geladen
+        calls = []
+
+        def get(url, headers, ctx):
+            calls.append(ctx)
+            if len(calls) == 3:
+                return 200, {}, table(ROWS, stand=int(__import__('time').time()) - 300)
+            raise urllib.error.URLError(ssl.SSLCertVerificationError(1, "[SSL: CERTIFICATE_VERIFY_FAILED] x"))
+        orig = ssl.create_default_context
+        ssl.create_default_context = lambda cafile=None: orig()
+        try:
+            res, text = self.run_diag(get, cf=cf)
+        finally:
+            ssl.create_default_context = orig
+        self.assertEqual(len(calls), 3)
+        self.assertIn("Tabelle gültig: 4 Items", text)
+        self.assertIn('Ergebnis: Abruf geht – aber nur mit "nur certifi"', text)
+
+    def test_proxy_ohne_passwort(self):
+        import urllib.request
+        orig = urllib.request.getproxies
+        urllib.request.getproxies = lambda: {"https": "http://max:geheim@proxy.local:8080", "no": "x"}
+        try:
+            res, text = self.run_diag(lambda u, h, c: (200, {}, table(ROWS, stand=int(__import__('time').time()) - 300)))
+        finally:
+            urllib.request.getproxies = orig
+        self.assertIn("https=http://***@proxy.local:8080", text)
+        self.assertNotIn("geheim", text)
+        self.assertNotIn("no=", text)
+        self.assertIn("Ergebnis: Abruf geht.", text)
+
+
 class Einbau(unittest.TestCase):
     def test_nie_automatisch_installieren(self):
         self.assertIn("ahsentinel_fremd", addons.NEVER)
@@ -361,6 +423,10 @@ class Einbau(unittest.TestCase):
         self.assertIn("cfg = fremd_default(load_config())", src)
         i, j = src.index("cfg = fremd_default(load_config())"), src.index("path = choose_path(cfg)\n    if had_stored")
         self.assertLess(i, j)                                       # vor choose_path
+        diag = open(os.path.join(HERE, "Fremdpreise-Diagnose.bat"), "rb").read()
+        self.assertIn(b"--fremd-diagnose", diag)
+        self.assertIn('"--fremd-diagnose" in sys.argv', src)
+        self.assertIn("fremd_get", src)
         for x in ("an", "aus"):
             bat = open(os.path.join(HERE, f"Fremdpreise-{x}.bat"), "rb").read()
             self.assertIn(f"--fremdpreise {x}".encode(), bat)
