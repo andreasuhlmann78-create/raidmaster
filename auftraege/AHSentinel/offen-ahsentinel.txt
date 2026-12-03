@@ -9872,3 +9872,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   NACHTRAG AHS-UI-ROT1 (Bild 05:42:53, Einkauf > Rüstung, 242 Treffer): auch die normale Statuszeile beginnt unter dem Knopf ("…t aus dem letzten Scan (grau =
   noch nicht bestätigt)") – es ist die Statuszeile des Einkaufs allgemein, nicht nur die rote. Gleiche Behebung.
   Zur Kenntnis, im Spiel nachgerechnet und richtig: Entzaubern-Rechnung "Geprägter Lederumhang" 1,18×1s16=1s37 + 0,335×2s12=71 = 2s8 − 5 % 10 = 1s98 − Kauf 2s = −2c.
+>>> BEFUND AHS-UI-ROT2 (NIEDRIG, Bild Nutzer 03.12. 05:47:59, Kaufen > Schnäppchen > Händlerpreis, deDE, modern) – gleiche Art wie ROT1, von M1/s404 nicht gefunden:
+  (a) Spaltenköpfe überlappen: "MengeGewinn/St. maGewinn gesamt v" (Menge / Gewinn/St. max? / Gewinn gesamt laufen ineinander).
+  (b) Hinweis unten links im Flipping-Rechner läuft über den Rand: "Hinweis: WoW Forever – beim Verkauf 5 % (neutrales AH 1|" abgeschnitten.
+  (c) Bitte im Bericht erklären (zum Nachrechnen): Gewinn gesamt ≠ Gewinn/St. × Menge bei Gezackter Stern (21c × 21 = 4s41, gezeigt 3s30), Grüne Eisenschultern
+      (7c × 31 = 2s17, gezeigt 1s97), Ritterstulpen (9c × 9 = 81c, gezeigt 61c); bei den 1c-Zeilen geht es auf. Verdacht, zu messen: "Gewinn/St." ist der beste
+      Stückgewinn (günstigstes Angebot), "gesamt" summiert alle Angebote unter Händlerpreis – dann Spaltenkopf eindeutig benennen ("bester Gewinn/St.").
