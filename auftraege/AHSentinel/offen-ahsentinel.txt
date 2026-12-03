@@ -10148,3 +10148,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   - Preisverlauf-DATENBANK aus AHledger baut RaidMaster im privaten Daten-Repo (UP-FREMD-VERLAUF, bewusste Abweichung von der AHledger-Bedingung,
     Entscheid 19:41). Für AHS: im FREMD-MAX-Plan vorsehen, welche VERDICHTETEN Kennzahlen aus diesem Verlauf später ins Spiel kommen sollen (nicht der
     ganze Verlauf in SavedVariables); "kein Verlauf aus AHledger in history/PD7/Charts" im Addon gilt weiter, bis der Plan angenommen ist.
+>>> NACHTRAG AHS-FREMD-MAX (Entscheid Nutzer 03.12. 19:45): die volle Nennung "Prices from AHledger (ahledger.com)" NICHT überall, sondern bewusst an
+  gewissen Stellen. Im Plan festlegen und begründen (Vorschlag: Readme/CurseForge-Seite mit Link, Hilfe/Über-Seite, Markt-Details, Tooltip – dort eine
+  Zeile). An allen anderen Stellen genügt ein kurzer Quellen-Hinweis ("AHledger") + Alter; das ALTER bleibt bei jedem AHledger-Wert sichtbar
+  (über 24 Std. orange, in keiner Rechnung). Eine Liste "Stelle -> volle Nennung / kurzer Hinweis" in den Plan.
