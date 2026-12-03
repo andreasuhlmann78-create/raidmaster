@@ -1,38 +1,31 @@
 # Stand Supervisor (Prüf-Sitzung)
 
-## Stand 03.12.2026 05:57 · AHS 0.65.521 abgenommen (CF = 0.65.486) · BS 0.9.104 (download) · LP 3.13.36 abgenommen · Uploader 2.3.32 (main)
+## Stand 03.12.2026 11:37 · AHS 0.65.527 abgenommen (CF = 0.65.486) · LP 3.13.36 abgenommen · Uploader 2.3.32 (main), 2.3.33 abgenommen
 
 ## Gerade in Arbeit
-- Spieltest des Nutzers 0.65.521 (PC, ab 05:23): Hilfe-Höhe ✓, TT-REZEPT ✓ (Korrektur 05:30), BERUF-MERKEN ✓ (13,7 ms in 3 Bildern),
-  ABBRECHEN-GRAU ✓, Reiter kalt ✓, Buchhaltung nachgerechnet ✓, Preisvorschlag-Regel 11:30 ✓ (31/85/1s98/1c), Vollscan 2× -> VOLLSCAN-2X FEHLER
-  (bleibend +26474 KB "bereinigt" statt eigener Speicher, Lücke 81 ms; Nutzer setzte "OK" von Hand – zählt NICHT). TR-ALLES läuft seit 05:51.
-- Wecker: send_later alle 30 Min. bis 12:00 (Entscheid Nutzer 18:46 "Er muss klingeln"; sleep-Wecker wird beendet).
+- Arbeitsblock AHS bis 12:00 (Entscheid 04:45) beendet; AHS-FULL 0.65.528 (AHS-BUY-LANG2 Zeitlimit) läuft noch -> Prüfung, sobald veröffentlicht.
+- Wecker-Runden (send_later) beendet; letzte Runde 11:33.
 
 ## Nächste Schritte (Reihenfolge)
-1. TR-ALLES-Ergebnis + /ahs protokoll des Nutzers auswerten (VOLLSCAN: warum "bereinigt", woher 81 ms; REITER-KALT-Zeilen).
-2. AHS T359-Version (Freigabe 04:45: NUR UI_Sniper Breite/Text Zielzeile) Zeile für Zeile prüfen, SN-Tests Ausgabe gleich, s460 12 Sprachen.
-3. AHS-GEHIRN-LEDGER L1–L4 (Entscheid 05:08) prüfen, sobald Versionen kommen.
-4. RaidMaster: UP-FREMD-URLERR + UP-422-GROSS (Befunde 05:30); 2.3.32 echter Abruf belegen.
-5. Offene AHS-Befunde: AHS-POST-HINW1 (Verlust-Zeile fehlt bei Einstand ohne Einkauf), AHS-UI-ROT1/ROT2 (Statuszeile unter Knopf, Schnäppchen-Spalten),
-   Hand-OK über gemessenem FEHLER sichtbar machen.
-6. 0.66.0: Texte-Entwurf (04:30) angenommen; erst nach Spieltests + VOLLSCAN/PS-SCAN1; CF nur nach Abnahme 18:00.
+1. 0.65.528 AHS-BUY-LANG2 prüfen: nur Buy.lua (Ende der Suche), Kauflogik unberührt, s469 Gegenprobe 526/527, Kauf-/SN-Tests Ausgabe gleich.
+2. AHS-VS-LECK1 Version (a)+(c) und alte Messzeile 25.11. als neu angezeigt (MITTEL) prüfen.
+3. AHS-DEP-REK Folge: Ledger bucht bei AUCTION_POSTED die Vorhersage statt der Messung, Plausibilitätsgrenze 10× – Zählung mit Spieldaten abwarten.
+4. RaidMaster: UP-FREMD-URLERR (Diagnose-Bat am PC), UP-422-GROSS.
+5. Offen AHS: POST-HINW1, Hand-OK über gemessenem FEHLER sichtbar machen; 0.66.0 erst nach Spieltests.
 
 ## Offen beim Nutzer
-- TR-ALLES fertig laufen lassen, danach /ahs protokoll + Bild /ahs prüfliste; nach Ausloggen Grösse AHSentinel.lua.
-- AHledger im Spiel: nach erfolgreichem Uploader-Abruf WoW ganz neu starten, Tooltip "Marktwert (AHledger, …)".
-- Preisvorschlag unter 20c (2–19c) im Spiel, wenn ein solches Item da ist.
-- AHS arbeitet bis 03.12. 12:00 (Entscheid 04:45), danach Masterplan (05:02).
+- Fremdpreise-Diagnose.bat am PC (Uploader URLError bei AHledger).
+- Freigabe UI_Watcher.lua 440 -> 425 px (Untertitel Wächter 11 px überdeckt).
+- Entscheid GEHIRN-LEDGER L1: verdichteter Zähler je Item im Addon ODER Messscans im Spiel.
+- Spieltests: Einkaufsliste Rüstung ab Grün (Ruckeln), 3 Vollscans in EINER Sitzung (Speicher), AHledger-Tooltip, Preisvorschlag unter 20c.
 
 ## Entscheide des Nutzers seit letztem Stand (alle in shared/wissen/entscheide.md)
-- 03.12. 05:08 AHledger-Daten ins Gehirn (Startwert/Prüfstein, Absatz erst nach Messung, kein Archiv, nie allein entscheiden).
-- 03.12. 05:02 Spieltests erst ~12:00 -> AHS weiter mit Masterplan.
-- 03.12. 04:45 Freigabe T359 (nur Zielzeile UI_Sniper), AHS bis 12:00.
-- 02.12. 17:51 nach Nacht-Punkten Masterplan umsetzen; 17:47 AHS durcharbeiten (wie 01.12.).
-- 02.12. 11:30 Preisvorschlag-Regel; 07:48 Sniper-Max hoch gewollt; 07:19 Prüfliste automatisieren; 04:40 Markt-Sicherungen bleiben.
+- 03.12. 06:40 "ich bin weg … schau das ahs arbeitet" -> Wecker-Runden bis 12:00.
+- 03.12. 06:20 Freigabe Buy.lua eng (nur Laden/Aufbereiten/Anzeigen der Einkaufsliste, AHS-BUY-LANG1).
+- 03.12. 06:16 Eigene Speichermessung nur für Prüfliste/Test (AHS-VS-MESS2).
 
 ## Wichtig zu wissen
-- Nacht 02./03.12.: AHS 0.65.513–0.65.521 abgenommen (REMEMBER1, Speicher-Schalter, REITER-KALT, Testroutine enUS, abgeschnittene Texte 10 Sprachen,
-  SV-Robustheit mit Sicherung svRepairBackup). Stillstand 00:12–01:02 (sleep-Wecker beendet) -> AHS nutzt jetzt send_later.
-- Uploader 2.3.32 (UP-FREMD1-C) abgenommen 05:25: Frist 09.12. weg, Bedingungen AHledger erfüllt; erster Lauf beim Nutzer 05:18 URLError.
-- Daten-Repo 278,7 MB: Prüfung-Lieferung scheitert mit 422 "too large" (PC seit 29.11.) -> UP-422-GROSS.
-- Meine Fehler heute (offen korrigiert): "s441 fehlt" (02.12. 12:45, falsch), "TT-REZEPT nicht bestanden" (05:26, falsch – Rezept unbekannt).
+- Heute abgenommen: 0.65.522 (T359), 523 (TR-SB1), 524 (VS-MESS2/ITEMQ1/ROT1/ROT2/LOG1), 525 (DEP-REK: Einzahlung 18s statt 1s),
+  526 (BUY-LANG1, mit Befund BUY-LANG2), 527 (ITEMQ1-B: Item-Anfragen im Vollscan 7'569 -> 224 im Nachbau).
+- VS-LECK1: im Nachbau kein wachsendes Leck (Scan 3 +389 KB); Spielwerte verglichen verschiedene Sitzungen.
+- GEHIRN-LEDGER L1: nur 1 Scan-Paar in den Daten – keine Regel möglich; AHledger-Absatz bleibt draussen.
