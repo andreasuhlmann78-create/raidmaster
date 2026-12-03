@@ -28,10 +28,10 @@ A) CHANGELOG.de.md
 - [Spiel] Kleinere Speicherdatei: der alte Preisverlauf wird auch in kurzen Sitzungen kompakt gespeichert.
 
 **Komfort**
-- Preisverlauf der letzten 7 Tage im Tooltip wieder als Einstellung (Optionen > Tooltip, Standard aus).
+- Preisverlauf der letzten 7 Tage im Tooltip wieder als Einstellung (Optionen > Anzeige & Tooltip, Standard aus).
 - Herstellkosten im Tooltip des Berufsfensters auch ohne offenes Gewinn-Fenster.
 - Keine abgeschnittenen Texte mehr in Markt, Buchhaltung und Hilfe – geprüft in allen 10 Sprachen.
-- CSV-Export: die Spalte „Trend 30 Tage“ nennt bei kurzem Verlauf den Grund statt leer zu bleiben.
+- CSV-Export: die Spalte „Trend_30T_%“ nennt bei kurzem Verlauf den Grund statt leer zu bleiben.
 
 **Sicherheit deiner Daten**
 - Ist ein einzelner Eintrag in den gespeicherten Daten beschädigt, lädt AHSentinel trotzdem ohne Fehler: nur dieser Eintrag wird zurückgesetzt, das Original bleibt als Sicherung erhalten.
@@ -47,7 +47,7 @@ B) CHANGELOG.md (English)
 - A single, heavily overpriced listing no longer distorts your values: AHSentinel uses the market value until the high price is confirmed. The tooltip shows the scan price in grey with "(single offer far above market value)".
 - Crafting chains with only one overpriced listing or an implausible profit are no longer recommended.
 - Measured sales per day stay the same no matter when you log in (before, they could jump depending on the login).
-- Recommendations such as flipping and "worth it up to" are back right after a /reload (price ladders of the last full scan are saved).
+- Recommendations such as flipping and "Worth up to" are back right after a /reload (price ladders of the last full scan are saved).
 - **Prices from AHledger (WoW Forever, Horde):** when your own prices are old or missing, AHledger data supports market value, sales and suggestions – always with source and age shown. Buying, Sniper, Watcher and posting still decide only with your own data and real listings. Prices from AHledger (ahledger.com). Players can contribute scans at ahledger.com.
 
 **Selling**
@@ -60,10 +60,10 @@ B) CHANGELOG.md (English)
 - [game] Smaller saved-variables file: old price history is stored compactly even in short sessions.
 
 **Comfort**
-- 7-day price history in the tooltip is available again as an option (Options > Tooltip, off by default).
+- 7-day price history in the tooltip is available again as an option ("7-day price chart in tooltip", off by default).
 - Crafting costs in the profession window tooltip even without the profit window open.
 - No more cut-off texts in Market, Accounting and Help – checked in all 10 languages.
-- CSV export: the "trend 30 days" column names the reason for short histories instead of staying empty.
+- CSV export: the "Trend_30T_%" column names the reason for short histories instead of staying empty.
 
 **Your data is safe**
 - If a single saved entry is damaged, AHSentinel still loads without errors: only that entry is reset, the original is kept as a backup.
