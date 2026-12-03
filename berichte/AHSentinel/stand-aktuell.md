@@ -1,24 +1,24 @@
-# Stand 03.12.2026 17:36 · Version 0.65.534 veröffentlicht (UI_Watcher 440 -> 425 + Text-Überdeckung in T750, zur Prüfung); 0.65.523–0.65.533 abgenommen
+# Stand 03.12.2026 18:20 · Version 0.65.535 veröffentlicht (AHS-GEHIRN-LEDGER L1 Zähler, zur Prüfung); 0.65.523–0.65.534 abgenommen
 
 ## Gerade in Arbeit
-- 0.65.535 AHS-GEHIRN-LEDGER L1 "Zähler im Addon": VS:VglCount speichert je Scan-Paar und VGL-Item Summen (Paare, Minuten, weg, kurz, verkauft nach
-  AHledger-Regel, neu, umgestellt, Stück vorher) + Ring der letzten 30 Paare in db.fullScan.vglCount (Shape ergänzt). Zeile VGL-DIAG nennt den Zähler.
-  Code im Arbeitsordner (Vollscan.lua, AHAnalyzerPro.lua), Test scratchpad/s475.lua. Dazu Kommentar DepositIsEstimate (angenommen 17:08).
+- 0.65.536 AHS-POST-HINW1: UI_Sell.lua – rote Zeile "Verkauf mit Verlust: Gewinn erwartet −X (Einstand Y aus dem Lager)" immer, wenn
+  Se:ExpectedProfit < 0 und die Einkaufs-Zeile (Se:Suggest lossF) nicht schon steht; Texte in 10 Sprachdateien (+ esMX). Seller.lua unverändert.
+  Code im Arbeitsordner, Test scratchpad/s476.lua. Einstand-Quelle belegt: Books:Position (Lager-Posten der Figur, Durchschnitt der Zugänge).
 
 ## Nächste Schritte (Reihenfolge, Entscheide Nutzer 15:59/16:03; durcharbeiten bis 04.12. 06:15)
-1. 0.65.535 L1 Zähler.
-2. Übrige offene Befunde (u. a. AHS-POST-HINW1, Hand-OK über gemessenem FEHLER sichtbar, Rest-NIEDRIG).
-3. Masterplan umsetzen (je Punkt eine Version, ohne Spiel prüfbar).
+1. 0.65.536 POST-HINW1.
+2. Hand-OK über gemessenem FEHLER in der Prüfliste sichtbar (Pruefliste.lua, nicht die gemeinsame GoldSentinelPruefliste.lua).
+3. Rest-NIEDRIG aus offen-ahsentinel.txt; danach Masterplan umsetzen (je Punkt eine Version).
 
 ## Offen beim Nutzer
-- Spieltests erst 04.12.: 3 Vollscans in EINER Sitzung (LECK1 b); Einkauf Rüstung ab Grün mit 0.65.530+; Wächter-Untertitel ansehen.
+- Spieltests erst 04.12.: 3 Vollscans in EINER Sitzung (LECK1 b); Einkauf Rüstung ab Grün; Wächter-Untertitel; Verlust-Zeile beim Verkaufen.
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen (15:59/16:03 schon übertragen).
+- keine neuen.
 
 ## Wichtig zu wissen
-- FULL allein; vor dem FULL alle Tests nach geänderten Texten/Abläufen durchsuchen.
-- Text-Überdeckung jetzt in T750 an: neue UI-Texte in allen 12 Sprachen gegen s404/s465 prüfen.
+- FULL allein; vor dem FULL alle Tests nach geänderten Texten/Abläufen durchsuchen; Text-Überdeckung in T750 an (12 Sprachen).
+- Stop-Hook verlangt Commit/Push: neue Tests während eines FULL auf Branch ahs-tests-vorab legen, nie unfertig auf main; vor pub.sh zurück auf main
+  (checkout main, pull, merge --ff-only ahs-tests-vorab).
 - s468 prüft die Eimer-Zusage; s264 selten rot (1/34 allein, Verdacht Speicherbereinigung, zu messen).
-- Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo.
-- Arbeitsordner = 534 + L1 -> pub.sh nur mit SRC=/tmp/claude-0/rel/build/AHSentinel.
+- Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo. Arbeitsordner = 535 + POST-HINW1 -> pub.sh nur mit SRC=build.

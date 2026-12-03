@@ -1,0 +1,88 @@
+AHSentinel 0.65.535 – AHS-GEHIRN-LEDGER L1, Messweg "Zähler im Addon" (Entscheid Nutzer 03.12. 16:03) + Kommentar DepositIsEstimate (angenommen 17:08)
+– umgesetzt, zur Prüfung
+Zeit 18:20 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+UMSETZUNG (Vollscan.lua; AHAnalyzerPro.lua nur Shape-Liste + Kommentar + Version):
+  - VS:VglCount(st, id, now, Minuten, weg, kurz, verkauft, neu, umgestellt, Stück vorher): je Scan-Paar und VGL-Item (2589, 2592, 4338, 10940, 11083)
+    Summen in db.fullScan.vglCount[id] = { p Paare, m Minuten, g weg, k davon kurz, s verkauft (AHledger-Regel), n neu, r umgestellt, q Stück vorher,
+    t letzte Zeit, ring = letzte VS.VGL_RING (30) Paare je { Zeit, Minuten, g, k, s, n, q } } – alles Stück, KEINE Preise, keine Auktionslisten, kein
+    Verlauf einer AHledger-Tabelle. Ältere Paare nur noch in den Summen. Nur mit echtem Speicher (st) – im Nachbau ohne Speicher kein Zähler.
+  - VGL-DIAG-Zeile: am Ende " · Zähler: N Paare · X Std. · weg … (kurz …) · verkauft (AHledger-Regel) … Stück = …/Tag hochgerechnet" (VS:VglCountText).
+  - DB_SHAPE_SUB: "fullScan.vglCount=t" (Sandbox der Testroutine erlaubt fullScan schon – echter Vollscan im Teil server schreibt dorthin).
+  - AHledger-Absatz bleibt NICHT im Gehirn (L2–L4 erst nach Belegen) – nichts liest vglCount ausser der Zeile.
+GRÖSSE (gemessen, s475): Höchstfall 5 Items × Ring 30 (+ Summen, je 40 Paare): 32,4 KB Lua-Speicher, 9'566 Zeichen als Text. Fest begrenzt.
+DIFF Vollscan.lua (0.65.534 -> 0.65.535), vollständig:
+    1849c1849
+    <         pcall(self.VglDiag, self, r.items, now)                      -- AHS-VGL-DIAG (nur Protokoll)
+    ---
+    >         pcall(self.VglDiag, self, r.items, now, st)                  -- AHS-VGL-DIAG (Protokoll) + AHS-GEHIRN-LEDGER L1 (Zähler in st.vglCount)
+    1873c1873,1898
+    < function VS:VglDiag(items, now)
+    ---
+    > -- AHS-GEHIRN-LEDGER L1 (Entscheid Nutzer 03.12. 16:03, Messweg "Zähler im Addon"): je Scan-Paar und Item die Zahlen der VGL-DIAG-Zeile verdichtet
+    > -- speichern (db.fullScan.vglCount[itemID]) - KEINE Preise, keine Auktionslisten, kein Verlauf einer AHledger-Tabelle. Summen über alle Paare
+    > -- (p Paare, m Minuten, g weg, k davon kurz, s verkauft nach AHledger-Regel, n neu, r umgestellt - alles Stück, q Stück vorher) und die letzten
+    > -- VGL_RING Paare einzeln ({ Zeit, Minuten, g, k, s, n, q }, für Streuung/Filter nach Abstand); ältere Paare stecken nur noch in den Summen.
+    > -- Grösse fest begrenzt: VGL_ITEMS (5) × (8 Summen + VGL_RING × 7 Zahlen).
+    > VS.VGL_RING = 30
+    > function VS:VglCount(st, id, now, mins, g, k, s, n, r, q)
+    >     st.vglCount = st.vglCount or {}
+    >     local c = st.vglCount[id]
+    >     if type(c) ~= "table" then c = { p = 0, m = 0, g = 0, k = 0, s = 0, n = 0, r = 0, q = 0, ring = {} }; st.vglCount[id] = c end
+    >     c.p, c.m = c.p + 1, c.m + mins
+    >     c.g, c.k, c.s, c.n, c.r, c.q = c.g + g, c.k + k, c.s + s, c.n + n, c.r + r, c.q + q
+    >     c.ring = c.ring or {}
+    >     c.ring[#c.ring + 1] = { now, mins, g, k, s, n, q }
+    >     while #c.ring > self.VGL_RING do table.remove(c.ring, 1) end
+    >     c.t = now
+    >     return c
+    > end
+    > -- Kurztext der Zähler (Protokoll/Bericht): Paare, Zeit, verkauft (AHledger-Regel) und hochgerechnet je Tag; nil ohne Zähler
+    > function VS:VglCountText(c)
+    >     if not (c and c.p and c.p > 0) then return nil end
+    >     local perDay = (c.m or 0) > 0 and (c.s or 0) * 1440 / c.m or 0
+    >     return string.format("Zähler: %d Paare · %.1f Std. · weg %d (kurz %d) · verkauft (AHledger-Regel) %d Stück = %.0f/Tag hochgerechnet", c.p, (c.m or 0) / 60,
+    >         c.g or 0, c.k or 0, c.s or 0, perDay)
+    > end
+    > function VS:VglDiag(items, now, st)
+    1950,1951c1975,1979
+    <             pcall(A.Diag.Add, A.Diag, "VGL-DIAG", string.format("Item %d · %.0f Min. seit dem Scan davor · vorher %d Auktionen/%d Stück · jetzt %d/%d · weg %d/%d (davon kurz %d/%d) · neu %d/%d · davon umgestellt %d/%d · verkauft (AHledger-Regel) %d Stück",
+    <                 id, (now - prevT) / 60, prev.n, prev.qty, curN, curQ, goneN, goneQ, shortN, shortQ, newN, newQ, reN, reQ, soldQ))
+    ---
+    >             -- AHS-GEHIRN-LEDGER L1: Zähler (nur mit echtem Speicher st)
+    >             local cnt = st and self:VglCount(st, id, now, math.floor((now - prevT) / 60 + 0.5), goneQ, shortQ, soldQ, newQ, reQ, prev.qty)
+    >             local cntTxt = cnt and self:VglCountText(cnt)
+    >             pcall(A.Diag.Add, A.Diag, "VGL-DIAG", string.format("Item %d · %.0f Min. seit dem Scan davor · vorher %d Auktionen/%d Stück · jetzt %d/%d · weg %d/%d (davon kurz %d/%d) · neu %d/%d · davon umgestellt %d/%d · verkauft (AHledger-Regel) %d Stück%s",
+    >                 id, (now - prevT) / 60, prev.n, prev.qty, curN, curQ, goneN, goneQ, shortN, shortQ, newN, newQ, reN, reQ, soldQ, cntTxt and (" · " .. cntTxt) or ""))
+DIFF AHAnalyzerPro.lua, vollständig:
+    21c21
+    < A.version = "0.65.534"
+    ---
+    > A.version = "0.65.535"
+    1378c1378
+    <     "fullScan.m1b=t fullScan.m1c=t fullScan.m1d=t fullScan.own=t fullScan.sigs=t fullScan.sold=t fullScan.v=n fullScan.vm=t gsMarkt.export=t gsMarkt.f=t",
+    ---
+    >     "fullScan.m1b=t fullScan.m1c=t fullScan.m1d=t fullScan.own=t fullScan.sigs=t fullScan.sold=t fullScan.v=n fullScan.vglCount=t fullScan.vm=t gsMarkt.export=t gsMarkt.f=t",
+    4350a4351,4352
+    >         -- Gewollt auch bei GELERNTEM Faktor (AH.DepositIsEstimate(d) = false): der Betrag bleibt Händlerpreis × Faktor, also unsere Rechnung; nur die
+    >         -- Anzeige "geschätzt/gemessen" (Seller.lua, UI_Sell.lua) ruft DepositIsEstimate auf. Einordnung angenommen (Supervisor 03.12. 17:08).
+BELEGE:
+  - NEU s475_l1_vgl_zaehler (21 Prüfungen): Nachbau wie s410 (2589: 1 verkauft, 1 kurz abgelaufen, 2 umgestellt, 1 neu) -> Summen 1. Paar exakt
+    p 1 · g 80 · k 20 · n 45 · r 40 · s 15 · q 120, Minuten ≈ 16; Zeile nennt "Zähler: 1 Paare"; 4 weitere Paare ohne Änderung -> p 5, g/k/s unverändert,
+    q 120 + 4 × 85 = 460 (nachgerechnet), Ring (VGL_RING = 3 im Test) genau 3, nur Zahlen (je Ring-Eintrag 7), nur VGL-Items; Höchstfall 32,4 KB < 64 KB.
+    0.65.535 PASS 21/21; Gegenprobe 0.65.534 FAIL (kein Zähler, Szenario bricht beim Zugriff ab).
+  - s410_vgl_diag PASS, Zeile nur um den Zähler verlängert (alle bisherigen Teil-Texte gleich).
+  - Vollscan-/Speicher-Szenarien 0.65.534 gegen 0.65.535 (SIM_DET=1, SHAPE_CHECK=1), alle PASS: s92, s262, s272d, s272w, s294 (Sandbox), s459_a, s463,
+    s468, s470, s389, s216 – Unterschiede nur: s262 "fullScan +50 (statt +10) Einträge" (Ring wächst bis 30 je Item), bleibend Scan 3 +255/+191 KB
+    (gleiche Messung "in Schritten" +175/+193 KB – Schwankung beider Richtungen, Verdacht Messrauschen, zu messen), s92 Lauf 2/3 bleibend +6/+3 KB;
+    sonst Zeiten.
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua unverändert; diff -rq gegen 0.65.534: nur Vollscan.lua,
+  AHAnalyzerPro.lua, toc, CHANGELOG. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.534 = 0.65.535.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 720, FEHLGESCHLAGEN 0 (719 + s475; SHAPE-Meldung nur s459_a, gewollt – fullScan.vglCount steht in
+   der Shape-Liste, keine neue Abweichung).
+   addon_check: AHSentinel-0.65.535.zip: OK
+   md5 AHSentinel-0.65.535.zip: 27c5bbd7df668e4987a4e8358d909eda
+   Hinweis Repo: der Test s475 lag vorab als eigener Commit auf dem Branch ahs-tests-vorab (Stop-Hook verlangte Commit/Push während des FULL; main
+   bekam ihn erst jetzt zusammen mit dem Code – main war nie rot).
+NÄCHSTE: 0.65.536 AHS-POST-HINW1 (Verlust-Zeile immer bei "Gewinn erwartet" < 0, nur UI_Sell.lua + Texte, Seller.lua unverändert).
