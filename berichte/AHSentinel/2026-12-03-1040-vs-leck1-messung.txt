@@ -1,0 +1,27 @@
+AHSentinel – AHS-VS-LECK1 (HOCH): Messung mit Spieldaten, Erklärung "bereinigt" – Zwischenbericht, NOCH KEINE Version
+Zeit 10:40 (Europe/Zurich, 03.12.). Projekt-Sitzung AHSentinel. Daten: Speicherdatei PC (Sicherung 03.12. 06:12, privat – nur Zahlen).
+
+1. NACHBAU, 3 Vollscans hintereinander mit den Spieldaten (Code 0.65.526, 7'569 Items, je 26'528 Auktionen, nach jedem Scan alle Aufgaben fertig,
+   dann zwei volle Bereinigungen; Grösse je Tabelle geschätzt):
+   - Scan 1: bleibend +24'349 KB – A.PD7 +17'897 KB (Zwischenspeicher der Verdichtung, einmalig nach dem Laden), A.FullScan +9'866 KB
+     (Scan-Strukturen, einmalig), A.Ledger +2'030 KB, db.markets +832 KB, db.gsMarkt +771 KB.
+   - Scan 2: bleibend +8'024 KB – A.FullScan +3'080 KB, db.marketData +1'499 KB (neue Preispunkte), A.Ledger +666 KB, A.bindCache +166 KB.
+   - Scan 3: bleibend +389 KB – db.marketData +1'499 KB (neue Preispunkte, gewollt), A.FullScan −393 KB.
+   -> Im Nachbau: ab dem 3. Scan unter dem Ziel ≤ 512 KB; Scan 1 und 2 bauen einmalige Strukturen auf. Kein wachsendes Leck sichtbar.
+2. SPIEL (gespeichert in selfcheck.scans, eigener Speicher von AHSentinel per GetAddOnMemoryUsage am Boden):
+   03.12. 05:34:08 eigener 298'378 KB (Lua gesamt am Boden 684'546) · 05:49:09 eigener 335'322 KB (728'181) -> +36'944 KB "AHSentinel",
+   Zeile: "· 1. Vollscan seit dem Laden" – d. h. 05:34 und 05:49 lagen in VERSCHIEDENEN Sitzungen (Neuladen dazwischen); verglichen wurde der
+   1. Scan einer neuen Sitzung mit einem Scan der alten. Der 1. Scan baut einmalig ~24 MB auf (Punkt 1) -> passt zu +36,9 MB (Verdacht, zu messen:
+   Rest = anderer Spielstand/andere Daten der neuen Sitzung).
+   Ebenso 02.12.: +81'153 KB beim "3. Vollscan seit dem Laden" (10:44), danach −35'897 KB (12:44) – schwankt, wächst nicht stetig.
+3. "bereinigt" (+26'474 KB, am Ende −5'706 KB, Lücke 81 ms): GENAU diese Zahlen stehen in der Speicherdatei als Eintrag vom 25.11. 12:05
+   (selfcheck "h", Beispielliste). Der Eintrag zu 03.12. 05:49 lautet "+36944 KB (AHSentinel; … ganzer Lua-Speicher aller Addons +43635 KB
+   (Auskunft) · Messung eigener Speicher 68 ms". -> Die gezeigte "bereinigt"-Zeile war ein ALTER Wert (25.11.), nicht die Messung von 05:49;
+   rec.own fehlte dort nicht. Wo genau die alte Zeile angezeigt wurde (TR-ALLES "nachgeholt"), Verdacht, zu messen – brauche die Chat-/Protokoll-
+   zeile mit Uhrzeit. Prüfliste VOLLSCAN-2X steht in der Datei auf "ok" (03.12. 05:50, von Hand).
+4. T459 im Spiel (+20'285 KB im 3. Scan): "bleibender Zuwachs" dort = ganzer Lua-Speicher (alle Addons) zwischen voller Bereinigung vor und nach
+   dem Scan – enthält andere Addons (Abonnenten der Schnittstelle). Im Nachbau (nur AHSentinel) Scan 3 +389 KB. Verdacht, zu messen: der Rest
+   kommt von anderen Addons oder vom Spiel.
+VORSCHLAG (nächste Version, nach Rückmeldung): (a) VOLLSCAN-2X/SK1-h vergleicht nur Scans DERSELBEN Sitzung (1. Scan nach dem Laden = Aufbau,
+  nicht bewertet, Zeile sagt das); (b) im Spiel: 3 Vollscans in EINER Sitzung, Prüfliste offen -> eigener Speicher je Scan (dank 0.65.524 nur dann
+  gemessen); (c) T459 nennt eigenen Zuwachs (GetAddOnMemoryUsage) getrennt vom ganzen Lua-Speicher.
