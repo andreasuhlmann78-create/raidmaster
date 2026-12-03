@@ -1326,3 +1326,10 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   Erwartet: (a) 502/503/504 bei "Baum anlegen" wie die Zeitgrenze behandeln: sofort einmal incremental versuchen (Log-Zeile wie bei 422);
   (b) Text stimmt nicht: "neuer Versuch bei der nächsten Änderung" – laut Code/Kopf ist es "spätestens nach N Min." -> Zeit nennen;
   (c) Test: make_tree(ganzer Baum) wirft 502 -> zweiter Aufruf mit base_tree, Lieferung gelingt; Gegenprobe 2.3.34 FAIL. Mit UP-UPD-NETZ in eine Version.
+>>> BELEG zu UP-FREMD-URLERR (Supervisor 03.12. 15:16, Messung am Laptop mit Erlaubnis): 15:11:12 Uploader 2.3.34 "Fremdpreise: Abruf nicht möglich
+  (URLError: ConnectionResetError [WinError 10054] …)". Gegenprobe im Browser DESSELBEN Laptops: api.ahledger.com/v1/pricetable/… und www.ahledger.com
+  -> "Failed to fetch" nach 120–180 ms (Verbindung zurückgesetzt), zur selben Zeit api.github.com OK 309 ms. Von der Prüf-Umgebung aus: beide AHledger-
+  Adressen HTTP 200 in 0,6–1,0 s. -> Die Gegenstelle (AHledger hinter Cloudflare/DigitalOcean) setzt Verbindungen aus DIESEM Netz zurück; kein Fehler
+  des Uploaders (auch nicht Python/Zertifikat). Verdacht, zu messen: dieselbe Ursache beim URLError am PC (anderes Netz) – Diagnose-Bat dort zeigt es.
+  Folge für den Code (NIEDRIG): bei Reset/10054 Meldung "AHledger lehnt Verbindungen aus diesem Netz ab – anderer Rechner liefert ggf." statt nur
+  URLError; der 1-Std.-Takt bleibt (keine Abruf-Häufung gegen AHledger).
