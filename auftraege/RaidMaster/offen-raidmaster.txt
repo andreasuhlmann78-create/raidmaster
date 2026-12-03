@@ -1398,3 +1398,12 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   keine Abruf-Häufung bei Fehlschlag. Python-Bordmittel (urllib/ssl/http.client) – keine neue Abhängigkeit ohne Grund.
   Tests: System-DNS liefert Sperradresse -> DoH-Weg, Zertifikat wird geprüft (falsches Zertifikat -> Abbruch, kein Abruf ohne Prüfung); DoH nicht erreichbar ->
   sauberer Fehler, kein zweiter Versuch in derselben Stunde; normaler DNS -> unverändert. Gegenprobe 2.3.35. Eigene Version, Bericht.
+>>> ABNAHME Uploader 2.3.36 (UP-FREMD-DOH + Text "Teilen eingeschaltet"; Prüfzweig Commit d3049bcc) – Supervisor 03.12. 16:55: ANGENOMMEN -> fast-forward
+  main auf d3049bcc, danach Bericht mit md5 der Zip auf main. Geprüft: VERSION 2.3.36; Zip md5 66bfcd80b85d2339ecd8a10b0764d5f2 = Bericht; fremd.py/uploader.py
+  in der Zip = Commit; Tests 289 bestanden + 27 Teilfälle; Code gelesen: DoH nur für api.ahledger.com, wrap_socket mit server_hostname = echter Name,
+  Kontext ohne CERT_REQUIRED/check_hostname wird verweigert (Z. 522); Test mit echtem TLS: falsches Zertifikat -> keine Anfrage beim Server; DoH zählt zum
+  selben Abruf-Versuch, keine Häufung. Teilen (2.3.35) unverändert.
+  Hinweis (NIEDRIG): der "echte Lauf aus der Cloud-Sitzung" war ein zusätzlicher AHledger-Abruf ausserhalb der Uploader – für Tests künftig die gespeicherte
+  Antwort/ETag nutzen oder im Bericht als Abruf zählen.
+  Im Feld zu belegen (Nutzer, Laptop im Swisscom-Netz): Zeile "Namensdienst des Netzes leitet AHledger um – über öffentlichen Namensdienst abgerufen",
+  danach "selbst geholt" und die Tabelle für alle geteilt.
