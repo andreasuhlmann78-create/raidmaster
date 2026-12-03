@@ -1,0 +1,34 @@
+AHSentinel 0.65.521 – AHS-SHAPE2 Nacharbeit zu 0.65.520 (Sicherung statt still löschen, Typ-Beleg, Test /reload) – umgesetzt, zur Prüfung
+Zeit 03:29 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel (Nachtschicht)
+
+a) SICHERUNG: A:SVBackup(db, Pfad, Original) -> db.svRepairBackup[Pfad] = { t, v (Original), ver, n (laufende Nummer) }; höchstens
+   A.SV_BACKUP_MAX = 50, älteste raus (Zeit, dann Nummer); gleicher Pfad überschreibt nie ("Pfad #n"). Genutzt von ShapeRepair (alle Fälle:
+   oberste Ebene, Ebene 2, feste Formen ahSize/windowSize/windowPos/deWindowPos, Behälter mit Namen) UND von RepairDB (bisher ebenfalls still:
+   marketData-Einträge/-Verlaufspunkte, chars/vendorCost/sniper.targets/lists.items/recipes ohne Tabelle, ledger.entries ohne Tabelle,
+   settings.lastSub). svRepairBackup selbst mit falschem Typ -> neu (gezählt). Protokoll SV-REPARATUR nennt "Originale gesichert in
+   svRepairBackup"; Behälter mit Namen nur als "chars.*" (Name nur in der eigenen SV, nie im Protokoll – s459 prüft das).
+b) TYP-BELEG – zwei Wege:
+   1. Statisch (Liste: berichte/AHSentinel/2026-12-03-0329-shape2-schreibstellen.txt): alle 336 Formfelder, je Feld jede Schreibstelle "<Empfänger>.<feld> =" in allen Addon-Dateien
+      (ohne Locale*/TestRoutine), Empfänger muss der Behälter sein (db./A.db./self.db./AHSentinelDB. oder lokale Variable aus ".<Behälter>").
+      153 Felder mit erkannten Schreibstellen; 3 scheinbare Konflikte, alle geprüft und falsch-positiv: deMergeQueue "#keep > 0 and keep or nil"
+      (Tabelle/nil), settings.moneyStyle "(…== "letters") and "icons" or "letters"" (Text), sniper.armed SniperTest.lua:1265 Mehrfachzuweisung
+      (", db.armed = {}, {}, {}, true" -> true). 115 Stellen mit Ausdruck statt festem Wert einzeln durchgesehen (Liste "?"): alle gleicher Typ
+      (u. a. Mehrfachzuweisungen core/kern/timing/selfcheck/pd7, Sync.lua lastReceived/received/lastScanTimeReceived = Zahlen, Merge.lua
+      "x = x or {}"). 183 Felder ohne erkannte Schreibstelle (Tabellen-Aufbau NewDB()/{ … } oder Zugriff über anders benannte Variable).
+      Sync/Import: Sync.lua schreibt nur sync.* (Zahlen/Tabellen, belegt), Merge.lua (Import fremder SV) nur "x = x or {}" bzw. Zähler auf
+      eigene Objekte; GoldSentinelMarkt/Sync/Test (gemeinsame Dateien) schreiben gsMarkt/gsSync/gsTest mit gleichen Typen (gsMarkt.v = VERSION 10).
+   2. Dynamisch, deckt auch die 183: SHAPE_CHECK=1 im ganzen Gesamtlauf – am Ende JEDES Szenarios (659 Läufe) A:ShapeRepair auf einer Kopie der
+      Datenbank; jede Abweichung würde "SHAPE-ABWEICHUNG" ausgeben. Ergebnis: 1 Meldung, genau die gewollte: s459_sv_backup_a (schreibt absichtlich 5 falsche Typen). Sonst 0.
+   -> Kein Feld mit zwei Typen gefunden; die Form bleibt wie in 0.65.520.
+c) TEST s459 (fest im Gesamtlauf, drei Läufe nacheinander wie /reload): a speichert 5 kaputte Werte (lastScanTime Text, sniper.interval Tabelle,
+   ledger.entries Zahl, Charakter-Eintrag Zahl, windowSize ohne h); b lädt -> alle 5 Standard bzw. entfernt UND Original in svRepairBackup (mit
+   Zeit/Version), Protokoll nennt die Sicherung, kein Name im Protokoll; c lädt erneut -> shapeRepaired 0, repairedDB 0, Sicherung unverändert 5.
+   s459_sv_backup_max: 60 Sicherungen -> 50, die 10 ältesten raus, gleicher Pfad überschreibt nicht. 0.65.521 alles PASS; Gegenprobe 0.65.520:
+   b FAIL 6, c FAIL 1, max abgebrochen (SVBackup fehlt).
+   Nachgeprüft mit 0.65.521: Einzelfelder Text 232/232 und leere Tabelle 232/232, oben/alle je Art 12/12, s272 28/28.
+SN-SCHUTZ: SN-Dateien + Seller unverändert (diff -rq gegen 0.65.520: nur AHAnalyzerPro.lua, toc, CHANGELOG); s345/s360/s366/s381/s388 gleich.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 659, FEHLGESCHLAGEN 0
+   addon_check: AHSentinel-0.65.521.zip: OK
+   md5 AHSentinel-0.65.521.zip: a8323476281cb33680d97a8cf3984719
+NÄCHSTES: Inventur, ~05:30 stand-aktuell.md für die Morgenübergabe (Supervisor 02:45).
