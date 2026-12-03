@@ -9949,3 +9949,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Test: kein Punkt offen -> keine Messung; Punkt offen -> Messung; Testroutine -> Messung; Gegenprobe 0.65.521.
 >>> SPIELTEST 8 SPEICHERDATEI (Nutzer 03.12. 06:13, PC, nach Ausloggen): AHSentinel.lua = 30,8 MB (01.12.: 32 MB) – kleiner trotz weiterer Scans; PD7
   "~28459 KB -> 9600 KB" wirkt. Markt-Sicherungen bleiben (Entscheid 02.12. 04:40). Kein Befund. Spieltest-Liste 0.66.0 damit abgearbeitet (Ergebnisse oben).
+>>> ABNAHME 0.65.522 (SN-T359, Freigabe Nutzer 04:45) – Supervisor 03.12. 06:22: ABGENOMMEN – innerhalb der Freigabe.
+  md5 b13f2b992aee6cad24dd5782c2ae5aea = Bericht. diff -rq gegen 0.65.521: nur UI_Sniper.lua, AHAnalyzerPro (Version), toc, CHANGELOG.
+  UI_Sniper.lua Zeile für Zeile gelesen: GENAU zwei Zahlen geändert (Spalte name 170 -> 114, qty/Stand 184 -> 240, Summe 354 gleich) + Kommentar; keine
+  Logik, kein Text. Sniper/Watcher/UI_Watcher/Buy/Seller cmp gleich. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.521 = 0.65.522 (md5 je Lauf gleich).
+  s460 (UI_REAL) 22/22, Gegenprobe 0.65.521 FAIL 4. Namen jetzt gekürzt mit vollem Namen im Tooltip – entspricht TB196-2 ("Namen voll im Tooltip").
+  Offener Regelverstoss im Bericht ehrlich gemeldet (erster FULL nicht allein) und durch neuen FULL allein 675/675 behoben – angenommen.
+  Im Spiel: Sniper-Ziele mit langem Namen (z. B. "Großer gleißender Splitter") – Name mit "…", Tooltip zeigt ihn ganz; Stand-Spalte vollständig.
