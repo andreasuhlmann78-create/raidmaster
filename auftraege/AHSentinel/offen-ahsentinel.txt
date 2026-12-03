@@ -10102,3 +10102,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   nachgetragen, nur gleiche Suche, danach "self.search ~= s"; Kauflogik unberührt – Freigabe 06:20. s474: 533 PASS 11/11, Gegenprobe 532 FAIL 1.
   Ausgabe 532 = 533 (diff 0): s10_buy_tab, s208, s73, s397, s469, s345, s381, s388. addon_check OK. BUY-QUAL2 erledigt.
   DepositIsEstimate: Einordnung "gewollt" angenommen, Kommentar in der nächsten AHAnalyzerPro-Version.
+>>> ABNAHME 0.65.534 (AHS-UI-ROT1 Rest, Wächter-Untertitel 440 -> 425, Freigabe Nutzer 16:03) – Supervisor 03.12. 17:45: ABGENOMMEN. md5 186b7f4b15a691e9a588e27ffce6bbfa
+  = Bericht. diff -rq gegen 0.65.533: UI_Watcher.lua, TestRoutine.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG; diff UI_Watcher.lua = GENAU Zeile 36
+  (440 -> 425 + Kommentar) – Freigabe eingehalten; Watcher/Sniper/UI_Sniper/Buy/Seller cmp gleich. s404 (UI_REAL=1) deDE 534 PASS "0 Befunde, 164 von 164",
+  frFR PASS; GEGENPROBE selbst gebaut (0.65.533 + TestRoutine 534): deDE FAIL "4 Befunde · überlappt 4 · Kaufen > Wächter" -> Prüfung greift, Zahl behebt es.
+  Ausgabe 533 = 534 (diff 0): s9_watcher, s9_watcher_filters, s53_de_watcher, s345, s388. addon_check OK. AHS-UI-ROT1 erledigt.

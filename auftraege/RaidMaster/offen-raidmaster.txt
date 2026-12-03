@@ -1407,3 +1407,7 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   Antwort/ETag nutzen oder im Bericht als Abruf zählen.
   Im Feld zu belegen (Nutzer, Laptop im Swisscom-Netz): Zeile "Namensdienst des Netzes leitet AHledger um – über öffentlichen Namensdienst abgerufen",
   danach "selbst geholt" und die Tabelle für alle geteilt.
+>>> BELEG im Feld 2.3.36 – UP-FREMD-DOH + UP-FREMD-TEIL wirken (Supervisor 03.12. 17:40, stand.json + Zweig ahledger im Daten-Repo): Rechner 1 (Offiziers-Rechner,
+  vorher 2.3.30, letzte Lieferung 30.11.) Update 2.3.30 -> 2.3.36 ok, Lieferung 17:05, fremd_status ok, weg = doh. Zweig "ahledger": geholt 17:05 von
+  Rechner-Nr. e39d, Stand der Tabelle 17:02, Kopf-Commit OHNE Vorgänger. -> DoH-Umweg und Teilen im echten Netz belegt; andere Rechner mit 2.3.36
+  übernehmen ab jetzt. Auch belegt: Selbst-Update direkt 2.3.30 -> 2.3.36.
