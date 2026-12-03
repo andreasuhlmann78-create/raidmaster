@@ -1,0 +1,31 @@
+AHSentinel 0.65.519 – M1 abgeschnittene Texte in allen 10 Sprachen (Nachtarbeit Supervisor 23:20) – umgesetzt, zur Prüfung
+Zeit 01:01 (03.12.) (Europe/Zurich).
+Projekt-Sitzung AHSentinel, 02./03.12.2026 (Nachtschicht)
+
+VORGEHEN (Nachbau UI_REAL = echte Textbreite, je Sprache deDE enUS enGB frFR esES esMX itIT ptBR ruRU koKR zhCN zhTW):
+  a) Teil ui der Testroutine (T750 UI-CLEAN1: alle Reiter/Unterreiter/Ansichten/13 Fenster, Klassisch+Modern, 100+130 %, 164 Ansichten) = s404.
+  b) Fusszeile Markt + Preisleiter (s412) und Markt-Fusszeile mit GROSSEN Beträgen (99 Vorschläge, 9999g, 99'999g von 999'999g, AH zu) = s454 NEU.
+  c) Fenster ausserhalb der T750-Liste (s456 NEU): Hilfe (alle 13 Seiten, Höhe nach Umbruch), Einkaufslisten, Heute tun, Post-Regeln, Unterstützen.
+FUNDE UND URSACHEN (0.65.518):
+  1. esES/esMX 32, ptBR 28 Befunde "veralteter/Platzhalter-Text todo" – FALSCH: UIA.TextIssue suchte "todo" klein geschrieben; auf Spanisch/
+     Portugiesisch heisst todo "alles" ("Todo", "Serie: todos con precio", "ao todo"). Behoben: nur "TODO" (gross) gilt als Platzhalter.
+  2. Befund-Texte im Bericht mitten im UTF-8-Zeichen gekürzt ("Capital necess" + halbes á) – :sub(1, 60) auf Bytes. Behoben: UIA.Cut (ganze Zeichen).
+  3. Hilfe-Fenster (580×390): Seite "start" deDE 21 Zeilen à 15 px = 315 px, Platz bis über "Alles klar" 298 px -> Text lief in den Knopf;
+     enUS/esES/itIT start und frFR sniper/start 300 px ebenso knapp drüber. Behoben: Fenster 440 hoch (348 px Platz). Zeilenhöhe/Zeichenbreite
+     sind Nachbau-Schätzung (13+2 px, 6,5 px je Zeichen) -> im Spiel ansehen (Verdacht: real etwas weniger Zeilen, Rand jetzt ≥ 2 Zeilen).
+  4. s412@koKR rot – Testfehler: Einheit "%d개" ohne Leerzeichen, Muster fand keine Einheit (zählte 0 Stufen). Produkt zeigt alle 4 Stufen.
+  5. ptBR Markt-Fusszeile "gekürzt (Tooltip)" (Text 661 px in 618/622 px): erlaubt – alle Zahlen sichtbar (s454: bis 549 px), Rest im Tooltip.
+  KEINE Funde in UI_Sniper/UI_Watcher (SN-SCHUTZ) ausser T359 (bekannt, Freigabe Nutzer offen).
+ERGEBNIS 0.65.519: s404 alle 12 Sprachen 0 Befunde; s412 alle 12 PASS; s454 alle 12 PASS (Zahlen bis höchstens 582 px itIT von 618 px);
+  s456 alle 12 PASS (Hilfe höchstens 315 px von 348 px), s455 PASS 8/8. s272 PASS 28/28.
+  Gegenprobe 0.65.518: s455 FAIL 2, s456 deDE/frFR FAIL 1, s404 esES/ptBR FAIL 1; s412 koKR (Testfehler) jetzt auf beiden PASS.
+  Alle diese Läufe sind fest im Gesamtlauf (run_all.sh, Schleife über die Sprachen).
+SN-SCHUTZ: Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller cmp gleich mit 0.65.518; s345/s360/s366/s381/s388 vorher = nachher.
+GEÄNDERT: TestRoutine.lua (UIA.TextIssue, UIA.Cut), UI_Main.lua (Hilfe 390 -> 440), Version/toc/CHANGELOG.
+   FULL=1 auf Kopie, ALLEIN: BESTANDEN 627, FEHLGESCHLAGEN 1 = s457_sv_kaputt (M2-Szenario für 0.65.520, noch NICHT in run_all; der FULL-
+     Vorlauf startet jedes Szenario einmal ohne Umgebung -> Standardfall "alle Felder Text" -> scheitert im Code 0.65.519 genau am M2-Fund
+     UI_Main.lua:3761 ahSize = Gegenprobe für 0.65.520). Alle übrigen 627 grün. Vorher: ein FULL 0.65.519 625/1 (s456 ohne UI_REAL im Vorlauf,
+     Test korrigiert), ein FULL durch Neustart des Rechners abgebrochen (347 grün bis dahin).
+   addon_check: AHSentinel-0.65.519.zip: OK
+   md5 AHSentinel-0.65.519.zip: ba480711f09fa02b49f1cb54ffb4f88b
+NÄCHSTES: M2 Robustheit SavedVariables, dann M3 Wachstum.

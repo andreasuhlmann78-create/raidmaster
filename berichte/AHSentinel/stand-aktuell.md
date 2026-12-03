@@ -1,13 +1,13 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 02.12.2026 22:43 · Version 0.65.518 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 03.12.2026 01:01 · Version 0.65.519 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtschicht bis 03.12. 06:15 (Wecker sleep 900, Repo alle 15 Min.).
-Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.518 (= /tmp/claude-0/ahs518).
+Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.519 (= /tmp/claude-0/ahs519).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
  (nur Discord; erwartet in /tmp/claude-0/rel/: AHSentinel-<V>.zip, notes.md, bericht.txt, stand.md).
 Nachbau:
 - FULL=1 nur auf Kopie und ALLEIN – 2× verletzt (01.12. 12:2x, 20:55): ALLE Einzeltests VOR dem FULL; während FULL NICHTS starten.
-  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.518: 578/578 (allein).
+  Nach jeder Test-Änderung FULL ganz neu (Supervisor 18:58). Letzter FULL 0.65.519: 627/628 (1 = M2-Szenario, s. Bericht) (allein).
 - Nach jedem Push: Release-Asset gegen Zip (diff -rq). Im Bericht IMMER md5 der Zip.
 - Messungen mit Spieldaten: /tmp/claude-0/simd2 (dbg_ahkalt TAB=…, dbg_pd7, dbg_pd7bild, dbg_fc_eval; UI_REAL=1 SV_FILE=/tmp/claude-0/lap1204/AHSentinel.lua;
   NOW=1796123031 setzen; PROF_MEM=1 = Speicher-Sprünge > 1,5 MB je OnUpdate/Timer).
@@ -15,15 +15,16 @@ Nachbau:
 
 ## Gerade in Arbeit
 - NACHTSCHICHT bis 03.12. 06:15 (Entscheid Nutzer 17:47/17:51), Wecker sleep 900. CF bleibt 0.65.486.
-- Abgenommen (Code) bis 0.65.517 (22:15). 0.65.514 = N3 Schalter Messung eigener Speicher (/ahs speichermessung, Standard immer; s450).
+- Abgenommen (Code) bis 0.65.518 (22:55). Nachtarbeit Supervisor 23:20: M1 abgeschnittene Texte (0.65.519), M2 SV-Robustheit, M3 Wachstum; Inventur ~03:00. 0.65.514 = N3 Schalter Messung eigener Speicher (/ahs speichermessung, Standard immer; s450).
 - N1 Ruckel-Sweep: Bericht 19:09 (Supervisor 19:20 einverstanden; Versuch Reiter-Klick geteilt zurückgenommen). REITER-KALT freigegeben.
+- 0.65.519 = M1: UIA "todo" nur gross, UIA.Cut, Hilfe 440 hoch; Tests s454/s455/s456 + alle 12 Sprachen im FULL.
 - 0.65.518 = Detailtexte TR über L (s452); Rest deutsch: Watcher ownWhat (SN-SCHUTZ), Vollscan-Schrittnamen (technisch).
 - 0.65.517 = TR-Zusammenfassung „alles“ über L (enUS englisch; T333 über L). (s453)
 - 0.65.516 = Testroutine sprachneutral (17 Prüfungen, GainWord; s42_testroutine_auto@enUS im FULL). N2 Bericht 20:22; T359 wartet auf Freigabe Nutzer.
 - 0.65.515 veröffentlicht: UI:NoteKalt (Protokoll REITER-KALT beim ersten Bau je Reiter; UI.rowsMade; Diag KEEP), s451 PASS, Gegenprobe 514 FAIL 4.
 
 ## Nächste Schritte (Reihenfolge)
-1. Abnahme 0.65.516/517 abwarten (nicht untätig): weitere echte enUS-Abweichungen im Nachbau suchen (s399-Art), Masterplan-Punkte.
+1. M2 SavedVariables-Robustheit (alte Stände, kaputte Felder, leere SV), dann M3 Wachstum (Daten ×2).
 2. Inventur ~22:30. Sniper-Punkte nur mit Freigabe Nutzer.
 
 ## Offen beim Nutzer
