@@ -22,7 +22,7 @@ URSACHE/PLAN: Keine Stelle im Code, deren Rechenzeit je Bild über 8 ms (Reiter 
   Was mit den Daten wächst, ist (a) Speicher und (b) Gesamtarbeit (mehr Bilder). Plan: (a) im Spiel die Zeilen LANGSAM (Spalte gc) und REITER-KALT
   bei grossem Bestand beobachten; zeigt sich Speicherbereinigung > 8 ms, ist der Hebel weniger Speicher (Verlauf älter als 30 Tage verdichten –
   nur mit Entscheid, betrifft Daten) – kein Bau ohne Messung im Spiel. (b) unkritisch (geteilt).
-INVENTUR (03.12. ~02:45): Nachtarbeit M1 (0.65.519, abgenommen 01:35), M2 (0.65.520, FULL 654/654, zur Prüfung), M3 (dieser Bericht).
+INVENTUR (03.12. 02:33): Nachtarbeit M1 (0.65.519, abgenommen 01:35), M2 (0.65.520, FULL 654/654, zur Prüfung), M3 (dieser Bericht).
   Offen ohne Spiel/Freigabe: T359 und Sniper-Punkte (SN-SCHUTZ, Nutzer), Spieltests der Abnahme-Runde 0.66.0, Hilfe-Höhe ansehen (0.65.519).
   Neu im Repo nach dem FULL 0.65.520: nur dbg_m3_wachstum (ohne SV_FILE sofort bestanden) + tools/sv_verdoppeln.lua.
   Hinweis: der Rechner der Sitzung wurde heute Nacht 2× neu gestartet (00:3x, 01:3x) – je ein FULL bzw. eine Fuzz-Reihe abgebrochen und neu

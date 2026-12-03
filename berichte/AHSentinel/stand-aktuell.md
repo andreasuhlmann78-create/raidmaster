@@ -1,6 +1,6 @@
 # Stand AHSentinel (Projekt-Sitzung)
 
-## Stand 03.12.2026 02:23 · Version 0.65.520 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
+## Stand 03.12.2026 02:35 · Version 0.65.520 (Discord); Referenz SN-SCHUTZ 0.65.476; CurseForge 0.65.486 (Datei-ID 9951412)
 Nachtschicht bis 03.12. 06:15 (Wecker sleep 900, Repo alle 15 Min.).
 Repos: ahanalyzerpro (Code + tests/), raidmaster (announce/, berichte/AHSentinel/), goldsentinel-daten (nur lesen). Arbeitskopie = 0.65.520 (= /tmp/claude-0/ahs520).
 Veröffentlichen: SRC=<getestete Kopie> /tmp/claude-0/bin/pub.sh <neu> <alt> "<Text>" "<Berichtsdatei>"
@@ -25,7 +25,7 @@ Nachbau:
 - 0.65.515 veröffentlicht: UI:NoteKalt (Protokoll REITER-KALT beim ersten Bau je Reiter; UI.rowsMade; Diag KEEP), s451 PASS, Gegenprobe 514 FAIL 4.
 
 ## Nächste Schritte (Reihenfolge)
-1. M3 Wachstum: lap1204 verdoppeln (double.lua im Scratchpad), Laden/Vollscan-Nachlauf/Reiter kalt/Tooltip messen. Achtung: 2 Neustarts des Rechners heute Nacht (Speicher?) – schwere Läufe einzeln.
+1. M3 gemessen (Bericht 0233, kein Code): Schritte < 3 ms auch mit ×2, Speicher ×2,5, Klick-Spitzen im Nachbau = Speicherbereinigung (Verdacht, im Spiel messen). Warte auf nächsten Punkt des Supervisors; Repo alle 15 Min. (send_later).
 2. Inventur ~22:30. Sniper-Punkte nur mit Freigabe Nutzer.
 
 ## Offen beim Nutzer
