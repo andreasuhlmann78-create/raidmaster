@@ -911,6 +911,12 @@ Zyklen ab mehreren Monaten); vorher "vorläufig" markiert. Quellen: privater Ver
 - Wettbewerb: Unterbieten, Neu-Einstellen, Anzahl Verkäufer, Lockangebote.
 - Margen und Flip-Chancen mit Risiko (Schwankung, Umschlag), Saison-/Patch-Sprünge.
 Grenzen bleiben: eigener Scan Hauptquelle; Kauf/Sniper/Wächter/Einstellen nie allein aus AHledger; Belege vor Regeln (Abschnitt 0).
+STRATEGIEN AUS DEN MUSTERN (Nutzer 03.12.2026 20:21, Beispiel "am Morgen kaufen, am Abend verkaufen"): Aus den belegten Mustern (Tagesgang,
+Wochengang, Zyklen, Aktivität) werden Strategien abgeleitet. Pflicht vor jeder Empfehlung: RÜCKTEST am eigenen Verlauf ("hätte es sich in den
+letzten N Tagen gelohnt?") NACH allen Kosten (AH-Anteil 5 %, Einzahlung je Laufzeit, nicht verkaufte Rückläufer, Kapitalbindung, Menge, die sich zu
+diesem Preis wirklich verkauft – nicht nur der Durchschnittspreis), Trefferquote und schlechtester Fall genannt. Erst dann als Vorschlag im Spiel
+(Heute tun / Empfehlungen), mit Begründung und Unsicherheit. Kaufen/Einstellen bleibt beim Spieler bzw. den bestehenden, geprüften Wegen.
+
 IDEE DES NUTZERS (03.12.2026 20:18): Aus den Marktdaten ableiten, wie viele Spieler aktiv sind, und Wachstum/Schwund erkennen – und nutzen.
 Kennzahl AKTIVITÄTSINDEX (Messauftrag, als Hinweis, nicht als Zählung von Spielern): je Stunde Zahl der Auktionen gesamt, neu eingestellte
 Auktionen, verschwundene/verkaufte Menge, Zahl verschiedener Verkäufer (nur falls im eigenen Scan vorhanden – nie Namen speichern/ausgeben, nur die
