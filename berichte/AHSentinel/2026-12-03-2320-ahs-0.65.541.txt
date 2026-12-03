@@ -1,0 +1,39 @@
+AHSentinel 0.65.541 – FREMD-MAX B5 Scan-Plausibilität (Plan 19:55 Punkt 3, angenommen 20:12) + Anzeige minBuyout nur ≤ 3 × Ø7 (Vorschlag Bericht 538,
+angenommen Supervisor 03.12. 22:05) – umgesetzt, zur Prüfung
+Zeit 23:20 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+1. ANZEIGE minBuyout (Fremd.lua F:ShownPrice, nur Tooltip-Zeile "AHledger" rechts – einzige Stelle, die minBuyout zeigt, grep)
+  - minBuyout > F.PLAUSI_MB (3) × Ø7 (ohne Ø7: Median) -> rechts "Ø7 X", in der Zeile darunter vorn "Angebot unplausibel"; sonst minBuyout wie bisher.
+  - Rechnungen unverändert (F:MarketPrice nimmt med7/median, nie minBuyout). Beispiel 13758: 914c bei Ø7 37c -> "Ø7 37c · Angebot unplausibel".
+
+2. SCAN-PLAUSIBILITÄT (Vollscan.lua VS:PlausiFremd, am Ende von VS:Finish nach dem Austausch der Sätze, in pcall)
+  - Nur mit gültiger AHledger-Tabelle ≤ 24 Std. (F.ALT_S, FREMD2) und Spalte menge. Waren mit AHledger-Menge ≥ 100 Stück (PLAUSI_MENGE);
+    Summe eigene Menge (set.qty = ganze Menge ohne Lockangebote, DigestC) gegen Summe AHledger-Menge. Mindestens 20 Waren (PLAUSI_N).
+  - IMMER Protokollzeile VOLLSCAN "Plausibilität AHledger (vor X): eigene Menge E von A = R % über n Waren ab 100 Stück" (Messung);
+    unter PLAUSI_MIN (0,5) zusätzlich "– UNTER DER SCHWELLE" und eine Chat-Zeile "Vollscan vielleicht unvollständig: nur R % … Werte mit Vorsicht ansehen."
+  - Ändert NICHTS (Entscheid 19:39: keine Bremse): Scan wird übernommen wie bisher (s481 d belegt). Nur ungültiger Scan (bestehende Regel PD5a) bleibt
+    unübernommen.
+  - SCHWELLE 0,5 VORLÄUFIG (Verdacht, zu messen): AHledger zählt zu einem anderen Zeitpunkt (bis 24 Std. früher); Stichprobe 13758 hatte eigen 3'833 >
+    AHledger 2'637. Bitte (Supervisor/RaidMaster): aus dem Daten-Repo die Verteilung "eigene Menge ÷ AHledger-Menge über Waren ≥ 100 Stück" je Vollscan
+    messen – die Protokollzeilen liefern es ab jetzt auch aus dem Spiel. Danach Schwelle festlegen (z. B. 5 %-Quantil der normalen Scans).
+  - Leistung: Schleife über die AHledger-Tabelle mit A:Pause je 500 Einträge; gemessen 8'000 Waren: 16 Pausen, längster Abschnitt 0,12–0,14 ms (≤ 8 ms).
+
+3. LOCALES: 3 neue Schlüssel in allen 10 Locale-Dateien (+ esMX). Platzhalter-Reihenfolge je Sprache maschinell geprüft (Lua kennt kein %1$):
+  koKR/zhCN/zhTW hatten im Entwurf %s vor %d -> umgestellt, sonst wäre string.format mit "2 Std." für %d abgebrochen (vor dem Test gefunden).
+
+4. TESTS
+  s481_fremd_plausi (neu, 21 Prüfungen): a) ShownPrice 914/37 -> 37 gekennzeichnet, Grenze 111 bleibt / 112 -> Ø7, ohne Ø7 Median, ohne Bezug minBuyout,
+  Tooltip zeigt Ø7 + Kennzeichen; b) feste Zahlen 30 Waren × 200: voll 100 % ohne Hinweis, Teil 30 % -> Protokoll "UNTER DER SCHWELLE" + Chat-Hinweis,
+  Ware unter 100 Stück zählt nicht; c) Tabelle 30 Std. alt / 19 Waren / keine Tabelle -> keine Prüfung; d) echter Vollscan (VS:Start) mit Tabelle:
+  Protokollzeile aus dem Scan selbst (108 Waren), Scan trotzdem übernommen (VS.cmp.qty); e) Rechenzeit 8'000 Waren in Portionen.
+  Beim Bau im Test selbst gefunden und behoben: (1) Protokoll ist "neueste vorn" (Diag.lua:76) – Helfer las den ältesten Eintrag; (2) T.scan läuft nicht
+  über VS – Teil d) bestand zuerst nur scheinbar mit der Zeile aus Teil b); jetzt Protokoll vorher geleert, VS:Start, Zeile aus dem Scan belegt.
+  Sprachen deDE, enUS, frFR, koKR, zhCN, zhTW, ruRU (UI_REAL): PASS. Gegenprobe auf 0.65.540: FAIL ("ShownPrice/PlausiFremd fehlt").
+  Alle Szenarien mit AHledger-Tabelle + s475 (Vollscan-Ende): s393, s401, s422, s423, s475, s478, s479, s480 auf 541 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 736 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'700 s · funktion 349 s mit 2 Arbeitern · zeit 1'349 s allein · Einheiten ohne Ausgabe 0).
+  Während des FULL keine anderen Lua-Läufe.
+
+md5 Zip: e6f0e169a45bdf16f7bc9b909462de84 (113 Dateien), addon_check: OK
+Abnahme 540 (23:10) gelesen.
+NÄCHSTE: Kennzeilen @zeit/@funktion für par_plan (angenommen 22:40); FREMD-MAX B4, B3/B12, B9, B8; F2 wartet auf 04.12.
