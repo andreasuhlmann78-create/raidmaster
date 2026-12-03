@@ -1264,3 +1264,8 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     Bitte: (a) e.reason im Fenster (Befund 05:30), (b) Fremdpreise-Diagnose-Befehl/Bat, der einmal abruft und Grund + Python-Version + ssl.OPENSSL_VERSION +
     certifi ja/nein ausgibt, (c) Behebung je nach Grund (z. B. Zertifikate aus dem Windows-Speicher bzw. certifi – kein Abschalten der Prüfung!).
     Solange das nicht geht, bekommt der Nutzer am PC keine AHledger-Preise (AHS-GEHIRN-LEDGER arbeitet im Nachbau).
+    BELEG aus dem Daten-Repo (stand.json, gelesen 03.12. 06:45; Rechnernamen hier bewusst nicht genannt): Feld "fremd" (Stufe-A-Statistik) gibt es NUR vom
+    Laptop des Nutzers (Uploader 2.3.31, AHledger-Stand 02.12. 12:56, 7057 Items, 6931 von 7045 innerhalb 10 %). KEIN "fremd" von: PC des Nutzers (2.3.32,
+    URLError), Offizier-Rechner mit 2.3.31 (letzte Lieferung 02.12. 20:42) und Offizier-Rechner mit 2.3.30 (letzte Lieferung 30.11. 17:53 – noch ohne UP-FREMD1,
+    kein Selbst-Update seither?). -> Bei zwei von drei Rechnern mit UP-FREMD1 kommt nichts an. Bitte je Rechner Grund belegen (Schalter aus? URLError?
+    Abruf nie gelaufen?) und den 2.3.30-Rechner (Selbst-Update hängt?) mit prüfen.
