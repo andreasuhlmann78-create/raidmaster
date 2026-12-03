@@ -1,0 +1,90 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update», Lauf 03.12.2026 07:21 (MEZ)
+Geplante Version: 0.9.103 (höchste veröffentlichte: 0.9.102 – GitHub-Release v0.9.102,
+announce/professionsentinel__professionsentinel-0.9.102.md; 0.9.103 ist nirgends veröffentlicht)
+Branch: entwurf-2026-12-03 im ProfessionSentinel-Repo, Commit e5a47c5 (Basis main 90d1d13 = 0.9.102)
+NICHT auf main, kein Release, nichts in announce/ oder download/ (Vorrang-Regel, Entscheid 14.11. 08:55).
+ERSETZT den Entwurf entwurf-2026-12-01 (Commit 4115bd8, ebenfalls 0.9.103): gleicher Retail-Inhalt (byte-gleich bis auf
+Kopfzeile/Build), dazu die Forever-Änderung unten und neuere QuestieDB. Bitte nur EINEN der beiden Branches zusammenführen –
+empfohlen entwurf-2026-12-03.
+ACHTUNG Versionsnummer: Erscheint vor dem Zusammenführen eine 0.9.103 der ProfessionSentinel-Sitzung, muss dieser Entwurf eine
+Nummer höher (nur TOC x4, Core.lua ns.VERSION, CHANGELOG-Überschriften EN/DE).
+
+1. Datenstand dieses Laufs
+- Clients: Forever 1.60.1.71139 (unverändert), Era 1.15.9.70576 (unverändert), Retail 12.1.7.71263 (main: 12.1.5.70961;
+  Entwurf 01.12.: 12.1.7.71138)
+- QuestieDB: e185058 vom 02.12.2026 (main: 498734b vom 25.11.)
+- report.md (nur Forever): "No changes since the last run." CHANGES=0. Client-Rezepte Forever 2495.
+- Rezepte: Forever 2316, Era 1267 (unverändert), Retail 10173 (main 10172, +1)
+- git diff gegen main: Data_Era.lua nur Kopfzeilen; Data_Forever.lua Kopfzeilen + 8 Zeilen in ns.Items; Data_Retail.lua
+  Kopfzeilen + 3 geänderte Zeilen + 1 neue Zeile. Deshalb trotz CHANGES=0 ein Entwurf.
+- Download-Kontrolle (wegen Befund vom 02.12.): alle 62 CSV-Dateien vollständig geparst, 0 Zeilen mit falscher Spaltenzahl;
+  wow_ItemSparse_deDE.csv und _enUS.csv je 176744 Zeilen (53,5 / 52,3 MB). bp= in Data_Retail.lua: 4244 (= main 4244).
+
+2. Inhalt
+Retail (gleich wie Entwurf 01.12.):
+- NEUES REZEPT: Forschungstafel der Arkanistin (Arcanist's Research Board, Spell 1317428, Inschriftenkunde, Kategorie
+  Hausdekoration), erlernbar 65, gelb/grün/grau 85/92/100.
+- Geänderte Stufen (3, Hausdekoration):
+  - Alchemistenflasche der Arakkoa (1273064): erlernbar 40 -> 50, gelb/grün/grau 60/67/75 -> 70/72/75
+  - Alchemistengemisch der Arakkoa (1273070): erlernbar 40 -> 50, gelb/grün/grau 60/67/75 -> 70/72/75
+  - Anima-betriebener Amboss (1315292): erlernbar 65 -> 75, gelb/grün/grau 85/92/100 -> 95/97/100
+- Interface-Nummer 120105 -> 120107 (ProfessionSentinel_Mainline.toc und ProfessionSentinel.toc, erste Zahl). Abgeleitet nach
+  dem Schema 12.1.5 -> 120105 – Verdacht, im Retail-Client zu bestätigen.
+WoW Forever (NEU gegenüber dem Entwurf 01.12.):
+- 8 Material-Items in ns.Items: Spalte 5 "farmbar" 1 -> 0 (werden damit mit Händlerpreis statt AH-Preis bewertet):
+  1179 Eiskalte Milch, 1205 Melonensaft, 1645 Mondbeerensaft, 3372 Verbleite Phiole, 4400 Schwerer Griff,
+  4536 Glänzender roter Apfel, 6530 Nachtkriecher, 8766 Trichterwindentau.
+- Ursache belegt: QuestieDB-Commit f69ba9a "Add Shen'dralas townfolk data" setzt in src/corrections/Forever/foreverItemFixes.lua
+  für diese Händlerwaren npcDrops = {} und objectDrops = {} ("-- only show vendors") und vendors_add = {255701}.
+  questie_wowf.json zeigt jetzt z. B. 1179 = [164 Händler, 0 Mob-Drops, 0 Objekt-Drops]. Era unverändert (dort weiter Drops).
+  Händlerpreise (Spalte 4) unverändert.
+- Neue Rezepte / Quellen / Händler / Drops / Lehrer / geänderte Stufen: 0 (Forever und Era).
+Nicht geändert: README.md "## Features (0.9.68)" – steht nicht auf der Vorversion 0.9.102, darum wie in den früheren Entwürfen
+belassen (Entscheid beim Supervisor).
+
+3. Prüfungen
+3a) Lua 5.1 (lupa.luajit21, loadstring, ns.RecipeRows): Forever 2316, Era 1267, Retail 10173 Rezepte, kein Einbruch;
+    0 Zeilen gelb > grün oder grün > grau (Spalten 8/9/10); ns.Trainers[165] Forever 31, Era 30; ns.Crates Forever 30. OK
+3b) python3 -I tests/run_smoketest.py: Exit 0 vor und nach dem Versionswechsel. Mock-Testroutine (beide Läufe gleich und gleich
+    wie 01./02.12.): forever OK 237 · FEHLER 29 · übersprungen 23, era OK 224 · FEHLER 26 · übersprungen 44,
+    retail OK 220 · FEHLER 26 · übersprungen 49 (bekannte Liste, keine NEUEN FEHLER); alle Marker (SELFTEST, SELFTEST2, DEV LOCK,
+    GOAL ASK, PLAN, NEW070, AUTOTEST, TODAY, FAVOR) OK, check_actions OK.
+3c) python3 -I tests/run_offline.py ProfessionSentinel: Exit 0 vor und nach dem Versionswechsel. Mit 0.9.103:
+    forever 267/298 · 0 Fehler, era 248/298 · 0 Fehler, retail 245/298 · 0 Fehler (vor dem Wechsel retail 244 – eine Prüfung mehr
+    bestanden, Verdacht: Interface-Nummer passt jetzt zum Retail-Build).
+
+4. CHANGELOG (im Branch)
+EN:
+## 0.9.103
+- Retail: recipe data updated to client 12.1.7 – new housing recipe "Arcanist's Research Board" (Inscription)
+- Retail: skill levels of three housing recipes corrected (Arakkoan Alchemist's Bottle and Concoction, Anima-Powered Anvil)
+- Retail: interface number 120107 (patch 12.1.7)
+- WoW Forever: eight vendor goods (e.g. Ice Cold Milk, Leaded Vial, Heavy Stock, Nightcrawlers) are no longer counted as farmable – the data source now lists them as vendor-only; they are valued at the vendor price
+- Data sources (QuestieDB) as of 2 Dec 2026; recipes for WoW Forever and Classic Era unchanged
+DE:
+## 0.9.103
+- Retail: Rezeptdaten auf Client 12.1.7 – neues Wohnraum-Rezept „Forschungstafel der Arkanistin“ (Inschriftenkunde)
+- Retail: Fertigkeitsstufen von drei Wohnraum-Rezepten korrigiert (Alchemistenflasche und Alchemistengemisch der Arakkoa, Anima-betriebener Amboss)
+- Retail: Interface-Nummer 120107 (Patch 12.1.7)
+- WoW Forever: acht Händlerwaren (z. B. Eiskalte Milch, Verbleite Phiole, Schwerer Griff, Nachtkriecher) gelten nicht mehr als farmbar – die Datenquelle führt sie jetzt nur beim Händler; sie werden mit dem Händlerpreis bewertet
+- Datenquellen (QuestieDB) vom 02.12.2026; Rezepte für WoW Forever und Classic Era unverändert
+
+5. Vorbereiteter Discord-Beitrag
+📦 **ProfessionSentinel 0.9.103** – Rezeptdaten aktualisiert 📚
+
+• **Retail:** Daten auf Patch 12.1.7 – neues Wohnraum-Rezept „Forschungstafel der Arkanistin“ (Inschriftenkunde).
+• **Retail:** Fertigkeitsstufen von drei Wohnraum-Rezepten korrigiert (Alchemistenflasche und Alchemistengemisch der Arakkoa, Anima-betriebener Amboss).
+• **Retail:** Interface-Nummer 120107 – das Addon gilt im neuen Patch nicht mehr als veraltet.
+• **WoW Forever:** Acht Händlerwaren (z. B. Eiskalte Milch, Verbleite Phiole, Nachtkriecher) werden jetzt mit dem Händlerpreis bewertet statt als Farmware.
+• **Datenquellen** vom 02.12.2026; Rezepte für WoW Forever und Classic Era unverändert.
+
+**Installation:** ZIP unten herunterladen, entpacken und den Ordner **ProfessionSentinel** in `Interface/AddOns` ersetzen. Deine Einstellungen bleiben erhalten.
+
+6. Datenstand-Absatz (python3 -I pipeline/datenstand.py ~/ps-work/library.json 0.9.103)
+**📊 Datenstand**
+Stand: Client-Build 1.60.1.71139 · Quellen vom 02.12.2026 · Addon-Version 0.9.103
+**2316 Rezepte**, davon **1059 neu in WoW Forever**:
+Lederverarbeitung 549 · Schmiedekunst 469 · Schneiderei 438 · Ingenieurskunst 253 · Verzauberkunst 234 · Alchimie 185 · Kochkunst 128 · Erste Hilfe 32 · Bergbau 18 · Überlebenskunst 1 · Angeln 3 · Kräuterkunde 3 · Kürschnerei 3
+Quellen: 800 Rezepte vom Händler · 531 als Drop/Weltdrop · 76 aus Quests · 438 vom Lehrer · bei **479** ist die Quelle noch nicht erfasst (meist neue Forever-Rezepte)
