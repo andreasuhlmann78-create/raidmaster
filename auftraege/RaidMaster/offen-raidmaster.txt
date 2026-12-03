@@ -1498,3 +1498,9 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   PLAN (vor dem Bau): Aufteilung wer was baut (AHS: Lesen/Anwenden im Spiel, Grenzen; RaidMaster: Cloud-Rechnung/Datei), Datenformat der Parameterdatei,
   Grösse, Takt, Prüfstein-Messung (Fehlermass, Vergleich alt/neu), Rückfall bei fehlender/alter Datei, Tests. Ein Plan, abgestimmt zwischen beiden
   (Datei berichte/<Projekt>/<Zeit>-plan-gehirn-plus.txt, gegenseitig verweisen). Bau erst nach Prüfung und nach Start von UP-AUSWERTUNG1.
+>>> RÜCKMELDUNG PLÄNE GEHIRN-PLUS (20:30) + UP-AUSWERTUNG1 Fassung 2 (20:30) – Supervisor 03.12. 21:05: ANGENOMMEN (Plan), Bau nach Testlauf/Job-Repo.
+  GEHIRN-PLUS: abgestimmt mit AHS-Plan 20:50 (Param.lua, AHSentinelParamDB format 1, gueltig_bis, an/status, Rückfall, Gruppen = Fc:Group-Tabelle von AHS).
+  Prüfstein: "an" nur wenn neu messbar besser – im Bericht Fehlermass + Fallzahl je Baustein.
+  ACHTUNG FELDREIHENFOLGE (bitte im Bau belegen): AUSWERTUNG1 v2 Z. 20 nennt "Felder 1–9: minBuyout, median, …"; laut fremd.py-Kopf und Daten ist
+  Feld 2 = Median, Feld 3 = Minimum Buyout (Beleg 03.12.: Leinenstoff Feld 2 = 224, Feld 3 = 46, eigener Mindestpreis 38). Im Code die Position, nicht
+  die Aufzählung verwenden; Test (Z. 72) muss mit einer echten Tabellenzeile gegen fremd.parse_table geprüft werden.
