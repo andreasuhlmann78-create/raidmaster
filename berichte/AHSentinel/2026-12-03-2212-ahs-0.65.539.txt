@@ -1,0 +1,49 @@
+AHSentinel 0.65.539 – AHS-FREMD-TREND / FREMD-MAX B1+B7 (Entscheid Nutzer 03.12. 19:39 "Trends: ja"; Plan 19:55 Schritt 2, angenommen 20:12) –
+umgesetzt, zur Prüfung. Dazu: Aufräumen 2 unbenutzte Locale-Schlüssel (aus 538) und PAR=2 als Standard in run_par.sh (Abnahme 537, Supervisor 21:35).
+Zeit 22:12 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (nur Anzeige – keine Rechnung, kein Kauf-/Einstell-Weg liest den Trend)
+  - Fremd.lua F:Trend(itemID[, cur]) -> { med7, med30, d730 = med7/med30 − 1, richtung (ab ±5 % steigend/fallend, sonst gleichbleibend),
+      cur (eigener Preis aus A:GetCurrent, NUR wenn der eigene Scan ≤ 6 Std. alt ist = F.EIGEN_FRISCH_S; eigener Scan bleibt Hauptquelle),
+      vs7/vs30 = cur/med − 1, lage = (cur − tief30)/(hoch30 − tief30) wenn dazwischen, sonst unter/ueber (Ausreisser), alter }.
+    nil bei: keiner gültigen Tabelle, Item fehlt, med7/med30 fehlt, Daten älter als 24 Std. (FREMD2: alt -> in keiner Rechnung). Kein Verlauf im Addon.
+  - F:TrendText: "Ø7 X · Ø30 Y, fallend · jetzt −20 % zu Ø7 · Lage 20 %" (unter Tief grün, über Hoch orange). Prozente symmetrisch gerundet (F.Pct).
+  - Tooltip (B7): eine Zeile "Trend: …" im grauen AHledger-Block, direkt unter der Zeile mit "Stand vor X" (Alter sichtbar), über der vollen Nennung.
+  - Markt-Details (B1): ohne eigenen Verlauf (GetTrend 7/30 Tage nil) Kurzform in der Trend-Zeile "Trend (AHledger, vor X): fallend · Lage 20 %",
+    gemessen (fits): passt es nicht, ohne Lage/Ausreisser. KEINE zusätzliche Zeile (ersetzt nur die eigene Trend-Zeile, wenn diese fehlt).
+    Mit eigenem Verlauf bleibt die eigene Zeile; AHledger-Trend dann nur im Tooltip des Bereichs (ganzer Text + volle Nennung + Alter).
+  - Locales: 10 neue Schlüssel in allen 10 Locale-Dateien (+ esMX). Richtungswörter bewusst kurz ("fallend", fr "en baisse", es "a la baja"):
+    "Tendance (…) : tendance en baisse" war in frFR/esES/esMX 286–297 px in 284 px (gemessen, s479 h).
+  - Aufräumen: die zwei seit 538 unbenutzten Schlüssel mit "(Prices from AHledger, ahledger.com)" in allen Locale-Dateien entfernt (20 Zeilen); kein Code,
+    kein Test nutzt sie (grep).
+
+2. TESTS
+  s479_fremd_trend (neu, 26 Prüfungen, 12 Sprachen mit UI_REAL): a) feste Zahlen aus dem Plan (cur 80, med7 100, med30 120, tief30 60, hoch30 160):
+  Lage 0,20 · vs7 −0,20 · vs30 −0,333 (Text −33 %) · fallend – exakt; b) Ausreisser 50/200, Ränder 60 -> 0 %, 160 -> 100 %; c) Richtung +4 % gleich,
+  +5 % steigend, −5 % fallend; d) 30 Std. alt -> nil + keine Tooltip-Zeile, ohne med7/med30 -> nil; e) ohne eigenen Preis nur Ø7/Ø30 + Tendenz,
+  eigener Preis 1 Min. alt -> Lage 20 %; f) Item-Tooltip-Zeile + Alter im Block; g) Markt-Details Kurzform mit Alter + Tooltip ganz + Nennung;
+  g2) schlimmster Fall 23 Std. + Ausreisser sichtbar; h) echte Breite 12 Sprachen; i) mit eigenem Verlauf keine AHledger-Zeile; j) statisch: Sniper,
+  UI_Sniper, Watcher, UI_Watcher, Buy, UI_Buy, Seller, UI_Sell, Kern, Ledger lesen F:Trend nicht; k) Rechenzeit Trend+Text 0,011–0,016 ms je Aufruf
+  (Mittel aus 2000, Grenze 0,2 ms).  Ergebnis: 12/12 Sprachen PASS. Gegenprobe auf 0.65.538: FAIL ("F:Trend fehlt").
+  Gefunden und behoben beim Bau: Rundung negativer Prozente (−20 % wurde −21 % durch floor(x − 0,5) bei Gleitkomma −20,000…04) -> Betrag runden.
+  Alle Szenarien mit AHledger-Tabelle (grep AHSentinelFremdDB): s393, s401, s422, s423, s478, s479 auf 539 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 734 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'926 s · funktion 331 s mit 2 Arbeitern · zeit 1'591 s allein · Einheiten ohne Ausgabe 0;
+  s479 läuft in der Gruppe zeit wegen os.clock). Während des FULL keine anderen Lua-Läufe (nur Textarbeit).
+
+3. PAR=2 STANDARD (Supervisor 21:35): run_par.sh PAR="${PAR:-2}" mit Kommentar (Begründung: Gruppe funktion misst keine Zeit, Gruppe zeit läuft
+  danach allein). Commit eff3bf9. Der FULL dieser Version lief schon ohne PAR-Angabe (= 2).
+  Vorschlag (NIEDRIG, wie gewünscht): Zeit-Szenarien sauber auszeichnen statt per grep raten – je Szenario eine Kennzeile im Kopf
+  ("-- @zeit: <Grund>" bzw. "-- @funktion"), tools/par_plan.py liest zuerst die Kennzeile, grep nur als Rückfall für Szenarien ohne Kennzeile
+  (unbekannt = zeit bleibt). Fehltreffer wie s477 ("81 ms" im Prüftext) bekommen "@funktion". Ein Test prüft: jede Kennzeile gültig, kein Szenario
+  mit Uhr/os.clock als "@funktion" markiert. Umsetzung nach Annahme.
+
+4. BEFUND (bestehend, statisch belegt, nicht durch 539): Markt-Details-Bereich hat 9 Zeilen (UI_MarketView.lua "for i = 1, 9"), DetailLines kann 10
+  liefern: Preis, Menge, Trend, Preisleiter 2, Du (30 Tage), Einkauf Ø, Gelernt 2, Warteschlange -> die letzte (Warteschlange · Absatz) fällt still weg
+  (ShowDetail setzt nur lines[1..9]). Realistisch bei einem aktiv gehandelten Item (Vollscan-Leiter, eigener Kauf in 30 Tagen, gelernte Grenzen, eigene
+  Auktionen). Nächster Schritt: Szenario mit allen Teilen belegen, dann Lösung (Vorschlag: überzählige Zeilen in den Tooltip des Bereichs wie
+  ladderMore, Hinweis "…" in Zeile 9) – eigene kleine Version.
+
+md5 Zip: 178058eb5ae4bd2e1742b8c5c0e42b06 (113 Dateien), addon_check: OK
+Abnahme 538 (22:05) gelesen: B5-Vorschlag minBuyout ≤ 3 × med7 angenommen -> kommt mit B5.
+NÄCHSTE: Befund 9 Zeilen (Szenario + Lösung); FREMD-MAX B5 Scan-Plausibilität; F2 wartet auf Entscheid 04.12.; GEHIRN-PLUS nach Start UP-AUSWERTUNG1.
