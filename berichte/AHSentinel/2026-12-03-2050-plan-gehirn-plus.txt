@@ -1,0 +1,62 @@
+AHSentinel – GEHIRN-PLUS (HOCH, Entscheid des Nutzers 03.12. 20:29 "Ok go") – PLAN, Teil AHS (Lesen/Anwenden im Spiel, Grenzen, Leistung)
+Zeit 20:50 (Europe/Zurich, 03.12.). Projekt-Sitzung AHSentinel. NUR Plan, nichts gebaut. Gegenstück: berichte/RaidMaster/2026-12-03-2030-plan-gehirn-plus.txt
+(Cloud-Rechnung + Parameterdatei). Bau erst nach Prüfung und nach Start von UP-AUSWERTUNG1.
+
+1. AUFTEILUNG (einverstanden mit dem RaidMaster-Vorschlag)
+   RaidMaster: alles Schwere in der Cloud, EINE Parameterdatei. AHS: liest, prüft, wendet nur an erlaubten Stellen an, rechnet dafür WENIGER selbst;
+   liefert die Rückkopplung wie heute über die SavedVariables (keine neue Datei, keine Namen).
+
+2. LESEN (neue Datei Param.lua im Addon AHSentinel, wie Fremd.lua)
+   - Global AHSentinelParamDB (vom Uploader als AddOns/AHSentinel_Fremd/Param.lua). AHS liest NUR, speichert nichts davon in SavedVariables
+     (kein Verlauf, wie FREMD-Grenze).
+   - Gültig nur wenn: format == 1, stand Zahl, time() <= gueltig_bis (sonst "alt" -> wie fehlend), gleicher Markt wie Fremd (F:DB-Regeln: Forever, Horde, EU),
+     Grösse geprüft (höchstens 3'000 Items, 64 Gruppen – mehr: Rest ignoriert + Protokollzeile). Ungültig/fehlt -> AHS rechnet wie heute (Rückfall, Punkt 5).
+   - Zugriff O(1): P:Item(id) -> { prior, w, status }, P:Group(g) -> { k_absatz, tag[24], woche[7], elast, status, an }. Keine Schleifen über die Datei
+     im heissen Pfad; einmal je Laden ein Gültigkeits-Check (Zwischenspeicher bis "stand" sich ändert, wie F:CacheStamp).
+   - Alter sichtbar überall, wo ein Parameter einen angezeigten Wert ändert: kurz "Cloud, vor 3 Std." (wie FREMD-MAX Punkt 1); keine volle AHledger-Nennung
+     nötig, wenn der Wert nicht direkt von AHledger kommt – Quelle der Parameter (AHledger + eigene Scans) in der Hilfe-Fusszeile mit nennen (Vorschlag).
+
+3. ANWENDEN – erlaubte Stellen (Gehirn = Anzeige/Empfehlung/Lernen, NIE Klick-Entscheidung)
+   a) Prior (Startwert) je Item: Ln:Limits (Learn.lua:429, gelernte Grenzen Min/Normal/Max) und Fc:BuyPrediction (Forecast.lua:475) nehmen bei wenigen
+      eigenen Fällen den Prior als Startwert: Wert = w_eigen × eigen + (1 − w_eigen) × prior, w_eigen = n/(n+k) – k aus der Datei (gemessen in der Cloud),
+      NICHT im Addon geraten. Ohne eigene Fälle: prior mit Kennzeichen "unsicher" (wie heute ohne Daten).
+   b) Tages-/Wochengang je Gruppe: Heute tun / Empfehlungen (Comfort.lua) und Markt-Reiter "gute Zeit zum Verkaufen" (UI_MarketView TimeLines) – nur Anzeige
+      und Reihenfolge, Faktor aus tag[h]/woche[wd].
+   c) Absatz: k_absatz je Gruppe NUR wenn status == "belastbar" und an == true (L2–L4 belegt); bis dahin keine Anwendung (Daten 03.12.: AHledger-Absatz
+      4,6× bzw. 13× über eigener Messung – F2 wartet auf Entscheid 04.12.).
+   d) Elastizität: zunächst nur Anzeige im Markt-Reiter ("Preis −10 % -> Absatz ~+13 %"), keine Rechnung – erst nach Prüfstein.
+   VERBOTEN (Grenze): Sniper/Wächter/Kaufen/Einstellen im Moment des Klicks (A:GetMarketValue/A:RealPrice/OfferLadder bleiben eigene Daten);
+   Gold-Buchung/Kostenbasis (Ledger/Books); Kauf-Grenzen (Learn.Limits darf den Prior für die ANZEIGE der Grenzen nehmen, die Sniper-Kaufgrenze nicht –
+   Trennung im Code: eigene Funktion Ln:LimitsShown, Ln:Limits für Käufe unverändert, Beleg im Bau-Bericht); SN-Dateien.
+
+4. LEISTUNG (leistung.md): Lesen beim Laden in Portionen (A:Job, ≤ 8 ms je Schritt) – Datei ≤ 150 KB, Prüfung je 200 Items eine Pause.
+   Heisser Pfad (Tooltip/Kern-Wert): höchstens +0,2 ms gegen heute (gemessen wie FREMD3). Ziel "rechnet weniger": Kandidaten, die heute im Addon laufen und
+   wegfallen können, wenn die Datei "an" liefert – learn:factor (Gruppenfaktoren je Lauf), forecast-eval (Kalibrierung), cache:warm-today Teile; je
+   Kandidat: Laufzeit heute gemessen (Protokoll LANGSAM/Aufgaben), mit Datei gemessen – nur abschalten, wenn gleich gut (Prüfstein) UND schneller.
+
+5. RÜCKFALL: Datei fehlt / alt (> gueltig_bis) / ungültig / an == false / Markt fremd -> genau das heutige Verhalten (Test: Ausgabe gleich wie ohne Datei,
+   alle Gehirn-Szenarien). Halb geladene Datei kann nicht vorkommen (Uploader: Zwischendatei + Prüfung); AHS prüft trotzdem pcall + Typen.
+
+6. RÜCKKOPPLUNG – Feldnamen in den SavedVariables (AHSentinelDB, Stand 0.65.537, Shape-Liste AHAnalyzerPro.lua DB_SHAPE_TOP/SUB):
+   ledger.entries (Käufe/Verkäufe/Abläufe/Rückläufer je Eintrag: kind, itemID, qty, amount, t …), ledger.stock, ledger.archive;
+   saleObs.res / saleObs.pending / saleObs.depPairs (SaleOutcome: Ergebnis je Einstellung);
+   forecast.list / forecast.vers / forecastStats.{B,Bs,D,P} (Forecast-Journal und Kalibrierung);
+   learn.corr / learn.corrCases / learn.shared (Korrekturfaktoren); kern.c / kern.e (Kern-Zellen/Fehler); core (MarketCore Treffer je Weg);
+   fullScan.vglCount (L1-Zähler, 0.65.535). Format der einzelnen Einträge liefere ich beim Bau als Liste (Feld -> Bedeutung), damit die Cloud-Seite
+   nicht rät. Keine Namen (Shape-Regeln, Namensfelder werden in der Cloud ignoriert).
+
+7. GRUPPENBEGRIFF (Antwort auf Frage RaidMaster 7): AHS-Warengruppe = Fc:Group(itemID) (Forecast.lua:263) – aus Klasse/Unterklasse (GetItemInfoInstant)
+   und Qualität für Ausrüstung: z. B. "de" (Entzauber-Material), "gear2", "gear3", "consum", Handwerk nach Unterklasse … Die Cloud soll GENAU diese Funktion
+   nachbilden (ich liefere beim Bau die vollständige Abbildung Klasse/Unterklasse -> Gruppe als Tabelle; dieselbe Tabelle prüft ein Test in AHS).
+
+8. PRÜFSTEIN (zusammen mit RaidMaster 2.(3)): AHS liefert zusätzlich im Testbericht MARKT-KERN eine Zeile "mit/ohne Parameter": Treffer/Brier gegen
+   Grundlinie auf den Spieldaten im Nachbau (wie GEHIRN-LEDGER L4). Schalter je Baustein in der Datei (an) UND in AHS (settings, Standard aus, bis belegt).
+
+9. TESTS (AHS-Teil, vor dem Bau festgelegt): Datei fehlt/alt/ungültig/fremder Markt/zu gross -> Verhalten wie heute (Ausgabe-Vergleich); Prior-Formel mit
+   festen Zahlen nachgerechnet (n = 0, 5, 50); Kauf-Wege lesen nie Parameter (Testhilfe zählt Zugriffe aus Sniper/Wächter/Kaufen/Einstellen = 0);
+   Heisser Pfad ≤ +0,2 ms; Laden in Portionen ≤ 8 ms je Schritt; Alter-Anzeige; 12 Sprachen ohne Überdeckung (T750).
+
+10. REIHENFOLGE (Vorschlag): erst FREMD-MAX Punkt 1 (Nennung/Alter, läuft) und Trends; dann Param.lua Lesen + Rückfall (ohne Anwendung, nur Anzeige
+    "Parameter da/alt") sobald UP-AUSWERTUNG1 eine erste Datei liefert; dann a) Prior für Anzeige; dann b); c)/d) nach Belegen.
+FRAGEN: F1 Hilfe-Fusszeile auch "Parameter aus AHledger + eigenen Scans (Cloud)" nennen? F2 Ln:LimitsShown (Prior nur für die Anzeige) – Trennung so
+   gewünscht, oder Prior auch für die Sniper-Kaufgrenze ausdrücklich verboten lassen (mein Vorschlag: verboten lassen)?
