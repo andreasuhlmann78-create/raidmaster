@@ -1,0 +1,69 @@
+"""UP-FREMD-ZENTRAL (Entscheid des Nutzers 03.12.2026 19:28): AHledger-Tabelle stündlich 24/7 aus GitHub Actions in den Zweig "ahledger" des
+PRIVATEN Daten-Repos – im selben Format wie die Uploader ab 2.3.35 (ahledger.txt + fremd.json, EIN Commit ohne Vorgänger, von = "zentral").
+
+Läuft in GitHub Actions (Python-Bordmittel). Nutzt fremd.py und daten.py des Uploaders unverändert (eine Quelle für Prüfungen und Teilen):
+  * dieselben Regeln wie ein Uploader im Teilen-Modus (Fremd._tick_shared): Tabelle < 1 Std. -> nichts; Abruf eines anderen < 1 Std. oder Retry-After
+    -> nichts; "holt gerade" eines anderen < 5 Min. -> nichts; sonst Vermerk, Nachlesen, Abruf mit If-None-Match aus fremd.json; 304 -> nur Vermerk neu;
+    gültige Tabelle (parse_table: Kopf, Markt, Zeit, Anzahl, 9 Felder) -> teilen; ungültige -> NICHT geteilt.
+  * User-Agent wie der Uploader: "RaidMasterUploader/<Version> (AHSentinel)". Kein Schlüssel.
+  * Ausgabe ins Actions-Protokoll: nur Ergebnis, Status, Zahl der Items – NIE die Tabelle (keine Artefakte, keine Logs mit Inhalt).
+Umgebung: DATEN_REPO / DATEN_TOKEN (eigenes Job-Repo mit Schlüssel) oder GITHUB_REPOSITORY / GITHUB_TOKEN (Workflow im Daten-Repo).
+"""
+from __future__ import annotations
+
+import os
+import re
+import ssl
+import sys
+import time
+import urllib.error
+import urllib.request
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+UPLOADER = os.path.dirname(HERE)
+sys.path.insert(0, UPLOADER)
+import daten  # noqa: E402
+import fremd  # noqa: E402
+
+
+def uploader_version() -> str:
+    with open(os.path.join(UPLOADER, "uploader.py"), encoding="utf-8") as f:
+        m = re.search(r'^VERSION = "([0-9.]+)"', f.read(), re.M)
+    return m.group(1) if m else "0"
+
+
+def http_get(url: str, headers: dict):
+    """(Status, Kopf, Inhalt) – Zertifikat geprüft; HTTP-Fehler als Status (429/503 mit Retry-After)."""
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=60, context=ssl.create_default_context()) as r:
+            return r.status, dict(r.headers), r.read(fremd.MAX_BYTES + 1)
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers or {}), b""
+
+
+def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=None) -> str:
+    env = os.environ if env is None else env
+    repo = env.get("DATEN_REPO") or env.get("GITHUB_REPOSITORY") or ""
+    token = env.get("DATEN_TOKEN") or env.get("GITHUB_TOKEN") or ""
+    if api is None:
+        if not repo or not token:
+            log("Fehler: DATEN_REPO/GITHUB_REPOSITORY und DATEN_TOKEN/GITHUB_TOKEN fehlen.")
+            return "fehler"
+        api = daten.GitHubAPI(repo, token)
+    st: dict = {}
+    lines: list[str] = []
+    f = fremd.Fremd({"fremdpreise": True}, st, lambda: None, lines.append, uploader_version(), None, None,
+                    get=get or http_get, clock=clock, shared=fremd.Shared(api, fremd.ZENTRAL, sleep=sleep))
+    f._say_once = lambda *a, **k: None                # kein AddOns-Ordner in Actions – Hinweis unnötig
+    res = f._tick_shared(clock())
+    s = st.get("fremd") or {}
+    log(f"AHledger zentral: Ergebnis {res}; Status {s.get('status') or '-'}; Items {s.get('items') or '-'}; Weg {s.get('weg') or '-'}")
+    for line in lines:                                # nur Zählwerte/Gründe, nie Tabelleninhalt
+        log(line.split(" Abgleich:")[0])
+    return res
+
+
+if __name__ == "__main__":
+    r = run()
+    sys.exit(1 if r in ("fehler", "verworfen") else 0)

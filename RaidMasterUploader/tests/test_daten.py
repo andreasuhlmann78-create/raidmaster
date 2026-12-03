@@ -1226,6 +1226,27 @@ class UP422(ZweiRechner):
         self.assertIn("Keine Verbindung zum Bot: {daten.describe_error(e, host)}", src)
         self.assertNotIn('log(f"Keine Verbindung ({e}).', src)
 
+    def test_github_ordner_bleibt(self):
+        """UP-FREMD-ZENTRAL: ein Workflow unter .github/ im Daten-Repo überlebt jede Lieferung unverändert (Gegenprobe: andere fremde Dateien nicht)."""
+        lap, lr, logs = self.ausgangslage()
+        head = self.gh.refs["main"]
+        files = dict(self.gh.trees[self.gh.commits[head]["tree"]])
+        wf = daten.git_blob_sha(b"name: AHledger zentral\n")
+        self.gh.blobs[wf] = b"name: AHledger zentral\n"
+        files[".github/workflows/ahledger.yml"] = wf
+        files["irgendwas.txt"] = wf
+        t = self.gh._id()
+        self.gh.trees[t] = files
+        c = self.gh._id()
+        self.gh.commits[c] = {"tree": t, "parents": []}
+        self.gh.refs["main"] = self.gh.refs["sicherung"] = c
+        self.put(lr["_forever_/" + self.K], "AHSentinel.lua", "AHSentinelDB = { 'w' }\n", T0 + 200)
+        self.drive(lap, T0 + 201, T0 + 240)
+        got = self.gh.raw_files()
+        self.assertEqual(daten.git_blob_sha(got[".github/workflows/ahledger.yml"]), wf)
+        self.assertNotIn("irgendwas.txt", got)
+        self.assertIn(b"'w'", self.gh.files()[f"aktuell/Laptop/forever/{daten.konto_id(self.K)}/AHSentinel.lua"])
+
     def test_up502_text_nennt_zeit(self):
         """UP-502-BAUM (b): auch der kleine Baum scheitert -> Text nennt die Zeit statt nur "bei der nächsten Änderung"."""
         lap, lr, logs = self.ausgangslage()

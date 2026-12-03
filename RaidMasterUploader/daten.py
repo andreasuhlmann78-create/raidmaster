@@ -824,6 +824,11 @@ class Daten:
             if parts[0] == "aktuell" and len(parts) == 5 and parts[1] != me:
                 entries[p] = e["sha"]
                 sizes.setdefault(e["sha"], int(e.get("size") or 0))
+        # UP-FREMD-ZENTRAL (2.3.37): Dateien unter .github/ (Workflow "AHledger zentral", falls im Daten-Repo eingesetzt) unverändert lassen
+        for p, e in old.items():
+            if p.startswith(".github/"):
+                entries[p] = e["sha"]
+                sizes.setdefault(e["sha"], int(e.get("size") or 0))
         days = sorted({p.split("/")[1] for p in old if p.startswith("tage/") and len(p.split("/")) == 6})
         keep = [d for d in days if d != today][-(DAYS_KEEP - 1):] if DAYS_KEEP > 1 else []
         # UP-TAGE: es bleiben die letzten DAYS_KEEP GESPEICHERTEN Tage (heute + DAYS_KEEP-1 frühere), nicht "Tage jünger als …"

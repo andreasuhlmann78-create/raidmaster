@@ -19,6 +19,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    the others take it over (window: "geteilt von Rechner <no.>").
    If the network's name service redirects AHledger (e.g. Swisscom), from 2.3.36 the uploader looks up the address via a public
    name service (DNS over HTTPS) – only for AHledger, certificate is verified.
+   From 2.3.37 GitHub fetches the table hourly in one place; uploaders take it over and only fetch themselves if it is older
+   than 2 hours.
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

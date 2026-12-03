@@ -569,6 +569,8 @@ SHARE_BRANCH = "ahledger"
 SHARE_TABLE, SHARE_META = "ahledger.txt", "fremd.json"
 SHARE_LOCK = 300                   # Sekunden: so lange gilt "holt gerade"
 SHARE_VERIFY = 3                   # Sekunden zwischen Vermerk und Nachlesen
+ZENTRAL = "zentral"                # UP-FREMD-ZENTRAL (2.3.37): "von" der stündlichen Tabelle aus GitHub Actions
+ZENTRAL_MAX = 7200                 # Uploader holen nicht selbst, solange die zentrale Tabelle jünger ist (2 Std.)
 SHARE_RECHECK = 300                # Sekunden: so oft nach einer geteilten Tabelle schauen, solange keine frische da ist (nur GitHub)
 
 
@@ -675,8 +677,11 @@ class Fremd:
         meta, tsha = sh.read()
         geholt = float(meta.get("geholt") or 0)
         later = spread(me)
-        if tsha and meta.get("markt") == MARKT and 0 <= now - geholt < INTERVALL:
-            self.s["naechster"] = int(max(now + 60, geholt + INTERVALL + later))
+        zentral = meta.get("von") == ZENTRAL and me != ZENTRAL
+        limit = ZENTRAL_MAX if zentral else INTERVALL       # UP-FREMD-ZENTRAL: zentrale Tabelle gilt für Uploader bis 2 Std.
+        if tsha and meta.get("markt") == MARKT and 0 <= now - geholt < limit:
+            nxt = geholt + INTERVALL + later
+            self.s["naechster"] = int(max(now + 60, nxt if nxt > now else now + SHARE_RECHECK))
             if meta.get("geholt") == self.s.get("uebernommen"):
                 return "aktuell"
             body = sh.table(tsha)
@@ -688,7 +693,7 @@ class Fremd:
                 self.log(f"Fremdpreise: geteilte Tabelle verworfen ({e}) – nichts geschrieben.")
                 return "verworfen"
             von = str(meta.get("von") or "?")
-            quelle = "selbst geholt" if von == me else f"geteilt von Rechner {von}"
+            quelle = ("zentrale Tabelle" if von == ZENTRAL else "selbst geholt" if von == me else f"geteilt von Rechner {von}")
             self.s["uebernommen"] = meta.get("geholt")
             self._apply(body, stand, items, now, quelle, geholt=int(geholt))
             return "geteilt" if von != me else "aktuell"
@@ -857,6 +862,11 @@ class Fremd:
         self.s.update({"status": "ok" if quelle.startswith("selbst") else f"ok ({quelle})", "stand": int(stand),
                        "items": len(items), "bytes": len(body), "datei_bytes": wrote, "ok_zeit": int(now), "quelle": quelle})
         self._done()
-        self.log(f"Fremdpreise: {len(items)} Items von AHledger – {quelle} (Stand {time.strftime('%d.%m. %H:%M', time.localtime(stand))}, "
-                 f"{len(body) // 1024} KB) – {'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. Abgleich: {stat['zeile']}")
+        when = time.strftime('%d.%m. %H:%M', time.localtime(stand))
+        if quelle == "zentrale Tabelle":                 # UP-FREMD-ZENTRAL: Wortlaut laut Auftrag
+            self.log(f"Fremdpreise: zentrale Tabelle (Stand {when}) übernommen – {len(items)} Items, "
+                     f"{'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. Abgleich: {stat['zeile']}")
+        else:
+            self.log(f"Fremdpreise: {len(items)} Items von AHledger – {quelle} (Stand {when}, "
+                     f"{len(body) // 1024} KB) – {'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. Abgleich: {stat['zeile']}")
         return wrote

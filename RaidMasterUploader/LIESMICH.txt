@@ -19,6 +19,8 @@ RaidMaster-Uploader – schickt die RaidMaster-Daten vom PC der Raidleitung an d
    die anderen übernehmen sie (Fenster: "geteilt von Rechner <Nr.>").
    Leitet der Namensdienst des Netzes AHledger um (z. B. Swisscom), holt der Uploader die Adresse ab 2.3.36 über einen öffentlichen
    Namensdienst (DNS-over-HTTPS) – nur für AHledger, Zertifikat wird geprüft.
+   Ab 2.3.37 holt GitHub die Tabelle stündlich zentral; die Uploader übernehmen sie ("zentrale Tabelle … übernommen") und holen
+   nur noch selbst, wenn sie älter als 2 Std. ist.
    Kommen keine Preise (Fenster: "Abruf nicht möglich"): Fremdpreise-Diagnose.bat doppelklicken und den Text weitergeben.
    AHledger: https://ahledger.com – dort kannst du mit eigenen Scans beitragen, damit die Preise für alle besser werden.
 
