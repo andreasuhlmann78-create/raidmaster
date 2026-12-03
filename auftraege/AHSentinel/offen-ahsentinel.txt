@@ -9853,3 +9853,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   BERUF-MERKEN im Spiel: "Rechenzeit 13.7 ms in 3 Bildern, längstes Stück 6.5 ms · 25 Rezepte" – Ziel ≤ 8 ms je Bild ERFÜLLT (0.65.513 bestätigt).
   HINWEIS NIEDRIG: dieselbe Zeile "Speicher +4674 KB" für 25 Rezepte – Verdacht, zu messen: Sprung der Lua-Stringtabelle (leistung.md), nicht
   Remember selbst; nur beobachten (kein Ruckeln, da in 3 Bildern).
+>>> SPIELTEST PREISVORSCHLAG 0.65.521 (Bilder Nutzer 03.12. 05:38:34–05:38:45, Verkaufen > Einstellen, nichts eingestellt) – Supervisor 05:42:
+  Regel Entscheid 02.12. 11:30 (unter 20c gleich wie günstigstes, ab 20c 1c darunter) im Spiel BESTÄTIGT:
+   Leinenstoff günstigstes 32c (152 St.) -> Vorschlag 31c ✓ · Leinenstoffballen 86c (675) -> 85c ✓ ("= günstigstes fremdes Angebot 86 (675 Stück) − 1c")
+   · Ahornsamenkorn 1s99 (450) -> 1s98 ✓ · Scharfer Pfeil 1c (112'958) -> 1c ✓ (unter 20c gleich; Grenzfall 1c, echter Test 2–19c steht noch aus).
+  BEFUND AHS-POST-HINW1 (MITTEL, Einheitlichkeit/Psychologie: Verlust klar zeigen): Leinenstoff (Gewinn erwartet −3c, "gekauft Ø 33") zeigt die rote
+   Zeile "Verkauf zurzeit mit Verlust: Markt 31, dein Mindestpreis 42 – warten oder Händler (13)". Ahornsamenkorn zeigt bei "Gewinn erwartet (−2s Einstand,
+   −12c Einstellrisiko) −23c" KEINE Verlust-Zeile, sondern nur den Vorschlags-Text – Kopfzeile ohne "gekauft Ø". Verdacht, zu messen: der Verlust-Hinweis
+   hängt nur am Einkaufspreis (gekauft Ø), nicht am Einstand, mit dem "Gewinn erwartet" rechnet (Herkunft Einstand 2s hier: Lager/Herstellen/Marktwert?).
+   Bitte belegen, woher der Einstand 2s kommt, und eine Regel: Verlust-Zeile immer, wenn "Gewinn erwartet" < 0 mit dem gleichen Einstand (eine Rechnung,
+   Entscheid 11:30), Text mit Quelle des Einstands. Test: Item ohne Einkauf, Einstand aus Lager -> Zeile da; Gegenprobe 0.65.521.
+   Wortlaut bei Leinenstoff ("dein Mindestpreis 42") ist der Einkaufs-Fall – bleibt (nur Hinweis, Entscheid 11:30).
