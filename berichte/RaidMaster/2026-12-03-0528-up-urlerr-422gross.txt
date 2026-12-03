@@ -1,0 +1,47 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 05:28
+Thema: UP-FREMD-URLERR und UP-422-GROSS (Befunde 05:30) – Uploader 2.3.33. Status: umgesetzt, zur Prüfung.
+Nach DL-ABN NUR auf Zweig pruefung/uploader-2.3.33 (Commit d354f3d2, Basis = aktueller main), main unverändert (2.3.32).
+Unterschied gegen main: nur RaidMasterUploader/ (daten.py, fremd.py, uploader.py, tests/test_daten.py, tests/test_fremd.py)
++ download/RaidMasterUploader.zip, md5 75010efb28da3c815cd4d10b93462614 (24 Einträge).
+Tests: alle Uploader-Tests 241 bestanden (+17 Teilfälle), py_compile ok, addon_check --report Exit 0, kein FEHLER.
+
+A) UP-FREMD-URLERR
+   Belegt (Daten-Repo, nur gelesen): Der LAPTOP holt mit 2.3.31 echt – stand.json "fremd" vom 02.12. 13:31: ahledger_items 7'057,
+   gemeinsam 7'045, Abstand AHledger–eigener Scan −3 Min. Der PC lieferte zuletzt 29.11. 20:22 (2.3.30) und lief heute 05:18 erstmals mit
+   2.3.32 – sein erster Abruf überhaupt. Der Fehler betrifft also nur den PC; ein abgelehnter User-Agent wäre HTTP 403, nicht URLError.
+   Ursache noch NICHT belegt (der Grund wurde bisher nicht ausgegeben). Verdacht, zu messen: Zertifikatsprüfung beim ersten Lauf
+   (Windows lädt Stammzertifikate erst bei Bedarf; certifi installiert der Uploader erst nach dem Start im Hintergrund), oder Netz beim Start.
+   Umgesetzt:
+   (a) fremd.net_reason(e): Meldung mit Grund, eine Zeile, höchstens 160 Zeichen, Zugangsdaten aus Adressen entfernt, z. B.
+       "Fremdpreise: Abruf nicht möglich (URLError: SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] … ) – nächster Versuch in 1 Std."
+       Auch im Zustand (status) für die Lieferung.
+   (b) Test test_netzfehler_mit_grund: 6 Fälle (Zertifikat, DNS getaddrinfo, timed out, TimeoutError, Verbindung abgelehnt, Proxy 407 mit
+       Passwort in der Adresse -> Passwort nicht im Fenster), je genau eine Zeile mit Grund.
+   (c) Zertifikate bei jedem Abruf neu laden (daten.ssl_context() je Versuch statt einmal beim Start) – greift, falls certifi erst später da ist.
+   Echter Abruf am PC mit Antwortcode/Grund: beim nächsten Lauf mit 2.3.33 (die Zeile im Fenster nennt den Grund) – nachzureichen.
+B) UP-422-GROSS
+   Belegt (GitHub-Aktivität des Daten-Repos): Der zweite Versuch (Neuaufbau) am 03.12. war ERFOLGREICH – sicherung 04:20:13Z, main
+   04:20:14Z, Commit "Daten <PC> 03.12. 05:19"; stand.json: PC jetzt 03.12. 05:19 mit 2.3.32. "zuletzt geliefert 29.11." war kein Liefer-
+   fehler über Tage: der PC lief seit 29.11. nicht (Autostart aus, Nutzer 02.12.). Lieferungen der anderen Rechner liefen durchgehend
+   (01.12./02.12. fast stündlich).
+   Messung: Baum hat 548 Einträge (keine grosse Anfrage, ~60 KB); Summe der Dateien 397 MB (tage/ 368 MB, aktuell/ 29 MB).
+   Verdacht, zu messen: GitHub prüft beim ganzen Baum jedes Objekt; bei frisch geschickten grossen Dateien läuft es in die Zeitgrenze.
+   Umgesetzt (daten.py): normal weiter der GANZE Baum (GitHub prüft dabei jedes Objekt – Schutz UP-422 gegen fehlende Objekte bleibt).
+   Antwortet GitHub "timed out"/"too large", sofort ein zweiter Versuch NUR mit den Unterschieden (base_tree = Baum des Kopfs; geänderte
+   und neue Pfade, gelöschte mit sha null; nichts geändert -> kein Aufruf). Meldung: "… – lege den Baum jetzt nur mit den Änderungen an
+   (GitHub-Empfehlung) und versuche es sofort erneut." Bleibt auch das zu gross: nichts geliefert, Meldung, später neuer Versuch.
+   Tests: test_up422_gross_zeitgrenze_dann_nur_unterschiede (Nachbau Zeitgrenze für ganzen Baum: 2. Aufruf mit base_tree, weniger Einträge,
+   Ergebnis-Baum = ganzer Baum Pfad für Pfad, sicherung = main), test_up422_gross_auch_unterschiede_zu_gross (keine Schleife, ≤ 6 Aufrufe,
+   nichts geliefert, Grund in last_error), BaumUnterschiede (3 Einheitstests: Unterschiede + Löschen mit sha null, ohne Änderung kein
+   Aufruf, ohne base ganzer Baum). Gegenprobe: ohne die neue Erkennung schlägt der Zeitgrenzen-Test fehl.
+   Ob GitHub fehlende Objekte im base_tree meldet, ist nicht belegt – deshalb base_tree nur nach der Zeitgrenze, nicht immer.
+C) Wachstum des Daten-Repos
+   GitHub-Grösse laut API 198'836 KB; Inhalt 397 MB (Fenster zeigt 278,7 MB = Summe der verschiedenen Dateien). Je Tag in tage/:
+   21.11. 51,8 · 22.11. 103,0 · 23.11. 54,4 MB, seither 9–24 MB/Tag (02.12. 14,8 MB). Grenzen im Code (Entscheid 24.11. 06:26):
+   30 Tages-Stände (DAYS_KEEP), höchstens 1 GB (REPO_MAX, ältere Tage werden gelöscht). Bei ~15–20 MB/Tag pendelt es sich bei ~0,5–0,6 GB
+   ein; die drei grossen Tage 21.–23.11. fallen am 21.–23.12. weg. Commits haben keine Eltern (keine Geschichte im Zweig); alte Objekte
+   räumt GitHub selbst auf. Vorschlag (nur nach Entscheid des Nutzers): je Tag nur den letzten Stand behalten bzw. Tage älter als 7 Tage
+   verdichten – nichts gelöscht.
+Beobachtung (Verdacht, zu messen): Laptop-Abgleich 02.12. 13:31: Median-Abweichung 0,0 %, 6'931 von 7'045 Items innerhalb ±10 %,
+   Mengen-Verhältnis 1,000, AHledger-Stand 2,5 Min. vor unserem Scan – AHledgers Daten entsprechen zu dieser Stunde fast genau unserem
+   eigenen Scan (eigener Beitrag zu AHledger oder derselbe Scan?). Für AHS-GEHIRN-LEDGER relevant: dann ist AHledger keine unabhängige Quelle.

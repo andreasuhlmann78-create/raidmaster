@@ -1,20 +1,23 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 03.12.2026 05:30 · Addon 3.0.54 (stabil) · Uploader 2.3.32 (main, angenommen 05:25)
+## Stand 03.12.2026 05:28 · Addon 3.0.54 (stabil) · Uploader 2.3.32 (main) · 2.3.33 auf Prüfzweig
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
 - AHledger-Feldreihenfolge an der Doku belegt; echter Lauf vom verbundenen Rechner: 7'044 Items, 310 KB, 304 mit ETag geht.
 - UP-FREMD1-C: Uploader 2.3.32 angenommen 05:25, rebased + fast-forward auf main (b6155cc4), Zip md5 65ef03d4. Frist weg,
   8 Spalten, User-Agent mit App-Name. Berichte 0504 und 0530.
+- UP-FREMD-URLERR + UP-422-GROSS umgesetzt: Uploader 2.3.33 auf Zweig pruefung/uploader-2.3.33 (d354f3d2, Zip md5 75010efb),
+  Bericht 2026-12-03-0528 – zur Prüfung. PC-Abruf: Grund jetzt im Fenster; 422-Zeitgrenze -> Baum nur mit Änderungen.
 - Offizier B läuft mit Uploader 2.3.30 (Supervisor 28.11. 20:15).
 
 ## Gerade in Arbeit
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Ersten echten Lauf (User-Agent, 304) beim Nutzer in stand.json "fremd" (Abgleich gleiche Stunde) im Bericht nachreichen.
-2. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+1. Bei "ANGENOMMEN" für 2.3.33: rebasen, fast-forward auf main, md5 nennen, Bericht.
+2. Grund des PC-Abruffehlers aus dem Fenster/stand.json belegen; echten Lauf (User-Agent, 304) nachreichen beim Nutzer in stand.json "fremd" (Abgleich gleiche Stunde) im Bericht nachreichen.
+3. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
