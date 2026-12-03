@@ -1,0 +1,10 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026
+Thema: Uploader 2.3.34 (enthält 2.3.33) nach Abnahme 13:16 auf main. Status: umgesetzt, zur Prüfung.
+
+- Zweig pruefung/uploader-2.3.34 auf aktuellen main gebracht (rebase), dann main per fast-forward übernommen. Commit auf main: 915fbf94.
+- Unterschied Zweig gegen main vor dem Übernehmen: nur RaidMasterUploader/ + download/RaidMasterUploader.zip – nichts sonst.
+- download/RaidMasterUploader.zip auf origin/main: md5 d21ed367ee9fb18d4affa566cd855ec2 (= Bericht 1249 und Abnahme).
+- RaidMasterUploader/uploader.py auf origin/main: VERSION = "2.3.34". Uploader-Tests nach dem Rebase: 254 bestanden (+20 Teilfälle).
+- Erwartung: die Uploader (auch 2.3.31 auf dem Laptop) aktualisieren sich innerhalb ~1 Std. selbst; im Fenster neu
+  "Suche nach neuerer RaidMaster-Datei: X s". Belegen über stand.json ("uploader": "2.3.34", "update" von/nach) – nachzureichen.
+- Nächster Punkt: UP-UPD-NETZ (Absturz nach der frühen Meldung absichern) – in Arbeit.
