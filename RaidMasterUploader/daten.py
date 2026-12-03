@@ -860,6 +860,8 @@ class Daten:
                         if isinstance(self.d.get("einstellungen"), dict) else {}),
                      **({"fremd": dict(self.d["fremd"])}             # UP-FREMD1 Stufe A: nur Abgleich-Statistik, keine Fremdpreise
                         if isinstance(self.d.get("fremd"), dict) else {}),
+                     **({"fremd_status": dict(self.d["fremd_status"])}   # UP-FREMD-URLERR: Ergebnis des letzten Abrufs (Text)
+                        if isinstance(self.d.get("fremd_status"), dict) else {}),
                      "tage": {"anzahl": len(tage), "von": tage[0] if tage else "", "bis": tage[-1] if tage else "",
                               "grenze_tage": DAYS_KEEP, "grenze_mb": REPO_MAX // (1024 * 1024)}}   # UP-TAGE
         self.days_now = tage

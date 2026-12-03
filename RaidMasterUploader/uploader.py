@@ -1321,6 +1321,8 @@ def main():
                 daten.ensure_certifi(log)
             raise
 
+    if not fremd.enabled(cfg):
+        fremd.mark_off(reporter.st, VERSION)
     if fremd.enabled(cfg):                               # UP-FREMD1: Marktpreise von AHledger für AHSentinel (UP-FREMD1-C: ohne Frist)
         roots_f = dict(syncer.roots) if syncer is not None else sync.find_roots()
         fremder = fremd.Fremd(cfg, reporter.st, lambda: save_state(reporter.st), log, VERSION,

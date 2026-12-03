@@ -220,6 +220,28 @@ class Ablauf(Base):
                 self.assertLessEqual(len(fremd.net_reason(exc)), 160)
                 self.assertIn(want, self.st["fremd"]["status"])
 
+    def test_status_in_daten_lieferung(self):
+        # UP-FREMD-URLERR: je Rechner belegbar – auch Fehler stehen in st["daten"]["fremd_status"] (-> stand.json)
+        import urllib.error
+        self.net.answers.append(urllib.error.URLError("timed out"))
+        self.f.tick()
+        fs = self.st["daten"]["fremd_status"]
+        self.assertIn("timed out", fs["status"])
+        self.assertEqual((fs["letzter"], fs["ok"], fs["version"]), (NOW, 0, "2.3.31"))
+        self.clock[0] = NOW + 3600
+        self.f.tick()
+        fs = self.st["daten"]["fremd_status"]
+        self.assertEqual((fs["status"], fs["ok"]), ("ok", NOW + 3600))
+        self.clock[0] = NOW + 7200
+        self.net.answers.append((429, {"Retry-After": "60"}, b""))
+        self.f.tick()
+        fs = self.st["daten"]["fremd_status"]
+        self.assertIn("HTTP 429", fs["status"])
+        self.assertEqual(fs["ok"], NOW + 3600)                       # letzter Erfolg bleibt sichtbar
+        st = {}
+        fremd.mark_off(st, "2.3.33")
+        self.assertEqual(st["daten"]["fremd_status"]["status"], "Schalter aus")
+
     def test_kaputte_tabelle_laesst_alte_datei(self):
         self.f.tick()
         before = self.lua()
