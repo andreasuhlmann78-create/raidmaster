@@ -10107,3 +10107,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (440 -> 425 + Kommentar) – Freigabe eingehalten; Watcher/Sniper/UI_Sniper/Buy/Seller cmp gleich. s404 (UI_REAL=1) deDE 534 PASS "0 Befunde, 164 von 164",
   frFR PASS; GEGENPROBE selbst gebaut (0.65.533 + TestRoutine 534): deDE FAIL "4 Befunde · überlappt 4 · Kaufen > Wächter" -> Prüfung greift, Zahl behebt es.
   Ausgabe 533 = 534 (diff 0): s9_watcher, s9_watcher_filters, s53_de_watcher, s345, s388. addon_check OK. AHS-UI-ROT1 erledigt.
+>>> ABNAHME 0.65.535 (AHS-GEHIRN-LEDGER L1 "Zähler im Addon", Entscheid 16:03) – Supervisor 03.12. 18:50: ABGENOMMEN. md5 27c5bbd7df668e4987a4e8358d909eda = Bericht.
+  diff -rq gegen 0.65.534: Vollscan.lua, AHAnalyzerPro.lua (Version, Shape, Kommentar DepositIsEstimate), toc, CHANGELOG; SN-Dateien/Buy/Seller cmp gleich.
+  Code gelesen: VS:VglCount nur Stückzahlen/Minuten (keine Preise, keine AHledger-Tabelle), Ring 30 je Item, 5 Items -> fest begrenzt (32,4 KB laut s475);
+  nichts liest vglCount ausser der Protokollzeile -> AHledger-Absatz NICHT im Gehirn ✓. s475: 535 PASS 21/21, Gegenprobe 534 FAIL 5. Ausgabe 534 = 535:
+  s345, s388, s470. addon_check OK.
+  HINWEIS (NIEDRIG, für L2): Paare entstehen nur INNERHALB einer Sitzung (vglPrev/vglPrevT liegen im Arbeitsspeicher, Z. 1900) und ohne Abstandsfilter –
+  bei 1 Vollscan je Sitzung wächst der Zähler nicht. Die Minuten je Paar stehen im Ring, Filter (z. B. 15–90 Min.) also in L2 möglich. Bitte in L2 belegen,
+  wie viele Paare je Tag tatsächlich entstehen; falls zu wenige: Vorschlag (eigene Scan-Zusammenfassung der 5 Items über /reload hinweg) zur Entscheidung.
