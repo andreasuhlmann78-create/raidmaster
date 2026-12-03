@@ -1504,3 +1504,6 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   ACHTUNG FELDREIHENFOLGE (bitte im Bau belegen): AUSWERTUNG1 v2 Z. 20 nennt "Felder 1–9: minBuyout, median, …"; laut fremd.py-Kopf und Daten ist
   Feld 2 = Median, Feld 3 = Minimum Buyout (Beleg 03.12.: Leinenstoff Feld 2 = 224, Feld 3 = 46, eigener Mindestpreis 38). Im Code die Position, nicht
   die Aufzählung verwenden; Test (Z. 72) muss mit einer echten Tabellenzeile gegen fremd.parse_table geprüft werden.
+>>> NACHTRAG UP-AUSWERTUNG1 (Supervisor 03.12. 22:05, aus AHS 0.65.538 Stichprobe Item 13758): AHledger minBuyout kann unplausibel sein (13758: minBuyout 914c
+  bei med7 37c, eigene Preisleiter belegt > 2'000 Stück bis 16c). In der Auswertung je Item minBuyout/med7 > 10 (oder < 0,1) als "unplausibel" markieren, nicht
+  in Kennzahlen verwenden, Anzahl je Lauf im Bericht.

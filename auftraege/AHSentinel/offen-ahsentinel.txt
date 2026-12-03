@@ -10202,3 +10202,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   läuft danach allein, also keine Messung betroffen) – als Standard in run_par.sh (Kommentar mit Begründung). Ab jetzt run_par.sh für jeden FULL.
   Hinweis: Gewinn −23 % (38,5 -> 29,6 Min.), 80 % der Dauer ist die Zeit-Gruppe (124 Szenarien). Nächste Stufe (NIEDRIG, Vorschlag im nächsten Bericht):
   Zeit-Szenarien prüfen, die nur wegen eines Textes ("81 ms" im Prüftext) drin sind (Fehltreffer) – sauber auszeichnen statt per grep raten.
+>>> ABNAHME 0.65.538 (FREMD-MAX Punkt 1 Nennung/Alter) – Supervisor 03.12. 22:05: ABGENOMMEN. md5 1fd9552e284f8a1df8a0cec552f9afa9 = Bericht. diff -rq gegen 0.65.537:
+  Fremd, UI_Main, UI_MarketView, UI_Lists, API, Kern (nur Feld ahFremdAlter, Z. 941 – keine Rechnung), Locales, AHAnalyzerPro (Version), toc, CHANGELOG;
+  SN-Dateien/Buy/UI_Buy/Seller cmp gleich. Literal "Prices from AHledger" im Code nur in F.NENNUNG (+ Kommentare). s478 (UI_REAL): 538 PASS 22/22 in deDE,
+  frFR, itIT, koKR (selbst geprüft), Gegenprobe 537 FAIL 5. s423 angepasst (537 FAIL mit neuer Erwartung = gewollt). Ausgabe 537 = 538: s401, s345, s388,
+  s10_buy_tab. addon_check OK. Gestufte Kürzung der Markt-Details-Zeile mit Alter in jeder Stufe – gut gelöst.
+  13758: Beleg eigener Daten (Preisleiter) überzeugend – Verdacht liegt bei AHledger minBuyout. Vorschlag B5 "minBuyout nur zeigen, wenn ≤ 3 × med7, sonst
+  med7" ANGENOMMEN (nur Anzeige, gekennzeichnet); in der Cloud-Auswertung minBuyout/med7 > 10 als "unplausibel" markieren (an RaidMaster weitergegeben).
+  REGEL FULL: während des FULL keine anderen Lua-Läufe – ehrlich gemeldet, Ergebnis 0 rot bleibt gültig; bitte einhalten.
