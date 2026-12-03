@@ -10156,3 +10156,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   volle Nennung "Prices from AHledger (ahledger.com)" NUR: Readme/CurseForge-Seite (mit Link), Hilfe/Über-Seite, Markt-Details, Tooltip (eine Zeile).
   Überall sonst (Einkaufsliste, Empfehlungen, Verkaufsvorschlag, Heute tun, Listen …): kurzer Hinweis "AHledger" + Alter. Alter bei JEDEM AHledger-Wert
   (über 24 Std. orange, in keiner Rechnung). In FREMD-MAX umsetzen; Test: jede Anzeige mit AHledger-Wert zeigt Alter, volle Nennung genau an den 4 Stellen.
+>>> ABNAHME 0.65.536 (AHS-POST-HINW1) – Supervisor 03.12. 19:55: ABGENOMMEN. md5 919b17551f7e68cee7fc9b88c784ffec = Bericht. diff -rq gegen 0.65.535: UI_Sell.lua,
+  10 Locale-Dateien, AHAnalyzerPro.lua (Version), toc, CHANGELOG; Seller.lua, SN-Dateien, Buy/UI_Buy cmp gleich (SN-SCHUTZ eingehalten). UI_Sell 650–663 gelesen:
+  gleiche Zahl wie "Gewinn erwartet" (final), keine doppelte Verlust-Zeile (lossShown), nur Hinweis. "−" wird schon in Tooltip/Ledger/UI_Sell genutzt (Schrift ok).
+  s476: 536 PASS 10/10 (deDE und enUS), Gegenprobe 535 FAIL 3. Ausgabe 535 = 536 (diff 0): s2_sell_commodity, s2_sell_items, s3_ledger_buys, s13_sell_fast,
+  s465, s345, s388. addon_check OK. Im Spiel zu bestätigen: Ahornsamenkorn-Fall (Einstand aus Lager) zeigt die rote Zeile.
