@@ -2296,3 +2296,9 @@ LP-I3 RÜCKSCHRITT (HOCH): T155 Ø 29,20 ms (3.13.18: 19,13; Nachbau 3.13.19: 8,
     Chat-Aufforderung "bitte an GoldSentinel schicken" auslösen; nur echte Auffälligkeiten (FEHLER, LANGSAM, FEST, TOD, ZONE …). Test mit Gegenprobe.
     Bestätigt wie bekannt: Start max 17 ms (LP-TAKT-16), "Lua gesamt max ?" / "SPEICHER LevelPilot aktuell ?" (LP-SPEI1), Sicherung 42,7 MB angelegt
     seit dem Einloggen (Punkt 6, 28.11. – Erklärung weiter offen). Reihenfolge unverändert: LP-GEF99 -> LP-TAKT-16 -> 4 Bilder -> T261-REST -> SPEI1 -> AUFF1.
+>>> ABNAHME 3.13.36 (LP-GEF99) – Supervisor 03.12. 05:58: CODE ANGENOMMEN, im Spiel zu sehen.
+    md5 902f38668c3a52b3c16814550bd3ca5f = Bericht. diff gegen 3.13.35: Danger.lua (PathDanger 5./6. Rückgabe, erste vier unverändert – gelesen),
+    Planner.lua (danger.town/mob/map, P.DangerText), Core (Version), TestRoutine (T405), Locales, toc, CHANGELOG. Gemeinsame Dateien cmp = shared/.
+    addon_check OK. Ursache 99 = D.TOWN belegt, Text jetzt "Ort der anderen Fraktion (Wachen) – Zone x, y" + echte Mobs getrennt: richtig.
+    Vorschlag Elite-Zuschlag (+2 in der Anzeige): JA, echte Stufe zeigen und "Elite" dazuschreiben (Anzeige soll stimmen; Wegsuche darf den Zuschlag behalten).
+    Weiter: LP-TAKT-16 (T352) wie geplant; LP-AUFF1 (05:40) in die Reihenfolge.
