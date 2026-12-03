@@ -1,0 +1,41 @@
+AHSentinel 0.65.542 – FREMD-MAX B4a + B3 + B12 (Plan 19:55 Punkte 4+5, angenommen 20:12): Verkaufen-Fenster, nur Anzeige – umgesetzt, zur Prüfung.
+Dazu: Plan B4b (Lagerwert) zur Entscheidung – NICHT gebaut. Erster FULL mit Kennzeilen-Einteilung.
+Zeit 00:01 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (nur UI_Sell.lua + Locales; Seller.lua unverändert und ohne "Fremd" – Einstellen/Vorschlag nie aus AHledger)
+  - B4a Info-Zeile: ohne eigenen Marktwert (A:GetMarketValue nil) "Marktwert ≈ X (AHledger, vor N)" mit X = F:MarketPrice (Ø7, sonst Median),
+    nur Daten ≤ 24 Std. Breite gemessen: passt die Zeile nicht, "≈ X" in der Zeile und graue Hinweiszeile "≈ = AHledger, vor N" (wie Einkaufsliste)
+    – gemessen nötig in frFR/esES/esMX/itIT/ptBR (465–510 px in 460 px), volle Form in deDE/enUS/enGB/ruRU/koKR/zhCN/zhTW.
+  - B3 Hinweis (grau, Rang 3): eigene Preisprüfung nicht frisch (Se:IsPriceFresh false) -> "Ohne frische Preisprüfung: Ø7 X (AHledger, vor N)".
+  - B12 Warnung (orange, Rang 2): Preis < Ø7 × (1 − Preisschutz-% / 100) -> "P % unter Ø7 (X, AHledger, vor N)" (erster Entwurf nannte "AHledger" doppelt – vor dem FULL korrigiert, FULL neu gestartet). Schwelle = Einstellung
+    des Spielers (priceGuard, Standard 40) wie beim eigenen Preisschutz (Se:PriceRisks); Preisschutz 0 = aus -> keine Warnung; Grenze strikt unter.
+  - KEINE BREMSE: die neuen Zeilen gehen nur in die Hinweisliste (add), nicht in self.lowWarning (Rückfrage/zweiter Klick) – s482 a) belegt
+    lowWarning gleich wie ohne Tabelle.
+  - Locales: 2 neue Schlüssel in allen 10 Locale-Dateien (+ esMX), Platzhalter-Reihenfolge maschinell geprüft. CHANGELOG DE/EN.
+
+2. TESTS
+  s482_fremd_verkaufen (neu, 18 Prüfungen, 12 Sprachen UI_REAL): a) 500c bei Ø7 1000c -> "50 % unter Ø7 …", lowWarning unverändert; b) 600c (genau −40 %)
+  keine, 599c Warnung; c) Preisschutz 0 -> keine; d) frische Prüfung kein B3, sonst B3 mit Ø7 + Alter; e) Se:Suggest gleich mit Tabelle; f) Info-Zeile
+  mit eigenem Marktwert (800c) ohne ≈, ohne eigenen "≈ Ø7" mit Alter (Zeile oder Legende) + Breite; g) Daten 30 Std. alt: nichts davon; h) Seller.lua
+  ohne Fremd (statisch). 12/12 PASS. Gegenprobe auf 0.65.541: FAIL 4.
+  Beim Bau gefunden: (1) Info-Zeile zu breit in 5 Sprachen (s. oben, gestuft gelöst); (2) Testmuster setzte ASCII "(" voraus – zh nutzt "（" ->
+  Muster jetzt aus dem übersetzten Schlüssel (%d -> Zahl, %s -> beliebig).
+  Alle 48 Szenarien mit sellSetup / Reiter "sell" (grep) auf 542 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein, ERSTMALS mit Kennzeilen: 5 Szenarien/7 Läufe in funktion): 737 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'861 s · funktion 348 s mit 2 Arbeitern · zeit 1'510 s allein · Einheiten ohne Ausgabe 0;
+  Plan 737 Läufe in 706 Einheiten · funktion 552 · zeit 154 – vorher zeit 161). Ein erster Lauf wurde von mir abgebrochen (Textfehler B12), dieser Lauf
+  vollständig neu. Während des FULL keine anderen Lua-Läufe.
+
+3. PLAN B4b LAGERWERT – zur Entscheidung, nicht gebaut (buchhaltung.md gelesen)
+  Befund: Le:UnitStockValue bewertet ein Item ohne eigenen Preis (ResalePrice/GetMarketValue nil) nur mit dem Händlerpreis (Ledger.lua:1715 ff.);
+  dieser Lagerwert geht in "Ergebnis mit Lager" (Le:StockChange = Kasse + Lager jetzt − Lager zu Beginn) – also in eine RECHNUNG. BK:StockValues
+  (Books.lua:1823, Einstand/Marktwert über OpeningValue) erscheint für den Spieler nur in den Prüfzeilen (ProfitDiagLines/Report).
+  Würde AHledger dort einfliessen: (a) Rechnung aus AHledger (Grenze), (b) Sprung im Ergebnis, wenn die Tabelle kommt/geht/älter als 24 Std. wird
+  (Lager zu Beginn und jetzt mit verschiedenen Quellen) – das widerspricht "jede Zahl geht auf".
+  VORSCHLAG: Lagerwert und Ergebnis bleiben unverändert. Zusätzliche Anzeigezeile (grau) dort, wo der Lagerwert steht: "Ohne eigenen Preis: n Sorten,
+  m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht eingerechnet)". So stehen beide Zahlen nebeneinander, nichts doppelt.
+  FRAGE: an welcher sichtbaren Stelle (Reiter Buchhaltung Kopf / Tooltip "Lager")? Ohne Antwort baue ich es im Tooltip der Lager-Zahl.
+
+md5 Zip: bae84d94d59bf598c16e335487d341c1 (113 Dateien), addon_check: OK
+Abnahme 541 (23:45) gelesen; Messung 95,3 % (normaler Scan) – Schwelle 50 % bleibt vorläufig.
+NÄCHSTE: B9 (Crafting-Kosten über API, source "ahledger"); B8 (Markt-Reiter Spalte/Filter); B4b nach Antwort; F2 wartet auf 04.12.
