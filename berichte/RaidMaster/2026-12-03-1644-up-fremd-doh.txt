@@ -1,0 +1,37 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 16:44
+Thema: UP-FREMD-DOH (HOCH, Entscheid des Nutzers 16:47) + Frage "geteilte Tabelle aktiv" (NIEDRIG) – Uploader 2.3.36. Status: umgesetzt, zur Prüfung.
+NUR auf Zweig pruefung/uploader-2.3.36 (Commit d3049bcc, Basis = main mit 2.3.35), main unverändert (2.3.35).
+Unterschied gegen main: RaidMasterUploader/fremd.py, uploader.py, LIESMICH.txt, README_EN.txt, tests/test_fremd_doh.py (neu) +
+download/RaidMasterUploader.zip, md5 66bfcd80b85d2339ecd8a10b0764d5f2 (25 Einträge).
+Tests: 289 bestanden (+27 Teilfälle), py_compile ok, addon_check --report Exit 0, kein FEHLER.
+
+1. Umsetzung (fremd.py, nur Python-Bordmittel: urllib, ssl, http.client, socket – keine neue Abhängigkeit)
+   - Fremd._request: 1) Abruf wie bisher über den Namensdienst des Netzes. 2) Bricht er ab (is_abort: Reset/10054, TLS-Fehler inkl. falsches
+     Zertifikat der Sperradresse, Zeitlimit, Abbruch – NICHT "Name unbekannt"/kein Netz) -> EINMAL im selben Abruf-Versuch über DoH.
+     3) Gelingt es: doh_bis = jetzt + 24 Std.; in dieser Zeit zuerst DoH, danach wieder zuerst der Namensdienst des Netzes. Geht der gemerkte
+     DoH-Weg nicht mehr, wird er verworfen und in derselben Runde normal versucht.
+   - doh_resolve: https://cloudflare-dns.com/dns-query, dann https://dns.google/resolve (JSON, nur A-Einträge, Zertifikat dieser Dienste geprüft).
+   - get_via_ip/_PinnedHTTPS: TCP direkt zur DoH-Adresse, TLS mit server_hostname = api.ahledger.com (SNI), Host-Kopf api.ahledger.com,
+     Zertifikatsprüfung gegen api.ahledger.com (Kontext daten.ssl_context: Windows + certifi, CERT_REQUIRED + check_hostname). Ein Kontext ohne
+     Prüfung wird verweigert. Falsches Zertifikat -> Abbruch, nie ein zweiter Weg ohne Prüfung. doh_get verweigert jeden anderen Host als
+     api.ahledger.com; höchstens 2 Adressen je Versuch.
+   - Bedingungen AHledger unverändert: gleicher User-Agent, If-None-Match, Retry-After, 1 Abruf/Std. (DoH zählt zum selben Versuch; nach einem
+     Fehlschlag kein zweiter in derselben Stunde), Teilen (2.3.35) unverändert.
+   - Fenster: "Fremdpreise: Namensdienst des Netzes leitet AHledger um – über öffentlichen Namensdienst abgerufen (Zertifikat geprüft; gilt 24 Std.)."
+     fremd_status (stand.json) neu "weg": system / doh / system+doh; bei DoH-Fehler st["fremd"]["doh_fehler"] mit Grund.
+   - Frage "geteilte Tabelle aktiv (Rechner 13aa)": Ja, das hiess "Teilen eingeschaltet, eigene Nr.". Neu: "Fremdpreise: Teilen eingeschaltet
+     (eigene Rechner-Nr. 13aa) – höchstens 1 Abruf je Stunde für alle Uploader."
+2. Tests (tests/test_fremd_doh.py, 14)
+   - ECHTES TLS gegen lokalen HTTPS-Server mit eigener Test-Zertifizierungsstelle (openssl): richtiges Zertifikat für api.ahledger.com über
+     127.0.0.1 -> 200, Pfad und Host-Kopf "api.ahledger.com", User-Agent stimmt; Zertifikat für discord.com (wie die Swisscom-Adresse) ->
+     SSLCertVerificationError, KEINE Anfrage beim Server angekommen; unbekannte Stelle -> Abbruch; Prüfung abgeschaltet -> verweigert;
+     anderer Host als api.ahledger.com -> verweigert.
+   - DoH-Auflösung: Cloudflare weg -> Google; CNAME ignoriert; keine Quelle -> klare Meldung.
+   - Ablauf: Umleitung (Reset) -> DoH, Datei geschrieben, Zeile, weg=doh; nächste Stunde direkt DoH mit If-None-Match; nach 24 Std. wieder System.
+     DoH nicht erreichbar -> "netz", weg=system+doh, 59 Min. kein weiterer Versuch. Falsches Zertifikat über DoH -> nichts geschrieben, kein
+     doh_bis. Normaler DNS -> DoH nie benutzt. Kein Netz (getaddrinfo) -> kein DoH.
+   - GEGENPROBE 2.3.35 (ohne DoH): Reset -> "netz" + Meldung "setzt die Verbindung … zurück", kein zweiter Weg.
+3. Echter Lauf aus der Cloud-Sitzung (03.12. 16:40): doh_resolve -> 172.66.0.96, 162.159.140.98 (Cloudflare und Google gleich);
+   doh_get direkt über 162.159.140.98 mit Zertifikatsprüfung: HTTP 200, 312'751 Byte, 0,74 s, Tabelle gültig (7'080 Items).
+   Im Swisscom-Netz zu belegen (Nutzer, nach Annahme): Laptop-Fenster "Namensdienst des Netzes leitet AHledger um – über öffentlichen
+   Namensdienst abgerufen", danach Teilen "selbst geholt" und auf den anderen Rechnern "geteilt von Rechner 13aa".

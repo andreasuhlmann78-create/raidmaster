@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 03.12.2026 16:07 · Addon 3.0.54 (stabil) · Uploader 2.3.35 (main, angenommen 15:58)
+## Stand 03.12.2026 16:44 · Addon 3.0.54 (stabil) · Uploader 2.3.35 (main) · 2.3.36 auf Prüfzweig
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -14,7 +14,8 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Im Feld belegen: Laptop/PC auf 2.3.35, 502 -> Baum nur mit Änderungen, Zweig "ahledger" (1 Commit), Fenster "geteilt von Rechner <Nr.>".
+1. Bei "ANGENOMMEN" für 2.3.36 (UP-FREMD-DOH; Zweig pruefung/uploader-2.3.36, d3049bcc, md5 66bfcd80): rebase, fast-forward, Bericht 1644.
+1b. Im Feld belegen: Laptop/PC auf 2.3.35, 502 -> Baum nur mit Änderungen, Zweig "ahledger" (1 Commit), Fenster "geteilt von Rechner <Nr.>".
 2. Belegen: Laptop/PC auf 2.3.34 (stand.json "uploader"/"update"), Fensterzeile "Suche … X s"; PC: Fremdpreise-Diagnose.bat.
 3. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -26,6 +27,7 @@
 - Bot-Schlüssel auf den Bot-Server (Discord-Projekt).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 03.12. 16:47: Uploader umgeht die Swisscom-Umleitung von AHledger (DoH, nur api.ahledger.com) – UP-FREMD-DOH.
 - 03.12. 15:20/15:38: AHledger-Tabelle unter ALLEN Uploadern der Gilde teilen (UP-FREMD-TEIL).
 - 01.12. 05:05: Fremdpreise über den Uploader (UP-FREMD1).
 - 01.12. 06:22: Preise übernehmen, solange erlaubt (Stufe B bis 09.12.).
