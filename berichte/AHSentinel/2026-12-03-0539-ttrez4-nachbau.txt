@@ -1,0 +1,17 @@
+BERICHT AHSentinel – AHS-TTREZ4 (Spieltest 03.12. 05:25: TT-REZEPT im klassischen Berufsfenster nicht bestanden) – Nachbau, noch kein Code · 05:39
+Projekt-Sitzung AHSentinel.
+
+NACHBAU s461_ttrez_klassisch_ps (neu, im Repo, fest im Gesamtlauf; Ende-zu-Ende OHNE Stubs): klassische Berufe-API (Art "trade"), echter
+  Rezept-Index (Hintergrund-Arbeit), echte Herstellkosten, Entzauber-Rechnung für ein grünes Ergebnis, Tafel „Beste Rezepte“ zu, mit und ohne
+  ProfessionSentinel (PSActive), Prüfliste wie im Spiel. Ergebnis 0.65.522 (Code wie 0.65.521):
+  - Scan 16 Std. alt: Fenster-Art trade · im Berufsfenster ja · Herstellkosten 3035 · Prüfliste TT-REZEPT = erledigt · Gewinn-Vergleich
+    ausgeblendet (TT4 "älter als 30 Min. -> keine Rendite", gewollt seit 21.11.).
+  - frischer Scan: Rechnung nimmt "Herstellkosten (Rezept)", Prüfliste erledigt. Mit und ohne PS gleich. -> Im Nachbau NICHT nachstellbar.
+EINORDNUNG des Spielbilds: "keine Herstellkosten-Zeile" ist bei "Scan alt – vor 16 Std." GEWOLLT (TT4, dieselbe Regel wie für jeden Kaufpreis).
+  Der eigentliche Befund ist: kein Chat "TT-REZEPT erledigt". Der Haken kommt unabhängig vom Scan-Alter, sobald die Rechnung die Herstellkosten
+  hat (Tooltip.lua: how == "craft") – im Spiel also: Herstellkosten NICHT bekannt oder Fenster nicht erkannt. Mögliche Ursachen (Verdacht, zu messen):
+  (a) Rezept nicht im gemerkten Index (klassische Liste anders gelesen), (b) eine Zutat ohne Preis (z. B. Händler-Garn nie beim Händler gesehen:
+  Herstellkosten kennen Händlerpreise nur aus besuchten Händlern), (c) Fenster nicht erkannt (Cr.kind leer). Genau das schreibt die Diagnosezeile
+  TT-REZEPT (Entwicklermodus, je Item einmal je Sitzung): "Fenster offen …, kind …, gemerkte Rezepte N, dieses gefunden/NICHT gefunden, Zutat ohne
+  Preis: …". Nächster Schritt: diese Zeile aus /ahs protokoll des Nutzers lesen -> Ursache belegt -> eigene Version mit Gegenprobe.
+  Hinweis für den Spieltest: mit frischem Scan (< 30 Min.) zeigt der Tooltip zusätzlich die Zeile "Herstellkosten (Rezept)".
