@@ -1258,3 +1258,9 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     nicht an. Vorschlag: Baum mit base_tree = Baum des aktuellen Kopfs und nur den geänderten Pfaden (GitHub-Empfehlung "incrementally");
     Test mit grossem Baum (Nachbau: Antwort 422 "too large" bei > N Einträgen ohne base_tree). Bitte zusätzlich: wächst das Daten-Repo weiter
     (278,7 MB nach 9 Tagen)? Plan gegen Wachstum im Bericht (z. B. alte Lieferungen verdichten) – nur nach Entscheid des Nutzers löschen.
+>>> NACHTRAG UP-FREMD-URLERR – jetzt HOCH bestätigt (Nutzer 03.12. 06:42): "Der Fehler kam wieder bei Ledger im Uploader auf dem PC" – zweiter stündlicher
+    Abruf (~06:18) wieder URLError -> nicht vorübergehend. 2.3.31 holte am 01.12. echt – bitte belegen, auf WELCHEM Rechner (Laptop?) – heute PC.
+    Verdacht, zu messen (nicht raten): auf diesem Windows-PC scheitert TLS/Zertifikat (urllib meldet SSL CERTIFICATE_VERIFY_FAILED als URLError) oder DNS/Proxy.
+    Bitte: (a) e.reason im Fenster (Befund 05:30), (b) Fremdpreise-Diagnose-Befehl/Bat, der einmal abruft und Grund + Python-Version + ssl.OPENSSL_VERSION +
+    certifi ja/nein ausgibt, (c) Behebung je nach Grund (z. B. Zertifikate aus dem Windows-Speicher bzw. certifi – kein Abschalten der Prüfung!).
+    Solange das nicht geht, bekommt der Nutzer am PC keine AHledger-Preise (AHS-GEHIRN-LEDGER arbeitet im Nachbau).
