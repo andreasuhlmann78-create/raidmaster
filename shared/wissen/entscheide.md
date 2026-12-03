@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 05:02 | "Punkt zwei geht noch länger … bin erst ca. 12 Uhr zurück … er soll aber weiterarbeiten … wenn nichts zu tun: Masterplan." | Spieltests frühestens ~12:00; AHS wartet nicht darauf, nach T359 weiter mit Masterplan-Punkten ohne Spiel bis 12:00. |
 | 04:45 | Frage T359 (Sniper-Zielzeile abgeschnitten): "Ja, das darf er … aber nur das. Er soll weitermachen bis 12:00 heute Mittag." | SN-SCHUTZ gelockert NUR für eine Version, die in UI_Sniper.lua Breite/Text der Zielzeile ändert (keine Logik). AHS arbeitet durch bis 03.12. 12:00. |
 
 ## 02.12.2026
