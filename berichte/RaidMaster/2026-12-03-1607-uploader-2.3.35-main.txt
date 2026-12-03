@@ -1,0 +1,10 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 16:07
+Thema: Uploader 2.3.35 (UP-FREMD-TEIL, UP-502-BAUM, UP-UPD-NETZ, Netz-/Reset-Meldungen) nach Abnahme 15:58 auf main. Status: umgesetzt, zur Prüfung.
+
+- Zweig pruefung/uploader-2.3.35 (418eee57) auf aktuellen main gebracht (rebase, Inhalt unverändert), dann main per fast-forward. Commit auf main: 2f2345f4.
+- Unterschied Zweig gegen main vor dem Übernehmen: nur RaidMasterUploader/ + download/RaidMasterUploader.zip – nichts sonst.
+- download/RaidMasterUploader.zip auf origin/main: md5 1364acfaa018320b74feddcebfeb896b (= Bericht 1547 und Abnahme).
+- RaidMasterUploader/uploader.py auf origin/main: VERSION = "2.3.35". Uploader-Tests nach dem Rebase: 275 bestanden (+27 Teilfälle).
+- Laptop (2.3.34, 502 beim Baum): aktualisiert sich innerhalb ~10 Min. (Prüfung alle 10 Min., 1 Versuch je Version und Stunde) auf 2.3.35; danach
+  502/503/504 beim ganzen Baum -> sofort Baum nur mit Änderungen. Im Feld zu belegen: Fensterzeilen "… nur mit den Änderungen an …" und
+  "Fremdpreise: … geteilt von Rechner <Nr.>" bzw. "selbst geholt"; stand.json "uploader": "2.3.35", Zweig "ahledger" im Daten-Repo.

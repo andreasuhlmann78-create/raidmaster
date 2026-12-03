@@ -1,21 +1,20 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 03.12.2026 15:47 · Addon 3.0.54 (stabil) · Uploader 2.3.34 (main) · 2.3.35 auf Prüfzweig
+## Stand 03.12.2026 16:07 · Addon 3.0.54 (stabil) · Uploader 2.3.35 (main, angenommen 15:58)
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
 - AHledger-Feldreihenfolge an der Doku belegt; echter Lauf vom verbundenen Rechner: 7'044 Items, 310 KB, 304 mit ETag geht.
 - UP-FREMD1-C: Uploader 2.3.32 angenommen 05:25, rebased + fast-forward auf main (b6155cc4), Zip md5 65ef03d4. Frist weg,
   8 Spalten, User-Agent mit App-Name. Berichte 0504 und 0530.
-- Uploader 2.3.34 (= 2.3.33 + UP-UPD-FRIST) angenommen 13:16, rebased + fast-forward auf main (915fbf94), Zip md5 d21ed367.
+- Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 - Offizier B läuft mit Uploader 2.3.30 (Supervisor 28.11. 20:15).
 
 ## Gerade in Arbeit
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "ANGENOMMEN" für 2.3.35 (UP-FREMD-TEIL + UP-UPD-NETZ + UP-502-BAUM + Meldungen; Zweig pruefung/uploader-2.3.35, 418eee57,
-   md5 1364acfa): rebase, fast-forward, Bericht. Berichte 1335, 1519, 1547.
+1. Im Feld belegen: Laptop/PC auf 2.3.35, 502 -> Baum nur mit Änderungen, Zweig "ahledger" (1 Commit), Fenster "geteilt von Rechner <Nr.>".
 2. Belegen: Laptop/PC auf 2.3.34 (stand.json "uploader"/"update"), Fensterzeile "Suche … X s"; PC: Fremdpreise-Diagnose.bat.
 3. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
