@@ -1,0 +1,39 @@
+AHSentinel 0.65.534 – AHS-UI-ROT1 Rest: Wächter-Untertitel 440 -> 425 px (Freigabe Nutzer 03.12. 16:03, NUR diese Zahl in UI_Watcher.lua) + Prüfung
+"Text überdeckt Text/Knopf" (UIA.TextOverlaps) in T750 eingeschaltet – umgesetzt, zur Prüfung
+Zeit 17:36 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+UMSETZUNG:
+  - UI_Watcher.lua: genau eine Zahl (Zeile 36, sub:SetWidth 440 -> 425) + Kommentar. Watcher.lua unverändert. Sonst nichts in UI_Watcher.lua.
+  - TestRoutine.lua: UIA.TEXT_OVERLAP_IN_SCAN = true (vorher nie gesetzt = aus); Kommentar an der Stelle in UIA.Scan angepasst.
+DIFF UI_Watcher.lua (0.65.533 -> 0.65.534), vollständig:
+    36c36
+    <     sub:SetWidth(440)
+    ---
+    >     sub:SetWidth(425)   -- AHS-UI-ROT1 (Freigabe Nutzer 03.12. 16:03, nur diese Zahl): 440 überdeckte rechts 11 px (UIA.TextOverlaps)
+DIFF TestRoutine.lua, vollständig:
+    2819a2820
+    > UIA.TEXT_OVERLAP_IN_SCAN = true                 -- AHS-UI-ROT1: in T750 an (0.65.534)
+    2983,2984c2984,2985
+    <     -- AHS-UI-ROT1/ROT2: UIA.TextOverlaps (Texte gegen Texte/Knöpfe) läuft noch NICHT in T750 - sie findet im Reiter Wächter (UI_Watcher.lua,
+    <     -- gesperrt) eine Überdeckung; erst nach deren Behebung (Freigabe) hier einschalten. Bis dahin prüft s465 gezielt.
+    ---
+    >     -- AHS-UI-ROT1/ROT2: UIA.TextOverlaps (Texte gegen Texte/Knöpfe) in T750 - seit 0.65.534 an (Wächter-Untertitel 440 -> 425, Freigabe Nutzer
+    >     -- 03.12. 16:03); vorher aus, weil der Reiter Wächter (UI_Watcher.lua, gesperrt) eine Überdeckung hatte.
+BELEGE:
+  - s404_t750d_ui_daten (Teil ui, T750, feste Beispieldaten, echte Textbreite UI_REAL=1) in ALLEN 12 Sprachen (deDE enUS enGB frFR esES esMX itIT ptBR
+    ruRU koKR zhCN zhTW) auf 0.65.534: PASS, T750 "0 Befunde · geprüft 164 von 164 Ansichten" (je Art "-").
+    Gegenprobe: 0.65.533 + NUR die eingeschaltete Prüfung (TestRoutine 534, UI_Watcher 440): deDE T750 FAIL "4 Befunde · je Art: überlappt 4 · je
+    Ansicht: Kaufen > Wächter: 4" (Klassisch+Modern × 100+130 %); enUS 0 (kürzerer Text). -> die Prüfung greift, die Zahl behebt genau das.
+  - Wächter-/Reiter-/SN-Szenarien 0.65.533 gegen 0.65.534 (SIM_DET=1), alle PASS: s11_watcher_frequency, s11_watcher_legacy_pages, s267, s272c, s272w,
+    s320, s327, s357, s359, s53_de_watcher, s9_watcher, s9_watcher_fallback, s9_watcher_filters, s9_watcher_tip, s15_tab_groups, s18, s187 –
+    Ausgabe gleich (diff 0). Nur Zeit-/Bildzahlen anders: s261 (längstes Bild 7/5 ms, 62/56 Bilder), s311 (Bilder 3/4), s9_watcher_takt (Ø 0,61/0,73 ms),
+    s451 (Aufbau-Zeiten ALLER Reiter, auch unveränderter wie Verkaufen/Buchhaltung/Kaufen; Zeilen und Speicher gleich) – Messrauschen.
+SN-SCHUTZ: Freigabe Nutzer 16:03 genau eingehalten (UI_Watcher.lua eine Zahl + Kommentar). Sniper.lua, UI_Sniper.lua, Watcher.lua, Buy.lua, Seller.lua
+  unverändert; diff -rq gegen 0.65.533: nur UI_Watcher.lua, TestRoutine.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG.
+  s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.533 = 0.65.534.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 719, FEHLGESCHLAGEN 0 (gleiche Szenarien wie 0.65.533, jetzt mit Text-Überdeckung in T750 – u. a.
+   s404 in 12 Sprachen, s412, s465 in 12 Sprachen, s187; SHAPE-Meldung nur s459_a, gewollt). Kein neuer Test nötig: s404 prüft T750 "0 Befunde".
+   addon_check: AHSentinel-0.65.534.zip: OK
+   md5 AHSentinel-0.65.534.zip: 186b7f4b15a691e9a588e27ffce6bbfa
+NÄCHSTE: 0.65.535 AHS-GEHIRN-LEDGER L1 "Zähler im Addon" (+ Kommentar DepositIsEstimate in A:ListingDeposit).
