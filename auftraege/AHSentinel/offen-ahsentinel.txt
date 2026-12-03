@@ -9886,3 +9886,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
    2. Längste Lücke 81 ms – MEHR als 71/75 ms vor NACHLAUF1 (0.65.509). Steht im Prüflisten-Text "davon ProfessionSentinel …"? Wenn nicht: gapApi nicht
       erkannt oder die Lücke ist nicht PS. Ursache belegen (Schritt/Skript im längsten Bild).
   Nutzer startet jetzt TR-ALLES; /ahs protokoll folgt danach.
+
+>>> MT-Prüfung 03.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:49) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-03-0549-markt-tabellen.txt. Tests 20/20, 22/22, 6/6; neue Fassung lädt (lupa), 11 227 Bytes,
+    keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 49 Zellen, p 0..1, n >= 30 – ok. Fallzahlen weiter unter 16.11. (dieselben 7 Zellen wie 02.12.):
+    Entzaubern 2:4:a 1279 -> 825, 2:1:a 750 -> 597; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9, bis 0.8 425 -> 293; Verkauf de:1 11 -> 2, de:5 34 -> 21.
+    BEFUND MT-03a (gegen 02.12. fällt 2:1:a 600 -> 597; Ursache belegt, kein fehlender Stand – 33 Dateien, alle 4 Rechner, keine Datei von gestern fehlt;
+      gleiche Ursache wie MT-30a): Schlüssel D (t 577838, Item 4343, ev 167) steht in allen Ständen 22.11.–01.12. 12-mal, in tage/02.12. Laptop 10-mal,
+      in tage/03.12. NVITMSE 9-mal. Beide neuen Stände haben den Ring voll (3000 Einträge) und ihr ältester Eintrag ist genau t 577838 -> der Ring hat
+      gleiche Einträge am alten Rand verdrängt; merge_journals nimmt die Anzahl aus dem neuesten Stand. Nachgerechnet: Stände von gestern -> 600,
+      + Laptop 02.12. -> 598, + NVITMSE 03.12. -> 597; Schlüsselmenge gleich (969 D-Schlüssel), nur diese Anzahl weicht ab. Nur Befund (Werkzeug
+      addon-check/marktanalyse, Zuständigkeit Supervisor); Vorschlag MT-30a (je Schlüssel grösste Anzahl über alle Stände) weiter zur Prüfung.
+    BEFUND MT-03b (Speicher, Fortsetzung MT-02a): ohne Auslagerung rc 137 (8 GB, kein Swap). Mit 10-GB-Auslagerungsdatei: 33 Dateien rc 0 in 92 s.
+    Gegen 02.12. sonst keine fallende Fallzahl (Verkauf consum:1 32 -> 33, Entzaubern 2:8:a 2 -> 3). Wellen: 26-35 durch -> offen (0.858 -> 1.084),
+      36-45 durch -> offen (0.859 -> 1.046); 5-25 offen 1.357 -> 1.155, 46-55 durch 1.013 -> 1.044, 56-60 durch 0.952 -> 1.080.
+    KERN-ABGLEICH 03.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand) – kein Befund.
