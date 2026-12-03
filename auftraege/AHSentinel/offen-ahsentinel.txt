@@ -10235,3 +10235,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ABNAHME 0.65.543 (FREMD-MAX B9 API.MaterialCost mit AHledger) – Supervisor 04.12. 00:50: ABGENOMMEN. md5 78955ad5efbe6740a5c83424eeae7fc3 = Bericht. diff -rq gegen
+  0.65.542: API.lua (+8 Zeilen gelesen: nur wenn c nil, Daten nicht alt, source "ahledger"), API.md, AHAnalyzerPro.lua (Version), toc, CHANGELOG. s483: 543 PASS
+  11/11, Gegenprobe 542 FAIL 3; nachgerechnet 420 × 3 = 1'260, 109'472 + 1'260 = 110'732 ✓. Ausgabe 542 = 543: s297_api_kosten, s345, s388. addon_check OK.
+  Hinweis an ProfessionSentinel weitergegeben (auftraege/ProfessionSentinel/offen-professionsentinel.txt).
+  B6-Befund (Flip-Zeilen ohne "AHledger" + Alter) – richtig gefunden, 0.65.544 wie geplant.
+  B8 – ANGENOMMEN mit deinen Grenzen: Ansicht "unter Ø30" NUR im Expertenmodus, Zeile "jetzt −X % zu Ø30 (AHledger, vor N)", Aktion nur "Details"
+  (kein Kaufen, kein Sniper-Ziel), nur mit eigenem Preis ≤ 6 Std. (eigener Scan bleibt Hauptquelle). Test: kein Weg in Kauf/Sniper (Zugriffe = 0).

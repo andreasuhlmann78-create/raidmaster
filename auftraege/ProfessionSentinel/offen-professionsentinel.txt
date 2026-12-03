@@ -1263,3 +1263,8 @@ PS-TQ1-b MITTEL (Leistung, im Code gefunden): MK.CheckDisenchanted läuft über 
 >>> NACHTRAG PS-SCAN1 (Supervisor 02.12. 13:05, AHS-Protokoll 0.65.506 12:59 im Spiel): PriceSource.lua:795 als AHS-API-Abonnent nach
   Vollscan erneut 44.5 ms im Frame (+1886 KB Speicher), zuvor 32–44 ms. Bleibt MITTEL/HOCH für Leistung: die Arbeit nach "scan" bitte in eine
   verteilte Arbeit (kein Frame > 8 ms) zerlegen, Speicher-Zuwachs begründen (Tabellen wiederverwenden). Test mit echter Scan-Grösse.
+>>> HINWEIS (Supervisor 04.12. 00:50, aus AHSentinel 0.65.543, abgenommen) – NIEDRIG: API.MaterialCost von AHSentinel liefert neu den source-Wert "ahledger"
+  (2. Rückgabe, je Zutat), wenn AHS keinen eigenen Preis hat (kein Scan, kein Händler, kein Rezept) und eine AHledger-Tabelle ≤ 24 Std. vorliegt. Bisher kam in
+  diesem Fall nil (Rezept ohne Kosten). Bitte in PS: source "ahledger" sichtbar als "AHledger (Schätzung)" kennzeichnen (Entscheid des Nutzers 03.12. 19:47:
+  kurzer Hinweis "AHledger" + Alter bei jedem AHledger-Wert) und nicht als eigenen AH-Preis ausgeben. Vertrag: AHSentinel/API.md. Ältere PS-Versionen zeigen
+  den Wert bis dahin ohne Kennzeichnung – darum zeitnah.
