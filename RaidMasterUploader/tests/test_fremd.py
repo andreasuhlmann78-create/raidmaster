@@ -220,6 +220,20 @@ class Ablauf(Base):
                 self.assertLessEqual(len(fremd.net_reason(exc)), 160)
                 self.assertIn(want, self.st["fremd"]["status"])
 
+    def test_verbindung_zurueckgesetzt(self):
+        # Beleg 03.12. 15:16 (Laptop): AHledger setzt Verbindungen aus diesem Netz zurück -> eigene Meldung, Takt bleibt 1 Std.
+        import urllib.error
+        self.net.answers.append(urllib.error.URLError(ConnectionResetError(10054, "Eine vorhandene Verbindung wurde vom Remotehost geschlossen")))
+        self.assertEqual(self.f.tick(), "netz")
+        line = [x for x in self.logs if x.startswith("Fremdpreise:")]
+        self.assertEqual(len(line), 1)
+        self.assertIn("AHledger setzt die Verbindung aus diesem Netz zurück", line[0])
+        self.assertIn("10054", line[0])
+        self.assertEqual(self.st["fremd"]["naechster"], NOW + 3600)
+        self.clock[0] = NOW + 600
+        self.assertIsNone(self.f.tick())
+        self.assertFalse(fremd.is_reset(urllib.error.URLError("timed out")))
+
     def test_status_in_daten_lieferung(self):
         # UP-FREMD-URLERR: je Rechner belegbar – auch Fehler stehen in st["daten"]["fremd_status"] (-> stand.json)
         import urllib.error

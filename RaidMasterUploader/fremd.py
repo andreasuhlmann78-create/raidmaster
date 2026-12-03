@@ -139,6 +139,12 @@ def net_reason(e: BaseException) -> str:
     return out[:160]
 
 
+def is_reset(e: BaseException) -> bool:
+    """Verbindung von der Gegenstelle zurückgesetzt (ConnectionResetError, WinError 10054, ECONNRESET)."""
+    r = getattr(e, "reason", e)
+    return isinstance(r, ConnectionResetError) or isinstance(e, ConnectionResetError) or "10054" in str(r) or "reset by peer" in str(r).lower()
+
+
 def header(headers: dict, name: str) -> str:
     for k, x in (headers or {}).items():
         if str(k).lower() == name.lower():
@@ -498,7 +504,13 @@ class Fremd:
             why = net_reason(e)                          # UP-FREMD-URLERR (2.3.33): Grund nennen, nicht nur den Klassennamen
             self.s["status"] = f"kein Netz ({why})"
             self._done()
-            self.log(f"Fremdpreise: Abruf nicht möglich ({why}) – nächster Versuch in 1 Std.")
+            if is_reset(e):
+                # Beleg Supervisor 03.12. 15:16: AHledger (Cloudflare) setzt Verbindungen aus manchen Netzen zurück (10054) – kein Fehler
+                # des Uploaders; der 1-Std.-Takt bleibt (keine Häufung gegen AHledger)
+                self.log(f"Fremdpreise: AHledger setzt die Verbindung aus diesem Netz zurück ({why}) – ein anderer Rechner liefert "
+                         "ggf. die Preise; nächster Versuch in 1 Std.")
+            else:
+                self.log(f"Fremdpreise: Abruf nicht möglich ({why}) – nächster Versuch in 1 Std.")
             return "netz"
         if status == 304:
             self.s["status"] = "unverändert (304)"
