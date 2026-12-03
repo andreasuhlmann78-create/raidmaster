@@ -9869,3 +9869,6 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   gefunden (prüft Textbreite gegen eigenen Rahmen, nicht Überdeckung durch Nachbarn). Bitte: Zeile rechts neben den Knopf setzen oder kürzen; Prüfung in
   UIA um "Text überdeckt von Knopf/Rahmen" erweitern (alle Reiter, 12 Sprachen) mit Gegenprobe 0.65.521. Inhalt doppelt zum Hinweis in der Mitte
   ("Suchbegriff eingeben oder links eine Kategorie wählen.") – rote Zeile im Leerzustand evtl. ganz weglassen (psychologie.md: Rot nur bei Problem).
+  NACHTRAG AHS-UI-ROT1 (Bild 05:42:53, Einkauf > Rüstung, 242 Treffer): auch die normale Statuszeile beginnt unter dem Knopf ("…t aus dem letzten Scan (grau =
+  noch nicht bestätigt)") – es ist die Statuszeile des Einkaufs allgemein, nicht nur die rote. Gleiche Behebung.
+  Zur Kenntnis, im Spiel nachgerechnet und richtig: Entzaubern-Rechnung "Geprägter Lederumhang" 1,18×1s16=1s37 + 0,335×2s12=71 = 2s8 − 5 % 10 = 1s98 − Kauf 2s = −2c.
