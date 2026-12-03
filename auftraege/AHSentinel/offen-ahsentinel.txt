@@ -9845,3 +9845,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     (Cr:Open/ScheduleIndex) oder der Tooltip-Weg über das PS-Dock (Herkunft des Tooltips nicht das Blizzard-Fenster). Diagnosezeile TT-REZEPT folgt
     mit /ahs protokoll des Nutzers. Bitte schon jetzt im Nachbau: klassisches TradeSkill-Fenster (kind trade) + PS-Dock, Tafel aus, Tooltip über
     Rezept-Ergebnis -> Herstellkosten? Gegenprobe/Test als s461.
+>>> KORREKTUR SPIELTEST 2 TT-REZEPT (Supervisor 03.12. 05:30, Protokoll v0.65.521 05:27:31 + Bild 05:27:45): BESTANDEN – mein "NICHT BESTANDEN" von 05:26 war
+  FALSCH. Belege: Chat "Prüfliste AHSentinel: TT-REZEPT erledigt (erkannt) – Berufsfenster, Item 5766: Rechnung nimmt ‚Herstellkosten (Rezept)' 66s 66c
+  statt AH-Kaufpreis (Vergleich wegen altem Scan ausgeblendet)". Die Geringe Hexerrobe (TT-REZEPT Item 16607 "gemerkte Rezepte 25, dieses NICHT gefunden")
+  kennt die Figur NICHT (Tooltip "Ihr habt diese Vorlage noch nicht gesammelt") -> keine Herstellkosten ist richtig. Den Nachbau-Auftrag s461 von 05:26
+  ZURÜCKGENOMMEN. Berufsfenster laut Diagnose "modern" (nicht klassisch, wie ich aus dem Bild geschlossen hatte).
+  BERUF-MERKEN im Spiel: "Rechenzeit 13.7 ms in 3 Bildern, längstes Stück 6.5 ms · 25 Rezepte" – Ziel ≤ 8 ms je Bild ERFÜLLT (0.65.513 bestätigt).
+  HINWEIS NIEDRIG: dieselbe Zeile "Speicher +4674 KB" für 25 Rezepte – Verdacht, zu messen: Sprung der Lua-Stringtabelle (leistung.md), nicht
+  Remember selbst; nur beobachten (kein Ruckeln, da in 3 Bildern).
