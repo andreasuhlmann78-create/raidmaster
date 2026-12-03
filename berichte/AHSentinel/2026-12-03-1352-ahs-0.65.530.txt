@@ -1,0 +1,134 @@
+AHSentinel 0.65.530 – AHS-BUY-QUAL1 (HOCH, Befund Supervisor 12:52, Spieltest 0.65.528 12:46) Einkauf: Einordnen nachgeladener Seltenheit in
+Portionen, kein unpack grosser Listen (Freigabe 06:20 "Laden/Aufbereiten/Anzeigen der Einkaufsliste" – nur Buy.lua/UI_Buy.lua, Kauflogik nicht
+berührt) – umgesetzt, zur Prüfung
+Zeit 13:52 (Europe/Zurich, 03.12.).
+Projekt-Sitzung AHSentinel
+
+URSACHE BESTÄTIGT (Nachbau, Code 0.65.529):
+  (1) B:ResolveQualityPending lief im Hauptfaden (UI_Buy ITEMINFO_LOADED, C_Timer 0,3 s), je Item lineare Suche über alle Zeilen: mit 7'900 Zeilen
+      und 721 offenen Items EIN Bild 122 ms im Nachbau (Zeile LANGSAM "Einkauf nach Item-Daten: 122 ms"); im Spiel bis 551 ms.
+  (2) { unpack(self.results) } bei 9'191 Zeilen: "Buy.lua:530: too many results to unpack" (s472 Teil d auf 0.65.529). Über den pcall in
+      ItemInfoInner verschluckt -> im Nachbau blieben ALLE 721 offen, 0 eingeordnet (Teil a auf 0.65.529).
+  (3) Zusätzlich gefunden: nach Item-Daten sortierte UI_Buy eine grosse Liste (Sortierung Itemstufe/Name) am Stück im Hauptfaden (Teil e auf 0.65.529:
+      1× mit 9'191 Zeilen).
+LÖSUNG:
+  (a) Buy.lua B:ResolveQualityPending(paced): "schon in der Liste" über eine Menge der itemIDs (einmal je Durchgang bzw. nach Wechsel der Liste);
+      feste Reihenfolge (Kopie der Schlüssel), neue Suche während der Pausen -> Abbruch (Rest gehört zur alten). Neu B:ResolveQualityLater: Aufgabe
+      "buy-qual", A:Pause je B.PAUSE_QUAL = 25 Items, neue Item-Daten während des Laufs -> zweiter Lauf (qualAgain), danach BUY_CHANGED (grosse Liste
+      wie bei der Suche über UI:RefreshLater). UI_Buy ITEMINFO-Weg ruft ResolveQualityLater (ohne Aufgaben-System wie bisher direkt).
+  (b) Kopie der Liste mit Schleife (B.CopyList). Suche nach "unpack(" in ALLEN Dateien: einzige grosse Liste war Buy.lua:530. Übrige Stellen: Farben
+      (SetTextColor/SetColorTexture, 3–4 Werte), Argumente/Rückgabewerte von pcall-Hüllen (AHAnalyzerPro 226/653, Locale 54, Diag 118, Crafting 35,
+      Seller 1906, Sniper 4002, Ketten 176, SelfTest 1101, Disenchant 1158/1163/1519 Zwischenspeicher von Rückgabewerten, Forecast 1065 Testwert,
+      Tooltip 1851 Zeilen-Teile) – alle klein, keine Liste.
+  (c) Ein Item verlässt qualPending erst nach dem Entscheid (eingeordnet oder bewusst weggelassen).
+  (d) NUR GEMESSEN (Code gelesen): die Einkauf-Anfragen gehen NICHT durch die Drossel A:ItemInfoAllowed – Buy.lua:502 C_Item.RequestLoadItemDataByID
+      und Buy.lua:492 GetItemInfo direkt. Die Drossel stellt also keine Einkauf-Anfrage zurück; die 1'686 zurückgestellten kamen aus anderen Aufgaben.
+      Ob deren spätere Antworten das Nachladen der Einkauf-Seltenheit verlängern (gemeinsame Server-Antworten): Verdacht, zu messen – im Spiel mit
+      0.65.530 Zeitpunkt der letzten Zeile "Einkauf nach Item-Daten"/"buy-qual" gegen ITEMINFO "zurückgestellt" ansehen. Nichts geändert.
+  UI_Buy: Itemstufe/Name-Sortierung grosser Listen (> 400) nach Item-Daten über UI:RefreshLater (Portionen) statt am Stück.
+DIFF UI_Buy.lua (0.65.529 -> 0.65.530), vollständig:
+    1098c1098,1101
+    <     if A.Buy and A.Buy.ResolveQualityPending then
+    ---
+    >     -- AHS-BUY-QUAL1: als Hintergrund-Aufgabe (B:ResolveQualityLater, neu zeichnen dann über BUY_CHANGED); ohne Aufgaben wie bisher sofort
+    >     if A.Buy and A.Buy.ResolveQualityLater and A.Job and A.HasJob then
+    >         pcall(A.Buy.ResolveQualityLater, A.Buy)
+    >     elseif A.Buy and A.Buy.ResolveQualityPending then
+    1110a1114,1115
+    >             -- AHS-BUY-QUAL1: grosse Liste nach Itemstufe/Name neu sortieren in Portionen (UI:RefreshLater), nicht am Stück in diesem Bild
+    >             if (p.results.sortKey == "ilvl" or p.results.sortKey == "name") and BuyRowsN() > BIG_ROWS and UI.RefreshLater then UI:RefreshLater(); return end
+DIFF Buy.lua (0.65.529 -> 0.65.530), vollständig:
+    515c515,527
+    < function B:ResolveQualityPending()
+    ---
+    > -- AHS-BUY-QUAL1 (HOCH, Spieltest 0.65.528 12:46: "Einkauf nach Item-Daten" bis 551 ms bei 9'191 Zeilen und 721 offenen Qualitäten):
+    > -- (a) "schon in der Liste" über eine Menge der itemIDs (einmal je Durchgang bzw. nach einem Wechsel der Liste aufgebaut) statt je Item linear über
+    > --     alle Zeilen; mit paced in einer Aufgabe in Portionen (A:Pause je PAUSE_QUAL Items) - siehe B:ResolveQualityLater;
+    > -- (b) Kopie der Liste mit einer Schleife: { unpack(liste) } scheitert in Lua 5.1 ab ~8'000 Werten ("too many results to unpack");
+    > -- (c) ein Item verlässt qualPending erst, wenn es entschieden ist (eingeordnet oder bewusst weggelassen) - vorher fehlte es nach dem Fehler.
+    > B.PAUSE_QUAL = 25
+    > local function CopyList(t)
+    >     local c = {}
+    >     for i = 1, #t do c[i] = t[i] end
+    >     return c
+    > end
+    > B.CopyList = CopyList
+    > function B:ResolveQualityPending(paced)
+    517,520c529,540
+    <     for id, e in pairs(self.qualPending) do
+    <         local quality, ilvl, req = self:ItemQuality(id)
+    <         if quality ~= nil then
+    <             self.qualPending[id] = nil
+    ---
+    >     -- feste Reihenfolge (Kopie der Schlüssel): während der Pausen darf qualPending wachsen oder (neue Suche) ersetzt werden
+    >     local ids = {}
+    >     for id in pairs(self.qualPending) do ids[#ids + 1] = id end
+    >     local pend = self.qualPending
+    >     local have, haveFor
+    >     for i, id in ipairs(ids) do
+    >         if paced and i % self.PAUSE_QUAL == 0 then A:Pause() end
+    >         if self.qualPending ~= pend then break end                   -- neue Suche: Rest gehört zur alten
+    >         local e = pend[id]
+    >         local quality, ilvl, req
+    >         if e then quality, ilvl, req = self:ItemQuality(id) end
+    >         if e and quality ~= nil then
+    527,532c547,561
+    <                 local dup = false
+    <                 for _, x in ipairs(self.results or {}) do if x.itemID == id then dup = true; break end end
+    <                 if lvlOK and not dup then
+    <                     if self.results == self.snapshot or self.results == self.partial then self.results = { unpack(self.results) } end
+    <                     table.insert(self.results, r)
+    <                     added = added + 1
+    ---
+    >                 if lvlOK then
+    >                     local list = self.results or {}
+    >                     if haveFor ~= list then
+    >                         have, haveFor = {}, list
+    >                         for _, x in ipairs(list) do if x.itemID then have[x.itemID] = true end end
+    >                     end
+    >                     if not have[id] then
+    >                         if self.results == nil or self.results == self.snapshot or self.results == self.partial then
+    >                             self.results = CopyList(self.results or {})
+    >                             haveFor = self.results                   -- gleicher Inhalt, die Menge bleibt gültig
+    >                         end
+    >                         table.insert(self.results, r)
+    >                         have[id] = true
+    >                         added = added + 1
+    >                     end
+    534a564
+    >             pend[id] = nil                                           -- (c) erst jetzt: entschieden
+    537a568,583
+    > end
+    > -- AHS-BUY-QUAL1 (a): Einordnen nach ITEMINFO_LOADED als Hintergrund-Aufgabe "buy-qual" (vorher im Hauptfaden, ein Bild); kommen während des
+    > -- Laufs neue Item-Daten, läuft sie danach noch einmal. Neu gezeigt wird über BUY_CHANGED (grosse Listen in Portionen, wie bei der Suche).
+    > function B:ResolveQualityLater()
+    >     if not next(self.qualPending) then return false end
+    >     if A:HasJob("buy-qual") then self.qualAgain = true; return true end
+    >     A:Job("buy-qual", function()
+    >         local n = 0
+    >         repeat
+    >             self.qualAgain = nil
+    >             n = n + self:ResolveQualityPending(true)
+    >         until not (self.qualAgain and next(self.qualPending))
+    >         self.qualAgain = nil
+    >         if n > 0 then Changed() end
+    >     end)
+    >     return true
+BELEGE:
+  - NEU s472_buy_qual_portionen (20 Prüfungen; 9'191 Zeilen = Zwischenstand der Suche, 721 offene Items: 361 passende Qualität, 360 nicht, dazu 1 schon
+    gelistetes): a) über ITEMINFO_LOADED -> 9'552 Zeilen, 361 eingeordnet, 0 doppelt, 0 offen, Zwischenstand unverändert, 0 LANGSAM-Zeilen, längster
+    Schritt der Aufgabe buy-qual 2,4–3,7 ms (≤ 8); b) neue Suche während der Aufgabe -> nichts in die neue Liste; c) Item-Daten während des Laufs ->
+    zweiter Lauf ordnet ein; d) direkter Aufruf mit 9'191 Zeilen ohne Fehler; e) Einkauf offen, Sortierung Itemstufe, 9'191 Zeilen: nach Item-Daten
+    0× im Hauptfaden, 2× in einer Aufgabe sortiert. 0.65.530 PASS 20/20; Gegenprobe 0.65.529 FAIL 6 (a: 0 eingeordnet, 721 offen; d: "Buy.lua:530:
+    too many results to unpack"; e: 1× im Hauptfaden). Mit QUAL_N=7900 auf 0.65.529: LANGSAM "Einkauf nach Item-Daten: 122 ms".
+  - Kauf-/Einkauf-Szenarien VOLLSTÄNDIGE Ausgabe 0.65.529 = 0.65.530: s10_buy_tab, s10_buy_commodity, s10_buy_item, s10_buy_legacy_pages,
+    s10_buy_priority, s11_buy_switch_fast, s11_buy_instant_snapshot, s12_bid_deals_legacy, s13_ilvl_filter, s73_buy_gone, s352, s353, s355, s358,
+    s397, s469; s208 und s467 nur Zähler gelesener Globale (issecretvalue 38/39, BuffSentinelAPI 170/177/182) – schwanken auch zwischen zwei Läufen
+    DERSELBEN Version (je zweimal gemessen), s467 dazu die Zeitzeile B:Search 2,4/2,2 ms.
+SN-SCHUTZ: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Seller.lua unverändert; diff -rq gegen 0.65.529: nur Buy.lua, UI_Buy.lua,
+  AHAnalyzerPro.lua (Version), toc, CHANGELOG. s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.529 = 0.65.530.
+   FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 715, FEHLGESCHLAGEN 0 (714 + s472; SHAPE-Meldung nur s459_a, gewollt). Ein erster FULL wurde nach
+   wenigen Szenarien angehalten, weil der Sortier-Weg (Teil e) noch ohne Test war; Test ergänzt, FULL neu.
+   addon_check: AHSentinel-0.65.530.zip: OK
+   md5 AHSentinel-0.65.530.zip: 0e847084b52d53a236626f259933e50b
+NÄCHSTE: 0.65.531 AHS-VS-LECK1 (c) T459 eigener Zuwachs getrennt + Testbericht "letzte Scans" mit Datum.
