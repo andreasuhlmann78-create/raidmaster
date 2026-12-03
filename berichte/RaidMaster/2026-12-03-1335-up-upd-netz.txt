@@ -1,0 +1,30 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 13:35
+Thema: UP-UPD-NETZ (MITTEL, Folgepunkt aus der Abnahme 2.3.34) – Uploader 2.3.35. Status: umgesetzt, zur Prüfung.
+NUR auf Zweig pruefung/uploader-2.3.35 (Commit e30b660f, Basis = main mit 2.3.34), main unverändert (2.3.34).
+Unterschied gegen main: RaidMasterUploader/selfupdate.py, uploader.py, tests/test_upd_frist.py + download/RaidMasterUploader.zip,
+md5 5fb1fbeb36a0bd5415ab49d009324f11 (25 Einträge). Tests: 258 bestanden (+24 Teilfälle), py_compile ok, addon_check --report Exit 0, kein FEHLER.
+
+Umsetzung
+- uploader.run() (Einstieg aus uploader.bat): fängt jeden Fehler aus main() ab (nicht Strg+C) und ruft after_crash().
+- after_crash(): Fehler eine Zeile ins Fenster. War es ein FRISCHES Update DIESES Prozesses – Status "nach" = eigene Version, "laeuft", pid =
+  eigener Prozess, "von" ≠ eigene Version, höchstens CRASH_RESTORE_SECONDS = 600 s seit Beginn des Updates, noch nicht zurückgestellt,
+  _update/alt vorhanden –:
+    1. alte Programmdateien aus _update/alt zurück (selfupdate.restore mit skip uploader.bat: die laufende .bat nie ersetzen),
+    2. Status "zurueck" + "grund" schreiben (nur einmal je Übergabe),
+    3. Fenster: "Die neue Version … ist nach dem Update abgestürzt – alte Version … wiederhergestellt (n Dateien) und wird gestartet.",
+    4. Zeile an #testberichte (test_webhook_url, JSON, keine Pfade/Namen, allowed_mentions leer),
+    5. Instanz freigeben, alte Version über uploader.bat in neuem Fenster starten (wie beim Update), dieses Fenster endet nach 5 s.
+  Sonst (normaler Start, zu spät, anderer Prozess, kein Update, ohne _update/alt): Fenster "Bitte den Uploader neu starten (uploader.bat
+  doppelklicken). Hilft das nicht: in Discord /uploader ausführen." + Zeile an #testberichte; der Fehler bleibt sichtbar (pause in der .bat).
+- Keine Schleife: die wiederhergestellte alte Version versucht dasselbe Update frühestens nach 1 Std. (selfupdate "versuch" im Zustand,
+  RETRY_SECONDS), "zurueck" verhindert eine zweite Rückstellung derselben Übergabe.
+- Konfiguration wird im Absturzfall nur gelesen (kein load_config – das würde bei fehlender Datei auf Enter warten).
+Tests (tests/test_upd_frist.py, neu AbsturzNachMeldung, 4 Tests + 4 Teilfälle)
+- frisches Update: alte uploader.py/fremd.py zurück, uploader.bat unverändert, 1x gestartet, 1x Instanz frei, Status zurueck/grund,
+  1 Zeile #testberichte ohne Pfad; zweiter Absturz derselben Übergabe -> nur Hinweis.
+- Gegenproben (nur Hinweis, nichts zurückgestellt, nichts gestartet): zu spät (601 s), anderer Prozess, kein Update (Neustart), nie gemeldet;
+  ohne _update/alt.
+- run(): "zurueck" -> kein Fehler nach aussen; "hinweis" -> Fehler bleibt sichtbar.
+- Gegenprobe UP-UPD-FRIST jetzt fest gegen 2.3.32 (Commit b6155cc4) statt origin/main (dort steht inzwischen 2.3.34 -> wäre übersprungen).
+Grenze (bewusst): stürzt die neue Version so früh ab, dass sie gar nicht bis zur Meldung kommt, rollt wie bisher die alte Version selbst zurück
+(Frist 60 s). Ein Absturz nach > 10 Min. gilt nicht mehr als Update-Folge -> Hinweis "neu starten".
