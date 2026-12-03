@@ -1,0 +1,43 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 15:47
+Thema: UP-FREMD-TEIL (HOCH, Entscheide 15:20 + ERWEITERUNG 15:38) – in Uploader 2.3.35 zusammen mit UP-502-BAUM, UP-UPD-NETZ, Netz-/Reset-
+Meldungen (Berichte 1335, 1519). Status: umgesetzt, zur Prüfung.
+NUR auf Zweig pruefung/uploader-2.3.35 (Commit 418eee57, Basis = aktueller main mit 2.3.34), main unverändert (2.3.34).
+download/RaidMasterUploader.zip auf dem Zweig: md5 1364acfaa018320b74feddcebfeb896b (25 Einträge). Ersetzt f5efcf47/md5 7164c29c.
+Tests: 275 bestanden (+27 Teilfälle), py_compile ok, addon_check --report Exit 0, kein FEHLER.
+
+1. Weg (gildenweit, alle Uploader mit Daten-Repo-Zugang = alle, die in stand.json liefern)
+   - Ort: PRIVATES Daten-Repo (über daten.GitHubAPI mit dem Token aus daten_config.json), eigener Zweig "ahledger". Nie raidmaster (öffentlich);
+     Test test_nie_im_oeffentlichen_repo + Code: fremd.Shared(deliverer.api, …) – es gibt keinen anderen Schreibweg.
+   - Inhalt des Zweigs: GENAU ein Commit, Vorgänger: keiner (parents []), Baum mit ahledger.txt (die Tabelle, wie von AHledger) und
+     fremd.json (Vermerk: format, markt, stand, geholt, abruf, von = Rechner-Nr., etag, nennung; bei Bedarf holt/seit, nicht_vor, fehl).
+     Jedes Schreiben = neuer Commit ohne Vorgänger + Zweig darauf setzen (force) -> KEIN Git-Verlauf, kein Archiv.
+     Beleg im Test (kein_verlauf, nach jeder Runde, auch über 3 Std. = 180 Runden): Kopf des Zweigs hat parents [] und genau die 2 Dateien.
+     Grenze (ehrlich): ein ersetzter Commit hängt an keinem Zweig mehr und ist in keinem Klon enthalten; über seine Kennung ist er bei GitHub
+     bis zum Aufräumen (GC) noch abrufbar. Andere Wege (Discord-Nachricht löschen) haben dieselbe Grenze (Anhang-Links bleiben eine Zeit).
+     main/sicherung werden nicht berührt (eigener Zweig), der Leser/Guard der Lieferungen sieht ihn nicht.
+   - Rechner-Nr.: 4 Zeichen aus dem Rechnernamen (sha1), Name kommt nirgends hin. Fenster: "… – geteilt von Rechner <Nr.>" / "selbst geholt".
+2. Ablauf je Uploader (Fremd._tick_shared)
+   1) Vermerk lesen. Tabelle vorhanden, Markt stimmt, geholt < 1 Std. -> übernehmen (gleiche Prüfungen wie selbst geholt: parse_table mit Kopf,
+      Markt, Zeit, Anzahl, 9 Felder), KEIN Abruf. Nächstes Nachsehen: geholt + 1 Std. + Versatz 0–119 s je Rechner.
+   2) Hat irgendwer in der letzten Stunde eine HTTP-Antwort bekommen (abruf) oder gilt Retry-After (nicht_vor) -> warten (für alle).
+   3) Eigener Abruf-Versuch höchstens 1x je Stunde je Rechner (auch ohne Antwort) – dazwischen alle 5 Min. nach einer geteilten schauen (nur GitHub).
+   4) "holt gerade" eines anderen < 5 Min. -> warten (Sperre mit Zeitlimit, test_sperre_mit_zeitlimit: ausgefallener Holer -> nach Ablauf holt der nächste).
+   5) Eigenen Vermerk schreiben, 3 s warten, nachlesen; nur wenn er noch gilt -> abrufen.
+   6) 200 -> Tabelle teilen (ersetzt die alte); 304 -> geteilte Tabelle gilt weiter (geholt neu, Tabelle bleibt); 429/503 -> nicht_vor für alle;
+      andere Antwort -> abruf vermerkt; KEINE Antwort (10054, Zeitüberschreitung: AHledger hat nichts erhalten) -> Vermerk sofort frei, der nächste darf.
+   Daten-Repo nicht erreichbar -> diese Runde wie bisher selbst holen (1x/Std.), Zeile einmal.
+3. Zählung "≤ 1 Abruf je Stunde für alle" (tests/test_fremd_teil.py, echte GitHubAPI gegen nachgebautes privates Repo, 3 Rechner):
+   - test_einer_holt_andere_uebernehmen: 1 Abruf, alle 3 haben die Tabelle; Zeile "geteilt von Rechner <Nr.>" ohne Namen.
+   - test_drei_stunden_je_stunde_ein_abruf: 180 Minuten-Runden -> genau 3 Abrufe, je ≥ 3600 s auseinander; Zweig immer 1 Commit ohne Vorgänger.
+   - GEGENPROBE test_ohne_teilen_holt_jeder: ohne Teilen (wie ≤ 2.3.34) 3 Abrufe in derselben Minute; kein Zweig angelegt.
+   - test_holer_offline_naechster_holt: PC 10054 -> Laptop holt in derselben Runde, PC übernimmt nach 5 Min. ohne zweiten eigenen Abruf.
+   - test_gesperrtes_netz_keine_haeufung: alle 10054 über 2 Std. -> je Rechner ≤ 2 Versuche, ≥ 1 Std. auseinander.
+   - test_http_antwort_zaehlt_fuer_alle: 429 mit Retry-After 2 Std. -> 100 Min. lang kein weiterer Abruf von irgendwem.
+   - test_gleichzeitig_hoechstens_ein_abruf / test_vermerk_ueberschrieben_holt_nicht: zweiter Rechner sieht "holt gerade" bzw. verliert den
+     Vermerk -> 1 bzw. 0 Abrufe.
+   - test_304_haelt_geteilte_tabelle_frisch, test_kaputte_geteilte_tabelle (verworfen, kein Abruf), test_daten_repo_weg_holt_selbst.
+4. Alte Uploader (≤ 2.3.34) kennen den Zweig nicht und holen weiter selbst (unverändert); sie stören das Teilen nicht und werden nicht gebrochen
+   (Lieferung main/sicherung unberührt). Bis alle auf 2.3.35 sind, kann es daher noch mehr als 1 Abruf/Std. geben (je alter Uploader 1/Std.,
+   wie bisher). Nennung "Prices from AHledger (ahledger.com)" und Alter (stand) unverändert in der Datei für AHS.
+5. Rechner laut stand.json 15:14 (Nachtrag Supervisor, ohne Namen): Laptop 2.3.34 (Reset 10054), PC 2.3.32 (kein fremd_status), Offizier A 2.3.31,
+   Offizier B 2.3.30 offline. Einordnung je Rechner mit fremd_status folgt, sobald sie auf ≥ 2.3.33 sind.
