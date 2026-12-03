@@ -1,6 +1,6 @@
 {
-  "geprueft": "2026-12-03T15:00:30Z",
-  "commit": "03439bd",
+  "geprueft": "2026-12-03T15:45:44Z",
+  "commit": "236239a",
   "ok": true,
   "fehler": null,
   "hinweis": "Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.",
@@ -8,19 +8,19 @@
     {
       "datei": "announce/addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md",
       "kanal": "addon-hilfe",
-      "seit_push_min": 14646,
+      "seit_push_min": 14691,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/ahsentinel__ahsentinel-0-vorstellung-1.8.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 35153,
+      "seit_push_min": 35199,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
-      "datei": "announce/ahsentinel__ahsentinel-0.65.531.md",
+      "datei": "announce/ahsentinel__ahsentinel-0.65.532.md",
       "kanal": "ahsentinel",
       "seit_push_min": 35,
       "abdeckung": 1.0,
@@ -29,126 +29,126 @@
     {
       "datei": "announce/ahsentinel__ahsentinel-hilfe-1.0.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 42351,
+      "seit_push_min": 42396,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/barrow-taktik__uebersicht-1.1.md",
       "kanal": "barrow-taktik",
-      "seit_push_min": 43181,
+      "seit_push_min": 43226,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/buffsentinel__buffsentinel-0-vorstellung-12.md",
       "kanal": "buffsentinel",
-      "seit_push_min": 42301,
+      "seit_push_min": 42346,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/buffsentinel__buffsentinel-0.9.104.md",
       "kanal": "buffsentinel",
-      "seit_push_min": 1912,
+      "seit_push_min": 1957,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/guildsentinel__guildsentinel-0-vorstellung-19.md",
       "kanal": "guildsentinel",
-      "seit_push_min": 30680,
+      "seit_push_min": 30725,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/guildsentinel__guildsentinel-0.9.66.md",
       "kanal": "guildsentinel",
-      "seit_push_min": 8997,
+      "seit_push_min": 9042,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/hyjal-taktik__uebersicht-1.1.md",
       "kanal": "hyjal-taktik",
-      "seit_push_min": 43181,
+      "seit_push_min": 43226,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/levelpilot__levelpilot-3.13.36.md",
       "kanal": "levelpilot",
-      "seit_push_min": 611,
+      "seit_push_min": 657,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/levelpilot__levelpilot-uebersicht-3.12.94.md",
       "kanal": "levelpilot",
-      "seit_push_min": 21957,
+      "seit_push_min": 22003,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/lore__alpine-vanguard-vorstellung-1.0.md",
       "kanal": "lore",
-      "seit_push_min": 46904,
+      "seit_push_min": 46949,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/mc-feuerresi__feuerresi-1.1.md",
       "kanal": "mc-feuerresi",
-      "seit_push_min": 43181,
+      "seit_push_min": 43226,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/onyxia-feuerresi__feuerresi-1.0.md",
       "kanal": "onyxia-feuerresi",
-      "seit_push_min": 52323,
+      "seit_push_min": 52368,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/onyxia-taktik__onyxia-video-1.0.md",
       "kanal": "onyxia-taktik",
-      "seit_push_min": 53747,
+      "seit_push_min": 53792,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/professionsentinel__professionsentinel-0-vorstellung-1.27.md",
       "kanal": "professionsentinel",
-      "seit_push_min": 29429,
+      "seit_push_min": 29475,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/professionsentinel__professionsentinel-0.9.102.md",
       "kanal": "professionsentinel",
-      "seit_push_min": 7440,
+      "seit_push_min": 7485,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/raid-addon__raidmaster-3.0.54.md",
       "kanal": "raid-addon",
-      "seit_push_min": 6937,
+      "seit_push_min": 6982,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/threatsentinel__threatsentinel-0-vorstellung-2.2.md",
       "kanal": "threatsentinel",
-      "seit_push_min": 44609,
+      "seit_push_min": 44655,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/threatsentinel__threatsentinel-2.5.34.md",
       "kanal": "threatsentinel",
-      "seit_push_min": 6146,
+      "seit_push_min": 6191,
       "abdeckung": 1.0,
       "status": "ok"
     }
@@ -159,7 +159,7 @@
       "version": "0.65.486",
       "datei": "download/AHSentinel-0.65.486.zip",
       "kanal": "ahsentinel",
-      "seit_push_min": 2760,
+      "seit_push_min": 2805,
       "status": "ok",
       "gepostet": "2026-12-01 17:08 UTC",
       "anhang": [
@@ -171,7 +171,7 @@
       "version": "3.0.54",
       "datei": "RaidMaster/RaidMaster.toc",
       "kanal": "raid-addon",
-      "seit_push_min": 6937,
+      "seit_push_min": 6982,
       "status": "ok",
       "gepostet": "2026-11-27 09:01 UTC",
       "anhang": [
