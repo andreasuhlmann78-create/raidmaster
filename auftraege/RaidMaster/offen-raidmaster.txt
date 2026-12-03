@@ -1433,3 +1433,6 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   (b) Kopf des Zweigs ohne Vorgänger nach 3 Läufen; (c) Actions-Minuten je Lauf und hochgerechnet je Monat (Grenze privates Repo beachten);
   (d) Uploader-Test: zentrale Tabelle frisch -> kein eigener Abruf; zentral 3 Std. alt -> Reserve greift, höchstens 1 Abruf/Std.; Gegenprobe 2.3.36.
   Keine Workflow-Logs mit Tabelleninhalt; keine Spielernamen/Rechnernamen.
+>>> ZUSATZ UP-FREMD-ZENTRAL (Nutzer 03.12. 19:29): fertig bauen, dann auf die Abnahme des Supervisors WARTEN; erst nach "ANGENOMMEN" veröffentlichen
+  (main/Workflow scharf schalten, Uploader-Zip). Bis dahin: Workflow nur auf dem Prüfzweig bzw. nur workflow_dispatch für den einen Testabruf, KEIN stündlicher
+  Zeitplan aktiv, Uploader-Änderung nur auf dem Prüfzweig.
