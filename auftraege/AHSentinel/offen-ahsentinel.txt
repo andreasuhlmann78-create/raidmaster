@@ -10032,3 +10032,23 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Aufgabe ändert nichts (self.search ~= s). Kauflogik nicht berührt – Freigabe 06:20 eingehalten. s469: 528 PASS 16/16, Gegenprobe 526 FAIL 6.
   Ausgabe 527 = 528 (diff 0): s10_buy_tab, s208, s73, s397, s345, s381, s388. addon_check OK. BUY-LANG2 damit erledigt.
   Beim Nutzer installiert (Uploader 12:19: 0.65.527 -> 0.65.528).
+>>> BEFUND AHS-BUY-QUAL1 (HOCH, neu 03.12. 12:52, Supervisor) – Einkauf "Rüstung ab Grün": lange Bilder bis 551 ms beim Nachladen der Item-Daten,
+  dazu ein echter Lua-Fehler ab ~8'000 Zeilen. Spieltest des Nutzers 0.65.528, 03.12. 12:46 (Nutzer: "es dauert ca. 2 1/2 s bis die Liste sich aufbaut").
+  Protokoll (Auszug): LANGSAM "Einkauf nach Item-Daten" 12:46:15–17: 60/120/91/111/86/70/33 ms; 12:46:34–37: 551/374/95/253/78/251/98/183/73/18 ms
+  (offene Qualität 449 bzw. 721, oft "0 Zeilen"); Empfänger Buy.lua:1269 BROWSE_RESULTS 53 ms (3'195 Zeilen) und 19 ms (9'191 Zeilen); buy-partial
+  24 ms bis Buy.lua:551. ITEMINFO 12:45:53: neue Item-Anfragen 200, zurückgestellt 1'686 (Drossel aus 0.65.527).
+  Ursache im Code 0.65.528 (gelesen, Verdacht für die Dauer = zu messen):
+  (1) UI_Buy.lua RunItemInfoLoaded (C_Timer 0,3 s, HAUPTFADEN, keine Aufgabe) -> B:ResolveQualityPending (Buy.lua:515): je aufgelöstem Item eine
+      lineare Suche "dup" über ALLE self.results (bis 9'191) -> 449 × 9'191 ≈ 4 Mio. Vergleiche in EINEM Bild.
+  (2) Buy.lua:532 "self.results = { unpack(self.results) }": in Lua 5.1 FEHLER ab ~8'000 Werten – nachgemessen: unpack von 9'191 -> "too many results
+      to unpack", 7'900 geht. Der pcall in ItemInfoInner fängt ihn; das Item ist aber schon aus qualPending gelöscht (Zeile vor dem Einfügen) -> es fehlt
+      in der Liste. Verdacht, zu messen: ob der WoW-Client dieselbe Grenze hat (LUAI_MAXCSTACK) – im Nachbau mit lua5.1 sicher.
+  (3) Die Drossel 0.65.527 (50/s) verlängert vermutlich das Nachladen der Qualität (1'686 zurückgestellt) -> mehr Durchgänge (1)–(2). Verdacht, zu messen.
+  Erwartet (eigene Version; Freigabe 06:20 "Laden/Aufbereiten/Anzeigen der Einkaufsliste" deckt Buy.lua/UI_Buy.lua hier ab – Kauflogik NICHT anfassen):
+  (a) ResolveQualityPending als Hintergrund-Aufgabe in Portionen; "dup" über eine Menge der itemIDs (einmal je Durchgang aufbauen), nicht linear je Item;
+  (b) kein unpack für Listen – Kopie mit Schleife (und nach weiteren "unpack(" auf grosse Listen in ALLEN Dateien suchen, Liste im Bericht);
+  (c) qualPending erst löschen, wenn das Item wirklich eingeordnet ist;
+  (d) Einkauf-Suche nach Seltenheit: Item-Daten für die offenen Zeilen dürfen die Drossel überholen? -> NUR messen und berichten, nicht ändern (Entscheid
+      Supervisor nach Zahlen);
+  (e) Test mit 9'191 Zeilen und 721 offenen Qualitäten: kein Bild > 16 ms aus diesem Weg, alle Items in der Liste, kein Fehler; Gegenprobe 0.65.528 FAIL.
+  Kauf-/SN-Tests vollständige Ausgabe vorher = nachher, FULL allein.
