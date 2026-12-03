@@ -1271,3 +1271,11 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     Abruf nie gelaufen?) und den 2.3.30-Rechner (Selbst-Update hängt?) mit prüfen.
     NACHTRAG (Nutzer 06:45): der Offizier-Rechner mit 2.3.30 war "evtl. nicht mehr online" -> letzte Lieferung 30.11. und kein Selbst-Update erklärt; kein Befund,
     beim nächsten Start prüfen. Offen bleibt: Offizier-Rechner mit 2.3.31 lieferte 02.12. 20:42 OHNE "fremd" – Grund belegen.
+>>> ABNAHME Uploader 2.3.33 (UP-FREMD-URLERR + UP-422-GROSS + fremd_status + Diagnose-Bat; Zweig pruefung/uploader-2.3.33, Commit 5d16410e) – Supervisor
+    03.12.2026 07:08: ANGENOMMEN. Zip md5 230818c17adef4e9ce0220800eada46d = Bericht 0652; Zip-Inhalt = Quelle des Zweigs (ohne Tests). Diff gegen Abzweig: nur
+    RaidMasterUploader/ (daten.py, fremd.py, uploader.py, Diagnose-Bat, LIESMICH/README_EN, Tests) + Zip. Tests im vollen Zweig-Checkout 245 passed (+17).
+    Sicherheit geprüft: kein CERT_NONE/_create_unverified/check_hostname=False im Zweig; Diagnose nutzt nur create_default_context (Prüfung an),
+    Proxy-Passwort maskiert, schreibt nichts. Richtigstellung "echter Lauf 01.12. war Linux, nicht Windows" – danke, wichtig.
+    -> fast-forward auf main (Selbst-Update), Bericht mit md5 auf main. Danach: Nutzer startet am PC Fremdpreise-Diagnose.bat (Text in den Chat);
+    fremd_status je Rechner in stand.json belegt künftig Offizier-Rechner. UP-422-GROSS: base_tree nur nach Zeitgrenze – einverstanden.
+    Wachstum Daten-Repo (C): Zahlen notiert; Löschen/Verdichten nur nach Entscheid des Nutzers (Frage bei Gelegenheit).
