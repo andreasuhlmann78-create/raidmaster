@@ -9989,7 +9989,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   FRAGE (bitte im nächsten Bericht, MITTEL, buchhaltung.md): wirkte der falsche 1s-Betrag nur auf Anzeige/Vorschau/Lernen oder auch auf GEBUCHTE Werte
   (Einstand, Gewinn, Gebühren-Buchung, BH-ANZ "hinterlegt")? Wenn gebucht: welche Buchungen seit wann, und Korrektur aus der echten Post/Gold-Bewegung
   (nicht aus der Formel). Quelle "blizzard" im alten AH = Schätzung – eigener Punkt, einverstanden.
->>> ABNAHME 0.65.526 (AHS-BUY-LANG1, Freigabe eng 06:20) – Supervisor 03.12. 11:15: ABGENOMMEN, mit einem neuen Befund (unten, MITTEL).
+>>> ABNAHME 0.65.526 (AHS-BUY-LANG1, Freigabe eng 06:20) – Supervisor 03.12. 11:04: ABGENOMMEN, mit einem neuen Befund (unten, MITTEL).
   md5 803a76c882eaa7fee966758e53796653 = Bericht. diff -rq gegen 0.65.525: Buy.lua, UI_Buy.lua, UI_Main.lua, AHAnalyzerPro.lua (nur Versionsnummer), toc,
   CHANGELOG. Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Seller.lua cmp gleich. Diff Buy.lua/UI_Buy.lua/UI_Main.lua Zeile für Zeile gelesen:
   genau die Stellen des Berichts (Buy 356/357/540/652/872–886/1240, UI_Buy 41/1012/1049, UI_Main 1450/1474). Kauflogik, Kauf-Knopf, Preise, Grenzen,
@@ -9999,7 +9999,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   VOLLSTÄNDIGE Ausgabe 525 = 526 (diff 0 Zeilen, ohne die schwankende Zeile "undefinierte Globale"), alle PASS: s10_buy_tab, s10_buy_item, s10_buy_commodity,
   s208_buy_button, s73_buy_gone, s352, s353, s355, s397_kauf_alt_neu, s345, s360, s366, s381, s388. addon_check: OK.
 
->>> BEFUND AHS-BUY-LANG2 (MITTEL, neu 03.12. 11:15, Supervisor) – Sperre ohne Zeitlimit möglich, wenn "buy-final" mit Fehler abbricht.
+>>> BEFUND AHS-BUY-LANG2 (MITTEL, neu 03.12. 11:04, Supervisor) – Sperre ohne Zeitlimit möglich, wenn "buy-final" mit Fehler abbricht.
   Beleg (Code 0.65.526): B:Poll setzt s.finishing = true und startet A:Job("buy-final"). Bis die Aufgabe fertig ist, steht "if s.finishing then return end",
   self.search bleibt gesetzt. Wirft die Aufgabe einen Fehler (A:RunJobs: coroutine.resume -> ok=false, Aufgabe tot), wird self.search NIE gelöscht:
   Liste zeigt "Suche läuft …" ohne Ende und B:Blocks() bleibt wahr -> der Sniper wartet, bis der Nutzer neu sucht oder das AH schliesst.
