@@ -1319,3 +1319,10 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
 >>> BELEG 2.3.34 im Feld (Laptop, 03.12. 15:08, Bild des Nutzers): Selbst-Update 2.3.31 -> 2.3.34 gelungen (neues Fenster "RaidMaster-Uploader 2.3.34");
   "Suche nach neuerer RaidMaster-Datei: 0.0 s" (vorher 71 s); Texte "An den Bot (Discord) hochgeladen" / "Abgleich PC/Laptop (#sync-daten)" wie beauftragt;
   Addons AHSentinel 0.65.529 -> 0.65.530 installiert. UP-UPD-FRIST damit im Feld bestätigt. Offen: UP-UPD-NETZ (MITTEL), Netz-Meldung (NIEDRIG), PC auf 2.3.34.
+>>> BEFUND UP-502-BAUM (MITTEL, neu 03.12. 15:13, Supervisor) – GitHub 502 "Baum anlegen: Server Error" führt nicht zum Baum nur mit Änderungen.
+  Belege Laptop: 12:10:28 und (2.3.34) 15:09:24 "Prüfung: GitHub antwortet 502 (Baum anlegen: Server Error) – nichts geliefert, neuer Versuch bei der
+  nächsten Änderung." 12:15:23 ging es danach. Code 2.3.34 daten.py ~1054: auf "incremental" (base_tree) wird NUR bei 422 + "timed out|too large"
+  umgestellt; 502/503/504 beim POST des ganzen Baums (~550 Einträge, Repo 340 MB) fallen in den allgemeinen Fehler (retry_at = RETRY_SECONDS).
+  Erwartet: (a) 502/503/504 bei "Baum anlegen" wie die Zeitgrenze behandeln: sofort einmal incremental versuchen (Log-Zeile wie bei 422);
+  (b) Text stimmt nicht: "neuer Versuch bei der nächsten Änderung" – laut Code/Kopf ist es "spätestens nach N Min." -> Zeit nennen;
+  (c) Test: make_tree(ganzer Baum) wirft 502 -> zweiter Aufruf mit base_tree, Lieferung gelingt; Gegenprobe 2.3.34 FAIL. Mit UP-UPD-NETZ in eine Version.
