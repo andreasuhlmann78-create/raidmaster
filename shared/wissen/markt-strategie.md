@@ -899,3 +899,14 @@ Alle Woll-Rezepte (Wollcape bis Schwere Wollhose) −14 bis −78 %; Seide sonst
 Runenstoffgürtel stark negativ. Fazit: Leinen ist der beste Entzauber-Weg; danach erst wieder Seidenkapuze/-stirnband (Skill 130–135).
 Preise ändern sich – vor jeder Runde im Gewinn-Fenster prüfen. Messauftrag: Itemstufen im Spiel bestätigen (AHS kennt sie).
 
+
+
+## Ziel HÄNDLERSICHT – durchsichtiger Markt (Entscheid des Nutzers 03.12.2026 20:13)
+Sobald genug Daten und Auswertungen vorliegen (Schwelle im Plan, z. B. ≥ 30 Tage privater Verlauf aus AHledger + eigene Scans, UP-FREMD-VERLAUF/
+UP-AUSWERTUNG1), wird der Markt aus Sicht eines Händlers ausgewertet. Leitfragen:
+- Angebot und Nachfrage je Item/Gruppe: wie viel kommt neu, wie viel verschwindet, wie viel wird wirklich verkauft (L1-Zähler!).
+- Zeitmuster: Tageszeit/Wochentag mit den besten Kauf- und Verkaufspreisen.
+- Preiselastizität: wie verändert sich der Absatz mit dem Preis (Verkaufsquote der eigenen Auktionen je Preislage).
+- Wettbewerb: Unterbieten, Neu-Einstellen, Anzahl Verkäufer, Lockangebote.
+- Margen und Flip-Chancen mit Risiko (Schwankung, Umschlag), Saison-/Patch-Sprünge.
+Grenzen bleiben: eigener Scan Hauptquelle; Kauf/Sniper/Wächter/Einstellen nie allein aus AHledger; Belege vor Regeln (Abschnitt 0).
