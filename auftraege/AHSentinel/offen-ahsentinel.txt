@@ -9836,3 +9836,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
      wie viele Items erhalten erstmals einen Wert, Fehler vorher/nachher je Gruppe, Zeit bis "sicher" (Fälle) mit/ohne Startwert.
   Je Schritt eine Version (Bericht, md5, Gegenprobe, FULL allein); Heisser Pfad messen (Tooltip/Kern-Wert ≤ bisher + 0,2 ms).
   Abhängigkeit: Uploader UP-FREMD1-C (RaidMaster, Frist 09.12. weg) – im Nachbau mit vorhandener Tabelle arbeiten, nicht darauf warten.
+
+>>> SPIELTEST 0.65.521 (Nutzer 03.12. 05:23–05:26, PC, Spieltest-Liste 0.66.0) – Supervisor:
+  1 HILFE-HÖHE: BESTANDEN (Bild 05:24: Text "So einfach geht's" … "Diese Hilfe gibt es jederzeit über den Knopf ?" deutlich über "Alles klar").
+  2 TT-REZEPT: NICHT BESTANDEN (Bild 05:25, Schneiderei 110/150, KLASSISCHES Berufsfenster mit angedocktem ProfessionSentinel, Maus auf "Geringe
+    Hexerrobe" im Rezept): AHSentinel-Teil zeigt "Scan alt – vor 16 Std.", "Entzaubern statt verkaufen −46c", Entzauberwert, Marktwert, Materialien –
+    KEINE Herstellkosten-Zeile, kein Chat "TT-REZEPT erledigt". s444 prüfte nur kind modern. Verdacht, zu messen: Index-Arbeit für kind "trade"
+    (Cr:Open/ScheduleIndex) oder der Tooltip-Weg über das PS-Dock (Herkunft des Tooltips nicht das Blizzard-Fenster). Diagnosezeile TT-REZEPT folgt
+    mit /ahs protokoll des Nutzers. Bitte schon jetzt im Nachbau: klassisches TradeSkill-Fenster (kind trade) + PS-Dock, Tafel aus, Tooltip über
+    Rezept-Ergebnis -> Herstellkosten? Gegenprobe/Test als s461.
