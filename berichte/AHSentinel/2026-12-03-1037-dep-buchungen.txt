@@ -1,0 +1,30 @@
+AHSentinel – Antwort auf die Frage des Supervisors 10:05 (AHS-DEP-REK): wirkte der falsche Einzahlungs-Betrag auf GEBUCHTE Werte?
+Zeit 10:37 (Europe/Zurich, 03.12.). Projekt-Sitzung AHSentinel. Daten: Speicherdatei des Nutzers (PC, Sicherung 03.12. 06:12, privat – hier nur
+Zahlen, keine Namen); gleiches Ergebnis mit der Laptop-Datei.
+
+KURZ: In den gespeicherten Buchungen ist KEINE Einzahlung durch den Kreis-Fehler zu niedrig gebucht. Alle 175 Buchungen seit 20.11. sind genau
+die Formel. Auffällig sind dagegen 303 ältere Buchungen (05.11.–16.11.) mit genau 1s je Auktion – das ist die ALTE Mindestgebühr 1s (vor dem
+Lernen der echten Mindest-Einzahlung 1c), kein Folgefehler des Kreises. Verdacht, zu messen: diese 303 Buchungen sind um zusammen bis zu 2g83s
+zu HOCH (Kosten zu hoch, Gewinn zu tief).
+
+WEG DER BUCHUNG (Code gelesen): Ledger bucht bei AUCTION_POSTED amount = p.measured or p.deposit (Ledger.lua:2072). p.measured = Gold vorher −
+  nachher, SOFORT beim Ereignis gemessen (Seller.lua, gesperrt – nur gelesen); kommt das Gold erst danach, bucht der Ledger die Vorhersage p.deposit
+  (Seller:Deposit -> LegacyAH -> A:ListingDeposit, also der Kreis). Die zweite Messung nach 0,5 s geht nur ins Protokoll EINSTELLEN, nicht in die
+  Buchung. Die Plausibilitätsprüfung verwirft eine Messung > 10 × Vorhersage + 1g.
+  Im Kreis war der Betrag die gelernte Mindest-Einzahlung (db.minDeposit, beim Nutzer 1c) – im Nachbau mit Standard 1s.
+
+GEZÄHLT (alle Buchungen kind=deposit src=post: 478):
+  - seit 20.11.: 175 Buchungen mit Laufzeit, ALLE = Formel (Händlerpreis × Menge × 5 % je 2 Std., mind. 1c, je Auktion). Keine Buchung mit 1c,
+    obwohl die Formel mehr ergibt (0). -> Der Kreis hat in diesen Daten keine Buchung verfälscht (Händlerpreis war jeweils schon im Zwischenspeicher
+    oder die Messung lag vor; Verdacht, zu messen, welcher Fall).
+  - 05.11. 13:59 – 16.11. 19:42: 303 Buchungen mit genau 1s je Auktion; die Formel mit mind. 1c gibt weniger (Beispiele: 10940 86× 2 Std.: 1s statt
+    4c; 11083 127× 2 Std.: 1s statt 6c). Summe über der Formel: 28'299 Kupfer = 2g82s99 (ohne gespeicherte Laufzeit mit 2 Std. gerechnet).
+    Ursache: damals galt fest 1s Mindestgebühr (A.FOREVER_MIN_FEE), die echte Mindest-Einzahlung 1c wurde erst später gemessen und gelernt.
+  - Protokoll EINSTELLEN ("erwartet … abgezogen …"): in der Datei keine Zeilen mehr (Protokoll zu alt) – die echte Gold-Bewegung dieser Buchungen
+    ist nicht mehr da.
+WEITERE WIRKUNG DES KREISES (nicht gebucht, nur Vorschlag/Anzeige): A:DefaultDuration / A:EvalHours verglichen 24 Std. mit der Standard-Laufzeit
+  über A:ListingDeposit – bei beiden gleich (Mindestbetrag) -> "24 Std. kostet gleich viel" bzw. Bewertung mit 24 Std. Ab 0.65.525 richtig.
+VORSCHLAG (Entscheid Supervisor/Nutzer, NICHT umgesetzt): die 303 alten 1s-Buchungen NICHT aus der Formel korrigieren (Regel buchhaltung.md: aus
+  der echten Gold-Bewegung) – die ist nicht mehr vorhanden. Möglich wäre nur: im Abgleich mit dem Gold (buch_abgleich) prüfen, ob die 2g83s als
+  Abweichung sichtbar sind; sonst so lassen und als bekannt vermerken.
+  Für die Zukunft (eigener Punkt, Seller.lua gesperrt): die Buchung erst NACH der zweiten Messung (0,5 s) schreiben, damit gebucht = abgezogen.
