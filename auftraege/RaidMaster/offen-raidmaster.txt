@@ -1377,3 +1377,13 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   Teilung (ein Rechner mit 2.3.35 in einem Netz, das AHledger durchlässt) und Lieferung nach 502 mit base_tree (Zeile im Fenster).
   Frage (NIEDRIG): "geteilte Tabelle aktiv (Rechner 13aa)" erscheint, obwohl noch keine Tabelle geteilt sein kann (Laptop selbst gesperrt) – heisst die Zeile
   "Teilen eingeschaltet, eigene Nr. 13aa"? Dann so formulieren, damit sie nicht wie "Tabelle vorhanden" gelesen wird.
+>>> URSACHE UP-FREMD-URLERR BELEGT (Supervisor 03.12. 16:45, Befehle des Nutzers am Laptop, Swisscom-Mobilnetz über Hotspot):
+  - nslookup api.ahledger.com über den DNS des Anbieters (10.82.223.x): 195.186.4.216/.217 + 2001:4d98:4:b10c::10/::11 (Swisscom-Adressen) statt Cloudflare
+    (162.159.140.98 / 172.66.0.96, CNAME ahledger-p4f8f.ondigitalocean.app – öffentlicher DNS/DoH).
+  - curl über diese Swisscom-Adresse: "Recv failure: Connection was reset" im TLS-Handshake.
+  - curl --resolve api.ahledger.com:443:162.159.140.98: HTTP/1.1 200 OK, 305 KB, cf-cache-status HIT, x-ratelimit-limit 300 – AHledger liefert normal.
+  - curl --resolve discord.com:443:195.186.4.216: fataler TLS-Alarm (SEC_E_ILLEGAL_MESSAGE) – die Swisscom-Adresse ist kein normaler Server für fremde Namen.
+  -> Der DNS von Swisscom leitet api.ahledger.com auf eine eigene Adresse um (Sperr-/Filterweg, z. B. Internet Guard), dort wird die Verbindung abgebrochen.
+  Nicht AHledger, nicht der Uploader, nicht Python/Zertifikate. Verdacht, zu messen: PC zu Hause (Swisscom-Festnetz) hat dieselbe Ursache.
+  Lösungswege -> Entscheid des Nutzers (Supervisor fragt): Meldung "fälschlich blockiert" an Swisscom; ODER Uploader löst NUR api.ahledger.com selbst über
+  DNS-over-HTTPS (z. B. Cloudflare) auf, wenn der System-DNS auf eine Nicht-Cloudflare-Adresse zeigt und der Abruf abbricht. Bis Entscheid nichts bauen.
