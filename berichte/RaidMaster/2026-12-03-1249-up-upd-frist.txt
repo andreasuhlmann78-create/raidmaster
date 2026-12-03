@@ -1,0 +1,50 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 03.12.2026 12:49
+Thema: UP-UPD-FRIST (HOCH) + Hinweise (Repo-Wachstum, Text "hochgeladen") – Uploader 2.3.34. Status: umgesetzt, zur Prüfung.
+
+ABLAGE: Zweig pruefung/uploader-2.3.34 (Commit bbf9ba52), Basis = aktueller main; ENTHÄLT 2.3.33 (angenommen 07:08, Inhalt unverändert,
+nur auf main rebased: e7ec3bc7) + 1 Commit UP-UPD-FRIST. main ist unverändert (2.3.32) – 2.3.33 habe ich NICHT allein nach main gebracht,
+weil es auf dem Laptop genauso zurückgerollt würde. Nach "ANGENOMMEN" für 2.3.34: fast-forward main -> bbf9ba52 (2.3.33 + 2.3.34 zusammen).
+Bewusst nicht ohne Abnahme nach main: die Änderung betrifft genau die Übergabe beim Selbst-Update (Risiko siehe 1e).
+download/RaidMasterUploader.zip auf dem Zweig: md5 d21ed367ee9fb18d4affa566cd855ec2 (25 Einträge).
+Unterschied gegen main: nur RaidMasterUploader/ + Zip (Liste: Diagnose-Bat, LIESMICH, README_EN, daten.py, fremd.py, selfupdate.py, sync.py,
+uploader.py, tests/test_daten.py, tests/test_fremd.py, tests/test_upd_frist.py).
+Tests: 254 bestanden (+20 Teilfälle), py_compile ok, addon_check --report Exit 0, kein FEHLER.
+
+1. UP-UPD-FRIST
+   a) "läuft" FRÜH: uploader.main() ruft selfupdate.report_running(HERE, VERSION) direkt nach instance_acquire/atexit – VOR fremd_default,
+      choose_path, switch_if_newer, Reporter, make_sync, make_daten und jedem Netz (ssl_context). Den Eintrag "update" in den eigenen Zustand
+      (UP-UPD1-c) macht neu selfupdate.record_update(), sobald der Zustand geladen ist: nur wenn DIESER Prozess gemeldet hat (pid), es ein
+      Update war (von != nach), die Meldung frisch war (gemeldet − zeit ≤ FRIST + 60) und nur einmal ("eingetragen"). Fällt die frühe Meldung
+      aus, gilt wie bisher report_running an der alten Stelle (Sicherheitsnetz).
+   b) Suche begrenzt und gemessen: neue search_saved_variables(): zuerst die bekannten WoW-Ordner (Ordner mit WTF der überwachten bzw.
+      gespeicherten RaidMaster.lua, seine Geschwister wie _forever_/_anniversary_, eine Ebene tiefer), dann die Laufwerke bis Tiefe 3 wie
+      bisher (Breite zuerst, ohne Windows/$Recycle.Bin/System Volume Information/ProgramData/Recovery), höchstens SEARCH_LIMIT = 20 s.
+      Fenster beim Start: "Suche nach neuerer RaidMaster-Datei: X,X s." bzw. "… – nach 20 s beendet (bekannte WoW-Ordner geprüft, Rest beim
+      nächsten Mal)." Die Suche alle 5 Min. im Betrieb hat dasselbe Limit (vorher blockierte sie die Schleife ebenso lange) und meldet das
+      Abbrechen nur einmal je Start. Die erste Einrichtung (kein gespeicherter Pfad) sucht wie bisher ohne Limit.
+      Echte Dauer auf dem Laptop: beim nächsten Start im Fenster ablesen (hier nicht messbar).
+   c) Tests (tests/test_upd_frist.py, 9 + 3 Teilfälle):
+      - test_neu_meldet_vor_der_suche: echter uploader.main() mit künstlich langsamer Suche (2,5 s) und wartender "alter Version" mit Frist
+        1 s (dasselbe Verhältnis wie 71 s zu 60 s): bei Beginn der Suche ist "läuft" schon gemeldet; die alte Version sieht es nach < 0,5 s.
+      - GEGENPROBE test_gegenprobe_alter_stand_rollt_zurueck: derselbe Ablauf mit uploader.py von origin/main (2.3.32): "läuft" bei Beginn der
+        Suche noch nicht gemeldet -> die wartende alte Version läuft in die Frist (= Rollback, Befund nachgebaut).
+      - 2.3.31 nimmt an: dessen selfupdate wartet nur auf read_status(...).get("laeuft") (Code 2.3.31 Z. 419/450, FRIST = 60 geprüft); Test
+        test_alte_version_liest_meldung: die neue Meldung hat "laeuft": true, nur zusätzliche Schlüssel pid/gemeldet.
+      - record_update: früh gemeldet, Zustand 147 s später -> Eintrag; nur einmal; nicht bei anderem Prozess, ohne Update, zu später Meldung.
+      - Suche: dieselben Funde wie die Glob-Suche bis 2.3.33 (Gegenprobe auf Testbaum, Tiefe 0–3, Tiefe 4 nicht); Zeitlimit greift, bekannte
+        Ordner (Geschwister-Spielversion) trotzdem gefunden; Reihenfolge im Quelltext (Meldung nach Instanz, vor Suche/Netz/Zustand).
+   d) 2.3.31 auf dem Laptop: wartet höchstens 60 s; 2.3.34 meldet nach Python-Start + Import + Instanz (Sekundenbruchteile bis wenige s).
+   e) Risiko (bewusst, zur Prüfung): die alte Version beendet sich jetzt, bevor die neue die RaidMaster.lua gefunden hat. Stürzt die neue
+      DANACH ab, läuft bis zum nächsten Start kein Uploader (vorher wurde in diesem Fall zurückgerollt). Die Zeilen bis zur Meldung sind
+      unverändert seit 2.3.2 (Instanz) – der Rest des Starts ist derselbe wie in 2.3.32/2.3.33.
+2. Hinweis Text "hochgeladen" (NIEDRIG): Bot: "An den Bot (Discord) hochgeladen (… KB, gepackt … KB)."; Abgleich:
+   "Abgleich PC/Laptop (#sync-daten): letzter geteilter Stand <Zeit> (<Rechner>) · neuester Stand …" bzw. "… noch kein Stand geteilt".
+3. Hinweis Repo-Wachstum (MITTEL), gemessen 03.12. 12:45 (Summe der verschiedenen Dateien = Zahl im Fenster): 340,6 MB, davon aktuell/
+   + stand 28,9 MB; tage/ je Tag: 21.11. 51,8 · 22.11. 86,8 · 23.11. 47,2 · 24.11. 15,3 · 25.11. 8,1 · 26.11. 12,9 · 27.11. 20,7 · 28.11. 16,4 ·
+   29.11. 16,8 · 30.11. 13,5 · 01.12. 13,8 · 02.12. 8,4 MB (12 Tage).
+   Die +22,7 MB "mit einer Lieferung" = erste Lieferung des Laptops seit 02.12. 13:31: neuer Tagesstand + neue aktuell-Dateien (gepackt 9,3 MB
+   übertragen; Rest neue Tagesdateien). Es ist kein Zuwachs je Lieferung, sondern je Rechner und Tag (gleiche Dateien zählen nur einmal).
+   Hochrechnung (Mittel 24.11.–02.12. = 14,0 MB/Tag): Höchststand ~592 MB am 20.12.; ab 21.–23.12. fallen die drei grossen Tage (185,8 MB) weg;
+   danach ~449 MB (30 Tage × 14,0 + 28,9). Grenzen im Code: DAYS_KEEP = 30, REPO_MAX = 1 GB (ältere Tage werden gelöscht). Damit bleibt es
+   unter 1 GB. UP-422: der Baum hat nur ~550 Einträge; die Zeitgrenze kam vom Server (auch 502 "Server Error" 12:10:28) – dagegen hilft
+   2.3.33 (nach Zeitgrenze nur Unterschiede); 12:15:23 wurde geliefert. Verkleinern nur nach Entscheid des Nutzers.
