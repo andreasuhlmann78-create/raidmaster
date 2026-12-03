@@ -9800,3 +9800,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   C2. Spieltest-Liste 0.66.0 (Bericht 18:35) auf den Stand 0.65.521 bringen: neu dazu Hilfe-Höhe ansehen (0.65.519), Zeilen REITER-KALT/BERUF-MERKEN/
       Messung eigener Speicher; je Punkt "was tun / was soll man sehen / was schicken", höchstens 10 Punkte, Reihenfolge nach Ort im Spiel.
   Dann stand-aktuell.md ~05:30 wie geplant.
+
+>>> ENTSCHEID NUTZER 03.12. 04:45 + FREIGABE SN-T359: "Ja, das darf er … aber nur das. Er soll weitermachen bis 12:00 heute Mittag."
+  1. FREIGABE T359 (SN-SCHUTZ gelockert NUR hierfür): EINE Version, die in UI_Sniper.lua NUR Breite und/oder Text der Sniper-Zielzeile ändert,
+     damit "50/100 · Budget 5g aufgebraucht" (deDE) bzw. "paused until 23:59 · 10 failed buys" (enUS) und die anderen Sprachen nicht abgeschnitten
+     werden. KEINE Logik, kein anderer Sniper-/Wächter-/Kauf-Code. Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua: cmp gleich.
+     Beleg im Bericht: diff UI_Sniper.lua vollständig (nur Layout-/Textzeilen), s345/s360/s366/s381/s388 vorher = nachher (Ausgabe gleich),
+     T359 im Nachbau UI_REAL in allen 12 Sprachen grün, Gegenprobe 0.65.521 rot. Eigene Version, allein (nichts anderes darin).
+  2. ARBEITSZEIT: weiter ohne Pause bis 03.12. 12:00 (statt 06:15). Regeln wie Nacht: Wecker send_later, kein Stillstand > 30 Min., Bericht je Version,
+     CurseForge nur nach Abnahme. Nach T359: Spieltest-Rückmeldungen des Nutzers (sobald sie kommen) zuerst; sonst Rest aus offen-Datei/Masterplan.

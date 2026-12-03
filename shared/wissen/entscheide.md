@@ -7,6 +7,12 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 03.12.2026
+
+| Zeit | Entscheid | Folge |
+|---|---|---|
+| 04:45 | Frage T359 (Sniper-Zielzeile abgeschnitten): "Ja, das darf er … aber nur das. Er soll weitermachen bis 12:00 heute Mittag." | SN-SCHUTZ gelockert NUR für eine Version, die in UI_Sniper.lua Breite/Text der Zielzeile ändert (keine Logik). AHS arbeitet durch bis 03.12. 12:00. |
+
 ## 02.12.2026
 
 | Zeit | Entscheid | Folge |
