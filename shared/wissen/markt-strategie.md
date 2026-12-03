@@ -911,6 +911,11 @@ Zyklen ab mehreren Monaten); vorher "vorläufig" markiert. Quellen: privater Ver
 - Wettbewerb: Unterbieten, Neu-Einstellen, Anzahl Verkäufer, Lockangebote.
 - Margen und Flip-Chancen mit Risiko (Schwankung, Umschlag), Saison-/Patch-Sprünge.
 Grenzen bleiben: eigener Scan Hauptquelle; Kauf/Sniper/Wächter/Einstellen nie allein aus AHledger; Belege vor Regeln (Abschnitt 0).
+IDEE ANZEIGE (Nutzer 03.12.2026 20:25): eigenes Fenster mit den ITEM-SYMBOLEN der aktuellen Chancen/Empfehlungen aus der Händlersicht; fährt man mit
+der Maus über ein Symbol, erscheint ein möglichst EINFACHER, verständlicher Tooltip (z. B. "Jetzt günstig: 18 % unter dem Abendpreis · heute Abend
+verkaufen · ~+2g nach Gebühren · Trefferquote 7 von 10"). Regeln aus psychologie.md (Nutzen, Einzelfall statt Summe, keine Gier-Mechanik).
+Umsetzung erst, wenn Strategien den Rücktest bestehen; Auftrag dann an AHS (UI-Datei neu, keine SN-Datei).
+
 STRATEGIEN AUS DEN MUSTERN (Nutzer 03.12.2026 20:21, Beispiel "am Morgen kaufen, am Abend verkaufen"): Aus den belegten Mustern (Tagesgang,
 Wochengang, Zyklen, Aktivität) werden Strategien abgeleitet. Pflicht vor jeder Empfehlung: RÜCKTEST am eigenen Verlauf ("hätte es sich in den
 letzten N Tagen gelohnt?") NACH allen Kosten (AH-Anteil 5 %, Einzahlung je Laufzeit, nicht verkaufte Rückläufer, Kapitalbindung, Menge, die sich zu
