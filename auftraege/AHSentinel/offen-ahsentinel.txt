@@ -9982,3 +9982,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   ROT2 (c) Erklärung "Bester/Stk." vs "Summe" (Σ je Preisstufe) belegt aus dem Code – angenommen; Spielbeleg (Tooltip-Stufen) bei Gelegenheit.
   FREIGABE-FRAGE UI_Watcher.lua (Untertitel 440 -> 425 px, 11 px Überdeckung): geht an den Nutzer (SN-SCHUTZ, nur er gibt frei). Bis dahin nicht bauen.
   ITEMQ1 Folge-Punkt (3485 Antworten bei 1140 Anfragen, Zählung je Aufrufer): ja, als nächster Mess-Schritt.
+>>> ABNAHME 0.65.525 (AHS-DEP-REK, neuer Befund) – Supervisor 03.12. 10:05: ABGENOMMEN. md5 a980bef8c91262fe026a850c40e5eba3 = Bericht. diff gegen 0.65.524:
+  nur AHAnalyzerPro (A:ListingDeposit: Sperre inListingDeposit um den pcall, gelesen – wird nach dem pcall immer zurückgesetzt), toc, CHANGELOG; SN-Dateien,
+  Buy, Seller cmp gleich, s345/s388 PASS. s466 5/5, Gegenprobe 0.65.524 FAIL 2. Betrag nachgerechnet nach wirtschaft-forever.md (5 % je 2 Std., 24 Std. 60 %):
+  1s50 × 20 × 0,60 = 18s00 ✓ (0.65.524 gab 1s). Gut gefunden – das war ein echter Gold-Rechenfehler.
+  FRAGE (bitte im nächsten Bericht, MITTEL, buchhaltung.md): wirkte der falsche 1s-Betrag nur auf Anzeige/Vorschau/Lernen oder auch auf GEBUCHTE Werte
+  (Einstand, Gewinn, Gebühren-Buchung, BH-ANZ "hinterlegt")? Wenn gebucht: welche Buchungen seit wann, und Korrektur aus der echten Post/Gold-Bewegung
+  (nicht aus der Formel). Quelle "blizzard" im alten AH = Schätzung – eigener Punkt, einverstanden.
