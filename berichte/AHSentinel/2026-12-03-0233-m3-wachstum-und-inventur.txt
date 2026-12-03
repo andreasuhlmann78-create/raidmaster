@@ -1,0 +1,30 @@
+BERICHT AHSentinel – M3 Wachstum (Spieldaten × 2) + Inventur Nacht · 03.12.2026 02:33 – Messung, kein Code geändert (Stand 0.65.520)
+Projekt-Sitzung AHSentinel.
+
+M3 VORGEHEN: echte Spieldaten lap1204 (Markt Alle|Horde 7'630 Items, 220'798 Preise, 26,3 Tage) mit tests/wowsim/tools/sv_verdoppeln.lua auf
+  15'260 Items / 883'192 Preise / 52,6 Tage (je Item Kopie ID+500000, Verlauf um die Spanne nach vorne verlängert; Datei 32 -> 77 MB).
+  Messung dbg_m3_wachstum (im Repo, nur Auskunft): Laden, Bilder nach dem Laden, AH auf, Vollscan-Nachlauf (SCAN_FINISHED+DATA_CHANGED), erster Klick
+  auf jeden Reiter, Tooltip 300 Items. Drei Arten: (1) Zeit je Bild (os.clock), 3 Läufe je Datenstand; (2) Lua-Anweisungen je Bild (Zählhaken auch in
+  allen Koroutinen = Aufgaben); (3) längster Einzelschritt je Aufgabe (A.longStep, wie dbg_steps_echt).
+ERGEBNIS (heute -> ×2):
+  - Laden (Ladebildschirm, einmal): 0,9–1,0 s -> 1,8–1,9 s (linear). Speicher nach dem Laden im Nachbau 126 -> 312 MB (×2,5).
+  - Längster EINZELSCHRITT je Aufgabe: alle unter 3 ms, beide Stände (pd7:load 2,8/2,4 · ui:chartlist 2,0/2,2 · cache:itemlist 0,8/1,8 ·
+    cache:warm 0,5/1,6 · pd7:prepare 0,7/0,9 · Rest < 1 ms). Kein Schritt nähert sich 8 ms -> das Teilen in Bilder (Budget 6 ms) trägt ×2.
+  - Arbeit im schwersten Bild (Anweisungen): nach dem Laden +23 % (cache:warm), Vollscan-Nachlauf +10 %, Reiter charts +18 % (ui:chartlist),
+    alle anderen Reiter-Klicks GLEICH (overview 1320, market 1981, profit 2713 ×100 … je identisch) -> erster Klick hängt nicht von der Datenmenge ab.
+    Die Gesamtarbeit wächst ×1,7–1,8, verteilt auf mehr Bilder (z. B. nach dem Laden 267 -> 509 Bilder).
+  - Zeit je Bild (Nachbau, 3 Läufe): Nachlauf 9–13 ms beide; Reiter-Klick-Bilder schwanken in BEIDEN Ständen stark (z. B. heute sell 13/19/29,
+    auctions 5/33/34 ms; ×2 market 12/18/23/52/82 ms) bei gleicher Anweisungszahl und ohne Lua-Funktion, die die Differenz erklärt (Zeit-Haken:
+    Rest in C/Speicherbereinigung). Verdacht, zu messen: grössere Lua-Halde -> längere Speicherbereinigungs-Schritte bzw. Umbau der
+    Lua-Stringtabelle (bekannt, leistung.md); im Nachbau nicht sauber trennbar (Probe mit vorab 600'000 Strings ohne klaren Unterschied).
+  - Tooltip: längster 0,5–0,9 ms, gleich.
+URSACHE/PLAN: Keine Stelle im Code, deren Rechenzeit je Bild über 8 ms (Reiter 12 ms) STEIGT – alle Schritte bleiben < 3 ms, Klick-Arbeit gleich.
+  Was mit den Daten wächst, ist (a) Speicher und (b) Gesamtarbeit (mehr Bilder). Plan: (a) im Spiel die Zeilen LANGSAM (Spalte gc) und REITER-KALT
+  bei grossem Bestand beobachten; zeigt sich Speicherbereinigung > 8 ms, ist der Hebel weniger Speicher (Verlauf älter als 30 Tage verdichten –
+  nur mit Entscheid, betrifft Daten) – kein Bau ohne Messung im Spiel. (b) unkritisch (geteilt).
+INVENTUR (03.12. ~02:45): Nachtarbeit M1 (0.65.519, abgenommen 01:35), M2 (0.65.520, FULL 654/654, zur Prüfung), M3 (dieser Bericht).
+  Offen ohne Spiel/Freigabe: T359 und Sniper-Punkte (SN-SCHUTZ, Nutzer), Spieltests der Abnahme-Runde 0.66.0, Hilfe-Höhe ansehen (0.65.519).
+  Neu im Repo nach dem FULL 0.65.520: nur dbg_m3_wachstum (ohne SV_FILE sofort bestanden) + tools/sv_verdoppeln.lua.
+  Hinweis: der Rechner der Sitzung wurde heute Nacht 2× neu gestartet (00:3x, 01:3x) – je ein FULL bzw. eine Fuzz-Reihe abgebrochen und neu
+  gelaufen; Verdacht Speicher bei vielen parallelen Läufen -> schwere Läufe seitdem einzeln. Wecker jetzt mit send_later (Nacht-Hinweis 4).
+FRAGE AN DEN SUPERVISOR: nächster Punkt ohne Spiel? Sonst schaue ich alle 15 Min. ins Repo.
