@@ -9942,3 +9942,8 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   API-FLUSH wirkt wie gebaut: PS 33,2/36,8 ms allein im Bild, "255×/159× aufgeschoben wegen eigener Aufgaben" (PS-SCAN1 bleibt bei PS).
   REITER-KALT im Spiel: ledger 17,4 · buy 13,2 · marketview 13,0 · sniper 9,1 · profit 5,4–6,3 · sell 5,0 · watcher 4,8 · auctions 4,7 ms – Reiter-Ziel 12 ms:
     ledger/buy/marketview knapp drüber (Nachbau-Arbeitsannahme bestätigt). UI-PREBUILD buy 39,3 ms beim Laden (06:08:06) – bitte als Teil prüfen.
+>>> ENTSCHEID NUTZER 03.12. 06:16 – Messung eigener Speicher (63–68 ms im Spiel): "Nur für Prüfliste und Test".
+  Auftrag AHS-VS-MESS2 (MITTEL): UpdateAddOnMemoryUsage nach dem Vollscan NUR, wenn (a) Prüflisten-Punkt VOLLSCAN-2X offen/Fehler ist oder (b) die Testroutine
+  (TR-ALLES/Vollscan-Schritt, vorgemerkter Schritt) misst; sonst keine Messung (kein Ruckler). Bestehender Schalter /ahs speichermessung bleibt (immer/jeder2/
+  knopf/jetzt); neuer Standard "pruefung" = diese Regel. Text in der Zeile "Bleibender Speicher …": "Messung eigener Speicher: nur für Prüfliste/Test".
+  Test: kein Punkt offen -> keine Messung; Punkt offen -> Messung; Testroutine -> Messung; Gegenprobe 0.65.521.

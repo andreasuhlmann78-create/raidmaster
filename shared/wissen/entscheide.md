@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 06:16 | Messung eigener Speicher nach dem Vollscan (63–68 ms Ruckler, nur Entwicklermodus): "Nur für Prüfliste und Test" | Auftrag AHS-VS-MESS2: Messung nur, wenn VOLLSCAN-2X offen/Fehler oder Testroutine misst; neuer Standard "pruefung". |
 | 05:08 | "Ich will, dass die Ledgerdaten in das Gehirn einfliessen" – Vorschlag Supervisor (Startwert, Prüfstein, Absatz erst nach Messung, kein Archiv, nie allein entscheiden): "Ja mach das … ich will, dass das Gehirn schnell lernt" | Auftrag AHS-GEHIRN-LEDGER L1–L4 (HOCH, nach T359): L1 Absatz-Widerspruch messen, L2 AHledger als Startwert mit sinkendem Gewicht, L3 Prüfstein, L4 nur einschalten, wenn messbar besser. Bedingungen AHledger unverändert. |
 | 05:02 | "Punkt zwei geht noch länger … bin erst ca. 12 Uhr zurück … er soll aber weiterarbeiten … wenn nichts zu tun: Masterplan." | Spieltests frühestens ~12:00; AHS wartet nicht darauf, nach T359 weiter mit Masterplan-Punkten ohne Spiel bis 12:00. |
 | 04:45 | Frage T359 (Sniper-Zielzeile abgeschnitten): "Ja, das darf er … aber nur das. Er soll weitermachen bis 12:00 heute Mittag." | SN-SCHUTZ gelockert NUR für eine Version, die in UI_Sniper.lua Breite/Text der Zielzeile ändert (keine Logik). AHS arbeitet durch bis 03.12. 12:00. |
