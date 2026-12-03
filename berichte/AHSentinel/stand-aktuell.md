@@ -1,13 +1,16 @@
-# Stand 03.12.2026 08:41 · Version 0.65.524 veröffentlicht (MESS2, ITEMQ1, UI-ROT1/ROT2, UI-LOG1 – zur Prüfung)
+# Stand 03.12.2026 08:51 · Version 0.65.524 veröffentlicht (zur Prüfung), 0.65.525 im FULL
 
 ## Gerade in Arbeit
-- 0.65.525 AHS-BUY-LANG1 allein (Freigabe eng 06:20): Nachbau 11'780 Zeilen messen (vorher), dann Portionen.
+- 0.65.525 AHS-DEP-REK (NEUER Befund, beim Nachbau BUY-LANG1 gefunden): A:ListingDeposit lief in Forever bei offenem AH im Kreis (197 Aufrufe),
+  Folge: Einzahlung oft nur 1s statt richtig (z. B. 18s). Behoben (Sperre), s466 neu (525 PASS, 524 FAIL). FULL allein läuft.
+- AHS-BUY-LANG1 als 0.65.526 bereit (Code in /tmp/claude-0/buylang_stash): Snapshot als Hintergrund-Aufgabe, ReadBrowse je 10 Zeilen,
+  Sortieren pausiert im letzten Durchgang. Nach 525 messen (Nachbau mit Spieldaten) und eigenen FULL.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.525 BUY-LANG1 (nur Laden/Anzeigen der Einkaufsliste; diff Buy/UI_Buy vollständig; Kauf-Tests Ausgabe gleich; Gegenprobe 0.65.522).
-2. AHS-VS-LECK1 (dbg_leck: 3 Vollscans mit Spieldaten), Erklärung "bereinigt" bei VOLLSCAN-2X; Item-Antworten je Aufrufer zählen (ITEMQ1-Rest).
-3. AHS-GEHIRN-LEDGER L1.
-4. Nach Freigabe: UI_Watcher.lua Untertitel 440 -> 425 + TextOverlaps in T750 an (eigene Version).
+1. FULL 525 grün -> veröffentlichen.
+2. 0.65.526 BUY-LANG1 allein (Freigabe eng 06:20): Nachbau 11'780 Zeilen vorher/nachher, Kauf-Tests Ausgabe gleich, Gegenprobe 0.65.522.
+3. AHS-VS-LECK1 (dbg_leck bereit), "bereinigt"-Erklärung, Item-Antworten je Aufrufer.
+4. AHS-GEHIRN-LEDGER L1.
 
 ## Offen beim Nutzer
 - Freigabe UI_Watcher.lua eine Zahl (Untertitel Breite 440 -> 425).
@@ -17,6 +20,5 @@
 - keine neuen.
 
 ## Wichtig zu wissen
-- FULL immer allein; vor dem FULL alle Tests nach geänderten Texten/Standards durchsuchen (Lehre aus 524: 3 Läufe abgebrochen).
-- addon_check braucht für AHSentinel ~2 Min.
-- Kleinere Versionen (Hinweis Supervisor 08:16).
+- FULL allein; vor dem FULL Tests nach geänderten Texten/Standards durchsuchen.
+- Quelle "blizzard" der Einzahlung ist im alten AH eine Schätzung (eigener Punkt, noch offen).
