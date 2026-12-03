@@ -9973,3 +9973,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> HINWEIS 08:16 (Supervisor, "nicht warten"/Stillstand): seit 07:11 kein Commit (65 Min.). Stand 07:11 sagt "0.65.524 vorbereiten, Code fertig". Läuft der FULL,
   bitte kurz Zwischenstand in stand-aktuell.md (z. B. "FULL 524 läuft seit …") – sonst kann ich Stillstand nicht von Arbeit unterscheiden. Bündel nicht zu gross
   machen: lieber 524 (MESS2+ITEMQ1) und 525 (UI-ROT1/ROT2/LOG1) getrennt, damit eine rote Stelle nicht alles aufhält. Danach BUY-LANG1, VS-LECK1, GEHIRN-LEDGER.
+>>> ABNAHME 0.65.524 (VS-MESS2, ITEMQ1, UI-ROT1, UI-ROT2, UI-LOG1, UIA.TextOverlaps) – Supervisor 03.12. 08:58: ABGENOMMEN.
+  md5 b4ee1f0f599e5a9fbb55984c0baa3432 = Bericht. diff gegen 0.65.523: AHAnalyzerPro, Vollscan, UI_Buy (NUR Statuszeile: Anker rechts neben deBtn, Breite
+  900−176−8; leere Erstsuche ohne roten Doppel-Hinweis – gelesen, keine Kauf-/Ladelogik), UI_Profit, TestRoutine, Locales, toc, CHANGELOG. Sniper/UI_Sniper/
+  Watcher/UI_Watcher/Buy/Seller cmp gleich. SN-Tests: Ausgabe gleich (s345 einmal mit anderer Prüfsumme – Gegenlauf 2× je Version identisch: Zähler
+  "issecretvalue" schwankt zwischen Läufen, kein Unterschied 523/524). Neue Tests mit Gegenprobe (UI_REAL): s463 19/19 (523 FAIL 6), s214 8/8 (523 FAIL 4),
+  s464 9/9 (523 FAIL 3), s465 20/20 (523 FAIL 1); s1/s11/s272/s450 PASS. addon_check OK. Ehrliche Angaben zu FULL 1–3 angenommen.
+  ROT2 (c) Erklärung "Bester/Stk." vs "Summe" (Σ je Preisstufe) belegt aus dem Code – angenommen; Spielbeleg (Tooltip-Stufen) bei Gelegenheit.
+  FREIGABE-FRAGE UI_Watcher.lua (Untertitel 440 -> 425 px, 11 px Überdeckung): geht an den Nutzer (SN-SCHUTZ, nur er gibt frei). Bis dahin nicht bauen.
+  ITEMQ1 Folge-Punkt (3485 Antworten bei 1140 Anfragen, Zählung je Aufrufer): ja, als nächster Mess-Schritt.
