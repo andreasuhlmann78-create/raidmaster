@@ -9769,3 +9769,9 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   (Bericht, md5, Gegenprobe, FULL allein) statt nur Tests sammeln; dann M3.
   WECKER: "sleep 900" im Hintergrund wird nach dem Ende einer Antwort meist nach wenigen Minuten beendet (heute beim Supervisor 17:58 belegt:
   Wecker "killed"). Darum zuverlässig mit send_later (Erinnerung in dieselbe Sitzung, übersteht Neustarts) – Entscheid Nutzer 18:46 "Er muss klingeln".
+>>> ABNAHME 0.65.519 (M1 abgeschnittene Texte, 10 Sprachen) – Supervisor 03.12. 01:35 (Nachtrunde 14): CODE ABGENOMMEN, Hilfe-Höhe im Spiel ansehen.
+  md5 ba480711f09fa02b49f1cb54ffb4f88b = Bericht. diff gegen 0.65.518: TestRoutine (UIA.TextIssue, UIA.Cut), UI_Main (Hilfe 440), Version/toc/CHANGELOG;
+  SN-Dateien + Seller cmp gleich, s345/s388 PASS. s455 8/8 (518 FAIL 2), s456 deDE/frFR 4/4 (518 FAIL 1), s404@esES 10/10 (518 FAIL 1),
+  s454@ruRU PASS, s272 PASS. addon_check OK. "todo" auf Spanisch/Portugiesisch als Fehlalarm erkannt und behoben: gut.
+  FULL 627/1: der eine Fehlschlag ist s457_sv_kaputt (Test für 0.65.520, im FULL-Vorlauf mitgelaufen) – akzeptiert, da belegt; in 0.65.520 muss
+  der FULL wieder ganz grün sein. Nacht-Hinweis 4 (00:56) damit erledigt.
