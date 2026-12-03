@@ -142,6 +142,79 @@ def header(headers: dict, name: str) -> str:
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
+# UP-FREMD-URLERR (b): Fremdpreise-Diagnose.bat – einmal abrufen und alles ausgeben, was zur Ursache gehört (nur lesen, nichts schreiben)
+# ---------------------------------------------------------------------------------------------------------------------------
+def _mask_proxy(v: str) -> str:
+    return re.sub(r"//[^/@\s]*@", "//***@", v)
+
+
+def diagnose(version: str, out=print, ssl_context=None, certifi_file=None, get=None, resolve=None) -> dict:
+    """Gibt Python, OpenSSL, certifi, Zertifikatsablage, Proxy, DNS und je einen Abruf mit (1) Uploader-Zertifikaten,
+    (2) nur Windows/System und (3) nur certifi aus. Die Prüfung der Zertifikate bleibt dabei IMMER an. Rückgabe zum Testen."""
+    import platform
+    import socket
+    import ssl
+    import sys
+    import urllib.request
+    res: dict = {}
+    out(f"Fremdpreise-Diagnose (Uploader {version}) – {time.strftime('%d.%m.%Y %H:%M:%S')}")
+    out(f"  Python: {sys.version.split()[0]} ({platform.platform()})")
+    out(f"  OpenSSL: {ssl.OPENSSL_VERSION}")
+    cf = certifi_file() if certifi_file else None
+    res["certifi"] = bool(cf)
+    out(f"  certifi: {'ja – ' + cf if cf else 'nein (nicht installiert)'}")
+    try:
+        ctx0 = ssl.create_default_context()
+        st = ctx0.cert_store_stats()
+        res["store"] = st
+        out(f"  Windows-/System-Zertifikate geladen: {st.get('x509_ca', 0)} Stammzertifikate")
+    except Exception as e:  # noqa: BLE001
+        out(f"  Windows-/System-Zertifikate: Fehler {net_reason(e)}")
+    proxies = {k: _mask_proxy(v) for k, v in urllib.request.getproxies().items() if k in ("http", "https")}
+    res["proxy"] = proxies
+    out(f"  Proxy: {', '.join(f'{k}={v}' for k, v in sorted(proxies.items())) if proxies else 'keiner'}")
+    host = URL.split("/")[2]
+    try:
+        addrs = sorted({a[4][0] for a in (resolve or socket.getaddrinfo)(host, 443)})
+        res["dns"] = addrs
+        out(f"  DNS {host}: {', '.join(addrs[:4])}")
+    except Exception as e:  # noqa: BLE001
+        res["dns"] = None
+        out(f"  DNS {host}: FEHLER {net_reason(e)}")
+    headers = {"User-Agent": f"RaidMasterUploader/{version} (AHSentinel)", "Accept": "text/plain"}
+    tries = [("Uploader (Windows + certifi)", ssl_context() if ssl_context else ssl.create_default_context()),
+             ("nur Windows/System", ssl.create_default_context())]
+    if cf:
+        tries.append(("nur certifi", ssl.create_default_context(cafile=cf)))
+    res["abrufe"] = []
+    for name, ctx in tries:
+        t0 = time.time()
+        try:
+            status, h, body = get(URL, headers, ctx)
+            line = f"HTTP {status}, {len(body)} Byte, {time.time() - t0:.2f} s"
+            if status == 200:
+                try:
+                    stand, items = parse_table(body, time.time())
+                    line += f", Tabelle gültig: {len(items)} Items, Stand {time.strftime('%d.%m. %H:%M', time.localtime(stand))}"
+                except ValueError as e:
+                    line += f", Tabelle ungültig ({e})"
+            res["abrufe"].append((name, status))
+        except Exception as e:  # noqa: BLE001
+            line = f"FEHLER {net_reason(e)}"
+            res["abrufe"].append((name, net_reason(e)))
+        out(f"  Abruf {name}: {line}")
+    ok = [n for n, r in res["abrufe"] if r == 200]
+    if ok:
+        out("Ergebnis: Abruf geht" + ("" if ok[0].startswith("Uploader") else f" – aber nur mit \"{ok[0]}\"") + ".")
+    elif any("CERTIFICATE_VERIFY_FAILED" in str(r) for _n, r in res["abrufe"]):
+        out("Ergebnis: Zertifikat wird nicht anerkannt." + ("" if cf else " certifi fehlt – im Uploader-Ordner ausführen: py -m pip install certifi"))
+    else:
+        out("Ergebnis: kein Abruf möglich – Grund siehe oben.")
+    out("Bitte diesen Text kopieren und dem Supervisor bzw. in den Chat geben (enthält keine Passwörter).")
+    return res
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
 # Stufe A: eigener Scan aus AHSentinel.lua (nur lesen)
 # ---------------------------------------------------------------------------------------------------------------------------
 _TOKEN = re.compile(rb'"(?:[^"\\]|\\.)*"|[{}]')
