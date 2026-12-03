@@ -76,7 +76,7 @@ import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
 import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; Erlaubnis von AHledger, keine Frist ab 2.3.32)
 
-VERSION = "2.3.35"
+VERSION = "2.3.36"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400
@@ -1409,10 +1409,14 @@ def main():
                               # UP-FREMD-URLERR (2.3.33): Zertifikate bei jedem Versuch neu laden (certifi kann erst nach dem Start
                               # im Hintergrund installiert worden sein; Verdacht, zu messen: Zertifikatsfehler beim ersten Lauf)
                               get=fremd_get,
+                              # UP-FREMD-DOH (2.3.36): bricht der Abruf ab (Swisscom leitet um), Adresse über DNS-over-HTTPS
+                              doh=lambda url, headers: fremd.doh_get(url, headers, ctx_factory=daten.ssl_context),
                               # UP-FREMD-TEIL (2.3.35): Tabelle über den Zweig "ahledger" im PRIVATEN Daten-Repo mit allen Uploadern teilen
                               shared=(fremd.Shared(deliverer.api, fremd.machine_id(deliverer.me)) if deliverer is not None else None))
         if deliverer is not None:
-            log(f"Fremdpreise: geteilte Tabelle aktiv (Rechner {fremd.machine_id(deliverer.me)}) – höchstens 1 Abruf je Stunde für alle.")
+            # Frage Supervisor 16:11: die Zeile hiess "geteilte Tabelle aktiv" -> klarer: Teilen eingeschaltet, eigene Nummer
+            log(f"Fremdpreise: Teilen eingeschaltet (eigene Rechner-Nr. {fremd.machine_id(deliverer.me)}) – höchstens 1 Abruf je Stunde "
+                "für alle Uploader.")
     next_sync, last_status, status_text = time.time() + SYNC_TICK, time.time(), ""
     conf_seen = sync_config_mtime()
     next_lock = time.time() + SYNC_LOCK_EVERY

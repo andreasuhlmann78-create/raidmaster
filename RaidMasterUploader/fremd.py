@@ -30,10 +30,15 @@ from __future__ import annotations
 
 import email.utils
 import hashlib
+import http.client
 import json
 import os
 import re
+import socket
+import ssl
 import time
+import urllib.parse
+import urllib.request
 
 CONFIG_KEY = "fremdpreise"
 URL = "https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu"
@@ -454,6 +459,99 @@ def write_addon(addons_dir: str, text: str) -> int:
 # Ablauf im Uploader
 # ---------------------------------------------------------------------------------------------------------------------------
 # ---------------------------------------------------------------------------------------------------------------------------
+# UP-FREMD-DOH (2.3.36, Entscheid des Nutzers 03.12. 16:47 "Uploader umgeht es"): Swisscom-Umleitung von api.ahledger.com umgehen
+# ---------------------------------------------------------------------------------------------------------------------------
+# Beleg Supervisor 16:45: der DNS des Anbieters liefert für api.ahledger.com 195.186.4.216/217 (Swisscom), dort bricht TLS ab; über die echte
+# Adresse (Cloudflare 162.159.140.98) sofort 200. Deshalb NUR für api.ahledger.com: bricht der normale Abruf ab, die Adresse über
+# DNS-over-HTTPS holen (Cloudflare, dann Google) und DIREKT dorthin verbinden – mit dem echten Namen für SNI, Host-Kopf und
+# Zertifikatsprüfung (check_hostname + CERT_REQUIRED, nie abgeschaltet). Kein anderer Host, kein globales Umstellen des DNS.
+DOH_HOST = "api.ahledger.com"
+DOH_SOURCES = ("https://cloudflare-dns.com/dns-query?name={}&type=A", "https://dns.google/resolve?name={}&type=A")
+DOH_KEEP = 86400                   # gelungener DoH-Weg gilt 24 Std., dann wieder zuerst der Namensdienst des Netzes
+DOH_MAX = 8 * 1024 * 1024
+
+
+def is_abort(e: BaseException) -> bool:
+    """Abbruch der Verbindung (Reset, TLS-Fehler, Zeitlimit, Abbruch) – nicht: Name unbekannt / kein Netz."""
+    r = getattr(e, "reason", e)
+    if isinstance(r, socket.gaierror) or "getaddrinfo" in str(r).lower():
+        return False
+    return (isinstance(r, (ConnectionResetError, ConnectionAbortedError, ssl.SSLError, socket.timeout, TimeoutError))
+            or is_reset(e) or "timed out" in str(r).lower())
+
+
+def doh_resolve(host: str, ctx=None, opener=None, timeout: float = 10) -> list[str]:
+    """IPv4-Adressen von host über DNS-over-HTTPS (JSON). Erste Quelle mit Antwort gilt. Wirft OSError, wenn keine antwortet."""
+    last = None
+    for src in DOH_SOURCES:
+        url = src.format(host)
+        try:
+            req = urllib.request.Request(url, headers={"Accept": "application/dns-json", "User-Agent": "RaidMasterUploader"})
+            if opener is not None:
+                raw = opener(req)
+            else:
+                with urllib.request.urlopen(req, timeout=timeout, context=ctx) as r:
+                    raw = r.read(65536)
+            data = json.loads(raw.decode("utf-8"))
+            ips = [a.get("data") for a in data.get("Answer") or [] if a.get("type") == 1 and a.get("data")]
+            ips = [ip for ip in ips if re.fullmatch(r"\d{1,3}(\.\d{1,3}){3}", ip)]
+            if ips:
+                return ips
+            last = OSError(f"{url.split('/')[2]}: keine Adresse")
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise OSError(f"DNS-over-HTTPS nicht erreichbar ({net_reason(last) if last else 'keine Quelle'})")
+
+
+class _PinnedHTTPS(http.client.HTTPSConnection):
+    """Verbindet zur Adresse ip, prüft das Zertifikat aber gegen den echten Namen (SNI + check_hostname)."""
+
+    def __init__(self, host: str, ip: str, context: ssl.SSLContext, timeout: float, port: int = 443):
+        super().__init__(host, port, timeout=timeout, context=context)
+        self._ip = ip
+
+    def connect(self):
+        sock = socket.create_connection((self._ip, self.port), self.timeout)
+        self.sock = self._context.wrap_socket(sock, server_hostname=self.host)
+
+
+def get_via_ip(url: str, headers: dict, ip: str, ctx: ssl.SSLContext | None = None, timeout: float = 60, port: int = 443):
+    """GET url über die Adresse ip mit Zertifikatsprüfung gegen den Namen aus url. (Status, Kopf, Inhalt)."""
+    parts = urllib.parse.urlsplit(url)
+    ctx = ctx or ssl.create_default_context()
+    if ctx.verify_mode != ssl.CERT_REQUIRED or not ctx.check_hostname:
+        raise ssl.SSLError("Zertifikatsprüfung muss an sein")
+    conn = _PinnedHTTPS(parts.hostname, ip, ctx, timeout, port)
+    try:
+        conn.request("GET", (parts.path or "/") + (f"?{parts.query}" if parts.query else ""),
+                     headers=dict(headers, Host=parts.hostname))
+        r = conn.getresponse()
+        body = r.read(DOH_MAX + 1)
+        return r.status, dict(r.getheaders()), body
+    finally:
+        conn.close()
+
+
+def doh_get(url: str, headers: dict, ctx_factory=None, resolve=None, via=None):
+    """Abruf über DoH-Adresse: jede Adresse der Reihe nach, erste Antwort gilt. Liefert (Status, Kopf, Inhalt, Adresse)."""
+    ctx = ctx_factory() if ctx_factory else ssl.create_default_context()
+    host = urllib.parse.urlsplit(url).hostname
+    if host != DOH_HOST:
+        raise ValueError("DoH nur für api.ahledger.com")
+    ips = (resolve or (lambda h: doh_resolve(h, ctx)))(host)
+    last = None
+    for ip in ips[:2]:
+        try:
+            st, h, body = (via or get_via_ip)(url, headers, ip, ctx)
+            return st, h, body, ip
+        except ssl.SSLCertVerificationError:
+            raise                                       # falsches Zertifikat -> Abbruch, nie ohne Prüfung weiter
+        except Exception as e:  # noqa: BLE001
+            last = e
+    raise last or OSError("keine Adresse")
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
 # UP-FREMD-TEIL (2.3.35, Entscheide des Nutzers 03.12. 15:20 und 15:38): die AHledger-Tabelle unter ALLEN Uploadern der Gilde teilen
 # ---------------------------------------------------------------------------------------------------------------------------
 # Ort: PRIVATES Daten-Repo (goldsentinel-daten), eigener Zweig "ahledger" – NIE das öffentliche Repo raidmaster.
@@ -525,9 +623,10 @@ class Fremd:
     """Zustand in st["fremd"] (uploader_state.json): etag, letzter/naechster Abruf, Ergebnis. Statistik in st["daten"]["fremd"]."""
 
     def __init__(self, cfg: dict, st: dict, save, log, version: str, addons_dir: str | None, sv_dir: str | None,
-                 get=None, clock=time.time, shared: Shared | None = None):
+                 get=None, clock=time.time, shared: Shared | None = None, doh=None):
         self.cfg, self.st, self.save, self.log = cfg, st, save, log
         self.shared = shared                       # UP-FREMD-TEIL: None = wie bis 2.3.34 (selbst holen, nicht teilen)
+        self.doh = doh                             # UP-FREMD-DOH: (url, headers) -> (Status, Kopf, Inhalt, Adresse); None = aus
         self.version = version
         self.addons_dir = addons_dir
         self.sv_dir = sv_dir
@@ -552,7 +651,8 @@ class Fremd:
         belegbar ist, warum keine Preise kommen (Schalter aus, Netz/Zertifikat, HTTP-Status, Tabelle verworfen). Nur Text + Zeiten."""
         self.st.setdefault("daten", {})["fremd_status"] = {
             "status": str(self.s.get("status") or "")[:200], "letzter": int(self.s.get("letzter") or 0),
-            "ok": int(self.s.get("ok_zeit") or 0), "version": self.version}
+            "ok": int(self.s.get("ok_zeit") or 0), "version": self.version,
+            "weg": str(self.s.get("weg") or "")}                          # UP-FREMD-DOH: system / doh / system+doh
         self.save()
 
     def tick(self) -> str | None:
@@ -660,7 +760,7 @@ class Fremd:
         if etag:
             headers["If-None-Match"] = etag
         try:
-            status, h, body = self.get(URL, headers)
+            status, h, body = self._request(headers, now)
         except Exception as e:  # noqa: BLE001 – Netzfehler: eine Zeile, weiter
             why = net_reason(e)                          # UP-FREMD-URLERR (2.3.33): Grund nennen, nicht nur den Klassennamen
             self.s["status"] = f"kein Netz ({why})"
@@ -697,6 +797,41 @@ class Fremd:
             self.log(f"Fremdpreise: Tabelle verworfen ({e}) – nichts geschrieben.")
             return "verworfen", h, b"", 0, {}
         return "ok", h, body, stand, items
+
+    def _request(self, headers: dict, now: float):
+        """UP-FREMD-DOH: zuerst der Namensdienst des Netzes; bricht die Verbindung ab, EINMAL über DoH (gleicher Abruf-Versuch, zählt
+        mit – kein zweiter Versuch in derselben Stunde). Gelungener DoH-Weg gilt DOH_KEEP Sekunden lang zuerst."""
+        if self.doh is not None and now < float(self.s.get("doh_bis") or 0):
+            try:
+                st, h, body, _ip = self.doh(URL, headers)
+                self.s["weg"] = "doh"
+                return st, h, body
+            except ssl.SSLCertVerificationError:
+                self.s["weg"] = "doh"
+                raise
+            except Exception:  # noqa: BLE001 – gemerkter Weg geht nicht mehr -> diesmal wieder normal
+                self.s.pop("doh_bis", None)
+        try:
+            st, h, body = self.get(URL, headers)
+            self.s["weg"] = "system"
+            return st, h, body
+        except Exception as e:  # noqa: BLE001
+            self.s["weg"] = "system"
+            if self.doh is None or not is_abort(e):
+                raise
+            first = e
+        try:
+            st, h, body, _ip = self.doh(URL, headers)
+        except Exception as e2:  # noqa: BLE001
+            self.s["weg"] = "system+doh"
+            self.s["doh_fehler"] = net_reason(e2)
+            raise first from e2
+        self.s["weg"] = "doh"
+        self.s["doh_bis"] = int(now + DOH_KEEP)
+        self.s.pop("doh_fehler", None)
+        self.log("Fremdpreise: Namensdienst des Netzes leitet AHledger um – über öffentlichen Namensdienst abgerufen "
+                 f"(Zertifikat geprüft; gilt {DOH_KEEP // 3600} Std.).")
+        return st, h, body
 
     def _apply(self, body: bytes, stand: int, items: dict, now: float, quelle: str, geholt: int) -> int:
         """Stufe A (Abgleich im Speicher) + Stufe B (Datei für AHSentinel) für eine geprüfte Tabelle – selbst geholt oder geteilt."""

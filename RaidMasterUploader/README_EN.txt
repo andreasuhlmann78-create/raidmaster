@@ -17,6 +17,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    double-click Fremdpreise-aus.bat (on: Fremdpreise-an.bat), then restart the uploader. New installations: off.
    From 2.3.35 all uploaders of the guild share the table via the private data repo: at most one fetch per hour for all,
    the others take it over (window: "geteilt von Rechner <no.>").
+   If the network's name service redirects AHledger (e.g. Swisscom), from 2.3.36 the uploader looks up the address via a public
+   name service (DNS over HTTPS) – only for AHledger, certificate is verified.
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 
