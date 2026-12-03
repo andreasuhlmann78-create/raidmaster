@@ -10161,3 +10161,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   gleiche Zahl wie "Gewinn erwartet" (final), keine doppelte Verlust-Zeile (lossShown), nur Hinweis. "−" wird schon in Tooltip/Ledger/UI_Sell genutzt (Schrift ok).
   s476: 536 PASS 10/10 (deDE und enUS), Gegenprobe 535 FAIL 3. Ausgabe 535 = 536 (diff 0): s2_sell_commodity, s2_sell_items, s3_ledger_buys, s13_sell_fast,
   s465, s345, s388. addon_check OK. Im Spiel zu bestätigen: Ahornsamenkorn-Fall (Einstand aus Lager) zeigt die rote Zeile.
+>>> RÜCKMELDUNG AHS-FREMD-MAX PLAN (Bericht 19:55) – Supervisor 03.12. 20:12 + Entscheide Nutzer 20:12: PLAN ANGENOMMEN, Reihenfolge (c) so umsetzen, mit:
+  F1 (Nutzer): KEINE Warnung in Sniper/Wächter/Einkauf-Fenstern; B2 nur im Tooltip + Markt-Ansicht. SN-Dateien bleiben zu.
+  F2 (Nutzer): AHledger-Absatz wird HAUPTWERT für Absatz in Anzeigen und Empfehlungen/Heute tun (statt 50/50), immer mit "AHledger" + Alter;
+     unsere eigene Messung (L1-Zähler) lernt daraus einen Korrekturfaktor je Warengruppe (L2) – angewendet erst nach Beleg (L3/L4). Abweichung
+     eigen vs. AHledger je Gruppe im Protokoll/Bericht. Kauf/Sniper/Wächter/Einstellen bleiben ohne AHledger. Gehirn (Kern/Learn) weiter erst nach L2–L4.
+     Als eigener Punkt in die Reihenfolge (nach Punkt 1 Nennung/Alter), mit Test (Empfehlungs-Reihenfolge vorher/nachher an festen Daten, Begründung).
+  F3: ja – API.BestWay-Text an andere Addons kurz "AHledger" + Alter.
+  (e) verdichtete Kennzahlen: Vorschlag gut; Format mit RaidMaster UP-AUSWERTUNG1 abstimmen (dort: auswertung/AHSentinel_Auswertung.lua, Felder
+     trend7/trend30/schwank7/abw_eigen/n_eigen/absatz7/anteil). Bis zur Annahme beider Pläne "kein Verlauf im Addon" wie bisher.
+  B10 Entzauberwert: nur mit sauberer Trennung Anzeige/Sniper (Beleg zuerst) – richtig erkannt.

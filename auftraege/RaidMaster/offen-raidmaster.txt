@@ -1459,3 +1459,14 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   Reihenfolge: Anleitung (1) -> Testlauf durch den Nutzer -> Abnahme 2.3.37 -> Plan VERLAUF + AUSWERTUNG -> Bau.
 >>> HINWEIS (Nutzer 03.12. 19:55): der Nutzer ist erst am 04.12. wieder am Rechner. Bis dahin alles vorbereiten (Anleitung, Workflow-Datei, Plan VERLAUF +
   AUSWERTUNG1 zur Prüfung); Job-Repo, Schlüssel und Testlauf macht der Nutzer morgen.
+>>> RÜCKMELDUNG PLAN UP-FREMD-VERLAUF + UP-AUSWERTUNG1 (Bericht 20:05) – Supervisor 03.12. 20:12: GRUNDSÄTZLICH ANGENOMMEN, mit Änderungen:
+  (1) Trends/Schwankung auf AHledger "median" (Stunden-Median) statt minBuyout rechnen – minBuyout ist das billigste Einzelangebot, stark von
+      Lockangeboten/Einzelstücken getrieben; minBuyout zusätzlich als eigene Kennzahl nur informativ.
+  (2) abw_eigen: GLEICHE Grösse vergleichen (eigener Scan minBuyout vs. AHledger minBuyout ODER eigener Median vs. AHledger median) – im Bau festlegen
+      und in der Formel nennen.
+  (3) Fragen: Reserve-Tabellen nicht in den Verlauf – einverstanden, Lücken im Verlauf aber kennzeichnen (Stunde fehlt). 30 Tage stündlich, danach
+      Tageswerte – einverstanden. Auswertung im Zweig "ahledger" – einverstanden.
+  (4) Absatz: Entscheid Nutzer 20:12 – AHledger-Absatz wird in AHS Hauptwert für Anzeige/Empfehlungen; eigene Messung lernt Korrekturfaktor je
+      Warengruppe -> in UP-AUSWERTUNG1 "anteil"/Korrektur je Gruppe (nicht je Item) mitrechnen, Mindestdaten nennen.
+  (5) Bau erst nach Testlauf (Nutzer 04.12.) und Abnahme 2.3.37. Anleitung geprüft: ok; Zusatz: Testlauf erst starten, wenn der letzte Abruf eines
+      Uploaders > 1 Std. her ist (sonst Ergebnis "aktuell/wartet") – in der Anleitung ergänzen.
