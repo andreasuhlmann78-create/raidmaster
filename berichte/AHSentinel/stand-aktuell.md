@@ -1,21 +1,24 @@
-# Stand 03.12.2026 10:35 · Version 0.65.526 veröffentlicht (AHS-BUY-LANG1, zur Prüfung)
+# Stand 03.12.2026 10:40 · Version 0.65.526 veröffentlicht (AHS-BUY-LANG1, zur Prüfung); 0.65.523–0.65.525 abgenommen
 
 ## Gerade in Arbeit
-- Frage Supervisor 10:05: gebuchte Einzahlungen falsch (1s)? Code-Befund im Bericht 526; jetzt Zählung mit Spieldaten (/tmp/claude-0/ana/dep.lua).
+- AHS-VS-LECK1: Zwischenbericht abgelegt (Nachbau Spieldaten: Scan 3 +389 KB; Spiel 05:34/05:49 = verschiedene Sitzungen; "bereinigt"-Zeile
+  = alter Wert vom 25.11.). Vorschlag (a)–(c) wartet auf Rückmeldung.
+- Antwort Einzahlungs-Buchungen abgelegt (keine Buchung durch den Kreis verfälscht; 303 alte 1s-Buchungen 05.–16.11. = alte Mindestgebühr).
 
 ## Nächste Schritte (Reihenfolge)
-1. Einzahlungs-Buchungen zählen + Korrektur-Vorschlag (aus EINSTELLEN "abgezogen"), Bericht.
-2. AHS-VS-LECK1 (dbg_leck: 3 Vollscans mit Spieldaten), "bereinigt"-Erklärung, Item-Antworten je Aufrufer.
-3. AHS-GEHIRN-LEDGER L1.
-4. Quelle "blizzard" der Einzahlung im alten AH (Schätzung).
+1. Rückmeldung Supervisor zu LECK1-Vorschlag / Einzahlungen abwarten – inzwischen AHS-GEHIRN-LEDGER L1 (l1_vgl.py).
+2. Item-Antworten je Aufrufer zählen (ITEMQ1-Folge).
+3. Quelle "blizzard" der Einzahlung im alten AH (Schätzung).
+4. Nach Freigabe: UI_Watcher.lua Untertitel 440 -> 425 + TextOverlaps in T750.
+5. Vorschlag: Ledger-Buchung erst nach der zweiten Gold-Messung (Seller.lua gesperrt – nur mit Freigabe).
 
 ## Offen beim Nutzer
 - Freigabe UI_Watcher.lua eine Zahl (Untertitel Breite 440 -> 425).
-- Spieltests um 12:00.
+- Spieltests um 12:00 (0.65.523–0.65.526 im Spiel: Selbsttest-Sandbox, Einkauf Rüstung ab Grün, Einzahlung im Verkaufen-Reiter, Rechner-Köpfe).
 
 ## Entscheide des Nutzers seit letztem Stand
 - keine neuen.
 
 ## Wichtig zu wissen
-- FULL allein; vor dem FULL alle Tests nach geänderten Texten/Abläufen durchsuchen (fromScan/snapshot/results.items …).
-- addon_check ~2 Min.
+- FULL allein, auch kein Nachlauf einzelner Tests während des FULL.
+- Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo (Namen).
