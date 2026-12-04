@@ -216,31 +216,52 @@ class Verlauf:
             return cache[t]
 
         staende = sorted({int(x[0]) for x in index["staende"]})
-        i = staende.index(int(stand))
-        vor = staende[i - 1] if i > 0 else None
-        nach = staende[i + 1] if i + 1 < len(staende) else None
+        unv = {int(x) for x in index.get("unvollstaendig") or []}
         alt: dict = {}
         if files.get(aktivitaet.DATEI):
             try:
                 alt = {int(z["stand"]): z for z in json.loads(self.api.blob_text(files[aktivitaet.DATEI]).decode("utf-8"))["staende"]}
             except (ValueError, KeyError, TypeError):
                 self.log("Aktivität: aktivitaet.json unlesbar – neu begonnen.")
-        vr = rows(vor) if vor is not None else None
-        z = alt[int(stand)] = aktivitaet.zeile(stand, neu, vor if vr is not None else None, vr)
-        if nach is not None and rows(nach) is not None:
-            alt[nach] = aktivitaet.zeile(nach, rows(nach), int(stand), neu)
+
+        def vorgaenger(t):
+            """AKT-3: neuester VOLLSTÄNDIGE Stand vor t, dessen Stundendatei noch da ist."""
+            for v in reversed([x for x in staende if x < t]):
+                if v not in unv and rows(v) is not None:
+                    return v
+            return None
+
+        def rechne(t):
+            v = vorgaenger(t)
+            vr = rows(v) if v is not None else None
+            alt[t] = aktivitaet.zeile(t, rows(t), v if vr is not None else None, vr)
+            if alt[t].get("unvollstaendig"):
+                unv.add(t)
+            else:
+                unv.discard(t)
+
+        rechne(int(stand))
+        z = alt[int(stand)]
+        # Nachfolger neu (ihr Vorgänger kann sich geändert haben) – bis einschliesslich des ersten vollständigen; dahinter ändert sich nichts.
+        for t in [x for x in staende if x > int(stand)]:
+            if rows(t) is None:
+                continue
+            rechne(t)
+            if t not in unv:
+                break
         # Befund AKT-2: Stände ohne Zeile (z. B. vor dem Einsatz von aktivitaet.py eingetragen) aus den Stundendateien nachrechnen. Stände ohne
         # Datei (Tag verdichtet) bleiben ohne Zeile – kein Lesen nötig, keine Kosten.
         nach_gerechnet = 0
-        for k, t in enumerate(staende):
+        for t in staende:
             if t in alt or rows(t) is None:
                 continue
-            v = staende[k - 1] if k > 0 else None
-            vrows = rows(v) if v is not None else None
-            alt[t] = aktivitaet.zeile(t, rows(t), v if vrows is not None else None, vrows)
+            rechne(t)
             nach_gerechnet += 1
         if nach_gerechnet:
             self.log(f"Aktivität: {nach_gerechnet} Stand/Stände ohne Zeile nachgerechnet.")
+        index["unvollstaendig"] = sorted(unv)
+        if z.get("unvollstaendig"):
+            self.log(f"Aktivität: Stand unvollständig ({z['items']} Items, Vorgänger {len(rows(z['vor']))}) – zählt nicht als Vorgänger.")
         doc = {"format": 1, "felder": "siehe zentral/aktivitaet.py", "staende": [alt[k] for k in sorted(alt)]}
         entries[aktivitaet.DATEI] = self.api.blob(json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8"))
         return z

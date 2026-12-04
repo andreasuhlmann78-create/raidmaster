@@ -38,9 +38,10 @@ class Rechnung(unittest.TestCase):
         a = {i: (mb, med, m, ax) for i, (med, mb, m, ax) in A.items()}
         b = {i: (mb, med, m, ax) for i, (med, mb, m, ax) in B.items()}
         z = aktivitaet.zeile(T0 + 7200, b, T0, a)
-        # Item 1: 10 -> 7 = Abgang 3; Item 2: 4 -> 9 = Zugang 5; Item 3: 0 -> fehlt (0) = 0; Item 4: fehlt -> 3 = Zugang 3
-        self.assertEqual((z["zugang"], z["abgang"], z["dt_min"]), (8, 3, 120))
-        self.assertEqual((z["zugang_h"], z["abgang_h"]), (4, 2))                  # 8/2 = 4, 3/2 = 1,5 -> 2
+        # AKT-3: nur Items in BEIDEN Ständen (1 und 2): Item 1: 10 -> 7 = Abgang 3; Item 2: 4 -> 9 = Zugang 5; 3 und 4 zählen nicht
+        self.assertEqual((z["zugang"], z["abgang"], z["dt_min"], z["gemeinsam_items"]), (5, 3, 120, 2))
+        self.assertEqual((z["zugang_h"], z["abgang_h"]), (2, 2))                  # 5/2 = 2,5 -> 2 (gerade), 3/2 = 1,5 -> 2
+        self.assertNotIn("unvollstaendig", z)                                     # 3 Items gegen 3 Items
         # absatz B: 5 + 30 + 0 (leer) = 35/Tag -> erwartet in 2 Std. 35×2/24 = 2,9167; Abgang 3 -> 1,029
         self.assertEqual(z["abgang_zu_absatz"], 1.029)
         self.assertFalse(z["lang"])
@@ -78,7 +79,7 @@ class ImVerlauf(unittest.TestCase):
         z = {x["stand"]: x for x in self.doc()["staende"]}
         self.assertEqual([x["stand"] for x in self.doc()["staende"]], [T0, T0 + 7200, T0 + 4 * 3600])
         self.assertEqual((z[T0 + 7200]["vor"], z[T0 + 7200]["zugang"], z[T0 + 7200]["abgang"]), (T0, 0, 1))       # 10 -> 9
-        self.assertEqual((z[T0 + 4 * 3600]["vor"], z[T0 + 4 * 3600]["zugang"], z[T0 + 4 * 3600]["abgang"]), (T0 + 7200, 8, 2))  # 9->7, 4->9, 0->3
+        self.assertEqual((z[T0 + 4 * 3600]["vor"], z[T0 + 4 * 3600]["zugang"], z[T0 + 4 * 3600]["abgang"]), (T0 + 7200, 5, 2))  # 9->7, 4->9
         self.assertFalse(z[T0 + 4 * 3600]["lang"])
         self.assertIn("Aktivität: Zugänge", "\n".join(self.out))
 
@@ -126,11 +127,46 @@ class ImVerlauf(unittest.TestCase):
         z = {x["stand"]: x for x in self.doc()["staende"]}
         self.assertEqual(sorted(z), [T0, T0 + 3600, T0 + 7200])
         self.assertIsNone(z[T0]["vor"])
-        self.assertEqual((z[T0 + 3600]["vor"], z[T0 + 3600]["zugang"], z[T0 + 3600]["abgang"]), (T0, 8, 3))   # wie test_zu_abgaenge_von_hand
+        self.assertEqual((z[T0 + 3600]["vor"], z[T0 + 3600]["zugang"], z[T0 + 3600]["abgang"]), (T0, 5, 3))   # wie test_zu_abgaenge_von_hand
         self.assertEqual((z[T0 + 7200]["vor"], z[T0 + 7200]["zugang"], z[T0 + 7200]["abgang"]), (T0 + 3600, 0, 6))
         self.assertIn("Aktivität: 2 Stand/Stände ohne Zeile nachgerechnet.", self.out)
         self.vl.ablegen(T0 + 10800, items(drei), "zentral")                                  # danach nichts mehr nachzurechnen
         self.assertEqual(sum("nachgerechnet" in x for x in self.out), 1)
+
+    # -- AKT-3: unvollständige Stände -------------------------------------------------------------------------------------------------------
+    def voll(self, n, menge=10):
+        return items({i: (100, 90, menge, 10) for i in range(1, n + 1)})
+
+    def test_akt3_unvollstaendig_markiert_und_nicht_vorgaenger(self):
+        self.vl.ablegen(T0, self.voll(100, 10), "zentral")
+        self.vl.ablegen(T0 + 3600, self.voll(90, 10), "zentral")            # 90 % < 95 % -> unvollständig (wie 6'303 statt ~7'000)
+        self.vl.ablegen(T0 + 7200, self.voll(100, 12), "zentral")           # wieder vollständig
+        z = {x["stand"]: x for x in self.doc()["staende"]}
+        self.assertTrue(z[T0 + 3600]["unvollstaendig"])
+        self.assertEqual((z[T0 + 3600]["zugang"], z[T0 + 3600]["abgang"], z[T0 + 3600]["gemeinsam_items"]), (0, 0, 90))  # fehlende ≠ Abgang
+        self.assertEqual(z[T0 + 7200]["vor"], T0)                           # gegen den letzten VOLLSTÄNDIGEN
+        self.assertEqual((z[T0 + 7200]["zugang"], z[T0 + 7200]["abgang"], z[T0 + 7200]["dt_min"]), (200, 0, 120))   # 100 × (12 − 10)
+        self.assertNotIn("unvollstaendig", z[T0 + 7200])
+        c = self.gh.commits[self.gh.refs[verlauf.BRANCH]]
+        idx = json.loads(self.gh.blobs[self.gh.trees[c["tree"]][verlauf.INDEX]])
+        self.assertEqual(idx["unvollstaendig"], [T0 + 3600])
+        self.assertIn("Aktivität: Stand unvollständig (90 Items, Vorgänger 100) – zählt nicht als Vorgänger.", self.out)
+
+    def test_akt3_grenze_95_prozent(self):
+        self.vl.ablegen(T0, self.voll(100), "zentral")
+        self.vl.ablegen(T0 + 3600, self.voll(95), "zentral")                # genau 95 % = vollständig
+        self.vl.ablegen(T0 + 7200, self.voll(90), "zentral")                # 90 < 95 % von 95 (90,25) -> unvollständig
+        z = {x["stand"]: x for x in self.doc()["staende"]}
+        self.assertNotIn("unvollstaendig", z[T0 + 3600])
+        self.assertTrue(z[T0 + 7200]["unvollstaendig"])
+
+    def test_akt3_nachgetragener_unvollstaendiger_stand_aendert_nachfolger_nicht(self):
+        self.vl.ablegen(T0, self.voll(100, 10), "zentral")
+        self.vl.ablegen(T0 + 7200, self.voll(100, 13), "zentral")
+        self.vl.ablegen(T0 + 3600, self.voll(50, 1), "nachgetragen")        # unvollständig dazwischen
+        z = {x["stand"]: x for x in self.doc()["staende"]}
+        self.assertTrue(z[T0 + 3600]["unvollstaendig"])
+        self.assertEqual((z[T0 + 7200]["vor"], z[T0 + 7200]["zugang"]), (T0, 300))   # weiter gegen T0, nicht gegen den Lückenstand
 
 
 if __name__ == "__main__":

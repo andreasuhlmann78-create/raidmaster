@@ -9,14 +9,17 @@ Wird ein Stand nachgetragen, wird auch die Zeile des NÄCHSTEN Stands neu gerech
 Felder je Stand (nur Summen und Anteile, keine Item-Listen, keine Namen):
   stand, vor (vorheriger Stand oder null), dt_min, items, mit_menge, menge (Summe Stück im AH), absatz_tag (Summe AHledger-Absatz Stück/Tag),
   umsatz_tag_g (Summe absatz/Tag × median, Gold – Schätzung AHledger), zugang/abgang (Summe der positiven/negativen Mengenänderung je Item
-  gegen den Vorgänger; Item fehlt in einem Stand -> Menge 0, Verdacht: AHledger listet Items ohne Angebot nicht), zugang_h/abgang_h (je Stunde),
+  gegen den Vorgänger – Befund AKT-3: NUR über Items, die in BEIDEN Ständen vorkommen; Anzahl in gemeinsam_items), zugang_h/abgang_h (je Stunde),
   abgang_zu_absatz (abgang ÷ (absatz_tag × dt/24 Std.) – 1,0 hiesse: AHledger-Absatz = Verschwinden), absatz_gt_angebot (Anteil der Items mit
-  Menge > 0, deren Absatz/Tag > Menge × 1 / × 2 / × 5 – Plan 3 d), lang (dt > 3 Std.: Zu-/Abgänge über mehrere Stunden, nur bedingt vergleichbar).
+  Menge > 0, deren Absatz/Tag > Menge × 1 / × 2 / × 5 – Plan 3 d), lang (dt > 3 Std.: Zu-/Abgänge über mehrere Stunden, nur bedingt vergleichbar),
+  unvollstaendig (Befund AKT-3: weniger als 95 % der Items des Vorgängers, z. B. Stand 04.12. 12:36 MEZ mit 6'303 statt ~7'000 – so ein Stand wird
+  NIE als Vorgänger genommen; der nächste Stand rechnet gegen den letzten vollständigen).
 """
 from __future__ import annotations
 
 DATEI = "auswertung/aktivitaet.json"
 LANG = 3 * 3600
+VOLL_ANTEIL = 0.95                # AKT-3: Stand mit < 95 % der Items des Vorgängers = unvollständig
 
 
 def summen(rows: dict[int, tuple]) -> dict:
@@ -40,15 +43,24 @@ def summen(rows: dict[int, tuple]) -> dict:
                                                                           for k, f in enumerate((1, 2, 5))}}
 
 
+def vollstaendig(rows: dict, vor_rows: dict | None) -> bool:
+    """AKT-3: ein Stand ist vollständig, wenn er mindestens 95 % der Items seines (vollständigen) Vorgängers hat. Ohne Vorgänger: ja."""
+    return vor_rows is None or len(rows) >= VOLL_ANTEIL * len(vor_rows)
+
+
 def zeile(stand: int, rows: dict, vor: int | None, vor_rows: dict | None) -> dict:
     z = {"stand": int(stand), "vor": vor}
     z.update(summen(rows))
     if vor is None or vor_rows is None:
         return z
+    if not vollstaendig(rows, vor_rows):
+        z["unvollstaendig"] = True
     dt = stand - vor
     zu = ab = 0
-    for iid in set(rows) | set(vor_rows):
-        d = ((rows.get(iid) or (0, 0, 0, 0))[2] or 0) - ((vor_rows.get(iid) or (0, 0, 0, 0))[2] or 0)
+    beide = set(rows) & set(vor_rows)                         # AKT-3: fehlende Items zählen nicht als Menge 0
+    z["gemeinsam_items"] = len(beide)
+    for iid in beide:
+        d = (rows[iid][2] or 0) - (vor_rows[iid][2] or 0)
         if d > 0:
             zu += d
         else:
