@@ -10235,6 +10235,28 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> AUFTRAG AHS-AUTOTEST1 (HOCH, Entscheid des Nutzers 04.12. 14:13) – Supervisor 14:20:
+  Ziel: Der Nutzer klickt im AH nur "Test" (Testroutine) und danach /reload – alle Punkte des Spieltests 04.12. werden im ECHTEN Client automatisch
+  geprüft, Ergebnis ins Protokoll (Bereich S/K, je Prüfung OK/FEHLER/offen mit Messwert und Erwartung), Upload -> Supervisor wertet aus.
+  Aufnehmen (je eine Prüfung, nur lesen, nichts kaufen/einstellen/bewegen, im Kampf aussetzen):
+   a) Login/Reload: keine Anzeige "Item #<Zahl>" in sichtbaren AHS-Texten (Tooltips der Listen, Zeilen).
+   b) Tooltip: Zeile mit eigener Scan-Zahl heisst "Günstigstes Angebot (…)"/"Marktwert (letztes Angebot …)"; AHledger-Zeile benannt; Mischwert =
+      Rechnung darunter (Zahlen nachrechnen, ±1c).
+   c) Markt-Reiter alle Ansichten: keine zwei sichtbaren Texte auf derselben Fläche (Kopf, Zeilen), keine abgeschnittenen Texte (GetStringWidth >
+      Breite), keine sichtbaren Texte ausserhalb der aktiven Ansicht (MV-GEIST1).
+   d) "Heute": je Ergebnis-Item höchstens eine Herstell-Zeile (MV-DOPPEL1); Zeile "Preis gefallen" nicht, wenn AHledger Ø7 ≥ Kauf-Marktwert;
+      Marktwert in Zeile = Details oder beide benannt (MV-MW1).
+   e) "Mein Lager": Empfehlung Verkaufen/Entzaubern -> Knopf ≠ "Behalten" (ML-KNOPF1); Tooltip nach Seitenwechsel gehört zur Zeile (ML-TIP1).
+   f) Verkaufen-Fenster (wenn offen/Item gewählt): Kopf "Einstand" = Kostengrundlage von "Gewinn erwartet", Mindestpreis, Rückfrage (VK-EINSTAND1/
+      SE-KOST1); Zeilen nicht abgeschnitten (VK-TEXT1).
+   g) Buchhaltung – Details: alle Zeilen sichtbar, gleiche Grösse gleich beschriftet (BK-ZAHL1); Fenster ganz auf dem Bildschirm.
+   h) Wächter: Untertitel nicht vom Knopf überdeckt (WA-KOPF1 – nur messen/melden, UI_Watcher nicht ändern); während Vollscan Status "wartet".
+   i) Expertenmodus: Leiste mit allen Ansichten passt (B8); Credits-Reiter: alle Texte ganz, Nennung genau 1×.
+  Wo eine Prüfung eine Lage braucht (AH offen, Item gewählt, Vollscan läuft), meldet sie "offen – braucht: …" statt FEHLER.
+  Ausgabe: eine Chat-Zusammenfassung "Spieltest automatisch: n OK, m FEHLER, k offen" + Protokoll. Im Bericht: Liste aller Prüfungen mit Nummer,
+  welche Spieltest-Befunde sie abdecken, und was NICHT automatisch geht (ausdrücklich, mit Grund).
+  DAUERREGEL ab jetzt: jeder neue Befund aus einem Spieltest bekommt zusätzlich eine automatische Prüfung in dieser Testroutine (wo möglich).
+
 >>> ABNAHME 0.65.552 (TT-LABEL1 + MV-KOPF1, Messung MV-GEIST1) – Supervisor 04.12. 13:30: ABGENOMMEN. md5 d00fb392872062160cd295435b242940 = Bericht.
   diff -rq gegen 0.65.551: Tooltip.lua, Fremd.lua, UI_MarketView.lua, TestRoutine.lua (T273/T287/T939/T970 + Prüfliste, gewollt), 11 Locale-Dateien,
   Version, CHANGELOG. SN-Dateien cmp gleich. s492: 552 PASS 10/10 (deDE, frFR), Gegenprobe 551 FAIL 5; s493: 552 PASS 14/14 (deDE, frFR), Gegenprobe
