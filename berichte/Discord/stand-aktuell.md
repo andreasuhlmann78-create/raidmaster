@@ -7,6 +7,8 @@
 - WARTET auf Verbindung zum PC des Nutzers (device_bash, ssh mit Schlüssel aus Documents/RaidMaster-Server):
   (1) blizzard_verdichten.py auf dem Server laufen lassen (scp nach /tmp, PYTHONPATH=/opt/raidmaster) -> W4 Teil 1 nachtragen;
   (2) /tmp/lm.txt abholen -> Takt (MN8b a) nachtragen.
+  Nutzer 04.12. 21:39: "erst wieder am Montag an den Laptop" -> W4 Teil 1 und Takt frühestens Mo 07.12.
+  (/tmp/lm.txt kann bei einem Server-Neustart verloren gehen -> dann Takt-Messreihe neu starten.)
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).
