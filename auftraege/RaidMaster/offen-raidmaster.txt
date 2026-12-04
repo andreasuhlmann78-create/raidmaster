@@ -1418,6 +1418,11 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> AUSWEICH-AUSLÖSER – Supervisor 04.12. 13:05 (Entscheid Nutzer 12:56): raidmaster/.github/workflows/zentral-anstoss.yml (cron "17 * * * *",
+  permissions {}, kein Checkout) stösst per workflow_dispatch den privaten Lauf an. Geheimnisse im raidmaster-Repo: JOB_REPO, JOB_TOKEN (fein:
+  nur goldsentinel-ahledger, Actions read/write, bis 04.12.2027). Test 13:01: "Anstoss: HTTP 204", Job-Repo-Lauf grün; Protokoll enthält weder
+  Repo-Namen noch Schlüssel (grep = 0). Entfernen, sobald der Zeitplan im Job-Repo selbst läuft (GitHub-Support angefragt). Nicht ändern ohne Supervisor.
+
 >>> ZEITPLAN Job-Repo – Supervisor 04.12. 11:40: auch mit GitHub Pro (aktiv 10:04, Web-Commit des Kontoinhabers c7478ff 10:06) um 10:17 und 11:17
   KEIN geplanter Lauf (runs?event=schedule = 0). Im öffentlichen raidmaster laufen geplante Workflows einwandfrei (624, zuletzt 09:23 UTC).
   Lauf von Hand 11:24: "Ergebnis ok; Items 6995; Weg system", "Verlauf: Stand 10:19 UTC gesichert … Stände 11, ausgefallene Stunden 10" (2 Stunden
