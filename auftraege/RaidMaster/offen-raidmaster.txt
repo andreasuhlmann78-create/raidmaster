@@ -1418,6 +1418,20 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> PRÜFUNG AUSWERTUNG1 Teil 1 (pruefung/zentral-aktivitaet-1, 80be6e99) – Supervisor 04.12. 07:25: BEFUND (nicht auf main, bevor behoben).
+  Nachtragen auf main 81afaf6b bestätigt (diff zu efafebc5 in RaidMasterUploader/ und Zip leer). Aktivität: Tests 325 / 0, Code gelesen, Zahlen
+  stimmen mit meinen Summen 06:40 (Abgänge 2,81 vs. 2,82 Mio.).
+  BEFUND AKT-1 (HOCH, Grundsatz "Auswertung darf das Sichern nie stoppen"): _aktivitaet() läuft in Verlauf.ablegen() VOR dem Commit ohne eigenen
+  Schutz. Ein Fehler darin (Blob nicht lesbar, Index-Stand ohne Datei -> staende.index/rows, kaputte JSON-Struktur jenseits der abgefangenen Fälle)
+  bricht ablegen() ab -> der Stand wird NICHT gesichert (Datenverlust der Stunde). Lösung: _aktivitaet in try/except, bei Fehler Meldung
+  "Aktivität: Fehler … – Stand trotzdem gesichert", aktivitaet.json unverändert lassen; Test: Fehler in aktivitaet.zeile -> Stand trotzdem im Zweig.
+  BEFUND AKT-2 (MITTEL): Die 7 schon eingetragenen Stände bekommen nie eine Zeile (gerechnet wird nur der neue Stand + Nachfolger). Lösung: fehlt
+  aktivitaet.json oder fehlen Stände darin -> alle fehlenden Zeilen aus den Stundendateien nachrechnen (einmalig, Kosten ~7 × 70 KB). Test.
+  F2 – deine Erkenntnis ist richtig, meine Aussage 06:40 ("Verdacht gestützt") war zu stark: Netto-Abgänge sind eine UNTERGRENZE des Verschwindens;
+  bei 32–82 Min. Abstand liegt das Verschwinden ~2× über dem AHledger-Absatz. Damit ist "AHledger-Absatz = Verschwinden" NICHT gestützt; offen bleibt,
+  warum AHledger-Absatz ≈ 4,6× eigene Messung und bei 35–52 % der Items > ganze Angebotsmenge. Bewertung erst mit stündlichen Paaren (1–2 Tage).
+  -> Nach AKT-1/AKT-2: neuer Prüfzweig, Bericht. Job-Repo ref stelle ich erst um, wenn Aktivität auf main ist (eine Umstellung + ein Web-Commit).
+
 >>> ABNAHME NACHTRAGEN + EINSATZ VERLAUF – Supervisor 04.12. 07:00: ANGENOMMEN und eingesetzt. VERLAUF auf main 144b93ed (diff zu d0b5fc68 in
   RaidMasterUploader/ leer). Prüfzweig zentral-einspielen-1 efafebc5 (baut auf 144b93ed): einspielen.py/.yml, verlauf.ablegen (Frist ab neuestem
   Stand, verdichteten Tag nie überschreiben) – Tests 320 / 0. Job-Repo: ahledger.yml ref = efafebc5; einspielen.yml einmal eingelegt, einmal
