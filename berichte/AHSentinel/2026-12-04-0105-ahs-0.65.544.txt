@@ -1,0 +1,43 @@
+AHSentinel 0.65.544 – FREMD-MAX B6 (eigener Befund aus Bericht 0.65.543 Punkt 4; Entscheid 19:45/19:47 "Alter bei jedem AHledger-Wert"):
+Flip-Zeilen mit AHledger-Wiederverkauf nennen Quelle + Alter – umgesetzt, zur Prüfung
+Zeit 01:05 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (nur Anzeige; FlipCheck/Grenzen/Mengen unverändert)
+  - Fremd.lua F:RefText(wert, fremd, alter): mit Stütze "R (AHledger, vor N)", sonst nur der Betrag (A:FormatMoney).
+  - Extras.lua GetFlipDeals: Feld fremdAlter = fr.fremdAlter (aus A:FlipCheck) zusätzlich zu fremd.
+  - Comfort.lua (Heute tun): K:FlipRowCheck merkt d.fremdAlter; Zeilentext und retext "einstellen um R (AHledger, vor N)"; Zeile trägt fremd = true.
+  - UI_MarketView.lua (Markt-Reiter Flippen, MV:BuildFlip): Text/retext ebenso; Zeile fremd = true; Zelle MV.CellText "bis P, einstellen um ≈R"
+    (zweizeilige Zelle 244 px – der ganze Text mit Alter steht wie bisher im Tooltip der Zeile).
+  - Keine neuen Locale-Schlüssel (Quelle/Alter über F:ShortAge "AHledger, vor %s").
+
+2. TESTS
+  s484_fremd_flip_alter (neu, 10 Prüfungen): Eingang gesetzt (Deal aus GetFlipDeals, FlipCheck mit fremd/fremdAlter 2 Std., Prüfungen IsReliable/
+  FlipConsistent/Grenze/Haltefaktor durchgelassen), die Zeilen bauen MV:BuildFlip und K:ComputeTodayActions echt. a) Flippen: Text nennt
+  "R (AHledger, vor 2 Std.)", Zelle "≈R"; b) Heute tun: Text, retext(3) und Zelle ebenso; c) eigene Leiter (fremd nil): kein "AHledger", kein ≈.
+  12 Sprachen (UI_REAL) PASS. Gegenprobe auf 0.65.543: FAIL 6.
+  Alle 7 Szenarien mit Flip-Zeilen (grep BuildFlip/ComputeTodayActions/GetFlipDeals/kind "flip") auf 544 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 739 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'674 s · funktion 293 s mit 2 Arbeitern · zeit 1'378 s allein · Einheiten ohne Ausgabe 0).
+  Während des FULL keine anderen Lua-Läufe (nur Lesen/Text).
+
+3. B4b LAGERWERT – RÜCKFRAGE (nicht gebaut): Antwort 00:15 "graue Zeile NUR im Tooltip der Lager-Zahl". Im Code belegt: der Spieler sieht seit BP5/BH-TT1
+  KEINE Lager-Zahl mehr. Sichtbar: Karte "Gewinn" mit Tooltip (genau die Zeilen Erlös/Eingesetzt/Gebühren/[Ausbeute]/Gewinn, UI_Ledger.lua:126 ff.) und
+  Fenster "Buchhaltung – Details" (UI_Ledger.lua:750 ff., Gewinn/Stunde/Eigenbedarf/… – kein Lager). Die Zeile "Lager (dieser Charakter): Einstand · Marktwert"
+  steht nur in p:ProfitDiagLines (UI_Ledger.lua:143 "nur noch für Testbericht/Prüfung") und BK:Report. Le:StockValue/StockChange zeigt keine Oberfläche.
+  Möglichkeiten: (A) Zeile in ProfitDiagLines/Testbericht (nur Prüfung, Spieler sieht sie nicht); (B) neue graue Zeile im Fenster "Details" unter
+  "Eigenbedarf" – "Ohne eigenen Preis: n Sorten, m Stück (Händlerwert H; AHledger vor N ≈ X, nicht eingerechnet)"; (C) weglassen.
+  Vorschlag (B) – bitte entscheiden; bis dahin nichts gebaut (die BH-TT1-Regel "genau 4 Zeilen" im Gewinn-Tooltip bleibt unberührt).
+
+4. B10 ENTZAUBERWERT – TRENNUNG BELEGT (Plan, nicht gebaut): Aufrufer von D:DealValue/D:MatPrice (grep):
+  KAUF-/ENTSCHEIDUNGSWEGE (bleiben eigene Daten): Sniper.lua:3422 (SN), DEBuy, MarketCore:98/734 (Kern-Wege), Seller.lua:1000 (VK-P1 Rückfrage, SN-Schutz),
+  A:BestWay/ChooseWay (AHAnalyzerPro.lua:4566), Forecast:491/517/1299, Books:MatValue (Buchhaltung), Ledger:665/843, Crafting:438 (Gewinn-Fenster), API:121.
+  ANZEIGE: Tooltip.lua:919/1142/1206/1455/1536 (Entzauber-Zeilen), DEWindow:273/423, UI_MarketView:631/664/744/786 (DE-Ansicht).
+  PROBLEM: der Tooltip zeigt neben der Entzauber-Zeile "dieselbe Wahl wie A:BestWay" (Tooltip.lua:1308). Rechnet die Zeile mit AHledger-Material (≈),
+  der Weg aber mit eigenen Daten, widersprechen sich "Entzaubern lohnt ≈X" und "besser verkaufen" im selben Tooltip.
+  VORSCHLAG: nur dann eine EIGENE graue Zeile "Entzaubern ≈ X (Material aus AHledger, vor N) – nur Schätzung", wenn D:DealValue (eigen) KEINEN Wert hat
+  (Material fehlt); die Weg-Zeile bleibt unverändert (ohne Wert: kein Entzauber-Weg). Neue Funktion D:DealValueShown nur für diese Zeile, Test zählt
+  Aufrufe aus den Kaufwegen = 0. Bitte annehmen/ablehnen.
+
+md5 Zip: ed6483bdf62378c0d1cb4f21b6090bd6 (113 Dateien), addon_check: OK
+Abnahme 543 (00:50) gelesen, B8 angenommen (Expertenmodus, nur Details, eigener Preis ≤ 6 Std.) -> 0.65.545.
+NÄCHSTE: 0.65.545 B8; B4b nach Entscheid (A/B/C oben); B10 nach Annahme (Vorschlag oben); F2 wartet auf Entscheid 04.12.
