@@ -1,3 +1,17 @@
+>>> AUFTRAG MARKT-OHNE-UPLOADER (HOCH, Plan zuerst – Entscheid des Nutzers 04.12. 17:40): Bot und Uploader haben nur wir. Alle anderen Spieler aller
+  Server und Spielversionen, die AHS abdeckt, brauchen Marktdaten OHNE Bot/Uploader. Bitte Plan mit Messungen (noch nichts umbauen) zu 4 Wegen:
+  W1 Eigener Vollscan als Grundlage überall: je Version messen/aus Code belegen – Vollscan möglich? (Classic: QueryAuctionItems getAll / Forever
+     gemessen 243'817 Auktionen in 12,5 s; Retail: C_AuctionHouse.ReplicateItems), Sperrzeit, Dauer, Ruckeln (leistung.md), Speicher je Markt.
+     Dazu: alter Scan = Alter klar zeigen, Rückblick aus eigenen Scans aufbauen.
+  W2 Daten anderer Addons im selben Spiel MITLESEN (nur lokal, nur lesen, Schalter, Nennung der Quelle): welche Preis-Addons sind je Version
+     verbreitet (z. B. Auctionator, TSM in Retail, das AHledger-Addon in Forever)? Wie sind ihre Daten zugänglich (öffentliche API/Globals, Format),
+     Lizenz/Bedingungen je Addon -> Liste "erlaubt/unklar/nein" mit Beleg. Nichts mitlesen, was nicht erlaubt ist.
+  W3 Teilen zwischen AHS-Spielern im Spiel: GUILD/PARTY/RAID/WHISPER (kommunikation-forever.md: eigene Kanäle kommen in Forever nicht an),
+     Menge/Drosselung, nur eigene Fraktion, Plausibilität (mehrere Quellen, nie allein für Kauf/Verkauf).
+  W4 Daten mit der Addon-Veröffentlichung mitliefern (CurseForge 1×/Tag): NUR wo die Quelle das erlaubt – Blizzard-API (Retail/Progression):
+     Bedingungen der Blizzard-Entwickler-API belegen (Verdacht, zu prüfen); AHledger: NEIN (Zusage 01.12.: nichts weitergeben). Grösse je Markt.
+  Ergebnis: Tabelle Version × Weg (geht/geht nicht/unklar, Beleg), Empfehlung, Reihenfolge. Bericht in berichte/AHSentinel/. Abstimmen mit MARKT-ALLE.
+
 >>> ABNAHME 0.65.556 (AHS-I18N-NACH1) – Supervisor 04.12. 17:30: md5 230d00b9… = Bericht. Nur Locales/CHANGELOG/toc/Kern-Version geändert, SN-Dateien gleich
   wie 555. Selbst nachgeprüft: 393 geänderte Einträge in 9 Sprachdateien, Platzhalter-Folge (%s/%d/%%) bei ALLEN gleich wie im Schlüssel (0 Fehler).
   s42 PASS. Sichtprüfung der Breiten im Spiel über AUTOTEST (SA3) beim nächsten "Test". Offen bleibt WA-KOPF1 (Freigabe 16:54 erteilt).

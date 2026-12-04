@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 04.12.2026
+- 17:40 Bot und Uploader stehen nur uns zur Verfügung. Für alle anderen Spieler aller Server/Spielversionen braucht AHS einen Weg OHNE Bot/Uploader (Auftrag MARKT-OHNE-UPLOADER, Plan zuerst).
 - 16:57 Verlauf bleibt (privates Repo), keine Anfrage an AHledger. Ziel: ALLE Märkte ALLER WoW-Versionen, die AHS abdeckt, für alle Spieler in AHS (beide Fraktionen).
 - 16:54 (a) Freigabe UI_Watcher.lua NUR für WA-KOPF1 (Knopf "Wächter: AN" tiefer). (b) blizzard_alle.py monatlich (MN8c). (c) Für die Spielversionen ohne Blizzard-Daten (Era/HC/SoD/Anniversary): bei AHledger anfragen.
 - 16:24 Blizzard-API nochmals prüfen lassen (Auftrag MN8b an Discord). Ziel: alle Spielversionen, mit denen AHS läuft, auch mit Marktdaten unterstützen.
