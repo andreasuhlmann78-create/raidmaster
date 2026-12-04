@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 04.12.2026
+- 19:16 (c) JA in zwei Schritten: Blizzard-Daten (Retail-Waren je Region, Progression/MoP alle Realm-Gruppen) mit dem AHS-Zip mitliefern – ZUERST Grösse messen und klären, ob ein Addon-Zip unter den Blizzard-Bedingungen zulässig ist; mitgeliefert wird erst nach Prüfung durch den Supervisor.
 - 19:13 (b) NEIN: eigene Forever-Scans werden NICHT mit dem Addon-Download mitgeliefert.
 - 19:12 (a) JA: AHS liest die Preise des AHledger-Addons (AHledgerAPI) im Spiel mit – Forever, mit Nennung/Kennzeichnung, ohne Weitergabe (Auftrag AHS-W2-AHLEDGERAPI).
 - 17:40 Bot und Uploader stehen nur uns zur Verfügung. Für alle anderen Spieler aller Server/Spielversionen braucht AHS einen Weg OHNE Bot/Uploader (Auftrag MARKT-OHNE-UPLOADER, Plan zuerst).

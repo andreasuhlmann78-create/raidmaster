@@ -1,3 +1,12 @@
+>>> AUFTRAG W4-MESSEN (HOCH, Entscheid des Nutzers 04.12. 19:16, Schritt 1 von 2 – NUR messen und klären, nichts ausliefern):
+  1) GRÖSSE: mit dem Bot-Zugang Retail-Waren (/data/wow/auctions/commodities, eu und us) und ALLE Progression-Gruppen (dynamic-classic eu 25,
+     us 23) abholen und je Item verdichten (Item-ID, tiefster Stückpreis, Menge; Format mit RaidMaster/AHS abstimmen, ~16 Zeichen/Item wie Forever).
+     Melden: Items, Bytes roh/verdichtet/gezippt je Region bzw. je Gruppe und gesamt; Dauer; Takt (Last-Modified, Messreihe a).
+  2) BEDINGUNGEN: Blizzard Developer API Terms of Use selbst lesen und belegen (Abschnitt + Zitat ≤ 15 Wörter je Punkt): Weitergabe an Spieler über
+     ein kostenloses Addon (gilt ein Addon-Zip als "Your Application"?), Nennung, 30-Tage-TTL (2.18), kein Verkauf, Speichern im öffentlichen Zip.
+     Was unklar bleibt: als Frage formulieren (Supervisor entscheidet, ob beim Blizzard-Entwicklersupport angefragt wird – Nutzer fragen).
+  Keine Daten ins Repo, nur Zahlen. Bericht in berichte/Discord/. Hinweis: braucht den Bot-Server (Laptop des Nutzers) – im Bericht sagen, falls es wartet.
+
 >>> ABNAHME MN8b-Nachträge b/c + MN8c (Bot 1.5.204) – Supervisor 04.12. 18:30: (b) 16001 = Forever 1.60.1, kein Namespace ✓ (deckt sich mit MN8b).
   (c) 30405/40402 heute ohne eu/us-Realms, Progression läuft auf MoP 5.5.4 ✓ (Quelle wiki), 38002 Titan nur cn – Verdacht, mit eu/us-Zugang nicht
   prüfbar: so stehen lassen. MN8c umgesetzt (monatlich, Bericht nur bei neuem Signal) – zur Kenntnis. (a) Takt-Messreihe offen bis zur Verbindung.
