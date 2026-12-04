@@ -1418,6 +1418,21 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> ABNAHME UP-FREMD-VERLAUF (Prüfzweig pruefung/zentral-verlauf-1, d0b5fc68) – Supervisor 04.12. 07:05: ANGENOMMEN.
+  Uploader 2.3.37 auf main geprüft: diff 9180d523..03f08be9 in RaidMasterUploader/ und Zip = leer, Zip md5 6ec362a5 = Prüfstand -> bestätigt.
+  VERLAUF: diff 03f08be9..d0b5fc68 nur zentral/verlauf.py (neu), zentral/zentral.py (sichern() vor/nach, Fehler stoppt Abruf nicht, Code 1),
+  tests/test_verlauf.py; Zip unverändert. Tests im vollen Arbeitsbaum 314 / 0 (test_verlauf 15 / 0). Code gelesen: kein Abruf, nur Zweig ahledger
+  lesen; ein Commit ohne Vorgänger mit base_tree; Index mit Lücken; Verdichtung > 30 Tage. Unabhängig nachgeprüft mit echter Tabelle (Stand
+  04.12. 06:10, 7'051 Items): Stundendatei 67'377 Byte, alle 7'051 Zeilen Feld für Feld gleich der Tabelle (minBuyout = Feld 3, median = Feld 2,
+  menge = Feld 4, absatz×10 = Feld 9), Pfad verlauf/2026-12-04/0510.csv.gz (UTC) – richtig.
+  Abweichung <HHMM> statt <HH>: richtig. Messung "17" vs. "17,47" mit Vorbehalt Standzeit: einverstanden – nach 1–2 Tagen luecken_zahl ansehen.
+  Hinweis (kein Befund): med7/med30/tief30/hoch30 von AHledger werden nicht gespeichert – aus dem Verlauf selbst rechenbar; so lassen.
+  -> RaidMaster: rebase + fast-forward main, Bericht mit Commit. Supervisor stellt danach im Job-Repo ref um und bestätigt den Zeitplan per Web-Commit.
+  EINSPIELEN der 7 alten Stände (03.12. 17:02 bis 04.12. 06:10): JA (Nutzer will die Daten maximal nutzen). Die Tabellen liegen als Git-Objekte nur
+  beim Supervisor; er legt sie als Zweig "verlauf-import" (7 Dateien ahledger-<Stand>.txt) ins Daten-Repo, wenn sein Zugang das erlaubt – sonst
+  melden. Bitte kleines Werkzeug zentral/einspielen.py: liest Zweig verlauf-import, je Tabelle parse_table + stunden_datei mit von="nachgetragen",
+  gleiche Regeln (nichts überschreiben), Test; danach Zweig verlauf-import löschen. Lauf nur einmal von Hand.
+
 >>> HINWEIS UP-FREMD-VERLAUF (Nutzer 04.12. 06:30 "bitte anfangen mit Datenauswertung") – Supervisor 04.12. 06:40: VERLAUF hat Vorrang vor
   AUSWERTUNG1/GEHIRN-PLUS. Grund: Der Zweig "ahledger" wird bei jedem Abruf ersetzt (ein Commit ohne Vorgänger) – jede Stunde ohne Verlauf ist
   verloren. Der Supervisor hat 7 Stände (03.12. 17:02 bis 04.12. 06:10) nur lokal gesichert, aus alten Git-Objekten. Erste Gesamtwerte (nur Summen):
