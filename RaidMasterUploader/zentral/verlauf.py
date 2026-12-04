@@ -126,12 +126,19 @@ class Verlauf:
         except ValueError as e:
             self.log(f"Verlauf: geteilte Tabelle verworfen ({e}) – nichts gesichert.")
             return "verworfen"
+        return self.ablegen(stand, items, str(meta.get("von") or "?"), int(meta.get("geholt") or 0))
+
+    def ablegen(self, stand: int, items: dict, von: str, geholt: int = 0) -> str:
+        """Einen geprüften Stand (fremd.parse_table) in den Zweig "verlauf" legen, falls es seine Datei noch nicht gibt.
+        Rückgabe vorhanden/gesichert. Genutzt vom stündlichen Lauf (sichern) und vom einmaligen Nachtragen (einspielen.py)."""
         head = self.api.head(BRANCH)
         files = {e.get("path"): e.get("sha") for e in self.api.tree(head)} if head else {}
         p = pfad(stand)
         if p in files:
             return "vorhanden"
-        von = str(meta.get("von") or "?")
+        if f"{TAGE}{p[len(STUNDEN):len(STUNDEN) + 10]}.csv.gz" in files:  # Tag schon verdichtet -> Tageswerte nie überschreiben
+            self.log(f"Verlauf: Stand {time.strftime('%d.%m. %H:%M', time.gmtime(stand))} UTC zu alt (Tag schon verdichtet) – nicht abgelegt.")
+            return "vorhanden"
         index = {"format": 1, "staende": []}
         if files.get(INDEX):
             try:
@@ -147,12 +154,12 @@ class Verlauf:
                 if not any(t <= s < t + 60 for s in bekannt):
                     index["staende"].append([t, "?", 0, 0])
                     bekannt.add(t)
-        index["staende"].append([int(stand), von, int(meta.get("geholt") or 0), len(items)])
+        index["staende"].append([int(stand), von, int(geholt), len(items)])
         index["staende"].sort(key=lambda s: s[0])
         entries = dict(files)
         entries[p] = self.api.blob(stunden_datei(stand, items, von))
-        verdichtet = self._verdichten(files, entries, stand)
         alle = [int(s[0]) for s in index["staende"]]
+        verdichtet = self._verdichten(files, entries, max(alle))          # Frist ab dem NEUESTEN Stand (Nachtragen alter Stände)
         lk = luecken(alle)
         index["luecken"] = lk
         index["luecken_zahl"] = len(lk)
