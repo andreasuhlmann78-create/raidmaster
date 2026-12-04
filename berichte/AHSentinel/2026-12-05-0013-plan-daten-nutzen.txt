@@ -1,0 +1,63 @@
+AHSentinel – PLAN AHS-DATEN-NUTZEN + AHS-GEHIRN-30T (ein Plan, Aufträge 19:31 und 20:02) – Plan; R1–R9 noch nicht gebaut (G1–G3 schon in 0.65.561)
+Projekt-Sitzung AHSentinel, 05.12.2026 00:13 (Europe/Zurich). Code-Stand 0.65.563 (559 AHledgerAPI, 561 Gehirn-Stufe 1 mit G1–G3 schon gebaut, 563 Wächter mit AHledger).
+Stufen: BELEGT (gemessen/Code) · VERDACHT, ZU MESSEN · Vorschlag.
+
+0. DATENLAGE (gezählt, nur lokal, keine Daten ins Repo)
+  Eigene Daten (echte SavedVariables des Nutzers vom 03.12., PC):
+    Markt "Alle|Horde": 7'647 Items mit Daten, 7'461 mit Preisverlauf (187'425 Verlaufseinträge), 55 Scans im Scan-Protokoll; neuester Punkt 03.12. 05:04.
+    Eigene Preis-Punkte je Item in den 7 Tagen davor: 0 = 239 · 1–2 = 41 · 3–9 = 134 · ≥ 10 = 7'233 Items (95 %).
+      -> Gewicht der AHledger-Merkmale w = 1/(1+n/3) (Param.lua, 0.65.561) ist für 95 % der Items ≤ 0,23; AHledger zählt vor allem bei den 414 Items
+         mit < 10 eigenen Punkten (seltene Ware, neue Items) – dort ist der Nutzen am grössten, aber auch die eigene Kontrolle am kleinsten.
+    Vollscan: 1'431 Items mit eigener Absatz-Messung (sold), 595 Preisleitern. Buchhaltung: 3'125 Einträge – 2'234 Käufe, 394 Verkäufe, 497 Einzahlungen;
+    SaleOutcome 47 ausgewertete Einstellungen (67 offen); learn: 4 Korrekturfaktoren, 3 geteilt; Aktivität 25 Tage.
+      -> R7 (Rendite je Weg/Item aus der Buchhaltung) hat mit 394 Verkäufen eine Grundlage je Warengruppe, je Item meist zu klein (Verdacht: < 5 je Item –
+         beim Bau zählen); Absatz aus eigenen Vollscans für 1'431 Items vorhanden (R5 eigene Grundlage vor AHledger-Absatz).
+  AHledger (Fremd.lua / ab 559 AHledgerAPI): je Item minBuyout, median, menge, absatzTag, med7, med30, tief30, hoch30 + Stand. Für jedes Item mit
+    Tagesumsatz; Abdeckung im Spiel: Verdacht, zu messen (Zähler unten, Z0). AHledger-Absatz ist laut Supervisor-Vergleich 03.12. 4,6×–13× über
+    der eigenen Messung (Entscheid F2 04:31: eigene Messung bleibt beim Absatz massgebend) -> absatzTag nur als "geschätzt", nie allein Entscheid.
+  Heutige Nutzung im Code (grep 0.65.558): med7/median im Marktwert-Mix (MarketValueBlend), Flip-Stütze (FlipCheck), Verlust-Bremse (Learn
+    LossWarnings), MaterialCost-Stütze (API); med30/tief30/hoch30 nur im Trend-Text (Tooltip, Markt-Details); absatzTag nur Tooltip-Anzeige.
+  30-Tage-Blick (Supervisor 04.12., markt-strategie.md): Schwankung des Tagesmedians typisch 25 % (Viertel 18/36 %); Angebot +20 % -> Preis fällt
+    (63 von 296 Items, umgekehrt 7×); Wochenende ~2–3 Punkte tiefer (schwach); Markt seit 21.11. leicht steigend.
+
+1. IDEEN – je Nutzen (Gold/Std.), Grundlage, Risiko, Aufwand, Ort. Rangliste = Nutzen × Sicherheit / Aufwand.
+  R1 "Billig gegenüber 30 Tagen" in Markt/Heute tun (Lage im Band tief30–hoch30 + Trend Ø7/Ø30):
+     Nutzen hoch (Kauf nur unten im Band, nicht auf Absturz) · Grundlage AHledger je Item (aktuell) + eigener aktueller Preis · Risiko: fallendes Messer
+     -> nur ohne Absturz-Trend (Ø7 < Ø30 um > 25 % = Rauschgrenze = "fällt", kein Kauf-Hinweis) und nur mit gemessenem eigenem Absatz · Aufwand klein
+     (Trend/Lage gibt es schon in F:Trend) · Ort: Markt-Reiter Zeile + Tooltip, "Heute tun" nur als Zusatz-Grund, nie allein.
+  R2 Ausreisser-Warnung: minBuyout weit unter tief30 (< 50 % tief30) = Fehler/Falle/Lockangebot -> Hinweis "ungewöhnlich billig – Item prüfen" ·
+     Nutzen mittel (schützt vor Lock-/Fehlkauf; Verlustaversion psychologie.md 3/5) · Risiko klein (nur Hinweis) · Aufwand klein · Ort Tooltip/Markt.
+     Sniper bleibt ohne AHledger (Entscheid 19:31) – nur Anzeige ausserhalb.
+  R3 Einstellpreis-Plausibilität beim Verkaufen: Vorschlag (eigene Preisprüfung) gegen Band: über hoch30 -> "über 30-Tage-Hoch, verkauft sich langsam";
+     unter tief30 -> "unter 30-Tage-Tief – zu billig?" · Nutzen hoch (Unterverkauf vermeiden) · Risiko klein (Hinweis, kein Sperren; heute schon B12-Muster
+     mit Ø7) · Aufwand klein · Ort Verkaufen-Fenster.
+  R4 Warten mit Kauf bei Angebotsdruck (30-Tage-Regel 4): eigenes Angebot (Vollscan-Menge) heute > 20 % über eigenem Mittel 7 Tage -> "Angebot steigt –
+     Preis fällt meist, warten?" · Nutzen mittel · Grundlage eigene Vollscans (gehören uns) · Risiko klein · Aufwand mittel (Mittel der Menge je Item
+     aus vorhandenem Verlauf) · Ort Markt-Details/Heute tun.
+  R5 Verkaufsdauer je Menge (Lager-Empfehlung "wie viel lohnt"): eigene SellSpeed/Vollscan-Absatz vorrangig; AHledger-Absatz nur mit Korrekturfaktor
+     L2 (erst nach Beleg L3/L4) · Nutzen hoch, aber Risiko hoch (Absatz 4,6–13× zu hoch) · Aufwand mittel · erst nach GEHIRN-Beleg.
+  R6 Flip-Kandidaten (aktueller Preis < tief30 und Absatz hoch): Nutzen hoch, Risiko hoch (Absatz, Trend) -> nur über R1-Regel und Gehirn-Prüfstein;
+     Ort "Heute tun" (Flip) – zuletzt.
+  R7 Rendite aus der eigenen Buchhaltung je Weg/Item gewichtet Empfehlungen (tatsächlich erzielter Gewinn gegen Vorhersage) · Nutzen hoch · Grundlage
+     Ledger/Books (gehört uns) · Risiko klein · Aufwand mittel · Ort Heute tun (Rangfolge), Markt (Spalte Zahl).
+  R8 Tages-/Wochengang (M-Woche) aus eigenen Vollscans: beste Kauf-/Verkaufszeit · Nutzen mittel · Grundlage eigene Scans je Wochentag (zu wenig Daten:
+     Verdacht) · Aufwand mittel · erst ab 3 Wochen Daten.
+  R9 Blizzard (Retail/MoP, W4): gleiche Anzeigen R1–R3 ohne 30-Tage-Felder (nur aktuelle Angebote) -> erst nach W4.
+
+2. GEHIRN-30T (Kern, Weg GEHIRN-LEDGER L1–L4 / GEHIRN-PLUS) – G1–G3 SIND IN 0.65.561 GEBAUT (Param.lua: Feature, feste Parameter, Prüfstein band30,
+   abgenommen 23:30); hier nur noch die Anwendung (L4) nach Beleg.
+  G1 Merkmale je Item nur aus der AKTUELLEN Tabelle (nie gespeichert): Trend d730 = Ø7/Ø30 − 1, Lage im Band, absatzTag. Startwert mit sinkendem Gewicht:
+     w = 1 / (1 + n_eigene_Messungen/3) (Vorschlag), sobald eigene Scans/Verkäufe da sind (L2).
+  G2 Feste Parameter (keine Daten): RAUSCH = 0,25 (Schwankung), ANGEBOT_DRUCK = 0,20, WOCHENENDE = −0,025 (nur Hinweis bis M-Woche).
+  G3 Prüfstein L3: Zähler im Addon (wie L1, nur Zahlen, keine Preise je Item im Verlauf): Fälle "unten im Band (Lage < 25 %) + Absatz hoch" -> nach 7 Tagen
+     eigener Preis gestiegen? (eigene Scans) -> Trefferquote gegen "Preis bleibt". Einschalten (L4) nur, wenn messbar besser.
+  G4 Grenzen: kein Verlauf/Archiv aus AHledger im Addon (nur aktuelle Werte zur Laufzeit), AHledger nie allein für Kauf/Sniper; Wächter nur unser Markt.
+
+3. RANGLISTE / BAU-REIHENFOLGE (Vorschlag)
+  1. R3 Einstellpreis gegen Band (klein, sicher) · 2. R2 Ausreisser-Hinweis · 3. R1 Lage + Trend in Markt/Tooltip (mit Absturz-Sperre) ·
+  4. G3 Zähler L3 (damit R5/R6 belegbar werden) · 5. R7 Rendite-Gewichtung · 6. R4 Angebotsdruck · 7. R5/R6 nach Beleg · 8. R8 nach 3 Wochen · 9. R9 nach W4.
+  Zuerst ein Zähler Z0 (nur Protokoll): wie viele Items des eigenen Markts haben AHledger-Werte, wie viele mit Band/Trend, wie oft liegt der eigene Preis
+  unter tief30 – damit die Nutzen-Schätzungen oben belegt werden.
+
+4. PSYCHOLOGIE (psychologie.md 3): nur Gesichertes empfehlen (R5/R6 erst nach Beleg), Ergebnis statt Rechenweg ("billig gegenüber 30 Tagen"),
+  Gier bremsen (kein Kauf-Hinweis bei Absturz-Trend), Anker = ehrlicher aktueller Preis zuerst, Quelle + Alter + Nennung bei jedem AHledger-Wert.
