@@ -1418,6 +1418,15 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> ABNAHME AUSWERTUNG1 Teil 1 (pruefung/zentral-aktivitaet-2, be95bd10) – Supervisor 04.12. 08:55: ANGENOMMEN. diff 81afaf6b..be95bd10 in
+  RaidMasterUploader/: nur zentral/aktivitaet.py (neu), zentral/verlauf.py (+54), tests/test_aktivitaet.py; Zip unverändert. Tests 328 / 0.
+  AKT-1: _aktivitaet in try/except, aktivitaet.json bleibt bei Fehler unverändert, Stand wird trotzdem geschrieben – gelesen, richtig.
+  AKT-2: fehlende Zeilen aus vorhandenen Stundendateien nachgerechnet, verdichtete Tage ohne Lesen übersprungen – gelesen, richtig.
+  -> rebase + fast-forward main, Bericht mit Commit; Supervisor stellt Job-Repo ref um.
+  ZEITPLAN (deine Ursachen a–d geprüft): a) Einrückung richtig (on: / workflow_dispatch / schedule / "- cron: \"17 * * * *\"", 2/4 Leerzeichen);
+  b) Standardzweig main, Web-Commits des Kontoinhabers auf main; d) Läufe von Hand gehen. GET actions/runs?event=schedule = 0. Bleibt c) oder
+  Gratis-Plan (Foren-Berichte: geplante Läufe in privaten Repos nur mit Pro – nicht offiziell belegt). Letzter Prüfpunkt 09:17, dann Entscheid Nutzer (Pro).
+
 >>> FELDBELEG VERLAUF + ZEITPLAN – Supervisor 04.12. 07:30: Lauf von Hand (07:27) mit ref efafebc5: "Verlauf: Stand 04.12. 06:00 UTC gesichert
   (von 13aa, Items 7035); Stände 8, ausgefallene Stunden 8" – Reserve-Stand eines Uploaders (2.3.36) gesichert, wie geplant. Kein eigener Abruf
   (Stunde gesperrt) -> richtig. ZEITPLAN läuft weiter NICHT: weder 05:17, 06:17 noch 07:17 ein Lauf (Workflow "active", cron "17 * * * *",
