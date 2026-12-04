@@ -1,0 +1,55 @@
+Bericht Discord-Sitzung – MN8b: Blizzard-Marktdaten für alle Spielversionen von AHSentinel (umgesetzt, zur Prüfung)
+Stand 04.12.2026 16:42 (Europe/Zurich). Auftrag: auftraege/Discord/offen-discord.txt MN8b inkl. Nachtrag 16:25 (beide Fraktionen).
+
+WIE GEMESSEN
+- Neues Werkzeug RaidMasterBot/blizzard_alle.py (nur lesen; nutzt blizzard_api_check.py für Zugang/Token/Schwärzen).
+  Je Region eu und us, je Namespace: connected-realm/index, ALLE Realm-Namen (Suche "forever"), dann für eine Stichprobe
+  (Forever-/Thunderstrike-Treffer + 2 weitere Gruppen) auctions/index und JEDES Haus einzeln (Allianz, Horde, neutral),
+  zusätzlich /auctions ohne Haus-Kennung und /auctions/ mit Schrägstrich; Retail zusätzlich /data/wow/auctions/commodities.
+  Auktionen werden beim Laden gezählt (Vorkommen von "item"), nicht nur Index; Speicher schonend (Server 2 GB).
+- Läufe auf dem Bot-Server: 15:32, 15:36, 15:38 UTC (drei vollständige Läufe, Zahlen gleich bis auf Retail-Neustand 15:36).
+- Test: tests/test_blizzard_alle.py (T-MN8b-ALLE, in test_tu_umfassend). Bot-Tests 551 OK, Regressionen 96/96.
+- Keine Daten im Repo, nur Zahlen. Keine Geheimnisse in der Ausgabe (redact, Test prüft es).
+
+ERGEBNIS (Messung 04.12.2026 15:36–15:38 UTC; Stichprobe = Realm-Gruppen-Kennung)
+Namespace              | Spielversion (AHS-TOC)          | Index | Gruppen | Häuser                       | Auktionen (Stichprobe)                          | Last-Modified
+dynamic-eu             | Retail (120105)                 | 200   | 93      | 1 je Gruppe (index 404)       | 1080: 8'813 · 1084: 96'805 · Waren: 180'817     | 15:36:21 GMT
+dynamic-us             | Retail                          | 200   | 84      | 1 je Gruppe (index 404)       | 121: 24'927 · 127: 20'673 · Waren: 160'831      | 15:15:01 GMT
+dynamic-classic-eu     | Progression (38002/40402/50504) | 200   | 25      | 1 je Gruppe (index 404)       | 4440: 2'502 · 4441: 699                         | 15:13:18 GMT
+dynamic-classic-us     | Progression                     | 200   | 23      | 1 je Gruppe (index 404)       | 4372: 577 · 4373: 5                             | 15:14:37 GMT
+dynamic-classic1x-eu   | Era/HC/SoD (11508/11509)        | 200   | 26      | Allianz 2, Horde 6, neutral 7 | ALLE 404 (6113, 5220; je Haus und ohne Kennung) | –
+dynamic-classic1x-us   | Era/HC/SoD                      | 200   | 23      | Allianz 2, Horde 6, neutral 7 | ALLE 404 (5085, 5066)                           | –
+dynamic-classicann-eu  | Anniversary (11508/20505/20506) | 200   | 3       | Allianz 2, Horde 6, neutral 7 | ALLE 404 (6409 Thunderstrike, 6412, 6540)       | –
+dynamic-classicann-us  | Anniversary                     | 200   | 3       | Allianz 2, Horde 6, neutral 7 | ALLE 404 (6064, 6065)                           | –
+dynamic-classic-anniversary-{eu,us}, dynamic-classicforever-*, dynamic-classic-forever-*, dynamic-classic1x-forever-*,
+dynamic-classicfr-*: connected-realm/index -> 403 · dynamic-forever-{eu,us}: -> 404.
+
+Einzelheiten:
+- Era/HC/SoD und Anniversary: auctions/index nennt drei Häuser (Allianz, Horde, Schwarzmeerräuber), aber jedes Haus antwortet
+  404 {"code":404,"type":"BLZWEBAPI00000404","detail":"Not Found"} – in eu und us, in allen 9 gemessenen Gruppen, für BEIDE
+  Fraktionen und neutral. "/auctions" ohne Kennung -> 404. "/auctions/" mit Schrägstrich -> 200, ist aber nur wieder der
+  Index (Links auf die drei Häuser, 0 Auktionen). Der Web-Hinweis "Thunderstrike /auctions/ antwortet" stimmt also, liefert
+  aber keine Auktionen (Beleg: Antwort 6409/auctions/ = Index, 6409/auctions/6 = 404).
+- Retail und Progression: auctions/index -> 404, /auctions -> 200 mit allen Auktionen der Gruppe. Eine Fraktionsangabe gibt
+  es in der Antwort nicht. Ob Progression getrennte Fraktions-AHs zusammen ausliefert: Verdacht, zu messen (Vergleich mit
+  einem Scan im Spiel). Retail hat seit langem ein fraktionsübergreifendes AH.
+- Ratenlimit: Blizzard sendet KEINE Ratenlimit-Header (alle Antworten geprüft). Bei über 300 Anfragen je Lauf (Realm-Listen eu 147 + us 133 Gruppen, dazu Auktionen) in 3 Läufen kein 429.
+  Ein festes Limit ist damit nicht gemessen (Verdacht: das in der Entwickler-Doku genannte Limit – zu prüfen).
+- Grösse/Dauer: Retail eu grösste Gruppe 17 MB (0,3 s), Waren eu 16,6 MB, us 14,8 MB; Progression 0,06–0,25 MB.
+- Aktualisierung: Last-Modified oben. Takt (wie oft ein neuer Stand kommt) läuft gerade als Messreihe auf dem Server
+  (alle 10 Min. bis ca. 17:45 UTC, 5 Ziele). Nachtrag folgt im Bericht ...-mn8b-nachtrag.txt.
+
+FRAGE "Ist WoW Forever (Horde oder Alliance) jetzt irgendwo vorhanden?"
+NEIN. In keiner Realm-Liste (eu, us; alle Namespaces mit 200) kommt "Forever" vor; alle geratenen Forever-Namespaces
+antworten 403/404. Die Realm-Listen von classic1x und classicann enthalten nur Era-/HC-/SoD-/Anniversary-Realms
+(z. B. classicann eu: Thunderstrike, Spineshatter, Anniversary; us: Dreamscythe, Nightslayer, Maladath).
+
+VORSCHLAG (Entscheid beim Supervisor/Nutzer)
+- Über Blizzard-API (Bot/Uploader) belieferbar: Retail (Realm-Auktionen + Waren regionsweit, stündlich) und Progression
+  (Cata/MoP-Classic, je Realm-Gruppe). Bot hat Zugang und Platz (Streaming, keine 17 MB im Speicher).
+- NICHT über Blizzard-API: Classic Era, Hardcore, SoD, Anniversary (Index ja, Auktionen 404) und WoW Forever (gar nicht
+  vorhanden). Dafür bleiben eigene Scans und AHledger.
+- Monatliche Wiederholung: blizzard_monthly (MN8) prüft weiter die Realm-Listen; Vorschlag: zusätzlich je Monat ein Lauf
+  von blizzard_alle.py (meldet, sobald Era/Anniversary-Häuser 200 statt 404 liefern). Erst nach Freigabe einbauen.
+
+Umgesetzt, zur Prüfung. Keine Bot-Version geändert (neues Werkzeug + Test, Bot-Verhalten unverändert).
