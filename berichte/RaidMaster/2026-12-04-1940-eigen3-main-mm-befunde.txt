@@ -1,0 +1,18 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 19:40
+Thema: (1) eigen-3 nach Abnahme 19:35 auf main. (2) Befunde MM-RETRY und MM-DOPPEL im Messwerkzeug behoben. (3) Entscheide 19:16 (W4) und 19:28
+(Verlauf nur forever.pvp.horde.eu) zur Kenntnis. Umgesetzt, zur Prüfung.
+
+1. main: pruefung/zentral-eigen-3 auf origin/main rebased (Diff nur eigen.py + test_eigen.py), Tests 346 bestanden, fast-forward.
+   main = 0cdef23d84d74cbabb5a23dc6a163e81fbe66590. Zip md5 0f9bcdd2b804c19d6264b78dd7d14d14 (unverändert, 2.3.38). Job-Repo: ref = 0cdef23d.
+2. Messwerkzeug: Prüfzweig pruefung/zentral-maerkte-messen-1 auf main rebased, neuer Kopf 770e33754285976d0e1024b45d0e7eb304961442 (nur zentral/ + Test).
+   - MM-RETRY: bei 429/503 nur dann EIN neuer Versuch, wenn Retry-After eine Zahl ≤ 120 Sek. ist. Retry-After > 120, fehlend oder als Datum ->
+     KEIN zweiter Versuch, Markt "gebremst". Zweites 429/503 -> "gebremst", kein dritter Versuch.
+   - MM-DOPPEL: forever.pvp.horde.eu wird nicht geholt ("ausgelassen – Grösse aus dem Zweig ahledger"); Start zur Minute 10–25 (UTC = Zürich-
+     Minute) wird mit 0 Abrufen abgelehnt (Code 0, Meldung "später erneut starten").
+   - Höchstzahl Abrufe damit: 1 Liste + 39 Tabellen + je gebremstem Markt höchstens 1 Wiederholung.
+   - Tests 4 neu (Retry-After 121/3600/fehlend/Datum -> 2 Abrufe; zweites 429 -> gebremst; unser Markt nie geholt; Minuten 9/10/16/25/26).
+     Alle Uploader-Tests 354 bestanden.
+   - Einsetzen im Job-Repo: maerkte-messen.yml, RAIDMASTER_COMMIT = 770e3375 (oder der Commit von main nach Annahme). Einmal von Hand, nicht :10–:25.
+3. Entscheide: Verlauf bleibt NUR forever.pvp.horde.eu (so gebaut: der Verlauf liest nur die bisherige geteilte Tabelle). W4: Markt-Kennung für
+   Blizzard-Daten mit MARKT-ALLE gleich halten (retail.<region>.<CR-ID>, retail.<region>.waren, progression.<region>.<CR-ID>) – Vorschlag an Discord
+   über diesen Bericht; nichts gebaut.
