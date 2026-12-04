@@ -1,3 +1,11 @@
+>>> FELDBELEG /ahs messen (Nutzer 04.12. 20:58, Anniversary 2.5.6/20506, Upload 21:02) + BEFUND MESSEN-LOG1 (HOCH, vor den weiteren Messungen):
+  Kurzzeile in A.db.messen angekommen: "tbc.saison125.alliance.eu.spineshatter · tbc · QueryAuctionItems getAll · Daten erhalten · 18277 Auktionen · 2 s".
+  ABER: die ausführlichen Zeilen M1/M2/M3 (Items, Bild, Speicher, Region-Quelle, C_Seasons, Preis-Addons …) fehlen in den hochgeladenen SavedVariables –
+  diagExport 21:01:52 zeigt "Sitzungen: 0 … Einträge (0)" nach dem /reload. KEEP_KINDS MESSEN wirkt offenbar nicht über /reload. Bitte: M1/M2/M3 ganz
+  in A.db.messen (bzw. eigener kleiner Speicher, höchstens 10 Messungen) ablegen, damit sie den /reload und den Upload überstehen; Test mit /reload im
+  Nachbau. Danach misst der Nutzer weiter (Forever, Retail, MoP, Era) – Anniversary ggf. nochmals.
+  Erkenntnis schon jetzt: Anniversary getAll ging (18'277 Auktionen, 2 s bis Daten), Region eu und Realm erkannt, Regelsatz über C_Seasons = 125.
+
 >>> ABNAHME 0.65.558 (AHS-MESSEN-ALLE, /ahs messen) – Supervisor 04.12. 20:35: md5 59cb35bb… = Bericht. SN-Dateien cmp gleich zu 557. Diff = Bericht
   (Messen.lua neu, Diag, Locales, toc). Messen.lua durchsucht: kein Kauf/Einstellen/Post/Abbruch, KEIN Zugriff auf Daten fremder Addons (nur
   IsAddOnLoaded/Version) ✓; Scan nur über die vorhandenen Wege (VS:Start / A:StartFullScan), alte Clients respektieren die Scan-Pause ✓.
