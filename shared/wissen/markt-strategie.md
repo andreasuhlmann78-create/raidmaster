@@ -285,6 +285,8 @@ AHledger-Methode unbelegt (API: sales.method -> Glossar; windowDays 7, coveredHo
   (1) Blizzard-Web-API für Forever – **GEMESSEN 13.11. (Discord MN8, Bot 1.5.130): Forever ist in KEINEM Namespace
   vorhanden** (classic1x/classic/classicann/Retail geprüft, forever-Namespaces 403/404) -> entfällt; Wiederholung mit
   blizzard_api_check.py --list, falls Blizzard Forever aufnimmt,
+  **NEU GEMESSEN 04.12.2026 (Discord MN8b, blizzard_alle.py, eu+us, beide Fraktionen):** Auktionen über die Blizzard-API nur für Retail
+  (Realm + Waren) und Progression (Cata/MoP). Era/HC/SoD und Anniversary: Index ja, jedes Haus 404. Forever: in keiner Realm-Liste.
   (2) Mitlesen fremder Vollscans in allen GoldSentinel-Addons (ohne Abfrage, mit Schalter zum Ausschalten und
   CHANGELOG-Zeile, keine Namen), Weitergabe über Gilde/Flüster-Netz (nur eigene Fraktion), (3) Uploader -> Bot-Server
   sammelt, führt zusammen, wertet aus. Fremde Daten nur mit Plausibilität und mehreren Quellen, nie allein für Kauf/Verkauf.
