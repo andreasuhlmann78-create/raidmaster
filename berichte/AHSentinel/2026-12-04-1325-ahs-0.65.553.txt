@@ -1,0 +1,27 @@
+AHSentinel 0.65.553 – Spieltest 04.12., NIEDRIG: AHS-ML-TIP1, AHS-TT-DOPPEL1, AHS-MV-LEER1, AHS-VK-TEXT1 – umgesetzt, zur Prüfung
+Zeit 13:25 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. ML-TIP1 (UI_Main.lua, UI:Table): Ursache – Zeilen-Tooltips über cfg.onHover (Markt) gehören UIParent (ANCHOR_CURSOR), nicht der Zeile; nach dem
+  Blättern (t:Render) blieb der alte Text stehen, bis die Maus die Zeile verliess. Jetzt merkt die Tabelle die Zeile unter der Maus (t.hoverRow, OnEnter/
+  OnLeave); hat diese Zeile nach Render einen anderen Inhalt (hoverItem ≠ item), wird der Tooltip geschlossen und über OnEnter neu gesetzt (leere Zeile:
+  bleibt zu). Gilt für alle Tabellen.
+2. TT-DOPPEL1 (Tooltip.lua): Item ohne eigene Preisdaten – "Händlerpreis 7c" (Kopf) und in Block 2 "Händler: 7c" (A:RealValue, Händler zahlt mehr).
+  Block 2 lässt "Händler:" weg, wenn der Wert gleich dem eben gezeigten Händlerpreis ist (TT.vendorShown nur während dieses Aufrufs). Dabei gefunden:
+  danach blieb die Leerzeile " " allein am Ende stehen -> Abstand kommt jetzt erst mit der ersten Zeile des Abschnitts (TT.LazySpacer, sonst unverändert).
+3. MV-LEER1 (UI_MarketView.lua): ohne Auswahl (Anfang, Ansicht gewechselt) keine Balken und statt "Preis (oben) und Angebot (unten), 14 Tage" der Hinweis
+  "Zeile wählen – hier stehen dann die Details." (neuer Schlüssel, 10 Locale-Dateien + esMX); mit Auswahl wie bisher. Breite: deDE 246, frFR 268 px
+  in 284 px (alle 12 Sprachen passen).
+4. VK-TEXT1 (UI_Sell.lua): Grund unter "Dauer" (330 px, eine Zeile) über p:SetDurWhy – passt er nicht, steht der Teil bis vor dem letzten " – " mit "…"
+  (sonst so viele Wörter wie passen), der ganze Text im Tooltip der Zeile. Beispiel deDE "…noch 9 Std. – Einzahlung …" 515 px -> 257 px; in ko/zh
+  zuerst Kürzung mitten in einer Zahl gesehen ("12…") – Ursache: Lua-Muster mit "–" (mehrere Bytes) in UTF-8; jetzt reine Textsuche, ko/zh 134–209 px.
+5. TESTS
+  s494_spieltest_niedrig1 (neu, 20 Prüfungen, 12 Sprachen UI_REAL): a) Tabelle mit onHover, Maus über Zeile 2, Blättern -> Tooltip "Zeile 5"; Maus weg ->
+  zu; b) Händlerpreis 7c genau einmal, letzte Zeile nicht leer; c) ohne Auswahl Hinweis + keine Balken, mit Auswahl Beschriftung + Balken, Breite;
+  d) Grund passt in 330 px, "…", Tooltip mit ganzem Grund, leer zurückgesetzt. 12/12 PASS. Gegenprobe 0.65.552: FAIL 5.
+  Angepasst: s229 liest den ganzen Grund (durWhyFull). 121 Szenarien mit Tooltip/Tabellen/Markt-Reiter/Verkaufen (grep, UI_REAL) auf 553 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 749 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 2498 s · funktion 441 s (2 Arbeiter) · zeit 2054 s (allein) · Einheiten ohne Ausgabe 0).
+
+md5 Zip: f4b41e4e9bc5d975640a94f512d9b9df (114 Dateien), addon_check: OK
+NÄCHSTE: 0.65.554 MV-RENDITE1 ("Gewinn X aus Y Einsatz (Verkauf ca. N, gemessen)", Spalte "Zahl" benannt – gebaut, Test vorbereitet); BK-ZAHL1 danach mit
+den Daten aus dem Upload belegen (zwei Rechnungen: Activity-Tabelle "eingesetzt" mit verfallenen Einzahlungen, Details "Rendite je Weg" aus Books ohne).

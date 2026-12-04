@@ -1,13 +1,12 @@
-# Stand 04.12.2026 12:38 · Version 0.65.552 veröffentlicht (TT-LABEL1 + MV-KOPF1, zur Prüfung); 549/550 abgenommen; 551 zur Prüfung
+# Stand 04.12.2026 13:25 · Version 0.65.553 veröffentlicht (NIEDRIG: ML-TIP1, TT-DOPPEL1, MV-LEER1, VK-TEXT1, zur Prüfung); 549–551 abgenommen; 552 zur Prüfung
 
 ## Gerade in Arbeit
-- 0.65.553 (NIEDRIG): ML-TIP1 (UI:Table t.hoverRow, Tooltip nach Render neu), TT-DOPPEL1 (Tooltip vendorShown), MV-LEER1 (ClearDetail ohne Balken,
-  Hinweis), VK-TEXT1 (p:SetDurWhy mit Kürzung + Tooltip). Kopie /tmp/claude-0/ahs553 gebaut; Test s494 + patch_tests553.py im Scratchpad.
+- 0.65.554 MV-RENDITE1: Kopie /tmp/claude-0/ahs554 gebaut (RankLine-Satz, Spalte "Zahl" mit Kopf-Tooltip, T819 angepasst); Test s495 im Scratchpad.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.553 testen (12 Sprachen, Gegenprobe 552, betroffene Szenarien, FULL), veröffentlichen.
-2. 0.65.554: MV-RENDITE1 (Satz "Gewinn X aus Y Einsatz (Verkauf ca. N Tage)", Spalte "Zahl" benennen), BK-ZAHL1 (Rendite 26 %/+25 %, Eingesetzt mit/ohne Gebühren).
-3. Vollscan-Speicher/Zeiten (LECK1 b) aus dem nächsten Upload im Bericht nennen.
+1. 0.65.554 testen (12 Sprachen, Gegenprobe 553, FULL), veröffentlichen.
+2. BK-ZAHL1: Activity:BusinessRows ("eingesetzt" inkl. verfallene Einzahlungen) gegen Books d.ways (Rendite je Weg) mit echten Daten belegen, dann angleichen/benennen.
+3. WA-KOPF1 nur mit Freigabe UI_Watcher.lua. Vollscan-Speicher/Zeiten (LECK1 b) aus dem nächsten Upload im Bericht nennen.
 
 ## Offen beim Nutzer
 - Freigabe UI_Watcher.lua (WA-KOPF1), B2.
