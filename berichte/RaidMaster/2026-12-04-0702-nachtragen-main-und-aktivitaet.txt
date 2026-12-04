@@ -1,0 +1,42 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 07:02
+Thema: (1) Nachtragen (einspielen) nach Abnahme 07:00 auf main. (2) UP-AUSWERTUNG1 Teil 1 – Aktivitätsindex und Zu-/Abgänge je Stand, Prüfzweig.
+Umgesetzt, zur Prüfung.
+
+1. Nachtragen auf main
+   - pruefung/zentral-einspielen-1 auf origin/main rebased, Tests 320 bestanden, Inhalt RaidMasterUploader/ gleich efafebc5 (diff leer).
+   - git merge --ff-only, main gepusht: Commit 81afaf6b32fffa14101fbe4708fad335729e15be. Zip md5 6ec362a5 (unverändert).
+   - Für das Job-Repo: ref = 81afaf6b32fffa14101fbe4708fad335729e15be (Inhalt = efafebc5).
+
+2. AUSWERTUNG1 Teil 1 (Prüfzweig pruefung/zentral-aktivitaet-1, Commit 80be6e9960ad75879df976a032aa24baa6c3a459, baut auf 81afaf6b)
+   Grund: Hinweis 06:40 ("Zu-/Abgänge je Stunde und Item aus aufeinanderfolgenden Ständen") + Zweite Direktive; nur AHledger-Verlauf, noch ohne
+   eigene Scans, ohne Spiel-Datei. Plan 2030 v2 Abschnitt 3 d) und h).
+   - zentral/aktivitaet.py + Aufruf in Verlauf.ablegen: je abgelegtem Stand eine Zeile gegen den VORHERIGEN Stand in "auswertung/aktivitaet.json"
+     (Zweig "verlauf"); beim Nachtragen wird auch die Zeile des NÄCHSTEN Stands neu gerechnet. Kein Abruf, keine Item-Listen, keine Namen.
+   - ABWEICHUNG vom Plan (Ablage): nicht im Zweig "ahledger" (Plan 4), weil Shared.write den Zweig bei JEDEM Abruf durch einen Baum mit nur
+     ahledger.txt + fremd.json ersetzt – Auswertungsdateien gingen dort verloren. Daher im Zweig "verlauf" unter auswertung/.
+   - Felder je Stand: menge, mit_menge, items, absatz_tag, umsatz_tag_g (Schätzung aus AHledger), zugang/abgang (+ je Std.), dt_min,
+     abgang_zu_absatz, absatz_gt_angebot x1/x2/x5 (Anteil der Items mit Menge > 0), lang (dt > 3 Std.). Beschreibung im Kopf von aktivitaet.py.
+   - Protokoll je Lauf: "Aktivität: Zugänge …/Std., Abgänge …/Std. über … Min., Abgang ÷ AHledger-Absatz …, Stück im AH …".
+   - Tests: test_aktivitaet.py 5 neu (Summen, Zu-/Abgänge und Verhältnis von Hand nachgerechnet, Nachtragen rechnet Nachfolger neu, keine Namen/
+     Item-Listen). Alle Uploader-Tests 325 bestanden.
+
+3. Erste Zahlen aus dem echten Zweig "verlauf" (7 Stände, nur lokal gelesen, MEZ) – gegen die Supervisor-Summen 06:40 geprüft:
+     Stand   Stück im AH  Zug./Std.  Abg./Std.  dt Min.  Abgang÷Absatz  Absatz>Angebot x1/x2/x5
+     17:02   3'226'883    –          –          –        –              41,9 / 16,5 / 3,7 %
+     17:55   3'218'481    466'747    476'280    53       2,65           39,4 / 15,0 / 3,2 %
+     18:36   3'193'514    344'907    381'019    41       2,12           38,3 / 14,1 / 2,9 %
+     19:58   3'241'044    388'531    353'732    82       1,96           36,2 / 12,9 / 3,0 %
+     20:31   3'369'895    588'032    348'680    32       1,93           35,3 / 13,1 / 2,9 %
+     03:32   3'205'702     90'449    113'839    421      0,61           39,1 / 15,6 / 3,6 %
+     06:10   2'711'086     65'216    252'551    158      1,35           52,2 / 24,2 / 6,7 %
+   - Stimmt mit dem Supervisor: Stück 3,2–3,4 Mio. abends, 2,71 Mio. um 06:10; Zu-/Abgänge abends 345'000–590'000/Std., nachts 65'000–253'000/Std.
+     Summe Abgänge 17:02–06:10 ≈ 2,81 Mio. (Supervisor 2,82 Mio.); AHledger-Absatz anteilig 2,42 Mio. (Supervisor 2,38 – Unterschied: ich nehme den
+     Absatz des späteren Stands, Verdacht).
+   - ERKENNTNIS (Verdacht, zu messen): Abgang ÷ Absatz hängt stark vom Abstand ab – 1,9–2,7 bei 32–82 Min., 0,61 bei 7 Std. Grund: je Item zählt nur
+     die NETTO-Änderung zwischen zwei Ständen; was im Abstand verkauft UND neu eingestellt wird, hebt sich auf. Die Abgänge sind damit eine UNTERGRENZE,
+     umso mehr, je länger der Abstand. Für F2 (Absatz ≈ Verschwinden) nur Paare mit ~60 Min. Abstand verwenden; das liefert der stündliche Lauf ab jetzt.
+   - Bei kurzem Abstand liegt das Verschwinden DEUTLICH ÜBER dem AHledger-Absatz (≈ 2×) – Verschwinden enthält Ablauf/Zurückziehen; AHledger-Absatz
+     wäre dann eher "Verkauf" als "Verschwinden". Gegen F2-Verdacht des Supervisors – erst nach 1–2 Tagen stündlicher Paare bewerten.
+
+4. Nächstes (nach Annahme): rebase + fast-forward main, Bericht. Danach Teil 2: Kennzahlen mit eigenen Scans (b1/b2/c, Plausibilität minBuyout/med7
+   aus der aktuellen Tabelle, Felder nach Position), Tages-/Wochengang ab genügend Daten.

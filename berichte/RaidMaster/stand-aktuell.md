@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 04.12.2026 06:52 · Addon 3.0.54 (stabil) · Uploader 2.3.37 (md5 6ec362a5) · VERLAUF auf main 144b93ed · Nachtragen auf Prüfzweig
+## Stand 04.12.2026 07:02 · Uploader 2.3.37 (md5 6ec362a5) · main 81afaf6b (VERLAUF + Nachtragen) · AUSWERTUNG1 Teil 1 auf Prüfzweig
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -8,7 +8,8 @@
 - UP-FREMD1-C: Uploader 2.3.32 angenommen 05:25, rebased + fast-forward auf main (b6155cc4), Zip md5 65ef03d4. Frist weg,
   8 Spalten, User-Agent mit App-Name. Berichte 0504 und 0530.
 - Uploader 2.3.37 (zentraler Abruf) angenommen 05:10, fast-forward main 03f08be9. Zeitplan Job-Repo 17 * * * * (Supervisor).
-- UP-FREMD-VERLAUF angenommen 07:05, fast-forward main 144b93ed. Nachtragen 7 alter Stände: Prüfzweig pruefung/zentral-einspielen-1 efafebc5 (Bericht 0652).
+- UP-FREMD-VERLAUF + Nachtragen angenommen (07:05/07:00), main 81afaf6b; 7 alte Stände eingespielt (Supervisor), Zweig verlauf läuft.
+- AUSWERTUNG1 Teil 1 (Aktivität, Zu-/Abgänge): Prüfzweig pruefung/zentral-aktivitaet-1 80be6e99, Bericht 0702.
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 - Offizier B läuft mit Uploader 2.3.30 (Supervisor 28.11. 20:15).
 
@@ -16,9 +17,9 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Abnahme Nachtragen -> rebase, fast-forward main, Bericht; Supervisor startet einspielen.yml einmal, setzt ref im Job-Repo.
+1. Abnahme AUSWERTUNG1 Teil 1 -> rebase, fast-forward main, Bericht; Supervisor setzt ref im Job-Repo.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
-3. Bau AUSWERTUNG1 (Zu-/Abgänge je Stunde und Item aus aufeinanderfolgenden Ständen, Plausibilität minBuyout/med7, Felder nach Position).
+3. AUSWERTUNG1 Teil 2: eigene Scans (b1/b2/c), Plausibilität minBuyout/med7, Felder nach Position; Gang ab genug Daten.
 4. GEHIRN-PLUS Cloud-Teil nach AUSWERTUNG1. 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
