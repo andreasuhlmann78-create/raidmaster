@@ -1,0 +1,34 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 14:05
+Thema: UP-AUSWERTUNG1 Teil 2 – eigene Scans gegen AHledger (b1 + e) und Plausibilität minBuyout/med7. Prüfzweig pruefung/zentral-eigen-1,
+Commit f6d3b9d1557e7df60ddf78d6376acb5687446e9f (baut auf main e0a801d7). Umgesetzt, zur Prüfung. Nur zentral/ + Tests, Zip unverändert (md5 6ec362a5).
+
+1. Plausibilität (Hinweis 03.12. 22:05)
+   - aktivitaet.unplausibel: minBuyout ÷ med7 > 10 oder < 0,1, nur wenn beide > 0 (genau 10 bzw. 0,1 = plausibel). Felder nach POSITION
+     (t[1] = Tabellenfeld 3 minBuyout, t[3] = Tabellenfeld 5 med7).
+   - med7 steht nicht in den Stundendateien -> beim Ablegen je Stand die IDs in "auswertung/unplausibel.json" (Zweig verlauf, neueste 72 Stände).
+     Eigener try/except: ein Fehler stoppt das Sichern nie (wie AKT-1). Protokoll: "Plausibilität: <n> Item(s) … (nicht in Preis-Kennzahlen)".
+   - Echte Tabelle (Stand 04.12. 12:36 MEZ, nur gelesen): 38 unplausibel (23 zu hoch, 15 zu tief), z. B. 2026: minBuyout 69'999 bei med7 2'720,
+     Menge 1. Item 13758 ist in diesem Stand plausibel (24 zu 56).
+   - BEOBACHTUNG (Verdacht, zu messen): dieser Stand hat nur 6'303 Items (sonst 6'995–7'199). Mittags weniger Angebote oder unvollständiger Stand
+     bei AHledger? Die Aktivitätszeilen (mit_menge, items) zeigen es je Stand – bitte im Auge behalten.
+
+2. Eigene Scans (zentral/eigen.py, Aufruf in zentral.run nach dem Verlauf, eigener try/except – Abruf und Verlauf nie betroffen; Fehler -> Code 1)
+   - Liest main des Daten-Repos: nur aktuell/<R>/forever/<K>/AHSentinel.lua.gz (andere Welten nie). Je Lauf höchstens 2 NEUE Dateien
+     (Prüfwert noch nicht gesehen); gleiche Scan-Zeit aus mehreren Dateien zählt einmal; Prüfwerte, die es auf main nicht mehr gibt, fallen weg.
+   - Vergleich mit dem nächsten Verlauf-Stand ≤ 2 Std. (sonst Zeile mit Grund "kein Verlauf-Stand ≤ 2 Std.").
+   - b1 je Item = eigener price ÷ AHledger minBuyout (gleiche Grösse "billigstes Angebot"); ausgelassen: unbestätigt (u), unplausibel (Liste des
+     Stands; fehlt sie -> plausibel_geprueft = false). Ausgabe: Median-Verhältnis (nächster Rang wie fremd._quantile), Anteil ±10 %/±25 %,
+     Anteil Faktor > 2 (r > 2 oder < 0,5), dasselbe für Top-300 nach Umsatz (median × absatz/Tag), Median Mengenverhältnis, 10 grösste
+     Abweichungen (ID + Verhältnis). Scan nur über seine Zeit gekennzeichnet – keine Rechner-/Kontonamen (Test sucht).
+   - "auswertung/eigen.json" im Zweig verlauf (höchstens 500 Zeilen). Protokoll je Scan: "Eigene Scans: Scan … gegen Stand ±… Min.: gemeinsam …,
+     Median eigen÷AHledger …, ±10 % …, Faktor > 2 …, unplausibel ausgelassen …" und "… Datei(en) gelesen, … neue Zeile(n), noch … ungelesen".
+3. Tests: test_eigen.py 8 neu (b1 von Hand nachgerechnet, Top-300, Gegenprobe "median statt minBuyout fällt auf", Grenzen der Plausibilitätsregel,
+   Ablauf mit 2/Lauf, > 2 Std., andere Welt, keine Namen, gleiche Scanzeit, Fehler stoppt Abruf nicht). Alle Uploader-Tests 336 bestanden.
+   Hinweis: in den älteren Verlauf-Tests hat das Fake-Repo kein echtes main -> dort meldet eigen.py "Fehler (KeyError …)", gefangen, Tests grün;
+   im Daten-Repo gibt es main immer.
+4. Trockenlauf an echten Daten (nur lokal gelesen, nichts geschrieben): 26 verschiedene Scan-Dateien (forever), 16 verschiedene Scan-Zeiten; nur
+   EIN Scan (04.12. 09:33 MEZ) hat einen Verlauf-Stand ≤ 2 Std. (−55 Min.): gemeinsam 6'894, Median eigen÷AHledger 1,000, ±10 % 88,8 %,
+   ±25 % 94,3 %, Faktor > 2 2,3 %; Top-300: ±10 % 82,0 %, Faktor > 2 3,3 %; Mengenverhältnis 1,000. (Plausibilität dort noch ohne Liste.)
+   Die übrigen 15 Scans sind älter als der Verlauf -> Zeile "kein Verlauf-Stand". Aufholen: 26 Dateien / 2 je Lauf = 13 Läufe.
+5. Noch nicht gebaut (Teil 3): b2 (7-/30-Tage-Median aus history), c (Absatz eigen ÷ AHledger aus fullScan.sold, k_g je Gruppe), Tages-/Wochengang
+   (Mindestdaten), Spiel-Datei für AHS (Format mit AHS abstimmen).

@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 04.12.2026 13:10 · Uploader 2.3.37 (md5 6ec362a5) · main e0a801d7 (VERLAUF + Nachtragen + Aktivität)
+## Stand 04.12.2026 14:05 · Uploader 2.3.37 (md5 6ec362a5) · main e0a801d7 · AUSWERTUNG1 Teil 2 auf Prüfzweig
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -10,6 +10,7 @@
 - Uploader 2.3.37 (zentraler Abruf) angenommen 05:10, fast-forward main 03f08be9. Zeitplan Job-Repo 17 * * * * (Supervisor).
 - UP-FREMD-VERLAUF + Nachtragen angenommen (07:05/07:00), main 81afaf6b; 7 alte Stände eingespielt (Supervisor), Zweig verlauf läuft.
 - AUSWERTUNG1 Teil 1 (Aktivität, AKT-1/AKT-2) angenommen 08:55, fast-forward main e0a801d7 (Bericht 1310).
+- AUSWERTUNG1 Teil 2 (eigene Scans b1, Plausibilität): Prüfzweig pruefung/zentral-eigen-1 f6d3b9d1 (Bericht 1405).
 - Job-Repo-Zeitplan läuft nicht (auch mit Pro); Ausweich-Auslöser raidmaster/.github/workflows/zentral-anstoss.yml (Supervisor, nicht ändern).
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 - Offizier B läuft mit Uploader 2.3.30 (Supervisor 28.11. 20:15).
@@ -18,7 +19,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. AUSWERTUNG1 Teil 2 bauen (eigene Scans b1/b2/c, Plausibilität) auf neuem Prüfzweig.
+1. Abnahme Teil 2 -> rebase, fast-forward main, Bericht. Danach Teil 3 (b2, c/k_g, Gang, Spiel-Datei mit AHS).
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 2: eigene Scans (b1/b2/c), Plausibilität minBuyout/med7, Felder nach Position; Gang ab genug Daten.
 4. GEHIRN-PLUS Cloud-Teil nach AUSWERTUNG1. 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
