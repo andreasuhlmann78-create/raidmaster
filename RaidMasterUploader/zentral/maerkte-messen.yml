@@ -1,0 +1,22 @@
+# MARKT-ALLE, einmalige Messung (Auftrag 04.12. 16:57): AHledger-Märkte – Grösse, Zeilen, Dauer, Alter. NUR von Hand ("Run workflow").
+# Abrufe: 1× /v1/markets + je Markt 1× /v1/pricetable (höchstens 41, Pause 3 s). Nichts wird gespeichert, nur Zahlen im Protokoll.
+name: Märkte messen (einmalig)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  messen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@v4
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: Märkte messen
+        run: python3 rm/RaidMasterUploader/zentral/maerkte_messen.py
