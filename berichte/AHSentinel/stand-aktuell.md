@@ -1,11 +1,9 @@
-# Stand 04.12.2026 21:06 · Version 0.65.559 veröffentlicht (AHS-W2-AHLEDGERAPI, zur Prüfung); 558 abgenommen (20:35) · DAUERLAUF 24/7
+# Stand 04.12.2026 21:52 · Version 0.65.560 veröffentlicht (MESSEN-LOG1, zur Prüfung); 558/559 abgenommen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- 0.65.560 MESSEN-LOG1 (HOCH, Befund 21:02): M1/M2/M3 ganz in A.db.messen (übersteht /reload/Upload), Test mit /reload.
-- 0.65.561 GEHIRN-PLUS AHS-Teil Stufe 1 + GEHIRN-30T (gebaut in /tmp/claude-0/ahs560 – wird auf 560 umgestellt, Test s503 im Scratchpad).
+- 0.65.561 GEHIRN-PLUS AHS-Teil Stufe 1 + GEHIRN-30T (gebaut in /tmp/claude-0/ahs561 auf Basis 560, Test s503 im Scratchpad).
 
 ## Nächste Schritte (Reihenfolge DAUERLAUF, Stand 20:12)
-1. 560 MESSEN-LOG1 bauen, testen, FULL, veröffentlichen (vor den weiteren Messungen des Nutzers).
 2. 561 (GEHIRN-PLUS Stufe 1 + 30T) testen, FULL, veröffentlichen. Danach AHS-WA-AHLEDGER (Freigabe Watcher.lua/UI_Watcher.lua nur dafür).
 3. Plan AHS-DATEN-NUTZEN + GEHIRN-30T (Entwurf /tmp/claude-0/rel/plan_daten_nutzen.txt, Zahlen aus pc0612 mit daten_zaehlen.lua) ablegen.
 4. MARKT-ALLE (nach RaidMaster-Plan/Kennung), W4 vorbereiten, NIEDRIG + Vollscan-Ruckeln T458/T459.
@@ -18,7 +16,7 @@
   (intern sleep 900 + Sicherheits-Wecker send_later 60 Min.) · 19:31 AHledger im Wächter (nur unser Markt), nie Sniper · 20:02 GEHIRN-30T · 20:12 GEHIRN-PLUS sofort.
 
 ## Wichtig zu wissen
-- Sicherheits-Wecker: 20:27 gefeuert (nicht eingreifen nötig), neu gestellt auf 21:28.
+- Sicherheits-Wecker: 20:27 und 21:28 gefeuert (nicht eingreifen nötig), nächster 22:29.
 - pub.sh: git stash/pop nimmt uncommittete Test-Änderungen in den Release-Commit -> Tests vorher auf ahs-tests-vorab committen.
 - Während FULL scenarios_new.lua nicht ändern; keine Lua-Läufe.
 - Vor dem FULL betroffene Prüfungen in scenarios_*.lua UND TestRoutine.lua suchen.

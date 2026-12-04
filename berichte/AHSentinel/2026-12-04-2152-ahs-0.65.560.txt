@@ -1,0 +1,27 @@
+AHSentinel 0.65.560 – MESSEN-LOG1 (HOCH, Befund Supervisor 04.12. 21:02, Feldbeleg Anniversary): M1/M2/M3 überstehen /reload und Upload – umgesetzt, zur Prüfung
+Zeit 21:52 (Europe/Zurich, 04.12.). Dauerlauf 24/7.
+Projekt-Sitzung AHSentinel
+
+1. URSACHE (belegt im Code)
+  Diag.lua Store(): "if not A:IsDev() then return nil end" (TEST-DEV1) – das Protokoll schreibt NUR im Entwicklermodus. Beim Nutzer (Anniversary, ohne
+  Entwicklermodus) gingen M1/M2/M3 darum nirgends hin; nur die Kurzzeile in A.db.messen kam an. Nicht /reload, sondern der Entwicklermodus war die Grenze.
+  Diag-Art MESSEN in KEEP_KINDS wirkte deshalb nicht.
+2. UMSETZUNG (nur Messen.lua, Diag.lua; SN-Dateien unverändert)
+  - A.db.messen: je Messung ein Eintrag { z, k = Kurzzeile, m1, m2, m3 = ganze Zeilen } (höchstens 10, neueste zuerst). Gespeichert auch bei "AH zu"
+    (M1/M3) und "nicht gestartet: Scan-Pause" (M1/M2/M3). Alte Einträge (Text, bis 0.65.559) bleiben und werden mit ausgegeben.
+  - Diag D:Text: neuer Block "== Messungen (/ahs messen, n Zeilen, neueste zuerst)" aus A.db.messen – unabhängig vom Entwicklermodus, vor der Liste
+    "Einträge" (wird beim Kürzen auf 60'000 Zeichen nicht abgeschnitten; 10 Messungen ≈ 20 KB). Damit im diagExport (PLAYER_LOGOUT, Upload) und in /ahs diag.
+  - Diag.Add bleibt wie bisher (nur Entwicklermodus).
+3. TESTS (Prüfungszahlen mit UI_REAL)
+  s501c_messen_reload_a/_b (5 + 9, Paar in run_all.sh): Entwicklermodus AUS, alter Text-Eintrag vorhanden, Messung am AH, Logout + SavedVariables, neu laden:
+    Eintrag mit Kurzzeile, M1 (mit Kennung), M2 (Bild, Speicher), M3 ganz; alter Eintrag bleibt; diagExport enthält "== Messungen", M1/M2/M3 und den alten
+    Eintrag; /ahs diag-Text zeigt den Block. PASS deDE/enUS/zhCN/ruRU; Gegenprobe 0.65.559: _b FAIL (6).
+  s501 (neu/altes AH, zhCN), s501b, s46_diag_protocol, s457_sv_kaputt/basis: PASS. run_all.sh: s501 zusätzlich mit SIM_LEGACY=1 im FULL.
+  FULL geteilt (run_par.sh, PAR=2, allein): 760 bestanden, 1 fehlgeschlagen: s501c_messen_reload_b – Testgerüst: tools/par_plan.py kannte das neue Paar nicht (lief in eigener SIM_TMP
+    ohne die gespeicherte Datei -> "list nil"). Behoben (FOLLOW-Liste), Planer gruppiert jetzt "s501c_messen_reload_a|;;s501c_messen_reload_b|"; Paar wie im FULL
+    (ohne UI_REAL, gleiche SIM_TMP) PASS 5/5 + 9/9. Gesamt 2456 s. SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: "## AHSentinel-0.65.560.zip: OK" (OK 56 / FEHLER 0)
+4. FELDBELEG 2 (21:23, 0.65.559): Anniversary getAll nach 25 Min. wieder erlaubt (17'856 Auktionen) – ausführliche Zeilen kommen erst ab 560.
+5. HINWEIS FÜR DIE MESSUNG 05.12.: bitte 0.65.560 verwenden; Anniversary ggf. nochmals messen (die Messung 20:58 hat nur die Kurzzeile).
+md5 Zip: 3d01d5e001b97d6ba0b91aaac8061591
+NÄCHSTE: 0.65.561 GEHIRN-PLUS AHS-Teil Stufe 1 + GEHIRN-30T (gebaut, Tests nach diesem FULL), AHS-WA-AHLEDGER, Plan AHS-DATEN-NUTZEN, MARKT-ALLE, W4.
