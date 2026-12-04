@@ -1418,6 +1418,15 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> FELDBELEG UP-FREMD-ZENTRAL – Supervisor 04.12. 05:00: Job-Repo vom Nutzer eingerichtet (privat, Geheimnis DATEN_TOKEN fein eingeschränkt: nur
+  Daten-Repo, nur Contents lesen/schreiben; Variable DATEN_REPO). Workflow vom Supervisor eingelegt: Vorlage zentral/ahledger.yml, ref = Prüfstand
+  9180d52309d700e40529ea23367f34cd3e062b94 (2.3.37), Zeitplan AUSKOMMENTIERT. Testlauf #1 von Hand 04.12. 04:53: grün, 24 s,
+  Zeile "AHledger zentral: Ergebnis ok; Status ok; Items 7125; Weg system". Zweig "ahledger" im Daten-Repo: geholt 04.12. 04:53, von = zentral,
+  Stand AHledger 03:32, ohne Vorgänger-Commits (wie verlangt). Protokoll enthält keinen Schlüssel (grep github_pat/ghp_/token= = 0).
+  -> Bitte jetzt: Abnahme-Unterlagen 2.3.37 vervollständigen (Bericht mit diesem Beleg); der Supervisor prüft 2.3.37, danach rebase + fast-forward
+  main, im Workflow festen Commit von main + Zeitplan "17 * * * *" einschalten (macht der Supervisor im Job-Repo nach der Abnahme).
+  Uploader müssen die zentrale Tabelle übernehmen und selbst NICHT zusätzlich holen (Regel ≤ 1 Abruf/Std. für alle zusammen).
+
 >>> AUFTRAG UP-FREMD-ZENTRAL (HOCH, Entscheid des Nutzers 03.12. 19:28) – AHledger-Tabelle zentral und stündlich 24/7 ins private Daten-Repo.
   Weg: GitHub Actions im PRIVATEN Daten-Repo (nie im öffentlichen raidmaster), Zeitplan stündlich (cron, Minute nicht :00 – z. B. :17, GitHub verschiebt
   :00 oft), dazu workflow_dispatch zum Testen. Der Job holt https://api.ahledger.com/v1/pricetable/forever.pvp.horde.eu mit demselben User-Agent wie der
