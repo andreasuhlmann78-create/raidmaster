@@ -1,0 +1,33 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 16:10
+Thema: Befunde ZEN-500 und AKT-3 (Supervisor 14:45) behoben. Entscheide 15:51/15:56 (Anstoss) zur Kenntnis – kein Auftrag an RaidMaster, nichts gebaut.
+Umgesetzt, zur Prüfung.
+
+1. ZEN-500 -> Uploader 2.3.38, Prüfzweig pruefung/uploader-2.3.38, Commit 1e415f1bbc6cac77e4dfe535e1b32da81d3de122 (auf main e0a801d7)
+   - daten.GitHubAPI: "Stand anlegen" (commit) und "Zweig setzen" (set_ref) bei 500/502/503/504 bis zu 2× wiederholen, Pausen 5 und 15 Sek.
+     (RETRY_5XX). Andere Status (401/404/409/422 …) sofort wie bisher. Wiederholbar ohne Schaden: doppelter Stand bleibt unbenutzt liegen,
+     Zweig setzen mit force ist idempotent. Gilt für alle Nutzer von GitHubAPI: Teilen (fremd.Shared.write), Lieferung, Verlauf, zentral.
+   - Längste Zusatzzeit 20 Sek. je Aufruf, nur im Störfall.
+   - Tests test_zen500.py 5 neu: 2× 500 dann ok (Pausen [5, 15]); 1× 502 beim Stand; 3× 503 -> Fehler nach genau 3 Versuchen; 422/404/401 nie
+     wiederholt; geteilte Tabelle bei 500 auf "Zweig setzen" nicht verloren (Nachbau Lauf 13:24 UTC). Alle Uploader-Tests 333 bestanden.
+   - VERSION 2.3.38, LIESMICH/README_EN je 2 Zeilen. Zip neu gebaut (gleiche 25 Einträge): md5 0f9bcdd2b804c19d6264b78dd7d14d14.
+
+2. AKT-3 -> Prüfzweig pruefung/zentral-eigen-2, Commit 9f7c57db007919f19506b4775723f185f9221cd6 = eigen-1 (Teil 2, Bericht 1405, noch nicht
+   abgenommen) + AKT-3. Ersetzt pruefung/zentral-eigen-1 (gleiche Dateien, darum gestapelt). Zip unverändert.
+   - Stand mit < 95 % der Items seines Vorgängers = "unvollstaendig": in der Aktivitätszeile und in index.json ("unvollstaendig": [Stände]).
+     Genau 95 % = vollständig (Test).
+   - Vorgänger ist immer der letzte VOLLSTÄNDIGE Stand mit Stundendatei; ein unvollständiger Stand wird nie Vorgänger. Beim Nachtragen werden
+     Nachfolger bis einschliesslich des ersten vollständigen neu gerechnet.
+   - Zu-/Abgänge nur über Items in BEIDEN Ständen (neu: gemeinsam_items). Meldung: "Aktivität: Stand unvollständig (<n> Items, Vorgänger <m>)
+     – zählt nicht als Vorgänger."
+   - Tests: 3 neu (markiert + nicht Vorgänger + Index; Grenze 95 %; nachgetragener unvollständiger Stand ändert Nachfolger nicht); 3 bestehende
+     Erwartungen angepasst (fehlende Items zählen nicht mehr). Alle Uploader-Tests 339 bestanden.
+   - Echtes Paar (Zweig verlauf, 14 Stände, nur lokal gelesen):
+       04.12. 11:19 MEZ  6'995 Items
+       04.12. 12:36 MEZ  6'303 Items -> UNVOLLSTÄNDIG (90,1 %); gegen 11:19: gemeinsam 6'303, Zugänge 0/Std., Abgänge 1'121'593/Std.
+       04.12. 14:05 MEZ  7'057 Items -> Vorgänger 11:19 (nicht 12:36): Zugänge 230'676/Std., Abgänge 118'006/Std., gemeinsam 6'898
+       04.12. 15:52 MEZ  7'107 Items -> Vorgänger 14:05: Zugänge 448'651/Std., Abgänge 134'433/Std.
+     Die künstlichen 1'239'578/22'836 von 13:05 entstehen so nicht mehr.
+   - BEFUND (Verdacht, zu messen): Auch über die 6'303 GEMEINSAMEN Items zeigt 12:36 Zugänge 0 und Abgänge 1,1 Mio./Std. -> dem Stand fehlen nicht nur
+     Items, sondern auch Angebote je Item (Teil-Scan bei AHledger). Seine eigene Zeile ist deshalb nicht verwertbar. Vorschlag: unvollständige Stände
+     auch aus Summen/Kennzahlen (eigene Scans b1, Tagesgang) auslassen – b1 nimmt sie heute noch als "nächsten Stand". Auf Wunsch baue ich das.
+   - Rest der Folge mit den neuen Regeln: Abgang÷Absatz 0,61–2,65 (keine neue Aussage zu F2; stündliche Paare abwarten).
