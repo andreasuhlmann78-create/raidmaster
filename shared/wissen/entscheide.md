@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 04.12.2026
+- 19:28 MARKT-ALLE (a): Verlauf NUR für unseren Markt (forever.pvp.horde.eu) wie bisher; alle anderen Märkte nur neueste Tabelle.
 - 19:21 AHS arbeitet über den internen Wecker; zusätzlich ein Sicherheits-Wecker (send_later stündlich), der nur eingreift, wenn die Sitzung schläft.
 - 19:20 AHS arbeitet 24/7 im Selbstlauf; der Supervisor hält die Auftragsliste gefüllt (Reihenfolge in offen-ahsentinel.txt).
 - 19:17 Nutzer misst im Spiel in allen WoW-Clients mit (Auftrag AHS-MESSEN-ALLE: ein Messbefehl am AH für Erkennung, Vollscan-Fähigkeit, vorhandene Preis-Addons).
