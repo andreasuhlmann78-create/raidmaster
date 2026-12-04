@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 04.12.2026
+- 19:20 AHS arbeitet 24/7 im Selbstlauf; der Supervisor hält die Auftragsliste gefüllt (Reihenfolge in offen-ahsentinel.txt).
 - 19:17 Nutzer misst im Spiel in allen WoW-Clients mit (Auftrag AHS-MESSEN-ALLE: ein Messbefehl am AH für Erkennung, Vollscan-Fähigkeit, vorhandene Preis-Addons).
 - 19:16 (c) JA in zwei Schritten: Blizzard-Daten (Retail-Waren je Region, Progression/MoP alle Realm-Gruppen) mit dem AHS-Zip mitliefern – ZUERST Grösse messen und klären, ob ein Addon-Zip unter den Blizzard-Bedingungen zulässig ist; mitgeliefert wird erst nach Prüfung durch den Supervisor.
 - 19:13 (b) NEIN: eigene Forever-Scans werden NICHT mit dem Addon-Download mitgeliefert.

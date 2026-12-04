@@ -1,3 +1,13 @@
+>>> DAUERLAUF 24/7 (Entscheid des Nutzers 04.12. 19:20): AHS arbeitet ab jetzt rund um die Uhr im Selbstlauf (Wecker, nach jeder Version sofort den
+  nächsten Punkt). Der Supervisor hält diese Liste gefüllt. REIHENFOLGE ab 19:20:
+  1. AHS-MESSEN-ALLE (Messbefehl, Termin 05.12., Nutzer misst) – Vorrang.
+  2. AHS-W2-AHLEDGERAPI (AHledger-Addon mitlesen, Entscheid 19:12).
+  3. MARKT-ALLE: Markt-Kennung (MarketKey/Sync/Fremd + einmalige Übernahme Forever-Daten) – erst wenn der RaidMaster-Plan da ist und die Kennung
+     abgestimmt ist; bis dahin nur Tests/Entwurf auf Prüfzweig.
+  4. W4 vorbereiten (mitgelieferte Blizzard-Tabelle lesen, 30-Tage-Grenze) – nichts ausliefern.
+  5. Offene NIEDRIG-Punkte und Fall 17.11. Vollscan-Ruckeln T458/T459 (leistung.md).
+  Ist alles erledigt oder wartet: Bericht "Liste leer/wartet auf …" ablegen und den Supervisor über berichte/ fragen – nicht untätig warten.
+
 >>> AUFTRAG AHS-MESSEN-ALLE (HOCH, Angebot des Nutzers 04.12. 19:17: "ich habe Zugriff auf alle WoW-Clients und messe im Spiel"): Für MARKT-ALLE und W1
   eine Messprüfung bauen, die der Nutzer in jedem Client am Auktionshaus mit EINEM Befehl startet (Vorschlag "/ahs messen"; nur lesen, nichts kaufen/
   einstellen; Ergebnis ins Protokoll + kurze Chat-Zeile, Bericht per /ahs diag bzw. Upload wie üblich):
