@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 04.12.2026
+- 20:25 KEINE Anfrage an den Blizzard-Entwicklersupport (Fragen F1–F4 aus W4-MESSEN). W4 bleibt bei Schritt 1 (messen); ob mitgeliefert wird, entscheidet der Nutzer nach den Messwerten mit den offenen Fragen als bekanntem Risiko.
 - 20:12 GEHIRN-PLUS sofort umsetzen: RaidMaster Cloud-Teil als nächster Punkt, AHS Anwendung + GEHIRN-30T auf Platz 2 nach dem Messbefehl.
 - 20:02 30-Tage-Erkenntnisse ins Gehirn (Auftrag AHS-GEHIRN-30T über L1–L4). Wunsch "80 % der Items genau nachvollziehen": Supervisor macht das NICHT ohne AHledger-Data-Lizenz (Archiv/Datensatz), Alternativen vorgeschlagen.
 - 19:31 "Ich will jeden Nutzen aus den Daten ziehen" -> Auftrag AHS-DATEN-NUTZEN (Plan: Nutzen je Feld/Quelle, Rangliste, dann bauen).
