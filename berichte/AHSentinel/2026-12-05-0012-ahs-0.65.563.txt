@@ -1,0 +1,25 @@
+AHSentinel 0.65.563 – AHS-WA-AHLEDGER (MITTEL, Entscheid des Nutzers 04.12. 19:31, Freigabe Watcher.lua/UI_Watcher.lua NUR dafür) – umgesetzt, zur Prüfung
+Zeit 00:12 (Europe/Zurich, 04.12./05.12.). Dauerlauf 24/7.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (Watcher.lua, UI_Watcher.lua, Fremd.lua, Locales; Sniper.lua/UI_Sniper.lua/Seller.lua UNVERÄNDERT – cmp gleich zu 562)
+  - Fremd:OurMarket(): WoW Forever, Horde, Fraktions-AH ("Alle|Horde"), Region EU – = forever.pvp.horde.eu (wie F:DB). Nur dann AHledger im Wächter.
+  - W:EvalRound: eigener Marktwert fehlt ODER neuester eigener Preis älter als 48 Std. (OWN_OLD = A.COMPACT_FULL, dieselbe Grenze wie "Angebot veraltet"
+    AHS-T14 – Begründung: ein eigener Median aus Scans, die über 2 Tage alt sind, gilt in AHS schon heute als veraltet) -> Vergleichswert F:MarketPrice
+    (Ø7, sonst Median; nur Daten bis 24 Std.; Uploader-Tabelle oder AHledgerAPI). Hürden (Schwelle, Flip-Sperre, Flip-Grenze, Budget, Mindestwert)
+    unverändert; Zähler h.fr (Wächter-Hürden-Protokoll).
+  - Solche Funde: NUR Tipp (Status "Tipp", grau): KEIN Prüf-Ziel im Sniper (Sn:AddExtraTarget nicht aufgerufen -> kein Höchstpreis aus AHledger im
+    Sniper), W:Adopt und W:Select verweigern ("Vergleich nur aus AHledger – für den Sniper zuerst selbst scannen."), Eintrag nach LIST_TIME (5 Min.) weg.
+  - Anzeige: Spalte "% Markt" mit "≈"; Tooltip der Zeile "Vergleich: AHledger Ø7 X (Stand/AHledger, vor N) – nur Tipp, nicht für den Sniper" + Nennung
+    (AHledgerAPI.CREDIT bzw. fester Text) – bei AHledgerAPI mit Momentaufnahme-Hinweis (F:ShortAge).
+  - Andere Märkte: Wächter wie bisher ohne AHledger.
+  - Sniper ohne AHledger: Sniper.lua/UI_Sniper.lua enthalten weder "Fremd" noch "AHledger" (grep 0 Treffer) und sind unverändert.
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s505_waechter_ahledger (18): unser Markt erkannt; ohne eigenen Marktwert -> Fund AHledger Ø7 100c, Status Tipp; kein Prüf-Ziel "w:2589" im Sniper;
+    Adopt verweigert (Meldung nennt AHledger), kein Sniper-Ziel; Zeile mit ≈, Tooltip "AHledger" + Nennung; eigener Marktwert + frischer eigener Preis ->
+    ohne AHledger; eigener Preis älter als 48 Std. -> AHledger; Allianz (anderer Markt) -> ohne AHledger. 12 Sprachen PASS; Gegenprobe 0.65.562 FAIL.
+  55 Szenarien Wächter/Sniper/Fremd/Schnäppchen (deDE) PASS; s271d_sniper_s6_reload_a/_b (Paar) PASS; Wächter-Sperre im Vollscan (s-Szenarien watcher) PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 764 bestanden, 0 fehlgeschlagen (Gesamt 2379 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: "## AHSentinel-0.65.563.zip: OK" (OK 56 / FEHLER 0)
+md5 Zip: 11d4798d041e5a355b0c14b13c0d6c09
+NÄCHSTE: Plan AHS-DATEN-NUTZEN (+ GEHIRN-30T-Teil schon in 561 gebaut), MARKT-ALLE (nach RaidMaster-Plan), W4 vorbereiten, s448 (NIEDRIG), Vollscan-Ruckeln.

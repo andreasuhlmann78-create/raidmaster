@@ -1,12 +1,12 @@
-# Stand 04.12.2026 23:27 · Version 0.65.562 veröffentlicht (ANN-DURCH1, zur Prüfung); 558–560 abgenommen, 561 zur Prüfung · DAUERLAUF 24/7
+# Stand 05.12.2026 00:12 · Version 0.65.563 veröffentlicht (AHS-WA-AHLEDGER, zur Prüfung); 558–561 abgenommen, 562 zur Prüfung · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- 0.65.563 AHS-WA-AHLEDGER (gebaut /tmp/claude-0/ahs563: Watcher.lua/UI_Watcher.lua/Fremd:OurMarket, Test s505 im Scratchpad) – Tests, FULL.
+- Plan AHS-DATEN-NUTZEN (Entwurf /tmp/claude-0/rel/plan_daten_nutzen.txt; Zahlen aus pc0612 mit daten_zaehlen.lua).
 
-## Nächste Schritte (Reihenfolge DAUERLAUF, Stand 20:12)
-2. 563 AHS-WA-AHLEDGER testen/veröffentlichen (Freigabe Watcher.lua/UI_Watcher.lua nur dafür).
-3. Plan AHS-DATEN-NUTZEN + GEHIRN-30T (Entwurf /tmp/claude-0/rel/plan_daten_nutzen.txt, Zahlen aus pc0612 mit daten_zaehlen.lua) ablegen.
-4. MARKT-ALLE (nach RaidMaster-Plan/Kennung), W4 vorbereiten, NIEDRIG + Vollscan-Ruckeln T458/T459.
+## Nächste Schritte (Reihenfolge DAUERLAUF)
+1. Plan AHS-DATEN-NUTZEN + GEHIRN-30T-Teil (Entwurf /tmp/claude-0/rel/plan_daten_nutzen.txt, Zahlen aus pc0612 mit daten_zaehlen.lua) ablegen.
+2. MARKT-ALLE (nach RaidMaster-Plan/Kennung), W4 vorbereiten (mitgelieferte Tabelle lesen, 30 Tage), NIEDRIG: s448, Vollscan-Ruckeln T458/T459.
+3. GEHIRN Stufe 2 (Prior für Anzeige), sobald RaidMaster die erste Parameterdatei liefert.
 
 ## Offen beim Nutzer
 - Messung 05.12. mit /ahs messen (Anleitung im Bericht 558). B2.
@@ -16,7 +16,7 @@
   (intern sleep 900 + Sicherheits-Wecker send_later 60 Min.) · 19:31 AHledger im Wächter (nur unser Markt), nie Sniper · 20:02 GEHIRN-30T · 20:12 GEHIRN-PLUS sofort.
 
 ## Wichtig zu wissen
-- Sicherheits-Wecker: 20:27/21:28/22:29 gefeuert (nicht eingreifen nötig), nächster 23:30.
+- Sicherheits-Wecker: 20:27/21:28/22:29 gefeuert (nicht eingreifen nötig), 23:30 gefeuert, nächster 00:31.
 - pub.sh: git stash/pop nimmt uncommittete Test-Änderungen in den Release-Commit -> Tests vorher auf ahs-tests-vorab committen.
 - Während FULL scenarios_new.lua nicht ändern; keine Lua-Läufe.
 - Vor dem FULL betroffene Prüfungen in scenarios_*.lua UND TestRoutine.lua suchen.
