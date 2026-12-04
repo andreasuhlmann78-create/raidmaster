@@ -1,0 +1,35 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 04:57
+Thema: Abnahme-Unterlagen Uploader 2.3.37 (UP-FREMD-ZENTRAL) – vervollständigt mit dem Feldbeleg des Supervisors 05:00. Umgesetzt, zur Prüfung.
+
+1. Prüfstand (unverändert seit 03.12.)
+   - Zweig pruefung/uploader-2.3.37, Commit 9180d52309d700e40529ea23367f34cd3e062b94 (= ref im Job-Repo-Workflow).
+   - download/RaidMasterUploader.zip md5 6ec362a59623139f3fd16a11c3b88b8e (auf dem Zweig).
+   - Tests auf dem Zweig 04.12. 04:57 neu gelaufen: 299 bestanden, 27 Untertests (python3 -m pytest -q RaidMasterUploader/tests).
+   - Änderung gegen den Abzweig von main: nur RaidMasterUploader/ (10 Dateien) und download/RaidMasterUploader.zip. main hat seit dem Abzweig
+     nichts unter RaidMasterUploader/ oder an der Uploader-Zip geändert -> Rebase ohne Konflikt zu erwarten (Verdacht bis zum Rebase).
+   - zentral/ (zentral.py, ahledger.yml) ist NICHT in der Zip.
+
+2. Feldbeleg (Supervisor 04.12. 05:00, Testlauf #1 von Hand 04:53)
+   - Lauf grün, 24 s, Zeile "AHledger zentral: Ergebnis ok; Status ok; Items 7125; Weg system".
+   - Zweig "ahledger" im Daten-Repo: geholt 04.12. 04:53, von = zentral, Stand AHledger 03:32, ohne Vorgänger-Commits.
+   - Protokoll ohne Schlüssel (grep github_pat/ghp_/token= = 0). Geheimnis DATEN_TOKEN fein eingeschränkt (nur Daten-Repo, nur Contents).
+   - Weg "system" = normaler Namensdienst (kein DoH nötig in GitHub Actions).
+   - 1 Abruf bei AHledger (der Testlauf). Diese Sitzung hat für die Unterlagen KEINEN eigenen Abruf gemacht.
+
+3. Regel "≤ 1 Abruf/Std. für alle zusammen" – Uploader holen bei zentraler Tabelle NICHT zusätzlich
+   - fremd.py: ZENTRAL = "zentral", ZENTRAL_MAX = 7200; ist fremd.json "von" = zentral, gilt die Tabelle für Uploader bis 2 Std. (statt 1 Std.),
+     erst danach Reserve-Abruf nach den Regeln von 2.3.35 (Sperre, spread, höchstens 1×/Std.).
+   - Tests: test_uploader_nimmt_zentrale_ohne_abruf (Uploader übernimmt zentrale Tabelle, 0 Abrufe, Zeile "zentrale Tabelle (Stand …) übernommen");
+     test_zentral_nach_reserve_kein_doppelabruf (hat ein Reserve-Uploader in der Stunde geholt, holt der zentrale Lauf nicht noch einmal).
+   - Feld (Verdacht, zu messen nach dem Einschalten des Zeitplans): Uploader-Fenster zeigt "Fremdpreise: zentrale Tabelle (Stand …) übernommen";
+     ahledger/fremd.json "von" bleibt "zentral", abruf-Zähler steigt 1×/Std.
+
+4. Nach der Abnahme (wie vereinbart)
+   - Ich: Zweig auf main rebasen, Diff prüfen (nur Uploader), Tests, git merge --ff-only, push main, Zweig nachziehen, Bericht mit md5 der Zip auf main.
+   - Supervisor im Job-Repo: ref = fester Commit von main, Zeitplan "17 * * * *" einschalten.
+
+5. Hinweise für den späteren Bau (zur Kenntnis genommen)
+   - Feldreihenfolge: Im Code nur Positionen (Feld 2 = median, Feld 3 = minBuyout). Plan AUSWERTUNG1 v2 Z. 20 war in der Aufzählung falsch; der Test
+     wird mit einer echten Tabellenzeile gegen fremd.parse_table geprüft (Leinenstoff-Beleg: Feld 2 = 224, Feld 3 = 46).
+   - Plausibilität: je Item minBuyout/med7 > 10 oder < 0,1 -> "unplausibel", nicht in Kennzahlen, Anzahl je Lauf im Bericht (Beispiel Item 13758).
+   - Bau VERLAUF / AUSWERTUNG1 / GEHIRN-PLUS (Cloud-Teil) erst nach Abnahme 2.3.37.

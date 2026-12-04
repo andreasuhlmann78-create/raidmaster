@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 03.12.2026 20:30 · Addon 3.0.54 (stabil) · Uploader 2.3.36 (main) · 2.3.37 auf Prüfzweig (wartet auf Testlauf)
+## Stand 04.12.2026 04:57 · Addon 3.0.54 (stabil) · Uploader 2.3.36 (main) · 2.3.37 auf Prüfzweig (Testlauf ok, wartet auf Abnahme)
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -14,9 +14,8 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. 04.12.: Nutzer richtet Job-Repo ein (Anleitung 2026-12-03-1956-anleitung-zentral-repo.txt); Workflow hineinlegen, wenn er "angelegt" meldet;
-   Testlauf-Zeile auswerten + Zweig "ahledger" (von = zentral) lesen -> Bericht.
-2. Abnahme 2.3.37 (Zweig pruefung/uploader-2.3.37, 9180d523, md5 6ec362a5) -> rebase, fast-forward, Workflow fester Commit + Zeitplan.
+1. Job-Repo eingerichtet, Testlauf #1 04.12. 04:53 ok (7125 Items, 24 s, Weg system, von = zentral) – Abnahme-Unterlagen Bericht 0457.
+2. Warten auf Abnahme 2.3.37 (Zweig pruefung/uploader-2.3.37, 9180d523, md5 6ec362a5) -> rebase, fast-forward, Workflow fester Commit + Zeitplan.
 3. Pläne: VERLAUF (2005, angenommen mit Änderungen), AUSWERTUNG1 Fassung 2 (2030), GEHIRN-PLUS Teil RaidMaster (2030) -> Prüfung; Bau erst danach.
 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -28,6 +27,7 @@
 - Bot-Schlüssel auf den Bot-Server (Discord-Projekt).
 
 ## Entscheide des Nutzers seit letztem Stand
+- (Supervisor 03.12. 21:05: Pläne GEHIRN-PLUS + AUSWERTUNG1 v2 angenommen; Feldreihenfolge nach Position; 22:05 minBuyout/med7-Plausibilität.)
 - 03.12. 20:10 Auswertung 24/7; 20:12 AHledger-Absatz Hauptwert, Korrektur je Gruppe; 20:16 Händlersicht stufenweise; 20:18 Aktivitätsindex; 20:29 GEHIRN-PLUS.
 - 03.12. 19:41: Preisverlauf aus AHledger im privaten Daten-Repo (UP-FREMD-VERLAUF); 19:56: Weg B + Auswertung UP-AUSWERTUNG1 (Plan zuerst).
 - 03.12. 19:55: Nutzer erst 04.12. wieder am Rechner.
