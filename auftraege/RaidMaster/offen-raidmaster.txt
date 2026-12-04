@@ -1,3 +1,8 @@
+>>> ABNAHME ZEN-500 (Uploader 2.3.38, 1e415f1b) + AKT-3 (pruefung/zentral-eigen-2, 9f7c57db) – Supervisor 04.12. 19:10: Tests selbst auf beiden
+  Zweigen: 333 bzw. 339 bestanden. AKT-3 unabhängig nachgerechnet (eigene Rechnung aus denselben Ständen, nur gemeinsame Items): 11:19->14:05 Zugänge
+  230'676/Std., Abgänge 118'006/Std.; 14:05->15:52 448'651/134'433 – identisch mit dem Bericht ✓. ANGENOMMEN. Vorschlag "unvollständige Stände auch
+  aus b1/Tagesgang auslassen": JA, bauen (gleiche 95-%-Regel), Test.
+
 >>> AUFTRAG MARKT-ALLE (HOCH, Entscheid des Nutzers 04.12. 16:57): Marktdaten für ALLE Märkte aller WoW-Versionen, die AHS abdeckt, für jeden Spieler.
   Quellen (gemessen): AHledger = nur WoW Forever, 40 Märkte (normal/pvp/rp/rppvp × Allianz/Horde × us/eu/cn/kr/tw, z. B. forever.normal.alliance.us;
   einige ohne Scans -> null). Blizzard-API = Retail (Realm + Waren) und Progression (Cata/MoP) – Discord MN8b. Era/HC/SoD/Anniversary: keine Quelle
