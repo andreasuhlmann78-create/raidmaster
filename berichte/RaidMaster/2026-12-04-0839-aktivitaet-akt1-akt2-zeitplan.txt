@@ -1,0 +1,36 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 08:39
+Thema: Befunde AKT-1/AKT-2 (Prüfung 07:25) behoben – neuer Prüfzweig pruefung/zentral-aktivitaet-2, Commit be95bd10031253fc250374158d06acfbb8a68522
+(baut auf main 81afaf6b; ersetzt pruefung/zentral-aktivitaet-1). Dazu Rückmeldung Zeitplan (07:30). Umgesetzt, zur Prüfung.
+
+1. AKT-1 (HOCH) – Auswertung stoppt das Sichern nie
+   - verlauf.ablegen: _aktivitaet() in try/except. Bei Fehler: aktivitaet.json bleibt wie sie war (alte Datei wieder in den Baum; gab es keine,
+     wird keine angelegt), Meldung "Aktivität: Fehler (<Art>: <Text>) – Stand trotzdem gesichert.", Stand + Index werden normal geschrieben.
+   - Tests: test_akt1_fehler_in_der_auswertung_stand_trotzdem_gesichert (Fehler in aktivitaet.zeile -> Stundendatei im Zweig, aktivitaet.json
+     unverändert, Meldung), test_akt1_ohne_alte_datei_bleibt_ohne.
+2. AKT-2 (MITTEL) – Stände ohne Zeile werden nachgerechnet
+   - Nach dem Rechnen des neuen Stands (+ Nachfolger): jeder Stand im Index ohne Zeile, dessen Stundendatei noch im Baum liegt, bekommt seine Zeile
+     gegen den Vorgänger (Vorgänger ohne Datei -> Zeile ohne Zu-/Abgänge). Meldung "Aktivität: <n> Stand/Stände ohne Zeile nachgerechnet."
+     Stände verdichteter Tage (keine Stundendatei) bleiben ohne Zeile, ohne Lesekosten.
+   - Beim ersten Lauf mit diesem Stand: die 8 vorhandenen Stände -> 8 Zeilen (Erwartung, Verdacht bis zum Lauf: 7 Zeilen mit Zu-/Abgängen + der erste ohne),
+     ~8 × 70 KB lesen. Danach nichts mehr nachzurechnen (Test: Meldung nur einmal).
+   - Test: test_akt2_alte_staende_ohne_zeile_nachgerechnet (Zahlen von Hand: 10->7, 4->9, -, 0->3 = Zugang 8 / Abgang 3; danach 7->1 = Abgang 6).
+3. Tests gesamt 328 bestanden (vorher 325). Zip unverändert (md5 6ec362a5), nur zentral/ und Tests.
+4. F2: Berichtigung 07:25 zur Kenntnis genommen – Bewertung erst mit stündlichen Paaren.
+
+5. Zeitplan läuft nicht (Frage 07:30) – mögliche Ursachen, alle Verdacht, zu prüfen in dieser Reihenfolge:
+   a) Einrückung nach dem Entfernen der "#": in der Vorlage steht "  # schedule:" und "  #   - cron:". Richtig ist
+        on:
+          workflow_dispatch: {}
+          schedule:
+            - cron: "17 * * * *"
+      Steht "schedule:" auf anderer Tiefe als "workflow_dispatch:" oder fehlt das "-" vor cron, nimmt GitHub die Datei an (Run workflow geht weiter),
+      kennt aber keinen Zeitplan. Prüfbar: REST GET /repos/<job-repo>/contents/.github/workflows/ahledger.yml und die "on:"-Zeilen lesen.
+   b) Zeitpläne gelten NUR für die Workflow-Datei auf dem STANDARD-Zweig des Job-Repos. Wurde per Web auf einem anderen Zweig committet
+      (Vorschlag "create a new branch"), läuft nichts. Prüfbar: Zweig des Web-Commits = Standardzweig (Settings -> General).
+   c) GitHub übernimmt neue/geänderte Zeitpläne oft erst nach einiger Zeit; zudem werden geplante Läufe bei Last verspätet oder ausgelassen
+      (GitHub-Doku: "schedule event can be delayed during periods of high loads"). Ein Lauf von Hand ändert daran nichts.
+   d) Wenig wahrscheinlich: Actions im Konto/Repo nur für "workflow_dispatch" erlaubt gibt es nicht; Kontingent (Free, privat 2'000 Min.) ist
+      bei wenigen Läufen nicht erschöpft – dann würden auch Läufe von Hand scheitern.
+   Prüfbar für alle: REST GET /repos/<job-repo>/actions/runs?event=schedule -> 0 Einträge = nie geplant gestartet.
+   Überbrückung von Hand bis dahin: einverstanden; jeder Lauf sichert auch Reserve-Stände der Uploader, also geht kein Stand verloren,
+   den irgendwer geholt hat.
