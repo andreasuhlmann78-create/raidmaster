@@ -1,12 +1,14 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 04.12.2026 04:57 · Addon 3.0.54 (stabil) · Uploader 2.3.36 (main) · 2.3.37 auf Prüfzweig (Testlauf ok, wartet auf Abnahme)
+## Stand 04.12.2026 06:45 · Addon 3.0.54 (stabil) · Uploader 2.3.37 (main 03f08be9, md5 6ec362a5) · VERLAUF auf Prüfzweig
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
 - AHledger-Feldreihenfolge an der Doku belegt; echter Lauf vom verbundenen Rechner: 7'044 Items, 310 KB, 304 mit ETag geht.
 - UP-FREMD1-C: Uploader 2.3.32 angenommen 05:25, rebased + fast-forward auf main (b6155cc4), Zip md5 65ef03d4. Frist weg,
   8 Spalten, User-Agent mit App-Name. Berichte 0504 und 0530.
+- Uploader 2.3.37 (zentraler Abruf) angenommen 05:10, fast-forward main 03f08be9. Zeitplan Job-Repo 17 * * * * (Supervisor).
+- UP-FREMD-VERLAUF gebaut: Prüfzweig pruefung/zentral-verlauf-1 d0b5fc68 (nur zentral/, Zip unverändert), Bericht 0645-fremd-verlauf.
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 - Offizier B läuft mit Uploader 2.3.30 (Supervisor 28.11. 20:15).
 
@@ -14,10 +16,10 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Job-Repo eingerichtet, Testlauf #1 04.12. 04:53 ok (7125 Items, 24 s, Weg system, von = zentral) – Abnahme-Unterlagen Bericht 0457.
-2. Warten auf Abnahme 2.3.37 (Zweig pruefung/uploader-2.3.37, 9180d523, md5 6ec362a5) -> rebase, fast-forward, Workflow fester Commit + Zeitplan.
-3. Pläne: VERLAUF (2005, angenommen mit Änderungen), AUSWERTUNG1 Fassung 2 (2030), GEHIRN-PLUS Teil RaidMaster (2030) -> Prüfung; Bau erst danach.
-4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+1. Abnahme VERLAUF -> rebase, fast-forward main, Bericht mit Commit; Supervisor setzt ref im Job-Repo.
+2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
+3. Bau AUSWERTUNG1 (Zu-/Abgänge je Stunde und Item aus aufeinanderfolgenden Ständen, Plausibilität minBuyout/med7, Felder nach Position).
+4. GEHIRN-PLUS Cloud-Teil nach AUSWERTUNG1. 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
@@ -27,6 +29,7 @@
 - Bot-Schlüssel auf den Bot-Server (Discord-Projekt).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 04.12. 06:30: "bitte anfangen mit Datenauswertung" -> VERLAUF zuerst (Supervisor 06:40). Konto bleibt GitHub Free (Supervisor-Einträge).
 - (Supervisor 03.12. 21:05: Pläne GEHIRN-PLUS + AUSWERTUNG1 v2 angenommen; Feldreihenfolge nach Position; 22:05 minBuyout/med7-Plausibilität.)
 - 03.12. 20:10 Auswertung 24/7; 20:12 AHledger-Absatz Hauptwert, Korrektur je Gruppe; 20:16 Händlersicht stufenweise; 20:18 Aktivitätsindex; 20:29 GEHIRN-PLUS.
 - 03.12. 19:41: Preisverlauf aus AHledger im privaten Daten-Repo (UP-FREMD-VERLAUF); 19:56: Weg B + Auswertung UP-AUSWERTUNG1 (Plan zuerst).

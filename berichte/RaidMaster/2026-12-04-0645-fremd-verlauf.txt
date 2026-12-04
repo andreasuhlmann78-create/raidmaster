@@ -1,0 +1,40 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 06:45
+Thema: UP-FREMD-VERLAUF gebaut (Vorrang laut Hinweis 06:40) – Prüfzweig pruefung/zentral-verlauf-1, Commit d0b5fc689e8fc32f7b2af89670bd220c7b47beb5.
+Umgesetzt, zur Prüfung. Nur zentral/ (nicht in der Uploader-Zip, Zip unverändert md5 6ec362a5, keine neue Uploader-Version).
+
+1. Was gebaut ist (Plan 2005 Teil A + Fassung 2 Abschnitt 0, Hinweis 06:40)
+   - zentral/verlauf.py, aufgerufen von zentral.run VOR und NACH dem Abruf-Schritt: liest den Stand im Zweig "ahledger" (egal ob von zentral oder
+     einem Uploader) und legt ihn im Zweig "verlauf" ab. KEIN Abruf bei AHledger (Test zählt). "vorher" sichert einen Reserve-Stand eines Uploaders,
+     bevor der eigene Abruf ihn ersetzt.
+   - Je AHledger-Stand EINE Datei verlauf/<JJJJ-MM-TT>/<HHMM>.csv.gz (UTC-Zeit aus dem Tabellenkopf). Abweichung vom Plan: <HHMM> statt <HH>, weil
+     "jeder neue Stand = 1 Datei" (06:40) – zwei Stände in einer Stunde überschreiben sich so nicht. Gleicher Stand (304/"aktuell") -> nichts geschrieben.
+   - Kopf "GSVERLAUF1|<Stand>|<Zeilen>|id:minBuyout:median:menge:absatzx10|von=<von>". Felder nach POSITION aus fremd.parse_table
+     (Hinweis Feldreihenfolge 21:05). Leeres Feld bleibt leer (unbekannt, nicht 0).
+   - verlauf/index.json: alle Stände [Zeit, von, geholt, Items], ausgefallene Stunden (UTC-Stunden ohne Stand zwischen erstem und neuestem) + Zahl.
+   - Nach 30 Tagen: Stundendateien eines Tages -> verlauf-tage/<Tag>.csv.gz (Median/Min/Max minBuyout, Median/Q25/Q75 median, letzte Menge,
+     Mittel absatz×10, Zahl Stände), Stundendateien danach aus dem Baum. Median bei gerader Zahl: halbe aufgerundet; Quantile nächster Rang.
+   - Zweig "verlauf": ein Commit ohne Vorgänger je neuem Stand, nur Unterschiede an GitHub (base_tree). Protokoll: nur Zeiten/Zahlen, z. B.
+     "Verlauf: Stand 04.12. 05:10 UTC gesichert (von zentral, Items 7051); Stände n, ausgefallene Stunden m, Grösse x MB".
+   - Fehler im Verlauf stoppen den Abruf nicht; der Lauf endet dann mit Code 1 (roter Lauf im Job-Repo = sichtbar).
+   - Nicht gebaut (bewusst): Verdichtung auf Wochenwerte über 150 MB – nur Meldung im Protokoll; laut Rechnung (80 MB/Jahr) frühestens nach > 1 Jahr nötig.
+
+2. Belege
+   - Tests: test_verlauf.py 15 neu; alle Uploader-Tests 314 bestanden (vorher 299).
+   - Echte Tabelle (Zweig "ahledger", nur gelesen, Stand 06:10 MEZ, 7'051 Items): Stundendatei 67'382 Byte gz (162'026 roh) – passt zur Plan-Schätzung 68 KB.
+     Item 2589 Tabelle "2589:98:44:34731:…:273193" -> Verlauf "2589:44:98:34731:273193" (minBuyout 44 = Feld 3, median 98 = Feld 2). Zurückgelesen gleich.
+   - Test mit echter Zeile (Leinenstoff-Beleg Feld 2 = 224, Feld 3 = 46) + Gegenprobe (vertauschte Felder fallen auf).
+   - Tageswerte von Hand nachgerechnet (Test test_tageswerte_nachgerechnet, Rechnung im Test als Kommentar); Verdichtung an 4 Tagen mit Frist 2 Tage.
+
+3. Auflage Zeitplan "17,47" (Test mit Uhr, 72 Std., zufällige GitHub-Verspätung 0–25 Min., Verdacht: echte Verteilung unbekannt)
+   - Zwei Läufe je Stunde + 2 Uploader: NIE zwei Abrufe in < 1 Std. (kleinster Abstand 60 Min., 3 Zufallsfolgen). Test test_zwei_laeufe_je_stunde_nie_zwei_abrufe.
+   - Gemessene Lücken im Nachbau (Stand = Abrufzeit): 17,47: 11–14 von 72 Std.; nur 17: 22–25 (ohne Uploader), 13–20 (mit Reserve-Uploadern).
+     Grund: Sperre "genau 1 Std." lässt die Abrufzeit wandern, bis eine Stunde übersprungen wird – auch mit 2 Läufen.
+   - VORBEHALT (Verdacht, zu messen): Im Feld zählt die STANDZEIT von AHledger, nicht unsere Abrufzeit (Beispiel: geholt 05:53 MEZ, Stand 04:32).
+     Wenn AHledger stündlich einen Stand macht, fehlt eine Stunde nur, wenn zwischen zwei AHledger-Ständen kein Abruf lag. Ob 1 Lauf/Std. reicht, zeigt
+     index.json ("luecken_zahl") nach 1–2 Tagen echter Läufe. Erst dann über 55-Min.-Sperre oder 17,47 entscheiden.
+
+4. Einsatz nach Annahme
+   - Ich: Prüfzweig rebase + fast-forward main, Bericht mit Commit. Supervisor: im Job-Repo ref = dieser Commit; Workflow-Datei bleibt gleich
+     (sparse-checkout RaidMasterUploader enthält zentral/verlauf.py; DATEN_TOKEN darf Contents schreiben – legt Zweig "verlauf" selbst an).
+   - Die 7 Stände, die der Supervisor lokal gesichert hat, kann ich auf Wunsch einmalig nach demselben Format einspielen (Werkzeug wäre klein:
+     Tabelle -> verlauf.stunden_datei). Nur auf Auftrag.
