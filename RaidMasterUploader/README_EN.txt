@@ -21,6 +21,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    name service (DNS over HTTPS) – only for AHledger, certificate is verified.
    From 2.3.37 GitHub fetches the table hourly in one place; uploaders take it over and only fetch themselves if it is older
    than 2 hours.
+   From 2.3.38 the uploader retries "create commit" and "set branch" in the data repo up to 2 times (pauses 5 and 15 s) on GitHub
+   errors (500/502/503/504) – a table that was just fetched is no longer lost.
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

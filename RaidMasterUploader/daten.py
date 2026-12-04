@@ -405,9 +405,14 @@ def github_detail(raw: bytes, token: str = "") -> str:
 class GitHubAPI:
     """Nur die paar Aufrufe, die die Lieferung braucht. Der Token steht nie in einer Meldung."""
 
+    RETRY_5XX = (5, 15)                      # ZEN-500 (2.3.38): Pausen (Sek.) vor dem 2. und 3. Versuch von Stand/Zweig bei 500/502/503/504
+    CODES_5XX = (500, 502, 503, 504)
+
     def __init__(self, repo: str, token: str, timeout: int = 180):
         self.repo, self._token, self.timeout = repo, token, timeout
         self._ctx = None
+        self.sleep = time.sleep
+        self.wiederholt = 0                  # Zahl der Wiederholungen nach 5xx (für Meldungen/Tests)
         self.tree_of: dict[str, str] = {}      # UP-422-GROSS: Commit -> Baum (für base_tree)
 
     def _req(self, method: str, path: str, body: dict | None = None, ok404: bool = False):
@@ -503,12 +508,27 @@ class GitHubAPI:
             body = {"tree": [{"path": p, "mode": "100644", "type": "blob", "sha": s} for p, s in sorted(entries.items())]}
         return str((self._req("POST", f"/repos/{self.repo}/git/trees", body) or {}).get("sha") or "")
 
+    def _req_5xx(self, method: str, path: str, body: dict):
+        """ZEN-500 (2.3.38): Stand anlegen / Zweig setzen bei 500/502/503/504 bis zu 2× mit Pause wiederholen (wie UP-502-BAUM).
+        Beides ist ohne Schaden wiederholbar: ein doppelt angelegter Stand bleibt unbenutzt liegen, "Zweig setzen" mit force ist idempotent."""
+        pausen = (0,) + tuple(self.RETRY_5XX)
+        for k, pause in enumerate(pausen):
+            if pause:
+                self.sleep(pause)
+                self.wiederholt += 1
+            try:
+                return self._req(method, path, body)
+            except GitHubError as e:
+                if e.code not in self.CODES_5XX or k == len(pausen) - 1:
+                    raise
+        return None                          # nie erreicht
+
     def commit(self, message: str, tree: str) -> str:
-        res = self._req("POST", f"/repos/{self.repo}/git/commits", {"message": message, "tree": tree, "parents": []})
+        res = self._req_5xx("POST", f"/repos/{self.repo}/git/commits", {"message": message, "tree": tree, "parents": []})
         return str((res or {}).get("sha") or "")
 
     def set_ref(self, branch: str, sha: str):
-        self._req("PATCH", f"/repos/{self.repo}/git/refs/heads/{branch}", {"sha": sha, "force": True})
+        self._req_5xx("PATCH", f"/repos/{self.repo}/git/refs/heads/{branch}", {"sha": sha, "force": True})
 
     def create_ref(self, branch: str, sha: str) -> bool:
         """UP-ALT: Zweig neu anlegen. False, wenn es ihn schon gibt (ein anderer Rechner war schneller)."""
