@@ -1,3 +1,9 @@
+>>> ABNAHME 0.65.558 (AHS-MESSEN-ALLE, /ahs messen) – Supervisor 04.12. 20:35: md5 59cb35bb… = Bericht. SN-Dateien cmp gleich zu 557. Diff = Bericht
+  (Messen.lua neu, Diag, Locales, toc). Messen.lua durchsucht: kein Kauf/Einstellen/Post/Abbruch, KEIN Zugriff auf Daten fremder Addons (nur
+  IsAddOnLoaded/Version) ✓; Scan nur über die vorhandenen Wege (VS:Start / A:StartFullScan), alte Clients respektieren die Scan-Pause ✓.
+  Tests selbst: 558 s501 24/24 (neu) + 24/24 (SIM_LEGACY altes AH), s501b 14/14; Gegenprobe 557 FAIL ✓. ANGENOMMEN – freigegeben für die Messung des
+  Nutzers am 05.12. Hinweis an den Nutzer: alte Clients (Era/Anniversary) Komplett-Scan kann laut Wiki bei schwacher Leitung trennen – gute Verbindung.
+
 >>> VORRANG (Entscheid des Nutzers 04.12. 20:12 "sofort umsetzen"): GEHIRN-PLUS AHS-Teil + AHS-GEHIRN-30T rücken auf Platz 2 der Reihenfolge DAUERLAUF
   (nach dem Messbefehl AHS-MESSEN-ALLE für morgen). Danach AHS-W2-AHLEDGERAPI, AHS-WA-AHLEDGER, AHS-DATEN-NUTZEN, MARKT-ALLE, W4.
 
