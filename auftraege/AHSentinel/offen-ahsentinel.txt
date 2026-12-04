@@ -10286,3 +10286,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B6-Befund (Flip-Zeilen ohne "AHledger" + Alter) – richtig gefunden, 0.65.544 wie geplant.
   B8 – ANGENOMMEN mit deinen Grenzen: Ansicht "unter Ø30" NUR im Expertenmodus, Zeile "jetzt −X % zu Ø30 (AHledger, vor N)", Aktion nur "Details"
   (kein Kaufen, kein Sniper-Ziel), nur mit eigenem Preis ≤ 6 Std. (eigener Scan bleibt Hauptquelle). Test: kein Weg in Kauf/Sniper (Zugriffe = 0).
+>>> MT-Prüfung 04.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:39) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-04-0543-markt-tabellen.txt. Tests 20/20, 22/22, 6/6; neue Fassung lädt (lupa), 11 234 Bytes,
+    keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 49 Zellen (79), p 0..1, n >= 30 – ok. Fallzahlen weiter unter 16.11. (dieselben 7 Zellen wie 03.12.):
+    Entzaubern 2:4:a 1279 -> 825, 2:1:a 750 -> 597; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9, bis 0.8 425 -> 293; Verkauf de:1 11 -> 2, de:5 34 -> 21.
+    Gegen 03.12. keine fallende Fallzahl (Verkauf misc:1 47 -> 48, misc:5 42 -> 43, consum:5 27 -> 28; Entzaubern und Kaufen gleich). 35 Dateien, alle 4 Rechner,
+    keine Datei von gestern fehlt (neu: tage/03.12. Laptop und JD5SLR5, gepackt).
+    BEFUND MT-04a (Speicher, Fortsetzung MT-03b): ohne Auslagerung nach 26 s vom System beendet (rc 137, OOM, Prozess 6,1 GB, 8 GB, kein Swap).
+      Mit 12-GB-Auslagerungsdatei: 35 Dateien rc 0 in 107 s (gestern 33 in 92 s). Werkzeug sollte Stände einzeln lesen und freigeben.
+    KERN-ABGLEICH 04.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (Laptop, JD5SLR5, M6UO3AL – je Konto der neueste Stand) – kein Befund.
