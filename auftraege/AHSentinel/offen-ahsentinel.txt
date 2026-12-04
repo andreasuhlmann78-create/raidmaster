@@ -1,3 +1,16 @@
+>>> AUFTRAG AHS-MESSEN-ALLE (HOCH, Angebot des Nutzers 04.12. 19:17: "ich habe Zugriff auf alle WoW-Clients und messe im Spiel"): Für MARKT-ALLE und W1
+  eine Messprüfung bauen, die der Nutzer in jedem Client am Auktionshaus mit EINEM Befehl startet (Vorschlag "/ahs messen"; nur lesen, nichts kaufen/
+  einstellen; Ergebnis ins Protokoll + kurze Chat-Zeile, Bericht per /ahs diag bzw. Upload wie üblich):
+  M1 Erkennung: Interface/Projekt/flavor, GetRealmName/GetNormalizedRealmName, GetCurrentRegion, Fraktion/neutral, Regelsatz-Hinweise (welche APIs es
+     je Version gibt: z. B. C_GameRules, IsOnTournamentRealm, Hardcore/SoD/Anniversary-Kennzeichen) -> daraus die Markt-Kennung, die AHS bilden würde.
+  M2 Vollscan-Fähigkeit: welcher Weg (ReplicateItems / QueryAuctionItems getAll / nur Seiten), erlaubt jetzt?, Anzahl Auktionen/Items, Dauer bis Daten,
+     Rechenzeit, längstes Bild (leistung.md), Speicher vorher/nachher; Sperrzeit nur messen, wenn der Nutzer es nach 15/20 Min. nochmals startet.
+     Retail: liefert ReplicateItems auch Waren (commodities) oder nur Ausrüstung?
+  M3 Vorhandene Preis-Addons: nur "geladen ja/nein + Version" für AHledger, Auctionator, TSM, Auctioneer (keine Daten lesen).
+  Versionen, die der Nutzer messen kann (eu/us laut MN8b): Forever 1.60, Era/HC/SoD 1.15, Anniversary 2.5.x, MoP 5.5, Retail 12.x. Wrath 3.4.5/Cata 4.4
+  haben keine eu/us-Realms mehr, Titan nur cn -> nicht messbar, im Bericht so führen. Tests im Nachbau je Version (Stubs), Gegenprobe.
+  Danach dem Nutzer eine kurze Anleitung (welcher Client, wo stehen, Befehl, was zurückmelden) im Bericht.
+
 >>> ENTSCHEID 04.12. 19:16 (Nutzer) MARKT-OHNE-UPLOADER (c): JA in zwei Schritten. Schritt 1 (Messen/Bedingungen) bei Discord. AHS bitte nur vorbereiten:
   wie eine mitgelieferte Tabelle (Datei im Zip, je Markt-Kennung) gelesen wird, "Stand <Datum> · Quelle Blizzard", nach 30 Tagen ausblenden (auch alte
   Versionen: Datum in der Datei), eigener Scan hat Vorrang. Noch NICHTS ausliefern.
