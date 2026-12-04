@@ -8,6 +8,7 @@ Regeln:
   * Je Lauf höchstens MAX_JE_LAUF neue Scan-Dateien (Prüfwert noch nicht gesehen) – begrenzt Lesemenge und Minuten (eine Datei ~3–7 MB gz).
     Gleiche Scan-Zeit aus mehreren Dateien (Konten/Rechner) zählt einmal.
   * Vergleich nur mit einem Verlauf-Stand, der höchstens ABSTAND_MAX vom Scan entfernt ist (Plan: Abstand ≤ 2 Std.); sonst Zeile mit Grund.
+    Unvollständige Stände (index.json "unvollstaendig", < 95 % der Items des Vorgängers – AKT-3) werden NIE genommen (Supervisor 04.12. 19:10).
   * b1 je Item = eigener price ÷ AHledger minBuyout (Stundendatei Feld minBuyout = Tabellenfeld 3). Ausgelassen: unbestätigte eigene Preise (u),
     unplausible Items des Stands (minBuyout ÷ med7 > 10 oder < 0,1; fehlt die Liste für den Stand -> Kennzeichen plausibel_geprueft = false).
   * Ausgabe nur Zahlen und Item-IDs: Median-Verhältnis (nächster Rang), Anteil innerhalb ±10 %/±25 %, Anteil Faktor > 2 (r > 2 oder r < 0,5),
@@ -107,8 +108,9 @@ class Eigen:
         neu = sorted(aktuell - set(doc["gesehen"]))
         if not neu:
             return "nichts"
-        staende = sorted({int(x[0]) for x in json.loads(self.api.blob_text(vfiles[verlauf.INDEX]).decode("utf-8"))["staende"]}) \
-            if vfiles.get(verlauf.INDEX) else []
+        idx = json.loads(self.api.blob_text(vfiles[verlauf.INDEX]).decode("utf-8")) if vfiles.get(verlauf.INDEX) else {}
+        unvollstaendig = {int(x) for x in idx.get("unvollstaendig") or []}           # AKT-3 (Abnahme 19:10): nie gegen Teil-Stände vergleichen
+        staende = sorted({int(x[0]) for x in idx.get("staende") or []} - unvollstaendig)
         unpl_doc = {}
         if vfiles.get(aktivitaet.UNPLAUSIBEL):
             unpl_doc = json.loads(self.api.blob_text(vfiles[aktivitaet.UNPLAUSIBEL]).decode("utf-8")).get("staende", {})

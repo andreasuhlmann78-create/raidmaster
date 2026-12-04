@@ -118,6 +118,25 @@ class ImJob(unittest.TestCase):
         self.assertEqual(len(d["gesehen"]), 1)
         self.assertEqual(len(d["zeilen"]), 2)
 
+    def test_unvollstaendiger_stand_nie_verglichen(self):
+        vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: T0 + 86400)
+        voll = {i: (100, 100, 5, 100, 10) for i in range(1, 101)}
+        vl.ablegen(T0 - 3600, tab(voll), "zentral")                           # vollständig, 60 Min. vor dem Scan
+        vl.ablegen(T0, tab({i: voll[i] for i in range(1, 51)}), "zentral")    # 50 % -> unvollständig, genau zur Scan-Zeit
+        self.main({"aktuell/A/forever/k1/AHSentinel.lua.gz": ({1: 110}, {1: 5}, T0)})
+        eigen.Eigen(self.api, log=self.out.append).lauf()
+        z = self.doc()["zeilen"][0]
+        self.assertEqual((z["stand"], z["abstand_min"]), (T0 - 3600, -60))   # nicht der nähere Teil-Stand
+
+    def test_nur_unvollstaendiger_stand_in_der_naehe(self):
+        vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: T0 + 86400)
+        voll = {i: (100, 100, 5, 100, 10) for i in range(1, 101)}
+        vl.ablegen(T0 - 5 * 3600, tab(voll), "zentral")
+        vl.ablegen(T0, tab({i: voll[i] for i in range(1, 51)}), "zentral")
+        self.main({"aktuell/A/forever/k1/AHSentinel.lua.gz": ({1: 110}, {1: 5}, T0)})
+        eigen.Eigen(self.api, log=self.out.append).lauf()
+        self.assertIsNone(self.doc()["zeilen"][0]["stand"])                    # lieber keine Zeile als gegen einen Teil-Stand
+
     def test_ohne_verlauf_nichts(self):
         self.main({"aktuell/A/forever/k1/AHSentinel.lua.gz": ({1: 110}, {1: 5}, T0)})
         self.assertEqual(eigen.Eigen(self.api, log=self.out.append).lauf(), "kein_verlauf")
