@@ -1,3 +1,7 @@
+>>> AUFTRAG MN8c (Entscheid des Nutzers 04.12. 16:54 "ja"): blizzard_alle.py MONATLICH automatisch laufen lassen (wie blizzard_monthly), Ergebnis nur
+  Zahlen; sobald irgendwo Era/HC/SoD/Anniversary-Häuser 200 statt 404 liefern oder "Forever" in einer Realm-Liste auftaucht: Bericht + Meldung.
+  Test, Bericht. (Nachträge a–c aus ABNAHME MN8b bleiben offen.)
+
 >>> ABNAHME MN8b – Supervisor 04.12. 16:50: Bericht 1642 gelesen, Test tests/test_blizzard_alle.py selbst gelaufen (4/4 OK). Ergebnis deckt sich mit
   öffentlichen Meldungen im Blizzard-API-Forum (Classic Era/Anniversary: Index ja, Häuser 404). ANGENOMMEN mit 3 Nachträgen:
   (a) Takt-Messreihe (Nachtrag-Bericht) abwarten. (b) TOC 16001 kommt in der Zuordnung nicht vor – welche Spielversion ist das, welcher Namespace?

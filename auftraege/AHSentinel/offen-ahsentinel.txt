@@ -1,3 +1,7 @@
+>>> FREIGABE UI_Watcher.lua für WA-KOPF1 (Entscheid des Nutzers 04.12. 16:54 "ja") – NUR die Lage des Knopfs "Wächter: AN" (y −50 -> −60, bzw. so
+  viel tiefer, dass der Untertitel in ALLEN 12 Sprachen frei ist, Messwert im Bericht). Sonst nichts an UI_Watcher.lua; Watcher.lua bleibt gesperrt.
+  Nachweis: SA8 im Nachbau grün in 12 Sprachen, Gegenprobe 0.65.555 rot; Sniper/Watcher-Funktionstests unverändert grün.
+
 >>> ABNAHME 0.65.555 (AHS-AUTOTEST1 + MV-GEIST1) – Supervisor 04.12. 17:00: md5 c679e5b0… = Bericht (115 Dateien, neu AutoTest.lua). SN-Dateien cmp
   gleich zu 554. Diff passt zum Bericht (AutoTest, TestRoutine, UI_Main, UI_MarketView, Locales, toc). AutoTest.lua (541 Z.) auf Kauf/Einstellen/Post/
   Abbruch/Abfragen durchsucht: KEIN solcher Aufruf – nur lesen ✓. Rückstellung Expertenmodus/Reiter im selben Schritt ✓ (Hinweis: SA9 setzt

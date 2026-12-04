@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 04.12.2026
+- 16:54 (a) Freigabe UI_Watcher.lua NUR für WA-KOPF1 (Knopf "Wächter: AN" tiefer). (b) blizzard_alle.py monatlich (MN8c). (c) Für die Spielversionen ohne Blizzard-Daten (Era/HC/SoD/Anniversary): bei AHledger anfragen.
 - 16:24 Blizzard-API nochmals prüfen lassen (Auftrag MN8b an Discord). Ziel: alle Spielversionen, mit denen AHS läuft, auch mit Marktdaten unterstützen.
 - 16:18 Supervisor prüft laufend (stündlich), ob die AHledger-Stände ankommen. Wenn nicht: cron-job.org-Anstoss prüfen (GitHub-Läufe zur Minute 16); fällt der aus, stösst der Supervisor selbst an.
 - 15:56 Anstoss des AHledger-Jobs dauerhaft über externen Zeitgeber cron-job.org (stündlich workflow_dispatch, E-Mail bei Fehler) + GitHub-Zeitplan bleibt drin. Keine Claude-geplante Aufgabe dafür. Einrichten, sobald der Nutzer am Laptop ist; bis dahin stösst der Supervisor von Hand an.
