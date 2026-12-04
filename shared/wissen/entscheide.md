@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 04.12.2026
+- 15:51 Uploader NICHT als Anstoss-Quelle für den AHledger-Job einbauen. Bis GitHub die Zeitpläne repariert, sorgt der Supervisor von Hand dafür, dass die Daten stündlich kommen (workflow_dispatch).
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
