@@ -1,0 +1,21 @@
+BERICHT AHSentinel – Inventur der Nacht 03./04.12. (Entscheid 15:59 Punkt 4 "ist nichts mehr zu tun: Masterplan") · 04.12.2026 03:35
+Projekt-Sitzung AHSentinel.
+
+Veröffentlicht seit 03.12. 15:59 (alle "umgesetzt, zur Prüfung"; Abnahmen Supervisor bis 0.65.546):
+  0.65.532–0.65.537 (DEP-QUELLE, BUY-QUAL2, UI_Watcher 425, L1 Zähler, POST-HINW1, FULL-PAR1/PL-HANDOK)
+  0.65.538–0.65.547 FREMD-MAX: Nennung/Alter, Trends B1/B7, Markt-Details-Zeilen, B5 Plausibilität + minBuyout, B4a/B3/B12 Verkaufen, B9 API,
+  B6 Flip-Zeilen, B8 "Unter Ø30", B4b Lager-Details, B10 Entzauberwert-Schätzung. Dazu Testwerkzeug: PAR=2 Standard, Kennzeilen @zeit/@funktion.
+
+FREMD-MAX offen nur mit Entscheid/Freigabe: F2 (AHledger-Absatz als Hauptwert, Entscheid Nutzer 04.12. – Zahlen Supervisor 4,6× / 13×),
+  B2 (Warnung im Sniper-/Wächter-/Einkauf-Fenster – braucht Freigabe der SN-Dateien), B11 (Gehirn-Prior, Auftrag GEHIRN-LEDGER, erst nach Beleg L4).
+GEHIRN-PLUS: Plan angenommen 03.12. 21:05, Bau erst nach Start UP-AUSWERTUNG1 (RaidMaster).
+Masterplan (geprüft, Datei masterplan-ahsentinel.txt + Inventur 01.12. 04:05): R1–R7 gebaut (0.65.468, angenommen); Raid-Hinweis H8 vor dem 9.12. gebaut
+  (Activity.lua:852, ab 25.11. einmal, nach 9.12. aus) – der Zusatz "x % unter dem Raid-Tag-Preis" nur mit gemessenem Effekt (keine Daten).
+  Übrige Punkte (T126b, T459, SP1 d, CAN2, SN-ROT3 a, Abnahme-Runde -> 0.66.0) brauchen Spieldaten bzw. Abnahme im Spiel.
+Ergebnis: ohne Spieldaten, Freigabe oder Entscheid ist nichts Baubares mehr offen.
+
+Für den Spieltest 04.12. (zusätzlich zur bisherigen Liste): AHledger-Alter + Trend im Tooltip; Markt-Details "… weitere Zeile(n)"; Plausibilitäts-Zeile
+  nach dem Vollscan (Protokoll VOLLSCAN); Verkaufen-Fenster Ø7-Hinweise; Flip-Zeilen "≈"; Expertenmodus 9 Knöpfe + "Unter Ø30"; Buchhaltung Details
+  "Ohne eigenen Preis"; Entzaubern ≈ im Tooltip bei grüner Ausrüstung ohne Materialpreise.
+
+Nächster Punkt: alle 15 Min. ins Repo schauen (Abnahme 547, neue Aufträge); um 06:15 stand-aktuell.md neu schreiben.
