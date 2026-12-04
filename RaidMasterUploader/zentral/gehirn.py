@@ -152,14 +152,17 @@ def param_lua(stand: int, items: dict, an: bool, grund: str, p: dict) -> str:
         return "nil" if x is None else (str(int(round(x))) if isinstance(x, (int, float)) and float(x).is_integer() else f"{x:.4g}")
     zeilen = ["-- Erzeugt von RaidMasterUploader/zentral/gehirn.py (GEHIRN-PLUS Stufe 1). Nicht von Hand ändern.",
               "AHSentinelParamDB = {", "\tformat = 1,", f"\tstand = {int(stand)},", f"\tgueltig_bis = {int(stand) + GUELTIG},",
-              '\tquelle = "Cloud-Auswertung (eigene Scans + aktuelle AHledger-Tabelle)",', f'\tnennung = "{NENNUNG}",',
+              '\tquelle = "Cloud-Auswertung (eigene Scans + aktuelle AHledger-Tabelle)",', f'\tmarkt = "{fremd.MARKT}",',
+              f'\tnennung = "{NENNUNG}",',
+              "\t-- items: prior (Kupfer), w = Anteil eigener Preise, n = Zahl eigener Preise, status: eigen (nur eigene), mix, ahledger (keine eigenen = unsicher)",
               f"\tan = {'true' if an else 'false'},", f'\tgrund = "{grund}",', f"\tk = {num(p.get('k'))},",
               f"\tpruefung = {{ faelle = {int(p.get('faelle', 0))}, preis_mdape_alt = {num(p.get('alt_median'))}, "
               f"preis_mdape_neu = {num(p.get('neu_median'))}, preis_mape_alt = {num(p.get('alt_mittel'))}, preis_mape_neu = {num(p.get('neu_mittel'))} }},",
               "\tgruppen = {},", "\titems = {"]
     for iid in sorted(items):
         pr, w, n = items[iid]
-        zeilen.append(f"\t\t[{iid}] = {{ prior = {int(round(pr))}, w = {w:.2f}, n = {n} }},")
+        status = "eigen" if w >= 1 else ("ahledger" if n == 0 else "mix")
+        zeilen.append(f'\t\t[{iid}] = {{ prior = {int(round(pr))}, w = {w:.2f}, n = {n}, status = "{status}" }},')
     zeilen += ["\t},", "}", ""]
     return "\n".join(zeilen)
 

@@ -23,6 +23,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    than 2 hours.
    From 2.3.38 the uploader retries "create commit" and "set branch" in the data repo up to 2 times (pauses 5 and 15 s) on GitHub
    errors (500/502/503/504) – a table that was just fetched is no longer lost.
+   From 2.3.39 the uploader (guild data repo only) also places the cloud brain parameters as AHSentinel_Fremd/Param.lua in the game
+   (checked at most once per hour, validated first: market, format, 24 h validity). Restart WoW once after the first time (new file in .toc).
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

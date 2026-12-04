@@ -416,7 +416,8 @@ def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None) -> str:
     return "\n".join(out) + "\n"
 
 
-def toc_text() -> str:
+def toc_text(param: bool = False) -> str:
+    """param = True: Param.lua (GEHIRN-PLUS) steht mit in der .toc – erst, wenn die Datei da ist (WoW liest die .toc nur beim Start)."""
     return ("## Interface: " + TOC_INTERFACE + "\n"
             "## Title: AHSentinel_Fremd\n"
             "## Notes: Market prices from AHledger (ahledger.com) for AHSentinel - written by the RaidMaster uploader\n"
@@ -424,7 +425,7 @@ def toc_text() -> str:
             "## Version: 1\n"
             "## Author: GoldSentinel\n"
             "## X-Credits: " + NENNUNG + "\n"
-            + LUA + "\n")
+            + LUA + "\n" + (PARAM_LUA + "\n" if param else ""))
 
 
 def _write_atomic(path: str, data: bytes):
@@ -442,7 +443,7 @@ def write_addon(addons_dir: str, text: str) -> int:
     folder = os.path.join(addons_dir, ADDON)
     os.makedirs(folder, exist_ok=True)
     toc = os.path.join(folder, ADDON + ".toc")
-    want = toc_text().encode("utf-8")
+    want = toc_text(os.path.isfile(os.path.join(folder, PARAM_LUA))).encode("utf-8")
     try:
         with open(toc, "rb") as f:
             same = f.read() == want
@@ -450,6 +451,66 @@ def write_addon(addons_dir: str, text: str) -> int:
         same = False
     data = text.encode("utf-8")
     _write_atomic(os.path.join(folder, LUA), data)           # zuerst die Daten, dann (falls nötig) die .toc
+    if not same:
+        _write_atomic(toc, want)
+    return len(data)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# GEHIRN-PLUS Stufe 2 (2.3.39): Parameterdatei der Cloud ins Spiel – <AddOns>/AHSentinel_Fremd/Param.lua (Plan AHS 03.12. 20:50 Punkt 2)
+# ---------------------------------------------------------------------------------------------------------------------------
+PARAM_LUA = "Param.lua"
+PARAM_ZWEIG = "verlauf"
+PARAM_PFAD = "auswertung/Param.lua"
+PARAM_PRUEF = 3600                 # höchstens einmal je Stunde nachsehen (ein Baum-Abruf im privaten Daten-Repo, kein AHledger-Abruf)
+PARAM_MAX = 160 * 1024             # Cloud schreibt ≤ 150 KB; mehr = ungültig
+
+
+def param_pruefen(data: bytes, now: float) -> dict:
+    """Prüft die Parameterdatei, bevor sie ins Spiel geht. Rückgabe {stand, gueltig_bis, an, items}; ValueError mit Grund, wenn ungültig."""
+    if len(data) > PARAM_MAX:
+        raise ValueError(f"zu gross ({len(data)} Byte)")
+    try:
+        text = data.decode("utf-8")
+    except UnicodeDecodeError:
+        raise ValueError("kein UTF-8") from None
+    if "AHSentinelParamDB = {" not in text or not text.rstrip().endswith("}"):
+        raise ValueError("Tabelle fehlt oder abgeschnitten")
+    if text.count("{") != text.count("}"):
+        raise ValueError("Klammern ungleich")
+
+    def zahl(name):
+        m = re.search(rf"\n\t{name} = (\d+),", text)
+        if not m:
+            raise ValueError(f"{name} fehlt")
+        return int(m.group(1))
+    if zahl("format") != 1:
+        raise ValueError("Format nicht 1")
+    stand, bis = zahl("stand"), zahl("gueltig_bis")
+    if f'\n\tmarkt = "{MARKT}",' not in text:
+        raise ValueError("fremder Markt")
+    if not (1_700_000_000 <= stand <= now + 86400) or bis <= stand:
+        raise ValueError("Zeiten ungültig")
+    if bis <= now:
+        raise ValueError("abgelaufen")
+    an = re.search(r"\n\tan = (true|false),", text)
+    if not an:
+        raise ValueError("an fehlt")
+    return {"stand": stand, "gueltig_bis": bis, "an": an.group(1) == "true", "items": len(re.findall(r"\n\t\t\[\d+\] = \{", text))}
+
+
+def write_param(addons_dir: str, data: bytes) -> int:
+    """Schreibt <AddOns>/AHSentinel_Fremd/Param.lua (Zwischendatei + Vergleich) und danach, falls nötig, die .toc mit Param.lua."""
+    folder = os.path.join(addons_dir, ADDON)
+    os.makedirs(folder, exist_ok=True)
+    _write_atomic(os.path.join(folder, PARAM_LUA), data)
+    toc = os.path.join(folder, ADDON + ".toc")
+    want = toc_text(True).encode("utf-8")
+    try:
+        with open(toc, "rb") as f:
+            same = f.read() == want
+    except OSError:
+        same = False
     if not same:
         _write_atomic(toc, want)
     return len(data)
@@ -662,6 +723,10 @@ class Fremd:
         if not self.enabled():
             return None
         now = self.clock()
+        try:
+            self.param_tick(now)
+        except Exception as e:  # noqa: BLE001 – Parameter sind Zusatz: nie den Preisabruf stören
+            self._say_once("param", f"Gehirn-Parameter: nicht lesbar ({net_reason(e)}) – AHSentinel rechnet wie bisher.")
         if now < float(self.s.get("naechster") or 0):
             return None
         if self.shared is not None:
@@ -670,6 +735,39 @@ class Fremd:
             except Exception as e:  # noqa: BLE001 – Daten-Repo nicht erreichbar: diese Runde wie bisher selbst holen
                 self._say_once("teilen", f"Fremdpreise: geteilte Tabelle nicht lesbar ({net_reason(e)}) – hole selbst.")
         return self._tick_own(now)
+
+    # -- GEHIRN-PLUS Stufe 2 --------------------------------------------------------------------------------------------------------
+    def param_tick(self, now: float) -> str | None:
+        """Höchstens 1× je Stunde: neue Param.lua im Zweig "verlauf" des privaten Daten-Repos? Dann geprüft ins Spiel legen.
+        Nur mit Daten-Repo (Gilde) und bekanntem AddOns-Ordner. Rückgabe zum Testen: None/gleich/ungueltig/geschrieben."""
+        if self.shared is None or not self.addons_dir or not os.path.isdir(self.addons_dir):
+            return None
+        if now < float(self.s.get("param_naechster") or 0):
+            return None
+        self.s["param_naechster"] = int(now + PARAM_PRUEF + spread(self.shared.me))
+        api = self.shared.api
+        head = api.head(PARAM_ZWEIG)
+        sha = None
+        if head:
+            sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == PARAM_PFAD), None)
+        if not sha:
+            return None
+        if sha == self.s.get("param_sha") and os.path.isfile(os.path.join(self.addons_dir, ADDON, PARAM_LUA)):
+            return "gleich"
+        data = api.blob_text(sha)
+        try:
+            info = param_pruefen(data, now)
+        except ValueError as e:
+            self.log(f"Gehirn-Parameter: Datei der Cloud ungültig ({e}) – nicht ins Spiel gelegt, AHSentinel rechnet wie bisher.")
+            self.s["param_sha"] = sha
+            self._done()
+            return "ungueltig"
+        n = write_param(self.addons_dir, data)
+        self.s.update({"param_sha": sha, "param_stand": info["stand"], "param_an": info["an"], "param_items": info["items"], "param_bytes": n})
+        self._done()
+        self.log(f"Gehirn-Parameter: für AHSentinel bereit (Stand {time.strftime('%d.%m. %H:%M', time.localtime(info['stand']))}, "
+                 f"{info['items']} Items, {'eingeschaltet' if info['an'] else 'noch aus – Prüfstein nicht besser'}).")
+        return "geschrieben"
 
     # -- UP-FREMD-TEIL ------------------------------------------------------------------------------------------------------------
     def _tick_shared(self, now: float) -> str:
