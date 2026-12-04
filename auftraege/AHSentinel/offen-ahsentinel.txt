@@ -1,3 +1,11 @@
+>>> ABNAHME 0.65.562 (ANN-DURCH1) + 0.65.563 (AHS-WA-AHLEDGER) – Supervisor 05.12. 00:40:
+  562: md5 ba04c562… = Bericht; nur UI_Main/AutoTest/Diag (+Version), SN gleich ✓; Ursache (Abdeckung nur einmal gestuft) im Code belegt, Rahmen im
+  Anniversary-Spiel noch zu messen (Zeile AH-DURCH) ✓. s504 selbst 11/11, Gegenprobe 561 FAIL 2 ✓. ANGENOMMEN – Sichtprüfung im Spiel offen.
+  563: md5 11d4798d… = Bericht; Watcher.lua (+35 Zeilen) und UI_Watcher.lua (+11) NUR für AHS-WA-AHLEDGER (Diff gelesen: Vergleichswert nur bei
+  Fremd:OurMarket und eigenem Wert fehlt/älter 48 Std.; AHledger-Funde nur "Tipp", Adopt/Select verweigert, kein Sniper-Ziel) – Freigabe 19:31 eingehalten ✓.
+  Sniper.lua/UI_Sniper.lua unverändert (cmp); die 2 grep-Treffer "fremd" in Sniper.lua sind alte Kommentare zu "fremden Suchen" (P190-1), kein AHledger ✓.
+  s505 selbst 18/18, Gegenprobe 562 FAIL ✓. ANGENOMMEN.
+
 >>> ABNAHME 0.65.561 (GEHIRN-PLUS AHS-Teil Stufe 1 + GEHIRN-30T) – Supervisor 04.12. 23:30: md5 44f0f51f… = Bericht; neu Param.lua (Code), Diag, toc;
   SN gleich ✓. Stufe 1 ändert keine Rechnung (Test: Marktwert/Lohnt-bis gleich mit/ohne Datei) ✓; Prüfstein-Fälle speichern nur Item/Zeit/eigenen
   Preis/Gruppe, keine AHledger-Werte (grep in Param.lua: kein Speichern von tief30/hoch30/med7/med30/absatz) ✓; Datei-Prüfung (Markt, Format, Ablauf,
