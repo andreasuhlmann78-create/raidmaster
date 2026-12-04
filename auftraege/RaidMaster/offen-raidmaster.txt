@@ -1432,6 +1432,7 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
   beim Supervisor; er legt sie als Zweig "verlauf-import" (7 Dateien ahledger-<Stand>.txt) ins Daten-Repo, wenn sein Zugang das erlaubt – sonst
   melden. Bitte kleines Werkzeug zentral/einspielen.py: liest Zweig verlauf-import, je Tabelle parse_table + stunden_datei mit von="nachgetragen",
   gleiche Regeln (nichts überschreiben), Test; danach Zweig verlauf-import löschen. Lauf nur einmal von Hand.
+  NACHTRAG 07:10: Zweig "verlauf-import" liegt im Daten-Repo (Commit e1489f8a, 7 Dateien ahledger-<Unixzeit des Stands>.txt, unveränderte Tabellen).
 
 >>> HINWEIS UP-FREMD-VERLAUF (Nutzer 04.12. 06:30 "bitte anfangen mit Datenauswertung") – Supervisor 04.12. 06:40: VERLAUF hat Vorrang vor
   AUSWERTUNG1/GEHIRN-PLUS. Grund: Der Zweig "ahledger" wird bei jedem Abruf ersetzt (ein Commit ohne Vorgänger) – jede Stunde ohne Verlauf ist
