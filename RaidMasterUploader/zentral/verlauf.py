@@ -160,7 +160,14 @@ class Verlauf:
         index["staende"].sort(key=lambda s: s[0])
         entries = dict(files)
         entries[p] = self.api.blob(stunden_datei(stand, items, von))
-        akt = self._aktivitaet(files, entries, index, stand, items)
+        try:                                                              # Befund AKT-1: die Auswertung darf das Sichern nie stoppen
+            akt = self._aktivitaet(files, entries, index, stand, items)
+        except Exception as e:  # noqa: BLE001
+            entries.pop(aktivitaet.DATEI, None)
+            if files.get(aktivitaet.DATEI):
+                entries[aktivitaet.DATEI] = files[aktivitaet.DATEI]          # aktivitaet.json unverändert lassen
+            self.log(f"Aktivität: Fehler ({type(e).__name__}: {str(e)[:200]}) – Stand trotzdem gesichert.")
+            akt = {}
         alle = [int(s[0]) for s in index["staende"]]
         verdichtet = self._verdichten(files, entries, max(alle))          # Frist ab dem NEUESTEN Stand (Nachtragen alter Stände)
         lk = luecken(alle)
@@ -211,6 +218,18 @@ class Verlauf:
         z = alt[int(stand)] = aktivitaet.zeile(stand, neu, vor if vr is not None else None, vr)
         if nach is not None and rows(nach) is not None:
             alt[nach] = aktivitaet.zeile(nach, rows(nach), int(stand), neu)
+        # Befund AKT-2: Stände ohne Zeile (z. B. vor dem Einsatz von aktivitaet.py eingetragen) aus den Stundendateien nachrechnen. Stände ohne
+        # Datei (Tag verdichtet) bleiben ohne Zeile – kein Lesen nötig, keine Kosten.
+        nach_gerechnet = 0
+        for k, t in enumerate(staende):
+            if t in alt or rows(t) is None:
+                continue
+            v = staende[k - 1] if k > 0 else None
+            vrows = rows(v) if v is not None else None
+            alt[t] = aktivitaet.zeile(t, rows(t), v if vrows is not None else None, vrows)
+            nach_gerechnet += 1
+        if nach_gerechnet:
+            self.log(f"Aktivität: {nach_gerechnet} Stand/Stände ohne Zeile nachgerechnet.")
         doc = {"format": 1, "felder": "siehe zentral/aktivitaet.py", "staende": [alt[k] for k in sorted(alt)]}
         entries[aktivitaet.DATEI] = self.api.blob(json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8"))
         return z

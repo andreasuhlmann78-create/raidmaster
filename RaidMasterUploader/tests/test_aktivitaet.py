@@ -88,6 +88,50 @@ class ImVerlauf(unittest.TestCase):
         self.assertNotIn("Rechnername", text)
         self.assertNotIn('"1"', text)                                           # keine Item-Listen
 
+    def test_akt1_fehler_in_der_auswertung_stand_trotzdem_gesichert(self):
+        self.vl.ablegen(T0, items(A), "zentral")
+        vorher = self.doc()
+        orig = aktivitaet.zeile
+        aktivitaet.zeile = lambda *a, **k: (_ for _ in ()).throw(KeyError("kaputt"))
+        try:
+            self.assertEqual(self.vl.ablegen(T0 + 3600, items(B), "zentral"), "gesichert")
+        finally:
+            aktivitaet.zeile = orig
+        c = self.gh.commits[self.gh.refs[verlauf.BRANCH]]
+        self.assertIn(verlauf.pfad(T0 + 3600), self.gh.trees[c["tree"]])                    # Stand im Zweig
+        self.assertEqual(self.doc(), vorher)                                                 # aktivitaet.json unverändert
+        self.assertIn("Aktivität: Fehler (KeyError: 'kaputt') – Stand trotzdem gesichert.", self.out)
+        self.assertIn("Verlauf: Stand", "\n".join(self.out))
+
+    def test_akt1_ohne_alte_datei_bleibt_ohne(self):
+        orig = aktivitaet.zeile
+        aktivitaet.zeile = lambda *a, **k: (_ for _ in ()).throw(ValueError("x"))
+        try:
+            self.assertEqual(self.vl.ablegen(T0, items(A), "zentral"), "gesichert")
+        finally:
+            aktivitaet.zeile = orig
+        c = self.gh.commits[self.gh.refs[verlauf.BRANCH]]
+        self.assertNotIn(aktivitaet.DATEI, self.gh.trees[c["tree"]])
+
+    def test_akt2_alte_staende_ohne_zeile_nachgerechnet(self):
+        orig = aktivitaet.zeile
+        aktivitaet.zeile = lambda *a, **k: (_ for _ in ()).throw(ValueError("vor dem Einsatz"))
+        try:                                                                                 # wie die 7 nachgetragenen Stände: ohne Zeilen
+            self.vl.ablegen(T0, items(A), "nachgetragen")
+            self.vl.ablegen(T0 + 3600, items(B), "nachgetragen")
+        finally:
+            aktivitaet.zeile = orig
+        drei = {1: (100, 90, 1, 50), 2: (2000, 1500, 9, 300), 4: (10, 10, 3, None)}
+        self.vl.ablegen(T0 + 7200, items(drei), "zentral")
+        z = {x["stand"]: x for x in self.doc()["staende"]}
+        self.assertEqual(sorted(z), [T0, T0 + 3600, T0 + 7200])
+        self.assertIsNone(z[T0]["vor"])
+        self.assertEqual((z[T0 + 3600]["vor"], z[T0 + 3600]["zugang"], z[T0 + 3600]["abgang"]), (T0, 8, 3))   # wie test_zu_abgaenge_von_hand
+        self.assertEqual((z[T0 + 7200]["vor"], z[T0 + 7200]["zugang"], z[T0 + 7200]["abgang"]), (T0 + 3600, 0, 6))
+        self.assertIn("Aktivität: 2 Stand/Stände ohne Zeile nachgerechnet.", self.out)
+        self.vl.ablegen(T0 + 10800, items(drei), "zentral")                                  # danach nichts mehr nachzurechnen
+        self.assertEqual(sum("nachgerechnet" in x for x in self.out), 1)
+
 
 if __name__ == "__main__":
     unittest.main()
