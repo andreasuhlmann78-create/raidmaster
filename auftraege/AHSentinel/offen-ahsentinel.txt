@@ -10278,6 +10278,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   sichtbar (keine Flips), bleibt durch s484 belegt.
   HINWEIS MV-LEER1 (NIEDRIG): Details-Feld ohne gewähltes Item zeigt die Achsenbeschriftung "Preis (oben) und Angebot (unten), 14 Tage" ohne
   Grafik – ohne Auswahl ausblenden oder "Zeile wählen für Details".
+  Pos. 5 (08:20, Buchhaltung – Details, Bild): Fenster ganz sichtbar, letzte Zeile "Gold-Abstimmung" da – OK. Graue B4b-Zeilen NICHT da –
+  laut Code richtig, wenn np.n = 0 (kein Lagerposten ohne eigenen Preis bei diesem Charakter); im Feld nicht belegbar, bleibt durch s486 belegt.
+  Zahlen nachgerechnet: Zeilen eingesetzt 7g39s86+1g30s32+118g39s63+0+2g81s61 = 129g91s42 ✓, erlöst 194g18s30 ✓, Gewinn 64g26s88 ✓;
+  Rendite Flippen 5 % ✓, Herstellen 74 % ✓, Gesamt 24 % = (Gewinn − Herkunft unbekannt 32g70s23) ÷ eingesetzt ✓ (Erklärung nur im kleinen Text).
+  HINWEIS BK-ZAHL1 (NIEDRIG, gleiche Grösse gleich benennen): (a) Rendite Entzaubern Tabelle 26 % (30g57s77 ÷ 118g39s63 = 25,8 %), Details
+  "+25 % (279)" – zwei Werte für dieselbe Rendite; (b) Kopf "Eingesetzt 129g62s0x" vs. Tabelle Gesamt 129g91s42 (Unterschied = Gebühren 29s33) –
+  gleiche Beschriftung, andere Grösse; (c) kleiner Rendite-Text neben den Knöpfen ist abgeschnitten/gedrängt. Ursache belegen, angleichen oder benennen.
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
