@@ -10261,6 +10261,17 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   VERDACHT MV-GEIST1 (zu messen): rechts im Kopf und hinter der Liste schimmern blasse fremde Texte durch (z. B. "… der Beste", Zahlen "7"/"2"),
   vermutlich Schriftzeilen einer ausgeblendeten Ansicht, die nicht verborgen werden. Im Nachbau UI_REAL prüfen: sichtbare FontStrings ausserhalb
   der aktiven Ansicht = 0.
+  BEFUND MV-MW1 (HOCH, Gold-Entscheid, zwei Werte für dasselbe): Zeile "Heute" Kupferrute (Tooltip 08:15): "Preis gefallen: 493x Kupferrute
+  (Marktwert 69c statt 1s beim Kauf) – jetzt verkaufen bringt 2g95s7, warten erwartet 2g65s49". Gleichzeitig Details rechts derselben Ware:
+  "Preis 63c · Marktwert 1s58 · gemischt, AHledger, vor 1 Std." -> Marktwert 69c in der Zeile, 1s58 in den Details (Faktor 2,3). Nachgerechnet:
+  493 × 63c × 0,95 = 2g95s06 (Zeile 2g95s7 – 1c Rundung, bitte belegen). Der Spieler soll 493 Stück zu 63c verkaufen, während daneben "Marktwert
+  1s58" steht – widersprüchlich. Ursache belegen (Zeile nimmt eigenen Marktwert, Details den gemischten mit AHledger Ø7?), dann EIN Marktwert für
+  Zeile, Tooltip und Details, oder beide Werte benannt ("eigener Markt 69c · AHledger Ø7 …"). Ob "jetzt verkaufen" mit dem gemischten Wert noch gilt,
+  im Bericht nachrechnen. Test: gleiche Ware -> gleicher Marktwert in Zeile und Details (Gegenprobe 0.65.547).
+  HINWEIS MV-RENDITE1 (NIEDRIG, Psychologie): "Schwere Leinenhandschuhe … Bringt etwa 2g32s60 je Tag für 1g Einsatz" = 233 %/Tag aus
+  21s05 Gewinn / 9s05 Einsatz bei Annahme "an einem Tag verkauft". Als Zahl übertrieben verlockend (Gier, psychologie.md). Vorschlag: "Gewinn 21s05
+  aus 9s05 Einsatz (Verkauf ca. N Tage)" – Verkaufsdauer aus eigener Messung. Ebenso Spalte "Zahl": Zeile 1 zeigt Erlös (2g95), die anderen Gewinn –
+  in der Spalte eine Grösse oder Kopf/Tooltip benennen.
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
