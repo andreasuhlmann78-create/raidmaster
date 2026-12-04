@@ -1,11 +1,11 @@
 # Stand Discord-Sitzung
 
-## Stand 01.12.2026 08:22 · Bot 1.5.203 (vom Supervisor angenommen, DC-UPL1–4/DC-ANN2 erledigt)
+## Stand 04.12.2026 07:55 · Bot 1.5.203 (vom Supervisor angenommen, DC-UPL1–4/DC-ANN2 erledigt)
 
 ## Gerade in Arbeit
 - nichts. AHledger-Gmail geprüft (Bericht 2026-12-01-0817-ahledger-gmail.txt: keine Antwort).
-- Geplante Aufgabe "AHledger-Antwort im Gmail prüfen (alle 4 Std.)" eingerichtet: schreibt nur bei Antwort einen Entwurf
-  in berichte/AHledger-Mail/ (Supervisor-Regel), schaltet sich nach 10.12. selbst ab.
+- AHledger hat am 01.12. 16:05 geantwortet (Erlaubnis); die geplante Aufgabe fand es 17:22 (Entwurf in berichte/AHledger-Mail/),
+  der Supervisor hat übernommen. Geplante Aufgabe existiert nicht mehr (in der App gelöscht, Stand 04.12.).
 - launcher.py 1.5.203 wirkt erst nach sudo systemctl restart raidmaster (beim Nutzer).
 
 ## Nächste Schritte (Reihenfolge)
@@ -49,7 +49,7 @@
 - Discord im eingebauten Browser des Nutzers (sein Konto). Nur lesen, ausser auf Auftrag. Kanal öffnen: Strg+K, Name, Return.
 - Verboten: #mc-dkp leeren, "Server zurücksetzen", Rolle Mitglied automatisch vergeben, config.json, uploader_config.json,
   daten_config.json oder token.txt lesen bzw. ändern, Passwörter tippen.
-- Nutzung sparen: keine Wecker, kurze Berichte (Ausnahme auf Wunsch: AHledger-Prüfung alle 4 Std. bis 10.12.).
+- Nutzung sparen: keine Wecker, kurze Berichte.
 - config.json: save_config behält ab 1.5.197 vom Nutzer neu eingetragene Schlüssel.
 - D-UPALT/D-UPMIN1: nötige Version = max(mindestversion.txt, 2.3.23) ab neueste 2.3.23; state.json "upalt_pn", "upalt_gemeldet", "uploader_geschickt"; erster Lauf mit 2.3.20 = alte Rechner gelten als informiert.
 - Tests: python3 -m unittest discover -s tests (in RaidMasterBot/). Befehlsliste: tests/test_befehle_liste.py --schreiben.
