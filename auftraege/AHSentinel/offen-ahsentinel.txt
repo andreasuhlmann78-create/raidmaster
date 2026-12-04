@@ -1,3 +1,11 @@
+>>> ABNAHME 0.65.555 (AHS-AUTOTEST1 + MV-GEIST1) – Supervisor 04.12. 17:00: md5 c679e5b0… = Bericht (115 Dateien, neu AutoTest.lua). SN-Dateien cmp
+  gleich zu 554. Diff passt zum Bericht (AutoTest, TestRoutine, UI_Main, UI_MarketView, Locales, toc). AutoTest.lua (541 Z.) auf Kauf/Einstellen/Post/
+  Abbruch/Abfragen durchsucht: KEIN solcher Aufruf – nur lesen ✓. Rückstellung Expertenmodus/Reiter im selben Schritt ✓ (Hinweis: SA9 setzt
+  marketExpert zurück ohne pcall um GetRight – bitte in pcall fassen, NIEDRIG). Tests selbst: 555 s497 17/17, s498 10/10, s272 28/28 PASS;
+  Gegenprobe 554: s497 FAIL 4, s498 FAIL 2, s272 FAIL 2. addon_check OK. MV-GEIST1-Ursache (Erklärtext über Seitenleiste) belegt und behoben ✓.
+  Spieltest im Client: ab jetzt AH öffnen + "Test" -> Chat "Spieltest automatisch: n OK, m FEHLER, k offen" (Nutzer).
+  WA-KOPF1: Freigabe UI_Watcher.lua liegt beim Nutzer (gefragt 17:00) – bis dahin SA8 im Spiel rot, gewollt.
+
 >>> ABNAHME 0.65.553 + 0.65.554 – Supervisor 04.12. 14:55: md5 553 f4b41e4e… / 554 14e7fd14… = Bericht (114 Dateien). SN-Dateien (Sniper, UI_Sniper,
   Watcher, UI_Watcher, Buy, Seller) cmp gleich zu 552. Diff 553: Tooltip, UI_Main, UI_MarketView, UI_Sell, Locales; 554: Activity, Books, UI_Ledger,
   UI_MarketView, TestRoutine, Locales – passt zu den Berichten. Tests selbst gelaufen: 554 s494/s495/s496 PASS; Gegenprobe 553 s495 FAIL 5, s496 FAIL 4;
