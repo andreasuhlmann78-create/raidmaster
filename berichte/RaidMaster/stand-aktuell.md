@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 04.12.2026 19:40 · Uploader 2.3.38 (main 0cdef23d, md5 0f9bcdd2) · Prüfzweig maerkte-messen-1 (770e3375)
+## Stand 04.12.2026 20:16 · Uploader 2.3.38 (main 0cdef23d) · Prüfzweige gehirn-1 (f1efd531), maerkte-messen-1 (770e3375)
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -12,7 +12,8 @@
 - AUSWERTUNG1 Teil 1 (Aktivität, AKT-1/AKT-2) angenommen 08:55, fast-forward main e0a801d7 (Bericht 1310).
 - 2.3.38 (ZEN-500) + Teil 2 + AKT-3 angenommen 19:10 -> main b8f17c97 (Bericht 1915).
 - eigen-3 angenommen 19:35 -> main 0cdef23d. Messwerkzeug: MM-RETRY/MM-DOPPEL behoben -> 770e3375 (Bericht 1940), Lauf durch Supervisor.
-- MARKT-ALLE (Entscheid 16:57): Plan im Bericht 1915, offene Fragen a–e; Bau erst nach Annahme + Messung.
+- GEHIRN-PLUS Stufe 1 (Vorrang 20:12): Prüfzweig zentral-gehirn-1 f1efd531, Param.lua im Zweig verlauf (Bericht 2016).
+- MARKT-ALLE: Plan angenommen 19:35 (S1–S5); S2 wartet auf AHS-MESSEN-ALLE.
 - GitHub-Zeitpläne konto-weit kaputt (Ticket); Anstoss künftig cron-job.org (Entscheid 15:56, Supervisor); kein Anstoss aus dem Uploader (15:51).
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 
@@ -20,10 +21,9 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Abnahme Messwerkzeug -> main; Messlauf auswerten; MARKT-ALLE S2 nach AHS-MESSEN-ALLE (Region/Regelsatz aus AHS). Teil 3 AUSWERTUNG1.
+1. Abnahmen gehirn-1 / Messwerkzeug -> main; GEHIRN-PLUS Stufe 2 (Uploader legt Param.lua ins Spiel, mit AHS); Messlauf; MARKT-ALLE S2.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
-3. AUSWERTUNG1 Teil 2: eigene Scans (b1/b2/c), Plausibilität minBuyout/med7, Felder nach Position; Gang ab genug Daten.
-4. GEHIRN-PLUS Cloud-Teil nach AUSWERTUNG1. 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
@@ -31,12 +31,12 @@
 - Addons-Testversionen-an.bat auf den eigenen PCs ausführen.
 
 ## Entscheide des Nutzers seit letztem Stand
+- 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
 - 04.12. 19:28 Verlauf nur forever.pvp.horde.eu; 19:16 W4 Blizzard-Daten später mit AHS-Zip (Kennung wie MARKT-ALLE).
 - 04.12. 06:30: "bitte anfangen mit Datenauswertung" -> VERLAUF zuerst (Supervisor 06:40). Konto bleibt GitHub Free (Supervisor-Einträge).
 - (Supervisor 03.12. 21:05: Pläne GEHIRN-PLUS + AUSWERTUNG1 v2 angenommen; Feldreihenfolge nach Position; 22:05 minBuyout/med7-Plausibilität.)
 - 03.12. 20:10 Auswertung 24/7; 20:12 AHledger-Absatz Hauptwert, Korrektur je Gruppe; 20:16 Händlersicht stufenweise; 20:18 Aktivitätsindex; 20:29 GEHIRN-PLUS.
 - 03.12. 19:41: Preisverlauf aus AHledger im privaten Daten-Repo (UP-FREMD-VERLAUF); 19:56: Weg B + Auswertung UP-AUSWERTUNG1 (Plan zuerst).
-- 03.12. 19:55: Nutzer erst 04.12. wieder am Rechner.
 - 03.12. ~19:47: Ort des zentralen Abrufs = eigenes privates Repo (Weg B).
 - 03.12. 19:28: AHledger zentral stündlich per GitHub Actions ins private Daten-Repo; 19:29: erst nach Abnahme veröffentlichen.
 - 03.12. 16:47: Uploader umgeht die Swisscom-Umleitung von AHledger (DoH, nur api.ahledger.com) – UP-FREMD-DOH.

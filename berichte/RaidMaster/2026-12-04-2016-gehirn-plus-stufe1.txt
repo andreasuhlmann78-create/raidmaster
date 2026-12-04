@@ -1,0 +1,35 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 20:16
+Thema: GEHIRN-PLUS Cloud-Teil Stufe 1 (Vorrang, Entscheid 20:12) – Prüfzweig pruefung/zentral-gehirn-1, Commit f1efd5314e2d5fd7265d494850cef18c469591f9
+(auf main 0cdef23d). Umgesetzt, zur Prüfung. Nur zentral/ + Tests, Zip unverändert (2.3.38, md5 0f9bcdd2). MM-RETRY/MM-DOPPEL waren schon 19:40 erledigt.
+
+1. Lernquellen (Auflage 20:12, eingehalten und getestet)
+   - Eigene Scans: AHSentinelDB.data[id].history ({p, q, t}) aus dem NEUESTEN eigenen Forever-Scan (Zeit aus auswertung/eigen.json). Unbestätigte
+     Einträge (u = true) und p ≤ 0 ausgelassen. Journale (ledger, saleObs, forecast, journal …) sind im Scan vorhanden, Felder aber mit AHS abzustimmen
+     -> Stufe 2. Das komprimierte Feld "hz" (längerer Verlauf) ebenfalls erst nach Bestätigung des Formats durch AHS.
+   - AHledger: NUR die aktuelle Tabelle im Zweig "ahledger" (med7 = Feld 5, sonst med30 = Feld 6), unplausible Items ohne AHledger-Anteil.
+     Der Zweig "verlauf" wird nie gelesen (Test test_liest_nie_den_verlauf prüft die gelesenen Blobs); keine aufeinanderfolgenden Tabellen.
+2. Rechnung (zentral/gehirn.py, im Job nach Verlauf und eigenen Scans, eigener try/except – stoppt nichts)
+   - prior = w × Median(letzte 10 eigene Preise) + (1 − w) × AHledger,  w = n/(n + k). Ohne eigene Preise: AHledger (w 0); ohne AHledger: eigen (w 1).
+   - k aus {0,25; 0,5; 1; 2; 5; 10; 20}: das k mit dem kleinsten mittleren Fehler im Prüfstein.
+   - Prüfstein: Fall = Item mit ≥ 4 eigenen Preisen, dessen LETZTE eigene Beobachtung ≤ 6 Std. von der Tabelle entfernt ist; Ziel = letzter Preis;
+     alt = Median der 10 Preise davor (Verdacht: entspricht dem heutigen AHS-Gehirn – mit AHS abgleichen); neu = Prior aus denselben Preisen davor.
+     Fehler |V − Z| ÷ Z, Median (MdAPE) und Mittel (gekappt 100 %). "an" nur, wenn neu im Median UND Mittel ≥ 2 % besser und ≥ 200 Fälle; sonst
+     an = false mit Grund. Neu gerechnet nur, wenn sich Scan oder Tabellenstand ändern (sonst "nichts").
+3. Ausgabe (Zweig "verlauf", privat): auswertung/Param.lua
+     AHSentinelParamDB = { format = 1, stand, gueltig_bis = stand + 24 Std., quelle, nennung = "Prices from AHledger (ahledger.com)", an, grund, k,
+       pruefung = { faelle, preis_mdape_alt, preis_mdape_neu, preis_mape_alt, preis_mape_neu }, gruppen = {}, items = { [id] = { prior, w, n } } }
+   höchstens 3'000 Items (wichtigste nach AHledger-Umsatz median × absatz, dann Zahl eigener Preise), höchstens 150 KB (harte Grenze: unwichtigste
+   fallen weg). Dazu auswertung/gehirn.json (Prüfstein, Grösse, Lernquellen). "gruppen" bleibt in Stufe 1 leer (Absatz-Faktor, Tages-/Wochengang,
+   Elastizität = Stufe 2). Ins Spiel legt sie der Uploader erst in Stufe 2 (Pfad/Format mit AHS: AddOns/AHSentinel_Fremd/Param.lua laut Plan).
+4. Tests: test_gehirn.py 12 neu (history-Leser CRLF/u/leer; Prior von Hand; Merkmal nach Position + Plausibilität; Prüfstein mit Handrechnung
+   (|100−150|/150 = 0,3333 alt; k = 20 -> 140 -> 0,0667 neu, an); neu schlechter -> aus; Zeitgrenze und Mindestfälle; Param.lua mit lua5.1 geladen;
+   Ablauf im Nachbau-Repo nur einmal je Scan/Stand; nie Verlauf gelesen; Grenzen 3'000 Items/150 KB; keine Namen/Pfade). Alle 358 bestanden.
+5. Messung an echten Daten (nur lokal gelesen, nichts geschrieben)
+   - Neuester eigener Forever-Scan im Daten-Repo: 03.12. 13:05 MEZ; aktuelle Tabelle 04.12. 18:02 MEZ -> 29 Std. auseinander -> 0 gültige Fälle ->
+     Param.lua heute mit an = false ("zu wenige Fälle … ≤ 6 Std. auseinander nötig"). Sobald ein frischer Scan geliefert wird, misst der Job.
+   - Param.lua: 3'000 Items, 146'210 Byte (knapp unter 150 KB); 2'999 mit eigenem Anteil.
+   - NUR ALS HINWEIS (ohne Zeitgrenze, damit UNGÜLTIG – Tabelle 29 Std. nach dem Scan): 6'983 Fälle; alt MdAPE 8,6 % / Mittel 21,3 %; neu bestes
+     k 0,25: 9,5 % / 21,9 %; je grösser der AHledger-Anteil, desto schlechter (k 20: 23,6 % / 36,7 %). Verdacht, zu messen mit zeitgleichen Daten:
+     AHledger med7 verbessert den Preis-Prior gegenüber unserem eigenen Median NICHT – das Gehirn würde dann (richtig) "an = false" liefern.
+6. Stufe 2 (nach Annahme, mit AHS): Uploader legt Param.lua ins Spiel (+ .toc-Zeile, gleiche Prüfungen wie Fremd.lua); Gruppenfaktoren (k_absatz aus
+   AUSWERTUNG1 c, Tages-/Wochengang ab Mindestdaten); Rückkopplung aus Journalen (Felder von AHS bestätigen lassen); Prüfstein Absatz.
