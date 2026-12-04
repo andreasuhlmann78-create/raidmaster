@@ -324,16 +324,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Feralas (1444)
 
-- Wegstücke 95, Knoten 268, zusammenhängende Teile 8
+- Wegstücke 176, Knoten 347, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 236 Knoten, Bereich 45–87 / 2–58
-  - Teil 2: 8 Knoten, Bereich 72–73 / 38–39
+  - Teil 1: 300 Knoten, Bereich 45–87 / 2–58
+  - Teil 2: 15 Knoten, Bereich 78–81 / 34–36
   - Teil 3: 6 Knoten, Bereich 71–72 / 54–55
-  - Teil 4: 5 Knoten, Bereich 52–53 / 57–58
-  - Teil 5: 5 Knoten, Bereich 72–73 / 56–57
-  - Teil 6: 4 Knoten, Bereich 69–70 / 53–54
-  - Teil 7: 2 Knoten, Bereich 71–71 / 58–58
-  - Teil 8: 2 Knoten, Bereich 71–71 / 57–57
+  - Teil 4: 6 Knoten, Bereich 74–75 / 28–30
+  - Teil 5: 5 Knoten, Bereich 52–53 / 57–58
+  - Teil 6: 5 Knoten, Bereich 72–73 / 56–57
+  - Teil 7: 4 Knoten, Bereich 69–70 / 53–54
+  - Teil 8: 2 Knoten, Bereich 71–71 / 58–58
 
 ## Marschen von Dustwallow (1445)
 
@@ -388,7 +388,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1098, Knoten 806, zusammenhängende Teile 7
+- Wegstücke 1102, Knoten 806, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 757 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -1123,3 +1123,11 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 11756 | 1446 | kein Ort im Datenpaket -> 51.2,27.9 | - | fehlt im Datenpaket |
 | 7311 | 1454 | 39.2,86.3 -> 39.1,85.7 | 0.6 % | klein |
 | 268557 | 1412 | kein Ort im Datenpaket -> 32.6,24.2 | - | fehlt im Datenpaket |
+| 4544 | 1444 | 75.9,42.7 -> 76.0,42.8 | 0.1 % | klein |
+| 7776 | 1444 | 76.2,43.8 -> 76.1,43.8 | 0.1 % | klein |
+| 7777 | 1444 | 75.8,43.6 -> 75.5,43.7 | 0.3 % | klein |
+| 7854 | 1444 | 74.4,42.9 -> 74.5,42.9 | 0.1 % | klein |
+| 7875 | 1444 | 74.9,42.5 -> 74.9,42.6 | 0.1 % | klein |
+| 8021 | 1444 | 75.7,44.3 -> 75.6,44.3 | 0.1 % | klein |
+| 11752 | 1444 | kein Ort im Datenpaket -> 74.9,44.0 | - | fehlt im Datenpaket |
+| 12919 | 1445 | 58.6,60.1 -> 58.5,60.0 | 0.1 % | klein |

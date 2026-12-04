@@ -1,0 +1,41 @@
+forever 1.60.1 71139|16001|2026-12-03 21:09
+ProfessionSentinel 0.9.100 – Diagnose-Protokoll · 03.12.2026 21:09
+Client forever 1.60.1 (71139) · Interface 16001 · Sprache deDE
+Sitzungen: 132 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=gold, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 280 angefragt, 240 ausgeführt
+  Langsamste Wege dieser Sitzung: Neuaufbau (Teil) 19.1 ms! ×3996 · Aufgabe heute 11.1 ms ×3236 · Alles neu (erster Teil) 8.5 ms ×40 · Berufswechsel (sofort) 6.1 ms ×6 · Aufgabe alarm-preise 6.0 ms ×10 · Aufgabe alarm 2.9 ms ×1 · Aufgabe rezepte-api 1 2.1 ms ×72 · Lebenslinien im Berufsfenster 0.8 ms ×40
+  Hintergrund-Aufgaben: alarm ×1, Teil max 2.9 ms · alarm-preise ×5, Teil max 6.0 ms · heute ×74, Teil max 11.1 ms · rezepte-api 1 ×72, Teil max 2.1 ms · treffer ×2, Teil max 0.1 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 69: 0 neu, 91 gemerkt · Lauf 70: 0 neu, 92 gemerkt · Lauf 71: 0 neu, 92 gemerkt · Lauf 72: 0 neu, 92 gemerkt · Lauf 73: 0 neu, 92 gemerkt · Lauf 74: 92 neu, 0 gemerkt
+  WorthUpTo vergessen: 20:54:52 ledger (214 Antworten) · 20:54:59 ledger (88 Antworten) · 20:55:11 ledger (88 Antworten) · 20:56:21 ledger (214 Antworten) · 20:57:39 ledger (214 Antworten) · 20:58:11 ledger (214 Antworten) · 21:03:10 ledger (214 Antworten) · 21:08:35 ledger (289 Antworten)
+  WorthUpTo ohne Antwort (nil, nach 10 Min. neu gefragt): Item 213372, Erheblicher Trank des Heilers, Trank des giftigen Blutes, Item 250326, Item 2460, Mojowahnsinn der Gurubashi, Krümels Festmahl, Item 252683, Item 215162, Item 213372
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (21, neueste zuerst, höchstens 200)
+[03.12. 21:08:09] AUFBAU ×1051 TRADE_SKILL_LIST_UPDATE · 1619 Anfragen · 114.6 ms (zuletzt 16.8 ms) (v0.9.100)
+[03.12. 21:07:39] AUFBAU ×14 Gold je Stunde · 18 Anfragen · 9.6 ms (zuletzt 3.9 ms) (v0.9.100)
+[03.12. 21:07:39] AUFBAU ×295 direkt · 295 Anfragen · 127.6 ms (zuletzt 5.5 ms) (v0.9.100)
+[03.12. 21:05:10] AUFBAU ×137 Heute herstellen · 220 Anfragen · 103.6 ms (zuletzt 21.5 ms) (v0.9.100)
+[03.12. 21:05:10] LANGSAM ×5 Neuaufbau (Teil) · 19.1 ms (zuletzt 16.5 ms) (v0.9.100)
+[03.12. 21:05:10] LANGSAM ×5 UI:Aufbau (Teil) · 19.1 ms (zuletzt 16.5 ms) (v0.9.100)
+[03.12. 21:05:08] AUFBAU ×574 TRADE_SKILL_SHOW · 1829 Anfragen · 157.4 ms (zuletzt 19.1 ms) (v0.9.100)
+[03.12. 21:02:31] AUFBAU ×405 Scan · 417 Anfragen · 119.8 ms (zuletzt 6.7 ms) (v0.9.100)
+[03.12. 21:01:28] AUFBAU ×20 Rezept-Alarm · 23 Anfragen · 21.9 ms (v0.9.100)
+[03.12. 21:00:19] AUFBAU Warteschlange · 1 Anfragen · 61.8 ms (v0.9.100)
+[03.12. 20:58:14] AUFBAU ×11 AHSentinel:ledger · 13 Anfragen · 141.4 ms (zuletzt 103.6 ms) (v0.9.100)
+[03.12. 20:54:25] AUFBAU ×33 Herstellen fertig · 59 Anfragen · 87.7 ms (zuletzt 16.0 ms) (v0.9.100)
+[03.12. 20:54:20] KLICK ×5 Himmelblauer Farbstoff · Zauber 1249630 · RecipeID 1249630 · Liste · ausgewählt: ja · 2.7 ms (zuletzt 0.3 ms) (v0.9.100)
+[28.11. 22:55:18] KAUF Eiskalte Milch · gewünscht 20 · gekauft 20 · 5s
+[28.11. 22:55:08] KAUF Eiskalte Milch · gewünscht 30 · gekauft 30 · 7s 50c
+[28.11. 22:54:20] KAUF Scharfe Gewürze · gewünscht 9 · gekauft 9 · 3s 60c
+[28.11. 22:54:13] KAUF ×2 Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[28.11. 21:14:27] KLICK ×4 Elixier der großen Stärke · Zauber 11472 · RecipeID 11472 · Liste · ausgewählt: ja · 5.0 ms (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms

@@ -1,0 +1,151 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "DRUID",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 46,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [
+  {
+   "blocked": false,
+   "map": 1445,
+   "t": 1796326310,
+   "x": 55.9,
+   "y": 61.1
+  }
+ ],
+ "id": "LevelPilot-wege-1796328564-4a7452",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 12919,
+   "map": 1445,
+   "new": [
+    58.5,
+    60
+   ],
+   "old": [
+    58.6,
+    60.1
+   ],
+   "t": 1796326076
+  }
+ ],
+ "time": 1796328564,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1444|d|Camp Mojache",
+      "1444|d|Camp Mojache",
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache"
+     ],
+     "n": 1,
+     "p": [
+      74.8,
+      45.1,
+      74.7,
+      44.9,
+      74.6,
+      44.6,
+      74.7,
+      44.3,
+      74.8,
+      43.9,
+      75,
+      44,
+      75.2,
+      44.3,
+      75.4,
+      44.4,
+      75.6,
+      44.3
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1444,
+   "name": "Feralas"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 36,
+     "p": [
+      42.1,
+      55.3,
+      40.5,
+      52.2,
+      41.1,
+      53.8,
+      42.1,
+      55.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 31,
+     "p": [
+      42.1,
+      55.3,
+      43,
+      57.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 24,
+     "p": [
+      43,
+      57.4,
+      44,
+      56.4,
+      46.2,
+      58.7,
+      44.4,
+      58.3,
+      43,
+      57.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1456,
+   "name": "Thunder Bluff"
+  }
+ ]
+}
