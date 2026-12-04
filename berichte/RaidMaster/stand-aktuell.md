@@ -14,7 +14,6 @@
 - Uploader 2.3.38 (ZEN-500, 5xx-Wiederholung Stand/Zweig): Prüfzweig pruefung/uploader-2.3.38 1e415f1b, Zip md5 0f9bcdd2 (Bericht 1610).
 - GitHub-Zeitpläne konto-weit kaputt (Ticket); Anstoss künftig cron-job.org (Entscheid 15:56, Supervisor); kein Anstoss aus dem Uploader (15:51).
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
-- Offizier B läuft mit Uploader 2.3.30 (Supervisor 28.11. 20:15).
 
 ## Gerade in Arbeit
 - nichts
