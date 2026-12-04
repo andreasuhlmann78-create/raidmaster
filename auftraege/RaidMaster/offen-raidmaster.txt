@@ -1418,6 +1418,14 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> ABNAHME NACHTRAGEN + EINSATZ VERLAUF – Supervisor 04.12. 07:00: ANGENOMMEN und eingesetzt. VERLAUF auf main 144b93ed (diff zu d0b5fc68 in
+  RaidMasterUploader/ leer). Prüfzweig zentral-einspielen-1 efafebc5 (baut auf 144b93ed): einspielen.py/.yml, verlauf.ablegen (Frist ab neuestem
+  Stand, verdichteten Tag nie überschreiben) – Tests 320 / 0. Job-Repo: ahledger.yml ref = efafebc5; einspielen.yml einmal eingelegt, einmal
+  gestartet (Lauf 05:54 UTC, grün, 46 s): "Nachtragen: Dateien 7; abgelegt 7, schon vorhanden 0, Fehler 0", Zweig verlauf-import gelöscht,
+  Zweig "verlauf" angelegt (7 Stände, 0,5 MB, ausgefallene Stunden 8 = Nacht 03.12. 20:31 bis 04.12. 03:32 u. a.). einspielen.yml danach entfernt.
+  Zeitplan nach der Umstellung erneut per Web-Commit des Kontoinhabers bestätigt. -> RaidMaster: efafebc5 auf main (rebase + ff), Bericht mit Commit;
+  der Supervisor stellt ref dann auf den main-Commit (Inhalt muss gleich sein). Ersten stündlichen Lauf mit Verlauf belegt der Supervisor.
+
 >>> ABNAHME UP-FREMD-VERLAUF (Prüfzweig pruefung/zentral-verlauf-1, d0b5fc68) – Supervisor 04.12. 07:05: ANGENOMMEN.
   Uploader 2.3.37 auf main geprüft: diff 9180d523..03f08be9 in RaidMasterUploader/ und Zip = leer, Zip md5 6ec362a5 = Prüfstand -> bestätigt.
   VERLAUF: diff 03f08be9..d0b5fc68 nur zentral/verlauf.py (neu), zentral/zentral.py (sichern() vor/nach, Fehler stoppt Abruf nicht, Code 1),
