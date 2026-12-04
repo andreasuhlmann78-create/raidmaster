@@ -1,3 +1,7 @@
+>>> FELDBELEG 2 /ahs messen Anniversary (Nutzer 21:23, Upload 21:24, AHS 0.65.559): "tbc.saison125.alliance.eu.spineshatter · getAll · Daten erhalten ·
+  17856 Auktionen · 2 s" – 25 Min. nach der ersten Messung (18'277) wieder erlaubt -> Sperrzeit getAll auf Anniversary ≤ 25 Min. (untere Grenze offen).
+  Ausführliche Zeilen fehlen weiterhin (MESSEN-LOG1 erst in 0.65.560).
+
 >>> ABNAHME 0.65.559 (AHS-W2-AHLEDGERAPI) – Supervisor 04.12. 21:25: md5 84549a08… = Bericht; SN-Dateien cmp gleich zu 558; Sniper.lua/Watcher.lua ohne
   Fremd-Zugriff ✓. Feldnamen gegen ahledger.com/developers geprüft (median, minBuyout, quantity, median7d, median30d, low30d, high30d, soldPerDay,
   market, updated, snapshot) = identisch ✓; Format von updated/GetMarket() nennt die Doku nicht – Protokoll AHLEDGER-API misst es, richtig so.
