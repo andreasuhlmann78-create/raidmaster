@@ -1,0 +1,33 @@
+AHSentinel 0.65.554 – Spieltest 04.12., NIEDRIG: AHS-MV-RENDITE1 + AHS-BK-ZAHL1 – umgesetzt, zur Prüfung
+Zeit 14:14 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. MV-RENDITE1 (UI_MarketView.lua MV:RankLine, nur Anzeige): "Bringt etwa X je Tag für 1g Einsatz" (= Gewinn/Einsatz ÷ 1 Tag, weil r.days nie gesetzt
+  ist – Code belegt, K:RankScore) ersetzt durch "Gewinn X aus Y Einsatz (Verkauf ca. N Std./Tage (gemessen, n Verkäufe)) – sicherere Wege kommen zuerst";
+  N = Median Einstellen->Verkauf aus Ledger:SellSpeed (eigene Buchungen, ab 3 abgeschlossenen Einstellungen); ohne Messung "Verkaufsdauer noch nicht
+  gemessen". Rangfolge (RankScore) unverändert. Spalte "Zahl": Kopf-Tooltip "Gewinn der Zeile; bei eigener Ware (verkaufen, Mein Lager) der Erlös bzw.
+  Wert." Alter Schlüssel entfernt, 4 neue in 10 Locale-Dateien (+ esMX). TestRoutine T819 auf den neuen Satz angepasst (gewollt).
+2. BK-ZAHL1 – Ursachen belegt im Code (keine Daten vom 04.12. hier; Werte aus dem Bild des Supervisors):
+  (a) 26 % gegen +25 %: Tabelle "Rendite" (Activity:BusinessBooks) rechnet die Entzauber-Ausbeute (Buchung "dey") zum Entzaubern, die Details
+      ("Rendite je Weg", Books BK:Details aus byType) nicht. Jetzt Details de = (Gewinn + Ausbeute) / eingesetzt – gleiche Rechnung. Erwartung im Bild:
+      Unterschied der beiden Gewinne = Zeile "Entzauber-Ausbeute" in den Details (bitte am Bild gegenprüfen).
+  (b) Kopf "Eingesetzt" gegen Tabelle Gesamt "eingesetzt": Tabelle zählt verfallene Einzahlungen bei "Sonstiges" zum Eingesetzten (Spaltentooltip sagt
+      das), der Kopf führt sie als "Gebühren" – beide richtig, Summe Gewinn gleich. BENANNT: Tooltip der Zeilen "Gesamt"/"Sonstiges": "eingesetzt X =
+      Einkauf/Material Y + verfallene Einzahlungen Z (im Kopf: Eingesetzt und Gebühren getrennt)". Keine Rechnung geändert (Sonstiges-Zeile bleibt, damit
+      die Summe der Arten = Kopfzeile bleibt; eine eigene Zeile hätte die 7 sichtbaren Zeilen überschritten).
+  (c) Zeile neben den Knöpfen (Ansicht Rendite): gemessen 806 px auf 337 px (deDE) bzw. 236–284 px (fr/es/it/pt/ru) – abgeschnitten. Jetzt gestuft: ganze
+      Rechnung, sonst "Rendite N %  ·  Stundenlohn", sonst "Rendite N %"; ganze Zeile im Tooltip. Dabei gefunden: "Dein Stundenlohn heute" und "zu wenig
+      Daten" waren in allen 9 Übersetzungen englisch – übersetzt.
+  BEFUND (nebenbei, gemessen): in den Übersetzungsdateien stehen noch 45–70 Werte gleich wie Englisch (frFR 70, ruRU 46, koKR 46, zhCN 45) – nicht
+  Teil dieses Auftrags; Liste auf Wunsch, Vorschlag: eigener Auftrag "Übersetzungen nachziehen".
+3. TESTS
+  s495_spieltest_rendite (8 Prüfungen, 12 Sprachen): ohne Messung, 30 Std. (5 Verkäufe), 74 Std. -> 3 Tage, kein "je Tag", RankScore, Kopf-Tooltip. 12/12 PASS.
+  Gegenprobe 0.65.553: FAIL 5.
+  s496_spieltest_bk_zahl (11 Prüfungen, 12 Sprachen UI_REAL): a) Details Entzaubern (296'000 + 9'777) / 1'183'963 = 25,83 % -> 26 %; b) Tooltip Gesamt
+  mit 129g91s42 = 129g62s09 + 29s33, Flippen ohne; c) Zeile passt in allen 12 Sprachen (deDE 308/337 px, frFR 78/241 px, zh 199/376 px), Tooltip mit
+  ganzer Rechnung. 12/12 PASS. Gegenprobe 0.65.553: FAIL 5.
+  131 Szenarien mit Markt-Reiter/Heute/Buchhaltung/Activity (grep, UI_REAL) auf 554 PASS. TestRoutine T656 (Rendite je Weg ohne Ausbeute) unverändert.
+  FULL geteilt (run_par.sh, PAR=2, allein): 751 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 2479 s · funktion 439 s (2 Arbeiter) · zeit 2037 s (allein) · Einheiten ohne Ausgabe 0).
+
+md5 Zip: 14e7fd1447558e6e25d86399e9d20bac (114 Dateien), addon_check: OK
+OFFEN: WA-KOPF1 (Freigabe UI_Watcher.lua), MV-GEIST1 (Bild /fstack), LECK1 b (Upload).

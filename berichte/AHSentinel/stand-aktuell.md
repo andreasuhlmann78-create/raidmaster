@@ -1,12 +1,12 @@
-# Stand 04.12.2026 13:25 · Version 0.65.553 veröffentlicht (NIEDRIG: ML-TIP1, TT-DOPPEL1, MV-LEER1, VK-TEXT1, zur Prüfung); 549–551 abgenommen; 552 zur Prüfung
+# Stand 04.12.2026 14:14 · Version 0.65.554 veröffentlicht (MV-RENDITE1 + BK-ZAHL1, zur Prüfung); 549–552 abgenommen; 553 zur Prüfung
 
 ## Gerade in Arbeit
-- 0.65.554 MV-RENDITE1: Kopie /tmp/claude-0/ahs554 gebaut (RankLine-Satz, Spalte "Zahl" mit Kopf-Tooltip, T819 angepasst); Test s495 im Scratchpad.
+- Spieltest 04.12.: alle Befunde umgesetzt (548–554). Nichts in Arbeit.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.554 testen (12 Sprachen, Gegenprobe 553, FULL), veröffentlichen.
-2. BK-ZAHL1: Activity:BusinessRows ("eingesetzt" inkl. verfallene Einzahlungen) gegen Books d.ways (Rendite je Weg) mit echten Daten belegen, dann angleichen/benennen.
-3. WA-KOPF1 nur mit Freigabe UI_Watcher.lua. Vollscan-Speicher/Zeiten (LECK1 b) aus dem nächsten Upload im Bericht nennen.
+1. Neue Aufträge abwarten/lesen (Repo alle 15 Min.). GEHIRN-PLUS erst nach Start UP-AUSWERTUNG1 (RaidMaster).
+2. Wartet auf Nutzer/Daten: MV-GEIST1 (Bild /fstack), LECK1 b (Upload: Vollscan-Speicher/Zeiten), BK-ZAHL1 (a) am Bild gegenprüfen.
+3. Vorschlag im Bericht 554: Auftrag "Übersetzungen nachziehen" (45–70 englische Werte je Übersetzung).
 
 ## Offen beim Nutzer
 - Freigabe UI_Watcher.lua (WA-KOPF1), B2.
