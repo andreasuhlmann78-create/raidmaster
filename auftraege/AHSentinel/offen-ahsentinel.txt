@@ -10272,6 +10272,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   21s05 Gewinn / 9s05 Einsatz bei Annahme "an einem Tag verkauft". Als Zahl übertrieben verlockend (Gier, psychologie.md). Vorschlag: "Gewinn 21s05
   aus 9s05 Einsatz (Verkauf ca. N Tage)" – Verkaufsdauer aus eigener Messung. Ebenso Spalte "Zahl": Zeile 1 zeigt Erlös (2g95), die anderen Gewinn –
   in der Spalte eine Grösse oder Kopf/Tooltip benennen.
+  Pos. 4 (08:17–08:19, Expertenmodus, 3 Bilder): Leiste 9 Ansichten + Aktualisieren passt, nichts abgeschnitten – OK (B8). "Unter Ø30": 6 Zeilen,
+  nur "Details", Text "jetzt 24s98 (−37 % zu Ø30 39s50) – AHledger, vor 1 Std." nachgerechnet −36,8 % ✓, 21s49 zu 26s06 −17,5 % -> −18 % ✓ – OK.
+  "Flippen": leer mit Grund "Kein Flip unter deiner Kaufgrenze (realistischer Wiederverkauf aus Angebot und Absatz)" – B6-Zeilen im Feld nicht
+  sichtbar (keine Flips), bleibt durch s484 belegt.
+  HINWEIS MV-LEER1 (NIEDRIG): Details-Feld ohne gewähltes Item zeigt die Achsenbeschriftung "Preis (oben) und Angebot (unten), 14 Tage" ohne
+  Grafik – ohne Auswahl ausblenden oder "Zeile wählen für Details".
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
