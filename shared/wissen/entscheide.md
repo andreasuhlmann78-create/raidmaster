@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 07:28 | Job-Repo NICHT öffentlich machen: "die Daten dürfen nicht einsehbar sein, falls AHledger kontrolliert". | Alles rund um AHledger (Job-Repo, Daten-Repo, Verlauf, Protokolle) bleibt privat. Läuft der Zeitplan bis 09:17 nicht: Nutzer nimmt GitHub Pro (Supervisor meldet). |
 | 05:09 | GitHub Pro (4 USD/Monat): "einfach melden, dann machen wir einen Pro" – wenn das Actions-Kontingent knapp wird. | Supervisor beobachtet den Verbrauch (Läufe aller privaten Repos) und meldet dem Nutzer rechtzeitig, bevor Actions stehen bleiben. Kein Wechsel ohne Meldung. |
 | 05:07 | GitHub-Konto: kein Pro (Gratis-Plan, 2'000 Actions-Minuten/Monat für private Repos). Pro nicht nötig. | Job-Repo bleibt bei EINEM Lauf je Stunde (Minute 17). Neue Actions-Läufe in privaten Repos immer gegen das Kontingent rechnen (heute ~1'360 Min./Monat). |
 | 04:31 | F2 (AHledger-Absatz als Hauptwert): "Dann sammeln wir erstmal Daten" – nach Supervisor-Analyse (Preise passen, Absatz 4,6× / 13× zu hoch, 59 % über Angebotsmenge). Neue Repos (Job-Repo, Datenbank) erstellt der Nutzer mit dem Supervisor, sobald er am Laptop ist. | AHSentinel: F2 NICHT umsetzen, eigene Messung bleibt beim Absatz massgebend, AHledger-Preise wie gebaut. Neu entscheiden, wenn stündliche Daten (UP-FREMD-ZENTRAL/VERLAUF/AUSWERTUNG1) den Faktor belegen. RaidMaster: Einrichtung Job-Repo mit dem Nutzer am Laptop. |
