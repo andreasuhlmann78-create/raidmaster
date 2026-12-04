@@ -29,6 +29,8 @@ import time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import fremd  # noqa: E402
+sys.path.insert(0, HERE)
+import aktivitaet  # noqa: E402
 
 BRANCH = "verlauf"
 INDEX = "verlauf/index.json"
@@ -158,6 +160,7 @@ class Verlauf:
         index["staende"].sort(key=lambda s: s[0])
         entries = dict(files)
         entries[p] = self.api.blob(stunden_datei(stand, items, von))
+        akt = self._aktivitaet(files, entries, index, stand, items)
         alle = [int(s[0]) for s in index["staende"]]
         verdichtet = self._verdichten(files, entries, max(alle))          # Frist ab dem NEUESTEN Stand (Nachtragen alter Stände)
         lk = luecken(alle)
@@ -173,12 +176,44 @@ class Verlauf:
         elif not self.api.create_ref(BRANCH, commit):
             self.api.set_ref(BRANCH, commit)
         groesse = sum(int(e.get("size") or 0) for e in self.api.tree(commit))
+        if akt.get("abgang_h") is not None:
+            self.log(f"Aktivität: Zugänge {akt['zugang_h']}/Std., Abgänge {akt['abgang_h']}/Std. über {akt['dt_min']} Min., "
+                     f"Abgang ÷ AHledger-Absatz {akt['abgang_zu_absatz']}, Stück im AH {akt['menge']}")
         self.log(f"Verlauf: Stand {time.strftime('%d.%m. %H:%M', time.gmtime(stand))} UTC gesichert (von {von}, Items {len(items)}); "
                  f"Stände {len(alle)}, ausgefallene Stunden {len(lk)}" + (f", verdichtet {len(verdichtet)} Tag(e)" if verdichtet else "")
                  + f", Grösse {groesse / 1048576:.1f} MB")
         if groesse > WARN_BYTES:
             self.log(f"Verlauf: Zweig über {WARN_BYTES // 1048576} MB – Verdichtung auf Wochenwerte nötig (Plan A4).")
         return "gesichert"
+
+    def _aktivitaet(self, files: dict, entries: dict, index: dict, stand: int, items: dict) -> dict:
+        """UP-AUSWERTUNG1 (erster Teil): Zeile dieses Stands gegen den Vorgänger + Zeile des Nachfolgers neu (aktivitaet.py)."""
+        neu = {iid: (t[1], t[0], t[2], t[7]) for iid, t in items.items()}   # wie lies_stunde: minBuyout, median, menge, absatzx10
+        cache = {stand: neu}
+
+        def rows(t):
+            if t not in cache:
+                sha = entries.get(pfad(t))
+                cache[t] = lies_stunde(self.api.blob_text(sha))[1] if sha else None
+            return cache[t]
+
+        staende = sorted({int(x[0]) for x in index["staende"]})
+        i = staende.index(int(stand))
+        vor = staende[i - 1] if i > 0 else None
+        nach = staende[i + 1] if i + 1 < len(staende) else None
+        alt: dict = {}
+        if files.get(aktivitaet.DATEI):
+            try:
+                alt = {int(z["stand"]): z for z in json.loads(self.api.blob_text(files[aktivitaet.DATEI]).decode("utf-8"))["staende"]}
+            except (ValueError, KeyError, TypeError):
+                self.log("Aktivität: aktivitaet.json unlesbar – neu begonnen.")
+        vr = rows(vor) if vor is not None else None
+        z = alt[int(stand)] = aktivitaet.zeile(stand, neu, vor if vr is not None else None, vr)
+        if nach is not None and rows(nach) is not None:
+            alt[nach] = aktivitaet.zeile(nach, rows(nach), int(stand), neu)
+        doc = {"format": 1, "felder": "siehe zentral/aktivitaet.py", "staende": [alt[k] for k in sorted(alt)]}
+        entries[aktivitaet.DATEI] = self.api.blob(json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+        return z
 
     def _verdichten(self, files: dict, entries: dict, neuester: int) -> list[str]:
         """Tage, die ganz älter als STUNDEN_TAGE Tage vor dem neuesten Stand sind -> Tageswerte; Stundendateien aus dem Baum."""
