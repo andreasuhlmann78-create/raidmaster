@@ -1,0 +1,34 @@
+AHSentinel 0.65.549 – Spieltest 04.12., MITTEL: AHS-MV-DOPPEL1 + AHS-ML-KNOPF1 – umgesetzt, zur Prüfung
+Zeit 10:13 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. MV-DOPPEL1 – URSACHE BELEGT (Code + echte Daten PC 03.12. 10:36, nur gelesen):
+  Daten: A.db.recipes je Charakter – Charakter 1: Berufe "" (25 Rezepte) und "Schneiderei" (20), 20 Produkte doppelt (u. a. 2997, 2996, 4240, 4238,
+  5542); Charakter 3: "Kochkunst" (5) und "" (16), 5 doppelt. Code: Cr:Remember (Crafting.lua) speicherte unter "title = api.title() or kind";
+  GetTradeSkillLine/GetCraftDisplaySkillLine liefern beim ersten Öffnen teils "" (nicht nil) -> Schlüssel "". Cr:KnownRecipes legte alle Berufe flach
+  zusammen -> Cr:TodaySuggestions und Comfort Schritt 9 (owncraft) bekamen dasselbe Produkt zweimal -> zwei Zeilen "Stelle 3x … her".
+  UMSETZUNG (Crafting.lua, Comfort.lua):
+  - Remember: leerer Name -> nichts speichern; Nachladen höchstens 5× im Abstand von 1 s, solange dasselbe Fenster offen ist (Zähler je Öffnen,
+    keine Sperre ohne Zeitlimit). Ganz ohne Name (nil) wie bisher die Art ("trade"/"craft"/"modern").
+  - KnownRecipes: je Produkt EIN Rezept; Vorrang Beruf mit Namen vor "" bzw. nur der Art, sonst der neuere Stand (e.t); Berufe sortiert (gleiches
+    Ergebnis bei jedem Lauf). Gespeicherte Daten bleiben unverändert (schon vorhandene "" -Einträge stören nicht mehr, werden nicht gelöscht).
+  - Comfort Schritt 9: zusätzlich je Produkt höchstens eine Herstell-Zeile (owncraft/craft/chaincraft) – gleiche Regel wie schon zwischen craft und
+    chaincraft (Z. 1129).
+2. ML-KNOPF1 – URSACHE (UI_MarketView.lua MV:BuildStock): Knopf = Weg nur bei Ware in den Taschen dieser Figur, sonst immer "keep".
+  UMSETZUNG: Weg vorhanden (Verkaufen/Entzaubern/Händler), Ware nicht in den Taschen: Bank > 0 -> "Aus der Bank holen", sonst Post > 0 -> "Aus der Post
+  holen"; Klick = nur Hinweis im Chat, nichts wird bewegt (kein Kauf/Einstellen). "Behalten" nur noch ohne Weg bzw. Ware nur im AH/bei anderer Figur.
+  2 Beschriftungen + 2 Hinweise in allen 10 Locale-Dateien (+ esMX). Breite gemessen (Knopf 136 px, Platz 128 px): längste frFR "Prendre au courrier"
+  106 px, deDE 101 px, itIT 101 px, sonst ≤ 95 px.
+  TestRoutine T790 erwartete "Knopf keep" für Y (Weg Entzaubern, Bank 1 + Post 3) -> jetzt "Knopf bank" (gewollte Änderung, in der Prüfung vermerkt).
+
+3. TESTS
+  s489_spieltest_doppel_knopf (neu, 24 Prüfungen, 12 Sprachen UI_REAL): a) Name "" beim Öffnen -> kein Schlüssel "", nach 1 s Nachladen unter
+  "Alchemie"; a2) Name bleibt leer -> genau 1 + 5 Versuche; b) gespeicherte Doppel ("" neuer als "Alchemie") -> KnownRecipes ohne Doppel, Beruf mit
+  Namen, Daten unverändert; c) Heute tun: je Produkt eine Herstell-Zeile; d) Mein Lager: Taschen -> Einstellen, Bank+Post -> Bank, nur Post -> Post, ohne
+  Weg -> Behalten; e) Klick nur Hinweis; f) Breite 12 Sprachen. 12/12 PASS. Gegenprobe auf 0.65.548: FAIL (6 Prüfungen rot, Abbruch bei b – auf 548 gibt
+  es keine Rezepte unter dem Namen, weil sie unter "" liegen).
+  Alle 47 Szenarien mit Rezepten/Remember/owncraft/Ketten/Mein Lager/TodayActions (grep) auf 549 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 744 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 2349 s · funktion 413 s (2 Arbeiter) · zeit 1933 s (allein) · Einheiten ohne Ausgabe 0). Hinweis: s490 (nächste Version) wurde während des Laufs ans Ende von scenarios_new.lua angehängt – nicht im Plan, kein Lauf betroffen (0 Fehler, Einheiten ohne Ausgabe 0); künftig erst nach dem FULL.
+
+md5 Zip: 8d1908ab124ec83825b488d3299ae941 (113 Dateien), addon_check: OK
+NEUE ENTSCHEIDE 09:42 gelesen (AHS-MW-WARN1, AHS-SE-KOST1 HOCH) -> kommen in 0.65.550 (vor AHS-CREDITS1, das wird 0.65.551).

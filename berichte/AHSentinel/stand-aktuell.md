@@ -1,25 +1,24 @@
-# Stand 04.12.2026 09:23 · Version 0.65.548 veröffentlicht (Spieltest HOCH: MV-MW1 + VK-EINSTAND1, zur Prüfung); 0.65.523–0.65.547 abgenommen
+# Stand 04.12.2026 10:13 · Version 0.65.549 veröffentlicht (Spieltest MITTEL: MV-DOPPEL1 + ML-KNOPF1, zur Prüfung); 0.65.548 abgenommen
 
 ## Gerade in Arbeit
-- Spieltest 04.12. Befunde abarbeiten (Supervisor 08:20–08:48, auftraege/AHSentinel/offen-ahsentinel.txt ab "SPIELTEST 04.12.").
+- 0.65.550: AHS-MW-WARN1 (Learn.lua LossWarnings: AHledger Ø7 ≥ mv0 -> keine Warnung) + AHS-SE-KOST1 (Seller.lua Se:BuyCost = BK:Position, sonst 30-T.-Ø;
+  CostPerPiece/WarnRule/NoPriceData/OnSold). Kopie /tmp/claude-0/ahs550 gebaut, Test s490 angehängt (nicht committet), noch nicht gelaufen.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.549 ML-KNOPF1 (Knopf "Aus der Bank holen"/"Aus der Post holen" statt "Behalten" bei Weg ≠ Behalten) + MV-DOPPEL1 (je Produkt eine Zeile;
-   Ursache mit Daten PC 03.12. belegen: Cr:KnownRecipes doppelt?).
-2. TT-LABEL1 (Tooltip-Beschriftung nach Inhalt: "Günstigstes Angebot (Scan vor N)", "AHledger (günstigstes)"; TestRoutine 7038, 9871, 16698, 21775, 22578).
-3. MV-KOPF1 (Kopf Markt-Reiter "Stand" über "Markterfahrung") + Verdacht MV-GEIST1 messen.
-4. NIEDRIG: ML-TIP1, TT-DOPPEL1, MV-RENDITE1, MV-LEER1, BK-ZAHL1, VK-TEXT1. WA-KOPF1 braucht Freigabe UI_Watcher.lua.
+1. 0.65.550 testen (s490 12 Sprachen, Gegenprobe 549, betroffene Szenarien, FULL; RESULT-Zeilen 549 vs 550 vergleichen), veröffentlichen, diff Seller.lua im Bericht.
+2. 0.65.551 AHS-CREDITS1 (Reiter Credits; Quellen: AHledger, Disenchantry 1.1.2 MIT, warcraft.wiki.gg, QuestieDB GPL-3.0, wow-classic-items MIT, Wowhead-Forever via Disenchantry).
+3. TT-LABEL1, MV-KOPF1 (+ MV-GEIST1 messen), dann NIEDRIG: ML-TIP1, TT-DOPPEL1, MV-RENDITE1, MV-LEER1, BK-ZAHL1, VK-TEXT1.
+4. Vollscan-Speicher/Zeiten (LECK1 b) aus dem nächsten Upload im Bericht nennen.
 
 ## Offen beim Nutzer
-- Freigabe SN-Dateien: Seller.lua (Kostenbasis Mindestpreis = Einstand statt 30-T.-Ø, VK-EINSTAND1), UI_Watcher.lua (WA-KOPF1), B2.
-- Entscheid MV-MW1: Verlust-Warnung unterdrücken, wenn AHledger Ø7 ≥ Kauf-Marktwert? (heute nicht, Grenze "Verkaufen nie aus AHledger").
+- Freigabe UI_Watcher.lua (WA-KOPF1), B2.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 04.12. 08:48: Verbindungsabbruch während Vollscan 2 hat nichts mit AHS zu tun (VS-DC1 kein Befund).
+- 04.12. 09:42: MW-WARN1 (AHledger nur Bremse), SE-KOST1 (Freigabe Seller.lua nur Kostenstelle).
+- 04.12. 09:56: 3 Vollscans "laufen gut"; Wächter wartet (kein Befund, VS-DC1 erledigt).
 
 ## Wichtig zu wissen
-- Vor dem FULL betroffene Prüfungen in scenarios_*.lua UND in TestRoutine.lua (Addon) suchen.
-- Test-Items ohne eigenen Preis: NACH FillMarket/Scan anlegen. Tooltip-Texte mit Beträgen: Anfang/Ende um den Betrag vergleichen.
-- FULL: run_par.sh (PAR=2), allein; neue Tests auf ahs-tests-vorab. Container-Neustart möglich -> Lauf neu starten.
+- Während FULL scenarios_new.lua nicht ändern (549: s490 versehentlich angehängt, ohne Folgen).
+- Vor dem FULL betroffene Prüfungen in scenarios_*.lua UND TestRoutine.lua suchen.
 - Vor pub.sh: checkout main, pull, merge --ff-only ahs-tests-vorab; danach checkout -B ahs-tests-vorab main.
-- Spieldaten nur in /tmp/claude-0/pc0612 (PC 03.12. 10:36) und lap1204 – nie ins Repo. pub.sh nur mit SRC=build.
+- Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo. pub.sh nur mit SRC=build.
