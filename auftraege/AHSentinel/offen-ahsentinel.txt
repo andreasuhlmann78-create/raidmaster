@@ -10312,6 +10312,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   BEFUND ML-TIP1 (NIEDRIG): nach dem Blättern auf Seite 2 zeigt der Zeilen-Tooltip über "34× Zinnerz" noch den Text der Zeile 5 von Seite 1
   ("18× Schwerer Stein – Verkaufen … Warten bis morgen kostet etwa 5s29") – Tooltip beim Seitenwechsel neu setzen/schliessen. Test UI_REAL.
   Hinweis: Kopf-Überlappung MV-KOPF1 auch in "Mein Lager" ("Stand 08:15" über "Markterfahrung …").
+  Pos. 10 Übersicht (08:33–08:34, 3 Bilder): Kacheln, Preisanstiege/-rückgänge mit Seiten – OK. Tooltips nachgerechnet: Rotbrauner Hut "jetzt −21 % zu
+  Ø7" (2g19s99 / 2g79s14 = −21,2 %) ✓, Ø7 > Ø30 -> "steigend" ✓; Muster Lederschuhe des Aufsehers Ø7 38s04 < Ø30 67s08 -> "fallend" ✓, −61 % ✓;
+  "Herstellen lohnt nicht −75s21 (Entzaubern 96s11 − Material 1g71s32)" ✓.
+  HINWEIS TT-DOPPEL1 (NIEDRIG, "nichts doppelt"): Vergleichs-Tooltip "Ausgerüstet" (Item ohne Preisdaten) zeigt "AHSentinel: noch keine Preisdaten ·
+  Händlerpreis 7c" UND darunter "Händler: 7c" – derselbe Wert zweimal. Eine Zeile.
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
