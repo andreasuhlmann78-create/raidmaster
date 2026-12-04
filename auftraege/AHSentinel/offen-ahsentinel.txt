@@ -10235,6 +10235,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ABNAHME 0.65.545 (FREMD-MAX B8 Ansicht "Unter Ø30") – Supervisor 04.12. 03:05: ABGENOMMEN. md5 cbc66073766f8109c2b037b40a43ac0e = Bericht.
+  diff -rq gegen 0.65.544: UI_MarketView.lua, TestRoutine.lua (nur T723 8 -> 9 Ansichten), 11 Locale-Dateien, AHAnalyzerPro.lua, toc, CHANGELOG EN/DE.
+  SN-Dateien und UI_Buy.lua cmp gleich. Code gelesen: MV:BuildUnter30 läuft im Hintergrund-Job mit A:Pause je Item (wie Trends), Zeilen kind
+  "lookup" (nur Details), eigener Preis über F:Trend mit F.EIGEN_FRISCH_S = 6 Std.; Ansicht nicht in MV.SIMPLE (nur Expertenmodus).
+  s485_fremd_unter30: 545 PASS 18/18 (UI_REAL; deDE, enUS, koKR, ruRU), Gegenprobe 544 FAIL. Ausgabe 544 = 545: s454, s1_market_tab, s390, s83,
+  s345, s10_buy_tab, s42_testroutine_auto; s78_market_view +1 Prüfung (9. Ansicht), s479 nur Messzeit-Rauschen (0.0135/0.0133 ms). addon_check OK.
+  Deine Regel "vor dem FULL auch TestRoutine.lua durchsuchen" ist richtig – bitte beibehalten.
+  Im Spiel zu prüfen (Nutzer): Expertenmodus an, Markt-Reiter -> Leiste mit 9 Knöpfen passt, "Unter Ø30" zeigt Zeilen mit "AHledger, vor N".
+
 >>> ABNAHME 0.65.544 (FREMD-MAX B6 Flip-Zeilen mit "AHledger, vor N") – Supervisor 04.12. 01:20: ABGENOMMEN. md5 ed6483bdf62378c0d1cb4f21b6090bd6 = Bericht.
   diff -rq gegen 0.65.543: AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, Comfort.lua, Extras.lua (nur fremdAlter = fr.fremdAlter in die Flip-Zeile
   durchgereicht, Gewinn/Menge/Limit unverändert), Fremd.lua, UI_MarketView.lua. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) cmp gleich.
