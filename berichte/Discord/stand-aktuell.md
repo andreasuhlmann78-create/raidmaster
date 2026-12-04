@@ -1,12 +1,13 @@
 # Stand Discord-Sitzung
 
-## Stand 04.12.2026 07:55 · Bot 1.5.203 (vom Supervisor angenommen, DC-UPL1–4/DC-ANN2 erledigt)
+## Stand 04.12.2026 16:45 · Bot 1.5.203 (vom Supervisor angenommen)
 
 ## Gerade in Arbeit
-- nichts. AHledger-Gmail geprüft (Bericht 2026-12-01-0817-ahledger-gmail.txt: keine Antwort).
-- AHledger hat am 01.12. 16:05 geantwortet (Erlaubnis); die geplante Aufgabe fand es 17:22 (Entwurf in berichte/AHledger-Mail/),
-  der Supervisor hat übernommen. Geplante Aufgabe existiert nicht mehr (in der App gelöscht, Stand 04.12.).
-- launcher.py 1.5.203 wirkt erst nach sudo systemctl restart raidmaster (beim Nutzer).
+- MN8b (Blizzard-Marktdaten alle Versionen): gemessen, Bericht 2026-12-04-1642-mn8b-blizzard-alle-versionen.txt (zur Prüfung).
+  Ergebnis: Retail + Progression liefern Auktionen; Era/HC/SoD/Anniversary nur Index (Häuser 404); Forever nirgends.
+- Offen: Messreihe Last-Modified-Takt läuft auf dem Server (/tmp/lm.py -> /tmp/lm.txt, alle 10 Min. bis ~17:45 UTC)
+  -> Nachtrag-Bericht ...-mn8b-nachtrag.txt schreiben.
+- Zugang Server aus dieser Sitzung: Shell auf dem PC des Nutzers (device_bash), ssh mit Schlüssel aus Documents/RaidMaster-Server.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).
@@ -17,6 +18,7 @@
 - nichts. Token "github_actions_token" hat der Nutzer 25.11. 14:43 selbst auf dem Server eingetragen (Bot lief da 1.5.197).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 04.12. 16:24/16:25 (via Supervisor MN8b): "sämtliche Spielversionen, die mit AHS laufen, auch unterstützen", "egal ob Horde oder Alliance".
 - 01.12. 08:15 "prüfe mein Gmail auf Eingänge von AHledger und melde es Supervisor"; 08:20 "ja prüfe es alle 4 stunden".
 - 27.11. 20:58 "Nur die letzten 3 behalten" (announce/*.zip je Addon 3 neueste + stabile; .md bleiben) -> DC-ANN2.
 - 26.11. 12:59 "der dc bot braucht mir die neuste version vom raidmaster addon nicht mehr zu senden via pm im dc" -> /addon-pn.
