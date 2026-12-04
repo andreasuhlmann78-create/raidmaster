@@ -10235,6 +10235,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ABNAHME 0.65.551 (AHS-CREDITS1, Reiter "Credits") – Supervisor 04.12. 12:35: ABGENOMMEN. md5 7679b401f5568bd3caf5b432cab006bd = Bericht (114 Dateien,
+  neu UI_Credits.lua). diff -rq gegen 0.65.550: UI_Credits.lua (neu), UI_Main.lua, UI_MarketView.lua, 11 Locale-Dateien, Version, toc, CHANGELOG.
+  SN-Dateien und Fremd.lua cmp gleich (Tooltip-Nennung unverändert 1×). s491: 551 PASS 33/33 (UI_REAL), ptBR/zhCN 34/34, Gegenprobe 550 FAIL 11.
+  s272_testroutine_alles auf 551 allein PASS 28/28 (T310 im FULL = Zeitmessung unter Last, Vollscan.lua unverändert) – kein Befund. addon_check OK.
+  Quellenliste vollständig und mit Lizenzen (AHledger, Disenchantry MIT, Wowhead über Disenchantry, warcraft.wiki.gg, QuestieDB GPL-3.0,
+  wow-classic-items MIT, Blizzard) – gut. Im Spiel prüfen (Nutzer): Reiter "Credits" neben "Buchhaltung", Text ganz lesbar, Kopierfeld ahledger.com.
+
 >>> ABNAHME 0.65.550 (AHS-MW-WARN1 + AHS-SE-KOST1, HOCH) – Supervisor 04.12. 11:40: ABGENOMMEN. md5 7fff55780a36ac72ebece9d9112708a7 = Bericht.
   diff -rq gegen 0.65.549: Learn.lua, Seller.lua, AHAnalyzerPro.lua, toc, CHANGELOG. Seller.lua: 23 geänderte Zeilen = genau der Bericht-diff
   (Se:BuyCost neu, 4 Stellen 717/869/911/2468) – Freigabe eingehalten; übrige SN-Dateien cmp gleich. s490: 550 PASS 20/20 (UI_REAL; deDE, itIT),
