@@ -1,0 +1,11 @@
+AHSentinel – NIEDRIG s448_remember1_messung (rot in FULL 557 und 561, einzeln grün) – Test-Fix, kein Addon-Code geändert, zur Prüfung
+Zeit 00:14 (Europe/Zurich, 05.12.). Projekt-Sitzung AHSentinel.
+
+1. KORREKTUR meiner Angabe in den Berichten 557/561: Die Zeile "500 Rezepte gemerkt von 520" stammt NICHT aus s448 – sie ist die Ausgabe von s449
+   (läuft in der Gruppe "zeit" direkt danach; im FULL-Protokoll steht sie unter dem RESULT von s448). Kein Übertrag zwischen den Szenarien.
+2. URSACHE (gerechnet aus den Messwerten, wahrscheinlich): s448 öffnet den Beruf und rückt die Uhr um 0,5 s vor = genau 5 Bilder (Sim:Advance, Schritt 0,1 s).
+   200 Rezepte à 0,1 ms in Portionen von ~6 ms brauchen ~4–5 Bilder (s449: 520 Rezepte in 11 Bildern, längstes Stück 6,0 ms). Braucht die Messung unter
+   Last ein Bild mehr, ist sie nach 0,5 s noch nicht fertig -> lastRemember/Protokoll fehlen -> genau die 2 roten Prüfungen (200 Rezepte / Protokoll).
+3. FIX (nur Test): nach dem Öffnen T.waitFor (bis 5 s), bis lastRemember gesetzt und die Protokollzeile da ist; alle Prüfungen unverändert (200/200,
+   Dauer ≥ 8 ms, Protokoll, nur einmal je Sitzung, Wichtige Zeilen). Läufe auf 0.65.563: 3× allein PASS, 4× zu dritt parallel (mit s449) PASS.
+   Code-Repo ahs-tests-vorab a5e0777. s272/T310 (Zeitmessung) bleibt beobachtet.
