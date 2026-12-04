@@ -10248,6 +10248,19 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   "(günstigstes)"; Ausnahme "(letztes Angebot vor N)" bleibt. Keine Rechnung ändern. 12 Sprachen, Breite messen, Test: Text der Zeile nennt die Grösse,
   die die Zahl ist (Gegenprobe 0.65.547 FAIL). Bitte TestRoutine-Stellen (7038, 9871, 16698, 21775, 22578) mitziehen.
   Hinweis (kein Befund, F2 ruht): "167 Stück · ~207/Tag (geschätzt)" – Absatz > Angebot, als Schätzung gekennzeichnet, so lassen.
+  Pos. 2 (08:14, Oberberaterumhang iLvl 59): "Entzaubern ≈" korrekt NICHT gezeigt (eigener Entzauberwert da). Nachgerechnet: Tabelle 56–60
+  (75 % 1–2 Illusionsstaub, 20 % 1–2 Gr. ewige Essenz, 5 % Gr. glänzender Splitter) = warcraft.wiki; Wert 1g40 ✓; gemischt (1g75s92+3g15s22)/2 ✓;
+  "Entzaubern statt verkaufen −25s91" = 1g74s91 × 0,95 − 1g40s26 ✓. Bestätigt TT-LABEL1 (1g74s91 ist günstigstes Angebot, nicht Marktwert).
+  Pos. 3 (08:15, Markt-Reiter einfache Ansicht, Bild): Details "… 2 weitere Zeile(n) – Maus auf die Details" – OK; "Menge 38 · gemischt, AHledger,
+  vor 1 Std." – OK. Flippen erst im Expertenmodus (Pos. 4).
+  BEFUND MV-KOPF1 (MITTEL, Überlappung): Kopf des Markt-Reiters – "Stand 08:15" liegt genau über "Markterfahrung je Stufe: noch zu wenig Daten
+  (0 von 5 Tagen)" (beide lesbar nur halb). Breite/Lage messen (UI_REAL, 12 Sprachen), keine zwei Texte auf derselben Fläche; Test wie s485 e.
+  BEFUND MV-DOPPEL1 (MITTEL, "nichts doppelt"): Liste "Heute" zeigt die Zeile "Stelle 3x Leinenumhang her (+24s64 je Stück) · Zutaten fehlen: 2 ·
+  73s92" ZWEIMAL untereinander (gleicher Text, gleiche Zahl). Ursache belegen (zwei Rezepte/zwei Wege für dasselbe Ergebnis-Item? Charaktere?),
+  dann je Ergebnis-Item höchstens eine Zeile (die bessere) – Test mit zwei Wegen zum selben Item, Gegenprobe 0.65.547.
+  VERDACHT MV-GEIST1 (zu messen): rechts im Kopf und hinter der Liste schimmern blasse fremde Texte durch (z. B. "… der Beste", Zahlen "7"/"2"),
+  vermutlich Schriftzeilen einer ausgeblendeten Ansicht, die nicht verborgen werden. Im Nachbau UI_REAL prüfen: sichtbare FontStrings ausserhalb
+  der aktiven Ansicht = 0.
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
