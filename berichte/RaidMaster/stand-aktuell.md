@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 04.12.2026 20:16 · Uploader 2.3.38 (main 0cdef23d) · Prüfzweige gehirn-1 (f1efd531), maerkte-messen-1 (770e3375)
+## Stand 04.12.2026 21:45 · Uploader 2.3.38 (main 47e4921f) · Prüfzweige uploader-2.3.39 (9da4a604), maerkte-messen-1
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -12,7 +12,7 @@
 - AUSWERTUNG1 Teil 1 (Aktivität, AKT-1/AKT-2) angenommen 08:55, fast-forward main e0a801d7 (Bericht 1310).
 - 2.3.38 (ZEN-500) + Teil 2 + AKT-3 angenommen 19:10 -> main b8f17c97 (Bericht 1915).
 - eigen-3 angenommen 19:35 -> main 0cdef23d. Messwerkzeug: MM-RETRY/MM-DOPPEL behoben -> 770e3375 (Bericht 1940), Lauf durch Supervisor.
-- GEHIRN-PLUS Stufe 1 (Vorrang 20:12): Prüfzweig zentral-gehirn-1 f1efd531, Param.lua im Zweig verlauf (Bericht 2016).
+- GEHIRN-PLUS Stufe 1 angenommen 20:30 -> main 47e4921f. Stufe 2 (Param.lua ins Spiel): Uploader 2.3.39 auf Prüfzweig, md5 9dc124ed (Bericht 2145).
 - MARKT-ALLE: Plan angenommen 19:35 (S1–S5); S2 wartet auf AHS-MESSEN-ALLE.
 - GitHub-Zeitpläne konto-weit kaputt (Ticket); Anstoss künftig cron-job.org (Entscheid 15:56, Supervisor); kein Anstoss aus dem Uploader (15:51).
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
@@ -21,7 +21,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Abnahmen gehirn-1 / Messwerkzeug -> main; GEHIRN-PLUS Stufe 2 (Uploader legt Param.lua ins Spiel, mit AHS); Messlauf; MARKT-ALLE S2.
+1. Abnahmen 2.3.39 / Messwerkzeug -> main; Stufe 2 Rest mit AHS (Fc:Group-Tabelle, Journal-Felder); Messlauf; MARKT-ALLE S2.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 

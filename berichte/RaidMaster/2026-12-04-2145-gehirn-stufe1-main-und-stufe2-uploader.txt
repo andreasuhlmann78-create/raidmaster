@@ -1,0 +1,29 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 21:45
+Thema: (1) GEHIRN-PLUS Stufe 1 nach Abnahme 20:30 auf main. (2) Stufe 2, RaidMaster-Teil: Uploader 2.3.39 legt Param.lua ins Spiel. Umgesetzt, zur Prüfung.
+
+1. main: pruefung/zentral-gehirn-1 auf origin/main rebased (Inhalt gleich f1efd531), Tests 358 bestanden, fast-forward. (Ein Push traf gleichzeitig auf
+   einen anderen Push – neu gezogen, neu rebased, erneut gepusht; kein Inhalt überschrieben.) main = 47e4921f12060e5f899e8dd7437dc08566e8c03c.
+   Zip unverändert md5 0f9bcdd2 (2.3.38). Job-Repo: ref = 47e4921f.
+
+2. Uploader 2.3.39 – Prüfzweig pruefung/uploader-2.3.39, Commit 9da4a60467a800d2c4d84d0d4f94754181893c26, Zip md5 9dc124ed67723d32ccef63f525433a09
+   (25 Einträge wie bisher). Grundlage: AHS-Plan 03.12. 20:50 Punkte 2 und 5 (angenommen 21:05).
+   - fremd.Fremd.param_tick: höchstens 1× je Stunde (+ spread je Rechner) im privaten Daten-Repo, Zweig "verlauf", auswertung/Param.lua nachsehen
+     (1 Baum-Abruf bei GitHub, KEIN AHledger-Abruf). Neue Datei (anderer Prüfwert) -> prüfen -> <AddOns>/AHSentinel_Fremd/Param.lua schreiben
+     (Zwischendatei + Vergleich wie Fremd.lua), danach .toc mit "Param.lua" nach "Fremd.lua". Nur mit Daten-Repo (Gilde) und bekanntem AddOns-Ordner;
+     Spieler ohne Daten-Repo: nichts.
+   - Prüfung vor dem Schreiben (param_pruefen): ≤ 160 KB, UTF-8, "AHSentinelParamDB = {" + Ende "}", Klammern gleich, format = 1, markt =
+     forever.pvp.horde.eu (gleicher Markt wie Fremd, AHS-Plan 2), stand/gueltig_bis plausibel, nicht abgelaufen, an vorhanden. Ungültig -> nicht ins
+     Spiel, Meldung "Gehirn-Parameter: Datei der Cloud ungültig (<Grund>) – …, AHSentinel rechnet wie bisher".
+   - .toc: Param.lua steht nur drin, wenn die Datei da ist (auch wenn danach Fremd.lua neu geschrieben wird). Hinweis für Nutzer: nach dem ersten Mal
+     WoW einmal neu starten (.toc wird nur beim Start gelesen – Verdacht wie bei Fremd.lua, zu messen).
+   - Ein Fehler beim Param-Schritt stoppt den Preisabruf nie (eigener try, Meldung einmal).
+   - Meldung bei Erfolg: "Gehirn-Parameter: für AHSentinel bereit (Stand …, <n> Items, eingeschaltet | noch aus – Prüfstein nicht besser)".
+   - Cloud-Datei (zentral/gehirn.py) ergänzt für AHS-Plan 2: markt = "forever.pvp.horde.eu" und je Item status = "eigen" | "mix" | "ahledger"
+     (ahledger = keine eigenen Preise = unsicher). Format bleibt 1.
+   - Tests test_param.py 9 neu: Prüfung gültig + 7 ungültige Fälle (abgelaufen, fremder Markt, abgeschnitten, zu gross, Format 2, Tabelle fehlt,
+     Zeiten); Ablauf (geschrieben, 1×/Std., gleich, neue Datei); .toc behält Param.lua beim Neuschreiben von Fremd.lua und lässt sie ohne Datei weg;
+     ungültig nie im Spiel; ohne Daten-Repo/Zweig nichts; Fehler stört Preisabruf nicht (genau 1 AHledger-Abruf); lua5.1 lädt beide Dateien in der
+     Reihenfolge der .toc. Alle Uploader-Tests 367 bestanden. LIESMICH/README_EN je 3 bzw. 2 Zeilen, VERSION 2.3.39.
+
+3. Noch offen für Stufe 2 (mit AHS): Gruppenfaktoren (braucht Fc:Group-Tabelle von AHS), Journal-Felder als Liste (AHS-Plan 6), Prüfstein Absatz.
+   Sobald AHS 0.65.561 (GEHIRN-PLUS AHS-Teil) Param.lua liest, wirkt "an" erst bei messbar besser – heute an = false (keine zeitgleichen Daten).
