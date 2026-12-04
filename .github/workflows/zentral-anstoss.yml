@@ -1,0 +1,30 @@
+# UP-FREMD-ZENTRAL Ausweich-Auslöser (Entscheid des Nutzers 04.12.2026 12:56): Der Zeitplan im privaten Job-Repo startet nicht von selbst
+# (GitHub-Support angefragt). Dieser Ablauf stösst den privaten Lauf jede Stunde an – sonst nichts.
+# Öffentlich sichtbar ist nur "starte einen Lauf": Ziel-Repo (JOB_REPO) und Schlüssel (JOB_TOKEN, fein eingeschränkt: nur das Job-Repo,
+# nur "Actions: Read and write") stehen als Geheimnisse in den Einstellungen und erscheinen nie im Protokoll. Keine Daten, kein Checkout.
+# Fehlt ein Geheimnis, endet der Lauf ohne Fehler (nur Hinweis). Entfernen, sobald der Zeitplan im Job-Repo selbst läuft.
+name: Zentral anstossen
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch: {}
+permissions: {}
+concurrency:
+  group: zentral-anstoss
+  cancel-in-progress: false
+jobs:
+  anstossen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Privaten Lauf starten
+        env:
+          JOB_TOKEN: ${{ secrets.JOB_TOKEN }}
+          JOB_REPO: ${{ secrets.JOB_REPO }}
+        run: |
+          if [ -z "$JOB_TOKEN" ] || [ -z "$JOB_REPO" ]; then echo "Geheimnisse fehlen – nichts angestossen."; exit 0; fi
+          code=$(curl -sS -o /dev/null -w "%{http_code}" -X POST \
+            -H "Authorization: Bearer $JOB_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$JOB_REPO/actions/workflows/ahledger.yml/dispatches" -d '{"ref":"main"}')
+          echo "Anstoss: HTTP $code"
+          [ "$code" = "204" ]
