@@ -4,7 +4,7 @@
 - Nichts gebaut. Alle offenen Aufträge ohne Freigabe-Sperre umgesetzt (548–556). Repo alle 15 Min. bis 19:00.
 
 ## Nächste Schritte (Reihenfolge)
-1. Abnahmen 555/556 lesen; Befunde des Supervisors zuerst.
+1. Abnahmen 555/556 lesen; Befunde des Supervisors zuerst. MARKT-ALLE: Prüfbericht abgelegt (16:57-Vorankündigung), Messauftrag SA10 vorgeschlagen – nichts umbauen.
 2. Um 19:00 stand-aktuell.md neu schreiben und anhalten (Selbstlauf-Ende).
 3. Gesperrt/wartet: WA-KOPF1 (Freigabe UI_Watcher.lua; SA8 misst -8 px), B2, F2, B11, GEHIRN-PLUS (AUSWERTUNG1 Teil 2), LECK1 b (Upload),
    MV-GEIST1 im Spiel bestätigen (Ursache belegt, in 555 behoben; SA3 prüft).

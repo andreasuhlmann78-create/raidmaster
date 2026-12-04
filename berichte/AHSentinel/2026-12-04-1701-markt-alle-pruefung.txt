@@ -1,0 +1,37 @@
+AHSentinel – VORANKÜNDIGUNG MARKT-ALLE (Entscheid Nutzer 04.12. 16:57): Prüfung, woher AHS Markt/Realm/Region/Regelsatz/Fraktion kennt – Bericht, NICHTS umgebaut
+Projekt-Sitzung AHSentinel (Stand Code 0.65.556)
+
+1. HEUTIGER STAND (belegt im Code)
+  - Markt-Schlüssel A:MarketKey (AHAnalyzerPro.lua 6115): "Alle|<Fraktion>" bzw. "Alle|Neutral" (neutraler Auktionator: UnitFactionGroup("npc") ==
+    "Neutral" oder Karte in NEUTRAL_MAPS). KEIN Realm, KEINE Region, KEIN Regelsatz, KEINE Spielversion im Schlüssel (Entscheid G1 21.11.: in WoW
+    Forever ist das AH für alle Realms dasselbe). Alle Preise (db.markets[key], db.marketData) hängen daran.
+    -> Für andere Versionen (Era, TBC, Wrath/Titan, Cata, MoP, Retail) ist das FALSCH, sobald ein Spieler mehrere Realms/Regionen spielt: Preise
+       verschiedener Märkte würden gemischt. Heute beim Nutzer nicht der Fall (Forever), für MARKT-ALLE muss der Schlüssel erweitert werden
+       (mit Übernahme der alten Daten in den neuen Schlüssel – nur einmal, nur für Forever).
+  - Spielversion: GoldSentinelGame.lua (gemeinsam, nur aus shared/): WOW_PROJECT_CAMELOT -> "forever", WOW_PROJECT_MAINLINE -> "retail", sonst
+    Interface-Nummer (era 1xxxx<16000, forever 16000–19999, tbc 2xxxx, wrath 30000–37999, titan 38xxx, cata 4xxxx, mists 5xxxx, retail ≥100000).
+    toc: 11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50504, 120105. Sicher, solange die Bereiche stimmen.
+  - Fraktion: UnitFactionGroup("player") -> Horde/Alliance; neutrales AH: UnitFactionGroup("npc") am Auktionator bzw. NEUTRAL_MAPS. Sicher.
+  - Realm: Characters.lua Ch:Realm – GetRealmName(); BELEGT 26.11.: WoW Forever liefert seit ~21.11. "" (GetRealmName und GetNormalizedRealmName),
+    vorher "CAMWOW EU4 Realm 6 PvP". Darum gemerkter Heimat-Realm (A.db.homeRealm). In Forever ist der Realm also NICHT verlässlich lesbar.
+  - Region: nur in Fremd.lua (GetCurrentRegion() == 3 = EU). Sonst nirgends.
+  - Regelsatz (PvP/PvE/RP/Hardcore/Saison/SoD/Anniversary): wird in AHS NICHT gelesen. Für Forever kam "PvP" bisher nur aus dem Realm-Namen.
+2. FREMD.LUA (AHledger-Tabelle)
+  - Fest auf einen Markt: F.MARKT = "forever.pvp.horde.eu"; F:DB nimmt die Datei nur, wenn db.markt == F.MARKT UND IsForever UND Fraktion Horde UND
+    MarketKey "Alle|Horde" UND Region 3 (EU). Für MARKT-ALLE braucht Fremd.lua eine MARKT-KENNUNG je Datei, die AHS selbst aus dem Spiel bildet
+    und mit db.markt vergleicht (statt der festen Zeichenkette). Vorschlag Format (mit RaidMaster abstimmen, kleine Buchstaben, Punkte):
+      <version>.<regelsatz>.<fraktion|neutral>.<region>[.<realm>]
+      version   = GoldSentinelGame.flavor (forever, era, tbc, wrath, titan, cata, mists, retail)
+      regelsatz = pvp/pve/rp/hc/sod/… (Quelle je Version erst MESSEN, s. 3)
+      fraktion  = horde/alliance/neutral; region = us/kr/eu/tw/cn (GetCurrentRegion 1..5)
+      realm     = nur wo das AH je (verbundenem) Realm getrennt ist (nicht Forever; Retail: verbundene Realms -> Kennung des Verbunds, Verdacht, zu messen)
+    Heutige Datei "forever.pvp.horde.eu" passt in dieses Format (keine Änderung für den Nutzer). Mehrere Märkte = mehrere Dateien oder eine Datei mit
+    Tabellen je Kennung (Entscheid RaidMaster/Supervisor; Grösse beachten: heute eine Tabelle ~ alle Items eines Markts).
+3. MESSAUFTRAG (vorgeschlagen, nicht gebaut – "noch nichts umbauen"): eine Prüfung SA10 im Teil "spielauto" (nur lesen, je Version im Client) schreibt
+  ins Protokoll: flavor, toc, WOW_PROJECT_ID, GetCurrentRegion/GetCurrentRegionName, GetRealmName/GetNormalizedRealmName, C_Seasons (HasActiveSeason/
+  GetActiveSeason), C_GameRules.IsHardcoreActive, UnitFactionGroup player/npc, Karte. Damit ist je Version belegt, welche Angaben sicher sind (heute
+  nur für Forever belegt; für Era/SoD/Hardcore/Retail Verdacht, zu messen). Bitte annehmen/ablehnen.
+4. RISIKEN
+  - Schlüsselwechsel = Datenumzug: alte "Alle|Horde"-Daten gehören (beim Nutzer) zu forever.pvp.horde.eu – einmalige Übernahme mit Test (vorher=nachher).
+  - Forever-Realm-Name leer -> Regelsatz "pvp" für Forever fest annehmen (alle Forever-Realms bisher PvP – Verdacht, zu messen bei Nicht-PvP-Realm).
+  - Sync (Gilde) überträgt Preise mit A:MarketTag – muss dieselbe Kennung bekommen, sonst mischt der Sync Märkte.
