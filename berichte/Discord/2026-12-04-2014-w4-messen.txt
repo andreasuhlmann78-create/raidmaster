@@ -1,0 +1,43 @@
+Bericht Discord-Sitzung – W4-MESSEN (Schritt 1 von 2): Teil 2 Bedingungen umgesetzt, zur Prüfung · Teil 1 Grösse WARTET
+Stand 04.12.2026 20:14 (Europe/Zurich). Bezug: auftraege/Discord/offen-discord.txt W4-MESSEN (Entscheid des Nutzers 19:16).
+
+TEIL 1 GRÖSSE – WARTET AUF DEN BOT-SERVER
+- Grund: Diese Sitzung läuft in der Cloud. Den Bot-Server (Blizzard-Zugang liegt nur dort in config.json) erreicht sie nur über die
+  Shell auf dem PC des Nutzers (Claude-App, "Link to this computer"). Um 19:39 und 20:10: "device is not connected to the bridge".
+  Der Laptop selbst wird nicht gebraucht – nur ein verbundener PC mit offener Claude-App, auf dem der Server-Schlüssel liegt.
+- Vorbereitet (im Repo): RaidMasterBot/blizzard_verdichten.py – holt Waren eu/us und ALLE Progression-Gruppen, verdichtet je Item
+  (Item-ID, tiefster Stückpreis, Gesamtmenge; Progression: Sofortkauf/Menge, ohne Sofortkauf nicht gezählt) und misst Items, Bytes
+  roh/verdichtet/gzip je Teil, Summen je Region und gesamt, Dauer, Last-Modified. Nur Zahlen auf stdout, nichts gespeichert.
+  Format-Vorschlag: "id,preis,menge" je Zeile in Basis 36 (zum Abstimmen mit RaidMaster/AHS; Forever-Format ~16 Zeichen/Item).
+  Test tests/test_blizzard_verdichten.py (T-W4-MESSEN), Bot-Tests alle OK. Läuft, sobald die Verbindung steht.
+- Bekannt aus MN8b (04.12. 15:36 UTC, roh): Waren eu 16,6 MB / 180'817 Auktionen, us 14,8 MB / 160'831; Progression-Gruppen 0,06–0,25 MB.
+- Takt (Messreihe a, /tmp/lm.txt auf dem Server) ebenfalls noch nicht abgeholt – gleicher Grund.
+
+TEIL 2 BEDINGUNGEN – Blizzard Developer API Terms of Use (blizzard.com/en-us/legal/a2989b50-…, "Last updated October 1, 2019",
+abgerufen 04.12.2026). Zitate kurz (≤ 15 Wörter), sonst in eigenen Worten.
+- Was ist "Application" (Abschnitt 2): registrierte Client-Bibliotheken, Desktop-Programme, Dienste, Websites, Skripte, Hilfsprogramme;
+  Schlüssel und Daten nur für registrierte Applications. Ein WoW-Addon wird NICHT genannt.
+- Weitergabe an Spieler (2.3): Daten dürfen an Endnutzer "for personal use through your Application" gehen; ausserhalb der
+  zugelassenen Applications nicht (2.5).
+- Nennung (2.13): Blizzard muss "clearly and conspicuously" als Quelle genannt werden, ohne Nähe/Billigung durch Blizzard vorzutäuschen;
+  keine Blizzard-Marken im Titel/URL der Application.
+- 30-Tage-TTL (2.18): höchstens 30 Tage speichern ("no longer than 30 days"); WoW: Figuren-IDs prüfen, gelöschte nicht zeigen.
+- Kein Verkauf (2.2, 2.8, 2.9): keine kostenpflichtigen Versionen, keine Gebühr für Download, keine Spenden-Zwischenseiten;
+  Daten (auch zusammengefasst/abgeleitet) nicht verkaufen, lizenzieren oder an Dritte übertragen.
+- Öffentlich (2.10): "The Data should be dynamically available to the public"; nicht in physische Produkte.
+- Ratenlimit (2.17): 36'000 Aufrufe je Stunde; keine Dritt-Dienste für zusätzliche Abrufe. (Deckt sich mit MN8b: keine Header, kein 429.)
+- Schlüssel (2.12) vertraulich; Datenschutzerklärung nötig (2.15); Löschen auf Verlangen bzw. bei Ende (11.1, 11.3).
+
+BEWERTUNG (eigene Worte, keine Rechtsauskunft)
+- Spricht DAFÜR: kostenloses Addon ohne Verkauf (2.2/2.9 erfüllt), Daten "für den persönlichen Gebrauch" der Spieler (2.3),
+  Blizzard als Quelle nennbar (2.13), Auktionsdaten enthalten keine Figuren (2.18-Figurenregel greift kaum).
+- Spricht DAGEGEN / UNKLAR:
+  F1 Ist ein Addon-Zip (CurseForge, öffentlich) eine registrierbare "Application"? Abschnitt 2 nennt Addons nicht.
+  F2 30-Tage-TTL (2.18): Ein veröffentlichtes Zip bleibt auf CurseForge/GitHub dauerhaft abrufbar – alte Daten wären > 30 Tage
+     "gespeichert". Reicht es, dass das Addon Daten > 30 Tage nicht mehr nutzt und alte Versionen entfernt werden?
+  F3 2.5/2.9 "nicht an Dritte übertragen": Ist CurseForge (Verteiler) ein Dritter, an den Daten übertragen werden?
+  F4 2.8 nennt auch abgeleitete Daten: Sind verdichtete Preise (tiefster Preis je Item) weiterhin "Data" im Sinne der Bedingungen?
+- Vorschlag: Diese vier Fragen beim Blizzard-Entwicklersupport stellen, bevor Schritt 2 etwas ausliefert (Entscheid Supervisor/Nutzer).
+  Bis dahin: nichts im Zip ausliefern (wie beauftragt).
+
+Teil 2 umgesetzt, zur Prüfung. Teil 1 und Takt (a) folgen, sobald der PC des Nutzers mit dieser Sitzung verbunden ist.

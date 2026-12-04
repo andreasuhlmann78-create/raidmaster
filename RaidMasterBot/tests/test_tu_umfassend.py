@@ -422,6 +422,7 @@ REGRESSIONEN = {
     "T-MN8": ("test_blizzard_api_check", "MN8", "test_T_MN8_keine_geheimnisse_und_ergebnis"),
     "T-MN8b-ALLE": ("test_blizzard_alle", "Alle", "test_T_MN8b_ALLE_fraktionen_forever_und_geheimnisse"),
     "T-MN8c": ("test_market", "BotAblauf", "test_T_MN8c_monatlich_nur_neues_signal"),
+    "T-W4-MESSEN": ("test_blizzard_verdichten", "Verdichten", "test_T_W4_MESSEN_lauf"),
     "T-108": ("test_update_schleife", "CopyNew", "test_gleiche_version_zweimal_nichts_geaendert"),
     "T-107": ("test_neustart_schleife", "Starter", "test_schleife_bekommt_pause"),
     "T-100": ("test_update_gleichzeitig", None, None),
