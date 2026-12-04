@@ -1418,6 +1418,11 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> EINGERICHTET 04.12. 16:12: cron-job.org-Job "AHledger-Abruf anstossen" (stündlich Minute 16, Europe/Zurich, POST workflow_dispatch ahledger.yml,
+  ref main; eigener Schlüssel "cronjob-anstoss": nur goldsentinel-ahledger, Actions r/w, bis 03.12.2027; E-Mail bei Fehler und Erholung).
+  Erster Anstoss belegt: Lauf workflow_dispatch 15:16:11 UTC success. Verlauf: kein neuer Stand, weil AHledger seit 14:52 UTC keine neuere Tabelle hat
+  (richtig so). Supervisor stösst ab jetzt nicht mehr von Hand an, prüft nur noch. "Zentral anstossen" in raidmaster: Entfernen nach 24 h ohne Lücke.
+
 >>> ENTSCHEID 04.12. 15:56 (Nutzer): Anstoss dauerhaft über cron-job.org (extern, stündlich workflow_dispatch mit eigenem Schlüssel nur Actions r/w auf das
   Job-Repo) + GitHub-Zeitplan bleibt. Supervisor richtet es mit dem Nutzer ein. "Zentral anstossen" in raidmaster wird danach entfernt (Vorschlag).
   Kein Auftrag an RaidMaster.
