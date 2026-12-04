@@ -1,0 +1,45 @@
+AHSentinel 0.65.551 – AHS-CREDITS1 (MITTEL, Entscheid Nutzer 04.12. 09:23): Reiter "Credits" – umgesetzt, zur Prüfung
+Zeit 11:53 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG
+  - Neue Datei UI_Credits.lua (toc nach UI_Ledger.lua): Reiter "credits", Reihenfolge 5.6 -> eigener Haupt-Reiter direkt nach "Buchhaltung".
+    Name in 12 Sprachen: Credits / Crédits / Créditos / Crediti / Благодарности / 크레딧 / 致谢 / 致謝 (enUS/enGB/deDE "Credits").
+  - Inhalt (6 Abschnitte, Überschrift = Eigenname, Text übersetzt):
+    a) AHledger – Dank in eigenen Worten; eigene Zeile genau "Prices from AHledger (ahledger.com)" (F.NENNUNG, nicht übersetzt); Hinweis "Du kannst bei
+       ahledger.com eigene Scans beitragen …"; Adresse nur als Text im Kopierfeld (nicht änderbar, Fokus markiert alles, Strg+C), kein Link.
+    b) Disenchantry 1.1.2 von x_Raven_x, MIT (LICENSE-Disenchantry.txt), dort WoW-Forever-Daten von Wowhead.
+    c) warcraft.wiki.gg, Seite "Disenchanting tables" (Classic).
+    d) QuestieDB (Questie-Team, GPL-3.0) und wow-classic-items (Nakroma, MIT) – Item-Namen; Data/QUELLEN.txt.
+    e) World of Warcraft © Blizzard Entertainment.  f) AHSentinel GPL-3.0 (LICENSE.txt), Rückmeldungen über CurseForge.
+  - Markt-Details: Tooltip des Detailbereichs zeigt statt der vollen Nennung kurz "AHledger, vor N" (F:ShortAge). Zeilen hatten sie schon nicht.
+  - Item-Tooltip unverändert: Nennung genau 1× (Fremd.lua:228); jede AHledger-Zahl weiter mit "AHledger" + Alter.
+  - Hilfe: Fusszeile "Quellen und Dank: Reiter "Credits"" (immer), mit gültiger AHledger-Tabelle darüber weiter die volle Nennung. Neue Hilfeseite
+    "credits" (DE, EN und 9 Übersetzungen).
+  - README (nur Repo): Abschnitt "Credits / Quellen". CHANGELOG DE/EN.
+2. ALLE QUELLEN AUS CODE UND LIZENZEN (vollständig durchsucht: *.lua, *.md, *.txt, toc – Begriffe ahledger, disenchantry, warcraft.wiki, wowhead,
+   questie, nexus, github, goldgoblin, wowpedia, tradeskillmaster/auctionator):
+  - AHledger (ahledger.com) – Fremd.lua, Marktdaten WoW Forever (Uploader-Datei AHSentinelFremdDB).
+  - Disenchantry 1.1.2, x_Raven_x, MIT – Disenchant.lua (Entzauber-Tabelle), LICENSE-Disenchantry.txt; DEWindow-Hinweis bei geladenem Disenchantry.
+  - Wowhead (WoW-Forever-Daten, über Disenchantry) – Disenchant.lua:37/90 (grüne Waffen Itemstufe 21–30 -> Grosse Magieessenz).
+  - warcraft.wiki.gg "Disenchanting tables" (Classic) – Disenchant.lua:35/67/80/428 (Chancen).
+  - QuestieDB (GPL-3.0) und wow-classic-items (nexus-devs, Nakroma, MIT) – Data/Names_*.lua, Data/QUELLEN.txt.
+  - Blizzard Entertainment – Namen/Spielinhalte (QUELLEN.txt).
+  - Eigene GoldSentinel-Dateien (GoldSentinel*.lua, Markt-Tabellen der Prüf-Sitzung) – keine fremde Quelle.
+  - Nur erwähnt, keine Daten: TSM/Auctionator (UI_Main.lua:3184, Reiter anderer Addons im AH), CurseForge (Rückmeldungen).
+  - goldgoblin.net: im Addon-Code nicht verwendet (nur Referenz für die Sitzungen).
+3. TESTS
+  s491_credits (neu, 33/34 Prüfungen, 12 Sprachen UI_REAL): a) Reihenfolge Buchhaltung -> Credits, Name übersetzt; b) Reiterleiste passt (Fenster classic/
+  modern ≤ 604 px von 960, im AH ≤ 429 px von 658 – ptBR am breitesten), jeder Reitertext ganz; c) Nennung genau 1× als eigene Zeile, Hinweis eigene Scans,
+  Disenchantry/x_Raven_x/MIT, warcraft.wiki.gg, Questie/wow-classic-items/Blizzard/GPL; Kopierfeld "ahledger.com", nicht änderbar; alle Texte übersetzt;
+  d) Breite einzeiliger Texte im Reiter; Höhe MIT Umbruch gerechnet (der Nachbau bricht nicht um): nötig 332 px (zh 306) von 490 px;
+  e) Markt-Details: kurz mit Alter, ohne volle Nennung; f) Item-Tooltip Nennung genau 1×, Alter dabei; g) Hilfe: Nennung + Verweis bzw. nur Verweis,
+  Fusszeile (mit Umbruch) unter dem Hilfetext der längsten Seite (deDE 54 ≤ 79 px, frFR 66 ≤ 94 px) und neben "Alles klar". 12/12 PASS.
+  Gegenprobe auf 0.65.550: FAIL 11.
+  Angepasst (gewollte Änderung): s478 b/d/g (Markt-Details ohne volle Nennung; Hilfe mit Verweis; F.NENNUNG 3× = Tooltip, Hilfe, Credits),
+  s480 g (Tooltip des Bereichs ohne volle Nennung), s15 (6 Haupt-Reiter). s47x/s48x im FULL.
+  TestRoutine: UIA (28079) prüft jede Gruppe/jeden Reiter automatisch mit – Credits dabei; T331 nur "market"/"marketview".
+  FULL geteilt (run_par.sh, PAR=2, allein): 745 BESTANDEN / 1 FEHLGESCHLAGEN (gesamt 2325 s · funktion 441 s (2 Arbeiter) · zeit 1880 s (allein) · Einheiten ohne Ausgabe 0). Rot: s272_testroutine_alles, darin nur T310 (T-VS5 Vollscan-Lesen in Portionen, Grenze "längste Portion ≤ 8 ms", Zeitmessung) – Code von T310 (Vollscan.lua) in 551 nicht geändert; Verdacht Last der Maschine, gemessen: s272 danach allein 2× PASS (28/28, keine rote Prüfung). Bitte in der Prüfung beachten.
+
+md5 Zip: 7679b401f5568bd3caf5b432cab006bd (114 Dateien, neu UI_Credits.lua), addon_check: OK
+NÄCHSTE: TT-LABEL1, MV-KOPF1 (+ MV-GEIST1), dann NIEDRIG.

@@ -1,12 +1,12 @@
-# Stand 04.12.2026 10:55 · Version 0.65.550 veröffentlicht (MW-WARN1 + SE-KOST1, zur Prüfung); 0.65.549 zur Prüfung; 0.65.548 abgenommen
+# Stand 04.12.2026 11:53 · Version 0.65.551 veröffentlicht (AHS-CREDITS1, zur Prüfung); 549 und 550 zur Prüfung; 548 abgenommen
 
 ## Gerade in Arbeit
-- 0.65.551 AHS-CREDITS1: Kopie /tmp/claude-0/ahs551 gebaut (UI_Credits.lua, toc, 11 Locale-Schlüssel, Markt-Details kurz, Hilfe-Verweis, README).
-  Test s491 + Anpassung s478/s480 vorbereitet (Scratchpad), noch nicht gelaufen.
+- 0.65.552: TT-LABEL1 (Tooltip "Günstigstes Angebot (Scan vor N)", "AHledger (günstigstes)" / Ø7 / Median) + MV-KOPF1 ("Stand" hinter dem Titel,
+  Kopfzeile dahinter) + Messung MV-GEIST1. Kopie /tmp/claude-0/ahs552 gebaut; Tests s492/s493 und patch_tests552.py im Scratchpad, noch nicht gelaufen.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.551 testen (s491 12 Sprachen UI_REAL, Gegenprobe 550, s478/s2/smoke_all, FULL), veröffentlichen; Quellenliste im Bericht.
-2. TT-LABEL1, MV-KOPF1 (+ MV-GEIST1 messen), dann NIEDRIG: ML-TIP1, TT-DOPPEL1, MV-RENDITE1, MV-LEER1, BK-ZAHL1, VK-TEXT1.
+1. 0.65.552 testen (12 Sprachen, Gegenprobe 551, betroffene Szenarien + TestRoutine T273/T287/T939/T970 schon angepasst, FULL), veröffentlichen.
+2. NIEDRIG: ML-TIP1, TT-DOPPEL1, MV-RENDITE1, MV-LEER1, BK-ZAHL1, VK-TEXT1.
 3. Vollscan-Speicher/Zeiten (LECK1 b) aus dem nächsten Upload im Bericht nennen.
 
 ## Offen beim Nutzer
