@@ -8,4 +8,4 @@ Thema: Uploader 2.3.37 (UP-FREMD-ZENTRAL) nach Abnahme 05:10 auf main. Umgesetzt
   Alle Uploader bekommen 2.3.37 per Selbst-Update.
 - Für das Job-Repo (Supervisor): ref = 03f08be9135c93135421d5f25c71b97afdcc2b00. Wird VERLAUF angenommen, danach der Commit von main mit verlauf.py.
 - Beobachtung (nur gelesen, kein Abruf): Zweig "ahledger" 06:41: von = 13aa (Uploader), Stand AHledger 06:10, geholt 06:21 – Uploader auf 2.3.36
-  holen nach 1 Std. selbst (ZENTRAL_MAX 2 Std. gilt erst ab 2.3.37). Genau solche Stände sichert VERLAUF mit (Bericht 0645-plan… siehe VERLAUF).
+  holen nach 1 Std. selbst (ZENTRAL_MAX 2 Std. gilt erst ab 2.3.37). Genau solche Stände sichert VERLAUF mit (Bericht 2026-12-04-0645-fremd-verlauf.txt).

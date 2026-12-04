@@ -29,7 +29,7 @@ Umgesetzt, zur Prüfung. Nur zentral/ (nicht in der Uploader-Zip, Zip unverände
    - Zwei Läufe je Stunde + 2 Uploader: NIE zwei Abrufe in < 1 Std. (kleinster Abstand 60 Min., 3 Zufallsfolgen). Test test_zwei_laeufe_je_stunde_nie_zwei_abrufe.
    - Gemessene Lücken im Nachbau (Stand = Abrufzeit): 17,47: 11–14 von 72 Std.; nur 17: 22–25 (ohne Uploader), 13–20 (mit Reserve-Uploadern).
      Grund: Sperre "genau 1 Std." lässt die Abrufzeit wandern, bis eine Stunde übersprungen wird – auch mit 2 Läufen.
-   - VORBEHALT (Verdacht, zu messen): Im Feld zählt die STANDZEIT von AHledger, nicht unsere Abrufzeit (Beispiel: geholt 05:53 MEZ, Stand 04:32).
+   - VORBEHALT (Verdacht, zu messen): Im Feld zählt die STANDZEIT von AHledger, nicht unsere Abrufzeit (Beispiel Testlauf #1: geholt 04:53, Stand AHledger 03:32).
      Wenn AHledger stündlich einen Stand macht, fehlt eine Stunde nur, wenn zwischen zwei AHledger-Ständen kein Abruf lag. Ob 1 Lauf/Std. reicht, zeigt
      index.json ("luecken_zahl") nach 1–2 Tagen echter Läufe. Erst dann über 55-Min.-Sperre oder 17,47 entscheiden.
 
