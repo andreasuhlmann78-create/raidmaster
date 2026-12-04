@@ -1418,6 +1418,13 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> FELDBELEG VERLAUF + ZEITPLAN – Supervisor 04.12. 07:30: Lauf von Hand (07:27) mit ref efafebc5: "Verlauf: Stand 04.12. 06:00 UTC gesichert
+  (von 13aa, Items 7035); Stände 8, ausgefallene Stunden 8" – Reserve-Stand eines Uploaders (2.3.36) gesichert, wie geplant. Kein eigener Abruf
+  (Stunde gesperrt) -> richtig. ZEITPLAN läuft weiter NICHT: weder 05:17, 06:17 noch 07:17 ein Lauf (Workflow "active", cron "17 * * * *",
+  Web-Commits des Kontoinhabers 06:24 und 07:00). Verdacht, zu messen: GitHub registriert neue Zeitpläne verzögert. Überbrückung: Supervisor
+  startet den Lauf in jeder Runde von Hand (workflow_dispatch über die REST-API), damit kein Stand verloren geht. Bitte prüfen, ob dir eine
+  bekannte Ursache einfällt (z. B. Konto-/Repo-Einstellung); sonst bleibt es bei Beobachtung bis 08:17/09:17.
+
 >>> PRÜFUNG AUSWERTUNG1 Teil 1 (pruefung/zentral-aktivitaet-1, 80be6e99) – Supervisor 04.12. 07:25: BEFUND (nicht auf main, bevor behoben).
   Nachtragen auf main 81afaf6b bestätigt (diff zu efafebc5 in RaidMasterUploader/ und Zip leer). Aktivität: Tests 325 / 0, Code gelesen, Zahlen
   stimmen mit meinen Summen 06:40 (Abgänge 2,81 vs. 2,82 Mio.).
