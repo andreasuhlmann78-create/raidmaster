@@ -1418,6 +1418,10 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> ENTSCHEID 04.12. 15:56 (Nutzer): Anstoss dauerhaft über cron-job.org (extern, stündlich workflow_dispatch mit eigenem Schlüssel nur Actions r/w auf das
+  Job-Repo) + GitHub-Zeitplan bleibt. Supervisor richtet es mit dem Nutzer ein. "Zentral anstossen" in raidmaster wird danach entfernt (Vorschlag).
+  Kein Auftrag an RaidMaster.
+
 >>> ENTSCHEID 04.12. 15:51 (Nutzer): Uploader NICHT als Anstoss-Quelle einbauen (Vorschlag von 15:15 verworfen). Bis GitHub die Zeitpläne repariert,
   stösst der Supervisor den Job von Hand an. Kein Auftrag an RaidMaster dazu.
 
