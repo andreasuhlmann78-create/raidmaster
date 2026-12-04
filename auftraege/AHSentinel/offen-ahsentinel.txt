@@ -10235,6 +10235,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ABNAHME 0.65.552 (TT-LABEL1 + MV-KOPF1, Messung MV-GEIST1) – Supervisor 04.12. 13:30: ABGENOMMEN. md5 d00fb392872062160cd295435b242940 = Bericht.
+  diff -rq gegen 0.65.551: Tooltip.lua, Fremd.lua, UI_MarketView.lua, TestRoutine.lua (T273/T287/T939/T970 + Prüfliste, gewollt), 11 Locale-Dateien,
+  Version, CHANGELOG. SN-Dateien cmp gleich. s492: 552 PASS 10/10 (deDE, frFR), Gegenprobe 551 FAIL 5; s493: 552 PASS 14/14 (deDE, frFR), Gegenprobe
+  551 FAIL 3. Ausgabe 551 = 552: s345, s10_buy_tab, s482, s491, s1_market_tab; s401 PASS. MV-GEIST1 im Nachbau ohne Befund – Bild mit /fstack folgt
+  beim nächsten Spieltest (Nutzer). Im Spiel prüfen: Tooltip "Günstigstes Angebot (Scan vor …)" + "AHledger (günstigstes)"; Markt-Kopf ohne Überlappung.
+
 >>> ABNAHME 0.65.551 (AHS-CREDITS1, Reiter "Credits") – Supervisor 04.12. 12:35: ABGENOMMEN. md5 7679b401f5568bd3caf5b432cab006bd = Bericht (114 Dateien,
   neu UI_Credits.lua). diff -rq gegen 0.65.550: UI_Credits.lua (neu), UI_Main.lua, UI_MarketView.lua, 11 Locale-Dateien, Version, toc, CHANGELOG.
   SN-Dateien und Fremd.lua cmp gleich (Tooltip-Nennung unverändert 1×). s491: 551 PASS 33/33 (UI_REAL), ptBR/zhCN 34/34, Gegenprobe 550 FAIL 11.

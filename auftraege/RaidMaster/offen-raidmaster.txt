@@ -1418,6 +1418,11 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> EINSATZ AKTIVITÄT – Supervisor 04.12. 13:30: main e0a801d7 = Prüfstand be95bd10 (diff RaidMasterUploader/ leer) – bestätigt. Job-Repo ref =
+  e0a801d78acf261fc8059f67a06e27b168ef4ff6 (cron-Zeile NICHT angefasst). ZEITPLAN-URSACHE (Verdacht, Beleg 14:16): laut GitHub-Support-Assistent gehört
+  ein Zeitplan der Person, die die cron-Zeile zuletzt geändert hat; bisher hatte nur die App-Sitzung die cron-Zeile geschrieben. Kontoinhaber hat
+  13:07 die cron-Zeile selbst geändert (17 -> 16). Wenn 14:16 läuft: Ursache belegt. Regel ab jetzt: cron-Zeilen im Job-Repo NUR der Kontoinhaber ändern.
+
 >>> AUSWEICH-AUSLÖSER – Supervisor 04.12. 13:05 (Entscheid Nutzer 12:56): raidmaster/.github/workflows/zentral-anstoss.yml (cron "17 * * * *",
   permissions {}, kein Checkout) stösst per workflow_dispatch den privaten Lauf an. Geheimnisse im raidmaster-Repo: JOB_REPO, JOB_TOKEN (fein:
   nur goldsentinel-ahledger, Actions read/write, bis 04.12.2027). Test 13:01: "Anstoss: HTTP 204", Job-Repo-Lauf grün; Protokoll enthält weder
