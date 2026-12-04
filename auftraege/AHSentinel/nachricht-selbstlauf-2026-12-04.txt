@@ -1,0 +1,10 @@
+Nachricht an die AHSentinel-Sitzung (Supervisor, 04.12.2026 14:20) – Entscheid des Nutzers 14:16
+
+Selbstlauf bis heute 19:00 (Europe/Zurich). Der Nutzer arbeitet und ist nicht erreichbar.
+1. Arbeite ohne Rückfrage die offenen Punkte in auftraege/AHSentinel/offen-ahsentinel.txt der Reihe nach ab:
+   zuerst AHS-AUTOTEST1 (HOCH), dann die NIEDRIG-Punkte (ML-TIP1, TT-DOPPEL1, MV-RENDITE1, MV-LEER1, BK-ZAHL1, VK-TEXT1, sofern nicht schon in 0.65.553).
+2. Je Version wie immer: Tests (12 Sprachen, Gegenprobe), FULL allein, addon_check, Discord-Ankündigung, Bericht in berichte/AHSentinel/.
+3. Alle 15 Minuten ins Repo schauen (Abnahmen/Befunde des Supervisors gehen vor).
+4. Nicht bauen ohne Entscheid/Freigabe: B2 (SN-Dateien), WA-KOPF1 (UI_Watcher.lua), F2, B11, GEHIRN-PLUS (wartet auf AUSWERTUNG1 Teil 2).
+5. CurseForge nur nach der festen Regel (18:00, Workflow) – nichts von Hand.
+6. Um 19:00 stand-aktuell.md neu schreiben und anhalten.
