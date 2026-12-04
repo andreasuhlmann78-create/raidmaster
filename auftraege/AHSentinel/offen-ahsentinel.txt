@@ -1,3 +1,10 @@
+>>> BEFUND ANN-DURCH1 (MITTEL, Bild des Nutzers 04.12. 21:27, Anniversary 2.5.6, AHS 0.65.559, Reiter Kaufen/Einkauf): Texte des Blizzard-AH-Fensters
+  scheinen durch das AHS-Fenster durch (oben "Vorschau", "Zurück", "Weiter", "Restzeit", "Verkäufer", "Aktuelles Gebot", unten "Gebote", "Auktionen",
+  "AHSentinel"-Reiter blass sichtbar). Bitte Ursache belegen (Hintergrund-Alpha/Ebene des AHS-Fensters über dem alten AuctionFrame) und beheben;
+  AutoTest SA3 (blasse/überlagerte Texte) um "fremde Texte unter dem AHS-Fenster sichtbar" erweitern.
+  Zur Kenntnis: Chat "Scan noch gesperrt (Server-Limit). Wieder möglich in 11:31 Min." 4 Min. nach der Messung 21:23 – AHS rechnet 15 Min.; die Messung
+  zeigt ≤ 25 Min. Der Nutzer misst nach Ablauf (~21:38), ob 15 Min. reichen.
+
 >>> FELDBELEG 2 /ahs messen Anniversary (Nutzer 21:23, Upload 21:24, AHS 0.65.559): "tbc.saison125.alliance.eu.spineshatter · getAll · Daten erhalten ·
   17856 Auktionen · 2 s" – 25 Min. nach der ersten Messung (18'277) wieder erlaubt -> Sperrzeit getAll auf Anniversary ≤ 25 Min. (untere Grenze offen).
   Ausführliche Zeilen fehlen weiterhin (MESSEN-LOG1 erst in 0.65.560).
