@@ -11,6 +11,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 | Zeit | Entscheid | Folge |
 |---|---|---|
+| 09:23 | AHledger-Nennung: neuer Reiter "Credits" (Vorschlag Supervisor 09:21 angenommen). Volle Nennung "Prices from AHledger (ahledger.com)" + Dank + Link + Hinweis "eigene Scans bei ahledger.com beitragen" im Reiter Credits; volle Zeile bleibt NUR im Tooltip (eine Zeile); aus den Markt-Details entfernt. Kurz "AHledger, vor …" bei jeder AHledger-Zahl bleibt. Credits nennen auch Disenchantry (MIT) und warcraft.wiki. | Auftrag AHS-CREDITS1 (AHSentinel). Ersetzt für die Markt-Details die Stelle aus 03.12. 19:47. |
 | 07:28 | Job-Repo NICHT öffentlich machen: "die Daten dürfen nicht einsehbar sein, falls AHledger kontrolliert". | Alles rund um AHledger (Job-Repo, Daten-Repo, Verlauf, Protokolle) bleibt privat. Läuft der Zeitplan bis 09:17 nicht: Nutzer nimmt GitHub Pro (Supervisor meldet). |
 | 05:09 | GitHub Pro (4 USD/Monat): "einfach melden, dann machen wir einen Pro" – wenn das Actions-Kontingent knapp wird. | Supervisor beobachtet den Verbrauch (Läufe aller privaten Repos) und meldet dem Nutzer rechtzeitig, bevor Actions stehen bleiben. Kein Wechsel ohne Meldung. |
 | 05:07 | GitHub-Konto: kein Pro (Gratis-Plan, 2'000 Actions-Minuten/Monat für private Repos). Pro nicht nötig. | Job-Repo bleibt bei EINEM Lauf je Stunde (Minute 17). Neue Actions-Läufe in privaten Repos immer gegen das Kontingent rechnen (heute ~1'360 Min./Monat). |

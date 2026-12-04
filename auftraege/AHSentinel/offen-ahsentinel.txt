@@ -10235,6 +10235,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> AUFTRAG AHS-CREDITS1 (MITTEL, Entscheid des Nutzers 04.12. 09:23) – Supervisor 09:25:
+  1. Neuer Reiter "Credits" (nach "Buchhaltung"; Name in 12 Sprachen, Breite der Reiterleiste messen). Inhalt:
+     - AHledger: Dank in eigenen Worten + genau "Prices from AHledger (ahledger.com)" + Hinweis, dass Spieler bei ahledger.com eigene Scans beitragen
+       können (Bitte von AHledger, hält die EU-PvP-Horde-Daten frisch). Link nur als Text (WoW kann keine Links öffnen), ggf. Kopierfeld.
+     - Disenchantry 1.1.2 (x_Raven_x, MIT-Lizenz) für die Entzauber-Tabelle; Quelle warcraft.wiki.gg "Disenchanting tables";
+       weitere Quellen, die im Code/LICENSE genannt sind (vollständig, nichts weglassen – im Bericht auflisten).
+  2. Volle Nennung "Prices from AHledger (ahledger.com)" AUS den Markt-Details entfernen; im Tooltip bleibt GENAU EINE Zeile (wie heute).
+  3. Überall sonst bleibt das kurze "AHledger" + Alter bei JEDER AHledger-Zahl (Bedingungen AHledger: Alter im Spiel, nur zweite Quelle) – nichts
+     davon entfernen. Hilfe-/Über-Seite: auf den Reiter Credits verweisen (die Nennung darf dort bleiben).
+  4. Tests: Reiter da und lesbar in 12 Sprachen (UI_REAL), Text enthält die genaue Nennung; Markt-Details ohne die volle Zeile; Tooltip genau 1×;
+     jede AHledger-Zahl weiterhin mit "AHledger" + Alter (bestehende Tests s47x/s48x unverändert grün). Readme/CHANGELOG EN/DE.
+
 >>> SPIELTEST 04.12. 08:10 (Nutzer, 0.65.547, Bild) – Supervisor 08:20:
   Pos. 1 "Item #…" nach Login/Reload: keins sichtbar – OK. Einkauf Rüstung: Filter "Grün – Episch", Liste nur grüne Teile – OK (0.65.530).
   Tooltip AHledger: Alter "Stand vor 1 Std.", Trend "Ø7 … Ø30 … steigend", Nennung – OK. Entzauberrechnung Einfacher Kilt nachgerechnet:
