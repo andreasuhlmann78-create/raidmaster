@@ -1,3 +1,15 @@
+>>> AUFTRAG MN8b – Blizzard-Marktdaten NEU MESSEN für ALLE Spielversionen von AHSentinel (HOCH, Entscheid des Nutzers 04.12.2026 16:24)
+  Ziel des Nutzers: "sämtliche Spielversionen, die mit AHS laufen, auch unterstützen". MN8 (13.11.) fand Forever in keinem Namespace – jetzt neu prüfen
+  und erweitern. AHSentinel.toc Interface: 11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50504, 120105.
+  Bitte mit blizzard_api_check.py (--list, nötigenfalls erweitern) für eu UND us messen, je Namespace:
+    dynamic-{eu,us} (Retail, auch /data/wow/auctions/commodities), dynamic-classic-* (Progression Cata/MoP), dynamic-classic1x-* (Era, HC, SoD),
+    dynamic-classicann-* (Anniversary; Web-Hinweis: EU Thunderstrike, connected-realm 6409, /auctions/ antwortet), dazu "forever"-Varianten.
+  Je Version melden (Tabelle): Namespace · Realm(s)/connected-realm-IDs · Auktionshaus-Index ja/nein · Auktionen enthalten ja/nein (Anzahl, nicht nur
+  Index – Forum meldet bei Era "404/leere Antwort") · Fraktions-AH getrennt? · Aktualisierung (Last-Modified, Stunden) · Ratenlimit · Fehlercodes.
+  Ausdrücklich: Ist WoW Forever (Horde) jetzt irgendwo vorhanden? Belege (Antwortcodes, Zahlen, Zeit) in berichte/Discord/. Keine Daten ins Repo,
+  nur Zahlen. Danach Vorschlag: welche Versionen AHS über die Blizzard-API (Uploader/Bot) beliefern kann und welche nur über Scans/AHledger.
+  Hinweis wirtschaft/markt-strategie.md Abschnitt Blizzard-API danach durch den Supervisor nachführen.
+
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
 
