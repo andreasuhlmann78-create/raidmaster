@@ -1418,6 +1418,13 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> KORREKTUR ZEITPLÄNE – Supervisor 04.12. 15:15: Meine Angabe "seit Wochen laufend, seit 08:23 UTC keiner mehr" war zu stark. Gemessen (runs?event=schedule):
+  raidmaster "Testberichte" (cron 17,47 = 48×/Tag) lief geplant nur 1×/Tag (01.12. 12:12, 02.12. 10:49, 03.12. 13:20, 04.12. 08:23 UTC), Marktbericht
+  (alle 6 Std.) 1×/Tag, "Discord-Prüfung" (05:41/17:41) zuletzt 04.12. 14:05 UTC = 8½ Std. zu spät. GitHub liefert unsere Zeitpläne also schon seit
+  Tagen nur noch selten und stark verspätet; das private Job-Repo bekam noch gar keinen. Folgerung unverändert: Ursache bei GitHub, Überbrückung von
+  Hand; für den Job NICHT auf GitHub-Zeitpläne verlassen. Vorschlag an RaidMaster (zur Entscheidung des Nutzers): Anstoss aus dem Uploader (läuft beim
+  Spieler ohnehin) als dritte Quelle – Verdacht, zu messen, ob das zuverlässiger ist.
+
 >>> ZEITPLÄNE GITHUB – Supervisor 04.12. 14:45: Weder Job-Repo (cron "16", vom Kontoinhaber geändert 13:07) noch raidmaster "Zentral anstossen" (14:17)
   liefen geplant. NEU: auch die seit Wochen laufenden geplanten Workflows im ÖFFENTLICHEN raidmaster (Testberichte "17,47", Marktbericht, Discord-Prüfung)
   haben seit 04.12. 08:23 UTC KEINEN geplanten Lauf mehr erzeugt -> Ursache bei GitHub (Scheduler) bzw. Konto, nicht in unseren Dateien
