@@ -1,0 +1,41 @@
+forever 1.60.1 71139|16001|2026-12-04 18:02
+ProfessionSentinel 0.9.100 – Diagnose-Protokoll · 04.12.2026 18:02
+Client forever 1.60.1 (71139) · Interface 16001 · Sprache deDE
+Sitzungen: 134 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=now, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 7 angefragt, 9 ausgeführt
+  Langsamste Wege dieser Sitzung: Aufgabe heute 6.2 ms ×174 · Alles neu (erster Teil) 5.6 ms ×2 · Neuaufbau (Teil) 5.3 ms ×184 · Berufswechsel (sofort) 0.9 ms ×1 · Aufgabe rezepte-api 1 0.8 ms ×2 · Lebenslinien im Berufsfenster 0.5 ms ×2 · Aufgabe treffer 0.1 ms ×2
+  Hintergrund-Aufgaben: heute ×5, Teil max 6.2 ms · rezepte-api 1 ×2, Teil max 0.8 ms · treffer ×2, Teil max 0.1 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 1: 92 neu, 0 gemerkt · Lauf 2: 0 neu, 92 gemerkt · Lauf 3: 0 neu, 92 gemerkt · Lauf 4: 0 neu, 92 gemerkt · Lauf 5: 0 neu, 92 gemerkt
+  WorthUpTo vergessen: 17:32:25 ledger (Entzauber-Index fertig) – behalten (92 Antworten)
+  WorthUpTo ohne Antwort (nil, nach 10 Min. neu gefragt): Geringer Trank der Raserei, Geringer Trank des Heilers, Schwacher Trank der Raserei, Schwacher Trank des Zauberschlags, Schwacher Trank des Heilers, Item 250326, Item 2460, Mojowahnsinn der Gurubashi, Item 215162, Item 213372
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (21, neueste zuerst, höchstens 200)
+[04.12. 17:36:30] AUFBAU ×406 Scan · 418 Anfragen · 119.8 ms (zuletzt 0.8 ms) (v0.9.100)
+[04.12. 17:36:29] AUFBAU ×1052 TRADE_SKILL_LIST_UPDATE · 1620 Anfragen · 114.6 ms (zuletzt 67.8 ms) (v0.9.100)
+[04.12. 17:35:07] AUFBAU ×141 Heute herstellen · 224 Anfragen · 103.6 ms (zuletzt 0.8 ms) (v0.9.100)
+[04.12. 17:35:05] AUFBAU ×310 direkt · 310 Anfragen · 127.6 ms (zuletzt 92.9 ms) (v0.9.100)
+[04.12. 14:56:57] AUFBAU ×21 Rezept-Alarm · 24 Anfragen · 21.9 ms (zuletzt 5.8 ms) (v0.9.100)
+[04.12. 14:56:17] AUFBAU ×575 TRADE_SKILL_SHOW · 1832 Anfragen · 157.4 ms (zuletzt 38.0 ms) (v0.9.100)
+[04.12. 14:52:56] AUFBAU ×12 AHSentinel:ledger · 14 Anfragen · 141.4 ms (zuletzt 81.3 ms) (v0.9.100)
+[03.12. 21:07:39] AUFBAU ×14 Gold je Stunde · 18 Anfragen · 9.6 ms (zuletzt 3.9 ms) (v0.9.100)
+[03.12. 21:05:10] LANGSAM ×5 Neuaufbau (Teil) · 19.1 ms (zuletzt 16.5 ms) (v0.9.100)
+[03.12. 21:05:10] LANGSAM ×5 UI:Aufbau (Teil) · 19.1 ms (zuletzt 16.5 ms) (v0.9.100)
+[03.12. 21:00:19] AUFBAU Warteschlange · 1 Anfragen · 61.8 ms (v0.9.100)
+[03.12. 20:54:25] AUFBAU ×33 Herstellen fertig · 59 Anfragen · 87.7 ms (zuletzt 16.0 ms) (v0.9.100)
+[03.12. 20:54:20] KLICK ×5 Himmelblauer Farbstoff · Zauber 1249630 · RecipeID 1249630 · Liste · ausgewählt: ja · 2.7 ms (zuletzt 0.3 ms) (v0.9.100)
+[28.11. 22:55:18] KAUF Eiskalte Milch · gewünscht 20 · gekauft 20 · 5s
+[28.11. 22:55:08] KAUF Eiskalte Milch · gewünscht 30 · gekauft 30 · 7s 50c
+[28.11. 22:54:20] KAUF Scharfe Gewürze · gewünscht 9 · gekauft 9 · 3s 60c
+[28.11. 22:54:13] KAUF ×2 Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[28.11. 21:14:27] KLICK ×4 Elixier der großen Stärke · Zauber 11472 · RecipeID 11472 · Liste · ausgewählt: ja · 5.0 ms (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms

@@ -307,15 +307,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Desolace (1443)
 
-- Wegstücke 1233, Knoten 1815, zusammenhängende Teile 7
+- Wegstücke 1237, Knoten 1853, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1647 Knoten, Bereich 20–81 / 16–97
+  - Teil 1: 1690 Knoten, Bereich 20–81 / 16–97
   - Teil 2: 118 Knoten, Bereich 30–36 / 9–32
   - Teil 3: 22 Knoten, Bereich 30–34 / 54–63
   - Teil 4: 15 Knoten, Bereich 30–34 / 63–69
   - Teil 5: 5 Knoten, Bereich 47–47 / 55–57
-  - Teil 6: 5 Knoten, Bereich 63–64 / 74–76
-  - Teil 7: 3 Knoten, Bereich 39–40 / 61–61
+  - Teil 6: 3 Knoten, Bereich 39–40 / 61–61
 - **Ausreisser:** Wegstück 546: Sprung 5.1 % von 25.7,77.1 nach 22.3,73.3
 - **Ausreisser:** Wegstück 584: Sprung 4.3 % von 25.7,77.1 nach 22.7,74.0
 - **Widerspruch:** gesperrt (FEST) bei 69.1,71.9, aber 10× gelaufen
@@ -346,7 +345,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 635, Knoten 536, zusammenhängende Teile 5
+- Wegstücke 636, Knoten 536, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 462 Knoten, Bereich 39–79 / 17–39
   - Teil 2: 66 Knoten, Bereich 58–60 / 41–65
@@ -462,9 +461,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Shen'dralas (2652)
 
-- Wegstücke 581, Knoten 543, zusammenhängende Teile 4
+- Wegstücke 587, Knoten 552, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 517 Knoten, Bereich 21–73 / 5–81
+  - Teil 1: 526 Knoten, Bereich 21–73 / 5–81
   - Teil 2: 14 Knoten, Bereich 32–34 / 10–24
   - Teil 3: 7 Knoten, Bereich 76–79 / 21–22
   - Teil 4: 5 Knoten, Bereich 73–75 / 20–21
@@ -1132,3 +1131,6 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 11752 | 1444 | kein Ort im Datenpaket -> 74.9,44.0 | - | fehlt im Datenpaket |
 | 12919 | 1445 | 58.6,60.1 -> 58.5,60.0 | 0.1 % | klein |
 | 2817 | 1418 | 42.4,52.9 -> 42.4,52.6 | 0.3 % | klein |
+| 11823 | 1443 | 23.2,70.3 -> 23.1,70.1 | 0.2 % | klein |
+| 13656 | 1443 | 62.2,39.6 -> 62.1,39.6 | 0.1 % | klein |
+| 13699 | 1443 | 26.9,77.7 -> 27.0,77.7 | 0.1 % | klein |
