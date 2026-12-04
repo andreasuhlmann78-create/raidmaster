@@ -1,0 +1,283 @@
+AHSentinel-Protokoll v0.65.547 · 04.12. 08:48:16
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  04.12. 08:45:58 L10 PRIEST v0.65.547
+  04.12. 08:09:55 L10 PRIEST v0.65.547
+  03.12. 12:47:33 L10 PRIEST v0.65.528
+  03.12. 12:45:39 L10 PRIEST v0.65.528
+  03.12. 06:07:50 L10 PRIEST v0.65.521
+  03.12. 05:51:46 L10 PRIEST v0.65.521
+  03.12. 05:36:32 L10 PRIEST v0.65.521
+  03.12. 05:31:42 L10 PRIEST v0.65.521
+  03.12. 05:30:42 L10 PRIEST v0.65.521
+  03.12. 05:23:47 L10 PRIEST v0.65.521
+
+== Diagnose
+  Preisquelle: Markt-Scan vor vor 5 Min., 7662 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: keiner · Mitspieler (1 Std.): AHSentinel 0, BuffSentinel 0, GoldSentinelMarkt 0, GoldSentinelTest 0, GuildSentinel 0, LevelPilot 0, LevelPilotG 0, ThreatSentinel 0
+  SYNC gesendet 22 · empfangen 0 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 4 (mit Sync 2: 4, pausiert 2) · gesendet 2 · weitergegeben 0 · offline 2 · Listen 1 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 298 Suchen · Abstand Median 2.10 s, Min 0.67 s, Max 285.87 s
+    Zeitraum 02.12. 07:11–05:31 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.00 s, Min 0.00 s, Max 0.70 s je Suche
+    eigene Bremse/Abstand: Median 0.00 s, Min 0.00 s, Max 0.30 s je Suche
+    Antwort des Servers: Median 0.10 s, Min 0.08 s, Max 0.55 s je Suche
+    Treffer-Halt: Median 2.00 s, Min 0.00 s, Max 7.91 s je Suche
+    andere Arbeit: Median 0.00 s, Min 0.00 s, Max 212.89 s je Suche
+    bereit (Tick): Median 0.00 s, Min 0.00 s, Max 122.46 s je Suche
+    Suchen je Ziel: Leinenstoff 31 (10 %) · Magiestoff 142 (47 %) · Wollstoff 127 (42 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 13, teil 344, bewegt 2, unbekannt 29
+    Stapel- statt Stückpreis: 5 – Item 12547 eigen 205200/fremd 491648 (Alter 605/60 Min., g, Teil, Menge 3); Item 6046 eigen 205000/fremd 1590000 (Alter 176/71 Min., g, Teil, Menge 8); Item 13099 eigen 5000/fremd 12200 (Alter 177/71 Min., g, Teil, Menge 2); Item 13016 eigen 10599/fremd 29999 (Alter 44/6 Min., g, Teil, Menge 3); Item 252844 eigen 6999/fremd 19999 (Alter 70/32 Min., g, Voll, Menge 3)
+    Teil-Scan: 164 – Item 2208 eigen 2000/fremd 109900 (Alter 166/60 Min., g, Teil, Menge 2); Item 17061 eigen 42549/fremd 249064 (Alter 166/60 Min., g, Teil, Menge 2); Item 2149 eigen 1400/fremd 9000 (Alter 166/60 Min., g, Teil, Menge 1); Item 17187 eigen 1599/fremd 8897 (Alter 605/60 Min., g, Teil, Menge 1); Item 20552 eigen 3999/fremd 15000 (Alter 166/60 Min., g, Teil, Menge 1)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 2 – Item 6096 eigen 245/fremd 100 (Alter 995/32 Min., g, Voll, Menge 1); Item 277047 eigen 8470/fremd 19999 (Alter 996/32 Min., g, Voll, Menge 1)
+    unbekannt: 29 – Item 12838 eigen 47640/fremd 149999 (Alter 70/32 Min., g, Voll, Menge 5); Item 5368 eigen 500/fremd 99 (Alter 70/32 Min., g, Voll, Menge 4); Item 3612 eigen 1900/fremd 8903 (Alter 70/32 Min., g, Voll, Menge 2); Item 14674 eigen 10000/fremd 26000 (Alter 70/32 Min., g, Voll, Menge 2); Item 24222 eigen 59297/fremd 149998 (Alter 70/32 Min., g, Voll, Menge 2)
+  Einstellungen geändert: cmdHint=true, fastScan=true, helpSeen=true, learnExplore=false, marketExpert=true, minimapAngle=199, priceGuard=20, psHintHidden=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=true, vendorFlipMin=500, vsBudget=2
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Wichtige Zeilen (je Art die letzten 10, auch wenn andere Einträge die 200 füllen)
+[04.12. 08:43:57] VOLLSCAN M1d 199727 Auktionen gelesen (199718 gültig) · 2011 ms in 1777 Portionen · längster Frame 1.8 ms · 7036 Items
+[04.12. 08:43:57] VOLLSCAN Plausibilität AHledger (vor 1 Std.): eigene Menge 2471210 von 2444771 = 101 % über 1067 Waren ab 100 Stück
+[04.12. 08:42:51] VOLLSCAN M1c Abstand 911 s · neue Liste · 199727 Auktionen · Antwort nach 13.6 s
+[04.12. 08:28:54] VOLLSCAN Bleibender Speicher nach dem Scan 586143 KB (2 Runden, 660 Schritte, 1.7 s, längster Schritt 6 ms bei 512, über 16 ms 0) · Messung eigener Speicher: nur für Prüfliste/Test · Auswertung 0.1 ms (eigenes Bild)
+[04.12. 08:28:49] VOLLSCAN Messung 200404 Auktionen · 7033 Items · Lücke 78 ms (Warten auf Server: Speicherbereinigung nein · Ereignis keins (> 16 ms) · Aufgaben keine · Bild: eigene Arbeit 0 ms (Aufgaben 0, davon Lesen beim Server 0.0, Ereignisse 0 in 0 Aufrufen, Skripte/Zeitgeber 0) · Rest 78 ms (Spiel/andere Addons) · Item-Antworten 0 · Speicher 616349 -> 616458 KB (+109, davon eigener 0 KB) · danach bereinigt 0 KB) · Speicher 610015->678631 KB (tiefster 610021) · GC 0 · Warten auf Server 15289/78; Ereignis-Aufruf 0/1; Einlesen 48727/53; Verdichtung 382/40; Verfolgung V4 5985/51; Preisverlauf+Neuaufbau 1396/36; Nachlauf 0/56 · neu je Schritt Einlesen 35203 · Verfolgung V4 9694 · Verdichtung 8622 · Preisverlauf+Neuaufbau 8031 · Warten auf Server 7123 · davon eigener neuer Speicher 38972 KB · je Aufgabe fullscan 37489 · forecast-eval 794 · cache:itemlist 248 · ui-refresh 8 · ausserhalb von Aufgaben 433 (davon Rahmen AHAnalyzerProWindow 163 · Seller.lua:2377 58 · COMMODITY_SEARCH_RESULTS_UPDATED 48 · UI_Main.lua:809 44 · AUCTION_CANCELED 30 · 44 weitere 90; Ereignisse/Skripte zusammen 432) · je Schritt Einlesen 19501 · Verfolgung V4 7212 · Preisverlauf+Neuaufbau 6434 · Verdichtung 4588 · Nachlauf 1147, 5 eigene Aufrufe mit Bereinigung nicht zählbar · Takt: 2365 Bilder · längstes 6.9 ms (forecast-eval) · über 5/16/40 ms: 137/0/0 · Abgabe nicht möglich 9 (UI_Main.lua:1479, Vollscan.lua:1726) · gescheitert 0 (pd7:load)
+[04.12. 08:28:38] VOLLSCAN M1d 200404 Auktionen gelesen (200395 gültig) · 1927 ms in 1711 Portionen · längster Frame 1.6 ms · 7033 Items
+[04.12. 08:28:38] VOLLSCAN Plausibilität AHledger (vor 1 Std.): eigene Menge 2451622 von 2444771 = 100 % über 1067 Waren ab 100 Stück
+[04.12. 08:27:43] VOLLSCAN M1c Abstand 69823 s · neue Liste · 200404 Auktionen · Antwort nach 15.3 s
+[03.12. 13:06:03] VOLLSCAN Bleibender Speicher nach dem Scan 589407 KB (2 Runden, 1343 Schritte, 1.7 s, längster Schritt 7 ms bei 512, über 16 ms 0) · Messung eigener Speicher 48.8 ms (eigenes Bild, nicht gezählt) · Auswertung 0.2 ms (eigenes Bild)
+[03.12. 13:05:55] VOLLSCAN Messung 262519 Auktionen · 7119 Items · Lücke 56 ms (Warten auf Server: Speicherbereinigung nein · Ereignis keins (> 16 ms) · Aufgaben keine · Bild: eigene Arbeit 0 ms (Aufgaben 0, davon Lesen beim Server 0.0, Ereignisse 0 in 0 Aufrufen, Skripte/Zeitgeber 0) · Rest 56 ms (Spiel/andere Addons) · Item-Antworten 0 · Speicher 630500 -> 630502 KB (+2, davon eigener 0 KB) · danach bereinigt 0 KB) · Speicher 629752->624103 KB (tiefster 600125) · GC 18 · Warten auf Server 17087/56; Ereignis-Aufruf 0/2; Einlesen 83794/46; Verdichtung 534/49; Verfolgung V4 14500/49; Preisverlauf+Neuaufbau 2530/45; Nachlauf 0/45 · neu je Schritt Einlesen 47215 · Warten auf Server 23239 · Verdichtung 21673 · Verfolgung V4 18329 · Nachlauf 10641 (18 Bilder mit Bereinigung nicht zählbar) · davon eigener neuer Speicher 71046 KB · je Aufgabe fullscan 15740 · learn:factor 2659 · forecast-eval 773 · ui-refresh 477 · cache:itemlist 116 · ausserhalb von Aufgaben 51281 (davon UI_Buy.lua:1090 553 · Zeitgeber (Stelle nicht gemerkt) 493 · UI_Buy.lua:1090 477 · UI_Buy.lua:1090 477 · UI_Buy.lua:1090 475 · 180 weitere 48805; Ereignisse/Skripte zusammen 51280) · je Schritt Einlesen 19582 · Verdichtung 16431 · Verfolgung V4 14217 · Nachlauf 7739 · Preisverlauf+Neuaufbau 7096, 110 eigene Aufrufe mit Bereinigung nicht zählbar · Takt: 3405 Bilder · längstes 12.9 ms (ui-refresh bis UI_Main.lua:2274) · über 5/16/40 ms: 94/0/0 · Abgabe nicht möglich 0 · gescheitert 0
+[04.12. 08:46:14] LANGSAM Hintergrund-Aufgabe cache:warm-today · 0 Schritte · längster Schritt 11 ms bis AHAnalyzerPro.lua:4805 · Speicher im Schritt +1 KB · bei Händler:scan · 17 ms
+[04.12. 08:46:14] LANGSAM Hintergrund-Aufgabe names · 0 Schritte · längster Schritt 18 ms bis Names.lua:240 · Speicher im Schritt +4100 KB · 20 ms
+[04.12. 08:10:26] LANGSAM Empfänger Buy.lua:1331 von BROWSE_RESULTS · 23 ms
+[04.12. 08:10:26] LANGSAM Einkauf-Seite: 23 ms · Seite nil/nil · läuft · Zeilen 3056 · 23 ms
+[04.12. 08:10:24] LANGSAM Empfänger Buy.lua:1331 von BROWSE_RESULTS · 37 ms
+[04.12. 08:10:24] LANGSAM Einkauf-Seite: 37 ms · Seite nil/nil · läuft · Zeilen 3056 · 37 ms
+[04.12. 08:10:08] LANGSAM Hintergrund-Aufgabe names · 0 Schritte · längster Schritt 17 ms bis Names.lua:240 · Speicher im Schritt +4101 KB · 17 ms
+[04.12. 08:09:59] LANGSAM Hintergrund-Aufgabe learn:factor · 0 Schritte · längster Schritt 14 ms bis Learn.lua:257 · Speicher im Schritt +8 KB · 16 ms
+[03.12. 13:06:03] LANGSAM Hintergrund-Aufgabe vollscan:boden · 0 Schritte · davon Arbeit der Messung 49 ms (nicht gezählt) · 49 ms
+[03.12. 12:50:46] LANGSAM Hintergrund-Aufgabe ui-refresh · 0 Schritte · längster Schritt 13 ms bis UI_Main.lua:2274 · Speicher im Schritt +458 KB · 16 ms
+[04.12. 08:46:08] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter watcher nicht vorgebaut) · fertig · Fenster 3.0 ms · Reiter bauen Rechenzeit 5.4 ms · bis fertig 22.3 ms (mit Warten auf die Aufgabe) · Anzeigen 6.7 ms · Reiter in 2 Bildern, längstes Bild 3.0 ms
+[04.12. 08:10:03] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter buy nicht vorgebaut) · fertig · Fenster 5.2 ms · Reiter bauen Rechenzeit 26.3 ms · bis fertig 50.1 ms (mit Warten auf die Aufgabe) · Anzeigen 4.8 ms · Reiter in 3 Bildern, längstes Bild 17.1 ms
+[03.12. 12:45:53] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter buy nicht vorgebaut) · fertig · Fenster 3.1 ms · Reiter bauen Rechenzeit 14.8 ms · bis fertig 43.1 ms (mit Warten auf die Aufgabe) · Anzeigen 34.7 ms · Reiter in 3 Bildern, längstes Bild 5.9 ms
+[03.12. 05:51:47] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter buy nicht vorgebaut) · fertig · Fenster 2.2 ms · Reiter bauen Rechenzeit 13.0 ms · bis fertig 30.9 ms (mit Warten auf die Aufgabe) · Anzeigen 4.0 ms · Reiter in 2 Bildern, längstes Bild 7.0 ms
+[03.12. 05:36:34] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter ledger nicht vorgebaut) · fertig · Fenster 2.2 ms · Reiter bauen Rechenzeit 11.1 ms · bis fertig 28.9 ms (mit Warten auf die Aufgabe) · Anzeigen 10.9 ms · Reiter in 2 Bildern, längstes Bild 6.0 ms
+[03.12. 05:31:43] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter auctions nicht vorgebaut) · fertig · Fenster 2.1 ms · Reiter bauen Rechenzeit 4.0 ms · bis fertig 8.8 ms (mit Warten auf die Aufgabe) · Anzeigen 3.6 ms · Reiter in 1 Bildern, längstes Bild 4.0 ms
+[03.12. 05:30:44] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter auctions nicht vorgebaut) · fertig · Fenster 2.2 ms · Reiter bauen Rechenzeit 3.9 ms · bis fertig 9.0 ms (mit Warten auf die Aufgabe) · Anzeigen 3.6 ms · Reiter in 1 Bildern, längstes Bild 3.9 ms
+[02.12. 12:59:17] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter sell nicht vorgebaut) · fertig · Fenster 6.4 ms · Reiter bauen 21.2 ms · Anzeigen 11.3 ms · Reiter in 1 Bildern, längstes Bild 9.3 ms
+[02.12. 11:00:32] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter auctions nicht vorgebaut) · fertig · Fenster 4.6 ms · Reiter bauen 13.6 ms · Anzeigen 9.7 ms · Reiter in 1 Bildern, längstes Bild 8.3 ms
+[02.12. 10:59:17] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter auctions nicht vorgebaut) · fertig · Fenster 3.6 ms · Reiter bauen 6.3 ms · Anzeigen 5.7 ms · Reiter in 1 Bildern, längstes Bild 5.9 ms
+[03.12. 05:24:57] BERUF-MERKEN Rezepte merken beim TRADE_SKILL_DATA_SOURCE_CHANGED: Rechenzeit 13.7 ms in 3 Bildern, längstes Stück 6.5 ms · 25 Rezepte gemerkt von 25 in der Liste · Art modern · Speicher +4674 KB · 6 ms
+[04.12. 08:33:40] REITER-KALT Reiter overview zum ersten Mal: 4.5 ms in 1 Bild (bauen 3.3, füllen 1.1) · 24 Tabellen-Zeilen angelegt · Speicher +374 KB · 5 ms
+[04.12. 08:24:35] REITER-KALT Reiter watcher zum ersten Mal: 5.2 ms in 1 Bild (bauen 3.8, füllen 1.3) · 14 Tabellen-Zeilen angelegt · Speicher +373 KB · 5 ms
+[04.12. 08:23:27] REITER-KALT Reiter sell zum ersten Mal: 9.8 ms in 1 Bild (bauen 6.5, füllen 3.2) · 21 Tabellen-Zeilen angelegt · Speicher +531 KB · 10 ms
+[04.12. 08:20:08] REITER-KALT Reiter ledger zum ersten Mal: 21.7 ms in 1 Bild (bauen 14.4, füllen 7.1) · 78 Tabellen-Zeilen angelegt · Speicher +1717 KB · 22 ms
+[04.12. 08:19:47] REITER-KALT Reiter watchlist zum ersten Mal: 5.5 ms in 1 Bild (bauen 4.5, füllen 0.8) · 15 Tabellen-Zeilen angelegt · Speicher +379 KB · 5 ms
+[04.12. 08:15:16] REITER-KALT Reiter marketview zum ersten Mal: 16.0 ms in 1 Bild (bauen 6.3, füllen 9.7) · 14 Tabellen-Zeilen angelegt · Speicher +1055 KB · 16 ms
+[03.12. 05:47:48] REITER-KALT Reiter watcher zum ersten Mal: 4.8 ms in 1 Bild (bauen 3.4, füllen 1.3) · 14 Tabellen-Zeilen angelegt · Speicher +373 KB · 5 ms
+[03.12. 05:47:45] REITER-KALT Reiter sniper zum ersten Mal: 9.1 ms in 1 Bild (bauen 7.2, füllen 1.8) · 22 Tabellen-Zeilen angelegt · Speicher +629 KB · 9 ms
+[03.12. 05:40:55] REITER-KALT Reiter buy zum ersten Mal: 13.2 ms in 1 Bild (bauen 11.9, füllen 1.1) · 94 Tabellen-Zeilen angelegt · Speicher +1481 KB · 13 ms
+[03.12. 05:40:54] REITER-KALT Reiter profit zum ersten Mal: 6.3 ms in 1 Bild (bauen 5.1, füllen 1.1) · 16 Tabellen-Zeilen angelegt · Speicher +467 KB · 6 ms
+
+== Einträge (200, neueste zuerst)
+[04.12. 08:47:34] PD7 Preisverlauf verdichtet: 390376 -> 383381 Zeilen (~16011 -> ~15724 KB)
+[04.12. 08:46:37] PD7 vorbereitet: 21709 Items, 668147 alte Einträge, 10563 KB in 11 s (davon 14864 Pakete wiederverwendet)
+[04.12. 08:46:15] ABSATZ-UNPLAUSIBEL Item 273295 · 464.2/Tag · Quelle geschätzt
+[04.12. 08:46:14] ABSATZ-UNPLAUSIBEL Item 264110 · 14.5/Tag · Quelle geschätzt
+[04.12. 08:46:14] ABSATZ-UNPLAUSIBEL Item 255724 · 6.6/Tag · Quelle geschätzt
+[04.12. 08:46:14] ABSATZ-UNPLAUSIBEL Item 16747 · 6.3/Tag · Quelle geschätzt
+[04.12. 08:46:14] LANGSAM Hintergrund-Aufgabe cache:warm-today · 0 Schritte · längster Schritt 11 ms bis AHAnalyzerPro.lua:4805 · Speicher im Schritt +1 KB · bei Händler:scan · 17 ms
+[04.12. 08:46:14] MA4 Stufenbänder: 7662 Items, ohne Stufe 0 (0 %)
+[04.12. 08:46:14] NAMEN-AUFBAU deDE · 33223 Namen · 233 ms gesamt (mit Pausen) · Speicher +9224 KB · ausgelöst von Names.lua:617 [names] · direkt vorher: Names.lua:617 [names] 40×
+[04.12. 08:46:14] LANGSAM Hintergrund-Aufgabe names · 0 Schritte · längster Schritt 18 ms bis Names.lua:240 · Speicher im Schritt +4100 KB · 20 ms
+[04.12. 08:46:14] VERKAUF-MELDUNG Vorlage Es wurde ein Käufer für Eure Auktion gefunden: %1$s · Muster ja
+[04.12. 08:46:13] PREIS-ALT AH offen · letzter Scan - · Waren im Vollscan - · Hauptmaterialien 11083: 0.3 Std., 10940: 0.3 Std., 11082: 0.3 Std. · 0 frisch geholt
+[04.12. 08:46:10] PD7 PD7 geladen: 20703 Items, 615508 Einträge geprüft, 0 Fehler · Zustand active
+[04.12. 08:46:08] AH-KALT Fenster mit dem AH in Bildern geöffnet (Reiter watcher nicht vorgebaut) · fertig · Fenster 3.0 ms · Reiter bauen Rechenzeit 5.4 ms · bis fertig 22.3 ms (mit Warten auf die Aufgabe) · Anzeigen 6.7 ms · Reiter in 2 Bildern, längstes Bild 3.0 ms
+[04.12. 08:46:08] AH-STATE erstes Öffnen der Sitzung · vorgebaut: nein · AH geöffnet · gesamt 0.4 ms · Kern/Reiter 0.4 · Fenster 0.0 (unverändert, Reiter -) · Statuszeile 0.0 · Teile: kleine Teile (1) 0.0 · Rest (nicht zugeordnet) 0.0 · zugeordnet 100 % · 0 ms
+[04.12. 08:46:04] SYNC Weg=GUILD
+[04.12. 08:46:04] ITEMINFO neue Item-Anfragen 200 (zurückgestellt 1480) · je Aufgabe: learn:factor 167, pd7:load 33
+[04.12. 08:46:02] ABSATZ-UNPLAUSIBEL Item 8201 · 25.2/Tag · Quelle geschätzt
+[04.12. 08:46:02] ABSATZ-UNPLAUSIBEL Item 6325 · 32.0/Tag · Quelle geschätzt
+[04.12. 08:46:02] ABSATZ-UNPLAUSIBEL Item 2457 · 694.6/Tag · Quelle gemessen
+[04.12. 08:46:02] ABSATZ-UNPLAUSIBEL Item 3836 · 25.1/Tag · Quelle geschätzt
+[04.12. 08:46:02] ABSATZ-UNPLAUSIBEL Item 3464 · 16853.2/Tag · Quelle gemessen
+[04.12. 08:46:02] ABSATZ-UNPLAUSIBEL Item 2580 · 63.3/Tag · Quelle geschätzt
+[04.12. 08:46:01] ABSATZ-UNPLAUSIBEL Item 4322 · 48.1/Tag · Quelle gemessen
+[04.12. 08:46:01] ABSATZ-UNPLAUSIBEL Item 6350 · 33.8/Tag · Quelle geschätzt
+[04.12. 08:46:01] ABSATZ-UNPLAUSIBEL Item 4382 · 643.2/Tag · Quelle gemessen
+[04.12. 08:46:00] ABSATZ-UNPLAUSIBEL Item 18945 · 9224.8/Tag · Quelle geschätzt
+[04.12. 08:46:00] ABSATZ-UNPLAUSIBEL Item 274964 · 1926.2/Tag · Quelle gemessen, Angebot veraltet
+[04.12. 08:46:00] ABSATZ-UNPLAUSIBEL Item 3726 · 968.0/Tag · Quelle gemessen
+[04.12. 08:46:00] ABSATZ-UNPLAUSIBEL Item 247789 · 42.5/Tag · Quelle geschätzt
+[04.12. 08:46:00] ABSATZ-UNPLAUSIBEL Item 279968 · 1292.2/Tag · Quelle gemessen
+[04.12. 08:46:00] ABSATZ-UNPLAUSIBEL Item 10592 · 859.0/Tag · Quelle gemessen
+[04.12. 08:45:59] ABSATZ-UNPLAUSIBEL Item 6712 · 68.3/Tag · Quelle geschätzt
+[04.12. 08:45:59] ABSATZ-UNPLAUSIBEL Item 4385 · 26.3/Tag · Quelle geschätzt
+[04.12. 08:45:59] ABSATZ-UNPLAUSIBEL Item 8191 · 33.6/Tag · Quelle geschätzt
+[04.12. 08:45:58] GOLD-LOGOUT-NACHTRAG voriges Ende war /reload: nein (Erst-Login ja)
+[04.12. 08:45:58] REALM <leer> · Schlüssel-Realm CAMWOW EU4 Realm 6 PvP
+[04.12. 08:45:52] START-AUS laden: Sniper aus, Wächter an -> aus
+[04.12. 08:44:01] GOLD-LOGOUT GetMoney beim Ausloggen 0 · beim Verlassen der Welt 0 · Art: ohne Ankündigung (sofort, Verbindungsende oder /reload) · letzter echter Stand 466192
+[04.12. 08:43:57] VOLLSCAN M1d 199727 Auktionen gelesen (199718 gültig) · 2011 ms in 1777 Portionen · längster Frame 1.8 ms · 7036 Items
+[04.12. 08:43:57] VOLLSCAN Plausibilität AHledger (vor 1 Std.): eigene Menge 2471210 von 2444771 = 101 % über 1067 Waren ab 100 Stück
+[04.12. 08:43:50] ITEMINFO neue Item-Anfragen 1973 (zurückgestellt 56383) · je Aufgabe: act:report:today 20, buy-partial 12, buy-qual 20, buy-snapshot 10, cache:itemlist 202, cache:today:10 113, cache:warm 158, core:realcheck 16, de:matdiag 10, forecast-eval 144, full
+[04.12. 08:43:31] ABBRECHEN AUCTION_CANCELED 35× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 428657938–428660129 · davon in eigenen Suchen gesehen 0
+[04.12. 08:43:09] ABBRECHEN AUCTION_CANCELED 129× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 426570429–426575351 · davon in eigenen Suchen gesehen 0
+[04.12. 08:42:51] ABBRECHEN AUCTION_CANCELED 5× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 411605794–411606445 · davon in eigenen Suchen gesehen 0
+[04.12. 08:42:51] VOLLSCAN M1c Abstand 911 s · neue Liste · 199727 Auktionen · Antwort nach 13.6 s
+[04.12. 08:42:38] SNIPER-SPERRE Beginn: Vollscan läuft - Sniper wartet
+[04.12. 08:42:38] SCAN-START schnell · Weg Klick/Befehl · Sniper-Modus false · Ruhemodus false · AH offen true
+[04.12. 08:42:30] WAECHTER-HUERDEN ×3 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:42:18] WAECHTER-HUERDEN 276 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:42:10] ABSATZ Item 4304 · Q 103 (vollscan) · S 525.4 (measured) · S roh 525.4 · Deckel - · eigene Quote 3/3 · Laufzeit 2 Std. · W 0.2 · N 1.0
+[04.12. 08:42:10] ABSATZ Item 4603 · Q 81 (vollscan) · S 279.2 (measured) · S roh 279.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.1 · N 2.0
+[04.12. 08:42:09] WAECHTER-HUERDEN ×2 276 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:42:02] WAECHTER-HUERDEN ×20 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:40:15] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:40:12] WAECHTER-HUERDEN ×3 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:39:55] SYNC gesendet 1002, empfangen 0, verworfen 0 · Kanal verweigert 0
+[04.12. 08:39:53] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 8 unter 70 % des Marktwerts · 8 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:39:49] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 8 unter 70 % des Marktwerts · 8 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:39:48] WAECHTER-HUERDEN ×2 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:39:43] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:39:40] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:39:32] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 8 unter 70 % des Marktwerts · 8 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:39:32] ITEMINFO neue Item-Anfragen 1971 (zurückgestellt 56383) · je Aufgabe: act:report:today 20, buy-partial 12, buy-qual 20, buy-snapshot 10, cache:itemlist 202, cache:today:10 113, cache:warm 158, core:realcheck 16, de:matdiag 10, forecast-eval 144, full
+[04.12. 08:39:27] WAECHTER-HUERDEN ×7 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:39:06] WAECHTER-HUERDEN ×10 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:38:11] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:38:10] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:38:02] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 8 unter 70 % des Marktwerts · 8 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:38:01] WAECHTER-HUERDEN ×3 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:37:52] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 8 unter 70 % des Marktwerts · 8 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:37:51] WAECHTER-HUERDEN ×17 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:36:31] ITEMINFO neue Item-Anfragen 1970 (zurückgestellt 56383) · je Aufgabe: act:report:today 20, buy-partial 12, buy-qual 20, buy-snapshot 10, cache:itemlist 202, cache:today:10 113, cache:warm 158, core:realcheck 16, de:matdiag 10, forecast-eval 144, full
+[04.12. 08:36:24] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:36:16] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:36:09] WAECHTER-HUERDEN ×2 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:36:02] WÄCHTER Entzaubern lohnt · 2 Teile · ab 30 %
+[04.12. 08:35:54] WAECHTER-HUERDEN ×5 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:35:17] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 8 unter 70 % des Marktwerts · 8 ohne Preissturz/Flutung · 3 unter der Flip-Grenze (Mindestgewinn) · 3 im Tagesbudget Weiterverkauf · 3 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:35:09] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 8 unter 70 % des Marktwerts · 8 ohne Preissturz/Flutung · 3 unter der Flip-Grenze (Mindestgewinn) · 3 im Tagesbudget Weiterverkauf · 3 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:35:02] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:34:55] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 8 unter 70 % des Marktwerts · 8 ohne Preissturz/Flutung · 3 unter der Flip-Grenze (Mindestgewinn) · 3 im Tagesbudget Weiterverkauf · 3 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 4 unter 50 %
+[04.12. 08:34:55] ITEMINFO neue Item-Anfragen 1968 (zurückgestellt 56383) · je Aufgabe: act:report:today 20, buy-partial 12, buy-qual 20, buy-snapshot 10, cache:itemlist 202, cache:today:10 113, cache:warm 158, core:realcheck 16, de:matdiag 10, forecast-eval 144, full
+[04.12. 08:34:47] WAECHTER-HUERDEN ×5 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:34:18] WÄCHTER Entzaubern lohnt · 3 Teile · ab 30 %
+[04.12. 08:34:11] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:34:04] WAECHTER-HUERDEN ×2 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 7 unter 70 % des Marktwerts · 7 ohne Preissturz/Flutung · 2 unter der Flip-Grenze (Mindestgewinn) · 2 im Tagesbudget Weiterverkauf · 2 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 3 unter 50 %
+[04.12. 08:33:49] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:33:48] ABSATZ Item 4693 · Q 2 (vollscan) · S 1.4 (market, gelernt) · S roh 2.3 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.5 · N 7.0
+[04.12. 08:33:48] ITEMINFO neue Item-Anfragen 1952 (zurückgestellt 56370) · je Aufgabe: act:report:today 20, buy-partial 12, buy-qual 20, buy-snapshot 10, cache:itemlist 202, cache:today:10 113, cache:warm 158, core:realcheck 16, de:matdiag 10, forecast-eval 144, full
+[04.12. 08:33:48] ABSATZ Item 252845 · Q 4 (vollscan) · S 2.9 (market, gelernt) · S roh 9.9 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.8 · N 7.0
+[04.12. 08:33:48] ENTZAUBERWERT Item 14335 · Tabelle · 16204 75% × 3.50 à 1060, 16203 20% × 2.50 à 35391, 14344 5% × 1.00 à 26227 · brutto 22551 · netto 21422
+[04.12. 08:33:48] ABSATZ Item 14335 · Q 2 (vollscan) · S 0.4 (market, gelernt) · S roh 0.7 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 5.0 · N 7.0
+[04.12. 08:33:48] TOOLTIP-NEU Item 4600 · Tooltip vom Client neu aufgebaut · Zeilen-Kontext nachgetragen (Kaufpreis 429, Zusatzzeilen nein)
+[04.12. 08:33:48] ABSATZ Item 4600 · Q 77 (vollscan) · S 37.7 (market, gelernt) · S roh 94.1 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.4 · N 7.0
+[04.12. 08:33:48] ABSATZ Item 4401 · Q 2 (vollscan) · S 5.9 (market, gelernt) · S roh 20.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.2 · N 3.0
+[04.12. 08:33:46] ABSATZ Item 15019 · Q 1 (vollscan) · S 1.8 (market, gelernt) · S roh 3.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.8 · N 7.0
+[04.12. 08:33:45] ABSATZ Item 3889 · Q 4 (vollscan) · S 0.7 (market, gelernt) · S roh 1.2 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 4.8 · N 7.0
+[04.12. 08:33:45] ABSATZ Item 5467 · Q 22 (vollscan) · S 54.3 (measured) · S roh 54.3 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 0.2 · N 3.0
+[04.12. 08:33:45] ABSATZ Item 12445 · Q 3 (vollscan) · S 1.6 (market, gelernt) · S roh 5.5 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 1.2 · N 2.0
+[04.12. 08:33:45] ABSATZ Item 18334 · Q 3 (vollscan) · S 7.4 (market, gelernt) · S roh 25.0 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 0.3 · N 1.0
+[04.12. 08:33:45] ABSATZ Item 5826 · Q 1 (vollscan) · S 1.2 (market, gelernt) · S roh 4.1 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 0.8 · N 1.0
+[04.12. 08:33:45] ABSATZ Item 1396 · Q 2 (scan, Q gesamt) · S 0.2 (market, gelernt) · S roh 0.3 · Deckel - · eigene Quote - · Laufzeit 24 Std. · W 10.9 · N 7.0 · kaum
+[04.12. 08:33:42] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 4378 · 314.4/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 269902 · 17.0/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 13047 · 7.1/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 252574 · 7.2/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 2604 · 961.8/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 250347 · 72.3/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 9313 · 75.9/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 4814 · 10.8/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 14106 · 6.7/Tag · Quelle geschätzt
+[04.12. 08:33:41] ABSATZ-UNPLAUSIBEL Item 15065 · 17.6/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 4395 · 45.8/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 250074 · 186.2/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 250541 · 6.8/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 6344 · 10.2/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 254102 · 14.1/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 284869 · 26.3/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 2595 · 26.1/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 3666 · 169.8/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 260825 · 8.8/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 279989 · 10.5/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 264047 · 12.6/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 264043 · 9.1/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 13305 · 24.8/Tag · Quelle geschätzt
+[04.12. 08:33:40] ABSATZ-UNPLAUSIBEL Item 9333 · 13.3/Tag · Quelle geschätzt
+[04.12. 08:33:40] REITER-KALT Reiter overview zum ersten Mal: 4.5 ms in 1 Bild (bauen 3.3, füllen 1.1) · 24 Tabellen-Zeilen angelegt · Speicher +374 KB · 5 ms
+[04.12. 08:33:36] WAECHTER-HUERDEN ×14 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:31:57] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:31:51] WAECHTER-HUERDEN ×2 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:31:44] WÄCHTER Entzaubern lohnt · 2 Teile · ab 30 %
+[04.12. 08:31:37] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:31:34] ITEMINFO neue Item-Anfragen 1881 (zurückgestellt 51098) · je Aufgabe: act:report:today 20, buy-partial 12, buy-qual 20, buy-snapshot 10, cache:itemlist 202, cache:today:10 113, cache:warm 158, core:realcheck 16, de:matdiag 10, forecast-eval 124, full
+[04.12. 08:31:30] WAECHTER-HUERDEN ×14 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:29:55] SYNC gesendet 2, empfangen 0, verworfen 0 · Kanal verweigert 0
+[04.12. 08:29:55] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 0 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:29:55] WÄCHTER Entzaubern lohnt · 3 Teile · ab 30 %
+[04.12. 08:29:54] ITEMINFO neue Item-Anfragen 1868 (zurückgestellt 51061) · je Aufgabe: act:report:today 20, buy-partial 12, buy-qual 20, buy-snapshot 10, cache:itemlist 202, cache:today:10 113, cache:warm 158, core:realcheck 16, de:matdiag 10, forecast-eval 124, full
+[04.12. 08:29:52] WAECHTER-HUERDEN 277 Angebote · 269 Waren (Handwerkswaren & Co., keine Ausrüstung) · 269 mit Marktwert · 269 mit belastbarem Marktwert · 6 unter 70 % des Marktwerts · 6 ohne Preissturz/Flutung · 1 unter der Flip-Grenze (Mindestgewinn) · 1 im Tagesbudget Weiterverkauf · 1 Marktwert ab Mindestwert · 1 neu (nicht gerade abgelehnt) · 2 unter 50 %
+[04.12. 08:29:52] PD7 vorbereitet: 21738 Items, 662525 alte Einträge, 10483 KB in 6 s (davon 14574 Pakete wiederverwendet)
+[04.12. 08:29:45] ABSATZ Item 18567 · Q 5 (vollscan) · S 0.9 (market, gelernt) · S roh 4.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 7.0 · N 7.0
+[04.12. 08:29:45] TOOLTIP-NEU Item 268416 · Tooltip vom Client neu aufgebaut · Zeilen-Kontext nachgetragen (Kaufpreis 78, Zusatzzeilen nein)
+[04.12. 08:29:45] ABSATZ Item 268416 · Q 36 (vollscan) · S 14.0 (measured) · S roh 14.0 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 2.6 · N 7.0
+[04.12. 08:29:45] ABSATZ Item 7428 · Q 87 (vollscan) · S 54.3 (measured) · S roh 54.3 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 1.6 · N 7.0
+[04.12. 08:29:45] ABSATZ Item 7286 · Q 785 (vollscan) · S 36.2 (market, gelernt) · S roh 228.1 · Deckel - · eigene Quote - · Laufzeit 2 Std. · W 21.7 · N 7.0 · kaum
+[04.12. 08:28:58] PREISPRUEFUNG Item 279947 · Schlüssel allgemein (Stufe 60, Suffix 0, Haustier 0) · 1 Angebote · Scan 9 Stück · 0.1 s · Antwort
+[04.12. 08:28:57] PREISPRUEFUNG Item 3769 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 1 Angebote · Scan 1 Stück · 0.1 s · Antwort
+[04.12. 08:28:57] PREISPRUEFUNG Item 537 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 2 Stück · 0.1 s · Antwort
+[04.12. 08:28:56] API-FLUSH langsamster Abonnent ProfessionSentinel/PriceSource.lua:795 · Grund scan · 38.3 ms · Speicher +2164 KB · 1 Abonnenten · je Bild einer (1 Bilder, 266× aufgeschoben wegen eigener Aufgaben)
+[04.12. 08:28:56] PREISPRUEFUNG Item 2290 · Schlüssel allgemein (Stufe 30, Suffix 0, Haustier 0) · 27 Angebote · Scan 125 Stück · 0.1 s · Antwort
+[04.12. 08:28:55] ABSATZ-UNPLAUSIBEL Item 255724 · 6.6/Tag · Quelle geschätzt
+[04.12. 08:28:55] ABSATZ-UNPLAUSIBEL Item 273295 · 464.2/Tag · Quelle geschätzt
+[04.12. 08:28:55] PREISPRUEFUNG Item 11414 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 2 Angebote · Scan 7 Stück · 0.1 s · Antwort
+[04.12. 08:28:55] ABSATZ-UNPLAUSIBEL Item 264110 · 14.5/Tag · Quelle geschätzt
+[04.12. 08:28:54] PREISPRUEFUNG Item 18227 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[04.12. 08:28:54] VOLLSCAN Bleibender Speicher nach dem Scan 586143 KB (2 Runden, 660 Schritte, 1.7 s, längster Schritt 6 ms bei 512, über 16 ms 0) · Messung eigener Speicher: nur für Prüfliste/Test · Auswertung 0.1 ms (eigenes Bild)
+[04.12. 08:28:54] PREISPRUEFUNG Item 13364 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 3 Stück · 0.1 s · Antwort
+[04.12. 08:28:53] PREISPRUEFUNG Item 1478 · Schlüssel allgemein (Stufe 25, Suffix 0, Haustier 0) · 10 Angebote · Scan 120 Stück · 0.1 s · Antwort
+[04.12. 08:28:52] PREISPRUEFUNG Item 5446 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 3 Angebote · Scan 1 Stück · 0.1 s · Antwort
+[04.12. 08:28:51] PREISPRUEFUNG Item 20677 · Schlüssel allgemein (Stufe 1, Suffix 0, Haustier 0) · 6 Angebote · Scan 24 Stück · 0.1 s · Antwort
+[04.12. 08:28:51] ABSATZ-UNPLAUSIBEL Item 4322 · 48.1/Tag · Quelle gemessen
+[04.12. 08:28:51] ABSATZ-UNPLAUSIBEL Item 3836 · 25.1/Tag · Quelle geschätzt
+[04.12. 08:28:51] ABSATZ-UNPLAUSIBEL Item 3464 · 16853.2/Tag · Quelle gemessen
+[04.12. 08:28:51] ABSATZ-UNPLAUSIBEL Item 6350 · 33.8/Tag · Quelle geschätzt
+[04.12. 08:28:51] ABSATZ-UNPLAUSIBEL Item 6325 · 32.0/Tag · Quelle geschätzt
+[04.12. 08:28:50] ABSATZ-UNPLAUSIBEL Item 8201 · 25.2/Tag · Quelle geschätzt
+[04.12. 08:28:50] ABSATZ-UNPLAUSIBEL Item 4382 · 643.2/Tag · Quelle gemessen
+[04.12. 08:28:50] PREISPRUEFUNG Item 3181 · Schlüssel allgemein (Stufe 15, Suffix 0, Haustier 0) · 4 Angebote · Scan 52 Stück · 0.1 s · Antwort
+[04.12. 08:28:50] ABSATZ-UNPLAUSIBEL Item 18945 · 9224.8/Tag · Quelle geschätzt
+[04.12. 08:28:50] ABSATZ-UNPLAUSIBEL Item 247789 · 42.5/Tag · Quelle geschätzt
+[04.12. 08:28:50] ABSATZ-UNPLAUSIBEL Item 6712 · 68.3/Tag · Quelle geschätzt
+[04.12. 08:28:50] ABSATZ-UNPLAUSIBEL Item 4385 · 26.3/Tag · Quelle geschätzt
+[04.12. 08:28:50] ABSATZ-UNPLAUSIBEL Item 2580 · 63.3/Tag · Quelle geschätzt
+[04.12. 08:28:50] MATERIAL-PREIS Item 11176 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 16202 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11175 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 10978 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 10939 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11177 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 16203 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 14344 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 10938 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11178 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11139 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11084 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11138 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 20725 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 10998 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11083 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11137 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11082 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 16204 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11174 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11135 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 14343 · Quelle ah · Alter 0 Min. · sicher
+[04.12. 08:28:50] MATERIAL-PREIS Item 11134 · Quelle ah · Alter 0 Min. · sicher
+[21.11. 18:58:46] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare two table values
+[21.11. 18:38:52] FEHLER Märkte vereinen: Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:5416: attempt to compare number with table
