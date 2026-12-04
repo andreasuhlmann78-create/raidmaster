@@ -1,3 +1,14 @@
+>>> AUFTRAG AHS-GEHIRN-30T (HOCH, Entscheid des Nutzers 04.12. 20:02 "AHS soll das dem Gehirn zur Verfügung stellen"): Erkenntnisse aus dem
+  30-Tage-Blick (markt-strategie.md "ERKENNTNISSE 30 TAGE") ins Gehirn (Kern), auf dem bestehenden Weg AHS-GEHIRN-LEDGER L1–L4 / GEHIRN-PLUS:
+  - Je Item nur aus der AKTUELLEN Tabelle (Fremd.lua bzw. AHledgerAPI, keine Speicherung über die Cache-Zeit ab 10.12.): Trend Ø7/Ø30, Lage im Band
+    tief30–hoch30, Absatz/Tag -> als Startwert/Merkmal mit sinkendem Gewicht, sobald eigene Scans da sind (L2); Prüfstein gegen echte Verkäufe (L3);
+    nur einschalten, wenn messbar besser (L4).
+  - Allgemeine Regeln aus den 30 Tagen als feste Parameter (keine Daten): Angebot +20 % -> Preis fällt meist (Gewicht für "warten mit Kauf"),
+    typische Schwankung 25 % (Viertel 18/36 %) als Rauschgrenze, Wochenende etwas tiefer (schwach, nur als Hinweis bis eigene Wochen-Messung M-Woche).
+  - Verdacht prüfen mit eigenen Scans: "unten im Band + hoher Absatz" federt in 7 Tagen zurück? Zähler im Addon (wie L1).
+  Grenzen unverändert (entscheide.md): kein Verlauf/Archiv aus AHledger im Addon, AHledger nie allein für Kauf/Sniper; Wächter nur unser Markt.
+  Reihenfolge DAUERLAUF: zusammen mit AHS-DATEN-NUTZEN planen (ein Plan).
+
 >>> AUFTRAG AHS-DATEN-NUTZEN (HOCH, Plan zuerst – Entscheid des Nutzers 04.12. 19:31 "jeden Nutzen aus den Daten ziehen"): Heute nutzt AHS von den
   AHledger-Feldern fast nur minBuyout/Median/Ø7 (med30/tief30/hoch30/absatzTag kommen ausser in Fremd.lua nur 4× vor). Bitte Plan mit Nutzen je Feld
   und je Quelle, belegt mit Zahlen aus echten Daten (eigene Scans, Ledger, Fremd-Tabelle), Psychologie-Regeln (psychologie.md) und markt-strategie.md:
