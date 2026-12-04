@@ -1,0 +1,45 @@
+AHSentinel 0.65.548 – Spieltest 04.12., HOCH: AHS-MV-MW1 + AHS-VK-EINSTAND1 – umgesetzt, zur Prüfung (nur Benennung, keine Rechnung geändert)
+Zeit 09:23 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. MV-MW1 – URSACHE BELEGT (Code): Zeile "Preis gefallen" (Comfort.lua, Stufe 2 L8) nimmt Ln:LossWarnings -> mv = Ln:MarketValue = A:GetMarketValue
+  (eigener Median, Learn.lua:416) = 69c; die Details nehmen A:MarketValueBlend (UI_MarketView, FREMD3 Stufe 2): eigene Daten älter als 6 Std. -> gemischt
+  mit AHledger Ø7 = 1s58. Zwei Grössen, beide "Marktwert" genannt.
+  1c-Frage: 493 × 63c × 0,95 = 29'506,65c -> A:NetSale rundet auf 29'507c = 2g95s07 – die Zeile stimmt (keine Abweichung).
+  UMSETZUNG (Option "beide Werte benannt"): "Preis gefallen: 493x Kupferrute (eigener Marktwert 69c statt 1s beim Kauf; AHledger Ø7 X, vor N) - jetzt
+  verkaufen bringt …". Ohne AHledger-Daten (oder älter als 24 Std.) ohne den Zusatz. Rechnung unverändert (eigene Daten, Verlustgrenze 25 %).
+  NACHGERECHNET "gilt jetzt verkaufen mit dem gemischten Wert?": NEIN – gemischt 1s58 > Kauf-Marktwert 1s (kein Fall unter 75 %), die Warnung käme mit dem
+  gemischten Wert nicht. Mit eigenen Daten (aktueller Scan 63c, eigener Median 69c) gilt sie. Ich habe die Rechnung NICHT umgestellt: Verkaufs-Hinweise
+  aus AHledger würden die Grenze "Einstellen/Verkaufen nie aus AHledger" berühren. Falls gewünscht (Entscheid): Warnung unterdrücken, wenn AHledger Ø7
+  ≥ Kauf-Marktwert ist.
+
+2. VK-EINSTAND1 – URSACHE BELEGT (Code + echte Daten PC 03.12. 10:36, nur gelesen):
+  "gekauft Ø" = Le:AverageBuyPrice(id, 30): Ø aller AH-Käufe der letzten 30 Tage, alle Charaktere, auch schon Verkauftes.
+  "Einstand … aus dem Lager" = Se:ExpectedProfit -> BK:Position: gleitender Durchschnitt des BESTANDS dieses Charakters seit dem Stichtag
+  (buchhaltung.md 2.). Wollstoff 2592 in den Daten: 15.11. Sniper 300 Stück zu 1s27 (38'100c), 29.11.–02.12. 32 Stück zu 2s15–2s51 (7'830c)
+  -> 45'930 ÷ 332 = 138,3c = "gekauft Ø 1s38" exakt; Einstand 2s50 passt zu den Käufen ab 29.11. (der Charakter des Spieltests ist in den PC-Daten
+  vom 03.12. nicht enthalten – Wert 2s50 bitte aus dem Upload 04.12. bestätigen: db.books cb[<Charakter>][2592]).
+  ERGEBNIS: beide Zahlen richtig, verschieden definiert. Für den Verkauf DIESER Stücke zählt der Einstand (2s50) – die rote Verlustzeile hatte recht.
+  UMSETZUNG: Kopf "Einstand X" (BK:Position, wie "Gewinn erwartet") und – wenn Platz – "Käufe 30 T. Ø Y"; zu breit -> Einstand bleibt. Ohne Bestand in der
+  Buchhaltung nur "Käufe 30 T. Ø". Gemessen: in allen 12 Sprachen bleibt bei vollem Kopf nur der Einstand (Platz 460 px); frFR war auch damit zu breit
+  (526 bzw. 465 px) -> "coût" statt "prix de revient" und "Sacs :" statt "Dans les sacs :".
+  BEFUND ZUR FREIGABE (SN-Datei Seller.lua, nicht geändert): Mindestpreis/Rückfrage (Se:CostPerPiece Z. 717, Se:Suggest lossF Z. 869/911, Z. 2468)
+  rechnen mit dem 30-Tage-Ø, "Gewinn erwartet" mit dem Einstand – zwei Kostengrundlagen in einem Fenster. Vorschlag: Se:CostPerPiece nimmt zuerst
+  BK:Position (Bestand), sonst den 30-Tage-Ø. Braucht Freigabe der SN-Datei.
+
+3. TESTS
+  s488_spieltest_mw_einstand (neu, 11 Prüfungen, 12 Sprachen UI_REAL): A) Zeile ohne AHledger = Text mit "eigener Marktwert 69c statt 1s", Beträge
+  2g95s07/2g65s49 unverändert; mit AHledger Ø7 2s47 (1 Std.) beide Werte benannt, "AHledger" nicht doppelt; B) Kopf mit Bestand 10 Stück/25s:
+  "Einstand 2s50", kein "gekauft Ø", Breite passt; C) ohne Bestand nur "Käufe 30 T. Ø 1s38". 12/12 PASS. Gegenprobe auf 0.65.547: FAIL 5.
+  s482 (Verkaufen-Fenster, gleiche Kopfzeile) 12 Sprachen PASS. Szenarien mit sellSetup/Reiter "sell"/ComputeTodayActions/LossWarnings (54) PASS;
+  angepasst: s3_ledger_buys erwartete im Kopf "gekauft" -> jetzt "Einstand" bzw. "Käufe 30 T." (gewollte Änderung).
+  TestRoutine vorher durchsucht: keine Stelle liest "gekauft Ø"/"beim Kauf"; T893 prüft nur die Art lossguard.
+  FULL geteilt (run_par.sh, PAR=2, allein): 743 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 2'093 s · funktion 394 s mit 2 Arbeitern · zeit 1'696 s allein · Einheiten ohne Ausgabe 0).
+  Während des FULL keine anderen Lua-Läufe (nur Lesen: Ursachen ML-KNOPF1/MV-DOPPEL1).
+
+md5 Zip: 4595d62741dd9b46d23cd973bb581b35 (113 Dateien), addon_check: OK
+VS-DC1 (08:48) gelesen: kein Befund; hängende Sperre nach Wiederverbinden prüfe ich mit den nächsten Daten.
+URSACHEN SCHON BELEGT (Code, für die nächsten Versionen): ML-KNOPF1 – UI_MarketView.lua:288: Knopf = Weg nur bei Ware in den Taschen dieser Figur,
+  sonst immer "keep" (Behalten) – auch bei Text "Verkaufen". MV-DOPPEL1 – Weg owncraft (Spalte "Zutaten fehlen", Today.lua:413) aus Cr:TodaySuggestions
+  über Cr:KnownRecipes (Rezepte je Beruf, keine Prüfung auf gleiches Produkt) – Verdacht: Rezept doppelt gespeichert, Beleg mit den Daten folgt.
+NÄCHSTE (MITTEL, je Version): TT-LABEL1, MV-DOPPEL1, ML-KNOPF1, MV-KOPF1 (+ Verdacht MV-GEIST1 messen); dann NIEDRIG. WA-KOPF1 braucht Freigabe UI_Watcher.lua.
