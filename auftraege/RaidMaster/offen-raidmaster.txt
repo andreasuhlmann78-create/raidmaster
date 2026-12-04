@@ -1418,6 +1418,20 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> ABNAHME Uploader 2.3.37 (UP-FREMD-ZENTRAL) – Supervisor 04.12. 05:10: ANGENOMMEN mit einer Auflage (Zeitplan, siehe unten).
+  Prüfzweig pruefung/uploader-2.3.37 = 9180d523, Zip md5 6ec362a59623139f3fd16a11c3b88b8e (25 Dateien). diff main...9180d523: fremd.py (+ZENTRAL,
+  ZENTRAL_MAX 2 Std. für Uploader, Wortlaut "zentrale Tabelle (Stand …) übernommen", naechster nie in der Vergangenheit), uploader.py nur VERSION,
+  zentral/zentral.py (nutzt Fremd._tick_shared unverändert – dieselben Sperren 1 Std./Retry-After/5 Min.; Protokoll nur Ergebnis/Status/Items/Weg,
+  Zeilen ohne " Abgleich:"-Teil), zentral/ahledger.yml (contents: read, persist-credentials: false, Zeitplan aus), Tests test_zentral.py/test_daten.py.
+  Tests im vollen Arbeitsbaum: 2.3.37 299 bestanden / 0, main 289 / 0 (+10 neu). Feldbeleg 04:53 (oben) ok.
+  AUFLAGE ZEITPLAN (Befund, Verdacht zu messen): Mit EINEM Lauf je Stunde ("17 * * * *") und der Sperre "Tabelle < 1 Std. -> nichts" fällt jede
+  Stunde aus, in der GitHub den Vorlauf verspätet hat (Beispiel: Lauf 05:25 statt 05:17 -> Lauf 06:17 sieht 52 Min. -> nichts -> nächster 07:17,
+  Tabelle 1 Std. 52 alt, Lücke im Stundenverlauf UP-FREMD-VERLAUF). Ohne Codeänderung lösbar: ZWEI Läufe je Stunde ("17,47 * * * *"); der zweite holt
+  nur, wenn der erste nichts geholt hat (Sperre 1 Std. bleibt) -> höchstens 1 Abruf/Std., Lücke höchstens ~30 Min. Der Supervisor setzt das so im
+  Job-Repo. Bitte im Bericht zu VERLAUF prüfen/belegen, dass zwei Läufe je Stunde nie zwei Abrufe in < 1 Std. erzeugen (Test mit Uhr).
+  -> RaidMaster: rebase auf main, fast-forward, Zip nach download/ wie üblich (alle Uploader bekommen 2.3.37 per Selbst-Update), Bericht mit Commit.
+  Danach setzt der Supervisor im Job-Repo ref = Commit auf main + Zeitplan.
+
 >>> FELDBELEG UP-FREMD-ZENTRAL – Supervisor 04.12. 05:00: Job-Repo vom Nutzer eingerichtet (privat, Geheimnis DATEN_TOKEN fein eingeschränkt: nur
   Daten-Repo, nur Contents lesen/schreiben; Variable DATEN_REPO). Workflow vom Supervisor eingelegt: Vorlage zentral/ahledger.yml, ref = Prüfstand
   9180d52309d700e40529ea23367f34cd3e062b94 (2.3.37), Zeitplan AUSKOMMENTIERT. Testlauf #1 von Hand 04.12. 04:53: grün, 24 s,
