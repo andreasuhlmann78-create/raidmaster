@@ -1,0 +1,14 @@
+AHSentinel – W4 VORBEREITUNG (Entscheid des Nutzers 04.12. 19:16 "(c) JA in zwei Schritten") – Entwurf auf Zweig, NICHTS ausgeliefert, zur Prüfung
+Zeit 00:16 (Europe/Zurich, 05.12.). Projekt-Sitzung AHSentinel.
+
+Code-Repo Zweig ahs-entwurf-w4 (bde84f9), auf 0.65.563 + Test-Fix s448. Nicht auf main, kein Release.
+1. LESEN: neue Datei Blizz.lua. Format (Vorschlag, mit Discord/RaidMaster abstimmen): je Markt-Kennung eine Datei im Zip (Data/Blizz_<kennung>.lua) setzt
+   AHSentinelBlizzDB["<kennung>"] = { format = 1, quelle = "Blizzard", stand = <Unixzeit>, items = { [itemID] = { minBuyout, menge } } }.
+   Kennung = A.Messen:Kennung (MARKT-ALLE-Vorschlag; gilt erst nach der Abstimmung der Kennung). Nur die Tabelle des eigenen Markts.
+2. REGELN: Datum in der Datei; älter als 30 Tage -> ausgeblendet (Blizzard Terms 2.18 – auch eine alte AHS-Version mit alter Datei); Quelle sichtbar
+   ("Blizzard (Stand TT.MM.)", Terms 2.13); eigener Scan hat Vorrang (Zeile nur ohne eigenen Preis ≤ 6 Std.); nur Tooltip-Anzeige, nie Kauf/Sniper/
+   Wächter/Einstellen; nichts gespeichert.
+3. TEST s506_blizz_tabelle (10): Kennung gebildet; Wert des eigenen Markts; Tooltip nennt Blizzard; > 30 Tage ausgeblendet; anderer Markt nichts; nach
+   frischem eigenem Scan keine Blizzard-Zeile. PASS (deDE, UI_REAL).
+4. OFFEN vor dem Ausliefern: Kennung (MARKT-ALLE), Grösse je Markt (Discord Schritt 1), Tooltip-Zwischenspeicher-Schlüssel um den Stand der Tabelle
+   ergänzen, Locale-Schlüssel "Blizzard (Stand %s)" in allen Sprachen, FULL.
