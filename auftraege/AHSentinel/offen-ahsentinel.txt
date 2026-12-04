@@ -10235,6 +10235,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ENTSCHEIDE NUTZER 04.12. 09:42 zu 0.65.548 – Supervisor:
+  AUFTRAG AHS-MW-WARN1 (HOCH): Warnung "Preis gefallen … jetzt verkaufen" (Ln:LossWarnings/Comfort Stufe 2 L8) NICHT zeigen, wenn AHledger Ø7
+    (Daten ≤ 24 Std., nicht alt) ≥ Kauf-Marktwert (mv0). AHledger wirkt nur als BREMSE (unterdrückt eine Verkaufsempfehlung), erzeugt nie eine.
+    Test: Kupferrute-Fall (eigen 69c, mv0 1s, AHledger Ø7 1s58) -> keine Zeile; AHledger Ø7 90c -> Zeile wie bisher; ohne/alte AHledger-Daten -> wie bisher.
+  AUFTRAG AHS-SE-KOST1 (HOCH) mit FREIGABE Seller.lua NUR für diese Stelle: Se:CostPerPiece (Z. 717) und die Aufrufe für Mindestpreis/Rückfrage
+    (Z. 869/911/2468) nehmen zuerst den Einstand BK:Position (Bestand dieses Charakters), sonst den 30-Tage-Ø. Nichts sonst in Seller.lua ändern
+    (diff im Bericht vollständig zeigen). Tests: Wollstoff-Fall (Einstand 2s50, 30-T-Ø 1s38) -> Mindestpreis/Rückfrage mit 2s50; ohne Bestand -> 1s38;
+    alle Verkaufs-/Sniper-/Kauf-Tests Ausgabe vorher = nachher bis auf die gewollte Zahl.
+
 >>> ABNAHME 0.65.548 (Spieltest HOCH: MV-MW1 + VK-EINSTAND1, nur Benennung) – Supervisor 04.12. 09:40: ABGENOMMEN. md5 4595d62741dd9b46d23cd973bb581b35
   = Bericht. diff -rq gegen 0.65.547: Comfort.lua (nur Text der Zeile "Preis gefallen" + AHledger-Zusatz, Rechnung gleich), UI_Sell.lua (Kopf Einstand /
   Käufe 30 T.), 11 Locale-Dateien, AHAnalyzerPro.lua, toc, CHANGELOG. SN-Dateien, UI_Buy, Ledger, Books cmp gleich.
