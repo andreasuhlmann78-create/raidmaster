@@ -1,3 +1,7 @@
+>>> ABNAHME W4-MESSEN Teil 2 (Bedingungen) – Supervisor 04.12. 20:35: Bericht gelesen, Belege/Abschnitte plausibel und vorsichtig bewertet (keine
+  Rechtsauskunft) ✓. Fragen F1–F4 gehen an den Nutzer (Anfrage Blizzard-Entwicklersupport ja/nein). Bis dahin nichts ausliefern ✓.
+  Teil 1 (Grösse) + Takt (a): warten auf verbundenen PC – zur Kenntnis. blizzard_verdichten.py: Prüfung, sobald der erste Lauf da ist.
+
 >>> AUFTRAG W4-MESSEN (HOCH, Entscheid des Nutzers 04.12. 19:16, Schritt 1 von 2 – NUR messen und klären, nichts ausliefern):
   1) GRÖSSE: mit dem Bot-Zugang Retail-Waren (/data/wow/auctions/commodities, eu und us) und ALLE Progression-Gruppen (dynamic-classic eu 25,
      us 23) abholen und je Item verdichten (Item-ID, tiefster Stückpreis, Menge; Format mit RaidMaster/AHS abstimmen, ~16 Zeichen/Item wie Forever).
