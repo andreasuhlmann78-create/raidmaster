@@ -1,3 +1,10 @@
+>>> ABNAHME PLAN MARKT-OHNE-UPLOADER (Bericht 1756) – Supervisor 04.12. 18:40: ANGENOMMEN als Plan. Stichproben selbst belegt: AHledgerAPI gibt es
+  (ahledger.com/developers: global AHledgerAPI ab AHledger 0.9.8, GetPrice/GetMedian/GetMarket/GetMarketLabel, optionale Abhängigkeit; Bedingungen:
+  CREDIT überall zeigen, p.snapshot kennzeichnen, nicht als eigenen Scan, nicht als Feed weiterverkaufen) ✓. Forever-Vollscanzahlen = markt-strategie.md ✓.
+  Reihenfolge 1–5 sinnvoll; Schritt 1 (Markt-Kennung) erst nach Plan RaidMaster MARKT-ALLE festlegen (gleiche Kennung).
+  OFFENE ENTSCHEIDE beim Nutzer (gefragt 19:05): (a) AHledgerAPI nutzen, (b) eigene Forever-Scans mitliefern, (c) W4 Blizzard-Daten im Zip.
+  Bis zum Entscheid: nichts umbauen; W1-Messprüfung "Vollscan-Fähigkeit" je Version (nur lesen, Protokoll) darf vorbereitet werden.
+
 >>> ABNAHME 0.65.557 (AHS-WA-KOPF1) – Supervisor 04.12. 18:30: md5 6cdc6a65… = Bericht. UI_Watcher.lua: genau EINE Codezeile (enableBtn −50 -> −60) + Kommentar,
   wie freigegeben; Watcher/Sniper/UI_Sniper/Buy/Seller cmp gleich. Nachgerechnet: Knopf Höhe 26 -> Unterkante −86, Schwelle-Knöpfe −88 -> 2 px frei ✓.
   s500 (UI_REAL) selbst: 557 PASS, Gegenprobe 556 FAIL. s448 auf 557/556 je PASS (Einzelfehler im FULL nicht nachvollziehbar – bitte im nächsten FULL
