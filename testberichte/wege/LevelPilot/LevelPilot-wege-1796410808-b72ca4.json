@@ -1,0 +1,1510 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "DRUID",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 47,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1796410808-b72ca4",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 5594,
+   "map": 1446,
+   "new": [
+    50.9,
+    27
+   ],
+   "old": [
+    50.9,
+    27
+   ],
+   "t": 1796406861
+  },
+  {
+   "id": 254578,
+   "map": 2652,
+   "new": [
+    53.2,
+    75.9
+   ],
+   "nopack": true,
+   "t": 1796405862
+  },
+  {
+   "id": 254656,
+   "map": 2652,
+   "new": [
+    47.4,
+    76.2
+   ],
+   "nopack": true,
+   "t": 1796405816
+  },
+  {
+   "id": 254674,
+   "map": 2652,
+   "new": [
+    69.5,
+    71.9
+   ],
+   "nopack": true,
+   "t": 1796406033
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 47,
+   "m": 2652,
+   "q": 96018,
+   "t": 1796405736
+  },
+  {
+   "a": "A",
+   "l": 47,
+   "m": 2652,
+   "q": 93016,
+   "t": 1796405737
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 2652,
+   "q": 93016,
+   "t": 1796405752
+  },
+  {
+   "a": "A",
+   "l": 47,
+   "m": 2652,
+   "q": 93394,
+   "t": 1796405755
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 2652,
+   "q": 93394,
+   "t": 1796405817
+  },
+  {
+   "a": "A",
+   "l": 47,
+   "m": 2652,
+   "q": 93341,
+   "t": 1796405865
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 2652,
+   "q": 93341,
+   "t": 1796405971
+  },
+  {
+   "a": "A",
+   "l": 47,
+   "m": 2652,
+   "q": 93594,
+   "t": 1796405989
+  },
+  {
+   "a": "A",
+   "l": 47,
+   "m": 2652,
+   "q": 93362,
+   "t": 1796405998
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 2652,
+   "q": 93594,
+   "t": 1796406035
+  },
+  {
+   "a": "A",
+   "l": 47,
+   "m": 2652,
+   "q": 93404,
+   "t": 1796406036
+  },
+  {
+   "a": "T",
+   "l": 47,
+   "m": 2652,
+   "q": 93362,
+   "t": 1796406349
+  }
+ ],
+ "time": 1796410808,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|d|Gadgetzan"
+     ],
+     "n": 7,
+     "p": [
+      52.2,
+      27.8,
+      52.5,
+      27.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 8,
+     "p": [
+      52.2,
+      27.8,
+      52.2,
+      27.5,
+      52.2,
+      27.2,
+      52.1,
+      27,
+      51.9,
+      26.8,
+      51.9,
+      26.5,
+      51.8,
+      26.1,
+      51.7,
+      25.8,
+      51.6,
+      25.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|d|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|d|Gadgetzan"
+     ],
+     "n": 4,
+     "p": [
+      52.2,
+      27.8,
+      52.3,
+      28.3,
+      52.2,
+      28.6,
+      51.9,
+      28.4,
+      51.9,
+      28.9,
+      51.9,
+      29.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|d|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|d|Gadgetzan"
+     ],
+     "n": 2,
+     "p": [
+      51.2,
+      26.9,
+      50.9,
+      27,
+      51,
+      27.1,
+      51,
+      27.4,
+      50.9,
+      27.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak",
+      "1446|o|Zul'Farrak"
+     ],
+     "n": 2,
+     "p": [
+      38.7,
+      20.1,
+      38.9,
+      20.6,
+      39,
+      20.4,
+      38.7,
+      20.3,
+      38.7,
+      20.1
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1446,
+   "name": "Tanaris"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|",
+      "1456|o|",
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 33,
+     "p": [
+      45.6,
+      64.1,
+      44.9,
+      62.2,
+      44.9,
+      60.2,
+      46.2,
+      58.7,
+      44.4,
+      58.3,
+      43,
+      57.4,
+      42.1,
+      55.3
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1456,
+   "name": "Thunder Bluff"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 3,
+     "p": [
+      70.5,
+      23.8,
+      70.2,
+      25.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 3,
+     "p": [
+      70.5,
+      23.8,
+      70.7,
+      22.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 1,
+     "p": [
+      70.5,
+      23.8,
+      70.9,
+      24.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 3,
+     "p": [
+      73.4,
+      23.3,
+      72.9,
+      23.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 1,
+     "p": [
+      71.4,
+      27.8,
+      71.1,
+      26.7,
+      70.7,
+      25.8,
+      70.2,
+      25.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 3,
+     "p": [
+      71.6,
+      23.9,
+      71.8,
+      23.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 4,
+     "p": [
+      71.6,
+      23.9,
+      72.3,
+      23.8,
+      72.9,
+      23.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 3,
+     "p": [
+      71.6,
+      23.9,
+      71.1,
+      23.4,
+      70.9,
+      24.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 1,
+     "p": [
+      71.6,
+      23.9,
+      70.9,
+      24.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 2,
+     "p": [
+      69.3,
+      72,
+      68.7,
+      72.4,
+      68,
+      72.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      71.8,
+      69.9,
+      71.7,
+      71
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|d|",
+      "2652|d|",
+      "2652|d|",
+      "2652|d|",
+      "2652|d|",
+      "2652|d|",
+      "2652|d|"
+     ],
+     "n": 6,
+     "p": [
+      48,
+      80.4,
+      47.9,
+      78.8,
+      47.9,
+      77.8,
+      47.5,
+      76.8,
+      47.4,
+      75.9,
+      47.3,
+      74.9,
+      47.3,
+      73.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|"
+     ],
+     "n": 2,
+     "p": [
+      46.1,
+      54.7,
+      46.5,
+      53.2,
+      46.4,
+      52.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte"
+     ],
+     "n": 2,
+     "p": [
+      38.1,
+      44.9,
+      37.9,
+      44
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte"
+     ],
+     "n": 1,
+     "p": [
+      37.1,
+      44.4,
+      37.9,
+      44
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte"
+     ],
+     "n": 1,
+     "p": [
+      37.9,
+      44,
+      37.4,
+      43.6,
+      36.5,
+      43.4,
+      36.1,
+      42.8,
+      35.6,
+      42.3,
+      34.8,
+      41.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 1,
+     "p": [
+      70.9,
+      24.1,
+      70.2,
+      25.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|"
+     ],
+     "n": 1,
+     "p": [
+      62.7,
+      80.3,
+      62,
+      80.2,
+      61.3,
+      80.1,
+      60.5,
+      80.1,
+      59.8,
+      80.1,
+      59.1,
+      80,
+      58.4,
+      80,
+      57.7,
+      79.8,
+      57.1,
+      79.1,
+      56.7,
+      78.2,
+      56.2,
+      77.7,
+      55.6,
+      78.3,
+      55,
+      77.5,
+      54.6,
+      76.6,
+      54.1,
+      75.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      64.8,
+      75.2,
+      64.7,
+      76.4,
+      64.2,
+      75.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 2,
+     "p": [
+      64.8,
+      75.2,
+      65.4,
+      74.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      64.8,
+      75.2,
+      64.2,
+      75.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 2,
+     "p": [
+      64.8,
+      75.2,
+      64.3,
+      74.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      67.6,
+      74.6,
+      68,
+      72.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      71.3,
+      72.8,
+      71.7,
+      72,
+      71.7,
+      71
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte"
+     ],
+     "n": 2,
+     "p": [
+      36.6,
+      44.7,
+      36.2,
+      45.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "2652|o|"
+     ],
+     "n": 2,
+     "p": [
+      59,
+      46.9,
+      59.2,
+      47.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte"
+     ],
+     "n": 4,
+     "p": [
+      34.8,
+      46.8,
+      35.2,
+      45.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|",
+      "2652|o|"
+     ],
+     "n": 3,
+     "p": [
+      70.2,
+      25.3,
+      69.7,
+      26.2,
+      69.7,
+      27.2,
+      69.6,
+      28.7,
+      69.6,
+      29.8,
+      69.9,
+      30.7,
+      70,
+      31.8,
+      70,
+      32.8,
+      70.1,
+      33.9,
+      70.1,
+      35,
+      69.7,
+      35.9,
+      69.1,
+      36.1,
+      68.8,
+      37,
+      68.1,
+      37.5,
+      67.5,
+      37.9,
+      66.9,
+      38.3,
+      65.6,
+      38.7,
+      64.5,
+      39.3,
+      63.9,
+      39.7,
+      63.2,
+      40.1,
+      62.5,
+      40.4,
+      61.4,
+      40.6,
+      61,
+      41.5,
+      60.6,
+      42.3,
+      60.2,
+      43.3,
+      59.9,
+      44.2,
+      59.6,
+      45.2,
+      59.3,
+      46.2,
+      59.2,
+      47.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "2652|o|"
+     ],
+     "n": 2,
+     "p": [
+      59.8,
+      47.8,
+      59.2,
+      47.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Rückzugsort der Borstennacken",
+      "2652|o|Rückzugsort der Borstennacken"
+     ],
+     "n": 1,
+     "p": [
+      72.9,
+      23.8,
+      73.4,
+      24.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      68,
+      72.7,
+      67.3,
+      73.1,
+      66.6,
+      73.5,
+      66,
+      74,
+      65.4,
+      74.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|Front der Magram",
+      "2652|o|Front der Magram",
+      "2652|o|Front der Magram",
+      "2652|o|Front der Magram",
+      "2652|o|Front der Magram",
+      "2652|o|Front der Magram",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|"
+     ],
+     "n": 2,
+     "p": [
+      59.2,
+      47.8,
+      59,
+      48.8,
+      58.7,
+      49.7,
+      58,
+      50.1,
+      57.6,
+      50.9,
+      56.7,
+      51.2,
+      56.4,
+      52.1,
+      56.1,
+      53,
+      55.4,
+      53,
+      54.7,
+      52.9,
+      54,
+      53,
+      53.3,
+      53.4,
+      52.6,
+      53.8,
+      51.9,
+      54.1,
+      51.2,
+      54.2,
+      50.5,
+      54.3,
+      49.8,
+      54.3,
+      49.1,
+      54.1,
+      48.5,
+      53.6,
+      47.8,
+      53.2,
+      47.1,
+      52.8,
+      46.4,
+      52.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|"
+     ],
+     "n": 2,
+     "p": [
+      51.8,
+      75.2,
+      52.5,
+      75.5,
+      53.1,
+      75.9,
+      54.1,
+      75.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|d|"
+     ],
+     "n": 1,
+     "p": [
+      51.8,
+      75.2,
+      51.1,
+      74.8,
+      50.5,
+      74.3,
+      49.8,
+      73.8,
+      49.2,
+      73.3,
+      48.6,
+      72.8,
+      48,
+      72.2,
+      47.3,
+      73.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|"
+     ],
+     "n": 1,
+     "p": [
+      51.8,
+      75.2,
+      52,
+      73.9,
+      52.2,
+      72.8,
+      52.9,
+      72.6,
+      53.5,
+      73.1,
+      53.9,
+      73.9,
+      53.8,
+      75,
+      54.1,
+      75.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      65.4,
+      74.6,
+      65.1,
+      73.5,
+      64.7,
+      72.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      63.3,
+      77.5,
+      63.9,
+      77.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      63.3,
+      77.5,
+      63.6,
+      76
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      63.3,
+      77.5,
+      62.9,
+      78.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      70.4,
+      72.8,
+      70.9,
+      72.3,
+      71.7,
+      71
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte"
+     ],
+     "n": 5,
+     "p": [
+      39.7,
+      47.6,
+      39.2,
+      46.9,
+      38.6,
+      46.3,
+      38,
+      45.6,
+      37.3,
+      45.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|"
+     ],
+     "n": 2,
+     "p": [
+      39.7,
+      47.6,
+      40.3,
+      47.7,
+      41,
+      47.9,
+      41.3,
+      49,
+      41.9,
+      49.6,
+      42.6,
+      50,
+      43.2,
+      50.4,
+      43.9,
+      50.8,
+      44.6,
+      51.2,
+      45.4,
+      51.3,
+      45.6,
+      52.1,
+      46.4,
+      52.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|d|"
+     ],
+     "n": 6,
+     "p": [
+      39.7,
+      47.6,
+      40.2,
+      48.5,
+      40.6,
+      49.4,
+      41,
+      50.3,
+      41.8,
+      50.8,
+      41.9,
+      51.7,
+      42.5,
+      52.3,
+      43.1,
+      52.9,
+      43.7,
+      53.4,
+      44.3,
+      54,
+      44.9,
+      54.7,
+      45.5,
+      55.3,
+      45.6,
+      56.6,
+      46.5,
+      57.9,
+      46.6,
+      58.9,
+      46.8,
+      60,
+      46.8,
+      61.1,
+      46.8,
+      61.8,
+      46.8,
+      62.9,
+      46.8,
+      63.9,
+      46.8,
+      65,
+      47.3,
+      66.2,
+      47.3,
+      67.3,
+      47.3,
+      68.4,
+      47.3,
+      69.5,
+      47.3,
+      70.5,
+      47.3,
+      71.6,
+      47.3,
+      72.7,
+      47.3,
+      73.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen",
+      "2652|o|Tal der Knochen"
+     ],
+     "n": 8,
+     "p": [
+      46.4,
+      52.1,
+      46.5,
+      51.3,
+      46.3,
+      50.2,
+      46.6,
+      49.2,
+      46.3,
+      47.8,
+      46.2,
+      46.7,
+      46.5,
+      45.8,
+      46.4,
+      44.5,
+      46.5,
+      43.7,
+      46.4,
+      42.9,
+      46.2,
+      41.5,
+      45.8,
+      40.3,
+      46,
+      38.5,
+      45.8,
+      37.7,
+      45.5,
+      37,
+      44.9,
+      35.5,
+      44,
+      35.7,
+      43.5,
+      35.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte"
+     ],
+     "n": 1,
+     "p": [
+      36.2,
+      45.3,
+      35.2,
+      45.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte",
+      "2652|o|Evenshades Warte"
+     ],
+     "n": 5,
+     "p": [
+      36.2,
+      45.3,
+      35.6,
+      45,
+      35.2,
+      45.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 2,
+     "p": [
+      64.2,
+      75.7,
+      63.6,
+      76
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 1,
+     "p": [
+      54.1,
+      75.9,
+      54.8,
+      75,
+      55.5,
+      75,
+      56.2,
+      75.1,
+      57,
+      75.3,
+      57.6,
+      75.6,
+      58.2,
+      76.1,
+      58.9,
+      76.6,
+      59.5,
+      77.1,
+      60.2,
+      76.8,
+      60.9,
+      76.5,
+      61.6,
+      76.6,
+      62.3,
+      76.7,
+      62.9,
+      76.5,
+      63.6,
+      76
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "2652|o|",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      47.3,
+      65.1,
+      46.8,
+      65,
+      47.3,
+      63
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 2652,
+   "name": "Shen'dralas"
+  }
+ ]
+}

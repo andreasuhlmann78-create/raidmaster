@@ -345,7 +345,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 636, Knoten 536, zusammenhängende Teile 5
+- Wegstücke 641, Knoten 536, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 462 Knoten, Bereich 39–79 / 17–39
   - Teil 2: 66 Knoten, Bereich 58–60 / 41–65
@@ -387,7 +387,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1103, Knoten 806, zusammenhängende Teile 7
+- Wegstücke 1104, Knoten 806, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 757 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -461,12 +461,13 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Shen'dralas (2652)
 
-- Wegstücke 587, Knoten 552, zusammenhängende Teile 4
+- Wegstücke 636, Knoten 671, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 526 Knoten, Bereich 21–73 / 5–81
+  - Teil 1: 639 Knoten, Bereich 21–73 / 5–81
   - Teil 2: 14 Knoten, Bereich 32–34 / 10–24
   - Teil 3: 7 Knoten, Bereich 76–79 / 21–22
-  - Teil 4: 5 Knoten, Bereich 73–75 / 20–21
+  - Teil 4: 6 Knoten, Bereich 70–72 / 70–73
+  - Teil 5: 5 Knoten, Bereich 73–75 / 20–21
 - **Widerspruch:** gesperrt (FEST) bei 24.0,25.8, aber 16× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -1134,3 +1135,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 11823 | 1443 | 23.2,70.3 -> 23.1,70.1 | 0.2 % | klein |
 | 13656 | 1443 | 62.2,39.6 -> 62.1,39.6 | 0.1 % | klein |
 | 13699 | 1443 | 26.9,77.7 -> 27.0,77.7 | 0.1 % | klein |
+| 5594 | 1446 | 50.9,27.0 -> 50.9,27.0 | 0.0 % | klein |
+| 254578 | 2652 | kein Ort im Datenpaket -> 53.2,75.9 | - | fehlt im Datenpaket |
+| 254656 | 2652 | kein Ort im Datenpaket -> 47.4,76.2 | - | fehlt im Datenpaket |
+| 254674 | 2652 | kein Ort im Datenpaket -> 69.5,71.9 | - | fehlt im Datenpaket |

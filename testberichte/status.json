@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-04T17:17:27Z",
+ "ausgewertet": "2026-12-04T19:00:37Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -109,7 +109,7 @@
    ]
   },
   "GuildSentinel": {
-   "berichte": 27,
+   "berichte": 28,
    "letzter_test": {
     "id": "GuildSentinel-1795617935-e5abac-1",
     "version": "0.9.63",
@@ -128,7 +128,7 @@
      "art": "spiel",
      "wo": "Lua",
      "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-     "anzahl": 23848,
+     "anzahl": 28624,
      "versionen": [
       "0.9.66"
      ],
@@ -338,7 +338,7 @@
    "art": "spiel",
    "wo": "Lua",
    "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-   "anzahl": 23848,
+   "anzahl": 28624,
    "versionen": [
     "0.9.66"
    ],
@@ -407,7 +407,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.548-08f1ec7c4ced.txt"
    },
    "BuffSentinel": {
-    "anzahl": 344,
+    "anzahl": 345,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt"
    },
    "GSMesstest": {
@@ -419,26 +419,26 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 458,
+    "anzahl": 459,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 346,
+    "anzahl": 347,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.36-ef849e7cdd5b.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 428,
+    "anzahl": 429,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 400,
+    "anzahl": 401,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 467,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796403720-67eea7.json"
+    "anzahl": 468,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796410808-b72ca4.json"
    }
   }
  }
