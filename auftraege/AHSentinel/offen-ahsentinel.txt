@@ -1,3 +1,12 @@
+>>> ABNAHME 0.65.553 + 0.65.554 – Supervisor 04.12. 14:55: md5 553 f4b41e4e… / 554 14e7fd14… = Bericht (114 Dateien). SN-Dateien (Sniper, UI_Sniper,
+  Watcher, UI_Watcher, Buy, Seller) cmp gleich zu 552. Diff 553: Tooltip, UI_Main, UI_MarketView, UI_Sell, Locales; 554: Activity, Books, UI_Ledger,
+  UI_MarketView, TestRoutine, Locales – passt zu den Berichten. Tests selbst gelaufen: 554 s494/s495/s496 PASS; Gegenprobe 553 s495 FAIL 5, s496 FAIL 4;
+  552 s494 FAIL. Nachgerechnet: (296'000+9'777)/1'183'963 = 25,83 % -> 26 % ✓; 1'296'209+2'933 = 1'299'142 (129g91s42) ✓. RankLine: r.capital durch
+  Zeile 1051 geschützt ✓, Rangfolge unverändert ✓. addon_check 554 OK.
+  HINWEIS (kein Fehler): Bericht nennt s494 "20 Prüfungen", s496 "11" – Lauf zeigt checks=16 bzw. 9; bitte Zählweise im nächsten Bericht angleichen.
+  ML-TIP1, TT-DOPPEL1, MV-LEER1, VK-TEXT1, MV-RENDITE1, BK-ZAHL1: umgesetzt, Code geprüft – Sichtprüfung im Client offen (bzw. per AHS-AUTOTEST1).
+  BEFUND Übersetzungen (aus Bericht 554, gemessen 45–70 englische Werte je Sprache): Auftrag AHS-I18N-NACH1 (NIEDRIG) – nachziehen, Liste im Bericht.
+
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
 
