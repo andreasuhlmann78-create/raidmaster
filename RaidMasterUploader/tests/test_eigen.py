@@ -119,6 +119,7 @@ class ImJob(unittest.TestCase):
         self.assertEqual(len(d["zeilen"]), 2)
 
     def test_unvollstaendiger_stand_nie_verglichen(self):
+        self.gh.refs["main"] = "0" * 40                                         # Daten-Repo nicht leer (sonst 409 wie bei GitHub)
         vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: T0 + 86400)
         voll = {i: (100, 100, 5, 100, 10) for i in range(1, 101)}
         vl.ablegen(T0 - 3600, tab(voll), "zentral")                           # vollständig, 60 Min. vor dem Scan
@@ -129,6 +130,7 @@ class ImJob(unittest.TestCase):
         self.assertEqual((z["stand"], z["abstand_min"]), (T0 - 3600, -60))   # nicht der nähere Teil-Stand
 
     def test_nur_unvollstaendiger_stand_in_der_naehe(self):
+        self.gh.refs["main"] = "0" * 40                                         # Daten-Repo nicht leer (sonst 409 wie bei GitHub)
         vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: T0 + 86400)
         voll = {i: (100, 100, 5, 100, 10) for i in range(1, 101)}
         vl.ablegen(T0 - 5 * 3600, tab(voll), "zentral")
