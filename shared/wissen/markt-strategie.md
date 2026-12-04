@@ -285,6 +285,14 @@ AHledger-Methode unbelegt (API: sales.method -> Glossar; windowDays 7, coveredHo
   (1) Blizzard-Web-API für Forever – **GEMESSEN 13.11. (Discord MN8, Bot 1.5.130): Forever ist in KEINEM Namespace
   vorhanden** (classic1x/classic/classicann/Retail geprüft, forever-Namespaces 403/404) -> entfällt; Wiederholung mit
   blizzard_api_check.py --list, falls Blizzard Forever aufnimmt,
+  **ERKENNTNISSE 30 TAGE (Supervisor 04.12.2026, einmaliger Blick über die AHledger-Preisgeschichte, Top 300 nach Tagesumsatz = 67 % des
+  geschätzten Umsatzes, Forever Horde EU; Prices from AHledger (ahledger.com); Rohdaten danach gelöscht):** (1) Preisniveau: Start 05.–06.11.
+  doppelt so hoch wie das 30-Tage-Mittel, Tief um den 21.11. (~76 %), seither langsam steigend (~89 % am 04.12.) – der Markt hat sich nach dem
+  Start eingependelt und zieht leicht an. (2) Wochentag: Wochenende ~2–3 Punkte tiefer (schwacher Hinweis, nur 3–4 Werte je Tag). (3) Typische
+  Schwankung des Tagesmedians 25 % (Viertel: < 18 % / > 36 %); Rezepte/Pläne und seltene Ausrüstung am unruhigsten. (4) Angebot vs. Preis: bei 63 von
+  296 Items stieg das Angebot > 20 % und der Preis fiel – Angebotsdruck ist der häufigste Grund für fallende Preise; der umgekehrte Fall nur 7×.
+  (5) Daraus für AHS: Trend Ø7/Ø30, Lage im 30-Tage-Band und Angebotsänderung zusammen anzeigen (AHS-DATEN-NUTZEN); Kauf-Hinweis nur mit Absatz und
+  ohne Absturz-Trend. Verdacht, zu messen: ob "unten im Band + Absatz hoch" in 7 Tagen tatsächlich zurückfedert (mit eigenen Scans prüfen).
   **NEU GEMESSEN 04.12.2026 (Discord MN8b, blizzard_alle.py, eu+us, beide Fraktionen):** Auktionen über die Blizzard-API nur für Retail
   (Realm + Waren) und Progression (Cata/MoP). Era/HC/SoD und Anniversary: Index ja, jedes Haus 404. Forever: in keiner Realm-Liste.
   (2) Mitlesen fremder Vollscans in allen GoldSentinel-Addons (ohne Abfrage, mit Schalter zum Ausschalten und
