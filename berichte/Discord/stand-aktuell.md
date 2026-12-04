@@ -1,6 +1,6 @@
 # Stand Discord-Sitzung
 
-## Stand 04.12.2026 20:20 · Bot 1.5.204 (MN8b/MN8c angenommen)
+## Stand 04.12.2026 21:40 · Bot 1.5.204 (MN8b/MN8c, W4 Teil 2 angenommen)
 
 ## Gerade in Arbeit
 - W4-MESSEN: Teil 2 (Blizzard-Bedingungen, 4 offene Fragen F1–F4) im Bericht 2026-12-04-2014-w4-messen.txt.
@@ -17,6 +17,7 @@
 - nichts. Token "github_actions_token" hat der Nutzer 25.11. 14:43 selbst auf dem Server eingetragen (Bot lief da 1.5.197).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 04.12. 20:25 (via Supervisor): KEINE Anfrage an den Blizzard-Entwicklersupport; W4 Teil 1 weiter messen, nichts ausliefern.
 - 04.12. 16:24/16:25 (via Supervisor MN8b): "sämtliche Spielversionen, die mit AHS laufen, auch unterstützen", "egal ob Horde oder Alliance".
 - 01.12. 08:15 "prüfe mein Gmail auf Eingänge von AHledger und melde es Supervisor"; 08:20 "ja prüfe es alle 4 stunden".
 - 27.11. 20:58 "Nur die letzten 3 behalten" (announce/*.zip je Addon 3 neueste + stabile; .md bleiben) -> DC-ANN2.
