@@ -1,3 +1,13 @@
+>>> AUFTRAG AHS-W2-AHLEDGERAPI (HOCH, Entscheid des Nutzers 04.12. 19:12 "Ja", Plan MARKT-OHNE-UPLOADER W2/(a)): Preise des AHledger-Addons im Spiel
+  mitlesen. Nur Forever. AHledger als optionale Abhängigkeit (OptionalDeps), vor jedem Aufruf prüfen, ob AHledgerAPI da ist (sonst still nichts).
+  Bedingungen von ahledger.com/developers einhalten: überall, wo ein Wert erscheint, AHledgerAPI.CREDIT ("Prices from AHledger (ahledger.com)");
+  p.snapshot = true -> als "Momentaufnahme (mitgelieferte Kopie)" kennzeichnen; nie als eigenen Scan; nie über Sync/Flüstern/Gilde weitergeben;
+  ab 10.12. nichts über die Cache-Zeit hinaus speichern (Werte NUR beim Anzeigen abfragen, nicht in SavedVariables). Alter/Stand zeigen.
+  Rangfolge der Quellen: eigener Scan > Uploader-Tabelle (Fremd.lua) > AHledgerAPI; nie allein für Kauf/Verkauf/Sniper/Wächter (wie Fremd).
+  Schalter in den Einstellungen (Standard an, wenn AHledger geladen), CHANGELOG EN/DE, Locales. Markt prüfen: GetMarket() muss zum Spieler-Markt
+  passen (Fraktion/Region), sonst nicht zeigen. Tests: mit/ohne AHledgerAPI, snapshot, falscher Markt, Fehler im Aufruf (pcall), keine Speicherung,
+  kein Versand. SN-Dateien unberührt. Bericht wie üblich.
+
 >>> ABNAHME PLAN MARKT-OHNE-UPLOADER (Bericht 1756) – Supervisor 04.12. 18:40: ANGENOMMEN als Plan. Stichproben selbst belegt: AHledgerAPI gibt es
   (ahledger.com/developers: global AHledgerAPI ab AHledger 0.9.8, GetPrice/GetMedian/GetMarket/GetMarketLabel, optionale Abhängigkeit; Bedingungen:
   CREDIT überall zeigen, p.snapshot kennzeichnen, nicht als eigenen Scan, nicht als Feed weiterverkaufen) ✓. Forever-Vollscanzahlen = markt-strategie.md ✓.
