@@ -10285,6 +10285,17 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   HINWEIS BK-ZAHL1 (NIEDRIG, gleiche Grösse gleich benennen): (a) Rendite Entzaubern Tabelle 26 % (30g57s77 ÷ 118g39s63 = 25,8 %), Details
   "+25 % (279)" – zwei Werte für dieselbe Rendite; (b) Kopf "Eingesetzt 129g62s0x" vs. Tabelle Gesamt 129g91s42 (Unterschied = Gebühren 29s33) –
   gleiche Beschriftung, andere Grösse; (c) kleiner Rendite-Text neben den Knöpfen ist abgeschnitten/gedrängt. Ursache belegen, angleichen oder benennen.
+  Pos. 6 (08:23, Verkaufen Wollstoff 1 Stück zu 2s39, 2 Std., Bild): Einstellgebühr 1c sichtbar – OK; rote Verlustzeile "Verkauf mit Verlust: Gewinn
+  erwartet −23c (Einstand 2s50 aus dem Lager)" – OK; Rechnung 2s39 − 11c = 2s28, − 2s50 − 1c = −23c ✓. Ø7-Hinweis nicht gesehen (Preis 2s39 nah
+  am Marktwert 2s51 – nach Regel evtl. richtig, bitte Bedingung im Bericht nennen).
+  BEFUND VK-EINSTAND1 (HOCH, Gold-Entscheid + Verlustaversion psychologie.md): Kopf derselben Ansicht "gekauft Ø 1s38", Verlustzeile "Einstand
+  2s50 aus dem Lager". Zwei Kostengrössen für dieselbe Ware, Faktor 1,8. Mit 1s38 wäre der Verkauf +90c Gewinn, mit 2s50 −23c Verlust – die rote
+  Zeile hält den Spieler womöglich von einem gewinnbringenden Verkauf ab. Ursache mit den echten Daten belegen (Ledger: Kostenbasis Wollstoff dieses
+  Charakters, Herkunft der 2s50 – Umbuchung, alter Bestand, anderer Charakter, Zeitraum von "gekauft Ø"?). Dann: entweder Kostenbasis falsch -> beheben,
+  oder beide richtig -> im Kopf "gekauft Ø (letzte N Tage)" und "Einstand im Lager" eindeutig benennen und die Verlustzeile mit Herkunft der Zahl.
+  Test mit Nachbau (Käufe zu zwei Preisen) + Gegenprobe 0.65.547.
+  HINWEIS VK-TEXT1 (NIEDRIG): Zeile unter "Dauer" abgeschnitten ("2 Stunden: du spielst voraussichtlich noch 9 Std. – Einzahlung…") – Breite messen,
+  Tooltip mit vollem Text oder kürzen.
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
