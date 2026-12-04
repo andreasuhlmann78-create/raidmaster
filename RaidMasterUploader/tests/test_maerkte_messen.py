@@ -33,14 +33,59 @@ class Netz:
 
 
 class Messen(unittest.TestCase):
+    def test_retry_after_zu_gross_kein_zweiter_versuch(self):
+        for ra in ("121", "3600", None, "Wed, 21 Oct 2026 07:28:00 GMT"):
+            net = Netz({"forever.rp.alliance.us": 2})
+            orig = net.__call__
+
+            def bremst(url, ua, ra=ra, net=net):
+                if "/pricetable/" in url:
+                    net.urls.append((url, ua))
+                    return 429, ({"Retry-After": ra} if ra else {}), b""
+                return orig(url, ua)
+            pausen = []
+            r = mm.run(get=bremst, sleep=pausen.append, clock=lambda: float(T0), log=[].append)
+            self.assertEqual(r["abrufe"], 2, ra)                               # Liste + 1 Tabelle, kein zweiter Versuch
+            self.assertEqual(pausen, [3.0], ra)
+            self.assertTrue(r["maerkte"]["forever.rp.alliance.us"]["gebremst"], ra)
+
+    def test_zweites_429_gebremst(self):
+        net = Netz({"forever.rp.alliance.us": 2})
+        calls = {"n": 0}
+
+        def immer(url, ua):
+            if "/pricetable/" in url:
+                calls["n"] += 1
+                return 429, {"Retry-After": "120"}, b""
+            return net(url, ua)
+        r = mm.run(get=immer, sleep=[].append, clock=lambda: float(T0), log=[].append)
+        self.assertEqual((calls["n"], r["abrufe"]), (2, 3))                   # genau 1 Wiederholung bei 120 s
+        self.assertTrue(r["maerkte"]["forever.rp.alliance.us"]["gebremst"])
+
+    def test_unser_markt_ausgelassen(self):
+        net = Netz({"forever.pvp.horde.eu": 3, "forever.pvp.horde.us": 1})
+        out = []
+        r = mm.run(get=net, sleep=[].append, clock=lambda: float(T0), log=out.append)
+        self.assertFalse(any("forever.pvp.horde.eu" in u for u, _ua in net.urls))
+        self.assertEqual(r["maerkte"]["forever.pvp.horde.eu"], {"status": "ausgelassen"})
+        self.assertEqual(r["abrufe"], 2)
+
+    def test_sperrminuten(self):
+        for minute, erlaubt in ((9, True), (10, False), (16, False), (25, False), (26, True)):
+            net = Netz({"forever.rp.alliance.us": 1})
+            t = float(T0 - T0 % 3600 + minute * 60)
+            r = mm.run(get=net, sleep=[].append, clock=lambda t=t: t, log=[].append)
+            self.assertEqual(bool(net.urls), erlaubt, minute)
+            self.assertEqual(r.get("abgelehnt", False), not erlaubt, minute)
+
     def test_zaehlt_abrufe_pausen_und_retry(self):
-        net = Netz({"forever.pvp.horde.eu": 3, "forever.normal.alliance.us": 2, "forever.rp.horde.kr": None}, gebremst={"forever.normal.alliance.us"})
+        net = Netz({"forever.pvp.horde.us": 3, "forever.normal.alliance.us": 2, "forever.rp.horde.kr": None}, gebremst={"forever.normal.alliance.us"})
         pausen, out = [], []
         r = mm.run(get=net, sleep=pausen.append, clock=lambda: float(T0), log=out.append, version="2.3.39")
         self.assertEqual(r["abrufe"], 5)                                     # 1 Liste + 3 Tabellen + 1 Wiederholung nach 429
         self.assertEqual(len(net.urls), 5)
         self.assertEqual(pausen, [3.0, 7, 3.0, 3.0])                          # sortiert: normal.alliance.us zuerst (429 -> Retry-After 7)
-        self.assertEqual(r["maerkte"]["forever.pvp.horde.eu"], {"status": 200, "bytes": r["maerkte"]["forever.pvp.horde.eu"]["bytes"],
+        self.assertEqual(r["maerkte"]["forever.pvp.horde.us"], {"status": 200, "bytes": r["maerkte"]["forever.pvp.horde.us"]["bytes"],
                                                                 "sek": 0.0, "zeilen": 3, "alter_min": 10})
         self.assertEqual(r["maerkte"]["forever.rp.horde.kr"]["status"], 404)
         self.assertNotIn("kaputt", r["maerkte"])

@@ -1,9 +1,11 @@
 """MARKT-ALLE, Messung vor dem Bau (Auftrag 04.12. 16:57): welche AHledger-Märkte haben Daten, wie gross ist die Preistabelle, wie lange dauert der
 Abruf, wie alt ist der Stand. Läuft EINMAL von Hand im Job-Repo (Vorlage maerkte-messen.yml) – nie im Uploader, nie stündlich.
 
-Abrufe (alle gezählt und im Protokoll): 1× GET /v1/markets + je Markt mit Daten 1× GET /v1/pricetable/{markt}; höchstens MAX_TABELLEN (40).
+Abrufe (alle gezählt und im Protokoll): 1× GET /v1/markets + je Markt 1× GET /v1/pricetable/{markt}; höchstens MAX_TABELLEN (40).
+forever.pvp.horde.eu wird NICHT geholt (MM-DOPPEL, holt der Job stündlich). Start zur Minute 10–25 wird abgelehnt (kein Abruf).
 Pause PAUSE Sek. zwischen zwei Abrufen (Grenze ohne Schlüssel ab 10.12.: 30/Min.). Ohne API-Schlüssel (Bedingung AHledger), User-Agent mit App
-und Version. Bei 429/503: Retry-After abwarten (höchstens 120 Sek.), dann EIN neuer Versuch, sonst Markt als "gebremst" melden.
+und Version. Bei 429/503: Retry-After ≤ 120 Sek. -> abwarten, dann EIN neuer Versuch; Retry-After > 120 Sek., fehlend oder erneut 429/503 ->
+KEIN weiterer Versuch, Markt "gebremst" (MM-RETRY).
 Gespeichert wird NICHTS (keine Tabelle, kein Verlauf); ausgegeben werden nur Zahlen je Markt: Status, Bytes, Zeilen, Dauer, Alter des Stands.
 """
 from __future__ import annotations
@@ -20,7 +22,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 API = "https://api.ahledger.com/v1"
 PAUSE = 3.0
 MAX_TABELLEN = 40
-RETRY_MAX = 120
+RETRY_MAX = 120                   # MM-RETRY: Retry-After darüber -> KEIN zweiter Versuch, Markt "gebremst" (Retry-After beachten)
+AUSLASSEN = {"forever.pvp.horde.eu"}   # MM-DOPPEL: holt der Job ohnehin stündlich (:16) – Grösse aus dem Zweig "ahledger"
+SPERR_MINUTEN = range(10, 26)     # MM-DOPPEL: nicht zur Minute 10–25 laufen (Nähe zum stündlichen Abruf :16)
 
 
 def _get(url: str, ua: str, timeout: int = 60):
@@ -60,6 +64,9 @@ def run(get=_get, sleep=time.sleep, clock=time.time, log=print, version="messung
     ua = f"RaidMasterUploader/{version} (AHSentinel; Messung Märkte)"
     abrufe = 0
     t0 = clock()
+    if int(t0 // 60) % 60 in SPERR_MINUTEN:
+        log(f"Märkte: Start zur Minute {int(t0 // 60) % 60} abgelehnt (10–25 = Nähe zum stündlichen Abruf) – 0 Abrufe. Später erneut starten.")
+        return {"abrufe": 0, "maerkte": {}, "abgelehnt": True}
     st, _h, body = get(f"{API}/markets", ua)
     abrufe += 1
     if st != 200:
@@ -69,17 +76,29 @@ def run(get=_get, sleep=time.sleep, clock=time.time, log=print, version="messung
     log(f"Märkte: {len(ids)} Kennungen in /v1/markets ({len(body)} Byte, {clock() - t0:.1f} s).")
     erg = {}
     for mid in ids[:MAX_TABELLEN]:
+        if mid in AUSLASSEN:
+            erg[mid] = {"status": "ausgelassen"}
+            log(f"Märkte: {mid}: ausgelassen (holt der Job stündlich – Grösse aus dem Zweig \"ahledger\").")
+            continue
         sleep(PAUSE)
         t1 = clock()
         st, h, body = get(f"{API}/pricetable/{mid}", ua)
         abrufe += 1
+        gebremst = False
         if st in (429, 503):
-            warte = min(RETRY_MAX, int(h.get("Retry-After") or 30))
-            sleep(warte)
-            t1 = clock()
-            st, h, body = get(f"{API}/pricetable/{mid}", ua)
-            abrufe += 1
+            try:
+                warte = int(str(h.get("Retry-After") or "").strip())
+            except ValueError:
+                warte = -1                                                     # fehlend/Datum -> nicht raten, nicht wiederholen
+            if 0 <= warte <= RETRY_MAX:
+                sleep(warte)
+                t1 = clock()
+                st, h, body = get(f"{API}/pricetable/{mid}", ua)
+                abrufe += 1
+            gebremst = st in (429, 503)
         z = {"status": st, "bytes": len(body), "sek": round(clock() - t1, 2)}
+        if gebremst:
+            z["gebremst"] = True
         if st == 200:
             try:
                 stand, zeilen = kopf(body, mid)
@@ -96,4 +115,4 @@ def run(get=_get, sleep=time.sleep, clock=time.time, log=print, version="messung
 
 if __name__ == "__main__":
     r = run(version=os.environ.get("UPLOADER_VERSION", "messung"))
-    sys.exit(0 if r["maerkte"] else 1)
+    sys.exit(0 if r["maerkte"] or r.get("abgelehnt") else 1)
