@@ -7,6 +7,12 @@
   4. W4 vorbereiten (mitgelieferte Blizzard-Tabelle lesen, 30-Tage-Grenze) – nichts ausliefern.
   5. Offene NIEDRIG-Punkte und Fall 17.11. Vollscan-Ruckeln T458/T459 (leistung.md).
   Ist alles erledigt oder wartet: Bericht "Liste leer/wartet auf …" ablegen und den Supervisor über berichte/ fragen – nicht untätig warten.
+  WECKER (Entscheid des Nutzers 19:21): (1) Arbeit über den INTERNEN WECKER (hinweis-interner-wecker-2026-11-15.txt: Bash im Hintergrund
+  "sleep 900", immer nur einer, nach dem Wecken Repo + nächster Punkt + sofort neu stellen). (2) ZUR SICHERHEIT ein ZWEITER Wecker nur für den
+  Fall, dass die Sitzung schläft: send_later alle 60 Min. (vom Nutzer ausdrücklich gewollt, ist die Freigabe dafür). Beim Feuern zuerst prüfen:
+  läuft ein interner Wecker oder gab es in den letzten 30 Min. eine eigene Aktion (Commit/Bericht/Testlauf)? -> JA: nichts tun, nur den nächsten
+  Sicherheits-Wecker in 60 Min. stellen. NEIN (eingeschlafen): Repo lesen, am nächsten Punkt weiterarbeiten, internen Wecker neu stellen, nächsten
+  Sicherheits-Wecker stellen. Immer nur EIN Sicherheits-Wecker gleichzeitig. Im stand-aktuell.md vermerken, wann er zuletzt eingreifen musste.
 
 >>> AUFTRAG AHS-MESSEN-ALLE (HOCH, Angebot des Nutzers 04.12. 19:17: "ich habe Zugriff auf alle WoW-Clients und messe im Spiel"): Für MARKT-ALLE und W1
   eine Messprüfung bauen, die der Nutzer in jedem Client am Auktionshaus mit EINEM Befehl startet (Vorschlag "/ahs messen"; nur lesen, nichts kaufen/
