@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4039, Knoten 1542, zusammenhängende Teile 27
+- Wegstücke 4040, Knoten 1542, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1474 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -114,9 +114,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 678, Knoten 1032, zusammenhängende Teile 17
+- Wegstücke 777, Knoten 1066, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 902 Knoten, Bereich 3–61 / 7–93
+  - Teil 1: 936 Knoten, Bereich 3–61 / 7–93
   - Teil 2: 42 Knoten, Bereich 56–68 / 23–45
   - Teil 3: 23 Knoten, Bereich 58–62 / 49–55
   - Teil 4: 16 Knoten, Bereich 19–27 / 72–77
@@ -245,7 +245,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2780, Knoten 1147, zusammenhängende Teile 1
+- Wegstücke 2781, Knoten 1147, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -307,7 +307,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Desolace (1443)
 
-- Wegstücke 1237, Knoten 1853, zusammenhängende Teile 6
+- Wegstücke 1243, Knoten 1853, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1690 Knoten, Bereich 20–81 / 16–97
   - Teil 2: 118 Knoten, Bereich 30–36 / 9–32
@@ -345,9 +345,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 641, Knoten 536, zusammenhängende Teile 5
+- Wegstücke 653, Knoten 549, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 462 Knoten, Bereich 39–79 / 17–39
+  - Teil 1: 475 Knoten, Bereich 39–79 / 17–39
   - Teil 2: 66 Knoten, Bereich 58–60 / 41–65
   - Teil 3: 4 Knoten, Bereich 65–66 / 33–33
   - Teil 4: 2 Knoten, Bereich 62–62 / 34–34
@@ -357,7 +357,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2153, Knoten 1036, zusammenhängende Teile 3
+- Wegstücke 2154, Knoten 1036, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1031 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -461,12 +461,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Shen'dralas (2652)
 
-- Wegstücke 636, Knoten 671, zusammenhängende Teile 5
+- Wegstücke 700, Knoten 680, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 639 Knoten, Bereich 21–73 / 5–81
+  - Teil 1: 646 Knoten, Bereich 21–73 / 5–81
   - Teil 2: 14 Knoten, Bereich 32–34 / 10–24
-  - Teil 3: 7 Knoten, Bereich 76–79 / 21–22
-  - Teil 4: 6 Knoten, Bereich 70–72 / 70–73
+  - Teil 3: 8 Knoten, Bereich 70–72 / 70–73
+  - Teil 4: 7 Knoten, Bereich 76–79 / 21–22
   - Teil 5: 5 Knoten, Bereich 73–75 / 20–21
 - **Widerspruch:** gesperrt (FEST) bei 24.0,25.8, aber 16× gelaufen
 - Gesperrte Wegstücke: 1
@@ -1139,3 +1139,8 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 254578 | 2652 | kein Ort im Datenpaket -> 53.2,75.9 | - | fehlt im Datenpaket |
 | 254656 | 2652 | kein Ort im Datenpaket -> 47.4,76.2 | - | fehlt im Datenpaket |
 | 254674 | 2652 | kein Ort im Datenpaket -> 69.5,71.9 | - | fehlt im Datenpaket |
+| 11823 | 1443 | 23.2,70.3 -> 23.2,70.2 | 0.1 % | klein |
+| 254578 | 2652 | kein Ort im Datenpaket -> 53.2,76.0 | - | fehlt im Datenpaket |
+| 254656 | 2652 | kein Ort im Datenpaket -> 47.4,76.2 | - | fehlt im Datenpaket |
+| 254674 | 2652 | kein Ort im Datenpaket -> 69.6,71.7 | - | fehlt im Datenpaket |
+| 255385 | 2652 | kein Ort im Datenpaket -> 47.3,65.6 | - | fehlt im Datenpaket |
