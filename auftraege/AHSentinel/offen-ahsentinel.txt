@@ -10235,6 +10235,20 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> SPIELTEST 04.12. 08:10 (Nutzer, 0.65.547, Bild) – Supervisor 08:20:
+  Pos. 1 "Item #…" nach Login/Reload: keins sichtbar – OK. Einkauf Rüstung: Filter "Grün – Episch", Liste nur grüne Teile – OK (0.65.530).
+  Tooltip AHledger: Alter "Stand vor 1 Std.", Trend "Ø7 … Ø30 … steigend", Nennung – OK. Entzauberrechnung Einfacher Kilt nachgerechnet:
+  1,18 × 1s68 = 1s98, 0,335 × 2s38 = 80c, Summe 2s78, Gebühr 5 % −13c, Wert 2s65, Kauf 3s20 -> −55c ✓.
+  BEFUND TT-LABEL1 (MITTEL, Verständlichkeit – psychologie.md "eine Zahl, klar benannt"): Der Tooltip zeigt vier Preise, zwei davon falsch benannt:
+    "Marktwert (gemischt …) 2s64" = 50/50 aus eigenem MEDIAN 2s49 und AHledger Ø7 2s79 (Rechnung unten im Tooltip, stimmt);
+    "Marktwert (Scan vor 19 Std.) 3s20" = eigenes GÜNSTIGSTES ANGEBOT (cur), kein Marktwert;
+    "AHledger 1s99" = AHledger GÜNSTIGSTES ANGEBOT (ShownPrice/minBuyout), nicht der Ø7, mit dem gemischt wird.
+  Der Spieler sieht 3s20 und 1s99 und findet die Mischung 2s64 aus 2s49/2s79 nicht wieder. Lösung: Beschriftung nach Inhalt –
+  "Günstigstes Angebot (Scan vor N)" statt "Marktwert (Scan vor N)" und "AHledger günstigstes Angebot" bzw. Zeile "AHledger" mit Zusatz
+  "(günstigstes)"; Ausnahme "(letztes Angebot vor N)" bleibt. Keine Rechnung ändern. 12 Sprachen, Breite messen, Test: Text der Zeile nennt die Grösse,
+  die die Zahl ist (Gegenprobe 0.65.547 FAIL). Bitte TestRoutine-Stellen (7038, 9871, 16698, 21775, 22578) mitziehen.
+  Hinweis (kein Befund, F2 ruht): "167 Stück · ~207/Tag (geschätzt)" – Absatz > Angebot, als Schätzung gekennzeichnet, so lassen.
+
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
   (Preise Verhältnis 1,00; Absatz AHledger 4,6× eigene Messung, 13× bei Menge > 1'000, bei 59 % der Items Absatz/Tag > ganze Angebotsmenge;
