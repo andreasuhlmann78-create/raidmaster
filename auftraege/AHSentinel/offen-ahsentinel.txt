@@ -1,3 +1,11 @@
+>>> AUFTRAG AHS-WA-AHLEDGER (MITTEL, Entscheid des Nutzers 04.12. 19:31) + FREIGABE Watcher.lua/UI_Watcher.lua NUR dafür:
+  Wächter darf auf UNSEREM Markt (forever.pvp.horde.eu, Fremd.lua bzw. AHledgerAPI mit passendem Markt) AHledger als Vergleichswert nehmen, wenn kein
+  eigener Marktwert da ist oder der eigene zu alt ist (Grenze im Bericht begründen). Fund-Zeile/Tooltip nennt dann "Vergleich: AHledger Ø7/Median, Stand
+  …" + Nennung. Funde bleiben Tipps (kein automatischer Kauf). SNIPER: NIE AHledger-Werte (Sniper.lua/UI_Sniper.lua unberührt). Andere Märkte: Wächter
+  ohne AHledger. Anzeige allgemein (e): AHledger darf auch einzige Quelle sein – immer Quelle + Alter, nie als eigener Scan.
+  Tests: Wächter mit/ohne eigenen Wert, falscher Markt, Sniper nachweislich ohne AHledger (Gegenprobe), Watcher-Sperre im Vollscan unverändert.
+  Reihenfolge DAUERLAUF: nach Punkt 2 (AHS-W2-AHLEDGERAPI).
+
 >>> DAUERLAUF 24/7 (Entscheid des Nutzers 04.12. 19:20): AHS arbeitet ab jetzt rund um die Uhr im Selbstlauf (Wecker, nach jeder Version sofort den
   nächsten Punkt). Der Supervisor hält diese Liste gefüllt. REIHENFOLGE ab 19:20:
   1. AHS-MESSEN-ALLE (Messbefehl, Termin 05.12., Nutzer misst) – Vorrang.
