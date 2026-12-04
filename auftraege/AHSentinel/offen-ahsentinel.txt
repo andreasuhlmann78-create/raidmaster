@@ -1,3 +1,9 @@
+>>> ABNAHME 0.65.559 (AHS-W2-AHLEDGERAPI) – Supervisor 04.12. 21:25: md5 84549a08… = Bericht; SN-Dateien cmp gleich zu 558; Sniper.lua/Watcher.lua ohne
+  Fremd-Zugriff ✓. Feldnamen gegen ahledger.com/developers geprüft (median, minBuyout, quantity, median7d, median30d, low30d, high30d, soldPerDay,
+  market, updated, snapshot) = identisch ✓; Format von updated/GetMarket() nennt die Doku nicht – Protokoll AHLEDGER-API misst es, richtig so.
+  Rangfolge eigen > Uploader > Addon ✓, keine Speicherung/kein Versand (s502 prüft SV und Nachrichten) ✓. Test selbst: 559 s502 28/28, Gegenprobe 558
+  FAIL ✓. ANGENOMMEN. Im Spiel prüfen, sobald jemand das AHledger-Addon geladen hat (Zeile AHLEDGER-API im Protokoll).
+
 >>> FELDBELEG /ahs messen (Nutzer 04.12. 20:58, Anniversary 2.5.6/20506, Upload 21:02) + BEFUND MESSEN-LOG1 (HOCH, vor den weiteren Messungen):
   Kurzzeile in A.db.messen angekommen: "tbc.saison125.alliance.eu.spineshatter · tbc · QueryAuctionItems getAll · Daten erhalten · 18277 Auktionen · 2 s".
   ABER: die ausführlichen Zeilen M1/M2/M3 (Items, Bild, Speicher, Region-Quelle, C_Seasons, Preis-Addons …) fehlen in den hochgeladenen SavedVariables –
