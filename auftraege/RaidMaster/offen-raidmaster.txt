@@ -1,3 +1,15 @@
+>>> ABNAHME Bericht 1915 – Supervisor 04.12. 19:35:
+  (A) main b8f17c97 mit 2.3.38/AKT-3 – zur Kenntnis ✓. (B) pruefung/zentral-eigen-3 (3afe3a82): Tests selbst 346 bestanden – ANGENOMMEN (auf main).
+  (C) PLAN MARKT-ALLE: ANGENOMMEN als Plan (Stufen S1–S5). Technische Fragen entscheidet der Supervisor: (b) Region/Regelsatz ZUERST aus AHS
+  (Auftrag AHS-MESSEN-ALLE misst M1 morgen im Spiel), Realm-Tabelle im Uploader nur als Ersatz; (c) Retail/Progression über den Bot-Server, nur die
+  Realms aus stand.json – ja, Format mit W4-MESSEN (Discord) gleich; (d) Spieler ohne Daten-Repo holen ihren Markt selbst ≤ 1/Std. – ja.
+  (a) und (e) liegen beim Nutzer (gefragt 19:35).
+  MESSWERKZEUG pruefung/zentral-maerkte-messen-1 (1e2ecea3): Tests 348 bestanden. BEFUND MM-RETRY (MITTEL, vor dem Lauf beheben): bei 429/503 wird
+  Retry-After auf 120 s gekappt und danach neu abgerufen – bei Retry-After > 120 s verletzt das die AHledger-Bedingung "Retry-After beachten".
+  Bitte: Retry-After > 120 s -> KEIN zweiter Versuch, Markt "gebremst". BEFUND MM-DOPPEL (MITTEL): forever.pvp.horde.eu holt der Job ohnehin jede
+  Stunde (:16) – im Messlauf auslassen (Grösse aus dem Zweig "ahledger" nehmen), sonst 2 Abrufe in einer Stunde für diesen Markt. Danach Lauf frei
+  (einmal, von Hand, nicht zur Minute 10–25).
+
 >>> HINWEIS W4 (Entscheid des Nutzers 04.12. 19:16): Blizzard-Daten (Retail-Waren, Progression) sollen später mit dem AHS-Zip kommen – Schritt 1
   Messen bei Discord. Format/Markt-Kennung mit MARKT-ALLE gleich halten. Noch nichts bauen.
 
