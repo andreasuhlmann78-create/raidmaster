@@ -1,0 +1,34 @@
+AHSentinel 0.65.557 – AHS-WA-KOPF1 (Freigabe Nutzer 04.12. 16:54): Knopf "Wächter: AN" tiefer – umgesetzt, zur Prüfung
+Zeit 18:03 (Europe/Zurich, 04.12.). Selbstlauf bis 19:00.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG – genau EINE Zeile Code in UI_Watcher.lua (nur die Lage des Knopfs, wie freigegeben; Watcher.lua unverändert)
+  diff 0.65.556 -> 0.65.557 (UI_Watcher.lua):
+  -    p.enableBtn:SetPoint("TOPLEFT", 0, -50)
+  +    -- AHS-WA-KOPF1 (Freigabe Nutzer 04.12. 16:54, NUR diese Lage): Untertitel 3 Zeilen reichte 8 px in den Knopf (gemessen SA8, deDE/en/fr/es/it/pt)
+  +    -- -> Knopf 10 px tiefer (−50 -> −60); darunter bleibt bis zur Zeile "Schwelle" (−88) 2 px frei
+  +    p.enableBtn:SetPoint("TOPLEFT", 0, -60)
+  Sonst geänderte Dateien: AHSentinel.toc/AHAnalyzerPro.lua (Version), CHANGELOG DE/EN, AutoTest.lua (Hinweis Supervisor: SA9 misst in pcall,
+  die Experten-Einstellung marketExpert wird immer zurückgestellt, auch bei einem Fehler). diff -rq 556/557: nur diese 6 Dateien.
+
+2. MESSWERTE (Nachbau, Textbreiten wie im Spiel, Zeilen je Absatz)
+  s500_wa_kopf (Zeilenhöhe fest 12 px):
+   deDE, enUS, enGB, frFR, esES, esMX, itIT, ptBR: Untertitel 3 Zeilen, Abstand Untertitel–Knopf +4 px (0.65.556: −6 px)
+   ruRU, koKR, zhCN, zhTW: Untertitel 2 Zeilen, Abstand +16 px (0.65.556 gerechnet: 16 − 10 = +6 px)
+  SA8 im AutoTest (Zeilenhöhe aus GetLineHeight der Schrift) hatte in 0.65.555/556 −8 px gemessen (Bericht 555); mit 557 (s497, gemessen): deDE 3 Zeilen +2 px, ruRU 2 Zeilen +14 px
+  SA8 liegt in 556 und 557 gleich um 2 px unter s500 (−8/−6, +2/+4, +14/+16). Verdacht: Zeilenhöhe (12 px fest gegen GetLineHeight). Beide ≥ 0 ab 557.
+  Unter dem Knopf: s500 prüft, dass der Knopf kein Element darunter überdeckt (0 Treffer in 12 Sprachen); bis zu den Schwelle-Knöpfen bleiben 2 px (aus Code: Knopf −60, Höhe 26 -> Unterkante −86; Schwelle-Knöpfe TOPLEFT −88).
+
+3. TESTS (Prüfungszahlen mit UI_REAL)
+  s500_wa_kopf: 12 Sprachen PASS; Gegenprobe 0.65.556: FAIL ("Untertitel frei: Abstand -6 px ≥ 0").
+  s497_autotest_spielauto, s498_autotest_mit_lage: SA8 zählt jetzt wieder als Pflicht (vorher ausgenommen, WA-KOPF1 offen) – 12 Sprachen PASS.
+  Wächter-Szenarien (Name enthält watch/waechter/wa_) und alle 27 Sniper-Szenarien auf 557: PASS (s271d reload_a/b wie im FULL zusammen mit
+  derselben Spiel-Datei: PASS).
+  FULL geteilt (run_par.sh, PAR=2, allein): 754 bestanden, 1 fehlgeschlagen: s448_remember1_messung (Zeitmessung Beruf-Merken; Crafting.lua seit 0.65.549 unverändert, 556-FULL grün).
+    Wiederholung auf 557: 2× allein PASS, 6× parallel mit s449 PASS, 556 1× PASS. Ursache des einen Fehlschlags NICHT belegt (Verdacht: Zeitabhängigkeit
+    unter Last – die Ausgabe zeigte eine Protokollzeile "500 von 520" aus einem anderen Lauf). Gesamt 2409 s.
+  addon_check: "## AHSentinel-0.65.557.zip: OK" (keine FEHLER)
+
+md5 Zip: 6cdc6a6549174eab4960315d1ddc9103
+NÄCHSTE: Selbstlauf-Ende 19:00 (stand-aktuell). Offen/gesperrt: B2, F2, B11, GEHIRN-PLUS (wartet AUSWERTUNG1), LECK1 b (wartet auf Upload);
+MARKT-ALLE: Prüfbericht abgelegt, wartet auf Entscheid (SA10-Vorschlag).
