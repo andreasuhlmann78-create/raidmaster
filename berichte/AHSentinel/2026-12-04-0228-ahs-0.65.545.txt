@@ -1,0 +1,35 @@
+AHSentinel 0.65.545 – FREMD-MAX B8 (angenommen Supervisor 04.12. 00:50 mit Grenzen): Markt-Reiter Ansicht "Unter Ø30" – umgesetzt, zur Prüfung
+Zeit 02:28 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (UI_MarketView.lua + Locales; keine Rechnung, kein Kauf-/Sniper-Weg)
+  - MV.VIEWS + "unter30" (nach "trends"), Beschriftung "Unter Ø30", Erklärung im Knopf-Tooltip. NICHT in MV.SIMPLE -> nur Expertenmodus.
+  - MV:BuildUnter30: über db.marketData (eigene Items) je Item F:Trend (Daten ≤ 24 Std.; eigener Preis nur, wenn der eigene Scan ≤ 6 Std. alt ist);
+    Zeile, wenn vs30 ≤ −10 % (MV.UNTER30_P, Anzeige-Schwelle wie Ansicht Trends). Zeile kind "lookup" -> Knopf nur "Details" (Tabellen-Aktion:
+    T:Label wird für lookup nicht gefragt), Klick = p:ShowDetail. Text "jetzt P (−X % zu Ø30 M) – AHledger, vor N"; Zahl-Spalte "−X %";
+    sortiert nach Abstand. Kein Eintrag in MarketCore (VIEW_WAY kennt die Ansicht nicht -> MarkRows/NoteRows/ApplyRelease tun nichts).
+    Ohne gültige/zu alte Tabelle: keine Zeilen, Grund "braucht AHledger-Daten (≤ 24 Std., nur WoW Forever)".
+  - LEISTE: gemessen Reiter 932 px, 8 Knöpfe × 92 px + Abstände + Aktualisieren = 884 px; mit 9 Knöpfen 980 px (zu breit). Jetzt: passt die Leiste mit
+    92 px je Knopf nicht, Breite je Knopf = Textbreite + 18 px (min. 64); sonst 92 px wie bisher (einfache Ansicht unverändert, s485 e).
+    Beschriftungen gemessen (UI_REAL): grösste 90 px (itIT "Mein Lager"), Summe 215–381 px je Sprache.
+  - TestRoutine.lua T723: Experten-Ansichten 9 statt 8 (siehe 2.).
+  - Locales: 5 neue Schlüssel in allen 10 Locale-Dateien (+ esMX), Platzhalter-Reihenfolge geprüft. CHANGELOG DE/EN.
+
+2. TESTS
+  s485_fremd_unter30 (neu, 18 Prüfungen, 12 Sprachen UI_REAL): a) einfach ausgeblendet / Experten sichtbar; b) feste Zahlen: A1 80c zu Ø30 120c = −33 %
+  in der Liste, A2 114c = −5 % nicht, A3 eigener Preis 7 Std. alt nicht; Zeilentext exakt mit Alter; Art lookup; c) Oberfläche: Ansicht angeklickt, Zeile
+  gezeichnet, Knopf der Zeile "Details", Klick zeigt Details; Zugriffe A.UI:OpenBuyFor / Sniper:AddTarget / Buy:Search = 0; d) MarketCore:NoteRows = 0;
+  e) Leiste mit 9 Ansichten passt (Aktualisieren rechts ≤ Reiter rechts), jede Beschriftung passt in ihren Knopf, einfache Ansicht 92 px;
+  f) ohne Tabelle / 30 Std. alt: keine Zeilen, Grund genannt. 12/12 PASS. Gegenprobe auf 0.65.544: FAIL.
+  Alle 31 Szenarien mit MarketView/viewBtns/marketExpert/Reiter "marketview"/MV:Report/LayoutViews (grep) auf 545 PASS (darunter der Test
+  "Leiste mit 8 Ansichten passt" – jetzt 9, passt).
+  ERSTER FULL (nach einem Neustart der Umgebung neu gestartet): 736 / 4 ROT – s272_testroutine_alles, s42_testroutine_auto (+@enUS),
+  s42b_testroutine_ah_open, alle wegen Testroutine T723 "Experten-Option an -> alle 8 Ansichten" (jetzt 9). Ursache belegt: meine Suche nach
+  betroffenen Prüfungen lief nur über scenarios_*.lua, nicht über TestRoutine.lua im Addon. Behoben: T723 erwartet #MV.VIEWS = 9 (Text nennt "Unter Ø30");
+  s42/s42b danach PASS. Regel für mich: vor dem FULL auch TestRoutine.lua nach den geänderten Feldern/Texten durchsuchen.
+  ZWEITER FULL (Inhalt mit T723-Anpassung = Zip): 740 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'810 s · funktion 316 s mit 2 Arbeitern · zeit 1'491 s allein · Einheiten ohne Ausgabe 0).
+  Während beider FULL keine anderen Lua-Läufe (Code/Tests für 546/547 nur geschrieben).
+
+md5 Zip: cbc66073766f8109c2b037b40a43ac0e (113 Dateien), addon_check: OK
+Abnahme 544 (01:20) gelesen: B4b Variante B und B10 angenommen -> 0.65.546 (B4b) und 0.65.547 (B10), Code und Tests vorbereitet.
+NÄCHSTE: 0.65.546 B4b, 0.65.547 B10; F2 wartet auf Entscheid 04.12.; GEHIRN-PLUS nach Start UP-AUSWERTUNG1.
