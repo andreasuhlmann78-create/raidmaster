@@ -10300,6 +10300,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Tipps: Rechtsklick = in den Sniper übernehmen." sichtbar, Wächter AN, 5 Funde (39–58 %), "prüft" – OK. BEFUND WA-KOPF1 (NIEDRIG, braucht
   SN-Freigabe UI_Watcher.lua): die 3. Zeile "übernehmen." wird unten vom Knopf "Wächter: AN" angeschnitten (Unterlängen verdeckt). Nicht ändern ohne
   Freigabe – Vorschlag im Bericht (Text kürzen auf 2 Zeilen oder Knopf um 6 px tiefer), Nutzer entscheidet.
+  Pos. 8 Teil 1 (08:28): Vollscan 1 "200395 Einträge, 7033 Items (76.8 Sek.)", laut Nutzer KEIN Ruckeln – OK. Keine Chat-Warnung "Vollscan vielleicht
+  unvollständig" -> B5-Verhältnis ≥ 0,5; Protokollzeile VOLLSCAN liest der Supervisor aus den hochgeladenen Daten nach. Scan 2/3 folgen (Sperre 15 Min.).
+  Wächter (Nutzer: "wird beim Scan nicht blockiert"): Bilder 08:29–08:30 erst NACH dem Scan (Runden 50 -> 52 -> 60 in ~34 s = 1 Runde/3,4 s, normal).
+  Indiz: 08:24 Runde 1 -> 08:29:52 Runde 50 = 49 Runden in ~5,8 Min. statt ~100 -> Wächter hat ~2,7 Min. gewartet (Scan 77 s + Nachprüfungen?).
+  Code: W:WhyWaiting -> A:IsScanning() schliesst FullScan.running ein. Beleg während Scan 2 folgt (zwei Bilder im Abstand 30 s).
+  BEFUND ML-KNOPF1 (MITTEL, Widerspruch Empfehlung/Knopf): Markt -> Mein Lager (08:31, 2 Seiten): Zeilen "18× Schwerer Stein – Verkaufen · Bank 18",
+  "99× Rauer Stein – Verkaufen · Bank 99" usw. haben den Knopf "BEHALTEN"; nur Ware in den Taschen hat "Einstellen" (23× Fraktionsbanner Taschen 13,
+  Bank 10). Text sagt "Verkaufen", Knopf sagt "Behalten". Lösung: bei Ware in der Bank Knopf/Text "Aus der Bank holen" (oder "Bank: holen, dann
+  einstellen"), nie "Behalten", wenn die Empfehlung "Verkaufen" ist. Test: Empfehlung Verkaufen + nur Bank -> Knopf ≠ "Behalten"; Gegenprobe 0.65.547.
+  BEFUND ML-TIP1 (NIEDRIG): nach dem Blättern auf Seite 2 zeigt der Zeilen-Tooltip über "34× Zinnerz" noch den Text der Zeile 5 von Seite 1
+  ("18× Schwerer Stein – Verkaufen … Warten bis morgen kostet etwa 5s29") – Tooltip beim Seitenwechsel neu setzen/schliessen. Test UI_REAL.
+  Hinweis: Kopf-Überlappung MV-KOPF1 auch in "Mein Lager" ("Stand 08:15" über "Markterfahrung …").
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
