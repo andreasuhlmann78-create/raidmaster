@@ -1,0 +1,53 @@
+AHSentinel 0.65.558 – AHS-MESSEN-ALLE (HOCH, Auftrag 04.12. 19:17): Messbefehl /ahs messen für alle Clients – umgesetzt, zur Prüfung
+Zeit 20:21 (Europe/Zurich, 04.12.). Dauerlauf 24/7 (Entscheid 19:20), Punkt 1 der Reihenfolge.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG
+  Neue Datei Messen.lua (A.Messen), Befehl "messen" / "measure" in A.COMMANDS (Gruppe Hilfe), Diag-Art MESSEN in KEEP_KINDS (bleibt im Protokoll,
+  auch wenn andere Zeilen die 200 füllen), 10 Locale-Schlüssel in allen Sprachen, toc + Zip-Liste. SN-Dateien (Sniper/UI_Sniper/Watcher/
+  UI_Watcher/Seller) unverändert. Nur lesen: einziger Eingriff ist der übliche Markt-Scan (wie Knopf "Scan").
+  M1 Erkennung (eine Zeile "M1 …"): flavor, Build, toc, WOW_PROJECT_ID, GetRealmName, GetNormalizedRealmName, CVar realmName, GetCurrentRegion(+Name),
+     CVar portal, Fraktion, neutrales AH, heutiger MarketKey, C_GameRules (IsHardcoreActive, GetActiveGameMode), C_Seasons (HasActiveSeason,
+     GetActiveSeason), IsOnTournamentRealm – je "keine Funktion" / Wert / leer; jeder Aufruf in pcall (Fehler gezählt: "Lesefehler n").
+     Daraus KENNUNG (Vorschlag MARKT-ALLE, NICHT in Gebrauch): <version>.<regelsatz>.<fraktion|neutral>.<region>[.<realm>]
+       Regelsatz: hc (C_GameRules) > sod/saison<id> (C_Seasons) > Wort im Realm-Namen bzw. CVar realmName (rppvp/pvp/rp) > "?".
+       Region: GetCurrentRegion 1–5 -> us/kr/eu/tw/cn, sonst CVar portal, sonst "?". Realm nur ausserhalb Forever (normiert, klein, ohne Leer/Punkt/').
+       Alles VERDACHT, ZU MESSEN – genau dafür ist der Befehl da (z. B. ob Forever über CVar realmName den PvP-Namen noch kennt, seit GetRealmName "" liefert).
+  M2 Vollscan (Zeile "M2 …"): Weg ReplicateItems / QueryAuctionItems getAll / nur Seiten (getAll gesperrt bzw. ohne CanSendAuctionQuery / SendBrowseQuery),
+     CanSendAuctionQuery (Suche/alles), Ergebnis, Auktionen (ReplicateItems: Vollscan-Messung; altes AH: GetNumAuctionItems "list" – 2. Wert = alle der Suche),
+     Items, Zeit bis Daten, Dauer gesamt, längstes Bild (eigene Bild-Uhr, debugprofilestop), Speicher vorher/nachher/höchstens, Handwerkswaren (Klasse 7) von
+     Items (Retail: kommen Waren mit?), Abstand zum letzten Vollscan und zur letzten Messung. Ende über SCAN_FINISHED (ReplicateItems: wartet bis die
+     Vollscan-Messung abgeschlossen ist, höchstens 30 s), SCAN_FAILED, Zeitgrenze 900 s.
+     Sperrzeit: zweiter Aufruf innerhalb der 15-Min.-Grenze -> Rückfrage "/ahs messen ja"; mit "ja" Abruf trotz Grenze, Zeile "SPERRZEIT-MESSUNG" mit Abstand.
+     Altes AH / normaler Scan: gilt die Scan-Pause von AHS, startet nichts – Zeile "nicht gestartet: Scan-Pause von AHS noch n s".
+  M3 Preis-Addons (Zeile "M3 …"): AHledger, Auctionator, TSM (TradeSkillMaster), Auctioneer (Auc-Advanced / Auctioneer) – nur IsAddOnLoaded + Version
+     aus den Metadaten. Keine Daten dieser Addons gelesen (Test prüft: 0 Zugriffe auf die Auctionator-Tabelle).
+  Chat: eine Zeile "Messung fertig: <Ergebnis>, n Auktionen, m Items, s s – Ergebnis im Protokoll (/ahs diag)". AH zu: nur M1/M3 + Hinweis.
+  Gespeichert: A.db.messen (höchstens 10 Kurzzeilen) und A.db.messenLast (Zeit). Keine Spielernamen. Beide in A.DB_SHAPE_TOP (messen=t messenLast=n):
+  falscher Typ in den SavedVariables -> wie fehlend (s457 grün; s501 startet mit messen=5, messenLast="kaputt").
+
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s501_messen_alle (24 Prüfungen, startet mit kaputten Feldern messen/messenLast, neues AH / mit SIM_LEGACY=1 altes AH 24): Befehl in A.COMMANDS (de/en); AH zu -> nur M1/M3 + Chat-Hinweis; am AH M2 mit Weg,
+    Daten erhalten, Auktionen/Items > 0, Bild/Speicher/Dauer, Handwerkswaren > 0; Kennung forever.pvp.alliance.eu; M3 Auctionator ja (341), AHledger/TSM nein;
+    0 Zugriffe auf Auctionator-Daten; nichts gekauft/eingestellt; Chat-Zeile; Kurzfassung ≤ 10; neues AH: zweiter Aufruf -> Rückfrage ohne Abruf, "ja" ->
+    genau 1 Abruf, Zeile SPERRZEIT-MESSUNG; altes AH: Scan-Pause von AHS -> nicht gestartet mit Grund; nach 16 Min. mit gesperrtem getAll -> Weg "nur Seiten",
+    erlaubt true/false, Auktionen = alle der Suche (327, nicht die letzte Seite 27 – beim Bau gefunden und behoben).
+    12 Sprachen PASS (zh: Prüfung der Chat-Zeile über den Text vor dem ersten Platzhalter). Gegenprobe 0.65.557: FAIL (A.Messen fehlt).
+  s501b_messen_kennung (14): Kennung je Version – forever pvp/rp (CVar realmName bei leerem Realm)/rppvp/neutral, era, era hc, era sod, tbc, retail, mists ohne
+    Angaben ("?"); M1-Zeile entsteht ohne GetCurrentRegion/C_GameRules und mit Fehler in GetRealmName. 12 Sprachen PASS; Gegenprobe 557 FAIL.
+  Hinweis: s12_chat_commands und s70_cmd_hint sind mit SIM_LOCALE=enUS schon in 0.65.557 rot (prüfen deutsche Befehlswörter, laufen im FULL nur deutsch) –
+    nicht von 558; im FULL (deutsch) grün.
+  FULL geteilt (run_par.sh, PAR=2, allein): 757 bestanden, 0 fehlgeschlagen (Gesamt 2452 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt kaputte SV, wie 557).
+  addon_check: "## AHSentinel-0.65.558.zip: OK" (OK 56 / FEHLER 0)
+
+3. ANLEITUNG FÜR DEN NUTZER (Messung 05.12.)
+  Je Client: einloggen, AHSentinel 0.65.558 aktiv, zum Auktionator gehen, Auktionshaus öffnen, im Chat:  /ahs messen   (englischer Client auch /ahs measure)
+  Am Auktionshaus bleiben, bis im Chat "Messung fertig: …" steht (Forever ~15–30 s; alte Clients mit Komplett-Scan bis wenige Minuten).
+  Sperrzeit (nur einmal je Client, wenn Zeit ist): genau 15 Min. danach nochmals /ahs messen -> Rückfrage -> /ahs messen ja; ggf. nach 20 Min. wiederholen.
+  Zurückmelden: /ahs diag (Protokoll) bzw. Upload wie üblich – die Zeilen "MESSEN" (M1/M2/M3) genügen.
+  Clients (laut MN8b): Forever 1.60, Era/HC/SoD 1.15, Anniversary 2.5.x, MoP 5.5, Retail 12.x. NICHT messbar: Wrath 3.4.5 und Cata 4.4 (keine eu/us-Realms
+  mehr), Titan (nur cn). Wenn möglich je Client beide Fraktionen bzw. einmal am neutralen Auktionator (Kennung "neutral").
+
+md5 Zip: 59cb35bb5cf4f59267fb4a009ab824c6
+NÄCHSTE (Dauerlauf): 2. AHS-W2-AHLEDGERAPI, 3. MARKT-ALLE (nach RaidMaster-Plan/Kennung), 4. W4 vorbereiten, 5. NIEDRIG + Vollscan-Ruckeln T458/T459.
+Der Entwurfs-Zweig ahs-entwurf-sa10 (SA10 im AutoTest) ist durch /ahs messen ersetzt und wird nicht weiterverfolgt.
