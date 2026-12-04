@@ -1,0 +1,102 @@
+AHSentinel – PLAN MARKT-OHNE-UPLOADER (Auftrag HOCH, Entscheid Nutzer 04.12. 17:40) – nur Plan mit Belegen, NICHTS umgebaut
+Projekt-Sitzung AHSentinel (Code-Stand 0.65.557), 04.12.2026 17:56 (Europe/Zurich). Abgestimmt mit dem Bericht MARKT-ALLE (gleiche Markt-Kennung).
+Stufen: BELEGT (gemessen/Code/Primärquelle) · QUELLE (fremde Doku, bei uns nicht gemessen) · VERDACHT, ZU MESSEN.
+
+0. KURZFASSUNG
+  Jeder AHS-Spieler kann seine Marktdaten ohne Bot/Uploader bekommen: Grundlage ist der EIGENE Vollscan (W1, geht in allen 10 TOC-Versionen,
+  in Forever gemessen). Darauf: Mitlesen vorhandener Preis-Addons (W2, nur über deren öffentliche API), Teilen über Gilde/Gruppe/Flüster-Netz
+  (W3, Weg ist schon gebaut, nur Markt-Kennung fehlt), Mitliefern mit der Veröffentlichung nur für Retail/Progression aus der Blizzard-API (W4).
+  Empfohlene Reihenfolge: (1) Markt-Kennung MARKT-ALLE + Alter überall, (2) W1 je Version fertig/messen, (3) W3 mit Kennung, (4) W2 Auctionator/
+  AHledgerAPI/Auctioneer, (5) W4 Retail-Waren + Progression.
+
+1. TABELLE VERSION × WEG
+  Version (TOC)               | W1 eigener Vollscan                       | W2 Mitlesen                         | W3 Teilen         | W4 mitliefern
+  Forever 1.60 (16001)        | GEHT – BELEGT gemessen (s. 2)             | AHledgerAPI: erlaubt mit Bedingungen| GEHT – BELEGT     | Blizzard: NEIN (nicht vorhanden, MN8b)
+                              |                                           | Auctionator/Auctioneer: unklar (QU.)| (Gilde, Flüstern) | AHledger: NEIN (Zusage 01.12.)
+                              |                                           |                                     |                   | eigene Scans des Nutzers: technisch ja,
+                              |                                           |                                     |                   |  nur 1 Markt (Horde EU) – Entscheid
+  Era/HC/SoD 1.15 (11508/09)  | GEHT laut Code (alter getAll), im Spiel   | Auctionator: unklar; AHledger-Addon | GEHT (Standard-   | NEIN (Blizzard: jedes Haus 404, MN8b)
+                              |  NICHT gemessen -> VERDACHT, ZU MESSEN    |  ist auch für 1.15.9 markiert (QU.) |  wege überall)    |
+  Anniversary/TBC (20505/06)  | wie Era (getAll)                          | Auctionator: unklar                 | GEHT              | NEIN (404, MN8b)
+  Wrath (30405), Titan (38002)| wie Era (getAll) – VERDACHT, ZU MESSEN    | Auctionator: unklar                 | GEHT              | Titan: MN8b ordnet 38002 Progression zu – ob Titan-Realms dort stehen: VERDACHT
+  Cata 4.4 (40402)            | ReplicateItems ab Classic 4.4.2 (QUELLE)  | Auctionator/TSM: unklar             | GEHT              | GEHT (Progression, MN8b) mit Bedingungen
+  MoP 5.5 (50504)             | ReplicateItems (QUELLE), nicht gemessen   | Auctionator/TSM: unklar             | GEHT              | GEHT (Progression, MN8b) mit Bedingungen
+  Retail 12.x (120105)        | ReplicateItems seit 8.3 (QUELLE)          | Auctionator, TSM_API: unklar        | GEHT              | GEHT (Realm + Waren, MN8b) mit Bedingungen
+  "unklar" bei W2 = API vorhanden und von anderen Addons genutzt, aber keine schriftliche Erlaubnis gefunden -> NICHT mitlesen, bis belegt.
+
+2. W1 – EIGENER VOLLSCAN (Grundlage überall)
+  BELEGT Forever (markt-strategie.md M1/M1c/M-KOMPLETT, leistung.md):
+   - C_AuctionHouse.ReplicateItems liefert alle Einzelauktionen: 180'368 in 14,2 s (10.11.), 243'817 in 12,5 s (13.11.), 305'930 (17.11.).
+   - Sperrzeit M1c: nach 15 Min. KEINE Antwort, nach 24–291 Min. immer neue Liste -> höchstens alle ~20 Min.; Sperre gilt je Client für alle Addons.
+     Deckt sich mit warcraft.wiki.gg ("15 min account-wide throttle" – QUELLE: account-weit, d. h. auch Zweit-Client desselben Kontos).
+   - Lesen: 2,5–2,9 s Rechenzeit, in AHS in Portionen (17.11.: 889 Portionen, längste eigene 3,4 ms). Speicher +32–53 MB während des Lesens;
+     Ruckeln kam von der Speicherbereinigung (bis 821 ms am 13.11.; nach Umbau 17.11. Verdichtung noch bis 106 ms, leistung.md, Fall 17.11. Vollscan T458/T459 – offen).
+   - Speicher je Markt: Zusammenfassung je Item (ID, tiefster Stückpreis, Menge, Auktionen) 99'505 Zeichen für 6'115 Items (~16 Zeichen/Item);
+     Vergleichsstand für Absatz-Messung ~2,6 MB in den SavedVariables.
+  ALTE CLIENTS (Era/HC/SoD, Anniversary, Wrath, Titan) – BELEGT aus Code, im Spiel NICHT gemessen:
+   - LegacyAH.lua: leere Suche = Komplett-Scan mit QueryAuctionItems(getAll), wenn CanSendAuctionQuery() es erlaubt, sonst Seite für Seite;
+     gelesen in Portionen (GETALL_CHUNK 2000, Zeitbudget A.FRAME_BUDGET). QUELLE warcraft.wiki.gg: getAll ~alle 15 Min., "might disconnect players
+     with low bandwidth", 4.0.1 höchstens 42'554 Items je getAll. Für alte Clients gibt es KEINE Restzeit-Verfolgung/Absatz wie in Vollscan.lua.
+  CATA/MOP/RETAIL – QUELLE (nicht gemessen): ReplicateItems in Retail seit 8.3, in Classic seit 4.4.2. Das Wiki führt für Mists 5.5.4 zusätzlich
+   QueryAuctionItems – Widerspruch -> VERDACHT, ZU MESSEN (AHS wählt heute "modern", sobald C_AuctionHouse.SendBrowseQuery da ist).
+   Retail: Waren (commodities) sind regionsweit (MN8b: eigener Waren-Endpunkt), Ausrüstung je Realm-Gruppe -> ob ReplicateItems in Retail beides
+   liefert: VERDACHT, ZU MESSEN.
+  Zu tun (Plan): Messung je Version mit SA10 aus MARKT-ALLE + neuer Prüfung "Vollscan-Fähigkeit" (vorhanden? Sperre? Anzahl/Dauer/Speicher/
+   längstes Bild) – Ergebnis ins Protokoll, Spieler melden es mit /ahs diag. Ohne Spieler der Version keine Messung -> Version bleibt "VERDACHT".
+  Alter: Jede Zahl aus einem Scan zeigt heute "Scan vor …" (TT-LABEL1, 0.65.552). Für W2–W4 gilt dasselbe (Quelle + Alter je Zahl).
+  Rückblick aus eigenen Scans: vorhanden (Preisverlauf, Absatz aus Vollscan-Paaren ≥ 3 Tage). Für alte Clients nur Preisverlauf.
+
+3. W2 – DATEN ANDERER ADDONS MITLESEN (nur lokal, nur lesen, Schalter, Quelle nennen)
+  - AHledger (Forever, auch 1.15.9 markiert): öffentliche API AHledgerAPI (GetPrice, GetMedian, GetMarket, GetMarketLabel, VERSION, CREDIT).
+    BEDINGUNGEN (QUELLE ahledger.com/developers): Nennung "Prices from AHledger (ahledger.com)" überall, wo die Preise erscheinen; Momentaufnahme
+    kennzeichnen (p.snapshot); "Do not present the data as your own scan, and do not resell it as a feed"; ab 10.12.2026 Antworten nicht über ihre
+    Cache-Zeit hinaus behalten; frei an Spieler = erlaubt, kommerziell nur mit Lizenz. Lizenz des Addons "All Rights Reserved" (CurseForge).
+    -> ERLAUBT mit Bedingungen, ABER: Weitergabe an andere Spieler (W3) ist dort NICHT geregelt -> AHledger-Zahlen NIE über Sync senden
+       (deckt sich mit Zusage 01.12.). Hinweis: heute liest AHS die AHledger-Tabelle aus dem Uploader (Fremd.lua). Mit AHledgerAPI braucht ein
+       Spieler, der AHledger installiert hat, KEINEN Uploader. Entscheid nötig (Nutzer 16:57: "keine Anfrage an AHledger" – die API ist öffentlich,
+       eine Anfrage ist dafür nicht nötig).
+  - Auctionator: Auctionator.API.v1.GetAuctionPriceByItemID(Aufrufername, itemID) und GetAuctionAgeByItemID – von vielen Addons genutzt (QUELLE:
+    u. a. DwarfExplorersBible: "Auctionator läuft auf Forever, Build 341"). Lizenz/Bedingungen: aus dieser Sitzung NICHT abrufbar (GitHub-Zugriff
+    gesperrt) -> UNKLAR, Beleg nachholen (Lizenzdatei im Auctionator-Repo).
+  - TSM (Retail/Classic): TSM_API.GetCustomPriceValue(Quelle, Item-String); "DBMarket" kommt nur mit der TSM-Desktop-App. Bedingungen: nicht gefunden;
+    TSM nennt für "programmatic usage" Kontakt per E-Mail -> UNKLAR, nicht mitlesen.
+  - Auctioneer (Forever 4.0.0): AucAdvanced.API.GetMarketValue (QUELLE DwarfExplorersBible) – Lizenz UNKLAR.
+  - Messung im Spiel nötig: welche dieser Addons die Spieler wirklich haben – Vorschlag: /ahs diag listet nur "vorhanden ja/nein" (keine Daten).
+
+4. W3 – TEILEN ZWISCHEN AHS-SPIELERN (gebaut in Sync.lua + GoldSentinelSync, BELEGT)
+  - Wege: GUILD, PARTY/RAID, WHISPER-Netz (Sync 2/3); eigener Kanal nur noch verlassen (kommunikation-forever.md: Kanäle kommen in Forever nicht an;
+    SAY/YELL gesperrt, M5). Drossel 5/s gemeinsam, Flüster-Netz 40/Min.; gemessen kein Verlust bis 20/s.
+  - Menge: Zusammenfassung eines Vollscans 99'505 Zeichen = 415 Nachrichten -> Gilde 83 s, Flüstern 10,4 Min. je Empfänger -> gildenübergreifend
+    nur Änderungen/gefragte Items senden (heute: nach eigenem Scan, Anfrage nach Scans der letzten 2 Std.).
+  - Plausibilität heute: MAX_AGE 3 Tage, Abweichung > 20× vom eigenen Wert = verworfen. Für "nie allein für Kauf/Verkauf" fehlt noch: Zahl der
+    Quellen je Item zeigen und Sniper/Wächter/Einstellen ohne fremde Werte (heute schon so – AHledger-Regel; für Sync-Preise im Plan prüfen).
+  - Fehlt: Markt-Kennung. Heute A:MarketTag = "Alle|Fraktion" ohne Version/Region/Realm -> in anderen Versionen würden Märkte gemischt. Gleiche
+    Kennung wie MARKT-ALLE (<version>.<regelsatz>.<fraktion>.<region>[.<realm>]) – nur eigene Fraktion, wie verlangt (neutral getrennt).
+  - Fremde Werte (AHledger, Blizzard) werden NICHT weitergegeben, nur eigene Scans.
+
+5. W4 – MIT DER VERÖFFENTLICHUNG MITLIEFERN (CurseForge 1×/Tag 18:00)
+  - Blizzard-API (Retail, Progression Cata/MoP) – BEDINGUNGEN BELEGT (Blizzard Developer API Terms of Use): Abschnitt 2 Einleitung erlaubt "distribute
+    the Data to end users for their personal use via Your Application"; 2.9 kein Verkauf/Lizenz/Weitergabe an Dritte; 2.2 keine Bezahlversion/kein
+    Geld fürs Herunterladen; 2.13 Blizzard deutlich als Quelle nennen; 2.18 "maximum 30-day TTL" -> im Spiel: mitgelieferte Daten nach 30 Tagen
+    nicht mehr anzeigen (alte Addon-Versionen!). Verdacht, zu prüfen: ob ein Addon-Zip als "Your Application" gilt (registrierte Anwendung = Bot).
+  - Grösse (MN8b): Retail eu Waren 16,6 MB roh, us 14,8 MB; eine Realm-Gruppe bis 17 MB roh; eu 93, us 84 Gruppen. Als Zusammenfassung je Item
+    (~16 Zeichen/Item wie Forever) VERDACHT ~0,1–0,2 MB je Waren-Region; alle Realm-Gruppen zusammen zu gross fürs Zip -> nur Waren je Region
+    mitliefern, Ausrüstung je Realm aus W1. Progression 0,06–0,25 MB roh je Gruppe (25 eu + 23 us) -> alle Gruppen mitliefern möglich (messen).
+  - Alter: bis zu 24 Std. + Zeit bis der Spieler aktualisiert -> immer "Stand <Datum>" zeigen, eigener Scan hat Vorrang.
+  - AHledger: NEIN. Forever/Era/Anniversary: keine Blizzard-Daten.
+
+6. EMPFEHLUNG UND REIHENFOLGE (Vorschlag, Entscheid beim Nutzer)
+  1. MARKT-ALLE: Markt-Kennung in MarketKey, Sync, Fremd + einmalige Übernahme der Forever-Daten (Test vorher=nachher). Voraussetzung für alles.
+  2. W1: Messprüfung je Version (SA10 + Vollscan-Fähigkeit), alte Clients: getAll-Scan im Spiel messen lassen; Ruckeln Vollscan (Fall 17.11. T458/T459) schliessen.
+  3. W3: Kennung im Sync, Quellenzahl je Item zeigen.
+  4. W2: AHledgerAPI (erlaubt, mit Nennung/Momentaufnahme/Cache-Zeit) als Ersatz für den Uploader-Weg bei Spielern ohne Uploader – Entscheid nötig.
+     Auctionator/TSM/Auctioneer erst nach schriftlichem Beleg der Erlaubnis.
+  5. W4: Retail-Waren + Progression über den Bot (MN8b) ins Zip, mit 30-Tage-Grenze und Nennung – zuerst Grösse messen (Auftrag an Discord/RaidMaster).
+  OFFENE ENTSCHEIDE: (a) AHledgerAPI nutzen? (b) eigene Forever-Scans des Nutzers mitliefern (nur Horde EU)? (c) W4 ja/nein (Zip-Grösse).
+
+QUELLEN
+  warcraft.wiki.gg API:C_AuctionHouse.ReplicateItems und API:QueryAuctionItems; Blizzard Developer API Terms of Use
+  (blizzard.com/en-us/legal/a2989b50-5f16-43b1-abec-2ae17cc09dd6); ahledger.com/developers; curseforge.com/wow/addons/ahledger;
+  github.com/masterred92/DwarfExplorersBible (Preis-Addons auf Forever); github.com/RussellFeinstein/guild-bank-ledger Issue 196 (Auctionator/TSM-API);
+  support.tradeskillmaster.com (Public Web API); berichte/Discord/2026-12-04-1642-mn8b-blizzard-alle-versionen.txt; shared/wissen/markt-strategie.md,
+  kommunikation-forever.md, leistung.md; Code AHSentinel 0.65.557 (Vollscan.lua, LegacyAH.lua, Sync.lua, Fremd.lua).
