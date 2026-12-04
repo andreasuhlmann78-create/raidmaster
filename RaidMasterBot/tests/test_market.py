@@ -462,6 +462,8 @@ class HelperTest(unittest.TestCase):
         self.assertTrue(str(mbh.target("GSMARKTW1-2026-W47-zwischen-1116-0900.md"))
                         .endswith("markt/2026-W47-zwischen-1116-0900.md"))
         self.assertTrue(str(mbh.target("GSBLIZZ1-2026-12-01.txt")).endswith("markt/blizzard-2026-12-01.txt"))
+        self.assertTrue(str(mbh.target("GSBLIZZ2-2026-12-01.txt")).endswith("markt/blizzard-alle-2026-12-01.txt"))   # MN8c
+        self.assertIsNone(mbh.target("GSBLIZZ2-2026-12-01.txt.exe"))
         for bad in ("../x.md", "GSMARKTW1-2026-W46.md/../a", "GSMARKTW1-x.md"):
             self.assertIsNone(mbh.target(bad))
 
@@ -571,6 +573,50 @@ class BotAblauf(unittest.TestCase):
         finally:
             self.m.blizzard_api_check.list_realms = orig_l
             self.m.channel_by_id = orig_c
+
+    def test_T_MN8c_monatlich_nur_neues_signal(self):
+        """MN8c: blizzard_alle monatlich; Bericht nur bei neuem Signal, erst nach Senden gemerkt, Geheimnis geschwärzt."""
+        self.bot.cfg.update({"blizzard_client_id": "id-1234567", "blizzard_client_secret": "geheim-7654321",
+                             "botcmd_channel_id": 30})
+        ba = self.m.blizzard_alle
+        era = {"ns": "dynamic-classic1x-eu", "version": "Era", "index": 200, "gruppen": 26, "forever": [],
+               "haeuser": [{"gruppe": "1", "haus": "Horde", "code": 404, "anzahl": None, "kb": 0, "lm": "-"},
+                           {"gruppe": "1", "haus": "mit Schrägstrich", "code": 200, "anzahl": 0, "kb": 0, "lm": "-"}]}
+        state_rows = {"rows": [era]}
+
+        def fake_run(cid, sec, say, *a, **k):
+            say("Messung mit geheim-7654321")
+            return [dict(r) for r in state_rows["rows"]]
+        ch = FakeChannel(30)
+        chans = {"x": None}
+
+        async def by_id(cid):
+            return chans["x"]
+        orig_r, orig_c = ba.run, self.m.channel_by_id
+        ba.run, self.m.channel_by_id = fake_run, by_id
+        try:
+            tz = ZoneInfo("Europe/Zurich")
+            for k in ("blizzard_alle_month", "blizzard_alle_sig"):
+                self.bot.state.data.pop(k, None)
+            self.assertIsNone(run(self.m.blizzard_alle_monthly(datetime(2026, 12, 4, tzinfo=tz))))   # 200 mit 0 = nur Index
+            self.assertEqual(self.bot.state.data["blizzard_alle_sig"], [])
+            self.assertIsNone(run(self.m.blizzard_alle_monthly(datetime(2026, 12, 20, tzinfo=tz))))  # gleicher Monat: nichts
+            era2 = dict(era, haeuser=[{"gruppe": "1", "haus": "Horde", "code": 200, "anzahl": 5, "kb": 1, "lm": "x"}],
+                        forever=["9 (Forever)"])
+            state_rows["rows"] = [era2]
+            self.assertIsNone(run(self.m.blizzard_alle_monthly(datetime(2027, 1, 1, tzinfo=tz))))   # kein Kanal
+            self.assertEqual(self.bot.state.data["blizzard_alle_sig"], [])                           # nicht verloren
+            chans["x"] = ch
+            name = run(self.m.blizzard_alle_monthly(datetime(2027, 2, 1, tzinfo=tz)))
+            self.assertEqual(name, "GSBLIZZ2-2027-02-01.txt")
+            self.assertEqual(self.bot.state.data["blizzard_alle_sig"],
+                             ["auktionen:dynamic-classic1x-eu", "forever:dynamic-classic1x-eu"])
+            self.assertEqual(len(ch.sent), 1)
+            self.assertNotIn("geheim-7654321", repr(ch.sent))
+            self.assertIsNone(run(self.m.blizzard_alle_monthly(datetime(2027, 3, 1, tzinfo=tz))))   # schon gemeldet
+            self.assertEqual(len(ch.sent), 1)
+        finally:
+            ba.run, self.m.channel_by_id = orig_r, orig_c
 
     def test_T_D_MN7d_bot_berichte(self):
         self.bot.cfg.update({"botcmd_channel_id": 30})

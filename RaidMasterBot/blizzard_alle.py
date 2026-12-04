@@ -13,6 +13,8 @@ Ausgabe: Text OHNE Client-ID, Geheimnis oder Token (redact). Spieler- oder Chara
 ausgegeben werden nur Realm-Namen, Kennungen und Zahlen.
 
 Aufruf auf dem Server:  sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/blizzard_alle.py [--regionen eu,us] [--stichprobe 3]
+Monatlich im Bot (MN8c, Entscheid des Nutzers 04.12.2026 16:54): markt_bot.blizzard_alle_monthly – Bericht nur bei neuem Signal
+(signals: Forever in einer Realm-Liste oder Era/HC/SoD/Anniversary-Haus liefert Auktionen).
 """
 from __future__ import annotations
 
@@ -161,6 +163,54 @@ def table(rows: list[dict]) -> list[str]:
     return out
 
 
+CLASSIC_OHNE_DATEN = ("dynamic-classic1x", "dynamic-classicann")   # Stand 04.12.2026: Index ja, Häuser 404
+
+
+def run(cid: str, sec: str, say, regions=("eu", "us"), sample: int = 2) -> list[dict]:
+    """Ganze Messung (MN8b/MN8c). say bekommt jede Zeile – Geheimnisse sind schon geschwärzt."""
+    def out(line=""):
+        say(bac.redact(line, cid, sec))
+
+    out(f"MN8b – Blizzard Game Data API, Messung {time.strftime('%d.%m.%Y %H:%M %Z')}")
+    all_rows, forever = [], []
+    for region in regions:
+        tok, code = bac.token(region, cid, sec)
+        out(f"\n=== Region {region}: Zugangstoken -> {code}")
+        if not tok:
+            continue
+        rows = survey(region, tok, out, sample=sample)
+        all_rows += rows
+        forever += [f"{r['ns']}: {', '.join(r['forever'])}" for r in rows if r["forever"]]
+        tok = None
+    for line in table(all_rows):
+        out(line)
+    out("")
+    out("FOREVER gefunden: " + ("; ".join(forever) if forever else f"in keinem Namespace ({', '.join(regions)})"))
+    return all_rows
+
+
+def signals(rows: list[dict]) -> list[str]:
+    """MN8c: was eine Meldung auslöst – Forever in einer Realm-Liste, oder ein Era/HC/SoD/Anniversary-Haus liefert
+    Auktionen (200 mit mindestens einer Auktion; 200 mit 0 ist nur der Index unter /auctions/)."""
+    sig = set()
+    for r in rows:
+        if r["forever"]:
+            sig.add(f"forever:{r['ns']}")
+        if any(r["ns"].startswith(ns + "-") for ns in CLASSIC_OHNE_DATEN):
+            if any(h["code"] == 200 and (h["anzahl"] or 0) > 0 for h in r["haeuser"]):
+                sig.add(f"auktionen:{r['ns']}")
+    return sorted(sig)
+
+
+def summary(rows: list[dict]) -> str:
+    """Eine Zeile nur mit Zahlen fürs Protokoll."""
+    parts = []
+    for r in rows:
+        ok = sum(1 for h in r["haeuser"] if h["code"] == 200 and (h["anzahl"] or 0) > 0)
+        parts.append(f"{r['ns']} {r['index']}/{r['gruppen']}G/{ok}of{len(r['haeuser'])}")
+    return "; ".join(parts)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="MN8b: Blizzard-Auktionsdaten aller Spielversionen messen (nur lesen)")
     ap.add_argument("--regionen", default="eu,us")
@@ -170,25 +220,8 @@ def main(argv=None) -> int:
     if not cid or not sec:
         print("Kein Blizzard-Zugang: zuerst mit blizzard_zugang.sh Client-ID und Geheimnis eintragen.")
         return 3
-
-    def say(line=""):
-        print(bac.redact(line, cid, sec), flush=True)
-
-    say(f"MN8b – Blizzard Game Data API, Messung {time.strftime('%d.%m.%Y %H:%M %Z')}")
-    all_rows, forever = [], []
-    for region in [x.strip() for x in args.regionen.split(",") if x.strip()]:
-        tok, code = bac.token(region, cid, sec)
-        say(f"\n=== Region {region}: Zugangstoken -> {code}")
-        if not tok:
-            continue
-        rows = survey(region, tok, say, sample=args.stichprobe)
-        all_rows += rows
-        forever += [f"{r['ns']}: {', '.join(r['forever'])}" for r in rows if r["forever"]]
-        tok = None
-    for line in table(all_rows):
-        say(line)
-    say("")
-    say("FOREVER gefunden: " + ("; ".join(forever) if forever else "in keinem Namespace (eu, us)"))
+    run(cid, sec, lambda line: print(line, flush=True),
+        regions=tuple(x.strip() for x in args.regionen.split(",") if x.strip()), sample=args.stichprobe)
     return 0
 
 

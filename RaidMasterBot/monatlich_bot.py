@@ -23,7 +23,7 @@ from bank_bot import post_raid_ready
 from dkp_nachricht_bot import find_member_for_char
 from grund import bot_guild, is_creator
 from kern import TZ, log, state
-from markt_bot import blizzard_monthly, post_market_daily, post_market_report
+from markt_bot import blizzard_alle_monthly, blizzard_monthly, post_market_daily, post_market_report
 from ruhmeshalle_bot import hall_channel
 
 bot = grund.bot
@@ -84,6 +84,10 @@ async def monthly_loop():
         await blizzard_monthly()
     except Exception:  # noqa: BLE001
         log.exception("Blizzard-Prüfung (monatlich) fehlgeschlagen")
+    try:
+        await blizzard_alle_monthly()
+    except Exception:  # noqa: BLE001
+        log.exception("Blizzard alle Versionen (monatlich, MN8c) fehlgeschlagen")
     now = datetime.now(ZoneInfo(TZ))
     prev = (now.replace(day=1) - timedelta(days=1))
     key = f"{prev.year}-{prev.month:02d}"

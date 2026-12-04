@@ -81,6 +81,15 @@ class Alle(unittest.TestCase):
         self.assertEqual(next(r for r in rows if r["ns"] == "dynamic-forever-eu")["index"], 403)
         self.assertTrue(any(ln.startswith("dynamic-classic1x-eu | Classic Era") for ln in ba.table(rows)))
 
+    def test_T_MN8c_signale(self):
+        rows = ba.survey("eu", TOK, lambda x: None, sample=1)
+        self.assertEqual(ba.signals(rows), ["auktionen:dynamic-classic1x-eu", "forever:dynamic-classic1x-eu",
+                                            "forever:dynamic-eu"])  # Ersatz-Realm "Forever Horde" in beiden Namespaces
+        leer = [{"ns": "dynamic-classicann-eu", "forever": [], "haeuser": [{"code": 200, "anzahl": 0}]},
+                {"ns": "dynamic-eu", "forever": [], "haeuser": [{"code": 200, "anzahl": 9}]}]
+        self.assertEqual(ba.signals(leer), [])                 # Index (200 mit 0) und Retail lösen nichts aus
+        self.assertIn("dynamic-classic1x-eu 200/3G/", ba.summary(rows))
+
     def test_ohne_zugang_sauberer_abbruch(self):
         orig = bac.credentials
         bac.credentials = lambda *a: (None, None)

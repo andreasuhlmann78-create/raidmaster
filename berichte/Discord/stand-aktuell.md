@@ -1,13 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 04.12.2026 16:45 · Bot 1.5.203 (vom Supervisor angenommen)
+## Stand 04.12.2026 17:50 · Bot 1.5.204 (MN8c, zur Prüfung)
 
 ## Gerade in Arbeit
-- MN8b (Blizzard-Marktdaten alle Versionen): gemessen, Bericht 2026-12-04-1642-mn8b-blizzard-alle-versionen.txt (zur Prüfung).
-  Ergebnis: Retail + Progression liefern Auktionen; Era/HC/SoD/Anniversary nur Index (Häuser 404); Forever nirgends.
-- Offen: Messreihe Last-Modified-Takt läuft auf dem Server (/tmp/lm.py -> /tmp/lm.txt, alle 10 Min. bis ~17:45 UTC)
-  -> Nachtrag-Bericht ...-mn8b-nachtrag.txt schreiben.
-- Zugang Server aus dieser Sitzung: Shell auf dem PC des Nutzers (device_bash), ssh mit Schlüssel aus Documents/RaidMaster-Server.
+- MN8b angenommen (16:50). Nachträge b, c + MN8c (Bot 1.5.204, monatlich blizzard_alle) im Bericht 2026-12-04-1748-mn8b-nachtrag-mn8c.txt.
+- OFFEN Nachtrag (a): Takt-Messreihe liegt auf dem Server /tmp/lm.txt (15:41–17:41 UTC). Abholen, sobald der PC des Nutzers
+  wieder verbunden ist (device_bash, ssh mit Schlüssel aus Documents/RaidMaster-Server), auswerten, Nachtrag-Bericht.
+- MARKT-ALLE: Zahlen geliefert (Bericht 1748); Entscheid Weg liegt bei AHS/RaidMaster/Supervisor.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).

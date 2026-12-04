@@ -1,0 +1,48 @@
+Bericht Discord-Sitzung – MN8b Nachträge (b, c; a offen) und MN8c (monatlicher Lauf) – umgesetzt, zur Prüfung
+Stand 04.12.2026 17:48 (Europe/Zurich). Bezug: ABNAHME MN8b 16:50, AUFTRAG MN8c (Entscheid 16:54 "ja"), HINWEIS MARKT-ALLE (16:57).
+
+(a) TAKT-MESSREIHE – OFFEN
+- Läuft seit 15:41 UTC auf dem Bot-Server (/tmp/lm.py -> /tmp/lm.txt; alle 10 Min., 13 Runden bis ca. 17:41 UTC; Ziele: Retail eu 1084,
+  Waren eu, Progression eu 4440, Retail us 121, Progression us 4372; nur Antwortcode, Anzahl, Last-Modified).
+- Erster Wert 15:41 UTC: Retail eu 15:36:21 · Waren eu 15:36:21 · Progression eu 15:13:18 · Retail us 15:15:01 · Progression us 15:14:37 GMT.
+- Auswertung noch nicht möglich: Diese Sitzung erreicht den Server nur über den PC des Nutzers, der ist gerade nicht verbunden.
+  Die Datei bleibt auf dem Server; Nachtrag folgt, sobald die Verbindung wieder steht. Zusätzlich misst MN8c ab jetzt monatlich Last-Modified mit.
+
+(b) TOC 16001 = WoW Forever (Client 1.60.1; Beleg: curseforge/upload.py "WoW Forever (16001) wird als 1.60.1 markiert",
+    shared/tests/test_goldsentinelgame.py GetBuildInfo '1.60.1' … 16001). Namespace: KEINER. Gemessen 04.12. 15:36–15:38 UTC:
+    dynamic-forever-{eu,us} -> 404; dynamic-classicforever-*, dynamic-classic-forever-*, dynamic-classic1x-forever-*,
+    dynamic-classicfr-* -> 403; in keiner Realm-Liste (alle Namespaces mit 200, eu und us) ein Realm mit "Forever".
+(c) TOC 30405 = Wrath Classic 3.4.5. Heute KEINE Realms in eu/us: Die Progression-Realms (Namespace dynamic-classic) laufen auf
+    Mists of Pandaria Classic 5.5.4 (TOC 50504); Wrath-Classic-Charaktere sind mit ihren Realms zu Cataclysm und weiter gewandert
+    (Quelle warcraft.wiki.gg: World_of_Warcraft:_Wrath_of_the_Lich_King_Classic und Public_client_builds). Die Messung zeigt in
+    dynamic-classic nur EINEN Realm-Satz (eu 25, us 23 Gruppen), keinen zweiten für Wrath. Gleiches gilt für 40402 (Cata Classic).
+    38002 = Titan (Wrath-Variante, Beleg shared/tests/test_goldsentinelgame.py "Titan" 3.8.0/38002). Titan und eine Wrath-3.4.5-Fassung
+    laufen nach öffentlichem Stand in China (Region cn, eigener API-Zugang) – Verdacht, zu messen: mit unserem eu/us-Zugang nicht prüfbar.
+    Zuordnung damit: 120105 -> dynamic (ja) · 50504 -> dynamic-classic (ja) · 40402, 30405 -> heute keine Realms eu/us ·
+    11508/11509 -> dynamic-classic1x (Index ja, Häuser 404) · 20505/20506 -> dynamic-classicann (Index ja, Häuser 404) ·
+    16001 -> keiner · 38002 -> cn (nicht gemessen).
+
+MN8c – MONATLICHER LAUF (Bot 1.5.204)
+- blizzard_alle.py: neue Funktionen run() (ganze Messung, gibt Zeilen geschwärzt aus), signals() und summary().
+- markt_bot.blizzard_alle_monthly(): einmal je Monat (state "blizzard_alle_month"), eu und us, in einem Hintergrund-Thread (Streaming,
+  Speicher schonend). Protokoll jeden Monat EINE Zeile nur mit Zahlen (je Namespace Index-Code / Gruppen / Häuser mit Auktionen).
+  Bericht (Anhang GSBLIZZ2-<Datum>.txt in #bot-befehle) NUR bei neuem Signal: "forever:<namespace>" (Forever in einer Realm-Liste)
+  oder "auktionen:<namespace>" (ein Era/HC/SoD/Anniversary-Haus liefert mindestens 1 Auktion; 200 mit 0 = nur Index, zählt nicht).
+  Signal wird erst nach erfolgreichem Senden gemerkt (ohne Kanal: nächster Monat erneut). Verschwundene Signale werden vergessen,
+  ein Wiederkommen meldet erneut. Client-ID/Geheimnis werden geschwärzt (Test prüft es).
+- markt_bericht_holen.py: GSBLIZZ2-<Datum>.txt -> testberichte/markt/blizzard-alle-<Datum>.txt (Workflow markt-bericht).
+- monatlich_bot.monthly_loop ruft blizzard_alle_monthly nach blizzard_monthly auf (eigener try/except).
+- Erster Lauf: im Dezember nach dem Update (Monat noch nicht gelaufen). Stand heute ohne Signal -> nur Protokollzeile.
+- Tests: tests/test_market.py BotAblauf.test_T_MN8c_monatlich_nur_neues_signal (Index zählt nicht, gleicher Monat nichts, ohne Kanal
+  nicht verloren, Bericht genau 1x, Geheimnis nie im Text), tests/test_blizzard_alle.py test_T_MN8c_signale, GSBLIZZ2-Ziel in
+  test_market. Regression T-MN8c in test_tu_umfassend. Bot-Tests 553 OK, Regressionen 97/97, Befehlsliste unverändert.
+
+BEITRAG ZU MARKT-ALLE (Hinweis 16:57; Entscheid 17:40 "ohne Bot/Uploader" beachtet – Entscheid liegt bei AHS/RaidMaster/Supervisor)
+- Zahlen für die Planung (gemessen 04.12.): Retail eu 93 + us 84 Realm-Gruppen, je Gruppe bis 17 MB Rohdaten (97'000 Auktionen);
+  Waren je Region 15–17 MB (160–180'000 Auktionen); Progression eu 25 + us 23 Gruppen, 5–2'500 Auktionen (bis 0,25 MB). Abruf 0,1–1,7 s.
+- Folgerung: Rohdaten sind für Addon/Uploader viel zu gross; nötig ist eine Verdichtung je Item (z. B. Mindestpreis, Median, Menge)
+  je Realm-Gruppe bzw. Region. Holen kann der Bot-Server mit unserem Zugang (Streaming, Takt stündlich – genaue Zahl nach (a)).
+- Offen und NICHT geprüft: Bedingungen der Blizzard-Entwickler-API für Weitergabe an Dritte (W4) – Verdacht, zu prüfen, bevor etwas
+  mit dem Addon ausgeliefert wird.
+
+Umgesetzt, zur Prüfung.

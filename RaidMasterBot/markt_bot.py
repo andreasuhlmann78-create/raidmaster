@@ -17,6 +17,7 @@ from zoneinfo import ZoneInfo
 import discord
 from discord import app_commands
 
+import blizzard_alle
 import blizzard_api_check
 import grund
 import market
@@ -190,6 +191,48 @@ async def blizzard_monthly(now: datetime | None = None) -> str | None:
                   "Repo übernommen (testberichte/markt/).",
                   file=discord.File(io.BytesIO(text.encode("utf-8")), filename=name), allowed_mentions=NO_PING)
     state.data["blizzard_fp"] = fp
+    state.save()
+    return name
+
+
+async def blizzard_alle_monthly(now: datetime | None = None) -> str | None:
+    """MN8c (Entscheid des Nutzers 04.12.2026 16:54): blizzard_alle.py einmal im Monat (eu, us, alle Spielversionen).
+    Protokoll: eine Zeile nur mit Zahlen. Bericht (Anhang GSBLIZZ2-<Datum>.txt im Bot-Kanal, der Workflow markt-bericht
+    übernimmt ihn nach testberichte/markt/blizzard-alle-<Datum>.txt) nur bei NEUEM Signal: "Forever" in einer Realm-Liste
+    oder ein Era/HC/SoD/Anniversary-Haus liefert Auktionen. Gemeldete Signale erst nach erfolgreichem Senden merken."""
+    now = now or datetime.now(ZoneInfo(TZ))
+    mk = market.month_key(now)
+    if state.data.get("blizzard_alle_month") == mk:
+        return None
+    cid, sec = cfg.get("blizzard_client_id"), cfg.get("blizzard_client_secret")
+    if not cid or not sec:
+        return None
+    lines: list[str] = []
+    rows = await asyncio.to_thread(blizzard_alle.run, cid, sec, lines.append)
+    state.data["blizzard_alle_month"] = mk
+    if not rows:
+        state.save()
+        log.warning("Blizzard alle Versionen (monatlich): kein Ergebnis (Zugang prüfen)")
+        return None
+    log.info("Blizzard alle Versionen (monatlich): %s", blizzard_alle.summary(rows))
+    sig = blizzard_alle.signals(rows)
+    known = set(state.data.get("blizzard_alle_sig") or [])
+    new = [x for x in sig if x not in known]
+    if not new:
+        state.data["blizzard_alle_sig"] = sig          # verschwundene Signale vergessen, damit ein Wiederkommen meldet
+        state.save()
+        return None
+    ch = await channel_by_id(cfg.get("botcmd_channel_id") or cfg.get("officer_channel_id"))
+    if ch is None:
+        state.save()
+        log.warning("Blizzard alle Versionen (monatlich): neues Signal %s, aber kein Bot-Kanal – wird erneut gemeldet", new)
+        return None
+    name = f"GSBLIZZ2-{now.strftime('%Y-%m-%d')}.txt"
+    text = blizzard_api_check.redact("\n".join(lines), cid, sec)
+    await ch.send("🔎 Blizzard-Schnittstelle (MN8c): " + ", ".join(new) + " – neu verfügbar. Bericht wird ins Repo übernommen "
+                  "(testberichte/markt/).", file=discord.File(io.BytesIO(text.encode("utf-8")), filename=name),
+                  allowed_mentions=NO_PING)
+    state.data["blizzard_alle_sig"] = sig
     state.save()
     return name
 

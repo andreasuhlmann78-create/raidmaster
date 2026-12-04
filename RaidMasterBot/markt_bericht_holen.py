@@ -2,7 +2,8 @@
 """MN7: Wochenberichte der Marktdaten-Sammelstelle ins Repo holen (GitHub-Workflow markt-bericht.yml, ab Bot 1.5.131).
 
 Der Bot legt montags den Bericht als Anhang GSMARKTW1-<JJJJ>-W<KW>.md in den Bot-Kanal (#bot-befehle), bei einer
-Änderung der Blizzard-Realm-Listen (MN8 monatlich) zusätzlich GSBLIZZ1-<JJJJ-MM-TT>.txt. Dieses Skript liest die
+Änderung der Blizzard-Realm-Listen (MN8 monatlich) zusätzlich GSBLIZZ1-<JJJJ-MM-TT>.txt, bei neuem Signal der
+Messung aller Spielversionen (MN8c) GSBLIZZ2-<JJJJ-MM-TT>.txt (-> testberichte/markt/blizzard-alle-<Datum>.txt). Dieses Skript liest die
 Zwischenberichte (/marktdaten bericht:True) heissen GSMARKTW1-<JJJJ>-W<KW>-zwischen-<MMTT-HHMM>.md und
 landen unter eigenem Namen. Das Skript liest die letzten Nachrichten des Kanals (nur Nachrichten des Bots selbst), lädt diese Anhänge und speichert sie unter
 testberichte/markt/<JJJJ>-W<KW>.md bzw. testberichte/markt/blizzard-<JJJJ-MM-TT>.txt. Keine Namen (die Berichte
@@ -22,7 +23,8 @@ OUT = ROOT / "testberichte" / "markt"
 API = "https://discord.com/api/v10"
 CHANNELS = [c.strip() for c in os.environ.get("MARKT_KANAELE", "bot-befehle").split(",") if c.strip()]
 DAY = re.compile(r"^GSMARKTT1-(\d{4}-\d{2}-\d{2})\.json$")       # D-KERN1: Tages-Zusammenfassung
-NAMES = (re.compile(r"^GSMARKTW1-(\d{4}-W\d{2}(?:-zwischen-\d{4}-\d{4})?)\.md$"), re.compile(r"^GSBLIZZ1-(\d{4}-\d{2}-\d{2})\.txt$"))
+NAMES = (re.compile(r"^GSMARKTW1-(\d{4}-W\d{2}(?:-zwischen-\d{4}-\d{4})?)\.md$"), re.compile(r"^GSBLIZZ1-(\d{4}-\d{2}-\d{2})\.txt$"),
+         re.compile(r"^GSBLIZZ2-(\d{4}-\d{2}-\d{2})\.txt$"))                                    # MN8c
 MAX = 1024 * 1024
 HISTORY = 300
 
@@ -37,6 +39,9 @@ def target(filename: str):
     m = NAMES[1].match(filename or "")
     if m:
         return OUT / f"blizzard-{m.group(1)}.txt"
+    m = NAMES[2].match(filename or "")
+    if m:
+        return OUT / f"blizzard-alle-{m.group(1)}.txt"
     return None
 
 
