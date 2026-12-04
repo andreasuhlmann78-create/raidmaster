@@ -1,10 +1,10 @@
-# Stand 04.12.2026 22:44 · Version 0.65.561 veröffentlicht (GEHIRN-PLUS Stufe 1 + 30T, zur Prüfung); 558–560 abgenommen · DAUERLAUF 24/7
+# Stand 04.12.2026 23:27 · Version 0.65.562 veröffentlicht (ANN-DURCH1, zur Prüfung); 558–560 abgenommen, 561 zur Prüfung · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- ANN-DURCH1 (MITTEL): Blizzard-AH scheint in Anniversary durch das AHS-Fenster – Ursache im Nachbau (SIM_LEGACY) messen, SA3 erweitern.
+- 0.65.563 AHS-WA-AHLEDGER (gebaut /tmp/claude-0/ahs563: Watcher.lua/UI_Watcher.lua/Fremd:OurMarket, Test s505 im Scratchpad) – Tests, FULL.
 
 ## Nächste Schritte (Reihenfolge DAUERLAUF, Stand 20:12)
-2. ANN-DURCH1. Danach AHS-WA-AHLEDGER (Freigabe Watcher.lua/UI_Watcher.lua nur dafür).
+2. 563 AHS-WA-AHLEDGER testen/veröffentlichen (Freigabe Watcher.lua/UI_Watcher.lua nur dafür).
 3. Plan AHS-DATEN-NUTZEN + GEHIRN-30T (Entwurf /tmp/claude-0/rel/plan_daten_nutzen.txt, Zahlen aus pc0612 mit daten_zaehlen.lua) ablegen.
 4. MARKT-ALLE (nach RaidMaster-Plan/Kennung), W4 vorbereiten, NIEDRIG + Vollscan-Ruckeln T458/T459.
 

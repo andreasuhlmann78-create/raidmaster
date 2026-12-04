@@ -1,0 +1,27 @@
+AHSentinel 0.65.562 – ANN-DURCH1 (MITTEL, Befund Supervisor 04.12. 21:30, Bild des Nutzers 21:27 Anniversary): Blizzard-AH scheint durch – umgesetzt, zur Prüfung
+Zeit 23:27 (Europe/Zurich, 04.12.). Dauerlauf 24/7.
+Projekt-Sitzung AHSentinel
+
+1. URSACHE
+  Belegt im Code: UI:AHOverlayRaise rechnet die Stufe der deckenden Abdeckung NUR EINMAL beim Einrichten (Kommentar AHS-CF1-UI a, 24.11.: "nachträgliches
+  Umstufen wird nicht gemacht", weil unsere Kinder ihre Stufe beim Anlegen erben). Ein Rahmen des Auktionshauses, der danach entsteht oder höher gestuft
+  wird, liegt zwischen der deckenden Fläche und unseren halbdurchsichtigen Flächen -> blass sichtbar (gleiches Bild wie 24.11.).
+  VERDACHT, ZU MESSEN (Nachbau hat kein altes AuctionFrame, nur AuctionHouseFrame): welcher Rahmen im Anniversary-AuctionFrame es ist und wann er
+  hochgestuft wird. Die neue Protokollzeile AH-DURCH nennt im Spiel Name und Stufe (unter "Wichtige Zeilen", auch nach 200 anderen Einträgen).
+2. UMSETZUNG (UI_Main.lua, AutoTest.lua, Diag.lua; SN-Dateien unverändert)
+  - UI:AHOverlayLift(why): misst UI:AHBleed (sichtbare fremde Rahmen auf/über der Abdeckung); falls welche: hebt die GANZE Abdeckung samt allen eigenen
+    Kindern um denselben Abstand (ShiftTree, Reihenfolge innen bleibt) auf höchste fremde Stufe + 25, höchstens 9000; Protokoll AH-DURCH.
+    Aufgerufen beim Einblenden (sofort und 0,5 s danach) und bei jedem Reiterwechsel (UI:SelectTab), nur bei offener Abdeckung.
+  - AutoTest SA3: zusätzlich "fremde Rahmen über der Abdeckung" (Name, Stufe) – FEHLER, wenn > 0 (Auftrag: SA3 erweitern).
+  - Diag: AH-DURCH in KEEP_KINDS; KEEP_ORDER jetzt auch MESSEN, PARAM, PRUEFSTEIN, AH-DURCH (vorher fehlten diese in der Ausgabe der wichtigen Zeilen,
+    obwohl sie getrennt gespeichert wurden – beim Bau gefunden).
+3. TESTS (Prüfungszahlen mit UI_REAL)
+  s504_ah_durch (11): vorher 0 fremde Rahmen; Nachbau: Blizzard-Rahmen nachträglich über der Abdeckung -> 1; nach Reiterwechsel 0, Abdeckung ≥ fremd + 25,
+    alle eigenen Rahmen mit gleichem Abstand zur Abdeckung (Reihenfolge), Protokoll AH-DURCH mit Name, Text der wichtigen Zeilen, Gegenprobe erneut
+    hochgestuft -> gefunden. 12 Sprachen PASS; Gegenprobe 0.65.561 FAIL.
+  23 Szenarien zu Reitern/Abdeckung/Layout/AutoTest/Diag (deDE): PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 763 bestanden, 0 fehlgeschlagen (Gesamt 2200 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: "## AHSentinel-0.65.562.zip: OK" (OK 56 / FEHLER 0)
+4. IM SPIEL: Anniversary, AH öffnen, AHSentinel-Reiter Kaufen/Einkauf – nichts Blasses mehr; /ahs diag: Zeile AH-DURCH (falls angehoben) nennt den Rahmen.
+md5 Zip: ba04c56252c1c37d9f1b179059e55946
+NÄCHSTE: AHS-WA-AHLEDGER (Freigabe Watcher.lua/UI_Watcher.lua nur dafür), Plan AHS-DATEN-NUTZEN, MARKT-ALLE, W4, s448 (NIEDRIG).
