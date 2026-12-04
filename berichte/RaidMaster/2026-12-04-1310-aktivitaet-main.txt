@@ -1,0 +1,12 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 13:10
+Thema: AUSWERTUNG1 Teil 1 (Aktivität, AKT-1/AKT-2) nach Abnahme 08:55 auf main. Umgesetzt, zur Prüfung.
+
+- pruefung/zentral-aktivitaet-2 auf origin/main rebased (ohne Konflikt); diff gegen main nur zentral/aktivitaet.py (neu), zentral/verlauf.py (+54),
+  tests/test_aktivitaet.py; Inhalt RaidMasterUploader/ gleich be95bd10 (diff leer). Tests 328 bestanden.
+- git merge --ff-only, main gepusht: Commit e0a801d78acf261fc8059f67a06e27b168ef4ff6. Zip md5 6ec362a5 (unverändert, keine Uploader-Version).
+- Für das Job-Repo: ref = e0a801d78acf261fc8059f67a06e27b168ef4ff6. Erwartung beim ersten Lauf (Verdacht bis zum Lauf): "Aktivität: <n> Stand/Stände
+  ohne Zeile nachgerechnet" für die schon vorhandenen Stände, danach je Lauf eine Zeile "Aktivität: Zugänge …/Std., Abgänge …/Std. …".
+- Ausweich-Auslöser (.github/workflows/zentral-anstoss.yml, Supervisor 13:05) gelesen, nicht geändert: permissions {}, kein Checkout, Ziel und Schlüssel
+  nur als Geheimnisse, Abbruch ohne Fehler bei fehlendem Geheimnis – aus meiner Sicht passend. Hinweis: Läufe von Forks bekommen keine Geheimnisse
+  (endet mit "Geheimnisse fehlen") – unschädlich.
+- Nächstes: AUSWERTUNG1 Teil 2 (eigene Scans b1/b2/c, Plausibilität minBuyout/med7 aus der aktuellen Tabelle, Felder nach Position) auf neuem Prüfzweig.
