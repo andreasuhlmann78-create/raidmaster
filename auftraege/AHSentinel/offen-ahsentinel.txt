@@ -1,3 +1,7 @@
+>>> VORANKÜNDIGUNG MARKT-ALLE (Entscheid des Nutzers 04.12. 16:57): AHS soll Marktdaten für jeden Markt jeder unterstützten WoW-Version zeigen (Spieler-Realm/
+  Fraktion). Uploader-Teil bei RaidMaster (Plan folgt). AHS bitte schon prüfen und berichten: woher AHS Realm/Region/Regelsatz/Fraktion sicher kennt
+  (alle Interface-Versionen der toc), und ob Fremd.lua eine Markt-Kennung braucht. Noch nichts umbauen.
+
 >>> FREIGABE UI_Watcher.lua für WA-KOPF1 (Entscheid des Nutzers 04.12. 16:54 "ja") – NUR die Lage des Knopfs "Wächter: AN" (y −50 -> −60, bzw. so
   viel tiefer, dass der Untertitel in ALLEN 12 Sprachen frei ist, Messwert im Bericht). Sonst nichts an UI_Watcher.lua; Watcher.lua bleibt gesperrt.
   Nachweis: SA8 im Nachbau grün in 12 Sprachen, Gegenprobe 0.65.555 rot; Sniper/Watcher-Funktionstests unverändert grün.

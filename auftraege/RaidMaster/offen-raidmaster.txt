@@ -1,3 +1,11 @@
+>>> AUFTRAG MARKT-ALLE (HOCH, Entscheid des Nutzers 04.12. 16:57): Marktdaten für ALLE Märkte aller WoW-Versionen, die AHS abdeckt, für jeden Spieler.
+  Quellen (gemessen): AHledger = nur WoW Forever, 40 Märkte (normal/pvp/rp/rppvp × Allianz/Horde × us/eu/cn/kr/tw, z. B. forever.normal.alliance.us;
+  einige ohne Scans -> null). Blizzard-API = Retail (Realm + Waren) und Progression (Cata/MoP) – Discord MN8b. Era/HC/SoD/Anniversary: keine Quelle
+  ausser eigenen Scans. Bitte Plan + Umsetzung (Uploader): der Uploader erkennt Realm/Region/Regelsatz/Fraktion des Spielers (aus den Addon-Daten)
+  und holt GENAU dessen Markt (AHledger je Markt wie bisher: ≤ 1/Std. je Markt, If-None-Match, Retry-After, User-Agent, Nennung, Alter im Spiel);
+  Retail/Progression aus der Blizzard-API (Weg mit Discord abstimmen, Zugang nicht im Uploader verteilen). Datei für AHS mit Markt-Kennung.
+  Zuerst Bericht mit Plan, Messwerten (Grösse je Markt, Dauer) und offenen Fragen; dann umsetzen. AHS-Teil kommt als eigener Auftrag.
+
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
 
