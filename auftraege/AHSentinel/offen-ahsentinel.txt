@@ -10296,6 +10296,10 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Test mit Nachbau (Käufe zu zwei Preisen) + Gegenprobe 0.65.547.
   HINWEIS VK-TEXT1 (NIEDRIG): Zeile unter "Dauer" abgeschnitten ("2 Stunden: du spielst voraussichtlich noch 9 Std. – Einzahlung…") – Breite messen,
   Tooltip mit vollem Text oder kürzen.
+  Pos. 7 (08:24, Wächter, Bild): Untertitel "Sucht nebenbei Handwerkswaren deutlich unter dem Marktwert – egal, was du gerade snipst. Funde sind
+  Tipps: Rechtsklick = in den Sniper übernehmen." sichtbar, Wächter AN, 5 Funde (39–58 %), "prüft" – OK. BEFUND WA-KOPF1 (NIEDRIG, braucht
+  SN-Freigabe UI_Watcher.lua): die 3. Zeile "übernehmen." wird unten vom Knopf "Wächter: AN" angeschnitten (Unterlängen verdeckt). Nicht ändern ohne
+  Freigabe – Vorschlag im Bericht (Text kürzen auf 2 Zeilen oder Knopf um 6 px tiefer), Nutzer entscheidet.
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
