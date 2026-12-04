@@ -114,16 +114,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 563, Knoten 949, zusammenhängende Teile 18
+- Wegstücke 678, Knoten 1032, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 606 Knoten, Bereich 3–61 / 32–93
-  - Teil 2: 204 Knoten, Bereich 32–56 / 7–41
-  - Teil 3: 42 Knoten, Bereich 56–68 / 23–45
-  - Teil 4: 23 Knoten, Bereich 58–62 / 49–55
-  - Teil 5: 16 Knoten, Bereich 19–27 / 72–77
-  - Teil 6: 15 Knoten, Bereich 52–54 / 19–26
-  - Teil 7: 7 Knoten, Bereich 34–36 / 57–61
-  - Teil 8: 7 Knoten, Bereich 32–34 / 72–74
+  - Teil 1: 902 Knoten, Bereich 3–61 / 7–93
+  - Teil 2: 42 Knoten, Bereich 56–68 / 23–45
+  - Teil 3: 23 Knoten, Bereich 58–62 / 49–55
+  - Teil 4: 16 Knoten, Bereich 19–27 / 72–77
+  - Teil 5: 7 Knoten, Bereich 34–36 / 57–61
+  - Teil 6: 7 Knoten, Bereich 32–34 / 72–74
+  - Teil 7: 6 Knoten, Bereich 61–63 / 58–59
+  - Teil 8: 4 Knoten, Bereich 21–22 / 79–80
 
 ## Tirisfal (1420)
 
@@ -245,7 +245,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2773, Knoten 1147, zusammenhängende Teile 1
+- Wegstücke 2780, Knoten 1147, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -388,7 +388,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1102, Knoten 806, zusammenhängende Teile 7
+- Wegstücke 1103, Knoten 806, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 757 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -1131,3 +1131,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 8021 | 1444 | 75.7,44.3 -> 75.6,44.3 | 0.1 % | klein |
 | 11752 | 1444 | kein Ort im Datenpaket -> 74.9,44.0 | - | fehlt im Datenpaket |
 | 12919 | 1445 | 58.6,60.1 -> 58.5,60.0 | 0.1 % | klein |
+| 2817 | 1418 | 42.4,52.9 -> 42.4,52.6 | 0.3 % | klein |
