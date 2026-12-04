@@ -1418,6 +1418,11 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> ZEITPLAN Job-Repo – Supervisor 04.12. 11:40: auch mit GitHub Pro (aktiv 10:04, Web-Commit des Kontoinhabers c7478ff 10:06) um 10:17 und 11:17
+  KEIN geplanter Lauf (runs?event=schedule = 0). Im öffentlichen raidmaster laufen geplante Workflows einwandfrei (624, zuletzt 09:23 UTC).
+  Lauf von Hand 11:24: "Ergebnis ok; Items 6995; Weg system", "Verlauf: Stand 10:19 UTC gesichert … Stände 11, ausgefallene Stunden 10" (2 Stunden
+  verloren, weil kein Uploader seit 09:21 geholt hat). Nächste Schritte: GitHub-Support (Text beim Nutzer) und Ausweich-Auslöser (Entscheid Nutzer).
+
 >>> ABNAHME AUSWERTUNG1 Teil 1 (pruefung/zentral-aktivitaet-2, be95bd10) – Supervisor 04.12. 08:55: ANGENOMMEN. diff 81afaf6b..be95bd10 in
   RaidMasterUploader/: nur zentral/aktivitaet.py (neu), zentral/verlauf.py (+54), tests/test_aktivitaet.py; Zip unverändert. Tests 328 / 0.
   AKT-1: _aktivitaet in try/except, aktivitaet.json bleibt bei Fehler unverändert, Stand wird trotzdem geschrieben – gelesen, richtig.
