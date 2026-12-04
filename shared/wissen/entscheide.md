@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 04.12.2026
+- 19:31 "Ich will jeden Nutzen aus den Daten ziehen" -> Auftrag AHS-DATEN-NUTZEN (Plan: Nutzen je Feld/Quelle, Rangliste, dann bauen).
 - 19:31 MARKT-ALLE (e): AHledger darf angezeigt werden, auch als einzige Quelle (immer mit Quelle + Alter, nie als eigener Scan). SNIPER: nie mit AHledger-Werten. WÄCHTER: auf UNSEREM Markt (forever.pvp.horde.eu) darf AHledger als Vergleichswert dienen (Funde bleiben Tipps); auf anderen Märkten nicht. Freigabe Watcher.lua/UI_Watcher.lua NUR dafür.
 - 19:28 MARKT-ALLE (a): Verlauf NUR für unseren Markt (forever.pvp.horde.eu) wie bisher; alle anderen Märkte nur neueste Tabelle.
 - 19:21 AHS arbeitet über den internen Wecker; zusätzlich ein Sicherheits-Wecker (send_later stündlich), der nur eingreift, wenn die Sitzung schläft.

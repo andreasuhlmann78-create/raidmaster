@@ -1,3 +1,16 @@
+>>> AUFTRAG AHS-DATEN-NUTZEN (HOCH, Plan zuerst – Entscheid des Nutzers 04.12. 19:31 "jeden Nutzen aus den Daten ziehen"): Heute nutzt AHS von den
+  AHledger-Feldern fast nur minBuyout/Median/Ø7 (med30/tief30/hoch30/absatzTag kommen ausser in Fremd.lua nur 4× vor). Bitte Plan mit Nutzen je Feld
+  und je Quelle, belegt mit Zahlen aus echten Daten (eigene Scans, Ledger, Fremd-Tabelle), Psychologie-Regeln (psychologie.md) und markt-strategie.md:
+  - AHledger (je Item, legal, enthält schon 30 Tage Rückblick): Trend Ø7 gegen Ø30 (steigt/fällt), Lage im Band tief30–hoch30 ("billig/teuer gegenüber
+    30 Tagen"), Absatz/Tag -> Verkaufsdauer-Schätzung je Menge, Lager-Empfehlung (wie viel lohnt), Flip-Kandidaten (aktueller Preis < tief30 + Absatz hoch),
+    Einstellpreis-Vorschlag, Warnung bei Ausreissern (minBuyout weit unter tief30 = Fehler/Falle?), "Heute tun"-Rangfolge, Rezept-/Herstell-Gewinn.
+  - Eigene Scans (gehören uns): Tages-/Wochengang (M-Woche), Absatz aus Vollscan-Paaren, Konkurrenz (wie oft unterboten), eigene Verkaufsdauer (SellSpeed).
+  - Eigene Buchhaltung: tatsächliche Rendite je Weg/Item -> Empfehlungen gewichten.
+  - Blizzard (Retail/MoP, später W4): gleiche Auswertungen wo Felder fehlen (nur aktuelle Angebote).
+  Je Idee: Nutzen für den Spieler (Gold/Std.), Datengrundlage, Risiko (falsche Empfehlung), Aufwand, Anzeige-Ort. Rangliste. Sniper bleibt ohne AHledger;
+  Wächter nur unser Markt (Entscheid 19:31). Nichts aus dem privaten Verlauf (Zweig verlauf) ins Addon. Danach baut AHS in Rangfolge.
+  Reihenfolge DAUERLAUF: Plan nach Punkt 1 (Messbefehl) – Plan ist schnell; Bau nach AHS-WA-AHLEDGER.
+
 >>> AUFTRAG AHS-WA-AHLEDGER (MITTEL, Entscheid des Nutzers 04.12. 19:31) + FREIGABE Watcher.lua/UI_Watcher.lua NUR dafür:
   Wächter darf auf UNSEREM Markt (forever.pvp.horde.eu, Fremd.lua bzw. AHledgerAPI mit passendem Markt) AHledger als Vergleichswert nehmen, wenn kein
   eigener Marktwert da ist oder der eigene zu alt ist (Grenze im Bericht begründen). Fund-Zeile/Tooltip nennt dann "Vergleich: AHledger Ø7/Median, Stand
