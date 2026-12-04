@@ -1,0 +1,36 @@
+AHSentinel 0.65.552 – Spieltest 04.12., MITTEL: AHS-TT-LABEL1 + AHS-MV-KOPF1, Messung MV-GEIST1 – umgesetzt, zur Prüfung
+Zeit 12:38 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. TT-LABEL1 (Tooltip.lua, Fremd.lua, Locales; keine Rechnung geändert):
+  - Zeile der eigenen Scan-Zahl (cur = A:GetCurrent = günstigstes Angebot im Scan): "Günstigstes Angebot (Scan vor N)" statt "Marktwert (Scan vor N)".
+    Ausnahme "Marktwert (letztes Angebot vor N)" (Preis nicht im letzten Scan) bleibt wie angewiesen. Alter Schlüssel entfernt.
+  - AHledger-Zeile (F:AddTooltipLines): Zahl = minBuyout -> "AHledger (günstigstes)"; minBuyout unplausibel (> PLAUSI_MB × Ø7) -> "AHledger" + "Ø7 X"
+    (wie bisher); NEU ohne minBuyout -> "AHledger" + "Ø7 X" bzw. "Median X" (vorher stand dort die Zahl ohne Namen).
+  - Gemischter Marktwert-Zeile ("Marktwert (gemischt …)") und Rechnungszeile darunter unverändert – jetzt findet der Spieler 2s49/2s79 in der Rechnung
+    und 3s20/1s99 als "günstigste Angebote".
+  - 3 neue Schlüssel in 10 Locale-Dateien (+ esMX). Breite (Tooltip wächst mit, Messwert): längste frFR "Offre la plus basse (scan il y a 1 min)" 254 px,
+    deDE 240 px; "AHledger (günstigstes)" deDE/frFR 143 px.
+  - TestRoutine nachgezogen: T273 (7038), T287 (9871), Prüfliste 16698, T939 (21775), T970 (22578) – Schlüssel "Günstigstes Angebot (Scan vor %s)",
+    Beschreibungen von T273/T287/T939/T970 angepasst.
+2. MV-KOPF1 (UI_MarketView.lua, BuildMarketView): Ursache belegt – "Stand hh:mm" (R6b, UI:TabTitle) sitzt hinter der Zier-Linie = Titel + 10 + 40 + 6 =
+  Titel + 56 px; die Kopfzeile p.lage begann bei Titel + 60 px -> dieselbe Fläche. Jetzt: Zier-Linie im Markt-Reiter aus, "Stand" direkt hinter
+  dem Titel (+10 px), Kopfzeile am rechten Rand von "Stand" (+14 px, wandert mit dem Text). Gilt für alle Ansichten (ein Kopf, auch "Mein Lager").
+  Gemessen (Textbreiten, 12 Sprachen): Kopfzeile 401–439 px breit; längste erste Zeile "Marktrichtung je Stufe: noch zu wenig Daten (0 von 5 Tagen)"
+  passt in allen 12 Sprachen. Die zweite Zeile verteilt ihre Teile wie bisher selbst (T750, Rest im Tooltip).
+3. MV-GEIST1 (Verdacht, gemessen im Nachbau UI_REAL, 12 Sprachen): sichtbare, beschriebene Texte des Markt-Reiters ("Mein Lager", nach Refresh):
+  22 – alle gehören zur aktiven Ansicht (Namensliste mit GEIST_LIST=1, deDE geprüft), keine Zeile einer anderen Ansicht sichtbar; Überlagerung bei Texten mit fester
+  Breite: 0. Kein Befund im Nachbau. Texte ohne feste Breite (15) misst der Nachbau mit Breite 0 – deren Lage nur über die Anker (wie Punkt 2) prüfbar.
+  Bitte bei Gelegenheit ein Bild mit /fstack über dem blassen Text (Name des Rahmens), dann kann ich die Quelle genau finden.
+4. TESTS
+  s492_spieltest_tt_label (neu, 10 Prüfungen, 12 Sprachen): a) eigene Zeile "Günstigstes Angebot (Scan vor 1 Min.)" = 3s20, keine "Marktwert (Scan vor";
+  b) "AHledger (günstigstes)" = 1s99; c) unplausibel 914c/Ø7 37c -> "AHledger" + "Ø7"; d) ohne Angebot "Ø7 2s79", nur Median "Median 2s60"; e) Mischwert
+  wird berechnet. 12/12 PASS. Gegenprobe 0.65.551: FAIL 5.
+  s493_spieltest_mv_kopf (neu, 14 Prüfungen, 12 Sprachen): Ankerkette Titel -> Stand (+10) -> Kopfzeile (+14); "Stand" endet vor der Kopfzeile in
+  "Heute" und "Mein Lager"; erste Kopfzeile passt; MV-GEIST1 0 Überlagerungen. 12/12 PASS. Gegenprobe 0.65.551: FAIL 3 (Anker +60 / +6, Abbruch).
+  Angepasst (gewollte Änderung): s59_tooltip_variant_a V5, s401 (AHledger-Zeile), Tooltip-Test Z. 146. 53 Szenarien mit Tooltip/Markt-Reiter/AHledger
+  (grep, UI_REAL) auf 552 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 747 BESTANDEN / 1 FEHLGESCHLAGEN (gesamt 2292 s · funktion 431 s (2 Arbeiter) · zeit 1857 s (allein) · Einheiten ohne Ausgabe 0). Rot: s401_fremd_ahledger@enUS – mein angepasster Test verglich den deutschen Text "AHledger (günstigstes)" fest; jetzt über L[] (nur Test, Addon unverändert). s401 danach deDE/enUS/frFR/zhCN PASS.
+
+md5 Zip: d00fb392872062160cd295435b242940 (114 Dateien), addon_check: OK
+NÄCHSTE (NIEDRIG): ML-TIP1, TT-DOPPEL1, MV-RENDITE1, MV-LEER1, BK-ZAHL1, VK-TEXT1.

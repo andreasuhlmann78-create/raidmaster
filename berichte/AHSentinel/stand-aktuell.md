@@ -1,17 +1,16 @@
-# Stand 04.12.2026 11:53 · Version 0.65.551 veröffentlicht (AHS-CREDITS1, zur Prüfung); 549 und 550 zur Prüfung; 548 abgenommen
+# Stand 04.12.2026 12:38 · Version 0.65.552 veröffentlicht (TT-LABEL1 + MV-KOPF1, zur Prüfung); 549/550 abgenommen; 551 zur Prüfung
 
 ## Gerade in Arbeit
-- 0.65.552: TT-LABEL1 (Tooltip "Günstigstes Angebot (Scan vor N)", "AHledger (günstigstes)" / Ø7 / Median) + MV-KOPF1 ("Stand" hinter dem Titel,
-  Kopfzeile dahinter) + Messung MV-GEIST1. Kopie /tmp/claude-0/ahs552 gebaut; Tests s492/s493 und patch_tests552.py im Scratchpad, noch nicht gelaufen.
+- 0.65.553 (NIEDRIG): ML-TIP1 (UI:Table t.hoverRow, Tooltip nach Render neu), TT-DOPPEL1 (Tooltip vendorShown), MV-LEER1 (ClearDetail ohne Balken,
+  Hinweis), VK-TEXT1 (p:SetDurWhy mit Kürzung + Tooltip). Kopie /tmp/claude-0/ahs553 gebaut; Test s494 + patch_tests553.py im Scratchpad.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.552 testen (12 Sprachen, Gegenprobe 551, betroffene Szenarien + TestRoutine T273/T287/T939/T970 schon angepasst, FULL), veröffentlichen.
-2. NIEDRIG: ML-TIP1, TT-DOPPEL1, MV-RENDITE1, MV-LEER1, BK-ZAHL1, VK-TEXT1.
+1. 0.65.553 testen (12 Sprachen, Gegenprobe 552, betroffene Szenarien, FULL), veröffentlichen.
+2. 0.65.554: MV-RENDITE1 (Satz "Gewinn X aus Y Einsatz (Verkauf ca. N Tage)", Spalte "Zahl" benennen), BK-ZAHL1 (Rendite 26 %/+25 %, Eingesetzt mit/ohne Gebühren).
 3. Vollscan-Speicher/Zeiten (LECK1 b) aus dem nächsten Upload im Bericht nennen.
 
 ## Offen beim Nutzer
 - Freigabe UI_Watcher.lua (WA-KOPF1), B2.
-- Frage im Bericht 550: CostPerPiece wirkt auch in Activity.lua/Learn.lua (Einstand zuerst) – gewünscht?
 
 ## Entscheide des Nutzers seit letztem Stand
 - keine neuen (09:42 und 09:56 schon im letzten Stand).
