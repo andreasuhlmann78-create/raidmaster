@@ -1418,6 +1418,18 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> ZEITPLÄNE GITHUB – Supervisor 04.12. 14:45: Weder Job-Repo (cron "16", vom Kontoinhaber geändert 13:07) noch raidmaster "Zentral anstossen" (14:17)
+  liefen geplant. NEU: auch die seit Wochen laufenden geplanten Workflows im ÖFFENTLICHEN raidmaster (Testberichte "17,47", Marktbericht, Discord-Prüfung)
+  haben seit 04.12. 08:23 UTC KEINEN geplanten Lauf mehr erzeugt -> Ursache bei GitHub (Scheduler) bzw. Konto, nicht in unseren Dateien
+  (Web-Berichte: GitHub-Scheduler fällt zeitweise aus, workflow_dispatch geht). Support-Ticket abgeschickt 14:44 (beide Repos beschrieben).
+  Überbrückung: Supervisor startet den Job von Hand in jeder Runde; Uploader holen selbst. Hinweis an alle Sessions: Testberichte/Marktbericht laufen
+  bis auf Weiteres nicht geplant (bei Bedarf von Hand starten).
+  BEFUND ZEN-500 (MITTEL): Lauf 13:24 UTC rot – "GitHub antwortet 500 (Zweig setzen)" in fremd.Shared.write -> set_ref; Abruf bei AHledger war schon
+  erfolgt, Tabelle verloren bis zum nächsten Lauf (5-Min-Sperre). Bitte: set_ref/commit bei 5xx 2× mit Pause wiederholen (wie UP-502-BAUM), Test.
+  BEFUND AKT-3 (MITTEL, Daten): Stand 12:36 MEZ hatte nur 6'303 Items (sonst 6'970–7'200) -> Aktivität 13:05: "Zugänge 1'239'578/Std., Abgänge
+  22'836/Std." – künstlich, weil fehlende Items als Menge 0 zählen. Bitte: Stand mit < 95 % der Items des Vorgängers als "unvollständig" markieren
+  (Index + Aktivität), Zu-/Abgänge nur über Items, die in BEIDEN Ständen vorkommen; unvollständige Stände nicht als Vorgänger nehmen. Test mit echtem Paar.
+
 >>> EINSATZ AKTIVITÄT – Supervisor 04.12. 13:30: main e0a801d7 = Prüfstand be95bd10 (diff RaidMasterUploader/ leer) – bestätigt. Job-Repo ref =
   e0a801d78acf261fc8059f67a06e27b168ef4ff6 (cron-Zeile NICHT angefasst). ZEITPLAN-URSACHE (Verdacht, Beleg 14:16): laut GitHub-Support-Assistent gehört
   ein Zeitplan der Person, die die cron-Zeile zuletzt geändert hat; bisher hatte nur die App-Sitzung die cron-Zeile geschrieben. Kontoinhaber hat
