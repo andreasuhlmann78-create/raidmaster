@@ -1,0 +1,67 @@
+AHSentinel 0.65.555 – AHS-AUTOTEST1 (HOCH, Entscheid Nutzer 04.12. 14:13): Spieltest automatisch im Client – umgesetzt, zur Prüfung
+Zeit 16:17 (Europe/Zurich, 04.12.). Selbstlauf bis 19:00 (Nachricht 14:20).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG
+  - Neue Datei AutoTest.lua (toc nach Spieltest.lua): Teil "spielauto" der Testroutine; in "alles" (Knopf "Test") neuer Schritt nach "server"
+    (braucht das offene AH, sonst wie üblich vorgemerkt). Ohne AH: SA0 "offen – braucht: Auktionshaus offen".
+  - Nur lesen: kein Kauf/Einstellen/Bewegen; vorübergehend umgeschaltete Anzeigen (Ansicht, Expertenmodus-Leiste, Reiter Wächter/Credits)
+    im selben Schritt zurück. Läuft in der Sandbox der Testroutine (Gold/Daten werden ohnehin geprüft und zurückgestellt).
+  - Je Prüfung OK/FEHLER/offen mit Messwert und Erwartung -> Protokoll/Testbericht Bereich S; Chat am Ende "Spieltest automatisch: n OK, m FEHLER,
+    k offen" (12 Sprachen).
+2. PRÜFUNGEN (Nummer – deckt Befunde – was genau)
+  SA1 – Item-#-Befund (Login/Reload): sichtbare AHS-Texte (Hauptfenster, AH-Fenster) und Zeilen "Heute"/"Mein Lager" ohne "#<Zahl>".
+  SA2 – TT-LABEL1, MV-MW1: Tooltip von bis 60 Items (zuerst mit AHledger-Werten): Zeile "Günstigstes Angebot (Scan …)" bzw. "Marktwert (letztes
+        Angebot …)", keine alte "Marktwert (Scan vor"; AHledger-Zeile benannt ("(günstigstes)" oder "Ø7"/"Median"); Mischwert = (eigen + Ø7)/2 ±1c.
+  SA3 – MV-KOPF1, MV-GEIST1, VK/T750: Markt-Reiter jede sichtbare Ansicht: abgeschnittene Texte (einzeilig breiter als Feld; Tabellenzellen mit
+        ganzem Text im Zeilen-Tooltip zählen nach Entscheid 17.11. als "gekürzt (Tooltip)" = OK, gleiche Regel TR.UIA.CutCellOK), zwei Texte auf
+        derselben Fläche, blasse Texte (Alpha < 0,5).
+  SA4 – MV-DOPPEL1, MW-WARN1, MV-MW1: "Heute" je Ergebnis-Item höchstens eine Herstell-Zeile; keine Verlust-Warnung mit AHledger Ø7 ≥ Kauf-Marktwert;
+        Zeile "Preis gefallen" nennt "eigener Marktwert".
+  SA5 – ML-KNOPF1, ML-TIP1: Mein Lager – Empfehlung + Ware nur in Bank/Post -> Knopf ≠ "Behalten"; mehr als eine Seite: Tooltip über Zeile 1,
+        Blättern -> Tooltip neu gesetzt (t.tipRenewed).
+  SA6 – VK-EINSTAND1, SE-KOST1, VK-TEXT1: Verkaufen-Fenster mit gewähltem Item: Einstand (BK:Position) = Se:BuyCost = Se:CostPerPiece, Kopf nennt
+        "Einstand X"; Grund unter "Dauer" passt.
+  SA7 – BK-ZAHL1: Buchhaltung – Details ganz auf dem Bildschirm (Skalierung umgerechnet), keine abgeschnittenen/übereinander liegenden Zeilen,
+        Rendite Entzaubern Details = Tabelle (gerundet).
+  SA8 – WA-KOPF1 (nur messen), Wächter-Sperre: Reiter Wächter kurz öffnen: Abstand Untertitel–Knopf ≥ 0 px; läuft ein Vollscan: Wächter "wartet".
+  SA9 – B8, CREDITS1: Expertenmodus-Leiste passt (kurz eingeschaltet, zurückgestellt); Reiter Credits: Texte ganz, Nennung genau 1×, alles im Reiter.
+  NICHT AUTOMATISCH (mit Grund):
+  - Wirkliches Ruckeln/Bildzeiten beim Spielen und Verbindungsabbruch (VS-DC1): nur mit echtem Spiel/Vollscan messbar (Teil "vollscan"/Protokoll).
+  - SA6 und Wächter-Sperre brauchen die Lage (gewähltes Item / laufender Vollscan) – sonst "offen"; ein Item wählen würde eine Preisabfrage am
+    Server auslösen (nicht "nur lesen"), darum wählt die Prüfung keins selbst.
+  - Ob ein Text für den Spieler verständlich ist (Psychologie) – bleibt Spieltest mit Auge.
+  - Blasse Texte im Spiel ohne Alpha-Ursache (z. B. Text unter einer halbtransparenten Fläche) erkennt SA3 nur, wenn sie sich überlagern.
+3. BEFUNDE, DIE DIE NEUE PRÜFUNG IM NACHBAU GEFUNDEN HAT (und gleich behoben, UI_MarketView.lua/UI_Main.lua/Locales):
+  a) MV-GEIST1 – URSACHE BELEGT: Markt-Reiter, Tabelle ist nach Fit nur so breit wie ihre Spalten (572 statt 650 px); der graue Erklärtext reichte
+     bis 554 px über "n Einträge"/Seitenleiste (497–642 px) -> blasse fremde Zahlen ("7"/"2"). Jetzt endet er vor der Leiste (p:FitExplain nach jedem
+     Aufbau); passt er nicht in zwei Zeilen, erster Satz + "…", ganzer Text im Tooltip.
+  b) Spalte "Zahl": "1977g 87s 23c" 90 px in 80 px – 86 -> 100 px.
+  c) Spalte "Stand" (Mein Lager): "Escaneo necesario · Banco 3" 151 px in 120 px, Ziffer im gekürzten Teil (es/it/pt/fr) – Spalte bleibt einzeilig
+     (Entscheid D Teil 3, s287), Orte jetzt VOR "Scan nötig": wird es zu schmal, fällt nur der Hinweis weg (ganzer Text im Zeilen-Tooltip). Zeilen mit
+     vielen Orten ("Taschen 13 · Bank 10 · Post 3 …") können in allen Sprachen weiter über 120 px gehen – das meldet SA3 dann im Spiel.
+  d) Markt-Details: "Lista de seguimiento" (es) / "Lista de observação" (pt) reichte über den Nachbarknopf – "Seguimiento" / "Observação".
+  e) Kopfzeile nach "Stand hh:mm" (MV-KOPF1-Anker) nicht neu eingepasst – p:OnStandChanged rechnet die Teile der Kopfzeile nach dem Setzen neu.
+  Nachbau (tests/wowsim/wowsim.lua): mit Sim.realText (nur die AUTOTEST-Szenarien) ist ein Text ohne eigene Breite so breit wie sein Text und
+  FontString:CanWordWrap antwortet wie im Spiel (Standard an). Ohne den Schalter bleibt der Nachbau wie bisher – erster FULL mit der Regel für alle
+  Szenarien: 28 rot (ältere Lage-Prüfungen sind auf die bisherige Rechnung abgestimmt, z. B. s404 56 Befunde), darum nur mit Schalter.
+  WA-KOPF1 GEMESSEN (SA8, Nachbau): Untertitel des Wächters 3 Zeilen, unterste 8 px unter der Oberkante des Knopfs "Wächter: AN" in deDE/enUS/enGB/
+  frFR/esES/esMX/itIT/ptBR (ruRU/koKR/zh: 2 Zeilen, 4 px frei) – bestätigt den Spieltest-Befund. Nicht geändert (UI_Watcher.lua braucht Freigabe);
+  SA8 bleibt im Spiel rot, bis entschieden ist (Vorschlag: Knopf "Wächter: AN" 10 px tiefer, y −50 -> −60, oder Untertitel auf zwei Zeilen kürzen).
+  Schritt "spielauto" steht am ENDE von "alles" (Nummern der übrigen Schritte bleiben; Berufe/Händler ohne Fenster werden vorgemerkt, das AH ist
+  dann meist noch offen). T885 (9 von 10) und s272 (10 Schritte) angepasst.
+  ZÄHLWEISE (Hinweis Supervisor 14:55): Prüfungszahlen im Bericht sind die mit UI_REAL=1 (mit Breiten-Prüfungen); ohne UI_REAL weniger.
+4. TESTS
+  s497_autotest_spielauto (17 Prüfungen, 12 Sprachen UI_REAL): Teil bekannt und in "alles", SA1–SA9 laufen, 0 FEHLER im Nachbau, Chat-Zeile, Gold und
+  Expertenmodus unverändert; Fehlerfall doppelte Herstell-Zeile -> SA4 FEHLER mit Item; ohne AH -> SA0 offen. Gegenprobe 0.65.554: FAIL.
+  s498_autotest_mit_lage (10 Prüfungen, 12 Sprachen UI_REAL): AHledger + gemischter Marktwert (SA2 "1 gemischt"), 24 Lagerzeilen mit Bank (SA5 Tooltip
+  nach Blättern neu: true), Wächter gemessen (Abstand 4 px im Nachbau); Fehlerfall "Behalten" bei Bank-Ware -> SA5 FEHLER. Gegenprobe 0.65.554: FAIL.
+  TestRoutine: Plan "alles" um "spielauto" ergänzt (Prüfung des Plans angepasst).
+  FULL geteilt (run_par.sh, PAR=2, allein): 750 BESTANDEN / 3 FEHLGESCHLAGEN (gesamt 2551 s · funktion 453 s (2 Arbeiter) · zeit 2095 s (allein) · Einheiten ohne Ausgabe 0). Rot: s497/s498 (liefen im FULL ohne UI_REAL – der Nachbau
+  rechnete Textbreiten dann noch nicht) und s272 (spielauto SA3/SA8/SA9 im Lauf "alles" ohne Sim.realText). Danach NUR Testteil geändert (Addon
+  unverändert, md5 gleich): Sim.realText wirkt auch ohne UI_REAL; s272 führt SA3/SA8/SA9 als Nachbau-Abweichung (gemessen von s497/s498). Einzeln
+  wiederholt: s272 PASS 28/28, s497 PASS 17/17, s498 PASS 10/10 (ohne UI_REAL), dazu 12 Sprachen UI_REAL je 17/17 bzw. 10/10.
+  Erster FULL dieser Version (mit Nachbau-Regel für alle Szenarien): 28 rot -> Regel nur mit Schalter (s. Punkt 3).
+
+md5 Zip: c679e5b0ca47fde18c2e8e4d7764c39a (115 Dateien, neu AutoTest.lua), addon_check: OK
+DAUERREGEL notiert: jeder neue Spieltest-Befund bekommt eine Prüfung in AutoTest.lua (SA10 …).

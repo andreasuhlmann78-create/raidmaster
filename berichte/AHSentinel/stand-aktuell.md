@@ -1,12 +1,12 @@
-# Stand 04.12.2026 14:14 · Version 0.65.554 veröffentlicht (MV-RENDITE1 + BK-ZAHL1, zur Prüfung); 549–552 abgenommen; 553 zur Prüfung
+# Stand 04.12.2026 16:17 · Version 0.65.555 veröffentlicht (AHS-AUTOTEST1, zur Prüfung); bis 554 abgenommen; Selbstlauf bis 19:00
 
 ## Gerade in Arbeit
-- Spieltest 04.12.: alle Befunde umgesetzt (548–554). Nichts in Arbeit.
+- 0.65.556 AHS-I18N-NACH1 (NIEDRIG): englische Werte in 9 Übersetzungen nachziehen (Skript i18n_tr.py im Scratchpad, ~60 Schlüssel).
 
 ## Nächste Schritte (Reihenfolge)
-1. Neue Aufträge abwarten/lesen (Repo alle 15 Min.). GEHIRN-PLUS erst nach Start UP-AUSWERTUNG1 (RaidMaster).
-2. Wartet auf Nutzer/Daten: MV-GEIST1 (Bild /fstack), LECK1 b (Upload: Vollscan-Speicher/Zeiten), BK-ZAHL1 (a) am Bild gegenprüfen.
-3. Vorschlag im Bericht 554: Auftrag "Übersetzungen nachziehen" (45–70 englische Werte je Übersetzung).
+1. 556 testen (12 Sprachen Breiten, Platzhalter-Reihenfolge), FULL, veröffentlichen; Liste im Bericht.
+2. Um 19:00 stand-aktuell.md neu schreiben und anhalten (Selbstlauf-Ende).
+3. Wartet: WA-KOPF1 (Freigabe UI_Watcher.lua; SA8 misst -8 px), MV-GEIST1 Spiel-Bestätigung (Ursache belegt, behoben in 555), LECK1 b (Upload).
 
 ## Offen beim Nutzer
 - Freigabe UI_Watcher.lua (WA-KOPF1), B2.
