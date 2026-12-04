@@ -1,0 +1,82 @@
+AHSentinel 0.65.550 – Entscheide 09:42: AHS-MW-WARN1 + AHS-SE-KOST1 (HOCH) – umgesetzt, zur Prüfung
+Zeit 10:55 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. AHS-MW-WARN1 (Learn.lua Ln:LossWarnings, sonst nichts):
+  Nach der bestehenden Prüfung (Marktwert < Kauf-Marktwert × 0,75 und aktueller Preis darunter): AHledger-Wert F:MarketPrice (Ø7, sonst Median –
+  dieselbe Zahl, die die Zeile seit 548 als "AHledger Ø7" zeigt), nur gültige Daten (F:Get .alt = false, ≤ 24 Std.). Ist er ≥ Kauf-Marktwert (mv0) ->
+  keine Warnung, und sie wird NICHT als gezeigt gemerkt (kommt wieder, wenn AHledger fällt). AHledger erzeugt nie eine Warnung (nur cur = nil).
+2. AHS-SE-KOST1 (Seller.lua, Freigabe nur Kostenstelle) – vollständiger diff:
+  --- /tmp/claude-0/ahs549/Seller.lua	2026-12-03 20:55:23.819609672 +0100
+  +++ /tmp/claude-0/ahs550/Seller.lua	2026-12-04 09:31:59.463861068 +0100
+  @@ -712,9 +712,22 @@
+       if ok and type(v) == "number" and v >= 0 then return v / 100 end
+       return self.MIN_PROFIT_PCT
+   end
+  -function Se:CostPerPiece(itemID)
+  +-- AHS-SE-KOST1 (Entscheid Nutzer 04.12. 09:42, Freigabe Seller.lua NUR für diese Stelle; Spieltest Wollstoff: Einstand 2s50, Käufe 30 T. Ø 1s38):
+  +-- Kosten je Stück zuerst aus dem Einstand des Bestands dieses Charakters (BK:Position, gleitender Durchschnitt, buchhaltung.md 2. – dieselbe Zahl
+  +-- wie "Einstand" im Verkaufen-Kopf und "Gewinn erwartet"), sonst wie bisher der Ø der Käufe der letzten 30 Tage.
+  +function Se:BuyCost(itemID)
+  +    local BK = A.Books
+  +    if itemID and BK and BK.Position then
+  +        local okP, pq, pc = pcall(BK.Position, BK, itemID)
+  +        if okP and (pq or 0) > 0 and (pc or 0) > 0 then return math.floor(pc / pq + 0.5), "einstand" end
+  +    end
+       local Le = A.Ledger
+  -    local buy = Le and Le.AverageBuyPrice and Le:AverageBuyPrice(itemID, 30)
+  +    local avg = itemID and Le and Le.AverageBuyPrice and Le:AverageBuyPrice(itemID, 30)
+  +    if avg and avg > 0 then return avg, "avg30" end
+  +    return nil
+  +end
+  +function Se:CostPerPiece(itemID)
+  +    local buy = self:BuyCost(itemID)
+       if buy and buy > 0 then return buy, "buy" end
+       local Cr = A.Crafting
+       local rec = Cr and Cr.RecipeIndex and Cr:RecipeIndex(nil, true)[itemID]
+  @@ -866,7 +879,7 @@
+       if type(vendor) == "number" and vendor > 0 and A:VendorPlausible(itemID, vendor) and unit * (1 - cut) < vendor then
+           return vendor, L["unter dem Händlerpreis"], math.ceil(vendor / (1 - cut)), true
+       end
+  -    local avg = A.Ledger and A.Ledger.AverageBuyPrice and A.Ledger:AverageBuyPrice(itemID, 30)
+  +    local avg = self:BuyCost(itemID)                                -- AHS-SE-KOST1: Einstand, sonst Käufe 30 T. Ø
+       if avg and avg > 0 and unit * (1 - cut) < avg then return avg, L["unter deinem Einkaufspreis"], math.ceil(avg / (1 - cut)), true end
+       -- VK-P1 (a): Entzaubern bringt mehr als dieser Verkauf netto -> Rückfrage (gleiche Zahl wie das Entzauber-Fenster, DealValue)
+       local deNet = self:DEBetter(itemID, unit)
+  @@ -908,7 +921,7 @@
+       -- andere Wertquellen, aus denen der Warnschutz rechnet (Händler, eigener Einkauf, Entzaubern): dann warnt WarnRule selbst
+       local vendor = A:GetVendorPrice(itemID)
+       if type(vendor) == "number" and vendor > 0 and A:VendorPlausible(itemID, vendor) then return false end
+  -    local avg = A.Ledger and A.Ledger.AverageBuyPrice and A.Ledger:AverageBuyPrice(itemID, 30)
+  +    local avg = self:BuyCost(itemID)                                -- AHS-SE-KOST1: Einstand, sonst Käufe 30 T. Ø
+       if avg and avg > 0 then return false end
+       local okD, deNet = pcall(self.DEBetter, self, itemID, 1)       -- Entzauberwert bekannt
+       if okD and deNet then return false end
+  @@ -2465,7 +2478,7 @@
+       if gross and gross > 0 then
+           local _, _, net = self:Proceeds(math.floor(gross / math.max(1, qty)), qty, itemID, 1)
+           table.insert(parts, L["für "] .. A:FormatMoney(gross) .. " (" .. L["netto "] .. A:FormatMoney(net) .. ")")
+  -        local avgBuy = itemID and A.Ledger and A.Ledger.AverageBuyPrice and A.Ledger:AverageBuyPrice(itemID, 30)
+  +        local avgBuy = itemID and self:BuyCost(itemID)              -- AHS-SE-KOST1: Einstand, sonst Käufe 30 T. Ø
+           if avgBuy and avgBuy > 0 then
+               local profit = net - avgBuy * qty
+               local col = profit >= 0 and "|cff33dd55+" or "|cffff5544-"
+  Neu Se:BuyCost = Einstand BK:Position (Bestand dieses Charakters, gerundet wie der Kopf im Verkaufen-Fenster: floor(c/q + 0,5)), sonst
+  Le:AverageBuyPrice(id, 30). Benutzt an den 4 genannten Stellen (CostPerPiece 717, WarnRule 869, NoPriceData 911, OnSold 2468). Nichts sonst geändert.
+  FOLGE (zur Kenntnis): Se:CostPerPiece wird auch von Activity.lua:578 (Einheitskosten, wenn keine bekannt) und Learn.lua:424 gelesen – beide bekommen
+  jetzt ebenfalls zuerst den Einstand. Nicht geändert, da dieselbe Funktion; bitte prüfen, ob gewünscht.
+  OnSold (Z. 2468, Chatzeile "Gewinn" nach dem Verkauf): ist der Bestand beim Verkauf schon ausgebucht (Position 0), gilt wie bisher der 30-T.-Ø.
+3. TESTS
+  s490_entscheid_mwwarn_sekost (neu, 20 Prüfungen, 12 Sprachen): A) echte Ln:LossWarnings – ohne AHledger 1 Warnung; Kupferrute Ø7 1s58 ≥ 1s -> 0;
+  Grenze Ø7 = 1s -> 0; 99c und 90c -> 1; Daten 30 Std. alt -> 1; nach Bremse nichts gemerkt (danach 90c -> 1). B) Wollstoff Einstand 2s50 (Bestand 10/25s),
+  30-T.-Ø 1s38: CostPerPiece 250; WarnRule bei 2s -> Bezug 250 "unter deinem Einkaufspreis", Mindestpreis ceil(250/0,95) = 264; AutoFloor
+  ceil(250 × 1,2 / 0,95) = 316 (549: 175). C) ohne Bestand: 138; Rückfrage bei 1s40 (133 < 138), keine bei 2s; NoPriceData false. D) nichts -> nil.
+  12/12 PASS. Gegenprobe auf 0.65.549: FAIL 9 (Abbruch bei Se:BuyCost).
+  TestRoutine durchsucht: T261 (AutoFloor), T796 (WS-LOOP1 Warnschutz), T320 (LossWarnings) arbeiten mit Test-IDs ohne Bestand/AHledger – unverändert.
+  FULL geteilt (run_par.sh, PAR=2, allein): 745 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 2293 s · funktion 417 s (2 Arbeiter) · zeit 1872 s (allein) · Einheiten ohne Ausgabe 0).
+  "Ausgabe vorher = nachher": RESULT-Zeilen (Name, Prüfungen, Fehler) FULL 549 gegen FULL 550 verglichen: gleich bis auf die neue Zeile s490 (744 Zeilen identisch, sortiert verglichen) – kein bestehender Verkaufs-/Sniper-/Kauf-Test ändert Prüfungszahl oder Ergebnis.
+
+md5 Zip: 7fff55780a36ac72ebece9d9112708a7 (113 Dateien), addon_check: OK
+NEBENBEI: In 0.65.549 kam der Test s490 schon mit dem Release-Commit ins Code-Repo (nur tests/, nicht in der Zip) – pub.sh hat meinen Zwischenstand
+mitgenommen; ohne Folgen.
+NÄCHSTE: 0.65.551 AHS-CREDITS1 (gebaut, Test vorbereitet), dann TT-LABEL1, MV-KOPF1 (+ MV-GEIST1), NIEDRIG-Punkte.
