@@ -1,0 +1,37 @@
+AHSentinel 0.65.559 – AHS-W2-AHLEDGERAPI (HOCH, Entscheid des Nutzers 04.12. 19:12): Preise des AHledger-Addons mitlesen – umgesetzt, zur Prüfung
+Zeit 21:06 (Europe/Zurich, 04.12.). Dauerlauf 24/7.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (SN-Dateien Sniper/UI_Sniper/Watcher/UI_Watcher/Seller unverändert)
+  Fremd.lua: F:Api (global AHledgerAPI mit GetPrice), F:ApiSwitchOn (Option), F:ApiMarketOK (nur Forever; GetMarket() "forever.<regel>.<fraktion>.<region>"
+    mit Punkten oder Schrägstrichen; Fraktion = eigene, Region = GetCurrentRegion, neutrales AH nein; Regelsatz kann AHS nicht sicher lesen -> nicht
+    geprüft, MARKT-ALLE), F:ApiOn (Ergebnis 1 s gemerkt), F:ApiGet (Felder der Doku: minBuyout, median, quantity->menge, soldPerDay->absatzTag,
+    median7d->med7, median30d->med30, low30d->tief30, high30d->hoch30; updated nur als Unixzeit ≥ 2020 gültig, sonst Stand unbekannt = alt = in keiner
+    Rechnung; quelle = "addon", snapshot), F:Credit (AHledgerAPI.CREDIT, sonst fester Text).
+  Rangfolge: F:Get nimmt die Uploader-Tabelle; nur wenn sie fehlt oder das Item nicht hat -> AHledgerAPI. Eigener Scan bleibt Hauptquelle (MarketValueBlend
+    unverändert: eigen frisch > gemischt > AHledger).
+  Nennung überall, wo ein Wert aus dem Addon steht: F:ShortAge(alter, r) -> "Prices from AHledger (ahledger.com), Stand vor X" (+ " · Momentaufnahme
+    (mitgelieferte Kopie)" bei snapshot); Tooltip: Zeile mit Momentaufnahme + Nennungszeile aus CREDIT. Aufrufer angepasst: UI_MarketView (Mengenzeile,
+    Trend, Detail-Tooltip), UI_Sell (3 Stellen), UI_Lists (Fusszeile, ältestes Item), RefText (FlipCheck gibt bei Addon-Wert die Werte-Tabelle als fremd mit).
+  Nie weitergegeben: API.MaterialCost nimmt keine Addon-Werte, API.WorthUpTo gibt keinen AH-Weg aus, der auf Addon-Werten ruht (Kern best.ahFremdAddon);
+    Sync/Merge lesen Fremd nicht (unverändert). Nichts gespeichert: nur Abfrage beim Anzeigen; Tooltip-Schlüssel mit Minute (CacheStamp), Markt-Prüfung
+    1 s gemerkt (Laufzeit, nicht SavedVariables).
+  Protokoll AHLEDGER-API einmal je Sitzung: VERSION, Markt, Bezeichnung, passt; erstes Item: Format von updated, snapshot, market (ohne Preise) –
+    VERDACHT, ZU MESSEN: Einheit von "updated" und Format von GetMarket() im Spiel (Doku nennt beides nicht).
+  Optionen: Zeile "AHledger-Addon mitlesen" (Bereich Daten & Lernen; nicht verfügbar ohne AHledger/ausserhalb Forever; Standard an; settings.fremdAddon
+    in DB_SHAPE). toc: "## OptionalDeps: AHledger". Hilfe-Fusszeile nennt AHledger auch, wenn nur das Addon liefert. 3 Locale-Schlüssel in allen Sprachen.
+  TestRoutine T839 und Szenario s74: 56 Optionen-Zeilen (vorher 55).
+
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s502_ahledger_api (28): ohne AHledgerAPI nichts; Felder übernommen; Kurz-Hinweis und Tooltip mit voller Nennung; snapshot -> Momentaufnahme (Tooltip und
+    Kurz-Hinweis); Markt horde/us/era/unbekannt -> nichts, Schrägstriche -> passt; nicht Forever -> nichts; updated ohne Unixzeit -> Stand unbekannt, alt,
+    MarketPrice nil; Fehler in GetPrice -> still nichts; Schalter aus -> nichts; Rangfolge Uploader vor Addon (55 gegen Addon-Wert); eigener Marktwert
+    unverändert; Erkennungswert in keiner Tabelle der SavedVariables; in keiner gesendeten Addon-Nachricht (auch base36); Protokoll ohne Preise.
+    12 Sprachen PASS; Gegenprobe 0.65.558 FAIL.
+  Weitere 38 Szenarien (Fremd/AHledger, Optionen, Credits, API, Layout, Markt, Verkaufen) deDE: 37 PASS, s74 angepasst (56 Zeilen) -> PASS; Gegenprobe s74
+    auf 558: FAIL (55).
+  FULL geteilt (run_par.sh, PAR=2, allein): 758 bestanden, 0 fehlgeschlagen (Gesamt 2413 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt, wie 557/558).
+  addon_check: "## AHSentinel-0.65.559.zip: OK" (OK 56 / FEHLER 0)
+
+md5 Zip: 84549a08475b6ca748d6c3257446eb2a
+NÄCHSTE: 0.65.560 MESSEN-LOG1 (HOCH, Befund 21:02: M1/M2/M3 ganz in A.db.messen, übersteht /reload), dann 0.65.561 GEHIRN-PLUS AHS-Teil Stufe 1 + GEHIRN-30T (gebaut, Tests laufen danach), AHS-WA-AHLEDGER, Plan AHS-DATEN-NUTZEN, MARKT-ALLE, W4.

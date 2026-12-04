@@ -1,12 +1,12 @@
-# Stand 04.12.2026 20:21 · Version 0.65.558 veröffentlicht (AHS-MESSEN-ALLE, zur Prüfung) · DAUERLAUF 24/7 (Entscheid 19:20)
+# Stand 04.12.2026 21:06 · Version 0.65.559 veröffentlicht (AHS-W2-AHLEDGERAPI, zur Prüfung); 558 abgenommen (20:35) · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- 0.65.559 AHS-W2-AHLEDGERAPI (/tmp/claude-0/ahs559, Fremd.lua ApiGet/Credit, Optionen-Schalter, API.lua/Kern ohne Addon-Werte): s502 PASS deDE, Gegenprobe 558 FAIL.
-- 0.65.560 GEHIRN-PLUS AHS-Teil Stufe 1 + GEHIRN-30T (/tmp/claude-0/ahs560, Param.lua, Test s503 im Scratchpad) – nach 559.
+- 0.65.560 MESSEN-LOG1 (HOCH, Befund 21:02): M1/M2/M3 ganz in A.db.messen (übersteht /reload/Upload), Test mit /reload.
+- 0.65.561 GEHIRN-PLUS AHS-Teil Stufe 1 + GEHIRN-30T (gebaut in /tmp/claude-0/ahs560 – wird auf 560 umgestellt, Test s503 im Scratchpad).
 
 ## Nächste Schritte (Reihenfolge DAUERLAUF, Stand 20:12)
-1. 559 fertig testen (12 Sprachen, Fremd-/Wächter-/Optionen-Tests), FULL, veröffentlichen.
-2. 560 (GEHIRN-PLUS Stufe 1 + 30T) testen, FULL, veröffentlichen. Danach AHS-WA-AHLEDGER (Freigabe Watcher.lua/UI_Watcher.lua nur dafür).
+1. 560 MESSEN-LOG1 bauen, testen, FULL, veröffentlichen (vor den weiteren Messungen des Nutzers).
+2. 561 (GEHIRN-PLUS Stufe 1 + 30T) testen, FULL, veröffentlichen. Danach AHS-WA-AHLEDGER (Freigabe Watcher.lua/UI_Watcher.lua nur dafür).
 3. Plan AHS-DATEN-NUTZEN + GEHIRN-30T (Entwurf /tmp/claude-0/rel/plan_daten_nutzen.txt, Zahlen aus pc0612 mit daten_zaehlen.lua) ablegen.
 4. MARKT-ALLE (nach RaidMaster-Plan/Kennung), W4 vorbereiten, NIEDRIG + Vollscan-Ruckeln T458/T459.
 
@@ -18,7 +18,7 @@
   (intern sleep 900 + Sicherheits-Wecker send_later 60 Min.) · 19:31 AHledger im Wächter (nur unser Markt), nie Sniper · 20:02 GEHIRN-30T · 20:12 GEHIRN-PLUS sofort.
 
 ## Wichtig zu wissen
-- Sicherheits-Wecker: zuletzt gestellt 19:27 (feuert 20:27), musste bisher nicht eingreifen.
+- Sicherheits-Wecker: 20:27 gefeuert (nicht eingreifen nötig), neu gestellt auf 21:28.
 - pub.sh: git stash/pop nimmt uncommittete Test-Änderungen in den Release-Commit -> Tests vorher auf ahs-tests-vorab committen.
 - Während FULL scenarios_new.lua nicht ändern; keine Lua-Läufe.
 - Vor dem FULL betroffene Prüfungen in scenarios_*.lua UND TestRoutine.lua suchen.
