@@ -1,34 +1,39 @@
 # Stand Supervisor (Prüf-Sitzung)
 
-## Stand 03.12.2026 16:54 · AHS 0.65.532 abgenommen (CF = 0.65.486) · Uploader 2.3.36 angenommen (main 2.3.35, ff ausstehend) · LP 3.13.36
+## Stand 04.12.2026 06:25 · AHS 0.65.547 abgenommen (CF = 0.65.486) · Uploader 2.3.37 angenommen (main noch 2.3.36) · Job-Repo eingerichtet
 
 ## Gerade in Arbeit
-- AHS arbeitet durch bis 04.12. 06:15 (Entscheid 15:59). Erwartet: 0.65.533 BUY-QUAL2, 0.65.534 UI_Watcher 440->425 (NUR diese Zahl), dann L1-Zähler.
-- Wecker send_later alle 30 Min.; letzte Runde ca. 06:15 -> stand neu + Zusammenfassung an den Nutzer.
-- NEU (Entscheid 16:54): Uploader aller Rechner + AHledger-Teilen überwachen – jede Runde `python3 /home/claude/rechner_stand.py`
-  (liest stand.json + Zweig "ahledger" im Daten-Repo; nur Rechner-Nr., keine Namen). Auffälliges dem Nutzer melden.
+- Job-Repo (privat, Weg B) läuft von Hand: Testlauf 04:53 ok (7'125 Items, von = zentral, Stand AHledger 03:32, Schlüssel nicht im Protokoll).
+  ZEITPLAN LÄUFT NICHT: "17 * * * *" seit 04:58 eingetragen, Workflow "active", aber 05:17 und 06:17 kein Lauf (nur workflow_dispatch).
+  Verdacht, zu messen: GitHub übernimmt einen Zeitplan nicht, wenn die Änderung von einer App (diese Sitzung) gepusht wurde; Abhilfe: der Nutzer
+  ändert die Workflow-Datei einmal selbst im Web (kleine Änderung, Commit) -> Zeitplan neu registriert. Danach 1 Lauf beobachten.
+- Wecker send_later alle 30 Min. weiter (AHS hat Durcharbeiten 06:15 beendet).
 
 ## Nächste Schritte (Reihenfolge)
-1. Jede Runde: AHS-Versionen prüfen (md5, diff, SN-cmp, Test + Gegenprobe, Ausgabe gleich, addon_check), Uploader-Überwachung.
-2. Uploader 2.3.36 auf main bestätigen (md5 66bfcd80…), dann im Feld: PC (heute Abend) Zeile "über öffentlichen Namensdienst abgerufen".
-3. AHS: BUY-QUAL2, UI_Watcher-Zahl, L1-Zähler, offene Befunde (POST-HINW1, Hand-OK sichtbar), danach Masterplan.
-4. RaidMaster offen: UP-UPD-NETZ erledigt in 2.3.35; Feldbelege 502->base_tree und erste echte Teilung ausstehend.
+1. Zeitplan Job-Repo zum Laufen bringen (siehe oben), ersten geplanten Lauf belegen (gh run list, Zweig ahledger geholt).
+2. RaidMaster: 2.3.37 rebase + fast-forward main + Zip (Abnahme 05:10 steht, RM braucht "repo") -> im Job-Repo ref auf main-Commit umstellen.
+3. RaidMaster: VERLAUF / AUSWERTUNG1 / GEHIRN-PLUS (Pläne angenommen) bauen -> prüfen. Ausfall-Stunden im Verlauf zählen (Nachtrag 05:20).
+4. AHS: offen nur B2 (braucht Freigabe SN-Dateien), B11 (nach Beleg L4), GEHIRN-PLUS (nach Start AUSWERTUNG1). F2 ruht (Entscheid 04:31).
+5. Actions-Kontingent (Gratis 2'000 Min./Monat) beobachten: Job ~720 + ahanalyzerpro ~537 + professionsentinel ~101 = ~1'360. Knapp -> Nutzer melden (Pro).
 
 ## Offen beim Nutzer
-- 04.12. am Rechner: Job-Repo für UP-FREMD-ZENTRAL (Weg B) nach Anleitung von RaidMaster anlegen, Schlüssel als Geheimnis, "Run workflow" (Testlauf). Nutzer erst morgen am Rechner (19:55).
-- 04.12. ab ca. 06:15 Laptop (Swisscom-Hotspot): Uploader-Fenster zeigen – übernimmt er die geteilte Tabelle oder holt er selbst über DoH? (Feldbeleg DoH am Laptop fehlt noch). PC 18:16 übernommen, 502->base_tree belegt.
-- PC zu Hause: Uploader starten (2.3.32 -> 2.3.36), Bild vom Fenster (AHledger-Weg), danach /reload, Tooltip "Marktwert (AHledger, …)".
-- Offizier 2 (Rechner 1, 2.3.30, letzte Lieferung 30.11.): Uploader läuft nicht, obwohl er heute spielte – starten lassen.
-- Spieltests 04.12.: Einkauf Rüstung ab Grün (0.65.530), 3 Vollscans in EINER Sitzung (LECK1 b), "Item #…" nach Login, Einzahlung beim Einstellen.
+- Job-Repo: Workflow-Datei einmal selbst im Web bearbeiten (Zeitplan registrieren) – Anleitung in der Morgen-Zusammenfassung.
+- RaidMaster-Sitzung "repo" anstossen (2.3.37 auf main).
+- Frage B2: Freigabe der SN-Dateien (Sniper/Wächter/Einkauf) für eine reine Warnzeile? Ohne Freigabe bleibt B2 liegen.
+- Laptop (Swisscom): Uploader-Fenster zeigen – zentrale/geteilte Tabelle übernommen oder DoH? (Feldbeleg DoH am Laptop fehlt).
+- Spieltests 0.65.530–0.65.547: Liste in berichte/AHSentinel/2026-12-04-0335-inventur-nacht.txt + Einkauf Rüstung ab Grün, 3 Vollscans in EINER
+  Sitzung, "Item #…" nach Login, Einzahlung beim Einstellen, rote Verlustzeile, Trendzeile, AHledger-Nennung.
+- Offizier 2 (Rechner 1) und Offizier 1 (Rechner 3, 2.3.31): Uploader seit 03.12. bzw. 02.12. ohne Lieferung.
 
 ## Entscheide des Nutzers seit letztem Stand (alle in shared/wissen/entscheide.md)
-- 16:54 Uploader aller Rechner + AHledger-Teilen überwachen.
-- 16:47 Swisscom-Umleitung von api.ahledger.com im Uploader umgehen (DoH nur für AHledger, Zertifikat geprüft) -> 2.3.36.
-- 16:03 Freigabe UI_Watcher NUR 440->425; L1-Messweg "Zähler im Addon".
-- 15:59 AHS durcharbeiten bis 04.12. 06:15. 15:38 AHledger-Tabelle gildenweit teilen (keine Mail an AHledger). 15:20 Teilen PC/Laptop.
+- 05:09 GitHub Pro (4 USD/Monat) erst, wenn das Kontingent knapp wird – Supervisor meldet rechtzeitig.
+- 05:07 GitHub-Konto Gratis-Plan; ein Lauf je Stunde reicht.
+- 04:31 F2: erst Daten sammeln; AHledger-Absatz NICHT Hauptwert; neu entscheiden mit ausgewerteten Stundendaten.
+- 03.12. 20:29 GEHIRN-PLUS "Ok go"; 19:56 Weg B (eigenes privates Job-Repo); 19:28 AHledger stündlich 24/7 ins Repo.
 
 ## Wichtig zu wissen
-- Laptop-Netzprobleme heute: (1) Router liess GitHub nicht durch (bis 15:06), (2) Swisscom-DNS leitet api.ahledger.com auf 195.186.4.216/217 um
-  (Reset); über Cloudflare 162.159.140.98 sofort 200 OK – belegt mit curl am Laptop.
-- Rechner-Zuordnung nur über Nummern (stand.json-Reihenfolge): 0 Laptop, 2 PC, 3 Offizier 1, 1 Offizier 2 (Zuordnung über Online-Zeiten, Verdacht).
-- Heute abgenommen: AHS 0.65.522–0.65.532; Uploader 2.3.33–2.3.36. Befunde: BUY-QUAL2 (Wettlauf), DepositIsEstimate-Hinweis (NIEDRIG).
+- Heute Nacht abgenommen: AHS 0.65.544 (B6 Flip), 545 (B8 Unter Ø30), 546 (B4b Lager), 547 (B10 Entzaubern); Uploader 2.3.37 (UP-FREMD-ZENTRAL).
+- Job-Repo: goldsentinel-ahledger (privat), Geheimnis DATEN_TOKEN (nur Daten-Repo, Contents r/w, läuft bis 04.12.2027), Variable DATEN_REPO;
+  Workflow ref = 9180d523 (Prüfstand 2.3.37). Diese Sitzung hat Push-Zugang zum Job-Repo.
+- Zweig "ahledger" im Daten-Repo: ein Commit ohne Vorgänger; "von" = zentral bzw. Rechner-Nr.
+- Datenanalyse 03.12.: AHledger-Preise passen (Verhältnis 1,00), Absatz 4,6× / 13× zu hoch, 59 % > Angebotsmenge (Verdacht: Ablauf = Verkauf).
