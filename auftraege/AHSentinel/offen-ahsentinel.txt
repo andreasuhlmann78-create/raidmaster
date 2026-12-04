@@ -10235,6 +10235,15 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ABNAHME 0.65.548 (Spieltest HOCH: MV-MW1 + VK-EINSTAND1, nur Benennung) – Supervisor 04.12. 09:40: ABGENOMMEN. md5 4595d62741dd9b46d23cd973bb581b35
+  = Bericht. diff -rq gegen 0.65.547: Comfort.lua (nur Text der Zeile "Preis gefallen" + AHledger-Zusatz, Rechnung gleich), UI_Sell.lua (Kopf Einstand /
+  Käufe 30 T.), 11 Locale-Dateien, AHAnalyzerPro.lua, toc, CHANGELOG. SN-Dateien, UI_Buy, Ledger, Books cmp gleich.
+  Ursachen nachgerechnet: Kupferrute 493 × 63 × 0,95 = 29'506,65c -> 2g95s07 ✓ (keine Abweichung); Wollstoff (38'100 + 7'830) ÷ 332 = 138,3c = 1s38 ✓.
+  s488: 548 PASS 11/11 (UI_REAL; deDE, frFR, ruRU), Gegenprobe 547 FAIL 5. Ausgabe 547 = 548: s482_fremd_verkaufen, s3_ledger_sales, s13, s345,
+  s10_buy_tab, s78; s3_ledger_buys angepasst (gewollt) und PASS. addon_check OK.
+  ENTSCHEIDE DES NUTZERS OFFEN (Supervisor fragt): (a) "Preis gefallen"-Warnung unterdrücken, wenn AHledger Ø7 ≥ Kauf-Marktwert? (b) Freigabe Seller.lua
+  für Se:CostPerPiece = zuerst Einstand (BK:Position), sonst 30-Tage-Ø (eine Kostengrundlage im Verkaufen-Fenster). Bis dahin nichts daran bauen.
+
 >>> AUFTRAG AHS-CREDITS1 (MITTEL, Entscheid des Nutzers 04.12. 09:23) – Supervisor 09:25:
   1. Neuer Reiter "Credits" (nach "Buchhaltung"; Name in 12 Sprachen, Breite der Reiterleiste messen). Inhalt:
      - AHledger: Dank in eigenen Worten + genau "Prices from AHledger (ahledger.com)" + Hinweis, dass Spieler bei ahledger.com eigene Scans beitragen
