@@ -1,0 +1,87 @@
+AHSentinel 0.65.556 – AHS-I18N-NACH1 (NIEDRIG): Übersetzungen nachgezogen – umgesetzt, zur Prüfung
+Zeit 17:00 (Europe/Zurich, 04.12.). Selbstlauf bis 19:00.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (nur Locale_*.lua; kein Code)
+  Gemessen (Wert = englischer Wert und mindestens ein Wort mit 4 Buchstaben): vorher frFR 68, esES/esMX 54, itIT 52, ptBR 55, ruRU 44, koKR 44,
+  zhCN 43, zhTW 44 – Vereinigung 78 Schlüssel. Übersetzt: 60 Schlüssel in 8 Sprachen (+ esMX = esES), ersetzt wurde nur ein Wert, der noch genau
+  der englische war (nie eine vorhandene Übersetzung). Platzhalter maschinell geprüft (gleiche Folge %s/%d/%% wie der Schlüssel).
+  Übersetzte Schlüssel:
+   -  (unsicher)
+   -  Budget
+   -  Tagen
+   - %d× abgelaufen – billiger einstellen (Vorschlag: %s) oder an den Händler (%s). Bisher verloren: %s
+   - AH-Gebühr %d %% + Einzahlung (zurück bei Verkauf)
+   - Abbrechen lohnt nicht – liegen lassen
+   - Abbrechen lohnt sich
+   - Allgemein
+   - Bestand (%d)
+   - Buchhaltung: %d doppelte Verkäufe entfernt.
+   - Budget:
+   - Einkauf bzw. Materialkosten der verkauften Stücke und verlorene Einzahlungen
+   - Elementar
+   - Erlös nach AH-Anteil
+   - Fehler
+   - Flippen
+   - Gesamt
+   - Geschäftsart
+   - Gewinn je gemessener Stunde. Gezählt wird nur aktive Zeit: Pausen über 2 Min. und AFK zählen nicht, automatische Scans auch nicht.
+   - Gilde
+   - Gruppe
+   - Heute: %d Treffer · %d gekauft · %d verpasst · Ø Reaktion %s s
+   - Hier sind andere schneller – anderes Ziel wählen?
+   - Kaufen nur per Taste oder Mausrad.
+   - Kosten: Einzahlung %s weg + neue Einzahlung × (1 − %d %%) / %d %% = %s
+   - Lage %d %%
+   - Lager %s
+   - Markt liegt unter deinem Mindestpreis (%s) – einstellen zum Mindestpreis oder warten
+   - Max über Verkaufswert – jeder Kauf verliert ca. %s/Stück
+   - Mehrerlös neu einstellen: %s
+   - Noch keine Geschäfte in diesem Zeitraum.
+   - Positionen
+   - Preis fällt
+   - Punkte
+   - Quelle
+   - Raid-Start 9.12.: Verbrauchsgüter und ihre Kräuter jetzt günstig einkaufen/herstellen.
+   - Rohstoffe
+   - Sniper hat Ziele – Wächter pausiert
+   - Summe
+   - Sync prüfen: wer in Gilde/Gruppe hat AHSentinel?
+   - Sync-Test läuft (5 Sek.) ...
+   - Sync-Test: %d Antworten (Gilde %d, Gruppe %d)
+   - Sync-Test: GoldSentinelSync fehlt.
+   - Sync-Test: kein Weg (keine Gilde, keine Gruppe).
+   - Treffer %d · gekauft %d (%d %%)
+   - Zum Kaufen einfach weiterscrollen – jede Raste macht den nächsten Schritt.
+   - Zusammen: 
+   - eingesetzt
+   - erlöst
+   - genau
+   - kein Weg (keine Gilde, keine Gruppe)
+   - sichtbar
+   - unterboten – liegen lassen
+   - verbunden über 
+   - |cff33dd55Sync über %s|r: %d Mitspieler
+   - |cff33dd55Sync über %s|r: niemand mit AHSentinel online
+   - |cffff5544Sync: kein Weg (keine Gilde, keine Gruppe)|r
+   - |cffff5544nein|r
+   - Hinweis: WoW Forever - beim Verkauf 5 % (neutrales AH 15 %), / die Einzahlung kommt beim Verkauf zurück. / Kaufen und Einstellen machst du selbst im A
+   - So viele Stück stellst du je Auktion ein - danach verteilt sich die Mindest-Einzahlung (%s je Auktion). / Gelernt aus deinen letzten Einstellungen, so
+  BLEIBEN GLEICH (in der Sprache gleich bzw. Fachwort/Kennung, bewusst nicht übersetzt), Stand nach 556:
+   Locale_frFR.lua 25   |  Interface  |  Budget | , Modus= | Bestand (%d) | Client= | Design | Gesamt | Lage %d %% | Lager %s | Optionen | Pause 30 s | Positionen | Profit | Punkte | Quelle | Scan | Signal | Simulation | Sniper | Summe | Version  | genau | normal | sichtbar | |cffffcc33Scan|r
+   Locale_esES.lua 9 Allgemein | Elementar | Fehler | Gesamt | Sniper | Sniper:  | normal | sichtbar | |cffff5544nein|r
+   Locale_esMX.lua 9 Allgemein | Elementar | Fehler | Gesamt | Sniper | Sniper:  | normal | sichtbar | |cffff5544nein|r
+   Locale_itIT.lua 9   |  Design:  |  Budget | Budget: | Client= | Design | Design:  | Sniper | Sniper:  | |cffff5544nein|r
+   Locale_ptBR.lua 10   |  Design:  |   |  Interface  | Design | Design:  | Elementar | Enter = %s | Gesamt | Sniper | Sniper:  | normal
+   Locale_ruRU.lua 1 Enter = %s
+   Locale_koKR.lua 1 Enter = %s
+   Locale_zhCN.lua 0 
+   Locale_zhTW.lua 1 Enter = %s
+  (z. B. "Sniper", "Total", "Options", "normal", "Signal", "Design", "Version", "Client=", "Enter = %s", Diagnose-Kennungen "  |  Interface ").
+2. TESTS
+  s499_i18n_nach (20 Prüfungen): 15 Stichproben-Schlüssel je Datei übersetzt und Platzhalter gleich – 9 Dateien PASS; Gegenprobe 0.65.555: FAIL 9.
+  Breiten der neuen Texte: über die bestehenden UI_REAL-Szenarien in 12 Sprachen im FULL (Buchhaltung Rendite-Tabelle, Sniper, Verkaufen, Markt).
+  FULL geteilt (run_par.sh, PAR=2, allein): 754 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 2315 s · funktion 422 s (2 Arbeiter) · zeit 1888 s (allein) · Einheiten ohne Ausgabe 0).
+
+md5 Zip: 230d00b9c0f7ff2f7b2fc162cfb72861 (115 Dateien), addon_check: OK
+NÄCHSTE: Selbstlauf-Ende 19:00 (stand-aktuell). Offen/gesperrt: WA-KOPF1 (Freigabe UI_Watcher.lua), B2, F2, B11, GEHIRN-PLUS.
