@@ -7,6 +7,7 @@ Läuft in GitHub Actions (Python-Bordmittel). Nutzt fremd.py und daten.py des Up
     gültige Tabelle (parse_table: Kopf, Markt, Zeit, Anzahl, 9 Felder) -> teilen; ungültige -> NICHT geteilt.
   * User-Agent wie der Uploader: "RaidMasterUploader/<Version> (AHSentinel)". Kein Schlüssel.
   * Ausgabe ins Actions-Protokoll: nur Ergebnis, Status, Zahl der Items – NIE die Tabelle (keine Artefakte, keine Logs mit Inhalt).
+UP-FREMD-VERLAUF (verlauf.py): vor und nach dem Schritt wird der Stand im Zweig "ahledger" in den Zweig "verlauf" gesichert (kein Abruf).
 Umgebung: DATEN_REPO / DATEN_TOKEN (eigenes Job-Repo mit Schlüssel) oder GITHUB_REPOSITORY / GITHUB_TOKEN (Workflow im Daten-Repo).
 """
 from __future__ import annotations
@@ -24,6 +25,7 @@ UPLOADER = os.path.dirname(HERE)
 sys.path.insert(0, UPLOADER)
 import daten  # noqa: E402
 import fremd  # noqa: E402
+import verlauf  # noqa: E402
 
 
 def uploader_version() -> str:
@@ -42,7 +44,8 @@ def http_get(url: str, headers: dict):
         return e.code, dict(e.headers or {}), b""
 
 
-def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=None) -> str:
+def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=None, info=None) -> str:
+    """info (dict, optional) bekommt "verlauf": Ergebnisse der Verlaufs-Sicherung vor und nach dem Schritt (UP-FREMD-VERLAUF)."""
     env = os.environ if env is None else env
     repo = env.get("DATEN_REPO") or env.get("GITHUB_REPOSITORY") or ""
     token = env.get("DATEN_TOKEN") or env.get("GITHUB_TOKEN") or ""
@@ -51,6 +54,19 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
             log("Fehler: DATEN_REPO/GITHUB_REPOSITORY und DATEN_TOKEN/GITHUB_TOKEN fehlen.")
             return "fehler"
         api = daten.GitHubAPI(repo, token)
+    info = {} if info is None else info
+    vl = verlauf.Verlauf(api, log=log, clock=clock)
+
+    def sichern():
+        # UP-FREMD-VERLAUF: nur lesen + in den Zweig "verlauf" schreiben, nie ein Abruf bei AHledger. Ein Fehler hier stoppt den Abruf nicht.
+        try:
+            r = vl.sichern()
+        except Exception as e:  # noqa: BLE001
+            log(f"Verlauf: Fehler ({type(e).__name__}: {str(e)[:200]}) – Stand nicht gesichert.")
+            r = "fehler"
+        info.setdefault("verlauf", []).append(r)
+
+    sichern()                                         # Stand eines Uploaders (Reserve) sichern, bevor ein neuer Abruf ihn ersetzt
     st: dict = {}
     lines: list[str] = []
     f = fremd.Fremd({"fremdpreise": True}, st, lambda: None, lines.append, uploader_version(), None, None,
@@ -61,9 +77,11 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
     log(f"AHledger zentral: Ergebnis {res}; Status {s.get('status') or '-'}; Items {s.get('items') or '-'}; Weg {s.get('weg') or '-'}")
     for line in lines:                                # nur Zählwerte/Gründe, nie Tabelleninhalt
         log(line.split(" Abgleich:")[0])
+    sichern()                                         # eigener neuer Stand (bei 304/aktuell: nichts Neues -> nichts geschrieben)
     return res
 
 
 if __name__ == "__main__":
-    r = run()
-    sys.exit(1 if r in ("fehler", "verworfen") else 0)
+    i: dict = {}
+    r = run(info=i)
+    sys.exit(1 if r in ("fehler", "verworfen") or "fehler" in i.get("verlauf", []) else 0)

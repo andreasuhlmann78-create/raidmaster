@@ -1,0 +1,192 @@
+"""UP-FREMD-VERLAUF (Entscheid des Nutzers 03.12.2026 19:41, Vorrang laut Supervisor 04.12. 06:40): Preisverlauf aus den AHledger-Tabellen im
+PRIVATEN Daten-Repo, Zweig "verlauf". Läuft nur im zentralen Job (GitHub Actions), nie im Uploader, nie in raidmaster/Discord.
+
+Regeln (Plan berichte/RaidMaster/2026-12-03-2005 Teil A + Fassung 2 Abschnitt 0, angenommen):
+  * KEIN Abruf bei AHledger: gelesen wird nur die geteilte Tabelle im Zweig "ahledger" – egal, wer sie geholt hat (zentral ODER ein Uploader
+    als Reserve; Hinweis Supervisor 06:40: jeder neue Stand = 1 Datei). zentral.run sichert VOR und NACH dem eigenen Schritt, damit ein Stand
+    eines Uploaders nicht vom nächsten zentralen Abruf überschrieben wird, bevor er gesichert ist.
+  * Je AHledger-Stand EINE Datei "verlauf/<JJJJ-MM-TT>/<HHMM>.csv.gz" (UTC-Zeit des Stands aus dem Tabellenkopf), einmal geschrieben, nie
+    geändert. Gleicher Stand (304, "aktuell") -> nichts geschrieben.
+    Inhalt: Kopf "GSVERLAUF1|<Stand>|<Zeilen>|id:minBuyout:median:menge:absatzx10|von=<von>", danach je Item eine Zeile. Die Felder kommen
+    nach POSITION aus fremd.parse_table (Tabellenfeld 2 = median, Feld 3 = minBuyout, Feld 4 = menge, Feld 9 = absatz×10) – Hinweis 03.12. 21:05.
+  * Zweig "verlauf": jeder Lauf ein Commit OHNE Vorgänger; bestehende Dateien bleiben per Prüfwert im Baum (nur Unterschiede an GitHub).
+  * "verlauf/index.json": alle Stände (Zeit, von, Items) und die ausgefallenen Stunden (UTC-Stunden ohne Stand zwischen erstem und neuestem
+    Stand – Auflage Zeitplan 05:20: "jede ausgefallene Stunde zählen").
+  * Älter als 30 Tage (gemessen am neuesten Stand): die Stundendateien eines Tages werden zu "verlauf-tage/<JJJJ-MM-TT>.csv.gz" verdichtet
+    (je Item: Median/Min/Max minBuyout, Median/Q25/Q75 median, letzte Menge, Mittel absatz×10, Zahl Stände) und danach aus dem Baum entfernt.
+  * Ausgabe ins Protokoll: nur Zeiten und Zahlen, nie Tabelleninhalt.
+"""
+from __future__ import annotations
+
+import calendar
+import gzip
+import json
+import math
+import os
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+import fremd  # noqa: E402
+
+BRANCH = "verlauf"
+INDEX = "verlauf/index.json"
+STUNDEN = "verlauf/"
+TAGE = "verlauf-tage/"
+KOPF = "GSVERLAUF1"
+FELDER = "id:minBuyout:median:menge:absatzx10"
+TAGE_FELDER = "id:mb_median:mb_min:mb_max:med_median:med_q25:med_q75:menge_letzt:absatzx10_mittel:n"
+STUNDEN_TAGE = 30                    # so viele Tage bleiben die Stundendateien (danach Tageswerte)
+WARN_BYTES = 150 * 1024 * 1024       # Plan A4: darüber Meldung (Verdichtung auf Wochen erst bei Bedarf bauen)
+
+
+def _z(v) -> str:
+    return "" if v is None else str(int(v))
+
+
+def pfad(stand: int) -> str:
+    return STUNDEN + time.strftime("%Y-%m-%d/%H%M", time.gmtime(stand)) + ".csv.gz"
+
+
+def stunden_datei(stand: int, items: dict, von: str) -> bytes:
+    """items wie fremd.parse_table: {id: (median, minBuyout, menge, med7, med30, tief30, hoch30, absatz_x10)} – Positionen, nicht Namen."""
+    lines = [f"{KOPF}|{stand}|{len(items)}|{FELDER}|von={von}"]
+    for iid in sorted(items):
+        t = items[iid]
+        lines.append(f"{iid}:{_z(t[1])}:{_z(t[0])}:{_z(t[2])}:{_z(t[7])}")
+    return gzip.compress(("\n".join(lines) + "\n").encode("ascii"), mtime=0)
+
+
+def lies_stunde(data: bytes) -> tuple[int, dict[int, tuple]]:
+    """(Stand, {id: (minBuyout, median, menge, absatzx10)}) aus einer Stundendatei."""
+    text = gzip.decompress(data).decode("ascii").split("\n")
+    kopf = text[0].split("|")
+    if kopf[0] != KOPF or kopf[3] != FELDER:
+        raise ValueError("Kopf der Stundendatei ungültig")
+    out = {}
+    for row in text[1:]:
+        if row:
+            f = row.split(":")
+            out[int(f[0])] = tuple(int(x) if x != "" else None for x in f[1:])
+    if len(out) != int(kopf[2]):
+        raise ValueError("Zeilenzahl der Stundendatei falsch")
+    return int(kopf[1]), out
+
+
+def _median(vals: list[int]) -> int:
+    s = sorted(vals)
+    n = len(s)
+    return s[n // 2] if n % 2 else (s[n // 2 - 1] + s[n // 2] + 1) // 2      # halbe aufrunden (nicht Banker-Rundung)
+
+
+def _rang(vals: list[int], q: float) -> int:
+    s = sorted(vals)
+    return s[max(0, math.ceil(q * len(s)) - 1)]                      # nächster Rang wie fremd._quantile
+
+
+def tages_datei(tag: str, stunden: list[tuple[int, dict]]) -> bytes:
+    """Tageswerte aus allen Stundendateien eines Tages (Liste (Stand, Zeilen), beliebige Reihenfolge)."""
+    stunden = sorted(stunden, key=lambda x: x[0])
+    ids = sorted({i for _s, rows in stunden for i in rows})
+    lines = [f"{KOPF}-TAG|{tag}|{len(ids)}|{TAGE_FELDER}|staende={len(stunden)}"]
+    for iid in ids:
+        werte = [rows[iid] for _s, rows in stunden if iid in rows]
+        mb = [w[0] for w in werte if w[0] is not None]
+        md = [w[1] for w in werte if w[1] is not None]
+        menge = next((w[2] for w in reversed(werte) if w[2] is not None), None)
+        ab = [w[3] for w in werte if w[3] is not None]
+        lines.append(":".join([str(iid),
+                               _z(_median(mb)) if mb else "", _z(min(mb)) if mb else "", _z(max(mb)) if mb else "",
+                               _z(_median(md)) if md else "", _z(_rang(md, 0.25)) if md else "", _z(_rang(md, 0.75)) if md else "",
+                               _z(menge), _z(round(sum(ab) / len(ab))) if ab else "", str(len(werte))]))
+    return gzip.compress(("\n".join(lines) + "\n").encode("ascii"), mtime=0)
+
+
+def luecken(staende: list[int]) -> list[int]:
+    """UTC-Stunden (Beginn als Unixzeit) zwischen erstem und neuestem Stand, in denen KEIN Stand liegt."""
+    if not staende:
+        return []
+    have = {s // 3600 for s in staende}
+    return [h * 3600 for h in range(min(have), max(have) + 1) if h not in have]
+
+
+class Verlauf:
+    def __init__(self, api, log=print, clock=time.time):
+        self.api, self.log, self.clock = api, log, clock
+
+    def sichern(self) -> str:
+        """Ein Schritt: den Stand im Zweig "ahledger" sichern, falls neu. Rückgabe: keine/vorhanden/gesichert/verworfen."""
+        meta, tsha = fremd.Shared(self.api, "verlauf").read()
+        if not tsha:
+            return "keine"
+        body = self.api.blob_text(tsha)
+        try:
+            stand, items = fremd.parse_table(body, self.clock())
+        except ValueError as e:
+            self.log(f"Verlauf: geteilte Tabelle verworfen ({e}) – nichts gesichert.")
+            return "verworfen"
+        head = self.api.head(BRANCH)
+        files = {e.get("path"): e.get("sha") for e in self.api.tree(head)} if head else {}
+        p = pfad(stand)
+        if p in files:
+            return "vorhanden"
+        von = str(meta.get("von") or "?")
+        index = {"format": 1, "staende": []}
+        if files.get(INDEX):
+            try:
+                index = json.loads(self.api.blob_text(files[INDEX]).decode("utf-8"))
+            except ValueError:
+                self.log("Verlauf: index.json unlesbar – wird aus den Dateien neu aufgebaut.")
+                index = {"format": 1, "staende": []}
+        bekannt = {int(s[0]) for s in index.get("staende") or []}
+        # Index muss alle vorhandenen Stundendateien kennen (z. B. nach unlesbarem Index) – fehlende ohne von/geholt nachtragen
+        for f in files:
+            if f.startswith(STUNDEN) and f.endswith(".csv.gz"):
+                t = calendar.timegm(time.strptime(f[len(STUNDEN):-7], "%Y-%m-%d/%H%M"))
+                if not any(t <= s < t + 60 for s in bekannt):
+                    index["staende"].append([t, "?", 0, 0])
+                    bekannt.add(t)
+        index["staende"].append([int(stand), von, int(meta.get("geholt") or 0), len(items)])
+        index["staende"].sort(key=lambda s: s[0])
+        entries = dict(files)
+        entries[p] = self.api.blob(stunden_datei(stand, items, von))
+        verdichtet = self._verdichten(files, entries, stand)
+        alle = [int(s[0]) for s in index["staende"]]
+        lk = luecken(alle)
+        index["luecken"] = lk
+        index["luecken_zahl"] = len(lk)
+        index["verdichtet_tage"] = sorted(set(index.get("verdichtet_tage") or []) | set(verdichtet))
+        entries[INDEX] = self.api.blob(json.dumps(index, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+        base = self.api.tree_of.get(head) if head else None
+        tree = self.api.make_tree(entries, base=base, old=files if base else None)
+        commit = self.api.commit(f"Verlauf: Stand {time.strftime('%Y-%m-%d %H:%M', time.gmtime(stand))} UTC (ohne Vorgänger)", tree)
+        if head:
+            self.api.set_ref(BRANCH, commit)
+        elif not self.api.create_ref(BRANCH, commit):
+            self.api.set_ref(BRANCH, commit)
+        groesse = sum(int(e.get("size") or 0) for e in self.api.tree(commit))
+        self.log(f"Verlauf: Stand {time.strftime('%d.%m. %H:%M', time.gmtime(stand))} UTC gesichert (von {von}, Items {len(items)}); "
+                 f"Stände {len(alle)}, ausgefallene Stunden {len(lk)}" + (f", verdichtet {len(verdichtet)} Tag(e)" if verdichtet else "")
+                 + f", Grösse {groesse / 1048576:.1f} MB")
+        if groesse > WARN_BYTES:
+            self.log(f"Verlauf: Zweig über {WARN_BYTES // 1048576} MB – Verdichtung auf Wochenwerte nötig (Plan A4).")
+        return "gesichert"
+
+    def _verdichten(self, files: dict, entries: dict, neuester: int) -> list[str]:
+        """Tage, die ganz älter als STUNDEN_TAGE Tage vor dem neuesten Stand sind -> Tageswerte; Stundendateien aus dem Baum."""
+        grenze = time.strftime("%Y-%m-%d", time.gmtime(neuester - STUNDEN_TAGE * 86400))
+        tage: dict[str, list[str]] = {}
+        for f in files:
+            if f.startswith(STUNDEN) and f.endswith(".csv.gz"):
+                tag = f[len(STUNDEN):len(STUNDEN) + 10]
+                if tag < grenze:
+                    tage.setdefault(tag, []).append(f)
+        fertig = []
+        for tag, pfade in sorted(tage.items()):
+            stunden = [lies_stunde(self.api.blob_text(files[q])) for q in sorted(pfade)]
+            entries[f"{TAGE}{tag}.csv.gz"] = self.api.blob(tages_datei(tag, stunden))
+            for q in pfade:
+                entries.pop(q, None)
+            fertig.append(tag)
+        return fertig
