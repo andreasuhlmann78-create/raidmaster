@@ -1,0 +1,113 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 47,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796413620-91a007",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 6491,
+   "map": 1446,
+   "new": [
+    53.9,
+    28.7
+   ],
+   "nopack": true,
+   "t": 1796411711
+  }
+ ],
+ "time": 1796413620,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 3,
+     "p": [
+      52.2,
+      28.6,
+      52.3,
+      28.3,
+      52.2,
+      27.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 4,
+     "p": [
+      52.2,
+      28.6,
+      52.1,
+      28.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|d|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 3,
+     "p": [
+      52.2,
+      28.6,
+      52.2,
+      28.8,
+      52.1,
+      28.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1446|d|Gadgetzan",
+      "1446|d|Gadgetzan",
+      "1446|d|Gadgetzan",
+      "1446|d|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 15,
+     "p": [
+      52,
+      29.6,
+      51.9,
+      29.4,
+      52,
+      29.1,
+      52,
+      28.8,
+      52.1,
+      28.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1446,
+   "name": "Tanaris"
+  }
+ ]
+}
