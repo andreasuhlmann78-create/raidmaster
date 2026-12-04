@@ -1,3 +1,9 @@
+>>> ABNAHME Uploader 2.3.39 (pruefung/uploader-2.3.39, 9da4a604, Zip md5 9dc124ed…) – Supervisor 04.12. 22:35: Tests selbst 367 bestanden, Zip-md5 = Bericht.
+  Param.lua nur aus dem privaten Daten-Repo, geprüft vor dem Schreiben (Markt, Format, Ablauf, Grösse), Fehler stört den Preisabruf nie, kein
+  zusätzlicher AHledger-Abruf ✓. ANGENOMMEN -> main/download (Selbst-Update). Hinweis Nutzer: nach dem ersten Param.lua WoW einmal neu starten.
+  BEOBACHTUNG Zeitpläne: Job-Repo hatte um 20:48:29 UTC den ERSTEN geplanten Lauf (event schedule, success) – GitHub liefert wieder (vereinzelt).
+  "Zentral anstossen" in raidmaster weiter beobachten; cron-job.org bleibt Hauptweg.
+
 >>> ABNAHME GEHIRN-PLUS Stufe 1 (pruefung/zentral-gehirn-1, f1efd531) – Supervisor 04.12. 20:30: Tests selbst 358 bestanden. Code gelesen: liest
   aus dem Zweig "verlauf" nur eigen.json/gehirn.json (keine Verlauf-CSV), AHledger nur die aktuelle Tabelle ✓; Schreibweg wie eigen.py/verlauf.py
   (ganzer Baum rekursiv übernommen, ein Commit ohne Vorgänger) – kein Datenverlust ✓; Grenzen 3'000 Items/150 KB ✓; Schalter "an" nur bei messbar

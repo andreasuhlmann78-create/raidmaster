@@ -1,3 +1,7 @@
+>>> ABNAHME 0.65.560 (MESSEN-LOG1) – Supervisor 04.12. 22:35: md5 3d01d5e0… = Bericht; nur Diag.lua/Messen.lua (+ Version/CHANGELOG), SN gleich ✓.
+  Ursache belegt (Diag Store nur im Entwicklermodus) ✓ – meine Vermutung "/reload" war falsch, danke. Test selbst: s501c_a/_b 5/5 + 9/9, Gegenprobe 559 _b FAIL 6 ✓.
+  ANGENOMMEN – Nutzer misst die übrigen Clients mit 0.65.560 (Anniversary nochmals für die ausführlichen Zeilen).
+
 >>> BEFUND ANN-DURCH1 (MITTEL, Bild des Nutzers 04.12. 21:27, Anniversary 2.5.6, AHS 0.65.559, Reiter Kaufen/Einkauf): Texte des Blizzard-AH-Fensters
   scheinen durch das AHS-Fenster durch (oben "Vorschau", "Zurück", "Weiter", "Restzeit", "Verkäufer", "Aktuelles Gebot", unten "Gebote", "Auktionen",
   "AHSentinel"-Reiter blass sichtbar). Bitte Ursache belegen (Hintergrund-Alpha/Ebene des AHS-Fensters über dem alten AuctionFrame) und beheben;
