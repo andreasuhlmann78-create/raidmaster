@@ -10235,6 +10235,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ABNAHME 0.65.546 (FREMD-MAX B4b Lager ohne eigenen Preis, Variante B) – Supervisor 04.12. 03:40: ABGENOMMEN. md5 6d12f1ff9f60cd4a15afde55d7028132 = Bericht.
+  diff -rq gegen 0.65.545: Ledger.lua (nur neue Funktion Le:NoOwnPriceStock, 0 Zeilen entfernt), UI_Ledger.lua, 11 Locale-Dateien, AHAnalyzerPro.lua,
+  toc, CHANGELOG EN/DE. SN-Dateien und UI_Buy.lua cmp gleich. Code gelesen: nur Anzeige, gebundene Items aus, AHledger nur wenn nicht alt, Netto nach
+  Gebühr (Forever: FeePerPiece). s486_fremd_lager_details: 546 PASS 11/11 (UI_REAL; deDE, frFR, itIT, zhCN), Gegenprobe 545 FAIL.
+  Ausgabe 545 = 546: s69_ledger_stock (Lagerwert), s3_ledger_buys/sales/cancel, s13_daily_summary, s89_books_profi, s464_ledger_lange_namen,
+  s401_fremd_ahledger, s345, s10_buy_tab. addon_check OK. Fenster 16 -> 18 Zeilen mit Beleg des vollsten Falls: richtig (Lehre aus Befund 540).
+  Im Spiel zu prüfen (Nutzer): Buchhaltung – Details, unter "Eigenbedarf" die zwei grauen Zeilen, nichts abgeschnitten, Fenster passt auf den Bildschirm.
+
 >>> ABNAHME 0.65.545 (FREMD-MAX B8 Ansicht "Unter Ø30") – Supervisor 04.12. 03:05: ABGENOMMEN. md5 cbc66073766f8109c2b037b40a43ac0e = Bericht.
   diff -rq gegen 0.65.544: UI_MarketView.lua, TestRoutine.lua (nur T723 8 -> 9 Ansichten), 11 Locale-Dateien, AHAnalyzerPro.lua, toc, CHANGELOG EN/DE.
   SN-Dateien und UI_Buy.lua cmp gleich. Code gelesen: MV:BuildUnter30 läuft im Hintergrund-Job mit A:Pause je Item (wie Trends), Zeilen kind
