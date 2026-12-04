@@ -10317,6 +10317,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   "Herstellen lohnt nicht −75s21 (Entzaubern 96s11 − Material 1g71s32)" ✓.
   HINWEIS TT-DOPPEL1 (NIEDRIG, "nichts doppelt"): Vergleichs-Tooltip "Ausgerüstet" (Item ohne Preisdaten) zeigt "AHSentinel: noch keine Preisdaten ·
   Händlerpreis 7c" UND darunter "Händler: 7c" – derselbe Wert zweimal. Eine Zeile.
+  Pos. 8 Teil 2 (08:42, Bild): Vollscan 2 ("Schnell-Vollscan gestartet …", Knopf "Scan läuft …") – Wächter zeigt "Wächter AN – wartet, bis der
+  Markt-Scan fertig ist", Runden 318 -> Sperre greift wie im Code. Zweites Bild fehlt: Nutzer 08:47 "Verbindung zum WoW-Server kurz verloren" während
+  Scan 2. VERDACHT VS-DC1 (zu messen, HOCH falls belegt): Verbindungsabbruch durch den Vollscan (Anfrage/Verarbeitung) oder Zufall? Bitte nach dem
+  nächsten /reload das Protokoll (VOLLSCAN, Zeiten, längstes Bild, Speicher) auswerten: letzte Zeilen vor dem Abbruch, Dauer seit Scan-Start,
+  ob der Scan nach dem Wiederverbinden sauber abgebrochen ist (keine hängende Sperre für Sniper/Wächter). Supervisor prüft die hochgeladenen Daten mit.
 
 >>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
   umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
