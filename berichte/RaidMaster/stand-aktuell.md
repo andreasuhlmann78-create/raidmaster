@@ -28,7 +28,6 @@
 ## Offen beim Nutzer
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 - Ingametest 3.0.54 (Testmodus): "In Instanzen" – draussen keine Leiste, im Dungeon da; kommt ZONE_CHANGED_NEW_AREA beim Betreten?
-- Ingametests 3.0.53: Einlog-Zeile, Mithelfen; RM-P1 Speicher; RM-K2.
 - Addons-Testversionen-an.bat auf den eigenen PCs ausführen.
 - Bot-Schlüssel auf den Bot-Server (Discord-Projekt).
 
