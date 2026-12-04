@@ -1418,6 +1418,14 @@ UP-DOC2 MITTEL: LIESMICH.txt (DE) und README_EN.txt Abschnitt "Addons automatisc
     erneut." 18:17:47 "geliefert (22 Dateien, gepackt 10,6 MB statt 53,9 MB, Repo 343,8 MB)" -> Rückfall auf base_tree im Feld belegt.
   - Addons: AHSentinel 0.65.522 -> 0.65.534 installiert. Suche nach RaidMaster-Datei 0.0 s.
   Damit im Feld bestätigt: UP-UPD-FRIST, UP-502-BAUM, UP-FREMD-TEIL, UP-FREMD-DOH (Rechner 1 17:05). Offen: nichts Dringendes; UP-UPD-NETZ (Absicherung) im Code.
+>>> HINWEIS UP-FREMD-VERLAUF (Nutzer 04.12. 06:30 "bitte anfangen mit Datenauswertung") – Supervisor 04.12. 06:40: VERLAUF hat Vorrang vor
+  AUSWERTUNG1/GEHIRN-PLUS. Grund: Der Zweig "ahledger" wird bei jedem Abruf ersetzt (ein Commit ohne Vorgänger) – jede Stunde ohne Verlauf ist
+  verloren. Der Supervisor hat 7 Stände (03.12. 17:02 bis 04.12. 06:10) nur lokal gesichert, aus alten Git-Objekten. Erste Gesamtwerte (nur Summen):
+  Stück im AH abends ~3,2–3,4 Mio., 06:10 2,71 Mio. (−20 % zu 20:31); Zu-/Abgänge abends 350'000–590'000 Stück/Std., nachts 65'000–250'000/Std.
+  (Aktivitätsindex sichtbar). Netto-Abgänge 13 Std. 2,82 Mio. Stück vs. AHledger-Absatz anteilig 2,38 Mio. (0,8) -> Verdacht F2 gestützt, nicht belegt:
+  AHledger-"Absatz" ≈ Verschwinden inkl. Ablauf. Für AUSWERTUNG1 daher: Zu-/Abgänge je Stunde und Item aus aufeinanderfolgenden Ständen rechnen.
+  Bitte VERLAUF so bauen, dass er auch den Stand übernimmt, wenn ein Uploader (nicht zentral) geholt hat (jeder neue Stand = 1 Datei/Eintrag).
+
 >>> NACHTRAG ZEITPLAN Job-Repo – Supervisor 04.12. 05:20: Zeitplan im Job-Repo eingeschaltet, aber nur "17 * * * *" (EIN Lauf je Stunde), nicht 17,47.
   Grund (gemessen): private Repos teilen das Actions-Kontingent des Kontos (GitHub Free: 2'000 Min./Monat, jeder Lauf zählt aufgerundet als 1 Min.).
   Letzte 30 Tage: ahanalyzerpro 537 Läufe, professionsentinel 101 (je ~1 Min.). 48 Läufe/Tag = ~1'440 Min. -> zusammen ~2'080 > 2'000 (Actions stünden
