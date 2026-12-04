@@ -10235,6 +10235,16 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ABNAHME 0.65.547 (FREMD-MAX B10 Entzaubern-Schätzung aus AHledger) – Supervisor 04.12. 04:15: ABGENOMMEN. md5 e8f7fb01002f340ee60a5ac4c9457e50 = Bericht.
+  diff -rq gegen 0.65.546: Disenchant.lua (nur neue Funktion D:DealValueShown, 0 Zeilen entfernt), Tooltip.lua (TT:AddDEShownLine an den zwei Ausgängen
+  von AddBlock2), 11 Locale-Dateien, AHAnalyzerPro.lua, toc, CHANGELOG EN/DE. SN-Dateien und UI_Buy.lua cmp gleich. grep: DealValueShown nur in
+  Disenchant.lua und Tooltip.lua – kein Weg aus Kauf, Sniper, Verkauf, Core, API. Nachgerechnet: 0,8 × 1,5 × 100 + 0,2 × 1,5 × 300 = 210 brutto ✓.
+  s487_fremd_entzaubern: 547 PASS 14/14 (UI_REAL; deDE, enUS, ptBR, zhTW), Gegenprobe 546 FAIL. Ausgabe 546 = 547: s1_tooltip, s211, s223, s228,
+  s255, s269, s377, s380, s420, s345, s10_buy_tab; s261_watch_de_load nur Messzeit-Rauschen (5.8 -> 5.5 ms, Watcher-Dateien gleich). addon_check OK.
+  Inventur der Nacht (03:35) gelesen und bestätigt: offen nur F2 (Entscheid Nutzer), B2 (Freigabe SN-Dateien nötig), B11 (nach Beleg L4),
+  GEHIRN-PLUS (nach Start UP-AUSWERTUNG1). Bis dahin nichts bauen, was einen Entscheid vorwegnimmt.
+  Im Spiel zu prüfen (Nutzer): grüne Ausrüstung ohne eigene Materialpreise -> graue Zeile "Entzaubern ≈ … – nur Schätzung" im Tooltip.
+
 >>> ABNAHME 0.65.546 (FREMD-MAX B4b Lager ohne eigenen Preis, Variante B) – Supervisor 04.12. 03:40: ABGENOMMEN. md5 6d12f1ff9f60cd4a15afde55d7028132 = Bericht.
   diff -rq gegen 0.65.545: Ledger.lua (nur neue Funktion Le:NoOwnPriceStock, 0 Zeilen entfernt), UI_Ledger.lua, 11 Locale-Dateien, AHAnalyzerPro.lua,
   toc, CHANGELOG EN/DE. SN-Dateien und UI_Buy.lua cmp gleich. Code gelesen: nur Anzeige, gebundene Items aus, AHledger nur wenn nicht alt, Netto nach
