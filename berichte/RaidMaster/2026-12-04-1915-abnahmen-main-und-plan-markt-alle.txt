@@ -1,0 +1,63 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 19:15
+Thema: (A) ZEN-500 + AKT-3 nach Abnahme 19:10 auf main. (B) Unvollständige Stände aus b1 auslassen (Ja 19:10) – Prüfzweig. (C) MARKT-ALLE – PLAN
+(Entscheid 16:57), Messwerkzeug auf Prüfzweig, offene Fragen. Umgesetzt, zur Prüfung; (C) nur Plan + Messwerkzeug, nichts sonst gebaut.
+
+A) main
+   - pruefung/uploader-2.3.38 und pruefung/zentral-eigen-2 je auf main rebased (ohne Konflikt), Tests 333 bzw. 344 bestanden, fast-forward.
+     main = b8f17c97264d510ca2002e6ec628f9da267e6f53 (darin 08667779 = 2.3.38, 1cd8e76e = Teil 2, b8f17c97 = AKT-3).
+   - origin/main: download/RaidMasterUploader.zip md5 0f9bcdd2b804c19d6264b78dd7d14d14, uploader.py VERSION "2.3.38" -> Selbst-Update aller Uploader.
+   - Job-Repo: ref = b8f17c97264d510ca2002e6ec628f9da267e6f53 (zentral mit ZEN-500, eigene Scans, AKT-3).
+B) Prüfzweig pruefung/zentral-eigen-3, Commit 3afe3a82b355c415f64f6395fe2f89cc49e7fc38 (auf main b8f17c97)
+   - eigen.py: Stände aus index.json "unvollstaendig" werden nie als Vergleichsstand genommen; gibt es ≤ 2 Std. nur einen unvollständigen -> Zeile
+     "kein Verlauf-Stand" (lieber keine Zahl als eine falsche). Gleiche 95-%-Regel (AKT-3). Tagesgang ist noch nicht gebaut – die Regel gilt dort beim Bau.
+   - Tests 2 neu (näherer Teil-Stand übergangen -> vollständiger 60 Min. vorher; nur Teil-Stand in der Nähe -> keine Zeile). Alle 346 bestanden.
+
+C) MARKT-ALLE – Plan
+ 0. HINWEIS (Bedingungen): AHledger-Bedingungen aus der Mail (entscheide.md 01.12. 17:27): "nur neueste Tabelle (kein Verlauf/Archiv daraus),
+    höchstens 1 Abruf/Std./Markt, kein API-Schlüssel, nur zweite Quelle, Nennung, gilt nur solange kostenlos". Die Doku (gelesen 04.12.) sagt dazu
+    ab 10.12.: "answers must not be kept past their cache time without a commercial licence". Der Nutzer hat am 04.12. 16:57 entschieden: Verlauf bleibt
+    (privates Repo). MARKT-ALLE vervielfacht das, falls Verläufe für weitere Märkte entstehen -> Vorschlag unten (5): Verlauf NUR für unseren Markt
+    wie heute; alle anderen Märkte nur "neueste Tabelle". Bitte bestätigen.
+ 1. Quellen (gemessen bzw. belegt)
+    - AHledger: nur WoW Forever, 40 Märkte forever.<normal|pvp|rp|rppvp>.<alliance|horde>.<us|eu|cn|kr|tw>; Liste: GET /v1/markets (Doku).
+      Märkte sind NICHT je Realm, sondern Region × Regelsatz × Fraktion (Doku; passt zu AHS-Markt "Alle|Horde").
+    - Blizzard-API (Discord-Bericht MN8b 16:42): Retail (Realm-Gruppe ≤ 17 MB + Waren je Region ~15–17 MB) und Progression (0,06–0,25 MB);
+      Era/HC/SoD/Anniversary: Index ja, Auktionen 404; Forever: nicht vorhanden.
+    - Era/HC/SoD/Anniversary: keine Quelle ausser eigenen Scans.
+ 2. Was wir über die Spieler wissen (Daten-Repo main, nur gelesen, nur gezählt): AHSentinel-Daten liegen für die Welten forever, anniversary,
+    classic_era und retail vor; in den Dateien stehen "realm" und "faction" (Horde und Alliance kommen vor) und die Markt-Schlüssel von AHS
+    ("Alle|Horde", "Alle|Neutral", vereinzelt "<Realmname>|Neutral"). Eine Region steht NICHT drin.
+ 3. Erkennen des Markts (Uploader, je WoW-Ordner und Konto)
+    - Welt aus dem WoW-Ordner (_classic_era_, _anniversary_, _retail_, _classic_, Forever-Client) – kennt der Uploader heute schon (Ordner-Suche).
+    - Fraktion: AHSentinelDB "faction" (+ Markt-Schlüssel).
+    - Region: WTF/Config.wtf (SET portal / realmList) – Verdacht, zu messen: welcher Eintrag beim Forever-Client EU/US/… eindeutig zeigt.
+    - Regelsatz (normal/pvp/rp/rppvp): Forever-Realmnamen enthalten offenbar Region und "PvP" (gesehen: "… EU5 Realm 8 PvP") – Verdacht: Tabelle
+      Realmname -> Regelsatz/Region nötig. Vorschlag: AHS speichert im Spiel GetRealmName() + (falls vorhanden) GetCurrentRegion() und den
+      Realm-Typ; sonst feste Tabelle im Uploader, gepflegt aus /v1/markets bzw. der Forever-Realmliste. Eigener AHS-Auftrag.
+    - Ergebnis je Konto: Markt-Kennung, z. B. "forever.pvp.horde.eu", "retail.eu.<CR-ID>", "progression.eu.<CR-ID>", "era.eu.<Realm>" (nur eigene).
+ 4. Holen
+    - AHledger je Markt GENAU wie heute (≤ 1/Std. je Markt, If-None-Match, Retry-After, User-Agent, kein Schlüssel). Teilen im Zweig "ahledger" je
+      Markt: ahledger/<markt>.txt + fremd.json {"maerkte": {markt: meta}}. Alte Dateien ahledger.txt/fremd.json für forever.pvp.horde.eu werden
+      weiter geschrieben, bis alle Uploader ≥ der neuen Version sind (2.3.38 liest nur diese).
+    - Zentral (Job-Repo): holt stündlich nur die BENÖTIGTEN Märkte (Liste aus dem Daten-Repo: je Uploader "maerkte" im stand.json), nicht alle 40.
+    - Spieler ohne Daten-Repo (AHS öffentlich, Uploader ohne Gilden-Zugang): Uploader holt seinen Markt selbst (≤ 1/Std.), kein Teilen.
+    - Retail/Progression: Zugang NUR auf dem Bot-Server (Discord) – Bot holt stündlich die benötigten Realm-Gruppen + Waren, verdichtet je Item
+      (minBuyout, Menge, Median) und legt sie privat ab (Daten-Repo, Zweig "blizzard"); Uploader nimmt sie wie "ahledger". Weg mit Discord abstimmen.
+ 5. Ablage: Zweig "ahledger" nur neueste Tabelle je Markt (keine Historie). Verlauf (Zweig "verlauf") weiter NUR forever.pvp.horde.eu, sonst
+    40 × 68 KB × 24 = ~65 MB/Tag -> Daten-Repo-Grenze 1 GB in ~2 Wochen (gerechnet, nicht gemessen).
+ 6. Datei für AHS: Fremd.lua Format 2: AHSentinelFremdDB = { format = 2, maerkte = { ["forever.pvp.horde.eu"] = { quelle = "AHledger", stand, geholt,
+    felder, items }, … } } – NUR die Märkte der Charaktere auf diesem Rechner (Speicher im Spiel). Format-1-Felder für den bisherigen Markt bleiben
+    oben stehen, bis AHS Format 2 liest (alte AHS nie brechen). Nennung "Prices from AHledger (ahledger.com)" je Quelle; Alter je Markt.
+ 7. Messung vor dem Bau (Auftrag: Grösse je Markt, Dauer) – ich darf/kann nicht selbst abrufen (Cloud ohne Zugang, Regel "keine eigenen Abrufe"):
+    Werkzeug zentral/maerkte_messen.py + Vorlage maerkte-messen.yml, Prüfzweig pruefung/zentral-maerkte-messen-1, Commit
+    1e2ecea31177b908cc328db5a47b3d03cb580dc0 (nur neue Dateien, Zip unverändert). EINMAL von Hand im Job-Repo: 1× /v1/markets + je Markt 1× Tabelle
+    = höchstens 41 Abrufe (+ je 429 ein Versuch nach Retry-After), Pause 3 s, kein Schlüssel, nichts gespeichert; Ausgabe je Markt Status/Bytes/Zeilen/
+    Dauer/Alter. Tests 4 (Zählung, Pausen, Retry-After, Kopf je Markt, Vorlage ohne Geheimnis). Bitte annehmen und einmal laufen lassen.
+ 8. Offene Fragen (Supervisor/Nutzer)
+    a) Verlauf nur für unseren Markt (Vorschlag) – oder auch für weitere Märkte (Grösse!)?
+    b) Region/Regelsatz: aus AHS (neuer AHS-Auftrag) oder feste Realm-Tabelle im Uploader?
+    c) Retail/Progression: Bot-Server holt und legt privat ab (Vorschlag) – einverstanden? Welche Realms: nur die der Gilde (aus stand.json)?
+    d) Spieler ohne Daten-Repo: eigener Abruf je Uploader ok (jeder ≤ 1/Std. für seinen Markt)?
+    e) AHledger: Bedingung "nur zweite Quelle" – bei Märkten ohne eigene Scans wäre AHledger die EINZIGE Quelle. Ok so oder AHledger fragen?
+ 9. Stufen nach Annahme: S1 Messung · S2 Erkennen + Markt-Liste im stand.json · S3 Teilen je Markt + Zentral nur benötigte · S4 Fremd.lua Format 2
+    (mit AHS) · S5 Blizzard über Bot (mit Discord). Jede Stufe eigener Prüfzweig, Uploader-Version je Stufe.
