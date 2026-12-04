@@ -168,6 +168,14 @@ class Verlauf:
                 entries[aktivitaet.DATEI] = files[aktivitaet.DATEI]          # aktivitaet.json unverändert lassen
             self.log(f"Aktivität: Fehler ({type(e).__name__}: {str(e)[:200]}) – Stand trotzdem gesichert.")
             akt = {}
+        unpl = None
+        try:                                                              # Plausibilität – stoppt das Sichern ebenfalls nie
+            unpl = self._unplausibel(files, entries, stand, items)
+        except Exception as e:  # noqa: BLE001
+            entries.pop(aktivitaet.UNPLAUSIBEL, None)
+            if files.get(aktivitaet.UNPLAUSIBEL):
+                entries[aktivitaet.UNPLAUSIBEL] = files[aktivitaet.UNPLAUSIBEL]
+            self.log(f"Plausibilität: Fehler ({type(e).__name__}: {str(e)[:200]}) – Stand trotzdem gesichert.")
         alle = [int(s[0]) for s in index["staende"]]
         verdichtet = self._verdichten(files, entries, max(alle))          # Frist ab dem NEUESTEN Stand (Nachtragen alter Stände)
         lk = luecken(alle)
@@ -183,6 +191,9 @@ class Verlauf:
         elif not self.api.create_ref(BRANCH, commit):
             self.api.set_ref(BRANCH, commit)
         groesse = sum(int(e.get("size") or 0) for e in self.api.tree(commit))
+        if unpl is not None:
+            self.log(f"Plausibilität: {unpl} Item(s) mit minBuyout ÷ med7 > {aktivitaet.UNPLAUSIBEL_HOCH:g} oder < {aktivitaet.UNPLAUSIBEL_TIEF:g} "
+                     "(nicht in Preis-Kennzahlen)")
         if akt.get("abgang_h") is not None:
             self.log(f"Aktivität: Zugänge {akt['zugang_h']}/Std., Abgänge {akt['abgang_h']}/Std. über {akt['dt_min']} Min., "
                      f"Abgang ÷ AHledger-Absatz {akt['abgang_zu_absatz']}, Stück im AH {akt['menge']}")
@@ -233,6 +244,21 @@ class Verlauf:
         doc = {"format": 1, "felder": "siehe zentral/aktivitaet.py", "staende": [alt[k] for k in sorted(alt)]}
         entries[aktivitaet.DATEI] = self.api.blob(json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8"))
         return z
+
+    def _unplausibel(self, files: dict, entries: dict, stand: int, items: dict) -> int:
+        """IDs der unplausiblen Items dieses Stands in auswertung/unplausibel.json (neueste UNPLAUSIBEL_STAENDE Stände). Rückgabe: Anzahl."""
+        ids = aktivitaet.unplausibel(items)
+        doc = {"format": 1, "regel": f"minBuyout/med7 > {aktivitaet.UNPLAUSIBEL_HOCH:g} oder < {aktivitaet.UNPLAUSIBEL_TIEF:g}", "staende": {}}
+        if files.get(aktivitaet.UNPLAUSIBEL):
+            try:
+                doc["staende"] = json.loads(self.api.blob_text(files[aktivitaet.UNPLAUSIBEL]).decode("utf-8"))["staende"]
+            except (ValueError, KeyError, TypeError):
+                self.log("Plausibilität: unplausibel.json unlesbar – neu begonnen.")
+        doc["staende"][str(int(stand))] = ids
+        for k in sorted(doc["staende"], key=int)[:-aktivitaet.UNPLAUSIBEL_STAENDE]:
+            del doc["staende"][k]
+        entries[aktivitaet.UNPLAUSIBEL] = self.api.blob(json.dumps(doc, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+        return len(ids)
 
     def _verdichten(self, files: dict, entries: dict, neuester: int) -> list[str]:
         """Tage, die ganz älter als STUNDEN_TAGE Tage vor dem neuesten Stand sind -> Tageswerte; Stundendateien aus dem Baum."""
