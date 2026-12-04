@@ -1,0 +1,43 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe "Blueposts", Lauf 04.12.2026 07:50 MEZ (06:50 UTC). Letzter Stand: 03.12.2026 21:45 MEZ.
+Quellen: Forenkategorie direkt diesmal nicht freigegeben (Abruf ohne Erlaubnis). Per Websuche gefunden und direkt
+gelesen: US-Thread 2403040 Post #18 (Titel jetzt "WoW: Forever Hotfixes - December 3, 2026", Kaivax, 04.12.2026
+00:06 UTC). Keine späteren Posts im Thread. Websuche: sonst kein neuer WoW-Forever-Blue-Post seit 01.12.
+Keine Schwere HOCH, kein MITTEL. Nur Hinweise NIEDRIG – kein neuer Auftrag nötig.
+
+NEUER BLUE-POST
+Kaivax "WoW: Forever Hotfixes – December 3, 2026" (aktiv, Hotfix)
+  https://us.forums.blizzard.com/en/wow/t/2403040/18
+  Nichts zu Auktionshaus, Einzahlung, Post, Händlerpreisen, Berufen/Rezepten, Addon-API/Interface, Chat, Gilde,
+  Raid-Sperren, Wartung, Schliesskassetten-Fix oder Rückkehr der Schurkengifte zu BoE.
+
+1) BuffSentinel – NIEDRIG (Hinweis)
+   Hexenmeister Dämonologie: Demonic Aegis liess Dämonenhaut/Dämonenrüstung beim Betreten oder Verlassen einer Instanz
+   abfallen – behoben. BuffSentinel prüft diese Rüstung (Data/Warlock.lua Z. 16, auras 28176/706/687, geprüft in
+   download/BuffSentinel-0.9.104.zip). Bisher konnten nach jedem Instanzwechsel "fehlt"-Hinweise kommen; das war richtig
+   (Buff war wirklich weg), jetzt seltener. Kein Fehler im Addon, keine Änderung nötig.
+   Düsterbruch-Tribut-Buffs bleiben nach dem Tod nicht mehr erhalten. BuffSentinel führt die Tribut-Buffs nicht
+   (kein Treffer für 22817/22818/22820) -> nichts zu tun.
+   Schurke: Relentless Strikes wird nicht mehr immer als 5/5 behandelt; Shank-Abklingzeit wird durch Preparation
+   richtig zurückgesetzt.
+
+2) ThreatSentinel – NIEDRIG (Hinweis)
+   Paladin Vergeltung: Auge um Auge trifft jetzt den Gegner, der den Paladin getroffen hat (nicht das aktuelle Ziel), und
+   löst bei kritischer HoT-Heilung keinen Schaden mehr aus. Bedrohung kann dadurch auf einen anderen Gegner gehen als das
+   Ziel. Nur Hinweis; Bedrohung liest ThreatSentinel aus dem Client.
+   Sanctified Judgements gibt mit Benediction nicht mehr zu viel Mana zurück.
+
+3) LevelPilot – NIEDRIG (Hinweis): Quest "A Crumpled-Up Note" fällt in Schwarzfelstiefen nicht mehr für die Horde.
+   Stratholme: Baron Totenschwur öffnet das äussere Fallgitter bei Tod oder Zurücksetzen.
+
+4) ProfessionSentinel / AHSentinel – NIEDRIG: Discombobulator Ray (Ingenieur-Gegenstand) wirft Ziele jetzt vom
+   Reittier. Keine Rezept- oder Preisänderung. Angelwettbewerb Schlingendorntal: Leckerfisch-Schwärme bleiben nach den
+   Gewinnern bis Ende bestehen (kaum Markt-Einfluss, nur beobachten).
+
+5) RaidMaster / Discord – nichts. Sturmwind-Ausrufer zu Rend Schwarzfaust (nur Darstellung).
+
+VORGEMERKT (unverändert): Schliesskassetten-Fix ohne Termin; Rückkehr Schurkengifte/Blendungspulver zu BoE;
+Mindest-Einzahlung 1c weiter nicht als aktiv bestätigt (Messauftrag 23.11.).
+
+Vorschlag an den Supervisor: höchstens Hinweis-Zeilen in BuffSentinel/ThreatSentinel/LevelPilot, kein Auftrag.
