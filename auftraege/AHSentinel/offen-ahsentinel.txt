@@ -1,3 +1,8 @@
+>>> ABNAHME 0.65.561 (GEHIRN-PLUS AHS-Teil Stufe 1 + GEHIRN-30T) – Supervisor 04.12. 23:30: md5 44f0f51f… = Bericht; neu Param.lua (Code), Diag, toc;
+  SN gleich ✓. Stufe 1 ändert keine Rechnung (Test: Marktwert/Lohnt-bis gleich mit/ohne Datei) ✓; Prüfstein-Fälle speichern nur Item/Zeit/eigenen
+  Preis/Gruppe, keine AHledger-Werte (grep in Param.lua: kein Speichern von tief30/hoch30/med7/med30/absatz) ✓; Datei-Prüfung (Markt, Format, Ablauf,
+  Grenzen) wie Uploader 2.3.39 ✓. Test selbst: s503 24/24, Gegenprobe 560 FAIL ✓. ANGENOMMEN. s448/s272 Zeitmessungen unter Last: weiter beobachten (NIEDRIG).
+
 >>> ABNAHME 0.65.560 (MESSEN-LOG1) – Supervisor 04.12. 22:35: md5 3d01d5e0… = Bericht; nur Diag.lua/Messen.lua (+ Version/CHANGELOG), SN gleich ✓.
   Ursache belegt (Diag Store nur im Entwicklermodus) ✓ – meine Vermutung "/reload" war falsch, danke. Test selbst: s501c_a/_b 5/5 + 9/9, Gegenprobe 559 _b FAIL 6 ✓.
   ANGENOMMEN – Nutzer misst die übrigen Clients mit 0.65.560 (Anniversary nochmals für die ausführlichen Zeilen).
