@@ -1,0 +1,33 @@
+AHSentinel 0.65.561 – GEHIRN-PLUS AHS-Teil Stufe 1 + AHS-GEHIRN-30T (HOCH, Entscheide 03.12. 20:29, 04.12. 20:02/20:12 "sofort") – umgesetzt, zur Prüfung
+Zeit 22:44 (Europe/Zurich, 04.12.). Dauerlauf 24/7.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (neue Datei Param.lua; Diag KEEP_KINDS PARAM/PRUEFSTEIN; DB_SHAPE fullScan.band30; toc; SN-Dateien unverändert)
+  Stufe 1 laut eigenem Plan 03.12. 20:50 Punkt 10 (angenommen 21:05): LESEN + PRÜFEN + RÜCKFALL, KEINE Anwendung in Rechnungen.
+  A) Parameterdatei AHSentinelParamDB (Format 1 wie Plan RaidMaster 2030 Punkt 3): P:State() = gültig / fehlt / ungültig (Format, stand, gueltig_bis) /
+     alt (jetzt > gueltig_bis) / fremder Markt (markt-Feld ≠ forever.pvp.horde.eu, nicht Forever, nicht Horde, neutrales AH, Region ≠ EU – wie Fremd F:DB).
+     Grösse: höchstens 3'000 Items / 64 Gruppen, Rest nicht gelesen, falsche Typen übergangen – Prüfung einmal je Datei (stand), Protokoll PARAM.
+     Zugriff P:Item(id) {prior,w,status}, P:Group(g) {k_absatz,tag,woche,elast,status,an}; nil = Rückfall. Nichts gespeichert. Beim Laden Zeile PARAM.
+  B) 30-Tage-Merkmale (Laufzeit, aus der AKTUELLEN Tabelle über Fremd:Get – Uploader oder AHledgerAPI, nie gespeichert): P:Feature(id) =
+     d730 = Ø7/Ø30−1, richtung (steigt/fällt erst ab ±RAUSCH 25 %, sonst "Rauschen"), lage im Band tief30–hoch30 (eigener frischer Preis ≤ 6 Std., sonst Ø7),
+     absatz (AHledger, geschätzt), Gewicht w = 1/(1 + n/3), n = eigene Preis-Punkte der letzten 7 Tage (L2: sinkt mit eigenen Scans).
+     Feste Parameter aus dem 30-Tage-Blick: RAUSCH 0,25 · RAUSCH_Q 0,18 (unteres Viertel) · ANGEBOT_DRUCK 0,20 · WOCHENENDE −0,025 (nur Hinweis).
+  C) Prüfstein L3 "unten im Band + Absatz hoch federt in 7 Tagen zurück?": nach jedem eigenen Scan Hintergrund-Aufgabe "kern:band30" (pausiert beim
+     Snipen wie alle kern:-Aufgaben, A:Pause je Item): Fall = { Item, Zeit, EIGENER Preis, Gruppe } – KEINE AHledger-Werte gespeichert; Gruppe "unten"
+     (Lage < 25 %, Absatz ≥ 20/Tag – Schwelle VERDACHT, ZU MESSEN) und Vergleich "oben" (Lage > 75 %); nach 7 Tagen ±1 Tag mit frischem eigenem Preis:
+     n, gestiegen (≥ +18 %), gefallen (≤ −18 %), Summe der Änderung; ohne frischen Preis nach 8 Tagen "verfallen" (gezählt). Höchstens 300 offene Fälle,
+     ein Fall je Item. Protokoll PRUEFSTEIN mit Trefferquote je Gruppe. L4 (Anwenden) erst nach Beleg "unten" messbar besser als "oben" – Entscheid.
+  Grenzen: kein Verlauf aus AHledger; nichts in Kauf/Sniper/Wächter/Einstellen (Stufe 1 ändert keine Rechnung – Test).
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s503_gehirn_param (24): fehlt/ungültig/alt/fremder Markt (Datei-Markt, Allianz) -> Rückfall; gültig -> Item/Gruppe lesbar, fehlende nil; 3'050 Items ->
+    3'000 gelesen + Protokoll; Marktwert und Lohnt-bis gleich mit/ohne Datei (prior 999'999); Merkmale d730 −33 % = fällt, Lage, Absatz, 0 < w ≤ 1;
+    Prüfstein: Fall eröffnet (unten), nur 4 Felder (keine AHledger-Werte), nach 7 Tagen +30 % -> gestiegen, Text. 12 Sprachen + altes AH PASS;
+    Gegenprobe 0.65.560 FAIL (A.Param fehlt).
+  FULL geteilt (run_par.sh, PAR=2, allein): 760 bestanden, 2 fehlgeschlagen – beide Zeitmessungen, einzeln wiederholt grün:
+    s272_testroutine_alles (auto:V T310 Zeit; wie FULL 551) -> einzeln PASS 28/28; s448_remember1_messung (wie FULL 557, wieder mit der Zeile
+    "500 Rezepte gemerkt von 520") -> einzeln 2× PASS. Ursache s448 NICHT belegt (Verdacht: Zeitabhängigkeit unter Last; die 520-Zeile stammt aus
+    s449) – bleibt als offener Punkt NIEDRIG. Gesamt 2514 s. SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: "## AHSentinel-0.65.561.zip: OK" (OK 56 / FEHLER 0)
+md5 Zip: 44f0f51f4f92fd76a9ec15452d000dda
+NÄCHSTE: ANN-DURCH1 (Blizzard-AH scheint durch, Anniversary – Ursache im Nachbau messen), AHS-WA-AHLEDGER, Plan AHS-DATEN-NUTZEN, MARKT-ALLE, W4, Stufe 2 GEHIRN
+  (Anwendung Prior für die Anzeige, sobald RaidMaster die erste Datei liefert).
