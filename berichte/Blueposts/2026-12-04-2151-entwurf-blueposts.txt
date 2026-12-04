@@ -1,0 +1,77 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe "Blueposts", Lauf 04.12.2026 21:51 MEZ (20:51 UTC). Letzter Stand: 04.12.2026 07:50 MEZ.
+Quellen: Blizzard-Foren direkt diesmal nicht freigegeben (Abruf des neuen US-Threads 2438971 ohne Erlaubnis).
+Gefunden per Websuche; Inhalt nur über Zweitquellen gelesen (Warcraft Tavern, Seramate/Wowhead), gegengeprüft mit
+classicwowforever.com/blue-tracker (Liste bis 03.12. 16:06 PT). Blue-Post 2438971 selbst NICHT gelesen -> Werte
+gelten als "laut Zweitquelle", bis die Prüf-Sitzung den Post selbst liest.
+Keine Schwere HOCH. Nichts zu Auktionshaus, Einzahlung, Post, Händlerpreisen, Berufen/Rezepten, Addon-API/Interface,
+Chat, Gilde, Schliesskassetten-Fix oder Rückkehr der Schurkengifte zu BoE.
+
+NEUE POSTS
+A) Kaivax "Class Tuning Incoming – December 4-7" (US 2438971, 04.12.2026)
+   https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971
+   Zweitquelle: https://www.warcrafttavern.com/forever/news/hunter-nerfs-rogue-buffs-wow-forever-class-tuning-for-december-4-7
+   Zwei Hotfix-Wellen: ein Teil "heute" (04.12.), der Rest Montag 07.12. Welche Änderung in welche Welle fällt,
+   nennt die Zweitquelle NICHT -> Status: teils aktiv seit 04.12., Rest angekündigt für 07.12.
+   Inhalt (laut Zweitquelle, neu / alt):
+   - Druide Wildheit: Zermalmen (Maul) Bedrohungs-Multiplikator 1.2 (1.75); Aufschlitzen (Lacerate) Waffenschaden 1.5
+     (3.33), DoT 2.3 (3.33); Primal Bite 2.1 (3); Natürliche Reaktion Ausweichen 2–10 % (1–5 %); Dickes Fell mehr Rüstung.
+   - Paladin: Rechtschaffener Zorn Bedrohung +80 % (+33 %); Seal of Fury / Judgement of Fury / Heiliger Schild ca.
+     -18 % Schaden; Seal of Fury wandelt 100 % des Schadens in Absorption (50 %); Improved RF Schadensminderung 4/8/12 %.
+     Heilig: Heiliger Schock +20 % Heilung, Oath of Light ca. +50 %.
+   - Jäger: Schaden aller Spezialisierungen gesenkt (vor allem PvP); Arkaner Schuss ca. -30 %; Mal des Jägers 90 RAP
+     (143); Aura des Volltreffers 90 RAP (100); Lone Wolf 15 % (20 %); Salve 30 s Abklingzeit; Strider Kick teilt
+     Abklingzeit mit Gezieltem Schuss/Mehrfachschuss; Summon Hawk ca. -25 %.
+   - Priester Schatten: Schattenwirken 3 % je Stapel (2 %); Improved Mind Flay 18/25 % (10/20 %).
+   - Schurke: Ausweiden +11 %, Tödliches Gift +35 %, Sofort wirkendes Gift +20 %, Blutung +18 %; Verstümmeln 100 %
+     Waffenschaden, +50 % gegen vergiftete Ziele; Aggression 10/20/30 %; Blutsturz 145 %/210 %; Boot Knife: nächster
+     Finishing Move 10 Energie billiger (Proc); Death Mark Obergrenze +50 %.
+   - Schamane: Call of Thunder halbiert Mana von Blitzschlag/Kettenblitzschlag; Lightning Mastery 2 min (3);
+     Maelstrom Weapon +1–9 % Zaubertreffer und +3–15 % Blitzschlag je Stapel.
+
+B) Wowhead "Tier Set Bonuses Updated for WoW: Forever's First Raid Tier" (04.12.2026) – KEIN Blue-Post; laut Wowhead
+   von Blizzard bestätigt, Platzhalter-Boni per Hotfix ersetzt, evtl. nicht endgültig. Zum Finden/Gegenprüfen:
+   https://www.wowhead.com/news=384092/tier-set-bonuses-updated-for-wow-forevers-first-raid-tier
+   Betrifft Raid-Ausrüstung -> Sache der geplanten Aufgabe "Raids und Taktiken". Für Addons nur Hinweis (unten).
+
+C) Blizzard-News "World of Warcraft: Forever Raids Go Live December 9" (03.12.2026 12:00 PT = 20:00 UTC), bisher
+   nicht vermerkt (Lauf 03.12. 21:45 hatte ihn nicht). Laut classicwowforever.com-Spiegel: Barrow Deeps (10),
+   Hyjal-Gipfel (20), Onyxias Hort (40) öffnen 09.12. 15:00 PST (= 10.12. 00:00 MEZ) für Stufe 60; Onyxia braucht
+   Drakefire-Amulett (Fraktions-Questreihe); Wochen-Reset-Zeiten je Region im Post (genaue Zeiten NICHT gelesen).
+   Raid-Inhalte -> geplante Aufgabe "Raids und Taktiken". Für Addons nur der Termin (unten).
+
+BEWERTUNG JE PROJEKT
+1) ThreatSentinel – NIEDRIG (Hinweis + Messauftrag, kein Fehler)
+   ThreatSentinel liest Bedrohung aus dem Client (ThreatAccess.lua, Modus AUTO/DISPLAY) und hat keine festen
+   Multiplikatoren (geprüft in download/ThreatSentinel-2.5.33.zip: kein Treffer für 1.75/Maul-Werte). Anzeige bleibt
+   richtig. Betroffen ist nur der Text DEFICIT_DRUID "Zermalmen reicht" / "Maul is enough" (Locales.lua Z. 21/808,
+   genutzt in Threat.lua Z. 78, Core.lua Z. 588, TestMode.lua Z. 44): Mit Zermalmen 1.2 statt 1.75 bringt der Bär
+   deutlich weniger Bedrohung je Schlag; ob der Rat noch stimmt, ist Verdacht, zu messen (Bär-Bedrohung je Kampfsekunde
+   vor/nach 07.12.). Paladin: Rechtschaffener Zorn +80 % – Erkennung über Aura 25780 bleibt gleich.
+   Vorschlag Test (falls Supervisor überträgt): T-BP-2026-12-04-1 – Druiden-Hinweis bei Bedrohungsrückstand im Testmodus
+   prüfen und nach dem 07.12. mit einer Messung im Spiel abgleichen.
+
+2) BuffSentinel – NIEDRIG (Hinweis)
+   Nur Werte geändert (Mal des Jägers, Aura des Volltreffers, Schattenwirken, Maelstrom Weapon). BuffSentinel prüft
+   Vorhandensein, keine festen RAP-Werte (download/BuffSentinel-0.9.104.zip: kein Treffer für 143/100 RAP). Neuer bzw.
+   geänderter Proc: Schurke Boot Knife (verbilligt nächsten Finishing Move) – nur falls BuffSentinel Schurken-Procs
+   anzeigt, später ergänzen; kein Fehler. Tier-Set-Boni (B) ändern Abklingzeiten (z. B. Herausforderndes Gebrüll/Ruf
+   -300 s, Barkskin, Last Stand) – nur relevant, falls Abklingzeiten fest hinterlegt sind (nicht geprüft, zu prüfen).
+
+3) RaidMaster / Discord – NIEDRIG (Termin)
+   Raid-Öffnung 09.12. 15:00 PST = 10.12.2026 00:00 MEZ (offiziell, Blizzard-News 03.12.). Falls RaidMaster/Discord-Bot
+   Raidtermine oder Sperren-Resets anzeigt: Wochen-Reset-Zeit je Region aus dem Blizzard-Post übernehmen (vorher lesen).
+
+4) AHSentinel / ProfessionSentinel – NIEDRIG (Markt, nur beobachten)
+   Raid-Öffnung 09./10.12. und Tier-Boni: Nachfrage nach Verbrauchsgütern/Resistenz-Material zum Raidstart (passt zu
+   markt-strategie.md Z. 705, schon vermerkt). Jäger-Nerf/Schurken-Buff ändern evtl. Nachfrage nach Pfeilen/Giften –
+   nur beobachten, keine Regel. Keine Rezept- oder Preisänderung.
+
+5) LevelPilot, GuildSentinel – nichts.
+
+VORGEMERKT
+- NEU: 07.12.2026 zweite Welle "Class Tuning" -> nächster Lauf nach dem 07.12. als aktiv vermerken; Blue-Post 2438971
+  selbst lesen (Aufteilung heute/07.12.).
+- NEU: 09.12. 15:00 PST / 10.12. 00:00 MEZ Raid-Öffnung (Blizzard-News 03.12.).
+- Unverändert: Schliesskassetten-Fix ohne Termin; Rückkehr Schurkengifte/Blendungspulver zu BoE.
