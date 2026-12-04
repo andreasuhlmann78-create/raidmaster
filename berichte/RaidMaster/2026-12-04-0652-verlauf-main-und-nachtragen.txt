@@ -1,0 +1,25 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 04.12.2026 06:52
+Thema: (1) UP-FREMD-VERLAUF nach Abnahme 07:05 auf main. (2) Einmaliges Nachtragen der 7 alten Stände – gebaut, Prüfzweig. Umgesetzt, zur Prüfung.
+(Zeiten im Auftrag 07:05/07:10 liegen nach meiner Uhr 06:52 – Uhren der Sitzungen weichen ab, Verdacht; Reihenfolge laut Git stimmt.)
+
+1. VERLAUF auf main
+   - pruefung/zentral-verlauf-1 auf origin/main rebased (ohne Konflikt), Diff nur zentral/verlauf.py, zentral/zentral.py, tests/test_verlauf.py.
+   - Tests 314 bestanden. git merge --ff-only, main gepusht: Commit 144b93edc98bc5db7dad46ea6b50db20478545f7. Zip auf main md5 6ec362a5 (unverändert).
+   - Für das Job-Repo: ref = 144b93edc98bc5db7dad46ea6b50db20478545f7 (enthält verlauf.py). Wird (2) angenommen, danach dessen Commit von main.
+
+2. Nachtragen (Prüfzweig pruefung/zentral-einspielen-1, Commit efafebc591abe70f6718bbd1f59fd45892d60873, Zip unverändert)
+   - zentral/einspielen.py: liest Zweig "verlauf-import", je Datei ahledger-<Unixzeit>.txt: fremd.parse_table, Zeit im Namen = Zeit im Kopf,
+     dann Verlauf.ablegen(von = "nachgetragen"). Nie überschreiben (vorhanden -> übersprungen). Zweig "verlauf-import" wird NUR gelöscht, wenn keine
+     Datei einen Fehler hatte; sonst bleibt er und der Lauf endet mit Code 1. Kein Abruf bei AHledger. Protokoll nur Zahlen.
+   - zentral/einspielen.yml: Vorlage, nur "Run workflow" (kein Zeitplan), concurrency group "ahledger" wie der stündliche Lauf (nie gleichzeitig
+     am Zweig "verlauf"), gleicher Schlüssel DATEN_TOKEN, contents: read. Einsetzen im Job-Repo: RAIDMASTER_COMMIT = angenommener Commit.
+   - verlauf.py: sichern() ruft neu Verlauf.ablegen() (gleicher Ablauf). Zwei Berichtigungen fürs Nachtragen alter Stände:
+     a) 30-Tage-Frist ab dem NEUESTEN Stand im Index (vorher: ab dem gerade abgelegten – bei alten Ständen falsch).
+     b) Ist der Tag schon zu Tageswerten verdichtet, wird ein alter Stand NICHT abgelegt (sonst würde die Tagesdatei aus einer Stunde neu gebaut).
+   - Tests: test_einspielen.py 6 neu (7 Stände + Zweig gelöscht + Index/Lücken; laufender Verlauf + Import gemischt, bestehende Datei unverändert;
+     ungültig/Name/Zeit -> Zweig bleibt; ohne Zweig "leer"; verdichteter Tag unverändert; Vorlage). Alle Uploader-Tests 320 bestanden.
+   - Trockenlauf am echten Zweig "verlauf-import" (e1489f8, nur lokal gelesen, nichts geschrieben): alle 7 Dateien gültig, Name = Kopfzeit,
+     Pfade verlauf/2026-12-03/1602, 1655, 1736, 1858, 1931 und 2026-12-04/0232, 0510 (UTC), 7'051–7'199 Items, je 67–69 KB.
+     Der Stand 05:10 UTC ist vermutlich schon vom stündlichen Lauf im Verlauf (-> "schon vorhanden 1", Verdacht bis zum Lauf).
+   - Ablauf nach Annahme: ich rebase + fast-forward main; Supervisor legt einspielen.yml einmal ins Job-Repo, startet es einmal, liest die Zeile
+     "Nachtragen: Dateien 7; abgelegt …" und darf die Datei danach wieder entfernen.

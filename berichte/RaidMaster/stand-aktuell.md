@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 04.12.2026 06:45 · Addon 3.0.54 (stabil) · Uploader 2.3.37 (main 03f08be9, md5 6ec362a5) · VERLAUF auf Prüfzweig
+## Stand 04.12.2026 06:52 · Addon 3.0.54 (stabil) · Uploader 2.3.37 (md5 6ec362a5) · VERLAUF auf main 144b93ed · Nachtragen auf Prüfzweig
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -8,7 +8,7 @@
 - UP-FREMD1-C: Uploader 2.3.32 angenommen 05:25, rebased + fast-forward auf main (b6155cc4), Zip md5 65ef03d4. Frist weg,
   8 Spalten, User-Agent mit App-Name. Berichte 0504 und 0530.
 - Uploader 2.3.37 (zentraler Abruf) angenommen 05:10, fast-forward main 03f08be9. Zeitplan Job-Repo 17 * * * * (Supervisor).
-- UP-FREMD-VERLAUF gebaut: Prüfzweig pruefung/zentral-verlauf-1 d0b5fc68 (nur zentral/, Zip unverändert), Bericht 0645-fremd-verlauf.
+- UP-FREMD-VERLAUF angenommen 07:05, fast-forward main 144b93ed. Nachtragen 7 alter Stände: Prüfzweig pruefung/zentral-einspielen-1 efafebc5 (Bericht 0652).
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 - Offizier B läuft mit Uploader 2.3.30 (Supervisor 28.11. 20:15).
 
@@ -16,7 +16,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Abnahme VERLAUF -> rebase, fast-forward main, Bericht mit Commit; Supervisor setzt ref im Job-Repo.
+1. Abnahme Nachtragen -> rebase, fast-forward main, Bericht; Supervisor startet einspielen.yml einmal, setzt ref im Job-Repo.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. Bau AUSWERTUNG1 (Zu-/Abgänge je Stunde und Item aus aufeinanderfolgenden Ständen, Plausibilität minBuyout/med7, Felder nach Position).
 4. GEHIRN-PLUS Cloud-Teil nach AUSWERTUNG1. 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
