@@ -10235,6 +10235,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
+>>> ENTSCHEID F2 (Nutzer 04.12. 04:31) – Supervisor 04.12. 04:35: "Dann sammeln wir erstmal Daten." F2 (AHledger-Absatz als Hauptwert) wird NICHT
+  umgesetzt. Beim Absatz bleibt die eigene Messung massgebend; AHledger-Preise bleiben wie gebaut (Nennung + Alter). Grund: Supervisor-Analyse 03.12.
+  (Preise Verhältnis 1,00; Absatz AHledger 4,6× eigene Messung, 13× bei Menge > 1'000, bei 59 % der Items Absatz/Tag > ganze Angebotsmenge;
+  Verdacht, zu messen: AHledger zählt Ablauf/Neu-Einstellen als Verkauf). Neu entschieden wird, wenn die stündlichen Daten im Repo
+  (UP-FREMD-ZENTRAL/VERLAUF/AUSWERTUNG1) den Faktor belegen. Bis dahin an F2 nichts bauen.
+
 >>> ABNAHME 0.65.547 (FREMD-MAX B10 Entzaubern-Schätzung aus AHledger) – Supervisor 04.12. 04:15: ABGENOMMEN. md5 e8f7fb01002f340ee60a5ac4c9457e50 = Bericht.
   diff -rq gegen 0.65.546: Disenchant.lua (nur neue Funktion D:DealValueShown, 0 Zeilen entfernt), Tooltip.lua (TT:AddDEShownLine an den zwei Ausgängen
   von AddBlock2), 11 Locale-Dateien, AHAnalyzerPro.lua, toc, CHANGELOG EN/DE. SN-Dateien und UI_Buy.lua cmp gleich. grep: DealValueShown nur in

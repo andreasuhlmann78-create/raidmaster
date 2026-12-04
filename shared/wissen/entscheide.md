@@ -7,6 +7,12 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 04.12.2026
+
+| Zeit | Entscheid | Folge |
+|---|---|---|
+| 04:31 | F2 (AHledger-Absatz als Hauptwert): "Dann sammeln wir erstmal Daten" – nach Supervisor-Analyse (Preise passen, Absatz 4,6× / 13× zu hoch, 59 % über Angebotsmenge). Neue Repos (Job-Repo, Datenbank) erstellt der Nutzer mit dem Supervisor, sobald er am Laptop ist. | AHSentinel: F2 NICHT umsetzen, eigene Messung bleibt beim Absatz massgebend, AHledger-Preise wie gebaut. Neu entscheiden, wenn stündliche Daten (UP-FREMD-ZENTRAL/VERLAUF/AUSWERTUNG1) den Faktor belegen. RaidMaster: Einrichtung Job-Repo mit dem Nutzer am Laptop. |
+
 ## 03.12.2026
 
 | Zeit | Entscheid | Folge |
