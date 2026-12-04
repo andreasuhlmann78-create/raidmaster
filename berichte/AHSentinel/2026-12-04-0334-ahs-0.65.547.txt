@@ -1,0 +1,31 @@
+AHSentinel 0.65.547 – FREMD-MAX B10 (angenommen Supervisor 04.12. 01:20): Entzauberwert-Schätzung aus AHledger nur als graue Tooltip-Zeile – umgesetzt,
+zur Prüfung
+Zeit 03:34 (Europe/Zurich, 04.12.).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (Disenchant.lua, Tooltip.lua, Locales)
+  - D:DealValueShown(itemID): nur wenn der eigene D:DealValue nil ist; Ausbeute D:Yield wie GetValue; je Material eigener D:MatPrice, sonst AHledger Ø7
+    (sonst Median, Daten ≤ 24 Std.); netto nach Gebühr wie D:NetValue (Forever: FeePerPiece je Material). Rückgabe brutto, netto, Alter (ältestes
+    benutztes AHledger-Material), vollständig. nil, wenn kein Material aus AHledger nötig/da.
+  - TT:AddDEShownLine: EINE graue Zeile "Entzaubern ≈ X[ +?] (Material aus AHledger, vor N) – nur Schätzung". Aufgerufen an genau einem der zwei Ausgänge
+    von TT:AddBlock2: unter den Material-Zeilen ("kein Preis") bzw. – ohne Material-Zeilen – vor dem Verkaufsblock.
+    Beim Bau gefunden: erster Entwurf setzte die Zeile nur vor den Verkaufsblock; ohne eigene Materialpreise zeigt der Tooltip aber die Material-Zeilen
+    und kehrt dort zurück – Zeile fehlte (s487 b). Jetzt an beiden Ausgängen (gemeinsame Funktion).
+  - Unverändert: D:DealValue und alle seine Aufrufer (Sniper.lua, DEBuy, MarketCore, Seller, A:BestWay/ChooseWay, Forecast, Books, Ledger, Crafting, API).
+  - Locales: 1 neuer Schlüssel in allen 10 Locale-Dateien (+ esMX). CHANGELOG DE/EN.
+
+2. TESTS
+  s487_fremd_entzaubern (neu, 14 Prüfungen, 12 Sprachen UI_REAL): grüner Gürtel iLvl 12 (80 % Staub / 20 % Essenz), keine eigenen Materialpreise;
+  a) Schätzung = Σ Chance × Menge × Ø7 (100c/300c): brutto 210, netto 199 nach Gebühr, Alter 2 Std., vollständig – exakt; b) Tooltip-Zeile (Anfang/Ende der
+  übersetzten Zeile um den Betrag); c) D:DealValue bleibt nil, A:BestWay gleich mit/ohne Tabelle, Aufrufe von DealValueShown aus D:FindDeals, A:BestWay,
+  Seller, Core, API = 0; statisch nur Disenchant.lua + Tooltip.lua; e) Tabelle 30 Std. alt -> nil; d) mit eigenen Materialpreisen: eigener Wert, keine
+  Schätzung, keine Zeile. 12/12 PASS. Gegenprobe auf 0.65.546: FAIL.
+  Alle 38 Szenarien mit tooltipText/Disenchant/AddBlock2/DealValue (grep) auf 547 PASS (s8_de_persist_a+b zusammen wie im FULL);
+  TestRoutine (vorher durchsucht): AddBlock2 nur mit Leinenstoff (nicht entzauberbar, T-AB6) – verträglich.
+  FULL geteilt (run_par.sh, PAR=2, allein): 742 BESTANDEN / 0 FEHLGESCHLAGEN (gesamt 1'669 s · funktion 295 s mit 2 Arbeitern · zeit 1'371 s allein · Einheiten ohne Ausgabe 0).
+  Während des FULL keine anderen Lua-Läufe. Basis: frische Kopie von 0.65.546 + nur die B10-Dateien (diff geprüft: Locales je 1 Zeile).
+
+md5 Zip: e8f7fb01002f340ee60a5ac4c9457e50 (113 Dateien), addon_check: OK
+Abnahme 546 (03:40) gelesen.
+NÄCHSTE: FREMD-MAX-Liste damit bis auf B2 (braucht Freigabe SN-Dateien), B11 (GEHIRN-LEDGER) und F2 (Entscheid 04.12.) umgesetzt; GEHIRN-PLUS nach Start
+UP-AUSWERTUNG1.
