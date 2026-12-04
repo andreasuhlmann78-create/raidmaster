@@ -26,6 +26,7 @@ sys.path.insert(0, UPLOADER)
 import daten  # noqa: E402
 import fremd  # noqa: E402
 import verlauf  # noqa: E402
+import eigen  # noqa: E402
 
 
 def uploader_version() -> str:
@@ -78,10 +79,15 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
     for line in lines:                                # nur Zählwerte/Gründe, nie Tabelleninhalt
         log(line.split(" Abgleich:")[0])
     sichern()                                         # eigener neuer Stand (bei 304/aktuell: nichts Neues -> nichts geschrieben)
+    try:                                              # UP-AUSWERTUNG1 Teil 2: eigene Scans gegen AHledger – nie ein Abruf, stoppt nichts
+        info["eigen"] = eigen.Eigen(api, log=log).lauf()
+    except Exception as e:  # noqa: BLE001
+        log(f"Eigene Scans: Fehler ({type(e).__name__}: {str(e)[:200]}) – Abruf und Verlauf nicht betroffen.")
+        info["eigen"] = "fehler"
     return res
 
 
 if __name__ == "__main__":
     i: dict = {}
     r = run(info=i)
-    sys.exit(1 if r in ("fehler", "verworfen") or "fehler" in i.get("verlauf", []) else 0)
+    sys.exit(1 if r in ("fehler", "verworfen") or "fehler" in i.get("verlauf", []) or i.get("eigen") == "fehler" else 0)

@@ -59,3 +59,26 @@ def zeile(stand: int, rows: dict, vor: int | None, vor_rows: dict | None) -> dic
     erwartet = z["absatz_tag"] * dt / 86400
     z["abgang_zu_absatz"] = round(ab / erwartet, 3) if erwartet > 0 else None
     return z
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# Plausibilität (Hinweis Supervisor 03.12. 22:05): minBuyout ÷ med7 > 10 oder < 0,1 -> "unplausibel" (z. B. Item 13758), nicht in Preis-Kennzahlen.
+# Felder nach POSITION aus fremd.parse_table: t[1] = minBuyout (Tabellenfeld 3), t[3] = med7 (Tabellenfeld 5). med7 steht NICHT in den
+# Stundendateien, darum wird die Liste beim Ablegen (Tabelle vollständig) je Stand festgehalten: "auswertung/unplausibel.json".
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+UNPLAUSIBEL = "auswertung/unplausibel.json"
+UNPLAUSIBEL_HOCH = 10.0
+UNPLAUSIBEL_TIEF = 0.1
+UNPLAUSIBEL_STAENDE = 72          # so viele neueste Stände bleiben in der Datei (reicht für den Abgleich mit eigenen Scans ≤ 2 Std.)
+
+
+def unplausibel(items: dict) -> list[int]:
+    """Item-IDs mit minBuyout/med7 > 10 oder < 0,1 (nur wenn beide > 0). items wie fremd.parse_table (8 Werte nach Position)."""
+    out = []
+    for iid, t in items.items():
+        mb, med7 = t[1], t[3]
+        if mb and med7 and mb > 0 and med7 > 0:
+            r = mb / med7
+            if r > UNPLAUSIBEL_HOCH or r < UNPLAUSIBEL_TIEF:
+                out.append(int(iid))
+    return sorted(out)
