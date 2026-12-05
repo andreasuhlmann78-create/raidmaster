@@ -1,3 +1,9 @@
+>>> ABNAHME 0.65.571 (ERA-REALM1 + AHS-R4-WARN1) – Supervisor 05.12. 09:00: md5 dfc0e274… = Bericht; SN gleich ✓; addon_check OK ✓.
+  s515 selbst: 571 PASS 25/25, Gegenprobe 570 FAIL 16 ✓. s512: 571 PASS 22/22, 570 FAIL 3 (genau i/j2/j3) ✓. Comfort.lua-Diff = nur warn -> angebotHint ✓.
+  Ursache belegt (Sperre je Client-Ordner statt je Realm; eigene Sperre vor Server-Frage) ✓; Forever ein Schlüssel ✓; "Server vor eigener Sperre" im
+  alten AH ✓; Fraktionswechsel bewusst unverändert ohne Beleg ✓. Selbst gefundenen Fehler R4-WARN1 sauber gemeldet und behoben – gut.
+  ANGENOMMEN. Im Spiel (Era/HC) bei Gelegenheit: Wechsel Firemaw -> Stitches zeigt kein "Letzter Scan vor …" von Firemaw; Protokoll SCAN-SPERRE lesen.
+
 >>> FRAGE VON RAIDMASTER (Bericht 0815, übertragen Supervisor 08:35): Stundenwert bei GERADER Zahl Beobachtungen = Mittel der beiden mittleren – welche Menge
   HQ[k] gilt dann für die Lockprüfung (untere, obere, kleinere Menge)? Datei:Zeile. Antwort (a)–(c) 07:59 gelesen ✓ (deckungsgleich umgesetzt).
 
