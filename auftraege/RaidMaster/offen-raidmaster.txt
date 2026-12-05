@@ -37,6 +37,14 @@ ENTSCHEID NUTZER 05.12. 21:23 (Supervisor eingesetzt): Training alle 4 Std. (cro
   (nur wenn auf Prüfen im Median UND Mittel besser). AUFTRAG RM-TRAIN4H (klein): Doku in training.py/training.yml auf "alle 4 Std." anpassen; Bericht soll
   ab 07.12. zeigen, wie oft das gelernte a zwischen zwei Läufen wechselt (Ziel: selten; wechselt es oft, Vorschlag mit Begründung).
 
+ABNAHME pruefung/gehirn-3c 8cfd72e1 (Supervisor 05.12. 21:35): angenommen, darf auf main. Pin ZEITLICH GESTAFFELT (Entscheid 18:59): ich setze ihn am
+  06.12. ~21:40 (24 Std. nach 3b). Bis dahin main NICHT als Pin melden lassen – der Stunden-Job bleibt auf a3ec5732.
+  Geprüft: Tests 469 grün (Worktree). Diff gehirn.py gelesen: Feldpositionen richtig (Tabelle t = median,minBuyout,menge,med7,… -> t[1]/t[2]/t[3];
+  Verlauf vor24 = (r[0] minBuyout, r[2] Menge)); Grenzen −65 %/+20 % mit ≤/≥; unplausibel/fehlend -> kein Aufkauf; vor24 nur für 3c.
+  AUSLEGUNG bestätigt: med7 ersetzt NUR den AHledger-Teil, der eigene Anteil (eigene Scans) bleibt.
+  Hinweis: meine Messung 19:30 (802 Fälle, Ersatz 24-Std.-Median) zeigte keinen Nutzen; med7 als Ersatz ist nicht gemessen (fast keine Stände mit 9 Feldern) –
+  Verdacht, zu messen: Schatten "Stufe 3c" ab 07.12. täglich im Bericht (Fälle, mit/ohne, Urteil). Schadet es: Vorschlag zur Korrektur (nicht abschalten, 17:34).
+
 >>> NACHPRÜFUNG main + ABNAHME ahl-hist1-b (Supervisor 05.12. 20:40): main 2976b5d0 – gehirn/verlauf/historie/uploader je gegen den angenommenen Commit diff leer ✓,
   download md5 0ded27da (2.3.42) ✓. Pin 2976b5d0 gesetzt, Lauf grün ("Gehirn … an = ja …; Stufe 3b: zu wenige Fälle") ✓.
   ahl-hist1-b (c8fdb7c3): Tests selbst 449 ✓; Pfad mit Punkten laut Doku ✓; 7d ohne / 30d mit Schlüssel, Schlüssel nie gespeichert ✓; Top 300 (3 s), dann 200/6 s ✓.
