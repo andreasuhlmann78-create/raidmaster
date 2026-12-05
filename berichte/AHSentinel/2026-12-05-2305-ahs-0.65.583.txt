@@ -1,0 +1,39 @@
+AHSentinel 0.65.583 – S2d (Maerkte.lua lesen), S2a-Erweiterung ("?" ausserhalb Forever), AHS-SCAN-SPAET1 – umgesetzt, zur Prüfung
+Zeit 23:04 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.582 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. S2d – FORMAT 2 (bestätigt mit Änderung, RaidMaster 1846 / Supervisor 19:10) – Fremd.lua
+  - Neu F:MyKennung() (AHSentinelDB.markt[Chars:Key()], S2a) und F:DB2(raw): nur wenn raw.maerkte_format == 2 (NICHT format == 2) und maerkte[kennung].items eine
+    Tabelle ist, gilt dieser Markt: Ansicht { items, felder, stand, geholt, veraltet, quelle, markt = kennung } (je Tabelle/Kennung/Stand gemerkt, kein Neubau je Item).
+  - F:DB(): zuerst DB2, sonst unverändert Format 1 (format == 1, markt forever.pvp.horde.eu, Forever/Horde/EU). Fremd.lua bleibt Format 1 – alte AHS (≤ 0.65.582)
+    lesen weiter nur sie. Verweis-Eintrag ohne items (z. B. maerkte["forever.pvp.horde.eu"] = Verweis) -> Format-1-Werte.
+  - veraltet = true (Uploader, > 48 Std.) -> r.alt (nie in einer Rechnung, wie > 24 Std.).
+  - Spalten nach Namen (F:Cols, 8 Felder), Nennung/Alter/Trend wie bisher. Wächter-Vergleich (F:OurMarket) unverändert nur forever.pvp.horde.eu.
+2. S2a-ERWEITERUNG (Entscheid Supervisor 16:40) – Messen.lua MS:StoreMarkt: ausserhalb von Forever darf NUR der Regelsatz-Teil "?" sein, wenn Version (≠ unknown),
+  Fraktion, Region und Realm belegt sind (z. B. "era.?.horde.eu.thunderstrike"); Quelle "angenommen …" bleibt verboten. In Forever bleibt "?" nie gespeichert.
+3. AHS-SCAN-SPAET1 (Befund Supervisor 22:25) – Vollscan.lua (kein SN)
+  (a) nach VS.TIMEOUT 90 s nicht aufgeben: Hinweis "Server antwortet langsam – AHSentinel wartet weiter (höchstens 300 s)", Ereignis SCAN_SLOW; eine späte Liste
+      (REPLICATE_ITEM_LIST_UPDATE) wird normal eingelesen (VS.running bleibt).
+  (b) Ende des Wartens: AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED -> "verworfen"; AUCTION_HOUSE_CLOSED -> "AH zu"; spätestens VS.WAIT_MAX 300 s -> "keine Antwort"
+      (neu VS:GiveUp, eigener Ereignis-Rahmen).
+  (c) erst dann "ohne Ergebnis" (lastScanTime zurück wie SCAN-LEER1); nächster Versuch: verworfen -> MIN_GAP 15 Min. ab dem Aufruf (Server-Drossel); keine Antwort /
+      AH zu -> MIN_GAP_FAIL 5 Min. ab dem Aufgeben (fullScan.lastFailAt, sonst wäre nach 300 s Warten sofort der nächste erlaubt). fullScan.lastFailKind/lastFailAt
+      in DB_SHAPE. Meldungen je Grund (12 Sprachen), "nicht geantwortet (x s)" mit der echten Wartezeit.
+  (d) M1c misst die echte Wartezeit (VS:GiveUp/Ereignis: GetTime() − t0, nicht mehr bei 90 gekappt).
+4. TESTS (UI_REAL)
+  s535_fremd_maerkte_format2 (14): nur Fremd.lua -> Format 1; beide Dateien -> eigener Markt aus Maerkte.lua (alle 8 Felder), Fremd.lua bleibt format 1; anderer
+    Markt (ausserhalb Forever) -> dessen Werte; Markt ohne Eintrag -> nichts; veraltet -> alt; maerkte_format fehlt -> Format 1; Figur ohne Kennung -> Format 1;
+    Verweis ohne items -> Format 1. 12 Sprachen PASS; Gegenprobe 582 FAIL.
+  s536_markt_kennung_ausserhalb (8): Era "era.?.horde.eu.thunderstrike" gespeichert; Region/Fraktion/Realm unbekannt -> nichts; Forever mit "?" -> nichts.
+    12 Sprachen PASS; Gegenprobe 582 FAIL. s524 (S2a) unverändert grün.
+  s537_scan_spaet (19): Antwort nach 120 s -> wartet nach 95 s noch, Hinweis, späte Liste eingelesen, M1c > 100 s; THROTTLED_MESSAGE_DROPPED -> Ende, 15 Min.;
+    AH zu -> Ende, ≤ 5 Min.; keine Antwort -> nach 95 s noch nicht, nach WAIT_MAX aufgegeben, Meldung. 12 Sprachen PASS; Gegenprobe 582 FAIL.
+  Angepasst: s529_scan_leer (Ende erst nach WAIT_MAX). Testdatei: doppelter Block s528–s531 (beim Anhängen am 05.12. entstanden, der zweite galt) entfernt.
+  FULL geteilt (run_par.sh, PAR=2, allein): 799 bestanden, 1 fehlgeschlagen (Gesamt 2277 s): s449_remember1_portionen "kein Stück > 8 ms" (8.4 ms) – Zeitmessung, Code dort unverändert (583 ändert nur Fremd/Messen/Vollscan/Locales). Einzeln wiederholt: 583 6 Läufe 4 PASS (6.0 ms) / 2 FAIL (8.4, 8.7 ms); 582 gleich gemessen bis 8.5 ms (erste Reihe) -> Messrauschen der Maschine, nicht durch 583. VERDACHT, zu messen: Grenze 8 ms im Nachbau zu knapp – Vorschlag: Median mehrerer Läufe. SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 92b7d587dad5a7288d122cd78780211c
+HINWEIS BLUEPOSTS (Blendungspulver 5530, Supervisor 21:58): keine Änderung nötig – AHS führt KEINE feste Liste; A:BindOnPickup (AHAnalyzerPro.lua Z. 1666 ff.,
+  AHS-BP1) liest die Bindung aus GetItemInfo (bindType des Clients), 30 Min. gemerkt bzw. bis /reload. Meldet der Client 1.60.1 das Pulver nicht mehr als BoP,
+  zeigt AHS es nach spätestens 30 Min. wieder mit AH-Preis. Im Spiel prüfen: Blendungspulver ohne "Wird beim Aufheben gebunden" -> nicht "ruht · gebunden".
+OFFEN/NÄCHSTE: GEHIRN-BESSER1 (c) Fc:Group in SV; AHS-KLEIN-576; ALLES-TRACKEN (3)+(4); SN-ZAEHLER1 wartet
+  auf Freigabe (Bericht 1737); VERKAUFT1 B1-Messung (Vorschlag im Bericht 0.65.582).
