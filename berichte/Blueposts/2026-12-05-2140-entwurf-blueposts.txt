@@ -1,0 +1,44 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe "Blueposts", Lauf 05.12.2026 21:40 MEZ (20:40 UTC). Letzter Stand: 05.12.2026 07:50 MEZ.
+Quellen: Blizzard-Forum direkt diesmal NICHT abrufbar (Erlaubnis nicht erteilt). Gegengeprüft über Websuche,
+Forenkategorie WoW: Forever (US 346, Themen vom 05.12.: kein Staff-Thema), classicwowforever.com/blue-tracker
+(Stand 19:13 UTC), wowforeverinfo.com/blue-tracker, mein-mmo (05.12.), foreverchanges.pro.
+Ergebnis: KEIN neuer WoW-Forever-Blue-Post am 05.12. Keine Schwere HOCH, kein MITTEL.
+
+NACHGETRAGEN (vom 04.12., bisher nicht vermerkt)
+A) Kaivax "Subscription Purchase Issue - December 4" (04.12. 18:01 PT = 05.12. 02:01 UTC)
+   https://us.forums.blizzard.com/en/wow/t/subscription-purchase-issue-december-4/2439601/1
+   Spielzeit-Kauf war verzögert, behoben. Nichts für unsere Projekte.
+B) Kaivax Antwort #537 in "Class Tuning Incoming – December 4, 7" (04.12. 13:13 PT): Tippfehler korrigiert, eine der
+   Schurken-Änderungen betrifft Erdrosseln. Keine Zuordnung Welle 1/2. Nichts Neues für uns.
+   https://us.forums.blizzard.com/en/wow/t/class-tuning-incoming-%E2%80%93-december-4-7/2438971/537
+
+KEIN BLUE-POST, NUR ZWEITQUELLE (Datenvergleich, kein Regelwerk):
+C) Neuer Forever-Client 1.60.1.71309 (04.12., vorher 71139), laut classicwowforever.com/patch-notes/71309/
+   (Vergleich der Client-Tabellen, nicht von Blizzard). Interface-Nummer dort nicht genannt.
+   - Rezepte: SAF-T-Griffe/-Kupferbombe (Leinenstoff), Himmelswallsoufflé/Zangenhappen (Milde Gewürze) jetzt auch im
+     Client. -> ProfessionSentinel: schon erfasst im Entwurf Rezeptdaten 2026-12-05-0806 (Branch entwurf-2026-12-05,
+     belegt über wago.tools SpellReagents 71309). Nichts zusätzlich.
+   - Blendungspulver (5530): Bindung im Client "BoP" -> "keine". Verdacht, zu messen: die vorübergehende BoP-Regel vom
+     25.11. (Kaivax #16) wird zurückgenommen. Gifte stehen NICHT in der Liste. Blizzard hat die Rückkehr zu BoE nicht
+     gemeldet -> keine Regel, nichts fest einbauen.
+     AHSentinel – NIEDRIG (Hinweis zur offenen Abnahme AHS-BP1 "ruht · gebunden"): bei der Tooltip-Abnahme im Spiel
+     Blendungspulver UND ein Gift getrennt ansehen; sie können jetzt verschieden sein. Wenn AHSentinel die Bindung aus
+     dem Client liest, passt es sich selbst an; feste Listen (5530 als gebunden) wären dann falsch.
+     Vorschlag Test (falls übertragen): T-BP-2026-12-05-2 – Blendungspulver im Spiel ohne "Wird beim Aufheben gebunden"
+     -> AHSentinel zeigt es NICHT als "ruht · gebunden"; ein Gift mit BoP-Tooltip weiter schon.
+   - Verschlüsselter Zwielichttext: Bindung BoP -> keine (Verdacht: jetzt handelbar). AHSentinel – NIEDRIG, nur beobachten.
+   - Talente (Druide Gleichgewicht, Paladin Eid des Lichts 1 h, Schurke Relentless Strikes 100 %), Fähigkeiten Hack and
+     Slash / Weaponmaster jetzt passiv. BuffSentinel – NIEDRIG: Eid des Lichts dauert laut Client 1 h statt 5 Min.;
+     falls als Buff mit fester Dauer geführt, aus dem Client lesen (nicht geprüft).
+
+GuildSentinel / ThreatSentinel / LevelPilot / RaidMaster / Discord: nichts Neues.
+
+VORGEMERKT (unverändert)
+- 07.12. Class Tuning Welle 2: Hotfix-Post lesen; Druide/Paladin/Schurke/Priester/Schamane als aktiv vermerken;
+  ThreatSentinel DEFICIT_DRUID erst danach messen.
+- 09.12. 15:00 PST (10.12. 00:00 MEZ) Raid-Öffnung.
+- Schliesskassetten-Fix und Schurkengifte/Blendungspulver BoE: weiter nach Blue-Post suchen (Client-Hinweis siehe C).
+
+VORGESCHLAGENE NACHRICHTEN: keine (nur NIEDRIG; Supervisor entscheidet über Übertragung in offen-*.txt).
