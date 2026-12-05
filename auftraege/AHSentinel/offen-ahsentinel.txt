@@ -1,3 +1,13 @@
+>>> BEFUND AHS-EK-FLACKERN1 (Supervisor 05.12. 17:30, Nutzer 17:20 "wenn man sucht, erscheint zuerst ganz kurz eine andere Liste"; zwei Bilder 17:19:57 und 17:19:58,
+  0.65.578, Kaufen › Einkauf, Rüstung, Grün–Episch, Stufe 27, "Suche läuft … 2498 Items sofort aus dem letzten Scan"):
+  Bild 1 (erste Sekunde): Seiten "1/112", Zeilen OHNE "[Entzaubern lohnt]", andere Items (z. B. Azurblaue Seidenkapuze, Geringe Hexerrobe, Gleißender Umhang).
+  Bild 2 (1 s später): "1/155", Zeilen MIT "[Entzaubern lohnt]", andere Reihenfolge/Items (Ältestenhandschuhe ×4, Dokebi-Cape). Die Liste springt also sichtbar –
+  Gefahr, dass der Nutzer in der ersten Sekunde auf eine Zeile klickt, die sich gleich danach verschiebt (Fehlkauf).
+  SOLL: (a) Liste erst zeigen, wenn die Zeilen fertig bewertet sind (bzw. bis dahin "lädt …" statt Zeilen), ODER Zeilen stabil lassen und nur Markierungen/
+  Seitenzahl nachtragen, ohne die Reihenfolge zu ändern; (b) während des Umbaus keine Klicks auf Kauf-Zeilen annehmen; (c) Ursache belegen (zweiter Aufbau nach
+  Entzauber-Bewertung/Gehirn-Modus?). Test: zwei Aufbauten derselben Suche -> erste sichtbare Liste = endgültige Liste (Reihenfolge), Gegenprobe 578 FAIL.
+  Leistung beachten (kein Ruckeln durch Warten).
+
 >>> BEFUND AHS-SCAN-LEER1 (Supervisor 05.12. 17:30, Nutzer 17:18 "Scan ohne Ergebnis beendet? Das AH ist offen"; Bild 17:18): Chat "Schnell-Vollscan gestartet …" dann
   "Scan ohne Ergebnis beendet." bei offenem AH; Statusleiste danach "letzter Scan vor 1 Min. · Nächster Scan in 13:21". Bekannt aus M1c (Feldbeleg): Server antwortet
   nach zu kurzem Abstand nicht ("82 Min.→keine Antwort (0, 90.0s)"). Bitte belegen (Protokoll VOLLSCAN/M1c dieser Sitzung, Upload folgt): (1) Warum startete der
