@@ -1,0 +1,29 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 22:25 ("repo")
+Thema: PLAN STARTPREISE1 (Entscheid Nutzer 22:17 + Nachtrag 22:21/22:35: AHledger erlaubt die Weitergabe) – kein Code vor Annahme.
+
+ZIEL: jeder neue AHS-Nutzer hat ab dem ersten Start Marktwerte (ohne Uploader, ohne eigenen Scan) – wie AHledger_Seed.lua, aber mit unseren Gehirn-Werten.
+
+GEMESSEN (lokal, nur Zahlen): aktuelle AHledger-Tabelle 7'178 Items. Startdatei mit ALLEN Items, kompakt [id]={wert,"q"}, -> roh 142'462 Byte, im Zip 35'157 Byte
+(Ziel ≤ 150 KB im Zip: erfüllt, ~4× Reserve). Zum Vergleich Param.lua heute 3'000 Items, 113'511 Byte.
+
+1) INHALT (Format 1, Lua, geladen von AHSentinel über seine .toc):
+   AHSentinelStartDB = { format = 1, markt = "forever.pvp.horde.eu", stand = <Unixzeit der Daten>, erzeugt = <Unixzeit>,
+     quelle = "GoldSentinel-Gehirn (eigene Scans + AHledger)", nennung = "Prices from AHledger (ahledger.com)",   -- Nennung freiwillig, bleibt drin
+     felder = { "wert", "quelle" },   -- wert = Kupfer; quelle "e" nur eigene Scans, "m" gemischt, "a" nur AHledger (wie Param.lua status)
+     items = { [id] = { wert, "e|m|a" }, … } }
+   Wert = GENAU der Prior, den das Gehirn im Betrieb liefert (eigene Scans + AHledger-Teil mit allen Stufen 3b/3c/Modell 3), aber für ALLE Items der
+   Tabelle (nicht nur die 3'000 der Param.lua). Keine w/n/Prüfzahlen (bleiben in Param.lua für unsere Leute). Keine Namen – nur Item-IDs und Zahlen.
+2) ERZEUGUNG: im stündlichen Gehirn-Lauf (gleiche Rechnung, kein zusätzlicher AHledger-Abruf): zusätzlich auswertung/Start.lua im privaten Zweig "verlauf".
+   Grenze hart 200 KB roh (sonst unwichtigste zuerst weg, wie Param), Prüfung vor dem Schreiben (Lua-Form, markt, nur Zahlen/IDs).
+3) VERÖFFENTLICHUNG (öffentlich, weil die AHS-Sitzung die Datei ins Zip kopiert): der Stunden-Job hat KEINEN Schreibschlüssel für das öffentliche raidmaster-Repo
+   und soll keinen bekommen (Sicherheit). Daher: die RaidMaster-Sitzung kopiert die Datei (Selbst-Wecker, 1× täglich und auf Zuruf) aus dem privaten Zweig nach
+   raidmaster/startpreise/AHSentinel_Start.lua – nach automatischer Prüfung (Format, markt, Grösse, Regex "nur [Zahl]={Zahl,"e|m|a"}" ausser Kopf, stand ≤ 26 Std.
+   alt, keine Namen) – commit + push + Prüfung auf origin. Ordner "startpreise/" gehört RaidMaster (shared/ bleibt Supervisor). Alternative, falls gewünscht:
+   Supervisor übernimmt nach shared/startpreise/. Die AHS-Sitzung kopiert bei jeder Veröffentlichung die Datei UNVERÄNDERT ins Zip (+ .toc-Eintrag).
+4) ALTER: Datei ist bei der Veröffentlichung ≤ 26 Std. alt (sonst kopiere ich nicht und melde es). Im Spiel: AHS nutzt die Werte nur, wo es KEINEN eigenen Wert,
+   keine Fremd.lua und keine Param.lua hat; Vorschlag an AHS: Anzeige "Startwert, Stand <Datum>", ab 14 Tagen Alter als "alt" markieren (Entscheid bei AHS).
+5) TESTS: Lua-Ladeprobe (lua5.1) mit Format/markt/felder; Grösse roh ≤ 200 KB und im Zip ≤ 150 KB (Nachbau mit 7'200 Items); nur IDs/Zahlen (Regex über
+   den ganzen Text, Gegenprobe mit eingeschmuggeltem Namen -> Prüfung lehnt ab); Wert = Prior des Gehirns (gleiche Rechnung, Stichprobe Items); nie Daten nach
+   stand; Veröffentlichungs-Prüfung lehnt zu alte/zu grosse/fremder Markt ab.
+6) PRIVAT BLEIBT: Daten-Repo, Verlauf, Geschichte, Param.lua mit w/n, Prüfstein. Veröffentlicht wird nur der eine Wert je Item + Quelle + Stand.
+Nach Annahme: Bau (Gehirn + Prüfung + Veröffentlichungs-Werkzeug zentral/startpreise.py), dann erste Datei in startpreise/; AHS-Seite trägst du bei AHS ein.
