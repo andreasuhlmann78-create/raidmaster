@@ -1,0 +1,242 @@
+"""GEHIRN-HIST-TRAIN1 (Plan Bericht 2026-12-05-2140, angenommen Supervisor 05.12. 21:55 mit Auflagen; Entscheid Nutzer 21:31/21:36 "die Zukunft so
+genau wie möglich prognostizieren", "intensiv"): das Training übt zusätzlich mit der AHledger-Preisgeschichte (Zweig "historie", series[] je Stunde).
+
+Fälle (Quelle "historie"): je Item jede Stunde t der 7d-Reihe (Stundenwerte; 30d = Tageswerte, hier noch nicht – eigener Horizont später).
+  Merkmale NUR aus Punkten ≤ t: min_t, m24 = Median der min in (t − 24 Std., t], m7 = Median der min in (t − 7 Tage, t], Menge_t.
+  Fenster gefüllt wie GEHIRN-VERLAUF1 (erster Punkt ≤ t − 24 Std. UND ≥ 12 Werte im 24-Std.-Fenster). Ziel = min des Punkts nächst t + 24 Std.
+  (± 1 Std.); + 48/+ 72 Std. berichtet. Rauschboden = Median der Nachbarpunkte des Ziels (± 2 Std., ohne das Ziel selbst).
+  QUELLEN NIE GEMISCHT: Merkmale und Ziel eines Falls immer aus derselben Quelle (Geschichte-min = Minimum der Stunde, Verlauf = Momentaufnahme).
+Modell 3: AHledger-Teil = w1·min + w2·m24 + w3·m7 (w ≥ 0, Summe 1, Gitter 0,1 = 66 Wahlen); min < 1s: nur min (wie 3b); Klemme wie 3b im Gehirn.
+  Allgemein + je Gruppe (Preisband × Dichte = 12): eigene Gewichte einer Gruppe nur mit ≥ GRUPPE_LERN Lern- UND ≥ GRUPPE_PRUEF Prüffällen UND auf
+  ihrem Prüf-Teil besser (Median UND Mittel) als die allgemeinen Gewichte; sonst allgemein.
+Tor JE QUELLE: Modell 3 geht nur in Betrieb, wenn es auf dem Prüf-Drittel der Geschichte im Median UND Mittel besser ist als die Startwerte 3b
+  (0,1·min + 0,9·m24) – und auf dem Prüf-Drittel des Verlaufs ebenfalls (Verlauf entscheidet bei Widerspruch; hat der Verlauf < MIN_PRUEF Prüffälle,
+  zählt er nicht – das steht dann im Ergebnis).
+Messgrössen: MdAPE, Mittel, Anteil ≤ 5/10/20 % je Quelle, je Gruppe, je Horizont; Rauschboden.
+"""
+from __future__ import annotations
+
+import bisect
+import calendar
+import gzip
+import json
+import time
+
+import gehirn
+
+H = 3600
+TAG = 86400
+FENSTER_MIN_WERTE = 12
+MIN_PRUEF = 1000
+GRUPPE_LERN, GRUPPE_PRUEF = 2000, 500
+W_WAHL = tuple((round(a / 10, 1), round(b / 10, 1), round((10 - a - b) / 10, 1)) for a in range(11) for b in range(11 - a))
+W_START = (gehirn.B3_MB, gehirn.B3_M24, 0.0)
+ZWEIG_HIST = "historie"
+
+
+def gruppe(mb: float, menge) -> str:
+    band = "<1s" if mb < 100 else "1s-1g" if mb < 10_000 else "1g-10g" if mb < 100_000 else ">10g"
+    dichte = "mittel" if menge is None else "duenn" if menge <= 3 else "dicht" if menge >= 50 else "mittel"
+    return f"{band}|{dichte}"
+
+
+def _median(v):
+    return gehirn._median(v)
+
+
+def vorhersage3(mb: float, m24: float, m7: float | None, w: tuple) -> float:
+    if mb < gehirn.B3_UNTER:
+        return float(mb)
+    return w[0] * mb + w[1] * m24 + w[2] * (m7 if m7 else m24)
+
+
+def kennz(es: list[float]) -> dict:
+    if not es:
+        return {"n": 0, "median": None, "mittel": None, "le5": None, "le10": None, "le20": None}
+    n = len(es)
+    return {"n": n, "median": round(_median(es), 4), "mittel": round(sum(es) / n, 4), "le5": round(sum(e <= 0.05 for e in es) / n, 4),
+            "le10": round(sum(e <= 0.10 for e in es) / n, 4), "le20": round(sum(e <= 0.20 for e in es) / n, 4)}
+
+
+def _fehler(v, z):
+    return min(1.0, abs(v - z) / z)
+
+
+def besser(a: dict, b: dict) -> bool:
+    return bool(a["n"] and b["n"] and a["median"] < b["median"] and a["mittel"] < b["mittel"])
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# Fälle aus der Geschichte
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+def reihe_aus_antwort(obj: dict) -> list[tuple[int, int, int | None]]:
+    """[(t, min, quantity)] der 7d-Stundenreihe einer gespeicherten Antwort (zeitlich sortiert, min > 0)."""
+    out = []
+    for x in (obj or {}).get("series") or []:
+        try:
+            t = calendar.timegm(time.strptime(str(x["t"])[:19], "%Y-%m-%dT%H:%M:%S"))
+        except (KeyError, ValueError):
+            continue
+        m = x.get("min")
+        if isinstance(m, (int, float)) and m > 0:
+            q = x.get("quantity")
+            out.append((t, int(m), int(q) if isinstance(q, (int, float)) else None))
+    out.sort()
+    return out
+
+
+def _nah(ts: list[int], ziel: int, tol: int = H):
+    k = bisect.bisect_left(ts, ziel - tol)
+    best = None
+    for q in range(k, min(k + 4, len(ts))):
+        if abs(ts[q] - ziel) <= tol and (best is None or abs(ts[q] - ziel) < abs(ts[best] - ziel)):
+            best = q
+    return best
+
+
+def faelle_aus_reihe(iid: int, r: list[tuple]) -> list[tuple]:
+    """Fälle (t, iid, mb, m24, m7, menge, z24, z48, z72, rausch) – Merkmale nur aus Punkten ≤ t, Ziel aus derselben Reihe."""
+    ts = [x[0] for x in r]
+    mins = [x[1] for x in r]
+    out = []
+    for j, (t, mb, menge) in enumerate(r):
+        lo24 = bisect.bisect_right(ts, t - 24 * H)
+        if ts[0] > t - 24 * H or j + 1 - lo24 < FENSTER_MIN_WERTE:
+            continue
+        q = _nah(ts, t + 24 * H)
+        if q is None:
+            continue
+        lo7 = bisect.bisect_right(ts, t - 7 * TAG)
+        m24 = _median(mins[lo24:j + 1])
+        m7 = _median(mins[lo7:j + 1])
+        z48, z72 = _nah(ts, t + 48 * H), _nah(ts, t + 72 * H)
+        nb = [mins[i] for i in range(max(0, q - 3), min(len(ts), q + 4)) if i != q and abs(ts[i] - ts[q]) <= 2 * H]
+        out.append((t, iid, mb, m24, m7, menge, mins[q], mins[z48] if z48 is not None else None, mins[z72] if z72 is not None else None,
+                    _median(nb) if nb else None))
+    return out
+
+
+def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
+    """Alle Fälle der Geschichte (7d) + Zahlen zum Lesen. Liest den Zweig "historie" nur."""
+    head = api.head(ZWEIG_HIST)
+    if not head:
+        return [], {"items": 0, "bloecke": 0}
+    files = {e.get("path"): e.get("sha") for e in api.tree(head)}
+    faelle, items, bloecke = [], 0, 0
+    for p in sorted(x for x in files if x and x.startswith("h/") and x.endswith(".json.gz")):
+        try:
+            block = json.loads(gzip.decompress(api.blob_text(files[p])).decode("utf-8"))
+        except (ValueError, OSError) as e:
+            log(f"Training: Geschichte {p} unlesbar ({type(e).__name__}) – ausgelassen.")
+            continue
+        bloecke += 1
+        for iid, v in block.items():
+            r = reihe_aus_antwort((v or {}).get("7d"))
+            if len(r) >= FENSTER_MIN_WERTE:
+                items += 1
+                faelle.extend(faelle_aus_reihe(int(iid), r))
+    faelle.sort()
+    return faelle, {"items": items, "bloecke": bloecke}
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# Lernen und Prüfen
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+def _mittel_je_w(fs: list[tuple]) -> dict[tuple, float]:
+    """Mittlerer Fehler je Gewicht (für die Wahl auf dem Lern-Teil; schnell: nur Mittel, Median erst für die Gewinner)."""
+    out = {}
+    if not fs:
+        return out
+    teil = [(f[2], f[3], f[4] if f[4] else f[3], f[6]) for f in fs]
+    unter = [(mb, z) for mb, _m24, _m7, z in teil if mb < gehirn.B3_UNTER]
+    rest = [x for x in teil if x[0] >= gehirn.B3_UNTER]
+    fix = sum(min(1.0, abs(mb - z) / z) for mb, z in unter)
+    n = len(teil)
+    for w in W_WAHL:
+        a, b, c = w
+        s = fix
+        for mb, m24, m7, z in rest:
+            v = a * mb + b * m24 + c * m7
+            e = abs(v - z) / z
+            s += e if e < 1.0 else 1.0
+        out[w] = s / n
+    return out
+
+
+def waehle(fs: list[tuple]) -> tuple:
+    m = _mittel_je_w(fs)
+    return min(m, key=lambda w: (round(m[w], 9), -w[2], -w[1], w)) if m else W_START
+
+
+def mess(fs: list[tuple], w: tuple, hz_index: int = 6) -> dict:
+    return kennz([_fehler(vorhersage3(f[2], f[3], f[4], w), f[hz_index]) for f in fs if f[hz_index]])
+
+
+def trainieren3(faelle: list[tuple]) -> dict:
+    """Zeitlich geteilt (ältere 2/3 | jüngstes 1/3), allgemeine + Gruppen-Gewichte, Tor gegen die Startwerte, Horizonte, Rauschboden."""
+    n = len(faelle)
+    cut = (2 * n) // 3
+    lern, pruef = faelle[:cut], faelle[cut:]
+    erg = {"faelle": n, "lern": len(lern), "pruef": len(pruef), "lern_bis": lern[-1][0] if lern else None, "pruef_ab": pruef[0][0] if pruef else None,
+           "w_start": list(W_START)}
+    if not lern or len(pruef) < MIN_PRUEF:
+        erg.update({"besser": False, "grund": f"zu wenige Fälle (Prüf {len(pruef)} < {MIN_PRUEF})"})
+        return erg
+    w = waehle(lern)
+    p_start, p_w = mess(pruef, W_START), mess(pruef, w)
+    erg.update({"w": list(w), "pruef_start": p_start, "pruef_w": p_w, "pruef_nur_min": mess(pruef, (1.0, 0.0, 0.0)), "besser": besser(p_w, p_start),
+                "rauschboden": kennz([_fehler(f[9], f[6]) for f in pruef if f[9]]),
+                "horizonte": {"24": p_w, "48": mess(pruef, w, 7), "72": mess(pruef, w, 8)}})
+    gruppen = {}
+    lern_g, pruef_g = {}, {}
+    for f in lern:
+        lern_g.setdefault(gruppe(f[2], f[5]), []).append(f)
+    for f in pruef:
+        pruef_g.setdefault(gruppe(f[2], f[5]), []).append(f)
+    for g in sorted(set(lern_g) | set(pruef_g)):
+        fl, fp = lern_g.get(g, []), pruef_g.get(g, [])
+        z = {"lern": len(fl), "pruef": len(fp), "pruef_allg": mess(fp, w), "pruef_start": mess(fp, W_START)}
+        if len(fl) >= GRUPPE_LERN and len(fp) >= GRUPPE_PRUEF:
+            wg = waehle(fl)
+            z["w"] = list(wg)
+            z["pruef_w"] = mess(fp, wg)
+            z["genutzt"] = besser(z["pruef_w"], z["pruef_allg"])
+        else:
+            z["genutzt"] = False
+            z["grund"] = f"zu wenige Fälle (Lernen {len(fl)} < {GRUPPE_LERN} oder Prüfen {len(fp)} < {GRUPPE_PRUEF}) -> allgemein"
+        gruppen[g] = z
+    erg["gruppen"] = gruppen
+    erg["grund"] = (f"Modell 3 auf dem Prüf-Drittel besser als die Startwerte (Median {p_w['median']} gegen {p_start['median']}, Mittel {p_w['mittel']} "
+                    f"gegen {p_start['mittel']})" if erg["besser"] else
+                    f"Modell 3 nicht besser als die Startwerte (Median {p_w['median']} gegen {p_start['median']}, Mittel {p_w['mittel']} gegen {p_start['mittel']})")
+    return erg
+
+
+def wechsel(alt: dict | None, neu: dict) -> list[str]:
+    """Auflage (2): welche Gewichte (allgemein / je Gruppe) haben sich gegenüber dem letzten Lauf geändert."""
+    if not alt:
+        return []
+    out = []
+    if alt.get("w") != neu.get("w"):
+        out.append(f"allgemein {alt.get('w')} -> {neu.get('w')}")
+    ag, ng = alt.get("gruppen") or {}, neu.get("gruppen") or {}
+    for g in sorted(set(ag) | set(ng)):
+        a = (ag.get(g) or {}).get("w") if (ag.get(g) or {}).get("genutzt") else None
+        b = (ng.get(g) or {}).get("w") if (ng.get(g) or {}).get("genutzt") else None
+        if a != b:
+            out.append(f"{g} {a or 'allgemein'} -> {b or 'allgemein'}")
+    return out
+
+
+def pruef_verlauf(faelle_v: list[dict], w: tuple, gruppen: dict) -> dict:
+    """Tor des Verlaufs: Modell 3 (mit Gruppen) gegen die Startwerte auf dem jüngsten Drittel der Verlauf-Fälle (Merkmale/Ziel aus dem Verlauf)."""
+    pruef = faelle_v[(2 * len(faelle_v)) // 3:]
+    pruef = [f for f in pruef if f.get("m7")]
+
+    def wg(f):
+        z = gruppen.get(gruppe(f["mb"], f.get("menge"))) or {}
+        return tuple(z["w"]) if z.get("genutzt") else w
+    neu = kennz([_fehler(vorhersage3(f["mb"], f["m24"], f["m7"], wg(f)), f["z"][24]) for f in pruef])
+    start = kennz([_fehler(vorhersage3(f["mb"], f["m24"], f["m7"], W_START), f["z"][24]) for f in pruef])
+    zaehlt = len(pruef) >= MIN_PRUEF
+    return {"pruef": len(pruef), "neu": neu, "start": start, "zaehlt": zaehlt, "besser": besser(neu, start) if zaehlt else None}

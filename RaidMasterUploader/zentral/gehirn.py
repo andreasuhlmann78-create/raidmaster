@@ -308,18 +308,47 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
     except Exception as e:  # noqa: BLE001 – Training ist Zusatz: nie den Gehirn-Lauf stoppen
         log(f"Gehirn: Training nicht lesbar ({type(e).__name__}) – Startwerte.")
         return dict(B3_START), "Startwerte (Training nicht lesbar)"
-    if d.get("format") != 1 or not d.get("uebernommen"):
-        return dict(B3_START), "Startwerte (Training: " + str(d.get("grund") or "nicht übernommen")[:120] + ")"
+    if d.get("format") != 1:
+        return dict(B3_START), "Startwerte (Training: Format unbekannt)"
     if not 0 <= jetzt - float(d.get("gerechnet") or 0) <= TRAINING_ALTER:
         return dict(B3_START), "Startwerte (Training älter als 3 Tage)"
-    g = d.get("gelernt") or {}
-    a, unter, kl = g.get("a"), g.get("unter"), g.get("klemme")
-    ok = (isinstance(a, (int, float)) and 0 <= a <= 1 and isinstance(unter, bool)
-          and (kl is None or (isinstance(kl, list) and len(kl) == 2 and all(isinstance(x, (int, float)) for x in kl) and 0 < kl[0] <= 1 <= kl[1] <= 3)))
-    if not ok:
-        log("Gehirn: Training-Werte ungültig – Startwerte.")
-        return dict(B3_START), "Startwerte (Training-Werte ungültig)"
-    return {"a": float(a), "unter": unter, "klemme": list(kl) if kl else None}, f"Training {time.strftime('%d.%m. %H:%M', time.gmtime(d['gerechnet']))} UTC"
+    wann = time.strftime('%d.%m. %H:%M', time.gmtime(d['gerechnet']))
+    par, von = dict(B3_START), []
+    if d.get("uebernommen"):
+        g = d.get("gelernt") or {}
+        a, unter, kl = g.get("a"), g.get("unter"), g.get("klemme")
+        ok = (isinstance(a, (int, float)) and 0 <= a <= 1 and isinstance(unter, bool)
+              and (kl is None or (isinstance(kl, list) and len(kl) == 2 and all(isinstance(x, (int, float)) for x in kl) and 0 < kl[0] <= 1 <= kl[1] <= 3)))
+        if not ok:
+            log("Gehirn: Training-Werte ungültig – Startwerte.")
+            return dict(B3_START), "Startwerte (Training-Werte ungültig)"
+        par = {"a": float(a), "unter": unter, "klemme": list(kl) if kl else None}
+        von.append(f"Training {wann} UTC")
+    m3 = d.get("modell3") or {}
+    if m3.get("uebernommen"):                                              # GEHIRN-HIST-TRAIN1: Modell 3 (w1·min + w2·m24 + w3·m7, je Gruppe)
+        def w_ok(w):
+            return (isinstance(w, list) and len(w) == 3 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in w)
+                    and abs(sum(w) - 1) < 1e-6)
+        gr = {g: z["w"] for g, z in (m3.get("gruppen") or {}).items() if isinstance(z, dict) and z.get("genutzt")}
+        m7 = m3.get("m7")
+        if w_ok(m3.get("w")) and all(w_ok(w) for w in gr.values()) and isinstance(m7, dict):
+            par.update({"w": [float(x) for x in m3["w"]], "gruppen": {g: [float(x) for x in w] for g, w in gr.items()},
+                        "m7": {int(i): int(v) for i, v in m7.items() if str(i).isdigit() and isinstance(v, (int, float)) and v > 0},
+                        "m7_stand": int(m3.get("m7_stand") or 0)})
+            von.append(f"Modell 3 {wann} UTC")
+        else:
+            log("Gehirn: Modell-3-Werte ungültig – ohne Modell 3.")
+    if not von:
+        return dict(B3_START), "Startwerte (Training: " + str(d.get("grund") or "nicht übernommen")[:120] + ")"
+    return par, " + ".join(von)
+
+
+def b3_kurz(par: dict) -> dict:
+    """Für gehirn.json und die Prüfung "gleiche Lage": die 3b-Werte ohne die grosse m7-Tabelle (nur ihr Stand und ihre Grösse)."""
+    k = {x: v for x, v in par.items() if x != "m7"}
+    if "m7" in par:
+        k["m7_items"] = len(par["m7"])
+    return k
 
 
 def ahl_3b(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | None = None) -> int | None:
@@ -332,7 +361,13 @@ def ahl_3b(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | No
     mb = int(t[1]) if t[1] and t[1] > 0 and iid not in unpl else None
     if mb is not None and par["unter"] and mb < B3_UNTER:
         return mb
-    v = par["a"] * mb + (1 - par["a"]) * m24 if mb is not None else float(m24)
+    if mb is not None and par.get("w"):                                    # Modell 3 (GEHIRN-HIST-TRAIN1): Gewichte der Gruppe, sonst allgemein
+        import hist_train
+        w = par.get("gruppen", {}).get(hist_train.gruppe(mb, t[2])) or par["w"]
+        m7 = par.get("m7", {}).get(iid)
+        v = w[0] * mb + w[1] * m24 + w[2] * (m7 if m7 else m24)
+    else:
+        v = par["a"] * mb + (1 - par["a"]) * m24 if mb is not None else float(m24)
     tief, hoch, kl = t[5], t[6], par["klemme"]
     if kl and tief and hoch and 0 < tief <= hoch:
         v = min(max(v, tief * kl[0]), hoch * kl[1])
@@ -573,7 +608,7 @@ class Gehirn:
         alt_meta = json.loads(self.api.blob_text(vfiles[META]).decode("utf-8")) if vfiles.get(META) else {}
         b3, b3_von = training_werte(self.api, self.clock(), self.log)          # GEHIRN-VERLAUF1: gelernte Werte oder Startwerte
         if (alt_meta.get("scan_shas") == scan_shas and alt_meta.get("tabelle_stand") == stand and alt_meta.get("stufe") == 4
-                and alt_meta.get("an_regel") == AN_REGEL and alt_meta.get("b3_werte") == b3):
+                and alt_meta.get("an_regel") == AN_REGEL and alt_meta.get("b3_werte") == b3_kurz(b3)):
             return "nichts"                                                   # gleiche Lage -> nichts neu (GEHIRN-SPRUNG1)
         hist = zusammen([lies_history(gzip.decompress(self.api.blob_text(sha))) for sha in scan_shas])
         unpl = set(aktivitaet.unplausibel(table))
@@ -615,7 +650,7 @@ class Gehirn:
         aufk = sum(1 for i, t in table.items() if aufkauf(t, v24.get(i), unpl, i))
         meta = {"format": 1, "stufe": 4, "stufe_3b": p.get("stufe_3b"), "stufe_3c": p.get("stufe_3c"), "median24_items": len(m24),
                 "vor24_items": len(v24), "aufkauf_jetzt": aufk,
-                "b3_werte": b3, "b3_herkunft": b3_von, "scan_shas": scan_shas, "scans": len(scan_shas),
+                "b3_werte": b3_kurz(b3), "b3_herkunft": b3_von, "scan_shas": scan_shas, "scans": len(scan_shas),
                 "history_neueste": max((r[-1][0] for r in hist.values()), default=0), "tabelle_stand": stand, "gerechnet": int(self.clock()),
                 "items": len(items), "bytes": len(text.encode("utf-8")), "an": an, "modus": modus, "an_regel": AN_REGEL, "grund": grund,
                 "pruefung": p,
@@ -631,7 +666,8 @@ class Gehirn:
         self.log(f"Gehirn: Parameter für {len(items)} Items ({meta['bytes']} Byte), k {k}, h {p['h_std']} Std.; Prüfstein {p.get('faelle', 0)} "
                  f"gereifte Fälle (+{p.get('faelle_ohne_alt', 0)} ohne alt), MdAPE alt {p.get('alt_median')} / neu {p.get('neu_median')}; "
                  f"Journal {len(journal['runden'])} Runde(n); an = {'ja' if an else 'nein'} ({grund}); Stufe 3b: {p['stufe_3b']['urteil']} "
-                 f"({p['stufe_3b']['faelle']} Fälle), 24-Std.-Median für {len(m24)} Items; Werte 3b: a {b3['a']}, unter {b3['unter']}, "
+                 f"({p['stufe_3b']['faelle']} Fälle), 24-Std.-Median für {len(m24)} Items; Werte 3b: a {b3['a']}, unter {b3['unter']}"
+                 f"{', Modell 3 w ' + str(b3['w']) + ', eigene Gruppen ' + str(len(b3.get('gruppen') or {})) + ', m7 für ' + str(len(b3.get('m7') or {})) + ' Items' if b3.get('w') else ''}, "
                  f"Klemme {b3['klemme']} ({b3_von}); Stufe 3c: {p['stufe_3c']['urteil']} ({p['stufe_3c']['faelle']} betroffene Fälle), "
                  f"Aufkauf jetzt bei {aufk} Items (Stand ~24 Std. vorher: {len(v24)} Items).")
         return "gerechnet"

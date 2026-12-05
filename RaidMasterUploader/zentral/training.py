@@ -34,6 +34,7 @@ sys.path.insert(0, HERE)
 import daten  # noqa: E402
 import fremd  # noqa: E402
 import gehirn  # noqa: E402
+import hist_train  # noqa: E402
 import verlauf  # noqa: E402
 
 ZWEIG = "training"
@@ -98,6 +99,13 @@ class Sammler:
                 best = q
         return None if best is None else (mbs[best], mg[best] if mg[best] >= 0 else None)
 
+    def m7(self, iid: int, t: int) -> int | None:
+        """GEHIRN-HIST-TRAIN1: Median aller minBuyout des Items in (t − 7 Tage, t] (nur ≤ t)."""
+        ts, mbs, _mg = self.reihen[iid]
+        lo, hi = bisect.bisect_right(ts, t - 7 * 86400), bisect.bisect_right(ts, t)
+        werte = list(mbs[lo:hi])
+        return int(round(gehirn._median(werte))) if werte else None
+
     def m24(self, iid: int, t: int) -> int | None:
         ts, mbs, _mg = self.reihen[iid]
         lo, hi = bisect.bisect_right(ts, t - gehirn.B3_FENSTER), bisect.bisect_right(ts, t)
@@ -123,7 +131,7 @@ class Sammler:
             m = self.m24(iid, t)
             if not z24 or not m or z24[0] <= 0:
                 continue
-            f = {"t": t, "mb": mb, "m24": m, "tief": tief, "hoch": hoch, "z": {24: z24[0]}, "menge": menge}
+            f = {"t": t, "mb": mb, "m24": m, "m7": self.m7(iid, t), "tief": tief, "hoch": hoch, "z": {24: z24[0]}, "menge": menge}
             for hz in HORIZONTE[1:]:
                 zz = self._nah(iid, t + hz * 3600)
                 if zz and zz[0] > 0:
@@ -247,6 +255,8 @@ class Training:
         t_lesen = self.clock() - t0
         faelle = sm.fertig()
         erg = trainieren(faelle)
+        t_verlauf = self.clock() - t0
+        erg["modell3"] = self._modell3(faelle, sm, neuester)
         erg.update({"format": 1, "stand": int(neuester), "ohne_volles_fenster": sm.ohne_fenster, "fenster_min_werte": FENSTER_MIN_WERTE, "gerechnet": int(self.clock()), "staende": sm.staende, "staende_9_felder": felder9,
                     "stichprobe_k": k, "items": len(sm.reihen), "dauer_lesen_s": round(t_lesen, 1), "dauer_s": round(self.clock() - t0, 1),
                     "markt": fremd.MARKT, "nennung": fremd.NENNUNG,
@@ -265,7 +275,42 @@ class Training:
                      f"{erg['pruef_gelernt']['mittel']}; {'ÜBERNOMMEN' if erg['uebernommen'] else 'Startwerte bleiben'}; Dauer {erg['dauer_s']:.0f} s.")
         else:
             self.log(f"Training: {sm.staende} Stände, {erg['faelle']} Fälle – {erg['grund']}; Dauer {erg['dauer_s']:.0f} s.")
-        return "uebernommen" if erg.get("uebernommen") else "gerechnet"
+        m3 = erg["modell3"]
+        self.log(f"Training Geschichte: {m3.get('items', 0)} Items, {m3.get('faelle', 0)} Fälle (Lernen {m3.get('lern', 0)}, Prüfen {m3.get('pruef', 0)}); "
+                 + (f"Start {m3['pruef_start']['median']}/{m3['pruef_start']['mittel']} (≤10 % {m3['pruef_start']['le10']}) -> Modell 3 w {m3['w']} "
+                    f"{m3['pruef_w']['median']}/{m3['pruef_w']['mittel']} (≤10 % {m3['pruef_w']['le10']}); Rauschboden {m3['rauschboden']['median']}; "
+                    f"Gruppen eigene {sum(1 for g in m3['gruppen'].values() if g.get('genutzt'))}/{len(m3['gruppen'])}; Verlauf-Tor "
+                    f"{'zählt nicht (zu wenige)' if not m3['verlauf']['zaehlt'] else ('besser' if m3['verlauf']['besser'] else 'NICHT besser')}; "
+                    if m3.get("pruef_start") else f"{m3.get('grund')}; ")
+                 + f"{'ÜBERNOMMEN' if m3.get('uebernommen') else 'Startwerte bleiben'}; Wechsel {len(m3.get('wechsel') or [])}; "
+                 f"Dauer Verlauf {t_verlauf:.0f} s, Geschichte {m3.get('dauer_s', 0):.0f} s, gesamt {erg['dauer_s']:.0f} s.")
+        return "uebernommen" if erg.get("uebernommen") or m3.get("uebernommen") else "gerechnet"
+
+    def _modell3(self, faelle_v: list[dict], sm: "Sammler", neuester: int) -> dict:
+        """GEHIRN-HIST-TRAIN1: lernt auf der Geschichte, Tor Geschichte UND Verlauf; liefert dem Gehirn w/Gruppen und m7 je Item (Stand neuester)."""
+        t1 = self.clock()
+        alt = {}
+        try:
+            head = self.api.head(ZWEIG)
+            sha = next((e.get("sha") for e in self.api.tree(head) if e.get("path") == DATEI), None) if head else None
+            alt = (json.loads(self.api.blob_text(sha).decode("utf-8")).get("modell3") or {}) if sha else {}
+        except (ValueError, AttributeError):
+            alt = {}
+        faelle_h, info = hist_train.lies_historie(self.api, self.log)
+        m3 = hist_train.trainieren3(faelle_h)
+        m3.update(info)
+        m3["verlauf"] = (hist_train.pruef_verlauf(faelle_v, tuple(m3["w"]), m3.get("gruppen") or {}) if m3.get("w")
+                         else {"pruef": 0, "zaehlt": False, "besser": None})
+        v = m3["verlauf"]
+        m3["uebernommen"] = bool(m3.get("besser") and (v["besser"] if v["zaehlt"] else True))
+        if m3.get("besser") and v["zaehlt"] and not v["besser"]:
+            m3["grund"] += "; Verlauf NICHT besser -> Verlauf entscheidet, Startwerte bleiben"
+        m3["wechsel"] = hist_train.wechsel(alt, m3)
+        if m3["uebernommen"]:
+            m3["m7_stand"] = int(neuester)
+            m3["m7"] = {str(i): m for i in sm.reihen if (m := sm.m7(i, neuester))}
+        m3["dauer_s"] = round(self.clock() - t1, 1)
+        return m3
 
 
 def run(env=None, clock=time.time, log=print) -> str:
