@@ -58,6 +58,12 @@ ABNAHMEN (Supervisor 05.12. 21:55)
     je Gruppe muss neben s24/s48 die Trefferquote von "bleibt gleich" derselben Gruppe enthalten (s24_null), damit AHS den Vorsprung zeigen/prüfen kann.
     AHS zeigt "Wann verkaufen" nur bei s24 ≥ 60 % UND n ≥ 500 (Startwerte, im Bericht nachprüfen) – trage ich AHS ein.
 
+BEFUND AHL-HIST1-TOP (Supervisor 05.12. 21:58, belegt): Historie Lauf 4 (20:37 UTC) holte nur 4 Items in 19 s: "Top 300 … 4 Abrufe … Ende: Grenze je Lauf".
+  Ursache (historie.py Z. 154–163): sind von den Top 300 (Tagesumsatz, jede Stunde neu gereiht) welche offen, holt ein Lauf GENAU diese und endet. Neue Items, die in
+  die Top 300 rutschen, erzeugen so immer wieder Mini-Läufe – ein ganzer Lauf (~23 Min. Fenster) geht für 4 Items verloren.
+  SOLL: zuerst die offenen Top 300 (Pause 3 s), danach im SELBEN Lauf mit dem Rest weiter (Pause 6 s) bis Grenze je Lauf / Zeitgrenze. Test + Gegenprobe
+  (Top mit 4 offenen -> Lauf holt 4 + Rest). Klein, eilt (fertig ~1 Tag früher). Pin nach Annahme setze ich sofort (betrifft nur historie.yml).
+
 >>> ENTSCHEID NUTZER 05.12. 21:36 + AUFTRÄGE (Supervisor 21:45) <<<
   (A) GEHIRN-HIST-TRAIN1 ist VORRANG 1 ("intensiv betreiben"): alle geladene Geschichte, alle Items, Horizonte +24/+48/+72, alle Merkmale aus dem Plan;
       jeder 4-Std.-Lauf rechnet mit dem vollen Stand (Stichprobe nur, wenn 10 Min. nicht reichen – dann Workflow-Grenze anheben, nicht Daten weglassen).

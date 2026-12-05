@@ -19,6 +19,11 @@ ABNAHME 0.65.581 (Supervisor 05.12. 21:25) – MA-ABBRUCH1, MA-AKTUALISIEREN1, S
     Tests: verkauft während Abbruch -> keine Abbruch-Buchung, kein depx, Truth "verkauft"; leere/alte Liste -> keine Bestätigung; Gegenprobe 581 FAIL.
   Nebenfrage "0 unterboten": Erklärung angenommen (Kopf zählt nur, wo Abbrechen lohnt). Bitte im Tooltip des Kopfs sagen: "x unterboten, Abbrechen lohnt nicht".
 
+HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, nur Zweitquelle classicwowforever.com, kein Blue-Post): Client 1.60.1.71309 (04.12.) –
+  Blendungspulver (5530) und Verschlüsselter Zwielichttext: Bindung im Client "BoP" -> keine (Verdacht: wieder handelbar). Falls AHS Bindung als feste Liste führt
+  (5530 = gebunden, "ruht · gebunden", AHS-BP1): auf Lesen aus dem Tooltip/Client umstellen bzw. prüfen. Test-Vorschlag: Blendungspulver ohne "Wird beim Aufheben
+  gebunden" -> nicht "ruht · gebunden"; ein Gift mit BoP weiter schon. Im Spiel beide getrennt ansehen.
+
 >>> AHS-WANN-VERKAUFEN1 + AHS-VERKAUFSDAUER1 (Entscheid Nutzer 05.12. 21:36 "Mach 1+3"; Supervisor 21:45) – PLAN ZUERST, dann bauen <<<
   Nutzen (1 Satz): Der Spieler sieht beim Einstellen, ob Warten mehr bringt und wie lange es bis zum Verkauf voraussichtlich dauert.
   (1) WANN VERKAUFEN: beim Einstellen und in Meine Auktionen ein Hinweis, NUR wenn das Gehirn eine Preisänderung +24 Std. mit belegter Sicherheit liefert
