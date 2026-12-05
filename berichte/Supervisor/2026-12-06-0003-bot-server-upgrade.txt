@@ -13,3 +13,10 @@ FÜR DIE DISCORD-SITZUNG
   - Nach der Umstellung prüfen: nproc (2), free -m (~4 GB), df -h / (~60 GB; Dateisystem evtl. von Hand vergrössern, falls df weiter ~19G zeigt –
     Verdacht, zu messen), systemctl status raidmaster (Bot läuft wieder), cat /opt/raidmaster/VERSION.
   - Grenzen (d) für BOT-RUNNER1 mit den neuen Werten neu rechnen.
+
+NACHTRAG 06.12.2026 00:05 – Kontrolle nach der Umstellung (vom Nutzer per ssh ausgeführt, Bildschirmfoto 00:04; Anmeldung 23:04:03 UTC)
+  nproc 2 · free -m: total 3915 · used 509 · free 3151 · shared 4 · buff/cache 481 · available 3406 (MB); Swap 0
+  df -h /: 58G · Used 16G · Avail 43G · 27 % (Dateisystem ist mitgewachsen, kein Nachziehen nötig)
+  systemctl is-active raidmaster: active · VERSION 1.5.204
+  Anmelde-Hinweis: Load 0.52, Processes 122, "Usage of /: 26.4% of 57.08GB"; weiterhin 75 Updates (1 Sicherheit) und Hinweis auf Ubuntu 26.04.1 LTS.
+  Umstellung damit abgeschlossen: Server neu 2 CPU / ~4 GB / ~58 GB nutzbar, Bot läuft.
