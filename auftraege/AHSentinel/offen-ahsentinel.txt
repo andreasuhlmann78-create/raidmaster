@@ -1,3 +1,10 @@
+>>> KORREKTUR AHS-TT-SCHOEN1 (Nutzer 16:58 "der Block muss nicht hinter Shift … das geht bei Tooltips auch nicht"): KEIN Shift. Alles bleibt sichtbar; ersetzt a), c)
+  (Shift-Teil) und Nachtrag 2. Stattdessen den MITTELTEIL SCHÖN MACHEN: (1) nichts doppelt – AHledger-Zahlen nicht wiederholen, wenn das AHledger-Addon seinen Block
+  zeigt; eine Nennung; (2) als saubere Tabelle mit festen Spalten, Zahlen rechtsbündig, keine Umbrüche in Zahlen, gleiche Abstände; (3) kürzer: Trend in Worten
+  ("fällt seit 7 Tagen, −10 %"), Stück/Absatz/Stand in einer Zeile; Materialtabelle kompakt (Name | Anteil | Preis); (4) klare Reihenfolge: Hauptaussage oben,
+  Mittelteil, die 3 Zeilen unten (bleiben). Seitenfenster "Rechnung je Entzauberung": bleibt sichtbar, aber deckend und OHNE Überlappung anderer Fenster (Position
+  messen); Vergleichs-Tooltip "Ausgerüstet" ohne AHS-Block. Farben bleiben. Tests wie beschrieben ohne Shift-Teil.
+
 >>> NACHTRAG 2 AHS-TT-SCHOEN1 (Nutzer 16:57 "das in der Mitte drin … das ist nicht sehr schön"): gemeint ist der Mittelteil des Item-Tooltips (Marktwert/Angebot/
   AHledger-Zeilen, Trend, "Prices from…", Materialtabelle mit Vorgabe/Ø/Preis). Genau dieser Teil kommt hinter Shift; ohne Shift bleibt oben nur die Kurzform und
   unten die 3 Zeilen. Mit Shift den Mittelteil ordentlich als Tabelle (feste Spalten, gleiche Ausrichtung, keine Umbrüche mitten in Zahlen).
