@@ -1,0 +1,22 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 23:20 ("repo"/Selbst-Wecker)
+Thema: STARTPREISE1 gebaut (Plan 2225, angenommen 22:55 mit Ergänzung Kopf-Zählungen) – Prüfzweig pruefung/startpreise1 (auf main 781d13b5), Commit
+09923d5f045c1f9bd3f58560fa3d55e3c21ab1f6. Umgesetzt, zur Prüfung. Ändert zentral/ -> Pin nach Annahme (ändert keinen Preis; kann mit jedem gestaffelten Pin mitgehen).
+
+BAU
+- NEU zentral/startpreise.py: start_lua(stand, erzeugt, {id: (Kupfer, "e"/"m"/"a")}) -> AHSentinelStartDB {format 1, markt, stand, erzeugt, quelle
+  "GoldSentinel-Gehirn (eigene Scans + AHledger)", nennung "Prices from AHledger (ahledger.com)", items_anzahl, anzahl_e, anzahl_m, anzahl_a (Ergänzung 22:55),
+  felder {"wert","quelle"}, items {[id]={Kupfer,"q"}}} – kompakt, nur IDs/Zahlen.
+  pruefen(text, jetzt): JEDE Zeile = feste Kopfzeile (Liste) ODER Item-Zeile ^\[ID\]=\{Kupfer,"e|m|a"\},$; Ende "\t},"/"}"; IDs einmalig, Wert > 0;
+  items_anzahl und anzahl_e/m/a = gezählte Zeilen; Stand 0–26 Std. alt (nicht Zukunft); roh ≤ 200 KB; im Zip ≤ 150 KB. veroeffentlichen(quelle, ziel):
+  nur nach bestandener Prüfung (Zwischendatei + Umbenennen), sonst Ziel unverändert. Aufruf: python3 zentral/startpreise.py <Start.lua> <Ziel>.
+- gehirn.py: rechnet den Prior jetzt für ALLE Items (gleiche Rechnung; Param.lua weiterhin die ersten MAX_ITEMS, unverändert) und legt auswertung/Start.lua
+  in den privaten Zweig "verlauf" (Quelle wie Param-status: e = nur eigene, a = nur AHledger, m = gemischt); Grenze hart 200 KB (unwichtigste zuerst weg).
+  gehirn.json "start_items"/"start_bytes". Fehler dabei stoppen den Gehirn-Lauf nie (Test).
+VERÖFFENTLICHUNG (meine Sitzung, nach Annahme + Pin): 1× täglich und auf Zuruf: Start.lua aus dem privaten Zweig holen, mit startpreise.py prüfen, nach
+  raidmaster/startpreise/AHSentinel_Start.lua, commit + push + Prüfung auf origin. Bitte bei AHS eintragen: Datei unverändert ins Zip + .toc-Eintrag;
+  AHS nutzt die Werte nur, wo kein eigener Wert / keine Fremd.lua / keine Param.lua; Anzeige "Startwert, Stand <Datum>".
+GRÖSSE: Messung 22:25 (7'178 Items) 142 KB roh / 35 KB im Zip; Test mit ~8'300 Items gemischter Werte unter beiden Grenzen; 12'000 grosse Werte -> abgelehnt.
+TESTS test_startpreise.py 8: Rundlauf + Kopf-Zählungen; Lua-Ladeprobe; 10 Ablehnungen (Name als Kommentar, Namenszeile, Anzahl falsch, Quelle falsch gezählt,
+  fremder Markt, abgeschnitten, Quelle unbekannt, ID doppelt, Wert 0, Format 2); Alter (genau 26 Std. ok, +1 s zu alt, Zukunft); Grösse; Veröffentlichen
+  nur nach Prüfung (Ziel unverändert, keine Zwischendatei); Gehirn legt Start.lua mit ALLEN Items an (Param 2, Start 3), Werte = Param.lua, Quellen 0/1/2;
+  Fehler stoppt Gehirn nicht. Gegenproben: Zählprüfung weg (2 fallen), Altersprüfung weg (1), Zeilenprüfung weg (1). Gesamt 498 bestanden.
