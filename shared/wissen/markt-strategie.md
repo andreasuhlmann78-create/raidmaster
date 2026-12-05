@@ -952,3 +952,10 @@ Patches, Server-Ereignisse). Methode: Autokorrelation/saisonale Zerlegung der Pr
 ## MARKT-ALLE S1 GEMESSEN (AHledger alle Märkte, 05.12.2026, einmalig)
 - 40 Märkte, 23 mit Daten (alle tw und die meisten kr/cn-RP leer). Je Markt bis ~318 KB / 7'271 Zeilen; zusammen ~5,9 MB roh.
 - Alter je Markt stark verschieden (Minuten bis ~20 Tage) -> Alter immer mitliefern und anzeigen.
+
+
+## AHledger-Quellcode (Supervisor 05.12.2026 22:10, Hinweis des Nutzers)
+github.com/DeepCapt/ahledger-sync: Quelle des AHledger-Addons und der Sync-App (Windows). Lizenz "source-available, all rights reserved": lesen und für sich
+selbst bauen erlaubt, NICHT weiterverwenden oder übernehmen -> kein Code von dort in GoldSentinel-Addons. Belegt (README): Addon liest das AH nur über die
+Blizzard-API, speichert Scans in SavedVariables; Sync lädt neue Scans (Item, Menge, Preise, Markt, Zeit – keine Namen) mit HMAC-signiertem Upload-Schlüssel
+hoch und holt alle 30 Min. die Preistabellen. Upload-Schlüssel ≠ API-Schlüssel (ahlk_, für range 30d); wie man den API-Schlüssel bekommt, steht dort nicht.
