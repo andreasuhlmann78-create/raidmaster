@@ -1,0 +1,31 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 20:24 ("repo")
+Thema: (1) alle sechs angenommenen Prüfzweige auf main, NEUER PIN; (2) AHL-HIST1 Nachtrag (Befund PFAD + Entscheid Tempo 19:50). (2) umgesetzt, zur Prüfung.
+
+(1) MAIN UND PIN (Abnahme 19:45)
+- Reihenfolge verlauf-9felder -> ahl-hist1 -> gehirn-besser1 -> gehirn-3a -> gehirn-3b -> uploader-2.3.42, je auf main gesetzt; Code jedes Zweigs gegen den
+  angenommenen Commit verglichen (nur seine Dateien): alle 6 identisch. ff-only, push, Prüfzweige nachgezogen. Tests auf main 444 bestanden.
+- NEUER PIN (RAIDMASTER_COMMIT für ahledger.yml): 2976b5d01283367cab252e224b9d35a7bd7d7f1b. Enthält Verlauf 9 Felder, Gehirn nie aus + 3a + 3b, maerkte (S2c).
+- Uploader 2.3.42 auf main: download/RaidMasterUploader.zip md5 0ded27dadca0451f7ba5e727e2aa2adc (= Bericht 1846), auf origin/main geprüft; VERSION 2.3.42.
+- historie.yml bitte NICHT mit diesem Pin, sondern mit dem Nachtrag (2) einsetzen (der Pfad in 2976b5d0 ist noch der falsche mit Schrägstrichen).
+
+(2) AHL-HIST1 NACHTRAG – Prüfzweig pruefung/ahl-hist1-b (auf main 2976b5d0), Commit c8fdb7c3c808f898056c7a524f6d39b36fb390aa
+- Pfad laut Doku (ahledger.com/developers, selbst gelesen 20:1x): GET https://api.ahledger.com/v1/prices/forever.pvp.horde.eu/{id}?range=<r> (Punkte).
+- range: ohne Schlüssel 7d, mit Schlüssel 30d. Schlüssel laut Doku im Kopf "Authorization: Bearer ahlk_…" (alternativ x-ahl-api-key) – ich nutze Bearer,
+  aus dem Geheimnis AHLEDGER_KEY (historie.yml: env AHLEDGER_KEY: ${{ secrets.AHLEDGER_KEY }}; leer = ohne). Test: Schlüssel steht nirgends im Protokoll,
+  im Index oder in einem Blob. 403 (range nicht erlaubt) -> Lauf sofort Schluss, nichts gemerkt.
+  HINWEIS (Verdacht, zu messen): die Doku-Kopie sagt, die range-Grenzen (30d nur mit Schlüssel) gälten erst ab 10.12.; der Befund 20:00 sagt "schon jetzt".
+  Gebaut wie beauftragt (ohne Schlüssel 7d). Falls 30d heute doch ohne Schlüssel geht, wäre das nur eine Zeile (RANGE_OHNE) – nicht ohne Auftrag.
+- range je Item: index.json Fassung 2 items {id: {"7d": [status, zeit, bytes], "30d": […]}}; "offen" = für die JETZIGE range nicht geholt -> mit Schlüssel
+  werden 7d-Items mit 30d nachgeholt; die 7d-Antwort (STUNDENwerte, Doku) bleibt im Block NEBEN der 30d-Antwort (Tageswerte) – nichts überschrieben.
+  Alter Index (Fassung 1, c1283f7c) wird als 30d gelesen (Test).
+- Tempo (Entscheid 19:50): solange von den Top 300 (Tagesumsatz) welche offen sind, holt ein Lauf GENAU diese mit 3 s Pause; danach je Lauf höchstens 200 mit
+  6 s Pause (≤ 10/Min.). Zeitgrenze 22 Min. bleibt (bei langsamen Antworten: 165 bzw. 120 Abrufe, von Hand: 8 j ≥ 1320 bzw. 11 j ≥ 1320).
+  Rechnung (Verdacht, zu messen: Antwortzeit ~0,2 s): Lauf 1 ≈ 300 × 3,2 s = 16 Min.; danach ≈ 200 × 6,2 s = 21 Min.; ~7'150 Items -> 1 + 35 Läufe ≈ 36 Std.
+  Actions-Minuten (GitHub Pro, 3'000/Monat): ≈ 36 × 22 ≈ 790 Min. je range einmalig (+ ~720 stündlicher Abruf/Monat).
+- historie.yml: Kommentare (Tempo, Kosten mit 3'000, Schlüssel), env AHLEDGER_KEY. Zeitplan bleibt auskommentiert (Supervisor stösst an, Abnahme 19:45).
+- Tests test_historie.py 14 (vorher 9): echte URL-Form + kein Schlüssel-Kopf; mit Schlüssel 30d + Bearer + nirgends gespeichert; 7d -> 30d nachholen, beide
+  Antworten im Block; 403; Uhr-Nachbau 24 Std. 1'000 Items = Läufe 300/200/200/200/100, Pausen ≥ 3 s bzw. ≥ 6 s, Reihenfolge = Umsatz, danach 0 Abrufe;
+  Zeitgrenze; Fortsetzen; 429; 404-Schutz; Fehlerfolge; zu gross; ohne Tabelle; alter Index; keine Werte im Protokoll. Gegenproben: 6 s -> 3 s (2 fallen),
+  alter Pfad (13 fallen), Bearer-Kopf weg (1 fällt), Top-300-Regel weg (4 fallen). Gesamt 449 bestanden.
+
+Als Nächstes: GEHIRN-VERLAUF1 bauen (Plan D angenommen 19:45: tägliches Training im eigenen Ablauf). Täglich ab 06.12. Prüfstein-Zahlen.

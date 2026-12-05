@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 19:26 · Uploader 2.3.41 (main) · Pin 50f161d7 · 6 Prüfzweige zur Abnahme (Bericht 1926) · Wecker AUS
+## Stand 05.12.2026 20:24 · Uploader 2.3.42 (main, md5 0ded27da) · NEUER PIN 2976b5d0 gemeldet · ahl-hist1-b (c8fdb7c3) zur Abnahme · Wecker AUS
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Zur Abnahme (Reihenfolge Bericht 1926): verlauf-9felder, ahl-hist1, gehirn-besser1 -> 3a -> 3b, uploader-2.3.42. Dann ff + EIN Pin. Nach Annahme Plan VERLAUF1 bauen; 3c 24 Std. nach 3b; täglich Prüfstein.
+1. Alle 6 auf main (Pin 2976b5d0). Zur Abnahme: ahl-hist1-b (Pfad mit Punkten, 7d/30d, Top 300 dann 200/6 s). Nächstes: GEHIRN-VERLAUF1 bauen; 3c 24 Std. nach 3b; täglich Prüfstein.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -31,11 +31,11 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 05.12. 19:50 AHL-HIST1 zuerst Top 300, dann 200/Lauf mit 6 s; 19:56 Konto GitHub Pro (3000 Actions-Min./Monat).
 - 05.12. 18:59 jede Stufe sofort in Betrieb (Messen Pflicht); 19:03 AHledger bezahlt, Verlauf darf ins Gehirn; 19:12 AHL-HIST1 30 Tage stückweise holen.
 - 05.12. 17:34 Gehirn schaltet nie ab, muss besser werden (GEHIRN-BESSER1); 17:41 Data-Lizenz klärt der Nutzer selbst, bis dahin kein Lernen aus Verlauf.
 - 05.12. 17:14 "interner wecker beenden": Selbst-Wecker (07:06, alle 15 Min.) gelöscht, keiner mehr aktiv; Repo nur noch bei "repo" (Bericht 1714).
 - 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
-- 04.12. 19:28 Verlauf nur forever.pvp.horde.eu; 19:16 W4 Blizzard-Daten später mit AHS-Zip (Kennung wie MARKT-ALLE).
 - 04.12. 06:30: "bitte anfangen mit Datenauswertung" -> VERLAUF zuerst (Supervisor 06:40). Konto bleibt GitHub Free (Supervisor-Einträge).
 - (Supervisor 03.12. 21:05: Pläne GEHIRN-PLUS + AUSWERTUNG1 v2 angenommen; Feldreihenfolge nach Position; 22:05 minBuyout/med7-Plausibilität.)
 - 03.12. 20:10 Auswertung 24/7; 20:12 AHledger-Absatz Hauptwert, Korrektur je Gruppe; 20:16 Händlersicht stufenweise; 20:18 Aktivitätsindex; 20:29 GEHIRN-PLUS.
