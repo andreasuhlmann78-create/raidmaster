@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-05T19:45:05Z",
+ "ausgewertet": "2026-12-05T19:50:09Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -341,11 +341,11 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 372,
-    "neueste": "testberichte/diagnose/AHSentinel/0.65.579-509a9f7c88ff.txt"
+    "anzahl": 373,
+    "neueste": "testberichte/diagnose/AHSentinel/0.65.580-0e2f68d7b4b1.txt"
    },
    "BuffSentinel": {
-    "anzahl": 361,
+    "anzahl": 362,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt"
    },
    "GSMesstest": {
@@ -353,29 +353,29 @@
     "neueste": "testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt"
    },
    "GSSniperLog": {
-    "anzahl": 118,
+    "anzahl": 119,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 475,
+    "anzahl": 476,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 364,
+    "anzahl": 365,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 445,
+    "anzahl": 446,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 417,
+    "anzahl": 418,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 481,
+    "anzahl": 482,
     "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796498884-3dc070.json"
    }
   }
