@@ -205,9 +205,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Vorgebirge von Hillsbrad (1424)
 
-- Wegstücke 1412, Knoten 1632, zusammenhängende Teile 6
+- Wegstücke 1414, Knoten 1633, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1606 Knoten, Bereich 26–90 / 10–79
+  - Teil 1: 1607 Knoten, Bereich 26–90 / 10–79
   - Teil 2: 11 Knoten, Bereich 31–33 / 20–26
   - Teil 3: 7 Knoten, Bereich 41–43 / 41–42
   - Teil 4: 3 Knoten, Bereich 38–38 / 30–31
@@ -220,15 +220,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 120, Knoten 453, zusammenhängende Teile 7
+- Wegstücke 161, Knoten 504, zusammenhängende Teile 9
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 379 Knoten, Bereich 24–81 / 53–82
+  - Teil 1: 408 Knoten, Bereich 24–82 / 53–82
   - Teil 2: 38 Knoten, Bereich 6–18 / 52–62
   - Teil 3: 17 Knoten, Bereich 18–23 / 54–58
-  - Teil 4: 6 Knoten, Bereich 76–77 / 84–87
-  - Teil 5: 6 Knoten, Bereich 76–78 / 68–70
-  - Teil 6: 4 Knoten, Bereich 79–80 / 74–75
-  - Teil 7: 3 Knoten, Bereich 36–36 / 66–67
+  - Teil 4: 13 Knoten, Bereich 62–64 / 50–55
+  - Teil 5: 13 Knoten, Bereich 63–64 / 48–52
+  - Teil 6: 6 Knoten, Bereich 76–77 / 84–87
+  - Teil 7: 4 Knoten, Bereich 79–80 / 74–75
+  - Teil 8: 3 Knoten, Bereich 36–36 / 66–67
 
 ## Dun Morogh (1426)
 
@@ -448,9 +449,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3397, Knoten 1206, zusammenhängende Teile 4
+- Wegstücke 3398, Knoten 1209, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1202 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1205 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 2 Knoten, Bereich 61–61 / 47–51
   - Teil 3: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 4: 1 Knoten, Bereich 76–76 / 32–32
