@@ -226,8 +226,11 @@ def prior(eigen_wert: float | None, n: int, alter: float | None, ahl: int | None
 # Vorhersage-Journal (P2): speichern jetzt, messen ≥ 24 Std. später
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 def runde(hist: dict, table: dict, stand: int, unpl: set) -> dict[str, list]:
-    """Vorhersage-Bausteine je Item mit ≤ WENIG Stundenwerten zur Zeit stand: [alt (Marktwert oder null), eigener Wert, n, Alter, ahl].
-    Gespeichert werden die BAUSTEINE (nicht der Prior), damit später jedes (k, h) auf denselben Fällen gemessen werden kann."""
+    """Vorhersage-Bausteine je Item mit ≤ WENIG Stundenwerten zur Zeit stand: [alt (Marktwert oder null), eigener Wert, n, Alter, ahl, tab].
+    Gespeichert werden die BAUSTEINE (nicht der Prior), damit später jedes (k, h) auf denselben Fällen gemessen werden kann.
+    GEHIRN-BESSER1 Stufe 3a: tab = ALLE 8 Werte der aktuellen AHledger-Zeile (Positionen wie fremd.parse_table, null wenn das Item fehlt) und als
+    9. Wert 1 = unplausibel (aktivitaet.unplausibel) sonst 0 – damit Stufe 3b (Lage im Band, med7/med30, Menge, Absatz, Aufkauf) auf GEREIFTEN Fällen
+    gemessen werden kann, bevor sie etwas ändert. Ältere Runden haben 5 Werte; messen() liest nur die ersten 5."""
     out = {}
     for iid in sorted(set(hist) | set(table)):
         rows = hist.get(iid, [])
@@ -238,8 +241,10 @@ def runde(hist: dict, table: dict, stand: int, unpl: set) -> dict[str, list]:
         if wert is None and ahl is None:
             continue
         alt = marktwert([r for r in rows if r[0] <= stand], stand)
+        t = table.get(iid)
         out[str(iid)] = [None if alt is None else round(alt, 2), None if wert is None else round(wert, 2), n,
-                         None if neu is None else int(stand - neu), ahl]
+                         None if neu is None else int(stand - neu), ahl,
+                         None if t is None else [None if v is None else int(v) for v in t] + [1 if iid in unpl else 0]]
     return out
 
 
@@ -259,7 +264,8 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
         s = int(s_txt)
         if s + ZIEL_VON > jetzt:
             continue
-        for iid_txt, (alt, wert, n, alter, ahl) in sorted(rows.items(), key=lambda x: int(x[0])):
+        for iid_txt, zeile in sorted(rows.items(), key=lambda x: int(x[0])):
+            alt, wert, n, alter, ahl = zeile[:5]                     # Stufe 3a: 6. Wert (Tabelle) hier nicht gebraucht
             z = ziel(hist.get(int(iid_txt), []), s)
             if not z:
                 continue

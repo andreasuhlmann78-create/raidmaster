@@ -123,11 +123,22 @@ class JournalUndMessen(unittest.TestCase):
                 2: [(t - k * H, 100, 5) for k in range(3)],            # 3 -> alt vorhanden
                 3: [(t - H, 80, 5)]}                                   # 1 -> ohne alt
         _s, tab = fremd.parse_table(tabelle({1: (1, 1, 1, 1, 1, 1), 2: (150, 150, 1, 150, 150, 1), 4: (60, 60, 1, 60, 60, 1)}, t), t + 60)
-        r = gehirn.runde(hist, tab, t, set())
+        r = gehirn.runde(hist, tab, t, {4})
         self.assertEqual(sorted(r), ["2", "3", "4"])
-        self.assertEqual(r["2"], [100, 100, 3, 0, 150])
-        self.assertEqual(r["3"], [None, 80, 1, H, None])
-        self.assertEqual(r["4"], [None, None, 0, None, 60])
+        # Stufe 3a: 6. Wert = ALLE 8 Tabellenwerte (Positionen wie parse_table) + Merker unplausibel
+        self.assertEqual(r["2"], [100, 100, 3, 0, 150, list(tab[2]) + [0]])
+        self.assertEqual(len(r["2"][5]), 9)
+        self.assertEqual(r["3"], [None, 80, 1, H, None, None])                # nicht in der Tabelle
+        self.assertEqual(r["4"][:5], [None, None, 0, None, 60])               # unplausibel -> ahl aus med7 (60), Merker 1
+        self.assertEqual(r["4"][5], list(tab[4]) + [1])
+        json.dumps(r)                                                           # speicherbar
+
+    def test_messen_gleich_mit_alten_und_neuen_runden(self):
+        t = T0 - T0 % H
+        alt5 = {str(i): [100, 100, 3, 0, 150] for i in range(1, 301)}
+        neu6 = {str(i): [100, 100, 3, 0, 150, [150, 150, 1, 150, 150, 1, 1, 1, 0]] for i in range(1, 301)}
+        hist = {i: [(t + 30 * H, 150, 5)] for i in range(1, 301)}
+        self.assertEqual(gehirn.messen({"runden": {str(t): alt5}}, hist, t + 40 * H), gehirn.messen({"runden": {str(t): neu6}}, hist, t + 40 * H))
 
     def test_messen_nur_gereifte_runden_und_entscheid(self):
         t = T0 - T0 % H
