@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 19:50 AHledger-Geschichte: zuerst die Top 300 (≈ 67 % des Umsatzes), danach der Rest stückweise und sanft (200 je Lauf, ≥ 6 s Pause, 1 Lauf/Std.).
 - 19:33 Anzeige nur "Marktwert" – nie "Gehirn"/"(x % eigene Preise)" im Spiel; Quelle nur im Protokoll/Entwicklermodus.
 - 19:25 Meine Auktionen: zwischen Preis und Günstigstes anzeigen, wie viele Angebote (und Stück) vor der eigenen Auktion liegen.
 - 19:12 AHledger-Zusicherung deckt ab: 30-Tage-Geschichte ALLER Items stückweise über die API holen und privat fürs Training behalten (AHL-HIST1 bei RaidMaster).

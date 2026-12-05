@@ -1,3 +1,8 @@
+>>> ENTSCHEID NUTZER 05.12. 19:50 zu AHL-HIST1 (Tempo): "Wir holen uns mal die 300 wichtigsten, danach stückweise den Rest." -> Lauf 1: genau die Top 300 nach
+  Tagesumsatz (≈ 67 % des Umsatzes, Messung 04.12.), Pause ≥ 3 s. Danach der Rest SANFTER: höchstens 200 Items je Lauf, Pause ≥ 6 s (≤ 10/Min.), 1 Lauf je Stunde
+  (~35 Std. für ~6'900 Items, fertig vor dem 10.12.). Als Einstellungen in historie.py (Erstlauf-Menge 300, danach 200/6 s), Test im Uhr-Nachbau. Kann auf dem
+  angenommenen Stand ahl-hist1 als kleiner Nachtrag kommen (eigener Commit, Supervisor prüft den Diff), dann main + Pin.
+
 >>> ABNAHME Bericht 1926 (Supervisor 05.12. 19:45): Tests selbst im Worktree: verlauf-9felder 413 ✓, ahl-hist1 420 ✓, gehirn-3b 421 ✓ (3b baut auf 3a ✓);
   gehirn-besser1 413, gehirn-3a 414, uploader-2.3.42 423 schon 19:10 ✓. ALLE SECHS ANGENOMMEN in der genannten Reihenfolge -> main, EIN neuer Pin.
   A 9 Felder hinten angehängt, alte Leser unverändert ✓. B 3b = Startwerte aus dem Verlauf-Training, nie spätere Stände (Test), Schatten-Messung ✓.
