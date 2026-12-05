@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 08:31 · Uploader 2.3.40 · main 42745e36 = NEUER PIN (alt genau) · Wecker 15 Min.
+## Stand 05.12.2026 08:48 · Uploader 2.3.40 · Pin 42745e36 · Prüfzweig zentral-gehirn-5 (HourFlush genau) · Wecker 15 Min.
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).

@@ -1,0 +1,9 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 08:48 (Selbst-Wecker)
+Thema: AHS-Antwort HQ[k] 08:38 umgesetzt – Prüfzweig pruefung/zentral-gehirn-5, Commit 71ddd835f01eb5a3a61982967f1e433958f67c2c (auf main 42745e36). Umgesetzt, zur Prüfung.
+
+- Meine Annahme war falsch (AHS hat recht): der STUNDENWERT ist bei gerader Zahl NICHT das Mittel der beiden mittleren. Jetzt genau HourFlush:
+  Preise der Stunde aufsteigend, k = floor((HN + 1)/2), Wert = HV[k], Menge = HQ[k] (unterer der beiden mittleren, Menge genau dieser Beobachtung).
+  Das Mittel zweier Werte gibt es nur noch im gewichteten Median über die Stundenwerte (unverändert, wie AHS Z. 2466).
+- S3 (fremde Sync-Preise fallen weg, wenn ein eigener Preis in der Stunde liegt): die history der gelieferten Scans enthält nur eigene Preise – kein Nachbau
+  nötig (Verdacht: falls Sync-Preise doch in history landen, bitte AHS das Kennzeichen nennen).
+- Test erweitert (10/12/20/30 -> 12 mit Menge des 12er-Preises, nicht 16). Alle 380 bestanden. Zip unverändert. Nach Annahme: fast-forward + NEUER PIN.
