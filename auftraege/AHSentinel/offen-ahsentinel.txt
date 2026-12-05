@@ -1,3 +1,6 @@
+>>> BESTÄTIGT SN-ZAEHLER1 (Nutzer 05.12. 16:42 "ich habe sie über den Sniper gekauft"): Die 5 Stirnband-Käufe kamen vom SNIPER. Ziel zeigte danach "0/1000 · Rest 5g".
+  HOCH, VORRANG vor allem: Ursache belegen (Anzeige oder echter Zähler/Budget), Bericht mit Ursache + Vorschlag; Supervisor holt die Freigabe für SN-Dateien.
+
 >>> NACHTRAG 2 SN-ZAEHLER1 (Nutzer 05.12. 16:42 "ich denke falsch an[gezeigt]"): Der Nutzer meint, der Sniper hat gekauft und die Anzeige ist falsch (Zähler/
   Rest nicht aufgefrischt). Damit zwei Möglichkeiten, BEIDE belegen: (1) nur die Anzeige der Zielliste/des Tooltips frischt nach Käufen nicht auf (dann Anzeige-
   Fehler, UI_Sniper = SN) – oder (2) der Zähler/das Budget selbst bleibt bei 0 (Gold-Sicherheit!). Prüfen über SavedVariables (Ziel-Zähler/Budget nach dem Kauf)
