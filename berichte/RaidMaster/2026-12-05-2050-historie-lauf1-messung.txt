@@ -1,0 +1,11 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 20:50 ("repo")
+Thema: Historie Lauf 1 nachgerechnet (nur gelesen: index.json im privaten Zweig "historie"). Keine Code-Änderung.
+- Pin für historie.yml UND ahledger.yml: 499925f68c41cbd206f6fff34a136f006acb9390 (gemeldet 20:42, Bericht 2042) – ahl-hist1-b liegt auf main.
+- Aufbau der Antwort (index "schema", nur Schlüssel) = Doku: attribution{html,text,url}, item{id,name,quality,url,chartUrl}, latest{minBuyout, median,
+  median7d/30d/90d, quantity, auctions, observedAt, source}, market, range, sales{estimatedPerDay, windowDays, coveredHours, method},
+  series[]{t, min, median, p25, p75, quantity, auctions}. -> für GEHIRN-VERLAUF1/Training brauchbar (series = Stundenwerte bei 7d).
+- Grösse: je Antwort 18,1–20,9 KB (Median 19,8 KB) -> alle ~7'166 Items ≈ 140 MB JSON roh im Zweig (gz deutlich kleiner; Verdacht, zu messen am Ende).
+- Tempo gemessen: 1157 s für 300 = 3,86 s je Item -> Antwort ≈ 0,86 s. Rest-Läufe mit 6 s Pause: 6,86 s je Item -> die Zeitgrenze (1320 s) greift nach
+  ≈ 193 statt 200 Items. Folge: ~37 statt 35 Rest-Läufe (~6'866 offen), fertig ≈ 07.12. früh bei stündlichem Anstoss. Kein Fehler (Zeitschutz wie gebaut);
+  Lauf-Ende meldet dann "Zeitgrenze" statt "Grenze je Lauf". Keine Änderung nötig; falls gewünscht: MAX_DAUER 22 -> 23,5 Min. (Workflow-Grenze 25) = 205.
+- Offen zur Abnahme: pruefung/gehirn-verlauf1 (8bb4e73b, Bericht 2033).

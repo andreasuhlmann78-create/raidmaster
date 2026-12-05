@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 20:42 · Uploader 2.3.42 (main) · NEUER PIN 499925f6 (ahl-hist1-b auf main) · zur Abnahme: gehirn-verlauf1 (8bb4e73b) · Wecker AUS
+## Stand 05.12.2026 20:50 · Uploader 2.3.42 (main) · Pin 499925f6 · Historie Lauf 1 grün (300), Rest ~37 Läufe · zur Abnahme: gehirn-verlauf1 · Wecker AUS
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
