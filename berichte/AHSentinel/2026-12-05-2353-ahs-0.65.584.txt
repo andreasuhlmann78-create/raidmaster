@@ -1,0 +1,53 @@
+AHSentinel 0.65.584 – AHS-EK-GUENSTIG-ZUERST1, AHS-FILTER-BESCHRIFTUNG1 (a–c), Auflage AHS-MA-ABBRUCH1-VERKAUFT, Kopf-Tooltip "liegen", AHL-STILL1 – umgesetzt, zur Prüfung
+Zeit 23:53 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.583 aufgebaut. SN-Datei geändert: NUR Seller.lua (Freigabe Nutzer 18:00, Abbruch-Anzeige/-Bestätigung;
+Auflage aus der Abnahme 0.65.581). Buy.lua NICHT geändert.
+HINWEIS: Vorrang-Vermerk der Abnahme 582 (22:51, "Auflage zuerst, dann S2d") habe ich erst nach der Veröffentlichung von 0.65.583 (23:05) gelesen –
+  die Auflage kommt darum mit 0.65.584.
+Projekt-Sitzung AHSentinel
+
+1. AHS-EK-GUENSTIG-ZUERST1 (UI_Buy.lua p:StableOrder)
+  Ursache (im Code belegt): 0.65.581 legte mit der ERSTEN Liste der Suche die Ränge je Item fest; Items, die später kamen, bekamen den nächsten Rang in
+  ANKUNFTSREIHENFOLGE, und die Zeilen eines Items blieben in Eingangsreihenfolge (keine Sortierung in den Fächern). Bild 22:35:03 (nach Item gruppiert,
+  Preise im Item ungeordnet 5g87/19g98/2g97) kann nur aus diesem Fächer-Weg kommen – eine normale Sortierung reiht global nach Preis. Welche erste Liste
+  es im Feld war (Verdacht, zu messen): vermutlich leer oder klein (Suche gestartet, Scan-Liste noch nicht da) -> alle 1766 Scan-Items "neu", ans Ende.
+  Jetzt: bei jeder Aktualisierung während der Suche nach der gewählten Spalte sortiert (Vorgabe Preis/Stück aufsteigend; hat der Spieler eine Spalte/Richtung
+  gewählt, gilt diese), dann je Item zusammengefasst: Item steht beim besten Angebot, Varianten sortiert darunter. Günstigeres Live-Angebot rückt hoch;
+  Klicksperre je Platz 1 s (EK-FLACKERN1 A) unverändert. Nach der Suche wie bisher normal sortiert.
+  "Zuerst die günstigen abfragen": die Live-Suche ist EINE Browse-Abfrage mit Server-Sortierung Preis aufsteigend (Buy.lua Z. 30 SORTS sortOrder 0 =
+  Price, reverseSort false; Z. 463 SendBrowseQuery) – die Seiten kommen schon günstigste zuerst. Ob Forever das einhält: Verdacht, zu messen. Keine
+  Änderung an Buy.lua nötig.
+2. AHS-FILTER-BESCHRIFTUNG1
+  (a) UI_Main.lua UI:EditBox neu e:SetKeepLabel(true): ist das Feld gefüllt oder hat es den Cursor, bleibt die Beschriftung sichtbar – klein (8 pt, bei
+      Bedarf bis 6 pt) oben links im Feld, die Zahl rückt darunter (Text-Abstand oben 7 px). Für St. ab/St. bis/iLvl ab/iLvl bis (UI_Buy.lua); andere
+      Felder unverändert. Texte der 12 Sprachen schon vorhanden (alle passen laut Nachbau in 50/56 px). Lage im Spiel ansehen (Verdacht, zu messen: Höhe 24 px reicht).
+  (b)/(c) Beleg: in 0.65.582 erscheinen Seitenfenster und "Marktwert: Gehirn (x %)" nur mit A:IsDev() (Tooltip.lua Z. 1914, Fremd.lua SourceLabel) ->
+      beim Nutzer ist der Entwicklermodus an (wie Abnahme 582). ENTSCHEID NUTZER 05.12. 23:08 (Frage in dieser Sitzung): "Im Entwicklermodus zeigen" –
+      bleibt wie in 0.65.582, nichts geändert (nur Kommentar in Tooltip.lua). Bitte in shared/wissen/entscheide.md übernehmen.
+3. AUFLAGE AHS-MA-ABBRUCH1-VERKAUFT (Seller.lua, nur Abbruch-Bestätigung)
+  - Se:ConfirmCancelFromList: steht die Auktion in der neu gelesenen Liste als VERKAUFT -> kein Abbruch: pendingCancel weg, Protokoll "während des Abbruchs
+    verkauft … kein Abbruch gebucht", Meldung "Nicht abgebrochen: %dx %s war schon verkauft." (neu, 12 Sprachen), KEIN AUCTION_CANCELLED (also kein
+    BK:OnDepositLost, MarketCore bleibt "verkauft"); der Verkauf läuft normal.
+  - Nur eine Liste NACH dem Neuladen bestätigt: Se:QueryOwned zählt Abfragen (ownedQueryN), OWNED_AUCTIONS_UPDATED merkt ownedAnswerN; CancelForeign merkt
+    c.listQueryN (ging die Abfrage nicht raus, z. B. Ruhemodus: erst die nächste). Eine früher gelesene/leere Liste bestätigt nicht.
+    Verdacht, zu messen: kommt OWNED_AUCTIONS_UPDATED in Forever auch ungefragt (Server-Push) zwischen Abfrage und Antwort, zählt es als Antwort.
+  - Geänderte Stellen Seller.lua (diff 583 -> 584): QueryOwned (+1 Zeile), ConfirmCancelFromList (neu gefasst), CancelForeign (+3), Ereignis-Rahmen (+1).
+4. KOPF-TOOLTIP (Abnahme 581): "x unterboten, Abbrechen lohnt nicht (liegen lassen) – im Kopf nicht mitgezählt." (UI_Auctions.lua, nur wenn x > 0).
+5. AHL-STILL1 – bereinigt (Geschichte nicht umgeschrieben):
+  AHS: Fremd.lua (Kopf-Kommentar), ShoppingLists.lua (Kommentar), TestRoutine.lua (2 Beschreibungen T1056/FREMD3), CHANGELOG.de.md/CHANGELOG.md (Eintrag
+    0.65.490 und 0.65.477: Frist-Angaben weg, "Nutzung geklärt").
+  raidmaster (Commit vor dieser Version): announce/ahsentinel__ahsentinel-0.65.477.md, …-0.65.490.md; berichte/AHSentinel/2026-12-01-1924-ahs-0.65.490.txt,
+    2026-12-01-2036-ahs-0.65.492.txt, 2026-12-03-0430-entwurf-066-texte.txt, 2026-12-04-1756-markt-ohne-uploader-plan.txt.
+  Die Nennung "Prices from AHledger (ahledger.com)" / Credits bleibt.
+6. TESTS (UI_REAL)
+  s538_ek_guenstig_zuerst: erste Anzeige leer, dann Scan-Liste ungeordnet -> günstigstes Item oben, Varianten sortiert; Live günstiger -> rückt hoch, Klick
+    < 1 s gesperrt, danach offen; eigene Richtung gilt; nach der Suche günstigstes oben. 12 Sprachen PASS (10); Gegenprobe 583 FAIL 4 – zeigt genau das Feldbild: "2447:587, 2447:1998, 2447:297, …" oben.
+  s539_filter_beschriftung: 4 Felder leer/gefüllt/Cursor/wieder leer, Schrift ≤ 8 pt, passt ins Feld; Suchfeld unverändert. 12 Sprachen PASS (31); Gegenprobe 583 FAIL 20.
+  s540_ma_abbruch_verkauft: verkauft während des Abbruchs (113) -> kein AUCTION_CANCELLED, keine Anzahlung verloren, Meldung; leere Liste vor der Antwort
+    -> keine Bestätigung. 12 Sprachen PASS (16); Gegenprobe 583 FAIL 7 (AUCTION_CANCELLED + Anzahlung verloren gebucht).
+  s541_ma_kopf_liegen: Zeile mit 2 "liegen", keine ohne. 12 Sprachen PASS (4); Gegenprobe 583 FAIL 1.
+  Angepasst: s530 (Reihenfolge 4,1,2,2,3 statt "Plätze bleiben"). s519/s526b/s528 unverändert grün (12 Sprachen).
+  FULL geteilt (run_par.sh, PAR=2, allein): 804 bestanden, 0 fehlgeschlagen (Gesamt 2268 s; s449 diesmal grün). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 730f50c20e04c0fe6b2896a67b49810b
+OFFEN/NÄCHSTE: VERKAUFT1 B1-Messung (freigegeben in Abnahme 582); AHS-STARTPREISE1 (Plan zuerst, wartet auf RaidMaster); GEHIRN-BESSER1 (c); AHS-KLEIN-576; ALLES-TRACKEN (3)+(4); SN-ZAEHLER1 wartet auf
+  Freigabe (Bericht 1737).
