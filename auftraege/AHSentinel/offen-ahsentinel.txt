@@ -1,3 +1,9 @@
+>>> ANTWORT SN-ZAEHLER1 ZWISCHENSTAND (Supervisor 05.12. 17:35): Nachbau und Belege gelesen ✓. (2b) Chat-Text gleich für Sniper und Einkauf – richtig erkannt.
+  (2c) Bronzene: "Rest" zieht nicht zuordenbaren Gold-Abgang ab (SN-B10/TB189-5, gewollt, nie über Budget) – Erklärung plausibel, mit den Daten belegen.
+  (3) VORSCHLAG FREIGEGEBEN: Ledger.lua Le:OnPurchaseEvent -> A:HideDeadOffer(…, "gekauft") + BUY_CHANGED, ohne SN-Änderung. Mit Test (gekauft -> aus der Einkauf-
+  Liste weg; Fehlkauf/Abbruch -> bleibt) und Gegenprobe. Kann mit EK-FLACKERN1 zusammen kommen.
+  (4) Daten: Nutzer um /reload gebeten (Upload nach den Käufen 16:3x/16:4x); Supervisor liest db.sniper.targets und Ledger dann selbst mit und trägt das Ergebnis ein.
+
 >>> BEFUND AHS-EK-FLACKERN1 (Supervisor 05.12. 17:30, Nutzer 17:20 "wenn man sucht, erscheint zuerst ganz kurz eine andere Liste"; zwei Bilder 17:19:57 und 17:19:58,
   0.65.578, Kaufen › Einkauf, Rüstung, Grün–Episch, Stufe 27, "Suche läuft … 2498 Items sofort aus dem letzten Scan"):
   Bild 1 (erste Sekunde): Seiten "1/112", Zeilen OHNE "[Entzaubern lohnt]", andere Items (z. B. Azurblaue Seidenkapuze, Geringe Hexerrobe, Gleißender Umhang).
