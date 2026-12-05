@@ -12,7 +12,7 @@ budget 50000, maxPrice 1401, bought/spent 0; 45 Sniper-Käufe 16:36–16:39 für
     ("Ziel setzen" oder Enter in einem Feld).
   - Wie das ohne Absicht passiert: Klick auf eine Zeile der Zielliste füllt das Formular mit den Werten des Ziels (UI_Sniper.lua:367–380: Item, Max 14s01,
     Menge 1000, Budget 5g). Ein Enter in einem der Felder (OnEnterPressed -> setTarget, UI_Sniper.lua:248) oder "Ziel setzen" legt dasselbe Ziel NEU an.
-  - Sn:SetTarget (Sniper.lua:310–375) baut IMMER eine neue Tabelle mit bought = 0, spent = 0, added = jetzt (Zeile 336–340) und löscht die Gold-Sicherung des
+  - Sn:SetTarget (Sniper.lua:310–375) baut IMMER eine neue Tabelle mit bought = 0, spent = 0, added = jetzt (Zeile 338–348) und löscht die Gold-Sicherung des
     Schlüssels (self.goldStart[key] = nil, Zeile 364). Das ist so seit S7 (21.11., "ein geändertes Ziel beginnt mit neuen Zählern – so gewollt, jetzt aber
     gesagt"): es gibt nur den Hinweis "Zähler neu – vorher 45 Stück für 6g28s88 gekauft" in der Meldungszeile des Reiters (nicht im Chat).
   - Budget überschritten (45 Käufe 6g29 > 5g): Budget und Gold-Sicherung gelten je ZIEL-FASSUNG, nicht je Item. Wurde das Ziel zwischen den Kaufrunden
@@ -28,7 +28,7 @@ budget 50000, maxPrice 1401, bought/spent 0; 45 Sniper-Käufe 16:36–16:39 für
      neu. (Sniper.lua ~8 Zeilen.)
   b) Sn:SetTarget auf einen BESTEHENDEN Schlüssel übernimmt bought, spent und added des alten Ziels (Zähler und Budget laufen weiter); die Gold-Sicherung
      (goldStart) bleibt, nur ihr Budget-Wert wird auf das neue Budget gesetzt. Neues Budget kleiner als schon ausgegeben -> Ziel sofort "Budget aufgebraucht".
-     Zurücksetzen nur bewusst: neuer Knopf "Zähler zurücksetzen" im Reiter Sniper (Rückfrage), f.reset = true. (Sniper.lua Zeilen 336–364 ~12 Zeilen,
+     Zurücksetzen nur bewusst: neuer Knopf "Zähler zurücksetzen" im Reiter Sniper (Rückfrage), f.reset = true. (Sniper.lua Zeilen 338–364 ~12 Zeilen,
      UI_Sniper.lua ~10 Zeilen + Locales 12 Sprachen.) Ändert den Entscheid S7 (21.11.) -> Nutzer-Entscheid nötig.
   c) Zusätzlich Tagesgrenze je Item über Ziel-Fassungen hinweg: Sn.spentByKey (besteht schon, auch für gelöschte Ziele) je Kalendertag; Rest = min(…, Budget −
      spentByKey heute) – so kann auch ein gelöschtes und neu angelegtes Ziel nie mehr als sein Budget am selben Tag kaufen. (Sniper.lua Sn:Remaining ~6 Zeilen.)
