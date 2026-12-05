@@ -1,3 +1,11 @@
+>>> FELDBELEG 7 /ahs messen RETAIL (Nutzer 05.12. 05:23, 0.65.567): M1 retail 12.1.7 (71319), TOC 120107, Projekt 1, Realm Frostmourne, EU, Horde, C_Seasons fehlt
+  -> KENNUNG retail.?.horde.eu.frostmourne. M2 ReplicateItems, 205'080 Auktionen / 17'218 Items, Daten nach 23 s, gesamt 34 s, längstes Bild 90 ms, Speicher +10 MB,
+  Handwerkswaren 2'839. M3 keine Preis-Addons.
+  BEFUND TOC-RETAIL1 (HOCH): Retail meldet TOC 120107, AHSentinel.toc führt 120105 -> in Retail gilt AHS als "veraltet" (lädt nur mit "veraltete Addons
+  laden"). Bitte 120107 aufnehmen (alle Interface-Nummern gegen aktuelle Clients prüfen: Era 11509, Anniversary 20506, Forever 16001, MoP 50504?).
+  BEFUND RETAIL-MARKT1 (MITTEL, zu MARKT-ALLE): Retail hat seit 9.2.5 ein fraktionsübergreifendes AH -> Kennung ohne Fraktion (z. B. retail.eu.<Realm-Gruppe>),
+  Waren (commodities) sind regionsweit; ob ReplicateItems in Retail die Waren enthält: 2'839 Handwerkswaren-Items sprechen dafür – im Bericht belegen.
+
 >>> FELDBELEG 6 /ahs messen ERA HARDCORE (Nutzer 05.12. 05:19, 0.65.567): M1 era 1.15.9, Realm Stitches, EU, Horde, Hardcore true (C_GameRules.IsHardcoreActive),
   Saison true (3) -> KENNUNG era.hc.horde.eu.stitches ✓ (Hardcore richtig erkannt). M2 getAll erlaubt (15 Min. nach Firemaw-Messung), nur 6 Auktionen / 3 Items,
   längstes Bild 7 ms. Verdacht, zu prüfen: so wenig Auktionen echt (leerer Realm) oder Teil-Antwort – Nutzer vergleicht im Blizzard-AH.
