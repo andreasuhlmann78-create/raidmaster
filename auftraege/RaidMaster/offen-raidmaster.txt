@@ -106,6 +106,18 @@ MINUTEN (Supervisor 05.12. 23:45, Bilder Nutzer 23:36–23:40): Verbrauch Dez. b
   1.37 $, AHAnalyzerPro 0.67 $, ProfessionSentinel < 0.01 $; bezahlt 0 $. Nutzer hat ein Actions-Budget von 20 $/Monat gesetzt (Guthaben Pro ~18 $ dazu).
   -> Allianz-Geschichte darf im Dezember laufen (nach der Horde, ein Markt nach dem anderen). Im Bericht je Woche: Minuten des Job-Repos (Schätzung + Läufe).
 
+>>> AUFTRAG AHL-HIST1-SCHNELL (HOCH, Entscheid Nutzer 05.12. 23:42 "ich will, dass wir die Ledger-Daten schneller holen") <<<
+  Heute: REST_PAUSE 6 s + ~0,86 s Antwort = ~6,9 s je Item (~8,7/Min.), REST_JE_LAUF 200, MAX_DAUER 22 Min. -> ~180 Items je Lauf; offen ~5'900 -> ~33 Läufe
+  (~13 Std. bei lückenloser Kette). Grenze laut eurem Code-Kommentar ohne Schlüssel ab 10.12.: 30/Min.
+  SOLL: (1) REST_PAUSE 2,5 s (mit Antwort ~3,4 s je Item ≈ 18/Min. – bleibt deutlich unter der halben Grenze), ERST_PAUSE bleibt 3 s;
+  (2) REST_JE_LAUF 400 (die Zeitgrenze 22 Min. begrenzt ohnehin: ~380 je Lauf); (3) bei 429 bleibt die bestehende Sperre "nicht_vor" (nie schneller
+  nach einem 429) und zusätzlich merkt sich der Index eine Pause ×2 für die folgenden Läufe (höchstens zurück auf 6 s); (4) Messung im Bericht:
+  Antwortzeit-Median, Anzahl 429/403 der ersten 3 Läufe. Erwartung: ~16 statt ~33 Läufe -> Horde ~6 Std.
+  (5) Ändert NUR historie.py (kein Preis, kein Gehirn) -> nicht gestaffelt: Pin für historie.yml sofort nach Annahme.
+  HINWEIS 30 Tage: sobald der Schlüssel AHLEDGER_KEY gesetzt ist, holt jeder Lauf 30d – dann zuerst die noch offenen Items gleich mit 30d (nicht erst 7d und
+  später nochmals) – bitte im Bau so, dass mit Schlüssel offene Items direkt 30d bekommen (ist es schon so? belegen).
+  Tests: Pause 2,5 s eingehalten (≥), 400 je Lauf/Zeitgrenze, 429 -> Lauf endet + Pause verdoppelt, Gegenproben.
+
 >>> AUFTRAG MARKT-ALLIANZ1 (Entscheid Nutzer 05.12. 23:07: "ich möchte erst mal die von Forever EU Allianz – die der Horde haben wir ja bald") – PLAN ZUERST <<<
   Ziel: dieselben Daten wie für unseren Markt jetzt auch für Forever EU Allianz sammeln – getrennt, nie mit Horde gemischt.
   (a) Welche Kennungen? Aus /v1/markets belegen (z. B. forever.pvp.alliance.eu, gibt es auch pve/rp für EU-Allianz?) – nur Märkte mit Daten.

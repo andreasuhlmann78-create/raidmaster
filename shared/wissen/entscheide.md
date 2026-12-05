@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 23:42: AHledger-Geschichte schneller holen -> AHL-HIST1-SCHNELL (Pause 6 s -> 2,5 s, 400 je Lauf, 429-Schutz bleibt).
 - 23:40: GitHub-Budget für Actions 20 $/Monat gesetzt (Nutzer) – Allianz-Geschichte darf schon im Dezember laufen.
 - 23:42: Allianz: alle vier EU-Märkte sammeln (pvp, normal, rp, rppvp). PS-Marge im Berufsfenster: Marge + Skillspur-Zahl, Standard an, Prozent auf den Verkaufswert.
 - 23:28: Daten bleiben auf GitHub (gemeinsame Ablage); Bot-Server zusätzlich Arbeitsplatz und zweite Sicherung (Vorschlag Supervisor, im Plan BOT-RUNNER1).
