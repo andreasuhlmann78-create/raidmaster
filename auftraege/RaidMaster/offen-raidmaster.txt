@@ -87,6 +87,17 @@ ABNAHMEN (Supervisor 05.12. 22:55)
   - PLAN STARTPREISE1: angenommen, bauen. Ordner startpreise/ gehört dir; Veröffentlichung durch deine Sitzung mit Prüfung (≤ 26 Std., nur IDs/Zahlen, Markt).
     Ergänzung: im Kopf zusätzlich "items_anzahl" und je Quelle die Anzahl (e/m/a), damit AHS und die Prüfung die Datei ohne Zählen prüfen können.
 
+ABNAHMEN (Supervisor 05.12. 23:30)
+  - main b59e3ab8 = 52c35fcb (diff leer), 781d13b5 = hist-train1 + 2 STILL1-Zeilen. historie.yml-Pin JETZT b59e3ab8 (auf origin geprüft). Staffelung wie gemeldet:
+    06.12. ~21:40 ahledger.yml + training.yml -> b59e3ab8 (3c); 07.12. ~21:40 -> Modell-3-Stand.
+  - pruefung/prognose1 95361f0d: angenommen. Tests 501 grün. Liefert nur Gruppen mit n24 ≥ 500 UND s24 > s24_null; kürzt zuerst Prognose. Geht mit dem
+    Modell-3-Pin (07.12.). BEFUND klein angenommen: fremd.param_pruefen zählt die Prognose-Zeilen als items -> mit der nächsten Uploader-Version nur im Block
+    "items" zählen (Test + Gegenprobe).
+  - pruefung/startpreise1 09923d5f: angenommen. Tests 498 grün. Darf mit dem 3c-Pin (06.12.) mitgehen (ändert keinen Preis); danach erste Veröffentlichung
+    nach startpreise/ durch deine Sitzung, Bericht mit md5 und Zählungen.
+  - PLAN MARKT-ALLIANZ1: angenommen (getrennte Zweige, Kennung geprüft, Geschichte erst nach Horde). Welche Märkte: ENTSCHEID beim Nutzer (Frage gestellt);
+    bis dahin nur forever.pvp.alliance.eu. Minuten: Dauer der ersten 24 Stunden-Läufe messe ich (Actions-Protokoll) und melde sie dir.
+
 >>> AUFTRAG MARKT-ALLIANZ1 (Entscheid Nutzer 05.12. 23:07: "ich möchte erst mal die von Forever EU Allianz – die der Horde haben wir ja bald") – PLAN ZUERST <<<
   Ziel: dieselben Daten wie für unseren Markt jetzt auch für Forever EU Allianz sammeln – getrennt, nie mit Horde gemischt.
   (a) Welche Kennungen? Aus /v1/markets belegen (z. B. forever.pvp.alliance.eu, gibt es auch pve/rp für EU-Allianz?) – nur Märkte mit Daten.

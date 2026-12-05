@@ -1,6 +1,11 @@
 HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, Zweitquelle classicwowforever.com, Client 71309): Paladin "Eid des Lichts" dauert laut Client 1 Std. statt
   5 Min. Falls BuffSentinel Dauern fest führt: aus dem Client lesen (nicht geprüft, Verdacht, zu messen).
 
+ABNAHME 0.9.105 (BS-M1-NEU) – Supervisor 05.12. 23:30: ANGENOMMEN (Code), addon_check OK, md5 e6ac6df7 = Bericht. Testversion, download/ erst nach Daten.
+  Befund des Supervisors 23:05 BERICHTIGT: die Aura-Sperre WAR am 05.12. gemessen (selbst nachgezählt: 47 Kampf-Messungen beider Offiziers-Rechner, alle
+  "Kampf=true Sperre=true", 0× false) – nur die Build-Nummer fehlte (16001 = Schnittstelle). Hauptschalter nameplateShowFriends existierte am 01.12. im
+  Client nicht – mein Verdacht dazu ist damit unwahrscheinlich; die neue Zeile zeigt es je Kampf. Daten kommen durch normales Spielen (Nutzer 23:04).
+
 >>> SPIELDATEN 05.12. (Frage Nutzer 22:58 "ist das Auslesen von Debuffs im Kampf immer noch gesperrt?") – Supervisor 23:05, AUFTRAG BS-M1-NEU (HOCH) <<<
   Ausgewertet (Daten-Repo, beide Offiziers-Rechner, BuffSentinel 0.9.104): 71 Kämpfe mit Zeile PLAKETTE (33 Rechner B bis 21:27, 38 Rechner A bis 12:11),
   draussen, Dungeon (party) und Schlachtfeld (pvp): in ALLEN "davon freundlich max 0", "Plakette lesbar 0, gesperrt 0", Leuchten 0 – es war nie eine

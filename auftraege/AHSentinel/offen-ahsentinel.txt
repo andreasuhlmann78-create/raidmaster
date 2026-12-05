@@ -42,6 +42,10 @@ ABNAHME 0.65.582 (Supervisor 05.12. 22:55) – MA-VERKAUFT1, SOUND1, MA-VORMIR1,
   VORRANG FÜR 0.65.583: AUFLAGE AHS-MA-ABBRUCH1-VERKAUFT (Abnahme 581, Gold/Buchhaltung) ist in 582 noch nicht drin – zuerst diese, dann S2d.
   Release-Rest UI_Auctions.lua.orig: Vorbeugung (find *.orig/*.rej -> abbrechen) angenommen.
 
+NACHTRAG AHS-STARTPREISE1 (Supervisor 05.12. 23:30): RaidMaster liefert raidmaster/startpreise/AHSentinel_Start.lua (Format 1): AHSentinelStartDB = { format, markt,
+  stand, erzeugt, quelle, nennung, items_anzahl, anzahl_e, anzahl_m, anzahl_a, felder = {"wert","quelle"}, items = { [id] = {Kupfer, "e|m|a"} } }, ≤ 200 KB roh.
+  Bei jeder Veröffentlichung UNVERÄNDERT ins Zip (+ .toc); beim Laden prüfen: format == 1, markt passt, items_anzahl = Zeilen; sonst ignorieren. Regeln wie oben.
+
 >>> AHS-EK-GUENSTIG-ZUERST1 (Bilder Nutzer 05.12. 22:35, 0.65.582, Kaufen > Einkauf, Rüstung, iLvl ab 37; Nutzer: "es soll zuerst die günstigen Items
     laden und nicht die teuren") <<<
   Feldbeleg: Bild 1 (22:35:03, "Suche läuft … 1766 Items sofort aus dem letzten Scan", Seite 1/2): Liste nach Item gruppiert, NICHT nach Preis – oben
