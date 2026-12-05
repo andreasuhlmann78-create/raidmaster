@@ -17,6 +17,15 @@ ENTSCHEIDE NUTZER 06.12. 00:20 (BOT-RUNNER1):
   (3) Sicherung: JA, VERSCHLÜSSELT (z. B. age oder gpg mit Schlüssel nur beim Nutzer; Server hält nur den öffentlichen Teil). raidmaster 3 Stände, private
       Repos 7, täglich; Prüfung je Lauf (bundle verify vor dem Verschlüsseln), Platz-Grenze. Plan/Skript zur Prüfung.
 
+ENTSCHEID NUTZER 06.12. 00:15: Knopf "Bot neu starten" ohne PC -> in BOT-RUNNER1 aufnehmen (Plan/Skript zur Prüfung):
+  - Workflow bot-neustart.yml im Job-Repo goldsentinel-ahledger, nur workflow_dispatch, runs-on [self-hosted, gs-stunde].
+  - Auf dem Server EINE sudo-Regel für gsrunner, genau ein Befehl: systemctl restart <Bot-Dienst> (kein anderer Befehl, kein Shell, Pfad fest), in
+    /etc/sudoers.d/ mit visudo -c geprüft. Danach Bot-Status, Version und "online" ins Protokoll (systemctl is-active, journalctl -n 20 ohne Namen/Geheimnisse).
+  - Tests/Nachweis: Regel erlaubt nur diesen Befehl (sudo -l als gsrunner), ein Probelauf mit Bericht.
+  WAS DER NUTZER SELBST MACHEN MUSS (nur das, alles andere Sitzungen über den Laptop): (1) zweimal in GitHub den Runner-Anmeldeschlüssel holen
+  (Settings -> Actions -> Runners -> New self-hosted runner) und auf dem Server ins Skript eingeben; (2) den Lese-Schlüssel für den Frische-Alarm anlegen und
+  auf dem Server eintragen. Bitte im Bericht als kurze Schritt-für-Schritt-Anleitung für ihn.
+
 >>> AUFTRAG BOT-RUNNER1 (Idee Nutzer 05.12. 23:26: "wir könnten doch den Botserver dafür nutzen?") – NUR PLAN, kein Umbau vor Annahme <<<
   Ziel: die GitHub-Abläufe des PRIVATEN Job-Repos goldsentinel-ahledger (Stunden-Job, Preisgeschichte, Training, später Allianz) auf dem Bot-Server als
   selbst betriebener Runner laufen lassen -> keine GitHub-Minuten mehr (selbst betriebene Runner sind gratis). Nur für dieses private Repo, nie für ein
