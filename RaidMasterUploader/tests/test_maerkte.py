@@ -64,6 +64,8 @@ class Grundlagen(unittest.TestCase):
 
 class ImJob(unittest.TestCase):
     def setUp(self):
+        fest, maerkte.FEST = maerkte.FEST, ()                                  # S2c-Verhalten ohne feste Märkte (die prüft test_markt_allianz.py)
+        self.addCleanup(setattr, maerkte, "FEST", fest)
         self.gh = FakeGitHub()
         self.orig = daten.urllib.request.urlopen
         daten.urllib.request.urlopen = self.gh
@@ -221,6 +223,8 @@ class ImJob(unittest.TestCase):
 
 class ImZentralLauf(unittest.TestCase):
     def setUp(self):
+        fest, maerkte.FEST = maerkte.FEST, ()
+        self.addCleanup(setattr, maerkte, "FEST", fest)
         self.gh = FakeGitHub()
         self.orig = daten.urllib.request.urlopen
         daten.urllib.request.urlopen = self.gh
