@@ -1,0 +1,11 @@
+AHSentinel – ANTWORT auf FRAGE HQ[k] von RaidMaster (Bericht RaidMaster 0815, übertragen Supervisor 08:35)
+Projekt-Sitzung AHSentinel, 05.12.2026. Belegt im Code 0.65.571 (AHAnalyzerPro.lua). Bitte an RaidMaster weitergeben.
+
+Die Annahme in der Frage stimmt nicht: Der STUNDENWERT ist bei gerader Zahl Beobachtungen NICHT das Mittel der beiden mittleren.
+  HourFlush (Z. 2328–2347): die Preise der Stunde werden aufsteigend sortiert (Menge wandert mit), dann k = floor((HN + 1) / 2) (Z. 2342) und
+  MV_V = HV[k], MV_Q = HQ[k] (Z. 2343). Bei gerader Zahl HN ist k = HN/2 -> der UNTERE der beiden mittleren Preise, und HQ[k] ist die Menge
+  GENAU dieser Beobachtung (keine Mittelung, keine Summe, kein Minimum). Beispiel HN = 4, Preise 10/12/20/30 -> Stundenwert 12 mit der Menge des 12er-Preises.
+  Vor der Sortierung (Z. 2331–2336): liegt in der Stunde ein eigener Preis vor, fallen fremde (Sync) Preise der Stunde weg (S3).
+  Lockprüfung (Z. 2437–2446): nimmt diese Menge HQ[k] (unbekannt = -1 -> als 99 gezählt, Z. 2444).
+Das "Mittel der beiden mittleren" gibt es nur EINE Stufe später: im GEWICHTETEN Median über die Stundenwerte (Z. 2466), wenn die kumulierten Gewichte genau
+  die Hälfte treffen – dort ohne Menge (die Lockprüfung ist dann schon gelaufen).
