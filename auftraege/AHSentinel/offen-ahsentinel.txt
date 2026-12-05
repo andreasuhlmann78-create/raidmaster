@@ -1,3 +1,7 @@
+>>> FELDBELEG 10 (Supervisor 05.12. 16:40, Nutzer-Screenshot 0.65.578 Forever, Laptop): Item-Tooltip Eisenfedergamaschen zeigt "Marktwert: Gehirn (61 % eigene
+  Preise) 68g14s26", günstigstes Angebot 67g66s19 (Scan vor 1 Min.), AHledger günstigstes 67g66s19 (Stand vor 1 Min.), Trend Ø7 80g04 / Ø30 98g78, −15 % zu Ø7.
+  Nachgerechnet: eigener Anteil = (68,1426 − 0,39 × 67,6619) / 0,61 = 68,45g – plausibel ✓. Gehirn wirkt im Feld, Quelle ehrlich angezeigt ✓. Kein Befund.
+
 >>> ABNAHME 0.65.578 (MARKT-ALLE S2a) – Supervisor 05.12. 16:40: md5 8b604504… = Bericht; SN gleich ✓; diff nur Messen.lua/Version/CHANGELOG ✓; addon_check OK ✓;
   s524 selbst (siehe Lauf). Nur belegte Kennungen, keine Preise/Zeiten ✓. ANGENOMMEN.
   ENTSCHEID FRAGE Regelsatz "?" ausserhalb Forever: JA, zulassen – ausserhalb Forever ist der Realm eindeutig und MS:SameMarket vergleicht dort ohne Regelsatz;
