@@ -47,8 +47,9 @@ class Pruefen(unittest.TestCase):
     def test_param_cloud_hat_markt_und_status(self):
         text = param().decode()
         self.assertIn(f'\tmarkt = "{fremd.MARKT}",', text)
-        self.assertIn('[7] = { prior = 158, w = 0.50, n = 4, status = "mix" }', text)
-        self.assertIn('[8] = { prior = 200, w = 0.00, n = 0, status = "ahledger" }', text)
+        self.assertIn('[7] = { 158, 0.50, 4, "m" }', text)
+        self.assertIn('[8] = { 200, 0.00, 0, "a" }', text)
+        self.assertIn('felder = { "prior", "w", "n", "status" }', text)
 
 
 class ImUploader(unittest.TestCase):
@@ -137,7 +138,7 @@ class ImUploader(unittest.TestCase):
         ordner = os.path.join(self.addons, fremd.ADDON)
         dateien = [z for z in self.datei(fremd.ADDON + ".toc").decode().split("\n") if z and not z.startswith("##")]
         prog = "".join(f'dofile([[{os.path.join(ordner, d)}]])\n' for d in dateien) + \
-            'assert(AHSentinelFremdDB.items[7][1] == 90 and AHSentinelParamDB.items[7].prior == 158 and AHSentinelParamDB.items[7].status == "mix")\nprint("ok")'
+            'assert(AHSentinelFremdDB.items[7][1] == 90 and AHSentinelParamDB.items[7][1] == 158 and AHSentinelParamDB.items[7][4] == "m")\nprint("ok")'
         r = subprocess.run([lua, "-"], input=prog.encode(), capture_output=True)
         self.assertEqual(r.stdout.strip(), b"ok", r.stderr)
 

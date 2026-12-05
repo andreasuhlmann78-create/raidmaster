@@ -99,7 +99,7 @@ class Rechnung(unittest.TestCase):
             self.skipTest("kein lua")
         text = gehirn.param_lua(T0, {7: (157.5, 0.5, 4), 8: (200.0, 0.0, 0)}, False, "zu wenige Fälle (0 < 200)",
                                 {"faelle": 0, "k": 0.25})
-        prog = text + '\nassert(AHSentinelParamDB.format == 1 and AHSentinelParamDB.items[7].prior == 158 and AHSentinelParamDB.an == false)' \
+        prog = text + '\nassert(AHSentinelParamDB.format == 1 and AHSentinelParamDB.items[7][1] == 158 and AHSentinelParamDB.items[7][4] == "m" and AHSentinelParamDB.felder[1] == "prior" and AHSentinelParamDB.an == false)' \
                       f'\nassert(AHSentinelParamDB.gueltig_bis == {T0 + 86400} and AHSentinelParamDB.k == 0.25)\nprint("ok")'
         r = subprocess.run([lua, "-"], input=prog.encode(), capture_output=True)
         self.assertEqual(r.stdout.strip(), b"ok", r.stderr)
@@ -171,6 +171,51 @@ class ImJob(unittest.TestCase):
         self.assertLessEqual(len(files[gehirn.PARAM]), gehirn.MAX_BYTES)
         self.assertIn(b"[4000] = {", files[gehirn.PARAM])                       # wichtigstes Item (grösster Umsatz) bleibt
         self.assertNotIn(b"[1] = {", files[gehirn.PARAM])
+
+    def test_sprung1_gleiche_lage_gleiches_ergebnis(self):
+        hist = {i: [(T0 - 3600 * k, 100) for k in range(5, 0, -1)] + [(T0, 150)] for i in range(1, 301)}
+        rows = {i: (150, 150, 1, 150, 150, 10) for i in range(1, 301)}
+        self.aufbau(hist, rows)
+        g = gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60)
+        g.lauf()
+        erst = self.zweig()[gehirn.PARAM]
+        # eigen.py liest inzwischen andere Scans / gesehen ändert sich -> darf das Gehirn NICHT beeinflussen
+        vfiles = {e["path"]: e["sha"] for e in self.api.tree(self.api.head(verlauf.BRANCH))}
+        vfiles[eigen.DATEI] = self.api.blob(b'{"format":1,"gesehen":{},"zeilen":[]}')
+        vfiles.pop(gehirn.META)
+        self.gh.refs[verlauf.BRANCH] = self.api.commit("x", self.api.make_tree(vfiles))
+        self.assertEqual(g.lauf(), "gerechnet")                                   # ohne Meta neu gerechnet …
+        self.assertEqual(self.zweig()[gehirn.PARAM], erst)                         # … mit genau gleichem Ergebnis
+        self.assertEqual(g.lauf(), "nichts")
+
+    def test_sprung1_alle_aktuellen_scans_laut_stand_vereinigt(self):
+        a = gzip.compress(sv({i: [(T0 - 7200, 100), (T0 - 3600, 100)] for i in range(1, 301)}))
+        b = gzip.compress(sv({i: [(T0 - 5400, 100), (T0 - 1800, 100), (T0, 150)] for i in range(1, 301)}))
+        alt = gzip.compress(sv({999: [(T0 - 99 * 86400, 1)]}))
+        sh = fremd.Shared(self.api, "zentral", sleep=lambda s: None)
+        sh.write({"format": 1, "markt": fremd.MARKT, "von": "zentral", "stand": T0, "geholt": T0},
+                 table=tabelle({i: (150, 150, 1, 150, 150, 10) for i in range(1, 301)}))
+        verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: T0 + 60).sichern()
+        sa, sb, salt = self.api.blob(a), self.api.blob(b), self.api.blob(alt)
+        stand = {"R1": {"zeit": T0, "dateien": {"forever/K1/AHSentinel.lua.gz": {"sha": sa}, "anniversary/K1/AHSentinel.lua.gz": {"sha": salt}}},
+                 "R2": {"zeit": T0 + 5, "dateien": {"forever/K2/AHSentinel.lua.gz": {"sha": sb}}}}
+        tree = self.api.make_tree({"aktuell/R1/forever/K1/AHSentinel.lua.gz": sa, "aktuell/R2/forever/K2/AHSentinel.lua.gz": sb,
+                                   "aktuell/R9/forever/K9/AHSentinel.lua.gz": salt,            # liegt noch im Baum, aber nicht mehr geliefert
+                                   "stand.json": self.api.blob(json.dumps(stand).encode())})
+        self.gh.refs["main"] = self.api.commit("Daten", tree)
+        self.assertEqual(gehirn.aktuelle_scans(self.api, {e["path"]: e["sha"] for e in self.api.tree(self.gh.refs["main"])}), sorted([sa, sb]))
+        gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60).lauf()
+        meta = json.loads(self.zweig()[gehirn.META])
+        self.assertEqual((meta["scans"], meta["pruefung"]["faelle"]), (2, 300))   # 5 Preise vereinigt (2 + 3), letzter bei T0
+        self.assertNotIn(b"[999] = {", self.zweig()[gehirn.PARAM])
+
+    def test_sprung1_3000_items_passen(self):
+        hist = {i: [(T0, 1_000_000 + i)] * 1 for i in range(1, 3201)}
+        self.aufbau(hist, {i: (9_999_999, 9_999_999, 1, 9_999_999, 9_999_999, i) for i in range(1, 3201)})
+        gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60).lauf()
+        meta = json.loads(self.zweig()[gehirn.META])
+        self.assertEqual(meta["items"], gehirn.MAX_ITEMS)                         # vorher 2'323 wegen der Bytegrenze
+        self.assertLessEqual(meta["bytes"], gehirn.MAX_BYTES)
 
     def test_kein_name_in_der_ausgabe(self):
         hist = {i: [(T0 - 3600, 100), (T0, 110)] for i in range(1, 5)}

@@ -2,7 +2,8 @@
 "sofort umsetzen"). Läuft im zentralen Job nach Verlauf und eigenen Scans. Kein Abruf bei AHledger.
 
 Lernquellen (Auflage 20:12):
-  * eigene Scans frei: AHSentinelDB.data[id].history ({p, q, t} je Beobachtung) aus dem NEUESTEN eigenen Forever-Scan im Daten-Repo,
+  * eigene Scans frei: AHSentinelDB.data[id].history ({p, q, t} je Beobachtung) aus ALLEN aktuell gelieferten eigenen Forever-Scans (stand.json,
+    vereinigt je Item – GEHIRN-SPRUNG1: gleiche Lage -> gleiches Ergebnis, unabhängig davon, was eigen.py schon gelesen hat),
   * AHledger NUR die jeweils aktuelle Tabelle als Merkmal (med7, med30) – NIE aufeinanderfolgende Tabellen, NIE der Zweig "verlauf".
 
 Stufe 1 = Startpreis (Prior) je Item:
@@ -154,17 +155,52 @@ def param_lua(stand: int, items: dict, an: bool, grund: str, p: dict) -> str:
               "AHSentinelParamDB = {", "\tformat = 1,", f"\tstand = {int(stand)},", f"\tgueltig_bis = {int(stand) + GUELTIG},",
               '\tquelle = "Cloud-Auswertung (eigene Scans + aktuelle AHledger-Tabelle)",', f'\tmarkt = "{fremd.MARKT}",',
               f'\tnennung = "{NENNUNG}",',
-              "\t-- items: prior (Kupfer), w = Anteil eigener Preise, n = Zahl eigener Preise, status: eigen (nur eigene), mix, ahledger (keine eigenen = unsicher)",
+              '\tfelder = { "prior", "w", "n", "status" },',
+              '\t-- items[id] = { prior (Kupfer), w (Anteil eigener Preise), n (Zahl eigener Preise), status: "e" nur eigene, "m" gemischt, "a" nur AHledger = unsicher }',
               f"\tan = {'true' if an else 'false'},", f'\tgrund = "{grund}",', f"\tk = {num(p.get('k'))},",
               f"\tpruefung = {{ faelle = {int(p.get('faelle', 0))}, preis_mdape_alt = {num(p.get('alt_median'))}, "
               f"preis_mdape_neu = {num(p.get('neu_median'))}, preis_mape_alt = {num(p.get('alt_mittel'))}, preis_mape_neu = {num(p.get('neu_mittel'))} }},",
               "\tgruppen = {},", "\titems = {"]
     for iid in sorted(items):
         pr, w, n = items[iid]
-        status = "eigen" if w >= 1 else ("ahledger" if n == 0 else "mix")
-        zeilen.append(f'\t\t[{iid}] = {{ prior = {int(round(pr))}, w = {w:.2f}, n = {n}, status = "{status}" }},')
+        status = "e" if w >= 1 else ("a" if n == 0 else "m")
+        zeilen.append(f'\t\t[{iid}] = {{ {int(round(pr))}, {w:.2f}, {n}, "{status}" }},')     # GEHIRN-SPRUNG1: kompakt, 3'000 passen in 150 KB
     zeilen += ["\t},", "}", ""]
     return "\n".join(zeilen)
+
+
+MAX_SCANS = 8                       # höchstens so viele aktuelle eigene Scans je Lauf lesen (je ~3–7 MB gz)
+
+
+def aktuelle_scans(api, mfiles: dict) -> list[str]:
+    """GEHIRN-SPRUNG1: ALLE aktuell gelieferten eigenen Forever-Scans laut stand.json (je Rechner/Konto die zuletzt gelieferte Datei) –
+    unabhängig davon, was eigen.py schon gelesen hat. Sortierte Prüfwerte (gleiche Lage = gleiche Liste). Fehlt stand.json: alle Forever-Scans
+    im Baum. Höchstens MAX_SCANS (die zuletzt gelieferten)."""
+    kand: dict[str, int] = {}
+    if mfiles.get("stand.json"):
+        try:
+            doc = json.loads(api.blob_text(mfiles["stand.json"]).decode("utf-8"))
+        except ValueError:
+            doc = {}
+        for v in doc.values():
+            if not isinstance(v, dict):
+                continue
+            for rel, x in (v.get("dateien") or {}).items():
+                teile = rel.split("/")
+                if len(teile) == 3 and teile[0] == "forever" and teile[2] == "AHSentinel.lua.gz" and isinstance(x, dict) and x.get("sha"):
+                    kand[x["sha"]] = max(kand.get(x["sha"], 0), int(v.get("zeit") or 0))
+    vorhanden = {sha for p, sha in mfiles.items() if eigen.ist_scan(p or "")}
+    kand = {s: z for s, z in kand.items() if s in vorhanden} or {s: 0 for s in vorhanden}
+    return sorted(sorted(kand, key=lambda s: (-kand[s], s))[:MAX_SCANS])
+
+
+def zusammen(hists: list[dict]) -> dict[int, list[tuple[int, int]]]:
+    """Histories mehrerer Scans (Rechner/Konten, gleicher Markt) vereinigen: je Item alle (t, p) einmal, sortiert. Reihenfolge egal."""
+    out: dict[int, set] = {}
+    for h in hists:
+        for iid, rows in h.items():
+            out.setdefault(iid, set()).update(rows)
+    return {iid: sorted(v) for iid, v in out.items()}
 
 
 class Gehirn:
@@ -178,20 +214,18 @@ class Gehirn:
         if not vhead or not main:
             return "nichts"
         vfiles = {e.get("path"): e.get("sha") for e in self.api.tree(vhead)}
-        scans = {e.get("path"): e.get("sha") for e in self.api.tree(main) if eigen.ist_scan(e.get("path") or "")}
-        edoc = json.loads(self.api.blob_text(vfiles[eigen.DATEI]).decode("utf-8")) if vfiles.get(eigen.DATEI) else {}
-        gesehen = {s: int(t) for s, t in (edoc.get("gesehen") or {}).items() if s in set(scans.values()) and t}
-        if not gesehen:
+        mfiles = {e.get("path"): e.get("sha") for e in self.api.tree(main)}
+        scan_shas = aktuelle_scans(self.api, mfiles)
+        if not scan_shas:
             return "kein_scan"
-        scan_sha = max(gesehen, key=lambda s: (gesehen[s], s))                 # neuester eigener Scan (Zeit aus eigen.json)
         meta_t, tsha = fremd.Shared(self.api, "gehirn").read()
         if not tsha:
             return "keine_tabelle"
         stand, table = fremd.parse_table(self.api.blob_text(tsha), self.clock())
         alt = json.loads(self.api.blob_text(vfiles[META]).decode("utf-8")) if vfiles.get(META) else {}
-        if alt.get("scan_sha") == scan_sha and alt.get("tabelle_stand") == stand:
-            return "nichts"
-        hist = lies_history(gzip.decompress(self.api.blob_text(scan_sha)))
+        if alt.get("scan_shas") == scan_shas and alt.get("tabelle_stand") == stand:
+            return "nichts"                                                   # gleiche Lage -> nichts neu (GEHIRN-SPRUNG1)
+        hist = zusammen([lies_history(gzip.decompress(self.api.blob_text(sha))) for sha in scan_shas])
         unpl = set(aktivitaet.unplausibel(table))
         p = pruefstein(hist, table, stand, unpl)
         an, grund = entscheid(p)
@@ -210,7 +244,8 @@ class Gehirn:
             for iid in list(items)[-max(1, len(items) // 20):]:
                 items.pop(iid)
             text = param_lua(stand, items, an, grund, p)
-        meta = {"format": 1, "scan_sha": scan_sha, "scan_zeit": gesehen[scan_sha], "tabelle_stand": stand, "gerechnet": int(self.clock()),
+        meta = {"format": 1, "scan_shas": scan_shas, "scans": len(scan_shas), "history_neueste": max((r[-1][0] for r in hist.values()), default=0),
+                "tabelle_stand": stand, "gerechnet": int(self.clock()),
                 "items": len(items), "bytes": len(text.encode("utf-8")), "an": an, "grund": grund, "pruefung": p,
                 "lernquellen": "eigene Scans (history) + AHledger aktuelle Tabelle (med7/med30); kein Verlauf"}
         entries = dict(vfiles)
