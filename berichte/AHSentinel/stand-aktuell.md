@@ -1,9 +1,9 @@
-# Stand 05.12.2026 09:45 · Version 0.65.573 veröffentlicht (GEHIRN-AN1 Stufe A, zur Prüfung); bis 570 abgenommen · DAUERLAUF 24/7
+# Stand 05.12.2026 10:29 · Version 0.65.574 veröffentlicht (R7 Rendite-Rang, zur Prüfung); bis 572 abgenommen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- 0.65.574 R7 auf 573 (/tmp/claude-0/ahs574, s513 im Scratchpad/Entwurfs-Zweig) – testen, FULL, veröffentlichen.
-- Offene Frage im Bericht 573: GEHIRN Stufe B (Lohnt-bis/Heute-tun mit Gehirn, Cache-Trennung Sniper) – Entscheid Supervisor/Nutzer.
-- Antworten an RaidMaster: F1–F3 (07:28), (a)–(c) (07:59), HQ[k] (08:38) – im Repo.
+- 0.65.575 Marktrichtung-Startwert aus AHledger (Entscheid 09:35) gebaut (/tmp/claude-0/ahs575, s520 im Scratchpad) – testen, FULL.
+- Offene Frage Bericht 573: GEHIRN Stufe B (Lohnt-bis/Heute tun mit Gehirn) – Entscheid ausstehend.
+- Antworten an RaidMaster F1–F3, (a)–(c), HQ[k] im Repo.
 
 ## Nächste Schritte (Reihenfolge, Vorrang Supervisor 05:35/06:35)
 1. 571 veröffentlichen (FULL grün) -> 572 HEUTE-SUMME1 (s516, 12 Sprachen, FULL) -> 573 R7 (Patch auf 572 übertragen, Feld angebotHint beachten).

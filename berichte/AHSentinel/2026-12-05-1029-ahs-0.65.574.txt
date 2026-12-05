@@ -1,0 +1,32 @@
+AHSentinel 0.65.574 – AHS-DATEN-NUTZEN R7 (Antwort Supervisor 05.12. 04:45: Variante A mit MIN): Rangfolge "Heute tun" mit "bisher erzielt" – umgesetzt, zur Prüfung
+Zeit 10:29 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.573 aufgebaut. Gebaut 04:50 auf 569, wegen Vorrang
+(TOC/Kennung/ERA-REALM1, dann HEUTE-SUMME1 vor R7) auf 572 übertragen (Learn/Comfort/TestRoutine per Patch unverändert, Tooltip-Zeile und Locale neu
+eingefügt – Feld angebotHint aus 571 beachtet).
+Projekt-Sitzung AHSentinel
+
+0. KORREKTUR MEINER FRAGE (0352), BELEGT IM CODE: Ich hatte q_w = 1 − Ln:Margin(w) mit dem Median "erzielt/vorhergesagt" gleichgesetzt. Das stimmt
+  nicht ganz: Ln:MarginCalc begrenzt die Marge auf 10–50 % (MARGIN_MIN 0,10) -> 1 − Marge liegt immer zwischen 0,5 und 0,9, auch bei 100 % erzielt.
+  Mit 1 − Marge wäre jeder gelernte Weg auf höchstens 0,9 gedrückt und der Tooltip "Bisher erzielt" zeigte nie mehr als 90 %. Umgesetzt deshalb mit
+  dem UNBEGRENZTEN Median aus derselben Rechnung (eine Funktion Ln:RealizedMedian; Ln:MarginCalc rechnet daraus die Marge genau wie vorher) – damit
+  bleibt es "EIN Wert" (RK2), nur ohne die Sicherheitsgrenze der Kaufgrenze. Bitte bestätigen oder 1 − Marge verlangen (eine Zeile).
+1. UMSETZUNG (Learn.lua, Comfort.lua, UI_MarketView.lua, TestRoutine.lua T797, Locales, CHANGELOG; SN-Dateien unverändert)
+  - Learn: Ln:RealizedMedian(way) (bisheriger Teil von MarginCalc, Fälle wie BuyStats: abgeschlossene Käufe, Entzaubern Σ/Σ mit S1-Korrektur, ab 20);
+    Ln:MarginCalc unverändert im Ergebnis (s513 a: Marge 0,20 bei 80 %); Ln:Realized(way) gemerkt wie Ln:Margin (gleicher Schlüssel, ≤ 30 s);
+    Ln:RealizedItem(way, id) = Σ erzielt / Σ vorhergesagt der abgeschlossenen Käufe des Items (Entzaubern × Materialpreis-Faktor), ≤ 30 s gemerkt.
+  - Comfort K:RealQ(r): je Item ab K.REAL_ITEM_N = 10 Fällen, sonst je Weg ab 20, sonst nichts. K:RankScore: Sicherheit = min(Trefferquote, q, 1)
+    STATT Trefferquote – kein Produkt, nie über 1. Angezeigtes Gold, Kaufgrenze, Budget unverändert. Zeile trägt realQ/realN.
+  - Tooltip der Heute-tun-Zeile: "Bisher erzielt: x % der Vorhersage (n Käufe)" (echter Wert, auch über 100 %; Rangfolge nimmt nie mehr als 1).
+  - TestRoutine T797 (Rangfolge mit festen Zahlen): K.RealQ dort ausgeschaltet, sonst hinge die Prüfung von den Käufen des Spielers ab.
+  - 1 Locale-Schlüssel in allen Sprachen.
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s513_rendite_rang (15): a) Weg 25 Käufe zu 80 % -> Median 0,8, Marge unverändert 0,20; b) Treffer 0,9 / erzielt 0,8 -> 0,8 (Produkt wäre 0,72)
+    + realQ/realN an der Zeile; c) GEGENBEISPIEL Treffer 0,7 / erzielt 0,8 -> 0,7 (Produkt wäre 0,56) – kein Weg doppelt abgewertet; d) erzielt 120 %
+    -> keine Aufwertung; e) 19 Käufe -> keine Wirkung; f) Item mit 10 Käufen (50 %) vor Weg (90 %), mit 9 -> Weg; g) Rangfolge eigene Ware ->
+    Entzaubern (100 %) -> Flip (60 %); h) Zeilen-Tooltip im Markt-Reiter; kein Lua-Fehler. 12 Sprachen PASS; Gegenprobe 0.65.573 FAIL
+    (8: Funktionen, a, b ×2, f ×2, g Rangfolge, h Tooltip).
+  47 Szenarien Heute tun/Lernen/Marge/Kaufgrenze/Lohnt-bis/Flip/Budget/s512–s519 (deDE): 47 PASS; s272_testroutine_alles (mit T797): PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 779 bestanden, 0 fehlgeschlagen (Gesamt 2139 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+3. IM SPIEL: "Heute tun" Tooltip einer Kauf-Zeile: "Bisher erzielt …" sobald der Weg 20 (Item 10) abgeschlossene Käufe hat.
+md5 Zip: 8e186ba73b73d2c7dc3e8c1e110899cd
+NÄCHSTE: Marktrichtung-Startwert aus AHledger d730 (Entscheid Supervisor 09:35), dann AHS-ALLES-TRACKEN + Zusatz alter Bestand (BH-HERKUNFT1), AHS-FARM-SITZUNG A/B/C; RaidMaster (c) messen; Hilfe-Fusszeile esES/ruRU.
