@@ -1,13 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 06.12.2026 00:08 · Bot 1.5.204 · Server neu 2 vCPU / 3,9 GB / 58 GB
+## Stand 06.12.2026 00:18 · Bot 1.5.204 · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
-- BOT-RUNNER1: Messungen von Homezugriff (05.12. 23:55) übernommen; Server am 06.12. 00:02 vergrössert (Nutzer). Grenzen neu gerechnet,
-  Befunde B1 (daten_config.json für andere lesbar), B2 (/opt/raidmaster 13 GB – Verdacht Code-Sicherungen mit announce/), B3 (75 Updates):
-  Bericht 2026-12-06-0006-bot-runner1-nachrechnung.txt (zur Prüfung).
-- Als Nächstes: B2 messen (du -sh /opt/raidmaster/* /opt/raidmaster/backup/*), dann runner_einrichten.sh bauen (zur Prüfung).
-- Server-Zugang: Laptop (device_bash) oder Nutzer per ssh von der PowerShell am PC (Schlüssel am Standardort, so am 05.12. 23:53).
+- BOT-RUNNER1: Nachrechnung angenommen (00:20). runner_einrichten.sh GEBAUT, nicht ausgeführt -> Bericht 2026-12-06-0017-runner-einrichten.txt
+  (zur Prüfung). Nach Abnahme: Nutzer führt aus (sudo bash … --pruefen, dann ohne Option), Testlauf je Runner.
+- Sicherung: Entscheid Nutzer 00:11 verschlüsselt (private Repos) -> sicherung_einrichten.sh nach Abnahme (öffentlicher Schlüssel auf dem Server).
+- Offen: B2 messen (du -sh /opt/raidmaster/* /opt/raidmaster/backup/*), Frische-Alarm (Nutzer), B3 Updates (Nutzer).
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).
@@ -18,6 +17,7 @@
 - nichts. Token "github_actions_token" hat der Nutzer 25.11. 14:43 selbst auf dem Server eingetragen (Bot lief da 1.5.197).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 06.12. 00:11 Sicherung der privaten Repos verschlüsselt (raidmaster unverschlüsselt); 00:02 Server vergrössert (2 vCPU/4 GB/60 GB).
 - 05.12. 22:21 (CLAUDE.md): AHledger-Abmachungen nie im öffentlichen Repo; 23:26 Idee Bot-Server als Runner (BOT-RUNNER1).
 - 04.12. 20:25 (via Supervisor): KEINE Anfrage an den Blizzard-Entwicklersupport; W4 Teil 1 weiter messen, nichts ausliefern.
 - 04.12. 16:24/16:25 (via Supervisor MN8b): "sämtliche Spielversionen, die mit AHS laufen, auch unterstützen", "egal ob Horde oder Alliance".

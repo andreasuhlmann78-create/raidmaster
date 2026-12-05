@@ -1,0 +1,37 @@
+Bericht Discord-Sitzung – BOT-RUNNER1: runner_einrichten.sh gebaut (NICHT ausgeführt) + Entscheid Sicherung verschlüsselt – zur Prüfung
+Stand 06.12.2026 00:17 (Europe/Zurich). Bezug: ABNAHME BOT-RUNNER1 NACHRECHNUNG (Supervisor 06.12. 00:20) "runner_einrichten.sh BAUEN, zur Prüfung".
+
+1) SKRIPT RaidMasterBot/tools/runner_einrichten.sh (läuft erst nach Abnahme; Ausführung: Nutzer per ssh, sudo bash …)
+- Modi: --pruefen (ändert nichts), (ohne) einrichten, --status, --entfernen (Bestätigung "ENTFERNEN"), --hilfe.
+- Rechte B1 (freigegeben): vorher anzeigen -> chmod 750 /opt/raidmaster, chmod 600 daten_config.json -> nachher anzeigen.
+  Folge: Benutzer ubuntu braucht für "cat /opt/raidmaster/VERSION" künftig sudo.
+- Benutzer gsrunner: Systembenutzer, Shell nologin, kein sudo, Heimordner 700.
+- GitHub-Runner v2.338.0 (neueste laut github.com/actions/runner/releases/latest), Prüfsumme af4b794c…ca41d32 SELBST nachgerechnet
+  (Datei 227'660'598 B geladen, sha256sum 06.12. 00:15 = Angabe von GitHub). Abweichung -> Datei löschen, Abbruch. Der Runner aktualisiert sich
+  danach selbst (Standard von GitHub).
+- Je Runner eigener Dienst gs-runner-stunde / gs-runner-lang (statt svc.sh, damit die Grenzen fest drin stehen): User=gsrunner,
+  Restart=always (30 s), CPUWeight=20, CPUQuota 50 % / 100 %, MemoryMax 400M / 1200M, TasksMax=200, Nice=10 (alles wie angenommen),
+  InaccessiblePaths=/opt/raidmaster, NoNewPrivileges, PrivateTmp, ProtectSystem=full; Werkzeug-Ablage im eigenen Heimordner
+  (RUNNER_TOOL_CACHE), weil /opt durch ProtectSystem gesperrt ist.
+- Anmeldeschlüssel: zweimal verdeckt abgefragt (read -s), nie gespeichert/angezeigt, nach Gebrauch geleert; Name botserver-stunde/-lang,
+  Label gs-stunde/gs-lang (+ GitHub-Standardlabels self-hosted, Linux, X64).
+- Aufräumen täglich 04:23 (Timer): Arbeitsordner > 2 Tage löschen; < 5 GB frei -> gs-lang anhalten + Meldung im Systemprotokoll (gs-runner).
+- Tests: tests/test_runner_einrichten.py (T-BOT-RUNNER1: Syntax, Grenzen wie angenommen, Abschottung/Rechte, Prüfsumme, Schlüssel nie
+  angezeigt/gespeichert, Entfernen nur mit Bestätigung, Hilfe/falsche Option). shellcheck -S warning: 0 Meldungen. Bot-Tests 563 OK.
+  Probelauf --pruefen im Container: läuft durch, ändert nichts (kein Benutzer angelegt).
+- Verdacht, zu messen (erst im Testlauf): ob die Workflows des Job-Repos auf dem Server alles finden (python3, git, setup-python mit eigener
+  Werkzeug-Ablage). Testlauf mit workflow_dispatch auf gs-stunde, dann gs-lang.
+- Für RaidMaster (Workflows): runs-on: ${{ fromJSON(vars.RUNNER_STUNDE || '["ubuntu-latest"]') }} bzw. vars.RUNNER_LANG; Variablen
+  '["self-hosted","gs-stunde"]' / '["self-hosted","gs-lang"]' setzt der Supervisor/Nutzer nach dem Testlauf (Rückfall = Variable löschen).
+
+2) ENTSCHEID DES NUTZERS 06.12. 00:11: "lass uns die privaten Repos verschlüsseln" (Sicherung damit JA).
+- Umsetzungs-Vorschlag (eigenes Skript sicherung_einrichten.sh nach Abnahme dieses Teils): öffentlich-/privat-Schlüssel statt Passwort,
+  damit auf dem Server KEIN Geheimnis zum Entschlüsseln liegt: Auf dem Server liegt nur der öffentliche Schlüssel (age oder gpg) – die
+  Sicherung kann verschlüsseln, aber niemand auf dem Server kann sie lesen. Den privaten Schlüssel erzeugt der Nutzer auf dem Laptop und
+  legt ihn in seinen Passwort-Manager; nur damit lässt sich wiederherstellen.
+- raidmaster: unverschlüsselt, 3 Stände; goldsentinel-daten, goldsentinel-ahledger: verschlüsselt, 7 Stände (Supervisor-Vorschlag angenommen).
+- Lese-Zugang zu den privaten Repos für die Sicherung: eigener feiner Schlüssel (nur Contents lesen, nur die 2 privaten Repos, Ablaufdatum),
+  trägt der Nutzer auf dem Server ein. Prüfung jeder Sicherung mit "git bundle verify" VOR dem Verschlüsseln.
+
+OFFEN BEIM NUTZER: Frische-Alarm mit Lese-Schlüssel ja/nein; B3 Ubuntu-Updates (wann). B2 (13 GB im Bot-Ordner) zuerst messen.
+Umgesetzt (Skript), zur Prüfung. Nichts auf dem Server ausgeführt.
