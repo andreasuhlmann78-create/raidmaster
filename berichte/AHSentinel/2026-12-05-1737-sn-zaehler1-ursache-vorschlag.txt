@@ -1,0 +1,39 @@
+AHSentinel – SN-ZAEHLER1: Ursache im Code belegt + Vorschlag (Änderung in SN-Dateien -> Freigabe nötig, NICHTS geändert)
+Zeit 17:37 (Europe/Zurich, 05.12.). Projekt-Sitzung AHSentinel. Grundlage: Daten-Beleg Supervisor 17:40 (Ziel i:7050 added 16:40:15, qty 1000,
+budget 50000, maxPrice 1401, bought/spent 0; 45 Sniper-Käufe 16:36–16:39 für 6g28s88).
+
+1. WER LEGT DAS ZIEL NEU AN? (Frage 1)
+  - Aufrufer von Sn:SetTarget im Addon (grep, ohne Tests): UI_Sniper.lua:240 (Formular "Ziel setzen"/Enter), UI_MarketView.lua:868 (Markt "Entzaubern" ->
+    Sniper, de=true), UI_MarketView.lua:1819 (Markt-Details, Menge 20), UI_Profit.lua:286 (Gewinn-Fenster), ShoppingLists.lua:204 (Einkaufsliste,
+    Budget = Max × Bedarf), Watcher.lua:949 (Wächter "In den Sniper übernehmen" – überschreibt nie ein bestehendes Ziel), SelfTest/SniperTest (nur Tests).
+  - Die Werte des neuen Ziels (Menge 1000, Budget 5g = 50000) sind GENAU die Vorgaben Sn.DEF_QTY/DEF_BUDGET (Sniper.lua:281) aus Sn:NewTargetDefaults – die
+    nutzt im Addon NUR das Formular im Reiter Sniper (UI_Sniper.lua:239). Kein anderer Weg ergibt 1000/5g (Markt-Details 20 Stück, Einkaufsliste Bedarf,
+    Entzaubern de=true, Gewinn-Fenster eigene Menge, Wächter nie über ein Ziel). -> BELEGT: das Ziel wurde um 16:40:15 über das Sniper-Formular neu gesetzt
+    ("Ziel setzen" oder Enter in einem Feld).
+  - Wie das ohne Absicht passiert: Klick auf eine Zeile der Zielliste füllt das Formular mit den Werten des Ziels (UI_Sniper.lua:367–380: Item, Max 14s01,
+    Menge 1000, Budget 5g). Ein Enter in einem der Felder (OnEnterPressed -> setTarget, UI_Sniper.lua:248) oder "Ziel setzen" legt dasselbe Ziel NEU an.
+  - Sn:SetTarget (Sniper.lua:310–375) baut IMMER eine neue Tabelle mit bought = 0, spent = 0, added = jetzt (Zeile 336–340) und löscht die Gold-Sicherung des
+    Schlüssels (self.goldStart[key] = nil, Zeile 364). Das ist so seit S7 (21.11., "ein geändertes Ziel beginnt mit neuen Zählern – so gewollt, jetzt aber
+    gesagt"): es gibt nur den Hinweis "Zähler neu – vorher 45 Stück für 6g28s88 gekauft" in der Meldungszeile des Reiters (nicht im Chat).
+  - Budget überschritten (45 Käufe 6g29 > 5g): Budget und Gold-Sicherung gelten je ZIEL-FASSUNG, nicht je Item. Wurde das Ziel zwischen den Kaufrunden
+    (Pausen 16:37 -> 16:39) schon einmal neu gesetzt, begann das Budget dort wieder bei 5g – das erklärt > 5g gesamt. Ohne Protokoll der Ziel-Änderungen
+    (nur Entwicklermodus) nicht genauer belegbar -> Verdacht, zu messen (mit Punkt 2a ab der nächsten Version belegbar).
+  - Bronzene (6/1000, Rest 3g95 nach 6 Käufen ≤ 14s95): Rest = min(Budget − spent − gesendet, Budget − (Gold-Abgang seit dem ersten Kauf − Käufe anderer
+    Ziele)) (Sn:Remaining, Sniper.lua:467–500): nicht zuordenbarer Gold-Abgang (z. B. Käufe über Kaufen › Einkauf, Post, Händler) zählt als Sicherheitsabzug
+    gegen das Ziel – so gewollt (SN-B10 (3)), erklärt 1g05 statt 0g90.
+
+2. VORSCHLAG (genauer Änderungsumfang; nur nach Freigabe)
+  a) Protokoll SNIPER-ZIEL immer (auch ohne Entwicklermodus): Diag.lua KEEP_KINDS + DIAG-DEV2-Liste um "SNIPER-ZIEL" (Diag.lua = kein SN); in Sniper.lua
+     SetTarget/RemoveTarget eine Zeile: Schlüssel, neu/aktualisiert/gelöscht, Aufrufer (debugstack(2,1,0) -> Datei:Zeile), alt bought/spent/budget/max ->
+     neu. (Sniper.lua ~8 Zeilen.)
+  b) Sn:SetTarget auf einen BESTEHENDEN Schlüssel übernimmt bought, spent und added des alten Ziels (Zähler und Budget laufen weiter); die Gold-Sicherung
+     (goldStart) bleibt, nur ihr Budget-Wert wird auf das neue Budget gesetzt. Neues Budget kleiner als schon ausgegeben -> Ziel sofort "Budget aufgebraucht".
+     Zurücksetzen nur bewusst: neuer Knopf "Zähler zurücksetzen" im Reiter Sniper (Rückfrage), f.reset = true. (Sniper.lua Zeilen 336–364 ~12 Zeilen,
+     UI_Sniper.lua ~10 Zeilen + Locales 12 Sprachen.) Ändert den Entscheid S7 (21.11.) -> Nutzer-Entscheid nötig.
+  c) Zusätzlich Tagesgrenze je Item über Ziel-Fassungen hinweg: Sn.spentByKey (besteht schon, auch für gelöschte Ziele) je Kalendertag; Rest = min(…, Budget −
+     spentByKey heute) – so kann auch ein gelöschtes und neu angelegtes Ziel nie mehr als sein Budget am selben Tag kaufen. (Sniper.lua Sn:Remaining ~6 Zeilen.)
+  d) Formular: Enter in einem Feld legt ein BESTEHENDES Ziel nicht neu an, wenn sich keine Eingabe geändert hat (Meldung "unverändert"). (UI_Sniper.lua ~6 Zeilen.)
+  TEST (mit der Umsetzung): Ziel mit Käufen -> erneut "Ziel setzen" (gleiche und geänderte Werte) -> bought/spent bleiben, Budget wird nie überschritten
+  (auch bei Löschen + Neuanlage am selben Tag); "Zähler zurücksetzen" -> 0; Protokoll SNIPER-ZIEL ohne Entwicklermodus mit Aufrufer; Gegenprobe 0.65.578 FAIL.
+3. EINKAUF-LISTE (Nachtrag 3): Vorschlag wie im Bericht 1716 (Ledger.lua, kein SN) – wartet auf Antwort.
+Umgesetzt: nichts (SN-SCHUTZ). Bitte Freigabe des Nutzers zu 2a–2d (2b ändert Entscheid S7).
