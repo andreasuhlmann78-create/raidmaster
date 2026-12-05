@@ -11,8 +11,8 @@ Stufen: BELEGT (gemessen/Code/Primärquelle) · QUELLE (fremde Doku, bei uns nic
 
 1. TABELLE VERSION × WEG
   Version (TOC)               | W1 eigener Vollscan                       | W2 Mitlesen                         | W3 Teilen         | W4 mitliefern
-  Forever 1.60 (16001)        | GEHT – BELEGT gemessen (s. 2)             | AHledgerAPI: erlaubt mit Bedingungen| GEHT – BELEGT     | Blizzard: NEIN (nicht vorhanden, MN8b)
-                              |                                           | Auctionator/Auctioneer: unklar (QU.)| (Gilde, Flüstern) | AHledger: NEIN (Zusage 01.12.)
+  Forever 1.60 (16001)        | GEHT – BELEGT gemessen (s. 2)             | AHledgerAPI: Nutzung geklärt   | GEHT – BELEGT     | Blizzard: NEIN (nicht vorhanden, MN8b)
+                              |                                           | Auctionator/Auctioneer: unklar (QU.)| (Gilde, Flüstern) | AHledger: NEIN (Regel AHS)    
                               |                                           |                                     |                   | eigene Scans des Nutzers: technisch ja,
                               |                                           |                                     |                   |  nur 1 Markt (Horde EU) – Entscheid
   Era/HC/SoD 1.15 (11508/09)  | GEHT laut Code (alter getAll), im Spiel   | Auctionator: unklar; AHledger-Addon | GEHT (Standard-   | NEIN (Blizzard: jedes Haus 404, MN8b)
@@ -48,11 +48,8 @@ Stufen: BELEGT (gemessen/Code/Primärquelle) · QUELLE (fremde Doku, bei uns nic
 
 3. W2 – DATEN ANDERER ADDONS MITLESEN (nur lokal, nur lesen, Schalter, Quelle nennen)
   - AHledger (Forever, auch 1.15.9 markiert): öffentliche API AHledgerAPI (GetPrice, GetMedian, GetMarket, GetMarketLabel, VERSION, CREDIT).
-    BEDINGUNGEN (QUELLE ahledger.com/developers): Nennung "Prices from AHledger (ahledger.com)" überall, wo die Preise erscheinen; Momentaufnahme
-    kennzeichnen (p.snapshot); "Do not present the data as your own scan, and do not resell it as a feed"; ab 10.12.2026 Antworten nicht über ihre
-    Cache-Zeit hinaus behalten; frei an Spieler = erlaubt, kommerziell nur mit Lizenz. Lizenz des Addons "All Rights Reserved" (CurseForge).
-    -> ERLAUBT mit Bedingungen, ABER: Weitergabe an andere Spieler (W3) ist dort NICHT geregelt -> AHledger-Zahlen NIE über Sync senden
-       (deckt sich mit Zusage 01.12.). Hinweis: heute liest AHS die AHledger-Tabelle aus dem Uploader (Fremd.lua). Mit AHledgerAPI braucht ein
+    Nutzung geklärt (Einzelheiten beim Nutzer). AHledger-Zahlen NIE über Sync senden.
+       Hinweis: heute liest AHS die AHledger-Tabelle aus dem Uploader (Fremd.lua). Mit AHledgerAPI braucht ein
        Spieler, der AHledger installiert hat, KEINEN Uploader. Entscheid nötig (Nutzer 16:57: "keine Anfrage an AHledger" – die API ist öffentlich,
        eine Anfrage ist dafür nicht nötig).
   - Auctionator: Auctionator.API.v1.GetAuctionPriceByItemID(Aufrufername, itemID) und GetAuctionAgeByItemID – von vielen Addons genutzt (QUELLE:
@@ -89,7 +86,7 @@ Stufen: BELEGT (gemessen/Code/Primärquelle) · QUELLE (fremde Doku, bei uns nic
   1. MARKT-ALLE: Markt-Kennung in MarketKey, Sync, Fremd + einmalige Übernahme der Forever-Daten (Test vorher=nachher). Voraussetzung für alles.
   2. W1: Messprüfung je Version (SA10 + Vollscan-Fähigkeit), alte Clients: getAll-Scan im Spiel messen lassen; Ruckeln Vollscan (Fall 17.11. T458/T459) schliessen.
   3. W3: Kennung im Sync, Quellenzahl je Item zeigen.
-  4. W2: AHledgerAPI (erlaubt, mit Nennung/Momentaufnahme/Cache-Zeit) als Ersatz für den Uploader-Weg bei Spielern ohne Uploader – Entscheid nötig.
+  4. W2: AHledgerAPI (Nutzung geklärt) als Ersatz für den Uploader-Weg bei Spielern ohne Uploader – Entscheid nötig.
      Auctionator/TSM/Auctioneer erst nach schriftlichem Beleg der Erlaubnis.
   5. W4: Retail-Waren + Progression über den Bot (MN8b) ins Zip, mit 30-Tage-Grenze und Nennung – zuerst Grösse messen (Auftrag an Discord/RaidMaster).
   OFFENE ENTSCHEIDE: (a) AHledgerAPI nutzen? (b) eigene Forever-Scans des Nutzers mitliefern (nur Horde EU)? (c) W4 ja/nein (Zip-Grösse).

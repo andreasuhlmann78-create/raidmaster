@@ -16,7 +16,7 @@ rufen weder A:FlipCheck noch K:LohntBis (grep belegt); A:GetMarketValue unverän
    - Übersicht (UI_Overview): Vergleichswert gegen Mondpreise aus MarketValueBlend (nur Filter, keine Entscheidung).
    - Einkaufslisten: Kosten ohne Angebot aus gestütztem Marktwert grau mit "≈", Quelle im Spalten-Tooltip.
 3) GEFUNDEN UND VERHINDERT: Einkaufslisten legen mit "Sniper-Ziele" Ziele mit Max = Marktwert × Toleranz an (Li:ToSniper). Mit dem
-   gestützten Marktwert wäre AHledger in den Sniper geflossen. Jetzt nimmt dieser Weg nur marketOwn (eigene Daten) – Zusage an AHledger.
+   gestützten Marktwert wäre AHledger in den Sniper geflossen. Jetzt nimmt dieser Weg nur marketOwn (eigene Daten) – Regel AHS (Fremddaten nie im Sniper).
 4) TESTS
    - s423_fremd3_stufe2 (neu, 9/9): LOHNT1-Fall (keine Preisleiter) ohne AHledger -> noladder; mit AHledger (med7 80, eigen 40) -> fremd, Wiederverkauf
      40; Lohnt bis kennt den AH-Weg; Markt-Details "(gemischt mit AHledger)" bei eigenem Scan 7 Std. alt; Liste merkt marketOwn. Gegenprobe 0.65.491 ROT (5).
