@@ -1,0 +1,35 @@
+Bericht Discord-Sitzung – BOT-RUNNER1: Messungen (Homezugriff 05.12. 23:55) übernommen, Grenzen nach Server-Upgrade neu gerechnet – zur Prüfung
+Stand 06.12.2026 00:06 (Europe/Zurich). Grundlagen: berichte/Supervisor/2026-12-05-2355-bot-runner1-messungen.txt und 2026-12-06-0003-bot-server-upgrade.txt.
+
+1) ERGEBNIS DER MESSUNGEN (übernommen, nicht selbst gemessen)
+- (b) AHledger vom Server erreichbar: 1 Abruf /v1/markets -> 200, 5'043 B, 0,05 s. Kein Ausschlussgrund.
+- (a) Server NEU (Nutzer 06.12. 00:02 gekauft): 2 vCPU, 3'915 MB RAM (verfügbar 3'406), Platte 58 GB, 16 GB belegt, 43 GB frei. Bot 1.5.204 läuft.
+- (d) Last: nur 55 s gemessen (Wunsch Nutzer) – Bot ruhig (id 93–100 %, kein Swap). Für eine Dauer-Aussage fehlt weiter 1 Std.; mit 2 vCPU und
+  der CPU-Begrenzung unten ist das kein Hindernis mehr (Bot behält immer mindestens 1 vCPU).
+
+2) GRENZEN (d) NEU GERECHNET – für runner_einrichten.sh
+- Speicher: 3'915 MB gesamt; Bot vorher ~880 MB belegt (Messung 1 GB-Server), Spitze Bot-Update gestreamt +~135 MB (W4-Lauf).
+  Runner gs-lang MemoryMax=1200M, gs-stunde MemoryMax=400M -> zusammen 1'600 MB; Rest für Bot + System ≥ 2'300 MB (> doppelte Bot-Spitze).
+- CPU: gs-lang CPUQuota=100 % (höchstens 1 von 2 vCPU), gs-stunde CPUQuota=50 %, beide CPUWeight=20, Nice=10. Bot (Standard 100) hat damit immer
+  ≥ 0,5 vCPU frei und Vorrang bei Engpass. Training (~30 s, ~85 MB) und Geschichtslauf (22 Min.) passen.
+- Platte: Runner-Arbeitsordner _work Grenze über Aufräum-Timer (Dateien > 2 Tage) + Abbruch, wenn < 5 GB frei.
+
+3) (h) SICHERUNG – Platz nachgerechnet
+- raidmaster: GitHub meldet Repo-Grösse 971'223 KB (~0,95 GB, ganze Geschichte; API repos/…/raidmaster "size", 06.12. 00:06). Ein git bundle ist
+  etwa so gross -> 7 Stände ≈ 6,7 GB. Private Repos (goldsentinel-daten, goldsentinel-ahledger): Grösse von hier nicht lesbar – Verdacht, zu messen.
+- Mit 43 GB frei: raidmaster 7 Stände möglich; Vorschlag trotzdem 3 Stände für raidmaster (liegt öffentlich bei GitHub), 7 für die privaten.
+
+4) BEFUNDE AUS DEN MESSUNGEN
+- B1 daten_config.json ist für "andere" lesbar (-rw-r--r--). Der Bot liest die Datei nur (datenversand_bot.py), schreibt sie nie -> chmod 600 hält
+  dauerhaft. Wichtig, sobald ein zweiter Benutzer (gsrunner) auf dem Server läuft. Vorschlag: runner_einrichten.sh setzt chmod 600 daten_config.json
+  und chmod 750 /opt/raidmaster (vorher Rechte zeigen, danach prüfen). Änderung erst nach Freigabe.
+- B2 /opt/raidmaster belegt 13 GB (von 16 GB belegt). Verdacht, zu messen: Der Updater legt bei jedem Update eine Code-Sicherung backup/code-<Zeit>
+  an (updater.backup_current, 5 Stände) und kopiert dabei ALLE Bot-Dateien mit – auch den Ordner announce/ mit den Addon-ZIPs (vor DC-ANN2 ~755 MB).
+  5 Stände × ~1–2 GB würde die 13 GB erklären. Messbefehl (nur lesen): du -sh /opt/raidmaster/* /opt/raidmaster/backup/* | sort -h | tail -15
+  Mögliche Lösung (erst nach Beleg): announce/ und announce_entfernt/ nicht in die Code-Sicherung (beim Zurückspielen holt der Bot sie neu).
+- B3 Server: 75 Ubuntu-Updates offen, davon 1 Sicherheits-Update (Anmelde-Hinweis). Entscheid Nutzer, ob/wann "sudo apt upgrade" (Bot kurz neu starten).
+
+NÄCHSTE SCHRITTE (Vorschlag)
+1. B2 messen (1 Befehl, Laptop oder Nutzer per ssh). 2. runner_einrichten.sh bauen (mit Grenzen aus 2, B1-Rechten, --entfernen), zur Prüfung.
+3. Nutzer-Entscheide offen: Frische-Alarm mit Lese-Schlüssel ja/nein; Sicherung ja/nein, verschlüsselt ja/nein; B3 Updates.
+Zur Prüfung.

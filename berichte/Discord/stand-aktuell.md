@@ -1,13 +1,13 @@
 # Stand Discord-Sitzung
 
-## Stand 05.12.2026 23:46 · Bot 1.5.204
+## Stand 06.12.2026 00:08 · Bot 1.5.204 · Server neu 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
-- BOT-RUNNER1: Plan angenommen (23:40) bis auf Messungen (a Platte, b AHledger erreichbar, d Last 1 Std.); (h) Sicherung nachgereicht
-  (2026-12-05-2345-bot-runner1-h-sicherung.txt). Messungen an "Homezugriff" übergeben (2026-12-05-2343-uebergabe-homezugriff-bot-runner1.txt);
-  sonst selbst messen, sobald der Laptop verbunden ist. Erst danach bauen (runner_einrichten.sh).
-- W4-MESSEN Teil 1+2 angenommen (05.12. 09:10). Klein offen: 36 leere Progression-Gruppen beim MN8c-Lauf nachsehen.
-- Server-Zugang: Laptop des Nutzers (device_bash), ssh mit Schlüssel aus Documents/RaidMaster-Server.
+- BOT-RUNNER1: Messungen von Homezugriff (05.12. 23:55) übernommen; Server am 06.12. 00:02 vergrössert (Nutzer). Grenzen neu gerechnet,
+  Befunde B1 (daten_config.json für andere lesbar), B2 (/opt/raidmaster 13 GB – Verdacht Code-Sicherungen mit announce/), B3 (75 Updates):
+  Bericht 2026-12-06-0006-bot-runner1-nachrechnung.txt (zur Prüfung).
+- Als Nächstes: B2 messen (du -sh /opt/raidmaster/* /opt/raidmaster/backup/*), dann runner_einrichten.sh bauen (zur Prüfung).
+- Server-Zugang: Laptop (device_bash) oder Nutzer per ssh von der PowerShell am PC (Schlüssel am Standardort, so am 05.12. 23:53).
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).
