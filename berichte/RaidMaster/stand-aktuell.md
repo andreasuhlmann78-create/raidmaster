@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 17:15 · Uploader 2.3.41 (main, md5 ee397a4c) · S2c auf main 50f161d7 = neuer Pin (Supervisor setzt) · Wecker 15 Min.
+## Stand 05.12.2026 17:10 · Uploader 2.3.41 (main, md5 ee397a4c) · S2c auf main 50f161d7 = neuer Pin (Supervisor setzt) · Wecker 15 Min.
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
