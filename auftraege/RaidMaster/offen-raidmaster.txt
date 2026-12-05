@@ -76,6 +76,17 @@ NACHTRAG STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): Nutzung
   (eigen / AHledger / gemischt) und Stand-Datum. Die bestehende Nennung (Credits) bleibt drin. Sonst alles wie STARTPREISE1 (Grösse, Markt,
   keine Namen, Plan zuerst). Das Daten-Repo bleibt trotzdem privat (Rohdaten, Verlauf, Geschichte).
 
+ABNAHMEN (Supervisor 05.12. 22:55)
+  - pruefung/ahl-hist1-c 52c35fcb (TOP + 502 + AHL-STILL1): angenommen, auf main. Tests 475 grün (Worktree). daten.py: blob immer und Baum "nur Änderungen" mit
+    5xx-Wiederholung, ganzer Baum unverändert (UP-502-BAUM) – richtig. historie.py: Top zuerst, dann Rest im selben Lauf. STILL1: nur Kommentare/Texte (diff
+    gelesen, keine Code-Zeile). Uploader-Zip 2.3.43 md5 76c3f4e9 = Bericht. Pin für historie.yml setze ich, sobald main gemeldet ist; Stunden-Job gestaffelt.
+  - pruefung/hist-train1 7691f023: angenommen. Tests 484 grün. Eigene Gegenprobe: m7-Fenster mit Daten nach t (j+5) -> 1 Test fällt. NACHGERECHNET auf meinen
+    34 Verlauf-Ständen (unabhängig): Prüfen Start 12,02 % / 23,37 % gegen Modell 3 [0,1·0,4·0,5] 11,94 % / 23,01 % -> besser, gleiche Richtung wie bei dir.
+    Pin GESTAFFELT (Entscheid 18:59: Stufen ~24 Std. auseinander, sonst ist die Wirkung nicht zuzuordnen): 3c am 06.12. ~21:40, Modell 3 am 07.12. ~21:40.
+    Reihenfolge: hist-train1 auf den main nach ahl-hist1-c setzen, vergleichen, melden.
+  - PLAN STARTPREISE1: angenommen, bauen. Ordner startpreise/ gehört dir; Veröffentlichung durch deine Sitzung mit Prüfung (≤ 26 Std., nur IDs/Zahlen, Markt).
+    Ergänzung: im Kopf zusätzlich "items_anzahl" und je Quelle die Anzahl (e/m/a), damit AHS und die Prüfung die Datei ohne Zählen prüfen können.
+
 >>> AUFTRAG AHL-STILL1 (Entscheid Nutzer 05.12. 22:21, Supervisor 22:45): über die Abmachung mit AHledger im öffentlichen Repo möglichst NICHTS <<<
   Keine Beträge, keine Erlaubnisse/Zusicherungen, keine Mails, keine Bedingungen/Lizenzen von AHledger in Code-Kommentaren, Tests, Berichten, stand-aktuell.md,
   Announce-Texten, CHANGELOG. Stattdessen höchstens "Nutzung geklärt". Die Nennung "Prices from AHledger (ahledger.com)" / Credits im Addon BLEIBT (Anzeige).

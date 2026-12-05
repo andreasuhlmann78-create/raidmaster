@@ -1,3 +1,11 @@
+>>> WUNSCH NUTZER 05.12. 22:50 "sowas will ich auch – sieht schön und cool aus" (Bild: Schneiderei-Fenster mit AHledger-Addon) – PLAN ZUERST <<<
+  Im Bild zeigt das AHledger-Addon im Blizzard-Berufsfenster (a) in der Rezeptliste direkt neben dem Namen die Marge, z. B. "Schwere Leinen…  +2s 70c (+136 %)"
+  in Grün/Rot; (b) im Tooltip und im Detailbereich eine kompakte Zeile "Kosten 1s 98c · ergibt 4s 68c · Marge +2s 70c (+136 %) · verkauft sich stetig",
+  dazu "Grober Faden zum Händlerpreis". SOLL für ProfessionSentinel (EIGENE Umsetzung – AHledger-Code ist nicht übernehmbar, nur die Idee): dieselbe Anzeige mit
+  unseren Preisen (AHS-API: Marktwert, Händlerpreis, Absatz), deutsch und in allen Sprachen; Zutat ohne Preis = "unbekannt" und nicht in den Kosten (nie zu
+  hohe Marge zeigen); vom Händler kaufbare Zutat zum günstigeren von Händler und AH; Marge nach AH-Gebühr (wirtschaft-forever.md). Abschaltbar. Plan mit
+  Bild-Entwurf (Text), Leistung (nur sichtbare Zeilen rechnen, Zwischenspeicher), Tests mit Gegenprobe.
+
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
 

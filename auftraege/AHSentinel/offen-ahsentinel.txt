@@ -31,6 +31,17 @@ NACHTRAG AHS-STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): Nut
 
   Für AHS: Anzeige-Regeln aus AHS-STARTPREISE1 bleiben (nur Anzeige, nie Sniper/Einkauf/Kaufentscheide, unterste Quelle, passender Markt).
 
+ABNAHME 0.65.582 (Supervisor 05.12. 22:55) – MA-VERKAUFT1, SOUND1, MA-VORMIR1, Entscheid 19:33: angenommen.
+  md5 f50facb2 = Bericht; keine *.orig/*.rej im Zip. SN-Dateien cmp gleich zu 581. addon_check: OK. Tests UI_REAL: s519/s522/s532/s533/s534 PASS
+  (18/39/18/14/10); Gegenprobe 581 alle FAIL. "Gehirn"-Texte nur noch hinter A:IsDev() (Fremd.lua 278, UI_MarketView.lua 1303).
+  EINWAND "79 Min." ANGENOMMEN – mein Einwand 18:10 war falsch: Ledger.lua 160 rechnet die Ankunft aus daysLeft (arrived = jetzt − (30 − daysLeft) × 86400),
+  ti ist also der Eingang laut Post, nicht "Rechnung gesehen". Anzeige "ca. 1 Std., noch nicht gemessen" bleibt; Messvorschlag (daysLeft roh, nur 1:1-Bestätigungen)
+  freigegeben.
+  Feldbeleg 14 (b)(c) erklärt: Bild 22:30 zeigt "Marktwert: Gehirn (79 %)" auf 0.65.582 -> beim Nutzer ist der Entwicklermodus an; Seitenfenster und Quelle sind dort
+  gewollt. Kein Fehler. (a) Filter-Beschriftung bleibt offen.
+  VORRANG FÜR 0.65.583: AUFLAGE AHS-MA-ABBRUCH1-VERKAUFT (Abnahme 581, Gold/Buchhaltung) ist in 582 noch nicht drin – zuerst diese, dann S2d.
+  Release-Rest UI_Auctions.lua.orig: Vorbeugung (find *.orig/*.rej -> abbrechen) angenommen.
+
 >>> AHS-EK-GUENSTIG-ZUERST1 (Bilder Nutzer 05.12. 22:35, 0.65.582, Kaufen > Einkauf, Rüstung, iLvl ab 37; Nutzer: "es soll zuerst die günstigen Items
     laden und nicht die teuren") <<<
   Feldbeleg: Bild 1 (22:35:03, "Suche läuft … 1766 Items sofort aus dem letzten Scan", Seite 1/2): Liste nach Item gruppiert, NICHT nach Preis – oben
