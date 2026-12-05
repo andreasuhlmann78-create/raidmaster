@@ -1,0 +1,133 @@
+"""T-BOT-RUNNER1-FRISCHE (ab Bot 1.5.205): Frische-Alarm Stundenlauf Job-Repo – Nachbau ohne echten Aufruf.
+> 2 Std. ohne erfolgreichen Lauf -> genau 1 Meldung je Ausfall, Entwarnung bei Erholung; 401/403/404 einmal melden und sperren bis anderer
+Schlüssel; Netz/5xx/kein Lauf -> kein Alarm; Schlüssel frisch aus Datei, nie in Meldungen; Status-Datei für den Neustart-Knopf."""
+import asyncio
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(__file__)
+sys.path.insert(0, os.path.join(HERE, ".."))
+sys.path.insert(0, HERE)
+
+GEHEIM = "github_pat_FRISCHETEST0000000000000000"
+NOW = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
+
+
+def run(c):
+    return asyncio.run(c)
+
+
+class Frische(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from bot_harness import load_bot
+        load_bot()
+        cls.m = sys.modules["frische_bot"]
+
+    def setUp(self):
+        m = self.m
+        self.dir = tempfile.mkdtemp()
+        self.saved = {k: getattr(m, k) for k in ("BASE", "_get", "_melden")}
+        self.saved_save = m.state.save
+        m.state.save = lambda: None
+        self.saved_state = m.state.data.pop("frische_alarm", None)
+        m.BASE, m._missing_told = self.dir, False
+        self.calls, self.msgs, self.status, self.runs = [], [], 200, []
+
+        async def get(url, token):
+            self.calls.append((url, token))
+            if isinstance(self.status, Exception):
+                raise self.status
+            return self.status, {"workflow_runs": self.runs}
+
+        async def melden(text):
+            self.msgs.append(text)
+        m._get, m._melden = get, melden
+
+    def tearDown(self):
+        m = self.m
+        for k, v in self.saved.items():
+            setattr(m, k, v)
+        m.state.save = self.saved_save
+        m.state.data.pop("frische_alarm", None)
+        if self.saved_state is not None:
+            m.state.data["frische_alarm"] = self.saved_state
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def token(self, t=GEHEIM):
+        with open(os.path.join(self.dir, "frische_token.txt"), "w", encoding="utf-8") as f:
+            f.write(t + "\n")
+
+    def last(self, hours):
+        self.runs = [{"updated_at": (NOW - timedelta(hours=hours)).strftime("%Y-%m-%dT%H:%M:%SZ")}]
+
+    def test_ohne_schluessel_ruht(self):
+        self.assertEqual(run(self.m.check(NOW)), "kein_token")
+        self.assertEqual(self.calls, [])
+        self.assertEqual(self.msgs, [])
+
+    def test_T_BOT_RUNNER1_FRISCHE_alarm_einmal_und_entwarnung(self):
+        self.token()
+        self.last(1.5)
+        self.assertEqual(run(self.m.check(NOW)), "ok")
+        self.assertIn("goldsentinel-ahledger/actions/workflows/ahledger.yml/runs?status=success&per_page=1", self.calls[0][0])
+        self.last(2.5)
+        self.assertEqual(run(self.m.check(NOW)), "alarm")
+        self.assertEqual(run(self.m.check(NOW)), "alarm_laeuft")          # nur 1 Meldung je Ausfall
+        self.last(5)
+        self.assertEqual(run(self.m.check(NOW)), "alarm_laeuft")
+        self.assertEqual(len(self.msgs), 1)
+        self.assertIn("vor 2.5 Std.", self.msgs[0])
+        self.last(0.2)
+        self.assertEqual(run(self.m.check(NOW)), "entwarnung")
+        self.assertEqual(len(self.msgs), 2)
+        self.assertIn("wieder ok", self.msgs[1])
+        self.last(3)
+        self.assertEqual(run(self.m.check(NOW)), "alarm")                 # neuer Ausfall -> neue Meldung
+        self.assertEqual(len(self.msgs), 3)
+        self.assertFalse(any(GEHEIM in x for x in self.msgs))
+
+    def test_genau_grenze_kein_alarm(self):
+        self.token()
+        self.last(2.0)
+        self.assertEqual(run(self.m.check(NOW)), "ok")
+
+    def test_fehler_einmal_und_sperre_bis_anderer_schluessel(self):
+        self.token()
+        self.status = 403
+        self.assertEqual(run(self.m.check(NOW)), "fehler_403")
+        self.assertEqual(run(self.m.check(NOW)), "gesperrt")
+        self.assertEqual(len(self.calls), 1)
+        self.assertEqual(len(self.msgs), 1)
+        self.assertNotIn(GEHEIM, self.msgs[0])
+        self.token("github_pat_ANDERER000000")
+        self.status = 200
+        self.last(0.5)
+        self.assertEqual(run(self.m.check(NOW)), "ok")
+
+    def test_netz_5xx_kein_lauf_kein_alarm(self):
+        self.token()
+        self.status = OSError("netz")
+        self.assertEqual(run(self.m.check(NOW)), "netz")
+        self.status = 502
+        self.assertEqual(run(self.m.check(NOW)), "fehler_502")
+        self.status, self.runs = 200, []
+        self.assertEqual(run(self.m.check(NOW)), "kein_lauf")
+        self.assertEqual(self.msgs, [])
+
+    def test_status_datei(self):
+        d = os.path.join(self.dir, "status")
+        self.assertFalse(self.m.write_status("1.5.205", NOW, d))            # Ordner fehlt -> nichts
+        os.makedirs(d)
+        self.assertTrue(self.m.write_status("1.5.205", NOW, d))
+        with open(os.path.join(d, "status.txt"), encoding="utf-8") as f:
+            self.assertEqual(f.read(), "version=1.5.205\nbereit=2026-12-06T12:00:00Z\n")
+        self.assertEqual(oct(os.stat(os.path.join(d, "status.txt")).st_mode & 0o777), "0o644")
+
+
+if __name__ == "__main__":
+    unittest.main()

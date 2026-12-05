@@ -1,0 +1,45 @@
+# BOT-RUNNER1 Neustart-Knopf (Entscheid des Nutzers 06.12.2026 00:15) – VORLAGE für das PRIVATE Job-Repo goldsentinel-ahledger
+# (.github/workflows/bot-neustart.yml; einlegen macht der Supervisor nach Abnahme). Nie in ein öffentliches Repo.
+# Bedienung: GitHub (auch am Handy) -> Job-Repo -> Actions -> "Bot neu starten" -> "Run workflow".
+# Läuft auf dem eigenen Runner gs-stunde auf dem Bot-Server. Dort darf der Runner-Benutzer genau EINEN Befehl mit sudo:
+#   systemctl restart raidmaster.service  (Regel aus runner_einrichten.sh, Schritt 6)
+# Danach wartet der Lauf bis 3 Min., bis der Bot in /var/lib/raidmaster-status/status.txt eine NEUE "bereit"-Zeit schreibt (ab Bot 1.5.205),
+# und zeigt Dienst-Zustand und Version. Keine Namen, keine Geheimnisse im Protokoll.
+name: Bot neu starten
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: bot-neustart
+  cancel-in-progress: false
+
+jobs:
+  neustart:
+    runs-on: [self-hosted, gs-stunde]
+    timeout-minutes: 6
+    steps:
+      - name: Bot neu starten und prüfen
+        shell: bash
+        run: |
+          set -euo pipefail
+          status=/var/lib/raidmaster-status/status.txt
+          vorher=$(grep -s '^bereit=' "$status" | cut -d= -f2 || true)
+          echo "Vorher: Dienst $(systemctl is-active raidmaster.service || true) · bereit ${vorher:-unbekannt}"
+          start=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          sudo -n /usr/bin/systemctl restart raidmaster.service
+          echo "Neustart ausgelöst ${start}"
+          for i in $(seq 1 36); do
+            sleep 5
+            jetzt=$(grep -s '^bereit=' "$status" | cut -d= -f2 || true)
+            if [ -n "$jetzt" ] && [[ "$jetzt" > "$start" || "$jetzt" == "$start" ]]; then
+              echo "Bot bereit: $(tr '\n' ' ' < "$status")"
+              echo "Dienst: $(systemctl is-active raidmaster.service) · seit $(systemctl show raidmaster.service -p ActiveEnterTimestamp --value)"
+              exit 0
+            fi
+          done
+          echo "FEHLER: Bot meldet sich nach 3 Min. nicht bereit."
+          echo "Dienst: $(systemctl is-active raidmaster.service || true) · Neustarts $(systemctl show raidmaster.service -p NRestarts --value)"
+          exit 1

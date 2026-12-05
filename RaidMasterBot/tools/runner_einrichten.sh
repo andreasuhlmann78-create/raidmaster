@@ -7,6 +7,7 @@
 #   sudo bash runner_einrichten.sh               einrichten (fragt die zwei Anmeldeschlüssel ab, verdeckt)
 #   sudo bash runner_einrichten.sh --status      Zustand der Runner, Rechte, Platz
 #   sudo bash runner_einrichten.sh --entfernen   Runner abmelden und entfernen (fragt nach)
+#   sudo bash runner_einrichten.sh --frische-schluessel   Lese-Schlüssel für den Frische-Alarm des Bots eintragen (verdeckt; NUTZER)
 #
 # Anmeldeschlüssel: GitHub -> Job-Repo -> Settings -> Actions -> Runners -> "New self-hosted runner" -> Linux x64 -> den Wert hinter "--token".
 # Er gilt 1 Std. und nur für eine Anmeldung; für zwei Runner die Seite zweimal öffnen (oder zweimal denselben, solange gültig).
@@ -19,6 +20,8 @@
 #  4. Je Runner: anmelden (Label gs-stunde bzw. gs-lang), eigener systemd-Dienst mit Grenzen (CPU/Speicher/Prozesse), Neustart bei Absturz,
 #     kein Zugriff auf /opt/raidmaster (InaccessiblePaths), Werkzeug-Ablage im eigenen Heimordner.
 #  5. Täglicher Aufräum-Timer: alte Arbeitsordner (> 2 Tage) löschen; bei < 5 GB frei den Runner gs-lang anhalten und im Systemprotokoll melden.
+#  6. Neustart-Knopf (Entscheid 06.12. 00:15): EINE sudo-Regel für gsrunner – genau "systemctl restart raidmaster.service", sonst nichts
+#     (mit visudo -c geprüft). Der Bot schreibt Version + "bereit"-Zeit nach /var/lib/raidmaster-status/status.txt (lesbar für den Runner).
 set -euo pipefail
 
 RUNNER_VERSION="2.338.0"
@@ -28,9 +31,14 @@ REPO_URL="https://github.com/andreasuhlmann78-create/goldsentinel-ahledger"
 RUSER="gsrunner"
 RHOME="/home/${RUSER}"
 BOT_DIR="/opt/raidmaster"
+BOT_USER="raidmaster"
+BOT_UNIT="raidmaster.service"
+STATUS_DIR="/var/lib/raidmaster-status"
+SUDOERS="/etc/sudoers.d/gs-runner-bot-neustart"
+NEUSTART_REGEL="${RUSER} ALL=(root) NOPASSWD: /usr/bin/systemctl restart ${BOT_UNIT}"
 MIN_FREE_GB=5
-# Name : Label : MemoryMax : CPUQuota  (angenommen 06.12. 00:20)
-RUNNERS=("stunde:gs-stunde:400M:50%" "lang:gs-lang:1200M:100%")
+# Name : Label : MemoryMax : CPUQuota : NoNewPrivileges  (Grenzen angenommen 06.12. 00:20; gs-stunde braucht sudo für den Neustart-Knopf)
+RUNNERS=("stunde:gs-stunde:400M:50%:no" "lang:gs-lang:1200M:100%:yes")
 
 say()  { printf '%s\n' "$*"; }
 fail() { printf 'ABBRUCH: %s\n' "$*" >&2; exit 1; }
@@ -49,8 +57,8 @@ show_rights() {
 
 unit_name() { printf 'gs-runner-%s.service' "$1"; }
 
-write_unit() {   # name label mem cpu
-    local name="$1" mem="$3" cpu="$4" dir="${RHOME}/$1"
+write_unit() {   # name label mem cpu nnp
+    local name="$1" mem="$3" cpu="$4" nnp="$5" dir="${RHOME}/$1"
     cat > "/etc/systemd/system/$(unit_name "$name")" <<EOF
 [Unit]
 Description=GoldSentinel GitHub-Runner ${name} (BOT-RUNNER1, Job-Repo)
@@ -77,7 +85,7 @@ TasksMax=200
 Nice=10
 # Abschottung: kein Zugriff auf den Bot, keine neuen Rechte
 InaccessiblePaths=${BOT_DIR}
-NoNewPrivileges=yes
+NoNewPrivileges=${nnp}
 PrivateTmp=yes
 ProtectSystem=full
 
@@ -128,10 +136,13 @@ EOF
 status() {
     say "== Runner-Status =="
     for r in "${RUNNERS[@]}"; do
-        IFS=: read -r name label mem cpu <<< "$r"
+        IFS=: read -r name _ <<< "$r"
         printf '  %-28s %s\n' "$(unit_name "$name")" "$(systemctl is-active "$(unit_name "$name")" 2>/dev/null || true)"
     done
     printf '  %-28s %s\n' "gs-runner-aufraeumen.timer" "$(systemctl is-active gs-runner-aufraeumen.timer 2>/dev/null || true)"
+    [ -f "$SUDOERS" ] && say "  sudo-Regel: $(cat "$SUDOERS")" || say "  sudo-Regel: keine"
+    [ -f "$STATUS_DIR/status.txt" ] && say "  Bot-Status: $(tr '\n' ' ' < "$STATUS_DIR/status.txt")" || say "  Bot-Status-Datei: keine"
+    [ -s "$BOT_DIR/frische_token.txt" ] && say "  Frische-Schlüssel: eingetragen ($(stat -c '%A %U' "$BOT_DIR/frische_token.txt"))" || say "  Frische-Schlüssel: keiner"
     show_rights "jetzt"
     say "Platz frei: $(free_gb) GB · Bot: $(systemctl is-active raidmaster 2>/dev/null || true)"
 }
@@ -145,8 +156,8 @@ check() {
     systemctl is-active --quiet raidmaster 2>/dev/null && say "Bot läuft." || say "Hinweis: Bot-Dienst raidmaster läuft nicht."
     id "$RUSER" >/dev/null 2>&1 && say "Benutzer $RUSER gibt es schon." || say "Benutzer $RUSER wird angelegt."
     for r in "${RUNNERS[@]}"; do
-        IFS=: read -r name label mem cpu <<< "$r"
-        say "Runner $name: Label $label, MemoryMax $mem, CPUQuota $cpu, Ordner ${RHOME}/$name$([ -f "${RHOME}/$name/.runner" ] && echo ' (schon angemeldet)')"
+        IFS=: read -r name label mem cpu nnp <<< "$r"
+        say "Runner $name: Label $label, MemoryMax $mem, CPUQuota $cpu, NoNewPrivileges $nnp, Ordner ${RHOME}/$name$([ -f "${RHOME}/$name/.runner" ] && echo ' (schon angemeldet)')"
     done
     show_rights "vorher"
     say "Runner-Version ${RUNNER_VERSION}, Prüfsumme ${RUNNER_SHA256:0:12}…"
@@ -176,7 +187,7 @@ setup() {
     echo "${RUNNER_SHA256}  ${pkg}" | sha256sum -c - || { rm -f "$pkg"; fail "Prüfsumme stimmt nicht – Datei gelöscht, nichts installiert"; }
 
     for r in "${RUNNERS[@]}"; do
-        IFS=: read -r name label mem cpu <<< "$r"
+        IFS=: read -r name label mem cpu nnp <<< "$r"
         local dir="$RHOME/$name"
         say "== 4. Runner $name ($label) =="
         if [ ! -f "$dir/.runner" ]; then
@@ -192,11 +203,21 @@ setup() {
         else
             say "  schon angemeldet – nur Dienst wird (neu) geschrieben"
         fi
-        write_unit "$name" "$label" "$mem" "$cpu"
+        write_unit "$name" "$label" "$mem" "$cpu" "$nnp"
     done
 
     say "== 5. Aufräumen täglich 04:23 =="
     write_cleanup
+
+    say "== 6. Neustart-Knopf: sudo-Regel und Status-Ordner =="
+    install -d -o "$BOT_USER" -g "$BOT_USER" -m 755 "$STATUS_DIR"
+    printf '%s\n' "$NEUSTART_REGEL" > "${SUDOERS}.neu"
+    chmod 440 "${SUDOERS}.neu"
+    visudo -cf "${SUDOERS}.neu" >/dev/null || { rm -f "${SUDOERS}.neu"; fail "sudo-Regel ungültig – nichts eingetragen"; }
+    mv "${SUDOERS}.neu" "$SUDOERS"
+    say "  erlaubt für $RUSER (sudo -l):"
+    sudo -l -U "$RUSER" | sed -n '/may run/,$p' | sed 's/^/  /'
+    say "  Hinweis: Version/bereit erscheinen in $STATUS_DIR/status.txt nach dem nächsten Bot-Start (ab Bot 1.5.205)."
     systemctl daemon-reload
     for r in "${RUNNERS[@]}"; do
         IFS=: read -r name _ <<< "$r"
@@ -226,6 +247,7 @@ remove() {
             token=""
         fi
     done
+    rm -f "$SUDOERS"
     systemctl disable --now gs-runner-aufraeumen.timer 2>/dev/null || true
     rm -f /etc/systemd/system/gs-runner-aufraeumen.service /etc/systemd/system/gs-runner-aufraeumen.timer /usr/local/sbin/gs-runner-aufraeumen
     systemctl daemon-reload
@@ -233,11 +255,25 @@ remove() {
     say "Entfernt. Die Rechte aus Schritt 1 (B1) bleiben bewusst so."
 }
 
+frische_key() {
+    say "== Lese-Schlüssel für den Frische-Alarm (NUTZER) =="
+    say "GitHub -> Settings -> Developer settings -> Fine-grained tokens -> nur Repo goldsentinel-ahledger, Actions: Read-only (Metadata kommt mit), Ablaufdatum."
+    local token=""
+    read -rsp "Lese-Schlüssel eingeben (wird nicht angezeigt): " token; echo
+    [ -n "$token" ] || fail "kein Schlüssel eingegeben – nichts geändert"
+    ( umask 077; printf '%s\n' "$token" > "$BOT_DIR/frische_token.txt" )
+    token=""
+    chown "$BOT_USER:$BOT_USER" "$BOT_DIR/frische_token.txt"
+    chmod 600 "$BOT_DIR/frische_token.txt"
+    say "Eingetragen ($(stat -c '%A %U' "$BOT_DIR/frische_token.txt")). Der Bot liest ihn bei der nächsten Prüfung (spätestens 15 Min.), kein Neustart nötig."
+}
+
 case "${1:-}" in
     --pruefen)   need_root --pruefen; check ;;
     --status)    need_root --status; status ;;
     --entfernen) need_root --entfernen; remove ;;
+    --frische-schluessel) need_root --frische-schluessel; frische_key ;;
     "")          need_root; setup ;;
-    -h|--hilfe)  sed -n '2,23p' "$0" ;;
-    *)           fail "unbekannte Option '$1' (--pruefen, --status, --entfernen, --hilfe)" ;;
+    -h|--hilfe)  sed -n '2,27p' "$0" ;;
+    *)           fail "unbekannte Option '$1' (--pruefen, --status, --entfernen, --frische-schluessel, --hilfe)" ;;
 esac

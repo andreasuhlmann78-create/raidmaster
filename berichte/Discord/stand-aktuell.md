@@ -1,12 +1,13 @@
 # Stand Discord-Sitzung
 
-## Stand 06.12.2026 00:18 · Bot 1.5.204 · Server 2 vCPU / 3,9 GB / 58 GB
+## Stand 06.12.2026 00:24 · Bot 1.5.205 (Frische-Alarm, Status-Datei) · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
-- BOT-RUNNER1: Nachrechnung angenommen (00:20). runner_einrichten.sh GEBAUT, nicht ausgeführt -> Bericht 2026-12-06-0017-runner-einrichten.txt
-  (zur Prüfung). Nach Abnahme: Nutzer führt aus (sudo bash … --pruefen, dann ohne Option), Testlauf je Runner.
-- Sicherung: Entscheid Nutzer 00:11 verschlüsselt (private Repos) -> sicherung_einrichten.sh nach Abnahme (öffentlicher Schlüssel auf dem Server).
-- Offen: B2 messen (du -sh /opt/raidmaster/* /opt/raidmaster/backup/*), Frische-Alarm (Nutzer), B3 Updates (Nutzer).
+- BOT-RUNNER1 (LOS 00:16, Ablauf über Homezugriff, Schlüssel/Passwörter nur der Nutzer): gebaut, NICHT ausgeführt, zur Prüfung:
+  runner_einrichten.sh (+ sudo-Regel Neustart, Status-Ordner, --frische-schluessel), tools/jobrepo/bot-neustart.yml, Bot 1.5.205
+  (frische_bot.py). Berichte 2026-12-06-0017 und -0022.
+- Als Nächstes: sicherung_einrichten.sh (age, privater Teil mit Passwort des Nutzers), Update-Schritte B3; nach Abnahme Übergabe an Homezugriff.
+- Offen: B2 messen (du -sh /opt/raidmaster/* /opt/raidmaster/backup/*).
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).
@@ -37,8 +38,6 @@
   raid-addon-zusammenfassung-3.0.0: nicht nachposten (Entscheid RaidMaster-Sitzung 10:30, übernommen).
 
 ## Ältere Entscheide (schon übertragen, zur Sicherheit)
-- 23.11. 12:43 "Ersetzen wie bisher": neue Version ersetzt den Beitrag der vorherigen derselben Reihe.
-- 24.11. 06:19: Mitglieder-Kanäle bleiben in 💬 ALLGEMEIN (Kategorie war nur zugeklappt), Bot nicht anpassen.
 - 21.11.: daten_config.json per Bot an die Offiziere (1.5.187/1.5.188), am 23.11. bei allen.
 - 23.11.: D-MITGL1 (Mitglied wie Raider, Gast in die 4 Kanäle, Rollen-Reihenfolge so).
 - 23.11.: announce/*.md nie löschen (11:36). 33 wiederhergestellt (11:45). Alte Versionen nie wieder posten (12:03).

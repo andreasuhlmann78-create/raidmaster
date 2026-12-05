@@ -1,0 +1,47 @@
+Bericht Discord-Sitzung – BOT-RUNNER1: Neustart-Knopf + Frische-Alarm (Bot 1.5.205) + Erweiterung runner_einrichten.sh – umgesetzt, zur Prüfung
+Stand 06.12.2026 00:22 (Europe/Zurich). Bezug: Entscheide des Nutzers 06.12. 00:15 (Neustart-Knopf), 00:16 (Ablauf über Homezugriff), 00:20 (B3, Frische
+ja, Sicherung verschlüsselt), 00:19 an mich ("ich will ein Passwort"). Ergänzt Bericht 2026-12-06-0017-runner-einrichten.txt. NICHTS ausgeführt.
+
+1) NEUSTART-KNOPF
+- runner_einrichten.sh Schritt 6: /etc/sudoers.d/gs-runner-bot-neustart mit GENAU einer Zeile
+    gsrunner ALL=(root) NOPASSWD: /usr/bin/systemctl restart raidmaster.service
+  (sudo erlaubt damit nur genau diesen Befehl mit genau diesen Argumenten). Vorher in eine .neu-Datei, chmod 440, visudo -cf -> nur bei OK
+  übernommen; danach "sudo -l -U gsrunner" als Nachweis. Probe hier: visudo -cf meldet "parsed OK".
+- Folge: Dienst gs-runner-stunde braucht NoNewPrivileges=no (sonst wirkt sudo nicht); gs-runner-lang bleibt NoNewPrivileges=yes.
+- Status-Ordner /var/lib/raidmaster-status (Besitzer raidmaster, 755): Der Bot (ab 1.5.205) schreibt bei jedem "bereit" status.txt mit
+  "version=…" und "bereit=<UTC>" (keine Namen/Geheimnisse; nur wenn der Ordner existiert). Grund: der Runner sieht /opt/raidmaster nicht
+  (InaccessiblePaths), soll aber Version und "online" melden. Statt journalctl (bräuchte eine 2. sudo-Regel).
+- Vorlage RaidMasterBot/tools/jobrepo/bot-neustart.yml (Supervisor legt sie ins Job-Repo): nur workflow_dispatch, permissions {}, runs-on
+  [self-hosted, gs-stunde], sudo -n …restart, dann bis 3 Min. warten, bis status.txt eine "bereit"-Zeit ≥ Startzeit zeigt -> Version + Dienst
+  ins Protokoll; sonst Fehler (rot) mit Zustand und Anzahl Neustarts.
+
+2) FRISCHE-ALARM (Bot 1.5.205, frische_bot.py)
+- Alle 15 Min.: GET …/repos/<jobrepo>/actions/workflows/ahledger.yml/runs?status=success&per_page=1 (Standard goldsentinel-ahledger/ahledger.yml,
+  über config "jobrepo"/"jobrepo_workflow" änderbar). Letzter Erfolg > 2 Std. -> 1 Meldung in #bot-befehle (mit Rückfall-Hinweis), weitere Prüfungen
+  still bis zur Erholung -> "✅ wieder ok". Genau 2,0 Std. = noch ok.
+- Schlüssel: Datei frische_token.txt neben bot.py (Besitzer raidmaster, 600), eingetragen vom NUTZER mit
+  "sudo bash runner_einrichten.sh --frische-schluessel" (verdeckt; Anleitung im Skript). Bot liest frisch, nie in Meldungen/Protokoll.
+- 401/403/404: 1 Meldung, dann gesperrt bis anderer Schlüssel (SHA-256-Anfang in state). Netz/5xx/kein Lauf: kein Alarm.
+- Tests: tests/test_frische.py (6 Fälle, T-BOT-RUNNER1-FRISCHE), test_runner_einrichten.py (+ Neustart-Regel genau 1 Befehl, Schlüssel-Schreiben
+  nur in frische_token.txt, Workflow-Vorlage: Auslöser, Rechte, Runner-Label, genau 1 sudo, Skript-Syntax). shellcheck 0 Meldungen.
+  Bot-Tests 571 OK. Regressionen +2 (T-BOT-RUNNER1-NEUSTART, -FRISCHE).
+
+3) ANLEITUNG FÜR DEN NUTZER (die einzigen Schritte mit Schlüsseln; alles andere macht Homezugriff nach Abnahme)
+  a) Runner-Anmeldeschlüssel (2×): GitHub -> goldsentinel-ahledger -> Settings -> Actions -> Runners -> "New self-hosted runner" -> Linux, x64 ->
+     im Abschnitt "Configure" den Wert hinter "--token" kopieren -> auf dem Server, wenn das Skript fragt, einfügen (nichts erscheint) -> Enter.
+     Für den zweiten Runner die Seite neu laden und wieder kopieren.
+  b) Lese-Schlüssel Frische-Alarm: GitHub -> Profilbild -> Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens ->
+     "Generate new token": Name "frische-alarm", Ablauf 1 Jahr, Repository access "Only select repositories" -> goldsentinel-ahledger,
+     Permissions -> Repository -> Actions: Read-only -> "Generate token" -> kopieren -> auf dem Server
+     "sudo bash runner_einrichten.sh --frische-schluessel" -> einfügen -> Enter.
+  c) Passwort der Sicherung (siehe 4): zweimal eintippen, wenn das Sicherungs-Skript fragt; zusätzlich im Passwort-Manager ablegen.
+
+4) SICHERUNG MIT PASSWORT (Entscheid 00:19 "ich will ein Passwort" + 00:20 Server hält nur den öffentlichen Teil)
+- Beides zusammen: Schlüsselpaar (age). Der private Teil wird SOFORT mit dem Passwort des Nutzers verschlüsselt (age -p) und nur so abgelegt;
+  der unverschlüsselte private Teil wird gelöscht. Server: öffentlicher Teil (zum Verschlüsseln) + passwortgeschützter privater Teil.
+  Wiederherstellen = nur Passwort eingeben. Das Passwort liegt NIE auf dem Server. Skript sicherung_einrichten.sh folgt als nächster Bericht.
+
+Reihenfolge für die Übergabe an Homezugriff (nach Abnahme): (1) B3 Updates + Bot prüfen, (2) runner_einrichten.sh --pruefen, dann einrichten
+(NUTZER: 2 Schlüssel), (3) Bot 1.5.205 läuft -> status.txt prüfen, Neustart-Knopf (Supervisor legt Workflow ein, Probelauf), (4) Sicherung
+(NUTZER: Passwort), (5) Frische-Schlüssel (NUTZER). Je Schritt Vorher/Nachher.
+Umgesetzt, zur Prüfung.

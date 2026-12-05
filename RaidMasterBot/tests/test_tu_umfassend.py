@@ -424,6 +424,8 @@ REGRESSIONEN = {
     "T-MN8c": ("test_market", "BotAblauf", "test_T_MN8c_monatlich_nur_neues_signal"),
     "T-W4-MESSEN": ("test_blizzard_verdichten", "Verdichten", "test_T_W4_MESSEN_lauf"),
     "T-BOT-RUNNER1": ("test_runner_einrichten", "Runner", "test_T_BOT_RUNNER1_grenzen_wie_angenommen"),
+    "T-BOT-RUNNER1-NEUSTART": ("test_runner_einrichten", "NeustartWorkflow", "test_T_BOT_RUNNER1_NEUSTART_vorlage"),
+    "T-BOT-RUNNER1-FRISCHE": ("test_frische", "Frische", "test_T_BOT_RUNNER1_FRISCHE_alarm_einmal_und_entwarnung"),
     "T-108": ("test_update_schleife", "CopyNew", "test_gleiche_version_zweimal_nichts_geaendert"),
     "T-107": ("test_neustart_schleife", "Starter", "test_schleife_bekommt_pause"),
     "T-100": ("test_update_gleichzeitig", None, None),
