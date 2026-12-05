@@ -1,5 +1,5 @@
 """GEHIRN-VERLAUF1 (Plan D, Bericht 2026-12-05-1926, angenommen Supervisor 19:45; Entscheid Nutzer 19:03 "Verlauf darf ins Gehirn"):
-tägliches Training des AHledger-Teils von Stufe 3b auf dem gespeicherten AHledger-Verlauf (Zweig "verlauf", nur forever.pvp.horde.eu).
+Training (alle 4 Std., Entscheid Nutzer 05.12. 21:23) des AHledger-Teils von Stufe 3b auf dem gespeicherten AHledger-Verlauf (Zweig "verlauf", nur forever.pvp.horde.eu).
 
 (a) Verlauf als Ziel: Fall = (Stand t, Item) mit minBuyout bei t. Vorhersage NUR aus Daten ≤ t: minBuyout_t, Median des minBuyout der Stände
     t − 24 Std. < s ≤ t (wie gehirn.median24), Band tief30/hoch30 bei t (nur Stundendateien mit 9 Feldern). Ziel = minBuyout des Stands, der
@@ -12,7 +12,8 @@ tägliches Training des AHledger-Teils von Stufe 3b auf dem gespeicherten AHledg
     Auflage FENSTER (Supervisor 05.12. 21:05): ein Fall zählt (Lernen UND Prüfen) nur mit gefülltem 24-Std.-Fenster (erster Stand des Items
     ≤ t − 24 Std. UND ≥ 12 Werte im Fenster).
 (c) Der eigene Prüfstein (gehirn.messen, eigene Scans) bleibt die Wahrheit für "besser"; diese Verlauf-Messung wird getrennt berichtet.
-(d) Läuft 1× täglich im EIGENEN Ablauf (training.yml), nicht stündlich. Liest die Stundendateien der letzten TAGE Tage nacheinander (je Item nur
+(d) Läuft alle 4 Std. (03:41, 07:41, … 23:41 UTC; Entscheid Nutzer 05.12. 21:23) im EIGENEN Ablauf (training.yml), nicht stündlich.
+    Übernahme-Tor unverändert. Jeder Lauf ersetzt training.json (ohne Vorgänger); ob a zwischen zwei Läufen wechselt, zeigt der Bericht (ab 07.12.). Liest die Stundendateien der letzten TAGE Tage nacheinander (je Item nur
     kompakte Reihen), Fälle als feste Stichprobe (höchstens MAX_FAELLE; gleiche Daten -> gleiche Stichprobe). Ergebnis: Zweig "training" des privaten
     Daten-Repos, Datei training.json (eigener Zweig -> nie Schreib-Wettlauf mit dem stündlichen Job im Zweig "verlauf"). Nichts Rohes ins öffentliche
     Repo; Quellennennung bleibt; nur unser Markt. Der stündliche Gehirn-Lauf liest nur die gelernten Werte (gehirn.training_werte).

@@ -1,13 +1,15 @@
-# GEHIRN-VERLAUF1 (Plan D, angenommen Supervisor 05.12. 19:45): tägliches Training des Gehirns auf dem AHledger-Verlauf (zentral/training.py).
-# Eigener Ablauf, 1× täglich. Liest den Zweig "verlauf" (nur lesen) und schreibt NUR den Zweig "training" des PRIVATEN Daten-Repos (training.json)
+# GEHIRN-VERLAUF1 (Plan D, angenommen Supervisor 05.12. 19:45): Training des Gehirns auf dem AHledger-Verlauf (zentral/training.py),
+# alle 4 Std. (Entscheid Nutzer 05.12. 21:23).
+# Eigener Ablauf, alle 4 Std. Liest den Zweig "verlauf" (nur lesen) und schreibt NUR den Zweig "training" des PRIVATEN Daten-Repos (training.json)
 # -> nie gleichzeitig schreibend mit dem stündlichen Job. Kein Abruf bei AHledger. Vorlage – der Supervisor setzt sie nach ANGENOMMEN im Job-Repo ein.
 # Dauer gemessen 05.12. (35 Stände, lokal): 0,7 s lesen + 3,9 s rechnen; bei 720 Ständen (30 Tage) Verdacht ~3–6 Min. (Blob-Abrufe) – zu messen.
-# Kosten (GitHub Pro, 3'000 Min./Monat): ≤ 10 Min. × 30 = ≤ 300 Min./Monat.
-name: Gehirn-Training (täglich)
+# Kosten (GitHub Pro, 3'000 Min./Monat): 6 Läufe/Tag × 30 = 180 Läufe; heute ~10 s (= 1 Min. je Lauf) -> ~180 Min./Monat;
+# bei 30 Tagen Verlauf Verdacht 3–6 Min. je Lauf -> 540–1'080 Min./Monat (zu messen; sonst Takt prüfen).
+name: Gehirn-Training (alle 4 Std.)
 on:
   workflow_dispatch: {}
-  # schedule:                      # ERST NACH ANGENOMMEN einschalten; 03:41 UTC (nicht :00, nicht in der Nähe von :17 und :35)
-  #   - cron: "41 3 * * *"
+  # schedule:                      # wie im Job-Repo eingesetzt (Supervisor 21:23): Minute 41, alle 4 Std. ab 03 UTC (nicht :00, nicht nahe :17/:35)
+  #   - cron: "41 3,7,11,15,19,23 * * *"
 permissions:
   contents: read
 concurrency:
