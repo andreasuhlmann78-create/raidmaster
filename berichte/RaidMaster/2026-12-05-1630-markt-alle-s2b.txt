@@ -1,0 +1,14 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 16:30 (Selbst-Wecker)
+Thema: MARKT-ALLE S2b (Freigabe 16:40 nach AHS 0.65.578) – Uploader 2.3.41, Prüfzweig pruefung/uploader-2.3.41, Commit 9ebbc1c33e0a6609274ccef58941823ed3fda6e0,
+Zip md5 ee397a4c3e97551cf988fdfa82c302d0. Umgesetzt, zur Prüfung. Kein zentral/ geändert -> Pin unverändert.
+
+- daten.markt_kennungen(AHSentinel.lua): liest NUR die Werte von AHSentinelDB.markt = { ["<Name>-<Realm>"] = "<Kennung>" } (CRLF/LF), nie die Schlüssel.
+  Gültig nur, was wie eine Kennung aussieht: klein, 4–5 durch Punkte getrennte Teile aus a–z/0–9/"?", höchstens 80 Zeichen (forever.pvp.horde.eu, ausserhalb
+  Forever mit ".<realm>" am Ende). Alles andere wird still ignoriert. Ein anderes Feld "markt" tiefer in der Datei (z. B. in markets) passt nicht (Test).
+- Beim Liefern (_pack_all) werden die Kennungen aller gelieferten AHSentinel.lua dieses Rechners gesammelt; stand.json: stand[<Rechner>]["maerkte"] =
+  sortierte Liste (leer, wenn keine). Ein Fehler beim Lesen stoppt die Lieferung nie.
+- Tests test_markt_kennung.py 5 neu (Kennungen ohne Namen inkl. Era mit Realm und "?"; ungültige Werte ignoriert; ohne Tabelle; stand.json im Liefer-Nachbau
+  meldet ["forever.pvp.horde.eu", "forever.rp.alliance.eu"] und enthält den Charakter-Namen NICHT; ohne AHSentinel leere Liste). Alle 396 bestanden.
+- VERSION 2.3.41, LIESMICH/README_EN je 2 Zeilen, Zip neu (25 Einträge wie bisher).
+- Nächstes: S2c (Zentral holt die Vereinigung der gemeldeten Forever-Märkte je Markt, ≤ 1/Std./Markt mit ETag, leere Märkte aus /v1/markets höchstens 1×/Tag
+  ausgelassen; Ablage je Markt im Zweig ahledger + alte Dateien für pvp.horde.eu; Uploader-Reserve je Markt) auf eigenem Prüfzweig.
