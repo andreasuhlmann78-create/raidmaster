@@ -1,0 +1,38 @@
+AHSentinel 0.65.569 – AHS-DATEN-NUTZEN R4 (Abnahme Plan 05.12. 00:50): Angebotsdruck "Angebot steigt – mit dem Kauf warten?" + TOC-RETAIL1 (Retail 120107) – umgesetzt, zur Prüfung
+Zeit 06:12 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.568 (R1) aufgebaut. R7 vorgezogen übersprungen: Frage an den Supervisor
+(berichte 2026-12-05-0352-frage-r7-rendite.txt) – R7 wird gebaut, sobald entschieden.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (Param.lua, UI_MarketView.lua, Comfort.lua, Locales, CHANGELOG; SN-Dateien Sniper/UI_Sniper/Watcher/UI_Watcher/Seller unverändert)
+  - Param.lua P:Angebot(itemID): NUR eigene Scans (Verlauf, Feld Menge; ohne Sync-Einträge, unbestätigte, Einzelsuche/Nachprüfung, unbekannte
+    Menge). heute = neuester Eintrag (≤ 6 Std.); Ø7 = Mittel der Tages-Mittel der 7 Tage vor dem heutigen Tag (je Tag gleiches Gewicht);
+    mind. 3 Tage. Druck = heute > Ø7 × 1,2 (P.ANGEBOT_DRUCK, 30-Tage-Regel 4) UND heute − Ø7 ≥ 10 Stück (P.ANGEBOT_MIN – ANNAHME gegen Rauschen
+    bei kleinen Mengen, zu messen). Nichts gespeichert, kein AHledger.
+  - Markt-Details: in der Zeile "Menge" orange "Angebot +x % zu Ø 7 Tage – Preis fällt dann meist"; Breite gemessen: ganz -> "Angebot +x %" -> weg
+    (Alter eines AHledger-Werts hat Vorrang, Entscheid 19:45/19:47). Keine neue Zeile (Bereich 9 Zeilen).
+  - Heute tun: Kauf-Zeile (Flip) trägt warn; Zeilen-Tooltip zeigt orange "Angebot steigt: n Stück im AH, x % über dem Mittel der letzten 7 Tage
+    (m Stück) – der Preis fällt dann meist. Mit dem Kauf warten?". Rangfolge, Menge und Budget unverändert (nur Hinweis, Plan R4).
+  - Nur VOLLSTÄNDIGE Scans zählen (A:FullScanTimes: Scan-Protokoll nicht halb, mind. 80 % der Items): beim Bau belegt im Code, dass ein halber
+    normaler Scan (scan.partial) die Menge mit RecordPrice speichert – zu wenig gezählt, hätte "Druck" vorgetäuscht. Das Scan-Protokoll hält 50
+    Scans; bei mehr als 50 Scans in 7 Tagen fehlen die ältesten Tage (dann ggf. < 3 Tage -> kein Hinweis, vorsichtig).
+  - VERDACHT, ZU MESSEN: Vollscan zählt ohne führende 1-Stück-Lockangebote (VS:DigestC, höchstens 5 Stück), der normale vollständige Scan mit
+    (ProcessScan: Summe totalQuantity) – Unterschied höchstens 5 Stück, unter ANGEBOT_MIN 10.
+  - 3 Locale-Schlüssel in allen Sprachen.
+  - EINGESCHOBEN TOC-RETAIL1 (HOCH, Feldbeleg 7 Retail 05:23): ## Interface + 120107 (120105 bleibt). Nach dem FULL geändert – nur die Interface-Zeile;
+    belegt: weder Code noch Nachbau/Tests lesen sie (grep "Interface"/tocMeta), addon_check am Zip OK. Geprüft gegen die Feldbelege: Era 11509 ✓,
+    Anniversary 20506 ✓, Forever 16001 ✓, MoP 50504 ✓ (Feldbeleg 8, 5.5.4), Retail 120107 neu.
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s512_angebotsdruck (19): +50 % -> Druck (Tag mit 50+150 = 100); +15 % -> nein; halber Scan heute zählt nicht; Tag nur aus halbem Scan zählt nicht; 10 -> 15 (+50 %, nur 5 Stück) -> nein; 2 Tage -> nichts; Stand 7 Std.
+    -> nichts; Sync-Eintrag 9999 zählt nicht; Tages-Mittel (Ø7 150 statt 225 aus Einzelwerten); Markt-Details mit/ohne Hinweis; Heute tun
+    Flip-Zeile mit Hinweis (genauer Text), Zeilen-Tooltip im Markt-Reiter zeigt ihn, +15 % kein Hinweis; kein Lua-Fehler.
+    12 Sprachen PASS; Gegenprobe 0.65.568 FAIL (P:Angebot fehlt – Test bricht dort ab).
+  25 Szenarien Markt/Details/Heute tun/Layout/Locale/Param (deDE): 25 PASS. 8 Detail-/Layout-Szenarien in enUS/esES/ruRU/zhCN: 27 PASS,
+    5 FAIL – alle 5 gleich auf 0.65.568 (vorbestehend, nicht im FULL in diesen Sprachen): s452 (prüft absichtlich deutsche Texte, FULL nur deDE/enUS)
+    und s478 h) esES/ruRU "Hilfe-Fusszeile 252 > 210 px" = echter, vorbestehender Befund (AHledger-Nennung in der Hilfe zu breit) -> eigene
+    Version nach 0.65.569.
+  FULL geteilt (run_par.sh, PAR=2, allein): 771 bestanden, 1 fehlgeschlagen (Gesamt 2178 s): s272_testroutine_alles "auto:V T310" (Zeitprüfung "kein Frame über 8 ms",
+    wie FULL 551/561) – einzeln PASS 28/28 auf 0.65.569 und 0.65.568. SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+3. IM SPIEL: Item, das heute deutlich mehr im AH hat als sonst (eigene Scans an mind. 3 Tagen): Markt-Details orange "Angebot +x %".
+md5 Zip: 8417233a78b675b28e2833ddda3056d2
+NÄCHSTE (Vorrang Supervisor 05:35): 0.65.570 KENNUNG-FOREVER1 (gebaut), 0.65.571 ERA-REALM1, danach R7 (gebaut nach Antwort 04:45), Hilfe-Fusszeile, VS-RUCKEL2, Prüfstein. R4 war vor dem Vorrang schon fertig geprüft und bringt TOC-RETAIL1 sofort mit.
