@@ -1,3 +1,11 @@
+>>> FELDBELEG 13 zu AHS-MA-ABBRUCH1 Nebenfrage "0 unterboten" (Supervisor 05.12. 18:00; zwei Nutzer-Bilder 17:51, 0.65.578, Verkaufen › Meine Auktionen nach
+  "Aktualisieren" und "Unterbietung prüfen" – Bilder bleiben privat, Spielernamen):
+  Kopf "2 aktiv · 0 unterboten". Zeilen: Kleiner leuchtender Splitter 7 × 38s98, Günstigstes 38s96, Status "liegen lassen"; Seelenstaub 80 × 5s82, Günstigstes
+  5s78, Status "liegen lassen". -> Beide Auktionen sind unterboten (2c bzw. 4c), gezählt wird 0. Entweder gibt es eine Toleranz (z. B. Unterschied kleiner als
+  Einstellgebühr/Abbruchverlust lohnt nicht) – dann muss das sichtbar sein ("knapp unterboten – lohnt nicht"), oder "unterboten" zählt falsch. Bitte mit Datei:Zeile
+  belegen und Anzeige klären (Spalte Status/Tooltip mit Grund). Splitter-Preis 38s96 im AH passt zu DE-MATPREIS1 (Preis springt 14s48 -> 38s96 -> 75s in 1 Std.).
+  Tooltips der Knöpfe "Aktualisieren" / "Unterbietung prüfen" klar ✓.
+
 >>> FREIGABE NUTZER 05.12. 18:00 (SN-SCHUTZ): (1) Seller.lua für AHS-MA-ABBRUCH1 (b): nach erfolgreichem Abbruch Zeile sofort weg + "Wird abgebrochen" weg, nach
   Fehlschlag Liste neu laden statt roter Meldung, X gesperrt solange ein Abbruch offen ist – NUR das, keine Preis-/Verkaufslogik. (2) Buy.lua für AHS-EK-FLACKERN1 B:
   stabile Reihenfolge während der Suche (Zeilen behalten ihren Platz, Live-Werte ersetzen nur Werte, neue Zeilen ans Ende, am Ende einmal neu sortiert) – NUR das,
