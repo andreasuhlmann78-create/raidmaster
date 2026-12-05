@@ -959,3 +959,4 @@ github.com/DeepCapt/ahledger-sync: Quelle des AHledger-Addons und der Sync-App (
 selbst bauen erlaubt, NICHT weiterverwenden oder übernehmen -> kein Code von dort in GoldSentinel-Addons. Belegt (README): Addon liest das AH nur über die
 Blizzard-API, speichert Scans in SavedVariables; Sync lädt neue Scans (Item, Menge, Preise, Markt, Zeit – keine Namen) mit HMAC-signiertem Upload-Schlüssel
 hoch und holt alle 30 Min. die Preistabellen. Upload-Schlüssel ≠ API-Schlüssel (ahlk_, für range 30d); wie man den API-Schlüssel bekommt, steht dort nicht.
+Ausführlich: shared/wissen/ahledger-quellcode.md.

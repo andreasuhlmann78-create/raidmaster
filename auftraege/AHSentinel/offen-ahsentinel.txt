@@ -24,6 +24,18 @@ HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, nur Zweitquelle classic
   (5530 = gebunden, "ruht · gebunden", AHS-BP1): auf Lesen aus dem Tooltip/Client umstellen bzw. prüfen. Test-Vorschlag: Blendungspulver ohne "Wird beim Aufheben
   gebunden" -> nicht "ruht · gebunden"; ein Gift mit BoP weiter schon. Im Spiel beide getrennt ansehen.
 
+>>> BEFUND AHS-SCAN-SPAET1 (Supervisor 05.12. 22:25; Ursache im Code belegt, Wirkung im Spiel Verdacht, zu messen) <<<
+  Vollscan.lua Z. 162–169: nach VS.TIMEOUT 90 s gilt der Scan als "keine Antwort", VS.running = nil; kommt REPLICATE_ITEM_LIST_UPDATE danach (z. B. bei 120 s),
+  verwirft der Ereignis-Code die Liste (Z. 898 "if not run … return"). Die 15-Min.-Erlaubnis des Servers ist dann schon verbraucht; der neue Versuch nach
+  MIN_GAP_FAIL 5 Min. (SCAN-LEER1, meine Freigabe 17:55) läuft vermutlich in die Drossel -> wieder "keine Antwort". So kann aus EINER langsamen Antwort eine
+  Kette leerer Versuche werden. Beleg von aussen: der AHledger-Quellcode (shared/wissen/ahledger-quellcode.md, Abschnitt 1) beschreibt genau diesen Fehler
+  bei sich (45-s-Grenze warf Listen weg, die nach 46 s kamen) und wartet seither ohne feste Grenze.
+  SOLL: (a) nach 90 s nicht aufgeben – nur Statuszeile "Server antwortet langsam – wartet weiter"; späte Liste wird normal eingelesen; (b) Ende des Wartens
+  durch AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED (Watcher/Sniper registrieren es schon, Vollscan nicht), durch Schliessen des AH oder spätestens nach 300 s;
+  (c) erst dann "ohne Ergebnis" mit lastScanTime zurück; nächster Versuch nach VERWORFEN 15 Min. (Server-Drossel), nach Zeitgrenze/AH zu wie bisher 5 Min.;
+  (d) M1c misst die echte Wartezeit (nicht mehr bei 90 gekappt) – damit belegen wir, wie lange Forever wirklich braucht. Tests mit Gegenprobe (späte Antwort
+  bei 120 s wird eingelesen; THROTTLED_MESSAGE_DROPPED beendet; 0.65.581 FAIL). Vollscan.lua ist keine SN-Datei.
+
 >>> AHS-WANN-VERKAUFEN1 + AHS-VERKAUFSDAUER1 (Entscheid Nutzer 05.12. 21:36 "Mach 1+3"; Supervisor 21:45) – PLAN ZUERST, dann bauen <<<
   Nutzen (1 Satz): Der Spieler sieht beim Einstellen, ob Warten mehr bringt und wie lange es bis zum Verkauf voraussichtlich dauert.
   (1) WANN VERKAUFEN: beim Einstellen und in Meine Auktionen ein Hinweis, NUR wenn das Gehirn eine Preisänderung +24 Std. mit belegter Sicherheit liefert
