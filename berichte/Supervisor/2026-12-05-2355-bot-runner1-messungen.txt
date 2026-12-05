@@ -1,0 +1,42 @@
+BERICHT Homezugriff -> Discord-Sitzung / Supervisor: BOT-RUNNER1 Messungen M1, M1b (gekürzt), M2, M4, M5 – gemessen, zur Prüfung
+Übergabe der Discord-Sitzung 05.12.2026 23:43. Ausgeführt vom Nutzer selbst per ssh (PowerShell auf dem PC, Schlüssel am Standardort),
+Befehle von dieser Sitzung vorgegeben; Werte hier von den 2 Bildschirmfotos des Nutzers (23:54) abgeschrieben. NUR GELESEN: nichts installiert,
+geändert oder neu gestartet; geheime Dateien nur mit stat (Rechte), nie geöffnet. Keine Server-Adresse und kein Hostname in diesem Bericht.
+Abweichung vom Plan: M1b nur 1 Minute (vmstat 5 12) statt 1 Stunde – Wunsch des Nutzers 23:50 ("kein Stunde warten").
+
+M1  System (Sa 05.12.2026 22:53:03 UTC = 23:53:03 Zürich)
+    nproc ............ 1   (Ausgabezeile durch das Einfügen mit dem Befehlstext vermischt; Infomaniak-Seite: "1 CPU, 2 GB RAM, 20 GB" – stimmt überein)
+    free -m .......... total 1966 · used 881 · free 82 · shared 4 · buff/cache 1191 · available 1085 (MB); Swap 0 / 0 / 0 (keine Auslagerung eingerichtet)
+    df -h / /opt /tmp  alle drei auf demselben Dateisystem: Size 19G · Used 15G · Avail 3.5G · Use 82 %
+                       (Anmelde-Hinweis Ubuntu 22:52:57 UTC: "Usage of /: 81.1% of 18.33GB", "Memory usage: 39%", Processes 100)
+    uptime ........... up 8 days, 3:12 · 1 user · load average 0.07, 0.02, 0.00
+    systemctl raidmaster  MemoryCurrent=1493110784 (= 1423,9 MiB; zählt im cgroup auch Seiten-Cache mit) · CPUUsageNSec=1761229622000 (= 1761,2 s CPU)
+                       Verdacht, zu messen: CPU-Anteil über die Laufzeit des Dienstes – Startzeit des Dienstes nicht gemessen
+                       (systemctl show raidmaster -p ActiveEnterTimestamp); NICHT mit der Uptime (8 T 3:12) verrechnen.
+    VERSION .......... 1.5.204
+    Ubuntu 24.04.4 LTS, Kernel 6.8.0-151-generic. Anmelde-Hinweis: 75 Updates verfügbar, davon 1 Sicherheits-Update; 3 weitere Sicherheits-Updates nur mit ESM.
+
+M4  Rechte (zwischen 22:53:03 und 22:53:04 UTC)
+    drwxr-xr-x 13 raidmaster raidmaster 4096 Dec  4 19:37 /opt/raidmaster
+    drwxr-xr-x  3 raidmaster raidmaster 4096 Dec  5 22:51 /opt/raidmaster/data
+    -rw-------  raidmaster:raidmaster /opt/raidmaster/config.json        -> nur Besitzer, OK
+    token.txt: "stat: cannot statx '/opt/raidmaster/token.txt': No such file or directory" -> Datei existiert nicht
+    -rw-r--r--  raidmaster:raidmaster /opt/raidmaster/daten_config.json  -> BEFUND: für "andere" LESBAR (letzte drei Zeichen r--)
+
+M5  Platz für Sicherung (h) (zwischen 22:53:03 und 22:53:04 UTC)
+    du -sh: /opt/raidmaster 13G · /home 40K
+    df -h /: 19G gesamt · 15G belegt · 3.5G frei · 82 %
+    Hinweis: /opt/raidmaster belegt 13 der 15 GB. Ob 7 tägliche git-bundles von 3 Repos in 3,5 GB passen, hängt von der Bundle-Grösse ab
+    (nicht gemessen) – rechnet die Discord-Sitzung nach.
+
+M2  AHledger, genau 1 Abruf (22:53:04 UTC)
+    curl -A "GoldSentinel-Bot" .../v1/markets -> 200 · 5043 Bytes · 0,050773 s   (nicht gesperrt)
+
+M1b Last, GEKÜRZT: vmstat 5 12 ab 22:53:05 UTC (12 Zeilen; Zeile 1 = Mittel seit Start, dann 11 Abschnitte à 5 s = 55 s)
+    Zeile 1 (seit Start): r 1 b 0 · free 121700 · buff 39996 · cache 1171928 · bi 605 bo 864 · in 863 cs 7 · us 1 sy 1 id 98 wa 1 st 0
+    11 Abschnitte, CPU (%): us 0,0,0,0,0,0,0,0,0,0,0 · sy 0,0,0,0,1,0,0,0,0,0,0 · id 99,100,100,100,93,100,100,100,100,99,100
+                             wa 0,0,0,0,6,0,0,0,0,0,0 · st alle 0
+      Mittel: us 0 · sy 0,09 (1/11) · id 99,18 (1091/11) · wa 0,55 (6/11)    Spitze: us 0 · sy 1 · id min 93 · wa max 6 (ein Abschnitt, bi 647)
+    Speicher (KiB): free 121700 in allen 11 (Minimum 121700) · buff 39996 -> 40004 (Minimum 39996) · cache 1171932 (Minimum 1171932) · swpd 0, si/so 0
+    in 755–1088 · cs 608–777 je Sekunde; r 0 und b 0 in allen 11 Abschnitten.
+    Achtung: 55 s um Mitternacht sind KEINE Stunden-Last; für Grenze (d) ggf. die 1-Std.-Messung nachholen (setsid nohup vmstat 60 60 …).
