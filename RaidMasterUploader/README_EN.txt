@@ -32,6 +32,7 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    From 2.3.42 the uploader also puts the prices of these other markets (if available) into AHSentinel_Fremd/Maerkte.lua –
    after the first time, restart WoW once so the game loads the new file.
    From 2.3.43 the uploader also retries creating files in the data repo on short GitHub outages (500/502/503/504).
+   From 2.3.44 it also retries reading from the data repo (branch, commit, tree, file).
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

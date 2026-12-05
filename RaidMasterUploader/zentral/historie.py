@@ -10,6 +10,10 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
   * Jeder Lauf holt zuerst die offenen Top ERSTLAUF (300) nach Tagesumsatz (Pause ERST_PAUSE, 3 s) und danach IM SELBEN Lauf höchstens
     REST_JE_LAUF (200) weitere Items (Pause REST_PAUSE, 6 s, ≤ 10/Min.); 1 Lauf je Stunde (Auslöser: historie.yml). (Befund AHL-HIST1-TOP 05.12. 21:58:
     vorher endete ein Lauf nach den Top-Items – neu in die Top gerutschte Items erzeugten Mini-Läufe.)
+  * AHL-HIST1-SCHNELL (Entscheid Nutzer 05.12. 23:42): Rest-Pause 2,5 s, bis 400 Rest-Items (die Zeitgrenze begrenzt auf ~380). Nach 429/503 bleibt
+    die Sperre "nicht_vor" UND die Pausen aller folgenden Läufe verdoppeln sich (index "pause_faktor"), je höchstens PAUSE_MAX (6 s).
+  * Mit Schlüssel (30d) gilt jedes Item ohne 30d als offen – noch nie geholte Items bekommen also direkt 30d (nicht erst 7d).
+  * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
 Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
   * Reihenfolge: Tagesumsatz absteigend (median × absatzTag der aktuellen Tabelle, Zweig "ahledger"); "offen" = für die JETZIGE range noch nicht
@@ -45,7 +49,8 @@ ZWEIG = "historie"
 INDEX = "index.json"
 BLOCK = 1000
 ERSTLAUF, ERST_PAUSE = 300, 3.0
-REST_JE_LAUF, REST_PAUSE = 200, 6.0
+REST_JE_LAUF, REST_PAUSE = 400, 2.5    # AHL-HIST1-SCHNELL (Entscheid Nutzer 05.12. 23:42): vorher 200 / 6 s; ~3,4 s je Item mit Antwort ≈ 18/Min.
+PAUSE_MAX = 6.0                    # nach 429/503: Pausen der folgenden Läufe ×2 (index "pause_faktor"), höchstens bis 6 s
 MAX_DAUER = 22 * 60                # Sekunden; Workflow-Grenze 25 Min.
 MAX_ANTWORT = 2 * 1024 * 1024
 SICHERN_ALLE = 100
@@ -156,13 +161,17 @@ class Historie:
         # (Pause REST_PAUSE) bis REST_JE_LAUF Rest-Items / Zeitgrenze – sonst erzeugen neu in die Top gerutschte Items Mini-Läufe.
         top_offen = [i for i in alle[:ERSTLAUF] if ist_offen(i)]
         rest_offen = [i for i in alle[ERSTLAUF:] if ist_offen(i)]
-        wahl = [(i, ERST_PAUSE) for i in top_offen] + [(i, REST_PAUSE) for i in rest_offen[:REST_JE_LAUF]]
+        faktor = max(1.0, float(index.get("pause_faktor") or 1))
+        erst_p, rest_p = min(ERST_PAUSE * faktor, PAUSE_MAX), min(REST_PAUSE * faktor, PAUSE_MAX)
+        wahl = [(i, erst_p) for i in top_offen] + [(i, rest_p) for i in rest_offen[:REST_JE_LAUF]]
         art = f"Top {ERSTLAUF}: {len(top_offen)} offen, Rest bis {REST_JE_LAUF}"
         bloecke: dict[str, dict] = {}
         abrufe = ok = 0
         erfolg = False
         ohne_erfolg_404 = fehler_folge = 0
         grund = "Grenze je Lauf"
+        zeiten: list[float] = []                                           # Antwortzeiten (Messung AHL-HIST1-SCHNELL)
+        status_zahl = {429: 0, 403: 0, 503: 0}
 
         def fehler(text):
             nonlocal fehler_folge
@@ -170,71 +179,87 @@ class Historie:
             self.log(f"Historie: Item {iid}: {text}.")
             return fehler_folge >= 3
 
-        for iid, pause in wahl:
-            if self.clock() - t0 + (pause if abrufe else 0) >= MAX_DAUER:      # kein Abruf beginnt an oder nach der Zeitgrenze
-                grund = "Zeitgrenze"
-                break
-            if abrufe:
-                self.sleep(pause)
-            t = self.clock()
-            abrufe += 1
-            try:
-                st, h, body = self.get(API.format(markt=fremd.MARKT, iid=iid, range=r), self._kopf())
-            except Exception as e:  # noqa: BLE001
-                if fehler(f"kein Netz ({fremd.net_reason(e)})"):
-                    grund = "3 Fehler hintereinander"
+        try:
+            for iid, pause in wahl:
+                if self.clock() - t0 + (pause if abrufe else 0) >= MAX_DAUER:      # kein Abruf beginnt an oder nach der Zeitgrenze
+                    grund = "Zeitgrenze"
                     break
-                continue
-            if st in (429, 503):
-                warte = max(3600, fremd.retry_after(h, t))
-                index["nicht_vor"] = int(t + warte)
-                grund = f"HTTP {st}, Pause {warte // 60} Min."
-                break
-            if st == 403:
-                grund = f"HTTP 403 – range {r} nicht erlaubt ({'Schlüssel prüfen' if self._key else 'ohne Schlüssel'}), nichts gemerkt"
-                break
-            if st == 404:
-                if erfolg:
-                    items.setdefault(str(iid), {})[r] = [404, int(t), 0]
-                else:
-                    ohne_erfolg_404 += 1
-                    if ohne_erfolg_404 >= FALSCHER_PFAD:
-                        grund = f"{FALSCHER_PFAD}× 404 ohne einen Erfolg – Abruf-Pfad prüfen (Verdacht), nichts gesperrt"
+                if abrufe:
+                    self.sleep(pause)
+                t = self.clock()
+                abrufe += 1
+                try:
+                    st, h, body = self.get(API.format(markt=fremd.MARKT, iid=iid, range=r), self._kopf())
+                    zeiten.append(self.clock() - t)
+                    if st in status_zahl:
+                        status_zahl[st] += 1
+                except Exception as e:  # noqa: BLE001
+                    if fehler(f"kein Netz ({fremd.net_reason(e)})"):
+                        grund = "3 Fehler hintereinander"
                         break
-                continue
-            if st != 200 or not body or len(body) > MAX_ANTWORT:
-                if fehler(f"HTTP {st}" if st != 200 else "Antwort leer oder zu gross"):
-                    grund = "3 Fehler hintereinander"
+                    continue
+                if st in (429, 503):
+                    warte = max(3600, fremd.retry_after(h, t))
+                    index["nicht_vor"] = int(t + warte)
+                    if min(ERST_PAUSE, REST_PAUSE) * faktor < PAUSE_MAX:              # folgende Läufe langsamer (nie schneller nach 429)
+                        index["pause_faktor"] = faktor * 2
+                    grund = f"HTTP {st}, Pause {warte // 60} Min."
                     break
-                continue
-            try:
-                obj = json.loads(body.decode("utf-8"))
-            except (ValueError, UnicodeDecodeError):
-                if fehler("kein JSON"):
-                    grund = "3 Fehler hintereinander"
+                if st == 403:
+                    grund = f"HTTP 403 – range {r} nicht erlaubt ({'Schlüssel prüfen' if self._key else 'ohne Schlüssel'}), nichts gemerkt"
                     break
-                continue
-            fehler_folge = 0
-            erfolg = True
-            if not index.get("schema"):
-                index["schema"] = schluessel(obj)
-                self.log("Historie: Aufbau der Antwort (nur Schlüssel): " + ", ".join(index["schema"]) + ".")
-            p = block_pfad(iid)
-            if p not in bloecke:
-                bloecke[p] = {}
-                if files.get(p):
-                    try:
-                        bloecke[p] = json.loads(gzip.decompress(self.api.blob_text(files[p])).decode("utf-8"))
-                    except (ValueError, OSError):
-                        self.log(f"Historie: {p} unlesbar – Block neu begonnen.")
-            eintrag = _je_range(bloecke[p][str(iid)], RANGE_MIT) if str(iid) in bloecke[p] else {}
-            eintrag[r] = obj
-            bloecke[p][str(iid)] = eintrag
-            items.setdefault(str(iid), {})[r] = [200, int(t), len(body)]
-            ok += 1
-            if ok % SICHERN_ALLE == 0:
-                head, files = self._sichern(head, files, index, bloecke)
-                bloecke = {}
+                if st == 404:
+                    if erfolg:
+                        items.setdefault(str(iid), {})[r] = [404, int(t), 0]
+                    else:
+                        ohne_erfolg_404 += 1
+                        if ohne_erfolg_404 >= FALSCHER_PFAD:
+                            grund = f"{FALSCHER_PFAD}× 404 ohne einen Erfolg – Abruf-Pfad prüfen (Verdacht), nichts gesperrt"
+                            break
+                    continue
+                if st != 200 or not body or len(body) > MAX_ANTWORT:
+                    if fehler(f"HTTP {st}" if st != 200 else "Antwort leer oder zu gross"):
+                        grund = "3 Fehler hintereinander"
+                        break
+                    continue
+                try:
+                    obj = json.loads(body.decode("utf-8"))
+                except (ValueError, UnicodeDecodeError):
+                    if fehler("kein JSON"):
+                        grund = "3 Fehler hintereinander"
+                        break
+                    continue
+                fehler_folge = 0
+                erfolg = True
+                if not index.get("schema"):
+                    index["schema"] = schluessel(obj)
+                    self.log("Historie: Aufbau der Antwort (nur Schlüssel): " + ", ".join(index["schema"]) + ".")
+                p = block_pfad(iid)
+                if p not in bloecke:
+                    block = {}
+                    if files.get(p):
+                        roh = self.api.blob_text(files[p])        # GitHub-Fehler hier -> Abbruch OHNE leeren Block (sonst ginge der Block verloren)
+                        try:
+                            block = json.loads(gzip.decompress(roh).decode("utf-8"))
+                        except (ValueError, OSError):
+                            self.log(f"Historie: {p} unlesbar – Block neu begonnen.")
+                    bloecke[p] = block
+                eintrag = _je_range(bloecke[p][str(iid)], RANGE_MIT) if str(iid) in bloecke[p] else {}
+                eintrag[r] = obj
+                bloecke[p][str(iid)] = eintrag
+                items.setdefault(str(iid), {})[r] = [200, int(t), len(body)]
+                ok += 1
+                if ok % SICHERN_ALLE == 0:
+                    head, files = self._sichern(head, files, index, bloecke)
+                    bloecke = {}
+        except Exception as e:  # noqa: BLE001 – AHL-HIST1-502b: Geholtes nicht verlieren, dann den Fehler weitergeben
+            if abrufe:
+                try:
+                    self._sichern(head, files, index, bloecke)
+                    self.log(f"Historie: Lauf bricht ab ({type(e).__name__}) – {sum(len(b) for b in bloecke.values())} geholte Item(s) vorher gesichert.")
+                except Exception as e2:  # noqa: BLE001
+                    self.log(f"Historie: Sichern vor dem Abbruch scheiterte ({type(e2).__name__}: {str(e2)[:200]}).")
+            raise
         index["laeufe"] = int(index.get("laeufe") or 0) + 1
         rest = len([i for i in alle if ist_offen(i)])
         if rest == 0:
@@ -243,8 +268,10 @@ class Historie:
             self._sichern(head, files, index, bloecke)
         mit = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 200)
         ohne = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 404)
-        self.log(f"Historie ({art}, range {r}, Pausen {ERST_PAUSE:.0f}/{REST_PAUSE:.0f} s): {abrufe} Abrufe ({ok} mit Geschichte), Ende: "
-                 f"{grund if rest else 'alle geholt'}; gesamt {mit} mit Geschichte, {ohne} ohne, noch offen {rest}; Dauer {self.clock() - t0:.0f} s.")
+        med = sorted(zeiten)[len(zeiten) // 2] if zeiten else 0.0
+        self.log(f"Historie ({art}, range {r}, Pausen {erst_p:g}/{rest_p:g} s): {abrufe} Abrufe ({ok} mit Geschichte), Ende: "
+                 f"{grund if rest else 'alle geholt'}; gesamt {mit} mit Geschichte, {ohne} ohne, noch offen {rest}; Dauer {self.clock() - t0:.0f} s; "
+                 f"Antwortzeit Median {med:.2f} s; 429: {status_zahl[429]}, 503: {status_zahl[503]}, 403: {status_zahl[403]}.")
         return "fertig" if rest == 0 else ("gebremst" if index.get("nicht_vor", 0) > t0 else "weiter")
 
 
