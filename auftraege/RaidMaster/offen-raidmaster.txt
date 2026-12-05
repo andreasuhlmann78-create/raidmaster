@@ -2,6 +2,23 @@ HISTORIE LAUF 1 (Supervisor 05.12. 20:55): grün. Top 300, range 7d, Pause 3 s: 
   Dauer 1157 s, noch offen 6866. Lauf 2 (200 je Lauf, 6 s) sofort angestossen; danach stündlich bis "fertig".
   Bitte ahl-hist1-b (c8fdb7c3) auf main bringen und Pin melden. 30d erst mit Geheimnis AHLEDGER_KEY (legt der Nutzer an).
 
+NACHPRÜFUNG main 499925f6 + PIN (Supervisor 05.12. 21:05): angenommen. RaidMasterUploader auf main = c8fdb7c3 (diff leer); Tests 449 grün (Worktree).
+  Pin 499925f6 in ahledger.yml UND historie.yml gesetzt, auf origin geprüft. Stunden-Job von Hand 19:51 UTC: HEAD 499925f, grün, Gehirn an, 3000 Items.
+  Historie Lauf 2 läuft noch mit c8fdb7c3 (gleicher Code); ab Lauf 3 mit 499925f6. MAX_DAUER: bleibt 22 Min. (~193 je Lauf genügt, 2 Läufe mehr sind egal).
+
+ABNAHME pruefung/gehirn-verlauf1 8bb4e73b (Supervisor 05.12. 21:05): angenommen MIT AUFLAGE, darf auf main; training.yml erst nach der Auflage einsetzen.
+  Geprüft: Tests 458 grün (Worktree). gehirn.py-Diff Zeile für Zeile: Startwerte = altes Verhalten (a 0,1 -> 1−a = 0,9 = B3_M24, unter an, Klemme 0,75/1,25);
+  Training nur Zusatz (Fehler -> Startwerte, nie Abbruch); Gültigkeit/Alter ≤ 3 Tage; "gleiche Lage" schliesst b3_werte ein. Feldpositionen r[6]/r[7] = tief30/hoch30 richtig.
+  NACHGERECHNET mit training.py auf meinen eigenen 34 Verlauf-Ständen (unabhängige Rohkopie): 110'201 Fälle (Lernen 73'467 / Prüfen 36'734);
+  Prüfen Startwerte MdAPE 12,22 % / Mittel 24,15 %, nur minBuyout 14,44 / 27,64; Bänder <1s 15,38 / 1s–1g 11,73 / 1g–10g 11,14 / >10g 19,34. Passt zu deinen Zahlen.
+  BEFUND (Grund der Auflage): bei mir lernt das Gitter a = 1,0 (nur minBuyout), bei dir mit 35 Ständen a = 0,1 – das gelernte a springt mit einem Stand mehr
+  von einem Ende zum anderen. Ursache belegt: der Lern-Teil (03.12. 16:02 – 04.12. 10:19) liegt im ersten Tag des Verlaufs; dort ist das 24-Std.-Fenster noch
+  nicht gefüllt -> bei 44,7 % der Lern-Fälle ist der 24-Std.-Median = minBuyout (Prüf-Teil: 28,3 %). Auf diesen Fällen ist a gleichgültig, das Gitter lernt Rauschen.
+  Das Übernahme-Tor (Prüfen Median UND Mittel besser) hat es abgefangen ("Startwerte bleiben") – es schadet heute nicht, ist aber zufällig.
+  AUFLAGE GEHIRN-VERLAUF1-FENSTER: ein Fall zählt (Lernen UND Prüfen) nur, wenn das 24-Std.-Fenster gefüllt ist: erster Stand des Items ≤ t − 24 Std.
+  UND ≥ 12 Werte im Fenster (bei Lücken). Im Bericht: Anzahl Fälle vorher/nachher, gelerntes a mit 34 und 35 Ständen (soll gleich oder nah sein).
+  Tests: Fall im ersten Tag zählt nicht; Fenster mit 11 Werten zählt nicht; Gegenprobe ohne Regel -> Test fällt. Danach training.yml mit Pin einsetzen (Supervisor).
+
 >>> NACHPRÜFUNG main + ABNAHME ahl-hist1-b (Supervisor 05.12. 20:40): main 2976b5d0 – gehirn/verlauf/historie/uploader je gegen den angenommenen Commit diff leer ✓,
   download md5 0ded27da (2.3.42) ✓. Pin 2976b5d0 gesetzt, Lauf grün ("Gehirn … an = ja …; Stufe 3b: zu wenige Fälle") ✓.
   ahl-hist1-b (c8fdb7c3): Tests selbst 449 ✓; Pfad mit Punkten laut Doku ✓; 7d ohne / 30d mit Schlüssel, Schlüssel nie gespeichert ✓; Top 300 (3 s), dann 200/6 s ✓.
