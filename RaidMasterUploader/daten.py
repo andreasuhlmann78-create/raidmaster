@@ -402,6 +402,24 @@ def github_detail(raw: bytes, token: str = "") -> str:
     return re.sub(r"\s+", " ", text).strip()[:200]
 
 
+# MARKT-ALLE S2b (2.3.41): Markt-Kennungen der Charaktere aus AHSentinel.lua (AHSentinelDB.markt = { ["<Name>-<Realm>"] = "<Kennung>" }, AHS 0.65.578).
+# Nur die WERTE (Kennungen) werden gelesen und gemeldet – nie die Schlüssel (Charakter-Namen).
+_MARKT_BLOCK = re.compile(r'\n\["markt"\] = \{\n((?:\[[^\n]*\] = "[^"\n]*",?\n)*)\}')
+_MARKT_WERT = re.compile(r'\] = "([^"\n]*)",?\n')
+KENNUNG = re.compile(r"^[a-z0-9?]+(\.[a-z0-9?]+){3,4}$")
+
+
+def markt_kennungen(data: bytes) -> set[str]:
+    """Kennungen aus einer AHSentinel.lua (CRLF oder LF). Nur Werte, die wie eine Kennung aussehen (klein, Punkte, 4–5 Teile); sonst nichts."""
+    text = data.replace(b"\r\n", b"\n").decode("utf-8", "replace")
+    out: set[str] = set()
+    for m in _MARKT_BLOCK.finditer(text):
+        for k in _MARKT_WERT.findall(m.group(1)):
+            if len(k) <= 80 and KENNUNG.match(k):
+                out.add(k)
+    return out
+
+
 class GitHubAPI:
     """Nur die paar Aufrufe, die die Lieferung braucht. Der Token steht nie in einer Meldung."""
 
@@ -901,6 +919,7 @@ class Daten:
                 files[rel]["bytes_ungepackt"] = int(raw.get(rel, 0))
         tage = sorted({p.split("/")[1] for p in entries if p.startswith("tage/") and len(p.split("/")) == 6})
         stand[me] = {"zeit": int(now), "dateien": files,
+                     "maerkte": sorted(getattr(self, "_maerkte", set())),        # MARKT-ALLE S2b: nur Kennungen, nie Namen
                      "grundregeln": list(self.d.get("grundregeln") or []),      # TU5: Verletzungen (ohne Namen)
                      "uploader": self.version or "unbekannt",                   # UP-DS2 (1)
                      "neueste": self._latest or self.version or "",        # UP-ALT: neueste veröffentlichte beim Liefern (Info)
@@ -929,10 +948,16 @@ class Daten:
         """UP-TAGE (2.3.19, Entscheid des Nutzers 24.11. 06:26): JEDE eigene Datei gepackt liefern (<Datei>.lua.gz, gzip
         Stufe 9, mtime=0 -> gleiche Datei = gleicher Prüfwert, kein Commit ohne Änderung). Gepackt über MAX_FILE -> übersprungen."""
         self._raw_sizes = {}
+        self._maerkte = set()                          # MARKT-ALLE S2b: Kennungen aus allen gelieferten AHSentinel.lua
         self.d.pop("gz", None)                         # Merkliste von 2.3.18 (nur zu grosse gepackt) nicht mehr nötig
         out = {}
         for rel in sorted(cur):
             data = cur[rel][0]
+            if rel.endswith("/AHSentinel.lua") or rel == "AHSentinel.lua":
+                try:
+                    self._maerkte |= markt_kennungen(data)
+                except Exception:  # noqa: BLE001 – Kennungen sind Zusatz, nie ein Grund, nicht zu liefern
+                    pass
             packed = gzip.compress(data, compresslevel=9, mtime=0)
             if len(packed) > MAX_FILE:
                 self._too_big.add(rel + ".gz")              # vorige Fassung im Repo bleibt stehen

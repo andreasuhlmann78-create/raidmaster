@@ -27,6 +27,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    (checked at most once per hour, validated first: market, format, 24 h validity). Restart WoW once after the first time (new file in .toc).
    From 2.3.40 a newly installed game version (e.g. MoP Classic) next to the known ones is found every 5 minutes without a restart and
    its SavedVariables are delivered too – RaidMaster.lua is not required there.
+   From 2.3.41 the uploader reports in the data repo which markets your characters play on (only the market key from AHSentinel,
+   e.g. forever.pvp.horde.eu – never names), so the central fetch can later get prices for exactly these markets.
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 
