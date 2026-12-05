@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-05T14:33:05Z",
+ "ausgewertet": "2026-12-05T16:35:51Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -243,7 +243,7 @@
      "art": "spiel",
      "wo": "Lua",
      "msg": "Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel')",
-     "anzahl": 554,
+     "anzahl": 482,
      "versionen": [
       "2.5.31"
      ],
@@ -381,7 +381,7 @@
    "art": "spiel",
    "wo": "Lua",
    "msg": "Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel')",
-   "anzahl": 554,
+   "anzahl": 482,
    "versionen": [
     "2.5.31"
    ],
