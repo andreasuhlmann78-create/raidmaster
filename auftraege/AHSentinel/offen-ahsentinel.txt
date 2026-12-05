@@ -1,3 +1,17 @@
+>>> BEFUND AHS-DE-MATPREIS1 (HOCH, Gold-Sicherheit – Supervisor 05.12. 17:25, Feldbeleg 12: Bilder 17:02 und 17:18, 0.65.578, Grüne Eisenarmschienen):
+  Rechnung je Entzauberung 17:02: Seelenstaub 5s11, Geringe Mystikeressenz 9s24, Kleiner leuchtender Splitter 14s48 -> Gewinn +3s15 (bzw. +3s06).
+  Dieselbe Rechnung 17:18: Seelenstaub 6s05 (+18 %), Essenz 9s21, SPLITTER 75s (×5,2 in 16 Min.) -> Gewinn +7s75. Hinweis im Tooltip: "Splitter-Preis seit dem Scan
+  vom 05.12. 16:32 gestiegen". Rechnung selbst stimmt (2,815 × 6s05 = 17s03; 0,25676 × 9s21 = 2s36; 0,045 × 75s = 3s38; Summe 22s77; Gebühr 1s14; Wert 21s64;
+  − 13s89 = +7s75 ✓). VERDACHT, ZU MESSEN: Materialpreis = aktuell günstigstes Angebot; in einem dünnen Markt (Splitter nach Aufkauf nur noch ein Angebot zu 75s)
+  springt er hoch und bläht den Entzauber-Gewinn auf. Erreicht das die Sniper-Entzauberziele/Kaufgrenzen (Sn.UpdateDETargets, D:WorthLimit, "Kaufen bis")?
+  SOLL (Vorschlag, mit Beleg prüfen): Materialpreis für Gewinn/Kaufgrenze robust = min(aktuelles Angebot, eigener Marktwert 14 Tage) bzw. Ausreisser-Filter wie
+  GetMarketValue (Mondpreis/Lock); ein Sprung > ×2 gegen den Marktwert zählt nie nach oben. Test mit Gegenprobe: Splitter-Angebot 75s bei Marktwert ~14s ->
+  Kaufgrenze/Gewinn unverändert. Falls die Ursache im Sniper-Teil liegt: Bericht zuerst, Freigabe über Supervisor.
+  NEBENBEFUNDE im selben Bild (klein, zu AHS-TT-SCHOEN1/SN-ZAEHLER1): (a) Vergleichs-Tooltip "Ausgerüstet" überdeckt die AHS-Einkauf-Liste; (b) zwei Zeilen
+  "Marktwert" untereinander (Gehirn / letztes Angebot) – Begriffe unterscheiden; beim getragenen Item zweimal derselbe Wert 6s76; (c) Tooltip "Zurzeit nicht im
+  Angebot" während die Einkauf-Liste dasselbe Item zu 13s89 (~476) zeigt (Liste aus altem Scan, vgl. Nachtrag 3 SN-ZAEHLER1); (d) Anteil Splitter 2 % (134 DE) ->
+  5 % (222 DE) in 16 Min. – prüfen, ob dieselbe Gruppe gezählt wird.
+
 >>> ENTSCHEID NUTZER 05.12. 17:03 zu AHS-TT-SCHOEN1 (Bild 17:02): "Diese Rechnung links muss man nicht sehen. Das gehört nicht hin … es soll im Hintergrund laufen und
   geprüft werden, ob die Daten stimmen … das ist alles." -> Das Seitenfenster "Rechnung je Entzauberung – Anteile aus n eigenen Entzauberungen" wird NICHT mehr
   angezeigt (auch nicht mit Shift/Option; höchstens im Entwicklermodus für die Fehlersuche). Die Rechnung läuft unverändert im Hintergrund weiter, und AHS prüft
