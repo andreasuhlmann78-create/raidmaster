@@ -1,3 +1,9 @@
+>>> FELDBELEG TESTROUTINE 2 (Nutzer 05.12. 06:16, AH OFFEN laut Nutzer): Bericht ist wieder nur Schritt "auto" (OK 1084 · FEHLER 4, gleiche 4 Fehler;
+  T750 jetzt 112 Befunde: abgeschnitten 5, überlappt 107). Server-/spielauto-Teile stehen im Bericht weiter als "HALB: Auktionshaus öffnen", T1016
+  meldet "Auktionshaus: nicht offen bzw. ohne Abdeckung", obwohl T750 "AH offen" schreibt -> BEFUND TR-AH-OFFEN1 (MITTEL): widersprüchliche Erkennung
+  "AH offen" zwischen Teilen; bitte belegen, und im "auto"-Bericht klar sagen, dass server/spielauto als eigene Schritte der Kette "alles" folgen
+  (Nutzer erwartet sie im selben Bericht). Diagnose-Upload 06:03 enthält noch keine AHLEDGER-API-Zeile (AHledger-Addon war da noch nicht geladen).
+
 >>> FELDBELEG TESTROUTINE "alles" im Client (Nutzer 05.12. 06:11, Forever 1.60.1, 0.65.568, deDE, PRIEST 10): OK 1084 · FEHLER 4 · übersprungen 34 · im Client 17,
   172 s, Sandbox OK. Auktionshaus war NICHT offen -> "spielauto" (AUTOTEST1 SA1–SA9) und Server-Teile vorgemerkt (Nutzer wiederholt am AH).
   BEFUNDE (bitte je Ursache belegen – Test oder Addon?):
