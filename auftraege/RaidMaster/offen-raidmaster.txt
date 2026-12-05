@@ -1,3 +1,8 @@
+>>> BEFUND UP-NUR-AHS1 (MITTEL, Feld 05.12. 05:52): Der Uploader findet einen WoW-Ordner nur über SavedVariables/RaidMaster.lua (uploader.py SV_TAIL,
+  search_saved_variables). Der Nutzer hat MoP Classic neu installiert und dort nur AHSentinel gemessen -> kein RaidMaster.lua -> Ordner _classic_ wird
+  nicht gefunden, AHSentinel.lua nicht hochgeladen (Upload 05:25 ohne MoP). Bitte: Ordner auch über SavedVariables der anderen GoldSentinel-Addons
+  finden (AHSentinel.lua, GuildSentinel.lua, … – Liste der hochgeladenen Addons), RaidMaster.lua nicht Pflicht. Test mit Ordner nur mit AHSentinel.lua.
+
 >>> ABNAHME Uploader 2.3.39 (pruefung/uploader-2.3.39, 9da4a604, Zip md5 9dc124ed…) – Supervisor 04.12. 22:35: Tests selbst 367 bestanden, Zip-md5 = Bericht.
   Param.lua nur aus dem privaten Daten-Repo, geprüft vor dem Schreiben (Markt, Format, Ablauf, Grösse), Fehler stört den Preisabruf nie, kein
   zusätzlicher AHledger-Abruf ✓. ANGENOMMEN -> main/download (Selbst-Update). Hinweis Nutzer: nach dem ersten Param.lua WoW einmal neu starten.
