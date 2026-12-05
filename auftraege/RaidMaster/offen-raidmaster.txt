@@ -1,3 +1,7 @@
+>>> ABNAHME zentral-gehirn-6 (GEHIRN-AN1, 8f906984) – Supervisor 05.12. 09:35: Regel = Auftrag (AUS nur bei ≥ 200 Fällen UND Median UND Mittel ≥ 2 % schlechter;
+  EIN-Rückkehr bei ≥ 2 % besser; Gedächtnis "gemessen aus" dazwischen) ✓; Rundung 9 Stellen, alt = 0 abgedeckt ✓; Tests selbst 383 bestanden ✓.
+  ANGENOMMEN -> main, Pin melden (gehirn-5 135b561a = 71ddd835 geprüft; ich setze direkt den gehirn-6-Pin).
+
 >>> ENTSCHEID NUTZER 05.12. 09:00 "Gehirn ganz einschalten" (nach Rückfrage mit 3 Wegen; Hinweis gegeben: misst schon aus, zuletzt knapp schlechter 10,0 % gegen 9,7 %).
   AUFTRAG GEHIRN-AN1 (VORRANG): Param.lua liefert an = true (Grund "Entscheid Nutzer 05.12."), Prüfstein läuft unverändert weiter (alt gegen neu, gereifte
   Fälle). SICHERUNG (Perfektion, keine Sperre ohne Grenze): sobald ≥ 200 gereifte Fälle mit alt vorliegen und neu im Median UND Mittel ≥ 2 % SCHLECHTER als alt

@@ -1,3 +1,9 @@
+>>> ABNAHME 0.65.572 (HEUTE-SUMME1 + AHL-ALTER1 + Param kompakt + Auflage 570) – Supervisor 05.12. 09:35: md5 829de642… = Bericht; SN gleich ✓;
+  addon_check OK ✓. Selbst: s516 572 PASS 11 / 571 FAIL 7; s518 PASS 9 / FAIL 5; s517 PASS 8 / FAIL 3 ✓. Summe 41s15 und "3 ungeprüft" = meine Nachrechnung
+  vom Bild ✓; Kapitalbedarf-Ursache (AllocateBudget vor ApplyTodayRelease) belegt ✓; neuere Quelle je Item ✓; RuleBelegt ✓. ANGENOMMEN. BH-HERKUNFT1 bleibt offen.
+  ENTSCHEID VORSCHLAG Marktrichtung (Supervisor, gestützt auf Nutzer 04.12. 19:31 "jeden Nutzen aus den Daten"): JA – Band-Richtung als Startwert aus dem
+  Median d730 der Items des Bands (nur unser Markt), sichtbar "AHledger, geschätzt", bis eigene 5 Tage da sind; dann eigene. NACH GEHIRN-AN1 und R7.
+
 >>> ENTSCHEID NUTZER 05.12. 09:00 "Gehirn ganz einschalten" (nach Rückfrage mit 3 Wegen; Hinweis gegeben: misst schon aus, zuletzt knapp schlechter 10,0 % gegen 9,7 %).
   AUFTRAG GEHIRN-AN1 (VORRANG vor R7): Param.lua anwenden, wenn an == true (sonst wie heute). Wirkung: Marktwert eines Items = prior aus Param.lua
   (enthält schon den Anteil eigener Preise w); fehlt das Item in Param.lua oder ist Param alt/ungültig/fremder Markt -> heutiger A:GetMarketValue (Rückfall).
