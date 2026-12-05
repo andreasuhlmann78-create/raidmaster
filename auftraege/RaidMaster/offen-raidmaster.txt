@@ -1,3 +1,13 @@
+>>> MESSUNG MARKT-ALLE S1 GELAUFEN (Supervisor 05.12. 12:31; main 4f2acc9e = db1e07a3 ✓; maerkte-messen.yml im Job-Repo, EINMAL von Hand 11:28 UTC, grün):
+  40 Kennungen in /v1/markets; 39 Tabellen abgerufen (unser Markt ausgelassen), mit Daten 22 (+ unser = 23 von 40), Summe 5'551'181 Byte, 123 s, kein 429.
+  LEER (0 Zeilen, 38–45 Byte): alle tw (8), kr ausser normal.alliance/pvp.alliance/pvp.horde, cn rp/rppvp (4), normal.horde.kr.
+  GRÖSSTE: ~276–318 KB / 6'573–7'271 Zeilen (normal/pvp eu/us/cn). RP/RPPvP eu/us 185–252 KB / 4'386–5'913 Zeilen.
+  ALTER sehr verschieden: frisch (< 30 Min.) z. B. normal.alliance.eu/cn, pvp.alliance.eu, rppvp.horde.eu, pvp.horde.us; ALT: normal.alliance.kr 29'500 Min.
+  (~20 Tage), pvp.horde.kr 3'389 Min., normal.horde.cn 1'587 Min., rp.alliance.eu 1'116 Min., rp.alliance.us 874, rp.horde.eu 808, rppvp.alliance.us 558.
+  FOLGERUNG für S2 (bitte im Plan): (1) nur Märkte mit Daten ausliefern; (2) Alter je Markt mitliefern und im Spiel anzeigen ("Preise vom …"), sehr alte
+  (> 48 Std.) als "veraltet" kennzeichnen, nie als frisch rechnen; (3) Grösse: alle 23 ≈ 5,9 MB roh je Stunde – Abruf je Markt höchstens stündlich und nur
+  bei neuem Stand (ETag/Alter), Lieferweg für fremde Spieler (ohne Uploader!) gehört in den Plan S2 (Nutzer 04.12. 17:40). Erst Plan, dann Bau.
+
 >>> ABNAHME Messwerkzeug MARKT-ALLE S1 (zentral-maerkte-messen-1, db1e07a3) – Supervisor 05.12. 11:45: nur maerkte_messen.py, maerkte-messen.yml, Test ✓;
   Tests selbst im Worktree 391 bestanden ✓. Gelesen: ohne Schlüssel, Pause 3 s (unter 30/Min.), Retry nur bei Retry-After ≤ 120 s, sonst "gebremst", Start
   :10–:25 abgelehnt, nichts gespeichert, nur von Hand (workflow_dispatch), contents: read ✓. ANGENOMMEN -> main, Commit melden; Supervisor legt die yml ins

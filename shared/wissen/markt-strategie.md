@@ -948,3 +948,7 @@ Patches, Server-Ereignisse). Methode: Autokorrelation/saisonale Zerlegung der Pr
 - Blizzard-Auktionsdaten Retail-Waren + Progression (MoP), eu+us: 371'590 Auktionen, 30'147 Items, verdichtet 373 KB, gzip 191 KB (≈ 12 B/Item).
 - Takt: stündlich zu fester Minute (eu Retail :36, eu Progression :13, us Retail :15, us Progression :14); abrufbar ≤ 6–8 Min. danach.
 - Folgerung: ein Abruf je Region und Stunde genügt. Auslieferung erst nach Entscheid des Nutzers.
+
+## MARKT-ALLE S1 GEMESSEN (AHledger alle Märkte, 05.12.2026, einmalig)
+- 40 Märkte, 23 mit Daten (alle tw und die meisten kr/cn-RP leer). Je Markt bis ~318 KB / 7'271 Zeilen; zusammen ~5,9 MB roh.
+- Alter je Markt stark verschieden (Minuten bis ~20 Tage) -> Alter immer mitliefern und anzeigen.
