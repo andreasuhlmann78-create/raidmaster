@@ -7,6 +7,7 @@ Läuft in GitHub Actions (Python-Bordmittel). Nutzt fremd.py und daten.py des Up
     gültige Tabelle (parse_table: Kopf, Markt, Zeit, Anzahl, 9 Felder) -> teilen; ungültige -> NICHT geteilt.
   * User-Agent wie der Uploader: "RaidMasterUploader/<Version> (AHSentinel)". Kein Schlüssel.
   * Ausgabe ins Actions-Protokoll: nur Ergebnis, Status, Zahl der Items – NIE die Tabelle (keine Artefakte, keine Logs mit Inhalt).
+MARKT-ALLE S2c (maerkte.py): danach weitere gemeldete Forever-Märkte in den Zweig "maerkte" (je Markt ≤ 1 Abruf/Std.).
 UP-FREMD-VERLAUF (verlauf.py): vor und nach dem Schritt wird der Stand im Zweig "ahledger" in den Zweig "verlauf" gesichert (kein Abruf).
 Umgebung: DATEN_REPO / DATEN_TOKEN (eigenes Job-Repo mit Schlüssel) oder GITHUB_REPOSITORY / GITHUB_TOKEN (Workflow im Daten-Repo).
 """
@@ -28,6 +29,7 @@ import fremd  # noqa: E402
 import verlauf  # noqa: E402
 import eigen  # noqa: E402
 import gehirn  # noqa: E402
+import maerkte  # noqa: E402
 
 
 def uploader_version() -> str:
@@ -80,6 +82,11 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
     for line in lines:                                # nur Zählwerte/Gründe, nie Tabelleninhalt
         log(line.split(" Abgleich:")[0])
     sichern()                                         # eigener neuer Stand (bei 304/aktuell: nichts Neues -> nichts geschrieben)
+    try:                                              # MARKT-ALLE S2c: weitere gemeldete Forever-Märkte (eigener Zweig "maerkte") – stoppt nichts
+        info["maerkte"] = maerkte.Maerkte(api, get or http_get, uploader_version(), sleep=sleep, clock=clock, log=log).lauf()
+    except Exception as e:  # noqa: BLE001
+        log(f"Märkte: Fehler ({type(e).__name__}: {str(e)[:200]}) – unser Markt, Verlauf und Auswertung nicht betroffen.")
+        info["maerkte"] = "fehler"
     try:                                              # UP-AUSWERTUNG1 Teil 2: eigene Scans gegen AHledger – nie ein Abruf, stoppt nichts
         info["eigen"] = eigen.Eigen(api, log=log).lauf()
     except Exception as e:  # noqa: BLE001
@@ -96,4 +103,4 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
 if __name__ == "__main__":
     i: dict = {}
     r = run(info=i)
-    sys.exit(1 if r in ("fehler", "verworfen") or "fehler" in i.get("verlauf", []) or "fehler" in (i.get("eigen"), i.get("gehirn")) else 0)
+    sys.exit(1 if r in ("fehler", "verworfen") or "fehler" in i.get("verlauf", []) or "fehler" in (i.get("eigen"), i.get("gehirn"), i.get("maerkte")) else 0)
