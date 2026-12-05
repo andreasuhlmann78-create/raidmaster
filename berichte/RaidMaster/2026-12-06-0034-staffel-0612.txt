@@ -1,0 +1,12 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 00:34
+Thema: STAFFEL 06.12. (Anforderung 00:45) – genau EIN Commit für ahledger.yml + training.yml: 38d90776 (Zweig pruefung/staffel-0612).
+Aufbau: b59e3ab8 (3c + train4h, heutiger Stand) + Startpreise (b7e6e25a neu aufgesetzt -> d0e892ca, ohne Konflikt) + 2.3.44/502b + SCHNELL
+  (144f56b9, cee74822 -> 34dcb181, 38d90776). OHNE Modell 3, OHNE Prognose.
+BELEGE
+- git diff 38d90776 origin/main -- RaidMasterUploader + Zip hat DIESELBE patch-id (3096c8be8486) wie git diff b59e3ab8 781d13b5 = genau Modell 3
+  (hist_train.py, test_hist_train.py, training.py, gehirn.py). Der Stand ist also main ohne Modell 3 – nicht mehr, nicht weniger.
+- zentral/hist_train.py fehlt; in zentral/ und tests/ kein "modell3", "hist_train", "prognose" (grep, ohne __pycache__). training.py wie b59e3ab8.
+- Letzter Commit (SCHNELL-Nachtrag) patch-id gleich wie cee74822; Zip = main (2.3.44, md5 40cd6c49…).
+- Tests 492 grün (= 507 auf main − 15 Modell-3-Tests).
+Für den 07.12. ~21:40: zweiter Commit = main (heute cee74822; mit prognose2, falls bis dann angenommen).
+Startpreise: erste Veröffentlichung nach startpreise/ nach dem ersten Gehirn-Lauf mit diesem Pin (auswertung/Start.lua prüfen, md5 + Zählungen im Bericht).
