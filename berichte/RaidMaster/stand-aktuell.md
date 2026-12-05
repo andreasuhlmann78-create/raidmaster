@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 17:14 · Uploader 2.3.41 (main, md5 ee397a4c) · S2c auf main 50f161d7 = neuer Pin (Supervisor setzt) · Wecker AUS
+## Stand 05.12.2026 18:40 · Uploader 2.3.41 · Pin 50f161d7 · Prüfzweige gehirn-besser1 (89fb36f0), gehirn-3a (d2c3c4c8) · Wecker AUS
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. S2b+S2c angenommen 17:10, auf main (Pin 50f161d7 gemeldet). S2d (Format 2 + Zweig "maerkte" lesen + Reserve je Markt) nach AHS-Antwort; Prüfstein ab 06.12.; P4.
+1. GEHIRN-BESSER1 (1)+3a zur Abnahme (Bericht 1840, Plan 3b–3e); S2d Format 2 (Antwort AHS 18:09) bauen; ab 06.12. täglich Prüfstein-Zahlen; 3b/3c vorbauen.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -32,6 +32,7 @@
 
 ## Entscheide des Nutzers seit letztem Stand
 - 05.12. 09:00 Gehirn ganz einschalten (GEHIRN-AN1): an, Sicherung aus bei gemessen ≥ 2 % schlechter (Prüfzweig gehirn-6).
+- 05.12. 17:34 Gehirn schaltet nie ab, muss besser werden (GEHIRN-BESSER1); 17:41 Data-Lizenz klärt der Nutzer selbst, bis dahin kein Lernen aus Verlauf.
 - 05.12. 17:14 "interner wecker beenden": Selbst-Wecker (07:06, alle 15 Min.) gelöscht, keiner mehr aktiv; Repo nur noch bei "repo" (Bericht 1714).
 - 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
 - 04.12. 19:28 Verlauf nur forever.pvp.horde.eu; 19:16 W4 Blizzard-Daten später mit AHS-Zip (Kennung wie MARKT-ALLE).
@@ -41,7 +42,6 @@
 - 03.12. 19:41: Preisverlauf aus AHledger im privaten Daten-Repo (UP-FREMD-VERLAUF); 19:56: Weg B + Auswertung UP-AUSWERTUNG1 (Plan zuerst).
 - 03.12. ~19:47: Ort des zentralen Abrufs = eigenes privates Repo (Weg B).
 - 03.12. 19:28: AHledger zentral stündlich per GitHub Actions ins private Daten-Repo; 19:29: erst nach Abnahme veröffentlichen.
-- 03.12. 16:47: Uploader umgeht die Swisscom-Umleitung von AHledger (DoH, nur api.ahledger.com) – UP-FREMD-DOH.
 - 03.12. 15:20/15:38: AHledger-Tabelle unter ALLEN Uploadern der Gilde teilen (UP-FREMD-TEIL).
 - 01.12. 05:05: Fremdpreise über den Uploader (UP-FREMD1).
 - 01.12. 06:22: Preise übernehmen, solange erlaubt (Stufe B bis 09.12.).
