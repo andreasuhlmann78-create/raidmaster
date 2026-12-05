@@ -1,0 +1,31 @@
+AHSentinel 0.65.573 – GEHIRN-AN1 Stufe A (Entscheid Nutzer 05.12. 09:00 "Gehirn ganz einschalten", Auftrag Supervisor, Vorrang vor R7) – umgesetzt, zur Prüfung
+Zeit 09:45 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.572 aufgebaut. R7 (gebaut) folgt als 0.65.574.
+Projekt-Sitzung AHSentinel
+
+1. WO DAS GEHIRN JETZT WIRKT (Stufe A) – und warum nicht überall (bitte entscheiden, Punkt 4)
+  Belegt im Code: der Sniper und die Kauf-Entscheidungen lesen den Marktwert NICHT nur direkt, sondern über A:RealPrice/A:PriceInfo, Kern "Lohnt bis"
+  (K:LohntBis) und MK:WorthUpTo ("RK2: EIN Wert für alles, Sniper-Grenzen") samt deren Zwischenspeichern. Ein Gehirn-Wert in A:GetMarketValue erreichte
+  also den Sniper – gegen die Grenze "nicht im Sniper, nicht in Kauf-Entscheidungen". Darum wirkt er in Stufe A genau dort, wo heute schon die zweite
+  Quelle (AHledger) wirkt und der Sniper nie liest: A:MarketValueBlend (Fremd.lua) -> Item-Tooltip, Markt-Details, Übersicht, Einkaufslisten, AutoTest.
+  A:GetMarketValue, RealPrice, PriceInfo, Kern/Lohnt-bis, MK:WorthUpTo, Heute-tun-Kaufmengen, Sniper/Wächter/Buy/Seller: unverändert eigen.
+2. UMSETZUNG (Param.lua, Fremd.lua, Tooltip.lua, UI_MarketView.lua, Locales, CHANGELOG; SN-Dateien unverändert)
+  - P:On(): gültige Datei (wie bisher: Format 1, Zeiten, Markt forever.pvp.horde.eu, Horde, EU, Fraktions-AH) UND db.an == true. Protokoll PARAM bei jedem
+    Wechsel: "Gehirn angewendet ja/nein · Grund (an = true/false (grund aus der Datei) bzw. fehlt/alt/ungültig/fremder Markt) · Stufe A".
+  - P:Value(id): prior (gerundet) aus P:Item (kompakt mit felder oder benannt, 0.65.572), nur wenn > 0; sonst nil = Rückfall. O(1), nichts je Frame.
+  - A:MarketValueBlend: Gehirn-Wert vor eigen/gemischt/AHledger, Quelle "gehirn", info.w.
+  - Anzeige ehrlich: Tooltip "Marktwert: Gehirn (x % eigene Preise)", Markt-Details Mengen-Zeile "Gehirn (x % eigene Preise)" (x = w × 100).
+  - 2 Locale-Schlüssel in allen Sprachen.
+3. TESTS (Prüfungszahlen mit UI_REAL)
+  s519_gehirn_an (17): a) an = true, kompakt -> Blend = prior, Quelle gehirn, w; b) A:GetMarketValue, A:RealPrice, Kern Lohnt-bis UNVERÄNDERT (= was
+    Sniper/Kauf lesen); c) Tooltip-Zeile mit Quelle; d) Markt-Details mit Quelle; e) benanntes Format; f) Rückfall bei an = false, Item fehlt, Datei alt,
+    fremder Markt, keine Datei; g) Protokoll "angewendet ja … an = true". 12 Sprachen PASS; Gegenprobe 0.65.572 FAIL (5: a, c, d, e, g).
+  40 Szenarien Fremd/AHledger/Tooltip/Param/Listen/Übersicht/Markt/Kern (deDE): 40 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 778 bestanden, 0 fehlgeschlagen (Gesamt 2170 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+4. FRAGE STUFE B (bitte entscheiden): Soll das Gehirn auch "Lohnt bis"/Heute-tun-Gewinne (Kern, RealValue) bestimmen? Dafür bräuchte es eine Trennung
+  "Gehirn" / "eigen" bis in die Zwischenspeicher (K:LohntBis-Cache, MK:WorthUpTo, API-Memo E4), damit der Sniper nie einen Gehirn-Wert liest:
+  (A) nein – Stufe A bleibt (Anzeige/Empfehlungstexte), Kaufzahlen eigen; (B) ja – eigener Rechenweg mit Modus im Cache-Schlüssel, Sniper/Buy fest
+  "eigen", eigene Version mit Test "Sniper-Grenzen gleich wie 572". Meine Empfehlung: zuerst A im Feld beobachten (Cloud misst noch knapp: 10,0 % gegen
+  9,7 %), dann B.
+md5 Zip: 63c223167f6487250323f7afa2108923
+NÄCHSTE: 0.65.574 R7 (gebaut auf 572, wird auf 573 übertragen), dann AHS-ALLES-TRACKEN + Zusatz alter Bestand, AHS-FARM-SITZUNG; RaidMaster (c) messen.
