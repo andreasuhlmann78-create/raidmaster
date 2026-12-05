@@ -1,0 +1,78 @@
+AHSentinel 0.65.576 – GEHIRN Stufe B (Entscheid Supervisor 05.12. 10:40) – umgesetzt, zur Prüfung
+Zeit 12:42 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.575 aufgebaut.
+Projekt-Sitzung AHSentinel
+
+0. FRAGE HÖCHSTPREIS – Antwort (A) 11:40 umgesetzt, mit einer Klarstellung: beim Bau belegt, dass der Höchstpreis einer Kauf-Zeile in "Heute tun" nicht aus dem
+  Marktwert kommt, sondern der Angebotspreis ist (UI_MarketView BuildFlip maxUnit = d.price; Comfort.lua 926/1090/1110 ebenso). Ein Gehirn-Wert entscheidet
+  darum, OB eine Kauf-Zeile gekauft wird und bis zu welchem Angebot. (A) umgesetzt als: für jede Kauf-Zeile der Wege Flippen, Gebot, Entzaubern (Today.lua
+  BUY_KINDS, Gewinn hängt am Marktwert) die Kaufgrenze DIESES Items im Gehirn-Modus (Flip/Gebot: A:FlipCheck mit dem Preis der Zeile wie K:FlipRowCheck,
+  Entzaubern: D:WorthLimit). Grenze ≥ Höchstpreis -> eigen (Gehirn höher -> eigen); Grenze darunter -> Höchstpreis = Grenze (Gehirn tiefer -> Gehirn);
+  Grenze unter dem günstigsten Angebot der Zeile oder keine -> kein Kauf: Zeile weg + Hinweis "n Kauf-Vorschläge weggelassen: das Gehirn sieht dort keinen
+  Gewinn." (wie der Budget-Hinweis). Mengen bleiben eigen. Erster Ansatz (Zeilen aus der ganzen Gehirn-Rechnung übernehmen) verworfen: im Nachbau mit den
+  Spieldaten fiel eine Flip-Zeile (249869) weg, deren Wert im Gehirn gleich war – nur weil die Gehirn-Rechnung ihr Budget anderen Items gab.
+  Händler-Flip (hängt nur am Händlerpreis) und Aufträge anderer Addons (QuickBuy) bleiben unverändert.
+  Die Ausführung (Today.lua T:Plan, Kauf) liest r.maxUnit/r.qty – sie kauft also höchstens bis zur kleineren Grenze (Test h).
+
+1. UMSETZUNG (AHAnalyzerPro.lua, Param.lua, Kern.lua, API.lua, Disenchant.lua, DEBuy.lua, Comfort.lua, Tooltip.lua, UI_MarketView.lua, Fremd.lua, Forecast.lua,
+  Ledger.lua, Books.lua, Timing.lua, Sync.lua, Vollscan.lua, LegacyAH.lua, MarketCore.lua, Locales, CHANGELOG; SN-Dateien UNVERÄNDERT)
+  a) Modus JE FADEN ("g" Gehirn / "e" eigen, Standard "e"): A:Mode, A:InBrain (Gehirn-Modus UND P:On), A:VMode für Schlüssel, A:RunMode(m, fn).
+     Grund (im Code belegt): die Hintergrund-Aufgaben pausieren (A:Pause); ein globaler Schalter gälte in jeder Pause auch für den Sniper.
+     Hauptfaden: Zähler mit pcall, immer zurückgesetzt (auch bei Fehler). In einer Aufgabe: eigene Kind-Coroutine mit dem Modus, Pausen werden durchgereicht
+     – der Modus kann nie "stehen bleiben". A:PCall-Teilschritte erben den Modus; neue Aufgaben (A:Job) NIE (rechnen "e").
+  b) A:GetMarketValue liefert im Gehirn-Modus P:Value (prior), ohne Gehirn-Wert für das Item den eigenen. P:On je Sekunde gemerkt (gleiche Datei, Markt,
+     an), P:Value je Datei-Stand gemerkt (vorher je Aufruf eine Tabelle beim kompakten Format).
+  c) Gehirn-Modus NUR in: Item-Tooltip (TT:Handle), Markt-Details (MV:DetailLines – die Empfehlung "Kaufen bis" und die Knöpfe Sniper/Liste rechnen eigen),
+     angezeigter Gewinn in "Heute tun" (K:BrainOverlay). Nie während der Testroutine (A:BrainAllowed, wie API-Zwischenspeicher E4).
+     Markt-Listen (Flippen, Händler, Entzaubern, Lücken, Überfüllt, Trends, unter 30 %) bleiben eigen: ihr "bis" ist eine Kaufgrenze.
+     API für andere Addons: rechnet im Modus des Aufrufers = eigen (andere Addons können damit kaufen); Zwischenspeicher E4 dennoch je Modus getrennt.
+     Falls die API für andere Addons auch das Gehirn liefern soll: bitte entscheiden (Gold-Sicherheit der anderen Addons).
+  d) HARTE SPERRE "eigen" (A:GuardOwn, Param.lua beim Laden): jede Funktion von A.Sniper (alle Funktionen der Tabelle), A.Watcher, A.Buy, A.Seller, A.Today läuft im Modus "e",
+     egal von wo aufgerufen (z. B. Markt-Rechnung -> Sniper-Entzauberziele, Heute-tun -> Kauf). Ohne Gehirn-Aufrufer: ein Tabellen-Nachschlag, sonst nichts.
+  e) Zwischenspeicher je Modus (Modus "eigen" unverändert): Kern "Lohnt bis" (eigener Gehirn-Speicher), API-Memo E4 (eigene Tabellen), Verkaufs-Aussicht
+     (SellOutlook, Schlüssel ":g"), Listen-Zwischenspeicher A:CachedValue (Name "|g", Aufgabe rechnet im Modus des Anfragers), Entzauber-Materialpreise
+     (D.matCache gilt nur im Modus, in dem er entstand), Wiederverkauf-Deckel D.resaleCache (eigener Gehirn-Speicher), Tooltip-Zwischenspeicher (Modus im Schlüssel).
+  f) TATSACHEN IMMER EIGEN (A:OwnMarketValue – im Modus eigen genau A:GetMarketValue wie bisher, auch mit den Ersatzfunktionen der Testroutine): Aufkauf
+     (gespeichert, db.buyouts), Liquidität/Mondpreis (geteilter Zwischenspeicher, IsReliable), Preissturz, Verdacht, Händlerpreis-Prüfung, Gebote, Scan-Auswertung,
+     Prognose-Journal (OnPosted/OnBuy), Buchhaltung (Ledger/Books), Timing, Sync-Prüfung, Vollscan, altes AH, Kern-Nachprüfung (RealCheckItem).
+  g) Heute tun: zweite Rechnung im Gehirn-Modus im selben Hintergrund-Schritt (K:BrainOverlay), nur für Wege, deren Gewinn am Marktwert hängt (Flip, Gebot,
+     Herstellen, Material verkaufen, Verlust-Schutz, Entzaubern; nicht Händler-Flip). Kauf-Zeilen: Grenze je Zeile aus Punkt 0 (r.brainCut = eigene Menge/Höchstpreis,
+     Zeilentext "– Gehirn: höchstens 5x bis 80c"). Angezeigter Gewinn = Gewinn der Gehirn-Zeile desselben Wegs und Items bei GLEICHER Menge (Preisstufen/Budget
+     machen ihn mengenabhängig), sonst eigener (r.goldSrc/r.goldOwn). Zeilen-Tooltip: "Gewinn aus dem Gehirn (mit eigenen Preisen: X). Menge und Preise: eigene
+     Preise." bzw. "Gewinn mit eigenen Preisen (das Gehirn sieht hier keinen Vorschlag)." und bei Kürzung "Mit eigenen Preisen wären es 5x bis 1s." Fusszeile/Summe =
+     angezeigte Gewinne. 5 Locale-Schlüssel, 12 Sprachen.
+  h) Protokoll PARAM nennt "Stufe B (…; Sniper, Wächter, Kauf, Verkauf und Heute-tun-Ausführung fest eigen)".
+2. PFLICHT-TEST MIT ECHTEN DATEN (s521_gehirn_b_gleich; Spieldaten PC 03.12., nur lokal, nicht im Repo; feste Arbeits-Uhr wie s92 SIM_DET)
+  700 Items mit eigenem Verlauf (jedes dritte als grüne Rüstung/Waffe -> Entzauber-Grenzen), 9 Sniper-Ziele (3 echte + 6 Entzauberziele), Wächter-Runde
+  (Funde zu 45 % des eigenen Marktwerts), alle Markt-Listen und Heute tun frisch. Je Item: Marktwert, RealValue, RealPrice, Zuverlässigkeit, bester Weg,
+  FlipCheck (Grenze, Wiederverkauf, Netto), Flip-Grenze, Entzauber-Grenze (Kern, WorthLimit, DealLimit, Sammelkauf), Lohnt bis, NetSale, % vom Marktwert,
+  Verkaufs-Vorschlag, API WorthUpTo; Sniper-Ziele (Höchstpreis nach UpdateDETargets), Wächter-Hürden und neue Zusatzziele (Höchstpreis), Kauf-Zeilen
+  (Liste, Art, Item, Menge, Höchstpreis, Preis, bis, Kapital). Phase "brain": Gehirn AN mit prior = eigen × 1,7 + 13 (ohne eigenen Wert 777) für JEDES Item;
+  vorher Tooltip, Markt-Details, Blend für alle Items, alles oben ZUSÄTZLICH erzwungen im Gehirn-Modus, Markt-Listen, Heute tun; direkt danach ("sofort", ohne
+  dass Zeit vergeht – Zwischenspeicher mit Ablaufzeit voll) und nach allen Hintergrund-Aufgaben alle Zahlen eigen.
+  Ergebnis (709 Items, 840 bzw. 1549 Zeilen): 0.65.573 sauber = 0.65.576 sauber; 0.65.573 Gehirn = eigen gegen 0.65.576 Gehirn = eigen gleich; 0.65.576 Gehirn (abweichend) gegen Gehirn = eigen gleich; 0.65.573 gegen 0.65.576 Gehirn (abweichend) gleich – Zahl für Zahl, inkl. 709 "sofort"-Zeilen, 9 Sniper-Ziele, Wächter (703 Funde, 91 Kandidaten), 5 Zusatzziele, 116 Kauf-Zeilen (Heute tun: 9 Zeilen, keine Kürzung, weil das Gehirn hier höher bewertet). Zwei Läufe gleich (feste Arbeits-Uhr).
+  Heute tun mit Gehirn = eigen (GB_SAME): keine Kürzung, kein Weglassen, Gehirn-Gewinn = eigener Gewinn (Prüfung im Test).
+  Gegenprobe GB_LEAK=1 (Sperre gezielt umgangen: Wächter-Runde und Sniper-Ziele im Gehirn-Modus mit den Originalfunktionen): erkannt – 5 Wächter-Zusatzziele mit anderem Item/Höchstpreis (z. B. w:11754 Höchstpreis 12 -> 140).
+  Pflicht-Test-Zahlen für die Kauf-Zeilen beziehen sich auf die endgültige Regel (Grenze je Zeile, Punkt 0).
+  Beim Bau gefunden und behoben (alle mit diesem Test belegt): Kern "Lohnt bis" (77 Items), API (77), FlipCheck über die Verkaufs-Aussicht (39),
+  Zuverlässigkeit über die Liquidität/Mondpreis (Wächter 42 -> 39 Funde), Aufkauf (gespeichert). Die Entzauber-Grenzen hängen nicht am Marktwert
+  (Materialpreise aus Angeboten) – dort war nichts zu trennen.
+3. TESTS (Prüfungszahlen mit UI_REAL)
+  s522_gehirn_stufe_b (39): a) Hauptfaden eigen, RunMode, Fehler setzt zurück; b) Aufgabe 5× Gehirn über Pausen, Hauptfaden dazwischen immer eigen;
+    c) PCall erbt, neue Aufgabe nicht; d) Sperre aktiv (alle Funktionen der Tabelle), Sniper im Gehirn-Modus = eigen, Gegenprobe ohne Sperre erkennt den Gehirn-Wert;
+    e) Lohnt bis und Listen-Zwischenspeicher je Modus; f) Tatsachen eigen; g) Tooltip mit Quelle Gehirn, danach eigen; h) Heute tun: gleiche Zeile -> Gewinn Gehirn, Menge/
+    Höchstpreis/Kapital unverändert; Gehirn höher (6x bis 120) -> eigen (5x bis 100); Gehirn tiefer (bis 80) -> 80; kleinere Menge -> 3; Zeilentext; ohne Gehirn-
+    Zeile weg + Hinweis; Händler-Flip unverändert; Reihenfolge; Kauf-Plan nimmt nur das Angebot bis 80 (79, nicht 85); i) Zeilen-Tooltip nennt Quelle und Kürzung; l) Testroutine ohne Gehirn; j) an = false;
+    k) Protokoll Stufe B. 12 Sprachen PASS; Gegenprobe 0.65.575 FAIL.
+  148 Szenarien Gehirn/Param/Fremd/Tooltip/Heute/Kern/Lohnt/Sniper/Wächter/Flip/API/Kauf/Verkauf/Entzaubern/Markt/Grenzen/Zwischenspeicher (UI_REAL): 148 PASS
+    (Paare s271d und s8_de_persist mit gemeinsamem SIM_TMP).
+  FULL geteilt (run_par.sh, PAR=2, allein): 781 bestanden, 1 fehlgeschlagen: s444_ttrez3_index_ohne_tafel (längstes Bild 8,1 ms bei Grenze 8 ms – bekannte Streuung, allein 2× PASS). Gesamt 2310 s. SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+4. LEISTUNG (Nachbau mit den Spieldaten, 309 Items): Tooltip ohne Zwischenspeicher 0,5–0,8 ms je Item mit und ohne Gehirn (Streuung, kein messbarer Unterschied). "Heute tun" ganz (synchron) 1,2 s ohne / 2,9–3,3 s mit Gehirn (zweite Rechnung, deren Listen-Zwischenspeicher getrennt sind); im Hintergrund 23 -> 46 Bilder (0,8 -> 1,5 s Spielzeit), längstes Bild unverändert (Budget je Bild). Nur mit angewendetem Gehirn; ohne Gehirn-Datei wie 0.65.575.
+5. NEBENBEFUNDE (nicht geändert, Verdacht, zu messen)
+  - Markt › Heute: in langen Sprachen (enUS u. a.) ersetzt beim Zeigen der Zeile der Tooltip der gekürzten Spalte "Stand" ("still learning (0 of 20)") den
+    Zeilen-Tooltip (Nachbau s522 i: nur diese eine Zeile sichtbar; deDE zeigt den Zeilen-Tooltip). Der Test liest darum die vom Zeilen-Tooltip gesetzten Zeilen mit.
+  - Verkaufs-Aussicht (A:SellOutlook): der Stempel enthält nicht den Stand der Lern-Faktoren – im Nachbau ohne abgewartete Lade-Aufgaben 7 statt 3 erwartete
+    Einstellungen für Item 6396 bis zum nächsten 10-Minuten-Stempel (ein früh gerechneter Wert bleibt stehen). Der Pflicht-Test wartet darum alle Lade-Aufgaben ab.
+  - Markt › Trends: zwei Zeilen mit gleichem Gewinn (455) haben keine feste Reihenfolge (Sortierung ohne zweiten Schlüssel).
+md5 Zip: 28268b55358282751dee2043e2dc77dc
+NÄCHSTE: AHS-ALLES-TRACKEN + Zusatz alter Bestand (BH-HERKUNFT1), dann AHS-FARM-SITZUNG A/B/C; RaidMaster (c) Gruppe in SV messen; Hilfe-Fusszeile esES/ruRU.
