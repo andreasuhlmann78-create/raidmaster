@@ -1,0 +1,61 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 21:40 (Selbst-Wecker)
+Thema: (1) 3c auf main (KEIN Pin bis 06.12. ~21:40); (2) RM-TRAIN4H zur Prüfung; (3) PLAN GEHIRN-HIST-TRAIN1 (Vorrang 1) und PLAN GEHIRN-PROGNOSE1 – mit
+Messung an den geladenen Items. Kein Code für (3) vor Annahme.
+
+(1) pruefung/gehirn-3c (8cfd72e1) auf main 4867779639a6aaf624af9119dcd05170b1997d8c; gehirn.py/test_gehirn.py identisch mit dem angenommenen Commit; Tests 469 ✓.
+    Wie angeordnet NICHT als Pin gemeldet – Stunden-Job bleibt auf a3ec5732 bis 06.12. ~21:40 (dann: main-Stand mit 3c, ggf. + train4h).
+(2) RM-TRAIN4H – pruefung/train4h (auf main 48677796), Commit c1bb10c11b060d69c1afefb2ec93babee1429e6b: NUR Kommentare/Namen in training.py und training.yml
+    ("alle 4 Std.", cron "41 3,7,11,15,19,23 * * *" wie eingesetzt, Kosten 6×/Tag: heute ~180 Min./Monat, mit 30 Tagen Verlauf Verdacht 540–1'080). Tests 14 ✓.
+    Ab 07.12. im Bericht: Wechsel des gelernten a zwischen zwei Läufen.
+
+(3) MESSUNG (lokal, Zweig "historie" nur gelesen, nur Zahlen): 691 geladene Items (= die Top nach Tagesumsatz -> eher dichte Märkte, Verdacht: bei allen
+    Items höhere Fehler), Reihe 7d stündlich (~164 Punkte). Fälle wie GEHIRN-VERLAUF1 (Fenster gefüllt, Ziel +24 Std. ± 1 Std.): 81'430, Prüfen (jüngstes 1/3)
+    27'144. Lesen 0,9 s + Fälle bauen 2,0 s (lokal).
+      Regel (Prüfen)                                   MdAPE   Mittel   ≤5 %   ≤10 %  ≤20 %
+      Startwerte (0,1·min + 0,9·m24, < 1s nur min)      8,90 %  15,26 %  34,0 %  53,8 %  74,3 %   <- Ausgangslage
+      nur minBuyout                                    10,02 %  17,59 %  31,5 %  49,9 %  70,3 %
+      nur 24-Std.-Median                                8,95 %  15,46 %  33,7 %  53,5 %  73,8 %
+      AHledger-Median der Stunde                       17,28 %  27,74 %  20,0 %  34,9 %  54,6 %   (schlecht, wie 19:30)
+      0,5·m24 + 0,5·Median aller Stunden bis 7 Tage     8,69 %  14,81 %    –     54,3 %    –      <- bester Kandidat (−2,4 % / −2,9 %)
+      0,8·m24 + 0,2·gleiche Stunde gestern              9,18 %  15,77 %    –     52,8 %    –      (schlechter)
+      Trend m24 × (m24 ÷ m24 Vortag), ±20 %            11,78 %  18,74 %    –     45,3 %    –      (deutlich schlechter: Rückkehr zur Mitte statt Trend)
+      Mitte p25/p75                                    22,80 %  34,12 %    –     28,3 %    –      (schlecht als Wert)
+      RAUSCHBODEN (Median der Nachbarstunden des Ziels) 2,10 %   5,81 %  68,6 %  83,5 %  93,6 %
+    Dichte: Menge ≥ 50: Start 6,86 / 12,21 % (nur min 7,83 / 14,19); Menge ≤ 3: Start 11,85 / 19,38 % (7-Tage-Median 13,21 / 19,75).
+    Quellen-Vergleich (24'132 gleiche Item-Stunden Verlauf/Geschichte): Verhältnis minBuyout(Verlauf) ÷ min(Geschichte) Median 1,0007, 41,8 % exakt gleich,
+    15,5 % > 10 % daneben (P90 1,156; Verlauf höher) -> Verdacht: "min" der Geschichte = Minimum aller Scans der Stunde, Verlauf = Momentaufnahme.
+    FOLGERUNG: Quellen NICHT mischen – Merkmale und Ziel eines Falls immer aus derselben Quelle.
+    Deutung: zwischen Ausgangslage (8,9 %) und Rauschboden (2,1 %) liegt viel; der Rest ist v. a. echte Niveau-Änderung über 24 Std. Was hilft: längere Mitte
+    (7 Tage); was schadet: Tageszeit-Wiederholung und Trend-Fortschreibung (die Märkte kehren zur Mitte zurück).
+
+PLAN GEHIRN-HIST-TRAIN1 (Vorrang 1, Entscheid 21:36 "intensiv")
+  (a) Merkmale (je Fall nur Daten ≤ t, Quelle = Geschichte; die Verlauf-Fälle laufen wie heute daneben): min_t, m24, m7 (Median aller Stunden bis 7 Tage, bei
+      30d: Tageswerte), Abstand min_t zu m7 (Lage), Streuung (p75 − p25) ÷ median als UNSICHERHEIT (nicht als Wert), Menge/Angebote (Dichte), Absatz/Tag
+      (sales.estimatedPerDay, nur aktueller Wert -> nur als Gruppe), Wochentag/Stunde (gemessen gering: nur als Prüfmerkmal, nicht im Modell, bis belegt).
+      Modell: AHledger-Teil = w1·min_t + w2·m24 + w3·m7 (Summe 1, Gitter 0,1), Klemme wie heute, unter-1s-Regel; Gitter auf Lernen, Tor auf Prüfen.
+  (b) Gruppen: Preisband (< 1s, 1s–1g, 1g–10g, > 10g) × Dichte (Menge ≤ 3, 4–49, ≥ 50) = 12 Gruppen; eigene Gewichte nur mit ≥ 2'000 Lernfällen UND ≥ 500
+      Prüffällen und nur, wenn auf Prüfen der Gruppe besser als die allgemeinen Gewichte; sonst allgemein. Item-Klasse (Fc:Group) erst, wenn AHS sie liefert.
+      Param/Gehirn: training.json bekommt "gruppen" {name: {w1,w2,w3}}; das Gehirn wählt je Item die Gruppe (Preisband aus minBuyout, Dichte aus Menge).
+  (c) Laufzeit/Speicher: volle Daten (keine Stichprobe), wie verlangt. Gemessen 691 Items 2,9 s -> ~7'166 Items Verdacht ~30 s Rechnen + Lesen der ~8–10
+      Blöcke über die API (je ≤ 3 MB gz); Gitter 66 Werte × 12 Gruppen auf ~850k Fällen in reinem Python Verdacht 2–4 Min. -> passt in 10 Min.; sonst
+      Workflow-Grenze anheben (20 Min.) statt Daten weglassen. Speicher: Fälle als Tupel, ~850k × ~100 B ≈ 85 MB (Runner 7 GB).
+  (d) Messgrössen je Lauf, je Gruppe und gesamt, je Quelle getrennt: MdAPE, Mittel, Anteil ≤ 5/10/20 %, Horizonte +24/+48/+72; Ausgangslage = Startwerte
+      (oben; Supervisor 21:30 auf 6'668 Verlauf-Fällen 34,3/47,1/62,6 %).
+  (e) Rauschboden je Lauf mitrechnen (Median der Nachbarstunden des Ziels) -> "wie viel geht noch" im Bericht.
+  Bau: training.py um Quelle "historie" erweitern (eigene Fälle, gleiche Teilung/Tor), Ergebnis in training.json getrennt ("verlauf", "historie", "gruppen");
+  übernommen wird, was auf dem Prüfen der jeweiligen Quelle besser ist (bei Widerspruch: Verlauf entscheidet – er ist die Quelle, die das Gehirn live nutzt).
+
+PLAN GEHIRN-PROGNOSE1 (für AHS "Wann verkaufen" / "Verkaufsdauer")
+  Messung Richtung (Klassen: steigt > +5 % / fällt < −5 % / gleich, gegen min_t; Modell = 0,5·m24 + 0,5·m7), Prüf-Drittel:
+      +24 Std.: "bleibt gleich" trifft 31,7 %; Modell 55,1 %; wo es eine Richtung sagt (15'708): 60,9 % (steigt 57,3 % / fällt 63,8 %)
+      +48 Std.: "bleibt gleich" 27,5 %; Modell 53,8 %; mit Richtung 62,0 %. (Schwelle ±10 %: 61,7 % gegen 50,3 % bzw. 58,1 % gegen 45,4 %.)
+    -> belegt besser als "bleibt gleich" (Verdacht: auf allen Items weniger; je Gruppe messen und nur dort liefern, wo besser).
+  Format (Param.lua, ZUSÄTZLICH; alte Clients lesen es nicht, nichts Bestehendes ändert sich):
+      prognose_felder = { "r24", "r48", "absatz_h" },   -- r = 1 steigt / 0 gleich / −1 fällt (Schwelle 5 %); absatz_h = Stück je Std. (AHledger absatz ÷ 24)
+      prognose_sicher = { ["<Preisband>|<Dichte>"] = { s24 = <Trefferquote %>, s48 = <…>, n = <Prüffälle> }, … },   -- je Gruppe, nicht je Item
+      prognose = { [id] = { 1, 0, 3.5 }, … },   -- nur Items, deren Gruppe auf Prüfen besser als "bleibt gleich" ist; sonst fehlt das Item (= leer)
+    Grösse: ~20 Byte je Item; höchstens 1'000 Items (Umsatz-Reihenfolge wie items) ≈ 20 KB + Gruppen < 1 KB. Param heute ~107 KB für 3'000 Items -> ~128 KB,
+    unter der Grenze des Uploaders (PARAM_MAX 160 KB) und der eigenen Kürz-Regel (MAX_BYTES). Reicht es nicht: Prognose zuerst kürzen, nie items.
+  Messung im Betrieb: Treffer je Horizont/Gruppe täglich im Bericht; fällt eine Gruppe unter "bleibt gleich", wird sie im nächsten Lauf leer (kein Abschalten
+  des Gehirns). Absatz je Std. ungeprüft als Prognose (nur AHledger-Schätzung weitergereicht, gekennzeichnet) – Messung gegen Mengenabgänge später (MN).
+Nach Annahme baue ich zuerst HIST-TRAIN1 (Vorrang 1), dann PROGNOSE1, je eigener Prüfzweig mit Gegenproben.

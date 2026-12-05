@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 21:25 · Uploader 2.3.42 · Pin a3ec5732 · zur Abnahme: gehirn-3c (8cfd72e1) · Wecker 15 Min. + Sicherheit 60 Min.
+## Stand 05.12.2026 21:40 · Uploader 2.3.42 · Pin a3ec5732 (3c auf main 48677796, Pin erst 06.12. ~21:40) · zur Abnahme: train4h, Plan HIST-TRAIN1 + PROGNOSE1 · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Zur Abnahme: gehirn-3c (Bericht 2125; Pin frühestens 06.12. ~21:40 = 24 Std. nach 3b). Dann 3d (Fehler je Preisband) 24 Std. nach 3c; täglich Prüfstein. Nächstes: 3c 24 Std. nach 3b (06.12. abends); täglich Prüfstein.
+1. Nach Annahme Plan 2140: HIST-TRAIN1 bauen (Vorrang 1), dann PROGNOSE1. 06.12. ~21:40 Pin mit 3c (Supervisor). 3d 24 Std. nach 3c. Täglich Prüfstein + Wechsel a. Nächstes: 3c 24 Std. nach 3b (06.12. abends); täglich Prüfstein.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -31,8 +31,9 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 05.12. 21:23 Training alle 4 Std.; 21:31/21:36 Zukunft so genau wie möglich prognostizieren, HIST-TRAIN1 intensiv (Vorrang 1), PROGNOSE1 für AHS.
 - 05.12. 20:58 wieder Selbst-Wecker alle 15 Min. + Sicherheits-Wecker 60 Min.; ohne Arbeit immer zuerst ins Repo (ersetzt 17:14).
-- 05.12. 19:50 AHL-HIST1 zuerst Top 300, dann 200/Lauf mit 6 s; 19:56 Konto GitHub Pro (3000 Actions-Min./Monat).
+- 05.12. 19:50 AHL-HIST1 Top 300, dann 200/Lauf 6 s; 19:56 GitHub Pro (3000 Min.).
 - 05.12. 18:59 jede Stufe sofort in Betrieb (Messen Pflicht); 19:03 AHledger bezahlt, Verlauf darf ins Gehirn; 19:12 AHL-HIST1 30 Tage stückweise holen.
 - 05.12. 17:34 Gehirn schaltet nie ab, muss besser werden (GEHIRN-BESSER1); 17:41 Data-Lizenz klärt der Nutzer selbst, bis dahin kein Lernen aus Verlauf.
 - 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
