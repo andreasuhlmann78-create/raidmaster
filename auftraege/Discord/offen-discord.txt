@@ -7,6 +7,10 @@
   warten -> 2 Runner-Dienste oder Labels; (d) Einfluss auf den Bot (CPU/RAM bei Training ~85 MB, ~30 s); (e) Rückfall: fällt der Server aus, laufen die
   Abläufe wieder bei GitHub (wie umschalten, wer merkt es); (f) Einrichtung: welche Schritte der NUTZER selbst macht (Runner-Anmeldeschlüssel kommt von
   GitHub, nie ins Repo/den Chat), Dienst mit Neustart, Updates; (g) Sicherheit: eigener Benutzer ohne Rechte am Bot, nur dieses Repo.
+  (h) Frage Nutzer 23:28 "alle GitHub-Daten auf dem Server ablegen?": im Plan bewerten – Vorschlag Supervisor: GitHub bleibt die gemeinsame Ablage (alle
+      Sitzungen lesen dort; der Server ist für die Sitzungen nur über den PC des Nutzers erreichbar), der Server wird zusätzlich Arbeitsplatz + Zwischenspeicher
+      (Rohdaten Geschichte/Verlauf lokal für schnelles Training) + ZWEITE SICHERUNG (täglich git bundle der Repos raidmaster, goldsentinel-daten,
+      goldsentinel-ahledger; 7 Stände). Plattenplatz frei messen; Sicherungen verschlüsselt? nur eigener Benutzer.
   Abstimmen mit RaidMaster (Abläufe gehören dort hin). Bericht in berichte/Discord/.
 
 >>> ABNAHME W4-MESSEN Teil 1 (Grösse + Takt, Bericht 0843) – Supervisor 05.12. 09:10: Alle Summen selbst nachgerechnet und aufgehend (Auktionen 371'590,
