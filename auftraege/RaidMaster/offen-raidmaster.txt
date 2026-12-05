@@ -1,3 +1,12 @@
+>>> NACHTRAG zu 18:59 (Nutzer 19:01: "wir geben ihm deine analysierten Daten von Ledger gleich am Start mit"): Startwerte für 3b/3c aus den ERKENNTNISSE 30 TAGE
+  (shared/wissen/markt-strategie.md; nur diese Zusammenfassung, Rohdaten sind gelöscht – keine Daten nachladen):
+  - typische Tagesschwankung 25 % (Viertel < 18 % / > 36 %) -> Band-Klemme statt fest 10 %: [tief30 × 0,75, hoch30 × 1,25] als Start; Rauschgrenze 0,25 wie Param.
+  - Angebotsdruck ist der häufigste Grund für fallende Preise (63 von 296 Items: Angebot > +20 % UND Preis fiel; umgekehrt nur 7×) -> 3c auch in diese Richtung:
+    Angebot > +20 % gegen Ø -> AHledger-Teil eher med30/tiefer statt minBuyout-Spitze nach oben; Aufkauf (Menge −65 %, Preis +20 %) wie 18:59.
+  - Rezepte/Pläne und seltene Ausrüstung am unruhigsten -> dort eigener Anteil k höher (eigene Werte zählen mehr) als Start.
+  - Wochenende ~−2,5 % nur Hinweis, nicht in den Wert.
+  Im Bericht nennen, welche Startwerte woher kommen. Gelernte Werte ersetzen sie, sobald ≥ 200 gereifte Fälle.
+
 >>> ENTSCHEID NUTZER 05.12. 18:59 zu Plan 3b–3e: "Jede Stufe geht an und sofort in Betrieb, die anderen beiden Stufen warten noch einen Moment und kommen dann
   auch dazu." -> ÄNDERT die Annahme 19:10 ("an nur bei Messung"). NEU (Supervisor-Umsetzung):
   (1) 3b SOFORT IN BETRIEB mit Startwerten statt gelernten Gewichten, solange es keine gereiften Fälle gibt: AHledger-Teil = 0,5·minBuyout + 0,3·med7 + 0,2·med30,
