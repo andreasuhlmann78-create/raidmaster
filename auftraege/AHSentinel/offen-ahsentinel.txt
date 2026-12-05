@@ -1,3 +1,9 @@
+>>> ENTSCHEID NUTZER 05.12. 17:03 zu AHS-TT-SCHOEN1 (Bild 17:02): "Diese Rechnung links muss man nicht sehen. Das gehört nicht hin … es soll im Hintergrund laufen und
+  geprüft werden, ob die Daten stimmen … das ist alles." -> Das Seitenfenster "Rechnung je Entzauberung – Anteile aus n eigenen Entzauberungen" wird NICHT mehr
+  angezeigt (auch nicht mit Shift/Option; höchstens im Entwicklermodus für die Fehlersuche). Die Rechnung läuft unverändert im Hintergrund weiter, und AHS prüft
+  sie selbst: Plausibilität (Summe Materialien = Σ Anteil × Preis, Gebühr 5 %, Gewinn = Wert − Kaufpreis) und Vergleich mit den echten Entzauber-Ergebnissen
+  (Selbstkontrolle SK1/TSK1j). Abweichungen nur ins Protokoll (und in die Testroutine), nicht in den Tooltip. Der Item-Tooltip bleibt (Optik/Textlänge wie KORREKTUR 2).
+
 >>> FRAGE VON RAIDMASTER (S2d, Bericht 1651, übertragen Supervisor 17:10): Fremd.lua FORMAT 2 abstimmen – bitte Vorschlag der Felder im nächsten Bericht:
   AHSentinelFremdDB = { format = 2, maerkte = { ["forever.pvp.horde.eu"] = { quelle, stand, geholt, veraltet, felder, items }, … } } – nur die Märkte dieses
   Rechners; Format-1-Felder für pvp.horde.eu bleiben parallel, bis AHS Format 2 liest. AHS wählt je Figur den Markt über AHSentinelDB.markt (S2a).
