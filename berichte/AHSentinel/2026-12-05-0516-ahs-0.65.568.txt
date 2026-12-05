@@ -1,0 +1,27 @@
+AHSentinel 0.65.568 – AHS-DATEN-NUTZEN R1 (Abnahme Plan 05.12. 00:50: "R1 Lage + Trend mit Absturz-Sperre"): kein Kauf-Vorschlag bei fallendem Preis – umgesetzt, zur Prüfung
+Zeit 05:16 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.567 (R2) aufgebaut.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (AHAnalyzerPro.lua FlipCheck, API.lua, Locales, CHANGELOG; SN-Dateien Sniper/UI_Sniper/Watcher/UI_Watcher/Seller unverändert)
+  - A:FlipCheck: Stützt AHledger den Wiederverkauf (keine eigene Preisleiter, also fremdV) und liegt Ø7 mindestens RAUSCH = 25 % unter Ø30
+    (F:Trend d730 ≤ −0,25; RAUSCH aus Param, Rauschgrenze 30-Tage-Blick), gibt FlipCheck keinen Kauf-Vorschlag: why = "absturz", r.d730 mitgegeben.
+    Mit eigener Preisleiter: unverändert (eigene Daten massgebend). Trend-Aufruf in pcall.
+  - Wirkung überall, wo FlipCheck rechnet (gleiche Rechnung = keine Widersprüche): Heute tun/Flippen (Comfort), Markt-Reiter (UI_MarketView),
+    Lohnt-bis/Wege (Kern best.ahWhy = "absturz", Zähler ahWhy im Protokoll), Extras-Schnäppchen. Sniper und Wächter rufen FlipCheck nicht auf
+    (grep belegt) -> AHledger bleibt aus dem Sniper (Entscheid 04.12. 19:31).
+  - API (WorthUpTo-Notiz): "AH-Weg: Preis fällt stark (30 Tage) – kein Kauf-Vorschlag"; Locale-Schlüssel in allen 12 Sprachen.
+  - Psychologie (psychologie.md 3): Gier bremsen – kein Kauf-Hinweis auf ein fallendes Messer; nichts gesperrt, nur kein Vorschlag.
+  - "Lage im Band" als Anzeige steht schon im Trend-Text (Tooltip/Markt-Details, F:Trend); als Zusatz-Grund in "Heute tun" erst nach Beleg L3
+    (Prüfstein PRUEFSTEIN, 0.65.561) – so im Plan (R1 "nie allein").
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s510_absturz_sperre (7): Ø7 −30 % zu Ø30 -> kein Vorschlag (why absturz); −20 % -> keine Sperre; gleichbleibend -> keine; API WorthUpTo 6. Wert
+    "AH-Weg: Preis fällt stark …" bei Grund absturz, nicht bei anderem Grund (API-Zwischenspeicher dazwischen geleert); kein Lua-Fehler.
+    12 Sprachen PASS; Gegenprobe 0.65.567 FAIL (2: kein why absturz, kein API-Hinweis).
+  27 Szenarien zu Flip/Lohnt-bis/API/Heute tun/Kern/Fremd (deDE): 27 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 770 bestanden, 1 fehlgeschlagen (Gesamt 2253 s): s444_ttrez3_index_ohne_tafel "längstes Bild 8,4 ms (≤ 8)".
+    Einzeln je 3×: 0.65.567 8,3 (FAIL) / 7,8 / 6,1 ms, 0.65.568 7,5 / 8,1 (FAIL) / 8,6 (FAIL) ms – Streuung um die Grenze vorbestehend, gleich auf 567;
+    568 ändert nur FlipCheck/API, s444 misst den Rezept-Index (Tooltip). NIEDRIG, wie s448. SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+3. IM SPIEL: Item mit stark fallendem AHledger-Ø7 ohne eigene Preisleiter: kein Flip-Vorschlag; /ahs diag: Lohnt-bis-Zähler "absturz n".
+md5 Zip: 94e70a6bbc9ceb3542fe4ecce73ad866
+NÄCHSTE: 0.65.569 R4 (gebaut, FULL folgt), 0.65.570 R7 (gebaut nach Antwort 04:45), dann KENNUNG-FOREVER1 (HOCH), s478-Hilfe-Fusszeile, VS-RUCKEL2, Prüfstein-Auswahl.
