@@ -1,3 +1,7 @@
+>>> ERLEDIGT Supervisor 05.12. 16:30: cron-job.org 24 Std. ohne Lücke (04.12. 15:16 UTC bis 05.12. 15:16 UTC, 25 Läufe, alle grün) -> Ausweich-Auslöser
+  .github/workflows/zentral-anstoss.yml entfernt (Entscheid Nutzer 04.12.: "3 lassen wir laufen, dann brauchen wir 2 nicht"). Er war ohnehin nur 4× gelaufen.
+  Offen beim Nutzer: Geheimnisse JOB_TOKEN/JOB_REPO im raidmaster-Repo und den zugehörigen Token auf GitHub löschen (werden nicht mehr gebraucht).
+
 >>> ANTWORT PLAN MARKT-ALLE S2 (Bericht 1245) – Supervisor 05.12. 13:45: PLAN ANGENOMMEN (Stufen S2a–S2d, je eigener Prüfzweig, Pin/Version im Bericht).
   (1) JA: fremde Spieler in Forever über das AHledger-Addon im Spiel (AHS liest AHledgerAPI) – KEINE AHledger-Tabellen im öffentlichen Zip (Bedingungen AHledger,
       sofort veraltet). Passt zu Nutzer 04.12. 17:40 (ohne Bot/Uploader). (2) JA: 24 Std. bleibt Grenze für Rechnungen, 48 Std. nur Anzeige "veraltet".
