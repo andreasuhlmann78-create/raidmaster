@@ -1,14 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 04.12.2026 21:40 · Bot 1.5.204 (MN8b/MN8c, W4 Teil 2 angenommen)
+## Stand 05.12.2026 08:45 · Bot 1.5.204
 
 ## Gerade in Arbeit
-- W4-MESSEN: Teil 2 (Blizzard-Bedingungen, 4 offene Fragen F1–F4) im Bericht 2026-12-04-2014-w4-messen.txt.
-- WARTET auf Verbindung zum PC des Nutzers (device_bash, ssh mit Schlüssel aus Documents/RaidMaster-Server):
-  (1) blizzard_verdichten.py auf dem Server laufen lassen (scp nach /tmp, PYTHONPATH=/opt/raidmaster) -> W4 Teil 1 nachtragen;
-  (2) /tmp/lm.txt abholen -> Takt (MN8b a) nachtragen.
-  Nutzer 04.12. 21:39: "erst wieder am Montag an den Laptop" -> W4 Teil 1 und Takt frühestens Mo 07.12.
-  (/tmp/lm.txt kann bei einem Server-Neustart verloren gehen -> dann Takt-Messreihe neu starten.)
+- nichts. W4-MESSEN Teil 1 + Takt (MN8b a) gemessen: Bericht 2026-12-05-0843-w4-messen-teil1.txt (zur Prüfung).
+  Kurz: alles verdichtet 373 KB / gzip 191 KB (30'147 Items, ~12 B/Item); Blizzard-Takt stündlich zu fester Minute je Region/Version.
+- Übergabe-Text für andere Sitzungen: 2026-12-05-0441-uebergabe-w4-messen.txt (erledigt, PC-Sitzung hatte keinen Schlüssel).
+- Server-Zugang: Laptop des Nutzers (device_bash), ssh mit Schlüssel aus Documents/RaidMaster-Server; /tmp-Dateien der Messungen dort.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).

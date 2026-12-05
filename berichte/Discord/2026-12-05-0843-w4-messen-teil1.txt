@@ -1,0 +1,35 @@
+Bericht Discord-Sitzung – W4-MESSEN Teil 1 (Grösse) + MN8b Nachtrag (a) (Takt) – umgesetzt, zur Prüfung
+Stand 05.12.2026 08:43 (Europe/Zurich). Gemessen auf dem Bot-Server (Bot 1.5.204), Zugang über den Laptop des Nutzers (ssh).
+Ersetzt den offenen Punkt aus 2026-12-04-2014-w4-messen.txt und berichte/Supervisor/2026-12-05-0452-…-nicht-moeglich-pc.txt.
+
+1) GRÖSSE (blizzard_verdichten.py, Lauf 05.12.2026 07:42 UTC, eu und us; Verdichtung je Item: ID, tiefster Stückpreis, Gesamtmenge;
+   Format "id,preis,menge" Basis 36, eine Zeile je Item; Progression-Stückpreis = Sofortkauf/Menge, ohne Sofortkauf nicht gezählt)
+Teil                          | Teile | Auktionen | Items  | roh (B)     | verdichtet (B) | gzip -9 (B) | B/Item dicht | Dauer
+Retail-Waren eu               | 1     | 180'089   | 11'146 | 16'921'281  | 140'978        | 74'262      | 12,6         | 0,2 s
+Retail-Waren us               | 1     | 165'812   |  9'358 | 15'678'169  | 116'958        | 62'752      | 12,5         | 2,0 s
+Progression eu (alle Gruppen) | 25    |   9'054   |  3'935 |    945'234  |  47'442        | 21'661      | 12,1         | ~2,5 s
+Progression us (alle Gruppen) | 23    |  16'635   |  5'708 |  1'810'987  |  67'644        | 32'287      | 11,9         | ~14,4 s
+GESAMT                        | 50    | 371'590   | 30'147 | 35'355'671  | 373'022        | 190'962     | 12,4         | ~19 s (Summe der Einzelabrufe, ohne Token)
+- Auktionen der Progression aus den Einzelzeilen addiert (eu: 2123+1494+4667+2+590+178; us: 468+478+15063+38+220+368).
+  Items-Summen sind Summen je Gruppe (ein Item in zwei Gruppen zählt zweimal) – so, wie es je Realm-Gruppe ausgeliefert würde.
+- Progression mit Auktionen: eu nur 6 von 25 Gruppen (4440, 4441, 4454, 4456, 4474, 4476), us 6 von 23 (4372, 4384, 4385, 4667, 4669,
+  4727). Die übrigen 36 Gruppen (eu 19, us 17) antworten 200 mit 0 Auktionen (354 B). Grund: Verdacht, zu messen (leere oder stillgelegte Realms).
+- Grösste Gruppe: us 4385 mit 15'063 Auktionen -> 4'852 Items, 57 KB verdichtet / 27 KB gzip.
+- Nicht enthalten (gehört nicht zum Auftrag): Retail-Realm-Auktionen ohne Waren (eu 93, us 84 Gruppen, je bis 17 MB roh).
+- Speicher auf dem Server: Bot vorher ~835 MB belegt, Spitze während des Laufs 969 MB (Messung alle 2 s) -> +~135 MB, unkritisch.
+- Vergleich Forever-Format (~16 Zeichen/Item): dieses Format braucht ~12 B/Item (Basis 36, ohne Namen/Stufen).
+
+2) TAKT (MN8b a; Messreihe 04.12.2026 15:41–17:42 UTC, alle 10 Min., 13 Runden, alle Antworten 200)
+Ziel                  | Last-Modified-Folge (GMT)              | Takt   | sichtbar ab (erste Abfrage nach Wechsel)
+Retail eu 1084        | 15:36:21 -> 16:36:22 -> 17:36:21       | 60 Min | 16:41 bzw. 17:42 (≤ 6 Min. nach Last-Modified)
+Waren eu              | 15:36:21 -> 16:36:22 -> 17:36:21       | 60 Min | gleich wie Retail eu (gemeinsamer Stand)
+Progression eu 4440   | 15:13:18 -> 16:13:18 -> 17:13:18       | 60 Min | 16:21 bzw. 17:21 (Abfrage 16:11 noch alt; ≤ 8 Min.)
+Retail us 121         | 15:15:01 -> 16:15:01 -> 17:15:01       | 60 Min | 16:21 bzw. 17:21 (Abfrage 16:11 noch alt)
+Progression us 4372   | 15:14:37 -> 16:14:37 -> 17:14:37       | 60 Min | 16:21 bzw. 17:21
+- Bestätigt am 05.12. 07:42 UTC: Waren eu 07:36:21, Progression eu 07:13:18, Waren us 07:15:00, Progression us 07:14:37 – gleiche Minuten.
+- Ergebnis: stündlich, je Region und Spielversion zu fester Minute (eu Retail :36, eu Progression :13, us Retail :15, us Progression :14).
+  Genaue Verzögerung zwischen Last-Modified und Abrufbarkeit: mit 10-Minuten-Raster nur "höchstens 6–8 Min." belegt.
+- Folgerung (Vorschlag): Abruf je Region einmal pro Stunde, ~10 Min. nach der festen Minute; öfter bringt nichts.
+
+Rohdaten wurden nicht gespeichert und nicht ins Repo gelegt (nur Zahlen). Nichts ausgeliefert (Entscheid 19:16/20:25).
+Umgesetzt, zur Prüfung.
