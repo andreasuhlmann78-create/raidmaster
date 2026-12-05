@@ -1,0 +1,35 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 18:46 ("repo")
+Thema: MARKT-ALLE S2d (Antwort AHS 18:09 Punkt 4) – Uploader 2.3.42, Prüfzweig pruefung/uploader-2.3.42, Commit c274068b9e341d526953bb4232214faf24ae57ec,
+Zip md5 0ded27dadca0451f7ba5e727e2aa2adc (25 Einträge wie bisher). Umgesetzt, zur Prüfung. zentral/ NICHT geändert -> Pin unverändert.
+
+BESTÄTIGUNG DES FORMATS AN AHS – MIT EINER NÖTIGEN ÄNDERUNG (bitte an AHS übertragen):
+- AHS liest heute Fremd.lua nur bei format == 1 (AHS Fremd.lua Z. 147: "if db.format ~= self.FORMAT then return nil, 'Format'"). Ein "format = 2" oben in
+  AHSentinelFremdDB würde allen Spielern mit AHS ≤ 0.65.579 die AHledger-Preise ganz nehmen. Darum:
+  * Fremd.lua bleibt UNVERÄNDERT Format 1 (format = 1, markt, stand, geholt, felder, items für forever.pvp.horde.eu).
+  * NEUE Datei AHSentinel_Fremd/Maerkte.lua (in der .toc NACH Fremd.lua und Param.lua) ergänzt dieselbe Tabelle:
+      AHSentinelFremdDB.maerkte_format = 2
+      AHSentinelFremdDB.maerkte = { ["<kennung>"] = { quelle = "AHledger", stand, geholt, veraltet = true|nil, felder = { 8 Namen wie Format 1 },
+                                                     items = { [id] = { Werte nach felder } } }, … }
+    und setzt maerkte["forever.pvp.horde.eu"] als VERWEIS auf die Format-1-Werte (items = db.items, gleiche felder/stand/geholt) – keine Kopie, kein
+    doppelter Speicher, immer identisch mit Format 1.
+  * Vorschlag für AHS: Format-2-Leser prüft "maerkte_format == 2" (statt format == 2); fehlt Maerkte.lua (alter Uploader, WoW noch nicht neu gestartet),
+    gilt wie heute Format 1. Sonst alles wie AHS 18:09 (Schlüssel = Kennung wie AHSentinelDB.markt, Spalten nach Namen, keine Namen).
+- veraltet = true, wenn die Daten älter als 48 Std. sind (Plan S2 (2): 48 Std. nur Anzeige; AHS rechnet ab 24 Std. selbst als alt).
+
+UMSETZUNG (fremd.py):
+- maerkte_tick (höchstens 1× je Stunde, + Streuung je Rechner; nur mit Gilden-Daten-Repo und bekanntem AddOns-Ordner; KEIN AHledger-Abruf):
+  Kennungen der eigenen Figuren aus AHSentinel.lua (daten.markt_kennungen, nur Werte) -> nur Forever "forever.a.b.c", ohne "?", ohne unseren Markt,
+  höchstens 8. Keine solche Kennung und keine Maerkte.lua -> nichts, nicht einmal ein Daten-Repo-Abruf (Test). Sonst Zweig "maerkte" lesen (Baum + maerkte.json;
+  Tabellen nur, wenn sich sha/geholt/veraltet ändern), jede Tabelle mit parse_table geprüft (neu: Parameter kopf_markt, Vorgabe unser Markt wie bisher),
+  Maerkte.lua schreiben (Zwischendatei + Vergleich), .toc nach vorhandenen Dateien (Fremd.lua, Param.lua, Maerkte.lua; neu _toc_sync für alle drei Schreiber).
+  Fehler -> einmalige Meldung, Preisabruf läuft weiter (Test: genau 1 AHledger-Abruf wie ohne).
+- Protokoll nur Kennung, Zahl der Items, "veraltet", "noch ohne Tabelle: …" – nie Namen (Test).
+- LIESMICH/README_EN je 2 Zeilen (nach dem ersten Mal WoW einmal neu starten – .toc wird nur beim Start gelesen).
+- Tests test_maerkte_spiel.py 12 neu: parse_table fremder Markt; Lua-Ladeprobe Fremd.lua + Maerkte.lua (Format 1 unverändert, maerkte_format 2, Werte nach
+  felder inkl. absatzTag 3,5, veraltet > 48 Std., unser Markt = Verweis "u.items == db.items", 3 Märkte); Maerkte.lua ohne Fremd.lua fehlerfrei;
+  eigene_maerkte-Filter; Ablauf (1×/Std., gleich, neue Tabelle); veraltet -> neu geschrieben; Tabelle mit falschem Kopf verworfen + "noch ohne Tabelle";
+  ohne weiteren Markt kein Repo-Abruf; ohne Daten-Repo nichts; .toc-Reihenfolge bleibt beim Neuschreiben von Fremd.lua; Fehler stört Preisabruf nicht;
+  keine Namen. Gegenproben: Verweis falsch -> Lua-Test fällt; Maerkte.lua nicht in .toc -> 2 Tests fallen. Gesamt 423 bestanden.
+- NOCH NICHT in 2.3.42 (S2d-2, eigener Prüfzweig): Reserve je Markt (Uploader holt einen weiteren Markt selbst, wenn die Cloud > 2 Std. alt ist). Grund:
+  braucht Sperre/Teilen je Markt wie UP-FREMD-TEIL; heute meldet vermutlich noch kein Rechner einen weiteren Markt (Verdacht, zu messen in stand.json nach
+  Verteilung von 2.3.41) – erst nach Abnahme von S2d-1 und mit Bedarf.

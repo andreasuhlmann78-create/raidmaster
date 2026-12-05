@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 18:40 · Uploader 2.3.41 · Pin 50f161d7 · Prüfzweige gehirn-besser1 (89fb36f0), gehirn-3a (d2c3c4c8) · Wecker AUS
+## Stand 05.12.2026 18:46 · Uploader 2.3.41 (main) · Prüfzweige gehirn-besser1, gehirn-3a, uploader-2.3.42 (S2d, md5 0ded27da) · Pin 50f161d7 · Wecker AUS
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. GEHIRN-BESSER1 (1)+3a zur Abnahme (Bericht 1840, Plan 3b–3e); S2d Format 2 (Antwort AHS 18:09) bauen; ab 06.12. täglich Prüfstein-Zahlen; 3b/3c vorbauen.
+1. Zur Abnahme: GEHIRN-BESSER1 (1)+3a (Bericht 1840), S2d 2.3.42 Maerkte.lua (Bericht 1846, Format-Änderung an AHS). Dann: ab 06.12. täglich Prüfstein-Zahlen; 3b/3c vorbauen; S2d-2 Reserve.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
