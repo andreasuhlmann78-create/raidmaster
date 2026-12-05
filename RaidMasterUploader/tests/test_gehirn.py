@@ -140,48 +140,46 @@ class JournalUndMessen(unittest.TestCase):
         # bestes (k, h): k 20, h 6 Std. -> w = 3/23 × 1 = 0,1304 -> 0,1304 × 100 + 0,8696 × 150 = 143,48 -> |143,48 − 150| / 150 = 0,0435
         self.assertEqual((p["k"], p["h_std"], p["neu_median"]), (20, 6, 0.0435))
         an, modus, grund = gehirn.entscheid(p)
-        self.assertEqual((an, modus), (True, "gemessen"))
-        self.assertTrue(grund.startswith("neu messbar besser"))
+        self.assertEqual((an, modus), (True, "nutzer"))
+        self.assertIn("gemessen besser (Median 0.0435 gegen 0.3333", grund)
 
-    def test_messen_neu_schlechter_aus(self):
+    def test_messen_neu_schlechter_bleibt_an_und_meldet(self):
         t = T0 - T0 % H
         journal = {"runden": {str(t): {str(i): [100, 100, 3, 0, 300] for i in range(1, 301)}}}
         p = gehirn.messen(journal, {i: [(t + 30 * H, 100, 5)] for i in range(1, 301)}, t + 40 * H)
         an, modus, grund = gehirn.entscheid(p)
-        self.assertEqual((an, modus), (False, "gemessen"))
-        self.assertTrue(grund.startswith("gemessen schlechter ("))
+        self.assertEqual((an, modus), (True, "nutzer"))                    # GEHIRN-BESSER1: schlechter -> bleibt an …
+        self.assertIn("gemessen schlechter (", grund)                     # … und meldet es
+        self.assertIn("muss besser werden", grund)
 
-    # -- GEHIRN-AN1 (Entscheid Nutzer 05.12. 09:00): grundsätzlich an, Sicherung schaltet bei gemessen schlechter aus --------------------------------
+    # -- GEHIRN-BESSER1 (Entscheid Nutzer 05.12. 17:34): immer an; der Prüfstein meldet nur (Grenze 2 % in Median UND Mittel) -------------------------
     def p(self, faelle, alt_med, alt_mit, neu_med, neu_mit):
         return {"faelle": faelle, "alt_median": alt_med, "alt_mittel": alt_mit, "neu_median": neu_med, "neu_mittel": neu_mit}
 
-    def test_an1_unter_200_faellen_an(self):
-        self.assertEqual(gehirn.entscheid(self.p(199, 0.1, 0.2, 0.5, 0.9))[:2], (True, "nutzer"))       # auch wenn viel schlechter
-        self.assertEqual(gehirn.entscheid({"faelle": 0})[:2], (True, "nutzer"))
-        self.assertIn("Entscheid Nutzer 05.12.", gehirn.entscheid({"faelle": 0})[2])
+    def meldung(self, p, **kw):
+        an, modus, grund = gehirn.entscheid(p, **kw)
+        self.assertEqual((an, modus), (True, "nutzer"), grund)             # in JEDEM Fall an
+        self.assertTrue(grund.startswith("Entscheid Nutzer 05.12.; "), grund)
+        return grund.split("; ", 1)[1].split(" (")[0]
 
-    def test_an1_grenze_genau_2_prozent(self):
-        # schlechter: genau +2 % in Median UND Mittel -> aus; knapp darunter in einem der beiden -> an (nutzer)
-        self.assertEqual(gehirn.entscheid(self.p(200, 0.10, 0.20, 0.102, 0.204))[:2], (False, "gemessen"))
-        self.assertEqual(gehirn.entscheid(self.p(200, 0.10, 0.20, 0.1019, 0.204))[:2], (True, "nutzer"))
-        self.assertEqual(gehirn.entscheid(self.p(200, 0.10, 0.20, 0.102, 0.2039))[:2], (True, "nutzer"))
-        # besser: genau −2 % in beiden -> an (gemessen)
-        self.assertEqual(gehirn.entscheid(self.p(200, 0.10, 0.20, 0.098, 0.196))[:2], (True, "gemessen"))
-        # alt 0: neu > 0 = schlechter, neu 0 = gleich
-        self.assertEqual(gehirn.entscheid(self.p(200, 0.0, 0.0, 0.01, 0.01))[:2], (False, "gemessen"))
-        self.assertEqual(gehirn.entscheid(self.p(200, 0.0, 0.0, 0.0, 0.0))[:2], (True, "nutzer"))
-        # wie zuletzt live (10,02 gegen 9,74 % = +2,9 %; Mittel 21,02 gegen 20,62 = +1,9 %) -> Mittel < 2 % schlechter -> bleibt an
-        self.assertEqual(gehirn.entscheid(self.p(6918, 0.0974, 0.2062, 0.1002, 0.2102))[:2], (True, "nutzer"))
+    def test_unter_200_faellen(self):
+        self.assertEqual(self.meldung(self.p(199, 0.1, 0.2, 0.5, 0.9)), "Prüfstein: 199 gereifte Fälle mit alt, < 200")
+        self.assertEqual(self.meldung({"faelle": 0}), "Prüfstein: 0 gereifte Fälle mit alt, < 200")
 
-    def test_an1_beide_richtungen_mit_gedaechtnis(self):
+    def test_grenze_genau_2_prozent(self):
+        self.assertEqual(self.meldung(self.p(200, 0.10, 0.20, 0.102, 0.204)), "gemessen schlechter")
+        self.assertEqual(self.meldung(self.p(200, 0.10, 0.20, 0.1019, 0.204)), "Prüfstein ohne klares Ergebnis")
+        self.assertEqual(self.meldung(self.p(200, 0.10, 0.20, 0.102, 0.2039)), "Prüfstein ohne klares Ergebnis")
+        self.assertEqual(self.meldung(self.p(200, 0.10, 0.20, 0.098, 0.196)), "gemessen besser")
+        self.assertEqual(self.meldung(self.p(200, 0.10, 0.20, 0.0981, 0.196)), "Prüfstein ohne klares Ergebnis")
+        self.assertEqual(self.meldung(self.p(200, 0.0, 0.0, 0.01, 0.01)), "gemessen schlechter")      # alt 0, neu > 0
+        self.assertEqual(self.meldung(self.p(200, 0.0, 0.0, 0.0, 0.0)), "Prüfstein ohne klares Ergebnis")
+        self.assertEqual(self.meldung(self.p(6918, 0.0974, 0.2062, 0.1002, 0.2102)), "Prüfstein ohne klares Ergebnis")
+
+    def test_kein_gedaechtnis_mehr(self):
         schlechter = self.p(300, 0.10, 0.20, 0.12, 0.25)
-        mitte = self.p(300, 0.10, 0.20, 0.101, 0.201)
-        besser = self.p(300, 0.10, 0.20, 0.09, 0.18)
-        self.assertEqual(gehirn.entscheid(schlechter)[:2], (False, "gemessen"))
-        self.assertEqual(gehirn.entscheid(mitte, vorher_gemessen_aus=True)[:2], (False, "gemessen"))      # bleibt aus, bis ≥ 2 % besser
-        self.assertEqual(gehirn.entscheid(self.p(10, 0, 0, 0, 0), vorher_gemessen_aus=True)[:2], (False, "gemessen"))
-        self.assertEqual(gehirn.entscheid(besser, vorher_gemessen_aus=True)[:2], (True, "gemessen"))
-        self.assertEqual(gehirn.entscheid(mitte)[:2], (True, "nutzer"))
+        self.assertEqual(self.meldung(schlechter, vorher_gemessen_aus=True), "gemessen schlechter")
+        self.assertEqual(self.meldung(self.p(300, 0.10, 0.20, 0.101, 0.201), vorher_gemessen_aus=True), "Prüfstein ohne klares Ergebnis")
 
     def test_messen_ohne_gereifte_faelle(self):
         p = gehirn.messen({"runden": {}}, {}, T0)
@@ -240,9 +238,40 @@ class ImJob(unittest.TestCase):
         self.assertEqual(self.lauf(t + 30 * H + 60), "gerechnet")
         meta = json.loads(self.zweig()[gehirn.META])
         self.assertEqual(meta["pruefung"]["faelle"], 300)
-        self.assertEqual((meta["an"], meta["modus"]), (True, "gemessen"))
+        self.assertEqual((meta["an"], meta["modus"], meta["an_regel"]), (True, "nutzer", 2))
+        self.assertIn("gemessen besser (", meta["grund"])
+        self.assertIn("gemessen besser (", "\n".join(self.out))                                  # im Protokoll gemeldet
         self.assertEqual(meta["journal_runden"], [t, t + 30 * H])
         self.assertIn(b"\tan = true,", self.zweig()[gehirn.PARAM])
+
+    def test_gemessen_schlechter_bleibt_an_im_job(self):
+        t = T0 - T0 % H
+        ids = range(1, 301)
+        hist1 = {i: [(t - k * H, 100) for k in range(3)] for i in ids}
+        self.lage(hist1, {i: (150, 150, 1, 150, 150, 10) for i in ids}, t)
+        self.lauf(t + 60)
+        hist2 = {i: hist1[i] + [(t + 30 * H, 100)] for i in ids}                         # Ziel 100: alt (100) trifft, neu (näher an 150) nicht
+        self.lage(hist2, {i: (150, 150, 1, 150, 150, 10) for i in ids}, t + 30 * H)
+        self.assertEqual(self.lauf(t + 30 * H + 60), "gerechnet")
+        meta = json.loads(self.zweig()[gehirn.META])
+        self.assertEqual((meta["pruefung"]["faelle"], meta["an"], meta["modus"]), (300, True, "nutzer"))
+        self.assertIn("gemessen schlechter (", meta["grund"])
+        self.assertIn(b"\tan = true,", self.zweig()[gehirn.PARAM])
+        self.assertIn("gemessen schlechter (", "\n".join(self.out))
+
+    def test_alte_fassung_aus_wird_wieder_ein(self):
+        t = T0 - T0 % H
+        self.lage({i: [(t - H, 100)] for i in range(1, 50)}, {i: (150, 150, 1, 150, 150, 10) for i in range(1, 50)}, t)
+        orig, regel = gehirn.entscheid, gehirn.AN_REGEL
+        gehirn.entscheid, gehirn.AN_REGEL = (lambda p, v=False: (False, "gemessen", "gemessen schlechter (alt)")), 1   # wie Fassung 1 nach "aus"
+        try:
+            self.lauf(t + 60)
+        finally:
+            gehirn.entscheid, gehirn.AN_REGEL = orig, regel
+        self.assertIn(b"\tan = false,", self.zweig()[gehirn.PARAM])
+        self.assertEqual(self.lauf(t + 120), "gerechnet")                                # andere Fassung -> neu gerechnet, obwohl gleiche Lage
+        self.assertIn(b"\tan = true,", self.zweig()[gehirn.PARAM])
+        self.assertIn("Gehirn: Schalter wieder EIN (Entscheid Nutzer 05.12. 17:34", "\n".join(self.out))
 
     def test_gleiche_lage_nichts_neu_und_gleiches_ergebnis(self):
         t = T0 - T0 % H

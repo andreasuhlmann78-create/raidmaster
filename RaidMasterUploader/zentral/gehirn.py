@@ -293,14 +293,16 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
 
 
 AN_GRUND_NUTZER = "Entscheid Nutzer 05.12."
-AN_REGEL = 1                                  # GEHIRN-AN1: Fassung der Schaltregel (in gehirn.json; andere Fassung -> neu rechnen)
+AN_REGEL = 2                                  # GEHIRN-BESSER1 (Entscheid Nutzer 05.12. 17:34): Fassung 2 = nie automatisch aus (in gehirn.json; andere Fassung -> neu rechnen)
 
 
 def entscheid(p: dict, vorher_gemessen_aus: bool = False) -> tuple[bool, str, str]:
-    """GEHIRN-AN1 (Entscheid Nutzer 05.12. 09:00 "Gehirn ganz einschalten"): (an, modus, grund). Grundsätzlich AN (modus "nutzer"); Sicherung:
-    - ≥ MIN_FAELLE gereifte Fälle mit alt UND neu im Median UND Mittel ≥ 2 % SCHLECHTER als alt -> AUS, modus "gemessen", "gemessen schlechter (x gegen y)";
-    - ≥ MIN_FAELLE und neu im Median UND Mittel ≥ 2 % BESSER -> AN, modus "gemessen", "neu messbar besser";
-    - dazwischen (oder < MIN_FAELLE): war es "gemessen aus", bleibt es aus, bis neu ≥ 2 % besser ist; sonst AN (modus "nutzer")."""
+    """GEHIRN-BESSER1 (Entscheid Nutzer 05.12. 17:34: "Das Gehirn muss sich nicht abschalten … es muss ganz einfach besser werden"): (an, modus, grund).
+    IMMER an (modus "nutzer") – der Prüfstein misst weiter und MELDET nur (grund, Protokoll, gehirn.json), er schaltet nichts:
+    - ≥ MIN_FAELLE gereifte Fälle und neu im Median UND Mittel ≥ 2 % schlechter als alt -> "gemessen schlechter (x gegen y)";
+    - ≥ MIN_FAELLE und neu im Median UND Mittel ≥ 2 % besser -> "gemessen besser (x gegen y)";
+    - sonst "Prüfstein ohne klares Ergebnis" bzw. "< MIN_FAELLE gereifte Fälle".
+    vorher_gemessen_aus: wird nicht mehr verwendet (Fassung 1, GEHIRN-AN1) – nur für alte Aufrufe behalten."""
     def faktor(neu, alt):                      # neu ÷ alt, auf 9 Stellen gerundet (genau 2 % darf nicht an Rechen-Rundung scheitern)
         if alt == 0:
             return 1.0 if neu == 0 else math.inf
@@ -311,15 +313,11 @@ def entscheid(p: dict, vorher_gemessen_aus: bool = False) -> tuple[bool, str, st
         zahlen = f"Median {p['neu_median']} gegen {p['alt_median']}, Mittel {p['neu_mittel']} gegen {p['alt_mittel']}"
         f_med, f_mit = faktor(p["neu_median"], p["alt_median"]), faktor(p["neu_mittel"], p["alt_mittel"])
         if f_med >= 1 + VERBESSERUNG and f_mit >= 1 + VERBESSERUNG:
-            return False, "gemessen", f"gemessen schlechter ({zahlen})"
+            return True, "nutzer", f"{AN_GRUND_NUTZER}; gemessen schlechter ({zahlen}) – bleibt an, muss besser werden"
         if f_med <= 1 - VERBESSERUNG and f_mit <= 1 - VERBESSERUNG:
-            return True, "gemessen", f"neu messbar besser ({zahlen})"
-        if vorher_gemessen_aus:
-            return False, "gemessen", f"gemessen schlechter, noch nicht 2 % besser ({zahlen})"
-        return True, "nutzer", f"{AN_GRUND_NUTZER} (Prüfstein ohne klares Ergebnis: {zahlen})"
-    if vorher_gemessen_aus:
-        return False, "gemessen", f"gemessen schlechter, zu wenige neue Fälle ({n} < {MIN_FAELLE})"
-    return True, "nutzer", f"{AN_GRUND_NUTZER} (Prüfstein: {n} gereifte Fälle mit alt, < {MIN_FAELLE})"
+            return True, "nutzer", f"{AN_GRUND_NUTZER}; gemessen besser ({zahlen})"
+        return True, "nutzer", f"{AN_GRUND_NUTZER}; Prüfstein ohne klares Ergebnis ({zahlen})"
+    return True, "nutzer", f"{AN_GRUND_NUTZER}; Prüfstein: {n} gereifte Fälle mit alt, < {MIN_FAELLE}"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -408,9 +406,9 @@ class Gehirn:
             journal["runden"][str(stand)] = runde(hist, table, stand, unpl)
         for s in [s for s in journal["runden"] if int(s) < jetzt - JOURNAL_ALTER]:
             del journal["runden"][s]
-        an, modus, grund = entscheid(p, alt_meta.get("modus") == "gemessen" and alt_meta.get("an") is False)
-        if alt_meta.get("an") is not None and alt_meta.get("an") != an:
-            self.log(f"Gehirn: Schalter {'EIN' if an else 'AUS'} ({grund}).")
+        an, modus, grund = entscheid(p)                                       # GEHIRN-BESSER1: immer an, Prüfstein meldet nur
+        if alt_meta.get("an") is False:
+            self.log(f"Gehirn: Schalter wieder EIN (Entscheid Nutzer 05.12. 17:34: nie mehr automatisch aus) – {grund}.")
         k, h = p["k"], p["h_std"] * STUNDE
         wichtig = sorted(set(hist) | set(table), key=lambda i: (-((table.get(i) or (0,) * 8)[0] or 0) * ((table.get(i) or (0,) * 8)[7] or 0),
                                                               -len(hist.get(i, ())), i))
