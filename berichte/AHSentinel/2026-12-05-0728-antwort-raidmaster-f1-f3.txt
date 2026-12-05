@@ -1,0 +1,37 @@
+AHSentinel – ANTWORT auf FRAGEN F1–F3 von RaidMaster (GEHIRN Stufe 2; Bericht RaidMaster 0700, übertragen Supervisor 07:15)
+Projekt-Sitzung AHSentinel, 05.12.2026. Belegt im Code 0.65.571 (Datei:Zeile). Bitte an RaidMaster weitergeben.
+
+F1 – Startwert ("alt") für Ln:Limits (Learn.lua:429) und Fc:BuyPrediction (Forecast.lua:475) bei wenigen eigenen Preisen
+  Beide rechnen mit dem EIGENEN Marktwert, nicht mit AHledger:
+  - Ln:Limits -> Ln:MarketValue = A:GetMarketValue (Learn.lua:416, nur eigene/Gilden-Preise, KEIN MarketValueBlend).
+  - Fc:BuyPrediction -> A:RealValue(id, 1) -> A:RealPrice -> A:PriceInfo (AHAnalyzerPro.lua:2571): aktueller Scan-Preis, wenn im letzten Scan
+    und zwischen 0,10× und 3,00× Marktwert (OUTLIER_LOW/HIGH, Z. 2510), sonst Marktwert; danach Netto (5 %), erwarteter Einzahlungsverlust (Forever),
+    mindestens Händlerpreis; Wiederverkauf höchstens A:ResalePrice × (1 − 5 %); Entzaubern statt dessen, wenn D:Prior und mehr wert.
+  A:GetMarketValue (AHAnalyzerPro.lua:2389), genau:
+  - Fenster MARKET_DAYS = 14 Tage (Z. 29); nur bestätigte Preise (Kennzeichen unbestätigt aus), Preis > 0; Sync-/Gildenpreise zählen mit.
+  - je Stunde EIN Wert (Median der Preise dieser Stunde, G4); MINDESTENS 3 solche Stundenwerte, sonst nil = unbekannt, rechnet nirgends mit (TT3).
+    -> bei ≤ 2 Stundenwerten: KEIN Startwert (Limits nil, BuyPrediction nur Händlerpreis bzw. nil). Bei 3–5: die Regel unten.
+  - Mondpreise raus: Einzelwert > 3× Median und "odd" (A:IsOddPrice), nur wenn etwas übrig bleibt.
+  - Lockangebote raus: Menge ≤ BAIT_QTY 2 und Preis < BAIT_FACTOR 0,6 × Median (Z. 2307/2308), nur wenn ≥ 3 übrig bleiben.
+  - gewichteter Median, Gewicht 0,5^((neuester − t) / 3 Tage) (MARKET_HALFLIFE 3, Z. 2274); bei Gleichstand Mittel der beiden mittleren.
+  Ln:Limits zusätzlich: erst ab MIN_LIMIT_N = 10 Fällen Item + Warengruppe (Learn.lua:43), sonst nil. Normalpreis = Marktwert × höchste Preislage
+  aus REL_REP {0,88 0,94 1,00 1,065 1,15} mit Verkaufschance ≥ 0,8 (NORMAL_P), Chance = Beta-Mischung Start -> Alle -> Gruppe -> Item mit K = 10
+  (Ln:Chance Learn.lua:150; START {0,75 0,60 0,50 0,35 0,20} je Preislage × START_DUR {2: 0,5, 8: 0,75, 24: 1}); Höchst = Normal × 1,25;
+  Mindest = (Händler/Einstand + erwarteter Einzahlungsverlust) / (1 − 5 %).
+  => "alt" im Prüfstein = genau A:GetMarketValue oben (≥ 3 Stundenwerte in 14 Tagen, gewichteter Median HL 3 Tage, ohne Mond-/Lockpreise).
+
+F2 – Fc:Group (Forecast.lua:263–309), vollständig:
+  1. Item in D.MATERIALS (Entzauber-Materialien, Disenchant.lua:312) -> "de"
+  2. Klasse 2 (Waffe) oder 4 (Rüstung): Qualität ≥ 3 -> "gear3", sonst "gear2" (Qualität noch unbekannt -> "gear2", nicht gemerkt)
+  3. Klasse 0 (Verbrauchbar) -> "consum"
+  4. Klasse 7 (Handwerkswaren): Unterklasse 12 -> "de", 5 -> "cloth", 6 -> "leather", 7 -> "metal", 9 -> "herb"; andere Unterklassen -> "misc"
+  5. alles andere (auch Item noch nicht geladen, ohne GetItemInfoInstant) -> "misc"
+  Quelle: GetItemInfo (gedrosselt A:ItemInfoAllowed), sonst GetItemInfoInstant (Klasse/Unterklasse ohne Laden); Ergebnis je Item gemerkt.
+  Namen (Fc.GROUP_NAMES): de Staub/Essenz/Splitter, cloth Stoff, leather Leder, metal Erz/Barren/Stein, herb Kräuter, consum Tränke/Verbrauch,
+  gear2 Ausrüstung grün, gear3 Ausrüstung blau+, misc Sonstiges. (Unterklasse 7 "metal" umfasst Erz/Barren/Stein.)
+
+F3 – Param.lua kompakt items[id] = { prior, w, n, status } mit felder = { "prior","w","n","status" }, Format 1:
+  0.65.571 liest NUR benannte Felder (P:Item Param.lua: e.prior/e.w/e.status) – kompakt käme still als "keine Werte" an (kein Fehler, Rückfall).
+  ANGEPASST in 0.65.572 (gebaut, Test s518): P:Item liest beide Formen – mit db.felder nach Stelle (Reihenfolge frei), ohne felder benannt wie bisher;
+  n wird mitgegeben; status "e"/"m"/"a" wird nur weitergereicht (Stufe 1 wendet nichts an). Kein Einwand – bitte so liefern. P:State prüft weiter nur
+  "Eintrag ist Tabelle", Grenzen MAX_ITEMS 3000 / MAX_GRUPPEN 64 unverändert.
