@@ -1,3 +1,10 @@
+>>> AUFTRAG AHS-MA-AKTUALISIEREN1 (Nutzer 05.12. 17:54: "Aktualisieren bringt im Moment eigentlich nichts … aber Unterbietung prüfen schon … bitte zusammennehmen und
+  Aktualisieren nennen"; Supervisor einverstanden): In Verkaufen › Meine Auktionen EIN Knopf "Aktualisieren" = eigene Auktionen neu vom Server laden UND danach die
+  Angebote aller angebotenen Items prüfen (bisher "Unterbietung prüfen"). Knopf "Unterbietung prüfen" entfällt. Tooltip beschreibt beides kurz. Fortschritt sichtbar
+  ("Prüfe 2 von 5 Items …"), Abbruch möglich, Server-Drossel beachten (keine Anfrageflut bei vielen Items – Takt wie bisher bei "Unterbietung prüfen"), Leistung
+  (leistung.md). Falls die Prüfung in Seller.lua (SN) liegt: nur Knopf/Ablauf zusammenlegen, keine Preis-/Verkaufslogik – deckt die Freigabe 18:00 (Anzeige in
+  Meine Auktionen) nur, wenn es nichts an Entscheiden ändert; sonst Bericht zuerst. Mit AHS-MA-ABBRUCH1 zusammen bauen. Test + Gegenprobe; 12 Locales.
+
 >>> FELDBELEG 13 zu AHS-MA-ABBRUCH1 Nebenfrage "0 unterboten" (Supervisor 05.12. 18:00; zwei Nutzer-Bilder 17:51, 0.65.578, Verkaufen › Meine Auktionen nach
   "Aktualisieren" und "Unterbietung prüfen" – Bilder bleiben privat, Spielernamen):
   Kopf "2 aktiv · 0 unterboten". Zeilen: Kleiner leuchtender Splitter 7 × 38s98, Günstigstes 38s96, Status "liegen lassen"; Seelenstaub 80 × 5s82, Günstigstes
