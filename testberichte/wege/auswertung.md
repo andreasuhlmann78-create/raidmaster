@@ -428,7 +428,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3386, Knoten 1204, zusammenhängende Teile 4
+- Wegstücke 3387, Knoten 1204, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1200 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 2 Knoten, Bereich 61–61 / 47–51
@@ -470,7 +470,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Shen'dralas (2652)
 
-- Wegstücke 701, Knoten 681, zusammenhängende Teile 5
+- Wegstücke 702, Knoten 681, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 647 Knoten, Bereich 21–73 / 5–81
   - Teil 2: 14 Knoten, Bereich 32–34 / 10–24

@@ -1,0 +1,61 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796492983-fdca01",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796492983,
+ "version": "3.13.36",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle"
+     ],
+     "n": 1,
+     "p": [
+      63.8,
+      36.3,
+      62.4,
+      36.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  },
+  {
+   "edges": [
+    {
+     "n": 1,
+     "p": [
+      69.7,
+      71.9,
+      69.3,
+      71.2
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 2652,
+   "name": "Shen'dralas"
+  }
+ ]
+}
