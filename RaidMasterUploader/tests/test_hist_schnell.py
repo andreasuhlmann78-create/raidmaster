@@ -1,4 +1,4 @@
-"""AHL-HIST1-SCHNELL + AHL-HIST1-502b: Preisgeschichte schneller (Rest-Pause 2,5 s, bis 400 je Lauf, nach 429 Pausen ×2 bis 6 s);
+"""AHL-HIST1-SCHNELL + AHL-HIST1-502b: Preisgeschichte schneller (Rest-Pause 1,5 s, bis 600 je Lauf, nach 429 Pausen ×2 bis 6 s);
 lesende GitHub-Aufrufe bei 5xx wiederholt; bricht ein Lauf ab, wird Geholtes vorher gesichert und kein Block geleert. Mit Gegenproben."""
 from __future__ import annotations
 
@@ -93,14 +93,14 @@ class Schnell(unittest.TestCase):
             th.FakeGitHub = orig
 
     def test_konstanten(self):
-        self.assertEqual((historie.REST_PAUSE, historie.REST_JE_LAUF, historie.ERST_PAUSE, historie.PAUSE_MAX), (2.5, 400, 3.0, 6.0))
+        self.assertEqual((historie.REST_PAUSE, historie.REST_JE_LAUF, historie.ERST_PAUSE, historie.PAUSE_MAX), (1.5, 600, 3.0, 6.0))
 
     def test_429_pausen_der_folgenden_laeufe_verdoppelt_bis_6(self):
-        erwartet = [(3.0, 2.5), (6.0, 5.0), (6.0, 6.0), (6.0, 6.0)]                  # Faktor 1, 2, 4 (gekappt), 4 (bleibt)
+        erwartet = [(3.0, 1.5), (6.0, 3.0), (6.0, 6.0), (6.0, 6.0)]                  # Faktor 1, 2, 4 (gekappt), 4 (bleibt)
         for k, (e, rp) in enumerate(erwartet):
             index, _ = self.zweig() if historie.ZWEIG in self.gh.refs else ({}, None)
             faktor = float(index.get("pause_faktor") or 1)
-            self.assertEqual((min(3.0 * faktor, 6.0), min(2.5 * faktor, 6.0)), (e, rp))
+            self.assertEqual((min(3.0 * faktor, 6.0), min(1.5 * faktor, 6.0)), (e, rp))
             n = len(self.net.calls)
             stopp = self.order[n + (320 if n == 0 else 20)]                            # nach (300 Top +) 20 Rest kommt 429
             self.net.sonder[stopp] = (429, {}, b"")
@@ -128,7 +128,8 @@ class Schnell(unittest.TestCase):
         self.api.sleep = lambda s: None
 
     def test_abbruch_beim_block_lesen_sichert_geholtes_und_leert_keinen_block(self):
-        self.lauf()                                                                    # Lauf 1: 434 Items in Blöcken
+        self.lauf()                                                                    # Lauf 1: 513 Items in Blöcken
+        n1 = len(self.net.calls)
         index1, bloecke1 = self.zweig()
         self.stunde()
         c = self.gh.commits[self.gh.refs[historie.ZWEIG]]
@@ -141,7 +142,7 @@ class Schnell(unittest.TestCase):
         index2, bloecke2 = self.zweig()
         for p, b in bloecke1.items():                                                  # kein Block geleert, nichts verloren
             self.assertTrue(set(b) <= set(bloecke2[p]), p)
-        geholt = [str(c[0]) for c in self.net.calls[434:]]
+        geholt = [str(c[0]) for c in self.net.calls[n1:]]
         self.assertEqual(len(geholt), 1)                                               # Abbruch beim ersten Block-Lesen
         self.assertNotIn(geholt[0], index2["items"])                                   # Item ohne Block-Daten NICHT als geholt gemerkt
         self.assertIn("Historie: Lauf bricht ab (GitHubError)", "\n".join(self.logs))
