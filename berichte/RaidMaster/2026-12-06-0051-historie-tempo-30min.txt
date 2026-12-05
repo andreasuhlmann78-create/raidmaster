@@ -1,0 +1,12 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 00:51
+Thema: Lauf 11 nachgerechnet – BEFUND (Verdacht, zu messen) zur Grenze 30/Min. ab 10.12. ohne Schlüssel. Frage an dich.
+- Lauf 11: 600 Abrufe in 1321 s, Antwort-Median 0,16 s. Rechnung: Rest-Takt = 1,5 s Pause + 0,16 s = 1,66 s je Abruf = 36 je Minute.
+  Die Annahme 23:55 (≈ 25/Min.) ging von ~0,86 s Antwort aus; tatsächlich antwortet AHledger ~5× schneller.
+- Bis 09.12. kein Problem (ohne Schlüssel 300/Min.), mit Schlüssel auch nicht (300/Min.). ABER: ohne Schlüssel ab 10.12. (30/Min.) läge jeder
+  Lauf bei ~36/Min. über der Grenze -> 429 -> Sperre + Pausen ×2 (der Schutz greift, aber wir würden die Grenze sehenden Auges reissen).
+  Horde ist voraussichtlich vorher fertig (~9 Läufe); betroffen wären spätere Läufe (Allianz, Nachholen) ohne Schlüssel.
+- VORSCHLAG (klein, 1 Konstante + 1 Regel): Takt statt Pause – ohne Schlüssel wartet ein Abruf, bis seit dem BEGINN des vorigen mindestens
+  MIN_TAKT = 2,2 s vergangen sind (≤ 27,3/Min., Reserve 10 % – auch bei Antwort 0 s). Mit Schlüssel unverändert 1,5 s Pause (oder schneller, mit Messung).
+  Vorteil: unabhängig von der Antwortzeit. Kosten ohne Schlüssel: ~600 je Lauf (1320/2,2) – gleich viel wie heute, da die Grenze 600 ohnehin bindet.
+  Zusatz-Idee (deine Entscheidung): mit Schlüssel REST_JE_LAUF 800 (Zeit erlaubt ~795 bei 1,66 s) -> Allianz-Geschichte ~25 % weniger Läufe.
+  Baue ich auf Zuruf sofort (Prüfzweig, Tests mit Gegenprobe "Antwort 0 s -> nie > 27,3/Min.").
