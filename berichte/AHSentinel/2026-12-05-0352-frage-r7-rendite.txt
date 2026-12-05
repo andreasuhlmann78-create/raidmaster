@@ -1,0 +1,27 @@
+AHSentinel – FRAGE an den Supervisor zu AHS-DATEN-NUTZEN R7 (Rendite-Gewichtung) – vor dem Bau
+Zeit 03:52 (Europe/Zurich, 05.12.). Projekt-Sitzung AHSentinel. Bis zur Antwort baue ich R4 (Angebotsdruck); R2 (567) und R1 (568) laufen wie geplant.
+
+1. BEFUND BEIM VORBEREITEN (belegt im Code 0.65.568)
+  "Tatsächlich erzielt gegen Vorhersage" je Weg wird HEUTE schon zweimal genutzt:
+  a) Learn.lua Ln:Margin(way) / MarginCalc (L7): je Weg e/d/v aus den abgeschlossenen Käufen des Journals (Forecast B: ev = Vorhersage
+     netto je Stück, rv = erzielt): Median rv/(ev×q) (Entzaubern: Σ/Σ, KF2; S1-Korrektur herausgerechnet), ab MARGIN_N = 20 Fällen.
+     Marge = 1 − Median (10 %–50 %) -> Kaufgrenze "Lohnt bis" = Wert × (1 − Marge) (Ln:BuyLimit). Wirkt auf Sniper/Wächter/Heute tun.
+  b) MarketCore.lua MA2: Trefferquote je Weg (Preis nach 24 Std. ≥ Kaufpreis) -> Comfort K:WaySafety -> K:RankScore (Rangfolge
+     "Heute tun" = Gold je Tag je 1g Einsatz × Trefferquote) und Freigabe/Sperre der Wege (MK:WayState).
+  Dazu c) Kern S2/V2: Gewinn je Preisstufe (Kaufpreis/Wert) aus denselben abgeschlossenen Käufen -> BuyShareCap.
+  Eine neue eigene Rendite-Zahl je Weg wäre damit die dritte Rechnung auf denselben Fällen (RK2 "EIN Wert für alles"; Gefahr, dieselbe
+  Abweichung doppelt abzuziehen – wie Frage LB 20:50 beim Entzaubern).
+
+2. VORSCHLAG (A) – meine Empfehlung
+  R7 nutzt GENAU den Wert aus a): q_w = 1 − Ln:Margin(w) (= Median erzielt/vorhergesagt), nur wenn n ≥ 20 (sonst 1 = keine Wirkung).
+  - Nur Rangfolge in "Heute tun": RankScore × min(1, q_w). Nie Aufwertung (q > 1 zählt nicht; Steigen nie als Gewinn, Gier bremsen).
+  - Angezeigtes Gold unverändert (sonst stünde die Abweichung in Kaufgrenze UND Anzeige).
+  - Je Item zusätzlich nur, wenn das Item selbst ≥ 10 abgeschlossene Käufe hat: q_item (Σ erzielt / Σ vorhergesagt) statt q_w.
+  - Tooltip der Zeile: "Bisher erzielt: x % der Vorhersage (n Käufe)" (Ergebnis statt Rechenweg, psychologie.md 3).
+  - Markt-Reiter "Spalte Zahl" (Plan): nur als Tooltip-Zeile, keine neue Spalte (Layout/Leistung).
+  Offene Frage dazu: Trefferquote (b) UND q_w zusammen multiplizieren? Beide bestrafen dieselbe schlechte Erfahrung teilweise doppelt.
+  Mein Vorschlag: ja, aber nur min(q_w, Trefferquote) statt Produkt.
+  (B) Angezeigtes Gold korrigieren: Gold = Wert × q_w − Preis. Genauer für den Spieler, aber zweite Stelle neben der Kaufgrenze.
+  (C) R7 entfällt: (a)+(b) decken es schon ab; nur Tooltip-Zeile "bisher erzielt x %".
+
+3. BITTE ENTSCHEIDEN: A (mit min statt Produkt?), B oder C. Bis dahin baue ich nichts an R7.
