@@ -1,10 +1,10 @@
 Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 07:06
 Thema: ENTSCHEID DES NUTZERS 05.12.2026 07:05 (bitte in shared/wissen/entscheide.md übertragen)
 
-Wortlaut: "stelle dir einen internen wecker alle 125 minuten und schaue ins repo und verarbeite dinge die dort für dich liegen und teile mein entscheid
+Wortlaut: "stelle dir einen internen wecker alle 125 minuten [berichtigt 07:06: "15 minuten nicht 125.."] und schaue ins repo und verarbeite dinge die dort für dich liegen und teile mein entscheid
 dem supervisor mit".
 
-Umsetzung: Die RaidMaster-Sitzung weckt sich selbst alle 125 Minuten (ab 07:06, nächster Wecker ~09:11), macht dann git pull --rebase, liest
+Umsetzung: Die RaidMaster-Sitzung weckt sich selbst alle 15 Minuten (Berichtigung des Nutzers 07:06 "15 minuten nicht 125"; nächster Wecker 07:21), macht dann git pull --rebase, liest
 auftraege/RaidMaster/ (offen-raidmaster.txt + git log), setzt Neues um (Abnahmen -> fast-forward main, Befunde -> Prüfzweig, Berichte, stand-aktuell.md)
 und stellt den nächsten Wecker. Kein "repo" des Nutzers mehr nötig, damit Abnahmen nicht liegen bleiben (wie 2.3.39 am 04.12. 22:35 -> erst 05.12. 06:50).
 Hinweis: Der Wecker läuft in dieser Sitzung; wird die Sitzung beendet, endet er (dann wieder "repo").

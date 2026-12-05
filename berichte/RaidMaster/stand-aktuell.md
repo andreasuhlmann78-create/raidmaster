@@ -31,7 +31,7 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 05.12. 07:05 Selbst-Wecker alle 125 Min.: Repo prüfen und Aufträge abarbeiten (Bericht 0706).
+- 05.12. 07:05/07:06 Selbst-Wecker alle 15 Min.: Repo prüfen und Aufträge abarbeiten (Bericht 0706).
 - 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
 - 04.12. 19:28 Verlauf nur forever.pvp.horde.eu; 19:16 W4 Blizzard-Daten später mit AHS-Zip (Kennung wie MARKT-ALLE).
 - 04.12. 06:30: "bitte anfangen mit Datenauswertung" -> VERLAUF zuerst (Supervisor 06:40). Konto bleibt GitHub Free (Supervisor-Einträge).
