@@ -11,8 +11,9 @@ Projekt-Sitzung AHSentinel, 05.12.2026. Belegt im Code 0.65.571 (AHAnalyzerPro.l
     Median-Preis (HQ[k]), NICHT die Summe der Stunde. Unbekannte Menge (Kennzeichen 4 -> -1) zählt als 99 (nie Lockangebot).
     Lock = Menge ≤ BAIT_QTY 2 UND Wert < BAIT_FACTOR 0,6 × allMed (Median aller verbliebenen Stundenwerte, Z. 2307/2308); entfernt nur, wenn ≥ 3 übrig
     bleiben und überhaupt einer entfernt wird.
-    Vorher, je EINZELbeobachtung beim Scan: führende 1-Stück-Angebote von Waren (höchstens 5) gehen gar nicht in den Verlauf (Vollscan DigestC bzw.
-    MarkBait), verdächtig billige Scan-Preise (< 0,7 × Marktwert) werden "unbestätigt" gespeichert und zählen erst nach Nachprüfung.
+    Vorher, je EINZELbeobachtung beim Scan: im Schnell-Vollscan gehen führende 1-Stück-Angebote von Waren (höchstens 5) nicht in den Preis ein
+    (Vollscan.lua VS:DigestC); im normalen Scan (A:ProcessScan) wird minPrice so gespeichert – ist er verdächtig billig (A:ScanSuspicious, Marktwert-
+    Vergleich), als "unbestätigt" (zählt erst nach Nachprüfung). [Korrektur 07:5x: erste Fassung nannte MarkBait – das gilt nur für Suchergebnisse.]
 
 (c) Fc:Group je Item in den SavedVariables: machbar, kein Muss vor R7/HEUTE-SUMME1 – kommt nach 0.65.573 mit Messung. Erste Schätzung (VERDACHT, ZU MESSEN):
     data[id].g = "metal" kostet je Item ~10–12 Zeichen -> bei ~7'100 Items ~75–85 KB SV-Text, also NICHT "wenige KB". Sparsamer: eine kleine Tabelle
