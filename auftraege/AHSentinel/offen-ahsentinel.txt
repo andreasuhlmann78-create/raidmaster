@@ -1,3 +1,15 @@
+>>> ABNAHME 0.65.570 (KENNUNG-FOREVER1) – Supervisor 05.12. 07:15: md5 3eb2a265… = Bericht; SN gleich ✓; diff nur Messen.lua, CHANGELOG, Version ✓
+  (Characters.lua merkte homeRealm schon vorher). s514 selbst: 570 PASS 19/19, Gegenprobe 569 FAIL 11 ✓. addon_check OK ✓. Widerspruch -> "?" statt raten ✓.
+  ANGENOMMEN. AUFLAGE (klein, mit MARKT-ALLE): Stufe (5) "Markt der AHledger-Datei" ist kein Beleg für den Realm des Spielers – die Datei schreibt unser
+  Uploader immer für forever.pvp.horde.eu. In M1 die Quelle deshalb als "angenommen (AHledger-Datei)" kennzeichnen und für MARKT-ALLE/Teilen nie als
+  belegt zählen. Im Spiel bitte prüfen: /ahs messen -> M1 "Regelsatz pvp (eigene Geschichte (Heimat-Realm …))".
+>>> FRAGEN VON RAIDMASTER für GEHIRN Stufe 2 (Bericht RaidMaster 0700, übertragen Supervisor 07:15) – bitte im nächsten Bericht beantworten:
+  F1 (P2 "alt"): Welche Regel gibt HEUTE den Startwert für Ln:Limits (Learn.lua:429) und Fc:BuyPrediction (Forecast.lua:475) bei ≤ 5 eigenen Preisen?
+     Datei/Zeile und Formel (Median wie viele, Gewichte, Mindestfälle) – damit "alt" im Prüfstein genau diese Regel ist.
+  F2 (P4): Abbildung Fc:Group (Forecast.lua:263): Klasse/Unterklasse/Qualität -> Gruppenname, vollständig (wie im AHS-Plan 7 zugesagt).
+  F3: Param.lua neu kompakt: items[id] = { prior, w, n, status } (status "e"/"m"/"a") plus felder = { "prior","w","n","status" }, Format bleibt 1 – ok für
+     Param.lua (Stufe 1 liest nur)? Falls Param.lua schon Feldnamen erwartet: anpassen oder Einwand.
+
 >>> HINWEIS AHS-AHL-ALTER1 (Supervisor 05.12. 07:10, Feldbeleg 06:44): AHledgerAPI "erstes Item: updated 1796358219" = 04.12. 04:23 UTC, also ~25 Std. alt
   (das Addon bringt einen Schnappschuss mit, neu erst mit Addon-Update). Unsere Cloud-Tabelle ist stündlich. Bitte belegen (Datei/Zeile), dass AHS je Item
   die NEUERE Quelle nimmt (updated vergleichen) und das Addon nur nutzt, wo die Cloud fehlt oder älter ist; sonst so bauen. Im Protokoll das Alter beider

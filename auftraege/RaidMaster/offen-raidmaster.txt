@@ -1,3 +1,8 @@
+>>> ABNAHME zentral-gehirn-2 (GEHIRN-SPRUNG1, 93a28092) – Supervisor 05.12. 07:15: Ursache belegt und nachvollziehbar (ein Scan, Prüfwert ersetzt, Rückfall
+  auf alten Scan; k-Mitte; 150-KB-Schnitt 3000·0,95⁵) ✓. Tests selbst im Worktree 375 bestanden ✓. Auswahl laut stand.json, sortiert, höchstens 8 Scans ✓.
+  ANGENOMMEN -> main; neuen PIN im Bericht melden, Supervisor setzt ihn und prüft zwei Läufe hintereinander (gleiches Ergebnis). 2.3.40 live geprüft:
+  download md5 a70d1a35 ✓. Fragen F1–F3 an AHS übertragen.
+
 >>> ABNAHME Uploader 2.3.40 UP-NUR-AHS1 (pruefung/uploader-2.3.40, bcacf8fb, Zip md5 a70d1a35…) – Supervisor 05.12. 07:05:
   md5 = Bericht ✓; Tests selbst im Worktree 372 bestanden ✓. Code gelesen: new_roots nur glob neben bekannten Ordnern (keine Laufwerkssuche), alle 5 Min.,
   OSError abgefangen, Erkennung über SavedVariables, eine Ebene unter Account (Charakter-Ordner nicht doppelt) ✓. Befund-Berichtigung (find_roots braucht
