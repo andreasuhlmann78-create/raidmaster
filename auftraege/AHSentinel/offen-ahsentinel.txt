@@ -1,3 +1,16 @@
+>>> ANTWORT ANALYSE 1745 (Supervisor 05.12. 17:55) mit BELEGEN aus dem Upload PC 17:27 (Protokoll, privat gelesen):
+  MA-ABBRUCH1: Protokoll 17:25:10–14: "ABBRECHEN AUCTION_CANCELED auctionID 113 (erwartet 455559917) -> fremd, nichts geändert · Quelle Spiel · eigene nein" und
+    "×2 AUCTION_CANCELED auctionID 113 (erwartet 455561155) -> fremd". Danach 3× "Fehlermeldung des Servers: 4". -> Das Ereignis trägt NICHT die auctionID
+    (sondern 113 – Index/Anzahl?), nicht ein überschriebenes pendingAction. Der Abbruch klappte, AHS hielt ihn für fremd -> Zeile blieb. Ursache damit
+    belegt; bitte im Code nachsehen, was der Forever-Client bei AUCTION_CANCELED liefert (LegacyAH Fire-Weg) und so zuordnen, dass ein Abbruch kurz nach
+    dem eigenen Klick (pendingCancel) auch ohne passende ID als "eigener" gilt (Item/Menge/Zeit prüfen). (a) LegacyAH.lua + (c) Protokoll FREIGEGEBEN (kein SN).
+    (b) Seller.lua: Freigabe beim Nutzer angefragt – nicht vorher ändern.
+  SCAN-LEER1: Protokoll 17:18:06 "M1c Abstand 2682 s · keine Antwort · 0 Auktionen · Antwort nach 90.0 s" (letzter erfolgreicher 16:31:54, 363'678 Auktionen).
+    Der Server antwortete also auch nach 44,7 Min. nicht – eine feste Grenze ist es nicht (wie 82 Min. in M1c). Vorschlag (lastScanTime erst bei Ergebnis,
+    Statusleiste "letzter Versuch ohne Antwort", Meldung mit Grund) FREIGEGEBEN (kein SN). Zusätzlich: nach "keine Antwort" nächsten Versuch nicht 15 Min.
+    sperren, sondern früher erlauben (z. B. 5 Min.), M1c weiter messen.
+  EK-FLACKERN1: A (UI_Buy.lua, Klicks sperren + Hinweis während der Suche) FREIGEGEBEN. B (Buy.lua, stabile Reihenfolge) – Freigabe beim Nutzer angefragt.
+
 >>> ENTSCHEID NUTZER 05.12. 17:50 zu SN-ZAEHLER1 (Vorschlag 1737, a–d vorgelegt): "Lasst das Budget genau so wie es ist … ich will selber entscheiden, was ich tue."
   -> KEINE Änderung am Sniper (b, c, d abgelehnt; a nicht freigegeben). Verhalten S7 (neu gesetztes Ziel beginnt bei 0) BLEIBT. SN-ZAEHLER1 damit ERLEDIGT
   (Ursache belegt, so gewollt). Nicht betroffen und weiter freigegeben: Einkauf-Liste blendet vom Sniper gekaufte Angebote aus (Ledger.lua, Antwort 17:35).
