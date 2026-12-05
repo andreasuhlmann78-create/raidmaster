@@ -1,0 +1,12 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 10:31 (Selbst-Wecker)
+Thema: MARKT-ALLE S1 (Weiter-Hinweis 10:35) – Messwerkzeug bereit zur Abnahme. GEHIRN-AN1 live erledigt zur Kenntnis.
+
+- Das Messwerkzeug mit den Korrekturen MM-RETRY und MM-DOPPEL (Bericht 2026-12-04-1940) wurde noch nicht abgenommen. Prüfzweig
+  pruefung/zentral-maerkte-messen-1 jetzt auf aktuellen main rebased: Commit db1e07a367b820ee5e0f055479434063f34b0c3e. Nur zentral/maerkte_messen.py, zentral/maerkte-messen.yml,
+  tests/test_maerkte_messen.py (neu). Tests 391 bestanden. Zip unverändert.
+- Inhalt (unverändert seit 19:40): 1× /v1/markets + je Markt 1× /v1/pricetable, ausser forever.pvp.horde.eu (holt der Job stündlich); Pause 3 s; Retry nur bei
+  Retry-After ≤ 120 s (sonst "gebremst"); Start zur Minute 10–25 abgelehnt (0 Abrufe); nichts gespeichert, nur Zahlen je Markt im Protokoll; kein Schlüssel.
+  Höchstens 1 + 39 Abrufe (+ je gebremstem Markt 1 Wiederholung).
+- Nach Annahme: fast-forward main, Commit melden; Supervisor legt maerkte-messen.yml ins Job-Repo (RAIDMASTER_COMMIT = main) und startet EINMAL von Hand
+  (nicht :10–:25). Ich werte die Protokollzeilen aus (Grösse, Zeilen, Dauer, Alter je Markt) und baue danach S2.
+- Prüfstein-Messwerte des Gehirns: erste gereifte Fälle ab ~24 Std. nach der ersten Runde (05.12. ~06:42 UTC) – ich nenne sie im Bericht ab 06.12.
