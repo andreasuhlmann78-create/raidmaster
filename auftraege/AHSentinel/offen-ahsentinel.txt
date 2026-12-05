@@ -1,3 +1,15 @@
+>>> BEFUND AHS-HEUTE-SUMME1 (Supervisor 05.12. 06:35, Feldbeleg Nutzer-Screenshot 0.65.569 Forever, Markt › Heute) – BITTE BAUEN (vor R7):
+  Fusszeile "11 Vorschläge, zusammen ca. 4g29s". Nachgerechnet aus den Zeilen: normale Zeilen 10s20+8s85+6s64+5s75+4s97+4s63+11c = 41s15,
+  dazu "lernt noch (0 von 20)" 41s38, dazu ZWEI Zeilen "unplausibel" 1g86s03 (351x Gefiederter Pfeil) + 1g61s04 (4x Handwerksverfügung Wächterumhang)
+  = 4g29s60. -> 81 % der angezeigten Summe stammen aus Vorschlägen, die AHS selbst "unplausibel" nennt. Das verspricht Gold, das es nicht gibt
+  (psychologie.md: nie mit Gier locken; Einzelfall statt Summe). Vermutlich gleich beim "Kapitalbedarf 4g60s" (Verdacht, zu messen).
+  SOLL: (a) "unplausibel" und "lernt noch" zählen NICHT in "zusammen ca." und NICHT in den Kapitalbedarf; (b) unplausible Zeilen ans Listenende,
+  ohne roten Goldbetrag als Lockmittel (Betrag grau oder "?"), Knopf "Prüfen" bleibt; (c) Fusszeile z. B. "7 Vorschläge, zusammen ca. 41s – dazu 3
+  ungeprüft". Test: Summe = Summe der gezählten Zeilen (Gegenprobe 0.65.569 muss FAIL). Rechnung Zeile "Großer Feuerschutztrank" 2x(45s99x0.95-23s)=41s38 ✓ stimmt.
+  NEBENBEFUND (Verdacht, zu messen): Kopf "Marktrichtung je Stufe: noch zu wenig Daten (0 von 5 Tagen)" – obwohl GEHIRN-PLUS/AHledger 30 Tage liefert.
+  Prüfen, ob Marktrichtung das Gehirn bzw. die AHledger-Werte schon nutzen kann (nur unser Markt), sonst im Bericht begründen.
+  Gut sichtbar im Feld: R4 "Angebot +78 %" erscheint (Bronzene Stulpen) ✓.
+
 >>> ABNAHME 0.65.569 (DATEN-NUTZEN R4 + TOC-RETAIL1) – Supervisor 05.12. 06:30: md5 8417233a… = Bericht; SN gleich ✓. TOC jetzt mit 120107 (120105 bleibt) ✓ –
   Feldbelege Era 11509/Anniversary 20506/Forever 16001/MoP 50504/Retail 120107 alle abgedeckt. R4 nur eigene, vollständige Scans, nur Hinweis ✓; Lücke
   "halber Scan täuscht Druck vor" selbst gefunden und abgefangen ✓. s512 selbst geprüft (siehe Lauf). ANGENOMMEN. Nutzer: in Retail 0.65.569 einspielen.
