@@ -598,15 +598,14 @@ class Gehirn:
         k, h = p["k"], p["h_std"] * STUNDE
         wichtig = sorted(set(hist) | set(table), key=lambda i: (-((table.get(i) or (0,) * 8)[0] or 0) * ((table.get(i) or (0,) * 8)[7] or 0),
                                                               -len(hist.get(i, ())), i))
-        items = {}
+        alle = {}                                                              # STARTPREISE1: gleiche Rechnung für ALLE Items (Param nur die ersten MAX_ITEMS)
         for iid in wichtig:
             wert, n, neu = eigen_teil(hist.get(iid, []), stand)
             t = table.get(iid)
             pr, w = prior(wert, n, None if neu is None else stand - neu, ahl_3c(t, unpl, iid, m24.get(iid), b3, v24.get(iid)), k / 2 if duenn(t) else k, h)
             if pr is not None and pr > 0:
-                items[iid] = (pr, w, n)
-            if len(items) >= MAX_ITEMS:
-                break
+                alle[iid] = (pr, w, n)
+        items = dict(list(alle.items())[:MAX_ITEMS])
         text = param_lua(stand, items, an, grund, p, modus)
         while len(text.encode("utf-8")) > MAX_BYTES and items:                 # Grenze hart: unwichtigste zuerst weg
             for iid in list(items)[-max(1, len(items) // 20):]:
@@ -623,6 +622,19 @@ class Gehirn:
                 "lernquellen": "eigene Scans (history) + AHledger aktuelle Tabelle + Verlauf 24 Std. (Stufe 3b, Entscheid 05.12. 19:03)"}
         entries = dict(vfiles)
         entries[PARAM] = self.api.blob(text.encode("utf-8"))
+        try:                                                                   # STARTPREISE1: Fehler hier stoppen den Gehirn-Lauf nie
+            import startpreise
+            start = {iid: (int(round(pr)), "e" if w >= 1 else ("a" if n == 0 else "m")) for iid, (pr, w, n) in alle.items()}
+            stext = startpreise.start_lua(stand, int(self.clock()), start)
+            while len(stext.encode("utf-8")) > startpreise.MAX_ROH and start:   # Grenze hart: unwichtigste zuerst weg (Reihenfolge wichtig)
+                for iid in list(start)[-max(1, len(start) // 20):]:
+                    start.pop(iid)
+                stext = startpreise.start_lua(stand, int(self.clock()), start)
+            entries[startpreise.DATEI] = self.api.blob(stext.encode("utf-8"))
+            meta["start_items"], meta["start_bytes"] = len(start), len(stext.encode("utf-8"))
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Startpreise: Fehler ({type(e).__name__}: {str(e)[:200]}) – Gehirn-Parameter trotzdem gesichert.")
+            meta["start_items"] = 0
         entries[META] = self.api.blob(json.dumps(meta, sort_keys=True, separators=(",", ":")).encode("utf-8"))
         entries[JOURNAL] = self.api.blob(gzip.compress(json.dumps(journal, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
         base = self.api.tree_of.get(vhead)
