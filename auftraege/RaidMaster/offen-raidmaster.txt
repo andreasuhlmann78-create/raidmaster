@@ -106,6 +106,14 @@ MINUTEN (Supervisor 05.12. 23:45, Bilder Nutzer 23:36–23:40): Verbrauch Dez. b
   1.37 $, AHAnalyzerPro 0.67 $, ProfessionSentinel < 0.01 $; bezahlt 0 $. Nutzer hat ein Actions-Budget von 20 $/Monat gesetzt (Guthaben Pro ~18 $ dazu).
   -> Allianz-Geschichte darf im Dezember laufen (nach der Horde, ein Markt nach dem anderen). Im Bericht je Woche: Minuten des Job-Repos (Schätzung + Läufe).
 
+>>> BEFUND AHL-HIST1-502b (HOCH, Supervisor 05.12. 23:50, belegt): Historie Lauf 9 (22:17 UTC, noch alter Pin a3ec573) brach nach 13:23 Min. ab:
+  "GitHubError 502 (Datei lesen: Server Error)" in historie.lauf Z. 225 (Block lesen) -> daten.blob_text. Auch im NEUEN Stand b59e3ab8 liest blob_text
+  (daten.py Z. 503–504) mit _req OHNE 5xx-Wiederholung – die Korrektur 2.3.43 deckt nur "Datei anlegen" und "Baum nur Änderungen" ab.
+  SOLL: (1) alle LESENDEN GitHub-Aufrufe (blob_text, tree, head) bei 500/502/503/504 wie _req_5xx wiederholen (lesen ist immer ohne Schaden wiederholbar);
+  (2) historie.lauf: bricht ein Lauf an einem Fehler ab, vorher die schon geholten, noch nicht gesicherten Items sichern (try/finally -> _sichern, selbst mit
+  Wiederholung) – sonst gehen bis zu 99 Abrufe verloren (Lauf 5 und Lauf 9). Tests: 502 beim Block-Lesen -> 2. Versuch ok; Fehler mitten im Lauf ->
+  geholte Items gesichert; Gegenproben. Zusammen mit AHL-HIST1-SCHNELL auf einen Prüfzweig; gilt auch für Stunden-Job/Uploader (gleiche daten.py).
+
 >>> AUFTRAG AHL-HIST1-SCHNELL (HOCH, Entscheid Nutzer 05.12. 23:42 "ich will, dass wir die Ledger-Daten schneller holen") <<<
   Heute: REST_PAUSE 6 s + ~0,86 s Antwort = ~6,9 s je Item (~8,7/Min.), REST_JE_LAUF 200, MAX_DAUER 22 Min. -> ~180 Items je Lauf; offen ~5'900 -> ~33 Läufe
   (~13 Std. bei lückenloser Kette). Grenze laut eurem Code-Kommentar ohne Schlüssel ab 10.12.: 30/Min.
