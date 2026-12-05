@@ -24,13 +24,19 @@ HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, nur Zweitquelle classic
   (5530 = gebunden, "ruht · gebunden", AHS-BP1): auf Lesen aus dem Tooltip/Client umstellen bzw. prüfen. Test-Vorschlag: Blendungspulver ohne "Wird beim Aufheben
   gebunden" -> nicht "ruht · gebunden"; ein Gift mit BoP weiter schon. Im Spiel beide getrennt ansehen.
 
-NACHTRAG AHS-STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): AHledger hat dem Nutzer schriftlich erlaubt, ihre Daten in unserem Addon öffentlich
-  weiterzugeben; eine Nennung ist nicht Pflicht (unsere bisherigen Credits finden sie "echt super"). Damit gilt: die Startdatei DARF AHledger-Werte und
+NACHTRAG AHS-STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): Nutzung geklärt (Einzelheiten privat beim Nutzer; im öffentlichen Repo nichts dazu schreiben). Damit gilt: die Startdatei DARF AHledger-Werte und
   Gehirn-Werte enthalten. RaidMaster schlägt vor: Marktwert = was das Gehirn heute für das Item liefert (eigene Scans + AHledger), dazu Quelle je Item
-  (eigen / AHledger / gemischt) und Stand-Datum. Die bestehende Nennung (Credits) bleibt freiwillig drin. Sonst alles wie STARTPREISE1 (Grösse, Markt,
+  (eigen / AHledger / gemischt) und Stand-Datum. Die bestehende Nennung (Credits) bleibt drin. Sonst alles wie STARTPREISE1 (Grösse, Markt,
   keine Namen, Plan zuerst). Das Daten-Repo bleibt trotzdem privat (Rohdaten, Verlauf, Geschichte).
 
   Für AHS: Anzeige-Regeln aus AHS-STARTPREISE1 bleiben (nur Anzeige, nie Sniper/Einkauf/Kaufentscheide, unterste Quelle, passender Markt).
+
+>>> AUFTRAG AHL-STILL1 (Entscheid Nutzer 05.12. 22:21, Supervisor 22:45): über die Abmachung mit AHledger im öffentlichen Repo möglichst NICHTS <<<
+  Keine Beträge, keine Erlaubnisse/Zusicherungen, keine Mails, keine Bedingungen/Lizenzen von AHledger in Code-Kommentaren, Tests, Berichten, stand-aktuell.md,
+  Announce-Texten, CHANGELOG. Stattdessen höchstens "Nutzung geklärt". Die Nennung "Prices from AHledger (ahledger.com)" / Credits im Addon BLEIBT (Anzeige).
+  Bitte in deinen EIGENEN Dateien (AHS-Code/Kommentare, announce/ahsentinel__*, berichte/AHSentinel, CHANGELOG) den aktuellen Stand bereinigen (git grep -niE "erlaub|zusicher|bezahlt|lizenz|\$|mail|frist" auf AHledger-Stellen) und im
+  Bericht die geänderten Dateien nennen. Ältere Berichte: nur die Sätze mit Beträgen/Erlaubnissen kürzen. Geschichte (alte Commits) NICHT umschreiben – das
+  entscheidet der Nutzer. Neue Regel in CLAUDE.md ("Immer").
 
 >>> AUFTRAG AHS-STARTPREISE1 (Entscheid Nutzer 05.12. 22:17; Supervisor 22:30) – PLAN ZUERST, wartet auf STARTPREISE1 von RaidMaster <<<
   AHS liest eine mitgelieferte Startdatei (eigene Scans des Projekts, NIE AHledger-Werte) als UNTERSTE Quelle: nur solange für ein Item kein eigener Scan,

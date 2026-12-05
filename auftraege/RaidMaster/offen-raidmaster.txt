@@ -71,16 +71,21 @@ BEFUND AHL-HIST1-502 (Supervisor 05.12. 22:05, belegt): Historie Lauf 5 (20:50 U
   Items gehen bei Abbruch verloren (seit letzter Zwischensicherung, SICHERN_ALLE) -> im Bericht sagen, wie viele es waren. Test: 502 beim ersten blob -> zweiter
   Versuch ok, Lauf grün; Gegenprobe ohne Wiederholung FAIL. Zusammen mit AHL-HIST1-TOP auf einen Prüfzweig. Lauf 6 von Hand 21:03 UTC neu gestartet.
 
-NACHTRAG STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): AHledger hat dem Nutzer schriftlich erlaubt, ihre Daten in unserem Addon öffentlich
-  weiterzugeben; eine Nennung ist nicht Pflicht (unsere bisherigen Credits finden sie "echt super"). Damit gilt: die Startdatei DARF AHledger-Werte und
+NACHTRAG STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): Nutzung geklärt (Einzelheiten privat beim Nutzer; im öffentlichen Repo nichts dazu schreiben). Damit gilt: die Startdatei DARF AHledger-Werte und
   Gehirn-Werte enthalten. Vorschlag erwartet: Marktwert = was das Gehirn heute für das Item liefert (eigene Scans + AHledger), dazu Quelle je Item
-  (eigen / AHledger / gemischt) und Stand-Datum. Die bestehende Nennung (Credits) bleibt freiwillig drin. Sonst alles wie STARTPREISE1 (Grösse, Markt,
+  (eigen / AHledger / gemischt) und Stand-Datum. Die bestehende Nennung (Credits) bleibt drin. Sonst alles wie STARTPREISE1 (Grösse, Markt,
   keine Namen, Plan zuerst). Das Daten-Repo bleibt trotzdem privat (Rohdaten, Verlauf, Geschichte).
+
+>>> AUFTRAG AHL-STILL1 (Entscheid Nutzer 05.12. 22:21, Supervisor 22:45): über die Abmachung mit AHledger im öffentlichen Repo möglichst NICHTS <<<
+  Keine Beträge, keine Erlaubnisse/Zusicherungen, keine Mails, keine Bedingungen/Lizenzen von AHledger in Code-Kommentaren, Tests, Berichten, stand-aktuell.md,
+  Announce-Texten, CHANGELOG. Stattdessen höchstens "Nutzung geklärt". Die Nennung "Prices from AHledger (ahledger.com)" / Credits im Addon BLEIBT (Anzeige).
+  Bitte in deinen EIGENEN Dateien (RaidMasterUploader/fremd.py, zentral/gehirn.py, historie.py, training.py, LIESMICH.txt, tests, berichte/RaidMaster) den aktuellen Stand bereinigen (git grep -niE "erlaub|zusicher|bezahlt|lizenz|\$|mail|frist" auf AHledger-Stellen) und im
+  Bericht die geänderten Dateien nennen. Ältere Berichte: nur die Sätze mit Beträgen/Erlaubnissen kürzen. Geschichte (alte Commits) NICHT umschreiben – das
+  entscheidet der Nutzer. Neue Regel in CLAUDE.md ("Immer").
 
 >>> AUFTRAG STARTPREISE1 (Entscheid Nutzer 05.12. 22:17: "nicht für unsere Leute, für alle, die unser Addon sonst noch brauchen"; Supervisor 22:30) – PLAN ZUERST <<<
   Ziel: jeder neue AHS-Nutzer hat ab dem ersten Start Marktwerte, ohne Uploader und ohne eigenen Scan (wie AHledger_Seed.lua).
-  NUR AUS EIGENEN SCANS (Scans unserer Figuren, Zweig/Dateien im privaten Daten-Repo): KEINE AHledger-Werte, KEINE Gehirn-Parameter (aus AHledger gelernt) –
-  öffentliche Weitergabe von AHledger-Daten ist nicht erlaubt, solange der Nutzer keine schriftliche Erlaubnis von AHledger hat.
+  (ersetzt durch NACHTRAG STARTPREISE1: Gehirn-/AHledger-Werte erlaubt)
   Inhalt je Item: Marktwert aus eigenen Scans (Median der letzten 7 Tage o. ä., du schlägst vor), Anzahl Scans, Stand-Datum; nur unser Markt
   (forever.pvp.horde.eu, Kennung im Kopf). Keine Namen. Grösse messen (Ziel ≤ 150 KB im Zip), Format mit Versionsnummer.
   Erzeugung: zentral (eigener Ablauf oder im Stunden-Job), Ergebnis als Datei, die die AHS-Sitzung bei jeder Veröffentlichung unverändert ins Zip kopiert

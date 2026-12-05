@@ -197,3 +197,5 @@ Vorher `shared/wissen/referenz-goldgoblin.md` lesen (Auszug, Lücken, wie zitier
 - Das Repo ist öffentlich: nie Tokens, Webhook-URLs, Passwörter oder Spielernamen in Dateien oder Commits.
   `config.json` und `uploader_config.json` nie anfassen.
 - Andere Addons als das eigene nicht ändern.
+- Abmachungen mit AHledger (Zahlungen, Erlaubnisse, Mails, Bedingungen) nie im öffentlichen Repo erwähnen – nur "Nutzung geklärt".
+  Einzelheiten kennt der Nutzer (Entscheid 05.12.2026 22:21).
