@@ -1,0 +1,46 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 23:09
+Thema: PLAN MARKT-ALLIANZ1 (Auftrag 22e0a773, Entscheid Nutzer 23:07) – nur Plan, noch kein Code. Zur Prüfung.
+
+MESSUNG (aus der Cloud, 23:08; AHledger war aus der Cloud erreichbar – frühere Notiz "nicht erreichbar" gilt nicht mehr):
+  5 Abrufe gesamt: 1× /v1/markets + 4× /v1/pricetable (je 3 s Pause, User-Agent wie Uploader, kein Schlüssel). Nichts gespeichert ausser Zahlen.
+  (a) /v1/markets nennt für Forever EU Allianz VIER Märkte, alle mit Daten; geprüft mit maerkte.pruefen (= fremd.parse_table, Kopf-Kennung = Markt):
+      Kennung                     Items   roh      gzip    Alter des Stands
+      forever.pvp.alliance.eu     7'290   321 KB   138 KB  80 Min.
+      forever.normal.alliance.eu  7'401   324 KB   139 KB  10 Min.
+      forever.rp.alliance.eu      5'604   237 KB    88 KB   6 Min.
+      forever.rppvp.alliance.eu   4'934   212 KB    84 KB  87 Min.
+  Stundendatei (verlauf.stunden_datei, 9 Felder, gzip) für pvp.alliance.eu: 139 KB -> 24 × 139 = 3,3 MB/Tag, 30 Tage ≈ 100 MB im Baum
+  (danach Tagesdatei wie Horde). Gleiche Grössenordnung wie Horde (138 KB/Std.).
+
+ENTSCHEID NÖTIG (Nutzer): Welche der vier? Vorschlag: NUR forever.pvp.alliance.eu (gleicher Regelsatz wie unsere Horde – direkt vergleichbar);
+  die anderen drei kosten je dasselbe nochmal. Bis zur Antwort plane ich mit pvp.alliance.eu; die Liste ist eine Konstante (FEST), 1 Zeile je Markt.
+
+PLAN
+(b) maerkte.py: FEST = ("forever.pvp.alliance.eu",) – immer in der Liste, auch ohne gemeldete Figur: alle = sorted(gemeldet ∪ FEST), FEST zählt nicht gegen
+    "7 Tage nicht gemeldet -> vergessen". Sonst unverändert (≤ 1 Abruf/Std., ETag, 404/leer -> 24 Std., 429/503 -> Pause für alle). Zweig "maerkte"
+    entsteht damit beim ersten Lauf.
+(c) Verlauf je Markt: neuer Zweig "verlauf-maerkte" (NICHT "verlauf": der bleibt nur Horde, Training/Gehirn lesen ihn unverändert, kein Risiko des Mischens).
+    Pfad <kennung>/<JJJJ-MM-TT>/<HHMM>.csv.gz + <kennung>/index.json + <kennung>-tage/… (Verdichten nach 30 Tagen wie verlauf.py).
+    Gleiche Funktionen wie verlauf.py (stunden_datei, lies_stunde, luecken, verdichten) – Klasse mit Markt-Parameter statt Kopie.
+    Kopf der Stundendatei bleibt GSVERLAUF1 (Leser unverändert); "von=ahledger:<kennung>" – beim Lesen Pflicht: Kennung im Kopf = Kennung im Pfad,
+    sonst Datei verworfen. Geschrieben wird nur bei neuem Stand (304 -> nichts). Grösse je Tag im index.json ("bytes_tag") -> im Bericht.
+(d) Preisgeschichte: historie.py bekommt den Markt als Parameter (Standard pvp.horde.eu = heute); Allianz eigener Zweig "historie-<kennung>" mit eigenem
+    index.json; eigener Workflow-Lauf erst, wenn index.json der Horde "fertig" für 30d trägt (Start prüft das und endet sonst sofort mit 0 Abrufen).
+    Gleiche Regeln (Top 300 / Rest 200, Pausen 3/6 s, 22 Min., 429/403/404-Schutz). Reihenfolge nach Tagesumsatz der Allianz-Tabelle.
+(e) KOSTEN
+    AHledger: Stunden-Job +1 Abruf/Std. = +24/Tag (oft 304). Geschichte Allianz einmalig ≈ 7'300 Abrufe je range (30d mit Schlüssel), ≤ 10/Min. im Rest-Teil.
+    GitHub-Minuten (Pro 3'000/Monat, Abrechnung je Lauf auf ganze Minuten aufgerundet):
+      Stunden-Job: Allianz-Abruf + Prüfen + 1 Blob ≈ 5–15 s mehr (Verdacht, zu messen). Bleibt der Lauf < 60 s: +0; sonst +744 Min./Monat.
+      -> Ich messe die Dauer der ersten 24 Läufe (Actions-Protokoll, Nutzer/Supervisor – ich sehe das Daten-Repo nicht) und melde sie.
+      Geschichte Allianz: wie Horde ≈ 36 Läufe × ~22 Min. ≈ 800–850 Min. einmalig je range.
+      Dezember-Rechnung: Stunden-Job 744 + Training ≤ 900 + Geschichte Horde ≈ 850 = ≈ 2'500 -> Geschichte Allianz (850) passt NICHT mehr in den Dezember.
+      Vorschlag: Allianz-Geschichte startet frühestens im neuen Abrechnungsmonat ODER nur, wenn der Nutzer in den Einstellungen (Billing, Usage) noch
+      ≥ 1'000 freie Minuten sieht. Ohne Geschichte hat die Allianz trotzdem ab Tag 1 med7/med30/tief30/hoch30 aus der Tabelle.
+(f) Nutzung später: Training/Gehirn/Startpreise lesen je Markt nur den eigenen Zweig/Pfad; nie zusammen in einem Lauf gemischt (Kennung wird überall
+    mitgegeben und geprüft). Startpreise je Markt erst nach Nachfrage des Nutzers.
+
+TESTS (geplant, mit Gegenproben): FEST ohne gemeldete Figur geholt; FEST wird nicht vergessen; fremde Kopf-Kennung verworfen; Horde nie in
+  verlauf-maerkte, Allianz nie in verlauf; lies mit falscher Kennung -> Fehler; Geschichte Allianz startet nicht vor "fertig" der Horde;
+  Gegenprobe je Test (Mutation -> Test schlägt fehl).
+
+Hinweis: Die 5 Messabrufe waren nötig für (a); keine weiteren Abrufe für Tests (gespeicherte Antworten).

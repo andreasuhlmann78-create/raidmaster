@@ -1,12 +1,10 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 23:20 · Uploader 2.3.43 (main) · Pins gestaffelt (Bericht 2300) · zur Abnahme: prognose1, startpreise1 · Wecker 15/60
+## Stand 05.12.2026 23:09 · Uploader 2.3.43 (main) · zur Abnahme: prognose1, startpreise1, Plan MARKT-ALLIANZ1 · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
 - AHledger-Feldreihenfolge an der Doku belegt; echter Lauf vom verbundenen Rechner: 7'044 Items, 310 KB, 304 mit ETag geht.
-- UP-FREMD1-C: Uploader 2.3.32 angenommen 05:25, rebased + fast-forward auf main (b6155cc4), Zip md5 65ef03d4. Frist weg,
-  8 Spalten, User-Agent mit App-Name. Berichte 0504 und 0530.
 - Uploader 2.3.37 (zentraler Abruf) angenommen 05:10, fast-forward main 03f08be9. Zeitplan Job-Repo 17 * * * * (Supervisor).
 - UP-FREMD-VERLAUF + Nachtragen angenommen (07:05/07:00), main 81afaf6b; 7 alte Stände eingespielt (Supervisor), Zweig verlauf läuft.
 - AUSWERTUNG1 Teil 1 (Aktivität, AKT-1/AKT-2) angenommen 08:55, fast-forward main e0a801d7 (Bericht 1310).
@@ -23,7 +21,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Zur Abnahme: prognose1 (2244/2300), startpreise1 (2320). Nach Pin: Startpreise täglich nach startpreise/ veröffentlichen. Täglich Prüfstein. Nächstes: PROGNOSE1 (+ s24_null). 06.12. ~21:40 Pin (3c). Täglich Prüfstein, Wechsel a/Gruppen. Nächstes: 3c 24 Std. nach 3b (06.12. abends); täglich Prüfstein.
+1. Zur Abnahme: prognose1 (2244/2300), startpreise1 (2320), Plan MARKT-ALLIANZ1 (2309; Nutzer: welche der 4 EU-Allianz-Märkte?). Nach Pin: Startpreise täglich nach startpreise/ veröffentlichen. Täglich Prüfstein. Nächstes: PROGNOSE1 (+ s24_null). 06.12. ~21:40 Pin (3c). Täglich Prüfstein, Wechsel a/Gruppen. Nächstes: 3c 24 Std. nach 3b (06.12. abends); täglich Prüfstein.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -31,6 +29,7 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 05.12. 23:07 zuerst Daten für Forever EU Allianz sammeln (MARKT-ALLIANZ1, Plan zuerst).
 - 05.12. 22:17/22:21 Startpreise im Addon für alle (mit Gehirn-/AHledger-Werten, Nutzung geklärt); Abmachung nie im Repo (AHL-STILL1).
 - 05.12. 21:23 Training alle 4 Std.; 21:31/21:36 Zukunft so genau wie möglich prognostizieren, HIST-TRAIN1 intensiv (Vorrang 1), PROGNOSE1 für AHS.
 - 05.12. 20:58 wieder Selbst-Wecker alle 15 Min. + Sicherheits-Wecker 60 Min.; ohne Arbeit immer zuerst ins Repo (ersetzt 17:14).
@@ -51,7 +50,7 @@
 ## Wichtig zu wissen
 - Keine eigenen AHledger-Abrufe für Tests (Hinweis Abnahme 16:55) – gespeicherte Antwort nutzen oder im Bericht zählen.
 - Repo öffentlich: keine Namen/Rechnernamen/Tokens. config.json, uploader_config.json, sync_config.json, daten_config.json nie anfassen.
-- AHledger ist aus der Cloud nicht erreichbar, vom verbundenen Rechner schon.
+- AHledger ist seit 05.12. 23:08 aus der Cloud erreichbar (gemessen, 5 Abrufe für Plan MARKT-ALLIANZ1).
 - Schnittstelle AHSentinelFremdDB: Bericht 0645, ab 2.3.32 ohne ablauf, felder mit 8 Spalten (Bericht 2026-12-03-0504).
 - UP-FREMD1-A2 (Absatz-Vergleich) wartet auf AHS-ABS-PL2.
 - Commits: Schutzregel der Sitzung verbietet die Adresse im Befehl -> Commit mit der im Repo eingestellten Adresse.
