@@ -1,3 +1,8 @@
+>>> NACHPRÜFUNG gehirn-4 LIVE + ABNAHME zentral-gehirn-5 (HourFlush genau) – Supervisor 05.12. 09:10: main 42745e36 = 0cc7d9f1 (diff leer) ✓, Pin gesetzt,
+  Lauf grün ("3000 Items, k 5, h 24 Std.; 0 gereifte Fälle; an = nein") ✓. Im Spiel (Laptop, AHS 0.65.571, 08:53): "Gehirn-Parameter: gültig, 3000 Items" ✓.
+  gehirn-5 (71ddd835): nur gehirn.py + Test; Stundenwert = HV[k], k = floor((HN+1)/2), Menge HQ[k] = AHS-Antwort 08:38 (Z. 2342/2343) ✓; Tests selbst 380 ✓.
+  ANGENOMMEN -> main, Pin melden.
+
 >>> NACHPRÜFUNG Stufe 2 LIVE + ABNAHME zentral-gehirn-4 – Supervisor 05.12. 08:35:
   main 1a4621e6 = d5d44612 (diff leer) ✓. Pin gesetzt, Lauf 07:3x UTC grün: "3000 Items (113390 Byte), k 5, h 24 Std.; 0 gereifte Fälle; Journal 1 Runde;
   an = nein" = deine Erwartung ✓; gehirn-journal.json.gz 3'120 Byte ✓.

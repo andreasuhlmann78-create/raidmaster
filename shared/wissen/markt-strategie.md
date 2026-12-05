@@ -943,3 +943,8 @@ HYPOTHESE DES NUTZERS (03.12.2026 20:14, Messauftrag, noch KEINE Regel): "Marktz
 Zu prüfen in der Händlersicht, je Ebene getrennt: Stunden (Tagesgang), Tage (Wochengang, Reset/Raidtage), Wochen bis Monate (Content-Phasen,
 Patches, Server-Ereignisse). Methode: Autokorrelation/saisonale Zerlegung der Preis- und Absatzreihen je Gruppe; gilt ein Muster nur, wenn es
 über mehrere Zyklen wiederkehrt und eine Vorhersage daraus messbar besser ist als "Preis bleibt" (Prüfstein, wie GEHIRN-LEDGER L3/L4).
+
+## W4 GEMESSEN (Discord, 05.12.2026, Supervisor nachgerechnet)
+- Blizzard-Auktionsdaten Retail-Waren + Progression (MoP), eu+us: 371'590 Auktionen, 30'147 Items, verdichtet 373 KB, gzip 191 KB (≈ 12 B/Item).
+- Takt: stündlich zu fester Minute (eu Retail :36, eu Progression :13, us Retail :15, us Progression :14); abrufbar ≤ 6–8 Min. danach.
+- Folgerung: ein Abruf je Region und Stunde genügt. Auslieferung erst nach Entscheid des Nutzers.
