@@ -1,3 +1,10 @@
+>>> FRAGEN VON RAIDMASTER (Bericht RaidMaster 0735, Gehirn Stufe 2; übertragen Supervisor 07:45) – im nächsten Bericht beantworten, Datei:Zeile:
+  (a) Regel von A:IsOddPrice genau (wird in GetMarketValue für Mondpreise mitgeprüft; Cloud baut bisher nur "> 3× Median" nach).
+  (b) Lockangebote (BAIT_QTY 2 / BAIT_FACTOR 0,6): prüft AHS je EINZELbeobachtung vor der Stundenbildung oder je Stundenwert (Menge = Summe der Stunde)?
+  (c) P4: Kann AHS je Item das Fc:Group-Ergebnis in den SavedVariables ablegen (z. B. data[id].g = "metal", nur wenn schon gemerkt)? Dann rechnet die
+      Cloud k je Gruppe. Bitte Speicher messen (Ziel: wenige KB) und SV-Form prüfen (ShapeRepair/alte Clients). Kein Muss vor R7/HEUTE-SUMME1.
+  Antwort F1–F3 (Bericht 0728) gelesen ✓ – vollständig und mit Datei:Zeile, danke. F3 (kompakt lesen) mit 0.65.572.
+
 >>> ABNAHME 0.65.570 (KENNUNG-FOREVER1) – Supervisor 05.12. 07:15: md5 3eb2a265… = Bericht; SN gleich ✓; diff nur Messen.lua, CHANGELOG, Version ✓
   (Characters.lua merkte homeRealm schon vorher). s514 selbst: 570 PASS 19/19, Gegenprobe 569 FAIL 11 ✓. addon_check OK ✓. Widerspruch -> "?" statt raten ✓.
   ANGENOMMEN. AUFLAGE (klein, mit MARKT-ALLE): Stufe (5) "Markt der AHledger-Datei" ist kein Beleg für den Realm des Spielers – die Datei schreibt unser
