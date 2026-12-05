@@ -1,12 +1,12 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-05 16:35 UTC
+Ausgewertet: 2026-12-05 16:42 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 05.12.2026 05:40 UTC | 0.65.569 | forever 1.60.1 (Interface 16001) | 1084 | 4 | 34 | 17 | 0 |
+| AHSentinel | 05.12.2026 15:47 UTC | 0.65.578 | forever 1.60.1 (Interface 16001) | 11 | 0 | 1 | 0 | 0 |
 | BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 3 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 34066 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 0 |
@@ -18,32 +18,22 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 368 | `testberichte/diagnose/AHSentinel/0.65.571-f4302e2ac1ed.txt` |
-| BuffSentinel | 354 | `testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt` |
+| AHSentinel | 369 | `testberichte/diagnose/AHSentinel/0.65.578-b1e1ebca373c.txt` |
+| BuffSentinel | 355 | `testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
-| GSSniperLog | 114 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 468 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 357 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
-| ProfessionSentinel | 438 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 410 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GSSniperLog | 115 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
+| GuildSentinel | 469 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 358 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
+| ProfessionSentinel | 439 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 411 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 473 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796469356-1d6724.json` |
+| LevelPilot | 474 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796488011-86ecd5.json` |
 
 ## AHSentinel
-
-**Testlauf 0.65.503 · forever 1.60.1 (Interface 16001) · 02.12.2026 09:30 UTC** – OK 62 · FEHLER 1 · übersprungen 7 · im Client prüfen 0 · Sandbox OK
-- [SKIP] T36 B – Handel (simuliert): Gebot (grund: Waren haben keine Gebote)
-- [SKIP] T27 B – Einbindung ins Auktionshaus (grund: Einbindung in den Optionen aus)
-- [FEHLER] T126 H – Scan-Auswertung in Portionen (ergebnis: mittlere der 3 längsten Portionen 10.9 ms (längste ohne Bereinigung 12.3 ms, höchstens 16) · ui:chartlist 12 ms (Schritt 11.0 ms bis Names.lua:240, +58 KB), ui:overview-movers 11 ms in 412 Frames · über 8 ms: 8, davon mit Speicherbereinigung 0 · Bilder mit Speicherbereinigung 13 (nicht bewert… | erwartet: <= 8 ms, längste <= 16 ms)
-- [SKIP] T410 H – T-VM1 Vollscan-Messung: alle Schritte mit ms und längste Lücke (grund: Server-Abstand: erst in 13 Min. wieder (Messung beim nächsten Lauf))
-- [SKIP] T458 H – T-VF1 Vollscan ruckelfrei: eigene Arbeit je Bild in keinem Schritt über 16 ms (Ziel ≤ Budget); fremde Zeit als Hinwei… (grund: Server-Abstand: erst in 13 Min. wieder (Messung beim nächsten Lauf))
-- [SKIP] T459 H – T-VF2 Vollscan-Speicher: ABFALL ≤ 30 MB (erster Scan der Sitzung) bzw. ≤ 10 MB (ab dem zweiten), bleibender Zuwachs … (grund: Server-Abstand: erst in 13 Min. wieder (Messung beim nächsten Lauf))
-- [SKIP] T411 H – T-VM2 Vollscan: kein Schritt und keine Lücke über 1 s (grund: Server-Abstand: erst in 13 Min. wieder (Messung beim nächsten Lauf))
-- [SKIP] T98 D – Server-Wege altes AH (grund: nur im alten Client (Classic Era, TBC))
 
 **Testlauf 0.65.521 · forever 1.60.1 (Interface 16001) · 03.12.2026 05:04 UTC** – OK 3 · FEHLER 3 · übersprungen 3 · im Client prüfen 0
 - [FEHLER] ALLES-1 ALLES – Automatische Prüfungen (Regeln, Marktlagen-Nachbau TU1) (ergebnis:   1. Automatische Prüfungen (Regeln, Marktlagen-Nachbau TU1): FEHLER – 1088 OK, 4 FEHLER, 30 übersprungen, Sandbox FEHLER: 3 Pfade, wiederhergestellt in 2 Durchgängen (vollständig): pd7.lastIn.items, pd7.lastIn.t, pd7.lastIn.entries)
@@ -166,6 +156,9 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [FEHLER] T750 U – UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht… (ergebnis: 107 Befunde · dazu 123 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 172 von 172 Ansichten · dazu 1 nur mit Spielzustand (T750b, im Client)) · je Art: überlappt 107 · gekürzt (Tooltip) 123 · je Ansicht: Buchhaltung > ledger > Vermögen: 64 … | erwartet: 0 Befunde · geprüft m von m)
 - [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Post-Knöpfe am Briefkasten: nur am Briefkasten · Beste Rezepte / Gewinn am Beruf… (anleitung: Am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde))
 - [CLIENT] T197 K – Gewinn-Fenster am Berufsfenster (anleitung: Berufsfenster öffnen (mit und ohne ProfessionSentinel), dann /ahs testroutine k: T192 ohne "überdeckt", T195 ohne Fehler)
+
+**Testlauf 0.65.578 · forever 1.60.1 (Interface 16001) · 05.12.2026 15:47 UTC** – OK 11 · FEHLER 0 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
+- [SKIP] T99 D – Alte Berufe-API (grund: nur im alten Client (Classic Era, TBC))
 
 ## BuffSentinel
 
