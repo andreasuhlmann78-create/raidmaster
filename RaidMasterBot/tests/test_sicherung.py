@@ -24,7 +24,7 @@ class Sicherung(unittest.TestCase):
 
     def test_statisch(self):
         self.assertIn('REPOS=("raidmaster:3:nein" "goldsentinel-daten:7:ja" "goldsentinel-ahledger:7:ja")', self.s)
-        self.assertIn('age -p -o "$KDIR/privat.age"', self.s)               # privater Teil nur mit Passwort
+        self.assertIn('age -p -a -o "$KDIR/privat.age"', self.s)               # privater Teil nur mit Passwort
         self.assertIn('shred -u "$SICH_TMP/id"', self.s)
         self.assertIn("mktemp -d /dev/shm/", self.s)                        # unverschlüsselt nur im Arbeitsspeicher
         self.assertIn("GIT_CONFIG_VALUE_0", self.s)                         # Schlüssel über die Umgebung

@@ -1,0 +1,91 @@
+Übergabe der Discord-Sitzung an "Homezugriff" – BOT-RUNNER1 EINRICHTEN (Server-Updates, 2 Runner, Neustart-Regel, Frische-Alarm, Sicherung)
+Stand 06.12.2026 00:31 (Europe/Zurich). Freigabe: auftraege/Discord/offen-discord.txt "ABNAHME BOT-RUNNER1 SKRIPTE" (Supervisor 00:50).
+Entscheid des Nutzers 00:16: Homezugriff macht alles, Schlüssel und Passwörter gibt NUR der Nutzer ein.
+
+GRUNDREGELN
+- Befehle vom PC aus, wie am 05.12. 23:53: in PowerShell  ssh -t ubuntu@<Server-Adresse>  (Adresse kennt der Nutzer; nicht ins Repo).
+  Danach jeden Befehl unten einzeln einfügen. "-t" ist nötig, damit verdeckte Eingaben (Schlüssel, Passwort) funktionieren.
+- Stellen mit  >>> NUTZER <<<  : anhalten, dem Nutzer sagen, was er tun soll, warten. Schlüssel/Passwörter nie selbst lesen, abschreiben,
+  in Chat oder Repo schreiben; Bildschirmfotos dieser Stellen erst NACH dem Enter (dann ist nichts zu sehen).
+- ABBRUCHREGEL: Weicht eine Ausgabe von "Erwartet" ab oder erscheint "ABBRUCH"/"failed"/"error": NICHT weitermachen, nichts "reparieren",
+  Ausgabe (ohne Geheimnisse) melden. Ausnahme ausdrücklich unten genannt.
+- Je Schritt Vorher/Nachher notieren (Zeit aus der Ausgabe von "date"). Am Ende EIN Bericht (siehe Schritt 8).
+- Nichts in /opt/raidmaster von Hand ändern. config.json, daten_config.json, frische_token.txt nie öffnen.
+
+SCHRITT 0 – Stand vorher
+  date -u; systemctl is-active raidmaster; sudo cat /opt/raidmaster/VERSION; ls /opt/raidmaster/tools/ | grep -E "runner|sicherung"; df -h /
+  Erwartet: active · 1.5.205 · runner_einrichten.sh und sicherung_einrichten.sh vorhanden · ~43 GB frei.
+  Ist die Version noch 1.5.204 oder fehlen die Skripte: in Discord #bot-befehle /update ausführen (Nutzer), 2 Min. warten, wiederholen.
+
+SCHRITT 1 – Ubuntu-Updates (B3, Entscheid 00:20)
+  1a  apt list --upgradable 2>/dev/null | wc -l
+  1b  sudo apt-get update -q && sudo DEBIAN_FRONTEND=noninteractive apt-get -o Dpkg::Options::=--force-confold upgrade -y -q
+      Dauer einige Minuten. Erwartet am Ende keine Zeile mit "E:".
+  1c  systemctl is-active raidmaster; ls /var/run/reboot-required 2>/dev/null || echo "kein Neustart nötig"
+  1d  NUR wenn "/var/run/reboot-required" angezeigt wird:  sudo reboot  -> 2 Min. warten -> neu anmelden (ssh -t …) -> weiter mit Schritt 2.
+  Abbruch: Bot nach dem Update/Neustart nicht "active" (auch nach 2 Min.).
+
+SCHRITT 2 – Bot prüfen
+  systemctl is-active raidmaster; sudo cat /opt/raidmaster/VERSION; sudo journalctl -u raidmaster --since "-15 min" --no-pager | grep -E "bereit|ERROR" | tail -3
+  Erwartet: active · 1.5.205 · eine Zeile "… – bereit (Version 1.5.205)" (im Bericht den Bot-Namen weglassen), kein ERROR.
+  Zusätzlich: Bot in Discord online (grüner Punkt in der Mitgliederliste) – Nutzer kurz fragen.
+
+SCHRITT 3 – Runner einrichten
+  3a  sudo bash /opt/raidmaster/tools/runner_einrichten.sh --pruefen
+      Erwartet: "Bot läuft." · "Benutzer gsrunner wird angelegt." · 2 Zeilen "Runner stunde/lang: …" · Rechte vorher (u. a. daten_config.json -rw-r--r--) ·
+      "Runner-Version 2.338.0". Kein "ABBRUCH".
+  3b  >>> NUTZER <<< vorbereiten: GitHub -> Repo goldsentinel-ahledger -> Settings -> Actions -> Runners -> "New self-hosted runner" -> Linux, x64.
+      Im Abschnitt "Configure" steht ein Befehl mit "--token XXXXX". Den Wert hinter --token gleich einfügen, wenn das Skript fragt.
+  3c  sudo bash /opt/raidmaster/tools/runner_einrichten.sh
+      Ablauf: Rechte nachher (drwxr-x--- /opt/raidmaster, -rw------- daten_config.json) · Runner wird geladen ("OK" bei der Prüfsumme) ·
+      Abhängigkeiten (apt) · Frage "Anmeldeschlüssel für Runner 'stunde'" >>> NUTZER fügt ein, Enter <<< · "Connected to GitHub" / "Settings Saved" ·
+      Frage für 'lang' >>> NUTZER: GitHub-Seite neu laden, neuen Wert hinter --token kopieren, einfügen, Enter <<< · Schritt 5 Aufräumen · Schritt 6:
+      "erlaubt für gsrunner (sudo -l)" mit GENAU der Zeile "(root) NOPASSWD: /usr/bin/systemctl restart raidmaster.service" · Status: beide
+      gs-runner-… "active", Timer "active", sudo-Regel, "Fertig."
+      Abbruch: "Prüfsumme stimmt nicht", "Anmeldung … fehlgeschlagen" oder ein anderer Befehl unter "sudo -l".
+      Ausnahme: Schlüssel abgelaufen (älter als 1 Std.) -> Nutzer holt einen neuen, 3c einfach nochmals starten (bereits angemeldete Runner überspringt es).
+
+SCHRITT 4 – Testlauf
+  4a  >>> NUTZER <<< in GitHub (Settings -> Actions -> Runners): botserver-stunde und botserver-lang stehen auf "Idle" (grün). Bildschirmfoto.
+  4b  sudo -u gsrunner sudo -n /usr/bin/whoami; echo "Ergebnis $?"      Erwartet: Fehlermeldung "a password is required"/"not allowed", Ergebnis 1 (gut!)
+  4c  sudo -u gsrunner sudo -n /usr/bin/systemctl restart raidmaster.service; echo "Ergebnis $?"   Erwartet: Ergebnis 0 (Bot startet neu)
+  4d  nach 60 s:  cat /var/lib/raidmaster-status/status.txt; systemctl is-active raidmaster
+      Erwartet: "version=1.5.205" und "bereit=<Zeit kurz nach 4c, UTC>" · active. Fehlt die Datei nach 3 Min.: melden (kein Abbruch der Folgeschritte).
+  4e  sudo -u gsrunner ls /opt/raidmaster; echo "Ergebnis $?"            Erwartet: "Permission denied", Ergebnis ≠ 0 (Abschottung wirkt).
+
+SCHRITT 5 – Frische-Alarm-Schlüssel
+  5a  >>> NUTZER <<< GitHub -> Profilbild -> Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens -> "Generate new token":
+      Name "frische-alarm", Ablauf 1 Jahr, Repository access "Only select repositories" -> goldsentinel-ahledger, Permissions -> Repository ->
+      Actions: Read-only -> "Generate token" -> kopieren.
+  5b  sudo bash /opt/raidmaster/tools/runner_einrichten.sh --frische-schluessel      >>> NUTZER fügt ein, Enter <<<
+      Erwartet: "Eingetragen (-rw------- raidmaster)".
+  5c  nach 15 Min. (nicht warten – inzwischen Schritt 6): in #bot-befehle KEINE Meldung "Frische-Alarm: GitHub lehnt die Abfrage ab".
+      (Eine Meldung "AHledger-Stundenlauf: letzter erfolgreicher Lauf vor X Std." ist dagegen ein echter Befund -> melden.)
+
+SCHRITT 6 – Sicherung
+  6a  sudo bash /opt/raidmaster/tools/sicherung_einrichten.sh --pruefen
+      Erwartet: Platz ok · "age wird installiert" oder vorhanden · 3 Repo-Zeilen (3/7/7) · Schlüsselpaar und Lese-Schlüssel "wird …".
+  6b  >>> NUTZER <<< vorbereiten:
+      - PASSWORT für die Sicherung: lang wählen, z. B. 5 zufällige Wörter. OHNE dieses Passwort sind die privaten Sicherungen nie mehr zu öffnen –
+        aufschreiben bzw. im Passwort-Manager ablegen (nicht im Repo, nicht im Chat).
+      - LESE-SCHLÜSSEL: wie 5a, Name "sicherung-lesen", Repositories goldsentinel-daten UND goldsentinel-ahledger, Permissions -> Contents: Read-only.
+  6c  sudo bash /opt/raidmaster/tools/sicherung_einrichten.sh
+      Ablauf: "Schlüsselpaar erzeugen" -> age fragt "Enter passphrase" und "Confirm passphrase" >>> NUTZER tippt 2× das Passwort <<<
+      (age bietet bei leerer Eingabe ein eigenes an – NICHT leer lassen) · "öffentlicher Teil: age1…" (darf im Bericht stehen) ·
+      Frage Lese-Schlüssel >>> NUTZER fügt ein, Enter <<< · "Eingerichtet."
+  6d  sudo bash /opt/raidmaster/tools/sicherung_einrichten.sh --jetzt
+      Erwartet: "Sicherung ok." · zeit=… ok=3 fehler=0 · je Repo "ok <MB> MB, 1 Stände" · Grössen unter staende/.
+      Dauer: raidmaster ~1 GB beim ersten Mal, einige Minuten.
+  6e  >>> NUTZER <<< zusätzlich eine Kopie der Datei privat.age bei sich ablegen (nützt nur mit dem Passwort):
+      sudo cat /home/gsrunner/sicherung/schluessel/privat.age   -> Ausgabe (Text zwischen "-----BEGIN AGE ENCRYPTED FILE-----" und "-----END …", beide Zeilen mit) als Textdatei auf dem PC speichern.
+      Diese Ausgabe NICHT in den Chat oder das Repo.
+
+SCHRITT 7 – Stand nachher
+  date -u; systemctl is-active raidmaster gs-runner-stunde gs-runner-lang gs-runner-aufraeumen.timer gs-sicherung.timer; sudo cat /opt/raidmaster/VERSION;
+  free -m; df -h /; sudo bash /opt/raidmaster/tools/runner_einrichten.sh --status
+  Erwartet: alle "active", 1.5.205, Speicher/Platz plausibel.
+
+SCHRITT 8 – Bericht
+  berichte/<eigenes Projekt>/<JJJJ-MM-TT>-<HHMM>-bot-runner1-einrichtung.txt: je Schritt Zeit, Vorher/Nachher, Abweichungen; keine Schlüssel,
+  kein Passwort, keine Server-Adresse, keine Namen. Commit, push, mit git show origin/main:<Datei> prüfen. auftraege/ und die stand-aktuell.md der
+  Discord-Sitzung nicht ändern. Danach: Supervisor legt bot-neustart.yml und die runs-on-Variablen ins Job-Repo; die Discord-Sitzung wertet aus.

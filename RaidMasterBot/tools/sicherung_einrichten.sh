@@ -154,7 +154,7 @@ setup() {
         trap 'shred -u "$SICH_TMP/id" 2>/dev/null; rm -rf "$SICH_TMP"' EXIT
         age-keygen -o "$SICH_TMP/id" 2>/dev/null
         age-keygen -y "$SICH_TMP/id" > "$KDIR/oeffentlich.txt"
-        age -p -o "$KDIR/privat.age" "$SICH_TMP/id" || { rm -f "$KDIR/oeffentlich.txt" "$KDIR/privat.age"; fail "Passwort-Schutz fehlgeschlagen – nichts gespeichert"; }
+        age -p -a -o "$KDIR/privat.age" "$SICH_TMP/id" || { rm -f "$KDIR/oeffentlich.txt" "$KDIR/privat.age"; fail "Passwort-Schutz fehlgeschlagen – nichts gespeichert"; }
         shred -u "$SICH_TMP/id"; rm -rf "$SICH_TMP"; trap - EXIT
         chown "$RUSER:$RUSER" "$KDIR/oeffentlich.txt" "$KDIR/privat.age"
         chmod 600 "$KDIR/privat.age"; chmod 644 "$KDIR/oeffentlich.txt"
