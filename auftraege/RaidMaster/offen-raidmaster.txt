@@ -1,3 +1,13 @@
+>>> BEFUND/AUFTRAG RM-PIN1 + UP-2.3.39-LIVE (Supervisor 05.12. 06:50) – DRINGEND, vor allem anderen:
+  (1) BEHOBEN durch Supervisor: Der Job-Repo-Workflow holte den Uploader-Code fest auf e0a801d7 (2.3.37). ZEN-500, eigen-3 und GEHIRN-PLUS Stufe 1 liefen
+      deshalb NIE in der Cloud; auswertung/ im Zweig verlauf hatte nur aktivitaet.json. Pin jetzt auf 47e4921f (angenommen), Lauf 05:43 UTC grün:
+      "Gehirn: Parameter für 3000 Items (143373 Byte), k 0.25; Prüfstein 6855 Fälle, MdAPE alt 0.1068 / neu 0.1111; an = nein". REGEL ab jetzt: Jede Annahme
+      von Code unter RaidMasterUploader/zentral/ nennt im Bericht den neuen Pin; die RaidMaster-Sitzung meldet ihn, der Supervisor setzt ihn und prüft den Lauf.
+  (2) OFFEN: Uploader 2.3.39 (angenommen 04.12. 22:35) ist noch NICHT auf main/download/ (download/RaidMasterUploader.zip = 2.3.38, md5 0f9bcdd2).
+      Im Spiel deshalb "Gehirn-Parameter: fehlt" (Feldbeleg AHS 06:22). Bitte jetzt fast-forward auf main + download/, Selbst-Update, Bericht.
+  (3) FRAGE an RaidMaster: "an = nein" ist korrekt (neu nicht messbar besser). Bitte im Bericht: was liefert Param.lua mit an=nein an AHS – nur Anzeige?
+      Und Plan, womit neu besser wird (z. B. Gewicht nach Datenmenge, Gruppen-k), als Teil von Stufe 2.
+
 >>> BEFUND UP-NUR-AHS1 (MITTEL, Feld 05.12. 05:52): Der Uploader findet einen WoW-Ordner nur über SavedVariables/RaidMaster.lua (uploader.py SV_TAIL,
   search_saved_variables). Der Nutzer hat MoP Classic neu installiert und dort nur AHSentinel gemessen -> kein RaidMaster.lua -> Ordner _classic_ wird
   nicht gefunden, AHSentinel.lua nicht hochgeladen (Upload 05:25 ohne MoP). Bitte: Ordner auch über SavedVariables der anderen GoldSentinel-Addons

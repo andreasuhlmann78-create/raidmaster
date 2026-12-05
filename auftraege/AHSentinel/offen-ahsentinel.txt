@@ -1,3 +1,17 @@
+>>> FELDBELEG 9 (Supervisor 05.12. 06:50 · Forever Horde · 0.65.569 · /ahs messen 06:39 mit AHledger-Addon 0.16.2 nach WoW-Neustart):
+  M3 "AHledger ja (0.16.2)" ✓ · AHLEDGER-API "Markt forever/pvp/horde/eu · passt true" ✓ · Z0 7141 Items, mit AHledger 100 % (davon Addon 358) ✓.
+  M2 ReplicateItems 266'631 Auktionen / 7'141 Items, bis Daten 14.4 s, gesamt 44.6 s. Eigene Arbeit 5 ms, längster eigener Takt 25.5 ms ✓.
+  VERDACHT, ZU MESSEN (AHS-RUCKEL-AHL1): längstes Bild 255 ms ("Rest 251 ms Spiel/andere Addons") – Feldbeleg 4 ohne AHledger-Addon 70 ms. Nutzer hat
+  kein Ruckeln gespürt. Bitte in M2 die Lücke den geladenen Addons zuordnen, soweit messbar (z. B. Zeitstempel vor/nach REPLICATE_ITEM_LIST_UPDATE bei
+  AHledger, debugprofilestop um den eigenen Empfänger), sonst im Bericht begründen, dass es nicht messbar ist. Kein Eingriff in fremde Addons.
+  PLAUSIBILITÄT: eigene Menge 1'961'044 gegen AHledger 1'364'008 = 144 % (970 Waren ≥ 100 St.) – Verdacht: AHledger zählt anders (Stand 1 Std. alt
+  oder je Auktion statt je Stück). Nur Hinweis, nicht als Fehler werten; in markt-strategie nachtragen, sobald belegt.
+  "Gehirn-Parameter: fehlt" ERKLÄRT (kein AHS-Fehler): Cloud lief bis 06:43 auf altem Stand (Pin), Uploader 2.3.39 (liefert Param.lua) ist noch nicht auf
+  download/. Cloud jetzt behoben (Supervisor), Uploader -> RaidMaster.
+  TESTROUTINE 06:40 (0.65.569): 1084 OK, 4 FEHLER = T926, T1012, T847, T750 (107 überlappt, vorher 109–112) – alle schon offen, keine neuen.
+  Auffällig für R7: Klasse 80–100 % vorhergesagt Ø 97 %, verkauft 38 % (N 91) – genau das, was R7 (min) beheben soll. Gold-Abstimmung "nicht gebucht
+  +128'282" und Geldfluss-Lücke 2.2 % (Ziel ≤ 1 %) -> Grundlage für AHS-ALLES-TRACKEN (dort mitmessen, ob die Lücke kleiner wird).
+
 >>> AUFTRAG AHS-FARM-SITZUNG (Nutzer 05.12. 06:36 Idee, 06:38 "so bauen") – baut auf AHS-ALLES-TRACKEN (1)+(2) auf, danach:
   Eigenes Fenster "Farmen" (Knopf/Reiter + /ahs farm). Eine Farm-Sitzung misst, was reinkommt, und bucht es nach dem Verkauf bis zum Ende ab.
   (1) START/STOPP: Knopf oder automatisch – Start beim ersten Kill/Plündern ausserhalb einer Stadt (IsResting false), Ende bei Ruhestein, Stadt (Rasten),
