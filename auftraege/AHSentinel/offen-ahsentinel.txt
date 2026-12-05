@@ -1,3 +1,11 @@
+ABNAHME 0.65.580 (Supervisor 05.12. 20:55) – AHS-TT-SCHOEN1 KORREKTUR 2: angenommen.
+  md5 f299fa25 = Bericht. Geändert gegen 579: Tooltip.lua, AHAnalyzerPro.lua (nur Version), TOC, CHANGELOG EN/DE. SN-Dateien cmp gleich.
+  s527_tt_zeilenbreite: 580 PASS 23/23; Gegenprobe 579 FAIL 7/14. addon_check: kein FEHLER.
+  Grenze 360 px ist Nachbau-Wert -> im Spiel ansehen (Verdacht, zu messen: Schriftbreite Client = Nachbau).
+  OFFEN bleibt aus Entscheid 19:33 (nach diesem Bericht gekommen): im Tooltip nur "Marktwert", nie "Gehirn" oder "(x % eigene Preise)";
+  die zweite Zeile heisst "Letztes Angebot (vor …)". Die im Bericht Punkt 4 genannte Ausnahme AHS-TT-LABEL1 ist damit ersetzt.
+  AHledger-Zeilen bleiben (KORREKTUR 2) – Frage Punkt 4: ja, so lassen.
+
 >>> ENTSCHEID NUTZER 05.12. 19:33 (Bild Rote Magiestofftasche, 0.65.579): "Marktwert Gehirn darf natürlich nicht stehen." -> Im Item-Tooltip (und überall in der Anzeige)
   heisst die Zeile nur "Marktwert" – KEIN "Gehirn", kein "(x % eigene Preise)". Die Quelle (Gehirn/eigen/AHledger, Anteil w) nur noch im Protokoll bzw. Entwicklermodus.
   Ersetzt die Anzeige-Vorgabe aus GEHIRN-AN1 ("Tooltip Marktwert: Gehirn (x % eigene Preise)"). Dazu (zu TT-SCHOEN1): die zweite Zeile "Marktwert (letztes Angebot vor …)"
