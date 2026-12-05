@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 18:59 Gehirn-Stufen sofort in Betrieb, gestaffelt (3b sofort mit Startwerten, 3c und 3d je ~24 Std. später); Messung je Stufe läuft weiter im Schatten, schadet eine Stufe -> korrigieren, nicht abschalten.
 - 17:57 Neuer Knopf "Verkauft" (Liste der verkauften Auktionen + Gold unterwegs/trifft ein) statt "Unterbietung prüfen"; Ton bei jedem Verkauf, aber KEIN Kassen-/Münzton.
 - 17:54 Meine Auktionen: "Aktualisieren" und "Unterbietung prüfen" zu EINEM Knopf "Aktualisieren" zusammenlegen.
 - 18:00 Freigabe SN: Seller.lua nur für Abbruch-Anzeige (MA-ABBRUCH1 b), Buy.lua nur für stabile Einkauf-Reihenfolge (EK-FLACKERN1 B).

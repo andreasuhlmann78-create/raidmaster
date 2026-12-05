@@ -1,3 +1,14 @@
+>>> ENTSCHEID NUTZER 05.12. 18:59 zu Plan 3b–3e: "Jede Stufe geht an und sofort in Betrieb, die anderen beiden Stufen warten noch einen Moment und kommen dann
+  auch dazu." -> ÄNDERT die Annahme 19:10 ("an nur bei Messung"). NEU (Supervisor-Umsetzung):
+  (1) 3b SOFORT IN BETRIEB mit Startwerten statt gelernten Gewichten, solange es keine gereiften Fälle gibt: AHledger-Teil = 0,5·minBuyout + 0,3·med7 + 0,2·med30,
+      geklemmt auf [tief30 × 0,9, hoch30 × 1,1]; liegt minBuyout über hoch30 (L > 1) -> Gewicht minBuyout 0,2 (Rest med7/med30); dünner Markt (menge < absatzTag)
+      -> eigener Anteil k halbiert (eigene Werte zählen mehr). Sobald ≥ 200 gereifte Fälle: Gewichte lernen (Gitter, Lern-/Prüf-Teilung wie Plan), automatisch.
+  (2) 3c Aufkauf/Spitze 24 Std. nach 3b in Betrieb (Startwerte Menge −65 % UND Preis +20 % -> Prior = med7), 3d Fehler je Preisband 24 Std. nach 3c (Faktoren erst,
+      wenn je Band ≥ 30 gereifte Fälle, vorher 1,0). Jede Stufe eigener Prüfzweig, Supervisor nimmt ab, dann Pin.
+  (3) MESSEN BLEIBT PFLICHT, auch im Betrieb: der Prüfstein rechnet je Fall alt, neu ohne Stufe und neu mit Stufe (Schatten) und meldet täglich je Stufe "hilft / schadet
+      (x gegen y)". Schadet eine Stufe gemessen: NICHT abschalten (Entscheid 17:34), sondern im nächsten Bericht Ursache + Korrektur vorschlagen.
+  Gold-Sicherheit unverändert: Sniper/Wächter-Kauf/Buy rechnen eigen, Heute tun nur min(Gehirn, eigen).
+
 >>> ABNAHME GEHIRN-BESSER1 (1) (89fb36f0) + Stufe 3a (d2c3c4c8) + S2d-1 Uploader 2.3.42 (c274068b, Zip md5 0ded27da…) – Supervisor 05.12. 19:10:
   Tests selbst im Worktree: 413 / 414 / 423 bestanden ✓; 3a baut auf (1) auf ✓; md5 2.3.42 = Bericht ✓.
   (1) nie mehr aus, Meldung statt Schalter, AN_REGEL 2 rechnet alte "aus"-Stände neu ✓ (Entscheid 17:34). 3a: alle 8 AHledger-Werte je Fall im Journal, Prüfstein
