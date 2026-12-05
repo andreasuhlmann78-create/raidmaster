@@ -1,3 +1,20 @@
+>>> AUFTRAG AHS-TT-SCHOEN1 (Nutzer 05.12. 16:56 "finde der Tooltip sieht nicht wirklich so schön aus"; Bild 0.65.578, Item-Tooltip Grüne Eisenarmschienen am
+  Briefkasten) – nach SN-ZAEHLER1, vor S2d. Befunde im Bild:
+  (1) DREI Fenster nebeneinander: links "Rechnung je Entzauberung" liegt ÜBER dem AHS-Entzaubern-Fenster (dessen Knöpfe scheinen durch), rechts der Vergleichs-
+      Tooltip "Ausgerüstet" liegt über den Taschen (Taschen-Symbole und "Inventar von …" scheinen durch). (2) Item-Tooltip sehr hoch (~30 Zeilen): AHledger-Block
+      des AHledger-Addons UND darunter AHS mit denselben AHledger-Zahlen (13s78, 548 Stück) – doppelt; "Prices from AHledger" zweimal. (3) lange Trend-Zeile,
+      Materialtabelle, gelbe Warnung, kryptische Schlusszeile "Valerian Aschenlicht 52=37 +15" (unverständlich). (4) AHS-Block auch im "Ausgerüstet"-Tooltip.
+  SOLL (Vorschlag Supervisor, Nutzer kann ändern): a) KURZ als Standard: höchstens 4 Zeilen – Hauptaussage ("Entzaubern: Gewinn +3s15"), Marktwert (Quelle),
+  günstigstes Angebot, ein Hinweis falls wichtig. Alles andere (AHledger-Details, Trend, Materialtabelle, Rechnung je Entzauberung, Figuren-Zeile) nur mit
+  Shift – wie das AHledger-Addon ("Hold Shift for the full block"); unten eine graue Zeile "Shift: Details". b) Ist das AHledger-Addon geladen und zeigt es seinen
+  Block, wiederholt AHS dessen Zahlen NICHT (nur eigener Wert; Nennung "Prices from AHledger" nur dort, wo AHS selbst AHledger-Werte zeigt – Bedingung
+  AHledger einhalten). c) Seitenfenster "Rechnung je Entzauberung" nur mit Shift, deckend, mit Abstand zu offenen AHS-/Spielfenstern und zum Bildschirmrand
+  (Position messen, nie überlappen – UI-CLEAN-Regel). d) Im Vergleichs-Tooltip "Ausgerüstet" kein AHS-Block (höchstens 1 Zeile). e) Schlusszeile ersetzen durch
+  Klartext (z. B. "Bestand: 52 (37 in Taschen, 15 Bank)") oder weglassen. f) Trend in Worten kurz ("fällt seit 7 Tagen, −10 %").
+  TESTS: Zeilenzahl kurz ≤ 4 (+ Shift voll), keine Doppelung bei geladenem AHledger-Addon, keine Überlappung (UI_REAL, Klassisch/Modern, 100/130 %, 12 Sprachen),
+  Nennung vorhanden wenn AHledger-Werte gezeigt. Vorher-/Nachher-Bild im Bericht beschreiben. Zahlen im Bild nachgerechnet und richtig (2,976 × 5s11 = 15s21 …
+  Gewinn +3s15) – nur die Darstellung ist der Befund.
+
 >>> NACHTRAG 3 SN-ZAEHLER1 (Nutzer 16:42): Ablauf: Sniper kaufte die Stirnbänder, DANACH suchte der Nutzer in Kaufen › Einkauf weiter – dort standen die schon
   gekauften Angebote noch zu 14s (Liste "sofort aus dem letzten Scan, grau = noch nicht bestätigt"). Bitte auch das prüfen: werden vom Sniper gekaufte Auktionen aus
   der Einkauf-Liste entfernt bzw. als gekauft markiert? Sonst Fehlkauf-Gefahr/Verwirrung. Zähler-Frage (0/1000) bleibt.
