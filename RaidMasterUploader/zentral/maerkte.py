@@ -15,6 +15,8 @@ Ablage (privat, nur neueste Tabelle, KEIN Verlauf): eigener Zweig "maerkte" des 
   Dateien dort gingen verloren; und der Verlauf (verlauf.py) sichert "ahledger" – Verlauf gilt nur für forever.pvp.horde.eu (Entscheid 04.12. 19:28).
   Ein Markt, den 7–8 Tage kein Rechner mehr meldet ("gemeldet" wird täglich erneuert), fällt aus der Ablage. Geschrieben wird nur, wenn sich etwas geändert hat.
 Ausgabe ins Actions-Protokoll: nur Kennung, Status, Zahl der Items – nie Tabelleninhalt, nie Namen.
+MARKT-ALLIANZ1 (Entscheid Nutzer 05.12. 23:07/23:42, Plan 23:09 angenommen 23:30): die vier EU-Allianz-Märkte (FEST) werden IMMER geholt, auch ohne
+  gemeldete Figur; sie stehen vorne in der Liste, gelten damit jeden Lauf als gemeldet und fallen nie aus der Ablage. Ihren Verlauf legt verlauf_maerkte.py ab (eigener Zweig).
 """
 from __future__ import annotations
 
@@ -32,6 +34,7 @@ MAX_JE_LAUF = 8
 PAUSE = 3.0
 LEER_WARTEN = 86400                # leer/404: höchstens 1× am Tag nachsehen
 VERGESSEN = 7 * 86400              # 7 Tage nicht mehr gemeldet -> aus der Ablage
+FEST = ("forever.pvp.alliance.eu", "forever.normal.alliance.eu", "forever.rp.alliance.eu", "forever.rppvp.alliance.eu")  # MARKT-ALLIANZ1
 
 
 def gemeldet(stand_doc: dict) -> list[str]:
@@ -90,7 +93,7 @@ class Maerkte:
 
     def lauf(self) -> str:
         now = self.clock()
-        alle = gemeldet(self._stand_json())
+        alle = list(FEST) + [k for k in gemeldet(self._stand_json()) if k not in FEST]   # FEST zuerst (MARKT-ALLIANZ1)
         if len(alle) > MAX_MAERKTE:
             self.log(f"Märkte: {len(alle)} gemeldet – nur die ersten {MAX_MAERKTE} (ohne: {', '.join(alle[MAX_MAERKTE:])}).")
             alle = alle[:MAX_MAERKTE]
