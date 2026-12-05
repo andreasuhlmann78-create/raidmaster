@@ -1,0 +1,49 @@
+Übergabe der Discord-Sitzung – W4-MESSEN Teil 1 (Grösse) + MN8b (a) (Takt) an eine Sitzung mit Zugang zum Bot-Server
+Stand 05.12.2026 04:41 (Europe/Zurich). Auftrag des Nutzers 05.12. 04:41: "stelle dein Wissen dazu als Text für ein anderes Projekt zusammen,
+das Zugriff hat". Die Discord-Sitzung erreicht den Server erst wieder am Montag (Laptop).
+
+1. WORUM ES GEHT
+- Auftrag: auftraege/Discord/offen-discord.txt "AUFTRAG W4-MESSEN" (Entscheid des Nutzers 04.12. 19:16) – Schritt 1 von 2: NUR messen, nichts
+  ausliefern. Teil 2 (Blizzard-Bedingungen) ist erledigt und abgenommen (Bericht 2026-12-04-2014-w4-messen.txt). Entscheid 04.12. 20:25:
+  KEINE Anfrage an Blizzard.
+- Offen:
+  (A) GRÖSSE: Retail-Waren (/data/wow/auctions/commodities, eu und us) und ALLE Progression-Gruppen (Namespace dynamic-classic, eu 25,
+      us 23 Gruppen) abholen, je Item verdichten (Item-ID, tiefster Stückpreis, Menge). Melden: Items, Bytes roh/verdichtet/gezippt je Region
+      bzw. Gruppe und gesamt, Dauer, Last-Modified.
+  (B) TAKT (MN8b Nachtrag a): Wie oft liefert Blizzard einen neuen Stand? Messreihe lief am 04.12. 15:41–17:41 UTC auf dem Server
+      (/tmp/lm.txt). Abholen und auswerten; fehlt die Datei (Neustart löscht /tmp), Messreihe neu starten (siehe 4).
+- Bekannt aus MN8b (04.12. 15:36 UTC, roh): Waren eu 16,6 MB / 180'817 Auktionen, us 14,8 MB / 160'831; Progression 0,06–0,25 MB je Gruppe.
+  Last-Modified 15:41 UTC: Retail eu 15:36:21, Waren eu 15:36:21, Progression eu 15:13:18, Retail us 15:15:01, Progression us 15:14:37 GMT.
+  Era/HC/SoD/Anniversary: Auktionshäuser 404 (keine Daten); WoW Forever: kein Namespace.
+
+2. WERKZEUGE (im Repo, ab Bot 1.5.204 auch auf dem Server unter /opt/raidmaster/)
+- RaidMasterBot/blizzard_verdichten.py – Teil (A). Nur Zahlen auf stdout, speichert nichts. Format-Vorschlag "id,preis,menge" je Zeile in
+  Basis 36, nach Item-ID sortiert (mit RaidMaster/AHS abstimmen). Progression-Stückpreis = Sofortkauf / Menge; ohne Sofortkauf nicht gezählt.
+  Waren-Stückpreis = unit_price. Speicher: eine Antwort nach der anderen (Server hat 2 GB, Bot läuft mit ~850 MB).
+- RaidMasterBot/blizzard_alle.py (MN8b-Messung aller Versionen), blizzard_api_check.py (Zugang, Token, Schwärzen von ID/Geheimnis).
+- Tests: tests/test_blizzard_verdichten.py (T-W4-MESSEN), test_blizzard_alle.py. Beide ohne Netz.
+
+3. ZUGANG ZUM SERVER (Infomaniak-VPS, Bot unter /opt/raidmaster, Dienst "raidmaster")
+- Blizzard-Client-ID und -Geheimnis liegen NUR auf dem Server in /opt/raidmaster/config.json. Die Werkzeuge lesen sie selbst über
+  blizzard_api_check.credentials(). config.json NIE öffnen, anzeigen oder ändern; Geheimnisse nie ausgeben.
+- SSH: Benutzer ubuntu, Schlüssel liegt auf dem Laptop des Nutzers in Documents/RaidMaster-Server/raidmaster_key (Adresse des Servers kennt
+  der Nutzer; nicht ins Repo schreiben). sudo geht ohne Passwort (sudo -n).
+- Vorher prüfen, ob der Bot schon 1.5.204 hat: cat /opt/raidmaster/VERSION. Wenn nicht: Datei aus dem Repo nach /tmp kopieren (scp) und
+  mit PYTHONPATH=/opt/raidmaster starten (so am 04.12. gemacht).
+
+4. BEFEHLE (auf dem Server)
+  (A) sudo -n /opt/raidmaster/.venv/bin/python /opt/raidmaster/blizzard_verdichten.py > /tmp/w4.txt 2>&1; tail -20 /tmp/w4.txt
+      (oder bei älterem Bot: sudo -n PYTHONPATH=/opt/raidmaster /opt/raidmaster/.venv/bin/python /tmp/blizzard_verdichten.py ...)
+      Dauer erwartet ein bis wenige Minuten (eu+us je ~50 Abrufe). Vorher/nachher "free -m" ansehen.
+  (B) cat /tmp/lm.txt  – Spalten: Zeit(UTC) Region Namespace Ziel Code Auktionen Last-Modified, alle 10 Min., 13 Runden.
+      Fehlt die Datei: Messreihe neu (gleiches Skript lag in /tmp/lm.py; nachbauen: alle 10 Min. für Retail eu 1084, Waren eu, Progression eu
+      4440, Retail us 121, Progression us 4372 je einmal blizzard_alle.stream_count(...) und blizzard_alle.hget(h, "Last-Modified")
+      ausgeben). Ablösen von der SSH-Sitzung: setsid nohup ... < /dev/null > /tmp/lm.txt 2>&1 &
+      Auswertung: je Ziel die Zeitpunkte, an denen Last-Modified wechselt -> Takt (Minuten) und Verzögerung (Abruf minus Last-Modified).
+
+5. ERGEBNIS ABLIEFERN (Regeln raidmaster/CLAUDE.md)
+- Nur Zahlen ins Repo, keine Rohdaten, keine Geheimnisse, keine Server-Adresse. Bericht in berichte/<eigenes Projekt>/<JJJJ-MM-TT>-<HHMM>-
+  w4-messen-teil1.txt ("umgesetzt, zur Prüfung", mit Belegen), Zeit aus TZ=Europe/Zurich date. Commit, push, mit git show origin/main:<Datei>
+  nachprüfen. Den Supervisor-Ordner auftraege/ NICHT ändern; stand-aktuell.md der Discord-Sitzung NICHT ändern (nur die eigene).
+- Die Discord-Sitzung übernimmt am Montag (liest berichte/) und führt ihren Stand nach.
+- Nichts ausliefern (kein Zip, kein announce/, keine Daten im Addon) – Schritt 2 kommt erst nach Entscheid des Nutzers.
