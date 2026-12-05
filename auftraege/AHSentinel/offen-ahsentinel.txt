@@ -1,3 +1,10 @@
+>>> ZUSATZ ALLES-TRACKEN/BH-HERKUNFT1 (Nutzer 05.12. 06:34: "er soll das abbuchen als unbekannt und nicht mehr anzeigen...die läuft dann nur im hintergrund"):
+  Verkäufe von Ware ohne erfasste Herkunft aus der Zeit VOR dem Tracking = "alter Bestand": einmal als solche abbuchen und NICHT mehr in Gewinn, Rendite,
+  Gold/Std, Tabelle "Geschäftsart" und Kopfzeile anzeigen (heute 32g70s23 aus "Rohstoffe"). Läuft nur im Hintergrund weiter: in der Gold-Abstimmung
+  (sonst geht sie nicht mehr auf) und eine Zeile in "Details" ("Alter Bestand verkauft: x, nicht im Gewinn"). Gewinn wird dadurch ehrlich (heute
+  64g26s88 -> 31g56s65). Neue Ware ohne Herkunft NACH dem Tracking bleibt sichtbar als "nicht zugeordnet" (Fehlersuche), nicht versteckt.
+  Ersetzt BH-HERKUNFT1 (a)/(b) für alte Ware. Test: Gewinn ohne alten Bestand; Abstimmung Kupfer genau unverändert; Gegenprobe.
+
 >>> AUFTRAG AHS-ALLES-TRACKEN (Nutzer 05.12. 06:31: "wie wärs wenn ahs alles trackt.. plündern, farmen etc..reppen....usw") – nach HEUTE-SUMME1 und R7:
   Ziel: Jede Goldbewegung und jedes Item, das reinkommt, hat eine Herkunft. "Herkunft unbekannt" bleibt nur für Bestand von VOR dem Tracking ("alter Bestand").
   SCHON DA (Supervisor hat Code gelesen, Books.lua): Reparatur (EB Spielkosten 1), Händlerkauf (EB4), Handel (EB5), Post, Entzaubern, Gold-Abstimmung
