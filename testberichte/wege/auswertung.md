@@ -391,9 +391,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1104, Knoten 806, zusammenhängende Teile 7
+- Wegstücke 1115, Knoten 818, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 757 Knoten, Bereich 23–78 / 12–87
+  - Teil 1: 769 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
   - Teil 3: 8 Knoten, Bereich 18–24 / 3–6
   - Teil 4: 5 Knoten, Bereich 26–31 / 2–4
@@ -1151,3 +1151,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 254674 | 2652 | kein Ort im Datenpaket -> 69.6,71.7 | - | fehlt im Datenpaket |
 | 255385 | 2652 | kein Ort im Datenpaket -> 47.3,65.6 | - | fehlt im Datenpaket |
 | 6491 | 1446 | kein Ort im Datenpaket -> 53.9,28.7 | - | fehlt im Datenpaket |
+| 3033 | 1456 | 76.5,27.2 -> 76.7,27.5 | 0.4 % | klein |
+| 3216 | 1454 | 49.5,50.6 -> 49.6,50.5 | 0.1 % | klein |
+| 3441 | 1456 | 61.5,80.9 -> 61.4,80.4 | 0.5 % | klein |
+| 4485 | 1454 | 75.2,34.2 -> 75.0,34.2 | 0.2 % | klein |
+| 5769 | 1456 | 78.6,28.6 -> 78.3,28.6 | 0.3 % | klein |
+| 6987 | 1454 | 59.7,36.9 -> 59.4,37.1 | 0.4 % | klein |
+| 7010 | 1454 | 56.3,46.7 -> 56.4,46.6 | 0.1 % | klein |
+| 7807 | 1444 | 53.4,55.7 -> 53.4,55.6 | 0.1 % | klein |
+| 15105 | 1456 | kein Ort im Datenpaket -> 55.5,76.8 | - | fehlt im Datenpaket |
+| 15350 | 1456 | 57.8,76.4 -> 57.9,76.9 | 0.5 % | klein |
+| 263647 | 1456 | kein Ort im Datenpaket -> 57.3,76.8 | - | fehlt im Datenpaket |

@@ -1,0 +1,41 @@
+forever 1.60.1 71309|16001|2026-12-05 12:15
+ProfessionSentinel 0.9.100 – Diagnose-Protokoll · 05.12.2026 12:15
+Client forever 1.60.1 (71309) · Interface 16001 · Sprache deDE
+Sitzungen: 136 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=gold, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 40 angefragt, 52 ausgeführt
+  Langsamste Wege dieser Sitzung: Neuaufbau (Teil) 6.9 ms ×905 · Alles neu (erster Teil) 6.7 ms ×20 · Aufgabe heute 6.5 ms ×3324 · Aufgabe alarm 3.2 ms ×1 · Aufgabe rezepte-api 1 1.5 ms ×52 · Lebenslinien im Berufsfenster 1.0 ms ×20 · Berufswechsel (sofort) 0.8 ms ×1 · Aufgabe treffer 0.1 ms ×4
+  Hintergrund-Aufgaben: alarm ×1, Teil max 3.2 ms · heute ×54, Teil max 6.5 ms · rezepte-api 1 ×52, Teil max 1.5 ms · treffer ×4, Teil max 0.1 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 49: 95 neu, 0 gemerkt · Lauf 50: 95 neu, 0 gemerkt · Lauf 51: 0 neu, 95 gemerkt · Lauf 52: 1 neu, 94 gemerkt · Lauf 53: 95 neu, 0 gemerkt · Lauf 54: 0 neu, 95 gemerkt
+  WorthUpTo vergessen: 11:43:38 ledger (95 Antworten) · 11:43:48 ledger (95 Antworten) · 11:43:54 Händler: Kauf/Verkauf (95 Antworten) · 11:44:47 Händler: Kauf/Verkauf (96 Antworten) · 11:44:49 ledger (0 Antworten) · 11:48:01 Händler: Kauf/Verkauf (95 Antworten) · 11:48:03 ledger (0 Antworten) · 12:14:01 ledger (95 Antworten)
+  WorthUpTo ohne Antwort (nil, nach 10 Min. neu gefragt): Alchimielaboratorium, Alchimielaboratorium, Alchimielaboratorium, Alchimielaboratorium, Alchimielaboratorium, Item 250326, Item 2460, Mojowahnsinn der Gurubashi, Item 215162, Item 213372
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (21, neueste zuerst, höchstens 200)
+[05.12. 12:14:13] AUFBAU ×149 Heute herstellen · 234 Anfragen · 103.6 ms (zuletzt 3.7 ms) (v0.9.100)
+[05.12. 12:14:13] AUFBAU ×1055 TRADE_SKILL_LIST_UPDATE · 1625 Anfragen · 114.6 ms (zuletzt 3.7 ms) (v0.9.100)
+[05.12. 12:14:12] AUFBAU ×345 direkt · 345 Anfragen · 142.1 ms (v0.9.100)
+[05.12. 11:26:15] AUFBAU ×34 Herstellen fertig · 60 Anfragen · 87.7 ms (zuletzt 0.0 ms) (v0.9.100)
+[05.12. 11:25:44] AUFBAU ×16 Gold je Stunde · 20 Anfragen · 9.6 ms (zuletzt 3.6 ms) (v0.9.100)
+[05.12. 11:25:44] AUFBAU ×579 TRADE_SKILL_SHOW · 1846 Anfragen · 157.4 ms (zuletzt 88.1 ms) (v0.9.100)
+[05.12. 09:35:04] AUFBAU ×408 Scan · 420 Anfragen · 119.8 ms (zuletzt 3.6 ms) (v0.9.100)
+[04.12. 14:56:57] AUFBAU ×21 Rezept-Alarm · 24 Anfragen · 21.9 ms (zuletzt 5.8 ms) (v0.9.100)
+[04.12. 14:52:56] AUFBAU ×12 AHSentinel:ledger · 14 Anfragen · 141.4 ms (zuletzt 81.3 ms) (v0.9.100)
+[03.12. 21:05:10] LANGSAM ×5 Neuaufbau (Teil) · 19.1 ms (zuletzt 16.5 ms) (v0.9.100)
+[03.12. 21:05:10] LANGSAM ×5 UI:Aufbau (Teil) · 19.1 ms (zuletzt 16.5 ms) (v0.9.100)
+[03.12. 21:00:19] AUFBAU Warteschlange · 1 Anfragen · 61.8 ms (v0.9.100)
+[03.12. 20:54:20] KLICK ×5 Himmelblauer Farbstoff · Zauber 1249630 · RecipeID 1249630 · Liste · ausgewählt: ja · 2.7 ms (zuletzt 0.3 ms) (v0.9.100)
+[28.11. 22:55:18] KAUF Eiskalte Milch · gewünscht 20 · gekauft 20 · 5s
+[28.11. 22:55:08] KAUF Eiskalte Milch · gewünscht 30 · gekauft 30 · 7s 50c
+[28.11. 22:54:20] KAUF Scharfe Gewürze · gewünscht 9 · gekauft 9 · 3s 60c
+[28.11. 22:54:13] KAUF ×2 Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[28.11. 21:14:27] KLICK ×4 Elixier der großen Stärke · Zauber 11472 · RecipeID 11472 · Liste · ausgewählt: ja · 5.0 ms (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms
