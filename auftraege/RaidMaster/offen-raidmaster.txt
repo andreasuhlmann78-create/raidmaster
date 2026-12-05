@@ -1,3 +1,6 @@
+>>> AHS S2a GELIEFERT (0.65.578, angenommen 16:40): AHSentinelDB.markt = { ["<Name>-<Realm>"] = "<Kennung>" } (Kennung z. B. forever.pvp.horde.eu; ausserhalb
+  Forever mit ".<realm>" am Ende, Regelsatz dort künftig auch "?" erlaubt). Nur belegte Kennungen. S2b/S2c können starten (stand.json NUR Kennungen, nie Schlüssel/Namen).
+
 >>> ERLEDIGT Supervisor 05.12. 16:30: cron-job.org 24 Std. ohne Lücke (04.12. 15:16 UTC bis 05.12. 15:16 UTC, 25 Läufe, alle grün) -> Ausweich-Auslöser
   .github/workflows/zentral-anstoss.yml entfernt (Entscheid Nutzer 04.12.: "3 lassen wir laufen, dann brauchen wir 2 nicht"). Er war ohnehin nur 4× gelaufen.
   Offen beim Nutzer: Geheimnisse JOB_TOKEN/JOB_REPO im raidmaster-Repo und den zugehörigen Token auf GitHub löschen (werden nicht mehr gebraucht).

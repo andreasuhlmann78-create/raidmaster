@@ -1,3 +1,8 @@
+>>> ABNAHME 0.65.578 (MARKT-ALLE S2a) – Supervisor 05.12. 16:40: md5 8b604504… = Bericht; SN gleich ✓; diff nur Messen.lua/Version/CHANGELOG ✓; addon_check OK ✓;
+  s524 selbst (siehe Lauf). Nur belegte Kennungen, keine Preise/Zeiten ✓. ANGENOMMEN.
+  ENTSCHEID FRAGE Regelsatz "?" ausserhalb Forever: JA, zulassen – ausserhalb Forever ist der Realm eindeutig und MS:SameMarket vergleicht dort ohne Regelsatz;
+  Bedingung: Version, Fraktion, Region und Realm belegt (kein "?" dort). In Forever bleibt "?" nie gespeichert. Klein, mit S2d.
+
 >>> ABNAHME 0.65.577 (ALLES-TRACKEN (1)(2) + Zusatz alter Bestand) – Supervisor 05.12. 15:45: md5 922c27c4… = Bericht; SN gleich ✓; addon_check OK ✓.
   s523 selbst 577 PASS 38/38, Gegenprobe 576 FAIL ✓. s523b SELBST MIT UNSEREN DATEN (Upload PC, REAL_SV): 576 Gewinn 645'621 / Erlös 1'928'755 / ohne Herkunft
   327'023 -> 577 Gewinn 318'598 (= 645'621 − 327'023 ✓) / Erlös 1'601'732 (✓) / alter Bestand 327'023, 853 Stück ✓; Rendite gleich 24,58 % ✓; Tabelle = Kopf ✓;
