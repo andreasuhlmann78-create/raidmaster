@@ -10,8 +10,8 @@ HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, Zweitquelle classicwowf
   den Client 1.60.1.71309 – ob die Sperre noch gilt, ist NICHT neu gemessen.
   SOLL: (1) die Messung BS-M1-b (alle Lesewege, ShouldAurasBeSecret, UNIT_AURA-Inhalt) wieder je Kampf protokollieren, mit Build-Nummer in der Zeile;
   (2) in Zeile PLAKETTE zusätzlich nameplateShowFriends (Hauptschalter) und nameplateShowAll; (3) BS-PLAK1: falls der Hauptschalter aus ist, ihn
-  ausserhalb des Kampfs mit einschalten (gleiche Regeln: Standard an, alter Wert zurück beim Ausschalten). Tests mit Gegenprobe. Danach Spieltest:
-  1 Kampf mit Gift/Fluch auf einem Gruppenmitglied, Upload.
+  ausserhalb des Kampfs mit einschalten (gleiche Regeln: Standard an, alter Wert zurück beim Ausschalten). Tests mit Gegenprobe. KEIN eigener Spieltest (Nutzer 23:04: "die Daten werden durch
+  Spielen geliefert") – die Messung läuft still mit; Auswertung, sobald in normalen Kämpfen ein Gift/Fluch/Krankheit auf der Gruppe lag.
 
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
