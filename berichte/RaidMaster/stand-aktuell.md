@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 07:00 · Uploader 2.3.40 (main dfcc5a3d, md5 a70d1a35) · Pin 166ce3f1 · Prüfzweig zentral-gehirn-2 (93a28092)
+## Stand 05.12.2026 07:06 · Uploader 2.3.40 (main dfcc5a3d, md5 a70d1a35) · Pin 166ce3f1 · Prüfzweig zentral-gehirn-2 (93a28092)
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -31,6 +31,7 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 05.12. 07:05 Selbst-Wecker alle 125 Min.: Repo prüfen und Aufträge abarbeiten (Bericht 0706).
 - 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
 - 04.12. 19:28 Verlauf nur forever.pvp.horde.eu; 19:16 W4 Blizzard-Daten später mit AHS-Zip (Kennung wie MARKT-ALLE).
 - 04.12. 06:30: "bitte anfangen mit Datenauswertung" -> VERLAUF zuerst (Supervisor 06:40). Konto bleibt GitHub Free (Supervisor-Einträge).
@@ -44,7 +45,6 @@
 - 01.12. 05:05: Fremdpreise über den Uploader (UP-FREMD1).
 - 01.12. 06:22: Preise übernehmen, solange erlaubt (Stufe B bis 09.12.).
 - 01.12. 06:27: Schalter auch bei den Offizieren an; 06:29: Offiziere informiert, keine Uploader-Meldung nötig.
-- (Supervisor 06:55: Uploader 2.3.31 angenommen, vor dem Übernehmen rebasen.)
 - 01.12. 17:27 (über Supervisor): AHledger-Nutzung schriftlich erlaubt – Frist entfällt (UP-FREMD1-C).
 - 02.12. 15:31: Nutzer will den Uploader-Autostart aus (Anleitung gegeben: Verknüpfung in shell:startup löschen).
 
