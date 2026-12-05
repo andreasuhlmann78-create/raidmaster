@@ -1,0 +1,55 @@
+AHSentinel 0.65.579 – AHS-DE-MATPREIS1 (HOCH) und AHS-TT-SCHOEN1 Teil "Rechnung je Entzauberung" (Entscheid Nutzer 17:03) – umgesetzt, zur Prüfung
+Zeit 18:09 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.578 aufgebaut. SN-Dateien unverändert.
+Projekt-Sitzung AHSentinel
+
+1. AHS-DE-MATPREIS1 – URSACHE BELEGT (Nachbau s526, Gruppe der Grünen Eisenarmschienen, Splitter Marktwert 14s48, gleiche Lage wie Feldbeleg 12)
+  Gemessen in 0.65.578 (ohne Änderung), Splitter-Angebot nach dem Aufkauf:
+                          Tooltip-Preis   Tooltip-Gewinn   D:MatPrice   "Lohnt bis" (D:WorthLimit)
+    ohne Sprung (14s48)        14s48           7s46          14s48          17s08
+    36s20 (2,5 ×)              36s20           8s48          14s48          17s06
+    75s00 (5,2 ×)              75s00          10s32          14s48          17s06
+    75s00, dünner Markt        75s00          10s34          14s48          17s08
+  -> NUR die Tooltip-Rechnung (TT:RealCalc, nahm das rohe günstigste Angebot A:GetCurrent) übernahm den Sprung. Kaufgrenzen, Sniper-Entzauberziele
+     (Sn.UpdateDETargets -> D:WorthLimit), Markt "Entzaubern", Sammelkauf und "[Entzaubern lohnt]" rechnen über D:MatPrice -> A:PriceInfo (Ausreisser
+     über 3 × Median zählt nicht, Preisleiter, nie über dem bereinigten Scan) und blieben unverändert (2c Unterschied = Preisleiter, nach unten).
+     Kein Gold-Risiko durch Käufe; der Befund war ein aufgeblähter ANZEIGE-Gewinn. TT:RealCalc wird nur im Tooltip benutzt (grep: 2 Aufrufe, beide Tooltip.lua).
+  Änderung (Tooltip.lua, kein SN): Material-Angebot über TT.MAT_JUMP (2) × Marktwert zählt nie nach oben – die Zeile rechnet mit dem Marktwert
+     (r.jump = gesehenes Angebot bleibt gemerkt). Ohne Marktwert (zu wenig Preise) keine Kappung (keine Vergleichsgrösse – Verdacht, zu messen, ob das im
+     Feld vorkommt). Der Hinweis "…-Preis seit dem Scan gestiegen" bleibt wie bisher.
+  (d) Anteil Splitter 2 % (134 DE) -> 5 % (222 DE) in 16 Min.: 88 eigene Entzauberungen in 16 Min. sind unwahrscheinlich -> Verdacht, zu messen: andere
+     Gruppe (Stufe/Rüstung–Waffe) oder Gilden-Daten (D:Combined) im zweiten Bild. Klärung mit den SavedVariables des Nutzers (stehen noch aus, wie SN-ZAEHLER1).
+  Nebenbefunde (a)–(c) gehören zu TT-SCHOEN1 (0.65.580 folgt) bzw. SN-ZAEHLER1 Nachtrag 3 (Vorschlag im Bericht 17xx, Freigabe offen).
+2. AHS-TT-SCHOEN1 – ENTSCHEID NUTZER 17:03 "Rechnung links muss man nicht sehen"
+  - Das Seitenfenster "Rechnung je Entzauberung" erscheint nur noch im Entwicklermodus (Fehlersuche); sonst wird es nie gezeigt (auch nicht mit Shift).
+  - Die Rechnung läuft unverändert im Hintergrund; neu TT:CheckCalc prüft sie bei jedem Aufbau: jede Zeile = floor(Menge × Preis + 0,5), gezeigter Faktor ergibt
+    denselben Kupfer, Summe = Σ Zeilen, Gebühr = floor(Summe × Satz), Wert = Summe − Gebühr − Einzahlungsrisiko, Gewinn = Wert − Kaufpreis; und Vergleich mit den
+    echten Entzauberungen: rechnet die Rechnung mit Vorgabe/Gilde, gibt es aber ≥ 5 eigene Ergebnisse der Gruppe, wird der Materialwert mit den eigenen Anteilen
+    (gleiche Preise) nachgerechnet; Abweichung > 25 % -> Abweichung. Abweichungen NUR ins Protokoll (Art TT-RECHNUNG, je Item und Sitzung einmal) und in
+    TT.calcCheck (Zähler n/bad/last für Testroutine/Tests). Nichts im Tooltip.
+  - Rest von TT-SCHOEN1 (Zeilenbreite/Optik in 12 Sprachen) kommt als 0.65.580 – in Arbeit, Messung mit Spieldaten läuft schon (s526m).
+3. TESTS (UI_REAL)
+  s526_de_matpreis_sprung (18): 4 Fälle (ohne Sprung, 2,5 ×, 5,2 ×, dünner Markt): Tooltip-Preis = Marktwert bei Sprung, Gewinn nicht aufgebläht, "Lohnt bis"
+    nie höher, D:MatPrice unverändert. 12 Sprachen PASS; Gegenprobe 0.65.578 FAIL (6 Fehler: Preis 36s20/75s, Gewinn 8s48/10s32).
+  s526b_tt_rechnung_hintergrund (17): ohne Entwicklermodus kein Seitenfenster, Rechnung (calcLines) läuft, Prüfung ohne Abweichung; Entwicklermodus -> Fenster,
+    Tooltip zu -> Fenster zu; jede Stelle einzeln verfälscht (Zeile, Summe, Gebühr, Wert, Gewinn) -> erkannt; Vorgabe gegen eigene Entzauberungen -> erkannt;
+    eine Protokoll-Meldung je Item; Tooltip ohne "Rechnung je Entzauberung". 12 Sprachen PASS; Gegenprobe 0.65.578 FAIL (Fenster sichtbar, keine Prüfung).
+  FULL geteilt (run_par.sh, PAR=2, allein): 789 bestanden, 0 fehlgeschlagen (Gesamt 2355 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  Geändert gegenüber 0.65.578: nur Tooltip.lua, Version (toc, AHAnalyzerPro.lua Zeile 21 + Kommentar Zeile 1460 auf 0.65.577 berichtigt), CHANGELOG. SN-Dateien gleich (cmp).
+  addon_check: OK (kein FEHLER)
+4. S2d – VORSCHLAG FORMAT 2 (Antwort an RaidMaster, Frage Bericht 1651)
+  AHSentinelFremdDB = { format = 2, nennung = "Prices from AHledger (ahledger.com)",
+    maerkte = { ["forever.pvp.horde.eu"] = { quelle = "AHledger", stand = <Unixzeit der Daten>, geholt = <Unixzeit Abruf>,
+      veraltet = true|nil (nur wenn der Uploader die Quelle als veraltet kennt; AHS prüft das Alter ohnehin selbst: > 24 Std. = alt),
+      felder = { "minBuyout", "median", "menge", "absatzTag", "med7", "med30", "tief30", "hoch30" } (Reihenfolge frei, AHS liest nach Namen),
+      items = { [itemID] = { Werte in der Reihenfolge von felder } } }, … } }
+  - Schlüssel = Kennung genau wie AHSentinelDB.markt (S2a), klein, ohne Leerzeichen. AHS wählt je Figur: AHSentinelDB.markt[Chars:Key()] -> maerkte[kennung];
+    fehlt der Eintrag der Figur: wie heute nur "forever.pvp.horde.eu" mit den F1-Prüfungen (Forever, Horde, EU).
+  - Format 1 parallel lesen, bis AHS Format 2 liest (AHS liest beide; hat eine Datei beides, gilt Format 2 für den eigenen Markt).
+  - Je Markt höchstens die Items mit Werten; keine Preise anderer Fraktionen/Regionen in einem Markt-Eintrag. Keine Spielernamen.
+  - Umsetzung in AHS nach Bestätigung durch RaidMaster (eigene Version, Test mit beiden Formaten und falschem Markt).
+  S2a-Erweiterung (Entscheid Supervisor 16:40, "?" im Regelsatz ausserhalb Forever zulassen, wenn Version/Fraktion/Region/Realm belegt): kommt mit S2d.
+5. SN-ZAEHLER1: Stand wie Bericht 17xx (Zwischenstand): Nachbau zählt richtig, Ursache ohne die SavedVariables des Nutzers (nach 16:3x) nicht belegbar;
+  Vorschlag Nachtrag 3 (Ledger.lua: vom Sniper gekaufte Auktion aus der Einkauf-Liste nehmen) wartet auf Freigabe.
+md5 Zip: 48647b54df851597dab940bdffbb35ed
+NÄCHSTE: 0.65.580 TT-SCHOEN1 Zeilenbreite (fertig gebaut, Tests laufen), 0.65.581 MA-ABBRUCH1 / SCAN-LEER1 / EK-FLACKERN1 (Freigaben 17:55/18:00; Analyse im
+  Bericht 1745). Wunsch des Nutzers 17:52 (Aktualisieren + Unterbietung prüfen zusammenlegen) an den Supervisor weitergeleitet (Bericht 1753).
