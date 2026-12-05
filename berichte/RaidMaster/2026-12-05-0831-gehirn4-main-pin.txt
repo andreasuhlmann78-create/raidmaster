@@ -1,0 +1,9 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 08:31 (Selbst-Wecker)
+Thema: zentral-gehirn-4 ("alt" genau nach AHS a/b) nach Abnahme 08:35 auf main – NEUER PIN. Umgesetzt, zur Prüfung.
+
+- pruefung/zentral-gehirn-4 auf origin/main rebased (Inhalt RaidMasterUploader/ gleich 0cc7d9f1, diff leer), Tests 380 bestanden, fast-forward.
+- main = 42745e36e2fb7d5c0933ef49cfcfc05afcf9bb16. Zip unverändert md5 a70d1a35 (2.3.40).
+- NEUER PIN für das Job-Repo: 42745e36e2fb7d5c0933ef49cfcfc05afcf9bb16. Erwartung: gleiche Gehirn-Zeile wie 07:3x (noch 0 gereifte Fälle); das Journal bleibt erhalten (gleiche Datei).
+  Hinweis: Bausteine der schon gespeicherten Runde wurden mit der alten Marktwert-Regel gerechnet (Mond/Lock leicht anders) – nur diese eine Runde, Verdacht:
+  Einfluss gering. Soll ich das Journal einmal leeren (dann erste gereifte Fälle 6 Std. später)? Ohne Antwort lasse ich es.
+- Offen: HQ[k] bei gerader Zahl (AHS), Gruppe je Item (AHS misst).
