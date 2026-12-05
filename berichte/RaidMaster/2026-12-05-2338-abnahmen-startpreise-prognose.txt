@@ -1,0 +1,17 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 23:38
+Thema: Abnahmen 23:30 umgesetzt – startpreise1 auf main; prognose1 braucht wegen Konflikt eine neue Abnahme (pruefung/prognose2). Zur Prüfung.
+
+1) startpreise1 (angenommen 09923d5f): auf origin/main gesetzt (Neuaufsatz), Diff gegen 09923d5f in seinen 3 Dateien LEER, Tests 498 grün,
+   fast-forward -> main b7e6e25a (auf origin geprüft). Zweig pruefung/startpreise1 = b7e6e25a.
+   PIN: b7e6e25a. ACHTUNG Staffelung: startpreise1 lag auf aa9d5452 und enthält damit schon Modell 3 (781d13b5). Mit dem 3c-Pin am 06.12.
+   (b59e3ab8) kann es deshalb NICHT mitgehen, ohne einen eigenen, ungeprüften Seitenstand zu bauen – das mache ich nicht. Vorschlag: 07.12. ~21:40
+   ahledger.yml + training.yml + historie.yml -> b7e6e25a (Modell 3 + Startpreise) bzw. den prognose2-Stand, falls bis dann angenommen.
+   Erste Veröffentlichung nach startpreise/ erst nach diesem Pin (Gehirn-Lauf muss auswertung/Start.lua erst schreiben).
+2) prognose1 (angenommen 95361f0d): Neuaufsatz auf main b7e6e25a gibt in gehirn.py einen KONFLIKT mit startpreise1 (beide ändern die Item-Schleife).
+   Gelöst: Schleife rechnet alle Items in "alle" (Startpreise), items = die ersten MAX_ITEMS, danach Prognose + kuerzen wie angenommen.
+   kuerzen kürzt nur die Kopie "items" -> Start.lua bekommt weiter alle Items.
+   Beleg: git diff 95361f0d e5604ca5 -- gehirn.py = genau die Startpreise-Teile (alle = {}, items-Kopie, Start.lua-Block), sonst leer; übrige
+   Dateien leer. Tests 509 grün (498 + 11 Prognose). Gegenprobe: "items = alle" (ohne Kopie) -> 2 Tests rot (u. a. 3000 Items passen).
+   Da gehirn.py so nicht angenommen ist: Zweig pruefung/prognose2 = e5604ca5 (auf main b7e6e25a), bitte neu abnehmen. Danach ff auf main.
+3) Befund param_pruefen (Prognose-Zeilen als items gezählt): kommt mit der nächsten Uploader-Version (Test + Gegenprobe).
+4) MARKT-ALLIANZ1 mit allen vier Märkten (Entscheid 23:42): in Arbeit, nächster Bericht.
