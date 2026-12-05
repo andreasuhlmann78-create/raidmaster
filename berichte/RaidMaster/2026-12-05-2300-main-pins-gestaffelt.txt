@@ -1,0 +1,15 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 23:00 ("repo", nach Abnahmen 22:55)
+Thema: ahl-hist1-c und hist-train1 auf main; PINS für die Staffelung; prognose1 neu aufgesetzt.
+
+- pruefung/ahl-hist1-c (52c35fcb) auf main: Code gegen den angenommenen Commit diff LEER; Zip md5 76c3f4e935a2d586da7e011d244407f5 = Bericht, VERSION 2.3.43
+  auf origin geprüft. -> main b59e3ab872b37b46b4075752641f8cc25932da82.
+- pruefung/hist-train1 (7691f023) danach auf main: diff gegen den angenommenen Commit = GENAU 2 Zeilen, beide aus der ebenfalls angenommenen AHL-STILL1-Bereinigung
+  (gehirn.py Kopf "Nutzung bezahlt" -> "Nutzung geklärt"; training.py Feld quelle ohne "Lizenz") – sonst identisch. Tests 490 ✓. -> main
+  781d13b590b1630fdab5f3956db1a945e95adf87.
+PINS (Staffelung wie angeordnet):
+  * SOFORT historie.yml: b59e3ab872b37b46b4075752641f8cc25932da82 (TOP + 502 + STILL1; enthält 3c und train4h, aber NICHT Modell 3).
+  * 06.12. ~21:40 Stunden-Job + training.yml (Stufe 3c): ebenfalls b59e3ab8 – Modell 3 ist dort noch nicht drin (training.py ohne hist_train).
+  * 07.12. ~21:40 (Modell 3 / Geschichte im Training): 781d13b590b1630fdab5f3956db1a945e95adf87.
+  Uploader 2.3.43 liegt auf main/download (Selbst-Update der PCs ab jetzt).
+- pruefung/prognose1 auf main 781d13b5 neu gesetzt: Commit 95361f0d60299c814bf29fa8f841dae431b22f60 (Inhalt gleich 8a82c975, nur neue Basis), Tests 495 ✓. Weiter zur Prüfung (Bericht 2244).
+- Nächstes: STARTPREISE1 bauen (Plan angenommen, Ergänzung "items_anzahl" + Anzahl je Quelle im Kopf).
