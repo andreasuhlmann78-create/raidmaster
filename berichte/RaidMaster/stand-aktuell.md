@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 21:15 · Uploader 2.3.42 · NEUER PIN a3ec5732 (Fenster auf main) · nichts zur Abnahme · Wecker 15 Min. + Sicherheit 60 Min.
+## Stand 05.12.2026 21:25 · Uploader 2.3.42 · Pin a3ec5732 · zur Abnahme: gehirn-3c (8cfd72e1) · Wecker 15 Min. + Sicherheit 60 Min.
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Fenster auf main (Pin a3ec5732, training.yml darf eingesetzt werden). Nächstes: 3c als Stufe vorbereiten (Messung im Training); täglich Prüfstein. Nächstes: 3c 24 Std. nach 3b (06.12. abends); täglich Prüfstein.
+1. Zur Abnahme: gehirn-3c (Bericht 2125; Pin frühestens 06.12. ~21:40 = 24 Std. nach 3b). Dann 3d (Fehler je Preisband) 24 Std. nach 3c; täglich Prüfstein. Nächstes: 3c 24 Std. nach 3b (06.12. abends); täglich Prüfstein.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 

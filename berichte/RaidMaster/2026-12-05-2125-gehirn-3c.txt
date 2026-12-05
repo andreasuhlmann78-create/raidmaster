@@ -1,0 +1,15 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 21:25 (Selbst-Wecker, nächster Punkt)
+Thema: GEHIRN-BESSER1 Stufe 3c (Entscheid Nutzer 18:59: 24 Std. nach 3b in Betrieb) – Prüfzweig pruefung/gehirn-3c (auf main a3ec5732), Commit
+8cfd72e1d4ded117b00ed9b724b90aa4746312b7. Umgesetzt, zur Prüfung. Ändert zentral/ -> nach Annahme neuer Pin. VORSCHLAG Zeitpunkt: Pin frühestens 06.12. ~21:40 (3b ging mit Pin 2976b5d0
+am 05.12. ~20:40 in Betrieb) – oder sofort, wenn der Supervisor so entscheidet.
+- Regel (Startwerte 18:59): Verlauf-Stand, der stand − 24 Std. am nächsten liegt (± 1 Std.; gehirn.vor24); Aufkauf = Menge ≤ 35 % von vorher UND minBuyout
+  ≥ 120 % von vorher (beide bekannt, > 0, minBuyout plausibel). Dann AHledger-Teil = med7 (fehlt med7: 24-Std.-Median), sonst wie 3b.
+  AUSLEGUNG (bitte bestätigen): "Prior = med7" (18:59) ersetzt nur den AHLEDGER-Teil; der eigene Anteil (eigene Scans, w) bleibt – die eigenen Scans sind
+  die Wahrheit des Prüfsteins. Der Stand t − 24 Std. wird NUR für 3c gelesen, nie für den 24-Std.-Median (Test: Median = 125 aus 100/150, nicht 999).
+- Journal: 8. Wert = AHledger-Teil mit 3c (im Betrieb). messen(): "neu" = im Betrieb (3c); Schatten 3b unverändert (3b gegen Stufe 2); NEU Schatten 3c nur
+  auf den BETROFFENEN Fällen (3c ≠ 3b): gehirn.json "stufe_3c" {faelle, faelle_mit_3c_daten, mit/ohne, urteil}; Protokoll "Stufe 3c: …, Aufkauf jetzt bei n
+  Items". stufe 4 -> erster Lauf rechnet neu. Supervisor-Messung 19:30 (802 Fälle, ohne Nutzen) bekannt: wird gemessen, nie abgeschaltet (17:34).
+- Tests (test_gehirn.py, 5 neu): Grenzen genau (−65 %/+20 % zählt, −64 % / +19,9 % nicht; ohne Stand vorher, Menge 0, unplausibel, Menge unbekannt);
+  Ersatz med7 / ohne med7 24-Std.-Median / kein Aufkauf = 3b; vor24 nächster Stand (20 Min. schlägt 40 Min.; > 1 Std. daneben -> keiner); Schatten 3c hilft
+  (250 von 300 betroffen) und alte Runden ohne 3c; Param im Betrieb (Aufkauf-Item 1'050 = med7, Nachbar ohne Aufkauf 1'300; aufkauf_jetzt 1).
+  Gegenproben: Schwelle 50 %, "<" statt "≤", Betrieb ohne 3c, Schatten über alle statt betroffene -> je 1 Test fällt. Gesamt 469 bestanden.
