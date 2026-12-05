@@ -26,6 +26,15 @@ ENTSCHEID NUTZER 06.12. 00:15: Knopf "Bot neu starten" ohne PC -> in BOT-RUNNER1
   (Settings -> Actions -> Runners -> New self-hosted runner) und auf dem Server ins Skript eingeben; (2) den Lese-Schlüssel für den Frische-Alarm anlegen und
   auf dem Server eintragen. Bitte im Bericht als kurze Schritt-für-Schritt-Anleitung für ihn.
 
+>>> ENTSCHEID NUTZER 06.12. 00:16 – LOS: Ablauf BOT-RUNNER1 über die Sitzung "Homezugriff" <<<
+  "Die Discord-Sitzung soll die Anweisungen an Homezugriff geben – der macht alles für mich, ohne Passwörter bzw. Schlüssel, das mache ich dann."
+  Ablauf: (1) Discord baut runner_einrichten.sh, bot-neustart.yml, Sicherungsskript, Update-Schritte -> zur Prüfung (Supervisor). (2) Nach ANGENOMMEN schreibt
+  Discord eine Übergabe für Homezugriff (wie berichte/Discord/2026-12-05-2343-uebergabe-homezugriff-…): nummerierte Befehle, je Schritt erwartete Ausgabe
+  und Prüfung, Abbruchregel; Stellen mit Schlüssel/Passwort deutlich als "NUTZER" markiert – Homezugriff hält dort an und wartet auf den Nutzer.
+  (3) Reihenfolge: Updates (B3) zuerst, Bot prüfen; dann Runner (gsrunner, B1-Rechte), Nutzer gibt die 2 Anmeldeschlüssel ein; Neustart-Knopf; Sicherung;
+  Frische-Alarm (Nutzer trägt Lese-Schlüssel ein). (4) Homezugriff meldet je Schritt Vorher/Nachher; Discord wertet aus und berichtet.
+  Workflows im Job-Repo (bot-neustart.yml, runs-on-Umschaltung) legt der Supervisor nach Abnahme ein.
+
 >>> AUFTRAG BOT-RUNNER1 (Idee Nutzer 05.12. 23:26: "wir könnten doch den Botserver dafür nutzen?") – NUR PLAN, kein Umbau vor Annahme <<<
   Ziel: die GitHub-Abläufe des PRIVATEN Job-Repos goldsentinel-ahledger (Stunden-Job, Preisgeschichte, Training, später Allianz) auf dem Bot-Server als
   selbst betriebener Runner laufen lassen -> keine GitHub-Minuten mehr (selbst betriebene Runner sind gratis). Nur für dieses private Repo, nie für ein
