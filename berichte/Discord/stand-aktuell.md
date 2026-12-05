@@ -39,7 +39,6 @@
   raid-addon-zusammenfassung-3.0.0: nicht nachposten (Entscheid RaidMaster-Sitzung 10:30, übernommen).
 
 ## Ältere Entscheide (schon übertragen, zur Sicherheit)
-- 21.11.: daten_config.json per Bot an die Offiziere (1.5.187/1.5.188), am 23.11. bei allen.
 - 23.11.: D-MITGL1 (Mitglied wie Raider, Gast in die 4 Kanäle, Rollen-Reihenfolge so).
 - 23.11.: announce/*.md nie löschen (11:36). 33 wiederhergestellt (11:45). Alte Versionen nie wieder posten (12:03).
 
