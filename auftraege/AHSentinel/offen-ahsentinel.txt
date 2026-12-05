@@ -1,3 +1,16 @@
+>>> BEFUND SN-ZAEHLER1 (HOCH, Gold-Sicherheit – Supervisor 05.12. 16:50, Feldbeleg 11: zwei Nutzer-Screenshots 16:40, 0.65.578 Forever, Sniper an):
+  Chat: 5× "Gekauft: 1x Seidenes Stirnband für 14s" direkt hintereinander. Sniper-Zielliste zur selben Zeit: "Seidenes St… 14s01 · 0/1000 · Rest 5g", Tooltip
+  "0/1000 gekauft · Rest 5g · vor 11 s". Kopf: "Heute: 57 Treffer · 57 mit Kauf", "gekauft 45". -> Zähler und Budget dieses Ziels stehen nach 5 Käufen
+  (= 70s) unverändert auf 0 / 5g.
+  VERDACHT, ZU MESSEN: (a) Das Ziel ist ein Entzauber-Ziel (Sn.UpdateDETargets) und wird nach jedem Kauf/jeder Markt-Rechnung NEU angelegt -> Zähler und Budget
+  starten jedes Mal bei 0 – dann wäre das Budget wirkungslos (unbegrenzt kaufen). (b) Oder die Käufe zählen unter einem gelöschten/älteren Ziel ("Alle Ziele,
+  auch gelöschte"). Zweiter Verdacht im selben Bild: "Bronzene S… 14s95 · 6/1000 · Rest 3g95" – 6 Käufe zu höchstens 14s95 = höchstens 89s70, das Budget sank
+  aber um 1g05 (5g − 3g95). Rechnet das Budget Gebühren/anderes mit oder wurden Käufe über dem Max gezählt?
+  AUFTRAG: Ursache im Code und im Protokoll des Nutzers belegen (Diag/Journal der Käufe 16:3x, Ziel-IDs vor/nach), dann melden. Die Lösung liegt vermutlich in
+  Sniper.lua/Buy.lua (SN-SCHUTZ) -> Bericht mit Ursache und Vorschlag zuerst; der Supervisor holt die Freigabe des Nutzers ein. Bis dahin VORRANG vor allem.
+  Sonst im Bild nachgerechnet und richtig: Entzauber-Rechnung 3,143 × 5s06 = 15s90, 0,343 × 9s25 = 3s17, Summe 19s07, Gebühr 95c, Wert 18s12, Gewinn 4s12 ✓;
+  Anteile aus 35 eigenen Entzauberungen (80 % × 3,93 / 20 % × 1,71) ✓; Tooltip "Marktwert: Gehirn (54 % eigene Preise)" während der Sniper eigen rechnet ✓.
+
 >>> FELDBELEG 10 (Supervisor 05.12. 16:40, Nutzer-Screenshot 0.65.578 Forever, Laptop): Item-Tooltip Eisenfedergamaschen zeigt "Marktwert: Gehirn (61 % eigene
   Preise) 68g14s26", günstigstes Angebot 67g66s19 (Scan vor 1 Min.), AHledger günstigstes 67g66s19 (Stand vor 1 Min.), Trend Ø7 80g04 / Ø30 98g78, −15 % zu Ø7.
   Nachgerechnet: eigener Anteil = (68,1426 − 0,39 × 67,6619) / 0,61 = 68,45g – plausibel ✓. Gehirn wirkt im Feld, Quelle ehrlich angezeigt ✓. Kein Befund.
