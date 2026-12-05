@@ -1,0 +1,33 @@
+# GEHIRN-VERLAUF1 (Plan D, angenommen Supervisor 05.12. 19:45): tägliches Training des Gehirns auf dem AHledger-Verlauf (zentral/training.py).
+# Eigener Ablauf, 1× täglich. Liest den Zweig "verlauf" (nur lesen) und schreibt NUR den Zweig "training" des PRIVATEN Daten-Repos (training.json)
+# -> nie gleichzeitig schreibend mit dem stündlichen Job. Kein Abruf bei AHledger. Vorlage – der Supervisor setzt sie nach ANGENOMMEN im Job-Repo ein.
+# Dauer gemessen 05.12. (35 Stände, lokal): 0,7 s lesen + 3,9 s rechnen; bei 720 Ständen (30 Tage) Verdacht ~3–6 Min. (Blob-Abrufe) – zu messen.
+# Kosten (GitHub Pro, 3'000 Min./Monat): ≤ 10 Min. × 30 = ≤ 300 Min./Monat.
+name: Gehirn-Training (täglich)
+on:
+  workflow_dispatch: {}
+  # schedule:                      # ERST NACH ANGENOMMEN einschalten; 03:41 UTC (nicht :00, nicht in der Nähe von :17 und :35)
+  #   - cron: "41 3 * * *"
+permissions:
+  contents: read
+concurrency:
+  group: training
+  cancel-in-progress: false
+jobs:
+  trainieren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@v4
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: Training
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+        run: python3 rm/RaidMasterUploader/zentral/training.py

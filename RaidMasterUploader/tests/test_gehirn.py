@@ -382,6 +382,18 @@ class ImJob(unittest.TestCase):
         self.assertIn('[8] = { 1511, 0.28, 1, "m" }', text)
         self.assertIn('quelle = "Cloud-Auswertung (eigene Scans + AHledger-Tabelle und -Verlauf 24 Std.)"', text)
 
+    def test_neue_trainingswerte_rechnen_neu(self):
+        t = T0 - T0 % H
+        self.lage({7: [(t - H, 500)]}, {7: (1, 1000, 9, 1500, 1500, 10)}, t)
+        self.assertEqual(self.lauf(t + 60), "gerechnet")
+        self.assertEqual(self.lauf(t + 120), "nichts")                                     # gleiche Lage, gleiche Werte
+        d = {"format": 1, "uebernommen": True, "gerechnet": t, "gelernt": {"a": 1.0, "unter": True, "klemme": None}}
+        self.gh.refs[gehirn.TRAINING_ZWEIG] = self.api.commit("T", self.api.make_tree({gehirn.TRAINING_DATEI: self.api.blob(json.dumps(d).encode())}))
+        self.assertEqual(self.lauf(t + 180), "gerechnet")                                  # neue Werte -> neu gerechnet
+        meta = json.loads(self.zweig()[gehirn.META])
+        self.assertEqual(meta["b3_werte"], {"a": 1.0, "unter": True, "klemme": None})
+        self.assertTrue(meta["b3_herkunft"].startswith("Training "))
+
     def test_liest_verlauf_nur_24_std_davor(self):
         """Stufe 3b (Entscheid 05.12. 19:03): Verlauf erlaubt – aber nur Stände stand − 24 Std. < t ≤ stand, nie spätere."""
         t = T0 - T0 % H
@@ -400,7 +412,8 @@ class ImJob(unittest.TestCase):
         self.assertEqual(gelesen & (erlaubt | verboten), erlaubt)
         meta = json.loads(self.zweig()[gehirn.META])
         self.assertEqual((meta["stufe"], meta["median24_items"]), (3, 4))
-        self.assertIn("Stufe 3b: zu wenige Fälle (0 < 200) (0 Fälle), 24-Std.-Median für 4 Items.", "\n".join(self.out))
+        self.assertIn("Stufe 3b: zu wenige Fälle (0 < 200) (0 Fälle), 24-Std.-Median für 4 Items; Werte 3b: a 0.1, unter True, Klemme [0.75, 1.25] "
+                      "(Startwerte (noch kein Training)).", "\n".join(self.out))
 
     def test_alle_aktuellen_scans_laut_stand(self):
         t = T0 - T0 % H

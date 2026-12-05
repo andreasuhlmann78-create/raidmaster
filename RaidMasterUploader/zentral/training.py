@@ -1,0 +1,265 @@
+"""GEHIRN-VERLAUF1 (Plan D, Bericht 2026-12-05-1926, angenommen Supervisor 19:45; Entscheid Nutzer 19:03 "Verlauf darf ins Gehirn"):
+tägliches Training des AHledger-Teils von Stufe 3b auf dem gespeicherten AHledger-Verlauf (Zweig "verlauf", nur forever.pvp.horde.eu).
+
+(a) Verlauf als Ziel: Fall = (Stand t, Item) mit minBuyout bei t. Vorhersage NUR aus Daten ≤ t: minBuyout_t, Median des minBuyout der Stände
+    t − 24 Std. < s ≤ t (wie gehirn.median24), Band tief30/hoch30 bei t (nur Stundendateien mit 9 Feldern). Ziel = minBuyout des Stands, der
+    t + 24 Std. am nächsten liegt (± 1 Std., sonst kein Fall); zusätzlich + 48 / + 72 Std. für das gewählte Modell. Fehler |V − Z| ÷ Z, gekappt 100 %.
+(b) Training: Gitter a (Anteil minBuyout 0–1, Schritt 0,1; Rest 24-Std.-Median) × "unter 1s nur minBuyout" (an/aus) × Klemme {0,75/1,25; 0,9/1,1; aus}.
+    Zeitlich geteilt: ältere 2/3 der Fälle LERNEN (Wahl nach Mittel, dann Median), jüngstes 1/3 PRÜFEN. Die gelernten Werte werden ÜBERNOMMEN, wenn sie auf
+    dem Prüf-Drittel im Median UND im Mittel besser sind als die Startwerte (gehirn.B3_*); sonst bleiben die Startwerte. Mindestens MIN_PRUEF Prüffälle.
+    3c Aufkauf (Menge −x % UND Preis +y % gegen den Stand ~24 Std. davor -> nur 24-Std.-Median): nur GEMESSEN und berichtet, nicht in Betrieb (3c kommt
+    als eigene Stufe).
+(c) Der eigene Prüfstein (gehirn.messen, eigene Scans) bleibt die Wahrheit für "besser"; diese Verlauf-Messung wird getrennt berichtet.
+(d) Läuft 1× täglich im EIGENEN Ablauf (training.yml), nicht stündlich. Liest die Stundendateien der letzten TAGE Tage nacheinander (je Item nur
+    kompakte Reihen), Fälle als feste Stichprobe (höchstens MAX_FAELLE; gleiche Daten -> gleiche Stichprobe). Ergebnis: Zweig "training" des privaten
+    Daten-Repos, Datei training.json (eigener Zweig -> nie Schreib-Wettlauf mit dem stündlichen Job im Zweig "verlauf"). Nichts Rohes ins öffentliche
+    Repo; Quellennennung bleibt; nur unser Markt. Der stündliche Gehirn-Lauf liest nur die gelernten Werte (gehirn.training_werte).
+"""
+from __future__ import annotations
+
+import bisect
+import calendar
+import json
+import os
+import sys
+import time
+from array import array
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+import daten  # noqa: E402
+import fremd  # noqa: E402
+import gehirn  # noqa: E402
+import verlauf  # noqa: E402
+
+ZWEIG = "training"
+DATEI = "training.json"
+TAGE = 30
+MAX_FAELLE = 300_000
+MIN_PRUEF = 1000
+HORIZONTE = (24, 48, 72)
+TOLERANZ = 3600
+A_WAHL = tuple(round(x / 10, 1) for x in range(11))
+KLEMMEN = ((0.75, 1.25), (0.9, 1.1), None)
+AUFKAUF_MENGE = (0.5, 0.65, 0.8)
+AUFKAUF_PREIS = (0.1, 0.2, 0.3)
+BAENDER = ((0, 100, "< 1s"), (100, 10_000, "1s–1g"), (10_000, 100_000, "1g–10g"), (100_000, 10**12, "> 10g"))
+START = {"a": gehirn.B3_MB, "unter": True, "klemme": list(gehirn.B3_KLEMME)}
+
+
+def stand_aus_pfad(p: str) -> int | None:
+    if not (p and p.startswith(verlauf.STUNDEN) and p.endswith(".csv.gz")):
+        return None
+    try:
+        return calendar.timegm(time.strptime(p[len(verlauf.STUNDEN):-7], "%Y-%m-%d/%H%M"))
+    except ValueError:
+        return None
+
+
+def _stichprobe(iid: int, t: int, k: int) -> bool:
+    return k <= 1 or (iid * 2654435761 + (t // 3600) * 40503) % k == 0
+
+
+class Sammler:
+    """Nimmt die Stände in zeitlicher Reihenfolge auf: je Item Reihen (Zeit, minBuyout, Menge) + Fall-Merkmale der Stichprobe."""
+
+    def __init__(self, k: int):
+        self.k = k
+        self.reihen: dict[int, tuple[array, array, array]] = {}
+        self.faelle: list[tuple] = []                                  # (t, iid, mb, menge, tief30, hoch30)
+        self.staende = 0
+
+    def add(self, t: int, rows: dict):
+        self.staende += 1
+        for iid, r in rows.items():
+            mb = r[0]
+            if mb is None or mb <= 0:
+                continue
+            ts, mbs, mg = self.reihen.setdefault(iid, (array("q"), array("q"), array("q")))
+            ts.append(t)
+            mbs.append(mb)
+            mg.append(r[2] if r[2] is not None else -1)
+            if _stichprobe(iid, t, self.k):
+                self.faelle.append((t, iid, mb, r[2], r[6] if len(r) > 6 else None, r[7] if len(r) > 7 else None))
+
+    def _nah(self, iid: int, ziel: int):
+        """(minBuyout, Menge) des Stands, der ziel am nächsten liegt (± TOLERANZ), sonst None."""
+        ts, mbs, mg = self.reihen[iid]
+        j = bisect.bisect_left(ts, ziel)
+        best = None
+        for q in (j - 1, j):
+            if 0 <= q < len(ts) and abs(ts[q] - ziel) <= TOLERANZ and (best is None or abs(ts[q] - ziel) < abs(ts[best] - ziel)):
+                best = q
+        return None if best is None else (mbs[best], mg[best] if mg[best] >= 0 else None)
+
+    def m24(self, iid: int, t: int) -> int | None:
+        ts, mbs, _mg = self.reihen[iid]
+        lo, hi = bisect.bisect_right(ts, t - gehirn.B3_FENSTER), bisect.bisect_right(ts, t)
+        werte = list(mbs[lo:hi])
+        return int(round(gehirn._median(werte))) if werte else None
+
+    def fertig(self) -> list[dict]:
+        """Fälle mit 24-Std.-Median und Ziel + 24 Std.; Ziele + 48/72 und der Stand ~24 Std. davor (3c) soweit vorhanden."""
+        out = []
+        for t, iid, mb, menge, tief, hoch in self.faelle:
+            z24 = self._nah(iid, t + 24 * 3600)
+            m = self.m24(iid, t)
+            if not z24 or not m or z24[0] <= 0:
+                continue
+            f = {"t": t, "mb": mb, "m24": m, "tief": tief, "hoch": hoch, "z": {24: z24[0]}, "menge": menge}
+            for hz in HORIZONTE[1:]:
+                zz = self._nah(iid, t + hz * 3600)
+                if zz and zz[0] > 0:
+                    f["z"][hz] = zz[0]
+            vor = self._nah(iid, t - 24 * 3600)
+            if vor:
+                f["mb_vor"], f["menge_vor"] = vor
+            out.append(f)
+        out.sort(key=lambda f: f["t"])
+        return out
+
+
+def vorhersage(f: dict, a: float, unter: bool, klemme) -> float:
+    mb, m = f["mb"], f["m24"]
+    if unter and mb < gehirn.B3_UNTER:
+        return float(mb)
+    v = a * mb + (1 - a) * m
+    tief, hoch = f["tief"], f["hoch"]
+    if klemme and tief and hoch and 0 < tief <= hoch:
+        v = min(max(v, tief * klemme[0]), hoch * klemme[1])
+    return v
+
+
+def fehler(v: float, z: float) -> float:
+    return min(1.0, abs(v - z) / z)
+
+
+def kennz(es: list[float]) -> dict:
+    if not es:
+        return {"n": 0, "median": None, "mittel": None}
+    return {"n": len(es), "median": round(gehirn._median(es), 4), "mittel": round(sum(es) / len(es), 4)}
+
+
+def aufkauf(f: dict, x: float, y: float) -> bool:
+    mv, pv = f.get("menge_vor"), f.get("mb_vor")
+    return bool(mv and pv and f["menge"] is not None and f["menge"] <= mv * (1 - x) and f["mb"] >= pv * (1 + y))
+
+
+def trainieren(faelle: list[dict]) -> dict:
+    """Lern-/Prüf-Teilung zeitlich (ältere 2/3 | jüngstes 1/3), Gitter, Vergleich mit den Startwerten, Bänder, Horizonte, 3c-Messung."""
+    n = len(faelle)
+    cut = (2 * n) // 3
+    lern, pruef = faelle[:cut], faelle[cut:]
+    erg = {"faelle": n, "lern": len(lern), "pruef": len(pruef),
+           "lern_bis": lern[-1]["t"] if lern else None, "pruef_ab": pruef[0]["t"] if pruef else None, "start": dict(START)}
+
+    def mess(fs, par, hz=24):
+        return kennz([fehler(vorhersage(f, par["a"], par["unter"], par["klemme"]), f["z"][hz]) for f in fs if hz in f["z"]])
+    if not lern or len(pruef) < MIN_PRUEF:
+        erg.update({"uebernommen": False, "grund": f"zu wenige Fälle (Prüf {len(pruef)} < {MIN_PRUEF})"})
+        return erg
+    best, best_k = None, None
+    for a in A_WAHL:
+        for unter in (True, False):
+            for kl in KLEMMEN:
+                par = {"a": a, "unter": unter, "klemme": list(kl) if kl else None}
+                k = mess(lern, par)
+                key = (k["mittel"], k["median"], -a, not unter, KLEMMEN.index(kl))
+                if best_k is None or key < best_k:
+                    best, best_k = par, key
+    erg["gelernt"] = best
+    p_start, p_neu = mess(pruef, START), mess(pruef, best)
+    nur_mb = mess(pruef, {"a": 1.0, "unter": True, "klemme": None})
+    erg["pruef_start"], erg["pruef_gelernt"], erg["pruef_nur_minbuyout"] = p_start, p_neu, nur_mb
+    erg["uebernommen"] = bool(p_neu["median"] < p_start["median"] and p_neu["mittel"] < p_start["mittel"])
+    erg["grund"] = (f"gelernt besser auf dem Prüf-Drittel (Median {p_neu['median']} gegen {p_start['median']}, Mittel {p_neu['mittel']} gegen "
+                    f"{p_start['mittel']})" if erg["uebernommen"] else
+                    f"Startwerte bleiben (gelernt Median {p_neu['median']} gegen {p_start['median']}, Mittel {p_neu['mittel']} gegen {p_start['mittel']})")
+    aktiv = best if erg["uebernommen"] else START
+    erg["je_band"] = {name: {"start": mess([f for f in pruef if lo <= f["mb"] < hi], START),
+                             "gelernt": mess([f for f in pruef if lo <= f["mb"] < hi], best)} for lo, hi, name in BAENDER}
+    erg["horizonte"] = {str(hz): mess(pruef, aktiv, hz) for hz in HORIZONTE}
+    # 3c nur messen: Schwellen auf LERN gewählt (Mittel auf den Aufkauf-Fällen), auf PRÜF berichtet; Ersatz = 24-Std.-Median
+    kand = []
+    for x in AUFKAUF_MENGE:
+        for y in AUFKAUF_PREIS:
+            fl = [f for f in lern if aufkauf(f, x, y)]
+            if len(fl) >= 30:
+                mit = kennz([fehler(f["m24"], f["z"][24]) for f in fl])
+                ohne = mess(fl, aktiv)
+                kand.append((mit["mittel"] - ohne["mittel"], x, y))
+    if kand:
+        _d, x, y = min(kand)
+        fp = [f for f in pruef if aufkauf(f, x, y)]
+        erg["aufkauf_3c"] = {"menge": x, "preis": y, "pruef_faelle": len(fp),
+                             "mit": kennz([fehler(f["m24"], f["z"][24]) for f in fp]), "ohne": mess(fp, aktiv),
+                             "hinweis": "nur gemessen, nicht in Betrieb"}
+    else:
+        erg["aufkauf_3c"] = {"hinweis": "zu wenige Aufkauf-Fälle (< 30 je Schwelle im Lern-Teil)"}
+    return erg
+
+
+class Training:
+    def __init__(self, api, clock=time.time, log=print):
+        self.api, self.clock, self.log = api, clock, log
+
+    def lauf(self) -> str:
+        t0 = self.clock()
+        vhead = self.api.head(verlauf.BRANCH)
+        if not vhead:
+            self.log("Training: kein Zweig \"verlauf\" – nichts gerechnet.")
+            return "nichts"
+        vfiles = {e.get("path"): e.get("sha") for e in self.api.tree(vhead)}
+        staende = sorted((s, sha) for p, sha in vfiles.items() if (s := stand_aus_pfad(p)) is not None)
+        neuester = staende[-1][0] if staende else 0
+        staende = [(s, sha) for s, sha in staende if s > neuester - TAGE * 86400]
+        if not staende:
+            self.log("Training: keine Stundendateien – nichts gerechnet.")
+            return "nichts"
+        k = max(1, -(-len(staende) * 7500 // MAX_FAELLE))                # feste Stichprobe: jeder k-te (Item, Stunde)-Fall
+        sm = Sammler(k)
+        felder9 = 0
+        for s, sha in staende:
+            try:
+                _st, rows = verlauf.lies_stunde(self.api.blob_text(sha), voll=True)
+            except (ValueError, OSError) as e:
+                self.log(f"Training: Stand {time.strftime('%d.%m. %H:%M', time.gmtime(s))} unlesbar ({e}) – ausgelassen.")
+                continue
+            felder9 += any(r[4] is not None or r[6] is not None for r in list(rows.values())[:50])
+            sm.add(s, rows)
+        t_lesen = self.clock() - t0
+        faelle = sm.fertig()
+        erg = trainieren(faelle)
+        erg.update({"format": 1, "stand": int(neuester), "gerechnet": int(self.clock()), "staende": sm.staende, "staende_9_felder": felder9,
+                    "stichprobe_k": k, "items": len(sm.reihen), "dauer_lesen_s": round(t_lesen, 1), "dauer_s": round(self.clock() - t0, 1),
+                    "markt": fremd.MARKT, "nennung": fremd.NENNUNG,
+                    "quelle": "AHledger-Verlauf (Zweig verlauf, nur forever.pvp.horde.eu), Lizenz Entscheid Nutzer 05.12. 19:03"})
+        head = self.api.head(ZWEIG)
+        blob = self.api.blob(json.dumps(erg, sort_keys=True, ensure_ascii=False, indent=1).encode("utf-8"))
+        commit = self.api.commit("Training Gehirn (Verlauf, ohne Vorgänger)", self.api.make_tree({DATEI: blob}))
+        if head:
+            self.api.set_ref(ZWEIG, commit)
+        elif not self.api.create_ref(ZWEIG, commit):
+            self.api.set_ref(ZWEIG, commit)
+        if erg.get("pruef_start"):
+            self.log(f"Training: {sm.staende} Stände ({felder9} mit 9 Feldern), {erg['faelle']} Fälle (Lernen {erg['lern']}, Prüfen {erg['pruef']}); "
+                     f"Start a {START['a']} -> Prüfen {erg['pruef_start']['median']}/{erg['pruef_start']['mittel']}; gelernt a {erg['gelernt']['a']}, "
+                     f"unter {erg['gelernt']['unter']}, Klemme {erg['gelernt']['klemme']} -> {erg['pruef_gelernt']['median']}/"
+                     f"{erg['pruef_gelernt']['mittel']}; {'ÜBERNOMMEN' if erg['uebernommen'] else 'Startwerte bleiben'}; Dauer {erg['dauer_s']:.0f} s.")
+        else:
+            self.log(f"Training: {sm.staende} Stände, {erg['faelle']} Fälle – {erg['grund']}; Dauer {erg['dauer_s']:.0f} s.")
+        return "uebernommen" if erg.get("uebernommen") else "gerechnet"
+
+
+def run(env=None, clock=time.time, log=print) -> str:
+    env = os.environ if env is None else env
+    repo, token = env.get("DATEN_REPO") or "", env.get("DATEN_TOKEN") or ""
+    if not repo or not token:
+        log("Fehler: DATEN_REPO und DATEN_TOKEN fehlen.")
+        return "fehler"
+    return Training(daten.GitHubAPI(repo, token), clock=clock, log=log).lauf()
+
+
+if __name__ == "__main__":
+    sys.exit(1 if run() == "fehler" else 0)
