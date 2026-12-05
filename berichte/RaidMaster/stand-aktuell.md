@@ -47,7 +47,6 @@
 - 01.12. 06:22: Preise übernehmen, solange erlaubt (Stufe B bis 09.12.).
 - 01.12. 06:27: Schalter auch bei den Offizieren an; 06:29: Offiziere informiert, keine Uploader-Meldung nötig.
 - 01.12. 17:27 (über Supervisor): AHledger-Nutzung schriftlich erlaubt – Frist entfällt (UP-FREMD1-C).
-- 02.12. 15:31: Nutzer will den Uploader-Autostart aus (Anleitung gegeben: Verknüpfung in shell:startup löschen).
 
 ## Wichtig zu wissen
 - Keine eigenen AHledger-Abrufe für Tests (Hinweis Abnahme 16:55) – gespeicherte Antwort nutzen oder im Bericht zählen.

@@ -3,7 +3,7 @@ Thema: (1) gehirn-5 (HourFlush) nach Abnahme 09:10 auf main – PIN. (2) GEHIRN-
 
 1. gehirn-5: auf origin/main rebased (Inhalt gleich 71ddd835, diff leer), Tests 380, fast-forward. main = 135b561a85c226cdeec2c010d6f4131a769c09b3 = PIN
    (falls GEHIRN-AN1 nicht gleich angenommen wird). Zip unverändert md5 a70d1a35.
-2. GEHIRN-AN1 – Prüfzweig pruefung/zentral-gehirn-6, Commit 80fa37cf189f59ee8f9cc18ed7bfcb7f9283c866 (auf main 135b561a). Nur zentral/gehirn.py + Test.
+2. GEHIRN-AN1 – Prüfzweig pruefung/zentral-gehirn-6, Commit 8f90698469497e8e5664ef5996d8b5e30fbe2fea (auf aktuellem main). Nur zentral/gehirn.py + Test.
    - entscheid(p, vorher_gemessen_aus) -> (an, modus, grund):
        < 200 gereifte Fälle mit alt: AN, modus "nutzer", Grund "Entscheid Nutzer 05.12. (Prüfstein: n gereifte Fälle mit alt, < 200)".
        ≥ 200 und neu im Median UND Mittel ≥ 2 % SCHLECHTER (neu ÷ alt ≥ 1,02, auf 9 Stellen gerundet): AUS, modus "gemessen",
