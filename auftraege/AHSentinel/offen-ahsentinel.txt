@@ -31,6 +31,14 @@ NACHTRAG AHS-STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): Nut
 
   Für AHS: Anzeige-Regeln aus AHS-STARTPREISE1 bleiben (nur Anzeige, nie Sniper/Einkauf/Kaufentscheide, unterste Quelle, passender Markt).
 
+>>> AHS-FILTER-BESCHRIFTUNG1 + Feldbeleg 14 (Bild Nutzer 05.12. 22:30, 0.65.582, Kaufen > Einkauf) <<<
+  (a) Filterzeile "St. ab | St. bis | iLvl ab | iLvl bis": sobald ein Feld gefüllt ist, verschwindet die Beschriftung (nur Platzhalter) -> im Bild steht "27"
+      ohne Hinweis, dass es "iLvl ab" ist; der Nutzer las es als "Item hat iLvl 27" (Liste zeigt Stufe 40 / iLvl 40–42, also Filter iLvl ≥ 27 richtig).
+      SOLL: Beschriftung immer sichtbar (kleine Überschrift über dem Feld oder "iLvl ≥ 27" im Feld), alle 12 Sprachen; Test.
+  (b) Im selben Bild ist das Seitenfenster "Rechnung je Entzauberung" neben dem Item-Tooltip offen – Entscheid 17:03: nicht zeigen, seit 0.65.579 nur im
+      Entwicklermodus. Bitte im Bericht belegen, ob beim Nutzer der Entwicklermodus an ist (oben "Test"-Knopf sichtbar) oder ob es ohne ihn erscheint (dann Fehler).
+  (c) Tooltip zeigt noch "Marktwert: Gehirn (79 % eigene Preise)" – Entscheid 19:33 (nur "Marktwert") steht offen, bitte mit der nächsten Version.
+
 >>> AUFTRAG AHL-STILL1 (Entscheid Nutzer 05.12. 22:21, Supervisor 22:45): über die Abmachung mit AHledger im öffentlichen Repo möglichst NICHTS <<<
   Keine Beträge, keine Erlaubnisse/Zusicherungen, keine Mails, keine Bedingungen/Lizenzen von AHledger in Code-Kommentaren, Tests, Berichten, stand-aktuell.md,
   Announce-Texten, CHANGELOG. Stattdessen höchstens "Nutzung geklärt". Die Nennung "Prices from AHledger (ahledger.com)" / Credits im Addon BLEIBT (Anzeige).
