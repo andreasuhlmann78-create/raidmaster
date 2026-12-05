@@ -1,0 +1,210 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71139",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 48,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1796423977-ba7878",
+ "kind": "wege",
+ "npc": [],
+ "qo": [
+  {
+   "a": "A",
+   "l": 48,
+   "m": 1446,
+   "q": 2875,
+   "t": 1796417489
+  },
+  {
+   "a": "A",
+   "l": 48,
+   "m": 1446,
+   "q": 2781,
+   "t": 1796417490
+  },
+  {
+   "a": "T",
+   "l": 48,
+   "m": 1446,
+   "q": 3042,
+   "t": 1796422819
+  }
+ ],
+ "time": 1796423977,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1446|o|Gadgetzan",
+      "1446|o|Gadgetzan"
+     ],
+     "n": 2,
+     "p": [
+      51.6,
+      28.5,
+      51.5,
+      28.8
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1446,
+   "name": "Tanaris"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 56,
+     "p": [
+      54.3,
+      68.4,
+      53.4,
+      69,
+      53,
+      69.9,
+      52.1,
+      69.9,
+      51.4,
+      70.8,
+      49.9,
+      70.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 18,
+     "p": [
+      49.2,
+      69.3,
+      49.9,
+      70.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Die Gasse",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 28,
+     "p": [
+      62.4,
+      50.4,
+      61.5,
+      50.4,
+      60.4,
+      52.7,
+      59.8,
+      53.8,
+      59.4,
+      55.1,
+      57.9,
+      56.1,
+      56.9,
+      57.7,
+      56.1,
+      58.1,
+      54.9,
+      57.4,
+      53.2,
+      57.2,
+      52.1,
+      57.8,
+      51.6,
+      59.3,
+      50.2,
+      60.3,
+      49.8,
+      61.8,
+      50.6,
+      63.8,
+      50.7,
+      65,
+      50.9,
+      67.2,
+      51.1,
+      69.4,
+      50.5,
+      70.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 5,
+     "p": [
+      49.7,
+      70.2,
+      49.8,
+      71.4,
+      50.5,
+      70.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 16,
+     "p": [
+      49.9,
+      70.2,
+      50.5,
+      70.8
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
