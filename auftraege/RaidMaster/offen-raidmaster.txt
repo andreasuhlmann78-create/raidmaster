@@ -1,3 +1,8 @@
+>>> ABNAHME Messwerkzeug MARKT-ALLE S1 (zentral-maerkte-messen-1, db1e07a3) – Supervisor 05.12. 11:45: nur maerkte_messen.py, maerkte-messen.yml, Test ✓;
+  Tests selbst im Worktree 391 bestanden ✓. Gelesen: ohne Schlüssel, Pause 3 s (unter 30/Min.), Retry nur bei Retry-After ≤ 120 s, sonst "gebremst", Start
+  :10–:25 abgelehnt, nichts gespeichert, nur von Hand (workflow_dispatch), contents: read ✓. ANGENOMMEN -> main, Commit melden; Supervisor legt die yml ins
+  Job-Repo und startet EINMAL von Hand ausserhalb :10–:25.
+
 >>> NACHPRÜFUNG GEHIRN-AN1 LIVE – Supervisor 05.12. 10:35: main 15af821b = 8f906984 (diff leer) ✓. Pin gesetzt, Lauf grün: "Gehirn: Schalter EIN (Entscheid Nutzer
   05.12. …)", Param.lua an = true, modus "nutzer" ✓. ERLEDIGT. Weiter: MARKT-ALLE S1; Messwerte des Prüfsteins ab ~24 Std. im Bericht nennen.
 
