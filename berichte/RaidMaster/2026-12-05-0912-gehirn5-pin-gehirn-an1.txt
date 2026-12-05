@@ -1,0 +1,21 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 09:12 (Selbst-Wecker)
+Thema: (1) gehirn-5 (HourFlush) nach Abnahme 09:10 auf main – PIN. (2) GEHIRN-AN1 (Entscheid Nutzer 09:00, Vorrang) – Prüfzweig. Umgesetzt, zur Prüfung.
+
+1. gehirn-5: auf origin/main rebased (Inhalt gleich 71ddd835, diff leer), Tests 380, fast-forward. main = 135b561a85c226cdeec2c010d6f4131a769c09b3 = PIN
+   (falls GEHIRN-AN1 nicht gleich angenommen wird). Zip unverändert md5 a70d1a35.
+2. GEHIRN-AN1 – Prüfzweig pruefung/zentral-gehirn-6, Commit 80fa37cf189f59ee8f9cc18ed7bfcb7f9283c866 (auf main 135b561a). Nur zentral/gehirn.py + Test.
+   - entscheid(p, vorher_gemessen_aus) -> (an, modus, grund):
+       < 200 gereifte Fälle mit alt: AN, modus "nutzer", Grund "Entscheid Nutzer 05.12. (Prüfstein: n gereifte Fälle mit alt, < 200)".
+       ≥ 200 und neu im Median UND Mittel ≥ 2 % SCHLECHTER (neu ÷ alt ≥ 1,02, auf 9 Stellen gerundet): AUS, modus "gemessen",
+         Grund "gemessen schlechter (Median x gegen y, Mittel x gegen y)"; Protokoll "Gehirn: Schalter AUS (…)".
+       ≥ 200 und neu in beiden ≥ 2 % BESSER (≤ 0,98): AN, modus "gemessen", "neu messbar besser (…)"; Protokoll "Gehirn: Schalter EIN (…)".
+       dazwischen: war es "gemessen aus" (letztes gehirn.json), bleibt es aus, bis ≥ 2 % besser; sonst AN (modus "nutzer").
+       alt = 0: neu > 0 = schlechter, neu = 0 = gleich.
+   - Param.lua neu: modus = "nutzer" | "gemessen" (nach an). gehirn.json: modus, an_regel = 1. Fehlt an_regel (Stand von heute), rechnet der nächste Lauf
+     neu – sonst bliebe das alte "an = false" bis zur nächsten neuen Tabelle stehen.
+   - Hinweis: mit den Zahlen von heute früh (MdAPE 10,02 gegen 9,74 = +2,9 %, Mittel 21,02 gegen 20,62 = +1,9 %) bliebe es AN, weil das Mittel < 2 % schlechter
+     ist (Test). Aktuell gibt es 0 gereifte Fälle -> AN, modus "nutzer".
+   - Tests: 3 neu (unter 200 an, auch wenn viel schlechter; Grenze genau 2 % in beiden Richtungen + knapp darunter + alt 0 + Zahlen von heute; beide Richtungen
+     mit Gedächtnis aus -> bleibt aus -> besser -> an), 4 angepasst. Alle 383 bestanden.
+   - Nach Annahme: fast-forward + NEUER PIN. Erwartung erster Lauf: "Gehirn: Schalter EIN (Entscheid Nutzer 05.12. …)", Param.lua an = true, modus "nutzer";
+     Uploader 2.3.40 meldet "Gehirn-Parameter: für AHSentinel bereit (…, eingeschaltet)".
