@@ -35,7 +35,7 @@ Zeit 17:45 (Europe/Zurich, 05.12.). Projekt-Sitzung AHSentinel. Umsetzung nach 0
   Bitte: Protokoll-Zeilen ABBRECHEN aus dem Upload 17:27 (falls vorhanden) an mich, sonst messe ich mit (c).
 
 3. AHS-SCAN-LEER1 ("Scan ohne Ergebnis beendet." bei offenem AH)
-  - (2) BELEGT im Code: Vollscan.lua:129/136 setzt st.lastCall UND A.db.lastScanTime = jetzt schon beim START (vor der Antwort). Kommt keine Antwort (90 s,
+  - (2) BELEGT im Code: Vollscan.lua:130/138 setzt st.lastCall UND A.db.lastScanTime = jetzt schon beim START (vor der Antwort). Kommt keine Antwort (90 s,
     Vollscan.lua:144–151) oder eine leere Liste (Vollscan.lua:889–894), bleiben beide stehen -> Statusleiste "letzter Scan vor 1 Min." und die 15-Min.-Sperre
     (VS:Wait, MIN_GAP) beginnt neu -> der Nutzer wartet unnötig, obwohl nichts gescannt wurde. lastScanTime steuert auch "Preis im letzten Scan" (PriceInfo
     SCAN_SLACK) -> nach einem leeren Scan gelten alle Preise als "nicht im letzten Scan" (Folgefehler, Verdacht, zu messen).
