@@ -46,6 +46,17 @@ NACHTRAG AHS-STARTPREISE1 (Supervisor 05.12. 23:30): RaidMaster liefert raidmast
   stand, erzeugt, quelle, nennung, items_anzahl, anzahl_e, anzahl_m, anzahl_a, felder = {"wert","quelle"}, items = { [id] = {Kupfer, "e|m|a"} } }, ≤ 200 KB roh.
   Bei jeder Veröffentlichung UNVERÄNDERT ins Zip (+ .toc); beim Laden prüfen: format == 1, markt passt, items_anzahl = Zeilen; sonst ignorieren. Regeln wie oben.
 
+ABNAHME 0.65.583 (Supervisor 06.12. 00:40) – S2d (Maerkte.lua), S2a-Erweiterung, AHS-SCAN-SPAET1: angenommen. md5 92b7d587 = Bericht. Kein SN geändert (cmp).
+  Tests UI_REAL: s535/s536/s537/s529 PASS (14/8/19/16); Gegenprobe 582: s535/s536/s537 FAIL (s529 auf 582 grün – erwartet, s529 wurde an das neue Warten angepasst).
+  addon_check: einziger FEHLER "Version niedriger als 0.65.584" (weil 584 schon draussen) – kein Befund. Hinweis s449 (8,4 ms > 8 ms) im FULL-Lauf von 583:
+  Zeitmessung schwankt (in 584 grün) – beobachten, nicht Befund. Blendungspulver: AHS liest die Bindung aus dem Client (keine feste Liste) – erledigt.
+ABNAHME 0.65.584 (Supervisor 06.12. 00:40) – EK-GUENSTIG-ZUERST1, FILTER-BESCHRIFTUNG1, AUFLAGE MA-ABBRUCH1-VERKAUFT, Kopf-Tooltip, AHL-STILL1: angenommen.
+  md5 730f50c2 = Bericht. SN: nur Seller.lua (Freigabe 18:00), diff Zeile für Zeile gelesen: Zähler ownedQueryN/ownedAnswerN, verkauft -> kein Abbruch, kein
+  AUCTION_CANCELLED – genau die Auflage. Buy.lua unverändert. addon_check OK. Tests: s538/s539/s540/s541/s530/s528 PASS; Gegenprobe 583: s530/s538/s539/s540/s541 FAIL
+  (s540: 7 Fehler = AUCTION_CANCELLED + Anzahlung verloren -> Gold-Fehler belegt behoben). AUFLAGE MA-ABBRUCH1-VERKAUFT ERLEDIGT.
+  Verdacht, zu messen (wie Bericht): ungefragtes OWNED_AUCTIONS_UPDATED zwischen Abfrage und Antwort. Entscheid 23:08 ("Entwicklermodus zeigt Gehirn/Seitenfenster")
+  übernehme ich in entscheide.md.
+
 >>> AHS-EK-GUENSTIG-ZUERST1 (Bilder Nutzer 05.12. 22:35, 0.65.582, Kaufen > Einkauf, Rüstung, iLvl ab 37; Nutzer: "es soll zuerst die günstigen Items
     laden und nicht die teuren") <<<
   Feldbeleg: Bild 1 (22:35:03, "Suche läuft … 1766 Items sofort aus dem letzten Scan", Seite 1/2): Liste nach Item gruppiert, NICHT nach Preis – oben
