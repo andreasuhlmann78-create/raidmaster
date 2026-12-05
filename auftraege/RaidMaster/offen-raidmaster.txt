@@ -1,3 +1,17 @@
+>>> ENTSCHEID NUTZER 05.12. 19:12 + AUFTRAG AHL-HIST1 (VORRANG, vor 3c/3d): "Genau, und wir dürfen uns jetzt den Rest auch noch stückweise holen" – die Zusicherung von
+  AHledger (19:03) deckt ab: 30-Tage-Preisgeschichte ALLER Items unseres Markts über die API holen und privat fürs Training BEHALTEN.
+  BAU (Prüfzweig, Plan im Bericht, dann Supervisor-Abnahme):
+  - Quelle GET /v1/prices/forever/pvp/horde/eu/{itemId}?range=30d (heute ohne Schlüssel; ab 10.12. braucht 30d einen kostenlosen Schlüssel – dann Schlüssel als
+    Geheimnis im Job-Repo, den legt der NUTZER selbst an; nie im Repo/Protokoll). Nur unser Markt.
+  - STÜCKWEISE im stündlichen Job: je Lauf höchstens ~500 Items (Pause ≥ 3 s, also < 30/Min.), Reihenfolge nach Tagesumsatz absteigend (Top zuerst), Stand merken
+    und beim nächsten Lauf weitermachen; Retry-After/429/503 achten (Lauf bremsen, nie wiederholen ohne Pause); Lauf-Zeit im 5-Min.-Rahmen halten oder eigener
+    Ablauf. Nach dem ersten Durchgang: je Item höchstens 1× am Tag nachladen (nur neue Tage).
+  - Ablage privat: Daten-Repo, eigener Zweig "historie": je Item die Punkte (Zeit, Preise, Menge wie geliefert), gz, eine Datei je Item-Block; index.json (Items, Stand,
+    Lücken). Nichts Rohes ins öffentliche Repo, keine Namen. Quellennennung bleibt.
+  - Danach GEHIRN-VERLAUF1/3b-Training auf historie + verlauf (Lern-/Prüf-Teilung zeitlich), Zahlen im Bericht.
+  Tests: Fortsetzen nach Abbruch, Ratenbremse, 429, Speicher, keine Namen; Uhr-Nachbau 24 Std. -> alle Items geholt, Abstände ≥ 3 s.
+  Hinweis: Die RaidMaster-Sitzung hat keinen Selbst-Wecker mehr (Nutzer 17:14) – der Nutzer stösst sie an.
+
 >>> ERGEBNIS SUPERVISOR: GEHIRN MIT DEM VERLAUF TRAINIERT (Nutzer 19:05 "lege los … schnellstmöglich drin … am Anfang zum Trainieren"; Supervisor 05.12. 19:30,
   Auswertung privat /home/claude/analyse/verlauf_train, nichts Rohes im Repo):
   Daten: Zweig verlauf, 34 Stände 03.12. 16:02 – 05.12. 17:10 (49 Std., Lücken), 123'904 Fälle (Item × Stand mit Ziel 20–30 Std. später), Ziel = minBuyout 24 Std. später.

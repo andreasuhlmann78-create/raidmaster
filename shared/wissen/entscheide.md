@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 19:12 AHledger-Zusicherung deckt ab: 30-Tage-Geschichte ALLER Items stückweise über die API holen und privat fürs Training behalten (AHL-HIST1 bei RaidMaster).
 - 19:03 AHledger: Nutzer hat einmalig 100 $ bezahlt, Zusicherung "solange wir sie brauchen" -> gespeicherter Verlauf darf zum Lernen/Prüfen des Gehirns genutzt werden (ersetzt Sperre 04.12. 20:12 und Wartebedingung 17:41). Plan GEHIRN-VERLAUF1 bei RaidMaster.
 - 18:59 Gehirn-Stufen sofort in Betrieb, gestaffelt (3b sofort mit Startwerten, 3c und 3d je ~24 Std. später); Messung je Stufe läuft weiter im Schatten, schadet eine Stufe -> korrigieren, nicht abschalten.
 - 17:57 Neuer Knopf "Verkauft" (Liste der verkauften Auktionen + Gold unterwegs/trifft ein) statt "Unterbietung prüfen"; Ton bei jedem Verkauf, aber KEIN Kassen-/Münzton.
