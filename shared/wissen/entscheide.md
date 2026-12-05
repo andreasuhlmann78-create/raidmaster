@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 22:21: AHledger erlaubt die öffentliche Weitergabe ihrer Daten in unserem Addon, Nennung nicht Pflicht (Antwort an den Nutzer) -> Startdatei darf AHledger- und Gehirn-Werte enthalten; Credits bleiben freiwillig.
 - 22:17: Startpreise im Addon für alle anderen Nutzer (nicht nur für uns) -> STARTPREISE1 / AHS-STARTPREISE1; vorerst nur aus eigenen Scans, AHledger-Werte erst mit schriftlicher Erlaubnis von AHledger (Supervisor).
 - 21:36: "Mach 1+3": Wann verkaufen (Preisrichtung +24 Std.) und Verkaufsdauer bauen; Training mit der Vergangenheit intensiv betreiben (Vorrang 1 bei RaidMaster).
 - 21:31: Ziel des Gehirns: die Zukunft so genau wie möglich prognostizieren; Training übt mit der Vergangenheit (AHledger-Geschichte) -> Auftrag GEHIRN-HIST-TRAIN1.

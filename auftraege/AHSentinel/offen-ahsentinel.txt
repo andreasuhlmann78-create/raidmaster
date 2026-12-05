@@ -24,6 +24,14 @@ HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, nur Zweitquelle classic
   (5530 = gebunden, "ruht · gebunden", AHS-BP1): auf Lesen aus dem Tooltip/Client umstellen bzw. prüfen. Test-Vorschlag: Blendungspulver ohne "Wird beim Aufheben
   gebunden" -> nicht "ruht · gebunden"; ein Gift mit BoP weiter schon. Im Spiel beide getrennt ansehen.
 
+NACHTRAG AHS-STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): AHledger hat dem Nutzer schriftlich erlaubt, ihre Daten in unserem Addon öffentlich
+  weiterzugeben; eine Nennung ist nicht Pflicht (unsere bisherigen Credits finden sie "echt super"). Damit gilt: die Startdatei DARF AHledger-Werte und
+  Gehirn-Werte enthalten. RaidMaster schlägt vor: Marktwert = was das Gehirn heute für das Item liefert (eigene Scans + AHledger), dazu Quelle je Item
+  (eigen / AHledger / gemischt) und Stand-Datum. Die bestehende Nennung (Credits) bleibt freiwillig drin. Sonst alles wie STARTPREISE1 (Grösse, Markt,
+  keine Namen, Plan zuerst). Das Daten-Repo bleibt trotzdem privat (Rohdaten, Verlauf, Geschichte).
+
+  Für AHS: Anzeige-Regeln aus AHS-STARTPREISE1 bleiben (nur Anzeige, nie Sniper/Einkauf/Kaufentscheide, unterste Quelle, passender Markt).
+
 >>> AUFTRAG AHS-STARTPREISE1 (Entscheid Nutzer 05.12. 22:17; Supervisor 22:30) – PLAN ZUERST, wartet auf STARTPREISE1 von RaidMaster <<<
   AHS liest eine mitgelieferte Startdatei (eigene Scans des Projekts, NIE AHledger-Werte) als UNTERSTE Quelle: nur solange für ein Item kein eigener Scan,
   keine Fremd-/Param-Daten und keine AHledger-Datei da ist. Anzeige als "Startwert (Stand <Datum>)"; nur für Anzeige, Schätzungen, Tooltip – NIE für Sniper,
