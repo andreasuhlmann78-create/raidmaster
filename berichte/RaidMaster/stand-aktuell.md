@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 23:46 · Uploader 2.3.43 · main b7e6e25a (startpreise1) · zur Abnahme: prognose2, markt-allianz1 · Wecker 15/60
+## Stand 05.12.2026 23:56 · Uploader 2.3.43 live, 2.3.44 zur Abnahme · main b7e6e25a+ (startpreise1) · zur Abnahme: prognose2, markt-allianz1, ahl-hist1-schnell · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -21,7 +21,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Zur Abnahme: pruefung/prognose2 e5604ca5 (Bericht 2338, Konflikt mit Startpreise gelöst), pruefung/markt-allianz1 754a09b5. Pins: 06.12. 3c (b59e3ab8), 07.12. Modell 3 + Startpreise (b7e6e25a, ggf. prognose2). Danach Startpreise täglich nach startpreise/. Nächstes: Allianz-Geschichte (historie.py je Markt, erst nach Horde). Täglich Prüfstein.
+1. Zur Abnahme: prognose2 e5604ca5, markt-allianz1 754a09b5, ahl-hist1-schnell c053e0fc (2.3.44; historie.yml-Pin sofort). Pins: 06.12. 3c (b59e3ab8), 07.12. Modell 3 + Startpreise (b7e6e25a, ggf. prognose2). Danach: param_pruefen nur im items-Block (nach prognose2), Allianz-Geschichte (nach Horde), Startpreise täglich. Täglich Prüfstein.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -30,6 +30,7 @@
 
 ## Entscheide des Nutzers seit letztem Stand
 - 05.12. 23:07/23:42 Daten für Forever EU Allianz sammeln – alle vier Märkte (pvp, normal, rp, rppvp); Geschichte erst nach Horde, einzeln.
+- 05.12. 23:42 Ledger-Daten schneller holen (AHL-HIST1-SCHNELL).
 - 05.12. 22:17/22:21 Startpreise im Addon für alle (mit Gehirn-/AHledger-Werten, Nutzung geklärt); Abmachung nie im Repo (AHL-STILL1).
 - 05.12. 21:23 Training alle 4 Std.; 21:31/21:36 Zukunft so genau wie möglich prognostizieren, HIST-TRAIN1 intensiv (Vorrang 1), PROGNOSE1 für AHS.
 - 05.12. 20:58 wieder Selbst-Wecker alle 15 Min. + Sicherheits-Wecker 60 Min.; ohne Arbeit immer zuerst ins Repo (ersetzt 17:14).

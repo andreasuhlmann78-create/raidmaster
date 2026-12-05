@@ -1,0 +1,27 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 23:56
+Thema: AHL-HIST1-SCHNELL + AHL-HIST1-502b umgesetzt (ein Prüfzweig, wie verlangt) – zur Prüfung.
+Zweig pruefung/ahl-hist1-schnell = c053e0fc (auf main 7544b749; 2 Commits: 4c5cb925 + Nachtrag 23:55). Uploader 2.3.44 (daten.py gilt auch für den Uploader). Tests 507 grün (498 + 9 neu).
+Zip download/RaidMasterUploader.zip md5 40cd6c49af8f84e1ea8f8840e0ffbb83, 25 Einträge, Reihenfolge wie bisher.
+
+AHL-HIST1-502b
+(1) daten.py: head, tree (Stand + Baum) und blob_text über _req_5xx (bei 500/502/503/504 2× wiederholt, Pausen 5/15 s); 404 beim Zweig und 403
+    nicht wiederholt. Lesen ist ohne Schaden wiederholbar.
+(2) historie.lauf: bricht ein Lauf an einer Ausnahme ab (Exception, z. B. GitHub-Fehler nach allen Wiederholungen), werden die geholten,
+    noch nicht gesicherten Items + Index vorher gesichert, dann wird der Fehler weitergegeben (Lauf bleibt rot sichtbar).
+    ZUSÄTZLICH GEFUNDEN (wäre mit (2) ein neuer Fehler geworden): beim Block-Lesen wurde der Block VOR dem Lesen auf {} gesetzt. Mit dem
+    Sichern vor dem Abbruch hätte ein Lesefehler den bestehenden Block durch einen LEEREN ersetzt (Datenverlust). Jetzt: erst lesen, dann
+    eintragen. Item ohne gelesenen Block wird nicht als geholt gemerkt (Test). Lauf-Ende durch Workflow-Zeitgrenze (Prozess weg) bleibt wie bisher
+    (Zwischensichern alle 100).
+AHL-HIST1-SCHNELL
+(1) REST_PAUSE 1,5 s (Nachtrag 23:55; ERST_PAUSE 3 s bleibt); (2) REST_JE_LAUF 600; (3) 429/503: Sperre "nicht_vor" wie bisher, zusätzlich index "pause_faktor" ×2
+    für alle folgenden Läufe, jede Pause höchstens 6 s (Faktor 1 -> 2 -> 4, danach nicht weiter); (4) Protokoll je Lauf: Antwortzeit-Median und
+    Zahl 429/503/403 -> ich lese die ersten 3 Läufe aus deinem Protokoll-Auszug bzw. du meldest sie. (5) Nur historie.py + daten.py.
+HINWEIS 30 TAGE belegt: ist_offen = "range 30d fehlt" -> mit Schlüssel bekommt jedes noch nie geholte Item direkt 30d (Test: alle Abrufe 30d,
+    Index nur "30d"); schon mit 7d geholte werden mit 30d nachgeholt (bestehender Test).
+RECHNUNG (Nachbau, Antwort 0,2 s): Lauf 1 = 300 Top (957 s) + 213 Rest = 513; danach bis 600 je Lauf (die Zeit erliesse 777).
+    Echt mit ~0,86 s Antwort: 1320 / 2,36 ≈ 559 je Lauf (≈ 25/Min., unter 30/Min. auch nach dem 10.12.) -> ~5'900 offen ≈ 11 Läufe (vorher ~33).
+GEGENPROBEN (__pycache__ geleert): blob_text ohne Wiederholung -> 2 rot; head ohne -> 1 rot; kein Sichern vor Abbruch -> 2 rot; Block vor dem Lesen
+    geleert -> 1 rot; keine Verdopplung -> 1 rot; ohne 6-s-Kappung -> 1 rot; Rest-Pause 2,5 s -> 6 rot; Grenze 400 -> 4 rot.
+NICHT in diesem Zweig: param_pruefen (Prognose-Zeilen) – der Prognose-Block kommt erst mit prognose2 auf main; ich baue es danach (sonst widerspricht
+    es dem Test in prognose2).
+PIN: nach Annahme historie.yml sofort (nicht gestaffelt); ahledger.yml/training.yml mit der nächsten Staffel.
