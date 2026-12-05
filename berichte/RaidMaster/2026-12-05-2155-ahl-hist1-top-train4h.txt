@@ -1,0 +1,17 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 21:55 ("Repo" + Selbst-Wecker)
+Thema: (1) Befund AHL-HIST1-TOP umgesetzt, zur Prüfung; (2) train4h auf main (kein Pin – kommt mit dem 3c-Pin); (3) Pläne angenommen -> HIST-TRAIN1 als Nächstes.
+
+(1) BEFUND AHL-HIST1-TOP – Prüfzweig pruefung/ahl-hist1-c (auf main 48677796), Commit 585e1f7fa0131cb5f454da28e9418bfcdfbcb857 (nur historie.py + Test).
+- Ein Lauf holt jetzt ZUERST die offenen Top 300 (Pause 3 s) und danach IM SELBEN Lauf bis 200 weitere Items (Pause 6 s), bis Grenze / Zeitgrenze.
+  Protokoll: "Historie (Top 300: <n> offen, Rest bis 200, range 7d, Pausen 3/6 s): …".
+- Neuer Test (Auftrag): 4 Top-Items wieder offen -> der Lauf holt die 4 (≥ 3 s Abstand) UND danach 200 vom Rest (≥ 6 s). Gegenprobe = altes Verhalten
+  ("nur Top, wenn welche offen") -> 4 Tests fallen. Bestehende Tests mit von Hand gerechneten Zahlen angepasst: 1. Lauf 300 Top (957 s) + 58 Rest
+  (957 + 6,2·(j − 1) + 6 < 1320 -> j = 58) = 358; Fortsetzen: 200 Top (637 s) + 110 Rest; Zeitgrenze bei 5 s Antwort: 135 Top + 22 Rest, dann 120. 470 ✓.
+- Wirkung (Verdacht, zu messen): bei ~0,86 s Antwort und wenigen offenen Top-Items ~190 Items je Lauf statt Mini-Läufen -> fertig ~1 Tag früher.
+- Pin: nach Annahme lege ich es auf main und melde den Commit (nur für historie.yml, wie angeordnet).
+
+(2) pruefung/train4h (c1bb10c1) auf main 74b610d9a1c40f37905c167ab2d453b0f7f91859 (training.py/.yml identisch mit dem Angenommenen). Nicht als Pin gemeldet:
+    kommt mit dem gestaffelten 3c-Pin am 06.12. ~21:40 (main dann: 3c + train4h, ggf. + ahl-hist1-c).
+(3) Pläne HIST-TRAIN1 (Vorrang 1) und PROGNOSE1 angenommen mit Auflagen – ich baue jetzt HIST-TRAIN1 mit: Lauf im Mittel ≤ 5 Min. (Dauer/Minuten im Bericht),
+    Gruppen nur mit Mindestfällen und Stabilität zwischen Läufen im Bericht, Tests "nie Daten > t", "Quellen nie gemischt", "Tor je Quelle", "Gruppe unter
+    Mindestfällen -> allgemein" mit Gegenproben. PROGNOSE1 danach mit s24_null je Gruppe.
