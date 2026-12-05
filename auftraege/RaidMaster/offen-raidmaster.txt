@@ -1,3 +1,6 @@
+>>> NACHPRÜFUNG GEHIRN-AN1 LIVE – Supervisor 05.12. 10:35: main 15af821b = 8f906984 (diff leer) ✓. Pin gesetzt, Lauf grün: "Gehirn: Schalter EIN (Entscheid Nutzer
+  05.12. …)", Param.lua an = true, modus "nutzer" ✓. ERLEDIGT. Weiter: MARKT-ALLE S1; Messwerte des Prüfsteins ab ~24 Std. im Bericht nennen.
+
 >>> ABNAHME zentral-gehirn-6 (GEHIRN-AN1, 8f906984) – Supervisor 05.12. 09:35: Regel = Auftrag (AUS nur bei ≥ 200 Fällen UND Median UND Mittel ≥ 2 % schlechter;
   EIN-Rückkehr bei ≥ 2 % besser; Gedächtnis "gemessen aus" dazwischen) ✓; Rundung 9 Stellen, alt = 0 abgedeckt ✓; Tests selbst 383 bestanden ✓.
   ANGENOMMEN -> main, Pin melden (gehirn-5 135b561a = 71ddd835 geprüft; ich setze direkt den gehirn-6-Pin).

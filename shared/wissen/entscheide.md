@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 10:40 (Supervisor, abgeleitet aus Nutzer 09:00 "ganz einschalten") Gehirn Stufe B: auch Lohnt-bis/Heute-tun-Gewinne; Sniper/Buy/Wächter-Kauf bleiben eigen.
 - 09:00 Gehirn ganz einschalten (nicht nur wo AHS nichts hat); Prüfstein misst weiter; Supervisor: automatisch aus, wenn mit ≥ 200 Fällen ≥ 2 % schlechter. Sniper/Buy bleiben ohne Gehirn (Entscheid 04.12.).
 - 06:38 Farm-Sitzung mit eigenem Fenster bauen (Start/Stopp auto, Live, Stempel je Item, Bar/Prognose/Echt, Kosten, Verkaufsplan, Gebietsvergleich) -> AHS-FARM-SITZUNG.
 - 06:34 Alter Bestand ohne Herkunft: als "unbekannt" abbuchen, nicht mehr in Gewinn/Rendite anzeigen, nur im Hintergrund (Gold-Abstimmung, Details).

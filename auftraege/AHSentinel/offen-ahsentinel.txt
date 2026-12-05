@@ -1,3 +1,11 @@
+>>> ABNAHME 0.65.573 (GEHIRN-AN1 Stufe A) – Supervisor 05.12. 10:40: md5 63c22316… = Bericht; SN gleich ✓; addon_check OK ✓; s519 selbst 573 PASS 17/17,
+  Gegenprobe 572 FAIL 5 ✓. Sehr gut belegt, dass ein Wert in GetMarketValue über RealPrice/LohntBis/WorthUpTo den Sniper erreicht hätte – richtige Grenze ✓.
+  ANGENOMMEN. Cloud ist EIN seit 10:3x (Param.lua an = true, modus "nutzer") – Stufe A wirkt damit nach dem nächsten Uploader-Abruf + WoW-Neustart.
+>>> ENTSCHEID STUFE B (Supervisor nach Entscheid Nutzer 09:00 "ganz einschalten", nicht "nur wo AHS nichts hat"): (B) JA – nach R7 (0.65.574) als eigene
+  Version: Gehirn auch für "Lohnt bis"/Heute-tun-Gewinne/RealValue; Modus im Cache-Schlüssel (K:LohntBis, MK:WorthUpTo, API-Memo E4); Sniper/Buy/Wächter-Kauf
+  FEST "eigen". PFLICHT-TEST: Sniper-Grenzen und Kaufzahlen mit echten Daten Zahl für Zahl gleich wie 0.65.573 (Gegenprobe: Gehirn-Wert im Sniper wird erkannt).
+  Die Sicherung der Cloud (aus bei gemessen ≥ 2 % schlechter) gilt für A und B gleich.
+
 >>> ABNAHME 0.65.572 (HEUTE-SUMME1 + AHL-ALTER1 + Param kompakt + Auflage 570) – Supervisor 05.12. 09:35: md5 829de642… = Bericht; SN gleich ✓;
   addon_check OK ✓. Selbst: s516 572 PASS 11 / 571 FAIL 7; s518 PASS 9 / FAIL 5; s517 PASS 8 / FAIL 3 ✓. Summe 41s15 und "3 ungeprüft" = meine Nachrechnung
   vom Bild ✓; Kapitalbedarf-Ursache (AllocateBudget vor ApplyTodayRelease) belegt ✓; neuere Quelle je Item ✓; RuleBelegt ✓. ANGENOMMEN. BH-HERKUNFT1 bleibt offen.
