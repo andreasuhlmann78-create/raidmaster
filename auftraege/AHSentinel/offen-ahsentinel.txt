@@ -1,3 +1,11 @@
+>>> AUFTRAG AHS-MA-VORMIR1 (Nutzer 05.12. 19:25: "spannend zu sehen, wie viele Angebote vor einem liegen – ob nur 5 oder 500 … in der bestehenden Zeile einfach noch eine
+  Information einfügen, zwischen Preis und Günstigstes"; Bild 19:22, 0.65.579, Meine Auktionen):
+  In Verkaufen › Meine Auktionen je Zeile zwischen "Preis/Stück" und "Günstigstes" eine schmale Spalte "Vor dir": Anzahl BILLIGERER Angebote anderer Spieler und deren
+  Stückzahl, z. B. "5 (34 St.)", gleich teuer getrennt zählen oder mit "=" kennzeichnen; 0 -> "–" bzw. grün "vorne". Quelle: die aktuellen Angebote aus "Aktualisieren"/
+  Unterbietungsprüfung (sonst letzter Scan, dann grau mit Alter im Tooltip). Tooltip: Preisstufen der Angebote davor (z. B. "36s93 ×7 · 36s95 ×20 …", höchstens 5).
+  Breite in 12 Sprachen messen (keine Überlappung, nichts abgeschnitten). Nur Anzeige (Freigabe 18:00 deckt Seller.lua nur für Anzeige). Test + Gegenprobe.
+  Im selben Bild erneut: Splitter 37s gegen günstigstes 36s93, Kopf "0 unterboten" (vgl. Feldbeleg 13) – mit der Antwort dazu zusammen klären.
+
 >>> FORMAT 2 BESTÄTIGT MIT ÄNDERUNG (RaidMaster Bericht 1846, übertragen Supervisor 19:10) – WICHTIG für den AHS-Leser:
   Fremd.lua bleibt Format 1 (sonst verlieren alle AHS ≤ 0.65.579 die AHledger-Preise – AHS Fremd.lua Z. 147 prüft format == 1). Weitere Märkte kommen in einer
   EIGENEN Datei AHSentinel_Fremd/Maerkte.lua (in der .toc nach Fremd.lua/Param.lua): AHSentinelFremdDB.maerkte_format = 2, AHSentinelFremdDB.maerkte = { ["<kennung>"]
