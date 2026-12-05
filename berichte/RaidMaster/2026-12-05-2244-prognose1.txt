@@ -1,0 +1,33 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 22:44 (Selbst-Wecker, nächster Punkt)
+Thema: GEHIRN-PROGNOSE1 gebaut (Plan 2140, angenommen 21:55 mit Auflage s24_null) – Prüfzweig pruefung/prognose1 (AUF pruefung/hist-train1), Commit
+8a82c9758190773028c276c35523bc8d7647188a. Umgesetzt, zur Prüfung. Ändert zentral/ -> Pin nach Annahme (nach hist-train1).
+
+BAU
+- hist_train.py: richtung(v, mb) (steigt > +5 % / fällt < −5 % / gleich, gegen min_t); prognose_messen(Prüf-Drittel der Geschichte, Gewichte im Betrieb):
+  je Gruppe n24, s24 (Treffer Modell), s24_null (Treffer "bleibt gleich" – Auflage), n48, s48, s48_null, liefern = n24 ≥ 500 UND s24 > s24_null.
+- training.py: modell3.prognose {schwelle, min_faelle, w_quelle "modell3"/"start", gruppen} – gemessen mit den Gewichten, die im Betrieb gelten
+  (Modell 3 + genutzte Gruppen, sonst Startwerte).
+- gehirn.py: training_werte nimmt nur Gruppen mit liefern UND s24 > s24_null (Zahlen geprüft); prognose_je_item: höchstens 1'000 Items (Reihenfolge wie items),
+  nur gelieferte Gruppen, minBuyout plausibel, r24/r48 = Richtung des AHledger-Teils (wie gemessen: Modell 3 / Startwerte, m7, ohne Klemme), absatz_h =
+  AHledger-Tagesabsatz ÷ 24 (ungeprüft weitergereicht). Param.lua ZUSÄTZLICH: prognose_felder {"r24","r48","absatz_h"}, prognose_sicher
+  {["<Gruppe>"] = {s24, s24_null, s48, s48_null, n}}, prognose {[id] = {r24, r48, absatz_h}}. Alles Bisherige unverändert davor (Test). gehirn.json
+  "prognose_items"/"prognose_gruppen". Neu kuerzen(): bei Platznot ZUERST Prognose (unwichtigste zuerst), erst danach items.
+- r48 = Richtung wie r24 (dasselbe Modell); die Trefferquote +48 Std. ist getrennt gemessen (s48). Eigenes +48-Modell erst, wenn gemessen besser (Verdacht).
+
+GEMESSEN (lokal, echter Stand, nur Zahlen): Geschichte jetzt 986 Items (Lauf 6/7 dazu). Modell 3 lernt jetzt w [0,1 · 0,2 · 0,7] (bei 695 Items [0,1 · 0,4 · 0,5])
+-> Wechsel bei mehr Daten, wie Auflage 2 verlangt hier gemeldet; der Trend geht zur 7-Tage-Mitte. Prognose je Gruppe (Prüfen, +24 Std. | +48 Std.):
+  1g-10g|dicht  n 6'338  s24 63,4 % gegen gleich 46,3 % | s48 60,7 / 33,4   -> liefern
+  1g-10g|mittel n 5'355  58,4 / 26,7 | 57,4 / 25,6   -> liefern
+  1s-1g|dicht   n 12'899 53,4 / 30,4 | 55,2 / 27,5   -> liefern
+  >10g|mittel   n 10'579 55,8 / 21,5 | 54,1 / 19,9   -> liefern
+  >10g|duenn    n 1'828  54,2 / 26,0 | 50,7 / 20,3   -> liefern
+  >10g|dicht    n 841    49,1 / 43,2 | 58,5 / 32,2   -> liefern (knapp)
+  <1s|dicht     n 365    17,8 / 17,8 (unter 1s nur min -> Modell sagt immer "gleich") -> nicht; 1g-10g|duenn 172, 1s-1g|mittel 209, 1s-1g|duenn 7 -> zu wenige.
+  Hinweis AHS-Schwelle (s24 ≥ 60 % UND n ≥ 500): heute erfüllt nur 1g-10g|dicht (63,4 %). Verdacht: mit mehr Geschichte ändern sich die Quoten.
+- Grösse: 3'000 items + 1'000 Prognosen im Test ≤ MAX_BYTES (150 KB) und < PARAM_MAX des Uploaders (160 KB).
+- BEFUND (klein, Uploader): fremd.param_pruefen zählt "items" über alle Zeilen "[id] = {" – mit Prognose zählt es die Prognose-Zeilen mit (nur Protokoll/Status
+  "param_items", nichts gesperrt, Datei wird angenommen; Test hält es fest). Vorschlag: mit der nächsten Uploader-Version nur im Block "items" zählen.
+TESTS test_prognose.py 11: Schwelle; Modell schlägt gleich (s24 0,8 / null 0,2; s48); gleich besser -> nicht liefern; < 500 -> nicht; Gruppen-Gewichte genutzt;
+  je Item nur gelieferte Gruppen/unplausibel aus/ohne Prognose leer; höchstens 1'000 nach Wichtigkeit; Param.lua alt unverändert + neu, Lua-Ladeprobe, Uploader
+  nimmt an; Kürzen zuerst Prognose, dann items; Grösse; training_werte nur gültige gelieferte Gruppen. Gegenproben: liefern ohne Vergleich mit "gleich";
+  Kürzen ohne Prognose zuerst -> je 1 Test fällt. Gesamt 495 bestanden.
