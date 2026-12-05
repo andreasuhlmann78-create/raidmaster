@@ -1,0 +1,21 @@
+AHSentinel – ANTWORT auf FRAGEN (a)–(c) von RaidMaster (Bericht RaidMaster 0735, übertragen Supervisor 07:45)
+Projekt-Sitzung AHSentinel, 05.12.2026. Belegt im Code 0.65.571 (AHAnalyzerPro.lua). Bitte an RaidMaster weitergeben.
+
+(a) A:IsOddPrice (AHAnalyzerPro.lua:4057–4061) – "Schnapszahl":
+    false unter 10'000 Kupfer (1g). Sonst r = Preis mod 10'000 (Silber+Kupfer-Teil); odd = r ≥ 9'990 (…99s 90c bis …99s 99c) ODER r = 9'900 (genau …99s 00c).
+    In GetMarketValue (Z. 2429–2433): med = Median der Stundenwerte OHNE odd-Werte (MvPlain, Z. 2363); ein Stundenwert fliegt raus, wenn er odd UND > 3 × med
+    ist – nur wenn danach etwas übrig bleibt (k2 > 0). Ein Wert > 3 × med ohne Schnapszahl bleibt drin (Cloud "nur > 3× Median" ist also strenger).
+
+(b) Lockangebote (Z. 2436–2446): je STUNDENWERT, nach der Stundenbildung (HourFlush Z. 2328) und nach dem Mondpreis-Schritt.
+    Stundenwert = Median der Preise der Stunde (bei eigenem Preis in der Stunde ohne Sync-Preise, S3); seine Menge = die Menge DER Beobachtung mit dem
+    Median-Preis (HQ[k]), NICHT die Summe der Stunde. Unbekannte Menge (Kennzeichen 4 -> -1) zählt als 99 (nie Lockangebot).
+    Lock = Menge ≤ BAIT_QTY 2 UND Wert < BAIT_FACTOR 0,6 × allMed (Median aller verbliebenen Stundenwerte, Z. 2307/2308); entfernt nur, wenn ≥ 3 übrig
+    bleiben und überhaupt einer entfernt wird.
+    Vorher, je EINZELbeobachtung beim Scan: führende 1-Stück-Angebote von Waren (höchstens 5) gehen gar nicht in den Verlauf (Vollscan DigestC bzw.
+    MarkBait), verdächtig billige Scan-Preise (< 0,7 × Marktwert) werden "unbestätigt" gespeichert und zählen erst nach Nachprüfung.
+
+(c) Fc:Group je Item in den SavedVariables: machbar, kein Muss vor R7/HEUTE-SUMME1 – kommt nach 0.65.573 mit Messung. Erste Schätzung (VERDACHT, ZU MESSEN):
+    data[id].g = "metal" kostet je Item ~10–12 Zeichen -> bei ~7'100 Items ~75–85 KB SV-Text, also NICHT "wenige KB". Sparsamer: eine kleine Tabelle
+    nur für Items, deren Gruppe gemerkt ist und NICHT "misc", als Zeichenkette je Gruppe ("metal" = "2770,2771,…") oder Gruppen-Index 1–9 statt Name
+    (~5 Zeichen je Item). Werde beides im Nachbau mit echten Daten messen (Bytes SV, Ladezeit) und die SV-Form über DB_SHAPE/ShapeRepair absichern
+    (alte Clients lesen unbekannte Felder nicht). Ergebnis + Vorschlag im Bericht dazu.
