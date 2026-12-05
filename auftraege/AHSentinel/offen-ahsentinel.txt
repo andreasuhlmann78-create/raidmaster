@@ -1,3 +1,16 @@
+>>> SN-ZAEHLER1 BELEGT MIT DEN DATEN (Supervisor 05.12. 17:40; Upload PC 17:27, 0.65.578, nur gelesen, Spieldaten bleiben privat):
+  ledger.entries: Seidenes Stirnband (7050) 45 Käufe, ALLE src=sniper: 16:36 10× zu 13s90, 16:37 12× zu 13s99, 16:39 23× zu 14s00 = 6g28s88 (books.log gleich).
+  sniper.targets["i:7050"] JETZT: added = 1796485215 (= 16:40:15), bought 0, spent 0, maxPrice 1401, qty 1000, budget 50000 (5g), checked 16:47.
+  -> Das Ziel wurde NACH den 45 Käufen (16:40:15, 12 s vor dem Bild) NEU angelegt: Zähler und Budget wieder 0 = Verdacht (a) BESTÄTIGT. Ausserdem: 45 Käufe für
+  6g29 liegen ÜBER dem Budget 5g des Ziels – entweder hatte das alte Ziel ein höheres Budget, oder es wurde schon zwischen den Käufen (Pausen 16:37 -> 16:39)
+  neu angelegt und das Budget begann jedes Mal neu. Das Protokoll enthält keine Ziel-Änderungen (nur Entwicklermodus) – darum nicht weiter belegbar.
+  AUFTRAG (HOCH): (1) Wer rief Sn:SetTarget("i:7050") um 16:36–16:40 auf (Einkaufsliste, Markt › Entzaubern "Zum Sniper", Markt-Details, Gewinn-Fenster, Wächter,
+  Sniper-Reiter)? Ziel-Änderungen ab sofort AUCH ohne Entwicklermodus protokollieren (SNIPER-ZIEL: Schlüssel, Grund/Aufrufer, alt bought/spent/budget -> neu).
+  (2) Lösungsvorschlag: SetTarget auf ein bestehendes Ziel ÜBERNIMMT bought/spent (Zähler/Budget laufen weiter), ausser der Nutzer setzt den Zähler bewusst
+  zurück ("Zähler zurücksetzen"); Budget-Regel je Item und Tag zusätzlich zum Ziel (spentByKey über Neuanlagen hinweg). Das betrifft Sniper.lua (SN-SCHUTZ) ->
+  Bericht mit Ursache + genauem Änderungsumfang (Zeilen) + Test (Ziel neu setzen während Käufen: Budget wird nie überschritten; Gegenprobe 578 FAIL);
+  der Supervisor legt die Freigabe dem Nutzer vor. Vorher keine SN-Änderung.
+
 >>> BEFUND AHS-MA-ABBRUCH1 (Supervisor 05.12. 17:35, Nutzer 17:26 "die Auktion war schon abgebrochen … die 3 Auktionen blieben aber stehen … und als ich nochmals auf X
   gedrückt habe, entstand die Fehlermeldung"; Bild 17:25, 0.65.578, Verkaufen › Meine Auktionen):
   Chat "Auktion abgebrochen." (Spiel), danach 3× "[AHSentinel] Abbrechen fehlgeschlagen." Die Liste zeigt weiter 3 aktive Zeilen (2× Geringe Mystikeressenz 14/13,
