@@ -27,7 +27,9 @@ class Stoerung(FakeGitHub):
         m = req.get_method()
         url = req.full_url
         trifft = (self.art == "ref" and m == "PATCH" and "/git/refs/heads/" in url) or \
-                 (self.art == "commit" and m == "POST" and re.search(r"/git/commits$", url))
+                 (self.art == "commit" and m == "POST" and re.search(r"/git/commits$", url)) or \
+                 (self.art == "blob" and m == "POST" and re.search(r"/git/blobs$", url)) or \
+                 (self.art == "tree" and m == "POST" and re.search(r"/git/trees$", url))
         if trifft and self.stoer_n > 0:
             self.stoer_n -= 1
             self.calls.append((m, url, {}))
@@ -98,6 +100,79 @@ class Wiederholen(unittest.TestCase):
         self.assertEqual(meta.get("von"), "zentral")
         self.assertEqual(api.blob_text(tsha), tab)
         self.assertEqual(self.pausen, [5])
+
+
+
+class Blob502(unittest.TestCase):
+    """AHL-HIST1-502 (Befund Supervisor 05.12. 22:05, 2.3.43): Datei anlegen und Baum NUR MIT ÄNDERUNGEN bei 5xx wiederholen; der ganze Baum nicht
+    (dort schaltet UP-502-BAUM selbst auf "nur Änderungen" um)."""
+
+    def mit(self, gh):
+        orig = daten.urllib.request.urlopen
+        daten.urllib.request.urlopen = gh
+        self.addCleanup(setattr, daten.urllib.request, "urlopen", orig)
+        api = daten.GitHubAPI(gh.repo, TOKEN)
+        self.pausen = []
+        api.sleep = self.pausen.append
+        gh.refs["main"] = "0" * 40
+        return api
+
+    def test_blob_502_dann_ok(self):
+        gh = Stoerung("blob", 1, 502)
+        api = self.mit(gh)
+        sha = api.blob(b"Inhalt")
+        self.assertTrue(sha)
+        self.assertEqual(gh.blobs[sha], b"Inhalt")
+        self.assertEqual((self.pausen, api.wiederholt), ([5], 1))
+
+    def test_blob_dreimal_502_meldet(self):
+        gh = Stoerung("blob", 3, 502)
+        api = self.mit(gh)
+        with self.assertRaises(daten.GitHubError) as cm:
+            api.blob(b"x")
+        self.assertEqual(cm.exception.code, 502)
+        self.assertEqual(self.pausen, [5, 15])
+
+    def test_blob_422_nicht_wiederholt(self):
+        gh = Stoerung("blob", 1, 422)
+        api = self.mit(gh)
+        with self.assertRaises(daten.GitHubError):
+            api.blob(b"x")
+        self.assertEqual(self.pausen, [])
+
+    def test_baum_nur_aenderungen_wiederholt_ganzer_baum_nicht(self):
+        gh = Stoerung("tree", 0, 502)
+        api = self.mit(gh)
+        b = api.blob(b"1")
+        voll = api.make_tree({"a.txt": b})
+        gh.stoer_n = 1
+        with self.assertRaises(daten.GitHubError):                                    # ganzer Baum: sofort 502 (UP-502-BAUM rettet weiter oben)
+            api.make_tree({"a.txt": b, "b.txt": b})
+        self.assertEqual(self.pausen, [])
+        gh.stoer_n = 1
+        neu = api.make_tree({"a.txt": b, "b.txt": b}, base=voll, old={"a.txt": b})     # nur Änderungen: wiederholt
+        self.assertTrue(neu)
+        self.assertEqual(self.pausen, [5])
+
+    def test_historie_lauf_bleibt_gruen(self):
+        """Wie der Abbruch von Lauf 5: 502 beim ersten blob der Sicherung -> zweiter Versuch ok, Lauf grün, nichts verloren."""
+        sys.path.insert(0, os.path.join(HERE, "zentral"))
+        import historie
+        from test_historie import Netz, tabelle
+        gh = Stoerung("blob", 0, 502)
+        api = self.mit(gh)
+        fremd.Shared(api, "zentral", sleep=lambda s: None).write(
+            {"format": 1, "markt": fremd.MARKT, "von": "zentral", "stand": T0, "geholt": T0}, table=tabelle(50))
+        clock = [float(T0)]
+        net = Netz(clock)
+        gh.stoer_n = 1                                                                 # nächster blob (erste Sicherung) scheitert einmal
+        r = historie.Historie(api, net, "2.3.43", sleep=lambda s: clock.__setitem__(0, clock[0] + s), clock=lambda: clock[0],
+                              log=lambda m: None).lauf()
+        self.assertEqual(r, "fertig")
+        c = gh.commits[gh.refs[historie.ZWEIG]]
+        import json
+        self.assertEqual(len(json.loads(gh.blobs[gh.trees[c["tree"]][historie.INDEX]])["items"]), 50)
+        self.assertEqual(api.wiederholt, 1)
 
 
 if __name__ == "__main__":

@@ -508,8 +508,10 @@ class GitHubAPI:
             return b""
 
     def blob(self, data: bytes) -> str:
-        res = self._req("POST", f"/repos/{self.repo}/git/blobs",
-                        {"content": base64.b64encode(data).decode("ascii"), "encoding": "base64"}) or {}
+        # AHL-HIST1-502 (2.3.43, Befund Supervisor 05.12. 22:05): "Datei anlegen" bei 500/502/503/504 wie ZEN-500 wiederholen – ein blob ist
+        # inhaltsadressiert, doppelt anlegen schadet nicht (vorher brach z. B. der Geschichts-Lauf 5 nach 12 Min. an einem 502 ab).
+        res = self._req_5xx("POST", f"/repos/{self.repo}/git/blobs",
+                            {"content": base64.b64encode(data).decode("ascii"), "encoding": "base64"}) or {}
         return str(res.get("sha") or "")
 
     def make_tree(self, entries: dict[str, str], base: str | None = None, old: dict[str, str] | None = None) -> str:
@@ -524,10 +526,15 @@ class GitHubAPI:
             body = {"base_tree": base, "tree": diff}
         else:
             body = {"tree": [{"path": p, "mode": "100644", "type": "blob", "sha": s} for p, s in sorted(entries.items())]}
+        # AHL-HIST1-502 (2.3.43): der Baum NUR MIT DEN ÄNDERUNGEN wird bei 5xx wiederholt (inhaltsadressiert, ohne Schaden). Der GANZE Baum nicht:
+        # dort schaltet UP-502-BAUM (2.3.35) bei 502/503/504 sofort auf "nur die Änderungen" um – das bleibt unverändert.
+        if base and old is not None:
+            return str((self._req_5xx("POST", f"/repos/{self.repo}/git/trees", body) or {}).get("sha") or "")
         return str((self._req("POST", f"/repos/{self.repo}/git/trees", body) or {}).get("sha") or "")
 
     def _req_5xx(self, method: str, path: str, body: dict):
-        """ZEN-500 (2.3.38): Stand anlegen / Zweig setzen bei 500/502/503/504 bis zu 2× mit Pause wiederholen (wie UP-502-BAUM).
+        """ZEN-500 (2.3.38): Stand anlegen / Zweig setzen bei 500/502/503/504 bis zu 2× mit Pause wiederholen (wie UP-502-BAUM);
+        seit 2.3.43 (AHL-HIST1-502) auch Datei anlegen (blob) und Baum nur mit den Änderungen.
         Beides ist ohne Schaden wiederholbar: ein doppelt angelegter Stand bleibt unbenutzt liegen, "Zweig setzen" mit force ist idempotent."""
         pausen = (0,) + tuple(self.RETRY_5XX)
         for k, pause in enumerate(pausen):
