@@ -1,0 +1,37 @@
+ProfessionSentinel – PLAN (noch nicht umgesetzt): Marge im Berufsfenster – wartet auf Entscheid des Nutzers
+Bezug: offen-professionsentinel.txt WUNSCH NUTZER 05.12. 22:50 ("sowas will ich auch – sieht schön und cool aus"), "PLAN ZUERST".
+Eigene Umsetzung, nur die Idee (Nutzung geklärt); kein fremder Code.
+
+Was PS heute schon hat (Beleg im Code):
+ - Lifeline.lua DecorateRow schmückt die sichtbaren Zeilen des Blizzard-Berufsfensters (Era: TradeSkillSkill1..8 / Craft1..8 über
+   hooksecurefunc TradeSkillFrame_Update; Forever: ProfessionsFrame.CraftingPage.RecipeList.ScrollBox) mit der Skillspur-Linie unten und rechts
+   einer Zahl ("Skillspur", nur wenn sie neben den Namen passt: LL.SignFits).
+ - Die Rechnung je Rezept gibt es schon: UI.Profit(r) = Wert (AHSentinel "Lohnt bis", sonst Verkauf nach 5 % AH-Gebühr und Einstellrisiko, sonst
+   Händler) minus Material (Zutat vom Händler: günstiger von Händler und AH; AH über die Preisleiter; Zutat ohne Preis -> "unbekannt", Kosten "?").
+   Seit 0.9.100 steht sie im PS-Tooltip als "+97c (Lohnt bis 37s 98c - Material 37s 01c)".
+
+Bild-Entwurf (Text):
+ (a) Rezeptliste, rechts in der Zeile, in der Schrift der Zeile:
+       Schwere Leinenbandage            +2s 70c (+136 %)      grün = Gewinn, rot = Verlust, grau "?" = Zutat ohne Preis
+     Prozent = Gewinn / Material (wie im Beispiel: 2s 70c / 1s 98c = 136 %). Zutat ohne Preis -> keine Zahl, nur "?" (nie eine zu hohe
+     Marge). Zutat mit AHledger-Wert -> Zahl mit "~" davor ("~+2s 70c") = Schätzung.
+ (b) Detailbereich (unter den Zutaten des gewählten Rezepts) und PS-Tooltip, eine kompakte Zeile:
+       Kosten 1s 98c · ergibt 4s 68c · Marge +2s 70c (+136 %) · verkauft sich stetig
+     "verkauft sich …" aus AHSentinel API.SellSpeed (fast = schnell, slow = stetig/langsam, rare = selten; ohne Daten weglassen).
+     Darunter höchstens eine Zeile "Vom Händler: Grober Faden" (Zutaten, die zum Händlerpreis gerechnet sind).
+ (c) Abschaltbar: Einstellung "Marge im Berufsfenster" (Bereich Anzeige), eigene Schalter für (a) und (b).
+
+Leistung (shared/wissen/leistung.md):
+ - Nur sichtbare Zeilen (8 bzw. die Rahmen der ScrollBox), nie die ganze Liste.
+ - Zeile rechnet NIE selbst: sie liest einen Zwischenspeicher je Rezept (Schlüssel AD.stamp + PS.changes). Fehlt der Wert: "…" und die
+   sichtbaren Rezepte gehen als Hintergrund-Aufgabe "marge-zeilen" (Jobs, ≤ 6 ms je Bild, WorthUpTo je eigener Teil) – danach Zeilen neu.
+ - Kein neuer Tisch je Zeile und Bild (Schriftzeile einmal je Rahmen, Text nur bei Änderung setzen).
+Tests (mit Gegenprobe): Zeilen-Attrappe Era und Forever; Gewinn grün / Verlust rot / "?" ohne Preis (Gegenprobe: unbekannte Zutat würde die
+ Marge erhöhen -> darf nie erscheinen); AHledger "~"; Prozent auf Material exakt; nur sichtbare Zeilen gerechnet (Zähler); keine Rechnung im
+ Zeilen-Aufruf (Zähler 0, Aufgabe geplant); abgeschaltet -> nichts; Text überlappt nie den Namen (LL.SignFits, T242).
+
+Fragen an den Nutzer (Entscheid nötig):
+ 1. Platz rechts in der Zeile: dort steht heute die Skillspur-Zahl. Marge STATT der Zahl, Marge UND Zahl (Zahl kleiner, nur wenn beides passt),
+    oder umschaltbar? Vorschlag: Marge und Zahl, wenn beides passt; sonst nur die Marge.
+ 2. Standard: an oder aus nach dem Update? Vorschlag: an.
+ 3. Prozent auf das Material (wie im Bild) – oder auf den Verkaufswert? Vorschlag: auf das Material (wie im Bild).

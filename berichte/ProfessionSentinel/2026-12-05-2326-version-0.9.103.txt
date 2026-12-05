@@ -1,0 +1,37 @@
+ProfessionSentinel 0.9.103 – umgesetzt, zur Prüfung
+Bezug: offen-professionsentinel.txt BEFUND PS-SCAN1 (02.12. 10:40) + Nachtrag (02.12. 13:05), HINWEIS AHS 0.65.543 B9 "ahledger" (04.12. 00:50),
+ WUNSCH Marge im Berufsfenster (05.12. 22:50, Plan in eigener Datei). DL-ABN: nur announce/.
+Ausserdem: 0.9.101 nach "PS-DL frei" (28.11. 12:40) nach download/, gleiche Zip md5 a85940189ddbd192aa2be1474fce130c, 0.9.100 entfernt.
+ (0.9.102 ist angenommen, aber noch ohne Spieltest – bleibt in announce/, bis PS-DL dafür kommt.)
+Zwischen 28.11. und 05.12. ruhte PS (Entscheid 28.11. 11:25).
+
+PS-SCAN1 – Ursache aus dem Code belegt, Messung im Spiel offen:
+ - PriceSource.lua:795 ist der Empfänger, den PS bei AHSentinel abonniert (PS.Subscribe -> PS.OnChanged). Bei "scan" tut PS.OnChanged:
+   ClearValues (neue leere Tabelle), P.ForgetWorth (zählt die gemerkten Antworten, neue Tabelle), Advisor.Invalidate (nur Zeitgeber/Aufgaben),
+   UI.RequestRefresh (gesammelt 0,5 s später) – und Market.CheckReal. CheckReal rechnete seine ERSTE Portion (bis MK.CHECK_PORTION = 40 eigene
+   Rezepte mit Prices.Recipe) SOFORT, also im Bild von AHSentinel – direkt nach dem Scan, wo jede gemerkte Antwort verworfen ist (alle Werte und
+   WorthUpTo neu). CheckReal läuft höchstens alle 10 Min. (MK.CHECK_EVERY = 600): darum mal 0,1–0,2 ms, mal 32–44 ms. Speicher +1,6–1,9 MB:
+   die 40 neuen Preisrechnungen (je Rezept die Ergebnistabelle mit Teilen, die neuen WorthUpTo-Antworten) – im selben Bild entstanden.
+   Die einzelnen ms je Teil im Spiel sind nicht gemessen (Verdacht für die genaue Aufteilung); der Aufruf, der rechnete, ist belegt.
+ - Umgesetzt: MK.CheckReal plant nur noch die Hintergrund-Aufgabe "grundregeln" (Jobs.lua: höchstens J.BUDGET = 6 ms Aufgaben-Arbeit je Bild,
+   jedes Rezept ein Abgabepunkt, eine neue WorthUpTo-Frage im eigenen Teil). Im Bild von AHSentinel wird kein Rezept mehr gerechnet.
+   Keine Sperre ohne Zeitlimit: scheitert die Aufgabe, setzt Jobs.lua opts.onFail "läuft" zurück (neu, auch im Test-Weg); hängt sie (z. B.
+   /reload dazwischen), darf nach MK.CHECK_STUCK = 300 s wieder geprüft werden. In der Aufgabe kein pcall um Abgabepunkte (WoW-Lua 5.1: kein
+   yield über pcall).
+ - Test T313: 60 Rezepte je 1 ms; Scan-Meldung -> 0 Rezepte im Bild, Aufgabe geplant; Aufgabe vollständig (60, fertig), keine Portion über
+   Budget + 1 Schritt; zweiter Scan in 10 Min. -> nichts; Fehler -> nicht gesperrt, Fehler gezählt; verlorene Prüfung -> nach Zeitlimit wieder;
+   Gegenprobe synchron (Testroutine) -> sofort alle 60. Gegenprobe alte Bauart (CheckReal rechnet sofort) -> FEHLER "im Bild der Meldung 60
+   Rezepte gerechnet". Messung im Spiel: AHS-Testroutine "langsamster Abonnent" nach dem nächsten Vollscan.
+HINWEIS "ahledger" (AHS 0.65.543 B9): Market.lua MK.ApiMaterialCost merkt source "ahledger" je Zutat (und ein Alter, falls AHSentinel eins
+ liefert: Feld age/alter in Sekunden). Prices.lua: Teil "ledger", Ergebnis "ledger". Anzeige: Zutat "AHledger (Schätzung)" statt "AH" (mit
+ Alter: "AHledger (Schätzung, n Std. alt)"), Kosten-Zeile "(mit AHledger-Schätzung)". Gekauft wird nie danach: Einkaufsliste und Sniper nehmen
+ PS' eigene Preise (Advisor.lua AD.Shopping über P.ReagentUnit; ohne eigenen Preis bleibt die Zutat "unbekannt", kein Sniper-Ziel).
+ OFFEN (Frage an AHS über den Supervisor): API.MaterialCost liefert für "ahledger" kein Alter (API.lua Z. 107 und 113: nur itemID, qty, source,
+ cost). Der Entscheid 03.12. 19:47 verlangt "AHledger + Alter bei jedem Wert" – PS zeigt das Alter, sobald AHS es je Zutat mitgibt (age).
+ Test T250 erweitert (Kennzeichnung, Alter 5 Std., Gegenprobe "ah" ohne Kennzeichnung; Gegenprobe ohne Kennzeichnung -> FEHLER).
+WUNSCH Marge im Berufsfenster: Plan in berichte/ProfessionSentinel/2026-12-05-2326-plan-marge-berufsfenster.txt – drei Fragen an den Nutzer
+ (Platz neben der Skillspur-Zahl, Standard an/aus, Prozent auf Material). Nicht umgesetzt (PLAN ZUERST).
+Tests: run_offline forever 268/0, era 249/0, retail 246/0, forever --lua51 268/0; check_actions OK; gen_locale_keys OK (624); yield_check OK;
+ Smoketest: AUTOTEST OK forever/era/retail; addon_check: OK. md5 announce-Zip (Release v0.9.103, Repo 7167ccc): 2eb42222fb4d5e0f0ffb116f3dea1298.
+Abnahme im Spiel: AH-Vollscan mit AHS-Testroutine -> "langsamster Abonnent" nicht mehr PriceSource.lua (scan) über 8 ms; Rezept mit
+ AHledger-Zutat -> Tooltip "AHledger (Schätzung)".
