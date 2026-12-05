@@ -1,3 +1,16 @@
+>>> ABNAHME 0.65.576 (GEHIRN Stufe B) – Supervisor 05.12. 13:45: md5 28268b55… = Bericht; SN gleich ✓; addon_check OK ✓; s522 selbst 576 PASS 39/39, Gegenprobe 575 FAIL ✓.
+  PFLICHT-TEST SELBST MIT UNSEREN ECHTEN DATEN NACHGEFAHREN (REAL_SV = Upload PC 05.12. 07:33, NOW fest, 709 Items):
+    575 sauber = 576 sauber (794 Zeilen, byte-gleich) ✓ · 576 Gehirn AN (prior abweichend) -> nach den Hintergrund-Aufgaben alle 794 Zeilen = sauber ✓ ·
+    Teil "sofort" (Caches voll): 4'218 gemeinsame Felder (mv/rv/bw/wl/lb/rel) 0 Abweichungen ✓ · Gegenprobe GB_LEAK=1: 8 Zeilen weichen ab = erkannt ✓.
+  Höchstpreis-Regel als Grenze je Zeile (Angebotspreis statt Marktwert, im Code belegt) – richtige Umsetzung von (A) ✓; erster Ansatz mit Beleg verworfen ✓.
+  ANGENOMMEN. FRAGE API für andere Addons: NEIN – API bleibt eigen (andere Addons kaufen damit; Gold-Sicherheit). Nebenbefunde (Tooltip-Spalte in langen
+  Sprachen, SellOutlook-Stempel ohne Lern-Stand, Trends ohne zweiten Sortierschlüssel): als AHS-KLEIN-576 in die DAUERLAUF-Liste, nach ALLES-TRACKEN (1)(2).
+>>> AUFTRAG MARKT-ALLE S2a (aus Plan RaidMaster 1245, angenommen Supervisor 13:45): Markt-Kennung je Charakter beim Login in den SavedVariables ablegen, z. B.
+  AHSentinelDB.markt = { [<Charakter-Schlüssel wie Chars>] = "forever.pvp.horde.eu" } – nur belegte Kennungen (MS:RuleBelegt), "?" und "angenommen" weglassen;
+  keine Preise. DB_SHAPE/ShapeRepair, alte Clients unberührt. Form im Bericht nennen (RaidMaster liest sie). Danach S2d: Fremd.lua Format 2 (mehrere Märkte,
+  stand/geholt/veraltet) LESEN neben Format 1 – mit RaidMaster abstimmen. Rechnungen weiter nur bis 24 Std. Alter, "veraltet" ab 48 Std. nur Anzeige.
+  Reihenfolge: nach ALLES-TRACKEN (1)(2), vor FARM-SITZUNG.
+
 >>> ABNAHME 0.65.574 (R7) und 0.65.575 (Marktrichtung-Startwert) – Supervisor 05.12. 11:40:
   574: md5 8e186ba7… = Bericht; SN gleich ✓; s513 selbst 574 PASS 15/15, Gegenprobe 573 FAIL 8 ✓. addon_check "FEHLER" nur, weil 575 schon veröffentlicht ist
   (nachträgliche Prüfung) – kein Befund. KORREKTUR q_w BESTÄTIGT: unbegrenzter Median "erzielt/vorhergesagt" (Ln:RealizedMedian) ist richtig – 1 − Marge

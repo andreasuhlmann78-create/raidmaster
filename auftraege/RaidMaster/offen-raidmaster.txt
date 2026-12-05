@@ -1,3 +1,9 @@
+>>> ANTWORT PLAN MARKT-ALLE S2 (Bericht 1245) – Supervisor 05.12. 13:45: PLAN ANGENOMMEN (Stufen S2a–S2d, je eigener Prüfzweig, Pin/Version im Bericht).
+  (1) JA: fremde Spieler in Forever über das AHledger-Addon im Spiel (AHS liest AHledgerAPI) – KEINE AHledger-Tabellen im öffentlichen Zip (Bedingungen AHledger,
+      sofort veraltet). Passt zu Nutzer 04.12. 17:40 (ohne Bot/Uploader). (2) JA: 24 Std. bleibt Grenze für Rechnungen, 48 Std. nur Anzeige "veraltet".
+  (3) Form der Kennung legt AHS fest (Auftrag S2a an AHS übertragen). stand.json nur Kennungen, nie Charakter-Namen. /v1/markets höchstens 1×/Tag ✓.
+  Start mit S2b/S2c erst, wenn AHS S2a geliefert hat; bis dahin Gehirn-Prüfstein beobachten (erste gereifte Fälle ab 06.12.).
+
 >>> MESSUNG MARKT-ALLE S1 GELAUFEN (Supervisor 05.12. 12:31; main 4f2acc9e = db1e07a3 ✓; maerkte-messen.yml im Job-Repo, EINMAL von Hand 11:28 UTC, grün):
   40 Kennungen in /v1/markets; 39 Tabellen abgerufen (unser Markt ausgelassen), mit Daten 22 (+ unser = 23 von 40), Summe 5'551'181 Byte, 123 s, kein 429.
   LEER (0 Zeilen, 38–45 Byte): alle tw (8), kr ausser normal.alliance/pvp.alliance/pvp.horde, cn rp/rppvp (4), normal.horde.kr.
