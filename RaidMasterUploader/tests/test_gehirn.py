@@ -139,25 +139,61 @@ class JournalUndMessen(unittest.TestCase):
         self.assertEqual((p["alt_median"], p["alt_mittel"]), (0.3333, 0.3333))
         # bestes (k, h): k 20, h 6 Std. -> w = 3/23 × 1 = 0,1304 -> 0,1304 × 100 + 0,8696 × 150 = 143,48 -> |143,48 − 150| / 150 = 0,0435
         self.assertEqual((p["k"], p["h_std"], p["neu_median"]), (20, 6, 0.0435))
-        self.assertEqual(gehirn.entscheid(p), (True, "neu messbar besser"))
+        an, modus, grund = gehirn.entscheid(p)
+        self.assertEqual((an, modus), (True, "gemessen"))
+        self.assertTrue(grund.startswith("neu messbar besser"))
 
     def test_messen_neu_schlechter_aus(self):
         t = T0 - T0 % H
         journal = {"runden": {str(t): {str(i): [100, 100, 3, 0, 300] for i in range(1, 301)}}}
         p = gehirn.messen(journal, {i: [(t + 30 * H, 100, 5)] for i in range(1, 301)}, t + 40 * H)
-        self.assertFalse(gehirn.entscheid(p)[0])
+        an, modus, grund = gehirn.entscheid(p)
+        self.assertEqual((an, modus), (False, "gemessen"))
+        self.assertTrue(grund.startswith("gemessen schlechter ("))
+
+    # -- GEHIRN-AN1 (Entscheid Nutzer 05.12. 09:00): grundsätzlich an, Sicherung schaltet bei gemessen schlechter aus --------------------------------
+    def p(self, faelle, alt_med, alt_mit, neu_med, neu_mit):
+        return {"faelle": faelle, "alt_median": alt_med, "alt_mittel": alt_mit, "neu_median": neu_med, "neu_mittel": neu_mit}
+
+    def test_an1_unter_200_faellen_an(self):
+        self.assertEqual(gehirn.entscheid(self.p(199, 0.1, 0.2, 0.5, 0.9))[:2], (True, "nutzer"))       # auch wenn viel schlechter
+        self.assertEqual(gehirn.entscheid({"faelle": 0})[:2], (True, "nutzer"))
+        self.assertIn("Entscheid Nutzer 05.12.", gehirn.entscheid({"faelle": 0})[2])
+
+    def test_an1_grenze_genau_2_prozent(self):
+        # schlechter: genau +2 % in Median UND Mittel -> aus; knapp darunter in einem der beiden -> an (nutzer)
+        self.assertEqual(gehirn.entscheid(self.p(200, 0.10, 0.20, 0.102, 0.204))[:2], (False, "gemessen"))
+        self.assertEqual(gehirn.entscheid(self.p(200, 0.10, 0.20, 0.1019, 0.204))[:2], (True, "nutzer"))
+        self.assertEqual(gehirn.entscheid(self.p(200, 0.10, 0.20, 0.102, 0.2039))[:2], (True, "nutzer"))
+        # besser: genau −2 % in beiden -> an (gemessen)
+        self.assertEqual(gehirn.entscheid(self.p(200, 0.10, 0.20, 0.098, 0.196))[:2], (True, "gemessen"))
+        # alt 0: neu > 0 = schlechter, neu 0 = gleich
+        self.assertEqual(gehirn.entscheid(self.p(200, 0.0, 0.0, 0.01, 0.01))[:2], (False, "gemessen"))
+        self.assertEqual(gehirn.entscheid(self.p(200, 0.0, 0.0, 0.0, 0.0))[:2], (True, "nutzer"))
+        # wie zuletzt live (10,02 gegen 9,74 % = +2,9 %; Mittel 21,02 gegen 20,62 = +1,9 %) -> Mittel < 2 % schlechter -> bleibt an
+        self.assertEqual(gehirn.entscheid(self.p(6918, 0.0974, 0.2062, 0.1002, 0.2102))[:2], (True, "nutzer"))
+
+    def test_an1_beide_richtungen_mit_gedaechtnis(self):
+        schlechter = self.p(300, 0.10, 0.20, 0.12, 0.25)
+        mitte = self.p(300, 0.10, 0.20, 0.101, 0.201)
+        besser = self.p(300, 0.10, 0.20, 0.09, 0.18)
+        self.assertEqual(gehirn.entscheid(schlechter)[:2], (False, "gemessen"))
+        self.assertEqual(gehirn.entscheid(mitte, vorher_gemessen_aus=True)[:2], (False, "gemessen"))      # bleibt aus, bis ≥ 2 % besser
+        self.assertEqual(gehirn.entscheid(self.p(10, 0, 0, 0, 0), vorher_gemessen_aus=True)[:2], (False, "gemessen"))
+        self.assertEqual(gehirn.entscheid(besser, vorher_gemessen_aus=True)[:2], (True, "gemessen"))
+        self.assertEqual(gehirn.entscheid(mitte)[:2], (True, "nutzer"))
 
     def test_messen_ohne_gereifte_faelle(self):
         p = gehirn.messen({"runden": {}}, {}, T0)
         self.assertEqual((p["faelle"], p["k"], p["h_std"]), (0, gehirn.K_START, gehirn.H_START // H))
-        self.assertIn("zu wenige gereifte Fälle", gehirn.entscheid(p)[1])
+        self.assertEqual(gehirn.entscheid(p)[:2], (True, "nutzer"))
 
     def test_param_lua_ist_gueltiges_lua(self):
         lua = shutil.which("lua5.1") or shutil.which("lua")
         if not lua:
             self.skipTest("kein lua")
         text = gehirn.param_lua(T0, {7: (157.5, 0.5, 4), 8: (200.0, 0.0, 0)}, False, "zu wenige gereifte Fälle", gehirn.messen({"runden": {}}, {}, T0))
-        prog = text + '\nassert(AHSentinelParamDB.items[7][1] == 158 and AHSentinelParamDB.items[7][4] == "m" and AHSentinelParamDB.felder[1] == "prior")' \
+        prog = text + '\nassert(AHSentinelParamDB.modus == "nutzer" and AHSentinelParamDB.items[7][1] == 158 and AHSentinelParamDB.items[7][4] == "m" and AHSentinelParamDB.felder[1] == "prior")' \
                       f'\nassert(AHSentinelParamDB.gueltig_bis == {T0 + D} and AHSentinelParamDB.k == 5 and AHSentinelParamDB.h_std == 24)\nprint("ok")'
         r = subprocess.run([lua, "-"], input=prog.encode(), capture_output=True)
         self.assertEqual(r.stdout.strip(), b"ok", r.stderr)
@@ -196,14 +232,15 @@ class ImJob(unittest.TestCase):
         self.lage(hist1, {i: (150, 150, 1, 150, 150, 10) for i in ids}, t)
         self.assertEqual(self.lauf(t + 60), "gerechnet")
         meta = json.loads(self.zweig()[gehirn.META])
-        self.assertEqual((meta["pruefung"]["faelle"], meta["an"], meta["journal_runden"]), (0, False, [t]))
+        self.assertEqual((meta["pruefung"]["faelle"], meta["an"], meta["modus"], meta["journal_runden"]), (0, True, "nutzer", [t]))
+        self.assertIn(b'\tmodus = "nutzer",', self.zweig()[gehirn.PARAM])
         # 30 Std. später: eigener Preis ist 150 (wie AHledger sagte) -> Runde t gereift
         hist2 = {i: hist1[i] + [(t + 30 * H, 150)] for i in ids}
         self.lage(hist2, {i: (150, 150, 1, 150, 150, 10) for i in ids}, t + 30 * H)
         self.assertEqual(self.lauf(t + 30 * H + 60), "gerechnet")
         meta = json.loads(self.zweig()[gehirn.META])
         self.assertEqual(meta["pruefung"]["faelle"], 300)
-        self.assertTrue(meta["an"])
+        self.assertEqual((meta["an"], meta["modus"]), (True, "gemessen"))
         self.assertEqual(meta["journal_runden"], [t, t + 30 * H])
         self.assertIn(b"\tan = true,", self.zweig()[gehirn.PARAM])
 

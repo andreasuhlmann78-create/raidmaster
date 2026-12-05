@@ -292,21 +292,40 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
     return erg
 
 
-def entscheid(p: dict) -> tuple[bool, str]:
-    if p.get("faelle", 0) < MIN_FAELLE:
-        return False, (f"zu wenige gereifte Fälle mit alt ({p.get('faelle', 0)} < {MIN_FAELLE}) – Ziel ist der eigene Preis 24–72 Std. "
-                       "nach der Vorhersage")
-    besser_med = p["neu_median"] <= p["alt_median"] * (1 - VERBESSERUNG)
-    besser_mit = p["neu_mittel"] <= p["alt_mittel"] * (1 - VERBESSERUNG)
-    if besser_med and besser_mit:
-        return True, "neu messbar besser"
-    return False, f"neu nicht messbar besser (Median {p['neu_median']} gegen {p['alt_median']}, Mittel {p['neu_mittel']} gegen {p['alt_mittel']})"
+AN_GRUND_NUTZER = "Entscheid Nutzer 05.12."
+AN_REGEL = 1                                  # GEHIRN-AN1: Fassung der Schaltregel (in gehirn.json; andere Fassung -> neu rechnen)
+
+
+def entscheid(p: dict, vorher_gemessen_aus: bool = False) -> tuple[bool, str, str]:
+    """GEHIRN-AN1 (Entscheid Nutzer 05.12. 09:00 "Gehirn ganz einschalten"): (an, modus, grund). Grundsätzlich AN (modus "nutzer"); Sicherung:
+    - ≥ MIN_FAELLE gereifte Fälle mit alt UND neu im Median UND Mittel ≥ 2 % SCHLECHTER als alt -> AUS, modus "gemessen", "gemessen schlechter (x gegen y)";
+    - ≥ MIN_FAELLE und neu im Median UND Mittel ≥ 2 % BESSER -> AN, modus "gemessen", "neu messbar besser";
+    - dazwischen (oder < MIN_FAELLE): war es "gemessen aus", bleibt es aus, bis neu ≥ 2 % besser ist; sonst AN (modus "nutzer")."""
+    def faktor(neu, alt):                      # neu ÷ alt, auf 9 Stellen gerundet (genau 2 % darf nicht an Rechen-Rundung scheitern)
+        if alt == 0:
+            return 1.0 if neu == 0 else math.inf
+        return round(neu / alt, 9)
+
+    n = p.get("faelle", 0)
+    if n >= MIN_FAELLE:
+        zahlen = f"Median {p['neu_median']} gegen {p['alt_median']}, Mittel {p['neu_mittel']} gegen {p['alt_mittel']}"
+        f_med, f_mit = faktor(p["neu_median"], p["alt_median"]), faktor(p["neu_mittel"], p["alt_mittel"])
+        if f_med >= 1 + VERBESSERUNG and f_mit >= 1 + VERBESSERUNG:
+            return False, "gemessen", f"gemessen schlechter ({zahlen})"
+        if f_med <= 1 - VERBESSERUNG and f_mit <= 1 - VERBESSERUNG:
+            return True, "gemessen", f"neu messbar besser ({zahlen})"
+        if vorher_gemessen_aus:
+            return False, "gemessen", f"gemessen schlechter, noch nicht 2 % besser ({zahlen})"
+        return True, "nutzer", f"{AN_GRUND_NUTZER} (Prüfstein ohne klares Ergebnis: {zahlen})"
+    if vorher_gemessen_aus:
+        return False, "gemessen", f"gemessen schlechter, zu wenige neue Fälle ({n} < {MIN_FAELLE})"
+    return True, "nutzer", f"{AN_GRUND_NUTZER} (Prüfstein: {n} gereifte Fälle mit alt, < {MIN_FAELLE})"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 # Datei fürs Spiel
 # ---------------------------------------------------------------------------------------------------------------------------------------------
-def param_lua(stand: int, items: dict, an: bool, grund: str, p: dict) -> str:
+def param_lua(stand: int, items: dict, an: bool, grund: str, p: dict, modus: str = "nutzer") -> str:
     def num(x):
         return "nil" if x is None else (str(int(round(x))) if isinstance(x, (int, float)) and float(x).is_integer() else f"{x:.4g}")
     zeilen = ["-- Erzeugt von RaidMasterUploader/zentral/gehirn.py (GEHIRN-PLUS Stufe 2). Nicht von Hand ändern.",
@@ -316,7 +335,7 @@ def param_lua(stand: int, items: dict, an: bool, grund: str, p: dict) -> str:
               '\tfelder = { "prior", "w", "n", "status" },',
               '\t-- items[id] = { prior (Kupfer), w (Anteil eigener Preise), n (eigene Stundenwerte 14 Tage), status: "e" nur eigene, "m" gemischt, '
               '"a" nur AHledger = unsicher }',
-              f"\tan = {'true' if an else 'false'},", f'\tgrund = "{grund}",', f"\tk = {num(p.get('k'))},", f"\th_std = {num(p.get('h_std'))},",
+              f"\tan = {'true' if an else 'false'},", f'\tmodus = "{modus}",', f'\tgrund = "{grund}",', f"\tk = {num(p.get('k'))},", f"\th_std = {num(p.get('h_std'))},",
               f"\tpruefung = {{ faelle = {int(p.get('faelle', 0))}, preis_mdape_alt = {num(p.get('alt_median'))}, "
               f"preis_mdape_neu = {num(p.get('neu_median'))}, preis_mape_alt = {num(p.get('alt_mittel'))}, preis_mape_neu = {num(p.get('neu_mittel'))}, "
               f"faelle_ohne_alt = {int(p.get('faelle_ohne_alt', 0))}, preis_mdape_neu_ohne_alt = {num(p.get('neu_ohne_alt_median'))} }},",
@@ -371,7 +390,8 @@ class Gehirn:
             return "keine_tabelle"
         stand, table = fremd.parse_table(self.api.blob_text(tsha), self.clock())
         alt_meta = json.loads(self.api.blob_text(vfiles[META]).decode("utf-8")) if vfiles.get(META) else {}
-        if alt_meta.get("scan_shas") == scan_shas and alt_meta.get("tabelle_stand") == stand and alt_meta.get("stufe") == 2:
+        if (alt_meta.get("scan_shas") == scan_shas and alt_meta.get("tabelle_stand") == stand and alt_meta.get("stufe") == 2
+                and alt_meta.get("an_regel") == AN_REGEL):
             return "nichts"                                                   # gleiche Lage -> nichts neu (GEHIRN-SPRUNG1)
         hist = zusammen([lies_history(gzip.decompress(self.api.blob_text(sha))) for sha in scan_shas])
         unpl = set(aktivitaet.unplausibel(table))
@@ -388,7 +408,9 @@ class Gehirn:
             journal["runden"][str(stand)] = runde(hist, table, stand, unpl)
         for s in [s for s in journal["runden"] if int(s) < jetzt - JOURNAL_ALTER]:
             del journal["runden"][s]
-        an, grund = entscheid(p)
+        an, modus, grund = entscheid(p, alt_meta.get("modus") == "gemessen" and alt_meta.get("an") is False)
+        if alt_meta.get("an") is not None and alt_meta.get("an") != an:
+            self.log(f"Gehirn: Schalter {'EIN' if an else 'AUS'} ({grund}).")
         k, h = p["k"], p["h_std"] * STUNDE
         wichtig = sorted(set(hist) | set(table), key=lambda i: (-((table.get(i) or (0,) * 8)[0] or 0) * ((table.get(i) or (0,) * 8)[7] or 0),
                                                               -len(hist.get(i, ())), i))
@@ -400,14 +422,15 @@ class Gehirn:
                 items[iid] = (pr, w, n)
             if len(items) >= MAX_ITEMS:
                 break
-        text = param_lua(stand, items, an, grund, p)
+        text = param_lua(stand, items, an, grund, p, modus)
         while len(text.encode("utf-8")) > MAX_BYTES and items:                 # Grenze hart: unwichtigste zuerst weg
             for iid in list(items)[-max(1, len(items) // 20):]:
                 items.pop(iid)
-            text = param_lua(stand, items, an, grund, p)
+            text = param_lua(stand, items, an, grund, p, modus)
         meta = {"format": 1, "stufe": 2, "scan_shas": scan_shas, "scans": len(scan_shas),
                 "history_neueste": max((r[-1][0] for r in hist.values()), default=0), "tabelle_stand": stand, "gerechnet": int(self.clock()),
-                "items": len(items), "bytes": len(text.encode("utf-8")), "an": an, "grund": grund, "pruefung": p,
+                "items": len(items), "bytes": len(text.encode("utf-8")), "an": an, "modus": modus, "an_regel": AN_REGEL, "grund": grund,
+                "pruefung": p,
                 "journal_runden": sorted(int(s) for s in journal["runden"]),
                 "lernquellen": "eigene Scans (history) + AHledger aktuelle Tabelle (minBuyout, sonst med7/med30); kein Verlauf"}
         entries = dict(vfiles)
