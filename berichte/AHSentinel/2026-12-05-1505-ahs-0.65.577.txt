@@ -1,0 +1,53 @@
+AHSentinel 0.65.577 – AHS-ALLES-TRACKEN Teil (1)+(2) und ZUSATZ alter Bestand (BH-HERKUNFT1 für alte Ware) – umgesetzt, zur Prüfung
+Zeit 15:01 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.576 aufgebaut. Teil (3)+(4) folgen als eigene Version.
+Projekt-Sitzung AHSentinel
+
+1. ITEMS REIN MIT HERKUNFT – Teil (1) (Books.lua, SN-Dateien unverändert)
+  - CHAT_MSG_LOOT mit den Mustern des Spiels (GlobalStrings LOOT_ITEM_SELF[_MULTIPLE], LOOT_ITEM_PUSHED_SELF[_MULTIPLE], LOOT_ITEM_CREATED_SELF[_MULTIPLE];
+    %1$s-Formen werden umgesetzt) -> alle 12 Sprachen ohne eigene Texte. Beute/Würfe anderer ("%s erhält Beute") passen nicht und zählen nie.
+  - Art: "gather" Gesammelt (Sammel-Zauber Kräutersammeln 2366 / Bergbau 2575 / Kürschnerei 8613 / Angeln 7620, auch über den Namen in der Sprache des
+    Spiels, ≤ 6 s vorher), "quest" Quest (Quest abgegeben ≤ 3 s), "craft" Hergestellt (nur wenn CRAFT_DONE es nicht schon mit Zutaten-Kosten gebucht hat –
+    Herstellen ist seit EB4-2 über Activity -> CRAFT_DONE -> BK:OnCraft verbunden, also nie doppelt), sonst "loot" Beute.
+  - Nie bei offenem Händler, Briefkasten, Handel, AH oder Händler-Bilanz – dort bucht der jeweilige Weg.
+  - Buchung: Posten mit Kostenbasis 0 und Art (buchhaltung.md); Speicher nur Summen je Tag × Gebiet × Art × Item (db.books.inflow, 60 Tage), kein Ereignis-Protokoll.
+  - Verkauf: Geschäftsart "Beute" / "Gesammelt" / "Quests" (neue Zeilen, nur mit Geschäften sichtbar), Gewinn zählt, Rendite nicht (kein Einsatz,
+    wie "ohne Einkauf") – Kopf (BK:Summary s.farmRev) und Tabelle (Activity) mit derselben Formel.
+2. GOLD AUFGESCHLÜSSELT – Teil (2)
+  - BK:GameGold aus der vorhandenen Geldfluss-Messung (db.books.flow je Ort): Mob-Gold, Quest, Lehrer, Flug, Spielerpost, "nicht zugeordnet" (sonst) und
+    Reparatur (gebucht). Details: "Spielkosten: Reparatur · Lehrer · Flug" und "Gold aus dem Spiel: Mob-Gold · Quest · Spielerpost · nicht zugeordnet"
+    (gestufte Kürzung nach gemessener Breite, kleine Schrift); "Ware rein: Beute · Gesammelt · Quest · Hergestellt Stück".
+3. ZUSATZ ALTER BESTAND (Nutzer 06:34)
+  - Tracking-Start je Figur (nach dem Eröffnungsbestand, Job books:open): Ware im Lager (Taschen, Bank, eigene Auktionen) OHNE Posten = alter Bestand
+    (db.books.oldStock[Figur][Item], db.books.trackSince[Figur]); Protokoll BUCHHALTUNG "Tracking gestartet". Nie während der Testroutine.
+  - Verkauf: Stück ohne Kostenbasis kommen zuerst aus dem alten Bestand (Buchung e.old); Rest = "Nicht zugeordnet" (sichtbar, Fehlersuche).
+    Verkäufe von VOR dem Tracking-Start (ältere Buchungen ohne e.old) zählen ganz als alter Bestand (BK:OldOf).
+  - Alter Bestand NICHT in Gewinn, Rendite, Gold/Std, Geschäftsart, Kopf, Pro-Item, "ohne Herkunft"-Liste; NUR in der Gold-Abstimmung (gebuchter Geldfluss
+    unverändert) und in Details ("Alter Bestand verkauft: x (n Stück ohne Herkunft, von vor dem Tracking) – nicht im Gewinn").
+  - Neue Buchhaltung ab 0.65.577 (auch "/ahs buchhaltung neu"): Herkunft von Anfang an (trackAll), dort gibt es keinen alten Bestand.
+    Buchhaltung, in der das Tracking nie begann (keine Figur seit 0.65.577 eingeloggt; Test-Buchhaltungen der Testroutine): wie bisher.
+    Beim Bau gefunden (FULL, 1. Lauf): T702/T715/T1049 der Testroutine bauen eigene Buchhaltungen mit "ohne Einkauf"-Verkäufen – sie wären als alter
+    Bestand verschwunden; Regel oben ergänzt, 2. FULL-Lauf.
+  - Zeile "Rohstoffe" heisst jetzt "Nicht zugeordnet" (nur noch Ware ohne Herkunft NACH dem Start).
+4. ECHTE DATEN (Spieldaten PC 03.12., nur lokal; s523b, 0.65.576 gegen 0.65.577):
+  Seit Neustart: Gewinn 64g26s88 -> 31g56s65 (= Erwartung im Auftrag), alter Bestand 32g70s23 / 853 Stück, Rendite unverändert 24,35 %, Erlös 192g87s55 ->
+  160g17s32, Tabelle Geschäftsart = Kopf auf den Kupfer, Gold-Abstimmung unverändert (Gold +443257, gebucht 314975, nicht gebucht 128282 – wie vorher;
+  die Lücke ist Gold ausserhalb der Buchungen, sie wird mit (3) aufgeschlüsselt). 7 Tage: 15g27s45 -> 72s30 (alter Bestand 14g55s15 / 346 Stück).
+5. TESTS (Prüfungszahlen mit UI_REAL)
+  s523_alles_tracken (38): Tracking-Start (alter Bestand 2 Sorten/14 Stück, nur einmal); a) eigene Beute 3+1 -> Posten 4, Kosten 0, Art Beute, Summen je Tag/
+    Gebiet; b) fremde Beute nicht; c) Sammeln; d) Quest; e) Händler offen nicht; f) Herstellen nicht doppelt / sonst Hergestellt; g) Verkauf Beute = Art
+    Beute; h)/i) alter Bestand 6 / 4+2 nicht zugeordnet; j) alter Verkauf vor dem Start; k) Erlös 2250, alter Bestand 2000/15 Stück, Gewinn 1250, Beute 400,
+    nicht zugeordnet 200, Rendite (1250−200−400)/1000 = 65 % in Kopf UND Tabelle, Tabelle = Kopf; l) gebuchter Geldfluss mit altem Bestand 3250;
+    m) Gold aus dem Spiel; n) Details-Fenster: Zeilen da, alle passen in die Breite. Neue Buchhaltung: kein alter Bestand.
+    12 Sprachen PASS; Gegenprobe 0.65.576 FAIL.
+  s523b (echte Daten, 4): siehe Punkt 4.
+  Angepasst: s54_de_window – Geschäftsarten ohne Geschäfte (Beute/Gesammelt/Quests/Nicht zugeordnet) sind ausgeblendet -> 4 Arten + Gesamt (vorher 5 mit
+    leerer "Rohstoffe"-Zeile).
+  63 Szenarien Buchhaltung/Ledger/Activity/Gold/Handel/Herstellen/Details (UI_REAL): 63 PASS (Paare s3/s8 mit gemeinsamem SIM_TMP).
+  FULL geteilt (run_par.sh, PAR=2, allein): 784 bestanden, 0 fehlgeschlagen (2. Lauf, Gesamt 2323 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+6. LEISTUNG: nur Ereignisse (CHAT_MSG_LOOT, UNIT_SPELLCAST_SUCCEEDED), je Meldung 6 Muster + eine Summe; keine Arbeit je Bild.
+7. NOCH NICHT (Teil (3)+(4), nächste Version): Ansicht "Alles" mit Gold-Zerlegung Kupfer genau, Farmen Gold/Std je Gebiet, Lagerwert gefarmter Ware
+  "ohne Einkauf". Hinweis: Ware, die beim Tracking-Start im Briefkasten lag, ist nicht im alten Bestand (Briefkasten nicht im Lager-Abbild) – sie erscheint
+  beim Verkauf als "nicht zugeordnet" (Verdacht, zu messen, ob das im Feld vorkommt).
+md5 Zip: 922c27c41875f01b0959c98fdcb9c1c0
+NÄCHSTE: MARKT-ALLE S2a (Markt-Kennung je Charakter in SV), dann AHS-KLEIN-576, ALLES-TRACKEN (3)+(4), AHS-FARM-SITZUNG.
