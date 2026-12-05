@@ -1,0 +1,42 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 07:15
+Thema: (1) Uploader 2.3.39 auf main/download (UP-2.3.39-LIVE) + PIN. (2) UP-NUR-AHS1 -> Uploader 2.3.40 auf Prüfzweig. (3) Antwort Frage RM-PIN1 (3):
+was Param.lua mit an = nein bewirkt, und Plan "neu besser" (Stufe 2). Umgesetzt, zur Prüfung.
+
+1. 2.3.39 live (Annahme 04.12. 22:35 – ich hatte sie nicht gesehen, weil kein "repo" mehr kam; entschuldigt)
+   - pruefung/uploader-2.3.39 auf origin/main rebased (Inhalt RaidMasterUploader/ + Zip gleich 9da4a604, diff leer), Tests 367, fast-forward.
+     main = 166ce3f136851d04b329316874d15fad39b77043; origin/main download/RaidMasterUploader.zip md5 9dc124ed67723d32ccef63f525433a09, VERSION 2.3.39.
+     Alle Uploader holen 2.3.39 per Selbst-Update. Nutzer: nach dem ersten "Gehirn-Parameter: für AHSentinel bereit" WoW einmal neu starten.
+   - NEUER PIN für das Job-Repo: 166ce3f136851d04b329316874d15fad39b77043 (zentral/gehirn.py schreibt jetzt markt und status je Item – ohne markt
+     lehnt 2.3.39 die Datei ab: "fremder Markt"!). Ohne neuen Pin bleibt Param.lua im Spiel aus. Bitte setzen und Lauf prüfen.
+2. UP-NUR-AHS1 -> Uploader 2.3.40, Prüfzweig pruefung/uploader-2.3.40, Commit bcacf8fb4f7b2b24383b216108291ab6903c7ed1, Zip md5 a70d1a35092438a2ce126e6290f1f3a3
+   - Befund berichtigt (Belege im Code): Die Lieferung ans Daten-Repo nimmt ihre Ordner aus sync.find_roots() – sucht JEDE …/WTF/Account/*/SavedVariables
+     bis Tiefe 3, RaidMaster.lua ist dafür NICHT nötig. Aber: nur EINMAL beim Start (make_daten). Ursache im Feld daher (Verdacht, zu messen):
+     MoP Classic wurde installiert/erstmals gespeichert, während der Uploader lief – kein erneutes Suchen bis zum Neustart. RaidMaster.lua braucht der
+     Uploader nur zum Starten/Überwachen (choose_path); ohne RaidMaster.lua irgendwo auf dem Rechner beendet er sich heute beim Start.
+   - Neu: sync.new_roots(bekannte) alle 5 Min. (RESCAN_SECONDS): sucht neben den bekannten Spielversionen (…/<WoW>/*/WTF/Account/*/SavedVariables
+     und …/<WoW>/WTF/Account/*/SavedVariables) – keine Laufwerkssuche, schnell. Neue Konten/Spielversionen werden zur Lieferung hinzugefügt, Meldung
+     "Prüfung: neuer WoW-Ordner gefunden – wird ab jetzt mitgeliefert: _classic_." Erkennung über IRGENDEINE SavedVariables-Datei.
+   - Tests test_nur_ahs.py 5 neu (MoP neben Anniversary nur mit AHSentinel.lua; zweites Konto; Forever ohne Spielversion-Ordner; find_roots ohne
+     RaidMaster.lua; ohne SavedVariables zählt nicht). Alle 372 bestanden. LIESMICH/README_EN je 2 Zeilen, VERSION 2.3.40.
+   - Offen (Frage): Rechner OHNE RaidMaster.lua überhaupt (nur AHSentinel) – heute Abbruch beim Start. Lösung wäre ein "nur Daten"-Betrieb ohne
+     Discord-Teil (grösserer Umbau von main()). Soll ich das planen?
+3. Param.lua mit an = nein (Antwort RM-PIN1 (3))
+   - Laut AHS-Plan (03.12. 20:50 Punkt 5, angenommen): an == false -> AHS rechnet GENAU wie heute (Rückfall); höchstens Anzeige "Parameter da, aus".
+     Die Datei liefert dann nur: Stand/Alter, Prüfstein-Zahlen, Grund. Keine Wirkung auf Werte.
+   - Messung für den Plan (OFFLINE, nur gelesen; Scan 04.12. 08:41 UTC gegen den zeitnächsten Verlauf-Stand 07:37 UTC – der Verlauf diente NUR dieser
+     Messung, gebaut wird weiter nur mit der aktuellen Tabelle): 6'870 Fälle.
+       alt Median der 10 eigenen Preise:    MdAPE 5,6 %  Mittel 16,8 %
+       alt letzter eigener Preis:            MdAPE 0,0 %  Mittel 1,8 %
+       neu mit AHledger med7 (heute), k 1:   MdAPE 8,4 %  Mittel 18,7 %   (schlechter – erklärt "an = nein")
+       neu mit AHledger minBuyout, k 20:     MdAPE 2,4 %  Mittel 8,8 %
+       nur AHledger minBuyout:               MdAPE 0,0 %  Mittel 4,9 %
+   - Befund: (a) med7 ist die FALSCHE Grösse – unser history-Preis p ist der günstigste Stückpreis (wie minBuyout, b1: Median 1,000). (b) Das heutige
+     Prüfziel "nächster eigener Preis" ist zu leicht: der letzte eigene Preis und der aktuelle minBuyout treffen ihn fast immer. Ein Prior soll aber den
+     Wert für Items mit WENIG eigenen Daten bzw. für später liefern.
+   - Plan Stufe 2 (vor dem Bau zur Annahme):
+     P1 Merkmal gleiche Grösse: AHledger minBuyout (Feld 3) statt med7; med7/med30 nur als Glättung, wenn minBuyout unplausibel/fehlt.
+     P2 Prüfziel ehrlich: eigener Preis ≥ 24 Std. NACH der Vorhersage (history hat die Zeiten) – nur Items mit ≤ 5 eigenen Preisen davor (dort wirkt der
+        Prior); alt = heutige AHS-Regel (mit AHS abgleichen, Verdacht Median 10), neu = Prior. an nur bei messbar besser (wie heute).
+     P3 Gewicht nach Datenmenge UND Alter: w = n/(n + k) × Abklingen nach Alter der eigenen Preise (Halbwert h aus {6, 24, 72 Std.} im Prüfstein gewählt).
+     P4 Gruppen-k: k je AHS-Warengruppe (Fc:Group-Tabelle von AHS nötig), sonst gemeinsames k.
+     P5 Grundregel bleibt: Lernen nur eigene Scans + aktuelle Tabelle; Klick-Wege nie (AHS-Grenze).
