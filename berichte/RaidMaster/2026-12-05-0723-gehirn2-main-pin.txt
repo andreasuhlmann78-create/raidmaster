@@ -1,0 +1,9 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 07:23 (Selbst-Wecker)
+Thema: zentral-gehirn-2 (GEHIRN-SPRUNG1) nach Abnahme 07:15 auf main – NEUER PIN. Umgesetzt, zur Prüfung.
+
+- pruefung/zentral-gehirn-2 auf origin/main rebased (Inhalt RaidMasterUploader/ gleich 93a28092, diff leer), Tests 375 bestanden, fast-forward.
+- main = 6a0b23ea9b1bfb57318bc550f8250f08c0ca6de9. Zip unverändert md5 a70d1a35092438a2ce126e6290f1f3a3 (2.3.40).
+- NEUER PIN für das Job-Repo: 6a0b23ea9b1bfb57318bc550f8250f08c0ca6de9 (zentral/gehirn.py: alle aktuellen Scans laut stand.json, kompaktes Param.lua).
+  Erwartung (Verdacht bis zum Lauf): "Gehirn: Parameter für 3000 Items (~110 KB) …; Prüfstein ~6'900 Fälle …; an = nein"; zweiter Lauf ohne neue
+  Lieferung/Tabelle -> nichts neu (keine Gehirn-Zeile); gleiche Lage -> gleiches Param.lua.
+- Wartet auf AHS-Antworten F1–F3 für Gehirn Stufe 2.

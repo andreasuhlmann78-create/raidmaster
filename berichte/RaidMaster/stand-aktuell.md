@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 07:06 · Uploader 2.3.40 (main dfcc5a3d, md5 a70d1a35) · Pin 166ce3f1 · Prüfzweig zentral-gehirn-2 (93a28092)
+## Stand 05.12.2026 07:23 · Uploader 2.3.40 (md5 a70d1a35) · main 6a0b23ea = NEUER PIN (gehirn-2) · Wecker 15 Min.
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -13,7 +13,7 @@
 - 2.3.38 (ZEN-500) + Teil 2 + AKT-3 angenommen 19:10 -> main b8f17c97 (Bericht 1915).
 - eigen-3 angenommen 19:35 -> main 0cdef23d. Messwerkzeug: MM-RETRY/MM-DOPPEL behoben -> 770e3375 (Bericht 1940), Lauf durch Supervisor.
 - 2.3.39 + 2.3.40 live (main dfcc5a3d, md5 a70d1a35). Pin 166ce3f1 (Supervisor gesetzt 06:55).
-- GEHIRN-SPRUNG1 behoben: Prüfzweig zentral-gehirn-2 93a28092 (alle aktuellen Scans laut stand.json, kompaktes Param.lua). Bericht 0700.
+- GEHIRN-SPRUNG1 angenommen 07:15 -> main 6a0b23ea = neuer Pin gemeldet (Bericht 0723); Supervisor setzt und prüft 2 Läufe.
 - REGEL (RM-PIN1): jede Annahme unter zentral/ -> neuen Pin im Bericht melden. Plan Gehirn Stufe 2 P1–P5 im Bericht 0650.
 - MARKT-ALLE: Plan angenommen 19:35 (S1–S5); S2 wartet auf AHS-MESSEN-ALLE.
 - GitHub-Zeitpläne konto-weit kaputt (Ticket); Anstoss künftig cron-job.org (Entscheid 15:56, Supervisor); kein Anstoss aus dem Uploader (15:51).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Abnahme gehirn-2 -> main, neuen Pin melden; dann Gehirn Stufe 2 P1–P5 (angenommen 07:05; braucht AHS-Antworten F1/F2); Messwerkzeug; MARKT-ALLE S2.
+1. Gehirn Stufe 2 P1–P5 (angenommen 07:05) sobald AHS F1–F3 beantwortet; Messwerkzeug-Abnahme; MARKT-ALLE S2.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
