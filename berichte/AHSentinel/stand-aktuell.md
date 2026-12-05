@@ -1,7 +1,14 @@
-# Stand 05.12.2026 12:43 · Version 0.65.576 veröffentlicht (GEHIRN Stufe B, zur Prüfung); bis 575 abgenommen · DAUERLAUF 24/7
+# Stand 05.12.2026 13:32 · Version 0.65.576 veröffentlicht und ABGENOMMEN (Supervisor 13:45); 577 ALLES-TRACKEN in Arbeit · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- Nichts offen an 576. Nächster Punkt: AHS-ALLES-TRACKEN + Zusatz alter Bestand (BH-HERKUNFT1).
+- 0.65.577 AHS-ALLES-TRACKEN (1)+(2) + Zusatz alter Bestand (Arbeitskopie /tmp/claude-0/ahs577, Version gesetzt). Plan (Books.lua):
+  (1) CHAT_MSG_LOOT mit GlobalStrings-Mustern (LOOT_ITEM_SELF[_MULTIPLE], LOOT_ITEM_PUSHED_SELF[_MULTIPLE], LOOT_ITEM_CREATED_SELF[_MULTIPLE]) -> Put(cost 0)
+      mit bt loot/gather/quest/craft (Kontext: Quest-Fenster <3 s, Sammel-Zauber zuletzt, sonst Beute); nie bei offenem Händler/Post/Handel/AH;
+      TYPE_LABELS + Locales "Beute/Gesammelt/Quest/Hergestellt". OnCraft hat KEINEN Aufrufer (EB4-2 (1) offen).
+  (2) Gold "game" aufschlüsseln: Flow-Kontexte beute/quest/lehrer/flug/haendler + Reparatur (cost) + sonst sichtbar.
+  Zusatz: db.trackSince[ch] + db.oldStock[ch][id] = Bestand ohne Posten beim Tracking-Start; Verkauf: free -> erst oldStock (e.old),
+      Verkäufe vor trackSince mit free = alter Bestand; Summary ohne e.old (Gewinn/Rendite/Gold/Std/Geschäftsart/Kopf), Abstimmung mit; Details-Zeile.
+- 576 Nebenbefunde -> AHS-KLEIN-576 nach ALLES-TRACKEN; MARKT-ALLE S2a (Markt-Kennung je Charakter in SV) vor FARM-SITZUNG.
 
 ## Nächste Schritte (Reihenfolge)
 1. AHS-ALLES-TRACKEN + Zusatz alter Bestand ohne Herkunft (BH-HERKUNFT1).
@@ -13,7 +20,7 @@
 - nichts.
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen. Supervisor 11:40: Plan Stufe B angenommen, Frage Höchstpreis -> (A) min(Gehirn, eigen); RK6-Startwert bleibt reine Anzeige.
+- keine neuen. Supervisor 13:45: 576 ANGENOMMEN; API für andere Addons bleibt eigen (NEIN zur Frage). Supervisor 11:40: Plan Stufe B angenommen, Frage Höchstpreis -> (A) min(Gehirn, eigen); RK6-Startwert bleibt reine Anzeige.
 
 ## Wichtig zu wissen (Stufe B, 0.65.576)
 - Modus je Faden: A:Mode/A:InBrain/A:VMode/A:RunMode/A:RunBrain (nie während Testroutine); A:PCall erbt, A:Job nie.
