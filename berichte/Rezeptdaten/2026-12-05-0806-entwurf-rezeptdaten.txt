@@ -1,0 +1,105 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update», Lauf 05.12.2026 07:21 (MEZ)
+Geplante Version: 0.9.103 (höchste veröffentlichte: 0.9.102 – GitHub-Release v0.9.102,
+announce/professionsentinel__professionsentinel-0.9.102.md; 0.9.103 ist nirgends veröffentlicht, um 08:06 nochmals geprüft)
+Branch: entwurf-2026-12-05 im ProfessionSentinel-Repo, Commit ebf57f6 (aufgebaut auf entwurf-2026-12-04 4f828ed,
+Basis main 90d1d13 = 0.9.102)
+NICHT auf main, kein Release, nichts in announce/ oder download/ (Vorrang-Regel, Entscheid 14.11. 08:55).
+ERSETZT die Entwürfe entwurf-2026-12-04 (4f828ed), entwurf-2026-12-03 (e5a47c5) und entwurf-2026-12-01 (4115bd8), alle 0.9.103.
+Bitte nur EINEN Branch zusammenführen – empfohlen entwurf-2026-12-05 (enthält alles aus 04.12. plus die neuen Forever-Reagenzien).
+ACHTUNG Versionsnummer: Erscheint vor dem Zusammenführen eine 0.9.103 der ProfessionSentinel-Sitzung, muss dieser Entwurf eine
+Nummer höher (nur TOC x4, Core.lua ns.VERSION, CHANGELOG-Überschriften EN/DE).
+
+1. Datenstand dieses Laufs
+- Clients: Forever 1.60.1.71309 (NEU; Entwurf 04.12. und main: 1.60.1.71139), Era 1.15.9.71313 (NEU; vorher 1.15.9.70576),
+  Retail 12.1.7.71319 (Entwurf 04.12.: 12.1.7.71263; main: 12.1.5.70961)
+- QuestieDB: 7bf6f56 vom 05.12.2026 (Entwurf 04.12.: 925c72f vom 03.12.; main: 498734b vom 25.11.)
+- report.md (nur Forever): "No changes since the last run." CHANGES=0. Client-Rezepte Forever 2495.
+  (report.md vergleicht nur neue Rezepte/Quellen – geänderte Reagenzien erfasst es nicht; darum trotz CHANGES=0 ein Entwurf.)
+- Rezepte: Forever 2316, Era 1267 (unverändert), Retail 10173 (main 10172, +1)
+- git diff gegen Entwurf 04.12.: Data_Era.lua und Data_Retail.lua nur Kopfzeilen (Build/QuestieDB/Datum);
+  Data_Forever.lua Kopfzeilen + 4 Rezeptzeilen (Reagenzien, siehe 2.). Sonst inhaltlich gleich wie Entwurf 04.12.
+- Download-Kontrolle: wow_ItemSparse_deDE.csv und _enUS.csv je 176744 Datenzeilen, 0 Zeilen mit falscher Spaltenzahl,
+  höchste ID je 290355. bp= in Data_Retail.lua: 4244 (= main 4244).
+
+2. Inhalt
+NEU in diesem Lauf – WoW Forever, Reagenzien (Client 1.60.1.71309):
+- SAF-T-Griffe (Spell 1266893, Ingenieurskunst): 1 Leinenumhang (2570) -> 1 Leinenstoff (2589); + 1×249409 unverändert
+- SAF-T-Kupferbombe (1266906, Ingenieurskunst): 1 Leinenumhang (2570) -> 1 Leinenstoff (2589); übrige Reagenzien unverändert
+- Himmelswallsoufflé (1270633, Kochkunst): 2 Kleines Ei (6889) + 1 Herkömmliches Mehl (10284) -> 1 Kleines Ei + 1 Milde Gewürze (2678)
+- Zangenhappen (1270635, Kochkunst): 1 Kriecherklaue (2675) + 1 Herkömmliches Mehl (10284) -> 1 Kriecherklaue + 1 Milde Gewürze (2678)
+  Ursache belegt: wago.tools wowf SpellReagents (Build 71309) Zeilen ID 38168, 38189, 38268, 38269 enthalten genau diese Reagenzien.
+  Die neuen Reagenzien stehen in ns.Items (2589 Leinenstoff farmbar; 2678 Milde Gewürze Händler 2 Kupfer/Stück).
+  Folge: Materialkosten der beiden Kochrezepte sinken (Mehl 200 -> Gewürze 2 Kupfer Händlerpreis); die Leinenumhang-Angabe war
+  offensichtlich ein Datenfehler im älteren Client und ist jetzt behoben.
+  Stufen, Ergebnis-Items und Quellen dieser vier Rezepte unverändert. Neue Rezepte/Quellen/Händler/Drops/Lehrer Forever und Era: 0.
+Aus den Entwürfen 01.–04.12. (unverändert übernommen):
+- Retail NEUES REZEPT: Forschungstafel der Arkanistin (Arcanist's Research Board, Spell 1317428, Inschriftenkunde,
+  Hausdekoration), erlernbar 65, gelb/grün/grau 85/92/100.
+- Retail geänderte Stufen (3, Hausdekoration): Alchemistenflasche der Arakkoa (1273064) und Alchemistengemisch der Arakkoa
+  (1273070): erlernbar 40 -> 50, 60/67/75 -> 70/72/75; Anima-betriebener Amboss (1315292): erlernbar 65 -> 75, 85/92/100 -> 95/97/100
+- Retail Interface-Nummer 120105 -> 120107 (ProfessionSentinel_Mainline.toc und ProfessionSentinel.toc). Abgeleitet nach dem
+  Schema 12.1.5 -> 120105 – Verdacht, im Retail-Client zu bestätigen. Forever (16001) und Era (11509) unverändert.
+- Forever ns.Items: 8 Händlerwaren Spalte 5 "farmbar" 1 -> 0 (1179 Eiskalte Milch, 1205 Melonensaft, 1645 Mondbeerensaft,
+  3372 Verbleite Phiole, 4400 Schwerer Griff, 4536 Glänzender roter Apfel, 6530 Nachtkriecher, 8766 Trichterwindentau).
+  Ursache (belegt im Entwurf 04.12.): foreverItemFixes.lua "-- only show vendors". Im Stand 7bf6f56 weiterhin so: QuestieDB-Quellen
+  dieser 8 Items nur Händler (z. B. 1179 [164 Händler, 0 Mob-Drops, 0 Objekte]).
+- Forever ns.NPCs[2383] Lindea Rabonne (Köder und Angelzubehör, Vorgebirge von Hillsbrad): Position 50.6/61 -> 50/62.7
+  (foreverNPCFixes.lua).
+Nicht geändert: README.md "## Features (0.9.68)" – steht nicht auf der Vorversion 0.9.102, darum wie in den früheren Entwürfen
+belassen (Entscheid beim Supervisor).
+
+3. Prüfungen
+3a) Lua 5.1 (lupa.luajit21, loadstring, ns.RecipeRows), vor und nach Versionswechsel: Forever 2316, Era 1267, Retail 10173
+    Rezepte, kein Einbruch; 0 Zeilen gelb > grün oder grün > grau (Spalten 8/9/10); ns.Trainers[165] Forever 31, Era 30;
+    ns.Crates Forever 30. OK
+3b) python3 -I tests/run_smoketest.py
+    - Vor dem Versionswechsel (neue Daten, 0.9.102; je Spielversion einzeln, 2 Kerne, ca. 15 Min.): alle Marker (DEV LOCK, SELFTEST,
+      SELFTEST2, GOAL ASK, PLAN, NEW070, AUTOTEST, TODAY, FAVOR) OK, kein ERROR, check_actions OK. Exit-Code dieser Läufe wurde
+      nicht festgehalten (Hintergrund-Shell beendet) – massgeblich ist der Schlusslauf.
+    - Schlusslauf auf dem Branch-Stand (0.9.103, ein Aufruf für alle drei): Exit 0; alle Marker (DEV LOCK, SELFTEST, SELFTEST2, GOAL ASK, PLAN, NEW070, AUTOTEST, TODAY, FAVOR) in forever/era/retail OK, kein ERROR, check_actions OK (Laufzeit ca. 20 Min.).
+    Mock-Testroutine: forever OK 237 · FEHLER 29 · übersprungen 23, era OK 224 · FEHLER 26 · übersprungen 44,
+    retail OK 220 · FEHLER 26 · übersprungen 49 (gleich wie 01.–04.12., bekannte Liste, keine NEUEN FEHLER).
+3c) python3 -I tests/run_offline.py ProfessionSentinel auf dem Branch-Stand (0.9.103): Exit 0. forever 267/298 · 0 Fehler,
+    era 248/298 · 0 Fehler, retail 245/298 · 0 Fehler (gleich wie Entwurf 04.12.); Fehlerfenster des Spiels 0; alle Aktionen im
+    Mock abgefangen, keine echte Aktion.
+
+4. CHANGELOG (im Branch)
+EN:
+## 0.9.103
+- Retail: recipe data updated to client 12.1.7 – new housing recipe "Arcanist's Research Board" (Inscription)
+- Retail: skill levels of three housing recipes corrected (Arakkoan Alchemist's Bottle and Concoction, Anima-Powered Anvil)
+- Retail: interface number 120107 (patch 12.1.7)
+- WoW Forever: eight vendor goods (e.g. Ice Cold Milk, Leaded Vial, Heavy Stock, Nightcrawlers) are no longer counted as farmable – the data source now lists them as vendor-only; they are valued at the vendor price
+- WoW Forever: map position of the bait and tackle vendor Lindea Rabonne (Hillsbrad Foothills) corrected
+- WoW Forever: reagents updated to client 1.60.1.71309 – SAF-T Tabs and SAF-T Copper Bomb now need Linen Cloth (instead of Linen Cloak); Skywall Souffle (1 Small Egg instead of 2) and Pincer Bites now need Mild Spices instead of Simple Flour
+- Data sources (QuestieDB) as of 5 Dec 2026; recipes for Classic Era unchanged
+DE:
+## 0.9.103
+- Retail: Rezeptdaten auf Client 12.1.7 – neues Wohnraum-Rezept „Forschungstafel der Arkanistin“ (Inschriftenkunde)
+- Retail: Fertigkeitsstufen von drei Wohnraum-Rezepten korrigiert (Alchemistenflasche und Alchemistengemisch der Arakkoa, Anima-betriebener Amboss)
+- Retail: Interface-Nummer 120107 (Patch 12.1.7)
+- WoW Forever: acht Händlerwaren (z. B. Eiskalte Milch, Verbleite Phiole, Schwerer Griff, Nachtkriecher) gelten nicht mehr als farmbar – die Datenquelle führt sie jetzt nur beim Händler; sie werden mit dem Händlerpreis bewertet
+- WoW Forever: Kartenposition der Köder- und Angelzubehör-Händlerin Lindea Rabonne (Vorgebirge von Hillsbrad) korrigiert
+- WoW Forever: Reagenzien auf Client 1.60.1.71309 – SAF-T-Griffe und SAF-T-Kupferbombe brauchen jetzt Leinenstoff (statt Leinenumhang); Himmelswallsoufflé (1 Kleines Ei statt 2) und Zangenhappen brauchen Milde Gewürze statt Herkömmlichem Mehl
+- Datenquellen (QuestieDB) vom 05.12.2026; Rezepte für Classic Era unverändert
+
+5. Vorbereiteter Discord-Beitrag
+📦 **ProfessionSentinel 0.9.103** – Rezeptdaten aktualisiert 📚
+
+• **WoW Forever:** Reagenzien nach dem neuesten Client: SAF-T-Griffe und SAF-T-Kupferbombe brauchen Leinenstoff (statt Leinenumhang), Himmelswallsoufflé und Zangenhappen Milde Gewürze statt Mehl – die Kosten stimmen wieder.
+• **WoW Forever:** Acht Händlerwaren (z. B. Eiskalte Milch, Verbleite Phiole, Nachtkriecher) werden jetzt mit dem Händlerpreis bewertet statt als Farmware; Kartenposition der Händlerin Lindea Rabonne (Vorgebirge von Hillsbrad) korrigiert.
+• **Retail:** Daten auf Patch 12.1.7 – neues Wohnraum-Rezept „Forschungstafel der Arkanistin“ (Inschriftenkunde).
+• **Retail:** Fertigkeitsstufen von drei Wohnraum-Rezepten korrigiert (Alchemistenflasche und Alchemistengemisch der Arakkoa, Anima-betriebener Amboss).
+• **Retail:** Interface-Nummer 120107 – das Addon gilt im neuen Patch nicht mehr als veraltet.
+• **Datenquellen** vom 05.12.2026; Rezepte für Classic Era unverändert.
+
+**Installation:** ZIP unten herunterladen, entpacken und den Ordner **ProfessionSentinel** in `Interface/AddOns` ersetzen. Deine Einstellungen bleiben erhalten.
+
+6. Datenstand-Absatz (python3 -I pipeline/datenstand.py ~/ps-work/library.json 0.9.103)
+**📊 Datenstand**
+Stand: Client-Build 1.60.1.71309 · Quellen vom 05.12.2026 · Addon-Version 0.9.103
+**2316 Rezepte**, davon **1059 neu in WoW Forever**:
+Lederverarbeitung 549 · Schmiedekunst 469 · Schneiderei 438 · Ingenieurskunst 253 · Verzauberkunst 234 · Alchimie 185 · Kochkunst 128 · Erste Hilfe 32 · Bergbau 18 · Überlebenskunst 1 · Angeln 3 · Kräuterkunde 3 · Kürschnerei 3
+Quellen: 800 Rezepte vom Händler · 531 als Drop/Weltdrop · 76 aus Quests · 438 vom Lehrer · bei **479** ist die Quelle noch nicht erfasst (meist neue Forever-Rezepte)
