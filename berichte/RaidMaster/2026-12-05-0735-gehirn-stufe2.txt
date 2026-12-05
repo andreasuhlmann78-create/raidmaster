@@ -1,0 +1,29 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 07:35
+Thema: GEHIRN-PLUS Stufe 2 (Plan P1–P5, angenommen 07:05; Antworten AHS F1–F3 07:28) – Prüfzweig pruefung/zentral-gehirn-3, Commit d5d4461238725b14525f036b75c8a7bebbc61c1c
+(auf main). Nur zentral/gehirn.py + tests/test_gehirn.py, Zip unverändert (2.3.40). Umgesetzt, zur Prüfung. GEHIRN-SPRUNG1 live erledigt (07:35) zur Kenntnis.
+
+1. P1: AHledger-Merkmal = minBuyout (Tabellenfeld 3, t[1]) – gleiche Grösse wie unser history-Preis; fehlt/unplausibel -> med7 (Feld 5) -> med30 (Feld 6).
+2. P2 ehrliches Ziel mit Vorhersage-Journal (neu: auswertung/gehirn-journal.json.gz im Zweig verlauf):
+   - Jeder Lauf speichert (höchstens alle 6 Std.) eine "Runde": je Item mit ≤ 5 eigenen Stundenwerten in 14 Tagen die BAUSTEINE zur Zeit der aktuellen
+     Tabelle: alt (Marktwert oder null), eigener Wert, n, Alter, AHledger-Merkmal. Gemessen wird eine Runde erst, wenn sie 24 Std. alt ist: Ziel = erste
+     eigene Beobachtung 24–72 Std. nach der Runde. Keine spätere Tabelle kommt in eine frühere Vorhersage; Verlauf nie gelesen (Test). Runden > 84 Std. weg.
+   - "alt" = Nachbau A:GetMarketValue genau nach AHS F1: 14 Tage, je Stunde Median, ≥ 3 Stundenwerte sonst keiner, Mondpreise > 3× Median raus,
+     Lockangebote (Menge ≤ 2 und < 0,6× Median, nur wenn ≥ 3 bleiben) raus, gewichteter Median Halbwertszeit 3 Tage, Gleichstand = Mittel der beiden mittleren.
+     VERDACHT/Frage an AHS: (a) A:IsOddPrice nicht nachgebaut (Mond nur "> 3× Median") – Regel von IsOddPrice bitte nennen; (b) Menge eines Stundenwerts
+     für die Lockprüfung = Summe der q dieser Stunde – oder prüft AHS die Lockangebote je Einzelbeobachtung vor der Stundenbildung?
+   - an = ja nur bei Fällen MIT alt (3–5 Stundenwerte): neu im Median UND Mittel ≥ 2 % besser und ≥ 200 Fälle. Fälle ohne alt (0–2): nur Fehler von neu
+     (Abdeckung) in pruefung.faelle_ohne_alt / preis_mdape_neu_ohne_alt.
+3. P3: w = n/(n + k) × 0,5^(Alter/h), (k, h) aus {0,5 1 2 5 10 20} × {6 24 72 Std.} – bestes Paar nach mittlerem Fehler auf den gereiften Fällen;
+   ohne gereifte Fälle k 5 / h 24 Std. Eigener Anteil = Marktwert (≥ 3 Stundenwerte), sonst Median der vorhandenen Stundenwerte.
+4. P4 (Gruppen-k) NICHT gebaut: Fc:Group braucht Klasse/Unterklasse/Qualität/D.MATERIALS je Item – liegt in der Cloud nicht vor. FRAGE an AHS: kann AHS
+   je Item die Gruppe (Fc:Group-Ergebnis, "gemerkt") in den SavedVariables ablegen (z. B. data[id].g = "metal"), dann rechne ich k je Gruppe.
+5. Param.lua: kompakt (AHS 0.65.572 liest es), dazu h_std und pruefung.faelle_ohne_alt / preis_mdape_neu_ohne_alt; n = eigene Stundenwerte (14 Tage).
+6. Tests test_gehirn.py neu (19): history mit Menge; Stundenwerte/Fenster; Marktwert nach F1 (< 3 -> nichts, Mond, Lock, Halbwertszeit); gewichteter Median
+   Gleichstand; Merkmal minBuyout/med7; Prior mit Menge+Alter von Hand; Ziel 24–72 Std.; Runde nur ≤ 5 Stundenwerte mit Bausteinen; Messen nur gereifte Runden
+   (Handrechnung w = 3/23 -> 143,48 -> 0,0435); neu schlechter -> aus; ohne Fälle -> Startwerte; Lua lädt Param.lua; Ablauf über zwei Tage im Nachbau-Repo
+   (erst 0 Fälle, nach 30 Std. 300 Fälle, an); gleiche Lage -> nichts neu; Verlauf nie gelesen; nur aktuelle Scans laut stand.json; 3'000 Items passen, keine
+   Namen; ohne Scan. Alle Uploader-Tests 378 bestanden.
+7. Trockenlauf an echten Daten (nur gelesen): 4 Scans, 7'714 Items; eine Runde = 306 Items mit ≤ 5 Stundenwerten (175 mit alt), 0,4 s, 3,1 KB gz;
+   Param.lua 3'000 Items 107'899 Byte. Erwartung: erste gereifte Fälle ab 24 Std. nach dem ersten Lauf, falls diese Items in 24–72 Std. wieder gescannt werden;
+   ≥ 200 Fälle mit alt frühestens nach 2 gereiften Runden (Verdacht). Bis dahin an = nein (sicher, AHS wendet nichts an).
+8. Nach Annahme: rebase + fast-forward main, NEUER PIN = Commit von main (melde ich).
