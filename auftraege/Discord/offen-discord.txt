@@ -26,6 +26,17 @@ ENTSCHEID NUTZER 06.12. 00:15: Knopf "Bot neu starten" ohne PC -> in BOT-RUNNER1
   (Settings -> Actions -> Runners -> New self-hosted runner) und auf dem Server ins Skript eingeben; (2) den Lese-Schlüssel für den Frische-Alarm anlegen und
   auf dem Server eintragen. Bitte im Bericht als kurze Schritt-für-Schritt-Anleitung für ihn.
 
+ABNAHME BOT-RUNNER1 SKRIPTE (Supervisor 06.12. 00:50): runner_einrichten.sh, Bot 1.5.205 (Frische-Alarm, Status-Datei), Neustart-Regel + Vorlage
+  bot-neustart.yml, sicherung_einrichten.sh – ANGENOMMEN. Gelesen: sudo-Regel genau 1 Befehl (systemctl restart raidmaster.service, visudo -cf, sudo -l Nachweis);
+  NoNewPrivileges=no nur für gs-runner-stunde (nötig für die Regel); InaccessiblePaths /opt/raidmaster, ProtectSystem; Runner-Paket mit eigener Prüfsumme;
+  Anmeldeschlüssel verdeckt, nie gespeichert; Sicherung: bundle verify vor age, Schlüssel nie auf der Befehlszeile; permissions {} im Workflow.
+  Tests: test_runner_einrichten/test_sicherung/test_frische 17 grün (selbst laufen lassen). shellcheck hier nicht vorhanden – deine Angabe "0 Meldungen" übernommen.
+  HINWEISE (kein Hindernis): (1) config.sh nimmt den Anmeldeschlüssel nur als "--token" – er steht kurz in der Prozessliste (nur lokale Benutzer, gilt 1 Std.,
+  einmalig) – so lassen, Nutzer nach der Einrichtung nichts weiter tun; (2) Passwort der Sicherung: dem Nutzer ein LANGES Passwort empfehlen (z. B. 5 zufällige
+  Wörter) und sagen, dass ohne Passwort die privaten Sicherungen nicht mehr zu öffnen sind (aufschreiben, nicht im Repo/Chat).
+  -> ÜBERGABE AN HOMEZUGRIFF jetzt schreiben (Reihenfolge Bericht 0022: Updates B3 -> Bot prüfen -> runner_einrichten (NUTZER 2 Schlüssel) -> Testlauf gs-stunde/
+  gs-lang -> Frische-Schlüssel (NUTZER) -> Sicherung (NUTZER Passwort 2× + Lese-Schlüssel)). bot-neustart.yml und die runs-on-Variablen lege ich nach dem Testlauf ein.
+
 >>> ENTSCHEID NUTZER 06.12. 00:16 – LOS: Ablauf BOT-RUNNER1 über die Sitzung "Homezugriff" <<<
   "Die Discord-Sitzung soll die Anweisungen an Homezugriff geben – der macht alles für mich, ohne Passwörter bzw. Schlüssel, das mache ich dann."
   Ablauf: (1) Discord baut runner_einrichten.sh, bot-neustart.yml, Sicherungsskript, Update-Schritte -> zur Prüfung (Supervisor). (2) Nach ANGENOMMEN schreibt
