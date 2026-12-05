@@ -15,8 +15,9 @@ P2 Ehrliches Ziel: eigener Preis 24–72 Std. NACH der Vorhersage (erste eigene 
    Stundenwerten in 14 Tagen zur Vorhersagezeit (dort wirkt der Prior). "alt" = GENAU A:GetMarketValue (AHS F1, AHAnalyzerPro.lua:2389): 14 Tage,
    je Stunde ein Wert (Median der Stunde), mindestens 3 Stundenwerte sonst keiner, Mondpreise (> 3× Median) raus, Lockangebote (Menge ≤ 2 und
    < 0,6× Median, nur wenn ≥ 3 bleiben) raus, gewichteter Median mit Halbwertszeit 3 Tage.
-   Verdacht, mit AHS abzugleichen: (a) A:IsOddPrice ist hier nicht nachgebaut (Mondpreis nur > 3× Median); (b) Menge eines Stundenwerts = Summe der q
-   dieser Stunde.
+   Genau nach AHS-Antwort (a)/(b) 05.12. 07:59 (AHAnalyzerPro.lua 0.65.571): Mondpreis = Schnapszahl (A:IsOddPrice) UND > 3× Median der Stundenwerte
+   OHNE Schnapszahlen; Menge eines Stundenwerts = Menge der Beobachtung mit dem Median-Preis (unbekannt = 99); Lockprüfung gegen den Median der nach dem
+   Mondschritt verbliebenen Stundenwerte.
    an = ja nur, wenn neu auf diesem Ziel bei Items mit 3–5 Stundenwerten (dort gibt es "alt") im Median UND im Mittel ≥ 2 % besser ist und ≥ 200 Fälle.
    Items mit 0–2 Stundenwerten: alt liefert nichts -> nur Fehler von neu als Abdeckung gemeldet.
 P3 Gewicht nach Menge UND Alter: w = n/(n + k) × 0,5^(Alter/h), n = Stundenwerte in 14 Tagen, Alter = Stand − neuester eigener Preis; (k, h) aus
@@ -56,6 +57,7 @@ MARKET_DAYS = 14
 MIN_STUNDEN = 3
 HALBWERT_MARKT = 3 * TAG
 MOND = 3.0
+UNBEKANNT_MENGE = -1                         # history ohne q -> Menge unbekannt (zählt als 99, nie Lockangebot)
 BAIT_QTY = 2
 BAIT_FACTOR = 0.6
 # P2/P3
@@ -83,7 +85,7 @@ _KV = re.compile(rb'\["([a-z]+)"\] = ([^,\n]*)')
 # Eigene Daten
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 def lies_history(data: bytes) -> dict[int, list[tuple[int, int, int]]]:
-    """{id: [(t, p, q), …] aufsteigend} aus AHSentinelDB.data[id].history. Ohne unbestätigte Einträge (u = true/1) und ohne p ≤ 0; q fehlt -> 0."""
+    """{id: [(t, p, q), …] aufsteigend} aus AHSentinelDB.data[id].history. Ohne unbestätigte Einträge (u = true/1) und ohne p ≤ 0; q fehlt -> -1 (unbekannt)."""
     data = data.replace(b"\r\n", b"\n")
     i = data.find(b'["data"] = {')
     if i < 0:
@@ -97,7 +99,7 @@ def lies_history(data: bytes) -> dict[int, list[tuple[int, int, int]]]:
                 continue
             try:
                 t, p = int(kv[b"t"]), int(kv[b"p"])
-                q = int(kv.get(b"q", b"0") or 0)
+                q = int(kv[b"q"]) if kv.get(b"q", b"").strip() not in (b"", b"nil") else UNBEKANNT_MENGE
             except (KeyError, ValueError):
                 continue
             if p > 0:
@@ -122,9 +124,18 @@ def _median(v: list) -> float:
     return float(s[n // 2]) if n % 2 else (s[n // 2 - 1] + s[n // 2]) / 2
 
 
+def ist_schnapszahl(p: float) -> bool:
+    """A:IsOddPrice (AHAnalyzerPro.lua:4057–4061, AHS (a)): ab 1 Gold; Silber+Kupfer-Teil r = p mod 10'000: r ≥ 9'990 oder r = 9'900."""
+    if p < 10000:
+        return False
+    r = int(p) % 10000
+    return r >= 9990 or r == 9900
+
+
 def stundenwerte(rows: list[tuple], jetzt: int) -> list[tuple[int, float, int]]:
     """A:GetMarketValue Schritt 1–2: Fenster 14 Tage bis jetzt, je Stunde EIN Wert (Median der Preise dieser Stunde).
-    Rückgabe [(t der Stunde = neueste Beobachtung darin, Wert, Summe q)] aufsteigend."""
+    Rückgabe [(t der Stunde = neueste Beobachtung darin, Wert, Menge)] aufsteigend. Menge = die der Beobachtung mit dem Median-Preis (HQ[k], AHS (b));
+    bei gerader Zahl (Median = Mittel zweier) die der unteren der beiden mittleren (Verdacht, mit AHS abzugleichen); unbekannt (-1) -> 99."""
     von = jetzt - MARKET_DAYS * TAG
     stunden: dict[int, list] = {}
     for t, p, q in rows:
@@ -133,7 +144,10 @@ def stundenwerte(rows: list[tuple], jetzt: int) -> list[tuple[int, float, int]]:
     out = []
     for h in sorted(stunden):
         rs = stunden[h]
-        out.append((max(r[0] for r in rs), _median([r[1] for r in rs]), sum(r[2] for r in rs)))
+        nach_preis = sorted(rs, key=lambda r: (r[1], r[0]))
+        mitte = nach_preis[(len(nach_preis) - 1) // 2]
+        menge = mitte[2] if mitte[2] >= 0 else 99
+        out.append((max(r[0] for r in rs), _median([r[1] for r in rs]), menge))
     return out
 
 
@@ -156,11 +170,13 @@ def marktwert(rows: list[tuple], jetzt: int) -> float | None:
     sw = stundenwerte(rows, jetzt)
     if len(sw) < MIN_STUNDEN:
         return None
-    med = _median([v for _t, v, _q in sw])
-    ohne_mond = [x for x in sw if x[1] <= MOND * med]
+    plain = [v for _t, v, _q in sw if not ist_schnapszahl(v)]                 # MvPlain: Median ohne Schnapszahlen
+    med = _median(plain) if plain else _median([v for _t, v, _q in sw])
+    ohne_mond = [x for x in sw if not (ist_schnapszahl(x[1]) and x[1] > MOND * med)]
     if ohne_mond:
         sw = ohne_mond
-    ohne_lock = [x for x in sw if not (x[2] <= BAIT_QTY and x[1] < BAIT_FACTOR * med)]
+    all_med = _median([v for _t, v, _q in sw])                                # Lockprüfung gegen die verbliebenen Stundenwerte
+    ohne_lock = [x for x in sw if not (x[2] <= BAIT_QTY and x[1] < BAIT_FACTOR * all_med)]
     if len(ohne_lock) >= 3:
         sw = ohne_lock
     neuester = max(t for t, _v, _q in sw)

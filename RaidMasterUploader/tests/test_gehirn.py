@@ -57,7 +57,9 @@ class Bausteine(unittest.TestCase):
     def test_stundenwerte_median_je_stunde_und_fenster(self):
         t = T0 - T0 % H
         rows = [(t - 15 * D, 999, 1), (t + 10, 100, 1), (t + 20, 300, 2), (t + 30, 200, 3), (t + H + 5, 50, 4)]
-        self.assertEqual(gehirn.stundenwerte(rows, t + 2 * H), [(t + 30, 200.0, 6), (t + H + 5, 50.0, 4)])   # 15 Tage alt fällt weg
+        # Menge = die der Beobachtung mit dem Median-Preis (200 -> q 3), nicht die Summe (AHS (b)); 15 Tage alt fällt weg
+        self.assertEqual(gehirn.stundenwerte(rows, t + 2 * H), [(t + 30, 200.0, 3), (t + H + 5, 50.0, 4)])
+        self.assertEqual(gehirn.stundenwerte([(t, 100, -1)], t), [(t, 100.0, 99)])                      # unbekannte Menge -> 99
 
     def test_marktwert_nach_ahs_f1(self):
         t = T0 - T0 % H
@@ -65,12 +67,28 @@ class Bausteine(unittest.TestCase):
         # gleiche Zeit-Gewichte (alle in der neuesten Stunde nahe): 3 Werte 100/110/120 -> gewichteter Median 110
         rows = [(t + k * H, p, 5) for k, p in enumerate((100, 110, 120))]
         self.assertEqual(gehirn.marktwert(rows, t + 3 * H), 110)
-        # Mondpreis 1000 (> 3 × Median 110) fällt weg; Lockangebot 50 (q 1 ≤ 2, < 0,6 × Median) fällt weg, da ≥ 3 bleiben
-        rows2 = rows + [(t + 3 * H, 1000, 5), (t + 4 * H, 50, 1)]
+        # Mondpreis 19'999 (Schnapszahl, > 3 × Median ohne Schnapszahlen 110) fällt weg; Lockangebot 50 (q 1 ≤ 2, < 0,6 × 110) fällt weg, ≥ 3 bleiben
+        rows2 = rows + [(t + 3 * H, 19999, 5), (t + 4 * H, 50, 1)]
         self.assertEqual(gehirn.marktwert(rows2, t + 5 * H), 110)
+        # > 3 × Median OHNE Schnapszahl bleibt drin (AHS (a)): Gewichte 0,5^(Alter/3 Tage): 100 (3 Std.) 0,9715, 110 0,9809, 120 0,9904, 1000 1,0
+        # -> Summe 3,9429, Hälfte 1,9714; kumuliert 100: 0,9715, 110: 1,9525, 120: 2,9429 > Hälfte -> 120 (ohne 1000 wäre es 110)
+        rows3 = rows + [(t + 3 * H, 1000, 5)]
+        self.assertEqual(gehirn.marktwert(rows3, t + 3 * H), 120)
         # Halbwertszeit 3 Tage: alter Wert 100 (6 Tage alt, Gewicht 0,25), neue 200/200 (Gewicht 1) -> 200
-        rows3 = [(t - 6 * D, 100, 5), (t - H, 200, 5), (t, 200, 5)]
-        self.assertEqual(gehirn.marktwert(rows3, t), 200)
+        rows4 = [(t - 6 * D, 100, 5), (t - H, 200, 5), (t, 200, 5)]
+        self.assertEqual(gehirn.marktwert(rows4, t), 200)
+
+    def test_schnapszahl(self):
+        for p, odd in ((9999, False), (19999, True), (19990, True), (19989, False), (19900, True), (29901, False), (10000, False)):
+            self.assertEqual(gehirn.ist_schnapszahl(p), odd, p)
+
+    def test_lock_unbekannte_menge_nie(self):
+        t = T0 - T0 % H
+        rows = [(t + k * H, p, 5) for k, p in enumerate((100, 110, 120))] + [(t + 3 * H, 50, -1)]
+        # Menge unbekannt -> 99 -> kein Lockangebot -> 50 bleibt. Gewichte: 50 1,0; 100 0,97153; 110 0,98093; 120 0,99042 -> Hälfte 1,97144;
+        # kumuliert 50: 1,0; 100: 1,97153 > Hälfte -> 100 (als Lockangebot entfernt wäre es 110)
+        self.assertEqual(gehirn.marktwert(rows, t + 3 * H), 100)
+        self.assertEqual(gehirn.marktwert(rows[:3] + [(t + 3 * H, 50, 1)], t + 3 * H), 110)       # Menge 1 -> Lockangebot raus
 
     def test_gewichteter_median_haelfte_genau(self):
         self.assertEqual(gehirn.gewichteter_median([(100, 1), (200, 1)]), 150)              # Gleichstand -> Mittel der beiden mittleren
