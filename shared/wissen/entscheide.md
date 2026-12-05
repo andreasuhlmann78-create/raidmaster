@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 17:57 Neuer Knopf "Verkauft" (Liste der verkauften Auktionen + Gold unterwegs/trifft ein) statt "Unterbietung prüfen"; Ton bei jedem Verkauf, aber KEIN Kassen-/Münzton.
 - 17:54 Meine Auktionen: "Aktualisieren" und "Unterbietung prüfen" zu EINEM Knopf "Aktualisieren" zusammenlegen.
 - 18:00 Freigabe SN: Seller.lua nur für Abbruch-Anzeige (MA-ABBRUCH1 b), Buy.lua nur für stabile Einkauf-Reihenfolge (EK-FLACKERN1 B).
 - 17:50 Sniper-Budget bleibt genau wie es ist (neu gesetztes Ziel beginnt bei 0, Entscheid S7 21.11. gilt weiter) – "ich will selber entscheiden, was ich tue". Keine Änderung an Sniper.lua/UI_Sniper.lua für SN-ZAEHLER1.

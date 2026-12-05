@@ -1,3 +1,15 @@
+>>> AUFTRAG AHS-MA-VERKAUFT1 (Nutzer 05.12. 17:57: "anstelle des alten Knopfes ein neuer für die verkauften Dinge mit Liste und wie viel Gold das eintrifft"):
+  In Verkaufen › Meine Auktionen an die Stelle von "Unterbietung prüfen" ein Knopf "Verkauft" (ersetzt bzw. vereint den Schalter "Verkaufte: aus"): Liste der
+  verkauften Auktionen, die noch NICHT als Gold im Briefkasten abgeholt sind: Item, Menge, Preis/Stück, Erlös brutto, Gebühr 5 %, NETTO (eintreffend), verkauft um,
+  "trifft ein ca. <Zeit>" (aus der gemessenen Verzögerung verkauft -> Rechnung, B1 Median heute 79 Min.; ehrlich "ca."/"ungewiss" wenn zu wenig Fälle), dazu
+  Summe "Gold unterwegs: x". Bereits abgeholte verschwinden (bzw. Häkchen). Zahlen = Buchhaltung (BH-AUS unterwegs), Kupfer genau; Test: Summe = Σ Netto, Gegenprobe.
+  Kein Eingriff in Verkaufsentscheide; liegt die Anzeige in Seller.lua: nur Anzeige (Freigabe 18:00 "Anzeige in Meine Auktionen" deckt das).
+>>> AUFTRAG AHS-SOUND1 (Nutzer 05.12. 17:57: "wenn man etwas verkauft, sollte man einen Sound hören … einfach keine Geldkasse, das machen andere schon"):
+  Beim Verkauf einer eigenen Auktion (Verkaufsmeldung/Rechnung, ein Ereignis je Verkauf) ein kurzer Ton aus den eingebauten Spiel-Tönen (PlaySound SOUNDKIT, kein
+  Kassen-/Münzton, keine eigene Sounddatei nötig). Mehrere Verkäufe innerhalb von ~3 s = EIN Ton (nicht spammen). Optionen: an/aus (Standard an), Auswahl aus 3–4
+  Tönen mit "Anhören", Kanal (Effekte/Master). Nicht im Kampf? (Vorschlag: auch im Kampf, aber leise Kanal-Wahl). Alle Flavors: Ton-IDs je Client prüfen (fehlt einer
+  -> Ersatz, nie Fehler). Test: ein Verkauf -> 1 Ton; 5 Verkäufe in 2 s -> 1 Ton; aus -> kein Ton; Gegenprobe. 12 Locales.
+
 >>> AUFTRAG AHS-MA-AKTUALISIEREN1 (Nutzer 05.12. 17:54: "Aktualisieren bringt im Moment eigentlich nichts … aber Unterbietung prüfen schon … bitte zusammennehmen und
   Aktualisieren nennen"; Supervisor einverstanden): In Verkaufen › Meine Auktionen EIN Knopf "Aktualisieren" = eigene Auktionen neu vom Server laden UND danach die
   Angebote aller angebotenen Items prüfen (bisher "Unterbietung prüfen"). Knopf "Unterbietung prüfen" entfällt. Tooltip beschreibt beides kurz. Fortschritt sichtbar
