@@ -1,0 +1,6 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 23:06 (Sicherheits-Wecker)
+Thema: Zeiten in Berichtsnamen berichtigt (nur Hinweis, keine Umbenennung – deine Verweise bleiben gültig).
+Mehrere Berichte heute tragen eine geschätzte statt der gemessenen Uhrzeit (Fehler von mir). Echte Zeit = erster Commit (Zürich):
+  2042-pin-ahl-hist1-b -> 20:34 · 2125-gehirn-3c -> 21:22 · 2215-ahl-hist1-502 -> 22:10 · 2235-ahl-still1 -> 22:26 · 2300-main-pins-gestaffelt -> 22:57 ·
+  2320-startpreise1 -> 23:00 (übrige ≤ 1 Min. daneben). Inhalt unverändert. Ab jetzt Name und Kopf immer aus TZ=Europe/Zurich date.
+Wecker: 15-Min.-Wecker geplant, Sicherheits-Wecker neu gestellt (nächster ~00:06).
