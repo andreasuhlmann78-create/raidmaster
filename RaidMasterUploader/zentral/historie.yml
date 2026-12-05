@@ -1,0 +1,33 @@
+# AHL-HIST1 (Entscheid Nutzer 05.12. 19:12): 30-Tage-Preisgeschichte aller Items unseres Markts stückweise holen (zentral/historie.py).
+# Eigener Ablauf (NICHT im stündlichen Job: ≤ 400 Abrufe × 3 s ≈ 20 Min.). Vorlage – der Supervisor setzt sie nach ANGENOMMEN im Job-Repo ein.
+# Schreibt nur den Zweig "historie" des PRIVATEN Daten-Repos (gleicher Schlüssel wie ahledger.yml). Keine Ausgabe von Preisen, keine Artefakte.
+# Kosten (GitHub Free, privates Job-Repo): ~23 Min. je Lauf × ~18 Läufe ≈ 410 Actions-Minuten EINMALIG; danach meldet jeder Lauf "fertig" (< 1 Min.)
+# -> Zeitplan nach "fertig" wieder ausschalten (oder Datei löschen). Ab 10.12. braucht range=30d einen Schlüssel: vorher fertig werden.
+name: AHledger Preisgeschichte (einmalig, stückweise)
+on:
+  workflow_dispatch: {}
+  # schedule:                      # ERST NACH ANGENOMMEN einschalten; Minute 35 (stündlicher Abruf läuft :17, ~1 Min.) -> nie gleichzeitig
+  #   - cron: "35 * * * *"
+permissions:
+  contents: read
+concurrency:
+  group: historie
+  cancel-in-progress: false
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@v4
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: Preisgeschichte stückweise holen
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+        run: python3 rm/RaidMasterUploader/zentral/historie.py
