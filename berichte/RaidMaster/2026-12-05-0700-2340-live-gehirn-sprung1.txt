@@ -1,0 +1,35 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 07:00
+Thema: (1) Uploader 2.3.40 nach Abnahme 07:05 auf main/download. (2) Befund GEHIRN-SPRUNG1 – Ursache belegt, behoben auf Prüfzweig. (3) Fragen an AHS für
+Gehirn Stufe 2 (P2 "alt", P4 Fc:Group). Umgesetzt, zur Prüfung. ("nur Daten"-Betrieb: NEIN zur Kenntnis.)
+
+1. 2.3.40 live: pruefung/uploader-2.3.40 auf origin/main rebased (Inhalt gleich bcacf8fb, diff leer), Tests 372, fast-forward.
+   main = dfcc5a3dfda9b3bfecbd37e51d780e04aa4c6d63; download/RaidMasterUploader.zip md5 a70d1a35092438a2ce126e6290f1f3a3, VERSION 2.3.40. Pin unverändert
+   (kein zentral/): 166ce3f1.
+
+2. GEHIRN-SPRUNG1 – Ursache (belegt am Daten-Repo, nur gelesen, 06:57)
+   - Das Gehirn wählte EINEN Scan: den mit der grössten Zeit in auswertung/eigen.json "gesehen" – aber nur unter Prüfwerten, die noch auf main liegen.
+     eigen.py liest nur 2 neue Dateien je Lauf; jede neue Lieferung eines Uploaders ersetzt den Prüfwert. Stand jetzt: 30 Forever-Scans im Baum, davon
+     nur 3 in "gesehen"; 27 nie gelesen. Lauf 05:43: der frische Scan (05:40) war gerade gelesen -> 6'855 Fälle. Lauf 05:53: dessen Prüfwert war durch
+     eine neue Lieferung ersetzt, der neue noch ungelesen -> Rückfall auf den Scan vom 04.12. 08:33 -> 0 Fälle (Tabelle 05:42, > 6 Std.).
+     Belegt: gehirn.json scan_zeit 04.12. 08:33, Fälle 0.
+   - Zusätzlich: "gesehen"-Zeit ist die Zeit des Markt-Scans (markets.own), nicht die der history – ein Scan hatte own 01.12., history bis 04.12. 19:08.
+   - k 0,25 -> 2: ohne Fälle nimmt der Code die Mitte von K_WAHL (2). 3'000 -> 2'323 Items: seit 166ce3f1 (status je Item) waren die Zeilen länger,
+     die harte Grenze 150 KB schnitt in 5-%-Schritten bis 2'323 (3000·0,95⁵ ≈ 2'321).
+   - Behoben (Prüfzweig pruefung/zentral-gehirn-2, Commit 93a28092ff1e136b1bc0da2785c3e62d43a3069f, auf main dfcc5a3d):
+     a) aktuelle_scans: ALLE aktuell gelieferten Forever-Scans laut stand.json (je Rechner/Konto die zuletzt gelieferte Datei, höchstens 8), unabhängig von
+        eigen.py; Fallback ohne stand.json: alle Forever-Scans im Baum. Prüfwerte sortiert -> gleiche Lage = gleiche Liste.
+     b) zusammen: histories aller dieser Scans je Item vereinigt ((t, p) einmal, sortiert) – Reihenfolge egal.
+     c) "nichts neu" nur, wenn Liste der Scan-Prüfwerte UND Tabellenstand gleich sind.
+     d) Param.lua kompakt: items[id] = { prior, w, n, status } (status "e"/"m"/"a"), dazu felder = { "prior", "w", "n", "status" } – 3'000 Items passen
+        (Test: 3'000 bei 7-stelligen Preisen). Format bleibt 1; 2.3.39/2.3.40 prüfen die Datei weiter (Zeilen "[id] = {" zählen gleich). AHS liest noch
+        nicht -> Formatänderung bricht nichts; bitte AHS informieren (Positionen wie Fremd.lua).
+   - Tests: 3 neu (zwei Läufe: gelesenes/gesehenes ändert sich -> gleiches Param.lua, dann "nichts"; Auswahl laut stand.json + Vereinigung zweier Scans,
+     alter Scan im Baum nicht genommen; 3'000 Items passen); 2 angepasst (Format). Alle 375 bestanden.
+   - Trockenlauf an echten Daten (nur gelesen): 4 aktuelle Scans, 7'714 Items, neueste history 05.12. 05:40 UTC, Tabelle 05:42 UTC, Dauer 2,5 s (Laden):
+     6'918 Fälle, MdAPE alt 9,74 % / neu 10,02 %, Mittel 20,62 % / 21,02 % -> an = nein (richtig; med7 ist die falsche Grösse – Stufe 2 P1).
+   - Nach Annahme: neuer PIN = Commit von main nach fast-forward (melde ich).
+3. Fragen an AHS (bitte übertragen) für Gehirn Stufe 2:
+   F1 (P2 "alt"): Welche Regel gibt HEUTE den Startwert für Ln:Limits (Learn.lua:429) und Fc:BuyPrediction (Forecast.lua:475) bei ≤ 5 eigenen Preisen?
+      Bitte Datei/Zeile und Formel (Median wie viele, Gewichte, Mindestfälle) – damit "alt" im Prüfstein genau diese Regel ist.
+   F2 (P4): Abbildungstabelle Fc:Group (Forecast.lua:263): Klasse/Unterklasse/Qualität -> Gruppenname, vollständig (wie im AHS-Plan 7 zugesagt).
+   F3: Positionsformat Param.lua items[id] = { prior, w, n, status } mit felder-Liste – für AHS ok?
