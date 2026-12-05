@@ -338,6 +338,12 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
             von.append(f"Modell 3 {wann} UTC")
         else:
             log("Gehirn: Modell-3-Werte ungültig – ohne Modell 3.")
+    pg = (m3.get("prognose") or {}).get("gruppen") or {}                  # GEHIRN-PROGNOSE1: nur gemessene Gruppen, die "bleibt gleich" schlagen
+    ok_pg = {g: z for g, z in pg.items() if isinstance(z, dict) and z.get("liefern") is True
+             and all(isinstance(z.get(k), (int, float)) for k in ("s24", "s24_null", "n24")) and z["s24"] > z["s24_null"]}
+    if ok_pg:
+        par["prognose"] = ok_pg
+        von.append(f"Prognose {len(ok_pg)} Gruppe(n)")
     if not von:
         return dict(B3_START), "Startwerte (Training: " + str(d.get("grund") or "nicht übernommen")[:120] + ")"
     return par, " + ".join(von)
@@ -541,7 +547,52 @@ def entscheid(p: dict, vorher_gemessen_aus: bool = False) -> tuple[bool, str, st
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 # Datei fürs Spiel
 # ---------------------------------------------------------------------------------------------------------------------------------------------
-def param_lua(stand: int, items: dict, an: bool, grund: str, p: dict, modus: str = "nutzer") -> str:
+PROGNOSE_MAX = 1000                 # GEHIRN-PROGNOSE1: höchstens so viele Items (Umsatz-Reihenfolge wie items); bei Platznot wird zuerst DIES gekürzt
+
+
+def prognose_je_item(table: dict, unpl: set, m24: dict, par: dict, reihenfolge: list) -> dict:
+    """{id: (r24, r48, absatz_h)} – Richtung des AHledger-Teils (Modell 3 bzw. Startwerte, wie gemessen) gegen minBuyout jetzt, nur Gruppen, die
+    geliefert werden; absatz_h = AHledger-Tagesabsatz ÷ 24 (Stück je Std., ungeprüft weitergereicht)."""
+    import hist_train
+    pg = par.get("prognose") or {}
+    if not pg:
+        return {}
+    w = tuple(par.get("w") or (par.get("a", B3_MB), 1 - par.get("a", B3_MB), 0.0))
+    out = {}
+    for iid in reihenfolge:
+        t = table.get(iid)
+        if not t or not t[1] or t[1] <= 0 or iid in unpl or not m24.get(iid):
+            continue
+        g = hist_train.gruppe(t[1], t[2])
+        if g not in pg:
+            continue
+        wg = tuple((par.get("gruppen") or {}).get(g) or w)
+        r = hist_train.richtung(hist_train.vorhersage3(t[1], m24[iid], (par.get("m7") or {}).get(iid), wg), t[1])
+        out[iid] = (r, r, None if t[7] is None else round(t[7] / 10 / 24, 2))
+        if len(out) >= PROGNOSE_MAX:
+            break
+    return out
+
+
+def kuerzen(bauen, items: dict, prog: dict, wichtig: list, grenze: int | None = None) -> str:
+    """Grenze hart (MAX_BYTES): GEHIRN-PROGNOSE1 – bei Platznot ZUERST die Prognose kürzen (unwichtigste zuerst), erst danach items (wie bisher).
+    Ändert items/prog an Ort und Stelle und gibt den fertigen Text zurück."""
+    grenze = MAX_BYTES if grenze is None else grenze
+    pos = {iid: k for k, iid in enumerate(wichtig)}
+    text = bauen(items, prog)
+    while len(text.encode("utf-8")) > grenze and prog:
+        for iid in sorted(prog, key=lambda i: pos.get(i, len(pos)))[-max(1, len(prog) // 10):]:
+            prog.pop(iid)
+        text = bauen(items, prog)
+    while len(text.encode("utf-8")) > grenze and items:
+        for iid in list(items)[-max(1, len(items) // 20):]:
+            items.pop(iid)
+        text = bauen(items, prog)
+    return text
+
+
+def param_lua(stand: int, items: dict, an: bool, grund: str, p: dict, modus: str = "nutzer", prognose: dict | None = None,
+              prognose_sicher: dict | None = None) -> str:
     def num(x):
         return "nil" if x is None else (str(int(round(x))) if isinstance(x, (int, float)) and float(x).is_integer() else f"{x:.4g}")
     zeilen = ["-- Erzeugt von RaidMasterUploader/zentral/gehirn.py (GEHIRN-PLUS Stufe 2 + GEHIRN-BESSER1 3b). Nicht von Hand ändern.",
@@ -560,7 +611,20 @@ def param_lua(stand: int, items: dict, an: bool, grund: str, p: dict, modus: str
         pr, w, n = items[iid]
         status = "e" if w >= 1 else ("a" if n == 0 else "m")
         zeilen.append(f'\t\t[{iid}] = {{ {int(round(pr))}, {w:.2f}, {n}, "{status}" }},')
-    zeilen += ["\t},", "}", ""]
+    zeilen.append("\t},")
+    if prognose:                                                             # GEHIRN-PROGNOSE1: ZUSÄTZLICH – alte Clients lesen es nicht
+        zeilen += ['\tprognose_felder = { "r24", "r48", "absatz_h" },',
+                   "\t-- r = 1 steigt / 0 gleich / -1 fällt (Schwelle 5 % gegen minBuyout jetzt); absatz_h = Stück je Std. (AHledger-Schätzung ÷ 24)",
+                   "\tprognose_sicher = {"]
+        for g, z in sorted((prognose_sicher or {}).items()):
+            zeilen.append(f'\t\t["{g}"] = {{ s24 = {z["s24"]}, s24_null = {z["s24_null"]}, s48 = {num(z.get("s48"))}, s48_null = {num(z.get("s48_null"))}, '
+                          f'n = {int(z["n24"])} }},')
+        zeilen += ["\t},", "\tprognose = {"]
+        for iid in sorted(prognose):
+            r24, r48, ab = prognose[iid]
+            zeilen.append(f"\t\t[{iid}] = {{ {r24}, {r48}, {num(ab)} }},")
+        zeilen.append("\t},")
+    zeilen += ["}", ""]
     return "\n".join(zeilen)
 
 
@@ -642,13 +706,11 @@ class Gehirn:
                 items[iid] = (pr, w, n)
             if len(items) >= MAX_ITEMS:
                 break
-        text = param_lua(stand, items, an, grund, p, modus)
-        while len(text.encode("utf-8")) > MAX_BYTES and items:                 # Grenze hart: unwichtigste zuerst weg
-            for iid in list(items)[-max(1, len(items) // 20):]:
-                items.pop(iid)
-            text = param_lua(stand, items, an, grund, p, modus)
+        prog = prognose_je_item(table, unpl, m24, b3, wichtig)
+        pg_sicher = {g: z for g, z in (b3.get("prognose") or {}).items()}
+        text = kuerzen(lambda it, pr: param_lua(stand, it, an, grund, p, modus, pr, pg_sicher), items, prog, wichtig)
         aufk = sum(1 for i, t in table.items() if aufkauf(t, v24.get(i), unpl, i))
-        meta = {"format": 1, "stufe": 4, "stufe_3b": p.get("stufe_3b"), "stufe_3c": p.get("stufe_3c"), "median24_items": len(m24),
+        meta = {"format": 1, "stufe": 4, "prognose_items": len(prog), "prognose_gruppen": sorted(pg_sicher), "stufe_3b": p.get("stufe_3b"), "stufe_3c": p.get("stufe_3c"), "median24_items": len(m24),
                 "vor24_items": len(v24), "aufkauf_jetzt": aufk,
                 "b3_werte": b3_kurz(b3), "b3_herkunft": b3_von, "scan_shas": scan_shas, "scans": len(scan_shas),
                 "history_neueste": max((r[-1][0] for r in hist.values()), default=0), "tabelle_stand": stand, "gerechnet": int(self.clock()),
