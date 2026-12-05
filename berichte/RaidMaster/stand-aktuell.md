@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 07:15 · Uploader 2.3.39 (main 166ce3f1, md5 9dc124ed) · Prüfzweig 2.3.40 · PIN 166ce3f1 gemeldet
+## Stand 05.12.2026 06:50 · Uploader 2.3.39 (main 166ce3f1, md5 9dc124ed) · Prüfzweig 2.3.40 · PIN 166ce3f1 gemeldet
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -13,7 +13,7 @@
 - 2.3.38 (ZEN-500) + Teil 2 + AKT-3 angenommen 19:10 -> main b8f17c97 (Bericht 1915).
 - eigen-3 angenommen 19:35 -> main 0cdef23d. Messwerkzeug: MM-RETRY/MM-DOPPEL behoben -> 770e3375 (Bericht 1940), Lauf durch Supervisor.
 - 2.3.39 (Param.lua ins Spiel) live: main 166ce3f1 = neuer PIN fürs Job-Repo (Supervisor setzt). 2.3.40 (UP-NUR-AHS1) Prüfzweig, md5 a70d1a35.
-- REGEL (RM-PIN1): jede Annahme unter zentral/ -> neuen Pin im Bericht melden. Plan Gehirn Stufe 2 P1–P5 im Bericht 0715.
+- REGEL (RM-PIN1): jede Annahme unter zentral/ -> neuen Pin im Bericht melden. Plan Gehirn Stufe 2 P1–P5 im Bericht 0650.
 - MARKT-ALLE: Plan angenommen 19:35 (S1–S5); S2 wartet auf AHS-MESSEN-ALLE.
 - GitHub-Zeitpläne konto-weit kaputt (Ticket); Anstoss künftig cron-job.org (Entscheid 15:56, Supervisor); kein Anstoss aus dem Uploader (15:51).
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
@@ -28,7 +28,6 @@
 
 ## Offen beim Nutzer
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
-- Ingametest 3.0.54 (Testmodus): "In Instanzen" – draussen keine Leiste, im Dungeon da; kommt ZONE_CHANGED_NEW_AREA beim Betreten?
 - Addons-Testversionen-an.bat auf den eigenen PCs ausführen.
 
 ## Entscheide des Nutzers seit letztem Stand
