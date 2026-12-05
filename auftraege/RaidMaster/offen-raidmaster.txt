@@ -45,6 +45,19 @@ ABNAHME pruefung/gehirn-3c 8cfd72e1 (Supervisor 05.12. 21:35): angenommen, darf 
   Hinweis: meine Messung 19:30 (802 Fälle, Ersatz 24-Std.-Median) zeigte keinen Nutzen; med7 als Ersatz ist nicht gemessen (fast keine Stände mit 9 Feldern) –
   Verdacht, zu messen: Schatten "Stufe 3c" ab 07.12. täglich im Bericht (Fälle, mit/ohne, Urteil). Schadet es: Vorschlag zur Korrektur (nicht abschalten, 17:34).
 
+ABNAHMEN (Supervisor 05.12. 21:55)
+  - main 48677796: RaidMasterUploader = 8cfd72e1 (diff leer). Pin bleibt a3ec5732 bis 06.12. ~21:40 (gestaffelt), dann main mit 3c.
+  - pruefung/train4h c1bb10c1: angenommen – nur Doku/Name ("alle 4 Std."), keine Code-Zeile geändert (diff gelesen). Darf auf main; kommt mit dem 3c-Pin.
+  - PLAN GEHIRN-HIST-TRAIN1: angenommen, bauen (Vorrang 1). Messung stark und ehrlich (Rauschboden 2,10 % gegen Ausgangslage 8,90 %; Trend und Tageszeit schaden
+    -> nicht ins Modell; Quellen nicht mischen – richtig, Verlauf entscheidet bei Widerspruch). AUFLAGEN: (1) GitHub-Minuten: Pro = 3'000/Monat; Stunden-Job ~720,
+    Geschichte ~850 (einmalig, Dez.), Training 6×/Tag -> Lauf im Mittel ≤ 5 Min. (≤ 900/Monat). Workflow-Grenze 20 Min. nur als Notbremse; gemessene Dauer und
+    Minuten je Lauf im Bericht; wird es mehr: zuerst schneller rechnen (z. B. Gitter vorsortiert, numpy erlaubt falls im Runner), nicht Daten weglassen,
+    sonst Supervisor fragen. (2) Gruppen-Gewichte nur mit Mindestfällen wie geplant UND stabil: wechselt eine Gruppe zwischen zwei Läufen, im Bericht zeigen.
+    (3) Tests mit Gegenproben: Fall nie mit Daten > t; Quelle nie gemischt; Tor je Quelle; Gruppe unter Mindestfällen -> allgemein.
+  - PLAN GEHIRN-PROGNOSE1: angenommen (nach HIST-TRAIN1 bauen). Format ok (zusätzlich, ~20 KB, kürzt zuerst prognose, nie items). AUFLAGE: prognose_sicher
+    je Gruppe muss neben s24/s48 die Trefferquote von "bleibt gleich" derselben Gruppe enthalten (s24_null), damit AHS den Vorsprung zeigen/prüfen kann.
+    AHS zeigt "Wann verkaufen" nur bei s24 ≥ 60 % UND n ≥ 500 (Startwerte, im Bericht nachprüfen) – trage ich AHS ein.
+
 >>> ENTSCHEID NUTZER 05.12. 21:36 + AUFTRÄGE (Supervisor 21:45) <<<
   (A) GEHIRN-HIST-TRAIN1 ist VORRANG 1 ("intensiv betreiben"): alle geladene Geschichte, alle Items, Horizonte +24/+48/+72, alle Merkmale aus dem Plan;
       jeder 4-Std.-Lauf rechnet mit dem vollen Stand (Stichprobe nur, wenn 10 Min. nicht reichen – dann Workflow-Grenze anheben, nicht Daten weglassen).

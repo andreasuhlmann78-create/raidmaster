@@ -30,6 +30,10 @@ ABNAHME 0.65.581 (Supervisor 05.12. 21:25) – MA-ABBRUCH1, MA-AKTUALISIEREN1, S
   PFLICHT Vorhersage -> Ergebnis -> Korrektur (markt-strategie.md Abschnitt 1): beim Einstellen vorhergesagte Dauer und Preisrichtung aufzeichnen, bei
       Verkauf/Ablauf das Ergebnis zuordnen, Trefferquote je Warengruppe messen und im Diag/Bericht zeigen; systematische Fehler korrigieren.
   Keine SN-Datei ändern ohne Freigabe (Seller.lua nur lesen; braucht es Seller.lua, zuerst fragen). Tests mit Gegenprobe; Messung mit echten Daten.
+  NACHTRAG Supervisor 21:55 (Plan GEHIRN-PROGNOSE1 angenommen): Param.lua bekommt prognose_felder {"r24","r48","absatz_h"}, prognose[id] = {r24, r48, absatz_h}
+    (r = 1 steigt / 0 gleich / −1 fällt, Schwelle 5 %) und prognose_sicher["<Preisband>|<Dichte>"] = {s24, s48, s24_null, n}. Gemessen (691 Items): wo das Modell
+    eine Richtung sagt, trifft es +24 Std. 60,9 % (gleich bleiben allein 31,7 %). Hinweis nur bei s24 ≥ 60 % UND n ≥ 500, Wortlaut "voraussichtlich"/
+    "wahrscheinlich", nie Zahlen-Versprechen. Fehlt prognose (alte Param): nichts zeigen.
 
 >>> ENTSCHEID NUTZER 05.12. 19:33 (Bild Rote Magiestofftasche, 0.65.579): "Marktwert Gehirn darf natürlich nicht stehen." -> Im Item-Tooltip (und überall in der Anzeige)
   heisst die Zeile nur "Marktwert" – KEIN "Gehirn", kein "(x % eigene Preise)". Die Quelle (Gehirn/eigen/AHledger, Anteil w) nur noch im Protokoll bzw. Entwicklermodus.
