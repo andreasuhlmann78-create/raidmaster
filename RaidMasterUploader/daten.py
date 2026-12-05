@@ -482,7 +482,7 @@ class GitHubAPI:
         return self._req("GET", f"/repos/{self.repo}") or {}
 
     def head(self, branch: str) -> str | None:
-        ref = self._req("GET", f"/repos/{self.repo}/git/ref/heads/{branch}", ok404=True)
+        ref = self._req_5xx("GET", f"/repos/{self.repo}/git/ref/heads/{branch}", ok404=True)   # AHL-HIST1-502b: lesen bei 5xx wiederholen
         return ((ref or {}).get("object") or {}).get("sha")
 
     def init_empty(self, branch: str):
@@ -492,16 +492,16 @@ class GitHubAPI:
                    "content": base64.b64encode(LIESMICH.encode("utf-8")).decode("ascii")})
 
     def tree(self, commit_sha: str) -> list[dict]:
-        commit = self._req("GET", f"/repos/{self.repo}/git/commits/{commit_sha}") or {}
+        commit = self._req_5xx("GET", f"/repos/{self.repo}/git/commits/{commit_sha}") or {}   # AHL-HIST1-502b
         tsha = (commit.get("tree") or {}).get("sha")
         if not tsha:
             return []
         self.tree_of[commit_sha] = str(tsha)
-        tree = self._req("GET", f"/repos/{self.repo}/git/trees/{tsha}?recursive=1") or {}
+        tree = self._req_5xx("GET", f"/repos/{self.repo}/git/trees/{tsha}?recursive=1") or {}
         return [e for e in tree.get("tree") or [] if e.get("type") == "blob"]
 
     def blob_text(self, sha: str) -> bytes:
-        res = self._req("GET", f"/repos/{self.repo}/git/blobs/{sha}") or {}
+        res = self._req_5xx("GET", f"/repos/{self.repo}/git/blobs/{sha}") or {}   # AHL-HIST1-502b (Befund 05.12. 23:50: Lauf 9 brach hier ab)
         try:
             return base64.b64decode(res.get("content") or "")
         except ValueError:
@@ -532,9 +532,10 @@ class GitHubAPI:
             return str((self._req_5xx("POST", f"/repos/{self.repo}/git/trees", body) or {}).get("sha") or "")
         return str((self._req("POST", f"/repos/{self.repo}/git/trees", body) or {}).get("sha") or "")
 
-    def _req_5xx(self, method: str, path: str, body: dict):
+    def _req_5xx(self, method: str, path: str, body: dict | None = None, ok404: bool = False):
         """ZEN-500 (2.3.38): Stand anlegen / Zweig setzen bei 500/502/503/504 bis zu 2× mit Pause wiederholen (wie UP-502-BAUM);
-        seit 2.3.43 (AHL-HIST1-502) auch Datei anlegen (blob) und Baum nur mit den Änderungen.
+        seit 2.3.43 (AHL-HIST1-502) auch Datei anlegen (blob) und Baum nur mit den Änderungen; seit 2.3.44 (AHL-HIST1-502b) alle LESENDEN
+        Aufrufe (Zweig-Kopf, Stand, Baum, Datei lesen) – lesen ist immer ohne Schaden wiederholbar.
         Beides ist ohne Schaden wiederholbar: ein doppelt angelegter Stand bleibt unbenutzt liegen, "Zweig setzen" mit force ist idempotent."""
         pausen = (0,) + tuple(self.RETRY_5XX)
         for k, pause in enumerate(pausen):
@@ -542,7 +543,7 @@ class GitHubAPI:
                 self.sleep(pause)
                 self.wiederholt += 1
             try:
-                return self._req(method, path, body)
+                return self._req(method, path, body, ok404=ok404)
             except GitHubError as e:
                 if e.code not in self.CODES_5XX or k == len(pausen) - 1:
                     raise
