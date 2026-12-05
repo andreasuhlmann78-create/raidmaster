@@ -1,0 +1,9 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 09:42 (Selbst-Wecker)
+Thema: GEHIRN-AN1 (zentral-gehirn-6) nach Abnahme 09:35 auf main – NEUER PIN. Umgesetzt, zur Prüfung.
+
+- pruefung/zentral-gehirn-6 auf origin/main rebased (Inhalt RaidMasterUploader/ gleich 8f906984, diff leer), Tests 383 bestanden, fast-forward.
+- main = 15af821bf8bf13cfe7b110872440a8ff62bb59ff. Zip unverändert md5 a70d1a35 (2.3.40).
+- NEUER PIN für das Job-Repo: 15af821bf8bf13cfe7b110872440a8ff62bb59ff.
+  Erwartung erster Lauf (an_regel fehlt im alten gehirn.json -> wird neu gerechnet): "Gehirn: Schalter EIN (Entscheid Nutzer 05.12. (Prüfstein: 0 gereifte
+  Fälle mit alt, < 200))"; Param.lua an = true, modus = "nutzer". Uploader 2.3.40: "Gehirn-Parameter: für AHSentinel bereit (…, eingeschaltet)" (höchstens
+  1 Std. später); AHS 0.65.572 wendet die Parameter ab dann an.

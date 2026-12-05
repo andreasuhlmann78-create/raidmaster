@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 09:12 · Uploader 2.3.40 · main 135b561a (Pin) · Prüfzweig zentral-gehirn-6 (GEHIRN-AN1) · Wecker 15 Min.
+## Stand 05.12.2026 09:42 · Uploader 2.3.40 · main 15af821b = NEUER PIN (Gehirn AN) · Wecker 15 Min.
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Abnahme gehirn-6 (AN1) -> main + Pin; P4 wenn AHS Gruppe je Item liefert; gereifte Fälle ab 06.12. prüfen; Messwerkzeug; MARKT-ALLE S2.
+1. GEHIRN-AN1 live (Pin gemeldet 0942); P4 wenn AHS Gruppe je Item liefert; gereifte Fälle ab 06.12. prüfen; Messwerkzeug; MARKT-ALLE S2.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
