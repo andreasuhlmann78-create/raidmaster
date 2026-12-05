@@ -1,9 +1,10 @@
-# Stand 05.12.2026 10:29 · Version 0.65.574 veröffentlicht (R7 Rendite-Rang, zur Prüfung); bis 572 abgenommen · DAUERLAUF 24/7
+# Stand 05.12.2026 11:10 · Version 0.65.575 veröffentlicht (Marktrichtung-Startwert, zur Prüfung); bis 573 abgenommen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- 0.65.575 Marktrichtung-Startwert aus AHledger (Entscheid 09:35) gebaut (/tmp/claude-0/ahs575, s520 im Scratchpad) – testen, FULL.
-- Offene Frage Bericht 573: GEHIRN Stufe B (Lohnt-bis/Heute tun mit Gehirn) – Entscheid ausstehend.
-- Antworten an RaidMaster F1–F3, (a)–(c), HQ[k] im Repo.
+- 0.65.576 GEHIRN Stufe B (Entscheid Supervisor 10:40): Gehirn auch für Lohnt-bis/Heute tun/RealValue; Sniper/Buy/Wächter-Kauf fest "eigen".
+  Plan: Modus je Coroutine (Aufgaben laufen in eigenen Coroutinen; Lua 5.1: kein pcall um Pause), Modus in allen Wert-Caches (Kern lohntCache,
+  D.matCache, buyoutCache, liqCache?, Forecast evalCache, MV.cache/valueCache), SN-Module (Sniper/Watcher/Buy/Seller) laufen erzwungen "eigen"
+  (B.cache in Buy.lua!). Pflicht-Test mit echten Daten (T.boot sv = /tmp/claude-0/pc0612/AHSentinel.lua, nie ins Repo): Sniper-Grenzen gleich 573.
 
 ## Nächste Schritte (Reihenfolge, Vorrang Supervisor 05:35/06:35)
 1. 571 veröffentlichen (FULL grün) -> 572 HEUTE-SUMME1 (s516, 12 Sprachen, FULL) -> 573 R7 (Patch auf 572 übertragen, Feld angebotHint beachten).

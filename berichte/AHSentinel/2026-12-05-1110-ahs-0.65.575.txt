@@ -1,0 +1,28 @@
+AHSentinel 0.65.575 – MARKTRICHTUNG-STARTWERT aus AHledger (Entscheid Supervisor 05.12. 09:35 auf Vorschlag Bericht 0.65.572) – umgesetzt, zur Prüfung
+Zeit 11:10 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.574 (R7) aufgebaut.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (Waves.lua, UI_MarketView.lua, Locales, CHANGELOG; SN-Dateien unverändert)
+  - W:EstimateBands: Hintergrund-Aufgabe "ma4est" (Portionen, A:Pause), höchstens einmal je Stunde (EST_TTL 3600 s), vorher letzter Stand.
+    Je Item der Marktdaten F:Trend (nur unser Markt, AHledger ≤ 24 Std.) -> d730 = Ø7/Ø30 − 1; Band über W:ItemBand (benötigte Stufe, sonst
+    Entzauber-Material wie G1). Je Band ab MA4_MIN_ITEMS = 20 Items: Median d730 -> ≤ −5 % fällt, ≥ +5 % steigt, sonst ruhig (dieselben Schwellen
+    MA4_FALL/MA4_RISE; "Spitze" braucht Tageswerte -> nie geschätzt).
+  - W:LageTiles hängt den Startwert NUR an Bänder, die aus eigenen Daten noch nicht belegt sind; belegt -> eigene Richtung wie bisher.
+  - Kopfzeile: "Stufen 1-25: ≈Preise fallen · 26-45: ≈Preise stabil · 46-60: noch zu wenig Daten"; die Erklärung "≈ = Startwert aus AHledger (Ø7
+    gegen Ø30), geschätzt – bis 5 Tage eigene Preise da sind." steht im Tooltip der Kopfzeile. Beim Bau gemessen: mit der Klammer "(≈ AHledger,
+    geschätzt)" in der Zeile 549–599 px in 521 px (7 von 12 Sprachen zu breit) -> Klammer in den Tooltip; jetzt höchstens 470 px (esES).
+    Ganz ohne Startwert und ohne belegtes Band bleibt der Satz "noch zu wenig Daten (x von 5 Tagen)".
+  - Nur Anzeige: W:ItemTrend (RK6 HoldFactor, Kaufmengen) liest weiter nur belegte eigene Bänder – ein geschätzter Startwert sperrt oder kürzt keinen Kauf.
+    Falls der Startwert auch RK6 steuern soll: bitte ausdrücklich entscheiden (Gold-Sicherheit).
+  - Hinweis: Band-Mitgliedschaft des Startwerts = W:ItemBand (mit Materialien), die eigene Rechnung (ComputeLevelBands) nimmt nur Items mit Stufe –
+    der Startwert sieht also mehr Items als die spätere eigene Messung (Materialien zählen mit). Bewusst so: mehr Abdeckung beim Start.
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s520_marktrichtung_start (13): a) Band 1 25 Items −10 % -> fällt (Median, n 25); Band 2 +2 % -> ruhig; Band 3 nur 5 Items -> kein Startwert;
+    b) Kopfzeile mit "≈Preise fallen", Band ohne Startwert "noch zu wenig Daten"; c) belegtes Band: eigene Richtung,
+    kein Startwert; d) W:ItemTrend (RK6) ohne Startwert; e) innerhalb einer Stunde keine neue Rechnung; f) Breite der Kopfzeile mit Startwert in allen 3 Bändern (UI_REAL)
+    und Erklärung im Tooltip. 12 Sprachen PASS (317–470 px in 521 px); Gegenprobe 0.65.574 FAIL (5).
+  20 Szenarien Lage/Wellen/MA4/Band/Markt-Reiter/RK6 (deDE): 20 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 780 bestanden, 0 fehlgeschlagen (Gesamt 2104 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: d726527f1c0cfcee0b278190fc1f2183
+NÄCHSTE: 0.65.576 GEHIRN Stufe B (Entscheid 10:40, Lohnt-bis/Heute tun/RealValue mit Gehirn, Sniper/Buy/Wächter-Kauf fest eigen), dann AHS-ALLES-TRACKEN + Zusatz alter Bestand (BH-HERKUNFT1), dann AHS-FARM-SITZUNG A/B/C; RaidMaster (c) Gruppe in SV messen; Hilfe-Fusszeile esES/ruRU.
