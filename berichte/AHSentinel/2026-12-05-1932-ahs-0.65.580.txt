@@ -1,0 +1,64 @@
+AHSentinel 0.65.580 – AHS-TT-SCHOEN1 KORREKTUR 2 (Zeilenbreite/Optik des Item-Tooltips, Inhalt bleibt) – umgesetzt, zur Prüfung
+Zeit 19:32 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.579 aufgebaut. SN-Dateien unverändert.
+Projekt-Sitzung AHSentinel
+
+1. MESSUNG VORHER (s526m mit Spieldaten PC 03.12., 300 Items, AHledger-Datensatz wie im Bild 16:56, UI_REAL; Breite in px des Nachbaus, Schrift 12)
+  Breiteste AHS-Zeilen 0.65.578/579 (Kurzansicht): "Marktwert (gemischt: eigener Scan vor 4 Tagen + AHledger)" 484 px deDE / 549 itIT, "Günstigstes Angebot (Scan
+  vor 9 Min.)  85s  (2 Stück – kein Marktwert)" 464 deDE / 549 frFR, "548 Stück · ~12/Tag (geschätzt) · Stand vor 1 Min." 344; Shift-Ansicht bis 858–910 px
+  (Absatz-Zeile, Materialzeilen "AH … · Markt … = …"). Material-Tabelle (Spalten mit Platzhaltern) ~400–450 px.
+2. ÄNDERUNG (nur Tooltip.lua; nur Form, Inhalt Zeichen für Zeichen gleich)
+  Neue Stufe beim Einfügen der fertigen Zeilen (TT:ReplayFit, im Zwischenspeicher je Eintrag einmal gerechnet): Grenze = max(FIT_W 360 px, Breite des Blizzard-
+  Teils des Tooltips, breiteste Tabellen-/Symbolzeile). Breiter -> umbrechen, gemessen mit der Schrift des Tooltips (FontString GameTooltipText, alle Sprachen):
+   - Beschriftung mit Klammer am Ende ("Günstigstes Angebot (Scan vor 9 Min.)", zhCN/zhTW auch （…）) -> Klammer als Zeile darunter, gleiche Farbe, eingerückt;
+   - Zusatz rechts nach dem Betrag ("85s  (2 Stück – kein Marktwert)") -> Zeile darunter in seiner Farbe;
+   - Beschriftung "Wort  Zusatz" (zwei Leerzeichen, z. B. "Entzauberungswert  lohnt mehr als Verkauf") -> Zusatz darunter;
+   - Zeilen mit " · " -> an den Punkten umbrochen (so viele Teile je Zeile wie passen, Folgezeilen eingerückt, Farbe je Zeile);
+   - sonst lange Textzeile -> Umbruch durch den Tooltip (wrap).
+  FIT_W: zuerst 300 px – der erste FULL-Lauf zeigte 6 Szenarien (s1, s14, s59, s492, s519, s522), in denen damit schon normale Zeilen (~310–345 px, z. B.
+  "Günstigstes Angebot (Scan vor 9 Min.)  1g32s97c") in zwei Zeilen gingen: der Tooltip wird höher, kaum schmaler (Nutzer: auch "sehr hoch"). Mit 360 px brechen
+  nur die wirklich langen Zeilen (gemischter Marktwert, Zusatz "(2 Stück – kein Marktwert)", Absatz-/Material-Zeilen der Shift-Ansicht); die 6 Szenarien
+  unverändert grün (Form der kurzen Zeilen wie 579). Wert im Spiel zu prüfen (Verdacht, zu messen: Schriftbreite im Client ≈ Nachbau).
+  Nie umbrochen: Material-Tabelle (Spalten-Platzhalter, Item-Symbole) – sie bestimmt dann die Breite (schmaler umbrechen brächte nur Zeilen). Farben (Grün/Rot)
+  unverändert, Gewinnzeile (gross) unverändert, keine Zeile weg, nichts hinter Shift. Testroutine (ohne Zwischenspeicher) unverändert.
+3. MESSUNG NACHHER (s526m, 300 Items je Sprache, 0.65.579 gegen 0.65.580 mit identischen Daten)
+  deDE kurz : 579 Median 344 P90 442 Max 488 -> 580 Median 344 P90 442 Max 448
+  deDE Shift: 579 Median 559 P90 708 Max 858 -> 580 Median 344 P90 442 Max 448
+  enUS kurz : 579 Median 306 P90 454 Max 461 -> 580 Median 306 P90 454 Max 461
+  enUS Shift: 579 Median 533 P90 722 Max 754 -> 580 Median 312 P90 454 Max 461
+  enGB kurz : 579 Median 306 P90 454 Max 461 -> 580 Median 306 P90 454 Max 461
+  enGB Shift: 579 Median 533 P90 722 Max 754 -> 580 Median 312 P90 454 Max 461
+  frFR kurz : 579 Median 332 P90 448 Max 553 -> 580 Median 332 P90 448 Max 455
+  frFR Shift: 579 Median 540 P90 754 Max 800 -> 580 Median 344 P90 448 Max 455
+  esES kurz : 579 Median 319 P90 416 Max 527 -> 580 Median 318 P90 416 Max 422
+  esES Shift: 579 Median 631 P90 838 Max 910 -> 580 Median 344 P90 416 Max 430
+  esMX kurz : 579 Median 319 P90 416 Max 527 -> 580 Median 318 P90 416 Max 422
+  esMX Shift: 579 Median 631 P90 838 Max 910 -> 580 Median 344 P90 416 Max 430
+  itIT kurz : 579 Median 326 P90 436 Max 553 -> 580 Median 326 P90 436 Max 442
+  itIT Shift: 579 Median 572 P90 858 Max 858 -> 580 Median 345 P90 436 Max 449
+  ptBR kurz : 579 Median 306 P90 442 Max 534 -> 580 Median 306 P90 442 Max 448
+  ptBR Shift: 579 Median 514 P90 806 Max 806 -> 580 Median 358 P90 442 Max 448
+  ruRU kurz : 579 Median 306 P90 428 Max 508 -> 580 Median 306 P90 428 Max 435
+  ruRU Shift: 579 Median 585 P90 708 Max 845 -> 580 Median 352 P90 428 Max 436
+  koKR kurz : 579 Median 247 P90 421 Max 428 -> 580 Median 247 P90 421 Max 428
+  koKR Shift: 579 Median 431 P90 648 Max 680 -> 580 Median 349 P90 421 Max 432
+  zhCN kurz : 579 Median 247 P90 415 Max 416 -> 580 Median 247 P90 415 Max 416
+  zhCN Shift: 579 Median 432 P90 667 Max 699 -> 580 Median 337 P90 415 Max 425
+  zhTW kurz : 579 Median 247 P90 415 Max 416 -> 580 Median 247 P90 415 Max 416
+  zhTW Shift: 579 Median 432 P90 667 Max 699 -> 580 Median 337 P90 415 Max 425
+  (Kurzansicht: Max fällt auf die Tabellenbreite, Median gleich, weil 360 px nur die langen Zeilen bricht; Shift-Ansicht: Median 514–631 -> 312–358 px.)
+  Inhalt: je Item alle Zeichen der AHS-Zeilen (ohne Leerraum/"·") sortiert verglichen – abweichend: 0 von 300 Items in jeder Sprache und Ansicht (24 Läufe).
+4. NICHT GEÄNDERT / FRAGEN
+  - AHledger-Zeilen bleiben (KORREKTUR 2 "INHALT BLEIBT … AHledger-Zeilen bleiben"); damit bleibt auch die Doppelung bei geladenem AHledger-Addon (frühere SOLL-Punkt
+    b ist durch KORREKTUR 2 ersetzt) – falls doch weg: bitte bestätigen.
+  - AHS-Block im Vergleichs-Tooltip "Ausgerüstet" bleibt (Inhalt bleibt); er wird durch die Breitenregel schmaler. Überlappung mit Taschen/Einkauf-Liste: Platz
+    des Vergleichs-Tooltips wählt das Spiel (Blizzard), AHS verschiebt ihn nicht. Seitenfenster "Rechnung je Entzauberung" seit 0.65.579 nur Entwicklermodus.
+  - Zwei Zeilen "Marktwert" (Gehirn / "Marktwert (letztes Angebot vor x)") – Bezeichnung nach AHS-TT-LABEL1 (Ausnahme bestätigt Supervisor), nicht geändert.
+5. TESTS (UI_REAL)
+  s527_tt_zeilenbreite (23): 3 Items (Entzauber-Item mit Tabelle, Ware mit "2 Stück – kein Marktwert", Material) × Kurz/Shift: Inhalt Zeichen für Zeichen gleich wie
+    ohne Anpassung, breiteste Zeile ≤ Grenze; Einzelprüfung FitLines (Klammer, Zusatz rechts, ·-Umbruch, zwei Leerzeichen, passt -> unverändert).
+    12 Sprachen PASS; Gegenprobe 0.65.579 FAIL (z. B. deDE Ware 468 > 360, Shift 514 > 404).
+  FULL geteilt (run_par.sh, PAR=2, allein): 790 bestanden, 0 fehlgeschlagen (2. Lauf, Gesamt 2250 s; 1. Lauf mit FIT_W 300: 6 Fehler, siehe Punkt 2). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  Geändert gegenüber 0.65.579: nur Tooltip.lua, Version, CHANGELOG. SN-Dateien gleich (cmp).
+  addon_check: OK (kein FEHLER)
+md5 Zip: f299fa2577a7b3ce753905db4299d211
+NÄCHSTE: 0.65.581 MA-ABBRUCH1 (Seller.lua nur Abbruch-Anzeige, Freigabe 18:00), SCAN-LEER1, EK-FLACKERN1 (A+B ohne Buy.lua – nur UI_Buy/UI_Main), dann S2d.

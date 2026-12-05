@@ -1,6 +1,9 @@
-# Stand 05.12.2026 18:09 · Version 0.65.579 veröffentlicht (DE-MATPREIS1 + Rechnung nur im Hintergrund); 0.65.580 TT-SCHOEN1 Zeilenbreite in Arbeit · DAUERLAUF 24/7
+# Stand 05.12.2026 19:32 · Version 0.65.580 veröffentlicht (TT-SCHOEN1 Zeilenbreite, FIT_W 360); 0.65.581/582 gebaut, Tests offen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
+- 0.65.582 gebaut in /tmp/claude-0/ahs582 (= 581 + VERKAUFT1 Books BK:Underway + UI_Auctions "Verkauft (n)"-Liste, SOUND1 Comfort A.SaleSound + Option
+  "Ton bei Verkauf", Locales, CHANGELOG); Tests scratchpad s532.lua (s532/s533). Bericht: B1 ti = Ankunft aus daysLeft (Ledger.lua:160), nicht "gesehen".
+- Danach S2d: Maerkte.lua (maerkte_format == 2) lesen, Fremd.lua bleibt Format 1 (Supervisor 19:10).
 - 0.65.580 AHS-TT-SCHOEN1 Korrektur 2 (Arbeitskopie /tmp/claude-0/ahs580): Tooltip.lua TT:FitLines/ReplayFit/BlizzW/TextW – lange AHS-Zeilen umbrechen
   (Klammer/Zusatz rechts/zwei Leerzeichen -> Zeile darunter, "·" an den Punkten), Grenze max(FIT_W 300, Blizzard-Teil, Material-Tabelle). Nur im
   Zwischenspeicher-Weg (Replay), Testroutine (ohne Cache) unverändert. Tests s527 (Inhalt Wort für Wort gleich, Breite ≤ Grenze), Messung s526m mit
