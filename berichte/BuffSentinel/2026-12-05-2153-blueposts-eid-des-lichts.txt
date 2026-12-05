@@ -1,0 +1,10 @@
+BuffSentinel – Hinweis aus Blueposts 05.12. 21:58 ("Eid des Lichts" 1 Std. statt 5 Min.) – geprüft, keine Änderung nötig
+
+Beleg aus dem Code (0.9.104):
+- BuffSentinel führt KEINE festen Buff-Dauern. Klassendaten (Data/*.lua) enthalten keine Dauer-Felder; "Eid des Lichts" / Oath of Light kommt
+  dort gar nicht vor (kein Eintrag).
+- Anzeige ausserhalb des Kampfs: Dauer und Ablauf direkt aus der echten Aura des Clients (Display.lua, a.duration / a.expirationTime).
+- Buff-Zähler im Kampf (Timer.lua, BS-TIMER1): Dauer wird ausserhalb des Kampfs aus der echten Aura gemessen und je Zauber-ID gespeichert
+  ("nie aus einer Tabelle; fehlt die Dauer: kein Zähler"). Ändert der Client eine Dauer, übernimmt BuffSentinel sie beim nächsten Messen.
+Folge: die Client-Änderung wirkt in BuffSentinel automatisch. Soll "Eid des Lichts" als überwachter Paladin-Buff aufgenommen werden, wäre das
+ein eigener Auftrag (Zauber-ID aus dem Client 71309 messen).
