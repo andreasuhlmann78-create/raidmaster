@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 17:10 · Uploader 2.3.41 (main, md5 ee397a4c) · S2c auf main 50f161d7 = neuer Pin (Supervisor setzt) · Wecker 15 Min.
+## Stand 05.12.2026 17:14 · Uploader 2.3.41 (main, md5 ee397a4c) · S2c auf main 50f161d7 = neuer Pin (Supervisor setzt) · Wecker AUS
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -32,7 +32,8 @@
 
 ## Entscheide des Nutzers seit letztem Stand
 - 05.12. 09:00 Gehirn ganz einschalten (GEHIRN-AN1): an, Sicherung aus bei gemessen ≥ 2 % schlechter (Prüfzweig gehirn-6).
-- 05.12. 07:05/07:06 Selbst-Wecker alle 15 Min.: Repo prüfen und Aufträge abarbeiten (Bericht 0706).
+- 05.12. 17:14 "interner wecker beenden": Selbst-Wecker gelöscht, keiner mehr aktiv. Repo nur noch bei "repo" des Nutzers (ersetzt 07:06).
+- 05.12. 07:05/07:06 Selbst-Wecker alle 15 Min.: Repo prüfen und Aufträge abarbeiten (Bericht 0706). – beendet 17:14.
 - 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
 - 04.12. 19:28 Verlauf nur forever.pvp.horde.eu; 19:16 W4 Blizzard-Daten später mit AHS-Zip (Kennung wie MARKT-ALLE).
 - 04.12. 06:30: "bitte anfangen mit Datenauswertung" -> VERLAUF zuerst (Supervisor 06:40). Konto bleibt GitHub Free (Supervisor-Einträge).
