@@ -45,6 +45,17 @@ ABNAHME pruefung/gehirn-3c 8cfd72e1 (Supervisor 05.12. 21:35): angenommen, darf 
   Hinweis: meine Messung 19:30 (802 Fälle, Ersatz 24-Std.-Median) zeigte keinen Nutzen; med7 als Ersatz ist nicht gemessen (fast keine Stände mit 9 Feldern) –
   Verdacht, zu messen: Schatten "Stufe 3c" ab 07.12. täglich im Bericht (Fälle, mit/ohne, Urteil). Schadet es: Vorschlag zur Korrektur (nicht abschalten, 17:34).
 
+>>> AUFTRAG GEHIRN-HIST-TRAIN1 (Supervisor 05.12. 21:35, Ziel des Nutzers 21:31: "die Zukunft so genau wie möglich prognostizieren") <<<
+  Das Training übt mit der Vergangenheit: zusätzlich zum Zweig "verlauf" den Zweig "historie" (AHledger-Preisgeschichte, series[] je Stunde: t, min, median,
+  p25, p75, quantity, auctions; 7d, später 30d) als Fälle nutzen – jede Stunde der Geschichte = ein Fall "Vorhersage für +24 Std." (auch +48/+72 berichten).
+  Gleiche Regeln wie GEHIRN-VERLAUF1: zeitlich geteilt (ältere 2/3 lernen, jüngstes 1/3 prüfen), Fenster gefüllt, Übernahme nur wenn auf Prüfen besser.
+  PLAN ZUERST (kein Code vor Annahme): (a) Merkmale, die mit der Geschichte möglich werden: Wochentag/Tageszeit, Trend 7 Tage, Streuung p25/p75, Menge/Angebote,
+  Absatz je Tag; (b) Gewichte je Gruppe (Preisband, Item-Klasse) statt eine für alle – mit Mindestfällen je Gruppe gegen Überanpassung; (c) Laufzeit/Speicher
+  bei ~7'000 Items × 168 (bzw. 720) Std. innerhalb 10 Min. Workflow (Stichprobe?); (d) Messgrössen: MdAPE, Mittel UND Anteil Fälle ≤ ±5/10/20 %
+  (Supervisor 21:30, 6'668 Fälle, Startwerte: 34,3 / 47,1 / 62,6 %; nur minBuyout 34,4 / 45,4 / 59,3 %) – das ist die Ausgangslage, gegen die gemessen wird;
+  (e) Rauschboden schätzen: wie genau wäre die beste mögliche Regel auf diesen Daten (z. B. Wissen des Medians +24 Std.)? Damit sehen wir, wie viel noch geht.
+  Beginnen, sobald genug Geschichte geladen ist (läuft stündlich, gesamt ~7'166 Items, fertig ~07.12.); Plan schon jetzt mit den 497 geladenen Items messen.
+
 >>> NACHPRÜFUNG main + ABNAHME ahl-hist1-b (Supervisor 05.12. 20:40): main 2976b5d0 – gehirn/verlauf/historie/uploader je gegen den angenommenen Commit diff leer ✓,
   download md5 0ded27da (2.3.42) ✓. Pin 2976b5d0 gesetzt, Lauf grün ("Gehirn … an = ja …; Stufe 3b: zu wenige Fälle") ✓.
   ahl-hist1-b (c8fdb7c3): Tests selbst 449 ✓; Pfad mit Punkten laut Doku ✓; 7d ohne / 30d mit Schlüssel, Schlüssel nie gespeichert ✓; Top 300 (3 s), dann 200/6 s ✓.

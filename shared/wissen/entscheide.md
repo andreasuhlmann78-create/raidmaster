@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 21:31: Ziel des Gehirns: die Zukunft so genau wie möglich prognostizieren; Training übt mit der Vergangenheit (AHledger-Geschichte) -> Auftrag GEHIRN-HIST-TRAIN1.
 - 21:23: Gehirn-Training alle 4 Std. statt täglich ("das Gehirn soll so viel lernen wie möglich"); Zeiten 03:41/07:41/11:41/15:41/19:41/23:41 UTC; Übernahme-Tor bleibt.
 - 20:58 (RaidMaster-Sitzung): wieder interner Wecker alle 15 Min. mit Blick ins Repo, dazu Sicherheits-Wecker alle 60 Min.; ohne Arbeit immer zuerst ins Repo (ersetzt 17:14).
 - 19:50 AHledger-Geschichte: zuerst die Top 300 (≈ 67 % des Umsatzes), danach der Rest stückweise und sanft (200 je Lauf, ≥ 6 s Pause, 1 Lauf/Std.).
