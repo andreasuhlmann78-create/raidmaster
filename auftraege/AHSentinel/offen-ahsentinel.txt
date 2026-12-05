@@ -1,3 +1,23 @@
+>>> AUFTRAG AHS-ALLES-TRACKEN (Nutzer 05.12. 06:31: "wie wärs wenn ahs alles trackt.. plündern, farmen etc..reppen....usw") – nach HEUTE-SUMME1 und R7:
+  Ziel: Jede Goldbewegung und jedes Item, das reinkommt, hat eine Herkunft. "Herkunft unbekannt" bleibt nur für Bestand von VOR dem Tracking ("alter Bestand").
+  SCHON DA (Supervisor hat Code gelesen, Books.lua): Reparatur (EB Spielkosten 1), Händlerkauf (EB4), Handel (EB5), Post, Entzaubern, Gold-Abstimmung
+  (FlowTotals: trade/booked/gap/game/other; Zeitfenster für Händler/Post/AH/Handel/Lehrer/Flug/Beute/Quest). FEHLT:
+  (1) ITEMS REIN mit Herkunft buchen (Kostenbasis bleibt 0, buchhaltung.md): Beute von Mobs/Truhen, Sammeln (Kräuter, Erz, Leder – Beruf erkennen),
+      Questbelohnung, Herstellen (EB4-2 (1) fertig verbinden). Erkennen über CHAT_MSG_LOOT mit den Mustern aus GlobalStrings (LOOT_ITEM_SELF,
+      LOOT_ITEM_SELF_MULTIPLE, LOOT_ITEM_PUSHED_SELF …) – dadurch alle 12 Sprachen ohne eigene Texte; nur eigene Beute, nie Gruppenwürfe anderer.
+      Beim Verkauf heisst die Zeile dann "Beute", "Gesammelt", "Quest", "Hergestellt" statt "Rohstoffe/Herkunft unbekannt".
+  (2) GOLD aufschlüsseln: "game" in Mob-Gold, Quest-Gold, Händler-Verkauf (Grau/Müll), Reparatur, Flug, Lehrer, Sonstige Spielkosten; "other" bleibt
+      "nicht zugeordnet" und muss sichtbar sein.
+  (3) Ansicht Buchhaltung › "Alles" (oder in "Gold"): "Dein Gold seit <Zeitraum>: +X = Handel a + Farmen/Beute b + Quests c + Händler d − Spielkosten e
+      ± nicht zugeordnet f". MUSS exakt auf das echte Gold aufgehen (Kupfer genau, wie FlowTotals). Dazu "Farmen: x Gold/Std" = (Mob-Gold + Erlös
+      verkaufter Beute + Händler-Grau) / Zeit, je Gebiet (Zone) – das ist der Nutzen für den Spieler ("lohnt sich Farmen hier?").
+  (4) Lagerwert: gefarmte Ware im Lager zum Marktwert anzeigen, aber als "ohne Einkauf" gekennzeichnet; nie als realisierter Gewinn vor dem Verkauf.
+  REGELN: Leistung (leistung.md): nur Ereignisse, keine Arbeit je Frame; Speicher je Tag × Zone × Art zusammenfassen, nicht je Ereignis, mit Obergrenze
+  (alte Tage verdichten). Alte Clients/Daten nie brechen. Alle Flavors (Era/HC/Anniversary/Forever/MoP/Retail). Locales 12, CHANGELOG EN/DE.
+  TESTS mit Gegenprobe: Beute -> Verkauf heisst "Beute"; Gruppenbeute anderer zählt nicht; Abstimmung Kupfer genau mit Reparatur+Quest+Mob-Gold+AH in
+  einem Lauf; Speicher-Obergrenze; keine Änderung an SN-Dateien (Sniper/Watcher/Buy/Seller) ohne Freigabe – Buchung bleibt in Books.lua.
+  Teilschritte erlaubt (zuerst (1)+(2), dann (3)+(4)); jeder Teil mit Bericht.
+
 >>> BEFUND AHS-BH-HERKUNFT1 (Supervisor 05.12. 06:35, Feldbeleg Screenshot 0.65.569 Buchhaltung › Seit Neustart) – klein, nach HEUTE-SUMME1:
   Zahlen nachgerechnet, alle gehen auf ✓: Zeilen-Summen eingesetzt 129g91s42 / erlöst 194g18s30 / Gewinn 64g26s88; Kopf 192g87s55 - 129g62s09 - 29s33 Gebühren
   + 1g30s75 Entzauber-Ausbeute = 64g26s88; Rendite (64g26s88-32g70s23)/129g62s09 = 24,4 % ✓; Gold/Std 64g26s88/81h27 = 78s89 ✓.
