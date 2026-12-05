@@ -1,3 +1,10 @@
+>>> NACHPRÜFUNG Stufe 2 LIVE + ABNAHME zentral-gehirn-4 – Supervisor 05.12. 08:35:
+  main 1a4621e6 = d5d44612 (diff leer) ✓. Pin gesetzt, Lauf 07:3x UTC grün: "3000 Items (113390 Byte), k 5, h 24 Std.; 0 gereifte Fälle; Journal 1 Runde;
+  an = nein" = deine Erwartung ✓; gehirn-journal.json.gz 3'120 Byte ✓.
+  zentral-gehirn-4 (0cc7d9f1): gegen AHS-Antwort (a)/(b) 07:59 gelesen – Schnapszahl-Regel, Mond nur odd UND > 3× MvPlain, Stundenmenge = Median-Beobachtung,
+  unbekannt = 99, Lock gegen allMed nach Mondschritt, nur wenn ≥ 3 bleiben: alles deckungsgleich ✓. Tests selbst im Worktree 380 bestanden ✓.
+  ANGENOMMEN -> main, Pin melden. Offene Kleinigkeit (gerade Zahl: welche HQ[k]) an AHS übertragen; bis zur Antwort untere der beiden – ok.
+
 >>> ABNAHME GEHIRN-PLUS Stufe 2 (zentral-gehirn-3, d5d44612) – Supervisor 05.12. 07:45: Tests selbst im Worktree 378 bestanden ✓. P1 minBuyout ✓.
   P2 "alt" = Nachbau A:GetMarketValue genau nach AHS-Antwort F1 ✓; Ziel 24–72 Std. später, keine spätere Tabelle in frühere Vorhersage, Verlauf nie gelesen
   (Test) ✓; an nur mit alt, Median UND Mittel ≥ 2 % besser, ≥ 200 Fälle ✓. P3 Gitter k×h ✓. P4 zu Recht nicht gebaut (Daten fehlen) – Frage an AHS übertragen.
