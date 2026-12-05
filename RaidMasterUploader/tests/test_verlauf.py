@@ -87,15 +87,36 @@ class Verlauf(unittest.TestCase):
     def test_stundendatei_nach_position_echte_zeile(self):
         stand, items = fremd.parse_table(f"AHL1|forever/pvp/horde/eu|{T0}|1\n{ECHT}\n".encode(), T0 + 60)
         data = gzip.decompress(verlauf.stunden_datei(stand, items, "zentral")).decode().split("\n")
-        self.assertEqual(data[0], f"GSVERLAUF1|{T0}|1|id:minBuyout:median:menge:absatzx10|von=zentral")
-        self.assertEqual(data[1], "2589:46:224:22760:306560")             # minBuyout = Feld 3 (46), median = Feld 2 (224)
+        # Fassung 2 (Supervisor 05.12. 19:30): alle Felder; die 4 neuen HINTEN, damit alte Leser (Positionen 0–3) gleich bleiben
+        self.assertEqual(data[0], f"GSVERLAUF1|{T0}|1|id:minBuyout:median:menge:absatzx10:med7:med30:tief30:hoch30|von=zentral")
+        self.assertEqual(data[1], "2589:46:224:22760:306560:229:231:180:260")  # minBuyout = Feld 3 (46), median = Feld 2 (224), med7 229 …
         s, rows = verlauf.lies_stunde(verlauf.stunden_datei(stand, items, "zentral"))
-        self.assertEqual((s, rows), (T0, {2589: (46, 224, 22760, 306560)}))
+        self.assertEqual((s, rows), (T0, {2589: (46, 224, 22760, 306560)}))  # Vorgabe: 4 Werte wie bisher (eigen/aktivitaet entpacken 4)
+        s, rows = verlauf.lies_stunde(verlauf.stunden_datei(stand, items, "zentral"), voll=True)
+        self.assertEqual(rows, {2589: (46, 224, 22760, 306560, 229, 231, 180, 260)})
+
+    def test_alte_stundendatei_5_felder_bleibt_lesbar(self):
+        alt = gzip.compress(f"GSVERLAUF1|{T0}|2|id:minBuyout:median:menge:absatzx10|von=zentral\n2589:46:224:22760:306560\n2592:28:30:100:\n".encode())
+        self.assertEqual(verlauf.lies_stunde(alt), (T0, {2589: (46, 224, 22760, 306560), 2592: (28, 30, 100, None)}))
+        self.assertEqual(verlauf.lies_stunde(alt, voll=True)[1][2589], (46, 224, 22760, 306560, None, None, None, None))
+        kaputt = gzip.compress(f"GSVERLAUF1|{T0}|1|id:minBuyout:median:menge:absatzx10|von=zentral\n2589:46:224:22760:306560:229\n".encode())
+        with self.assertRaises(ValueError):
+            verlauf.lies_stunde(kaputt)                                        # Spaltenzahl passt nicht zum Kopf
+
+    def test_tageswerte_aus_alten_und_neuen_stunden_gleich(self):
+        stand, items = fremd.parse_table(f"AHL1|forever/pvp/horde/eu|{T0}|1\n{ECHT}\n".encode(), T0 + 60)
+        neu = verlauf.lies_stunde(verlauf.stunden_datei(stand, items, "zentral"))
+        alt = verlauf.lies_stunde(gzip.compress(f"GSVERLAUF1|{T0 + 3600}|1|id:minBuyout:median:menge:absatzx10|von=zentral\n"
+                                                f"2589:46:224:22760:306560\n".encode()))
+        tag = gzip.decompress(verlauf.tages_datei("2026-12-05", [neu, alt])).decode().split("\n")[1]
+        self.assertEqual(tag, "2589:46:46:46:224:224:224:22760:306560:2")
 
     def test_gegenprobe_vertauschte_felder_faellt_auf(self):
         stand, items = fremd.parse_table(f"AHL1|forever/pvp/horde/eu|{T0}|1\n{ECHT}\n".encode(), T0 + 60)
         _s, rows = verlauf.lies_stunde(verlauf.stunden_datei(stand, items, "zentral"))
         self.assertNotEqual(rows[2589][0], 224)                            # wer median als minBuyout nähme, bekäme 224
+        _s, rows = verlauf.lies_stunde(verlauf.stunden_datei(stand, items, "zentral"), voll=True)
+        self.assertEqual(rows[2589][4:], (229, 231, 180, 260))            # med7, med30, tief30, hoch30 nicht vertauscht
 
     def test_leeres_feld_bleibt_leer(self):
         self.lauf()

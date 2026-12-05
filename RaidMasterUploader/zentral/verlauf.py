@@ -38,6 +38,7 @@ STUNDEN = "verlauf/"
 TAGE = "verlauf-tage/"
 KOPF = "GSVERLAUF1"
 FELDER = "id:minBuyout:median:menge:absatzx10"
+FELDER9 = FELDER + ":med7:med30:tief30:hoch30"   # AHL-HIST1/Supervisor 05.12. 19:30: ab Fassung 2 ALLE Felder (Lizenz, Nutzer 19:03); neue Werte HINTEN
 TAGE_FELDER = "id:mb_median:mb_min:mb_max:med_median:med_q25:med_q75:menge_letzt:absatzx10_mittel:n"
 STUNDEN_TAGE = 30                    # so viele Tage bleiben die Stundendateien (danach Tageswerte)
 WARN_BYTES = 150 * 1024 * 1024       # Plan A4: darüber Meldung (Verdichtung auf Wochen erst bei Bedarf bauen)
@@ -53,24 +54,29 @@ def pfad(stand: int) -> str:
 
 def stunden_datei(stand: int, items: dict, von: str) -> bytes:
     """items wie fremd.parse_table: {id: (median, minBuyout, menge, med7, med30, tief30, hoch30, absatz_x10)} – Positionen, nicht Namen."""
-    lines = [f"{KOPF}|{stand}|{len(items)}|{FELDER}|von={von}"]
+    lines = [f"{KOPF}|{stand}|{len(items)}|{FELDER9}|von={von}"]
     for iid in sorted(items):
         t = items[iid]
-        lines.append(f"{iid}:{_z(t[1])}:{_z(t[0])}:{_z(t[2])}:{_z(t[7])}")
+        lines.append(f"{iid}:{_z(t[1])}:{_z(t[0])}:{_z(t[2])}:{_z(t[7])}:{_z(t[3])}:{_z(t[4])}:{_z(t[5])}:{_z(t[6])}")
     return gzip.compress(("\n".join(lines) + "\n").encode("ascii"), mtime=0)
 
 
-def lies_stunde(data: bytes) -> tuple[int, dict[int, tuple]]:
-    """(Stand, {id: (minBuyout, median, menge, absatzx10)}) aus einer Stundendatei."""
+def lies_stunde(data: bytes, voll: bool = False) -> tuple[int, dict[int, tuple]]:
+    """(Stand, {id: (minBuyout, median, menge, absatzx10)}) aus einer Stundendatei (alte mit 5 oder neue mit 9 Feldern).
+    voll=True: (minBuyout, median, menge, absatzx10, med7, med30, tief30, hoch30) – bei alten Dateien die letzten 4 None."""
     text = gzip.decompress(data).decode("ascii").split("\n")
     kopf = text[0].split("|")
-    if kopf[0] != KOPF or kopf[3] != FELDER:
+    if kopf[0] != KOPF or kopf[3] not in (FELDER, FELDER9):
         raise ValueError("Kopf der Stundendatei ungültig")
+    n = kopf[3].count(":")
     out = {}
     for row in text[1:]:
         if row:
             f = row.split(":")
-            out[int(f[0])] = tuple(int(x) if x != "" else None for x in f[1:])
+            if len(f) != n + 1:
+                raise ValueError("Zeile der Stundendatei ungültig")
+            t = tuple(int(x) if x != "" else None for x in f[1:])
+            out[int(f[0])] = (t + (None,) * (8 - len(t))) if voll else t[:4]
     if len(out) != int(kopf[2]):
         raise ValueError("Zeilenzahl der Stundendatei falsch")
     return int(kopf[1]), out
