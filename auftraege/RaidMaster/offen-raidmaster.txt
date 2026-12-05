@@ -1,3 +1,11 @@
+>>> BEFUND AHL-HIST1-PFAD (HOCH, Supervisor 05.12. 20:00): Erster Lauf (Job-Repo historie.yml, Commit c1283f7c, ERSTLAUF=300, 18:52 UTC): "5 Abrufe (0 mit Geschichte),
+  Ende: 5× 404 ohne einen Erfolg – Abruf-Pfad prüfen" – der 404-Schutz hat richtig gegriffen, nichts gesperrt ✓. URSACHE laut AHledger-Doku (ahledger.com/developers):
+  Markt in der API mit PUNKTEN: GET https://api.ahledger.com/v1/prices/{market}/{itemId}?range=… mit market = "forever.pvp.horde.eu" (Schrägstriche nur in den Seiten-URLs).
+  Ausserdem: range ohne Schlüssel nur 24h und 7d; 30d braucht SCHON JETZT einen kostenlosen Schlüssel (nicht erst ab 10.12.), 90d eine kommerzielle Lizenz.
+  AUFTRAG: (1) Pfad auf Punkte ändern (Test mit der echten URL-Form aus der Doku); (2) range einstellbar: ohne Schlüssel 7d, mit Schlüssel (Geheimnis AHLEDGER_KEY im Job-Repo,
+  legt der NUTZER an; Kopf/Parameter laut Doku belegen) 30d; (3) "geholt mit range" je Item im index.json merken, damit 7d-Items später mit 30d nachgeholt werden können.
+  Kleiner Nachtrag auf ahl-hist1, Supervisor prüft den Diff und setzt den neuen Commit im Job-Repo.
+
 >>> ENTSCHEID NUTZER 05.12. 19:50 zu AHL-HIST1 (Tempo): "Wir holen uns mal die 300 wichtigsten, danach stückweise den Rest." -> Lauf 1: genau die Top 300 nach
   Tagesumsatz (≈ 67 % des Umsatzes, Messung 04.12.), Pause ≥ 3 s. Danach der Rest SANFTER: höchstens 200 Items je Lauf, Pause ≥ 6 s (≤ 10/Min.), 1 Lauf je Stunde
   (~35 Std. für ~6'900 Items, fertig vor dem 10.12.). Als Einstellungen in historie.py (Erstlauf-Menge 300, danach 200/6 s), Test im Uhr-Nachbau. Kann auf dem
