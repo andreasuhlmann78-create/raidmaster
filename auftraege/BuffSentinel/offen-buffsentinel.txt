@@ -1,6 +1,18 @@
 HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, Zweitquelle classicwowforever.com, Client 71309): Paladin "Eid des Lichts" dauert laut Client 1 Std. statt
   5 Min. Falls BuffSentinel Dauern fest führt: aus dem Client lesen (nicht geprüft, Verdacht, zu messen).
 
+>>> SPIELDATEN 05.12. (Frage Nutzer 22:58 "ist das Auslesen von Debuffs im Kampf immer noch gesperrt?") – Supervisor 23:05, AUFTRAG BS-M1-NEU (HOCH) <<<
+  Ausgewertet (Daten-Repo, beide Offiziers-Rechner, BuffSentinel 0.9.104): 71 Kämpfe mit Zeile PLAKETTE (33 Rechner B bis 21:27, 38 Rechner A bis 12:11),
+  draussen, Dungeon (party) und Schlachtfeld (pvp): in ALLEN "davon freundlich max 0", "Plakette lesbar 0, gesperrt 0", Leuchten 0 – es war nie eine
+  Freundes-Plakette sichtbar, obwohl nameplateShowFriendlyPlayers=1. Die Haupt-Einstellung "nameplateShowFriends" steht in KEINER Zeile (nur die
+  Unter-Einstellung) -> Verdacht, zu messen: der Hauptschalter ist aus, dann zeigt das Spiel gar keine Freundes-Plaketten.
+  Die direkte Aura-Sperre (BS-M1-b: alle Lesewege im Kampf "gesperrt", ShouldAurasBeSecret = true) stammt vom 28.11. (Build 16001). Seit 04.12. gibt es
+  den Client 1.60.1.71309 – ob die Sperre noch gilt, ist NICHT neu gemessen.
+  SOLL: (1) die Messung BS-M1-b (alle Lesewege, ShouldAurasBeSecret, UNIT_AURA-Inhalt) wieder je Kampf protokollieren, mit Build-Nummer in der Zeile;
+  (2) in Zeile PLAKETTE zusätzlich nameplateShowFriends (Hauptschalter) und nameplateShowAll; (3) BS-PLAK1: falls der Hauptschalter aus ist, ihn
+  ausserhalb des Kampfs mit einschalten (gleiche Regeln: Standard an, alter Wert zurück beim Ausschalten). Tests mit Gegenprobe. Danach Spieltest:
+  1 Kampf mit Gift/Fluch auf einem Gruppenmitglied, Upload.
+
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
 
