@@ -188,6 +188,57 @@ class Stufe3b(unittest.TestCase):
         self.assertLess(p["stufe_3b"]["mit_median"], p["stufe_3b"]["ohne_median"])
 
 
+class Stufe3c(unittest.TestCase):
+    """GEHIRN-BESSER1 Stufe 3c (Entscheid 18:59, Startwerte): Menge −65 % UND Preis +20 % gegen ~24 Std. vorher -> AHledger-Teil = med7."""
+
+    def t(self, mb, menge, med7=1050):
+        return (1000, mb, menge, med7, 1000, None, None, 10)
+
+    def test_grenzen_genau(self):
+        self.assertTrue(gehirn.aufkauf(self.t(1200, 35), (1000, 100), set(), 1))        # genau −65 % und genau +20 %
+        self.assertFalse(gehirn.aufkauf(self.t(1200, 36), (1000, 100), set(), 1))       # Menge nur −64 %
+        self.assertFalse(gehirn.aufkauf(self.t(1199, 35), (1000, 100), set(), 1))       # Preis nur +19,9 %
+        self.assertFalse(gehirn.aufkauf(self.t(1200, 35), None, set(), 1))              # kein Stand vorher
+        self.assertFalse(gehirn.aufkauf(self.t(1200, 35), (1000, 0), set(), 1))         # Menge vorher 0/unbekannt
+        self.assertFalse(gehirn.aufkauf(self.t(1200, 35), (1000, 100), {1}, 1))         # minBuyout unplausibel
+        self.assertFalse(gehirn.aufkauf(self.t(1200, None), (1000, 100), set(), 1))
+
+    def test_ersatz(self):
+        self.assertEqual(gehirn.ahl_3c(self.t(1300, 30), set(), 1, 1000, None, (1000, 100)), 1050)          # med7
+        self.assertEqual(gehirn.ahl_3c(self.t(1300, 30, med7=None), set(), 1, 1010, None, (1000, 100)), 1010)  # ohne med7: 24-Std.-Median
+        ohne = gehirn.ahl_3b(self.t(1300, 90), set(), 1, 1000, None)
+        self.assertEqual(gehirn.ahl_3c(self.t(1300, 90), set(), 1, 1000, None, (1000, 100)), ohne)          # kein Aufkauf: wie 3b
+
+    def test_vor24_naechster_stand(self):
+        gh = FakeGitHub()
+        orig = daten.urllib.request.urlopen
+        daten.urllib.request.urlopen = gh
+        try:
+            api = daten.GitHubAPI(gh.repo, TOKEN)
+            t = T0 - T0 % H
+            vf = {}
+            for dt, mb in ((-26 * H, 1), (-24 * H - 40 * 60, 2), (-24 * H + 20 * 60, 3), (0, 4)):
+                _s, items = fremd.parse_table(tabelle({7: (1, mb, 50, 1, 1, 1)}, t + dt), t)
+                vf[verlauf.pfad(t + dt)] = api.blob(verlauf.stunden_datei(t + dt, items, "zentral"))
+            self.assertEqual(gehirn.vor24(api, vf, t), {7: (3, 50)})                       # 20 Min. daneben schlägt 40 Min.
+            self.assertEqual(gehirn.vor24(api, {verlauf.pfad(t - 26 * H): vf[verlauf.pfad(t - 26 * H)]}, t), {})   # > 1 Std. daneben
+        finally:
+            daten.urllib.request.urlopen = orig
+
+    def test_schatten_3c(self):
+        t = T0 - T0 % H
+        tab = [200, 150, 5, 150, 160, None, None, 10, 0]
+        rows = {str(i): [100, 100, 3, 0, 150, tab, 150, 200 if i <= 250 else 150] for i in range(1, 301)}   # 250 betroffen: 3c 200, 3b 150
+        hist = {i: [(t + 30 * H, 200, 5)] for i in range(1, 301)}                                             # Ziel 200
+        p = gehirn.messen({"runden": {str(t): rows}}, hist, t + 40 * H)
+        self.assertEqual((p["stufe_3c"]["faelle"], p["stufe_3c"]["faelle_mit_3c_daten"]), (250, 300))
+        self.assertTrue(p["stufe_3c"]["urteil"].startswith("hilft ("), p["stufe_3c"])
+        self.assertLess(p["neu_mittel"], p["stufe_3b"]["mit_mittel"])                   # "neu" im Betrieb = mit 3c
+        alte = {str(i): [100, 100, 3, 0, 150, tab, 150] for i in range(1, 301)}          # Runden vor 3c: keine 3c-Fälle
+        p = gehirn.messen({"runden": {str(t): alte}}, hist, t + 40 * H)
+        self.assertEqual((p["stufe_3c"]["faelle"], p["stufe_3c"]["urteil"]), (0, "zu wenige Fälle (0 < 200)"))
+
+
 class JournalUndMessen(unittest.TestCase):
     def test_runde_nur_wenige_daten_und_bausteine(self):
         t = T0 - T0 % H
@@ -198,9 +249,9 @@ class JournalUndMessen(unittest.TestCase):
         r = gehirn.runde(hist, tab, t, {4})
         self.assertEqual(sorted(r), ["2", "3", "4"])
         # Stufe 3a: 6. Wert = ALLE 8 Tabellenwerte (Positionen wie parse_table) + Merker unplausibel
-        self.assertEqual(r["2"], [100, 100, 3, 0, 150, list(tab[2]) + [0], 150])   # 7. Wert: mit 3b (ohne 24-Std.-Median = Stufe 2)
+        self.assertEqual(r["2"], [100, 100, 3, 0, 150, list(tab[2]) + [0], 150, 150])   # 7. mit 3b, 8. mit 3c (ohne Daten = Stufe 2)
         self.assertEqual(len(r["2"][5]), 9)
-        self.assertEqual(r["3"], [None, 80, 1, H, None, None, None])          # nicht in der Tabelle
+        self.assertEqual(r["3"], [None, 80, 1, H, None, None, None, None])    # nicht in der Tabelle
         self.assertEqual(r["4"][:5], [None, None, 0, None, 60])               # unplausibel -> ahl aus med7 (60), Merker 1
         self.assertEqual(r["4"][5], list(tab[4]) + [1])
         r = gehirn.runde(hist, tab, t, {4}, {2: 200, 4: 300})
@@ -382,6 +433,20 @@ class ImJob(unittest.TestCase):
         self.assertIn('[8] = { 1511, 0.28, 1, "m" }', text)
         self.assertIn('quelle = "Cloud-Auswertung (eigene Scans + AHledger-Tabelle und -Verlauf 24 Std.)"', text)
 
+    def test_param_im_betrieb_mit_3c(self):
+        t = T0 - T0 % H
+        vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: t + H)
+        _s, items = fremd.parse_table(tabelle({7: (1, 1000, 100, 1050, 1050, 10), 8: (1, 1000, 100, 1050, 1050, 10)}, t - 24 * H), t)
+        vl.ablegen(t - 24 * H, items, "zentral")
+        # 7: Menge 100 -> 30 (−70 %), Preis 1000 -> 1300 (+30 %) = Aufkauf -> AHledger-Teil med7 1050; 8: Menge 100 -> 90 -> kein Aufkauf (3b)
+        self.lage({}, {7: (1, 1300, 30, 1050, 1050, 10), 8: (1, 1300, 90, 1050, 1050, 10)}, t)
+        self.assertEqual(self.lauf(t + 60), "gerechnet")
+        text = self.zweig()[gehirn.PARAM].decode()
+        self.assertIn('[7] = { 1050, 0.00, 0, "a" }', text)
+        self.assertIn('[8] = { 1300, 0.00, 0, "a" }', text)     # 3b: Stand t − 24 Std. liegt NICHT im Fenster -> Median 1300 -> 0,1 × 1300 + 0,9 × 1300
+        meta = json.loads(self.zweig()[gehirn.META])
+        self.assertEqual(meta["aufkauf_jetzt"], 1)
+
     def test_neue_trainingswerte_rechnen_neu(self):
         t = T0 - T0 % H
         self.lage({7: [(t - H, 500)]}, {7: (1, 1000, 9, 1500, 1500, 10)}, t)
@@ -409,11 +474,14 @@ class ImJob(unittest.TestCase):
         vorher = len(self.gh.calls)
         self.lauf(t + 60)
         gelesen = {u.rsplit("/", 1)[1] for m, u, _h in self.gh.calls[vorher:] if m == "GET" and "/git/blobs/" in u}
-        self.assertEqual(gelesen & (erlaubt | verboten), erlaubt)
+        # t − 24 Std. liest nur Stufe 3c (Stand ~24 Std. vorher, ± 1 Std.) – NIE für den 24-Std.-Median; t + 2 Std. nie
+        self.assertEqual(gelesen & (erlaubt | verboten), erlaubt | {pfade[verlauf.pfad(t - 24 * H)]})
+        self.assertEqual(gehirn.median24(self.api, pfade, t)[1], 125)                 # nur 100 (t − 23 Std.) und 150 (t), nicht 999
         meta = json.loads(self.zweig()[gehirn.META])
-        self.assertEqual((meta["stufe"], meta["median24_items"]), (3, 4))
+        self.assertEqual((meta["stufe"], meta["median24_items"], meta["vor24_items"]), (4, 4, 4))
         self.assertIn("Stufe 3b: zu wenige Fälle (0 < 200) (0 Fälle), 24-Std.-Median für 4 Items; Werte 3b: a 0.1, unter True, Klemme [0.75, 1.25] "
-                      "(Startwerte (noch kein Training)).", "\n".join(self.out))
+                      "(Startwerte (noch kein Training)); Stufe 3c: zu wenige Fälle (0 < 200) (0 betroffene Fälle), Aufkauf jetzt bei 0 Items "
+                      "(Stand ~24 Std. vorher: 4 Items).", "\n".join(self.out))
 
     def test_alle_aktuellen_scans_laut_stand(self):
         t = T0 - T0 % H

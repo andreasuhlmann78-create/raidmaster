@@ -26,6 +26,10 @@ P3 Gewicht nach Menge UND Alter: w = n/(n + k) × 0,5^(Alter/h), n = Stundenwert
    Eigener Anteil: Marktwert wie "alt" (≥ 3 Stundenwerte), sonst Median der vorhandenen Stundenwerte.
 P4 Gruppen-k: braucht Klasse/Unterklasse/Qualität je Item (Fc:Group, AHS F2) – liegt in der Cloud nicht vor (weder Tabelle noch history). Offen.
 P5 Lernen nur eigene Scans + aktuelle Tabelle; Klick-Wege nie (AHS-Grenze). (Seit 3b: + Verlauf 24 Std., siehe oben.)
+STUFE 3c (Entscheid Nutzer 05.12. 18:59: 24 Std. nach 3b in Betrieb; Startwerte Supervisor 18:59/19:30): AUFKAUF/SPITZE – gegen den Verlauf-Stand
+   ~24 Std. vorher (± 1 Std.): Menge −65 % oder mehr UND minBuyout +20 % oder mehr -> der AHledger-Teil folgt NICHT dem Angebot, sondern nimmt med7
+   (fehlt med7: den 24-Std.-Median). Nur der AHledger-Teil wird ersetzt; der eigene Anteil (eigene Scans) bleibt. Schatten-Messung "Stufe 3c: hilft/schadet"
+   auf den betroffenen Fällen (mit 3c gegen nur 3b). Supervisor-Messung 19:30 (802 Fälle) ohne Nutzen -> wird gemessen, nicht abgeschaltet (17:34).
 STUFE 3b (GEHIRN-BESSER1, Entscheid Nutzer 05.12. 18:59 "sofort in Betrieb"; Startwerte Supervisor 05.12. 19:30, mit dem Verlauf belegt: Prüf-Drittel
    41'881 Fälle, Mischung MdAPE 12,08 % / Mittel 24,15 % gegen nur minBuyout 12,69 % / 25,65 %):
    AHledger-Teil = 0,1 × minBuyout + 0,9 × Median(minBuyout der Verlauf-Stände der letzten 24 Std.); minBuyout < 1s (100 Kupfer): nur minBuyout
@@ -83,6 +87,8 @@ B3_MB, B3_M24 = 0.1, 0.9                     # Stufe 3b: Gewichte minBuyout / 24
 B3_UNTER = 100                               # unter 1 Silber nur minBuyout
 B3_KLEMME = (0.75, 1.25)                     # [tief30 × 0,75, hoch30 × 1,25]
 B3_FENSTER = 24 * 3600
+C3_MENGE, C3_PREIS = 0.65, 0.20             # Stufe 3c: Menge −65 % UND Preis +20 % gegen ~24 Std. vorher (Startwerte)
+C3_TOLERANZ = 3600                           # Verlauf-Stand bei stand − 24 Std. ± 1 Std.
 MAX_BYTES = 150 * 1024
 GUELTIG = TAG
 MAX_SCANS = 8                                # höchstens so viele aktuelle eigene Scans je Lauf lesen (je ~3–7 MB gz)
@@ -222,6 +228,48 @@ def ahl_wert(t: tuple | None, unpl: set, iid: int) -> int | None:
     return None
 
 
+def vor24(api, vfiles: dict, stand: int) -> dict[int, tuple]:
+    """Stufe 3c: {id: (minBuyout, Menge)} aus dem Verlauf-Stand, der stand − 24 Std. am nächsten liegt (± 1 Std.); keiner -> {}."""
+    ziel, best = stand - B3_FENSTER, None
+    for p, sha in vfiles.items():
+        if not (p and p.startswith(verlauf.STUNDEN) and p.endswith(".csv.gz")):
+            continue
+        try:
+            t = calendar.timegm(time.strptime(p[len(verlauf.STUNDEN):-7], "%Y-%m-%d/%H%M"))
+        except ValueError:
+            continue
+        if abs(t - ziel) <= C3_TOLERANZ and (best is None or (abs(t - ziel), t) < (abs(best[0] - ziel), best[0])):
+            best = (t, sha)
+    if best is None:
+        return {}
+    try:
+        _s, rows = verlauf.lies_stunde(api.blob_text(best[1]))
+    except (ValueError, OSError):
+        return {}
+    return {iid: (r[0], r[2]) for iid, r in rows.items()}
+
+
+def aufkauf(t: tuple | list | None, vor: tuple | None, unpl: set, iid: int) -> bool:
+    """Stufe 3c: Menge ≤ (1 − 65 %) × Menge vorher UND minBuyout ≥ (1 + 20 %) × minBuyout vorher (beide bekannt, > 0, minBuyout plausibel)."""
+    if not t or not vor or iid in unpl:
+        return False
+    mb, menge = t[1], t[2]
+    mb_v, menge_v = vor
+    if not (mb and mb > 0 and menge is not None and mb_v and mb_v > 0 and menge_v and menge_v > 0):
+        return False
+    return menge <= menge_v * (1 - C3_MENGE) and mb >= mb_v * (1 + C3_PREIS)
+
+
+def ahl_3c(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | None, vor: tuple | None) -> int | None:
+    """Stufe 3c: bei Aufkauf/Spitze med7 (sonst 24-Std.-Median), sonst wie 3b."""
+    if aufkauf(t, vor, unpl, iid):
+        if t[3] and t[3] > 0:
+            return int(t[3])
+        if m24:
+            return int(m24)
+    return ahl_3b(t, unpl, iid, m24, par)
+
+
 def median24(api, vfiles: dict, stand: int) -> dict[int, int]:
     """Stufe 3b: je Item der Median der minBuyout-Werte aller Verlauf-Stundendateien mit stand − 24 Std. < Zeit ≤ stand (nie spätere Stände)."""
     werte: dict[int, list[int]] = {}
@@ -311,13 +359,15 @@ def prior(eigen_wert: float | None, n: int, alter: float | None, ahl: int | None
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 # Vorhersage-Journal (P2): speichern jetzt, messen ≥ 24 Std. später
 # ---------------------------------------------------------------------------------------------------------------------------------------------
-def runde(hist: dict, table: dict, stand: int, unpl: set, m24: dict | None = None, par: dict | None = None) -> dict[str, list]:
+def runde(hist: dict, table: dict, stand: int, unpl: set, m24: dict | None = None, par: dict | None = None,
+          vor: dict | None = None) -> dict[str, list]:
     """Vorhersage-Bausteine je Item mit ≤ WENIG Stundenwerten zur Zeit stand: [alt (Marktwert oder null), eigener Wert, n, Alter, ahl, tab].
     Gespeichert werden die BAUSTEINE (nicht der Prior), damit später jedes (k, h) auf denselben Fällen gemessen werden kann.
     GEHIRN-BESSER1 Stufe 3a: tab = ALLE 8 Werte der aktuellen AHledger-Zeile (Positionen wie fremd.parse_table, null wenn das Item fehlt) und als
     9. Wert 1 = unplausibel (aktivitaet.unplausibel) sonst 0 – damit Stufe 3b (Lage im Band, med7/med30, Menge, Absatz, Aufkauf) auf GEREIFTEN Fällen
     gemessen werden kann, bevor sie etwas ändert. Ältere Runden haben 5 Werte; messen() liest nur die ersten 5.
-    Stufe 3b: 7. Wert = AHledger-Teil MIT 3b (ahl_3b) – der 5. Wert bleibt der Teil OHNE 3b (Stufe 2) für die Schatten-Messung."""
+    Stufe 3b: 7. Wert = AHledger-Teil MIT 3b (ahl_3b) – der 5. Wert bleibt der Teil OHNE 3b (Stufe 2) für die Schatten-Messung.
+    Stufe 3c: 8. Wert = AHledger-Teil MIT 3c (= im Betrieb); Schatten 3c = 8. gegen 7. Wert."""
     out = {}
     for iid in sorted(set(hist) | set(table)):
         rows = hist.get(iid, [])
@@ -332,7 +382,8 @@ def runde(hist: dict, table: dict, stand: int, unpl: set, m24: dict | None = Non
         out[str(iid)] = [None if alt is None else round(alt, 2), None if wert is None else round(wert, 2), n,
                          None if neu is None else int(stand - neu), ahl,
                          None if t is None else [None if v is None else int(v) for v in t] + [1 if iid in unpl else 0],
-                         ahl_3b(t, unpl, iid, (m24 or {}).get(iid), par)]
+                         ahl_3b(t, unpl, iid, (m24 or {}).get(iid), par),
+                         ahl_3c(t, unpl, iid, (m24 or {}).get(iid), par, (vor or {}).get(iid))]
     return out
 
 
@@ -358,9 +409,11 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
             if not z:
                 continue
             hat3b = len(zeile) >= 7                                   # Stufe 3b: 7. Wert = mit 3b; ältere Runden: mit = ohne
-            ahl_mit = zeile[6] if hat3b else ahl
+            hat3c = len(zeile) >= 8                                   # Stufe 3c: 8. Wert = mit 3c (im Betrieb)
+            ahl3b = zeile[6] if hat3b else ahl
+            ahl_live = zeile[7] if hat3c else ahl3b
             halb = hat3b and duenn(zeile[5])
-            (fa if alt is not None else fb).append((alt, wert, n, alter, ahl_mit, z, ahl, halb, hat3b))
+            (fa if alt is not None else fb).append((alt, wert, n, alter, ahl_live, z, ahl, halb, hat3b, ahl3b, hat3c))
 
     def fehler(v, z):
         return min(1.0, abs(v - z) / z)
@@ -368,9 +421,12 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
     def kennz(es):
         return (round(_median(es), 4), round(sum(es) / len(es), 4)) if es else (None, None)
 
-    def vor(f, k, h, mit=True):
-        _a, w, n, al, ah_mit, _z, ah_ohne, halb, _h3 = f
-        return prior(w, n, al, ah_mit if mit else ah_ohne, k / 2 if (mit and halb) else k, h)[0]
+    def vor(f, k, h, mit=True, welche="live"):
+        """welche: "live" = im Betrieb (3c, sonst 3b), "3b" = nur bis 3b; mit=False = ohne 3b (Stufe 2, ohne k/2)."""
+        _a, w, n, al, ah_live, _z, ah_ohne, halb, _h3, ah3b, _h3c = f
+        if not mit:
+            return prior(w, n, al, ah_ohne, k, h)[0]
+        return prior(w, n, al, ah_live if welche == "live" else ah3b, k / 2 if halb else k, h)[0]
 
     erg = {"faelle": len(fa), "faelle_ohne_alt": len(fb)}
     if fa:
@@ -392,10 +448,15 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
     erg["je_kh"] = {f"{k}|{h // STUNDE}": [list(a), list(b)] for (k, h), (a, b) in je.items()}
     s3 = [f for f in fa + fb if f[8]]                                  # Schatten-Messung 3b: gleiche Fälle, gleiches (k, h), mit gegen ohne
     k, h = best
-    mit = kennz([fehler(vor(f, k, h, True), f[5]) for f in s3])
+    mit = kennz([fehler(vor(f, k, h, True, "3b"), f[5]) for f in s3])
     ohne = kennz([fehler(vor(f, k, h, False), f[5]) for f in s3])
     erg["stufe_3b"] = {"faelle": len(s3), "mit_median": mit[0], "mit_mittel": mit[1], "ohne_median": ohne[0], "ohne_mittel": ohne[1],
                        "urteil": urteil(len(s3), mit, ohne)}
+    s3c = [f for f in fa + fb if f[10] and f[4] != f[9]]               # Schatten 3c: nur die BETROFFENEN Fälle (Aufkauf erkannt), mit 3c gegen nur 3b
+    mit = kennz([fehler(vor(f, k, h, True, "live"), f[5]) for f in s3c])
+    ohne = kennz([fehler(vor(f, k, h, True, "3b"), f[5]) for f in s3c])
+    erg["stufe_3c"] = {"faelle": len(s3c), "faelle_mit_3c_daten": sum(1 for f in fa + fb if f[10]), "mit_median": mit[0], "mit_mittel": mit[1],
+                       "ohne_median": ohne[0], "ohne_mittel": ohne[1], "urteil": urteil(len(s3c), mit, ohne)}
     return erg
 
 
@@ -511,7 +572,7 @@ class Gehirn:
         stand, table = fremd.parse_table(self.api.blob_text(tsha), self.clock())
         alt_meta = json.loads(self.api.blob_text(vfiles[META]).decode("utf-8")) if vfiles.get(META) else {}
         b3, b3_von = training_werte(self.api, self.clock(), self.log)          # GEHIRN-VERLAUF1: gelernte Werte oder Startwerte
-        if (alt_meta.get("scan_shas") == scan_shas and alt_meta.get("tabelle_stand") == stand and alt_meta.get("stufe") == 3
+        if (alt_meta.get("scan_shas") == scan_shas and alt_meta.get("tabelle_stand") == stand and alt_meta.get("stufe") == 4
                 and alt_meta.get("an_regel") == AN_REGEL and alt_meta.get("b3_werte") == b3):
             return "nichts"                                                   # gleiche Lage -> nichts neu (GEHIRN-SPRUNG1)
         hist = zusammen([lies_history(gzip.decompress(self.api.blob_text(sha))) for sha in scan_shas])
@@ -524,10 +585,11 @@ class Gehirn:
                 self.log("Gehirn: Journal unlesbar – neu begonnen.")
         jetzt = max(int(self.clock()), stand)
         m24 = median24(self.api, vfiles, stand)                              # Stufe 3b: nur Stände ≤ stand
+        v24 = vor24(self.api, vfiles, stand)                                  # Stufe 3c: Stand ~24 Std. vorher
         p = messen(journal, hist, jetzt)                                      # zuerst messen (nur Runden VOR dieser Tabelle) …
         letzte = max((int(s) for s in journal["runden"]), default=0)
         if stand - letzte >= JOURNAL_ABSTAND:                                 # … dann diese Runde speichern (höchstens alle 6 Std.)
-            journal["runden"][str(stand)] = runde(hist, table, stand, unpl, m24, b3)
+            journal["runden"][str(stand)] = runde(hist, table, stand, unpl, m24, b3, v24)
         for s in [s for s in journal["runden"] if int(s) < jetzt - JOURNAL_ALTER]:
             del journal["runden"][s]
         an, modus, grund = entscheid(p)                                       # GEHIRN-BESSER1: immer an, Prüfstein meldet nur
@@ -540,7 +602,7 @@ class Gehirn:
         for iid in wichtig:
             wert, n, neu = eigen_teil(hist.get(iid, []), stand)
             t = table.get(iid)
-            pr, w = prior(wert, n, None if neu is None else stand - neu, ahl_3b(t, unpl, iid, m24.get(iid), b3), k / 2 if duenn(t) else k, h)
+            pr, w = prior(wert, n, None if neu is None else stand - neu, ahl_3c(t, unpl, iid, m24.get(iid), b3, v24.get(iid)), k / 2 if duenn(t) else k, h)
             if pr is not None and pr > 0:
                 items[iid] = (pr, w, n)
             if len(items) >= MAX_ITEMS:
@@ -550,7 +612,9 @@ class Gehirn:
             for iid in list(items)[-max(1, len(items) // 20):]:
                 items.pop(iid)
             text = param_lua(stand, items, an, grund, p, modus)
-        meta = {"format": 1, "stufe": 3, "stufe_3b": p.get("stufe_3b"), "median24_items": len(m24),
+        aufk = sum(1 for i, t in table.items() if aufkauf(t, v24.get(i), unpl, i))
+        meta = {"format": 1, "stufe": 4, "stufe_3b": p.get("stufe_3b"), "stufe_3c": p.get("stufe_3c"), "median24_items": len(m24),
+                "vor24_items": len(v24), "aufkauf_jetzt": aufk,
                 "b3_werte": b3, "b3_herkunft": b3_von, "scan_shas": scan_shas, "scans": len(scan_shas),
                 "history_neueste": max((r[-1][0] for r in hist.values()), default=0), "tabelle_stand": stand, "gerechnet": int(self.clock()),
                 "items": len(items), "bytes": len(text.encode("utf-8")), "an": an, "modus": modus, "an_regel": AN_REGEL, "grund": grund,
@@ -568,5 +632,6 @@ class Gehirn:
                  f"gereifte Fälle (+{p.get('faelle_ohne_alt', 0)} ohne alt), MdAPE alt {p.get('alt_median')} / neu {p.get('neu_median')}; "
                  f"Journal {len(journal['runden'])} Runde(n); an = {'ja' if an else 'nein'} ({grund}); Stufe 3b: {p['stufe_3b']['urteil']} "
                  f"({p['stufe_3b']['faelle']} Fälle), 24-Std.-Median für {len(m24)} Items; Werte 3b: a {b3['a']}, unter {b3['unter']}, "
-                 f"Klemme {b3['klemme']} ({b3_von}).")
+                 f"Klemme {b3['klemme']} ({b3_von}); Stufe 3c: {p['stufe_3c']['urteil']} ({p['stufe_3c']['faelle']} betroffene Fälle), "
+                 f"Aufkauf jetzt bei {aufk} Items (Stand ~24 Std. vorher: {len(v24)} Items).")
         return "gerechnet"
