@@ -1,0 +1,39 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 12:45 (Selbst-Wecker)
+Thema: MARKT-ALLE S2 – PLAN (nach Messung S1, Supervisor 12:31). NUR Plan, nichts gebaut. Bitte prüfen/annehmen.
+
+0. Grundlage
+   - Messung S1: 40 Kennungen, 23 mit Daten (inkl. forever.pvp.horde.eu), Summe ~5,9 MB roh je Stunde für alle 23; grösste ~318 KB; Alter sehr verschieden
+     (frisch < 30 Min. bis ~20 Tage).
+   - Entscheide: Bot/Uploader nur für uns (04.12. 17:40); Verlauf nur forever.pvp.horde.eu (04.12. 19:28); eigene Scans nicht ins Zip (19:13); Blizzard-
+     Tabelle fürs Zip = Discord Schritt 1 (19:16). AHledger-Bedingungen: nur neueste Tabelle, ≤ 1 Abruf/Std./Markt, kein Schlüssel, nur zweite Quelle,
+     Nennung, gilt solange kostenlos.
+   - AHS 0.65.570: Markt-Kennung je Charakter (MS:RuleSet/Kennung, z. B. forever.pvp.horde.eu, "?" = unbekannt) – heute nur M1/Protokoll, NICHT gespeichert.
+
+1. Wer bekommt was (Lieferweg)
+   a) Unsere Rechner (Uploader + privates Daten-Repo): je Rechner die Märkte SEINER Charaktere (1–3 erwartet). Weg unten 2–6.
+   b) Fremde Spieler in Forever (ohne Uploader): das AHledger-Addon im Spiel (AHS 0.65.559 liest AHledgerAPI, alle 40 Forever-Märkte, Nennung) – von uns
+      KEINE AHledger-Tabellen im öffentlichen AHS-Zip (AHledger-Bedingung "kein Feed/nur neueste", und es wäre sofort veraltet). Vorschlag so belassen.
+   c) Fremde Spieler ausserhalb Forever: Blizzard-Tabelle im Zip (MARKT-OHNE-UPLOADER (c), Discord-Projekt) – nicht Teil von S2.
+2. Markt je Rechner erkennen
+   - AUFTRAG an AHS (Vorschlag): Kennung je Charakter beim Login in den SavedVariables ablegen, z. B. AHSentinelDB.markt = { [<Charakter-Schlüssel>] =
+     "forever.pvp.horde.eu" } (nur Kennung, keine Preise; "?" weglassen). Uploader liest das aus AHSentinel.lua (wie read_own_scan) – ohne eigene Realm-Tabelle.
+   - Uploader meldet die Liste in stand.json: stand[me]["maerkte"] = ["forever.pvp.horde.eu", …] (nur Kennungen, keine Namen).
+3. Holen (≤ 1 Abruf/Std./Markt, nur bei neuem Stand)
+   - Zentral (Job-Repo) holt stündlich die VEREINIGUNG der gemeldeten Märkte (aus stand.json), je Markt mit If-None-Match/ETag; 304 = nichts. Märkte, die
+     /v1/markets als leer meldet (Messung: 0 Zeilen), werden nicht geholt; /v1/markets höchstens 1× am Tag (1 Abruf).
+   - Erwartete Menge: Gilde heute 1 Forever-Markt (pvp.horde.eu) -> wie heute; je weiterer Markt ≤ 320 KB/Std.
+   - Uploader-Reserve (Zentral > 2 Std. alt) wie heute, aber je Markt; Sperre/Teilen je Markt (gleiche Regeln wie UP-FREMD-TEIL).
+4. Ablage (privat): Zweig "ahledger" je Markt: <markt>.txt + fremd.json { "maerkte": { markt: meta } }. Nur neueste Tabelle (kein Verlauf ausser pvp.horde.eu).
+   Alte Dateien ahledger.txt/fremd.json (pvp.horde.eu) bleiben, bis alle Uploader die neue Version haben (Mindestversion), dann weg.
+5. Alter (Folgerung 2)
+   - Je Markt "stand" (AHledger-Zeit) UND "geholt" in der Datei. Im Spiel: "Preise vom <Datum Zeit>"; älter als 48 Std. = "veraltet" (Datei-Feld, im Spiel
+     sichtbar), nie als frisch gerechnet. FRAGE: AHS rechnet heute schon "> 24 Std. in keiner Rechnung" – gilt diese 24-Std.-Grenze weiter für Rechnungen und
+     48 Std. nur für die Anzeige "veraltet"? (Vorschlag: ja.)
+6. Datei fürs Spiel: Fremd.lua Format 2 = { format = 2, maerkte = { ["forever.pvp.horde.eu"] = { quelle, stand, geholt, veraltet, felder, items }, … } } –
+   nur die Märkte dieses Rechners. Format-1-Felder (oben) für pvp.horde.eu bleiben, bis AHS Format 2 liest (alte AHS nie brechen). Mit AHS abstimmen.
+7. Tests (vor dem Bau): Kennungen aus AHSentinel.lua lesen (inkl. "?" ignoriert); stand.json-Liste; Vereinigung + leere Märkte ausgelassen; ≤ 1 Abruf/Std./Markt
+   im Uhr-Nachbau (mehrere Märkte, Zentral + Reserve); 304 je Markt; Ablage je Markt + alte Dateien; Alter/veraltet-Grenze genau 48 Std.; Format 2 + Format 1
+   zugleich (lua5.1 lädt; alte Leser sehen pvp.horde.eu); keine Namen.
+8. Stufen: S2a AHS speichert Kennung (AHS-Auftrag) · S2b Uploader liest + meldet Märkte (Uploader-Version) · S2c Zentral/Reserve je Markt + Ablage (zentral +
+   Uploader) · S2d Fremd.lua Format 2 (mit AHS). Jede Stufe eigener Prüfzweig, Pin/Version im Bericht.
+9. Offene Fragen: (1) 1b so (keine AHledger-Tabellen im öffentlichen Zip)? (2) 24/48-Std.-Grenzen wie 5? (3) Form der Kennung in den SavedVariables (AHS).
