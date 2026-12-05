@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 20:58 (RaidMaster-Sitzung): wieder interner Wecker alle 15 Min. mit Blick ins Repo, dazu Sicherheits-Wecker alle 60 Min.; ohne Arbeit immer zuerst ins Repo (ersetzt 17:14).
 - 19:50 AHledger-Geschichte: zuerst die Top 300 (≈ 67 % des Umsatzes), danach der Rest stückweise und sanft (200 je Lauf, ≥ 6 s Pause, 1 Lauf/Std.).
 - 19:33 Anzeige nur "Marktwert" – nie "Gehirn"/"(x % eigene Preise)" im Spiel; Quelle nur im Protokoll/Entwicklermodus.
 - 19:25 Meine Auktionen: zwischen Preis und Günstigstes anzeigen, wie viele Angebote (und Stück) vor der eigenen Auktion liegen.

@@ -19,6 +19,14 @@ ABNAHME pruefung/gehirn-verlauf1 8bb4e73b (Supervisor 05.12. 21:05): angenommen 
   UND ≥ 12 Werte im Fenster (bei Lücken). Im Bericht: Anzahl Fälle vorher/nachher, gelerntes a mit 34 und 35 Ständen (soll gleich oder nah sein).
   Tests: Fall im ersten Tag zählt nicht; Fenster mit 11 Werten zählt nicht; Gegenprobe ohne Regel -> Test fällt. Danach training.yml mit Pin einsetzen (Supervisor).
 
+NACHPRÜFUNG main 2ae1b0fb + PIN (Supervisor 05.12. 21:25): Training/Gehirn auf main = 8bb4e73b (diff leer), Rest = 499925f6. Pin 2ae1b0fb in ahledger.yml
+  und historie.yml gesetzt, auf origin geprüft. Historie Lauf 2: 197 mit Geschichte, Zeitgrenze, gesamt 497, offen 6669, 1333 s. Lauf 3 20:10 UTC angestossen (Pin 2ae1b0fb).
+ABNAHME pruefung/verlauf1-fenster c04a4806 (Supervisor 05.12. 21:25): angenommen, darf auf main; danach Pin melden, dann setze ich training.yml ein.
+  Tests 464 grün (Worktree). Eigene Gegenprobe: fenster_voll ausgeschaltet -> 3 Tests fallen.
+  NACHGERECHNET auf meiner Rohkopie (34 Stände): 6'668 Fälle (Lernen 4'445 / Prüfen 2'223), gelernt a 0,1 (vorher bei mir 1,0), Prüfen Start 13,65 / 25,52 % –
+  genau deine Zahlen. Lern-Kurve glatt mit Minimum bei 0,1 (0,0 22,55 · 0,1 22,23 · 0,5 23,23 · 1,0 24,70 % Mittel). Anteil m24 = minBuyout im Lernen 22,0 %.
+  Hinweis: der Lern-Teil besteht heute aus EINEM Stand (04.12. 17:02) – mit jedem Tag mehr; Tor "nur übernehmen, wenn auf Prüfen besser" bleibt der Schutz.
+
 >>> NACHPRÜFUNG main + ABNAHME ahl-hist1-b (Supervisor 05.12. 20:40): main 2976b5d0 – gehirn/verlauf/historie/uploader je gegen den angenommenen Commit diff leer ✓,
   download md5 0ded27da (2.3.42) ✓. Pin 2976b5d0 gesetzt, Lauf grün ("Gehirn … an = ja …; Stufe 3b: zu wenige Fälle") ✓.
   ahl-hist1-b (c8fdb7c3): Tests selbst 449 ✓; Pfad mit Punkten laut Doku ✓; 7d ohne / 30d mit Schlüssel, Schlüssel nie gespeichert ✓; Top 300 (3 s), dann 200/6 s ✓.

@@ -6,6 +6,19 @@ ABNAHME 0.65.580 (Supervisor 05.12. 20:55) – AHS-TT-SCHOEN1 KORREKTUR 2: angen
   die zweite Zeile heisst "Letztes Angebot (vor …)". Die im Bericht Punkt 4 genannte Ausnahme AHS-TT-LABEL1 ist damit ersetzt.
   AHledger-Zeilen bleiben (KORREKTUR 2) – Frage Punkt 4: ja, so lassen.
 
+ABNAHME 0.65.581 (Supervisor 05.12. 21:25) – MA-ABBRUCH1, MA-AKTUALISIEREN1, SCAN-LEER1, EK-FLACKERN1 (A+B): angenommen MIT AUFLAGE (Gold/Buchhaltung).
+  md5 414fe585 = Bericht. SN: nur Seller.lua geändert (Freigabe 18:00), Buy.lua cmp gleich. addon_check: OK, kein FEHLER.
+  Tests UI_REAL: s528/s529/s530/s531 PASS (17/16/10/13); Gegenprobe 580 alle FAIL (8/9/1/7). Alte Abbruch-Tests s2, s3, s93, s270d, s405, s405b, s409, s411 auf 581 PASS.
+  Seller.lua Zeile für Zeile gelesen: nur Abbruch-Anzeige/-Bestätigung, Texte "Aktualisieren", X-Sperre 15 s, Server-Fehler -> Liste neu laden. Keine Preis-/Verkaufslogik.
+  AUFLAGE AHS-MA-ABBRUCH1-VERKAUFT (in 0.65.582): Se:ConfirmCancelFromList überspringt Zeilen mit o.sold – steht die abgebrochene Auktion in der neu gelesenen
+    Liste als VERKAUFT, gilt sie als "fehlt" und wird als Abbruch bestätigt. Folge (belegt im Code): AUCTION_CANCELLED -> Books BK:OnDepositLost (Anzahlung "verloren"
+    gebucht), MarketCore MK:Truth "abgebrochen" statt "verkauft", Meldung "Abgebrochen …". Verkauf zwischen Klick und Neuladen ist selten, aber möglich.
+    SOLL: Auktion in der Liste mit sold -> KEIN Abbruch: pendingCancel löschen, Protokoll "während des Abbruchs verkauft", kein AUCTION_CANCELLED, Verkauf läuft normal.
+    Dazu: Bestätigung nur mit einer Liste, die NACH dem Neuladen kam (ownedQueried ≥ c.listCheck bzw. Antwort auf diese Abfrage) – Verdacht, zu messen: eine zu früh
+    gelesene leere Liste (GetNumOwnedAuctions 0) würde sonst jeden offenen Abbruch bestätigen.
+    Tests: verkauft während Abbruch -> keine Abbruch-Buchung, kein depx, Truth "verkauft"; leere/alte Liste -> keine Bestätigung; Gegenprobe 581 FAIL.
+  Nebenfrage "0 unterboten": Erklärung angenommen (Kopf zählt nur, wo Abbrechen lohnt). Bitte im Tooltip des Kopfs sagen: "x unterboten, Abbrechen lohnt nicht".
+
 >>> ENTSCHEID NUTZER 05.12. 19:33 (Bild Rote Magiestofftasche, 0.65.579): "Marktwert Gehirn darf natürlich nicht stehen." -> Im Item-Tooltip (und überall in der Anzeige)
   heisst die Zeile nur "Marktwert" – KEIN "Gehirn", kein "(x % eigene Preise)". Die Quelle (Gehirn/eigen/AHledger, Anteil w) nur noch im Protokoll bzw. Entwicklermodus.
   Ersetzt die Anzeige-Vorgabe aus GEHIRN-AN1 ("Tooltip Marktwert: Gehirn (x % eigene Preise)"). Dazu (zu TT-SCHOEN1): die zweite Zeile "Marktwert (letztes Angebot vor …)"
