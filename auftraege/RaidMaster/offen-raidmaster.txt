@@ -64,6 +64,13 @@ BEFUND AHL-HIST1-TOP (Supervisor 05.12. 21:58, belegt): Historie Lauf 4 (20:37 U
   SOLL: zuerst die offenen Top 300 (Pause 3 s), danach im SELBEN Lauf mit dem Rest weiter (Pause 6 s) bis Grenze je Lauf / Zeitgrenze. Test + Gegenprobe
   (Top mit 4 offenen -> Lauf holt 4 + Rest). Klein, eilt (fertig ~1 Tag früher). Pin nach Annahme setze ich sofort (betrifft nur historie.yml).
 
+BEFUND AHL-HIST1-502 (Supervisor 05.12. 22:05, belegt): Historie Lauf 5 (20:50 UTC) brach nach 11:58 Min. ab: daten.GitHubError "GitHub antwortet 502
+  (Datei anlegen: Server Error)" in historie._sichern -> api.blob (daten.py Z. 511 -> _req Z. 474). Nur commit/Zweig setzen haben die 5xx-Wiederholung (_req_5xx,
+  ZEN-500); "Datei anlegen" (blob) und vermutlich "Baum anlegen" nicht. Ein blob ist inhaltsadressiert -> Wiederholen ist ohne Schaden.
+  SOLL: blob (und make_tree) bei 500/502/503/504 wie _req_5xx wiederholen; gilt auch für den Stunden-Job (gleiche daten.py). Abgerufene, noch nicht gesicherte
+  Items gehen bei Abbruch verloren (seit letzter Zwischensicherung, SICHERN_ALLE) -> im Bericht sagen, wie viele es waren. Test: 502 beim ersten blob -> zweiter
+  Versuch ok, Lauf grün; Gegenprobe ohne Wiederholung FAIL. Zusammen mit AHL-HIST1-TOP auf einen Prüfzweig. Lauf 6 von Hand 21:03 UTC neu gestartet.
+
 >>> ENTSCHEID NUTZER 05.12. 21:36 + AUFTRÄGE (Supervisor 21:45) <<<
   (A) GEHIRN-HIST-TRAIN1 ist VORRANG 1 ("intensiv betreiben"): alle geladene Geschichte, alle Items, Horizonte +24/+48/+72, alle Merkmale aus dem Plan;
       jeder 4-Std.-Lauf rechnet mit dem vollen Stand (Stichprobe nur, wenn 10 Min. nicht reichen – dann Workflow-Grenze anheben, nicht Daten weglassen).
