@@ -1,3 +1,8 @@
+>>> HINWEIS NUTZER 05.12. 19:56: "Wir sind Pro in GitHub." -> Konto GitHub Pro: 3'000 Actions-Minuten/Monat für private Repos (nicht 2'000 wie bisher gerechnet;
+  öffentliche Repos wie raidmaster zählen nicht). Grobe Rechnung Job-Repo: stündlicher Abruf ~720 Min./Monat (je Lauf als volle Minute), Geschichte einmalig ~400–700 Min.,
+  tägliches Training ≤ 10 Min. × 30 = 300 Min. -> ~1'700–1'800 von 3'000. Das tägliche Nachladen der Geschichte (NACHLADEN_TAGE) bleibt trotzdem aus (der Verlauf führt
+  sie weiter); bei Bedarf neu rechnen. In Berichten künftig mit 3'000 rechnen.
+
 >>> BEFUND AHL-HIST1-PFAD (HOCH, Supervisor 05.12. 20:00): Erster Lauf (Job-Repo historie.yml, Commit c1283f7c, ERSTLAUF=300, 18:52 UTC): "5 Abrufe (0 mit Geschichte),
   Ende: 5× 404 ohne einen Erfolg – Abruf-Pfad prüfen" – der 404-Schutz hat richtig gegriffen, nichts gesperrt ✓. URSACHE laut AHledger-Doku (ahledger.com/developers):
   Markt in der API mit PUNKTEN: GET https://api.ahledger.com/v1/prices/{market}/{itemId}?range=… mit market = "forever.pvp.horde.eu" (Schrägstriche nur in den Seiten-URLs).
