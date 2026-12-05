@@ -1,18 +1,19 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 05.12.2026 21:53 · Version 0.9.104 (in download/)
-download/ = 0.9.104 = neueste Version. Protokollfenster zeigt Text (PROT-LEER2), Testbericht FEHLER zuerst, Testroutine FEHLER 0.
-Keine offenen Aufträge. Blueposts-Hinweis "Eid des Lichts" (05.12.) geprüft: BS führt keine festen Dauern, nichts zu tun.
+## Stand 05.12.2026 23:08 · Version 0.9.105 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.104. 0.9.105 = BS-M1-NEU: Zeile AURA je Kampf mit echter Build-Nummer (vorher nur Schnittstelle 16001), PLAKETTE nennt
+Hauptschalter + nameplateShowAll, BS-PLAK1 setzt Haupt- und Unter-Einstellung. Daten 05.12. 21:27: Auren im Kampf weiter gesperrt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Offene Messungen auswerten, sobald Uploads kommen: PLAKETTE im Gruppenkampf (Leuchten lesbar?), LEISTUNG Speicher im längsten Rahmen,
-   ZAEHLER (Ton/Ziel, jetzt ungekürzt), WAFFE im Kampf, ABKLING.
-2. T279 Blizzard-Ziffern. Später Nr. 5 Tastenbelegung / Nr. 6 Gegner entzaubern; T249, T149.
+1. Bei "0.9.105 ANGENOMMEN" + Spieltest: prom.sh 0.9.105 (vorher git status sauber!).
+2. Upload nach 0.9.105 auswerten: AURA (Build 71309? gesperrt?), PLAKETTE (Hauptschalter vorhanden? freundlich max > 0?).
+3. Weitere Messungen: LEISTUNG Speicher, ZAEHLER, WAFFE im Kampf, ABKLING. T279. Später Nr. 5 / Nr. 6; T249, T149.
 
 ## Offen beim Nutzer
+- Spieltest 0.9.105: 1 Gruppenkampf mit Gift/Fluch auf einem Mitglied, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
