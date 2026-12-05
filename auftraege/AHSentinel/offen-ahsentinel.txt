@@ -1,3 +1,7 @@
+>>> HINWEIS AHS-AHL-ALTER1 (Supervisor 05.12. 07:10, Feldbeleg 06:44): AHledgerAPI "erstes Item: updated 1796358219" = 04.12. 04:23 UTC, also ~25 Std. alt
+  (das Addon bringt einen Schnappschuss mit, neu erst mit Addon-Update). Unsere Cloud-Tabelle ist stündlich. Bitte belegen (Datei/Zeile), dass AHS je Item
+  die NEUERE Quelle nimmt (updated vergleichen) und das Addon nur nutzt, wo die Cloud fehlt oder älter ist; sonst so bauen. Im Protokoll das Alter beider
+  Quellen zeigen. Klein, mit dem nächsten Release.
 >>> FELDBELEG 9 (Supervisor 05.12. 06:50 · Forever Horde · 0.65.569 · /ahs messen 06:39 mit AHledger-Addon 0.16.2 nach WoW-Neustart):
   M3 "AHledger ja (0.16.2)" ✓ · AHLEDGER-API "Markt forever/pvp/horde/eu · passt true" ✓ · Z0 7141 Items, mit AHledger 100 % (davon Addon 358) ✓.
   M2 ReplicateItems 266'631 Auktionen / 7'141 Items, bis Daten 14.4 s, gesamt 44.6 s. Eigene Arbeit 5 ms, längster eigener Takt 25.5 ms ✓.
