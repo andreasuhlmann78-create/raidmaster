@@ -111,6 +111,11 @@ ABNAHME pruefung/ahl-hist1-schnell c053e0fc (Supervisor 06.12. 00:15): angenomme
   (auf origin geprüft), Lauf 11 00:15 von Hand gestartet. Lauf 10 (alter Pin) zum Vergleich: 160 Items in 1338 s (~8,4 s je Item). Bitte auf main bringen;
   ahledger.yml/training.yml mit der nächsten Staffel.
 
+STAFFEL 06.12. ~21:40 (Supervisor 06.12. 00:45): Bitte bis 06.12. 20:00 GENAU EINEN Commit melden für ahledger.yml + training.yml mit: Stufe 3c + train4h +
+  Startpreise (Start.lua) + ahl-hist1-schnell/502b – aber OHNE Modell 3 und OHNE Prognose (hist_train/modell3 dürfen nicht wirken: training.py darf kein
+  "modell3" übernehmen). Achtung: pruefung/startpreise1 liegt auf 781d13b5 (= mit hist_train) – also Startpreise auf b59e3ab8-Basis neu aufsetzen oder
+  belegen, dass Modell 3 dort nicht übernommen werden kann. Modell 3 + Prognose dann am 07.12. ~21:40 mit einem zweiten Commit.
+
 >>> BEFUND AHL-HIST1-502b (HOCH, Supervisor 05.12. 23:50, belegt): Historie Lauf 9 (22:17 UTC, noch alter Pin a3ec573) brach nach 13:23 Min. ab:
   "GitHubError 502 (Datei lesen: Server Error)" in historie.lauf Z. 225 (Block lesen) -> daten.blob_text. Auch im NEUEN Stand b59e3ab8 liest blob_text
   (daten.py Z. 503–504) mit _req OHNE 5xx-Wiederholung – die Korrektur 2.3.43 deckt nur "Datei anlegen" und "Baum nur Änderungen" ab.
