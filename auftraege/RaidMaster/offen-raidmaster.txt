@@ -1,3 +1,13 @@
+>>> ENTSCHEID NUTZER 05.12. 17:34: "Das Gehirn muss sich nicht abschalten … es muss ganz einfach besser werden." -> AUFTRAG GEHIRN-BESSER1 (HOCH):
+  (1) Automatisches AUS entfernen: an bleibt true (modus "nutzer"). Der Prüfstein misst weiter und meldet im Bericht/Protokoll "gemessen schlechter/besser (x gegen y)"
+      – aber schaltet nichts ab. Tests anpassen (Gegenprobe: schlechter -> bleibt an, Meldung da).
+  (2) VERBESSERN, bis neu im Median UND Mittel messbar besser ist als alt (ehrliches Ziel 24–72 Std., ≤ 5 Stundenwerte): Plan Stufe 3 im nächsten Bericht, z. B.
+      a) Aufkauf/Spitze erkennen (Menge fällt stark, Preis springt – Beispiel Seidenstoffballen 05.12.: 1'378 -> 390 Stück, 9s05 -> 10s59) und dann nicht dem Angebot
+         folgen; b) Merkmale kombinieren statt nur minBuyout: med7/med30, Lage im Band low30–high30, Menge, Absatz (AHledger) – Gewichte je Warengruppe gelernt
+         (Fc:Group sobald AHS sie liefert); c) eigene Fehler zurückführen (Bias je Gruppe/Preisband korrigieren); d) k/h je Gruppe. Jede Stufe nur mit Messung
+         (alt gegen neu auf gereiften Fällen), Ergebnis-Zahlen im Bericht. Lernen weiter NUR aus eigenen Scans + aktueller Tabelle (Entscheid 04.12.).
+  (3) Ab 06.12. täglich im Bericht: gereifte Fälle, MdAPE/Mittel alt gegen neu, je Gruppe.
+
 >>> ABNAHME S2b Uploader 2.3.41 (9ebbc1c3, Zip md5 ee397a4c…) und S2c zentral (159055d9) – Supervisor 05.12. 17:10:
   S2b: md5 = Bericht ✓; Tests selbst 396 ✓; liest nur Werte, nie Schlüssel; strenger Kennungs-Filter; Lieferung stoppt nie ✓. ANGENOMMEN -> main/download.
   S2c: Tests selbst 406 ✓; nur Forever-Kennungen ohne "?", URL-sicher, ≤ 8 Märkte, ≤ 1/Std./Markt mit ETag, 429 bremst Lauf, eigener Zweig "maerkte" (nur neueste,

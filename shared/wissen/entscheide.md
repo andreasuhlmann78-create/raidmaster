@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 17:34 Gehirn schaltet sich NICHT automatisch ab; es muss besser werden (RaidMaster GEHIRN-BESSER1, Messung weiter, tägliche Zahlen). Ersetzt die Sicherung "aus bei ≥ 2 % schlechter" von 09:00.
 - 17:14 (an RaidMaster) Interner Wecker der RaidMaster-Sitzung beenden – RaidMaster schaut nur noch bei "repo"/neuer Nachricht ins Repo.
 - 17:03 Seitenfenster "Rechnung je Entzauberung" nicht mehr anzeigen; Rechnung läuft im Hintergrund, AHS prüft selbst (Protokoll/Testroutine). 16:59 Tooltip nur Optik und Textlänge anpassen, Inhalt bleibt, kein Shift.
 - 10:40 (Supervisor, abgeleitet aus Nutzer 09:00 "ganz einschalten") Gehirn Stufe B: auch Lohnt-bis/Heute-tun-Gewinne; Sniper/Buy/Wächter-Kauf bleiben eigen.
