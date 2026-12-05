@@ -1,0 +1,25 @@
+AHSentinel 0.65.570 – KENNUNG-FOREVER1 (HOCH, Befund Supervisor 05.12. 04:58, Feldbeleg 4 Forever) + Ergänzung Feldbeleg 5 (Era) – umgesetzt, zur Prüfung
+Zeit 06:53 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.569 aufgebaut (Vorrang Supervisor 05:35: TOC/Kennung/ERA-REALM1 vor R7 – R7 ist gebaut und wartet).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (nur Messen.lua, CHANGELOG; SN-Dateien unverändert; die Kennung ist weiter NICHT in Gebrauch – nur M1/Protokoll, MARKT-ALLE folgt)
+  - MS:RuleSet: Reihenfolge Hardcore -> Saison -> Realm-Name des Spiels -> CVar realmName -> NEU nur in Forever: (3) gemerkter Heimat-Realm
+    (A.db.homeRealm, Characters.lua merkt ihn, solange das Spiel ihn liefert) und (4) alte, vereinte Märkte ("Realm|Fraktion": db.markets mit
+    mergedInto = aktueller Markt, db.marketsUnited[*].src) – ALLE gefundenen Angaben müssen dasselbe Wort sagen, sonst "?" mit Quelle
+    "eigene Geschichte widersprüchlich (pvp/rp)"; (5) nur wenn (3)+(4) nichts sagen: Markt der AHledger-Datei (AHSentinelFremdDB, Format 1,
+    "forever.<regel>.…", nur normal/pvp/rp/rppvp); sonst "?" = kein Markt (nicht raten). Quelle steht in M1 ("Regelsatz pvp (eigene Geschichte
+    (Heimat-Realm))").
+  - Ausserhalb Forever keine Geschichte (Anniversary/Era: anderer Realm möglich; dort entscheidet der Realm-Name).
+  - MS:SameMarket(a, b) für MARKT-ALLE (Feldbeleg 5): ausserhalb Forever Vergleich OHNE Regelsatz-Teil ("?" darf bleiben, Realm eindeutig);
+    in Forever muss der Regelsatz gleich und bekannt sein ("?" passt nie); jedes andere "?" passt nie; Fraktion/Region/Realm müssen gleich sein.
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s514_kennung_forever (19): a) nichts -> ?; b) Heimat-Realm PvP -> forever.pvp.horde.eu, Quelle genannt; c) alter Markt (mergedInto) -> pvp;
+    d) marketsUnited.src -> pvp; e) Widerspruch PvP/RP -> ? (auch mit AHledger-Datei); f) nur AHledger-Datei rp -> rp, falsches Format -> ?;
+    g) Realm-Name des Spiels geht vor; h) Anniversary ohne Geschichte; i) SameMarket Era/Forever/Fraktion; j) M1-Zeile mit Realm leer -> Regelsatz pvp.
+    12 Sprachen PASS; Gegenprobe 0.65.569 FAIL (11: b–d, f, j u. a. – Regelsatz bleibt "?").
+  s501_messen_alle 24/24 (dazu altes AH zhCN 24/24), s501b_messen_kennung 14/14, Paar s501c_a/_b 5/5 + 9/9: PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 773 bestanden, 0 fehlgeschlagen (Gesamt 2168 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+3. IM SPIEL (Forever): /ahs messen -> M1 "Regelsatz pvp (eigene Geschichte (Heimat-Realm …))", KENNUNG forever.pvp.horde.eu.
+md5 Zip: 3eb2a2651a1c5935c813beef8e8a4cff
+NÄCHSTE: 0.65.571 ERA-REALM1 (gebaut), 0.65.572 AHS-HEUTE-SUMME1 (vor R7), 0.65.573 R7 (gebaut); dann Hilfe-Fusszeile esES/ruRU, VS-RUCKEL2, Prüfstein.

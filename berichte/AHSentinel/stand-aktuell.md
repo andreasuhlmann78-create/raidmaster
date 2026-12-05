@@ -1,16 +1,14 @@
-# Stand 05.12.2026 06:12 · Version 0.65.569 veröffentlicht (R4 Angebotsdruck + TOC-RETAIL1, zur Prüfung); bis 568 abgenommen · DAUERLAUF 24/7
+# Stand 05.12.2026 06:53 · Version 0.65.570 veröffentlicht (KENNUNG-FOREVER1, zur Prüfung); bis 569 abgenommen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- 0.65.570 R7 Rendite-Rang (/tmp/claude-0/ahs570, s513 im Scratchpad, 12 Sprachen grün) – Test anhängen, FULL, veröffentlichen.
-- 0.65.571 KENNUNG-FOREVER1 gebaut (/tmp/claude-0/ahs571, s514 im Scratchpad, noch nicht gelaufen).
+- 0.65.571 ERA-REALM1 gebaut (/tmp/claude-0/ahs571, s515 im Scratchpad) – testen, FULL, veröffentlichen.
 
-## Nächste Schritte (Reihenfolge)
-1. 570 R7 -> 571 KENNUNG-FOREVER1 (HOCH).
-2. ERA-REALM1 (HOCH): Scan-Sperre und letzter Scan je Markt statt db.lastScanTime je Client (44 Stellen); getAll-Sperre des Servers abfragen statt lokal sperren.
-3. Hilfe-Fusszeile esES/ruRU (s478, 252 > 210 px) – kürzere Übersetzungen.
-4. VS-RUCKEL2 (MITTEL): M2 eigene Rechenzeit je Bild (Portionen-Uhr); Era getAll 123 ms, Forever 70 ms, Retail 90 ms.
-5. Prüfstein: 300 offene Fälle nach einem Scan – Auswahl prüfen. RETAIL-MARKT1 (MITTEL, zu MARKT-ALLE): Retail AH fraktionsübergreifend.
-6. MARKT-ALLE nach Kennung; W4 Entwurf; GEHIRN Stufe 2 nach erster Parameterdatei.
+## Nächste Schritte (Reihenfolge, Vorrang Supervisor 05:35/06:35)
+1. 571 ERA-REALM1 (Sperre/letzter Scan je Realm, altes AH: Server-Antwort vor eigener Sperre).
+2. 572 AHS-HEUTE-SUMME1: unplausibel/lernt noch nicht in Summe und Kapitalbedarf, ans Ende, Betrag grau; Fusszeile "… dazu n ungeprüft".
+   Nebenbefund Marktrichtung "0 von 5 Tagen" prüfen/begründen.
+3. 573 R7 Rendite-Rang (gebaut in /tmp/claude-0/ahsR7 auf 569, s513 im Scratchpad) – auf 572 übertragen.
+4. Hilfe-Fusszeile esES/ruRU (s478); VS-RUCKEL2 nur Messung (Nutzer spürte nichts); Prüfstein 300 Fälle; RETAIL-MARKT1 zu MARKT-ALLE.
 
 ## Offen beim Nutzer
 - Messungen 05.12. geliefert (Feldbelege 3–5). ANN-DURCH1 im Spiel bestätigt.
