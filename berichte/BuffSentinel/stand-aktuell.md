@@ -1,6 +1,6 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 05.12.2026 23:08 · Version 0.9.105 (Testversion in announce/, wartet auf Annahme)
+## Stand 05.12.2026 23:31 · Version 0.9.105 (Code angenommen 23:30, download/ erst nach Daten)
 download/ = 0.9.104. 0.9.105 = BS-M1-NEU: Zeile AURA je Kampf mit echter Build-Nummer (vorher nur Schnittstelle 16001), PLAKETTE nennt
 Hauptschalter + nameplateShowAll, BS-PLAK1 setzt Haupt- und Unter-Einstellung. Daten 05.12. 21:27: Auren im Kampf weiter gesperrt.
 
@@ -13,7 +13,7 @@ Nichts angefangen.
 3. Weitere Messungen: LEISTUNG Speicher, ZAEHLER, WAFFE im Kampf, ABKLING. T279. Später Nr. 5 / Nr. 6; T249, T149.
 
 ## Offen beim Nutzer
-- Spieltest 0.9.105: 1 Gruppenkampf mit Gift/Fluch auf einem Mitglied, Upload.
+- Daten zu 0.9.105 kommen durch normales Spielen (Nutzer 05.12. 23:04); Upload 23:13 noch ohne 0.9.105.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
