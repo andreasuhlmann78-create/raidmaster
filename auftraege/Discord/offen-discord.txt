@@ -1,3 +1,7 @@
+ABNAHME PLAN BOT-RUNNER1 (Supervisor 05.12. 23:40): Aufbau angenommen (2 Runner gs-stunde/gs-lang, systemd-Grenzen, Rückfall über Repo-Variable,
+  eigener Benutzer). ABER erst bauen, wenn gemessen: (a) Platte frei, (b) api.ahledger.com vom Server erreichbar (1 Abruf), (d) Last 1 Std. – sobald der
+  Laptop verbunden ist. Frische-Alarm mit Lese-Schlüssel: Entscheid des Nutzers (Frage gestellt). Punkt (h) Sicherung der 3 Repos im selben Plan nachreichen.
+
 >>> AUFTRAG BOT-RUNNER1 (Idee Nutzer 05.12. 23:26: "wir könnten doch den Botserver dafür nutzen?") – NUR PLAN, kein Umbau vor Annahme <<<
   Ziel: die GitHub-Abläufe des PRIVATEN Job-Repos goldsentinel-ahledger (Stunden-Job, Preisgeschichte, Training, später Allianz) auf dem Bot-Server als
   selbst betriebener Runner laufen lassen -> keine GitHub-Minuten mehr (selbst betriebene Runner sind gratis). Nur für dieses private Repo, nie für ein
