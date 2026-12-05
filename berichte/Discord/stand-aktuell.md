@@ -1,10 +1,11 @@
 # Stand Discord-Sitzung
 
-## Stand 05.12.2026 23:36 · Bot 1.5.204
+## Stand 05.12.2026 23:46 · Bot 1.5.204
 
 ## Gerade in Arbeit
-- BOT-RUNNER1: PLAN abgelegt (2026-12-05-2329-bot-runner1-plan.txt), zur Prüfung, kein Umbau vor Annahme.
-  Offen: Messungen M1/M2/M4 (Platte, AHledger-Erreichbarkeit, Rechte /opt/raidmaster) – brauchen den Laptop (ssh).
+- BOT-RUNNER1: Plan angenommen (23:40) bis auf Messungen (a Platte, b AHledger erreichbar, d Last 1 Std.); (h) Sicherung nachgereicht
+  (2026-12-05-2345-bot-runner1-h-sicherung.txt). Messungen an "Homezugriff" übergeben (2026-12-05-2343-uebergabe-homezugriff-bot-runner1.txt);
+  sonst selbst messen, sobald der Laptop verbunden ist. Erst danach bauen (runner_einrichten.sh).
 - W4-MESSEN Teil 1+2 angenommen (05.12. 09:10). Klein offen: 36 leere Progression-Gruppen beim MN8c-Lauf nachsehen.
 - Server-Zugang: Laptop des Nutzers (device_bash), ssh mit Schlüssel aus Documents/RaidMaster-Server.
 

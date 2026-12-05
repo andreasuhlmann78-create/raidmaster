@@ -1,0 +1,24 @@
+Bericht Discord-Sitzung – BOT-RUNNER1 Punkt (h): Daten auf dem Server / Server als zweite Sicherung – PLAN, zur Prüfung
+Stand 05.12.2026 23:45 (Europe/Zurich). Bezug: Frage des Nutzers 23:28 "alle GitHub-Daten auf dem Server ablegen?", Vorschlag Supervisor (h).
+
+BEWERTUNG
+- GitHub bleibt die gemeinsame Ablage: Alle Sitzungen (Cloud) lesen und schreiben dort; den Server erreichen sie nur über den PC/Laptop des
+  Nutzers. "Alles nur auf dem Server" würde jede Sitzung von einem eingeschalteten, verbundenen Rechner abhängig machen -> NICHT empfohlen.
+- Der Server wird zusätzlich: (1) Arbeitsplatz der Runner (BOT-RUNNER1), (2) Zwischenspeicher (Rohdaten Geschichte/Verlauf lokal für schnelles
+  Training, gehört dem Runner-Benutzer, wird nie veröffentlicht), (3) ZWEITE SICHERUNG der drei Repos.
+
+SICHERUNG (Vorschlag, gebaut erst nach Annahme und Messung M5)
+- Was: raidmaster (öffentlich), goldsentinel-daten (privat), goldsentinel-ahledger (privat) als git bundle (ganze Geschichte, eine Datei je Repo).
+- Wann: täglich 03:41 (systemd-Timer, Benutzer gsrunner), 7 Stände je Repo, ältere löschen; vorher Platz prüfen (Abbruch mit Meldung, wenn
+  < 2 GB frei – Lehre aus DC-UPL1, volle Platte).
+- Zugang: ein eigener feiner Lese-Schlüssel (nur Contents lesen, nur diese 3 Repos, Ablaufdatum) – trägt der Nutzer selbst auf dem Server ein,
+  nie im Repo/Chat. Ablage /home/gsrunner/sicherung, Rechte 700. Verschlüsselung: Platte des Servers ist nicht öffentlich und nur dieser Benutzer
+  liest; zusätzlich verschlüsseln (z. B. gpg mit Passwort beim Nutzer) nur, wenn der Nutzer es will – Entscheid Nutzer.
+- Prüfung: nach jeder Sicherung "git bundle verify"; das Ergebnis (OK/Fehler, Grösse) meldet der Bot einmal täglich als Zeile im Protokoll,
+  bei Fehler in #bot-befehle.
+- Wiederherstellen: git clone <bundle> <ordner> – Anleitung kommt in RaidMasterBot/ANLEITUNG.md.
+- Platzbedarf: zu messen (M5 in der Übergabe 2026-12-05-2343). Hinweis: raidmaster war am 27.11. ~0,9 GB (seit DC-ANN2 kleiner, Geschichte bleibt
+  gross) – 7 Stände × 3 Repos können mehrere GB brauchen -> evtl. nur 3 Stände für raidmaster (öffentlich, liegt ohnehin bei GitHub).
+
+Offen beim Nutzer: (1) Lese-Schlüssel für den Frische-Alarm (Plan e), (2) Sicherung ja/nein und verschlüsselt ja/nein.
+Plan, zur Prüfung. Kein Umbau vor Annahme und Messungen.

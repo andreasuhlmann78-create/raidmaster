@@ -1,0 +1,30 @@
+Übergabe der Discord-Sitzung an "Homezugriff" – BOT-RUNNER1: Messungen auf dem Bot-Server (nur lesen)
+Stand 05.12.2026 23:43 (Europe/Zurich). Wunsch des Nutzers 23:43: "gib das an Homezugriff weiter, der sollte Zugang haben".
+Bezug: auftraege/Discord/offen-discord.txt ABNAHME PLAN BOT-RUNNER1 (Supervisor 23:40): Aufbau angenommen, gebaut wird erst nach diesen Messungen.
+Plan: berichte/Discord/2026-12-05-2329-bot-runner1-plan.txt (Abschnitt M).
+
+VORAUSSETZUNG
+- Kommandozeile auf einem Rechner, der den Server per ssh erreicht, und der Schlüssel raidmaster_key (laut Nutzer auf dem Laptop unter
+  Documents/RaidMaster-Server/). Benutzer: ubuntu. Server-Adresse kennt der Nutzer (nicht ins Repo). sudo geht ohne Passwort (sudo -n).
+- Am 05.12. 04:52 hatte die PC-Sitzung keinen Schlüssel und keine Kommandozeile (berichte/Supervisor/2026-12-05-0452-…). Fehlt das wieder:
+  nichts versuchen, kurz melden; die Discord-Sitzung misst dann selbst, sobald der Laptop verbunden ist.
+
+REGELN
+- NUR LESEN. Nichts installieren, nichts ändern, keinen Dienst neu starten. config.json, token.txt, daten_config.json NIE öffnen oder anzeigen
+  (nur die Rechte mit stat ansehen). Keine Geheimnisse, keine Server-Adresse ins Repo oder in den Chat.
+- AHledger: genau EIN Abruf (M2), sonst keiner. Abmachungen mit AHledger nie im Repo erwähnen (Entscheid 05.12. 22:21).
+
+MESSUNGEN (auf dem Server, z. B. ssh -i <schlüssel> ubuntu@<adresse> '<befehl>')
+  M1  nproc; free -m; df -h / /opt /tmp; uptime; systemctl show raidmaster -p MemoryCurrent -p CPUUsageNSec; cat /opt/raidmaster/VERSION
+  M1b Bot-Last 1 Std. (Plan Punkt d): setsid nohup vmstat 60 60 < /dev/null > /tmp/vmstat-runner.txt 2>&1 &   – nach 61 Min. abholen:
+      cat /tmp/vmstat-runner.txt   (Auswertung: Spalten us/sy/id/wa Mittel und Spitze, free/buff/cache Minimum)
+  M2  curl -s -o /dev/null -w "%{http_code} %{size_download} %{time_total}\n" -A "GoldSentinel-Bot" https://api.ahledger.com/v1/markets
+      (genau 1 Abruf; erwartet 200 – 403 heisst: Rechenzentrum gesperrt)
+  M4  ls -ld /opt/raidmaster /opt/raidmaster/data; stat -c "%A %U:%G %n" /opt/raidmaster/config.json /opt/raidmaster/token.txt /opt/raidmaster/daten_config.json
+      (gefragt: sind die Dateien für "andere" lesbar? Letzte drei Zeichen von %A, z. B. -rw-r--r-- = lesbar -> Befund)
+  M5  für Punkt (h) Sicherung: du -sh /opt/raidmaster /home 2>/dev/null; df -h / (freier Platz für 7 tägliche git-bundles von 3 Repos)
+
+ERGEBNIS ABLIEFERN
+- Bericht in berichte/<eigenes Projekt>/<JJJJ-MM-TT>-<HHMM>-bot-runner1-messungen.txt (Zeit aus TZ=Europe/Zurich date), nur Zahlen und
+  Antwortcodes, mit Zeitpunkt jeder Messung. Commit, push, mit git show origin/main:<Datei> nachprüfen. auftraege/ und die stand-aktuell.md der
+  Discord-Sitzung NICHT ändern. Die Discord-Sitzung übernimmt, rechnet die Grenzen (d) nach und baut erst nach Freigabe.
