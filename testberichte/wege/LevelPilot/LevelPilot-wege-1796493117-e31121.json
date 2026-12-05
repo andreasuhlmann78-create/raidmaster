@@ -1,0 +1,96 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 49,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1796493117-e31121",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 253527,
+   "map": 2652,
+   "new": [
+    72.6,
+    31.4
+   ],
+   "nopack": true,
+   "t": 1796492663
+  },
+  {
+   "id": 254674,
+   "map": 2652,
+   "new": [
+    69.6,
+    71.7
+   ],
+   "nopack": true,
+   "t": 1796492463
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 49,
+   "m": 2652,
+   "q": 93404,
+   "t": 1796492474
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 2652,
+   "q": 93601,
+   "t": 1796492474
+  },
+  {
+   "a": "T",
+   "l": 49,
+   "m": 2652,
+   "q": 93601,
+   "t": 1796492663
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 2652,
+   "q": 93604,
+   "t": 1796492663
+  }
+ ],
+ "time": 1796493117,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "2652|o|Verlorene Gärten",
+      "2652|o|Verlorene Gärten"
+     ],
+     "n": 2,
+     "p": [
+      69.3,
+      72,
+      69.3,
+      71.2
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 2652,
+   "name": "Shen'dralas"
+  }
+ ]
+}
