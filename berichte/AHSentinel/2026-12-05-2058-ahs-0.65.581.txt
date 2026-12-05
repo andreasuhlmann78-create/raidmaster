@@ -1,0 +1,54 @@
+AHSentinel 0.65.581 – AHS-MA-ABBRUCH1, AHS-MA-AKTUALISIEREN1, AHS-SCAN-LEER1, AHS-EK-FLACKERN1 (A+B) – umgesetzt, zur Prüfung
+Zeit 20:58 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.580 aufgebaut. SN-Datei geändert: NUR Seller.lua (Freigabe Nutzer 18:00, Abbruch-Anzeige);
+Buy.lua NICHT geändert (EK-FLACKERN1 B ohne Buy.lua gelöst).
+Projekt-Sitzung AHSentinel
+
+1. AHS-MA-ABBRUCH1 (Ursache belegt durch das Protokoll 17:25:10–14 des Nutzers: AUCTION_CANCELED kommt in Forever mit "113" statt der auctionID)
+  Seller.lua (nur Abbruch-Anzeige, geänderte Stellen – diff 0.65.580 -> 0.65.581, 52 Zeilen +/-):
+   - Z. 448 / 2155: Texte nennen den Knopf "Aktualisieren" statt "Unterbietung prüfen" (nur L[...]-Schlüssel, AKTUALISIEREN1).
+   - Z. 1781–1796 (Se:ReadOwned, neu Se:ConfirmCancelFromList): offener Abbruch mit NICHT passender ID -> bestätigt, wenn die abgebrochene Auktion in der neu
+     gelesenen eigenen Liste fehlt (Zeile weg, Meldung, Ereignis AUCTION_CANCELLED wie bisher).
+   - Z. 1981–1984 (Se:Cancel, nach den Prüfungen "verkauft"/"nicht gefunden"): X gesperrt, solange ein Abbruch offen ist (< CANCEL_OWN_S 15 s).
+   - Z. 2038 Se.CANCEL_OWN_S = 15.
+   - Z. 2050–2061 (Se:CancelForeign): fremde ID bleibt "fremd" (DG1300 D1 / Testroutine T580 unverändert erfüllt: gescheiterter Kauf meldet auch
+     AUCTION_CANCELED) – kommt sie ≤ 15 s nach dem eigenen Klick, wird einmal die eigene Liste neu geladen ("fremd (ID passt nicht – eigene Auktionen werden geprüft)").
+     Erster Entwurf (fremde ID sofort als eigen zählen) widersprach T580 – im 1. FULL-Lauf gefunden, verworfen.
+   - Z. 2110–2131 (Se:OnCanceled -> neu Se:FinishCancel): Abschluss-Teil unverändert ausgelagert; merkt nur passende IDs (Forever: dieselbe 113 für zwei Abbrüche);
+     Protokoll nennt "(ID passte nicht; Auktion fehlt in der eigenen Liste x s nach dem Klick -> bestätigt)"; nach Bestätigung über die Liste kein zweites Laden.
+   - Z. 2398–2403 (AUCTION_HOUSE_SHOW_ERROR bei offenem Abbruch): statt rot "Abbrechen fehlgeschlagen." -> "Abbruch nicht bestätigt – deine Auktionen werden neu
+     geladen." + Se:QueryOwned().
+   Keine Preis-/Verkaufslogik geändert.
+  LegacyAH (a): nicht geändert – der Fall im Feld kam NICHT über LegacyAH (Protokoll "Quelle Spiel", Forever nutzt C_AuctionHouse); kein Beleg für den Fall dort.
+  Diag.lua (c): ABBRECHEN und TT-RECHNUNG werden auch ohne Entwicklermodus behalten (NODEV).
+  Nebenfrage "0 unterboten" (Bild 17:51, auch 19:22): so gewollt – Status "liegen" = unterboten, aber Abbrechen kostet mehr Gebühr als es bringt (Seller.lua Z. 1830,
+  CancelWorth); der Kopf zählt nur "unterboten" (Abbrechen lohnt). Zeile zeigt "liegen lassen" mit Grund im Tooltip. Neu in 0.65.582: Spalte "Vor dir" (VORMIR1).
+2. AHS-MA-AKTUALISIEREN1 (Nutzer 17:54): EIN Knopf "Aktualisieren" (UI_Auctions.lua): eigene Auktionen neu laden UND sofort die Angebote aller bekannten
+  Auktionen prüfen (Se:CheckUndercuts – Takt/Drossel wie bisher "Unterbietung prüfen"); bringt die neu geladene Liste Auktionen ohne geprüften Preis (Status "?"),
+  werden diese danach geprüft (nie alles doppelt). Während der Prüfung: Knopf "Prüfen abbrechen", Fortschritt "Prüfe 2 von 5 Items …"; Klick bricht ab (Warte-
+  schlange der Runde geleert, Runde abgeschlossen). Knopf "Unterbietung prüfen" entfernt (p.checkBtn = derselbe Knopf für alte Aufrufer/Tests). Texte und Hilfe
+  (12 Sprachen) nennen jetzt "Aktualisieren". Seller.lua nur aufgerufen.
+3. AHS-SCAN-LEER1 (Vollscan.lua, UI_Main.lua): Versuch ohne Ergebnis (keine Antwort 90 s / leere Liste) -> A.db.lastScanTime zurück auf den Wert vor dem Versuch
+  (auch unter dem Markt-Schlüssel, NoteScanKeyTime), db.lastScanFail, fullScan.lastFail; nächster Versuch nach MIN_GAP_FAIL 5 Min. (Entscheid Supervisor), nach Erfolg
+  wieder 15 Min.; Meldung mit Grund und Minuten; Statusleiste "(letzter Versuch ohne Antwort vor x)". DB_SHAPE ergänzt.
+4. AHS-EK-FLACKERN1 (UI_Buy.lua, UI_Main.lua – Buy.lua unverändert):
+  B: während der Suche feste Reihenfolge (p:StableOrder): die erste Liste der Suche wird normal sortiert und gibt die Ränge je Item; spätere Listen (Live+Scan, Live)
+     behalten die Plätze, Varianten eines Items beim Item, neue Items ans Ende; Fächer je Rang (keine Vergleichssortierung, kein Ruckeln). Nach der Suche einmal normal
+     sortiert. Spalte angeklickt -> neu nach der Spalte. UI_Main t:Sort überspringt bei noSort.
+  A: Klick auf einen PLATZ der Liste, an dem innerhalb der letzten 1 s (gleiche Suche) ein anderes Item hinkam -> nicht angenommen, Meldung "Liste wurde eben
+     aktualisiert – bitte nochmals klicken." (je Platz, nicht die ganze Liste: sonst wäre während einer langen Suche mit Seiten alle < 1 s nie ein Klick möglich –
+     im 1. FULL-Lauf an s11 gefunden; ein neuer Preis derselben Zeile sperrt nicht, er öffnet dasselbe Item.)
+5. TESTS (UI_REAL)
+  s528_ma_abbruch_forever_id (17): echter Abbruch im Nachbau, Ereignis kommt mit 113 -> über die eigene Liste bestätigt, Zeile weg, kein offener Abbruch, Meldung;
+    zweiter Abbruch wieder mit 113 -> auch weg; X während offenem Abbruch gesperrt; fremde Meldung ohne Klick -> nichts; Server-Fehler -> keine rote Meldung, Liste
+    neu geladen. 12 Sprachen PASS; Gegenprobe 580 FAIL 8. Testroutine T580 (DG1300 D1) weiter grün.
+  s529_scan_leer (16): keine Antwort -> letzter Scan zurück, Fehlversuch gemerkt, Meldung mit Grund, nächster Versuch ≤ 5 Min.; leere Liste ebenso; echter Scan danach
+    setzt "letzter Scan", wieder 15 Min. 12 Sprachen PASS; Gegenprobe 580 FAIL 9.
+  s530_ek_liste_stabil (10): erste Liste sortiert, Live -> Plätze bleiben, Varianten beim Item, neues Item ans Ende; neue Suche/Spalte -> neu; Klicksperre 1 s nur
+    für den geänderten Platz, anderer Platz sofort klickbar.
+    12 Sprachen PASS; Gegenprobe 580 FAIL.
+  s531_ma_aktualisieren_eins (13): ein Knopf; nach "Aktualisieren" werden die Angebote geprüft und die Unterbietung erkannt; Fortschritt; Abbruch. 12 Sprachen PASS;
+    Gegenprobe 580 FAIL 7.
+  FULL geteilt (run_par.sh, PAR=2, allein): 794 bestanden, 0 fehlgeschlagen (2. Lauf, Gesamt 2145 s; 1. Lauf 20 Fehler: T580/DG1300 D1 (fremde ID sofort als eigen) und Klicksperre für die ganze Liste – beides umgebaut, siehe 1. und 4.). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 414fe585be9873073656a2ae79731cd4
+NÄCHSTE: 0.65.582 VERKAUFT1 + SOUND1 + VORMIR1 (gebaut, Tests offen), dann S2d Maerkte.lua (maerkte_format == 2).
