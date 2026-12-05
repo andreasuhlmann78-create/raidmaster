@@ -1,0 +1,53 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe "Blueposts", Lauf 05.12.2026 07:50 MEZ (06:50 UTC). Letzter Stand: 04.12.2026 21:51 MEZ.
+Quellen: Hotfix-Thread US 2403040 Post #19 DIREKT gelesen (Blizzard-Forum). Gefunden per Websuche (Thread heisst jetzt
+"WoW: Forever Hotfixes - December 4, 2026"). Class-Tuning-Post 2438971 weiter NICHT direkt lesbar (Abruf ohne Erlaubnis).
+Keine Schwere HOCH, kein MITTEL. Nichts zu Auktionshaus, Einzahlung, Post, Händlerpreisen, Berufen/Rezepten,
+Addon-API/Interface, Chat, Gilde, Raid-Sperren. Schliesskassetten-Fix und Rückkehr der Schurkengifte zu BoE weiter
+nicht gemeldet (Websuche ohne Treffer).
+
+NEUER POST
+A) Kaivax #19 "WoW: Forever Hotfixes - December 4, 2026" (05.12.2026 02:13 UTC)
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-4-2026/2403040/19
+   EU-Fassung vermutlich 639885/16 (nur Suchtreffer, nicht gelesen).
+   Inhalt (in eigenen Worten):
+   - Jäger: Schaden aller Spezialisierungen gesenkt (auch PvP-Burst). Strider Kick teilt jetzt die Abklingzeit mit
+     Gezieltem Schuss und Mehrfachschuss (Tooltip folgt später). Arkaner Schuss ca. -30 % (alle Ränge). Mal des Jägers
+     90 RAP statt 143 (höchster Rang, tiefere Ränge entsprechend). Aura des Volltreffers 90 RAP statt 100. Lone Wolf
+     15 % statt 20 %. Salve (Volley) neu mit 30 s Abklingzeit. Summon Hawk ca. -25 % (gleicht ungewollte Erhöhung aus).
+   - Dungeon Blackmaw Hold: Elder Bloodmanes Purge entfernt keine Spieler-Buffs mehr.
+   - Quest "The Great Masquerade": Reginald Windsor immun gegen Kopfnuss u. ä.
+   Status: AKTIV (Hotfix-Liste vom 04.12.).
+
+   Folgerung zur Aufteilung "Class Tuning December 4-7" (Kaivax 2438971): In #19 stehen NUR die Jäger-Werte.
+   Druide-Bedrohung (Zermalmen 1.2), Paladin RF +80 %, Schurke, Schattenpriester, Schamane fehlen in #19 ->
+   Verdacht, zu prüfen: diese kommen mit Welle 2 am 07.12. (nicht belegt, bis der Hotfix-Post vom 07.12. sie nennt).
+
+BEWERTUNG JE PROJEKT
+1) BuffSentinel – NIEDRIG (Hinweis, kein Fehler)
+   Data/Hunter.lua (download/BuffSentinel-0.9.104.zip): Aura des Volltreffers als Buff (spell 19506) ohne festen
+   RAP-Wert; Abklingzeiten kind="cd" (aimed 19434, multishot 2643, arcaneshot 3044, summonhawk) kommen aus dem Client
+   -> geteilte Abklingzeit von Strider Kick wird automatisch richtig angezeigt. Salve hat jetzt eine Abklingzeit
+   von 30 s und ist bisher kein Eintrag; optional später als kind="cd" ergänzen (Wunsch, kein Fehler).
+   Blackmaw Hold: Buffs bleiben jetzt beim Purge -> keine falschen "Buff fehlt"-Warnungen mehr in diesem Kampf.
+   Vorschlag Test (falls Supervisor überträgt): T-BP-2026-12-05-1 – Jäger Treffsicherheit im Testmodus: Gezielter Schuss
+   auslösen, danach zeigen Mehrfachschuss/Strider Kick dieselbe Restzeit (aus GetSpellCooldown, kein fester Wert).
+
+2) ThreatSentinel – NIEDRIG (nur Hinweis)
+   Jäger-Schaden gesenkt -> etwas weniger Bedrohung durch Jäger; ThreatSentinel liest Bedrohung aus dem Client, keine
+   festen Werte (siehe Entwurf 04.12.). Der Messauftrag zu DEFICIT_DRUID (T-BP-2026-12-04-1) erst nach dem 07.12.
+   messen, weil die Druiden-Änderung laut #19 vermutlich noch nicht aktiv ist.
+
+3) LevelPilot – NIEDRIG (nur Hinweis)
+   Quest "The Great Masquerade": Reginald Windsor nicht mehr per Kopfnuss u. ä. ausschaltbar. Nur relevant, falls
+   LevelPilot zu dieser Quest einen Tipp hat (nicht geprüft, kein ZIP in download/).
+
+4) AHSentinel / ProfessionSentinel / GuildSentinel / RaidMaster / Discord – nichts.
+
+VORGEMERKT
+- 07.12. Class Tuning Welle 2: Hotfix-Post lesen; Druide/Paladin/Schurke/Priester/Schamane als aktiv vermerken.
+- 09.12. 15:00 PST (10.12. 00:00 MEZ) Raid-Öffnung.
+- Schliesskassetten-Fix und Schurkengifte BoE: weiter suchen.
+
+VORGESCHLAGENE NACHRICHTEN: keine (nur NIEDRIG; Supervisor entscheidet, ob er Hinweise in offen-*.txt überträgt).
