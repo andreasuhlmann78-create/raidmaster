@@ -1,3 +1,10 @@
+>>> FORMAT 2 BESTÄTIGT MIT ÄNDERUNG (RaidMaster Bericht 1846, übertragen Supervisor 19:10) – WICHTIG für den AHS-Leser:
+  Fremd.lua bleibt Format 1 (sonst verlieren alle AHS ≤ 0.65.579 die AHledger-Preise – AHS Fremd.lua Z. 147 prüft format == 1). Weitere Märkte kommen in einer
+  EIGENEN Datei AHSentinel_Fremd/Maerkte.lua (in der .toc nach Fremd.lua/Param.lua): AHSentinelFremdDB.maerkte_format = 2, AHSentinelFremdDB.maerkte = { ["<kennung>"]
+  = { quelle, stand, geholt, veraltet = true|nil (> 48 Std.), felder = { 8 Namen }, items } }; maerkte["forever.pvp.horde.eu"] = Verweis auf die Format-1-Werte.
+  AHS-Leser: auf "maerkte_format == 2" prüfen (nicht format == 2); fehlt Maerkte.lua -> wie heute Format 1. Je Figur Markt über AHSentinelDB.markt. Bitte so bauen
+  (eigene Version, Test mit beiden Dateien und mit nur Fremd.lua, alte Clients nie brechen).
+
 >>> ABNAHME 0.65.579 (DE-MATPREIS1 + Rechnung je Entzauberung nur im Hintergrund) – Supervisor 05.12. 18:30: md5 48647b54… = Bericht; SN gleich ✓; diff nur
   Tooltip.lua/Version/CHANGELOG ✓; addon_check OK ✓. s526 selbst 579 PASS 18/18, Gegenprobe 578 FAIL 6 ✓; s526b 579 PASS 17/17, 578 FAIL ✓.
   WICHTIG belegt: Kaufgrenzen/Sniper-Entzauberziele/"Lohnt bis" rechnen über D:MatPrice (Ausreisser > 3 × Median zählen nicht) und blieben bei 14s48/75s gleich –

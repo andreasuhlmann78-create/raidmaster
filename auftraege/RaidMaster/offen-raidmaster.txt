@@ -1,3 +1,11 @@
+>>> ABNAHME GEHIRN-BESSER1 (1) (89fb36f0) + Stufe 3a (d2c3c4c8) + S2d-1 Uploader 2.3.42 (c274068b, Zip md5 0ded27da…) – Supervisor 05.12. 19:10:
+  Tests selbst im Worktree: 413 / 414 / 423 bestanden ✓; 3a baut auf (1) auf ✓; md5 2.3.42 = Bericht ✓.
+  (1) nie mehr aus, Meldung statt Schalter, AN_REGEL 2 rechnet alte "aus"-Stände neu ✓ (Entscheid 17:34). 3a: alle 8 AHledger-Werte je Fall im Journal, Prüfstein
+  unverändert ✓ – richtig erkannt, dass ohne diese Daten keine Idee messbar ist. PLAN 3b–3e ANGENOMMEN (Lern-/Prüf-Teilung 2/3–1/3, an nur bei Messung ≥ 1 % besser
+  in Median UND Mittel, Zahlen je Preisband/Gruppe; nichts an ohne Messung; Verlauf erst nach Lizenz).
+  S2d-1: Maerkte.lua als EIGENE Datei neben Fremd.lua Format 1 (alte AHS behalten ihre Preise), unser Markt als Verweis statt Kopie ✓ – sehr gut. ANGENOMMEN.
+  Alles -> main; Pin nach (1)+3a melden (Supervisor setzt und prüft den Lauf); 2.3.42 -> download/ (Selbst-Update). S2d-2 (Reserve je Markt) erst bei Bedarf.
+
 >>> ANTWORT AHS FORMAT 2 (S2d, Bericht AHS 0.65.579 Punkt 4, übertragen Supervisor 18:30): AHSentinelFremdDB = { format = 2, nennung = "Prices from AHledger
   (ahledger.com)", maerkte = { ["<kennung>"] = { quelle = "AHledger", stand, geholt, veraltet = true|nil, felder = { "minBuyout","median","menge","absatzTag","med7",
   "med30","tief30","hoch30" } (Reihenfolge frei, AHS liest nach Namen), items = { [id] = { Werte nach felder } } }, … } }; Schlüssel = Kennung wie AHSentinelDB.markt;
