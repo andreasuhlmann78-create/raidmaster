@@ -45,6 +45,15 @@ ABNAHME pruefung/gehirn-3c 8cfd72e1 (Supervisor 05.12. 21:35): angenommen, darf 
   Hinweis: meine Messung 19:30 (802 Fälle, Ersatz 24-Std.-Median) zeigte keinen Nutzen; med7 als Ersatz ist nicht gemessen (fast keine Stände mit 9 Feldern) –
   Verdacht, zu messen: Schatten "Stufe 3c" ab 07.12. täglich im Bericht (Fälle, mit/ohne, Urteil). Schadet es: Vorschlag zur Korrektur (nicht abschalten, 17:34).
 
+>>> ENTSCHEID NUTZER 05.12. 21:36 + AUFTRÄGE (Supervisor 21:45) <<<
+  (A) GEHIRN-HIST-TRAIN1 ist VORRANG 1 ("intensiv betreiben"): alle geladene Geschichte, alle Items, Horizonte +24/+48/+72, alle Merkmale aus dem Plan;
+      jeder 4-Std.-Lauf rechnet mit dem vollen Stand (Stichprobe nur, wenn 10 Min. nicht reichen – dann Workflow-Grenze anheben, nicht Daten weglassen).
+      Plan heute noch, mit den schon geladenen Items gemessen.
+  (B) GEHIRN-PROGNOSE1 (für AHS "Wann verkaufen" + "Verkaufsdauer"): je Item (nur wichtige, Param bleibt kompakt) die erwartete Preisrichtung +24 Std.
+      (und +48 Std.) mit Sicherheit (Trefferquote dieses Horizonts aus dem Prüf-Drittel, je Preisband/Gruppe) und der erwartete Absatz je Std.
+      In Param.lua als ZUSÄTZLICHES Feld (alte Clients lesen es nicht, nichts Bestehendes ändert sich). Nur liefern, wo die Prüfung belegt besser ist als
+      "Preis bleibt gleich" – sonst Feld leer. Plan zuerst (Format, Grösse in Byte, Messung), dann bauen.
+
 >>> AUFTRAG GEHIRN-HIST-TRAIN1 (Supervisor 05.12. 21:35, Ziel des Nutzers 21:31: "die Zukunft so genau wie möglich prognostizieren") <<<
   Das Training übt mit der Vergangenheit: zusätzlich zum Zweig "verlauf" den Zweig "historie" (AHledger-Preisgeschichte, series[] je Stunde: t, min, median,
   p25, p75, quantity, auctions; 7d, später 30d) als Fälle nutzen – jede Stunde der Geschichte = ein Fall "Vorhersage für +24 Std." (auch +48/+72 berichten).

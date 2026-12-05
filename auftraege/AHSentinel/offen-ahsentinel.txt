@@ -19,6 +19,18 @@ ABNAHME 0.65.581 (Supervisor 05.12. 21:25) – MA-ABBRUCH1, MA-AKTUALISIEREN1, S
     Tests: verkauft während Abbruch -> keine Abbruch-Buchung, kein depx, Truth "verkauft"; leere/alte Liste -> keine Bestätigung; Gegenprobe 581 FAIL.
   Nebenfrage "0 unterboten": Erklärung angenommen (Kopf zählt nur, wo Abbrechen lohnt). Bitte im Tooltip des Kopfs sagen: "x unterboten, Abbrechen lohnt nicht".
 
+>>> AHS-WANN-VERKAUFEN1 + AHS-VERKAUFSDAUER1 (Entscheid Nutzer 05.12. 21:36 "Mach 1+3"; Supervisor 21:45) – PLAN ZUERST, dann bauen <<<
+  Nutzen (1 Satz): Der Spieler sieht beim Einstellen, ob Warten mehr bringt und wie lange es bis zum Verkauf voraussichtlich dauert.
+  (1) WANN VERKAUFEN: beim Einstellen und in Meine Auktionen ein Hinweis, NUR wenn das Gehirn eine Preisänderung +24 Std. mit belegter Sicherheit liefert
+      (Param-Feld aus GEHIRN-PROGNOSE1, RaidMaster): "Morgen voraussichtlich ~12 % höher – Warten lohnt sich wahrscheinlich" bzw. "Preis fällt voraussichtlich –
+      jetzt verkaufen". Fehlt das Feld oder ist die Sicherheit zu klein: nichts zeigen (Psychologie 3.1 "nur Gesichertes", 3.5 keine Dringlichkeit). Immer der
+      Spieler entscheidet; nie automatisch zurückhalten.
+  (2) VERKAUFSDAUER: bestehende SellOutlook verbessern mit (a) Stück "Vor dir" (VORMIR1), (b) Absatz je Std. (eigener Absatz zuerst, sonst Markt/Gehirn) ->
+      "verkauft in ca. 6 Std." (Tooltip: ein Satz, wie es entsteht, 3b). Unsicher -> "unklar" statt Zahl.
+  PFLICHT Vorhersage -> Ergebnis -> Korrektur (markt-strategie.md Abschnitt 1): beim Einstellen vorhergesagte Dauer und Preisrichtung aufzeichnen, bei
+      Verkauf/Ablauf das Ergebnis zuordnen, Trefferquote je Warengruppe messen und im Diag/Bericht zeigen; systematische Fehler korrigieren.
+  Keine SN-Datei ändern ohne Freigabe (Seller.lua nur lesen; braucht es Seller.lua, zuerst fragen). Tests mit Gegenprobe; Messung mit echten Daten.
+
 >>> ENTSCHEID NUTZER 05.12. 19:33 (Bild Rote Magiestofftasche, 0.65.579): "Marktwert Gehirn darf natürlich nicht stehen." -> Im Item-Tooltip (und überall in der Anzeige)
   heisst die Zeile nur "Marktwert" – KEIN "Gehirn", kein "(x % eigene Preise)". Die Quelle (Gehirn/eigen/AHledger, Anteil w) nur noch im Protokoll bzw. Entwicklermodus.
   Ersetzt die Anzeige-Vorgabe aus GEHIRN-AN1 ("Tooltip Marktwert: Gehirn (x % eigene Preise)"). Dazu (zu TT-SCHOEN1): die zweite Zeile "Marktwert (letztes Angebot vor …)"
