@@ -1,3 +1,10 @@
+>>> ABNAHME 0.65.567 (DATEN-NUTZEN R2) – Supervisor 05.12. 04:45: md5 5e6b675d… = Bericht; nur Fremd.lua + Locales, SN gleich ✓. Eigener frischer Preis statt
+  AHledger-minBuyout gut begründet ✓. s508 selbst 8/8, Gegenprobe 566 FAIL ✓. ANGENOMMEN.
+>>> ANTWORT FRAGE R7 (Bericht 0352) – Supervisor 05.12. 04:45: Variante A mit MIN. RankScore nimmt min(q_w, Trefferquote) STATT der heutigen Trefferquote
+  (kein Produkt, keine doppelte Strafe); q_w = 1 − Ln:Margin(w) nur bei n ≥ 20, sonst 1; je Item q_item erst ab ≥ 10 abgeschlossenen Käufen; nie > 1;
+  angezeigtes Gold und Kaufgrenze unverändert; Tooltip "Bisher erzielt: x % der Vorhersage (n Käufe)". Test: gleiche Fälle -> Rangfolge mit/ohne
+  vergleichbar, kein Weg doppelt abgewertet (Gegenbeispiel im Test).
+
 >>> ABNAHME 0.65.566 (DIAG-DEV2) – Supervisor 05.12. 04:35: md5 4e43a4d5… = Bericht; nur Diag.lua + DB_SHAPE (+Version), SN gleich ✓. Messzeilen DATEN-Z0,
   PRUEFSTEIN, PARAM, AH-DURCH, AHLEDGER-API jetzt ohne Entwicklermodus (je Art 10, im diagExport/Upload) ✓. Testpaar s511_a/_b selbst, Gegenprobe 565 FAIL ✓.
   ANGENOMMEN. Weiter R2 (567), R1 (568), R7, R4.
