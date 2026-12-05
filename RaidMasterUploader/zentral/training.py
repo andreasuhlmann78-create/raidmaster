@@ -437,6 +437,12 @@ class Training:
         bk = (m3.get("betrieb") or {}).get("klassen") or {}
         if m3["uebernommen"] and bk and kl:                                  # REGEL-E-GRUPPEN: das Gehirn braucht die Warengruppe der betroffenen Items
             m3["klasse_je_item"] = {str(i): c for i, c in kl.items() if c in bk}
+        # GEHIRN-PROGNOSE1: Richtung je Gruppe auf dem Prüf-Drittel der Geschichte – mit GENAU den Gewichten, mit denen das Gehirn die Prognose liefert.
+        live_w, live_g = prognose_gewichte(m3)
+        pruef_h = faelle_h[(2 * len(faelle_h)) // 3:]
+        m3["prognose"] = {"schwelle": hist_train.P_SCHWELLE, "min_faelle": hist_train.P_MIN, "w_quelle": "betrieb" if m3["uebernommen"] else "start",
+                          "schutz_m7": bool(gehirn.SCHUTZ_M7),
+                          "gruppen": hist_train.prognose_messen(pruef_h, live_w, live_g) if len(pruef_h) >= hist_train.MIN_PRUEF else {}}
         if m3["uebernommen"]:
             m3["m7_stand"] = int(neuester)
             m3["m7"] = {str(i): m for i in sm.reihen if (m := sm.m7(i, neuester))}
@@ -495,6 +501,18 @@ def speicher_grenze(env, log) -> int | None:
     quelle = "fest eingestellt (TRAIN_SPEICHER_MB)" if env.get("TRAIN_SPEICHER_MB") else f"{int(SPEICHER_ANTEIL * 100)} % des freien"
     log(f"Training: Speicher frei {frei // 1024} MB, Grenze für dieses Training {budget_kb // 1024} MB ({quelle}).")
     return budget_kb // 1024
+
+
+def prognose_gewichte(m3: dict) -> tuple[tuple, dict]:
+    """PIN-PROGNOSE (19.12.): Gewichte für die Messung der Prognose = die, mit denen gehirn.prognose_je_item liefert.
+    Im Betrieb gilt seit LERNSTRATEGIE A/E m3["betrieb"] (w + gruppen {Gruppe: w}); sonst Startwerte. Darauf dieselbe Schutzregel wie im Gehirn
+    (SCHUTZ-M7-1: Gewicht mit 7-Tage-Median -> "Preis bleibt"); dann sagt das Modell dort "gleich" und die Gruppe schlägt "bleibt gleich" nie -> nicht geliefert."""
+    b = m3.get("betrieb") or {}
+    par = {"w": list(b["w"]) if m3.get("uebernommen") and b.get("w") else list(hist_train.W_START),
+           "gruppen": {g: list(w) for g, w in (b.get("gruppen") or {}).items()} if m3.get("uebernommen") else {}}
+    if gehirn.SCHUTZ_M7:
+        gehirn.schutz_m7(par)
+    return tuple(par["w"]), {g: tuple(w) for g, w in par["gruppen"].items()}
 
 
 def run(env=None, clock=time.time, log=print, grenze_setzen=True) -> str:
