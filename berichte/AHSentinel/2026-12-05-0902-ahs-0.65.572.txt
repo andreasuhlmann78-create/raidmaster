@@ -1,0 +1,43 @@
+AHSentinel 0.65.572 – AHS-HEUTE-SUMME1 (Befund 06:35) + AHS-AHL-ALTER1 (Hinweis 07:10) + Param kompakt (F3) + Auflage Abnahme 570 – umgesetzt, zur Prüfung
+Zeit 09:02 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.571 (ERA-REALM1, R4-WARN1) aufgebaut.
+Projekt-Sitzung AHSentinel
+
+1. AHS-HEUTE-SUMME1 (UI_MarketView.lua, UI_Overview.lua, MarketCore.lua, Locales)
+  - MV.TodaySum(rows): EINE Rechnung für Markt › Heute und das Fenster "Heute tun": gezählt nur Zeilen ohne implausible/learning und ohne Tipp-Zeile;
+    Summe Gold und Kapitalbedarf (Σ r.capital) nur daraus; ungeprüft = Zahl der unplausiblen + lernenden Zeilen.
+  - Fusszeile: "7 Vorschläge, zusammen ca. 41s15 – dazu 3 ungeprüft | Kapitalbedarf: …" (Zahlen des Bildes nachgebaut). Vorher: alle 11 Zeilen, 4g29s60.
+  - Kapitalbedarf: bisher Rückgabe von K:AllocateBudget – die läuft VOR ApplyTodayRelease (erst dort werden unplausibel/lernt noch markiert),
+    enthielt also auch diese Zeilen (Verdacht des Supervisors bestätigt, im Code belegt). Jetzt Summe der gezählten Zeilen.
+  - Betrag unplausibler/lernender Zeilen grau (888888), nie grün/rot; MK:ApplyTodayRelease ordnet unter den grauen Zeilen die unplausiblen ganz ans Ende.
+    Knopf/Detail unverändert ("Prüfen" bleibt).
+  - Anmerkung: Der ROTE Betrag im Bild kam vermutlich von AHS-R4-WARN1 (Feld warn, behoben in 0.65.571), nicht von "unplausibel" – Verdacht, am Bild
+    nicht sicher zu belegen; mit 571+572 ist beides grau bzw. korrekt.
+  - NEBENBEFUND Marktrichtung "noch zu wenig Daten (0 von 5 Tagen)" (Waves.lua MA4): rechnet nur aus EIGENEN Tagesmedianen von Items MIT benötigter
+    Stufe (Bänder 1–25/26–45/46–60; Handwerkswaren haben keine Stufe und fallen raus) und braucht 5 aufeinanderfolgende Tage mit je ≥ 20 solchen Items
+    je Band. Darum bleibt sie bei Spielern, die vor allem Waren sehen, leer. Gehirn/AHledger liefern Ø7/Ø30 je Item – VORSCHLAG (nicht gebaut): Band-
+    Richtung als Startwert aus dem Median von d730 der Items des Bands (nur unser Markt, gekennzeichnet "AHledger, geschätzt"), bis eigene 5 Tage da sind.
+    Bitte entscheiden.
+2. AHS-AHL-ALTER1 (Fremd.lua)
+  - Beleg vorher (0.65.571 Fremd.lua F:Get Z. 177–195): Uploader-Tabelle immer vor dem Addon, sobald sie das Item hat – auch wenn sie älter war.
+  - Jetzt: je Item die NEUERE Quelle (stand der Tabelle gegen updated des Addons); ohne Datenzeit gilt eine Quelle als älter; Addon nur gefragt, wenn
+    geladen und Schalter an (F:ApiOn). Protokoll AHLEDGER-API "erstes Item" nennt Alter Addon und Cloud-Tabelle.
+2b. PARAM KOMPAKT (Frage F3 RaidMaster, Antwort 07:28): P:Item liest items[id] kompakt { prior, w, n, status } mit db.felder (Stelle frei) UND
+  benannt wie bisher; n wird mitgegeben. Stufe 1 wendet weiter nichts an.
+2c. AUFLAGE ABNAHME 0.65.570 (07:15): Regelsatz nur aus der AHledger-Datei -> Quelle "angenommen (AHledger-Datei)"; MS:RuleBelegt(e) = false dafür
+  (und für "?"), true für Spiel-Schnittstelle, Realm-Namen und eigene Geschichte – für MARKT-ALLE/Teilen.
+2d. TESTROUTINE-SANDBOX: scanKeys/scanKeyOwner in den Teilen server/sniper erlaubt (wie 0.65.571).
+3. TESTS (Prüfungszahlen mit UI_REAL)
+  s516_heute_summe (11): a) TodaySum 7 / 4115 / 3 / 15900; b) Fusszeile Markt › Heute mit "dazu 3 ungeprüft", Kapitalbedarf nur gezählte, nicht 4g29s60;
+    c) Beträge ungeprüfter Zeilen grau; d) Fenster "Heute tun" gleiche Fusszeile; e) unplausibel ganz unten.
+    12 Sprachen PASS; Gegenprobe 0.65.571 FAIL (7: a, b ×3, c "2 farbig", d, e).
+  s518_param_kompakt (9): a) kompakt, b) andere Reihenfolge der felder, c) benannt, d) Stufe 1 Marktwert gleich, e) "angenommen", nicht belegt;
+    eigene Geschichte belegt. 12 Sprachen PASS; Gegenprobe 0.65.571 FAIL (5).
+  s517_ahledger_neuere_quelle (8): a) Tabelle 1 Std./Addon 25 Std. -> Tabelle; b) Tabelle 30 Std. -> Addon; c) Addon ohne Datenzeit -> Tabelle;
+    d) Tabelle ohne Stand -> Addon; e) Schalter aus -> Tabelle; f) Protokoll beide Alter.
+    12 Sprachen PASS; Gegenprobe 0.65.571 FAIL (3: b, d, f).
+  Bestehend s502_ahledger_api (Rangfolge, Tabelle neuer): 28/28 auf 571 und 572; s514 19/19 auf beiden.
+  37 Szenarien Heute/Markt/Fremd/AHledger/Param/Messen/Kennung/Flip/Trends (deDE): 37 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 777 bestanden, 0 fehlgeschlagen (Gesamt 1961 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 829de642de13ef5e1462362d20ddbc37
+NÄCHSTE: 0.65.573 R7 (Antwort 04:45), dann AHS-ALLES-TRACKEN + Zusatz alter Bestand, AHS-FARM-SITZUNG A/B/C; Hilfe-Fusszeile esES/ruRU, Messungen RUCKEL.
