@@ -1,3 +1,11 @@
+>>> FELDBELEG 5 /ahs messen ERA (Nutzer 05.12. 05:04, 0.65.567): M1 era 1.15.9 (71313), toc 11509, Projekt 2, Realm Firemaw, Region 3 EU, Alliance, Saison false,
+  Hardcore false -> KENNUNG era.?.alliance.eu.firemaw. M2 getAll erlaubt, 16'826 Auktionen / 2'120 Items, Daten nach 0,1 s, gesamt 3,1 s, LÄNGSTES BILD 123 ms,
+  Speicher +6 MB. M3 Auctionator 341 geladen (Ordner Auctionator).
+  Zu KENNUNG-FOREVER1 ergänzt: In Era/Anniversary ist der Markt schon durch den Realm-Namen eindeutig – Regelsatz dort nur Zusatz, "?" darf bleiben
+  (Kennung ohne Regelsatz-Teil vergleichen). Nur Forever braucht den Regelsatz (AHledger-Markt).
+  Zu VS-RUCKEL2 ergänzt: auch Era getAll 123 ms längstes Bild (Anniversary 11 ms) – eigene Rechenzeit getrennt messen; bei getAll liefert das Spiel alle
+  Auktionen in einem Bild (Verdacht: Hauptteil ist Spiel/Server, nicht AHS).
+
 >>> FELDBELEG 4 /ahs messen FOREVER (Nutzer 05.12. 04:58, AHS 0.65.567, Upload 04:59):
   M1: forever 1.60.1 (71309), toc 16001, Projekt 18, Realm LEER, CVar realmName leer, Region 3 EU, portal EU, Horde, Saison false -> KENNUNG forever.?.horde.eu.
   M2: ReplicateItems, 313'129 Auktionen / 7'165 Items, Daten nach 17,2 s, gesamt 47,2 s, längstes Bild 70 ms, Speicher 663 -> 809 MB (+145 MB), Handwerkswaren
