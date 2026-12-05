@@ -1,4 +1,5 @@
-"""GEHIRN-PLUS Stufe 1 (zentral/gehirn.py): Prior aus eigenen Scans + AKTUELLER AHledger-Tabelle, Prüfstein alt/neu, Param.lua, Lernquellen-Auflage."""
+"""GEHIRN-PLUS Stufe 2 (zentral/gehirn.py): P1 minBuyout, P2 Ziel 24–72 Std. später + "alt" = Nachbau A:GetMarketValue, P3 Gewicht nach Menge und
+Alter, Vorhersage-Journal (speichern jetzt, messen später), Param.lua, Lernquellen-Auflage, gleiche Lage = gleiches Ergebnis (GEHIRN-SPRUNG1)."""
 from __future__ import annotations
 
 import gzip
@@ -14,22 +15,26 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "zentral"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import daten  # noqa: E402
-import eigen  # noqa: E402
 import fremd  # noqa: E402
 import gehirn  # noqa: E402
 import verlauf  # noqa: E402
 from test_daten import TOKEN, FakeGitHub  # noqa: E402
 from test_fremd_teil import T0  # noqa: E402
 
+H = 3600
+D = 86400
+
 
 def sv(hist: dict[int, list[tuple]], crlf=True) -> bytes:
-    """AHSentinel.lua wie im Spiel geschrieben (ohne Einrückung, CRLF): data[id].history = {{q, t, p[, u]}, …} + ein Feld danach."""
+    """AHSentinel.lua wie im Spiel (ohne Einrückung, CRLF): data[id].history = {{q, t, p[, u]}, …}. Zeilen (t, p[, q[, u]])."""
     z = ["AHSentinelDB = {", '["markets"] = {', "},", '["data"] = {']
     for iid, rows in hist.items():
         z += [f"[{iid}] = {{", '["history"] = {']
         for r in rows:
             t, p = r[0], r[1]
-            z += ["{", '["q"] = 5,', f'["t"] = {t},', f'["p"] = {p},'] + (['["u"] = true,'] if len(r) > 2 and r[2] else []) + ["},"]
+            q = r[2] if len(r) > 2 else 5
+            u = len(r) > 3 and r[3]
+            z += ["{", f'["q"] = {q},', f'["t"] = {t},', f'["p"] = {p},'] + (['["u"] = true,'] if u else []) + ["},"]
         z += ["},", '["name"] = "Testding",', "},"]
     z += ["},", "}"]
     return ("\r\n" if crlf else "\n").join(z).encode()
@@ -39,68 +44,100 @@ def tabelle(rows: dict[int, tuple], stand=T0) -> bytes:
     """rows: {id: (median, minBuyout, menge, med7, med30, absatz×10)} -> AHledger-Text (Felder nach Position)."""
     z = [f"AHL1|forever/pvp/horde/eu|{stand}|{len(rows)}"]
     for i, (med, mb, m, m7, m30, ax) in rows.items():
-        z.append(f"{i}:{med}:{mb}:{m}:{m7 if m7 is not None else ''}:{m30 if m30 is not None else ''}:1:1:{ax}")
+        z.append(f"{i}:{med}:{mb if mb is not None else ''}:{m}:{m7 if m7 is not None else ''}:{m30 if m30 is not None else ''}:1:1:{ax}")
     return ("\n".join(z) + "\n").encode()
 
 
-class Rechnung(unittest.TestCase):
-    def test_lies_history_crlf_und_unbestaetigt(self):
-        h = gehirn.lies_history(sv({7: [(T0 + 2, 120), (T0, 100), (T0 + 1, 999, True), (T0 + 3, 0)], 8: []}))
-        self.assertEqual(h, {7: [(T0, 100), (T0 + 2, 120)]})                     # sortiert, ohne u, ohne p ≤ 0, leere history weg
-        self.assertEqual(gehirn.lies_history(sv({7: [(T0, 100)]}, crlf=False)), {7: [(T0, 100)]})
+class Bausteine(unittest.TestCase):
+    def test_lies_history_mit_menge(self):
+        h = gehirn.lies_history(sv({7: [(T0 + 2, 120, 3), (T0, 100, 1), (T0 + 1, 999, 1, True), (T0 + 3, 0, 1)], 8: []}))
+        self.assertEqual(h, {7: [(T0, 100, 1), (T0 + 2, 120, 3)]})
+        self.assertEqual(gehirn.lies_history(sv({7: [(T0, 100)]}, crlf=False)), {7: [(T0, 100, 5)]})
 
-    def test_prior_von_hand(self):
-        # eigene 100,110,120,130 -> Median 115, n = 4; AHledger 200; k = 4 -> w = 0,5 -> 157,5
-        self.assertEqual(gehirn.prior([100, 110, 120, 130], 200, 4), (157.5, 0.5))
-        self.assertEqual(gehirn.prior([], 200, 4), (200.0, 0.0))                 # nur AHledger
-        self.assertEqual(gehirn.prior([100, 110], None, 4), (105.0, 1.0))        # nur eigen
-        self.assertEqual(gehirn.prior([], None, 4), (None, 0.0))
-        self.assertEqual(gehirn.prior(list(range(1, 31)), 0 or None, 4)[0], gehirn._median(list(range(21, 31))))   # nur die letzten 10
+    def test_stundenwerte_median_je_stunde_und_fenster(self):
+        t = T0 - T0 % H
+        rows = [(t - 15 * D, 999, 1), (t + 10, 100, 1), (t + 20, 300, 2), (t + 30, 200, 3), (t + H + 5, 50, 4)]
+        self.assertEqual(gehirn.stundenwerte(rows, t + 2 * H), [(t + 30, 200.0, 6), (t + H + 5, 50.0, 4)])   # 15 Tage alt fällt weg
 
-    def test_ahl_merkmal_nach_position_und_plausibel(self):
-        _s, t = fremd.parse_table(tabelle({1: (500, 400, 3, 300, 250, 10), 2: (500, 400, 3, None, 250, 10), 3: (5, 4000, 1, 50, 50, 0)}), T0 + 60)
-        self.assertEqual(gehirn.ahl_wert(t[1], set(), 1), 300)                   # med7 = Feld 5 (nicht median 500, nicht minBuyout 400)
-        self.assertEqual(gehirn.ahl_wert(t[2], set(), 2), 250)                   # ohne med7 -> med30
-        self.assertIsNone(gehirn.ahl_wert(t[3], {3}, 3))                         # unplausibel -> kein AHledger-Anteil
+    def test_marktwert_nach_ahs_f1(self):
+        t = T0 - T0 % H
+        self.assertIsNone(gehirn.marktwert([(t, 100, 5), (t + H, 100, 5)], t + 2 * H))     # < 3 Stundenwerte -> unbekannt
+        # gleiche Zeit-Gewichte (alle in der neuesten Stunde nahe): 3 Werte 100/110/120 -> gewichteter Median 110
+        rows = [(t + k * H, p, 5) for k, p in enumerate((100, 110, 120))]
+        self.assertEqual(gehirn.marktwert(rows, t + 3 * H), 110)
+        # Mondpreis 1000 (> 3 × Median 110) fällt weg; Lockangebot 50 (q 1 ≤ 2, < 0,6 × Median) fällt weg, da ≥ 3 bleiben
+        rows2 = rows + [(t + 3 * H, 1000, 5), (t + 4 * H, 50, 1)]
+        self.assertEqual(gehirn.marktwert(rows2, t + 5 * H), 110)
+        # Halbwertszeit 3 Tage: alter Wert 100 (6 Tage alt, Gewicht 0,25), neue 200/200 (Gewicht 1) -> 200
+        rows3 = [(t - 6 * D, 100, 5), (t - H, 200, 5), (t, 200, 5)]
+        self.assertEqual(gehirn.marktwert(rows3, t), 200)
 
-    def test_pruefstein_gleiche_faelle_und_entscheid(self):
-        # 300 Items: eigene Preise 100 (alt sagt 100), Ziel 150, AHledger med7 150 -> neu näher am Ziel
-        hist = {i: [(T0 - 3600 * k, 100) for k in range(5, 0, -1)] + [(T0, 150)] for i in range(1, 301)}
-        _s, t = fremd.parse_table(tabelle({i: (150, 150, 1, 150, 150, 10) for i in range(1, 301)}), T0 + 60)
-        p = gehirn.pruefstein(hist, t, T0, set())
-        self.assertEqual(p["faelle"], 300)
-        self.assertEqual((p["alt_median"], p["alt_mittel"]), (0.3333, 0.3333))  # |100 − 150| / 150
-        self.assertEqual(p["k"], 20)                                             # mehr AHledger-Gewicht = besser
-        # k = 20, n = 5 -> w = 0,2 -> 0,2 × 100 + 0,8 × 150 = 140 -> |140 − 150| / 150 = 0,0667
-        self.assertEqual(p["neu_median"], 0.0667)
+    def test_gewichteter_median_haelfte_genau(self):
+        self.assertEqual(gehirn.gewichteter_median([(100, 1), (200, 1)]), 150)              # Gleichstand -> Mittel der beiden mittleren
+        self.assertEqual(gehirn.gewichteter_median([(100, 1), (200, 3)]), 200)
+
+    def test_ahl_merkmal_minbuyout_sonst_med7(self):
+        _s, t = fremd.parse_table(tabelle({1: (500, 400, 3, 300, 250, 10), 2: (500, None, 3, 300, 250, 10), 3: (5, 4000, 1, 50, 50, 0)}), T0 + 60)
+        self.assertEqual(gehirn.ahl_wert(t[1], set(), 1), 400)                            # minBuyout = Feld 3 (P1)
+        self.assertEqual(gehirn.ahl_wert(t[2], set(), 2), 300)                            # ohne minBuyout -> med7
+        self.assertEqual(gehirn.ahl_wert(t[3], {3}, 3), 50)                               # minBuyout unplausibel -> med7
+
+    def test_prior_gewicht_menge_und_alter(self):
+        # n 4, k 4 -> 0,5; Alter = h -> × 0,5 -> w 0,25: 0,25 × 100 + 0,75 × 200 = 175
+        self.assertEqual(gehirn.prior(100, 4, 24 * H, 200, 4, 24 * H), (175.0, 0.25))
+        self.assertEqual(gehirn.prior(None, 0, None, 200, 4, 24 * H), (200.0, 0.0))
+        self.assertEqual(gehirn.prior(100, 2, 0, None, 4, 24 * H), (100.0, 1.0))
+        self.assertEqual(gehirn.prior(None, 0, None, None, 4, 24 * H), (None, 0.0))
+
+    def test_ziel_24_bis_72_std(self):
+        rows = [(T0 + 23 * H, 1, 1), (T0 + 25 * H, 2, 1), (T0 + 30 * H, 3, 1)]
+        self.assertEqual(gehirn.ziel(rows, T0), 2)
+        self.assertIsNone(gehirn.ziel([(T0 + 73 * H, 9, 1)], T0))
+
+
+class JournalUndMessen(unittest.TestCase):
+    def test_runde_nur_wenige_daten_und_bausteine(self):
+        t = T0 - T0 % H
+        hist = {1: [(t - k * H, 100, 5) for k in range(6)],            # 6 Stundenwerte -> nicht vorhergesagt (> 5)
+                2: [(t - k * H, 100, 5) for k in range(3)],            # 3 -> alt vorhanden
+                3: [(t - H, 80, 5)]}                                   # 1 -> ohne alt
+        _s, tab = fremd.parse_table(tabelle({1: (1, 1, 1, 1, 1, 1), 2: (150, 150, 1, 150, 150, 1), 4: (60, 60, 1, 60, 60, 1)}, t), t + 60)
+        r = gehirn.runde(hist, tab, t, set())
+        self.assertEqual(sorted(r), ["2", "3", "4"])
+        self.assertEqual(r["2"], [100, 100, 3, 0, 150])
+        self.assertEqual(r["3"], [None, 80, 1, H, None])
+        self.assertEqual(r["4"], [None, None, 0, None, 60])
+
+    def test_messen_nur_gereifte_runden_und_entscheid(self):
+        t = T0 - T0 % H
+        rows = {str(i): [100, 100, 3, 0, 150] for i in range(1, 301)}     # alt 100, eigen 100, AHledger 150
+        journal = {"runden": {str(t): rows, str(t + 20 * H): rows}}         # zweite Runde ist noch nicht gereift
+        hist = {i: [(t + 30 * H, 150, 5)] for i in range(1, 301)}          # Ziel 30 Std. später: 150
+        p = gehirn.messen(journal, hist, t + 40 * H)
+        self.assertEqual(p["faelle"], 300)                                 # nur Runde t (t + 20 Std. erst bei t + 44 Std. reif)
+        self.assertEqual((p["alt_median"], p["alt_mittel"]), (0.3333, 0.3333))
+        # bestes (k, h): k 20, h 6 Std. -> w = 3/23 × 1 = 0,1304 -> 0,1304 × 100 + 0,8696 × 150 = 143,48 -> |143,48 − 150| / 150 = 0,0435
+        self.assertEqual((p["k"], p["h_std"], p["neu_median"]), (20, 6, 0.0435))
         self.assertEqual(gehirn.entscheid(p), (True, "neu messbar besser"))
 
-    def test_pruefstein_neu_schlechter_aus(self):
-        hist = {i: [(T0 - 3600 * k, 100) for k in range(5, 0, -1)] + [(T0, 100)] for i in range(1, 301)}
-        _s, t = fremd.parse_table(tabelle({i: (300, 300, 1, 300, 300, 10) for i in range(1, 301)}), T0 + 60)
-        p = gehirn.pruefstein(hist, t, T0, set())
-        an, grund = gehirn.entscheid(p)
-        self.assertFalse(an)
-        self.assertIn("nicht messbar besser", grund)
-
-    def test_pruefstein_zeitgrenze_und_mindestfaelle(self):
-        hist = {i: [(T0 - 3600 * k, 100) for k in range(5, 0, -1)] + [(T0 - gehirn.PRUEF_ABSTAND - 1, 150)] for i in range(1, 301)}
-        _s, t = fremd.parse_table(tabelle({i: (150, 150, 1, 150, 150, 10) for i in range(1, 301)}), T0 + 60)
-        p = gehirn.pruefstein(hist, t, T0, set())
-        self.assertEqual(p, {"faelle": 0})                                      # Scan zu weit von der Tabelle -> kein gültiger Fall
+    def test_messen_neu_schlechter_aus(self):
+        t = T0 - T0 % H
+        journal = {"runden": {str(t): {str(i): [100, 100, 3, 0, 300] for i in range(1, 301)}}}
+        p = gehirn.messen(journal, {i: [(t + 30 * H, 100, 5)] for i in range(1, 301)}, t + 40 * H)
         self.assertFalse(gehirn.entscheid(p)[0])
-        p2 = gehirn.pruefstein({i: hist[i][:-1] + [(T0, 150)] for i in range(1, 100)}, t, T0, set())
-        self.assertEqual(p2["faelle"], 99)
-        self.assertIn("zu wenige Fälle (99 < 200)", gehirn.entscheid(p2)[1])
+
+    def test_messen_ohne_gereifte_faelle(self):
+        p = gehirn.messen({"runden": {}}, {}, T0)
+        self.assertEqual((p["faelle"], p["k"], p["h_std"]), (0, gehirn.K_START, gehirn.H_START // H))
+        self.assertIn("zu wenige gereifte Fälle", gehirn.entscheid(p)[1])
 
     def test_param_lua_ist_gueltiges_lua(self):
         lua = shutil.which("lua5.1") or shutil.which("lua")
         if not lua:
             self.skipTest("kein lua")
-        text = gehirn.param_lua(T0, {7: (157.5, 0.5, 4), 8: (200.0, 0.0, 0)}, False, "zu wenige Fälle (0 < 200)",
-                                {"faelle": 0, "k": 0.25})
-        prog = text + '\nassert(AHSentinelParamDB.format == 1 and AHSentinelParamDB.items[7][1] == 158 and AHSentinelParamDB.items[7][4] == "m" and AHSentinelParamDB.felder[1] == "prior" and AHSentinelParamDB.an == false)' \
-                      f'\nassert(AHSentinelParamDB.gueltig_bis == {T0 + 86400} and AHSentinelParamDB.k == 0.25)\nprint("ok")'
+        text = gehirn.param_lua(T0, {7: (157.5, 0.5, 4), 8: (200.0, 0.0, 0)}, False, "zu wenige gereifte Fälle", gehirn.messen({"runden": {}}, {}, T0))
+        prog = text + '\nassert(AHSentinelParamDB.items[7][1] == 158 and AHSentinelParamDB.items[7][4] == "m" and AHSentinelParamDB.felder[1] == "prior")' \
+                      f'\nassert(AHSentinelParamDB.gueltig_bis == {T0 + D} and AHSentinelParamDB.k == 5 and AHSentinelParamDB.h_std == 24)\nprint("ok")'
         r = subprocess.run([lua, "-"], input=prog.encode(), capture_output=True)
         self.assertEqual(r.stdout.strip(), b"ok", r.stderr)
 
@@ -117,112 +154,85 @@ class ImJob(unittest.TestCase):
     def tearDown(self):
         daten.urllib.request.urlopen = self.orig
 
-    def aufbau(self, hist, rows, stand=T0, scan_t=T0):
+    def lage(self, hist, rows, stand):
         sh = fremd.Shared(self.api, "zentral", sleep=lambda s: None)
         sh.write({"format": 1, "markt": fremd.MARKT, "von": "zentral", "stand": stand, "geholt": stand}, table=tabelle(rows, stand))
-        vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: stand + 60)
-        vl.sichern()
+        verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: stand + 60).sichern()
         blob = gzip.compress(sv(hist))
-        tree = self.api.make_tree({"aktuell/R/forever/K/AHSentinel.lua.gz": self.api.blob(blob)})
-        self.gh.refs["main"] = self.api.commit("Daten", tree)
-        sha = self.api.blob(blob)
-        vfiles = {e["path"]: e["sha"] for e in self.api.tree(self.api.head(verlauf.BRANCH))}
-        vfiles[eigen.DATEI] = self.api.blob(json.dumps({"format": 1, "gesehen": {sha: scan_t}, "zeilen": []}).encode())
-        self.gh.refs[verlauf.BRANCH] = self.api.commit("x", self.api.make_tree(vfiles))
-        return sha
+        self.gh.refs["main"] = self.api.commit("Daten", self.api.make_tree({"aktuell/R/forever/K/AHSentinel.lua.gz": self.api.blob(blob)}))
 
     def zweig(self):
         c = self.gh.commits[self.gh.refs[verlauf.BRANCH]]
         return {p: self.gh.blobs[s] for p, s in self.gh.trees[c["tree"]].items()}
 
-    def test_ablauf_nur_einmal_je_scan_und_stand(self):
-        hist = {i: [(T0 - 3600 * k, 100) for k in range(5, 0, -1)] + [(T0, 150)] for i in range(1, 301)}
-        rows = {i: (150, 150, 1, 150, 150, 10) for i in range(1, 301)}
-        self.aufbau(hist, rows)
-        g = gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60)
-        self.assertEqual(g.lauf(), "gerechnet")
-        files = self.zweig()
-        meta = json.loads(files[gehirn.META])
+    def lauf(self, jetzt):
+        return gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: jetzt).lauf()
+
+    def test_journal_ueber_zwei_tage_dann_an(self):
+        t = T0 - T0 % H
+        ids = range(1, 301)
+        hist1 = {i: [(t - k * H, 100) for k in range(3)] for i in ids}                    # 3 Stundenwerte, eigener Wert 100
+        self.lage(hist1, {i: (150, 150, 1, 150, 150, 10) for i in ids}, t)
+        self.assertEqual(self.lauf(t + 60), "gerechnet")
+        meta = json.loads(self.zweig()[gehirn.META])
+        self.assertEqual((meta["pruefung"]["faelle"], meta["an"], meta["journal_runden"]), (0, False, [t]))
+        # 30 Std. später: eigener Preis ist 150 (wie AHledger sagte) -> Runde t gereift
+        hist2 = {i: hist1[i] + [(t + 30 * H, 150)] for i in ids}
+        self.lage(hist2, {i: (150, 150, 1, 150, 150, 10) for i in ids}, t + 30 * H)
+        self.assertEqual(self.lauf(t + 30 * H + 60), "gerechnet")
+        meta = json.loads(self.zweig()[gehirn.META])
+        self.assertEqual(meta["pruefung"]["faelle"], 300)
         self.assertTrue(meta["an"])
-        self.assertEqual((meta["items"], meta["pruefung"]["faelle"]), (300, 300))
-        self.assertIn(b"AHSentinelParamDB = {", files[gehirn.PARAM])
-        self.assertIn(b'nennung = "Prices from AHledger (ahledger.com)"', files[gehirn.PARAM])
-        self.assertEqual(g.lauf(), "nichts")                                       # gleicher Scan + Stand -> nichts neu
-        self.assertIn("Gehirn: Parameter für 300 Items", "\n".join(self.out))
+        self.assertEqual(meta["journal_runden"], [t, t + 30 * H])
+        self.assertIn(b"\tan = true,", self.zweig()[gehirn.PARAM])
+
+    def test_gleiche_lage_nichts_neu_und_gleiches_ergebnis(self):
+        t = T0 - T0 % H
+        self.lage({i: [(t - H, 100)] for i in range(1, 50)}, {i: (150, 150, 1, 150, 150, 10) for i in range(1, 50)}, t)
+        self.lauf(t + 60)
+        erst = self.zweig()[gehirn.PARAM]
+        self.assertEqual(self.lauf(t + 120), "nichts")
+        self.assertEqual(self.zweig()[gehirn.PARAM], erst)
 
     def test_liest_nie_den_verlauf(self):
-        hist = {i: [(T0 - 3600, 100), (T0, 110)] for i in range(1, 5)}
-        self.aufbau(hist, {i: (150, 150, 1, 150, 150, 10) for i in range(1, 5)})
-        vfiles = self.zweig()
-        stunden = {self.api.blob(v) for p, v in vfiles.items() if p.startswith("verlauf/") and p.endswith(".csv.gz")}
+        t = T0 - T0 % H
+        self.lage({i: [(t - H, 100)] for i in range(1, 5)}, {i: (150, 150, 1, 150, 150, 10) for i in range(1, 5)}, t)
+        stunden = {s for p, s in ((e["path"], e["sha"]) for e in self.api.tree(self.api.head(verlauf.BRANCH))) if p.endswith(".csv.gz")}
         self.assertTrue(stunden)
         vorher = len(self.gh.calls)
-        gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60).lauf()
+        self.lauf(t + 60)
         gelesen = {u.rsplit("/", 1)[1] for m, u, _h in self.gh.calls[vorher:] if m == "GET" and "/git/blobs/" in u}
-        self.assertFalse(gelesen & stunden)                                       # Auflage 20:12: kein Lernen aus dem Verlauf
+        self.assertFalse(gelesen & stunden)
 
-    def test_grenzen_items_und_bytes(self):
-        hist = {i: [(T0, 100 + i)] for i in range(1, 4001)}
-        self.aufbau(hist, {i: (150, 150, 1, 150, 150, i) for i in range(1, 4001)})
-        gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60).lauf()
-        files = self.zweig()
-        meta = json.loads(files[gehirn.META])
-        self.assertLessEqual(meta["items"], gehirn.MAX_ITEMS)
-        self.assertLessEqual(len(files[gehirn.PARAM]), gehirn.MAX_BYTES)
-        self.assertIn(b"[4000] = {", files[gehirn.PARAM])                       # wichtigstes Item (grösster Umsatz) bleibt
-        self.assertNotIn(b"[1] = {", files[gehirn.PARAM])
-
-    def test_sprung1_gleiche_lage_gleiches_ergebnis(self):
-        hist = {i: [(T0 - 3600 * k, 100) for k in range(5, 0, -1)] + [(T0, 150)] for i in range(1, 301)}
-        rows = {i: (150, 150, 1, 150, 150, 10) for i in range(1, 301)}
-        self.aufbau(hist, rows)
-        g = gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60)
-        g.lauf()
-        erst = self.zweig()[gehirn.PARAM]
-        # eigen.py liest inzwischen andere Scans / gesehen ändert sich -> darf das Gehirn NICHT beeinflussen
-        vfiles = {e["path"]: e["sha"] for e in self.api.tree(self.api.head(verlauf.BRANCH))}
-        vfiles[eigen.DATEI] = self.api.blob(b'{"format":1,"gesehen":{},"zeilen":[]}')
-        vfiles.pop(gehirn.META)
-        self.gh.refs[verlauf.BRANCH] = self.api.commit("x", self.api.make_tree(vfiles))
-        self.assertEqual(g.lauf(), "gerechnet")                                   # ohne Meta neu gerechnet …
-        self.assertEqual(self.zweig()[gehirn.PARAM], erst)                         # … mit genau gleichem Ergebnis
-        self.assertEqual(g.lauf(), "nichts")
-
-    def test_sprung1_alle_aktuellen_scans_laut_stand_vereinigt(self):
-        a = gzip.compress(sv({i: [(T0 - 7200, 100), (T0 - 3600, 100)] for i in range(1, 301)}))
-        b = gzip.compress(sv({i: [(T0 - 5400, 100), (T0 - 1800, 100), (T0, 150)] for i in range(1, 301)}))
-        alt = gzip.compress(sv({999: [(T0 - 99 * 86400, 1)]}))
+    def test_alle_aktuellen_scans_laut_stand(self):
+        t = T0 - T0 % H
+        a = gzip.compress(sv({1: [(t - 2 * H, 100)]}))
+        b = gzip.compress(sv({1: [(t - H, 120)]}))
+        alt = gzip.compress(sv({999: [(t - 99 * D, 1)]}))
         sh = fremd.Shared(self.api, "zentral", sleep=lambda s: None)
-        sh.write({"format": 1, "markt": fremd.MARKT, "von": "zentral", "stand": T0, "geholt": T0},
-                 table=tabelle({i: (150, 150, 1, 150, 150, 10) for i in range(1, 301)}))
-        verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: T0 + 60).sichern()
+        sh.write({"format": 1, "markt": fremd.MARKT, "von": "zentral", "stand": t, "geholt": t}, table=tabelle({1: (1, 1, 1, 1, 1, 1)}, t))
+        verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: t + 60).sichern()
         sa, sb, salt = self.api.blob(a), self.api.blob(b), self.api.blob(alt)
-        stand = {"R1": {"zeit": T0, "dateien": {"forever/K1/AHSentinel.lua.gz": {"sha": sa}, "anniversary/K1/AHSentinel.lua.gz": {"sha": salt}}},
-                 "R2": {"zeit": T0 + 5, "dateien": {"forever/K2/AHSentinel.lua.gz": {"sha": sb}}}}
-        tree = self.api.make_tree({"aktuell/R1/forever/K1/AHSentinel.lua.gz": sa, "aktuell/R2/forever/K2/AHSentinel.lua.gz": sb,
-                                   "aktuell/R9/forever/K9/AHSentinel.lua.gz": salt,            # liegt noch im Baum, aber nicht mehr geliefert
-                                   "stand.json": self.api.blob(json.dumps(stand).encode())})
-        self.gh.refs["main"] = self.api.commit("Daten", tree)
+        stand = {"R1": {"zeit": t, "dateien": {"forever/K1/AHSentinel.lua.gz": {"sha": sa}}},
+                 "R2": {"zeit": t + 5, "dateien": {"forever/K2/AHSentinel.lua.gz": {"sha": sb}}}}
+        self.gh.refs["main"] = self.api.commit("Daten", self.api.make_tree({
+            "aktuell/R1/forever/K1/AHSentinel.lua.gz": sa, "aktuell/R2/forever/K2/AHSentinel.lua.gz": sb,
+            "aktuell/R9/forever/K9/AHSentinel.lua.gz": salt, "stand.json": self.api.blob(json.dumps(stand).encode())}))
         self.assertEqual(gehirn.aktuelle_scans(self.api, {e["path"]: e["sha"] for e in self.api.tree(self.gh.refs["main"])}), sorted([sa, sb]))
-        gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60).lauf()
-        meta = json.loads(self.zweig()[gehirn.META])
-        self.assertEqual((meta["scans"], meta["pruefung"]["faelle"]), (2, 300))   # 5 Preise vereinigt (2 + 3), letzter bei T0
+        self.lauf(t + 60)
+        self.assertEqual(json.loads(self.zweig()[gehirn.META])["scans"], 2)
         self.assertNotIn(b"[999] = {", self.zweig()[gehirn.PARAM])
 
-    def test_sprung1_3000_items_passen(self):
-        hist = {i: [(T0, 1_000_000 + i)] * 1 for i in range(1, 3201)}
-        self.aufbau(hist, {i: (9_999_999, 9_999_999, 1, 9_999_999, 9_999_999, i) for i in range(1, 3201)})
-        gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60).lauf()
-        meta = json.loads(self.zweig()[gehirn.META])
-        self.assertEqual(meta["items"], gehirn.MAX_ITEMS)                         # vorher 2'323 wegen der Bytegrenze
-        self.assertLessEqual(meta["bytes"], gehirn.MAX_BYTES)
-
-    def test_kein_name_in_der_ausgabe(self):
-        hist = {i: [(T0 - 3600, 100), (T0, 110)] for i in range(1, 5)}
-        self.aufbau(hist, {i: (150, 150, 1, 150, 150, 10) for i in range(1, 5)})
-        gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60).lauf()
+    def test_3000_items_passen_und_keine_namen(self):
+        t = T0 - T0 % H
+        self.lage({i: [(t, 1_000_000 + i)] for i in range(1, 3201)},
+                  {i: (9_999_999, 9_999_999, 1, 9_999_999, 9_999_999, i) for i in range(1, 3201)}, t)
+        self.lauf(t + 60)
         files = self.zweig()
-        text = (files[gehirn.PARAM] + files[gehirn.META]).decode() + "\n".join(self.out)
+        meta = json.loads(files[gehirn.META])
+        self.assertEqual(meta["items"], gehirn.MAX_ITEMS)
+        self.assertLessEqual(meta["bytes"], gehirn.MAX_BYTES)
+        text = (files[gehirn.PARAM] + files[gehirn.META] + gzip.decompress(files[gehirn.JOURNAL])).decode() + "\n".join(self.out)
         for name in ("Testding", "aktuell/R", "/K/"):
             self.assertNotIn(name, text)
 
@@ -230,8 +240,8 @@ class ImJob(unittest.TestCase):
         sh = fremd.Shared(self.api, "zentral", sleep=lambda s: None)
         sh.write({"format": 1, "markt": fremd.MARKT, "von": "zentral", "stand": T0, "geholt": T0}, table=tabelle({1: (1, 1, 1, 1, 1, 1)}))
         verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: T0 + 60).sichern()
-        self.gh.refs["main"] = self.api.commit("Daten", self.api.make_tree({"stand.json": self.api.blob(b"{}")}))   # main ohne Scans
-        self.assertEqual(gehirn.Gehirn(self.api, log=self.out.append, clock=lambda: T0 + 60).lauf(), "kein_scan")
+        self.gh.refs["main"] = self.api.commit("Daten", self.api.make_tree({"stand.json": self.api.blob(b"{}")}))
+        self.assertEqual(self.lauf(T0 + 60), "kein_scan")
 
 
 if __name__ == "__main__":
