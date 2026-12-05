@@ -1,0 +1,35 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 22:01 ("Go" des Nutzers)
+Thema: GEHIRN-HIST-TRAIN1 gebaut (Plan 2140, angenommen 21:55 mit Auflagen) – Prüfzweig pruefung/hist-train1 (auf main 74b610d9), Commit
+7691f023f930de205b5f00926635421c50bfb8b8. Umgesetzt, zur Prüfung. Ändert zentral/ -> Pin nach Annahme (ggf. gestaffelt mit 3c am 06.12. ~21:40).
+
+BAU
+- NEU zentral/hist_train.py: Fälle aus der Geschichte (Zweig "historie", 7d-Stundenreihe "min"): je Item jede Stunde t mit gefülltem Fenster (erster Punkt
+  ≤ t − 24 Std., ≥ 12 Werte), Merkmale NUR ≤ t: min_t, m24 ((t − 24 Std., t]), m7 ((t − 7 Tage, t]), Menge; Ziel = min nächst t + 24 Std. (± 1 Std.), + 48/72;
+  Rauschboden = Median der Nachbarpunkte des Ziels (± 2 Std., ohne Ziel). 30d (Tageswerte) noch nicht genutzt (eigener Horizont, später).
+- Modell 3: AHledger-Teil = w1·min + w2·m24 + w3·m7 (66 Gitter-Wahlen, Summe 1); < 1s nur min; Klemme wie 3b. Wahl auf Lernen (älteres 2/3, Mittel), Prüfen
+  jüngstes 1/3. Gruppen Preisband × Dichte (Menge ≤ 3 / 4–49 / ≥ 50): eigene Gewichte nur mit ≥ 2'000 Lern- UND ≥ 500 Prüffällen UND auf ihrem Prüfen besser
+  (Median UND Mittel) als allgemein; sonst allgemein (mit Grund in training.json).
+- Tor JE QUELLE: Geschichte-Prüfen besser als Startwerte UND Verlauf-Prüfen (Merkmale/Ziel aus dem Verlauf, m7 aus dem Verlauf) besser – Verlauf entscheidet
+  bei Widerspruch; < 1'000 Verlauf-Prüffälle -> zählt nicht (steht in training.json "verlauf.zaehlt"). Quellen nie gemischt.
+- training.py: Verlauf-Fälle bekommen m7; training.json neu "modell3" {w, gruppen (lern/prüf/w/genutzt/grund), pruef_start/pruef_w/pruef_nur_min mit MdAPE,
+  Mittel, ≤ 5/10/20 %, horizonte 24/48/72, rauschboden, verlauf-Tor, uebernommen, wechsel (Auflage 2: was sich gegenüber dem letzten Lauf änderte), dauer_s}.
+  Nur wenn übernommen: m7 je Item (Median minBuyout des Verlaufs in den 7 Tagen bis zum Trainingsstand – keine späteren Daten) + m7_stand.
+- gehirn.py: training_werte nimmt Modell 3 nur, wenn übernommen, ≤ 3 Tage alt und gültig (w je 3 Zahlen 0–1, Summe 1; m7-Tabelle); sonst ohne (Log).
+  ahl_3b: mit Modell 3 Gruppen-Gewichte (Preisband aus minBuyout, Dichte aus Menge der Tabelle), m7 des Items (fehlt: m24). gehirn.json "b3_werte" ohne die
+  grosse m7-Tabelle (b3_kurz: m7_items); neue Werte -> neu gerechnet (wie bisher).
+
+GEMESSEN (lokal am echten Stand, nur Zahlen): Geschichte 695 Items, 81'901 Fälle (Prüfen 27'301); Lesen + Fälle 1,5 s, Lernen 1,2 s.
+  Prüfen Geschichte:   Startwerte 8,92 % / 15,31 % (≤5 % 33,9 · ≤10 % 53,7 · ≤20 % 74,2)
+                       Modell 3 w [0,1 · 0,4 · 0,5]  8,66 % / 14,69 % (≤5 % 33,4 · ≤10 % 54,4 · ≤20 % 75,2)  -> besser
+                       nur min 10,04 / 17,67; Rauschboden 2,13 / 5,86; +48 Std. 9,47 / 15,97; +72 Std. noch keine Fälle (7d zu kurz).
+  Verlauf-Tor (6'582 Prüffälle, zählt): Modell 3 11,50 % / 23,54 % gegen Start 12,01 % / 24,32 % -> besser -> würde ÜBERNOMMEN.
+  Gruppen (Lernen/Prüfen, eigene w, genutzt): 1g-10g|dicht 9'055/4'577 [0,2·0,4·0,4] ja (4,84 gegen 4,99 %); 1s-1g|dicht 18'522/9'142 [0,2·0,6·0,2] ja
+  (7,88 gegen 7,94 %); >10g|mittel, >10g|duenn, 1g-10g|mittel: genug Fälle, aber nicht besser -> allgemein; übrige < Mindestfälle -> allgemein.
+  LAUFZEIT (Auflage 1): heute ~3 s Geschichte + Verlauf; hochgerechnet ~7'166 Items ≈ 30 s + Blob-Lesen (Verdacht, zu messen im Job) -> weit unter 5 Min.;
+  keine Stichprobe in der Geschichte. Minuten je Lauf: 1 (Abrechnung je angefangene Minute) -> 6 × 30 = 180 Min./Monat.
+TESTS (test_hist_train.py 15): nie Daten > t (Sprung nach t nicht in m24/m7, Ziel danach); m7/m24-Fenster und Rauschboden ohne Ziel; Antwort lesen; lernt m7;
+  strenges Tor (gleich gut -> nicht besser); Gruppe unter Mindestfällen -> allgemein; Gruppen mit eigener Wahrheit bekommen eigene w; Wechsel; Verlauf
+  widerspricht / zu wenige zählt nicht; Job mit Geschichte (übernommen, m7 30 Items, Gehirn liest); Job "Verlauf entscheidet" (Geschichte besser, Verlauf
+  nicht -> nicht übernommen); ohne Geschichte; ahl_3b mit Gruppe/m7/ohne m7/unter 1s/Klemme; ungültige w -> ohne Modell 3.
+  Gegenproben: m7 mit Daten > t; Gruppen ohne Mindestfälle; Verlauf-Tor weg; "≤" statt "<" im Tor -> je ≥ 1 Test fällt. Gesamt 484 bestanden.
+Danach: GEHIRN-PROGNOSE1 (mit s24_null je Gruppe).
