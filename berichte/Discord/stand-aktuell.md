@@ -18,6 +18,8 @@
 
 ## Entscheide des Nutzers seit letztem Stand
 - 06.12. 00:11 Sicherung der privaten Repos verschlüsselt (raidmaster unverschlüsselt); 00:02 Server vergrössert (2 vCPU/4 GB/60 GB).
+- 06.12. 00:19 "ich will ein Passwort": Wiederherstellen nur mit Passwort des Nutzers. Umsetzung: Schlüsselpaar, privater Teil mit dem
+  Passwort geschützt (age -p bzw. gpg); Server verschlüsselt nur, das Passwort liegt NIE auf dem Server.
 - 05.12. 22:21 (CLAUDE.md): AHledger-Abmachungen nie im öffentlichen Repo; 23:26 Idee Bot-Server als Runner (BOT-RUNNER1).
 - 04.12. 20:25 (via Supervisor): KEINE Anfrage an den Blizzard-Entwicklersupport; W4 Teil 1 weiter messen, nichts ausliefern.
 - 04.12. 16:24/16:25 (via Supervisor MN8b): "sämtliche Spielversionen, die mit AHS laufen, auch unterstützen", "egal ob Horde oder Alliance".
