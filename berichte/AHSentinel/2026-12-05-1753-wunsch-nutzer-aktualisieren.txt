@@ -1,0 +1,18 @@
+AHSentinel – WUNSCH DES NUTZERS an den Supervisor (weitergeleitet, nichts umgesetzt) – Verkaufen › Meine Auktionen: Knöpfe zusammenlegen
+Zeit 17:53 (Europe/Zurich, 05.12.). Projekt-Sitzung AHSentinel. Nutzer 17:52 "stop für supervisor", 17:53 "text und bilder an supervisor senden".
+
+TEXT DES NUTZERS (17:52, wörtlich): "achtualiserierung brint im monet eigentlich...aber unterbitenprüfen schon...bitte zusammen nehmen und aktualsieren nene...was meinst du?"
+  Lesart: "Aktualisieren" bringt im Moment eigentlich nichts, "Unterbietung prüfen" schon -> beide zusammenlegen und den einen Knopf "Aktualisieren" nennen.
+
+BILDER (2 Bildschirmfotos 17:51:42/43, 0.65.578, Forever; NICHT ins Repo gelegt – öffentlich, Figuren- und Spielernamen sichtbar; beim Nutzer erhältlich):
+  Verkaufen › Meine Auktionen, Stand 17:51: "2 aktiv (Wert 7g38s46) · 0 unterboten · 22 verkauft (29g78s46, erhalten 28g29s44)"; Zeilen: Kleiner leuchtender
+  Splitter 7 Stück 38s98 (günstigstes 38s96, gesamt 2g72s86, 1 Std., liegen lassen), Seelenstaub 80 Stück 5s82 (günstigstes 5s78, gesamt 4g65s60, 1 Std.,
+  liegen lassen). Knopfreihe: Aktualisieren · Unterbietung prüfen · Nächste unterbotene abbrechen · Neu einstellen (0) · Verkäufe: aus. Darunter "Prüfe 2 Items …".
+  Bild 1: Maus auf "Aktualisieren" – Hinweis "Deine Auktionen neu vom Server laden". Bild 2: Maus auf "Unterbietung prüfen" – Hinweis "Lädt die aktuellen
+  Angebote aller Items, die du anbietest, und zeigt, wo dich jemand unterboten hat."
+  Nebenbeobachtung (zur Nebenfrage MA-ABBRUCH1 "0 unterboten"): beide eigenen Preise liegen über dem günstigsten (38s98 > 38s96, 5s82 > 5s78), Kopf zeigt trotzdem
+  "0 unterboten", Status "liegen lassen" – Toleranz-Regel? (Antwort kommt mit MA-ABBRUCH1).
+
+CODE (nur gelesen): UI_Auctions.lua:44 p.refreshBtn "Aktualisieren", UI_Auctions.lua:53 p.checkBtn "Unterbietung prüfen" (UI_Auctions.lua = kein SN; die
+  aufgerufenen Seller-Funktionen bleiben unverändert). Einschätzung Projekt: zusammenlegen ist sinnvoll – ein Knopf "Aktualisieren" = eigene Auktionen neu laden
+  UND Angebote prüfen; Preis: dauert je Item eine Suche (Server-Drossel), dafür stimmt danach alles. Wartet auf Auftrag/Entscheid über das Repo.
