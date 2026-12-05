@@ -11,5 +11,5 @@ PINS (Staffelung wie angeordnet):
   * 06.12. ~21:40 Stunden-Job + training.yml (Stufe 3c): ebenfalls b59e3ab8 – Modell 3 ist dort noch nicht drin (training.py ohne hist_train).
   * 07.12. ~21:40 (Modell 3 / Geschichte im Training): 781d13b590b1630fdab5f3956db1a945e95adf87.
   Uploader 2.3.43 liegt auf main/download (Selbst-Update der PCs ab jetzt).
-- pruefung/prognose1 auf main 781d13b5 neu gesetzt: Commit 95361f0d60299c814bf29fa8f841dae431b22f60 (Inhalt gleich 8a82c975, nur neue Basis), Tests 495 ✓. Weiter zur Prüfung (Bericht 2244).
+- pruefung/prognose1 auf main 781d13b5 neu gesetzt: Commit 95361f0d60299c814bf29fa8f841dae431b22f60 (Inhalt gleich 8a82c975, nur neue Basis), Tests 501 ✓ (490 main + 11 Prognose). Weiter zur Prüfung (Bericht 2244).
 - Nächstes: STARTPREISE1 bauen (Plan angenommen, Ergänzung "items_anzahl" + Anzahl je Quelle im Kopf).
