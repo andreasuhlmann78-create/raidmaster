@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 18:00 Freigabe SN: Seller.lua nur für Abbruch-Anzeige (MA-ABBRUCH1 b), Buy.lua nur für stabile Einkauf-Reihenfolge (EK-FLACKERN1 B).
 - 17:50 Sniper-Budget bleibt genau wie es ist (neu gesetztes Ziel beginnt bei 0, Entscheid S7 21.11. gilt weiter) – "ich will selber entscheiden, was ich tue". Keine Änderung an Sniper.lua/UI_Sniper.lua für SN-ZAEHLER1.
 - 17:41 Nutzer will die AHledger-Data-Lizenz (ab 499 $/Monat) holen und kümmert sich selbst darum. Bis sie bestätigt ist: Gehirn lernt weiter NICHT aus dem Verlauf; GEHIRN-BESSER1 zuerst mit allen Feldern der aktuellen Tabelle.
 - 17:34 Gehirn schaltet sich NICHT automatisch ab; es muss besser werden (RaidMaster GEHIRN-BESSER1, Messung weiter, tägliche Zahlen). Ersetzt die Sicherung "aus bei ≥ 2 % schlechter" von 09:00.

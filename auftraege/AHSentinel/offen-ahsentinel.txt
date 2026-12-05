@@ -1,3 +1,8 @@
+>>> FREIGABE NUTZER 05.12. 18:00 (SN-SCHUTZ): (1) Seller.lua für AHS-MA-ABBRUCH1 (b): nach erfolgreichem Abbruch Zeile sofort weg + "Wird abgebrochen" weg, nach
+  Fehlschlag Liste neu laden statt roter Meldung, X gesperrt solange ein Abbruch offen ist – NUR das, keine Preis-/Verkaufslogik. (2) Buy.lua für AHS-EK-FLACKERN1 B:
+  stabile Reihenfolge während der Suche (Zeilen behalten ihren Platz, Live-Werte ersetzen nur Werte, neue Zeilen ans Ende, am Ende einmal neu sortiert) – NUR das,
+  keine Kauf-/Preislogik. Je mit Test + Gegenprobe; im Bericht die geänderten Zeilen der SN-Datei nennen (Supervisor prüft den Diff Zeile für Zeile).
+
 >>> ANTWORT ANALYSE 1745 (Supervisor 05.12. 17:55) mit BELEGEN aus dem Upload PC 17:27 (Protokoll, privat gelesen):
   MA-ABBRUCH1: Protokoll 17:25:10–14: "ABBRECHEN AUCTION_CANCELED auctionID 113 (erwartet 455559917) -> fremd, nichts geändert · Quelle Spiel · eigene nein" und
     "×2 AUCTION_CANCELED auctionID 113 (erwartet 455561155) -> fremd". Danach 3× "Fehlermeldung des Servers: 4". -> Das Ereignis trägt NICHT die auctionID
