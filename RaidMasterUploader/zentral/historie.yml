@@ -1,8 +1,11 @@
-# AHL-HIST1 (Entscheid Nutzer 05.12. 19:12): 30-Tage-Preisgeschichte aller Items unseres Markts stückweise holen (zentral/historie.py).
-# Eigener Ablauf (NICHT im stündlichen Job: ≤ 400 Abrufe × 3 s ≈ 20 Min.). Vorlage – der Supervisor setzt sie nach ANGENOMMEN im Job-Repo ein.
+# AHL-HIST1 (Entscheid Nutzer 05.12. 19:12, Tempo 19:50): Preisgeschichte aller Items unseres Markts stückweise holen (zentral/historie.py).
+# Eigener Ablauf (NICHT im stündlichen Job). Lauf 1: die Top 300 nach Tagesumsatz (Pause 3 s, ~16 Min.); danach je Lauf 200 Items (Pause 6 s, ~21 Min.),
+# 1 Lauf je Stunde -> ~35 Läufe für ~7'000 Items. Vorlage – der Supervisor setzt sie im Job-Repo ein und stösst sie an (workflow_dispatch, Minute ~35).
 # Schreibt nur den Zweig "historie" des PRIVATEN Daten-Repos (gleicher Schlüssel wie ahledger.yml). Keine Ausgabe von Preisen, keine Artefakte.
-# Kosten (GitHub Free, privates Job-Repo): ~23 Min. je Lauf × ~18 Läufe ≈ 410 Actions-Minuten EINMALIG; danach meldet jeder Lauf "fertig" (< 1 Min.)
-# -> Zeitplan nach "fertig" wieder ausschalten (oder Datei löschen). Ab 10.12. braucht range=30d einen Schlüssel: vorher fertig werden.
+# range: ohne Geheimnis AHLEDGER_KEY 7d (Stundenwerte), mit Schlüssel 30d (Tageswerte; 7d-Items werden dann nachgeholt). Den Schlüssel legt der NUTZER
+# als Geheimnis AHLEDGER_KEY im Job-Repo an; er geht nur in den Kopf "Authorization: Bearer …", nie ins Protokoll.
+# Kosten (GitHub Pro: 3'000 Actions-Minuten/Monat für private Repos): ~35 Läufe × ~22 Min. ≈ 770 Min. je range EINMALIG; danach meldet jeder Lauf
+# "fertig" (< 1 Min.) -> Anstossen beenden.
 name: AHledger Preisgeschichte (einmalig, stückweise)
 on:
   workflow_dispatch: {}
@@ -30,4 +33,5 @@ jobs:
         env:
           DATEN_REPO: ${{ vars.DATEN_REPO }}
           DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+          AHLEDGER_KEY: ${{ secrets.AHLEDGER_KEY }}     # leer, solange der Nutzer keinen Schlüssel angelegt hat -> range 7d
         run: python3 rm/RaidMasterUploader/zentral/historie.py

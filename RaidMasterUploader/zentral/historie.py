@@ -1,21 +1,26 @@
 """AHL-HIST1 (Entscheid Nutzer 05.12. 19:12, Zusicherung AHledger 19:03 – Nutzung bezahlt, behalten fürs Training erlaubt):
-die 30-Tage-Preisgeschichte ALLER Items unseres Markts STÜCKWEISE bei AHledger holen und privat im Daten-Repo behalten.
+die Preisgeschichte ALLER Items unseres Markts STÜCKWEISE bei AHledger holen und privat im Daten-Repo behalten.
 
-Quelle: GET https://api.ahledger.com/v1/prices/forever/pvp/horde/eu/{itemId}?range=30d – heute ohne Schlüssel (ab 10.12. braucht 30d einen kostenlosen
-  Schlüssel; den legt der Nutzer selbst als Geheimnis an – hier NICHT eingebaut, bis Kopfname und Grenzen an der Doku belegt sind). Nur unser Markt.
-Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – 400 Abrufe × 3 s passen nicht in dessen 5-Min.-Rahmen):
-  * Reihenfolge: Tagesumsatz absteigend (median × absatzTag der aktuellen Tabelle, Zweig "ahledger"), schon geholte Items ausgelassen.
-  * Je Lauf höchstens MAX_JE_LAUF Abrufe und MAX_DAUER Sekunden, PAUSE Sek. zwischen zwei Abrufen (< 30/Min., Grenze ohne Schlüssel).
-  * 429/503 -> Lauf sofort beenden, nächster Lauf frühestens nach max(1 Std., Retry-After) (index "nicht_vor") – nie ohne Pause wiederholen.
-  * 404 -> Item hat keine Geschichte (status 404, kein neuer Versuch) – ABER nur, wenn in diesem Lauf schon ein Abruf mit 200 gelang; die ersten
-    404 eines Laufs ohne jeden Erfolg werden NICHT gemerkt und nach FALSCHER_PFAD Fällen bricht der Lauf ab (sonst würde ein falscher Pfad alle Items
-    als "ohne Geschichte" sperren).
-  * Andere Status / Netzfehler: Item bleibt offen; nach 3 Fehlern hintereinander Lauf beenden.
-  * Fortschritt wird alle SICHERN_ALLE Items und am Ende gesichert -> ein abgebrochener Lauf verliert höchstens so viele Abrufe.
-  * Nach dem ersten Durchgang wird NICHT täglich nachgeladen (NACHLADEN_TAGE = 0): der stündliche Verlauf (ab Fassung 2 mit allen 9 Feldern) führt
-    die Geschichte ohnehin weiter; tägliches Nachladen aller ~7'000 Items kostete ~350 Actions-Minuten je Tag (GitHub Free, privates Job-Repo).
-Ablage (privat): Zweig "historie" des Daten-Repos, EIN Commit ohne Vorgänger: h/<Block>.json.gz (Block = ItemID // BLOCK; {id: Antwort wie geliefert,
-  als JSON}) + index.json {format, nennung, markt, schema, items: {id: [status, geholt, bytes]}, fertig, nicht_vor, laeufe}.
+Quelle (belegt an ahledger.com/developers, Befund AHL-HIST1-PFAD Supervisor 05.12. 20:00):
+  GET https://api.ahledger.com/v1/prices/{markt}/{itemId}?range=<r>, markt MIT PUNKTEN ("forever.pvp.horde.eu"; Schrägstriche nur in Seiten-URLs).
+  range: ohne Schlüssel 7d (Stundenwerte), mit kostenlosem Schlüssel 30d (Tageswerte). Schlüssel im Kopf "Authorization: Bearer <Schlüssel>"
+  (Doku), aus dem Geheimnis AHLEDGER_KEY des Job-Repos – legt der NUTZER an; erscheint nie im Protokoll, im Index oder im Repo. Nur unser Markt.
+  403 (range nicht erlaubt) -> Lauf beenden, nichts gemerkt.
+Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückweise den Rest"):
+  * Solange von den Top ERSTLAUF (300) nach Tagesumsatz welche offen sind: ein Lauf holt GENAU diese, Pause ERST_PAUSE (3 s).
+  * Danach je Lauf höchstens REST_JE_LAUF (200) Items, Pause REST_PAUSE (6 s, ≤ 10/Min.), 1 Lauf je Stunde (Auslöser: historie.yml).
+  * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
+Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
+  * Reihenfolge: Tagesumsatz absteigend (median × absatzTag der aktuellen Tabelle, Zweig "ahledger"); "offen" = für die JETZIGE range noch nicht
+    geholt. Je Item wird die range gemerkt -> mit Schlüssel (30d) werden die 7d-Items später nachgeholt; die 7d-Antwort (Stundenwerte) bleibt daneben.
+  * 429/503 -> Lauf sofort beenden, nächster frühestens nach max(1 Std., Retry-After) (index "nicht_vor") – nie ohne Pause wiederholen.
+  * 404 -> "ohne Geschichte" (für diese range) – ABER nur, wenn in diesem Lauf schon ein Abruf mit 200 gelang; FALSCHER_PFAD × 404 ohne jeden Erfolg
+    -> Abbruch "Abruf-Pfad prüfen", nichts gemerkt (Schutz hat am 05.12. 18:52 UTC richtig gegriffen).
+  * Andere Status / Netzfehler / kein JSON / zu gross: Item bleibt offen; nach 3 Fehlern hintereinander Lauf beenden.
+  * Fortschritt alle SICHERN_ALLE Items und am Ende gesichert -> ein abgebrochener Lauf verliert höchstens so viele Abrufe.
+  * Kein tägliches Nachladen nach dem Durchgang (NACHLADEN_TAGE = 0, angenommen 19:45): der stündliche Verlauf (9 Felder) führt die Geschichte weiter.
+Ablage (privat): Zweig "historie" des Daten-Repos, EIN Commit ohne Vorgänger: h/<ItemID // BLOCK>.json.gz ({id: {range: Antwort wie geliefert}})
+  + index.json {format 2, nennung, markt, schema, items: {id: {range: [status, zeit, bytes]}}, fertig: {range: zeit}, nicht_vor, laeufe}.
   Nichts davon ins öffentliche Repo, keine Namen; im Protokoll nur Zahlen und die Schlüssel-NAMEN der ersten Antwort (Aufbau messen).
 """
 from __future__ import annotations
@@ -32,13 +37,15 @@ sys.path.insert(0, HERE)
 import daten  # noqa: E402
 import fremd  # noqa: E402
 
-API = "https://api.ahledger.com/v1/prices/forever/pvp/horde/eu/{iid}?range=30d"
+API = "https://api.ahledger.com/v1/prices/{markt}/{iid}?range={range}"
+RANGE_OHNE, RANGE_MIT = "7d", "30d"
+RANGES = ("24h", "7d", "30d", "90d")
 ZWEIG = "historie"
 INDEX = "index.json"
 BLOCK = 1000
-MAX_JE_LAUF = 400
+ERSTLAUF, ERST_PAUSE = 300, 3.0
+REST_JE_LAUF, REST_PAUSE = 200, 6.0
 MAX_DAUER = 22 * 60                # Sekunden; Workflow-Grenze 25 Min.
-PAUSE = 3.0
 MAX_ANTWORT = 2 * 1024 * 1024
 SICHERN_ALLE = 100
 FALSCHER_PFAD = 5
@@ -72,20 +79,39 @@ def schluessel(obj, tiefe: int = 2) -> list[str]:
     return out[:60]
 
 
+def _je_range(v, standard: str) -> dict:
+    """Index-/Block-Eintrag eines Items als {range: …}; ältere Form (ohne range) gilt als <standard>."""
+    if isinstance(v, dict) and v and set(v) <= set(RANGES):
+        return dict(v)
+    return {standard: v}
+
+
 class Historie:
-    def __init__(self, api, get, version: str, sleep=time.sleep, clock=time.time, log=print):
+    def __init__(self, api, get, version: str, sleep=time.sleep, clock=time.time, log=print, schluessel_wert: str | None = None):
         self.api, self.get, self.sleep, self.clock, self.log = api, get, sleep, clock, log
         self.ua = f"RaidMasterUploader/{version} (AHSentinel; Preisgeschichte)"
+        self._key = (schluessel_wert or "").strip() or None
+        self.range = RANGE_MIT if self._key else RANGE_OHNE
+
+    def _kopf(self) -> dict:
+        k = {"User-Agent": self.ua, "Accept": "application/json"}
+        if self._key:
+            k["Authorization"] = f"Bearer {self._key}"
+        return k
 
     def _lesen(self):
         head = self.api.head(ZWEIG)
         files = {e.get("path"): e.get("sha") for e in self.api.tree(head)} if head else {}
-        index = {"format": 1, "nennung": fremd.NENNUNG, "markt": fremd.MARKT, "items": {}, "laeufe": 0}
+        index = {}
         if files.get(INDEX):
             try:
                 index = json.loads(self.api.blob_text(files[INDEX]).decode("utf-8"))
             except ValueError:
-                self.log("Historie: index.json unlesbar – Stand aus den Blöcken unbekannt, beginne den Index neu (Blöcke bleiben).")
+                self.log("Historie: index.json unlesbar – beginne den Index neu (Blöcke bleiben).")
+        if index.get("format") != 2:                                    # Fassung 1 (c1283f7c) kannte keine range: gilt als 30d
+            index = {"format": 2, "nennung": fremd.NENNUNG, "markt": fremd.MARKT, "schema": index.get("schema"),
+                     "items": {i: _je_range(v, RANGE_MIT) for i, v in (index.get("items") or {}).items()},
+                     "fertig": {}, "nicht_vor": index.get("nicht_vor") or 0, "laeufe": int(index.get("laeufe") or 0)}
         return head, files, index
 
     def _sichern(self, head, files, index, bloecke: dict) -> tuple[str, dict]:
@@ -95,7 +121,7 @@ class Historie:
         entries[INDEX] = self.api.blob(json.dumps(index, sort_keys=True, separators=(",", ":")).encode("utf-8"))
         base = self.api.tree_of.get(head) if head else None
         tree = self.api.make_tree(entries, base=base, old=files if base else None)
-        commit = self.api.commit("AHledger-Preisgeschichte 30 Tage (privat, fürs Training)", tree)
+        commit = self.api.commit("AHledger-Preisgeschichte (privat, fürs Training)", tree)
         if head:
             self.api.set_ref(ZWEIG, commit)
         elif not self.api.create_ref(ZWEIG, commit):
@@ -105,6 +131,7 @@ class Historie:
 
     def lauf(self) -> str:
         t0 = self.clock()
+        r = self.range
         head, files, index = self._lesen()
         if t0 < float(index.get("nicht_vor") or 0):
             self.log(f"Historie: gebremst bis {time.strftime('%d.%m. %H:%M', time.gmtime(index['nicht_vor']))} UTC – 0 Abrufe.")
@@ -114,31 +141,45 @@ class Historie:
             self.log("Historie: keine aktuelle Tabelle im Zweig \"ahledger\" – Reihenfolge unbekannt, 0 Abrufe.")
             return "keine_tabelle"
         _stand, table = fremd.parse_table(self.api.blob_text(tsha), t0)
-        items = index.setdefault("items", {})
-        offen = [i for i in reihenfolge(table) if str(i) not in items]
+        items = index["items"]
+        alle = reihenfolge(table)
+
+        def ist_offen(i):
+            return r not in items.get(str(i), {})
+        offen = [i for i in alle if ist_offen(i)]
         if not offen:
-            index["fertig"] = index.get("fertig") or int(t0)
-            self.log(f"Historie: alle {len(items)} Items geholt (fertig {time.strftime('%d.%m. %H:%M', time.gmtime(index['fertig']))} UTC) – 0 Abrufe.")
+            index["fertig"][r] = index["fertig"].get(r) or int(t0)
+            self.log(f"Historie: alle {len(alle)} Items mit range {r} geholt – 0 Abrufe.")
             return "fertig"
+        top_offen = [i for i in alle[:ERSTLAUF] if ist_offen(i)]
+        if top_offen:
+            wahl, pause, art = top_offen, ERST_PAUSE, f"Top {ERSTLAUF}"
+        else:
+            wahl, pause, art = offen[:REST_JE_LAUF], REST_PAUSE, "Rest"
         bloecke: dict[str, dict] = {}
         abrufe = ok = 0
         erfolg = False
         ohne_erfolg_404 = fehler_folge = 0
         grund = "Grenze je Lauf"
-        for iid in offen[:MAX_JE_LAUF]:
-            if self.clock() - t0 + (PAUSE if abrufe else 0) >= MAX_DAUER:      # kein Abruf beginnt an oder nach der Zeitgrenze
+
+        def fehler(text):
+            nonlocal fehler_folge
+            fehler_folge += 1
+            self.log(f"Historie: Item {iid}: {text}.")
+            return fehler_folge >= 3
+
+        for iid in wahl:
+            if self.clock() - t0 + (pause if abrufe else 0) >= MAX_DAUER:      # kein Abruf beginnt an oder nach der Zeitgrenze
                 grund = "Zeitgrenze"
                 break
             if abrufe:
-                self.sleep(PAUSE)
+                self.sleep(pause)
             t = self.clock()
             abrufe += 1
             try:
-                st, h, body = self.get(API.format(iid=iid), {"User-Agent": self.ua, "Accept": "application/json"})
+                st, h, body = self.get(API.format(markt=fremd.MARKT, iid=iid, range=r), self._kopf())
             except Exception as e:  # noqa: BLE001
-                fehler_folge += 1
-                self.log(f"Historie: Item {iid}: kein Netz ({fremd.net_reason(e)}).")
-                if fehler_folge >= 3:
+                if fehler(f"kein Netz ({fremd.net_reason(e)})"):
                     grund = "3 Fehler hintereinander"
                     break
                 continue
@@ -147,9 +188,12 @@ class Historie:
                 index["nicht_vor"] = int(t + warte)
                 grund = f"HTTP {st}, Pause {warte // 60} Min."
                 break
+            if st == 403:
+                grund = f"HTTP 403 – range {r} nicht erlaubt ({'Schlüssel prüfen' if self._key else 'ohne Schlüssel'}), nichts gemerkt"
+                break
             if st == 404:
                 if erfolg:
-                    items[str(iid)] = [404, int(t), 0]
+                    items.setdefault(str(iid), {})[r] = [404, int(t), 0]
                 else:
                     ohne_erfolg_404 += 1
                     if ohne_erfolg_404 >= FALSCHER_PFAD:
@@ -157,18 +201,14 @@ class Historie:
                         break
                 continue
             if st != 200 or not body or len(body) > MAX_ANTWORT:
-                fehler_folge += 1
-                self.log(f"Historie: Item {iid}: {'HTTP ' + str(st) if st != 200 else 'Antwort leer oder zu gross'}.")
-                if fehler_folge >= 3:
+                if fehler(f"HTTP {st}" if st != 200 else "Antwort leer oder zu gross"):
                     grund = "3 Fehler hintereinander"
                     break
                 continue
             try:
                 obj = json.loads(body.decode("utf-8"))
             except (ValueError, UnicodeDecodeError):
-                fehler_folge += 1
-                self.log(f"Historie: Item {iid}: kein JSON.")
-                if fehler_folge >= 3:
+                if fehler("kein JSON"):
                     grund = "3 Fehler hintereinander"
                     break
                 continue
@@ -185,21 +225,24 @@ class Historie:
                         bloecke[p] = json.loads(gzip.decompress(self.api.blob_text(files[p])).decode("utf-8"))
                     except (ValueError, OSError):
                         self.log(f"Historie: {p} unlesbar – Block neu begonnen.")
-            bloecke[p][str(iid)] = obj
-            items[str(iid)] = [200, int(t), len(body)]
+            eintrag = _je_range(bloecke[p][str(iid)], RANGE_MIT) if str(iid) in bloecke[p] else {}
+            eintrag[r] = obj
+            bloecke[p][str(iid)] = eintrag
+            items.setdefault(str(iid), {})[r] = [200, int(t), len(body)]
             ok += 1
             if ok % SICHERN_ALLE == 0:
                 head, files = self._sichern(head, files, index, bloecke)
                 bloecke = {}
         index["laeufe"] = int(index.get("laeufe") or 0) + 1
-        rest = len([i for i in offen if str(i) not in items])
+        rest = len([i for i in alle if ist_offen(i)])
         if rest == 0:
-            index["fertig"] = int(self.clock())
+            index["fertig"][r] = int(self.clock())
         if abrufe:
             self._sichern(head, files, index, bloecke)
-        geholt = sum(1 for v in items.values() if v[0] == 200)
-        self.log(f"Historie: {abrufe} Abrufe ({ok} mit Geschichte), Ende: {grund if rest else 'alle geholt'}; gesamt {geholt} Items mit Geschichte, "
-                 f"{sum(1 for v in items.values() if v[0] == 404)} ohne, noch offen {rest}; Dauer {self.clock() - t0:.0f} s.")
+        mit = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 200)
+        ohne = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 404)
+        self.log(f"Historie ({art}, range {r}, Pause {pause:.0f} s): {abrufe} Abrufe ({ok} mit Geschichte), Ende: "
+                 f"{grund if rest else 'alle geholt'}; gesamt {mit} mit Geschichte, {ohne} ohne, noch offen {rest}; Dauer {self.clock() - t0:.0f} s.")
         return "fertig" if rest == 0 else ("gebremst" if index.get("nicht_vor", 0) > t0 else "weiter")
 
 
@@ -211,7 +254,8 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str
         log("Fehler: DATEN_REPO und DATEN_TOKEN fehlen.")
         return "fehler"
     api = daten.GitHubAPI(repo, token)
-    return Historie(api, get or zentral.http_get, zentral.uploader_version(), sleep=sleep, clock=clock, log=log).lauf()
+    return Historie(api, get or zentral.http_get, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
+                    schluessel_wert=env.get("AHLEDGER_KEY")).lauf()
 
 
 if __name__ == "__main__":
