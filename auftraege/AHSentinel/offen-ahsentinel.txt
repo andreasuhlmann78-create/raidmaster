@@ -1,3 +1,8 @@
+>>> ABNAHME 0.65.569 (DATEN-NUTZEN R4 + TOC-RETAIL1) – Supervisor 05.12. 06:30: md5 8417233a… = Bericht; SN gleich ✓. TOC jetzt mit 120107 (120105 bleibt) ✓ –
+  Feldbelege Era 11509/Anniversary 20506/Forever 16001/MoP 50504/Retail 120107 alle abgedeckt. R4 nur eigene, vollständige Scans, nur Hinweis ✓; Lücke
+  "halber Scan täuscht Druck vor" selbst gefunden und abgefangen ✓. s512 selbst geprüft (siehe Lauf). ANGENOMMEN. Nutzer: in Retail 0.65.569 einspielen.
+  HINWEIS: Die Frage R7 ist BEANTWORTET (ANTWORT FRAGE R7, 04:45, Variante A mit min) – bitte bauen.
+
 >>> AUFTRAG AHS-MV-LUECKEN-UEBERFUELLT (MITTEL, Entscheid des Nutzers 05.12. 06:25 "ja"): Ansichten "Lücken" (gaps) und "Überfüllt" (crowded) im
   Markt-Reiter STREICHEN (auch aus Experten-Leiste, Locales, Tests anpassen) und ihre Logik dorthin verschieben, wo sie eine Handlung auslöst:
   - Lücken-Regel (Menge < ½ Ø7-Tage-Menge, Trend 7 Tage > 0, Absatz ≥ 1/Tag) NUR für eigene Items (Taschen/Bank/Post, herstellbar): Hinweis "wenig Angebot,
