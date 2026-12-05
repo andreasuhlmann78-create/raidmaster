@@ -1,0 +1,71 @@
+LevelPilot-Protokoll v3.12.69 · 16.11.2026 17:12
+Client deDE 1.15.9 · Sprache de · modern
+Charakter L1 Human WARRIOR Alliance
+Datenpaket: v1.6.2, 3920 Quests
+Sitzungen: 2 · aktiv gespielt 14min · Lua gesamt max 115.3 MB
+  16.11. 16:57 L42»42 ROGUE 1min · Lua gesamt 103»99 MB, max 103
+  16.11. 16:59 L1»1 WARRIOR 13min · Lua gesamt 115»99 MB, max 115
+Einstellungen geändert: shareSeed=true, shareSeedAsked=true
+
+== Diagnose
+  Version 3.12.69 · Client: modern · Server: Classic
+  Spielversion: Classic Era (1.15.9, 11509) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+  Zustand: ok · Fokus: Wald von Elwynn
+  Position: unbekannt, Karte nil
+  Datenpaket: v1.6.2, 3920 Quests
+  QuestieDB: nicht benötigt (Datenpaket aktiv)
+  Quests: Paket 3920, Questie 0, Startdatenbank 0, eigene 2, andere 0
+  Level 1 · passende Quests 42 · Aufgaben 11 · Schritte 7
+  Questlog: 1/20 (automatisch)
+  Modus: Normal
+  Dungeons: an, Lauf ab 2 Quests, Monster-EP 100 %, Quest-EP 100 %
+  Höhlen und Tunnel bekannt: 3 (selbst gelernt 0, von anderen 0)
+  Geländeführung: keine Geländekarte für diese Zone
+  Sprachpakete: deDE geladen
+  Kills pro Minute: Annahme (0 Messungen) · Quest-EP-Faktor: Annahme (1 Quests)
+EP je Kill: gemessen 1 · grün 100 % (Annahme)
+  Letzter Fehler: keiner
+  SYNC GoldSentinelSync 2 · Wege: keiner · Mitspieler (1 Std.): GoldSentinelMarkt 0, GoldSentinelTest 0, LevelPilot 0, LevelPilotG 0
+  SYNC gesendet 0 · empfangen 0 · verworfen: nopath 22 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 0 (mit Sync 2: 0, pausiert 0) · gesendet 0 · weitergegeben 0 · offline 0 · Listen 0 · Warteschlange 0 · gespeichert ja
+  CLIENTTEST: noch nicht gelaufen (/lp clienttest)
+  STRASSEN (Era) Kontinent 0 977 Knoten (0 an eigenen, 6 ohne Zone, 669 innen), 983 Kanten (von 1028 Stücken: 7 Ring, 38 doppelt, davon 23 kürzer ersetzt), 86560 yd
+  UMWEG je Zone (bekannter Weg/Luftlinie): Dun Morogh 1,25 (Annahme, 79 Knoten) · Stormwind 1,25 (Annahme, 2 Knoten) · Wald von Elwynn 1,20 (12 Paare)
+  LAUFWEG (seit 3.12.69): Schritte 2 (angekommen 2) · Umweg gelaufen/Luftlinie 0,17 · Zeit Weg 0:00 / am Ziel 0:00 (Weg-Anteil 14 %) · Leerlauf 0:00
+  LAUFWEG Pfad während des Wegs: Netz 40 % · Gelände 0 % · Luftlinie 0 % · unbekannt 60 % · ohne Pfad 0 %
+  LAUFWEG Neuplanungen mit Zielwechsel 0, davon Richtungswechsel über 90° 0
+  LAUFWEG je Zone (Umweg, Schritte, Weg-Anteil): Wald von Elwynn 0,17 (2, Weg 14 %)
+  EP/h je Level (aktive Zeit): 1: 390 (0:13 h)
+  REISE noch kein Flugvergleich · Tempo 7,0 yd/s (zu Fuss)
+  PRÜFLISTE LevelPilot: 3 von 6 erledigt
+    E5-1 auto 16.11. 16:57 – Interface 11509, Spielversion era
+    E5-2 auto 16.11. 16:57 – Bereich era
+    E5-3 auto 16.11. 16:57 – Questlog 20, Schalter aus
+    E5-4 offen
+    E5-5 offen
+    E5-6 offen
+  MELDUNGEN: an · unterdrückt 0 · durchgerutscht 0
+  MARKT-NETZ: v7 · an (LevelPilot an) · ohne AH-API · Scans mitgelesen 0 · gesendet 0 · empfangen 0 · Speicher 0 Items, 0 KB
+  MARKT-NETZ v7 · an · Addons: LevelPilot
+  MARKT-NETZ Scans 0 (davon vom Host übergeben 0; zuletzt 0 Auktionen, 0 Items, 0 ms in 0 Bildern) · Vergleiche 0 · abgebrochen 0
+  MARKT-NETZ Items 0 (eigen 0, Netz 0, Absatz gemessen 0) · gesendet 0 · empfangen 0 · angenommen 0 · Warteschlange 0
+  MARKT-NETZ verworfen: nichts
+  SPEICHER Lua gesamt (alle Addons, alle 5 Min.) nach dem Einloggen 115.3 MB · aktuell 99.1 MB · Höchstwert 115.3 MB
+  SPEICHER LevelPilot (gemessen beim Öffnen des Protokolls) aktuell ? · Höchstwert ? · Speicher-Messung noch keine
+  SPEICHER angelegt je Modul seit dem Einloggen (Summe 58.9 MB): Navigation 18.0 MB · Routenberechnung 17.0 MB · Questauswertung 6.4 MB · Wegsuche 5.3 MB · Assistent 3.8 MB · Wegnetz 3.5 MB · Aufzeichnung 2.8 MB · Anzeige 1.9 MB · Protokoll 0.3 MB
+  SPEICHER Bestand: Wegpunkte 59 · Luftlinien-Nachbarn 59 · Geländeprüfungen 523 · Gefahren-Strecken 815 · Quests entschlüsselt 350 · Aufgaben 11 · Questlog 1
+  ZEIT Navigation 744 ms/15049× max 1 · Anzeige 358 ms/904× max 1 · Wegnetz 287 ms/138× max 4 · Routenberechnung 274 ms/164× max 13 · Wegsuche 132 ms/113× max 4 · Aufzeichnung 91 ms/1565× max 1 · Assistent 56 ms/46× max 14 · Start 32 ms/31× max 15 · Questauswertung 29 ms/3× max 15 · Protokoll 13 ms/471× max 0
+  ZEIT erste 60 s nach dem Einloggen: Navigation 58 ms max 0 · Anzeige 28 ms max 0 · Wegnetz 287 ms max 4 · Routenberechnung 103 ms max 13 · Wegsuche 42 ms max 4 · Aufzeichnung 7 ms max 0 · Assistent 20 ms max 14 · Start 32 ms max 15 · Questauswertung 29 ms max 15 · Protokoll 0 ms max 0
+  ZEIT in Pausen verworfen: nichts
+  ZEIT Notbremse 0× · pausiert: nichts · Hintergrund-Arbeit: 0 laufend, 170 fertig, längste Portion 13 ms
+
+== Einträge (3, neueste zuerst)
+[16.11. 17:11] ZONE L1 Wald von Elwynn(1429) 43.5,66.0 | LevelPilot erkennt Wald von Elwynn (1429), das Spiel zeigt Gasthaus Zur Höhle des Löwen | Spiel: Gasthaus Zur Höhle des Löwen
+      Schritt BIND:1429
+[16.11. 17:09] SYNC L1 Wald von Elwynn(1429) 47.0,56.3 | SYNC Stand | Spiel: Wald von Elwynn
+      Schritt BIND:1429
+      SYNC GoldSentinelSync 2 · Wege: keiner · Mitspieler (1 Std.): GoldSentinelMarkt 0, GoldSentinelTest 0, LevelPilot 0, LevelPilotG 0
+      SYNC gesendet 0 · empfangen 0 · verworfen: nopath 18 · Warteschlange 0 · Kanal verweigert 0
+      NETZ an · bekannt 0 (mit Sync 2: 0, pausiert 0) · gesendet 0 · weitergegeben 0 · offline 0 · Listen 0 · Warteschlange 0 · gespeichert ja
+[16.11. 17:00] SYNC ×2 L1 Wald von Elwynn(1429) 47.7,42.4 | SYNC GoldSentinelSync 2 · Wege: keiner · Mitspieler (1 Std.): GoldSentinelMarkt 0, LevelPilot 0, LevelPilotG 0 | Spiel: Wald von Elwynn / Nordhaintal
+      Schritt BIND:1429

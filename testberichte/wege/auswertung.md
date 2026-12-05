@@ -231,6 +231,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 - Wegstücke 4, Knoten 3, zusammenhängende Teile 1
 
+## Wald von Elwynn (1429)
+
+- Wegstücke 8, Knoten 52, zusammenhängende Teile 1
+
 ## Gebirgspass der Totenwinde (1430)
 
 - Wegstücke 2, Knoten 49, zusammenhängende Teile 1
@@ -697,6 +701,8 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 11877 | 1443 | 25.1,72.3 -> 25.1,72.3 | 0.0 % | klein |
 | 15116 | 1454 | 53.3,70.7 -> 52.4,72.8 | 2.3 % | klein |
 | 260558 | 2548 | kein Ort im Datenpaket -> 79.3,54.7 | - | fehlt im Datenpaket |
+| 197 | 1429 | 48.9,41.6 -> 48.9,41.6 | 0.0 % | klein |
+| 823 | 1429 | 48.2,42.9 -> 48.1,42.9 | 0.1 % | klein |
 | 737 | 1434 | 27.0,77.1 -> 26.9,77.2 | 0.1 % | klein |
 | 773 | 1434 | 27.0,77.2 -> 26.9,77.2 | 0.1 % | klein |
 | 2496 | 1434 | 27.2,76.9 -> 27.2,76.9 | 0.0 % | klein |
