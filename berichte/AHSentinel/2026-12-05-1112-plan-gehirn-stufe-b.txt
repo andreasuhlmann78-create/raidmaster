@@ -1,0 +1,25 @@
+AHSentinel – PLAN GEHIRN Stufe B (Entscheid Supervisor 05.12. 10:40) mit EINER Frage – Bau läuft parallel (0.65.576)
+Projekt-Sitzung AHSentinel, 05.12.2026. Belegt im Code 0.65.575.
+
+1. BEFUNDE BEIM VORBEREITEN (warum ein einfacher Schalter in A:GetMarketValue nicht genügt)
+  a) Die Hintergrund-Aufgaben laufen in eigenen Coroutinen und pausieren (A:Pause). Ein globaler Schalter "Gehirn an" während "Heute tun" gälte in jeder
+     Pause auch für den Sniper -> Modus muss JE COROUTINE gelten (Lua 5.1: kein pcall über eine Pause, darum ohne pcall gesetzt; im Hauptfaden mit pcall).
+  b) Aus Code, der im Gehirn-Modus rechnen soll (Heute tun, Markt-Ansichten, Tooltip, API), gibt es Aufrufe in SN-Module: MarketCore -> Sn.UpdateDETargets
+     (setzt Sniper-Entzauber-Ziele!), Learn/MarketCore -> Se.SuggestRaw, UI_MarketView -> Se.Suggest, Forecast -> Sn.GetTargets, Comfort -> Se.ReadOwned,
+     Today.lua -> A.Buy (Kauf ausführen). Dort darf nie ein Gehirn-Wert entstehen (Buy.lua hat einen eigenen Zwischenspeicher B.cache).
+  c) Wert-Zwischenspeicher ausserhalb der SN-Dateien, die vom Marktwert abhängen: Kern lohntCache, Disenchant matCache (Besitzer = Aufgabe/Bild),
+     API-Memo E4, MV.cache / A.valueCache (Listen), Forecast evalCache, buyoutCache/liqCache (noch zu prüfen).
+2. BAU (läuft)
+  - Modus je Coroutine bzw. Hauptfaden: A:InBrain(); neue Coroutinen (A:Job, A:PCall) erben den Modus ihres Erzeugers.
+  - A:GetMarketValue liefert im Gehirn-Modus P:Value (prior), sonst wie bisher. RealValue/PriceInfo/Lohnt-bis folgen daraus.
+  - Gehirn-Modus NUR in: Heute tun (Rechnung), Markt-Ansichten (Aufbau), Item-Tooltip, API für andere Addons.
+  - HARTE SPERRE "eigen": jede Funktion der Tabellen A.Sniper, A.Watcher, A.Buy, A.Seller und die Ausführung in A.Today läuft erzwungen "eigen"
+    (Hülle von aussen, SN-Dateien unverändert) – egal, von wo aufgerufen. Fehler in einer Hülle lassen "eigen" stehen (sichere Richtung).
+  - Modus im Schlüssel aller Wert-Zwischenspeicher aus 1c.
+  - Pflicht-Test mit echten Daten (Spieldaten PC, nur lokal): Sniper-Grenzen, Wächter-Grenzen und Buy-Kaufzahlen je Item gleich wie 0.65.575 bei
+    Gehirn AN mit absichtlich abweichenden prior-Werten; Gegenprobe: ohne Sperre wird der Gehirn-Wert im Sniper erkannt.
+3. FRAGE (bitte entscheiden): "Heute tun" führt Käufe selbst aus (Today.lua QuickBuy mit dem Höchstpreis der Zeile). Mit Stufe B rechnet die Zeile im
+  Gehirn-Modus – der Höchstpreis wäre dann ein Gehirn-Wert = Kauf-Entscheidung.
+  (A) Höchstpreis einer Kauf-Zeile = min(Gehirn, eigen): das Gehirn darf einen Kauf nur vorsichtiger machen, nie teurer (meine Empfehlung, so gebaut);
+  (B) Höchstpreis immer eigen, Gehirn nur für angezeigten Gewinn und Rangfolge;
+  (C) Kauf-Zeilen in Heute tun ganz eigen (Gehirn nur in Verkaufen/Entzaubern/Tooltip).
