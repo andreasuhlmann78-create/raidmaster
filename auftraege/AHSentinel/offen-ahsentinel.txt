@@ -1,3 +1,11 @@
+>>> BEFUND ERA-REALM1 (HOCH, Bild des Nutzers 05.12. 05:17, Classic Era HARDCORE, gleicher Client-Ordner wie Era Firemaw, AHS 0.65.567): Nach dem Wechsel
+  Firemaw (Allianz) -> Hardcore-Realm (Horde) zeigt die Markt-Übersicht "Letzter Scan vor 12 Min., 2120 Items erfasst" (= Firemaw-Scan), "Nächster Scan
+  möglich 2:26 Min." und Chat "Scan noch gesperrt (Server-Limit). Wieder möglich in 2:44 Min.", obwohl auf diesem Realm noch nie gescannt wurde
+  ("Items in der Datenbank 0", Fusszeile "0 Items"). Ursache (Verdacht, im Code belegen): Scan-Zeit/Sperre und "letzter Scan" liegen in den kontoweiten
+  SavedVariables je Client, nicht je Realm/Markt; Era, Hardcore und SoD teilen sich den Client-Ordner _classic_era_. Bitte: Sperre und letzter Scan
+  je Realm (bzw. Markt-Kennung) führen; die Sperre des Servers selbst messen (Verdacht: gilt je Realm-Verbindung, nicht je Konto) – bis belegt lieber
+  versuchen und die Antwort des Servers auswerten als lokal sperren. Gehört zu MARKT-ALLE (Markt-Kennung mit Realm). Test: zwei Realms im Nachbau.
+
 >>> FELDBELEG 5 /ahs messen ERA (Nutzer 05.12. 05:04, 0.65.567): M1 era 1.15.9 (71313), toc 11509, Projekt 2, Realm Firemaw, Region 3 EU, Alliance, Saison false,
   Hardcore false -> KENNUNG era.?.alliance.eu.firemaw. M2 getAll erlaubt, 16'826 Auktionen / 2'120 Items, Daten nach 0,1 s, gesamt 3,1 s, LÄNGSTES BILD 123 ms,
   Speicher +6 MB. M3 Auctionator 341 geladen (Ordner Auctionator).
