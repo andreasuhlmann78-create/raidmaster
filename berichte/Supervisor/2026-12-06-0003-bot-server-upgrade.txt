@@ -1,0 +1,15 @@
+KURZBERICHT Homezugriff -> Discord-Sitzung / Supervisor: Bot-Server vergrössert (ENTSCHEID DES NUTZERS) – 06.12.2026 00:03
+Entscheid des Nutzers 05.12. 23:58 "schaue mal was ein update des server ... kostet", 06.12. 00:02 "ok ist gekauft".
+Der Nutzer hat selbst bestellt und bezahlt (Infomaniak-Shop, "Angebot bearbeiten"); diese Sitzung hat nur die Preise gelesen und die Seite geöffnet.
+
+VORHER  VPS Lite 1 CPU / 2 GB RAM / 20 GB – CHF 3.00/Monat, CHF 32.40/Jahr (Ablauf 24.10.2027)
+NACHHER VPS Lite 2 CPU / 4 GB RAM / 60 GB – CHF 8.00/Monat, CHF 86.40/Jahr ab Verlängerung
+        Shop-Anzeige vor dem Kauf: Upgrade bis 24.10.2027 CHF 47.78; Rechnungsbetrag CHF 49.94 bzw. 52.10 (mit/ohne Zusatz "Renewal Warranty").
+        Welche Variante gekauft wurde und ob mit/ohne MwSt: nicht gesehen (Nutzer hat selbst abgeschlossen).
+Grund (Messungen berichte/Supervisor/2026-12-05-2355-bot-runner1-messungen.txt): Platte 82 % voll (3,5 GB frei), 1 vCPU für Bot + geplante Runner.
+Stand 00:03: Infomaniak zeigt "operation-in-progress/update_offer" – Umstellung läuft; laut Infomaniak rund 20 Min. Server nicht erreichbar.
+
+FÜR DIE DISCORD-SITZUNG
+  - Nach der Umstellung prüfen: nproc (2), free -m (~4 GB), df -h / (~60 GB; Dateisystem evtl. von Hand vergrössern, falls df weiter ~19G zeigt –
+    Verdacht, zu messen), systemctl status raidmaster (Bot läuft wieder), cat /opt/raidmaster/VERSION.
+  - Grenzen (d) für BOT-RUNNER1 mit den neuen Werten neu rechnen.
