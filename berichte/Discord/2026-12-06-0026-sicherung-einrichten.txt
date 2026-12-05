@@ -1,0 +1,24 @@
+Bericht Discord-Sitzung – BOT-RUNNER1 (h): sicherung_einrichten.sh gebaut (NICHT ausgeführt) – umgesetzt, zur Prüfung
+Stand 06.12.2026 00:26 (Europe/Zurich). Entscheide des Nutzers: 00:11 private Repos verschlüsseln, 00:19 "ich will ein Passwort",
+00:20 Sicherung JA, verschlüsselt, Server hält nur den öffentlichen Teil; raidmaster 3 Stände, private 7 (angenommen).
+
+SKRIPT RaidMasterBot/tools/sicherung_einrichten.sh (Modi --pruefen, einrichten, --jetzt, --status, --hilfe; braucht vorher runner_einrichten.sh)
+- Schlüsselpaar age: im Arbeitsspeicher (/dev/shm, 700) erzeugt; privater Teil SOFORT mit dem Passwort des Nutzers verschlüsselt
+  (age -p, NUTZER tippt 2×) -> privat.age; unverschlüsselter Teil mit shred gelöscht (auch bei Abbruch, trap). Auf dem Server bleiben
+  öffentlicher Teil + passwortgeschützter privater Teil. Das Passwort wird nie gespeichert. Wiederherstellen = Passwort + Befehle im Skriptkopf.
+- Lese-Schlüssel (NUTZER, 1×, verdeckt): Contents read für goldsentinel-daten + goldsentinel-ahledger -> Datei von gsrunner (600). An git nur über
+  Umgebungsvariablen (GIT_CONFIG_*), nie auf der Befehlszeile (wäre in "ps" für andere sichtbar).
+- Täglich 03:41 (systemd-Timer, Benutzer gsrunner): Spiegel je Repo aktualisieren -> git bundle --all -> bundle verify -> private: age -R
+  (öffentlicher Teil) -> nur die neuesten N Stände behalten. Vorher Platzprüfung (< 5 GB -> Abbruch + Meldung). Ergebnis in
+  /var/lib/gs-sicherung/sicherung.txt (ok/fehler je Repo, Grösse, Stände) + Systemprotokoll (gs-sicherung). Dienst: Nice 15, IO idle,
+  CPUWeight 10, MemoryMax 800M, ProtectSystem=strict, kein Zugriff auf /opt/raidmaster.
+- Platz: raidmaster ~0,95 GB je Stand (GitHub-Angabe) × 3; private Repos: Grösse erst beim ersten Lauf (--status zeigt sie). 43 GB frei.
+- Tests tests/test_sicherung.py: statisch (Passwortschutz, shred, Schlüssel nie auf Befehlszeile, 1 verdeckte Eingabe) und SANDBOX
+  (T-BOT-RUNNER1-SICHERUNG): das ERZEUGTE Sicherungsskript gegen 3 lokale Repos, 9 Läufe -> raidmaster genau 3 Stände unverschlüsselt,
+  daten genau 7 Stände, Datei beginnt mit "age-encryption.org/v1", Entschlüsseln + git clone -b main liefert alle 9 Änderungen zurück,
+  Status ok=3 fehler=0, Lese-Schlüssel nicht im Status. Nicht prüfbar ohne Terminal: die Passwort-Abfrage von age -p (im Einrichten-Lauf sichtbar).
+  shellcheck 0 Meldungen, Bot-Tests 573 OK.
+- Offen (Vorschlag für später): Bot meldet täglich eine Zeile aus sicherung.txt und Fehler in #bot-befehle (Bot kann /var/lib/gs-sicherung lesen,
+  755) – erst nach Abnahme, kleine Bot-Version.
+
+Umgesetzt, zur Prüfung. Danach Übergabe an Homezugriff (Reihenfolge im Bericht 2026-12-06-0022).
