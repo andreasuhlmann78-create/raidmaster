@@ -1,0 +1,1520 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 49,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1796508721-8fef20",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 3309,
+   "map": 1454,
+   "new": [
+    49.5,
+    69
+   ],
+   "old": [
+    49.6,
+    69.1
+   ],
+   "t": 1796504501
+  },
+  {
+   "id": 4551,
+   "map": 1458,
+   "new": [
+    63.6,
+    48.7
+   ],
+   "old": [
+    63.3,
+    48.6
+   ],
+   "t": 1796506292
+  },
+  {
+   "id": 6741,
+   "map": 1458,
+   "new": [
+    67.5,
+    38
+   ],
+   "old": [
+    67.7,
+    37.9
+   ],
+   "t": 1796505769
+  },
+  {
+   "id": 11049,
+   "map": 1458,
+   "new": [
+    70.4,
+    30.3
+   ],
+   "old": [
+    70,
+    30.6
+   ],
+   "t": 1796505529
+  },
+  {
+   "id": 14731,
+   "map": 1425,
+   "new": [
+    78.1,
+    81.3
+   ],
+   "old": [
+    78.1,
+    81.4
+   ],
+   "t": 1796507387
+  },
+  {
+   "id": 14736,
+   "map": 1425,
+   "new": [
+    78.2,
+    81.3
+   ],
+   "old": [
+    78.2,
+    81.2
+   ],
+   "t": 1796507411
+  },
+  {
+   "id": 14737,
+   "map": 1425,
+   "new": [
+    77.6,
+    80.4
+   ],
+   "old": [
+    77.2,
+    80.1
+   ],
+   "t": 1796507422
+  },
+  {
+   "id": 14739,
+   "map": 1425,
+   "new": [
+    78.8,
+    78.4
+   ],
+   "old": [
+    78.8,
+    78.3
+   ],
+   "t": 1796507447
+  },
+  {
+   "id": 14741,
+   "map": 1425,
+   "new": [
+    79.1,
+    79.5
+   ],
+   "old": [
+    79.2,
+    79.5
+   ],
+   "t": 1796507459
+  },
+  {
+   "id": 270780,
+   "map": 1425,
+   "new": [
+    77.9,
+    78
+   ],
+   "nopack": true,
+   "t": 1796507437
+  }
+ ],
+ "qo": [
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1458,
+   "q": 3784,
+   "t": 1796505770
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7815,
+   "t": 1796507370
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7816,
+   "t": 1796507370
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7840,
+   "t": 1796507388
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7850,
+   "t": 1796507412
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7845,
+   "t": 1796507413
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7839,
+   "t": 1796507423
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 98203,
+   "t": 1796507438
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7844,
+   "t": 1796507447
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7862,
+   "t": 1796507452
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7861,
+   "t": 1796507453
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7828,
+   "t": 1796507460
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7829,
+   "t": 1796507461
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7830,
+   "t": 1796507508
+  },
+  {
+   "a": "T",
+   "l": 49,
+   "m": 1425,
+   "q": 7815,
+   "t": 1796508614
+  },
+  {
+   "a": "A",
+   "l": 49,
+   "m": 1425,
+   "q": 7849,
+   "t": 1796508626
+  }
+ ],
+ "time": 1796508721,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 19,
+     "p": [
+      30.1,
+      31.5,
+      30.3,
+      31.9,
+      30.4,
+      32.4,
+      30.6,
+      32.8,
+      30.8,
+      33.3,
+      31,
+      33.5,
+      31.2,
+      34.2,
+      31.4,
+      34.5,
+      31.7,
+      35.1,
+      31.7,
+      35.5,
+      32,
+      36.1,
+      32.3,
+      36.7,
+      32.5,
+      37,
+      32.8,
+      37.5,
+      32.9,
+      38,
+      33.1,
+      38.2,
+      33.4,
+      38.8,
+      33.6,
+      39.2,
+      33.8,
+      39.4,
+      33.9,
+      39.8,
+      34.3,
+      40
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 17,
+     "p": [
+      46.2,
+      58.3,
+      45.9,
+      58.4,
+      45.7,
+      57.7,
+      45.4,
+      57.6,
+      45,
+      57.2,
+      44.9,
+      56.9,
+      44.6,
+      56.8,
+      44.3,
+      56.3,
+      44.1,
+      56.2,
+      43.9,
+      55.9,
+      43.7,
+      55.7,
+      43.5,
+      55.5,
+      43.3,
+      55.1,
+      42.9,
+      55,
+      42.8,
+      54.4,
+      42.5,
+      54.4,
+      42.4,
+      53.8,
+      42.2,
+      53.5,
+      42,
+      53.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 20,
+     "p": [
+      46.6,
+      58.6,
+      47,
+      58.9,
+      47.2,
+      59.1,
+      47.4,
+      59.4,
+      47.8,
+      59.7,
+      48.1,
+      59.9,
+      48.3,
+      60,
+      48.8,
+      60.3,
+      49,
+      60.8,
+      49.3,
+      60.7,
+      49.7,
+      60.8,
+      49.8,
+      61.1,
+      50.1,
+      61.1,
+      50.6,
+      61.4,
+      50.8,
+      61.6,
+      51.3,
+      61.8,
+      51.5,
+      61.9,
+      51.8,
+      62,
+      52.1,
+      62,
+      52.6,
+      62.1,
+      52.8,
+      62.2,
+      53.1,
+      62.2,
+      53.4,
+      62.3,
+      53.9,
+      62.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 6,
+     "p": [
+      40.6,
+      51.1,
+      40.9,
+      51.4,
+      41.1,
+      51.9,
+      41.5,
+      52.4,
+      41.6,
+      52.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 13,
+     "p": [
+      54.4,
+      62.5,
+      54.9,
+      62.5,
+      55.2,
+      62.6,
+      55.5,
+      62.6,
+      56,
+      62.7,
+      56.5,
+      62.5,
+      56.7,
+      62.6,
+      57.2,
+      62.4,
+      57.7,
+      62.2,
+      58.2,
+      62,
+      58.6,
+      61.8,
+      59,
+      61.9,
+      59.3,
+      62.1,
+      59.6,
+      61.9,
+      59.9,
+      62.2,
+      60.2,
+      62.2,
+      60.5,
+      62.2,
+      60.7,
+      62.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 5,
+     "p": [
+      61.8,
+      64.5,
+      61.7,
+      63.9,
+      61.7,
+      63.5,
+      61.3,
+      62.9,
+      61.1,
+      62.8,
+      60.7,
+      62.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 1,
+     "p": [
+      60.4,
+      62.6,
+      60.7,
+      62.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 1,
+     "p": [
+      60.7,
+      62.4,
+      60.9,
+      62.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 11,
+     "p": [
+      40.1,
+      50.2,
+      39.9,
+      50,
+      39.7,
+      49.6,
+      39.5,
+      49.3,
+      39.3,
+      49,
+      39.1,
+      48.7,
+      38.9,
+      48.1,
+      38.6,
+      47.8,
+      38.5,
+      47.5,
+      38.3,
+      47.2,
+      38.1,
+      46.8,
+      37.8,
+      46.3,
+      37.6,
+      46,
+      37.4,
+      45.6,
+      37.1,
+      45,
+      36.9,
+      44.8,
+      36.5,
+      44.2,
+      36.4,
+      43.8,
+      36,
+      43.5,
+      35.8,
+      43,
+      35.6,
+      42.8,
+      35.2,
+      42.3,
+      35.2,
+      41.8,
+      35,
+      41.3,
+      34.6,
+      41.1,
+      34.5,
+      40.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1420,
+   "name": "Tirisfal"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 6,
+     "p": [
+      61.8,
+      20.3,
+      62.3,
+      20.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      60.2,
+      19.1,
+      60.8,
+      18.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      60.6,
+      19.2,
+      60.8,
+      18.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 2,
+     "p": [
+      62,
+      21,
+      62.3,
+      20.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 4,
+     "p": [
+      61.2,
+      20,
+      61.3,
+      19.5,
+      60.8,
+      18.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 9,
+     "p": [
+      61.2,
+      20,
+      61.5,
+      20,
+      62.1,
+      19.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      61.2,
+      20,
+      60.8,
+      18.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Tarrens Mühle",
+      "1424|d|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      63.6,
+      20.7,
+      63.1,
+      20.6,
+      62.3,
+      20.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1424,
+   "name": "Vorgebirge von Hillsbrad"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      77.4,
+      67.9,
+      77.7,
+      68.1,
+      78,
+      68.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|d|Revantusk",
+      "1425|d|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 2,
+     "p": [
+      78.2,
+      81.2,
+      78.5,
+      80.8,
+      78.7,
+      80.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      76.7,
+      85.9,
+      76.9,
+      86.3,
+      77,
+      86.8,
+      76.7,
+      85.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Revantusk"
+     ],
+     "n": 2,
+     "p": [
+      76.7,
+      85.9,
+      76.4,
+      85.5,
+      76.2,
+      85.1,
+      76,
+      84.6,
+      76,
+      84
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      80,
+      75.4,
+      79.7,
+      75.1,
+      79.4,
+      74.8,
+      79.3,
+      74.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      79.4,
+      73.8,
+      79.2,
+      73.4,
+      78.9,
+      73.1,
+      78.6,
+      72.8,
+      78.2,
+      72.7,
+      77.9,
+      72.7,
+      77.7,
+      72.2,
+      77.6,
+      71.7,
+      77,
+      71.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      77,
+      71.3,
+      77.2,
+      70.7,
+      77.6,
+      70.5,
+      77.9,
+      70.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      77,
+      71.3,
+      76.5,
+      71.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      77,
+      71.3,
+      77.6,
+      71,
+      78,
+      71,
+      77.9,
+      70.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      77,
+      71.3,
+      76.6,
+      72.1,
+      76.5,
+      72.7,
+      76.5,
+      73.4,
+      76.6,
+      74,
+      76.6,
+      74.7,
+      76.7,
+      75.4,
+      76.8,
+      76,
+      76.8,
+      76.7,
+      77,
+      77.3,
+      77.3,
+      77.8,
+      77.6,
+      78.3,
+      77.9,
+      78.8,
+      77.8,
+      79.4,
+      77.5,
+      79.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      77.9,
+      70.3,
+      78.2,
+      70.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      76.3,
+      67.6,
+      76.6,
+      68,
+      76.9,
+      68.3,
+      77.1,
+      68.6,
+      77.5,
+      69,
+      77.7,
+      69.3,
+      78.1,
+      69.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      81.6,
+      82.1,
+      81.3,
+      82.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      78.2,
+      70.1,
+      78.5,
+      69.7,
+      78.7,
+      69.2,
+      78.8,
+      68.8,
+      79.2,
+      68.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      78.2,
+      70.1,
+      78.2,
+      69.1,
+      78,
+      68.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      76.7,
+      67.5,
+      77.1,
+      67.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      78,
+      68.4,
+      78.3,
+      68.7,
+      78.2,
+      67.9,
+      78,
+      68.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      79.1,
+      79.6,
+      78.7,
+      80.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      78.7,
+      80.4,
+      79.1,
+      80.5,
+      79.4,
+      80.7,
+      79.7,
+      80.9,
+      80,
+      81.2,
+      80.5,
+      81.6,
+      80.8,
+      81.7,
+      81.1,
+      81.9
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1425,
+   "name": "Hinterland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 19,
+     "p": [
+      49.2,
+      69.3,
+      49.9,
+      70.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 17,
+     "p": [
+      50.5,
+      70.8,
+      51.1,
+      69.4,
+      51.9,
+      68,
+      52.1,
+      66.6,
+      53.2,
+      65.6,
+      53.6,
+      64.6,
+      54.7,
+      63,
+      55.7,
+      63.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 4,
+     "p": [
+      49.8,
+      71.4,
+      49.7,
+      70.2
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 12,
+     "p": [
+      66.7,
+      50,
+      65.9,
+      52.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Das Handwerksviertel",
+      "",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 8,
+     "p": [
+      60.2,
+      49.1,
+      61.9,
+      49.7,
+      64,
+      47.8,
+      64.4,
+      46.7,
+      65.7,
+      43.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 14,
+     "p": [
+      65.6,
+      49.2,
+      66,
+      45.9,
+      66.8,
+      43,
+      67.2,
+      41.2,
+      66.9,
+      38.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 22,
+     "p": [
+      63.9,
+      36.1,
+      62.9,
+      36.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Magieviertel",
+      "1458|o|Das Magieviertel"
+     ],
+     "n": 1,
+     "p": [
+      70.8,
+      29.6,
+      71.7,
+      25.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 1,
+     "p": [
+      67.1,
+      38.1,
+      66.9,
+      38.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 27,
+     "p": [
+      65.9,
+      0.1,
+      65.3,
+      3.4,
+      66.4,
+      4.6,
+      66.2,
+      6.4,
+      66.1,
+      9.7,
+      66.1,
+      12.6,
+      66.1,
+      15.9,
+      67.1,
+      17,
+      66.9,
+      20.7,
+      68,
+      22.2,
+      66.4,
+      25.5,
+      65.9,
+      28.4,
+      65.6,
+      30.8,
+      66.1,
+      34.6,
+      66.1,
+      36.3,
+      66.9,
+      38.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 8,
+     "p": [
+      65.9,
+      39.7,
+      64.8,
+      38.8,
+      66.9,
+      38.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 1,
+     "p": [
+      60.2,
+      49.1,
+      61.2,
+      46.7
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  }
+ ]
+}
