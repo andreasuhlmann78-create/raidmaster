@@ -1,0 +1,25 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 16:51 (Selbst-Wecker)
+Thema: MARKT-ALLE S2c (Teil Zentral) – Prüfzweig pruefung/zentral-maerkte-s2c, Commit 159055d919b2f94ed8c8c82c9009680a98e2c7ef. Basis origin/main. Umgesetzt, zur Prüfung. Ändert zentral/ -> nach Annahme NEUER PIN (RM-PIN1). Uploader-Zip unberührt (keine Uploader-Version).
+
+Neu zentral/maerkte.py, in zentral.run als eigener Schritt nach Abruf + Verlauf-Sicherung, vor Auswertung/Gehirn (eigenes try/except, info["maerkte"];
+Fehler -> Exit 1 wie bei eigen/gehirn, stoppt nichts).
+- Liest stand.json (main) und holt die VEREINIGUNG der gemeldeten Kennungen (Uploader ab 2.3.41), nur Forever: genau "forever.<a>.<b>.<c>" aus a–z/0–9 (kein
+  "?", keine Realm-Kennungen, nichts, was die URL verändern kann). forever.pvp.horde.eu ausgelassen (holt der bestehende Schritt). Höchstens 8 Märkte.
+- Je Markt ≤ 1 Abruf/Std. (Abstand ≥ 3600 s, gleiche Regel wie der bestehende Schritt), If-None-Match mit gespeichertem ETag (nur wenn die Tabelle abgelegt
+  ist); 304 -> nur "geholt" neu. Pause 3 s zwischen zwei Abrufen. 429/503 -> Markt wartet max(1 Std., Retry-After), übrige Märkte dieses Laufs NICHT mehr.
+  Netzfehler (keine Antwort) zählt nicht. User-Agent wie Uploader, kein Schlüssel.
+- Gültig nur, was fremd.parse_table besteht (Kopf-Kennung muss die des Markts sein; Zeit/Anzahl/9 Felder wie bei uns). Ungültig -> nicht abgelegt.
+- ABWEICHUNG vom Plan (begründet): (a) /v1/markets wird NICHT abgerufen (0 statt ≤ 1/Tag): leere Tabelle oder 404 -> dieser Markt erst nach 24 Std. wieder –
+  gleiche Wirkung, belegt durch die Messung S1 (leere Märkte liefern Kopf mit 0 Zeilen). (b) Ablage im EIGENEN Zweig "maerkte" statt "ahledger": Uploader bis
+  2.3.41 ersetzen "ahledger" beim Teilen (Reserve) durch einen Commit mit NUR ahledger.txt + fremd.json – weitere Dateien gingen verloren; und verlauf.py sichert
+  "ahledger" – Verlauf nur pvp.horde.eu (04.12. 19:28). Zweig "ahledger" bleibt genau wie bisher (Test). (c) Uploader-Reserve je Markt kommt mit S2d (Uploader
+  liest die weiteren Märkte erst mit Fremd.lua Format 2; vorher wären Reserve-Abrufe ohne Nutzen – AHledger nur zweite Quelle, sparsam).
+- Ablage: EIN Commit ohne Vorgänger (nur neueste): <kennung>.txt + maerkte.json {format 1, nennung, maerkte: {kennung: {status, stand, geholt, abruf, etag,
+  items, bytes, gemeldet, naechster}}}. "gemeldet" täglich erneuert; 7–8 Tage nicht gemeldet -> entfernt. Kein Commit, wenn nichts abgerufen/geändert.
+  Kein weiterer Markt gemeldet -> kein Abruf, kein Zweig (heute vermutlich der Fall, solange nur pvp.horde.eu gespielt wird – Verdacht, zu messen im 1. Lauf).
+- Tests test_maerkte.py 15 neu (Kennungs-Filter; Kopf anderer Markt/leer/Anzahl; Ablauf mit ETag/304 und 1 Sek. vor der Stunde kein Abruf; 24 Std. mit Lauf
+  alle 5 Min. = je Markt 24 Abrufe, Abstände ≥ 3600 s; neue Tabelle ersetzt, kein Vorgänger; leer/404 erst nach 24 Std.; ungültig nicht abgelegt; 429 bremst
+  den Lauf + Retry-After; Netzfehler; nichts gemeldet -> kein Zweig; 7 Tage; > 8 Märkte; keine Namen/kein Inhalt im Protokoll; im zentral.run beide Zweige
+  getrennt, je Markt 1 Abruf; Fehler stoppt nichts). Gegenprobe: Abstand auf 3540 s gesenkt -> Test fällt; unser Markt nicht ausgelassen -> 7 Tests fallen.
+  Gesamt 406 bestanden.
+- Nächstes: S2d (Fremd.lua Format 2 mit AHS abstimmen + Uploader liest Zweig "maerkte" + Reserve je Markt). Frage an AHS über Supervisor: Format-2-Felder.
