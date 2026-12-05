@@ -174,7 +174,7 @@ class Ablauf(unittest.TestCase):
         f, st = self.make()
         self.assertEqual(f.tick(), "ok")
         self.assertEqual((len(self.sys_calls), len(self.doh_calls)), (1, 1))
-        self.assertEqual(self.doh_calls[0][1]["User-Agent"], "RaidMasterUploader/2.3.36 (AHSentinel)")   # Bedingungen unverändert
+        self.assertEqual(self.doh_calls[0][1]["User-Agent"], "RaidMasterUploader/2.3.36 (AHSentinel)")   # Abruf-Regeln unverändert
         self.assertIn("Namensdienst des Netzes leitet AHledger um – über öffentlichen Namensdienst abgerufen",
                       " ".join(self.logs))
         self.assertEqual(st["daten"]["fremd_status"]["weg"], "doh")

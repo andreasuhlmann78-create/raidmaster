@@ -5,7 +5,7 @@ Läuft im zentralen Job nach Verlauf und eigenen Scans. Kein Abruf bei AHledger.
 Lernquellen (Auflage Nutzer/Supervisor 04.12. 20:12, eingehalten und getestet):
   * eigene Scans frei: AHSentinelDB.data[id].history ({p, q, t}) aus ALLEN aktuell gelieferten eigenen Forever-Scans (stand.json, vereinigt je Item –
     GEHIRN-SPRUNG1: gleiche Lage -> gleiches Ergebnis),
-  * AHledger: die aktuelle Tabelle als Merkmal; seit Stufe 3b (Entscheid Nutzer 05.12. 19:03 – Nutzung bezahlt, Verlauf darf ins Gehirn) zusätzlich
+  * AHledger: die aktuelle Tabelle als Merkmal; seit Stufe 3b (Entscheid Nutzer 05.12. 19:03 – Nutzung geklärt, Verlauf darf ins Gehirn) zusätzlich
     der Median des minBuyout der letzten 24 Std. aus dem Zweig "verlauf" – NUR Stände ≤ Zeit der Vorhersage.
   Die Vorhersagen, die dieser Lauf mit der aktuellen Tabelle macht, werden gespeichert und erst ≥ 24 Std. SPÄTER an den dann eigenen Preisen gemessen
   (Vorhersage-Journal, wie Fc-Journal in AHS) – so kommt nie eine spätere Tabelle in eine frühere Vorhersage.

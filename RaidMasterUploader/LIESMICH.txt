@@ -13,7 +13,7 @@ RaidMaster-Uploader – schickt die RaidMaster-Daten vom PC der Raidleitung an d
 6. Automatisch mit Windows starten: Windows-Taste + R, shell:startup eingeben, eine Verknüpfung zu
    uploader.bat hineinlegen.
 7. Fremdpreise (ab 2.3.31): Der Uploader holt höchstens einmal pro Stunde Marktpreise von AHledger für AHSentinel
-   (Ordner AddOns\AHSentinel_Fremd, "Prices from AHledger (ahledger.com)"); AHledger hat das erlaubt. Abschaltbar:
+   (Ordner AddOns\AHSentinel_Fremd, "Prices from AHledger (ahledger.com)"). Abschaltbar:
    Fremdpreise-aus.bat doppelklicken (an: Fremdpreise-an.bat), dann den Uploader neu starten. Neue Installationen: aus.
    Ab 2.3.35 teilen alle Uploader der Gilde die Tabelle über das private Daten-Repo: höchstens ein Abruf je Stunde für alle,
    die anderen übernehmen sie (Fenster: "geteilt von Rechner <Nr.>").

@@ -74,7 +74,7 @@ import daten  # noqa: E402  (Daten für die Prüf-Sitzung, ab 2.3.0)
 import addons  # noqa: E402  (UP-AUTO1: neue Addon-Versionen selbst installieren, ab 2.3.21, Standard aus)
 import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "j", ab 2.3.24)
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
-import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; Erlaubnis von AHledger, keine Frist ab 2.3.32)
+import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; ohne Ablaufdatum ab 2.3.32)
 
 VERSION = "2.3.43"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
@@ -1402,7 +1402,7 @@ def main():
 
     if not fremd.enabled(cfg):
         fremd.mark_off(reporter.st, VERSION)
-    if fremd.enabled(cfg):                               # UP-FREMD1: Marktpreise von AHledger für AHSentinel (UP-FREMD1-C: ohne Frist)
+    if fremd.enabled(cfg):                               # UP-FREMD1: Marktpreise von AHledger für AHSentinel (UP-FREMD1-C: ohne Ablaufdatum)
         roots_f = dict(syncer.roots) if syncer is not None else sync.find_roots()
         fremder = fremd.Fremd(cfg, reporter.st, lambda: save_state(reporter.st), log, VERSION,
                               addons.forever_addons_dir(cfg, roots_f), os.path.dirname(os.path.abspath(path)),

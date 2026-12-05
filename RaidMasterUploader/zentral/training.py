@@ -250,7 +250,7 @@ class Training:
         erg.update({"format": 1, "stand": int(neuester), "ohne_volles_fenster": sm.ohne_fenster, "fenster_min_werte": FENSTER_MIN_WERTE, "gerechnet": int(self.clock()), "staende": sm.staende, "staende_9_felder": felder9,
                     "stichprobe_k": k, "items": len(sm.reihen), "dauer_lesen_s": round(t_lesen, 1), "dauer_s": round(self.clock() - t0, 1),
                     "markt": fremd.MARKT, "nennung": fremd.NENNUNG,
-                    "quelle": "AHledger-Verlauf (Zweig verlauf, nur forever.pvp.horde.eu), Lizenz Entscheid Nutzer 05.12. 19:03"})
+                    "quelle": "AHledger-Verlauf (Zweig verlauf, nur forever.pvp.horde.eu), Entscheid Nutzer 05.12. 19:03"})
         head = self.api.head(ZWEIG)
         blob = self.api.blob(json.dumps(erg, sort_keys=True, ensure_ascii=False, indent=1).encode("utf-8"))
         commit = self.api.commit("Training Gehirn (Verlauf, ohne Vorgänger)", self.api.make_tree({DATEI: blob}))

@@ -1,7 +1,7 @@
 """MARKT-ALLE S2c (Plan 05.12. 12:45, angenommen 13:45; Freigabe nach AHS S2a 16:40): der Zentral-Job holt zusätzlich die AHledger-Tabellen der
 WEITEREN Forever-Märkte, die unsere Rechner in stand.json melden (Uploader ab 2.3.41: stand[<Rechner>]["maerkte"], nur Kennungen).
 
-Regeln (AHledger-Bedingungen + Plan):
+Regeln (Abruf-Regeln + Plan):
   * Nur die VEREINIGUNG der gemeldeten Kennungen, nur Forever (genau 4 Teile "forever.<regelsatz>.<fraktion>.<region>", nur a–z/0–9, kein "?").
     forever.pvp.horde.eu holt weiterhin der bestehende Schritt (fremd.py, Zweig "ahledger", Verlauf) – hier ausgelassen.
   * Je Markt höchstens 1 Abruf je Stunde (Abstand ≥ fremd.INTERVALL wie der bestehende Schritt), mit If-None-Match (ETag); 304 = nur Zeit neu.

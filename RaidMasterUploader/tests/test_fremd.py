@@ -91,7 +91,7 @@ class Base(unittest.TestCase):
 
 class KeineFrist(unittest.TestCase):
     def test_frist_entfernt(self):
-        # UP-FREMD1-C C1: AHledger hat die Nutzung erlaubt – keine Frist, kein "ablauf"/"abgelaufen" mehr
+        # UP-FREMD1-C C1: ohne Ablaufdatum – kein "ablauf"/"abgelaufen" mehr
         self.assertFalse(hasattr(fremd, "FRIST"))
         self.assertNotIn("ablauf", fremd.lua_text(NOW, NOW, {}))
         self.assertEqual(calendar.timegm((2026, 12, 9, 23, 0, 0)), 1796857200)   # alte Frist (2.3.31), für test_nach_alter_frist

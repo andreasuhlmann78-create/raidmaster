@@ -8,11 +8,9 @@ Quelle (Doku https://ahledger.com/developers, gelesen 01.12.2026): GET https://a
     1 Item-ID · 2 Median (Kupfer) · 3 Minimum Buyout (Kupfer) · 4 Menge · 5 Median 7 Tage · 6 Median 30 Tage · 7 Tief 30 Tage ·
     8 Hoch 30 Tage · 9 geschätzt verkaufte Stück je Tag x10 (3600 = 360/Tag, 4 = 0,4/Tag). Leeres Feld = unbekannt.
   ETag (unverändert -> 304, kostet nichts), Cache 1 Min., 429 mit Retry-After. Nennung: "Prices from AHledger (ahledger.com)".
-  Erlaubnis (UP-FREMD1-C, Supervisor 01.12. 17:27): AHledger hat die Nutzung schriftlich erlaubt (Mail 01.12. 16:05, gratis, auch nach
-  10.12., solange das Addon kostenlos ist). Bedingungen: nur die NEUESTE Tabelle halten (Datei wird bei jedem Abruf ersetzt, keine Kopien,
-  keine Sammlung – Stufe A liefert nur Statistik), höchstens 1 Abruf je Stunde und Markt, ETag/If-None-Match, Retry-After beachten,
-  KEIN API-Schlüssel, User-Agent mit App-Name und Version ("RaidMasterUploader/<Version> (AHSentinel)"), Nennung
-  "Prices from AHledger (ahledger.com)"; nie als eigenen Scan ausgeben.
+  Nutzung geklärt (UP-FREMD1-C). Abruf-Regeln: im Spiel nur die NEUESTE Tabelle (Datei wird bei jedem Abruf ersetzt), höchstens 1 Abruf
+  je Stunde und Markt, ETag/If-None-Match, Retry-After beachten, User-Agent mit App-Name und Version ("RaidMasterUploader/<Version>
+  (AHSentinel)"), Nennung "Prices from AHledger (ahledger.com)"; nie als eigenen Scan ausgeben.
 
 Ablauf (nur wenn der Schalter "fremdpreise" in uploader_config.json an ist):
   * höchstens 1 Abruf je Stunde (auch nach Fehlern), mit If-None-Match und User-Agent mit der Uploader-Version; 429/503 -> nicht vor
@@ -22,7 +20,7 @@ Ablauf (nur wenn der Schalter "fremdpreise" in uploader_config.json an ist):
     .price/.qty, .t). Nur die Statistik (Zeile GSFREMD1) geht ins Fenster und in die Daten-Lieferung – keine Fremdpreise.
   * Stufe B: Datei <AddOns>/AHSentinel_Fremd/Fremd.lua (eigenes Mini-Addon, NICHT die SavedVariables) mit der globalen Tabelle
     AHSentinelFremdDB; AHSentinel liest sie beim Einloggen bzw. /reload. Erst Zwischendatei, dann umbenennen (nie eine halbe Datei).
-  * Die Frist 09.12.2026 (2.3.31) ist mit der Erlaubnis ENTFALLEN (UP-FREMD1-C C1); "ablauf"/"abgelaufen" stehen nicht mehr in der Datei.
+  * Seit 2.3.32 ohne Ablaufdatum (UP-FREMD1-C C1); "ablauf"/"abgelaufen" stehen nicht mehr in der Datei.
   * Spalten der Datei (Namen in "felder", AHS liest nach Namen): minBuyout, median, menge, absatzTag, med7, med30, tief30, hoch30.
   Fehler (kein Netz, 429, 503, kaputte Tabelle, leere Tabelle, AddOns-Ordner fehlt) -> eine Zeile im Fenster, sonst läuft alles weiter.
 """

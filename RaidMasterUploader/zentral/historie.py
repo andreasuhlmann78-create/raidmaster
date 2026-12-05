@@ -1,4 +1,4 @@
-"""AHL-HIST1 (Entscheid Nutzer 05.12. 19:12, Zusicherung AHledger 19:03 – Nutzung bezahlt, behalten fürs Training erlaubt):
+"""AHL-HIST1 (Entscheid Nutzer 05.12. 19:12; Nutzung geklärt):
 die Preisgeschichte ALLER Items unseres Markts STÜCKWEISE bei AHledger holen und privat im Daten-Repo behalten.
 
 Quelle (belegt an ahledger.com/developers, Befund AHL-HIST1-PFAD Supervisor 05.12. 20:00):

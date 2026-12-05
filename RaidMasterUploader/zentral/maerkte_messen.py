@@ -3,7 +3,7 @@ Abruf, wie alt ist der Stand. Läuft EINMAL von Hand im Job-Repo (Vorlage maerkt
 
 Abrufe (alle gezählt und im Protokoll): 1× GET /v1/markets + je Markt 1× GET /v1/pricetable/{markt}; höchstens MAX_TABELLEN (40).
 forever.pvp.horde.eu wird NICHT geholt (MM-DOPPEL, holt der Job stündlich). Start zur Minute 10–25 wird abgelehnt (kein Abruf).
-Pause PAUSE Sek. zwischen zwei Abrufen (Grenze ohne Schlüssel ab 10.12.: 30/Min.). Ohne API-Schlüssel (Bedingung AHledger), User-Agent mit App
+Pause PAUSE Sek. zwischen zwei Abrufen (Grenze ohne Schlüssel ab 10.12.: 30/Min.). Ohne API-Schlüssel, User-Agent mit App
 und Version. Bei 429/503: Retry-After ≤ 120 Sek. -> abwarten, dann EIN neuer Versuch; Retry-After > 120 Sek., fehlend oder erneut 429/503 ->
 KEIN weiterer Versuch, Markt "gebremst" (MM-RETRY).
 Gespeichert wird NICHTS (keine Tabelle, kein Verlauf); ausgegeben werden nur Zahlen je Markt: Status, Bytes, Zeilen, Dauer, Alter des Stands.
