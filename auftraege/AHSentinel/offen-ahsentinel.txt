@@ -1,3 +1,10 @@
+>>> BEFUND AHS-BH-HERKUNFT1 (Supervisor 05.12. 06:35, Feldbeleg Screenshot 0.65.569 Buchhaltung › Seit Neustart) – klein, nach HEUTE-SUMME1:
+  Zahlen nachgerechnet, alle gehen auf ✓: Zeilen-Summen eingesetzt 129g91s42 / erlöst 194g18s30 / Gewinn 64g26s88; Kopf 192g87s55 - 129g62s09 - 29s33 Gebühren
+  + 1g30s75 Entzauber-Ausbeute = 64g26s88; Rendite (64g26s88-32g70s23)/129g62s09 = 24,4 % ✓; Gold/Std 64g26s88/81h27 = 78s89 ✓.
+  Problem nur Verständlichkeit: Kopf sagt "Herkunft unbekannt 32g70s23", die Tabelle nennt dieselbe Zeile "Rohstoffe" – der Nutzer fragte "32 Gold Herkunft unbekannt?".
+  SOLL: (a) eine Bezeichnung überall, z. B. "Ohne Einkauf (gefarmt/geplündert/vor AHS)"; (b) Tooltip/Klick zeigt die Items dieser Zeile (Top 10 nach Erlös)
+  mit Hinweis "kein Kauf erfasst – Kosten 0"; (c) Hinweis, dass Rendite diese Zeile bewusst ausnimmt. Locales EN/DE, Test mit Gegenprobe.
+
 >>> BEFUND AHS-HEUTE-SUMME1 (Supervisor 05.12. 06:35, Feldbeleg Nutzer-Screenshot 0.65.569 Forever, Markt › Heute) – BITTE BAUEN (vor R7):
   Fusszeile "11 Vorschläge, zusammen ca. 4g29s". Nachgerechnet aus den Zeilen: normale Zeilen 10s20+8s85+6s64+5s75+4s97+4s63+11c = 41s15,
   dazu "lernt noch (0 von 20)" 41s38, dazu ZWEI Zeilen "unplausibel" 1g86s03 (351x Gefiederter Pfeil) + 1g61s04 (4x Handwerksverfügung Wächterumhang)
