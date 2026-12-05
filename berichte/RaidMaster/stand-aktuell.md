@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 23:56 · Uploader 2.3.43 live, 2.3.44 zur Abnahme · main b7e6e25a+ (startpreise1) · zur Abnahme: prognose2, markt-allianz1, ahl-hist1-schnell · Wecker 15/60
+## Stand 06.12.2026 00:16 · Uploader 2.3.44 live (main cee74822) · historie.yml-Pin c053e0fc · zur Abnahme: prognose2, markt-allianz1 · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -21,7 +21,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Zur Abnahme: prognose2 e5604ca5, markt-allianz1 754a09b5, ahl-hist1-schnell c053e0fc (2.3.44; historie.yml-Pin sofort). Pins: 06.12. 3c (b59e3ab8), 07.12. Modell 3 + Startpreise (b7e6e25a, ggf. prognose2). Danach: param_pruefen nur im items-Block (nach prognose2), Allianz-Geschichte (nach Horde), Startpreise täglich. Täglich Prüfstein.
+1. Zur Abnahme: prognose2 e5604ca5, markt-allianz1 754a09b5. Pins: 06.12. 3c (b59e3ab8), 07.12. Modell 3 + Startpreise + 2.3.44 (cee74822, ggf. prognose2). Historie-Läufe 11–13 auswerten (Antwortzeit, 429). Danach: param_pruefen nur im items-Block (nach prognose2), Allianz-Geschichte (nach Horde), Startpreise täglich. Täglich Prüfstein.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 

@@ -1,0 +1,8 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 00:16
+Thema: Abnahme ahl-hist1-schnell (00:15) umgesetzt – auf main. Uploader 2.3.44 live.
+- 4c5cb925 + c053e0fc auf origin/main neu aufgesetzt; Diff gegen c053e0fc in den 8 Dateien der beiden Commits LEER; Tests 507 grün; zwischen Test
+  und Push hat sich auf main unter RaidMasterUploader/ und an der Zip nichts geändert (geprüft). fast-forward -> main cee74822 (auf origin geprüft:
+  VERSION 2.3.44, REST 600/1,5 s, Zip md5 40cd6c49af8f84e1ea8f8840e0ffbb83). Zweig pruefung/ahl-hist1-schnell = cee74822.
+- PIN: historie.yml läuft schon auf c053e0fc (inhaltsgleich). ahledger.yml/training.yml mit der nächsten Staffel; neuester Stand für die Staffel 07.12.:
+  cee74822 (Modell 3 + Startpreise + 2.3.44-Lesen). Wiederholung beim Lesen gilt im Stunden-Job erst mit diesem Pin.
+- Vergleich Lauf 10 (alt, ~8,4 s je Item) mit Lauf 11 (neu): bitte Protokollzeile "Antwortzeit Median …; 429 …" der ersten 3 Läufe an mich – ich werte aus.
