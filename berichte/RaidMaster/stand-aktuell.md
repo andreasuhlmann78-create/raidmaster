@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 18:46 · Uploader 2.3.41 (main) · Prüfzweige gehirn-besser1, gehirn-3a, uploader-2.3.42 (S2d, md5 0ded27da) · Pin 50f161d7 · Wecker AUS
+## Stand 05.12.2026 19:26 · Uploader 2.3.41 (main) · Pin 50f161d7 · 6 Prüfzweige zur Abnahme (Bericht 1926) · Wecker AUS
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Zur Abnahme: GEHIRN-BESSER1 (1)+3a (Bericht 1840), S2d 2.3.42 Maerkte.lua (Bericht 1846, Format-Änderung an AHS). Dann: ab 06.12. täglich Prüfstein-Zahlen; 3b/3c vorbauen; S2d-2 Reserve.
+1. Zur Abnahme (Reihenfolge Bericht 1926): verlauf-9felder, ahl-hist1, gehirn-besser1 -> 3a -> 3b, uploader-2.3.42. Dann ff + EIN Pin. Nach Annahme Plan VERLAUF1 bauen; 3c 24 Std. nach 3b; täglich Prüfstein.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -31,7 +31,7 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 05.12. 09:00 Gehirn ganz einschalten (GEHIRN-AN1): an, Sicherung aus bei gemessen ≥ 2 % schlechter (Prüfzweig gehirn-6).
+- 05.12. 18:59 jede Stufe sofort in Betrieb (Messen Pflicht); 19:03 AHledger bezahlt, Verlauf darf ins Gehirn; 19:12 AHL-HIST1 30 Tage stückweise holen.
 - 05.12. 17:34 Gehirn schaltet nie ab, muss besser werden (GEHIRN-BESSER1); 17:41 Data-Lizenz klärt der Nutzer selbst, bis dahin kein Lernen aus Verlauf.
 - 05.12. 17:14 "interner wecker beenden": Selbst-Wecker (07:06, alle 15 Min.) gelöscht, keiner mehr aktiv; Repo nur noch bei "repo" (Bericht 1714).
 - 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.

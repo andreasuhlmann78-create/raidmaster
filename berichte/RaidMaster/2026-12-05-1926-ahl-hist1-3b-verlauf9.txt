@@ -1,0 +1,73 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 19:26 ("repo")
+Thema: AHL-HIST1 (Plan + Bau), GEHIRN-BESSER1 Stufe 3b in Betrieb, Verlauf mit 9 Feldern, Plan GEHIRN-VERLAUF1. Umgesetzt, zur Prüfung.
+Alle drei Bau-Teile ändern zentral/ -> nach Annahme neuer Pin. Uploader-Zip unberührt.
+
+REIHENFOLGE DER PRÜFZWEIGE (bitte so annehmen; jeder baut auf dem davor auf, wo genannt):
+  1 pruefung/verlauf-9felder   52e00eaeb603305c6b1c265d2a62fd25d0ac2b3d  (auf main, unabhängig)
+  2 pruefung/ahl-hist1         c1283f7cd1efc138deff9e0c3c80e6a7f19a4cb0  (auf main, unabhängig)
+  3 pruefung/gehirn-besser1    89fb36f0481cbb1beee4deac8a1135bc574e26ac  (Bericht 1840)
+  4 pruefung/gehirn-3a         d2c3c4c82231acabc4c9deb20c705b4124cb5fe4  (auf 3, Bericht 1840)
+  5 pruefung/gehirn-3b         bf256ec83f3fe2f390f21651ba9ff0ccb9829bb5  (auf 4)
+  6 pruefung/uploader-2.3.42   c274068b9e341d526953bb4232214faf24ae57ec  (Uploader S2d, Bericht 1846; unabhängig)
+  Nach Annahme setze ich alles nacheinander auf main (rebase, diff gegen den angenommenen Commit leer, Tests) und melde EINEN neuen Pin.
+
+A) VERLAUF MIT 9 FELDERN (Auftrag Supervisor 19:30) – verlauf-9felder
+- Stundendatei Fassung 2: Kopf "id:minBuyout:median:menge:absatzx10:med7:med30:tief30:hoch30" – die 4 neuen Werte HINTEN, damit alle Leser über
+  Positionen 0–3 gleich bleiben. lies_stunde() liest alte (5) und neue (9) Dateien; Vorgabe gibt weiter 4 Werte zurück (eigen.py Z. 64 und
+  aktivitaet.py Z. 29 entpacken genau 4), voll=True gibt 8 (alte Dateien: letzte 4 None). Spaltenzahl ≠ Kopf -> ValueError. Tageswerte unverändert.
+- GEMESSEN an der echten aktuellen Tabelle (7'169 Items, nur lokal): Stundendatei 69'108 -> 137'509 Byte (×1,99). 30 Tage × 24 Std. ≈ 94 MB Stunden-
+  dateien (Warnschwelle WARN_BYTES 150 MB). Verdacht, zu messen: Tageswerte danach ~gleich klein wie bisher.
+- Tests: echte Zeile Fassung 2; alte Datei lesbar (4 und voll); falsche Spaltenzahl; Tageswerte aus alter+neuer Stunde gleich; med7/med30/tief30/hoch30
+  nicht vertauscht. Gegenprobe vertauscht -> 2 Tests fallen. 413 bestanden.
+
+B) STUFE 3b IN BETRIEB (Entscheid 18:59; Startwerte Supervisor 19:30 aus dem Verlauf-Training) – gehirn-3b
+- AHledger-Teil = 0,1 × minBuyout + 0,9 × Median(minBuyout aller Verlauf-Stunden mit stand − 24 Std. < t ≤ stand) – nie spätere Stände (Test liest
+  nachweislich die Datei von t − 23 Std. und t, NICHT t − 24 Std. und t + 2 Std.). minBuyout < 100 Kupfer: nur minBuyout. Klemme [tief30 × 0,75,
+  hoch30 × 1,25], nur wenn beide bekannt und tief ≤ hoch. minBuyout unplausibel: nur der 24-Std.-Median. Ohne 24-Std.-Median: wie Stufe 2.
+- Dünner Markt (menge < absatzTag) -> k halbiert (Entscheid 18:59). Die Regel "L > 1 -> Gewicht minBuyout 0,2" (18:59) ist mit 0,1 schon erfüllt.
+  Nicht übernommen (begründet): Gewichte 0,5/0,3/0,2 (vom Supervisor 19:30 ersetzt); "Rezepte/seltene Ausrüstung k höher" braucht die Warengruppe
+  (Fc:Group, AHS) – kommt mit 3e/P4.
+- Quellen der Startwerte: 0,1/0,9 und "< 1s nur minBuyout" = Supervisor 19:30 (Prüf-Drittel 41'881 Fälle: 12,08/24,15 % gegen 12,69/25,65 %);
+  Klemme 0,75/1,25 = markt-strategie.md (Tagesschwankung 25 %), Nachtrag 19:01; k/2 dünn = Entscheid 18:59.
+- Schatten-Messung (Pflicht 18:59 (3)): Journal speichert je Fall den AHledger-Teil OHNE (5. Wert) und MIT 3b (7. Wert); messen() rechnet mit dem
+  besten (k, h) dieselben Fälle mit und ohne 3b -> gehirn.json "stufe_3b" {faelle, mit/ohne Median/Mittel, urteil "hilft/schadet/ohne klares
+  Ergebnis/zu wenige Fälle"} und Protokoll-Zeile "Stufe 3b: …". Schadet -> bleibt an, Text "Ursache und Korrektur im Bericht". "neu" = mit 3b.
+- stufe 3 in gehirn.json -> erster Lauf rechnet neu. Param.lua: quelle "… AHledger-Tabelle und -Verlauf 24 Std.", Format sonst unverändert.
+- Tests (von Hand nachgerechnet): Mischung 1900; < 1s; genau 1s; Klemme oben/unten/im Band/unsinniges Band; dünn; 24-Std.-Fenster {100, 300, 200}
+  -> 200; Schatten hilft/schadet/alte Runden; k/2 nur mit 3b; Param im Betrieb: Item ohne eigene Werte 1900, dünnes Item w = 1/3,5 × 0,5^(1/24) = 0,2776
+  -> prior 1511. Gegenproben: Gewichte 0,5/0,5 -> 4 Tests fallen; k/2 im Betrieb weg -> 1 fällt; Zeitfenster ohne Obergrenze -> fällt. 421 bestanden.
+
+C) AHL-HIST1 – PLAN UND BAU – ahl-hist1 (zentral/historie.py, Vorlage zentral/historie.yml)
+- Quelle wie Auftrag: GET /v1/prices/forever/pvp/horde/eu/{id}?range=30d, ohne Schlüssel, nur unser Markt. Antwort wird WIE GELIEFERT (JSON) gespeichert;
+  den Aufbau kenne ich nicht belegt -> der 1. Lauf schreibt nur die Schlüssel-NAMEN ins Protokoll und in index.json "schema" (Messung).
+- EIGENER ABLAUF statt im stündlichen Job (Begründung): 400 Abrufe × ≥ 3 s ≈ 20 Min. – passt nicht in dessen 5-Min.-Rahmen. historie.yml: Minute :35
+  (stündlicher :17, ~1 Min. -> nie gleichzeitig), timeout 25 Min., eigene concurrency-Gruppe. Je Lauf ≤ 400 Abrufe UND ≤ 22 Min. (kein Abruf beginnt an
+  oder nach der Grenze; Pause eingerechnet), Pause 3 s (≤ 20/Min. < 30/Min.).
+- Reihenfolge Tagesumsatz absteigend (median × absatz der aktuellen Tabelle), schon geholte ausgelassen. 429/503 -> Lauf sofort Schluss, "nicht_vor"
+  = max(1 Std., Retry-After); davor 0 Abrufe. 404 = "ohne Geschichte" nur, wenn im Lauf schon ein 200 kam; 5× 404 ohne Erfolg -> Abbruch "Abruf-Pfad
+  prüfen", nichts gesperrt (Schutz gegen falschen Pfad). 3 Fehler hintereinander -> Schluss, Items bleiben offen. Antwort > 2 MB oder kein JSON: verworfen.
+- Ablage privat: Daten-Repo Zweig "historie" (ohne Vorgänger): h/<ID // 1000>.json.gz {id: Antwort} + index.json {items: {id: [status, zeit, bytes]},
+  schema, fertig, nicht_vor, laeufe, markt, nennung}. Zwischensicherung alle 100 Items -> Abbruch kostet höchstens 100 Abrufe (Test: nur die 50
+  ungesicherten werden wiederholt).
+- ABWEICHUNG (begründet): KEIN tägliches Nachladen nach dem 1. Durchgang (NACHLADEN_TAGE = 0). Grund: ~7'000 Abrufe/Tag ≈ 350 Actions-Minuten/Tag
+  (GitHub Free, privates Job-Repo; 2'000 Min./Monat); der stündliche Verlauf (ab A mit 9 Feldern) führt die Geschichte lückenlos weiter. Kosten 1. Durch-
+  gang: ~18 Läufe × ~23 Min. ≈ 410 Min. EINMALIG (Verdacht, zu messen: Antwortzeit je Abruf). ZEITDRUCK: ab 10.12. braucht range=30d einen Schlüssel –
+  bei Start am 06.12. früh fertig nach ~18 Std. Den Schlüssel-Kopf baue ich erst, wenn Name/Grenzen an der Doku belegt sind (Nutzer legt Geheimnis an).
+- Tests 9: Uhr-Nachbau 24 Std. (1'000 Items: 400/400/200, danach 0 Abrufe; jedes Item genau 1×; Reihenfolge = Umsatz absteigend; Abstände ≥ 3 s auch
+  über Laufgrenzen; Blöcke richtig; Inhalt wie geliefert); Zeit- und Mengengrenze (165 Abrufe bei 5 s Antwort, von Hand: 8 j ≥ 1320); Fortsetzen nach
+  Abbruch; 429 + Retry-After; 404-Schutz; Fehlerfolge/kein JSON; zu gross; ohne Tabelle 0 Abrufe; URL/Kopf/keine Werte im Protokoll. Gegenproben: 404
+  immer merken / keine Zwischensicherung / 429 ohne nicht_vor -> je 1 Test fällt. 420 bestanden (auf main).
+- Danach: GEHIRN-VERLAUF1/3b-Training auf historie + verlauf (siehe D).
+
+D) PLAN GEHIRN-VERLAUF1 (kein Bau ohne Annahme)
+  (a) Verlauf als Ziel: je Verlauf-Stand t (älter als 72 Std.) Vorhersage NUR aus Daten ≤ t (minBuyout_t, 24-Std.-Median bis t, Band bei t), Ziel =
+      AHledger-minBuyout des Stands, der t + 24/48/72 Std. am nächsten liegt (± 1 Std., sonst kein Fall). Kennzahlen MdAPE/Mittel, gekappt 100 %.
+  (b) Training: Gitter a (minBuyout-Anteil 0–1, Schritt 0,1), Klemme {0,75/1,25; 0,9/1,1; aus}, 3c-Schwellen (Menge −50/−65/−80 %, Preis +10/+20/+30 %),
+      Angebotsdruck-Richtung (Nachtrag 19:01). Zeitlich geteilt: ältere 2/3 lernen, jüngstes 1/3 prüfen. Gelernte Werte ersetzen die Startwerte, wenn sie
+      auf dem Prüf-Drittel im Median UND Mittel besser sind; sonst bleiben die Startwerte (Zahlen im Bericht). Quelle zusätzlich historie (30 Tage, nach
+      Messung des Aufbaus).
+  (c) Eigener Prüfstein (eigene Scans) bleibt die Wahrheit für "besser"; Verlauf-Messung getrennt berichtet.
+  (d) Laufzeit: 30 Tage Verlauf = bis 720 Stundendateien (~100 MB) -> NICHT stündlich. Täglich 1× eigener Ablauf (training.yml, ≤ 10 Min.) mit Tages-
+      Zwischendateien (je Tag kompakt minBuyout je Item/Stunde, einmal gebaut, wiederverwendet); Ergebnis auswertung/training.json; der stündliche Gehirn-
+      Lauf liest nur die gelernten Werte. Nichts Rohes ins öffentliche Repo; Quellennennung bleibt; nur unser Markt.
+- Täglich ab 06.12.: Prüfstein-Zahlen (gereifte Fälle, alt/neu, 3b hilft/schadet) im Bericht.
