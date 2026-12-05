@@ -1,3 +1,10 @@
+>>> FELDBELEG 8 /ahs messen MoP CLASSIC (Nutzer 05.12. 06:00, 0.65.568, Upload 06:08 nach RaidMaster-Datei): M1 mists 5.5.4 (71317), toc 50504 ✓ (nicht veraltet),
+  Projekt 19, Realm Everlook, EU, Horde -> KENNUNG mists.?.horde.eu.everlook. M2 ReplicateItems, 3'727 Auktionen / 1'846 Items, Daten nach 0,3 s, gesamt 0,5 s,
+  längstes Bild 12 ms, Speicher +5 MB. M3 keine Preis-Addons. (Everlook morgens 06:00, niedrige Auslastung.)
+  ZUSAMMENFASSUNG ALLER MESSUNGEN 04./05.12.: Vollscan geht in ALLEN gemessenen Clients (Forever/Retail/MoP ReplicateItems, Era/HC/Anniversary getAll).
+  Längstes Bild: Forever 70 ms, Retail 90 ms, Era 123 ms (VS-RUCKEL2), sonst ≤ 12 ms. Kennung: Hardcore/Anniversary-Saison erkannt; Regelsatz fehlt in
+  Forever (KENNUNG-FOREVER1), Era/Retail/MoP (dort durch Realm eindeutig); Retail ohne Fraktion (RETAIL-MARKT1). Offen: TOC-RETAIL1, ERA-REALM1.
+
 >>> ABNAHME 0.65.568 (DATEN-NUTZEN R1 Absturz-Sperre) – Supervisor 05.12. 05:35: md5 94e70a6b… = Bericht; FlipCheck/API + Locales, SN gleich ✓. Sperre nur, wenn
   AHledger den Wiederverkauf stützt und Ø7 ≤ Ø30 − 25 %; mit eigener Preisleiter unverändert ✓; nur "kein Vorschlag", nichts gesperrt ✓. s510 selbst 7/7,
   Gegenprobe 567 FAIL 2 ✓. ANGENOMMEN. s444 (Grenze 8 ms) streut auch auf 567 – NIEDRIG, Grenze oder Messung im Test prüfen.
