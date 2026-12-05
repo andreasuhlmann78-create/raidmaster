@@ -1,3 +1,18 @@
+>>> FELDBELEG TESTROUTINE "alles" im Client (Nutzer 05.12. 06:11, Forever 1.60.1, 0.65.568, deDE, PRIEST 10): OK 1084 · FEHLER 4 · übersprungen 34 · im Client 17,
+  172 s, Sandbox OK. Auktionshaus war NICHT offen -> "spielauto" (AUTOTEST1 SA1–SA9) und Server-Teile vorgemerkt (Nutzer wiederholt am AH).
+  BEFUNDE (bitte je Ursache belegen – Test oder Addon?):
+  TR-T926 (MITTEL): V1a–V1c Vorschlag exakt in Kupfer – ist "Kapuze 2160 · Silberrute 132", soll "1458 · 7" -> Verdacht: Test liest echte Marktdaten statt
+     seiner Vorlage (Sandbox-Lücke) ODER Vorschlag-Rechnung geändert (R3/R1/568?). Rundung/Warnung stimmen.
+  TR-T1012 (HOCH, Verdacht echter Fehler): AHS-SP1 (b) "während der Verdichtung sieht jeder Leser genau den alten Satz" – ist 13× gemischt, soll 0
+     -> Leser (VS:Ladder, Listen) sehen während der Verdichtung halb alte/halb neue Werte. Mit echten Daten (7'165 Items) im Spiel, im Nachbau grün.
+  TR-T847 (NIEDRIG): Raid-Vorrat – API liefert jetzt "Onyxia, Hyjal-Gipfel und Barrow Deeps öffnen", Test erwartet "Onyxias Hort" -> Testerwartung an die
+     echten Forever-Raids anpassen (oder Text der API prüfen: "öffnen" im Namen?).
+  TR-T750 (HOCH): UI-CLEAN1 im Client: 109 Befunde (überlappt 107, abgeschnitten 2) über 172 Ansichten, Klassisch+Modern, 100+130 %, deDE – im Nachbau
+     0. Bitte die Liste der Befunde aus dem Protokoll/Upload auswerten (welche Ansichten), Ursachen gruppieren, beheben; AutoTest SA3 deckt nur einen Teil.
+  VS-RUCKEL2 GEKLÄRT durch die Vollscan-Messung im selben Bericht: Lücke 70 ms = eigene Arbeit 6 ms + Rest 65 ms (Spiel/andere Addons); längstes eigenes
+     Bild 26,2 ms, über 40 ms: 0; längste Lese-Portion 1,6 ms. -> AHS hält die Grenze ein, Befund ERLEDIGT (Era 123 ms bei getAll analog prüfen, NIEDRIG).
+  Rohtext privat beim Supervisor (enthält Buchhaltung/Gold – nicht ins Repo).
+
 >>> ZU VS-RUCKEL2 (Nutzer 05.12. 06:10): beim Forever-Vollscan 04:58 (längstes Bild 70 ms) KEINEN Hänger gespürt. Bleibt MITTEL: eigene Rechenzeit getrennt ausweisen, nichts umbauen ohne Beleg.
 
 >>> FELDBELEG 8 /ahs messen MoP CLASSIC (Nutzer 05.12. 06:00, 0.65.568, Upload 06:08 nach RaidMaster-Datei): M1 mists 5.5.4 (71317), toc 50504 ✓ (nicht veraltet),
