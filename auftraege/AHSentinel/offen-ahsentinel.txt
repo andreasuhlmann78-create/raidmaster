@@ -1,3 +1,8 @@
+>>> ENTSCHEID NUTZER 05.12. 19:33 (Bild Rote Magiestofftasche, 0.65.579): "Marktwert Gehirn darf natürlich nicht stehen." -> Im Item-Tooltip (und überall in der Anzeige)
+  heisst die Zeile nur "Marktwert" – KEIN "Gehirn", kein "(x % eigene Preise)". Die Quelle (Gehirn/eigen/AHledger, Anteil w) nur noch im Protokoll bzw. Entwicklermodus.
+  Ersetzt die Anzeige-Vorgabe aus GEHIRN-AN1 ("Tooltip Marktwert: Gehirn (x % eigene Preise)"). Dazu (zu TT-SCHOEN1): die zweite Zeile "Marktwert (letztes Angebot vor …)"
+  umbenennen in "Letztes Angebot (vor …)", damit nicht zwei Zeilen "Marktwert" heissen. Auch Markt-Details ("Gehirn (x % eigene Preise)") entsprechend. 12 Locales, Test.
+
 >>> NACHTRAG AHS-MA-VORMIR1 (Nutzer 19:27 "5 kannst du weglassen, die Stück sind wichtig"): Spalte "Vor dir" zeigt NUR die Stückzahl der billigeren Angebote anderer
   Spieler, z. B. "34" (bzw. "vorne", wenn keine billigeren). Keine Anzahl der Auktionen in der Zeile. Tooltip mit den Preisstufen (Preis × Stück) bleibt.
 
