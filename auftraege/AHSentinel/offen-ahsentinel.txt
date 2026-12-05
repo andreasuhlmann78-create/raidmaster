@@ -1,3 +1,8 @@
+>>> ABNAHME 0.65.568 (DATEN-NUTZEN R1 Absturz-Sperre) – Supervisor 05.12. 05:35: md5 94e70a6b… = Bericht; FlipCheck/API + Locales, SN gleich ✓. Sperre nur, wenn
+  AHledger den Wiederverkauf stützt und Ø7 ≤ Ø30 − 25 %; mit eigener Preisleiter unverändert ✓; nur "kein Vorschlag", nichts gesperrt ✓. s510 selbst 7/7,
+  Gegenprobe 567 FAIL 2 ✓. ANGENOMMEN. s444 (Grenze 8 ms) streut auch auf 567 – NIEDRIG, Grenze oder Messung im Test prüfen.
+  Vorrang ab jetzt: TOC-RETAIL1 (HOCH) und KENNUNG-FOREVER1/ERA-REALM1 (HOCH) vor R4/R7.
+
 >>> FELDBELEG 7 /ahs messen RETAIL (Nutzer 05.12. 05:23, 0.65.567): M1 retail 12.1.7 (71319), TOC 120107, Projekt 1, Realm Frostmourne, EU, Horde, C_Seasons fehlt
   -> KENNUNG retail.?.horde.eu.frostmourne. M2 ReplicateItems, 205'080 Auktionen / 17'218 Items, Daten nach 23 s, gesamt 34 s, längstes Bild 90 ms, Speicher +10 MB,
   Handwerkswaren 2'839. M3 keine Preis-Addons.
