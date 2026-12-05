@@ -240,3 +240,40 @@ def pruef_verlauf(faelle_v: list[dict], w: tuple, gruppen: dict) -> dict:
     start = kennz([_fehler(vorhersage3(f["mb"], f["m24"], f["m7"], W_START), f["z"][24]) for f in pruef])
     zaehlt = len(pruef) >= MIN_PRUEF
     return {"pruef": len(pruef), "neu": neu, "start": start, "zaehlt": zaehlt, "besser": besser(neu, start) if zaehlt else None}
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+# GEHIRN-PROGNOSE1 (Plan 2140, angenommen 21:55 mit Auflage s24_null): Preisrichtung +24/+48 Std. je Gruppe, gemessen auf dem Prüf-Drittel
+# ---------------------------------------------------------------------------------------------------------------------------------------------
+P_SCHWELLE = 0.05                   # steigt > +5 % / fällt < −5 % / sonst gleich (gegen min_t)
+P_MIN = 500                         # Gruppe wird nur geliefert mit ≥ 500 Prüffällen (+24 Std.) UND besser als "bleibt gleich"
+
+
+def richtung(v: float, mb: float, schwelle: float = P_SCHWELLE) -> int:
+    return 1 if v > mb * (1 + schwelle) else (-1 if v < mb * (1 - schwelle) else 0)
+
+
+def prognose_messen(pruef: list[tuple], w: tuple, gruppen_w: dict) -> dict:
+    """Je Gruppe: Trefferquote der Richtung des Modells (s24/s48) und von "bleibt gleich" (s24_null/s48_null), n, liefern (Auflage 21:55)."""
+    roh: dict[str, dict] = {}
+    for f in pruef:
+        t, _iid, mb, m24, m7, menge, z24, z48 = f[:8]
+        g = gruppe(mb, menge)
+        wg = tuple(gruppen_w.get(g) or w)
+        r = richtung(vorhersage3(mb, m24, m7, wg), mb)
+        z = roh.setdefault(g, {"t24": 0, "n24": 0, "g24": 0, "t48": 0, "n48": 0, "g48": 0})
+        for hz, ziel in (("24", z24), ("48", z48)):
+            if ziel:
+                echt = richtung(ziel, mb)
+                z["n" + hz] += 1
+                z["t" + hz] += (r == echt)
+                z["g" + hz] += (echt == 0)
+    out = {}
+    for g, z in sorted(roh.items()):
+        def q(a, n):
+            return round(a / n, 4) if n else None
+        e = {"n24": z["n24"], "s24": q(z["t24"], z["n24"]), "s24_null": q(z["g24"], z["n24"]),
+             "n48": z["n48"], "s48": q(z["t48"], z["n48"]), "s48_null": q(z["g48"], z["n48"])}
+        e["liefern"] = bool(e["n24"] >= P_MIN and e["s24"] is not None and e["s24"] > e["s24_null"])
+        out[g] = e
+    return out
