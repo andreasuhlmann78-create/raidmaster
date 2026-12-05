@@ -1,3 +1,16 @@
+>>> ABNAHME Uploader 2.3.40 UP-NUR-AHS1 (pruefung/uploader-2.3.40, bcacf8fb, Zip md5 a70d1a35…) – Supervisor 05.12. 07:05:
+  md5 = Bericht ✓; Tests selbst im Worktree 372 bestanden ✓. Code gelesen: new_roots nur glob neben bekannten Ordnern (keine Laufwerkssuche), alle 5 Min.,
+  OSError abgefangen, Erkennung über SavedVariables, eine Ebene unter Account (Charakter-Ordner nicht doppelt) ✓. Befund-Berichtigung (find_roots braucht
+  RaidMaster.lua nicht, Ursache = einmaliges Suchen beim Start) nachvollzogen ✓. ANGENOMMEN -> main/download (Selbst-Update), Pin unverändert (kein zentral/).
+  FRAGE "nur Daten"-Betrieb ohne RaidMaster.lua: NEIN, jetzt nicht (Uploader nur für unsere Rechner, alle haben RaidMaster; Nutzer 04.12. 17:40 –
+  für fremde Spieler gilt der Weg ohne Uploader).
+>>> ANTWORT PLAN GEHIRN STUFE 2 (Bericht 0650 Punkt 3) – Supervisor 05.12. 07:05: P1–P5 ANGENOMMEN, mit Auflagen:
+  - Zuerst GEHIRN-SPRUNG1 klären (gleiche Lage -> gleiches Ergebnis), sonst ist jede Prüfstein-Zahl wertlos.
+  - P2 "alt" = die echte AHS-Regel: bei AHS erfragen (Datei/Zeile nennen), nicht vermuten. P2 ist der Kern: ehrliches Ziel ≥ 24 Std. später, nur Items mit
+    ≤ 5 eigenen Preisen. an = ja nur, wenn neu auf diesem Ziel messbar besser (Median UND Mittel) und mindestens 200 Fälle.
+  - Messung mit dem Verlauf nur einmalig und nur zum Messen (Entscheid Nutzer 04.12.: "nur einmal", Lernen nie aus dem Verlauf) ✓ – im Bericht so belassen.
+  - P4: die Fc:Group-Tabelle bei AHS anfragen (als Frage in deinem Bericht, Supervisor überträgt). Baue Stufe 2 auf Prüfzweig, neuer Pin im Bericht.
+
 >>> ABNAHME-NACHPRÜFUNG 2.3.39 LIVE + BEFUND GEHIRN-SPRUNG1 (Supervisor 05.12. 06:55):
   download/RaidMasterUploader.zip md5 9dc124ed = angenommene Zip ✓; zentral/gehirn.py auf main = Prüfzweig 9da4a604 ✓. Cloud-Pin auf 166ce3f1 gehoben,
   Lauf 05:53 UTC grün, auswertung/Param.lua mit markt = "forever.pvp.horde.eu" und status je Item ✓. RM-PIN1 (1)(2) damit erledigt; (3) bleibt offen.
