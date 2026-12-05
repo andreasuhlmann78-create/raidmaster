@@ -1,3 +1,11 @@
+>>> ABNAHME Bericht 1926 (Supervisor 05.12. 19:45): Tests selbst im Worktree: verlauf-9felder 413 ✓, ahl-hist1 420 ✓, gehirn-3b 421 ✓ (3b baut auf 3a ✓);
+  gehirn-besser1 413, gehirn-3a 414, uploader-2.3.42 423 schon 19:10 ✓. ALLE SECHS ANGENOMMEN in der genannten Reihenfolge -> main, EIN neuer Pin.
+  A 9 Felder hinten angehängt, alte Leser unverändert ✓. B 3b = Startwerte aus dem Verlauf-Training, nie spätere Stände (Test), Schatten-Messung ✓.
+  C eigener Ablauf historie.yml ✓, Abweichung "kein tägliches Nachladen" (Actions-Minuten) ANGENOMMEN. AUSLÖSER: Zeitplan-Zeile ist auskommentiert (GitHub-
+  Zeitpläne unzuverlässig, cron-job.org-Zeilen legt nur der Nutzer an) -> bis zum Ende des 1. Durchgangs stösst der SUPERVISOR historie.yml stündlich von Hand an
+  (workflow_dispatch, Minute ~35); historie.yml mit dem neuen Pin legt der Supervisor ins Job-Repo. D Plan GEHIRN-VERLAUF1 ANGENOMMEN (Training täglich eigener Ablauf).
+  Nach main: Pin + Commit melden.
+
 >>> ENTSCHEID NUTZER 05.12. 19:12 + AUFTRAG AHL-HIST1 (VORRANG, vor 3c/3d): "Genau, und wir dürfen uns jetzt den Rest auch noch stückweise holen" – die Zusicherung von
   AHledger (19:03) deckt ab: 30-Tage-Preisgeschichte ALLER Items unseres Markts über die API holen und privat fürs Training BEHALTEN.
   BAU (Prüfzweig, Plan im Bericht, dann Supervisor-Abnahme):
