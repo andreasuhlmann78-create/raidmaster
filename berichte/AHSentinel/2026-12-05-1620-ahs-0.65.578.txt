@@ -1,0 +1,27 @@
+AHSentinel 0.65.578 – MARKT-ALLE S2a (Plan RaidMaster 05.12. 12:45, angenommen Supervisor 13:45) – umgesetzt, zur Prüfung
+Zeit 16:16 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.577 aufgebaut.
+Projekt-Sitzung AHSentinel
+
+1. FORM FÜR RAIDMASTER (Uploader liest sie)
+  AHSentinelDB.markt = { ["<Charakter-Schlüssel>"] = "<Kennung>", ... }
+  - Charakter-Schlüssel = A.Chars:Key() = "<Name>-<Realm>" (derselbe Schlüssel wie AHSentinelDB.chars); in Forever ist der Realm-Teil der gemerkte
+    Heimat-Realm bzw. "Forever" (Forever liefert keinen Realm-Namen, Feldbeleg 4).
+  - Kennung = MS:Kennung: "<version>.<regelsatz>.<horde|alliance|neutral>.<region>" und ausserhalb von Forever ".<realm>" (klein, ohne Leerzeichen/Punkt/
+    Apostroph), z. B. "forever.pvp.horde.eu". Nur Text, keine Preise, keine Zeiten.
+2. REGELN
+  - Geschrieben 10 s nach dem Einloggen (READY), nur wenn BELEGT: MS:RuleBelegt (Regelsatz aus Spiel-Schnittstelle, Realm-Namen oder eigener Geschichte;
+    nie "angenommen (AHledger-Datei)", nie "?") UND kein "?" in irgendeinem Teil (Fraktion, Region, Realm). Sonst nichts geschrieben; ein früher belegter
+    Eintrag bleibt stehen.
+  - Ändert sich die Kennung einer Figur: überschrieben, Protokoll MESSEN "Markt-Kennung gespeichert: <Figur> -> <Kennung> (vorher …) (Quelle …)".
+  - Nie während der Testroutine. DB_SHAPE: markt = Tabelle (falscher Typ -> ShapeRepair, mit Sicherung).
+  - Hinweis: Era/Anniversary/MoP/Retail-Realms ohne Regelsatz-Wort im Namen (z. B. "Thunderstrike") ergeben Regelsatz "?" -> nach der Regel NICHT
+    gespeichert. Falls RaidMaster dort die Kennung ohne Regelsatz braucht (SameMarket vergleicht ausserhalb Forever ohne den Regelsatz-Teil), bitte
+    entscheiden – dann z. B. "era.?.horde.eu.thunderstrike" zulassen.
+3. TESTS
+  s524_markt_kennung_sv (11): a) belegt -> markt[Figur] = forever.pvp.horde.eu + Protokoll; b) nur AHledger-Datei ("angenommen") -> nicht geschrieben, alter
+    Eintrag bleibt; c) Regelsatz ? -> nichts; d) Region unbekannt -> nichts; e) Testroutine -> nichts; f) falscher Typ -> ShapeRepair; g) nur Text je Figur.
+    12 Sprachen PASS; Gegenprobe 0.65.577 FAIL. s514_kennung_forever 19/19 unverändert.
+  FULL geteilt (run_par.sh, PAR=2, allein): 785 bestanden, 0 fehlgeschlagen (Gesamt 2398 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 8b604504de3cce2af3673f9ecdfddd8a
+NÄCHSTE: S2d (Fremd.lua Format 2 lesen, mit RaidMaster abstimmen), AHS-KLEIN-576, ALLES-TRACKEN (3)+(4) mit Aufschlüsselung "nicht gebucht 128'282", FARM-SITZUNG.

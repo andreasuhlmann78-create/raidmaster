@@ -1,10 +1,10 @@
-# Stand 05.12.2026 15:07 · Version 0.65.577 veröffentlicht (ALLES-TRACKEN (1)+(2) + alter Bestand, zur Prüfung); bis 576 abgenommen · DAUERLAUF 24/7
+# Stand 05.12.2026 16:16 · Version 0.65.578 veröffentlicht (MARKT-ALLE S2a, zur Prüfung); bis 577 abgenommen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- Nichts offen an 577. Nächster Punkt: MARKT-ALLE S2a (Markt-Kennung je Charakter in SavedVariables, nur belegte Kennungen).
+- Nichts offen an 578. Nächster Punkt: S2d (Fremd.lua Format 2 lesen, mit RaidMaster abstimmen) bzw. AHS-KLEIN-576.
 
 ## Nächste Schritte (Reihenfolge)
-1. MARKT-ALLE S2a (AHSentinelDB.markt[Charakter] = Kennung, MS:RuleBelegt; DB_SHAPE; Form im Bericht), danach S2d Fremd.lua Format 2 lesen.
+1. S2d Fremd.lua Format 2 (mehrere Märkte, stand/geholt/veraltet) LESEN neben Format 1 – Form bei RaidMaster erfragen/abstimmen.
 2. AHS-KLEIN-576 (Tooltip-Spalte lange Sprachen, SellOutlook-Stempel ohne Lern-Stand, Trends zweiter Sortierschlüssel).
 3. ALLES-TRACKEN (3)+(4) (Ansicht "Alles" Kupfer genau, Farmen Gold/Std je Gebiet, Lagerwert gefarmt "ohne Einkauf").
 4. AHS-FARM-SITZUNG A/B/C. 5. RaidMaster (c) Fc:Group in SV messen. 6. Hilfe-Fusszeile esES/ruRU; RUCKEL messen; Prüfstein; RETAIL-MARKT1.
@@ -13,7 +13,10 @@
 - nichts.
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen. Supervisor 13:45: 576 ANGENOMMEN; API für andere Addons bleibt eigen.
+- keine neuen. Supervisor 15:45: 577 ANGENOMMEN (Briefkasten beim Tracking-Start im Feld messen). 13:45: 576 ANGENOMMEN; API bleibt eigen.
+
+## Wichtig zu wissen (0.65.578 S2a)
+- Messen.lua MS:StoreMarkt (READY+10 s): AHSentinelDB.markt[Chars:Key()] = Kennung, nur RuleBelegt und ohne "?"; Frage an Supervisor: Era ohne Regelsatz-Wort.
 
 ## Wichtig zu wissen (0.65.577 ALLES-TRACKEN)
 - Books.lua: BK:OnLootMsg (CHAT_MSG_LOOT, GlobalStrings-Muster), Art loot/gather/quest/craft, db.books.inflow (Tag×Gebiet×Art×Item), BK:GameGold, BK:InflowTotals.
