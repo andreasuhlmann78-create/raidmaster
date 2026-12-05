@@ -1,0 +1,23 @@
+AHSentinel 0.65.567 – AHS-DATEN-NUTZEN R2 (Abnahme Plan 05.12. 00:50, Reihenfolge Z0 -> R3 -> R2 -> R1): Ausreisser-Hinweis "ungewöhnlich billig" – umgesetzt, zur Prüfung
+Zeit 04:30 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.566 (DIAG-DEV2) aufgebaut.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (nur Fremd.lua, Locales, CHANGELOG; SN-Dateien Sniper/UI_Sniper/Watcher/UI_Watcher/Seller unverändert)
+  - Fremd.lua: F.AUSREISSER = 0,5 (Plan R2: "< 50 % tief30"). Im Tooltip-Block der AHledger-Werte: liegt das günstigste Angebot aus dem EIGENEN Scan
+    (A:GetCurrent, nicht AHledger-minBuyout) frisch (≤ F.EIGEN_FRISCH_S = 6 Std.) unter 0,5 × tief30 und sind die AHledger-Daten nicht alt (≤ F.ALT_S
+    = 24 Std.), steht orange: "Ungewöhnlich billig: <Preis> – unter 50 % des 30-Tage-Tiefs (<Tief>). Angebot prüfen."
+  - Nur Hinweis, nichts gesperrt, nichts gespeichert, in keiner Rechnung; Sniper bleibt ohne AHledger (Entscheid 04.12. 19:31).
+  - Begründung eigener Preis statt AHledger-minBuyout: der eigene frische Scan zeigt, was jetzt im AH liegt; AHledger ist eine Momentaufnahme
+    (Stand bis 24 Std.) – ein Ausreisser dort ist oft längst gekauft.
+  - Locale-Schlüssel in allen 12 Sprachen; Reihenfolge der Platzhalter %s %d %s überall gleich (ko/zh umgestellt, im Test mit echtem format geprüft).
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s508_ausreisser (8): eigener Preis < 50 % des Tiefs -> Hinweis; 67 % -> kein Hinweis; AHledger-Daten 25 Std. alt -> keiner; eigener Scan 7 Std. alt
+    -> keiner; kein Lua-Fehler. 12 Sprachen PASS (deDE, enUS, enGB, frFR, esES, esMX, itIT, ptBR, ruRU, koKR, zhCN, zhTW); Gegenprobe 0.65.566 FAIL (1).
+  34 Szenarien zu Fremd/Tooltip/AHledger/Trend/s50x (deDE): 33 PASS, s501c_messen_reload_b einzeln FAIL wie erwartet (braucht Partner _a mit
+    gleichem SIM_TMP; im FULL als Paar).
+  FULL geteilt (run_par.sh, PAR=2, allein): 770 bestanden, 0 fehlgeschlagen (Gesamt 2233 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+3. IM SPIEL: WoW Forever mit AHledger, nach eigenem Scan Tooltip eines Items mit Ausreisser – orange Zeile; ohne frischen Scan keine.
+md5 Zip: 5e6b675d14493b5146316cc672f17812
+HINWEIS 0.65.566: das GitHub-Release-Zip enthält zusätzlich 3 Ordner-Einträge (Workflow); Inhalt aller 117 Dateien byte-gleich mit dem geprüften Zip.
+NÄCHSTE: 0.65.568 R1 Absturz-Sperre (gebaut, Test s510), 0.65.569 R4 Angebotsdruck (gebaut); R7 nach Antwort auf die Frage 03:52.
