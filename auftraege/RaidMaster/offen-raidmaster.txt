@@ -118,6 +118,7 @@ STAFFEL 06.12. ~21:40 (Supervisor 06.12. 00:45): Bitte bis 06.12. 20:00 GENAU EI
 
 HISTORIE MIT NEUEM TEMPO (Supervisor 06.12. 00:58): Lauf 11 (Pin c053e0fc): 600 Abrufe, alle mit Geschichte, Ende "Grenze je Lauf", 1321 s, Antwortzeit
   Median 0,16 s, 429/503/403: 0. Gesamt 2'100 geladen, offen 5'081 -> ~9 Läufe (~3,5 Std.). Vorher Lauf 10: 160 Items. Lauf 12 sofort angestossen.
+  Lauf 12: 552 Abrufe, Ende Zeitgrenze, 1339 s, Antwort-Median 0,32 s, 429/503/403: 0; gesamt 2'652, offen 4'529. Lauf 13 angestossen (06.12. 01:00).
 
 >>> BEFUND AHL-HIST1-502b (HOCH, Supervisor 05.12. 23:50, belegt): Historie Lauf 9 (22:17 UTC, noch alter Pin a3ec573) brach nach 13:23 Min. ab:
   "GitHubError 502 (Datei lesen: Server Error)" in historie.lauf Z. 225 (Block lesen) -> daten.blob_text. Auch im NEUEN Stand b59e3ab8 liest blob_text
