@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-05T08:01:14Z (Commit e287cfd), Server: Alpine Vanguard
+Geprüft: 2026-12-05T08:38:03Z (Commit d9a9fa5), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 11 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 26 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.571.md | #ahsentinel | 100 % | 35 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.572.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 31 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.1.md | #barrow-taktik | 100 % | 31 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 31 Tage |
@@ -37,7 +37,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | professionsentinel__professionsentinel-0.9.102.md | #professionsentinel | 100 % | 6 Tage |
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 6 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 32 Tage |
-| ✅ ok | threatsentinel__threatsentinel-2.5.34.md | #threatsentinel | 100 % | 5 Tage |
+| ✅ ok | threatsentinel__threatsentinel-2.5.34.md | #threatsentinel | 100 % | 6 Tage |
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
