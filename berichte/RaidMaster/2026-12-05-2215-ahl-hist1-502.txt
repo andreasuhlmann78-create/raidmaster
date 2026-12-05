@@ -1,0 +1,17 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 22:15 (Selbst-Wecker)
+Thema: Befund AHL-HIST1-502 umgesetzt – ZUSAMMEN mit AHL-HIST1-TOP auf pruefung/ahl-hist1-c (neu auf main 74b610d9 gesetzt), Commit
+10d509929f37474b777c9b247af1505fdc27c44e. Uploader 2.3.43, Zip md5 cf341af3019cdebe23d5b8c5fa011e22 (25 Einträge). Umgesetzt, zur Prüfung.
+Zweig enthält: 61e6485a… AHL-HIST1-TOP (unverändert, nur auf neuen main gesetzt) + diesen Commit. Ändert zentral/ UND den Uploader.
+
+- daten.GitHubAPI.blob ("Datei anlegen") über _req_5xx: bei 500/502/503/504 bis zu 2× wiederholen (Pausen 5 s, 15 s) – inhaltsadressiert, ohne Schaden.
+- make_tree NUR in der Form "nur Änderungen" (base + old) über _req_5xx. Der GANZE Baum bewusst NICHT: dort schaltet UP-502-BAUM (2.3.35, daten.py ~Z. 1131)
+  bei 502/503/504 sofort auf "nur Änderungen" um; eine vorgeschaltete Wiederholung würde diese Rettung um 20 s verzögern und ihre Tests ändern.
+- Gilt für Stunden-Job, Geschichte, Training (gleiche daten.py) und für den Uploader auf den PCs (daher 2.3.43; LIESMICH/README_EN je 1 Zeile).
+- Tests test_zen500.py 5 neu: 502 beim blob -> 2. Versuch ok (Pause 5); 3× 502 -> Fehler nach 5/15; 422 nicht wiederholt; ganzer Baum 502 sofort (keine Pause),
+  Baum nur Änderungen 502 -> wiederholt; Geschichts-Lauf mit 502 beim ersten blob der Sicherung -> "fertig", 50 Items gesichert, 1 Wiederholung.
+  Gegenprobe blob ohne Wiederholung -> 3 Tests fallen. Gesamt 475 bestanden.
+- VERLUST LAUF 5 (belegt im privaten index.json, nur gelesen): KEINE Item-Zeit zwischen 20:50 und 21:02 UTC gesichert -> alles aus Lauf 5 verloren. Rechnung:
+  Abbruch nach 11:58 Min. ≈ 718 s ÷ ~6,9 s je Item ≈ 104 Abrufe -> der 502 traf die erste Zwischensicherung (100) -> ~100–104 Items/AHledger-Abrufe verloren;
+  sie bleiben "offen" und werden in einem späteren Lauf neu geholt (kein Datenschaden). Stand Index jetzt: 695 Items, 5 Läufe.
+- Pin: nach Annahme lege ich ahl-hist1-c auf main und melde den Commit (historie.yml sofort; Stunden-Job weiter gestaffelt mit 3c). Uploader 2.3.43 kommt
+  mit main/download.
