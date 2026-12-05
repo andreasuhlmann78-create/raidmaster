@@ -60,6 +60,9 @@ class Bausteine(unittest.TestCase):
         # Menge = die der Beobachtung mit dem Median-Preis (200 -> q 3), nicht die Summe (AHS (b)); 15 Tage alt fällt weg
         self.assertEqual(gehirn.stundenwerte(rows, t + 2 * H), [(t + 30, 200.0, 3), (t + H + 5, 50.0, 4)])
         self.assertEqual(gehirn.stundenwerte([(t, 100, -1)], t), [(t, 100.0, 99)])                      # unbekannte Menge -> 99
+        # gerade Zahl (AHS 08:38): 10/12/20/30 -> Stundenwert 12 (unterer der beiden mittleren, KEIN Mittel 16) mit der Menge des 12er-Preises
+        vier = [(t + 1, 30, 1), (t + 2, 12, 7), (t + 3, 20, 2), (t + 4, 10, 9)]
+        self.assertEqual(gehirn.stundenwerte(vier, t + H), [(t + 4, 12.0, 7)])
 
     def test_marktwert_nach_ahs_f1(self):
         t = T0 - T0 % H

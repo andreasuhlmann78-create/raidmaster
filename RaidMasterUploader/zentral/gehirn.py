@@ -133,9 +133,10 @@ def ist_schnapszahl(p: float) -> bool:
 
 
 def stundenwerte(rows: list[tuple], jetzt: int) -> list[tuple[int, float, int]]:
-    """A:GetMarketValue Schritt 1–2: Fenster 14 Tage bis jetzt, je Stunde EIN Wert (Median der Preise dieser Stunde).
-    Rückgabe [(t der Stunde = neueste Beobachtung darin, Wert, Menge)] aufsteigend. Menge = die der Beobachtung mit dem Median-Preis (HQ[k], AHS (b));
-    bei gerader Zahl (Median = Mittel zweier) die der unteren der beiden mittleren (Verdacht, mit AHS abzugleichen); unbekannt (-1) -> 99."""
+    """A:GetMarketValue Schritt 1–2: Fenster 14 Tage bis jetzt, je Stunde EIN Wert. Genau HourFlush (AHAnalyzerPro.lua:2328–2347, AHS-Antwort 08:38):
+    Preise der Stunde aufsteigend, k = floor((HN + 1) / 2), Wert = HV[k], Menge = HQ[k] – bei gerader Zahl der UNTERE der beiden mittleren, KEIN Mittel.
+    Unbekannte Menge (-1) -> 99. (S3 "fremde Sync-Preise fallen weg, wenn ein eigener da ist": die history der Scans enthält nur eigene Preise.)
+    Rückgabe [(t der Stunde = neueste Beobachtung darin, Wert, Menge)] aufsteigend."""
     von = jetzt - MARKET_DAYS * TAG
     stunden: dict[int, list] = {}
     for t, p, q in rows:
@@ -145,9 +146,9 @@ def stundenwerte(rows: list[tuple], jetzt: int) -> list[tuple[int, float, int]]:
     for h in sorted(stunden):
         rs = stunden[h]
         nach_preis = sorted(rs, key=lambda r: (r[1], r[0]))
-        mitte = nach_preis[(len(nach_preis) - 1) // 2]
+        mitte = nach_preis[(len(nach_preis) - 1) // 2]                      # HourFlush: k = floor((HN + 1) / 2) -> bei gerader Zahl der UNTERE
         menge = mitte[2] if mitte[2] >= 0 else 99
-        out.append((max(r[0] for r in rs), _median([r[1] for r in rs]), menge))
+        out.append((max(r[0] for r in rs), float(mitte[1]), menge))
     return out
 
 
