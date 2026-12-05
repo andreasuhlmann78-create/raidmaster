@@ -1,4 +1,4 @@
-# Stand 05.12.2026 15:06 · Version 0.65.577 veröffentlicht (ALLES-TRACKEN (1)+(2) + alter Bestand, zur Prüfung); bis 576 abgenommen · DAUERLAUF 24/7
+# Stand 05.12.2026 15:07 · Version 0.65.577 veröffentlicht (ALLES-TRACKEN (1)+(2) + alter Bestand, zur Prüfung); bis 576 abgenommen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
 - Nichts offen an 577. Nächster Punkt: MARKT-ALLE S2a (Markt-Kennung je Charakter in SavedVariables, nur belegte Kennungen).
@@ -10,18 +10,26 @@
 4. AHS-FARM-SITZUNG A/B/C. 5. RaidMaster (c) Fc:Group in SV messen. 6. Hilfe-Fusszeile esES/ruRU; RUCKEL messen; Prüfstein; RETAIL-MARKT1.
 
 ## Offen beim Nutzer
-- nichts (Messungen 05.12. geliefert, Feldbelege 3–9).
+- nichts.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 07:01 "behalte, was du gerade gemacht hast, und schau ins Repo" -> Entwurfs-Zweig gesichert, Repo geprüft.
-- 07:06 "mach weiter mit deinem Programm". 07:26 "merke dir, was du gemacht hast, und gib RaidMaster Antwort" -> Stand + Antwort F1–F3.
-- Auflage 570 (Supervisor 07:15, mit MARKT-ALLE): Quelle "AHledger-Datei" in M1 als "angenommen" kennzeichnen, nie als belegt zählen.
+- keine neuen. Supervisor 13:45: 576 ANGENOMMEN; API für andere Addons bleibt eigen.
 
-## Wichtig zu wissen
-- AHS-R4-WARN1: Feld "warn" heisst in Markt-Zeilen "Verlust" (Betrag rot, Überfüllt/Trends warn = true) – R4-Hinweis jetzt angebotHint (ab 571).
-- Marktrichtung "0 von 5 Tagen": braucht Items MIT benötigter Stufe, 5 Tage je ≥ 20 Items je Band; Handwerkswaren fallen raus (Bericht 572).
-- Release-Zip auf GitHub enthält zusätzlich Ordner-Einträge – Inhalt byte-gleich prüfen.
-- s444 (8 ms) und s272/T310 (8 ms) streuen um die Grenze – einzeln grün, NIEDRIG.
-- Während FULL keine Lua-Läufe, scenarios_new.lua nicht ändern; FULL nie mit & starten (run_in_background).
-- Vor pub.sh: checkout main, pull, merge --ff-only ahs-tests-vorab; danach checkout -B ahs-tests-vorab main.
-- Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo. pub.sh nur mit SRC=build.
+## Wichtig zu wissen (0.65.577 ALLES-TRACKEN)
+- Books.lua: BK:OnLootMsg (CHAT_MSG_LOOT, GlobalStrings-Muster), Art loot/gather/quest/craft, db.books.inflow (Tag×Gebiet×Art×Item), BK:GameGold, BK:InflowTotals.
+- Alter Bestand: BK:StartTracking (Job books:open), db.books.trackSince/oldStock, Verkauf e.old, BK:OldOf (trackAll -> 0; nie begonnen -> 0).
+- Echte Daten: Gewinn seit Neustart 64g26s88 -> 31g56s65 (s523b, REAL_SV; im Nachbau trackSince gesetzt).
+- Testroutine T702/T715/T1049 bauen Test-Buchhaltungen ohne trackSince -> dort kein alter Bestand (sonst FEHLER).
+
+## Wichtig zu wissen (Stufe B, 0.65.576)
+- Modus je Faden: A:Mode/InBrain/VMode/RunMode/RunBrain (nie während Testroutine); A:PCall erbt, A:Job nie. Sperre "eigen": A:GuardOwn (Param.lua).
+- Gehirn nur in Tooltip, Markt-Details, Heute tun (K:BrainOverlay; Kauf-Zeilen Grenze je Zeile K:BrainBuyLimit). API/Markt-Listen eigen.
+- Tatsachen über A:OwnMarketValue; Caches je Modus (Kern, API memoG, SellOutlook :g, CachedValue |g, matCache.mode, resaleCacheG, Tooltip).
+- Pflicht-Test s521 (REAL_SV; /tmp/claude-0/gb/run.sh, pf.sh, cmp.py).
+
+## Allgemein
+- pub.sh kopiert /tmp/claude-0/rel/stand.md nach stand-aktuell.md – stand.md VOR pub.sh aktualisieren.
+- s444 (8 ms) und s272/T310 streuen um die Grenze – einzeln grün. Paare s271d/s8_de_persist/s3_ledger_persist brauchen gemeinsames SIM_TMP.
+- Während FULL keine Lua-Läufe; FULL nie mit & (run_in_background). Release-Zip: Download über REST (assets/<id>, octet-stream), Inhalt vergleichen.
+- Vor pub.sh: checkout main, pull, merge --ff-only ahs-tests-vorab; danach checkout -B ahs-tests-vorab main. pub.sh nur mit SRC=build.
+- Spieldaten nur in /tmp/claude-0/pc0612 und lap1204 – nie ins Repo.
