@@ -359,6 +359,12 @@ class Training:
             self.log(f"Training: Item-Klasse – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne Klassen weiter.")
             m3["item_klasse"] = {"gemessen": False, "fehler": type(e).__name__}
         m3["wechsel"] = hist_train.wechsel(alt, m3)
+        # GEHIRN-PROGNOSE1: Richtung je Gruppe mit den Gewichten, die im Betrieb gelten (Modell 3, sonst Startwerte), auf dem Prüf-Drittel der Geschichte
+        live_w = tuple(m3["w"]) if m3["uebernommen"] else hist_train.W_START
+        live_g = ({g: z["w"] for g, z in (m3.get("gruppen") or {}).items() if z.get("genutzt")} if m3["uebernommen"] else {})
+        pruef_h = faelle_h[(2 * len(faelle_h)) // 3:]
+        m3["prognose"] = {"schwelle": hist_train.P_SCHWELLE, "min_faelle": hist_train.P_MIN, "w_quelle": "modell3" if m3["uebernommen"] else "start",
+                          "gruppen": hist_train.prognose_messen(pruef_h, live_w, live_g) if len(pruef_h) >= hist_train.MIN_PRUEF else {}}
         if m3["uebernommen"]:
             m3["m7_stand"] = int(neuester)
             m3["m7"] = {str(i): m for i in sm.reihen if (m := sm.m7(i, neuester))}
