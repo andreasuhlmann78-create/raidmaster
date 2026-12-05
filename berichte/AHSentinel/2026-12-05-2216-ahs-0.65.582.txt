@@ -47,3 +47,8 @@ Projekt-Sitzung AHSentinel
 md5 Zip: f50facb2b1eeeea238b28378f05d58cf
 NÄCHSTE: S2d Maerkte.lua lesen (maerkte_format == 2, Fremd.lua bleibt Format 1; Supervisor 19:10) + S2a-Erweiterung ("?" ausserhalb Forever), dann GEHIRN-BESSER1 (c),
   AHS-KLEIN-576, ALLES-TRACKEN (3)+(4). SN-ZAEHLER1 wartet auf Freigabe (Bericht 1737).
+NACHTRAG 22:25 (eigener Fund bei der Asset-Prüfung): Das GitHub-Release v0.65.582 enthält zusätzlich die Datei AHSentinel/UI_Auctions.lua.orig (Rest eines
+  patch-Laufs beim Nachziehen der 0.65.581-Änderungen; pub.sh kopiert den ganzen Ordner ins Repo, daraus baut der Workflow das Release). Die Datei steht in keiner
+  .toc, wird vom Spiel nie geladen. Das Zip für Discord/CurseForge (announce/, md5 f50facb2…) ist sauber (117 Dateien, Inhalt = getestete Kopie). Im Repo
+  AHAnalyzerPro entfernt (Commit auf main); das Release-Asset kann diese Sitzung nicht ersetzen (Releases bearbeiten ist hier gesperrt) – es wird mit 0.65.583
+  sauber. Vorbeugung: vor jedem Bau `find <Kopie> -name "*.orig" -o -name "*.rej"` -> abbrechen.
