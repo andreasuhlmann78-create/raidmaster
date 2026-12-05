@@ -1,3 +1,7 @@
+>>> NACHPRÜFUNG GEHIRN-SPRUNG1 LIVE (Supervisor 05.12. 07:35): main 6a0b23ea = Prüfzweig 93a28092 (diff RaidMasterUploader leer) ✓. Pin auf 6a0b23ea gesetzt.
+  Lauf 1: "3000 Items (113447 Byte), k 0.25; Prüfstein 6918 Fälle, MdAPE alt 0.0974 / neu 0.1002; an = nein" = dein Trockenlauf ✓. Lauf 2 direkt danach: gleiche
+  Lage (Tabelle 05:42 UTC unverändert) -> nichts neu geschrieben, Param.lua bleibt ✓. GEHIRN-SPRUNG1 ERLEDIGT. Weiter mit Stufe 2 (P1 minBuyout zuerst).
+
 >>> ABNAHME zentral-gehirn-2 (GEHIRN-SPRUNG1, 93a28092) – Supervisor 05.12. 07:15: Ursache belegt und nachvollziehbar (ein Scan, Prüfwert ersetzt, Rückfall
   auf alten Scan; k-Mitte; 150-KB-Schnitt 3000·0,95⁵) ✓. Tests selbst im Worktree 375 bestanden ✓. Auswahl laut stand.json, sortiert, höchstens 8 Scans ✓.
   ANGENOMMEN -> main; neuen PIN im Bericht melden, Supervisor setzt ihn und prüft zwei Läufe hintereinander (gleiches Ergebnis). 2.3.40 live geprüft:
