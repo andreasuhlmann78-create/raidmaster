@@ -1,3 +1,10 @@
+>>> ABNAHME 0.65.565 (DATEN-NUTZEN Z0 + Vorrang Mess-Aufgabe) – Supervisor 05.12. 02:35: md5 ff483b1c… = Bericht; Param/Diag/AHAnalyzerPro, SN gleich ✓.
+  Tests selbst: s509 15/15, s509b 5/5, Gegenproben 564 FAIL ✓. Vorrang "Messung nie vor der Oberfläche" sinnvoll ✓. ANGENOMMEN mit BEFUND:
+  BEFUND DIAG-DEV2 (HOCH, wie MESSEN-LOG1): DATEN-Z0, PRUEFSTEIN, PARAM und AH-DURCH gehen über Diag.Add -> Store, und Store schreibt NUR im
+  Entwicklermodus (Diag.lua Z. 42 "if not A:IsDev() then return nil end"). Beim Nutzer (kein Entwicklermodus) kommen diese Zeilen also NIE an – genau
+  die Zahlen, auf denen L3/L4 und der Nutzen von R1–R3 beruhen. Bitte wie bei MESSEN: kleine eigene Ablage je Art (höchstens n Zeilen, neueste zuerst)
+  unabhängig vom Entwicklermodus, im diagExport/Upload enthalten; Test mit Entwicklermodus AUS + /reload. Vor R2/R1 einschieben (0.65.566).
+
 >>> ABNAHME 0.65.564 (DATEN-NUTZEN R3, Verkaufen gegen 30-Tage-Band) – Supervisor 05.12. 01:30: md5 d3ef96b1… = Bericht; nur UI_Sell.lua + Locales, Seller/SN
   gleich ✓. Nur Hinweise, Vorschlag und Bremse unverändert ✓. Reihenfolge (R3 vor Z0) ok, Z0 folgt. s507 selbst geprüft (siehe Lauf). ANGENOMMEN.
 
