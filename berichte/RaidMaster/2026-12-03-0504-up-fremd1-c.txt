@@ -10,7 +10,7 @@ C1 Frist entfällt
    - Die Datei enthält "ablauf"/"abgelaufen" nicht mehr (AHS 0.65.490 liest sie laut Fremd.lua nicht mehr).
    - Test test_nach_alter_frist_weiter: Abrufe um 22:00, 23:00, 24:00 UTC am 09.12. und 1 Jahr später -> jedes Mal "ok", Datei mit Preisen.
      Test test_frist_entfernt: fremd hat kein FRIST, lua_text ohne "ablauf". (Die alten Frist-Tests sind ersetzt.)
-C2 Bedingungen von AHledger
+C2 Abruf-Regeln
    - Nur die neueste Tabelle: Fremd.lua wird bei jedem 200 ganz ersetzt (Zwischendatei .gsneu + os.replace), keine Kopien. Test
      test_nur_neueste_tabelle: 2. Tabelle mit nur Item 14047 -> 2589 ist weg, Ordner enthält genau AHSentinel_Fremd.toc + Fremd.lua,
      ETag "e2", Statistik ersetzt (kein Verlauf). Stufe A/daten.py liefert weiterhin nur die Statistik (stand.json "fremd" wird je Lieferung

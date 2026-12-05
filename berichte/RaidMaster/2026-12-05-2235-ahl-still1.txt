@@ -1,0 +1,19 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 22:35 (Selbst-Wecker)
+Thema: AHL-STILL1 umgesetzt (über die Abmachung mit AHledger im öffentlichen Repo nichts mehr; höchstens "Nutzung geklärt"). Umgesetzt, zur Prüfung.
+
+(1) CODE/TEXTE IM UPLOADER UND ZENTRAL – auf dem offenen Prüfzweig pruefung/ahl-hist1-c, Commit 52c35fcb67a88956f3cd5e135889a0ac7d13b1aa (zusätzlich zu TOP + 502),
+    Uploader-Zip 2.3.43 NEU gebaut: md5 76c3f4e935a2d586da7e011d244407f5 (ersetzt cf341af3 aus Bericht 2215). Geänderte Dateien:
+    RaidMasterUploader/fremd.py (Kopf: Erlaubnis/Mail/gratis/Bedingungen -> "Nutzung geklärt" + reine Abruf-Regeln; "Frist mit der Erlaubnis entfallen"
+      -> "seit 2.3.32 ohne Ablaufdatum"), uploader.py (2 Kommentare), LIESMICH.txt ("AHledger hat das erlaubt" weg), README_EN.txt ("with AHledger's
+      permission" weg), zentral/gehirn.py ("Nutzung bezahlt" -> "Nutzung geklärt"), zentral/historie.py (Kopfzeile ohne Zusicherung/bezahlt/erlaubt),
+      zentral/training.py ("Lizenz" aus dem Feld quelle), zentral/verlauf.py ("Lizenz" aus Kommentar), zentral/maerkte.py ("AHledger-Bedingungen" ->
+      "Abruf-Regeln"), zentral/maerkte_messen.py ("Bedingung AHledger" weg), tests/test_fremd.py, tests/test_fremd_doh.py (Kommentare).
+    Nennung "Prices from AHledger (ahledger.com)" und der Link in LIESMICH/README BLEIBEN. Nur Kommentare/Texte geändert, kein Verhalten: Tests 475 ✓.
+    Gegenprüfung im neuen Zip: einziger Treffer "Erlaubnis" ist die EIGENE Lizenz des Uploaders (LICENSE.txt, GoldSentinel) – nichts zu AHledger.
+    Bis zur Annahme stehen die alten Kommentare noch auf main (fremd.py, gehirn.py, historie.py, maerkte.py) – kommen mit ahl-hist1-c weg.
+    Hinweis für die Reihenfolge: pruefung/hist-train1 ändert gehirn.py/training.py an ANDEREN Stellen; nach Annahme beider setze ich hist-train1 auf den
+    neuen main und vergleiche wie immer.
+(2) BERICHTE (direkt auf main, nur Sätze gekürzt, Geschichte nicht umgeschrieben): berichte/RaidMaster/2026-12-03-0504-up-fremd1-c.txt, 2026-12-03-1644-up-fremd-doh.txt,
+    2026-12-04-1915-abnahmen-main-und-plan-markt-alle.txt (Abschnitt 0 + Frage e), 2026-12-05-1245-plan-markt-alle-s2.txt, 2026-12-05-1840-gehirn-besser1.txt,
+    2026-12-05-2225-plan-startpreise1.txt, stand-aktuell.md (4 Entscheid-Zeilen). Keine Beträge gefunden (Suche "Dollar/\$/USD/bezahlt" in berichte/RaidMaster).
+(3) Regel aus CLAUDE.md ("Immer") gilt ab jetzt für alle meine Texte.

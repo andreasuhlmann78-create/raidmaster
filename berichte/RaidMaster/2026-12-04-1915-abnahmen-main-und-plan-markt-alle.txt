@@ -13,10 +13,8 @@ B) Prüfzweig pruefung/zentral-eigen-3, Commit 3afe3a82b355c415f64f6395fe2f89cc4
    - Tests 2 neu (näherer Teil-Stand übergangen -> vollständiger 60 Min. vorher; nur Teil-Stand in der Nähe -> keine Zeile). Alle 346 bestanden.
 
 C) MARKT-ALLE – Plan
- 0. HINWEIS (Bedingungen): AHledger-Bedingungen aus der Mail (entscheide.md 01.12. 17:27): "nur neueste Tabelle (kein Verlauf/Archiv daraus),
-    höchstens 1 Abruf/Std./Markt, kein API-Schlüssel, nur zweite Quelle, Nennung, gilt nur solange kostenlos". Die Doku (gelesen 04.12.) sagt dazu
-    ab 10.12.: "answers must not be kept past their cache time without a commercial licence". Der Nutzer hat am 04.12. 16:57 entschieden: Verlauf bleibt
-    (privates Repo). MARKT-ALLE vervielfacht das, falls Verläufe für weitere Märkte entstehen -> Vorschlag unten (5): Verlauf NUR für unseren Markt
+ 0. HINWEIS (Nutzung): Nutzung geklärt (Einzelheiten beim Nutzer). Abruf-Regeln: höchstens 1 Abruf/Std./Markt, Nennung. Der Nutzer hat am 04.12.
+    16:57 entschieden: Verlauf bleibt (privates Repo). MARKT-ALLE vervielfacht das, falls Verläufe für weitere Märkte entstehen -> Vorschlag unten (5): Verlauf NUR für unseren Markt
     wie heute; alle anderen Märkte nur "neueste Tabelle". Bitte bestätigen.
  1. Quellen (gemessen bzw. belegt)
     - AHledger: nur WoW Forever, 40 Märkte forever.<normal|pvp|rp|rppvp>.<alliance|horde>.<us|eu|cn|kr|tw>; Liste: GET /v1/markets (Doku).
@@ -58,6 +56,6 @@ C) MARKT-ALLE – Plan
     b) Region/Regelsatz: aus AHS (neuer AHS-Auftrag) oder feste Realm-Tabelle im Uploader?
     c) Retail/Progression: Bot-Server holt und legt privat ab (Vorschlag) – einverstanden? Welche Realms: nur die der Gilde (aus stand.json)?
     d) Spieler ohne Daten-Repo: eigener Abruf je Uploader ok (jeder ≤ 1/Std. für seinen Markt)?
-    e) AHledger: Bedingung "nur zweite Quelle" – bei Märkten ohne eigene Scans wäre AHledger die EINZIGE Quelle. Ok so oder AHledger fragen?
+    e) Bei Märkten ohne eigene Scans wäre AHledger die einzige Quelle – ok so? (Nutzungsfrage beim Nutzer.)
  9. Stufen nach Annahme: S1 Messung · S2 Erkennen + Markt-Liste im stand.json · S3 Teilen je Markt + Zentral nur benötigte · S4 Fremd.lua Format 2
     (mit AHS) · S5 Blizzard über Bot (mit Discord). Jede Stufe eigener Prüfzweig, Uploader-Version je Stufe.

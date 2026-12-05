@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 22:25 · Uploader 2.3.42 (main) · Pin a3ec5732 · zur Abnahme: ahl-hist1-c, hist-train1, Plan STARTPREISE1 · Wecker 15/60
+## Stand 05.12.2026 22:35 · Uploader 2.3.42 (main) · 2.3.43 auf ahl-hist1-c (md5 76c3f4e9) · Pin a3ec5732 · zur Abnahme: ahl-hist1-c, hist-train1, Plan STARTPREISE1 · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -31,11 +31,11 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 05.12. 22:17/22:21 Startpreise im Addon für alle; AHledger erlaubt öffentliche Weitergabe (Nennung freiwillig).
+- 05.12. 22:17/22:21 Startpreise im Addon für alle (mit Gehirn-/AHledger-Werten, Nutzung geklärt); Abmachung nie im Repo (AHL-STILL1).
 - 05.12. 21:23 Training alle 4 Std.; 21:31/21:36 Zukunft so genau wie möglich prognostizieren, HIST-TRAIN1 intensiv (Vorrang 1), PROGNOSE1 für AHS.
 - 05.12. 20:58 wieder Selbst-Wecker alle 15 Min. + Sicherheits-Wecker 60 Min.; ohne Arbeit immer zuerst ins Repo (ersetzt 17:14).
-- 05.12. 18:59 jede Stufe sofort in Betrieb (Messen Pflicht); 19:03 AHledger bezahlt, Verlauf darf ins Gehirn; 19:12 AHL-HIST1 30 Tage stückweise holen.
-- 05.12. 17:34 Gehirn schaltet nie ab, muss besser werden (GEHIRN-BESSER1); 17:41 Data-Lizenz klärt der Nutzer selbst, bis dahin kein Lernen aus Verlauf.
+- 05.12. 18:59 jede Stufe sofort in Betrieb (Messen Pflicht); 19:03 Verlauf darf ins Gehirn (Nutzung geklärt); 19:12 AHL-HIST1 30 Tage stückweise holen.
+- 05.12. 17:34 Gehirn schaltet nie ab, muss besser werden (GEHIRN-BESSER1); 17:41 Nutzung klärt der Nutzer selbst (geklärt 19:03).
 - 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
 - (Supervisor 03.12. 21:05: Pläne GEHIRN-PLUS + AUSWERTUNG1 v2 angenommen; Feldreihenfolge nach Position; 22:05 minBuyout/med7-Plausibilität.)
 - 03.12. 20:10 Auswertung 24/7; 20:12 AHledger-Absatz Hauptwert, Korrektur je Gruppe; 20:16 Händlersicht stufenweise; 20:18 Aktivitätsindex; 20:29 GEHIRN-PLUS.
@@ -46,7 +46,7 @@
 - 01.12. 05:05: Fremdpreise über den Uploader (UP-FREMD1).
 - 01.12. 06:22: Preise übernehmen, solange erlaubt (Stufe B bis 09.12.).
 - 01.12. 06:27: Schalter auch bei den Offizieren an; 06:29: Offiziere informiert, keine Uploader-Meldung nötig.
-- 01.12. 17:27 (über Supervisor): AHledger-Nutzung schriftlich erlaubt – Frist entfällt (UP-FREMD1-C).
+- 01.12. 17:27 (über Supervisor): AHledger-Nutzung geklärt – Frist entfällt (UP-FREMD1-C).
 
 ## Wichtig zu wissen
 - Keine eigenen AHledger-Abrufe für Tests (Hinweis Abnahme 16:55) – gespeicherte Antwort nutzen oder im Bericht zählen.

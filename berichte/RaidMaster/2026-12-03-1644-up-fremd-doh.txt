@@ -15,7 +15,7 @@ Tests: 289 bestanden (+27 Teilfälle), py_compile ok, addon_check --report Exit 
      Zertifikatsprüfung gegen api.ahledger.com (Kontext daten.ssl_context: Windows + certifi, CERT_REQUIRED + check_hostname). Ein Kontext ohne
      Prüfung wird verweigert. Falsches Zertifikat -> Abbruch, nie ein zweiter Weg ohne Prüfung. doh_get verweigert jeden anderen Host als
      api.ahledger.com; höchstens 2 Adressen je Versuch.
-   - Bedingungen AHledger unverändert: gleicher User-Agent, If-None-Match, Retry-After, 1 Abruf/Std. (DoH zählt zum selben Versuch; nach einem
+   - Abruf-Regeln unverändert: gleicher User-Agent, If-None-Match, Retry-After, 1 Abruf/Std. (DoH zählt zum selben Versuch; nach einem
      Fehlschlag kein zweiter in derselben Stunde), Teilen (2.3.35) unverändert.
    - Fenster: "Fremdpreise: Namensdienst des Netzes leitet AHledger um – über öffentlichen Namensdienst abgerufen (Zertifikat geprüft; gilt 24 Std.)."
      fremd_status (stand.json) neu "weg": system / doh / system+doh; bei DoH-Fehler st["fremd"]["doh_fehler"] mit Grund.
