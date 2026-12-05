@@ -1,12 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 05.12.2026 08:45 · Bot 1.5.204
+## Stand 05.12.2026 23:36 · Bot 1.5.204
 
 ## Gerade in Arbeit
-- nichts. W4-MESSEN Teil 1 + Takt (MN8b a) gemessen: Bericht 2026-12-05-0843-w4-messen-teil1.txt (zur Prüfung).
-  Kurz: alles verdichtet 373 KB / gzip 191 KB (30'147 Items, ~12 B/Item); Blizzard-Takt stündlich zu fester Minute je Region/Version.
-- Übergabe-Text für andere Sitzungen: 2026-12-05-0441-uebergabe-w4-messen.txt (erledigt, PC-Sitzung hatte keinen Schlüssel).
-- Server-Zugang: Laptop des Nutzers (device_bash), ssh mit Schlüssel aus Documents/RaidMaster-Server; /tmp-Dateien der Messungen dort.
+- BOT-RUNNER1: PLAN abgelegt (2026-12-05-2329-bot-runner1-plan.txt), zur Prüfung, kein Umbau vor Annahme.
+  Offen: Messungen M1/M2/M4 (Platte, AHledger-Erreichbarkeit, Rechte /opt/raidmaster) – brauchen den Laptop (ssh).
+- W4-MESSEN Teil 1+2 angenommen (05.12. 09:10). Klein offen: 36 leere Progression-Gruppen beim MN8c-Lauf nachsehen.
+- Server-Zugang: Laptop des Nutzers (device_bash), ssh mit Schlüssel aus Documents/RaidMaster-Server.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).
@@ -17,9 +17,9 @@
 - nichts. Token "github_actions_token" hat der Nutzer 25.11. 14:43 selbst auf dem Server eingetragen (Bot lief da 1.5.197).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 05.12. 22:21 (CLAUDE.md): AHledger-Abmachungen nie im öffentlichen Repo; 23:26 Idee Bot-Server als Runner (BOT-RUNNER1).
 - 04.12. 20:25 (via Supervisor): KEINE Anfrage an den Blizzard-Entwicklersupport; W4 Teil 1 weiter messen, nichts ausliefern.
 - 04.12. 16:24/16:25 (via Supervisor MN8b): "sämtliche Spielversionen, die mit AHS laufen, auch unterstützen", "egal ob Horde oder Alliance".
-- 01.12. 08:15 "prüfe mein Gmail auf Eingänge von AHledger und melde es Supervisor"; 08:20 "ja prüfe es alle 4 stunden".
 - 27.11. 20:58 "Nur die letzten 3 behalten" (announce/*.zip je Addon 3 neueste + stabile; .md bleiben) -> DC-ANN2.
 - 26.11. 12:59 "der dc bot braucht mir die neuste version vom raidmaster addon nicht mehr zu senden via pm im dc" -> /addon-pn.
 - 25.11. ~13:50 (RaidMaster-Sitzung, via Supervisor D-CI2): Bot stösst den Testberichte-Workflow an, Token trägt der Nutzer ein.
@@ -41,6 +41,7 @@
 - 23.11.: announce/*.md nie löschen (11:36). 33 wiederhergestellt (11:45). Alte Versionen nie wieder posten (12:03).
 
 ## Wichtig zu wissen
+- AHledger: Abmachungen, Mails, Bedingungen NIE im öffentlichen Repo (Entscheid 05.12. 22:21) – nur "Nutzung geklärt".
 - Bot-Server DNS: zusätzlich 1.1.1.1/9.9.9.9 (resolved.conf.d/ersatz-dns.conf, 27.11.). Bei "Temporary failure in name
   resolution" im Protokoll -> DNS prüfen (resolvectl status, getent hosts discord.com).
 - Bot auf dem Infomaniak-Server, Updates automatisch von GitHub, /update geht auch. Bot-Meldungen in #bot-befehle.

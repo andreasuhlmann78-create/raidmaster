@@ -1,0 +1,67 @@
+Bericht Discord-Sitzung – BOT-RUNNER1: PLAN (kein Umbau) – Bot-Server als selbst betriebener GitHub-Runner für das private Job-Repo
+Stand 05.12.2026 23:29 (Europe/Zurich). Bezug: auftraege/Discord/offen-discord.txt AUFTRAG BOT-RUNNER1 (Idee Nutzer 05.12. 23:26).
+Abstimmung mit RaidMaster: die Abläufe (Workflows) bleiben RaidMaster-Sache; Discord liefert Server, Runner-Dienste, Messungen, Rückfall-Alarm.
+
+STATUS DER MESSUNGEN
+- Der Server ist von dieser Sitzung aus nur über den Laptop des Nutzers erreichbar (ssh mit Schlüssel). Jetzt (23:29) ist der Laptop nicht
+  verbunden -> (a) Platte, (b) AHledger-Erreichbarkeit und (d) Last unter Training sind NOCH NICHT gemessen. Nachtrag, sobald der Laptop verbunden ist.
+  Messbefehle stehen unten (Abschnitt M), damit jede Sitzung mit Schlüssel sie ausführen kann.
+
+(a) SERVER-DATEN
+- Belegt: 1 vCPU, 1'966 MB RAM (free -m 05.12. 07:42 UTC: belegt 835 MB, verfügbar 1'131 MB; Last 0,03/0,11/0,06; Laufzeit 7 Tage).
+  Bot-Lauf blizzard_verdichten (W4) als Lastprobe: Spitze 969 MB belegt (+~135 MB), ohne Störung des Bots.
+- Noch zu messen: Platte frei (df -h /), Dauerlast des Bots über 1 Std. (vmstat 60 60). Bekannt: Platte war am 27.11. durch Update-Reste voll
+  (DC-UPL1, seit 1.5.202 behoben) -> Runner-Arbeitsordner braucht Platz-Grenze und Aufräumen (siehe f).
+
+(b) ERREICHT DER SERVER api.ahledger.com? – zu messen (1 Abruf /v1/markets ohne Schlüssel, nur Code + Grösse ausgeben, siehe M2).
+  Wenn 403/Sperre: Plan fällt für den AHledger-Stunden-Job weg (Abläufe ohne AHledger-Abruf – Auswertung/Training – könnten trotzdem hier laufen).
+
+(c) GLEICHZEITIGE LÄUFE – Stunden-Job darf nie hinter dem 22-Min.-Geschichtslauf warten
+- Vorschlag: ZWEI Runner-Dienste auf dem Server, je mit eigenem Label (ein Runner führt immer nur einen Job gleichzeitig aus):
+    gs-stunde  -> nur der stündliche AHledger-Job (kurz)
+    gs-lang    -> Preisgeschichte (~22 Min.), Training (~30 s), Auswertung, später Allianz
+  In den Workflows (RaidMaster): runs-on: [self-hosted, gs-stunde] bzw. [self-hosted, gs-lang]. Zusätzlich concurrency je Workflow (wie heute).
+- Da beide dieselbe 1 vCPU teilen, bekommt gs-lang die tiefere CPU-Priorität (d).
+
+(d) EINFLUSS AUF DEN BOT
+- Training ~85 MB, ~30 s (Angabe aus dem Auftrag) – passt in die ~1,1 GB Reserve. Geschichtslauf 22 Min.: RAM/CPU zu messen (M3).
+- Schutz per systemd für jeden Runner-Dienst: CPUWeight=20 (Bot hat Standard 100 -> Bot gewinnt bei Engpass), Nice=10, MemoryMax=600M
+  (gs-lang) bzw. 300M (gs-stunde), TasksMax=200. Geht ein Lauf über die Grenze, bricht nur der Lauf ab, nicht der Bot.
+- Der Bot holt Updates gestreamt (1 MB-Stücke, DC-UPL1) – kein Konflikt beim Speicher.
+
+(e) RÜCKFALL, WENN DER SERVER AUSFÄLLT
+- Umschalten ohne Code-Änderung: in den Workflows runs-on aus einer Repo-Variable lesen, z. B.
+    runs-on: ${{ fromJSON(vars.RUNNER_STUNDE || '["ubuntu-latest"]') }}
+  Variable gesetzt = Server, Variable gelöscht = wieder GitHub. Umschalten macht der Nutzer oder der Supervisor in GitHub (Settings -> Variables).
+- Wer merkt es: Ein Job, der auf einen nicht erreichbaren selbst betriebenen Runner wartet, bleibt in der Warteschlange (der Anstoss von
+  cron-job.org meldet trotzdem "204", also KEIN Alarm von dort). Darum ein Frische-Alarm: der Bot prüft stündlich das Alter des Zweigs
+  "ahledger" im Daten-Repo (oder den letzten Lauf des Job-Repos) und meldet in #bot-befehle, wenn > 2 Std. alt. Dafür braucht der Bot
+  einen Lese-Schlüssel (fein, nur Metadaten/Actions lesen des Job-Repos) – Entscheid Nutzer. Fällt der Bot-Server ganz aus, fehlt auch
+  der Bot – dann greift wie heute die Uploader-Reserve (zentrale Tabelle > 2 Std. alt -> Uploader holt selbst, UP-FREMD-ZENTRAL).
+
+(f) EINRICHTUNG – was der NUTZER selbst macht, was ein Skript macht
+- Nutzer: im Job-Repo goldsentinel-ahledger -> Settings -> Actions -> Runners -> "New self-hosted runner" -> Linux x64 -> den angezeigten
+  Anmeldeschlüssel (gilt 1 Std.) NUR auf dem Server in das Skript eingeben (zweimal, je Runner einer). Nie in Chat, Repo oder Dateien.
+- Skript (baue ich nach Annahme, RaidMasterBot/tools/runner_einrichten.sh, zum Prüfen vorher): legt Benutzer gsrunner an (ohne sudo,
+  ohne Zugriff auf /opt/raidmaster), lädt den offiziellen GitHub-Runner (feste Version + Prüfsumme), meldet zwei Runner an
+  (--unattended, --labels gs-stunde bzw. gs-lang, --name botserver-stunde/-lang), richtet sie als systemd-Dienste mit Neustart ein
+  (Restart=always) samt Grenzen aus (d), und einen täglichen Aufräum-Timer für _work (Dateien > 2 Tage) mit Platz-Prüfung.
+  Der Anmeldeschlüssel wird mit "read -s" abgefragt und nicht gespeichert (der Runner legt nur seine eigenen Zugangsdaten in seinem Ordner ab).
+- Updates: der GitHub-Runner aktualisiert sich selbst (Standard). Server-Updates wie bisher.
+- Abmelden/Rückbau: Skript mit --entfernen (Dienste stoppen, ./config.sh remove mit Entfernen-Schlüssel aus GitHub, Benutzer löschen).
+
+(g) SICHERHEIT
+- Nur für das PRIVATE Job-Repo; nie für raidmaster oder ein anderes öffentliches Repo (fremde Pull-Requests könnten sonst Code auf dem
+  Server ausführen). Im Job-Repo: Actions nur für eigene Workflows, keine Forks.
+- Eigener Benutzer gsrunner ohne sudo. Zu prüfen (M4): /opt/raidmaster und config.json/token.txt/daten_config.json dürfen für "andere"
+  nicht lesbar sein (sonst chmod o-rwx – Änderung erst nach Freigabe). Der Bot läuft unverändert unter seinem Benutzer.
+- Die Geheimnisse des Job-Repos (z. B. DATEN_TOKEN) liegen während eines Laufs im Speicher/Arbeitsordner von gsrunner – wie bei GitHub,
+  aber auf unserem Server; nur gsrunner kann sie lesen.
+
+M) MESSBEFEHLE (auf dem Server, nur lesen; Nachtrag bringt die Ergebnisse)
+  M1 nproc; free -m; df -h /; uptime; systemctl show raidmaster -p MemoryCurrent; vmstat 60 60 (1 Std. Bot-Last)
+  M2 curl -s -o /dev/null -w "%{http_code} %{size_download}\n" -A "GoldSentinel-Bot" https://api.ahledger.com/v1/markets   (genau 1 Abruf)
+  M3 nach Annahme: Testlauf gs-lang mit dem Geschichtslauf, dabei free -m / top -b alle 30 s mitschreiben
+  M4 ls -ld /opt/raidmaster; stat -c "%A %U %n" /opt/raidmaster/config.json /opt/raidmaster/token.txt /opt/raidmaster/daten_config.json
+
+Plan, zur Prüfung. Kein Umbau vor Annahme. Gewinn laut Auftrag: keine GitHub-Minuten mehr für das Job-Repo (selbst betriebene Runner gratis).
