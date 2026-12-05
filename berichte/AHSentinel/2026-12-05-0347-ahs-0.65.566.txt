@@ -1,0 +1,22 @@
+AHSentinel 0.65.566 – DIAG-DEV2 (HOCH, Befund Supervisor 05.12. 02:35): Messzeilen auch ohne Entwicklermodus – umgesetzt, zur Prüfung
+Zeit 03:47 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Eingeschoben vor R2/R1 wie verlangt (R2 kommt als 0.65.567, R1 als 0.65.568).
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (Diag.lua, AHAnalyzerPro.lua DB_SHAPE; SN-Dateien unverändert)
+  - D.NODEV_KINDS = DATEN-Z0, PRUEFSTEIN, PARAM, AH-DURCH, AHLEDGER-API: D:Add legt sie VOR der Entwickler-Prüfung in A.db.diagNoDev[Art] ab
+    ({ t, z }, je Art höchstens KEEP_N = 10, neueste zuerst; gleiche Zeile hintereinander -> nur Zeit erneuert; nie während der Testroutine;
+    geschützte Werte nie). Beim Entwickler gehen sie zusätzlich wie bisher ins Protokoll.
+  - D:Text: Block "== Messzeilen (auch ohne Entwicklermodus, je Art die letzten 10)" – NUR ohne Entwicklermodus (beim Entwickler stehen dieselben Zeilen
+    unter "Wichtige Zeilen" – nichts doppelt). Vor der Eintragsliste -> beim Kürzen auf 60'000 Zeichen nicht abgeschnitten (5 × 10 Zeilen).
+    Damit in diagExport (PLAYER_LOGOUT, Upload) und /ahs diag.
+  - DB_SHAPE_TOP diagNoDev=t (falscher Typ -> wie fehlend; s457 grün).
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s511_diag_nodev_a/_b (5 + 6, Paar in run_all.sh/par_plan): Entwicklermodus AUS, 12 Z0-Zeilen + je eine der anderen 4 Arten + LANGSAM -> je Art höchstens 10,
+    neueste zuerst, LANGSAM nicht abgelegt; /reload -> diagExport enthält alle 5 Arten, älteste Z0-Zeilen weg, /ahs diag zeigt den Block; Entwicklermodus an ->
+    kein zweiter Block, Zeile im Protokoll. deDE/enUS/zhCN PASS; Gegenprobe 0.65.565 FAIL (a 2, b 2).
+  s46, s457 (kaputt/basis), s501, s502, s503, s504, s509 PASS (SHAPE_CHECK).
+  Test s508 (R2) für diese Version aus scenarios_new.lua zurückgenommen, kommt mit 0.65.567.
+  FULL geteilt (run_par.sh, PAR=2, allein): 769 bestanden, 0 fehlgeschlagen (Gesamt 2292 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 4e43a4d5dad01fe4038587757ff4dd3d
+NÄCHSTE: 0.65.567 R2 (gebaut auf 566, FULL war auf 565-Basis grün – wird auf 566 wiederholt), 0.65.568 R1 Absturz-Sperre (gebaut, Test s510), dann R7, R4.
