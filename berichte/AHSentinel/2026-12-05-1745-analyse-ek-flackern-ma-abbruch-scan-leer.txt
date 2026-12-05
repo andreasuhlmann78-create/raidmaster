@@ -1,0 +1,46 @@
+AHSentinel – Analyse AHS-EK-FLACKERN1, AHS-MA-ABBRUCH1, AHS-SCAN-LEER1 (Code gelesen, noch nichts geändert) – Ursachen/Verdachte + Vorschläge
+Zeit 17:45 (Europe/Zurich, 05.12.). Projekt-Sitzung AHSentinel. Umsetzung nach 0.65.580 (TT-SCHOEN1); Teile in SN-Dateien nur mit Freigabe.
+
+1. AHS-EK-FLACKERN1 (Einkauf-Liste springt nach dem Suchen) – URSACHE IM CODE BELEGT
+  Die Liste hat während einer Suche DREI Quellen nacheinander (UI_Buy.lua:52/856: busy -> B.partial oder B.snapshot, sonst B.results):
+   (1) B.snapshot = nur Zeilen aus dem letzten Scan (Aufgabe "buy-snapshot", Buy.lua:350–358, je Item EINE Zeile, Preis = Scan) -> "1/112";
+   (2) B.partial = Live-Zeilen der ersten Seiten + Scan-Zeilen (Merge, Buy.lua:758, je Seite neu, Aufgabe "buy-partial" Buy.lua:907) -> Live bringt je Item
+       mehrere Zeilen (Varianten "×4") und andere Preise -> mehr Seiten ("1/155") und neue Reihenfolge (sortiert nach Preis);
+   (3) B.results = Endergebnis (vollständig: NUR Live; Buy.lua:977) -> Scan-Zeilen, die es nicht mehr gibt, verschwinden.
+  "[Entzaubern lohnt]" hängt am Preis der Zeile (UI_Buy.lua:305 D:WorthMark(itemID, price)): Scan-Preis und Live-Preis sind verschieden -> Markierung
+  erscheint/verschwindet. Ein Klick öffnet nur die Angebote des Items (B:Open), kauft nicht direkt – trotzdem: falsches Item geöffnet, Verwirrung.
+  VORSCHLAG (Nutzer/Supervisor wählen):
+   A) (nur UI_Buy.lua, kein SN) Zeilen bleiben sofort sichtbar (BUY-LANG1), aber: während die Suche läuft, Zeilen grau und Klick sperren bzw. nach jeder
+      Änderung der sichtbaren Reihenfolge 1 s keine Klicks; Kopfzeile "Liste wird noch aktualisiert (Live-Preise)". Reihenfolge springt weiterhin.
+   B) (Buy.lua = SN) Reihenfolge stabil: Zeilen aus dem Scan behalten ihren Platz, Live-Werte ersetzen nur Preis/Menge/Markierung in der Zeile; neue Live-
+      Zeilen kommen ans Ende der Seite; erst wenn die Suche fertig ist, wird einmal neu sortiert (mit kurzer Sperre wie A).
+   C) Liste erst zeigen, wenn fertig (bis dahin "lädt … n Items aus dem Scan") – widerspricht BUY-LANG1 ("sofort aus dem letzten Scan").
+  Empfehlung: A sofort (kein SN), B mit Freigabe. Test: zwei Aufbauten derselben Suche -> während der Suche kein Klick angenommen; nach dem Ende Liste =
+  Endergebnis; Gegenprobe 578 FAIL.
+
+2. AHS-MA-ABBRUCH1 (Meine Auktionen frischt nach Abbruch nicht auf, zweiter Klick -> "Abbrechen fehlgeschlagen.")
+  Weg im Code (Forever = altes AH über LegacyAH.lua):
+   - Klick X -> Se:Cancel (Seller.lua:1960) -> LegacyAH AH.CancelAuction (LegacyAH.lua:686): sucht die Zeile nach Item/Menge/Sofortkauf, ruft CancelAuction(index),
+     merkt pendingAction = { kind = "cancel", id = auctionID } (EIN Platz für alle Aktionen, LegacyAH.lua:479).
+   - Spiel meldet "Auktion abgebrochen." (ERR_AUCTION_REMOVED) -> LegacyAH.lua:779 Fire("AUCTION_CANCELED", pendingAction.id) -> Se:OnCanceled -> Se:CancelForeign.
+  VERDACHT, ZU MESSEN (Protokoll ABBRECHEN der Sitzung 17:2x nötig): pendingAction wird von einem Kauf überschrieben (LegacyAH.lua:533 pendingAction = buy,
+   Sniper war an). Kommt die Abbruch-Meldung danach, trägt AUCTION_CANCELED die ID des KAUFS -> CancelForeign: "fremd" bzw. "eigener Kauf" -> Zeile bleibt,
+   pendingCancel bleibt, "Wird abgebrochen: …" bleibt stehen. Zweiter Klick X: die Zeile gibt es im Spiel nicht mehr; CancelAuction(index) trifft eine andere
+   gleiche Auktion oder das Spiel lehnt ab -> AUCTION_HOUSE_SHOW_ERROR -> "|cffff5544Abbrechen fehlgeschlagen.|r" (Seller.lua:2370). Bei 2 gleichen Essenz-
+   Auktionen (14/13) ist Fall "andere gleiche Auktion abgebrochen" möglich -> unbedingt messen.
+  VORSCHLAG: (a) LegacyAH.lua (kein SN): Abbruch in eigenem Platz pendingCancel (nicht von Kauf/Einstellen überschreibbar), AUCTION_CANCELED mit dessen ID;
+   (b) Seller.lua (SN, Freigabe): nach Erfolg Zeile sofort weg (DropOwnedRow gibt es schon) + "Wird abgebrochen" weg; nach Fehlschlag Liste neu laden
+   (QueryOwned) und "schon abgebrochen/nicht mehr da" statt rot; X gesperrt, solange ein Abbruch offen ist; (c) Protokoll ABBRECHEN ohne Entwicklermodus
+   behalten (Diag.lua). Nebenfrage "0 unterboten": Antwort mit der Umsetzung (Toleranz-Regel prüfen, Zahlen 6s04/5s90, 9s20/9s18).
+  Bitte: Protokoll-Zeilen ABBRECHEN aus dem Upload 17:27 (falls vorhanden) an mich, sonst messe ich mit (c).
+
+3. AHS-SCAN-LEER1 ("Scan ohne Ergebnis beendet." bei offenem AH)
+  - (2) BELEGT im Code: Vollscan.lua:129/136 setzt st.lastCall UND A.db.lastScanTime = jetzt schon beim START (vor der Antwort). Kommt keine Antwort (90 s,
+    Vollscan.lua:144–151) oder eine leere Liste (Vollscan.lua:889–894), bleiben beide stehen -> Statusleiste "letzter Scan vor 1 Min." und die 15-Min.-Sperre
+    (VS:Wait, MIN_GAP) beginnt neu -> der Nutzer wartet unnötig, obwohl nichts gescannt wurde. lastScanTime steuert auch "Preis im letzten Scan" (PriceInfo
+    SCAN_SLACK) -> nach einem leeren Scan gelten alle Preise als "nicht im letzten Scan" (Folgefehler, Verdacht, zu messen).
+  - (1) Start trotz Server-Sperre: AHS prüft nur den eigenen Mindestabstand 15 Min. (MIN_GAP, "noch nicht gemessen"); M1c zeigt, dass Forever auch nach 82 Min.
+    nicht immer antwortet -> die wahre Grenze ist nicht bekannt (Messdaten M1c der Sitzung nötig).
+  VORSCHLAG (Vollscan.lua/AHAnalyzerPro.lua, kein SN): lastScanTime erst bei Ergebnis setzen (beim Fehlschlag den alten Wert zurück); lastCall bleibt (die
+  Server-Drossel zählt den Aufruf vermutlich – Verdacht, zu messen), aber Statusleiste "letzter Versuch ohne Antwort vor x" statt "letzter Scan"; Meldung mit
+  Grund: "Server hat nicht geantwortet (90 s) – nächster Versuch in x Min." bzw. "Server lieferte eine leere Liste – …". Test mit Gegenprobe 578.
