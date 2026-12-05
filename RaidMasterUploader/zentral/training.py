@@ -9,6 +9,8 @@ tägliches Training des AHledger-Teils von Stufe 3b auf dem gespeicherten AHledg
     dem Prüf-Drittel im Median UND im Mittel besser sind als die Startwerte (gehirn.B3_*); sonst bleiben die Startwerte. Mindestens MIN_PRUEF Prüffälle.
     3c Aufkauf (Menge −x % UND Preis +y % gegen den Stand ~24 Std. davor -> nur 24-Std.-Median): nur GEMESSEN und berichtet, nicht in Betrieb (3c kommt
     als eigene Stufe).
+    Auflage FENSTER (Supervisor 05.12. 21:05): ein Fall zählt (Lernen UND Prüfen) nur mit gefülltem 24-Std.-Fenster (erster Stand des Items
+    ≤ t − 24 Std. UND ≥ 12 Werte im Fenster).
 (c) Der eigene Prüfstein (gehirn.messen, eigene Scans) bleibt die Wahrheit für "besser"; diese Verlauf-Messung wird getrennt berichtet.
 (d) Läuft 1× täglich im EIGENEN Ablauf (training.yml), nicht stündlich. Liest die Stundendateien der letzten TAGE Tage nacheinander (je Item nur
     kompakte Reihen), Fälle als feste Stichprobe (höchstens MAX_FAELLE; gleiche Daten -> gleiche Stichprobe). Ergebnis: Zweig "training" des privaten
@@ -37,6 +39,8 @@ ZWEIG = "training"
 DATEI = "training.json"
 TAGE = 30
 MAX_FAELLE = 300_000
+FENSTER_MIN_WERTE = 12             # Auflage GEHIRN-VERLAUF1-FENSTER (Supervisor 05.12. 21:05): 24-Std.-Fenster gefüllt = erster Stand des Items
+                                   # ≤ t − 24 Std. UND ≥ 12 Werte im Fenster; sonst ist der 24-Std.-Median oft = minBuyout und das Gitter lernt Rauschen
 MIN_PRUEF = 1000
 HORIZONTE = (24, 48, 72)
 TOLERANZ = 3600
@@ -99,11 +103,22 @@ class Sammler:
         werte = list(mbs[lo:hi])
         return int(round(gehirn._median(werte))) if werte else None
 
+    def fenster_voll(self, iid: int, t: int) -> bool:
+        """Auflage FENSTER: erster Stand des Items ≤ t − 24 Std. UND ≥ FENSTER_MIN_WERTE Werte in (t − 24 Std., t]."""
+        ts = self.reihen[iid][0]
+        lo, hi = bisect.bisect_right(ts, t - gehirn.B3_FENSTER), bisect.bisect_right(ts, t)
+        return ts[0] <= t - gehirn.B3_FENSTER and hi - lo >= FENSTER_MIN_WERTE
+
     def fertig(self) -> list[dict]:
-        """Fälle mit 24-Std.-Median und Ziel + 24 Std.; Ziele + 48/72 und der Stand ~24 Std. davor (3c) soweit vorhanden."""
+        """Fälle mit GEFÜLLTEM 24-Std.-Fenster (Auflage), 24-Std.-Median und Ziel + 24 Std.; Ziele + 48/72 und Stand ~24 Std. davor (3c) soweit vorhanden.
+        self.ohne_fenster zählt die Fälle, die nur wegen des Fensters wegfielen (Bericht: vorher/nachher)."""
         out = []
+        self.ohne_fenster = 0
         for t, iid, mb, menge, tief, hoch in self.faelle:
             z24 = self._nah(iid, t + 24 * 3600)
+            if z24 and z24[0] > 0 and not self.fenster_voll(iid, t):
+                self.ohne_fenster += 1
+                continue
             m = self.m24(iid, t)
             if not z24 or not m or z24[0] <= 0:
                 continue
@@ -231,7 +246,7 @@ class Training:
         t_lesen = self.clock() - t0
         faelle = sm.fertig()
         erg = trainieren(faelle)
-        erg.update({"format": 1, "stand": int(neuester), "gerechnet": int(self.clock()), "staende": sm.staende, "staende_9_felder": felder9,
+        erg.update({"format": 1, "stand": int(neuester), "ohne_volles_fenster": sm.ohne_fenster, "fenster_min_werte": FENSTER_MIN_WERTE, "gerechnet": int(self.clock()), "staende": sm.staende, "staende_9_felder": felder9,
                     "stichprobe_k": k, "items": len(sm.reihen), "dauer_lesen_s": round(t_lesen, 1), "dauer_s": round(self.clock() - t0, 1),
                     "markt": fremd.MARKT, "nennung": fremd.NENNUNG,
                     "quelle": "AHledger-Verlauf (Zweig verlauf, nur forever.pvp.horde.eu), Lizenz Entscheid Nutzer 05.12. 19:03"})

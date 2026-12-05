@@ -35,18 +35,31 @@ def fall(t, mb, m24, z, tief=None, hoch=None, **kw):
 class Sammeln(unittest.TestCase):
     def test_fenster_ziel_und_band(self):
         sm = training.Sammler(1)
-        for k, mb in enumerate([100, 300, 200, 999]):                                  # Stände T, T+1h, T+2h, T+26h
-            t = T + (k if k < 3 else 26) * H
-            sm.add(t, {7: zeile(mb, tief=150 if k == 2 else None, hoch=250 if k == 2 else None), 8: zeile(None)})
-        faelle = sm.fertig()
-        # Fall bei T+2h: 24-Std.-Median aus 100/300/200 = 200; Ziel = Stand nächst T+26h (genau) = 999; Band aus dem Stand T+2h
-        f = next(x for x in faelle if x["t"] == T + 2 * H)
-        self.assertEqual((f["mb"], f["m24"], f["z"][24], f["tief"], f["hoch"]), (200, 200, 999, 150, 250))
-        # Fall bei T+1h: Ziel T+25h -> nächster Stand T+26h liegt genau 1 Std. daneben -> zählt (± 1 Std.)
-        self.assertEqual(next(x for x in faelle if x["t"] == T + H)["z"][24], 999)
-        # Fall bei T: Ziel T+24h -> nächster T+26h = 2 Std. daneben -> kein Fall; T+26h ohne spätere Stände -> kein Fall
-        self.assertEqual(sorted(x["t"] for x in faelle), [T + H, T + 2 * H])
+        for k in range(61):                                                            # stündlich T … T+60h, minBuyout 100 + k
+            band = (150, 250) if k == 30 else (None, None)
+            sm.add(T + k * H, {7: zeile(100 + k, tief=band[0], hoch=band[1]), 8: zeile(None)})
+        faelle = {x["t"]: x for x in sm.fertig()}
+        f = faelle[T + 30 * H]
+        # Fenster (T+6h, T+30h] = k 7…30 -> 24 Werte 107…130, Median 118,5 -> gerundet wie gehirn; Ziel = Stand T+54h = 154
+        self.assertEqual((f["mb"], f["m24"], f["z"][24], f["tief"], f["hoch"]), (130, round(gehirn._median(list(range(107, 131)))), 154, 150, 250))
+        self.assertEqual(min(faelle), T + 24 * H)                                      # erster Fall erst, wenn das Fenster voll ist (Auflage)
+        self.assertEqual(max(faelle), T + 37 * H)                                      # Ziel T+61h -> Stand T+60h liegt ± 1 Std. daneben: zählt
+        self.assertEqual(sm.ohne_fenster, 24)                                           # T … T+23h fielen nur wegen des Fensters weg
         self.assertNotIn(8, sm.reihen)                                                 # ohne minBuyout keine Reihe
+
+    def test_auflage_erster_tag_und_12_werte(self):
+        for n_fenster, zaehlt in ((11, False), (12, True)):
+            sm = training.Sammler(1)
+            ks = [0] + list(range(25 - n_fenster, 25)) + [48]                          # Stand T, dann n Werte bis T+24h, Ziel T+48h
+            for k in ks:
+                sm.add(T + k * H, {7: zeile(1000)})
+            ts = [x["t"] for x in sm.fertig()]
+            self.assertEqual(T + 24 * H in ts, zaehlt, n_fenster)
+        sm = training.Sammler(1)                                                       # Item erst seit T+1h: bei T+24h ist der erste Stand zu jung
+        for k in range(1, 49):
+            sm.add(T + k * H, {7: zeile(1000)})
+        self.assertNotIn(T + 24 * H, [x["t"] for x in sm.fertig()])
+        self.assertIn(T + 25 * H, [x["t"] for x in sm.fertig()])
 
     def test_m24_nur_davor(self):
         sm = training.Sammler(1)
@@ -140,21 +153,22 @@ class ImJob(unittest.TestCase):
         self.gh.refs[verlauf.BRANCH] = self.api.commit("Verlauf", self.api.make_tree(e))
 
     def test_lauf_schreibt_eigenen_zweig_und_gehirn_liest(self):
-        self.verlauf(72)
+        self.verlauf(120)
         vorher = self.gh.refs[verlauf.BRANCH]
-        r = training.Training(self.api, clock=lambda: float(T + 80 * H), log=self.logs.append).lauf()
+        r = training.Training(self.api, clock=lambda: float(T + 128 * H), log=self.logs.append).lauf()
         self.assertEqual(self.gh.refs[verlauf.BRANCH], vorher)                          # Verlauf nie beschrieben
         c = self.gh.commits[self.gh.refs[training.ZWEIG]]
         d = json.loads(self.gh.blobs[self.gh.trees[c["tree"]][training.DATEI]])
-        self.assertEqual((d["staende"], d["staende_9_felder"], d["items"], d["stichprobe_k"]), (72, 72, 200, 2))
+        self.assertEqual((d["staende"], d["staende_9_felder"], d["items"], d["stichprobe_k"]), (120, 120, 200, 3))
+        self.assertGreater(d["ohne_volles_fenster"], 0)                                 # erster Tag fällt weg (Auflage)
         self.assertEqual(d["faelle"], d["lern"] + d["pruef"])
         self.assertIn(d["markt"], "forever.pvp.horde.eu")
-        self.assertIn("Training: 72 Stände (72 mit 9 Feldern)", "\n".join(self.logs))
+        self.assertIn("Training: 120 Stände (120 mit 9 Feldern)", "\n".join(self.logs))
         # Preis im 3-Std.-Takt 900/1000/1100 -> 24 Std. später derselbe Wert wie jetzt: Wahrheit = minBuyout -> a = 1,0 gelernt und übernommen
         self.assertEqual((r, d["uebernommen"], d["gelernt"]), ("uebernommen", True, {"a": 1.0, "unter": True, "klemme": [0.75, 1.25]}))
         self.assertEqual(d["pruef_gelernt"]["median"], 0.0)
         self.assertGreater(d["pruef_start"]["mittel"], 0.0)
-        werte, von = gehirn.training_werte(self.api, T + 81 * H, self.logs.append)
+        werte, von = gehirn.training_werte(self.api, T + 129 * H, self.logs.append)
         self.assertEqual(werte, d["gelernt"])
         self.assertTrue(von.startswith("Training "))
 
