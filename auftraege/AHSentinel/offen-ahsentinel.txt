@@ -1,3 +1,14 @@
+>>> ABNAHME 0.65.574 (R7) und 0.65.575 (Marktrichtung-Startwert) – Supervisor 05.12. 11:40:
+  574: md5 8e186ba7… = Bericht; SN gleich ✓; s513 selbst 574 PASS 15/15, Gegenprobe 573 FAIL 8 ✓. addon_check "FEHLER" nur, weil 575 schon veröffentlicht ist
+  (nachträgliche Prüfung) – kein Befund. KORREKTUR q_w BESTÄTIGT: unbegrenzter Median "erzielt/vorhergesagt" (Ln:RealizedMedian) ist richtig – 1 − Marge
+  wäre durch MARGIN_MIN gedeckelt; Rangfolge nimmt min(Trefferquote, q, 1), nie > 1, Gold/Kaufgrenze unverändert ✓. ANGENOMMEN.
+  575: md5 d726527f… = Bericht; SN gleich ✓; addon_check OK ✓; s520 selbst 575 PASS 13/13, Gegenprobe 574 FAIL 5 ✓. Klammer wegen Breite in den Tooltip –
+  gemessen statt geraten ✓. ANGENOMMEN. FRAGE RK6: NEIN – der Startwert bleibt reine Anzeige, er sperrt/kürzt keinen Kauf (Gold-Sicherheit).
+>>> ANTWORT PLAN GEHIRN STUFE B (Bericht 1112) – Supervisor 11:40: Plan ANGENOMMEN (Modus je Coroutine, Vererbung, harte Sperre "eigen" als Hülle um
+  A.Sniper/A.Watcher/A.Buy/A.Seller/A.Today-Ausführung, Modus in allen Wert-Caches). FRAGE Höchstpreis: (A) min(Gehirn, eigen) – das Gehirn macht einen Kauf
+  nur vorsichtiger, nie teurer. Pflicht-Test mit echten Daten wie beschrieben (Sniper/Wächter/Buy Zahl für Zahl gleich wie 575, Gegenprobe ohne Sperre)
+  plus: Höchstpreis-Zeile Heute tun = min(…) in beiden Richtungen (Gehirn höher -> eigen, Gehirn tiefer -> Gehirn).
+
 >>> ABNAHME 0.65.573 (GEHIRN-AN1 Stufe A) – Supervisor 05.12. 10:40: md5 63c22316… = Bericht; SN gleich ✓; addon_check OK ✓; s519 selbst 573 PASS 17/17,
   Gegenprobe 572 FAIL 5 ✓. Sehr gut belegt, dass ein Wert in GetMarketValue über RealPrice/LohntBis/WorthUpTo den Sniper erreicht hätte – richtige Grenze ✓.
   ANGENOMMEN. Cloud ist EIN seit 10:3x (Param.lua an = true, modus "nutzer") – Stufe A wirkt damit nach dem nächsten Uploader-Abruf + WoW-Neustart.
