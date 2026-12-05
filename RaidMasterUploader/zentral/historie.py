@@ -7,8 +7,9 @@ Quelle (belegt an ahledger.com/developers, Befund AHL-HIST1-PFAD Supervisor 05.1
   (Doku), aus dem Geheimnis AHLEDGER_KEY des Job-Repos – legt der NUTZER an; erscheint nie im Protokoll, im Index oder im Repo. Nur unser Markt.
   403 (range nicht erlaubt) -> Lauf beenden, nichts gemerkt.
 Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückweise den Rest"):
-  * Solange von den Top ERSTLAUF (300) nach Tagesumsatz welche offen sind: ein Lauf holt GENAU diese, Pause ERST_PAUSE (3 s).
-  * Danach je Lauf höchstens REST_JE_LAUF (200) Items, Pause REST_PAUSE (6 s, ≤ 10/Min.), 1 Lauf je Stunde (Auslöser: historie.yml).
+  * Jeder Lauf holt zuerst die offenen Top ERSTLAUF (300) nach Tagesumsatz (Pause ERST_PAUSE, 3 s) und danach IM SELBEN Lauf höchstens
+    REST_JE_LAUF (200) weitere Items (Pause REST_PAUSE, 6 s, ≤ 10/Min.); 1 Lauf je Stunde (Auslöser: historie.yml). (Befund AHL-HIST1-TOP 05.12. 21:58:
+    vorher endete ein Lauf nach den Top-Items – neu in die Top gerutschte Items erzeugten Mini-Läufe.)
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
 Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
   * Reihenfolge: Tagesumsatz absteigend (median × absatzTag der aktuellen Tabelle, Zweig "ahledger"); "offen" = für die JETZIGE range noch nicht
@@ -151,11 +152,12 @@ class Historie:
             index["fertig"][r] = index["fertig"].get(r) or int(t0)
             self.log(f"Historie: alle {len(alle)} Items mit range {r} geholt – 0 Abrufe.")
             return "fertig"
+        # Befund AHL-HIST1-TOP (Supervisor 05.12. 21:58): zuerst die offenen Top ERSTLAUF (Pause ERST_PAUSE), danach IM SELBEN Lauf der Rest
+        # (Pause REST_PAUSE) bis REST_JE_LAUF Rest-Items / Zeitgrenze – sonst erzeugen neu in die Top gerutschte Items Mini-Läufe.
         top_offen = [i for i in alle[:ERSTLAUF] if ist_offen(i)]
-        if top_offen:
-            wahl, pause, art = top_offen, ERST_PAUSE, f"Top {ERSTLAUF}"
-        else:
-            wahl, pause, art = offen[:REST_JE_LAUF], REST_PAUSE, "Rest"
+        rest_offen = [i for i in alle[ERSTLAUF:] if ist_offen(i)]
+        wahl = [(i, ERST_PAUSE) for i in top_offen] + [(i, REST_PAUSE) for i in rest_offen[:REST_JE_LAUF]]
+        art = f"Top {ERSTLAUF}: {len(top_offen)} offen, Rest bis {REST_JE_LAUF}"
         bloecke: dict[str, dict] = {}
         abrufe = ok = 0
         erfolg = False
@@ -168,7 +170,7 @@ class Historie:
             self.log(f"Historie: Item {iid}: {text}.")
             return fehler_folge >= 3
 
-        for iid in wahl:
+        for iid, pause in wahl:
             if self.clock() - t0 + (pause if abrufe else 0) >= MAX_DAUER:      # kein Abruf beginnt an oder nach der Zeitgrenze
                 grund = "Zeitgrenze"
                 break
@@ -241,7 +243,7 @@ class Historie:
             self._sichern(head, files, index, bloecke)
         mit = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 200)
         ohne = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 404)
-        self.log(f"Historie ({art}, range {r}, Pause {pause:.0f} s): {abrufe} Abrufe ({ok} mit Geschichte), Ende: "
+        self.log(f"Historie ({art}, range {r}, Pausen {ERST_PAUSE:.0f}/{REST_PAUSE:.0f} s): {abrufe} Abrufe ({ok} mit Geschichte), Ende: "
                  f"{grund if rest else 'alle geholt'}; gesamt {mit} mit Geschichte, {ohne} ohne, noch offen {rest}; Dauer {self.clock() - t0:.0f} s.")
         return "fertig" if rest == 0 else ("gebremst" if index.get("nicht_vor", 0) > t0 else "weiter")
 

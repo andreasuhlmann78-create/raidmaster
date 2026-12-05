@@ -110,11 +110,12 @@ class Ablauf(unittest.TestCase):
         self.assertEqual(historie.Historie(self.api, self.net, "x", schluessel_wert="  ").range, "7d")   # leeres Geheimnis = ohne
 
     def test_mit_schluessel_werden_7d_items_mit_30d_nachgeholt(self):
-        self.lauf()                                                                    # ohne Schlüssel: Top 300 mit 7d
+        self.lauf()                                                                    # ohne Schlüssel: Top 300 + Rest mit 7d
+        n7 = len(self.net.calls)
         self.stunde()
-        self.assertEqual(self.lauf(key=KEY), "weiter")                                # mit Schlüssel: dieselben Top 300 noch einmal mit 30d
-        ids7 = [c[0] for c in self.net.calls[:300]]
-        ids30 = [c[0] for c in self.net.calls[300:]]
+        self.assertEqual(self.lauf(key=KEY), "weiter")                                # mit Schlüssel: dieselben Items noch einmal mit 30d
+        ids7 = [c[0] for c in self.net.calls[:n7]]
+        ids30 = [c[0] for c in self.net.calls[n7:]]
         self.assertEqual(ids30, ids7)
         index, bloecke = self.zweig()
         i = str(ids7[0])
@@ -134,7 +135,9 @@ class Ablauf(unittest.TestCase):
         for _ in range(24):
             erg.append(self.lauf())
             self.stunde()
-        self.assertEqual(erg[:6], ["weiter", "weiter", "weiter", "weiter", "fertig", "fertig"])   # 300, 200, 200, 200, 100
+        # Lauf 1: 300 Top (300 × 0,2 + 299 × 3 = 957 s), danach Rest: der j-te beginnt, wenn 957 + 6,2 (j − 1) + 6 < 1320 -> j − 1 < 57,6 -> 58
+        # -> 358; dann je 200 (200 × 6,2 − 6 = 1234 s < 1320): 358 + 600 = 958, Rest 42
+        self.assertEqual(erg[:6], ["weiter", "weiter", "weiter", "weiter", "fertig", "fertig"])
         ids = [c[0] for c in self.net.calls]
         self.assertEqual(ids, self.order)                                              # jedes Item genau 1×, Umsatz absteigend
         zeiten = [c[1] for c in self.net.calls]
@@ -142,7 +145,7 @@ class Ablauf(unittest.TestCase):
             if zeiten[k] - zeiten[k - 1] < 600:                                        # innerhalb eines Laufs (Pause ≤ 6 s)
                 self.assertGreaterEqual(zeiten[k] - zeiten[k - 1], historie.ERST_PAUSE if k < 300 else historie.REST_PAUSE)
         lauf_von = [0] + [k for k in range(1, len(zeiten)) if zeiten[k] - zeiten[k - 1] >= 600]
-        self.assertEqual([b - a for a, b in zip(lauf_von, lauf_von[1:] + [len(zeiten)])], [300, 200, 200, 200, 100])
+        self.assertEqual([b - a for a, b in zip(lauf_von, lauf_von[1:] + [len(zeiten)])], [358, 200, 200, 200, 42])
         index, bloecke = self.zweig()
         self.assertEqual(len(index["items"]), self.n)
         self.assertTrue(index["fertig"]["7d"])
@@ -151,8 +154,8 @@ class Ablauf(unittest.TestCase):
         self.assertEqual(alle[7]["7d"]["latest"]["minBuyout"], 97)                     # wie geliefert gespeichert
         self.assertIn("Historie: Aufbau der Antwort (nur Schlüssel): item, item.id, item.quality, latest, latest.median, latest.minBuyout, "
                       "market, range, series, series.[]min, series.[]quantity, series.[]t.", self.logs)
-        self.assertIn("Historie (Top 300, range 7d, Pause 3 s): 300 Abrufe", "\n".join(self.logs))
-        self.assertIn("Historie (Rest, range 7d, Pause 6 s): 200 Abrufe", "\n".join(self.logs))
+        self.assertIn("Historie (Top 300: 300 offen, Rest bis 200, range 7d, Pausen 3/6 s): 358 Abrufe", "\n".join(self.logs))
+        self.assertIn("Historie (Top 300: 0 offen, Rest bis 200, range 7d, Pausen 3/6 s): 200 Abrufe", "\n".join(self.logs))
         self.assertEqual(len(self.net.calls), self.n)                                  # nach "fertig" kein Abruf mehr
 
     def test_zeitgrenze(self):
@@ -163,12 +166,13 @@ class Ablauf(unittest.TestCase):
         self.assertIn("Ende: Zeitgrenze", self.logs[-1])
         self.stunde()
         self.lauf()
-        self.assertEqual(len(self.net.calls), 300)                                     # Rest der Top 300 (135)
+        # Rest der Top 300 (135 × 5 + 134 × 3 = 1077 s), danach Rest mit 6 s: j-ter beginnt bei 1077 + 11 (j − 1) + 6 < 1320 -> j ≤ 22
+        self.assertEqual(len(self.net.calls), 300 + 22)
         self.stunde()
         self.lauf()
         # Rest mit 6 s: 5 j + 6 (j − 1); der nächste begänne bei 11 j -> 11 j ≥ 1320 -> j = 120
-        self.assertEqual(len(self.net.calls) - 300, 120)
-        start = self.net.calls[300][1]
+        self.assertEqual(len(self.net.calls) - 322, 120)
+        start = self.net.calls[322][1]
         self.assertLess(self.net.calls[-1][1] - start, historie.MAX_DAUER)
 
     def test_fortsetzen_nach_abbruch(self):
@@ -188,29 +192,53 @@ class Ablauf(unittest.TestCase):
         self.lauf()
         ids = [c[0] for c in self.net.calls]
         self.assertEqual(ids[150:200], ids[100:150])                                   # nur die 50 ungesicherten noch einmal
-        self.assertEqual(ids[150:], self.order[100:300])                               # Top 300 fertig
+        # Lauf 2: 200 offene Top (200 × 0,2 + 199 × 3 = 637 s), danach Rest: 637 + 6,2 (j − 1) + 6 < 1320 -> j ≤ 110
+        self.assertEqual(ids[150:], self.order[100:300 + 110])                         # Top fertig, dann Rest im selben Lauf
         index, bloecke = self.zweig()
-        self.assertEqual(len(index["items"]), 300)
-        self.assertEqual(sum(len(b) for b in bloecke.values()), 300)                   # Blöcke zusammengeführt, nichts verloren
+        self.assertEqual(len(index["items"]), 410)
+        self.assertEqual(sum(len(b) for b in bloecke.values()), 410)                   # Blöcke zusammengeführt, nichts verloren
+
+    def test_wenige_offene_top_dann_rest_im_selben_lauf(self):
+        """Befund AHL-HIST1-TOP: 4 offene Top-Items -> der Lauf holt die 4 UND danach den Rest (vorher: Lauf endete nach 4)."""
+        self.lauf()
+        n1 = len(self.net.calls)
+        index, _ = self.zweig()
+        weg = [str(i) for i in self.order[10:14]]                                      # 4 Top-Items wieder offen (wie neu in die Top gerutscht)
+        for i in weg:
+            del index["items"][i]
+        c = self.gh.commits[self.gh.refs[historie.ZWEIG]]
+        e = dict(self.gh.trees[c["tree"]])
+        e[historie.INDEX] = self.api.blob(json.dumps(index).encode())
+        self.gh.refs[historie.ZWEIG] = self.api.commit("4 offen", self.api.make_tree(e))
+        self.stunde()
+        self.lauf()
+        neu = [c[0] for c in self.net.calls[n1:]]
+        self.assertEqual(neu[:4], [int(i) for i in weg])                               # zuerst die 4 Top (3 s) …
+        self.assertEqual(neu[4:], self.order[n1:n1 + 200])                             # … dann 200 vom Rest im selben Lauf (6 s)
+        zeiten = [c[1] for c in self.net.calls[n1:]]
+        self.assertGreaterEqual(min(b - a for a, b in zip(zeiten[:4], zeiten[1:4])), historie.ERST_PAUSE)
+        self.assertGreaterEqual(min(b - a for a, b in zip(zeiten[4:], zeiten[5:])), historie.REST_PAUSE)
+        self.assertIn("Historie (Top 300: 4 offen, Rest bis 200", self.logs[-1])
 
     # -- Fehlerfälle ------------------------------------------------------------------------------------------------------------
     def test_429_bremst_und_wartet(self):
         self.lauf()
+        n = len(self.net.calls)
         self.stunde()
-        nxt = self.order[300]
+        nxt = self.order[n]
         self.net.sonder[nxt] = (429, {"Retry-After": "7200"}, b"")
         self.assertEqual(self.lauf(), "gebremst")
-        self.assertEqual(len(self.net.calls), 301)                                     # sofort Schluss, kein zweiter Versuch
+        self.assertEqual(len(self.net.calls), n + 1)                                   # sofort Schluss, kein zweiter Versuch
         index, _ = self.zweig()
         self.assertEqual(index["nicht_vor"], int(self.net.calls[-1][1]) + 7200)
         self.assertNotIn(str(nxt), index["items"])
         del self.net.sonder[nxt]
         self.stunde()
         self.assertEqual(self.lauf(), "gebremst")                                      # vor Ablauf: 0 Abrufe
-        self.assertEqual(len(self.net.calls), 301)
+        self.assertEqual(len(self.net.calls), n + 1)
         self.stunde()
         self.lauf()
-        self.assertEqual(self.net.calls[301][0], nxt)                                  # danach genau dort weiter
+        self.assertEqual(self.net.calls[n + 1][0], nxt)                                # danach genau dort weiter
 
     def test_404_erst_nach_einem_erfolg_gemerkt(self):
         self.net.sonder["alle"] = (404, {}, b"")
