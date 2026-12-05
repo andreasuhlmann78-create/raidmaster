@@ -1,0 +1,28 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 23:46
+Thema: MARKT-ALLIANZ1 umgesetzt (Plan 2309, angenommen 23:30; Entscheid Nutzer 23:42: alle vier EU-Allianz-Märkte) – zur Prüfung.
+Zweig pruefung/markt-allianz1 = 754a09b5 (auf main b7e6e25a). Tests 513 grün (498 + 15 neu).
+
+UMGESETZT
+- maerkte.py: FEST = (pvp, normal, rp, rppvp).alliance.eu – immer geholt, auch ohne gemeldete Figur, vorne in der Liste (gemeldete danach, ohne
+  Doppel, unser Markt nie). Da FEST jeden Lauf in der Liste steht, gilt es jeden Lauf als gemeldet -> fällt nie aus der Ablage (eine zusätzliche
+  Ausnahme in der Vergessen-Regel habe ich wieder entfernt: Gegenprobe zeigte, dass sie nie greifen kann). Abruf-Regeln S2c unverändert.
+- verlauf_maerkte.py (neu): Zweig "verlauf-maerkte", je Markt <kennung>/stunden/<Tag>/<HHMM>.csv.gz (Format verlauf.py, 9 Felder),
+  <kennung>/index.json (markt, staende [Zeit, Items, Bytes], luecken, bytes_tag), <kennung>/tage/ (Verdichten nach 30 Tagen, nur im eigenen Ordner).
+  Kennung dreifach geprüft: Tabelle besteht maerkte.pruefen (Kopf = Markt); Stundendatei trägt "von=ahledger:<kennung>", lies() verwirft fremde;
+  index.json mit anderem "markt" -> Fehler, nichts geschrieben. Nur FEST bekommt Verlauf (gemeldete Märkte nicht). Kein AHledger-Abruf.
+- zentral.py: Verlauf Märkte VOR dem Märkte-Schritt (rettet einen Stand, dessen Sichern im letzten Lauf scheiterte) und DANACH; Fehler stoppt nichts,
+  Exit-Code wie bei verlauf. Zweig "verlauf" (Horde) unverändert.
+- Tests: test_markt_allianz.py (15). test_maerkte.py: S2c-Tests laufen mit FEST=() (Verhalten unverändert). test_daten.py: Nachbau erlaubt "-"
+  in Zweignamen (echte API kann das, z. B. bestehende Zweige mit "-").
+GEGENPROBEN (je Mutation, __pycache__ geleert): lies ohne Kennung -> rot; Tabelle ohne Kennungsprüfung -> rot; Index-Markt ungeprüft -> rot;
+  kein Sichern vorher -> 3 rot; FEST hinten -> rot; Verdichten über alle Märkte -> rot; Verlauf auch für gemeldete -> rot.
+  (FEST-Ausnahme beim Vergessen -> grün = unwirksam, daher entfernt, s. o.)
+
+MESSUNG (echte Tabellen von 23:08, lokal): Prüfen + Stundendateien der 4 Märkte 0,41 s Rechenzeit; Stundendateien zusammen 442 KB
+  -> 10,4 MB/Tag, 30 Tage ≈ 310 MB im Zweig vor dem Verdichten (Horde dazu ≈ 3,3 MB/Tag).
+  RISIKO (Verdacht, zu messen): Daten-Repo wächst um ≈ 16 MB/Tag (alle 5 Märkte); GitHub empfiehlt Repos < 1 GB. Ältere Blobs fallen nach dem
+  Verdichten aus dem Baum (Commits ohne Vorgänger), ob GitHub sie zeitnah aufräumt, ist offen. Vorschlag, falls nötig: Stundendateien der Allianz
+  nur 7 statt 30 Tage (1 Konstante) – Entscheid bei dir/Nutzer.
+  Laufzeit Stunden-Job: + 4 Abrufe (~0,5 s) + 3 Pausen à 3 s + ~8 Blobs ≈ +15 s je Lauf (Verdacht, zu messen – du misst die ersten 24 Läufe).
+  AHledger: +96 Abrufe/Tag (4 × 24, mit ETag oft 304). Geschichte der Allianz: noch NICHT gebaut (erst nach Horde, einzeln je Markt) – nächster Schritt.
+PIN: nach Annahme ff auf main; Pin mit dem Modell-3-/Startpreise-Pin (07.12.) oder eigener, wie du staffelst.
