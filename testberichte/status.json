@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-05T04:14:35Z",
+ "ausgewertet": "2026-12-05T05:07:50Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -153,22 +153,7 @@
     }
    },
    "fehler_tests": [],
-   "fehler_spiel": [
-    {
-     "addon": "LevelPilot",
-     "art": "spiel",
-     "wo": "Testroutine",
-     "msg": "Ausloggen während der Testroutine",
-     "anzahl": 1,
-     "versionen": [
-      "3.13.31"
-     ],
-     "clients": [
-      "forever 1.60.1 (Interface 16001)"
-     ],
-     "stack": "[C]: in function 'pcall'\n[Interface/AddOns/LevelPilot/Core.lua]:484: in function 'Report'\n[Interface/AddOns/LevelPilot/Core.lua]:607: in function <Interface/AddOns/LevelPilot/Core.lua:602>\n[tail call]: ?\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:12838: in function 'Abort'\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:13166: in function <Interface/AddOns/LevelPilot/TestRoutine.lua:13160>\n..."
-    }
-   ]
+   "fehler_spiel": []
   },
   "ProfessionSentinel": {
    "berichte": 24,
@@ -348,20 +333,6 @@
    "stack": "[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:382: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:381>\n[tail call]: ?\n[tail call]: ?\n[tail call]: ?\n[C]: ?\n[Interface/AddOns/GuildSentinel/Cooldowns.lua]:66: in function 'Mine'\n..."
   },
   {
-   "addon": "LevelPilot",
-   "art": "spiel",
-   "wo": "Testroutine",
-   "msg": "Ausloggen während der Testroutine",
-   "anzahl": 1,
-   "versionen": [
-    "3.13.31"
-   ],
-   "clients": [
-    "forever 1.60.1 (Interface 16001)"
-   ],
-   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/LevelPilot/Core.lua]:484: in function 'Report'\n[Interface/AddOns/LevelPilot/Core.lua]:607: in function <Interface/AddOns/LevelPilot/Core.lua:602>\n[tail call]: ?\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:12838: in function 'Abort'\n[Interface/AddOns/LevelPilot/TestRoutine.lua]:13166: in function <Interface/AddOns/LevelPilot/TestRoutine.lua:13160>\n..."
-  },
-  {
    "addon": "ProfessionSentinel",
    "art": "test",
    "version": "0.9.85",
@@ -403,11 +374,11 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 363,
-    "neueste": "testberichte/diagnose/AHSentinel/0.65.548-08f1ec7c4ced.txt"
+    "anzahl": 364,
+    "neueste": "testberichte/diagnose/AHSentinel/0.65.568-4277ab6d61fa.txt"
    },
    "BuffSentinel": {
-    "anzahl": 347,
+    "anzahl": 348,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt"
    },
    "GSMesstest": {
@@ -415,23 +386,23 @@
     "neueste": "testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt"
    },
    "GSSniperLog": {
-    "anzahl": 110,
+    "anzahl": 111,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 461,
+    "anzahl": 462,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 350,
+    "anzahl": 351,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.36-ef849e7cdd5b.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 431,
+    "anzahl": 432,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 403,
+    "anzahl": 404,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
