@@ -7,6 +7,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 05.12.2026
+- 06:25 Markt-Reiter: Ansichten "Lücken" und "Überfüllt" streichen; Logik als Hinweise bei eigenen Items (Mein Lager, Heute tun, Verkaufen) (Auftrag AHS-MV-LUECKEN-UEBERFUELLT).
+
 ## 04.12.2026
 - 20:25 KEINE Anfrage an den Blizzard-Entwicklersupport (Fragen F1–F4 aus W4-MESSEN). W4 bleibt bei Schritt 1 (messen); ob mitgeliefert wird, entscheidet der Nutzer nach den Messwerten mit den offenen Fragen als bekanntem Risiko.
 - 20:12 GEHIRN-PLUS sofort umsetzen: RaidMaster Cloud-Teil als nächster Punkt, AHS Anwendung + GEHIRN-30T auf Platz 2 nach dem Messbefehl.

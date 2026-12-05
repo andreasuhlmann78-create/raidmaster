@@ -1,3 +1,12 @@
+>>> AUFTRAG AHS-MV-LUECKEN-UEBERFUELLT (MITTEL, Entscheid des Nutzers 05.12. 06:25 "ja"): Ansichten "Lücken" (gaps) und "Überfüllt" (crowded) im
+  Markt-Reiter STREICHEN (auch aus Experten-Leiste, Locales, Tests anpassen) und ihre Logik dorthin verschieben, wo sie eine Handlung auslöst:
+  - Lücken-Regel (Menge < ½ Ø7-Tage-Menge, Trend 7 Tage > 0, Absatz ≥ 1/Tag) NUR für eigene Items (Taschen/Bank/Post, herstellbar): Hinweis "wenig Angebot,
+    Preis steigt – jetzt einstellen" in Mein Lager und als Zusatz-Grund in Heute tun. Keine Goldzahl "Absatz × Preis" mehr (war Marktumsatz, nicht Gewinn).
+  - Überfüllt-Regel (Warteschlange > 2 Tage Absatz, SellOutlook) NUR für eigene Items: Hinweis "überfüllt – lieber warten (Einzahlung)" im Verkaufen-Fenster
+    und in Mein Lager; nicht doppelt zu bestehenden Einzahlungs-Warnungen (eine Meldung).
+  - Absatz gemessen vor geschätzt, "geschätzt" kennzeichnen (AHledger-Absatz 4,6–13× zu hoch, F2).
+  Bestehende Daten/Messungen bleiben (Testbericht-Zeilen dürfen weiterlaufen). Tests mit Gegenprobe. Reihenfolge DAUERLAUF: nach TOC-RETAIL1/KENNUNG-FOREVER1/ERA-REALM1.
+
 >>> FELDBELEG TESTROUTINE 2 (Nutzer 05.12. 06:16, AH OFFEN laut Nutzer): Bericht ist wieder nur Schritt "auto" (OK 1084 · FEHLER 4, gleiche 4 Fehler;
   T750 jetzt 112 Befunde: abgeschnitten 5, überlappt 107). Server-/spielauto-Teile stehen im Bericht weiter als "HALB: Auktionshaus öffnen", T1016
   meldet "Auktionshaus: nicht offen bzw. ohne Abdeckung", obwohl T750 "AH offen" schreibt -> BEFUND TR-AH-OFFEN1 (MITTEL): widersprüchliche Erkennung
