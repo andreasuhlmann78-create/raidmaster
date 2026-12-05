@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 06:38 Farm-Sitzung mit eigenem Fenster bauen (Start/Stopp auto, Live, Stempel je Item, Bar/Prognose/Echt, Kosten, Verkaufsplan, Gebietsvergleich) -> AHS-FARM-SITZUNG.
 - 06:34 Alter Bestand ohne Herkunft: als "unbekannt" abbuchen, nicht mehr in Gewinn/Rendite anzeigen, nur im Hintergrund (Gold-Abstimmung, Details).
 - 06:31 AHS soll alles tracken (Beute, Farmen, Sammeln, Quests, Reparatur usw.), damit "Herkunft unbekannt" verschwindet -> Auftrag AHS-ALLES-TRACKEN.
 - 06:25 Markt-Reiter: Ansichten "Lücken" und "Überfüllt" streichen; Logik als Hinweise bei eigenen Items (Mein Lager, Heute tun, Verkaufen) (Auftrag AHS-MV-LUECKEN-UEBERFUELLT).

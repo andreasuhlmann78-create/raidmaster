@@ -1,3 +1,26 @@
+>>> AUFTRAG AHS-FARM-SITZUNG (Nutzer 05.12. 06:36 Idee, 06:38 "so bauen") – baut auf AHS-ALLES-TRACKEN (1)+(2) auf, danach:
+  Eigenes Fenster "Farmen" (Knopf/Reiter + /ahs farm). Eine Farm-Sitzung misst, was reinkommt, und bucht es nach dem Verkauf bis zum Ende ab.
+  (1) START/STOPP: Knopf oder automatisch – Start beim ersten Kill/Plündern ausserhalb einer Stadt (IsResting false), Ende bei Ruhestein, Stadt (Rasten),
+      AH-Fenster oder Logout; nur aktive Zeit (Lücke > 5 min ohne Kampf/Beute/Bewegung = AFK, zählt nicht). Automatik abschaltbar.
+  (2) LIVE (klein, verschiebbar, ausblendbar): Gold bisher, Gold/Std, wertvollste Beute (Top 3), freie Taschenplätze. Aktualisieren nur bei Ereignis,
+      höchstens 1×/s (leistung.md), nie je Frame.
+  (3) STEMPEL: jedes in der Sitzung erhaltene Item-Los trägt die Sitzungs-ID (im Lager/Einstand, nicht in SN-Dateien). Ein späterer AH-, Händler- oder
+      Entzauber-Erlös wird der Sitzung gutgeschrieben (FIFO je Item; gemischte Lose sauber anteilig).
+  (4) DREI ZAHLEN je Sitzung: BAR (Mob-Gold + Händlerverkauf, sicher) · PROGNOSE (AH-Ware × realistischer Erlös = Preis × min(q_w, Trefferquote) wie R7,
+      minus 5 % Gebühr und erwartete Einstellgebühr-Verluste) · ECHT (tatsächlich verkauft). Anzeige "x % verkauft – echt a/Std, Prognose b/Std".
+      Abgeschlossen, wenn alles weg ist; nach 14 Tagen Rest als "unverkauft" zum Marktwert (gekennzeichnet, nicht als Gewinn).
+  (5) KOSTEN der Sitzung abziehen: Reparatur während/direkt nach der Sitzung, verbrauchtes Essen/Wasser/Munition/Tränke/Reagenzien zum Einstand -> NETTO/Std.
+  (6) VERKAUFSPLAN nach der Sitzung: je Item AH / Händler / Entzaubern mit erwartetem Netto (Absatz, Warteschlange, Händlerpreis, Entzauber-Ausbeute);
+      Knopf öffnet die passende Stelle (Verkaufen bzw. Entzaubern). Nur Hinweis, nie automatisch verkaufen.
+  (7) VERGLEICH: Liste der Gebiete (Zone, ggf. Unterzone) nach ECHT-Netto/Std mit Anzahl Sitzungen und Stunden; daneben Handel/Std aus der Buchhaltung.
+      Erst ab 2 abgeschlossenen Sitzungen bzw. 1 Std als "belegt", sonst "wenige Daten" (psychologie.md: keine Lockzahlen).
+  REGELN: alles muss mit der Gold-Abstimmung Kupfer genau aufgehen (Sitzungs-Erlöse sind eine Sicht, keine zweite Buchung); Speicher je Sitzung verdichtet
+  (Item-Summen, keine Ereignisliste), Obergrenze z. B. 200 Sitzungen, ältere zusammenfassen. Alle Flavors, 12 Locales, CHANGELOG EN/DE, alte Daten nie brechen.
+  SN-Dateien (Sniper/UI_Sniper/Watcher/UI_Watcher/Buy/Seller) NICHT ändern; falls nötig vorher Freigabe anfragen.
+  TESTS mit Gegenprobe: Start/Stopp automatisch + AFK-Abzug; Beute in Sitzung -> später AH-Verkauf erscheint in ECHT; Gruppenbeute anderer zählt nicht;
+  Kosten-Abzug; Prognose = Formel nachgerechnet; 14-Tage-Abschluss; Abstimmung Kupfer genau; Leistung (längster eigener Frame) gemessen.
+  Teilschritte: A = (1)(3)(4)(5) + Fenster; B = (2) Live; C = (6)(7). Jeder Teil mit Bericht "umgesetzt, zur Prüfung".
+
 >>> ZUSATZ ALLES-TRACKEN/BH-HERKUNFT1 (Nutzer 05.12. 06:34: "er soll das abbuchen als unbekannt und nicht mehr anzeigen...die läuft dann nur im hintergrund"):
   Verkäufe von Ware ohne erfasste Herkunft aus der Zeit VOR dem Tracking = "alter Bestand": einmal als solche abbuchen und NICHT mehr in Gewinn, Rendite,
   Gold/Std, Tabelle "Geschäftsart" und Kopfzeile anzeigen (heute 32g70s23 aus "Rohstoffe"). Läuft nur im Hintergrund weiter: in der Gold-Abstimmung
