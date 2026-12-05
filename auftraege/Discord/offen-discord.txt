@@ -8,6 +8,15 @@ ABNAHME BOT-RUNNER1 NACHRECHNUNG (Supervisor 06.12. 00:20): angenommen. Server j
   B2: zuerst messen (du -sh), dann Vorschlag. B3 (apt upgrade), Frische-Alarm mit Lese-Schlüssel, Sicherung (verschlüsselt?): Entscheide beim Nutzer, gefragt.
   Sicherung Vorschlag angenommen: raidmaster 3 Stände, private Repos 7.
 
+ENTSCHEIDE NUTZER 06.12. 00:20 (BOT-RUNNER1):
+  (1) B3: Ubuntu-Updates JETZT nachts einspielen (sudo apt update && sudo apt upgrade), danach Bot-Dienst prüfen (läuft, Version, Discord online) und
+      Neustart des Servers nur, wenn das System es verlangt (/var/run/reboot-required) – Bot danach wieder prüfen. Bericht mit Vorher/Nachher.
+  (2) Frische-Alarm: JA. Der Nutzer legt in GitHub einen fein begrenzten Lese-Schlüssel nur für goldsentinel-ahledger (Actions/Metadaten lesen) an und trägt ihn
+      selbst auf dem Server ein (nie Repo/Chat). Bot meldet in #bot-befehle, wenn der letzte erfolgreiche Stunden-Lauf > 2 Std. alt ist (höchstens 1 Meldung
+      je Ausfall, Entwarnung bei Erholung). Anleitung für den Nutzer im Bericht.
+  (3) Sicherung: JA, VERSCHLÜSSELT (z. B. age oder gpg mit Schlüssel nur beim Nutzer; Server hält nur den öffentlichen Teil). raidmaster 3 Stände, private
+      Repos 7, täglich; Prüfung je Lauf (bundle verify vor dem Verschlüsseln), Platz-Grenze. Plan/Skript zur Prüfung.
+
 >>> AUFTRAG BOT-RUNNER1 (Idee Nutzer 05.12. 23:26: "wir könnten doch den Botserver dafür nutzen?") – NUR PLAN, kein Umbau vor Annahme <<<
   Ziel: die GitHub-Abläufe des PRIVATEN Job-Repos goldsentinel-ahledger (Stunden-Job, Preisgeschichte, Training, später Allianz) auf dem Bot-Server als
   selbst betriebener Runner laufen lassen -> keine GitHub-Minuten mehr (selbst betriebene Runner sind gratis). Nur für dieses private Repo, nie für ein

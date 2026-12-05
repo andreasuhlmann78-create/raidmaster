@@ -7,6 +7,10 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 06.12.2026
+- 00:20: Bot-Server: Ubuntu-Updates jetzt nachts; Frische-Alarm des Bots mit eigenem Lese-Schlüssel ja; tägliche verschlüsselte Sicherung der 3 Repos ja (raidmaster 3, private 7 Stände).
+- 00:02: Bot-Server vergrössert (2 vCPU, 4 GB, 60 GB) – Nutzer.
+
 ## 05.12.2026
 - 23:42: AHledger-Geschichte schneller holen -> AHL-HIST1-SCHNELL (Pause 6 s -> 2,5 s, 400 je Lauf, 429-Schutz bleibt).
 - 23:40: GitHub-Budget für Actions 20 $/Monat gesetzt (Nutzer) – Allianz-Geschichte darf schon im Dezember laufen.
