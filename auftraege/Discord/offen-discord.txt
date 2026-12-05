@@ -1,3 +1,14 @@
+>>> AUFTRAG BOT-RUNNER1 (Idee Nutzer 05.12. 23:26: "wir könnten doch den Botserver dafür nutzen?") – NUR PLAN, kein Umbau vor Annahme <<<
+  Ziel: die GitHub-Abläufe des PRIVATEN Job-Repos goldsentinel-ahledger (Stunden-Job, Preisgeschichte, Training, später Allianz) auf dem Bot-Server als
+  selbst betriebener Runner laufen lassen -> keine GitHub-Minuten mehr (selbst betriebene Runner sind gratis). Nur für dieses private Repo, nie für ein
+  öffentliches (Sicherheit).
+  Bitte im Plan belegen/messen: (a) Server-Daten (vCPU, RAM, Platte frei, Last des Bots heute); (b) erreicht der Server api.ahledger.com (1 Abruf
+  /v1/markets, kein Schlüssel) – AHledger sperrt manche Rechenzentren; (c) gleichzeitige Läufe: Stunden-Job darf nie hinter einem 22-Min.-Geschichtslauf
+  warten -> 2 Runner-Dienste oder Labels; (d) Einfluss auf den Bot (CPU/RAM bei Training ~85 MB, ~30 s); (e) Rückfall: fällt der Server aus, laufen die
+  Abläufe wieder bei GitHub (wie umschalten, wer merkt es); (f) Einrichtung: welche Schritte der NUTZER selbst macht (Runner-Anmeldeschlüssel kommt von
+  GitHub, nie ins Repo/den Chat), Dienst mit Neustart, Updates; (g) Sicherheit: eigener Benutzer ohne Rechte am Bot, nur dieses Repo.
+  Abstimmen mit RaidMaster (Abläufe gehören dort hin). Bericht in berichte/Discord/.
+
 >>> ABNAHME W4-MESSEN Teil 1 (Grösse + Takt, Bericht 0843) – Supervisor 05.12. 09:10: Alle Summen selbst nachgerechnet und aufgehend (Auktionen 371'590,
   Items 30'147, roh 35'355'671 B, dicht 373'022 B, gzip 190'962 B, 12,37 B/Item; Progression eu 9'054 / us 16'635 aus den Einzelzeilen) ✓. Takt stündlich
   zu fester Minute je Region/Version, zweimal belegt ✓; "≤ 6–8 Min." vorsichtig als Rasterauflösung gekennzeichnet ✓. Rohdaten nicht gespeichert ✓.

@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 05.12.2026
+- 23:26: Idee des Nutzers: Bot-Server als eigener GitHub-Runner für das Job-Repo (statt GitHub-Minuten) -> Plan BOT-RUNNER1 (Discord-Sitzung).
 - 23:07: Daten auch für Forever EU Allianz sammeln (Tabelle stündlich, Verlauf, danach Geschichte) – getrennt von Horde; Auftrag MARKT-ALLIANZ1.
 - 23:04: BuffSentinel-Messdaten kommen durch normales Spielen – kein eigener Spieltest nötig.
 - 22:21: Startdatei darf AHledger- und Gehirn-Werte enthalten (Nutzung geklärt, Einzelheiten privat beim Nutzer); Credits bleiben freiwillig drin. Abmachungen mit AHledger nie im öffentlichen Repo erwähnen (Nutzer 22:21).
