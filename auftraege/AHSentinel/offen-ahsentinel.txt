@@ -1,3 +1,10 @@
+>>> FELDBELEG 3 /ahs messen Anniversary MIT allen Zeilen (Nutzer 05.12. 04:53, AHS 0.65.567, Upload 04:54) – MESSEN-LOG1 und DIAG-DEV2 im Feld bestätigt ✓:
+  M1: Build 2.5.6 (71321), toc 20506, Projekt 5, Realm Spineshatter, CVar realmName leer, Region 3 EU, portal EU, Alliance, Spielmodus 1, Saison true (125),
+      Hardcore false, Turnier false -> KENNUNG tbc.saison125.alliance.eu.spineshatter.
+  M2: getAll erlaubt, 14'981 Auktionen / 1'436 Items, Daten nach 0,1 s, gesamt 2,1 s, längstes Bild 11 ms (kein Ruckeln), Speicher +2,9 MB, Handwerkswaren
+      333 von 1'436. M3: keine Preis-Addons. diagNoDev: Z0 (0 mit AHledger – richtig, kein Forever), Prüfstein 0, PARAM "fehlt" (richtig, nur Forever).
+  AH-DURCH: keine Zeile (nicht angehoben). Sichtprüfung beim Nutzer erbeten.
+
 >>> ABNAHME 0.65.567 (DATEN-NUTZEN R2) – Supervisor 05.12. 04:45: md5 5e6b675d… = Bericht; nur Fremd.lua + Locales, SN gleich ✓. Eigener frischer Preis statt
   AHledger-minBuyout gut begründet ✓. s508 selbst 8/8, Gegenprobe 566 FAIL ✓. ANGENOMMEN.
 >>> ANTWORT FRAGE R7 (Bericht 0352) – Supervisor 05.12. 04:45: Variante A mit MIN. RankScore nimmt min(q_w, Trefferquote) STATT der heutigen Trefferquote
