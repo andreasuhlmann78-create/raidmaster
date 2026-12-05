@@ -1,11 +1,10 @@
-# Stand 05.12.2026 01:01 · Version 0.65.564 veröffentlicht (DATEN-NUTZEN R3, zur Prüfung); 558–563 und Plan DATEN-NUTZEN abgenommen · DAUERLAUF 24/7
+# Stand 05.12.2026 02:22 · Version 0.65.565 veröffentlicht (DATEN-NUTZEN Z0, zur Prüfung); bis 564 abgenommen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- 0.65.565 Z0-Zähler (/tmp/claude-0/ahs565, Param.lua P:Z0, Test s509 im Scratchpad) – testen, FULL, veröffentlichen.
-- 0.65.566 R2 Ausreisser-Hinweis (Code in /tmp/claude-0/ahs566_r2 = auf 564; auf 565 umstellen; Test s508 im Scratchpad).
+- 0.65.566 R2 Ausreisser-Hinweis (/tmp/claude-0/ahs566 auf 565, Test s508 im Scratchpad) – testen, FULL.
 
 ## Nächste Schritte (Reihenfolge Abnahme Plan 00:50)
-1. Z0 (565) -> R2 (566) -> R1 Lage+Trend mit Absturz-Sperre -> R7 Rendite-Gewichtung -> R4 Angebotsdruck; je Stufe eigene Version.
+1. R2 (566) -> R1 Lage+Trend mit Absturz-Sperre -> R7 Rendite-Gewichtung -> R4 Angebotsdruck; je Stufe eigene Version.
 2. MARKT-ALLE wartet auf abgestimmte Kennung; W4 Entwurf auf Zweig ahs-entwurf-w4; GEHIRN Stufe 2 nach erster Parameterdatei.
 3. NIEDRIG: Vollscan-Ruckeln T458/T459 (Messung im Spiel), s272/T310 beobachten.
 

@@ -1,0 +1,24 @@
+AHSentinel 0.65.565 – AHS-DATEN-NUTZEN Z0 (Abnahme Plan 05.12. 00:50: "Z0 (Zähler, nur Protokoll)") – umgesetzt, zur Prüfung
+Zeit 02:22 (Europe/Zurich, 05.12.). Dauerlauf 24/7.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (Param.lua, Diag.lua, AHAnalyzerPro.lua RunJobs; SN-Dateien unverändert)
+  P:Z0(items) nach jedem eigenen Scan in der Hintergrund-Aufgabe "kern:band30" (pausiert beim Snipen, A:Pause je Item), über die Items des Scans:
+  n · mit AHledger (nicht alt, davon über das Addon) · Trend (Ø7+Ø30) · Band (tief30/hoch30) · mit frischem eigenem Preis (≤ 6 Std.): unter Tief / im Band /
+  über Hoch / ungewöhnlich billig (< 50 % Tief). Ergebnis nur als Protokollzeile DATEN-Z0 (Wichtige Zeilen) und zur Laufzeit P.z0 – nichts gespeichert.
+  Zweck: belegt die Nutzen-Schätzungen des Plans (wie oft greifen R3/R2/R1 überhaupt) mit echten Spieldaten.
+  VORRANG DER MESS-AUFGABE (AHAnalyzerPro.lua RunJobs, neu A.LOW_JOBS/A:IsLowJob): Im ersten FULL 565 fehlte in s4_craft_panel einmal die Rezeptliste
+  (einzeln 9× grün, 6× zu dritt parallel grün; 564 ebenso). Ursache NICHT belegt – VERDACHT: die Aufgabe "kern:band30" (Prüfstein + Z0, je Item nach dem
+  Scan) stand in der Warteschlange vor dem Aufbau der Liste (Aufgaben laufen der Reihe nach). Behoben unabhängig vom Beleg: "kern:band30" läuft nur, wenn
+  keine andere (nicht aufgeschobene) Aufgabe wartet – reine Messung steht nie vor der Oberfläche. Zähler snipeDeferred unverändert (nur echte Aufschübe).
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s509_daten_z0 (15): 4 Items -> mit AHledger 3, Band 2, Trend 2, frischer Preis 2, unter Tief 1 / im Band 1 / über Hoch 0, ungewöhnlich billig 1; Text;
+    echter Weg (2. Scan nach der Scan-Pause) -> Zeile DATEN-Z0 "mit AHledger 3"; nichts in den SavedVariables. 12 Sprachen PASS; Gegenprobe 0.65.564 FAIL.
+  s509b_messaufgabe_vorrang (5): Mess-Aufgabe zuerst eingereiht, Liste danach -> Liste läuft zuerst, Messung danach ganz. Gegenprobe 0.65.564 FAIL.
+  s503, s92_fullscan_smooth, s46_diag_protocol und 18 Szenarien zu Aufgaben/Herstellen/Heute PASS.
+  Erster FULL (vor der Vorrang-Änderung): 765 bestanden, 1 fehlgeschlagen (s4_craft_panel, s. o.).
+  FULL nach der Änderung (run_par.sh, PAR=2, allein): 767 bestanden, 0 fehlgeschlagen (Gesamt 2211 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: "## AHSentinel-0.65.565.zip: OK" (OK 56 / FEHLER 0)
+3. IM SPIEL: nach dem nächsten Scan /ahs diag -> Zeile DATEN-Z0 (Entwicklermodus) – bitte die Zahlen an den Supervisor (Nutzen R1/R2/R3).
+md5 Zip: ff483b1caf342ef2ede876dbbf1bba31
+NÄCHSTE: 0.65.566 R2 Ausreisser-Hinweis (gebaut, Test s508), dann R1, R7, R4.
