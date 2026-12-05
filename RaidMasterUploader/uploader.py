@@ -76,7 +76,7 @@ import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
 import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; Erlaubnis von AHledger, keine Frist ab 2.3.32)
 
-VERSION = "2.3.41"
+VERSION = "2.3.42"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400

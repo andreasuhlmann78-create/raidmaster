@@ -75,8 +75,9 @@ def default_for(cfg: dict) -> bool:
 # ---------------------------------------------------------------------------------------------------------------------------
 # Tabelle lesen
 # ---------------------------------------------------------------------------------------------------------------------------
-def parse_table(body: bytes, now: float) -> tuple[int, dict[int, tuple]]:
-    """(Datenzeit, {id: (median, minBuyout, menge, med7, med30, tief30, hoch30, absatz_x10)}). Wirft ValueError(Grund)."""
+def parse_table(body: bytes, now: float, kopf_markt: str = KOPF_MARKT) -> tuple[int, dict[int, tuple]]:
+    """(Datenzeit, {id: (median, minBuyout, menge, med7, med30, tief30, hoch30, absatz_x10)}). Wirft ValueError(Grund).
+    kopf_markt: Kennung mit "/" im Kopf (MARKT-ALLE S2d: weitere Märkte; Vorgabe = unser Markt wie bisher)."""
     if not body:
         raise ValueError("leere Antwort")
     if len(body) > MAX_BYTES:
@@ -93,7 +94,7 @@ def parse_table(body: bytes, now: float) -> tuple[int, dict[int, tuple]]:
     m = KOPF_RE.match(lines[0])
     if not m:
         raise ValueError("Kopfzeile ungültig")
-    if m.group(1) != KOPF_MARKT:
+    if m.group(1) != kopf_markt:
         raise ValueError(f"anderer Markt ({m.group(1)})")
     stand, anzahl = int(m.group(2)), int(m.group(3))
     if stand < 1_700_000_000 or stand > now + 86400:
@@ -406,18 +407,23 @@ def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None) -> str:
            "\t-- Kupfer; absatzTag = geschätzt verkaufte Stück je Tag; med7/med30 = Median 7/30 Tage; tief30/hoch30 = Tief/Hoch 30 Tage; nil = unbekannt",
            "\titems = {"]
     for iid in sorted(items or {}):
-        r = items[iid]
-        absatz = None if r[7] is None else r[7] / 10
-        # Feld 3 minBuyout, 2 median, 4 menge, 9/10 absatzTag, 5 med7, 6 med30, 7 tief30, 8 hoch30 (r = Felder 2..9)
-        out.append(f"\t\t[{iid}] = {{ {_num(r[1])}, {_num(r[0])}, {_num(r[2])}, {_num(absatz)}, "
-                   f"{_num(r[3])}, {_num(r[4])}, {_num(r[5])}, {_num(r[6])} }},")
+        out.append("\t\t" + _item_zeile(iid, items[iid]))
     out.append("\t},")
     out.append("}")
     return "\n".join(out) + "\n"
 
 
-def toc_text(param: bool = False) -> str:
-    """param = True: Param.lua (GEHIRN-PLUS) steht mit in der .toc – erst, wenn die Datei da ist (WoW liest die .toc nur beim Start)."""
+def _item_zeile(iid: int, r: tuple) -> str:
+    """Eine Item-Zeile in der Reihenfolge von FELDER (r = Positionen wie parse_table)."""
+    absatz = None if r[7] is None else r[7] / 10
+    # Feld 3 minBuyout, 2 median, 4 menge, 9/10 absatzTag, 5 med7, 6 med30, 7 tief30, 8 hoch30 (r = Felder 2..9)
+    return (f"[{iid}] = {{ {_num(r[1])}, {_num(r[0])}, {_num(r[2])}, {_num(absatz)}, "
+            f"{_num(r[3])}, {_num(r[4])}, {_num(r[5])}, {_num(r[6])} }},")
+
+
+def toc_text(param: bool = False, maerkte: bool = False) -> str:
+    """param = True: Param.lua (GEHIRN-PLUS) steht mit in der .toc – erst, wenn die Datei da ist (WoW liest die .toc nur beim Start).
+    maerkte = True: Maerkte.lua (MARKT-ALLE S2d) als LETZTE Datei – sie ergänzt die Tabelle aus Fremd.lua."""
     return ("## Interface: " + TOC_INTERFACE + "\n"
             "## Title: AHSentinel_Fremd\n"
             "## Notes: Market prices from AHledger (ahledger.com) for AHSentinel - written by the RaidMaster uploader\n"
@@ -425,7 +431,7 @@ def toc_text(param: bool = False) -> str:
             "## Version: 1\n"
             "## Author: GoldSentinel\n"
             "## X-Credits: " + NENNUNG + "\n"
-            + LUA + "\n" + (PARAM_LUA + "\n" if param else ""))
+            + LUA + "\n" + (PARAM_LUA + "\n" if param else "") + (MAERKTE_LUA + "\n" if maerkte else ""))
 
 
 def _write_atomic(path: str, data: bytes):
@@ -438,21 +444,26 @@ def _write_atomic(path: str, data: bytes):
             raise OSError(f"{os.path.basename(path)}: nach dem Schreiben nicht gleich")
 
 
-def write_addon(addons_dir: str, text: str) -> int:
-    """Schreibt <AddOns>/AHSentinel_Fremd/{.toc, Fremd.lua}. Gibt die Bytes von Fremd.lua zurück."""
-    folder = os.path.join(addons_dir, ADDON)
-    os.makedirs(folder, exist_ok=True)
+def _toc_sync(folder: str):
+    """Schreibt die .toc passend zu den vorhandenen Dateien (Fremd.lua, Param.lua, Maerkte.lua) – nur wenn sie sich ändert."""
     toc = os.path.join(folder, ADDON + ".toc")
-    want = toc_text(os.path.isfile(os.path.join(folder, PARAM_LUA))).encode("utf-8")
+    want = toc_text(os.path.isfile(os.path.join(folder, PARAM_LUA)), os.path.isfile(os.path.join(folder, MAERKTE_LUA))).encode("utf-8")
     try:
         with open(toc, "rb") as f:
             same = f.read() == want
     except OSError:
         same = False
-    data = text.encode("utf-8")
-    _write_atomic(os.path.join(folder, LUA), data)           # zuerst die Daten, dann (falls nötig) die .toc
     if not same:
         _write_atomic(toc, want)
+
+
+def write_addon(addons_dir: str, text: str) -> int:
+    """Schreibt <AddOns>/AHSentinel_Fremd/{.toc, Fremd.lua}. Gibt die Bytes von Fremd.lua zurück."""
+    folder = os.path.join(addons_dir, ADDON)
+    os.makedirs(folder, exist_ok=True)
+    data = text.encode("utf-8")
+    _write_atomic(os.path.join(folder, LUA), data)           # zuerst die Daten, dann (falls nötig) die .toc
+    _toc_sync(folder)
     return len(data)
 
 
@@ -504,16 +515,71 @@ def write_param(addons_dir: str, data: bytes) -> int:
     folder = os.path.join(addons_dir, ADDON)
     os.makedirs(folder, exist_ok=True)
     _write_atomic(os.path.join(folder, PARAM_LUA), data)
-    toc = os.path.join(folder, ADDON + ".toc")
-    want = toc_text(True).encode("utf-8")
-    try:
-        with open(toc, "rb") as f:
-            same = f.read() == want
-    except OSError:
-        same = False
-    if not same:
-        _write_atomic(toc, want)
+    _toc_sync(folder)
     return len(data)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------
+# MARKT-ALLE S2d (2.3.42): weitere Märkte der eigenen Figuren ins Spiel – <AddOns>/AHSentinel_Fremd/Maerkte.lua
+# Format 2 laut AHS (Bericht AHS 05.12. 18:09 Punkt 4), aber als ERGÄNZUNG: Fremd.lua bleibt format = 1 (AHS bis 0.65.579 liest nur format == 1 –
+# "format = 2" oben würde allen nicht aktualisierten Spielern die Preise nehmen). Maerkte.lua (in der .toc NACH Fremd.lua) setzt
+#   AHSentinelFremdDB.maerkte_format = 2 und AHSentinelFremdDB.maerkte = { [kennung] = { quelle, stand, geholt, veraltet, felder, items } }
+# Unser Markt wird dort NICHT kopiert, sondern auf die Items aus Fremd.lua verwiesen (kein doppelter Speicher, immer gleich wie Format 1).
+# Quelle: Zweig "maerkte" des privaten Daten-Repos (Zentral-Job S2c). Nur Kennungen, die eine eigene Figur nutzt (AHSentinelDB.markt). Kein AHledger-Abruf.
+# ---------------------------------------------------------------------------------------------------------------------------
+MAERKTE_LUA = "Maerkte.lua"
+MAERKTE_ZWEIG = "maerkte"
+MAERKTE_META = "maerkte.json"
+MAERKTE_PRUEF = 3600               # höchstens 1× je Stunde im Daten-Repo nachsehen
+MAERKTE_MAX = 8                    # wie der Zentral-Job
+VERALTET = 48 * 3600               # Plan S2 (2): 48 Std. nur für die Anzeige "veraltet" (AHS rechnet ab 24 Std. selbst als alt)
+FOREVER_KENNUNG = re.compile(r"^forever\.[a-z0-9]{1,20}\.[a-z0-9]{1,20}\.[a-z0-9]{1,20}$")
+
+
+def maerkte_lua_text(maerkte: dict, now: float) -> str:
+    """maerkte = {kennung: (stand, geholt, items)} -> Lua-Text (Kennungen sortiert)."""
+    out = ["-- Vom RaidMaster-Uploader geschrieben (MARKT-ALLE S2d). Nicht von Hand ändern – wird bis zu einmal je Stunde ersetzt.",
+           "-- " + NENNUNG + ". Nur die neueste Tabelle je Markt, nicht als eigener Scan verwenden.",
+           "AHSentinelFremdDB = AHSentinelFremdDB or {}",
+           "local db = AHSentinelFremdDB",
+           "db.maerkte_format = 2",
+           "db.maerkte = {"]
+    felder = "{ " + ", ".join(f'"{x}"' for x in FELDER) + " }"
+    for k in sorted(maerkte):
+        stand, geholt, items = maerkte[k]
+        out += [f'\t["{k}"] = {{', '\t\tquelle = "AHledger",', f"\t\tstand = {int(stand)},", f"\t\tgeholt = {int(geholt)},"]
+        if now - stand > VERALTET:
+            out.append("\t\tveraltet = true,")
+        out += [f"\t\tfelder = {felder},", "\t\titems = {"]
+        out += ["\t\t\t" + _item_zeile(iid, items[iid]) for iid in sorted(items)]
+        out += ["\t\t},", "\t},"]
+    out += ["}",
+            f'if db.format == 1 and db.markt == "{MARKT}" and type(db.items) == "table" then   -- unser Markt: Verweis auf Fremd.lua, keine Kopie',
+            f'\tdb.maerkte["{MARKT}"] = {{ quelle = db.quelle, stand = db.stand, geholt = db.geholt, felder = db.felder, items = db.items }}',
+            "end"]
+    return "\n".join(out) + "\n"
+
+
+def write_maerkte(addons_dir: str, text: str) -> int:
+    folder = os.path.join(addons_dir, ADDON)
+    os.makedirs(folder, exist_ok=True)
+    data = text.encode("utf-8")
+    _write_atomic(os.path.join(folder, MAERKTE_LUA), data)
+    _toc_sync(folder)
+    return len(data)
+
+
+def eigene_maerkte(sv_dir: str | None) -> list[str]:
+    """Weitere Forever-Märkte der eigenen Figuren (Werte von AHSentinelDB.markt), ohne unseren, sortiert, höchstens MAERKTE_MAX."""
+    if not sv_dir:
+        return []
+    import daten                                        # erst hier: daten braucht fremd nicht, fremd daten nur für diese Funktion
+    try:
+        with open(os.path.join(sv_dir, "AHSentinel.lua"), "rb") as f:
+            ks = daten.markt_kennungen(f.read())
+    except OSError:
+        return []
+    return sorted(k for k in ks if FOREVER_KENNUNG.match(k) and k != MARKT)[:MAERKTE_MAX]
 
 
 # ---------------------------------------------------------------------------------------------------------------------------
@@ -727,6 +793,10 @@ class Fremd:
             self.param_tick(now)
         except Exception as e:  # noqa: BLE001 – Parameter sind Zusatz: nie den Preisabruf stören
             self._say_once("param", f"Gehirn-Parameter: nicht lesbar ({net_reason(e)}) – AHSentinel rechnet wie bisher.")
+        try:
+            self.maerkte_tick(now)
+        except Exception as e:  # noqa: BLE001 – weitere Märkte sind Zusatz: nie den Preisabruf stören
+            self._say_once("maerkte", f"Weitere Märkte: nicht lesbar ({net_reason(e)}) – nur unser Markt wie bisher.")
         if now < float(self.s.get("naechster") or 0):
             return None
         if self.shared is not None:
@@ -768,6 +838,52 @@ class Fremd:
         self.log(f"Gehirn-Parameter: für AHSentinel bereit (Stand {time.strftime('%d.%m. %H:%M', time.localtime(info['stand']))}, "
                  f"{info['items']} Items, {'eingeschaltet' if info['an'] else 'noch aus – Prüfstein nicht besser'}).")
         return "geschrieben"
+
+    def maerkte_tick(self, now: float) -> str | None:
+        """MARKT-ALLE S2d: höchstens 1× je Stunde. Nutzt eine eigene Figur einen weiteren Forever-Markt (AHSentinelDB.markt) und liegt dessen Tabelle
+        im Zweig "maerkte" des privaten Daten-Repos, kommt sie geprüft nach Maerkte.lua. Rückgabe zum Testen: None/keine/gleich/geschrieben."""
+        if self.shared is None or not self.addons_dir or not os.path.isdir(self.addons_dir):
+            return None
+        if now < float(self.s.get("maerkte_naechster") or 0):
+            return None
+        self.s["maerkte_naechster"] = int(now + MAERKTE_PRUEF + spread(self.shared.me))
+        noetig = eigene_maerkte(self.sv_dir)
+        datei = os.path.join(self.addons_dir, ADDON, MAERKTE_LUA)
+        if not noetig and not os.path.isfile(datei):
+            return None
+        api = self.shared.api
+        head = api.head(MAERKTE_ZWEIG) if noetig else None
+        files = {e.get("path"): e.get("sha") for e in api.tree(head)} if head else {}
+        meta = {}
+        if files.get(MAERKTE_META):
+            try:
+                meta = json.loads(api.blob_text(files[MAERKTE_META]).decode("utf-8")).get("maerkte") or {}
+            except (ValueError, AttributeError):
+                meta = {}
+        sig, wahl = [], {}
+        for k in noetig:
+            sha, z = files.get(f"{k}.txt"), meta.get(k) if isinstance(meta.get(k), dict) else {}
+            if sha:
+                wahl[k] = (sha, int(z.get("geholt") or 0))
+                sig.append([k, sha, int(z.get("geholt") or 0), bool(now - float(z.get("stand") or 0) > VERALTET)])
+        if sig == self.s.get("maerkte_sig") and (os.path.isfile(datei) or not sig):
+            return "gleich"
+        tabellen, fehlt = {}, [k for k in noetig if k not in wahl]
+        for k, (sha, geholt) in wahl.items():
+            try:
+                stand, items = parse_table(api.blob_text(sha), now, k.replace(".", "/"))
+            except ValueError as e:
+                self.log(f"Weitere Märkte: Tabelle {k} verworfen ({e}).")
+                fehlt.append(k)
+                continue
+            tabellen[k] = (stand, geholt or stand, items)
+        n = write_maerkte(self.addons_dir, maerkte_lua_text(tabellen, now))
+        self.s.update({"maerkte_sig": sig, "maerkte_bytes": n, "maerkte": sorted(tabellen)})
+        self._done()
+        teile = [f"{k} ({len(v[2])} Items{', veraltet' if now - v[0] > VERALTET else ''})" for k, v in sorted(tabellen.items())]
+        self.log("Weitere Märkte: " + ("; ".join(teile) + " für AHSentinel bereit" if teile else "keine Tabelle")
+                 + (f"; noch ohne Tabelle: {', '.join(sorted(fehlt))}" if fehlt else "") + ".")
+        return "geschrieben" if tabellen else "keine"
 
     # -- UP-FREMD-TEIL ------------------------------------------------------------------------------------------------------------
     def _tick_shared(self, now: float) -> str:
