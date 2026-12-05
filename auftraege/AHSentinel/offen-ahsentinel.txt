@@ -31,6 +31,19 @@ NACHTRAG AHS-STARTPREISE1 (Supervisor 05.12. 22:35, Entscheid Nutzer 22:21): Nut
 
   Für AHS: Anzeige-Regeln aus AHS-STARTPREISE1 bleiben (nur Anzeige, nie Sniper/Einkauf/Kaufentscheide, unterste Quelle, passender Markt).
 
+>>> AHS-EK-GUENSTIG-ZUERST1 (Bilder Nutzer 05.12. 22:35, 0.65.582, Kaufen > Einkauf, Rüstung, iLvl ab 37; Nutzer: "es soll zuerst die günstigen Items
+    laden und nicht die teuren") <<<
+  Feldbeleg: Bild 1 (22:35:03, "Suche läuft … 1766 Items sofort aus dem letzten Scan", Seite 1/2): Liste nach Item gruppiert, NICHT nach Preis – oben
+  Abenteurerhandschuhe 5g87 / 19g98 / 2g97 / … / 14g87, dann Adelsbeinschützer 2g / 10g50 / …; Kopf zeigt "Preis/Stück v". Bild 2 (22:35:08, gleiche Suche,
+  Seite 1/195): richtig aufsteigend nach Preis (Wächterhandschuhe 15s60, Goldene Schuppenarmschienen 16s70, …). Ursache vermutlich EK-FLACKERN1 B (0.65.581):
+  die erste Liste der Suche legt die Plätze fest, spätere Listen behalten sie – die erste Liste (aus dem letzten Scan) war offenbar nicht nach Preis aufsteigend
+  gereiht (Verdacht, zu belegen: Richtung/Schlüssel der ersten Reihung, Gruppierung je Item).
+  SOLL: während der Suche stehen immer die GÜNSTIGSTEN Angebote oben (Vorgabe: Preis/Stück aufsteigend; nur wenn der Spieler selbst eine Spalte/Richtung
+  gewählt hat, gilt diese). Items werden nach ihrem günstigsten Stückpreis gereiht. Kommt während der Suche ein günstigeres Angebot dazu, darf es nach oben
+  rücken – gegen Fehlklicks schützt die Klicksperre je Platz (EK-FLACKERN1 A). Wenn möglich zuerst die günstigen Items abfragen (Reihenfolge der Live-Abfragen
+  nach erwartetem Preis aus dem letzten Scan). Tests: erste Liste aus dem Scan ungeordnet -> oben das günstigste; Live-Angebot günstiger -> rückt hoch, Klick
+  auf den Platz < 1 s gesperrt; Gegenprobe 0.65.582 FAIL. Buy.lua nur wenn nötig und mit Freigabe (EK-FLACKERN1-Freigabe gilt nur für die Reihenfolge).
+
 >>> AHS-FILTER-BESCHRIFTUNG1 + Feldbeleg 14 (Bild Nutzer 05.12. 22:30, 0.65.582, Kaufen > Einkauf) <<<
   (a) Filterzeile "St. ab | St. bis | iLvl ab | iLvl bis": sobald ein Feld gefüllt ist, verschwindet die Beschriftung (nur Platzhalter) -> im Bild steht "27"
       ohne Hinweis, dass es "iLvl ab" ist; der Nutzer las es als "Item hat iLvl 27" (Liste zeigt Stufe 40 / iLvl 40–42, also Filter iLvl ≥ 27 richtig).
