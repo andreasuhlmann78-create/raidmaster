@@ -37,10 +37,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Mulgore (1412)
 
-- Wegstücke 781, Knoten 1367, zusammenhängende Teile 21
+- Wegstücke 786, Knoten 1368, zusammenhängende Teile 21
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 578 Knoten, Bereich 33–64 / 41–82
-  - Teil 2: 394 Knoten, Bereich 32–55 / 7–36
+  - Teil 2: 395 Knoten, Bereich 32–55 / 7–36
   - Teil 3: 103 Knoten, Bereich 43–60 / 18–47
   - Teil 4: 88 Knoten, Bereich 42–60 / 78–90
   - Teil 5: 46 Knoten, Bereich 44–49 / 77–88
@@ -311,9 +311,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Desolace (1443)
 
-- Wegstücke 1243, Knoten 1853, zusammenhängende Teile 6
+- Wegstücke 1245, Knoten 1892, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1690 Knoten, Bereich 20–81 / 16–97
+  - Teil 1: 1729 Knoten, Bereich 20–81 / 16–97
   - Teil 2: 118 Knoten, Bereich 30–36 / 9–32
   - Teil 3: 22 Knoten, Bereich 30–34 / 54–63
   - Teil 4: 15 Knoten, Bereich 30–34 / 63–69
@@ -359,6 +359,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Widerspruch:** gesperrt (FEST) bei 60.3,23.5, aber 28× gelaufen
 - Gesperrte Wegstücke: 1
 
+## Moonglade (1450)
+
+- Wegstücke 1, Knoten 17, zusammenhängende Teile 1
+
 ## Orgrimmar (1454)
 
 - Wegstücke 2159, Knoten 1036, zusammenhängende Teile 3
@@ -391,7 +395,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1115, Knoten 818, zusammenhängende Teile 7
+- Wegstücke 1123, Knoten 818, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 769 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -423,9 +427,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3384, Knoten 1203, zusammenhängende Teile 4
+- Wegstücke 3385, Knoten 1204, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1199 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1200 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 2 Knoten, Bereich 61–61 / 47–51
   - Teil 3: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 4: 1 Knoten, Bereich 76–76 / 32–32

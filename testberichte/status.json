@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-05T16:42:21Z",
+ "ausgewertet": "2026-12-05T17:47:47Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -202,14 +202,14 @@
      "art": "spiel",
      "wo": "Lua",
      "msg": "Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel')",
-     "anzahl": 482,
+     "anzahl": 292,
      "versionen": [
       "2.5.31"
      ],
      "clients": [
       "forever 1.60.1 (Interface 16001)"
      ],
-     "stack": "[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:382: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:381>\n[tail call]: ?\n[tail call]: ?\n[tail call]: ?\n[C]: ?\n[Interface/AddOns/ThreatSentinel/Messung.lua]:313: in function 'ReadPlate'\n..."
+     "stack": null
     }
    ]
   }
@@ -300,24 +300,24 @@
    "art": "spiel",
    "wo": "Lua",
    "msg": "Interface/AddOns/ThreatSentinel/Messung.lua:313: attempt to perform boolean test on local 'isMe' (a secret boolean value, while execution tainted by 'ThreatSentinel')",
-   "anzahl": 482,
+   "anzahl": 292,
    "versionen": [
     "2.5.31"
    ],
    "clients": [
     "forever 1.60.1 (Interface 16001)"
    ],
-   "stack": "[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:382: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:381>\n[tail call]: ?\n[tail call]: ?\n[tail call]: ?\n[C]: ?\n[Interface/AddOns/ThreatSentinel/Messung.lua]:313: in function 'ReadPlate'\n..."
+   "stack": null
   }
  ],
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 369,
+    "anzahl": 370,
     "neueste": "testberichte/diagnose/AHSentinel/0.65.578-b1e1ebca373c.txt"
    },
    "BuffSentinel": {
-    "anzahl": 355,
+    "anzahl": 356,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt"
    },
    "GSMesstest": {
@@ -325,30 +325,30 @@
     "neueste": "testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt"
    },
    "GSSniperLog": {
-    "anzahl": 115,
+    "anzahl": 116,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 469,
+    "anzahl": 470,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 358,
+    "anzahl": 359,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 439,
+    "anzahl": 440,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 411,
+    "anzahl": 412,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 474,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796488011-86ecd5.json"
+    "anzahl": 475,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796491946-f694ed.json"
    }
   }
  }
