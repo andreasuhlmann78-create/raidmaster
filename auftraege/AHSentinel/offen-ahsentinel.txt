@@ -1,3 +1,13 @@
+>>> PRÜFUNG "79 Min." für AHS-MA-VERKAUFT1 (Nutzer 17:58 "prüfen"; Supervisor 05.12. 18:10, aus books.log des Uploads PC 17:27 selbst nachgerechnet):
+  B1 = Median von (ti − t) über 308 Verkäufe = 78,8 Min. ✓ (Zahl stimmt). ABER die Grösse ist NICHT die Postlaufzeit: ti = Zeitpunkt, an dem AHS die Rechnung SAH
+  (Briefkasten geöffnet / eingeloggt), t = Zeitpunkt, an dem AHS den Verkauf bemerkte. Verteilung: < 55 Min. 29 · 55–62 Min. 52 · 62–70 Min. 55 · 70–90 Min. 36 ·
+  90–180 Min. 49 · > 180 Min. 87 (bis 139 Std.); p25 61,6 Min., p75 225 Min. -> Häufung bei ~60 Min. (= Classic-Regel: Gold kommt 1 Std. nach dem Verkauf),
+  dazu ein langer Schwanz "erst später nachgeschaut". 79 Min. als "trifft ein ca." wäre FALSCH (zu spät, und für Offline-Fälle sinnlos).
+  SOLL für "trifft ein ca.": (1) Ankunftszeit der Rechnung aus der Post selbst messen: GetInboxHeaderInfo daysLeft -> Eingang = jetzt − (Laufzeit_Rechnung − daysLeft)
+  × 86400 (Laufzeit der Rechnungs-Post im Client messen, Classic 30 Tage) – damit B1 neu = Eingang − Verkauf; (2) bis das gemessen ist: "trifft ein ca. 1 Std. nach
+  dem Verkauf" mit dem Hinweis "Regel des Spiels, noch nicht gemessen"; (3) nach Messung Median nur aus Fällen mit echter Eingangszeit. B1-Zeile in der Testroutine
+  entsprechend umbenennen ("bis Rechnung gesehen") bzw. ergänzen.
+
 >>> AUFTRAG AHS-MA-VERKAUFT1 (Nutzer 05.12. 17:57: "anstelle des alten Knopfes ein neuer für die verkauften Dinge mit Liste und wie viel Gold das eintrifft"):
   In Verkaufen › Meine Auktionen an die Stelle von "Unterbietung prüfen" ein Knopf "Verkauft" (ersetzt bzw. vereint den Schalter "Verkaufte: aus"): Liste der
   verkauften Auktionen, die noch NICHT als Gold im Briefkasten abgeholt sind: Item, Menge, Preis/Stück, Erlös brutto, Gebühr 5 %, NETTO (eintreffend), verkauft um,
