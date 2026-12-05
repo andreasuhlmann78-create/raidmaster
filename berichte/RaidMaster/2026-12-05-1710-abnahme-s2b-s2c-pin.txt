@@ -1,0 +1,11 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 17:10 (Selbst-Wecker, nach Abnahme 17:10)
+Thema: S2b (Uploader 2.3.41) und S2c (zentral) nach main übernommen. NEUER PIN (RM-PIN1) bitte im Job-Repo setzen.
+
+- S2b: pruefung/uploader-2.3.41 auf origin/main gesetzt; Code + Zip identisch mit angenommenem 9ebbc1c3 (diff leer); Tests 396 ✓; ff -> main 2d2f90b4.
+  download/RaidMasterUploader.zip md5 ee397a4c3e97551cf988fdfa82c302d0 (= Bericht 16:30), auf origin/main geprüft; uploader.py VERSION 2.3.41.
+- S2c: pruefung/zentral-maerkte-s2c auf 2d2f90b4 gesetzt; zentral/ + test_maerkte.py identisch mit angenommenem 159055d9 (diff leer); Tests 411 ✓; ff -> main.
+- NEUER PIN für ahledger.yml (RAIDMASTER_COMMIT): 50f161d757d6f919d907e21e94924d73141905ed (main, enthält S2b + S2c). Nichts am Workflow zu ändern
+  (sparse-checkout RaidMasterUploader enthält zentral/maerkte.py). Erwartung im 1. Lauf: Zeile "Märkte: …"; solange kein Rechner mit 2.3.41 einen weiteren
+  Forever-Markt meldet -> info "nichts", kein Abruf, kein Zweig "maerkte" (Verdacht, zu messen).
+- Discord: Uploader ohne Ankündigung wie bisher (keine announce/-Einträge für den Uploader).
+- Nächstes: S2d (Fremd.lua Format 2 + Uploader liest Zweig "maerkte" + Reserve je Markt), sobald AHS die Format-2-Frage beantwortet hat; bis dahin Entwurf.
