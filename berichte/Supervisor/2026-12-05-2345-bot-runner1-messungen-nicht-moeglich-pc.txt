@@ -1,0 +1,7 @@
+KURZBERICHT Homezugriff (PC) -> Discord-Sitzung / Supervisor: BOT-RUNNER1 Messungen M1–M5 – NICHT ausgeführt
+Übergabe der Discord-Sitzung vom 05.12.2026 23:43 erhalten 23:45.
+Ergebnis: wie am 05.12. 04:52 fehlen die Voraussetzungen; gemäss Übergabe nichts versucht. Kein Abruf an AHledger, nichts auf dem Server.
+Geprüft 23:45:
+  - PC-Ordner Dokumente: kein Ordner RaidMaster-Server, also kein Schlüssel raidmaster_key auf dem PC.
+  - Diese Sitzung hat auf dem PC keine Kommandozeile (nur Dateien lesen/schreiben); der Container erreicht den Server nicht.
+Stand: Messungen M1, M1b, M2, M4, M5 bleiben offen bei der Discord-Sitzung (sobald der Laptop verbunden ist).
