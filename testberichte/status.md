@@ -1,12 +1,12 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-05 05:23 UTC
+Ausgewertet: 2026-12-05 06:13 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 05.12.2026 05:16 UTC | 0.65.568 | forever 1.60.1 (Interface 16001) | 1084 | 4 | 34 | 17 | 0 |
+| AHSentinel | 05.12.2026 05:40 UTC | 0.65.569 | forever 1.60.1 (Interface 16001) | 1084 | 4 | 34 | 17 | 0 |
 | BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 3 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 28624 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 0 |
@@ -18,14 +18,14 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 365 | `testberichte/diagnose/AHSentinel/0.65.569-be5df1282ed8.txt` |
-| BuffSentinel | 349 | `testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt` |
+| AHSentinel | 366 | `testberichte/diagnose/AHSentinel/0.65.569-be5df1282ed8.txt` |
+| BuffSentinel | 350 | `testberichte/diagnose/BuffSentinel/0.9.104-f4ca76c990e1.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
-| GSSniperLog | 112 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 463 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 352 | `testberichte/diagnose/LevelPilot/3.13.36-ef849e7cdd5b.txt` |
-| ProfessionSentinel | 433 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
-| ThreatSentinel | 405 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GSSniperLog | 113 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
+| GuildSentinel | 464 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 353 | `testberichte/diagnose/LevelPilot/3.13.36-ef849e7cdd5b.txt` |
+| ProfessionSentinel | 434 | `testberichte/diagnose/ProfessionSentinel/0.9.102-fe50dd05ab39.txt` |
+| ThreatSentinel | 406 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
@@ -34,12 +34,6 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | LevelPilot | 471 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796413620-91a007.json` |
 
 ## AHSentinel
-
-**Testlauf 0.65.500 · forever 1.60.1 (Interface 16001) · 02.12.2026 07:44 UTC** – OK 67 · FEHLER 1 · übersprungen 3 · im Client prüfen 0 · Sandbox OK
-- [SKIP] T36 B – Handel (simuliert): Gebot (grund: Waren haben keine Gebote)
-- [SKIP] T27 B – Einbindung ins Auktionshaus (grund: Einbindung in den Optionen aus)
-- [FEHLER] T126 H – Scan-Auswertung in Portionen (ergebnis: mittlere der 3 längsten Portionen 9.7 ms (längste ohne Bereinigung 9.8 ms, höchstens 16) · forecast-eval 10 ms (Schritt 5.3 ms bis Forecast.lua:907, +74 KB), act:report:all 10 ms, act:report:today 9 ms in 688 Frames · über 8 ms: 3, davon mit Speicherbereinigung 0 · Bilder mit Speicherbereinig… | erwartet: <= 8 ms, längste <= 16 ms)
-- [SKIP] T98 D – Server-Wege altes AH (grund: nur im alten Client (Classic Era, TBC))
 
 **Testlauf 0.65.503 · forever 1.60.1 (Interface 16001) · 02.12.2026 09:30 UTC** – OK 62 · FEHLER 1 · übersprungen 7 · im Client prüfen 0 · Sandbox OK
 - [SKIP] T36 B – Handel (simuliert): Gebot (grund: Waren haben keine Gebote)
@@ -113,6 +107,63 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [SKIP] T1016 M – AHS-CF1-UI a): ausser dem aktiven Reiter ist kein Reiter gezeigt (Gegenprobe: ein gezeigter fremder Reiter wird gezählt… (grund: fremde Reiter gezeigt 0, Gegenprobe +1 | Auktionshaus: nicht offen bzw. ohne Abdeckung (im Spiel prüfen))
 - [FEHLER] T847 M – Vorräte vor Raid-Abenden (Phase 8 Punkt 3): Termin in 3/4/5 Tagen -> Hinweis, in 2 oder 6 Tagen keiner; Raid-Wochentag … (ergebnis: 4 Tage true 15 123 | Satz true | 2:nil,3:ja,5:ja,6:nil | 20 Tage false true | eine Hälfte false | heute teurer false | Reihe 2=50,3=20,1=15 | Vorlage fehlt 0 | API Onyxia, Hyjal-Gipfel und Barrow Deeps öffnen [day,name] | API-Fehler true | Zeile raidsupply true Knopf nil | erwartet: 4 Tage true 15 123 | Satz true | 2:nil,3:ja,5:ja,6:nil | 20 Tage false true | eine Hälfte false | heute teurer false | Reihe 2=50,3=20,1=15 | Vorlage fehlt 0 | API Onyxias Hort [day,name] | API-Fehler true | Zeile raidsupply true Knopf nil)
 - [FEHLER] T750 U – UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht… (ergebnis: 112 Befunde · dazu 100 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 172 von 172 Ansichten · dazu 1 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 5 · überlappt 107 · gekürzt (Tooltip) 100 · je Ansicht: Buchhaltung > ledge… | erwartet: 0 Befunde · geprüft m von m)
+- [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Post-Knöpfe am Briefkasten: nur am Briefkasten · Beste Rezepte / Gewinn am Beruf… (anleitung: Am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde))
+- [CLIENT] T197 K – Gewinn-Fenster am Berufsfenster (anleitung: Berufsfenster öffnen (mit und ohne ProfessionSentinel), dann /ahs testroutine k: T192 ohne "überdeckt", T195 ohne Fehler)
+
+**Testlauf 0.65.569 · forever 1.60.1 (Interface 16001) · 05.12.2026 05:40 UTC** – OK 1084 · FEHLER 4 · übersprungen 34 · im Client prüfen 17 · Sandbox OK
+- [CLIENT] T08c A – Berufe-Weiche (Forever) (anleitung: /dump GetNumTradeSkills – muss nil sein, sonst liest das Addon die alte Liste)
+- [SKIP] T36 B – Handel (simuliert): Gebot (grund: Waren haben keine Gebote)
+- [SKIP] T31.36 B – Befehle test*/testmodus (grund: würde die laufende Routine stören)
+- [CLIENT] T143b J – Alter Ordner AHAnalyzerPro zusätzlich vorhanden (anleitung: Ordner AddOns\AHAnalyzerPro (bis 0.61) zusätzlich aktivieren: genau eine Meldung 'Bitte den alten Ordner ... löschen', keine doppelten /ahs-Befehle, keine Lua-Fehler)
+- [SKIP] T97 D – Nachbildung altes AH (grund: nur im alten Client)
+- [CLIENT] T142 J – Scan nicht vom Wächter blockiert (anleitung: Forever: Wächter an, Scan fällig -> /ahs scan startet den Scan)
+- [CLIENT] T138 J – Wächter und Server-Limit (anleitung: Forever: Wächter 2–3 Runden, dann /ahs scan: startet der Scan?)
+- [SKIP] T144 J – CurseForge Forever-Tag (grund: betrifft curseforge/upload.py im raidmaster-Repo, nicht das Addon – prüft die Prüf-Sitzung im Workflow)
+- [CLIENT] T145c J – Raid-Vorrat passt zu Forever (anleitung: Passen die Schutztränke zu Barrow Deeps, Hyjalgipfel, Onyxia? (Punkt 5 nach dem Launch))
+- [CLIENT] T149 J – Händler-Währungsfunktionen (anleitung: /dump GetMerchantItemCostInfo, /dump GetMerchantItemCostItem – fehlen sie, liest das Addon keine Favor-Kosten)
+- [CLIENT] T151 J – Interface-Nummer (anleitung: /dump select(4, GetBuildInfo()) – ist es nicht 16001, neue Nummer in AHSentinel.toc ergänzen)
+- [CLIENT] T155c J – Rezept-Auswahl (Forever) (anleitung: Rezept im Blizzard-Berufsfenster wählen -> /dump AHAnalyzerPro.Crafting.lastModernRecipe zeigt dessen ID)
+- [SKIP] T59b B – Händler-Verkauf simuliert (grund: HALB: Händler ansprechen, dann /ahs testroutine haendler)
+- [SKIP] T186 B – Händler-Knopf verdeckt keinen Reiter des Händlerfensters (grund: HALB: Händler ansprechen, dann /ahs testroutine haendler)
+- [CLIENT] T71b B – Alt-Klick im Spiel (anleitung: Alt+Klick auf ein Taschen-Item: Preisverlauf (AH zu) bzw. Einkauf (AH offen))
+- [SKIP] T27 B – Einbindung ins Auktionshaus (grund: HALB: Auktionshaus öffnen, dann /ahs testroutine server)
+- [SKIP] T37 B – Warenkauf simuliert (grund: HALB: Auktionshaus öffnen, dann /ahs testroutine server)
+- [SKIP] T42 B – Sniper-Vorab-Reservierung kauft nie ohne Klick (grund: HALB: Auktionshaus öffnen, dann /ahs testroutine server)
+- [SKIP] T50 B – Serie einstellen (grund: HALB: Auktionshaus öffnen, dann /ahs testroutine server)
+- [SKIP] T52 B – Unterboten (grund: HALB: Auktionshaus öffnen, dann /ahs testroutine server)
+- [SKIP] T126 H – Scan-Auswertung in Portionen (grund: HALB: Auktionshaus öffnen, dann /ahs testroutine server)
+- [SKIP] T98 D – Server-Wege altes AH (grund: nur im alten Client (Classic Era, TBC))
+- [SKIP] T101 D – Alter Taschen- und Tooltip-Weg (grund: nur im alten Client (Classic Era, TBC))
+- [SKIP] T99 D – Alte Berufe-API (grund: nur im alten Client (Classic Era, TBC))
+- [SKIP] T100 D – Alter Händler-Weg (grund: nur im alten Client (Classic Era, TBC))
+- [SKIP] T119 G – echtes ProfessionSentinel geladen (grund: HALB: ProfessionSentinel zusätzlich aktivieren)
+- [SKIP] T120 G – fremde AH-Addons (grund: HALB: Auctionator oder TSM aktiv und Auktionshaus offen)
+- [SKIP] T124 H – Berufsliste (Zwischenspeicher) (grund: HALB: Berufsfenster öffnen, dann /ahs testroutine berufe)
+- [SKIP] T147 J – KO 5b: Zutaten-Knopf ohne SchematicForm (grund: HALB: Berufsfenster (moderner Client) öffnen, dann /ahs testroutine berufe)
+- [SKIP] T148 J – KO 5c: Zwischenspeicher bleibt bei Listen-Ereignissen (grund: HALB: Berufsfenster (moderner Client) öffnen, dann /ahs testroutine berufe)
+- [CLIENT] T175 J – Im Spiel (anleitung: Rezept im ProfessionSentinel-Panel ohne vorherigen AHSentinel-Klick anklicken: Berufsfenster zeigt es in < 0,5 s (/ahs protokoll: KLICK ... gewählt))
+- [CLIENT] T176 J – Im Spiel (anleitung: Rezept in AHSentinel "Beste Rezepte" anklicken, auch mit Suchtext im Berufsfenster: sofort gewählt, kein Chat-Hinweis)
+- [CLIENT] T177 J – Im Spiel (anleitung: Berufsfenster mit AHSentinel und ProfessionSentinel öffnen: nebeneinander, Berufsreiter frei, /ahs protokoll ohne ÜBERLAPPT)
+- [CLIENT] T178 J – Im Spiel (anleitung: Kupferne Kettenhose im Gewinn-Fenster: 18c Gewinn, Zeile Einstellgebühr 1s)
+- [CLIENT] T179 J – Im Spiel (anleitung: Auktionshaus öffnen, Einkauf -> Waffen: Unterkategorien gleich wie im Blizzard-AH)
+- [SKIP] T746 J – EK-X1 Knopf X im Einkauf (grund: HALB: Reiter Einkauf einmal öffnen)
+- [SKIP] T202 J – Kategorie-Liste behält die Scroll-Position (grund: HALB: Reiter Einkauf einmal öffnen)
+- [CLIENT] T338 K – T-G6 Bereich K in allen Kombinationen (anleitung: Klassisch/Modern × 100/130 % × enGB/deDE: je /ahs testroutine k (nichts abgeschnitten/überlagert))
+- [SKIP] TSK1a Q – SELBSTKONTROLLE im Spiel: Händler (grund: seit 0.65.569 noch keine Fälle · seit 0.65.569: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 85 Fälle · 4 Abweichungen)
+- [SKIP] TSK1b Q – SELBSTKONTROLLE im Spiel: Post (grund: noch keine Fälle im Spiel)
+- [SKIP] TSK1c Q – SELBSTKONTROLLE im Spiel: Auktionshaus (grund: seit 0.65.569 noch keine Fälle · seit 0.65.569: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 128 Fälle · 9 Abweichungen)
+- [SKIP] TSK1d Q – SELBSTKONTROLLE im Spiel: Handel mit Spielern (grund: noch keine Fälle im Spiel)
+- [SKIP] TSK1g Q – SELBSTKONTROLLE im Spiel: Verkaufen-Fenster (grund: seit 0.65.569 noch keine Fälle · seit 0.65.569: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 414 Fälle · 0 Abweichungen)
+- [SKIP] TSK1h Q – SELBSTKONTROLLE im Spiel: Vollscan (grund: seit 0.65.569 noch keine Fälle · seit 0.65.569: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 73 Fälle · 38 Abweichungen)
+- [SKIP] TSK1j Q – SELBSTKONTROLLE im Spiel: Entzaubern-Knopf (grund: seit 0.65.569 noch keine Fälle · seit 0.65.569: 0 Fälle · 0 stimmig · 0 Abweichungen · älter: 238 Fälle · 6 Abweichungen)
+- [FEHLER] T926 M – V1a–V1c: Vorschlag exakt in Kupfer (Einzelstück 14s59×886 -> 14s58; 7c×44 -> 7c), Rundung beim Einstellen weg; Warn… (ergebnis: Kapuze 2160 · Silberrute 132 · Rundung 1458->1458 · Warnung: Vorschlag false, auto false, Hand=Regel false, Hand tiefer true | erwartet: Kapuze 1458 · Silberrute 7 · Rundung 1458->1458 · Warnung: Vorschlag false, auto false, Hand=Regel false, Hand tiefer true)
+- [SKIP] T989 M – VL1/VL3: erster Aufbau -> eine Zeile VERKAUFEN-LISTE mit allen Schritten (Rest = gesamt − Serie − Taschen voll − S… (grund: Reiter Verkaufen nicht aufgebaut)
+- [SKIP] T990 M – VS1: Feld ohne eigene Eingabe = aktueller Vorschlag (6s91 -> 3s99); eigene Eingabe bleibt; Setzen durch AHSentinel gilt … (grund: Reiter Verkaufen nicht aufgebaut)
+- [SKIP] T1001 M – W2E-b: hohe Einzahlung (5s bei 10s, Schwelle 10 %) – Verkaufen-Fenster, Serie, Neu einstellen, Heute tun: je 1. Klick … (grund: Wege nicht aufgebaut)
+- [FEHLER] T1012 M – AHS-SP1 (b): während der Verdichtung sieht jeder Leser bei jeder Abgabe genau den alten Satz (VS:Ladder, Listen), nie e… (ergebnis: ja|13|true|erkannt | erwartet: ja|0|true|erkannt (Abgaben | 0× gemischt | danach neue Werte 20c/50c | Gegenprobe Mischung erkannt))
+- [SKIP] T1016 M – AHS-CF1-UI a): ausser dem aktiven Reiter ist kein Reiter gezeigt (Gegenprobe: ein gezeigter fremder Reiter wird gezählt… (grund: fremde Reiter gezeigt 0, Gegenprobe +1 | Auktionshaus: nicht offen bzw. ohne Abdeckung (im Spiel prüfen))
+- [FEHLER] T847 M – Vorräte vor Raid-Abenden (Phase 8 Punkt 3): Termin in 3/4/5 Tagen -> Hinweis, in 2 oder 6 Tagen keiner; Raid-Wochentag … (ergebnis: 4 Tage true 15 123 | Satz true | 2:nil,3:ja,5:ja,6:nil | 20 Tage false true | eine Hälfte false | heute teurer false | Reihe 2=50,3=20,1=15 | Vorlage fehlt 0 | API Onyxia, Hyjal-Gipfel und Barrow Deeps öffnen [day,name] | API-Fehler true | Zeile raidsupply true Knopf nil | erwartet: 4 Tage true 15 123 | Satz true | 2:nil,3:ja,5:ja,6:nil | 20 Tage false true | eine Hälfte false | heute teurer false | Reihe 2=50,3=20,1=15 | Vorlage fehlt 0 | API Onyxias Hort [day,name] | API-Fehler true | Zeile raidsupply true Knopf nil)
+- [FEHLER] T750 U – UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht… (ergebnis: 107 Befunde · dazu 123 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 172 von 172 Ansichten · dazu 1 nur mit Spielzustand (T750b, im Client)) · je Art: überlappt 107 · gekürzt (Tooltip) 123 · je Ansicht: Buchhaltung > ledger > Vermögen: 64 … | erwartet: 0 Befunde · geprüft m von m)
 - [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Post-Knöpfe am Briefkasten: nur am Briefkasten · Beste Rezepte / Gewinn am Beruf… (anleitung: Am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde))
 - [CLIENT] T197 K – Gewinn-Fenster am Berufsfenster (anleitung: Berufsfenster öffnen (mit und ohne ProfessionSentinel), dann /ahs testroutine k: T192 ohne "überdeckt", T195 ohne Fehler)
 
