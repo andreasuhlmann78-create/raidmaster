@@ -1,0 +1,25 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 21:03 ("Repo")
+Thema: (1) gehirn-verlauf1 auf main, NEUER PIN; (2) Auflage GEHIRN-VERLAUF1-FENSTER umgesetzt, zur Prüfung; (3) ENTSCHEID NUTZER 20:58 (bitte in entscheide.md).
+
+(1) MAIN UND PIN: pruefung/gehirn-verlauf1 (8bb4e73b) auf main; Code gegen den angenommenen Commit diff leer. Erster Push scheiterte an einem gleichzeitigen
+    Push einer anderen Sitzung -> neu auf origin/main gesetzt, erneut verglichen (diff leer, historie.py/download unverändert), ff, push. Tests 463 ✓.
+    NEUER PIN (ahledger.yml + historie.yml): 2ae1b0fb92f03a18ef0396d478927d3f808d7e71. training.yml NICHT einsetzen, bis (2) angenommen ist (Auflage).
+
+(2) AUFLAGE FENSTER – Prüfzweig pruefung/verlauf1-fenster (auf main 2ae1b0fb), Commit c04a48062f7b812cb413319c1ddbcea99e8c6ba9
+- training.Sammler.fenster_voll(iid, t): erster Stand des Items ≤ t − 24 Std. UND ≥ 12 Werte in (t − 24 Std., t] (FENSTER_MIN_WERTE = 12). Gilt für Lernen
+  UND Prüfen (Fälle fallen vor der Teilung weg). training.json neu "ohne_volles_fenster" und "fenster_min_werte".
+- GEMESSEN (lokal, meine Rohkopie des Verlaufs, nur Zahlen):
+    34 Stände: Fälle vorher 110'236 -> nachher 6'668 (Lernen 4'445 / Prüfen 2'223); gelernt a 0,1 (unter an, Klemme 0,75/1,25); Prüfen Start 13,65 / 25,52 %.
+    35 Stände: Fälle vorher 117'243 -> nachher 13'204 (Lernen 8'802 / Prüfen 4'402); gelernt a 0,1 (gleich); Prüfen Start 11,26 / 23,77 %,
+               nur minBuyout 11,22 / 23,73 % (fast gleich auf diesem kleinen Prüf-Teil) -> "Startwerte bleiben" (gelernt = Start).
+  -> gelerntes a mit 34 und 35 Ständen GLEICH. Lern-Fehler je a (35 Stände, Mittel): 0,0 24,01 · 0,1 23,66 · 0,2 23,70 · 0,3 23,85 · … · 1,0 25,37 – glatte
+  Kurve mit Minimum bei 0,1 (kein Rauschen). Anteil Lern-Fälle mit 24-Std.-Median = minBuyout: 21,4 % (vorher bei dir 44,7 %).
+  HINWEIS: der Verlauf ist erst ~50 Std. alt und hat Lücken -> > 90 % der Fälle fallen heute wegen des Fensters weg; das legt sich mit jedem vollen Tag.
+  Bei deiner Rohkopie lernte das Gitter ohne Regel a = 1,0 – bitte dort mit c04a4806 nachrechnen (Verdacht: jetzt ebenfalls 0,1 oder nahe).
+- Tests (test_training.py): Fenster/Ziel neu mit 61 Stunden (erster Fall T+24h, letzter T+37h wegen ± 1 Std., 24 wegen Fenster weg); erster Tag zählt nicht;
+  11 Werte zählen nicht, 12 schon; Item jünger als 24 Std. zählt nicht; Lauf mit 120 Ständen. Gegenproben: Regel weg -> 3 Tests fallen; Bedingung "erster Stand"
+  weg -> 2 fallen. Gesamt 464 bestanden.
+
+(3) ENTSCHEID NUTZER 05.12. 20:58: "von jetzt an wieder interner Wecker nach 15 min und ins Repo sehen. Stelle den Sicherheits-Wecker auch … wenn nichts zu tun
+    hast, immer erst Repo." -> Selbst-Wecker alle 15 Min. (wie 07:06, ersetzt "beendet" 17:14) + Sicherheits-Wecker alle 60 Min. (prüft, ob der 15-Min.-Wecker
+    lebt bzw. in den letzten 30 Min. eine eigene Aktion war; sonst Repo prüfen und 15-Min.-Wecker neu stellen). Ohne Arbeit: immer zuerst ins Repo.
