@@ -1,0 +1,47 @@
+AHSentinel 0.65.571 – ERA-REALM1 (HOCH, Bild des Nutzers 05.12. 05:17, Era Firemaw -> Hardcore Stitches): Scan-Sperre und letzter Scan je Realm + AHS-R4-WARN1 (selbst gefunden) – umgesetzt, zur Prüfung
+Zeit 08:25 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.570 (KENNUNG-FOREVER1) aufgebaut.
+Projekt-Sitzung AHSentinel
+
+1. URSACHE (belegt im Code): db.lastScanTime (Sperre 15 Min., "Letzter Scan vor …"), db.fullScan.lastCall (Schnell-Vollscan-Abstand) und db.scanLog
+  ("2120 Items erfasst") liegen in den SavedVariables je Client-Ordner – Era, Hardcore und SoD teilen _classic_era_. Kein Realm-Bezug. Dazu sperrte
+  A:Scan im alten AH mit der eigenen Sperre, BEVOR der Server gefragt wurde (CanSendAuctionQuery wurde erst in LegacyAH SendBrowseQuery gelesen).
+2. UMSETZUNG (AHAnalyzerPro.lua, Vollscan.lua, UI_Overview.lua, Diag.lua, CHANGELOG; SN-Dateien unverändert)
+  - Scan-Schlüssel A:ScanKey() = "realm|<Realm>" (Realm über Chars:Realm, wie die Figuren-Schlüssel); WoW Forever: EIN Schlüssel "forever" (ein AH
+    für alle Realms, G1) -> dort ändert sich nichts. Fraktions-/Neutral-Wechsel auf demselben Realm teilt die Sperre wie bisher (nicht gemessen,
+    ob der Server dort getrennt sperrt -> keine Änderung ohne Beleg).
+  - db.lastScanTime / fullScan.lastCall bleiben der Wert des aktiven Schlüssels (alle 44 bisherigen Stellen unverändert); db.scanKeys[k] = { t, vs }
+    hält die anderen; Wechsel in A:ActivateMarket (jeder Aufruf, auch bei gleichem Markt) -> A:UseScanKey sichert/lädt. Jede neue Scan-Zeit wird
+    sofort auch unter dem Schlüssel gemerkt (A:NoteScanKeyTime im normalen Scan und im Schnell-Vollscan) – sonst überschriebe beim nächsten Login
+    ein älterer Wert den richtigen.
+  - db.scanLog-Einträge tragen k; "Letzter Scan / Items erfasst" (Übersicht, A:LastScanLog) und A:FullScanTimes (R4) nur für den aktiven Schlüssel.
+  - Altes AH: A:GetCooldownRemaining = 0, wenn das AH offen ist und der Server getAll erlaubt (CanSendAuctionQuery 2. Wert) – Server vor eigener
+    Sperre (Auftrag "lieber versuchen und die Antwort des Servers auswerten"). Verbietet er getAll, bleibt die eigene Sperre (sonst Seiten-Scan).
+  - Erster Lauf nach dem Update (db.scanKeys fehlt): bisherige Werte und scanLog-Einträge ohne k gehören dem dann aktiven Realm (db.scanKeyOwner) –
+    welchem Realm sie wirklich gehörten, ist unbekannt; im alten AH entscheidet ohnehin der Server.
+  - Messung Server-Sperre: Protokoll SCAN-SPERRE (auch ohne Entwicklermodus, wie DIAG-DEV2), wenn die eigene Sperre einen Scan verhindert: Rest,
+    Server-Antwort Suche/alles, Schlüssel. Damit lässt sich im Spiel belegen, ob der Server früher erlaubt hätte (Feldbeleg 6: 05:19 erlaubt).
+  - DB_SHAPE: scanKeys (dynamisch, Einträge Tabellen), scanKeyOwner (Text).
+  - TestRoutine-Sandbox: scanKeys/scanKeyOwner in den Teilen "server" und "sniper" erlaubt (wie lastScanTime dort – echter Scan im Lauf). Beim
+    ersten FULL gefunden: s43/s290b/s272 meldeten "echte Daten verändert: scanKeys.forever.t/vs" (Sandbox hatte richtig wiederhergestellt);
+    danach einzeln PASS, FULL wiederholt.
+  - Markt-DATEN bleiben je A.marketKey ("Alle|Fraktion") – Realm in den Daten (Era: zwei Realms derselben Fraktion teilen die Preise) gehört zu
+    MARKT-ALLE (Kennung mit Realm, MS:SameMarket aus 0.65.570).
+2b. AHS-R4-WARN1 (MITTEL, selbst gefunden beim Bau von HEUTE-SUMME1, Fehler aus 0.65.569): Mein R4-Hinweis lag im Zeilenfeld "warn" – das heisst in den
+  Markt-Zeilen schon "Verlust": die Zelle Gold färbt warn rot (UI_MarketView cell), und Überfüllt/Trends setzen warn = true (Boolean). Folgen in 569/570:
+  (1) Heute-tun-Kaufzeile mit "Angebot steigt" -> Goldbetrag ROT; (2) Tooltip einer Zeile mit warn = true -> AddLine(true) wirft, die Tabelle fängt den
+  Fehler ab (pcall), der Tooltip bricht still ab (keine Zeilen danach, z. B. "Sicherheit"). Behoben: eigenes Feld angebotHint, Tooltip nur bei Text.
+  s512 erweitert: i) Feld warn bleibt frei, j2) Betrag nicht rot, j3) Zeile mit warn = true: Tooltip ganz (Zeile "Sicherheit" nach dem Hinweis).
+  s512 22/22 auf 571; Gegenprobe 570: genau diese 3 FAIL.
+3. TESTS (Prüfungszahlen mit UI_REAL)
+  s515_scan_je_realm (25): a) Firemaw gescannt -> gesperrt; b) Wechsel Stitches -> nicht gesperrt, kein letzter Scan; c) Übersicht ohne 2120 Items,
+    "jetzt"; d) echter Scan auf Stitches startet, Protokoll mit Schlüssel; e) zurück Firemaw -> eigene Zeit und 2120 Items; f) neue Sitzung: Werte je
+    Realm (nicht der zuletzt global gesetzte); g) FullScanTimes nur dieser Realm; h) Forever: ein Schlüssel, Sperre bleibt bei anderem Realm-Namen;
+    i) altes AH: Server erlaubt -> 0, verbietet -> Sperre, AH zu -> Sperre; j) erster Lauf nach dem Update. 12 Sprachen PASS; Gegenprobe 0.65.570 FAIL (16 – u. a. b) "Rest 720 s", c) "2120 Items erfasst" und
+    "12:00 Min." = genau das Bild des Nutzers).
+  52 Szenarien Scan/Sperre/Übersicht/altes AH/Vollscan/Markt/neutral/SV/Messen (deDE): 51 PASS + s459_sv_backup_c einzeln
+    FAIL wie erwartet (Teil eines Trios mit gemeinsamem SIM_TMP) -> als Trio a/b/c PASS (SHAPE-Hinweis wie immer nur a).
+  FULL geteilt (run_par.sh, PAR=2, allein): 774 bestanden, 0 fehlgeschlagen (Gesamt 2064 s; zweiter Lauf nach der Sandbox-Korrektur). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+4. IM SPIEL: Era Firemaw scannen, auf Hardcore wechseln -> Übersicht "Nächster Scan jetzt", kein "2120 Items"; zurück -> Firemaw-Werte.
+md5 Zip: dfc0e274b22b99413a18b6e78223159f
+NÄCHSTE: 0.65.572 HEUTE-SUMME1 + AHS-AHL-ALTER1 + Param kompakt (F3) + Auflage 570 (gebaut), 0.65.573 R7; dann ALLES-TRACKEN, FARM-SITZUNG.

@@ -1,7 +1,6 @@
-# Stand 05.12.2026 07:28 · Version 0.65.570 veröffentlicht und abgenommen (07:15); 571 im FULL · DAUERLAUF 24/7
+# Stand 05.12.2026 08:25 · Version 0.65.571 veröffentlicht (ERA-REALM1 + R4-WARN1, zur Prüfung); bis 570 abgenommen · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- 0.65.571 ERA-REALM1 + AHS-R4-WARN1: FULL läuft (/tmp/claude-0/ahs571).
 - 0.65.572 gebaut (/tmp/claude-0/ahs572): HEUTE-SUMME1 + AHS-AHL-ALTER1 (je Item neuere Quelle Fremd F:Get) + Param kompakt (F3). Tests s516/s517/s518
   im Scratchpad und Entwurfs-Zweig, noch nicht gelaufen. Bericht-Entwurf /tmp/claude-0/rel/bericht572_entwurf.txt.
 - Sicherung: Code-Repo Zweig ahs-entwurf-571-573 (Stand 572 + entwurf/ mit R7-Patch, Tests, Berichtsentwürfen).
