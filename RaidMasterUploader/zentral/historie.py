@@ -10,7 +10,8 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
   * Jeder Lauf holt zuerst die offenen Top ERSTLAUF (300) nach Tagesumsatz (Pause ERST_PAUSE, 3 s) und danach IM SELBEN Lauf höchstens
     REST_JE_LAUF (200) weitere Items (Pause REST_PAUSE, 6 s, ≤ 10/Min.); 1 Lauf je Stunde (Auslöser: historie.yml). (Befund AHL-HIST1-TOP 05.12. 21:58:
     vorher endete ein Lauf nach den Top-Items – neu in die Top gerutschte Items erzeugten Mini-Läufe.)
-  * AHL-HIST1-SCHNELL (Entscheid Nutzer 05.12. 23:42): Rest-Pause 2,5 s, bis 400 Rest-Items (die Zeitgrenze begrenzt auf ~380). Nach 429/503 bleibt
+  * AHL-HIST1-SCHNELL (Entscheid Nutzer 05.12. 23:42, Nachtrag Supervisor 23:55 nach der AHledger-Doku: ohne Schlüssel ab 10.12. 30/Min.):
+    Rest-Pause 1,5 s (≈ 25/Min. mit Antwort), bis 600 Rest-Items (die Zeitgrenze begrenzt auf ~560). Nach 429/503 bleibt
     die Sperre "nicht_vor" UND die Pausen aller folgenden Läufe verdoppeln sich (index "pause_faktor"), je höchstens PAUSE_MAX (6 s).
   * Mit Schlüssel (30d) gilt jedes Item ohne 30d als offen – noch nie geholte Items bekommen also direkt 30d (nicht erst 7d).
   * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
@@ -49,7 +50,7 @@ ZWEIG = "historie"
 INDEX = "index.json"
 BLOCK = 1000
 ERSTLAUF, ERST_PAUSE = 300, 3.0
-REST_JE_LAUF, REST_PAUSE = 400, 2.5    # AHL-HIST1-SCHNELL (Entscheid Nutzer 05.12. 23:42): vorher 200 / 6 s; ~3,4 s je Item mit Antwort ≈ 18/Min.
+REST_JE_LAUF, REST_PAUSE = 600, 1.5    # AHL-HIST1-SCHNELL (Nutzer 05.12. 23:42, Nachtrag Supervisor 23:55): vorher 200 / 6 s; ~2,4 s je Item mit Antwort ≈ 25/Min.
 PAUSE_MAX = 6.0                    # nach 429/503: Pausen der folgenden Läufe ×2 (index "pause_faktor"), höchstens bis 6 s
 MAX_DAUER = 22 * 60                # Sekunden; Workflow-Grenze 25 Min.
 MAX_ANTWORT = 2 * 1024 * 1024

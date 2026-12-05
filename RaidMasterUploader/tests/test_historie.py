@@ -1,5 +1,5 @@
 """AHL-HIST1: Preisgeschichte aller Items stückweise holen (zentral/historie.py) – Pfad mit Punkten, range 7d/30d mit Schlüssel, Top 300 zuerst
-(3 s), danach 200 je Lauf (6 s), Fortsetzen, Ratenbremse, 429, 403, 404, Speicher, keine Namen, Schlüssel nie im Protokoll."""
+(3 s), danach bis 600 je Lauf (1,5 s; AHL-HIST1-SCHNELL), Fortsetzen, Ratenbremse, 429, 403, 404, Speicher, keine Namen, Schlüssel nie im Protokoll."""
 from __future__ import annotations
 
 import gzip
@@ -135,9 +135,9 @@ class Ablauf(unittest.TestCase):
         for _ in range(24):
             erg.append(self.lauf())
             self.stunde()
-        # AHL-HIST1-SCHNELL (Rest-Pause 2,5 s, bis 400): Lauf 1: 300 Top (300 × 0,2 + 299 × 3 = 957 s), danach Rest: der j-te beginnt, wenn
-        # 957 + 2,7 (j − 1) + 2,5 < 1320 -> j − 1 < 133,5 -> 134 -> 434; Lauf 2: 400 (Grenze je Lauf; Zeit erlaubte 489); Lauf 3: Rest 166.
-        self.assertEqual(erg[:6], ["weiter", "weiter", "fertig", "fertig", "fertig", "fertig"])
+        # AHL-HIST1-SCHNELL (Rest-Pause 1,5 s, bis 600): Lauf 1: 300 Top (300 × 0,2 + 299 × 3 = 957 s), danach Rest: der j-te beginnt, wenn
+        # 957 + 1,7 (j − 1) + 1,5 < 1320 -> j − 1 < 212,6 -> 213 -> 513; Lauf 2: Rest 487 (Grenze 600, Zeit erlaubte 777) -> fertig.
+        self.assertEqual(erg[:6], ["weiter", "fertig", "fertig", "fertig", "fertig", "fertig"])
         ids = [c[0] for c in self.net.calls]
         self.assertEqual(ids, self.order)                                              # jedes Item genau 1×, Umsatz absteigend
         zeiten = [c[1] for c in self.net.calls]
@@ -145,7 +145,7 @@ class Ablauf(unittest.TestCase):
             if zeiten[k] - zeiten[k - 1] < 600:                                        # innerhalb eines Laufs (Pause ≤ 6 s)
                 self.assertGreaterEqual(zeiten[k] - zeiten[k - 1], historie.ERST_PAUSE if k < 300 else historie.REST_PAUSE)
         lauf_von = [0] + [k for k in range(1, len(zeiten)) if zeiten[k] - zeiten[k - 1] >= 600]
-        self.assertEqual([b - a for a, b in zip(lauf_von, lauf_von[1:] + [len(zeiten)])], [434, 400, 166])
+        self.assertEqual([b - a for a, b in zip(lauf_von, lauf_von[1:] + [len(zeiten)])], [513, 487])
         index, bloecke = self.zweig()
         self.assertEqual(len(index["items"]), self.n)
         self.assertTrue(index["fertig"]["7d"])
@@ -154,9 +154,9 @@ class Ablauf(unittest.TestCase):
         self.assertEqual(alle[7]["7d"]["latest"]["minBuyout"], 97)                     # wie geliefert gespeichert
         self.assertIn("Historie: Aufbau der Antwort (nur Schlüssel): item, item.id, item.quality, latest, latest.median, latest.minBuyout, "
                       "market, range, series, series.[]min, series.[]quantity, series.[]t.", self.logs)
-        self.assertIn("Historie (Top 300: 300 offen, Rest bis 400, range 7d, Pausen 3/2.5 s): 434 Abrufe", "\n".join(self.logs))
-        self.assertIn("Historie (Top 300: 0 offen, Rest bis 400, range 7d, Pausen 3/2.5 s): 400 Abrufe", "\n".join(self.logs))
-        self.assertIn("434 Abrufe (434 mit Geschichte), Ende: Zeitgrenze; gesamt 434 mit Geschichte, 0 ohne, noch offen 566; Dauer 1319 s; Antwortzeit Median 0.20 s; 429: 0, 503: 0, 403: 0.", "\n".join(self.logs))
+        self.assertIn("Historie (Top 300: 300 offen, Rest bis 600, range 7d, Pausen 3/1.5 s): 513 Abrufe", "\n".join(self.logs))
+        self.assertIn("Historie (Top 300: 0 offen, Rest bis 600, range 7d, Pausen 3/1.5 s): 487 Abrufe", "\n".join(self.logs))
+        self.assertIn("513 Abrufe (513 mit Geschichte), Ende: Zeitgrenze; gesamt 513 mit Geschichte, 0 ohne, noch offen 487; Dauer 1319 s; Antwortzeit Median 0.20 s; 429: 0, 503: 0, 403: 0.", "\n".join(self.logs))
         self.assertEqual(len(self.net.calls), self.n)                                  # nach "fertig" kein Abruf mehr
 
     def test_zeitgrenze(self):
@@ -167,13 +167,13 @@ class Ablauf(unittest.TestCase):
         self.assertIn("Ende: Zeitgrenze", self.logs[-1])
         self.stunde()
         self.lauf()
-        # Rest der Top 300 (135 × 5 + 134 × 3 = 1077 s), danach Rest mit 2,5 s: j-ter beginnt bei 1077 + 7,5 (j − 1) + 2,5 < 1320 -> j ≤ 33
-        self.assertEqual(len(self.net.calls), 300 + 33)
+        # Rest der Top 300 (135 × 5 + 134 × 3 = 1077 s), danach Rest mit 1,5 s: j-ter beginnt bei 1077 + 6,5 (j − 1) + 1,5 < 1320 -> j ≤ 38
+        self.assertEqual(len(self.net.calls), 300 + 38)
         self.stunde()
         self.lauf()
-        # Rest mit 2,5 s: der k-te beginnt bei 7,5 (k − 1) < 1320 -> k − 1 ≤ 175 -> 176 (unter der Grenze 400 je Lauf)
-        self.assertEqual(len(self.net.calls) - 333, 176)
-        start = self.net.calls[333][1]
+        # Rest mit 1,5 s: der k-te beginnt bei 6,5 (k − 1) < 1320 -> k − 1 ≤ 203 -> 204 (unter der Grenze 600 je Lauf)
+        self.assertEqual(len(self.net.calls) - 338, 204)
+        start = self.net.calls[338][1]
         self.assertLess(self.net.calls[-1][1] - start, historie.MAX_DAUER)
 
     def test_fortsetzen_nach_abbruch(self):
@@ -193,11 +193,11 @@ class Ablauf(unittest.TestCase):
         self.lauf()
         ids = [c[0] for c in self.net.calls]
         self.assertEqual(ids[150:200], ids[100:150])                                   # nur die 50 ungesicherten noch einmal
-        # Lauf 2: 200 offene Top (200 × 0,2 + 199 × 3 = 637 s), danach Rest: 637 + 2,7 (j − 1) + 2,5 < 1320 -> j − 1 ≤ 252 -> 253
-        self.assertEqual(ids[150:], self.order[100:300 + 253])                         # Top fertig, dann Rest im selben Lauf
+        # Lauf 2: 200 offene Top (200 × 0,2 + 199 × 3 = 637 s), danach Rest: 637 + 1,7 (j − 1) + 1,5 < 1320 -> j − 1 ≤ 400 -> 401
+        self.assertEqual(ids[150:], self.order[100:300 + 401])                         # Top fertig, dann Rest im selben Lauf
         index, bloecke = self.zweig()
-        self.assertEqual(len(index["items"]), 553)
-        self.assertEqual(sum(len(b) for b in bloecke.values()), 553)                   # Blöcke zusammengeführt, nichts verloren
+        self.assertEqual(len(index["items"]), 701)
+        self.assertEqual(sum(len(b) for b in bloecke.values()), 701)                   # Blöcke zusammengeführt, nichts verloren
 
     def test_wenige_offene_top_dann_rest_im_selben_lauf(self):
         """Befund AHL-HIST1-TOP: 4 offene Top-Items -> der Lauf holt die 4 UND danach den Rest (vorher: Lauf endete nach 4)."""
@@ -215,11 +215,12 @@ class Ablauf(unittest.TestCase):
         self.lauf()
         neu = [c[0] for c in self.net.calls[n1:]]
         self.assertEqual(neu[:4], [int(i) for i in weg])                               # zuerst die 4 Top (3 s) …
-        self.assertEqual(neu[4:], self.order[n1:n1 + 400])                             # … dann 400 vom Rest im selben Lauf (2,5 s)
+        self.assertEqual(neu[4:], self.order[n1:n1 + 600])                             # … dann der ganze Rest (487 ≤ 600) im selben Lauf (1,5 s)
+        self.assertEqual(len(neu), 4 + 487)
         zeiten = [c[1] for c in self.net.calls[n1:]]
         self.assertGreaterEqual(min(b - a for a, b in zip(zeiten[:4], zeiten[1:4])), historie.ERST_PAUSE)
         self.assertGreaterEqual(min(b - a for a, b in zip(zeiten[4:], zeiten[5:])), historie.REST_PAUSE)
-        self.assertIn("Historie (Top 300: 4 offen, Rest bis 400", self.logs[-1])
+        self.assertIn("Historie (Top 300: 4 offen, Rest bis 600", self.logs[-1])
 
     # -- Fehlerfälle ------------------------------------------------------------------------------------------------------------
     def test_429_bremst_und_wartet(self):
