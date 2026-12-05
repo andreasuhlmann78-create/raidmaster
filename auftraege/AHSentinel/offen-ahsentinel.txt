@@ -1,3 +1,8 @@
+>>> NACHTRAG 2 SN-ZAEHLER1 (Nutzer 05.12. 16:42 "ich denke falsch an[gezeigt]"): Der Nutzer meint, der Sniper hat gekauft und die Anzeige ist falsch (Zähler/
+  Rest nicht aufgefrischt). Damit zwei Möglichkeiten, BEIDE belegen: (1) nur die Anzeige der Zielliste/des Tooltips frischt nach Käufen nicht auf (dann Anzeige-
+  Fehler, UI_Sniper = SN) – oder (2) der Zähler/das Budget selbst bleibt bei 0 (Gold-Sicherheit!). Prüfen über SavedVariables (Ziel-Zähler/Budget nach dem Kauf)
+  und Journal (Weg "sniper"). Wieder HOCH bis belegt. Lösung in SN-Dateien nur mit Freigabe (Bericht mit Ursache zuerst).
+
 >>> NACHTRAG SN-ZAEHLER1 (Nutzer 05.12. 16:41): "Kaufen zeigt 14s an und Sniper 14s1c … der Sniper funktioniert, aber der Refresh von Kaufen zeigt es an".
   Lesart Supervisor: die 5 Stirnband-Käufe kamen aus Kaufen › Einkauf (Liste aus dem Scan, 14s), nicht vom Sniper -> 0/1000 beim Sniper-Ziel ist dann RICHTIG.
   Befund (a) damit herabgestuft auf: BITTE NUR BELEGEN (Protokoll: Weg je Kauf 16:3x buy/sniper). Offen bleibt (b) Bronzene: 6 Käufe ≤ 14s95, Budget −1g05 –
