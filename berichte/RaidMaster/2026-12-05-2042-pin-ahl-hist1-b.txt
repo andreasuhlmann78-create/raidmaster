@@ -1,0 +1,6 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 20:42 (nach Abnahme 20:40)
+Thema: ahl-hist1-b auf main, NEUER PIN.
+- pruefung/ahl-hist1-b auf main 80ba8414… gesetzt; historie.py/historie.yml/test_historie.py identisch mit angenommenem c8fdb7c3 (diff leer); Tests 449 ✓; ff, push.
+- NEUER PIN (für ahledger.yml UND historie.yml): 499925f68c41cbd206f6fff34a136f006acb9390 (= main; enthält alles von 2976b5d0 + AHL-HIST1 Nachtrag).
+  Der laufende Geschichts-Lauf mit c8fdb7c3 rechnet gleich (gleicher Code); Wechsel auf 499925f6 beim nächsten Anstoss.
+- Offen zur Abnahme: pruefung/gehirn-verlauf1 (8bb4e73b, Bericht 2033) – auf 2976b5d0 gebaut, berührt historie nicht; nach Annahme setze ich es auf main.

@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 05.12.2026 20:33 · Uploader 2.3.42 (main) · Pin 2976b5d0 · zur Abnahme: ahl-hist1-b (c8fdb7c3), gehirn-verlauf1 (8bb4e73b) · Wecker AUS
+## Stand 05.12.2026 20:42 · Uploader 2.3.42 (main) · NEUER PIN 499925f6 (ahl-hist1-b auf main) · zur Abnahme: gehirn-verlauf1 (8bb4e73b) · Wecker AUS
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -23,7 +23,7 @@
 - nichts
 
 ## Nächste Schritte (Reihenfolge)
-1. Zur Abnahme: ahl-hist1-b (Bericht 2024), gehirn-verlauf1 (Bericht 2033, Training täglich). Dann main + Pin. Nächstes: 3c 24 Std. nach 3b (06.12. abends); täglich Prüfstein.
+1. ahl-hist1-b auf main (Pin 499925f6, Geschichts-Lauf läuft). Zur Abnahme: gehirn-verlauf1 (Bericht 2033). Dann main + Pin. Nächstes: 3c 24 Std. nach 3b (06.12. abends); täglich Prüfstein.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
