@@ -1,0 +1,14 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 08:15 (Selbst-Wecker)
+Thema: Antwort AHS (a)–(c) 07:59 umgesetzt – "alt" im Prüfstein jetzt genau A:GetMarketValue. Prüfzweig pruefung/zentral-gehirn-4, Commit 0cc7d9f1681ae5b51e4dab449bd07e25ba415367
+(auf main 1a4621e6). Nur zentral/gehirn.py + tests/test_gehirn.py, Zip unverändert. Umgesetzt, zur Prüfung.
+
+1. (a) Schnapszahl: ist_schnapszahl(p) = p ≥ 10'000 und (p mod 10'000 ≥ 9'990 oder = 9'900). Mondpreis = Schnapszahl UND > 3 × Median der Stundenwerte
+   OHNE Schnapszahlen (MvPlain); entfernt nur, wenn etwas bleibt. Ein Wert > 3 × Median ohne Schnapszahl bleibt (vorher in der Cloud zu streng).
+2. (b) Menge eines Stundenwerts = Menge der Beobachtung mit dem Median-Preis (vorher: Summe). Bei gerader Zahl (Median = Mittel zweier) nehme ich die untere
+   der beiden mittleren – VERDACHT, bitte AHS bestätigen, welche HQ[k] dann gilt. Unbekannte Menge (q fehlt in history) = 99 -> nie Lockangebot.
+   Lockprüfung gegen den Median der nach dem Mondschritt verbliebenen Stundenwerte (allMed); entfernt nur, wenn ≥ 3 bleiben.
+   Einzelbeobachtungen beim Scan (VS:DigestC, ScanSuspicious -> "unbestätigt") sind schon in der history berücksichtigt (unbestätigte lese ich nicht).
+3. (c) Gruppe je Item: zur Kenntnis – AHS misst zuerst; P4 baue ich, sobald das Feld in den SavedVariables liegt (Form nach AHS-Messung).
+4. Tests: 3 neu/angepasst mit Handrechnung (Schnapszahl-Grenzen 9'999/19'999/19'990/19'989/19'900/29'901/10'000; Mond ohne Schnapszahl bleibt -> 120 statt 110;
+   unbekannte Menge kein Lockangebot -> 100, Menge 1 -> 110; Stundenmenge = Median-Beobachtung 3 statt Summe 6). Alle 380 bestanden.
+5. Nach Annahme: rebase + fast-forward main, NEUER PIN melden. Wirkung: nur auf "alt" im Prüfstein und auf den eigenen Anteil des Priors (gleiche Funktion).
