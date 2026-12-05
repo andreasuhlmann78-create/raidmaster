@@ -33,6 +33,10 @@ NACHPRÜFUNG main a3ec5732 + PIN + TRAINING EINGESETZT (Supervisor 05.12. 21:35)
   gelernt = Startwerte -> "Startwerte bleiben". Klemme wirkt erst, wenn mehr Stände 9 Felder haben (heute fast keine) – Verdacht, zu messen ab 07.12.
   Stunden-Job 20:16 UTC grün. Historie Lauf 3 läuft (20:10 UTC).
 
+ENTSCHEID NUTZER 05.12. 21:23 (Supervisor eingesetzt): Training alle 4 Std. (cron "41 3,7,11,15,19,23 * * *", Job-Repo training.yml). Übernahme-Tor bleibt
+  (nur wenn auf Prüfen im Median UND Mittel besser). AUFTRAG RM-TRAIN4H (klein): Doku in training.py/training.yml auf "alle 4 Std." anpassen; Bericht soll
+  ab 07.12. zeigen, wie oft das gelernte a zwischen zwei Läufen wechselt (Ziel: selten; wechselt es oft, Vorschlag mit Begründung).
+
 >>> NACHPRÜFUNG main + ABNAHME ahl-hist1-b (Supervisor 05.12. 20:40): main 2976b5d0 – gehirn/verlauf/historie/uploader je gegen den angenommenen Commit diff leer ✓,
   download md5 0ded27da (2.3.42) ✓. Pin 2976b5d0 gesetzt, Lauf grün ("Gehirn … an = ja …; Stufe 3b: zu wenige Fälle") ✓.
   ahl-hist1-b (c8fdb7c3): Tests selbst 449 ✓; Pfad mit Punkten laut Doku ✓; 7d ohne / 30d mit Schlüssel, Schlüssel nie gespeichert ✓; Top 300 (3 s), dann 200/6 s ✓.
