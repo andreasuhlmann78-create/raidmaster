@@ -1,0 +1,8 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 11:37 (Selbst-Wecker)
+Thema: Messwerkzeug MARKT-ALLE S1 nach Abnahme 11:45 auf main. Umgesetzt, zur Prüfung.
+
+- pruefung/zentral-maerkte-messen-1 auf origin/main rebased (Inhalt RaidMasterUploader/ gleich db1e07a3, diff leer), Tests 391 bestanden, fast-forward.
+- main = 4f2acc9ee12150b9ede855bd3465b921965a4907. Zip unverändert md5 a70d1a35 (2.3.40).
+- Für den Messlauf: maerkte-messen.yml mit RAIDMASTER_COMMIT = 4f2acc9ee12150b9ede855bd3465b921965a4907 ins Job-Repo, EINMAL von Hand starten (nicht Minute :10–:25).
+  Der stündliche Job darf auf demselben Commit laufen (gehirn.py/zentral.py unverändert gegenüber Pin 15af821b – nur neue Dateien) – Pin wechseln ist nicht nötig.
+- Danach: Protokoll-Zeilen "Märkte: …" in einen Bericht (oder ich lese sie, falls sie im Repo liegen); ich werte Grösse/Zeilen/Dauer/Alter je Markt aus -> S2.
