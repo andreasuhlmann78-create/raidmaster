@@ -1,0 +1,49 @@
+AHSentinel 0.65.582 – AHS-MA-VERKAUFT1, AHS-SOUND1, AHS-MA-VORMIR1, Entscheid Nutzer 19:33 (nur "Marktwert", kein "Gehirn") – umgesetzt, zur Prüfung
+Zeit 22:16 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Auf 0.65.581 aufgebaut. SN-Dateien gegenüber 0.65.581 unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. AHS-MA-VERKAUFT1 (Nutzer 17:57)
+  - Books.lua neu BK:Underway(ch): Verkäufe dieser Figur mit Gold noch nicht abgeholt – "unterwegs" (st "p" = BH-AUS unterwegs) und "im Briefkasten" (st "c",
+    Rechnung da, e.tm fehlt, höchstens 30 Tage); je Zeile Brutto, Gebühr = Brutto − Netto, Netto wie gebucht; Summen unterwegs/Briefkasten.
+  - UI_Auctions.lua: Knopf "Verkauft (n)" an der Stelle von "Unterbietung prüfen" (ersetzt "Verkaufte: an/aus"); Klick zeigt die Liste (Item, Menge, Preis/Stück,
+    Brutto, Gebühr, Netto, verkauft um, trifft ein), Fusszeile "Gold unterwegs: x (n Verkäufe) · im Briefkasten: y (m) · zusammen z"; nochmal Klick: zurück.
+  - "trifft ein": nach PRÜFUNG "79 Min." (Supervisor 18:10) NICHT der B1-Median, sondern die Regel des Spiels "ca. 1 Std. nach dem Verkauf" (ab dem Bemerken des
+    Verkaufs), ehrlich bezeichnet "noch nicht gemessen" (Tooltip der Spalte); vorbei -> "sollte da sein"; Rechnung da -> "im Briefkasten".
+  - ZUR PRÜFUNG "79 Min." – Einwand mit Beleg: ti ist NICHT "Rechnung gesehen". Ledger.lua:160 rechnet die Ankunft der Rechnung schon aus der Post selbst:
+    arrived = jetzt − (30 − daysLeft) × 86400 (AH_MAIL_DAYS = 30, Ledger.lua:38); dieser Wert geht als t in Le:Add -> BK:OnInvoice(…, e.t) und wird ti
+    (Books.lua OnInvoice: best.ti = t). ti = Eingang laut Post, unabhängig davon, wann der Briefkasten geöffnet wurde. Die Häufung bei ~60 Min. passt dazu.
+    VERDACHT, ZU MESSEN, woher der lange Schwanz (> 180 Min.) kommt: (a) t = Zeitpunkt, an dem AHS den Verkauf BEMERKTE (eigene Liste), nicht der Verkauf –
+    Verkäufe im Offline/bei geschlossenem AH werden spät bemerkt (dann ti − t kleiner, nicht grösser); (b) BH-AUS "summiert": eine grosse Rechnung bestätigt
+    mehrere ältere kleine Ausstehende (älteste zuerst, Fenster MATCH_AFTER 31 Tage) – ältere t -> grosse ti − t; (c) daysLeft-Genauigkeit/Haltedauer in Forever.
+    Vorschlag Messung (nächste Version, mit Freigabe): je Rechnung daysLeft roh und arrived protokollieren + Verkaufszeitpunkt aus der eigenen Liste (o.time, falls
+    der Client ihn liefert); B1 nur aus 1:1-Bestätigungen.
+2. AHS-SOUND1 (Nutzer 17:57): Comfort.lua A.SaleSound; Books.lua PendingSale feuert SALE_SEEN (nie Testroutine/Test-Buchhaltung). Ein Ton je Verkauf, mehrere in
+  3 s = einer; 4 eingebaute Töne ohne Münzklang (Glocke READY_CHECK 8960, Nachricht TELL_MESSAGE 3081, Quest erledigt IG_QUEST_LIST_COMPLETE 878, Kartenzeichen
+  MAP_PING 3175; SOUNDKIT-Name zuerst, sonst Nummer; spielt einer nicht -> nächster, nie ein Fehler); Kanal Effekte/Gesamt; Optionen › Verkaufen "Ton bei Verkauf"
+  (an/aus · Ton: Klick wählt den nächsten und spielt ihn zum Anhören · Kanal, Klick spielt zur Probe), Standard an/Glocke/Effekte. Zuerst 4 Knöpfe (mit eigenem
+  "Anhören") – im 1. FULL-Lauf ragten sie in 3 Sprachen über das Optionen-Fenster (T-OÜ2/OÜ3, s260) -> 3 Knöpfe, Anhören im Ton-Knopf. Optionen jetzt 57 Zeilen
+  (Testroutine T839 und s74 von 56 auf 57). Altes AH: Seller.lua spielt beim Käufer-Chat schon den Münzklang (120, "Ton bei Treffern") – dann
+  kein zweiter Ton (Seller.lua nicht geändert; falls der Münzklang dort weg soll: SN-Freigabe nötig). Ton-IDs je Client: Verdacht, zu messen (im Spiel "Anhören").
+3. AHS-MA-VORMIR1 (Nutzer 19:25/19:27): Spalte "Vor dir" zwischen Preis/Stück und Günstigstes: Stückzahl der billigeren Angebote ANDERER Spieler (aus der letzten
+  Preisprüfung Se.prices, eigene nie), gleich teure anderer als "=n"; keine davor -> grün "vorne"; ohne Prüfung grau "?". Tooltip der Zeile: "Vor dir: n Stück
+  billiger", Preisstufen (Preis × Stück, höchstens 5, Lockangebot markiert), "Gleich teuer: n", Alter der Prüfung. Spaltenbreiten angepasst (Item 190, Menge 54,
+  Preis 110, Vor dir 70, Günstigstes 110, Gesamt 106) – Summe wie vorher (830 + 4). Nur Anzeige, Seller.lua nur gelesen.
+  Feldbeleg 13 / Bild 19:22 (Splitter 37s gegen 36s93, "0 unterboten"): so gewollt – Status "liegen" (unterboten, Abbrechen kostet mehr Gebühr als es bringt,
+  Seller.lua CancelWorth), der Kopf zählt nur "unterboten" (Abbrechen lohnt). Die neue Spalte zeigt jetzt, wie viel davor liegt.
+4. ENTSCHEID NUTZER 19:33: Item-Tooltip und Markt-Details zeigen nur "Marktwert" (Fremd.lua SourceLabel, UI_MarketView.lua); "Marktwert: Gehirn (x % eigene
+  Preise)" bzw. "Gehirn (x %)" nur im Entwicklermodus. "Marktwert (letztes Angebot vor …)" heisst "Letztes Angebot (vor …)" (Tooltip.lua, AutoTest.lua,
+  TestRoutine.lua, 10 Locale-Dateien). Weitere sichtbare "Gehirn"-Texte (Heute tun / Markt) ersetzt: "laut Marktwert höchstens %dx bis %s", "%d Kauf-Vorschläge
+  weggelassen: zum Marktwert kein Gewinn.", "Gewinn zum Marktwert (mit eigenen Preisen: %s) …", "Gewinn mit eigenen Preisen (zum Marktwert kein Vorschlag)."
+5. TESTS (UI_REAL)
+  s532_ma_verkauft_unterwegs (18): 4 Verkäufe (2 unterwegs, 1 Briefkasten, 1 abgeholt) -> 3 Zeilen, Brutto − Gebühr = Netto je Zeile, Summen = Σ Netto,
+    unterwegs = BK:Summary("all").pending (BH-AUS) und unabhängig nachgerechnet; Knopf "Verkauft (3)", Liste, Fusszeile, zurück. 12 Sprachen PASS; Gegenprobe 581 FAIL.
+  s533_ton_bei_verkauf (14): 1 Verkauf -> 1 Ton (nicht 120, Kanal SFX); 5 in 2 s -> kein weiterer; nach 3 s wieder; aus -> keiner; Auswahl/Kanal; Ersatz-Ton;
+    Fehler beim Abspielen ohne Lua-Fehler; Testroutine -> kein Ton. 12 Sprachen PASS; Gegenprobe 581 FAIL.
+  s534_ma_vor_dir (10): 7+3+20 billiger (eigene 4 nicht) = 30, gleich teuer 5, Stufen zusammengefasst, billigste -> 0, ohne Prüfung -> nil, Spalten passen.
+    12 Sprachen PASS; Gegenprobe 581 FAIL.
+  Angepasst an Entscheid 19:33: s519_gehirn_an (c/d: nur "Marktwert", Entwicklermodus zeigt die Quelle), s522_gehirn_stufe_b (g/h/i neue Texte). 12 Sprachen PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 797 bestanden, 0 fehlgeschlagen (2. Lauf, Gesamt 2124 s; 1. Lauf 6 Fehler: Optionen-Zeile zu breit / 57 statt 56 Zeilen, siehe 2.). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: f50facb2b1eeeea238b28378f05d58cf
+NÄCHSTE: S2d Maerkte.lua lesen (maerkte_format == 2, Fremd.lua bleibt Format 1; Supervisor 19:10) + S2a-Erweiterung ("?" ausserhalb Forever), dann GEHIRN-BESSER1 (c),
+  AHS-KLEIN-576, ALLES-TRACKEN (3)+(4). SN-ZAEHLER1 wartet auf Freigabe (Bericht 1737).

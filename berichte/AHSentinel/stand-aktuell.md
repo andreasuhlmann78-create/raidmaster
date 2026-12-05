@@ -1,4 +1,4 @@
-# Stand 05.12.2026 20:58 · Version 0.65.581 veröffentlicht (MA-ABBRUCH1, AKTUALISIEREN1, SCAN-LEER1, EK-FLACKERN1); 0.65.582 gebaut, Tests 12 Sprachen grün, FULL folgt · DAUERLAUF 24/7
+# Stand 05.12.2026 22:16 · Version 0.65.582 veröffentlicht (VERKAUFT1, SOUND1, VORMIR1, nur Marktwert); 0.65.583 S2d/S2a gebaut (/tmp/claude-0/ahs583), Tests scratchpad s535.lua · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
 - 0.65.582 gebaut in /tmp/claude-0/ahs582 (= 581 + VERKAUFT1 Books BK:Underway + UI_Auctions "Verkauft (n)"-Liste, SOUND1 Comfort A.SaleSound + Option
@@ -8,7 +8,7 @@
   (Klammer/Zusatz rechts/zwei Leerzeichen -> Zeile darunter, "·" an den Punkten), Grenze max(FIT_W 300, Blizzard-Teil, Material-Tabelle). Nur im
   Zwischenspeicher-Weg (Replay), Testroutine (ohne Cache) unverändert. Tests s527 (Inhalt Wort für Wort gleich, Breite ≤ Grenze), Messung s526m mit
   Spieldaten (/tmp/claude-0/gb/tok.sh <loc> <0|1>: Inhalt 579 vs 580, Breiten). CHANGELOG 580 schon drin.
-- 0.65.582 Scenarios angepasst (patch_scen582.py schon angewendet, s532.lua angehängt, Commit 715031b). FULL 582 als nächstes.
+- 0.65.583 (S2d Maerkte.lua lesen, S2a "?" ausserhalb Forever) gebaut; nächster Schritt: s535.lua anhängen, 12 Sprachen, FULL.
 - (erledigt, veröffentlicht 20:58) 0.65.581 in /tmp/claude-0/ahs581 (= 580 + MA-ABBRUCH1 Seller.lua [Freigabe 18:00, nur Abbruch], SCAN-LEER1 Vollscan/UI_Main, EK-FLACKERN1
   A+B nur UI_Buy/UI_Main, Diag NODEV ABBRECHEN/TT-RECHNUNG, Locales 6 Texte, CHANGELOG); Tests scratchpad s528.lua (s528/s529/s530) – noch nicht gelaufen.
   Tooltip-Änderungen an 580 auch in 581 nachziehen (zhCN-Klammer schon in beiden).
