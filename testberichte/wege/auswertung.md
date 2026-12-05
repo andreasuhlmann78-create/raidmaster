@@ -362,17 +362,30 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Teufelswald (1448)
 
-- Wegstücke 1, Knoten 4, zusammenhängende Teile 1
+- Wegstücke 8, Knoten 17, zusammenhängende Teile 5
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 5 Knoten, Bereich 65–66 / 0–2
+  - Teil 2: 4 Knoten, Bereich 34–34 / 53–54
+  - Teil 3: 4 Knoten, Bereich 40–40 / 44–46
+  - Teil 4: 3 Knoten, Bereich 65–65 / 8–8
+  - Teil 5: 1 Knoten, Bereich 65–65 / 7–7
 
 ## Moonglade (1450)
 
-- Wegstücke 2, Knoten 17, zusammenhängende Teile 1
+- Wegstücke 5, Knoten 48, zusammenhängende Teile 1
+
+## Silithus (1451)
+
+- Wegstücke 2, Knoten 42, zusammenhängende Teile 2
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 35 Knoten, Bereich 53–71 / 33–37
+  - Teil 2: 7 Knoten, Bereich 49–52 / 37–40
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2185, Knoten 1036, zusammenhängende Teile 3
+- Wegstücke 2195, Knoten 1040, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1031 Knoten, Bereich 22–82 / 19–95
+  - Teil 1: 1035 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
   - Teil 3: 2 Knoten, Bereich 42–44 / 30–30
 - **Ausreisser:** Wegstück 1: Sprung 4.3 % von 72.1,31.0 nach 70.9,35.1
@@ -1176,3 +1189,11 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 253527 | 2652 | kein Ort im Datenpaket -> 72.6,31.4 | - | fehlt im Datenpaket |
 | 254674 | 2652 | kein Ort im Datenpaket -> 69.6,71.7 | - | fehlt im Datenpaket |
 | 6491 | 2652 | kein Ort im Datenpaket -> 34.6,47.7 | - | fehlt im Datenpaket |
+| 9620 | 1448 | 34.8,52.7 -> 34.8,52.7 | 0.0 % | klein |
+| 10583 | 1449 | 45.2,5.8 -> 45.3,5.9 | 0.1 % | klein |
+| 11798 | 1450 | 44.3,45.9 -> 44.3,45.7 | 0.2 % | klein |
+| 11800 | 1450 | 44.2,45.2 -> 44.1,45.5 | 0.3 % | klein |
+| 11832 | 1450 | 36.2,41.8 -> 36.2,41.5 | 0.3 % | klein |
+| 12740 | 1450 | 32.1,66.6 -> 32.2,66.6 | 0.1 % | klein |
+| 15178 | 1451 | 48.7,36.7 -> 48.7,36.7 | 0.0 % | klein |
+| 15190 | 1451 | 51.6,38.5 -> 51.7,38.7 | 0.2 % | klein |
