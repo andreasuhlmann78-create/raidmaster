@@ -1,0 +1,26 @@
+BuffSentinel 0.9.105 – BS-M1-NEU (HOCH) – umgesetzt, zur Prüfung. Testversion in announce/, download/ bleibt 0.9.104.
+
+Vorab (Antwort auf die Frage des Nutzers 22:58, Beleg aus dem Daten-Repo, nicht neu gemessen): BS-M1 lief in 0.9.104 weiter je Kampf (Option
+"Messdaten sammeln" an). Rechner B, letzter Durchlauf 05.12. 21:27 (also nach dem Client-Update vom 04.12.): "Kampf=true Sperre=true
+ShouldAurasBeSecret=lesbar(boolean)=true · idx/idxRAID/slots/unitAuras/forEach: Fehler(gesperrt) · unitDebuff fehlt · UNIT_AURA Info
+isFullUpdate=geschützt". Die Sperre gilt also auch am 05.12. noch. ABER: die Durchläufe tragen "b16001" – das ist select(4, GetBuildInfo())
+= Schnittstelle, NICHT die Build-Nummer. 16001 ist beim alten (28.11.) und beim neuen Client gleich -> dass der 05.12.-Lauf im Client
+1.60.1.71309 war, ist nur über das Datum zu schliessen (Verdacht, zu messen). Deshalb (1).
+Zu (2)/(3): Liste "Einstellungen mit nameplate+friend" vom 01.12. 09:24 enthielt nameplateShowFriends NICHT (es fehlte zwischen
+...FriendlyRealmName und ...OnlyNameFor...) -> der Hauptschalter existierte damals im Client nicht. Ob er im Client 71309 existiert: die Zeile
+PLAKETTE zeigt es jetzt bei jedem Kampf ("Hauptschalter nameplateShowFriends=nil" = gibt es nicht).
+
+Umgesetzt:
+(1) M1.Build = "Build/Schnittstelle" (z. B. "71309/16001", über GetBuildInfo select 2 und 4). Je Kampf (BS-M1-Durchlauf) EINE Zeile AURA im
+    Protokoll: "Kampf: Auren lesen (Build …) · <Zustand mit ShouldAurasBeSecret> · idx … · slots … · unitAuras … · forEach … · UNIT_AURA …".
+    Damit steht die Antwort direkt im Fenster und im Upload.
+(2) Zeile PLAKETTE (Ausgang und Kampf-Messung): Zusatz " · Hauptschalter nameplateShowFriends=<Wert|nil> · nameplateShowAll=<Wert|nil>".
+(3) BS-PLAK1: alle vorhandenen Einstellungen aus { nameplateShowFriends, nameplateShowFriendlyPlayers }, die nicht 1 sind, werden gesetzt
+    (vorher nur die erste vorhandene); alter Wert JE Einstellung (db.plateOld als Tabelle; alter Text aus 0.9.98–0.9.104 wird der ersten
+    vorhandenen Einstellung zugeordnet); Ausschalten stellt alle zurück; nie im Kampf (vorgemerkt), Rücklesen aller.
+Tests: T298 neu (beide gesetzt + alte Werte; nur Hauptschalter aus -> nur er; Rückstellen beider; Übernahme altes Format; Build "71309/16001";
+Zeile AURA). T269 + "auraLog" (25 Kämpfe -> 25 AURA-Zeilen mit Build). T291/T292/T293 um den Schalter-Zusatz ergänzt.
+Gegenproben rot: nur erste Einstellung -> T298 both,mainOnly,restore; Zeile AURA weg -> T269 auraLog; Build nur Schnittstelle -> T298 build.
+Spieltest (Nutzer): 1 Kampf in einer Gruppe, ein Gruppenmitglied mit Gift/Fluch, danach Upload. Zu lesen: AURA (Build, gesperrt?),
+PLAKETTE (Hauptschalter vorhanden?, freundlich max > 0?).
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.105.BuffSentinel.zip: OK. md5 e6ac6df7…
