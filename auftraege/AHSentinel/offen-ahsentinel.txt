@@ -1,3 +1,18 @@
+>>> FELDBELEG 4 /ahs messen FOREVER (Nutzer 05.12. 04:58, AHS 0.65.567, Upload 04:59):
+  M1: forever 1.60.1 (71309), toc 16001, Projekt 18, Realm LEER, CVar realmName leer, Region 3 EU, portal EU, Horde, Saison false -> KENNUNG forever.?.horde.eu.
+  M2: ReplicateItems, 313'129 Auktionen / 7'165 Items, Daten nach 17,2 s, gesamt 47,2 s, längstes Bild 70 ms, Speicher 663 -> 809 MB (+145 MB), Handwerkswaren
+      402. M3: keine Preis-Addons (auch AHledger-Addon nicht geladen). Z0: 7'165 Items, mit AHledger 7'074 (99 %), Band 7'069, frischer eigener Preis
+      7'057: unter Tief 54 (1 %), im Band 6'968, über Hoch 35, ungewöhnlich billig 38. Prüfstein: offen 300 (Höchstzahl sofort erreicht). PARAM: fehlt.
+  BEFUND KENNUNG-FOREVER1 (HOCH, vor MARKT-ALLE): In Forever ist der Regelsatz nicht lesbar ("?"): Realm und CVar realmName leer, keine Saison. AHS kennt
+  ihn aber aus der eigenen Geschichte: A.db.homeRealm bzw. marketsUnited.src "CAMWOW EU4 Realm 6 PvP|Horde" (vor ~21.11.). Bitte Regelsatz in Forever
+  aus dem gemerkten Heimat-Realm-Namen (Wort PvP/RP/RPPvP) ableiten, sonst aus der AHledger-Datei (Fremd db.markt), sonst "?" -> dann KEIN Markt
+  angenommen (nicht raten). Test mit leerem Realm + homeRealm.
+  BEFUND VS-RUCKEL2 (MITTEL, Verdacht, zu messen): längstes Bild 70 ms während des Vollscans (Grenze leistung.md: 40 ms EIGENE Rechenzeit) – Messung ist
+  Bildzeit gesamt (inkl. Datenlieferung des Spiels/Speicherbereinigung), Speicher +145 MB. Bitte in M2 eigene Rechenzeit je Bild getrennt ausweisen
+  (Portionen-Uhr) und mit Fall 17.11. T458/T459 verbinden; Nutzer spürte am 04.12. kein Ruckeln.
+  HINWEIS Prüfstein: 300 offene Fälle nach EINEM Scan voll – Auswahl prüfen (nur "unten"/"oben" mit Absatz ≥ 20, je Gruppe Hälfte?), sonst misst er nur
+  die ersten 300 Items.
+
 >>> SICHTPRÜFUNG ANN-DURCH1 (Nutzer 05.12. 04:56, Anniversary, 0.65.567): "nein, scheint nichts durch" – im Spiel bestätigt. Befund erledigt.
 
 >>> FELDBELEG 3 /ahs messen Anniversary MIT allen Zeilen (Nutzer 05.12. 04:53, AHS 0.65.567, Upload 04:54) – MESSEN-LOG1 und DIAG-DEV2 im Feld bestätigt ✓:
