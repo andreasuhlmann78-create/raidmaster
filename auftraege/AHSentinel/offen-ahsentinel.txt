@@ -1,3 +1,15 @@
+>>> BEFUND AHS-MA-ABBRUCH1 (Supervisor 05.12. 17:35, Nutzer 17:26 "die Auktion war schon abgebrochen … die 3 Auktionen blieben aber stehen … und als ich nochmals auf X
+  gedrückt habe, entstand die Fehlermeldung"; Bild 17:25, 0.65.578, Verkaufen › Meine Auktionen):
+  Chat "Auktion abgebrochen." (Spiel), danach 3× "[AHSentinel] Abbrechen fehlgeschlagen." Die Liste zeigt weiter 3 aktive Zeilen (2× Geringe Mystikeressenz 14/13,
+  168× Seelenstaub) und oben "Wird abgebrochen: 168x Seelenstaub …". -> Nach einem erfolgreichen Abbruch frischt die Liste nicht auf; ein zweiter Klick auf X
+  trifft eine Auktion, die es nicht mehr gibt -> Fehlermeldung.
+  SOLL: (1) nach AUCTION_CANCELED/OWNED_AUCTIONS_UPDATED die Zeile sofort entfernen (bzw. "abgebrochen" grau, X aus); (2) "Wird abgebrochen: …" verschwindet nach
+  Erfolg/Fehlschlag; (3) X auf eine nicht mehr vorhandene Auktion: keine rote Fehlermeldung, sondern Liste auffrischen + "schon abgebrochen"; (4) Ursache belegen
+  (Ereignis verpasst? Liste aus Zwischenspeicher?). Liegt der Fehler in Seller.lua (SN-SCHUTZ): Bericht mit Ursache zuerst, Freigabe über Supervisor.
+  NEBENFRAGE im Bild: Kopf "0 unterboten", aber Seelenstaub eigen 6s04 bei günstigstem 5s90 und Essenz 9s20/9s22 bei 9s18, Status "liegen lassen" – ist das Absicht
+  (Grenze/Toleranz) oder zählt "unterboten" falsch? Kurz begründen.
+  Test mit Gegenprobe: Abbruch erfolgreich -> Zeile weg, zweiter Klick ohne Fehlermeldung.
+
 >>> ANTWORT SN-ZAEHLER1 ZWISCHENSTAND (Supervisor 05.12. 17:35): Nachbau und Belege gelesen ✓. (2b) Chat-Text gleich für Sniper und Einkauf – richtig erkannt.
   (2c) Bronzene: "Rest" zieht nicht zuordenbaren Gold-Abgang ab (SN-B10/TB189-5, gewollt, nie über Budget) – Erklärung plausibel, mit den Daten belegen.
   (3) VORSCHLAG FREIGEGEBEN: Ledger.lua Le:OnPurchaseEvent -> A:HideDeadOffer(…, "gekauft") + BUY_CHANGED, ohne SN-Änderung. Mit Test (gekauft -> aus der Einkauf-
