@@ -13,3 +13,17 @@ S1c 23:40 UTC: raidmaster active · /var/run/reboot-required vorhanden (Neustart
     Verdacht, zu messen: Paket fwupd wurde von "apt-get upgrade" zurückgehalten ("kept back") – prüfen mit: apt list --upgradable | grep fwupd
 
 STAND: Angehalten vor 1d (Neustart). Nichts repariert. Weiter nur nach Entscheid des Nutzers.
+
+NACHTRAG 00:49 – Fortsetzung auf Entscheid des Nutzers ("weiter" durch Neustart 23:41 UTC), zweiter Halt in Schritt 3c
+  S1d 23:41:34 UTC sudo reboot; 23:43:07 UTC: Ubuntu 24.04.5 · raidmaster active · 1.5.205 · fwupd inactive (nicht mehr failed);
+      apt: fwupd 2.0.20 "upgradable from 1.9.33" -> zurückgehalten (Verdacht belegt). Noch 13 Updates (zurückgehaltene), nicht angefasst.
+  S2  ~23:44 UTC: active · 1.5.205 · "bereit (Version 1.5.205)" 23:34:26 und 23:42:30 UTC · kein ERROR.
+  S3a ~23:45 UTC: Skripte auf dem Server = Repo (sha256 a353f76b02067231 / 4407d1b1ff262de7); --pruefen ohne ABBRUCH, Werte wie erwartet.
+  S3c ~23:47 UTC: Einrichtung gestartet. Abhängigkeiten: mehrere "E: Unable to locate package libicu79…75" (installdependencies.sh probiert
+      Versionen durch), dann "libicu74 is already the newest version" -> erwartetes Verhalten des GitHub-Skripts, kein Fehler.
+      ABBRUCH bei der Anmeldung Runner 'stunde':
+        Http response code: NotFound from 'POST https://api.github.com/actions/runner-registration' … {"message":"Not Found",…,"status":"404"}
+        "ABBRUCH: Anmeldung stunde fehlgeschlagen"
+      Bereits ausgeführt vor dem Abbruch (laut Skript): Rechte /opt/raidmaster 750 und daten_config.json 600 (nicht angezeigt im Bild – zu prüfen),
+      Benutzer gsrunner, Runner-Paket geladen, Abhängigkeiten. Runner NICHT angemeldet, keine Dienste, keine sudo-Regel.
+      Verdacht, zu prüfen: Anmeldeschlüssel ungültig/falsch kopiert (404 bei runner-registration = Schlüssel passt nicht zum Repo oder ist verbraucht).
