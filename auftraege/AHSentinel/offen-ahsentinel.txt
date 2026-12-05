@@ -1,3 +1,12 @@
+>>> ENTSCHEID NUTZER 05.12. 09:00 "Gehirn ganz einschalten" (nach Rückfrage mit 3 Wegen; Hinweis gegeben: misst schon aus, zuletzt knapp schlechter 10,0 % gegen 9,7 %).
+  AUFTRAG GEHIRN-AN1 (VORRANG vor R7): Param.lua anwenden, wenn an == true (sonst wie heute). Wirkung: Marktwert eines Items = prior aus Param.lua
+  (enthält schon den Anteil eigener Preise w); fehlt das Item in Param.lua oder ist Param alt/ungültig/fremder Markt -> heutiger A:GetMarketValue (Rückfall).
+  GRENZEN (Entscheide 04.12.): NICHT im Sniper und nicht in Kauf-Entscheidungen von Buy.lua (Sniper nie AHledger) – dort bleibt der heutige eigene Marktwert;
+  SN-Dateien NICHT ändern (Weiche ausserhalb, z. B. eigener Aufruf A:GetMarketValue(id, "eigen")). Wächter auf unserem Markt darf den Gehirn-Wert nutzen.
+  Anzeige: wo ein Gehirn-Wert genutzt wird, Tooltip "Marktwert: Gehirn (x % eigene Preise)" – ehrlich, kein Lock. Protokoll PARAM: "angewendet ja/nein, Grund,
+  modus". Leistung: Nachschlagen O(1), nie je Frame neu rechnen. Tests mit Gegenprobe: an=true -> prior; an=false -> alt; Sniper/Buy unverändert (gleiche
+  Zahlen wie 571); Param fehlt/alt/fremder Markt -> alt; kompaktes Format (felder) und benanntes Format. 12 Locales, CHANGELOG EN/DE.
+
 >>> ABNAHME 0.65.571 (ERA-REALM1 + AHS-R4-WARN1) – Supervisor 05.12. 09:00: md5 dfc0e274… = Bericht; SN gleich ✓; addon_check OK ✓.
   s515 selbst: 571 PASS 25/25, Gegenprobe 570 FAIL 16 ✓. s512: 571 PASS 22/22, 570 FAIL 3 (genau i/j2/j3) ✓. Comfort.lua-Diff = nur warn -> angebotHint ✓.
   Ursache belegt (Sperre je Client-Ordner statt je Realm; eigene Sperre vor Server-Frage) ✓; Forever ein Schlüssel ✓; "Server vor eigener Sperre" im

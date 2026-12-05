@@ -1,3 +1,9 @@
+>>> ENTSCHEID NUTZER 05.12. 09:00 "Gehirn ganz einschalten" (nach Rückfrage mit 3 Wegen; Hinweis gegeben: misst schon aus, zuletzt knapp schlechter 10,0 % gegen 9,7 %).
+  AUFTRAG GEHIRN-AN1 (VORRANG): Param.lua liefert an = true (Grund "Entscheid Nutzer 05.12."), Prüfstein läuft unverändert weiter (alt gegen neu, gereifte
+  Fälle). SICHERUNG (Perfektion, keine Sperre ohne Grenze): sobald ≥ 200 gereifte Fälle mit alt vorliegen und neu im Median UND Mittel ≥ 2 % SCHLECHTER als alt
+  ist -> an = false automatisch, Grund "gemessen schlechter (x gegen y)", Meldung im Bericht. Wird neu später wieder besser (gleiche Regel, ≥ 2 % besser), an =
+  true. Param.lua bekommt dafür ein Feld modus = "nutzer" | "gemessen". Tests (beide Richtungen, Grenze genau 2 %, < 200 Fälle bleibt an). Pin im Bericht.
+
 >>> NACHPRÜFUNG gehirn-4 LIVE + ABNAHME zentral-gehirn-5 (HourFlush genau) – Supervisor 05.12. 09:10: main 42745e36 = 0cc7d9f1 (diff leer) ✓, Pin gesetzt,
   Lauf grün ("3000 Items, k 5, h 24 Std.; 0 gereifte Fälle; an = nein") ✓. Im Spiel (Laptop, AHS 0.65.571, 08:53): "Gehirn-Parameter: gültig, 3000 Items" ✓.
   gehirn-5 (71ddd835): nur gehirn.py + Test; Stundenwert = HV[k], k = floor((HN+1)/2), Menge HQ[k] = AHS-Antwort 08:38 (Z. 2342/2343) ✓; Tests selbst 380 ✓.
