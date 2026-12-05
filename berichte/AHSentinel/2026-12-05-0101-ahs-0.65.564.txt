@@ -1,0 +1,19 @@
+AHSentinel 0.65.564 – AHS-DATEN-NUTZEN R3 (Plan 05.12. 00:13, Rangliste Platz 1): Verkaufen-Fenster – Preis gegen das 30-Tage-Band – umgesetzt, zur Prüfung
+Zeit 01:01 (Europe/Zurich, 05.12.). Dauerlauf 24/7. Gebaut vor der Abnahme 00:50 (Auftrag: "Danach baut AHS in Rangfolge"); Abnahme nennt Z0 vor R3 – Z0 folgt als 0.65.565, R2 als 566.
+Projekt-Sitzung AHSentinel
+
+1. UMSETZUNG (nur UI_Sell.lua + 2 Locale-Schlüssel; Seller.lua und alle SN-Dateien unverändert)
+  Im Hinweis-Block des Verkaufen-Fensters, an der Stelle von FREMD-MAX B3/B12 (gleiche Bedingungen: AHledger-Werte des Items vorhanden, nicht alt ≤ 24 Std.):
+  - Preis > hoch30 -> grau (Stufe 3) "Über dem 30-Tage-Hoch (X, Quelle/Alter) – verkauft sich eher langsam"
+  - Preis < tief30 -> orange (Stufe 2) "Unter dem 30-Tage-Tief (X, Quelle/Alter) – zu billig?"
+  - im Band: nichts. Nur Hinweise: lowWarning (Bremse) und Vorschlag unverändert (Psychologie: Ergebnis statt Rechenweg, Gier/Unterverkauf bremsen, Kontrolle
+    beim Spieler). Quelle/Alter über F:ShortAge(alter, r) – bei AHledgerAPI mit voller Nennung.
+2. TESTS (Prüfungszahlen mit UI_REAL)
+  s507_band30_verkaufen (9): über dem Hoch (1600 > 1500) Hinweis mit Wert und Alter; im Band nichts; unter dem Tief (600 < 700) Hinweis; lowWarning gleich
+    wie ohne AHledger; Vorschlag unverändert; Daten > 24 Std. -> kein Hinweis. 12 Sprachen PASS; Gegenprobe 0.65.563 FAIL (2).
+  34 Szenarien Verkaufen/Fremd/Seller/Post (deDE) PASS.
+  Dazu im Code-Repo (Tests, kein Addon-Code): s448 wartet bis 5 s auf das Ende der Rezept-Messung (Bericht 2026-12-05-*-s448-zeitfenster).
+  FULL geteilt (run_par.sh, PAR=2, allein): 765 bestanden, 0 fehlgeschlagen (Gesamt 2462 s; s448 mit dem Test-Fix grün). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: "## AHSentinel-0.65.564.zip: OK" (OK 56 / FEHLER 0)
+md5 Zip: d3ef96b14d730ec87c38102e1647beda
+NÄCHSTE (Reihenfolge Abnahme 00:50): 0.65.565 Z0-Zähler, 0.65.566 R2 Ausreisser-Hinweis, dann R1, R7, R4.
