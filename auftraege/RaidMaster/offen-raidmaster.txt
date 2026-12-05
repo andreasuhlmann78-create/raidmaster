@@ -125,6 +125,10 @@ MINUTEN (Supervisor 05.12. 23:45, Bilder Nutzer 23:36–23:40): Verbrauch Dez. b
   HINWEIS 30 Tage: sobald der Schlüssel AHLEDGER_KEY gesetzt ist, holt jeder Lauf 30d – dann zuerst die noch offenen Items gleich mit 30d (nicht erst 7d und
   später nochmals) – bitte im Bau so, dass mit Schlüssel offene Items direkt 30d bekommen (ist es schon so? belegen).
   Tests: Pause 2,5 s eingehalten (≥), 400 je Lauf/Zeitgrenze, 429 -> Lauf endet + Pause verdoppelt, Gegenproben.
+  NACHTRAG Supervisor 05.12. 23:55 (Doku ahledger.com/developers, gespeicherte Fassung 05.12. 15:33 UTC): Grenzen OHNE Schlüssel 300 Abrufe/Min. je Adresse,
+  AB 10.12.2026 nur noch 30/Min.; MIT freiem Schlüssel 300/Min. und 30 Tage Geschichte; Werkzeug-Endpunkte 60/Min. Schlüssel gibt es auf ahledger.com/account,
+  Kopf "Authorization: Bearer ahlk_…" ODER "x-ahl-api-key". -> REST_PAUSE 1,5 s ist zulässig (≈ 25/Min. mit Antwortzeit, unter 30/Min. auch nach dem 10.12.);
+  bitte 1,5 s statt 2,5 s, REST_JE_LAUF 600 (Zeitgrenze begrenzt, ~560). Mit Schlüssel später gern schneller (Vorschlag mit Messung).
 
 >>> AUFTRAG MARKT-ALLIANZ1 (Entscheid Nutzer 05.12. 23:07: "ich möchte erst mal die von Forever EU Allianz – die der Horde haben wir ja bald") – PLAN ZUERST <<<
   Ziel: dieselben Daten wie für unseren Markt jetzt auch für Forever EU Allianz sammeln – getrennt, nie mit Horde gemischt.
