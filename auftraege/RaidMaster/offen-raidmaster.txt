@@ -71,6 +71,15 @@ BEFUND AHL-HIST1-502 (Supervisor 05.12. 22:05, belegt): Historie Lauf 5 (20:50 U
   Items gehen bei Abbruch verloren (seit letzter Zwischensicherung, SICHERN_ALLE) -> im Bericht sagen, wie viele es waren. Test: 502 beim ersten blob -> zweiter
   Versuch ok, Lauf grün; Gegenprobe ohne Wiederholung FAIL. Zusammen mit AHL-HIST1-TOP auf einen Prüfzweig. Lauf 6 von Hand 21:03 UTC neu gestartet.
 
+>>> AUFTRAG STARTPREISE1 (Entscheid Nutzer 05.12. 22:17: "nicht für unsere Leute, für alle, die unser Addon sonst noch brauchen"; Supervisor 22:30) – PLAN ZUERST <<<
+  Ziel: jeder neue AHS-Nutzer hat ab dem ersten Start Marktwerte, ohne Uploader und ohne eigenen Scan (wie AHledger_Seed.lua).
+  NUR AUS EIGENEN SCANS (Scans unserer Figuren, Zweig/Dateien im privaten Daten-Repo): KEINE AHledger-Werte, KEINE Gehirn-Parameter (aus AHledger gelernt) –
+  öffentliche Weitergabe von AHledger-Daten ist nicht erlaubt, solange der Nutzer keine schriftliche Erlaubnis von AHledger hat.
+  Inhalt je Item: Marktwert aus eigenen Scans (Median der letzten 7 Tage o. ä., du schlägst vor), Anzahl Scans, Stand-Datum; nur unser Markt
+  (forever.pvp.horde.eu, Kennung im Kopf). Keine Namen. Grösse messen (Ziel ≤ 150 KB im Zip), Format mit Versionsnummer.
+  Erzeugung: zentral (eigener Ablauf oder im Stunden-Job), Ergebnis als Datei, die die AHS-Sitzung bei jeder Veröffentlichung unverändert ins Zip kopiert
+  (wie shared/). Plan: wo die Datei liegt (öffentliches raidmaster-Repo z. B. shared/startpreise/), wie alt sie höchstens sein darf, Tests.
+
 >>> ENTSCHEID NUTZER 05.12. 21:36 + AUFTRÄGE (Supervisor 21:45) <<<
   (A) GEHIRN-HIST-TRAIN1 ist VORRANG 1 ("intensiv betreiben"): alle geladene Geschichte, alle Items, Horizonte +24/+48/+72, alle Merkmale aus dem Plan;
       jeder 4-Std.-Lauf rechnet mit dem vollen Stand (Stichprobe nur, wenn 10 Min. nicht reichen – dann Workflow-Grenze anheben, nicht Daten weglassen).

@@ -24,6 +24,13 @@ HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, nur Zweitquelle classic
   (5530 = gebunden, "ruht · gebunden", AHS-BP1): auf Lesen aus dem Tooltip/Client umstellen bzw. prüfen. Test-Vorschlag: Blendungspulver ohne "Wird beim Aufheben
   gebunden" -> nicht "ruht · gebunden"; ein Gift mit BoP weiter schon. Im Spiel beide getrennt ansehen.
 
+>>> AUFTRAG AHS-STARTPREISE1 (Entscheid Nutzer 05.12. 22:17; Supervisor 22:30) – PLAN ZUERST, wartet auf STARTPREISE1 von RaidMaster <<<
+  AHS liest eine mitgelieferte Startdatei (eigene Scans des Projekts, NIE AHledger-Werte) als UNTERSTE Quelle: nur solange für ein Item kein eigener Scan,
+  keine Fremd-/Param-Daten und keine AHledger-Datei da ist. Anzeige als "Startwert (Stand <Datum>)"; nur für Anzeige, Schätzungen, Tooltip – NIE für Sniper,
+  Einkauf, Kauf- oder Verkaufsentscheide (Gold-Sicherheit); nur auf dem passenden Markt (Kennung). Wird automatisch durch eigene Scans ersetzt.
+  Zusätzlich prüfen: hat der Spieler das AHledger-Addon, liest AHS schon dessen Datei (0.65.570, "angenommen (AHledger-Datei)") – im Hilfetext erwähnen,
+  dass AHledger allen Spielern Preise liefert (keine Werbung, ein Satz). Tests mit Gegenprobe; Zip-Grösse messen.
+
 >>> BEFUND AHS-SCAN-SPAET1 (Supervisor 05.12. 22:25; Ursache im Code belegt, Wirkung im Spiel Verdacht, zu messen) <<<
   Vollscan.lua Z. 162–169: nach VS.TIMEOUT 90 s gilt der Scan als "keine Antwort", VS.running = nil; kommt REPLICATE_ITEM_LIST_UPDATE danach (z. B. bei 120 s),
   verwirft der Ereignis-Code die Liste (Z. 898 "if not run … return"). Die 15-Min.-Erlaubnis des Servers ist dann schon verbraucht; der neue Versuch nach
