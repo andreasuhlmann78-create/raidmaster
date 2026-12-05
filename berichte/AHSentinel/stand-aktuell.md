@@ -1,19 +1,21 @@
-# Stand 05.12.2026 16:16 · Version 0.65.578 veröffentlicht (MARKT-ALLE S2a, zur Prüfung); bis 577 abgenommen · DAUERLAUF 24/7
+# Stand 05.12.2026 17:16 · Version 0.65.578 veröffentlicht und ABGENOMMEN; SN-ZAEHLER1 Zwischenstand gemeldet; TT-SCHOEN1 in Arbeit · DAUERLAUF 24/7
 
 ## Gerade in Arbeit
-- Nichts offen an 578. Nächster Punkt: S2d (Fremd.lua Format 2 lesen, mit RaidMaster abstimmen) bzw. AHS-KLEIN-576.
+- 0.65.579 AHS-TT-SCHOEN1 (Arbeitskopie: aus /tmp/claude-0/ahs578 kopieren): Seitenfenster "Rechnung je Entzauberung" NICHT mehr zeigen (nur Entwicklermodus),
+  Rechnung im Hintergrund prüfen (Protokoll); Tooltip: Optik/Spalten, kürzere Zeilen (Breite je Sprache messen), keine AHledger-Doppelung wenn Addon-Block,
+  "Ausgerüstet"-Vergleich ohne AHS-Block, keine Überlappung. Inhalt Zeile für Zeile wie 578.
+- SN-ZAEHLER1: Zwischenstand berichtet (Bericht 17:2x); wartet auf Spieldaten des Nutzers (AHSentinel.lua nach 16:3x). Vorschlag Einkauf-Liste über Ledger.lua.
 
 ## Nächste Schritte (Reihenfolge)
-1. S2d Fremd.lua Format 2 (mehrere Märkte, stand/geholt/veraltet) LESEN neben Format 1 – Form bei RaidMaster erfragen/abstimmen.
-2. AHS-KLEIN-576 (Tooltip-Spalte lange Sprachen, SellOutlook-Stempel ohne Lern-Stand, Trends zweiter Sortierschlüssel).
-3. ALLES-TRACKEN (3)+(4) (Ansicht "Alles" Kupfer genau, Farmen Gold/Std je Gebiet, Lagerwert gefarmt "ohne Einkauf").
-4. AHS-FARM-SITZUNG A/B/C. 5. RaidMaster (c) Fc:Group in SV messen. 6. Hilfe-Fusszeile esES/ruRU; RUCKEL messen; Prüfstein; RETAIL-MARKT1.
+1. TT-SCHOEN1 (579). 2. S2d Feldvorschlag Format 2 + S2a-Erweiterung (ausserhalb Forever "?" im Regelsatz erlaubt, Rest belegt).
+3. AHS-KLEIN-576. 4. ALLES-TRACKEN (3)+(4) inkl. "nicht gebucht 128'282" aufschlüsseln. 5. FARM-SITZUNG A/B/C. 6. Rest wie bisher.
 
 ## Offen beim Nutzer
-- nichts.
+- Spieldaten (AHSentinel.lua vom PC nach den Sniper-Käufen 16:3x) für SN-ZAEHLER1 angefragt.
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen. Supervisor 15:45: 577 ANGENOMMEN (Briefkasten beim Tracking-Start im Feld messen). 13:45: 576 ANGENOMMEN; API bleibt eigen.
+- 17:03 Nutzer: "Rechnung je Entzauberung" nicht anzeigen, nur im Hintergrund prüfen. 16:59 Tooltip nur Optik/Schriftlänge. 17:15 "nicht warten…arbeiten".
+- Supervisor 15:45: 577 ANGENOMMEN (Briefkasten beim Tracking-Start im Feld messen). 13:45: 576 ANGENOMMEN; API bleibt eigen.
 
 ## Wichtig zu wissen (0.65.578 S2a)
 - Messen.lua MS:StoreMarkt (READY+10 s): AHSentinelDB.markt[Chars:Key()] = Kennung, nur RuleBelegt und ohne "?"; Frage an Supervisor: Era ohne Regelsatz-Wort.
