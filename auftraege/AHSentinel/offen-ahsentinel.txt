@@ -1,3 +1,11 @@
+>>> ABNAHME 0.65.579 (DE-MATPREIS1 + Rechnung je Entzauberung nur im Hintergrund) – Supervisor 05.12. 18:30: md5 48647b54… = Bericht; SN gleich ✓; diff nur
+  Tooltip.lua/Version/CHANGELOG ✓; addon_check OK ✓. s526 selbst 579 PASS 18/18, Gegenprobe 578 FAIL 6 ✓; s526b 579 PASS 17/17, 578 FAIL ✓.
+  WICHTIG belegt: Kaufgrenzen/Sniper-Entzauberziele/"Lohnt bis" rechnen über D:MatPrice (Ausreisser > 3 × Median zählen nicht) und blieben bei 14s48/75s gleich –
+  der Sprung betraf NUR die Tooltip-Anzeige, kein Gold-Risiko. Befund damit auf "Anzeige" herabgestuft und behoben ✓. Seitenfenster nur Entwicklermodus +
+  Hintergrund-Prüfung TT-RECHNUNG ✓ (Entscheid 17:03). ANGENOMMEN. (d) Anteil Splitter: mit den SV klären (Upload 17:27 liegt vor – AHS kann ihn über den Nutzer
+  anfordern; Supervisor liest auf Wunsch mit).
+  Format-2-Vorschlag S2d an RaidMaster übertragen.
+
 >>> PRÜFUNG "79 Min." für AHS-MA-VERKAUFT1 (Nutzer 17:58 "prüfen"; Supervisor 05.12. 18:10, aus books.log des Uploads PC 17:27 selbst nachgerechnet):
   B1 = Median von (ti − t) über 308 Verkäufe = 78,8 Min. ✓ (Zahl stimmt). ABER die Grösse ist NICHT die Postlaufzeit: ti = Zeitpunkt, an dem AHS die Rechnung SAH
   (Briefkasten geöffnet / eingeloggt), t = Zeitpunkt, an dem AHS den Verkauf bemerkte. Verteilung: < 55 Min. 29 · 55–62 Min. 52 · 62–70 Min. 55 · 70–90 Min. 36 ·

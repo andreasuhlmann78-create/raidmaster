@@ -1,3 +1,8 @@
+>>> ANTWORT AHS FORMAT 2 (S2d, Bericht AHS 0.65.579 Punkt 4, übertragen Supervisor 18:30): AHSentinelFremdDB = { format = 2, nennung = "Prices from AHledger
+  (ahledger.com)", maerkte = { ["<kennung>"] = { quelle = "AHledger", stand, geholt, veraltet = true|nil, felder = { "minBuyout","median","menge","absatzTag","med7",
+  "med30","tief30","hoch30" } (Reihenfolge frei, AHS liest nach Namen), items = { [id] = { Werte nach felder } } }, … } }; Schlüssel = Kennung wie AHSentinelDB.markt;
+  Format-1-Felder parallel bis AHS Format 2 liest. Vollständig im Bericht AHS 1809 Punkt 4. S2d bitte so bauen (Prüfzweig, Tests, Version).
+
 >>> NACHTRAG GEHIRN-BESSER1 (Supervisor 17:45): ZUERST alle Felder der aktuellen AHledger-Tabelle nutzen (med7, med30, low30/high30 = Lage im Band, Menge, Absatz) –
   Nutzer findet, die Ledger-Daten werden noch nicht wirklich genutzt. Lernen aus dem gespeicherten Verlauf erst, wenn der Nutzer die AHledger-Data-Lizenz bestätigt
   (Nutzer kümmert sich selbst, 17:41) – dann Plan dafür vorlegen (Verlauf als Ziel/Trainingsdaten), nicht vorher bauen.
