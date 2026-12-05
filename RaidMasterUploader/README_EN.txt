@@ -25,6 +25,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    errors (500/502/503/504) – a table that was just fetched is no longer lost.
    From 2.3.39 the uploader (guild data repo only) also places the cloud brain parameters as AHSentinel_Fremd/Param.lua in the game
    (checked at most once per hour, validated first: market, format, 24 h validity). Restart WoW once after the first time (new file in .toc).
+   From 2.3.40 a newly installed game version (e.g. MoP Classic) next to the known ones is found every 5 minutes without a restart and
+   its SavedVariables are delivered too – RaidMaster.lua is not required there.
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

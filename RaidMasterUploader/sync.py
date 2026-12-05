@@ -502,6 +502,34 @@ def find_roots(search_roots: list[str] | None = None) -> dict[str, str]:
     return out
 
 
+def new_roots(known: dict[str, str]) -> dict[str, str]:
+    """UP-NUR-AHS1 (2.3.40): neue WoW-Spielversionen/Konten NEBEN den bekannten finden – ohne Laufwerkssuche (schnell, alle 5 Min.).
+    Bekannt: …/<WoW>/<Spielversion>/WTF/Account/<KONTO>. Gesucht: …/<WoW>/*/WTF/Account/*/SavedVariables und …/<WoW>/WTF/Account/*/…
+    (z. B. MoP Classic _classic_ neu installiert, während der Uploader läuft). Erkennt den Ordner an IRGENDEINER SavedVariables-Datei –
+    RaidMaster.lua ist nicht nötig. Rückgabe: nur die neuen Schlüssel (gleiches Format wie find_roots)."""
+    parents: list[str] = []
+    for acc in known.values():
+        flavor_dir = os.path.dirname(os.path.dirname(os.path.dirname(os.path.normpath(acc))))   # …/<WoW>/<Spielversion>
+        for d in (os.path.dirname(flavor_dir), flavor_dir):
+            if d and d not in parents:
+                parents.append(d)
+    have = {os.path.normcase(os.path.normpath(v)) for v in known.values()}
+    out: dict[str, str] = {}
+    for parent in parents:
+        for pat in (os.path.join(parent, "*", "WTF", "Account", "*", "SavedVariables"), os.path.join(parent, "WTF", "Account", "*", "SavedVariables")):
+            for sv in sorted(glob.glob(pat)):
+                acc = os.path.normpath(os.path.dirname(sv))
+                if os.path.normcase(acc) in have:
+                    continue
+                flavor = os.path.basename(os.path.dirname(os.path.dirname(os.path.dirname(acc))))
+                name = re.sub(r"[^\w#.-]", "_", flavor) or "wow"
+                key = name + "/" + os.path.basename(acc)
+                if key not in known and key not in out:
+                    out[key] = acc
+                    have.add(os.path.normcase(acc))
+    return out
+
+
 def local_files(acc: str) -> dict[str, str]:
     """rel. Pfad (mit /) -> voller Pfad. Nur *.lua in den SavedVariables (Konto und Charaktere)."""
     out = {}

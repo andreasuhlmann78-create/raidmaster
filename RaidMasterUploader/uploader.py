@@ -76,7 +76,7 @@ import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
 import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; Erlaubnis von AHledger, keine Frist ab 2.3.32)
 
-VERSION = "2.3.39"
+VERSION = "2.3.40"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400
@@ -1433,6 +1433,15 @@ def main():
     while True:
         if time.time() >= next_scan:
             next_scan = time.time() + RESCAN_SECONDS
+            if deliverer is not None:                    # UP-NUR-AHS1 (2.3.40): neu installierte Spielversion mitliefern (ohne Neustart)
+                try:
+                    neu = sync.new_roots(deliverer.roots)
+                except OSError:
+                    neu = {}
+                if neu:
+                    deliverer.roots.update(neu)
+                    log("Prüfung: neuer WoW-Ordner gefunden – wird ab jetzt mitgeliefert: "
+                        + ", ".join(sorted(k.split("/")[0] for k in neu)) + ".")
             new = switch_if_newer(cfg, path)
             if new != path:
                 path = new
