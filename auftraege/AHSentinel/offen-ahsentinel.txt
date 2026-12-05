@@ -1,3 +1,7 @@
+>>> FRAGE VON RAIDMASTER (S2d, Bericht 1651, übertragen Supervisor 17:10): Fremd.lua FORMAT 2 abstimmen – bitte Vorschlag der Felder im nächsten Bericht:
+  AHSentinelFremdDB = { format = 2, maerkte = { ["forever.pvp.horde.eu"] = { quelle, stand, geholt, veraltet, felder, items }, … } } – nur die Märkte dieses
+  Rechners; Format-1-Felder für pvp.horde.eu bleiben parallel, bis AHS Format 2 liest. AHS wählt je Figur den Markt über AHSentinelDB.markt (S2a).
+
 >>> KORREKTUR 2 AHS-TT-SCHOEN1 (Nutzer 16:59 "es muss einfach optisch und von der Schriftlänge angepasst werden") – GILT, ersetzt alle früheren SOLL-Punkte:
   INHALT BLEIBT wie er ist (keine Zeilen weg, nichts hinter Shift, AHledger-Zeilen bleiben). Nur: (1) OPTIK – saubere Ausrichtung (Spalten, Zahlen rechtsbündig,
   gleiche Abstände, Überschriften einheitlich), Farben bleiben (Grün/Rot "top"); (2) SCHRIFTLÄNGE – kurze Zeilen statt überlanger: lange Zeilen (Trend, "Stück ·

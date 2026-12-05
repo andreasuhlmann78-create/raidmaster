@@ -1,3 +1,9 @@
+>>> ABNAHME S2b Uploader 2.3.41 (9ebbc1c3, Zip md5 ee397a4c…) und S2c zentral (159055d9) – Supervisor 05.12. 17:10:
+  S2b: md5 = Bericht ✓; Tests selbst 396 ✓; liest nur Werte, nie Schlüssel; strenger Kennungs-Filter; Lieferung stoppt nie ✓. ANGENOMMEN -> main/download.
+  S2c: Tests selbst 406 ✓; nur Forever-Kennungen ohne "?", URL-sicher, ≤ 8 Märkte, ≤ 1/Std./Markt mit ETag, 429 bremst Lauf, eigener Zweig "maerkte" (nur neueste,
+  kein Vorgänger), Verlauf bleibt nur pvp.horde.eu ✓. ABWEICHUNGEN (a) kein /v1/markets, (b) eigener Zweig, (c) Reserve mit S2d – begründet, ANGENOMMEN.
+  ANGENOMMEN -> main, neuen Pin melden. Frage Format 2 an AHS übertragen.
+
 >>> AHS S2a GELIEFERT (0.65.578, angenommen 16:40): AHSentinelDB.markt = { ["<Name>-<Realm>"] = "<Kennung>" } (Kennung z. B. forever.pvp.horde.eu; ausserhalb
   Forever mit ".<realm>" am Ende, Regelsatz dort künftig auch "?" erlaubt). Nur belegte Kennungen. S2b/S2c können starten (stand.json NUR Kennungen, nie Schlüssel/Namen).
 
