@@ -1,8 +1,8 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 02.12.2026 08:39 · Version 0.9.104 (in download/, Spieltest bestanden 08:34)
+## Stand 05.12.2026 21:53 · Version 0.9.104 (in download/)
 download/ = 0.9.104 = neueste Version. Protokollfenster zeigt Text (PROT-LEER2), Testbericht FEHLER zuerst, Testroutine FEHLER 0.
-Keine offenen Aufträge.
+Keine offenen Aufträge. Blueposts-Hinweis "Eid des Lichts" (05.12.) geprüft: BS führt keine festen Dauern, nichts zu tun.
 
 ## Gerade in Arbeit
 Nichts angefangen.
@@ -21,6 +21,7 @@ Nichts angefangen.
 - 30.11. 19:23 (über Supervisor, BS-PLAK1): "Ja bitte" zu "zuerst messen, dann Option" (Plaketten für Freunde automatisch, nur ausserhalb Kampf).
 
 ## Wichtig zu wissen
+- Hilfsskripte jetzt in /home/claude/scratch (altes Scratchpad stillgelegt); rel2.sh/prom.sh vor Gebrauch auf Pfade prüfen.
 - Quelle /home/claude/BuffSentinel (kein Git; nach Neustart aus download/<letzte Zip> bzw. announce-Zip wiederherstellen!). Skripte im scratchpad:
   rel2.sh <alt> <neu> "<msg>" (Version, CHANGELOG, Zip als announce-Anhang, Nachbau 8×, addon_check, push – NICHT download/; bricht der
   Nachbau ab: Versionsschritt in toc/Core/CHANGELOG von Hand zurück), prom.sh <v> (nach ANGENOMMEN), rep2.sh <thema> "<msg>" < Text,
