@@ -1,0 +1,72 @@
+Markt-Tabellen täglich – 05.12.2026 (geplante Aufgabe, Lauf 05:38–05:44 MEZ)
+=========================================================================
+Ergebnis: Tabelle NICHT committet – Entscheid des Nutzers 25.11. 06:31 ("16.11. behalten", Fallzahl-Regel gilt weiter; dieselben 7 Zellen wie
+am 30.11.–04.12. liegen unter der Repo-Fassung 16.11.). Gegen gestern fällt keine Fallzahl. Neu: Befund MT-05a (Speicher, Fortsetzung MT-04a).
+Eintrag "MT-Prüfung 05.12.2026" unten in auftraege/AHSentinel/offen-ahsentinel.txt, Zeile im nachrichten-log.
+Committet: testberichte/markt/kern/2026-12-05.md, dieser Bericht, die Einträge. Repo-Tabelle bleibt Stand 16.11.
+
+Datenlage
+- Daten-Repo main: neuester Commit 05.12. 05:25 MEZ (< 36 Std.). Flacher Klon: Commit-Zeit je Datei nicht einzeln bestimmbar, Tage aus den Ordnernamen.
+  Neueste Daten in der Tabelle (datenBis): 05.12. 04:58 MEZ.
+- 40 Dateien, alle 4 Rechner; aktuell/ alle 4 gepackt (.lua.gz). Neu gegen gestern (35): tage/04.12. aller 4 Rechner und tage/05.12. NVITMSE
+  (alle gepackt). Keine Datei von gestern fehlt. Ungepackt nur noch 21.–23.11.
+- Byte-gleiche Kopien (entpackt per md5): aktuell = tage/04.12. für Laptop, JD5SLR5 und M6UO3AL; NVITMSE aktuell = tage/05.12. (41,8 MB entpackt,
+  grösste Datei; tage/04.12. NVITMSE 28,8 MB).
+- Laptop und NVITMSE teilen denselben Kern-Speicher (gleiches Konto, gleiches kern.since). Gleichstand im neuesten Kern-Tag (04.12.) und
+  Journalzeit -> Werkzeug nimmt Laptop. Nachgemessen: Kern beider Stände inhaltlich gleich (alle Wege, Summen identisch) – Wahl ohne Folgen.
+- Tests: test_kern_daten.py 20/20, test_markt_tabellen_alle.py 22/22, test_sv_gz.py 6/6.
+
+Befund MT-05a (Speicher, Fortsetzung MT-04a)
+  Erster Aufruf ohne Auslagerung (8 GB, kein Swap) nach 46 s vom System beendet (rc 137, Killed).
+  Mit 12-GB-Auslagerungsdatei: 40 Dateien rc 0 in 150 s (gestern 35 in 107 s); kern_abgleich.py rc 0 in 48 s. Werkzeug sollte Stände einzeln lesen und freigeben.
+
+Prüfung der neu gerechneten Fassung (nur im Arbeitsordner, verworfen)
+- Lädt in Lua (lupa) ok · 11 233 Bytes < 50 KB ok · keine Spieler-, Rechner- oder Realm-Namen (nur Zahlen und Schlüssel) ok · Zustände nur offen/durch ok ·
+  kern: nur Wege markt und gilde, 79 Zellen (30/49), alle p 0.0094..0.7381, n >= 30 ok · Teil alle: 3 Tage, weggelassen 0.
+- NICHT ok (Fallzahl-Regel gegen 16.11.): 7 Zellen weiter darunter (Entzaubern 2:4:a 1279 -> 825, 2:1:a 750 -> 597; Kaufen bis 0.6 21 -> 1,
+  bis 0.7 155 -> 9, bis 0.8 425 -> 293; Verkauf de bis 0.90 11 -> 2, de darüber 34 -> 21).
+
+Wellen je Band (Repo 16.11. -> heute; gestern in Klammern)
+  5-25   steigt 0.649 -> offen 1.130 (offen 1.155)
+  26-35  durch  0.149 -> durch 1.106 (offen 1.084)
+  36-45  offen  0.230 -> durch 1.070 (offen 1.046)
+  46-55  offen  0.453 -> durch 1.113 (durch 1.044)
+  56-60  offen  0.449 -> durch 0.969 (durch 1.080)
+  Alle 10 Tage. Gegen gestern: 26-35 und 36-45 von offen auf durch; Indizes bewegen sich um −0.111 bis +0.069.
+
+Entzaubern (Repo 16.11. -> heute; n, nKauf, Tabelle, Gewinn, Mindest; gegen gestern gleich ausser 3:6)
+  2:4:a 1279/1205/0.965/0.258/0.20 -> 825/770/0.971/0.225/0.20   (n unter 16.11.)
+  2:1:a 750/0/1.007/–/0.20         -> 597/0/0.990/–/0.20         (n unter 16.11.)
+  2:6:a 124/62/0.950/0.199/0.30    -> 266/225/1.012/0.275/0.20
+  2:3:a 20/0/0.947/–/0.20          -> 96/0/1.009/–/0.20
+  2:5:a 48/35/1.030/0.167/0.30 · 2:7:a n 15, Tabelle 1.022 · 3:6 n 6 (gestern 2–3), Tabelle 1.000, Mindest 0.20
+  2:2:a n 4, 2:3:w n 1, 2:8:a n 3, 3:2–3:5 n 2–3 (n < 5, nicht gewertet)
+  Mindestgewinn je Gruppe: 0.20 ausser 2:5:a 0.30, 2:2:a / 2:3:w / 2:8:a 0.25.
+
+Kaufstufen (Repo -> heute; n, Gewinn)
+  bis 0.6  21 +52.7 %  -> 1 +12 566.7 % (Einzelfall, n < 5)
+  bis 0.7  155 +39.5 % -> 9 +58.1 %
+  bis 0.8  425 +30.7 % -> 293 +31.9 %
+  bis 0.9  598 +17.5 % -> 649 +22.5 %
+  darüber  15 −6.5 %   -> 88 +3.1 %   (gestern 85 +4.8 %)
+
+Verkaufsquoten (heute; n je Stufe bis 0.90/0.97/1.03/1.10/darüber, Quote)
+  de:     2 · 25 · 61 · 11 · 21   Quote 0.50/0.40/0.64/0.31/0.61   (gleich)
+  misc:   48 · 23 · 38 · 24 · 48  Quote 0.56/0.65/0.71/0.67/0.73   (Stufe 3: 32 -> 38, 4: 23 -> 24, 5: 43 -> 48)
+  consum: 33 · 11 · 14 · 4 · 28   Quote 0.73/0.73/0.57/0.75/0.79   (Stufe 3: 13 -> 14)
+  kleine n: cloth 5/6/15/5/2 (gestern 5/5/13/5/2), gear2 6/2/6/2/9, herb 2/5/4/3/7, leather 1/3/4/2/4, gear3 1/1, metal 3/3/1/1 (gestern 2/2/1/1;
+  n < 5 bzw. kleine Gruppen, nicht gewertet)
+
+Teil kern: 3 Quellen, 79 Zellen (markt 30, gilde 49; gestern 30/49).
+  Weg markt weitergegeben (Brier 0.0357 < 0.0385, n 1 549 063; 0.0534 < 0.0572; 0.0573 < 0.0581).
+  Weg gilde weitergegeben (0.0843 < 0.0878; 0.0911 < 0.1016; 0.0901 < 0.1000).
+
+Kern-Abgleich (testberichte/markt/kern/2026-12-05.md)
+  Quellen je Konto der neueste Stand: Laptop, JD5SLR5, M6UO3AL (neuester Tag je 04.12. laut Daten im Stand).
+  Zellen, die nicht aufgehen: 0 / 0 / 0 (Ziel 0). "Kern hält ältere Fälle": 4 / 0 / 5 (kein Fehler, KERN-S1b).
+  Verkauf ausserhalb 95 %: 4 / 2 / 1 (gestern 3 / 1 / 1; neu Laptop misc:3 Kern 0.333 n 6 gegen Tabelle 0.711 n 38). -> kein KERN-ABGLEICH-Befund.
+
+Änderungen gegen gestern: Wellen 26-35 und 36-45 offen -> durch, 56-60 Index 1.080 -> 0.969; Verkauf misc:3/4/5, consum:3, cloth:2/3, metal steigen;
+Kaufen darüber 85 -> 88 (Gewinn +4.8 % -> +3.1 %); Entzaubern 3:6 n 2–3 -> 6; sonst Entzaubern und Kaufen gleich.
+Kern Weg markt Quelle 1 n 1 476 109 -> 1 549 063, Brier 0.0361 -> 0.0357 (Grundlinie 0.0389 -> 0.0385).
+Zweige ausser main nicht gelesen (Anweisung nimmt nur main).

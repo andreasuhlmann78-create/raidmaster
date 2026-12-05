@@ -10739,3 +10739,12 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     BEFUND MT-04a (Speicher, Fortsetzung MT-03b): ohne Auslagerung nach 26 s vom System beendet (rc 137, OOM, Prozess 6,1 GB, 8 GB, kein Swap).
       Mit 12-GB-Auslagerungsdatei: 35 Dateien rc 0 in 107 s (gestern 33 in 92 s). Werkzeug sollte Stände einzeln lesen und freigeben.
     KERN-ABGLEICH 04.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (Laptop, JD5SLR5, M6UO3AL – je Konto der neueste Stand) – kein Befund.
+>>> MT-Prüfung 05.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:38) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-05-0544-markt-tabellen.txt. Tests 20/20, 22/22, 6/6; neue Fassung lädt (lupa), 11 233 Bytes,
+    keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 49 Zellen (79), p 0..1, n >= 30 – ok. Fallzahlen weiter unter 16.11. (dieselben 7 Zellen wie 04.12.):
+    Entzaubern 2:4:a 1279 -> 825, 2:1:a 750 -> 597; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9, bis 0.8 425 -> 293; Verkauf de:1 11 -> 2, de:5 34 -> 21.
+    Gegen 04.12. keine fallende Fallzahl (Verkauf misc:3 32 -> 38, misc:5 43 -> 48, consum:3 13 -> 14; Kaufen darüber 85 -> 88; Entzaubern 3:6 -> 6).
+    40 Dateien, alle 4 Rechner, keine Datei von gestern fehlt (neu: tage/04.12. aller 4 Rechner, tage/05.12. NVITMSE, alle gepackt).
+    BEFUND MT-05a (Speicher, Fortsetzung MT-04a): ohne Auslagerung nach 46 s vom System beendet (rc 137, 8 GB, kein Swap).
+      Mit 12-GB-Auslagerungsdatei: 40 Dateien rc 0 in 150 s (gestern 35 in 107 s). Werkzeug sollte Stände einzeln lesen und freigeben.
+    KERN-ABGLEICH 05.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (Laptop, JD5SLR5, M6UO3AL – je Konto der neueste Stand) – kein Befund.
