@@ -1,0 +1,27 @@
+AHSentinel – SN-ZAEHLER1 ZWISCHENSTAND (Befund Supervisor 16:50, Nachträge 1–3) – Ursache noch NICHT belegt, Messung mit den Spieldaten nötig
+Projekt-Sitzung AHSentinel, 05.12.2026. Code 0.65.578 gelesen, Nachbau gemacht. Keine Änderung an SN-Dateien.
+
+1. NACHBAU (s525_sn_zaehler_nachbau, neues Mess-Szenario): Ziel wie im Bild (Max 14s01, 1000 Stück, Budget 5g), 5 Einzel-Angebote zu 14s, Kauf per Mausrad
+  über den Sniper. Ergebnis: Zähler zählt richtig – Verlauf 0/1000 Rest 5g -> … -> 5/1000 Rest 4g30, Gold weg 70s, spent 70s, spentByKey 70s.
+  Auch mit gleichzeitigem Wächter-Zusatzziel "w:<id>" desselben Items: alle 5 Käufe beim Ziel "i:<id>". Das Bild (0/1000 nach 5 Käufen) ist damit im
+  einfachen Ablauf NICHT nachzustellen.
+2. WAS IM CODE MÖGLICH IST (Verdacht, zu messen – je mit Beleg, wo es steht)
+  a) Gezählt wird beim Ziel, das beim Bestätigen unter dem Schlüssel steht (Sniper.lua CountItemBuy: "local t = self:GetTarget(b.key) or b.tgt").
+     Wird das Ziel zwischen Kauf und Bestätigung NEU angelegt (Sn:SetTarget ersetzt db.targets[key] durch eine neue Tabelle mit bought = 0, Sniper.lua
+     ~358/340), zählt der Kauf beim neuen Ziel; wird es nach dem Kauf neu angelegt, beginnt es wieder bei 0 (Chat dann "Ziel aktualisiert … Zähler neu –
+     vorher n Stück"). Aufrufer, die SetTarget wiederholt aufrufen können: Einkaufslisten (ShoppingLists.lua:204), Markt › Entzaubern "Zum Sniper"
+     (UI_MarketView.lua:868), Markt-Details Sniper-Knopf (1819), Gewinn-Fenster (UI_Profit.lua:286), Wächter (Watcher.lua:949), Sniper-Reiter.
+  b) Chat "Gekauft: 1x … für 14s" schreiben Sniper (Sniper.lua:679/3808) UND Kaufen › Einkauf (Buy.lua:1283) mit GLEICHEM Text – der Chat allein belegt
+     den Weg nicht. Kaufen › Einkauf zählt nicht beim Sniper-Ziel (richtig so).
+  c) Bronzene 6/1000, Budget −1g05 statt höchstens 89s70: "Rest" ist min(Budget − gezählt, Budget − ECHTER Gold-Abgang seit dem ersten Kauf ohne die Käufe
+     anderer Sniper-Ziele) – SN-B10 (3)/TB189-5 Gold-Sicherheit (Sniper.lua Sn:Remaining). Gold, das in derselben Zeit für etwas ANDERES ausging (Kaufen ›
+     Einkauf – zählt nicht in Sn.spentByKey –, Händler, Reparatur, Porto), wird als "nicht zuordenbar" vom Rest abgezogen (gewollt: nie über Budget).
+     15s35 Unterschied passen dazu, wenn in der Zeit z. B. Einkauf-Käufe liefen. Verdacht, zu messen.
+3. NACHTRAG 3 (Einkauf-Liste zeigt vom Sniper gekaufte Angebote): BELEGT im Code – der Sniper markiert ein Angebot nur bei FEHLSCHLAG als weg
+  (Sniper.lua:1211/2318 A:HideDeadOffer), nach einem ERFOLGREICHEN Kauf nicht. Kaufen › Einkauf filtert nur weg-markierte (A:FilterDead) -> gekaufte bleiben
+  in der Liste aus dem letzten Scan stehen (grau, "noch nicht bestätigt"), bis neu gesucht wird. VORSCHLAG ohne SN-Änderung: Ledger.lua (Le:OnPurchaseEvent,
+  bekommt jeden bestätigten Kauf mit Angebot) ruft A:HideDeadOffer(itemID, auctionID, Preis, Menge, "gekauft") und meldet BUY_CHANGED -> die Einkauf-Liste
+  blendet es sofort aus. Bitte freigeben (Ledger.lua ist keine SN-Datei; Verhalten im Sniper unverändert).
+4. NÄCHSTER SCHRITT (Messung): Spieldaten nach den Käufen 16:3x (AHSentinel.lua vom PC) – darin belegen: Ledger-Buchungen mit Weg (src sniper/buy) und Zeit,
+  db.sniper.targets["i:<Stirnband>"] (bought/spent/added – ein spätes "added" belegt a), Protokoll SNIPER/KAUF. Beim Nutzer angefragt (17:0x).
+  Bis dahin weiter mit AHS-TT-SCHOEN1 (Entscheid 17:03) und S2d.
