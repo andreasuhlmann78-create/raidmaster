@@ -1,3 +1,15 @@
+>>> ABNAHME-NACHPRÜFUNG 2.3.39 LIVE + BEFUND GEHIRN-SPRUNG1 (Supervisor 05.12. 06:55):
+  download/RaidMasterUploader.zip md5 9dc124ed = angenommene Zip ✓; zentral/gehirn.py auf main = Prüfzweig 9da4a604 ✓. Cloud-Pin auf 166ce3f1 gehoben,
+  Lauf 05:53 UTC grün, auswertung/Param.lua mit markt = "forever.pvp.horde.eu" und status je Item ✓. RM-PIN1 (1)(2) damit erledigt; (3) bleibt offen.
+  BEFUND GEHIRN-SPRUNG1 (Verdacht, zu messen): zwei Läufe 25 Min. auseinander, gleiche Daten-Lage, sehr verschiedenes Ergebnis:
+    05:43 UTC (47e4921f): "Parameter für 3000 Items (143373 Byte), k 0.25; Prüfstein 6855 Fälle, MdAPE alt 0.1068 / neu 0.1111; an = nein"
+    05:53 UTC (166ce3f1): "Parameter für 2323 Items (150969 Byte), k 2; Prüfstein 0 Fälle, MdAPE None; an = nein (zu wenige Fälle (0 < 200) –
+                          Scan und Tabelle ≤ 6 Std. auseinander nötig)"
+  Eigener Scan 05:40 UTC und AHledger-Tabelle stündlich liegen weit unter 6 Std. auseinander. Bitte Ursache belegen: Verbraucht der erste Lauf die
+  "ungelesenen" eigenen Scans (eigen.py "2 neue Zeilen, noch 2 ungelesen"), sodass der zweite keine Fälle mehr findet? Warum k 0.25 -> 2 und
+  3000 -> 2323 Items? Soll: gleiches Ergebnis bei gleicher Lage (Prüfstein aus allen gespeicherten eigenen Scans, nicht nur neuen), Test mit zwei
+  Läufen hintereinander. Bis dahin an = nein – das ist sicher (AHS wendet nichts an).
+
 >>> BEFUND/AUFTRAG RM-PIN1 + UP-2.3.39-LIVE (Supervisor 05.12. 06:50) – DRINGEND, vor allem anderen:
   (1) BEHOBEN durch Supervisor: Der Job-Repo-Workflow holte den Uploader-Code fest auf e0a801d7 (2.3.37). ZEN-500, eigen-3 und GEHIRN-PLUS Stufe 1 liefen
       deshalb NIE in der Cloud; auswertung/ im Zweig verlauf hatte nur aktivitaet.json. Pin jetzt auf 47e4921f (angenommen), Lauf 05:43 UTC grün:
