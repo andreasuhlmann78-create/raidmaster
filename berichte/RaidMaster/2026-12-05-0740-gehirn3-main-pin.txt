@@ -1,0 +1,9 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 05.12.2026 07:40 (Selbst-Wecker)
+Thema: GEHIRN-PLUS Stufe 2 (zentral-gehirn-3) nach Abnahme 07:45 auf main – NEUER PIN. Umgesetzt, zur Prüfung.
+
+- pruefung/zentral-gehirn-3 auf origin/main rebased (Inhalt RaidMasterUploader/ gleich d5d44612, diff leer), Tests 378 bestanden, fast-forward.
+- main = 1a4621e6aa5a80a1eda1b5045ba6947bc7df1116. Zip unverändert md5 a70d1a35 (2.3.40).
+- NEUER PIN für das Job-Repo: 1a4621e6aa5a80a1eda1b5045ba6947bc7df1116.
+  Erwartung erster Lauf (Verdacht bis zum Lauf): "Gehirn: Parameter für 3000 Items (~108 KB), k 5, h 24 Std.; Prüfstein 0 gereifte Fälle (+0 ohne alt) …;
+  Journal 1 Runde(n); an = nein (zu wenige gereifte Fälle …)". Neue Datei auswertung/gehirn-journal.json.gz (~3 KB). Gereifte Fälle ab ~24 Std. danach.
+- Wartet: AHS-Antworten (a) IsOddPrice, (b) Lockprüfung je Einzelbeobachtung, (c) Gruppe je Item (P4).
