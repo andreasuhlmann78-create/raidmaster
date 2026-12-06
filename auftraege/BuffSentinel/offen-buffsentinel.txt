@@ -1,3 +1,18 @@
+>>> AUFTRAG BS-PLAK2 (ENTSCHEID NUTZER 06.12. 09:04, Supervisor 09:05) – Freundes-Namensplaketten NICHT ständig <<<
+  Wortlaut: "BS soll nicht ständig die Namensschilder der Freunde sichtbar machen … nur ausserhalb Stadt, Dorf und natürlich im Dungeon oder PvP."
+  SOLL (ersetzt "immer an" aus BS-PLAK1, Option bleibt, Standard an):
+    - In Instanzen (Dungeon, Schlachtzug, Schlachtfeld/PvP, Arena – IsInInstance) -> Freundes-Plaketten AN.
+    - Ausserhalb von Instanzen: in Stadt/Dorf (Rastgebiet, IsResting() == true) -> AUS; draussen (IsResting() == false) -> AN.
+    - Anlässe: PLAYER_ENTERING_WORLD, PLAYER_UPDATE_RESTING, ZONE_CHANGED_NEW_AREA, Kampfende (holt Verhindertes nach). Im Kampf NIE setzen, nur vormerken
+      (geschützte Einstellung; keine Sperre ohne Zeitlimit – das Kampfende kommt immer). Nur setzen, wenn der Sollwert sich ändert (kein Dauer-Setzen).
+    - Beide Schalter wie 0.9.105 (nameplateShowFriends + nameplateShowFriendlyPlayers, nur die der Client kennt). Option aus -> alter Wert (db.plateOld) zurück.
+    - Keine Chat-Meldung bei jedem Wechsel (höchstens die bisherige einmalige Erklärung der Option, angepasst: "… an draussen und in Instanzen, aus in Städten").
+    - Zeile PLAKETTE im Protokoll je Wechsel: Ort (Instanz/Rast/draussen), Soll, Ist nach Zurücklesen.
+  Verdacht, zu messen: ob IsResting() in Forever auch kleine Dörfer ganz abdeckt (oft nur um das Gasthaus). Im Bericht nennen; falls Dörfer nicht erkannt
+    werden, Plan vorschlagen (z. B. Liste der Dorf-Gebiete über C_Map) – nicht raten.
+  TESTS + Gegenprobe (0.9.105 = immer an): Stadt -> aus; draussen -> an; Instanz in einer Stadt-Zone -> an; Wechsel im Kampf -> erst nach Kampfende;
+    gleicher Ort mehrmals -> genau 1 Setzen; Option aus -> alter Wert; Locales EN/DE + 10, CHANGELOG EN/DE.
+
 HINWEIS AUS BLUEPOSTS (Supervisor 05.12. 21:58, NIEDRIG, Zweitquelle classicwowforever.com, Client 71309): Paladin "Eid des Lichts" dauert laut Client 1 Std. statt
   5 Min. Falls BuffSentinel Dauern fest führt: aus dem Client lesen (nicht geprüft, Verdacht, zu messen).
 
