@@ -1,0 +1,32 @@
+AHSentinel – PLAN AHS-STARTPREISE1 (Auftrag 05.12. 22:30, Nachträge 22:35 und 23:30) – Plan zuerst, noch kein Code
+Projekt-Sitzung AHSentinel, 06.12.2026. Code 0.65.585 (in Arbeit) gelesen. Datei raidmaster/startpreise/AHSentinel_Start.lua ist noch NICHT im Repo.
+
+1. DATEI IM ADDON
+  - AHSentinel_Start.lua wird bei jeder Veröffentlichung UNVERÄNDERT aus raidmaster/startpreise/ ins Addon kopiert (Bau-Schritt, md5 im Bericht) und in der
+    .toc VOR Fremd.lua geladen. Setzt nur die globale Tabelle AHSentinelStartDB (kein Code).
+  - Fehlt die Datei beim Bauen: Bau bricht ab (kein stilles Weglassen), solange sie in der .toc steht.
+2. PRÜFUNG BEIM LADEN (neu F:StartDB() in Fremd.lua, einmal je Sitzung gemerkt)
+  - gültig nur wenn: type == table, format == 1, markt == Kennung der Figur (F:MyKennung(), S2a; ohne Kennung: "forever.pvp.horde.eu" wie Format 1),
+    items ist Tabelle und die Zahl der Zeilen == items_anzahl, felder == {"wert","quelle"}. Sonst: still ignorieren + eine Diag-Zeile STARTWERTE (Grund).
+  - Zählen der Zeilen einmal beim ersten Zugriff (in einer Hintergrund-Aufgabe mit Pausen, nicht beim Login-Bild; Grösse ≤ 200 KB roh).
+3. WO DER STARTWERT GILT (Gold-Sicherheit)
+  - NUR über A:MarketValueBlend(itemID, { start = true }) – als UNTERSTE Quelle: nur wenn Gehirn (Param), eigener Scan und AHledger-Datei/-Addon für das
+    Item nichts liefern. Rückgabe Quelle "start", info { stand, q = "e|m|a" }.
+  - Ohne { start = true } liefert MarketValueBlend wie bisher NIE einen Startwert. Aufrufer mit start = true (nur Anzeige/Schätzung): Item-Tooltip,
+    Markt-Details (UI_MarketView), Einkaufslisten-Schätzung (ShoppingLists "Kosten ca."). NICHT: Sniper, Kaufen › Einkauf, Verkaufen-Preis, Lohnt-bis/Kern,
+    Wächter, Übersicht-Mondpreis-Prüfung (UI_Overview), Comfort-Hinweise. A:GetMarketValue bleibt unverändert eigen (Sniper/Kauf lesen nur das).
+  - Eigener Scan des Items ersetzt ihn sofort (Reihenfolge oben); nichts wird in history/PD7/Charts gespeichert.
+4. ANZEIGE
+  - Tooltip-Zeile "Startwert (Stand <Datum>)" mit dem Wert (12 Sprachen), grau. Quelle e/m/a nur im Entwicklermodus (wie Entscheid 23:08 für Gehirn).
+  - Hilfe › Quellen / Credits: ein Satz "Hast du das Addon AHledger installiert, liest AHSentinel dessen Preise (für alle Spieler)." (keine Werbung) und ein
+    Satz zu Startwerten ("mitgelieferte Startwerte, Stand <Datum>, bis eigene Scans da sind"). Nennung AHledger bleibt.
+5. TESTS (je mit Gegenprobe 0.65.585)
+  a) gültige Datei, Item ohne andere Quelle -> Tooltip "Startwert (Stand …)"; b) eigener Scan da -> eigener Wert, kein Startwert; c) AHledger da -> AHledger;
+  d) falscher markt / format 2 / items_anzahl falsch -> ignoriert + Diag; e) A:GetMarketValue, Sniper-Grenze, Einkauf, Verkaufen-Preis, Lohnt-bis mit und ohne
+  Datei Kupfer-gleich (Gold-Sicherheit); f) Datei fehlt -> keine Lua-Fehler; g) Laden 200-KB-Datei: Speicher (KB) und Zeit je Bild gemessen (Nachbau, Ziel
+  < 16 ms je Bild); h) 12 Sprachen. Zip-Grösse vorher/nachher im Bericht.
+6. FRAGEN AN SUPERVISOR
+  (1) Kennung ohne S2a-Eintrag (Figur noch nie gescannt): Startwerte für "forever.pvp.horde.eu" annehmen (wie Fremd Format 1) – ja?
+  (2) Einkaufslisten-Schätzung mit Startwert erlaubt (nur "Kosten ca.", kein Kauf)? Sonst nur Tooltip + Markt-Details.
+  (3) Soll der Startwert in Profit/Heute-tun-Schätzungen (nur Anzeige) erscheinen? Plan: nein (Empfehlungen führen zu Kauf-/Verkaufsentscheiden).
+Umsetzung sobald die Datei im Repo liegt und der Plan freigegeben ist.
