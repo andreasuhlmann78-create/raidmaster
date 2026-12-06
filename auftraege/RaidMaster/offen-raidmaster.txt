@@ -220,6 +220,25 @@ ABNAHMEN (Supervisor 06.12. 07:28)
   - AHLEDGER_KEY: Auftrag an Homezugriff (auftraege/nachricht-homezugriff-ahledger-schluessel-2026-12-06.txt). Kommt der Schlüssel, holt historie.py mit
     range 30d zuerst die Horde, dann die Allianz-Märkte (waehle_markt je range) – so gewollt.
 
+>>> VORRANG 1 – HIST-VOLLGAS1 (ENTSCHEID NUTZER 06.12. 07:38: "Volles Tempo fahren, 5 % unter max") – Supervisor 07:40 <<<
+  Ziel: Allianz-Geschichte (4 Märkte) HEUTE statt Mittwoch. Drei Teile, je Prüfzweig, Test + Gegenprobe, sofort melden:
+  (1) TEMPO = 95 % der erlaubten Grenze, nach Zeit und Schlüssel (Grenzen aus der AHledger-Doku, belegt):
+      ohne Schlüssel bis 09.12. 23:59 UTC: 300/Min. -> 285/Min.;  ohne Schlüssel ab 10.12.: 30/Min. -> 28,5/Min.;  mit Schlüssel: 300/Min. -> 285/Min.
+      Umsetzen als Takt ab BEGINN des vorigen Abrufs (wie HIST-TAKT): 60/285 = 0,2105 s bzw. 60/28,5 = 2,105 s; Umschaltzeit als Konstante mit Datum.
+      Eine Verbindung schafft bei Antwort 0,16–0,7 s nur ~90–200/Min. -> für 285/Min. höchstens 2 gleichzeitige Abrufe mit EINEM gemeinsamen Takt
+      (Token-Bucket über beide; nie mehr als 285 in einem gleitenden 60-s-Fenster – im Test nachweisen). Der Stunden-Job (ahledger.yml, wenige Abrufe/Std.)
+      zählt mit: Kette pausiert zwischen :15 und :20 jeder Stunde ODER Grenze 280/Min. – du wählst, begründen.
+      SCHUTZ: jede 429 -> Takt ×2 (wie bisher, nie schneller nach 429); 3× 429 in einem Lauf -> Lauf endet, nächster Lauf auf altem Takt 2,2 s, Meldung
+      im Protokoll; Retry-After beachten. Speicher/Sicherung: mehr Items je Lauf -> h/neu/ alle ~500 Items sichern; REST_JE_LAUF und MAX_DAUER passend
+      (Workflow-Grenze 25 Min.); Spitzenspeicher gegen gs-lang 1'200 MB messen.
+  (2) KETTE OHNE PAUSE: historie.yml stösst am Ende selbst den nächsten Lauf an (workflow_dispatch wie das Training aus ahledger.yml, permissions actions:
+      write), solange das Ergebnis "weiter" ist; bei "fertig", "keine_tabelle", "gebremst", "fehler" -> kein Anstoss (nie Endlosschleife). Vorlage der yml in
+      deinem Zweig, ich setze sie im Job-Repo ein.
+  (3) ALLIANZ-TABELLEN JETZT: eigener Commit = a3ec5732 (heutiger Pin ahledger.yml/training.yml) + NUR markt-allianz1 (maerkte.py, verlauf_maerkte.py,
+      zentral.py + Tests), KEINE Gehirn-Änderung. Diff gegen a3ec5732 nur diese Dateien. Ich setze ahledger.yml darauf und stosse ihn an -> Zweig "maerkte"
+      entsteht -> historie.yml (main + allianz-hist + (1) + (2)) startet. Die Staffel heute ~20:40 UTC (2185503f) bleibt wie angenommen.
+  Reihenfolge: (3) zuerst (klein, sofort), dann (1)+(2). Schätzung (Verdacht, zu messen): ~28'000 Abrufe bei ~200–285/Min. ≈ 2–3 Std. reine Abrufzeit.
+
 >>> HISTORIE HORDE 7d FERTIG (Supervisor 06.12. 05:05) <<<
   Lauf 22 (03:41–03:57 UTC, botserver-lang): 332 Abrufe, Ende "alle geholt"; GESAMT 7'218 Items mit 7-Tage-Geschichte, 0 ohne, offen 0. Über alle Läufe 1–22:
   0× 429/403, zwei 502-Abbrüche (Lauf 5, 9) vor der Korrektur 502b. Kette beendet.
