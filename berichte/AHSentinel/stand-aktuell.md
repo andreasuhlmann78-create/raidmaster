@@ -1,26 +1,26 @@
-# Stand 06.12.2026 14:30 · Version 0.65.598 veröffentlicht (Item-Gruppen nach jedem Scan, Wächter mit Gehirn-Marktwert) · 0.65.599 gebaut · DAUERLAUF, Wecker 15 Min.
+# Stand 06.12.2026 15:23 · Version 0.65.598 veröffentlicht · 0.65.599 bereit (wartet HANDEL1-Beleg) · 0.65.600 FULL läuft · DAUERLAUF, Wecker 15 Min.
 
 ## Gerade in Arbeit
-- 0.65.599 /tmp/claude-0/ahs599 (Basis 598): "Eintrag von Hand" (Books Hand*, UI_Ledger ShowHand, 27 Texte, CHANGELOG). Test s566 im Scratchpad, noch nicht gelaufen.
+- 0.65.600 /tmp/claude-0/ahs600 (Basis 599): AHS-LISTE-KLICKKAUF1. FULL läuft (/tmp/claude-0/full600.txt). Test s567 PASS (12 Sprachen).
+- 0.65.599 "Eintrag von Hand": Zip /tmp/claude-0/rel/AHSentinel-0.65.599.zip (md5 e700bcc5), build599, FULL 829/0, addon_check OK. Noch NICHT veröffentlicht.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.599 testen (s566 mit/ohne UI_REAL, 12 Sprachen, Gegenprobe 598, s10_layout_fill, s404, s565, s532, s272), FULL. Veröffentlichung laut Supervisor
-   "nicht vor HANDEL1-Beleg" – bis dahin bereit halten.
-2. AHS-LISTE-KLICKKAUF1 (Plan 1355, freigegeben 14:27: Feld "Max" je Zeile, kein Budget, 15 s; Zeile sagt "1. Klick sucht, 2. Klick kauft"). Buy.lua-Freigabe nur dafür.
+1. Antwort Supervisor: "nicht vor HANDEL1-Beleg" = Veröffentlichung? (Bericht 599-bereit-wartet). Bis dahin 599/600 zurückhalten.
+2. Nach FULL 600: Zip 600 (list600 = list599), addon_check, Bericht.
 3. Startdatei ~21:40 CH einbinden (raidmaster/startpreise), toc vor Fremd.lua, Zip-Liste, Zip-Grösse messen.
 4. Nach Uploads: HANDEL-Zeilen, ROH-1C-Zeilen auswerten.
 
 ## Offen beim Nutzer
-- Im Spiel: 1 Verkauf + 1 Einkauf per Handelsfenster, dann Upload (Beleg AHS-HANDEL1).
+- Im Spiel: 1 Verkauf + 1 Einkauf per Handelsfenster, dann Upload (Beleg AHS-HANDEL1) – davon hängt die Veröffentlichung von 599/600 ab.
 - Nach einem Vollscan Upload (ROH-1C-Zeilen für SICHT-593e).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 12:55/12:56 "Eintrag von Hand" bauen, mit Zurücksetzen + Letzten Eintrag rückgängig. 13:52 Klickkauf in der Einkaufsliste ("Vorsicht auf die Daten") + Gesamtkosten.
+- 14:27 Supervisor: Plan Klickkauf freigegeben (Max je Zeile, kein Budget, 15 s, "1. Klick sucht, 2. Klick kauft").
+- 15:10 Nutzer: Hinweis für BuffSentinel (bannbare Zauber im Kampflog) – als Bericht an den Supervisor weitergegeben.
 
 ## Wichtig zu wissen
-- NEUE ARBEIT NUR IN NEUER KOPIE – nie in der Kopie, die FULL gerade prüft. Während FULL keine Lua-Läufe.
-- "ohne UI_REAL" = Variable ungesetzt. pub.sh macht git stash/pop: lokale Test-Änderungen VOR pub.sh committen oder wegräumen.
-- Zeit-Tests (s264, s261) schwanken unter Last: FAIL im FULL allein nachmessen (598: s264 16.9 ms im FULL, allein 6.8–8.7 ms).
-- Lua: "a and f()" liefert nur EINEN Wert; "x and nil or y" ergibt immer y (beides in 598 von Tests gefunden).
-- Forever-Rechnung: Feld 4 (bid) = Gesamtpreis, Feld 5 (buyout) = Menge.
-- Buchhaltung-Infozeile: immer p:FitInfo(Liste); Ledger predP/predH/dev2. Neue Addon-Datei -> auch in listNNN.txt. BK:Position gibt ZWEI Zahlen zurück.
+- NEUE ARBEIT NUR IN NEUER KOPIE; während FULL keine Lua-Läufe. "ohne UI_REAL" = Variable ungesetzt. pub.sh: Tests vorher committen.
+- Kauf im Sim nur mit Sim.hardware = true (wie Knopf-Klick im Spiel). Ware (Stapel > 1) = Commodity: Preis holen, dann bestätigen.
+- Ledger-Quelle bleibt "buy" (Doppelt-Prüfungen); Herkunft Liste = Feld via.
+- Zeit-Tests (s264, s261) schwanken unter Last: FAIL im FULL allein nachmessen.
+- Forever-Rechnung: Feld 4 = Gesamtpreis, Feld 5 = Menge. BK:Position gibt ZWEI Zahlen zurück.
