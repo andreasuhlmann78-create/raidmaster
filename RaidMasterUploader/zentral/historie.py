@@ -17,6 +17,10 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
     nach dem Beginn des vorigen (Rest; die Top behalten zusätzlich 3 s Pause) -> nie mehr als 27,3/Min. MIT Schlüssel 1,5 s Pause, bis 800 je Lauf.
     Nach 429/503 gilt der Faktor (×2, höchstens 6 s) auch für den Takt.
   * Mit Schlüssel (30d) gilt jedes Item ohne 30d als offen – noch nie geholte Items bekommen also direkt 30d (nicht erst 7d).
+  * HIST-SICHERN A (Bericht 06.12. 02:50, Vorschlag A): Zwischensicherungen (alle SICHERN_ALLE) schreiben NUR eine kleine Datei h/neu/<Lauf>-<n>.json.gz
+    mit den neuen Antworten ({id: {range: Antwort}}) – kein Block wird dafür gelesen oder neu geschrieben. Zu Beginn JEDES Laufs werden alle h/neu/-Dateien
+    in ihre Blöcke zusammengeführt (jeder berührte Block 1× lesen + 1× schreiben, die neu-Dateien im selben Commit entfernt). Leser (hist_train) lesen
+    Blöcke + h/neu/ (neuere Datei gewinnt je range). Jede Sicherung meldet Dateien, MB und Sekunden.
   * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
 Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
@@ -63,6 +67,9 @@ MAX_ANTWORT = 2 * 1024 * 1024
 SICHERN_ALLE = 100
 FALSCHER_PFAD = 5
 NACHLADEN_TAGE = 0                 # 0 = kein tägliches Nachladen (Begründung oben)
+
+
+NEU = "h/neu/"                     # HIST-SICHERN A: Zwischensicherungen nur anhängen (eine kleine Datei je Sicherung), Blöcke 1× je Lauf zusammengeführt
 
 
 def block_pfad(iid: int) -> str:
@@ -127,10 +134,15 @@ class Historie:
                      "fertig": {}, "nicht_vor": index.get("nicht_vor") or 0, "laeufe": int(index.get("laeufe") or 0)}
         return head, files, index
 
-    def _sichern(self, head, files, index, bloecke: dict) -> tuple[str, dict]:
-        entries = dict(files)
+    def _sichern(self, head, files, index, bloecke: dict, entfernen=()) -> tuple[str, dict]:
+        """bloecke: {Pfad: Inhalt} (Blöcke oder h/neu/-Dateien) schreiben, entfernen: Pfade aus dem Baum nehmen; dazu index.json. Ein Commit."""
+        t_an = self.clock()
+        entries = {p: s for p, s in files.items() if p not in set(entfernen)}
+        groesse = 0
         for p, inhalt in bloecke.items():
-            entries[p] = self.api.blob(gzip.compress(json.dumps(inhalt, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
+            roh = gzip.compress(json.dumps(inhalt, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0)
+            groesse += len(roh)
+            entries[p] = self.api.blob(roh)
         entries[INDEX] = self.api.blob(json.dumps(index, sort_keys=True, separators=(",", ":")).encode("utf-8"))
         base = self.api.tree_of.get(head) if head else None
         tree = self.api.make_tree(entries, base=base, old=files if base else None)
@@ -140,12 +152,49 @@ class Historie:
         elif not self.api.create_ref(ZWEIG, commit):
             self.api.set_ref(ZWEIG, commit)
         neu_head = self.api.head(ZWEIG)
-        return neu_head, {e.get("path"): e.get("sha") for e in self.api.tree(neu_head)}
+        neu_files = {e.get("path"): e.get("sha") for e in self.api.tree(neu_head)}
+        self.log(f"Historie: Sicherung – {len(bloecke)} Datei(en), {len(entfernen)} entfernt, {groesse / 1048576:.2f} MB, {self.clock() - t_an:.0f} s.")
+        return neu_head, neu_files
+
+    def _zusammenfuehren(self, head, files, index) -> tuple[str, dict]:
+        """HIST-SICHERN A: alle h/neu/-Dateien (älteste zuerst) in ihre Blöcke; jeder Block 1× gelesen + 1× geschrieben; ein Commit. Eine unlesbare
+        neu-Datei bleibt liegen (nichts verloren); ein GitHub-Fehler bricht ab, BEVOR etwas entfernt wird."""
+        neu = sorted(p for p in files if p.startswith(NEU) and p.endswith(".json.gz"))
+        if not neu:
+            return head, files
+        bloecke: dict[str, dict] = {}
+        fertig = []
+        for q in neu:
+            try:
+                teil = json.loads(gzip.decompress(self.api.blob_text(files[q])).decode("utf-8"))
+            except (ValueError, OSError):
+                self.log(f"Historie: {q} unlesbar – bleibt liegen.")
+                continue
+            for iid, ranges in teil.items():
+                p = block_pfad(int(iid))
+                if p not in bloecke:
+                    block = {}
+                    if files.get(p):
+                        roh = self.api.blob_text(files[p])
+                        try:
+                            block = json.loads(gzip.decompress(roh).decode("utf-8"))
+                        except (ValueError, OSError):
+                            self.log(f"Historie: {p} unlesbar – Block neu begonnen.")
+                    bloecke[p] = block
+                eintrag = _je_range(bloecke[p][iid], RANGE_MIT) if iid in bloecke[p] else {}
+                eintrag.update(ranges)
+                bloecke[p][iid] = eintrag
+            fertig.append(q)
+        if not fertig:
+            return head, files
+        self.log(f"Historie: {len(fertig)} Zwischensicherung(en) in {len(bloecke)} Block/Blöcke zusammengeführt.")
+        return self._sichern(head, files, index, bloecke, entfernen=fertig)
 
     def lauf(self) -> str:
         t0 = self.clock()
         r = self.range
         head, files, index = self._lesen()
+        head, files = self._zusammenfuehren(head, files, index)           # HIST-SICHERN A: Zwischensicherungen des letzten Laufs (auch nach Abbruch)
         if t0 < float(index.get("nicht_vor") or 0):
             self.log(f"Historie: gebremst bis {time.strftime('%d.%m. %H:%M', time.gmtime(index['nicht_vor']))} UTC – 0 Abrufe.")
             return "gebremst"
@@ -177,7 +226,14 @@ class Historie:
         wahl = [(i, erst_p) for i in top_offen] + [(i, rest_p) for i in rest_offen[:grenze]]
         art = f"Top {ERSTLAUF}: {len(top_offen)} offen, Rest bis {grenze}"
         letzter_beginn = None
-        bloecke: dict[str, dict] = {}
+        teil: dict[str, dict] = {}                                         # HIST-SICHERN A: {id: {range: Antwort}} seit der letzten Sicherung
+        nr = [0]
+
+        def neu_datei() -> dict:
+            if not teil:
+                return {}
+            nr[0] += 1
+            return {f"{NEU}{int(t0)}-{nr[0]:03d}.json.gz": dict(teil)}
         abrufe = ok = 0
         erfolg = False
         ohne_erfolg_404 = fehler_folge = 0
@@ -249,29 +305,18 @@ class Historie:
                 if not index.get("schema"):
                     index["schema"] = schluessel(obj)
                     self.log("Historie: Aufbau der Antwort (nur Schlüssel): " + ", ".join(index["schema"]) + ".")
-                p = block_pfad(iid)
-                if p not in bloecke:
-                    block = {}
-                    if files.get(p):
-                        roh = self.api.blob_text(files[p])        # GitHub-Fehler hier -> Abbruch OHNE leeren Block (sonst ginge der Block verloren)
-                        try:
-                            block = json.loads(gzip.decompress(roh).decode("utf-8"))
-                        except (ValueError, OSError):
-                            self.log(f"Historie: {p} unlesbar – Block neu begonnen.")
-                    bloecke[p] = block
-                eintrag = _je_range(bloecke[p][str(iid)], RANGE_MIT) if str(iid) in bloecke[p] else {}
-                eintrag[r] = obj
-                bloecke[p][str(iid)] = eintrag
+                teil.setdefault(str(iid), {})[r] = obj                    # HIST-SICHERN A: nur sammeln, kein Block lesen
                 items.setdefault(str(iid), {})[r] = [200, int(t), len(body)]
                 ok += 1
                 if ok % SICHERN_ALLE == 0:
-                    head, files = self._sichern(head, files, index, bloecke)
-                    bloecke = {}
+                    head, files = self._sichern(head, files, index, neu_datei())
+                    teil = {}
         except Exception as e:  # noqa: BLE001 – AHL-HIST1-502b: Geholtes nicht verlieren, dann den Fehler weitergeben
             if abrufe:
                 try:
-                    self._sichern(head, files, index, bloecke)
-                    self.log(f"Historie: Lauf bricht ab ({type(e).__name__}) – {sum(len(b) for b in bloecke.values())} geholte Item(s) vorher gesichert.")
+                    n_teil = len(teil)
+                    self._sichern(head, files, index, neu_datei())
+                    self.log(f"Historie: Lauf bricht ab ({type(e).__name__}) – {n_teil} geholte Item(s) vorher gesichert.")
                 except Exception as e2:  # noqa: BLE001
                     self.log(f"Historie: Sichern vor dem Abbruch scheiterte ({type(e2).__name__}: {str(e2)[:200]}).")
             raise
@@ -280,7 +325,7 @@ class Historie:
         if rest == 0:
             index["fertig"][r] = int(self.clock())
         if abrufe:
-            self._sichern(head, files, index, bloecke)
+            self._sichern(head, files, index, neu_datei())
         mit = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 200)
         ohne = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 404)
         med = sorted(zeiten)[len(zeiten) // 2] if zeiten else 0.0

@@ -162,35 +162,90 @@ class Schnell(unittest.TestCase):
         self.gh.st_art, self.gh.st_ab, self.gh.st_n, self.gh.st_treffer, self.gh.st_nur = art, ab, n, 0, nur
         self.api.sleep = lambda s: None
 
-    def test_abbruch_beim_block_lesen_sichert_geholtes_und_leert_keinen_block(self):
-        self.lauf()                                                                    # Lauf 1: 513 Items in Blöcken
-        n1 = len(self.net.calls)
-        index1, bloecke1 = self.zweig()
+    def test_fehler_beim_zusammenfuehren_nichts_verloren_dann_nachgeholt(self):
+        """HIST-SICHERN A: Lauf 1 -> nur h/neu/; Lauf 2 führt zu Beginn zusammen (Blöcke entstehen). Scheitert in Lauf 3 das Lesen der Blöcke beim
+        Zusammenführen, endet der Lauf OHNE Abruf, nichts wird entfernt; Lauf 4 holt das Zusammenführen nach."""
+        self.lauf()
+        _, roh1 = self.zweig(roh=True)
+        self.assertTrue(roh1 and all(p.startswith(historie.NEU) for p in roh1))        # Lauf 1: nur Zwischensicherungen, kein Block
+        self.stunde()
+        self.lauf()
+        _, roh2 = self.zweig(roh=True)
+        self.assertTrue(any(not p.startswith(historie.NEU) for p in roh2))              # Blöcke da
+        self.assertFalse(set(roh1) & set(roh2))                                         # neu-Dateien von Lauf 1 entfernt
+        index2, sicht2 = self.zweig()
+        n2 = len(self.net.calls)
         self.stunde()
         c = self.gh.commits[self.gh.refs[historie.ZWEIG]]
-        shas = {s for p, s in self.gh.trees[c["tree"]].items() if p.startswith("h/")}
+        shas = {s for p, s in self.gh.trees[c["tree"]].items() if p.startswith("h/") and not p.startswith(historie.NEU)}
         self.stoerung("blob", 0, nur=shas)                                             # JEDES Lesen eines Blocks: 502 (auch alle Wiederholungen)
         with self.assertRaises(daten.GitHubError):
             self.lauf()
-        self.api.sleep = lambda s: None
+        self.assertEqual(len(self.net.calls), n2)                                       # kein Abruf
         self.gh.st_art = None
-        index2, bloecke2 = self.zweig()
-        for p, b in bloecke1.items():                                                  # kein Block geleert, nichts verloren
-            self.assertTrue(set(b) <= set(bloecke2[p]), p)
-        geholt = [str(c[0]) for c in self.net.calls[n1:]]
-        self.assertEqual(len(geholt), 1)                                               # Abbruch beim ersten Block-Lesen
-        self.assertNotIn(geholt[0], index2["items"])                                   # Item ohne Block-Daten NICHT als geholt gemerkt
-        self.assertIn("Historie: Lauf bricht ab (GitHubError)", "\n".join(self.logs))
+        index3, sicht3 = self.zweig()
+        _, roh3 = self.zweig(roh=True)
+        self.assertEqual(roh3, roh2)                                                    # nichts geändert, nichts entfernt
+        self.assertEqual((index3, sicht3), (index2, sicht2))
+        self.stunde()
+        self.lauf()                                                                     # Lauf 4: Zusammenführen nachgeholt
+        _, roh4 = self.zweig(roh=True)
+        self.assertFalse({p for p in roh2 if p.startswith(historie.NEU)} & set(roh4))
+        index4, sicht4 = self.zweig()
+        for p, b in sicht2.items():                                                     # nichts verloren
+            self.assertTrue(set(b) <= set(sicht4[p]), p)
+        self.assertIn("Zwischensicherung(en) in", "\n".join(self.logs))
+
+    def test_training_liest_auch_zwischensicherungen(self):
+        """HIST-SICHERN A: hist_train.lies_historie sieht dieselben Fälle vor und nach dem Zusammenführen (neu-Dateien zählen sofort)."""
+        import hist_train
+        alt, hist_train.FENSTER_MIN_WERTE = hist_train.FENSTER_MIN_WERTE, 1          # Nachbau liefert 1 Punkt je Item: jedes Item zählt
+        self.addCleanup(setattr, hist_train, "FENSTER_MIN_WERTE", alt)
+        self.net.sonder["alle"] = (200, {}, json.dumps({"range": "7d", "series": [{"t": "2026-12-05T10:00:00Z", "min": 95, "quantity": 3}]}).encode())
+        self.lauf()
+        f1, z1 = hist_train.lies_historie(self.api, log=self.logs.append)
+        h = historie.Historie(self.api, self.net, "x", sleep=self.sleep, clock=lambda: self.clock[0], log=self.logs.append)
+        head, files, index = h._lesen()
+        h._zusammenfuehren(head, files, index)
+        _, roh = self.zweig(roh=True)
+        self.assertFalse(any(p.startswith(historie.NEU) for p in roh))
+        f2, z2 = hist_train.lies_historie(self.api, log=self.logs.append)
+        self.assertEqual(z1["items"], len({c[0] for c in self.net.calls}))            # alle geholten Items schon vor dem Zusammenführen
+        self.assertEqual((f1, z1["items"]), (f2, z2["items"]))
+
+    def test_holen_liest_keinen_block(self):
+        """HIST-SICHERN A: während der Abrufe wird kein Block gelesen – nur beim Zusammenführen zu Beginn (je Block höchstens 1×)."""
+        self.tab = th.tabelle(3000)
+        self.order = historie.reihenfolge(th.fremd.parse_table(self.tab, th.T0)[1])
+        th.fremd.Shared(self.api, "zentral", sleep=lambda s: None).write(
+            {"format": 1, "markt": th.fremd.MARKT, "von": "zentral", "stand": th.T0, "geholt": th.T0}, table=self.tab)
+        self.lauf()
+        self.stunde()
+        self.lauf()                                                                     # Blöcke entstehen
+        self.stunde()
+        gelesen = []
+        orig = self.api.blob_text
+        self.api.blob_text = lambda sha: (gelesen.append(sha), orig(sha))[1]
+        n_log = len(self.logs)
+        self.lauf()
+        block_shas = {sha for t in self.gh.trees.values() for p, sha in t.items() if p.startswith("h/") and not p.startswith(historie.NEU)}
+        bl = [x for x in gelesen if x in block_shas]
+        self.assertEqual(len(bl), len(set(bl)))                                        # jeder Block höchstens 1× je Lauf
+        sich = [z for z in self.logs[n_log:] if z.startswith("Historie: Sicherung – ")]
+        self.assertGreaterEqual(len(sich), 3)                                          # Zusammenführen + Zwischensicherungen + Ende
+        self.assertRegex(sich[0], r"^Historie: Sicherung – \d+ Datei\(en\), [1-9]\d* entfernt, \d+\.\d\d MB, \d+ s\.$")
+        self.assertTrue(all(z.startswith(("Historie: Sicherung – 1 Datei(en), 0 entfernt", "Historie: Sicherung – 0 Datei(en), 0 entfernt"))
+                            for z in sich[1:]))                                         # danach je Sicherung höchstens 1 kleine Datei (Ende: nur Index)
 
     def test_abbruch_mitten_im_lauf_geholtes_gesichert(self):
         orig = historie.Historie._sichern
         zahl = [0]
 
-        def sichern(this, head, files, index, bloecke):
+        def sichern(this, head, files, index, bloecke, entfernen=()):
             zahl[0] += 1
             if zahl[0] == 2:                                                           # 2. Zwischensichern (nach 200) scheitert
                 raise daten.GitHubError("GitHub antwortet 502 (Stand anlegen)", code=502)
-            return orig(this, head, files, index, bloecke)
+            return orig(this, head, files, index, bloecke, entfernen)
         historie.Historie._sichern = sichern
         try:
             with self.assertRaises(daten.GitHubError):
@@ -200,7 +255,7 @@ class Schnell(unittest.TestCase):
         index, bloecke = self.zweig()
         self.assertEqual(len(index["items"]), 200)                                     # alle 200 geholten gesichert (vorher nur 100)
         self.assertEqual(sum(len(b) for b in bloecke.values()), 200)
-        self.assertIn("200 geholte Item(s) vorher gesichert", "\n".join(self.logs))
+        self.assertIn("100 geholte Item(s) vorher gesichert", "\n".join(self.logs))
 
 
 if __name__ == "__main__":

@@ -81,11 +81,21 @@ class Ablauf(unittest.TestCase):
     def stunde(self):
         self.clock[0] = (self.clock[0] // 3600 + 1) * 3600 + 35 * 60
 
-    def zweig(self):
+    def zweig(self, roh=False):
+        """(index, Blöcke) so, wie ein Leser sie sieht: h/neu/-Dateien (HIST-SICHERN A) in ihre Blöcke eingerechnet (neuere gewinnt je range).
+        roh=True: die Dateien unverändert (Blöcke und h/neu/ getrennt)."""
         c = self.gh.commits[self.gh.refs[historie.ZWEIG]]
         files = {p: self.gh.blobs[s] for p, s in self.gh.trees[c["tree"]].items()}
         index = json.loads(files.pop(historie.INDEX))
-        return index, {p: json.loads(gzip.decompress(b)) for p, b in files.items()}
+        alle = {p: json.loads(gzip.decompress(b)) for p, b in files.items()}
+        if roh:
+            return index, alle
+        bloecke = {p: v for p, v in alle.items() if not p.startswith(historie.NEU)}
+        for p in sorted(x for x in alle if x.startswith(historie.NEU)):
+            for iid, ranges in alle[p].items():
+                b = bloecke.setdefault(historie.block_pfad(int(iid)), {})
+                b.setdefault(iid, {}).update(ranges)
+        return index, bloecke
 
     # -- Pfad, Kopf, range (Befund AHL-HIST1-PFAD) ------------------------------------------------------------------------------
     def test_echte_url_form_ohne_schluessel_7d(self):

@@ -123,7 +123,11 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
         return [], {"items": 0, "bloecke": 0}
     files = {e.get("path"): e.get("sha") for e in api.tree(head)}
     faelle, items, bloecke = [], 0, 0
-    for p in sorted(x for x in files if x and x.startswith("h/") and x.endswith(".json.gz")):
+    neu_pre = "h/neu/"                                                   # HIST-SICHERN A: noch nicht zusammengeführte Zwischensicherungen
+    pfade = sorted(x for x in files if x and x.startswith("h/") and not x.startswith(neu_pre) and x.endswith(".json.gz"))
+    pfade += sorted(x for x in files if x and x.startswith(neu_pre) and x.endswith(".json.gz"))   # Blöcke zuerst, dann neu (älteste zuerst)
+    antw: dict[str, dict] = {}
+    for p in pfade:
         try:
             block = json.loads(gzip.decompress(api.blob_text(files[p])).decode("utf-8"))
         except (ValueError, OSError) as e:
@@ -131,10 +135,13 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
             continue
         bloecke += 1
         for iid, v in block.items():
-            r = reihe_aus_antwort((v or {}).get("7d"))
-            if len(r) >= FENSTER_MIN_WERTE:
-                items += 1
-                faelle.extend(faelle_aus_reihe(int(iid), r))
+            if isinstance(v, dict) and v.get("7d") is not None:
+                antw[iid] = v["7d"]                                       # neuere Datei gewinnt
+    for iid, a7 in antw.items():
+        r = reihe_aus_antwort(a7)
+        if len(r) >= FENSTER_MIN_WERTE:
+            items += 1
+            faelle.extend(faelle_aus_reihe(int(iid), r))
     faelle.sort()
     return faelle, {"items": items, "bloecke": bloecke}
 
