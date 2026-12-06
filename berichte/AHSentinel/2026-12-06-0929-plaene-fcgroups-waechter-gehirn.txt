@@ -1,0 +1,46 @@
+AHSentinel – PLÄNE AHS-FCGROUPS-ALLE1 und AHS-WAECHTER-GEHIRN1 – zur Freigabe
+Zeit 09:29 (Europe/Zurich, 06.12.). Projekt-Sitzung AHSentinel. Code 0.65.595 (FULL läuft) gelesen. Noch kein Code geschrieben.
+
+A) AHS-FCGROUPS-ALLE1 (Befund Supervisor 08:48: fcGroups nur 854 von ~7'200 Items)
+  Ursache bestätigt im Code: Forecast.lua Fc:SaveGroups speichert groupCache = nur Items, für die Fc:Group schon gerufen wurde.
+  PLAN
+  1. Nach jedem eigenen VOLLEN Scan (SCAN_FINISHED mit Vollscan, nicht nach Einzelsuchen) eine Hintergrund-Aufgabe "fcgroups": alle Item-IDs des Scans
+     (db.marketData-Schlüssel mit Zeit dieses Scans) in Portionen zu 200, A:Pause() dazwischen, pausiert solange Sniper/Wächter laufen (wie andere Aufgaben).
+  2. Neu Fc:GroupQuiet(id): GENAU die Regeln von Fc:Group, aber OHNE Server-Anfrage:
+     - Klasse/Unterklasse aus GetItemInfoInstant (C_Item oder global; Verdacht, zu messen: im Forever-Client 1.60 vorhanden – Diag FCGROUPS zählt "ohne Instant").
+     - Ausrüstung (Klasse 2/4) braucht die Qualität: nur wenn die Item-Daten schon im Client sind (C_Item.IsItemDataCachedByID, sonst überspringen –
+       gear2 ungeladener Ausrüstung wird wie bisher NIE gemerkt). Nie GetItemInfo für ungeladene Items (keine Anfrage-Flut).
+     - Ergebnis in groupCache (gleicher Speicher wie Fc:Group) -> SaveGroups beim Abmelden schreibt alles.
+  3. Messung im Bericht (Nachbau mit Spieldaten 7'200 Items): n nach einem Vollscan, Zeit je Portion (Ziel < 4 ms), längstes Bild, Grösse der SV-Zeile
+     fcGroups (heute 854 Items ≈ 6 KB; erwartet ~7'000 Items ≈ 45 KB). DB_SHAPE unverändert (fcGroups=t).
+  4. Tests + Gegenprobe 0.65.595: Vollscan mit 300 Items (davon Ausrüstung geladen/ungeladen, Verbrauch, Stoff, Kräuter) -> alle ausser ungeladener
+     Ausrüstung in fcGroups; keine GetItemInfo-Anfrage für ungeladene Items; Gruppen = Fc:Group (gleiche Regeln); Leistung je Portion.
+  FRAGE: Auch nach einem Teil-Scan (Kategorie) die gescannten Items einordnen? Vorschlag: ja, gleiche Aufgabe, nur die Items des Teil-Scans.
+
+B) AHS-WAECHTER-GEHIRN1 (Entscheid Nutzer 09:16; Freigabe Watcher.lua / UI_Watcher.lua für diesen Auftrag)
+  HEUTE (Code gelesen): Watcher.lua 561 A:GetMarketValue im Modus "eigen" (Param.lua 413 GuardOwn sperrt den ganzen Wächter auf "eigen"); dazu seit
+  AHS-WA-AHLEDGER (Entscheid 04.12. 19:31) ein Rückfall auf AHledger, wenn der eigene Wert fehlt oder älter als 48 Std. ist (nur unser Markt).
+  PLAN
+  1. Vergleichswert je Angebot (eine Funktion W:Ref(itemID)): Gehirn-Wert P:Value(itemID), wenn die Param-Datei gültig ist (P:On) und das Item einen Wert
+     hat; sonst wie heute (eigen; Rückfall AHledger nach AHS-WA-AHLEDGER). Die GuardOwn-Sperre bleibt für den Wächter bestehen – W:Ref liest P:Value
+     direkt (kein Moduswechsel), damit alles andere im Wächter (Kaufgrenzen, Zuverlässigkeit, Liquidität) weiter "eigen" rechnet. Sniper, Buy, Seller,
+     Today bleiben unverändert gesperrt; der GuardOwn-Pflichttest bleibt für sie.
+  2. Schutz (b) bis SICHT-593e geklärt: kein Treffer, wenn der eigene Tiefstpreis < 1s ist oder < 10 % des Gehirn-Werts (Preisleiter-Sprung); Mindestwert
+     je Stück wie heute; jeder Treffer weiter per Einzelsuche nachgeprüft; der Wächter kauft nie selbst.
+  3. Messung (c): Diag WAECHTER-GEHIRN je Treffer: Gehirn-Wert, eigener Wert, welche Referenz den Treffer auslöst (gehirn / eigen / beide), Ergebnis der
+     Einzelsuche; db.watchRef (klein, je Item die letzten Treffer) -> wird gekauft, später der Verkaufserlös aus dem Journal (Item + Zeit). Bericht nach 3 Tagen.
+     Schalter in den Optionen "Wächter vergleicht mit: Marktwert (Gehirn) / eigene Preise", Vorgabe Gehirn (settings.watchRef).
+  4. Anzeige (d): Wächter-Fenster eine Zeile "Vergleich: Marktwert" (Entwicklermodus: "Vergleich: Gehirn (x Items) / eigen").
+  5. Tests + Gegenprobe: Schwelle 50 %, Angebot 1g20s; Item mit Gehirn-Wert 3g und eigenem Wert 2g -> Treffer nur mit Gehirn (1g20 ≤ 1g50, aber > 1g);
+     umgekehrt Gehirn 2g / eigen 3g -> kein Treffer; Item ohne Gehirn-Wert -> eigen wie heute; Tiefstpreis 1c -> kein Treffer; Sniper/Buy/Seller weiter
+     "eigen" (GuardOwn-Test); Leistung: eine Tabellen-Abfrage je Angebot (P:Value gemerkt).
+  FRAGEN
+  (1) AHledger-Rückfall (AHS-WA-AHLEDGER, Entscheid 04.12.) bleibt neben dem Gehirn? Der Auftrag sagt "kein Wert aus AHledger allein (Regel 19:33)".
+      Vorschlag: Reihenfolge Gehirn -> eigen (frisch) -> AHledger wie bisher; oder AHledger ganz aus dem Wächter nehmen? Bitte entscheiden.
+  (2) "keine Werte älter als 24 Std.": für den Gehirn-Wert heisst das: Param-Datei-Stand ≤ 24 Std. (P:On prüft heute die Gültigkeit der Datei) – so gemeint?
+
+ZUM STAND
+  0.65.594 veröffentlicht 09:17. 0.65.595 im FULL (STARTPREISE1-Leser, Reparatur genau einer Sitzung, SICHT-593a/b/c/d/f). SICHT-593c Ursache BELEGT
+  (Spieldaten 03.12.: 251 Verkäufe mit Abweichung, 169 unter −90 %; die "Vorhersage" war 0,5–11 = vorhergesagte STUNDEN, seit VS-1 in dasselbe Feld e.pred
+  geschrieben, Ledger.lua 2123 -> Le:Add übersprang deshalb den Preis). Behoben in 595 (predP/predH getrennt, Statistik liest nur neue Werte).
+  SICHT-593e und SICHT-593g: Belege folgen nach dem FULL (Spieldaten-Auswertung braucht Lua-Läufe).
