@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-06T02:02:22Z (Commit d9a27ba), Server: Alpine Vanguard
+Geprüft: 2026-12-06T02:47:10Z (Commit 3021f3b), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -19,11 +19,11 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 12 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 26 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.585.md | #ahsentinel | 100 % | 35 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.586.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 31 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.1.md | #barrow-taktik | 100 % | 32 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 31 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.105.md | #buffsentinel | 100 % | 3 Std. |
+| ✅ ok | buffsentinel__buffsentinel-0.9.105.md | #buffsentinel | 100 % | 4 Std. |
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 23 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.66.md | #guildsentinel | 100 % | 8 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.1.md | #hyjal-taktik | 100 % | 32 Tage |
@@ -34,7 +34,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 38 Tage |
 | ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 39 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 22 Tage |
-| ✅ ok | professionsentinel__professionsentinel-0.9.103.md | #professionsentinel | 100 % | 3 Std. |
+| ✅ ok | professionsentinel__professionsentinel-0.9.103.md | #professionsentinel | 100 % | 4 Std. |
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 7 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 33 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.34.md | #threatsentinel | 100 % | 6 Tage |
