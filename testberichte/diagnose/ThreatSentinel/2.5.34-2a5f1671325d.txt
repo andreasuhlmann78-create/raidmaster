@@ -1,0 +1,287 @@
+ThreatSentinel-Protokoll v2.5.34 · 06.12. 15:44
+Client deDE · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  06.12. 14:38 L35 WARRIOR forever v2.5.34
+  06.12. 14:33 L35 WARRIOR forever v2.5.34
+  06.12. 11:40 L34 WARRIOR forever v2.5.34
+  06.12. 09:43 L34 WARRIOR forever v2.5.34
+  06.12. 09:27 L34 WARRIOR forever v2.5.34
+  06.12. 09:25 L34 WARRIOR forever v2.5.34
+  06.12. 09:11 L34 WARRIOR forever v2.5.34
+  06.12. 09:02 L34 WARRIOR forever v2.5.34
+  06.12. 08:59 L1 WARRIOR forever v2.5.34
+  06.12. 08:53 L10 PRIEST forever v2.5.34
+
+== Diagnose
+  Fehler in dieser Sitzung: 0
+  Bedrohung: secret · Modus DISPLAY · gespeichert secret 2026-12-06 15:43 1.60.1 · Build 71309
+  Rolle UNKNOWN · Tankhaltung false · Gruppe 1 Spieler + 0 Begleiter · Spott ja (hostile)
+  Funktionen: threatValues=fallback combatlog=fallback guid=ok sync=ok
+  Gesperrte Aktionen: 0
+  Leistung im letzten Kampf: Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 323 Rahmen
+  Sync (Gruppe/Schlachtzug): gesendet 35, empfangen 60, nachgeholt 0, ohne Gruppe 0, verworfen 0
+  SYNC GoldSentinelSync 3 · Wege: keiner · Mitspieler (1 Std.): AHSentinel 2, BuffSentinel 2, GoldSentinelMarkt 2, GoldSentinelTest 2, GuildSentinel 2, LevelPilot 2, LevelPilotG 2, ThreatSentinel 2
+  SYNC gesendet 1788 · empfangen 2191 · verworfen: duplicate 126 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 5 (mit Sync 2: 5, pausiert 0) · gesendet 49 · weitergegeben 0 · offline 3 · Listen 14 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  MARKT-NETZ: v10, an, mitgelesene Scans 0, gesendet 0 / empfangen 0, Speicher 0 KB
+  PRÜFLISTE ThreatSentinel: 5 von 14 erledigt
+    TR-ALLE auto 24.11. 19:41 – Fenster-Prüfung nachgeholt (AuctionHouseFrame)
+    ERA-TBC offen
+    SYNC-TEST offen
+    SYNC-ROLLE auto 22.11. 11:31 – Rolle DAMAGER, Version 2.4.5
+    SYNC-SPOTT offen
+    SYNC-NACH auto 20.11. 19:26 – 1 nachgeholt
+    MARKT offen
+    M1 offen
+    LEISTUNG auto 20.11. 19:26 – 0.7 ms (Durchlauf (T:Tick))
+    SPOTT-GRUND fehler 28.11. 20:33 – anderer Grund (Text des Spiels im Chat, nicht gespeichert)
+    OPT offen
+    HEILER-HUD offen
+    METER-KAMPF auto 20.11. 19:44 – ausserhalb des Kampfs sichtbar
+    TESTASSIST offen
+
+== Messung TS-M1
+  TS-M1 Messung (alle Spieler, nur lesen; Option m1Collect EIN): v2.5.34 · 1.60.1 · Build 71309 · 2026-12-06 15:43 · Durchläufe 20 · Kosten je Bild max 0.36 ms, über 1 ms: 0 von 763
+    Kürzel: g = geschützt, - = nicht vorhanden, x = Fehler, l(Typ) = lesbar, nil = nil; sit = UnitThreatSituation(player, Mob), det = UnitDetailedThreatSituation (5 Rückgaben: isTanking/Stufe/Prozent/Roh/Wert), sitP = UnitThreatSituation(player), lead = UnitThreatPercentageOfLead, col = GetThreatStatusColor(Stufe), tEx/tMe = Ziel des Mobs vorhanden/ist ich, tf = Zielrahmen (TFNT = TargetFrameNumericalThreat, TFNTV = …Value) · Ablage: ThreatSentinelDB.m1 (head, env, runs, sum, cost) in SavedVariables/ThreatSentinel.lua
+    Lagen (Rolle T/H/D-Gruppe S/G/R-Ort I/W; Zahlen = Kämpfe/sit lesbar/det geschützt/nil/Ziel ich ja/nein/geschützt): ?-S-W 20/20/20/0/17/3/0, D-G-I 50/49/49/1/0/8/42, D-G-W 218/197/197/21/128/80/0, D-S-W 333/323/323/10/283/43/0, T-G-W 4/4/4/0/4/0/0, T-S-W 7/6/6/1/5/1/0
+    Mob-Art (n normal, e Elite, b Boss, g geschützt, ? unbekannt): ? 18/0/0/18/0/0/0, e 66/65/65/1/20/14/32, n 548/534/534/14/417/121/10
+    Ziel TS-M1-c: Tank in Instanz 0/10 · DD in Instanz 50/10 · Schlachtzug 0
+    Lagen alt v2.5.33 (Gruppe falsch (allein zählte als G) – nur zur Einsicht, nicht weiter gezählt): ?-G-W 80/79/79/1/69/11/0 · aus dem Ringpuffer neu gezählt: 20 Kämpfe
+    Zugriff: 1.60.1 · Build 71309 sit=l det=g
+    06.12. 10:08 ZUGRIFF GEÄNDERT: 1.60.1 · Build 71139 sit=l det=g -> 1.60.1 · Build 71309 sit=l det=g
+    (f) CVars: nameplateShowEnemies=1, nameplateShowAll=1, nameplateShowEnemyMinions=0, nameplateShowEnemyMinus=0, nameplateShowFriendlyNPCs=0, nameplateShowSelf=0, nameplateMaxDistance=45.000000, nameplateThreatDisplay=, threatWarning=3, threatShowNumeric=1, threatPlaySounds=1
+    (f) nicht vorhanden: nameplateShowFriends, nameplateShowOnlyNames, nameplateMotion, ShowNamePlateLoseAggroFlash
+    (e) Namen: issecretvalue=function, issecrettable=function, canaccessvalue=function, canaccesssecrets=function, secretwrap=function, scrubsecretvalues=function, C_CurveUtil=table, C_CurveUtil.CreateColorCurve=function, C_CurveUtil.CreateCurve=function, C_DurationUtil=table, C_StringUtil=table, CreateColorCurve=nicht vorhanden, GetThreatStatusColor=function, UnitThreatPercentageOfLead=function, UnitThreatSituation=function, UnitDetailedThreatSituation=function, C_Console=nicht vorhanden, C_Console.GetAllCommands=nicht vorhanden
+    ältere zusammengefasst: Plakette 1  ×344, Plakette 10  ×6, Plakette 2  ×167, Plakette 3  ×80, Plakette 4  ×34, Plakette 5  ×16, Plakette 6  ×17, Plakette 7  ×2, Plakette 8  ×4, Plakette 9  ×3, TFNTV=- ×831, art Instanz ×4, art Kampf ×850, col=l(number)/l(number)/l(number) ×744, col=ohne Stufe ×87, det=g/g/g/g/g ×744, det=nil ×87, lead=g ×831, raw=g ×106, raw=nil ×71, sc=g ×106, sc=nil ×71, sit=l(number) ×744, sit=nil ×87, sitP=l(number) ×809, sitP=nil ×22, st=g ×106, st=nil ×71, tEx=l(boolean) ×831, tMe=g ×141, tMe=ja ×477, tMe=nein ×213, tank=g ×106, tank=nil ×71, val=g ×106, val=nil ×71
+  06.12. 15:43 Kampf · v2.5.34 · Modus DISPLAY · Instanz draussen · Gruppe 0 · Rolle DAMAGER · Klasse WARRIOR · Mobs 1 · Kosten 0.12 ms · gesperrt 0 · Fehler 0
+    Lage D-S-W-n · gemessen 1.5 s nach Kampfbeginn · Mob gewählt: Bedrohung
+    (d) sit=l(number); det=g/g/g/g/g; sitP=l(number); lead=g; col=l(number)/l(number)/l(number); tEx=l(boolean); tMe=nein; tf=TFNT=-; TFNTV=-
+    (d) Ereignisse: SITUATION_UPDATE 1 (Einheit l(string)), LIST_UPDATE 30 (Einheit l(string)) · Kampflog: nicht angemeldet (Anmelden löst in diesem Client "geblockt" aus, Alerts.lua) · -
+    (b) Plakette (Ziel des Mobs: Blizzard-Zustand): Teile aggroFlash 1, aggroHighlight 1 · aggroHighlight nicht an mir: verborgen 1 · verboten 0
+  06.12. 15:43 Kampf · v2.5.34 · Modus DISPLAY · Instanz draussen · Gruppe 0 · Rolle DAMAGER · Klasse WARRIOR · Mobs 1 · Kosten 0.12 ms · gesperrt 0 · Fehler 0
+    Lage D-S-W-n · gemessen 1.5 s nach Kampfbeginn · Mob gewählt: Bedrohung
+    (d) sit=l(number); det=g/g/g/g/g; sitP=l(number); lead=g; col=l(number)/l(number)/l(number); tEx=l(boolean); tMe=ja; tf=TFNT=-; TFNTV=-
+    (d) Ereignisse: SITUATION_UPDATE 1 (Einheit l(string)), LIST_UPDATE 28 (Einheit l(string)) · Kampflog: nicht angemeldet (Anmelden löst in diesem Client "geblockt" aus, Alerts.lua) · -
+    (b) Plakette (Ziel des Mobs: Blizzard-Zustand): Teile aggroFlash 1, aggroHighlight 1 · aggroHighlight an mir: verborgen 1 · verboten 0
+  06.12. 15:43 Kampf · v2.5.34 · Modus DISPLAY · Instanz draussen · Gruppe 0 · Rolle DAMAGER · Klasse WARRIOR · Mobs 2 · Kosten 0.22 ms · gesperrt 0 · Fehler 0
+    Lage D-S-W-n · gemessen 1.5 s nach Kampfbeginn · Mob gewählt: Bedrohung
+    (d) sit=l(number); det=g/g/g/g/g; sitP=l(number); lead=g; col=l(number)/l(number)/l(number); tEx=l(boolean); tMe=ja; tf=TFNT=-; TFNTV=-
+    (d) Ereignisse: SITUATION_UPDATE 6 (Einheit l(string)), LIST_UPDATE 77 (Einheit l(string)) · Kampflog: nicht angemeldet (Anmelden löst in diesem Client "geblockt" aus, Alerts.lua) · -
+    (b) Plakette (Ziel des Mobs: Blizzard-Zustand): Teile aggroFlash 2, aggroHighlight 2 · aggroHighlight an mir: verborgen 1, nicht an mir: verborgen 1 · verboten 0
+  06.12. 15:42 Kampf · v2.5.34 · Modus DISPLAY · Instanz draussen · Gruppe 0 · Rolle DAMAGER · Klasse WARRIOR · Mobs 1 · Kosten 0.12 ms · gesperrt 0 · Fehler 0
+    Lage D-S-W-n · gemessen 1.5 s nach Kampfbeginn · Mob gewählt: Bedrohung
+    (d) sit=l(number); det=g/g/g/g/g; sitP=l(number); lead=g; col=l(number)/l(number)/l(number); tEx=l(boolean); tMe=ja; tf=TFNT=-; TFNTV=-
+    (d) Ereignisse: SITUATION_UPDATE 1 (Einheit l(string)), LIST_UPDATE 36 (Einheit l(string)) · Kampflog: nicht angemeldet (Anmelden löst in diesem Client "geblockt" aus, Alerts.lua) · -
+    (b) Plakette (Ziel des Mobs: Blizzard-Zustand): Teile aggroFlash 1, aggroHighlight 1 · aggroHighlight an mir: verborgen 1 · verboten 0
+  06.12. 15:41 Kampf · v2.5.34 · Modus DISPLAY · Instanz draussen · Gruppe 0 · Rolle DAMAGER · Klasse WARRIOR · Mobs 1 · Kosten 0.15 ms · gesperrt 0 · Fehler 0
+    Lage D-S-W-n · gemessen 1.5 s nach Kampfbeginn · Mob gewählt: Bedrohung
+    (d) sit=l(number); det=g/g/g/g/g; sitP=l(number); lead=g; col=l(number)/l(number)/l(number); tEx=l(boolean); tMe=ja; tf=TFNT=-; TFNTV=-
+    (d) Ereignisse: SITUATION_UPDATE 6 (Einheit l(string)), LIST_UPDATE 65 (Einheit l(string)) · Kampflog: nicht angemeldet (Anmelden löst in diesem Client "geblockt" aus, Alerts.lua) · -
+    (b) Plakette (Ziel des Mobs: Blizzard-Zustand): Teile aggroFlash 1, aggroHighlight 1 · aggroHighlight an mir: verborgen 1 · verboten 0
+  06.12. 15:40 Kampf · v2.5.34 · Modus DISPLAY · Instanz draussen · Gruppe 0 · Rolle DAMAGER · Klasse WARRIOR · Mobs 2 · Kosten 0.13 ms · gesperrt 0 · Fehler 0
+    Lage D-S-W-n · gemessen 1.5 s nach Kampfbeginn · Mob gewählt: Bedrohung
+    (d) sit=l(number); det=g/g/g/g/g; sitP=l(number); lead=g; col=l(number)/l(number)/l(number); tEx=l(boolean); tMe=ja; tf=TFNT=-; TFNTV=-
+    (d) Ereignisse: SITUATION_UPDATE 5 (Einheit l(string)), LIST_UPDATE 84 (Einheit l(string)) · Kampflog: nicht angemeldet (Anmelden löst in diesem Client "geblockt" aus, Alerts.lua) · -
+    (b) Plakette (Ziel des Mobs: Blizzard-Zustand): Teile aggroFlash 2, aggroHighlight 2 · aggroHighlight an mir: verborgen 1, nicht an mir: verborgen 1 · verboten 0
+
+== Einträge (200, neueste zuerst)
+[06.12. 15:43] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 323 Rahmen
+[06.12. 15:43] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:43] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 299 Rahmen
+[06.12. 15:43] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:43] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 791 Rahmen
+[06.12. 15:42] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:42] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 423 Rahmen
+[06.12. 15:41] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:41] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 718 Rahmen
+[06.12. 15:41] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:40] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 756 Rahmen
+[06.12. 15:40] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:39] BEDROHUNG lesbar erkannt 1/2
+[06.12. 15:39] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 280 Rahmen
+[06.12. 15:39] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:39] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 316 Rahmen
+[06.12. 15:39] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:38] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 331 Rahmen
+[06.12. 15:38] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:38] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 275 Rahmen
+[06.12. 15:38] SYNC gesendet 35, empfangen 60, nachgeholt 0, ohne Gruppe 0, verworfen 0
+[06.12. 15:38] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:38] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 230 Rahmen
+[06.12. 15:37] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:37] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 701 Rahmen
+[06.12. 15:36] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:36] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 791 Rahmen
+[06.12. 15:35] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:35] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 321 Rahmen
+[06.12. 15:35] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:35] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 245 Rahmen
+[06.12. 15:34] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:34] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 328 Rahmen
+[06.12. 15:34] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:34] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 7.6 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 398 Rahmen
+[06.12. 15:33] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:33] BEDROHUNG lesbar erkannt 1/2
+[06.12. 15:33] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.8 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 305 Rahmen
+[06.12. 15:33] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:33] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 330 Rahmen
+[06.12. 15:32] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:32] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 632 Rahmen
+[06.12. 15:32] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:28] SYNC gesendet 35, empfangen 60, nachgeholt 0, ohne Gruppe 0, verworfen 0
+[06.12. 15:24] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 589 Rahmen
+[06.12. 15:23] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:23] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 262 Rahmen
+[06.12. 15:23] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:23] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 208 Rahmen
+[06.12. 15:23] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:22] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 294 Rahmen
+[06.12. 15:22] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:22] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 372 Rahmen
+[06.12. 15:22] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:21] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 278 Rahmen
+[06.12. 15:21] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:21] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 353 Rahmen
+[06.12. 15:20] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:20] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 328 Rahmen
+[06.12. 15:20] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:20] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 392 Rahmen
+[06.12. 15:19] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:19] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 358 Rahmen
+[06.12. 15:19] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:19] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 292 Rahmen
+[06.12. 15:18] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:18] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 245 Rahmen
+[06.12. 15:18] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:18] SYNC gesendet 35, empfangen 60, nachgeholt 0, ohne Gruppe 0, verworfen 0
+[06.12. 15:18] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 618 Rahmen
+[06.12. 15:17] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:17] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 363 Rahmen
+[06.12. 15:17] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:17] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 338 Rahmen
+[06.12. 15:16] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:16] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 342 Rahmen
+[06.12. 15:16] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:16] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 358 Rahmen
+[06.12. 15:16] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:16] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 302 Rahmen
+[06.12. 15:15] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:15] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 307 Rahmen
+[06.12. 15:15] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:15] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 370 Rahmen
+[06.12. 15:14] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:14] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 326 Rahmen
+[06.12. 15:14] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:14] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 339 Rahmen
+[06.12. 15:14] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:14] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 278 Rahmen
+[06.12. 15:13] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:13] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 301 Rahmen
+[06.12. 15:13] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:13] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 397 Rahmen
+[06.12. 15:13] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:12] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 513 Rahmen
+[06.12. 15:12] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:12] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 302 Rahmen
+[06.12. 15:12] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:11] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 344 Rahmen
+[06.12. 15:11] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:11] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 336 Rahmen
+[06.12. 15:11] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:08] SYNC gesendet 35, empfangen 60, nachgeholt 0, ohne Gruppe 0, verworfen 0
+[06.12. 15:07] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 400 Rahmen
+[06.12. 15:07] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:07] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 344 Rahmen
+[06.12. 15:06] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:06] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 265 Rahmen
+[06.12. 15:06] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=ja · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=ja
+[06.12. 15:06] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 342 Rahmen
+[06.12. 15:06] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:05] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 205 Rahmen
+[06.12. 15:05] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:05] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 316 Rahmen
+[06.12. 15:05] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:05] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 346 Rahmen
+[06.12. 15:04] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:04] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 364 Rahmen
+[06.12. 15:04] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:03] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 693 Rahmen
+[06.12. 15:03] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:03] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 240 Rahmen
+[06.12. 15:02] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:02] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 378 Rahmen
+[06.12. 15:02] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:02] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 289 Rahmen
+[06.12. 15:01] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:01] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 290 Rahmen
+[06.12. 15:01] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:01] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 669 Rahmen
+[06.12. 15:00] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:00] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 341 Rahmen
+[06.12. 15:00] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 15:00] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 247 Rahmen
+[06.12. 14:59] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 14:59] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 518 Rahmen
+[06.12. 14:59] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 14:59] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 1.0 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 399 Rahmen
+[06.12. 14:58] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 14:58] SYNC ×2 gesendet 35, empfangen 60, nachgeholt 0, ohne Gruppe 0, verworfen 0
+[06.12. 14:38] SYNC Weg=GoldSentinelSync, nur Gruppe/Schlachtzug (kein Kanal, kein Netz)
+[06.12. 14:34] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.2 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 564 Rahmen
+[06.12. 14:33] LESBAR-PLAKETTEN Plaketten 6 (im Kampf 6) · du: isTanking lesbar 0/6, Stufe lesbar 0/6, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/6, Stufe lesbar 0/6
+[06.12. 14:33] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:33] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.3 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 220 Rahmen
+[06.12. 14:33] LESBAR-PLAKETTEN Plaketten 7 (im Kampf 7) · du: isTanking lesbar 0/7, Stufe lesbar 0/7, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/7, Stufe lesbar 0/7
+[06.12. 14:33] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:33] SYNC Weg=GoldSentinelSync, nur Gruppe/Schlachtzug (kein Kanal, kein Netz)
+[06.12. 14:32] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.8 ms (Testprotokoll), über 16 ms: 0 von 419 Rahmen
+[06.12. 14:31] LESBAR-PLAKETTEN Plaketten 3 (im Kampf 2) · du: isTanking lesbar 0/3, Stufe lesbar 0/3, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/3, Stufe lesbar 0/3
+[06.12. 14:31] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:31] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:31] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.9 ms (Testprotokoll), über 16 ms: 0 von 148 Rahmen
+[06.12. 14:31] LESBAR-PLAKETTEN Plaketten 5 (im Kampf 1) · du: isTanking lesbar 0/5, Stufe lesbar 0/5, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/5, Stufe lesbar 0/5
+[06.12. 14:31] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:31] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:30] SYNC gesendet 448, empfangen 878, nachgeholt 73, ohne Gruppe 0, verworfen 0
+[06.12. 14:30] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 1.2 ms (Testprotokoll), über 16 ms: 0 von 1295 Rahmen
+[06.12. 14:28] LESBAR-PLAKETTEN Plaketten 6 (im Kampf 1) · du: isTanking lesbar 0/6, Stufe lesbar 0/6, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/6, Stufe lesbar 0/6
+[06.12. 14:28] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:28] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:28] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 1.0 ms (Testprotokoll), über 16 ms: 0 von 405 Rahmen
+[06.12. 14:28] LESBAR-PLAKETTEN Plaketten 2 (im Kampf 2) · du: isTanking lesbar 0/2, Stufe lesbar 0/2, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/2, Stufe lesbar 0/2
+[06.12. 14:28] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:28] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:28] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 1.9 ms (Testprotokoll), über 16 ms: 0 von 701 Rahmen
+[06.12. 14:27] LESBAR-PLAKETTEN Plaketten 8 (im Kampf 8) · du: isTanking lesbar 0/8, Stufe lesbar 0/8, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/8, Stufe lesbar 0/8
+[06.12. 14:27] LESBAR Ziel-des-Mobs=ja · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=kein Ziel
+[06.12. 14:27] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:27] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.5 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 764 Rahmen
+[06.12. 14:26] LESBAR-PLAKETTEN Plaketten 1 (im Kampf 1) · du: isTanking lesbar 0/1, Stufe lesbar 0/1, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/1, Stufe lesbar 0/1
+[06.12. 14:26] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:26] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:26] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 2.5 ms (Testprotokoll), über 16 ms: 0 von 1049 Rahmen
+[06.12. 14:25] LESBAR-PLAKETTEN Plaketten 10 (im Kampf 6) · du: isTanking lesbar 0/10, Stufe lesbar 0/10, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/10, Stufe lesbar 0/10
+[06.12. 14:25] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:25] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:25] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.8 ms (Testprotokoll), über 16 ms: 0 von 711 Rahmen
+[06.12. 14:24] LESBAR-PLAKETTEN Plaketten 4 (im Kampf 1) · du: isTanking lesbar 0/4, Stufe lesbar 0/4, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/4, Stufe lesbar 0/4
+[06.12. 14:24] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:24] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:24] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 2.3 ms (Testprotokoll), über 16 ms: 0 von 2102 Rahmen
+[06.12. 14:22] LESBAR-PLAKETTEN Plaketten 7 (im Kampf 4) · du: isTanking lesbar 0/7, Stufe lesbar 0/7, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/7, Stufe lesbar 0/7
+[06.12. 14:22] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:22] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:22] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.4 ms (Durchlauf (T:Tick)), über 16 ms: 0 von 408 Rahmen
+[06.12. 14:22] LESBAR-PLAKETTEN Plaketten 1 (im Kampf 1) · du: isTanking lesbar 0/1, Stufe lesbar 0/1, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/1, Stufe lesbar 0/1
+[06.12. 14:22] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:22] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:21] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.8 ms (Testprotokoll), über 16 ms: 0 von 456 Rahmen
+[06.12. 14:21] LESBAR-PLAKETTEN Plaketten 3 (im Kampf 3) · du: isTanking lesbar 0/3, Stufe lesbar 0/3, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/3, Stufe lesbar 0/3
+[06.12. 14:21] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:21] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:21] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 2.4 ms (Testprotokoll), über 16 ms: 0 von 1106 Rahmen
+[06.12. 14:20] SYNC gesendet 430, empfangen 835, nachgeholt 63, ohne Gruppe 0, verworfen 0
+[06.12. 14:20] LESBAR-PLAKETTEN Plaketten 9 (im Kampf 6) · du: isTanking lesbar 0/9, Stufe lesbar 0/9, Aggro bei dir 0 · Gruppe: isTanking lesbar 0/9, Stufe lesbar 0/9
+[06.12. 14:20] LESBAR Ziel-des-Mobs=nein · Halter-in-Gruppe=nein · Stufe=ja · isTanking=ja · Schätzung=nein · Einheit=target · greift-mich-an=geschützt
+[06.12. 14:20] KAMPF Beginn · Modus DISPLAY · Bedrohung secret
+[06.12. 14:20] LEISTUNG Kampf: längster Rahmen durch ThreatSentinel 0.8 ms (Testprotokoll), über 16 ms: 0 von 997 Rahmen

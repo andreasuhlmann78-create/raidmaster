@@ -1,13 +1,13 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-06 13:48 UTC
+Ausgewertet: 2026-12-06 14:59 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 06.12.2026 10:46 UTC | 0.65.595 | forever 1.60.1 (Interface 16001) | 8 | 1 | 1 | 0 | 226 |
-| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 7 |
+| AHSentinel | 06.12.2026 10:46 UTC | 0.65.595 | forever 1.60.1 (Interface 16001) | 8 | 1 | 1 | 0 | 454 |
+| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 11 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 37915 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 0 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 3 |
@@ -18,20 +18,20 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 381 | `testberichte/diagnose/AHSentinel/0.65.598-e9e2d0a7f792.txt` |
-| BuffSentinel | 376 | `testberichte/diagnose/BuffSentinel/0.9.106-aee0c62d1f95.txt` |
+| AHSentinel | 382 | `testberichte/diagnose/AHSentinel/0.65.598-e9e2d0a7f792.txt` |
+| BuffSentinel | 377 | `testberichte/diagnose/BuffSentinel/0.9.106-aee0c62d1f95.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
-| GSSniperLog | 127 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 490 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 379 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
-| ProfessionSentinel | 460 | `testberichte/diagnose/ProfessionSentinel/0.9.103-faebb67404aa.txt` |
-| ThreatSentinel | 432 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GSSniperLog | 128 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
+| GuildSentinel | 491 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 380 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
+| ProfessionSentinel | 461 | `testberichte/diagnose/ProfessionSentinel/0.9.103-faebb67404aa.txt` |
+| ThreatSentinel | 433 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 496 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796564253-180a08.json` |
+| LevelPilot | 497 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796568259-e5bffb.json` |
 
 ## AHSentinel
 
@@ -157,8 +157,8 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [FEHLER] T157 I – Nichts wirklich ausgeführt (Gold, Post, Händler, Sync, Kanal) (ergebnis: 0 Befehle nur protokolliert, echte Aktionen: UseContainerItem=4, Warteschlange leer | erwartet: 0)
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 138× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.594, 0.65.595 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 13:33 UTC
-- 88× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.594, 0.65.595 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 13:33 UTC
+- 282× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.594, 0.65.595, 0.65.598 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 14:44 UTC
+- 172× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.594, 0.65.595, 0.65.598 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 14:44 UTC
 
 ## BuffSentinel
 
@@ -263,7 +263,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 **Testlauf 0.9.104 · forever 1.60.1 (Interface 16001) · 02.12.2026 09:00 UTC** – OK 1 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 4× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.9.106 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 13:37 UTC
+- 8× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.9.106 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 14:44 UTC
 - 1× `TestB`: Core.lua:2: Test zwei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
 - 1× `TestC`: Core.lua:3: Test drei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
 - 1× `TestA`: Core.lua:1: Test eins – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
