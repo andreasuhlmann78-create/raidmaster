@@ -1,0 +1,57 @@
+AHSentinel – PLAN AHS-LISTE-KLICKKAUF1 (Auftrag Supervisor nach Entscheid Nutzer 06.12. 13:52 "soll er bauen, aber Vorsicht auf die Daten") – zur Freigabe
+Zeit 13:55 (Europe/Zurich, 06.12.). Projekt-Sitzung AHSentinel. Noch kein Code. Gelesen: ShoppingLists.lua, UI_Lists.lua, Buy.lua (BuyItem, Open,
+PurchaseFailed, AfterPurchase), Seller.lua (CheckPrice, prices[id]), Ledger.lua (NotePurchase/BookPurchase), AHAnalyzerPro.lua (OwnMarketValueRaw,
+MarketValueInfo, GuardOwn). Reihenfolge: nach 0.65.598 (FULL läuft) und 0.65.599 "Eintrag von Hand" (gebaut, Tests nach dem FULL).
+
+IST (belegt im Code)
+- Einkaufsliste = Item + Menge je Liste (db.lists.items[name].entries[id] = { qty }), Toleranz je ALLE Listen (db.lists.tolerance 100/110/125/150 %).
+  Es gibt heute KEINEN Max-Preis je Item und KEIN Budget je Liste.
+- "Preise prüfen" = Seller:CheckPrice je Item (Einzelsuche, nacheinander) -> Se.prices[id] = { stamp, listings = { price (Stück), qty, own, bait } }.
+- Li:TotalCost rechnet HEUTE: (günstigstes Angebot ODER Marktwert inkl. AHledger) × fehlende Menge – also NICHT die Angebote bis zur fehlenden
+  Menge und ohne Höchstpreis. -> wird ersetzt (eine Rechnung, siehe C).
+- Kaufen gibt es nur über Buy.lua: B:Open(id) (Einzelsuche mit auctionID) -> B:BuyItem(l) (PlaceBid mit Sofortkauf, WS3-Warnung, NotePurchase "buy"
+  -> Buchung als Einkauf mit Kostenbasis). Fehler: B:PurchaseFailed markiert das Angebot tot und sucht neu.
+
+A) WO DER KNOPF SITZT
+- Fenster "Einkaufslisten", Tabelle rechts: die bestehende Aktions-Spalte "X" (entfernen) bekommt links daneben eine Spalte "Kaufen" (Knopf je Zeile).
+  Fenster 810 -> 870 breit (Spalten bleiben gleich breit). Text im Knopf: "Kaufen" bzw. grau mit Grund im Tooltip.
+- Über/unter dem Knopf: Zeilen-Tooltip zeigt VOR dem Klick genau: "Kaufen x St. für y (z % vom Marktwert) · Höchstpreis h (Quelle)".
+B) ABLAUF EINES KLICKS (1 Klick = höchstens 1 Kauf, nie automatisch weiter)
+  1. Klick -> ist die Einzelsuche des Items älter als 15 s (oder keine): NUR suchen (B:Open(id), eine Anfrage, wie Kaufen-Reiter; A:CanQueryNow("user"),
+     Wächter-Runde wird wie bei jeder eigenen Suche abgebrochen). Zeile zeigt "sucht …", danach "Kaufen x St. für y (z %)". KEIN Kauf in diesem Klick.
+  2. Nächster Klick (Suche ≤ 15 s alt) -> genau EIN Angebot kaufen: günstigstes Angebot mit Sofortkauf, nicht eigen, kein Lockangebot, Stückpreis <= Höchst-
+     preis, Stapel <= fehlende Menge (Taschen abgezogen) und Gold reicht. Gibt es keins: kein Kauf, Grund in der Zeile ("über Höchstpreis", "nur grössere
+     Stapel als fehlend", "nichts im AH").
+  3. Nach dem Kauf: Buy.lua sucht wie bisher nach 0,5 s neu -> Zeile zeigt das nächste Angebot; Menge erreicht -> Knopf grau "fertig".
+  Ruckeln: keine neue Schleife – eine Einzelsuche je Klick über den bestehenden Weg (Buy.lua liest Seiten schon gestückelt); Auswahl des Angebots = eine
+  Schleife über die gelesenen Angebote dieses Items (typisch < 50). Keine Hintergrund-Aufgabe nötig.
+  Fehler/zu spät: B:PurchaseFailed wie bisher (Angebot tot, neue Suche, Meldung) -> Zeile "Angebot weg – neu gesucht", nächster Klick kauft das nächste.
+C) HÖCHSTPREIS UND DATEN-SCHUTZ ("Vorsicht auf die Daten")
+  - Höchstpreis = Max-Preis des Items in der Liste (NEU, siehe Frage 1), sonst EIGENER Marktwert (A:OwnMarketValueRaw, nie AHledger/Startwert/Gehirn,
+    GuardOwn "eigen") × Listen-Toleranz. Ohne beides: Knopf grau "kein eigener Marktwert".
+  - Grau "Marktwert zu alt/zu dünn", wenn der neueste eigene Preis älter als 24 Std. ist oder weniger als 3 Preise (Stunden) in 14 Tagen (MarketValueInfo).
+    Gilt nur ohne Max-Preis von Hand (ein Max-Preis von Hand ist die Entscheidung des Spielers).
+  - Auffällig billig: Stückpreis < 20 % des eigenen Marktwerts -> erst Rückfrage "auffällig billig – wirklich kaufen?" (StaticPopup), solange SICHT-593e
+    nicht geklärt ist. Danach gilt der Klick (ein Kauf).
+  - Kaufgrenze/Budget: kauft nie über die fehlende Menge; Budget je Liste siehe Frage 2. WS3-Warnung von B:BuyItem bleibt (zweiter Klick nötig).
+D) BUCHUNG UND MESSUNG
+  - Kauf über B:BuyItem (keine zweite Kauf-Logik); einzige Änderung in Buy.lua (Freigabe nur für diesen Auftrag): lastPurchase.src = "liste" statt "buy",
+    wenn der Kauf aus der Liste kommt -> Buchung wie jeder AH-Kauf (Einkauf, Kostenbasis), Herkunft "liste". Sniper.lua/Watcher/Seller unberührt.
+  - Diag LISTE-KAUF je Kauf: Item, Menge, Stückpreis, Höchstpreis, Quelle (Max von Hand / eigener Marktwert × Toleranz), % vom Marktwert, Alter der Suche.
+  - "schon gekauft (diese Liste)": Summe der Käufe mit Herkunft "liste" und Listenname (Feld list am lastPurchase -> in der Buchung), seit Anlage der Liste.
+E) GESAMTKOSTEN (Ergänzung 13:52) – EINE Rechnung Li:Quote(name), ersetzt Li:TotalCost (TotalCost ruft Quote, alte Aufrufer gleich)
+  - Je Item: Angebote aus der letzten Prüfung (Se.prices, sonst die Einzelsuche des Kaufs, das jüngere), nicht eigen, kein Lockangebot, Stückpreis <=
+    Höchstpreis, günstigste zuerst, bis zur FEHLENDEN Menge (ganze Stapel; ein Stapel, der über die Menge geht, zählt nur, wenn er der einzige Weg ist -> Hinweis).
+  - Kopf der Liste immer sichtbar (Zeile unter der Tabelle wird zu 2 Zeilen): "Gesamt noch zu kaufen: x Stück für ~y (aktuelle Angebote bis Höchstpreis,
+    Stand vor 3 Min.)" · "davon nicht erhältlich: n Items" · "schon gekauft (diese Liste): z". Alter = ältester Preis-Stand der Items mit Bedarf.
+  - Spalte "Kosten" je Zeile aus derselben Rechnung (Tooltip angepasst). Kein Marktwert × Menge mehr, kein AHledger in der Summe (Händlerware bleibt wie heute).
+F) TESTS + GEGENPROBE (0.65.599 bzw. Vorversion)
+  Angebot über Max -> kein Kauf; Max fehlt und kein eigener Marktwert -> grau; Marktwert > 24 Std. bzw. < 3 Preise -> grau; Klick mit alter Suche -> nur Suche;
+  Klick mit frischer Suche -> genau 1 PlaceBid; Menge erreicht -> grau; Stapel > fehlend -> kein Kauf; auffällig billig -> Rückfrage, ohne Ja kein Kauf;
+  Buchung = Einkauf mit src "liste"; Sniper/Wächter unverändert (GuardOwn-Test s519/s522, s9_watcher, Sniper-Tests); Li:Quote auf den Kupfer nachgerechnet
+  (3 Items, Stapel, Max, fehlend, nicht erhältlich); 12 Sprachen; Fenster-Breite (s10_layout_fill, s404).
+FRAGEN (zur Freigabe)
+  1. Max-Preis je Item in der Liste gibt es heute nicht. Vorschlag: neues Feld "Max" je Zeile (Klick in die Spalte -> Betrag eingeben, leer = Toleranz).
+     Ja/nein? (ohne: Höchstpreis immer eigener Marktwert × Toleranz)
+  2. Budget je Liste gibt es heute nicht. Vorschlag: vorerst KEIN Budget (die fehlende Menge × Höchstpreis begrenzt schon); später auf Wunsch. Einverstanden?
+  3. 15 s als "frische Suche" vor dem Kauf (sonst erst suchen) – einverstanden?
