@@ -1,0 +1,34 @@
+AHSentinel 0.65.596 – AHS-HANDEL1 (HOCH, Handel mit Spielern wird im Spiel nicht erfasst) – Messung + robuster Abschluss – umgesetzt, zur Prüfung
+Zeit 11:58 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.595 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+URSACHE: im Spiel noch NICHT belegt (Verdacht, zu messen). Im Code (bis 0.65.595) abgeschlossen 1,5 s nach TRADE_CLOSED mit Gold- und Taschen-Differenz seit
+TRADE_SHOW. Zeigen Gold (PLAYER_MONEY) oder Taschen (BAG_UPDATE) dann noch den alten Stand, ist dm = 0 bzw. die Ware-Seite leer -> "nichts" (Verdacht b
+aus dem Befund). Diese Version macht beides: misst im Spiel, was passiert, und schliesst nicht mehr nach fester Zeit ab.
+1. DIAG HANDEL je Handel (ohne Namen): Ergebnis (kauf/verkauf/nichts) und Quelle (gemessen/fenster), Grund bei "nichts" (abgebrochen/leer, abgeschlossen aber
+   nichts gemessen, Tausch Ware gegen Ware, nur Gold, nur Ware, Gold und Ware in dieselbe Richtung), Gold-Differenz und Stand vorher, Sorten rein/raus,
+   Inhalt des Handelsfensters (Gold beider Seiten, Sorten beider Seiten), ERR_TRADE_COMPLETE gesehen ja/nein, alle Ereignisse mit Sekunden seit dem Öffnen
+   (TRADE_SHOW, ACCEPT(x/y), TRADE_CLOSED, ERR_TRADE_COMPLETE/CANCELLED, PLAYER_MONEY, BAG_UPDATE_DELAYED).
+2. ABSCHLUSS: nach TRADE_CLOSED erst, wenn nachgezogen hat, was laut Handelsfenster kommt (Gold, wenn netto Gold fliesst; Taschen, wenn Ware wechselt),
+   dann 0,3 s entprellt; ohne gelesenes Fenster auf beides warten; spätestens nach 5 s (Zeitlimit). Fenster-Inhalt wird bei TRADE_MONEY_CHANGED /
+   TRADE_PLAYER_ITEM_CHANGED / TRADE_TARGET_ITEM_CHANGED / TRADE_ACCEPT_UPDATE gelesen (GetPlayerTradeMoney/GetTargetTradeMoney, Item-Links Feld 1–6).
+3. RÜCKFALL: zeigt die Messung nach dem Zeitlimit nichts, das Spiel meldete aber ERR_TRADE_COMPLETE, wird der zuletzt gelesene Fensterinhalt gebucht
+   (Quelle "fenster" im Diag). Gold-Sicherheit: die Gold-Abstimmung misst weiter das echte Gold; Selbstkontrolle (SelfCheck d) meldet "Gold ≠ gebucht"
+   wie bisher, wenn Gold floss und nichts gebucht wurde.
+3b. SICHTPRÜFUNG LIVE-ANZEIGE (Supervisor 10:38, Kleinigkeit): Top-Zeile mit 3 langen Namen abgeschnitten -> jetzt nach GEMESSENER Breite 3, 2 oder 1
+   Einträge (Namen weiter auf 14 Zeichen gekürzt).
+4. TESTS
+  s561_handel (14): Verkauf, Gold und Taschen erst 2 s nach dem Schliessen -> nach 1,6 s nicht gebucht (alte Regel hätte hier "nichts" gebucht), nach Gold
+    allein wartet er auf die Taschen, dann Verkauf 5 Stück für 500 (Diag "verkauf (gemessen)"); abgeschlossen ohne Messung -> nach dem Zeitlimit aus dem
+    Handelsfenster (Diag "(fenster)"); Abbruch -> nichts mit Grund "abgebrochen/leer"; Einkauf 4 Stück für 700; Diag ohne Namen.
+  s562_live_top_breite (6): 3 lange Namen -> Top-Zeile passt in die gemessene Breite. Gegenprobe 595: 353 > 300 px (wie im Bild).
+  Beide mit UI_REAL und ohne UI_REAL PASS, 12 Sprachen PASS. Gegenprobe s561 auf 595 nur über "Funktion fehlt" (der alte Ablauf hat keinen Zugang zum
+  Ereignis-Rahmen) – der Fall (1) beschreibt genau die alte 1,5-s-Regel.
+  s272_testroutine_alles (eingebaute Testroutine mit den EB5-Handelsprüfungen TradeShow/TradeSettle direkt) PASS 28/28; s551, s554 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 825 bestanden, 0 fehlgeschlagen (Gesamt 2618 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (OK 56 / FEHLER 0)
+md5 Zip: 9f422e09217c3a3c74a1e11c2366d243
+BITTE IM SPIEL (Nutzer): 1 Verkauf und 1 Einkauf per Handelsfenster, danach Upload -> ich werte die HANDEL-Zeilen aus (Beleg der Ursache).
+NICHT GEMACHT: (a) Satz "Handel wird automatisch erfasst" in der Hilfe – erst, wenn HANDEL1 im Spiel bestätigt ist. (b) Plan "Eintrag von Hand" folgt separat.
+OFFEN/NÄCHSTE (Reihenfolge Supervisor 11:26): 0.65.597 SICHT-593e/g (belegen, dann Briefkasten-Abgleich); 0.65.598 FCGROUPS-ALLE1 + WAECHTER-GEHIRN1
+  (gebaut, Tests vorbereitet); Startdatei heute ~21:40 einbinden.
