@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4040, Knoten 1542, zusammenhängende Teile 27
+- Wegstücke 4046, Knoten 1542, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1474 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -387,9 +387,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2201, Knoten 1040, zusammenhängende Teile 3
+- Wegstücke 2209, Knoten 1044, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1035 Knoten, Bereich 22–82 / 19–95
+  - Teil 1: 1039 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
   - Teil 3: 2 Knoten, Bereich 42–44 / 30–30
 - **Ausreisser:** Wegstück 1: Sprung 4.3 % von 72.1,31.0 nach 70.9,35.1
@@ -412,7 +412,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 1126× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 1143× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
@@ -1211,3 +1211,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 14739 | 1425 | 78.8,78.3 -> 78.8,78.4 | 0.1 % | klein |
 | 14741 | 1425 | 79.2,79.5 -> 79.1,79.5 | 0.1 % | klein |
 | 270780 | 1425 | kein Ort im Datenpaket -> 77.9,78.0 | - | fehlt im Datenpaket |
+| 15350 | 1454 | 80.7,30.5 -> 80.5,30.5 | 0.2 % | klein |
