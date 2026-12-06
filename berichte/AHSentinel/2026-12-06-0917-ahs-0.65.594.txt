@@ -1,0 +1,34 @@
+AHSentinel 0.65.594 – AHS-FARM-SITZUNG C (Verkaufsplan (6), Gebietsvergleich (7); Plan 0705, Freigabe Supervisor 07:28) – umgesetzt, zur Prüfung
+Zeit 09:17 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.593 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. VERKAUFSPLAN (FarmSession.lua FS:Ways / FS:SellPlan / FS:PlanSession; Fenster Farmen › "Verkaufsplan")
+  - Für die jüngste beendete Sitzung mit offenen Losen (eigene Figur): je Item drei Wege, erwartetes Netto je Stück:
+      AH = FS:AHNet (dieselbe Rechnung wie die PROGNOSE aus Teil A; FS:UnitForecast rechnet jetzt über FS:AHNet – keine zweite Formel),
+      Händler = Händlerpreis, Entzaubern = nur wenn D:CanDisenchant: Netto aus D:DealValue (zweiter Wert – dieselbe Rechnung wie Entzauber-Fenster/Schnäppchen).
+  - Bester Weg; liegt ein sicherer Weg weniger als 5 % unter dem besten, gewinnt er (Reihenfolge Händler, AH, Entzaubern) – Antwort 07:28.
+  - Eine Zeile je Item "Name ×n -> Weg ~Summe" (wertvollste zuerst, höchstens 18); Tooltip mit allen drei Wegen und dem Satz zur Regel; Klick: AH -> Reiter
+    Verkaufen mit dem Item, Entzaubern -> Entzauber-Fenster, Händler -> nur Chat-Hinweis (kein Automatismus). Nur Sitzungs-Lose (Antwort Frage 2).
+2. GEBIETSVERGLEICH (FS:ZoneCompare, Fenster Farmen › "Gebiete vergleichen")
+  - Gebiete nach ECHT-NETTO/Std der abgeschlossenen Sitzungen (Netto = echt − Reparatur − Verbrauch wie Teil A), zusammengefasst nach Anzeigename (alte Namens-
+    und neue Karten-Schlüssel = ein Gebiet), dazu die zusammengelegten älteren Sitzungen je Gebiet: FS:Fold behält jetzt d.oldZone[Karten-ID] = {n, s, net}
+    (Antwort Frage 1). "belegt" ab 2 Sitzungen ODER 1 Std; belegte zuerst, dann nach Netto/Std; sonst grau "wenige Daten" (keine Lockzahl oben).
+  - Darunter "Zum Vergleich – Handel pro Stunde" = BK:Details("all").perHour (dieselbe Zahl wie in Details), sonst "lernt noch".
+  - Leistung: FS:Bulk rechnet echt/Reparatur/Verbrauch aller Sitzungen in EINEM Durchgang durch das Journal (statt FS:Numbers je Sitzung: 200 × Journal).
+3. FENSTER: Knopfleiste unten "Sitzungen | Verkaufsplan | Gebiete vergleichen" (aktive Ansicht ausgegraut), Höhe 560 -> 596. 14 neue Texte (10 Locale-
+   Dateien), CHANGELOG EN/DE. Keine neuen gespeicherten Felder ausser d.oldZone (in books.farmSess).
+4. TESTS
+  s555_farm_plan_gebiete (31): Wege mit festen Zahlen: AH 100 / Händler 50 -> AH; AH 100 / Händler 96 (< 5 %) -> Händler; Entzaubern 200 / AH 100 -> Entzaubern;
+    nicht entzauberbar -> kein Entzauber-Weg (-> AH); ohne Preis -> kein Weg. Plan-Sitzung = jüngste beendete mit offenen Losen; Plan sortiert 480 / 400 / 300
+    (Stück × Weg nachgerechnet); Fenster: 3 anklickbare Zeilen, Klick auf Entzaubern öffnet das Entzauber-Fenster. Gebiete: Westfall (Karten- + alter Namens-
+    Schlüssel + ältere Summen) = 4 Sitzungen, Netto 5900 = (3000 − 500 Reparatur) + (1000 + 400 Verkaufsanteil) + 2000, Netto/Std nachgerechnet; Westfall
+    (belegt) vor Dämmerwald (1 Sitzung, 20 Min., höherer Satz, "wenige Daten"); offene Sitzung zählt nicht; FS:Bulk = FS:Numbers je Sitzung; Fenster zeigt
+    "wenige Daten"; Breite Zeilen und Knöpfe in beiden Ansichten; Fold behält Summen je Gebiet.
+    LEISTUNG: Gebietsvergleich mit 200 Sitzungen / 3000 Buchungen 4,4–4,5 ms (Grenze 16; mit FS:Numbers je Sitzung wären es ~200 × 0,3 ms).
+  Mit UI_REAL und wirklich ohne UI_REAL PASS; 12 Sprachen PASS; Gegenprobe 593 FAIL.
+  s550, s551, s553, s554, s5_help, s10_layout_fill auf 594 mit und ohne UI_REAL PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 818 bestanden, 0 fehlgeschlagen (Gesamt 2562 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (OK 56 / FEHLER 0)
+md5 Zip: 684e02ed1237641c80ac44951bafaac9
+OFFEN/NÄCHSTE: 0.65.595 in Arbeit – STARTPREISE1-Leser (Datei fehlt noch, Plan 0133 ohne Antwort -> Vorgaben genommen), eigene Durchsicht: Reparatur genau
+  einer Sitzung, SICHT-593a/b/d/f umgesetzt. SICHT-593c (Abweichung "100 % zu tief") und 593e (1c-Angebote) zuerst belegen; FCGROUPS-ALLE1 Plan.

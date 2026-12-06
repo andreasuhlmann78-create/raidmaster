@@ -1,13 +1,14 @@
-# Stand 06.12.2026 08:30 · Version 0.65.593 veröffentlicht (Live-Anzeige, Karten-ID, Kampf) · 0.65.594 (Teil C) getestet, FULL folgt · DAUERLAUF, Wecker 15 Min.
+# Stand 06.12.2026 09:17 · Version 0.65.594 veröffentlicht (Farm-Sitzung C) · 0.65.595 in Arbeit · DAUERLAUF, Wecker 15 Min.
 
 ## Gerade in Arbeit
-- 0.65.594 /tmp/claude-0/ahs594: FarmSession FS:AHNet/Ways/SellPlan/PlanSession/Bulk/ZoneCompare, Fold mit d.oldZone; UI_Ledger Ansichten
-  Sitzungen/Verkaufsplan/Gebiete (FarmPlanRows/FarmPlanOpen/FarmZoneRows), Fenster 520×596; 14 Texte (loc594.json); CHANGELOG.
-  Test s555 (31) PASS mit/ohne UI_REAL, 12 Sprachen, Gegenprobe 593 FAIL; Bericht bericht594_entwurf.txt; list594 = list593.
+- 0.65.595 /tmp/claude-0/ahs595: STARTPREISE1-Leser (Fremd F:StartDB/StartValue, MarketValueBlend(id,{start=true}) nur Tooltip/Markt-Details, Credits),
+  FS:CostOwner (Reparatur genau einer Sitzung), SICHT-593a (p:FitInfo/InfoRoom), 593b (bg Alpha 1), 593d (TipHas), 593f (Absatz ohne "?", "98%").
+  Tests scratchpad s556 s557 s558 s559 – noch nicht gelaufen. Bericht bericht595_entwurf.txt. list595 = list594.
 
-## Nächste Schritte (Reihenfolge Supervisor 07:28: A, B, C – A/B veröffentlicht)
-1. 0.65.594 FULL, bauen, veröffentlichen.
-2. STARTPREISE1 (Plan im Repo; Datei fehlt noch); sonst nächster offener Punkt aus offen-ahsentinel.txt.
+## Nächste Schritte
+1. 0.65.595 testen (mit UND ohne UI_REAL), 12 Sprachen, Gegenprobe 594, FULL, veröffentlichen.
+2. SICHT-593c belegen (Spieldaten pc0612: sale-Einträge mit dev, qty, Stapel), 593e belegen (1c-Angebote: Gebot/Sofortkauf), FCGROUPS-ALLE1 Plan.
+3. STARTPREISE1-Datei einbinden, sobald im Repo.
 
 ## Offen beim Nutzer
 - Nichts.
