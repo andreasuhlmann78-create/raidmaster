@@ -1,0 +1,29 @@
+AHSentinel 0.65.589 – AHS-KLEIN-576 (drei Nebenbefunde aus dem Bericht 0.65.576) – umgesetzt, zur Prüfung
+Zeit 05:27 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.588 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. Markt › Heute: gekürzte Zelle ersetzte den Zeilen-Tooltip (Ursache belegt im Code: UI_Main.lua Zeilen-OnEnter – Tabellen mit itemTooltip = false und
+  onHover landeten im Zweig "Zeile ohne Item und ohne eigenen Tooltip", der ClearLines aufrief und nur die gekürzten Zellen zeigte; in langen Sprachen ist
+  "still learning (0 of 20)" gekürzt -> der ganze Zeilen-Tooltip von onHover war weg). Jetzt: hat onHover einen Tooltip gebaut (sichtbar, Zeilen > 0),
+  werden die gekürzten Zellen darunter angehängt; sonst wie bisher.
+2. A:SellOutlook-Stempel um den Lern-Stand ergänzt: Schlüssel der Faktor-Rechnung (Ln.factorCache.key – wechselt auch beim stündlichen Neurechnen, das
+  waysVer nicht erhöht) und Zeit der letzten Selbstkorrektur (learn.lastCorr). Vorher blieb ein früh gerechneter Wert bis zum nächsten 10-Minuten-
+  Stempel stehen (Nachbau 0.65.576: 7 statt 3 Einstellungen für Item 6396). Kosten: zwei Tabellen-Zugriffe je Aufruf, kein pcall.
+3. Markt-Listen (UI_MarketView.lua): alle Sortierungen mit festem zweitem Schlüssel itemID bei Gleichstand (Flippen score, Lager loss/sortGold,
+  Händler gold, Lücken, Überfüllt wait, Unter Ø30 vs30, Trends gold). Kein eigener Test für jede Liste – durch den Code belegt (jede table.sort-Stelle der
+  Datei geprüft, keine ohne Gleichstand-Regel übrig).
+4. TESTS (UI_REAL)
+  s548_klein576 (7): Tabelle mit onHover + gekürzter Spalte -> Zeilen-Tooltip bleibt, gekürzter Text darunter; SellOutlook: gleicher Aufruf aus dem
+    Zwischenspeicher, nach geänderter Selbstkorrektur und nach neuem Faktor-Stand neu gerechnet. 12 Sprachen PASS; Gegenprobe 588 FAIL 3.
+  s522, s545, s10_layout_fill auf 589 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 809 bestanden, 2 fehlgeschlagen (Gesamt 2513 s):
+    - s548_klein576 (neuer Test): FULL läuft ohne UI_REAL – dort meldet der Nachbau keine gekürzte Zelle, die Prüfung "gekürzte Zelle steht dazu" war
+      also ein Testfehler. Test korrigiert (prüft nur, wenn die Zelle wirklich gekürzt ist); jetzt mit und ohne UI_REAL PASS, 12 Sprachen PASS,
+      Gegenprobe 588 weiter FAIL 3. Nicht im ganzen FULL wiederholt.
+    - s449_remember1_portionen "kein Stück > 8 ms": dieselbe Zeitschwankung wie in 0.65.583 (Abnahme: beobachten). Abwechselnd gemessen 588/589/588/589/588/589:
+      6,8 / 7,0 / 6,7 / 8,4 / 7,0 / 6,8 ms; 589 ändert nichts im Rezepte-Merken (Crafting.lua Cr:Remember ruft weder SellOutlook noch UI_Main/UI_MarketView).
+    SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 65d080fb498bf62bb0b369dd8c44b66d
+OFFEN/NÄCHSTE: 0.65.590 ALLES-TRACKEN (3)A+(4) (gebaut, Tests vorbereitet); danach B Farmen Gold/Std je Gebiet (freigegeben 04:45, mit 5-Min.-Regel);
+  STARTPREISE1 (Datei fehlt); FARM-SITZUNG.

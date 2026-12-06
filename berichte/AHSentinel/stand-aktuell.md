@@ -1,13 +1,12 @@
-# Stand 06.12.2026 04:40 · Version 0.65.588 veröffentlicht (WANN-VERKAUFEN1) · 0.65.589 (KLEIN-576) und 0.65.590 (ALLES-TRACKEN 3A+4) gebaut · DAUERLAUF, Wecker 15 Min.
+# Stand 06.12.2026 05:27 · Version 0.65.589 veröffentlicht (KLEIN-576) · 0.65.590 (Gold-Zerlegung, Lager ohne Einkauf) und 0.65.591 (Farmen je Gebiet) gebaut · DAUERLAUF, Wecker 15 Min.
 
 ## Gerade in Arbeit
-- 0.65.589 /tmp/claude-0/ahs589 (= 588 + KLEIN-576: UI_Main AddCutCells bei onHover anhängen statt löschen; SellOutlook-Stempel mit Ln.factorCache.key
-  und lastCorr; UI_MarketView feste zweite Sortierschlüssel itemID). Test scratchpad s548.lua – noch nicht gelaufen.
-- 0.65.590 /tmp/claude-0/ahs590 (= 589 + BK:GoldParts Kupfer genau, Details-Zeile "Dein Gold" statt "Gold aus dem Spiel", Lager "ohne Einkauf"
-  BK.stockFarm, 4 Locale-Texte). Tests scratchpad s549.lua + patch_scen590.py (s523 n). Plan B (Farmen je Gebiet) wartet auf Freigabe.
+- 0.65.590 /tmp/claude-0/ahs590: BK:GoldParts, Details "Dein Gold", BK.stockFarm; Tests scratchpad s549.lua + patch_scen590.py; Bericht bericht590_entwurf.txt.
+- 0.65.591 /tmp/claude-0/ahs591: BK:FarmNote/FarmRates (FARM_IDLE_S 300, FARM_MIN_S 600), db.books.farm, Details-Zeile Farmen + Tooltip (22 Zeilen, 588 hoch),
+  7 Locale-Texte; Test scratchpad s550.lua; Bericht bericht591_entwurf.txt.
 
 ## Nächste Schritte (Reihenfolge VORRANG JETZT 01:40)
-1. 0.65.589, dann 0.65.590 testen/veröffentlichen. Plan B ALLES-TRACKEN nach Freigabe.
+1. 0.65.590, dann 0.65.591 testen/veröffentlichen (B freigegeben 04:45).
 2. STARTPREISE1 (Plan im Repo; Datei fehlt noch). 3. FARM-SITZUNG.
 
 ## Offen beim Nutzer
