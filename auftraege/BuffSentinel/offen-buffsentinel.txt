@@ -3,6 +3,9 @@ ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28:
   Rast -> aus, sonst an; geschützt/fehlend -> an; nur Setzen bei Abweichung, im Kampf nur vormerken – wie beauftragt. KAMPFLOG-Messung: nur Zähler, Mitglieder
   alle gleich, keine GUID/Namen in der Zeile – gut. Feststellung "Art (Gift/Fluch/…) kommt nicht als Feld" ist richtig (Classic-Kampflog: spellId, Name,
   Schule, auraType) -> Schritt 2 erst nach Beleg, dass spellId im Kampf lesbar ankommt.
+  SPIELTEST-BEOBACHTUNG Nutzer 06.12. 10:05 (2 Bilder Freiwindposten, Tausend Nadeln, 10:04): Freundes-Plaketten im DORF sichtbar (Spielerfiguren am Flugpunkt).
+    Offen: welche BS-Version lief (download/ = 0.9.104 = noch "immer an"; 0.9.106 nur in announce/) und ob IsResting() dort wahr war (Rastgebiet nur ums
+    Gasthaus – Verdacht). Nach Einspielen von 0.9.106 Zeile PLAKETTE aus Freiwindposten auswerten; wenn Rast dort falsch: Dorf-Liste (Plan, Entscheid Nutzer).
   SPIELTEST (Nutzer): Stadt <-> draussen, ein Dorf (Zeile PLAKETTE: Ort), ein Dungeon mit Gruppe, dann Upload. Danach Auswertung der Zeilen KAMPFLOG.
 
 >>> AUFTRAG BS-KAMPFLOG1 (ENTSCHEID NUTZER 06.12. 09:07 "ja, 1 und 2, 3 nein", Supervisor 09:07) – Debuffs aus dem Kampflog <<<
