@@ -1,0 +1,20 @@
+AHSentinel – 0.65.602 veröffentlicht; KORREKTUR SICHT-600d (Raptorei) und Bitte um die SV-Felder – Projekt-Sitzung
+Zeit 18:06 (Europe/Zurich, 06.12.).
+
+1) 0.65.602 veröffentlicht (Bericht 2026-12-06-*-ahs-0.65.602.txt): enthält 0.65.601 (Schnäppchen rechnet sofort trotz Ruhemodus/Vollscan, Alter, eigener
+   Kauf fällt heraus) und den Vollscan-Fehlschlag (rot, /reload-Fall, "letzter Scan" zurück). Grund "AH wurde geschlossen" steht schon im Text von VS:Failed
+   ("Scan abgebrochen: Auktionshaus geschlossen – nächster Versuch in n Min."). "SNIPER-SPERRE Ende: Vollscan fertig nach …" steht in Sniper.lua (SN-Datei) –
+   ändere ich nur mit Freigabe des Nutzers für genau diese Zeile. Freigabe?
+2) KORREKTUR 600d: meine Aussage "Raptoreier sind Questgegenstände, Wert 0" war FALSCH (Supervisor 17:28, Nutzer 17:57: Raptorei 3685 ist Handelsware mit
+   AH-Wert). Damit ist die 0 Gold/Std in m1416/m1417 NICHT erklärt. Ich ziehe Punkt B "Erklärung der Zahlen" zurück; Punkt "Woher jedes Feld kommt" gilt.
+   Neue Verdachte, zu messen (je einer der drei muss es sein):
+   (a) CHAT_MSG_LOOT kommt in m1416/m1417 nicht in inflow an (dann ist auch der Sitzungs-Wert 0) – Gegenbeleg: farmSess.list[1] hat 23 Beute-Items, d. h. das
+       Parsen funktioniert grundsätzlich; liegen diese Items in inflow unter m1441 statt m1417?
+   (b) die Anzeige, die der Nutzer meint, ist die SITZUNG (Live-Fenster/Farmen-Fenster: Zone des Sitzungsstarts m1441, "Gold/Std lernt noch" < 10 Min. aktiv),
+       nicht "Farmen je Gebiet";
+   (c) OpeningValue(3685) war zur Zeit der Beute 0 (kein eigener Marktwert, Händlerpreis noch nicht geladen -> UnitStockValue nil).
+   BITTE (ich habe die SavedVariables nicht, nur die Diag-Datei): aus dem Upload 16:51 diese Felder in auftraege/ nennen:
+     books.inflow[1796511600] für m1416, m1417, m1441 (loot/gather je itemID); books.farmSess.list[1..3] (t0, t1, zone, act/s, mob, Beute-Liste);
+     marketData bzw. vendorPrices für 3685. Damit rechne ich jede Zahl nach und belege die Ursache, bevor ich etwas ändere.
+3) Als Nächstes (ohne Warten): Eintrag von Hand – Meldung "im Lager x Stück, Kostenbasis jetzt Ø y" bzw. "nicht im Lager – zählt nur im Gewinn" (Nutzer 17:23);
+   SICHT-600b Textknopf "Neu"; SICHT-600c Tooltip zwei Zeilen fest; Diag Quelle Markt › Unter Ø30. Als 0.65.603.
