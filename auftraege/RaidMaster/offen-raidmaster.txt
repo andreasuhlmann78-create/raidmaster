@@ -229,6 +229,12 @@ ERSTER VOLLGAS-LAUF (Supervisor 06.12. 08:56): Lauf 47623117508 (07:29–07:52 U
   in Sicherungen, Zeit in Pausen. Erst messen, dann ändern; Grenze 285/Min. und Schutz bleiben. Kette NICHT anhalten (läuft fehlerfrei).
   Schätzung bei 66/Min.: offen ~23'500 Abrufe (pvp 5'807 + normal 7'215 + rp 5'610 + rppvp 4'845) ≈ 6 Std. + Sicherungen -> fertig ~15–16 Uhr Zürich.
 
+BEFUND HIST-KETTE-MARKTWECHSEL (Supervisor 06.12. 10:27, belegt): Lauf 47628868101 (08:37–08:59 UTC) holte die letzten 2'880 Items von forever.pvp.alliance.eu
+  (134/Min., Antwort 0,43 s, 0× 429) -> Ende "alle geholt" -> Ergebnis "fertig" -> historie.yml stösst NICHT an -> Kette stand 26 Min. still, obwohl normal/rp/rppvp
+  offen sind. Von Hand angestossen 09:25 UTC (Lauf 47633058004). SOLL: Ergebnis "fertig" nur, wenn waehle_markt() danach KEINEN offenen Markt mit Tabelle mehr
+  findet; sonst "weiter" (nächster Markt). Test + Gegenprobe. Bis zur Korrektur stosse ich bei jedem Marktwechsel von Hand an.
+  Tempo Lauf 3: 57/Min. (Antwort 0,69 s), Lauf 4: 134/Min. (Antwort 0,43 s) -> das Tempo hängt stark an der Antwortzeit von AHledger; Befund TEMPO bleibt offen.
+
 ZWEITER VOLLGAS-LAUF (Supervisor 06.12. 09:28): Lauf 47624980369 grün: 1'651 Abrufe, 74/Min., Antwort-Median 0,92 s (Lauf 1: 0,68 s), 429/503/403: 0,
   pvp-Allianz 3'129 geholt, offen 4'156; Lauf 3 selbst angestossen. Befund HIST-VOLLGAS1-TEMPO bleibt offen (Antwortzeit steigt mit unserer Last? – Verdacht,
   zu messen: Antwortzeit je Minute im Protokoll). STAFFEL heute ~20:40 UTC: ahledger.yml von 5b03ee66 auf 2185503f (enthält markt-allianz1 schon) + training.yml.

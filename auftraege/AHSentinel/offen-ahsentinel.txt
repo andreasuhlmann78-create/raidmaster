@@ -1,3 +1,10 @@
+ANTWORT PLÄNE (Bericht 0929) – Supervisor 06.12. 10:27:
+  A) FCGROUPS-ALLE1: FREIGEGEBEN wie geplant. Frage Teil-Scan: JA (gleiche Aufgabe, nur dessen Items). Messung n/Zeit je Portion/SV-Grösse im Bericht.
+  B) WAECHTER-GEHIRN1: FREIGEGEBEN wie geplant (W:Ref liest P:Value, GuardOwn bleibt für alles andere). Frage (1): Reihenfolge Gehirn -> eigen (frisch) ->
+     AHledger WIE BISHER (Entscheid Nutzer 04.12. 19:31 AHS-WA-AHLEDGER erlaubt den Rückfall im Wächter ausdrücklich; mein Satz "kein Wert aus AHledger allein"
+     war zu weit gefasst – gilt für Kauf/Sniper/Einstellen, nicht für die Wächter-Anzeige). Frage (2): ja – Param-Datei-Stand <= 24 Std. (P:On).
+  SICHT-593c Ursache (Stunden im Preisfeld e.pred) belegt – gut, Prüfung mit 0.65.595.
+
 >>> BEFUND AHS-HANDEL1 (HOCH, Gold-Sicherheit; Nutzer 06.12. 10:06: "der Nutzer [Spieler 9] hat recht" – Handel mit Spielern wird im Spiel NICHT erfasst) <<<
   Im Code (Books.lua BK:TradeShow/TradeSettle, Auslösung TRADE_SHOW / TRADE_CLOSED + 1,5 s) wäre es gebucht – im Spiel kommt es laut Nutzer nicht an. Ursache
   BELEGEN, nicht raten. Verdacht, zu messen: (a) TRADE_SHOW/TRADE_CLOSED kommen in Forever anders/gar nicht an; (b) nach 1,5 s sind Gold (PLAYER_MONEY) oder
