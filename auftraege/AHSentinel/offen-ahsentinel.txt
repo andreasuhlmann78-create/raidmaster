@@ -82,6 +82,7 @@ ABNAHMEN Supervisor 06.12. 06:30
     Quest + Händler − Spielkosten + Spielerpost + Sonst = Σ aller Orte (Reparatur steht in Händler UND Spielkosten und hebt sich genau auf). Lagerwert
     "ohne Einkauf" nur Anzeige, Gewinn/Einstand unverändert – richtig.
   PLAN FARM-SITZUNG Teil A (Bericht 0616): FREIGEGEBEN mit 2 Ergänzungen (Supervisor; Nutzer kann es ändern):
+    -> NUTZER 06.12. 07:20 BESTÄTIGT ("der Rest ist ok"), ebenso Farmen Gold/Std je Gebiet (B).
     (a) Los-Liste: ja, als reine Sicht neben dem EINEN Posten. ZUSÄTZLICH: jeder andere Abgang des Postens (Post an eigene Figur/Twink, Handel, Zerstören,
         Verbrauch, Entzaubern) nimmt ebenfalls FIFO aus der Los-Liste; Lose nie grösser als der Posten-Bestand (sonst würden später gekaufte Stück einer
         alten Sitzung gutgeschrieben). Test: Beute 10 -> 4 an Twink -> 6 verkauft -> Sitzung bekommt nur 6.

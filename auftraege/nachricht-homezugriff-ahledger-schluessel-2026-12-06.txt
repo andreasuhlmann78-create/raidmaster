@@ -1,0 +1,21 @@
+AUFTRAG an die Hilfs-Sitzung am PC (Homezugriff) – Supervisor 06.12.2026 07:21, Wunsch des Nutzers 07:20
+Thema: AHledger-Schlüssel als Geheimnis AHLEDGER_KEY im Job-Repo anlegen. DEN SCHLÜSSEL SELBST FASST NUR DER NUTZER AN.
+
+GRUND: Mit Schlüssel holt der Preisgeschichte-Abruf 30 statt 7 Tage, und das Abruftempo bleibt auch nach dem 10.12. bei 300/Min. (ohne Schlüssel 30/Min.).
+
+REGELN: Du gibst den Schlüssel NIE selbst ein, liest ihn nicht ab, kopierst ihn nicht, machst kein Bildschirmfoto davon und schreibst ihn nirgends hin
+(Repo öffentlich). Seite lädt nicht / Cloudflare- oder Anmelde-Prüfung: NICHT umgehen – dem Nutzer melden, er klickt selbst; später erneut versuchen.
+
+1. git pull --rebase im raidmaster-Repo.
+2. Im Browser des Nutzers https://ahledger.com/account öffnen. Lädt die Seite (am 05.12. abends lud sie nicht)? Ergebnis notieren (lädt / Zeitüberschreitung /
+   Fehlerseite). Lädt sie nicht: 2× im Abstand von 10 Min. erneut, dann Schritt 6 mit "lädt nicht".
+3. NUTZER: meldet sich an bzw. registriert sich und erzeugt den freien API-Schlüssel (falls die Seite einen Namen verlangt: "GoldSentinel"). Du wartest.
+4. Im Browser öffnen: https://github.com/andreasuhlmann78-create/goldsentinel-ahledger/settings/secrets/actions -> "New repository secret".
+   NUTZER: Name genau AHLEDGER_KEY, Wert = Schlüssel einfügen, "Add secret". Du wartest.
+5. Prüfen, OHNE den Wert zu sehen: auf derselben Seite steht das Geheimnis AHLEDGER_KEY in der Liste (nur Name und Datum sichtbar) – oder, falls gh auf dem PC
+   angemeldet ist: gh secret list -R andreasuhlmann78-create/goldsentinel-ahledger  (zeigt nur Namen). Erwartet: eine Zeile "AHLEDGER_KEY".
+6. Bericht: berichte/Supervisor/2026-12-06-<HHMM>-ahledger-schluessel.txt (Deutsch, Zeit aus TZ=Europe/Zurich date): Seite lädt ja/nein, Geheimnis angelegt
+   ja/nein, Datum laut Liste, gültig bis (falls die Konto-Seite eine Ablaufzeit nennt – nur das Datum, nie den Schlüssel). git add, commit (Deutsch), push;
+   danach git fetch -q && git show origin/main:<Datei> | head -3. Zeile in auftraege/nachrichten-log.txt:
+   "<Zeit> Homezugriff -> Supervisor: AHledger-Schlüssel (Bericht <Datei>)".
+7. Dem Nutzer kurz melden. Der Supervisor prüft danach den nächsten Abruf (range 30d) und stellt die Abläufe um.

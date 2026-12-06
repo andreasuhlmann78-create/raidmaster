@@ -8,6 +8,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 07:20: AHledger-Schlüssel über Homezugriff anlegen (Schlüssel gibt nur der Nutzer ein) -> auftraege/nachricht-homezugriff-ahledger-schluessel-2026-12-06.txt.
+- 07:20: "Der Rest ist ok" – bestätigt die vorläufigen Freigaben des Supervisors der Nacht: Farmen Gold/Std je Gebiet (B, 5-Min.-Regel, "geschätzt", nie im
+  Gewinn), FARM-SITZUNG Teil A mit 2 Ergänzungen; Staffel heute mit Allianz.
 - 01:40: RaidMaster arbeitet bis alles erledigt ist (Wecker an); AHS arbeitet durch (24/7) wie der Supervisor.
 - 01:38: mit dem Gehirn vorwärtskommen -> VORRANG GEHIRN bei RaidMaster, Fc:Group bei AHS nach vorne.
 - 01:37: Preis-Datenbank (PREIS-DB1) erst am Montag 08.12.; jetzt AHS vorantreiben.
