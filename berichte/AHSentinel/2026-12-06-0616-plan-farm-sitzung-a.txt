@@ -1,0 +1,29 @@
+AHSentinel – PLAN AHS-FARM-SITZUNG Teil A ((1)(3)(4)(5) + Fenster) – zur Kenntnis/Freigabe der Zuordnung (Punkt 3); baut auf 0.65.591 (Farmen je Gebiet)
+Projekt-Sitzung AHSentinel, 06.12.2026. Code 0.65.591 gelesen (Books.lua Posten db.cb[Figur][Item] = {q, c, bt, …} – EIN Posten je Item, kein Los).
+
+(1) START/STOPP (Books.lua, neu BK:FarmSession*)
+  - Automatisch: Start beim ersten eigenen Mob-Gold/Beute/Sammeln (OnMoney "beute", OnLootMsg loot/gather, Kampfbeginn) mit IsResting() == false;
+    Ende bei IsResting() true (Stadt/Gasthaus – PLAYER_UPDATE_RESTING), Ruhestein/Gebietswechsel per Teleport (PLAYER_ENTERING_WORLD), AH-Fenster offen,
+    Logout. Aktive Zeit wie 0.65.591 (FARM_IDLE_S 300 s ohne Kampf/Beute zählt nicht; "Bewegung" ohne Arbeit je Bild nicht messbar -> nicht genutzt).
+  - Schalter in Optionen › Buchhaltung "Farm-Sitzung automatisch" (an); Knopf im Fenster Start/Stopp von Hand.
+(3) STEMPEL ohne zweite Buchung – VORSCHLAG (bitte freigeben):
+  - Die Buchhaltung bleibt EIN Posten je Item. Daneben je Item eine kleine Los-Liste nur für die Sitzungs-Sicht: db.books.farmLots[Figur][Item] =
+    { {sid, q}, … } (älteste zuerst). Beute/Sammeln in einer Sitzung legt {sid, q} an.
+  - Verkauf (Rechnung BK:OnInvoice, Händler-Verkauf, Entzaubern-Verbrauch) nimmt die verkauften Stück FIFO aus der Los-Liste; der Netto-Erlös je Stück
+    der Buchung wird der Sitzung gutgeschrieben (sess.real += Netto × Stück aus diesem Los / verkaufte Stück). Stück ohne Los (gekauft, alter Bestand)
+    gehen keiner Sitzung zu. Gemischter Posten: FIFO nach Zeit – Lose der Sitzung zählen nur, soweit sie vor dem Verkauf entstanden sind.
+  - Die Gold-Abstimmung bleibt unberührt (Sitzung = Sicht auf bestehende Buchungen). Test: Σ Sitzungs-ECHT + Rest = gebuchter Erlös dieser Stück.
+(4) DREI ZAHLEN je Sitzung: BAR = Mob-Gold + Händlerverkauf der Sitzungsware; PROGNOSE = Σ AH-Ware × Preis × min(q_w, Trefferquote) (R7, A:RealPrice/
+  Kern) − 5 % − erwartete Einstellgebühr-Verluste (A:ExpectedListings); ECHT = tatsächlich verkauft (3). Abgeschlossen, wenn Lose leer; nach 14 Tagen Rest
+  als "unverkauft" zum Marktwert (grau, nicht Gewinn).
+(5) KOSTEN: Reparatur (Kosten-Buchungen e.k "cost") während der Sitzung oder ≤ 10 Min. danach; Verbrauch über BAG_UPDATE nicht messbar ohne Arbeit je
+  Taschenwechsel -> VORSCHLAG: Verbrauch = Rückgang der Taschenmenge von Essen/Wasser/Munition/Tränken (Klasse 0 Verbrauchbares, Projektil) zwischen
+  Start und Ende (je ein Taschen-Abbild bei Start/Ende), zum Einstand der Posten (Kostenbasis) bzw. Händlerpreis. NETTO = BAR/ECHT − Kosten.
+FENSTER: eigenes Fenster "Farmen" (/ahs farm, Knopf in der Buchhaltung): laufende Sitzung oben (Zeit aktiv, Gebiet, BAR, PROGNOSE), Liste der letzten
+  Sitzungen (Datum, Gebiet, Std, BAR/PROGNOSE/ECHT je Std, % verkauft). Speicher: je Sitzung Summen (Item-Summen, keine Ereignisse), höchstens 200,
+  ältere zu "früher" zusammengefasst.
+TESTS (Gegenprobe 591): Start ausserhalb Stadt / kein Start in Stadt; Ende bei Rasten und AH; AFK-Abzug; Beute -> späterer AH-Verkauf in ECHT (FIFO,
+  gemischt mit gekaufter Ware); Gruppenbeute anderer nicht; Reparatur + Verbrauch abgezogen; Prognose-Formel nachgerechnet; 14 Tage; Abstimmung unverändert
+  Kupfer genau; Leistung (keine Arbeit je Bild, längster eigener Frame).
+FRAGEN: (a) Los-Liste wie oben ok? (b) Verbrauch über Taschen-Abbild Start/Ende ok (statt je Ereignis)? Baue Teil A nach Freigabe; bis dahin (1) und das
+  Fenster-Gerüst ohne Stempel (zur Prüfung erst mit der Freigabe).
