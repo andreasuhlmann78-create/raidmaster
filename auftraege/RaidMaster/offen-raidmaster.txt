@@ -130,6 +130,16 @@ ENTSCHEID NUTZER 06.12. 01:37: PREIS-DB1 erst am MONTAG 08.12. beginnen (Plan da
 HISTORIE (Supervisor 06.12. 02:15): Lauf 13 500, Lauf 14 495, Lauf 15 (ERSTER auf botserver-lang) 500 Items – alle grün, 429/503/403: 0, Antwort-Median 0,30–0,41 s.
   Gesamt 4'147, offen 3'073. Lauf 16 läuft.
 
+ABNAHMEN (Supervisor 06.12. 02:35)
+  - pruefung/hist-takt 6fe00728: angenommen. Tests 510 grün; eigene Gegenprobe MIN_TAKT 1,8 s -> 7 Tests rot. historie.yml-Pin SOFORT 6fe00728 (auf origin geprüft),
+    gilt ab dem nächsten Lauf. Bitte auf main.
+  - PRÜFSTEIN (Bericht 0142): angenommen, Erklärung belegt (älteste Runde reift 06.12. 07:09 UTC; Urteil ab 200 Fällen, frühestens ~06.12. 20:11 UTC, nur mit
+    eigenen Scans). MIN_FAELLE bleibt 200. Ab morgen täglich die gereiften Fälle je Runde im Bericht.
+  - PLAN 3d (Bericht 0144): Vormessung sauber (412'995 Fälle, f je Band 0,99–1,01, Tor würde in keinem Band übernehmen). ENTSCHEID SUPERVISOR: (a) 3d je
+    Preisband NICHT bauen; stattdessen mit Punkt 3 (volle Geschichte) Verzerrung je Band×Dichte, Wochentag/Tageszeit und (später) Item-Klasse messen und nur für
+    Gruppen planen, die auf dem Prüf-Drittel besser werden. (Dem Nutzer gemeldet.)
+  - Hinweis: Modell 3 lernt jetzt w = (0,1; 0,0; 0,9) – mit mehr Items geht das Gewicht ganz zur 7-Tage-Mitte. Im Bericht zu Punkt 3 die Stabilität zeigen.
+
 >>> ENTSCHEID NUTZER 06.12. 01:40: "RaidMaster kann erst schlafen gehen, wenn alles gemacht ist" <<<
   Selbst-Wecker (15 Min.) + Sicherheits-Wecker bleiben an, bis die Liste VORRANG GEHIRN 1–6 und alle offenen Abnahme-Punkte erledigt bzw. zur Prüfung sind.
   Erst dann pausieren – und im Bericht sagen, was erledigt ist und was bewusst wartet (z. B. Staffel-Termine, PREIS-DB1 am Montag).
