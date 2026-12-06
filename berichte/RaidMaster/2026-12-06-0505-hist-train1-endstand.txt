@@ -1,0 +1,25 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 05:05
+Thema: VORRANG GEHIRN Punkt 3 – ENDSTAND HIST-TRAIN1 auf ALLEN Items der Horde-Geschichte (7d). Lokal gelesen, nur Zahlen; Code = pruefung/prognose2
+  (Modell 3 wie main + Prognose), Leser Block für Block.
+UMFANG/KOSTEN: Index 7'218 Items, davon 7'214 mit ≥ 12 Werten; 818'010 Fälle (Lernen 545'340 / Prüfen 272'670). Lesen 19,2 s, Training 27,7 s,
+  Spitzenspeicher (maxrss, ohne Messwerkzeug) 341 MB -> passt auf gs-lang (1'200 MB) und in den 10-Min.-Rahmen von training.yml.
+MODELL 3 (Prüf-Drittel; Fehler Median / Mittel; Anteil ≤ 5 / 10 / 20 %):
+  Startwerte (3b)          11,52 % / 23,48 %  (34,4 / 47,0 / 62,1 %)
+  Modell 3 w (0,1; 0,0; 0,9) 10,35 % / 20,64 %  (35,5 / 49,3 / 65,9 %)  -> besser (Median −1,17, Mittel −2,84 Prozentpunkte)
+  nur minBuyout            11,76 % / 24,39 %
+  Rauschboden               0,18 % /  5,65 %
+  Horizonte: +24 h 10,35/20,64 (n 272'670) · +48 h 11,09/21,86 (n 105'142) · +72 h keine Fälle (7d zu kurz).
+STABILITÄT w: 986 Items (0,1;0,2;0,7) -> 3'552 (0,1;0,0;0,9) -> 5'318 (0,1;0,0;0,9) -> 7'214 (0,1;0,0;0,9). Stabil.
+GRUPPEN (eigene w genutzt = besser in Median UND Mittel, Lernen ≥ 2'000 / Prüfen ≥ 500):
+  genutzt: 1g-10g|duenn (0,1;0,5;0,4) 23,00->21,22 / 31,25->30,42 · 1s-1g|duenn (0,4;0,6;0,0) 19,26->15,00 / 30,89->27,57 ·
+           1s-1g|mittel (0,3;0,0;0,7) 9,85->9,60 / 19,98->19,96 · >10g|duenn (0,0;0,4;0,6) 19,84->19,49 / 26,80->26,51
+  allgemein: 1g-10g|dicht 5,27/12,66 · 1g-10g|mittel 8,73/18,54 · 1s-1g|dicht 10,16/19,46 · <1s|dicht 20,0/31,48 · <1s|mittel 5,97/24,09 · >10g|mittel 14,94/21,71
+  zu wenige: <1s|duenn (1'179/504), >10g|dicht (1'668/814).
+  Wechsel gegen 5'318 Items: 1s-1g|duenn neu genutzt (vorher nicht), 1g-10g|duenn w (0,1;0,4;0,5)->(0,1;0,5;0,4), 1s-1g|mittel (0,2;0,1;0,7)->(0,3;0,0;0,7).
+PROGNOSE je Gruppe (Richtung ±5 %, Trefferquote Modell s24 gegen "bleibt gleich" s24_null; liefern bei n24 ≥ 500 und s24 > s24_null):
+  1g-10g|dicht 68,7 vs 46,0 · 1g-10g|duenn 50,7 vs 26,6 · 1g-10g|mittel 64,3 vs 35,5 · 1s-1g|dicht 62,1 vs 32,1 · 1s-1g|duenn 51,6 vs 39,0 ·
+  1s-1g|mittel 59,9 vs 38,1 · >10g|dicht 47,2 vs 41,7 · >10g|duenn 56,5 vs 23,2 · >10g|mittel 59,3 vs 19,4  -> 9 Gruppen LIEFERN.
+  <1s|* : s24 = s24_null (unter 1 Silber sagt Modell 3 minBuyout voraus = "bleibt gleich") -> nicht geliefert, richtig so.
+  +48 h ähnlich (z. B. 1g-10g|dicht 66,9 vs 40,3).
+FAZIT: Modell 3 + 4 Gruppen + Prognose (9 Gruppen) sind mit allen Items belegt besser als heute. Gehen mit der Staffel 07.12. ~21:40 (main + prognose2).
+  Nächste Hebel: 30d-Geschichte (Schlüssel beim Nutzer) für Wochentag/+72 h; Item-Klasse (wartet auf fcGroups in einem Scan).

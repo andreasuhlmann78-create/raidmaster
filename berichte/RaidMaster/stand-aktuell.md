@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 06.12.2026 03:35 · Uploader 2.3.44 live · main b8508cfb (+Takt) · historie.yml-Pin 6fe00728 · zur Abnahme: prognose2, markt-allianz1, staffel-0612, hist-sichern-a (für Allianz), Plan Item-Klasse · Wecker 15/60
+## Stand 06.12.2026 05:05 · Uploader 2.3.44 live · main (+Takt) · Horde-Geschichte 7d FERTIG (7218) · zur Abnahme: prognose2, markt-allianz1, staffel-0612, hist-sichern-a (Auflagen erfüllt), item-klasse (Messung) · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -18,7 +18,7 @@
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 
 ## Gerade in Arbeit
-- VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 4 3d verworfen (Supervisor 02:35), 5 Prüfstein ✓; 3 HIST-TRAIN1 alle Items + Verzerrung Band×Dichte/Wochentag + Stabilität w: wartet auf Ende Horde-Geschichte (4147/7220, ~6 Läufe); 6 Item-Klasse: Plan abgelegt, Messung sobald fcGroups in einem Scan (AHS 0.65.586).
+- VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
 
 ## Nächste Schritte (Reihenfolge)
 1. Zur Abnahme: prognose2 e5604ca5, markt-allianz1 754a09b5, staffel-0612 38d90776 (Pin 06.12. ~21:40). 07.12. ~21:40: main b8508cfb (+ prognose2). Danach: param_pruefen nur im items-Block (nach prognose2), Allianz-Geschichte (nach Horde), Startpreise täglich. Ab 07.12. täglich gereifte Fälle je Runde.
