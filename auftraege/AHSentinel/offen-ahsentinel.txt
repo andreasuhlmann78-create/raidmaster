@@ -11,9 +11,12 @@ BEFUND SICHT-600a SCHNÄPPCHEN BLEIBT "Wird berechnet ..." (Nutzer-Spieltest 0.6
   NACHTRAG 16:56 (Nutzer): Die Schnäppchen ERSCHEINEN nach dem Scan, aber die Seite aktualisiert sich nicht – "man weiss nicht, ob die überhaupt noch da sind
   oder schon verkauft". Verlangt: (1) Liste rechnet nach jedem Scan-Ende und beim Klick auf Händlerpreis/Entzauberwert/Gebote neu; (2) je Zeile bzw. oben sichtbar,
   wie alt die Angaben sind ("Stand vor X Min."); (3) gekaufte/verschwundene Angebote fallen aus der Liste (eigener Kauf sofort, sonst beim nächsten Scan/Suche).
+  NACHTRAG 17:00 (Bild Nutzer, Kaufen › Einkauf): Fusszeile "letzter Scan vor 17 Min. (letzter Versuch ohne Antwort vor 9 Min.)" – der Schnell-Vollscan von
+  ~16:50 bekam KEINE Antwort, es wurde nichts übernommen. Die Chat-Meldung sagte nur "wartet weiter (höchstens 300 s)", danach kein deutlicher Hinweis "Scan
+  fehlgeschlagen – nichts übernommen, erneut versuchen". Verlangt: nach Ablauf eine klare Meldung im Chat und in der Schnäppchen-Liste. Ursache "ohne Antwort"
+  (Server langsam vs. Anfrage gedrosselt) messen und im Bericht belegen. Knopf "Markt scannen" gibt es in Einkauf schon – in Schnäppchen ebenfalls anbieten.
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
-FRAGE AN NUTZER offen (Supervisor 16:46): eigener Knopf "Jetzt scannen" (mit Anzeige der Sperrzeit) statt nur /ahs scan – noch nicht entschieden.
 
 ABNAHME 0.65.598 (FCGROUPS-ALLE1 + WAECHTER-GEHIRN1) – Supervisor 06.12. 15:26: angenommen. md5 f421506e = Bericht; Watcher/UI_Watcher geändert (Freigabe 09:16),
   Sniper/UI_Sniper/Buy/Seller cmp gleich. s563 PASS 20/20, s564 PASS 18/18, Gegenprobe 597 beide FAIL. Drei selbst gefundene Fehler vor Veröffentlichung – gut.
