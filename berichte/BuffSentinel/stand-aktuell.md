@@ -1,23 +1,26 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 05.12.2026 23:31 · Version 0.9.105 (Code angenommen 23:30, download/ erst nach Daten)
-download/ = 0.9.104. 0.9.105 = BS-M1-NEU: Zeile AURA je Kampf mit echter Build-Nummer (vorher nur Schnittstelle 16001), PLAKETTE nennt
-Hauptschalter + nameplateShowAll, BS-PLAK1 setzt Haupt- und Unter-Einstellung. Daten 05.12. 21:27: Auren im Kampf weiter gesperrt.
+## Stand 06.12.2026 09:16 · Version 0.9.106 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.104. 0.9.105 Code angenommen (Daten offen). 0.9.106 = BS-PLAK2 (Plaketten nach Ort: Instanz/draussen an, Rast aus)
++ BS-KAMPFLOG1 Schritt 1 (Zeile KAMPFLOG je Kampf, eigener Rahmen, nur zählen).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "0.9.105 ANGENOMMEN" + Spieltest: prom.sh 0.9.105 (vorher git status sauber!).
-2. Upload nach 0.9.105 auswerten: AURA (Build 71309? gesperrt?), PLAKETTE (Hauptschalter vorhanden? freundlich max > 0?).
+1. Bei "0.9.106 ANGENOMMEN" + Daten: prom.sh 0.9.106 (vorher git status sauber!).
+2. Upload auswerten: KAMPFLOG (angemeldet? Aura-Ereignisse auf Mitgliedern? Zauber-ID lesbar?) -> bei Beleg BS-KAMPFLOG1 Schritt 2 (Raster aus
+   dem Kampflog, Art aus Zauber-ID, Zeitlimit je Eintrag); PLAKETTE (Ort Dorf erkannt?); AURA (Build, gesperrt?).
 3. Weitere Messungen: LEISTUNG Speicher, ZAEHLER, WAFFE im Kampf, ABKLING. T279. Später Nr. 5 / Nr. 6; T249, T149.
 
 ## Offen beim Nutzer
-- Daten zu 0.9.105 kommen durch normales Spielen (Nutzer 05.12. 23:04); Upload 23:13 noch ohne 0.9.105.
+- Spieltest 0.9.106: Stadt <-> draussen (Plaketten aus/an?), ein Dorf, ein Dungeon mit Gruppe, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 06.12. 09:04 (BS-PLAK2): Freundes-Plaketten nicht ständig – an draussen/Instanz/PvP, aus in Stadt/Dorf.
+- 06.12. 09:07/09:08 (BS-KAMPFLOG1): 1 messen + 2 nutzen, 3 nein; alle Mitglieder gleich, keine Namen.
 - 01.12. 07:11 (über Supervisor, BS-PLAK1): Freundes-Plaketten automatisch an, Standard AN, nicht auf Offizier warten; zurück nur beim Ausschalten.
 - 30.11. 19:23 (über Supervisor, BS-PLAK1): "Ja bitte" zu "zuerst messen, dann Option" (Plaketten für Freunde automatisch, nur ausserhalb Kampf).
 
