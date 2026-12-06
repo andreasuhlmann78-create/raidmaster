@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 17:18 AHS: Mit gedrückter Shift-Taste zeigt der Item-Tooltip den Preisverlauf (auch wenn die Option "Preisverlauf im Tooltip" aus ist). Auftrag SICHT-600e.
 - 16:13: AHS beendet die laufende Arbeit und schläft danach (Nutzung knapp, 2 % bis 07.12. 05:00); Supervisor im Sparbetrieb.
 - 16:11: CurseForge AHSentinel heute NICHT um 18:00 – "wir testen es nachher" (erst Spieltest, dann hochladen).
 - ~16:05: AHLEDGER_KEY vom Nutzer selbst angelegt (Wert nie gesehen) -> 30d-Preisgeschichte gestartet.
