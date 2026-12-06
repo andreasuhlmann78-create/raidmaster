@@ -1,0 +1,32 @@
+AHSentinel – PLAN AHS-FARM-SITZUNG Teil B (Live-Anzeige, Auftrag (2)) – Plan, zur Freigabe
+Zeit 07:10 (Europe/Zurich, 06.12.). Projekt-Sitzung AHSentinel. Baut auf Teil A (0.65.592, FULL läuft) auf. SN-Dateien werden nicht berührt.
+
+AUFTRAG (2): "LIVE (klein, verschiebbar, ausblendbar): Gold bisher, Gold/Std, wertvollste Beute (Top 3), freie Taschenplätze. Aktualisieren nur bei
+Ereignis, höchstens 1×/s (leistung.md), nie je Frame."
+
+1. FENSTER (neue Datei UI_FarmLive.lua, nach FarmSession.lua in der TOC)
+  - Kleines Fenster, etwa 220 × 92, 4 Zeilen, verschiebbar (Position in settings.farmLivePos), Knopf X = ausblenden.
+    Zeile 1: Gebiet · Min. aktiv
+    Zeile 2: "Gold bisher: X" = Mob-Gold + geschätzter Wert der Beute (gleiche Rechnung wie PROGNOSE in Teil A, FS:UnitForecast)
+    Zeile 3: "Gold/Std: Y" – erst ab 10 Min. aktiv, sonst "lernt noch (n Min.)" (wie Farmen je Gebiet; keine Lockzahlen)
+    Zeile 4: "Top: Item a ×n · Item b ×n · Item c ×n" (nach Stück × erwartetem Erlös) und "Taschen frei: k"
+  - Tooltip über dem Fenster: wie die Zahlen entstehen (ein Satz) und die Top 3 mit Werten.
+  - Erscheint, wenn eine Sitzung startet (auch automatisch), und verschwindet beim Ende. Ausschaltbar: settings.farmLive (Vorgabe AN – Frage 1).
+    Wer das Fenster mit X schliesst, sieht es in dieser Sitzung nicht mehr; im Fenster "Farmen" gibt es einen Knopf "Live-Anzeige".
+2. AKTUALISIEREN (leistung.md)
+  - Nur bei Ereignissen: FarmSession meldet "FARM_TICK" aus Activity/OnGold/OnLoot; freie Taschenplätze bei BAG_UPDATE (nur solange das Fenster sichtbar ist).
+  - Zusammenfassen: ein Ereignis setzt nur eine Marke; höchstens 1× pro Sekunde rechnet ein C_Timer.After(1) das Fenster neu (kein OnUpdate).
+  - Top 3 aus s.items: höchstens einige Dutzend Sorten je Sitzung -> FS:UnitForecast je Sorte zwischengespeichert für 60 s (Preise ändern sich nicht
+    sekündlich). Messung im Test: 60 Sorten, 1000 Ereignisse in 1 s -> höchstens 1 Neuberechnung, Dauer je Neuberechnung < 2 ms.
+3. SPEICHER: nur settings.farmLive (b) und settings.farmLivePos (t); DB_SHAPE ergänzen. Keine neuen Sitzungsdaten.
+4. TEXTE: etwa 8 neue Schlüssel, 12 Sprachen (10 Locale-Dateien); Fensterbreite im Test für alle Sprachen geprüft. CHANGELOG EN/DE.
+5. TESTS (mit Gegenprobe 0.65.592)
+  - Start -> Fenster sichtbar; Ende -> weg; settings.farmLive = false -> nie sichtbar; X -> in dieser Sitzung weg.
+  - Gold bisher = Mob-Gold + Σ Stück × UnitForecast (nachgerechnet); Gold/Std erst ab 10 Min.; Top 3 richtig sortiert; freie Plätze aus dem Taschen-Nachbau.
+  - Drosselung: 1000 Ereignisse -> höchstens 1 Neuberechnung je Sekunde; kein OnUpdate-Skript am Fenster.
+  - Breite in 12 Sprachen; Position bleibt nach /reload (SavedVariables).
+
+FRAGEN AN DEN SUPERVISOR / NUTZER
+  1. Live-Anzeige bei automatischem Start von selbst zeigen (Vorgabe AN) oder nur, wenn der Spieler sie im Fenster "Farmen" einschaltet?
+  2. "Gold bisher" mit geschätztem Beutewert (Vorschlag, wie PROGNOSE) – oder nur sicheres Gold (Mob-Gold) und den Beutewert getrennt daneben?
+Bis zur Antwort baue ich nichts davon; als Nächstes folgt C ((6) Verkaufsplan, (7) Vergleich) als Plan.
