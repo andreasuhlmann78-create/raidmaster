@@ -72,7 +72,7 @@ ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
 
 ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2d81927e = Bericht; SN gleich; addon_check OK. Tests s545 (20)/s546 (5) PASS,
   Layout s10_* (11 Szenarien) und s97 PASS; Gegenprobe 586: s545/s546 FAIL. Abweichung (gleiche Zeile statt eigene, wegen Knopf ausserhalb) begründet – angenommen.
-ABNAHMEN Supervisor 06.12. 07:05
+ABNAHMEN Supervisor 06.12. 06:30
   0.65.589 (KLEIN-576): angenommen. md5 65d080fb = Bericht; geändert nur UI_Main, UI_MarketView, Version/TOC/CHANGELOG; SN gleich. s548 UI_REAL PASS 7/7,
     Gegenprobe 588 FAIL 3; s523 PASS. Hinweis (kein Befund, beim nächsten Mal mitnehmen): in UI_Main "GameTooltip:IsShown() and NumLines() > 0" prüft nicht,
     WEM der Tooltip gehört – sicherer ist GameTooltip:IsOwned(self) (sonst könnte ein stehengebliebener fremder Tooltip die gekürzten Zellen bekommen).
@@ -11388,6 +11388,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> MT-Prüfung 06.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:38) – Tabelle NICHT gerechnet/committet: Werkzeug bricht ab.
     Bericht: berichte/Pruef-Sitzung/2026-12-06-0549-markt-tabellen.txt. Tests 20/20, 22/22, 6/6 bestanden. 43 Dateien, alle 4 Rechner, alle gepackt;
     keine Datei von gestern fehlt (neu: tage/05.12. Laptop, JD5SLR5, M6UO3AL).
+    MT-06a BEHOBEN (Supervisor 06.12. 06:30, Commit 9c991d20): oberste Preisstufe offen (markt_tabellen.stufe), auch kern_abgleich; Test 27/27, Gegenprobe rot.
     BEFUND MT-06a (Prüfsystem, für den Supervisor – nicht AHSentinel-Code): markt_tabellen.py Zeile 203 (sell_quotes) und kern_abgleich.py Zeile 119
       enden mit StopIteration, wenn rel > 99 (oberste Preisstufe PRICE_BANDS 99.0 ist keine offene Obergrenze). Beide rc 1, keine Tabelle, kein Kern-Bericht.
       Ursache belegt: 2 Einträge "P" im Journal von DESKTOP-NVITMSE (aktuell = tage/05.12.), Item 2589, Gruppe cloth, Ergebnis "e",

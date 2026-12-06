@@ -1,27 +1,31 @@
-# Stand 06.12.2026 01:42 · Supervisor (Prüf-Sitzung)
+# Stand 06.12.2026 06:30 · Supervisor (Prüf-Sitzung)
 
 ## Gerade in Arbeit
-- Preisgeschichte Horde 7d FERTIG 06.12. 04:57 Zürich: 7'218 Items (22 Läufe). Kette beendet. Nächstes: Allianz erst nach HIST-SICHERN A (2 Auflagen).
-- Stände-Wache jede Stunde Minute 25 (send_later).
+- Stände-Wache jede Stunde Minute 25 (send_later). Nutzer schläft – nur melden, wenn etwas nicht läuft.
+- Angenommen heute früh: AHS 0.65.588/589/590, Plan FARM-SITZUNG A (2 Ergänzungen), HIST-SICHERN A (Pin historie.yml 616dda4f gesetzt),
+  HIST-TRAIN1 Endstand (7'214 Items), Item-Klasse + Auflage, MARKT-ALLIANZ1 (b)(c)(d) mit Auflage "Kette darf nicht hängen".
+- Werkzeug MT-06a (rel > 99 -> StopIteration) selbst behoben, 9c991d20.
 
 ## Nächste Schritte (Reihenfolge)
-1. Neue Versionen/Berichte sofort abnehmen: AHS ab 0.65.585, RaidMaster (Takt-Prüfzweig, Staffel-Commit 38d90776, HIST-TRAIN1 auf allen Items), Discord (D1/D2, B2).
-2. 06.12. ~21:40: ahledger.yml + training.yml auf den Staffel-Commit (3c + Startpreise + schnell, OHNE Modell 3) – vorher diff prüfen.
-3. 07.12. ~21:40: Modell 3 + Prognose. 08.12.: PREIS-DB1 (Plan RaidMaster+Discord), frühestens dann 3d.
-4. Historie fertig -> Kette beenden, Nutzer melden; danach Allianz-Geschichte (4 EU-Märkte), mit Schlüssel 30d.
+1. Neue Versionen/Berichte abnehmen: AHS 0.65.591 (Farmen je Gebiet), RaidMaster (Allianz-Auflage, neuer Staffel-Commit bis 19:30 UTC), Discord D1/D2, B2.
+2. Stunde 07 UTC: lief training.yml?
+3. 06.12. ~20:40 UTC: ahledger.yml + training.yml auf den Staffel-Commit (38d90776 + Allianz + Item-Klasse; Diff nur in den genannten Dateien prüfen;
+   kommt er nicht: 38d90776 allein). historie.yml erst 1 Std. später (Zweig "maerkte" muss da sein), dann Allianz-Kette anstossen (≈ 50 Std., vor dem 10.12.).
+4. 07.12. ~20:40 UTC: Modell 3 + Prognose. 08.12.: PREIS-DB1.
 
 ## Offen beim Nutzer
 - AHLEDGER_KEY (Webseite ahledger.com lud am 05.12. abends nicht; Konto-Seite ahledger.com/account).
 - Lese-Schlüssel (frische-alarm, sicherung-lesen) laufen 05.01.2027 ab -> erneuern.
-- Geschichte des raidmaster-Repos umschreiben: nur mit seiner Bestätigung (Sicherung jetzt täglich auf dem Server).
+- Geschichte des raidmaster-Repos umschreiben: nur mit seiner Bestätigung.
+- Am Morgen ansehen: Freigabe FARM-SITZUNG A und Farmen Gold/Std (B) vom Supervisor vorläufig erteilt – er kann ändern.
 
 ## Entscheide des Nutzers seit letztem Stand
-- Alle in shared/wissen/entscheide.md unter 05.12. und 06.12. eingetragen (u. a. Budget 20 $, Bot-Server als Runner, Allianz 4 Märkte, Startpreise öffentlich,
-  AHledger-Abmachung nur privat, Preis-DB am Montag, RaidMaster bis alles erledigt, AHS 24/7).
+- Keine neuen (Nutzer schläft seit 01:41).
 
 ## Wichtig zu wissen
-- Job-Repo goldsentinel-ahledger: runs-on über vars.RUNNER_STUNDE/RUNNER_LANG (gesetzt 01:30 = Bot-Server; löschen = GitHub). Variablen kann ich nicht setzen (403).
-- Training wird aus ahledger.yml in den Stunden 03/07/11/15/19/23 UTC angestossen (GitHub-Zeitplan unzuverlässig).
-- Workflow "Bot neu starten" (gs-stunde, genau 1 sudo-Befehl) eingelegt und erprobt.
-- Abmachungen mit AHledger: nur privat (Projektnotiz claude/ahledger-abmachung.md), im Repo nur "Nutzung geklärt".
-- addon_check meldet FEHLER "Version niedriger" für ältere Zips, wenn schon eine neuere draussen ist – kein Befund.
+- Job-Repo goldsentinel-ahledger: runs-on über vars.RUNNER_STUNDE/RUNNER_LANG (Bot-Server). Variablen kann ich nicht setzen (403).
+- Training wird aus ahledger.yml in den Stunden 03/07/11/15/19/23 UTC angestossen.
+- Pins: historie.yml 616dda4f; ahledger.yml + training.yml a3ec5732 (bis Staffel).
+- Abmachungen mit AHledger: nur privat (Projektnotiz), im Repo nur "Nutzung geklärt".
+- AHS-Zips liegen in announce/ (ahsentinel__ahsentinel-<Version>.AHSentinel.zip).
+- Zeiten in auftraege/ immer aus TZ=Europe/Zurich date nehmen (heute zweimal falsch geschätzt, berichtigt).

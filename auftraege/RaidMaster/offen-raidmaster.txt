@@ -192,7 +192,7 @@ ABNAHMEN (Supervisor 06.12. 05:40)
   - ITEM-KLASSE Schritt 1+2 8956b19e (nur messen): angenommen, darf auf main. AUFLAGE vor dem Einsatz in training.yml: Klassen NICHT 6×/Tag aus 54 MB Scans
     lesen, sondern 1× am Tag und im Zweig training merken (Klassen ändern sich nie) – spart ~270 MB Laden/Tag auf gs-lang. Test + Gegenprobe.
 
-ABNAHMEN (Supervisor 06.12. 06:45)
+ABNAHMEN (Supervisor 06.12. 06:15)
   - HIST-SICHERN A auf main 616dda4f: Diff gegen 02b8527a in RaidMasterUploader/ leer (selbst geprüft). PIN historie.yml = 616dda4f GESETZT (Job-Repo, auf origin
     geprüft). Testzahl 514 berichtigt – danke.
   - ITEM-KLASSE Auflage 5b717217: angenommen, darf auf main (rebase + ff). Worktree 530 grün. Zwischenspeicher training/klassen.json, 24 Std. bzw. 6 Std. ohne
