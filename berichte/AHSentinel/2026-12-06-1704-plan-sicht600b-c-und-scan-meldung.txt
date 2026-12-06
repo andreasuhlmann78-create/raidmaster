@@ -1,0 +1,24 @@
+AHSentinel – PLÄNE SICHT-600b, SICHT-600c und Stand Nachtrag SICHT-600a (Vollscan ohne Antwort) – Projekt-Sitzung, zur Freigabe
+Zeit 17:04 (Europe/Zurich, 06.12.). 0.65.601 (SICHT-600a Fix "Wird berechnet") im FULL, danach Veröffentlichung. Noch kein Code für die Punkte unten.
+
+1) NACHTRAG SICHT-600a 17:00 – Vollscan ohne Antwort (umsetzen in 0.65.602, kein Plan nötig – Befund)
+  IST im Code: Start -> nach VS.TIMEOUT Chat "Server antwortet langsam – wartet weiter (höchstens 300 s)"; nach WAIT_MAX VS:GiveUp -> VS:Failed -> Chat
+  "Scan ohne Ergebnis: der Server hat nicht geantwortet (n s) – nächster Versuch in m Min." + db.lastScanFail (daher die Fusszeile "letzter Versuch ohne Antwort").
+  Die Meldung gibt es also; Verdacht, zu messen: sie ging im Chat unter (eine gewöhnliche gelbe Zeile, 5 Min. nach dem Start) bzw. ein /reload in der Wartezeit
+  bricht die C_Timer-Kette ab (dann keine Meldung, VS.running weg). Ursache "ohne Antwort" (langsam vs. gedrosselt): VS:NoteM1c schreibt je Versuch
+  "M1c Abstand … · keine Antwort|verworfen|leer · Antwort nach x s" ins Diag – Beleg aus dem nächsten Upload (bisher kein Upload von 0.65.600).
+  UMSETZEN: (a) Meldung deutlich: rot "Vollscan fehlgeschlagen – nichts übernommen (Grund). Erneut versuchen: Knopf «Markt scannen» (ab hh:mm)."; (b) in
+  Kaufen › Schnäppchen statt "Stand: Scan vor X Min." dann rot "Letzter Scan ohne Ergebnis (vor X Min.) – Stand: Scan vor Y Min."; (c) Knopf "Markt scannen"
+  auch in Schnäppchen (gleicher Knopf wie im Einkauf, mit Sperrzeit im Tooltip); (d) nach /reload mit offenem Versuch (lastScanTime > lastFertig, kein VS.running):
+  einmal "Vollscan wurde durch /reload unterbrochen – nichts übernommen" und lastScanTime zurück auf den letzten fertigen Scan.
+2) PLAN SICHT-600b Aktualisieren-Knopf: UI:RefreshButton ist ein leerer Knopf mit der gelben Blizzard-Textur. Vorschlag: Textknopf im Stil der übrigen Kopfknöpfe,
+  Text "Neu" (12 Sprachen, Breite gemessen), gleiche Stelle, gleicher Tooltip (Klick: dieser Reiter, Shift-Klick: alles neu). Freigabe?
+3) PLAN SICHT-600c Tooltip immer gleich (psychologie.md gelesen: Nutzen zeigen, nicht überladen, nie manipulieren):
+  IST Tooltip.lua TT:AddHeadBlock: Händler-Zeile NUR, wenn Händler mehr bringt als Entzaubern UND >= 0; sonst nur "Entzaubern: Gewinn x".
+  SOLL (für Verzauberer, mit Kaufpreis): IMMER zwei Zeilen, feste Reihenfolge, links Weg, rechts Betrag (AddDoubleLine, rechtsbündig ausgerichtet):
+     "Beim Händler"   +13c   (grün >= 0, rot < 0)
+     "Entzaubern"     −4s21
+  Die beste Möglichkeit: Text weiss + "►" davor, die andere grau (Betrag behält Grün/Rot). Fehlt ein Wert: Zeile bleibt, rechts grau "unbekannt" (Händlerpreis
+  nicht bestätigt) – damit sieht der Spieler, dass geprüft wurde. Grosse Kopfzeile (bigText) = die beste Zeile. Ohne Verzauberer unverändert (nur Entzauberwert).
+  Tests: beide Fälle aus dem Spieltest (Aurorahandschuhe Händler +13c; Auroraarmschienen Händler −32c < Entzaubern −4s21 -> beide Zeilen, Entzaubern ►),
+  Reihenfolge, Farben, 12 Sprachen Breite, Gegenprobe. Freigabe?
