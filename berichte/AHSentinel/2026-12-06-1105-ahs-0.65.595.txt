@@ -1,0 +1,60 @@
+AHSentinel 0.65.595 – AHS-STARTPREISE1 Leser + Sichtprüfung 0.65.593 (a/b/c/d/f) + eigene Durchsicht (Reparatur genau einer Sitzung) – umgesetzt, zur Prüfung
+Zeit 11:05 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.594 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+STAND DER DATEI: raidmaster/startpreise/AHSentinel_Start.lua liegt noch NICHT im Repo (geprüft 11:05). Deshalb in 595 nur der Leser; die Datei selbst
+und ihr .toc-Eintrag (vor Fremd.lua) kommen mit der ersten Version, nachdem sie im Repo liegt (Bau bricht dann ab, wenn sie fehlt – wie Plan Punkt 1).
+Plan 0133 hat noch keine Antwort; ich habe die Vorgaben des Plans genommen: Frage 1 ja (ohne Kennung forever.pvp.horde.eu), Frage 2 NEIN (Einkaufslisten
+ohne Startwert – vorsichtiger), Frage 3 nein. Bitte bestätigen oder ändern.
+
+1. LESER (Fremd.lua F:StartDB / F:StartValue)
+  - Gültig nur bei format == 1, felder == {"wert","quelle"}, items ist Tabelle, markt == Kennung der Figur (F:MyKennung, S2a; ohne Kennung forever.pvp.horde.eu)
+    und items_anzahl == gezählte Zeilen. Sonst still ignoriert + EINE Diag-Zeile STARTWERTE mit Grund. Ergebnis je Tabelle + Kennung gemerkt (einmal zählen).
+2. WO (Gold-Sicherheit)
+  - Nur über A:MarketValueBlend(id, { start = true }) als UNTERSTE Quelle (nach Gehirn, eigenem Scan, AHledger). Aufrufer mit start = true: Item-Tooltip
+    (beide Stellen) und Markt-Details (UI_MarketView). Alle anderen Aufrufer (Comfort, Übersicht, Einkaufslisten, AutoTest) unverändert ohne – also nie
+    Sniper, Einkauf, Verkaufen-Preis, Lohnt-bis, Wächter, Empfehlungen. A:GetMarketValue unverändert eigen.
+3. ANZEIGE: "Startwert (Stand TT.MM.JJJJ)", Quelle e/m/a nur im Entwicklermodus (wie Entscheid 23:08). Credits: ein Block "GoldSentinel" mit einem Satz
+  ("Liegen dem Addon Startwerte bei, zeigt AHSentinel sie mit Stand-Datum, bis deine eigenen Scans da sind – nur zur Anzeige, nie für Käufe. Ist das Addon
+  AHledger installiert, liest AHSentinel auch dessen Preise."). Kein Wort zur Abmachung (AHL-STILL1). 2 neue Texte, 10 Locale-Dateien; CHANGELOG EN/DE.
+3b. SICHTPRÜFUNG 0.65.593 (Supervisor 09:02/09:08)
+  SICHT-593a: Buchhaltung › Lager/Entzaubern/Statistik: p:FitInfo(Liste) wählt die erste Fassung, die in den GEMESSENEN Platz passt; Platz endet 8 px vor einer
+    sichtbaren Seitenleiste (p:InfoRoom); kein Umbruch mehr (SetWordWrap false); ganze Zeile im Tooltip (nur solange die gekürzte Fassung steht).
+    Entzaubern 4 Stufen (… · Gewinn · Rendite / Gesamt · Gewinn · Rendite / Gewinn · Rendite / Rendite), Lager 3 Stufen, Statistik 4 Stufen.
+  SICHT-593b: Hintergrund beider Paletten Alpha 0.97 -> 1 (UI_Main.lua). Verdacht bleibt, im Bild zu prüfen (durchschimmernder Text weg?).
+  SICHT-593c BELEGT (Spieldaten 03.12., nur gelesen, nicht im Repo): 251 Verkäufe mit Abweichung, 169 unter −90 %; Beispiele Seltsamer Staub (10940)
+    32 Stück 3520c -> 110c je Stück, "Vorhersage" 1; Item 11137 22 Stück 26'224c, "Vorhersage" 11. Die "Vorhersage" war die vorhergesagte DAUER in Std.:
+    Ledger.lua (VS-1) schrieb beim Einstellen pred = QueueHours, Le:Add setzt den Preis nur "if not e.pred" -> Preis fehlte, CompareSale verglich
+    Stückpreis mit Stunden. Behoben: e.predP (Preis) / e.predH (Dauer), Abweichung neu e.dev2 (alte e.dev zählen nicht mehr; die Statistik startet neu).
+    Wortlaut: "Preis-Vorhersage beim Einstellen: im Schnitt x % zu hoch/zu tief gegenüber dem erzielten Preis (n Verkäufe)", Tooltip mit einem Satz.
+    "#0"/"#12": Le:GroupName jetzt auch über C_Item.GetItemClassInfo (wie Buy.lua), sonst "Klasse n". Testroutine T241/T282 an die neuen Felder angepasst.
+  SICHT-593d: gekürzte Zelle wird nicht angehängt, wenn ihr Text (ohne Farbcodes) schon im Tooltip steht (Zeilen über <Tooltip>TextLeftN gelesen).
+  SICHT-593f: "Absatz ~?/Tag" -> "Absatz: noch nicht gemessen" (Markt-Details und Rat); in umbrechenden Tabellenspalten "98 %" -> "98%" (nie getrennt).
+4. EIGENE DURCHSICHT Teil A/C (gefunden beim Lesen, kein Feldbeleg): FS:Numbers und FS:Bulk zählten eine Reparatur im 10-Min.-Fenster nach dem Ende einer
+  Sitzung auch für eine NEUE Sitzung, die in diesem Fenster begann (doppelt). Neu FS:CostOwner: die Sitzung, die lief; sonst die zuletzt beendete, wenn seither
+  keine neue begann. Numbers (für Sitzungen aus der Liste) und Bulk nutzen dieselbe Regel.
+5. TESTS
+  s556_startpreise (24): ohne Datei nichts; gültige Datei -> Startwert nur mit { start = true }, A:GetMarketValue nil; Beschriftung mit Stand; Tooltip
+    zeigt "Startwert (Stand …)"; eigener Scan und AHledger schlagen ihn; Markt/Format/items_anzahl/Felder falsch -> ignoriert + je eine Diag-Zeile mit Grund;
+    Kennung der Figur; 8000 Items: Prüfung und 1000 Zugriffe gemessen (< 16 ms / < 8 ms).
+  s557_reparatur_eine_sitzung (9): 5 Reparaturen über 3 Sitzungen -> 120 / 1007 / 3, Summe 1130 genau einmal; Bulk = Numbers. Gegenprobe 594 FAIL.
+  s558_sicht593_df (8): Satz genau einmal (Zelle gekürzt); anderer gekürzter Text weiter angehängt; "98%" in umbrechender Spalte; Details "noch nicht
+    gemessen" statt "~?/". Gegenprobe 594 FAIL 4 (Satz 2×, "98 %", "~?/").
+  s559_sicht593_ab (9): Alpha 1; gewählte Fassung passt in den gemessenen Platz; mit Seitenleiste Platz bis 8 px davor; kein veralteter Tooltip.
+    Gefunden im 12-Sprachen-Lauf: esES/esMX passte auch die 3. Stufe nicht (252 > 236 px) -> 4. Stufe "Rendite n %".
+  s560_vorhersage_preis (14): über AUCTION_POSTED predH 6,5 und predP 100 getrennt; dev2 0 bzw. +25 %; alter dev −99 % zählt nicht; neuer Wortlaut;
+    SpeedCheck liest predH und alt pred. Gegenprobe 594 FAIL 9 – zeigt genau den Fehler ("Werte im Schnitt 95 % zu tief").
+  Alle mit UI_REAL und WIRKLICH ohne UI_REAL PASS; 12 Sprachen PASS (s556/s558/s559/s560). s272_testroutine_alles (eingebaute Testroutine inkl. T241/T282)
+  PASS 28/28. Weiter PASS auf 595: s5_help, s10_layout_fill, s13, s14, s51, s54, s412, s482, s488, s519, s522, s527, s548, s551, s552, s554, s555.
+  ERSTER FULL (09:28–10:10): 815 bestanden, 8 fehlgeschlagen – echte Folgen meiner SICHT-593a-Änderung (Info-Zeile ohne Umbruch):
+    s6_stats "Verkaufsquote je Einstellung: 50 %" nicht mehr sichtbar (Statistik wählte die Kurzform, weil die Vorhersage-Zeile vor der Quote gekürzt
+    wurde) -> Reihenfolge: zuerst die Vorhersage weglassen, dann die Quote kürzen. s404_t750d_ui_daten (UI-Prüfung mit echter Textbreite, 7 Sprachen):
+    andere Ansichten setzten die Zeile weiter direkt und wurden ohne Umbruch abgeschnitten ("0 objetos: clic abre el historial…" 246 > 236 px,
+    "Ton salaire horaire aujourd'hui…" 297 > 241 px, "Tasa de venta: primero publica…" 358 > 236 px) -> ALLE Ansichten (Pro Item, Gold, Gildenbank,
+    Rendite, Statistik ohne Daten) jetzt über p:FitInfo mit Kurzform; Gildenname bleibt immer sichtbar (s14); Kurzform ohne "lernt noch" (UI-Prüfung
+    meldet das als Platzhalter). Danach s404 in 12 Sprachen + enUS PASS, s6/s13/s14/s54/s496/s559 PASS mit und ohne UI_REAL. FULL neu.
+  FULL geteilt (run_par.sh, PAR=2, allein): zweiter FULL: 823 bestanden, 0 fehlgeschlagen (Gesamt 2471 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (OK 56 / FEHLER 0)
+md5 Zip: f2c48775015825d45dbfa7af6e3cddad
+OFFEN/NÄCHSTE: Startdatei einbinden, sobald sie im Repo liegt (Zip-Grösse vorher/nachher messen); Antwort zu Plan 0133. SICHT-593e/593g belegen
+  (Spieldaten), dann Briefkasten-Abgleich; Pläne FCGROUPS-ALLE1 und WAECHTER-GEHIRN1 liegen zur Freigabe (Bericht 0929).
