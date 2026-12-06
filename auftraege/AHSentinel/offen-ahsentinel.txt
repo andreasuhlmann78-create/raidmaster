@@ -72,7 +72,7 @@ ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
 
 ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2d81927e = Bericht; SN gleich; addon_check OK. Tests s545 (20)/s546 (5) PASS,
   Layout s10_* (11 Szenarien) und s97 PASS; Gegenprobe 586: s545/s546 FAIL. Abweichung (gleiche Zeile statt eigene, wegen Knopf ausserhalb) begründet – angenommen.
->>> BEFUND AHS-FCGROUPS-ALLE1 (Supervisor 06.12. 08:55, gemessen am Upload des Nutzers 08:46, Forever, AHS 0.65.593) <<<
+>>> BEFUND AHS-FCGROUPS-ALLE1 (Supervisor 06.12. 08:48, gemessen am Upload des Nutzers 08:46, Forever, AHS 0.65.593) <<<
   fcGroups ist da und gültig: v=1, t 06.12. 08:46, n 854 = Summe der Gruppen (consum 318, misc 350, gear2 39, leather 47, gear3 4, de 7, cloth 16, herb 40,
   metal 33 – selbst nachgezählt). ABER: nur 854 Items, der Scan hat ~7'200 Items (AHledger-Tabelle 7'218). Ursache im Code (Forecast.lua SaveGroups): gespeichert
   wird nur groupCache = Items, für die Fc:Group schon einmal gerufen wurde (Prognose/Verkauf). Für die Item-Klasse im Gehirn (RaidMaster, Lernen >= 2'000 Fälle
