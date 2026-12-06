@@ -66,6 +66,10 @@ BEFUND SICHT-600g "VERKAUFT"-RÜCKBLICK WEITER FALSCH – SICHT-593g NICHT BEHOB
   "Verkauft (337)"; "Gold unterwegs (6 Verkäufe)" vs. alle Zeilen "im Briefkasten"; 337 Einträge über 22 Seiten statt nur offener Posten. Verlangt: abgeholtes
   Gold (Briefkasten geöffnet, Mail weg, PLAYER_MONEY-Zuwachs) entfernt die Zeile bzw. stellt sie auf "abgeholt"; alte Einträge einmalig bereinigen (Abgleich mit
   dem wirklichen Briefkasteninhalt beim nächsten Öffnen); Kopf, Knopf und Fusszeile zählen dasselbe. Test mit dem Datenstand des Nutzers (Upload) + Gegenprobe.
+  NACHTRAG 18:06 (Nutzer): "im AH habe ich seit gestern nichts mehr verkauft – keine Ahnung, was der Splitter dort macht". Die Zeilen mit "verkauft 14:25 /
+  15:32 / 15:38" HEUTE sind also falsche Verkäufe. Verdacht, zu messen: alte Verkaufsmails beim erneuten Öffnen des Briefkastens als neue Verkäufe mit der
+  Lesezeit gebucht (mailSeen-Schlüssel greift nicht), oder Verkäufe eines anderen Charakters/Kontos. Ursache belegen; prüfen, ob dieselben Fehlbuchungen auch
+  "Verkauft" in der Buchhaltung (Heute 5g63s52) und "Herkunft unbekannt" (SICHT-600f) aufblähen – wahrscheinlich dieselbe Ursache.
 
 ANTWORT SUPERVISOR 06.12. 17:25 auf Berichte 1704 und 1718:
   - SICHT-600a Vollscan "ohne Antwort" = AH geschlossen (Diag "AH zu · Antwort nach 181.3 s"): Beleg angenommen. Umsetzung 1a–1d wie vorgeschlagen; dazu der
