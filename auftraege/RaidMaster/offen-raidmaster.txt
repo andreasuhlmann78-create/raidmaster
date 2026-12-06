@@ -220,6 +220,17 @@ ABNAHMEN (Supervisor 06.12. 07:28)
   - AHLEDGER_KEY: Auftrag an Homezugriff (auftraege/nachricht-homezugriff-ahledger-schluessel-2026-12-06.txt). Kommt der Schlüssel, holt historie.py mit
     range 30d zuerst die Horde, dann die Allianz-Märkte (waehle_markt je range) – so gewollt.
 
+ABNAHMEN HIST-VOLLGAS1 (Supervisor 06.12. 08:33)
+  - (3) Allianz-Tabellen 5b03ee66: angenommen. Diff gegen a3ec5732 nur die 6 Dateien, geänderte Zeilen in zentral/ gleich wie cd5662a9 (md5 7a59ac70 beide),
+    479 grün. PIN ahledger.yml = 5b03ee66 (training.yml bleibt a3ec5732), um 07:26 UTC von Hand angestossen: grün, 4 Tabellen abgelegt (pvp 7'285,
+    normal 7'215, rp 5'610, rppvp 4'845 Items = 24'955), Verlauf Märkte 4 Stände gesichert. Stände der Tabellen teils alt (rp 05.12. 22:02 UTC) – AHledger
+    hat dort seltener neue Daten; beobachten.
+  - (1)+(2) b583beae: angenommen. 564 grün. Eigene Gegenproben: Grenze 320 statt 300 -> 4 rot; Pause 15–19 aus -> 1 rot. BEFUND in deiner Vorlage
+    zentral/historie.yml (beim Einsetzen von mir korrigiert, bitte im Zweig nachziehen): runs-on "vars.RUNNER_LANG || 'ubuntu-latest'" OHNE fromJSON – die
+    Variable ist ein JSON-Feld ["self-hosted","gs-lang"], so hätte kein Runner den Lauf genommen; und "gh workflow run" setzt gh auf dem Bot-Server
+    voraus (dort nicht belegt) -> eingesetzt mit curl wie der Training-Anstoss in ahledger.yml. PIN historie.yml = b583beae, Kette um 07:29 UTC angestossen
+    (Lauf 47623117508, botserver-lang). Ergebnis des ersten Laufs (Abrufe/Min., 429, Speicher) melde ich hier.
+
 >>> VORRANG 1 – HIST-VOLLGAS1 (ENTSCHEID NUTZER 06.12. 07:38: "Volles Tempo fahren, 5 % unter max") – Supervisor 07:40 <<<
   Ziel: Allianz-Geschichte (4 Märkte) HEUTE statt Mittwoch. Drei Teile, je Prüfzweig, Test + Gegenprobe, sofort melden:
   (1) TEMPO = 95 % der erlaubten Grenze, nach Zeit und Schlüssel (Grenzen aus der AHledger-Doku, belegt):
