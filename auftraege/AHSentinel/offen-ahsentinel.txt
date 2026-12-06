@@ -15,6 +15,10 @@ BEFUND SICHT-600a SCHNÄPPCHEN BLEIBT "Wird berechnet ..." (Nutzer-Spieltest 0.6
   ~16:50 bekam KEINE Antwort, es wurde nichts übernommen. Die Chat-Meldung sagte nur "wartet weiter (höchstens 300 s)", danach kein deutlicher Hinweis "Scan
   fehlgeschlagen – nichts übernommen, erneut versuchen". Verlangt: nach Ablauf eine klare Meldung im Chat und in der Schnäppchen-Liste. Ursache "ohne Antwort"
   (Server langsam vs. Anfrage gedrosselt) messen und im Bericht belegen. Knopf "Markt scannen" gibt es in Einkauf schon – in Schnäppchen ebenfalls anbieten.
+WUNSCH SICHT-600c TOOLTIP IMMER GLEICH AUFGEBAUT (Nutzer 17:03: "ja, aber anständig"): Der Item-Tooltip zeigt die Zeile "Beim Händler: Gewinn" nur, wenn sie
+  positiv ist (Aurorahandschuhe +13c), sonst fehlt sie (Auroraarmschienen: Händler 19s58 < AH 19s90 -> keine Zeile, nur "Entzaubern: -4s21"). Der Spieler sieht
+  so nicht, dass der Händler geprüft wurde. Verlangt: immer dieselben Zeilen in derselben Reihenfolge (Händler, Entzaubern), mit Betrag in Grün/Rot, die beste
+  Möglichkeit hervorgehoben – sauber ausgerichtet, nicht überladen (psychologie.md). Plan zuerst im Bericht.
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
