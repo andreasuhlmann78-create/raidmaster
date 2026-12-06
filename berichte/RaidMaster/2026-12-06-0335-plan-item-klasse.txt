@@ -1,0 +1,19 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 03:35
+Thema: VORRANG GEHIRN Punkt 6 – PLAN Item-Klasse als Gruppe (AHS 0.65.586 liefert AHSentinelDB.fcGroups). Zur Prüfung. HIST-SICHERN-Entscheid 03:40 zur Kenntnis.
+
+UPLOADER: KEINE Änderung nötig (belegt): AHSentinel.lua geht ganz (gz) nach aktuell/<Rechner>/forever/<Konto>/AHSentinel.lua.gz; svfilter.py filtert nur
+  GuildSentinel (GS_DROP = apps, ban). fcGroups kommt also mit dem nächsten Hochladen nach einem Abmelden mit AHS ≥ 0.65.586 von selbst mit.
+  Stand jetzt: in allen 37 gelieferten Forever-Dateien noch KEIN fcGroups (letzte Lieferung 05.12. 23:51) – Messung erst danach möglich.
+PLAN
+ 1. Lesen (zentral, neu klassen.py): aus den aktuellen eigenen Scans (gehirn.aktuelle_scans) den Block ["fcGroups"] = { v=1, t, n, s = { <klasse> = "id,id,…" } }
+    strikt lesen (v muss 1 sein, Klassen nur aus der festen Liste misc/gear2/gear3/consum/de/cloth/leather/metal/herb, IDs nur Ziffern). Mehrere Scans:
+    je Item die Klasse aus dem Scan mit dem neuesten t; Widerspruch wird gezählt und gemeldet. Ergebnis: {id: klasse} + Zählungen (privat, verlauf-Zweig
+    auswertung/klassen.json, nur IDs/Klassen). Ohne fcGroups: leer, alles wie heute.
+ 2. Messen (hist_train): Gruppe "klasse" zusätzlich zu Band×Dichte – je Klasse Lernen ≥ 2'000 / Prüfen ≥ 500, eigene w nur, wenn auf dem Prüf-Drittel in
+    Median UND Mittel besser als die bisher genutzte Gruppe des Items (Band×Dichte bzw. allgemein). Dazu Verzerrung je Klasse (f, geklemmt [0,9; 1,1], nur wenn besser).
+    Bericht: je Klasse n, Fehler allgemein / Band×Dichte / Klasse, genutzt ja/nein.
+ 3. Gehirn: Vorrang je Item = die Gruppe mit dem kleinsten Prüf-Fehler (Klasse vor Band×Dichte nur, wenn gemessen besser). Param.lua unverändert im Aufbau.
+ 4. Tests mit Gegenproben: fremde/kaputte Klasse verworfen; v≠1 verworfen; Item ohne Klasse -> Band×Dichte; Klasse unter Mindestfällen -> nicht genutzt;
+    Widerspruch zweier Scans -> neuestes t.
+ 5. Staffel: nicht vor dem 08.12. ~21:40 (24 Std. nach Modell 3); Messung (2.) zuerst, sobald fcGroups in ≥ 1 Scan da ist.
+Kosten: Lesen der Scans geschieht im Gehirn-Lauf ohnehin; Training +1 Gruppierung (Sekunden).
