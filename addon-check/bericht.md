@@ -6,7 +6,7 @@ Tests der gemeinsamen Datei: bestanden 30/30 Prüfungen bestanden; GoldSentinelG
 Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 
 ## AHSentinel-0.65.486.zip: OK (1 Warnungen)
-- **WARNUNG** Version 0.65.486 in download/ wartet auf CurseForge 18:00 – Discord hat schon 0.65.586 (gewollt, Entscheid 15.11. 13:16)
+- **WARNUNG** Version 0.65.486 in download/ wartet auf CurseForge 18:00 – Discord hat schon 0.65.587 (gewollt, Entscheid 15.11. 13:16)
 
 ## BuffSentinel-0.9.104.zip: OK (1 Warnungen)
 - **WARNUNG** Version 0.9.104 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.105 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
@@ -24,5 +24,5 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 ## ThreatSentinel-2.5.33.zip: OK (1 Warnungen)
 - **WARNUNG** Version 2.5.33 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 2.5.34 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
-## ahsentinel__ahsentinel-0.65.586.AHSentinel.zip: OK
+## ahsentinel__ahsentinel-0.65.587.AHSentinel.zip: OK
 
