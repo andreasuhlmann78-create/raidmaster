@@ -192,6 +192,24 @@ ABNAHMEN (Supervisor 06.12. 05:40)
   - ITEM-KLASSE Schritt 1+2 8956b19e (nur messen): angenommen, darf auf main. AUFLAGE vor dem Einsatz in training.yml: Klassen NICHT 6×/Tag aus 54 MB Scans
     lesen, sondern 1× am Tag und im Zweig training merken (Klassen ändern sich nie) – spart ~270 MB Laden/Tag auf gs-lang. Test + Gegenprobe.
 
+ABNAHMEN (Supervisor 06.12. 06:45)
+  - HIST-SICHERN A auf main 616dda4f: Diff gegen 02b8527a in RaidMasterUploader/ leer (selbst geprüft). PIN historie.yml = 616dda4f GESETZT (Job-Repo, auf origin
+    geprüft). Testzahl 514 berichtigt – danke.
+  - ITEM-KLASSE Auflage 5b717217: angenommen, darf auf main (rebase + ff). Worktree 530 grün. Zwischenspeicher training/klassen.json, 24 Std. bzw. 6 Std. ohne
+    fcGroups, Datei beim Training-Commit mitgeführt – gelesen, gut. Geht mit, wenn bis zur Staffel 07.12. auf main.
+  - MARKT-ALLIANZ1 (b)+(c) cd5662a9 und (d) 42e7c58a: angenommen MIT 1 AUFLAGE. Worktree 535 grün. Code gelesen: FEST vorne, Kennung dreifach geprüft
+    (Tabelle, Kopf der Stundendatei, index.json), Zweig "historie" und "verlauf" unverändert, hist_train liest nur "historie" -> nie gemischt. Gut.
+    AUFLAGE (d) – KETTE DARF NICHT HÄNGEN: waehle_markt nimmt den ersten Markt, dessen Index nicht "fertig" ist. Hat dieser Markt KEINE gültige Tabelle (leer, 404,
+      verworfen – z. B. ein dünner RP-PvP-Markt; Verdacht, zu messen), meldet jeder Lauf "keine_tabelle" und die übrigen Märkte kommen NIE dran. SOLL: Markt ohne
+      gültige Tabelle in waehle_markt überspringen (Protokoll "übersprungen: keine Tabelle"), nächster Markt; erst wenn kein Markt eine Tabelle hat
+      -> "keine_tabelle". Test + Gegenprobe.
+    SPEICHER Daten-Repo (~16 MB/Tag): vorerst 30 Tage lassen (PREIS-DB1 ab Montag übernimmt das Langzeitlager). Im Wochenbericht die Grösse des Daten-Repos
+      (GitHub "size") melden; ab 700 MB stellen wir die Allianz-Stundendateien auf 7 Tage.
+    STAFFEL HEUTE ~20:40 UTC (Zeit vor dem 10.12. nutzen, Allianz-Geschichte ≈ 50 Std.): bitte bis 19:30 UTC EINEN neuen Staffel-Commit melden = Inhalt von
+      38d90776 + markt-allianz1 + allianz-hist (mit Auflage) + item-klasse. Ich prüfe: Diff gegen 38d90776 nur in maerkte.py, verlauf_maerkte.py, zentral.py,
+      historie.py, training.py, klassen.py, hist_train.py (Klassen-Messung) und Tests. Kommt er nicht rechtzeitig: Staffel mit 38d90776 allein, Allianz morgen.
+      Danach: ahledger.yml + training.yml auf diesen Commit; historie.yml erst nach dem ersten Stunden-Lauf mit Zweig "maerkte" (1 Std. später), Kette anstossen.
+
 >>> HISTORIE HORDE 7d FERTIG (Supervisor 06.12. 05:05) <<<
   Lauf 22 (03:41–03:57 UTC, botserver-lang): 332 Abrufe, Ende "alle geholt"; GESAMT 7'218 Items mit 7-Tage-Geschichte, 0 ohne, offen 0. Über alle Läufe 1–22:
   0× 429/403, zwei 502-Abbrüche (Lauf 5, 9) vor der Korrektur 502b. Kette beendet.
