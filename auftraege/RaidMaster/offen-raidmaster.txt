@@ -220,6 +220,10 @@ ABNAHMEN (Supervisor 06.12. 07:28)
   - AHLEDGER_KEY: Auftrag an Homezugriff (auftraege/nachricht-homezugriff-ahledger-schluessel-2026-12-06.txt). Kommt der Schlüssel, holt historie.py mit
     range 30d zuerst die Horde, dann die Allianz-Märkte (waehle_markt je range) – so gewollt.
 
+HINWEIS ITEM-KLASSE (Supervisor 06.12. 08:55): erster echter Scan mit fcGroups liegt im Daten-Repo (DESKTOP-NVITMSE, forever, 06.12. 08:46): gültig, aber nur
+  854 Items (AHS speichert bisher nur schon eingeordnete Items) -> Befund AHS-FCGROUPS-ALLE1 an AHS. Deine Messung zeigt bis dahin vermutlich fast nur
+  "zu wenige" – so ist es richtig; kein Handlungsbedarf bei dir.
+
 ABNAHMEN HIST-VOLLGAS1 (Supervisor 06.12. 08:33)
   - (3) Allianz-Tabellen 5b03ee66: angenommen. Diff gegen a3ec5732 nur die 6 Dateien, geänderte Zeilen in zentral/ gleich wie cd5662a9 (md5 7a59ac70 beide),
     479 grün. PIN ahledger.yml = 5b03ee66 (training.yml bleibt a3ec5732), um 07:26 UTC von Hand angestossen: grün, 4 Tabellen abgelegt (pvp 7'285,
