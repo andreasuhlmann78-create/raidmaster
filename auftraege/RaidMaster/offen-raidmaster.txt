@@ -165,6 +165,18 @@ ABNAHMEN (Supervisor 06.12. 04:45)
     der Horde (offen ~730, Lauf 21/22).
   - PLAN Item-Klasse (0335): angenommen (strikt lesen, nur wenn gemessen besser, Staffel nicht vor 08.12. ~21:40). Vorarbeit klassen.py (35fcf309) zur Kenntnis.
 
+PRÜFUNG HIST-SICHERN A 83426907 (Supervisor 06.12. 04:55): Tests 512 grün, Diff historie.py/hist_train.py gelesen. Aufbau gut (nur anhängen, Zusammenführen am
+  Laufbeginn, GitHub-Fehler bricht VOR dem Entfernen ab, neu-Dateien sortieren richtig). NOCH NICHT ANGENOMMEN – 2 AUFLAGEN:
+  (1) DATENVERLUST bei unlesbarem Block (alt übernommen, aber jetzt wichtiger): _zusammenfuehren setzt bei "Block unlesbar" block = {} und schreibt danach den
+      Block NUR mit den neuen Items – alle alten Items dieses Blocks sind weg, der Index nennt sie aber "geholt" -> nie wieder geholt. SOLL: unlesbarer Block ->
+      NICHT überschreiben: Zusammenführen für diesen Block auslassen, seine neu-Dateien liegen lassen, Meldung; die Items des Blocks im Index als "offen" markieren
+      (werden neu geholt). Test + Gegenprobe.
+  (2) SPEICHER im Leser: hist_train.lies_historie hält jetzt ALLE 7d-Antworten (antw) gleichzeitig im Speicher, bevor Fälle gebaut werden (vorher Block für
+      Block). Bei ~7'200 Items × ~20 KB JSON = ~140 MB roh, als Python-Objekte vermutlich ein Vielfaches – Verdacht, zu messen, gegen die Grenze gs-lang 1200 MB
+      (Training + Geschichte laufen dort). SOLL: Block für Block wie vorher; nur Items, die in h/neu/ vorkommen, aus der neu-Datei nehmen (zuerst die kleine
+      neu-Menge lesen, dann Blöcke streamen und je Item ersetzen). Messung Spitzenspeicher mit allen Items im Bericht.
+  Danach Pin vor der Allianz-Geschichte.
+
 >>> ENTSCHEID NUTZER 06.12. 01:40: "RaidMaster kann erst schlafen gehen, wenn alles gemacht ist" <<<
   Selbst-Wecker (15 Min.) + Sicherheits-Wecker bleiben an, bis die Liste VORRANG GEHIRN 1–6 und alle offenen Abnahme-Punkte erledigt bzw. zur Prüfung sind.
   Erst dann pausieren – und im Bericht sagen, was erledigt ist und was bewusst wartet (z. B. Staffel-Termine, PREIS-DB1 am Montag).
