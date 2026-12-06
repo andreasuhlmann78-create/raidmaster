@@ -290,8 +290,7 @@ class Schnell(unittest.TestCase):
         sich = [z for z in self.logs[n_log:] if z.startswith("Historie: Sicherung – ")]
         self.assertGreaterEqual(len(sich), 3)                                          # Zusammenführen + Zwischensicherungen + Ende
         self.assertRegex(sich[0], r"^Historie: Sicherung – \d+ Datei\(en\), [1-9]\d* entfernt, \d+\.\d\d MB, \d+ s\.$")
-        self.assertTrue(all(z.startswith(("Historie: Sicherung – 1 Datei(en), 0 entfernt", "Historie: Sicherung – 0 Datei(en), 0 entfernt"))
-                            for z in sich[1:]))                                         # danach je Sicherung höchstens 1 kleine Datei (Ende: nur Index)
+        self.assertTrue(all(", 0 entfernt, " in z for z in sich[1:]))                 # danach nur anhängen (neu-Dateien je Block), nichts entfernt
 
     def test_abbruch_mitten_im_lauf_geholtes_gesichert(self):
         orig = historie.Historie._sichern

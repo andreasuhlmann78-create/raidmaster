@@ -25,6 +25,12 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
     ersten Markt (unser Markt, dann maerkte.FEST), dessen Index für die range noch nicht "fertig" ist. Andere Märkte: eigener Zweig "historie-<kennung>",
     eigener Index (markt geprüft), Reihenfolge nach Tagesumsatz der Tabelle im Zweig "maerkte" (maerkte.pruefen: Kopf-Kennung = Markt). Der Zweig
     "historie" (unser Markt) bleibt unverändert und ist der einzige, den das Training (hist_train) liest.
+  * HIST-VOLLGAS1 (Entscheid Nutzer 06.12. 07:38 "volles Tempo, 5 % unter max"): run() holt mit 95 % der AHledger-Grenze (rate_je_minute: ohne
+    Schlüssel bis 09.12. 285/Min., ab 10.12. 28,5/Min.; mit Schlüssel 285/Min.) – höchstens PARALLEL (2) gleichzeitige Abrufe, EIN Takt ab Beginn +
+    gleitendes 60-s-Fenster (nie mehr als floor(Rate) Beginne in 60 s); in PAUSE_MINUTEN (15–19 UTC jeder Stunde) keine neuen Abrufe, weil dann der
+    Stunden-Job AHledger ruft (gewählt statt 280/Min.: wirkt auch ab 10.12., wo 28,5 + 5 Abrufe des Stunden-Jobs über 30 lägen). Jede 429/503: Takt ×2,
+    Retry-After abwarten; 3× -> Lauf endet, ALT_DAUER (24 Std.) der alte Takt (HIST-TAKT). Zwischensicherung alle 500. Ergebnis über GITHUB_OUTPUT
+    ("ergebnis=…"); historie.yml stösst NUR bei "weiter" den nächsten Lauf an (Kette ohne Pause, nie endlos).
   * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
 Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
@@ -42,11 +48,14 @@ Ablage (privat): Zweig "historie" des Daten-Repos, EIN Commit ohne Vorgänger: h
 """
 from __future__ import annotations
 
+import calendar
+import concurrent.futures
 import gzip
 import json
 import os
 import sys
 import time
+from collections import deque
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -69,6 +78,37 @@ REST_JE_LAUF_MIT = 800             # mit Schlüssel (300/Min.): 1,5 s Pause, bis
 MAX_DAUER = 22 * 60                # Sekunden; Workflow-Grenze 25 Min.
 MAX_ANTWORT = 2 * 1024 * 1024
 SICHERN_ALLE = 100
+# HIST-VOLLGAS1 (Entscheid Nutzer 06.12. 07:38 "volles Tempo, 5 % unter max"; Grenzen laut AHledger-Doku, Supervisor 05.12. 23:55):
+VOLL_ANTEIL = 0.95
+GRENZE_OHNE_ALT, GRENZE_OHNE_NEU, GRENZE_MIT = 300, 30, 300   # Abrufe je Minute; ohne Schlüssel ab NEU_AB nur noch 30
+NEU_AB = calendar.timegm((2026, 12, 10, 0, 0, 0))             # 10.12.2026 00:00 UTC
+PARALLEL = 2                       # höchstens 2 gleichzeitige Abrufe, EIN gemeinsamer Takt + gleitendes 60-s-Fenster
+PAUSE_MINUTEN = (15, 20)           # [15, 20) jeder Stunde (UTC): keine neuen Abrufe – der Stunden-Job (:17) ruft dann AHledger (zählt mit)
+SICHERN_ALLE_VOLL = 500
+REST_JE_LAUF_VOLL = 20000          # praktisch unbegrenzt – die Zeitgrenze MAX_DAUER begrenzt
+VOLL_429_MAX = 3                   # 3× 429/503 in einem Lauf -> Lauf endet, danach ALT_DAUER lang der alte Takt (HIST-TAKT)
+ALT_DAUER = 24 * 3600              # keine Sperre ohne Zeitlimit (Oberste Direktive)
+
+
+def rate_je_minute(now: float, mit_schluessel: bool) -> float:
+    """95 % der erlaubten Grenze: mit Schlüssel 285/Min.; ohne Schlüssel bis 09.12. 23:59:59 UTC 285/Min., ab 10.12. 28,5/Min."""
+    grenze = GRENZE_MIT if mit_schluessel else (GRENZE_OHNE_ALT if now < NEU_AB else GRENZE_OHNE_NEU)
+    return grenze * VOLL_ANTEIL
+
+
+class _Sofort:
+    """Ausführer ohne Threads (Tests, PARALLEL=1): führt sofort aus und gibt eine erledigte Zukunft zurück."""
+
+    def submit(self, fn, *a):
+        f = concurrent.futures.Future()
+        try:
+            f.set_result(fn(*a))
+        except BaseException as e:  # noqa: BLE001
+            f.set_exception(e)
+        return f
+
+    def shutdown(self, wait=True):
+        pass
 FALSCHER_PFAD = 5
 NACHLADEN_TAGE = 0                 # 0 = kein tägliches Nachladen (Begründung oben)
 
@@ -124,6 +164,27 @@ def waehle_markt(api, rng: str, now: float | None = None, log=print) -> tuple[st
     return None, uebersprungen
 
 
+def neu_block(pfad: str) -> str | None:
+    """HIST-VOLLGAS1 Speicher: neu-Dateien je Block ("h/neu/<Start>-<n>-<NNNN>.json.gz") -> Block-Pfad; ältere gemischte ("h/neu/<Start>-<n>.json.gz")
+    -> None."""
+    teile = pfad[len(NEU):-len(".json.gz")].split("-")
+    return f"h/{teile[2]}.json.gz" if len(teile) == 3 and teile[2].isdigit() else None
+
+
+def neu_schluessel(pfad: str) -> tuple:
+    """Zeitliche Reihenfolge der neu-Dateien: (Lauf-Start, Nummer, Block)."""
+    teile = pfad[len(NEU):-len(".json.gz")].split("-")
+    return tuple(int(x) if x.isdigit() else 0 for x in teile) + (0,) * (3 - len(teile))
+
+
+def neu_dateien(t0: float, nr: int, teil: dict) -> dict:
+    """Eine Zwischensicherung als neu-Dateien JE BLOCK (Zusammenführen und Leser brauchen so nie alle Antworten gleichzeitig im Speicher)."""
+    out: dict[str, dict] = {}
+    for iid, ranges in teil.items():
+        out.setdefault(f"{NEU}{int(t0)}-{nr:03d}-{int(iid) // BLOCK:04d}.json.gz", {})[iid] = ranges
+    return out
+
+
 def block_pfad(iid: int) -> str:
     return f"h/{iid // BLOCK:04d}.json.gz"
 
@@ -160,8 +221,10 @@ def _je_range(v, standard: str) -> dict:
 
 class Historie:
     def __init__(self, api, get, version: str, sleep=time.sleep, clock=time.time, log=print, schluessel_wert: str | None = None,
-                 markt: str | None = None):
+                 markt: str | None = None, voll: bool = False, ausfuehrer=None):
         self.api, self.get, self.sleep, self.clock, self.log = api, get, sleep, clock, log
+        self.voll = voll                                                 # HIST-VOLLGAS1: run() setzt True; ohne -> bisheriger Takt (HIST-TAKT)
+        self.ausfuehrer = ausfuehrer
         self.markt = markt or fremd.MARKT                                  # MARKT-ALLIANZ1 (d): je Markt eigener Zweig und Index, nie gemischt
         self.zweig = zweig_fuer(self.markt)
         self.ua = f"RaidMasterUploader/{version} (AHSentinel; Preisgeschichte)"
@@ -224,21 +287,45 @@ class Historie:
         Eine unlesbare neu-Datei bleibt liegen (nichts verloren); ein GitHub-Fehler bricht ab, BEVOR etwas entfernt wird.
         Auflage (1) Prüfung 04:55: ein UNLESBARER Block wird NIE überschrieben: er wird unverändert nach kaputt/ verschoben (bleibt zur Untersuchung, liegt
         ausserhalb h/, Leser sehen ihn nicht), seine Items, die NICHT in einer neu-Datei stehen, werden im Index wieder "offen" (neu geholt). Die neu-Dateien,
-        die Items dieses Blocks enthalten, bleiben liegen und werden beim nächsten Lauf in den dann neuen Block geführt."""
-        neu = sorted(p for p in files if p.startswith(NEU) and p.endswith(".json.gz"))
+        die Items dieses Blocks enthalten, bleiben liegen und werden beim nächsten Lauf in den dann neuen Block geführt.
+        HIST-VOLLGAS1 Speicher: Block für Block – nur dieser Block und SEINE neu-Dateien im Speicher; der fertige Block geht sofort als Datei hoch.
+        Ältere gemischte neu-Dateien (ohne Block im Namen) werden ganz gelesen (klein, aus Läufen vor VOLLGAS1)."""
+        neu = sorted((p for p in files if p.startswith(NEU) and p.endswith(".json.gz")), key=neu_schluessel)
         if not neu:
             return head, files
-        teile: list[tuple[str, dict]] = []
+        gemischt: dict[str, dict] = {}
+        je_block: dict[str, list[str]] = {}
         for q in neu:
+            b = neu_block(q)
+            if b:
+                je_block.setdefault(b, []).append(q)
+                continue
             try:
-                teile.append((q, json.loads(gzip.decompress(self.api.blob_text(files[q])).decode("utf-8"))))
+                gemischt[q] = json.loads(gzip.decompress(self.api.blob_text(files[q])).decode("utf-8"))
             except (ValueError, OSError):
                 self.log(f"Historie: {q} unlesbar – bleibt liegen.")
-        if not teile:
+                continue
+            for i in gemischt[q]:
+                je_block.setdefault(block_pfad(int(i)), [])
+        if not je_block:
             return head, files
-        bloecke: dict[str, dict] = {}
+        fertige: dict[str, str] = {}                                       # Block -> Prüfwert der neuen Datei
         kaputt: list[str] = []
-        for p in sorted({block_pfad(int(i)) for _q, t in teile for i in t}):
+        ok_q, schlecht_q = set(), set()
+        groesse = 0
+        for p in sorted(je_block):
+            quellen = sorted([(neu_schluessel(q), q) for q in je_block[p]]
+                             + [(neu_schluessel(q), q) for q, t in gemischt.items() if any(block_pfad(int(i)) == p for i in t)])
+            teile = []
+            for _k, q in quellen:
+                if q in gemischt:
+                    teile.append((q, {i: v for i, v in gemischt[q].items() if block_pfad(int(i)) == p}))
+                    continue
+                try:
+                    teile.append((q, json.loads(gzip.decompress(self.api.blob_text(files[q])).decode("utf-8"))))
+                except (ValueError, OSError):
+                    self.log(f"Historie: {q} unlesbar – bleibt liegen.")
+                    schlecht_q.add(q)
             block = {}
             if files.get(p):
                 roh = self.api.blob_text(files[p])                    # GitHub-Fehler -> Abbruch vor jeder Änderung
@@ -246,34 +333,32 @@ class Historie:
                     block = json.loads(gzip.decompress(roh).decode("utf-8"))
                 except (ValueError, OSError):
                     kaputt.append(p)
+                    in_neu = {i for _q, t in teile for i in t}
+                    lo = int(p[2:6]) * BLOCK
+                    wieder = [i for i in index["items"] if lo <= int(i) < lo + BLOCK and i not in in_neu]
+                    for i in wieder:
+                        del index["items"][i]
+                    schlecht_q.update(q for _q, q in quellen)
+                    self.log(f"Historie: {p} unlesbar – NICHT überschrieben, nach kaputt/ verschoben; {len(wieder)} Item(s) wieder offen.")
                     continue
-            bloecke[p] = block
-        in_neu = {i for _q, t in teile for i in t}
-        verschieben = {}
+            for q, t in teile:
+                for iid, ranges in t.items():
+                    eintrag = _je_range(block[iid], RANGE_MIT) if iid in block else {}
+                    eintrag.update(ranges)
+                    block[iid] = eintrag
+                ok_q.add(q)
+            roh = gzip.compress(json.dumps(block, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0)
+            groesse += len(roh)
+            fertige[p] = self.api.blob(roh)
+            del block, teile
+        entfernen = sorted(ok_q - schlecht_q) + kaputt
+        verschieben = dict(fertige)
         for p in kaputt:
-            ziel = f"kaputt/{p.replace('/', '_')}-{int(self.clock())}"
-            verschieben[ziel] = files[p]
-            lo = int(p[2:6]) * BLOCK
-            wieder = [i for i in index["items"] if lo <= int(i) < lo + BLOCK and i not in in_neu]
-            for i in wieder:
-                del index["items"][i]
-            self.log(f"Historie: {p} unlesbar – NICHT überschrieben, nach {ziel} verschoben; {len(wieder)} Item(s) wieder offen.")
-        fertig = []
-        for q, t in teile:
-            if any(block_pfad(int(i)) in kaputt for i in t):
-                continue                                                   # bleibt liegen (Items eines kaputten Blocks)
-            fertig.append(q)
-        for q, t in teile:
-            for iid, ranges in t.items():
-                p = block_pfad(int(iid))
-                if p in kaputt:
-                    continue
-                eintrag = _je_range(bloecke[p][iid], RANGE_MIT) if iid in bloecke[p] else {}
-                eintrag.update(ranges)
-                bloecke[p][iid] = eintrag
-        self.log(f"Historie: {len(fertig)} Zwischensicherung(en) in {len(bloecke)} Block/Blöcke zusammengeführt"
-                 + (f"; {len(teile) - len(fertig)} bleiben (kaputter Block)" if len(fertig) < len(teile) else "") + ".")
-        return self._sichern(head, files, index, bloecke, entfernen=fertig + kaputt, verschieben=verschieben)
+            verschieben[f"kaputt/{p.replace('/', '_')}-{int(self.clock())}"] = files[p]
+        n_q = len(ok_q - schlecht_q)
+        self.log(f"Historie: {n_q} Zwischensicherung(en) in {len(fertige)} Block/Blöcke zusammengeführt ({groesse / 1048576:.2f} MB)"
+                 + (f"; {len(schlecht_q)} bleiben (unlesbar/kaputter Block)" if schlecht_q else "") + ".")
+        return self._sichern(head, files, index, {}, entfernen=entfernen, verschieben=verschieben)
 
     def lauf(self) -> str:
         t0 = self.clock()
@@ -298,6 +383,10 @@ class Historie:
             index["fertig"][r] = index["fertig"].get(r) or int(t0)
             self.log(f"Historie: alle {len(alle)} Items mit range {r} geholt – 0 Abrufe.")
             return "fertig"
+        if self.voll and t0 < float(index.get("alt_bis") or 0):
+            self.log(f"Historie: alter Takt bis {time.strftime('%d.%m. %H:%M', time.gmtime(index['alt_bis']))} UTC (nach 3× 429).")
+        elif self.voll:
+            return self._lauf_voll(t0, r, head, files, index, alle, ist_offen)
         # Befund AHL-HIST1-TOP (Supervisor 05.12. 21:58): zuerst die offenen Top ERSTLAUF (Pause ERST_PAUSE), danach IM SELBEN Lauf der Rest
         # (Pause REST_PAUSE) bis REST_JE_LAUF Rest-Items / Zeitgrenze – sonst erzeugen neu in die Top gerutschte Items Mini-Läufe.
         top_offen = [i for i in alle[:ERSTLAUF] if ist_offen(i)]
@@ -318,7 +407,7 @@ class Historie:
             if not teil:
                 return {}
             nr[0] += 1
-            return {f"{NEU}{int(t0)}-{nr[0]:03d}.json.gz": dict(teil)}
+            return neu_dateien(t0, nr[0], teil)
         abrufe = ok = 0
         erfolg = False
         ohne_erfolg_404 = fehler_folge = 0
@@ -420,6 +509,182 @@ class Historie:
                  f"Antwortzeit Median {med:.2f} s; 429: {status_zahl[429]}, 503: {status_zahl[503]}, 403: {status_zahl[403]}.")
         return "fertig" if rest == 0 else ("gebremst" if index.get("nicht_vor", 0) > t0 else "weiter")
 
+    def _lauf_voll(self, t0, r, head, files, index, alle, ist_offen) -> str:
+        """HIST-VOLLGAS1 (1): 95 % der AHledger-Grenze. Ein gemeinsamer Takt (60/Rate ab BEGINN des vorigen Abrufs) UND ein gleitendes 60-s-Fenster
+        (nie mehr als floor(Rate) Beginne in 60 s) für höchstens PARALLEL gleichzeitige Abrufe. Keine neuen Abrufe in PAUSE_MINUTEN (Stunden-Job).
+        Jede 429/503: Takt ×2 für den Rest des Laufs, Retry-After abwarten; VOLL_429_MAX -> Lauf endet, danach ALT_DAUER der alte Takt.
+        Zwischensicherung alle SICHERN_ALLE_VOLL (nur anhängen, h/neu/). Ergebnis-Behandlung wie im alten Weg (403, 404, Fehlerfolge, JSON)."""
+        rate = rate_je_minute(t0, bool(self._key))
+        takt = 60.0 / rate
+        fenster_max = int(rate)
+        top_offen = [i for i in alle[:ERSTLAUF] if ist_offen(i)]
+        rest_offen = [i for i in alle[ERSTLAUF:] if ist_offen(i)]
+        wahl = top_offen + rest_offen[:REST_JE_LAUF_VOLL]
+        art = f"voll {rate:g}/Min., Takt {takt:.4f} s, parallel {PARALLEL}, Top {ERSTLAUF}: {len(top_offen)} offen"
+        items = index["items"]
+        teil: dict[str, dict] = {}
+        nr = [0]
+
+        def neu_datei() -> dict:
+            if not teil:
+                return {}
+            nr[0] += 1
+            return neu_dateien(t0, nr[0], teil)
+        beginne: deque = deque()
+        letzter = None
+        nicht_vor_intern = 0.0
+        abrufe = ok = 0
+        erfolg = False
+        ohne_erfolg_404 = fehler_folge = n429 = 0
+        grund = "Grenze je Lauf"
+        zeiten: list[float] = []
+        status_zahl = {429: 0, 403: 0, 503: 0}
+        stop = False
+        halt = False                                                       # True -> Kette NICHT weiter (Fehler, 403, 404, 429-Grenze)
+        ex = self.ausfuehrer or (concurrent.futures.ThreadPoolExecutor(max_workers=PARALLEL) if PARALLEL > 1 else _Sofort())
+        laufend: dict = {}
+        it = iter(wahl)
+
+        def abruf(iid):
+            a = self.clock()
+            st, h, body = self.get(API.format(markt=self.markt, iid=iid, range=r), self._kopf())
+            return st, h, body, self.clock() - a
+
+        def frueheste(jetzt: float) -> float:
+            t = jetzt
+            if letzter is not None:
+                t = max(t, letzter + takt)
+            while beginne and beginne[0] <= t - 60:
+                beginne.popleft()
+            if len(beginne) >= fenster_max:
+                t = max(t, beginne[len(beginne) - fenster_max] + 60 + 1e-6)
+            t = max(t, nicht_vor_intern)
+            m = time.gmtime(t).tm_min
+            if PAUSE_MINUTEN[0] <= m < PAUSE_MINUTEN[1]:
+                t = (int(t) // 3600) * 3600 + PAUSE_MINUTEN[1] * 60
+            return t
+
+        try:
+            while True:
+                while not stop and len(laufend) < PARALLEL:
+                    iid = next(it, None)
+                    if iid is None:
+                        break
+                    jetzt = self.clock()
+                    t = frueheste(jetzt)
+                    if t - t0 >= MAX_DAUER:                              # kein Abruf beginnt an oder nach der Zeitgrenze
+                        grund, stop = "Zeitgrenze", True
+                        break
+                    if t > jetzt:
+                        self.sleep(t - jetzt)
+                    t = self.clock()
+                    letzter = t
+                    beginne.append(t)
+                    abrufe += 1
+                    laufend[ex.submit(abruf, iid)] = (iid, t)
+                if not laufend:
+                    break
+                fertig_f, _ = concurrent.futures.wait(list(laufend), return_when=concurrent.futures.FIRST_COMPLETED)
+                for fut in sorted(fertig_f, key=lambda f: laufend[f][1]):
+                    iid, t = laufend.pop(fut)
+                    try:
+                        st, h, body, dauer = fut.result()
+                        zeiten.append(dauer)
+                        if st in status_zahl:
+                            status_zahl[st] += 1
+                    except Exception as e:  # noqa: BLE001
+                        fehler_folge += 1
+                        self.log(f"Historie: Item {iid}: kein Netz ({fremd.net_reason(e)}).")
+                        if fehler_folge >= 3:
+                            grund, stop, halt = "3 Fehler hintereinander", True, True
+                        continue
+                    if st in (429, 503):
+                        n429 += 1
+                        warte = fremd.retry_after(h, t)
+                        nicht_vor_intern = max(nicht_vor_intern, t + warte)
+                        if n429 >= VOLL_429_MAX:
+                            index["alt_bis"] = int(t + ALT_DAUER)
+                            if warte:
+                                index["nicht_vor"] = int(t + warte)
+                            grund, stop = (f"{VOLL_429_MAX}× HTTP 429/503 – nächste Läufe alter Takt ({MIN_TAKT:g} s) bis "
+                                           f"{time.strftime('%d.%m. %H:%M', time.gmtime(index['alt_bis']))} UTC"), True
+                            halt = True
+                        else:
+                            takt *= 2                                     # nie schneller nach 429
+                            self.log(f"Historie: HTTP {st} ({n429}.) – Takt jetzt {takt:.4f} s" + (f", warte {warte:.0f} s" if warte else "") + ".")
+                        continue
+                    if st == 403:
+                        grund, stop, halt = f"HTTP 403 – range {r} nicht erlaubt ({'Schlüssel prüfen' if self._key else 'ohne Schlüssel'}), nichts gemerkt", True, True
+                        continue
+                    if st == 404:
+                        if erfolg:
+                            items.setdefault(str(iid), {})[r] = [404, int(t), 0]
+                        else:
+                            ohne_erfolg_404 += 1
+                            if ohne_erfolg_404 >= FALSCHER_PFAD:
+                                grund, stop, halt = f"{FALSCHER_PFAD}× 404 ohne einen Erfolg – Abruf-Pfad prüfen (Verdacht), nichts gesperrt", True, True
+                        continue
+                    obj = None
+                    if st == 200 and body and len(body) <= MAX_ANTWORT:
+                        try:
+                            obj = json.loads(body.decode("utf-8"))
+                        except (ValueError, UnicodeDecodeError):
+                            obj = None
+                    if obj is None:
+                        fehler_folge += 1
+                        self.log(f"Historie: Item {iid}: {('HTTP ' + str(st)) if st != 200 else 'Antwort leer, zu gross oder kein JSON'}.")
+                        if fehler_folge >= 3:
+                            grund, stop, halt = "3 Fehler hintereinander", True, True
+                        continue
+                    fehler_folge = 0
+                    erfolg = True
+                    if not index.get("schema"):
+                        index["schema"] = schluessel(obj)
+                        self.log("Historie: Aufbau der Antwort (nur Schlüssel): " + ", ".join(index["schema"]) + ".")
+                    teil.setdefault(str(iid), {})[r] = obj
+                    items.setdefault(str(iid), {})[r] = [200, int(t), len(body)]
+                    ok += 1
+                    if ok % SICHERN_ALLE_VOLL == 0:
+                        head, files = self._sichern(head, files, index, neu_datei())
+                        teil = {}
+        except Exception as e:  # noqa: BLE001 – wie 502b: Geholtes nicht verlieren
+            if abrufe:
+                try:
+                    n_teil = len(teil)
+                    self._sichern(head, files, index, neu_datei())
+                    self.log(f"Historie: Lauf bricht ab ({type(e).__name__}) – {n_teil} geholte Item(s) vorher gesichert.")
+                except Exception as e2:  # noqa: BLE001
+                    self.log(f"Historie: Sichern vor dem Abbruch scheiterte ({type(e2).__name__}: {str(e2)[:200]}).")
+            raise
+        finally:
+            ex.shutdown(wait=True)
+        index["laeufe"] = int(index.get("laeufe") or 0) + 1
+        rest = len([i for i in alle if ist_offen(i)])
+        if rest == 0:
+            index["fertig"][r] = int(self.clock())
+        if abrufe:
+            self._sichern(head, files, index, neu_datei())
+        mit = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 200)
+        ohne = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 404)
+        med = sorted(zeiten)[len(zeiten) // 2] if zeiten else 0.0
+        dauer = self.clock() - t0
+        self.log(f"Historie ({art}, range {r}): {abrufe} Abrufe ({ok} mit Geschichte), Ende: {grund if rest else 'alle geholt'}; gesamt {mit} mit "
+                 f"Geschichte, {ohne} ohne, noch offen {rest}; Dauer {dauer:.0f} s ({abrufe / max(dauer, 1) * 60:.0f}/Min.); Antwortzeit Median {med:.2f} s; "
+                 f"429: {status_zahl[429]}, 503: {status_zahl[503]}, 403: {status_zahl[403]}.")
+        if rest == 0:
+            return "fertig"
+        if halt or index.get("nicht_vor", 0) > t0:
+            return "gebremst"
+        return "weiter"
+
+
+def _ergebnis_melden(r: str):
+    """HIST-VOLLGAS1 (2): Ergebnis für den Ablauf (historie.yml stösst den nächsten Lauf NUR bei "weiter" an)."""
+    pfad = os.environ.get("GITHUB_OUTPUT")
+    if pfad:
+        with open(pfad, "a", encoding="utf-8") as f:
+            f.write(f"ergebnis={r}\n")
+
 
 def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str:
     import zentral
@@ -440,8 +705,14 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str
     if markt != fremd.MARKT:
         log(f"Historie: Markt {markt} (unser Markt ist fertig).")
     return Historie(api, get or zentral.http_get, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
-                    schluessel_wert=key, markt=markt).lauf()
+                    schluessel_wert=key, markt=markt, voll=True).lauf()
 
 
 if __name__ == "__main__":
-    sys.exit(1 if run() == "fehler" else 0)
+    try:
+        ergebnis = run()
+    except Exception:
+        _ergebnis_melden("fehler")
+        raise
+    _ergebnis_melden(ergebnis)
+    sys.exit(1 if ergebnis == "fehler" else 0)
