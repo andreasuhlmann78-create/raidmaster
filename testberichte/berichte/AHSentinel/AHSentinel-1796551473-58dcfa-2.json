@@ -1,0 +1,41 @@
+{
+ "addon": "AHSentinel",
+ "counts": {},
+ "env": {
+  "build": "71309",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 34,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [
+  {
+   "count": 31,
+   "first": 1796548468,
+   "last": 1796551312,
+   "msg": "Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel')",
+   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/AHAnalyzerPro.lua]:102: in function <Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:100>\n[tail call]: ?\n[Interface/AddOns/AHSentinel/Tooltip.lua]:2202: in function <Interface/AddOns/AHSentinel/Tooltip.lua:2199>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n...",
+   "version": "0.65.594",
+   "wo": "Tooltip"
+  },
+  {
+   "count": 17,
+   "first": 1796548176,
+   "last": 1796551462,
+   "msg": "Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel')",
+   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/AHAnalyzerPro.lua]:102: in function <Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:100>\n[tail call]: ?\n[Interface/AddOns/AHSentinel/Tooltip.lua]:2202: in function <Interface/AddOns/AHSentinel/Tooltip.lua:2199>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n...",
+   "version": "0.65.594",
+   "wo": "Tooltip"
+  }
+ ],
+ "f": 1,
+ "id": "AHSentinel-1796551473-58dcfa-2",
+ "kind": "fehler",
+ "time": 1796551473,
+ "version": "0.65.594"
+}

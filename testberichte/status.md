@@ -1,13 +1,13 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-06 09:17 UTC
+Ausgewertet: 2026-12-06 10:20 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 05.12.2026 15:47 UTC | 0.65.578 | forever 1.60.1 (Interface 16001) | 11 | 0 | 1 | 0 | 0 |
-| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 3 |
+| AHSentinel | 05.12.2026 15:47 UTC | 0.65.578 | forever 1.60.1 (Interface 16001) | 11 | 0 | 1 | 0 | 48 |
+| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 4 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 40477 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 0 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 3 |
@@ -18,20 +18,20 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 379 | `testberichte/diagnose/AHSentinel/0.65.594-ee8601e32f39.txt` |
-| BuffSentinel | 372 | `testberichte/diagnose/BuffSentinel/0.9.106-a0b83b43b256.txt` |
+| AHSentinel | 380 | `testberichte/diagnose/AHSentinel/0.65.594-ee8601e32f39.txt` |
+| BuffSentinel | 373 | `testberichte/diagnose/BuffSentinel/0.9.106-a0b83b43b256.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
-| GSSniperLog | 125 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 486 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 375 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
-| ProfessionSentinel | 456 | `testberichte/diagnose/ProfessionSentinel/0.9.103-e4ca9f76af0b.txt` |
-| ThreatSentinel | 428 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GSSniperLog | 126 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
+| GuildSentinel | 487 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 376 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
+| ProfessionSentinel | 457 | `testberichte/diagnose/ProfessionSentinel/0.9.103-faebb67404aa.txt` |
+| ThreatSentinel | 429 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 492 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796546577-68b8d6.json` |
+| LevelPilot | 493 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796551474-d3bccb.json` |
 
 ## AHSentinel
 
@@ -160,6 +160,10 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 **Testlauf 0.65.578 · forever 1.60.1 (Interface 16001) · 05.12.2026 15:47 UTC** – OK 11 · FEHLER 0 · übersprungen 1 · im Client prüfen 0 · Sandbox OK
 - [SKIP] T99 D – Alte Berufe-API (grund: nur im alten Client (Classic Era, TBC))
 
+**Fehler im Spiel (letzte 7 Tage)**
+- 31× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.594 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 10:01 UTC
+- 17× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.594 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 10:04 UTC
+
 ## BuffSentinel
 
 **Testlauf 0.9.100 · forever 1.60.1 (Interface 16001) · 01.12.2026 12:48 UTC** – OK 238 · FEHLER 7 · übersprungen 11 · im Client prüfen 16 · Sandbox OK
@@ -266,6 +270,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - 1× `TestB`: Core.lua:2: Test zwei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
 - 1× `TestC`: Core.lua:3: Test drei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
 - 1× `TestA`: Core.lua:1: Test eins – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
+- 1× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.9.106 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 09:08 UTC
 
 ## GuildSentinel
 

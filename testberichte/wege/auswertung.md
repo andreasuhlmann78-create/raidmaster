@@ -58,9 +58,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4046, Knoten 1542, zusammenhängende Teile 27
+- Wegstücke 4053, Knoten 1564, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1474 Knoten, Bereich 34–69 / 3–95
+  - Teil 1: 1496 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
   - Teil 3: 5 Knoten, Bereich 58–59 / 40–42
   - Teil 4: 5 Knoten, Bereich 60–62 / 55–55
@@ -294,22 +294,24 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1442, Knoten 2018, zusammenhängende Teile 6
+- Wegstücke 1508, Knoten 2105, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1992 Knoten, Bereich 9–89 / 18–98
+  - Teil 1: 2074 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–40 / 54–56
   - Teil 3: 7 Knoten, Bereich 10–12 / 13–14
   - Teil 4: 4 Knoten, Bereich 26–26 / 31–33
   - Teil 5: 3 Knoten, Bereich 32–32 / 23–24
-  - Teil 6: 2 Knoten, Bereich 31–31 / 51–51
+  - Teil 6: 3 Knoten, Bereich 89–89 / 68–69
+  - Teil 7: 2 Knoten, Bereich 31–31 / 51–51
+  - Teil 8: 2 Knoten, Bereich 87–87 / 62–62
 - **Widerspruch:** gesperrt (FEST) bei 40.9,35.4, aber 19× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Steinkrallengebirge (1442)
 
-- Wegstücke 818, Knoten 1033, zusammenhängende Teile 3
+- Wegstücke 819, Knoten 1044, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 997 Knoten, Bereich 27–84 / 6–98
+  - Teil 1: 1008 Knoten, Bereich 27–84 / 6–98
   - Teil 2: 28 Knoten, Bereich 53–56 / 71–76
   - Teil 3: 8 Knoten, Bereich 35–37 / 70–75
 
@@ -1218,3 +1220,5 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 14741 | 1425 | 79.2,79.5 -> 79.1,79.5 | 0.1 % | klein |
 | 270780 | 1425 | kein Ort im Datenpaket -> 77.9,78.0 | - | fehlt im Datenpaket |
 | 15350 | 1454 | 80.7,30.5 -> 80.5,30.5 | 0.2 % | klein |
+| 4312 | 1442 | 45.1,59.8 -> 45.2,59.8 | 0.1 % | klein |
+| 11860 | 1442 | 47.2,61.2 -> 47.2,61.1 | 0.1 % | klein |

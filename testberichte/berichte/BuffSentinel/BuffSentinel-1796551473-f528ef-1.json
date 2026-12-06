@@ -1,0 +1,32 @@
+{
+ "addon": "BuffSentinel",
+ "counts": {},
+ "env": {
+  "build": "71309",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 34,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [
+  {
+   "count": 1,
+   "first": 1796548103,
+   "last": 1796548103,
+   "msg": "UNKNOWN()",
+   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:433: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:426>\n[C]: ?\n[C]: in function 'pcall'\n[Interface/AddOns/BuffSentinel/Messung.lua]:931: in function 'Register'\n[Interface/AddOns/BuffSentinel/Messung.lua]:965: in function <Interface/AddOns/BuffSentinel/Messung.lua:963>\n...",
+   "version": "0.9.106",
+   "wo": "ADDON_ACTION_FORBIDDEN"
+  }
+ ],
+ "f": 1,
+ "id": "BuffSentinel-1796551473-f528ef-1",
+ "kind": "fehler",
+ "time": 1796551473,
+ "version": "0.9.106"
+}
