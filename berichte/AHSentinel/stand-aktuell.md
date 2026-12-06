@@ -1,13 +1,14 @@
-# Stand 06.12.2026 03:56 · Version 0.65.587 veröffentlicht (VERKAUFSDAUER1) · 0.65.588 gebaut (WANN-VERKAUFEN1) · DAUERLAUF 24/7, Wecker 15 Min.
+# Stand 06.12.2026 04:40 · Version 0.65.588 veröffentlicht (WANN-VERKAUFEN1) · 0.65.589 (KLEIN-576) und 0.65.590 (ALLES-TRACKEN 3A+4) gebaut · DAUERLAUF, Wecker 15 Min.
 
 ## Gerade in Arbeit
-- 0.65.588 in /tmp/claude-0/ahs588 = 587 + WANN-VERKAUFEN1: Param.lua P:Prognose/BandKey/PrognoseSicher/SellTiming/SellTimingText, Messung WannNote
-  (beim Einstellen, UI_Sell Post) / WannEval (nach SCAN_FINISHED) / WannReport (Fc:Report), db.wannLog (DB_SHAPE); Hinweis Rang 4 im Verkaufen und
-  Tooltip Meine Auktionen; 2 Locale-Texte; CHANGELOG. Test scratchpad s547.lua – noch nicht gelaufen. Bericht-Entwurf fehlt.
+- 0.65.589 /tmp/claude-0/ahs589 (= 588 + KLEIN-576: UI_Main AddCutCells bei onHover anhängen statt löschen; SellOutlook-Stempel mit Ln.factorCache.key
+  und lastCorr; UI_MarketView feste zweite Sortierschlüssel itemID). Test scratchpad s548.lua – noch nicht gelaufen.
+- 0.65.590 /tmp/claude-0/ahs590 (= 589 + BK:GoldParts Kupfer genau, Details-Zeile "Dein Gold" statt "Gold aus dem Spiel", Lager "ohne Einkauf"
+  BK.stockFarm, 4 Locale-Texte). Tests scratchpad s549.lua + patch_scen590.py (s523 n). Plan B (Farmen je Gebiet) wartet auf Freigabe.
 
 ## Nächste Schritte (Reihenfolge VORRANG JETZT 01:40)
-1. 0.65.588 testen/veröffentlichen (WANN-VERKAUFEN1, Anzeige erst mit prognose aus Modell 3 am 07.12.).
-2. STARTPREISE1 (Plan im Repo; Datei fehlt noch). 3. AHS-KLEIN-576, ALLES-TRACKEN (3)+(4), FARM-SITZUNG.
+1. 0.65.589, dann 0.65.590 testen/veröffentlichen. Plan B ALLES-TRACKEN nach Freigabe.
+2. STARTPREISE1 (Plan im Repo; Datei fehlt noch). 3. FARM-SITZUNG.
 
 ## Offen beim Nutzer
 - Nichts.

@@ -1,0 +1,32 @@
+AHSentinel 0.65.588 – AHS-WANN-VERKAUFEN1 (Lesen, Hinweis, Messung; Anzeige erst mit prognose aus Modell 3) – umgesetzt, zur Prüfung
+Zeit 04:40 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.587 aufgebaut. SN-Dateien unverändert (cmp). Plan angenommen Supervisor 06.12. 02:35.
+Projekt-Sitzung AHSentinel
+
+1. LESEN (Param.lua, nur bei gültiger Param-Datei – unabhängig von "an")
+  - P:Prognose(id): prognose_felder (Vorgabe {"r24","r48","absatz_h"}) + prognose[id] als Liste oder benannt.
+  - P:BandKey(id): Schlüssel "<Preisband>|<Dichte>" aus der AHledger-Tabelle (Fremd F:Get: minBuyout, menge) genau nach Antwort 02:35:
+    "<1s" < 100, "1s-1g" 100–9'999, "1g-10g" 10'000–99'999, ">10g" ≥ 100'000; "duenn" ≤ 3, "mittel" 4–49, "dicht" ≥ 50. Ohne AHledger-Zeile: kein Schlüssel.
+  - P:PrognoseSicher(key): prognose_sicher[key] = {s24, s48, s24_null, n} als Liste oder benannt.
+2. HINWEIS (nur Anzeige, nie automatisch zurückhalten; ohne Prozentzahl)
+  - P:SellTiming: nur wenn r24 ≠ 0 UND s24 ≥ 0,60 UND n ≥ 500 -> 1 "Morgen voraussichtlich höher – Warten lohnt sich wahrscheinlich." bzw.
+    −1 "Preis fällt voraussichtlich – jetzt verkaufen lohnt sich wahrscheinlich."; sonst nichts (keine "unklar"-Zeile).
+  - Ort: Verkaufen-Reiter im Hinweisbereich (Rang 4 = Info, hellblau, nach allen Warnungen); Meine Auktionen im Tooltip der Zeile.
+3. MESSUNG (Vorhersage -> Ergebnis)
+  - Beim Einstellen mit Hinweis (UI_Sell Post erfolgreich): db.wannLog.open += {Item, Zeit, Richtung, eigener Marktwert, Schlüssel}; je Item höchstens
+    einmal je Stunde; höchstens 400 offen.
+  - Nach jedem eigenen Scan (SCAN_FINISHED, nicht in der Testroutine): Fälle 18–30 Std. alt mit dem eigenen Marktwert vergleichen (±5 % = steigt/fällt,
+    sonst gleich) -> Treffer je Schlüssel in db.wannLog.res; Diag WANN-VERKAUFEN je Fall; älter als 30 Std. ohne Auswertung verworfen.
+  - Prognose-Bericht (Fc:Report): "Wann verkaufen: Treffer x von n (… %) · je Band: …", Feld prognose_wann. DB_SHAPE: wannLog=t, wannLog.open/res=t.
+  - Vergleich mit A:GetMarketValue (eigene Daten) – Verdacht, zu messen: im Gehirn-Modus ist das der eigene, nicht der Gehirn-Wert (gewollt: Ergebnis
+    am echten Markt messen).
+4. TESTS (UI_REAL)
+  s547_wann_verkaufen (28): Schlüssel aus AHledger (2g50/80 -> "1g-10g|dicht") und alle Grenzen; r24 1/−1 -> Texte; s24 0,59, n 499, r24 0, falscher
+    Schlüssel, ohne prognose, Datei abgelaufen -> nichts; benanntes Format; Messung: gemerkt, nicht doppelt, nach 24 Std. +10 % -> Treffer 1/1 im Band,
+    offener Fall erledigt; A:GetMarketValue unverändert; Anzeige im Verkaufen-Hinweisbereich und ohne Prognose keine. 12 Sprachen PASS; Gegenprobe 587 FAIL.
+  s519/s522 (Gehirn), s545 (Verkaufsdauer), s10_layout_fill auf 588 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 810 bestanden, 0 fehlgeschlagen (Gesamt 2376 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 9ea56084109fb853e174e6bd9c9305c4
+HINWEIS FÜR RAIDMASTER: bitte prognose_sicher-Schlüssel genau so schreiben ("1g-10g|dicht"); s547 prüft, dass ein abweichender Schlüssel nichts zeigt.
+OFFEN/NÄCHSTE: 0.65.589 KLEIN-576 (gebaut); 0.65.590 ALLES-TRACKEN (3)A+(4) (gebaut; Plan B Farmen je Gebiet: Frage im Bericht 2026-12-06-0406);
+  STARTPREISE1 (Plan 0133, Datei fehlt); FARM-SITZUNG.
