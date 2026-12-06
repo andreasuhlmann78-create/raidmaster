@@ -59,6 +59,14 @@ SPIELTEST 0.65.599 EINTRAG VON HAND (Nutzer 17:22, Bilder): Einkauf Leinenstoff 
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
+BEFUND SICHT-600g "VERKAUFT"-RÜCKBLICK WEITER FALSCH – SICHT-593g NICHT BEHOBEN (Nutzer 18:06, Bilder 0.65.600, HOCH): Verkaufen › Meine Auktionen ›
+  Verkauft (337): Fusszeile "Gold unterwegs: 8g96s8 (6 Verkäufe) · im Briefkasten: 185g63s99 (331) · zusammen 194g60s7". Das sind wieder die 185g, obwohl der
+  Briefkasten leer ist (Nutzer 09:01) – der Fix aus 0.65.597 greift nicht (oder nur für neue Verkäufe). Zeilen von heute 14:25–15:38 (Seltsamer Staub,
+  Geringe Magieessenz, Seelenstaub, Großer gleißender Splitter) stehen alle auf "im Briefkasten". Widersprüche in derselben Ansicht: Kopf "0 verkauft" vs. Knopf
+  "Verkauft (337)"; "Gold unterwegs (6 Verkäufe)" vs. alle Zeilen "im Briefkasten"; 337 Einträge über 22 Seiten statt nur offener Posten. Verlangt: abgeholtes
+  Gold (Briefkasten geöffnet, Mail weg, PLAYER_MONEY-Zuwachs) entfernt die Zeile bzw. stellt sie auf "abgeholt"; alte Einträge einmalig bereinigen (Abgleich mit
+  dem wirklichen Briefkasteninhalt beim nächsten Öffnen); Kopf, Knopf und Fusszeile zählen dasselbe. Test mit dem Datenstand des Nutzers (Upload) + Gegenprobe.
+
 ANTWORT SUPERVISOR 06.12. 17:25 auf Berichte 1704 und 1718:
   - SICHT-600a Vollscan "ohne Antwort" = AH geschlossen (Diag "AH zu · Antwort nach 181.3 s"): Beleg angenommen. Umsetzung 1a–1d wie vorgeschlagen; dazu der
     Grund im Text ("AH wurde geschlossen" statt "Server hat nicht geantwortet"). "Vollscan fertig" bei Abbruch korrigieren: ja.
