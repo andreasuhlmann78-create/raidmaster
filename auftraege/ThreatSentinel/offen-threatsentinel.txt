@@ -1,3 +1,11 @@
+>>> SPIELTEST 2.5.34 (Nutzer 06.12. 13:36, Selbsttest-Ausgabe eingefügt) – Supervisor 13:37 <<<
+  Forever 1.60.1 (Build 71309, Interface 16001), Krieger, Gruppe 3, Gebiet Dalaran (Welt), 36 Min., 33 Kämpfe, 654 Mobs gesehen, 177 gestorben.
+  OK 5 / Fehler 0 / nicht geprüft 16: Aggrometer im Kampf 538, DD-Ansicht 417, Meldungen 33/33 angezeigt, 0 Lua-Fehler, 0 geblockte Aktionen. Bedrohungswerte
+  "fallback" (geschützte Werte: 1'289 Zeilen SECRET) – wie erwartet in Forever. Nicht geprüft, weil nur 1 von 33 Kämpfen in Verteidigungshaltung: Aggroverlust,
+  Zurückholen, Plaketten-Hervorhebung, Töne, Spott. -> KEIN Befund. Für die 16 offenen Prüfungen braucht es einen Lauf als TANK (Verteidigungshaltung) in einer
+  Instanz – beim nächsten Dungeon als Tank Selbsttest wiederholen.
+  Hinweis an ThreatSentinel (klein): Zeile "Environment: world - Dalaran" – Dalaran ist hier das Gebiet in den Alteracbergen (Welt), richtig erkannt.
+
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
 
