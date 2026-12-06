@@ -1,3 +1,10 @@
+>>> AUFTRAG BS-PLAK3 (Nutzer 06.12. 15:26: im Dorf werden die Freundes-Plaketten NICHT ausgeschaltet – "nein, wird es nicht") – PLAN ZUERST – Supervisor 15:27 <<<
+  Beleg: Nutzer im Spiel (Freiwindposten u. a.); IsResting() deckt in Dörfern nur den Gasthaus-Bereich ab (Verdacht 0.9.106 bestätigt). Entscheid Nutzer 09:04 gilt:
+  "aus in Stadt UND Dorf". SOLL (Plan): Dorf = Liste der Siedlungen je Karten-ID (C_Map.GetBestMapForUnit + Unterzone GetSubZoneText bzw. Kreis um die Ortsmitte),
+  beide Fraktionen, Classic-Gebiete; Quelle belegen (Referenz goldgoblin/Wiki, Flugpunkte/Gasthäuser als Anker), nicht raten. Wechsel über ZONE_CHANGED /
+  ZONE_CHANGED_INDOORS / ZONE_CHANGED_NEW_AREA (kein Takt), im Kampf nur vormerken. Dazu Option "Dörfer wie Städte behandeln" (Vorgabe an). Im Plan: Liste,
+  Grösse, wie ein Dorf ohne Unterzone erkannt wird, Test + Gegenprobe (Freiwindposten, Crossroads/Wegekreuz, Rasthaus Hammerfall …).
+
 ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28: CODE ANGENOMMEN, Spieltest offen (Testversion, download/ bleibt 0.9.104).
   md5 b0898212 = Bericht; addon_check OK (1 Warnung). Geändert: Core, Dispel, Messung, Locales, SelfTest, TOC, CHANGELOG. BS.PlateWhere gelesen: Instanz -> an,
   Rast -> aus, sonst an; geschützt/fehlend -> an; nur Setzen bei Abweichung, im Kampf nur vormerken – wie beauftragt. KAMPFLOG-Messung: nur Zähler, Mitglieder
@@ -8,7 +15,7 @@ ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28:
     Gasthaus – Verdacht). Nach Einspielen von 0.9.106 Zeile PLAKETTE aus Freiwindposten auswerten; wenn Rast dort falsch: Dorf-Liste (Plan, Entscheid Nutzer).
   SPIELTEST (Nutzer): Stadt <-> draussen, ein Dorf (Zeile PLAKETTE: Ort), ein Dungeon mit Gruppe, dann Upload. Danach Auswertung der Zeilen KAMPFLOG.
 
->>> HINWEIS NUTZER 06.12. 15:10/15:25 (Bild Optionen, über AHS-Bericht 1511) – BS-BANNBAR1, MESSEN – Supervisor 15:27 <<<
+>>> HINWEIS NUTZER 06.12. 15:10/15:25 (Bild Optionen, über AHS-Bericht 1511) – BS-BANNBAR1, MESSEN – Supervisor 15:26 <<<
   Der Forever-Client hat EIGENE Einstellungen: Interface › "Schwächungszauber anzeigen", "Nur bannbare Schwächungszauber…", "Indikator für bannbaren Schw…
   = Alle anzeigen", "Farbe von bannbarem Schwächungseffekt"; Namensplaketten-Auren; Audiounterstützung "Schwächungszauberdurchsage". Nutzer: "die erscheinen auch
   im Kampflog". Heisst: das SPIEL selbst weiss im Kampf, welcher Debuff bannbar ist, und zeigt es an (Gruppen-/Schlachtzugsrahmen, Plaketten), obwohl Addons
