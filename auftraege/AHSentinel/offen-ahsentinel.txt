@@ -8,6 +8,9 @@ BEFUND SICHT-600a SCHNÄPPCHEN BLEIBT "Wird berechnet ..." (Nutzer-Spieltest 0.6
   Verdacht, zu messen: UI_Profit.lua A:CachedValue(...,A:DataVersion(),compute,false,true) – ready kommt nie (Hintergrundrechnung pausiert während "Scan läuft"
   oder DataVersion ändert sich laufend und die Rechnung startet immer neu; nach /reload evtl. Scan-Zustand hängend). Ursache belegen, Test: Schnäppchen während
   und nach Vollscan sowie nach /reload füllt sich in < 5 s; Knopf-Klick auf Ansicht stösst Rechnung an. Gegenprobe auf 0.65.600.
+  NACHTRAG 16:56 (Nutzer): Die Schnäppchen ERSCHEINEN nach dem Scan, aber die Seite aktualisiert sich nicht – "man weiss nicht, ob die überhaupt noch da sind
+  oder schon verkauft". Verlangt: (1) Liste rechnet nach jedem Scan-Ende und beim Klick auf Händlerpreis/Entzauberwert/Gebote neu; (2) je Zeile bzw. oben sichtbar,
+  wie alt die Angaben sind ("Stand vor X Min."); (3) gekaufte/verschwundene Angebote fallen aus der Liste (eigener Kauf sofort, sonst beim nächsten Scan/Suche).
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 FRAGE AN NUTZER offen (Supervisor 16:46): eigener Knopf "Jetzt scannen" (mit Anzeige der Sperrzeit) statt nur /ahs scan – noch nicht entschieden.
