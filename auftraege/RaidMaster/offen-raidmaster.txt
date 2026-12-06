@@ -187,8 +187,8 @@ ABNAHMEN (Supervisor 06.12. 05:40)
     -> Nach main: Commit melden, ich setze den Pin historie.yml. DANACH darf die ALLIANZ-Geschichte 7d starten (vor dem 10.12., ohne Schlüssel, HIST-TAKT).
   - HIST-TRAIN1 ENDSTAND (7'214 Items, 818'010 Fälle = 545'340 + 272'670, nachgerechnet): angenommen. Modell 3 10,35 % / 20,64 % gegen Start 11,52 / 23,48,
     w stabil seit 3'552 Items; 4 Gruppen genutzt; Prognose 9 Gruppen über "bleibt gleich", <1s richtig nicht geliefert. Speicher 341 MB, 47 s.
-    -> Staffel 07.12. ~20:40 UTC mit main + prognose2 wie geplant. Hinweis AHS: Hinweis zeigt nur bei s24 >= 0,60 -> heute 7 von 9 Gruppen (1g-10g|duenn
-       50,7 und >10g|dicht 47,2 bleiben stumm). So gewollt.
+    -> Staffel 07.12. ~20:40 UTC mit main + prognose2 wie geplant. Hinweis AHS: Hinweis zeigt nur bei s24 >= 0,60 -> heute NUR 3 von 9 Gruppen (1g-10g|dicht
+       68,7, 1g-10g|mittel 64,3, 1s-1g|dicht 62,1; die 6 übrigen 47–60 % bleiben stumm). So gewollt (lieber stumm als falsch).
   - ITEM-KLASSE Schritt 1+2 8956b19e (nur messen): angenommen, darf auf main. AUFLAGE vor dem Einsatz in training.yml: Klassen NICHT 6×/Tag aus 54 MB Scans
     lesen, sondern 1× am Tag und im Zweig training merken (Klassen ändern sich nie) – spart ~270 MB Laden/Tag auf gs-lang. Test + Gegenprobe.
 
