@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 01:36: Eigene Preis-Datenbank bauen (Nutzung geklärt), Ort: Bot-Server (SQLite, von den Runnern gefüllt, verschlüsselt gesichert) -> PREIS-DB1, Plan zuerst.
 - 01:34: Unbrauchbare Sicherungsstände (ohne Passwort) nicht löschen – fallen nach 7 Ständen weg.
 - 01:30: Variablen RUNNER_STUNDE/RUNNER_LANG gesetzt – Abläufe laufen auf dem Bot-Server.
 - 00:11/00:19 (Discord-Sitzung): private Repos verschlüsselt sichern; "ich will ein Passwort" – privater age-Schlüssel mit Passwort des Nutzers geschützt auf dem Server.

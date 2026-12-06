@@ -125,6 +125,19 @@ ABNAHME VORSCHLAG TAKT (Bericht 0051, Supervisor 06.12. 01:35): richtig erkannt 
   REST_JE_LAUF 800. Prüfzweig, Tests mit Gegenprobe (Antwort 0 s -> nie > 27,3/Min.). Lauf 13: 500 Items, gesamt 3'152, offen 4'029; Lauf 14 läuft.
   HINWEIS: historie.yml und training.yml laufen bald auf dem Bot-Server (runs-on aus vars.RUNNER_LANG) – Python 3.12.3 dort geprüft.
 
+>>> AUFTRAG PREIS-DB1 (Entscheid Nutzer 06.12. 01:34/01:36: eigene Preis-Datenbank, Nutzung geklärt; Ort: BOT-SERVER) – PLAN ZUERST, gemeinsam RaidMaster + Discord <<<
+  Ziel: alle Marktdaten an EINEM Ort, schnell abfragbar für Gehirn, Training, Prognose, Startpreise und Auswertungen: stündliche AHledger-Tabellen (Horde + 4 EU-
+  Allianz-Märkte), Verlauf, Preisgeschichte (7d/30d), später eigene Scans (aus goldsentinel-daten). Je Zeile immer Markt-Kennung + Quelle (nie mischen).
+  Vorschlag Supervisor: SQLite (WAL) auf dem Bot-Server unter dem Runner-Benutzer (gsrunner), gefüllt von den Runnern (gs-stunde: Tabelle je Stunde, gs-lang:
+  Geschichte/Training); GitHub behält die kleinen Ergebnisse (Param.lua, Start.lua, training.json, Berichte) – die Sitzungen sehen den Server nicht direkt.
+  Im Plan: (a) Tabellen/Schlüssel/Indizes, Grösse je Tag/Monat (Platte 32 GB frei); (b) Übernahme der vorhandenen Daten (verlauf, historie) und Prüfung
+  "Zahlen gleich wie im Zweig" (Stichprobe + Summen); (c) wer schreibt wann (nie zwei Schreiber gleichzeitig), Sperren mit Zeitlimit; (d) Training/Gehirn
+  lesen aus der DB – mit Rückfall auf die Zweige, wenn die DB fehlt (Runner zurück auf GitHub!); (e) Sicherung: DB in die tägliche verschlüsselte
+  Sicherung (sqlite3 .backup, verify), Wiederherstellung getestet; (f) PRÜFBARKEIT für den Supervisor: täglich ein kleiner Auszug (Zählungen je Markt/Tag,
+  Prüfsummen, 100 Stichproben-Zeilen) in den privaten Daten-Repo; (g) Grenzen: Speicher/CPU der Runner (400M/1200M), Bot unbeeinträchtigt;
+  (h) im öffentlichen Repo nur "Nutzung geklärt" (CLAUDE.md "Immer").
+  RaidMaster: Schema, Füllen, Lesen im Code (zentral/), Tests. Discord: Server-Seite (Ordner, Rechte, Sicherung, Platz-Wächter im Bot). Ein gemeinsamer Plan-Bericht.
+
 >>> BEFUND AHL-HIST1-502b (HOCH, Supervisor 05.12. 23:50, belegt): Historie Lauf 9 (22:17 UTC, noch alter Pin a3ec573) brach nach 13:23 Min. ab:
   "GitHubError 502 (Datei lesen: Server Error)" in historie.lauf Z. 225 (Block lesen) -> daten.blob_text. Auch im NEUEN Stand b59e3ab8 liest blob_text
   (daten.py Z. 503–504) mit _req OHNE 5xx-Wiederholung – die Korrektur 2.3.43 deckt nur "Datei anlegen" und "Baum nur Änderungen" ab.

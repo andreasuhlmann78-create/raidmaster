@@ -56,6 +56,19 @@ BOT-RUNNER1 LIVE (Supervisor 06.12. 01:35): Nutzer hat RUNNER_STUNDE/RUNNER_LANG
 
 ENTSCHEID NUTZER 06.12. 01:34 zu F3: die 2 unbrauchbaren Sicherungsstände NICHT löschen – sie fallen nach 7 Ständen von selbst weg. F3 damit erledigt.
 
+>>> AUFTRAG PREIS-DB1 (Entscheid Nutzer 06.12. 01:34/01:36: eigene Preis-Datenbank, Nutzung geklärt; Ort: BOT-SERVER) – PLAN ZUERST, gemeinsam RaidMaster + Discord <<<
+  Ziel: alle Marktdaten an EINEM Ort, schnell abfragbar für Gehirn, Training, Prognose, Startpreise und Auswertungen: stündliche AHledger-Tabellen (Horde + 4 EU-
+  Allianz-Märkte), Verlauf, Preisgeschichte (7d/30d), später eigene Scans (aus goldsentinel-daten). Je Zeile immer Markt-Kennung + Quelle (nie mischen).
+  Vorschlag Supervisor: SQLite (WAL) auf dem Bot-Server unter dem Runner-Benutzer (gsrunner), gefüllt von den Runnern (gs-stunde: Tabelle je Stunde, gs-lang:
+  Geschichte/Training); GitHub behält die kleinen Ergebnisse (Param.lua, Start.lua, training.json, Berichte) – die Sitzungen sehen den Server nicht direkt.
+  Im Plan: (a) Tabellen/Schlüssel/Indizes, Grösse je Tag/Monat (Platte 32 GB frei); (b) Übernahme der vorhandenen Daten (verlauf, historie) und Prüfung
+  "Zahlen gleich wie im Zweig" (Stichprobe + Summen); (c) wer schreibt wann (nie zwei Schreiber gleichzeitig), Sperren mit Zeitlimit; (d) Training/Gehirn
+  lesen aus der DB – mit Rückfall auf die Zweige, wenn die DB fehlt (Runner zurück auf GitHub!); (e) Sicherung: DB in die tägliche verschlüsselte
+  Sicherung (sqlite3 .backup, verify), Wiederherstellung getestet; (f) PRÜFBARKEIT für den Supervisor: täglich ein kleiner Auszug (Zählungen je Markt/Tag,
+  Prüfsummen, 100 Stichproben-Zeilen) in den privaten Daten-Repo; (g) Grenzen: Speicher/CPU der Runner (400M/1200M), Bot unbeeinträchtigt;
+  (h) im öffentlichen Repo nur "Nutzung geklärt" (CLAUDE.md "Immer").
+  RaidMaster: Schema, Füllen, Lesen im Code (zentral/), Tests. Discord: Server-Seite (Ordner, Rechte, Sicherung, Platz-Wächter im Bot). Ein gemeinsamer Plan-Bericht.
+
 >>> ENTSCHEID NUTZER 06.12. 00:16 – LOS: Ablauf BOT-RUNNER1 über die Sitzung "Homezugriff" <<<
   "Die Discord-Sitzung soll die Anweisungen an Homezugriff geben – der macht alles für mich, ohne Passwörter bzw. Schlüssel, das mache ich dann."
   Ablauf: (1) Discord baut runner_einrichten.sh, bot-neustart.yml, Sicherungsskript, Update-Schritte -> zur Prüfung (Supervisor). (2) Nach ANGENOMMEN schreibt
