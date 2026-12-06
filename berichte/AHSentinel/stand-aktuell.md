@@ -1,13 +1,13 @@
-# Stand 06.12.2026 03:11 · Version 0.65.586 veröffentlicht (Fc:Group in SV) · 0.65.587 gebaut (VERKAUFSDAUER1) · DAUERLAUF 24/7, Wecker 15 Min.
+# Stand 06.12.2026 03:56 · Version 0.65.587 veröffentlicht (VERKAUFSDAUER1) · 0.65.588 gebaut (WANN-VERKAUFEN1) · DAUERLAUF 24/7, Wecker 15 Min.
 
 ## Gerade in Arbeit
-- 0.65.587 in /tmp/claude-0/ahs587 = 586 + VERKAUFSDAUER1: A:SellDuration/SellDurationText (AHAnalyzerPro.lua), UI_Sell Zeile "Verkauft in" (Hinweise 15 px
-  tiefer, WARN_TOP y0-212), UI_Auctions Tooltip Dauer/"läuft vorher ab", Forecast Bericht "Dauer je Gruppe" (BIAS, Diag VERKAUFSDAUER), 6 Locale-Texte,
-  CHANGELOG. Tests scratchpad s545.lua (s545/s546) – noch nicht gelaufen. Bericht-Entwurf fehlt noch.
+- 0.65.588 in /tmp/claude-0/ahs588 = 587 + WANN-VERKAUFEN1: Param.lua P:Prognose/BandKey/PrognoseSicher/SellTiming/SellTimingText, Messung WannNote
+  (beim Einstellen, UI_Sell Post) / WannEval (nach SCAN_FINISHED) / WannReport (Fc:Report), db.wannLog (DB_SHAPE); Hinweis Rang 4 im Verkaufen und
+  Tooltip Meine Auktionen; 2 Locale-Texte; CHANGELOG. Test scratchpad s547.lua – noch nicht gelaufen. Bericht-Entwurf fehlt.
 
 ## Nächste Schritte (Reihenfolge VORRANG JETZT 01:40)
-1. 0.65.587 testen/veröffentlichen (Plan angenommen 02:35). 2. WANN-VERKAUFEN1 (Preisband/Dichte-Grenzen in Abnahme 02:35).
-3. WANN-VERKAUFEN1 nach Modell 3 (07.12.) + Antwort Preisband/Dichte. 4. STARTPREISE1 (Plan im Repo; Datei fehlt noch). 5. AHS-KLEIN-576, ALLES-TRACKEN (3)+(4), FARM-SITZUNG.
+1. 0.65.588 testen/veröffentlichen (WANN-VERKAUFEN1, Anzeige erst mit prognose aus Modell 3 am 07.12.).
+2. STARTPREISE1 (Plan im Repo; Datei fehlt noch). 3. AHS-KLEIN-576, ALLES-TRACKEN (3)+(4), FARM-SITZUNG.
 
 ## Offen beim Nutzer
 - Nichts.

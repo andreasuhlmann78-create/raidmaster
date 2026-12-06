@@ -1,0 +1,34 @@
+AHSentinel 0.65.587 – AHS-VERKAUFSDAUER1 (a)–(d) – umgesetzt, zur Prüfung
+Zeit 03:56 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.586 aufgebaut. SN-Dateien unverändert (cmp). Plan angenommen Supervisor 06.12. 02:35.
+Projekt-Sitzung AHSentinel
+
+1. RECHNUNG (AHAnalyzerPro.lua, neu A:SellDuration / A:SellDurationText; nur Anzeige)
+  - Grundlage A:SellOutlook (unverändert): v.wait Tage = (Stück vor dir billiger oder gleich, eigene abgezogen, Lockangebote nicht + eigene Menge) /
+    Absatz je Tag (gemessen vor geschätzt, eigene Verkäufe als Untergrenze, Lern-Faktor je Gruppe).
+  - Stunden auf Stufen gerundet (1, 2, 3, 4, 6, 8, 12, 18, 24, 36, 48 Std., darüber ganze Tage) – keine Minuten.
+  - v.unsure, v.provisional, Warteschlange oder Absatz fehlt -> nil = "Dauer unklar" (grau), keine Zahl.
+  - Satz für den Tooltip: "n Stück vor dir (billiger oder gleich) + deine m, Absatz ca. k Stück am Tag (gemessen/eigene Verkäufe/geschätzt)."
+2. VERKAUFEN (UI_Sell.lua): in der Zeile der Verkaufschance, z. B. "62 %  ·  ca. 6 Std.".
+  ABWEICHUNG VOM PLAN (eigene Zeile "Verkauft in"): eine eigene Zeile schob die Hinweise und den Knopf "Einstellen" um 15 px tiefer – im breiten
+  AH-Fenster lag der Knopf dann ausserhalb (s10_layout_fill "AH breit/sell: Button innerhalb (682..842 x 486..514)"). Darum in derselben Zeile;
+  passt der Text nicht in 200 px, fällt zuerst "(lernt noch)" weg (Zahl bleibt grau, Hinweis im Tooltip). Tooltip der Zeile: Verkaufschance (lernt
+  noch?) + "Verkauft in" + Satz aus 1. Layout unverändert (WARN_TOP wie 586).
+3. MEINE AUKTIONEN (UI_Auctions.lua): Tooltip jeder nicht verkauften Auktion: "Verkauft in: ca. X Std." + Satz; läuft die Auktion vor der erwarteten
+  Dauer ab (timeLeft < Dauer) -> grau "… – läuft vorher ab" (keine Empfehlung zum Abbrechen, Psychologie 3.5); unsicher -> "Dauer unklar".
+  Grundlage dort: SellOutlook zum Stückpreis der Auktion (Warteschlange aus der letzten Preisprüfung = Grundlage der Spalte "Vor dir").
+4. MESSUNG (d) (Forecast.lua Fc:Report): neue Zeile "Dauer je Gruppe": je Warengruppe ab 10 Fällen Median tatsächlich/vorhergesagt (aus dem
+  bestehenden Journal W -> sh), Anteil innerhalb Faktor 2 (0,5–2), später als vorhergesagt; ab 20 Fällen und Median ausserhalb 0,67–1,5 Kennzeichen
+  "BIAS" + Diag VERKAUFSDAUER. Feld prognose_dauer_gruppe im Testbericht. Korrektur weiter über Learn:Corr je Gruppe; Änderung erst nach Freigabe.
+5. TEXTE: 7 neue Schlüssel (davon "Verkaufschance: lernt noch …" für den Tooltip) (10 Locale-Dateien), vorhandene "ca. %d Std.", "ca. %d Tage", "gemessen", "geschätzt" mitbenutzt.
+6. TESTS (UI_REAL)
+  s545_verkaufsdauer (20): Rechnung 30+6 / 144 je Tag = 6 Std.; Satz mit Stück/Absatz/Quelle; Stufen 5->6, 13->18, 30->36, 60 Std.->3 Tage; unsicher/
+    vorläufig/ohne Absatz -> unklar; Verkaufen-Zeile zeigt "ca. 6 Std.", passt in 200 px, Hinweise an alter Stelle; unsicher -> "Dauer unklar".
+    12 Sprachen PASS; Gegenprobe 586 FAIL.
+  s546_ma_verkaufsdauer (5): Tooltip "Verkauft in: ca. 6 Std."; Restzeit 2 Std. -> "läuft vorher ab"; unsicher -> "Dauer unklar".
+    12 Sprachen PASS; Gegenprobe 586 FAIL.
+  s10_layout_fill, s97_uiv3_layout 12 Sprachen PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 809 bestanden, 0 fehlgeschlagen (Gesamt 2305 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: 2d81927e190813f2f3c5a9b546f03d74
+OFFEN/NÄCHSTE: WANN-VERKAUFEN1 (Param prognose, Modell 3 am 07.12.; Schlüssel "<Preisband>|<Dichte>" laut Abnahme 02:35 – baue Lesen + Hinweis +
+  Messung vorab mit Test-Param); STARTPREISE1 (Datei fehlt); AHS-KLEIN-576; ALLES-TRACKEN (3)+(4); FARM-SITZUNG.
