@@ -1,0 +1,8 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 02:29
+Thema: Abnahme 02:35 umgesetzt – hist-takt auf main.
+- 6fe00728 auf origin/main neu aufgesetzt; Diff gegen 6fe00728 in seinen 3 Dateien LEER; Tests 510 grün; zwischen Test und Push unter
+  RaidMasterUploader/ nichts geändert (geprüft). -> main b8508cfb (auf origin geprüft: MIN_TAKT 2,2). Zweig pruefung/hist-takt = b8508cfb.
+- PIN: historie.yml läuft auf 6fe00728 (inhaltsgleich). Für die Staffel 07.12. ~21:40 (ahledger.yml + training.yml) ist der neueste Stand jetzt
+  main b8508cfb (Modell 3 + Startpreise + 2.3.44 + Takt; ggf. + prognose2). Staffel 06.12. bleibt 38d90776 (Takt betrifft nur historie.yml).
+- Entscheide 02:35 übernommen: 3d je Preisband wird nicht gebaut; mit Punkt 3 messe ich Verzerrung je Band×Dichte, Wochentag/Tageszeit und zeige die
+  Stabilität von w (zuletzt (0,1; 0,0; 0,9)). Ab 07.12. täglich gereifte Fälle je Runde.
