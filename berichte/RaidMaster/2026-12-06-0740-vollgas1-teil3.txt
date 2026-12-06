@@ -1,0 +1,8 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 07:40
+Thema: HIST-VOLLGAS1 (3) Allianz-Tabellen JETZT – Commit für ahledger.yml: pruefung/allianz-tabellen = 5b03ee66 = a3ec5732 + markt-allianz1 (cd5662a9 neu aufgesetzt).
+- git diff a3ec5732 5b03ee66: NUR tests/test_daten.py, tests/test_maerkte.py, tests/test_markt_allianz.py, zentral/maerkte.py, zentral/verlauf_maerkte.py,
+  zentral/zentral.py (6 Dateien, +394/−4). KEINE Gehirn-Änderung (gehirn.py, training.py unverändert; kein hist_train.py).
+- Geänderte Zeilen (git diff -U0, nur +/−) von cd5662a9 und 5b03ee66 identisch (md5 bb6387e2…). Ganzdatei-Unterschied zu cd5662a9 nur 1 Kommentarzeile in
+  maerkte.py ("Regeln (Abruf-Regeln + Plan)" auf main durch AHL-STILL1 statt "AHledger-Bedingungen" auf a3ec5732) – Herkunft a3ec5732, kein Code.
+- Tests 479 grün auf 5b03ee66.
+- Nächstes: (1) Tempo 95 % + (2) Kette ohne Pause – in Arbeit.
