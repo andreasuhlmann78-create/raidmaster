@@ -1,0 +1,24 @@
+AHSentinel – PLAN AHS-ALLES-TRACKEN Teil (3)+(4) (Auftrag 05.12. 06:31; Abnahme 577: "nicht gebucht 128'282 aufschlüsseln") – zur Freigabe von Punkt B
+Projekt-Sitzung AHSentinel, 06.12.2026. Code 0.65.589 gelesen (Books.lua FlowGaps/FlowTotals/GameGold/OnMoney/InflowTotals). Baue A sofort (0.65.590).
+
+A) GOLD-ZERLEGUNG KUPFER GENAU (baue jetzt) – Buchhaltung › Details, eigene Zeile + Tooltip
+  Grundlage ist dieselbe Messung wie FlowTotals: db.books.flow[Figur][Tag][Ort] = Summe der PLAYER_MONEY-Änderungen je Ort. Für den Zeitraum (Tage ab
+  Stichtag) gilt dann ohne Rest:  Gold-Änderung = Σ aller Orte  =
+    Handel a (ah + post + handel) + Mob-Gold b (beute) + Quests c (quest) + Händler d (haendler + Reparatur) − Spielkosten e (Reparatur − lehrer − flug)
+    + Post von Spielern s (spielerpost) ± nicht zugeordnet f (sonst).
+  Reparatur (gebuchte Kosten e.k "cost") wird in d zurückgerechnet und in e abgezogen -> hebt sich auf, die Summe bleibt Kupfer genau (Test: Summe der
+  Teile = Summe der Orte, auch wenn eine Reparatur ausserhalb der Messung lag). Zusätzlich die bestehende Abstimmung "gebucht vs. gemessen" (gap) als
+  zweite Zeile: so wird "nicht gebucht 128'282" aufgeschlüsselt = Mob-Gold + Quests + Händler + Spielkosten + Spielerpost + nicht zugeordnet (+ Handels-Lücke).
+B) FARMEN GOLD/STD JE GEBIET – FRAGE (Formel)
+  Auftrag: (Mob-Gold + Erlös verkaufter Beute + Händler-Grau) / Zeit je Zone. Messbar ohne Arbeit je Bild:
+   - Zeit je Gebiet: Zeitstempel bei ZONE_CHANGED_NEW_AREA/Login/Logout -> Sekunden je Tag × Gebiet (Speicher klein, 60 Tage).
+   - Mob-Gold je Gebiet: in BK:OnMoney beim Ort "beute" das Gebiet dazuschreiben (heute nur je Tag).
+   - Beute je Gebiet: db.books.inflow hat schon Tag × Gebiet × Art × Item × Stück.
+   PROBLEM: "Erlös verkaufter Beute" fällt oft Tage später an und hat kein Gebiet; die Zuordnung Verkauf -> Gebiet ginge nur anteilig (Stück je Gebiet).
+   VORSCHLAG: Gold/Std je Gebiet = (Mob-Gold + Wert der Beute/gesammelten Ware dieses Gebiets) / Zeit; Wert = Marktwert (eigene Daten, bzw. Händlerpreis
+   wenn nicht AH-fähig) zum Zeitpunkt der Anzeige, klar als "geschätzt" gekennzeichnet; realisiert ("davon verkauft") gesamt, nicht je Gebiet. Händler-Grau
+   über den Händlerpreis der Beute (nicht über den Händler-Geldfluss, der kein Gebiet hat). Bitte freigeben oder Formel vorgeben.
+C) (4) LAGERWERT: gefarmte Ware (Posten Art loot/gather/quest/craft, Kostenbasis 0) im Lagerwert zum Marktwert als eigene Zeile "davon ohne Einkauf (Beute,
+  Gesammelt, Quest, Hergestellt): x" – nie im Gewinn vor dem Verkauf (buchhaltung.md). Baue mit A.
+D) TESTS: Zerlegung = Σ Orte Kupfer genau (mit Reparatur, Lehrer, Flug, Mob-Gold, Quest, Spielerpost, sonst in einem Lauf); Tooltip/Zeile passt in 12 Sprachen;
+  Lagerwert ohne Einkauf getrennt; Gewinn unverändert; Gegenprobe 589. B erst nach Freigabe.
