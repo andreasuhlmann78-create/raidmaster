@@ -72,7 +72,7 @@ ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
 
 ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2d81927e = Bericht; SN gleich; addon_check OK. Tests s545 (20)/s546 (5) PASS,
   Layout s10_* (11 Szenarien) und s97 PASS; Gegenprobe 586: s545/s546 FAIL. Abweichung (gleiche Zeile statt eigene, wegen Knopf ausserhalb) begründet – angenommen.
->>> SICHTPRÜFUNG 0.65.593 IM SPIEL (Bilder des Nutzers 06.12. 08:47–08:49, Forever, Buchhaltung + Übersicht) – Supervisor 06.12. 09:02 <<<
+>>> SICHTPRÜFUNG 0.65.593 IM SPIEL (Bilder des Nutzers 06.12. 08:47–08:49, Forever, Buchhaltung + Übersicht) – Supervisor 06.12. 08:58 <<<
   ZAHLEN SELBST NACHGERECHNET – alle stimmen: Rendite-Tabelle (Summen eingesetzt 154g16s44c / erlöst 192g18s41c / Gewinn 38g1s97c aus den 5 Zeilen, Gold/Std
   45s19c = 38,0197 g ÷ 84,13 Std.; Kopfzeile Verkauft − Eingesetzt − Gebühren + Entzauber-Ausbeute = 38g1s97c); Statistik Quoten (z. B. 3936/4320 = 91 %,
   9080/11154 = 81 %); Vermögen (51g14s98c + 10g74s75c + 3g13s62c = 65g3s35c; Waren 23g9s86c + Gold = 88g13s21c; Zeilen Menge × Marktwert); Entzaubern
@@ -87,7 +87,7 @@ ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2
   FRAGE SICHT-593c WORTLAUT Statistik "Abweichung: Werte im Schnitt 69 % zu tief (264 Verkäufe) · #0 97 % zu tief (20) · #12 100 % zu tief (8)": Was wird mit was
     verglichen? "100 % zu tief" hiesse Schätzung 0 – Rechnung prüfen (Beleg im Bericht) und Satz so schreiben, dass der Spieler ihn versteht (z. B. "eigener
     Startpreis lag im Schnitt 69 % unter dem erzielten Preis"), Tooltip mit einem Satz. Verdacht: Vorzeichen oder Bezug vertauscht.
-  NACHTRAG 09:08 (weitere 30 Bilder 08:49–08:53: Kaufen/Sniper/Wächter/Schnäppchen, Markt alle Reiter, Meine Auktionen, Übersicht, Credits):
+  NACHTRAG 08:59 (weitere 30 Bilder 08:49–08:53: Kaufen/Sniper/Wächter/Schnäppchen, Markt alle Reiter, Meine Auktionen, Übersicht, Credits):
   NACHGERECHNET – stimmt: Schnäppchen Düsterschneide 6×17+23×16+2×15+10×14+3×9 = 6s67c; Meine Auktionen Netto/Gebühr je Zeile (5 %, abgerundet) und
     "unterwegs 8g96s8c + Briefkasten 185g63s99c = 194g60s7c"; Heute-tun Adeptenrobe 4×11s35c = 45s40c aus 4×46s55c = 1g86s20c; Entzauber-Rechnungen
     (Goldene Schuppenarmschienen, Düsterschneide) Anteile × Preis, Gebühr 5 %, Gewinn – alle genau. "Gehirn (x % eigene Preise)" und das Fenster "Rechnung je
