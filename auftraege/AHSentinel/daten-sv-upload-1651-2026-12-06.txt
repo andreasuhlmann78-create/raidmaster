@@ -1,0 +1,355 @@
+DATEN AUS UPLOAD 06.12. 16:51 (Desktop, forever, 0.65.600) – vom Supervisor ausgelesen 18:20 für AHS-Berichte 1806/1808. Figurnamen ersetzt (Figur-A = Spieler-Figur dieses Tests, B/C = weitere Figuren). Zeiten Unix-UTC; Tag 06.12. beginnt bei 1796511600.
+
+DB.books.inflow[1796511600]={
+  m1413={
+    quest={
+      5800=1
+    }
+  }
+  m1424={
+    quest={
+      3729=3
+      3737=1
+    }
+  }
+  m1441={
+    gather={
+      2771=5
+      2836=4
+    }
+    loot={
+      11385=1
+      11416=2
+      12037=2
+      15148=1
+      1702=1
+      17056=1
+      19937=1
+      19938=1
+      3399=1
+      3402=1
+      3712=3
+      4093=1
+      4306=3
+      4538=1
+      4555=5
+      4556=7
+      5114=4
+      5116=2
+      6300=3
+      6302=1
+      6308=1
+      6362=1
+      729=3
+    }
+    quest={
+      5802=1
+    }
+  }
+}
+DB.books.farmSess={
+  1={
+    bag0={
+      14542=1
+      2459=5
+      2516=196
+      279981=1
+      3665=9
+      4593=11
+      6451=29
+      6657=3
+      6841=1
+      7127=10
+      929=1
+    }
+    bag1={
+
+    }
+    how="auto"
+    id=1
+    items={
+      11385=1
+      11416=2
+      12037=2
+      15148=1
+      1702=1
+      17056=1
+      19937=1
+      19938=1
+      2771=5
+      2836=4
+      3399=1
+      3402=1
+      3712=1
+      4093=1
+      4306=3
+      4538=1
+      4555=1
+      4556=6
+      5114=4
+      5116=2
+      6300=3
+      6302=1
+      729=2
+    }
+    last=1796551381
+    mob=394
+    s=3302
+    t0=1796548079
+    t1=1796551381
+    why="Abmelden"
+    zone="m1441"
+  }
+  2={
+    bag0={
+      14542=1
+      2459=5
+      2516=195
+      277488=1
+      279981=1
+      3665=4
+      4593=8
+      6451=20
+      6657=3
+      6841=1
+      7127=10
+    }
+    bag1={
+      14542=1
+      2459=5
+      2516=195
+      277488=1
+      279981=1
+      3665=4
+      4593=7
+      6451=19
+      6657=3
+      6841=1
+      7127=10
+    }
+    how="auto"
+    id=2
+    items={
+      3712=2
+      4555=4
+      4556=1
+      6308=1
+      6362=1
+      729=1
+    }
+    last=1796553923
+    mob=0
+    s=222
+    t0=1796553701
+    t1=1796553923
+    why="Ladebildschirm"
+    zone="m1441"
+  }
+  3={
+    bag0={
+      14542=1
+      2459=5
+      2516=195
+      277488=1
+      279981=1
+      3665=4
+      4593=7
+      6451=18
+      6657=3
+      6841=1
+      7127=10
+    }
+    bag1={
+      14542=1
+      2459=5
+      2516=195
+      277488=1
+      279981=1
+      3665=4
+      3771=1
+      3827=1
+      4593=7
+      4607=1
+      6451=18
+      6657=3
+      6841=1
+      7127=10
+    }
+    how="auto"
+    id=3
+    items={
+
+    }
+    last=1796558417
+    mob=0
+    s=1742
+    t0=1796556173
+    t1=1796558417
+    why="Ladebildschirm"
+    zone="m1424"
+  }
+  4={
+    bag0={
+      14542=1
+      2459=5
+      2516=195
+      277488=1
+      279981=1
+      3665=4
+      3771=1
+      3827=1
+      4593=7
+      4607=1
+      6451=18
+      6657=3
+      6841=1
+      7127=10
+    }
+    bag1={
+      1205=1
+      14542=1
+      2459=5
+      2516=195
+      277488=1
+      279981=1
+      3385=1
+      3665=4
+      3771=1
+      3827=1
+      4593=7
+      4606=2
+      4607=1
+      6451=18
+      6657=3
+      6841=1
+      7127=10
+    }
+    how="auto"
+    id=4
+    items={
+
+    }
+    last=1796560363
+    mob=0
+    s=1901
+    t0=1796558462
+    t1=1796560363
+    why="Ladebildschirm"
+    zone="m1416"
+  }
+}
+DB.books.inboxSnap={
+  Figur-C={
+    items={
+
+    }
+    t=1796544129
+  }
+  Figur-B={
+    items={
+
+    }
+    t=1796565218
+  }
+  Figur-A={
+    items={
+
+    }
+    t=1796504485
+  }
+}
+DB.books.log sale: { a=455227477 bt="mix" ch="Figur-A" cost=2964 dk=2097 dn=3 dq=3 dv=2775 free=0 gross=3692 id=11134 k="sale" old=0 q=4 rev=3508 sk="455227477:4:3692#1" st="c" t=1796486077 ti=1796489955 }
+DB.books.log sale: { a=455227477 bt="mix" ch="Figur-A" cost=9468 dk=8462 dn=12 dq=12 dv=11094 free=0 gross=11999 id=11134 k="sale" old=0 q=13 rev=11399 sk="455227477:13:11999#1" st="c" t=1796486725 ti=1796489955 }
+DB.books.log sale: { a=455228807 bt="de" ch="Figur-A" cost=1202 dk=1202 dn=1 dq=1 dv=1550 free=0 gross=1447 id=11138 k="sale" old=0 q=1 rev=1375 sk="455228807:1:1447#1" st="c" t=1796486725 ti=1796489955 }
+DB.books.log sale: { a=455228807 bt="de" ch="Figur-A" cost=2403 dk=2403 dn=2 dq=2 dv=3100 free=0 gross=2894 id=11138 k="sale" old=0 q=2 rev=2749 sk="455228807:2:2894#1" st="c" t=1796486725 ti=1796489955 }
+DB.books.log sale: { a=455224169 bt="de" ch="Figur-A" cost=7013 dk=7013 dn=18 dq=18 dv=9141 free=0 gross=9180 id=11083 k="sale" old=0 q=18 rev=10055 sk="455224169:18:9180#1" st="c" t=1796486725 ti=1796492002 }
+DB.books.log sale: { a=455224169 bt="de" ch="Figur-A" cost=13247 dk=13247 dn=34 dq=34 dv=17266 free=0 gross=17340 id=11083 k="sale" old=0 q=34 rev=16376 sk="455224169:34:17340#1" st="c" t=1796486725 ti=1796492002 }
+DB.books.log sale: { a=455224169 bt="de" ch="Figur-A" cost=15195 dk=15195 dn=39 dq=39 dv=19805 free=0 gross=19890 id=11083 k="sale" old=0 q=39 rev=18784 sk="455224169:39:19890#1" st="c" t=1796486725 ti=1796492002 }
+DB.books.log sale: { a=455435335 bt="de" ch="Figur-A" cost=2338 dk=2338 dn=6 dq=6 dv=3047 free=0 gross=3042 id=11083 k="sale" old=0 q=6 rev=2907 sk="455435335:6:3042#1" st="c" t=1796486749 ti=1796489955 }
+DB.books.log sale: { a=455435335 bt="de" ch="Figur-A" cost=50261 dk=50261 dn=129 dq=129 dv=65510 free=0 gross=65403 id=11083 k="sale" old=0 q=129 rev=62501 sk="455435335:129:65403#1" st="c" t=1796486755 ti=1796492002 }
+DB.books.log sale: { a=455224169 bt="de" ch="Figur-A" cost=18702 dk=18702 dn=48 dq=48 dv=24376 free=0 gross=24480 id=11083 k="sale" old=0 q=48 rev=23119 sk="455224169:48:24480#1" st="c" t=1796486755 ti=1796492002 }
+DB.books.log sale: { a=455224169 bt="de" ch="Figur-A" cost=37013 dk=37013 dn=95 dq=95 dv=48244 free=0 gross=48450 id=11083 k="sale" old=0 q=95 rev=46028 sk="455224169:95:48450#1" st="p" t=1796486755 }
+DB.books.log sale: { a=455561155 bt="mix" ch="Figur-A" cost=731 dk=719 dn=1 dq=1 dv=924 free=0 gross=920 id=11134 k="sale" old=0 q=1 rev=874 sk="455561155:1:920#1" st="c" t=1796487167 ti=1796492002 }
+DB.books.log sale: { a=455562264 bt="de" ch="Figur-A" cost=2456 dk=2456 dn=1 dq=1 dv=3232 free=0 gross=3231 id=11082 k="sale" old=0 q=1 rev=3070 sk="455562264:1:3231#1" st="c" t=1796487167 ti=1796492002 }
+DB.books.log sale: { a=455562264 bt="de" ch="Figur-A" cost=2456 dk=2456 dn=1 dq=1 dv=3232 free=0 gross=3231 id=11082 k="sale" old=0 q=1 rev=3070 sk="455562264:1:3231#2" st="c" t=1796487167 ti=1796492002 }
+DB.books.log sale: { a=455562264 bt="de" ch="Figur-A" cost=4911 dk=4911 dn=2 dq=2 dv=6464 free=0 gross=6462 id=11082 k="sale" old=0 q=2 rev=6138 sk="455562264:2:6462#1" st="c" t=1796487167 ti=1796492002 }
+DB.books.log sale: { a=455852475 bt="mix" ch="Figur-A" cost=13150 dk=12226 dn=17 dq=17 dv=15704 free=0 gross=16506 id=11134 k="sale" old=0 q=18 rev=15681 sk="455852475:18:16506#1" st="c" t=1796488088 ti=1796492002 }
+DB.books.log sale: { a=455852475 bt="mix" ch="Figur-A" cost=6575 dk=5753 dn=8 dq=8 dv=7390 free=0 gross=8253 id=11134 k="sale" old=0 q=9 rev=7841 sk="455852475:9:8253#1" st="c" t=1796488134 ti=1796492002 }
+DB.books.log sale: { a=455854590 bt="de" ch="Figur-A" cost=2408 dk=2408 dn=6 dq=6 dv=3048 free=0 gross=3528 id=11083 k="sale" old=0 q=6 rev=3351 sk="455854590:6:3528#1" st="c" t=1796489201 ti=1796492002 }
+DB.books.log sale: { a=455854590 bt="de" ch="Figur-A" cost=4415 dk=4415 dn=11 dq=11 dv=5588 free=0 gross=6468 id=11083 k="sale" old=0 q=11 rev=6145 sk="455854590:11:6468#1" st="c" t=1796489201 ti=1796492002 }
+DB.books.log sale: { a=455854590 bt="de" ch="Figur-A" cost=7224 dk=7224 dn=18 dq=18 dv=9144 free=0 gross=10584 id=11083 k="sale" old=0 q=18 rev=9952 sk="455854590:18:10584#1" st="c" t=1796489201 ti=1796493005 }
+DB.books.log sale: { a=456213688 bt="de" ch="Figur-A" cost=2007 dk=2007 dn=5 dq=5 dv=2540 free=0 gross=2910 id=11083 k="sale" old=0 q=5 rev=2408 sk="456213688:5:2910#1" st="c" t=1796489253 ti=1796492002 }
+DB.books.log sale: { a=456213688 bt="de" ch="Figur-A" cost=19264 dk=19264 dn=48 dq=48 dv=24384 free=0 gross=27936 id=11083 k="sale" old=0 q=48 rev=24578 sk="456213688:48:27936#1" st="c" t=1796489253 ti=1796504483 }
+DB.books.log sale: { bt="de" ch="Figur-A" cost=1204 dk=1204 dn=3 dq=3 dv=1524 free=0 gross=1530 id=11083 k="sale" old=0 q=3 rev=1454 st="c" t=1796489955 ti=1796489955 }
+DB.books.log sale: { bt="de" ch="Figur-A" cost=3612 dk=3612 dn=9 dq=9 dv=4572 free=0 gross=4563 id=11083 k="sale" old=0 q=9 rev=4336 st="c" t=1796492002 ti=1796492002 }
+DB.books.log sale: { bt="de" ch="Figur-A" cost=5619 dk=5619 dn=14 dq=14 dv=7112 free=0 gross=7140 id=11083 k="sale" old=0 q=14 rev=6783 st="c" t=1796492002 ti=1796492002 }
+DB.books.log sale: { bt="de" ch="Figur-A" cost=14046 dk=14046 dn=35 dq=35 dv=17780 free=0 gross=20370 id=11083 k="sale" old=0 q=35 rev=19352 st="c" t=1796493005 ti=1796493005 }
+DB.books.log sale: { a=457253908 bt="de" ch="Figur-A" cost=401 dk=401 dn=1 dq=1 dv=508 free=0 gross=539 id=11083 k="sale" old=0 q=1 rev=512 sk="457253908:1:539#1" st="c" t=1796493014 ti=1796504483 }
+DB.books.log sale: { a=457253908 bt="de" ch="Figur-A" cost=401 dk=401 dn=1 dq=1 dv=508 free=0 gross=539 id=11083 k="sale" old=0 q=1 rev=512 sk="457253908:1:539#2" st="c" t=1796493014 ti=1796504483 }
+DB.books.log sale: { a=457253908 bt="de" ch="Figur-A" cost=401 dk=401 dn=1 dq=1 dv=508 free=0 gross=539 id=11083 k="sale" old=0 q=1 rev=512 sk="457253908:1:539#3" st="c" t=1796493014 ti=1796504483 }
+DB.books.log sale: { a=457253908 bt="de" ch="Figur-A" cost=6422 dk=6422 dn=16 dq=16 dv=8128 free=22 gross=20482 id=11083 k="sale" old=0 q=38 rev=19458 sk="457253908:38:20482#1" st="p" t=1796493014 }
+DB.books.log sale: { a=457253908 bt="de" ch="Figur-A" cost=0 free=8 gross=4312 id=11083 k="sale" old=0 q=8 rev=4096 sk="457253908:8:4312#1" st="c" t=1796493014 ti=1796504483 }
+DB.books.log sale: { a=457253908 bt="de" ch="Figur-A" cost=0 free=11 gross=5929 id=11083 k="sale" old=0 q=11 rev=5633 sk="457253908:11:5929#1" st="c" t=1796493014 ti=1796504483 }
+DB.books.log sale: { a=457253908 bt="de" ch="Figur-A" cost=0 free=20 gross=10780 id=11083 k="sale" old=0 q=20 rev=10241 sk="457253908:20:10780#1" st="p" t=1796493014 }
+DB.books.log sale: { bt="de" ch="Figur-A" cost=0 free=10 gross=5390 id=11083 k="sale" old=0 q=10 rev=5121 st="c" t=1796504483 ti=1796504483 }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=306 id=1702 k="sale" old=0 q=1 rev=306 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=77 id=3399 k="sale" old=0 q=1 rev=77 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=575 id=3402 k="sale" old=0 q=1 rev=575 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=681 id=4093 k="sale" old=0 q=1 rev=681 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 2=4 } gross=740 id=4555 k="sale" old=0 q=5 rev=740 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=6 2=1 } gross=6037 id=4556 k="sale" old=0 q=7 rev=6037 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=4 } gross=367 id=5114 k="sale" old=0 q=4 rev=367 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=3 } gross=1269 id=6300 k="sale" old=0 q=3 rev=1269 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=600 id=6302 k="sale" old=0 q=1 rev=600 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=138 id=11385 k="sale" old=0 q=1 rev=138 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=2 } gross=626 id=11416 k="sale" old=0 q=2 rev=626 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=745 id=19937 k="sale" old=0 q=1 rev=745 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=554 id=19938 k="sale" old=0 q=1 rev=554 st="c" t=1796553992 ti=1796553992 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=293 id=1513 k="sale" old=0 q=1 rev=293 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=733 id=1686 k="sale" old=0 q=1 rev=733 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=243 id=1687 k="sale" old=0 q=1 rev=243 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=546 id=1784 k="sale" old=0 q=1 rev=546 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=648 id=1810 k="sale" old=0 q=1 rev=648 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=1548 id=1825 k="sale" old=0 q=1 rev=1548 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=1609 id=1828 k="sale" old=0 q=1 rev=1609 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=1031 id=3801 k="sale" old=0 q=1 rev=1031 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=2 gross=822 id=4553 k="sale" old=0 q=2 rev=822 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=3 gross=1080 id=4784 k="sale" old=0 q=3 rev=1080 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=3 gross=1086 id=6438 k="sale" old=0 q=3 rev=1086 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=740 id=276158 k="sale" old=0 q=1 rev=740 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=5 gross=2250 id=276160 k="sale" old=0 q=5 rev=2250 st="c" t=1796561636 ti=1796561636 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=1515 id=1828 k="sale" old=0 q=1 rev=1515 st="c" t=1796564084 ti=1796564084 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=424 id=276160 k="sale" old=0 q=1 rev=424 st="c" t=1796564084 ti=1796564084 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=4123 id=279842 k="sale" old=0 q=1 rev=4123 st="x" t=1796564088 ti=1796564088 via="vendor" xwhy="rückkauf" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=2372 id=273044 k="sale" old=0 q=1 rev=2372 st="c" t=1796564097 ti=1796564097 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=1832 id=279846 k="sale" old=0 q=1 rev=1832 st="c" t=1796564100 ti=1796564100 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=1412 id=273039 k="sale" old=0 q=1 rev=1412 st="c" t=1796564104 ti=1796564104 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=1 } gross=7 id=17056 k="sale" old=0 q=1 rev=7 st="c" t=1796564118 ti=1796564118 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=1162 id=273036 k="sale" old=0 q=1 rev=1162 st="c" t=1796564124 ti=1796564124 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=1362 id=9839 k="sale" old=0 q=1 rev=1362 st="c" t=1796564129 ti=1796564129 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 2=1 } gross=4 id=6362 k="sale" old=0 q=1 rev=4 st="c" t=1796564133 ti=1796564133 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=2173 id=7408 k="sale" old=0 q=1 rev=2173 st="c" t=1796564140 ti=1796564140 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=2859 id=251963 k="sale" old=0 q=1 rev=2859 st="c" t=1796564147 ti=1796564147 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=5595 id=279847 k="sale" old=0 q=1 rev=5595 st="c" t=1796564151 ti=1796564151 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=50 id=4607 k="sale" old=0 q=1 rev=50 st="c" t=1796564156 ti=1796564156 via="vendor" }
+DB.books.log sale: { bt="loot" ch="Figur-B" cost=0 free=0 fs={ 1=2 2=1 } gross=51 id=729 k="sale" old=0 q=3 rev=51 st="c" t=1796564159 ti=1796564159 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=2 gross=50 id=4606 k="sale" old=0 q=2 rev=50 st="c" t=1796564169 ti=1796564169 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=50 id=3771 k="sale" old=0 q=1 rev=50 st="c" t=1796564170 ti=1796564170 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=2858 id=6400 k="sale" old=0 q=1 rev=2858 st="c" t=1796564195 ti=1796564195 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=25 id=1205 k="sale" old=0 q=1 rev=25 st="c" t=1796565193 ti=1796565193 via="vendor" }
+DB.books.log sale: { ch="Figur-B" cost=0 free=1 gross=7207 id=274084 k="sale" old=0 q=1 rev=7207 st="c" t=1796565193 ti=1796565193 via="vendor" }
+DB.books.log -> 80 sale ab 05.12.
+DB.ledger.entries ledger: { amount=1764 cut=88 dev=-0.9984693877551 grp=7 inv={ bid=1764 count=9 cut=88 deposit=66 field11=9 money=1742 price=9 qtyField=true } itemID=4306 kind="sale" name="Seidenstoff" pred=0.3 qty=9 refund=66 src="mail" t=1796484658 }
+DB.ledger.entries ledger: { amount=1 cut=0 dev=-0.9 grp=0 inv={ bid=1 count=1 cut=0 deposit=1 field11=1 money=2 price=1 qtyField=true } itemID=118 kind="sale" name="Schwacher Heiltrank" player="" pred=0.1 qty=1 refund=1 src="mail" t=1796484658 }
+DB.ledger.entries ledger: { amount=46410 cut=2320 dev=-0.97941176470588 grp=7 inv={ bid=46410 count=91 cut=2320 deposit=2 field11=91 money=44092 price=91 qtyField=true } itemID=11083 kind="sale" name="Seelenstaub" pred=10.5 qty=91 refund=2 src="mail" t=1796489955 }
+DB.ledger.entries ledger: { amount=15691 cut=784 dev=-0.99014084507042 grp=7 inv={ bid=15691 count=17 cut=784 deposit=0 field11=17 money=14907 price=17 qtyField=true } itemID=11134 kind="sale" name="Geringe Mystikeressenz" pred=9.1 qty=17 refund=0 src="mail" t=1796489955 }
+DB.ledger.entries ledger: { amount=4341 cut=217 dev=-0.996199032481 grp=7 inv={ bid=4341 count=3 cut=217 deposit=0 field11=3 money=4124 price=3 qtyField=true } itemID=11138 kind="sale" name="Kleiner leuchtender Splitter" pred=5.5 qty=3 refund=0 src="mail" t=1796489955 }
+DB.ledger.entries ledger: { amount=920 cut=46 dev=-0.99010869565217 grp=7 inv={ bid=920 count=1 cut=46 deposit=0 field11=1 money=874 price=1 qtyField=true } itemID=11134 kind="sale" name="Geringe Mystikeressenz" pred=9.1 qty=1 refund=0 src="mail" t=1796492002 }
+DB.ledger.entries ledger: { amount=24759 cut=1237 dev=-0.99007633587786 grp=7 inv={ bid=24759 count=27 cut=1237 deposit=0 field11=27 money=23522 price=27 qtyField=true } itemID=11134 kind="sale" name="Geringe Mystikeressenz" pred=9.1 qty=27 refund=0 src="mail" t=1796492002 }
+DB.ledger.entries ledger: { amount=12924 cut=646 dev=-0.99956669761684 grp=7 inv={ bid=12924 count=4 cut=646 deposit=0 field11=4 money=12278 price=4 qtyField=true } itemID=11082 kind="sale" name="Große Astralessenz" pred=1.4 qty=4 refund=0 src="mail" t=1796492002 }
+DB.ledger.entries ledger: { amount=20580 cut=1029 dev=-0.98928571428571 grp=7 inv={ bid=20580 count=35 cut=1029 deposit=0 field11=35 money=19551 price=35 qtyField=true } itemID=11083 kind="sale" name="Seelenstaub" pred=6.3 qty=35 refund=0 src="mail" t=1796492002 }
+DB.ledger.entries ledger: { amount=68445 cut=3422 dev=-0.98757396449704 grp=7 inv={ bid=68445 count=135 cut=3422 deposit=5 field11=135 money=65028 price=135 qtyField=true } itemID=11083 kind="sale" name="Seelenstaub" pred=6.3 qty=135 refund=5 src="mail" t=1796492002 }
+DB.ledger.entries ledger: { amount=72930 cut=3646 dev=-0.98764705882353 grp=7 inv={ bid=72930 count=143 cut=3646 deposit=6 field11=143 money=69290 price=143 qtyField=true } itemID=11083 kind="sale" name="Seelenstaub" pred=6.3 qty=143 refund=6 src="mail" t=1796492002 }
+DB.ledger.entries ledger: { amount=30846 cut=1542 dev=-0.98676975945017 grp=7 inv={ bid=30846 count=53 cut=1542 deposit=2 field11=53 money=29306 price=53 qtyField=true } itemID=11083 kind="sale" name="Seelenstaub" pred=7.7 qty=53 refund=2 src="mail" t=1796493005 }
+DB.ledger.entries ledger: { amount=43120 cut=2156 dev=-0.98571428571429 grp=7 inv={ bid=43120 count=80 cut=2156 deposit=44 field11=80 money=41008 price=80 qtyField=true } itemID=11083 kind="sale" name="Seelenstaub" pred=7.7 qty=80 refund=44 src="mail" t=1796504483 }
+DB.books.mailSeen mailSeen n=49 juengster=exp|3731|8|2997588 t=1796543963

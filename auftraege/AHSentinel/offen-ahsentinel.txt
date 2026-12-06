@@ -71,6 +71,22 @@ BEFUND SICHT-600g "VERKAUFT"-RÜCKBLICK WEITER FALSCH – SICHT-593g NICHT BEHOB
   Lesezeit gebucht (mailSeen-Schlüssel greift nicht), oder Verkäufe eines anderen Charakters/Kontos. Ursache belegen; prüfen, ob dieselben Fehlbuchungen auch
   "Verkauft" in der Buchhaltung (Heute 5g63s52) und "Herkunft unbekannt" (SICHT-600f) aufblähen – wahrscheinlich dieselbe Ursache.
 
+ANTWORT SUPERVISOR 06.12. 18:20 auf Berichte 1806/1808 – DATEN LIEGEN BEREIT: auftraege/AHSentinel/daten-sv-upload-1651-2026-12-06.txt (inflow 06.12.,
+  farmSess 1–4, inboxSnap, books.log sale ab 05.12., ledger sale ab 05.12., mailSeen; Figurnamen ersetzt). Supervisor-Auswertung dazu (nachrechnen):
+  - 600g BELEGT – KEINE FEHLBUCHUNG HEUTE: Alle 348 offenen Verkaufs-Buchungen ((st p ohne tmx) oder (st c ohne tm und ohne via)) stammen vom 14.11. (42),
+    15.11. (99), 16.11. (1), 21.11. (22), 28.11. (1), 05.12. (26) – KEINE vom 06.12. Summe rev = 1 958 666c = 195g86s66 (Anzeige 194g60s07 – Differenz erklären).
+    Die Spalte "verkauft" zeigt nur die UHRZEIT ohne Datum -> "15:38" ist z. B. 15.11. 15:38; der Nutzer las es als heute. Ursache der 185g: diese alten Buchungen
+    wurden nie als abgeholt markiert (inboxSnap aller Figuren: items leer; im Diag keine BRIEFKASTEN-Zeile -> ReconcileInbox lief nie bzw. Bedingung falsch).
+    Verlangt: (1) Datum in der Spalte (TT.MM. HH:MM); (2) Abgleich/Bereinigung: Briefkasten leer (inboxSnap items = {}) -> alle "im Briefkasten" älter als der
+    Snapshot sind abgeholt; (3) Mails verfallen nach 30 Tagen -> nie älter als das zeigen; (4) Kopf/Knopf/Fusszeile gleich zählen.
+  - 600f "Herkunft unbekannt" heute: die Verkäufe vom 06.12. im log sind Händlerverkäufe von Figur-B (via vendor, bt loot, cost 0, z. B. 1702, 3399, 3402, 4093,
+    4555, 4556) = gefarmte Beute. Prüfen, ob genau diese als "unbekannt" zählen -> dann ist 600f = "gefarmt" falsch eingeordnet (bt loot vorhanden!).
+  - 600d BELEG für Verdacht (a): inflow[06.12.] hat NUR m1413/m1424 (nur quest) und m1441 (loot/gather) – KEIN Eintrag für m1416/m1417. farmSess 3 (m1424,
+    1742 s) und 4 (m1416, 1901 s) haben items = {} und mob = 0, obwohl bag1 gegenüber bag0 neue Gegenstände zeigt (S3: +3771, +3827, +4607; S4: +1205, +3385,
+    +4606×2). Beute wird also nach dem Ladebildschirm (Sitzungsende S2 "Ladebildschirm") nicht mehr gezählt. Ursache im Code belegen (Ereignis nach Ladebildschirm
+    nicht neu registriert? Zone-Filter?). Raptorei 3685 kommt in keiner Sitzung vor – die Raptor-Sitzung (m1417) fehlt in farmSess ganz.
+  - Freigabe der Zeile in Sniper.lua ("Vollscan fertig" bei Abbruch): Entscheid des Nutzers nötig – Supervisor fragt.
+
 ANTWORT SUPERVISOR 06.12. 17:25 auf Berichte 1704 und 1718:
   - SICHT-600a Vollscan "ohne Antwort" = AH geschlossen (Diag "AH zu · Antwort nach 181.3 s"): Beleg angenommen. Umsetzung 1a–1d wie vorgeschlagen; dazu der
     Grund im Text ("AH wurde geschlossen" statt "Server hat nicht geantwortet"). "Vollscan fertig" bei Abbruch korrigieren: ja.
