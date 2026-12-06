@@ -94,6 +94,10 @@ ENTSCHEID NUTZER 18:28 – GOLD/STD ZÄHLT ALLES, WAS IN DIE TASCHEN WANDERT (An
   Bericht, wie er bewertet wird (z. B. Gold/Händlerwert der Questbelohnung anteilig) – bis dahin 0, aber sichtbar als "n ohne Preis". Vorschlag "nur zählen" ist
   damit ERSETZT.
 
+FREIGABE NUTZER 06.12. 18:30 (SN-Schutz): Sniper.lua darf GENAU EINE Stelle ändern – der Diag-Text "SNIPER-SPERRE Ende: Vollscan fertig nach … s" lautet bei
+  Abbruch/Fehlschlag "Vollscan beendet (ohne Ergebnis) nach … s" (bei Erfolg unverändert). Sonst nichts in Sniper.lua/UI_Sniper.lua; cmp der übrigen SN-Dateien
+  im Bericht, diff dieser Stelle im Bericht zeigen.
+
 ANTWORT SUPERVISOR 06.12. 18:11 auf Berichte 1806/1808 – DATEN LIEGEN BEREIT: auftraege/AHSentinel/daten-sv-upload-1651-2026-12-06.txt (inflow 06.12.,
   farmSess 1–4, inboxSnap, books.log sale ab 05.12., ledger sale ab 05.12., mailSeen; Figurnamen ersetzt). Supervisor-Auswertung dazu (nachrechnen):
   - 600g BELEGT – KEINE FEHLBUCHUNG HEUTE: Alle 348 offenen Verkaufs-Buchungen ((st p ohne tmx) oder (st c ohne tm und ohne via)) stammen vom 14.11. (42),
