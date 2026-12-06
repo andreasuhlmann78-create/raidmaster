@@ -4,7 +4,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1707, Knoten 1185, zusammenhängende Teile 10
+- Wegstücke 1712, Knoten 1185, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1081 Knoten, Bereich 35–67 / 8–84
   - Teil 2: 64 Knoten, Bereich 46–60 / 84–98
@@ -83,16 +83,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Alteracgebirge (1416)
 
-- Wegstücke 261, Knoten 576, zusammenhängende Teile 10
+- Wegstücke 332, Knoten 654, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 419 Knoten, Bereich 9–58 / 50–87
-  - Teil 2: 48 Knoten, Bereich 22–31 / 20–33
-  - Teil 3: 41 Knoten, Bereich 21–36 / 8–27
-  - Teil 4: 38 Knoten, Bereich 16–22 / 88–93
+  - Teil 1: 474 Knoten, Bereich 9–58 / 50–87
+  - Teil 2: 50 Knoten, Bereich 16–22 / 87–93
+  - Teil 3: 48 Knoten, Bereich 22–31 / 20–33
+  - Teil 4: 41 Knoten, Bereich 21–36 / 8–27
   - Teil 5: 11 Knoten, Bereich 30–34 / 28–38
   - Teil 6: 7 Knoten, Bereich 19–21 / 14–18
-  - Teil 7: 5 Knoten, Bereich 23–25 / 88–89
-  - Teil 8: 3 Knoten, Bereich 51–52 / 68–69
+  - Teil 7: 7 Knoten, Bereich 24–25 / 59–62
+  - Teil 8: 5 Knoten, Bereich 23–25 / 88–89
 - **Ausreisser:** Wegstück 1: Sprung 4.9 % von 30.8,35.9 nach 32.0,31.2
 - **Ausreisser:** Wegstück 1: Sprung 4.1 % von 32.0,31.2 nach 34.4,27.9
 - **Ausreisser:** Wegstück 2: Sprung 4.6 % von 21.2,10.8 nach 25.8,10.3
@@ -127,9 +127,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2324, Knoten 1244, zusammenhängende Teile 18
+- Wegstücke 2332, Knoten 1245, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1201 Knoten, Bereich 25–86 / 21–78
+  - Teil 1: 1202 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
   - Teil 3: 7 Knoten, Bereich 58–59 / 81–83
   - Teil 4: 4 Knoten, Bereich 58–60 / 81–82
@@ -160,9 +160,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Silberwald (1421)
 
-- Wegstücke 633, Knoten 912, zusammenhängende Teile 9
+- Wegstücke 653, Knoten 930, zusammenhängende Teile 9
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 741 Knoten, Bereich 34–80 / 5–74
+  - Teil 1: 759 Knoten, Bereich 34–80 / 5–74
   - Teil 2: 119 Knoten, Bereich 55–65 / 57–78
   - Teil 3: 17 Knoten, Bereich 55–58 / 45–50
   - Teil 4: 11 Knoten, Bereich 58–61 / 8–14
@@ -205,17 +205,17 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Vorgebirge von Hillsbrad (1424)
 
-- Wegstücke 1435, Knoten 1633, zusammenhängende Teile 6
+- Wegstücke 1488, Knoten 1666, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1607 Knoten, Bereich 26–90 / 10–79
+  - Teil 1: 1639 Knoten, Bereich 26–90 / 10–79
   - Teil 2: 11 Knoten, Bereich 31–33 / 20–26
   - Teil 3: 7 Knoten, Bereich 41–43 / 41–42
-  - Teil 4: 3 Knoten, Bereich 38–38 / 30–31
+  - Teil 4: 4 Knoten, Bereich 27–28 / 28–30
   - Teil 5: 3 Knoten, Bereich 33–34 / 56–57
   - Teil 6: 2 Knoten, Bereich 56–56 / 47–48
 - **Ausreisser:** Wegstück 1: Sprung 5.2 % von 61.8,39.2 nach 62.0,34.0
 - **Ausreisser:** Wegstück 675: Sprung 4.4 % von 56.7,66.2 nach 59.5,62.8
-- **Widerspruch:** gesperrt (FEST) bei 44.7,27.9, aber 205× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 44.7,27.9, aber 211× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Hinterland (1425)
@@ -294,7 +294,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tausend Nadeln (1441)
 
-- Wegstücke 1516, Knoten 2111, zusammenhängende Teile 7
+- Wegstücke 1519, Knoten 2111, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 2083 Knoten, Bereich 9–89 / 18–98
   - Teil 2: 10 Knoten, Bereich 37–40 / 54–56
@@ -388,7 +388,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2215, Knoten 1044, zusammenhängende Teile 3
+- Wegstücke 2219, Knoten 1044, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1039 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -413,7 +413,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 1150× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 1158× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
@@ -450,9 +450,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3419, Knoten 1209, zusammenhängende Teile 4
+- Wegstücke 3426, Knoten 1246, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1205 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1242 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 2 Knoten, Bereich 61–61 / 47–51
   - Teil 3: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 4: 1 Knoten, Bereich 76–76 / 32–32
@@ -1222,3 +1222,8 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 4312 | 1442 | 45.1,59.8 -> 45.2,59.8 | 0.1 % | klein |
 | 11860 | 1442 | 47.2,61.2 -> 47.2,61.1 | 0.1 % | klein |
 | 2388 | 1424 | 62.8,19.0 -> 62.7,18.9 | 0.1 % | klein |
+| 4551 | 1458 | 63.3,48.6 -> 63.3,48.3 | 0.3 % | klein |
+| 5651 | 1458 | 62.3,48.6 -> 62.6,48.7 | 0.3 % | klein |
+| 269127 | 1421 | kein Ort im Datenpaket -> 68.6,45.2 | - | fehlt im Datenpaket |
+| 6491 | 1421 | kein Ort im Datenpaket -> 44.3,41.4 | - | fehlt im Datenpaket |
+| 6739 | 1421 | 43.2,41.3 -> 43.3,41.3 | 0.1 % | klein |

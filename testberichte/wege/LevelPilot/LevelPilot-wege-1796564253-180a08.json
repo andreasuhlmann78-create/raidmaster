@@ -1,0 +1,115 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 34,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796564253-180a08",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 6491,
+   "map": 1421,
+   "new": [
+    44.3,
+    41.4
+   ],
+   "nopack": true,
+   "t": 1796564068
+  },
+  {
+   "id": 6739,
+   "map": 1421,
+   "new": [
+    43.3,
+    41.3
+   ],
+   "old": [
+    43.2,
+    41.3
+   ],
+   "t": 1796564082
+  }
+ ],
+ "time": 1796564253,
+ "version": "3.13.36",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      44.3,
+      41.4,
+      44,
+      41.1,
+      43.7,
+      41,
+      43.4,
+      41.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 2,
+     "p": [
+      68.6,
+      45.1,
+      68.9,
+      45.3,
+      69.1,
+      45.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      69.1,
+      45.6,
+      68.9,
+      46,
+      68.5,
+      46.1,
+      68.3,
+      45.7,
+      68.2,
+      45.2
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1421,
+   "name": "Silberwald"
+  }
+ ]
+}
