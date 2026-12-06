@@ -1,0 +1,20 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 02:46
+Thema: Verdacht "Sicherungen werden langsamer" (Lauf 16, 02:40) – Ursache aus Code + echten Grössen BELEGT, Dauer je Sicherung noch zu messen. Vorschlag.
+
+URSACHE (Code historie.py): Die offenen Items kommen nach Tagesumsatz, ihre IDs liegen also über fast alle Blöcke (h/<ID//1000>) verstreut. Jede
+  Zwischensicherung (alle 100) lädt JEDEN berührten Block ganz (blob_text) und schreibt ihn ganz neu (blob), dazu index.json und den ganzen Baum.
+  Nach der Sicherung wird der Block-Speicher geleert (bloecke = {}) -> dieselben Blöcke werden in der nächsten Sicherung NOCHMALS gelesen + geschrieben.
+GRÖSSEN (Zweig historie jetzt, lokal gelesen): 67 Dateien, 9,7 MB, Blöcke bis 0,94 MB (gz), index.json 175 KB.
+  Nachgerechnet für die nächsten 600 offenen Items (Reihenfolge wie historie.reihenfolge, aktuelle Tabelle): je Sicherung 23–29 Blöcke = 7,4–8,4 MB gz,
+  über GitHub als base64 (+33 %) -> ~11 MB lesen + ~11 MB schreiben JE Sicherung, ~6 Sicherungen je Lauf -> ~130 MB je Lauf. Wächst mit jedem Lauf
+  (Blöcke werden voller). Die Zeit dafür zählt gegen MAX_DAUER -> weniger Items.
+  Plausibel zu Lauf 16: 373 × (0,59 + 1,5) s ≈ 780 s Abrufe -> ~576 s für Lesen/Sichern (≈ 3 Sicherungen à ~3 Min.) – Verdacht, zu messen.
+VORSCHLAG (dein Entscheid):
+  A (empfohlen) Nur-Anhängen: jede Zwischensicherung schreibt EINE neue kleine Datei h/neu/<Lauf>-<n>.json.gz mit genau den neuen Items (~0,3 MB), liest
+    keinen Block. Zusammenführen in die Blöcke EINMAL am Lauf-Ende (jeder berührte Block 1× lesen + 1× schreiben, danach h/neu/ dieses Laufs weg).
+    Leser (hist_train.lies_historie, historie selbst) lesen Blöcke + h/neu/ (neuere Antwort gewinnt). Bricht ein Lauf ab, bleiben die neu-Dateien
+    gültig und werden beim nächsten Lauf zuerst zusammengeführt. Ersparnis: ~5/6 des Verkehrs.
+  B (klein) Blöcke im Lauf im Speicher behalten (nicht leeren): nur noch 1× lesen je Block und Lauf; Schreiben bleibt 6× (~65 MB statt ~130).
+  C (am kleinsten) SICHERN_ALLE 100 -> 300: 2 statt 6 Sicherungen; bei hartem Abbruch (Workflow-Grenze) bis 299 Abrufe verloren (Ausnahmen sichert 502b).
+  In jedem Fall neu: Protokoll je Sicherung "Blöcke, MB, Sekunden" (Beleg der Ursache).
+  Horde-Geschichte: noch ~2'617 offen. Mit A/B/C früher fertig; ohne Änderung ~6 Läufe mit sinkender Ausbeute.
