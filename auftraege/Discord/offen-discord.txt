@@ -49,6 +49,11 @@ ABNAHME BOT-RUNNER1 EINRICHTUNG (Supervisor 06.12. 01:35): Bericht Homezugriff 0
        ändert (gemerkt im state), sonst Rauschen. (D2) "Update (GitHub · <commit>) … Addon … Bot unverändert" erscheint für JEDEN Repo-Commit, auch wenn Bot und
        Addon gleich bleiben (z. B. Aufträge, Berichte) -> nur melden, wenn Bot oder Addon sich ändert (oder höchstens 1 Sammelzeile je Stunde). Tests + Gegenprobe.
 
+BOT-RUNNER1 LIVE (Supervisor 06.12. 01:35): Nutzer hat RUNNER_STUNDE/RUNNER_LANG gesetzt (01:30). Erster Stunden-Job auf dem Server: Runner botserver-stunde,
+  grün in 1 Min. 2 s, Gehirn wie bisher (3000 Items, 113'522 Byte). Ab jetzt laufen ahledger.yml (gs-stunde), historie.yml und training.yml (gs-lang) auf dem
+  Bot-Server. Training wird zusätzlich aus dem Stunden-Job alle 4 Std. angestossen (GitHub-Zeitplan liess 23:41 UTC aus). Bitte in den nächsten Tagen im Bericht:
+  Speicher-Spitze je Runner gegen die Grenzen (400M/1200M), Bot unbeeinträchtigt.
+
 >>> ENTSCHEID NUTZER 06.12. 00:16 – LOS: Ablauf BOT-RUNNER1 über die Sitzung "Homezugriff" <<<
   "Die Discord-Sitzung soll die Anweisungen an Homezugriff geben – der macht alles für mich, ohne Passwörter bzw. Schlüssel, das mache ich dann."
   Ablauf: (1) Discord baut runner_einrichten.sh, bot-neustart.yml, Sicherungsskript, Update-Schritte -> zur Prüfung (Supervisor). (2) Nach ANGENOMMEN schreibt
