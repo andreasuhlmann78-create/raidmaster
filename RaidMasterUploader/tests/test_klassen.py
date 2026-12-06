@@ -6,6 +6,7 @@ import sys
 import unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "zentral"))
 import klassen  # noqa: E402
 
@@ -58,3 +59,57 @@ class Vereinigen(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Messen(unittest.TestCase):
+    """hist_train.klassen_messen: nur messen; Klasse genutzt nur mit Mindestfällen UND besser in Median und Mittel."""
+
+    def faelle(self, n=9000):
+        import random
+        rnd = random.Random(7)
+        out = []
+        for k in range(n):
+            iid = 1000 + k % 300                                        # 300 Items; ID < 1100 = Klasse metal, sonst herb
+            mb, m24, m7 = 1000.0, 1200.0 + rnd.uniform(-5, 5), 800.0 + rnd.uniform(-5, 5)
+            ziel = m24 if iid < 1100 else m7                            # metal folgt m24, herb folgt m7
+            out.append((k, iid, mb, m24, m7, 20, ziel * (1 + rnd.uniform(-0.002, 0.002)), None, None, None))
+        return out
+
+    def test_klasse_mit_eigenem_verhalten_wird_genutzt(self):
+        import hist_train
+        f = self.faelle()
+        m3 = hist_train.trainieren3(f)
+        kl = {i: ("metal" if i < 1100 else "herb") for i in range(1000, 1300)}
+        r = hist_train.klassen_messen(f, m3, kl)
+        self.assertTrue(r["gemessen"])
+        self.assertEqual((r["klassen"], r["items_mit_klasse"]), (2, 300))
+        z = r["je_klasse"]["metal"]
+        cut = (2 * len(f)) // 3                                           # zeitliche Teilung wie trainieren3: Prüfen nur das jüngste Drittel
+        self.assertEqual((z["lern"], z["pruef"]), (sum(1 for x in f[:cut] if x[1] < 1100), sum(1 for x in f[cut:] if x[1] < 1100)))
+        self.assertGreaterEqual(z["lern"], hist_train.GRUPPE_LERN)
+        self.assertGreaterEqual(z["pruef"], hist_train.GRUPPE_PRUEF)
+        self.assertEqual(z["w"], [0.0, 1.0, 0.0])                       # metal lernt m24
+        self.assertTrue(z["genutzt"])
+        self.assertLess(z["pruef_w"]["median"], z["pruef_bisher"]["median"])
+
+    def test_ohne_klassen_nichts_gemessen(self):
+        import hist_train
+        f = self.faelle(3000)
+        r = hist_train.klassen_messen(f, hist_train.trainieren3(f), {})
+        self.assertEqual(r, {"klassen": 0, "items_mit_klasse": 0, "gemessen": False})
+
+    def test_unter_mindestfaellen_nicht_genutzt(self):
+        import hist_train
+        f = self.faelle()
+        m3 = hist_train.trainieren3(f)
+        r = hist_train.klassen_messen(f, m3, {1000: "de"})                # nur 1 Item -> 30 Fälle
+        z = r["je_klasse"]["de"]
+        self.assertFalse(z["genutzt"])
+        self.assertIn("zu wenige Fälle", z["grund"])
+
+    def test_klasse_ohne_vorteil_nicht_genutzt(self):
+        import hist_train
+        f = [x for x in self.faelle() if x[1] >= 1100]                    # nur herb (folgt m7 wie das allgemeine Modell)
+        m3 = hist_train.trainieren3(f)
+        r = hist_train.klassen_messen(f, m3, {i: "herb" for i in range(1100, 1300)})
+        self.assertFalse(r["je_klasse"]["herb"]["genutzt"])

@@ -286,6 +286,28 @@ class Training:
                  f"Dauer Verlauf {t_verlauf:.0f} s, Geschichte {m3.get('dauer_s', 0):.0f} s, gesamt {erg['dauer_s']:.0f} s.")
         return "uebernommen" if erg.get("uebernommen") or m3.get("uebernommen") else "gerechnet"
 
+    def _klassen(self) -> dict[int, str]:
+        """ITEM-KLASSE: {id: klasse} aus den aktuellen eigenen Scans (AHSentinelDB.fcGroups, klassen.lies) – leer, wenn keiner sie enthält."""
+        import gzip
+        import gehirn
+        import klassen
+        main = self.api.head("main")
+        if not main:
+            return {}
+        mfiles = {e.get("path"): e.get("sha") for e in self.api.tree(main)}
+        teile, ohne = [], 0
+        for sha in gehirn.aktuelle_scans(self.api, mfiles):
+            text = gzip.decompress(self.api.blob_text(sha)).decode("utf-8", "replace")
+            r = klassen.lies(text)
+            if r:
+                teile.append(r)
+            else:
+                ohne += 1
+        kl, widerspruch = klassen.vereinige(teile)
+        self.log(f"Training: Item-Klasse – {len(teile)} Scan(s) mit fcGroups, {ohne} ohne; {len(kl)} Items, {len(set(kl.values()))} Klassen, "
+                 f"{widerspruch} Widerspruch/Widersprüche.")
+        return kl
+
     def _modell3(self, faelle_v: list[dict], sm: "Sammler", neuester: int) -> dict:
         """GEHIRN-HIST-TRAIN1: lernt auf der Geschichte, Tor Geschichte UND Verlauf; liefert dem Gehirn w/Gruppen und m7 je Item (Stand neuester)."""
         t1 = self.clock()
@@ -305,6 +327,11 @@ class Training:
         m3["uebernommen"] = bool(m3.get("besser") and (v["besser"] if v["zaehlt"] else True))
         if m3.get("besser") and v["zaehlt"] and not v["besser"]:
             m3["grund"] += "; Verlauf NICHT besser -> Verlauf entscheidet, Startwerte bleiben"
+        try:                                                                   # ITEM-KLASSE: nur messen (Plan 0335), stoppt nichts
+            m3["item_klasse"] = hist_train.klassen_messen(faelle_h, m3, self._klassen())
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Training: Item-Klasse – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne Klassen weiter.")
+            m3["item_klasse"] = {"gemessen": False, "fehler": type(e).__name__}
         m3["wechsel"] = hist_train.wechsel(alt, m3)
         if m3["uebernommen"]:
             m3["m7_stand"] = int(neuester)
