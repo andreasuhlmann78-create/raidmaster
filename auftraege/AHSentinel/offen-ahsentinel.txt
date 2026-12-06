@@ -1,3 +1,20 @@
+>>> AUFTRAG AHS-LISTE-KLICKKAUF1 (ENTSCHEID NUTZER 06.12. 13:52: "soll er bauen, aber Vorsicht auf die Daten") – PLAN ZUERST <<<
+  Wunsch: in der Einkaufsliste auf ein Item klicken = gleich kaufen. FREIGABE des Nutzers für Buy.lua (SN-Schutz) NUR für diesen Auftrag; Sniper.lua/Watcher/Seller
+  bleiben unberührt (Kauf über die bestehende Kauf-Funktion, keine zweite Kauf-Logik).
+  SOLL (Gold-Sicherheit vor Bequemlichkeit, "Vorsicht auf die Daten"):
+    - 1 Klick = höchstens 1 Kauf (Spielregel: ein Tastendruck je Kauf); nie mehrere Käufe aus einem Klick, nie automatisch weiter.
+    - Vor JEDEM Kauf frische Einzelsuche des Items; gekauft wird nur ein Angebot, das JETZT im Auktionshaus steht, mit Sofortkauf, Stückpreis <= Höchstpreis.
+    - Höchstpreis je Item: der in der Liste eingestellte Max-Preis, sonst EIGENER Marktwert × Listen-Toleranz (wie "Als Sniper-Ziele"). NIE aus AHledger, Startwerten
+      oder dem Gehirn (Regel: Kaufen bleibt "eigen", GuardOwn). Ohne eigenen Marktwert und ohne Max-Preis: kein Kauf, Knopf grau mit Grund.
+    - Datenschutz-Regeln: kein Kauf, wenn der eigene Marktwert älter als 24 Std. oder aus weniger als 3 Preisen ist; kein Kauf bei Preisleiter-Sprung (Angebot
+      < 20 % des eigenen Marktwerts -> erst Rückfrage "auffällig billig – wirklich?"), solange SICHT-593e (1c) nicht geklärt ist.
+    - Menge: kauft nie über die fehlende Menge der Liste hinaus (Taschen abgezogen); Budget der Liste (falls gesetzt) nie überschritten.
+    - Anzeige je Zeile: "Kaufen x St. für y (z % vom Marktwert)" – der Spieler sieht VOR dem Klick genau, was gekauft wird; nach dem Kauf Zeile aktualisieren.
+    - Buchung wie jeder AH-Kauf (Einkauf mit Kostenbasis, Herkunft "liste"); Diag LISTE-KAUF je Kauf (Item, Menge, Preis, Höchstpreis, Quelle Höchstpreis).
+  PLAN mit Antworten auf: wo der Knopf sitzt (Liste im Fenster Einkaufslisten), wie die Einzelsuche ohne Ruckeln läuft, Verhalten bei Fehler/zu spät (Angebot weg).
+  TESTS + Gegenprobe: Angebot über Max -> kein Kauf; Max fehlt -> grau; alter Marktwert -> grau; 1 Klick -> genau 1 Kauf; Menge erreicht -> grau; auffällig billig
+  -> Rückfrage; Buchung = Einkauf; Sniper/Wächter unverändert (GuardOwn-Test).
+
 >>> ENTSCHEID NUTZER 06.12. 12:55 – PLAN "EINTRAG VON HAND" (Bericht 1112): BAUEN ("ist zwar nicht nötig, aber ja") – Supervisor 12:56 <<<
   Bauen wie im Plan 1112 (Fenster "Von Hand", Einkauf/Verkauf, Markierung "von Hand", nie als gemessen in der Gold-Abstimmung, "nicht zugeordnet" unverändert,
   kein Einfluss auf Sniper/Einkauf/Kaufgrenzen/Lernen/Gehirn, Doppelt-Rückfrage ±1 Std., Löschen mit Rückfrage, books.log Feld hand = 1). Reihenfolge: nach
