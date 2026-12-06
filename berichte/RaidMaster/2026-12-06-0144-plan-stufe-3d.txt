@@ -1,0 +1,21 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 01:44
+Thema: VORRANG GEHIRN Punkt 4 – PLAN Stufe 3d (Fehlerfaktor je Preisband) MIT Vormessung. Zur Prüfung.
+
+PLAN 3d (wie verlangt): Aus dem LERN-Teil (ältere 2/3, zeitlich geteilt wie trainieren3) je Preisband (<1s, 1s-1g, 1g-10g, >10g – wie hist_train.gruppe)
+  f_band = Median(Ziel / Vorhersage Modell 3). Übernahme je Band NUR, wenn auf dem PRÜF-Drittel Median UND Mittel besser (besser()); sonst f = 1.
+  Klemme f in [0,9; 1,1]. Gehirn: Prior × f_band (vor dem Zusammenführen mit dem eigenen Teil). Schatten-Messung wie 3b/3c. Staffel frühestens 08.12. ~21:40.
+VORMESSUNG (heute 01:5x, echte Geschichte im Zweig historie, nur lokal gelesen, nur Zahlen; 3'552 Items mit ≥ 12 Werten, 412'995 Fälle,
+  Lernen 275'330 / Prüfen 137'665; Dauer 14,5 s, Speicher 186 MB):
+  Gewichte Modell 3 jetzt w = (0,1; 0,0; 0,9) (mit 986 Items war es (0,1; 0,2; 0,7)).
+  f je Band (Median Ziel/Vorhersage): <1s 1,0103 · 1s-1g 1,0134 · 1g-10g 0,9995 · >10g 0,9913  -> praktisch KEIN systematischer Fehler.
+  Prüf-Drittel (Fehler Median/Mittel, ohne -> mit f):
+    <1s     3'352: 0,2222/0,3259 -> 0,2246/0,3282 (schlechter)
+    1s-1g  54'676: 0,0882/0,1702 -> 0,0879/0,1719 (Median besser, Mittel schlechter -> nicht übernommen)
+    1g-10g 61'590: 0,0796/0,1726 -> 0,0795/0,1726 (gleich)
+    >10g   18'047: 0,1545/0,2239 -> 0,1547/0,2223 (Mittel besser, Median schlechter -> nicht übernommen)
+    gesamt: 0,0947/0,1821 -> 0,0948/0,1826
+  ERGEBNIS: Mit dem Tor würde 3d in KEINEM Band übernommen. Modell 3 ist je Preisband schon unverzerrt.
+EMPFEHLUNG: 3d (nur Preisband) nicht bauen – kein Nutzen messbar. Stattdessen Fehlerfaktor je Gruppe, die WIRKLICH verzerrt ist: Kandidaten
+  (zu messen mit der vollen Geschichte, Punkt 3): Band × Dichte (12 Gruppen), Wochentag/Tageszeit (Reset Dienstag), Item-Klasse (Punkt 6, wartet auf AHS
+  Fc:Group). Ich messe das zusammen mit Punkt 3 und lege dann einen Plan nur für Gruppen vor, die auf dem Prüf-Drittel besser werden.
+  Entscheid bei dir: (a) 3d so verwerfen und wie oben weiter, oder (b) 3d trotzdem bauen (würde heute f = 1 überall setzen, also wirkungslos).

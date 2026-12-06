@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 06.12.2026 01:34 · Uploader 2.3.44 live (main cee74822) · historie.yml-Pin c053e0fc · zur Abnahme: prognose2, markt-allianz1 · Wecker 15/60
+## Stand 06.12.2026 01:44 · Uploader 2.3.44 live (main cee74822) · historie.yml-Pin c053e0fc · zur Abnahme: prognose2, markt-allianz1 · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -18,7 +18,7 @@
 - Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 
 ## Gerade in Arbeit
-- nichts
+- VORRANG GEHIRN (Nutzer 01:38/01:40, arbeiten bis alles erledigt): 1 Takt ✓ zur Prüfung, 2 Staffel ✓, 5 Prüfstein ✓ (Bericht), 4 Plan 3d ✓ (Vormessung: kein Nutzen), 3 HIST-TRAIN1 alle Items: wartet auf Ende Horde-Geschichte (~heute früh), 6 Item-Klasse: wartet auf AHS Fc:Group.
 
 ## Nächste Schritte (Reihenfolge)
 1. Zur Abnahme: prognose2 e5604ca5, markt-allianz1 754a09b5, staffel-0612 38d90776, hist-takt 6fe00728 (historie.yml). Pins: 06.12. ~21:40 staffel-0612 (3c + Startpreise + 2.3.44, ohne Modell 3), 07.12. Modell 3 + Startpreise + 2.3.44 (cee74822, ggf. prognose2). Historie Lauf 11: 600 in 1321 s, Antwort 0,16 s -> 36/Min. (Befund 30/Min. ab 10.12. gemeldet, Vorschlag Takt 2,2 s). Danach: param_pruefen nur im items-Block (nach prognose2), Allianz-Geschichte (nach Horde), Startpreise täglich. Täglich Prüfstein.
