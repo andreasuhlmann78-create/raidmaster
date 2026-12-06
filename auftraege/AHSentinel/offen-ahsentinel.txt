@@ -11368,3 +11368,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     BEFUND MT-05a (Speicher, Fortsetzung MT-04a): ohne Auslagerung nach 46 s vom System beendet (rc 137, 8 GB, kein Swap).
       Mit 12-GB-Auslagerungsdatei: 40 Dateien rc 0 in 150 s (gestern 35 in 107 s). Werkzeug sollte Stände einzeln lesen und freigeben.
     KERN-ABGLEICH 05.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (Laptop, JD5SLR5, M6UO3AL – je Konto der neueste Stand) – kein Befund.
+>>> MT-Prüfung 06.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:38) – Tabelle NICHT gerechnet/committet: Werkzeug bricht ab.
+    Bericht: berichte/Pruef-Sitzung/2026-12-06-0549-markt-tabellen.txt. Tests 20/20, 22/22, 6/6 bestanden. 43 Dateien, alle 4 Rechner, alle gepackt;
+    keine Datei von gestern fehlt (neu: tage/05.12. Laptop, JD5SLR5, M6UO3AL).
+    BEFUND MT-06a (Prüfsystem, für den Supervisor – nicht AHSentinel-Code): markt_tabellen.py Zeile 203 (sell_quotes) und kern_abgleich.py Zeile 119
+      enden mit StopIteration, wenn rel > 99 (oberste Preisstufe PRICE_BANDS 99.0 ist keine offene Obergrenze). Beide rc 1, keine Tabelle, kein Kern-Bericht.
+      Ursache belegt: 2 Einträge "P" im Journal von DESKTOP-NVITMSE (aktuell = tage/05.12.), Item 2589, Gruppe cloth, Ergebnis "e",
+      pr 500000, rel 16666.67 bzw. 16129.03 (Angebot zu rund dem 16 000-Fachen des Marktwerts). Alle anderen 41 Dateien: 0 solche Einträge.
+      Der Test test_markt_tabellen_alle.py deckt rel > 99 nicht ab. Nur Befund, keine Änderung am Werkzeug durch die geplante Aufgabe.
+    Diagnose (nur Arbeitsordner, verworfen; rel > 99 in die Stufe "darüber" gelegt): neue Fassung lädt (lupa), 11 179 Bytes, keine Namen,
+      Wellen nur offen/durch, kern markt 30 / gilde 48 Zellen (78), p 0.0143..0.7941, n >= 33. Fallzahl gegen 05.12. fällt: Entzaubern 2:1:a 597 -> 591.
+      Verdacht, zu messen: tage/05.12. DESKTOP-NVITMSE wurde mit dem Stand 23:51 überschrieben (entpackt 41,8 MB gestern -> 28,3 MB heute); was nur
+      im Morgenstand stand und seither aus dem Journal fiel, fehlt. Unter 16.11. noch 5 Zellen (2:4:a 1279 -> 840, 2:1:a 750 -> 591, Kaufen bis 0.6 21 -> 1,
+      bis 0.7 155 -> 9, Verkauf de:1 11 -> 2); Kaufen bis 0.8 (425 -> 481) und Verkauf de:5 (34 -> 34) nicht mehr darunter.
+    BEFUND MT-06b (Speicher, Fortsetzung MT-05a): ohne Auslagerung nach 35 s vom System beendet (rc 137, 8 GB, kein Swap). Mit 14-GB-Auslagerungsdatei rc 0 (bis zum Abbruch MT-06a).
+    KERN-ABGLEICH 06.12.: amtlich nicht gelaufen (MT-06a). Diagnose: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL) – kein Befund.
