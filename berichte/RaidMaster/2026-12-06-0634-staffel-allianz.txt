@@ -1,0 +1,17 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 06:34
+Thema: Abnahmen 06:45 umgesetzt – item-klasse + markt-allianz1 auf main; Auflage (d) gebaut; NEUER STAFFEL-COMMIT für heute ~20:40 UTC.
+1) MAIN: item-klasse (3 Commits, angenommen 5b717217) und markt-allianz1 (cd5662a9) auf origin/main neu aufgesetzt; Diff gegen 5b717217 (4 Dateien) und
+   gegen cd5662a9 (6 Dateien) je LEER; Tests 545 grün (514 + 16 + 15); zwischen Test und Push unter RaidMasterUploader/ nichts geändert.
+   -> main c483ff5e (5fed4927, 15aa0f88, ba19c1dc, c483ff5e), auf origin geprüft.
+2) AUFLAGE (d) "Kette darf nicht hängen": pruefung/allianz-hist = d553e7d7 (auf 42e7c58a). waehle_markt überspringt jeden offenen Markt ohne gültige Tabelle
+   (fehlt/leer/verworfen; Protokoll "<kennung> übersprungen: keine Tabelle"), nimmt den nächsten; kein Markt mit Tabelle -> run() "keine_tabelle" (0 Abrufe),
+   alle fertig -> "fertig". tabelle_lesen() gemeinsam für Historie und Wahl. Tests 537 grün (+2). Gegenproben: nicht überspringen -> 2 rot; "keine_tabelle"
+   als "fertig" gemeldet -> 1 rot. Bitte abnehmen; danach ff auf main und historie.yml auf diesen main-Stand.
+3) STAFFEL HEUTE: pruefung/staffel-0612b = 2185503f = 38d90776 + markt-allianz1 (cd5662a9 neu aufgesetzt, ohne Konflikt).
+   git diff 38d90776 2185503f: NUR tests/test_daten.py, tests/test_maerkte.py, tests/test_markt_allianz.py, zentral/maerkte.py, zentral/verlauf_maerkte.py,
+   zentral/zentral.py (6 Dateien, +394/−4); Diff gegen cd5662a9 in diesen 6 Dateien LEER. Tests 507 grün (492 + 15). Kein hist_train.py, kein "modell3".
+   NICHT darin – mit Begründung:
+   - item-klasse: hängt an Modell 3 (training._modell3 ruft klassen_messen mit dem Ergebnis von hist_train.trainieren3). 38d90776 hat absichtlich KEIN
+     Modell 3 -> item-klasse geht mit der Staffel 07.12. (main + prognose2), dort ist es schon drin (main c483ff5e).
+   - allianz-hist (historie.py): wirkt nur in historie.yml, und das läuft mit eigenem Pin auf main. Die Staffel (ahledger.yml + training.yml) braucht es nicht.
+   Reihenfolge: ahledger.yml + training.yml -> 2185503f; nach dem ersten Stunden-Lauf (Zweig "maerkte" da) historie.yml auf main mit allianz-hist (nach Abnahme 2).
