@@ -1,0 +1,41 @@
+forever 1.60.1 71309|16001|2026-12-06 15:47
+ProfessionSentinel 0.9.101 – Diagnose-Protokoll · 06.12.2026 15:47
+Client forever 1.60.1 (71309) · Interface 16001 · Sprache deDE
+Sitzungen: 139 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=now, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 163 angefragt, 162 ausgeführt
+  Langsamste Wege dieser Sitzung: Neuaufbau (Teil) 15.3 ms ×2191 · Aufgabe heute 7.0 ms ×4397 · Aufgabe alarm-preise 6.0 ms ×30 · Alles neu (erster Teil) 5.9 ms ×38 · Berufswechsel (sofort) 4.8 ms ×8 · Aufgabe rezepte-api 1 1.9 ms ×71 · Lebenslinien im Berufsfenster 0.7 ms ×38 · Aufgabe treffer 0.1 ms ×3
+  Hintergrund-Aufgaben: alarm-preise ×15, Teil max 6.0 ms · heute ×75, Teil max 7.0 ms · rezepte-api 1 ×71, Teil max 1.9 ms · treffer ×3, Teil max 0.1 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 70: 0 neu, 96 gemerkt · Lauf 71: 10 neu, 86 gemerkt · Lauf 72: 0 neu, 96 gemerkt · Lauf 73: 0 neu, 96 gemerkt · Lauf 74: 10 neu, 86 gemerkt · Lauf 75: 0 neu, 96 gemerkt
+  WorthUpTo vergessen: 14:37:53 Händler: Kauf/Verkauf (0 Antworten) · 14:37:55 ledger (0 Antworten) · 14:53:21 ledger (111 Antworten) · 15:09:28 ledger (98 Antworten) · 15:09:30 ledger (44 Antworten) · 15:09:33 ledger (96 Antworten) · 15:09:34 Händler: Kauf/Verkauf (0 Antworten) · 15:09:52 ledger (96 Antworten)
+  WorthUpTo ohne Antwort (nil, nach 10 Min. neu gefragt): Krümels Festmahl, Einfaches Lagerfeuerset, Glitschhautmakrele, Glänzender Kleinfisch, Alchimielaboratorium, Manabrunnen, Trank der Raserei, Fischglas, Gewächshaus, Räucherkerze
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (21, neueste zuerst, höchstens 200)
+[06.12. 15:45:18] AUFBAU ×432, diese Sitzung 45 direkt · 432 Anfragen · Summe je Aufbau 122.6 ms (höchste), längstes Bild 13.5 ms (letzter Aufbau 1 Bilder) (zuletzt 0.0 ms) (v0.9.101)
+[06.12. 15:12:23] AUFBAU ×177, diese Sitzung 24 Heute herstellen · 263 Anfragen · Summe je Aufbau 10.0 ms (höchste), längstes Bild 7.3 ms (letzter Aufbau 1 Bilder) (zuletzt 1.1 ms) (v0.9.101)
+[06.12. 15:11:35] AUFBAU ×35, diese Sitzung 11 Rezept-Alarm · 38 Anfragen · Summe je Aufbau 15.3 ms (höchste), längstes Bild 8.5 ms (letzter Aufbau 2 Bilder) (v0.9.101)
+[06.12. 13:47:46] AUFBAU ×43, diese Sitzung 9 Herstellen fertig · 69 Anfragen · Summe je Aufbau 16.7 ms (höchste), längstes Bild 7.5 ms (letzter Aufbau 2 Bilder) (zuletzt 7.9 ms) (v0.9.101)
+[06.12. 13:47:01] AUFBAU ×1081, diese Sitzung 8 TRADE_SKILL_LIST_UPDATE · 1669 Anfragen · Summe je Aufbau 48.1 ms (höchste), längstes Bild 15.3 ms (letzter Aufbau 1 Bilder) (zuletzt 7.9 ms) (v0.9.101)
+[06.12. 13:46:49] AUFBAU ×422, diese Sitzung 4 Scan · 435 Anfragen · Summe je Aufbau 58.5 ms (höchste), längstes Bild 7.2 ms (letzter Aufbau 2 Bilder) (zuletzt 7.9 ms) (v0.9.101)
+[06.12. 13:46:05] AUFBAU ×591, diese Sitzung 10 TRADE_SKILL_SHOW · 1895 Anfragen · Summe je Aufbau 120.4 ms (höchste), längstes Bild 11.2 ms (letzter Aufbau 131 Bilder) (zuletzt 68.7 ms) (v0.9.101)
+[06.12. 12:04:23] AUFBAU ×13, diese Sitzung 1 AHSentinel:ledger · 15 Anfragen · Summe je Aufbau 62.9 ms (höchste), längstes Bild 6.2 ms (letzter Aufbau 85 Bilder) (v0.9.101)
+[06.12. 12:00:01] KLICK ×10, diese Sitzung 5 Himmelblauer Farbstoff · Zauber 1249630 · RecipeID 1249630 · Liste · ausgewählt: ja · 1.2 ms (zuletzt 1.0 ms) (v0.9.101)
+[06.12. 11:59:51] AUFBAU ×19, diese Sitzung 1 Gold je Stunde · 23 Anfragen · Summe je Aufbau 3.7 ms (höchste), längstes Bild 3.7 ms (letzter Aufbau 1 Bilder) (v0.9.101)
+[05.12. 15:57:27] LANGSAM ×6 Neuaufbau (Teil) · 19.1 ms (zuletzt 18.2 ms) (v0.9.100)
+[05.12. 15:57:27] LANGSAM ×6 UI:Aufbau (Teil) · 19.1 ms (zuletzt 18.3 ms) (v0.9.100)
+[03.12. 21:00:19] AUFBAU Warteschlange · 1 Anfragen · 61.8 ms (v0.9.100)
+[28.11. 22:55:18] KAUF Eiskalte Milch · gewünscht 20 · gekauft 20 · 5s
+[28.11. 22:55:08] KAUF Eiskalte Milch · gewünscht 30 · gekauft 30 · 7s 50c
+[28.11. 22:54:20] KAUF Scharfe Gewürze · gewünscht 9 · gekauft 9 · 3s 60c
+[28.11. 22:54:13] KAUF ×2 Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[28.11. 21:14:27] KLICK ×4 Elixier der großen Stärke · Zauber 11472 · RecipeID 11472 · Liste · ausgewählt: ja · 5.0 ms (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms

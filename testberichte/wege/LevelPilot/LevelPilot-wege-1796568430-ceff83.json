@@ -1,0 +1,6547 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "DRUID",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 49,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [
+  {
+   "blocked": false,
+   "map": 1416,
+   "t": 1796556443,
+   "x": 17.2,
+   "y": 89.2
+  }
+ ],
+ "id": "LevelPilot-wege-1796568430-ceff83",
+ "kind": "wege",
+ "lu": [
+  {
+   "best": true,
+   "f": 1.93,
+   "k": "1416:54.00,82.00:23.10,60.40",
+   "l": 963,
+   "m": 1416,
+   "n": 1,
+   "p": 3,
+   "s": 300,
+   "t": 1796557881,
+   "v": "3.13.34",
+   "w": 1862
+  }
+ ],
+ "npc": [
+  {
+   "id": 1937,
+   "map": 1421,
+   "new": [
+    42.9,
+    40.8
+   ],
+   "old": [
+    42.8,
+    40.9
+   ],
+   "t": 1796564361
+  },
+  {
+   "id": 2226,
+   "map": 1421,
+   "new": [
+    45.6,
+    42.5
+   ],
+   "old": [
+    45.6,
+    42.6
+   ],
+   "t": 1796561010
+  },
+  {
+   "id": 2410,
+   "map": 1424,
+   "new": [
+    61.6,
+    20.7
+   ],
+   "old": [
+    61.6,
+    20.9
+   ],
+   "t": 1796558020
+  },
+  {
+   "id": 6491,
+   "map": 1421,
+   "new": [
+    44.3,
+    41.3
+   ],
+   "nopack": true,
+   "t": 1796564067
+  },
+  {
+   "id": 6739,
+   "map": 1421,
+   "new": [
+    43.3,
+    41.3
+   ],
+   "old": [
+    43.2,
+    41.3
+   ],
+   "t": 1796564240
+  },
+  {
+   "id": 9270,
+   "map": 1449,
+   "new": [
+    43.9,
+    7.3
+   ],
+   "old": [
+    44,
+    7.1
+   ],
+   "t": 1796552739
+  },
+  {
+   "id": 9619,
+   "map": 1449,
+   "new": [
+    71.7,
+    76
+   ],
+   "old": [
+    71.6,
+    76
+   ],
+   "t": 1796550771
+  },
+  {
+   "id": 10583,
+   "map": 1449,
+   "new": [
+    45.2,
+    5.9
+   ],
+   "old": [
+    45.2,
+    5.8
+   ],
+   "t": 1796552752
+  },
+  {
+   "id": 253527,
+   "map": 2652,
+   "new": [
+    72.6,
+    31.5
+   ],
+   "nopack": true,
+   "t": 1796549529
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 48,
+   "m": 2652,
+   "q": 93404,
+   "t": 1796549427
+  },
+  {
+   "a": "A",
+   "l": 48,
+   "m": 2652,
+   "q": 93601,
+   "t": 1796549433
+  },
+  {
+   "a": "T",
+   "l": 48,
+   "m": 2652,
+   "q": 93601,
+   "t": 1796549530
+  },
+  {
+   "a": "A",
+   "l": 48,
+   "m": 2652,
+   "q": 93604,
+   "t": 1796549543
+  },
+  {
+   "a": "A",
+   "l": 48,
+   "m": 1449,
+   "q": 4289,
+   "t": 1796550774
+  },
+  {
+   "a": "A",
+   "l": 48,
+   "m": 1449,
+   "q": 4290,
+   "t": 1796550776
+  },
+  {
+   "a": "A",
+   "l": 48,
+   "m": 1449,
+   "q": 3884,
+   "t": 1796551349
+  },
+  {
+   "a": "T",
+   "l": 49,
+   "m": 1449,
+   "q": 3884,
+   "t": 1796552742
+  },
+  {
+   "a": "T",
+   "l": 49,
+   "m": 1449,
+   "q": 4290,
+   "t": 1796553070
+  }
+ ],
+ "time": 1796568430,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1411|o|Scheckeneberhof",
+      "1411|o|Scheckeneberhof",
+      "1411|o|Scheckeneberhof",
+      "",
+      "1411|o|",
+      "1411|o|",
+      ""
+     ],
+     "n": 17,
+     "p": [
+      49.4,
+      13.6,
+      49.7,
+      13.6,
+      50,
+      13.6,
+      50.3,
+      13.4,
+      50.5,
+      13.3,
+      50.8,
+      13.1,
+      50.8,
+      13.5
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1411,
+   "name": "Durotar"
+  },
+  {
+   "edges": [
+    {
+     "n": 3,
+     "p": [
+      50.9,
+      29.2,
+      50.8,
+      29.1,
+      50.7,
+      29.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 6,
+     "p": [
+      51.5,
+      30.1,
+      51.5,
+      30.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 2,
+     "p": [
+      50.3,
+      29.1,
+      50.4,
+      29.1,
+      50.5,
+      29.2,
+      50.5,
+      29.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 7,
+     "p": [
+      51.1,
+      29.5,
+      51.3,
+      29.5,
+      51.3,
+      29.8,
+      51.4,
+      29.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 2,
+     "p": [
+      50.3,
+      29.3,
+      50.2,
+      29.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 3,
+     "p": [
+      51.5,
+      29.8,
+      51.4,
+      29.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      50.5,
+      29.1,
+      50.8,
+      29.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      51.4,
+      29.9,
+      51.5,
+      30.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 3,
+     "p": [
+      51.4,
+      29.6,
+      51.4,
+      29.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      50.7,
+      29.1,
+      50.5,
+      29.2,
+      50.3,
+      29.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      51.4,
+      29.8,
+      51.3,
+      29.5,
+      51.2,
+      29.3,
+      51.2,
+      29.2,
+      51,
+      29,
+      50.9,
+      29.2,
+      51.1,
+      29.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      51.4,
+      29.8,
+      51.5,
+      30.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      50.2,
+      29.3,
+      50.3,
+      29.1
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1413,
+   "name": "Das Brachland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze"
+     ],
+     "n": 1,
+     "p": [
+      30.5,
+      77.8,
+      30.7,
+      78.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen von Alterac",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 2,
+     "p": [
+      27,
+      61.1,
+      26.6,
+      60.2,
+      26.4,
+      59.6,
+      26.5,
+      58.7,
+      26.1,
+      58.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 1,
+     "p": [
+      25.3,
+      62.4,
+      25,
+      61.7,
+      24.8,
+      61,
+      24.5,
+      60.5,
+      24.2,
+      60,
+      23.9,
+      59.5,
+      23.6,
+      58.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 4,
+     "p": [
+      24.7,
+      56,
+      24.2,
+      56.2,
+      23.8,
+      56.5,
+      23.4,
+      56.8,
+      23,
+      57.1,
+      22.7,
+      57.6,
+      22.4,
+      58.3,
+      22.3,
+      57.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|d|Lordamere-Internierungslager",
+      "1416|d|Lordamere-Internierungslager"
+     ],
+     "n": 3,
+     "p": [
+      16.7,
+      88.2,
+      16.8,
+      88.7,
+      16.4,
+      89.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 4,
+     "p": [
+      16.7,
+      88.2,
+      17.1,
+      88.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 2,
+     "p": [
+      16.7,
+      88.2,
+      16.3,
+      88.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      18.1,
+      88.4,
+      17.7,
+      88.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 1,
+     "p": [
+      22.2,
+      50.9,
+      23,
+      50.8,
+      23.6,
+      50.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 1,
+     "p": [
+      25.5,
+      54,
+      25.6,
+      54.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze"
+     ],
+     "n": 1,
+     "p": [
+      30.7,
+      78.5,
+      31.3,
+      78.2,
+      31.7,
+      78.6,
+      32.1,
+      79.1,
+      32.4,
+      79.6,
+      33,
+      80.5,
+      33.2,
+      79.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze"
+     ],
+     "n": 1,
+     "p": [
+      30.7,
+      78.5,
+      30.9,
+      79.3,
+      31,
+      80
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze"
+     ],
+     "n": 1,
+     "p": [
+      30.7,
+      78.5,
+      30.3,
+      77.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      20.7,
+      89.4,
+      20,
+      89.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze"
+     ],
+     "n": 1,
+     "p": [
+      33.8,
+      86.7,
+      33.9,
+      87.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze"
+     ],
+     "n": 2,
+     "p": [
+      34.2,
+      85.2,
+      33.8,
+      84.7,
+      33.3,
+      84.6,
+      32.8,
+      84.7,
+      32.3,
+      84.3,
+      32.1,
+      83.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze"
+     ],
+     "n": 2,
+     "p": [
+      31.9,
+      83.1,
+      31.7,
+      82.5,
+      32,
+      81.9,
+      32.5,
+      81.7,
+      32.4,
+      82.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 1,
+     "p": [
+      23.5,
+      58.3,
+      23.7,
+      57.7,
+      23.9,
+      57.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|d|Lordamere-Internierungslager"
+     ],
+     "n": 2,
+     "p": [
+      16.1,
+      90.5,
+      16.3,
+      89.7,
+      16.4,
+      89.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 4,
+     "p": [
+      19.2,
+      90.6,
+      19.5,
+      91.2,
+      19,
+      91.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 2,
+     "p": [
+      20,
+      89.6,
+      19.6,
+      89.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 2,
+     "p": [
+      20,
+      89.6,
+      20.4,
+      89.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 2,
+     "p": [
+      17.1,
+      88.5,
+      17.2,
+      89.2,
+      17.3,
+      89.9,
+      17.7,
+      90.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 3,
+     "p": [
+      17.1,
+      88.5,
+      17.7,
+      88.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|d|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      16.4,
+      89.1,
+      16.3,
+      88.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 2,
+     "p": [
+      17.7,
+      88.2,
+      17.7,
+      88.9,
+      17.7,
+      89.5,
+      17.7,
+      90.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 2,
+     "p": [
+      17.7,
+      88.2,
+      17.4,
+      87.6,
+      17,
+      87
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 2,
+     "p": [
+      22,
+      52.5,
+      22.3,
+      53.1,
+      22,
+      53.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 4,
+     "p": [
+      20.4,
+      92.6,
+      20.4,
+      91.5,
+      20.5,
+      90.8,
+      20.4,
+      89.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      16.5,
+      87.2,
+      16,
+      87.5,
+      16.3,
+      88.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      18.2,
+      90.6,
+      18.8,
+      90.2,
+      19.6,
+      89.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 2,
+     "p": [
+      17.7,
+      90.3,
+      17.6,
+      90.9,
+      16.9,
+      90.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      19.6,
+      89.9,
+      20.4,
+      89.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 2,
+     "p": [
+      22.3,
+      57.7,
+      21.8,
+      57.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 2,
+     "p": [
+      22.3,
+      57.7,
+      21.7,
+      56.7,
+      21.4,
+      56.1,
+      20.7,
+      55.6,
+      21.2,
+      55.2,
+      21.5,
+      54.7,
+      21.6,
+      54.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 1,
+     "p": [
+      26.3,
+      64.6,
+      26.3,
+      65.3,
+      26.5,
+      66.2,
+      26.9,
+      66.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen von Alterac",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      27,
+      61.1,
+      26.7,
+      61.6,
+      26.3,
+      62.1,
+      26,
+      62.5,
+      26.1,
+      63.2,
+      26.2,
+      63.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      18.8,
+      90.2,
+      19.2,
+      90.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      19.5,
+      91.2,
+      19.7,
+      90.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      19.5,
+      91.2,
+      19.5,
+      92.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      19.5,
+      91.2,
+      19.6,
+      89.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      17.7,
+      90.3,
+      18.1,
+      89.4,
+      18.4,
+      88.9,
+      18.9,
+      88.7,
+      19.4,
+      88.6,
+      19.8,
+      89
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 1,
+     "p": [
+      21.8,
+      57.9,
+      22.7,
+      57.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 1,
+     "p": [
+      21.4,
+      56.1,
+      21.2,
+      55.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 1,
+     "p": [
+      21.6,
+      54.1,
+      22,
+      53.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      20.3,
+      50.1,
+      20,
+      50.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      17.9,
+      52.3,
+      18.4,
+      52.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      32,
+      81.9,
+      32.2,
+      81.2,
+      32.6,
+      80.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      26.6,
+      60.2,
+      25.9,
+      59.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|d|Lordamere-Internierungslager",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      16.4,
+      89.1,
+      16.7,
+      89.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      16.7,
+      89.9,
+      16.3,
+      89.7,
+      16.3,
+      88.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      16.7,
+      89.9,
+      16.9,
+      90.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      22,
+      52.5,
+      22.7,
+      52,
+      22.3,
+      51.4,
+      21.8,
+      51.3,
+      21.3,
+      51.5,
+      20.9,
+      51.5,
+      20.4,
+      51.3,
+      20,
+      50.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Lordamere-Internierungslager",
+      "1416|o|Lordamere-Internierungslager"
+     ],
+     "n": 1,
+     "p": [
+      17.4,
+      87.6,
+      16.7,
+      88.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      19.2,
+      51.5,
+      19.5,
+      51.5,
+      20,
+      50.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      19.2,
+      51.5,
+      18.4,
+      52.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      19.2,
+      51.5,
+      19.5,
+      50.9,
+      20,
+      50.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      19.2,
+      51.5,
+      18.8,
+      52,
+      18.4,
+      52.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Die Ruinen des alten Dalaran",
+      "1416|o|Die Ruinen des alten Dalaran"
+     ],
+     "n": 1,
+     "p": [
+      24.2,
+      56.2,
+      23.9,
+      57.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1416|o|Gavins Landspitze",
+      "1416|o|Gavins Landspitze",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "1416|o|Gavins Landspitze"
+     ],
+     "n": 1,
+     "p": [
+      33.8,
+      84.7,
+      32.8,
+      84.7,
+      32.4,
+      85.1,
+      32,
+      85.5,
+      31.4,
+      85.7,
+      31.5,
+      84.9,
+      31.9,
+      84.1,
+      31.5,
+      83.4,
+      31.7,
+      82.5
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1416,
+   "name": "Alteracgebirge"
+  },
+  {
+   "edges": [
+    {
+     "n": 6,
+     "p": [
+      73.1,
+      32.6,
+      73.5,
+      33,
+      73.8,
+      32.9,
+      73.8,
+      33.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 1,
+     "p": [
+      73.8,
+      32.9,
+      74.1,
+      33.7,
+      73.8,
+      33.8,
+      73.8,
+      33.4
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1417,
+   "name": "Arathihochland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 6,
+     "p": [
+      61.4,
+      62.1,
+      61.2,
+      62.9,
+      61.4,
+      63.3,
+      61.8,
+      64.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|"
+     ],
+     "n": 6,
+     "p": [
+      61.4,
+      62.1,
+      61.1,
+      62,
+      61,
+      61.6,
+      60.8,
+      60.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "",
+      ""
+     ],
+     "n": 5,
+     "p": [
+      61.4,
+      62.1,
+      61.5,
+      62.6,
+      61.6,
+      63.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 5,
+     "p": [
+      35.6,
+      42.9,
+      35.9,
+      42.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 12,
+     "p": [
+      50.1,
+      61.1,
+      50.5,
+      61.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 15,
+     "p": [
+      50.1,
+      61.1,
+      49.7,
+      60.9,
+      49.5,
+      60.7,
+      49.2,
+      60.6,
+      48.9,
+      60.4,
+      48.6,
+      60.2,
+      48.4,
+      60,
+      48.1,
+      59.7,
+      47.8,
+      59.5,
+      47.5,
+      59.3,
+      47.2,
+      59,
+      46.9,
+      58.8,
+      46.6,
+      58.5,
+      46.3,
+      58.2,
+      46,
+      58,
+      45.7,
+      57.7,
+      45.4,
+      57.4,
+      45.1,
+      57.1,
+      44.8,
+      56.8,
+      44.5,
+      56.5,
+      44.3,
+      56.2,
+      44,
+      55.9,
+      43.8,
+      55.7,
+      43.6,
+      55.4,
+      43.3,
+      55.1,
+      43.1,
+      54.8,
+      42.9,
+      54.5,
+      42.7,
+      54.2,
+      42.5,
+      54,
+      42.3,
+      53.6,
+      42.1,
+      53.3,
+      41.9,
+      53
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 3,
+     "p": [
+      50.1,
+      61.1,
+      50.2,
+      61.4,
+      50.5,
+      61.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "",
+      "",
+      "1420|o|"
+     ],
+     "n": 10,
+     "p": [
+      50.5,
+      61.3,
+      50.8,
+      61.5,
+      51.1,
+      61.6,
+      51.4,
+      61.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 5,
+     "p": [
+      50.5,
+      61.3,
+      50.9,
+      61.8,
+      51.4,
+      61.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 14,
+     "p": [
+      51.4,
+      61.8,
+      51.8,
+      61.9,
+      52.1,
+      62,
+      52.4,
+      62,
+      52.7,
+      62.1,
+      52.9,
+      62.1,
+      53.2,
+      62.3,
+      53.5,
+      62.2,
+      53.8,
+      62.3,
+      54.1,
+      62.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 13,
+     "p": [
+      35.9,
+      42.9,
+      36.1,
+      43.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "n": 12,
+     "p": [
+      35.9,
+      42.9,
+      35.6,
+      42.5,
+      35.4,
+      42.1,
+      35.1,
+      41.6,
+      34.9,
+      41.2,
+      34.7,
+      40.8,
+      34.4,
+      40.4,
+      34.2,
+      40,
+      34,
+      39.6,
+      33.8,
+      39.2,
+      33.6,
+      38.8,
+      33.3,
+      38.4,
+      33.1,
+      38,
+      33,
+      37.6,
+      32.8,
+      37.2,
+      32.6,
+      36.9,
+      32.4,
+      36.5,
+      32.2,
+      36.2,
+      32,
+      35.7,
+      31.8,
+      35.2,
+      31.6,
+      34.7,
+      31.3,
+      34.2,
+      31.1,
+      33.7,
+      30.9,
+      33.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 2,
+     "p": [
+      36.1,
+      43.3,
+      36.3,
+      44.1,
+      36.8,
+      44.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "",
+      "",
+      "1420|o|Die stille Küste"
+     ],
+     "n": 11,
+     "p": [
+      36.1,
+      43.3,
+      36.3,
+      43.7,
+      36.6,
+      44.1,
+      36.8,
+      44.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 10,
+     "p": [
+      61.8,
+      64.1,
+      62,
+      64.6,
+      61.9,
+      65,
+      61.7,
+      64.7,
+      61.8,
+      64.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      ""
+     ],
+     "n": 7,
+     "p": [
+      61.8,
+      64.1,
+      61.5,
+      63.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 14,
+     "p": [
+      36.8,
+      44.6,
+      37,
+      45,
+      37.3,
+      45.4,
+      37.5,
+      45.8,
+      37.8,
+      46.2,
+      38,
+      46.6,
+      38.2,
+      46.9,
+      38.4,
+      47.3,
+      38.6,
+      47.7,
+      38.9,
+      48,
+      39.1,
+      48.4,
+      39.3,
+      48.7,
+      39.5,
+      49,
+      39.5,
+      49.3,
+      39.8,
+      49.6,
+      40.1,
+      50.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "",
+      "1420|o|"
+     ],
+     "n": 8,
+     "p": [
+      54.1,
+      62.4,
+      54.4,
+      62.4,
+      54.7,
+      62.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 4,
+     "p": [
+      54.1,
+      62.4,
+      54.7,
+      62.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 7,
+     "p": [
+      54.7,
+      62.5,
+      55.2,
+      62.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 5,
+     "p": [
+      54.7,
+      62.5,
+      54.9,
+      62.5,
+      55.2,
+      62.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 4,
+     "p": [
+      55.2,
+      62.5,
+      55.7,
+      62.6,
+      56.1,
+      62.6,
+      56.8,
+      62.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "",
+      "",
+      "",
+      "1420|o|"
+     ],
+     "n": 6,
+     "p": [
+      55.2,
+      62.5,
+      55.4,
+      62.7,
+      55.9,
+      62.7,
+      56.4,
+      62.7,
+      56.8,
+      62.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 5,
+     "p": [
+      57.4,
+      62.3,
+      57,
+      62.4,
+      56.8,
+      62.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 10,
+     "p": [
+      57.4,
+      62.3,
+      57.9,
+      62.1,
+      58.2,
+      61.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "",
+      "1420|o|"
+     ],
+     "n": 6,
+     "p": [
+      57.4,
+      62.3,
+      57.2,
+      62.5,
+      56.8,
+      62.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "",
+      "1420|o|"
+     ],
+     "n": 8,
+     "p": [
+      58.2,
+      61.9,
+      58.6,
+      61.8,
+      58.9,
+      61.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 4,
+     "p": [
+      58.2,
+      61.9,
+      58.9,
+      61.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 11,
+     "p": [
+      58.9,
+      61.7,
+      59.1,
+      61.6,
+      59.4,
+      61.4,
+      59.6,
+      61.2,
+      60,
+      60.9,
+      60.3,
+      60.5,
+      60.6,
+      60.6,
+      60.8,
+      60.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "",
+      "",
+      "1420|o|"
+     ],
+     "n": 3,
+     "p": [
+      60,
+      60.5,
+      60.3,
+      60.1,
+      60.3,
+      59.8,
+      60.8,
+      60.1,
+      60.8,
+      60.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 15,
+     "p": [
+      40.6,
+      51,
+      40.9,
+      51.5,
+      41.2,
+      51.9,
+      41.4,
+      52.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "",
+      "1420|o|"
+     ],
+     "n": 14,
+     "p": [
+      41.4,
+      52.3,
+      41.7,
+      52.6,
+      41.9,
+      53
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 1,
+     "p": [
+      41.4,
+      52.3,
+      41.9,
+      53
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 1,
+     "p": [
+      61.4,
+      62.1,
+      61,
+      61.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 1,
+     "p": [
+      58.2,
+      61.9,
+      57.4,
+      62.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 6,
+     "p": [
+      30.7,
+      32.9,
+      30.9,
+      33.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 1,
+     "p": [
+      40.6,
+      51,
+      40.1,
+      50.4
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1420,
+   "name": "Tirisfal"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Die Verfallene Fähre",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee"
+     ],
+     "n": 1,
+     "p": [
+      51.8,
+      34.6,
+      52.1,
+      34.5,
+      52.5,
+      34.5,
+      52.8,
+      34.6,
+      53.1,
+      34.6,
+      53.5,
+      34.6,
+      53.8,
+      34.6,
+      54.1,
+      34.7,
+      54.4,
+      34.8,
+      54.7,
+      34.7,
+      55,
+      34.6,
+      55.3,
+      34.7,
+      55.6,
+      34.7,
+      55.9,
+      34.8,
+      56.2,
+      34.8,
+      56.6,
+      34.9,
+      56.9,
+      34.9,
+      57.2,
+      34.9,
+      57.5,
+      34.9,
+      57.8,
+      35.1,
+      58.1,
+      35.2,
+      58.4,
+      35.3,
+      58.6,
+      35.6,
+      58.8,
+      36,
+      59.1,
+      36,
+      59.5,
+      36.1,
+      59.8,
+      36.2,
+      60.2,
+      36.3,
+      60.6,
+      36.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 2,
+     "p": [
+      44.9,
+      41.8,
+      44.6,
+      41.3,
+      44.1,
+      40.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 2,
+     "p": [
+      44.9,
+      41.8,
+      45.1,
+      42,
+      45.4,
+      42.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 2,
+     "p": [
+      44.9,
+      41.8,
+      44.5,
+      41.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      44.9,
+      41.8,
+      45.4,
+      42.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 1,
+     "p": [
+      44.9,
+      41.8,
+      45.3,
+      41.7,
+      45.6,
+      41.6,
+      46,
+      41.3,
+      46.4,
+      41.3,
+      46.7,
+      41.1,
+      46.9,
+      40.7,
+      47.2,
+      40.3,
+      47.5,
+      39.9,
+      47.9,
+      39.5,
+      48.1,
+      39.2,
+      48.4,
+      38.8,
+      48.7,
+      38.5,
+      49,
+      38.2,
+      49.2,
+      37.8,
+      49.5,
+      37.5,
+      49.8,
+      37.2,
+      50,
+      36.8,
+      50.2,
+      36.4,
+      50.5,
+      36,
+      50.7,
+      35.6,
+      51.1,
+      35.3,
+      51.4,
+      35.1,
+      51.6,
+      34.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 5,
+     "p": [
+      44.1,
+      41.4,
+      44.1,
+      40.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 3,
+     "p": [
+      44.1,
+      41.4,
+      44.5,
+      41.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      44.1,
+      41.4,
+      43.9,
+      41.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 2,
+     "p": [
+      44.1,
+      40.4,
+      44.1,
+      40.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      44.1,
+      40.4,
+      44.4,
+      40.1,
+      44.5,
+      39.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 3,
+     "p": [
+      44.1,
+      40.4,
+      44.3,
+      40.5,
+      44.1,
+      40.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 2,
+     "p": [
+      44.1,
+      40.4,
+      43.8,
+      40.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 6,
+     "p": [
+      44.1,
+      40.4,
+      44.1,
+      39.9,
+      44.5,
+      39.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 3,
+     "p": [
+      45.4,
+      42.2,
+      45.7,
+      42.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 2,
+     "p": [
+      43.6,
+      41.1,
+      44.1,
+      40.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      43.6,
+      41.1,
+      43.9,
+      41.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      43.6,
+      41.1,
+      43.3,
+      40.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 3,
+     "p": [
+      43.6,
+      41.1,
+      43.4,
+      41.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      43.6,
+      41.1,
+      43.8,
+      40.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      43.8,
+      40.7,
+      44.1,
+      40.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      43.8,
+      40.7,
+      43.3,
+      40.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      43.8,
+      40.7,
+      43.9,
+      41.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|d|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 2,
+     "p": [
+      44.7,
+      39.2,
+      44.5,
+      39.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 2,
+     "p": [
+      43.3,
+      40.7,
+      43,
+      40.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 1,
+     "p": [
+      69.4,
+      44.8,
+      68.9,
+      45.1,
+      68.4,
+      45.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 3,
+     "p": [
+      68.7,
+      45.3,
+      69,
+      45.4,
+      68.9,
+      46,
+      68.6,
+      46.1,
+      68.3,
+      45.7,
+      68.4,
+      45.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      44.5,
+      41.7,
+      43.9,
+      41.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      44.5,
+      41.7,
+      44.1,
+      40.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 2,
+     "p": [
+      60.6,
+      36.1,
+      60.9,
+      36.4,
+      61.1,
+      36.7,
+      61.4,
+      36.9,
+      61.7,
+      37.1,
+      62,
+      37.4,
+      62.3,
+      37.4,
+      62.6,
+      37.7,
+      62.9,
+      38,
+      63.2,
+      38.3,
+      63.4,
+      38.6,
+      63.7,
+      38.8,
+      64,
+      39.2,
+      64.2,
+      39.4,
+      64.4,
+      39.9,
+      64.4,
+      40.4,
+      64.5,
+      40.8,
+      64.5,
+      41.3,
+      64.3,
+      41.7,
+      64.4,
+      42.1,
+      64.7,
+      42.5,
+      64.9,
+      42.8,
+      65.1,
+      43.2,
+      65.3,
+      43.7,
+      65.5,
+      44,
+      65.6,
+      44.5,
+      65.6,
+      45,
+      65.8,
+      45.3,
+      66,
+      45.7,
+      66.3,
+      46.1,
+      66.6,
+      46,
+      66.9,
+      46.1,
+      67.2,
+      45.7,
+      67.4,
+      45.5,
+      67.7,
+      45.1,
+      67.9,
+      44.9,
+      68.4,
+      45.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee",
+      "1421|o|Der Lordameresee"
+     ],
+     "n": 1,
+     "p": [
+      60.6,
+      36.1,
+      60.3,
+      35.8,
+      60,
+      35.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      44.8,
+      39.6,
+      44.5,
+      39.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 3,
+     "p": [
+      69.3,
+      43.2,
+      69.2,
+      43.8,
+      69.3,
+      44.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 1,
+     "p": [
+      68.9,
+      45.1,
+      69,
+      45.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      68.9,
+      45.1,
+      69.3,
+      44.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 2,
+     "p": [
+      68.9,
+      45.1,
+      69.3,
+      45.5,
+      69.4,
+      44.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      "1421|o|",
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 1,
+     "p": [
+      68.9,
+      45.1,
+      68.7,
+      45.3,
+      68.4,
+      45.1,
+      69,
+      45.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1421|o|"
+     ],
+     "n": 2,
+     "p": [
+      69.3,
+      44.3,
+      69.4,
+      44.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1421|o|",
+      "1421|o|"
+     ],
+     "n": 1,
+     "p": [
+      69,
+      45.4,
+      69.4,
+      44.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      "",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      43.3,
+      40.7,
+      42.7,
+      41.1,
+      43,
+      40.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      44.1,
+      39.9,
+      44.3,
+      40.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1421|o|Das Grabmal",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      44.6,
+      41.3,
+      44.3,
+      40.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "",
+      "1421|o|Das Grabmal",
+      "1421|o|Das Grabmal"
+     ],
+     "n": 1,
+     "p": [
+      44.3,
+      40.5,
+      44.7,
+      41,
+      45,
+      41.4,
+      45.3,
+      41.7,
+      45.4,
+      42.2
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1421,
+   "name": "Silberwald"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 8,
+     "p": [
+      60.4,
+      19.5,
+      60.2,
+      18.8,
+      60.6,
+      19,
+      60.9,
+      19.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 3,
+     "p": [
+      60.4,
+      19.5,
+      60.6,
+      19.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 2,
+     "p": [
+      60.4,
+      19.5,
+      60,
+      19.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      60.4,
+      19.5,
+      60.9,
+      20.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      60,
+      19.9,
+      59.2,
+      19.3,
+      58.7,
+      19.2,
+      58.3,
+      19
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 5,
+     "p": [
+      60,
+      19.9,
+      59.6,
+      20.7,
+      59.2,
+      21.1,
+      59,
+      21.7,
+      58.6,
+      22,
+      58.2,
+      22.3,
+      57.7,
+      22.4,
+      57.7,
+      23.1,
+      57.4,
+      23.1,
+      57.1,
+      23.6,
+      56.9,
+      24.8,
+      56.2,
+      25.2,
+      56,
+      25.8,
+      55.8,
+      26.4,
+      55.5,
+      27,
+      55.1,
+      28.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 8,
+     "p": [
+      60,
+      19.9,
+      60.6,
+      19.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 8,
+     "p": [
+      61.6,
+      20.5,
+      62.1,
+      20.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 2,
+     "p": [
+      61.6,
+      20.5,
+      60.9,
+      20.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      61.6,
+      20.5,
+      62.1,
+      19.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 2,
+     "p": [
+      61.6,
+      20.5,
+      61.7,
+      19.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 9,
+     "p": [
+      61.6,
+      20.5,
+      61.3,
+      20.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      62.1,
+      20.4,
+      61.3,
+      20.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      ""
+     ],
+     "n": 4,
+     "p": [
+      62.1,
+      20.4,
+      62.6,
+      20.3,
+      63.1,
+      20.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      62.1,
+      20.4,
+      62.1,
+      19.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 2,
+     "p": [
+      62.1,
+      20.4,
+      61.8,
+      21
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 2,
+     "p": [
+      62.1,
+      20.4,
+      61.7,
+      19.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 6,
+     "p": [
+      44.6,
+      28.7,
+      44,
+      28.6,
+      43.7,
+      29.1,
+      43.7,
+      30.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 9,
+     "p": [
+      44.6,
+      28.7,
+      44.8,
+      29.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 12,
+     "p": [
+      44.6,
+      28.7,
+      45,
+      28.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      44.6,
+      28.7,
+      44.3,
+      29.2,
+      44.1,
+      30.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 8,
+     "p": [
+      45,
+      28.2,
+      44.7,
+      27.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 10,
+     "p": [
+      45,
+      28.2,
+      45.1,
+      28.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 2,
+     "p": [
+      45,
+      28.2,
+      44.2,
+      27.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 14,
+     "p": [
+      62.1,
+      19.9,
+      61.7,
+      19.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 12,
+     "p": [
+      61.7,
+      19.9,
+      61.3,
+      20.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|d|Tarrens Mühle"
+     ],
+     "n": 3,
+     "p": [
+      61.7,
+      19.9,
+      61.5,
+      19.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 3,
+     "p": [
+      61.3,
+      20.1,
+      60.6,
+      19.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 8,
+     "p": [
+      61.3,
+      20.1,
+      60.9,
+      20.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 3,
+     "p": [
+      61.3,
+      20.1,
+      61.2,
+      20.6,
+      60.7,
+      20.6,
+      60.9,
+      20.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 9,
+     "p": [
+      61.3,
+      20.1,
+      60.9,
+      19.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      44.8,
+      29.5,
+      44.5,
+      29.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      44.8,
+      29.5,
+      45.1,
+      28.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 6,
+     "p": [
+      44.8,
+      29.5,
+      44.9,
+      29.9,
+      44.5,
+      29.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 2,
+     "p": [
+      44.8,
+      29.5,
+      45.3,
+      29.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 3,
+     "p": [
+      44.5,
+      29.9,
+      44.1,
+      30.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 10,
+     "p": [
+      44.1,
+      30.1,
+      43.7,
+      30.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 3,
+     "p": [
+      42.9,
+      32.4,
+      42.4,
+      33.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 5,
+     "p": [
+      42.9,
+      32.4,
+      43,
+      33.1,
+      42.4,
+      33.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 12,
+     "p": [
+      42.9,
+      32.4,
+      42.8,
+      31.9,
+      42.9,
+      31.3,
+      43.2,
+      30.8,
+      43.7,
+      30.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 4,
+     "p": [
+      50.5,
+      31.8,
+      50.8,
+      31.2,
+      51.4,
+      31.4,
+      51.6,
+      30.9,
+      52,
+      30.5,
+      52.6,
+      30.5,
+      53,
+      30.4,
+      53.4,
+      30.2,
+      53.9,
+      29.3,
+      54.2,
+      29.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 4,
+     "p": [
+      50.5,
+      31.8,
+      51.2,
+      32.1,
+      51.8,
+      31.9,
+      52.1,
+      31.5,
+      52.6,
+      31.3,
+      53,
+      31,
+      53.4,
+      30.8,
+      53.8,
+      30,
+      54.2,
+      29.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill"
+     ],
+     "n": 5,
+     "p": [
+      50.5,
+      31.8,
+      50,
+      31.9,
+      49.6,
+      32.5,
+      49.1,
+      32.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 2,
+     "p": [
+      58.2,
+      25.3,
+      57.8,
+      25.6,
+      57.6,
+      26.2,
+      57.2,
+      26.7,
+      56.7,
+      27.1,
+      56.3,
+      27.5,
+      55.9,
+      28.1,
+      55.5,
+      28.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      ""
+     ],
+     "n": 4,
+     "p": [
+      42.4,
+      33.2,
+      42.2,
+      32.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 8,
+     "p": [
+      60.9,
+      20.2,
+      60.6,
+      19.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      60.9,
+      20.2,
+      60.3,
+      20.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 2,
+     "p": [
+      54.2,
+      17.8,
+      54.8,
+      17.7,
+      55.2,
+      17.9,
+      55.7,
+      18.5,
+      55.9,
+      18.8,
+      56.1,
+      19.4,
+      56.1,
+      20.1,
+      56,
+      20.8,
+      56.1,
+      21.5,
+      56.1,
+      22.2,
+      55.7,
+      22.6,
+      55.7,
+      23.3,
+      55.7,
+      24
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 2,
+     "p": [
+      54.2,
+      17.8,
+      54.1,
+      17.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|",
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 1,
+     "p": [
+      54.2,
+      17.8,
+      54.6,
+      18.1,
+      55,
+      18.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad"
+     ],
+     "n": 2,
+     "p": [
+      49.1,
+      32.4,
+      48.2,
+      32.5,
+      47.8,
+      33,
+      47.6,
+      33.7,
+      47.2,
+      33.1,
+      46.6,
+      33.7,
+      46.6,
+      34.4,
+      46.3,
+      34.8,
+      45.8,
+      35.1,
+      45.5,
+      35.6,
+      45.1,
+      36.3,
+      44.7,
+      36.5,
+      43.9,
+      36.8,
+      43.5,
+      37,
+      42.9,
+      36.4,
+      42.6,
+      36,
+      42,
+      35.4,
+      41.7,
+      35.2,
+      41.2,
+      34.8,
+      40.8,
+      34.3,
+      40.4,
+      33.8,
+      40,
+      33.3,
+      39.6,
+      32.8,
+      39.1,
+      32,
+      38.7,
+      31.5,
+      38.4,
+      31.2,
+      38.1,
+      30.8,
+      37.6,
+      30.6,
+      37.1,
+      30.5,
+      36.6,
+      30.4,
+      36.8,
+      29.6,
+      36.9,
+      28.9,
+      37.2,
+      28.2,
+      37.6,
+      27.7,
+      37.9,
+      27.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill"
+     ],
+     "n": 3,
+     "p": [
+      49.1,
+      32.4,
+      48.7,
+      32.2,
+      48.1,
+      32,
+      47.7,
+      31.8,
+      47.5,
+      32.3,
+      46.9,
+      32.3,
+      46.4,
+      32.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad"
+     ],
+     "n": 2,
+     "p": [
+      26.6,
+      30.1,
+      27.4,
+      29.8,
+      27.8,
+      29.2,
+      27.7,
+      28.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      60.6,
+      19.8,
+      60.9,
+      19.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|",
+      ""
+     ],
+     "n": 2,
+     "p": [
+      55.5,
+      28.4,
+      55.4,
+      27.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 2,
+     "p": [
+      55.5,
+      28.4,
+      55.1,
+      28.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|",
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 4,
+     "p": [
+      55.5,
+      28.4,
+      54.8,
+      28.9,
+      54.6,
+      29.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad"
+     ],
+     "n": 1,
+     "p": [
+      38.1,
+      26,
+      37.7,
+      26.1,
+      37.9,
+      27.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad"
+     ],
+     "n": 2,
+     "p": [
+      38.1,
+      26,
+      38.4,
+      25.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad",
+      "1424|o|Die Felder von Hillsbrad"
+     ],
+     "n": 3,
+     "p": [
+      38.1,
+      26,
+      38.2,
+      26.5,
+      37.9,
+      27.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill"
+     ],
+     "n": 3,
+     "p": [
+      46.4,
+      32.4,
+      46.1,
+      32.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|Darrow Hill",
+      "1424|o|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 6,
+     "p": [
+      46.4,
+      32.4,
+      46.1,
+      31.7,
+      45.8,
+      31.4,
+      45.4,
+      31.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 4,
+     "p": [
+      54.2,
+      29.8,
+      54.6,
+      29.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 7,
+     "p": [
+      44.2,
+      27.6,
+      44.7,
+      27.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      44.2,
+      27.6,
+      43.8,
+      27.5,
+      44.7,
+      27.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|o|",
+      "1424|o|"
+     ],
+     "n": 1,
+     "p": [
+      54.6,
+      29.3,
+      55.1,
+      28.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 6,
+     "p": [
+      45.4,
+      31.2,
+      45.4,
+      30.6,
+      45.3,
+      30,
+      45.3,
+      29.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 4,
+     "p": [
+      45.4,
+      31.2,
+      44.9,
+      31.2,
+      44.5,
+      31.2,
+      43.7,
+      30.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1424|d|Darrow Hill",
+      "1424|d|Darrow Hill"
+     ],
+     "n": 9,
+     "p": [
+      45.3,
+      29.3,
+      45.1,
+      28.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1424|o|Darrow Hill",
+      ""
+     ],
+     "n": 2,
+     "p": [
+      45,
+      36.8,
+      44.7,
+      36.5,
+      44.4,
+      37.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      61.8,
+      21,
+      61.6,
+      20.5,
+      62.6,
+      20.3,
+      62.4,
+      19.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1424|o|Tarrens Mühle",
+      "1424|o|Tarrens Mühle"
+     ],
+     "n": 1,
+     "p": [
+      61.2,
+      20.6,
+      61.7,
+      19.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1424|o|Die Felder von Hillsbrad"
+     ],
+     "n": 1,
+     "p": [
+      38.1,
+      31.4,
+      38.4,
+      31.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1424|o|Tarrens Mühle",
+      "",
+      ""
+     ],
+     "n": 2,
+     "p": [
+      62.4,
+      19.8,
+      62.1,
+      19.9,
+      62.4,
+      19.3,
+      62.4,
+      19.8
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1424,
+   "name": "Vorgebirge von Hillsbrad"
+  },
+  {
+   "edges": [
+    {
+     "n": 1,
+     "p": [
+      78.7,
+      80.5,
+      78.4,
+      80.9,
+      78.1,
+      81.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      78.1,
+      81.4,
+      78,
+      81.9,
+      77.7,
+      82,
+      78.1,
+      81.4
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1425,
+   "name": "Hinterland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1441|o|Illusionenrennbahn",
+      "",
+      "1441|o|Illusionenrennbahn"
+     ],
+     "n": 5,
+     "p": [
+      77.8,
+      76.5,
+      78,
+      76.5,
+      78,
+      77.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 1,
+     "p": [
+      83.7,
+      68.3,
+      83.7,
+      68.7,
+      83.7,
+      69.2,
+      83.7,
+      69.7,
+      83.6,
+      70.3,
+      83.6,
+      70.9,
+      83.6,
+      71.4,
+      83.6,
+      71.9,
+      83.6,
+      72.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      87.4,
+      61.8,
+      87.4,
+      62.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      87.1,
+      66.1,
+      86.7,
+      66.6,
+      86.6,
+      67.2,
+      86.3,
+      67.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      87.1,
+      66.1,
+      87.3,
+      66.5,
+      87.6,
+      66.5,
+      87.9,
+      66.3,
+      87.9,
+      65.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      87.1,
+      66.1,
+      86.9,
+      65.7,
+      87.4,
+      66,
+      87.6,
+      66,
+      87.9,
+      65.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      89.2,
+      68.1,
+      89,
+      68.5,
+      89.1,
+      68.9,
+      88.8,
+      68.9,
+      88.5,
+      68.8,
+      88.2,
+      68.7,
+      87.8,
+      68.4,
+      87.3,
+      68,
+      87.1,
+      68.3,
+      86.8,
+      68,
+      86.6,
+      67.6,
+      86.3,
+      67.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      82.9,
+      56,
+      82.5,
+      55.6,
+      82.3,
+      55.3,
+      82,
+      55,
+      81.8,
+      55.3,
+      81.6,
+      56
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 3,
+     "p": [
+      45.4,
+      49.7,
+      45.9,
+      49.9,
+      46.3,
+      49.5,
+      46.6,
+      49.3,
+      46.9,
+      49
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      59.5,
+      58.5,
+      59.7,
+      58.8,
+      60,
+      59
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      61,
+      58.9,
+      60.9,
+      58.4,
+      60.7,
+      57.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      67.7,
+      84.3,
+      67.4,
+      84.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      64.8,
+      85.7,
+      65.2,
+      85.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      64.8,
+      85.7,
+      65,
+      85.4,
+      65.2,
+      85.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      64.8,
+      85.7,
+      64.2,
+      85.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 4,
+     "p": [
+      64.8,
+      85.7,
+      64.5,
+      85.9,
+      64.2,
+      85.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      64.8,
+      85.7,
+      65.5,
+      85.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      75,
+      58,
+      75.3,
+      58
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      75,
+      58,
+      74.9,
+      57.5,
+      74.9,
+      57,
+      74.5,
+      56.5,
+      74.4,
+      56.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      75,
+      58,
+      75.6,
+      57.9,
+      76.1,
+      58.1,
+      76.5,
+      58.5,
+      76.6,
+      59.1,
+      76.4,
+      59.4,
+      76.1,
+      59.8,
+      75.8,
+      60.1,
+      75.6,
+      60.4,
+      75.1,
+      60.5,
+      75,
+      61.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      82.9,
+      79.7,
+      82.4,
+      79.4,
+      82.2,
+      79,
+      82,
+      78.7,
+      81.8,
+      78.4,
+      81.4,
+      77.9,
+      81.1,
+      77.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      82.9,
+      79.7,
+      82.9,
+      80.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      82.9,
+      79.7,
+      83.1,
+      79.4,
+      83.3,
+      79.1,
+      83.5,
+      78.8,
+      83.9,
+      78.3,
+      84,
+      77.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      47.1,
+      48.8,
+      47.1,
+      48.4,
+      47.2,
+      47.9,
+      47.4,
+      47.6,
+      47.2,
+      47.4,
+      46.9,
+      47.1,
+      46.6,
+      46.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      68.8,
+      66.6,
+      68.9,
+      65.8,
+      69.1,
+      65.4,
+      69.4,
+      64.9,
+      69.2,
+      64.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      64.2,
+      85.8,
+      63.9,
+      85.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      76.9,
+      70.2,
+      76.7,
+      69.8,
+      76.8,
+      69.3,
+      76.7,
+      68.7,
+      76.3,
+      68.4,
+      76.1,
+      68,
+      75.9,
+      67.5,
+      75.8,
+      67.1,
+      75.5,
+      66.8,
+      75.3,
+      66.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      76.9,
+      70.2,
+      76.9,
+      69.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 3,
+     "p": [
+      76.9,
+      70.2,
+      77.1,
+      70.5,
+      77.2,
+      70.9,
+      77.2,
+      71.3,
+      77.4,
+      71.8,
+      77.4,
+      72.1,
+      77.7,
+      72.6,
+      77.9,
+      73,
+      78,
+      73.5,
+      77.8,
+      74.2,
+      78,
+      74.5,
+      78,
+      75,
+      78,
+      75.5,
+      78,
+      76,
+      78,
+      76.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      85.8,
+      61.1,
+      85.7,
+      60.6,
+      85.8,
+      60.3,
+      86.1,
+      60.5,
+      86.4,
+      60.7,
+      86.8,
+      60.9,
+      87,
+      61.2,
+      87.2,
+      61.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      67.1,
+      82.8,
+      67.2,
+      83.3,
+      67,
+      83.6,
+      66.8,
+      83.9,
+      67.1,
+      84,
+      67.4,
+      84.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      67.5,
+      83.6,
+      67.3,
+      83.8,
+      67.4,
+      84.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      84.2,
+      62.8,
+      83.9,
+      63,
+      83.6,
+      63.2,
+      83.3,
+      63.5,
+      83.6,
+      63.7,
+      84.1,
+      64,
+      84.2,
+      63.6,
+      84.3,
+      63.1,
+      84.4,
+      63.8,
+      84.6,
+      64.1,
+      85,
+      64.6,
+      85.4,
+      65.2,
+      85.7,
+      65.5,
+      85.9,
+      65.9,
+      86.1,
+      66.4,
+      86.2,
+      66.9,
+      86.3,
+      67.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      83.4,
+      64,
+      83.2,
+      64.3,
+      83,
+      64.7,
+      82.9,
+      65.1,
+      82.9,
+      65.6,
+      82.9,
+      66,
+      83,
+      66.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      74.5,
+      61.3,
+      75,
+      61.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      60.3,
+      59.2,
+      60.5,
+      59.2,
+      60.9,
+      59.3,
+      61.4,
+      59.4,
+      61.2,
+      59.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      62.5,
+      60.1,
+      62.8,
+      60.2,
+      63.1,
+      60.4,
+      63.4,
+      60.6,
+      63.8,
+      60.9,
+      64.3,
+      61.5,
+      64.8,
+      61.3,
+      65.2,
+      61.6,
+      65.4,
+      62.1,
+      65.8,
+      62.1,
+      66.3,
+      62.1,
+      66.6,
+      62.2,
+      66.9,
+      62.3,
+      67.2,
+      62.4,
+      67.5,
+      62.5,
+      67.8,
+      62.7,
+      68.1,
+      62.9,
+      68.4,
+      63.3,
+      68.6,
+      63.6,
+      68.9,
+      63.9,
+      69.2,
+      64.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 3,
+     "p": [
+      65.5,
+      86.4,
+      65.7,
+      86.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      67.8,
+      85.9,
+      68.3,
+      85.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      67.8,
+      85.9,
+      67.5,
+      86.1,
+      67.2,
+      86.2,
+      66.9,
+      86.2,
+      66.5,
+      86.2,
+      66.2,
+      86.3,
+      65.7,
+      86.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      67.8,
+      85.9,
+      67.7,
+      85.3,
+      67.9,
+      84.9,
+      68.1,
+      84.6,
+      68.4,
+      84.4,
+      68.7,
+      84.4,
+      69,
+      84.4,
+      69.2,
+      84,
+      69.7,
+      83.6,
+      70,
+      83.2,
+      70.2,
+      82.9,
+      70.5,
+      82.6,
+      70.7,
+      82.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      87.9,
+      65.8,
+      88.1,
+      66
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      87.9,
+      65.8,
+      87.9,
+      65.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      87.2,
+      70.4,
+      87,
+      70.8,
+      87.5,
+      70.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      88.3,
+      77.2,
+      88.4,
+      77.8,
+      88.4,
+      78.3,
+      88.4,
+      79.1,
+      88.1,
+      79.3,
+      87.8,
+      79.5,
+      87.6,
+      79.8,
+      87.2,
+      79.8,
+      87,
+      80.1,
+      86.9,
+      80.6,
+      86.9,
+      81,
+      86.6,
+      81,
+      86.4,
+      80.7,
+      86.1,
+      80.4,
+      85.8,
+      80.1,
+      85.5,
+      80,
+      85.2,
+      79.8,
+      84.9,
+      79,
+      85,
+      78.5,
+      85,
+      78,
+      84.7,
+      78,
+      84.5,
+      77.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      84.3,
+      77.9,
+      84.2,
+      77.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      84.3,
+      77.9,
+      84.5,
+      77.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      84.3,
+      77.9,
+      84,
+      77.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      74.8,
+      61,
+      75.3,
+      61.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      65.7,
+      86.1,
+      65.5,
+      85.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      70.8,
+      64,
+      71.1,
+      63.9,
+      71.4,
+      64.1,
+      71.7,
+      64.3,
+      71.9,
+      64.7,
+      72.1,
+      65.1,
+      72.3,
+      64.6,
+      72.5,
+      64.3,
+      72.7,
+      63.9,
+      72.7,
+      63.5,
+      72.7,
+      63
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      84.5,
+      77.7,
+      84.2,
+      77.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      84,
+      77.9,
+      84.2,
+      77.4
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      75.2,
+      61.6,
+      75,
+      61.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      69.2,
+      64.5,
+      68.7,
+      64.3,
+      68.4,
+      64.2,
+      68.1,
+      64.2,
+      67.9,
+      64.2,
+      67.9,
+      64.7,
+      68,
+      65.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      65.5,
+      85.4,
+      65.2,
+      85.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      63.9,
+      85.7,
+      63.9,
+      86.1,
+      63.6,
+      85.9,
+      63.9,
+      85.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      84.2,
+      77.4,
+      84.2,
+      77,
+      84.1,
+      76.4,
+      84,
+      76,
+      84,
+      75.5,
+      83.8,
+      74.8,
+      83.7,
+      74.4,
+      83.7,
+      74,
+      83.6,
+      73.6,
+      83.7,
+      72.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      85,
+      68.5,
+      85.2,
+      68.2,
+      85.5,
+      68,
+      85.7,
+      67.7,
+      86,
+      67.4,
+      86.3,
+      67.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 2,
+     "p": [
+      75.2,
+      65.9,
+      75.1,
+      65.4,
+      75.1,
+      64.9,
+      74.9,
+      64.4,
+      74.9,
+      63.7,
+      74.8,
+      63.3,
+      74.8,
+      62.7,
+      74.7,
+      62.3,
+      74.4,
+      62,
+      74,
+      61.8,
+      73.6,
+      61.2,
+      73.2,
+      60.9,
+      72.8,
+      60.5,
+      72.5,
+      60.3,
+      72.4,
+      59.9,
+      72.1,
+      59.3,
+      72.2,
+      58.6,
+      72.2,
+      58.1,
+      72.3,
+      57.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      83.7,
+      72.8,
+      83.4,
+      72.6,
+      83.6,
+      72.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      83.7,
+      72.8,
+      83.6,
+      72.3
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1441,
+   "name": "Tausend Nadeln"
+  },
+  {
+   "edges": [
+    {
+     "n": 2,
+     "p": [
+      29.8,
+      66.9,
+      30,
+      67.4,
+      29.9,
+      68.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      30.2,
+      61.8,
+      30.5,
+      62.1
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1443,
+   "name": "Desolace"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      ""
+     ],
+     "n": 19,
+     "p": [
+      52.4,
+      67,
+      51.4,
+      68.7,
+      51.6,
+      70.3,
+      50.3,
+      70.4,
+      49.6,
+      69.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 22,
+     "p": [
+      54.7,
+      63,
+      53.8,
+      64.2,
+      53.2,
+      64.9,
+      52.4,
+      65.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 4,
+     "p": [
+      52.4,
+      70.3,
+      53.1,
+      69.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      ""
+     ],
+     "n": 3,
+     "p": [
+      51.6,
+      70.3,
+      52.4,
+      70.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "1454|o|Das Tal der Stärke",
+      ""
+     ],
+     "n": 5,
+     "p": [
+      52.3,
+      62.4,
+      52.6,
+      63.8,
+      52.4,
+      65.3,
+      52.4,
+      67
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 7,
+     "p": [
+      53.9,
+      69,
+      53.1,
+      69.8
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 41,
+     "p": [
+      40.5,
+      52.2,
+      41.1,
+      53.8,
+      42.1,
+      55.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 30,
+     "p": [
+      44.9,
+      60.2,
+      44.9,
+      62.2,
+      45.6,
+      64.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 36,
+     "p": [
+      44.4,
+      58.3,
+      43,
+      57.4,
+      42.1,
+      55.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|",
+      "1456|d|",
+      "1456|d|"
+     ],
+     "n": 23,
+     "p": [
+      42.1,
+      55.3,
+      44,
+      54.9,
+      44.8,
+      53.3,
+      45.5,
+      52.2,
+      46.4,
+      51.3
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1456,
+   "name": "Thunder Bluff"
+  },
+  {
+   "edges": [
+    {
+     "n": 2,
+     "p": [
+      58.8,
+      46.3,
+      59.8,
+      47.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle"
+     ],
+     "n": 7,
+     "p": [
+      68.6,
+      48.2,
+      69.7,
+      50.6,
+      70.9,
+      48.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 11,
+     "p": [
+      68.6,
+      48.2,
+      67.9,
+      46.9,
+      65.9,
+      48.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      ""
+     ],
+     "n": 5,
+     "p": [
+      68.6,
+      48.2,
+      69.5,
+      46.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 8,
+     "p": [
+      68.6,
+      48.2,
+      66.9,
+      49.6,
+      65.9,
+      50.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 3,
+     "p": [
+      43.7,
+      68.1,
+      43.9,
+      70.2,
+      44.9,
+      71.9,
+      46,
+      73.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 3,
+     "p": [
+      52.3,
+      43.5,
+      52.3,
+      45.8,
+      52.3,
+      48.2,
+      52.7,
+      50.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 7,
+     "p": [
+      69.6,
+      44.3,
+      71.6,
+      44.2,
+      73.6,
+      43.3,
+      72.9,
+      41.4,
+      71.3,
+      40.9,
+      70.2,
+      40.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 7,
+     "p": [
+      65.9,
+      52.3,
+      65.9,
+      50.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 7,
+     "p": [
+      69.6,
+      38.6,
+      67.9,
+      40.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 8,
+     "p": [
+      64.2,
+      46.6,
+      63.6,
+      48.7,
+      65,
+      49.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      ""
+     ],
+     "n": 5,
+     "p": [
+      66.2,
+      5.5,
+      65.2,
+      3.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 22,
+     "p": [
+      66.2,
+      5.5,
+      66.1,
+      7.7,
+      65.4,
+      10.6,
+      65.5,
+      12.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 5,
+     "p": [
+      66.2,
+      5.5,
+      66.5,
+      1.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 2,
+     "p": [
+      53.1,
+      53.9,
+      52.4,
+      55.5,
+      51.1,
+      56.8,
+      48.8,
+      57.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 19,
+     "p": [
+      66.3,
+      44.1,
+      66,
+      46.4,
+      65.9,
+      48.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 15,
+     "p": [
+      66.3,
+      44.1,
+      66.9,
+      42.1,
+      67.9,
+      40.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 1,
+     "p": [
+      66.3,
+      44.1,
+      67.9,
+      40.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 4,
+     "p": [
+      65,
+      49.6,
+      65.9,
+      50.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 7,
+     "p": [
+      65,
+      49.6,
+      65.9,
+      48.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Undercity",
+      "",
+      "",
+      ""
+     ],
+     "n": 12,
+     "p": [
+      65.9,
+      61.2,
+      65.9,
+      58.9,
+      66.2,
+      56.6,
+      66.3,
+      54.7,
+      67.9,
+      54.5,
+      70,
+      52.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 5,
+     "p": [
+      48.3,
+      59.6,
+      46.9,
+      58.8,
+      45.4,
+      58.2,
+      44.4,
+      59.8,
+      44.4,
+      62,
+      44.9,
+      64.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 9,
+     "p": [
+      65.5,
+      12.7,
+      66.3,
+      13.9,
+      66,
+      17.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 4,
+     "p": [
+      65.5,
+      12.7,
+      65.5,
+      15.1,
+      66,
+      17.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 4,
+     "p": [
+      68.3,
+      42.8,
+      67.9,
+      40.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 18,
+     "p": [
+      66,
+      17.1,
+      66.3,
+      18.8,
+      65.1,
+      21.4,
+      64.7,
+      23.5,
+      64.9,
+      25.6,
+      66.1,
+      27.7,
+      66.1,
+      32,
+      66.1,
+      34.3,
+      66.2,
+      36.6,
+      67.1,
+      38.4,
+      67.9,
+      40.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Das Handwerksviertel"
+     ],
+     "n": 7,
+     "p": [
+      65.9,
+      50.7,
+      65.9,
+      48.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 1,
+     "p": [
+      48.3,
+      59.6,
+      48.8,
+      57.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "1458|o|Die Kanäle",
+      "1458|o|Das Handwerksviertel",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      59.8,
+      47.7,
+      60.3,
+      49.4,
+      62.1,
+      50,
+      62.7,
+      47.4,
+      64.2,
+      46.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      52.7,
+      50.3,
+      53.1,
+      53.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      69.5,
+      46.6,
+      69.6,
+      42.6,
+      70.2,
+      40.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 4,
+     "p": [
+      52.3,
+      43.5,
+      54.8,
+      44,
+      56.3,
+      43.9,
+      57.7,
+      43.6,
+      58.8,
+      46.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      43.7,
+      68.1,
+      44.9,
+      64.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      70.9,
+      37.9,
+      71.3,
+      40.9,
+      69.6,
+      38.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1458|o|Das Handwerksviertel",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      69.6,
+      44.3,
+      66.3,
+      44.1,
+      68.3,
+      42.8
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  }
+ ]
+}
