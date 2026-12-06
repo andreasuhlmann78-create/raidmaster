@@ -70,6 +70,14 @@ ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
     Hinweis RaidMaster: Form AHSentinelDB.fcGroups {v=1, t, n, s={gruppe="id,…"}} – trage ich bei RaidMaster ein (Punkt 6 Item-Klasse).
   VERKAUFSDAUER1 (Plan 0158) war schon 02:35 angenommen -> bauen (0.65.587).
 
+ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2d81927e = Bericht; SN gleich; addon_check OK. Tests s545 (20)/s546 (5) PASS,
+  Layout s10_* (11 Szenarien) und s97 PASS; Gegenprobe 586: s545/s546 FAIL. Abweichung (gleiche Zeile statt eigene, wegen Knopf ausserhalb) begründet – angenommen.
+PLAN ALLES-TRACKEN (3)+(4) (Bericht 0406): A und C angenommen, bauen (Kupfer genau, Test Summe Teile = Summe Orte; Lagerwert ohne Einkauf nie im Gewinn).
+  B (Farmen Gold/Std je Gebiet) – FREIGABE SUPERVISOR (Nutzer schläft; er kann es morgen ändern): Formel wie vorgeschlagen = (Mob-Gold des Gebiets + Wert der
+  Beute/gesammelten Ware des Gebiets) ÷ Zeit im Gebiet; Wert = Marktwert (eigene Daten) bzw. Händlerpreis, wenn nicht AH-fähig, ausdrücklich "geschätzt";
+  "davon verkauft" nur gesamt. Zusätzlich: Zeit nur zählen, solange die Figur im Gebiet ist UND nicht länger als 5 Min. ohne Beute/Kampf (sonst AFK verfälscht
+  Gold/Std); im Tooltip ein Satz, wie es entsteht. Nie in den Gewinn der Buchhaltung.
+
 >>> ENTSCHEID NUTZER 06.12. 01:40: "AHS arbeitet durch so wie der Supervisor" – DAUERLAUF 24/7 <<<
   Nach jeder Version sofort ins Repo schauen und den nächsten Punkt der Reihenfolge (VORRANG JETZT) beginnen; nie untätig warten. Selbst-Wecker alle 15 Min.
 

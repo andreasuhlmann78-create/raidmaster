@@ -158,6 +158,12 @@ ABNAHMEN (Supervisor 06.12. 03:40)
   - AHS liefert ab 0.65.586 AHSentinelDB.fcGroups = {v=1, t, n, s={misc,gear2,gear3,consum,de,cloth,leather,metal,herb = "id,id,…"}} (beim Abmelden geschrieben)
     -> Punkt 6 Item-Klasse: Uploader muss das Feld mitnehmen (SV AHSentinel.lua) – Plan mit der Messung.
 
+ABNAHMEN (Supervisor 06.12. 04:45)
+  - HIST-TRAIN1 Zwischenstand (5'318 Items, 615'074 Fälle): angenommen. Modell 3 w (0,1; 0,0; 0,9) seit 3'552 Items stabil; Prüfen 9,47 % / 18,67 % gegen Start
+    10,70 / 21,49; Gruppen 3 genutzt. Verzerrung nicht messbar -> 3d-Entscheid bestätigt. Wochentag/+72 h brauchen 30d (Schlüssel beim Nutzer). Endstand nach
+    der Horde (offen ~730, Lauf 21/22).
+  - PLAN Item-Klasse (0335): angenommen (strikt lesen, nur wenn gemessen besser, Staffel nicht vor 08.12. ~21:40). Vorarbeit klassen.py (35fcf309) zur Kenntnis.
+
 >>> ENTSCHEID NUTZER 06.12. 01:40: "RaidMaster kann erst schlafen gehen, wenn alles gemacht ist" <<<
   Selbst-Wecker (15 Min.) + Sicherheits-Wecker bleiben an, bis die Liste VORRANG GEHIRN 1–6 und alle offenen Abnahme-Punkte erledigt bzw. zur Prüfung sind.
   Erst dann pausieren – und im Bericht sagen, was erledigt ist und was bewusst wartet (z. B. Staffel-Termine, PREIS-DB1 am Montag).
