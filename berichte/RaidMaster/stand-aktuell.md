@@ -47,7 +47,6 @@
 - 03.12. 15:20/15:38: AHledger-Tabelle unter ALLEN Uploadern der Gilde teilen (UP-FREMD-TEIL).
 - 01.12. 05:05: Fremdpreise über den Uploader (UP-FREMD1).
 - 01.12. 06:22: Preise übernehmen, solange erlaubt (Stufe B bis 09.12.).
-- 01.12. 06:27: Schalter auch bei den Offizieren an; 06:29: Offiziere informiert, keine Uploader-Meldung nötig.
 - 01.12. 17:27 (über Supervisor): AHledger-Nutzung geklärt – Frist entfällt (UP-FREMD1-C).
 
 ## Wichtig zu wissen
