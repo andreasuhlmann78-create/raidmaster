@@ -13,6 +13,11 @@ SICHTPRÜFUNG LIVE-ANZEIGE 0.65.593 IM SPIEL (Bild Nutzer 06.12. 10:37, Tausend 
   58s42c je 28,9 Min. = 1g21s – stimmt. Sicher/geschätzt getrennt wie freigegeben. ANGENOMMEN im Spiel. Kleinigkeit: Top-Zeile wird abgeschnitten ("Getupftes
   Musc… ×2, … Zierlicher In…") – bei 3 langen Namen lieber 2 Einträge oder Kürzung je Name.
 
+ABNAHME 0.65.597 (SICHT-593g Briefkasten, SICHT-593e Messung) – Supervisor 06.12. 13:35: angenommen. md5 c91ca539 = Bericht; geändert Books, Vollscan, UI_MarketView,
+  Locales, Version; SN gleich. s565 PASS 14/14, Gegenprobe 596 FAIL 3; s532 PASS. Ursache 593g belegt (Forever-Rechnung: Feld 5 = Menge, Feld 4 = Gesamt) –
+  Gewinn war nie betroffen, nur Anzeige/Abholtag. Abgleich mit dem echten Posteingang nur bei vollständig sichtbarem Posteingang, nur Markierungen – gut.
+  593e: ROH-1C-Messung beim nächsten Vollscan (NUTZER: Vollscan + Upload), erst dann Entscheid.
+
 ABNAHME 0.65.596 (AHS-HANDEL1 Messung + Abschluss, Live-Top) – Supervisor 06.12. 12:36: CODE ANGENOMMEN, Spielbeleg offen. md5 9f422e09 = Bericht; geändert Books,
   UI_FarmLive, Version; SN gleich. s561 PASS 14/14, s562 PASS 6/6, s272 PASS 28/28; Gegenprobe 595: s561/s562 FAIL. Abschluss wartet auf Gold/Taschen (max. 5 s),
   Rückfall "fenster" nur mit ERR_TRADE_COMPLETE, Gold-Abstimmung misst weiter das echte Gold – gut. NUTZER: 1 Verkauf + 1 Einkauf per Handel, Upload -> HANDEL-Zeilen.

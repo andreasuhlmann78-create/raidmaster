@@ -229,6 +229,10 @@ ERSTER VOLLGAS-LAUF (Supervisor 06.12. 08:56): Lauf 47623117508 (07:29–07:52 U
   in Sicherungen, Zeit in Pausen. Erst messen, dann ändern; Grenze 285/Min. und Schutz bleiben. Kette NICHT anhalten (läuft fehlerfrei).
   Schätzung bei 66/Min.: offen ~23'500 Abrufe (pvp 5'807 + normal 7'215 + rp 5'610 + rppvp 4'845) ≈ 6 Std. + Sicherungen -> fertig ~15–16 Uhr Zürich.
 
+ALLIANZ rppvp (Supervisor 06.12. 13:35): Lauf 47646664777 nur 25/Min. (Antwort-Median 2,21 s!), 0× 429; rppvp 3'277 geholt, offen 1'394; Lauf läuft weiter.
+  AHledger antwortet heute Mittag deutlich langsamer – Verdacht, zu messen: unsere Last (2 gleichzeitig) oder deren Server. Bei Median > 1,5 s in einem Lauf
+  bitte automatisch auf 1 gleichzeitigen Abruf zurück (Teil des Befunds TEMPO).
+
 ALLIANZ-GESCHICHTE STAND (Supervisor 06.12. 12:36): pvp 7'285, normal 7'195, rp 5'610 komplett (je 7d, 0× 429 über alle Läufe); rppvp (4'845) läuft seit 11:36 UTC
   (Lauf 47644688092, von Hand angestossen – Marktwechsel-Befund weiter offen, 3× von Hand). Tempo je Lauf 57–181/Min. je nach Antwortzeit AHledger.
   Training 11 UTC wartete in der Schlange, bis gs-lang frei war (historie und training teilen einen Runner) – lief dann grün. Hinweis: beides auf gs-lang ->
