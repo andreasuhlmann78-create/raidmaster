@@ -316,9 +316,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Desolace (1443)
 
-- Wegstücke 1294, Knoten 1908, zusammenhängende Teile 7
+- Wegstücke 1295, Knoten 1909, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1756 Knoten, Bereich 20–81 / 16–97
+  - Teil 1: 1757 Knoten, Bereich 20–81 / 16–97
   - Teil 2: 118 Knoten, Bereich 30–36 / 9–32
   - Teil 3: 22 Knoten, Bereich 30–34 / 54–63
   - Teil 4: 5 Knoten, Bereich 47–47 / 55–57
@@ -346,9 +346,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 170, Knoten 651, zusammenhängende Teile 2
+- Wegstücke 188, Knoten 654, zusammenhängende Teile 2
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 650 Knoten, Bereich 29–69 / 11–61
+  - Teil 1: 653 Knoten, Bereich 29–69 / 11–61
   - Teil 2: 1 Knoten, Bereich 46–46 / 35–35
 - **Widerspruch:** gesperrt (FEST) bei 61.4,39.1, aber 6× gelaufen
 - Gesperrte Wegstücke: 1
@@ -389,9 +389,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2225, Knoten 1044, zusammenhängende Teile 3
+- Wegstücke 2226, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1039 Knoten, Bereich 22–82 / 19–95
+  - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
   - Teil 3: 2 Knoten, Bereich 42–44 / 30–30
 - **Ausreisser:** Wegstück 1: Sprung 4.3 % von 72.1,31.0 nach 70.9,35.1
@@ -419,7 +419,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1145, Knoten 819, zusammenhängende Teile 7
+- Wegstücke 1152, Knoten 819, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 770 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -1242,3 +1242,5 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 9619 | 1449 | 71.6,76.0 -> 71.7,76.0 | 0.1 % | klein |
 | 10583 | 1449 | 45.2,5.8 -> 45.2,5.9 | 0.1 % | klein |
 | 253527 | 2652 | kein Ort im Datenpaket -> 72.6,31.5 | - | fehlt im Datenpaket |
+| 3144 | 1454 | kein Ort im Datenpaket -> 34.1,38.9 | - | fehlt im Datenpaket |
+| 4791 | 1445 | 35.2,30.7 -> 35.2,30.7 | 0.0 % | klein |
