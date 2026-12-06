@@ -27,6 +27,10 @@ ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28:
   "Stärkungseffekte/Schwächungseffekte" für Mob-, gegnerische und eigene; Gruppenrahmen). Für BuffSentinel (Kern = fehlende Buffs) mit messen: (d) zeigen
   Blizzard-Rahmen/Plaketten im Kampf die Buffs der Gruppenmitglieder, und darf ein Addon deren Symbole/Anzahl/Restzeit-Anzeige sehen (IsShown, Textur, Cooldown-
   Rahmen) – auch ausserhalb des Kampfs zum Vergleich mit dem direkten Aura-Lesen.
+  ERGÄNZUNG NUTZER 15:29 ("es soll auch im Kampftext schauen"): (e) schwebender Kampftext (Blizzard Floating Combat Text, Optionen › Kampf: Auren anzeigen) –
+  Ereignis COMBAT_TEXT_UPDATE mit Art AURA_START / AURA_END / AURA_START_HARMFUL / AURA_END_HARMFUL (Zaubername als Wert) im Kampf: kommt es an, ist der Name
+  lesbar oder geschützt? Dazu die Einstellungen (enableFloatingCombatText, floatingCombatTextAuras bzw. Forever-Namen, nur lesen). Verdacht: gilt nur für die
+  EIGENE Figur (nicht für Mitspieler) – trotzdem nützlich (eigene Buffs/Debuffs im Kampf). Zählen ohne Namen in der Zeile.
   ohne Namen. Wenn lesbar: BS-Raster zeigt "bannbar" aus der Blizzard-Anzeige (Plan zuerst). Wenn nicht: BS empfiehlt dem Spieler einmal die Blizzard-Einstellung
   "Indikator für bannbaren Schwächungszauber = Alle anzeigen" (Hinweis im Optionsfenster, nie selbst umstellen ohne Zustimmung).
 
