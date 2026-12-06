@@ -1,0 +1,34 @@
+BuffSentinel 0.9.106 – BS-PLAK2 und BS-KAMPFLOG1 Schritt 1 (Messen) – umgesetzt, zur Prüfung. Testversion in announce/, download/ bleibt 0.9.104.
+
+1) BS-PLAK2 (Entscheid 06.12. 09:04)
+   Sollwert BS.PlateWhere(): IsInInstance() -> an (Dungeon/Schlachtzug/Schlachtfeld/Arena, auch in einer Stadt-Zone); sonst IsResting() -> aus;
+   sonst an. Fehlen die Funktionen oder sind sie geschützt -> an. Für beide Schalter wie 0.9.105 (nur die der Client kennt).
+   Anlässe: PLAYER_ENTERING_WORLD, PLAYER_UPDATE_RESTING, ZONE_CHANGED_NEW_AREA (neu angemeldet), Gruppe, Kampfende (holt Vorgemerktes nach).
+   Im Kampf nie setzen, nur vormerken. Gesetzt wird nur, wo der Ist-Wert vom Soll abweicht -> gleicher Ort mehrmals = 0 weitere Setzungen.
+   Alter Wert je Einstellung EINMAL (der Wert vor BuffSentinel, db.plateOld), Option aus -> zurück; db.plateLast = zuletzt von BS gesetzt.
+   Chat: nur die bisherige einmalige Erklärung, Text angepasst ("an draussen und in Instanzen, aus in Städten"), erscheint nur, wenn der Spieler
+   selbst umgestellt hat und BS sie wieder einschaltet. Option heisst jetzt „Freundes-Plaketten auto“ (T260: höchstens 28 Zeichen).
+   Zeile PLAKETTE je Wechsel: Ausgang (automatisch ein-/ausgeschaltet), Anlass, Einstellung = vorher, nachher (zurückgelesen), " · Ort … · Soll …",
+   Hauptschalter/nameplateShowAll.
+   Verdacht, zu messen: ob IsResting() in Forever kleine Dörfer ganz abdeckt (in Classic gilt Rast oft nur im Gasthaus-Bereich). Die Zeile PLAKETTE
+   zeigt bei jedem Wechsel den Ort -> Upload aus einem Dorf belegt es. Falls Dörfer nicht erkannt werden, Vorschlag: Liste der Dorf-Gebiete über
+   C_Map.GetBestMapForUnit + Gebietsnamen (nur nach Beleg und Entscheid).
+   T299: Stadt -> aus (Gegenprobe im Test: 0.9.105 hätte "schon an" gelassen); gleicher Ort 3× -> 1 Setzen; draussen -> an; Instanz in Stadt-Zone -> an;
+   Wechsel in die Stadt im Kampf -> erst am Kampfende; Option aus -> Wert vor BS ("1") zurück; ohne Funktionen -> an.
+   T292/T293/T298 auf "draussen" festgelegt (Erwartung + Ort/Soll). Gegenprobe Code (Rast-Prüfung weg) -> T299 rot in allen Teilen.
+2) BS-KAMPFLOG1 Schritt 1 – MESSEN (Messung.lua, BS.CL; Option „Messdaten sammeln“ wie BS-M1)
+   Eigener Rahmen meldet COMBAT_LOG_EVENT_UNFILTERED einmal an (pcall; Ablehnung mit Grund in der Zeile). Der bisherige Kampflog-Weg
+   (BS.hasCombatLog, in Forever bisher aus) bleibt unberührt. Ausserhalb des Kampfs kehrt der Handler sofort zurück; im Kampf nur Vergleiche und
+   Zähler (keine Tabellen je Ereignis). Mitglieder = GUIDs aller Gruppen-/Schlachtzugsmitglieder beim Kampfbeginn, ich eingeschlossen, alle gleich.
+   Zeile KAMPFLOG je Kampf: angemeldet/abgelehnt · Mitglieder (GUID geschützt) · Ereignisse (Art geschützt) · Aura-Ereignisse · Ziel geschützt ·
+   auf Mitgliedern / anderen · angelegt/entfernt/Stapel/erneuert · DEBUFF/BUFF (Typ geschützt) · Zauber-ID lesbar/geschützt · erster Debuff nach
+   x s · Plaketten-Leuchten im selben Kampf. Ohne Namen.
+   Art des Debuffs (Gift/Fluch/Krankheit/Magie): Der Kampflog liefert sie NICHT als Feld (Felder 12–15: Zauber-ID, Name, Schule, auraType).
+   Woher sie käme: nur aus der Zauber-ID (eigene Liste/Daten) – das ist Schritt 2 und erst nach Beleg, dass Zauber-IDs im Kampf lesbar ankommen.
+   Abgleich mit den Chatzeilen "… ist von … betroffen": nicht als Zähler möglich (das Kampflog-Fenster ist Blizzard-Oberfläche); Abgleich gegen die
+   Plaketten-Messung desselben Kampfs steht in der Zeile.
+   T300: Zählung (ausserhalb Kampf 0; P1 Debuff, ich Buff, P2 Stapel/erneuert, Gegner, Nicht-Aura, geschütztes Ziel, entfernt) -> Zeile exakt; keine
+   GUID in der Zeile; abgelehnte Anmeldung -> Messung aus, Grund in der Zeile. Gegenprobe (Mitgliederfilter weg) -> T300 rot. (Gegenprobe "Handler
+   ausserhalb Kampf": bleibt grün, weil der Handler ohne Kampf-Zähler zusätzlich sofort zurückkehrt – doppelte Sicherung.)
+Spieltest (Nutzer): Stadt <-> draussen (Plaketten aus/an?), ein Dorf (Zeile PLAKETTE: Ort?), ein Dungeon mit Gruppe, Upload.
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.106.BuffSentinel.zip: OK. md5 b0898212…
