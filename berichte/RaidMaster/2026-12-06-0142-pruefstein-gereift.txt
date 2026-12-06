@@ -1,0 +1,22 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 01:42
+Thema: VORRANG GEHIRN Punkt 5 – warum "0 gereifte Fälle"? Belegt mit den echten Daten (nur gelesen, nur Zahlen).
+
+BELEG (Zweig verlauf, auswertung/gehirn.json vom 06.12. 00:31 UTC): faelle 0, faelle_ohne_alt 0, k 5 / h 24 (Startwerte), stufe 3 (3c-Pin kommt 06.12.).
+Journal (gehirn-journal.json.gz) hat genau 3 Runden:
+  05.12. 07:09 UTC – 309 Items – reif ab 06.12. 07:09 UTC (Fenster bis 08.12. 07:09)
+  05.12. 14:05 UTC – 462 Items – reif ab 06.12. 14:05 UTC
+  05.12. 20:11 UTC – 376 Items – reif ab 06.12. 20:11 UTC
+GRUND 1 (Zeit): Ein Fall reift frühestens 24 Std. nach seiner Runde (ZIEL_VON). Die älteste Runde ist von 05.12. 07:09 UTC -> vor 06.12. 07:09 UTC (08:09 Zürich)
+  KANN es keinen gereiften Fall geben. "0" ist bis dahin richtig, kein Fehler.
+  Ältere Runden fehlen (Journal beginnt 05.12. 07:09) – Verdacht, zu messen: beim Einsatz von Stufe 3a/3b neu begonnen; der Zweig hat keine
+  Vorgänger-Commits, darum nicht belegbar. Wirkung: nur der Starttermin.
+GRUND 2 (eigene Scans): Ein Fall zählt nur, wenn das Item zur Runde ≤ 5 eigene Stundenwerte hatte (WENIG) UND 24–72 Std. danach ein EIGENER Scan
+  dieses Items vorliegt (ziel()). Ohne neue eigene Scans reift nichts – der neueste eigene Wert ist von 05.12. 22:23 UTC.
+NACHRECHNUNG (Rückblick auf die echten Scans, 37 Dateien, 7'732 Items, 464'289 Werte, 05.11.–05.12.): gleiche Regeln, Runden alle 6 Std.:
+  Kandidaten mit eigenem Wert und ≤ 5 Werten je Runde 171–293; davon gereift 26.–27.11.: 138–144, 28.11.–03.12.: 67–109, 04.12.: 38–65
+  (04.12. abends weniger, weil danach erst 24 Std. Scans da sind – Rand).
+AB WANN ZAHLEN: Prüfstein meldet erst ab MIN_FAELLE = 200 Fällen ein Urteil. Bei ~65–100 gereiften Fällen je Runde braucht es 2–3 gereifte Runden
+  -> frühestens 06.12. ~20:11 UTC (3. Runde reif), sofern am 06.12. wie bisher eigene Scans geliefert werden (Verdacht, zu messen). Fälle zählen
+  aber schon ab 06.12. 07:09 UTC im Protokoll (faelle > 0), nur ohne Urteil.
+WAS FEHLT: nichts im Code. Nötig sind eigene Scans am 06./07.12. (die Gilde scannt). Option (dein Entscheid): MIN_FAELLE für das Urteil bleibt 200;
+  ich melde ab morgen täglich die Zahl gereifter Fälle je Runde.
