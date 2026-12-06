@@ -24,6 +24,8 @@ BEFUND SICHT-600d GOLD/STUNDE UND FARM-ANZEIGE (Nutzer 17:06, HOCH): "Die Auflis
   Beute/Gold in der Wildnis überhaupt gezählt (Loot, Händlerwert, Marktwert der Beute, Gold aus Mobs/Quests)? Wann startet/endet die Sitzung, wird die Zone
   erkannt? Test mit echtem Ablauf: 10 Min. Mobs töten, Beute aufnehmen, Gold aufheben -> Gold/h > 0 und nachrechenbar (Summe/Zeit). Jede Zahl im Bericht belegen.
   Bild/Diagnose vom Nutzer folgt evtl. (Supervisor fragt nach).
+  NACHTRAG 17:07 (Nutzer): Dinos/Raptoren getötet und z. B. Raptoreier gelootet – trotzdem 0 Gold/h. Verdacht, zu messen: Beute ohne eigenen Scanpreis bzw.
+  Handwerksware/Questgegenstand wird mit 0 bewertet, oder Loot-Ereignis wird nicht gezählt. Im Test genau diesen Fall nachbauen (Raptorei + Mob-Gold).
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
