@@ -103,7 +103,13 @@ ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2
     oder nicht zeigen. Bericht mit Beleg, erst dann ändern.
   BEFUND SICHT-593f TEXT: Überfüllt "Absatz ~?/Tag (gemessen)" – Fragezeichen sichtbar (Platzhalter ohne Wert) -> "Absatz: noch nicht gemessen". Trends-Zeile
     "… 30 Tage −98" mit "%" allein in der nächsten Zeile -> Zahl und % nie trennen (geschütztes Leerzeichen oder Kürzung).
-  HINWEIS FÜR DEN NUTZER: 185g63s99c liegen im Briefkasten (331 Rechnungen) – abholen.
+  BEFUND SICHT-593g BRIEFKASTEN FALSCH (Nutzer 06.12. 09:01: "da kommt gar nichts mehr" – der Briefkasten ist leer): Meine Auktionen › verkauft zeigt
+    "im Briefkasten: 185g63s99c (331)" und Zeilen vom 05.12. 17:46–22:01 "im Briefkasten" bzw. "sollte da sein". Das Gold ist längst abgeholt -> der Zustand
+    wird nicht aufgelöst. Ursache BELEGEN (Verdacht, zu messen: abgeholt mit einem anderen Addon/Massen-Abholen ohne geöffnete Rechnung, oder Zuordnung
+    Rechnung -> Verkauf greift nicht). SOLL: beim Öffnen des Briefkastens mit dem echten Inhalt abgleichen (Rechnungen/Gold im Posteingang); was dort nicht mehr
+    liegt, ist abgeholt (nie doppelt buchen, nie Gold erfinden); "sollte da sein" nach Ablauf + leerem Briefkasten -> "abgeholt (ohne Rechnung gesehen)".
+    Summe "unterwegs + Briefkasten" muss mit dem echten Posteingang aufgehen. Test mit leerem Posteingang + Gegenprobe. Gold-Sicherheit: Buchhaltung prüfen,
+    ob diese 331 Verkäufe als Erlös gebucht sind (sonst fehlt Gewinn) – Beleg im Bericht.
   NOCH NICHT IM BILD: Details "Dein Gold: … = Handel …" (0.65.590), Farm-Sitzung/Live-Anzeige, Gebiet (m<ID>) – Nutzer prüft bei Gelegenheit.
 
 >>> BEFUND AHS-FCGROUPS-ALLE1 (Supervisor 06.12. 08:48, gemessen am Upload des Nutzers 08:46, Forever, AHS 0.65.593) <<<
