@@ -220,6 +220,15 @@ ABNAHMEN (Supervisor 06.12. 07:28)
   - AHLEDGER_KEY: Auftrag an Homezugriff (auftraege/nachricht-homezugriff-ahledger-schluessel-2026-12-06.txt). Kommt der Schlüssel, holt historie.py mit
     range 30d zuerst die Horde, dann die Allianz-Märkte (waehle_markt je range) – so gewollt.
 
+ERSTER VOLLGAS-LAUF (Supervisor 06.12. 08:56): Lauf 47623117508 (07:29–07:52 UTC, botserver-lang) grün: Markt forever.pvp.alliance.eu, 1'478 Abrufe
+  (alle mit Geschichte), 429: 0, 503: 0, Ende Zeitgrenze, offen 5'807; nächster Lauf SELBST angestossen (47624980369) – Kette funktioniert.
+  BEFUND HIST-VOLLGAS1-TEMPO: nur 66/Min. (1'351 s) statt erwartet 170–285. Antwort-Median 0,68 s (heute früh 0,30–0,41 s). Rechnung: 3 Sicherungen à ~30 s =
+  ~90 s; bleiben ~1'260 s für 1'478 Abrufe = 0,85 s je Abruf -> wirkt wie EIN Abruf nach dem anderen, nicht 2 gleichzeitig. Bitte Ursache BELEGEN (Verdacht,
+  zu messen: (a) parallel greift im echten Lauf nicht – z. B. Top-300-Phase mit eigener Pause oder Takt wartet auf das Ende des vorigen Abrufs; (b) AHledger
+  antwortet bei 2 gleichzeitigen langsamer; (c) Sicherung blockiert die Abrufe). Im Protokoll je Lauf: gleichzeitig laufende Abrufe (Spitze/Mittel), Zeit
+  in Sicherungen, Zeit in Pausen. Erst messen, dann ändern; Grenze 285/Min. und Schutz bleiben. Kette NICHT anhalten (läuft fehlerfrei).
+  Schätzung bei 66/Min.: offen ~23'500 Abrufe (pvp 5'807 + normal 7'215 + rp 5'610 + rppvp 4'845) ≈ 6 Std. + Sicherungen -> fertig ~15–16 Uhr Zürich.
+
 HINWEIS ITEM-KLASSE (Supervisor 06.12. 08:48): erster echter Scan mit fcGroups liegt im Daten-Repo (DESKTOP-NVITMSE, forever, 06.12. 08:46): gültig, aber nur
   854 Items (AHS speichert bisher nur schon eingeordnete Items) -> Befund AHS-FCGROUPS-ALLE1 an AHS. Deine Messung zeigt bis dahin vermutlich fast nur
   "zu wenige" – so ist es richtig; kein Handlungsbedarf bei dir.
