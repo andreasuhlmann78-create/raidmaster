@@ -1,0 +1,67 @@
+BERICHT Homezugriff -> Discord-Sitzung / Supervisor: BOT-RUNNER1 EINRICHTEN – umgesetzt, zur Prüfung
+06.12.2026 01:19 (Europe/Zurich). Übergabe der Discord-Sitzung 00:31, Freigabe "ABNAHME BOT-RUNNER1 SKRIPTE" (Supervisor 00:50).
+Ablauf: Der Nutzer hat jeden Befehl per ssh -t in PowerShell am PC eingegeben; diese Sitzung hat die Befehle vorgegeben, jede Ausgabe vom Bildschirmfoto
+gelesen und vor dem nächsten Schritt geprüft. GitHub-Formulare für die zwei Lese-Schlüssel hat diese Sitzung im eingebauten Browser ausgefüllt; erzeugt,
+kopiert und eingegeben hat sie der Nutzer. Schlüssel, Passwort und Inhalt von privat.age nie gelesen/abgeschrieben. Keine Server-Adresse, keine Namen.
+Zeiten: UTC aus den Ausgaben (Zürich = UTC+1).
+
+S0  Stand vorher
+    23:34:18 active · 1.5.204 · Skripte fehlen -> Nutzer /update in #bot-befehle (Bot meldet 00:34 Zürich "Update installiert – 1.5.205 läuft").
+    23:36:18 active · 1.5.205 · runner_einrichten.sh + sicherung_einrichten.sh vorhanden · / 58G, 15G belegt, 43G frei (27 %). OK.
+S1  Ubuntu-Updates
+    1a apt list --upgradable | wc -l = 70 (1 Kopfzeile -> 69 Pakete).
+    1b update + upgrade (force-confold) durch, Ende ~23:39: "Running kernel seems to be up-to-date"; kein "E:" im sichtbaren Teil.
+       ABWEICHUNG -> Halt nach Abbruchregel: "Job for fwupd.service failed" (needrestart). journalctl: "libfwupd version 1.9.34 does not match daemon 1.9.33".
+    1c 23:40 raidmaster active · /var/run/reboot-required vorhanden. Zwischenbericht 2026-12-06-0041-…-halt-fwupd.txt.
+    1d Entscheid des Nutzers: weiter. 23:41:34 sudo reboot; 23:43:07 Ubuntu 24.04.5 LTS · active · 1.5.205 · fwupd "inactive" (nicht mehr failed).
+       apt: "fwupd 2.0.20-1ubuntu2~24.04.2 [upgradable from: 1.9.33…]" -> fwupd von "upgrade" zurückgehalten (belegt). Noch 13 Updates (zurückgehalten),
+       nicht angefasst. fwupd = Firmware-Dienst, auf einem VPS ohne Nutzen, betrifft den Bot nicht.
+S2  Bot ~23:44: active · 1.5.205 · journal "bereit (Version 1.5.205)" 23:34:26 und 23:42:30 · kein ERROR. (Grüner Punkt in Discord: Nutzer nicht bestätigt.)
+S3  Runner
+    3a ~23:45 sha256 Server = Repo (runner_einrichten.sh a353f76b02067231…, sicherung_einrichten.sh 4407d1b1ff262de7…). --pruefen: Ubuntu 24.04.5 · CPU 2 ·
+       RAM 3915 MB · frei 43 GB · Bot läuft · gsrunner wird angelegt · stunde (gs-stunde, 400M, 50 %, NNP no) · lang (gs-lang, 1200M, 100 %, NNP yes) ·
+       Rechte vorher drwxr-xr-x / -rw------- config.json / -rw-r--r-- daten_config.json · Runner 2.338.0, Prüfsumme af4b794c1bc4… · kein ABBRUCH.
+    3c 1. Versuch ~23:47: Abhängigkeiten ("E: Unable to locate package libicu79…75", dann "libicu74 is already the newest" = erwartetes Verhalten von
+       installdependencies.sh). ABBRUCH bei Anmeldung 'stunde': POST …/actions/runner-registration -> 404 Not Found. Ursache: falscher Schlüsselwert
+       eingefügt (Nutzer hatte nicht nur den Wert hinter --token kopiert). Vor dem Abbruch schon ausgeführt: Rechte (750/600), Benutzer gsrunner, Paket, Abhängigkeiten.
+       2. Versuch ~23:52 (Entscheid des Nutzers): Paket-Prüfsumme OK · stunde: Connected/added/Settings Saved · lang: Connected/added/Settings Saved ·
+       Aufräumen 04:23 · sudo -l gsrunner GENAU "(root) NOPASSWD: /usr/bin/systemctl restart raidmaster.service" · gs-runner-stunde/-lang/-aufraeumen.timer
+       active · Rechte nachher drwxr-x--- /opt/raidmaster, -rw------- config.json, -rw------- daten_config.json (Befund B1 erledigt) · frei 41 GB · "Fertig."
+S4  Testlauf
+    4a ~23:55 GitHub (eingebauter Browser): botserver-stunde (gs-stunde) Idle · botserver-lang (gs-lang) Idle.
+    4b sudo -u gsrunner sudo -n whoami -> "sudo: a password is required", Ergebnis 1 (gut).
+    4c sudo -u gsrunner sudo -n systemctl restart raidmaster.service -> Ergebnis 0.
+    4d status.txt: version=1.5.205 · bereit=2026-12-05T23:56:03Z (kurz nach 4c) · active.
+    4e sudo -u gsrunner ls /opt/raidmaster -> "Permission denied", Ergebnis 2 (Abschottung wirkt).
+S5  Frische-Alarm-Schlüssel
+    GitHub meldete bei der ersten Erzeugung "We failed to generate the API credential" -> Nutzer hat neu erzeugt. 5b ~00:01: "Eingetragen (-rw------- raidmaster)".
+    5c bis 01:17 Zürich keine Meldung "Frische-Alarm: GitHub lehnt die Abfrage ab" in #bot-befehle; GitHub 01:18: frische-alarm "Last used within the last week"
+       -> Bot benutzt den Schlüssel erfolgreich.
+S6  Sicherung
+    6a ~00:02 frei 38 GB · age wird installiert · raidmaster 3 unverschl. · goldsentinel-daten 7 verschl. · goldsentinel-ahledger 7 verschl.
+    6c 1. Einrichtung ~00:04: age 1.1.1 installiert, Schlüsselpaar erzeugt, Lese-Schlüssel eingegeben, "Eingerichtet."
+       PROBLEME: (a) Lese-Schlüssel falsch eingefügt -> 6d 00:05 "Sicherung mit Fehlern" ok=1 fehler=2 (raidmaster ok 943 MB; daten/ahledger "erstes Holen
+       fehlgeschlagen"); lese_token gelöscht, neu eingetragen -> danach ein Lauf ok (privat: daten 282 MB, ahledger 1 MB, je 1 Stand).
+       (b) Nutzer hat bei "Enter passphrase" KEIN Passwort getippt (Aussage 01:10) -> age hat eines selbst erzeugt, unbekannt.
+       Lösung: oeffentlich.txt + privat.age gelöscht, Einrichtung erneut ~00:11: Nutzer-Passwort 2x, Lese-Schlüssel vorhanden, "Eingerichtet."
+       Neuer öffentlicher Teil (vom Bild abgeschrieben, Tippfehler möglich): age1gqguyxrtsj68e595qxdtgvm7lxsdmu8213lpvfksh9kt8m7zua3susfdxh
+    6d zeit=20261206-0012: "Sicherung ok." ok=3 fehler=0 · raidmaster ok 943 MB, 3 Stände · goldsentinel-daten ok 282 MB, 2 Stände · goldsentinel-ahledger ok 1 MB,
+       2 Stände · staende: ahledger 60K, daten 564M, raidmaster 2.8G · frei 34 GB · Timer active, nächster Lauf 06.12. 03:41 UTC.
+       BEFUND: Je privatem Repo ist 1 der 2 Stände mit dem ALTEN Schlüssel (Passwort unbekannt) verschlüsselt = NICHT wiederherstellbar.
+       Fällt nach 7 Ständen weg; sofort löschen nur auf Entscheid des Nutzers (angeboten).
+    6e ~00:15 Nutzer hat privat.age als Textdatei auf dem PC abgelegt.
+S7  Stand nachher 00:16:52 UTC
+    raidmaster · gs-runner-stunde · gs-runner-lang · gs-runner-aufraeumen.timer · gs-sicherung.timer = 5× active · VERSION 1.5.205
+    free -m: total 3915 · used 624 · free 151 · shared 36 · buff/cache 3467 · available 3290 (MB); Swap 0 · df /: 58G, 24G belegt, 34G frei (42 %)
+    --status: beide Runner active, Aufräum-Timer active, sudo-Regel wie oben, Bot-Status version=1.5.205 bereit=2026-12-05T23:56:03Z,
+    Frische-Schlüssel eingetragen (-rw------- raidmaster), Rechte drwxr-x--- / -rw------- / -rw-------, frei 34 GB, Bot active.
+
+OFFEN / BEFUNDE FÜR DIE DISCORD-SITZUNG
+  1. Beide neuen Lese-Schlüssel (frische-alarm, sicherung-lesen) laufen am 05.01.2027 ab (beim Neu-Erzeugen 30 Tage statt 1 Jahr). Vor Ablauf erneuern
+     (Nutzer) – sonst Frische-Alarm meldet Ablehnung und die privaten Repos werden nicht mehr gesichert.
+  2. sicherung-lesen zeigte auf GitHub 01:18 noch "Never used", obwohl die Sicherung ok=3 meldet. Verdacht, zu messen: GitHub zeigt die Nutzung verzögert.
+     Prüfen nach dem Lauf 03:41 UTC (gs-sicherung --status bzw. GitHub "Last used").
+  3. Je 1 unbrauchbarer verschlüsselter Stand pro privatem Repo (siehe 6d).
+  4. Ein Bildschirmfoto des Nutzers (01:17) zeigte den Inhalt von privat.age (passwortgeschützt). Nicht abgeschrieben, nicht im Repo.
+  5. 13 zurückgehaltene Ubuntu-Updates (u. a. fwupd 2.0.20) bewusst nicht angefasst.
+  6. Danach laut Übergabe: Supervisor legt bot-neustart.yml und die runs-on-Variablen ins Job-Repo; die Discord-Sitzung wertet aus.
