@@ -33,6 +33,9 @@ BEFUND SICHT-600d GOLD/STUNDE UND FARM-ANZEIGE (Nutzer 17:06, HOCH): "Die Auflis
   (c) "s" ist Zeit in der Zone, nicht Farmzeit. Im Bericht je Feld erklären, woher es kommt, und mit diesen Zahlen nachrechnen.
   Ebenfalls im Upload: FCGROUPS 16:43:47 "7259 Items · neu 825 · schon 3042 · übersprungen Ausrüstung ungeladen 3392 · gemerkt 3901 · 1.0 ms". HANDEL 0,
   ROH-1C 0 Zeilen (kein Handel; ROH-1C trotz Scan 16:42 leer – bitte prüfen, ob ROH-1C beim Schnell-Vollscan überhaupt schreibt).
+  NACHTRAG 17:22 (Bild Buchhaltung › Farmen): alle 4 Sitzungen heute zeigen "100 % verkauft – echt 0/Std, Prognose 0/Std · Bar 0 · Prognose 0 · Echt 0", dazu
+  Kosten (z. B. Arathihochland 0.6 Std: Kosten 93s58, Netto -93s58 = -1g50s26/Std; Alteracgebirge 0.3 Std: Kosten 40s45). Widersprüche: "100 % verkauft" bei
+  Echt 0; Bar 0 trotz Münzbeute; woher die Kosten kommen (Reparatur? Reagenzien?) ist nicht erklärt. Im Bericht jede Zeile dieser Anzeige herleiten.
 ENTSCHEID/WUNSCH SICHT-600e PREISVERLAUF MIT SHIFT (Nutzer 06.12. 17:18: "wenn man Shift drückt, sollte der Chart sichtbar sein"): Solange Shift über einem
   Item gehalten wird, erscheint der Preisverlauf (Tooltip.lua, Rahmen AHAnalyzerProTooltipChart) neben dem Tooltip – auch wenn die Option "Preisverlauf 7 Tage im
   Tooltip" (tooltipChart, Standard aus, TT7b) aus ist. Shift loslassen -> Verlauf weg. Achtung Konflikt: Shift zeigt heute schon "immer die ganze Rechnung"
@@ -45,6 +48,10 @@ BEFUND SICHT-600f "HERKUNFT UNBEKANNT" IN DER BUCHHALTUNG (Nutzer 17:20, HOCH): 
   Verkäufe mit "Herkunft unbekannt" im Bericht (Item, Menge, Erlös, warum keine Basis); (2) Ursache belegen (Entzauber-Umbuchung greift nicht, Kauf vor
   Aufzeichnung, Twink/Post, gefarmt?); (3) gefarmte Beute als "Herkunft: gefarmt" (Basis 0) statt unbekannt; (4) Test mit Kauf -> Entzaubern -> Verkauf der
   Materialien: Herkunft "Entzaubert aus <Item>", Gewinn = Erlös - Gebühr - anteilige Kaufkosten, nachrechenbar.
+SPIELTEST 0.65.599 EINTRAG VON HAND (Nutzer 17:22, Bilder): Einkauf Leinenstoff ×1 für 30c gespeichert ("Gespeichert: … (von Hand)"), in "Letzte Einträge"
+  sichtbar, "Löschen" mit Rückfrage Ja/Nein, danach "Gelöscht: …" und "Noch kein Eintrag von Hand"; Knöpfe Zurücksetzen und "Letzten Eintrag rückgängig" da.
+  Funktioniert im Spiel (Hinweis, Abnahme folgt mit Code-Prüfung). Zu klären: Eintrag zeigt "06.12. 12:00", gespeichert um ~17:21 – hat der Nutzer 12:00
+  eingegeben oder wurde "leer = jetzt" falsch übernommen? Bitte im Test belegen.
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
