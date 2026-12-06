@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 06.12.2026 07:55 · Uploader 2.3.44 · main (+Allianz-Geschichte cfd4cdc2) · zur Abnahme: vollgas1 b583beae, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker 15/60
+## Stand 06.12.2026 08:40 · Uploader 2.3.44 · main (+Allianz-Geschichte cfd4cdc2) · zur Abnahme: vollgas1 b583beae, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -29,6 +29,7 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 06.12. 08:40 Wecker aus (15-Min.- und Sicherheits-Wecker gelöscht) – Arbeit nur noch auf "repo".
 - 06.12. 07:38 Preisgeschichte volles Tempo, 5 % unter max (HIST-VOLLGAS1); 01:40 arbeiten bis alles erledigt (Wecker an).
 - 05.12. 23:07/23:42 Daten für Forever EU Allianz sammeln – alle vier Märkte (pvp, normal, rp, rppvp); Geschichte erst nach Horde, einzeln.
 - 05.12. 23:42 Ledger-Daten schneller holen (AHL-HIST1-SCHNELL).
