@@ -1,6 +1,6 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-06 17:31 UTC
+Ausgewertet: 2026-12-06 17:36 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
@@ -8,7 +8,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 |---|---|---|---|---|---|---|---|---|
 | AHSentinel | 06.12.2026 10:46 UTC | 0.65.595 | forever 1.60.1 (Interface 16001) | 8 | 1 | 1 | 0 | 454 |
 | BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 11 |
-| GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 51606 |
+| GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 49372 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 0 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 3 |
 | RaidMaster | 25.11.2026 13:44 UTC | 3.0.49 | forever 1.60.1 (Interface 16001) | 10 | 0 | 0 | 0 | 0 |
@@ -19,19 +19,19 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
 | AHSentinel | 385 | `testberichte/diagnose/AHSentinel/0.65.600-f555ae15c22d.txt` |
-| BuffSentinel | 382 | `testberichte/diagnose/BuffSentinel/0.9.106-fc0f5caf36bf.txt` |
+| BuffSentinel | 383 | `testberichte/diagnose/BuffSentinel/0.9.106-fc0f5caf36bf.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSniperLog | 131 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
-| GuildSentinel | 496 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 385 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
-| ProfessionSentinel | 466 | `testberichte/diagnose/ProfessionSentinel/0.9.103-faebb67404aa.txt` |
-| ThreatSentinel | 438 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GuildSentinel | 497 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 386 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
+| ProfessionSentinel | 467 | `testberichte/diagnose/ProfessionSentinel/0.9.103-faebb67404aa.txt` |
+| ThreatSentinel | 439 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 501 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796577860-a385a5.json` |
+| LevelPilot | 502 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796577860-a385a5.json` |
 
 ## AHSentinel
 
@@ -412,7 +412,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [SKIP] T318 K – L7 unsichere/alte Werte ohne Kauf-/Verkaufsempfehlung (grund: nicht anwendbar: GuildSentinel gibt keine Kauf-/Verkaufsempfehlung; den Marktwert liefert AHSentinel (GetMarketValue) fertig)
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 51599× `Lua`: Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel') – Version 0.9.66 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 16:47 UTC
+- 49365× `Lua`: Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel') – Version 0.9.66 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 16:47 UTC
 - 7× `ADDON_ACTION_FORBIDDEN`: Invite() – Version 0.9.66 · forever 1.60.1 (Interface 16001) · zuletzt 05.12.2026 19:28 UTC
 
 ## LevelPilot

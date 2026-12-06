@@ -346,9 +346,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 210, Knoten 677, zusammenhängende Teile 3
+- Wegstücke 213, Knoten 678, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 674 Knoten, Bereich 29–69 / 11–61
+  - Teil 1: 675 Knoten, Bereich 29–69 / 11–61
   - Teil 2: 2 Knoten, Bereich 70–71 / 19–19
   - Teil 3: 1 Knoten, Bereich 46–46 / 35–35
 - **Widerspruch:** gesperrt (FEST) bei 61.4,39.1, aber 6× gelaufen
@@ -452,7 +452,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3462, Knoten 1247, zusammenhängende Teile 4
+- Wegstücke 3463, Knoten 1247, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1243 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 2 Knoten, Bereich 61–61 / 47–51
@@ -1245,3 +1245,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 253527 | 2652 | kein Ort im Datenpaket -> 72.6,31.5 | - | fehlt im Datenpaket |
 | 3144 | 1454 | kein Ort im Datenpaket -> 34.1,38.9 | - | fehlt im Datenpaket |
 | 4791 | 1445 | 35.2,30.7 -> 35.2,30.7 | 0.0 % | klein |
+| 260383 | 1445 | kein Ort im Datenpaket -> 70.3,19.0 | - | fehlt im Datenpaket |
