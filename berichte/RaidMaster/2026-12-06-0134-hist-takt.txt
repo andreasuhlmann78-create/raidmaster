@@ -1,0 +1,14 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 01:34
+Thema: HIST-TAKT umgesetzt (Vorschlag 0051, angenommen 01:35) – zur Prüfung. Zweig pruefung/hist-takt = 6fe00728 (auf main 74eb0f78). Nur historie.py + Tests.
+Tests 510 grün (507 + 3 neu; 429-Test aufgeteilt in mit/ohne Schlüssel).
+- OHNE Schlüssel (immer, nicht erst ab 10.12.): ein Abruf beginnt frühestens MIN_TAKT 2,2 s nach dem BEGINN des vorigen (Rest; die Top behalten 3 s
+  Pause nach der Antwort, das ist ohnehin langsamer). Takt × Faktor nach 429 (2,2 -> 4,4 -> 6). Grenze 600 je Lauf.
+- MIT Schlüssel: 1,5 s Pause nach der Antwort, bis REST_JE_LAUF_MIT 800 je Lauf (Faktor wie bisher).
+- Protokoll: ohne Schlüssel "Pausen 3 s / Takt 2.2 s", mit "Pausen 3/1.5 s".
+NACHGERECHNET (Nachbau, Antwort 0,2 s, ohne Schlüssel): Lauf 1 = 300 Top (957 s, letzter Top-Beginn 956,8) + Rest 956,8 + 2,2 j < 1320 -> 165 = 465;
+  danach 600 je Lauf (Zeit erlaubt 600). Mit Antwort 5 s: Takt wirkt nicht (Antwort länger) -> 1077 + 5 (j−1) < 1320 -> 49.
+  Mit Schlüssel, Antwort 0: 1,5 (k−1) < 1320 -> 880, Grenze 800 bindet (Test).
+  Echt (0,16–0,32 s): ohne Schlüssel 1320 / 2,2 = 600 je Lauf = 27,3/Min.; Lauf 11/12 lagen bei 36/33 je Min.
+TEST "Antwort 0 s": 1000 Abrufe über 3 Läufe – kleinster Abstand Beginn–Beginn ≥ 2,2 s, in JEDEM 60-s-Fenster ≤ 28 Beginne (< 30).
+GEGENPROBEN: Takt 0 -> 7 rot; Takt ab Ende statt Beginn -> 6 rot; mit Schlüssel 600 statt 800 -> 1 rot; Takt ohne Faktor -> 1 rot; Takt 2,0 -> 7 rot.
+PIN: nur historie.yml (nach Annahme sofort möglich, ändert keinen Preis). Danach ff auf main.
