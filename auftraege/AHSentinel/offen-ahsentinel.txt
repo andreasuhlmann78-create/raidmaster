@@ -11,6 +11,10 @@
     - Menge: kauft nie über die fehlende Menge der Liste hinaus (Taschen abgezogen); Budget der Liste (falls gesetzt) nie überschritten.
     - Anzeige je Zeile: "Kaufen x St. für y (z % vom Marktwert)" – der Spieler sieht VOR dem Klick genau, was gekauft wird; nach dem Kauf Zeile aktualisieren.
     - Buchung wie jeder AH-Kauf (Einkauf mit Kostenbasis, Herkunft "liste"); Diag LISTE-KAUF je Kauf (Item, Menge, Preis, Höchstpreis, Quelle Höchstpreis).
+  ERGÄNZUNG NUTZER 13:52 ("die Gesamtkosten sollte es auch anzeigen von dem, was auf der Liste ist"): Kopf/Fuss der Liste immer sichtbar: "Gesamt noch zu kaufen:
+    x Stück für ~y (aktuelle Angebote bis Höchstpreis, nach dem letzten Prüfen)" + "davon nicht erhältlich: n Items" + "schon gekauft (diese Liste): z". Die Summe
+    rechnet je Item die günstigsten Angebote bis zur FEHLENDEN Menge (nicht Marktwert × Menge), nur Angebote <= Höchstpreis; Alter der Preise dazu ("Stand vor 3 Min.").
+    Bestehende Rechnung Li:TotalCost prüfen und, falls sie anders rechnet, angleichen (eine Rechnung). Test: Summe genau nachgerechnet.
   PLAN mit Antworten auf: wo der Knopf sitzt (Liste im Fenster Einkaufslisten), wie die Einzelsuche ohne Ruckeln läuft, Verhalten bei Fehler/zu spät (Angebot weg).
   TESTS + Gegenprobe: Angebot über Max -> kein Kauf; Max fehlt -> grau; alter Marktwert -> grau; 1 Klick -> genau 1 Kauf; Menge erreicht -> grau; auffällig billig
   -> Rückfrage; Buchung = Einkauf; Sniper/Wächter unverändert (GuardOwn-Test).
