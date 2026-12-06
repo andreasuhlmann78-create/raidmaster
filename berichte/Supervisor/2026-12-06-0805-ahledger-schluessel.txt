@@ -14,3 +14,11 @@ BELEGE
   - Verdacht, zu messen: Sperre/Störung nur auf dem Weg vom Anschluss des Nutzers (DNS des Anbieters, Länder-/Netzsperre oder Filter).
     Mögliche Gegenprobe (Entscheid Nutzer): Handy über Mobilfunk statt WLAN, oder vom Bot-Server aus curl -sI https://ahledger.com/account.
   - Versuche 2 und 3 laut Auftrag (je +10 Min.) sind geplant (~08:16, ~08:26); Ergebnis folgt als Nachtrag.
+
+NACHTRAG 08:09 – Gegenprobe des Nutzers über Mobilfunk (Handy, 5G, WLAN aus), 08:08 Zürich:
+  ahledger.com -> Chrome-Fehlerseite "Der Zugriff auf ahledger.com wurde verweigert – Du bist nicht zum Aufrufen dieser Seite autorisiert. HTTP ERROR 403".
+  -> Der Server von ahledger.com antwortet, lehnt aber aktiv ab (403) – nicht nur ein Problem des Heim-Anschlusses.
+  Verdacht, zu messen: AHledger sperrt Aufrufe der Webseite aus der Schweiz bzw. aus diesen Netzen (Heim-Anschluss: Laden bricht ab; Mobilfunk: 403),
+  während api.ahledger.com vom Bot-Server (Rechenzentrum CH) mit 200 antwortet. Mögliche Messung (Entscheid Supervisor/Nutzer):
+  vom Bot-Server aus  curl -s -o /dev/null -w "%{http_code}\n" https://ahledger.com/account  (1 Abruf).
+  Ohne Zugang zur Konto-Seite kann der Nutzer keinen Schlüssel erzeugen -> AHLEDGER_KEY bleibt offen.
