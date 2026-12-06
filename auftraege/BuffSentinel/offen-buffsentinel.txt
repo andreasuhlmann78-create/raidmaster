@@ -8,6 +8,15 @@ ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28:
     Gasthaus – Verdacht). Nach Einspielen von 0.9.106 Zeile PLAKETTE aus Freiwindposten auswerten; wenn Rast dort falsch: Dorf-Liste (Plan, Entscheid Nutzer).
   SPIELTEST (Nutzer): Stadt <-> draussen, ein Dorf (Zeile PLAKETTE: Ort), ein Dungeon mit Gruppe, dann Upload. Danach Auswertung der Zeilen KAMPFLOG.
 
+>>> MESSERGEBNIS BS-KAMPFLOG1 Schritt 1 (Upload Nutzer 06.12. 14:37, 0.9.106, Forever) – Supervisor 14:46, selbst ausgezählt <<<
+  38 Zeilen KAMPFLOG (38 Kämpfe, je 3 Mitglieder = 114): ALLE "angemeldet", aber Ereignisse 0 – also auch 0 Aura-Ereignisse, 0 auf Mitgliedern, 0 DEBUFF/BUFF,
+  0 Zauber-IDs. Gleichzeitig zeigen die Zeilen AURA im Kampf weiter "Sperre=true … Fehler(gesperrt)". Passt zu ThreatSentinel 2.5.34 heute ("combatlog: fallback").
+  VERDACHT, ZU MESSEN, bevor wir "Kampflog in Forever gesperrt" festhalten: zählt der Rahmen GAR NICHTS (Ereignis kommt nie an) oder filtert der Handler alles weg
+  (Kampf-Abfrage)? SOLL 0.9.107 (klein): Zähler auch AUSSERHALB des Kampfs (nur Anzahl, kein Inhalt) + Zähler "Ereignis angekommen vor dem Kampf-Filter" +
+  Gegenprobe-Ereignis UNIT_COMBAT (kommt das an?). Ergebnis im Bericht. Ist es wirklich gesperrt: Schritt 2 entfällt, BS bleibt bei den Plaketten (BS-PLAK2).
+  BS-PLAK2 im Spiel: Zeilen PLAKETTE zeigen Ort Instanz (party) 5×, draussen 6×, Stadt/Dorf (Rast) 1× – Umschalten arbeitet. Dorf-Frage (Freiwindposten) offen,
+  bis ein PLAKETTE-Eintrag aus einem Dorf vorliegt.
+
 >>> AUFTRAG BS-KAMPFLOG1 (ENTSCHEID NUTZER 06.12. 09:07 "ja, 1 und 2, 3 nein", Supervisor 09:07) – Debuffs aus dem Kampflog <<<
   Anlass: Das Spiel schreibt im Kampf "<Mitspieler> ist von … betroffen" in den Kampflog – es kennt die Effekte der Mitspieler auch im Kampf, während das direkte
   Lesen der Auren in Forever gesperrt ist (Aura-Sperre, belegt 05.12.). Heute liest BS deshalb über die Freundes-Namensplaketten.
