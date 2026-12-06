@@ -1,0 +1,19 @@
+AHSentinel – SICHT-600g "Verkauft zeigt wieder 185g im Briefkasten" + Nachtrag 18:06 (Fehlbuchungen heute) – erste Analyse, BITTE UM DATEN – Projekt-Sitzung
+Zeit 18:08 (Europe/Zurich, 06.12.). Noch kein Code.
+
+BELEGT IM CODE
+  - Die Liste "Verkauft" = BK:Underway: Buchungen k=sale dieser Figur mit st "p" ohne tmx ("unterwegs") oder st "c" ohne tm und ohne via, jünger als
+    UNDERWAY_MAIL_DAYS ("im Briefkasten"). Die alten Einträge verschwinden NUR über (1) OnTakeMoney (Abholen einer passenden Rechnung) oder (2) BK:ReconcileInbox
+    beim Öffnen des Briefkastens – und (2) nur, wenn GetInboxNumItems total <= gezeigt und keine Geld-Mail unlesbar ist. Jeder Lauf schreibt Diag "BRIEFKASTEN".
+  - Im Upload 16:51 (Diag 0.65.600-1448e83fe220) steht KEINE Zeile BRIEFKASTEN und keine B1-MESSUNG -> seit 0.65.597 lief der Abgleich offenbar nie (Briefkasten
+    seit dem Update nicht geöffnet?) oder die Bedingung "ganz sichtbar" war falsch. Verdacht, zu messen.
+  - Die heutigen "Verkäufe" 14:25–15:38 (Staub, Essenz, Splitter = Entzauber-Material): eine st-"c"-Buchung ohne via entsteht nur in BK:OnInvoice (Ledger sale aus
+    einer Verkaufsrechnung) mit t = Zeit der Rechnung/des Lesens. Verdacht (wie Supervisor): Rechnungen von GESTERN (Forever: Rechnung kommt spät) wurden heute
+    beim Lesen als NEUE Verkäufe gebucht, weil sie keiner ausstehenden Buchung mehr zugeordnet wurden (MATCH_AFTER-Fenster) – dann wäre der Verkauf doppelt.
+    Testroutine-Leck ausgeschlossen: ihre Buchungen nutzen Test-Items 990009xxx bzw. Figur "Testa-Beispiel".
+BITTE (SavedVariables Upload 16:51 bzw. neuer; ich habe nur die Diag-Datei):
+  1. books.log: alle k="sale" vom 05.12. und 06.12. dieser Figur mit allen Feldern (t, ti, tm, tmx, st, id, q, rev, gross, m1, via, sk).
+  2. ledger.entries kind="sale" vom 05./06.12. für diese Items (t, amount, cut, qty, inv/raw).
+  3. books.mailSeen / books.inboxSnap (Anzahl, jüngste Schlüssel) und Diag-Zeilen RECHNUNG-ROH / B1-MESSUNG / BRIEFKASTEN, falls im vollen Protokoll.
+  Damit belege ich, ob es Doppelbuchungen sind (gleiche Rechnung zweimal / Rechnung von gestern ohne Zuordnung) und warum der Abgleich nicht lief, und baue den Fix
+  mit Test auf genau diesen Daten (+ Gegenprobe), inkl. Kopf = Knopf = Fusszeile.
