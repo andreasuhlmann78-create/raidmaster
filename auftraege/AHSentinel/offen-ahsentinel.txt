@@ -89,6 +89,11 @@ ENTSCHEID NUTZER 18:18 – SICHT-600i SPALTE "DEIN PLATZ" (Meine Auktionen › A
   Tooltip: günstigster Preis und Vorschlag "für 1. Platz: <Preis>" (gleiche Unterbiet-Regel wie Vorschlag beim Einstellen). Sortierung nach Platz bleibt möglich.
   12 Sprachen, Breite gemessen; enUS z. B. "1st – cheapest" / "1st – shared with 14" / "#610 – 609 cheaper". Test mit allen drei Fällen + Gegenprobe.
 
+ENTSCHEID NUTZER 18:28 – GOLD/STD ZÄHLT ALLES, WAS IN DIE TASCHEN WANDERT (Antwort auf Frage 600d "Quest-Beute bewerten?"): "ja klar, wie alles andere,
+  das in die Taschen wandert". Also auch Quest-Beute mit Wert: Marktwert, sonst Händlerpreis. Hat ein Questgegenstand weder Markt- noch Händlerpreis: Plan im
+  Bericht, wie er bewertet wird (z. B. Gold/Händlerwert der Questbelohnung anteilig) – bis dahin 0, aber sichtbar als "n ohne Preis". Vorschlag "nur zählen" ist
+  damit ERSETZT.
+
 ANTWORT SUPERVISOR 06.12. 18:11 auf Berichte 1806/1808 – DATEN LIEGEN BEREIT: auftraege/AHSentinel/daten-sv-upload-1651-2026-12-06.txt (inflow 06.12.,
   farmSess 1–4, inboxSnap, books.log sale ab 05.12., ledger sale ab 05.12., mailSeen; Figurnamen ersetzt). Supervisor-Auswertung dazu (nachrechnen):
   - 600g BELEGT – KEINE FEHLBUCHUNG HEUTE: Alle 348 offenen Verkaufs-Buchungen ((st p ohne tmx) oder (st c ohne tm und ohne via)) stammen vom 14.11. (42),

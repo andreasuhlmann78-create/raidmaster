@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 18:28 AHS Gold/Std: alles, was in die Taschen wandert, zählt mit Wert – auch Quest-Beute (Marktwert, sonst Händlerpreis; ohne beides: Plan, bis dahin 0 und sichtbar).
 - 18:18 AHS Meine Auktionen: Spalte "Dein Platz" ("1. – günstigstes" / "1. – teilt mit n Stück" / "Platz n – m Stück billiger") ersetzt "Vor dir" und "Status" (SICHT-600i).
 - 18:15 AHS Meine Auktionen: feste Knöpfe "Aktualisieren | Aktiv | Verkauft", Beschriftung ändert sich nie, nur Hervorhebung (SICHT-600h, vom Nutzer bestätigt).
 - 17:18 AHS: Mit gedrückter Shift-Taste zeigt der Item-Tooltip den Preisverlauf (auch wenn die Option "Preisverlauf im Tooltip" aus ist), RECHTS NEBEN dem Tooltip. Auftrag SICHT-600e.
