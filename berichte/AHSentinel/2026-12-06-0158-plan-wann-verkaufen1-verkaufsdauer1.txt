@@ -1,0 +1,33 @@
+AHSentinel – PLAN AHS-WANN-VERKAUFEN1 + AHS-VERKAUFSDAUER1 (Entscheid Nutzer 05.12. 21:36, Supervisor 21:45/21:55, Vorrang 06.12. 01:40) – Plan zuerst
+Projekt-Sitzung AHSentinel, 06.12.2026. Code 0.65.586 (in Arbeit) gelesen. Keine SN-Datei nötig (Seller.lua nur gelesen).
+
+0. WAS SCHON DA IST (belegt im Code)
+  - A:SellOutlook (AHAnalyzerPro.lua 2960 ff.) rechnet schon v.wait = (Warteschlange + Menge) / Absatz je Tag. Warteschlange = A:SellQueue: Stück billiger
+    oder gleich dem Preis aus der letzten Preisprüfung (Se.prices, eigene abgezogen, Lockangebote nicht) = dieselbe Grundlage wie die Spalte "Vor dir"
+    (VORMIR1); sonst Preisleiter des Schnell-Vollscans (VS:Queue), sonst Scan. Absatz: gemessen (VS:SalesRate) vor Markt-Schätzung, eigener Absatz als
+    Untergrenze; v.unsure bei dünnen Daten; Lern-Faktor je Warengruppe (Learn:Corr) korrigiert die Dauer schon.
+  - Prognose-Journal (Forecast.lua P1–P3): beim Einstellen wird W (vorhergesagte Dauer, Std.) gespeichert, Ergebnis (verkauft/abgelaufen/abgebrochen)
+    zugeordnet, Güte je Gruppe (Brier, Ketten). Vorhersage -> Ergebnis -> Korrektur existiert also für die Verkaufschance; für die DAUER fehlt die Auswertung.
+1. AHS-VERKAUFSDAUER1 (baubar jetzt)
+  (a) Anzeige "verkauft in ca. X Std." (unter 48 Std.) bzw. "ca. X Tage", gerundet auf Stufen (1, 2, 3, 4, 6, 8, 12, 18, 24 Std., dann Tage) – nie Minuten.
+      Ort: Verkaufen-Reiter (Zeile unter dem Preis-Vorschlag) und Meine Auktionen (Tooltip der Zeile, Grundlage "Vor dir" der Zeile + Absatz).
+      v.unsure, provisional, Absatz unbekannt oder Warteschlange unbekannt -> "Dauer unklar" (grau), keine Zahl.
+  (b) Tooltip ein Satz, wie es entsteht: "n Stück vor dir (billiger oder gleich) + deine m, Absatz ca. k Stück am Tag (gemessen/geschätzt/eigene Verkäufe)".
+  (c) Meine Auktionen: für laufende Auktionen Restdauer mit "Vor dir" der Zeile (p.Ahead) statt Preisprüfung des Verkaufen-Reiters; läuft die Auktion
+      vor dem erwarteten Verkauf ab -> "läuft vorher ab" (grau), keine Empfehlung zum Abbrechen (Psychologie 3.5).
+  (d) Messung (Pflicht Vorhersage -> Ergebnis): Journal-Auswertung "Dauer": je Warengruppe Median vorhergesagt W vs. tatsächlich (Einstellen -> Verkauf
+      laut Rechnung), Anteil "innerhalb Faktor 2", Bias (systematisch zu kurz/zu lang) im Testroutine-Bericht + Diag VERKAUFSDAUER (je Fall eine Zeile).
+      Korrektur: bestehender Learn:Corr je Gruppe; neu nur, wenn der Bias über 20 Fälle > ×1,5 liegt -> Bericht mit Zahlen, Änderung erst nach Freigabe.
+2. AHS-WANN-VERKAUFEN1 (Anzeige erst mit Param-Feld prognose, Modell 3 am 07.12.)
+  - Param.lua liest prognose_felder {"r24","r48","absatz_h"}, prognose[id], prognose_sicher["<Preisband>|<Dichte>"] = {s24, s48, s24_null, n}.
+    Preisband/Dichte: dieselben Stufen wie RaidMaster (bitte Definition liefern: Grenzen der Preisbänder und der Dichte – FRAGE 1).
+  - Hinweis NUR wenn prognose[id].r24 ≠ 0 UND s24 ≥ 60 % UND n ≥ 500: r24 = 1 -> "Morgen voraussichtlich höher – Warten lohnt sich wahrscheinlich";
+    r24 = −1 -> "Preis fällt voraussichtlich – jetzt verkaufen lohnt sich wahrscheinlich". Keine Prozentzahl (Nachtrag 21:55: nie Zahlen-Versprechen;
+    Auftrag nannte "~12 %" – ohne Betrag, solange das Modell nur die Richtung liefert). Ort wie 1(a). Nie automatisch zurückhalten.
+  - Fehlt prognose / alte Param / Sicherheit zu klein -> nichts (kein "unklar"-Text).
+  - Messung: beim Einstellen r24 merken (Journal-Feld), nach 24 Std. eigener Marktwert vs. damals -> Treffer/Fehlschlag je Band, Bericht + Diag WANN-VERKAUFEN.
+3. TESTS (Gegenprobe Vorversion): Dauer mit Warteschlange 30 + Absatz 120/Tag -> "ca. 6 Std."; unsure -> "Dauer unklar"; Meine Auktionen mit Vor-dir;
+  läuft vorher ab; Param mit prognose r24=1/s24 0,61/n 600 -> Hinweis; s24 0,59 oder n 499 -> nichts; prognose fehlt -> nichts; Gold-Sicherheit: Preis-
+  Vorschlag, Sniper, Einkauf unverändert (Kupfer-gleich); 12 Sprachen, Textbreite.
+4. REIHENFOLGE: 1(a)–(d) als 0.65.587 (nach 0.65.586 Fc:Group), 2 sobald Modell 3 + Antwort auf Frage 1 da sind.
+5. FRAGEN: (1) Preisband-/Dichte-Grenzen von prognose_sicher (RaidMaster). (2) Ort im Verkaufen-Reiter: unter dem Preis-Vorschlag ok?
