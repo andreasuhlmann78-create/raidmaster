@@ -1,11 +1,11 @@
-# Stand 06.12.2026 15:23 · Version 0.65.598 veröffentlicht · 0.65.599 bereit (wartet HANDEL1-Beleg) · 0.65.600 FULL läuft · DAUERLAUF, Wecker 15 Min.
+# Stand 06.12.2026 15:31 · Version 0.65.599 veröffentlicht (Eintrag von Hand) · 0.65.600 FULL läuft · DAUERLAUF, Wecker 15 Min.
 
 ## Gerade in Arbeit
 - 0.65.600 /tmp/claude-0/ahs600 (Basis 599): AHS-LISTE-KLICKKAUF1. FULL läuft (/tmp/claude-0/full600.txt). Test s567 PASS (12 Sprachen).
-- 0.65.599 "Eintrag von Hand": Zip /tmp/claude-0/rel/AHSentinel-0.65.599.zip (md5 e700bcc5), build599, FULL 829/0, addon_check OK. Noch NICHT veröffentlicht.
+- 0.65.599 "Eintrag von Hand" veröffentlicht (Supervisor 15:26: "nicht vor HANDEL1-Beleg" galt nur für den Bau).
 
 ## Nächste Schritte (Reihenfolge)
-1. Antwort Supervisor: "nicht vor HANDEL1-Beleg" = Veröffentlichung? (Bericht 599-bereit-wartet). Bis dahin 599/600 zurückhalten.
+1. 600 nach FULL veröffentlichen (announce/ + Bericht).
 2. Nach FULL 600: Zip 600 (list600 = list599), addon_check, Bericht.
 3. Startdatei ~21:40 CH einbinden (raidmaster/startpreise), toc vor Fremd.lua, Zip-Liste, Zip-Grösse messen.
 4. Nach Uploads: HANDEL-Zeilen, ROH-1C-Zeilen auswerten.

@@ -1,0 +1,36 @@
+AHSentinel 0.65.599 – "Eintrag von Hand" (AHS-HAND1, Plan 1112, Entscheid Nutzer 06.12. 12:55, Ergänzung 12:56) – umgesetzt, zur Prüfung
+Zeit 15:31 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.598 aufgebaut. SN-Dateien unverändert (cmp). buchhaltung.md gelesen (5c, 5f).
+VERÖFFENTLICHUNG: laut Auftrag "nicht vor HANDEL1-Beleg" – veröffentlicht (Antwort Supervisor 15:26: galt nur für die Reihenfolge des Baus)
+Projekt-Sitzung AHSentinel
+
+A) BUCHUNG (Books.lua)
+  - BK:HandAdd(art, id, menge, betrag, zeit, notiz, trotzdem): prüft Item, Menge (ganze Zahl 1–100000), Betrag (ganze Kupfer ≥ 0), Zeit (nicht in der Zukunft, nicht
+    vor dem Stichtag). Einkauf -> Put(Posten, Einstand = Betrag, Herkunft "hand") + Journal { k="buy", src="hand", hand=1, hid, note }. Verkauf -> Take (Einstand aus
+    dem Posten wie jeder Verkauf, Altbestand/ohne Einkauf wie bisher) + Journal { k="sale", st="c", via="hand", hand=1, hid, note }; nie einer Farm-Sitzung zugerechnet.
+    Notiz höchstens 60 Zeichen, ohne Namen-Pflicht. Diag VON-HAND je Eintrag/Löschung.
+  - Doppelt-Rückfrage: gemessene Buchung gleicher Art/Item/Menge in ±1 Std. (diese Figur) -> Rückgabe "doppelt" + Buchung; mit "trotzdem" gebucht.
+  - GOLD-SICHERHEIT: Reconcile, ReconcileAll und BookedFlowByDay (Geldfluss je Tag -> "nicht zugeordnet") lassen hand-Buchungen aus; Reconcile merkt sie getrennt
+    (lastRecon.hand). SelfCheck liess Buchungen mit via/src schon aus. FarmSession: Einkäufe von Hand nie in Sitzungs-Kosten/Taschen-Rechnung.
+    Sniper, Einkauf, Kaufgrenzen, Lernen/Gehirn lesen das Auktions-Journal (Ledger), nie books.log – unberührt (Test: Ledger-Einträge gleich).
+    Hinweis: der Einstand eines Postens (auch von Hand) ist wie bisher die Kostenbasis im Verkaufen-Reiter (Seller nutzt BK:Position) – das ist der Zweck.
+  - Löschen: BK:HandCanDelete/HandDelete – nur Buchungen von Hand; Einkauf nur, wenn danach kein Verkauf/Verbrauch/Entzaubern/Versand dieses Items und der Posten
+    noch die Menge hat; nimmt genau Menge und gebuchten Einstand raus. Verkauf legt Stück und Einstand zurück (auch Altbestand). Buchung verschwindet aus dem Journal.
+  - BK:HandLast (höchste Nummer) für "Letzten Eintrag rückgängig"; BK:HandTotals für die Details. TYPE_LABELS hand = "von Hand".
+B) FENSTER (UI_Ledger.lua)
+  - Buchhaltung › Knopf "Von Hand" -> Fenster "Eintrag von Hand": Einkauf/Verkauf, Item (Suche, ID, Shift-Klick), Menge, Betrag gesamt (ein Geldfeld wie überall),
+    Datum (leer = jetzt, TT.MM. HH:MM, ohne Jahr: Zukunft -> Vorjahr, 31.02. abgelehnt), Notiz. Knöpfe Speichern, ZURÜCKSETZEN (leert alle Felder, speichert nichts),
+    LETZTEN EINTRAG RÜCKGÄNGIG (StaticPopup-Rückfrage). Liste der letzten 8 Einträge von Hand mit "Löschen" (Rückfrage). Meldungszeile mit Grund.
+  - Details: Zeile "Von Hand (nicht gemessen): Verkauf x · Einkauf y" (statt der Leerzeile; bei roter Selbstkontrolle steht deren Warnung vor).
+  - 27 neue Texte (10 Locale-Dateien), CHANGELOG EN/DE.
+C) TESTS
+  s566_von_hand (55 Prüfungen) PASS mit und ohne UI_REAL, in 12 Sprachen (inkl. "alle Texte passen" mit echter Textbreite); Gegenprobe 0.65.598: FAIL.
+  Prüft: Einkauf -> Posten 20/1000; Abstimmung erklärt/nicht gebucht unverändert, von Hand getrennt −1000; Geldfluss je Tag ohne von Hand; Verkauf -> Gewinn +350
+  (600 − 250); Doppelt-Rückfrage (in 1 Std. ja, ausserhalb nein, "trotzdem" bucht); Stichtag/Zukunft/Menge 0/1.5/ohne Item abgelehnt; Einkauf mit Verkauf danach nicht
+  löschbar; Rückgängig = letzter Eintrag; Löschen Verkauf -> Lager 20/1000, Gewinn wie vorher; Einkauf dann löschbar -> Posten leer; Auktions-Journal unverändert;
+  Datum; Fenster: Zurücksetzen leert alles und speichert nichts, Speichern bucht, Rückgängig fragt zuerst und löscht erst nach "Ja", Doppelt-Dialog; Knopf in der
+  Buchhaltung; Details-Zeile.
+  Weitere PASS: s10_layout_fill (462), s404, s565, s3_ledger_buys/sales, s69, s89_books_profi, s549, s550, s551, s554, s555, s557, s559, s561, s532, s258, s6_stats, smoke_all.
+  FULL geteilt (run_par.sh, PAR=2, allein): 829 bestanden / 0 fehlgeschlagen (Dauer 2901 s); SHAPE-Abweichung nur s459 (bekannt)
+  addon_check: OK 56 / FEHLER 0, "AHSentinel-0.65.599.zip: OK"
+md5 Zip: e700bcc569e21c77911b90cb541d01f6 (119 Dateien)
+NÄCHSTE: AHS-LISTE-KLICKKAUF1 (freigegeben 14:27) als 0.65.600; Startdatei ~21:40 CH.
