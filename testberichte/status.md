@@ -1,6 +1,6 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-06 08:17 UTC
+Ausgewertet: 2026-12-06 08:41 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
@@ -18,20 +18,20 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 377 | `testberichte/diagnose/AHSentinel/0.65.593-d5d8032d8e7f.txt` |
-| BuffSentinel | 369 | `testberichte/diagnose/BuffSentinel/0.9.105-4255fa9626d2.txt` |
+| AHSentinel | 378 | `testberichte/diagnose/AHSentinel/0.65.594-0608a4b40229.txt` |
+| BuffSentinel | 370 | `testberichte/diagnose/BuffSentinel/0.9.106-a0b83b43b256.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
-| GSSniperLog | 123 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
-| GuildSentinel | 483 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 372 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
-| ProfessionSentinel | 453 | `testberichte/diagnose/ProfessionSentinel/0.9.103-e4ca9f76af0b.txt` |
-| ThreatSentinel | 425 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GSSniperLog | 124 | `testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt` |
+| GuildSentinel | 484 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 373 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
+| ProfessionSentinel | 454 | `testberichte/diagnose/ProfessionSentinel/0.9.103-e4ca9f76af0b.txt` |
+| ThreatSentinel | 426 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 487 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796513894-957abc.json` |
+| LevelPilot | 489 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796545666-e1d71a.json` |
 
 ## AHSentinel
 
