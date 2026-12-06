@@ -1,26 +1,25 @@
-# Stand 06.12.2026 07:00 · Version 0.65.591 veröffentlicht (Farmen Gold/Std je Gebiet) · 0.65.592 (FARM-SITZUNG A) getestet, FULL folgt · DAUERLAUF, Wecker 15 Min.
+# Stand 06.12.2026 07:47 · Version 0.65.592 veröffentlicht (Farm-Sitzung A) · 0.65.593 (Teil B Live + Hinweise 591) gebaut, Tests vorbereitet · DAUERLAUF, Wecker 15 Min.
 
 ## Gerade in Arbeit
-- 0.65.592 /tmp/claude-0/ahs592: FarmSession.lua (neu, TOC nach Books.lua), Lose FIFO in Books.lua (LotTake/TrimLots, e.fs), Fenster Farmen
-  (UI_Ledger UI:ShowFarm, Knopf neben Details, /ahs farm), Tooltip-Besitzer (Hinweis Abnahme 589). Tests s551 (25) und s552 (7) PASS, 12 Sprachen.
-  list592.txt enthält FarmSession.lua. Bericht bericht592_entwurf.txt.
+- 0.65.593 /tmp/claude-0/ahs593: UI_FarmLive.lua (neu, TOC nach UI_Ledger.lua -> auch in list593.txt!), FARM_TICK in FS:Activity, Knopf Live-Anzeige
+  im Fenster Farmen; BK:Zone = "m<Karten-ID>", BK:ZoneName; Kampfende zählt ganz (combatSince). 13 Texte (loc593.json), CHANGELOG.
+  Tests scratchpad s553.lua (Gebiet/Kampf), s554.lua (Live) – noch nicht gelaufen. Bericht bericht593_entwurf.txt.
 
-## Nächste Schritte (Reihenfolge VORRANG JETZT 01:40)
-1. 0.65.592 FULL, bauen, veröffentlichen.
-2. FARM-SITZUNG B (Live-Fenster) und C (Verkaufsplan, Vergleich) – erst Plan.
+## Nächste Schritte (Reihenfolge Supervisor 07:28: A, dann B, dann C)
+1. 0.65.593 testen (mit UND WIRKLICH ohne UI_REAL – Variable ungesetzt, nicht leer), 12 Sprachen, Gegenprobe 592, FULL, veröffentlichen.
+2. 0.65.594 Teil C: Verkaufsplan + Gebietsvergleich, d.oldZone je Karten-ID (freigegeben 07:28).
 3. STARTPREISE1 (Plan im Repo; Datei fehlt noch).
 
 ## Offen beim Nutzer
 - Nichts.
 
 ## Entscheide des Nutzers seit letztem Stand
-- Keine neuen.
+- 07:20: Plan Farm-Sitzung A und Farmen je Gebiet bestätigt ("der Rest ist ok").
 
 ## Wichtig zu wissen
 - NEUE ARBEIT NUR IN NEUER KOPIE – nie in der Kopie, die FULL gerade prüft.
-- Fc.GROUP_NAMES = Anzeigenamen (nicht überschreiben!), Schlüsselliste heisst Fc.GROUP_KEYS.
-- Bau: vor dem Bauen find <Kopie> -name "*.orig" -o -name "*.rej". FULL nie mit &; während FULL keine Lua-Läufe, keine Änderung an scenarios_new.lua.
-- Neue Addon-Datei -> auch in listNNN.txt (Zip-Liste) eintragen (592: FarmSession.lua).
-- BK:Position gibt ZWEI Zahlen zurück (Menge, Kosten), keine Tabelle.
-- B1: nur e.m1 (1:1) zählt. Sniper-Kauf -> A.sniperBought, UI_Buy p:DropSniperBought.
+- "ohne UI_REAL" heisst Variable UNGESETZT (unset UI_REAL); "UI_REAL=" (leer) gilt in Lua als gesetzt.
+- pub.sh macht git stash/pop: lokale Test-Änderungen VOR pub.sh committen, sonst landen sie im Release-Commit.
+- Neue Addon-Datei -> auch in listNNN.txt eintragen. BK:Position gibt ZWEI Zahlen zurück (Menge, Kosten).
+- Fc.GROUP_NAMES = Anzeigenamen, Schlüsselliste Fc.GROUP_KEYS. B1: nur e.m1 zählt.
 - Entscheid 23:08: Gehirn-Text und Rechnungsfenster im Entwicklermodus sichtbar.

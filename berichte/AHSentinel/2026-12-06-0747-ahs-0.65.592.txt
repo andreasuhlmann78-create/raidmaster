@@ -1,0 +1,58 @@
+AHSentinel 0.65.592 – AHS-FARM-SITZUNG A (Plan 2026-12-06-0616, Freigabe Supervisor 06:30 mit Ergänzungen a+b, vom Nutzer 07:20 bestätigt) – umgesetzt, zur Prüfung
+Zeit 07:46 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.591 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. SITZUNG (neue Datei FarmSession.lua, TOC nach Books.lua)
+  - Start automatisch bei der ersten Aktivität (Mob-Gold, eigene Beute/Sammeln, Kampf) ausserhalb von Stadt/Gasthaus (IsResting falsch, AH zu); Ende bei
+    Rasten (PLAYER_UPDATE_RESTING), AH-Fenster, Ladebildschirm (Ruhestein, Portal), Abmelden oder von Hand (Knopf). Aktive Zeit wie 0.65.591 (Abstand
+    ≤ 300 s). Automatik abschaltbar (settings.farmAuto). Sitzungen unter 60 s ohne Beute und ohne Mob-Gold werden beim Ende verworfen.
+  - Höchstens 200 Sitzungen; ältere werden zu Summen zusammengelegt (Anzahl, Sekunden, Mob-Gold, Echt) – nur nicht mehr einzeln.
+  - Taschen-Abbild (Klasse 0 Verbrauchbares, 6 Munition) nur bei Start und Ende, nie je BAG_UPDATE.
+2. LOSE (Books.lua): jede Beute einer Sitzung wird ein Los (db.farmLots[Charakter][Item] = {Sitzung, Stück}, FIFO).
+  - JEDER Abgang des Postens geht über BK Take (Verkauf AH/Händler/Spieler, Twink-Post, Entzaubern, Verbrauch, Bestandskorrektur) und nimmt dort FIFO aus der
+    Los-Liste (Ergänzung a). Eine Verkaufsbuchung übernimmt die genommenen Lose als e.fs = { [Sitzung] = Stück } (auch die ausstehende AH-Buchung, die später
+    bestätigt wird; geteilte Rechnungen: jeder Teil hat sein eigenes Take + Log). Nach jedem Log TrimLots: Lose nie grösser als der Posten. Später gekaufte
+    Ware gehört keiner Sitzung.
+3. ZAHLEN je Sitzung (nur Sicht – die Sitzung bucht NICHTS, Abstimmung mit dem Gold unverändert)
+  - BAR = Mob-Gold + Händler-Verkauf von Sitzungs-Ware; ECHT = Mob-Gold + Netto-Anteil aller Verkäufe (Erlös × Stück der Sitzung ÷ Stück der Buchung);
+    PROGNOSE = Mob-Gold + Σ Stück × erwarteter Netto-Erlös je Stück (AH: Preis × min(1, Verkaufschance, bisher erzielt) × (1 − Gebühr) − verlorene
+    Einstellgebühren je Stück; nicht AH-fähig oder darunter: Händlerpreis).
+  - Kosten: Reparatur (Kosten-Buchungen von Start bis 10 Min. nach Ende) + Verbrauch = Start + Zukäufe (Buchungen "buy" in der Sitzung) − Ende, nie negativ,
+    × Einstand je Stück, sonst Händlerpreis (Ergänzung b, "geschätzt").
+  - Abgeschlossen, wenn alle Lose weg sind oder nach 14 Tagen (Rest "unverkauft" zum Marktwert).
+4. ANZEIGE: Buchhaltung › Knopf "Farmen" neben Details; /ahs farm (Hilfe-Liste). Fenster 520 × 560, 21 Zeilen: oben laufende Sitzung (Gebiet, Min. aktiv,
+  Mob-Gold, Prognose) mit Knopf Start/Beenden; darunter je Sitzung 4 Zeilen: Datum · Gebiet · Std. aktiv (· abgeschlossen) / "x % verkauft – echt a/Std,
+  Prognose b/Std" (Wortlaut Auftrag (4)) / "Bar · Prognose · Echt" (Summen) / "Kosten · Netto (Netto/Std)". Stundensätze erst ab 10 Min. aktiv (sonst "-",
+  wie "Farmen je Gebiet"): im ersten Test ergab eine 20-s-Sitzung "Prognose 35640/Std" – unsinnig (psychologie.md: keine Lockzahlen). Nach 14 Tagen grau "unverkauft x" zum Marktwert (nie Gewinn). Neue Texte 10 Locale-Dateien; CHANGELOG EN/DE.
+5. NEBEN: Hinweis aus Abnahme 589 (IsOwned) umgesetzt in UI_Main Zeilen-OnEnter: gekürzte Zellen werden nur angehängt, wenn der sichtbare Tooltip DIESER Zeile
+  oder einem Rahmen darüber gehört (GameTooltip:GetOwner, Kette über GetParent). Nicht IsOwned(self), weil onHover meist am Fenster/der Tabelle verankert
+  (UI:AnchorTooltip(host)) – IsOwned(row) hätte den Zeilen-Tooltip aus 589 wieder gelöscht. Sonst neuer Tooltip nur für die Zeile.
+6. TESTS
+  s551_farm_sitzung (30): Stadt -> kein Start; Start beim ersten Mob-Gold (30); aktive Zeit 1320 s (Pause 600 s nicht gezählt); Los 10 Leinenstoff;
+    4 an Twink -> Los 6 (FIFO); 6 verkauft -> ECHT = 30 + Netto-Erlös genau, Los leer -> abgeschlossen; später gekaufte und verkaufte Ware zählt nicht;
+    Reparatur 25 + 1 Brot (Händlerpreis) -> Netto = Echt − Kosten; Prognose nachgerechnet; Numbers bucht nichts (Anzahl und Summe Journal gleich);
+    nach 14 Tagen 3 Wolle "unverkauft" zum Wert; Fenster: Zeilen da, Breite und Höhe passen, Zeile "x % verkauft – echt …/Std" da;
+    LEISTUNG (n): 200 Sitzungen + 3000 Journal-Buchungen: Fenster öffnen 1,65 / 2,63 / 1,75 ms (Grenze 16), Zahlen einer Sitzung 0,29–0,42 ms (Grenze 4);
+    höchstens 200 Sitzungen, ältere zusammengelegt. Gerechnet wird nur beim Öffnen und bei FARM_CHANGED (Start/Ende), nie je Bild. Mit UND ohne UI_REAL PASS, 12 Sprachen PASS; Gegenprobe 591 FAIL.
+    Der Test fand einen echten Fehler: BK:Position gibt zwei Zahlen zurück (Menge, Kosten), FarmSession las sie als Tabelle -> Lua-Fehler beim Verbrauch. Behoben.
+    Im 12-Sprachen-Lauf war "Keine Sitzung – …" in frFR/esES/esMX zu breit (465/426 > 424) -> Fenster 460 -> 520 breit; jetzt alle PASS.
+  s552_tt_besitzer (7): onHover am Fenster verankert -> Zeilen-Tooltip bleibt; fremder stehengebliebener Tooltip (anderes Fenster) -> gehört danach der
+    Zeile, fremder Inhalt weg. Mit und ohne UI_REAL PASS, 12 Sprachen PASS; Gegenprobe 591 FAIL 1.
+  s5_help, s10_layout_fill (459), s523, s546, s547, s548, s549, s550 auf 592 PASS.
+  Ablauf: ein erster FULL 592 wurde nach ~3 Min. abgebrochen, weil die Fensterzeile noch nicht dem Wortlaut von Auftrag (4) entsprach; danach Tests neu, FULL neu.
+  ACHTUNG Ablauf: die Tests s551/s552 sind schon im Commit 0.65.591 auf main gelandet (pub.sh nimmt mit "git stash pop" die lokale Testdatei mit). Nur
+    tests/wowsim/scenarios_new.lua, nicht im Zip; Release-Asset 0.65.591 = getestete Kopie 591 (diff, 117 Dateien). Künftig Tests vor pub.sh committen.
+  Noch nicht abgedeckt (Auftrag TESTS): "Gruppenbeute anderer zählt nicht" – Lose entstehen nur aus BK:OnLootMsg, das nur die eigenen Muster (LOOT_ITEM_SELF…)
+    erkennt; fremde Beute ("<anderer Spieler> erhält Beute") wird nicht gebucht (s523_alles_tracken f, auf 592 PASS) – damit entsteht auch kein Los. Nicht eigens in s551.
+  FULL geteilt (run_par.sh, PAR=2, allein): 813 bestanden, 2 fehlgeschlagen (Gesamt 2347 s):
+    - s552_tt_besitzer (b): Testfehler. FULL läuft OHNE UI_REAL – dort meldet der Nachbau keine gekürzte Zelle, die Zeile hängt nichts an und lässt den
+      Tooltip, wie er ist (wie vor 592). Test korrigiert (prüft Besitzer/Inhalt nur bei wirklich gekürzter Zelle, sonst "nichts angehängt"); jetzt mit UI_REAL
+      PASS (Gegenprobe 591 FAIL 1) und ohne UI_REAL PASS. Eigener Fehler beim Testen: mein "ohne UI_REAL" war "UI_REAL=" (leer) – das zählt in Lua als gesetzt.
+      Deshalb s551 nochmals wirklich ohne UI_REAL gelaufen: PASS 30/30.
+    - s261_watch_de_load "kein Bild > 16 ms" (16,9 ms): erstmals; misst die Watcher-Runde (SN-Datei, in 592 unverändert). Abwechselnd 591/592/591/592/591/592
+      nachgemessen: 6× PASS. Verdacht, zu messen: Zeitschwankung wie s449 (FULL nicht wiederholt).
+    SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (OK 56 / FEHLER 0)
+md5 Zip: 9be1267cdc8b38455eb39aaf9c91a80f
+OFFEN/NÄCHSTE: 0.65.593 = Teil B (Live-Anzeige, freigegeben 07:28) + Hinweise Abnahme 591 (Karten-ID als Gebietsschlüssel, Kampfende zählt ganz) – gebaut,
+  Tests vorbereitet; danach 0.65.594 Teil C; STARTPREISE1 (Datei fehlt).
