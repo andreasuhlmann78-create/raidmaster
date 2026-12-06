@@ -11,6 +11,10 @@
   M4 BANK-FIGUR STUFE 1 (Bild 1): LevelPilot läuft auf einer Bank-Figur Stufe 1 ("Route wird geplant …", "Flugpunkt holen bei Doras"). SOLL: Frage an den
      Nutzer im Plan – LevelPilot je Figur abschaltbar (Option "für diese Figur aus") und/oder automatisch still bei Stufe 1, die in einer Hauptstadt steht und
      nie gelevelt hat? Erst nach Entscheid bauen.
+  M6 FLUGMEISTER OBEN (Nutzer 09:34 "wo muss ich da genau hin?"): Schritt "Gehe zu: Zum Flugmeister: Orgrimmar, Durotar 50 Yards" – Doras steht OBEN auf dem
+     Turm im Tal der Stärke (45/64), Zugang über die Wendeltreppe im Turm. Die 50 Yards sind Luftlinie; der Spieler findet den Aufgang nicht. SOLL: bei Zielen
+     auf Türmen/Plattformen (Flugmeister Orgrimmar, Donnerfels, Zeppelintürme …) einen Satz "oben auf dem Turm – Eingang unten, Treppe hoch" und den Weg über den
+     Eingang führen (Wegpunkt Turmeingang), nicht Luftlinie. Liste der betroffenen Orte belegen (Referenz goldgoblin/Wiki), nicht raten.
   M5 "Zone: noch nicht gemessen" (Bild 3/4, Fusszeile) in Orgrimmar – prüfen, ob die Zonen-Messung in Hauptstädten nie startet (Verdacht, zu messen).
 
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
