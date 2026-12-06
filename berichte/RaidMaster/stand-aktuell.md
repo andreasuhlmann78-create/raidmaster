@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 06.12.2026 06:34 · Uploader 2.3.44 · main c483ff5e (+Item-Klasse, +MARKT-ALLIANZ1) · Pin historie.yml 616dda4f · zur Abnahme: prognose2, allianz-hist d553e7d7 (Auflage), staffel-0612b 2185503f · Wecker 15/60
+## Stand 06.12.2026 07:55 · Uploader 2.3.44 · main (+Allianz-Geschichte cfd4cdc2) · zur Abnahme: vollgas1 b583beae, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -21,7 +21,7 @@
 - VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
 
 ## Nächste Schritte (Reihenfolge)
-1. Staffel heute ~21:40: staffel-0612b 2185503f (38d90776 + markt-allianz1) für ahledger.yml + training.yml. Danach historie.yml auf main mit allianz-hist (nach Abnahme). 07.12. ~21:40: main + prognose2 (inkl. Item-Klasse). Dann: param_pruefen nur im items-Block, Startpreise täglich nach startpreise/, gereifte Fälle täglich, Daten-Repo-Grösse im Wochenbericht (ab 700 MB Allianz-Stunden 7 Tage).
+1. HIST-VOLLGAS1 (Vorrang 1): (3) allianz-tabellen 5b03ee66 für ahledger.yml jetzt; (1)+(2) vollgas1 b583beae für historie.yml (Kette). Staffel heute ~21:40: 2185503f. 07.12. ~21:40: main + prognose3. Dann param_pruefen, Startpreise täglich, gereifte Fälle täglich, Daten-Repo-Grösse wöchentlich.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -29,6 +29,7 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 06.12. 07:38 Preisgeschichte volles Tempo, 5 % unter max (HIST-VOLLGAS1); 01:40 arbeiten bis alles erledigt (Wecker an).
 - 05.12. 23:07/23:42 Daten für Forever EU Allianz sammeln – alle vier Märkte (pvp, normal, rp, rppvp); Geschichte erst nach Horde, einzeln.
 - 05.12. 23:42 Ledger-Daten schneller holen (AHL-HIST1-SCHNELL).
 - 05.12. 22:17/22:21 Startpreise im Addon für alle (mit Gehirn-/AHledger-Werten, Nutzung geklärt); Abmachung nie im Repo (AHL-STILL1).
