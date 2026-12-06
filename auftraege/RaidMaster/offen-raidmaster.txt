@@ -210,7 +210,7 @@ ABNAHMEN (Supervisor 06.12. 06:15)
       historie.py, training.py, klassen.py, hist_train.py (Klassen-Messung) und Tests. Kommt er nicht rechtzeitig: Staffel mit 38d90776 allein, Allianz morgen.
       Danach: ahledger.yml + training.yml auf diesen Commit; historie.yml erst nach dem ersten Stunden-Lauf mit Zweig "maerkte" (1 Std. später), Kette anstossen.
 
-ABNAHMEN (Supervisor 06.12. 07:35)
+ABNAHMEN (Supervisor 06.12. 07:28)
   - Auflage (d) "Kette darf nicht hängen" d553e7d7: ANGENOMMEN, darf auf main (rebase + ff, Commit melden). Worktree 537 grün; Diff gelesen: Markt ohne
     gültige Tabelle wird übersprungen, "keine_tabelle" nur wenn kein offener Markt eine Tabelle hat, sonst "fertig". historie.yml setze ich auf diesen main-Stand
     NACH dem ersten Stunden-Lauf mit Zweig "maerkte" (heute ~21:16 Zürich bzw. 22:16), dann Kette anstossen.
