@@ -1,3 +1,13 @@
+>>> BEFUND AHS-HANDEL1 (HOCH, Gold-Sicherheit; Nutzer 06.12. 10:06: "der Nutzer [Spieler 9] hat recht" – Handel mit Spielern wird im Spiel NICHT erfasst) <<<
+  Im Code (Books.lua BK:TradeShow/TradeSettle, Auslösung TRADE_SHOW / TRADE_CLOSED + 1,5 s) wäre es gebucht – im Spiel kommt es laut Nutzer nicht an. Ursache
+  BELEGEN, nicht raten. Verdacht, zu messen: (a) TRADE_SHOW/TRADE_CLOSED kommen in Forever anders/gar nicht an; (b) nach 1,5 s sind Gold (PLAYER_MONEY) oder
+  Taschen (BAG_UPDATE) noch nicht aktualisiert -> dm = 0 oder keine Ware-Differenz -> "nichts"; (c) der Handel wird abgebrochen/neu geöffnet und BK.tb
+  überschrieben; (d) Testroutine-Sperre greift im echten Spiel.
+  SOLL: Diag HANDEL je Handel (Ereignisse mit Zeit, Gold vorher/nachher, Taschen-Differenz, Ergebnis kauf/verkauf/nichts + Grund) – im Spiel 1 Verkauf und
+  1 Einkauf per Handel, Upload, Beleg im Bericht. Dann Korrektur (z. B. Abschluss über TRADE_ACCEPT_UPDATE beider Seiten + Warten auf PLAYER_MONEY/BAG_UPDATE
+  statt fester 1,5 s, mit Zeitlimit). Test mit verspätetem Gold/Taschen + Gegenprobe. Selbstprüfung (SelfCheck.OnTrade) muss "nichts" bei Geldfluss melden.
+  Der Antwortvorschlag an Spieler 9 vom 10:04 ("wird schon erfasst") ist damit FALSCH – nicht posten (Nutzer informiert).
+
 >>> CURSEFORGE 06.12. (Bericht Homezugriff 0928, Supervisor 10:04) – Spieler 9, 05.12.: Lob + Frage "Hauptbuch: Verkäufe über das Handelsfenster erfassen,
     oder Einträge von Hand?" <<<
   Befund Supervisor (Code 0.65.594, Books.lua BK:TradeShow/TradeSettle, EB5 seit 13.11. – auch in CurseForge-Version 0.65.486): Handel mit Spielern WIRD schon

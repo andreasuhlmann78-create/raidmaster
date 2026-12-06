@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 10:06: CurseForge Spieler 9 hat recht – Handel mit Spielern wird in AHS im Spiel nicht erfasst -> Befund AHS-HANDEL1 (HOCH).
 - 09:32: LevelPilot-Befunde aus Bildern (Ruhestein in der Stadt, fehlendes Zeichen, Annehmen bei vollem Questlog, Bank-Figur) erst am Montag 08.12. bearbeiten.
 - 09:16: Schnäppchen-Wächter darf den Gehirn-Marktwert als Vergleich nutzen ("die Daten sind besser"); Freigabe Watcher.lua/UI_Watcher.lua für diesen Auftrag. Sniper/Kaufen/Verkaufen bleiben eigen. -> AHS-WAECHTER-GEHIRN1 (Plan zuerst).
 - 09:07: BuffSentinel – Debuffs im Kampf aus dem Kampflog messen (1) und bei Erfolg als Hauptquelle nutzen (2); Punkt 3 (Rückfall-Plan) entfällt -> BS-KAMPFLOG1.
