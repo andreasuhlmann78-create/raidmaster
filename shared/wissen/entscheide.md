@@ -8,6 +8,8 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 01:34: Unbrauchbare Sicherungsstände (ohne Passwort) nicht löschen – fallen nach 7 Ständen weg.
+- 01:30: Variablen RUNNER_STUNDE/RUNNER_LANG gesetzt – Abläufe laufen auf dem Bot-Server.
 - 00:11/00:19 (Discord-Sitzung): private Repos verschlüsselt sichern; "ich will ein Passwort" – privater age-Schlüssel mit Passwort des Nutzers geschützt auf dem Server.
 - 00:16: BOT-RUNNER1 los: Discord gibt die Anweisungen an die Sitzung Homezugriff; Homezugriff führt alles aus, Schlüssel/Passwörter gibt nur der Nutzer ein.
 - 00:15: Knopf "Bot neu starten" über GitHub (Runner auf dem Server, sudo-Regel nur für diesen einen Befehl) – auch ohne PC des Nutzers.

@@ -54,6 +54,8 @@ BOT-RUNNER1 LIVE (Supervisor 06.12. 01:35): Nutzer hat RUNNER_STUNDE/RUNNER_LANG
   Bot-Server. Training wird zusätzlich aus dem Stunden-Job alle 4 Std. angestossen (GitHub-Zeitplan liess 23:41 UTC aus). Bitte in den nächsten Tagen im Bericht:
   Speicher-Spitze je Runner gegen die Grenzen (400M/1200M), Bot unbeeinträchtigt.
 
+ENTSCHEID NUTZER 06.12. 01:34 zu F3: die 2 unbrauchbaren Sicherungsstände NICHT löschen – sie fallen nach 7 Ständen von selbst weg. F3 damit erledigt.
+
 >>> ENTSCHEID NUTZER 06.12. 00:16 – LOS: Ablauf BOT-RUNNER1 über die Sitzung "Homezugriff" <<<
   "Die Discord-Sitzung soll die Anweisungen an Homezugriff geben – der macht alles für mich, ohne Passwörter bzw. Schlüssel, das mache ich dann."
   Ablauf: (1) Discord baut runner_einrichten.sh, bot-neustart.yml, Sicherungsskript, Update-Schritte -> zur Prüfung (Supervisor). (2) Nach ANGENOMMEN schreibt
