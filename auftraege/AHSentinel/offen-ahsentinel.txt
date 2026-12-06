@@ -38,6 +38,13 @@ ENTSCHEID/WUNSCH SICHT-600e PREISVERLAUF MIT SHIFT (Nutzer 06.12. 17:18: "wenn m
   Tooltip" (tooltipChart, Standard aus, TT7b) aus ist. Shift loslassen -> Verlauf weg. Achtung Konflikt: Shift zeigt heute schon "immer die ganze Rechnung"
   (Entzaubern) – beides zusammen anzeigen, nichts verlieren; Plan zuerst im Bericht (wie sieht es aus, Leistung: Verlauf nur bei Shift zeichnen, kein Ruckeln).
   ORT (Nutzer 17:18 "rechts daneben"): der Verlauf erscheint RECHTS NEBEN dem Tooltip (nicht darunter); passt er rechts nicht auf den Bildschirm -> links.
+BEFUND SICHT-600f "HERKUNFT UNBEKANNT" IN DER BUCHHALTUNG (Nutzer 17:20, HOCH): Buchhaltung › Heute: Verkauft 5g63s52, Eingesetzt 0, Gebühren 2s67,
+  "Herkunft unbekannt: 4g35s75" -> Rendite "-". Seit Neustart: Herkunft unbekannt 5g84s25, Entzauber-Ausbeute -38s12. Nutzer: "das sollte nicht unbekannt sein –
+  evtl. vom Entzaubern von Kleidern, die ich gekauft habe, und die Splitter etc. habe ich verkauft". Nach buchhaltung.md ist Entzaubern eine UMBUCHUNG: die
+  Kostenbasis der gekauften Ausrüstung geht auf Staub/Essenzen/Splitter über; deren Verkauf hat damit eine bekannte Herkunft. Verlangt: (1) Liste aller heutigen
+  Verkäufe mit "Herkunft unbekannt" im Bericht (Item, Menge, Erlös, warum keine Basis); (2) Ursache belegen (Entzauber-Umbuchung greift nicht, Kauf vor
+  Aufzeichnung, Twink/Post, gefarmt?); (3) gefarmte Beute als "Herkunft: gefarmt" (Basis 0) statt unbekannt; (4) Test mit Kauf -> Entzaubern -> Verkauf der
+  Materialien: Herkunft "Entzaubert aus <Item>", Gewinn = Erlös - Gebühr - anteilige Kaufkosten, nachrechenbar.
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
