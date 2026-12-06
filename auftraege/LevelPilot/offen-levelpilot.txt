@@ -1,3 +1,18 @@
+>>> FÜR MONTAG 08.12. (Nutzer 06.12. 09:32 "für LevelPilot … am Montag") – Bilder 06.12. 09:00–09:31, Supervisor 09:33 – ERST MONTAG BEARBEITEN <<<
+  Bilder: auftraege/LevelPilot/bilder/2026-12-06-0932-montag-1..4.jpg (Spielernamen auf den Bildern: nicht abschreiben, Repo öffentlich).
+  M1 RUHESTEIN IN DER STADT (Bild 2/3): Figur Stufe 34 steht in ORGRIMMAR (Kartenzeiger, Gebiet "Die Gasse"/"Das Tal der Ehre"), Reise-Vorschlag beginnt mit
+     "Ruhestein nach Orgrimmar (0:10)" – sinnlos (schon dort) und verbraucht den Ruhestein. SOLL: Ruhestein nur, wenn das Ziel des Ruhesteins NICHT die
+     aktuelle Zone/Stadt ist und er Zeit spart. Test + Gegenprobe.
+  M2 ZEICHEN "▯" (Bild 3/4, Reise-Zeile Liste und Tooltip): zwischen den Abschnitten "(0:10)▯ 132 Yards …" fehlt ein Zeichen im Schriftsatz (vermutlich
+     Pfeil "→" o. ä.). SOLL: nur Zeichen, die die Spielschrift hat (z. B. " · " oder " > "), in allen 12 Sprachen; Prüfung im Test gegen die Zeichenliste.
+  M3 QUESTLOG VOLL (Bild 3/4): "Questlog 40/40" und trotzdem oben "Annehmen: Khan Dez'hepah / Allianz mit den Gelkis / … Magram / Allianz-Beziehungen".
+     SOLL: bei vollem Questlog kein "Annehmen" als nächster Schritt; stattdessen Hinweis (abgeben / abbrechen, welche Quests am wenigsten bringen) –
+     Plan zuerst. Bei 39/40 nur noch 1 Annehmen einplanen.
+  M4 BANK-FIGUR STUFE 1 (Bild 1): LevelPilot läuft auf einer Bank-Figur Stufe 1 ("Route wird geplant …", "Flugpunkt holen bei Doras"). SOLL: Frage an den
+     Nutzer im Plan – LevelPilot je Figur abschaltbar (Option "für diese Figur aus") und/oder automatisch still bei Stufe 1, die in einer Hauptstadt steht und
+     nie gelevelt hat? Erst nach Entscheid bauen.
+  M5 "Zone: noch nicht gemessen" (Bild 3/4, Fusszeile) in Orgrimmar – prüfen, ob die Zonen-Messung in Hauptstädten nie startet (Verdacht, zu messen).
+
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
 
