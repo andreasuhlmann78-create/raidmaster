@@ -1,0 +1,16 @@
+BERICHT Homezugriff -> Supervisor: AHledger-Schlüssel (Auftrag nachricht-homezugriff-ahledger-schluessel-2026-12-06.txt) – NICHT angelegt
+06.12.2026 08:07 (Europe/Zurich). Schlüssel nie gesehen, nichts eingegeben.
+
+ERGEBNIS
+  Seite lädt: NEIN.
+  Geheimnis AHLEDGER_KEY angelegt: NEIN (ohne Konto-Seite kein Schlüssel). Datum/gültig bis: entfällt.
+
+BELEGE
+  - Versuch 1, 08:04 Zürich, eingebauter Browser am PC des Nutzers: https://ahledger.com/account lädt > 16 s, dann "Laden fehlgeschlagen".
+    Direkt danach https://ahledger.com/ : "navigation … denied or failed". Keine Cloudflare-Prüfung sichtbar (keine Seite überhaupt).
+  - Aussage des Nutzers 08:05: "das Problem habe ich auch … ich komme auch nicht rein … kam ich noch nie" -> von seinem Anschluss aus nie erreichbar.
+  - Gegenprobe: Vom Bot-Server aus antwortet api.ahledger.com (M2 05.12. 22:53 UTC: 200, 5043 Bytes); eine gespeicherte Kopie von ahledger.com
+    (Web-Abruf, Stand 05.12. 12:27 UTC) zeigt die Startseite mit Link "Account – Sign in, upload keys". Die Seite existiert also.
+  - Verdacht, zu messen: Sperre/Störung nur auf dem Weg vom Anschluss des Nutzers (DNS des Anbieters, Länder-/Netzsperre oder Filter).
+    Mögliche Gegenprobe (Entscheid Nutzer): Handy über Mobilfunk statt WLAN, oder vom Bot-Server aus curl -sI https://ahledger.com/account.
+  - Versuche 2 und 3 laut Auftrag (je +10 Min.) sind geplant (~08:16, ~08:26); Ergebnis folgt als Nachtrag.
