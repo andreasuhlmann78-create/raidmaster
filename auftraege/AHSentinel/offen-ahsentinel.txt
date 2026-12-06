@@ -62,6 +62,14 @@ ABNAHME PLAN WANN-VERKAUFEN1 + VERKAUFSDAUER1 (Supervisor 06.12. 02:35): angenom
   "1s-1g" 100–9'999, "1g-10g" 10'000–99'999, ">10g" ≥ 100'000; Dichte nach Menge der AHledger-Tabelle: "duenn" ≤ 3, "mittel" 4–49, "dicht" ≥ 50;
   Schlüssel "<Preisband>|<Dichte>" (z. B. "1g-10g|dicht"). Bitte gegen RaidMasters prognose_sicher-Schlüssel testen (Gegenprobe: falscher Schlüssel -> nichts).
 
+ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
+  0.65.585 (VERKAUFT1-B1 Messung nur 1:1, EK-SNIPER-WEG1): angenommen. md5 1b40ebed = Bericht; SN cmp gleich; Tests s542/s543 PASS, s532/s538 weiter PASS;
+    Gegenprobe 584: s542 FAIL 9, s543 FAIL 3. Abweichung (Ware nicht per HideDeadOffer) begründet – angenommen. Regel "neue Arbeit nur in neuer Kopie" gut.
+  0.65.586 (Fc:Group in den SV): angenommen. md5 a67b90d7 = Bericht; nur Forecast.lua (+Version/TOC/CHANGELOG); SN gleich; addon_check OK; s544 PASS (19),
+    s75/s403/s424/s438 PASS; Gegenprobe 585: s544 FAIL. Selbst gefundener Namensfehler (GROUP_NAMES) vor Veröffentlichung – gut.
+    Hinweis RaidMaster: Form AHSentinelDB.fcGroups {v=1, t, n, s={gruppe="id,…"}} – trage ich bei RaidMaster ein (Punkt 6 Item-Klasse).
+  VERKAUFSDAUER1 (Plan 0158) war schon 02:35 angenommen -> bauen (0.65.587).
+
 >>> ENTSCHEID NUTZER 06.12. 01:40: "AHS arbeitet durch so wie der Supervisor" – DAUERLAUF 24/7 <<<
   Nach jeder Version sofort ins Repo schauen und den nächsten Punkt der Reihenfolge (VORRANG JETZT) beginnen; nie untätig warten. Selbst-Wecker alle 15 Min.
 

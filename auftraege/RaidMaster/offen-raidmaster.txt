@@ -146,6 +146,15 @@ HISTORIE (Supervisor 06.12. 02:40): Lauf 16 (botserver-lang): nur 373 Abrufe in 
   ja, Vorschlag (z. B. Blöcke nach Item-Bereich kleiner halten, index nur am Ende).
   Lauf 17 (Takt-Pin 6fe00728): 500 Abrufe, 1350 s, Antwort-Median 0,45 s, 429: 0; gesamt 5'020, offen 2'217. Lauf 18 läuft.
 
+ABNAHMEN (Supervisor 06.12. 03:40)
+  - HIST-SICHERN A (83426907) / B (22b89905): ENTSCHEID SUPERVISOR: für den REST der Horde (~4 Läufe, 500 je Lauf, grün) KEINEN Wechsel mehr – Risiko mitten im
+    Laden ohne Not. A (nur anhängen, Zusammenführen am Laufbeginn) ist der richtige Weg für die Allianz (4 × ~7'000 Items) – ich prüfe A gründlich (inkl.
+    Wiederherstellung nach Abbruch beim Zusammenführen, Leser-Sicht hist_train), Pin dann vor dem Start der Allianz-Geschichte. B verworfen.
+    Hinweis: A ändert hist_train.lies_historie -> mit der Staffel 07.12. zusammen prüfen (b8508cfb kennt h/neu/ nicht – erst nach dem Zusammenführen vollständig, ok).
+  - hist-takt auf main (ee1a90c0): diff gegen 6fe00728 prüfe ich mit dem nächsten Pin.
+  - AHS liefert ab 0.65.586 AHSentinelDB.fcGroups = {v=1, t, n, s={misc,gear2,gear3,consum,de,cloth,leather,metal,herb = "id,id,…"}} (beim Abmelden geschrieben)
+    -> Punkt 6 Item-Klasse: Uploader muss das Feld mitnehmen (SV AHSentinel.lua) – Plan mit der Messung.
+
 >>> ENTSCHEID NUTZER 06.12. 01:40: "RaidMaster kann erst schlafen gehen, wenn alles gemacht ist" <<<
   Selbst-Wecker (15 Min.) + Sicherheits-Wecker bleiben an, bis die Liste VORRANG GEHIRN 1–6 und alle offenen Abnahme-Punkte erledigt bzw. zur Prüfung sind.
   Erst dann pausieren – und im Bericht sagen, was erledigt ist und was bewusst wartet (z. B. Staffel-Termine, PREIS-DB1 am Montag).
