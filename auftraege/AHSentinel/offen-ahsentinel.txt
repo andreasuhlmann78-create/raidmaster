@@ -1,6 +1,17 @@
 >>> ENTSCHEID NUTZER 06.12. 16:13 (Nutzung knapp): AHS beendet die laufende Arbeit (0.65.599/0.65.600 fertig veröffentlichen, Bericht, Stand sichern) und geht dann SCHLAFEN – keine neuen Punkte, keine Wecker, bis der Nutzer wieder "repo" schreibt. <<<
 >>> ENTSCHEID NUTZER 06.12. 16:11/16:12: CurseForge um 18:00 NUR NACH OK des Nutzers aus seinem Spieltest ("bis dahin sind die Tests durch"). Kein OK bis 18:00 -> nicht hochladen. <<<
 
+BEFUND SICHT-600a SCHNÄPPCHEN BLEIBT "Wird berechnet ..." (Nutzer-Spieltest 0.65.600, 06.12. 16:47–16:53, HOCH): Nach /ahs scan im Chat "Schnell-Vollscan
+  gestartet ...", dann "Server antwortet langsam – AHSentinel wartet weiter (höchstens 300 s)", Fusszeile "Scan läuft ...". Kaufen › Schnäppchen: Händlerpreis,
+  Entzauberwert UND Gebote zeigen alle nur "Wird berechnet ..." und bleiben so stehen (auch andere Reiter blieben stehen). Nach /reload: Klick auf "Händlerpreis"
+  rechnet NICHT neu, die Liste bleibt leer bzw. "Wird berechnet". Vorher (16:46, Sniper an, Scan vor 3 Min.) zeigte Händlerpreis 119 Einträge.
+  Verdacht, zu messen: UI_Profit.lua A:CachedValue(...,A:DataVersion(),compute,false,true) – ready kommt nie (Hintergrundrechnung pausiert während "Scan läuft"
+  oder DataVersion ändert sich laufend und die Rechnung startet immer neu; nach /reload evtl. Scan-Zustand hängend). Ursache belegen, Test: Schnäppchen während
+  und nach Vollscan sowie nach /reload füllt sich in < 5 s; Knopf-Klick auf Ansicht stösst Rechnung an. Gegenprobe auf 0.65.600.
+WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
+  anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
+FRAGE AN NUTZER offen (Supervisor 16:46): eigener Knopf "Jetzt scannen" (mit Anzeige der Sperrzeit) statt nur /ahs scan – noch nicht entschieden.
+
 ABNAHME 0.65.598 (FCGROUPS-ALLE1 + WAECHTER-GEHIRN1) – Supervisor 06.12. 15:26: angenommen. md5 f421506e = Bericht; Watcher/UI_Watcher geändert (Freigabe 09:16),
   Sniper/UI_Sniper/Buy/Seller cmp gleich. s563 PASS 20/20, s564 PASS 18/18, Gegenprobe 597 beide FAIL. Drei selbst gefundene Fehler vor Veröffentlichung – gut.
   s264 16,9 ms unter Last, allein 8,7 ms – beobachten. Im Spiel: Diag FCGROUPS nach dem nächsten Scan (n, "ohne Instant").
