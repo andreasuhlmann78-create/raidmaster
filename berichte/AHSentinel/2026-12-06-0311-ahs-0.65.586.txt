@@ -1,0 +1,29 @@
+AHSentinel 0.65.586 – GEHIRN-BESSER1 (c): Warengruppe je Item (Fc:Group) in den SavedVariables – umgesetzt, zur Prüfung
+Zeit 03:11 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.585 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. FORM (für RaidMaster / Gehirn)
+  AHSentinelDB.fcGroups = { v = 1, t = <Unixzeit beim Abmelden>, n = <Anzahl Items>, s = { <gruppe> = "id,id,…" } }
+  - Gruppen (Fc:Group, Forecast.lua): misc, gear2 (Ausrüstung bis Grün), gear3 (Blau+), consum (Verbrauch, Klasse 0), de (Entzauber-Material),
+    cloth, leather, metal, herb (Handwerkswaren, Klasse 7 Unterklasse 5/6/7/9; Unterklasse 12 = de). IDs je Gruppe aufsteigend, ohne doppelte.
+  - Nur Gruppen aus den Item-Daten des Clients; NIE die vorläufige "gear2" einer noch nicht geladenen Ausrüstung (die wird erst nach dem Laden gemerkt),
+    nie Testroutinen-Items. Es stehen nur Items drin, deren Gruppe AHSentinel in einer Sitzung bestimmt hat (Prognose, Absatz, Lernen, Tooltip …).
+  - Geschrieben beim Abmelden (PLAYER_LOGOUT, Fc:SaveGroups), gelesen beim ersten Fc:Group-Aufruf nach dem Laden der SV (Fc:LoadGroups) – spart
+    GetItemInfo-Anfragen (AHS-ITEMQ1-B). Andere Version v -> nicht gelesen; kaputter Wert -> beim Abmelden neu geschrieben. DB_SHAPE: fcGroups=t,
+    fcGroups.n/t/v=n, fcGroups.s=t.
+2. MESSUNG (Nachbau mit den echten Item-IDs des Nutzers: stackMem + vendorPrices = 9'224 Items, Gruppen gleich verteilt)
+  SV-Text ca. 54 KB; Laden (alle Gruppen in den Zwischenspeicher) 3,3 ms in einem Bild; Zwischenspeicher +640 KB (eine Tabelle, die es während der Sitzung
+  ohnehin gab – jetzt gleich voll statt nach und nach); Speichern beim Abmelden 4,7 ms. Im Spiel (langsamer als der Nachbau): Verdacht, zu messen.
+  Alternative bei Bedarf: Laden in einer Hintergrund-Aufgabe mit Pausen – bei 3,3 ms nicht nötig.
+3. TESTS (UI_REAL)
+  s544_fc_group_sv (19): Gruppe aus der SV ohne GetItemInfo; neu bestimmte Gruppe beim Abmelden gespeichert; geladene bleiben; n = Einträge; sortiert,
+    ohne doppelte; fremde Version nicht gelesen; kaputter Wert repariert; DB_SHAPE. 12 Sprachen PASS; Gegenprobe 585 FAIL.
+  s75/s403/s424/s438 (Prognose, Gruppen) und s459 (SV-Sicherung) auf 586 PASS.
+  SELBST GEFUNDEN vor der Veröffentlichung: der erste Bau nannte die Schlüssel-Liste Fc.GROUP_NAMES – derselbe Name wie die Anzeigenamen der Gruppen
+    (Forecast.lua Z. 59, Prognose-Bericht "je Gruppe"); sie wurden überschrieben (Bericht hätte bei ≥ 10 Fällen je Gruppe "%s" mit nil formatiert). Jetzt
+    Fc.GROUP_KEYS. s544 prüft das (2 neue Prüfungen; Gegenprobe mit dem fehlerhaften Bau FAIL). FULL-Lauf darum neu gestartet (02:31).
+  FULL geteilt (run_par.sh, PAR=2, allein): 807 bestanden, 0 fehlgeschlagen (Gesamt 2255 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: a67b90d73473981ddf03db9038ebc4b6
+OFFEN/NÄCHSTE: VERKAUFSDAUER1 1(a)–(d) als 0.65.587 (Plan im Bericht 0158, Freigabe?); WANN-VERKAUFEN1 nach Modell 3 (07.12.); STARTPREISE1 (Plan, Datei
+  fehlt); AHS-KLEIN-576; ALLES-TRACKEN (3)+(4); FARM-SITZUNG.
