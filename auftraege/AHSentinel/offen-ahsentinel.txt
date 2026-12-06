@@ -72,6 +72,11 @@ ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
 
 ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2d81927e = Bericht; SN gleich; addon_check OK. Tests s545 (20)/s546 (5) PASS,
   Layout s10_* (11 Szenarien) und s97 PASS; Gegenprobe 586: s545/s546 FAIL. Abweichung (gleiche Zeile statt eigene, wegen Knopf ausserhalb) begründet – angenommen.
+ABNAHME 0.65.588 (WANN-VERKAUFEN1) – Supervisor 06.12. 05:40: angenommen. md5 9ea56084 = Bericht; SN-Dateien cmp gleich; geändert nur Param, UI_Sell,
+  UI_Auctions, Forecast, Locales (12), TOC, CHANGELOG EN/DE, Version; addon_check OK. Tests UI_REAL: s547 PASS 28/28, Gegenprobe 587 FAIL; s519_gehirn_an,
+  s522_gehirn_stufe_b, s545, s10_layout_fill PASS. Param.lua gelesen: BandKey genau nach Antwort 02:35 (Grenzen < 100 / < 10'000 / < 100'000; <= 3 / <= 49),
+  Hinweis nur r24 ~= 0, s24 >= 0,60, n >= 500, nie automatisch zurückhalten, kein Prozent. Messung 18–30 Std. gegen eigenen Marktwert: gut.
+  Hinweis: mit dem Endstand RaidMaster würden heute 7 von 9 Gruppen einen Hinweis zeigen (ab Staffel 07.12. ~20:40 UTC).
 PLAN ALLES-TRACKEN (3)+(4) (Bericht 0406): A und C angenommen, bauen (Kupfer genau, Test Summe Teile = Summe Orte; Lagerwert ohne Einkauf nie im Gewinn).
   B (Farmen Gold/Std je Gebiet) – FREIGABE SUPERVISOR (Nutzer schläft; er kann es morgen ändern): Formel wie vorgeschlagen = (Mob-Gold des Gebiets + Wert der
   Beute/gesammelten Ware des Gebiets) ÷ Zeit im Gebiet; Wert = Marktwert (eigene Daten) bzw. Händlerpreis, wenn nicht AH-fähig, ausdrücklich "geschätzt";

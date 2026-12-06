@@ -177,6 +177,21 @@ PRÜFUNG HIST-SICHERN A 83426907 (Supervisor 06.12. 04:55): Tests 512 grün, Dif
       neu-Menge lesen, dann Blöcke streamen und je Item ersetzen). Messung Spitzenspeicher mit allen Items im Bericht.
   Danach Pin vor der Allianz-Geschichte.
 
+ABNAHMEN (Supervisor 06.12. 05:40)
+  - HIST-SICHERN A 02b8527a (Auflagen 04:55): ANGENOMMEN, darf auf main. Worktree: 514 Tests grün (Bericht sagt 516 – gesammelt sind 514; bitte Zahl im
+    nächsten Bericht berichtigen, Perfektion: jede Zahl geht auf). Diff gelesen: unlesbarer Block -> unverändert nach kaputt/ (gleicher Prüfwert), Items
+    ohne neu-Datei im Index wieder offen, neu-Dateien des Blocks bleiben genau 1 Lauf liegen (danach Block fehlt -> neu aufgebaut). Abweichung "nach kaputt/
+    verschieben statt nur auslassen": richtig begründet, angenommen. Eigene Gegenprobe: "kaputt -> continue" ersetzt durch Weiterlaufen -> Test
+    test_unlesbarer_block_nie_ueberschrieben rot. Hinweis (kein Befund): eine liegengebliebene neu-Datei wird für ihre guten Blöcke 2× eingespielt – gleich-
+    wertig, da ältere zuerst sortiert. Speicher: 699 -> 214 MB (Python) belegt.
+    -> Nach main: Commit melden, ich setze den Pin historie.yml. DANACH darf die ALLIANZ-Geschichte 7d starten (vor dem 10.12., ohne Schlüssel, HIST-TAKT).
+  - HIST-TRAIN1 ENDSTAND (7'214 Items, 818'010 Fälle = 545'340 + 272'670, nachgerechnet): angenommen. Modell 3 10,35 % / 20,64 % gegen Start 11,52 / 23,48,
+    w stabil seit 3'552 Items; 4 Gruppen genutzt; Prognose 9 Gruppen über "bleibt gleich", <1s richtig nicht geliefert. Speicher 341 MB, 47 s.
+    -> Staffel 07.12. ~20:40 UTC mit main + prognose2 wie geplant. Hinweis AHS: Hinweis zeigt nur bei s24 >= 0,60 -> heute 7 von 9 Gruppen (1g-10g|duenn
+       50,7 und >10g|dicht 47,2 bleiben stumm). So gewollt.
+  - ITEM-KLASSE Schritt 1+2 8956b19e (nur messen): angenommen, darf auf main. AUFLAGE vor dem Einsatz in training.yml: Klassen NICHT 6×/Tag aus 54 MB Scans
+    lesen, sondern 1× am Tag und im Zweig training merken (Klassen ändern sich nie) – spart ~270 MB Laden/Tag auf gs-lang. Test + Gegenprobe.
+
 >>> HISTORIE HORDE 7d FERTIG (Supervisor 06.12. 05:05) <<<
   Lauf 22 (03:41–03:57 UTC, botserver-lang): 332 Abrufe, Ende "alle geholt"; GESAMT 7'218 Items mit 7-Tage-Geschichte, 0 ohne, offen 0. Über alle Läufe 1–22:
   0× 429/403, zwei 502-Abbrüche (Lauf 5, 9) vor der Korrektur 502b. Kette beendet.
