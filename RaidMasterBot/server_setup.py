@@ -483,6 +483,22 @@ async def ensure_member_channels(guild: discord.Guild) -> list[str]:
     return report
 
 
+def report_to_post(rep: list[str], data: dict, key: str = "mitglieder_warnung") -> list[str]:
+    """D1 (Supervisor 06.12. 01:35): Änderungen immer melden; gleichbleibende Warnungen (⚠️, z. B. "Rollen über dem Bot") nur, wenn sie
+    sich ändern – nicht bei jedem Start/Update. Verschwindet eine Warnung, einmal "behoben". data = state.data (Aufrufer speichert)."""
+    warn = [r for r in rep if r.startswith("⚠️")]
+    out = [r for r in rep if not r.startswith("⚠️")]
+    now = "; ".join(warn)
+    before = data.get(key) or ""
+    if now != before:
+        if now:
+            out += warn
+        else:
+            out.append("✅ Frühere Warnung behoben: " + before.replace("⚠️ ", "")[:300])
+        data[key] = now
+    return out
+
+
 def _known_roles(guild: discord.Guild) -> dict:
     return {name: _find(guild.roles, name) for name, _, _ in ROLES if _find(guild.roles, name)}
 

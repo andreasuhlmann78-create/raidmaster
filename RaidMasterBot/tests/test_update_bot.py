@@ -86,8 +86,40 @@ class Update(unittest.TestCase):
         text = self.run_async(self.m.apply_update(b"zip", "GitHub", "abc1234"))
         self.assertIn("Bot unverändert", text)
         self.assertEqual(self.m.state.data["installed_sha"], "abc1234")
-        self.assertEqual(self.calls, ["install", "log", "release"])
+        self.assertEqual(self.calls, ["install", "release"])          # D2: nichts geändert -> keine Meldung in #bot-befehle
         self.assertFalse(self.m._restart_pending)
+
+    def test_D2_nur_melden_wenn_bot_oder_addon_sich_aendert(self):
+        self.m.state.data.pop("update_addon_gemeldet", None)
+        self.result = dict(self.result, addon_version="3.3.1")
+        self.run_async(self.m.apply_update(b"zip", "GitHub", "a000001"))
+        self.assertEqual(self.calls, ["install", "log", "release"])     # neue Addon-Version -> 1 Meldung
+        self.calls.clear()
+        for ref in ("a000002", "a000003"):                              # weitere Commits (Berichte, Aufträge): still
+            self.run_async(self.m.apply_update(b"zip", "GitHub", ref))
+        self.assertEqual(self.calls, ["install", "release", "install", "release"])
+        self.assertEqual(self.m.state.data["installed_sha"], "a000003")
+        self.calls.clear()
+        self.result = dict(self.result, addon_version="3.3.2")
+        self.run_async(self.m.apply_update(b"zip", "GitHub", "a000004"))
+        self.assertIn("log", self.calls)
+        self.calls.clear()
+        self.result = dict(self.result, rejected=[{"file": "x.zip", "errors": ["E1"]}])
+        self.run_async(self.m.apply_update(b"zip", "GitHub", "a000005"))
+        self.assertIn("log", self.calls)                                # Prüfung abgelehnt -> immer melden
+        self.calls.clear()
+        self.result = dict(self.result, rejected=[], announce_removed=["a.md"])
+        self.run_async(self.m.apply_update(b"zip", "GitHub", "a000006"))
+        self.assertIn("log", self.calls)
+        self.calls.clear()
+        self.result = dict(self.result, announce_removed=[], addon_check=False)
+        self.run_async(self.m.apply_update(b"zip", "GitHub", "a000007"))
+        self.assertIn("log", self.calls)
+        self.calls.clear()
+        self.result = dict(self.result, addon_check=True)
+        text = self.run_async(self.m.apply_update(b"zip", "Manuell", "a000008"))
+        self.assertNotIn("log", self.calls)
+        self.assertIn("Bot unverändert", text)                          # /update bekommt den Text trotzdem
 
     def test_fehler_version_gemerkt(self):
         self.result = "fehler"

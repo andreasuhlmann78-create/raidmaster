@@ -1,0 +1,27 @@
+Bericht Discord-Sitzung – D1/D2 (weniger Rauschen in #bot-befehle) – Bot 1.5.207, umgesetzt, zur Prüfung
+Stand 06.12.2026 01:29 (Europe/Zurich). Bezug: auftraege/Discord/offen-discord.txt ABNAHME BOT-RUNNER1 EINRICHTUNG (01:35), Befunde D1, D2.
+
+D1 – "⚠️ Rollen über dem Bot …" bei jedem Start/Update
+- Ursache (belegt): bot.py meldet bei jedem Start den ganzen Bericht von server_setup.ensure_member_channels; dessen letzte Zeile ist die Warnung
+  "Rollen über dem Bot" (roles_above_bot), solange die Rollen so stehen -> gleiche Meldung bei jedem Start (00:02, 00:34, 00:42, 00:56, 01:24).
+- Lösung: server_setup.report_to_post(): Änderungen (z. B. "Rechte gesetzt") immer melden; Warnungen (Zeilen mit ⚠️, auch "dem Bot fehlen
+  Server-Rechte") nur, wenn sie sich ändern (state.json "mitglieder_warnung"); verschwindet eine Warnung, einmal "✅ Frühere Warnung behoben: …".
+  Gegenprobe: Die Rechte-Prüfung check_bot_rights hatte das schon (state "rechte_meldung") – dieselbe Regel, jetzt auch hier.
+- Test test_mitglieder_kanaele.test_D1_warnung_nur_bei_aenderung (erstmals melden, danach still, Änderungen immer, geänderte Warnung melden,
+  "behoben" genau einmal). Regression T-D1-WARNUNG.
+
+D2 – "⬇️ Update (GitHub · <commit>) … Addon: RaidMaster x · Bot unverändert" bei jedem Repo-Commit
+- Ursache (belegt): update_bot._apply_update postet nach JEDER installierten Repo-Version, auch wenn nur Aufträge/Berichte sich ändern; die Zeile
+  "Addon: RaidMaster x" steht immer da (addon_version = vorhandenes Zip), auch ohne neue Addon-Version.
+- Lösung: melden nur, wenn Bot geändert, neue Addon-Version (anders als state "update_addon_gemeldet"), Addon-Prüfung abgelehnt, Announce gelöscht
+  oder addon_check fehlt. Sonst eine Protokollzeile ("Update ohne Änderung an Bot/Addon (nicht gemeldet)"). installed_sha wird wie bisher gemerkt;
+  ein manuelles /update bekommt den Text weiterhin als Antwort.
+- Test test_update_bot.test_D2_nur_melden_wenn_bot_oder_addon_sich_aendert (neue Addon-Version 1×, weitere Commits still, nächste Version wieder,
+  abgelehnt/gelöscht/ohne Prüfung immer, /update-Text bleibt); test_ohne_bot_aenderung angepasst (keine Meldung mehr). Regression T-D2-UPDATE.
+
+Bot-Tests 577 OK. Version 1.5.207 (1.5.206 war schon draussen).
+
+ZUR EINRICHTUNG (Abnahme 01:35): Die Variablen RUNNER_STUNDE / RUNNER_LANG setzt der Nutzer (Supervisor-Zugang 403). Werte laut Plan
+(runs-on: ${{ fromJSON(vars.RUNNER_… || '["ubuntu-latest"]') }}): RUNNER_STUNDE = ["self-hosted","gs-stunde"], RUNNER_LANG = ["self-hosted","gs-lang"].
+Falls die eingelegten Workflows eine andere Form erwarten: Supervisor bitte bestätigen. Nach dem Setzen werte ich die ersten Läufe aus.
+Zur Prüfung.

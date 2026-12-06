@@ -255,6 +255,10 @@ class RaidBot(discord.Client):
                 if guild0 is not None and guild0.me.guild_permissions.manage_channels:
                     # ab 1.5.189 (D-MITGL1): alle vier Mitglieder-Kanäle samt Rechten (vorher nur 🔊 Gildenhalle)
                     rep = await server_setup.ensure_member_channels(guild0)
+                    before = state.data.get("mitglieder_warnung")
+                    rep = server_setup.report_to_post(rep, state.data)       # D1 (ab 1.5.206): gleiche Warnung nicht bei jedem Start
+                    if state.data.get("mitglieder_warnung") != before:
+                        state.save()
                     if rep:
                         await post_bot_log("💬 " + "; ".join(rep))
             except Exception:

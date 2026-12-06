@@ -182,6 +182,20 @@ class Kanaele(unittest.TestCase):
         self.assertIn("nicht vergeben oder entziehen", rep[-1])
         self.assertNotIn("stummschalten", rep[-1])
 
+    def test_D1_warnung_nur_bei_aenderung(self):
+        data = {}
+        w = "⚠️ Rollen über dem Bot: Raidleitung – …"
+        self.assertEqual(ss.report_to_post([w], data), [w])                          # erstes Mal: melden
+        self.assertEqual(ss.report_to_post([w], data), [])                           # jeder weitere Start: still
+        self.assertEqual(ss.report_to_post(["🔐 #x: Rechte gesetzt (1)", w], data), ["🔐 #x: Rechte gesetzt (1)"])  # Änderungen immer
+        w2 = "⚠️ Rollen über dem Bot: Raidleitung, Offizier – …"
+        self.assertEqual(ss.report_to_post([w2], data), [w2])                        # Warnung geändert -> melden
+        out = ss.report_to_post([], data)
+        self.assertEqual(len(out), 1)
+        self.assertTrue(out[0].startswith("✅ Frühere Warnung behoben: Rollen über dem Bot: Raidleitung, Offizier"))
+        self.assertEqual(ss.report_to_post([], data), [])
+        self.assertEqual(data["mitglieder_warnung"], "")
+
     def test_gast_nicht_ausgeblendet(self):
         g = Server()
         run(g)

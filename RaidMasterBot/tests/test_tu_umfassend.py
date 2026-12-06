@@ -428,6 +428,8 @@ REGRESSIONEN = {
     "T-BOT-RUNNER1-FRISCHE": ("test_frische", "Frische", "test_T_BOT_RUNNER1_FRISCHE_alarm_einmal_und_entwarnung"),
     "T-BOT-RUNNER1-SICHERUNG": ("test_sicherung", "Sicherung", "test_T_BOT_RUNNER1_SICHERUNG_sandbox"),
     "T-BOT-RUNNER1-WAECHTER": ("test_frische", "Frische", "test_T_BOT_RUNNER1_SICHERUNG_waechter"),
+    "T-D1-WARNUNG": ("test_mitglieder_kanaele", "Kanaele", "test_D1_warnung_nur_bei_aenderung"),
+    "T-D2-UPDATE": ("test_update_bot", "Update", "test_D2_nur_melden_wenn_bot_oder_addon_sich_aendert"),
     "T-108": ("test_update_schleife", "CopyNew", "test_gleiche_version_zweimal_nichts_geaendert"),
     "T-107": ("test_neustart_schleife", "Starter", "test_schleife_bekommt_pause"),
     "T-100": ("test_update_gleichzeitig", None, None),

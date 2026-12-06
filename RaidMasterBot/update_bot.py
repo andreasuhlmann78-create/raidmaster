@@ -82,7 +82,18 @@ async def _apply_update(data: bytes, source: str, ref: str = "", note: str = "")
             state.data["installed_sha"] = ref
             state.save()
     text = "\n".join(parts)
-    await post_bot_log(text)
+    # D2 (Supervisor 06.12. 01:35): nur melden, wenn sich für den Bot oder das Addon etwas ändert – nicht für jeden Repo-Commit
+    # (Aufträge, Berichte …). Sonst nur Protokoll. Ein manuelles /update bekommt den Text trotzdem als Antwort.
+    addon = result.get("addon_version")
+    wichtig = bool(result["bot_changed"] or result.get("rejected") or result.get("announce_removed")
+                   or result.get("addon_check") is False or (addon and addon != state.data.get("update_addon_gemeldet")))
+    if wichtig:
+        await post_bot_log(text)
+        if addon:
+            state.data["update_addon_gemeldet"] = addon
+            state.save()
+    else:
+        log.info("Update ohne Änderung an Bot/Addon (nicht gemeldet): %s", text.replace("\n", " · "))
     if result["bot_changed"]:
         _restart_pending = True
         asyncio.create_task(restart_soon())
