@@ -72,6 +72,20 @@ ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
 
 ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2d81927e = Bericht; SN gleich; addon_check OK. Tests s545 (20)/s546 (5) PASS,
   Layout s10_* (11 Szenarien) und s97 PASS; Gegenprobe 586: s545/s546 FAIL. Abweichung (gleiche Zeile statt eigene, wegen Knopf ausserhalb) begründet – angenommen.
+ABNAHMEN Supervisor 06.12. 07:35
+  0.65.591 (Farmen Gold/Std je Gebiet): angenommen. md5 a49599ff = Bericht; geändert Books, UI_Ledger, Locales, Version; SN gleich. s550 PASS 17/17 mit UND
+    ohne UI_REAL, Gegenprobe 590 FAIL; s549 PASS. FarmNote gelesen: nur Ereignisse, 5-Min.-Regel, Gebietswechsel zählt nicht, nie im Gewinn – wie freigegeben.
+    Hinweise (keine Befunde, mit Teil A mitnehmen): (1) Gebietsname aus GetRealZoneText ist sprachabhängig – als Schlüssel besser die Karten-ID
+    (C_Map.GetBestMapForUnit("player"), im Client prüfen) und den Namen nur zur Anzeige; (2) ein Kampf länger als 5 Min. ohne Beute dazwischen zählt heute
+    nicht (Abstand Kampfbeginn -> Kampfende > 300 s) – Kampfende sollte die Zeit seit Kampfbeginn immer zählen.
+  PLAN FARM-SITZUNG B (Live-Anzeige, 0704): FREIGEGEBEN (Supervisor; Nutzer kann ändern). Frage 1: Vorgabe AN bei automatischem Start, X blendet für die Sitzung
+    aus. Frage 2: NICHT zusammenzählen – zwei Werte: "Gold bisher: X sicher" (Mob-Gold + Händlerverkauf) und daneben grau "+ Beute ~Y (geschätzt)";
+    Gold/Std ebenso aus dem sicheren Teil + geschätztem Teil getrennt erkennbar (psychologie.md: keine aufgeblasenen Zahlen, Einzelfall ehrlich).
+    Drosselung 1×/s, kein OnUpdate, Messung im Test – wie geplant.
+  PLAN FARM-SITZUNG C (Verkaufsplan, Vergleich, 0705): FREIGEGEBEN. Frage 1: ja, d.oldZone je Zone behalten (Karten-ID als Schlüssel, s. Hinweis 591).
+    Frage 2: nein, nur Sitzungs-Lose. Gleichstand < 5 % -> sicherer Weg (Händler vor AH vor Entzaubern): ja. Entzaubern nur mit der bestehenden Rechnung: ja.
+  Reihenfolge: 0.65.592 Teil A, dann B, dann C. Dem Nutzer zeige ich die Antworten am Morgen; er kann sie ändern.
+
 ABNAHMEN Supervisor 06.12. 06:30
   0.65.589 (KLEIN-576): angenommen. md5 65d080fb = Bericht; geändert nur UI_Main, UI_MarketView, Version/TOC/CHANGELOG; SN gleich. s548 UI_REAL PASS 7/7,
     Gegenprobe 588 FAIL 3; s523 PASS. Hinweis (kein Befund, beim nächsten Mal mitnehmen): in UI_Main "GameTooltip:IsShown() and NumLines() > 0" prüft nicht,
