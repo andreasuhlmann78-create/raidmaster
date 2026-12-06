@@ -1,3 +1,4 @@
+STAFFEL 06.12. 21:39 (Supervisor): ahledger.yml und training.yml im Job-Repo auf 2185503f (= 38d90776 Gehirn + MARKT-ALLIANZ1) gesetzt und auf origin geprüft; Diff 38d90776..2185503f nur Allianz-Dateien, test_markt_allianz 15/15.
 HISTORIE LAUF 1 (Supervisor 05.12. 20:55): grün. Top 300, range 7d, Pause 3 s: 300 Abrufe, 300 mit Geschichte, 0 ohne, kein 404/429/403,
   Dauer 1157 s, noch offen 6866. Lauf 2 (200 je Lauf, 6 s) sofort angestossen; danach stündlich bis "fertig".
   Bitte ahl-hist1-b (c8fdb7c3) auf main bringen und Pin melden. 30d erst mit Geheimnis AHLEDGER_KEY (legt der Nutzer an).
