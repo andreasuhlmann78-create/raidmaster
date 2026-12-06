@@ -2,6 +2,9 @@
   Bauen wie im Plan 1112 (Fenster "Von Hand", Einkauf/Verkauf, Markierung "von Hand", nie als gemessen in der Gold-Abstimmung, "nicht zugeordnet" unverändert,
   kein Einfluss auf Sniper/Einkauf/Kaufgrenzen/Lernen/Gehirn, Doppelt-Rückfrage ±1 Std., Löschen mit Rückfrage, books.log Feld hand = 1). Reihenfolge: nach
   SICHT-593e/g und vor FCGROUPS-ALLE1/WAECHTER-GEHIRN1 – oder gleich danach, wenn diese schon gebaut sind (Bericht 1158: 598 gebaut) – nicht vor HANDEL1-Beleg.
+  ERGÄNZUNG NUTZER 12:56 ("Reset-Knopf, wenn man Mist eingegeben hat"): (1) im Fenster ein Knopf "Zurücksetzen" – leert alle Felder vor dem Speichern;
+    (2) nach dem Speichern ein Knopf "Letzten Eintrag rückgängig" (mit Rückfrage) – nimmt genau den zuletzt gespeicherten Eintrag von Hand wieder raus, wie
+    "Löschen" (Einkauf nur, solange davon nichts verkauft ist). Nur für Einträge von Hand, nie für gemessene Buchungen. Test + Gegenprobe.
   Tests + Gegenprobe wie im Plan, 12 Sprachen, CHANGELOG EN/DE.
 
 SICHTPRÜFUNG LIVE-ANZEIGE 0.65.593 IM SPIEL (Bild Nutzer 06.12. 10:37, Tausend Nadeln, Supervisor 10:38): Fenster erscheint draussen von selbst, Gebiet als Name

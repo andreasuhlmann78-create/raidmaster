@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 12:56: "Eintrag von Hand" mit Reset: Felder leeren vor dem Speichern + "Letzten Eintrag rückgängig" danach.
 - 12:55: AHSentinel "Eintrag von Hand" in der Buchhaltung bauen (Plan 1112, Wunsch Spieler 9 CurseForge) – "nicht nötig, aber ja".
 - 10:06: CurseForge Spieler 9 hat recht – Handel mit Spielern wird in AHS im Spiel nicht erfasst -> Befund AHS-HANDEL1 (HOCH).
 - 09:32: LevelPilot-Befunde aus Bildern (Ruhestein in der Stadt, fehlendes Zeichen, Annehmen bei vollem Questlog, Bank-Figur) erst am Montag 08.12. bearbeiten.
