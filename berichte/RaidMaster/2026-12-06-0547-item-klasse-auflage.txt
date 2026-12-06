@@ -1,0 +1,10 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 05:47
+Thema: ITEM-KLASSE Auflage 05:40 umgesetzt – zur Prüfung. Zweig pruefung/item-klasse = 5b717217 (3 Commits auf main 2951fe3d: Vorarbeit, Messung, Auflage).
+- training.py: Klassen höchstens 1× je 24 Std. (KLASSEN_ALTER) aus den Scans; solange KEIN Scan fcGroups hat, alle 6 Std. (KLASSEN_ALTER_LEER), damit die
+  ersten Klassen nicht einen Tag warten. Dazwischen aus training/klassen.json ({format 1, gelesen, scans_mit, scans_ohne, widersprueche, items {id: klasse}}),
+  die Datei wird bei jedem Training-Commit mitgeführt (gleicher Prüfwert) bzw. nach dem Neulesen ersetzt. Protokoll "aus dem Zwischenspeicher (n Items,
+  gelesen vor h Std.)".
+- Ersparnis: statt 6 × ~54 MB/Tag höchstens 1 × (mit Klassen) bzw. 4 × (ohne, nur bis die ersten fcGroups da sind).
+- Tests 530 grün (+2). Gegenproben: ohne Zwischenspeicher -> 2 rot; leer auch 24 Std. -> 1 rot; Datei beim Training-Commit nicht mitgeführt -> 2 rot.
+- Nach Annahme: rebase + ff auf main. Zusammenhang Staffel 07.12.: wenn item-klasse bis dahin auf main ist, geht die Messung (nur messen) mit; sonst
+  später – sie ändert keinen Preis.
