@@ -17,6 +17,8 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
     nach dem Beginn des vorigen (Rest; die Top behalten zusätzlich 3 s Pause) -> nie mehr als 27,3/Min. MIT Schlüssel 1,5 s Pause, bis 800 je Lauf.
     Nach 429/503 gilt der Faktor (×2, höchstens 6 s) auch für den Takt.
   * Mit Schlüssel (30d) gilt jedes Item ohne 30d als offen – noch nie geholte Items bekommen also direkt 30d (nicht erst 7d).
+  * HIST-SICHERN (Bericht 06.12. ~02:50, Vorschlag B): ein Block wird je Lauf nur EINMAL gelesen (danach aus dem Speicher); jede Sicherung meldet
+    Blöcke, MB und Sekunden im Protokoll.
   * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
 Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
@@ -128,9 +130,13 @@ class Historie:
         return head, files, index
 
     def _sichern(self, head, files, index, bloecke: dict) -> tuple[str, dict]:
+        t_an = self.clock()
         entries = dict(files)
+        groesse = 0
         for p, inhalt in bloecke.items():
-            entries[p] = self.api.blob(gzip.compress(json.dumps(inhalt, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
+            roh = gzip.compress(json.dumps(inhalt, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0)
+            groesse += len(roh)
+            entries[p] = self.api.blob(roh)
         entries[INDEX] = self.api.blob(json.dumps(index, sort_keys=True, separators=(",", ":")).encode("utf-8"))
         base = self.api.tree_of.get(head) if head else None
         tree = self.api.make_tree(entries, base=base, old=files if base else None)
@@ -140,7 +146,9 @@ class Historie:
         elif not self.api.create_ref(ZWEIG, commit):
             self.api.set_ref(ZWEIG, commit)
         neu_head = self.api.head(ZWEIG)
-        return neu_head, {e.get("path"): e.get("sha") for e in self.api.tree(neu_head)}
+        neu_files = {e.get("path"): e.get("sha") for e in self.api.tree(neu_head)}
+        self.log(f"Historie: Sicherung – {len(bloecke)} Block/Blöcke, {groesse / 1048576:.1f} MB, {self.clock() - t_an:.0f} s.")   # HIST-SICHERN: Beleg
+        return neu_head, neu_files
 
     def lauf(self) -> str:
         t0 = self.clock()
@@ -178,6 +186,7 @@ class Historie:
         art = f"Top {ERSTLAUF}: {len(top_offen)} offen, Rest bis {grenze}"
         letzter_beginn = None
         bloecke: dict[str, dict] = {}
+        gelesen: dict[str, dict] = {}                                      # HIST-SICHERN B: im Lauf schon gelesene/gesicherte Blöcke (nie zweimal lesen)
         abrufe = ok = 0
         erfolg = False
         ohne_erfolg_404 = fehler_folge = 0
@@ -250,6 +259,8 @@ class Historie:
                     index["schema"] = schluessel(obj)
                     self.log("Historie: Aufbau der Antwort (nur Schlüssel): " + ", ".join(index["schema"]) + ".")
                 p = block_pfad(iid)
+                if p not in bloecke and p in gelesen:
+                    bloecke[p] = gelesen[p]                                # Stand der letzten Sicherung dieses Laufs – kein zweites Lesen
                 if p not in bloecke:
                     block = {}
                     if files.get(p):
@@ -266,6 +277,7 @@ class Historie:
                 ok += 1
                 if ok % SICHERN_ALLE == 0:
                     head, files = self._sichern(head, files, index, bloecke)
+                    gelesen.update(bloecke)
                     bloecke = {}
         except Exception as e:  # noqa: BLE001 – AHL-HIST1-502b: Geholtes nicht verlieren, dann den Fehler weitergeben
             if abrufe:

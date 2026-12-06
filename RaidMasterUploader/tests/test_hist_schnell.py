@@ -152,6 +152,27 @@ class Schnell(unittest.TestCase):
         self.assertEqual(len(self.net.calls) - n1, 800)
         self.assertIn("Rest bis 800, range 30d, Pausen 3/1.5 s): 800 Abrufe", self.logs[-1])
 
+    def test_block_je_lauf_nur_einmal_gelesen_und_sicherung_gemeldet(self):
+        """HIST-SICHERN B: ein Block wird je Lauf höchstens 1× gelesen (vorher nach jeder Sicherung erneut); Sicherung meldet Blöcke/MB/Sekunden."""
+        self.lauf()                                                                    # Lauf 1 legt die Blöcke an
+        self.stunde()
+        gelesen = []
+        orig = self.api.blob_text
+        self.api.blob_text = lambda sha: (gelesen.append(sha), orig(sha))[1]
+        n1 = len(self.net.calls)
+        self.lauf()
+        block_shas = {sha for t in self.gh.trees.values() for p, sha in t.items() if p.startswith("h/")}
+        bl = [s for s in gelesen if s in block_shas]
+        geholt = {historie.block_pfad(c[0]) for c in self.net.calls[n1:]}
+        self.assertEqual(len(bl), len(set(bl)))                                       # kein Block zweimal gelesen
+        self.assertLessEqual(len(bl), len(geholt))
+        sich = [z for z in self.logs if z.startswith("Historie: Sicherung – ")]
+        self.assertGreaterEqual(len(sich), 2)                                          # Zwischensicherungen + Ende
+        self.assertRegex(sich[-1], r"^Historie: Sicherung – \d+ Block/Blöcke, \d+\.\d MB, \d+ s\.$")
+        index, bloecke = self.zweig()                                                   # nichts verloren: alle geholten Items in den Blöcken
+        alle = {i for b in bloecke.values() for i in b}
+        self.assertTrue({str(c[0]) for c in self.net.calls} <= alle)
+
     def test_mit_schluessel_offene_items_direkt_30d(self):
         self.lauf(key=KEY)
         self.assertTrue(all(c[2].endswith("?range=30d") for c in self.net.calls))
