@@ -97,5 +97,38 @@ _s = mt.series_of(_db)
 check("Sicherungsmarkt (mergedInto) nicht doppelt: 2589 hat 2 Preise", len(_s[2589]) == 2)
 check("Sicherungsmarkt übersprungen, nicht vereinter Altmarkt gelesen: 2592 nur 11", _s[2592] == [(150, 11.0)])
 
+# MT-06a (06.12.2026): rel bzw. Kaufpreis/Wert über der obersten Grenze (99) -> oberste, offene Stufe statt Abbruch (StopIteration)
+check("stufe: 16666,67 -> oberste Stufe", mt.stufe(16666.67, mt.PRICE_BANDS) == 99.0)
+check("stufe: Grenze 0,90 gehört zu 0,90", mt.stufe(0.90, mt.PRICE_BANDS) == 0.90)
+check("stufe: 1,05 -> 1,10", mt.stufe(1.05, mt.PRICE_BANDS) == 1.10)
+
+
+def _p(**w):
+    return "P;" + ";".join(str(w.get(f, "")) for f in mt.P_F)
+
+
+def _b(**w):
+    return "B;" + ";".join(str(w.get(f, "")) for f in mt.B_F)
+
+
+class _Obj:
+    def __init__(self, **kw):
+        self.__dict__.update(kw)
+
+
+_L = [None, _p(t=1, id=2589, q=1, rel=16666.67, p=0.5, g="cloth", r="e", sq=1), _p(t=2, id=2589, q=2, rel=0.95, p=0.5, g="cloth", r="e", sq=1),
+      _b(t=3, id=2589, q=1, pr=500000, ev=10, r="e", rq=1, rv=12)]
+_db = _Obj(forecast=_Obj(list={i: x for i, x in enumerate(_L) if x}))
+try:
+    _sq = mt.sell_quotes([_db])
+    check("sell_quotes: rel 16666 landet in cloth/99 (n 1), 0,95 in cloth/0,97", [(r["bis"], r["n"]) for r in _sq["cloth"]] == [(0.97, 1), (99.0, 1)])
+except StopIteration:
+    check("sell_quotes bricht bei rel > 99 nicht ab", False)
+try:
+    _bb = mt.buy_bands([_db])
+    check("buy_bands: Kaufpreis/Wert 50000 -> Stufe 99", [r["bis"] for r in _bb] == [99.0])
+except StopIteration:
+    check("buy_bands bricht bei Kaufpreis/Wert > 99 nicht ab", False)
+
 print(f"{ok}/{ok + fail} Prüfungen bestanden")
 sys.exit(1 if fail else 0)

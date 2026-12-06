@@ -116,7 +116,7 @@ def bericht(dbs, labels):
                 if stop < filled:
                     continue
                 rel = mt.num(e["rel"]) or 1
-                cell = f'{e["g"] or "misc"}:{next(i for i, x in enumerate(mt.PRICE_BANDS, 1) if rel <= x)}'
+                cell = f'{e["g"] or "misc"}:{mt.PRICE_BANDS.index(mt.stufe(rel, mt.PRICE_BANDS)) + 1}'
                 jn[cell] += 1
                 jy[cell] += max(0.0, min(1.0, (mt.num(e["sq"]) or 0) / max(1.0, mt.num(e["q"]) or 1)))
             kn, ky = collections.Counter(), collections.Counter()

@@ -45,6 +45,15 @@ PRICE_BANDS = [0.90, 0.97, 1.03, 1.10, 99.0]               # Preis / Marktwert (
 BUY_BANDS = [0.6, 0.7, 0.8, 0.9, 99.0]                     # Kaufpreis / Wert (wie SN-M)
 
 
+def stufe(wert: float, baender: list) -> float:
+    """MT-06a (Befund 06.12.): Stufe zu einem Verhältnis. Die oberste Stufe ist OFFEN (wie im Addon "> 1,10"): ein Wert über der letzten Grenze
+    (z. B. rel 16'666 bei Item 2589) gehört in die oberste Stufe statt den Lauf mit StopIteration abzubrechen."""
+    for b in baender:
+        if wert <= b:
+            return b
+    return baender[-1]
+
+
 def num(x):
     try:
         return float(x)
@@ -200,7 +209,7 @@ def sell_quotes(dbs):
             rel = num(e["rel"])
             if rel is None:
                 continue
-            band = next(b for b in PRICE_BANDS if rel <= b)
+            band = stufe(rel, PRICE_BANDS)
             c = cells[(e["g"] or "misc", band)]
             c[0] += 1
             c[1] += max(0.0, min(1.0, (num(e["sq"]) or 0) / max(1.0, num(e["q"]) or 1)))   # wie Fc:PostOutcome (Anteil verkauft)
@@ -259,7 +268,7 @@ def buy_bands(dbs):
             pr, ev, rq, rv = num(e["pr"]), num(e["ev"]), num(e["rq"]) or 0, num(e["rv"])
             if not pr or not ev or rq <= 0 or rv is None:
                 continue
-            b = next(x for x in BUY_BANDS if pr / ev <= x)
+            b = stufe(pr / ev, BUY_BANDS)
             c = cells[b]; c[0] += 1; c[1] += pr * rq; c[2] += rv
     return [{"bis": b, "n": n, "gewinn": round(rv / cost - 1, 3)} for b, (n, cost, rv) in sorted(cells.items()) if cost]
 
