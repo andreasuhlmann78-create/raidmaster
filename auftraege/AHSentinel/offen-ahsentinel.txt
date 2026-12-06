@@ -87,6 +87,23 @@ ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2
   FRAGE SICHT-593c WORTLAUT Statistik "Abweichung: Werte im Schnitt 69 % zu tief (264 Verkäufe) · #0 97 % zu tief (20) · #12 100 % zu tief (8)": Was wird mit was
     verglichen? "100 % zu tief" hiesse Schätzung 0 – Rechnung prüfen (Beleg im Bericht) und Satz so schreiben, dass der Spieler ihn versteht (z. B. "eigener
     Startpreis lag im Schnitt 69 % unter dem erzielten Preis"), Tooltip mit einem Satz. Verdacht: Vorzeichen oder Bezug vertauscht.
+  NACHTRAG 09:08 (weitere 30 Bilder 08:49–08:53: Kaufen/Sniper/Wächter/Schnäppchen, Markt alle Reiter, Meine Auktionen, Übersicht, Credits):
+  NACHGERECHNET – stimmt: Schnäppchen Düsterschneide 6×17+23×16+2×15+10×14+3×9 = 6s67c; Meine Auktionen Netto/Gebühr je Zeile (5 %, abgerundet) und
+    "unterwegs 8g96s8c + Briefkasten 185g63s99c = 194g60s7c"; Heute-tun Adeptenrobe 4×11s35c = 45s40c aus 4×46s55c = 1g86s20c; Entzauber-Rechnungen
+    (Goldene Schuppenarmschienen, Düsterschneide) Anteile × Preis, Gebühr 5 %, Gewinn – alle genau. "Gehirn (x % eigene Preise)" und das Fenster "Rechnung je
+    Entzauberung" erscheinen nur, weil beim Nutzer der Entwicklermodus an ist (Knopf "Test" sichtbar, Fremd.lua 307 / UI_MarketView 1306 hinter A:IsDev) – richtig.
+  BEFUND SICHT-593d DOPPELT (nichts doppelt!): Markt › Überfüllt, Zeile "Nicht einstellen: 15 im Angebot …": der Zeilen-Tooltip zeigt den Satz, darunter
+    (Leerzeile) NOCHMALS denselben Satz als "gekürzte Zelle" (Anhängen aus 0.65.589/592). SOLL: eine gekürzte Zelle nicht anhängen, wenn ihr voller Text schon
+    im Tooltip steht (Vergleich ohne Farbcodes). Test mit genau diesem Fall + Gegenprobe.
+  BEFUND SICHT-593e DATEN (Verdacht, zu messen): Markt › Unter Ø30 zeigt 20 von 20 Zeilen "jetzt 1c/2c (−100 % zu Ø30 …)", z. B. Unverziertes Siegel des
+    Aufstiegs: Preisleiter "1c: 49 St.", Marktwert 31s11c, und rechts "nicht kaufen – Preis 1c über deiner Kaufgrenze 0" (Grenze 0 ist widersinnig). Trends
+    zeigen dazu "30 Tage −95 % / −98 %". BELEGEN: sind die 1c-Angebote echte Sofortkauf-Preise oder Gebote/Startpreise ohne Sofortkauf, die als Preis zählen?
+    (Rohdaten eines Scans für 2–3 dieser Items: Gebot, Sofortkauf, Menge.) Wenn Gebot/ohne Sofortkauf: aus Preis, Preisleiter, Unter Ø30, Trends und dem
+    Gehirn-Feed nehmen. Wenn echt: Unter Ø30 braucht eine Untergrenze (z. B. mind. Menge/Abstand), sonst ist die Liste nur Ramsch; "Kaufgrenze 0" erklären
+    oder nicht zeigen. Bericht mit Beleg, erst dann ändern.
+  BEFUND SICHT-593f TEXT: Überfüllt "Absatz ~?/Tag (gemessen)" – Fragezeichen sichtbar (Platzhalter ohne Wert) -> "Absatz: noch nicht gemessen". Trends-Zeile
+    "… 30 Tage −98" mit "%" allein in der nächsten Zeile -> Zahl und % nie trennen (geschütztes Leerzeichen oder Kürzung).
+  HINWEIS FÜR DEN NUTZER: 185g63s99c liegen im Briefkasten (331 Rechnungen) – abholen.
   NOCH NICHT IM BILD: Details "Dein Gold: … = Handel …" (0.65.590), Farm-Sitzung/Live-Anzeige, Gebiet (m<ID>) – Nutzer prüft bei Gelegenheit.
 
 >>> BEFUND AHS-FCGROUPS-ALLE1 (Supervisor 06.12. 08:48, gemessen am Upload des Nutzers 08:46, Forever, AHS 0.65.593) <<<
