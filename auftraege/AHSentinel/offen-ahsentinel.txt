@@ -26,6 +26,13 @@ BEFUND SICHT-600d GOLD/STUNDE UND FARM-ANZEIGE (Nutzer 17:06, HOCH): "Die Auflis
   Bild/Diagnose vom Nutzer folgt evtl. (Supervisor fragt nach).
   NACHTRAG 17:07 (Nutzer): Dinos/Raptoren getötet und z. B. Raptoreier gelootet – trotzdem 0 Gold/h. Verdacht, zu messen: Beute ohne eigenen Scanpreis bzw.
   Handwerksware/Questgegenstand wird mit 0 bewertet, oder Loot-Ereignis wird nicht gezählt. Im Test genau diesen Fall nachbauen (Raptorei + Mob-Gold).
+  BELEG AUS UPLOAD 06.12. 16:51 (Desktop, forever, 0.65.600), Supervisor 17:10: SavedVariables "farm"[1796511600] je Zone: m1441 s=3524 g=394; m1416 s=4038
+  g=0; m1417 s=2242 g=0; m1424 s=509 g=0; m1421 s=191 g=0. Also über 1 Std. in m1416 und 37 Min. in m1417 mit g=0, obwohl Mobs getötet wurden (Mobs lassen
+  Münzen fallen). Gleichzeitig führt farmSess.list[1] (zone m1441, how auto) 23 verschiedene Beute-Items (z. B. 2836 ×4, 4556 ×6, 5114 ×4). Verdacht, zu
+  messen: (a) "g" zählt nur Münzen und auch die nicht in jeder Zone; (b) Beute-Items gehen nicht in Gold/h ein bzw. werden nur der Sitzung m1441 zugeordnet;
+  (c) "s" ist Zeit in der Zone, nicht Farmzeit. Im Bericht je Feld erklären, woher es kommt, und mit diesen Zahlen nachrechnen.
+  Ebenfalls im Upload: FCGROUPS 16:43:47 "7259 Items · neu 825 · schon 3042 · übersprungen Ausrüstung ungeladen 3392 · gemerkt 3901 · 1.0 ms". HANDEL 0,
+  ROH-1C 0 Zeilen (kein Handel; ROH-1C trotz Scan 16:42 leer – bitte prüfen, ob ROH-1C beim Schnell-Vollscan überhaupt schreibt).
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
