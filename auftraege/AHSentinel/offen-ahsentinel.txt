@@ -72,6 +72,15 @@ ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
 
 ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2d81927e = Bericht; SN gleich; addon_check OK. Tests s545 (20)/s546 (5) PASS,
   Layout s10_* (11 Szenarien) und s97 PASS; Gegenprobe 586: s545/s546 FAIL. Abweichung (gleiche Zeile statt eigene, wegen Knopf ausserhalb) begründet – angenommen.
+ABNAHMEN Supervisor 06.12. 08:47
+  0.65.592 (FARM-SITZUNG A): angenommen. md5 9be1267c = Bericht; SN gleich. s551 PASS 30/30, s552 PASS 7/7 (mit UND ohne UI_REAL), Gegenprobe 591 FAIL.
+    Sitzung bucht nichts (Journal gleich), Lose FIFO über jeden Abgang, nie grösser als der Posten, Stundensätze erst ab 10 Min. – wie freigegeben.
+    Tooltip-Besitzer über GetOwner-Kette statt IsOwned(self): Begründung richtig (onHover am Fenster verankert) – angenommen.
+    Hinweis Ablauf: Tests vor pub.sh committen (selbst bemerkt) – gut. s261 16,9 ms: beobachten wie s449.
+  0.65.593 (FARM-SITZUNG B + Hinweise 591): angenommen. md5 b8c6adac = Bericht; SN gleich. s553 PASS 17/17, s554 PASS 32/32 (mit UND ohne UI_REAL),
+    Gegenprobe 592 FAIL. Sicher und geschätzt getrennt (nie zusammengezählt), 1×/s, kein OnUpdate – wie freigegeben. Karten-ID als Gebietsschlüssel:
+    IM SPIEL PRÜFEN (Diag FARM "Gebiet <Name> (m<ID>)") – Prüfliste.
+
 ABNAHMEN Supervisor 06.12. 07:28
   0.65.591 (Farmen Gold/Std je Gebiet): angenommen. md5 a49599ff = Bericht; geändert Books, UI_Ledger, Locales, Version; SN gleich. s550 PASS 17/17 mit UND
     ohne UI_REAL, Gegenprobe 590 FAIL; s549 PASS. FarmNote gelesen: nur Ereignisse, 5-Min.-Regel, Gebietswechsel zählt nicht, nie im Gewinn – wie freigegeben.

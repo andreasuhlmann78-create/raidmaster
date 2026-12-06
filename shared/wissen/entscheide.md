@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 08:40 (Sitzung RaidMaster): Wecker von RaidMaster aus – RaidMaster arbeitet nur noch auf "repo" des Nutzers.
 - 07:38: Preisgeschichte "volles Tempo, 5 % unter max": 95 % der AHledger-Grenze (ohne Schlüssel bis 09.12. 285/Min., ab 10.12. 28,5/Min.; mit Schlüssel
   285/Min.), Kette ohne Pause, Allianz-Tabellen sofort (ohne Gehirn-Änderung) -> RaidMaster HIST-VOLLGAS1. Schutz: 429 -> langsamer, 3× -> alter Takt.
 - 07:20: AHledger-Schlüssel über Homezugriff anlegen (Schlüssel gibt nur der Nutzer ein) -> auftraege/nachricht-homezugriff-ahledger-schluessel-2026-12-06.txt.
