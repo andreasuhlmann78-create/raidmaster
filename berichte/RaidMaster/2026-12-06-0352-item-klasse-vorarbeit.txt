@@ -1,0 +1,7 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 03:52
+Thema: Punkt 6 Vorarbeit (nicht warten) – Leser für fcGroups gebaut, NOCH NICHT eingebunden. Zweig pruefung/item-klasse = 35fcf309. Nur zur Sicht, kein Pin.
+- zentral/klassen.py: lies(text) -> (t, {id: klasse}) oder None; strikt nach der Schreib-Form in AHS Forecast.lua (Fc:SaveGroups, GROUPS_SV_V 1,
+  GROUP_KEYS misc/gear2/gear3/consum/de/cloth/leather/metal/herb): v muss 1 sein, nur feste Klassen, IDs nur Ziffern, Anzahl n muss stimmen,
+  abgeschnitten/fremd -> ganzer Block verworfen. vereinige(): je Item neuestes t, Widersprüche gezählt.
+- Tests 10 (gesamt 520 grün). Gegenproben: v ungeprüft / Klasse ungeprüft / n ungeprüft / älteste gewinnt -> je 1 rot.
+- Einbinden (Training-Messung, Gehirn) erst nach Annahme des Plans 0350 und sobald ein Scan fcGroups enthält.
