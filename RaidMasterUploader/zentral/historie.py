@@ -21,6 +21,10 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
     mit den neuen Antworten ({id: {range: Antwort}}) – kein Block wird dafür gelesen oder neu geschrieben. Zu Beginn JEDES Laufs werden alle h/neu/-Dateien
     in ihre Blöcke zusammengeführt (jeder berührte Block 1× lesen + 1× schreiben, die neu-Dateien im selben Commit entfernt). Leser (hist_train) lesen
     Blöcke + h/neu/ (neuere Datei gewinnt je range). Jede Sicherung meldet Dateien, MB und Sekunden.
+  * MARKT-ALLIANZ1 (d) (Plan 05.12. 23:09, angenommen; Nutzer 23:42: alle vier EU-Allianz-Märkte, erst nach der Horde, einzeln je Markt): run() wählt den
+    ersten Markt (unser Markt, dann maerkte.FEST), dessen Index für die range noch nicht "fertig" ist. Andere Märkte: eigener Zweig "historie-<kennung>",
+    eigener Index (markt geprüft), Reihenfolge nach Tagesumsatz der Tabelle im Zweig "maerkte" (maerkte.pruefen: Kopf-Kennung = Markt). Der Zweig
+    "historie" (unser Markt) bleibt unverändert und ist der einzige, den das Training (hist_train) liest.
   * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
 Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
@@ -72,6 +76,27 @@ NACHLADEN_TAGE = 0                 # 0 = kein tägliches Nachladen (Begründung 
 NEU = "h/neu/"                     # HIST-SICHERN A: Zwischensicherungen nur anhängen (eine kleine Datei je Sicherung), Blöcke 1× je Lauf zusammengeführt
 
 
+def zweig_fuer(markt: str) -> str:
+    """Unser Markt: "historie" (wie bisher, liest hist_train); jeder andere: "historie-<kennung>"."""
+    return ZWEIG if markt == fremd.MARKT else f"{ZWEIG}-{markt}"
+
+
+def waehle_markt(api, rng: str) -> str | None:
+    """MARKT-ALLIANZ1 (d): EINZELN nacheinander – zuerst unser Markt, dann maerkte.FEST in fester Reihenfolge; der erste, dessen Index für rng noch nicht
+    "fertig" meldet. None = alle fertig."""
+    import maerkte
+    for m in (fremd.MARKT,) + tuple(maerkte.FEST):
+        head = api.head(zweig_fuer(m))
+        sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == INDEX), None) if head else None
+        try:
+            idx = json.loads(api.blob_text(sha).decode("utf-8")) if sha else {}
+        except ValueError:
+            idx = {}
+        if not (idx.get("fertig") or {}).get(rng):
+            return m
+    return None
+
+
 def block_pfad(iid: int) -> str:
     return f"h/{iid // BLOCK:04d}.json.gz"
 
@@ -107,8 +132,11 @@ def _je_range(v, standard: str) -> dict:
 
 
 class Historie:
-    def __init__(self, api, get, version: str, sleep=time.sleep, clock=time.time, log=print, schluessel_wert: str | None = None):
+    def __init__(self, api, get, version: str, sleep=time.sleep, clock=time.time, log=print, schluessel_wert: str | None = None,
+                 markt: str | None = None):
         self.api, self.get, self.sleep, self.clock, self.log = api, get, sleep, clock, log
+        self.markt = markt or fremd.MARKT                                  # MARKT-ALLIANZ1 (d): je Markt eigener Zweig und Index, nie gemischt
+        self.zweig = zweig_fuer(self.markt)
         self.ua = f"RaidMasterUploader/{version} (AHSentinel; Preisgeschichte)"
         self._key = (schluessel_wert or "").strip() or None
         self.range = RANGE_MIT if self._key else RANGE_OHNE
@@ -120,7 +148,7 @@ class Historie:
         return k
 
     def _lesen(self):
-        head = self.api.head(ZWEIG)
+        head = self.api.head(self.zweig)
         files = {e.get("path"): e.get("sha") for e in self.api.tree(head)} if head else {}
         index = {}
         if files.get(INDEX):
@@ -129,10 +157,28 @@ class Historie:
             except ValueError:
                 self.log("Historie: index.json unlesbar – beginne den Index neu (Blöcke bleiben).")
         if index.get("format") != 2:                                    # Fassung 1 (c1283f7c) kannte keine range: gilt als 30d
-            index = {"format": 2, "nennung": fremd.NENNUNG, "markt": fremd.MARKT, "schema": index.get("schema"),
+            index = {"format": 2, "nennung": fremd.NENNUNG, "markt": self.markt, "schema": index.get("schema"),
                      "items": {i: _je_range(v, RANGE_MIT) for i, v in (index.get("items") or {}).items()},
                      "fertig": {}, "nicht_vor": index.get("nicht_vor") or 0, "laeufe": int(index.get("laeufe") or 0)}
+        if index.get("markt") != self.markt:                             # nie Märkte mischen
+            raise ValueError(f"Index im Zweig {self.zweig} nennt einen anderen Markt")
         return head, files, index
+
+    def _tabelle(self, t0: float):
+        """Aktuelle Tabelle des Markts: unser Markt aus dem Zweig "ahledger", jeder andere aus dem Zweig "maerkte" (Kopf-Kennung geprüft)."""
+        if self.markt == fremd.MARKT:
+            _meta, tsha = fremd.Shared(self.api, "historie").read()
+            return fremd.parse_table(self.api.blob_text(tsha), t0) if tsha else None
+        import maerkte
+        head = self.api.head(maerkte.ZWEIG)
+        sha = next((e.get("sha") for e in self.api.tree(head) if e.get("path") == f"{self.markt}.txt"), None) if head else None
+        if not sha:
+            return None
+        try:
+            return maerkte.pruefen(self.api.blob_text(sha), self.markt, t0)
+        except ValueError as e:
+            self.log(f"Historie: Tabelle {self.markt} verworfen ({e}).")
+            return None
 
     def _sichern(self, head, files, index, bloecke: dict, entfernen=(), verschieben=None) -> tuple[str, dict]:
         """bloecke: {Pfad: Inhalt} (Blöcke oder h/neu/-Dateien) schreiben, entfernen: Pfade aus dem Baum nehmen, verschieben: {neuer Pfad: Prüfwert}
@@ -150,10 +196,10 @@ class Historie:
         tree = self.api.make_tree(entries, base=base, old=files if base else None)
         commit = self.api.commit("AHledger-Preisgeschichte (privat, fürs Training)", tree)
         if head:
-            self.api.set_ref(ZWEIG, commit)
-        elif not self.api.create_ref(ZWEIG, commit):
-            self.api.set_ref(ZWEIG, commit)
-        neu_head = self.api.head(ZWEIG)
+            self.api.set_ref(self.zweig, commit)
+        elif not self.api.create_ref(self.zweig, commit):
+            self.api.set_ref(self.zweig, commit)
+        neu_head = self.api.head(self.zweig)
         neu_files = {e.get("path"): e.get("sha") for e in self.api.tree(neu_head)}
         self.log(f"Historie: Sicherung – {len(bloecke)} Datei(en), {len(entfernen)} entfernt, {groesse / 1048576:.2f} MB, {self.clock() - t_an:.0f} s.")
         return neu_head, neu_files
@@ -222,11 +268,11 @@ class Historie:
         if t0 < float(index.get("nicht_vor") or 0):
             self.log(f"Historie: gebremst bis {time.strftime('%d.%m. %H:%M', time.gmtime(index['nicht_vor']))} UTC – 0 Abrufe.")
             return "gebremst"
-        _meta, tsha = fremd.Shared(self.api, "historie").read()
-        if not tsha:
-            self.log("Historie: keine aktuelle Tabelle im Zweig \"ahledger\" – Reihenfolge unbekannt, 0 Abrufe.")
+        tab = self._tabelle(t0)
+        if not tab:
+            self.log(f"Historie: keine aktuelle Tabelle für {self.markt} – Reihenfolge unbekannt, 0 Abrufe.")
             return "keine_tabelle"
-        _stand, table = fremd.parse_table(self.api.blob_text(tsha), t0)
+        _stand, table = tab
         items = index["items"]
         alle = reihenfolge(table)
 
@@ -284,7 +330,7 @@ class Historie:
                 letzter_beginn = t
                 abrufe += 1
                 try:
-                    st, h, body = self.get(API.format(markt=fremd.MARKT, iid=iid, range=r), self._kopf())
+                    st, h, body = self.get(API.format(markt=self.markt, iid=iid, range=r), self._kopf())
                     zeiten.append(self.clock() - t)
                     if st in status_zahl:
                         status_zahl[st] += 1
@@ -368,8 +414,15 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str
         log("Fehler: DATEN_REPO und DATEN_TOKEN fehlen.")
         return "fehler"
     api = daten.GitHubAPI(repo, token)
+    key = env.get("AHLEDGER_KEY")
+    markt = waehle_markt(api, RANGE_MIT if (key or "").strip() else RANGE_OHNE)
+    if markt is None:
+        log("Historie: alle Märkte für diese range fertig – 0 Abrufe.")
+        return "fertig"
+    if markt != fremd.MARKT:
+        log(f"Historie: Markt {markt} (unser Markt ist fertig).")
     return Historie(api, get or zentral.http_get, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
-                    schluessel_wert=env.get("AHLEDGER_KEY")).lauf()
+                    schluessel_wert=key, markt=markt).lauf()
 
 
 if __name__ == "__main__":

@@ -104,7 +104,7 @@ class FakeGitHub:
         path = url[len(base):]
         if path == "" and method == "GET":
             return Resp({"private": self.private, "default_branch": "main"})
-        m = re.match(r"/git/ref/heads/([\w-]+)$", path)
+        m = re.match(r"/git/ref/heads/([\w.-]+)$", path)
         if m and method == "GET":
             if not self.refs.get("main"):
                 raise self.err(url, 409)                 # leeres Repo
@@ -172,7 +172,7 @@ class FakeGitHub:
             c = self._id()
             self.commits[c] = {"tree": body["tree"], "parents": body["parents"], "message": body["message"]}
             return Resp({"sha": c})
-        m = re.match(r"/git/refs/heads/([\w-]+)$", path)
+        m = re.match(r"/git/refs/heads/([\w.-]+)$", path)
         if m and method == "PATCH":
             assert body["force"] is True
             if self.ref_422:
