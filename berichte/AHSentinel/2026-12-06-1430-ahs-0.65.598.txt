@@ -1,0 +1,38 @@
+AHSentinel 0.65.598 – AHS-FCGROUPS-ALLE1 + AHS-WAECHTER-GEHIRN1 (Pläne 0929, freigegeben Supervisor 10:27) – umgesetzt, zur Prüfung
+Zeit 14:30 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.597 aufgebaut. SN: Watcher.lua und UI_Watcher.lua geändert – Freigabe des Nutzers 09:16 NUR für
+WAECHTER-GEHIRN1; Sniper.lua, UI_Sniper.lua, Seller.lua, Buy.lua unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+A) FCGROUPS-ALLE1 (Forecast.lua)
+  - Fc:GroupQuiet(id): gleiche Regeln wie Fc:Group, aber OHNE Server-Anfrage: Klasse/Unterklasse aus GetItemInfoInstant (C_Item oder global); Ausrüstung
+    (Klasse 2/4) nur, wenn C_Item.IsItemDataCachedByID wahr ist (dann Qualität aus GetItemInfo, das keine Anfrage auslöst), sonst übersprungen und nicht gemerkt.
+  - Nach JEDEM eigenen Scan (Voll- und Teil-Scan, Antwort 10:27): SCAN_FINISHED liefert die Items des Scans (A.BestIDs) -> Hintergrund-Aufgabe
+    "forecast:groups" in Portionen zu 200 mit A:Pause (Name "forecast…" = wartet beim Snipen im Ruhemodus wie die anderen Prognose-Aufgaben).
+  - Diag FCGROUPS je Scan: Items im Scan, neu, schon, übersprungen je Grund (Ausrüstung ungeladen / unbekannt / ohne Instant), gemerkt gesamt, längste Portion.
+    SaveGroups (beim Abmelden) schreibt wie bisher alle gemerkten -> fcGroups wächst mit jedem Scan. Verdacht, zu messen: GetItemInfoInstant im Forever-
+    Client (die Diag-Zeile zeigt "ohne Instant", falls nicht).
+B) WAECHTER-GEHIRN1 (Watcher.lua, UI_Watcher.lua)
+  - W:Ref(id) = P:Value(id) (Gehirn-Wert, gültige Param-Datei, P:On prüft den Datei-Stand); Reihenfolge Gehirn -> eigen -> AHledger (AHS-WA-AHLEDGER, wie
+    bisher, Antwort 10:27). Nur der Vergleichswert wechselt; Zuverlässigkeit, Flip-Sperre, Kaufgrenze, Budget, Mindestwert und Einzelsuche wie bisher;
+    GuardOwn bleibt für den ganzen Wächter (W:Ref liest P:Value direkt, ohne Moduswechsel) und für Sniper/Buy/Seller/Today.
+  - Schutz (b): mit Gehirn-Wert kein Treffer bei Preis < 1s oder < 10 % des Gehirn-Werts (Zähler h.guard).
+  - Messung (c): Diag WAECHTER-GEHIRN je Treffer mit Gehirn-Wert: Item, Preis, Gehirn, eigen, "ausgelöst durch Gehirn allein / beide"; Zähler h.brain in der
+    Hürden-Runde. Bericht nach 3 Tagen aus den Diag-Zeilen (Einzelsuche bestätigt/abgelehnt steht schon in den bestehenden Wächter-Zeilen).
+  - Schalter (Vorgabe Gehirn): settings.watchRef = "eigen" -> nur eigene Preise; im Wächter-Fenster die Zeile "Vergleich: Marktwert" (Entwicklermodus:
+    "Vergleich: Gehirn (Marktwert)" bzw. "… keine gültige Gehirn-Datei"), Klick schaltet um, Tooltip mit einem Satz. DB_SHAPE settings.watchRef=s.
+  - 6 neue Texte (10 Locale-Dateien), Begriff "Wächter" wie in den bestehenden Übersetzungen. CHANGELOG EN/DE.
+C) TESTS
+  s563_fcgroups_alle (20 Prüfungen) und s564_waechter_gehirn (18) PASS mit und ohne UI_REAL, in 12 Sprachen; Gegenprobe 0.65.597: beide FAIL.
+  Die Tests fanden 3 Fehler im neuen Code (vor der Veröffentlichung behoben):
+   1. Fc:GroupQuiet: "pcall(function() return GII and GII(id) end)" – "a and f()" liefert nur EINEN Wert, die Qualität (3. Wert) war immer nil ->
+      geladene Ausrüstung wurde nie eingeordnet (s563: 200 statt 250). Jetzt pcall(GII, id).
+   2. Wächter-Umschalter: "(x == "eigen") and nil or "eigen"" ergibt immer "eigen" -> zweiter Klick schaltete nicht zurück. Jetzt if/else.
+   3. UI-Prüfung (s404, T750): die Klickfläche lag über der Zeile "Vergleich: …" (überlappt 4). Jetzt ist die Zeile der Text des Knopfs selbst.
+  s564 prüft zusätzlich die Zeile im Entwicklermodus (Gehirn bzw. fehlende Gehirn-Datei) und ohne ("Marktwert").
+  Weitere PASS: s404, s10_layout_fill (459), s9_watcher*, s11_watcher*, s261, s267, s272c, s272w, s311, s320, s327, s438, s505, s519, s522, s53, s544,
+  s75, smoke_all. s272 (ganze Testroutine): PASS; Dauer gemessen 598 656 s gegen 598 ohne Gruppen-Aufgabe 665 s (gleichzeitig) und 597 605 s gegen
+  598x 610 s – die neue Aufgabe kostet keine messbare Zeit; die längeren Zeiten heute kommen von der Rechner-Last (Verdacht, zu messen: im FULL).
+  FULL geteilt (run_par.sh, PAR=2, allein): 827 bestanden / 1 fehlgeschlagen (Dauer 2862 s): s264_pd7_portions 16.9 ms > 16 ms (Zeitmessung unter Last). Code der Stelle (AHAnalyzerPro.lua 1980–2030) gleich wie 597 (diff). Allein nachgemessen: 598 8.7 / 6.8 / 6.9 ms PASS, 597 10.1 / 8.2 ms PASS. SHAPE-Abweichung nur s459 (bekannt, absichtlich alte SV)
+  addon_check: OK 56 / FEHLER 0, "AHSentinel-0.65.598.zip: OK"
+md5 Zip: f421506e9f20b2776d017534bcabce84 (119 Dateien)
+OFFEN/NÄCHSTE: "Eintrag von Hand" (Entscheid Nutzer 12:55/12:56) als 0.65.599; STARTPREISE1-Datei einbinden, sobald im Repo; ROH-1C- und HANDEL-Zeilen nach Upload.
