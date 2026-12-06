@@ -1,0 +1,25 @@
+AHSentinel 0.65.603 – SICHT-600i Spalte "Billiger" (Entscheid 18:18, Nutzer 18:26), SICHT-600g Datum + Beleg, SICHT-600d MESSUNG Beute – umgesetzt, zur Prüfung
+Zeit 20:05 (Europe/Zurich, 06.12.). Auf 0.65.602 aufgebaut. SN-Dateien unverändert (cmp).
+
+A) SICHT-600i: "Vor dir" + "Status" -> EINE Spalte. Nutzer 18:26: "der Platz ist egal … es muss nur stehen, wie viele Stück" -> Titel "Billiger", Texte
+   "günstigstes" (grün) / "gleich mit n Stück" (gelb) / "n Stück billiger" (rot); ohne Preisprüfung bzw. verkauft wie bisher der Status-Text. Tooltip: günstigstes
+   Angebot + "zum Unterbieten: <Se:Undercut>". Sortierung: meiste billigere Stück zuerst (unterbotene oben wie bisher – Test s2_undercut_cancel), danach
+   ohne Prüfung in der alten Status-Reihenfolge. Spalte 180 px (70 + 110). Test s571 (10) PASS, 12 Sprachen, Texte passen; Gegenprobe 602 FAIL.
+B) SICHT-600g BELEGT (Daten 18:20): Figur-A (Verkäufe 14.11.–05.12.) hatte den Briefkasten seit 0.65.597 nicht geöffnet – books.inboxSnap[Figur-A].t =
+   1796504485 = 05.12. 22:01 (vor 0.65.597); der Abgleich (BK:ReconcileInbox, je Figur) läuft nur beim Öffnen des Briefkastens dieser Figur. Um 18:12 nach dem
+   Öffnen "Verkauft (0)" – der Abgleich wirkt. Keine Fehlbuchung heute (Uhrzeit ohne Datum). Fix: Spalte "verkauft" mit Datum ausser heute ("15.11. 15:38").
+   Vorschlag "inboxSnap leer -> alles abgeholt" NICHT umgesetzt: inboxSnap.items sind nur Anhänge, Geld-Rechnungen stehen dort nie – leer heisst nicht "keine
+   Rechnung". 30-Tage-Grenze besteht schon (UNDERWAY_MAIL_DAYS = 30). Differenz 195g86s66 / 194g60s07: Verdacht, zu messen – die 348 des Supervisors zählen
+   evtl. alle Figuren, die Liste nur die aktuelle (BK:Underway(ch)); mit den gelieferten Daten (nur ab 05.12.) nicht nachrechenbar.
+C) SICHT-600d MESSUNG (Ursache noch nicht belegt): Daten 18:20 zeigen: S1/S2 (m1441) mit Beute; nach dem Ladebildschirm 11:45 (S2 Ende) in S3 (m1424) und S4 (m1416)
+   items = {} und KEIN inflow-loot für m1416/m1417/m1424 (nur quest) – BK:OnLootMsg hat die Meldungen verworfen (anderer Weg) oder nicht erkannt. 0.65.603 schreibt
+   je nicht gezählter EIGENER Beute-Meldung (Text beginnt wie eine Vorlage des Spiels, z. B. "Ihr erhaltet Beute:") Diag "BEUTE" mit Grund und offenen Wegen
+   (Händler/Post/Handel/AH/Händler-Bilanz), Item-Links als [item:ID], höchstens 20 je Laden; fremde Meldungen (mit Namen) nie. Bei jedem Ladebildschirm eine
+   Zeile mit offenen Wegen und Zählern je Ergebnis. OnLootMsg: 2. Rückgabe bleibt "anderer Weg" (s523), 3. Rückgabe die Wege. Test s570 (16) PASS, 12 Sprachen.
+   IM SPIEL: farmen, Ladebildschirm, weiter farmen, Upload -> BEUTE-Zeilen belegen die Ursache.
+TESTS: s570, s571 neu; s2_undercut_cancel (beide AH), s523, s534, s541, s531, s532, s540, s546, s528, s10_layout_fill, s404 PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 1. FULL 831/3: s2_undercut_cancel (beide AH: Sortierung, unterbotene zuerst) und s523 e) (Rückgabe "anderer Weg") – beide behoben (Sortierung meiste billigere zuerst; Wege als 3. Rückgabe). 2. FULL 833/1 (Dauer 2562 s): s272 T647 (Zeitmessung Heute unter Last) – allein nachgemessen s272 PASS 28/28. SHAPE-Abweichung nur s459 (bekannt)
+  addon_check: OK 56 / FEHLER 0, "AHSentinel-0.65.603.zip: OK"
+md5 Zip: 230b10aeca827441d8458852f28338c3 (119 Dateien)
+NÄCHSTE: SICHT-600h (Aktualisieren | Aktiv | Verkauft, Beschriftung fest), 600b Textknopf "Neu", 600c Tooltip, Eintrag von Hand Meldung Lager, ROH-1C Quelle Unter Ø30.
+ENTSCHEIDE GELESEN (für 0.65.604): 18:28 Gold/Std zählt alle Beute inkl. Quest-Beute (Markt-, sonst Händlerwert; ohne Preis sichtbar "n ohne Preis", Plan); 18:30 Freigabe Sniper.lua genau eine Textstelle ("Vollscan beendet (ohne Ergebnis)").
