@@ -22,3 +22,13 @@ NACHTRAG 08:09 – Gegenprobe des Nutzers über Mobilfunk (Handy, 5G, WLAN aus),
   während api.ahledger.com vom Bot-Server (Rechenzentrum CH) mit 200 antwortet. Mögliche Messung (Entscheid Supervisor/Nutzer):
   vom Bot-Server aus  curl -s -o /dev/null -w "%{http_code}\n" https://ahledger.com/account  (1 Abruf).
   Ohne Zugang zur Konto-Seite kann der Nutzer keinen Schlüssel erzeugen -> AHLEDGER_KEY bleibt offen.
+
+NACHTRAG 08:15 – Messung je Netz (je 1 Abruf von https://ahledger.com/account, vom Nutzer ausgeführt)
+  PC, Heim-Anschluss (curl.exe, 08:12 Zürich): "curl: (28) Failed to connect to ahledger.com port 443 after 21035 ms: Could not connect to server" -> 000.
+      TCP-Verbindung kommt nicht zustande (Pakete verworfen) – kein Zertifikats-Problem.
+  Handy, Mobilfunk 5G (08:08): HTTP 403 "nicht autorisiert".
+  Bot-Server (07:14 UTC Anmeldung, Abruf ~07:14 UTC): HTTP 429 (Too Many Requests).
+  Einordnung (Verdacht, zu messen): AHledger lässt die Webseite aus keinem der drei Netze zu – Heim-Adresse gesperrt (Drop), Mobilfunk abgewiesen (403),
+  Server-Adresse gedrosselt (429; evtl. wegen der Abrufe des Bots/Jobs von derselben Adresse). api.ahledger.com antwortete am 05.12. vom Server mit 200.
+  Nächste Schritte (Entscheid Nutzer): Server-Abruf später 1× wiederholen (429 kann vorübergehend sein); AHledger über den Discord-Link der Seite
+  um Zugang zur Konto-Seite bzw. einen Schlüssel bitten (Nachricht nur nach Freigabe des Nutzers). Keine Sperre umgehen.
