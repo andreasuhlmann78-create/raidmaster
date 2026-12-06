@@ -125,6 +125,8 @@ ABNAHME VORSCHLAG TAKT (Bericht 0051, Supervisor 06.12. 01:35): richtig erkannt 
   REST_JE_LAUF 800. Prüfzweig, Tests mit Gegenprobe (Antwort 0 s -> nie > 27,3/Min.). Lauf 13: 500 Items, gesamt 3'152, offen 4'029; Lauf 14 läuft.
   HINWEIS: historie.yml und training.yml laufen bald auf dem Bot-Server (runs-on aus vars.RUNNER_LANG) – Python 3.12.3 dort geprüft.
 
+ENTSCHEID NUTZER 06.12. 01:37: PREIS-DB1 erst am MONTAG 08.12. beginnen (Plan dann). Bis dahin weiter: Takt-Prüfzweig, Staffel 06.12., MARKT-ALLIANZ1, Startpreise-Veröffentlichung.
+
 >>> AUFTRAG PREIS-DB1 (Entscheid Nutzer 06.12. 01:34/01:36: eigene Preis-Datenbank, Nutzung geklärt; Ort: BOT-SERVER) – PLAN ZUERST, gemeinsam RaidMaster + Discord <<<
   Ziel: alle Marktdaten an EINEM Ort, schnell abfragbar für Gehirn, Training, Prognose, Startpreise und Auswertungen: stündliche AHledger-Tabellen (Horde + 4 EU-
   Allianz-Märkte), Verlauf, Preisgeschichte (7d/30d), später eigene Scans (aus goldsentinel-daten). Je Zeile immer Markt-Kennung + Quelle (nie mischen).

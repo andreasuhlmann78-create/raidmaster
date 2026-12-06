@@ -56,6 +56,8 @@ BOT-RUNNER1 LIVE (Supervisor 06.12. 01:35): Nutzer hat RUNNER_STUNDE/RUNNER_LANG
 
 ENTSCHEID NUTZER 06.12. 01:34 zu F3: die 2 unbrauchbaren Sicherungsstände NICHT löschen – sie fallen nach 7 Ständen von selbst weg. F3 damit erledigt.
 
+ENTSCHEID NUTZER 06.12. 01:37: PREIS-DB1 erst am MONTAG 08.12. beginnen. Bis dahin: D1/D2 (Rauschen in #bot-befehle), B2 messen, Runner beobachten.
+
 >>> AUFTRAG PREIS-DB1 (Entscheid Nutzer 06.12. 01:34/01:36: eigene Preis-Datenbank, Nutzung geklärt; Ort: BOT-SERVER) – PLAN ZUERST, gemeinsam RaidMaster + Discord <<<
   Ziel: alle Marktdaten an EINEM Ort, schnell abfragbar für Gehirn, Training, Prognose, Startpreise und Auswertungen: stündliche AHledger-Tabellen (Horde + 4 EU-
   Allianz-Märkte), Verlauf, Preisgeschichte (7d/30d), später eigene Scans (aus goldsentinel-daten). Je Zeile immer Markt-Kennung + Quelle (nie mischen).
