@@ -1,24 +1,24 @@
-# AHL-HIST1 (Entscheid Nutzer 05.12. 19:12, Tempo 19:50): Preisgeschichte aller Items unseres Markts stückweise holen (zentral/historie.py).
-# Eigener Ablauf (NICHT im stündlichen Job). Lauf 1: die Top 300 nach Tagesumsatz (Pause 3 s, ~16 Min.); danach je Lauf 200 Items (Pause 6 s, ~21 Min.),
-# 1 Lauf je Stunde -> ~35 Läufe für ~7'000 Items. Vorlage – der Supervisor setzt sie im Job-Repo ein und stösst sie an (workflow_dispatch, Minute ~35).
-# Schreibt nur den Zweig "historie" des PRIVATEN Daten-Repos (gleicher Schlüssel wie ahledger.yml). Keine Ausgabe von Preisen, keine Artefakte.
-# range: ohne Geheimnis AHLEDGER_KEY 7d (Stundenwerte), mit Schlüssel 30d (Tageswerte; 7d-Items werden dann nachgeholt). Den Schlüssel legt der NUTZER
-# als Geheimnis AHLEDGER_KEY im Job-Repo an; er geht nur in den Kopf "Authorization: Bearer …", nie ins Protokoll.
-# Kosten (GitHub Pro: 3'000 Actions-Minuten/Monat für private Repos): ~35 Läufe × ~22 Min. ≈ 770 Min. je range EINMALIG; danach meldet jeder Lauf
-# "fertig" (< 1 Min.) -> Anstossen beenden.
-name: AHledger Preisgeschichte (einmalig, stückweise)
+# AHL-HIST1 + HIST-VOLLGAS1 (Entscheid Nutzer 06.12. 07:38 "volles Tempo, 5 % unter max"): Preisgeschichte holen (zentral/historie.py).
+# Eigener Ablauf (NICHT im stündlichen Job). Tempo: 95 % der AHledger-Grenze (ohne Schlüssel bis 09.12. 285/Min., ab 10.12. 28,5/Min.; mit Schlüssel 285/Min.),
+# höchstens 2 gleichzeitige Abrufe mit EINEM Takt; in den Minuten 15–19 jeder Stunde (UTC) keine neuen Abrufe (Stunden-Job :17 ruft dann AHledger).
+# Reihenfolge der Märkte: unser Markt, dann die vier EU-Allianz-Märkte (waehle_markt), je Markt eigener Zweig im PRIVATEN Daten-Repo.
+# KETTE (HIST-VOLLGAS1 (2)): endet ein Lauf mit "weiter" (Zeitgrenze / Grenze je Lauf), stösst er den nächsten Lauf SELBST an. Bei "fertig",
+# "keine_tabelle", "gebremst", "fehler" oder ohne Ergebnis: KEIN Anstoss -> nie eine Endlosschleife (der Ablauf kann nur "weiter" melden, wenn er Items
+# geholt hat und noch offene übrig sind). concurrency verhindert zwei gleichzeitige Läufe; ein angestossener Lauf wartet, bis dieser fertig ist.
+# range: ohne Geheimnis AHLEDGER_KEY 7d (Stundenwerte), mit Schlüssel 30d. Der Schlüssel geht nur in den Kopf "Authorization: Bearer …", nie ins Protokoll.
+# Vorlage – der Supervisor setzt sie im Job-Repo ein (RAIDMASTER_COMMIT ersetzen) und stösst den ersten Lauf an.
+name: AHledger Preisgeschichte (Kette)
 on:
   workflow_dispatch: {}
-  # schedule:                      # ERST NACH ANGENOMMEN einschalten; Minute 35 (stündlicher Abruf läuft :17, ~1 Min.) -> nie gleichzeitig
-  #   - cron: "35 * * * *"
 permissions:
   contents: read
+  actions: write                     # nur für den Anstoss des nächsten Laufs (workflow_dispatch)
 concurrency:
   group: historie
   cancel-in-progress: false
 jobs:
   holen:
-    runs-on: ubuntu-latest
+    runs-on: ${{ vars.RUNNER_LANG || 'ubuntu-latest' }}
     timeout-minutes: 25
     steps:
       - name: Uploader-Code (fester Stand)
@@ -29,9 +29,15 @@ jobs:
           path: rm
           sparse-checkout: RaidMasterUploader
           persist-credentials: false
-      - name: Preisgeschichte stückweise holen
+      - name: Preisgeschichte holen
+        id: lauf
         env:
           DATEN_REPO: ${{ vars.DATEN_REPO }}
           DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
           AHLEDGER_KEY: ${{ secrets.AHLEDGER_KEY }}     # leer, solange der Nutzer keinen Schlüssel angelegt hat -> range 7d
         run: python3 rm/RaidMasterUploader/zentral/historie.py
+      - name: Nächsten Lauf anstossen (nur bei "weiter")
+        if: ${{ success() && steps.lauf.outputs.ergebnis == 'weiter' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run historie.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"

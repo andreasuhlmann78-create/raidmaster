@@ -24,7 +24,12 @@ def tab(markt: str, n: int = 50) -> bytes:
 
 
 class Allianz(unittest.TestCase):
-    setUp, tearDown, sleep, stunde = th.Ablauf.setUp, th.Ablauf.tearDown, th.Ablauf.sleep, th.Ablauf.stunde
+    tearDown, sleep, stunde = th.Ablauf.tearDown, th.Ablauf.sleep, th.Ablauf.stunde
+
+    def setUp(self):
+        th.Ablauf.setUp(self)
+        alt, historie.PARALLEL = historie.PARALLEL, 1                                  # run() holt voll; ohne Threads (Nachbau-Uhr) -> stabil
+        self.addCleanup(setattr, historie, "PARALLEL", alt)
 
     def maerkte_zweig(self, inhalt: dict):
         self.gh.refs[maerkte.ZWEIG] = self.api.commit("M", self.api.make_tree({f"{k}.txt": self.api.blob(v) for k, v in inhalt.items()}))
