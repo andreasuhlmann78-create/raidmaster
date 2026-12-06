@@ -1,0 +1,48 @@
+AHSentinel 0.65.600 – AHS-LISTE-KLICKKAUF1 (Plan 1355, Freigabe Supervisor 14:27; Entscheid Nutzer 13:52 "soll er bauen, aber Vorsicht auf die Daten") – umgesetzt, zur Prüfung
+Zeit 16:22 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.599 aufgebaut. SN: Buy.lua geändert – Freigabe des Nutzers NUR für diesen Auftrag (nur opts.list
+an B:BuyItem und B:ConfirmCommodity); Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Seller.lua unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+A) KAUFEN AUS DER LISTE (ShoppingLists.lua, UI_Lists.lua)
+  - Knopf "Kaufen" je Zeile (neue zweite Aktions-Spalte, UI_Main UI:Table cfg.action2). 1 Klick = höchstens 1 Kauf, nie automatisch weiter.
+  - Einzelsuche älter als 15 s (oder keine): Knopf "Suchen", Klick sucht nur (B:Open), Tooltip/Meldung "1. Klick sucht, 2. Klick kauft".
+  - Einzelangebot: günstigstes mit Sofortkauf + auctionID, nicht eigen, kein Lockangebot, nicht tot/gekauft, Stapel <= fehlende Menge (Taschen abgezogen),
+    Stückpreis <= Höchstpreis -> B:BuyItem(l, { list }) (WS3-Warnung, Gold-Prüfung, Fehlerweg wie bisher).
+  - ABWEICHUNG 1 (aus dem Code belegt): stapelbare Ware (Commodity) kauft man über "Preis vom Server holen" -> "bestätigen" (B:StartCommodity /
+    B:ConfirmCommodity). Darum: 1. Klick sucht, 2. Klick holt den Preis für die Stück bis Höchstpreis (höchstens fehlend; kein Kauf), 3. Klick kauft.
+    Server-Preis > Menge × Höchstpreis -> kein Kauf, Preis verworfen; Server-Preis gilt 15 s, danach neu holen.
+  - Höchstpreis: Feld "Max" je Zeile (neu, Supervisor 14:27 Frage 1 JA; Zeile anklicken, Betrag, "Max setzen"; leer = eigener Marktwert × Toleranz).
+    Eigener Marktwert = A:OwnMarketValueRaw (nie AHledger, Startwert, Gehirn). Ohne Max: grau mit Grund, wenn kein eigener Marktwert, neuester eigener
+    Preis > 24 Std. oder < 3 Preise (Stunden, 14 Tage). Kein Budget (Frage 2). Tooltip zeigt vor dem Klick "Kaufen x St. für y (z % vom Marktwert)" + Höchstpreis.
+  - Auffällig billig (Stückpreis < 20 % des eigenen Marktwerts): StaticPopup-Rückfrage; "Ja" gilt nur für dasselbe Angebot bzw. denselben Server-Preis.
+  - Buchung wie jeder AH-Kauf. ABWEICHUNG 2: Herkunft als Feld via = "liste" an der Ledger-Buchung, Quelle bleibt "buy" (Doppelt-Prüfungen KAUF-DOPPELT/LG5
+    kennen nur "sniper"/"buy"). "schon gekauft (diese Liste)" zählt bei der Bestätigung des Servers (BUY_PURCHASE_RESULT). Diag LISTE-KAUF je Kauf.
+B) GESAMTKOSTEN (Ergänzung Nutzer 13:52): EINE Rechnung Li:Quote, Li:TotalCost ruft sie (gleiche Schnittstelle).
+  - Je Item die günstigsten Angebote bis zur FEHLENDEN Menge, nur bis Höchstpreis (Einzelangebote: ganze Stapel; Ware: Stück wie der Server, eigene ab);
+    Quelle = die jüngere von "Preise prüfen" und der Einzelsuche des Kaufs. Händlerware wie bisher. Kein Marktwert × Menge, kein AHledger mehr.
+  - Unter der Tabelle 2 Zeilen: "Gesamt noch zu kaufen: x Stück für ~y (aktuelle Angebote bis Höchstpreis, Stand vor n Min.)" und "davon nicht erhältlich:
+    n Items · nur teilweise: m Items · schon gekauft (diese Liste): z Stück für w". Spalte "Kosten" aus derselben Rechnung (gelb = nur teilweise, – = nichts).
+  - Fenster 950 × 526 (Spalten Max + Kaufen, Zeile "Max je Stück für …" gemessen gekürzt). 38 neue Texte (10 Locale-Dateien), CHANGELOG EN/DE.
+  - DB_SHAPE: books.handSeq=n nachgetragen (seit 0.65.599 geschrieben; ShapeRepair prüft nur gelistete Schlüssel, darum ohne Folgen).
+C) TESTS
+  s567_liste_klickkauf (56 Prüfungen) PASS mit/ohne UI_REAL, in 12 Sprachen; Gegenprobe 0.65.599 FAIL.
+  Prüft: ohne Marktwert/alt/dünn grau mit Grund; Max von Hand gilt; 1. Klick nur suchen (kein Kauf, Text "1. Klick sucht, 2. Klick kauft"); 2. Klick genau
+  1 Kauf, das günstigste (8000 statt 8500/12000); "schon gekauft" 1 × 8000; Ledger-Buchung via "liste", src "buy"; alle über Max -> grau, kein Kauf;
+  < 20 % -> Rückfrage, ohne Ja kein Kauf, nach Ja genau das Angebot; Menge erreicht -> grau; Suche 20 s alt -> nur suchen; Ware: suchen -> Preis für 25
+  (nur bis Max, fehlend 30) -> 25 St. für 2150 (10×80 + 15×90), genau 1 Kauf; Quote/PickCommodity/Pick auf den Kupfer nachgerechnet (146; 18500 + 405 = 18905;
+  Alter 3 Min.); TotalCost = Quote; Fenster-Zeilen; Texte passen (echte Breite).
+  Der Test fand vor der Veröffentlichung: Kauf ohne Klick wird vom Spiel abgelehnt (Hardware-Ereignis) – im echten Fenster ist es ein Knopf; "auffällig billig"
+  verglich mit einem anderen Marktwert als der Höchstpreis -> jetzt beide Li:OwnState; Zeile "Max je Stück …" in esES/esMX/ptBR zu breit -> breiter + gekürzt.
+  s4_lists_prices_sniper: Erwartung "günstigstes × Menge" auf die neue Rechnung umgestellt, im Test unabhängig nachgerechnet (205805 -> 108775); Gegenprobe 599 FAIL.
+  Weitere PASS: s14_raid_list, s10_buy_commodity/item/tab, s208_buy_button, s258_buy_gold, s281_kauf_doppelt, s365, s397, s73_buy_gone, s9_instant_buy,
+  s11_sniper_total, s81_sniper_budget, sniper_commodity, sniper_item, s519, s522, s9_watcher, s3_ledger_buys, s10_layout_fill (462), s404, s482, s401, smoke_all.
+  s4_lists_basic/s4_lists_reload: einzeln auch auf 599 FAIL (Paar braucht die SV des Vorläufers, läuft im FULL in Reihenfolge).
+  s478_fremd_nennung_alter e): erwartete "≈ = AHledger, vor …" in der Summenzeile (AHS-FREMD-MAX Punkt 1). Seit E steht kein AHledger-Wert mehr in der Summe
+    (Höchstpreis nie AHledger, kein Marktwert × Menge) -> Prüfung umgestellt auf "kein AHledger-Wert in der Summe"; PASS 600, Gegenprobe 599 FAIL. Bitte bestätigen.
+  Comfort Raid-Vorrat: "Kosten zum aktuellen Preis" kommt jetzt aus derselben Rechnung (ohne geprüfte Angebote 0 -> Zusatz entfällt); s14_raid_list PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 828 bestanden / 2 fehlgeschlagen (Dauer 2728 s): s478 e) (siehe oben, umgestellt, PASS) und s272 T647 (Zeitmessung Heute <= 8 ms unter Last; allein nachgemessen s272 PASS 28/28). SHAPE-Abweichung nur s459 (bekannt)
+  addon_check: OK 56 / FEHLER 0, "AHSentinel-0.65.600.zip: OK"
+md5 Zip: 7ad7050236a557b6710f1af6ad7abada (119 Dateien)
+OFFEN: Im Spiel (Nutzer): Kaufen-Knopf einer Liste mit Ware (Preis holen/kaufen) und mit Ausrüstung, danach Upload (Diag LISTE-KAUF).
+
+STAND SITZUNG: Entscheid Nutzer 16:13 (Nutzung knapp) – nach dieser Veröffentlichung schläft die AHS-Sitzung bis "repo". CurseForge 18:00 nur nach OK des Nutzers.
