@@ -37,16 +37,41 @@ class Allianz(unittest.TestCase):
         return historie.Historie(self.api, self.net, "2.3.44", sleep=self.sleep, clock=lambda: self.clock[0], log=self.logs.append,
                                  markt=markt).lauf()
 
+    def waehle(self, rng="7d"):
+        return historie.waehle_markt(self.api, rng, self.clock[0], self.logs.append)
+
     def test_reihenfolge_erst_horde_dann_fest_einzeln(self):
-        self.assertEqual(historie.waehle_markt(self.api, "7d"), fremd.MARKT)            # Horde nicht fertig
+        self.maerkte_zweig({m: tab(m) for m in maerkte.FEST})
+        self.assertEqual(self.waehle(), (fremd.MARKT, []))                              # Horde nicht fertig
         self.index_fertig(fremd.MARKT)
-        self.assertEqual(historie.waehle_markt(self.api, "7d"), maerkte.FEST[0])
+        self.assertEqual(self.waehle(), (maerkte.FEST[0], []))
         self.index_fertig(maerkte.FEST[0])
-        self.assertEqual(historie.waehle_markt(self.api, "7d"), maerkte.FEST[1])
+        self.assertEqual(self.waehle(), (maerkte.FEST[1], []))
         for m in maerkte.FEST:
             self.index_fertig(m)
-        self.assertIsNone(historie.waehle_markt(self.api, "7d"))
-        self.assertEqual(historie.waehle_markt(self.api, "30d"), fremd.MARKT)            # andere range: wieder von vorn
+        self.assertEqual(self.waehle(), (None, []))
+        self.assertEqual(self.waehle("30d"), (fremd.MARKT, []))                          # andere range: wieder von vorn
+
+    def test_markt_ohne_tabelle_wird_uebersprungen(self):
+        """Auflage 06:45: Kette darf nicht hängen – pvp ohne Tabelle, normal mit verworfener (fremder) Tabelle, rp gültig -> rp."""
+        self.index_fertig(fremd.MARKT)
+        self.maerkte_zweig({NORMAL: tab(PVP), "forever.rp.alliance.eu": tab("forever.rp.alliance.eu")})
+        self.assertEqual(self.waehle(), ("forever.rp.alliance.eu", [PVP, NORMAL]))
+        self.assertIn(f"Historie: {PVP} übersprungen: keine Tabelle.", self.logs)
+        self.assertIn(f"Historie: {NORMAL} übersprungen: keine Tabelle.", self.logs)
+
+    def test_kein_markt_mit_tabelle(self):
+        import zentral
+        self.index_fertig(fremd.MARKT)
+        orig = zentral.uploader_version
+        zentral.uploader_version = lambda: "2.3.44"
+        try:
+            r = historie.run(env={"DATEN_REPO": self.gh.repo, "DATEN_TOKEN": th.TOKEN}, get=self.net, sleep=self.sleep,
+                             clock=lambda: self.clock[0], log=self.logs.append)
+        finally:
+            zentral.uploader_version = orig
+        self.assertEqual((r, self.net.calls), ("keine_tabelle", []))
+        self.assertIn("kein offener Markt mit gültiger Tabelle (4 übersprungen)", "\n".join(self.logs))
 
     def test_eigener_zweig_eigene_urls_horde_unberuehrt(self):
         self.maerkte_zweig({PVP: tab(PVP)})

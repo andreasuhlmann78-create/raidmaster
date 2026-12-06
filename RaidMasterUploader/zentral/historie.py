@@ -81,10 +81,32 @@ def zweig_fuer(markt: str) -> str:
     return ZWEIG if markt == fremd.MARKT else f"{ZWEIG}-{markt}"
 
 
-def waehle_markt(api, rng: str) -> str | None:
-    """MARKT-ALLIANZ1 (d): EINZELN nacheinander – zuerst unser Markt, dann maerkte.FEST in fester Reihenfolge; der erste, dessen Index für rng noch nicht
-    "fertig" meldet. None = alle fertig."""
+def tabelle_lesen(api, markt: str, now: float, log=None):
+    """(stand, {id: Zeile}) der aktuellen Tabelle des Markts oder None: unser Markt aus dem Zweig "ahledger", jeder andere aus dem Zweig "maerkte"
+    (maerkte.pruefen: Kopf-Kennung = Markt). Verworfene Tabelle -> None (mit Meldung)."""
+    if markt == fremd.MARKT:
+        _meta, tsha = fremd.Shared(api, "historie").read()
+        return fremd.parse_table(api.blob_text(tsha), now) if tsha else None
     import maerkte
+    head = api.head(maerkte.ZWEIG)
+    sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == f"{markt}.txt"), None) if head else None
+    if not sha:
+        return None
+    try:
+        return maerkte.pruefen(api.blob_text(sha), markt, now)
+    except ValueError as e:
+        if log:
+            log(f"Historie: Tabelle {markt} verworfen ({e}).")
+        return None
+
+
+def waehle_markt(api, rng: str, now: float | None = None, log=print) -> tuple[str | None, list[str]]:
+    """MARKT-ALLIANZ1 (d): EINZELN nacheinander – zuerst unser Markt, dann maerkte.FEST in fester Reihenfolge; der erste, dessen Index für rng noch nicht
+    "fertig" meldet UND der eine gültige Tabelle hat. Auflage 06.12. 06:45 (Kette darf nicht hängen): ein Markt ohne gültige Tabelle (leer, 404, verworfen)
+    wird übersprungen. Rückgabe (Markt oder None, übersprungene Märkte); None mit übersprungenen = keine Tabelle, None ohne = alle fertig."""
+    import maerkte
+    now = time.time() if now is None else now
+    uebersprungen = []
     for m in (fremd.MARKT,) + tuple(maerkte.FEST):
         head = api.head(zweig_fuer(m))
         sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == INDEX), None) if head else None
@@ -92,9 +114,14 @@ def waehle_markt(api, rng: str) -> str | None:
             idx = json.loads(api.blob_text(sha).decode("utf-8")) if sha else {}
         except ValueError:
             idx = {}
-        if not (idx.get("fertig") or {}).get(rng):
-            return m
-    return None
+        if (idx.get("fertig") or {}).get(rng):
+            continue
+        if not tabelle_lesen(api, m, now, log):
+            uebersprungen.append(m)
+            log(f"Historie: {m} übersprungen: keine Tabelle.")
+            continue
+        return m, uebersprungen
+    return None, uebersprungen
 
 
 def block_pfad(iid: int) -> str:
@@ -165,20 +192,8 @@ class Historie:
         return head, files, index
 
     def _tabelle(self, t0: float):
-        """Aktuelle Tabelle des Markts: unser Markt aus dem Zweig "ahledger", jeder andere aus dem Zweig "maerkte" (Kopf-Kennung geprüft)."""
-        if self.markt == fremd.MARKT:
-            _meta, tsha = fremd.Shared(self.api, "historie").read()
-            return fremd.parse_table(self.api.blob_text(tsha), t0) if tsha else None
-        import maerkte
-        head = self.api.head(maerkte.ZWEIG)
-        sha = next((e.get("sha") for e in self.api.tree(head) if e.get("path") == f"{self.markt}.txt"), None) if head else None
-        if not sha:
-            return None
-        try:
-            return maerkte.pruefen(self.api.blob_text(sha), self.markt, t0)
-        except ValueError as e:
-            self.log(f"Historie: Tabelle {self.markt} verworfen ({e}).")
-            return None
+        """Aktuelle Tabelle des Markts (tabelle_lesen)."""
+        return tabelle_lesen(self.api, self.markt, t0, self.log)
 
     def _sichern(self, head, files, index, bloecke: dict, entfernen=(), verschieben=None) -> tuple[str, dict]:
         """bloecke: {Pfad: Inhalt} (Blöcke oder h/neu/-Dateien) schreiben, entfernen: Pfade aus dem Baum nehmen, verschieben: {neuer Pfad: Prüfwert}
@@ -415,8 +430,11 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str
         return "fehler"
     api = daten.GitHubAPI(repo, token)
     key = env.get("AHLEDGER_KEY")
-    markt = waehle_markt(api, RANGE_MIT if (key or "").strip() else RANGE_OHNE)
+    markt, uebersprungen = waehle_markt(api, RANGE_MIT if (key or "").strip() else RANGE_OHNE, clock(), log)
     if markt is None:
+        if uebersprungen:
+            log(f"Historie: kein offener Markt mit gültiger Tabelle ({len(uebersprungen)} übersprungen) – 0 Abrufe.")
+            return "keine_tabelle"
         log("Historie: alle Märkte für diese range fertig – 0 Abrufe.")
         return "fertig"
     if markt != fremd.MARKT:
