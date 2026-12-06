@@ -1,4 +1,4 @@
-ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:33: CODE ANGENOMMEN, Spieltest offen (Testversion, download/ bleibt 0.9.104).
+ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28: CODE ANGENOMMEN, Spieltest offen (Testversion, download/ bleibt 0.9.104).
   md5 b0898212 = Bericht; addon_check OK (1 Warnung). Geändert: Core, Dispel, Messung, Locales, SelfTest, TOC, CHANGELOG. BS.PlateWhere gelesen: Instanz -> an,
   Rast -> aus, sonst an; geschützt/fehlend -> an; nur Setzen bei Abweichung, im Kampf nur vormerken – wie beauftragt. KAMPFLOG-Messung: nur Zähler, Mitglieder
   alle gleich, keine GUID/Namen in der Zeile – gut. Feststellung "Art (Gift/Fluch/…) kommt nicht als Feld" ist richtig (Classic-Kampflog: spellId, Name,

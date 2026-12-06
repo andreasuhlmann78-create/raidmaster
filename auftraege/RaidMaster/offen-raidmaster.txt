@@ -229,7 +229,7 @@ ERSTER VOLLGAS-LAUF (Supervisor 06.12. 08:56): Lauf 47623117508 (07:29–07:52 U
   in Sicherungen, Zeit in Pausen. Erst messen, dann ändern; Grenze 285/Min. und Schutz bleiben. Kette NICHT anhalten (läuft fehlerfrei).
   Schätzung bei 66/Min.: offen ~23'500 Abrufe (pvp 5'807 + normal 7'215 + rp 5'610 + rppvp 4'845) ≈ 6 Std. + Sicherungen -> fertig ~15–16 Uhr Zürich.
 
-ZWEITER VOLLGAS-LAUF (Supervisor 06.12. 09:33): Lauf 47624980369 grün: 1'651 Abrufe, 74/Min., Antwort-Median 0,92 s (Lauf 1: 0,68 s), 429/503/403: 0,
+ZWEITER VOLLGAS-LAUF (Supervisor 06.12. 09:28): Lauf 47624980369 grün: 1'651 Abrufe, 74/Min., Antwort-Median 0,92 s (Lauf 1: 0,68 s), 429/503/403: 0,
   pvp-Allianz 3'129 geholt, offen 4'156; Lauf 3 selbst angestossen. Befund HIST-VOLLGAS1-TEMPO bleibt offen (Antwortzeit steigt mit unserer Last? – Verdacht,
   zu messen: Antwortzeit je Minute im Protokoll). STAFFEL heute ~20:40 UTC: ahledger.yml von 5b03ee66 auf 2185503f (enthält markt-allianz1 schon) + training.yml.
 
