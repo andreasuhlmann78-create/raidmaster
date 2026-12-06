@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 06.12.2026 05:51 · Uploader 2.3.44 · main 616dda4f (+HIST-SICHERN A, Pin historie.yml melden) · Horde-Geschichte 7d fertig · zur Abnahme: prognose2, markt-allianz1, staffel-0612, item-klasse (Auflage), allianz-hist · Wecker 15/60
+## Stand 06.12.2026 06:34 · Uploader 2.3.44 · main c483ff5e (+Item-Klasse, +MARKT-ALLIANZ1) · Pin historie.yml 616dda4f · zur Abnahme: prognose2, allianz-hist d553e7d7 (Auflage), staffel-0612b 2185503f · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -21,7 +21,7 @@
 - VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
 
 ## Nächste Schritte (Reihenfolge)
-1. Zur Abnahme: prognose2 e5604ca5, markt-allianz1 754a09b5, staffel-0612 38d90776 (Pin 06.12. ~21:40), item-klasse 5b717217, allianz-hist 42e7c58a (braucht markt-allianz1 im Stunden-Job). 07.12. ~21:40: main + prognose2. Danach: param_pruefen nur im items-Block (nach prognose2), Startpreise täglich, gereifte Fälle täglich, 30d mit Schlüssel (Nutzer).
+1. Staffel heute ~21:40: staffel-0612b 2185503f (38d90776 + markt-allianz1) für ahledger.yml + training.yml. Danach historie.yml auf main mit allianz-hist (nach Abnahme). 07.12. ~21:40: main + prognose2 (inkl. Item-Klasse). Dann: param_pruefen nur im items-Block, Startpreise täglich nach startpreise/, gereifte Fälle täglich, Daten-Repo-Grösse im Wochenbericht (ab 700 MB Allianz-Stunden 7 Tage).
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
