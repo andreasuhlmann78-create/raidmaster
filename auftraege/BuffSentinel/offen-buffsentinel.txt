@@ -8,6 +8,17 @@ ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28:
     Gasthaus – Verdacht). Nach Einspielen von 0.9.106 Zeile PLAKETTE aus Freiwindposten auswerten; wenn Rast dort falsch: Dorf-Liste (Plan, Entscheid Nutzer).
   SPIELTEST (Nutzer): Stadt <-> draussen, ein Dorf (Zeile PLAKETTE: Ort), ein Dungeon mit Gruppe, dann Upload. Danach Auswertung der Zeilen KAMPFLOG.
 
+>>> HINWEIS NUTZER 06.12. 15:10/15:25 (Bild Optionen, über AHS-Bericht 1511) – BS-BANNBAR1, MESSEN – Supervisor 15:27 <<<
+  Der Forever-Client hat EIGENE Einstellungen: Interface › "Schwächungszauber anzeigen", "Nur bannbare Schwächungszauber…", "Indikator für bannbaren Schw…
+  = Alle anzeigen", "Farbe von bannbarem Schwächungseffekt"; Namensplaketten-Auren; Audiounterstützung "Schwächungszauberdurchsage". Nutzer: "die erscheinen auch
+  im Kampflog". Heisst: das SPIEL selbst weiss im Kampf, welcher Debuff bannbar ist, und zeigt es an (Gruppen-/Schlachtzugsrahmen, Plaketten), obwohl Addons
+  die Auren gesperrt bekommen (Messung 0.9.106: Kampflog 0 Ereignisse).
+  MESSEN (mit 0.9.107, zusammen mit der KAMPFLOG-Gegenmessung): (a) welche Blizzard-Rahmen den Bann-Indikator zeigen (CompactPartyFrame/CompactRaidFrame
+  …DispelDebuffs/debuffFrames, Namensplakette) und ob ein Addon im Kampf deren SICHTBARKEIT (IsShown, Alpha) und das Symbol/Farbe lesen darf oder ob das auch
+  geschützt ist; (b) welche CVars/Einstellungen dazu gehören (Namen + Wert, nur lesen); (c) gibt es ein Ereignis, wenn der Indikator wechselt. Nur zählen/lesen,
+  ohne Namen. Wenn lesbar: BS-Raster zeigt "bannbar" aus der Blizzard-Anzeige (Plan zuerst). Wenn nicht: BS empfiehlt dem Spieler einmal die Blizzard-Einstellung
+  "Indikator für bannbaren Schwächungszauber = Alle anzeigen" (Hinweis im Optionsfenster, nie selbst umstellen ohne Zustimmung).
+
 >>> MESSERGEBNIS BS-KAMPFLOG1 Schritt 1 (Upload Nutzer 06.12. 14:37, 0.9.106, Forever) – Supervisor 14:44, selbst ausgezählt <<<
   38 Zeilen KAMPFLOG (38 Kämpfe, je 3 Mitglieder = 114): ALLE "angemeldet", aber Ereignisse 0 – also auch 0 Aura-Ereignisse, 0 auf Mitgliedern, 0 DEBUFF/BUFF,
   0 Zauber-IDs. Gleichzeitig zeigen die Zeilen AURA im Kampf weiter "Sperre=true … Fehler(gesperrt)". Passt zu ThreatSentinel 2.5.34 heute ("combatlog: fallback").
