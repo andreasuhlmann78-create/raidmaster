@@ -127,6 +127,16 @@ ABNAHME VORSCHLAG TAKT (Bericht 0051, Supervisor 06.12. 01:35): richtig erkannt 
 
 ENTSCHEID NUTZER 06.12. 01:37: PREIS-DB1 erst am MONTAG 08.12. beginnen (Plan dann). Bis dahin weiter: Takt-Prüfzweig, Staffel 06.12., MARKT-ALLIANZ1, Startpreise-Veröffentlichung.
 
+>>> VORRANG GEHIRN (Nutzer 06.12. 01:38 "mit dem Gehirn vorwärts kommen") – Reihenfolge, Supervisor 01:45 <<<
+  1. Takt-Prüfzweig (MIN_TAKT 2,2 s ohne Schlüssel) – klein, sofort.
+  2. Staffel-Commit 38d90776 für 06.12. ~21:40 belegen (3c + Startpreise + schnell, OHNE Modell 3/Prognose) – Bericht mit diff gegen die angenommenen Stände.
+  3. Sobald die Horde-Geschichte fertig ist (~heute früh): HIST-TRAIN1 auf ALLEN ~7'180 Items messen (Modell 3 allgemein + 12 Gruppen, +24/+48/+72, Rauschboden,
+     Prognose je Gruppe s24/s24_null) und berichten – die Zahlen mit 691 Items waren nur der Anfang. Lauf auf dem Bot-Server (gs-lang, 1200M) – Speicher messen.
+  4. Stufe 3d (Fehlerfaktor je Preisband) als Plan: aus dem Prüf-Drittel je Band der systematische Fehler (Median Ziel/Vorhersage) – nur übernehmen, wenn auf
+     Prüfen besser; Staffel frühestens 08.12. ~21:40 (24 Std. nach Modell 3).
+  5. Prüfstein: warum "0 gereifte Fälle"? Belegen (Journal alle 6 Std., Reife 24 Std., eigene Scans nötig) und sagen, ab wann Zahlen kommen bzw. was fehlt.
+  6. Item-Klasse als Gruppe (braucht AHS Fc:Group in den SavedVariables – bei AHS nach vorne gezogen).
+
 >>> AUFTRAG PREIS-DB1 (Entscheid Nutzer 06.12. 01:34/01:36: eigene Preis-Datenbank, Nutzung geklärt; Ort: BOT-SERVER) – PLAN ZUERST, gemeinsam RaidMaster + Discord <<<
   Ziel: alle Marktdaten an EINEM Ort, schnell abfragbar für Gehirn, Training, Prognose, Startpreise und Auswertungen: stündliche AHledger-Tabellen (Horde + 4 EU-
   Allianz-Märkte), Verlauf, Preisgeschichte (7d/30d), später eigene Scans (aus goldsentinel-daten). Je Zeile immer Markt-Kennung + Quelle (nie mischen).
