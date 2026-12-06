@@ -81,6 +81,14 @@ NUTZER 18:12 (Bilder 0.65.600, Meine Auktionen): (1) Jetzt "Verkauft (0)", "Kein
   verwirrend. Im Plan zeigen: Reihenfolge Aktualisieren | Aktiv | Verkauft, Beschriftung ändert sich beim Klick NICHT, nur die Hervorhebung.
   NUTZER 18:15 BESTÄTIGT: "genau so" – Entscheid, Plan nur noch zur Form (Breiten, 12 Sprachen).
 
+ENTSCHEID NUTZER 18:18 – SICHT-600i SPALTE "DEIN PLATZ" (Meine Auktionen › Aktiv): "Vor dir klingt auch sehr komisch" -> Spalte "Vor dir" (z. B. "vorne =14",
+  "609 =4") und "Status" (günstigstes/gleich/unterboten) werden EINE Spalte "Dein Platz" mit kurzem Satz:
+     allein am billigsten       -> "1. – günstigstes"            (grün)
+     gleich billig wie andere   -> "1. – teilt mit 14 Stück"     (gelb)
+     andere billiger            -> "Platz 610 – 609 Stück billiger" (rot)   (Platz = billigere Stück + 1)
+  Tooltip: günstigster Preis und Vorschlag "für 1. Platz: <Preis>" (gleiche Unterbiet-Regel wie Vorschlag beim Einstellen). Sortierung nach Platz bleibt möglich.
+  12 Sprachen, Breite gemessen; enUS z. B. "1st – cheapest" / "1st – shared with 14" / "#610 – 609 cheaper". Test mit allen drei Fällen + Gegenprobe.
+
 ANTWORT SUPERVISOR 06.12. 18:11 auf Berichte 1806/1808 – DATEN LIEGEN BEREIT: auftraege/AHSentinel/daten-sv-upload-1651-2026-12-06.txt (inflow 06.12.,
   farmSess 1–4, inboxSnap, books.log sale ab 05.12., ledger sale ab 05.12., mailSeen; Figurnamen ersetzt). Supervisor-Auswertung dazu (nachrechnen):
   - 600g BELEGT – KEINE FEHLBUCHUNG HEUTE: Alle 348 offenen Verkaufs-Buchungen ((st p ohne tmx) oder (st c ohne tm und ohne via)) stammen vom 14.11. (42),
