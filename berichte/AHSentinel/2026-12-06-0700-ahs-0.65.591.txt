@@ -1,0 +1,24 @@
+AHSentinel 0.65.591 – AHS-ALLES-TRACKEN B: Farmen Gold/Std je Gebiet (Freigabe Supervisor 06.12. 04:45) – umgesetzt, zur Prüfung
+Zeit 06:58 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.590 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. MESSUNG (Books.lua, nur Ereignisse, keine Arbeit je Bild)
+  - BK:FarmNote: aktive Zeit je Tag × Gebiet: zwischen zwei Aktivitäten im SELBEN Gebiet (eigene Beute/Sammeln über OnLootMsg, Mob-Gold über OnMoney
+    Ort "beute", Kampf PLAYER_REGEN_DISABLED/ENABLED) mit höchstens FARM_IDLE_S = 300 s Abstand; längere Pausen und Gebietswechsel zählen nicht.
+    Mob-Gold je Gebiet (nur Zuwachs). Speicher db.books.farm[Tag][Gebiet] = { s, g }, 60 Tage (wie inflow); DB_SHAPE books.farm=t.
+  - BK:FarmRates(from): je Gebiet ab FARM_MIN_S = 600 s aktiv: Gold/Std = (Mob-Gold + Wert Beute + Gesammelt aus db.inflow des Gebiets) × 3600 / Sekunden;
+    Wert = BK:OpeningValue (eigener Marktwert nach Gebühr, mindestens Händlerpreis) beim Anzeigen – "geschätzt". Summe über alle Gebiete.
+    "Davon verkauft" gibt es weiter nur gesamt (Geschäftsart Beute/Gesammelt in der Tabelle).
+2. ANZEIGE Buchhaltung › Details: Zeile "Farmen (geschätzt): x/Std (y Std. aktiv) · bestes Gebiet Z x/Std" (gestufte Kürzung), unter 10 Min. aktiv grau
+  "Farmen: lernt noch (n Min. aktiv)". Tooltip der Zeile: ein Satz, wie die Zahl entsteht (inkl. Pausen-Regel, nicht im Gewinn) + bis 6 Gebiete einzeln
+  (Gold/Std, Std. aktiv, Mob-Gold, Ware). Fenster 22 Zeilen (Höhe 566 -> 588). Nie im Gewinn der Buchhaltung.
+3. TEXTE: 7 neue Schlüssel (10 Locale-Dateien). CHANGELOG EN/DE.
+4. TESTS (UI_REAL)
+  s550_farmen_je_gebiet (17): Westfall 1200 s aktiv (10-Min.-Pause nicht gezählt), Mob-Gold 150, 6 Leinenstoff zum Wert, Gold/Std genau; Dämmerwald
+    120 s (erster Eintrag nach Wechsel zählt nicht) -> unter 10 Min. kein eigener Wert; Summe 1320 s; Gewinn 0; Details-Zeile da, Breite und Zeilenzahl
+    passen; Tooltip nennt Gebiet und den Satz. 12 Sprachen PASS (auch ohne UI_REAL PASS); Gegenprobe 590 FAIL. s549, s523 auf 591 in 12 Sprachen PASS.
+  FULL geteilt (run_par.sh, PAR=2, allein): 813 bestanden, 0 fehlgeschlagen (Gesamt 2396 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (OK 56 / FEHLER 0)
+md5 Zip: a49599ff663220b7debf25f0547dff0b
+Verdacht, zu messen: Gebietsname aus GetRealZoneText (Sprache des Spiels) – zwei Sprachen am selben Konto ergeben zwei Einträge je Gebiet.
+OFFEN/NÄCHSTE: STARTPREISE1 (Datei fehlt); AHS-FARM-SITZUNG (baut auf ALLES-TRACKEN auf).
