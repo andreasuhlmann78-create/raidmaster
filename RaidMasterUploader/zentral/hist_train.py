@@ -123,18 +123,28 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
         return [], {"items": 0, "bloecke": 0}
     files = {e.get("path"): e.get("sha") for e in api.tree(head)}
     faelle, items, bloecke = [], 0, 0
-    neu_pre = "h/neu/"                                                   # HIST-SICHERN A: noch nicht zusammengeführte Zwischensicherungen
-    # Auflage (2) Prüfung 04:55: Speicher – zuerst NUR die kleinen h/neu/-Dateien (älteste zuerst, neuere gewinnt), dann Block für Block (je Block
-    # gleich die Fälle bauen und den Block verwerfen); ein Item aus h/neu/ ersetzt seinen Eintrag im Block.
+    import historie as hi
+    # Auflage (2) 04:55 + HIST-VOLLGAS1 Speicher: Block für Block. Ältere gemischte neu-Dateien (klein) zuerst; neu-Dateien JE BLOCK nur zusammen mit
+    # ihrem Block. Reihenfolge je Item: Block, dann neu-Dateien nach Zeit (neuere gewinnt).
+    neu = sorted((x for x in files if x and x.startswith(hi.NEU) and x.endswith(".json.gz")), key=hi.neu_schluessel)
     neu7: dict[str, dict] = {}
-    for p in sorted(x for x in files if x and x.startswith(neu_pre) and x.endswith(".json.gz")):
+    je_block: dict[str, list[str]] = {}
+
+    def lies(p):
+        nonlocal bloecke
         try:
-            teil = json.loads(gzip.decompress(api.blob_text(files[p])).decode("utf-8"))
+            d = json.loads(gzip.decompress(api.blob_text(files[p])).decode("utf-8"))
         except (ValueError, OSError) as e:
             log(f"Training: Geschichte {p} unlesbar ({type(e).__name__}) – ausgelassen.")
-            continue
+            return None
         bloecke += 1
-        for iid, v in teil.items():
+        return d
+    for p in neu:
+        b = hi.neu_block(p)
+        if b:
+            je_block.setdefault(b, []).append(p)
+            continue
+        for iid, v in (lies(p) or {}).items():
             if isinstance(v, dict) and v.get("7d") is not None:
                 neu7[iid] = v["7d"]
 
@@ -144,19 +154,21 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
         if len(r) >= FENSTER_MIN_WERTE:
             items += 1
             faelle.extend(faelle_aus_reihe(int(iid), r))
-    for p in sorted(x for x in files if x and x.startswith("h/") and not x.startswith(neu_pre) and x.endswith(".json.gz")):
-        try:
-            block = json.loads(gzip.decompress(api.blob_text(files[p])).decode("utf-8"))
-        except (ValueError, OSError) as e:
-            log(f"Training: Geschichte {p} unlesbar ({type(e).__name__}) – ausgelassen.")
-            continue
-        bloecke += 1
-        for iid, v in block.items():
-            a7 = neu7.pop(iid) if iid in neu7 else (v or {}).get("7d")
+    vorhanden = {x for x in files if x and x.startswith("h/") and not x.startswith(hi.NEU) and x.endswith(".json.gz")}
+    for p in sorted(vorhanden | set(je_block) | {hi.block_pfad(int(i)) for i in neu7}):
+        eintraege: dict[str, dict] = {}
+        if p in vorhanden:
+            for iid, v in (lies(p) or {}).items():
+                eintraege[iid] = (v or {}).get("7d")
+        for iid in [i for i in neu7 if hi.block_pfad(int(i)) == p]:
+            eintraege[iid] = neu7.pop(iid)
+        for q in je_block.get(p, []):
+            for iid, v in (lies(q) or {}).items():
+                if isinstance(v, dict) and v.get("7d") is not None:
+                    eintraege[iid] = v["7d"]
+        for iid, a7 in eintraege.items():
             nimm(iid, a7)
-        del block
-    for iid, a7 in neu7.items():                                         # Items nur in h/neu/ (Block noch nicht vorhanden)
-        nimm(iid, a7)
+        del eintraege
     faelle.sort()
     return faelle, {"items": items, "bloecke": bloecke}
 
