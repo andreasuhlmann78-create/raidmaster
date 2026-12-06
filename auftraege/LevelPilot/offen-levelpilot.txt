@@ -24,6 +24,10 @@
      Schritt einfügen (Sonnenfels-Rückzugsort auf dem Weg). Beleg im Bericht: woher LevelPilot die bekannten Flugpunkte liest.
      Nutzer 09:36: "LevelPilot meint, ich kann da einfach hinfliegen" – die Figur kennt die Flugpunkte im Steinkrallengebirge/Desolace NICHT. Verdacht, zu messen:
      LevelPilot nimmt einen Flugpunkt als bekannt an, ohne ihn aus dem Spiel (Flugkarte/TaxiNode, gespeicherte Liste je Figur) zu lesen.
+  M8 FALSCHES "ABGEBEN" (Nutzer 06.12. 10:37, Bild Illusionenrennbahn/Tausend Nadeln, Stufe 34, Questlog 38/40): oberster Schritt "Abgeben: Teile für Kravel
+     [36] bei Kravel Koalbeard, 15 Yards" – laut Nutzer "kein Quest da zum Abgeben" (kein gelbes "?" über ihm). BELEGEN: ist die Quest im Questlog und fertig
+     (GetQuestLogTitle isComplete / Ziele erfüllt)? Wenn nicht im Log oder nicht fertig: nie "Abgeben" zeigen. Quelle der falschen Annahme (Questdaten-Kette,
+     Vorgänger-Quest, Abgabe-NPC) im Bericht. Test + Gegenprobe.
   M5 "Zone: noch nicht gemessen" (Bild 3/4, Fusszeile) in Orgrimmar – prüfen, ob die Zonen-Messung in Hauptstädten nie startet (Verdacht, zu messen).
 
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
