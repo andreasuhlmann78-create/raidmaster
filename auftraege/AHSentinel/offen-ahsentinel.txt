@@ -19,6 +19,11 @@ WUNSCH SICHT-600c TOOLTIP IMMER GLEICH AUFGEBAUT (Nutzer 17:03: "ja, aber anstä
   positiv ist (Aurorahandschuhe +13c), sonst fehlt sie (Auroraarmschienen: Händler 19s58 < AH 19s90 -> keine Zeile, nur "Entzaubern: -4s21"). Der Spieler sieht
   so nicht, dass der Händler geprüft wurde. Verlangt: immer dieselben Zeilen in derselben Reihenfolge (Händler, Entzaubern), mit Betrag in Grün/Rot, die beste
   Möglichkeit hervorgehoben – sauber ausgerichtet, nicht überladen (psychologie.md). Plan zuerst im Bericht.
+BEFUND SICHT-600d GOLD/STUNDE UND FARM-ANZEIGE (Nutzer 17:06, HOCH): "Die Auflistung Gold/h und alles andere dort scheint noch nicht wirklich zu funktionieren
+  – in der Wildnis zeigt er z. B. 0 Gold/Stunde an." Betrifft Live-Anzeige/Farm-Sitzung/Farmen je Gebiet (0.65.591–0.65.593, Stundenlohn). Ursache belegen: Wird
+  Beute/Gold in der Wildnis überhaupt gezählt (Loot, Händlerwert, Marktwert der Beute, Gold aus Mobs/Quests)? Wann startet/endet die Sitzung, wird die Zone
+  erkannt? Test mit echtem Ablauf: 10 Min. Mobs töten, Beute aufnehmen, Gold aufheben -> Gold/h > 0 und nachrechenbar (Summe/Zeit). Jede Zahl im Bericht belegen.
+  Bild/Diagnose vom Nutzer folgt evtl. (Supervisor fragt nach).
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
