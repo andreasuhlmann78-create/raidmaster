@@ -13,6 +13,9 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
   * AHL-HIST1-SCHNELL (Entscheid Nutzer 05.12. 23:42, Nachtrag Supervisor 23:55 nach der AHledger-Doku: ohne Schlüssel ab 10.12. 30/Min.):
     Rest-Pause 1,5 s (≈ 25/Min. mit Antwort), bis 600 Rest-Items (die Zeitgrenze begrenzt auf ~560). Nach 429/503 bleibt
     die Sperre "nicht_vor" UND die Pausen aller folgenden Läufe verdoppeln sich (index "pause_faktor"), je höchstens PAUSE_MAX (6 s).
+  * HIST-TAKT (angenommen 06.12. 01:35, gemessen: Antwort 0,16–0,32 s): OHNE Schlüssel zählt der Takt – ein Abruf beginnt frühestens MIN_TAKT (2,2 s)
+    nach dem Beginn des vorigen (Rest; die Top behalten zusätzlich 3 s Pause) -> nie mehr als 27,3/Min. MIT Schlüssel 1,5 s Pause, bis 800 je Lauf.
+    Nach 429/503 gilt der Faktor (×2, höchstens 6 s) auch für den Takt.
   * Mit Schlüssel (30d) gilt jedes Item ohne 30d als offen – noch nie geholte Items bekommen also direkt 30d (nicht erst 7d).
   * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
@@ -52,6 +55,9 @@ BLOCK = 1000
 ERSTLAUF, ERST_PAUSE = 300, 3.0
 REST_JE_LAUF, REST_PAUSE = 600, 1.5    # AHL-HIST1-SCHNELL (Nutzer 05.12. 23:42, Nachtrag Supervisor 23:55): vorher 200 / 6 s; ~2,4 s je Item mit Antwort ≈ 25/Min.
 PAUSE_MAX = 6.0                    # nach 429/503: Pausen der folgenden Läufe ×2 (index "pause_faktor"), höchstens bis 6 s
+MIN_TAKT = 2.2                     # HIST-TAKT (Bericht 0051, angenommen 06.12. 01:35): OHNE Schlüssel beginnt ein Abruf frühestens 2,2 s nach dem BEGINN
+                                   # des vorigen (≤ 27,3/Min. auch bei Antwortzeit 0; AHledger ohne Schlüssel ab 10.12. 30/Min.) – gilt immer ohne Schlüssel
+REST_JE_LAUF_MIT = 800             # mit Schlüssel (300/Min.): 1,5 s Pause, bis 800 je Lauf (Zeitgrenze ~795 bei 0,16 s Antwort)
 MAX_DAUER = 22 * 60                # Sekunden; Workflow-Grenze 25 Min.
 MAX_ANTWORT = 2 * 1024 * 1024
 SICHERN_ALLE = 100
@@ -164,8 +170,13 @@ class Historie:
         rest_offen = [i for i in alle[ERSTLAUF:] if ist_offen(i)]
         faktor = max(1.0, float(index.get("pause_faktor") or 1))
         erst_p, rest_p = min(ERST_PAUSE * faktor, PAUSE_MAX), min(REST_PAUSE * faktor, PAUSE_MAX)
-        wahl = [(i, erst_p) for i in top_offen] + [(i, rest_p) for i in rest_offen[:REST_JE_LAUF]]
-        art = f"Top {ERSTLAUF}: {len(top_offen)} offen, Rest bis {REST_JE_LAUF}"
+        takt = 0.0 if self._key else min(MIN_TAKT * faktor, PAUSE_MAX)      # HIST-TAKT: ohne Schlüssel Takt statt Rest-Pause
+        if takt:
+            rest_p = 0.0
+        grenze = REST_JE_LAUF_MIT if self._key else REST_JE_LAUF
+        wahl = [(i, erst_p) for i in top_offen] + [(i, rest_p) for i in rest_offen[:grenze]]
+        art = f"Top {ERSTLAUF}: {len(top_offen)} offen, Rest bis {grenze}"
+        letzter_beginn = None
         bloecke: dict[str, dict] = {}
         abrufe = ok = 0
         erfolg = False
@@ -182,12 +193,15 @@ class Historie:
 
         try:
             for iid, pause in wahl:
+                if abrufe:                                                  # warten = Pause, ohne Schlüssel mindestens bis zum Takt
+                    pause = max(pause, letzter_beginn + takt - self.clock()) if takt else pause
                 if self.clock() - t0 + (pause if abrufe else 0) >= MAX_DAUER:      # kein Abruf beginnt an oder nach der Zeitgrenze
                     grund = "Zeitgrenze"
                     break
-                if abrufe:
+                if abrufe and pause > 0:
                     self.sleep(pause)
                 t = self.clock()
+                letzter_beginn = t
                 abrufe += 1
                 try:
                     st, h, body = self.get(API.format(markt=fremd.MARKT, iid=iid, range=r), self._kopf())
@@ -270,7 +284,8 @@ class Historie:
         mit = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 200)
         ohne = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 404)
         med = sorted(zeiten)[len(zeiten) // 2] if zeiten else 0.0
-        self.log(f"Historie ({art}, range {r}, Pausen {erst_p:g}/{rest_p:g} s): {abrufe} Abrufe ({ok} mit Geschichte), Ende: "
+        tempo = f"Pausen {erst_p:g} s / Takt {takt:g} s" if takt else f"Pausen {erst_p:g}/{rest_p:g} s"
+        self.log(f"Historie ({art}, range {r}, {tempo}): {abrufe} Abrufe ({ok} mit Geschichte), Ende: "
                  f"{grund if rest else 'alle geholt'}; gesamt {mit} mit Geschichte, {ohne} ohne, noch offen {rest}; Dauer {self.clock() - t0:.0f} s; "
                  f"Antwortzeit Median {med:.2f} s; 429: {status_zahl[429]}, 503: {status_zahl[503]}, 403: {status_zahl[403]}.")
         return "fertig" if rest == 0 else ("gebremst" if index.get("nicht_vor", 0) > t0 else "weiter")

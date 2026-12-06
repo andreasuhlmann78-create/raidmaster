@@ -93,29 +93,64 @@ class Schnell(unittest.TestCase):
             th.FakeGitHub = orig
 
     def test_konstanten(self):
-        self.assertEqual((historie.REST_PAUSE, historie.REST_JE_LAUF, historie.ERST_PAUSE, historie.PAUSE_MAX), (1.5, 600, 3.0, 6.0))
+        self.assertEqual((historie.REST_PAUSE, historie.REST_JE_LAUF, historie.ERST_PAUSE, historie.PAUSE_MAX, historie.MIN_TAKT,
+                          historie.REST_JE_LAUF_MIT), (1.5, 600, 3.0, 6.0, 2.2, 800))
 
-    def test_429_pausen_der_folgenden_laeufe_verdoppelt_bis_6(self):
-        erwartet = [(3.0, 1.5), (6.0, 3.0), (6.0, 6.0), (6.0, 6.0)]                  # Faktor 1, 2, 4 (gekappt), 4 (bleibt)
+    def pruef_429(self, key, erwartet, wort):
         for k, (e, rp) in enumerate(erwartet):
-            index, _ = self.zweig() if historie.ZWEIG in self.gh.refs else ({}, None)
-            faktor = float(index.get("pause_faktor") or 1)
-            self.assertEqual((min(3.0 * faktor, 6.0), min(1.5 * faktor, 6.0)), (e, rp))
             n = len(self.net.calls)
             stopp = self.order[n + (320 if n == 0 else 20)]                            # nach (300 Top +) 20 Rest kommt 429
             self.net.sonder[stopp] = (429, {}, b"")
-            self.assertEqual(self.lauf(), "gebremst")
+            self.assertEqual(self.lauf(key=key), "gebremst")
             del self.net.sonder[stopp]
-            zeiten = [c[1] for c in self.net.calls[n:]]
-            abst = [b - a - self.net.dauer for a, b in zip(zeiten, zeiten[1:])]
+            beginn = [c[1] for c in self.net.calls[n:]]
+            abst = [b - a for a, b in zip(beginn, beginn[1:])]                         # Beginn zu Beginn
             top = 300 - n if n < 300 else 0
             if top > 1:
-                self.assertAlmostEqual(min(abst[:top - 1]), e)
-            self.assertAlmostEqual(min(abst[max(top, 1):]), rp)
-            self.assertIn(f"Pausen {e:g}/{rp:g} s", self.logs[-1])
+                self.assertAlmostEqual(min(abst[:top - 1]) - self.net.dauer, e, places=4)   # Top: Pause NACH der Antwort
+            rest = abst[max(top, 1):]
+            self.assertAlmostEqual(min(rest) - (0 if key is None else self.net.dauer), rp, places=4)   # ohne Schlüssel: Takt ab Beginn
+            self.assertIn(wort.format(e=e, rp=rp), self.logs[-1])
             self.assertIn("429: 1, 503: 0, 403: 0.", self.logs[-1])
             self.clock[0] += 3 * 3600                                                 # nach der Sperre (1 Std.) weiter
         self.assertEqual(self.zweig()[0]["pause_faktor"], 4)
+
+    def test_429_ohne_schluessel_takt_verdoppelt_bis_6(self):
+        self.pruef_429(None, [(3.0, 2.2), (6.0, 4.4), (6.0, 6.0), (6.0, 6.0)], "Pausen {e:g} s / Takt {rp:g} s")   # Faktor 1, 2, 4, 4
+
+    def test_429_mit_schluessel_pausen_verdoppelt_bis_6(self):
+        self.pruef_429(KEY, [(3.0, 1.5), (6.0, 3.0), (6.0, 6.0), (6.0, 6.0)], "Pausen {e:g}/{rp:g} s")
+
+    def test_takt_ohne_schluessel_auch_bei_antwort_0_nie_ueber_27_je_minute(self):
+        self.net.dauer = 0.0
+        for _ in range(3):
+            self.lauf()
+            self.stunde()
+        beginn = [c[1] for c in self.net.calls]
+        self.assertEqual(len(beginn), 1000)
+        abst = [b - a for a, b in zip(beginn, beginn[1:])]
+        self.assertGreaterEqual(min(abst), historie.MIN_TAKT - 1e-9)                  # nie schneller als 2,2 s Beginn zu Beginn
+        j = 0
+        for i, t in enumerate(beginn):                                                 # in JEDEM 60-s-Fenster höchstens 28 Beginne (< 30)
+            while beginn[j] <= t - 60:
+                j += 1
+            self.assertLessEqual(i - j + 1, 28)
+        lauf2 = [c for c in self.net.calls if c[1] >= beginn[0] + 3000]
+        self.assertTrue(all(abs((b[1] - a[1]) - 2.2) < 1e-6 or b[1] - a[1] > 600 for a, b in zip(lauf2, lauf2[1:])))   # Rest genau im Takt
+
+    def test_mit_schluessel_bis_800_je_lauf(self):
+        self.tab = th.tabelle(3000)
+        self.order = historie.reihenfolge(th.fremd.parse_table(self.tab, th.T0)[1])
+        th.fremd.Shared(self.api, "zentral", sleep=lambda s: None).write(
+            {"format": 1, "markt": th.fremd.MARKT, "von": "zentral", "stand": th.T0, "geholt": th.T0}, table=self.tab)
+        self.net.dauer = 0.0
+        self.lauf(key=KEY)
+        self.stunde()
+        n1 = len(self.net.calls)
+        self.lauf(key=KEY)
+        # Lauf 2 nur Rest, 1,5 s Pause, Antwort 0: der k-te beginnt bei 1,5 (k − 1) < 1320 -> 880 – die Grenze 800 je Lauf bindet
+        self.assertEqual(len(self.net.calls) - n1, 800)
+        self.assertIn("Rest bis 800, range 30d, Pausen 3/1.5 s): 800 Abrufe", self.logs[-1])
 
     def test_mit_schluessel_offene_items_direkt_30d(self):
         self.lauf(key=KEY)
