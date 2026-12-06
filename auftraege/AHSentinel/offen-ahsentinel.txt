@@ -1,4 +1,4 @@
->>> CURSEFORGE 06.12. (Bericht Homezugriff 0928, Supervisor 10:05) – Spieler 9, 05.12.: Lob + Frage "Hauptbuch: Verkäufe über das Handelsfenster erfassen,
+>>> CURSEFORGE 06.12. (Bericht Homezugriff 0928, Supervisor 10:04) – Spieler 9, 05.12.: Lob + Frage "Hauptbuch: Verkäufe über das Handelsfenster erfassen,
     oder Einträge von Hand?" <<<
   Befund Supervisor (Code 0.65.594, Books.lua BK:TradeShow/TradeSettle, EB5 seit 13.11. – auch in CurseForge-Version 0.65.486): Handel mit Spielern WIRD schon
   gebucht – Gold rein + Ware raus = Verkauf (via "spieler"), Gold raus + Ware rein = Einkauf; NICHT gebucht: Tausch Ware gegen Ware, nur Gold, nur Ware
@@ -6,7 +6,7 @@
   AUFTRAG (klein, Plan zuerst, buchhaltung.md lesen): (a) im Tooltip/Hilfe der Buchhaltung ein Satz "Handel mit Spielern wird automatisch erfasst (Gold gegen
   Ware)"; (b) PLAN "Eintrag von Hand" (Verkauf/Einkauf mit Item, Menge, Betrag; als "von Hand" markiert, nie in die Gold-Abstimmung als gemessen; löschbar) –
   Umfang und Gold-Sicherheit im Plan, der NUTZER entscheidet, ob gebaut wird.
-  Antwortvorschlag EN für den Nutzer (er postet selbst) – siehe Nachricht an den Nutzer 10:05.
+  Antwortvorschlag EN für den Nutzer (er postet selbst) – siehe Nachricht an den Nutzer 10:04.
 
 ABNAHME 0.65.594 (FARM-SITZUNG C) – Supervisor 06.12. 09:28: angenommen. md5 684e02ed = Bericht; geändert FarmSession, UI_Ledger, Locales, Version; SN gleich.
   s555 PASS 31/31 mit UND ohne UI_REAL, Gegenprobe 593 FAIL; s551 PASS. Beispielrechnung nachgerechnet: (3000 − 500) + (1000 + 400) + 2000 = 5900. Eine Rechnung
