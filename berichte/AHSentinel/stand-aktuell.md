@@ -1,20 +1,19 @@
-# Stand 06.12.2026 07:47 · Version 0.65.592 veröffentlicht (Farm-Sitzung A) · 0.65.593 (Teil B Live + Hinweise 591) gebaut, Tests vorbereitet · DAUERLAUF, Wecker 15 Min.
+# Stand 06.12.2026 08:30 · Version 0.65.593 veröffentlicht (Live-Anzeige, Karten-ID, Kampf) · 0.65.594 (Teil C) getestet, FULL folgt · DAUERLAUF, Wecker 15 Min.
 
 ## Gerade in Arbeit
-- 0.65.593 /tmp/claude-0/ahs593: UI_FarmLive.lua (neu, TOC nach UI_Ledger.lua -> auch in list593.txt!), FARM_TICK in FS:Activity, Knopf Live-Anzeige
-  im Fenster Farmen; BK:Zone = "m<Karten-ID>", BK:ZoneName; Kampfende zählt ganz (combatSince). 13 Texte (loc593.json), CHANGELOG.
-  Tests scratchpad s553.lua (Gebiet/Kampf), s554.lua (Live) – noch nicht gelaufen. Bericht bericht593_entwurf.txt.
+- 0.65.594 /tmp/claude-0/ahs594: FarmSession FS:AHNet/Ways/SellPlan/PlanSession/Bulk/ZoneCompare, Fold mit d.oldZone; UI_Ledger Ansichten
+  Sitzungen/Verkaufsplan/Gebiete (FarmPlanRows/FarmPlanOpen/FarmZoneRows), Fenster 520×596; 14 Texte (loc594.json); CHANGELOG.
+  Test s555 (31) PASS mit/ohne UI_REAL, 12 Sprachen, Gegenprobe 593 FAIL; Bericht bericht594_entwurf.txt; list594 = list593.
 
-## Nächste Schritte (Reihenfolge Supervisor 07:28: A, dann B, dann C)
-1. 0.65.593 testen (mit UND WIRKLICH ohne UI_REAL – Variable ungesetzt, nicht leer), 12 Sprachen, Gegenprobe 592, FULL, veröffentlichen.
-2. 0.65.594 Teil C: Verkaufsplan + Gebietsvergleich, d.oldZone je Karten-ID (freigegeben 07:28).
-3. STARTPREISE1 (Plan im Repo; Datei fehlt noch).
+## Nächste Schritte (Reihenfolge Supervisor 07:28: A, B, C – A/B veröffentlicht)
+1. 0.65.594 FULL, bauen, veröffentlichen.
+2. STARTPREISE1 (Plan im Repo; Datei fehlt noch); sonst nächster offener Punkt aus offen-ahsentinel.txt.
 
 ## Offen beim Nutzer
 - Nichts.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 07:20: Plan Farm-Sitzung A und Farmen je Gebiet bestätigt ("der Rest ist ok").
+- 07:20: Plan Farm-Sitzung A und Farmen je Gebiet bestätigt ("der Rest ist ok"). 07:28 Supervisor: Pläne B/C freigegeben.
 
 ## Wichtig zu wissen
 - NEUE ARBEIT NUR IN NEUER KOPIE – nie in der Kopie, die FULL gerade prüft.

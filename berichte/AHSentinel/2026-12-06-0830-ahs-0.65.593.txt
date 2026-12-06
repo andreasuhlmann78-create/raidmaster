@@ -1,0 +1,41 @@
+AHSentinel 0.65.593 – AHS-FARM-SITZUNG B (Live-Anzeige, Plan 0704, Freigabe Supervisor 07:28) + Hinweise Abnahme 0.65.591 – umgesetzt, zur Prüfung
+Zeit 08:30 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.592 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. HINWEISE ABNAHME 0.65.591 (laut Abnahme "mit Teil A mitnehmen" – Teil A lief da schon im FULL, deshalb hier in 593)
+  (1) Gebiet als Schlüssel sprachunabhängig: BK:Zone() = "m<Karten-ID>" über C_Map.GetBestMapForUnit("player"); Name (GetRealZoneText) nur zur Anzeige
+      über BK:ZoneName (C_Map.GetMapInfo(id).name, sonst zuletzt gesehener Name in db.books.zoneNames, sonst der Schlüssel). Ohne C_Map/Karte: Name wie
+      bisher. Gilt für db.farm, db.inflow und die Farm-Sitzungen. Alte Einträge (Name als Schlüssel) bleiben; Farmen je Gebiet fasst nach ANZEIGENAME
+      zusammen -> alter und neuer Eintrag desselben Gebiets = eine Zeile. Verdacht, zu messen: C_Map.GetBestMapForUnit im Forever-Client (1.60) – im Spiel
+      prüfen (Diag FARM zeigt "Gebiet <Name> (m<ID>)").
+  (2) Kampf länger als 5 Min.: PLAYER_REGEN_DISABLED merkt den Kampfbeginn; beim Kampfende zählt die Zeit seit der letzten Aktivität IMMER, wenn diese im
+      Kampf lag (BK:FarmNote und FS:Activity, Parameter combatSince). Pausen ohne Kampf weiter nur bis 300 s.
+2. LIVE-ANZEIGE (neue Datei UI_FarmLive.lua, TOC nach UI_Ledger.lua)
+  - Fenster 320 × 128, verschiebbar (settings.farmLivePos), 6 Zeilen: Gebiet · Min. aktiv / "Gold bisher: X sicher" / darunter grau "+ Beute ~Y (geschätzt)" /
+    "Gold/Std: a sicher" + grau "+ ~b geschätzt" (erst ab 10 Min. aktiv, sonst grau "lernt noch (n Min. aktiv)") / "Top: Item ×n, …" (3) / "Taschen frei: k".
+    Tooltip: ein Satz, wie die Zahlen entstehen, und bis 5 Beute-Items mit Wert.
+  - SICHER = Mob-Gold + Händlerverkauf von Sitzungs-Ware; GESCHÄTZT = noch vorhandene Sitzungs-Beute × FS:UnitForecast (wie PROGNOSE Teil A). Nie zusammengezählt
+    (Antwort Frage 2).
+  - Vorgabe AN bei Start (auch automatisch) (Antwort Frage 1); X blendet für DIESE Sitzung aus; Ende -> weg; nächste Sitzung -> wieder da; Knopf im Fenster
+    "Farmen": "Live-Anzeige: an/aus" (settings.farmLive).
+  - Leistung: FARM_TICK aus FS:Activity setzt nur eine Marke; neu gerechnet höchstens 1× pro Sekunde (C_Timer.After), kein OnUpdate; BAG_UPDATE nur solange
+    sichtbar; FS:UnitForecast je Item 60 s zwischengespeichert.
+3. TEXTE 13 neue Schlüssel (10 Locale-Dateien); DB_SHAPE settings.farmLive=b, settings.farmLivePos=t, books.zoneNames=t; CHANGELOG EN/DE.
+4. TESTS
+  s553_gebiet_karte_kampf (17): Schlüssel m1436, Anzeige aus der Karte; andere Spielsprache -> derselbe Schlüssel; ohne GetMapInfo gespeicherter Name
+    (db.books.zoneNames); ohne C_Map Name wie bisher; alter Namens- + neuer Karten-Eintrag -> eine Zeile (400 + 500 s); Kampf 400 s über die echten Ereignisse
+    PLAYER_REGEN_DISABLED/ENABLED zählt ganz (Gebiet UND Sitzung), 400 s Pause ohne Kampf zählt nicht.
+  s554_farm_live (32): Start -> sichtbar, kein OnUpdate; sicher 250 = Mob-Gold, geschätzt 1140 = Σ Stück × Erlös nachgerechnet; Top 3 Seidenstoff/Leinen/
+    Wolle; Gold/Std erst ab 10 Min. (500 sicher / 2280 geschätzt bei 0,5 Std.); sicher eigene Zeile, geschätzt grau darunter; 1000 FARM_TICK -> sofort 0,
+    nach 1 s genau 1 Neuberechnung; Neuberechnung 60 Sorten 0,13–0,24 ms (Test-Preise) bzw. 2,9–5,2 ms mit der echten Erlös-Rechnung und leerem
+    Zwischenspeicher (Grenze 16; danach 60 s aus dem Zwischenspeicher); Breite auch mit 9876g sicher / ~12 000g Beute; Höhe; Namen UTF-8-sicher auf 14 Zeichen;
+    X -> in dieser Sitzung weg; Ende -> weg; neue Sitzung -> da; aus -> bleibt weg; Knopf im Fenster Farmen schaltet ein; Knopf-Texte passen.
+  Beide mit UI_REAL und WIRKLICH ohne UI_REAL (Variable ungesetzt) PASS; 12 Sprachen PASS; Gegenprobe 592 FAIL (ZoneName/FarmLive fehlen).
+    Im 12-Sprachen-Lauf gefunden und behoben: Top-Zeile zu breit in frFR/ruRU/koKR/zhCN/zhTW (Fenster 300 -> 320), Knopf "Live-Anzeige" ruRU zu breit
+    (162 > 142, Text gekürzt "Живое окно: вкл./выкл."); im ersten Lauf Gold-Zeile zu breit (330 > 250) -> sicher und geschätzt auf eigene Zeilen, Beträge kurz.
+  s550, s551, s523, s549, s552, s5_help, s10_layout_fill auf 593 mit und ohne UI_REAL PASS (Gebietsschlüssel betrifft db.inflow -> s523/s549 bewusst mitgelaufen).
+  FULL geteilt (run_par.sh, PAR=2, allein): 817 bestanden, 0 fehlgeschlagen (Gesamt 2258 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (OK 56 / FEHLER 0)
+md5 Zip: b8c6adac6becf04854aaaa88b724cbfa
+OFFEN/NÄCHSTE: 0.65.594 Teil C (Verkaufsplan, Gebietsvergleich, d.oldZone je Karten-ID) – gebaut, s555 (31) PASS mit/ohne UI_REAL, 12 Sprachen; FULL folgt.
+  STARTPREISE1 (Datei fehlt).
