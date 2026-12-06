@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-06T08:58:20Z",
+ "ausgewertet": "2026-12-06T09:17:29Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -78,7 +78,7 @@
    ]
   },
   "GuildSentinel": {
-   "berichte": 31,
+   "berichte": 32,
    "letzter_test": {
     "id": "GuildSentinel-1795617935-e5abac-1",
     "version": "0.9.63",
@@ -97,7 +97,7 @@
      "art": "spiel",
      "wo": "Lua",
      "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-     "anzahl": 34066,
+     "anzahl": 40470,
      "versionen": [
       "0.9.66"
      ],
@@ -261,7 +261,7 @@
    "art": "spiel",
    "wo": "Lua",
    "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-   "anzahl": 34066,
+   "anzahl": 40470,
    "versionen": [
     "0.9.66"
    ],
@@ -316,7 +316,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.594-ee8601e32f39.txt"
    },
    "BuffSentinel": {
-    "anzahl": 371,
+    "anzahl": 372,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.106-a0b83b43b256.txt"
    },
    "GSMesstest": {
@@ -328,25 +328,25 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-f8198d5ac74a.txt"
    },
    "GuildSentinel": {
-    "anzahl": 485,
+    "anzahl": 486,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 374,
+    "anzahl": 375,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 455,
+    "anzahl": 456,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.103-e4ca9f76af0b.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 427,
+    "anzahl": 428,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 490,
+    "anzahl": 492,
     "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796546577-68b8d6.json"
    }
   }
