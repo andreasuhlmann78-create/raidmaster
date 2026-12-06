@@ -127,6 +127,10 @@ ABNAHME VORSCHLAG TAKT (Bericht 0051, Supervisor 06.12. 01:35): richtig erkannt 
 
 ENTSCHEID NUTZER 06.12. 01:37: PREIS-DB1 erst am MONTAG 08.12. beginnen (Plan dann). Bis dahin weiter: Takt-Prüfzweig, Staffel 06.12., MARKT-ALLIANZ1, Startpreise-Veröffentlichung.
 
+>>> ENTSCHEID NUTZER 06.12. 01:40: "RaidMaster kann erst schlafen gehen, wenn alles gemacht ist" <<<
+  Selbst-Wecker (15 Min.) + Sicherheits-Wecker bleiben an, bis die Liste VORRANG GEHIRN 1–6 und alle offenen Abnahme-Punkte erledigt bzw. zur Prüfung sind.
+  Erst dann pausieren – und im Bericht sagen, was erledigt ist und was bewusst wartet (z. B. Staffel-Termine, PREIS-DB1 am Montag).
+
 >>> VORRANG GEHIRN (Nutzer 06.12. 01:38 "mit dem Gehirn vorwärts kommen") – Reihenfolge, Supervisor 01:45 <<<
   1. Takt-Prüfzweig (MIN_TAKT 2,2 s ohne Schlüssel) – klein, sofort.
   2. Staffel-Commit 38d90776 für 06.12. ~21:40 belegen (3c + Startpreise + schnell, OHNE Modell 3/Prognose) – Bericht mit diff gegen die angenommenen Stände.
