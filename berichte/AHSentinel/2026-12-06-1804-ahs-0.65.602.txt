@@ -1,0 +1,46 @@
+AHSentinel 0.65.602 (enthält 0.65.601, nicht einzeln veröffentlicht) – SICHT-600a "Schnäppchen bleibt bei Wird berechnet" (Befund Spieltest 06.12. 16:47–16:53, HOCH) + Nachtrag 16:56 – umgesetzt, zur Prüfung
+Zeit 18:04 (Europe/Zurich, 06.12.). Auf 0.65.600 aufgebaut. 0.65.601 und 0.65.602 in EINEM Gesamttest (Nutzung knapp). SN-Dateien unverändert (cmp). Sitzung wieder wach nach "repo" (16:57), Nutzung knapp.
+Projekt-Sitzung AHSentinel
+
+URSACHE (im Code belegt, im Nachbau gezeigt; im Spiel noch kein Upload von 0.65.600 – Verdacht für das Spiel, zu messen mit Diag SNIPER-RUHE/VOLLSCAN)
+  Kaufen › Schnäppchen rechnet über A:CachedValue(..., async) = Hintergrund-Aufgabe "cache:profit:…". Zwei Sperren halten "cache:"-Aufgaben an:
+  (a) Sniper-Ruhemodus A:SnipeDefer – Sniper scharf + AH offen -> QUIET_JOBS enthält "cache:" -> wartet bis QUIET_MAX = 1800 s (Spieltest 16:46: Sniper an);
+  (b) A:ScanDefer – während eines Vollscans (auch "Server antwortet langsam", Warten auf den Server) bis SCAN_DEFER_MAX = 300 s.
+  Ohne vorhandenen Stand (nach /reload oder neuer Ansicht/Datenstand) zeigt der Reiter dann "Wird berechnet ..." – und ein Klick auf "Händlerpreis" stösst nur
+  dieselbe wartende Aufgabe an. "Heute tun" (cache:today, Markt und Übersicht) hängt genauso ("auch andere Reiter blieben stehen").
+  Gegenprobe s568 auf 0.65.600: genau das Bild aus dem Spieltest – Ruhemodus und Vollscan: Liste nach 5 s nicht gerechnet, Text "Wird berechnet ...".
+FIX
+  - A:CachedValue(name, version, compute, fresh, async, prio): prio markiert die Aufgabe; SnipeDefer und ScanDefer lassen prio-Aufgaben laufen. Gesetzt NUR für
+    Rechnungen eines sichtbaren Fensters: Schnäppchen (UI_Profit Refresh) und "Heute tun" (UI_MarketView, UI_Overview -> Comfort:TodayActions prio).
+    Sie laufen wie jede Aufgabe in kleinen Schritten (A:Pause, Zeitbudget je Bild). Alle anderen "cache:"/Prognose-Aufgaben warten weiter wie bisher (Test).
+  - Nachtrag 16:56: (1) nach jedem SCAN_FINISHED rechnet der sichtbare Reiter neu (DataVersion enthält lastScanTime; Anstoss per Ereignis), Klick auf eine
+    Ansicht rechnet sofort; (2) rechts in der Knopfzeile "Stand: Scan vor X Min." (beim Neurechnen "· rechnet …"); (3) eigener Kauf: Einkauf (BUY_PURCHASE_RESULT)
+    und Sniper (A.sniperBought) -> Item fällt sofort aus der Liste, bis zum nächsten Scan (Daten danach aus dem Scan). Andere verschwundene Angebote: beim nächsten
+    Scan (die Liste kommt aus dem Scan; eine Einzelsuche je Zeile wäre zu viele Anfragen).
+  - 3 neue Texte (10 Locale-Dateien), CHANGELOG EN/DE.
+TESTS
+  s568_schnaeppchen_rechnet (15 Prüfungen) PASS mit/ohne UI_REAL, 12 Sprachen; Gegenprobe 0.65.600 FAIL 5 (Ruhemodus, Vollscan, "Wird berechnet", Alter fehlt).
+  Prüft: Ruhemodus -> Liste < 5 s, 1 Händler-Schnäppchen; andere cache-Aufgabe wartet im Ruhemodus weiter und läuft danach; Vollscan läuft -> Liste < 5 s;
+  Alter sichtbar und passt; eigener Kauf -> Zeile weg; nach Scan-Ende wieder da.
+  Weitere PASS: s11_profit_headers, s13_absurd_profit, s197_sniper_quiet, s1_vendor_deals, s207_quiet_started, s23_profit, s321_scan_defer_cache, s322, s328,
+  s333, s367, s39, s31_today_legacy/modern, s32_today_owncraft, s516_heute_summe, s71_today_duration, s10_layout_fill (462), s404, smoke_all.
+  FULL geteilt (run_par.sh, PAR=2, allein): 827 bestanden / 5 fehlgeschlagen (Dauer 2739 s): s42/s42b/s272 (T499) – T499 vergleicht den Text "Vollscan ohne Antwort – nichts übernommen." wörtlich; die rote Farbe dort ist zurückgenommen (Text wie vorher), danach s42, s42b, s569 PASS (s272 enthält T499). s264 16 ms unter Last, allein 11,7 / 9,6 ms PASS. Kein zweiter FULL (Nutzung knapp; einzige Änderung danach = diese eine Zeile wie in 0.65.600).
+  addon_check: OK 56 / FEHLER 0, "AHSentinel-0.65.602.zip: OK"
+md5 Zip: b51c6dfe25d5cd3263ad9f4d3b64482c (119 Dateien)
+NACHTRAG 17:00 VOLLSCAN OHNE ANTWORT (0.65.602)
+  IST belegt im Code: nach WAIT_MAX gab VS:GiveUp -> VS:Failed schon "Scan ohne Ergebnis: der Server hat nicht geantwortet …" aus (gelb, wie jede Zeile).
+  Zwei Lücken gefunden: (1) /reload während des Wartens bricht die C_Timer-Kette ab – keine Meldung, und db.lastScanTime blieb auf der Startzeit des Versuchs
+  ("letzter Scan vor 1 Min.", obwohl nichts übernommen wurde); (2) Pfad "Vollscan ohne Antwort – nichts übernommen" (unvollständiges Ergebnis in VS:Finish) setzte
+  lastScanTime nicht zurück und merkte keinen Fehlschlag. Spieltest belegt (Upload 16:51): "M1c … AH zu · 0 Auktionen · Antwort nach 181.3 s" – das AH wurde während des Wartens geschlossen.
+  FIX: rote Meldung "Vollscan fehlgeschlagen – nichts übernommen." vor jedem Fehlschlag-Text; offener Versuch in fullScan.attempt, beim Laden VS:ResolveAttempt
+  (letzter Scan zurück, lastScanFail, Diag, rote Meldung "… durch Neuladen unterbrochen"); Finish-Pfad setzt lastScanTime zurück und merkt lastScanFail (nicht in
+  der Testroutine – Sandbox, s294). Schnäppchen: rot "Letzter Scan ohne Ergebnis (vor X Min.)" vor dem Stand; passt beides nicht, nur der Fehlschlag, Stand im Tooltip.
+  Knopf "Markt scannen": steht schon in der Kopfleiste des Fensters (alle Reiter, UI_Main h.scanButton) – kein zweiter Knopf in Schnäppchen; bitte bestätigen.
+  Test s569_vollscan_ohne_antwort (18) PASS mit/ohne UI_REAL, 12 Sprachen; Gegenprobe 0.65.601 FAIL. s294_sandbox_pending_vollscan PASS (nach Schutz), alle 31
+  Vollscan-/Scan-Tests PASS.
+PLAN SICHT-600b (Aktualisieren-Knopf, noch kein Code): heute UI:RefreshButton = leerer Knopf mit der gelben Blizzard-Textur "UI-RefreshButton". Vorschlag:
+  gleicher Knopf-Stil wie die übrigen Kopfknöpfe – Textknopf "Neu" (L["Aktualisieren"] wäre zu breit für den Platz neben "?"), Breite gemessen je Sprache,
+  gleiche Stelle, gleicher Tooltip (Klick: dieser Reiter, Shift-Klick: alles). Freigabe?
+IM SPIEL: Upload 16:51 belegt die Ursache schon: SNIPER-RUHE an 16:45:34, aus nach 140 s 16:47:54; Händler-Rechnung (VENDOR-ZAHL) lief erst 16:47:56. Nach 0.65.602: Schnäppchen mit Sniper an öffnen -> rechnet sofort.
+
+ANTWORT 17:28 gelesen: 600b/600c freigegeben, 600d Raptorei-Befund war falsch (3685 Handelsware, Nutzer 17:57 ebenso) – neu belegen in 0.65.603; "Vollscan fertig" bei Abbruch steht in Sniper.lua (SN, keine Freigabe) – Text nur mit Freigabe.
