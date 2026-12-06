@@ -1,3 +1,6 @@
+>>> ENTSCHEID NUTZER 06.12. 15:31: "morgen kann BS das umsetzen" – BS-PLAK3, BS-BANNBAR1 (a–f) und die KAMPFLOG-Gegenmessung (0.9.107) erst MORGEN 07.12. <<<
+  Heute nichts mehr davon bauen. Reihenfolge morgen: 1. 0.9.107 Messversion (KAMPFLOG-Gegenmessung + BANNBAR1 a–f, nur zählen/lesen), 2. Plan BS-PLAK3 (Dörfer).
+
 >>> AUFTRAG BS-PLAK3 (Nutzer 06.12. 15:26: im Dorf werden die Freundes-Plaketten NICHT ausgeschaltet – "nein, wird es nicht") – PLAN ZUERST – Supervisor 15:27 <<<
   Beleg: Nutzer im Spiel (Freiwindposten u. a.); IsResting() deckt in Dörfern nur den Gasthaus-Bereich ab (Verdacht 0.9.106 bestätigt). Entscheid Nutzer 09:04 gilt:
   "aus in Stadt UND Dorf". SOLL (Plan): Dorf = Liste der Siedlungen je Karten-ID (C_Map.GetBestMapForUnit + Unterzone GetSubZoneText bzw. Kreis um die Ortsmitte),

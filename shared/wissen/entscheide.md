@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 15:31: BuffSentinel setzt BS-PLAK3, BS-BANNBAR1 und die Kampflog-Gegenmessung morgen (07.12.) um.
 - 15:26: BuffSentinel – in Dörfern gehen die Freundes-Plaketten nicht aus (Rastzone nur ums Gasthaus) -> BS-PLAK3 Dorf-Liste (Plan zuerst).
 - 13:52: AHS Einkaufsliste – Klick auf Item kauft (1 Klick = 1 Kauf), "Vorsicht auf die Daten": Höchstpreis nur eigen/Max, frische Einzelsuche, Schutzregeln; Freigabe Buy.lua für diesen Auftrag -> AHS-LISTE-KLICKKAUF1 (Plan zuerst).
 - 12:56: "Eintrag von Hand" mit Reset: Felder leeren vor dem Speichern + "Letzten Eintrag rückgängig" danach.
