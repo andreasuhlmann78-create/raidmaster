@@ -1,3 +1,17 @@
+>>> AUFTRAG BS-KAMPFLOG1 (ENTSCHEID NUTZER 06.12. 09:07 "ja, 1 und 2, 3 nein", Supervisor 09:08) – Debuffs aus dem Kampflog <<<
+  Anlass: Das Spiel schreibt im Kampf "Harald ist von … betroffen" in den Kampflog – es kennt die Effekte der Mitspieler auch im Kampf, während das direkte
+  Lesen der Auren in Forever gesperrt ist (Aura-Sperre, belegt 05.12.). Heute liest BS deshalb über die Freundes-Namensplaketten.
+  (1) MESSEN (zuerst, Plan nicht nötig): kommt COMBAT_LOG_EVENT_UNFILTERED (CombatLogGetCurrentEventInfo) in Forever im Kampf für Gruppenmitglieder an –
+      SPELL_AURA_APPLIED / SPELL_AURA_REMOVED / SPELL_AURA_APPLIED_DOSE / SPELL_AURA_REFRESH, mit Ziel-GUID/Name, Zauber-ID/Name, auraType DEBUFF und Art
+      (Gift/Fluch/Krankheit/Magie – woher die Art: Feld im Ereignis oder aus der Zauber-ID; belegen, nicht raten)? Gegen die Chatzeilen "… ist von … betroffen"
+      und gegen die Plaketten-Messung im selben Kampf abgleichen (Zahl der Fälle, Zeitversatz, verpasste/zusätzliche). Gezählt in der Messung/Diag ohne Namen
+      (Repo öffentlich), Leistung: nur Debuff-Ereignisse auf Gruppenmitgliedern verarbeiten, nie je Frame. Bericht mit echten Zahlen aus mind. 1 Dungeon.
+  (2) WENN JA (belegt): das Entfernen-Raster nimmt den Kampflog als Hauptquelle (pro Mitglied: aktive Debuffs mit Art, beim REMOVED weg; Abgleich bei
+      Kampfende/aussen mit dem direkten Aura-Lesen, damit nichts hängen bleibt – kein Eintrag ohne Zeitlimit: Dauer aus Zauberdaten, sonst Höchstalter),
+      die Namensplaketten nur noch als Absicherung. Test + Gegenprobe, Locales/CHANGELOG.
+  (3) entfällt (Nutzer). Das Messergebnis kommt trotzdem in den Bericht (Pflicht).
+  Verhältnis zu BS-PLAK2: bleibt gültig (Plaketten nur draussen und in Instanzen).
+
 >>> AUFTRAG BS-PLAK2 (ENTSCHEID NUTZER 06.12. 09:04, Supervisor 09:05) – Freundes-Namensplaketten NICHT ständig <<<
   Wortlaut: "BS soll nicht ständig die Namensschilder der Freunde sichtbar machen … nur ausserhalb Stadt, Dorf und natürlich im Dungeon oder PvP."
   SOLL (ersetzt "immer an" aus BS-PLAK1, Option bleibt, Standard an):

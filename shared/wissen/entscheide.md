@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 09:07: BuffSentinel – Debuffs im Kampf aus dem Kampflog messen (1) und bei Erfolg als Hauptquelle nutzen (2); Punkt 3 (Rückfall-Plan) entfällt -> BS-KAMPFLOG1.
 - 09:04: BuffSentinel – Freundes-Namensplaketten nur draussen (nicht in Stadt/Dorf) und immer in Dungeon/PvP, nicht ständig -> BS-PLAK2.
 - 09:01: Briefkasten ist leer – AHS-Anzeige "185g im Briefkasten" falsch -> Befund SICHT-593g.
 - 08:40 (Sitzung RaidMaster): Wecker von RaidMaster aus – RaidMaster arbeitet nur noch auf "repo" des Nutzers.
