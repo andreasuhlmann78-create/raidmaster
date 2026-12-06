@@ -37,3 +37,8 @@ NACHTRAG 08:22 – Anfrage an AHledger (Freigabe des Nutzers 08:16)
   Öffentliche Kontakt-Seite gesperrt -> Anfrage über den Discord-Link der AHledger-Seite gestellt (Nutzer-Konto, 06.12. 08:21, Kanal #general;
   Direktnachricht an den Betreiber wurde von Discord nicht zugestellt). Inhalt: Konto-Seite aus der Schweiz nicht erreichbar, Bitte um Prüfung/Schlüssel.
   Antwort offen. Keine Sperre umgangen. Versuche 2/3 im Browser entfallen (Messung je Netz oben ist aussagekräftiger).
+
+NACHTRAG 16:07 – Geheimnis angelegt
+  Der Nutzer hat den freien API-Schlüssel selbst erzeugt und im Job-Repo eingetragen (diese Sitzung hat den Wert nie gesehen).
+  Prüfung ohne Wert, Liste "Repository secrets": AHLEDGER_KEY, zuletzt geändert 2026-12-06T15:05:30Z. Ablaufdatum auf der Konto-Seite nicht genannt.
+  ERGEBNIS: AHLEDGER_KEY angelegt – JA. Nächster Schritt laut Auftrag: Supervisor prüft den nächsten Abruf (range 30d).
