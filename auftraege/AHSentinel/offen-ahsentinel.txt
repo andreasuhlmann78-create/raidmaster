@@ -1,3 +1,20 @@
+>>> AUFTRAG AHS-WAECHTER-GEHIRN1 (ENTSCHEID NUTZER 06.12. 09:16: "Wächter würde ich gerne die Daten nutzen, sind ja besser als die alten") – PLAN ZUERST <<<
+  Änderung einer bisherigen Regel: der Schnäppchen-Wächter rechnete FEST "eigen" (GuardOwn, Param.lua). Ab jetzt darf der WÄCHTER den Gehirn-Marktwert als
+  Vergleich nutzen. FREIGABE des Nutzers für Watcher.lua / UI_Watcher.lua (SN-Schutz) hiermit erteilt – NUR für diesen Auftrag.
+  UNVERÄNDERT: Sniper, Kaufen (Buy), Seller, Heute-tun-Ausführung bleiben "eigen"; der Wächter kauft nie selbst; jeder Treffer weiter per Einzelsuche nachgeprüft;
+    ein Kauf geht wie bisher über den Sniper mit dessen eigener Grenze.
+  PLAN (Bericht, dann bauen):
+    (a) Vergleichswert je Item: Gehirn-Marktwert, wenn die Param-Datei gültig ist und das Item einen Gehirn-Wert hat; sonst wie bisher eigener Marktwert.
+        Kein Wert aus AHledger allein (Regel 19:33 bleibt), keine Werte älter als 24 Std.
+    (b) Schutz gegen verfälschte Daten: solange Befund SICHT-593e (1c-Angebote) nicht geklärt ist, Items mit eigenem Preis < 1s oder mit Preisleiter-Sprung
+        (Tiefstpreis < 10 % des Gehirn-Werts) NICHT als Treffer – erst nach Klärung lockern. Treffer nur ab Mindestwert/Stück wie heute.
+    (c) Messung parallel (Pflicht Vorhersage -> Ergebnis): je Treffer im Diag WAECHTER-GEHIRN: Referenz Gehirn UND eigene, welche Regel den Treffer ausgelöst
+        hätte, Ergebnis der Einzelsuche (bestätigt/abgelehnt) und – wenn gekauft – späterer Verkaufserlös. Im Bericht nach 3 Tagen: Treffer, Bestätigungsquote,
+        Gewinn je Referenz. Ist Gehirn schlechter: zurück auf eigen (Schalter in den Optionen, Vorgabe Gehirn).
+    (d) Anzeige: im Wächter-Fenster eine Zeile "Vergleich: Marktwert" (ohne "Gehirn"-Wort ausser im Entwicklermodus, Entscheid 19:33).
+    Tests + Gegenprobe (Sniper/Buy weiter eigen – GuardOwn-Test muss für sie weiter greifen, nur Watcher ausgenommen), Leistung wie heute (keine Mehrarbeit je Runde
+    ausser einem Tabellenzugriff je Angebot).
+
 ABNAHME 0.65.580 (Supervisor 05.12. 20:55) – AHS-TT-SCHOEN1 KORREKTUR 2: angenommen.
   md5 f299fa25 = Bericht. Geändert gegen 579: Tooltip.lua, AHAnalyzerPro.lua (nur Version), TOC, CHANGELOG EN/DE. SN-Dateien cmp gleich.
   s527_tt_zeilenbreite: 580 PASS 23/23; Gegenprobe 579 FAIL 7/14. addon_check: kein FEHLER.

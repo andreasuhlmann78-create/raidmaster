@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 09:16: Schnäppchen-Wächter darf den Gehirn-Marktwert als Vergleich nutzen ("die Daten sind besser"); Freigabe Watcher.lua/UI_Watcher.lua für diesen Auftrag. Sniper/Kaufen/Verkaufen bleiben eigen. -> AHS-WAECHTER-GEHIRN1 (Plan zuerst).
 - 09:07: BuffSentinel – Debuffs im Kampf aus dem Kampflog messen (1) und bei Erfolg als Hauptquelle nutzen (2); Punkt 3 (Rückfall-Plan) entfällt -> BS-KAMPFLOG1.
 - 09:04: BuffSentinel – Freundes-Namensplaketten nur draussen (nicht in Stadt/Dorf) und immer in Dungeon/PvP, nicht ständig -> BS-PLAK2.
 - 09:01: Briefkasten ist leer – AHS-Anzeige "185g im Briefkasten" falsch -> Befund SICHT-593g.
