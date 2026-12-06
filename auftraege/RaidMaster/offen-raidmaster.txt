@@ -144,6 +144,7 @@ HISTORIE (Supervisor 06.12. 02:40): Lauf 16 (botserver-lang): nur 373 Abrufe in 
   Gesamt 4'520, offen 2'700. Lauf 17 (erster mit Takt-Pin 6fe00728) läuft. VERDACHT, ZU MESSEN: die Zwischensicherungen (alle 100: Blöcke lesen/schreiben,
   index.json) werden mit wachsendem Zweig langsamer bzw. GitHub-Aufrufe vom Server sind langsamer. Bitte belegen (Zeit je Sicherung im Protokoll) und, falls
   ja, Vorschlag (z. B. Blöcke nach Item-Bereich kleiner halten, index nur am Ende).
+  Lauf 17 (Takt-Pin 6fe00728): 500 Abrufe, 1350 s, Antwort-Median 0,45 s, 429: 0; gesamt 5'020, offen 2'217. Lauf 18 läuft.
 
 >>> ENTSCHEID NUTZER 06.12. 01:40: "RaidMaster kann erst schlafen gehen, wenn alles gemacht ist" <<<
   Selbst-Wecker (15 Min.) + Sicherheits-Wecker bleiben an, bis die Liste VORRANG GEHIRN 1–6 und alle offenen Abnahme-Punkte erledigt bzw. zur Prüfung sind.
