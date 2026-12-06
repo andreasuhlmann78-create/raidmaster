@@ -1,0 +1,25 @@
+AHSentinel 0.65.590 – AHS-ALLES-TRACKEN (3) A Gold-Zerlegung Kupfer genau + (4) Lagerwert ohne Einkauf – umgesetzt, zur Prüfung
+Zeit 06:14 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.589 aufgebaut. SN-Dateien unverändert (cmp). Plan 0406 A und C angenommen (Supervisor 04:45).
+Projekt-Sitzung AHSentinel
+
+1. (3) A – BK:GoldParts(from) (Books.lua): dieselbe Messung wie FlowTotals (db.books.flow[Figur][Tag][Ort], Tage ab Stichtag):
+   total = Σ aller Orte = Handel (ah + post + handel) + Mob-Gold (beute) + Quest (quest) + Händler (haendler + Reparatur) − Spielkosten (Reparatur −
+   lehrer − flug) + Spielerpost (spielerpost) ± nicht zugeordnet (sonst und unbekannte Orte). Reparatur = gebuchte Kosten (e.k "cost") im Zeitraum; sie
+   hebt sich auf -> die Teile ergeben IMMER Kupfer genau die Summe der Orte (auch bei einer Reparatur ausserhalb der Messung, Test).
+   Anzeige Buchhaltung › Details: Zeile "Dein Gold: ±X = Handel … + Mob-Gold … + Quest … + Händler … − Spielkosten … + Spielerpost … ± nicht zugeordnet …"
+   (gestufte Kürzung nach gemessener Breite: "= Handel … + Spiel … ± nicht zugeordnet …" bzw. "(nicht zugeordnet …)"), ersetzt die Zeile "Gold aus dem
+   Spiel" (deren Teile stehen in der Gleichung); ohne Geldfluss-Messung im Zeitraum bleibt die alte Zeile. "Spielkosten: Reparatur · Lehrer · Flug" bleibt.
+   Damit ist "nicht gebucht 128'282" aus der Gold-Abstimmung aufgeschlüsselt: es sind die Teile ausserhalb des Handels (+ Handels-Lücke gap).
+2. (4) Lagerwert (BK:StockValues): BK.stockFarm = Posten ganz aus Beute/Gesammelt/Quest/Hergestellt mit Kostenbasis 0 (gemischte Posten "mix" nicht –
+   Anteil unbekannt); Tooltip Lager: "Davon ohne Einkauf (Beute, Gesammelt, Quest, Hergestellt): n Stück · Marktwert x – kein Gewinn vor dem Verkauf".
+   Gewinn, Lagerwert-Summe, Einstand unverändert.
+3. TEXTE: 4 neue Schlüssel (10 Locale-Dateien). CHANGELOG EN/DE.
+4. TESTS (UI_REAL)
+  s549_gold_zerlegung (17): alle 10 Orte in einem Lauf + Reparatur 40: Summe = 1409, Handel 1180, Händler −10, Spielkosten 170, Teile = Summe Kupfer
+    genau, = FlowTotals (trade + game + other); Reparatur 999 ohne Geldfluss -> Summe bleibt genau; (4) 5 Stück Beute: stockFarm 5, Wert = Marktwert × 5,
+    Einstand 0, Gewinn 0; Details-Zeile "Dein Gold" da, Breite passt. 12 Sprachen PASS (auch ohne UI_REAL PASS); Gegenprobe 589 FAIL; s523 mit und ohne UI_REAL PASS, 12 Sprachen PASS.
+  Angepasst: s523 n (Details nennt "Gold aus dem Spiel" ODER "Dein Gold").
+  FULL geteilt (run_par.sh, PAR=2, allein): 812 bestanden, 0 fehlgeschlagen (Gesamt 2627 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  addon_check: OK (kein FEHLER)
+md5 Zip: c0d8a97ff891c54cdc9d45cc361bced2
+OFFEN/NÄCHSTE: 0.65.591 B Farmen Gold/Std je Gebiet (gebaut, Formel und 5-Min.-Regel nach Freigabe 04:45); STARTPREISE1 (Datei fehlt); FARM-SITZUNG.
