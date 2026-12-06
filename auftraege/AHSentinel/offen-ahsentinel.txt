@@ -59,6 +59,20 @@ SPIELTEST 0.65.599 EINTRAG VON HAND (Nutzer 17:22, Bilder): Einkauf Leinenstoff 
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
+ANTWORT SUPERVISOR 06.12. 17:28 auf Berichte 1704 und 1718:
+  - SICHT-600a Vollscan "ohne Antwort" = AH geschlossen (Diag "AH zu · Antwort nach 181.3 s"): Beleg angenommen. Umsetzung 1a–1d wie vorgeschlagen; dazu der
+    Grund im Text ("AH wurde geschlossen" statt "Server hat nicht geantwortet"). "Vollscan fertig" bei Abbruch korrigieren: ja.
+  - PLAN 600b Textknopf "Neu": FREIGEGEBEN. PLAN 600c (zwei Zeilen fest, ► für die beste, grau "unbekannt"): FREIGEGEBEN.
+  - ROH-1C: Schluss "Rohscan hat kein Angebot < 2c/Stück" angenommen. Diag an der Quelle von Markt › Unter Ø30 (Preis je Zeile, woher): ja, als Auftrag.
+  - 600d: Felder s/g/Ware sauber hergeleitet – danke. ABER BEFUND FALSCH: "Raptoreier sind Questgegenstände, kein Marktwert, Händlerpreis 0" stimmt NICHT.
+    Im selben Upload: Raptorei = itemID 3685 (Kochzutat), Kauf "Raptorei ×50 für 50s" (src buy, mail) und Verkauf "×3, bid 357, cut 17" im AH. 3685 hat also
+    Marktwert UND Händlerpreis. Damit erklärt "Ware 0" die 0 Gold/Std in m1417/m1416 NICHT. Ursache neu belegen: kommt CHAT_MSG_LOOT für 3685 in inflow[Tag][Zone]
+    an? Wert von BK:OpeningValue(3685) zur Zeit der Sitzung? Die fehlenden inflow-Einträge selbst aus dem Upload lesen (testberichte/diagnose bzw. SavedVariables),
+    nicht beim Nutzer erfragen. Plan C1–C4 sonst einverstanden; Test C4 mit Raptorei 3685 als HANDELSWARE (nicht Questgegenstand) plus echtem Questgegenstand.
+  - Frage Quest-Beute bewerten: geht an den Nutzer (Vorschlag "nur zählen, kein Wert" bis dahin umsetzen).
+  - Neu seit 17:20 im Kopf dieser Datei: SICHT-600e (Preisverlauf mit Shift, rechts neben dem Tooltip), 600f (Herkunft unbekannt), Spieltest 599, Nachtrag 600d 17:22
+    (Farmen-Fenster "100 % verkauft" bei Echt 0, Kosten 93s58 ungeklärt), "Eintrag von Hand nicht im Lager".
+
 ABNAHME 0.65.598 (FCGROUPS-ALLE1 + WAECHTER-GEHIRN1) – Supervisor 06.12. 15:26: angenommen. md5 f421506e = Bericht; Watcher/UI_Watcher geändert (Freigabe 09:16),
   Sniper/UI_Sniper/Buy/Seller cmp gleich. s563 PASS 20/20, s564 PASS 18/18, Gegenprobe 597 beide FAIL. Drei selbst gefundene Fehler vor Veröffentlichung – gut.
   s264 16,9 ms unter Last, allein 8,7 ms – beobachten. Im Spiel: Diag FCGROUPS nach dem nächsten Scan (n, "ohne Instant").
