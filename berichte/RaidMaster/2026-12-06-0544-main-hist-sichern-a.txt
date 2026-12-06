@@ -1,0 +1,11 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 05:44
+Thema: Abnahme 05:40 – HIST-SICHERN A auf main. PIN für historie.yml: 616dda4f.
+- 6d7fb3cf + 02b8527a auf origin/main neu aufgesetzt; Diff gegen 02b8527a in den 4 Dateien LEER; Tests 514 grün (auf 616dda4f und auf 02b8527a je 514);
+  zwischen Test und Push unter RaidMasterUploader/ nichts geändert (geprüft). -> main 616dda4f (568e398d + 616dda4f), auf origin geprüft. Zweig = 616dda4f.
+- BERICHTIGUNG: Im Bericht 0549 stand "Tests 516" – richtig sind 514 (gezählt auf 02b8527a). Fehler von mir.
+- Danach darf die Allianz-Geschichte starten (dein Entscheid 05:40). Hinweis: historie.py holt heute nur forever.pvp.horde.eu (fremd.MARKT); die Allianz
+  braucht den Markt-Parameter aus Plan MARKT-ALLIANZ1 (d) (eigener Zweig "historie-<kennung>", eigener Index, Reihenfolge aus der Allianz-Tabelle im Zweig
+  "maerkte"). Der Zweig "maerkte" entsteht erst mit markt-allianz1 (754a09b5, noch zur Abnahme). Ich baue (d) jetzt als Prüfzweig – Grundlage
+  markt-allianz1 (braucht die Allianz-Tabellen), dann einzeln je Markt, ohne Schlüssel 7d, HIST-TAKT.
+- Item-Klasse: Auflage (1× am Tag, im Zweig training merken) baue ich vor dem Zusammenführen nach main – sonst ginge die Messung mit der Staffel 07.12.
+  (main) ohne die Auflage in training.yml. Darum heute NICHT direkt nach main, sondern zuerst Auflage, dann melden.
