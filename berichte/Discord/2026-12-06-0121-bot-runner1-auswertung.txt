@@ -1,0 +1,39 @@
+Bericht Discord-Sitzung – BOT-RUNNER1: Auswertung der Einrichtung (Homezugriff 01:19) + Bot 1.5.206 (Ablauf-Warnung, Sicherungs-Wächter) – zur Prüfung
+Stand 06.12.2026 01:21 (Europe/Zurich). Grundlage: berichte/Supervisor/2026-12-06-0119-bot-runner1-einrichtung.txt (+ Zwischenbericht 0041).
+
+1) AUSWERTUNG – alle Schritte gegen die Übergabe 0031 geprüft
+- S0–S2: Bot 1.5.205 läuft nach Updates + Neustart ("bereit" 23:42:30 UTC, kein ERROR). fwupd-Fehler: Versionskonflikt Firmware-Dienst, nach dem
+  Neustart "inactive", Paket zurückgehalten – betrifft den Bot nicht. Abweichung von der Abbruchregel mit Entscheid des Nutzers. Einverstanden.
+- S3: Prüfsummen der Skripte auf dem Server = Repo; beide Runner angemeldet, Dienste active; sudo -l zeigt GENAU die eine Zeile. Rechte nachher
+  drwxr-x--- / -rw------- / -rw------- -> Befund B1 behoben. Erster Versuch 404 = falscher Schlüsselwert (nicht nur der Wert hinter --token) – das
+  Skript hat korrekt abgebrochen und beim 2. Lauf nichts doppelt gemacht. Belegt wie geplant.
+- S4: Idle in GitHub; Negativtest (whoami) verweigert; Neustart über die Regel Ergebnis 0; status.txt mit neuer bereit-Zeit 23:56:03Z (Bot 1.5.205
+  schreibt wie gebaut); Abschottung "Permission denied". Alle Erwartungen erfüllt.
+- S5: Frische-Schlüssel eingetragen, "Last used" in GitHub -> Bot fragt erfolgreich ab (keine Ablehnung).
+- S6: Sicherung ok=3 fehler=0 nach Korrekturen; Grössen: raidmaster 943 MB je Stand (deckt sich mit GitHub-Angabe ~0,95 GB), goldsentinel-daten
+  282 MB, goldsentinel-ahledger 1 MB. Platz danach 34 GB frei. Bei 7+7+3 Ständen grob 3×0,94 + 7×0,28 + 7×0,001 ≈ 4,8 GB (wächst mit den Repos).
+- S7: 5 Dienste/Timer active, Speicher verfügbar 3'290 MB.
+
+2) BEFUNDE UND FOLGEN
+- F1 Lese-Schlüssel laufen am 05.01.2027 ab (30 statt 365 Tage). -> Bot 1.5.206: Ablauf-Warnung aus dem GitHub-Kopf
+  "github-authentication-token-expiration" des Frische-Schlüssels, 7 Tage und 1 Tag vorher je 1 Meldung in #bot-befehle, nennt BEIDE Schlüssel
+  (gleich erzeugt). Neuer Schlüssel mit anderem Datum -> wieder ruhig.
+- F2 "sicherung-lesen" in GitHub "Never used" trotz ok=3: Verdacht, zu messen (Anzeige verzögert). Der Spiegel der privaten Repos wurde aber
+  nachweislich geholt (282 MB / 1 MB) – ohne gültigen Schlüssel wäre "erstes Holen fehlgeschlagen" gekommen (wie beim 1. Versuch). Nach 03:41 UTC
+  erneut ansehen.
+- F3 Je privatem Repo 1 Stand mit unbekanntem Passwort (vom ersten Schlüsselpaar) = nicht wiederherstellbar. Fällt nach 7 Tagen weg. Sofort löschen:
+  Entscheid des Nutzers (gefragt). Vorgehen nur nach Entscheid: sudo ls -l /home/gsrunner/sicherung/staende/goldsentinel-*/ -> je Repo die ÄLTERE
+  Datei (Lauf vor der Neueinrichtung, Zeitstempel vor 20261206-0012) einzeln mit sudo rm löschen; danach --status.
+- F4 Sicherungs-Fehler hätte bisher niemand gesehen (nur Systemprotokoll). -> Bot 1.5.206: Sicherungs-Wächter alle 6 Std.: liest
+  /var/lib/gs-sicherung/sicherung.txt; fehler > 0, Platte voll oder letzter Lauf > 26 Std. -> 1 Meldung je neuem Zustand, Entwarnung bei Erholung;
+  sonst nur Protokollzeile. Ohne Datei (nicht eingerichtet) still.
+- F5 13 zurückgehaltene Ubuntu-Updates (u. a. fwupd 2.0): bewusst nicht angefasst; Vorschlag: beim nächsten Server-Termin "apt full-upgrade" prüfen
+  (Entscheid Nutzer, kein Eilbedarf).
+- Noch offen aus früher: B2 (/opt/raidmaster 13 GB) messen: sudo du -sh /opt/raidmaster/* /opt/raidmaster/backup/* | sort -h | tail -15.
+
+3) TESTS Bot 1.5.206: test_frische.py +2 (Ablauf 7/1 Tag, einmalig, neuer Schlüssel ruhig; Wächter: ok/Fehler/Entwarnung/zu alt/Platte, nur fehlerhafte
+   Repos in der Meldung) – Regression T-BOT-RUNNER1-WAECHTER. Bot-Tests 575 OK.
+
+Nächster Schritt laut Übergabe: Supervisor legt bot-neustart.yml und die runs-on-Variablen ins Job-Repo (Probelauf "Bot neu starten" und je ein
+Lauf auf gs-stunde/gs-lang) – danach werte ich die Läufe aus.
+Zur Prüfung.

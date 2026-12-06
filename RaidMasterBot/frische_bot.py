@@ -11,7 +11,13 @@ cron-job.org meldet trotzdem "204". Nur dieser Alarm merkt es.
   Der Bot liest ihn bei jeder Abfrage frisch (kein Neustart nötig) und schreibt ihn nirgends hin. Fehlt er: nichts tun (eine Protokollzeile je Start).
 - 401/403/404: einmal in #bot-befehle melden und nicht wiederholen, bis ein ANDERER Schlüssel eingetragen ist (wie D-CI2).
 - Netzfehler/5xx: nur Protokoll; ein Ausfall von GitHub selbst löst keinen Alarm aus (kein Ergebnis = keine Aussage).
-- state.json "frische_alarm": {"aktiv": bool, "letzter_ok": ISO-Zeit, "fehler": {"status", "token": SHA-256-Anfang}}.
+- state.json "frische_alarm": {"aktiv": bool, "letzter_ok": ISO-Zeit, "fehler": {"status", "token": SHA-256-Anfang}, "ablauf_gemeldet": Datum}.
+
+Ab 1.5.206 (Befund Einrichtung 06.12. 01:19: beide Lese-Schlüssel laufen am 05.01.2027 ab):
+- Ablauf-Warnung: GitHub sendet bei fein begrenzten Schlüsseln den Kopf "github-authentication-token-expiration". 7 Tage vorher (und erneut
+  1 Tag vorher) 1 Meldung in #bot-befehle: Lese-Schlüssel frische-alarm UND sicherung-lesen erneuern (beide wurden gleichzeitig erzeugt).
+- Sicherungs-Wächter (sicherung_check, täglich): liest /var/lib/gs-sicherung/sicherung.txt (schreibt gs-sicherung). fehler > 0 oder letzter Lauf
+  älter als 26 Std. -> 1 Meldung je neuem Zustand, Entwarnung bei Erholung. Sonst nur eine Protokollzeile.
 """
 from __future__ import annotations
 
@@ -44,8 +50,8 @@ def token_id(token: str) -> str:
     return hashlib.sha256(token.encode("utf-8")).hexdigest()[:12]
 
 
-async def _get(url: str, token: str) -> tuple[int, dict]:
-    """Ein Aufruf; (HTTP-Status, JSON). In Tests ersetzt."""
+async def _get(url: str, token: str) -> tuple[int, dict, dict]:
+    """Ein Aufruf; (HTTP-Status, JSON, Kopfzeilen). In Tests ersetzt."""
     import aiohttp
     headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
                "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "RaidMasterBot"}
@@ -55,7 +61,7 @@ async def _get(url: str, token: str) -> tuple[int, dict]:
                 data = await resp.json(content_type=None)
             except Exception:  # noqa: BLE001
                 data = {}
-            return resp.status, data if isinstance(data, dict) else {}
+            return resp.status, data if isinstance(data, dict) else {}, dict(resp.headers)
 
 
 async def _melden(text: str):
@@ -93,7 +99,7 @@ async def check(now: datetime | None = None) -> str:
     wf = (cfg.get("jobrepo_workflow") or STD_WORKFLOW).strip()
     url = f"{API}/repos/{repo}/actions/workflows/{wf}/runs?status=success&per_page=1"
     try:
-        status, data = await _get(url, token)
+        status, data, headers = await _get(url, token)
     except Exception as e:  # noqa: BLE001
         log.warning("Frische-Alarm: GitHub nicht erreichbar (%s)", type(e).__name__)
         return "netz"
@@ -106,6 +112,7 @@ async def check(now: datetime | None = None) -> str:
     if status != 200:
         log.warning("Frische-Alarm: GitHub antwortet %d", status)
         return f"fehler_{status}"
+    await ablauf_check(headers, now)
     runs = data.get("workflow_runs") or []
     last = _parse(runs[0].get("updated_at")) if runs else None
     if last is None:
@@ -129,6 +136,107 @@ async def check(now: datetime | None = None) -> str:
         return "entwarnung"
     state.save()
     return "ok"
+
+
+def _ablauf(headers: dict) -> datetime | None:
+    """Ablaufzeit aus "github-authentication-token-expiration" (z. B. "2027-01-05 00:00:00 UTC" oder "… +0100")."""
+    v = next((val for k, val in (headers or {}).items() if str(k).lower() == "github-authentication-token-expiration"), None)
+    if not v:
+        return None
+    v = str(v).strip()
+    for fmt in ("%Y-%m-%d %H:%M:%S %Z", "%Y-%m-%d %H:%M:%S %z"):
+        try:
+            d = datetime.strptime(v, fmt)
+            return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+        except ValueError:
+            continue
+    return None
+
+
+async def ablauf_check(headers: dict, now: datetime) -> str:
+    """7 Tage und 1 Tag vor Ablauf je 1 Meldung. Liefert "keine_angabe", "ok", "gemeldet_7", "gemeldet_1", "schon_gemeldet"."""
+    end = _ablauf(headers)
+    if end is None:
+        return "keine_angabe"
+    st = state.data.setdefault("frische_alarm", {})
+    tage = (end - now).total_seconds() / 86400
+    stufe = "1" if tage <= 1 else "7" if tage <= 7 else None
+    if stufe is None:
+        return "ok"
+    key = f"{end.date().isoformat()}/{stufe}"
+    if st.get("ablauf_gemeldet") == key:
+        return "schon_gemeldet"
+    st["ablauf_gemeldet"] = key
+    state.save()
+    await _melden(f"🔑 Die Lese-Schlüssel „frische-alarm“ und „sicherung-lesen“ laufen am {_zeit(end)} ab (noch {max(0.0, tage):.0f} Tage). "
+                  f"Bitte in GitHub neu erzeugen und auf dem Server eintragen (runner_einrichten.sh --frische-schluessel; für die Sicherung "
+                  f"lese_token wie bei der Einrichtung). Sonst ruhen Alarm und Sicherung der privaten Repos.")
+    return f"gemeldet_{stufe}"
+
+
+SICHERUNG_DATEI = "/var/lib/gs-sicherung/sicherung.txt"
+SICHERUNG_MAX_STD = 26
+
+
+def _read_sicherung(path: str) -> dict | None:
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            lines = f.read().splitlines()
+    except OSError:
+        return None
+    out = {"zeilen": []}
+    for ln in lines:
+        k, sep, v = ln.partition("=")
+        if sep and k in ("zeit", "ok", "fehler"):
+            out[k] = v.strip()
+        elif ln.strip():
+            out["zeilen"].append(ln.strip())
+    return out
+
+
+async def sicherung_check(now: datetime | None = None, path: str = SICHERUNG_DATEI) -> str:
+    """Liefert "keine_datei", "ok", "meldung", "schon_gemeldet", "entwarnung"."""
+    now = now or datetime.now(timezone.utc)
+    info = _read_sicherung(path)
+    if info is None:
+        return "keine_datei"                                    # Sicherung nicht eingerichtet -> nichts melden
+    st = state.data.setdefault("sicherung_waechter", {})
+    problem = ""
+    try:
+        zeit = datetime.strptime(info.get("zeit", ""), "%Y%m%d-%H%M").replace(tzinfo=timezone.utc)
+    except ValueError:
+        zeit = None
+    fehler = info.get("fehler", "")
+    if fehler.startswith("platte"):
+        problem = f"Platte fast voll ({fehler})"
+    elif zeit is None:
+        problem = "Status-Datei ohne gültige Zeit"
+    elif (now - zeit).total_seconds() / 3600 > SICHERUNG_MAX_STD:
+        problem = f"letzte Sicherung {_zeit(zeit)} – älter als {SICHERUNG_MAX_STD} Std."
+    elif fehler not in ("", "0"):
+        problem = f"{fehler} Fehler: " + "; ".join(z for z in info["zeilen"] if "ok " not in z)
+    log.info("Sicherung: %s", problem or f"ok ({_zeit(zeit)}; " + "; ".join(info["zeilen"]) + ")")
+    if problem:
+        if st.get("problem") == problem:
+            return "schon_gemeldet"
+        st["problem"] = problem
+        state.save()
+        await _melden(f"⚠️ Sicherung auf dem Bot-Server: {problem}. Prüfen: sudo bash /opt/raidmaster/tools/sicherung_einrichten.sh --status")
+        return "meldung"
+    if st.get("problem"):
+        st["problem"] = ""
+        state.save()
+        await _melden(f"✅ Sicherung wieder ok ({_zeit(zeit)}).")
+        return "entwarnung"
+    return "ok"
+
+
+@tasks.loop(hours=6)
+async def sicherung_loop():
+    try:
+        await sicherung_check()
+    except Exception:  # noqa: BLE001
+        log.exception("Sicherungs-Wächter fehlgeschlagen")
 
 
 @tasks.loop(minutes=15)

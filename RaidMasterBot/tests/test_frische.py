@@ -36,13 +36,13 @@ class Frische(unittest.TestCase):
         m.state.save = lambda: None
         self.saved_state = m.state.data.pop("frische_alarm", None)
         m.BASE, m._missing_told = self.dir, False
-        self.calls, self.msgs, self.status, self.runs = [], [], 200, []
+        self.calls, self.msgs, self.status, self.runs, self.headers = [], [], 200, [], {}
 
         async def get(url, token):
             self.calls.append((url, token))
             if isinstance(self.status, Exception):
                 raise self.status
-            return self.status, {"workflow_runs": self.runs}
+            return self.status, {"workflow_runs": self.runs}, self.headers
 
         async def melden(text):
             self.msgs.append(text)
@@ -118,6 +118,54 @@ class Frische(unittest.TestCase):
         self.status, self.runs = 200, []
         self.assertEqual(run(self.m.check(NOW)), "kein_lauf")
         self.assertEqual(self.msgs, [])
+
+    def test_ablauf_warnung_7_und_1_tag(self):
+        self.token()
+        self.last(0.5)
+        self.headers = {"GitHub-Authentication-Token-Expiration": "2027-01-05 00:00:00 UTC"}
+        self.assertEqual(run(self.m.check(NOW)), "ok")                     # 30 Tage vorher: nichts
+        self.assertEqual(self.msgs, [])
+        d7 = datetime(2026, 12, 29, 12, 0, tzinfo=timezone.utc)
+        self.assertEqual(run(self.m.ablauf_check(self.headers, d7)), "gemeldet_7")
+        self.assertEqual(run(self.m.ablauf_check(self.headers, d7)), "schon_gemeldet")
+        d1 = datetime(2027, 1, 4, 6, 0, tzinfo=timezone.utc)
+        self.assertEqual(run(self.m.ablauf_check(self.headers, d1)), "gemeldet_1")
+        self.assertEqual(run(self.m.ablauf_check(self.headers, d1)), "schon_gemeldet")
+        self.assertEqual(len(self.msgs), 2)
+        self.assertIn("frische-alarm", self.msgs[0])
+        self.assertIn("sicherung-lesen", self.msgs[0])
+        self.assertNotIn(GEHEIM, "".join(self.msgs))
+        neu = {"github-authentication-token-expiration": "2027-12-01 10:00:00 +0100"}      # neuer Schlüssel -> wieder ruhig
+        self.assertEqual(run(self.m.ablauf_check(neu, d1)), "ok")
+        self.assertEqual(run(self.m.ablauf_check({}, d1)), "keine_angabe")
+
+    def _sich(self, text):
+        p = os.path.join(self.dir, "sicherung.txt")
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(text)
+        return p
+
+    def test_T_BOT_RUNNER1_SICHERUNG_waechter(self):
+        sc = self.m.sicherung_check
+        self.assertEqual(run(sc(NOW, os.path.join(self.dir, "fehlt.txt"))), "keine_datei")
+        ok = "zeit=20261206-0341\nok=3\nfehler=0\nraidmaster: ok 943 MB, 3 Stände\n"
+        t = datetime(2026, 12, 6, 12, 0, tzinfo=timezone.utc)
+        self.assertEqual(run(sc(t, self._sich(ok))), "ok")
+        bad = "zeit=20261207-0341\nok=1\nfehler=2\nraidmaster: ok 943 MB, 3 Stände\ngoldsentinel-daten: holen fehlgeschlagen\n" \
+              "goldsentinel-ahledger: holen fehlgeschlagen\n"
+        t2 = datetime(2026, 12, 7, 8, 0, tzinfo=timezone.utc)
+        self.assertEqual(run(sc(t2, self._sich(bad))), "meldung")
+        self.assertEqual(run(sc(t2, self._sich(bad))), "schon_gemeldet")
+        self.assertIn("2 Fehler: goldsentinel-daten: holen fehlgeschlagen; goldsentinel-ahledger", self.msgs[-1])
+        self.assertNotIn("raidmaster: ok", self.msgs[-1])
+        self.assertEqual(run(sc(t2, self._sich(ok.replace("20261206", "20261207")))), "entwarnung")
+        self.assertEqual(run(sc(datetime(2026, 12, 8, 5, 0, tzinfo=timezone.utc), self._sich(ok.replace("20261206", "20261207")))), "ok")  # 25,3 Std.
+        alt = datetime(2026, 12, 8, 6, 0, tzinfo=timezone.utc)                 # 26,3 Std. nach 07.12. 03:41 -> zu alt
+        self.assertEqual(run(sc(alt, self._sich(ok.replace("20261206", "20261207")))), "meldung")
+        self.assertIn("älter als 26 Std.", self.msgs[-1])
+        self.assertEqual(run(sc(alt, self._sich("fehler=platte 3GB\n"))), "meldung")
+        self.assertIn("Platte fast voll", self.msgs[-1])
+        self.assertEqual(len(self.msgs), 4)
 
     def test_status_datei(self):
         d = os.path.join(self.dir, "status")

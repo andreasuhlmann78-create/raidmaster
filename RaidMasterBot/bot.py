@@ -105,6 +105,7 @@ class RaidBot(discord.Client):
         recurring_loop.start()                    # D-N1 W3 (ab 1.5.186): wiederkehrende Raids
         uploader_alt_loop.start()                 # D-UPALT (ab 1.5.193): veralteter Daten-Uploader -> PN an den Besitzer
         frische_loop.start()                      # BOT-RUNNER1 (ab 1.5.205): Frische-Alarm Stundenlauf Job-Repo
+        sicherung_loop.start()                    # BOT-RUNNER1 (ab 1.5.206): Sicherungs-Wächter
 
     async def on_guild_join(self, guild):
         """UP-404 (c): nach dem (Wieder-)Einladen Befehle sofort für diesen Server anmelden – ohne Neustart."""
@@ -495,7 +496,7 @@ from upload_bot import (  # noqa: E402
 import einrichten_bot  # noqa: E402,F401 – D-3 Schritt 35: Server-Einrichtung (meldet /raidmaster-einrichten an)
 import abwesend_bot  # noqa: E402,F401 – D-N1 (1.5.184): Abwesenheit (meldet /abwesend an)
 from wiederkehrend_bot import recurring_loop  # noqa: E402 – D-N1 W3 (1.5.186): /raid wiederkehrend, Schleife
-from frische_bot import frische_loop, write_status  # noqa: E402 – BOT-RUNNER1 (1.5.205): Frische-Alarm, Status-Datei
+from frische_bot import frische_loop, sicherung_loop, write_status  # noqa: E402 – BOT-RUNNER1 (1.5.205): Frische-Alarm, Status-Datei
 import datenversand_bot  # noqa: E402,F401 – Auftrag 21.11. (1.5.187): /uploader-daten-senden
 
 # ---------------------------------------------------------------------------

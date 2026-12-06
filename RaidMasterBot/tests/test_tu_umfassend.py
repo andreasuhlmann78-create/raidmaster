@@ -427,6 +427,7 @@ REGRESSIONEN = {
     "T-BOT-RUNNER1-NEUSTART": ("test_runner_einrichten", "NeustartWorkflow", "test_T_BOT_RUNNER1_NEUSTART_vorlage"),
     "T-BOT-RUNNER1-FRISCHE": ("test_frische", "Frische", "test_T_BOT_RUNNER1_FRISCHE_alarm_einmal_und_entwarnung"),
     "T-BOT-RUNNER1-SICHERUNG": ("test_sicherung", "Sicherung", "test_T_BOT_RUNNER1_SICHERUNG_sandbox"),
+    "T-BOT-RUNNER1-WAECHTER": ("test_frische", "Frische", "test_T_BOT_RUNNER1_SICHERUNG_waechter"),
     "T-108": ("test_update_schleife", "CopyNew", "test_gleiche_version_zweimal_nichts_geaendert"),
     "T-107": ("test_neustart_schleife", "Starter", "test_schleife_bekommt_pause"),
     "T-100": ("test_update_gleichzeitig", None, None),

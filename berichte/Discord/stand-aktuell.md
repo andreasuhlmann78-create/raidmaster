@@ -1,14 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 06.12.2026 00:34 · Bot 1.5.205 (Frische-Alarm, Status-Datei) · Server 2 vCPU / 3,9 GB / 58 GB
+## Stand 06.12.2026 01:23 · Bot 1.5.206 (Ablauf-Warnung, Sicherungs-Wächter) · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
-- BOT-RUNNER1 (LOS 00:16, Ablauf über Homezugriff, Schlüssel/Passwörter nur der Nutzer): gebaut, NICHT ausgeführt, zur Prüfung:
-  runner_einrichten.sh (+ sudo-Regel Neustart, Status-Ordner, --frische-schluessel), tools/jobrepo/bot-neustart.yml, Bot 1.5.205
-  (frische_bot.py). Berichte 2026-12-06-0017 und -0022.
-- Alle Skripte angenommen (00:50). Übergabe an Homezugriff: 2026-12-06-0031-uebergabe-homezugriff-einrichtung.txt (privat.age jetzt
-  als Text, age -a). Wartet auf Bericht von Homezugriff -> auswerten; danach Supervisor: bot-neustart.yml + runs-on-Variablen.
-- Offen: B2 messen (du -sh /opt/raidmaster/* /opt/raidmaster/backup/*).
+- BOT-RUNNER1 EINGERICHTET (Homezugriff 01:19): 2 Runner, sudo-Regel, Frische-Alarm, Sicherung (03:41 UTC) laufen. Auswertung + Bot 1.5.206:
+  Bericht 2026-12-06-0121-bot-runner1-auswertung.txt (zur Prüfung).
+- Wartet: Supervisor legt bot-neustart.yml + runs-on-Variablen ins Job-Repo -> Läufe auswerten. Nach 03:41 UTC Sicherung + GitHub "Last used" ansehen.
+- Offen beim Nutzer: F3 (2 unbrauchbare Stände sofort löschen?), Lese-Schlüssel laufen 05.01.2027 ab (Bot warnt 7 Tage vorher), B2 messen.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).
