@@ -127,6 +127,9 @@ ABNAHME VORSCHLAG TAKT (Bericht 0051, Supervisor 06.12. 01:35): richtig erkannt 
 
 ENTSCHEID NUTZER 06.12. 01:37: PREIS-DB1 erst am MONTAG 08.12. beginnen (Plan dann). Bis dahin weiter: Takt-Prüfzweig, Staffel 06.12., MARKT-ALLIANZ1, Startpreise-Veröffentlichung.
 
+HISTORIE (Supervisor 06.12. 02:15): Lauf 13 500, Lauf 14 495, Lauf 15 (ERSTER auf botserver-lang) 500 Items – alle grün, 429/503/403: 0, Antwort-Median 0,30–0,41 s.
+  Gesamt 4'147, offen 3'073. Lauf 16 läuft.
+
 >>> ENTSCHEID NUTZER 06.12. 01:40: "RaidMaster kann erst schlafen gehen, wenn alles gemacht ist" <<<
   Selbst-Wecker (15 Min.) + Sicherheits-Wecker bleiben an, bis die Liste VORRANG GEHIRN 1–6 und alle offenen Abnahme-Punkte erledigt bzw. zur Prüfung sind.
   Erst dann pausieren – und im Bericht sagen, was erledigt ist und was bewusst wartet (z. B. Staffel-Termine, PREIS-DB1 am Montag).
