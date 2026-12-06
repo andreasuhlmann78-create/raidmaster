@@ -1,0 +1,39 @@
+AHSentinel 0.65.597 – SICHT-593g (Briefkasten falsch) + SICHT-593e (1c-Angebote: Messung, Kaufgrenze 0) – umgesetzt, zur Prüfung
+Zeit 12:56 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.596 aufgebaut. SN-Dateien unverändert (cmp). Reihenfolge Supervisor 11:26 (Punkt 2).
+Projekt-Sitzung AHSentinel
+
+1. SICHT-593g BRIEFKASTEN – URSACHE BELEGT (Spieldaten 03.12., nur gelesen, nicht im Repo)
+  - books.a7 (Messung beim Abholen jeder Verkaufsrechnung): 195 Abholungen, davon 27 "mit Anzahlung", 0 "ohne Anzahlung", 168 "anders"; letzte Abweichung
+    "Post 1362 · Kaufpreis 2 − Gebühr 71 · Anzahlung 1". Verkäufe st c ohne Abhol-Vermerk e.tm: 344 (Erlös 156g68s08c), mit e.tm nur 20.
+  - Ursache im Code: Books.lua BK:OnTakeMoney rechnete Netto = (buyout or bid) − consignment. In der Forever-Rechnung ist Feld 5 (buyout) die MENGE, Feld 4
+    (bid) der Gesamtpreis (so liest es Ledger.lua schon seit RECHNUNG-ROH). Netto war also "Menge − Gebühr" (z. B. 2 − 71) -> passte nie zum Verkauf ->
+    e.tm wurde nie gesetzt -> "im Briefkasten" blieb für immer (Underway: st c ohne e.tm, 30 Tage).
+  - GOLD-SICHERHEIT: Gewinn/Erlös nicht betroffen – BK:Summary zählt jeden Verkauf st ~= "x" unabhängig von e.tm (gelesen). Die 331 Verkäufe im Bild sind
+    als Erlös gebucht; falsch war nur die Anzeige "im Briefkasten" (und der Abholtag für die Tagesbilanz).
+  BEHOBEN:
+  - OnTakeMoney: in Forever Gesamt = Feld 4 (bid), sonst wie bisher; zusätzlich Sammelrechnungen: Buchungen mit gleicher Rechnungszeit e.ti und gleichem
+    Item zusammen gegen das Netto (je Buchung 1 Kupfer Rundung).
+  - Abgleich mit dem ECHTEN Posteingang (BK:ReconcileInbox, beim Lesen des Briefkastens; nur wenn GetInboxNumItems shown = total und jede Post mit Gold
+    lesbar ist): Gruppen je Rechnung, die keiner Verkaufsrechnung mit Gold im Posteingang entsprechen -> e.tm = jetzt, e.tmx = 1 ("abgeholt, ohne Rechnung
+    gesehen"). "unterwegs" (st p) länger als Eintreffen + 2 Std. und keine Rechnung mehr übrig -> e.tmx = 1 (nur Anzeige). Nur Markierungen, keine Buchung,
+    nie Gold erfunden. Diag BRIEFKASTEN mit Anzahl. Dadurch werden auch die alten 344 Einträge beim ersten Öffnen des Briefkastens bereinigt.
+2. SICHT-593e 1c-ANGEBOTE – Stand des Belegs
+  - Code gelesen: Vollscan (Vollscan.lua ReadPortion) und LegacyAH nehmen NUR den Sofortkaufpreis (buyout > 0), Stückpreis = floor(buyout / Menge).
+    Gebote ohne Sofortkauf zählen nie als Preis. Ein Stückpreis 1c heisst also: Sofortkauf zwischen 1× und 2× der Menge in Kupfer (z. B. 49 Stück für 60c).
+  - Ob das echte Angebote sind oder ein Feld-Problem wie bei der Rechnung (Verdacht, zu messen): neu schreibt jeder Vollscan für bis zu 20 Angebote unter 2c
+    je Stück die Rohwerte ins Diag ROH-1C (Item, Menge, Sofortkauf, Mindestgebot, aktuelles Gebot, Status). Bitte nach dem nächsten Vollscan hochladen ->
+    Beleg, dann entscheiden (Untergrenze für "Unter Ø30" oder Feldkorrektur). Noch KEINE Änderung an Preisen/Listen.
+  - "nicht kaufen – Preis 1c über deiner Kaufgrenze 0" (widersinnig): bei Kaufgrenze <= 0 steht jetzt "kein Gewinn möglich – der Wiederverkauf bringt nach
+    Gebühren nichts" (beide Stellen in UI_MarketView). 1 neuer Text (10 Locale-Dateien). CHANGELOG EN/DE.
+3. TESTS
+  s565_briefkasten (14): Forever-Rechnung (Feld 4 = 1000, Feld 5 = Menge 20, Gebühr 50) -> Abholen markiert den Verkauf; Sammelrechnung 600 + 350 = 950
+    -> beide; Abgleich mit leerem Posteingang -> 2 "im Briefkasten" + 1 "unterwegs" markiert, Anzeige leer, Buchungsart unverändert; Rechnung 800 noch im
+    Posteingang -> bleibt, 500 -> abgeholt; Erlös/Gewinn vor und nach dem Abgleich gleich; ScanInbox gleicht nur ab, wenn der ganze Posteingang sichtbar ist.
+    Mit und ohne UI_REAL PASS, 12 Sprachen PASS. Gegenprobe 596 FAIL 3 – zeigt genau den Fehler: Abholen ergibt "anders", nichts markiert.
+  Weiter PASS auf 597: s532 (Verkauft/unterwegs), s255, s519, s522, s562, smoke_all; s272_testroutine_alles (eingebaute Testroutine inkl. OnTakeMoney-Prüfung)
+  PASS 28/28.
+  Nicht eigens getestet: ROH-1C-Zeilen (der Nachbau hat keine Angebote unter 2c) und der neue Kaufgrenze-Satz (eine Textzeile; im Code gelesen).
+  FULL geteilt (run_par.sh, PAR=2, allein): 826 bestanden / 0 fehlgeschlagen (Dauer 2615 s); SHAPE-Abweichung nur s459 (bekannt, absichtlich alte SV)
+  addon_check: OK 56 / FEHLER 0, "AHSentinel-0.65.597.zip: OK"
+md5 Zip: c91ca53907ca482000e1cbe19c7e64da (119 Dateien)
+OFFEN/NÄCHSTE: 0.65.598 FCGROUPS-ALLE1 + WAECHTER-GEHIRN1 (gebaut, Tests vorbereitet); Startdatei ~21:40; ROH-1C-Beleg nach dem nächsten Vollscan (Nutzer).
