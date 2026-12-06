@@ -34,9 +34,10 @@ BEFUND SICHT-600d GOLD/STUNDE UND FARM-ANZEIGE (Nutzer 17:06, HOCH): "Die Auflis
   Ebenfalls im Upload: FCGROUPS 16:43:47 "7259 Items · neu 825 · schon 3042 · übersprungen Ausrüstung ungeladen 3392 · gemerkt 3901 · 1.0 ms". HANDEL 0,
   ROH-1C 0 Zeilen (kein Handel; ROH-1C trotz Scan 16:42 leer – bitte prüfen, ob ROH-1C beim Schnell-Vollscan überhaupt schreibt).
 ENTSCHEID/WUNSCH SICHT-600e PREISVERLAUF MIT SHIFT (Nutzer 06.12. 17:18: "wenn man Shift drückt, sollte der Chart sichtbar sein"): Solange Shift über einem
-  Item gehalten wird, erscheint der Preisverlauf (Tooltip.lua, Rahmen AHAnalyzerProTooltipChart) unter dem Tooltip – auch wenn die Option "Preisverlauf 7 Tage im
+  Item gehalten wird, erscheint der Preisverlauf (Tooltip.lua, Rahmen AHAnalyzerProTooltipChart) neben dem Tooltip – auch wenn die Option "Preisverlauf 7 Tage im
   Tooltip" (tooltipChart, Standard aus, TT7b) aus ist. Shift loslassen -> Verlauf weg. Achtung Konflikt: Shift zeigt heute schon "immer die ganze Rechnung"
   (Entzaubern) – beides zusammen anzeigen, nichts verlieren; Plan zuerst im Bericht (wie sieht es aus, Leistung: Verlauf nur bei Shift zeichnen, kein Ruckeln).
+  ORT (Nutzer 17:18 "rechts daneben"): der Verlauf erscheint RECHTS NEBEN dem Tooltip (nicht darunter); passt er rechts nicht auf den Bildschirm -> links.
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
