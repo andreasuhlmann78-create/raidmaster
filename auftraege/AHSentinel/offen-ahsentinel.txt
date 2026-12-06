@@ -52,6 +52,10 @@ SPIELTEST 0.65.599 EINTRAG VON HAND (Nutzer 17:22, Bilder): Einkauf Leinenstoff 
   sichtbar, "Löschen" mit Rückfrage Ja/Nein, danach "Gelöscht: …" und "Noch kein Eintrag von Hand"; Knöpfe Zurücksetzen und "Letzten Eintrag rückgängig" da.
   Funktioniert im Spiel (Hinweis, Abnahme folgt mit Code-Prüfung). Zu klären: Eintrag zeigt "06.12. 12:00", gespeichert um ~17:21 – hat der Nutzer 12:00
   eingegeben oder wurde "leer = jetzt" falsch übernommen? Bitte im Test belegen.
+  NUTZER 17:23: "hab ein Item hinzugefügt, aber im Lager war es dann doch nicht". Erwartung des Spielers: Einkauf von Hand erscheint im Lager/Vermögen.
+  Klären und im Bericht belegen: Lager zählt nur echte Gegenstände (Taschen/Bank/Post); ein Eintrag von Hand ändert nur die Kostenbasis. Dann muss das die
+  Oberfläche sagen: nach Speichern z. B. "Leinenstoff: im Lager 62 Stück – Kostenbasis jetzt Ø x" bzw. "nicht im Lager – zählt nur im Gewinn". Fehlt der
+  Gegenstand im Lager, obwohl er in der Tasche ist -> Fehler, Ursache belegen.
 WUNSCH SICHT-600b AKTUALISIEREN-KNOPF (Nutzer 16:53: "ein hässliches Teil der Refresh-Button"): Der gelbe Kreispfeil oben neben "?" passt nicht zum Stil der
   anderen Knöpfe. Gleich aussehen wie die übrigen Kopfknöpfe (Textknopf oder schlichtes Symbol im selben Rahmen). Plan zuerst kurz im Bericht.
 
