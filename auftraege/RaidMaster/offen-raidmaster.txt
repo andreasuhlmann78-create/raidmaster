@@ -229,6 +229,12 @@ ERSTER VOLLGAS-LAUF (Supervisor 06.12. 08:56): Lauf 47623117508 (07:29–07:52 U
   in Sicherungen, Zeit in Pausen. Erst messen, dann ändern; Grenze 285/Min. und Schutz bleiben. Kette NICHT anhalten (läuft fehlerfrei).
   Schätzung bei 66/Min.: offen ~23'500 Abrufe (pvp 5'807 + normal 7'215 + rp 5'610 + rppvp 4'845) ≈ 6 Std. + Sicherungen -> fertig ~15–16 Uhr Zürich.
 
+>>> AHLEDGER_KEY ANGELEGT (Nutzer 06.12. ~16:05, Geheimnis im Job-Repo, Stand 15:05:30 UTC; Bericht Homezugriff) – 30d-GESCHICHTE GESTARTET (Supervisor 16:09) <<<
+  historie.yml (b583beae) von Hand angestossen 15:08 UTC (Lauf 47665020611) – mit Schlüssel: range 30d, 285/Min. auch nach dem 10.12., zuerst unser Markt, dann die
+  4 Allianz-Märkte (waehle_markt je range). Marktwechsel weiter von Hand bis zur Korrektur. Ich prüfe den ersten Lauf (range 30d? 429? Tempo, Speicher – 30d sind
+  Tageswerte, kleine Antworten). Bitte im nächsten Bericht: Grösse der 30d-Blöcke, ob hist_train die 30d schon liest (laut Kopf: noch nicht – eigener Horizont
+  später) und Plan "30d ins Training" (Wochentag, +72 h).
+
 >>> ALLIANZ-GESCHICHTE 7d FERTIG (Supervisor 06.12. 14:26) <<<
   Alle 4 EU-Allianz-Märkte komplett (je 7d, Zweige historie-<kennung>): pvp 7'285, normal 7'195, rp 5'610, rppvp 4'671 = 24'761 Items; über alle Läufe 0× 429/503/403.
   rppvp 4'671 statt 4'845 aus der Tabelle 07:26 – Item-Zahl der Tabelle schwankt je Stand (Reihenfolge aus der jeweils aktuellen Tabelle) – kein Befund, im
