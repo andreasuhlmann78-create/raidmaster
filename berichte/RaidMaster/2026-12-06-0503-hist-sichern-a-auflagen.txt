@@ -1,0 +1,17 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 05:03
+Thema: HIST-SICHERN A – beide Auflagen (04:55) umgesetzt, zur Prüfung. Zweig pruefung/hist-sichern-a = 02b8527a (2 Commits auf main bf9ad504: 6d7fb3cf + 02b8527a).
+(1) UNLESBARER BLOCK: wird NIE überschrieben. _zusammenfuehren liest zuerst alle neu-Dateien, dann jeden betroffenen Block 1×. Unlesbar (kein gzip/JSON) ->
+    der Block wird UNVERÄNDERT (gleicher Prüfwert) nach kaputt/<h_NNNN.json.gz>-<Zeit> verschoben (ausserhalb h/, kein Leser sieht ihn, bleibt zur
+    Untersuchung); seine Items, die nicht in einer neu-Datei stehen, werden im Index gelöscht = wieder offen -> neu geholt; neu-Dateien mit Items dieses
+    Blocks bleiben liegen und bauen beim nächsten Lauf den neuen Block. Damit keine Endlosschleife (der kaputte Block blockiert nichts mehr).
+    Abweichung zu deinem Wortlaut "Block auslassen": ich verschiebe ihn zusätzlich nach kaputt/, sonst würde er jeden Lauf wieder auftauchen. Bitte prüfen.
+    GitHub-Fehler beim Lesen -> Abbruch vor jeder Änderung (wie bisher).
+(2) SPEICHER IM LESER: lies_historie liest zuerst nur die h/neu/-Dateien (klein), dann Block für Block: je Block sofort Fälle bauen, Block verwerfen; ein Item
+    aus h/neu/ ersetzt seinen Block-Eintrag (pop, genau 1×); Items nur in h/neu/ am Ende.
+    MESSUNG mit ALLEN Items (Zweig historie jetzt: Index 7'218 Items, lokal, gleicher Code, tracemalloc):
+      vorige Fassung (alle 7d-Antworten gleichzeitig): 7'214 Items, 818'010 Fälle, Spitze Python 699 MB, maxrss 1'971 MB  -> über gs-lang 1'200 MB!
+      neue Fassung (streamen):                         7'214 Items, 818'010 Fälle, Spitze Python 214 MB, maxrss   798 MB
+      (maxrss mit tracemalloc überhöht; ohne Messung kleiner – Verdacht, zu messen). Gleiche Items und Fälle = gleiches Ergebnis.
+    Dein Verdacht war richtig; die heutige main-Fassung (b8508cfb) liest ohnehin Block für Block (kein Risiko für die Staffel 07.12.).
+TESTS 516 grün (+3: kaputter Block, Leser ersetzt Block-Eintrag). GEGENPROBEN: Block überschrieben (alt) -> rot; Items nicht wieder offen -> rot;
+  Block gewinnt gegen h/neu/ -> rot; Items nur in h/neu/ vergessen -> 2 rot.
