@@ -1,0 +1,31 @@
+AHSentinel – PLAN AHS-FARM-SITZUNG Teil C (Verkaufsplan (6), Vergleich (7)) – Plan, zur Freigabe
+Zeit 07:20 (Europe/Zurich, 06.12.). Projekt-Sitzung AHSentinel. Baut auf Teil A (0.65.592) auf; unabhängig von B. SN-Dateien werden nicht berührt.
+
+(6) VERKAUFSPLAN nach der Sitzung (nur Hinweis, nie automatisch verkaufen)
+  - Im Fenster "Farmen" je abgeschlossener bzw. beendeter Sitzung ein Knopf "Verkaufsplan" -> Liste der noch offenen Lose der Sitzung (Item, Stück).
+  - Je Item drei Wege mit erwartetem NETTO je Stück, der beste markiert:
+      AH        = FS:UnitForecast (Teil A: Preis × min(1, Verkaufschance, bisher erzielt) × (1 − Gebühr) − verlorene Einstellgebühren), dazu die erwartete
+                  Verkaufsdauer (A:SellDurationText, 0.65.587) und die Warteschlange "vor dir" (A:SellOutlook)
+      Händler   = A:GetVendorPrice (sicher, sofort)
+      Entzaubern = nur wenn D:CanDisenchant: Wert der Ausbeute nach Gebühr (bestehende Entzauber-Rechnung D:GetValue / D:NetValue – genau die Zahl, die
+                  der Entzaubern-Reiter heute zeigt; keine zweite Rechnung)
+  - Bei Gleichstand (Unterschied < 5 %) gewinnt der sichere Weg (Händler vor AH vor Entzaubern) – Verlustaversion (psychologie.md): kein Risiko für Kupfer.
+  - Knopf je Zeile öffnet die passende Stelle: AH-Weg -> Reiter Verkaufen mit dem Item (wie heute aus der Tasche); Entzaubern -> Entzaubern-Fenster;
+    Händler -> nur Text "beim Händler verkaufen" (kein Automatismus).
+  - Leistung: Rechnung nur beim Öffnen der Liste, höchstens ~60 Sorten; Messung im Test (< 16 ms).
+(7) VERGLEICH der Gebiete
+  - Zweiter Teil im Fenster "Farmen": Liste der Gebiete (Zone; Unterzone nur, wenn beim Start bekannt – Verdacht, zu messen: GetSubZoneText wechselt beim
+    Farmen oft, deshalb Vorschlag nur Zone) nach ECHT-NETTO/Std der ABGESCHLOSSENEN Sitzungen, mit Anzahl Sitzungen und Stunden.
+  - Daneben "Handel/Std" aus der Buchhaltung (BK Details perHour – dieselbe Zahl wie in Details), damit der Spieler sieht, ob Farmen oder Handel mehr bringt.
+  - "belegt" erst ab 2 abgeschlossenen Sitzungen ODER 1 Std aktiv im Gebiet, sonst grau "wenige Daten" (Auftrag (7), psychologie.md).
+  - Quelle: nur Sitzungen in d.list; zusammengelegte ältere (d.old) nur als Summe "früher" (sie haben keine Zone mehr – Speicher bleibt klein).
+    Frage 1 unten.
+TEXTE ~14 neue Schlüssel, 12 Sprachen; CHANGELOG EN/DE. Keine neuen gespeicherten Daten (ausser ggf. Frage 1).
+TESTS (Gegenprobe 0.65.592): Verkaufsplan wählt bei bekannten Zahlen den richtigen Weg (AH/Händler/Entzaubern) und nachgerechnet; Gleichstand -> sicherer Weg;
+  nicht entzauberbar -> kein Entzauber-Weg; Vergleich: Reihenfolge nach Netto/Std, "wenige Daten" bei 1 Sitzung < 1 Std, "belegt" ab 2 Sitzungen;
+  Handel/Std = Details-Zahl; Breite 12 Sprachen; Leistung.
+
+FRAGEN AN DEN SUPERVISOR / NUTZER
+  1. Beim Zusammenlegen alter Sitzungen (über 200) die Summen JE ZONE behalten (kleine Tabelle d.oldZone[Zone] = {n, s, net}), damit der Vergleich alle
+     Sitzungen zählt? Vorschlag: ja (wenige Zonen, kaum Speicher). Das wäre eine kleine Änderung an Teil A (FS:Fold).
+  2. Verkaufsplan auch für Ware OHNE Sitzung (ganzes Lager)? Vorschlag: nein, nur Sitzungs-Lose (Auftrag (6) "nach der Sitzung").
