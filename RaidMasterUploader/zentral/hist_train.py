@@ -234,6 +234,41 @@ def trainieren3(faelle: list[tuple]) -> dict:
     return erg
 
 
+def klassen_messen(faelle: list[tuple], m3: dict, kl: dict[int, str]) -> dict:
+    """ITEM-KLASSE (Plan 0335, angenommen 06.12. 04:45) – NUR MESSEN: je Item-Klasse eigene w auf dem Lern-Teil, Prüfung auf dem Prüf-Drittel gegen die
+    bisher genutzte Vorhersage des Items (Gruppen-w Band×Dichte, wenn genutzt, sonst allgemein). "genutzt" nur bei Lernen ≥ GRUPPE_LERN, Prüfen ≥
+    GRUPPE_PRUEF und besser in Median UND Mittel. Fälle ohne Klasse zählen nicht. Ändert nichts am Gehirn."""
+    if not kl or not m3.get("w"):
+        return {"klassen": len(set(kl.values())) if kl else 0, "items_mit_klasse": len(kl or {}), "gemessen": False}
+    n = len(faelle)
+    cut = (2 * n) // 3
+    w = tuple(m3["w"])
+    gw = {g: tuple(z["w"]) for g, z in (m3.get("gruppen") or {}).items() if z.get("genutzt") and z.get("w")}
+
+    def bisher(f):
+        return gw.get(gruppe(f[2], f[5]), w)
+    lern, pruef = {}, {}
+    for k, f in enumerate(faelle):
+        c = kl.get(f[1])
+        if c:
+            (lern if k < cut else pruef).setdefault(c, []).append(f)
+    out = {}
+    for c in sorted(set(lern) | set(pruef)):
+        fl, fp = lern.get(c, []), pruef.get(c, [])
+        z = {"lern": len(fl), "pruef": len(fp),
+             "pruef_bisher": kennz([_fehler(vorhersage3(f[2], f[3], f[4], bisher(f)), f[6]) for f in fp if f[6]])}
+        if len(fl) >= GRUPPE_LERN and len(fp) >= GRUPPE_PRUEF:
+            wc = waehle(fl)
+            z["w"] = list(wc)
+            z["pruef_w"] = mess(fp, wc)
+            z["genutzt"] = besser(z["pruef_w"], z["pruef_bisher"])
+        else:
+            z["genutzt"] = False
+            z["grund"] = f"zu wenige Fälle (Lernen {len(fl)} < {GRUPPE_LERN} oder Prüfen {len(fp)} < {GRUPPE_PRUEF})"
+        out[c] = z
+    return {"klassen": len(set(kl.values())), "items_mit_klasse": len(kl), "gemessen": True, "je_klasse": out}
+
+
 def wechsel(alt: dict | None, neu: dict) -> list[str]:
     """Auflage (2): welche Gewichte (allgemein / je Gruppe) haben sich gegenüber dem letzten Lauf geändert."""
     if not alt:
