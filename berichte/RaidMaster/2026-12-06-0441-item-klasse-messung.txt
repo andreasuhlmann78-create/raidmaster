@@ -1,0 +1,12 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 04:41
+Thema: Item-Klasse (Plan 0335 angenommen 04:45) Schritt 1+2 gebaut – NUR MESSEN, Gehirn unverändert. Zur Prüfung. Zweig pruefung/item-klasse = 8956b19e
+  (2 Commits auf main 33435e8e: klassen.py + Messung).
+- training.py _klassen(): liest die aktuellen eigenen Scans (gehirn.aktuelle_scans, ≤ 8), je Scan klassen.lies; vereinigt (neuestes t). Protokoll:
+  "Item-Klasse – a Scan(s) mit fcGroups, b ohne; n Items, k Klassen, w Widersprüche". Fehler stoppt nichts (Training läuft ohne Klassen weiter).
+- hist_train.klassen_messen(): gleiche zeitliche Teilung wie trainieren3; je Klasse eigene w (waehle) auf Lernen, Prüfen gegen die BISHERIGE Vorhersage
+  des Items (Gruppen-w Band×Dichte wenn genutzt, sonst allgemein). genutzt nur bei Lernen ≥ 2'000, Prüfen ≥ 500 und besser in Median UND Mittel.
+  Ergebnis in training.json -> modell3.item_klasse (je_klasse: lern, pruef, pruef_bisher, w, pruef_w, genutzt/grund). Ohne fcGroups: gemessen=false.
+- Tests 524 grün (+4 Messung). Gegenproben: immer genutzt -> rot; ohne Mindestfälle -> rot; Prüfen auf allen statt jüngstem Drittel -> rot.
+- KOSTEN (lokal, 8 grösste echte Scans): 53,8 MB gz, entpacken + lesen 4,1 s, Speicher 253 MB (nacheinander). Dazu das Laden von GitHub (Verdacht, zu messen,
+  ~54 MB je Training-Lauf, 6×/Tag). Falls zu teuer: Klassen 1× am Tag lesen und im Zweig training merken (Item-Klassen ändern sich nie).
+- Schritt 3 (Gehirn nutzt Klassen-w) erst nach der ersten echten Messung und frühestens Staffel 08.12. ~21:40.
