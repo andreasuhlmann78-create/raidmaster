@@ -23,6 +23,10 @@ ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28:
   MESSEN (mit 0.9.107, zusammen mit der KAMPFLOG-Gegenmessung): (a) welche Blizzard-Rahmen den Bann-Indikator zeigen (CompactPartyFrame/CompactRaidFrame
   …DispelDebuffs/debuffFrames, Namensplakette) und ob ein Addon im Kampf deren SICHTBARKEIT (IsShown, Alpha) und das Symbol/Farbe lesen darf oder ob das auch
   geschützt ist; (b) welche CVars/Einstellungen dazu gehören (Namen + Wert, nur lesen); (c) gibt es ein Ereignis, wenn der Indikator wechselt. Nur zählen/lesen,
+  ERGÄNZUNG NUTZER 15:28: der Client blendet nicht nur bannbare Schwächungen, sondern auch STÄRKUNGSEFFEKTE (Buffs) ein (Optionen › Namensplaketten
+  "Stärkungseffekte/Schwächungseffekte" für Mob-, gegnerische und eigene; Gruppenrahmen). Für BuffSentinel (Kern = fehlende Buffs) mit messen: (d) zeigen
+  Blizzard-Rahmen/Plaketten im Kampf die Buffs der Gruppenmitglieder, und darf ein Addon deren Symbole/Anzahl/Restzeit-Anzeige sehen (IsShown, Textur, Cooldown-
+  Rahmen) – auch ausserhalb des Kampfs zum Vergleich mit dem direkten Aura-Lesen.
   ohne Namen. Wenn lesbar: BS-Raster zeigt "bannbar" aus der Blizzard-Anzeige (Plan zuerst). Wenn nicht: BS empfiehlt dem Spieler einmal die Blizzard-Einstellung
   "Indikator für bannbaren Schwächungszauber = Alle anzeigen" (Hinweis im Optionsfenster, nie selbst umstellen ohne Zustimmung).
 
