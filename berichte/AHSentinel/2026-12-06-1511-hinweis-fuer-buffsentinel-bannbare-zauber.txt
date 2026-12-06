@@ -1,0 +1,13 @@
+HINWEIS FÜR BUFFSENTINEL (vom Nutzer an die AHSentinel-Sitzung, 06.12. 15:10) – bitte vom Supervisor an BuffSentinel weitergeben
+AHSentinel ändert BuffSentinel nicht (nur eine Sitzung je Addon); Weitergabe über die Prüf-Sitzung.
+
+Nutzer: "ist was für BS ... man kann bannbare Zauber anzeigen lassen und die erscheinen auch im Kampflog"
+Bildschirmfoto des Nutzers (WoW Forever, Optionen › Suche "schwä", Bereich Interface / Namensplakette / Audiounterstützung), gesehen:
+  - "Schwächungszauber anzeigen" (an), "Grössere Rollenschwächungseffekte" (an), "Nur bannbare Schwächungszauber …" (an)
+  - "Indikator für bannbaren Schw…" = "Alle anzeigen", "Farbe von bannbarem Schwächun…" = "Farbe von Schwächungseffek…"
+  - Namensplaketten: Stärkungseffekte/Schwächungseffekte (Mob-, gegnerische, eigene), Abstand zwischen Schwächungen
+  - Audiounterstützung: "Schwächungszauberdurchsage" (an)
+Bedeutung für BuffSentinel (Verdacht, zu messen): der Forever-Client kennt "bannbar" je Schwächungszauber und schreibt solche Zauber ins
+Kampflog. BuffSentinel könnte damit bannbare Debuffs (Magie/Fluch/Gift/Krankheit) erkennen und anzeigen. Zu messen im Client: welche API/
+Ereignisse das liefern (z. B. Aura-Daten mit Bann-Typ / dispelName, COMBAT_LOG_EVENT_UNFILTERED mit SPELL_AURA_APPLIED + Bann-Typ).
+Bild nicht im Repo (Chat mit Spielernamen sichtbar).
