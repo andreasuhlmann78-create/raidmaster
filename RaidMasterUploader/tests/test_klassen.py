@@ -1,6 +1,7 @@
 """ITEM-KLASSE: fcGroups aus AHSentinel.lua strikt lesen (zentral/klassen.py) – mit Gegenproben."""
 from __future__ import annotations
 
+import json
 import os
 import sys
 import unittest
@@ -8,6 +9,7 @@ import unittest
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, "zentral"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import klassen  # noqa: E402
 
 
@@ -113,3 +115,61 @@ class Messen(unittest.TestCase):
         m3 = hist_train.trainieren3(f)
         r = hist_train.klassen_messen(f, m3, {i: "herb" for i in range(1100, 1300)})
         self.assertFalse(r["je_klasse"]["herb"]["genutzt"])
+
+
+class Zwischenspeicher(unittest.TestCase):
+    """Auflage 05:40: Klassen höchstens 1× je 24 Std. aus den Scans (ohne fcGroups alle 6 Std.), dazwischen aus training/klassen.json."""
+
+    def setUp(self):
+        import test_hist_train as th
+        self.th = th
+        self.job = th.ImJob("test_lauf_mit_geschichte")
+        self.job.setUp()
+        self.addCleanup(self.job.tearDown)
+        self.job.historie(lambda k: 900 + (k % 3) * 100)
+        self.job.verlauf()
+
+    def scan(self, mit=True):
+        import gzip as gz
+        api = self.job.api
+        block = GUT if mit else ""
+        self.scan_sha = api.blob(gz.compress(sv(block).encode()))
+        self.job.gh.refs["main"] = api.commit("M", api.make_tree({"aktuell/r1/forever/konto-1/AHSentinel.lua.gz": self.scan_sha}))
+
+    def lauf(self, t):
+        import training
+        gelesen = []
+        api = self.job.api
+        orig = api.blob_text
+        api.blob_text = lambda sha: (gelesen.append(sha), orig(sha))[1]
+        try:
+            training.Training(api, clock=lambda: float(t), log=self.job.logs.append).lauf()
+        finally:
+            api.blob_text = orig
+        c = self.job.gh.commits[self.job.gh.refs[training.ZWEIG]]
+        d = json.loads(self.job.gh.blobs[self.job.gh.trees[c["tree"]][training.KLASSEN_DATEI]])
+        return gelesen.count(self.scan_sha), d
+
+    def test_einmal_am_tag(self):
+        import training
+        T = self.th.T + 600
+        self.scan(True)
+        n, d = self.lauf(T)
+        self.assertEqual((n, d["gelesen"], len(d["items"]), d["items"]["2770"]), (1, T, 4, "metal"))
+        n, d2 = self.lauf(T + 4 * 3600)                                         # 4 Std. später: kein Scan gelesen, Datei bleibt
+        self.assertEqual((n, d2), (0, d))
+        self.assertIn("aus dem Zwischenspeicher (4 Items", "\n".join(self.job.logs))
+        n, d3 = self.lauf(T + training.KLASSEN_ALTER)                            # nach 24 Std. wieder aus den Scans
+        self.assertEqual((n, d3["gelesen"]), (1, T + training.KLASSEN_ALTER))
+
+    def test_ohne_fcgroups_alle_6_std(self):
+        import training
+        T = self.th.T + 600
+        self.scan(False)
+        n, d = self.lauf(T)
+        self.assertEqual((n, d["items"], d["scans_ohne"]), (1, {}, 1))
+        n, _ = self.lauf(T + training.KLASSEN_ALTER_LEER - 1)
+        self.assertEqual(n, 0)
+        self.scan(True)                                                          # erste fcGroups kommen
+        n, d = self.lauf(T + training.KLASSEN_ALTER_LEER)
+        self.assertEqual((n, len(d["items"])), (1, 4))

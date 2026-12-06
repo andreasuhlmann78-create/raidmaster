@@ -39,6 +39,9 @@ import verlauf  # noqa: E402
 
 ZWEIG = "training"
 DATEI = "training.json"
+KLASSEN_DATEI = "klassen.json"     # ITEM-KLASSE Auflage 05:40: Klassen 1× am Tag aus den Scans, dazwischen von hier (Klassen ändern sich nie)
+KLASSEN_ALTER = 86400              # mit Klassen: höchstens 1× je 24 Std. neu aus den Scans
+KLASSEN_ALTER_LEER = 6 * 3600      # noch ohne fcGroups in den Scans: alle 6 Std. nachsehen (damit die ersten Klassen nicht 24 Std. warten)
 TAGE = 30
 MAX_FAELLE = 300_000
 FENSTER_MIN_WERTE = 12             # Auflage GEHIRN-VERLAUF1-FENSTER (Supervisor 05.12. 21:05): 24-Std.-Fenster gefüllt = erster Stand des Items
@@ -263,7 +266,13 @@ class Training:
                     "quelle": "AHledger-Verlauf (Zweig verlauf, nur forever.pvp.horde.eu), Entscheid Nutzer 05.12. 19:03"})
         head = self.api.head(ZWEIG)
         blob = self.api.blob(json.dumps(erg, sort_keys=True, ensure_ascii=False, indent=1).encode("utf-8"))
-        commit = self.api.commit("Training Gehirn (Verlauf, ohne Vorgänger)", self.api.make_tree({DATEI: blob}))
+        eintraege = {DATEI: blob}
+        kdoc = getattr(self, "_klassen_doc", None)                       # ITEM-KLASSE: neu gelesen -> schreiben; sonst bisherige Datei behalten
+        if kdoc is not None:
+            eintraege[KLASSEN_DATEI] = self.api.blob(json.dumps(kdoc, sort_keys=True, separators=(",", ":")).encode("utf-8"))
+        elif getattr(self, "_klassen_sha", None):
+            eintraege[KLASSEN_DATEI] = self._klassen_sha
+        commit = self.api.commit("Training Gehirn (Verlauf, ohne Vorgänger)", self.api.make_tree(eintraege))
         if head:
             self.api.set_ref(ZWEIG, commit)
         elif not self.api.create_ref(ZWEIG, commit):
@@ -291,6 +300,21 @@ class Training:
         import gzip
         import gehirn
         import klassen
+        self._klassen_doc, self._klassen_sha = None, None
+        jetzt = int(self.clock())
+        try:                                                               # Auflage 05:40: Zwischenspeicher im Zweig training
+            head = self.api.head(ZWEIG)
+            sha = next((e.get("sha") for e in self.api.tree(head) if e.get("path") == KLASSEN_DATEI), None) if head else None
+            alt = json.loads(self.api.blob_text(sha).decode("utf-8")) if sha else None
+        except (ValueError, AttributeError):
+            sha, alt = None, None
+        if isinstance(alt, dict) and alt.get("format") == 1 and isinstance(alt.get("items"), dict):
+            frist = KLASSEN_ALTER if alt["items"] else KLASSEN_ALTER_LEER
+            if 0 <= jetzt - int(alt.get("gelesen") or 0) < frist:
+                self._klassen_sha = sha
+                kl = {int(i): k for i, k in alt["items"].items() if k in klassen.KLASSEN}
+                self.log(f"Training: Item-Klasse – aus dem Zwischenspeicher ({len(kl)} Items, gelesen vor {(jetzt - int(alt['gelesen'])) // 3600} Std.).")
+                return kl
         main = self.api.head("main")
         if not main:
             return {}
@@ -304,6 +328,8 @@ class Training:
             else:
                 ohne += 1
         kl, widerspruch = klassen.vereinige(teile)
+        self._klassen_doc = {"format": 1, "gelesen": jetzt, "scans_mit": len(teile), "scans_ohne": ohne, "widersprueche": widerspruch,
+                             "items": {str(i): k for i, k in sorted(kl.items())}}
         self.log(f"Training: Item-Klasse – {len(teile)} Scan(s) mit fcGroups, {ohne} ohne; {len(kl)} Items, {len(set(kl.values()))} Klassen, "
                  f"{widerspruch} Widerspruch/Widersprüche.")
         return kl
