@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 06.12.2026
+- 16:11: CurseForge AHSentinel heute NICHT um 18:00 – "wir testen es nachher" (erst Spieltest, dann hochladen).
 - ~16:05: AHLEDGER_KEY vom Nutzer selbst angelegt (Wert nie gesehen) -> 30d-Preisgeschichte gestartet.
 - 15:31: BuffSentinel setzt BS-PLAK3, BS-BANNBAR1 und die Kampflog-Gegenmessung morgen (07.12.) um.
 - 15:26: BuffSentinel – in Dörfern gehen die Freundes-Plaketten nicht aus (Rastzone nur ums Gasthaus) -> BS-PLAK3 Dorf-Liste (Plan zuerst).
