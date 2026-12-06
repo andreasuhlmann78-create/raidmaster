@@ -213,6 +213,62 @@ class Schnell(unittest.TestCase):
         self.assertEqual(z1["items"], len({c[0] for c in self.net.calls}))            # alle geholten Items schon vor dem Zusammenführen
         self.assertEqual((f1, z1["items"]), (f2, z2["items"]))
 
+    def test_unlesbarer_block_nie_ueberschrieben_items_wieder_offen(self):
+        """Auflage (1) 04:55: unlesbarer Block -> nach kaputt/ verschoben (unverändert), nicht überschrieben; seine Items (nicht in h/neu/) wieder offen."""
+        self.lauf()
+        self.stunde()
+        self.lauf()                                                                     # Blöcke entstehen, Lauf 2 liegt in h/neu/
+        c = self.gh.commits[self.gh.refs[historie.ZWEIG]]
+        baum = dict(self.gh.trees[c["tree"]])
+        index, _ = self.zweig()
+        _, roh = self.zweig(roh=True)
+        in_neu = {i for p, b in roh.items() if p.startswith(historie.NEU) for i in b}
+        p = next(x for x in sorted(baum) if x.startswith("h/") and not x.startswith(historie.NEU)
+                 and any(historie.block_pfad(int(i)) == x for i in in_neu)
+                 and any(historie.block_pfad(int(i)) == x and i not in in_neu for i in index["items"]))
+        alt_items = {i for i in index["items"] if historie.block_pfad(int(i)) == p and i not in in_neu}
+        baum[p] = self.api.blob(b"kein gzip")                                          # Block kaputt
+        self.gh.refs[historie.ZWEIG] = self.api.commit("kaputt", self.api.make_tree(baum))
+        n2 = len(self.net.calls)
+        self.stunde()
+        self.lauf()
+        c = self.gh.commits[self.gh.refs[historie.ZWEIG]]
+        neu_baum = self.gh.trees[c["tree"]]
+        kap = [x for x in neu_baum if x.startswith("kaputt/")]
+        self.assertEqual(len(kap), 1)
+        self.assertEqual(neu_baum[kap[0]], baum[p])                                     # unverändert verschoben, nicht überschrieben
+        self.assertIn("unlesbar – NICHT überschrieben", "\n".join(self.logs))
+        index3, _ = self.zweig()
+        neu_geholt = {str(x[0]) for x in self.net.calls[n2:]}
+        self.assertTrue(all(i not in index3["items"] or i in neu_geholt for i in alt_items))   # wieder offen (oder schon neu geholt)
+        self.assertTrue({str(x[0]) for x in self.net.calls[n2:]} & alt_items)          # und tatsächlich neu geholt
+        verblieben = [x for x in neu_baum if x.startswith(historie.NEU) and any(historie.block_pfad(int(i)) == p for i in roh.get(x, {}))]
+        self.assertTrue(verblieben)                                                     # neu-Dateien mit Items des Blocks bleiben liegen
+        self.stunde()
+        self.lauf()                                                                     # Lauf 4: Block aus den neu-Dateien neu gebaut
+        _, roh4 = self.zweig(roh=True)
+        self.assertIn(p, roh4)
+        self.assertTrue(in_neu & set(roh4[p]) == {i for i in in_neu if historie.block_pfad(int(i)) == p})
+
+    def test_leser_neu_ersetzt_block_eintrag(self):
+        """Auflage (2): Leser streamt Block für Block; ein Item aus h/neu/ ersetzt seinen (älteren) Eintrag im Block, jedes Item genau 1×."""
+        import hist_train
+        alt = {"range": "7d", "series": [{"t": "2026-12-01T10:00:00Z", "min": 50, "quantity": 1}]}
+        neu = {"range": "7d", "series": [{"t": "2026-12-05T10:00:00Z", "min": 70, "quantity": 1}, {"t": "2026-12-05T11:00:00Z", "min": 71, "quantity": 1}]}
+        dat = lambda d: self.api.blob(gzip.compress(json.dumps(d).encode()))
+        baum = {"h/0000.json.gz": dat({"7": {"7d": alt}, "14": {"7d": alt}}), "h/neu/1-001.json.gz": dat({"7": {"7d": neu}, "2100": {"7d": neu}})}
+        self.gh.refs[historie.ZWEIG] = self.api.commit("x", self.api.make_tree(baum))
+        gesehen = []
+        orig, alt_min = hist_train.faelle_aus_reihe, hist_train.FENSTER_MIN_WERTE
+        hist_train.faelle_aus_reihe = lambda iid, r: gesehen.append((iid, [x[1] for x in r])) or []
+        hist_train.FENSTER_MIN_WERTE = 1
+        try:
+            _f, z = hist_train.lies_historie(self.api, log=self.logs.append)
+        finally:
+            hist_train.faelle_aus_reihe, hist_train.FENSTER_MIN_WERTE = orig, alt_min
+        self.assertEqual(sorted(gesehen), [(7, [70, 71]), (14, [50]), (2100, [70, 71])])   # 7 aus h/neu/, 14 aus dem Block, 2100 nur in h/neu/
+        self.assertEqual((z["items"], z["bloecke"]), (3, 2))
+
     def test_holen_liest_keinen_block(self):
         """HIST-SICHERN A: während der Abrufe wird kein Block gelesen – nur beim Zusammenführen zu Beginn (je Block höchstens 1×)."""
         self.tab = th.tabelle(3000)

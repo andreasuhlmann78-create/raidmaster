@@ -87,7 +87,7 @@ class Ablauf(unittest.TestCase):
         c = self.gh.commits[self.gh.refs[historie.ZWEIG]]
         files = {p: self.gh.blobs[s] for p, s in self.gh.trees[c["tree"]].items()}
         index = json.loads(files.pop(historie.INDEX))
-        alle = {p: json.loads(gzip.decompress(b)) for p, b in files.items()}
+        alle = {p: json.loads(gzip.decompress(b)) for p, b in files.items() if p.startswith("h/")}   # kaputt/ (unlesbar, Auflage 1) nicht
         if roh:
             return index, alle
         bloecke = {p: v for p, v in alle.items() if not p.startswith(historie.NEU)}

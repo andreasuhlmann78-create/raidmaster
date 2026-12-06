@@ -134,10 +134,12 @@ class Historie:
                      "fertig": {}, "nicht_vor": index.get("nicht_vor") or 0, "laeufe": int(index.get("laeufe") or 0)}
         return head, files, index
 
-    def _sichern(self, head, files, index, bloecke: dict, entfernen=()) -> tuple[str, dict]:
-        """bloecke: {Pfad: Inhalt} (Blöcke oder h/neu/-Dateien) schreiben, entfernen: Pfade aus dem Baum nehmen; dazu index.json. Ein Commit."""
+    def _sichern(self, head, files, index, bloecke: dict, entfernen=(), verschieben=None) -> tuple[str, dict]:
+        """bloecke: {Pfad: Inhalt} (Blöcke oder h/neu/-Dateien) schreiben, entfernen: Pfade aus dem Baum nehmen, verschieben: {neuer Pfad: Prüfwert}
+        (bestehender Inhalt unverändert unter neuem Pfad); dazu index.json. Ein Commit."""
         t_an = self.clock()
         entries = {p: s for p, s in files.items() if p not in set(entfernen)}
+        entries.update(verschieben or {})
         groesse = 0
         for p, inhalt in bloecke.items():
             roh = gzip.compress(json.dumps(inhalt, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0)
@@ -157,38 +159,60 @@ class Historie:
         return neu_head, neu_files
 
     def _zusammenfuehren(self, head, files, index) -> tuple[str, dict]:
-        """HIST-SICHERN A: alle h/neu/-Dateien (älteste zuerst) in ihre Blöcke; jeder Block 1× gelesen + 1× geschrieben; ein Commit. Eine unlesbare
-        neu-Datei bleibt liegen (nichts verloren); ein GitHub-Fehler bricht ab, BEVOR etwas entfernt wird."""
+        """HIST-SICHERN A: alle h/neu/-Dateien (älteste zuerst) in ihre Blöcke; jeder Block 1× gelesen + 1× geschrieben; ein Commit.
+        Eine unlesbare neu-Datei bleibt liegen (nichts verloren); ein GitHub-Fehler bricht ab, BEVOR etwas entfernt wird.
+        Auflage (1) Prüfung 04:55: ein UNLESBARER Block wird NIE überschrieben: er wird unverändert nach kaputt/ verschoben (bleibt zur Untersuchung, liegt
+        ausserhalb h/, Leser sehen ihn nicht), seine Items, die NICHT in einer neu-Datei stehen, werden im Index wieder "offen" (neu geholt). Die neu-Dateien,
+        die Items dieses Blocks enthalten, bleiben liegen und werden beim nächsten Lauf in den dann neuen Block geführt."""
         neu = sorted(p for p in files if p.startswith(NEU) and p.endswith(".json.gz"))
         if not neu:
             return head, files
-        bloecke: dict[str, dict] = {}
-        fertig = []
+        teile: list[tuple[str, dict]] = []
         for q in neu:
             try:
-                teil = json.loads(gzip.decompress(self.api.blob_text(files[q])).decode("utf-8"))
+                teile.append((q, json.loads(gzip.decompress(self.api.blob_text(files[q])).decode("utf-8"))))
             except (ValueError, OSError):
                 self.log(f"Historie: {q} unlesbar – bleibt liegen.")
-                continue
-            for iid, ranges in teil.items():
+        if not teile:
+            return head, files
+        bloecke: dict[str, dict] = {}
+        kaputt: list[str] = []
+        for p in sorted({block_pfad(int(i)) for _q, t in teile for i in t}):
+            block = {}
+            if files.get(p):
+                roh = self.api.blob_text(files[p])                    # GitHub-Fehler -> Abbruch vor jeder Änderung
+                try:
+                    block = json.loads(gzip.decompress(roh).decode("utf-8"))
+                except (ValueError, OSError):
+                    kaputt.append(p)
+                    continue
+            bloecke[p] = block
+        in_neu = {i for _q, t in teile for i in t}
+        verschieben = {}
+        for p in kaputt:
+            ziel = f"kaputt/{p.replace('/', '_')}-{int(self.clock())}"
+            verschieben[ziel] = files[p]
+            lo = int(p[2:6]) * BLOCK
+            wieder = [i for i in index["items"] if lo <= int(i) < lo + BLOCK and i not in in_neu]
+            for i in wieder:
+                del index["items"][i]
+            self.log(f"Historie: {p} unlesbar – NICHT überschrieben, nach {ziel} verschoben; {len(wieder)} Item(s) wieder offen.")
+        fertig = []
+        for q, t in teile:
+            if any(block_pfad(int(i)) in kaputt for i in t):
+                continue                                                   # bleibt liegen (Items eines kaputten Blocks)
+            fertig.append(q)
+        for q, t in teile:
+            for iid, ranges in t.items():
                 p = block_pfad(int(iid))
-                if p not in bloecke:
-                    block = {}
-                    if files.get(p):
-                        roh = self.api.blob_text(files[p])
-                        try:
-                            block = json.loads(gzip.decompress(roh).decode("utf-8"))
-                        except (ValueError, OSError):
-                            self.log(f"Historie: {p} unlesbar – Block neu begonnen.")
-                    bloecke[p] = block
+                if p in kaputt:
+                    continue
                 eintrag = _je_range(bloecke[p][iid], RANGE_MIT) if iid in bloecke[p] else {}
                 eintrag.update(ranges)
                 bloecke[p][iid] = eintrag
-            fertig.append(q)
-        if not fertig:
-            return head, files
-        self.log(f"Historie: {len(fertig)} Zwischensicherung(en) in {len(bloecke)} Block/Blöcke zusammengeführt.")
-        return self._sichern(head, files, index, bloecke, entfernen=fertig)
+        self.log(f"Historie: {len(fertig)} Zwischensicherung(en) in {len(bloecke)} Block/Blöcke zusammengeführt"
+                 + (f"; {len(teile) - len(fertig)} bleiben (kaputter Block)" if len(fertig) < len(teile) else "") + ".")
+        return self._sichern(head, files, index, bloecke, entfernen=fertig + kaputt, verschieben=verschieben)
 
     def lauf(self) -> str:
         t0 = self.clock()
