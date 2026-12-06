@@ -18,6 +18,12 @@ Ab 1.5.206 (Befund Einrichtung 06.12. 01:19: beide Lese-Schlüssel laufen am 05.
   1 Tag vorher) 1 Meldung in #bot-befehle: Lese-Schlüssel frische-alarm UND sicherung-lesen erneuern (beide wurden gleichzeitig erzeugt).
 - Sicherungs-Wächter (sicherung_check, täglich): liest /var/lib/gs-sicherung/sicherung.txt (schreibt gs-sicherung). fehler > 0 oder letzter Lauf
   älter als 26 Std. -> 1 Meldung je neuem Zustand, Entwarnung bei Erholung. Sonst nur eine Protokollzeile.
+
+Ab 1.5.208 (Auftrag "Runner beobachten", Supervisor 06.12. 01:35: Speicher-Spitze je Runner gegen die Grenzen, Bot unbeeinträchtigt):
+- runner_check (alle 6 Std. mit dem Sicherungs-Wächter): "systemctl show" (ohne Rechte) für gs-runner-stunde, gs-runner-lang und raidmaster:
+  ActiveState, MemoryCurrent, MemoryPeak, MemoryMax, NRestarts. Protokollzeile mit allen Werten (für die Berichte). Meldung in #bot-befehle nur bei
+  neuem Zustand: Runner nicht "active" oder Spitze ≥ 90 % der Grenze (Hinweis: die Spitze zählt auch Datei-Zwischenspeicher mit, den der Kern vor
+  einem Abbruch freigibt – Verdacht, zu messen, nicht sicher ein Problem). Ohne Runner (nicht eingerichtet) still.
 """
 from __future__ import annotations
 
@@ -231,12 +237,80 @@ async def sicherung_check(now: datetime | None = None, path: str = SICHERUNG_DAT
     return "ok"
 
 
+RUNNER_UNITS = ("gs-runner-stunde.service", "gs-runner-lang.service")
+BOT_UNIT = "raidmaster.service"
+SPITZE_ANTEIL = 0.9
+
+
+def _systemctl_show(unit: str) -> dict:
+    """systemctl show (ohne Rechte). In Tests ersetzt."""
+    import subprocess
+    try:
+        out = subprocess.run(["systemctl", "show", unit, "-p", "LoadState", "-p", "ActiveState", "-p", "MemoryCurrent",
+                              "-p", "MemoryPeak", "-p", "MemoryMax", "-p", "NRestarts"],
+                             capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return {}
+    return dict(ln.split("=", 1) for ln in out.splitlines() if "=" in ln)
+
+
+def _mb(v: str | None) -> int | None:
+    try:
+        n = int(str(v))
+    except (TypeError, ValueError):
+        return None                                   # "[not set]", "infinity", leer
+    return None if n >= 2 ** 62 else n // (1024 * 1024)
+
+
+async def runner_check() -> str:
+    """Liefert "keine_runner", "ok", "meldung", "schon_gemeldet", "entwarnung"."""
+    import asyncio
+    infos = {u: await asyncio.to_thread(_systemctl_show, u) for u in RUNNER_UNITS + (BOT_UNIT,)}
+    runner = {u: i for u, i in infos.items() if u in RUNNER_UNITS and i.get("LoadState") == "loaded"}
+    if not runner:
+        if not any(infos.values()):
+            log.warning("Runner-Wächter: systemctl show liefert nichts (Verdacht: im Bot-Dienst nicht erlaubt) – Wächter ruht")
+        return "keine_runner"
+    teile, probleme = [], []
+    for u, i in infos.items():
+        name = u.replace(".service", "").replace("gs-runner-", "")
+        cur, peak, lim = _mb(i.get("MemoryCurrent")), _mb(i.get("MemoryPeak")), _mb(i.get("MemoryMax"))
+        teile.append(f"{name} {i.get('ActiveState', '?')} jetzt {cur if cur is not None else '?'} MB · Spitze "
+                     f"{peak if peak is not None else '?'} MB · Grenze {lim if lim is not None else 'keine'} · Neustarts {i.get('NRestarts', '?')}")
+        if u in runner:
+            if i.get("ActiveState") != "active":
+                probleme.append(f"Runner {name} ist {i.get('ActiveState', '?')}")
+            elif peak is not None and lim and peak >= SPITZE_ANTEIL * lim:
+                probleme.append(f"Runner {name}: Speicher-Spitze {peak} MB von {lim} MB")
+    log.info("Runner: %s", " | ".join(teile))
+    st = state.data.setdefault("runner_waechter", {})
+    problem = "; ".join(probleme)
+    if problem:
+        if st.get("problem") == problem:
+            return "schon_gemeldet"
+        st["problem"] = problem
+        state.save()
+        await _melden(f"⚠️ Runner auf dem Bot-Server: {problem}. (Spitze zählt auch Datei-Zwischenspeicher – Verdacht, zu prüfen.) "
+                      f"Prüfen: sudo bash /opt/raidmaster/tools/runner_einrichten.sh --status")
+        return "meldung"
+    if st.get("problem"):
+        st["problem"] = ""
+        state.save()
+        await _melden("✅ Runner auf dem Bot-Server wieder ok.")
+        return "entwarnung"
+    return "ok"
+
+
 @tasks.loop(hours=6)
 async def sicherung_loop():
     try:
         await sicherung_check()
     except Exception:  # noqa: BLE001
         log.exception("Sicherungs-Wächter fehlgeschlagen")
+    try:
+        await runner_check()
+    except Exception:  # noqa: BLE001
+        log.exception("Runner-Wächter fehlgeschlagen")
 
 
 @tasks.loop(minutes=15)

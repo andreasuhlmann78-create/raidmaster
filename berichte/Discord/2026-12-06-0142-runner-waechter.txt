@@ -1,0 +1,15 @@
+Bericht Discord-Sitzung – Runner beobachten: Runner-Wächter im Bot (1.5.208) – umgesetzt, zur Prüfung
+Stand 06.12.2026 01:42 (Europe/Zurich). Bezug: BOT-RUNNER1 LIVE (Supervisor 01:35: "Speicher-Spitze je Runner gegen die Grenzen, Bot unbeeinträchtigt"),
+Entscheid 01:37 (bis Montag: D1/D2, B2 messen, Runner beobachten). F3 (Entscheid 01:34: Stände bleiben) zur Kenntnis.
+
+- Damit die Beobachtung nicht vom verbundenen PC abhängt: Bot fragt alle 6 Std. (mit dem Sicherungs-Wächter) "systemctl show" für
+  gs-runner-stunde, gs-runner-lang und raidmaster ab (ohne Rechte): Zustand, Speicher jetzt, Spitze (MemoryPeak, systemd 255 / Ubuntu 24.04),
+  Grenze, Neustarts. Jede Abfrage = 1 Protokollzeile mit allen Werten (Grundlage für den Bericht "Speicher-Spitze je Runner").
+- Meldung in #bot-befehle nur bei neuem Zustand: Runner nicht "active" oder Spitze ≥ 90 % der Grenze; Entwarnung bei Erholung. Hinweis in der
+  Meldung: Die Spitze zählt auch Datei-Zwischenspeicher, den der Kern vor einem Abbruch freigibt – Verdacht, zu messen, nicht sicher ein Problem.
+- Ohne Runner still. Liefert systemctl im Bot-Dienst nichts: 1 Warnzeile im Protokoll (Verdacht: Sandbox des Bot-Dienstes) – dann messen per ssh.
+- Test test_frische.test_T_RUNNER_WAECHTER (ohne Runner still, Werte im Protokoll, 90 %-Meldung 1×, neuer Zustand neu, Entwarnung). Regression
+  T-RUNNER-WAECHTER. Bot-Tests 578 OK.
+- Erste Werte stehen im Bot-Protokoll ab dem nächsten Start (Update auf 1.5.208) und dann alle 6 Std.; abholen per ssh:
+  sudo journalctl -u raidmaster --since today | grep "Runner:"   (beim nächsten Server-Zugang, zusammen mit B2).
+Zur Prüfung.

@@ -1,12 +1,13 @@
 # Stand Discord-Sitzung
 
-## Stand 06.12.2026 01:30 · Bot 1.5.207 (D1/D2 weniger Rauschen) · Server 2 vCPU / 3,9 GB / 58 GB
+## Stand 06.12.2026 01:43 · Bot 1.5.208 (Runner-Wächter) · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
 - BOT-RUNNER1 EINGERICHTET (Homezugriff 01:19): 2 Runner, sudo-Regel, Frische-Alarm, Sicherung (03:41 UTC) laufen. Auswertung + Bot 1.5.206:
   Bericht 2026-12-06-0121-bot-runner1-auswertung.txt (zur Prüfung).
 - Einrichtung angenommen (01:35); bot-neustart.yml läuft (Supervisor-Probe grün). D1/D2 -> Bot 1.5.207, Bericht 2026-12-06-0129.
-- Wartet: Nutzer setzt RUNNER_STUNDE/RUNNER_LANG im Job-Repo -> erste Läufe auswerten. Nach 03:41 UTC Sicherung + "Last used" ansehen.
+- LIVE seit 01:30 (Variablen gesetzt). Runner-Wächter im Bot 1.5.208 (Bericht 0142). Beim nächsten ssh: journalctl | grep "Runner:", B2 messen.
+- PREIS-DB1 (Plan mit RaidMaster) erst ab Montag 08.12. (Entscheid 01:37). F3 erledigt (Stände bleiben, 01:34).
 - Offen beim Nutzer: F3 (2 unbrauchbare Stände sofort löschen?), Lese-Schlüssel laufen 05.01.2027 ab (Bot warnt 7 Tage vorher), B2 messen.
 
 ## Nächste Schritte (Reihenfolge)

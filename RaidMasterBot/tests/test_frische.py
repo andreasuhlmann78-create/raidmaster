@@ -167,6 +167,38 @@ class Frische(unittest.TestCase):
         self.assertIn("Platte fast voll", self.msgs[-1])
         self.assertEqual(len(self.msgs), 4)
 
+    def test_T_RUNNER_WAECHTER(self):
+        m = self.m
+        orig = m._systemctl_show
+        MB = 1024 * 1024
+        units = {}
+        m._systemctl_show = lambda u: dict(units.get(u, {"LoadState": "not-found"}))
+        try:
+            self.assertEqual(run(m.runner_check()), "keine_runner")
+            ok = {"LoadState": "loaded", "ActiveState": "active", "MemoryCurrent": str(100 * MB), "MemoryPeak": str(200 * MB),
+                  "MemoryMax": str(400 * MB), "NRestarts": "0"}
+            units = {"gs-runner-stunde.service": ok, "gs-runner-lang.service": dict(ok, MemoryMax=str(1200 * MB)),
+                     "raidmaster.service": dict(ok, MemoryMax="infinity", MemoryPeak="[not set]")}
+            with self.assertLogs(m.log, level="INFO") as cm:
+                self.assertEqual(run(m.runner_check()), "ok")
+            self.assertIn("stunde active jetzt 100 MB · Spitze 200 MB · Grenze 400", cm.output[0])
+            self.assertIn("raidmaster active jetzt 100 MB · Spitze ? MB · Grenze keine", cm.output[0])
+            units["gs-runner-stunde.service"] = dict(ok, MemoryPeak=str(360 * MB))             # 90 % von 400
+            self.assertEqual(run(m.runner_check()), "meldung")
+            self.assertEqual(run(m.runner_check()), "schon_gemeldet")
+            self.assertIn("Runner stunde: Speicher-Spitze 360 MB von 400 MB", self.msgs[-1])
+            units["gs-runner-lang.service"] = dict(ok, ActiveState="failed", MemoryMax=str(1200 * MB))
+            self.assertEqual(run(m.runner_check()), "meldung")                                  # neuer Zustand -> neue Meldung
+            self.assertIn("Runner lang ist failed", self.msgs[-1])
+            units["gs-runner-stunde.service"] = ok
+            units["gs-runner-lang.service"] = dict(ok, MemoryMax=str(1200 * MB))
+            self.assertEqual(run(m.runner_check()), "entwarnung")
+            self.assertEqual(run(m.runner_check()), "ok")
+            self.assertEqual(len(self.msgs), 3)
+        finally:
+            m._systemctl_show = orig
+            m.state.data.pop("runner_waechter", None)
+
     def test_status_datei(self):
         d = os.path.join(self.dir, "status")
         self.assertFalse(self.m.write_status("1.5.205", NOW, d))            # Ordner fehlt -> nichts
