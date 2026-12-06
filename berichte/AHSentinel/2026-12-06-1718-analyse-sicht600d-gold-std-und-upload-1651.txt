@@ -1,0 +1,36 @@
+AHSentinel – ANALYSE SICHT-600d (Gold/Std 0 in der Wildnis) + Auswertung Upload 16:51 (0.65.600) – Projekt-Sitzung
+Zeit 17:18 (Europe/Zurich, 06.12.). Noch kein Code für 600d. 0.65.602 (SICHT-600a + Vollscan-Meldung) im FULL.
+
+A) UPLOAD 16:51 – BELEGE (Diag-Datei testberichte/diagnose/AHSentinel/0.65.600-1448e83fe220.txt)
+  - SICHT-600a Vollscan "ohne Antwort" 16:48–16:51: "VOLLSCAN M1c Abstand 340 s · AH zu · 0 Auktionen · Antwort nach 181.3 s" -> der Versuch endete, weil das
+    AUKTIONSHAUS GESCHLOSSEN wurde (AUCTION_HOUSE_CLOSED -> VS:GiveUp "AH zu"), nicht wegen Drosselung/Server. Zugleich "SNIPER-SPERRE Ende: Vollscan fertig nach
+    133 s" – irreführend (fertig = abgebrochen); in 0.65.603 Text "Vollscan beendet (ohne Ergebnis)" bei Fehlschlag.
+  - SICHT-600a Schnäppchen: "SNIPER-RUHE Ruhemodus an" 16:45:34 … "aus nach 140 s" 16:47:54; VENDOR-ZAHL 16:47:56 "Händler-Rechnung cache:profit:vendor:20:0" erst
+    NACH dem Ende des Ruhemodus -> belegt die Ursache (Rechnung wartete im Ruhemodus). Fix in 0.65.602 (prio).
+  - SICHT-593e ROH-1C: Vollscan 16:43 (376 777 Auktionen, 7 259 Items) schrieb KEINE ROH-1C-Zeile. ReadPortion merkt jede Rohzeile mit Sofortkauf < 2c je Stück
+    (VS.LOW_RAW_MAX 20) – also enthält der Rohscan KEIN Angebot unter 2c/Stück. Die "1c" in Markt › Unter Ø30 kommen damit NICHT aus den Rohdaten des Vollscans,
+    sondern aus einer Rechnung danach (Verdacht, zu messen: Stückpreis-Rechnung A:RowUnit bzw. Verdichtung/Teilscan-Preise). Nächster Schritt: Diag an der Stelle,
+    wo Unter Ø30 den Preis holt (Quelle je Zeile) – Auftrag?
+  - FCGROUPS 16:43:47 wie vom Supervisor zitiert (7 259 / neu 825 / ungeladen 3 392 / 1,0 ms) – Messung läuft.
+B) SICHT-600d – WOHER JEDES FELD KOMMT (Books.lua, belegt im Code)
+  - farm[Tag][Zone].s = AKTIVE Zeit im Gebiet: Summe der Abstände zwischen zwei Ereignissen (Kampf Beginn/Ende, Beute, Mob-Gold) im selben Gebiet, wenn der Abstand
+    <= FARM_IDLE_S (300 s) ist oder ein Kampf dazwischen lag. Also nicht Zeit in der Zone, sondern Zeit mit Tätigkeit (Lücken > 5 Min. zählen nicht).
+  - farm[Tag][Zone].g = NUR Münzen: Goldzuwachs (PLAYER_MONEY), der <= 3 s nach LOOT_OPENED/LOOT_CLOSED/CHAT_MSG_MONEY kommt (BK:FlowContext "beute").
+  - Ware (für Gold/Std) = inflow[Tag][Zone].loot/.gather (aus CHAT_MSG_LOOT) × BK:OpeningValue(id) = Le:UnitStockValue: erzielbarer Preis nach Gebühr, mindestens
+    Händlerpreis; ohne Marktwert UND ohne Händlerpreis = 0.
+  - Gold/Std je Gebiet = (g + Ware) × 3600 / s, erst ab s >= 600.
+  ERKLÄRUNG DER ZAHLEN (Verdacht, zu messen – im Upload fehlen mir inflow[Tag][m1416|m1417]; bitte die zwei Einträge nennen):
+  - m1417 (Arathihochland, 2 242 s, g = 0) / m1416 (4 038 s, g = 0): Raptoren und andere Tiere lassen in Classic KEINE Münzen fallen -> g = 0 ist dort richtig.
+    Raptoreier sind Questgegenstände: kein Marktwert, Händlerpreis 0 -> OpeningValue 0 -> Ware 0. Ergebnis (0 + 0) × 3600 / s = 0 Gold/Std – die Rechnung "stimmt",
+    die Anzeige sagt aber nicht WARUM (Spieler denkt "kaputt").
+  - m1441 g = 394 (dort humanoide Gegner mit Münzen) – das Zählen der Münzen funktioniert.
+  - farmSess.list[1] mit 23 Beute-Items in m1441: die Sitzung startet beim ersten Ereignis (how auto) und hält die Zone ihres Starts; Beute in späteren Gebieten
+    läuft in dieselbe Sitzung, solange sie nicht endet (Verdacht, zu messen: FS:Activity beim Gebietswechsel).
+C) PLAN 0.65.603 (zur Freigabe)
+  1. Ehrliche Anzeige statt nackter 0: je Gebiet/Sitzung "Münzen x · Beute y (n Stück, davon m ohne Preis: Questgegenstände)"; Gold/Std 0 mit Grund
+     "nur Beute ohne Preis (z. B. Questgegenstände) / Tiere lassen keine Münzen fallen".
+  2. Beute ohne Preis zählt nicht in Gold/Std (richtig), wird aber als Anzahl gezeigt; graue Händlerware zählt mit Händlerpreis (heute schon).
+  3. Gebietswechsel: Sitzung bekommt ihre Zeit/Beute je Gebiet (die Anzeige nennt das aktuelle Gebiet, nicht das Startgebiet).
+  4. Test mit dem Fall des Nutzers: Arathihochland, 10 Min. Raptoren (keine Münzen), 6 Raptoreier (Questgegenstand) + 3 graue Beute (Händler 1s) + Humanoide
+     mit 50c -> Gold/Std = (50c + 3s) × 3600 / aktive s, Anzeige nennt "6 ohne Preis"; Gegenprobe.
+  FRAGE: Soll Gold/Std die Quest-Beute mit einem Wert zeigen (z. B. Questbelohnung)? Vorschlag: nein, nur zählen.
