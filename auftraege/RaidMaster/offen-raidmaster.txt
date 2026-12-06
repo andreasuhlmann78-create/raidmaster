@@ -120,6 +120,11 @@ HISTORIE MIT NEUEM TEMPO (Supervisor 06.12. 00:58): Lauf 11 (Pin c053e0fc): 600 
   Median 0,16 s, 429/503/403: 0. Gesamt 2'100 geladen, offen 5'081 -> ~9 Läufe (~3,5 Std.). Vorher Lauf 10: 160 Items. Lauf 12 sofort angestossen.
   Lauf 12: 552 Abrufe, Ende Zeitgrenze, 1339 s, Antwort-Median 0,32 s, 429/503/403: 0; gesamt 2'652, offen 4'529. Lauf 13 angestossen (06.12. 01:00).
 
+ABNAHME VORSCHLAG TAKT (Bericht 0051, Supervisor 06.12. 01:35): richtig erkannt – meine Annahme 0,86 s Antwort war falsch (gemessen 0,16–0,32 s). ANGENOMMEN:
+  ohne Schlüssel MIN_TAKT 2,2 s ab Beginn des vorigen Abrufs (≤ 27,3/Min.), gilt immer ohne Schlüssel (nicht erst ab 10.12.); mit Schlüssel 1,5 s Pause +
+  REST_JE_LAUF 800. Prüfzweig, Tests mit Gegenprobe (Antwort 0 s -> nie > 27,3/Min.). Lauf 13: 500 Items, gesamt 3'152, offen 4'029; Lauf 14 läuft.
+  HINWEIS: historie.yml und training.yml laufen bald auf dem Bot-Server (runs-on aus vars.RUNNER_LANG) – Python 3.12.3 dort geprüft.
+
 >>> BEFUND AHL-HIST1-502b (HOCH, Supervisor 05.12. 23:50, belegt): Historie Lauf 9 (22:17 UTC, noch alter Pin a3ec573) brach nach 13:23 Min. ab:
   "GitHubError 502 (Datei lesen: Server Error)" in historie.lauf Z. 225 (Block lesen) -> daten.blob_text. Auch im NEUEN Stand b59e3ab8 liest blob_text
   (daten.py Z. 503–504) mit _req OHNE 5xx-Wiederholung – die Korrektur 2.3.43 deckt nur "Datei anlegen" und "Baum nur Änderungen" ab.

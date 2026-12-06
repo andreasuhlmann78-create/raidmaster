@@ -37,6 +37,18 @@ ABNAHME BOT-RUNNER1 SKRIPTE (Supervisor 06.12. 00:50): runner_einrichten.sh, Bot
   -> ÜBERGABE AN HOMEZUGRIFF jetzt schreiben (Reihenfolge Bericht 0022: Updates B3 -> Bot prüfen -> runner_einrichten (NUTZER 2 Schlüssel) -> Testlauf gs-stunde/
   gs-lang -> Frische-Schlüssel (NUTZER) -> Sicherung (NUTZER Passwort 2× + Lese-Schlüssel)). bot-neustart.yml und die runs-on-Variablen lege ich nach dem Testlauf ein.
 
+ABNAHME BOT-RUNNER1 EINRICHTUNG (Supervisor 06.12. 01:35): Bericht Homezugriff 0119 + Auswertung 0121 gelesen – angenommen. Eigene Belege im Job-Repo:
+  - Workflow "Bot neu starten" eingelegt und 00:24 UTC probiert: Runner botserver-stunde, "Vorher: active · bereit 23:56:03Z" -> Neustart 00:24:15 ->
+    "Bot bereit: version=1.5.205 bereit=00:24:19Z", Dienst active – grün in 20 s.
+  - Probelauf runner-test.yml auf botserver-lang: Python 3.12.3, Module daten/fremd/zentral/historie/training/gehirn laden, 32 GB frei, 3'204 MB verfügbar – grün.
+  - ahledger.yml / historie.yml / training.yml lesen runs-on jetzt aus vars.RUNNER_STUNDE / vars.RUNNER_LANG (ohne Variable wie bisher GitHub). Die Variablen
+    kann ich über den Zugang hier NICHT setzen (403) -> setzt der Nutzer. Bot 1.5.206 (Ablauf-Warnung, Sicherungs-Wächter) angenommen (Bericht + Tests 575).
+  F3 (je 1 unbrauchbarer Sicherungsstand): Entscheid Nutzer gefragt. F5 später.
+  NEUE BEFUNDE aus dem Bild des Nutzers (#bot-befehle 00:02–01:24):
+  (D1) Die Warnung "Rollen über dem Bot: Raidleitung …" kommt bei JEDEM Start/Update (00:02, 00:34, 00:42, 00:56, 01:24) – nur melden, wenn sich der Zustand
+       ändert (gemerkt im state), sonst Rauschen. (D2) "Update (GitHub · <commit>) … Addon … Bot unverändert" erscheint für JEDEN Repo-Commit, auch wenn Bot und
+       Addon gleich bleiben (z. B. Aufträge, Berichte) -> nur melden, wenn Bot oder Addon sich ändert (oder höchstens 1 Sammelzeile je Stunde). Tests + Gegenprobe.
+
 >>> ENTSCHEID NUTZER 06.12. 00:16 – LOS: Ablauf BOT-RUNNER1 über die Sitzung "Homezugriff" <<<
   "Die Discord-Sitzung soll die Anweisungen an Homezugriff geben – der macht alles für mich, ohne Passwörter bzw. Schlüssel, das mache ich dann."
   Ablauf: (1) Discord baut runner_einrichten.sh, bot-neustart.yml, Sicherungsskript, Update-Schritte -> zur Prüfung (Supervisor). (2) Nach ANGENOMMEN schreibt
