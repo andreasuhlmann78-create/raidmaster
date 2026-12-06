@@ -1,0 +1,20 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 05:51
+Thema: MARKT-ALLIANZ1 (d) Preisgeschichte der Allianz gebaut – zur Prüfung. Zweig pruefung/allianz-hist = 42e7c58a (auf main dca71cc1):
+  cd5662a9 = markt-allianz1 (754a09b5 neu aufgesetzt, ohne Konflikt; markt-allianz1 ist noch zur Abnahme – (d) braucht seinen Zweig "maerkte") + 42e7c58a = (d).
+UMGESETZT (historie.py):
+- Historie(markt=…): unser Markt -> Zweig "historie" wie bisher (unverändert; nur ihn liest das Training). Jeder andere Markt -> Zweig "historie-<kennung>",
+  eigener index.json; liest der Lauf einen Index mit anderem "markt" -> Abbruch vor jedem Abruf (nie mischen).
+- Reihenfolge der Allianz-Items: Tagesumsatz der Tabelle im Zweig "maerkte" (<kennung>.txt), geprüft mit maerkte.pruefen (Kopf-Kennung = Markt);
+  falsche/fehlende Tabelle -> "keine_tabelle", 0 Abrufe.
+- run(): waehle_markt – zuerst unser Markt, dann maerkte.FEST (pvp, normal, rp, rppvp) nacheinander: der erste, dessen Index für die range nicht "fertig"
+  meldet. Also EINZELN je Markt, gleiche Regeln (HIST-TAKT ohne Schlüssel, Top 300, 600 je Lauf, nur anhängen h/neu/). Nur 1 Markt je Lauf.
+- Stand Horde (lokal gelesen): index fertig 7d gesetzt -> mit diesem Stand holt der nächste historie.yml-Lauf forever.pvp.alliance.eu.
+VORAUSSETZUNG: Zweig "maerkte" gibt es noch nicht (ls-remote: 0) – er entsteht erst, wenn markt-allianz1 im Stunden-Job (ahledger.yml) läuft. Ohne ihn
+  meldet der Lauf "keine_tabelle" (0 Abrufe, kein Schaden). Reihenfolge der Pins also: markt-allianz1 in ahledger.yml (Staffel) -> 1 Stunde später
+  historie.yml auf diesen Stand.
+KOSTEN (je Markt wie Horde): ~7'000 Items / ~600 je Lauf ≈ 12–13 Läufe; 4 Märkte ≈ 50 Läufe à ~22 Min. ≈ 1'100 Actions-Minuten – auf gs-lang (Bot-Server)
+  keine GitHub-Minuten (Verdacht, zu messen: läuft historie.yml schon dort? laut 02:15 ja). Abrufe ~28'000 je range, ≤ 27,3/Min. Vor dem 10.12. machbar
+  (≈ 50 Std. bei stündlicher Kette).
+TESTS 535 grün (main 514 + markt-allianz1 15 + 6 neu). test_daten: Nachbau erlaubt "." in Zweignamen (echte API kann das).
+GEGENPROBEN: alles in "historie" -> 3 rot; Index-Markt ungeprüft -> 1 rot; URL immer Horde -> 2 rot; Allianz vor Horde -> 1 rot; Tabelle ohne Kennungsprüfung
+  -> 1 rot.
