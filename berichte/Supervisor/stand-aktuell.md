@@ -1,7 +1,7 @@
 # Stand 06.12.2026 01:42 · Supervisor (Prüf-Sitzung)
 
 ## Gerade in Arbeit
-- Preisgeschichte Horde (historie.yml, Pin c053e0fc): Kette per send_later alle ~23 Min.; 3'152 geladen, ~4'000 offen (Stand 01:30). Ab Lauf 15 auf dem Bot-Server.
+- Preisgeschichte Horde 7d FERTIG 06.12. 04:57 Zürich: 7'218 Items (22 Läufe). Kette beendet. Nächstes: Allianz erst nach HIST-SICHERN A (2 Auflagen).
 - Stände-Wache jede Stunde Minute 25 (send_later).
 
 ## Nächste Schritte (Reihenfolge)

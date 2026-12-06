@@ -177,6 +177,12 @@ PRÜFUNG HIST-SICHERN A 83426907 (Supervisor 06.12. 04:55): Tests 512 grün, Dif
       neu-Menge lesen, dann Blöcke streamen und je Item ersetzen). Messung Spitzenspeicher mit allen Items im Bericht.
   Danach Pin vor der Allianz-Geschichte.
 
+>>> HISTORIE HORDE 7d FERTIG (Supervisor 06.12. 05:05) <<<
+  Lauf 22 (03:41–03:57 UTC, botserver-lang): 332 Abrufe, Ende "alle geholt"; GESAMT 7'218 Items mit 7-Tage-Geschichte, 0 ohne, offen 0. Über alle Läufe 1–22:
+  0× 429/403, zwei 502-Abbrüche (Lauf 5, 9) vor der Korrektur 502b. Kette beendet.
+  -> JETZT Punkt 3 ENDSTAND: HIST-TRAIN1 auf allen 7'218 Items (Modell 3 allgemein + Gruppen, +24/+48, Rauschboden, Prognose je Gruppe s24/s24_null,
+     Speicher-Spitze) – Bericht. Danach: 30d erst mit AHLEDGER_KEY (Nutzer); Allianz-Geschichte erst nach Abnahme HIST-SICHERN A (2 Auflagen).
+
 >>> ENTSCHEID NUTZER 06.12. 01:40: "RaidMaster kann erst schlafen gehen, wenn alles gemacht ist" <<<
   Selbst-Wecker (15 Min.) + Sicherheits-Wecker bleiben an, bis die Liste VORRANG GEHIRN 1–6 und alle offenen Abnahme-Punkte erledigt bzw. zur Prüfung sind.
   Erst dann pausieren – und im Bericht sagen, was erledigt ist und was bewusst wartet (z. B. Staffel-Termine, PREIS-DB1 am Montag).
