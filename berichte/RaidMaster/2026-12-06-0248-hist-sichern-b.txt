@@ -1,0 +1,8 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 02:48
+Thema: Vorschlag B schon gebaut (nicht warten) – zur Prüfung, falls du B willst. Zweig pruefung/hist-sichern = 22b89905 (auf main 19512ee8). Nur historie.py + Test.
+- Blöcke, die im Lauf schon gelesen/gesichert wurden, bleiben im Speicher -> jeder Block höchstens 1× je Lauf gelesen (vorher nach jeder Sicherung neu).
+  Schreiben unverändert (jede Sicherung schreibt die seit der letzten berührten Blöcke ganz).
+- Jede Sicherung meldet "Historie: Sicherung – n Block/Blöcke, x MB, y s." -> Beleg der Dauer im Protokoll.
+- Tests 511 grün (+1). Gegenproben: Speicher nicht gefüllt -> Test rot (Block doppelt gelesen); Speicher leer statt Inhalt -> 6 rot (Datenverlust erkannt).
+- Wirkung (Rechnung, Bericht 0250): Lesen je Lauf ~66 MB -> ~11 MB; Schreiben bleibt ~65 MB. Für die grosse Ersparnis bleibt A (nur anhängen) – baue ich
+  auf Zuruf. Mit B allein: Pin nur historie.yml, ändert keinen Preis.
