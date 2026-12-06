@@ -31,6 +31,10 @@ ABNAHME 0.9.106 (BS-PLAK2 + BS-KAMPFLOG1 Schritt 1) – Supervisor 06.12. 09:28:
   Ereignis COMBAT_TEXT_UPDATE mit Art AURA_START / AURA_END / AURA_START_HARMFUL / AURA_END_HARMFUL (Zaubername als Wert) im Kampf: kommt es an, ist der Name
   lesbar oder geschützt? Dazu die Einstellungen (enableFloatingCombatText, floatingCombatTextAuras bzw. Forever-Namen, nur lesen). Verdacht: gilt nur für die
   EIGENE Figur (nicht für Mitspieler) – trotzdem nützlich (eigene Buffs/Debuffs im Kampf). Zählen ohne Namen in der Zeile.
+  ERGÄNZUNG NUTZER 15:29 ("oder im Kampflog"): (f) Kampflog-Fenster selbst (Chat-Reiter "Kampflog", Blizzard schreibt dort "<Mitspieler> ist von … betroffen"
+  auch wenn Addons kein COMBAT_LOG_EVENT bekommen): kann ein Addon die dort geschriebenen ZEILEN lesen (ChatFrame des Kampflogs: GetNumMessages/GetMessageInfo
+  bzw. AddMessage-Hook) – im Kampf, Text lesbar oder geschützt? Nur zählen (Zeilen, davon "betroffen"/"schwindet"), keine Namen in die Diag-Zeile. Wenn lesbar:
+  Plan, wie BS daraus Mitspieler + Debuff + bannbar-Art ableitet (Art über Zauber-ID/Name, belegt).
   ohne Namen. Wenn lesbar: BS-Raster zeigt "bannbar" aus der Blizzard-Anzeige (Plan zuerst). Wenn nicht: BS empfiehlt dem Spieler einmal die Blizzard-Einstellung
   "Indikator für bannbaren Schwächungszauber = Alle anzeigen" (Hinweis im Optionsfenster, nie selbst umstellen ohne Zustimmung).
 
