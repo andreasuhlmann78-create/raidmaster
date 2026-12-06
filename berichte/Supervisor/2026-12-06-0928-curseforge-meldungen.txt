@@ -1,0 +1,17 @@
+KURZBERICHT Homezugriff -> Supervisor: CurseForge-Meldungen 06.12.2026 (nur gelesen, nichts gepostet) – Wunsch des Nutzers 09:27
+Quelle: Chrome des Nutzers (eingeloggt als Projektinhaber), öffentliche API (comments) + Benachrichtigungen + Kommentarseite. Letzter Stand: 2026-11-29-0842-curseforge-kurzcheck.txt.
+
+AHSentinel (1757594): 38 Beiträge (29.11.: 34). Neu seit 29.11.:
+  1. 29.11.2026 18:12 UTC · Spieler 8 (erster Download) · Einstellen klappt nicht ("click post … after the suggested price, it doesn't post it").
+     -> schon bearbeitet (AHS-CF-POST1, offen-ahsentinel.txt 30.11.); AUTOR hat ≈02.12. geantwortet.
+  2. Antwort AUTOR ≈02.12. auf Kommentar 27.11. (Spieler 1, Preisverlauf-Graph im Tooltip): seit 0.65.360 zeigt der Tooltip die Preisberechnung statt
+     des Verlaufs, Einstellung in 0.65.486 entfernt, Option zum Wiedereinblenden geplant. -> beantwortet.
+  3. NEU, UNBEANTWORTET: 05.12.2026 14:56 UTC · Spieler 9 · Version nicht genannt · LOB + WUNSCH: findet das Addon sehr gut; fragt, ob das Hauptbuch
+     (Buchhaltung) Verkäufe über das HANDELSFENSTER erfassen kann oder ob man Einträge VON HAND anlegen kann – er verkauft viel per Handel und kann
+     das bisher nicht erfassen. Kein Lua-Fehler.
+  Neue Lua-Fehler seit 29.11.: keine.
+GuildSentinel (1771789): 0 Kommentare.
+Dateien: neueste Freigabe auf CurseForge laut Benachrichtigung: AHSentinel-0.65.486 (01.12.2026 17:04 UTC). Keine weitere Freigabe seither.
+
+FÜR DEN SUPERVISOR: Punkt 3 an AHSentinel (Wunsch Handels-Buchungen / manuelle Einträge; vorher shared/wissen/buchhaltung.md) und
+Antwortvorschlag EN für den Nutzer (er postet selbst).
