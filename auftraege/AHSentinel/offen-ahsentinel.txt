@@ -72,6 +72,23 @@ ABNAHME 0.65.585 + 0.65.586 (Supervisor 06.12. 03:40):
 
 ABNAHME 0.65.587 (VERKAUFSDAUER1) – Supervisor 06.12. 04:45: angenommen. md5 2d81927e = Bericht; SN gleich; addon_check OK. Tests s545 (20)/s546 (5) PASS,
   Layout s10_* (11 Szenarien) und s97 PASS; Gegenprobe 586: s545/s546 FAIL. Abweichung (gleiche Zeile statt eigene, wegen Knopf ausserhalb) begründet – angenommen.
+>>> SICHTPRÜFUNG 0.65.593 IM SPIEL (Bilder des Nutzers 06.12. 08:47–08:49, Forever, Buchhaltung + Übersicht) – Supervisor 06.12. 09:02 <<<
+  ZAHLEN SELBST NACHGERECHNET – alle stimmen: Rendite-Tabelle (Summen eingesetzt 154g16s44c / erlöst 192g18s41c / Gewinn 38g1s97c aus den 5 Zeilen, Gold/Std
+  45s19c = 38,0197 g ÷ 84,13 Std.; Kopfzeile Verkauft − Eingesetzt − Gebühren + Entzauber-Ausbeute = 38g1s97c); Statistik Quoten (z. B. 3936/4320 = 91 %,
+  9080/11154 = 81 %); Vermögen (51g14s98c + 10g74s75c + 3g13s62c = 65g3s35c; Waren 23g9s86c + Gold = 88g13s21c; Zeilen Menge × Marktwert); Entzaubern
+  (1'936 Teile, 149g13s79c, 212g99s55c, Gewinn 63g85s76c, Rendite 43 %, je Tag richtig). Gut.
+  BEFUND SICHT-593a LAYOUT (Kopfzeilen rechts zu lang): Gildenbank/Vermögen "… | Gold: 65g3s35c | Gesamt: 88g13s21c" läuft über "70 Einträge" und die
+    Seitenwahl; Entzaubern "Gesamt: 1936 Teile · … · noch offen 0 (0…" bricht in die Zeile "5 Einträge" und ist abgeschnitten; Statistik "Verkaufsquote … |
+    Abweichung: … #7 64 % zu tief (226) …" läuft rechts aus dem Bereich. SOLL: gestufte Kürzung nach gemessener Breite wie bei "Dein Gold" (12 Sprachen,
+    mit echten Grössen: 88g, 149g, 4-stellige Zahlen), nie über Seitenwahl/Einträge. Test + Gegenprobe.
+  BEFUND SICHT-593b LESBARKEIT (Verdacht, zu messen): in ALLEN Bildern schimmern fremde Texte durch das AHSentinel-Fenster (rechts neben "Credits" blass
+    "Filter >" / "Suchen", im Kopf blass "Verkaufen" / "Name", unter der Gewinn-Box eine blasse Zeile) – vermutlich das Blizzard-AH-Fenster darunter, weil der
+    Hintergrund nicht ganz deckt. hinweis-ui-lesbarkeit: Hintergrund des Hauptfensters voll deckend (oder Blizzard-Inhalt beim Öffnen ausblenden), im Bild prüfen.
+  FRAGE SICHT-593c WORTLAUT Statistik "Abweichung: Werte im Schnitt 69 % zu tief (264 Verkäufe) · #0 97 % zu tief (20) · #12 100 % zu tief (8)": Was wird mit was
+    verglichen? "100 % zu tief" hiesse Schätzung 0 – Rechnung prüfen (Beleg im Bericht) und Satz so schreiben, dass der Spieler ihn versteht (z. B. "eigener
+    Startpreis lag im Schnitt 69 % unter dem erzielten Preis"), Tooltip mit einem Satz. Verdacht: Vorzeichen oder Bezug vertauscht.
+  NOCH NICHT IM BILD: Details "Dein Gold: … = Handel …" (0.65.590), Farm-Sitzung/Live-Anzeige, Gebiet (m<ID>) – Nutzer prüft bei Gelegenheit.
+
 >>> BEFUND AHS-FCGROUPS-ALLE1 (Supervisor 06.12. 08:48, gemessen am Upload des Nutzers 08:46, Forever, AHS 0.65.593) <<<
   fcGroups ist da und gültig: v=1, t 06.12. 08:46, n 854 = Summe der Gruppen (consum 318, misc 350, gear2 39, leather 47, gear3 4, de 7, cloth 16, herb 40,
   metal 33 – selbst nachgezählt). ABER: nur 854 Items, der Scan hat ~7'200 Items (AHledger-Tabelle 7'218). Ursache im Code (Forecast.lua SaveGroups): gespeichert
