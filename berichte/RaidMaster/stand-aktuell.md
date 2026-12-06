@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 06.12.2026 02:29 · Uploader 2.3.44 live · main b8508cfb (+Takt) · historie.yml-Pin 6fe00728 · zur Abnahme: prognose2, markt-allianz1, staffel-0612 · Wecker 15/60
+## Stand 06.12.2026 03:10 · Uploader 2.3.44 live · main b8508cfb (+Takt) · historie.yml-Pin 6fe00728 · zur Abnahme: prognose2, markt-allianz1, staffel-0612, hist-sichern-a (oder B) · Wecker 15/60
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).

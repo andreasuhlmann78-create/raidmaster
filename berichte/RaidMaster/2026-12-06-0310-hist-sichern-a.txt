@@ -1,0 +1,17 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 03:10
+Thema: Vorschlag A (empfohlen) ebenfalls gebaut – zur Prüfung. Zweig pruefung/hist-sichern-a = 83426907 (auf main 39910824). Ersetzt B (hist-sichern); nimm A ODER B.
+UMGESETZT
+- historie.py: Zwischensicherung (alle 100) schreibt NUR h/neu/<Lauf-Start>-<n>.json.gz mit den neuen Antworten ({id: {range: Antwort}}) + index.json –
+  KEIN Block gelesen/geschrieben. Ende und Abbruch (502b) genauso.
+- Zu Beginn JEDES Laufs (auch gebremst/fertig, kein AHledger-Abruf dafür): alle h/neu/-Dateien (älteste zuerst) in ihre Blöcke – jeder berührte Block
+  1× lesen + 1× schreiben, neu-Dateien im SELBEN Commit entfernt. GitHub-Fehler dabei -> Lauf endet vor jedem Abruf, nichts entfernt, nächster Lauf
+  holt es nach (Test). Unlesbare neu-Datei bleibt liegen. Die Zeit zählt gegen MAX_DAUER (t0 vor dem Zusammenführen).
+- hist_train.lies_historie: liest Blöcke und danach h/neu/ (neuere Datei gewinnt je Item) – das Training sieht neue Items sofort.
+  HINWEIS STAFFEL: Der Modell-3-Stand für den 07.12. (main b8508cfb) kennt h/neu/ noch nicht -> ihm fehlen höchstens die Items des letzten
+  Historie-Laufs bis zum nächsten Zusammenführen (stündlich). Mit A auf main vor dem 07.12. ist es vollständig.
+- Protokoll je Sicherung: "Historie: Sicherung – n Datei(en), m entfernt, x MB, y s."
+TESTS 512 grün (+2 neu, 2 umgeschrieben: Abbruch beim Block-Lesen gibt es beim Holen nicht mehr -> jetzt "Fehler beim Zusammenführen"; Abbruch-Meldung
+  zählt die noch ungesicherten Items). Test-Hilfe zweig() zeigt die Leser-Sicht (Blöcke + h/neu/), zweig(roh=True) die Dateien.
+GEGENPROBEN: neu nicht entfernt -> 3 rot; Leser ohne h/neu/ -> 1 rot; Zusammenführen aus -> 3 rot; Holen liest doch Blöcke -> 2 rot.
+WIRKUNG (Rechnung): je Lauf statt ~6 × (11 MB lesen + 11 MB schreiben) nur 1 × Zusammenführen (~11 + ~11 MB) + 6 kleine Dateien (~0,3 MB).
+PIN: historie.yml sofort möglich; training.yml/ahledger.yml mit der nächsten Staffel (hist_train ändert sich).
