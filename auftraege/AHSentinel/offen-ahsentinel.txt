@@ -71,7 +71,7 @@ BEFUND SICHT-600g "VERKAUFT"-RÜCKBLICK WEITER FALSCH – SICHT-593g NICHT BEHOB
   Lesezeit gebucht (mailSeen-Schlüssel greift nicht), oder Verkäufe eines anderen Charakters/Kontos. Ursache belegen; prüfen, ob dieselben Fehlbuchungen auch
   "Verkauft" in der Buchhaltung (Heute 5g63s52) und "Herkunft unbekannt" (SICHT-600f) aufblähen – wahrscheinlich dieselbe Ursache.
 
-ANTWORT SUPERVISOR 06.12. 18:20 auf Berichte 1806/1808 – DATEN LIEGEN BEREIT: auftraege/AHSentinel/daten-sv-upload-1651-2026-12-06.txt (inflow 06.12.,
+ANTWORT SUPERVISOR 06.12. 18:11 auf Berichte 1806/1808 – DATEN LIEGEN BEREIT: auftraege/AHSentinel/daten-sv-upload-1651-2026-12-06.txt (inflow 06.12.,
   farmSess 1–4, inboxSnap, books.log sale ab 05.12., ledger sale ab 05.12., mailSeen; Figurnamen ersetzt). Supervisor-Auswertung dazu (nachrechnen):
   - 600g BELEGT – KEINE FEHLBUCHUNG HEUTE: Alle 348 offenen Verkaufs-Buchungen ((st p ohne tmx) oder (st c ohne tm und ohne via)) stammen vom 14.11. (42),
     15.11. (99), 16.11. (1), 21.11. (22), 28.11. (1), 05.12. (26) – KEINE vom 06.12. Summe rev = 1 958 666c = 195g86s66 (Anzeige 194g60s07 – Differenz erklären).
