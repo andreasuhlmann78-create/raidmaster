@@ -1,0 +1,26 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 07:54
+Thema: HIST-VOLLGAS1 (1) Tempo + (2) Kette gebaut – zur Prüfung. Zweig pruefung/vollgas1 = b583beae (auf main a5abbe53). (3) siehe Bericht von vorhin (5b03ee66).
+(1) TEMPO (historie.py, nur über run(); Historie() ohne voll=True rechnet wie bisher -> alte Tests unverändert gültig):
+  - rate_je_minute: mit Schlüssel 285/Min.; ohne Schlüssel 285/Min. bis 09.12. 23:59:59 UTC, ab NEU_AB = 10.12.2026 00:00 UTC 28,5/Min.
+  - PARALLEL = 2 Abrufe (Threads), EIN gemeinsamer Takt 60/Rate (0,2105 s bzw. 2,1053 s) ab BEGINN des vorigen UND gleitendes Fenster: nie mehr als
+    floor(Rate) Beginne in (t − 60 s, t] (285 bzw. 28). Beide Regeln am Beginn im Haupt-Thread – gilt für beide Abrufe zusammen.
+  - STUNDEN-JOB: ich wähle die PAUSE Minute 15–19 jeder Stunde (UTC) statt 280/Min. Begründung: ab 10.12. ohne Schlüssel wären 28,5 + die ~5 Abrufe
+    des Stunden-Jobs (:17, unser Markt + 4 Allianz) in derselben Minute über 30; 280/Min. hilft dort nicht. Die Pause wirkt in beiden Fällen.
+  - SCHUTZ: jede 429/503 -> Takt ×2 für den Rest des Laufs, Retry-After vor dem nächsten Beginn abwarten; 3× -> Lauf endet ("gebremst"), index alt_bis
+    = +24 Std. (keine Sperre ohne Zeitlimit) -> so lange der alte Takt HIST-TAKT 2,2 s, danach wieder voll.
+  - Sicherung alle 500 (nur anhängen). REST_JE_LAUF_VOLL praktisch offen – MAX_DAUER 22 Min. begrenzt (Workflow 25 Min.).
+  - SPEICHER: mit 500 je Sicherung und ~6'000 Items je Lauf würden beim Zusammenführen bzw. im Training-Leser fast ALLE Antworten eines Markts
+    gleichzeitig im Speicher liegen (wie die 699 MB von heute früh). Darum schreibt jede Sicherung jetzt neu-Dateien JE BLOCK
+    (h/neu/<Start>-<n>-<NNNN>.json.gz); Zusammenführen und hist_train lesen Block für Block (ältere gemischte neu-Dateien werden weiter gelesen).
+    MESSUNG schlimmster Fall (alle 7'218 Horde-Items nur in neu-Dateien, lokal, ohne Messwerkzeug): Zusammenführen maxrss 145 MB (8,7 s, 71 Blöcke);
+    Leser maxrss 312 MB (7'214 Items, 818'010 Fälle – gleich wie heute früh). Weit unter gs-lang 1'200 MB.
+(2) KETTE: historie.py schreibt "ergebnis=<…>" nach GITHUB_OUTPUT; Vorlage zentral/historie.yml: Schritt "Nächsten Lauf anstossen" NUR bei
+  success() und ergebnis == "weiter" (gh workflow run, GH_TOKEN = github.token, permissions actions: write); "fertig", "keine_tabelle", "gebremst",
+  "fehler" oder Ausnahme -> kein Anstoss. "weiter" gibt es nur nach Zeitgrenze/Grenze je Lauf mit noch offenen Items. runs-on vars.RUNNER_LANG.
+TESTS 564 grün (+11, Testdatei test_hist_vollgas.py; test_hist_allianz mit PARALLEL=1 für die Nachbau-Uhr). Nachgewiesen: Antwort 0 s -> nie > 285 in
+  60 s, Abstand ≥ 0,2105 s; ab 10.12. nie > 28, Abstand ≥ 2,1053 s, Pause 15–19 gekreuzt und eingehalten; echte Threads: Spitze genau 2 gleichzeitig,
+  gemeinsamer Takt; 429 -> Takt 0,4211 s + Retry-After 30 s; 3× -> alt_bis +24 Std., danach alter Takt, nach Ablauf wieder voll; Sicherung 500/500.
+GEGENPROBEN (je rot): Takt 10 % zu klein (3), keine Pause (1), kein Takt ×2 (1), kein alt_bis (1), 3 parallel (1), Sicherung 100 (1), Fenster aus (3),
+  Retry-After ignoriert (1), neu nicht je Block (1), Leser ohne je-Block-Dateien (2), Reihenfolge der neu-Dateien umgekehrt (1).
+ERWARTUNG (Verdacht, zu messen): 2 Abrufe × Antwort 0,16–0,7 s -> ~170–285/Min.; ~28'000 Allianz-Abrufe ≈ 2–3 Std. bis 09.12.
+PIN: historie.yml auf b583beae (Vorlage in zentral/historie.yml) – nach dem ersten Stunden-Lauf mit Zweig "maerkte".
