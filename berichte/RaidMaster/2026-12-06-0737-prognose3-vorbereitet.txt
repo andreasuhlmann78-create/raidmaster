@@ -1,0 +1,6 @@
+Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 06.12.2026 07:37
+Thema: Prognose für die Staffel 07.12. vorbereitet (nicht warten). pruefung/prognose3 = 3e48f758 = prognose2 (e5604ca5) neu auf main cfd4cdc2 aufgesetzt.
+- Ohne Konflikt. Beleg: die geänderten Zeilen (git diff -U0, nur +/−) von e5604ca5 und 3e48f758 sind identisch (md5 dd18150a…); Unterschiede der ganzen
+  Dateien zu e5604ca5 = nur, was seither auf main kam (HIST-SICHERN A-Leser, Item-Klasse in hist_train/training). Tests 564 grün (553 + 11).
+- Wenn du prognose2 annimmst: ff von 3e48f758 auf main -> main = Stand für die Staffel 07.12. (Modell 3 + Startpreise + 2.3.44 + Takt + A + Item-Klasse-Messung
+  + MARKT-ALLIANZ1 + Prognose). Sonst Staffel 07.12. mit main ohne Prognose.
