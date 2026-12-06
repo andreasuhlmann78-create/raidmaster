@@ -1,23 +1,22 @@
-# Stand 05.12.2026 23:53 · Version 0.65.584 veröffentlicht, 583+584 angenommen (00:40) (EK-GUENSTIG-ZUERST1, FILTER-BESCHRIFTUNG1, Auflage MA-ABBRUCH1-VERKAUFT, Kopf "liegen", AHL-STILL1) · DAUERLAUF 24/7
+# Stand 06.12.2026 02:26 · Version 0.65.585 veröffentlicht (EK-SNIPER-WEG1, VERKAUFT1-B1 Messung nur 1:1) · 0.65.586 gebaut (Fc:Group in SV) · DAUERLAUF 24/7, Wecker 15 Min.
 
 ## Gerade in Arbeit
-- Nichts offen an 0.65.584. Nächster Punkt aus der Reihenfolge unten.
+- 0.65.586 in /tmp/claude-0/ahs586 = 585 + Forecast.lua Fc:LoadGroups/SaveGroups (AHSentinelDB.fcGroups = { v=1, t, n, s = {gruppe = "id,id,…"} }),
+  PLAYER_LOGOUT schreibt, DB_SHAPE fcGroups; CHANGELOG 586. Test s544 in scratchpad s542.lua (noch nicht angehängt/gelaufen).
+  Messung (echte IDs 9'224): SV ca. 54 KB, Laden 3,3 ms, Zwischenspeicher +640 KB, Speichern 4,7 ms (Nachbau; im Spiel Verdacht, zu messen).
 
-## Nächste Schritte (Reihenfolge)
-1. VERKAUFT1 B1-Messung (freigegeben Abnahme 582): je Rechnung daysLeft roh + arrived protokollieren, B1 nur aus 1:1-Bestätigungen.
-1b. Einkauf-Liste blendet vom Sniper gekaufte Angebote aus (Ledger.lua, Bericht 1716) – freigegeben.
-2. AHS-STARTPREISE1: Plan zuerst (Nachtrag 22:35: Startdatei darf AHledger-/Gehirn-Werte enthalten; wartet auf STARTPREISE1 von RaidMaster).
-3. GEHIRN-BESSER1 (c) Fc:Group in SV mit Speicher-Messung. 4. AHS-KLEIN-576. 5. ALLES-TRACKEN (3)+(4). 6. FARM-SITZUNG.
+## Nächste Schritte (Reihenfolge VORRANG JETZT 01:40)
+1. 0.65.586 testen/veröffentlichen. 2. VERKAUFSDAUER1 1(a)–(d) als 0.65.587 (Plan im Repo, wartet auf Freigabe; Zeile unter "Verkaufschance" in UI_Sell).
+3. WANN-VERKAUFEN1 nach Modell 3 (07.12.) + Antwort Preisband/Dichte. 4. STARTPREISE1 (Plan im Repo; Datei fehlt noch). 5. AHS-KLEIN-576, ALLES-TRACKEN (3)+(4), FARM-SITZUNG.
 
 ## Offen beim Nutzer
-- Nichts. (Klarstellung Supervisor 00:55: SN-ZAEHLER1 erledigt – keine Sniper-Änderung; Einkauf-Ausblenden nach Sniper-Kauf freigegeben.)
+- Nichts.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 23:08 Entwicklermodus: "Marktwert: Gehirn (x %)" und Fenster "Rechnung je Entzauberung" bleiben IM ENTWICKLERMODUS sichtbar (sonst nie).
+- 01:37/01:40 Vorrang AHS, Dauerlauf, Selbst-Wecker alle 15 Min. (Supervisor-Einträge).
 
 ## Wichtig zu wissen
-- Bau: vor dem Bauen find <Kopie> -name "*.orig" -o -name "*.rej". list584.txt = Liste der Zip-Dateien.
-- s449_remember1_portionen schwankt um die 8-ms-Grenze (582/583 6.0–8.7 ms) – Messrauschen, im Bericht 583.
-- FULL nie mit &; während FULL keine Lua-Läufe, keine Änderung an scenarios_new.lua.
-- Einkauf: p:StableOrder sortiert während der Suche jedes Mal und gruppiert je Item; Live-Suche = Browse mit Server-Sortierung Preis aufsteigend.
-- Seller: Abbruch-Bestätigung über Liste nur mit ownedAnswerN >= c.listQueryN; verkauft -> "Nicht abgebrochen".
+- NEUE ARBEIT NUR IN NEUER KOPIE – nie in der Kopie, die FULL gerade prüft (01:30 passiert, FULL neu gestartet).
+- Bau: vor dem Bauen find <Kopie> -name "*.orig" -o -name "*.rej". FULL nie mit &; während FULL keine Lua-Läufe, keine Änderung an scenarios_new.lua.
+- B1: nur e.m1 (1:1) zählt; Protokoll B1-MESSUNG ohne Entwicklermodus. Sniper-Kauf -> A.sniperBought, UI_Buy p:DropSniperBought.
+- Entscheid 23:08: Gehirn-Text und Rechnungsfenster im Entwicklermodus sichtbar.

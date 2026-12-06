@@ -1,0 +1,33 @@
+AHSentinel 0.65.585 – AHS-VERKAUFT1-B1 (Messung nur 1:1), AHS-EK-SNIPER-WEG1 (Einkauf blendet Sniper-Käufe aus) – umgesetzt, zur Prüfung
+Zeit 02:26 (Europe/Zurich, 06.12.). Dauerlauf 24/7. Auf 0.65.584 aufgebaut. SN-Dateien unverändert (cmp).
+Projekt-Sitzung AHSentinel
+
+1. AHS-VERKAUFT1-B1 (Messvorschlag Bericht 0.65.582, freigegeben Abnahme 582) – Ledger.lua, Books.lua, Diag.lua
+  - Ledger (Forever-Verkaufsrechnung): Rohwerte je Rechnung in inv: dl = daysLeft ROH, f8/f9/f10 = Felder 8–10 von GetInboxInvoiceInfo, seen = Zeitpunkt des
+    Lesens; an BK:OnInvoice weitergegeben (neuer 6. Parameter raw, alte Aufrufer unverändert).
+  - Books: 1:1-Bestätigung (eine Rechnung = ein ausstehender Verkauf) -> e.m1 = 1, e.dl; summierte Bestätigungen (BH-AUS) nicht gekennzeichnet.
+    BK:InvoiceDelay zählt NUR m1 (3. Rückgabe: alle Fälle). Testroutine-Bericht: "B1 … (nur 1:1-Bestätigungen): Median x Min. (n Fälle von m)".
+  - Protokoll B1-MESSUNG je Rechnung (auch ohne Entwicklermodus, NODEV): Art (1:1 / summiert), Item, daysLeft roh (5 Stellen), Felder 8–10,
+    "Ankunft laut Post vor x s" (= Lesen − Ankunft), "Ankunft − Verkauf bemerkt x s".
+  - Anzeige "trifft ein" (Regel 1 Std.) unverändert, bis Messwerte da sind. Alte Buchungen haben kein m1 -> B1 beginnt bei 0 (gewollt: alte Fälle sind gemischt).
+2. AHS-EK-SNIPER-WEG1 (Nachtrag 3 SN-ZAEHLER1, Vorschlag Bericht 1716, freigegeben Klarstellung Supervisor 06.12. 00:55) – Ledger.lua, UI_Buy.lua (kein SN)
+  - Le:BookPurchase mit Quelle "sniper" -> Le:NoteSniperBought: A.sniperBought[itemID] = Zeit; gekauftes Einzelangebot (auctionID > 0, keine Ware)
+    -> A:HideDeadOffer(…, "gekauft (Sniper)") -> Item-Angebote im Einkauf (Buy.lua FilterDead) zeigen es nicht mehr; BUY_CHANGED.
+  - UI_Buy p:DropSniperBought: Zeilen "aus dem letzten Scan" (fromScan) eines Items, das der Sniper NACH diesem Scan gekauft hat, werden ausgeblendet
+    (ihr Preis ist das gekaufte Angebot); Live-Zeilen bleiben; ein neuerer Scan zeigt das Item wieder.
+  - Abweichung vom Vorschlag 1716: Ware (Commodities) wird NICHT per HideDeadOffer ausgeblendet – dort hätte eine Preisstufe nach einem Teilkauf noch Stück;
+    die Scan-Zeile fällt trotzdem weg (Punkt 2), die Live-Angebote zeigen die echten Reste.
+3. TESTS (UI_REAL)
+  s542_b1_messung_eins_zu_eins (13): 1:1 -> m1 + daysLeft roh; summiert (2 Verkäufe) -> kein m1; Median nur 1:1 (3900 s = 65 Min.), Fälle 1 von 3;
+    Protokoll 1:1/summiert; NODEV; Bericht-Zeile. 12 Sprachen PASS; Gegenprobe 584 FAIL 9.
+  s543_ek_sniper_gekauft_weg (9): Einkauf-Kauf blendet nichts aus; Sniper-Kauf -> Scan-Zeile weg, Live-Zeile bleibt, anderes Item bleibt, Einzelangebot
+    IsDeadOffer; neuerer Scan -> Zeile wieder da. 12 Sprachen PASS; Gegenprobe 584 FAIL 3.
+  s532/s538 weiter grün (12 Sprachen).
+  FULL geteilt (run_par.sh, PAR=2, allein): 806 bestanden, 0 fehlgeschlagen (2. Lauf, Gesamt 2398 s). SHAPE-Hinweis nur s459_sv_backup_a (gewollt).
+  HINWEIS: Der erste FULL-Lauf (01:30) wurde nach ~13 Min. abgebrochen und neu gestartet – ich hatte während des Laufs die nächste Arbeit (0.65.586,
+    Forecast.lua/AHAnalyzerPro.lua) in derselben Kopie begonnen. Kopie auf den Stand 585 zurückgestellt (diff zu 584: nur Books/Ledger/Diag/UI_Buy/
+    Version/CHANGELOG), Lauf von vorn. Regel jetzt: neue Arbeit nur in einer neuen Kopie.
+  addon_check: OK (kein FEHLER)
+md5 Zip: 1b40ebed9abaf44f0461bb2a13c20e52
+OFFEN/NÄCHSTE (VORRANG JETZT 01:40): 0.65.586 GEHIRN-BESSER1 (c) Fc:Group in der SV (gebaut, Tests folgen); dann Plan WANN-VERKAUFEN1 + VERKAUFSDAUER1;
+  AHS-STARTPREISE1 (Plan im Bericht 2026-12-06-01xx, wartet auf Datei + Freigabe); AHS-KLEIN-576; ALLES-TRACKEN (3)+(4); FARM-SITZUNG.
