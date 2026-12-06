@@ -316,7 +316,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Desolace (1443)
 
-- Wegstücke 1295, Knoten 1909, zusammenhängende Teile 7
+- Wegstücke 1296, Knoten 1909, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1757 Knoten, Bereich 20–81 / 16–97
   - Teil 2: 118 Knoten, Bereich 30–36 / 9–32
@@ -346,9 +346,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 188, Knoten 654, zusammenhängende Teile 2
+- Wegstücke 205, Knoten 655, zusammenhängende Teile 2
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 653 Knoten, Bereich 29–69 / 11–61
+  - Teil 1: 654 Knoten, Bereich 29–69 / 11–61
   - Teil 2: 1 Knoten, Bereich 46–46 / 35–35
 - **Widerspruch:** gesperrt (FEST) bei 61.4,39.1, aber 6× gelaufen
 - Gesperrte Wegstücke: 1
@@ -389,7 +389,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2226, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2227, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
