@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 07.12.2026
+- 18:25 AHS Wortwahl: wartende Verkäufe im Briefkasten heissen "Post", nicht "Rechnungen" (FARM-UI1).
 - 18:01 AHS Farmen live zeigt alles: Beute/Std, EP/Std, Verkäufe im Briefkasten usw. (FARM-UI1).
 - 18:01 AHS Farmen live (FARM-UI1): Fenster streck- und verschiebbar, ähnlich wie das AHledger-Fenster.
 - 16:39 AHS LISTE-GRUPPE1 gilt für die Angebotsliste nach Klick auf ein Item.
