@@ -1,4 +1,9 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
+ABNAHME 0.65.607 (600e Shift-Verlauf) – Supervisor 07.12. 08:19: ANGENOMMEN. md5 e9dae1eb = Bericht; addon_check OK; geändert nur Tooltip.lua (+ Version, CHANGELOG); SN gleich
+  606 (cmp). s575_shift_verlauf PASS 18, Gegenprobe 606 FAIL 3 (eigener Lauf). Abweichung Breite (240, breiter wenn der Text es braucht) BESTÄTIGT – richtig gemessen.
+  600f Seelenstaub: Rechnung 608 − 537 = 71 = free angenommen. DATEN geliefert: daten-sv-11083-xfer-2026-12-06.txt – books.since 1794411726; für 11083 KEINE
+  Zeile k=xfer/buy oder via/src mail (alle Figuren), oldStock leer; k-Arten für 11083: sale 111, fee 61, own 7, depx 7. Damit (a) Post und (b) Altbestand
+  ohne Buchung – Verdacht (c) bzw. Staub, der ohne jede Buchung in die Tasche kam, bleibt. Im Spiel: Diag beim nächsten Entzaubern/Post prüfen.
 ABNAHME 0.65.606 (600g Rest: Briefkasten-Stand in "Verkauft") – Supervisor 07.12. 07:12: ANGENOMMEN. md5 e9ddef29 = Bericht; geändert nur UI_Auctions.lua (+ Locales,
   Version, CHANGELOG); SN gleich 605 (cmp). s574 PASS 6, Gegenprobe 605 FAIL 2 (eigener Lauf). 600g damit abgeschlossen. Plan 600e ist seit 07:00 freigegeben (siehe unten).
 ABNAHME 0.65.605 + FREIGABE PLAN 600e – Supervisor 07.12. 06:48:

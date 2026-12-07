@@ -1,3 +1,9 @@
+>>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
+  (1) Prüfstein im Spiel (gehirn.messen): ALLE Items mit eigenem Scan prüfen, nicht nur Items mit <= 5 eigenen Stundenwerten; Ausgabe getrennt nach Lage
+      (mit_e0/mit_e15/mit_e6/ohne wie in B) UND gesamt. (2) B (Prüfstein AHledger, alle bis 9'000 Items) mit STAFFEL 2b zügig: sobald 2 Trainingsläufe auf
+      40302fc9 gut sind, pinnt der Supervisor ahledger.yml. (3) Training und feste Prüfmenge (A) über ALLE Items (dicht und dünn), Ergebnisse je Lage.
+      (4) Alles, was wir haben, zählt als Lernquelle (eigene Scans aller Rechner, AHledger stündlich, 7d/30d-Geschichte) – nur übernommen wird, was auf der
+      festen Menge besser ist (Regel E). <<<
 ABNAHMEN Supervisor 07.12. 08:15 (Berichte 0740–0759):
   - STAFFEL 2a: training.yml -> 40302fc9 GEPINNT (auf main, 595 grün eigener Lauf; gehirn.py-Änderungen wirken nur über ahledger.yml, das bleibt 2185503f). Lauf
     sofort angestossen. Rückweg 2185503f.
