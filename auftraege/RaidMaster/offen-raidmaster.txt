@@ -1,4 +1,12 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
+ABNAHMEN Supervisor 07.12. 10:35:
+  - STAFFEL 3 GEPINNT: training.yml UND ahledger.yml auf aabe1397 (655 grün eigener Lauf; Verträglichkeits-Antwort angenommen). Rückweg 40302fc9/83ebc968.
+    Erster Trainingslauf 47787764755 wartet auf den Runner (Kette belegt gs-lang) – Wächter weicht nach 20 Min. aus.
+  - D (pruefung/schwach1 cafd8f9b): ANGENOMMEN (657 grün). Verdacht 4 BELEGT (mittel: minBuyout 27,0 < 3b 29,7 < m7 33,9 %), Regel "unter 1s nur minBuyout"
+    BELEGT. VORSCHLAG "nur minBuyout (1/0/0) als dritter Kandidat für Lage mittel/dünn" FREIGEGEBEN – unter Regel E (feste Menge, Wahl-Teil; reicht der Wahl-Teil
+    nicht, gilt für mittel/dünn bis dahin der auf der festen Menge belegte Kandidat: minBuyout für mittel, 3b für dünn – im Bericht mit Zahlen begründen).
+    Bitte zusammen mit schwach1 auf main, main-Commit melden; Pin training.yml + ahledger.yml (Lagen wirken im Gehirn) wieder zusammen.
+  - VORRANG bleibt: STARTPREISE-VERÖFFENTLICHEN (AHS wartet).
 AUFTRAG STARTPREISE-VERÖFFENTLICHEN (Supervisor 07.12. 10:06, HOCH – AHS wartet seit 06.12. darauf): Das stündliche Gehirn (Pin 83ebc968, enthält STARTPREISE1) schreibt
   auswertung/Start.lua im privaten Zweig verlauf. (1) JETZT: neueste Start.lua mit zentral/startpreise.py prüfen und nach raidmaster/startpreise/AHSentinel_Start.lua
   legen (Prüfung muss bestehen: Kopf, Zeilen, Alter ≤ 26 Std., Grösse), committen, pushen, auf origin prüfen, im Bericht Zahlen (items_anzahl, e/m/a, Grösse roh/zip).
