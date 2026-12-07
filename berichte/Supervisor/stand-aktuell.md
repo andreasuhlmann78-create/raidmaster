@@ -6,6 +6,7 @@
 - BuffSentinel 0.9.108 (BS-PLAK3 Plan A): addon_check läuft, dann Abnahme.
 
 ## Nächste Schritte (Reihenfolge)
+0. NUTZER BENACHRICHTIGEN (Wunsch 08:01): sobald Discord-Projekt die Anleitung SCHLÜSSEL-TAUSCH (sicherung_einrichten.sh --neuer-schluessel) liefert und der Befund SICHERUNG-LESEN belegt ist -> Nutzer melden; Browser-Tabs frische-alarm/sicherung-lesen sind offen.
 1. BS 0.9.108 abnehmen.
 2. RM: Bericht "STAFFEL 2" abwarten (was wirkt stündlich, was nur im Training) -> zuerst training.yml, nach 2 guten Läufen ahledger.yml pinnen.
    Pins heute: ahledger.yml + training.yml 2185503f; historie.yml d21b84d7.
