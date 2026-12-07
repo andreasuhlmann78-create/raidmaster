@@ -333,16 +333,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Feralas (1444)
 
-- Wegstücke 176, Knoten 347, zusammenhängende Teile 10
+- Wegstücke 206, Knoten 385, zusammenhängende Teile 15
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 300 Knoten, Bereich 45–87 / 2–58
+  - Teil 1: 312 Knoten, Bereich 45–87 / 2–58
   - Teil 2: 15 Knoten, Bereich 78–81 / 34–36
-  - Teil 3: 6 Knoten, Bereich 71–72 / 54–55
-  - Teil 4: 6 Knoten, Bereich 74–75 / 28–30
-  - Teil 5: 5 Knoten, Bereich 52–53 / 57–58
-  - Teil 6: 5 Knoten, Bereich 72–73 / 56–57
-  - Teil 7: 4 Knoten, Bereich 69–70 / 53–54
-  - Teil 8: 2 Knoten, Bereich 71–71 / 58–58
+  - Teil 3: 14 Knoten, Bereich 59–61 / 65–70
+  - Teil 4: 6 Knoten, Bereich 71–72 / 54–55
+  - Teil 5: 6 Knoten, Bereich 74–75 / 28–30
+  - Teil 6: 5 Knoten, Bereich 52–53 / 57–58
+  - Teil 7: 5 Knoten, Bereich 72–73 / 56–57
+  - Teil 8: 5 Knoten, Bereich 69–70 / 46–47
 
 ## Marschen von Dustwallow (1445)
 
@@ -452,9 +452,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3464, Knoten 1248, zusammenhängende Teile 3
+- Wegstücke 3466, Knoten 1251, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1246 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1249 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4

@@ -1,18 +1,18 @@
 {
- "ausgewertet": "2026-12-07T15:04:55Z",
+ "ausgewertet": "2026-12-07T15:43:46Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
-   "berichte": 207,
+   "berichte": 210,
    "letzter_test": {
-    "id": "AHSentinel-1796654930-e1a52d-1",
+    "id": "AHSentinel-1796656955-b3ff04-3",
     "version": "0.65.609",
-    "time": 1796654684,
+    "time": 1796656855,
     "counts": {
-     "client": 17,
-     "fehler": 6,
-     "ok": 1085,
-     "uebersprungen": 32
+     "client": 0,
+     "fehler": 1,
+     "ok": 6,
+     "uebersprungen": 1
     }
    },
    "fehler_tests": [
@@ -21,60 +21,10 @@
      "art": "test",
      "version": "0.65.609",
      "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T920",
-     "name": "S3: Tooltip mit Zeile \"Seelengebunden\" -> keine AH-Preis-/Verkaufen-/Gewinn-/Zeitpunkt-Zeilen, nur Hinweis, Händlerprei…",
-     "detail": "ergebnis: gebunden true · Hinweis true · Händler true · AH-Zeilen false | Gegenprobe: gebunden false · Preis false | erwartet: gebunden true · Hinweis true · Händler true · AH-Zeilen false | Gegenprobe: gebunden false · Preis true",
-     "bericht": "AHSentinel-1796654930-e1a52d-1"
-    },
-    {
-     "addon": "AHSentinel",
-     "art": "test",
-     "version": "0.65.609",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T926",
-     "name": "V1a–V1c: Vorschlag exakt in Kupfer (Einzelstück 14s59×886 -> 14s58; 7c×44 -> 7c), Rundung beim Einstellen weg; Warn…",
-     "detail": "ergebnis: Kapuze 2160 · Silberrute 132 · Rundung 1458->1458 · Warnung: Vorschlag false, auto false, Hand=Regel false, Hand tiefer true | erwartet: Kapuze 1458 · Silberrute 7 · Rundung 1458->1458 · Warnung: Vorschlag false, auto false, Hand=Regel false, Hand tiefer true",
-     "bericht": "AHSentinel-1796654930-e1a52d-1"
-    },
-    {
-     "addon": "AHSentinel",
-     "art": "test",
-     "version": "0.65.609",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T1012",
-     "name": "AHS-SP1 (b): während der Verdichtung sieht jeder Leser bei jeder Abgabe genau den alten Satz (VS:Ladder, Listen), nie e…",
-     "detail": "ergebnis: ja|14|true|erkannt | erwartet: ja|0|true|erkannt (Abgaben | 0× gemischt | danach neue Werte 20c/50c | Gegenprobe Mischung erkannt)",
-     "bericht": "AHSentinel-1796654930-e1a52d-1"
-    },
-    {
-     "addon": "AHSentinel",
-     "art": "test",
-     "version": "0.65.609",
-     "client": "forever 1.60.1 (Interface 16001)",
      "id": "T750",
      "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
-     "detail": "ergebnis: 151 Befunde · dazu 102 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 172 von 172 Ansichten · dazu 1 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 15 · überlappt 136 · gekürzt (Tooltip) 102 · je Ansicht: Kaufen > Schnäppc… | erwartet: 0 Befunde · geprüft m von m",
-     "bericht": "AHSentinel-1796654930-e1a52d-1"
-    },
-    {
-     "addon": "AHSentinel",
-     "art": "test",
-     "version": "0.65.609",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T196",
-     "name": "Keine Fehlerschleife (gleiche Meldung > 10×)",
-     "detail": "ergebnis: 149× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel'); 87× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to compare local 'rw' (a secret number value, while execution… | erwartet: keine",
-     "bericht": "AHSentinel-1796654930-e1a52d-1"
-    },
-    {
-     "addon": "AHSentinel",
-     "art": "test",
-     "version": "0.65.609",
-     "client": "forever 1.60.1 (Interface 16001)",
-     "id": "T000S",
-     "name": "Sandbox: echte Daten nach der Routine unverändert",
-     "detail": "ergebnis: FEHLER: 1 Pfade, wiederhergestellt in 2 Durchgängen (vollständig): deShared.<Spieler> | erwartet: OK",
-     "bericht": "AHSentinel-1796654930-e1a52d-1"
+     "detail": "ergebnis: 136 Befunde · dazu 148 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 176 von 176 Ansichten) · je Art: abgeschnitten 8 · überlappt 128 · gekürzt (Tooltip) 148 · je Ansicht: Kaufen > Schnäppchen: 72 · Kaufen > Schnäppchen > Unter Händlerpreis… | erwartet: 0 Befunde · geprüft m von m",
+     "bericht": "AHSentinel-1796656955-b3ff04-3"
     }
    ],
    "fehler_spiel": [
@@ -113,7 +63,7 @@
    ]
   },
   "BuffSentinel": {
-   "berichte": 29,
+   "berichte": 30,
    "letzter_test": {
     "id": "BuffSentinel-1796202013-c214d5-1",
     "version": "0.9.104",
@@ -132,7 +82,7 @@
      "art": "spiel",
      "wo": "ADDON_ACTION_FORBIDDEN",
      "msg": "UNKNOWN()",
-     "anzahl": 21,
+     "anzahl": 30,
      "versionen": [
       "0.9.106",
       "0.9.108"
@@ -313,60 +263,10 @@
    "art": "test",
    "version": "0.65.609",
    "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T920",
-   "name": "S3: Tooltip mit Zeile \"Seelengebunden\" -> keine AH-Preis-/Verkaufen-/Gewinn-/Zeitpunkt-Zeilen, nur Hinweis, Händlerprei…",
-   "detail": "ergebnis: gebunden true · Hinweis true · Händler true · AH-Zeilen false | Gegenprobe: gebunden false · Preis false | erwartet: gebunden true · Hinweis true · Händler true · AH-Zeilen false | Gegenprobe: gebunden false · Preis true",
-   "bericht": "AHSentinel-1796654930-e1a52d-1"
-  },
-  {
-   "addon": "AHSentinel",
-   "art": "test",
-   "version": "0.65.609",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T926",
-   "name": "V1a–V1c: Vorschlag exakt in Kupfer (Einzelstück 14s59×886 -> 14s58; 7c×44 -> 7c), Rundung beim Einstellen weg; Warn…",
-   "detail": "ergebnis: Kapuze 2160 · Silberrute 132 · Rundung 1458->1458 · Warnung: Vorschlag false, auto false, Hand=Regel false, Hand tiefer true | erwartet: Kapuze 1458 · Silberrute 7 · Rundung 1458->1458 · Warnung: Vorschlag false, auto false, Hand=Regel false, Hand tiefer true",
-   "bericht": "AHSentinel-1796654930-e1a52d-1"
-  },
-  {
-   "addon": "AHSentinel",
-   "art": "test",
-   "version": "0.65.609",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T1012",
-   "name": "AHS-SP1 (b): während der Verdichtung sieht jeder Leser bei jeder Abgabe genau den alten Satz (VS:Ladder, Listen), nie e…",
-   "detail": "ergebnis: ja|14|true|erkannt | erwartet: ja|0|true|erkannt (Abgaben | 0× gemischt | danach neue Werte 20c/50c | Gegenprobe Mischung erkannt)",
-   "bericht": "AHSentinel-1796654930-e1a52d-1"
-  },
-  {
-   "addon": "AHSentinel",
-   "art": "test",
-   "version": "0.65.609",
-   "client": "forever 1.60.1 (Interface 16001)",
    "id": "T750",
    "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
-   "detail": "ergebnis: 151 Befunde · dazu 102 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 172 von 172 Ansichten · dazu 1 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 15 · überlappt 136 · gekürzt (Tooltip) 102 · je Ansicht: Kaufen > Schnäppc… | erwartet: 0 Befunde · geprüft m von m",
-   "bericht": "AHSentinel-1796654930-e1a52d-1"
-  },
-  {
-   "addon": "AHSentinel",
-   "art": "test",
-   "version": "0.65.609",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T196",
-   "name": "Keine Fehlerschleife (gleiche Meldung > 10×)",
-   "detail": "ergebnis: 149× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel'); 87× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to compare local 'rw' (a secret number value, while execution… | erwartet: keine",
-   "bericht": "AHSentinel-1796654930-e1a52d-1"
-  },
-  {
-   "addon": "AHSentinel",
-   "art": "test",
-   "version": "0.65.609",
-   "client": "forever 1.60.1 (Interface 16001)",
-   "id": "T000S",
-   "name": "Sandbox: echte Daten nach der Routine unverändert",
-   "detail": "ergebnis: FEHLER: 1 Pfade, wiederhergestellt in 2 Durchgängen (vollständig): deShared.<Spieler> | erwartet: OK",
-   "bericht": "AHSentinel-1796654930-e1a52d-1"
+   "detail": "ergebnis: 136 Befunde · dazu 148 gekürzt mit Tooltip (kein FEHLER) (AH zu · Klassisch+Modern · 100+130 % · deDE · geprüft 176 von 176 Ansichten) · je Art: abgeschnitten 8 · überlappt 128 · gekürzt (Tooltip) 148 · je Ansicht: Kaufen > Schnäppchen: 72 · Kaufen > Schnäppchen > Unter Händlerpreis… | erwartet: 0 Befunde · geprüft m von m",
+   "bericht": "AHSentinel-1796656955-b3ff04-3"
   },
   {
    "addon": "AHSentinel",
@@ -405,7 +305,7 @@
    "art": "spiel",
    "wo": "ADDON_ACTION_FORBIDDEN",
    "msg": "UNKNOWN()",
-   "anzahl": 21,
+   "anzahl": 30,
    "versionen": [
     "0.9.106",
     "0.9.108"
@@ -503,7 +403,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.609-bf3054e5ee91.txt"
    },
    "BuffSentinel": {
-    "anzahl": 388,
+    "anzahl": 389,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.108-e45edcb26ed4.txt"
    },
    "GSMesstest": {
@@ -511,30 +411,30 @@
     "neueste": "testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt"
    },
    "GSSniperLog": {
-    "anzahl": 133,
+    "anzahl": 134,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt"
    },
    "GuildSentinel": {
-    "anzahl": 502,
+    "anzahl": 503,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 391,
+    "anzahl": 392,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.40-d11a85da784a.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 472,
+    "anzahl": 473,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.104-5c90b12b3bc6.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 444,
+    "anzahl": 445,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 506,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796654965-b26461.json"
+    "anzahl": 508,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1796658146-f35294.json"
    }
   }
  }

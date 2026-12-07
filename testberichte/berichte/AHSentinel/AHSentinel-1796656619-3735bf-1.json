@@ -1,0 +1,717 @@
+{
+ "addon": "AHSentinel",
+ "buch_a7": "210/29/0/181",
+ "buch_abgleich": "465147/371561/93586 (3 Fig.)",
+ "buch_anzahlung": "45/3218/3263",
+ "buch_ausbeute": "-3812/635",
+ "buch_eigenbedarf": "41/63863",
+ "buch_geldfluss": "233697/374837/-141140",
+ "buch_lager_mehr": "Item 279972: Lager 36, vorhanden 10 (+26) · Item 7048: Lager 10, vorhanden 0 (+10) · Item 4251: Lager 6, vorhanden 0 (+6) · Item 11134: Lager 4, vorhanden 0 (+4) · Item 2997: Lager 4, vorhanden 2 (+2) · Item 2589: Lager 6, vorhanden 4 (+2) · Item 2515: Lager 2, vorhanden 1 ",
+ "buch_lager_mehr_2": "(+1) · Item 6338: L",
+ "buch_log": "8763/1794662418/0",
+ "buch_reparatur": "53/434927/240086",
+ "buch_reparatur3": "12/240957/221977",
+ "buch_unterwegs": "94771/11/11/6",
+ "buch_verloren": "30/502260",
+ "buchhaltung_b1": "-",
+ "buchhaltung_gewinn": "436276",
+ "counts": {
+  "client": 0,
+  "fehler": 1,
+  "ok": 68,
+  "uebersprungen": 3
+ },
+ "diag_abschluss": "0",
+ "dur_ms": 154604,
+ "entzauber_plausibel": "OK",
+ "entzauber_schutz": "OK",
+ "entzauber_stand": "Entzaubern (echte Daten): |   Gruppe grün 5-15 Rüstung (2:1:a): 767 eigene, 2 geteilt |     10940: 603/767 = 78.6 % · Tabelle 80 % · Menge 904 · Ø 1.50 |     10938: 164/767 = 21.4 % · Tabelle 20 % · Menge 257 · Ø 1.57",
+ "entzauber_stand_2": "  Gruppe grün 16-20 Rüstung (2:2:a): 1 eigene, 8 geteilt |     10940: 1/1 = 100.0 % · Tabelle 75 % · Menge 2 · Ø 2.00 |   Gruppe grün 21-25 Rüstung (2:3:a): 68 eigene, 0 geteilt |     10998: 7/68 = 10.3 % · Tabelle 20 % · Menge 11 · Ø 1.57",
+ "entzauber_stand_3": "    10940: 57/68 = 83.8 % · Tabelle 75 % · Menge 285 · Ø 5.00 |     10978: 4/68 = 5.9 % · Tabelle 5 % · Menge 4 · Ø 1.00 |   Gruppe grün 26-30 Rüstung (2:4:a): 1400 eigene, 88 geteilt |     11082: 273/1400 = 19.5 % · Tabelle 20 % · Menge 415 · Ø 1.52",
+ "entzauber_stand_4": "    11084: 78/1400 = 5.6 % · Tabelle 5 % · Menge 78 · Ø 1.00 |     11083: 1049/1400 = 74.9 % · Tabelle 75 % · Menge 1597 · Ø 1.52 |   Gruppe ",
+ "entzauber_zaehlung": "OK",
+ "entzaubern_gruppen": "2:4 Gewinn gesamt +27 % (1245 Käufe, Chance 1.02, Menge 1.01) -> 20 % (gemessen gut) | 2:5 Gewinn gesamt +16 % (222 Käufe, Chance 1.01, Menge 1.02) -> 30 % (gemessen schlecht) | 2:6 Gewinn gesamt +26 % (287 Käufe, Chance 1.01, Menge 1.01) -> 20 % (gemessen gut)",
+ "env": {
+  "build": "71309",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [],
+ "f": 1,
+ "id": "AHSentinel-1796656619-3735bf-1",
+ "kauf_preisstufe": "≤ 0,7: +58 % (N 9) | 0,7–0,8: +25 % (N 453) | 0,8–0,9: +23 % (N 638) | > 0,9: +4 % (N 81)",
+ "kern_gilde": "43867/40108/39979/zahl",
+ "kern_ketten": "3/268/213",
+ "kern_lohnt": "60/60/0",
+ "kern_markt": "1728007/1615709/1615712/zahl",
+ "kern_markt_tag": "5.2/108291.7/9.4",
+ "kern_sell": "309/183/163/grau",
+ "kern_wellen": "5-25 offen (eigen) | 26-35 offen (eigen) | 36-45 offen (eigen) | 46-55 durch (eigen) | 56-60 durch (eigen)",
+ "kind": "test",
+ "lange_schritte": "Schritte über 5 ms (allein, nicht teilbar): T126 428 ms, T26a 58 ms, T25j 54 ms, T25b 45 ms, S29 42 ms, T26b 34 ms, T25c 23 ms, T25g 17 ms, T25f 15 ms, T25e 13 ms",
+ "lernen_faelle": "Staub/Essenz/Splitter 205 Fälle [24 Std.: >1,10 0/1] | Stoff 9 Fälle | Leder 1 Fälle | Erz/Barren/Stein 3 Fälle | Kräuter 5 Fälle | Tränke/Verbrauch 25 Fälle | Ausrüstung grün 21 Fälle | Sonstiges 40 Fälle",
+ "lernen_faktor": "vorgerechnet 3 · am Stück 0 · letzte Rechnung genommen 1388",
+ "lernen_grenzen": "11083: Min 2|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t · Normal 4|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 40|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t · Max 5|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 50|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+ "lernen_grenzen_2": "11082: Min 2|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t · Normal 18|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t 24|TInterf",
+ "lernen_kauf": "Entzaubern DE30b: Mindestgewinn je Gruppe 20/25/30 % (gut gemessen/ungemessen – Tabelle verlässlich: 20/schlecht), höchstens 90 % vom Wert, Sicherheitsmarge 10 % (N 1694), kein Budget",
+ "lernen_kauf_2": "Flip Marge 20 % (N 12), Budget 12|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t 78|TInterface\\MoneyFrame\\UI-Silv",
+ "lernen_korrektur": "consum Dauer 0.49 Chance 0.65 (N 24) | de Dauer 0.30 Chance 0.76 (N 115) | gear2 Dauer 0.49 Chance 0.49 (N 21) | misc Dauer 0.34 Chance 0.62 (N 40)",
+ "lernen_speicher_kb": "49",
+ "markt_index": "+3.1/+5.8",
+ "markt_kern": "MARKT-KERN (Ü1): |   Weg flip: Fälle 0 · Treffer - · mittlerer Fehler - · lernt |   Weg snipe: Fälle 32 · Treffer 63 % · mittlerer Fehler 12 % · frei (unter Ziel 70 %) |   Weg de: Fälle 12 · Treffer 83 % · mittlerer Fehler - · lernt",
+ "markt_kern_2": "  Weg craft: Fälle 0 · Treffer - · mittlerer Fehler - · lernt |   Weg vendor: Fälle 3 · Treffer 100 % · mittlerer Fehler 0 % · lernt |   MA1 eigene Auktionen geprüft 3 · Fehlerquote 100 % |   MA3 Händlerpreise vom Spiel bestätigt 5740 · abweichend von der Tabelle 0",
+ "markt_kern_3": "  MA4 Band 1-25: messe noch (0 von 5 Tagen in der Kette mit ≥ 20 Paaren; 0 Items) |   MA4 Band 26-45: messe noch (0 von 5 Tagen in der Kette mit ≥ 20 Paaren; 0 Items) |   MA4 Band 46-60: messe noch (0 von 5 Tagen in der Kette mit ≥ 20 Paaren; 0 Items)",
+ "markt_kern_4": "  MR4 LAGE-ZEILE (Markt-Reiter > Kopf oben, 1. Zeile; Bänder als farbige Abschnitte): Marktrichtung je Stufe: noch zu wenig Daten (0 von 5 Tagen) |   RK6 ANNAHME fällt 5 %/Tag, Spitze = verkaufen, ruhig/steigt 0 % · gemessen: noch keine zwei Tage mit belegtem Band",
+ "markt_kern_5": "  MR7 nächstes Login vorhergesagt vs. wirklich (ANNAHMEN 50 % je Wochentag, einige Tage = 2, gespielt ab 10 Min.): Woche 2026-47: 2 von 2 · Woche 2026-48: 7 von 7",
+ "markt_kern_6": "  V4 Band 1-25: Tageszyklus nicht belegt (0 % gleich) · Wochenzyklus nicht belegt (0 % gleich) (ANNAHMEN ±1 %, ≥ 20 Werte; nur Messung) |   V4 Band 26-45: Tageszyklus nicht belegt (0 % gleich) · Wochenzyklus nicht belegt (0 % gleich) (ANNAHMEN ±1 %, ≥ 20 Werte; nur ",
+ "markt_kern_craft": "Weg craft: Fälle 0 · Treffer - · mittlerer Fehler - · lernt",
+ "markt_kern_de": "Weg de: Fälle 12 · Treffer 83 % · mittlerer Fehler - · lernt",
+ "markt_kern_flip": "Weg flip: Fälle 0 · Treffer - · mittlerer Fehler - · lernt",
+ "markt_kern_ma1": "MA1 eigene Auktionen geprüft 3 · Fehlerquote 100 % | MA3 Händlerpreise vom Spiel bestätigt 5740 · abweichend von der Tabelle 0",
+ "markt_kern_snipe": "Weg snipe: Fälle 32 · Treffer 63 % · mittlerer Fehler 12 % · frei (unter Ziel 70 %)",
+ "markt_kern_vendor": "Weg vendor: Fälle 3 · Treffer 100 % · mittlerer Fehler 0 % · lernt",
+ "markt_kern_wege": "Weg flip: Fälle 0 · Treffer - · mittlerer Fehler - · lernt | Weg snipe: Fälle 32 · Treffer 63 % · mittlerer Fehler 12 % · frei (unter Ziel 70 %) | Weg de: Fälle 12 · Treffer 83 % · mittlerer Fehler - · lernt",
+ "markt_kern_wege_2": "Weg craft: Fälle 0 · Treffer - · mittlerer Fehler - · lernt | Weg vendor: Fälle 3 · Treffer 100 % · mittlerer Fehler 0 % · lernt",
+ "markt_netz": "an",
+ "markt_wellen": "5-25 offen (10 Tage, Index 1.52) | 26-35 offen (10 Tage, Index 1.13) | 36-45 offen (10 Tage, Index 1.10) | 46-55 durch (10 Tage, Index 1.02) | 56-60 durch (10 Tage, Index 0.92)",
+ "markt_zeilen": "Heute 10 | Mein Lager 20 | Flippen 20 | Händler 0 | Lücken - | Überfüllt - | Trends - | Unter Ø30 - | Entzaubern -",
+ "nicht_automatisiert": "3",
+ "prognose_brier": "0.387 (309)",
+ "prognose_dauer": "0.12 (153)",
+ "prognose_dauer_gruppe": "Staub/Essenz/Splitter 0.12 · Faktor 2: 14 % · später 12 % (102) BIAS | Tränke/Verbrauch 0.12 · Faktor 2: 7 % · später 13 % (15) | Sonstiges 0.38 · Faktor 2: 21 % · später 38 % (24) BIAS",
+ "prognose_de_faktoren": "2:1:a Chance 1.01 × Menge 1.01 × Rest (Preis u. a.) 0.99 = 1.01 | 2:3:a Chance 0.98 × Menge 1.01 × Rest (Preis u. a.) 1.04 = 1.03 | 2:4:a Chance 1.02 × Menge 1.01 × Rest (Preis u. a.) 0.94 = 0.97 | 2:5:a Chance 1.01 × Menge 1.02 × Rest (Preis u. a.) 0.93 = 0.96",
+ "prognose_de_faktoren_2": "2:6:a Chance 1.01 × Menge 1.01 × Rest (Preis u. a.) 0.98 = 1.00",
+ "prognose_doppel": "0",
+ "prognose_entzaubern": "2:1:a 1.01 (754), 2:3:a 1.03 (68), 2:4:a 0.97 (1330), 2:5:a 0.96 (222), 2:6:a 1.00 (349)",
+ "prognose_erloes": "1.00 (162)",
+ "prognose_faelle": "3000/2882/1",
+ "prognose_kauf": "Einstellen/Flip: 12, mit Gewinn 25 %, Gewinn je Gold 0.00 · Entzaubern: 1694, mit Gewinn 36 %, Gewinn je Gold 0.26",
+ "prognose_ketten": "180/114/1.00/0.99",
+ "prognose_klasse80": "0/45",
+ "prognose_m1": "ReplicateItems,GetNumReplicateItems,GetReplicateItemInfo,GetReplicateItemTimeLeft",
+ "prognose_m2": "Ware auctionID:n,containsAccountItem:b,containsOwnerItem:b,itemID:n,numOwnerItems:n,owners,quantity:n,timeLeftSeconds:n,totalNumberOfOwners:n,unitPrice:n",
+ "prognose_m2_2": "Ausrüstung auctionID:n,buyoutAmount:n,containsAccountItem:b,containsOwnerItem:b,containsSocketedItem:b,itemKey:t,itemLink:s,owners,quantity:n,timeLeft:n,totalNumberOfOwners:n",
+ "prognose_p_diagnose": "11138 48% 7/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11138 52% 7/0 - (Abbruch) | 11083 52% 80/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11138 49% 7/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11083 49% 80/80 1.00 (Rechnung/Meldung (alles verkauft), inv)",
+ "prognose_p_diagnose_2": "11138 47% 7/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11083 47% 133/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11083 47% 168/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11138 47% 7/0 0.00 (Ablauf (Briefkasten, nichts verkauft))",
+ "prognose_p_diagnose_3": "11134 47% 27/0 0.00 (Ablauf (Briefkasten, nichts verkauft)) | 11082 47% 4/4 ",
+ "prognose_pr1": "abgebrochen 20/unterboten 2 · neu 45 % (309) · alt 43 % (329)",
+ "prognose_pr2": "149/78/95/57",
+ "prognose_preisstufe": "≤ 0,90: verkauft 43 % (N 40) | 0,90–0,97: verkauft 41 % (N 45) | 0,97–1,03: verkauft 56 % (N 102) | 1,03–1,10: verkauft 54 % (N 25) | > 1,10: verkauft 51 % (N 97)",
+ "prognose_speicher_kb": "223",
+ "prognose_wann": "Wann verkaufen: noch keine ausgewerteten Hinweise",
+ "prognose_zuverlaessigkeit": "0–20 %: 12 Fälle, vorhergesagt Ø 12 %, verkauft 75 % | 20–40 %: 49 Fälle, vorhergesagt Ø 33 %, verkauft 67 % | 40–60 %: 83 Fälle, vorhergesagt Ø 50 %, verkauft 51 % | 60–80 %: 71 Fälle, vorhergesagt Ø 67 %, verkauft 52 %",
+ "prognose_zuverlaessigkeit_2": "80–100 %: 94 Fälle, vorhergesagt Ø 97 %, verkauft 36 %",
+ "results": [
+  {
+   "bereich": "B",
+   "ergebnis": "v0.65.609, Interface 16001, modernes AH, Sprache deDE",
+   "id": "S01",
+   "ms": "0.0",
+   "name": "Grundlagen: Version und Client",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "S02",
+   "ms": "0.0",
+   "name": "Grundlagen: Auktionshaus offen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "S03",
+   "ms": "0.0",
+   "name": "Grundlagen: Server-Funktionen vorhanden",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "5 % beim Verkauf, Einzahlung zurück (dieser Client: WoW Forever)",
+   "id": "S04",
+   "ms": "0.0",
+   "name": "Grundlagen: AH-Gebühr WoW Forever",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja",
+   "id": "S05",
+   "ms": "0.0",
+   "name": "Grundlagen: Spielversion (GoldSentinelGame)",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T20",
+   "ms": "0.0",
+   "name": "Scan: Markt-Scan",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "7701 Items, 7527 mit Marktwert, 19 auffällig billig (werden ausgeblendet)",
+   "id": "T21",
+   "ms": "0.0",
+   "name": "Scan: Marktdaten plausibel",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "S08",
+   "ms": "0.0",
+   "name": "Oberfläche: Fenster öffnen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25a",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Übersicht",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25b",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Kaufen -> Einkauf",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25c",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Kaufen -> Sniper",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25d",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Kaufen -> Wächter",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25e",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Kaufen -> Schnäppchen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25f",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Verkaufen -> Einstellen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25g",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Verkaufen -> Meine Auktionen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25h",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Markt -> Markt",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25i",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Markt -> Watchlist",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25j",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Buchhaltung",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T25k",
+   "ms": "0.0",
+   "name": "Oberfläche: Reiter Credits",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Thoriumpfeile",
+   "id": "T26a",
+   "ms": "0.0",
+   "name": "Oberfläche: Preisverlauf-Fenster",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T26b",
+   "ms": "0.0",
+   "name": "Oberfläche: Optionen, Hilfe, Einkaufslisten",
+   "status": "OK"
+  },
+  {
+   "bereich": "F",
+   "ergebnis": "18 Wechsel ohne Fehler, zurück auf Automatisch (Deutsch). Fehlende Item-Namen: enUS 17/200, frFR 17/200, esES 17/200, esMX 17/200, ptBR 17/200, itIT 200/200, ruRU 17/200, koKR 17/200, zhCN 17/200, zhTW 17/200",
+   "id": "T112",
+   "ms": "0.0",
+   "name": "Oberfläche: Sprachwechsel (alle Sprachen, mehrfach)",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "S23",
+   "ms": "0.0",
+   "name": "Oberfläche: Knopf an der Minikarte",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "7701 Einträge",
+   "id": "S24",
+   "ms": "0.0",
+   "name": "Auswertungen: Marktliste",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Thoriumpfeile",
+   "id": "T15",
+   "ms": "0.0",
+   "name": "Auswertungen: Suche nach Namen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "173 Funde",
+   "id": "S26",
+   "ms": "0.0",
+   "name": "Auswertungen: Unter Händlerpreis",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "0 Funde",
+   "id": "S27",
+   "ms": "0.0",
+   "name": "Auswertungen: Unter Entzauberwert",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "0 Markt-Zeilen geprüft",
+   "id": "S28",
+   "ms": "0.0",
+   "name": "Auswertungen: Plausibilität (Ü3)",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "20 Items geprüft, je Weg eine Zahl (Entzauber-Anzeigen = Entzauber-Grenze, API = bester Weg)",
+   "id": "S29",
+   "ms": "0.0",
+   "name": "Auswertungen: Ein \"Lohnt bis\" je Item (RK2-A)",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "75/20/5, 20 geteilte übernommen, Staub jetzt 78.3 %",
+   "id": "S30",
+   "ms": "0.0",
+   "name": "Auswertungen: Entzaubern: Startwerte und Teilen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "0 Funde",
+   "id": "S31",
+   "ms": "0.0",
+   "name": "Auswertungen: Gebote",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "266 Funde",
+   "id": "S32",
+   "ms": "0.0",
+   "name": "Auswertungen: Flips",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "68 Items, 26g 24s 44c",
+   "id": "T60",
+   "ms": "0.0",
+   "name": "Auswertungen: Vermögen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Gestern: nichts gebucht   |   7 Tage: +1 15 94   |   Gold (alle Figuren): 64 98 17 (-4 seit gestern, heute ohne Handel)",
+   "id": "S34",
+   "ms": "0.0",
+   "name": "Auswertungen: Tagesbilanz",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "408 Verkäufe, 122 Items in der Statistik",
+   "id": "S35",
+   "ms": "0.0",
+   "name": "Auswertungen: Buchhaltung",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "2 Items, 20c",
+   "id": "S36",
+   "ms": "0.0",
+   "name": "Auswertungen: Händler-Verkauf (nur Liste)",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Taschen-Item Flickwerkgürtel: 15 Zeilen (Weg: TooltipDataProcessor+Set*)",
+   "id": "T73",
+   "ms": "0.0",
+   "name": "Auswertungen: Tooltip",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "7701 Items: 6393 sicher, 772 unsicher (Mondpreise/selten), 50 vollständige Scans",
+   "id": "T14",
+   "ms": "0.0",
+   "name": "Auswertungen: Verkaufbarkeit",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "8 Vorschläge, zusammen ca. 87s 82c, Kapital 6g 89s 95c von 51g 14s 93c",
+   "id": "T72",
+   "ms": "0.0",
+   "name": "Auswertungen: Heute tun",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "S41",
+   "ms": "0.0",
+   "name": "Server: Kein Scan im Hintergrund",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T32",
+   "ms": "0.0",
+   "name": "Server: Einkauf: Kategorie-Suche",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "id": "T33",
+   "ms": "0.0",
+   "name": "Server: Einkauf: Angebote eines Items",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Silberrute: 29 Angebote, Vorschlag 5s 99c (0.8 Sek.)",
+   "id": "T48",
+   "ms": "0.0",
+   "name": "Server: Verkaufen: Preisprüfung",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Thoriumpfeile: 5 Angebote gelesen (günstigstes 34c je Stück, Max 33c je Stück), kein Treffer (2.3 Sek.)",
+   "id": "T40",
+   "ms": "0.0",
+   "name": "Server: Sniper: Suche (kauft nichts)",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Runde fertig in 3.3 Sek., 0 Schnäppchen gefunden",
+   "id": "T45",
+   "ms": "0.0",
+   "name": "Server: Wächter: eine Runde (kauft nichts)",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "1 eigene Auktionen",
+   "id": "T51",
+   "ms": "0.0",
+   "name": "Server: Eigene Auktionen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Kaufen/Einstellen gesperrt, Server-Befehle werden nur protokolliert",
+   "id": "S48",
+   "ms": "0.0",
+   "name": "Handel (simuliert): Schutz aktiv",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Abgenutzte Drachenschuppe: 24 Angebote (Ware)",
+   "id": "S49",
+   "ms": "0.0",
+   "name": "Handel (simuliert): Angebote laden",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "würde 1x Abgenutzte Drachenschuppe kaufen (Preisanfrage abgefangen)",
+   "id": "T35",
+   "ms": "0.0",
+   "name": "Handel (simuliert): Sofortkauf",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "grund": "Waren haben keine Gebote",
+   "id": "T36",
+   "name": "Handel (simuliert): Gebot",
+   "status": "SKIP"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "würde 1x Abgenutzte Drachenschuppe für 4s 99c kaufen (abgefangen, 3.0 Sek.)",
+   "id": "T41",
+   "ms": "0.0",
+   "name": "Handel (simuliert): Sniper-Kauf",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "würde 1x Flickwerkgürtel für 64c einstellen (abgefangen)",
+   "id": "T49",
+   "ms": "0.0",
+   "name": "Handel (simuliert): Einstellen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "würde 7x Kleiner leuchtender Splitter abbrechen (abgefangen)",
+   "id": "T51b",
+   "ms": "0.0",
+   "name": "Handel (simuliert): Abbrechen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "5 Befehle abgefangen, Gold unverändert",
+   "id": "S55",
+   "ms": "0.0",
+   "name": "Handel (simuliert): Nichts wirklich ausgeführt",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "grund": "Einbindung in den Optionen aus",
+   "id": "T27",
+   "name": "Einbindung ins Auktionshaus",
+   "status": "SKIP"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Start true, Preis da true, Bestätigt true (nur Protokoll)",
+   "id": "T37",
+   "ms": "0.0",
+   "name": "Warenkauf simuliert",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Bestätigen 0, Kauf/Gebot 0, Vorab-Reservierungen 0",
+   "id": "T42",
+   "ms": "0.0",
+   "name": "Sniper-Vorab-Reservierung kauft nie ohne Klick",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "0 Einstell-Befehle nur im Protokoll, Serie beendet",
+   "id": "T50",
+   "ms": "0.0",
+   "name": "Serie einstellen",
+   "status": "OK"
+  },
+  {
+   "bereich": "B",
+   "ergebnis": "Status liegen, Abbrechen-Versuche 0 (-) · fest: 10g gegen 5g unterboten, 1c Abstand liegen",
+   "id": "T52",
+   "ms": "0.0",
+   "name": "Unterboten",
+   "status": "OK"
+  },
+  {
+   "bereich": "H",
+   "ergebnis": "mittlere der 3 längsten Portionen 8.0 ms (längste ohne Bereinigung 9.3 ms, höchstens 16) · ui:chartlist 9 ms (Schritt 9.2 ms bis Names.lua:240, +31 KB), names:exact 8 ms (Schritt 4.8 ms bis Names.lua:696, +10 KB) in 606 Frames · über 8 ms: 2, davon mit Speicherbereinigung 0 · Bilder mit Speic…",
+   "erwartet": "<= 8 ms, längste <= 16 ms",
+   "id": "T126",
+   "ms": "0.0",
+   "name": "Scan-Auswertung in Portionen",
+   "status": "FEHLER"
+  },
+  {
+   "bereich": "H",
+   "ergebnis": "7 Schritte, längste Lücke 21 ms (Nachlauf)",
+   "id": "T410",
+   "ms": "0.0",
+   "name": "T-VM1 Vollscan-Messung: alle Schritte mit ms und längste Lücke",
+   "status": "OK"
+  },
+  {
+   "bereich": "H",
+   "ergebnis": "längste Lücke 21 ms",
+   "id": "T411",
+   "ms": "0.0",
+   "name": "T-VM2 Vollscan: kein Schritt und keine Lücke über 1 s",
+   "status": "OK"
+  },
+  {
+   "bereich": "H",
+   "ergebnis": "längste eigene Arbeit je Bild 9 ms (Verfolgung V4) · Takt: 3712 Bilder · längstes 8.6 ms (fullscan) · über 5/16/40 ms: 123/0/0 · Abgabe nicht möglich 13 (UI_Main.lua:1574, Vollscan.lua:1815) · gescheitert 0 · Frames über 33 ms 0 von 6051 · längstes ganzes Bild 21 ms (Nachlauf; eigene Ar…",
+   "id": "T458",
+   "ms": "0.0",
+   "name": "T-VF1 Vollscan ruckelfrei: eigene Arbeit je Bild in keinem Schritt über 16 ms (Ziel ≤ Budget); fremde Zeit als Hinwei…",
+   "status": "OK"
+  },
+  {
+   "bereich": "H",
+   "ergebnis": "21 ms im Schritt Nachlauf · eigene Arbeit 7 ms · Rest 15 ms (Spiel/andere Addons) · längstes Bild beim Einlesen 20 ms: Ereignisse 34 (REPLICATE_ITEM_LIST_UPDATE 28, GET_ITEM_INFO_RECEIVED 5, QUEST_LOG_UPDATE 1) · AH-Fenster offen · Auktion 24000 -> 24125 von 323055 · Speicher +567 KB · Koste…",
+   "id": "T914",
+   "ms": "0.0",
+   "name": "VS-WER: längstes ganzes Bild im Vollscan – eigene Arbeit, Rest (Spiel/andere Addons), Speicher je Addon",
+   "status": "OK"
+  },
+  {
+   "bereich": "H",
+   "ergebnis": "1. Vollscan der Sitzung · Abfall 0 KB · bleibender Zuwachs AHSentinel 32121 KB (eigener Speicher, bewertet; ganzer Lua-Speicher aller Addons + Spiel 32237 KB, Auskunft; Testhilfe: volle Bereinigung vor/nach dem Scan) · HINWEIS: einmaliges Wachsen im 1. Scan (Daten/Puffer, z. B. Item-Liste, Verlau…",
+   "id": "T459",
+   "ms": "0.0",
+   "name": "T-VF2 Vollscan-Speicher: ABFALL ≤ 30 MB (erster Scan der Sitzung) bzw. ≤ 10 MB (ab dem zweiten), bleibender Zuwachs …",
+   "status": "OK"
+  },
+  {
+   "bereich": "D",
+   "grund": "nur im alten Client (Classic Era, TBC)",
+   "id": "T98",
+   "name": "Server-Wege altes AH",
+   "status": "SKIP"
+  },
+  {
+   "bereich": "I",
+   "ergebnis": "15 Namen geprüft, alle sicher und unverändert",
+   "id": "T899",
+   "ms": "0.0",
+   "name": "TAINT-1: wichtige Blizzard-Globale nach dem Lauf unverdorben (issecurevariable) und unverändert – die Testroutine bes…",
+   "status": "OK"
+  },
+  {
+   "bereich": "I",
+   "ergebnis": "445 ms (bei T126; eigene Arbeit 428 ms (Testroutine 428, Aufgaben 0), Rest 17 ms Spiel/Umgebung)",
+   "id": "T722",
+   "ms": "0.0",
+   "name": "T-TB168-9 längstes Bild während der Testroutine (Messung, Ziel ≤ 16 ms; Hinweis vorher im Chat)",
+   "status": "OK"
+  },
+  {
+   "bereich": "I",
+   "ergebnis": "5 Einträge, unverändert",
+   "id": "T913",
+   "ms": "0.0",
+   "name": "SYNC-BUCH: gemeinsames Adressbuch von GoldSentinelSync nach dem Lauf genau wie vorher (keine Testnamen, kein geändertes…",
+   "status": "OK"
+  },
+  {
+   "bereich": "I",
+   "ergebnis": "keine doppelten IDs",
+   "id": "T174",
+   "ms": "0.0",
+   "name": "Testfall-IDs eindeutig",
+   "status": "OK"
+  },
+  {
+   "bereich": "I",
+   "ergebnis": "gesperrte Scan-Starts 0",
+   "id": "T766",
+   "ms": "0.0",
+   "name": "TB188-7 echte Markt-/Vollscans während der Testroutine gesperrt (Anzahl gesperrter Starts)",
+   "status": "OK"
+  },
+  {
+   "bereich": "I",
+   "ergebnis": "7 Befehle nur protokolliert, echte Aktionen: Warteschlange leer",
+   "id": "T157",
+   "ms": "0.0",
+   "name": "Nichts wirklich ausgeführt (Gold, Post, Händler, Sync, Kanal)",
+   "status": "OK"
+  }
+ ],
+ "sandbox": "OK",
+ "schritte_16": "8 Schritte über 16 ms: T126 428, T26a 58, T25j 54, T25b 45, S29 42, T26b 34, T25c 23, T25g 17",
+ "sk1_a": "0/0/0",
+ "sk1_b": "0/0/0",
+ "sk1_c": "1/1/0",
+ "sk1_d": "0/0/0",
+ "sk1_e": "25/8/17",
+ "sk1_f": "30/18/12",
+ "sk1_g": "1/1/0",
+ "sk1_h": "0/0/0",
+ "sk1_i": "1/1/0",
+ "sk1_j": "0/0/0",
+ "sk1_k": "0/0/0",
+ "sk1_m": "0/0/0",
+ "sk1_n": "69/56/13",
+ "sk1_o": "0/0/0",
+ "sk1_p": "0/0/0",
+ "sk1_q": "1/1/0",
+ "sk1_r": "5/5/0",
+ "speicher_kb": "208341",
+ "sync_queue": "leer",
+ "teil": "server",
+ "testort": "Undercity / Undercity · Namensplaketten in Sicht 0 · Ping 31/31 ms · 73 Bilder/s",
+ "time": 1796656464,
+ "version": "0.65.609",
+ "vollscan_abbruch": "0.44 (15/34)",
+ "vollscan_abbruch_echt": "de 0.34 (15/44)",
+ "vollscan_absatz": "1124/1491",
+ "vollscan_addon_kb": "-",
+ "vollscan_api": "ProfessionSentinel/PriceSource.lua:795 (scan) 0.1 ms, +7 KB",
+ "vollscan_bild": "keine Bilder über 33 ms",
+ "vollscan_empfaenger": "keiner über 1 ms",
+ "vollscan_fps": "Bilder/s laut Spiel (Mittelwert) und längstes Bild je Schritt: Warten auf Server Ø 95 / min 80 · längstes Bild 18 ms | Ereignis-Aufruf Ø 97 / min 97 · längstes Bild 11 ms | Einlesen Ø 82 / min 80 · längstes Bild 20 ms | Verdichtung Ø 84 / min 82 · längstes Bild 17 ms",
+ "vollscan_fps_2": "Verfolgung V4 Ø 87 / min 86 · längstes Bild 18 ms | Preisverlauf+Neuaufbau Ø 88 / min 88 · längstes Bild 17 ms | Nachlauf Ø 79 / min 75 · längstes Bild 21 ms",
+ "vollscan_haenger": "keiner > 1 s",
+ "vollscan_luecke": "21 ms (Nachlauf) · Speicherbereinigung nein · Ereignis keins (> 16 ms) · Aufgaben 6 ms (cache:today:10, 0 Schritte) · Bild: eigene Arbeit 7 ms (Aufgaben 6, davon Lesen beim Server 0.0, Ereignisse 1 in 4 Aufrufen, Skripte/Zeitgeber 0) · Rest 15 ms (Spiel/andere Addons) · Ite",
+ "vollscan_luecke_2": "m-Antworten 1 · Speicher 888480 -> 889088 KB (+609, davon eigener 299 KB) · danach bereinigt 0 KB",
+ "vollscan_m1b": "Stufe 1: 0.4–0.4 Std. (1) | Stufe 2: 0.6–2.0 Std. (51) | Stufe 3: 0.0–10.0 Std. (52) | Stufe 4: 0.6–23.5 Std. (13)",
+ "vollscan_m1c": "15 Min.→neue Liste (258076, 14.1s) | 405 Min.→neue Liste (257057, 15.4s) | 15 Min.→neue Liste (262519, 17.1s) | 1163 Min.→neue Liste (200404, 15.3s) | 15 Min.→neue Liste (199727, 13.6s) | 16 Min.→neue Liste (200625, 14.9s) | 16 Min.→neue Liste (200985, 15.4s)",
+ "vollscan_m1c_2": "16 Min.→neue Liste (202430, 15.3s) | 1166 Min.→neue Liste (313129, 17.2s) | 82 Min.→keine Antwort (0, 90.0s) | 19 Min.",
+ "vollscan_m1d": "323055;323050;3139;1.7;2733;7206;26123;0",
+ "vollscan_messung": "Warten auf Server 23319/18 | Ereignis-Aufruf 0/1 | Einlesen 33423/20 | Verdichtung 688/17 | Verfolgung V4 5226/18 | Preisverlauf+Neuaufbau 482/17 | Nachlauf 0/21",
+ "vollscan_neu": "Einlesen 49084 · Nachlauf 15906 · Warten auf Server 13474 · Verfolgung V4 8809 · Verdichtung 7433",
+ "vollscan_probe": "längstes Bild beim Einlesen 20 ms: Ereignisse 34 (REPLICATE_ITEM_LIST_UPDATE 28, GET_ITEM_INFO_RECEIVED 5, QUEST_LOG_UPDATE 1) · AH-Fenster offen · Auktion 24000 -> 24125 von 323055 · Speicher +567 KB · Kosten der Messung je Bild höchstens 0.12 ms, Summe 92.3 ms in 6052 Bil",
+ "vollscan_probe_2": "dern",
+ "vollscan_speicher": "799283->880177 KB, GC 0",
+ "vollscan_ueber33": "0/6051",
+ "vollscan_verdichtung": "Verdichtung kompakt, Scan 1 seit dem Laden: 7206 Items · Zusammenfassungen 3003 KB · Bestpreise 1344 KB · Satz neu",
+ "zeitpunkt_items": "7601",
+ "zeitpunkt_quote": "buy 72 % (50) / wait 44 % (9) / sell 74 % (50) / notnow 59 % (49) AUS"
+}
