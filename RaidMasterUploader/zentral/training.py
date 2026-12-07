@@ -300,6 +300,11 @@ class Training:
             self.log(hist_fest.zeile(m3["fest"]))
             if m3["fest"].get("schwachstellen") is not None:
                 self.log(hist_fest.schwach_zeile(m3["fest"]["schwachstellen"]))
+        lz = dict(m3.get("laufzeit_s") or {})
+        teile_f = (m3.get("fest") or {}).get("dauer_s") or {}
+        self.log("Training Laufzeit (s): Verlauf-Training " + f"{t_verlauf:.0f}; " + ", ".join(f"{k} {v:.0f}" for k, v in lz.items())
+                 + (" – darin feste Menge: " + ", ".join(f"{k} {v:.0f}" for k, v in teile_f.items()) if teile_f else "")
+                 + f"; gesamt {erg['dauer_s']:.0f}.")
         return "uebernommen" if erg.get("uebernommen") or m3.get("uebernommen") else "gerechnet"
 
     def _klassen(self) -> dict[int, str]:
@@ -351,10 +356,19 @@ class Training:
             alt = (json.loads(self.api.blob_text(sha).decode("utf-8")).get("modell3") or {}) if sha else {}
         except (ValueError, AttributeError):
             alt = {}
+        lz: dict[str, float] = {}                                          # HINWEIS TRAIN-LAUFZEIT: Laufzeit je Teil
+        uhr = [self.clock()]
+
+        def schritt(name):
+            jetzt = self.clock()
+            lz[name] = round(jetzt - uhr[0], 1)
+            uhr[0] = jetzt
         faelle_alle, info = hist_train.lies_historie(self.api, self.log, min_werte=1)   # Entscheid 08:19: ALLE Items (ab 1 Punkt im Fenster)
+        schritt("laden_geschichte")
         faelle_h = [f for f in faelle_alle if f[10] >= hist_train.FENSTER_MIN_WERTE]   # bisherige Rechnung unverändert (dichte Fälle)
         preise = info.pop("preise_je_item", None)                           # TRAIN-TREFFER: nur Messung, nicht ins Ergebnis
         m3 = hist_train.trainieren3(faelle_h)
+        schritt("modell3")
         m3.update(info)
         m3["verlauf"] = (hist_train.pruef_verlauf(faelle_v, tuple(m3["w"]), m3.get("gruppen") or {}) if m3.get("w")
                          else {"pruef": 0, "zaehlt": False, "besser": None})
@@ -362,6 +376,7 @@ class Training:
         m3["uebernommen"] = bool(m3.get("besser") and (v["besser"] if v["zaehlt"] else True))
         if m3.get("besser") and v["zaehlt"] and not v["besser"]:
             m3["grund"] += "; Verlauf NICHT besser -> Verlauf entscheidet, Startwerte bleiben"
+        schritt("verlauf_tor")
         kl: dict = {}
         try:                                                                   # ITEM-KLASSE: nur messen (Plan 0335), stoppt nichts
             kl = self._klassen()
@@ -369,6 +384,7 @@ class Training:
         except Exception as e:  # noqa: BLE001
             self.log(f"Training: Item-Klasse – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne Klassen weiter.")
             m3["item_klasse"] = {"gemessen": False, "fehler": type(e).__name__}
+        schritt("klassen")
         try:                                                                   # MESSAUFTRAG TRAIN-TREFFER: nur messen, stoppt nichts
             m3["treffer"] = hist_train.treffer(faelle_h, m3, kl, preise)
         except Exception as e:  # noqa: BLE001
@@ -385,8 +401,10 @@ class Training:
                     allianz += [f for f in a if f[0] + 25 * 3600 < hist_fest.PRUEFMENGE["von"]]
             except Exception as e:  # noqa: BLE001
                 self.log(f"Training: Allianz-Fälle nicht lesbar ({type(e).__name__}) – ohne Allianz-Messung.")
+            schritt("treffer_und_allianz_laden")
             fest = hist_fest.lauf(faelle_alle, alt.get("fest"), kl, allianz)
             del allianz
+            schritt("feste_menge")
             m3["grund_vorher"] = m3.get("grund")
             if fest.get("uebernommen"):                                      # Verlauf-Tor bleibt als Veto (eigene Scans/Verlauf, Bericht C)
                 kd = fest["kandidat"]
@@ -407,6 +425,8 @@ class Training:
         if m3["uebernommen"]:
             m3["m7_stand"] = int(neuester)
             m3["m7"] = {str(i): m for i in sm.reihen if (m := sm.m7(i, neuester))}
+        schritt("rest")
+        m3["laufzeit_s"] = lz
         m3["dauer_s"] = round(self.clock() - t1, 1)
         return m3
 
