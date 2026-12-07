@@ -1,4 +1,8 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
+STAFFEL 2b ERLEDIGT (Supervisor 07.12. 09:15): 2 Trainingsläufe auf 40302fc9 grün (47769768950, 47770704098: Geschichte Modell 3 w [0.1,0,0.9] 10,35 % / ±10 % 49,25 %,
+  ÜBERNOMMEN; Verlauf 0,117/0,235 ÜBERNOMMEN). ahledger.yml -> 83ebc968 GEPINNT (main mit lern-b + waechter1; 639 grün eigener Lauf). Erster Lauf 47778253558 grün:
+  "Werte 3b: … Modell 3 w [0.1, 0.0, 0.9], eigene Gruppen 4, m7 für 7595 Items"; "Prüfstein AHledger … 1 offen" (erste Zahlen ~25,5 Std. später). Rückweg 2185503f.
+  Supervisor beobachtet Live-Prüfstein und Prüfstein AHledger. training.yml/historie/waechter bleiben auf ihren Pins (gleiche Wirkung).
 AUFTRAG UPLOADER-SCHLÜSSEL (Nutzer 07.12. 08:58: "bitte auch neu setzen"; Supervisor): Der GitHub-Schlüssel "GoldSentinel Uploader 2" läuft am 09.02.2027 ab
   (Laptop hat eigenen "GoldSentinel Laptop", Ablauf 12.11.2027). Der Nutzer weiss nicht, auf welchen Rechnern "Uploader 2" eingetragen ist.
   (1) Herausfinden, OHNE Schlüssel zu lesen oder zu zeigen: je Rechner (AUSPLUSLAPTOP, DESKTOP-NVITMSE, DESKTOP-JD5SLR5, MININT-…) welchen Schlüssel-NAMEN
