@@ -261,7 +261,7 @@ class Schnell(unittest.TestCase):
         self.gh.refs[historie.ZWEIG] = self.api.commit("x", self.api.make_tree(baum))
         gesehen = []
         orig, alt_min = hist_train.faelle_aus_reihe, hist_train.FENSTER_MIN_WERTE
-        hist_train.faelle_aus_reihe = lambda iid, r: gesehen.append((iid, [x[1] for x in r])) or []
+        hist_train.faelle_aus_reihe = lambda iid, r, *_: gesehen.append((iid, [x[1] for x in r])) or []
         hist_train.FENSTER_MIN_WERTE = 1
         try:
             _f, z = hist_train.lies_historie(self.api, log=self.logs.append)
