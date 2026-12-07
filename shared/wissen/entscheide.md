@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 07.12.2026
+- (06.12. 18:26, direkt an AHS, aus Bericht 2005 übernommen) AHS Meine Auktionen: "der Platz ist egal … es muss nur stehen, wie viele Stück" -> Spalte "Billiger": "günstigstes" / "gleich mit n Stück" / "n Stück billiger" (ersetzt "Dein Platz" von 18:18, SICHT-600i).
 - 05:04 Sparbetrieb vorbei: Supervisor und AHS arbeiten wieder mit Weckern (interner Wecker + zusätzlicher stündlicher Wecker je Sitzung).
 
 ## 06.12.2026
