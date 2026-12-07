@@ -1,3 +1,29 @@
+ABNAHME 0.65.610 + BEFUNDE TESTROUTINE TR609g–n (Supervisor 07.12.2026 16:26; Testroutine des Nutzers 0.65.609 um 16:14 und 16:20)
+
+ABNAHME 0.65.610: ANGENOMMEN (609e erledigt).
+ - Zip md5 5ed227b4, addon_check OK. SN-Dateien byte-gleich mit 0.65.609 (cmp, 6 Dateien).
+ - s579_matpreis_eine_quelle: 0.65.610 PASS 10/10, Gegenprobe 0.65.609 FAIL 2/10. s578_startdatei_echt PASS 18/18.
+ - Startdatei md5 7594111d = raidmaster/startpreise/AHSentinel_Start.lua. Neuer Text in allen 10 Locale-Dateien.
+ - TT:MatCalcPrice ist jetzt die einzige Quelle für Tabelle und Rechnung (Tooltip.lua 463 ff., 514, 1815). Gut.
+
+TESTROUTINE 0.65.609 (Teil server 16:14: 68 OK / 1 FEHLER; Teil haendler 16:20: 9 OK / 0 FEHLER). Neue Befunde:
+TR609g (HOCH, Buchhaltung): SK1-e/TB138-2 Tagesbilanz 06.12.: Handel -1 · gebucht +1856398 · Lücke -1856399. Am 06.12. sind rund 185g gebucht, ohne dass Gold
+   floss – grösste Lücke überhaupt, sie macht die ganze 25-Tage-Lücke (-141140) aus. Belegen, welche Buchungen am 06.12. diesen Betrag bilden (Verdacht, zu messen:
+   Reparatur/Neubewertung, Startwerte, doppelte Rechnung oder eine Umbuchung, die als Handel zählt). Test: Tag mit dieser Buchungsart -> Lücke 0.
+TR609h (MITTEL, Ruckeln): T126 FEHLER "mittlere der 3 längsten 8.0 ms, soll <= 8". (1) Ausgabe mit zwei Nachkommastellen, sonst steht FEHLER bei "8.0 <= 8".
+   (2) Ursache: ui:chartlist 9,3 ms, ein einzelner Schritt 9,2 ms bis Names.lua:240 (+31 KB) – diesen Schritt teilen (Ziel je Schritt ≤ 8 ms).
+TR609i (MITTEL, Gold-Sicherheit, belegt 609m): MARKT-KERN Ü1 "Weg flip: Fälle 0 · lernt" und "Einstellen/Flip 12, mit Gewinn 25 %, Gewinn je Gold 0.00" –
+   trotzdem zeigt Markt › Flippen 20 Zeilen mit Kaufvorschlägen. Ohne eigenen Beleg (0 Fälle, Weg lernt) darf Flippen keinen Kauf vorschlagen, höchstens "beobachten".
+TR609j (NIEDRIG, Zahl geht nicht auf): Entzaubern "geteilte (248)", die angezeigten Gruppen summieren 2+8+0+88+25+70 = 193. Fehlende 55 benennen (Gruppen ohne
+   eigene Fälle mitzeigen oder Zahl erklären).
+TR609k (NIEDRIG, Zahl geht nicht auf): Prognose-Güte 3000 Fälle: mit Ergebnis 2882 + offen 1 + abgebrochen 20 + beiseitegelegt 28 = 2931, 69 ohne Zuordnung
+   (oder sind abgebrochene in "mit Ergebnis" enthalten? Dann so beschriften).
+TR609l (NIEDRIG): Buchhaltung "Gewinn 436276 (Erlös 1982005 − eingesetzt 1538699 − Gebühren 3218)" ergibt 440088; es fehlt DE-AUFT1 -3812. In derselben Zeile zeigen.
+TR609m (NIEDRIG, Frage): MARKT-KERN Tabellen (A2) "erstellt 16.11., Daten bis 15.11." und "alle Spieler Horde 0 / Allianz 0 Items, 1 Tage". Sollen neuere
+   Tabellen ankommen? Wenn ja: Weg belegen; wenn nein: Zeile als "Stand 16.11. (fest)" kennzeichnen.
+TR609n (NIEDRIG): SK1-d Handel mit Spielern 06.12. 14:04 Gold -30000, gebucht nichts – als "ausserhalb Handel" buchen, damit die Tagesbilanz aufgeht.
+Weiter offen (bekannt): TB138-4 Klasse 80–100 % vorhergesagt 97 %, verkauft 36 % (N 94); A7 Post-Geld 181 von 210 "anders"; SK1-n Verkaufsdauer 13 Abweichungen.
+
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
 NACHTRAG 5 SICHT-609 (Bilder des Nutzers 07.12. 16:13–16:14, 0.65.609 nach /reload, Supervisor 07.12.2026 16:14):
