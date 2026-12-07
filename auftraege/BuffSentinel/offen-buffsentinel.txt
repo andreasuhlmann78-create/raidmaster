@@ -1,4 +1,13 @@
 >>> ENTSCHEID NUTZER 07.12. 06:36: PLAN BS-PLAK3 Vorschlag A ("gelernte Rast-Unterzone") – JA, so bauen. B (feste Dorfliste) vorerst NICHT. Option "Dörfer wie Städte behandeln" Standard an, Knopf "Dorf-Liste leeren", Zeile PLAKETTE mit Grund. Tests wie im Plan + Gegenprobe 0.9.106. <<<
+
+BEFUND BS-BLOCK1 (HOCH, 07.12.2026 15:10, Supervisor – Bild des Nutzers 07.12. 15:09, BS 0.9.108): Im Spiel erscheint "BuffSentinel wurde geblockt. Die angeforderte
+Funktion ist der Blizzard-UI vorbehalten" (ADDON_ACTION_BLOCKED, Knöpfe Deaktivieren/Ignorieren). Lage: Undercity beim Auktionator, Stufe 10, Figur schläft
+(Erholung), Gruppe offen nicht erkennbar, sichtbar 3 BS-Knöpfe mit "?" (Waffensätze leer, Gear.lua) über der Aktionsleiste. Ursache unbekannt – nicht raten.
+AUFTRAG: (1) Welche geschützte Funktion? Alle Stellen prüfen, die ausserhalb von Lock()/InCombatLockdown geschützte Rahmen ändern (SetAttribute, Show/Hide,
+SetPoint/SetSize an SecureActionButtons in Gear.lua, Display.lua, Group.lua; auch Aufrufe aus OnUpdate/Ereignissen, die im Kampf laufen können; Taint durch
+Zugriff auf Blizzard-Rahmen). (2) Diag-Zeile: bei ADDON_ACTION_BLOCKED / ADDON_ACTION_FORBIDDEN die gemeldete Funktion und den letzten eigenen Schritt in die
+Diagnose schreiben (Ereignis registrieren). (3) Nachbau im Sim mit Gegenprobe. Messauftrag an den Nutzer folgt über mich: "/console taintLog 1", Fehler erneut
+auslösen, Datei Logs/taint.log (und BugSack, falls vorhanden) hochladen.
 ABNAHME 0.9.108 (BS-PLAK3 Plan A) – Supervisor 07.12. 07:17: CODE ANGENOMMEN. md5 99cabc45 = Bericht; addon_check OK (1 Warnung Messung.lua:931 wie 0.9.107, gewollt).
   Entscheid 06:36 eingehalten (Dorf-Unterzone lernen, ohne Liste, Option Standard an, "Dorf-Liste leeren", Grund in Zeile PLAKETTE, keine Namen).
   Im Spiel (Nutzer): Freiwindposten Gasthaus -> Flugpunkt (Plaketten aus?), Wegekreuz, Rasthaus Hammerfall; dazu weiter der Dungeon-Test 0.9.107 (Kampflog).
