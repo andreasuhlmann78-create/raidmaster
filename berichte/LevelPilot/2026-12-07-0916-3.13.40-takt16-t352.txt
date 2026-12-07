@@ -1,0 +1,43 @@
+LevelPilot 3.13.40 – Bericht an die Prüf-Sitzung: LP-TAKT-16 (MITTEL, T352 zuerst) und "die 4 übrigen Bilder benennen"
+Stand 07.12.2026 09:16 · umgesetzt, zur Prüfung
+Zip: announce/levelpilot__levelpilot-3.13.40.LevelPilot.zip (md5 95d03e1ba7d1cfa608b54483811560b0, 2 900 080 Bytes)
+
+1. T352 (Ingametest 01.12.: 42,1 ms) – Ursache belegt (Nachbau, Messkopie mit Zeit zwischen den sicheren Stellen, Daten 28.11.):
+- Graph:Init am Stück 10,1 ms: fast nur das Sammeln der Schlüssel aller Knoten und Kanten (pairs über ~31 500 Knoten und ~75 500
+  Kanten) VOR dem Start des Auftrags "Wegnetz laden". Das läuft auch bei jedem echten Einloggen (nicht nur in der Prüfung).
+- Graph.DataFingerprint (nur Prüfung): zwei pairs-Durchläufe vor der ersten Pause (Stück 11,3 ms); Graph.LoadFingerprint (nur Prüfung):
+  am Stück 11,6 ms. Zusammen mit Init/Wegsuche lag das in EINER Strecke ohne sichere Stelle (Nachbau 23,4 ms, Spiel 42,1 ms).
+- Behebung:
+  - Graph:Init sammelt die Schlüssel jetzt IM Auftrag mit Pausen: Knoten über ihre Nummern 1 .. nextId-1 (eigene Knoten sind
+    fortlaufend nummeriert und werden nie gelöscht – im Code geprüft: kein "G.nodes[...] = nil"; Sicherheit: passt die Zahl nicht zu
+    G.count, am Stück wie bisher), Kanten mit next() in Stücken zu 2000, nach einer Pause von vorn, wenn sich Kanten geändert haben
+    (Graph.edgeGen, wie Graph.EdgeKeys). Nie pairs über eine Tabelle, die in der Pause wachsen kann.
+  - LoadFingerprint/DataFingerprint über Nummern mit LP:Yield alle 2000; Kanten über Graph.EachEdge; keine Hilfstexte je Kante mehr
+    (vorher ~75 000 neue Texte -> im ganzen Lauf eine Speicherbereinigung von 11 MB in T375 = Bild 49 ms; jetzt T375 19,2 ms).
+  - T352: Init am Stück gemessen (Soll <= 5 ms), sichere Stellen nach Init und Wegsuche, LoadFingerprint mit Pausen.
+- Nachbau T352 jetzt: "Fingerabdruck Daten 31546/75504/497590831/36957082 · geladen in Portionen (gleich) · Init am Stück 2.1 ms · lädt:
+  Weg direct · 23 Bilder, längstes 4.7 ms". Längstes Stück von T352: 23,4 ms (3.13.39) -> 7,6 ms.
+  Erwartung im Spiel: 42 ms -> etwa 15 ms (Verhältnis Spiel/Nachbau bisher ~1,8) – Verdacht, zu messen.
+
+2. "Die 4 übrigen Bilder benennen" (Ingametest 01.12.: Takt "über 40 ms: 116, davon durch Spiel/Umgebung 112"; Feld ganzeBilder aber
+   "davon eigene Portion über 16 ms: 0") – Ursache des Widerspruchs belegt (Code):
+- GoldSentinelTakt zählt als eigen die GANZE Portion des Auftrags "Testroutine" (coroutine.resume bis Rückkehr, Takt.lua RunSlice),
+  die Routine (TR.WholeTick) nur die Summe ihrer gemessenen Abschnitte. Zeit in inneren Coroutinen (PCallY/Coop) und zwischen den
+  Abschnitten fehlt der Routine -> dort "Spiel/Umgebung" (das ist LP-TAKT-ZU1). Die 4 Bilder sind die, deren Portion laut Takt
+  über 16 ms lag, laut Routine aber nicht.
+- Neu: TR:CountFrame merkt die Portion laut Takt (Hook onPortion, mit Schritt "von–bis"); TR.WholeTick zählt Bilder über 40 ms mit
+  Takt-Portion über 16 ms und schreibt sie ins Feld ganzeBilder: "davon Portion laut Takt über 16 ms: n" + je Bild
+  "<ms>: Portion laut Takt <x> ms, davon in Abschnitten der Routine <y> ms · bei <Schritt>". Nachbau (Beispiel): "50.0 ms: Portion
+  laut Takt 29.5 ms, davon in Abschnitten der Routine 4.0 ms · bei Reisen–Grundregeln" -> Reisen/Grundregeln ist so ein Fall (innere
+  Coroutine der virtuellen Reise). T385 erweitert: erfundenes Bild 50 ms mit Takt-Portion 30 ms -> genannt "bei LPT5" (true).
+- Bitte im nächsten Ingametest: Feld ganzeBilder, Zeilen "davon Portion laut Takt über 16 ms" – das sind die Bilder mit Schritt.
+
+3. Rest LP-TAKT-16 (Schritte 16–40 ms: T21 31, T30 24, T291 24, T270 23, T292 23, T128 22, T221 21, T263 21, T234 20, Sandbox 19,
+   T267 19) – noch nicht angefasst; nächster Schritt nach den Messwerten aus Punkt 2.
+
+Prüfungen vor dem Push
+- Nachbau ganze Routine (Priester 10, Daten 28.11.): ALLE TESTS OK, längstes Bild 30,3 ms, über 40 ms 0, gesperrte Abgabe nur T353.
+  Gegenprobe 3.13.39 im selben Zeitraum: längstes Bild 27,0 ms, über 40 ms 0 (gleichwertig).
+  Zwischenstand (vor dem Entfernen der Hilfstexte je Kante): T375 49,0/41,4 ms mit Speicherbereinigung 11/5,8 MB – darum entfernt.
+- addon_check: OK. Gemeinsame Dateien GoldSentinel*.lua mit cmp gleich shared/.
+- Offline-Routine (run_offline.py, diese Zip): 40 Läufe, 40 ohne FEHLER.
