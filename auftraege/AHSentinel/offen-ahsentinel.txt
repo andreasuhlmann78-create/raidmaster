@@ -1,3 +1,9 @@
+610f (MITTEL, Supervisor 07.12.2026 16:53; Bild 16:53): Nach "Entwickler-Modus: aus" (16:38) meldet /ahs testroutine zweimal "Diese Funktion gehört zum Testmodus und
+ ist nicht freigeschaltet", während GoldSentinel im selben Chat "Testmodus: an" meldet. Ursache belegt: A:RequireDev (AHAnalyzerPro.lua:59-64) prüft den
+ Entwicklermodus (TEST-DEV1, so gewollt). Der Text ist aber falsch und verwirrt: "Testmodus" statt Entwicklermodus, und kein Weg genannt. Bitte:
+ "Nur im Entwicklermodus – einschalten mit /ahs entwickler an" (12 Sprachen). Hinweis: Mit Entwicklermodus aus laufen laut Code auch SK1, Diagnose-Protokoll und
+ Sniper-Takt nicht – die Messungen BEUTE/HAENDLER-HAENGT brauchen also den Entwicklermodus (Nutzer informiert).
+
 CLIENT-PRÜFUNG Nachtrag (Supervisor 07.12.2026 16:52; Bild 16:52, Händlerin in Undercity offen): /dump GetMerchantItemCostItem -> function => vorhanden.
  610e Zusatz: im selben Bild Derwischgürtel 22/27 viermal 15s60 (1, 2, 4, 1 Stück) als vier Zeilen – deutlicher Fall für die Regel.
 
