@@ -24,6 +24,9 @@ AUFTRAG WAECHTER-TRAIN1 (OBERSTE PRIORITÄT, Entscheid des Nutzers 08.12. 00:19/
  (z. B. W W W M, dann wieder). Umschalten auf 1:1, sobald das Wächter-Training "aufgeholt" hat – messbar festlegen und im Bericht belegen, Vorschlag Prüf-Sitzung:
  erste Übernahme nach Regel E bestanden UND zwei Läufe hintereinander mit Kennzahlen-Änderung < 1 Prozentpunkt (Gewinn-Anteil, Gewinn je Gold). Das Umschalten
  macht der Workflow selbst (Zustand in der Ergebnis-Datei), nicht von Hand. Marktwert-Training läuft in der Anlaufzeit also nur alle 8 Std. – vertretbar.
+ BERICHTIGT NUTZER 00:27: "4 Stunden durch 4 … 3× Wächter und 1× normal" -> ANLAUF = STÜNDLICH: in jedem 4-Stunden-Block 1× Marktwert (wie heute, alle 4 Std.,
+ bisherige Zeit) und in den drei übrigen Stunden je 1× Wächter. Marktwert-Takt bleibt also unverändert. Nach dem "Aufholen" (Regel oben) 1:1 alle 2 Std. im Wechsel.
+ Läuft ein Lauf länger als 1 Std. (timeout 30 Min.), fällt der nächste Wächter-Lauf aus statt zu stauen (concurrency ohne Warteschlange prüfen).
 
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
