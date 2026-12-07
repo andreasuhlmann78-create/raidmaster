@@ -14,6 +14,9 @@ AUFTRAG FARM-UI1 (MITTEL, Nutzer 18:00 "diese Anzeige ist auch nicht gerade sexy
    Beute/Std (geschätzt) und Gold/Std (sicher), EP/Std und Zeit bis Stufe (wenn LevelPilot da: dessen Wert übernehmen statt doppelt rechnen; sonst selbst aus
    PLAYER_XP_UPDATE), Verkäufe im Briefkasten (Gold, das auf Abholung wartet, Anzahl Rechnungen; bekannt aus Buchhaltung "unterwegs"/Post-Abbild), laufende eigene
    Auktionen (Anzahl/Wert), Taschen frei. Jede Zahl mit Quelle im Tooltip; geschätzt klar als ~ kennzeichnen. Kleine Grösse = nur die wichtigsten 2–3 Zahlen.
+ NUTZER 18:02: "er kann sich ja Tipps holen bei LevelPilot" -> Aufbau des LevelPilot-Fensters als Vorbild ansehen (Kopfzeile mit Stufe/EP/EP-h, Zeilen mit Symbol,
+   Fusszeile Haltbarkeit/Taschen/Ruhestein, streckbar). Nur lesen und nachbauen – LevelPilot-Code nicht ändern (eine Sitzung je Addon); gemeinsame Werte nur über
+   vorhandene Schnittstellen/GoldSentinelGame lesen.
 
 SICHT-610 Nachtrag 3 (Supervisor 07.12.2026 17:53; Bilder 17:53, Bankfigur Orgrimmar, Verkaufen › Einstellen, Dauer 24 Std.):
 610g (HOCH, Zahl falsch): Pläne: Funkelndes Mithrilrapier, Preis 28s84, Händler 25s. Anzeige: Einstellgebühr 15s · brutto 28s84 · AH-Gebühr 1s44 · Erlös 27s40 ·
