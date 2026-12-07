@@ -1,60 +1,39 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 15:27 · Uploader 2.3.44 · main 7de47e97 (TRAIN-SPEICHER) · Pins: historie/waechter e9ab457d, training+ahledger 7ac51997 -> 7de47e97 (Supervisor) · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
-- 07.12. 14:52 TRAIN-SPEICHER: Spitze 818 -> 436 MB, sauberer Abbruch, Messzeile (Bericht 1452).
-- 10:00 spiel-alle + fest1 gemeinsam auf main aabe1397 (Bericht).
-- 07.12. 09:29 A/E (feste Menge V1, Regel E) + Prüfstein im Spiel alle Items auf Prüfzweigen (Bericht 0929); 09:06 Plan Uploader-Schlüssel.
-- 07.12. 08:10 HIST-WAECHTER1 Ergänzung (a)(b)(c) auf pruefung/waechter1 (Bericht 0810).
-- 07.12. 07:59 HIST-WAECHTER1 auf pruefung/waechter1; F gemessen (0753: Allianz/30d bringen nichts); STAFFEL 2a Liste (0748).
-- 07.12. 07:47 LERNSTRATEGIE B (Prüfstein AHledger) auf pruefung/lern-b; C gemessen (Bericht 0742: Lücke = Itemauswahl).
-  Berichte 0645 (Umsetzung) und 0710 (main).
-- 2.3.38 (ZEN-500) + Teil 2 + AKT-3 angenommen 19:10 -> main b8f17c97 (Bericht 1915).
-- eigen-3 angenommen 19:35 -> main 0cdef23d. Messwerkzeug: MM-RETRY/MM-DOPPEL behoben -> 770e3375 (Bericht 1940), Lauf durch Supervisor.
+## Stand 08.12.2026 00:47 · Uploader 2.3.44 · main 7de47e97 · Pins: historie/waechter e9ab457d, training+ahledger 7de47e97 · zur Abnahme: waechter-train1 59dbff88, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
+- 08.12. 00:45 WAECHTER-TRAIN1 auf pruefung/waechter-train1 (59dbff88), Bericht 2026-12-08-0045:
+  - neues Modul waechter_training.py und Workflow waechter_training.yml;
+  - Anstoss durch den Wächter: Anlauf stündlich 3:1, nach "aufgeholt" 01/05/09/13/17/21 UTC;
+  - Marktwert-Training unverändert.
+  - Messung: heute = gelernt (1'577 Käufe, "ja" 72,1 %, je Gold 49,1 %), nicht übernommen. q* ≥ 0,60 überall; das Gehirn würde nur anheben, was verboten ist.
+- 07.12. 15:27 TRAIN-SPEICHER auf main 7de47e97; Bot-Server-Lauf 424 MB, übernommen (b920892e).
+- 07.12. 10:34 Startpreise veröffentlicht (417708e7); Plan C (startpreise.yml täglich 06:41 UTC) live.
 
 ## Gerade in Arbeit
-- 07.12. 10:34 Startpreise veröffentlicht (startpreise/AHSentinel_Start.lua, 417708e7, 7574 Items); Plan täglich automatisch (Ablauf im raidmaster-Repo, nur Lese-Schlüssel) wartet.
-- VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
+- Nichts offen in Arbeit. WAECHTER-TRAIN1 wartet auf die Abnahme durch die Prüf-Sitzung.
 
 ## Nächste Schritte (Reihenfolge)
-1. D ✓ zur Prüfung (schwach1, Bericht 1006); UPLOADER-SCHLÜSSEL nach Annahme des Plans (0906); Lernkurve täglich (feste Menge, Prüfstein AHledger, im Spiel).
-2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
-3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+1. Antworten der Prüf-Sitzung zu WAECHTER-TRAIN1 (Bericht 0045, Fragen a–c) umsetzen. Nach Annahme: cherry-pick auf main, Suite, geschützter Push, Pin melden.
+2. Prüfmenge V2 streng getrennt, sobald die Stundenreihe ≥ 12 Tage lang ist.
+3. Einzahlung exakt, sobald AHS Händlerpreise liefert (Messauftrag-Vorschlag im Bericht).
+4. UPLOADER-SCHLÜSSEL nach Annahme des Plans (0906). Lernkurve täglich: feste Menge, Prüfstein AHledger, im Spiel.
+5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
-- Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
+- Frage 8b im Bericht 0045: soll "aufgeholt" auch ohne erste Übernahme gelten, nach N stabilen Läufen? Sonst bleibt der Anlauf (stündlich) bestehen.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 07.12. 08:19 alle Items fürs Gehirn (Prüfstein, Training, feste Menge); 08:58/09:00 Uploader-Schlüssel neu setzen (nur PC/Laptop prüfen).
-- 07.12. 07:47 Teil F zuerst (mit allen Daten trainieren); 07:50/07:52 Abläufe voll automatisch, Wächter gibt nie auf (HIST-WAECHTER1).
-- 07.12. 07:39 gezielte Lernstrategie fürs Gehirn, Vorschläge A–F alle angenommen (GEHIRN-LERNSTRATEGIE1).
-- 07.12. 07:02 Frage "liegt das Gehirn rund 88 % richtig?" -> Messauftrag TRAIN-TREFFER.
-- 07.12. 05:14 (über Supervisor) fehlende Daten so bald wie möglich holen -> HIST-TEMPO2.
-- 06.12. 08:40 Wecker aus (15-Min.- und Sicherheits-Wecker gelöscht) – Arbeit nur noch auf "repo".
-- 06.12. 07:38 Preisgeschichte volles Tempo, 5 % unter max (HIST-VOLLGAS1); 01:40 arbeiten bis alles erledigt (Wecker an).
-- 05.12. 23:07/23:42 Daten für Forever EU Allianz sammeln – alle vier Märkte (pvp, normal, rp, rppvp); Geschichte erst nach Horde, einzeln.
-- 05.12. 23:42 Ledger-Daten schneller holen (AHL-HIST1-SCHNELL).
-- 05.12. 22:17/22:21 Startpreise im Addon für alle (mit Gehirn-/AHledger-Werten, Nutzung geklärt); Abmachung nie im Repo (AHL-STILL1).
-- 05.12. 21:23 Training alle 4 Std.; 21:31/21:36 Zukunft so genau wie möglich prognostizieren, HIST-TRAIN1 intensiv (Vorrang 1), PROGNOSE1 für AHS.
-- 05.12. 20:58 wieder Selbst-Wecker alle 15 Min. + Sicherheits-Wecker 60 Min.; ohne Arbeit immer zuerst ins Repo (ersetzt 17:14).
-- 05.12. 18:59 jede Stufe sofort in Betrieb (Messen Pflicht); 19:03 Verlauf darf ins Gehirn (Nutzung geklärt); 19:12 AHL-HIST1 30 Tage stückweise holen.
-- 05.12. 17:34 Gehirn schaltet nie ab, muss besser werden (GEHIRN-BESSER1); 17:41 Nutzung klärt der Nutzer selbst (geklärt 19:03).
-- 04.12. 20:12 GEHIRN-PLUS sofort (Vorrang); Lernen nur aus eigenen Scans + aktueller AHledger-Tabelle, nie aus dem Verlauf.
-- (Supervisor 03.12. 21:05: Pläne GEHIRN-PLUS + AUSWERTUNG1 v2 angenommen; Feldreihenfolge nach Position; 22:05 minBuyout/med7-Plausibilität.)
-- 03.12. 20:10 Auswertung 24/7; 20:12 AHledger-Absatz Hauptwert, Korrektur je Gruppe; 20:16 Händlersicht stufenweise; 20:18 Aktivitätsindex; 20:29 GEHIRN-PLUS.
-- 03.12. 19:41: Preisverlauf aus AHledger im privaten Daten-Repo (UP-FREMD-VERLAUF); 19:56: Weg B + Auswertung UP-AUSWERTUNG1 (Plan zuerst).
-- 03.12. ~19:47: Ort des zentralen Abrufs = eigenes privates Repo (Weg B).
-- 03.12. 19:28: AHledger zentral stündlich per GitHub Actions ins private Daten-Repo; 19:29: erst nach Abnahme veröffentlichen.
-- 03.12. 15:20/15:38: AHledger-Tabelle unter ALLEN Uploadern der Gilde teilen (UP-FREMD-TEIL).
-- 01.12. 05:05: Fremdpreise über den Uploader (UP-FREMD1).
-- 01.12. 06:22: Preise übernehmen, solange erlaubt (Stufe B bis 09.12.).
-- 01.12. 17:27 (über Supervisor): AHledger-Nutzung geklärt – Frist entfällt (UP-FREMD1-C).
+- 08.12. 00:19/00:22 Wächter aufs Gehirn, zweites Training "Wächter" (oberste Prio, WAECHTER-TRAIN1).
+- 08.12. 00:23 alle 2 Std. ein Training, abwechselnd. 00:25 "2 Stunden im Wechsel" bestätigt. Prüf-Sitzung richtet einen allfälligen cron-job ein.
+- 08.12. 00:26 Anlauf 3:1, bis das Wächter-Training aufgeholt hat.
+- 08.12. 00:27 berichtigt: Anlauf stündlich, je 4 Std. 1× Marktwert + 3× Wächter. Danach 1:1 alle 2 Std.
 
 ## Wichtig zu wissen
-- Keine eigenen AHledger-Abrufe für Tests (Hinweis Abnahme 16:55) – gespeicherte Antwort nutzen oder im Bericht zählen.
-- Repo öffentlich: keine Namen/Rechnernamen/Tokens. config.json, uploader_config.json, sync_config.json, daten_config.json nie anfassen.
-- AHledger ist seit 05.12. 23:08 aus der Cloud erreichbar (gemessen, 5 Abrufe für Plan MARKT-ALLIANZ1).
-- Schnittstelle AHSentinelFremdDB: Bericht 0645, ab 2.3.32 ohne ablauf, felder mit 8 Spalten (Bericht 2026-12-03-0504).
-- UP-FREMD1-A2 (Absatz-Vergleich) wartet auf AHS-ABS-PL2.
-- Commits: Schutzregel der Sitzung verbietet die Adresse im Befehl -> Commit mit der im Repo eingestellten Adresse.
-- Offline-Testroutine Addon: berichte/RaidMaster/offline (lua run_routine.lua; SHOWID=T210).
-- Uploader-Zip: alle Dateien direkt im Ordner ausser .json, mit Ordner-Eintrag; Tests: python3 -m pytest -q RaidMasterUploader/tests.
+- Keine eigenen AHledger-Abrufe für Tests: gespeicherte Antwort nutzen oder im Bericht zählen.
+- Repo öffentlich: keine Namen, Rechnernamen oder Tokens. config.json, uploader_config.json, sync_config.json und daten_config.json nie anfassen.
+- Abläufe: Marktwert-Training (training.yml) 03:41/07:41/… UTC; Wächter-Training (waechter_training.yml) nur über den Wächter, nie nebeneinander.
+- Lokales Messen: /home/claude/mess/lokal.py (Lese-API über den Klon des Daten-Repos), wt2.py (Wächter-Training), gegenproben.py (24 Gegenproben).
+  Diese Dateien liegen nur im Arbeitsordner.
+- Wächter-Training Ergebnis: Daten-Repo, Zweig "waechter-training", waechter_training.json (modus anlauf/wechsel, betrieb nur bei Übernahme).
+- Daten-Repo Stundenreihe 29.11. 04:00 – 07.12. 10:00 UTC (8,4 Tage), 7'328 Items.
+- Commits: git -c user.name=GoldSentinel, Trailer Co-Authored-By und Claude-Session. Tests: python3 -m pytest -q RaidMasterUploader/tests.
