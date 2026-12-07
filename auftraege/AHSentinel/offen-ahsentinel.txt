@@ -1,3 +1,14 @@
+SICHT-610 Nachtrag 3 (Supervisor 07.12.2026 17:53; Bilder 17:53, Bankfigur Orgrimmar, Verkaufen › Einstellen, Dauer 24 Std.):
+610g (HOCH, Zahl falsch): Pläne: Funkelndes Mithrilrapier, Preis 28s84, Händler 25s. Anzeige: Einstellgebühr 15s · brutto 28s84 · AH-Gebühr 1s44 · Erlös 27s40 ·
+   "Gewinn erwartet (− 90s Einstellrisiko) −62s60"; Tooltip "27s40 − 90 erwartet verlorene Einstellgebühr − 0 Einstand = −62s60".
+   Das Einstellrisiko (90s) ist 6× die Einstellgebühr (15s) – unmöglich, mehr als die Gebühr kann man nicht verlieren (ausser bei mehrfachem Neu-Einstellen, dann
+   muss die Zahl der Wiederholungen dastehen). Gegenprobe Spinnenseide im selben Fenster: Risiko = Gebühr 4s64 -> +22s27 (geht auf: 28s32 − 1s41 − 4s64).
+   Ursache belegen (Verdacht: Einheit/Wiederholungen bei Ausrüstung/Rezepten mit 1 Stück). Richtig wäre hier höchstens 27s40 − 15s = +12s40. Die Empfehlung
+   "Händler zahlt 25s – mehr als hier" bleibt trotzdem richtig. Test mit genau diesen Zahlen.
+610h (MITTEL): Rote Warnung "Die Einstellgebühr 19s96 ist 57 % vom Preis …" – (a) beim Rapier steht oben Einstellgebühr 15s, nicht 19s96 (15s = 60 % × Händlerpreis 25s,
+   passt zu Spinnenseide 4s64 = 60 % × 2 × 3s87); 19s96 / 28s84 sind 69 %, nicht 57 %. (b) Nach Wechsel auf Spinnenseide (Gebühr 4s64) steht DIESELBE Warnung
+   unverändert da – sie wird beim Itemwechsel nicht neu berechnet/gelöscht. Beide Punkte belegen und testen (Itemwechsel -> Warnung weg bzw. neu).
+
 BEUTE-1 ZURÜCKGEZOGEN (Supervisor 07.12.2026 17:48): Nutzer 17:47 – er hat eine Eisenader abgebaut. Eisenerz ×2 und Schwerer Stein ×4 SIND Beute dieser
  Sitzung (Bergbau). Mein Befund BEUTE-1 und der Nachtrag beruhten auf einer falschen Lesart von "eisenerz war in meinen bag". Nichts ändern; "Farmen live"
  7 Min. Arathihochland gilt als richtig (8s53 nachgerechnet). Der Wunsch nach Diag je Beute-Zeile (Quelle/Zeit) bleibt als NIEDRIG bestehen, Rest entfällt.
