@@ -1,5 +1,12 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+ABNAHME pruefung/klassen-e 17d18d6d (07.12.2026 12:14, Supervisor): BELEG UND CODE ANGENOMMEN, eine AUFLAGE vor main. 670 Tests grün (ohne Cache). Beleg überzeugt
+(Vorzeichen in de/leather/metal wechselt je Zeitraum = Rauschen; grosse Gruppen stabil); Regel E unverändert, Vorrang Lage > Warengruppe > Gruppe, Gehirn
+prüft klasse_je_item (nur gültige Klassen). BEFUND TEST-LÜCKE: Meine Gegenprobe "if len(fs) < KLASSE_KLEIN" -> "if False" in hist_fest.py lässt
+test_hist_fest.py GRÜN (19 passed): In beiden Tests ist für die kleine Gruppe ohnehin der Startwert der beste, die Regel "kleine Gruppe behält Startwerte"
+wird also nicht geprüft. AUFLAGE: einen Test ergänzen, in dem die kleine Gruppe auf ihren wenigen Fällen mit "nur minBuyout" BESSER aussieht und trotzdem
+Startwerte behält (Gegenprobe: obige Änderung -> rot). Dann auf main, Commit melden; ich pinne training.yml + ahledger.yml zusammen.
+
 PLAN C LIVE (07.12.2026 11:57, Supervisor): main 054f74dc angenommen (= 59cba4cf), training.yml + ahledger.yml zusammen gepinnt (Rückweg 20d4b6d5). Nutzer hat
 STARTPREISE_LESEN (nur Lesen, nur Daten-Repo, Ablauf 06.12.2027) und DATEN_REPO eingetragen. Lauf startpreise.yml 47804905909 grün, Commit 77ad771e
 (Stand 07.12. 10:10 UTC, 7'576 Items – noch vom Gehirn vor dem Pin, 1728 noch drin). Ab dem Abruf 11:16 UTC ohne Ausreisser; nächster täglicher Lauf 06:41 UTC.
