@@ -1,3 +1,8 @@
+BEFUND HIST-KETTE-FEHLER (Supervisor 07.12. 05:01): Die 30d-Kette stand seit 06.12. 16:49 Zürich still. Letzter Lauf 47667359952 endete mit "Ende: 3 Fehler
+  hintereinander" (Item 1482/7944/1982/262888: TimeoutError "kein Netz") und stiess sich NICHT neu an – 12 Std. verloren. Um 05:01 von Hand neu gestartet.
+  Verlangt: nach "3 Fehler hintereinander" nicht aufhören, sondern nach Pause (z. B. 5 Min., Takt ×2) selbst weiter anstossen, wie beim Marktwechsel; erst
+  nach z. B. 3 solchen Abbrüchen in Folge stoppen und melden. Gilt mit dem Befund HIST-KETTE-MARKTWECHSEL zusammen. Staffel 06.12. 21:39: erste Läufe
+  ahledger/training auf dem neuen Stand (02:16–04:17 Zürich) alle erfolgreich.
 STAFFEL 06.12. 21:39 (Supervisor): ahledger.yml und training.yml im Job-Repo auf 2185503f (= 38d90776 Gehirn + MARKT-ALLIANZ1) gesetzt und auf origin geprüft; Diff 38d90776..2185503f nur Allianz-Dateien, test_markt_allianz 15/15.
 HISTORIE LAUF 1 (Supervisor 05.12. 20:55): grün. Top 300, range 7d, Pause 3 s: 300 Abrufe, 300 mit Geschichte, 0 ohne, kein 404/429/403,
   Dauer 1157 s, noch offen 6866. Lauf 2 (200 je Lauf, 6 s) sofort angestossen; danach stündlich bis "fertig".
