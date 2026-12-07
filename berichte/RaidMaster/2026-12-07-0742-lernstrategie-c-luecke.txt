@@ -1,0 +1,37 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 07:42 (Zürich)
+Thema: GEHIRN-LERNSTRATEGIE1 Schritt C – Lücke Training (~11,8 %) gegen Live-Prüfstein (25,5 %) auf DENSELBEN Fällen. Messung, kein Code geändert.
+
+DATEN (nur gelesen, Daten-Repo; Zahlen, keine Namen): Journal auswertung/gehirn-journal.json.gz (8 Runden, 05.12. 07:09 – 07.12.), gehirn.json
+(gerechnet 07.12. 06:18 UTC, k 20, h 6 Std.), 4 aktuelle eigene Scans (7'725 Items), 62 AHledger-Stundenstände im Zweig verlauf (03.12. 16:02 – 07.12. 06:02).
+Nachbau mit dem Code von main (gehirn.prior/ziel/marktwert): Prüfstein-Zahl GENAU getroffen – 153 gereifte Fälle mit alt, live neu Median 25,5 %, alt 30,9 %
+(gehirn.json: 0,2551 / 0,3093). Dazu 81 Fälle ohne alt (alle 234: live 33,3 %).
+
+WAS DIE ZIELE SIND (belegt im Code):
+ - Training (hist_train): Vorhersage = AHledger-Teil allein (0,1 × minBuyout + 0,9 × Median 24 Std.), Ziel = AHledger-min der 7d-Reihe genau +24 Std. (± 1 Std.);
+   Fälle nur bei ≥ 12 AHledger-Punkten in den 24 Std. davor -> DICHTE, ständig angebotene Items.
+ - Live-Prüfstein (gehirn.messen): Vorhersage = Prior w·eigener Wert + (1−w)·AHledger-Teil, w = n/(n+20)·0,5^(Alter/6 Std.); Ziel = erster EIGENER Scanpreis
+   24–72 Std. später (Median 25,6 Std., 8 % über 30 Std.); nur Items mit ≤ 5 eigenen Stundenwerten in 14 Tagen -> DÜNNE, selten gesehene Items.
+ - Alle 153 gereiften Fälle stammen aus Runden VOR Stufe 3b (stufe_3b 0 Fälle): die 25,5 % messen Stufe 2 (AHledger-Teil = minBuyout), nicht den heutigen Betrieb.
+
+ZERLEGUNG auf denselben 153 Fällen:
+ 1) ZIEL/QUELLE (eigener Scan gegen AHledger): AHledger-min zur Zielzeit gegen eigenen Scanpreis zur selben Zeit: Median 0,0 % (138 Fälle; nur 1,5 % weichen
+    überhaupt ab). live gegen AHledger-Ziel 24,6 % statt 25,5 % gegen eigenes Ziel. -> Quelle und Zielgrösse erklären fast NICHTS (< 1 Punkt).
+ 2) ZEITPUNKT (+24 Std. genau gegen 24–72 Std.): 3b-Art gegen AHledger-Ziel +24 Std. 25,0 %, gegen Zielzeit 24,6 % (72 Fälle) -> erklärt nichts.
+ 3) ITEMAUSWAHL – der Hauptteil:
+    a) 70 der 153 Fälle hatten zur Vorhersage KEINEN AHledger-Wert (Item nicht im Angebot): Vorhersage = nur der eigene dünne Wert -> Median 55,5 %.
+    b) 83 Fälle MIT AHledger-Wert: live 16,6 % (nur AHledger-Teil 18,0 %).
+    Mischung 83 × 16,6 % + 70 × 55,5 % ergibt den Median 25,5 %.
+    c) Gleiche Methode wie im Training (0,1·mb + 0,9·m24, Ziel AHledger +24 Std.) auf DIESEN dünnen Items: 25,0 % (72 Fälle) statt 11,5 % auf allen Items.
+       -> Dünne Items sind für jedes Verfahren etwa doppelt so schwer.
+ 4) Auffällig (Verdacht, zu messen): auf den 83 dünnen Fällen mit AHledger ist die 3b-Art (Median 24 Std. stark gewichtet) SCHLECHTER (25,5 %) als der
+    minBuyout-lastige Prior von Stufe 2 (16,6 %). Im Training (dichte Items) hilft der 24-Std.-Median. Möglich: bei dünnen Items mischt der 24-Std.-Median
+    Stunden mit und ohne Angebot. Die Schatten-Messung 3b im Gehirn hat noch 0 gereifte Fälle (seit 06.12. 20:05 keine Uploads).
+
+ANTWORT AUF C: Die Lücke kommt fast ganz aus der Itemauswahl (dünne Items, davon fast die Hälfte ohne AHledger-Wert zur Vorhersagezeit), nicht aus
+Datenquelle oder Zieldefinition. Folgerungen für die nächsten Schritte (Vorschläge, zur Entscheidung):
+ - B (Prüfstein AHledger): getrennt nach "mit AHledger zur Vorhersage" / "ohne" melden, sonst bleibt die Zahl eine Mischung.
+ - A/E (feste Menge): getrennte Teilmengen "dicht" und "dünn" (≤ 5 eigene Stundenwerte bzw. < 12 AHledger-Punkte/24 Std.), sonst lernt das Training nur
+   für dichte Items und die Übernahme-Regel sieht den Schaden bei dünnen nicht.
+ - D: Zelle "ohne AHledger zur Vorhersage" (55,5 %) ist die schlechteste – dort hilft nur ein anderes Merkmal (z. B. med7/med30 der letzten Tabelle mit dem
+   Item, letzter bekannter AHledger-Preis); als Messauftrag, nicht geraten.
+Nächster Schritt: B (Prüfstein über AHledger im stündlichen Lauf) auf einem Prüfzweig.
