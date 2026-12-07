@@ -1,0 +1,34 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 11:09 (Zürich)
+Thema: HINWEIS TRAIN-LAUFZEIT (28e899d0), BEFUND START-AUSREISSER und Plan C Startpreise täglich (f473b58c) – umgesetzt, zur Prüfung
+Zweig pruefung/start2 = 59cba4cf (3 Commits auf main 20d4b6d5): 3f3a12d9 Laufzeit, b1803c79 Ausreisser, 59cba4cf Plan C. Tests 665 grün (ohne Cache).
+md5 training 1c201e2b, hist_fest 72b484bf, startpreise 7eed68cd, gehirn afc74a72, startpreise_holen 21d071da, startpreise.yml 2c7a0f99.
+
+1) TRAIN-LAUFZEIT (3f3a12d9): neue letzte Zeile "Training Laufzeit (s): Verlauf-Training x; laden_geschichte, modell3, verlauf_tor, klassen,
+   treffer_und_allianz_laden, feste_menge, rest – darin feste Menge: teilen, kandidat_wahl, messen, regel_e, schwachstellen, allianz; gesamt" und
+   training.json modell3.laufzeit_s / fest.dauer_s.
+   Reichen 30 Min.? Lokal gemessen (gleicher Code, echte Daten, 2 Kerne): Geschichte lesen 24 s, Allianz lesen + feste Menge inkl. Allianz-Kandidat ~131 s,
+   dazu Verlauf-Training (vorher ~4 Min. auf dem Runner gesamt) -> lokal ~3 Min. Der Abbruch nach 10 Min. auf dem Runner: Verdacht, zu messen – der
+   Runner rechnet deutlich langsamer oder lagert Speicher aus (Spitze lokal ~0,9 GB). Mit 30 Min. bleibt bei Faktor 3 auf "~10 Min." dreifache Reserve;
+   die neue Zeile zeigt im nächsten Lauf, welcher Teil die Zeit braucht. Falls die Allianz-Messung der Treiber ist: sie ist nur eine Messung und kann
+   seltener laufen (Vorschlag: nur 1× täglich) – zur Entscheidung nach den Zahlen.
+
+2) START-AUSREISSER (b1803c79) – BELEG (Daten-Repo, nur gelesen):
+   Item 1728: AHledger minBuyout 12'000 g, Menge 1, Absatz 0 (30 Tage), med7 11'788 g, med30 8'000 g, tief30 1'000 g; eigene Scans 10 Beobachtungen, immer
+     dasselbe Einzelangebot (3'000 g -> 8'000 g -> 12'000 g). Gehirn mischt eigene 12'000 g + AHledger 12'000 g -> 12'000 g ("m"). = unverkaufter Angebotspreis
+     EINES Verkäufers, kein Marktpreis.
+   Item 3475: Wert 1'200 g ("m"): AHledger minBuyout 850 g, Menge 1, Absatz 0,3/Tag, med7/med30 1'200 g, tief30 799 g, hoch30 1'579 g; eigene Scans 14×
+     1'200 g. -> mit Verkäufen und 30-Tage-Band BELEGT, kein Ausreisser nach Daten (teures Item).
+   REGEL (umgesetzt): nicht in die Startdatei, wenn AHledger 0 Verkäufe in 30 Tagen meldet (absatz genau 0; unbekannt = behalten) UND höchstens 2 Stück im
+     Angebot sind. Items nur aus eigenen Scans (nicht in der Tabelle) bleiben. Zahl in gehirn.json start_ohne_beleg + Zeile "Startpreise: n Items, m ohne Beleg
+     weggelassen …". Auf der veröffentlichten Datei (Stand 08:36 UTC) träfe sie 12 von 7'574 Items: 897, 1728, 1913, 2054, 2109, 2110, 3225, 18677, 19293,
+     260818, 281676, 286751. Geprüft und VERWORFEN: Verhältnis zum 30-Tage-Tief (tief30 hat Lockangebote von 1 Kupfer: 576 Items > 10×) und zu med30 (120 Items
+     > 3×, 1728 nur 1,5×) – beide treffen viele echte Preise oder 1728 nicht.
+   Gegenproben: Menge 3 statt 2 -> rot; Absatz unbekannt als 0 -> rot; Regel im Gehirn nicht angewandt -> rot. Pin: ahledger.yml (Gehirn schreibt Start.lua).
+
+3) PLAN C GEBAUT (59cba4cf): .github/workflows/startpreise.yml (täglich 06:41 UTC + von Hand), RaidMasterUploader/zentral/startpreise_holen.py.
+   Liest auswertung/Start.lua aus dem Zweig verlauf des Daten-Repos mit Geheimnis STARTPREISE_LESEN (nur Lesen) und Variable DATEN_REPO (beide in den
+   Repo-Einstellungen, nie in Dateien), prüft mit startpreise.veroeffentlichen und schreibt NUR startpreise/AHSentinel_Start.lua, nur wenn der Stand neuer ist;
+   Commit/Push mit dem kurzlebigen GITHUB_TOKEN (permissions contents: write), "git add" nur dieser einen Datei, 3 Versuche mit pull --rebase.
+   Ohne Geheimnis/Variable oder bei gescheiterter Prüfung: Lauf rot, nichts geändert. Tests: neu/gleich/neuer, älterer Stand überschreibt nie, Prüfung
+   scheitert -> Ziel bleibt, zu alt, keine Datei, Schlüssel nie in Ausgaben, Vorlage. Gegenproben: ohne Standvergleich, ohne Prüfung, gleicher Stand schreibt
+   -> je rot. NACH ANNAHME: Nutzer legt den Nur-Lese-Schlüssel an (Repo-Geheimnis STARTPREISE_LESEN + Variable DATEN_REPO im raidmaster-Repo).
