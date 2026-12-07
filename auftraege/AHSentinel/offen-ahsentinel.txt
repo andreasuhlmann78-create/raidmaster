@@ -1,4 +1,6 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
+ABNAHME 0.65.608 (ROH-1C Diag UNTER30 an der Quelle) – Supervisor 07.12. 09:10: ANGENOMMEN. md5 44fe6557 = Bericht; addon_check OK; geändert nur UI_MarketView.lua (+ Version,
+  CHANGELOG); SN gleich 607 (cmp). s576 PASS 8, Gegenprobe 607 FAIL 4 (eigener Lauf). Verdacht "1c aus Sync oder Seiten-Scan" plausibel – Messung im Spiel abwarten.
 ABNAHME 0.65.607 (600e Shift-Verlauf) – Supervisor 07.12. 08:19: ANGENOMMEN. md5 e9dae1eb = Bericht; addon_check OK; geändert nur Tooltip.lua (+ Version, CHANGELOG); SN gleich
   606 (cmp). s575_shift_verlauf PASS 18, Gegenprobe 606 FAIL 3 (eigener Lauf). Abweichung Breite (240, breiter wenn der Text es braucht) BESTÄTIGT – richtig gemessen.
   600f Seelenstaub: Rechnung 608 − 537 = 71 = free angenommen. DATEN geliefert: daten-sv-11083-xfer-2026-12-06.txt – books.since 1794411726; für 11083 KEINE
