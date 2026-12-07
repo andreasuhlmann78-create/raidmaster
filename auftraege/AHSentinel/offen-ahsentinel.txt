@@ -1,3 +1,10 @@
+BEUTE-1 (HOCH, Zahl falsch – Supervisor 07.12.2026 17:44; Nutzer 17:44 zum Bild 17:37): "Farmen live" zählt Eisenerz ×2 (~3s) als Beute dieser Sitzung,
+ das Eisenerz lag aber schon vorher in den Taschen. BERICHTIGUNG meines Nachtrags 2 ("Kein Befund"): die Summe 8s53 ist rechnerisch richtig, enthält aber
+ mindestens 3s, die keine Beute sind. Ursache belegen (Verdacht, zu messen: Taschen-Abbild zum Start fehlt/zu spät, oder BAG_UPDATE nach Ladebildschirm/
+ Umpacken zählt vorhandene Ware als neu). Regel: Beute = nur, was in dieser Sitzung durch Plündern/Kürschnern/Bergbau/Kräuter dazukam (LOOT-Ereignis bzw.
+ Taschen-Unterschied gegen ein Abbild beim Start der Sitzung); Umpacken, Bank, Post, Kauf, Handel, Herstellen zählen nicht.
+ Test: Taschen mit 2 Eisenerz -> Sitzung startet -> keine Beute; 1 Erz geplündert -> Beute 1; Gegenprobe mit 0.65.610.
+
 SICHT-610 Nachtrag 2 "Farmen live" (Supervisor 07.12.2026 17:38; Bild 17:37, Krieger 36, Arathihochland, 7 Min. aktiv): Summe geht auf – Eisenerz ×2 ~3s +
  Schwerer Stein ×4 ~2s40 + Raptorbalg ~2s08 + Raptorei ~1s05 + Raptorkrallen-Amulett ~0 = 8s53 = "+ Beute ~8s53 (geschätzt)". Gold bisher 0 (Raptoren lassen kein
  Geld fallen – plausibel). Taschen frei 25 = LevelPilot "25/76 frei". Kein Befund; BEUTE-Messung läuft jetzt, Auswertung mit dem nächsten Upload.
