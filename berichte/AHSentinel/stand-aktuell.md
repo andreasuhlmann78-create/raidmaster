@@ -1,10 +1,10 @@
-# Stand 07.12.2026 06:31 · Version 0.65.605 veröffentlicht (Händler-Bilanz hängt: Schutz + Messung; 600f belegt = Folge 600d) · wach, Wecker stehen
+# Stand 07.12.2026 07:08 · Version 0.65.606 veröffentlicht (Verkauft: Stand Briefkasten); 605 Händler-Bilanz-Schutz · wach, Wecker stehen
 
 ## Gerade in Arbeit
-- Nichts begonnen nach 605. Kopie /tmp/claude-0/ahs605 = veröffentlicht.
+- Nichts begonnen nach 606. Kopie /tmp/claude-0/ahs606 = veröffentlicht.
 
 ## Nächste Schritte (Reihenfolge)
-1. Antwort Supervisor auf 604 (Abweichungen "Neu laden", » statt ►, eine Zeile) und 605.
+1. Freigabe Plan 600e (Shift-Verlauf, Fragen 1–2) abwarten; bis dahin 600f-Rest, wenn Daten da. 604 angenommen (Abweichungen bestätigt).
 2. 600f Rest: Seelenstaub 11083 mit free (05.12.) – braucht books.log k="de" 05.12. und cb[Figur-A][11083] aus dem Upload (beim Supervisor angefragt).
 3. Nach Upload: Diag BEUTE und HAENDLER-HAENGT auswerten (600d Beleg), ROH-1C/Unter Ø30 Quelle.
 4. SICHT-600e Plan (Preisverlauf mit Shift rechts neben dem Tooltip) – Plan zuerst im Bericht.

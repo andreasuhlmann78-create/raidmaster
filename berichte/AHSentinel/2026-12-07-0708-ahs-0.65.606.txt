@@ -1,0 +1,18 @@
+AHSentinel 0.65.606 – SICHT-600g Rest: "Verkauft" nennt den Stand des Briefkastens dieser Figur – umgesetzt, zur Prüfung
+Zeit 07:08 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.605 aufgebaut. Auftrag: Abnahme Supervisor 07.12. 06:06 (600g: Hinweis
+"Stand Briefkasten <Figur>: vor x Tagen geöffnet", Wunsch klein).
+Zip md5 e9ddef29. FULL 837/0. addon_check: OK, kein FEHLER. SN-Dateien byte-gleich mit 0.65.605 (cmp). Geändert: UI_Auctions.lua, 10 Locales, CHANGELOG, Version.
+
+UMGESETZT
+- Meine Auktionen › Verkauft: die obere Zeile (sonst "n aktiv | unterboten | verkauft", die zur Liste "Aktiv" gehört) zeigt in der Ansicht Verkauft:
+  "Briefkasten dieser Figur zuletzt geöffnet: vor 2 Tagen – abgeholtes Gold wird erst beim Öffnen abgeglichen" (Zeit aus db.inboxSnap[Figur].t, Text mit
+  TT.Ago wie überall) bzw. "… noch nie geöffnet – …". Auf "Aktiv" wieder die Auktions-Zeile. Kein Spielername (nur "dieser Figur").
+- 2 neue Texte in 12 Sprachen.
+
+TESTS
+- Neu s574_verkauft_briefkasten_stand (6): nie geöffnet, vor 2 Tagen (Text = Ago(2 Tage)), passt in die Zeile (UI_REAL), Aktiv zeigt wieder die Auktions-Zeile.
+- 12 Sprachen PASS. Gegenprobe 0.65.605: 2 Fehler (erwartet).
+- PASS: s532, s572, s571, s2_undercut_cancel, s10_layout_fill.
+
+AUSSERDEM
+- Plan SICHT-600e (Preisverlauf mit Shift) liegt zur Freigabe: berichte/AHSentinel/2026-12-07-*-plan-sicht600e-shift-verlauf.txt.
