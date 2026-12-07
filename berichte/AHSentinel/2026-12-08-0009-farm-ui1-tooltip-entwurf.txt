@@ -1,0 +1,9 @@
+AHSentinel – FARM-UI1 Entwurf A: neuer Tooltip (Entscheid 08.12. 00:02) – Bild zur Ansicht durch den Nutzer, noch nicht gebaut
+Zeit 00:09 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel.
+
+Bild: 2026-12-08-0009-farm-ui1-tooltip-entwurf.png (Beispielzahlen aus dem Spiel 07.12., Arathihochland).
+Aufbau: 4 Abschnitte mit Überschrift (Diese Sitzung / Pro Stunde / Beste Beute / Unterwegs), alle Zahlen rechtsbündig in einer Spalte,
+grün = sicher, grau mit ~ = geschätzt (nach AH-Gebühr), Alltagswörter ("Sicher: Gold, das du schon hast"), beste Beute als Liste mit Symbol und Wert,
+"Post wartet" statt "Rechnungen". Vorige Sitzung (nach Tod) als eine Zeile unter "Diese Sitzung", nur wenn vorhanden.
+Rechnung im Bild: 8s53 sicher + ~1g20 Beute = ~1g28 (abgerundet); 8s53 in 12 Min. = 42s65/Std. -> "42s"; mit Beute 1g28s53 × 5 = 6g42s65 -> "~6g 43s".
+Gebaut wird erst nach dem Blick des Nutzers.
