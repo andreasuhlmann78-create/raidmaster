@@ -184,6 +184,15 @@ class RegelEGruppen(unittest.TestCase):
         k = hf.kandidat(lern, [], kl)
         self.assertEqual(k["klassen"], {"klein": list(ht.W_START), "mb": [1.0, 0.0, 0.0]})
 
+    def test_kleine_gruppe_behaelt_startwerte_auch_wenn_minbuyout_besser_aussieht(self):
+        """AUFLAGE 4336e829: auf den wenigen Fällen der kleinen Gruppe ist "nur minBuyout" klar besser – trotzdem Startwerte (kein belegter Vorteil)."""
+        lern = ([f(0, k, mb=1000, m24=1000, m7=1100, z=1100) for k in range(1, 2000)]
+                + [f(0, 9001, mb=1000, m24=1200, m7=1300, z=1000) for _ in range(299)])      # klein (299 < 300): minBuyout wäre exakt
+        k = hf.kandidat(lern, [], {9001: "klein"})
+        self.assertEqual(k["klassen"], {"klein": list(ht.W_START)})
+        lern_gross = lern + [f(0, 9001, mb=1000, m24=1200, m7=1300, z=1000)]               # 300 Fälle = nicht mehr klein -> nur minBuyout gewählt
+        self.assertEqual(hf.kandidat(lern_gross, [], {9001: "klein"})["klassen"], {"klein": [1.0, 0.0, 0.0]})
+
     def test_vorrang_lage_vor_klasse_vor_gruppe(self):
         par = {"w": [0.0, 0.0, 1.0], "gruppen": {ht.gruppe(1000, 10): [0.0, 1.0, 0.0]}, "lagen": {"mittel": [1.0, 0.0, 0.0]},
                "klassen": {"X": [0.5, 0.5, 0.0]}}
