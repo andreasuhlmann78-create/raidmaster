@@ -1,0 +1,57 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 36,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796663127-0de4f1",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796663127,
+ "version": "3.13.40",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall"
+     ],
+     "n": 1,
+     "p": [
+      74,
+      35.9,
+      74,
+      34.9,
+      73.9,
+      34.4,
+      73.9,
+      33.8,
+      73.8,
+      33.2,
+      73.9,
+      32.7
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1417,
+   "name": "Arathihochland"
+  }
+ ]
+}

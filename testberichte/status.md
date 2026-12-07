@@ -1,12 +1,12 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-07 16:45 UTC
+Ausgewertet: 2026-12-07 17:06 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 07.12.2026 15:58 UTC | 0.65.610 | forever 1.60.1 (Interface 16001) | 8 | 0 | 0 | 0 | 475 |
+| AHSentinel | 07.12.2026 15:58 UTC | 0.65.610 | forever 1.60.1 (Interface 16001) | 8 | 0 | 0 | 0 | 493 |
 | BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 66 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 46528 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 0 |
@@ -18,20 +18,20 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 390 | `testberichte/diagnose/AHSentinel/0.65.610-55bf6f27c575.txt` |
-| BuffSentinel | 393 | `testberichte/diagnose/BuffSentinel/0.9.109-da79db0a348c.txt` |
+| AHSentinel | 391 | `testberichte/diagnose/AHSentinel/0.65.610-e5436a4dbbfa.txt` |
+| BuffSentinel | 394 | `testberichte/diagnose/BuffSentinel/0.9.109-da79db0a348c.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
-| GSSniperLog | 137 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
-| GuildSentinel | 507 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 396 | `testberichte/diagnose/LevelPilot/3.13.40-d11a85da784a.txt` |
-| ProfessionSentinel | 477 | `testberichte/diagnose/ProfessionSentinel/0.9.104-dd4113d3168d.txt` |
-| ThreatSentinel | 449 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GSSniperLog | 138 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
+| GuildSentinel | 508 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 397 | `testberichte/diagnose/LevelPilot/3.13.40-d11a85da784a.txt` |
+| ProfessionSentinel | 478 | `testberichte/diagnose/ProfessionSentinel/0.9.104-dd4113d3168d.txt` |
+| ThreatSentinel | 450 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 515 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796661009-409df7.json` |
+| LevelPilot | 518 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796663127-0de4f1.json` |
 
 ## AHSentinel
 
@@ -51,7 +51,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 **Fehler im Spiel (letzte 7 Tage)**
 - 282× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.594, 0.65.595, 0.65.598 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 14:44 UTC
 - 172× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.594, 0.65.595, 0.65.598 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 14:44 UTC
-- 17× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.610 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:29 UTC
+- 35× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.610 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:51 UTC
 - 4× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.610 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:29 UTC
 
 ## BuffSentinel

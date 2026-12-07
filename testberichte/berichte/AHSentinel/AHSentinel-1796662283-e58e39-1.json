@@ -1,0 +1,31 @@
+{
+ "addon": "AHSentinel",
+ "counts": {},
+ "env": {
+  "build": "71309",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 36,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [
+  {
+   "count": 18,
+   "msg": "Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel')",
+   "nur_zaehler": true,
+   "version": "0.65.610",
+   "vorher": 17,
+   "wo": "Tooltip"
+  }
+ ],
+ "f": 1,
+ "id": "AHSentinel-1796662283-e58e39-1",
+ "kind": "fehler",
+ "time": 1796662283,
+ "version": "0.65.610"
+}

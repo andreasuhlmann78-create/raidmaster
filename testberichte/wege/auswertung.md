@@ -103,12 +103,13 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Arathihochland (1417)
 
-- Wegstücke 857, Knoten 1250, zusammenhängende Teile 4
+- Wegstücke 865, Knoten 1266, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1132 Knoten, Bereich 21–87 / 23–93
+  - Teil 1: 1145 Knoten, Bereich 21–87 / 23–93
   - Teil 2: 59 Knoten, Bereich 51–58 / 69–82
   - Teil 3: 41 Knoten, Bereich 67–72 / 47–56
   - Teil 4: 18 Knoten, Bereich 48–51 / 73–80
+  - Teil 5: 3 Knoten, Bereich 70–71 / 33–34
 - **Widerspruch:** gesperrt (FEST) bei 74.4,37.1, aber 120× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -390,7 +391,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2229, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2230, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
