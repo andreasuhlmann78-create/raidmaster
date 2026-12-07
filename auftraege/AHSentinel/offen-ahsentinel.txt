@@ -1,5 +1,14 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+BEFUND 609l AKTUALISIEREN (Nutzer 07.12. 15:47: "irgendwie habe ich das Gefühl, dass der Refresh-Knopf nicht wirklich funktioniert", HOCH, Supervisor 07.12.2026 15:47):
+ Beleg aus den Bildern 15:42–15:44 (0.65.609): Knopf "Aktualisieren" (Tooltip "dieser Reiter, Shift-Klick: alles neu rechnen"). Nach dem Schnell-Vollscan 15:43
+ (Fusszeile "letzter Scan vor 33 Sek." -> "vor 1 Min.", 7'189 Items) zeigt Markt weiter "Stand 15:42"; in "Mein Lager" bleibt "Wollstoff Marktwert 2s87, Preis nicht
+ geprüft – erneut prüfen", Fusszeile der Liste "Wird berechnet …" (15:43:57 und 15:44:00, nach Klick auf Aktualisieren – Bild 15:43:57 zeigt den Knopf hervorgehoben).
+ In Buchhaltung ändern sich die Marktwerte nach dem Scan dagegen (Elixier der großen Stärke 82s76 -> 1g9s93).
+ Verlangt: (1) Belegen, was Aktualisieren je Reiter tut (Markt Heute/Mein Lager/Flippen/… , Kaufen, Verkaufen, Buchhaltung) und ob "Stand" danach die neue Zeit zeigt;
+ (2) nach Scan-Ende rechnen sichtbare Listen selbst neu (oder zeigen klar "veraltet – Aktualisieren"); (3) "Wird berechnet …" endet sichtbar (mit Zeitlimit, keine
+ Sperre ohne Ende); (4) Diag-Zeile AKTUALISIEREN (Reiter, Klick/Shift, Start, Ende, Dauer, Stand vorher/nachher). Tests mit Gegenprobe (Scan neuer -> Stand neu).
+
 NACHTRAG 4 SICHT-609 (Bilder 15:44, Supervisor 07.12.2026 15:47): 609k erweitert – Buchhaltung 30 Tage / Seit Neustart "43g62s76, Rendite 24 %": Gewinn nachgerechnet richtig
  (198g20s05 − 153g86s99 − 32s18 − 38s12 = 43g62s76); Rendite passt nicht: Gewinn/Eingesetzt 28,4 %, Gewinn/Verkauft 22,0 %. Basis belegen, im Tooltip nennen.
  Nachgerechnet richtig: "Handel pro Stunde 42s52 bei 102,6 Std." (43g62s76 / 102,6). Farmen-Sitzungen weiter "100 % verkauft – echt 0/Std" (600d offen).
