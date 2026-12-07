@@ -1,0 +1,15 @@
+AHSentinel 0.65.615 – 610e (Ergebnisliste zusammengefasst), TR609e Rest (Spaltenköpfe) – umgesetzt, zur Prüfung
+Zeit 22:37 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.614 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 027f3147. FULL 876/0 (SHAPE_CHECK, 2. Lauf; 1. Lauf 854/22: gekürzte rechtsbündige Köpfe = T750-Befunde, jetzt zweizeilig); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.614 (cmp).
+Geändert: UI_Buy.lua, UI_Main.lua, UI_Profit.lua, CHANGELOG. Jede Änderung mit Test und Gegenprobe 0.65.614.
+
+610e (Bild 16:52, Derwischgürtel 22/27 viermal 15s60 mit 1, 2, 4, 1 Stück): Ergebnisliste in Kaufen › Einkauf – p:GroupRows fasst Angebote mit gleicher Item-ID,
+  gleichem Stückpreis und gleicher Variante (Link: Verzauberung/Suffix, wie LISTE-GRUPPE1) zu EINER Zeile zusammen; "Verfügbar" = Summe mit Anzahl "8 (4×)".
+  Scan-Zeilen (grau) und Live-Zeilen bleiben getrennt. Nur Anzeige: Klick öffnet wie bisher das Item; Kauf je Angebot unverändert (Buy.lua).
+  Test s612 (12 Sprachen; Gegenprobe 0.65.614: 6 statt 3 Zeilen). 14 Szenarien mit der Ergebnisliste PASS.
+TR609e Rest (Spaltenköpfe Gebote/Unter Entzauberwert): t:UpdateHeader (UI_Main, alle Tabellen) – ragt ein Kopf in den TEXT der Nachbarspalte (Überstand in freien
+  Platz bleibt erlaubt), zuerst ohne Sortierpfeil, sonst zweizeilig in der Spaltenbreite (Kürzen ergäbe bei rechtsbündigen Köpfen T750-Befunde "Zahlen-Spalte gekürzt" – erster FULL 854/22). Schnäppchen: Spalte "darunter"
+  54 statt 48 px (Kopf 45 px), Name 140 px. Test s613 (alle Modi × jede Sortierspalte, 12 Sprachen; Gegenprobe 0.65.614: "iLvl"/"Nächstes Gebot v",
+  "Entzauberwert"/"darunter v" u. a. überdeckt – die Fälle aus dem Spiel). s404 (172/172, 0 Befunde), s597, s598, s287, s288 PASS.
+  Nicht in dieser Version: Sniper "Kaufen mit: Mausrad …" über "2 Einträge" (UI_Sniper.lua = SN-Datei, Freigabe nötig), Buchhaltung Gold "3 Einträge" über
+  "Gildenbank"/"Entzaubern" (nächster Punkt).
