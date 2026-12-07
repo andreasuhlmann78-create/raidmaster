@@ -1,0 +1,221 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+BERICHT MARKT-ÜBERWACHUNG AHSENTINEL (wöchentlich) AN DIE PRÜF-SITZUNG
+Stand: 07.12.2026 06:00 · Sitzung: geplante Aufgabe "AHSentinel Markt-Überwachung" · Lauf 4 (Vorwoche: 2026-11-30-0555-entwurf, übertragen 30.11. 06:42)
+Daten: privates Daten-Repo, Commit 86e4195 (neuester Stand 06.12. 20:05). 36 Stände Forever (aktuell + tage/23.11.–06.12., 4 Doppel nach
+Prüfsumme entfernt), 4 Rechner (2 Nutzer-PCs, 2 Offiziere), Versionen 0.65.381–0.65.600. Nur Märkte "|Horde", Sicherungsmärkte übersprungen,
+Preispunkte ohne Doppelte (Item, Zeit): 7'709 Items, 1'212'057 Punkte, 05.11.–06.12. 18:47 (06.12. also nur bis zum Abend).
+Journale ohne Doppelte zusammengeführt: 1'487 Käufe B (10.11.–06.12.), 2'079 Entzauberungen D, 554 Einstellungen P.
+Neuester Testbericht mit MARKT-KERN: 0.65.595, 06.12. 11:46 (Nutzer-PC); dazu 0.65.521 (03.12.), 0.65.568/569/578 (05.12.).
+Code im Repo: 0.65.604 (07.12. 05:53, nur gelesen).
+Werkzeug: gleiches Skript wie 30.11. (einzige Änderung: Preispunkte eines Stands nach dem Zusammenführen freigeben – sonst Speicher voll bei
+36 Ständen), daneben als 2026-12-07-0600-entwurf-markt_ueberwachung.py; Nachrechnung Wellen-Index: …-entwurf-wellen_nachrechnung.py.
+Stufen aus QuestieDB data/Forever/foreverItemDB.lua (öffentlich, Stand 07.12.), Rezepte aus ProfessionSentinel Data_Forever.lua (0.9.104).
+
+Vorrang-Regel beachtet (CLAUDE.md, hinweis-routinen-supervisor-2026-11-14): NICHTS in auftraege/, nichts ins Log, nichts in shared/wissen/,
+keine Nachricht verschickt. Entwurf 30.11. ist übertragen (MU3-1..4 in offen-ahsentinel 9677 ff., Gehirn 8g "GEMESSEN 30.11.").
+
+=====================================================================================================================
+A) MESSWERTE
+=====================================================================================================================
+
+a) MA6 Trend-Rückblick (je Item Tagesmedian Mindestpreis; Fall/Anstieg = Tag 3 gegen Tag 0 > 15 %; nächster Tag weiter/gleich ±2 %/dreht)
+
+   Ergebnistag                       | 3 Tage Fall > 15 %                     | 3 Tage Anstieg > 15 %
+   ----------------------------------+----------------------------------------+-------------------------------------
+   gesamt 09.11.–06.12.              | n 52'479 (7'282 It.) 40 / 22 / 38      | n 41'438 (6'890 It.) 16 /  9 / 75
+   letzte 14 Tage 23.11.–06.12.      | n 24'070 (6'371 It.) 34 / 21 / 44      | n 25'731 (6'506 It.) 15 /  9 / 75
+   bis 29.11. (Nachrechnung Vorw.)   | n 41'362             42 / 21 / 37      | n 28'394             17 /  8 / 75
+   NEU 30.11.–06.12.                 | n 11'117 (5'147 It.) 33 / 23 / 43      | n 13'044 (5'444 It.) 16 / 11 / 74
+   NEU, nur gleichgerichtet 3 Tage   | n  4'374             31 / 26 / 43      | n    716             22 / 10 / 68
+   Fall "dreht" je Tag 30.11.–06.12.: 26 · 58 · 37 · 49 · 41 · 52 · 41 % (je 1'322–1'869 Fälle; 30.11. "gleich" 36 %).
+   Verlauf Fall "dreht" je Woche: 24 % (13.11.) -> 32 % (16.11.) -> 38 % (23.11.) -> 44 % (30.11.) -> 43 % (07.12.).
+   -> Nachrechnung "gesamt bis 29.11." = Vorwoche gesamt (42/21/37 bzw. 16/9/75) genau – Methode gleich.
+   -> Regel bleibt GEDREHT, aber nicht weiter: Umkehr nach 3 Tagen Fall 43 % (Warngrenze 40 % im Wochenmittel weiter überschritten, an 5 von 7 Tagen
+      > 40 %), weiter nur 33 %. Plateau bei 43–44 % – MU3-4 (keine Item-Regel "fällt weiter") gilt unverändert.
+      Anstieg > 15 %: dreht 74 % – "Spitze = verkaufen, nie kaufen/halten" 5. Woche in Folge (61–77 %).
+
+b) Stufenbänder MA4 (Band = benötigte Stufe; ohne Stufe Material-Zuordnung). KETTE = Produkt der Tagesmediane Tag/Vortag derselben Items,
+   ≥ 20 Paare. Index 1,00 = erster belegter Tag (Werte bis 29.11. mit mehr Ständen leicht anders als am 30.11. gemeldet, Abweichung ≤ 0,4 Punkte/Woche).
+
+   Band   Items (Mat.)  29.    30.    01.    02.    03.    04.    05.    06.    Paare 06.  Woche 29.->06.     Trend 03.–06.  Vorwoche
+   1–25   1'935 (28)    0,523  0,520  0,520  0,517  0,516  0,514  0,513  0,511  1'799      −2,3 % (−0,3/Tag)  −0,3 %/Tag     −0,6 %/Tag
+   26–45  1'819 (36)    0,101  0,100  0,102  0,101  0,101  0,101  0,101  0,101  1'740      −0,4 % (−0,1/Tag)  −0,1 %/Tag     −0,4 %/Tag
+   46–60  1'161 (25)    0,236  0,234  0,232  0,232  0,232  0,232  0,232  0,232  1'125      −1,7 % (−0,2/Tag)  −0,1 %/Tag     −1,7 %/Tag
+   (Tage: 1–25 und 26–45 je 31, 46–60 28.) Tag/Vortag 46–60: −1,0 · −0,6 · −0,2 · 0,0 · 0,0 · −0,1 · −0,1 %.
+   -> Alle drei Bänder sind zur Ruhe gekommen ("durch"): 46–60 seit 02.12. flach (vorher −1,4 bis −3,0 %/Tag). Keine Welle, kein Anstieg.
+   -> Die Material-Spitze vom 05.12. (siehe c/d, MU4-4) zeigt sich in den Stufenbändern NICHT – sie betraf nur Entzauber-Material.
+   Im Spiel: Ü1 03.–05.12. "MA4 Band …: messe noch (0 von 5 Tagen …; 0 Items)" in ALLEN drei Bändern, 06.12. "wird berechnet";
+   db.ma4log in allen 36 Ständen LEER (MU4-2). Nach eigener Rechnung hätte jedes Band seit Wochen ≥ 1'100 Paare je Tag.
+
+c) MARKT-KERN Ü1 (neuester 0.65.595, 06.12. 11:46; Verlauf 0.65.521 03.12. -> 0.65.568–578 05.12. -> 0.65.595)
+   flip 0 · snipe 32 Fälle, Treffer 63 %, Fehler 12 %, FREI (unter Ziel 70 %) · de 12 Fälle, Treffer 83 %, Fehler – (lernt) · craft 0 · vendor 0.
+     snipe: 03.12. 22 / 64 % / 10 % -> 05.12. 31 / 65 % / 24 % "Ü2 VERFEHLT: Weg snipe mittlerer Fehler über 15 %" (06:11 bis 16:47)
+            -> 06.12. 32 / 63 % / 12 %. Weg blieb die ganze Zeit "frei" (MK:WayState sperrt nur nach Trefferquote, Frage F1).
+     de: seit 25.11. unverändert 12 Fälle; Markt-Zeile "Entzaubern 0" in allen Berichten 03.–06.12. (H2).
+   MA1: geprüft 2, Fehlerquote 100 % (alle Berichte 03.–06.12.); db.core.ma1 im Stand: Laptop 2/2, Nutzer-PC 3/3 falsch, Offiziere 0 (MU4-3).
+   MA3: 968–7'077 Händlerpreise bestätigt, abweichend 0–2 je Bericht. MA4: s. b (MU4-2). RK6: "gemessen: noch keine zwei Tage mit belegtem Band".
+   MR7: Woche 47 2 von 2, Woche 48 6 von 6. V4 Tages-/Wochenzyklus: nicht belegt.
+   Wellen (Waves.lua, Entzauber-Material): 06.12. 5-25 1,51 · 26-35 2,26 · 36-45 1,36 · 46-55 1,06 · 56-60 0,95 (05.12.: 1,16/1,13/1,08/1,11/0,97).
+     Selbst nachgerechnet (Mittel der Verhältnisse wie W:BandIndex, Fenster 26.11.–05.12.): 1,49 / 2,25 / 1,36 / 1,06 / 0,96 – Rechnung STIMMT.
+     Aber 26-35 = 2,25 kommt von EINEM Material (11138 Tagesmedian 700 -> 3'696, ×5,28); Median der 5 Materialien ×1,48 (MU4-4).
+   Lua-Fehler: testberichte/status.md "Fehler im Spiel (7 Tage)" AHSentinel 454 – alle Tooltip.lua:1992 (MU4-1). Ü2 "0 Lua-Fehler" VERLETZT.
+
+d) Eigene Nachprüfung (Journal aller Stände, Woche 30.11.–06.12.; Käufe je Tag: 30.11. 2 · 02.12. 8 · 03.12. 8 · 05.12. 206 · 06.12. 5)
+   Entzaubern (Weg d): 202 Käufe, 202 abgeschlossen, Einsatz 28,17g -> Erlös 32,47g = +15,3 %; mit Gewinn 63 %. Erlös/ev −10,8 %.
+     201 davon am 05.12. zwischen 16 und 17 Uhr (Sniper), Item 3835 142×, 7050 45×, je zu 0,77–0,81 × ev. Genau in der Material-Spitze dieses
+     Tages (11082 Tagesmedian 2'008 -> 3'221, 10998 684 -> 1'034, 11138 880 -> 3'696; am 06.12. 2'073 / 649 / 1'572): ev aus Spitzenpreisen ->
+     Erlös 10,8 % unter ev, Rendite trotzdem +15,5 % (Kaufgrenze 0,8 × ev fängt es auf). Kein Goldverlust (H1, gehört zu MU4-2).
+     Vorher (10.11.–29.11.): 1'035 Käufe, 1'028 fertig, 110,88g -> 137,29g = +23,8 %, Erlös/ev +1,2 %.
+   Vergleich mit dem Addon: Ü1 snipe "Fehler 12 %" gegen eigene Rechnung 05.12. |Σrv − Σev| / Σev = 10,8 % – passt (1,2 Punkte).
+   Flippen (Weg e): 23 Käufe, 1 fertig – nicht messbar. Händler (Weg v): 4 Käufe, 0 fertig – nicht messbar. Herstellen: keine Käufe.
+   Quellen der Woche: Sniper 204 (199 fertig, +14,1 %), Post 18, Hand 7.
+   Je Kaufpreis/ev, alle Käufe mit ev 10.11.–06.12. (eigene Rechnung gegen Testbericht kauf_preisstufe 0.65.595):
+     ≤ 0,7   eigen +60,9 % (10 fertig)   Addon +58 % (N 9)
+     0,7–0,8 eigen +24,8 % (481)         Addon +25 % (N 453)
+     0,8–0,9 eigen +22,1 % (662)         Addon +23 % (N 638)
+     > 0,9   eigen  +2,4 % (91)          Addon  +4 % (N 81)
+     -> deckt sich (≤ 3 Punkte). 0,7–0,8 fällt von +31,9 % (30.11.) auf +24,8 % – Folge der 188 Spitzen-Käufe vom 05.12. (+16,0 %).
+     Addon "Entzaubern: 1'694, Gewinn je Gold 0,26" gegen eigene Rechnung Weg d 10.11.–06.12. 0,22 (1'230 fertig, 139,05g -> 169,76g):
+     Abstand 18 % – über 15 %. Grundgesamtheit verschieden (N 1'694 gegen 1'230, Verdacht: Fälle vor 10.11. im Addon), MU4-5.
+   Einstellungen (P) Woche: 72 (Dauer 2 Std. 22 / 8 Std. 6 / 24 Std. 44); verkauft 46, abgelaufen 16, abgebrochen 3, offen 6. Gewertet 63:
+     verkauft 74 %, vorhergesagt 65 % – diesmal zu VORSICHTIG um 9 Punkte (Vorwoche 52 gegen 64 %, zu optimistisch). Wenige Fälle, schwankt.
+
+e) Absatz-Plausibilität (fullScan.sold je Stand; gemessen = ≥ 3 Paare und ≥ 3 Tage; Angebot = Preisleiter qty; Abbruch-Faktor own)
+   Rechner         gemessen  Faktor  > Angebot (nach Faktor)  roh   Ü3 > 25 %/Std.  Zähler "unplausibel" > 0
+   Nutzer-PC 1        568    0,441   3 (0,5 %)                10    1               520 von 1'459 (36 %)
+   Nutzer-PC 2        577    0,441   1 (0,2 %)                 7    0               528 von 1'482 (36 %)
+   Offizier 1         459    0,552   0                          0    0               0 von 882
+   Offizier 2         464    1,0*    5 (1,1 %)                  5    0               127 von 1'046     (*nur 4 eigene Fälle -> Faktor 1)
+   Vorwoche 0–0,4 %. Beispiele (Absatz/Tag gegen Angebot, Item-ID): 2868 32/3 · 211784 39/22 · 1712 16/4 · 8067 87'540/70'607 (Munition) · 7282 174/144.
+   -> Absatz > Angebot bleibt selten (≤ 1,1 %). Der Zähler "unplausibel" steigt auf den Nutzer-PCs von 28–29 % auf 36 % der Items –
+      Ursache weiter Verdacht (Abbruch/Neu-Einstellen), Hinweis H3.
+
+f) Herstellen-Stichprobe (Koch 185 + Alchemie 171; Band nach Lernstufe; Produkt = Tagesmedian × 0,95 × Mittel(min,max);
+   Zutaten = min(AH, Händlerpreis); nur Rezepte mit allen Preisen)
+   Anteil Rezepte > 10 % Gewinn:   Stufe 1–124      125–224       225–300
+   Preise 29.11. (Nachrechnung)     40/118 (34 %)    33/63 (52 %)  31/94 (33 %)   (Vorwoche gemeldet 34 / 52 / 33 % – genau gleich)
+   Preise 06.12.                    40/120 (33 %)    19/63 (30 %)  27/94 (29 %)
+   -> Mittlere Rezepte fallen zurück (−22 Punkte, Rückkehr auf das Niveau 22.11.), hohe weiter leicht (seit 15.11.: 69 -> 51 -> 33 -> 29 %).
+      Ü3: 5 von 277 > 300 %, 13 < −90 % (Vorwoche 6 / 10) – gehören grau ("Daten prüfen").
+
+=====================================================================================================================
+B) GRENZWERTE (Ü2) – eingehalten?
+=====================================================================================================================
+   Trefferquote ≥ 60 % je freigegebenem Weg ........ snipe FREI mit 63 % – JA (knapp; Ziel 70 % nicht erreicht). Übrige Wege "lernt".
+   Fehler "Lohnt bis" ≤ 15 % ......................... snipe 12 % JA (06.12.); am 05.12. 24 % NEIN (ein Tag); eigene Rechnung 10,8 % JA
+   MA1-Fehlerquote ≤ 20 % ............................ NICHT MESSBAR (n = 5 < 30) – aber 5 von 5 falsch (MU4-3)
+   0 Lua-Fehler ...................................... NEIN – 454 in 7 Tagen, Tooltip.lua:1992 (MU4-1)
+   Ü3 Absatz > 25 %/Std. ............................. 1 Item (Nutzer-PC 1) – fast JA
+   Trend-Regel gedreht (Fall dreht > 40 %)? .......... JA – 43 % (Vorwoche 44 %), stabil gedreht
+   Bänder MA4 im Spiel belegt? ....................... NEIN – ma4log leer, 0 Items je Band (MU4-2)
+
+=====================================================================================================================
+C) BEFUNDE (Vorschlag für offen-ahsentinel.txt, Abschnitt "MARKT-ÜBERWACHUNG 07.12.2026")
+=====================================================================================================================
+Reihenfolge nach Schwere. Einreihen hinter die laufende Reihenfolge des Nutzers; SN-SCHUTZ: keiner dieser Punkte berührt Sniper.lua.
+
+MU4-1 HOCH (sichtbar, Ü2 "0 Lua-Fehler" verletzt; belegt: Fehlerberichte + Code) – Tooltip wirft Lua-Fehler mit geschützten Werten.
+  Beleg: testberichte/status.md: 282× "Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution
+  tainted by 'AHSentinel')" und 172× "… attempt to compare local 'rw' (a secret number value …)" – Versionen 0.65.594, 0.65.595, 0.65.598,
+  zuletzt 06.12. 15:44 (14:44 UTC). Testbericht 0.65.595 (06.12. 11:46): errors 5 + 3. Stack: TT (Tooltip.lua 2202) -> pcall.
+  Code 0.65.604 (07.12.) unverändert: TT:BlizzW Tooltip.lua 1999–2004 (früher 1989–1992) rechnet mit l:GetStringWidth()/r:GetStringWidth() der
+  Blizzard-Zeilen ohne Prüfung auf geschützte Werte (Funktion kam mit der Tooltip-Breite um 0.65.582–594).
+  Folge: bei jedem Tooltip mit geschützter Zeile (in Forever häufig) bricht die Breitenrechnung ab, Fehlermeldung beim Spieler; die AHS-Zeilen
+  können fehlen. Kein Goldverlust, aber sichtbar und Grenzwert verletzt.
+  Lösung: in TT:BlizzW jede Breite und jeden Text über G.IsSecret (shared GoldSentinelGame.lua 22/134, schon im Addon) prüfen; geschützt ->
+  Zeile überspringen (Breite 0) bzw. die ganze Messung abbrechen und FIT_W nehmen. Auch "rt ~= ''" vergleicht einen evtl. geschützten Text.
+  Test T-MU4-1: Nachbau-Tooltip mit Zeile, deren GetStringWidth/GetText einen geschützten Wert liefert -> kein Fehler, Breite ≥ FIT_W;
+  Gegenprobe ohne geschützte Werte: Breite wie bisher. Abnahme: 7 Tage "Fehler im Spiel" Tooltip = 0.
+
+MU4-2 MITTEL (belegt: Daten aller Rechner + Ü1; Ursache Verdacht, zu messen) – MA4-Stufenbänder werden im Spiel nie belegt; damit wirken RK6,
+  MU3-3 (Fall je Tag aus der Kette) und der Spitze-Schutz nicht.
+  Beleg: db.ma4log ist in ALLEN 36 Ständen 23.11.–06.12. leer (4 Rechner, Versionen 0.65.381–0.65.600). Ü1 03.–05.12.: jedes Band
+  "messe noch (0 von 5 Tagen …; 0 Items)", 06.12. "wird berechnet"; zugleich Diagnose "MA4 Stufenbänder: 7'675 Items, ohne Stufe 0 (0 %)"
+  (0.65.571) bzw. 7'687 – die Stufen sind also da, aber kein Item hat im Fenster einen Tageswert (nItems = 0 in W:ComputeLevelBands,
+  Waves.lua 191–211). Eigene Rechnung aus denselben Ständen: 1'125–1'799 Paare je Band und Tag. RK6-Zeile seit Wochen "noch keine zwei Tage
+  mit belegtem Band". HINWEIS: Die Annahme 30.11. 06:49 "MA4-Zeile zeigt jetzt Werte (7603 Items) – AHS-MR4-T wirkt" war die Zahl der Items mit
+  Stufe (nAll), nicht der Band-Items – MU2-2 wurde zu früh geschlossen.
+  Ursache (Verdacht, zu messen): (1) W:DailyMedians liest über A:HF/A:HistFlat (AHAnalyzerPro.lua 2141–2162); bei PD7-gepacktem Verlauf
+  (entry.hz) wird nur entpackt, solange PD7.loading läuft – danach liefert Flat(entry) evtl. nur den neuen Teil ohne die Tage im Fenster;
+  oder (2) die Rechnung läuft während der Testroutine (A:HF nimmt dann den Ersatz-Verlauf, Zeile 2154) und das Ergebnis "0 Items" gilt den
+  ganzen Tag (W.ma4.day), logLater schreibt nur bei belegten Bändern.
+  Messauftrag: Diagnose-Zeile MA4 ergänzen um "Items mit ≥ 1 Tageswert im Fenster", "Preispunkte im Fenster", "Item mit hz und ohne Werte"
+  und "gerechnet in Testroutine ja/nein"; einmal nach Login + 10 Min. ausgeben.
+  Lösung nach Beleg: DailyMedians muss den ganzen Verlauf (gepackt + neu) sehen; Rechnung nie mit Ersatz-Verlauf als Tagesstand cachen.
+  Test T-MU4-2: Markt mit 25 Items je Band, Verlauf 10 Tage, davon die ersten 8 Tage nur gepackt (hz) -> jedes Band belegt (≥ 20 Items,
+  ≥ 5 Tage), LogBands schreibt 3 Einträge; Gegenprobe Testroutine aktiv -> kein Tagesstand gecacht.
+
+MU4-3 MITTEL (belegt: Daten + Code; Ursache Verdacht, zu messen) – MA1 zählt jetzt, aber jeder Fall ist "falsch" (5 von 5).
+  Beleg: db.core.ma1 Nutzer-PC 1 n 2 / falsch 2, Nutzer-PC 2 n 3 / falsch 3, Offiziere 0; Ü1 "MA1 … geprüft 2 · Fehlerquote 100 %" in allen
+  Berichten 03.–06.12. Diagnose 0.65.600: "MA1 Sitzung: Vermutungen 1 · Wahrheiten 1 · verfallen 0 · gepaart 1". In derselben Woche erkennt
+  das Journal 46 eigene Verkäufe (P, Ergebnis s).
+  Ursache (Verdacht): MK:Truth bekommt "verkauft" nur über OWN_AUCTION_SOLD (MarketCore.lua 546), und das feuert nur aus der LESBAREN
+  Systemmeldung (Seller.lua Se:OnSold 2515–2519). In Forever ist die Meldung oft geschützt (Zähler VERKAUF-MELDUNG geschützt/lesbar,
+  Books.lua 3430) -> gepaart werden fast nur Abbrüche (AUCTION_CANCELLED, 547). Vermutung "verkauft" (verschwunden ohne neue Auktion) +
+  Wahrheit "abgebrochen" = falsch. Die über auctionID erkannten Verkäufe der Buchhaltung (BP4) kommen bei MK:Truth nicht an.
+  Messauftrag: Ü1-Zeile MA1 je Paar (Vermutung verkauft/neu × Wahrheit verkauft/abgebrochen) und VERKAUF-MELDUNG geschützt/lesbar.
+  Lösung nach Beleg: Wahrheit "verkauft" auch aus der Verkaufs-Buchung (Abgleich über auctionID) an MK:Truth geben, ohne Doppelzählung.
+  Test T-MU4-3: geschützte Verkaufsmeldung, Buchung über auctionID -> Paar (verkauft, verkauft) = richtig; Abbruch -> (verkauft, abgebrochen)
+  = falsch; je Auktion höchstens 1 Paar. Ohne MU4-3 bleibt die Absatz-Freigabe (Teil D: 30 Fälle, ≤ 20 %) für immer zu.
+
+MU4-4 NIEDRIG (belegt: Nachrechnung) – Wellen-Index (Waves.lua W:BandIndex 47–69) mittelt die Verhältnisse; ein Ausreisser bestimmt das Band.
+  Beleg: 06.12. 26-35 Index 2,26 (Spiel) / 2,25 (nachgerechnet); Materialien ×1,18 · ×2,07 · ×1,25 · ×1,48 · ×5,28 (11138, Tagesmedian 05.12. 3'696
+  aus 24 Punkten, am 06.12. 1'572). Median ×1,48. Am 05.12. stiegen alle Entzauber-Materialien kurz (eintägige Spitze), am 06.12. grösstenteils zurück.
+  Folge: Anzeige "Index 2,26" übertreibt; Zustand bleibt "offen" (keine Kaufwirkung) – nur Anzeige/Prüfzeile.
+  Lösung: Index je Tag = Median der Verhältnisse (wie MA4), oder Mittel ohne Werte > 3× Median. Test T-MU4-4: {1,18; 2,07; 1,25; 1,48; 5,28} -> 1,48.
+
+MU4-5 NIEDRIG (gemessen) – Kennzahl "Entzaubern: N, Gewinn je Gold" ohne Zeitraum, weicht 18 % von der eigenen Rechnung ab.
+  Beleg: Testbericht 0.65.595 prognose_kauf "Entzaubern: 1694 … Gewinn je Gold 0.26"; eigene Rechnung Weg d 10.11.–06.12. 0,22 (1'230 fertig).
+  Je Preisstufe stimmen die Zahlen auf ≤ 3 Punkte – der Unterschied liegt in der Grundgesamtheit (Verdacht: Fälle vor 10.11. mit höherer Rendite).
+  Lösung: Zeitraum und N je Zeile ausgeben ("seit TT.MM."), dazu dieselbe Zahl für die letzten 14 Tage. Kein Rechenfehler belegt.
+
+H1 HINWEIS – 201 Entzauber-Käufe am 05.12. 16 Uhr in einer Material-Spitze: Erlös/ev −10,8 %, Rendite +15,5 % (63 % mit Gewinn). Die Kaufgrenze
+  0,8 × ev hat es aufgefangen. Ein Spitze-Schutz (ev nicht über dem 7-Tage-Median der Materialien) wäre RK6/MA4-Sache – erst nach MU4-2 prüfen.
+H2 HINWEIS – Weg de seit 25.11. 12 Fälle, Markt-Zeile "Entzaubern 0" in allen Berichten 03.–06.12.: der Weg kann so nie freigegeben werden,
+  obwohl er gemessen der beste ist (+22 %, 1'230 Fälle). Prüfen, ob die Entzaubern-Ansicht Zeilen haben müsste.
+H3 HINWEIS – Zähler "unplausibel" im Absatz 36 % der Items (Vorwoche 28–29 %) auf beiden Nutzer-PCs.
+F1 FRAGE an den Supervisor – snipe blieb am 05.12. "frei", als Ü2 "Fehler 24 % > 15 %" meldete; Teil D sperrt nur nach Trefferquote.
+  So gewollt (Fehler nur Prüfzeile), oder soll ein Weg mit Fehler > 15 % (gewichtet, ≥ 20 Fälle) ebenfalls gesperrt/grau werden?
+
+=====================================================================================================================
+D) VORSCHLAG GEHIRN (shared/wissen/markt-strategie.md, 8g – vom Supervisor einzutragen)
+=====================================================================================================================
+**GEMESSEN 07.12. (Markt-Überwachung Woche 5, alle 4 Rechner, Tagesmedian Mindestpreis, bis 06.12. 18:47):**
+- MA6: neu 30.11.–06.12. nach 3 Tagen Fall > 15 % weiter 33 % / gleich 23 % / dreht 43 % (n 11'117, 5'147 Items; gleichgerichtet 31/26/43,
+  n 4'374). Umkehr nach Fall 24 -> 32 -> 38 -> 44 -> 43 % – gedreht und stabil. Anstieg > 15 % dreht 74 % (n 13'044), 5 Wochen 61–77 %.
+- MA4 Kettenindex (4'915 Items) 29.11.->06.12.: 1–25 −0,3 %/Tag, 26–45 −0,1 %/Tag, 46–60 −0,2 %/Tag (seit 02.12. flach). Alle Bänder "durch".
+- Material-Spitze 05.12.: Entzauber-Material eintägig ×1,5–×4 (11082 2'008 -> 3'221, 10998 684 -> 1'034, 11138 880 -> 3'696), 06.12. grösstenteils
+  zurück; in den Stufenbändern nicht sichtbar. Käufe in der Spitze: Erlös/ev −10,8 %, Rendite +15,5 % (201 Käufe) – ev aus einem Spitzentag
+  überschätzt den Erlös um ~11 %; Kaufgrenze 0,8 × ev schützt.
+- Käufe mit ev 10.11.–06.12. je Kaufpreis/ev (1'244 fertig): ≤ 0,7 +61 % · 0,7–0,8 +25 % · 0,8–0,9 +22 % · > 0,9 +2 %. Addon stimmt auf ≤ 3 Punkte.
+- Herstellen (29.11. gegen 06.12.): Rezepte > 10 % Gewinn 1–124 34 -> 33 %, 125–224 52 -> 30 %, 225–300 33 -> 29 %.
+- Einstellen: verkauft 74 % gegen vorhergesagt 65 % (n 63) – Vorwoche umgekehrt (52 gegen 64 %); Prognose schwankt ±10 Punkte.
+- Messmethode: Wellen-Index als Mittel der Verhältnisse wird von einem Material bestimmt (26-35: Mittel 2,25, Median 1,48) – Median verwenden.
+
+=====================================================================================================================
+E) VORGESCHLAGENE NACHRICHT AN DIE AHSENTINEL-SITZUNG (erst nach Freigabe durch den Supervisor)
+=====================================================================================================================
+Erst laufende Arbeit fertig machen. Reihenfolge des Nutzers gilt vor. SN-SCHUTZ: nichts davon berührt Sniper.lua.
+Markt-Überwachung 07.12. – ein Punkt HOCH, zwei MITTEL, zwei NIEDRIG:
+1. MU4-1 HOCH: 454 Lua-Fehler in 7 Tagen, Tooltip.lua TT:BlizzW (0.65.604 Z. 1999–2004): GetStringWidth/GetText der Blizzard-Zeilen sind in
+   Forever oft geschützt ("secret number"). Über G.IsSecret prüfen, geschützt -> überspringen bzw. FIT_W. Test T-MU4-1.
+2. MU4-2 MITTEL: MA4-Bänder im Spiel nie belegt (db.ma4log leer auf 4 Rechnern seit 23.11., Ü1 "0 Items" je Band bei 7'687 Items mit Stufe).
+   Damit wirken RK6/MU3-3 nicht. Zuerst messen (Items mit Tageswert im Fenster, Punkte im Fenster, hz, Testroutine), dann DailyMedians auf
+   den ganzen Verlauf (PD7) bzw. keinen Tagesstand aus der Testroutine cachen. Test T-MU4-2.
+3. MU4-3 MITTEL: MA1 5 von 5 falsch. Verdacht: "verkauft" kommt nur aus der lesbaren Systemmeldung, in Forever oft geschützt -> nur Abbrüche
+   gepaart. Zuerst messen (Paare je Art, Meldung geschützt/lesbar), dann Verkauf aus der Buchung (auctionID) an MK:Truth. Test T-MU4-3.
+4. MU4-4 NIEDRIG: Wellen-Index Median statt Mittel (26-35 zeigt 2,26 wegen eines Materials, Median 1,48). Test T-MU4-4.
+5. MU4-5 NIEDRIG: "Entzaubern: N, Gewinn je Gold" mit Zeitraum ausgeben (+ letzte 14 Tage).
+git pull --rebase und auftraege/AHSentinel/offen-ahsentinel.txt lesen; Bericht in berichte/AHSentinel/.
+
+=====================================================================================================================
+F) WERKZEUG UND NÄCHSTER LAUF
+=====================================================================================================================
+Aufruf: python3 -I 2026-12-07-0600-entwurf-markt_ueberwachung.py <foreverItemDB.lua> <Data_Forever.lua> <bis JJJJ-MM-TT> <AHSentinel.lua …> > aus.json
+  (Stände vorher entpacken, Name aktuell_<Rechner>_AHSentinel.lua für Abschnitt e; 36 Stände ~6 Min., Speicher < 2 GB).
+Wellen-Nachrechnung: python3 -I 2026-12-07-0600-entwurf-wellen_nachrechnung.py <AHSentinel.lua …>
+Werkzeug weiter nur als Entwurf (addon-check/marktanalyse/markt_ueberwachung.py fehlt noch – Entscheid Supervisor 16.11.).
+Hinweis gespeicherte Anweisung (wie 23.11./30.11.): sie verlangt Einträge in auftraege/ und Log – nach Vorrang-Regel nur Entwurf. Bitte anpassen.
+Nächster Lauf (14.12.): gleiche Messungen; erwartet 0 Tooltip-Fehler (MU4-1), Diagnose-Zeilen zu MU4-2/MU4-3; Raid 9.12. – Verbrauchsgüter und
+Resistenz-Material davor/danach vergleichen; Entzauber-Material nach der Spitze 05.12. beobachten (MA6 Anstieg dreht 74 %).
