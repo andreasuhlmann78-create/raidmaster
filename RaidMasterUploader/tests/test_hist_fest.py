@@ -106,7 +106,13 @@ class Lauf(unittest.TestCase):
     def test_lagen_im_zweifel_startwerte(self):
         fs = self.faelle() + [f(PM["von"] - 40 * H, 50_000 + k, d=5) for k in range(10)]
         r = hf.lauf(fs, None, pm=PM)
-        self.assertEqual(r["kandidat"]["lagen"], {"mittel": list(ht.W_START), "duenn": list(ht.W_START)})   # < 500 Wahl-Fälle
+        self.assertEqual(r["kandidat"]["lagen"], {"mittel": [1.0, 0.0, 0.0], "duenn": list(ht.W_START)})   # < 500 Wahl-Fälle: belegte Vorgabe
+
+    def test_lage_nur_minbuyout_als_kandidat(self):
+        """Wahl-Teil ≥ 500: bei mittel ist minBuyout die Wahrheit -> der Kandidat (1/0/0) gewinnt auf dem Wahl-Teil."""
+        mittel = [f(PM["von"] - 40 * H, 5 * k, mb=1000, m24=1500, m7=1600, z=1000, d=6) for k in range(600)]       # Id % 5 == 0 -> Wahl
+        r = hf.lauf(self.faelle() + mittel, None, pm=PM)
+        self.assertEqual(r["kandidat"]["lagen"]["mittel"], [1.0, 0.0, 0.0])
 
     def test_leer(self):
         r = hf.lauf([], None, pm=PM)

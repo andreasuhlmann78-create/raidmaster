@@ -23,6 +23,10 @@ E_GRUPPE_SCHLECHTER = 0.005                                         # keine Ware
 E_GRUPPE_N = 500
 GRUPPE_WAHL_N = 200                                                 # Mindestfälle einer Gruppe im Wahl-Teil
 LAGE_WAHL_N, LAGE_LERN_N = 500, 200                                 # Mindestfälle für eine Wahl der Gewichte einer Lage (Wahl-Teil, Lern-Teil)
+NUR_MB = [1.0, 0.0, 0.0]                                            # Kandidat "nur minBuyout" (D, freigegeben Supervisor 07.12. 10:35)
+# Reicht der Wahl-Teil nicht: der auf der festen Menge V1 BELEGTE Kandidat (Bericht 1006, Prüf 249'284): mittel (1'108) nur minBuyout 27,0 % < 3b 29,7 % <
+# m7-lastig 33,9 %; dünn (147) 3b 37,8 % < minBuyout 39,7 % < m7-lastig 46,2 %.
+LAGE_VORGABE = {"mittel": NUR_MB, "duenn": list(ht.W_START)}
 H = 3600
 
 
@@ -68,19 +72,20 @@ def kandidat(lern: list, wahl: list) -> dict:
             if w_g != w and ht.besser(ht.mess(fw, w_g), ht.mess(fw, w)):
                 gr[g] = list(w_g)
     # Lagen mittel/duenn (Messung 07.12.: die allgemeinen und auf wenigen Fällen gelernte Gewichte sind dort schlechter als die Startwerte):
-    # zu wenige Wahl-Fälle (< LAGE_WAHL_N) -> im Zweifel Startwerte; sonst das Beste aus {auf der Lage gelernt, Startwerte} – nur wenn auf dem Wahl-Teil
+    # zu wenige Wahl-Fälle (< LAGE_WAHL_N) -> LAGE_VORGABE (auf der festen Menge belegt); sonst das Beste aus {auf der Lage gelernt, Startwerte,
+    # nur minBuyout} – nur wenn auf dem Wahl-Teil
     # besser in Median UND Mittel als das, was sonst gälte.
     lagen = {}
     for name in ("mittel", "duenn"):
         fl = [f for f in lern if lage(f) == name]
         fw = [f for f in wahl if f[6] and lage(f) == name]
         if len(fw) < LAGE_WAHL_N:
-            lagen[name] = list(ht.W_START)
+            lagen[name] = list(LAGE_VORGABE[name])
             continue
         sonst = {"w": list(w), "gruppen": gr}
         m_sonst = ht.kennz([ht._fehler(param_vorhersage(f, sonst), f[6]) for f in fw])
         beste = None
-        for w_l in ([ht.waehle(fl)] if len(fl) >= LAGE_LERN_N else []) + [ht.W_START]:
+        for w_l in ([ht.waehle(fl)] if len(fl) >= LAGE_LERN_N else []) + [ht.W_START, tuple(NUR_MB)]:
             m = ht.mess(fw, w_l)
             if ht.besser(m, m_sonst) and (beste is None or (m["median"], m["mittel"]) < (beste[1]["median"], beste[1]["mittel"])):
                 beste = (w_l, m)
