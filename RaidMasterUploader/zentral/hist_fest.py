@@ -128,6 +128,66 @@ def regel_e(kand: dict, betrieb: dict) -> tuple[bool, str]:
 
 START = {"w": list(ht.W_START), "gruppen": {}, "von": "Startwerte 3b"}
 
+ZELLE_MIN_N = 200                                                   # D: kleinste Zelle in der Tabelle (darunter zu unsicher)
+ZELLE_LERN_N, ZELLE_WAHL_N = 1000, 200
+
+
+def band(mb: float) -> str:
+    return ht.gruppe(mb, 10).split("|")[0]
+
+
+def zelle(f, kl: dict | None) -> tuple[str, str, str]:
+    """D: (Warengruppe oder "–", Preisband, Lage)."""
+    return ((kl or {}).get(f[1]) or "–", band(f[2]), lage(f))
+
+
+def schwachstellen(lern: list, wahl: list, pruef: list, par: dict, kl: dict | None = None, top: int = 10) -> list[dict]:
+    """GEHIRN-LERNSTRATEGIE1 D (nur messen): Fehler-Tabelle je Zelle Warengruppe × Preisband × Lage auf der festen Menge mit der Einstellung im Betrieb;
+    die `top` schlechtesten Zellen (Median) mit n ≥ ZELLE_MIN_N, je Zelle: n, Median, ±10, ±20, Startwerte-Median zum Vergleich (Verdacht 4 aus C) und
+    – wenn genug Lern-/Wahl-Fälle – eigene Gewichte der Zelle (auf dem Lern-Teil gewählt, nur wenn auf dem WAHL-Teil besser) mit ihrem Median auf der
+    festen Menge. Übernommen wird hier nichts (Regel E)."""
+    je: dict[tuple, list] = {}
+    for f in pruef:
+        je.setdefault(zelle(f, kl), []).append(f)
+    zeilen = []
+    for z, fs in je.items():
+        if len(fs) < ZELLE_MIN_N:
+            continue
+        e = [ht._fehler(param_vorhersage(f, par), f[6]) for f in fs]
+        a = ht.anteile(e)
+        zeilen.append({"zelle": list(z), "n": len(fs), "median": round(ht._median(e), 4), "le10": a["10"], "le20": a["20"],
+                       "start_median": ht.mess(fs, ht.W_START)["median"]})
+    zeilen.sort(key=lambda x: (-x["median"], x["zelle"]))
+    zeilen = zeilen[:top]
+    for zl in zeilen:
+        z = tuple(zl["zelle"])
+        fl = [f for f in lern if zelle(f, kl) == z]
+        fw = [f for f in wahl if f[6] and zelle(f, kl) == z]
+        if len(fl) < ZELLE_LERN_N or len(fw) < ZELLE_WAHL_N:
+            zl["eigene_w"] = None
+            zl["grund"] = f"zu wenige Fälle (Lern {len(fl)} < {ZELLE_LERN_N} oder Wahl {len(fw)} < {ZELLE_WAHL_N})"
+            continue
+        w_z = ht.waehle(fl)
+        m_w = ht.kennz([ht._fehler(ht.vorhersage3(f[2], f[3], f[4], w_z), f[6]) for f in fw])
+        m_b = ht.kennz([ht._fehler(param_vorhersage(f, par), f[6]) for f in fw])
+        if ht.besser(m_w, m_b):
+            zl["eigene_w"] = list(w_z)
+            zl["eigene_median"] = ht.mess([f for f in pruef if zelle(f, kl) == z], w_z)["median"]
+        else:
+            zl["eigene_w"] = None
+            zl["grund"] = "eigene Gewichte auf dem Wahl-Teil nicht besser"
+    return zeilen
+
+
+def schwach_zeile(zeilen: list[dict]) -> str:
+    def pz(x):
+        return "–" if x is None else f"{x * 100:.1f}"
+    if not zeilen:
+        return "Training Schwachstellen: keine Zelle mit genug Fällen."
+    return ("Training Schwachstellen (feste Menge, Warengruppe|Band|Lage: n, Median Betrieb / Start, ±10; eigene w -> Median): "
+            + "; ".join(f"{'|'.join(z['zelle'])}: {z['n']}, {pz(z['median'])} / {pz(z['start_median'])} %, ±10 {pz(z['le10'])}"
+                        + (f", eigene {z['eigene_w']} -> {pz(z['eigene_median'])} %" if z.get("eigene_w") else "") for z in zeilen) + ".")
+
 
 def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: list | None = None, pm: dict = PRUEFMENGE) -> dict:
     """Ein Training auf der festen Menge. alt_fest = "fest" aus dem letzten training.json (Einstellung im Betrieb, zuletzt gute)."""
@@ -152,6 +212,7 @@ def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: l
         gut = dict(betrieb)
         betrieb = dict(k, von=f"Training Version {pm['version']}")
     out.update({"betrieb": betrieb, "zuletzt_gut": gut, "uebernommen": ok, "grund": grund})
+    out["schwachstellen"] = schwachstellen(lern, wahl, pruef, betrieb, kl)   # D: nur messen
     if allianz:                                                          # F: nur messen
         vor = [f for f in allianz if f[0] + 25 * H < pm["von"]]
         k_a = kandidat(lern + vor, wahl)
