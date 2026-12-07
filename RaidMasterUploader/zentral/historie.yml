@@ -10,7 +10,12 @@
 # Vorlage – der Supervisor setzt sie im Job-Repo ein (RAIDMASTER_COMMIT ersetzen) und stösst den ersten Lauf an.
 name: AHledger Preisgeschichte (Kette)
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      runner:                          # HIST-WAECHTER1: der Wächter weicht auf "ubuntu-latest" aus, wenn der eigene Runner > 20 Min. nicht antwortet
+        description: "Runner (leer = vars.RUNNER_LANG)"
+        required: false
+        default: ""
 permissions:
   contents: read
   actions: write                     # nur für den Anstoss des nächsten Laufs (workflow_dispatch)
@@ -19,7 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   holen:
-    runs-on: ${{ vars.RUNNER_LANG && fromJSON(vars.RUNNER_LANG) || 'ubuntu-latest' }}   # Variable ist ein JSON-Feld (Befund Supervisor 06.12. 08:33)
+    runs-on: ${{ inputs.runner != '' && inputs.runner || (vars.RUNNER_LANG && fromJSON(vars.RUNNER_LANG)) || 'ubuntu-latest' }}   # Variable ist ein JSON-Feld (Befund Supervisor 06.12. 08:33)
     timeout-minutes: 25
     steps:
       - name: Uploader-Code (fester Stand)
@@ -44,4 +49,4 @@ jobs:
         run: |                                # mit curl wie der Training-Anstoss in ahledger.yml (gh ist auf dem Bot-Server nicht belegt)
           curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
             "https://api.github.com/repos/${{ github.repository }}/actions/workflows/historie.yml/dispatches" \
-            -d '{"ref":"${{ github.ref_name }}"}'
+            -d '{"ref":"${{ github.ref_name }}","inputs":{"runner":"${{ inputs.runner }}"}}'   # ausgewichen bleibt ausgewichen bis zum Ende der Kette

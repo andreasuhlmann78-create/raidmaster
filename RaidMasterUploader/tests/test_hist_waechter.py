@@ -1,0 +1,268 @@
+"""AUFTRAG HIST-WAECHTER1 (Nutzer 07.12. 07:50/07:52): Wächter für Preisgeschichte, Stunden-Job und Training – nie aufgeben, wachsende Pause 5/15/30/60,
+Runner-Ausweichen, nie zwei Läufe, Meldungen nicht öfter als erlaubt."""
+from __future__ import annotations
+
+import io
+import json
+import os
+import sys
+import time
+import unittest
+import urllib.error
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "zentral"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import daten  # noqa: E402
+import hist_waechter as hw  # noqa: E402
+import historie  # noqa: E402
+from test_daten import TOKEN, FakeGitHub  # noqa: E402
+
+J = 1796650000
+M = 60
+
+
+def zeit(t):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(t))
+
+
+def run(status, t_start, t_ende=None, concl=None, rid=1):
+    return {"id": rid, "status": status, "conclusion": concl, "created_at": zeit(t_start), "updated_at": zeit(t_ende or t_start)}
+
+
+class Entscheide(unittest.TestCase):
+    def test_laeuft_oder_wartet_frisch_nichts(self):
+        for st_lauf in ("in_progress", "queued"):
+            st = {}
+            (a, _i), m = hw.entscheide("historie.yml", [run(st_lauf, J - 5 * M)], J, st, True, False)
+            self.assertEqual((a, m), ("nichts", []))
+
+    def test_runner_weg_ausweichen(self):
+        st = {}
+        (a, i), m = hw.entscheide("historie.yml", [run("queued", J - 21 * M, rid=77)], J, st, True, False)
+        self.assertEqual((a, i), ("ausweichen", 77))
+        (a, _i), _m = hw.entscheide("historie.yml", [run("queued", J - 21 * M, rid=78)], J + 4 * M, st, True, False)
+        self.assertEqual(a, "nichts")                                                  # Pause 5 Min. gilt auch hier
+        (a, _i), _m = hw.entscheide("historie.yml", [run("queued", J - 21 * M, rid=78)], J + 20 * M, st, False, False)
+        self.assertEqual(a, "nichts")                                                  # nichts offen -> nicht ausweichen
+
+    def test_kette_ruhe_20_min(self):
+        st = {}
+        fertig = [run("completed", J - 40 * M, J - 10 * M, "success")]
+        self.assertEqual(hw.entscheide("historie.yml", fertig, J, st, True, False)[0][0], "nichts")
+        fertig = [run("completed", J - 40 * M, J - 21 * M, "failure")]
+        (a, _i), m = hw.entscheide("historie.yml", fertig, J, st, True, False)
+        self.assertEqual((a, m, st["stufe"] if "stufe" in st else 0), ("anstossen", [], 0))   # 1. Anstoss: keine Meldung
+        self.assertEqual(st["grund"], "letzter Lauf failure")
+
+    def test_nie_aufgeben_wachsende_pause_und_meldungen(self):
+        """gestoppt 1..10: Anstösse mit Pausen 5, 15, 30, 60, 60, … Min.; Meldung höchstens 1× je 6 Std.; nie Schluss."""
+        st, t, anstoesse, meld = {}, J, [], []
+        fertig = [run("completed", J - 60 * M, J - 30 * M, "failure")]
+        while t < J + 12 * 3600:
+            (a, _i), m = hw.entscheide("historie.yml", fertig, t, st, True, False)
+            if a == "anstossen":
+                anstoesse.append((t - J) // M)
+            meld += [(t, x) for x in m]
+            t += 30 * M                                                                # Wächter alle 30 Min.
+        # 0: Stufe 0; +30 (≥ 5): Stufe 1; +60 (≥ 15): 2; +90 (≥ 30): 3; +150 (≥ 60): 4; danach alle 60 Min.
+        self.assertEqual(anstoesse[:6], [0, 30, 60, 90, 150, 210])
+        self.assertEqual([y - x for x, y in zip(anstoesse[4:], anstoesse[5:])], [60] * (len(anstoesse) - 5))
+        self.assertEqual(len(anstoesse), 14)                                            # 0, 30, 60, 90, dann 150 … 690: nach 12 Std. immer noch dran
+        self.assertEqual([x[0] - J for x in meld], [30 * M, 30 * M + 6 * 3600])         # ab Stufe 1, dann frühestens nach 6 Std.
+        self.assertIn("Kette Preisgeschichte steht seit 1,0 Std. – Grund: letzter Lauf failure – Wächter versucht weiter (nächster Versuch in 15 Min.).",
+                      meld[0][1])
+
+    def test_pause_genau(self):
+        for stufe, minuten in ((0, 5), (1, 5), (2, 15), (3, 30), (4, 60), (9, 60)):
+            st = {"stufe": stufe - 1 if stufe else 0, "letzter_anstoss": J, "steht_seit": J}
+            fertig = [run("completed", J - 60 * M, J - 30 * M, "failure")]
+            soll_stufe = stufe if stufe else 1
+            self.assertEqual(hw.pause(soll_stufe - 1), hw.PAUSEN_MIN[min(soll_stufe - 1, 3)] * 60)
+            (a, _i), _m = hw.entscheide("historie.yml", fertig, J + hw.pause(st["stufe"]) - 1, dict(st), True, False)
+            self.assertEqual(a, "nichts")
+            (a, _i), _m = hw.entscheide("historie.yml", fertig, J + hw.pause(st["stufe"]), dict(st), True, False)
+            self.assertEqual(a, "anstossen")
+
+    def test_erfolg_setzt_zurueck_und_meldet_1x(self):
+        st = {"stufe": 3, "letzter_anstoss": J - 10 * M, "steht_seit": J - 5 * 3600, "gemeldet": J - 3600, "grund": "x"}
+        (a, _i), m = hw.entscheide("historie.yml", [run("in_progress", J - 5 * M)], J, st, True, True)
+        self.assertEqual((a, m), ("nichts", ["Preisgeschichte läuft wieder."]))
+        self.assertEqual((st["stufe"], st["steht_seit"], st["gemeldet"]), (0, 0, 0))
+        (_a, _i), m = hw.entscheide("historie.yml", [run("in_progress", J - 5 * M)], J + 30 * M, st, True, True)
+        self.assertEqual(m, [])                                                        # "läuft wieder" nur 1×
+
+    def test_fertig_nichts(self):
+        st = {"stufe": 2, "letzter_anstoss": J - 3600, "steht_seit": J - 7200}
+        (a, _i), m = hw.entscheide("historie.yml", [run("completed", J - 7200, J - 3600, "success")], J, st, False, False)
+        self.assertEqual((a, m, st["stufe"]), ("nichts", [], 0))
+
+    def test_stundenjob_und_training(self):
+        st = {}
+        (a, _i), m = hw.entscheide("ahledger.yml", [run("completed", J - 3 * 3600, J - 3 * 3600 + 60, "failure")], J, st, True, False,
+                                   "letzter erfolgreicher Lauf vor 3,0 Std.")
+        self.assertEqual(a, "anstossen")                                               # Takt: keine 20-Min.-Ruhe nötig
+        (a, _i), m = hw.entscheide("training.yml", [run("in_progress", J - 60)], J, {}, True, False)
+        self.assertEqual(a, "nichts")
+
+
+class FakeJob:
+    def __init__(self, runs=None, erfolg=None, fehler=None):
+        self.r, self.e, self.f = runs or {}, erfolg or {}, fehler or set()
+        self.anstoss, self.abbruch = [], []
+
+    def runs(self, d):
+        if d in self.f:
+            raise OSError("kein Netz")
+        return self.r.get(d, [])
+
+    def letzter_erfolg(self, d):
+        return self.e.get(d, 0)
+
+    def anstossen(self, d, ref, runner=None):
+        self.anstoss.append((d, ref, runner))
+
+    def abbrechen(self, rid):
+        self.abbruch.append(rid)
+
+
+class Lauf(unittest.TestCase):
+    def setUp(self):
+        self.gh = FakeGitHub()
+        self.orig = daten.urllib.request.urlopen
+        daten.urllib.request.urlopen = self.gh
+        self.api = daten.GitHubAPI(self.gh.repo, TOKEN)
+        self.gh.refs["main"] = "0" * 40
+        self.logs = []
+        self.lage = (True, 100, [])
+        self.alt = hw.kette_lage
+        hw.kette_lage = lambda api, rng, now, log: self.lage
+
+    def tearDown(self):
+        daten.urllib.request.urlopen = self.orig
+        hw.kette_lage = self.alt
+
+    def zustand(self):
+        z, _h = hw.lies_zustand(self.api)
+        return z
+
+    def test_alle_drei_und_zustand(self):
+        job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 30 * M, "failure")],
+                       "ahledger.yml": [run("completed", J - 3 * 3600, J - 3 * 3600, "failure")], "training.yml": [run("in_progress", J - 60)]},
+                      {"ahledger.yml": J - 3 * 3600, "training.yml": J - 3600})
+        erg = hw.lauf(job, self.api, "main", "30d", J, self.logs.append)
+        self.assertEqual(erg, {"historie.yml": "anstossen", "ahledger.yml": "anstossen", "training.yml": "nichts"})
+        self.assertEqual(job.anstoss, [("historie.yml", "main", None), ("ahledger.yml", "main", None)])
+        z = self.zustand()
+        self.assertEqual(z["ablaeufe"]["historie.yml"]["fortschritt"], 100)
+        self.assertEqual(z["gerechnet"], J)
+
+    def test_ein_fehler_haelt_andere_nicht_auf(self):
+        job = FakeJob({"ahledger.yml": [run("completed", J - 3 * 3600, J - 3 * 3600, "failure")]}, {"ahledger.yml": J - 3 * 3600},
+                      fehler={"historie.yml"})
+        erg = hw.lauf(job, self.api, "main", "7d", J, self.logs.append)
+        self.assertEqual((erg["historie.yml"], erg["ahledger.yml"]), ("fehler", "anstossen"))
+        self.assertIn("Wächter Preisgeschichte: Fehler (OSError: kein Netz)", "\n".join(self.logs))
+
+    def test_ausweichen_bricht_ab_und_stoesst_auf_ubuntu_an(self):
+        job = FakeJob({"historie.yml": [run("queued", J - 25 * M, rid=5)]})
+        hw.lauf(job, self.api, "main", "7d", J, self.logs.append)
+        self.assertEqual((job.abbruch, job.anstoss[0]), ([5], ("historie.yml", "main", "ubuntu-latest")))
+
+    def test_markt_fertig_und_alle_fertig_je_1x(self):
+        job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 3000, "success")]}, {"ahledger.yml": J, "training.yml": J})
+        self.lage = (True, 100, ["forever.pvp.horde.eu"])
+        hw.lauf(job, self.api, "main", "30d", J, self.logs.append)
+        self.lage = (False, 200, ["forever.pvp.horde.eu", "forever.pvp.alliance.eu"])
+        hw.lauf(job, self.api, "main", "30d", J + 1800, self.logs.append)
+        hw.lauf(job, self.api, "main", "30d", J + 3600, self.logs.append)
+        texte = [m["text"] for m in self.zustand()["meldungen"]]
+        self.assertEqual(texte, ["Markt forever.pvp.horde.eu fertig (Preisgeschichte 30d).", "Markt forever.pvp.alliance.eu fertig (Preisgeschichte 30d).",
+                                 "Alle Märkte fertig (Preisgeschichte 30d)."])
+        self.assertEqual(job.anstoss, [("historie.yml", "main", None)])                # nach "alle fertig" kein Anstoss mehr
+
+    def test_fortschritt_ist_erfolg(self):
+        job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 30 * M, "failure")]})
+        hw.lauf(job, self.api, "main", "7d", J, self.logs.append)
+        hw.lauf(job, self.api, "main", "7d", J + 30 * M, self.logs.append)              # kein Fortschritt -> Stufe 1
+        self.assertEqual(self.zustand()["ablaeufe"]["historie.yml"]["stufe"], 1)
+        self.lage = (True, 150, [])
+        job.r["historie.yml"] = [run("in_progress", J + 50 * M)]
+        hw.lauf(job, self.api, "main", "7d", J + 60 * M, self.logs.append)
+        st = self.zustand()["ablaeufe"]["historie.yml"]
+        self.assertEqual((st["stufe"], st["fortschritt"]), (0, 150))
+        self.assertEqual(self.zustand()["meldungen"][-1]["text"], "Preisgeschichte läuft wieder.")
+
+    def test_meldungen_begrenzt(self):
+        z = {"format": 1, "ablaeufe": {}, "meldungen": [{"zeit": k, "text": "x"} for k in range(60)], "maerkte_fertig": []}
+        hw.schreibe_zustand(self.api, z, None)
+        hw.lauf(FakeJob(), self.api, "main", "7d", J, self.logs.append)
+        self.assertEqual(len(self.zustand()["meldungen"]), hw.MELDUNGEN_MAX)
+
+
+class KetteLage(unittest.TestCase):
+    def test_summe_und_fertig(self):
+        gh = FakeGitHub()
+        orig = daten.urllib.request.urlopen
+        daten.urllib.request.urlopen = gh
+        self.addCleanup(setattr, daten.urllib.request, "urlopen", orig)
+        api = daten.GitHubAPI(gh.repo, TOKEN)
+        gh.refs["main"] = "0" * 40
+        idx = {"format": 2, "items": {"1": {"7d": [200, 1, 9]}, "2": {"7d": [404, 1, 0]}, "3": {"30d": [200, 1, 9]}}, "fertig": {"7d": 1}}
+        gh.refs[historie.ZWEIG] = api.commit("x", api.make_tree({historie.INDEX: api.blob(json.dumps(idx).encode())}))
+        alt = historie.waehle_markt
+        historie.waehle_markt = lambda api, rng, now, log: (None, [])
+        try:
+            self.assertEqual(hw.kette_lage(api, "7d", J, print), (False, 2, ["forever.pvp.horde.eu"]))
+            self.assertEqual(hw.kette_lage(api, "30d", J, print)[1:], (1, []))
+        finally:
+            historie.waehle_markt = alt
+
+
+class Api(unittest.TestCase):
+    def test_anstossen_422_ohne_runner_und_abbrechen_409(self):
+        gesehen = []
+
+        class R:
+            def __init__(s, b=b""):
+                s.b = b
+
+            def __enter__(s):
+                return s
+
+            def __exit__(s, *a):
+                return False
+
+            def read(s):
+                return s.b
+
+        def opener(req, timeout=None):
+            body = json.loads(req.data) if req.data else None
+            gesehen.append((req.get_method(), req.full_url, body))
+            if body and "inputs" in body:
+                raise urllib.error.HTTPError(req.full_url, 422, "x", {}, io.BytesIO(b""))
+            if req.full_url.endswith("/cancel"):
+                raise urllib.error.HTTPError(req.full_url, 409, "x", {}, io.BytesIO(b""))
+            return R()
+        j = hw.GitHubJob("o/r", "t", opener)
+        j.anstossen("ahledger.yml", "main", runner="ubuntu-latest")
+        j.abbrechen(9)
+        self.assertEqual([g[2] for g in gesehen[:2]], [{"ref": "main", "inputs": {"runner": "ubuntu-latest"}}, {"ref": "main"}])
+        self.assertTrue(gesehen[2][1].endswith("/repos/o/r/actions/runs/9/cancel"))
+
+
+class Vorlagen(unittest.TestCase):
+    def test_yml(self):
+        import yaml
+        w = yaml.safe_load(open(os.path.join(HERE, "zentral", "hist_waechter.yml"), encoding="utf-8"))
+        self.assertEqual(w[True]["schedule"][0]["cron"], "7,37 * * * *")              # nicht :00, nicht 15–19
+        self.assertEqual(w["permissions"]["actions"], "write")
+        self.assertEqual(w["concurrency"]["group"], "waechter")
+        h = open(os.path.join(HERE, "zentral", "historie.yml"), encoding="utf-8").read()
+        self.assertIn("inputs.runner != '' && inputs.runner || (vars.RUNNER_LANG && fromJSON(vars.RUNNER_LANG)) || 'ubuntu-latest'", h)
+        self.assertIn('"inputs":{"runner":"${{ inputs.runner }}"}', h)
+
+
+if __name__ == "__main__":
+    unittest.main()
