@@ -1,5 +1,17 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+NACHTRAG 5 SICHT-609 (Bilder des Nutzers 07.12. 16:13–16:14, 0.65.609 nach /reload, Supervisor 07.12.2026 16:14):
+ 609m (SEHR HOCH, Gold-Sicherheit, Regel "AHledger nie alleinige Grundlage für Kauf"): Markt › Flippen schlägt Käufe vor, deren Wiederverkaufspreis NUR aus AHledger kommt:
+      Tooltip "Kaufe 2x Schmiedehammer bis 28c, einstellen um 1s50 (AHledger, vor 1 Std.) (~27.7/Tag, AHledger (geschätzt))", "Kaufe 1x Unverwüstliche Lederhose bis 3s,
+      einstellen um 10s98 (AHledger …)", Detail Kleiner Munitionsbeutel "kaufen bis 12s32 – Wiederverkauf 16s29 aus AHledger". "Sicherheit: niedrig" reicht nicht: ohne
+      eigenen Beleg kein Kauf-Vorschlag (höchstens Anzeige "nur AHledger – nicht kaufen"). Alle Kauf-Wege prüfen (Flippen, Heute, Lücken, Sniper-Übernahme, Einkaufsliste).
+      Test mit Gegenprobe: Wiederverkauf nur aus AHledger -> keine Kaufzeile.
+ 609n (HOCH): Fusszeile nach /reload "letzter Scan vor 22 Std. (letzter Versuch ohne Antwort vor 30 Min.)", obwohl der Vollscan 15:43–15:44 fertig war (Chat "AH-Scan fertig:
+      7189 Items", Diag VOLLSCAN 15:44:07 317604 Auktionen) und "Empfangen: 0 Daten von 0 Spielern". Wird der fertige Scan als "ohne Antwort" gezählt oder der Zeitstempel beim
+      Speichern/Laden verloren? Belegen; Test /reload nach Scan -> Fusszeile zeigt den Scan.
+ 609l Teilbeleg: Aktualisieren in Markt › Heute setzt "Stand" auf 16:13 (vorher 15:42) – wirkt hier. Restliche Punkte von 609l bleiben.
+ Gesehen: Händler-Flip Barbarische Schultern 25s99 -> Händler 26s09, ~10c je Stück, "lernt noch (3 von 20)" – plausibel.
+
 BERICHTIGUNG 609h + TR609a (Supervisor 07.12.2026 16:13, Upload des Nutzers 07.12. 15:49, Diag UNTER30 gelesen):
  609h BERICHTIGT – meine Annahme "jetzt-Preis aus AHledger" war FALSCH. Die Diag-Zeilen UNTER30 belegen: der jetzt-Preis kommt aus eigenen Scans/Sync und ist über Stunden
       stabil (z. B. Item 264078: 15:11 Sync 2c×84, 06.12. 18:00 eigen Vollscan 2c×84, 17:17 2c×98; Item 11754: 19c×32050 / 25c×18622 / 10c×18455). "AHledger" bezieht sich
