@@ -1,0 +1,33 @@
+LevelPilot 3.13.39 – Bericht an die Prüf-Sitzung: M6 Flugmeister oben auf dem Turm (Nutzer 06.12. 09:34)
+Stand 07.12.2026 07:42 · umgesetzt, zur Prüfung
+Zip: announce/levelpilot__levelpilot-3.13.39.LevelPilot.zip (md5 ddf558d00ca94d926380c9c810d1274b, 2 898 183 Bytes)
+
+1. Ortsliste – nur Belegtes (Abruf 07.12.2026; goldgoblin nennt keine Lage von Flugmeistern):
+- Doras (NPC 3310, Datenpaket Orgrimmar 45,1/63,9): warcrafttavern.com/forever/guides/how-to-get-to-thunder-bluff-from-orgrimmar/
+  ("visit Doras on the tower in the Valley of Strength"); warcraft.wiki.gg/wiki/Doras ("Before the Cataclysm, he was located on the
+  zeppelin tower in the Valley of Strength"); allthings.how ("The flight ends at the top of the Orgrimmar flight tower, next to Doras").
+- Tal (NPC 2995, Donnerfels 47/49,8): warcrafttavern.com (gleicher Forever-Artikel: "inside the huge totem in the middle of the city");
+  warcraft.wiki.gg/wiki/Ride_to_Thunder_Bluff ("Hewa's Armory, at the base of the wind rider tower").
+- Zeppeline (alle Abfahrten in Classic auf Türmen): news.blizzard.com "WoW Classic: Getting around Azeroth" ("Both the Orgrimmar and
+  Undercity zeppelin towers are located just outside of the city"); warcraft.wiki.gg "Travel guide to zeppelins and boats" (Grom'gol:
+  "the Zeppelin Tower is inside the outpost and doubles as the inn"); allthings.how (Durotar: Rampe, Tirisfal: Treppe).
+- NICHT in der Liste, weil nicht belegt: Devrak (Crossroads) und andere Flugmeister – Suche ohne verwertbaren Beleg. Ergänzen, sobald belegt.
+
+2. Umsetzung
+- Planner.lua P.TOWER_NPC (NPC-ID -> Satz) + P.TowerHint(inst, n, w): Ziel höchstens 40 yd von Doras/Tal -> Satz. Lage aus dem Datenpaket
+  (LevelPilotData.N), einmal gerechnet.
+- UI.lua StepText: bei "Flugpunkt holen", "Zum Flugmeister" und "Fliegen" eine Zeile in Gelb:
+  "Oben auf dem Turm im Tal der Stärke – der Aufgang ist unten am Turm, die Entfernung ist Luftlinie." bzw.
+  "Oben im grossen Windreiter-Turm (Totem) in der Mitte von Donnerfels – der Aufgang ist unten am Turm."
+- Reise-Zeile: "Zeppelin (Abflug oben auf dem Turm) > Zone" (Schiff unverändert).
+- NICHT umgesetzt: Wegpunkt am Turmeingang. Dafür braucht es gemessene Koordinaten des Aufgangs (keine Quelle nennt sie) – Messauftrag:
+  im Spiel unten am Aufgang /lp pos (bzw. Koordinaten ablesen) für Doras-Turm und Donnerfels-Turm; dann führt die Navigation erst dorthin.
+- T412: "Doras true · Tal true · weit weg/200 yd daneben kein Satz true · Devrak (nicht belegt) kein Satz true · Satz im Guide-Schritt true ·
+  Zeppelin mit, Schiff ohne true". Gefundener eigener Fehler beim Test: "s1 and Geo:ToWorld(…)" gab nur einen Wert weiter -> behoben.
+- Sprachen: 3 neue Schlüssel in 9 Tabellen (Orts­namen der jeweiligen Sprache). CHANGELOG EN/DE.
+
+Prüfungen vor dem Push
+- Nachbau ganze Routine (Priester 10, Daten 28.11.): ALLE TESTS OK, längstes Bild 28,3 ms, über 40 ms 0, T261 844 ms; gesperrte Abgabe T154/T353 (wie bisher).
+- addon_check: OK. Gemeinsame Dateien GoldSentinel*.lua mit cmp gleich shared/.
+- Offline-Routine (run_offline.py, diese Zip): 40 Läufe, 40 ohne FEHLER.
+Nächster Punkt: LP-TAKT-16 (T352 zuerst), dann 4 eigene Bilder > 40 ms benennen.
