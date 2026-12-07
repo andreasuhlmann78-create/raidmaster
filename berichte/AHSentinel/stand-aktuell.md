@@ -1,21 +1,25 @@
-# Stand 07.12.2026 16:18 · Version 0.65.610 veröffentlicht (Materialpreis eine Quelle, Startdatei 7'567) · 0.65.611 gebaut · wach, Wecker stehen
+# Stand 07.12.2026 17:14 · Version 0.65.610 veröffentlicht · 0.65.611 NICHT veröffentlicht (FULL 846/4) · 0.65.612 gebaut, FULL läuft
 
 ## Gerade in Arbeit
-- 0.65.611 (/tmp/claude-0/ahs611): 609h Unter Ø30 Lockangebote, 609l Aktualisieren, 609g 1 Teil, 609k Rendite-Basis, TR609a geschützte Werte, TR609b Test T926, TR609f Sync-Puffer -> FULL, dann veröffentlichen.
+- 0.65.612 (/tmp/claude-0/ahs612, enthält 611): Berichtigung 609h (Ø30 gegen eigenen Median), TR609d/e/g/h/i/j/k/l/m/n, 610a/d/e/f, TR610a (geteilte Konto-Daten), T389 an 609k angepasst.
+- FULL 612 läuft (full612.txt). Bericht-Entwurf /tmp/claude-0/rel/bericht612.txt. Danach veröffentlichen.
 
 ## Nächste Schritte (Reihenfolge)
-1. 0.65.611 FULL + Veröffentlichung + Bericht (Analyse 609a/b/c/d/i/j/k, TR609b–f).
-2. Antworten Nutzer: (1) Entwicklermodus aus oder auch dort ausblenden (609a/b, Wächter "Vergleich: Gehirn"); (2) AHledger-Zusatz "gemischt …" nur "Marktwert"?; (3) LISTE-GRUPPE1 welche Liste.
-3. TR609d (gemischter Satz bei Verdichtung), TR609e (UI-CLEAN 151), 609i Trends (Plan: Median statt Einzelpunkt), 609c Diag AHL-ABSATZ.
-4. Nach Upload: BEUTE, HAENDLER-HAENGT, UNTER30, AKTUALISIEREN, SANDBOX.
+1. FULL 612 auswerten (T617/T734/T750 in s272 waren bei 611 Verdacht Last), veröffentlichen, Bericht.
+2. QUELLE-TEXT1 (Entscheid 16:38: "Marktwert (mit Hilfe von AHledger)" ohne Entwicklermodus, alle Stellen, 12 Sprachen).
+3. LISTE-GRUPPE1 (Entscheid 16:39: Angebotsliste nach Klick, gleiche ID+Stückpreis = eine Zeile; Achtung Suffix-Ausrüstung: Link ohne uniqueID als Schlüssel).
+4. 610b (Entzaubern-Rechnung sichtbar nachrechenbar), TR610b (Markt-Index nach Reload), TR610c (Speicher +496 KB), TR610f (SK1-b Post nie ausgewertet).
+5. TR609e Rest (Spaltenköpfe Gebote/Entzauberwert, Buchhaltung; Sniper = SN-Datei), 609i, 609c, Tageslücke 21.11. −194'671.
 
 ## Offen beim Nutzer
-- Drei Fragen oben. CurseForge nur nach OK aus dem Spieltest.
+- Frage: "Heute tun" bei Flippen ohne eigene Fälle auch nur beobachten (FL-1 erlaubt Probe)?
+- CurseForge nur nach OK aus dem Spieltest.
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine (Fragen offen).
+- 16:38 Entwicklermodus aus (609a/b erledigt). 16:38 QUELLE-TEXT1. 16:39 LISTE-GRUPPE1 = Angebotsliste nach Klick (alle über Supervisor).
 
 ## Wichtig zu wissen
-- Startdatei: bei jeder Version aktuelle Datei aus raidmaster/startpreise/ nach Data/ (610: md5 7594111d).
-- Tooltip: Plain() für alle Werte aus Blizzard-Rahmen (secret values). TT:MatCalcPrice = einzige Materialpreis-Quelle.
-- pub.sh mit voller Version. FULL nur run_in_background. s264 unter Last >16 ms bekannt.
+- Startdatei: bei jeder Version unverändert aus raidmaster/startpreise/ (md5 7594111d).
+- Während FULL keine weiteren Tests starten (Zeitmessungen schlagen sonst aus).
+- Spieldaten: goldsentinel-daten (detached origin/main), entpackt /tmp/claude-0/gb/d1207 (16:27) und d1656 (16:59).
+- pub.sh mit voller Version. s264 unter Last >16 ms bekannt.
