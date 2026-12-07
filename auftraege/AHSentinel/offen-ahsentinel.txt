@@ -3,6 +3,7 @@ AUFTRAG TON-VERKAUF1 (NIEDRIG, Entscheid des Nutzers 08.12. 00:15 – Supervisor
  in Forever prüfen, dass SOUNDKIT.LOOT_WINDOW_COIN_SOUND existiert (sonst Zahl 120 bzw. Fallback der bisherige Ton). Kanal "SFX". Option "Ton bei Verkauf" (an/aus)
  bleibt; bei vielen Verkäufen auf einmal höchstens 1 Ton je 2 Sek. 12 Sprachen nur für die Option, Test (Ton-Aufruf mit Kit 120, Drossel). Ist der Ton anders,
  meldet der Nutzer es im Spieltest.
+ BESTÄTIGT 00:17: Nutzer hat /run PlaySound(120) im Spiel gehört – "genau" das ist der gewünschte Ton (Kit 120 in Forever vorhanden und richtig).
 
 AUFTRAG TT-AHL1 (MITTEL, Entscheid des Nutzers 08.12. 00:08 – Supervisor 00:09; Bild 00:08, 0.65.616, Bebänderte Stulpen):
  Nutzer: "ich finde AHledger günstigstes reicht im Tooltip" und "den Rest von AHledger muss man nicht sehen". Im Item-Tooltip vom AHledger-Block NUR noch die Zeile
