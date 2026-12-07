@@ -1,3 +1,9 @@
+ENTSCHEID 16:38 zu Frage 2 der AHS-Sitzung (Supervisor 07.12.2026 16:39), AUFTRAG QUELLE-TEXT1:
+ Nutzer: "markt wert mit hilfe von ahledger oder sowas". Ohne Entwicklermodus steht bei Werten, die ganz oder teilweise aus AHledger kommen, nur noch
+ "Marktwert (mit Hilfe von AHledger)" statt "gemischt: eigener Scan vor 21 Std. + AHledger" o. ä. Alter und genaue Zusammensetzung nur im Entwicklermodus.
+ Die Credit-Zeile "Prices from AHledger (ahledger.com)" bleibt (Nennung AHledger). Reine eigene Scans: "Marktwert" wie bisher.
+ Alle Stellen (Tooltip, Listen, Markt-Reiter), 12 Sprachen. Test: Quelle eigen / AHledger / gemischt -> drei Texte; Entwicklermodus an -> Einzelheiten.
+
 SICHT-610 (Supervisor 07.12.2026 16:39; Bild des Nutzers 16:38, AHS 0.65.610, Entwicklermodus AUS, Auktionshaus Undercity):
 ENTSCHEID 16:38 zu 609a/609b (Frage 1 der AHS-Sitzung): Nutzer hat den Entwicklermodus ausgeschaltet ("ohne modus", Chat "Entwickler-Modus: aus").
    Ohne Modus sind "Marktwert: Gehirn (x %)" und das Seitenfenster weg – belegt im Bild. Kein Umbau nötig; 609a/609b damit erledigt.
