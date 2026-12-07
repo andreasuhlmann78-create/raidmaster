@@ -1,0 +1,37 @@
+ProfessionSentinel 0.9.104 – Marge im Berufsfenster – umgesetzt, zur Prüfung
+Bezug: offen-professionsentinel.txt PLAN MARGE angenommen (Supervisor 05.12. 23:40), ENTSCHEIDE NUTZER 05.12. 23:42 (1. Marge UND Zahl, wenn beides
+ passt, sonst nur die Marge; 2. Standard AN; 3. Prozent auf den VERKAUFSWERT). DL-ABN: nur announce/. Eigene Umsetzung (nur die Idee, Nutzung geklärt).
+
+Umgesetzt (Lifeline.lua, das Modul der Blizzard-Zeilen):
+ (a) Rezeptliste, rechts in der Zeile: "+2s 70c (+58 %)" grün / "-31c (-12 %)" rot / "?" grau (Zutat ohne Preis oder unsichere Daten
+     (UI.Profit nil bei pr.flag) – nie eine zu hohe Marge) / "~+2s 70c (+58 %)" bei einer AHledger-Zutat. Ohne Preisquelle (kein AHSentinel): nichts.
+     Prozent = Gewinn ÷ Wert, Wert = Gewinn + Material (dieselbe Rechnung wie die Tooltip-Klammer seit 0.9.100), gerundet weg von null.
+     Platz (Entscheid 1): Marge rechts; Skillspur-Zahl links davon, wenn beides neben Name/Anzahl passt (LL.SignFits mit Breite Marge + Abstand +
+     Zahl); sonst nur die Marge; passt nicht einmal die Marge, die Zahl allein, wenn sie passt; sonst nichts. Nie über Name oder Anzahl
+     (LL.CheckRows / T242 prüft jetzt beide Zeichen; LL.TextEnd lässt beide eigenen Zeichen aus).
+ (b) Detailzeile unter den Zutaten des gewählten Rezepts: "Kosten 1s 98c · ergibt 4s 68c · Marge +2s 70c (+58 %) · verkauft sich stetig" und, wenn
+     es welche gibt, "Vom Händler: Grober Faden, …" (höchstens 4 Namen). "verkauft sich schnell/stetig/selten" aus AHSentinel API.SellSpeed
+     (fast/slow/rare), ohne Daten weggelassen. Era: Haken auf TradeSkillFrame_SetSelection / CraftFrame_SetSelection, unter der letzten
+     Zutaten-Reihe (Blizzard: zwei Zutaten je Reihe -> linke Taste der letzten Reihe). Forever: Haken auf SchematicForm:Init, unter form.Reagents.
+     Kein Anker -> nichts (nie raten wo). Die Lage im Spiel ist NICHT gemessen (Attrappe ohne echte Blizzard-Rahmen) – im Spiel zu prüfen.
+     Im PS-Tooltip steht die Rechnung schon seit 0.9.100 in der Urteilszeile; keine weitere Zeile (kurzer Tooltip <= 14 Zeilen, T236).
+ (c) Einstellung "Marge im Berufsfenster" (Bereich Fenster), Standard AN (Core DEFAULTS rowMargin = true; nil = an), schaltet (a) und (b).
+     Die Skillspur-Einstellung bleibt davon getrennt.
+Leistung: eine Zeile rechnet NIE selbst. LL.MarginOf liest den Zwischenspeicher je Rezept (Schlüssel AD.stamp | PS.changes | Preisquelle | Sim);
+ fehlt der Wert: "…" und das Rezept geht in die Hintergrund-Aufgabe "marge-zeilen" (Jobs.lua, ≤ J.BUDGET = 6 ms je Bild, je Rezept ein Abgabepunkt,
+ WorthUpTo im eigenen Teil); danach werden nur die sichtbaren Zeilen und die Detailzeile neu gezeichnet. Nur sichtbare Zeilen fragen (Era 8 je
+ Fenster, Forever die Rahmen der ScrollBox). Eine Schriftzeile je Rahmen (in der Seitentabelle LL.rows, keine eigenen Felder auf Blizzard-Rahmen).
+ Nach jeder Preisänderung (AD.Invalidate) rechnet die Aufgabe die sichtbaren Rezepte neu – höchstens so viele, wie Zeilen sichtbar sind.
+Test T314 (alle mit Gegenprobe): genau die Zahlen des Entscheids: Material 1s 98c, Wert 4s 68c, Gewinn 2s 70c -> "+58 %"; Gegenprobe Prozent aufs
+ Material -> FEHLER "Prozent 136 (soll 58)" (ausgeführt: 5 Fehler). Verlust rot "-31c (-12 %)", unbekannt nur "?", AHledger "~", ohne Preisquelle
+ nichts. Zeile: 0 Rechnungen in der Zeile, Aufgabe geplant, "…"; nach der Aufgabe 1 Rechnung, neu gezeichnet, "(+58 %)"; gleiche Preise -> keine
+ neue Rechnung. Platzregel mit Breiten: beide / nur Marge / nur Zahl / nichts. Abgeschaltet -> keine Marge, Zahl bleibt; Standard AN.
+ Detailzeile exakt "Kosten · ergibt · Marge" + "verkauft sich stetig" + "Vom Händler:"; ohne Anker nichts.
+ T292 (Optionen-Inventar) um rowMargin ergänzt. Smoketest: T314 zu den Attrappen-Grenzen (liest Schriftbreiten/Rand – die Attrappe hat keine), wie T309.
+T313 (Nachfrage Supervisor 23:40, "Ausgabe beilegen"): run_offline forever/era/retail/--lua51 bestanden; Gegenprobe (CheckReal rechnet sofort statt
+ Aufgabe) gab: "[FEHLER] T313 … im Bild der Meldung 60 Rezepte gerechnet (soll 0)". Einen Nachbau mit echten Daten für T313 gibt es nicht (Testfall
+ mit Attrappen-Rezepten, je 1 ms); die Messung im Spiel (AHS-Testroutine "langsamster Abonnent") steht aus.
+Tests: run_offline forever 269/0, era 250/0, retail 247/0, forever --lua51 269/0; check_actions OK; gen_locale_keys OK (629); yield_check OK;
+ Smoketest: AUTOTEST OK forever/era/retail; addon_check: OK. md5 announce-Zip (Release v0.9.104, Repo 4472f54): 25c652457cb14060621cac4f2b3f43ec.
+Abnahme im Spiel: Berufsfenster öffnen -> rechts "+… (+n %)" je Rezept (kurz "…", dann die Zahl), Skillspur-Zahl daneben wenn Platz; Rezept
+ wählen -> Zeile unter den Zutaten (Lage prüfen: nichts überdeckt); Einstellung aus -> weg; Bildrate beim Scrollen unverändert.
