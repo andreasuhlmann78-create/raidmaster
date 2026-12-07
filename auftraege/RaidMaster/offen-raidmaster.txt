@@ -1,4 +1,12 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
+ABNAHMEN Supervisor 07.12. 09:48 (Bericht 0929):
+  - pruefung/spiel-alle bf53edb2 (Prüfstein im Spiel über alle Items): CODE ANGENOMMEN, 644 grün (eigener Lauf), alter Prüfstein unverändert (Test).
+  - pruefung/fest1 27fd9734 (A feste Prüfmenge V1 dicht/mittel/dünn + Wahl-Teil, E Übernahme-Regel mit Lagen, F Allianz nur messen): CODE ANGENOMMEN, 650 grün.
+    Messung angenommen (Start 11,53 -> Kandidat 10,30 %; mittel/dünn bleiben Startwerte, weil Wahl-Teil < 500 – richtig). Allianz 10,21 % nur gemessen – gut.
+  PIN-REIHENFOLGE (Supervisor, abweichend vom Vorschlag): NICHT training.yml allein. fest1 ändert das Format von training.json (modell3.betrieb/uebernommen),
+  das stündliche Gehirn 83ebc968 liest aber m3.w/gruppen/m7 nur mit "uebernommen" – Verträglichkeit nicht belegt. Darum: beide Zweige per Prüf-Ablauf auf main
+  zusammenführen (gehirn.py an verschiedenen Stellen), Tests auf dem gemeinsamen Stand, main-Commit melden. Dann pinnt der Supervisor training.yml UND
+  ahledger.yml zusammen auf diesen Commit. Im Bericht bitte 2 Sätze: was liest 83ebc968-gehirn aus einer training.json von fest1 (falls beide kurz getrennt laufen)?
 STAFFEL 2b ERLEDIGT (Supervisor 07.12. 09:15): 2 Trainingsläufe auf 40302fc9 grün (47769768950, 47770704098: Geschichte Modell 3 w [0.1,0,0.9] 10,35 % / ±10 % 49,25 %,
   ÜBERNOMMEN; Verlauf 0,117/0,235 ÜBERNOMMEN). ahledger.yml -> 83ebc968 GEPINNT (main mit lern-b + waechter1; 639 grün eigener Lauf). Erster Lauf 47778253558 grün:
   "Werte 3b: … Modell 3 w [0.1, 0.0, 0.9], eigene Gruppen 4, m7 für 7595 Items"; "Prüfstein AHledger … 1 offen" (erste Zahlen ~25,5 Std. später). Rückweg 2185503f.
