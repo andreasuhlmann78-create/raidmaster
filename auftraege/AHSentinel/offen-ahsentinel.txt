@@ -1,4 +1,18 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
+ABNAHMEN Supervisor 07.12. 06:06 – 0.65.599 bis 0.65.603 ANGENOMMEN (Code und Tests; Spielproben unten):
+  md5 Zip = Bericht: 600 7ad70502, 602 b51c6dfe, 603 230b10ae (599 nur noch in 600 enthalten, Zip aus announce/ entfernt). addon_check 603: OK (600/602 nur
+  "niedriger als 603" – erwartet). SN: Buy.lua nur 598->600 geändert, genau 8 Zeilen (opts.list an BuyItem/ConfirmCommodity, Freigabe 13:52); Sniper.lua,
+  UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Seller.lua 598->603 gleich (cmp) – Sniper-Textstelle (Freigabe 18:30) also noch nicht gebaut.
+  Eigene Testläufe (UI_REAL) mit Gegenprobe: s566 PASS 55 (598 FAIL), s567 PASS 56 (598 FAIL), s568 PASS 15 (600 FAIL 5), s569 PASS 18 (600 FAIL), s570 PASS 16
+  (602 FAIL), s571 PASS 10 (602 FAIL 6). Alles wie berichtet.
+  - 0.65.599 Eintrag von Hand: im Spiel vom Nutzer bestätigt (Speichern, Löschen mit Rückfrage, Zurücksetzen, Rückgängig). Offen: Meldung "im Lager / nur Gewinn" (Nutzer 17:23).
+  - 0.65.600 Klick-Kauf: angenommen. Frage s478 e) BESTÄTIGT: kein AHledger-Wert in der Summe ist richtig (Höchstpreis nie AHledger). Spielprobe Liste-Kauf (Ware + Ausrüstung) offen.
+  - 0.65.602 Schnäppchen/Vollscan-Fehlschlag: angenommen. "Markt scannen" in der Kopfleiste genügt – BESTÄTIGT, kein zweiter Knopf.
+  - 0.65.603: angenommen. 600i als "Billiger" (Nutzer direkt 18:26) – in entscheide.md übernommen. 600g: Ablehnung "inboxSnap leer = abgeholt" ANGENOMMEN (Begründung
+    stimmt). Differenz NACHGERECHNET: offene Buchungen Figur-A = 337 (= Knopf "Verkauft (337)"), rev-Summe 1 946 007c = 194g60s07 = genau die Anzeige; die übrigen
+    11 Buchungen (12 659c) gehören Figur-C. Meine 348/195g86s66 zählten alle Figuren – kein Fehler im Addon. 600g damit ERLEDIGT bis auf: Abgleich nur beim Öffnen
+    des Briefkastens DIESER Figur -> Hinweis in der Liste "Stand Briefkasten <Figur>: vor x Tagen geöffnet" (Wunsch, klein). 600d: Messung abwarten (Upload nach Farmen).
+  NÄCHSTE REIHENFOLGE (bestätigt): 600h, 600b, 600c, Lager-Meldung, Sniper-Text (Freigabe 18:30), Gold/Std alle Beute (Entscheid 18:28), 600e Shift-Verlauf, 600f.
 >>> ENTSCHEID NUTZER 06.12. 16:13 (Nutzung knapp): AHS beendet die laufende Arbeit (0.65.599/0.65.600 fertig veröffentlichen, Bericht, Stand sichern) und geht dann SCHLAFEN – keine neuen Punkte, keine Wecker, bis der Nutzer wieder "repo" schreibt. <<<
 >>> ENTSCHEID NUTZER 06.12. 16:11/16:12: CurseForge um 18:00 NUR NACH OK des Nutzers aus seinem Spieltest ("bis dahin sind die Tests durch"). Kein OK bis 18:00 -> nicht hochladen. <<<
 
