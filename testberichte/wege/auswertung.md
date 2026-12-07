@@ -103,14 +103,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Arathihochland (1417)
 
-- Wegstücke 865, Knoten 1266, zusammenhängende Teile 5
+- Wegstücke 879, Knoten 1269, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1145 Knoten, Bereich 21–87 / 23–93
+  - Teil 1: 1148 Knoten, Bereich 21–87 / 23–93
   - Teil 2: 59 Knoten, Bereich 51–58 / 69–82
   - Teil 3: 41 Knoten, Bereich 67–72 / 47–56
   - Teil 4: 18 Knoten, Bereich 48–51 / 73–80
   - Teil 5: 3 Knoten, Bereich 70–71 / 33–34
-- **Widerspruch:** gesperrt (FEST) bei 74.4,37.1, aber 120× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 74.4,37.1, aber 121× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Ödland (1418)
@@ -280,13 +280,13 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ashenvale (1440)
 
-- Wegstücke 464, Knoten 516, zusammenhängende Teile 13
+- Wegstücke 466, Knoten 517, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 247 Knoten, Bereich 43–77 / 58–77
   - Teil 2: 61 Knoten, Bereich 10–16 / 15–35
   - Teil 3: 56 Knoten, Bereich 14–27 / 30–44
   - Teil 4: 50 Knoten, Bereich 33–41 / 30–37
-  - Teil 5: 46 Knoten, Bereich 76–83 / 49–60
+  - Teil 5: 47 Knoten, Bereich 76–83 / 49–60
   - Teil 6: 20 Knoten, Bereich 30–34 / 38–42
   - Teil 7: 15 Knoten, Bereich 49–52 / 69–72
   - Teil 8: 7 Knoten, Bereich 74–76 / 69–71

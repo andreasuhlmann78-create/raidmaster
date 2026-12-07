@@ -1,0 +1,366 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 36,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796666126-203d08",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796666126,
+ "version": "3.13.40",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall"
+     ],
+     "n": 1,
+     "p": [
+      77.1,
+      43.3,
+      76.6,
+      42.8,
+      76.3,
+      42.3,
+      76,
+      41.9,
+      75.7,
+      41.4,
+      75.6,
+      40.9,
+      75.3,
+      40.5,
+      75,
+      40,
+      74.8,
+      39.5,
+      74.6,
+      38.9,
+      74.6,
+      38.3,
+      74.5,
+      37.7,
+      74.4,
+      37.2,
+      74.3,
+      36.6,
+      74,
+      36.1,
+      73.7,
+      35.7,
+      73.4,
+      35.3,
+      73.2,
+      34.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 1,
+     "p": [
+      81.9,
+      36.1,
+      82.4,
+      36,
+      82.8,
+      35.8,
+      83.1,
+      35.5,
+      83.4,
+      35.2,
+      83.6,
+      34.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      81.9,
+      36.1,
+      81.6,
+      35.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel"
+     ],
+     "n": 1,
+     "p": [
+      81.9,
+      36.1,
+      82.1,
+      36.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 1,
+     "p": [
+      85.2,
+      29.6,
+      85.3,
+      30.3,
+      85.6,
+      30.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      85.2,
+      29.6,
+      85.6,
+      30.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      85.2,
+      29.6,
+      85,
+      29.1,
+      84.6,
+      29,
+      84.3,
+      29.8,
+      84.3,
+      30.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 1,
+     "p": [
+      85.6,
+      31.2,
+      85.3,
+      30.9,
+      84.9,
+      30.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 1,
+     "p": [
+      85.6,
+      31.2,
+      86.2,
+      31.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      85.6,
+      31.2,
+      85.3,
+      31.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      85.6,
+      31.2,
+      85.9,
+      31.3,
+      86.2,
+      31.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 1,
+     "p": [
+      85.6,
+      31.2,
+      85.6,
+      30.8,
+      85.6,
+      30.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      85.6,
+      31.2,
+      84.9,
+      31.3,
+      84.7,
+      31.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      85.6,
+      30.1,
+      86,
+      29.9,
+      86.3,
+      30,
+      86.6,
+      30.2,
+      87,
+      30.5,
+      87.1,
+      31,
+      86.8,
+      31.5,
+      86.2,
+      31.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1417,
+   "name": "Arathihochland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1440|o|Splintertreeposten",
+      "1440|o|Splintertreeposten"
+     ],
+     "n": 2,
+     "p": [
+      73.4,
+      61.6,
+      73.4,
+      61.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1440|o|Nightsongwälder",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      78.8,
+      55.8,
+      78.7,
+      55.6,
+      78.7,
+      55.1
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1440,
+   "name": "Ashenvale"
+  }
+ ]
+}
