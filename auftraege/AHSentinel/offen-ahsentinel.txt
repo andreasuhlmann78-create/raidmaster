@@ -1,3 +1,9 @@
+AUFTRAG TON-VERKAUF1 (NIEDRIG, Entscheid des Nutzers 08.12. 00:15 – Supervisor 00:16): Bei "verkauft" (Verkaufs-Meldung) statt Schlachtzugswarnung/Bereitschafts-
+ check den Münz-Ton, der beim Plündern von Geld bei einem Mob erklingt. Verdacht, zu messen: SOUNDKIT.LOOT_WINDOW_COIN_SOUND (120, "LootCoinSmall"). Vor dem Einbau
+ in Forever prüfen, dass SOUNDKIT.LOOT_WINDOW_COIN_SOUND existiert (sonst Zahl 120 bzw. Fallback der bisherige Ton). Kanal "SFX". Option "Ton bei Verkauf" (an/aus)
+ bleibt; bei vielen Verkäufen auf einmal höchstens 1 Ton je 2 Sek. 12 Sprachen nur für die Option, Test (Ton-Aufruf mit Kit 120, Drossel). Ist der Ton anders,
+ meldet der Nutzer es im Spieltest.
+
 AUFTRAG TT-AHL1 (MITTEL, Entscheid des Nutzers 08.12. 00:08 – Supervisor 00:09; Bild 00:08, 0.65.616, Bebänderte Stulpen):
  Nutzer: "ich finde AHledger günstigstes reicht im Tooltip" und "den Rest von AHledger muss man nicht sehen". Im Item-Tooltip vom AHledger-Block NUR noch die Zeile
  "AHledger (günstigstes) 22s78" und die Nennung "Prices from AHledger (ahledger.com)". Weg: "49 Stück · ~11/Tag (geschätzt)", "Trend: … Ø7 … Ø30 …", "Lage x %"
