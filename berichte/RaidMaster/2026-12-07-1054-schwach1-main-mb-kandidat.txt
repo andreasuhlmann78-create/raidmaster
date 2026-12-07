@@ -1,0 +1,15 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 10:54 (Zürich)
+Thema: Abnahme 206fdcb9 – schwach1 + Kandidat "nur minBuyout" auf main
+
+MAIN-COMMIT für training.yml UND ahledger.yml zusammen: 20d4b6d5 (davor 79237253 = D schwach1 cafd8f9b; 20d4b6d5 = c1b43bf6 Kandidat minBuyout).
+ diff c1b43bf6 (Zweig-Ende) gegen main in RaidMasterUploader/: leer. 658 Tests grün vor dem Push (ohne Cache), Push geschützt, auf origin geprüft.
+NEU in c1b43bf6 (hist_fest.py, 1 Test):
+ - Lage mittel/dünn mit Wahl-Teil ≥ 500: Kandidaten {auf der Lage gelernt, Startwerte 3b, nur minBuyout (1/0/0)} – genommen nur, wenn auf dem Wahl-Teil besser
+   in Median UND Mittel (Regel E entscheidet danach über die Übernahme).
+ - Wahl-Teil < 500 (heute: mittel 292, dünn 34): LAGE_VORGABE = auf der festen Menge V1 belegt (Bericht 1006): mittel nur minBuyout (27,0 % < 3b 29,7 % <
+   m7-lastig 33,9 %; 1'108 Fälle), dünn 3b (37,8 % < minBuyout 39,7 % < m7-lastig 46,2 %; 147 Fälle).
+ - Gegenproben: ohne minBuyout-Kandidat -> rot; Vorgabe mittel = Startwerte -> rot.
+MESSUNG (lokal, echte Daten, dieser Stand): Start 11,53 % -> Kandidat 10,30 % (±10 49,37, ±20 65,94); dicht 10,26 %, mittel 29,27 -> 27,00 %, dünn 37,75 %;
+ Regel E: ÜBERNOMMEN.
+Gehirn: Lagen-Gewichte [1,0,0] sind gültig (Summe 1); das Gehirn wählt sie nach der Dichte des Items (Stunden mit minBuyout in 24 Std.: 4–11 = mittel).
+STARTPREISE: neuer Stand im Daten-Repo noch nicht da (Stand 07.12. 08:36 UTC = veröffentlicht); nächste Veröffentlichung, sobald neuer (Vorrang).
