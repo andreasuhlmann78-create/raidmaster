@@ -1,0 +1,26 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 07:16 (Zürich)
+Thema: MESSAUFTRAG TRAIN-TREFFER (651a547f) – umgesetzt, zur Prüfung; dazu erste Messung auf der echten Geschichte
+
+1. UMSETZUNG – Zweig pruefung/treffer1 = ab3f7410 (auf main e13c34a4), diff nur hist_train.py, training.py, tests/test_train_treffer.py (neu, 7 Tests).
+   md5 hist_train.py f6ade2e0, training.py a13dce93. Tests 593 grün (ohne Cache). Unabhängig von pruefung/stufe1 (andere Dateien).
+   - hist_train.treffer(): Prüf-Drittel wie trainieren3 (jüngstes 1/3, nur Fälle mit Ziel +24 Std.); je Fall Fehler |v − z| / z (gedeckelt 100 %);
+     Anteil ≤ 5/10/20/50 % (Grenze eingeschlossen). alt = Startwerte 3b (0,1 × minBuyout + 0,9 × Median 24 Std.), gelernt = Modell 3 mit Gruppen-w
+     Band×Dichte, wo genutzt (wie im Gehirn). Gesamt, "Items mit < 10 Preisen" (Punkte der 7d-Reihe), je Warengruppe (fcGroups, Items ohne Klasse fehlen).
+   - Training: modell3.treffer im Ergebnis; Protokollzeile "Training Treffer (…): alle n Fälle alt a/b/c/d % -> gelernt …; Items mit < 10 Preisen …;
+     je Warengruppe (±10 %, alt -> gelernt): …" als letzte Zeile. Punkte je Item nur für die Messung (nicht im Ergebnis gespeichert). Fehler darin stoppt nichts.
+   - Test mit 3 Prüffällen, von Hand nachgerechnet (im Test kommentiert): alt 0 / 18 / 100 % -> 33,3/33,3/66,7/66,7 %; gelernt 10 / 0 / 100 % ->
+     33,3/66,7/66,7/66,7 %; Grenze 10 % zählt; genau 10 Preise zählt NICHT als "< 10"; Gruppen-w wird genutzt; im Training unabhängig neu gerechnet.
+   - Gegenproben (__pycache__ gelöscht): alt = gelernt -> 4 rot; ohne Gruppen-w -> 1; "≤ 10" statt "< 10" -> 2; Grenze ausgeschlossen -> 3; alle Fälle
+     statt Prüf-Drittel -> 5; Preise im Ergebnis -> 1; keine Zeile -> 1. Wiederhergestellt.
+   PIN nach Annahme: training.yml (hist_train/training) – Commit melde ich nach dem Übertrag auf main.
+
+2. ERSTE MESSUNG (lokal, nur gelesen: Zweig historie des Daten-Repos, Stand 07.12. 06:22; Modell 3 mit demselben Code neu gerechnet):
+   7214 Items, 818'010 Fälle, Prüf-Drittel 272'670 Fälle; Modell 3 w (0,1 / 0 / 0,9), 4 Gruppen eigene w; Median 10,35 % / Mittel 20,64 % (= Endstand).
+     innerhalb      ±5 %    ±10 %    ±20 %    ±50 %
+     alt (3b)       34,4 %  47,0 %   62,1 %   83,7 %
+     gelernt (M3)   35,8 %  49,8 %   66,2 %   87,3 %
+   Antwort auf die Frage des Nutzers: "rund 88 % richtig" stimmt nur, wenn ±50 % als richtig gilt. Innerhalb ±10 % liegt rund jede zweite Vorhersage
+   (49,8 %), innerhalb ±20 % zwei von drei (66,2 %).
+   Items mit < 10 Preisen: 0 Fälle – ein Fall braucht mindestens 12 Preise im 24-Std.-Fenster (FENSTER_MIN_WERTE), solche Items kommen in der Messung
+   gar nicht vor. Das Gehirn sagt für sie trotzdem etwas voraus – wie gut, ist so nicht messbar (Verdacht, zu messen: über die eigenen Scans).
+   Je Warengruppe: hier ohne Klassen (klassen.json nicht im gelesenen Stand); das Training im Job rechnet sie mit, sobald fcGroups da ist.
