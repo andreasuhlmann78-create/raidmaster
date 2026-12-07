@@ -1,0 +1,8 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 12:18 (Zürich)
+Thema: Abnahme 4336e829 – Auflage erfüllt, klassen-e auf main
+
+AUFLAGE: neuer Test test_kleine_gruppe_behaelt_startwerte_auch_wenn_minbuyout_besser_aussieht (Zweig pruefung/klassen-e aee63b6b): kleine Gruppe (299 Fälle),
+ auf denen "nur minBuyout" exakt ist -> trotzdem Startwerte; mit 300 Fällen (nicht mehr klein) -> nur minBuyout gewählt (zeigt, dass die Option sonst greift).
+ Gegenproben: "if len(fs) < KLASSE_KLEIN" -> "if False" -> rot (Ihre Gegenprobe); "<" -> "<=" -> rot. Wiederhergestellt.
+MAIN-COMMIT für training.yml + ahledger.yml zusammen: 7ac51997 (17d18d6d + aee63b6b). diff aee63b6b gegen main in RaidMasterUploader/: leer. 671 Tests grün vor dem
+ Push (ohne Cache), Push geschützt, auf origin geprüft.
