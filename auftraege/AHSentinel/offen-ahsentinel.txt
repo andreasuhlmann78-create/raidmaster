@@ -1,5 +1,13 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+ENTSCHEID NUTZER 07.12. 15:23 + AUFTRAG LISTE-GRUPPE1 (Supervisor 07.12.2026 15:23): Frage "weshalb sind 3 oder 4 Stück des gleichen Items nicht in 1 Zeile?" (Bilder 15:21,
+Kaufen › Einkauf, z. B. mehrere "Bebänderte Armschienen" zu 15s bzw. 16s je in eigener Zeile). Entscheid: "gleiche Item-ID, gleicher Preis, gleiche Zeile".
+Umsetzen: In der Einkaufsliste Angebote mit gleicher Item-ID UND gleichem Preis/Stück zu EINER Zeile zusammenfassen; Spalte "Verfügbar" = Summe der Stück, dazu
+Anzahl Angebote (z. B. "3 (2 Ang.)"). Verschiedene Preise bleiben eigene Zeilen. Item-ID genau (Varianten mit Suffix/Zufallswerten = eigene ID-Kombination, nicht
+mischen). Kauf aus der Gruppenzeile kauft die Angebote der Zeile nacheinander, Stückzahl-Grenzen und alle bestehenden Sicherungen gelten unverändert (Buy.lua ist
+SN-geschützt: nur mit Freigabe ändern – wenn nötig, zuerst Plan und Freigabe anfragen). Gleiches für Sniper/Wächter-Listen nur nach Rückfrage. Tests mit Gegenprobe
+(zwei Angebote gleicher Preis -> 1 Zeile; anderer Preis -> 2 Zeilen; andere ID gleicher Name -> 2 Zeilen). Leistung messen (Liste mit 7'000+ Items).
+
 NACHTRAG SICHT-609 (Bilder des Nutzers 07.12. 15:21, 0.65.609, Supervisor 07.12.2026 15:22):
  609e (HOCH, Gold-Sicherheit): Tooltip Auroraarmschienen – zwei verschiedene Preise für DASSELBE Material im selben Bild: Tabelle "Materialien" zeigt Großer leuchtender
       Splitter Preis 80s99, das Seitenfenster "Rechnung je Entzauberung" rechnet mit 31s26 (0,0544 × 31s26 = 1s70). Dazu die Zeile "Großer leuchtender Splitter-Preis

@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 07.12.2026
+- 15:23 AHS Einkaufsliste: gleiche Item-ID und gleicher Preis/Stück = eine Zeile (Summe Stück, Anzahl Angebote); verschiedene Preise bleiben getrennt (Auftrag LISTE-GRUPPE1).
 - 08:19 Gehirn: alle Daten von allen Items – Prüfung im Spiel über alle Items (nicht nur seltene), getrennt nach Lage; alle Quellen lernen, übernommen nur was nachweislich besser ist.
 - 07:52 Wächter gibt NIE auf ("voll automatisch, egal was passiert"): wachsende Pause bis 60 Min., Ausweich-Runner, gilt auch für Stunden-Job und Training.
 - 07:50 Preisgeschichte voll automatisieren: Wächter im Job-Repo (alle 30 Min.) stösst die Kette selbst an und meldet nur Wichtiges per Discord (HIST-WAECHTER1).
