@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 08.12.2026
+- 00:08 AHS Tooltip: von AHledger nur "AHledger (günstigstes)" (+ Nennung) zeigen, den Rest muss man nicht sehen (TT-AHL1).
 - 00:02 AHS Farmen live: Entwurf A (schlanke Leiste); der Tooltip muss viel schöner und verständlicher werden (FARM-UI1).
 - 00:02 AHS "Heute tun" bei lernendem Flip-Weg: NICHT nur beobachten – kleine Probe (FL-1) bleibt erlaubt; Markt › Flippen beobachtet weiter.
 - 00:03 Freigabe Seller.lua (SN) "ja, aber sehr vorsichtig" – nur Text/Anteil der roten Gebühren-Warnung (610h a).

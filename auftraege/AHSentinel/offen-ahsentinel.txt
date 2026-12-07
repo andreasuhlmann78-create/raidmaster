@@ -1,3 +1,9 @@
+AUFTRAG TT-AHL1 (MITTEL, Entscheid des Nutzers 08.12. 00:08 – Supervisor 00:09; Bild 00:08, 0.65.616, Bebänderte Stulpen):
+ Nutzer: "ich finde AHledger günstigstes reicht im Tooltip" und "den Rest von AHledger muss man nicht sehen". Im Item-Tooltip vom AHledger-Block NUR noch die Zeile
+ "AHledger (günstigstes) 22s78" und die Nennung "Prices from AHledger (ahledger.com)". Weg: "49 Stück · ~11/Tag (geschätzt)", "Trend: … Ø7 … Ø30 …", "Lage x %"
+ (höchstens im Entwicklermodus). Gilt für alle Tooltips (Taschen, AH, Verkaufen-Fenster). Veraltete AHledger-Daten weiter orange. 12 Sprachen. Test: Entwicklermodus
+ aus -> genau diese 2 Zeilen; Gegenprobe 0.65.616. Die Ausreisser-Prüfung (610a) bleibt in der Rechnung, nur die Anzeige fällt weg.
+
 ENTSCHEIDE DES NUTZERS 08.12. 00:02–00:03 + ABNAHME 0.65.616 (Supervisor 08.12.2026 00:04):
 1. FARM-UI1: ENTWURF A (schlanke Leiste). Nutzer: "der Tooltip muss noch viel schöner werden und verständlicher". -> Tooltip neu gestalten: klare Abschnitte mit
    Überschriften (Diese Sitzung / Pro Stunde / Beute / Unterwegs), Zahlen rechtsbündig in einer Spalte, Farben sparsam (grün sicher, grau geschätzt ~),
