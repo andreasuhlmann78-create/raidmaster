@@ -1,0 +1,22 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 10:34 (Zürich)
+Thema: AUFTRAG STARTPREISE-VERÖFFENTLICHEN (f1398a20)
+
+(1) VERÖFFENTLICHT: startpreise/AHSentinel_Start.lua (Commit 417708e7, auf origin geprüft: md5 9acea247 lokal = origin).
+  Quelle: Daten-Repo Zweig verlauf, auswertung/Start.lua (Kopf des Zweigs 07.12. 10:18 Zürich), geprüft mit zentral/startpreise.py (veroeffentlichen):
+  Kopf/Zeilen/Ende gültig, format 1, markt forever.pvp.horde.eu, Nennung "Prices from AHledger (ahledger.com)" drin.
+  items_anzahl 7'574 = Zeilen 7'574; e 499 (nur eigene Scans), m 6'982 (gemischt), a 93 (nur AHledger); Stand 07.12. 08:36 UTC (Alter beim Prüfen < 2 Std.,
+  Grenze 26 Std.); Grösse roh 150'865 Byte (Grenze 204'800), im Zip 40'932 Byte (Grenze 153'600). Nur IDs, Kupferwerte, Quelle – keine Namen.
+  Hinweis: erzeugt vom Gehirn 83ebc968 (Modell 3 live seit 09:15 laut 1f3cefb7).
+
+(2) PLAN "täglich ohne Sitzung" (nichts gebaut, nichts Geheimes im Repo):
+  EMPFEHLUNG C – Ablauf IM raidmaster-Repo selbst (.github/workflows/startpreise.yml), täglich z. B. 06:41 UTC + workflow_dispatch:
+   - liest Start.lua aus dem privaten Daten-Repo mit einem NUR-LESE-Schlüssel (fein begrenzt: nur Daten-Repo, Contents: Read) als Geheimnis
+     STARTPREISE_LESEN im raidmaster-Repo; prüft mit startpreise.py (gleiche Prüfung wie heute, scheitert -> rot, nichts geschrieben);
+   - schreibt NUR startpreise/AHSentinel_Start.lua und nur, wenn der Stand neuer ist; Commit mit dem kurzlebigen GITHUB_TOKEN (permissions contents: write,
+     nur dieses Repo, verfällt nach dem Lauf) – kein dauerhafter Schreib-Schlüssel irgendwo; "git pull --rebase" vor dem Push, 3 Versuche.
+   - Vorteil: der einzige dauerhafte Schlüssel kann nur LESEN; Geheimnisse sind in öffentlichen Repos für fremde Pull-Requests gesperrt.
+  Alternativen (schlechter): A Schritt im Job-Repo mit Schreib-Schlüssel aufs raidmaster-Repo (fein begrenzte Schlüssel gelten fürs GANZE Repo, nicht für einen
+   Ordner -> Risiko bei Verlust); B Bot-Server (hat heute keinen Zugang zum Daten-Repo, zusätzlicher Schlüssel auf dem Server).
+  Für C nötig: Nutzer legt den Lese-Schlüssel an und trägt ihn als Repo-Geheimnis ein (Supervisor bereitet die Seite vor); ich liefere startpreise.yml +
+   Test der Prüf-/Schreiblogik (Stand älter -> nichts, Prüfung scheitert -> nichts, sonst genau eine Datei). Laufzeit < 1 Min. (GitHub-Minuten: öffentliches
+   Repo kostenlos).
