@@ -1,3 +1,10 @@
+ABNAHME 0.9.109 (BS-BLOCK1) – Supervisor 07.12.2026 17:35: CODE ANGENOMMEN, im Spiel zu bestätigen.
+ md5 cc89bcf9 = Bericht; addon_check OK ohne Warnung (Messung.lua:931-Warnung weg).
+ Code geprüft: CL:Register (Messung.lua 931–936) meldet CLEU nur an, wenn BS:WantsCombatLog() (= not BS.restricted); Core.lua:82 restricted = G.IsModern in Forever ->
+ nie angemeldet; Core.lua:1964–1965 derselbe Schalter (hasCombatLog). Kein weiterer RegisterEvent("COMBAT_LOG_EVENT_UNFILTERED") ausserhalb dieser zwei Stellen
+ (grep; SelfTest nur Nachbau). Zeile BLOCKIERT für ADDON_ACTION_BLOCKED/FORBIDDEN vorhanden. Vorschlag UNIT_COMBAT nach Auswertung BANNBAR entfernen: einverstanden.
+ Im Spiel (Nutzer): 0.9.109 installieren, /reload mit "Messdaten sammeln" AN -> Meldung darf nicht kommen; danach Upload (Zeile BLOCKIERT darf fehlen).
+
 NACHTRAG BS-BLOCK1 (Supervisor 07.12.2026 17:13): Nutzer: "das Kampflog erscheint ja auch so" – das Kampflog läuft trotz gesperrter CLEU-Anmeldung. Die Anmeldung
  bringt also nichts und kostet nur die Blockade-Meldung -> CLEU-Anmeldung im Forever-Client ersatzlos entfernen (Auftrag Punkt 1). Was BS fürs Kampflog
  tatsächlich nutzt (Blizzard-Kampflog, UNIT_COMBAT, COMBAT_TEXT_UPDATE), im Bericht mit Beleg nennen.
