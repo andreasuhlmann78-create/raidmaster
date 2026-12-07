@@ -1,4 +1,10 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
+AUFTRAG STARTPREISE-VERÖFFENTLICHEN (Supervisor 07.12. 10:06, HOCH – AHS wartet seit 06.12. darauf): Das stündliche Gehirn (Pin 83ebc968, enthält STARTPREISE1) schreibt
+  auswertung/Start.lua im privaten Zweig verlauf. (1) JETZT: neueste Start.lua mit zentral/startpreise.py prüfen und nach raidmaster/startpreise/AHSentinel_Start.lua
+  legen (Prüfung muss bestehen: Kopf, Zeilen, Alter ≤ 26 Std., Grösse), committen, pushen, auf origin prüfen, im Bericht Zahlen (items_anzahl, e/m/a, Grösse roh/zip).
+  (2) AUTOMATISCH: Vorschlag im Bericht, wie die Datei täglich ohne Sitzung aktuell bleibt (z. B. Schritt im Job-Repo mit eigenem Schlüssel nur für
+  raidmaster/startpreise, oder Bot-Server) – Plan zuerst, nichts Geheimes ins öffentliche Repo.
+
 ABNAHMEN Supervisor 07.12. 09:48 (Bericht 0929):
   - pruefung/spiel-alle bf53edb2 (Prüfstein im Spiel über alle Items): CODE ANGENOMMEN, 644 grün (eigener Lauf), alter Prüfstein unverändert (Test).
   - pruefung/fest1 27fd9734 (A feste Prüfmenge V1 dicht/mittel/dünn + Wahl-Teil, E Übernahme-Regel mit Lagen, F Allianz nur messen): CODE ANGENOMMEN, 650 grün.
