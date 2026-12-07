@@ -1,3 +1,7 @@
+HINWEIS (Supervisor 07.12.2026 17:10): Die BuffSentinel-Blockade ist belegt BS-eigen (Kampflog-Anmeldung in BS Messung.lua:931). AHSentinel ist dafür entlastet.
+ Im taint.log (taintLog 2) stehen von AHS nur "Execution tainted by AHSentinel while reading global GoldSentinelGame/GoldSentinelTest" (LevelPilot liest die gemeinsame
+ Tabelle, die AHS zuerst angelegt hat) und "…AHAnalyzerProWindow" beim Esc-Menü – keine blockierte Aktion. TR609a (Tooltip.lua:1992) bleibt offen.
+
 TESTROUTINE 0.65.610 Teil post (Supervisor 07.12.2026 16:58; Lauf 16:58): 8 OK / 0 FEHLER, Sandbox OK.
 TR610f (MITTEL, alt TB168-3 / SK1-B1, nicht erledigt): SK1-b Post weiter "0 Fälle · älter: 0 Fälle" seit 14.11. 13:35, obwohl A7 210 Post-Geld-Abholungen misst.
    Die Post-Selbstkontrolle hat also noch nie einen Fall ausgewertet. Belegen (Diag beim Schliessen des Briefkastens: genommen/money/COD) und mit Test
