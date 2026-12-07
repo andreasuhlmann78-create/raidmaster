@@ -1,3 +1,14 @@
+AUFTRAG FARM-UI1 (MITTEL, Nutzer 18:00 "diese Anzeige ist auch nicht gerade sexy" – Supervisor 07.12.2026 18:00; Bild 17:59, Krieger 36 tot in Arathihochland):
+ Das Fenster "Farmen live" mitten oben plus der grosse Erklärkasten daneben (Tooltip bleibt dauerhaft stehen) wirken unaufgeräumt:
+ - Erklärtext "Sicher = Mob-Gold + … Pausen über 5 Min. zählen nicht." steht ständig neben dem Fenster – nur beim Überfahren zeigen.
+ - Doppelte Leerinfos: "Gold bisher: 0 sicher", "+ Beute ~0 (geschätzt)", "Gold/Std: lernt noch (2 Min. aktiv)", "Noch keine Beute" – vier Zeilen sagen dasselbe.
+   Ohne Beute höchstens eine Zeile ("Farmen · 2 Min. · noch keine Beute").
+ - Erscheint auch im Tod und deckt den Bereich neben "Geist freilassen" ab; nach Tod/Neustart beginnt eine neue Sitzung (vorher 7 Min. mit 8s53, jetzt 2 Min. mit 0)
+   ohne Hinweis – entweder die Sitzung fortführen oder kurz sagen "neue Sitzung (vorige: 8s53 in 7 Min.)".
+ Ziel: kleine, ruhige Zeile/Leiste (verschiebbar, an der Minikarte oder an LevelPilot andockbar), Zahlen gross, Text klein; Details nur beim Überfahren; im Tod und
+ im Kampf nicht im Weg. shared/wissen/psychologie.md beachten (Nutzen zeigen, nicht überladen). 12 Sprachen. UI-CLEAN-Test für das Fenster.
+ Bitte vor dem Bau 1–2 Entwürfe als Bild/Skizze im Bericht, der Nutzer entscheidet.
+
 SICHT-610 Nachtrag 3 (Supervisor 07.12.2026 17:53; Bilder 17:53, Bankfigur Orgrimmar, Verkaufen › Einstellen, Dauer 24 Std.):
 610g (HOCH, Zahl falsch): Pläne: Funkelndes Mithrilrapier, Preis 28s84, Händler 25s. Anzeige: Einstellgebühr 15s · brutto 28s84 · AH-Gebühr 1s44 · Erlös 27s40 ·
    "Gewinn erwartet (− 90s Einstellrisiko) −62s60"; Tooltip "27s40 − 90 erwartet verlorene Einstellgebühr − 0 Einstand = −62s60".
