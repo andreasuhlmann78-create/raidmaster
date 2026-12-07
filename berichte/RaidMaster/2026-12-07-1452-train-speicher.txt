@@ -1,0 +1,30 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 14:52 (Zürich)
+Thema: BEFUND TRAIN-SPEICHER (f07a4fcf, fac0163e) – umgesetzt, zur Prüfung (Vorrang)
+Zweig pruefung/speicher1 = 73fd8cc7 (auf main 7ac51997), diff training.py, hist_train.py, 3 Testdateien (test_train_speicher.py neu, 7 Tests).
+md5 training 4067abef, hist_train 0e012520. Tests 678 grün (ohne Cache).
+
+WAS SEIT 20d4b6d5 MEHR SPEICHER BRAUCHT (Beleg): am CODE nichts – 20d4b6d5 -> 054f74dc ändert im Training nur die Laufzeit-Zeile. Es sind die DATEN:
+ Horde-7d "fertig" wurde am 07.12. um 10:29:42 UTC frisch gesetzt (index.json fertig.7d = 1796639382) = erstes tägliches NACHZIEHEN, genau ZWISCHEN dem
+ guten Lauf (10:08–10:23) und dem ersten Abbruch (11:32). Seither vereinigte Stundenreihen: Horde-Fälle 821'762 (Messung 09:29) -> 1'055'372 (+233'610,
+ ~+85 MB bei ~365 Byte je Fall). Allianz unverändert (657'863 Lernfälle). Lokal, alter Code auf den heutigen Daten: Spitze 818 MB (Horde laden 389 MB,
+ + Allianz 4 Märkte -> 735 MB, feste Menge 818 MB). Die Geschichte wächst mit dem Nachziehen jeden Tag weiter -> ohne Gegenmassnahme jeden Tag mehr.
+
+UMGESETZT
+ (1) MESSEN: neue letzte Zeile "Training Speicher-Spitze (MB, bis Ende des Teils): Verlauf-Training …; laden_geschichte …, modell3 …, verlauf_tor …, klassen …,
+     treffer …, feste_menge …, rest …; Grenze …" (ru_maxrss), dazu training.json modell3.speicher_mb.
+ (2) SENKEN: a) Allianz-Messung (F) NICHT mehr im Training (−~370 MB; F war nur Messung, nie übernommen, Ergebnis in 0753/0929). b) Ausserhalb der festen
+     Menge V1 beim LESEN nur jede 2. Stunde (LERN_SCHRITT 2) und nur die letzten 10 Tage (LERN_TAGE 10) – die feste Menge bleibt vollständig (vergleichbar).
+     Beleg (lokal, echte Daten): jede 2. Stunde -> Kandidat 10,15 % wie mit allen Stunden (jede 3. Stunde 10,24 % – darum 2). Ganzes Training lokal (Stub
+     fürs Schreiben): Spitze 818 -> 436 MB (−47 %), Dauer 79 s; Ergebnis feste Menge unverändert (Start 11,49 -> Kandidat 10,15 %, ÜBERNOMMEN). Speicher-
+     Spitze je Teil: Verlauf-Training 156, Geschichte laden 423, danach 436 MB. Mit LERN_TAGE 10 bleibt die Spitze beschränkt (Verdacht: Dauerzustand
+     ~450–550 MB, zu messen mit der neuen Zeile).
+ (3) SAUBER ABBRECHEN: beim Start Grenze für den Adressraum = jetzt + 50 % von MemAvailable (oder TRAIN_SPEICHER_MB fest), Zeile "Training: Speicher frei
+     x MB, Grenze für dieses Training y MB (50 % des freien)". Wird sie erreicht -> MemoryError -> "Training ABGEBROCHEN: Speicher knapp (Grenze …, Spitze …)
+     – nichts gespeichert, der Betrieb bleibt beim letzten Training.", Ergebnis "speicher", Exit 1 (rot) – statt "Killed" durch den Server (Gefahr für den
+     Bot). MemoryError wird in den drei "nie stoppen"-Blöcken des Trainings NICHT mehr verschluckt. Lokal geprüft: Grenze 250 MB -> sauberer Abbruch nach 14 s.
+ Ziel "< 50 % des freien Speichers": die Grenze ERZWINGT es; ob 436 MB darunter passen, zeigt die erste Zeile "Speicher frei …" auf dem Bot-Server
+ (den freien Speicher dort kenne ich nicht – Verdacht, zu messen). Reicht es nicht: Abbruch mit Meldung, dann LERN_TAGE/LERN_SCHRITT weiter senken.
+TESTS: Ausdünnen (feste Menge vollständig, sonst genau jede 2. Stunde), nur 10 Tage, Allianz nicht gelesen, Grenze = 50 % (gerechnet) bzw. fest, ohne /proc keine
+ Grenze, Grenze wirkt WIRKLICH (eigener Prozess: 200 MB Grenze, 600 MB anfordern -> MemoryError), MemoryError -> "speicher", Meldung, nichts gespeichert.
+ Gegenproben: ohne Ausdünnen -> 2 rot; ohne 10-Tage-Grenze -> 1; MemoryError verschluckt -> 1; Grenze 100 % -> 1. Wiederhergestellt.
+PIN nach Annahme: training.yml (nur Training; Gehirn unberührt).

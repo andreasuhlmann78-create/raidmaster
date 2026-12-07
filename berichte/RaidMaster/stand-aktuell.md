@@ -1,13 +1,13 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 12:18 · Uploader 2.3.44 · main 7ac51997 (REGEL-E-GRUPPEN) · Pins: historie/waechter e9ab457d, training+ahledger 054f74dc -> 7ac51997 (Supervisor) · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet · Startpreise täglich LIVE
+## Stand 07.12.2026 14:52 · Uploader 2.3.44 · main 7ac51997 · Pins: historie/waechter e9ab457d, training+ahledger 7ac51997 (Training bricht ab: Speicher) · zur Abnahme: speicher1 73fd8cc7 (VORRANG), allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
+- 07.12. 14:52 TRAIN-SPEICHER: Spitze 818 -> 436 MB, sauberer Abbruch, Messzeile (Bericht 1452).
 - 10:00 spiel-alle + fest1 gemeinsam auf main aabe1397 (Bericht).
 - 07.12. 09:29 A/E (feste Menge V1, Regel E) + Prüfstein im Spiel alle Items auf Prüfzweigen (Bericht 0929); 09:06 Plan Uploader-Schlüssel.
 - 07.12. 08:10 HIST-WAECHTER1 Ergänzung (a)(b)(c) auf pruefung/waechter1 (Bericht 0810).
 - 07.12. 07:59 HIST-WAECHTER1 auf pruefung/waechter1; F gemessen (0753: Allianz/30d bringen nichts); STAFFEL 2a Liste (0748).
 - 07.12. 07:47 LERNSTRATEGIE B (Prüfstein AHledger) auf pruefung/lern-b; C gemessen (Bericht 0742: Lücke = Itemauswahl).
   Berichte 0645 (Umsetzung) und 0710 (main).
-- AUSWERTUNG1 Teil 1 (Aktivität, AKT-1/AKT-2) angenommen 08:55, fast-forward main e0a801d7 (Bericht 1310).
 - 2.3.38 (ZEN-500) + Teil 2 + AKT-3 angenommen 19:10 -> main b8f17c97 (Bericht 1915).
 - eigen-3 angenommen 19:35 -> main 0cdef23d. Messwerkzeug: MM-RETRY/MM-DOPPEL behoben -> 770e3375 (Bericht 1940), Lauf durch Supervisor.
 
