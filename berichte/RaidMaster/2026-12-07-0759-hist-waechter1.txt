@@ -1,0 +1,39 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 07:59 (Zürich)
+Thema: AUFTRAG HIST-WAECHTER1 (+ Ergänzung Nutzer 07:52 "nie aufgeben") – umgesetzt, zur Prüfung
+Zweig pruefung/waechter1 = 5ac059af (auf main), diff: hist_waechter.py (neu), hist_waechter.yml (neu, Vorlage fürs Job-Repo), historie.yml (Eingabe runner),
+tests/test_hist_waechter.py (neu, 17 Tests). md5 hist_waechter.py a7f98cd5, hist_waechter.yml 1017e2a0, historie.yml 0f0d5b8d. Tests 612 grün (ohne Cache).
+
+VORLAGE hist_waechter.yml: schedule "7,37 * * * *" (nicht :00, nicht 15–19) + workflow_dispatch; permissions actions: write; concurrency waechter;
+ runs-on vars.RUNNER_WAECHTER (JSON) sonst ubuntu-latest – ABSICHTLICH nicht der eigene Runner, sonst steht der Wächter mit ihm still (Abweichung vom
+ Auftrag "wie historie.yml", begründet). Kosten (Verdacht, zu prüfen): 48 Läufe/Tag × 1 abgerechnete Minute = ~1'440 Min./Monat auf ubuntu-latest.
+ Wer weniger will: vars.RUNNER_WAECHTER auf den Stunden-Runner (nicht den langen) setzen. Env: DATEN_REPO/DATEN_TOKEN, GH_TOKEN = github.token, REF,
+ AHLEDGER_KEY (nur: leer -> 7d, sonst 30d; nie ins Protokoll). Pin RAIDMASTER_COMMIT wie die anderen.
+
+ABLAUF je Wächter-Lauf (hist_waechter.lauf; ein Fehler bei einem Ablauf hält die anderen nie auf):
+ historie.yml: soll laufen = waehle_markt() findet einen offenen Markt (mit Tabelle). Läuft/wartet ein Lauf -> nichts. Sonst, wenn der letzte seit
+   ≥ 20 Min. beendet ist -> anstossen. Erfolg = Summe geholter Items (Index aller Märkte, für die range) gestiegen.
+ ahledger.yml / training.yml: soll laufen = letzter ERFOLGREICHER Lauf > 2 Std. / > 5 Std. her; läuft/wartet keiner -> anstossen. Erfolg = neuer
+   erfolgreicher Lauf.
+ NIE AUFGEBEN: ohne Erfolg nach einem Anstoss nächste Stufe; Pause seit dem letzten Anstoss 5 -> 15 -> 30 -> 60 Min., danach immer 60 Min. Der Wächter
+   läuft alle 30 Min., darum gemessen (Test, 12 Std. "gestoppt"): Anstösse bei 0, 30, 60, 90, 150, 210 … 690 Min. = 14 in 12 Std., nie Schluss.
+   Erfolg setzt Stufe/Pause zurück. Grenzen bleiben in den Abläufen (285/Min., 429 -> nicht_vor im Index: ein früher Anstoss endet dort sofort ohne Abruf).
+ RUNNER WEG: wartet ein Lauf > 20 Min. (queued/waiting/pending) und der Ablauf sollte laufen -> Lauf abbrechen (409 = schon fertig, still) und mit
+   inputs.runner = "ubuntu-latest" anstossen; kennt der Ablauf die Eingabe nicht (422) -> ohne. historie.yml hat jetzt die Eingabe runner
+   (leer = vars.RUNNER_LANG) und gibt sie beim Selbst-Anstoss weiter (ausgewichen bleibt ausgewichen bis zum Ende der Kette).
+   ahledger.yml/training.yml im Job-Repo: wenn sie auf einem eigenen Runner laufen, dieselbe Eingabe einsetzen (Vorlagen hier laufen auf ubuntu-latest).
+ NIE ZWEI LÄUFE: angestossen wird nur, wenn keiner läuft oder wartet; dazu die concurrency-Gruppen der Abläufe.
+MELDUNGEN (keine Preise, keine Namen): im Protokoll ("MELDUNG: …") und in waechter.json (Daten-Repo, Zweig "waechter", die letzten 50 mit Zeit):
+ "Kette Preisgeschichte steht seit x Std. – Grund: … – Wächter versucht weiter (nächster Versuch in n Min.)" bzw. "Stunden-Job/Training steht seit …",
+ erst ab Stufe 1 (ein Anstoss half nicht) und höchstens 1× je 6 Std.; "<Ablauf> läuft wieder." 1×; "Markt <Kennung> fertig (Preisgeschichte <range>)."
+ und "Alle Märkte fertig (…)." je 1×.
+ FÜR DAS DISCORD-PROJEKT (Bitte an den Supervisor weiterzugeben): Auslieferung über den Bot = waechter.json "meldungen" lesen (neue nach "zeit"); der Bot
+ hat heute nur einen Lese-Schlüssel fürs Job-Repo, nicht fürs Daten-Repo -> entweder Lese-Schlüssel Daten-Repo (nur Zweig waechter lesen) oder der
+ Supervisor wählt einen anderen Weg. Ich ändere den Bot nicht.
+TESTS: läuft/wartet frisch -> nichts; Runner > 20 Min. -> ausweichen (und Pause gilt); Ruhe 20 Min.; nie aufgeben (12 Std., Anstoss-Zeiten genau,
+ Meldungen bei +30 Min. und +6 Std. 30 Min.); Pausen-Grenzen je Stufe auf die Sekunde; Erfolg -> zurück + "läuft wieder" 1×; fertig -> nichts;
+ Stunden-Job/Training; alle drei in einem Lauf + Zustand gespeichert; Fehler bei einem Ablauf; Ausweichen bricht ab und stösst auf ubuntu-latest an;
+ Markt fertig / alle fertig je 1× und danach kein Anstoss; Fortschritt = Erfolg; Meldungen auf 50 begrenzt; kette_lage zählt je range; API 422/409; Vorlagen.
+ Gegenproben: gibt nach Stufe 3 auf -> 2 rot; ohne 20-Min.-Ruhe -> 1; ohne Ausweichen -> 2; Meldung jedes Mal -> 2; Erfolg setzt nicht zurück -> 2;
+ anstossen trotz laufendem Lauf -> 3; Stufe steigt nicht -> 2; "alle fertig" mehrfach -> 1. Wiederhergestellt.
+EINSETZEN (Supervisor): hist_waechter.yml ins Job-Repo, RAIDMASTER_COMMIT = 5ac059af (bzw. main nach Annahme); historie.yml-Pin auf denselben Stand
+ (wegen Eingabe runner). Vorher: GEHIRN-LERNSTRATEGIE1 C (Bericht 0742), B (0747, pruefung/lern-b), F gemessen (0753: Allianz/30d nicht übernehmen).
