@@ -1,4 +1,9 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
+
+HINWEIS TRAIN-LAUFZEIT (07.12.2026 10:54, Supervisor): Erster Trainingslauf auf Staffel 3 (aabe1397, Lauf 47787764755) nach dem Zeitlimit von 10 Min.
+abgebrochen (Schritt Training 09:34:47 -> 09:44:55 UTC, "operation was canceled"). Vorher auf 40302fc9: rund 4 Min. Ich habe im Job-Repo
+training.yml auf 30 Min. gesetzt und neu angestossen. Bitte: Laufzeit je Teil (Laden, feste Menge, Wahl-Teil, Regel E, Schwachstellen) in einer
+Protokollzeile ausgeben und im nächsten Bericht nennen, ob 30 Min. sicher reichen (der Lauf belegt den Runner, die Kette wartet so lange).
 ABNAHMEN Supervisor 07.12. 10:35:
   - STAFFEL 3 GEPINNT: training.yml UND ahledger.yml auf aabe1397 (655 grün eigener Lauf; Verträglichkeits-Antwort angenommen). Rückweg 40302fc9/83ebc968.
     Erster Trainingslauf 47787764755 wartet auf den Runner (Kette belegt gs-lang) – Wächter weicht nach 20 Min. aus.
