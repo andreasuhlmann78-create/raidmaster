@@ -1,4 +1,6 @@
 >>> ENTSCHEID NUTZER 07.12. 06:36 zu M4 BANK-FIGUR: (c) BEIDES – automatisch still bei Stufe 1 in einer Hauptstadt (Figur hat nie gelevelt) UND Schalter "LevelPilot für diese Figur aus" (je Figur gespeichert). <<<
+ABNAHME 3.13.38 (M4 Bank-Figur, Elite sparsamer) – Supervisor 07.12. 07:11: ANGENOMMEN (Code). md5 e8d2e17e = Bericht; addon_check OK. Entscheid 06:35 "beides"
+  umgesetzt (automatisch still: Stufe 1 + 0 EP + nie abgegeben + Hauptstadt; Schalter je Figur). Im Spiel: Bank-Figur einloggen -> Hinweis statt Route.
 ABNAHME 3.13.37 (M1, M2, M3, M5, M7, Elite) – Supervisor 07.12. 06:36: CODE ANGENOMMEN. md5 9af35e73 = Bericht; addon_check OK.
   M8 "falsches Abgeben": Begründung angenommen (Quest 1112 seit 09:42 im Log, Lieferquest ohne Ziele = fertig) – Befund war falsch.
   M5: angenommen (Zeile gilt der Zielzone, jetzt mit Namen). M2: gute Suche; Hinweis "≤" in GoldSentinelTakt.lua geht an shared/ (Supervisor trägt ein).
