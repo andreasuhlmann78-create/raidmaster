@@ -1,5 +1,12 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+ERGEBNIS TRAINING STAFFEL 3b (07.12.2026 11:39, Supervisor, Lauf 47795114493 auf 20d4b6d5, grün): Dauer 878 s auf dem Runner (Geschichte 833 s, lokal laut Bericht ~3 Min.
+-> Runner rund 4–5× langsamer; 30 Min. reichen, Reserve rund 2×). Feste Menge V1: Start/Betrieb 11.51 %, Kandidat 10.19 % (±10 49.60, ±20 66.12) – aber
+Regel E: BETRIEB BLEIBT, weil de 10.70 gegen 9.84 %, leather 9.65 gegen 8.41 %, metal 7.94 gegen 6.48 % (> 0,5 Punkte schlechter). Regel E hat richtig gegriffen.
+AUFTRAG REGEL-E-GRUPPEN (HOCH): Vorschlag mit Beleg, wie der Gewinn (1,3 Punkte) ohne die Verlierer genutzt wird – z. B. Kandidat je Warengruppe, Startwerte für
+de/leather/metal (bzw. jede Gruppe, die schlechter wird), gemessen auf dem Wahl-Teil, beurteilt auf der festen Menge; weiter mit Regel E und Rückweg; Tests mit Gegenprobe.
+Dazu: Laufzeit-Zeile (3f3a12d9) kommt erst mit dem nächsten Pin – start2 auf main bringen.
+
 ABNAHME pruefung/start2 59cba4cf (07.12.2026 11:14, Supervisor): ANGENOMMEN. 665 Tests grün (ohne Cache), eigene Gegenprobe (Regel im Gehirn ausgeschaltet -> test_startdatei_ohne_beleg
 rot) bestätigt. Beleg 1728 (1 Angebot, 0 Verkäufe in 30 Tagen) überzeugt, 3475 bleibt zu Recht. startpreise.yml: nur schedule + workflow_dispatch, Rechte nur
 contents: write, Schlüssel nur Lesen, git add nur die eine Datei – gut. Bitte jetzt auf main bringen und den Commit melden; dann pinne ich training.yml + ahledger.yml
