@@ -5,6 +5,16 @@
   2. ALLIANZ ALS LERNFÄLLE direkt danach: 7d (fertig) + 30d (läuft) der vier EU-Allianz-Märkte als zusätzliche Fälle, getrennt markiert. Messung auf der
      Horde-Prüfmenge: Horde allein vs. Horde + Allianz (Median, ±10/±20 %, je Warengruppe). Nur übernehmen, wenn Horde besser wird. Bericht mit Zahlen.
   Danach C, B, A, E, D wie im Auftrag GEHIRN-LERNSTRATEGIE1.
+AUFTRAG HIST-WAECHTER1 (Nutzer 07.12. 07:50: "könnte man das nicht voll automatisieren, damit du oder andere Projekte nichts damit zu tun haben?") – nach VORRANG F:
+  Vorlage zentral/hist_waechter.yml (+ kleines Skript, falls nötig) für das Job-Repo, der Supervisor setzt sie ein:
+  - schedule alle 30 Min. (Minute nicht 0/15–19, AHledger-Pause), plus workflow_dispatch. runs-on wie historie.yml (fromJSON-Rückfall), kurze Laufzeit.
+  - Prüft per GitHub-API (GITHUB_TOKEN, actions: write): läuft oder wartet historie.yml? -> nichts. Index im Daten-Repo (Zweig historie*): ist noch ein Markt
+    offen und der letzte Lauf seit > 20 Min. beendet -> historie.yml anstossen (dispatch). Ergebnis "gestoppt" -> nach 60 Min. 1 neuer Versuch, höchstens 3
+    Versuche je 24 Std. (Zähler im Index oder eigener Datei), dann aufhören und melden. "fertig" (alle Märkte) -> nichts mehr tun.
+  - Meldung über den Discord-Bot (bestehender Weg, nie Webhook-URL im Repo): nur "Markt <Kennung> fertig", "alle Märkte fertig", "Kette gestoppt – Hilfe nötig"
+    (je Ereignis 1×, kein Spam). Keine Preise, keine Namen.
+  - Tests: Zustände (läuft, wartet, offen+alt, offen+frisch, gestoppt 1/2/3/4, fertig) -> richtige Handlung; Gegenproben. Keine Endlosschleife, keine Sperre ohne Ende.
+
 >>> AUFTRAG GEHIRN-LERNSTRATEGIE1 (Entscheid Nutzer 07.12. 07:39: "gezielte Strategie für das Lernen des Gehirns", Vorschläge A–F ALLE angenommen) – Supervisor 07.12. 07:39 <<<
   BELEGE (Supervisor, Job-Logs 04.12.–07.12., 13 Trainingsläufe, 98 Stundenläufe):
   - Training Median Prüfen "Startwerte -> gelernt": 12,01->12,01 · 11,78->11,53 · 11,16->10,12 · 11,00->10,57 · 11,05->10,75 · 11,13->10,93 · 11,25->11,11 ·

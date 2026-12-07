@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 07.12.2026
+- 07:50 Preisgeschichte voll automatisieren: Wächter im Job-Repo (alle 30 Min.) stösst die Kette selbst an und meldet nur Wichtiges per Discord (HIST-WAECHTER1).
 - 07:39 Gehirn-Lernstrategie: alle Vorschläge A–F (feste Prüfmenge, Live-Prüfstein über AHledger, Lücke Training/Spiel klären, Schwachstellen je Gruppe, Übernahme-Regel, mehr Daten). Auftrag GEHIRN-LERNSTRATEGIE1.
 - 06:36 BuffSentinel BS-PLAK3: Plan A (Dorf-Unterzone lernen) ja, feste Liste B vorerst nein.
 - 06:36 LevelPilot M4 Bank-Figur: beides – automatisch still bei Stufe 1 in Hauptstadt + Schalter je Figur.
