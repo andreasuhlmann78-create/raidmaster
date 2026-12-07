@@ -1,7 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 07:16 · Uploader 2.3.44 · main e13c34a4 (vollgas1+kette+tempo2, Pin 368d9dbe) · zur Abnahme: stufe1 d21b84d7, treffer1 ab3f7410, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
-- 07.12. 07:16 TRAIN-TREFFER auf pruefung/treffer1; Messung: gelernt ±10 % 49,8 %, ±20 % 66,2 %, ±50 % 87,3 % (Bericht 0716).
+## Stand 07.12.2026 07:08 · Uploader 2.3.44 · main e13c34a4 (vollgas1+kette+tempo2, Pin 368d9dbe) · zur Abnahme: stufe1 d21b84d7, treffer1 ab3f7410, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
+- 07.12. 07:08 TRAIN-TREFFER auf pruefung/treffer1; Messung: gelernt ±10 % 49,8 %, ±20 % 66,2 %, ±50 % 87,3 % (Bericht 0708).
 - 07.12. 06:51 kette1 auf main (Bericht 0651); Befund HIST-TEMPO2-STUFE (2-s-Untergrenze) auf pruefung/stufe1.
 - 07.12. 05:27 HIST-KETTE (Marktwechsel, 3 Fehler -> Pause statt Halt) + HIST-TEMPO2 (Stufen 2–16, Timeout 75 s, Fortschritt) auf pruefung/kette1, Bericht 0527.
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
