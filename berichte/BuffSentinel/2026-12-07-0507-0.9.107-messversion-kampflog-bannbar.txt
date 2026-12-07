@@ -1,0 +1,27 @@
+BuffSentinel 0.9.107 (Messversion) – KAMPFLOG-Gegenmessung + BS-BANNBAR1 (a)–(f) – umgesetzt, zur Prüfung. Reihenfolge laut Entscheid 06.12. 15:31.
+Testversion in announce/ (md5 4653488a…), download/ bleibt 0.9.104. Alles nur lesen/zählen, nur mit Option „Messdaten sammeln“, keine Namen.
+
+1) KAMPFLOG-Gegenmessung (Verdacht Supervisor 14:44: kommt nichts an oder filtert der Handler?)
+   - Der Mess-Rahmen meldet sich jetzt schon beim Einloggen an (vorher erst beim ersten Kampf).
+   - Gezählt wird im OnEvent-Skript VOR jedem Filter: gesamt / ausserhalb Kampf / im Kampf. Dazu Gegenprobe UNIT_COMBAT auf demselben Rahmen.
+   - Zeile KAMPFLOG: "… angemeldet · angekommen gesamt n (ausserhalb Kampf n, im Kampf n) · Gegenprobe UNIT_COMBAT n (im Kampf n) · …".
+     Deutung: gesamt 0 und UNIT_COMBAT > 0 -> Kampflog für Addons gesperrt (Schritt 2 entfällt, BS bleibt bei den Plaketten).
+   - T300 erweitert (vor/nach dem Kampf gezählt, UNIT_COMBAT). Gegenprobe (ausserhalb nicht gezählt) -> T300 rot "line,after".
+2) BS-BANNBAR1 – Zeile BANNBAR je Kampf (Probe 1×/s im Kampf, Zeitgeber mit höchstens 900 Proben, endet am Kampfende; Zeit der Probe zählt in
+   LEISTUNG als "BANNBAR-Probe"):
+   (a)/(d) Rahmen CompactPartyFrameMember1–5, CompactRaidFrame1–40, PartyMemberFrame1–4 (+Debuff1–4): je Symbol gezeigt (IsShown) / geschützt /
+           Fehler; bei gezeigten die Textur lesbar oder geschützt; getrennt Debuff (debuffFrames), bannbar (dispelDebuffFrames), Buff (buffFrames).
+   (c)     Wechsel der gezeigten Symbolzahl je Rahmen zwischen zwei Proben (UNIT_AURA zählt schon die Zeile AURA).
+   (e)     COMBAT_TEXT_UPDATE: AURA_START / AURA_END / AURA_START_HARMFUL / AURA_END_HARMFUL, Name lesbar/geschützt (Anzahl).
+   (f)     Kampflog-Fenster (Chat-Rahmen mit Titel COMBAT_LOG, sonst ChatFrame2): im Kampf 1×/s letzte Zeile lesbar/geschützt; am Kampfende die neuen
+           Zeilen (höchstens 300) gegen die Blizzard-Vorlagen AURAADDEDOTHERHARMFUL/…SELF…/…HELPFUL ("betroffen") und AURAREMOVEDOTHER/…SELF
+           ("schwindet") – sprachunabhängig, nichts gespeichert.
+   (b)     Zeilen EINSTELLUNG einmal je Sitzung (beim ersten Kampf): alle Client-Einstellungen mit debuff/dispel/buff/aura/combattext im Namen, Wert
+           über BS.Printable, in Zeilen ≤ 520 Zeichen.
+   T301: Kompakt- und alter Rahmen, gezeigt/versteckt/geschützt, Textur geschützt, Wechsel, Kampftext, Kampflog-Fenster mit "betroffen"/"schwindet"/
+   geschützter Zeile, Einstellungen sortiert; Zeile exakt, keine Namen. Gegenprobe (Vorlagen-Muster falsch) -> T301 rot.
+   Verdacht, zu messen: ob die Blizzard-Rahmen in Forever "CompactPartyFrameMemberN" heissen (Zeile nennt "Gruppenrahmen n" – 0 heisst: andere Namen,
+   dann Rahmen-Suche nachbessern).
+3) Plan BS-PLAK3 (Dörfer) – siehe eigener Bericht "plan-plak3-doerfer".
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.107.BuffSentinel.zip: OK.
+Spieltest (Nutzer): Gruppenrahmen + Kampftext für Auren an, ein Dungeon mit Gruppe, Kampflog-Reiter offen lassen, Upload.
