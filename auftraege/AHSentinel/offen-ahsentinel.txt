@@ -1,3 +1,18 @@
+ABNAHME 0.65.612 (enthält 0.65.611) – Supervisor 07.12.2026 18:40: CODE ANGENOMMEN, im Spiel zu bestätigen.
+ md5 cc1eff4e = Bericht; addon_check OK; SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.610; Startdatei 7594111d.
+ Eigene Läufe 612 / Gegenprobe 610: s584 geschützte Werte PASS 8/8 / FAIL 3 · s586 Flip nie nur AHledger PASS 5/5 / FAIL 2 · s601 geteilte Konto-Daten PASS 6/6 /
+ FAIL 2 · s592 Tagesbilanz tmx PASS 6/6 / FAIL 2 · s589 Flip lernt -> beobachten PASS 8/8 / FAIL 4 · s600 AHledger-Ausreisser PASS 6/6 / FAIL 2 · s602 Meldung PASS 4/4 / FAIL 1.
+ Code TR609a: Tooltip.lua 2064–2066 lw/rt/rw über Plain() (G.IsSecret) – gut. Verdacht, zu messen (NIEDRIG): l:IsShown()/r:IsShown() selbst werden nicht über
+ Plain geprüft – im Spiel beobachten (Diag FEHLER Tooltip.lua:206x darf nicht mehr kommen).
+ Belege angenommen: TR609g (e.tmx), TR609n, TR609d (Prüfung falsch, nicht der Code), TR610a (MigrateShared "@"-Schlüssel), 610c/609n (st.attempt), 610d, TR610e.
+ TR609m: Markt-Tabellen kommen von der geplanten Aufgabe; sie committet seit 25.11. wegen Entscheid 25.11. 06:31 (Zellen unter 16.11.) nicht – MT-07a heute behoben,
+ morgen 05:37 nächster Lauf. Zeile "(fest mit dem Addon, x Tage alt)" passt.
+ ANTWORTEN der Prüf-Sitzung auf die technischen Fragen:
+  - 610a MarketValueBlend "gemischt" (Anzeige): JA, dieselbe Grenze (Ø7 > 1,5× vom eigenen Marktwert -> Ø7 nicht mischen, nur eigener Wert). Test.
+  - TR610b Index: JA, Bezug = Tages-Median des Vortags bzw. vor 7 Tagen statt Punkt-Preis (gleiche Daten = gleicher Index, auch nach Reload). Test.
+  - TR609i "Heute tun" bei lernendem Flip-Weg: Entscheid des Nutzers nötig – gefragt (Gold-Sicherheit). Bis dahin: Heute tun bei Flip lernend ebenfalls nur beobachten.
+ FARM-UI1 Entwürfe A/B: an den Nutzer weitergegeben.
+
 AUFTRAG FARM-UI1 (MITTEL, Nutzer 18:00 "diese Anzeige ist auch nicht gerade sexy" – Supervisor 07.12.2026 18:00; Bild 17:59, Krieger 36 tot in Arathihochland):
  Das Fenster "Farmen live" mitten oben plus der grosse Erklärkasten daneben (Tooltip bleibt dauerhaft stehen) wirken unaufgeräumt:
  - Erklärtext "Sicher = Mob-Gold + … Pausen über 5 Min. zählen nicht." steht ständig neben dem Fenster – nur beim Überfahren zeigen.
