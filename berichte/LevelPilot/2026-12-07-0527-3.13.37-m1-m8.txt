@@ -1,0 +1,79 @@
+LevelPilot 3.13.37 – Bericht an die Prüf-Sitzung: Befunde M1–M8 (Bilder Nutzer 06.12.), Elite-Anzeige (Antwort 03.12.)
+Stand 07.12.2026 05:27 · umgesetzt, zur Prüfung
+Zip: announce/levelpilot__levelpilot-3.13.37.LevelPilot.zip (md5 9af35e731dca4fb1491697029696d271, 2 889 077 Bytes)
+Grundlage: die vier Bilder aus Commit e557526c (Inhalt gelesen, nichts davon abgeschrieben), Upload PC 06.12. 20:05 (goldsentinel-daten).
+
+M7 FALSCHE REISE NACH DESOLACE – Ursache belegt (Nachbau, echte Daten PC 06.12., Krieger 34 Horde in Orgrimmar, Ziel Nataka Longhorn
+1443 55,4/55,8, bekannt: Orgrimmar, Crossroads, Thunder Bluff, Ratchet, Camp Taurajo, Freiwind, Splintertree, Zoram'gar, Undercity,
+Tarrens Mühle, Grom'gol – ohne Sonnenfels/Shadowprey):
+- Alt (3.13.36) im Nachbau genau wie im Bild: "38 Yards laufen > Flug nach Thunder Bluff (4:43) > 1.6 km laufen (4:05)".
+- Ursache 1: Wegsuche mit P.NAV_EXPAND = 4000 Schritten findet keinen Weg -> Rückgabe Luftlinie (Art "direct", 2 Punkte, 6728 yd).
+  Mit 20 000 Schritten: Art "graph", 227 Punkte, 10 578 yd (Brachland/Steinkrallengebirge).
+- Ursache 2: GroundLegs/TravelSteps nahmen den bekannten Flugpunkt mit der kleinsten LUFTLINIE zum Ziel (Thunder Bluff 1716 yd) und
+  rechneten "vom Flugmeister laufen" = Luftlinie × Umweg – quer übers Gebirge. Echter Fussweg Thunder Bluff -> Ziel: 12 134 yd.
+- Bekannte Flugpunkte: LevelPilot liest sie NUR aus der Flugkarte des Spiels (Recorder.lua, TAXIMAP_OPENED: Knoten "reachable"/"current"
+  -> LP.char.taxiKnown). Thunder Bluff war bekannt; der Fehler war die Luftlinie, nicht ein unbekannter Flugpunkt. Sonnenfels/Shadowprey
+  wurden nicht angenommen (Nachbau: sie stehen nicht in taxiKnown und kamen nicht vor).
+- Behebung: (a) Reiseplan sucht bei Luftlinie über 1000 yd ein zweites Mal mit P.NAV_EXPAND_FAR = 25 000 (läuft immer in einem
+  Auftrag, gibt ab); bleibt es Luftlinie, steht "(Weg unbekannt, Luftlinie)" in der Zeile. (b) Flug nur noch ENTLANG des echten
+  Weges (P.ChooseFlightOnPath): ein bekannter Flugpunkt kommt in Frage, wenn er höchstens 1200 yd neben einem Wegpunkt liegt und
+  ab 150 yd ein echter Anschlussweg existiert (Wegnetz, gemerkt 5 min); gelaufen wird bis zu / ab diesem Wegpunkt der Rest des Weges.
+  (c) Guide-Schritte "Zum Flugmeister / Fliege nach" (TravelSteps) übernehmen den Flug aus dem Reiseplan der Navigation
+  (P.NoteNavFlight aus Comfort.PlanNavi, gilt 10 min und 500 yd um Rechenort/Start-Flugpunkt); ohne Reiseplan kein Flug-Schritt,
+  sobald er da ist, plant LevelPilot gebündelt neu (LP:Coalesce "replan"). Keine Luftlinien-Flüge mehr in den Schritten.
+  (d) "Unterwegs Flugpunkt holen: <Flugmeister> (Zone x, y)" im Reiseplan, wenn ein gelaufenes Stück an einem unbekannten Flugmeister
+  der eigenen Fraktion (nicht besucht, kein bekannter Knoten in 100 yd) höchstens 200 yd vorbeiführt.
+- Nachbau neu: "63 Yards laufen > Flug nach Crossroads (2:35) > 7.4 km laufen (19:11) · Unterwegs Flugpunkt holen: Tharm (Sonnenfels)"
+  = gesamt 21:55 (alt: 9:23 über das Gebirge; reiner Fussweg 25:11). Das ist der Weg, den der Supervisor beschreibt.
+  Gegenproben: Bluthufdorf (Mulgore 47/58) -> "Flug nach Thunder Bluff > 1.1 km laufen" (7:50); Brachland 45/60 -> "Flug nach Camp
+  Taurajo > 79 Yards" (unverändert).
+- Rechenzeit Reiseplan im Nachbau für Desolace: alt 96 ms, neu 517 ms beim ersten Mal (zweite, tiefere Wegsuche 25 000 + Anschlusswege),
+  254 ms danach; Mulgore 238/118 ms. Läuft im Auftrag "nav" in Portionen (keine langen Bilder), zählt aber zur Rechenzeit (T261,
+  wenn das Ziel beim Einloggen weit weg ist) – Verdacht, zu messen im Ingametest.
+- Test T409 (U-förmiger Weg um einen "Berg", Flugpunkt C nah am Ziel aber 1500 yd neben dem Weg): Flug A -> B am Weg, Rest 2080 yd
+  aus dem Weg true · Gegenprobe Luftlinie hätte C gewählt true · unbekannter Flugpunkt am Weg true · besucht -> keiner true.
+  T311 (Flug nach Zeit) umgestellt: Flug-Schritt kommt aus dem Reiseplan (P.NoteNavFlight).
+
+M1 RUHESTEIN IN DER STADT – Ursache: Planner TravelPlan/HearthStep sperrten den Ruhestein nur unter 300 yd zum Bindeort; das Tal der
+  Ehre liegt weiter vom Gasthaus weg, der Ruhestein sparte ~30 s Laufweg. Jetzt kein Ruhestein, wenn der Bindeort auf derselben Karte
+  liegt wie der Standort (P.HearthSameMap; Planung gibt curZone mit). T407 mit Gegenprobe (andere Karte -> Ruhestein wie bisher);
+  T318/T343 angepasst (Bindeort/Spieler auf verschiedenen Karten). Offline test11 (Westfall -> Goldhain) OK.
+M2 ZEICHEN "▯" – Ursache: Planner.lua PlanText trennte die Reiseteile mit " → " (U+2192), die Spielschrift hat ihn nicht. Jetzt " > ".
+  Dazu "≥" in 9 Sprachen (Virtual-Zeile "== Mobs ≥ +3") -> ">=", Pfeile in Prüftexten -> ">". Suche über alle eigenen Lua-Dateien:
+  sonst nur Zeichen aus Latin-1/Windows-1252 (– „ “ … • ’ œ …) bzw. der jeweiligen Schrift. Nicht geändert (gemeinsame Datei):
+  GoldSentinelTakt.lua enthält einmal "≤" – Hinweis an shared/. T406: alle 8875 Schlüssel/Übersetzungen der 9 Tabellen gegen die
+  Zeichenliste, keine Fundstelle; Reise-Zeile mit " > "; Gegenprobe erkennt U+2192/U+2265/U+25AF.
+M3 QUESTLOG VOLL – Ursache: Order bestrafte Annahmen bei vollem Log nur; NearAcceptsFirst/OnWayAccepts setzten nahe Questgeber danach
+  ohne Blick auf den Platz nach vorn (Bild 4: "Annehmen: Allianz-Beziehungen 105 Yards" bei 40/40). Jetzt zum Schluss P.LimitAccepts:
+  Schritte der Reihe nach, Abgabe +1 Platz, Annahme ohne Platz fällt weg (39/40 -> höchstens 1 Annahme). Bei vollem Log Hinweis an
+  2. Stelle (1. Schritt bleibt Ziel der Navigation): "Questlog voll (40/40): erst abgeben – Annehmen geht erst wieder mit freiem Platz.
+  Bringen gerade am wenigsten (abbrechen?): …" (3 offene Quests mit kleinstem Erfahrung × Stufen-Gewicht, wie die Planung). T408.
+M4 BANK-FIGUR – nicht gebaut, Frage an den Nutzer gestellt (siehe unten).
+M5 "Zone: noch nicht gemessen" in Orgrimmar – Verdacht widerlegt: die Zeile gilt der ZIELZONE (Planner.focus = Desolace, Kopf "Ziel:
+  Desolace"), nicht der Stadt. Sie bleibt "noch nicht gemessen", solange dort Annahmen/Abgaben anstehen (30 s Vorgabe, LP-B2) – so
+  gewollt. Damit das nicht nach Orgrimmar klingt, jetzt mit Namen: "Desolace: noch nicht gemessen" / "Desolace ca. 12 min". T377 angepasst.
+M6 FLUGMEISTER OBEN AUF DEM TURM – noch nicht umgesetzt (braucht belegte Ortsliste + Wegpunkt Turmeingang). Nächster Punkt.
+M8 FALSCHES "ABGEBEN" – Befund nach Daten FALSCH, nicht geändert. Upload PC 06.12. 20:05, Quest-Verlauf der Figur (Stufe 34):
+  Quest 1111 "Werftmeister Dizzywig" abgegeben 06.12. 09:42:14 (Ratchet), Quest 1112 "Teile für Kravel" angenommen 09:42:17 (Ratchet,
+  bei Dizzywig), abgegeben 10:37:51 bei Kravel Koalbeard (Schimmernde Ebene 1441), danach 1114 angenommen 10:38:13. Die Quest war also
+  seit 09:42 im Log; sie hat keine Ziele (Lieferquest, Kravels Teile bekommt man beim Annehmen) – solche Quests gelten im Spiel und in
+  LevelPilot als fertig (Planner ScanLog: ohne Ziele = complete). "Abgeben" um 10:37 war richtig; die Abgabe folgte 51 s nach der
+  Meldung. Warum kein gelbes "?" sichtbar war, lässt sich aus den Daten nicht sagen (Verdacht: Blickwinkel/Abstand). Kein Test nötig.
+
+Elite (Supervisor 03.12.: echte Stufe + "Elite"): Gefahrenkarte merkt je Zelle, ob ihr Level von einem Elite/Boss stammt (D:EliteAt,
+  nur Elite-Zellen, wenig Speicher); Reiseplan zeigt "Vorsicht: Elite-Gegner Stufe 35 auf dem Weg" statt "Gegner bis Stufe 37". Die
+  Wegsuche rechnet weiter mit +2. T410 (echte Karte: 20/20 Elite-Zellen erkannt, 20/20 normale nicht).
+
+Sprachen: neue Schlüssel in allen 9 Tabellen. CHANGELOG EN/DE.
+
+Prüfungen vor dem Push
+- Nachbau ganze Routine (Priester 10, Daten 28.11.): ALLE TESTS OK, längstes Bild 29,3 ms, über 40 ms 0, gesperrte Abgabe nur T353.
+- Neue/geänderte Prüfungen: T311, T318, T343, T377, T406–T410 OK (Wortlaut im Bericht der Routine).
+- addon_check: OK. Gemeinsame Dateien GoldSentinel*.lua mit cmp gleich shared/.
+- Offline-Routine (run_offline.py, diese Zip): 40 Läufe, 40 ohne FEHLER (erster Lauf: test11 Ruhestein FEHLER -> HearthStep nimmt jetzt
+  die Karte des übergebenen Standorts, nicht die des Spielers; danach 40/40).
+
+FRAGE an den Nutzer (M4): LevelPilot auf einer Bank-Figur Stufe 1 – (a) Schalter "LevelPilot für diese Figur aus" (je Figur gespeichert),
+(b) automatisch still bei Stufe 1 in einer Hauptstadt, die nie gelevelt hat, oder (c) beides?
+Noch offen: M6, LP-TAKT-16 (T352), 4 Bilder > 40 ms benennen, LP-T261-REST, LP-SPEI1, LP-AUFF1, "Wo war ich?".
+Bitte im Ingametest: Reise nach Desolace aus Orgrimmar (Zeile wie oben), T261 (Rechenzeit Reiseplan), Questlog 40/40.
