@@ -293,6 +293,8 @@ class Training:
                     if m3.get("pruef_start") else f"{m3.get('grund')}; ")
                  + f"{'ÜBERNOMMEN' if m3.get('uebernommen') else 'Startwerte bleiben'}; Wechsel {len(m3.get('wechsel') or [])}; "
                  f"Dauer Verlauf {t_verlauf:.0f} s, Geschichte {m3.get('dauer_s', 0):.0f} s, gesamt {erg['dauer_s']:.0f} s.")
+        if m3.get("treffer"):
+            self.log(hist_train.treffer_zeile(m3["treffer"]))
         return "uebernommen" if erg.get("uebernommen") or m3.get("uebernommen") else "gerechnet"
 
     def _klassen(self) -> dict[int, str]:
@@ -345,6 +347,7 @@ class Training:
         except (ValueError, AttributeError):
             alt = {}
         faelle_h, info = hist_train.lies_historie(self.api, self.log)
+        preise = info.pop("preise_je_item", None)                           # TRAIN-TREFFER: nur Messung, nicht ins Ergebnis
         m3 = hist_train.trainieren3(faelle_h)
         m3.update(info)
         m3["verlauf"] = (hist_train.pruef_verlauf(faelle_v, tuple(m3["w"]), m3.get("gruppen") or {}) if m3.get("w")
@@ -353,11 +356,18 @@ class Training:
         m3["uebernommen"] = bool(m3.get("besser") and (v["besser"] if v["zaehlt"] else True))
         if m3.get("besser") and v["zaehlt"] and not v["besser"]:
             m3["grund"] += "; Verlauf NICHT besser -> Verlauf entscheidet, Startwerte bleiben"
+        kl: dict = {}
         try:                                                                   # ITEM-KLASSE: nur messen (Plan 0335), stoppt nichts
-            m3["item_klasse"] = hist_train.klassen_messen(faelle_h, m3, self._klassen())
+            kl = self._klassen()
+            m3["item_klasse"] = hist_train.klassen_messen(faelle_h, m3, kl)
         except Exception as e:  # noqa: BLE001
             self.log(f"Training: Item-Klasse – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne Klassen weiter.")
             m3["item_klasse"] = {"gemessen": False, "fehler": type(e).__name__}
+        try:                                                                   # MESSAUFTRAG TRAIN-TREFFER: nur messen, stoppt nichts
+            m3["treffer"] = hist_train.treffer(faelle_h, m3, kl, preise)
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Training: Treffer – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne Treffer weiter.")
+            m3["treffer"] = {"gemessen": False, "grund": type(e).__name__}
         m3["wechsel"] = hist_train.wechsel(alt, m3)
         if m3["uebernommen"]:
             m3["m7_stand"] = int(neuester)

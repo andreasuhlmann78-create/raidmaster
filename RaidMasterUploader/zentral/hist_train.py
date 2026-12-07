@@ -31,6 +31,10 @@ MIN_PRUEF = 1000
 GRUPPE_LERN, GRUPPE_PRUEF = 2000, 500
 W_WAHL = tuple((round(a / 10, 1), round(b / 10, 1), round((10 - a - b) / 10, 1)) for a in range(11) for b in range(11 - a))
 W_START = (gehirn.B3_MB, gehirn.B3_M24, 0.0)
+# MESSAUFTRAG TRAIN-TREFFER (Supervisor 07.12. 07:02, Frage des Nutzers "liegt das Gehirn rund 88 % richtig?"): Anteil der Vorhersagen auf dem Prüf-Drittel
+# innerhalb ± dieser Grenzen des echten Preises (+24 Std.), alt (Startwerte 3b) gegen gelernt (Modell 3 mit Gruppen-w wie im Gehirn). Nur messen.
+TREFFER_GRENZEN = (0.05, 0.10, 0.20, 0.50)
+WENIG_PREISE = 10                  # "Items mit < 10 Preisen" = weniger als 10 Punkte in der 7d-Geschichte
 ZWEIG_HIST = "historie"
 
 
@@ -123,6 +127,7 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
         return [], {"items": 0, "bloecke": 0}
     files = {e.get("path"): e.get("sha") for e in api.tree(head)}
     faelle, items, bloecke = [], 0, 0
+    preise: dict[int, int] = {}                                            # TRAIN-TREFFER: Punkte je Item (nur für die Messung, nicht gespeichert)
     import historie as hi
     # Auflage (2) 04:55 + HIST-VOLLGAS1 Speicher: Block für Block. Ältere gemischte neu-Dateien (klein) zuerst; neu-Dateien JE BLOCK nur zusammen mit
     # ihrem Block. Reihenfolge je Item: Block, dann neu-Dateien nach Zeit (neuere gewinnt).
@@ -151,6 +156,7 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
     def nimm(iid, a7):
         nonlocal items
         r = reihe_aus_antwort(a7)
+        preise[int(iid)] = len(r)
         if len(r) >= FENSTER_MIN_WERTE:
             items += 1
             faelle.extend(faelle_aus_reihe(int(iid), r))
@@ -170,7 +176,7 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
             nimm(iid, a7)
         del eintraege
     faelle.sort()
-    return faelle, {"items": items, "bloecke": bloecke}
+    return faelle, {"items": items, "bloecke": bloecke, "preise_je_item": preise}
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -279,6 +285,65 @@ def klassen_messen(faelle: list[tuple], m3: dict, kl: dict[int, str]) -> dict:
             z["grund"] = f"zu wenige Fälle (Lernen {len(fl)} < {GRUPPE_LERN} oder Prüfen {len(fp)} < {GRUPPE_PRUEF})"
         out[c] = z
     return {"klassen": len(set(kl.values())), "items_mit_klasse": len(kl), "gemessen": True, "je_klasse": out}
+
+
+def anteile(es: list[float]) -> dict:
+    """TRAIN-TREFFER: Anteil der Fehler ≤ jeder Grenze (Schlüssel "5", "10", "20", "50"; 4 Stellen). Grenze eingeschlossen (Rundungsrest 1e-9)."""
+    n = len(es)
+    out = {"n": n}
+    for g in TREFFER_GRENZEN:
+        out[str(round(g * 100))] = round(sum(1 for e in es if e <= g + 1e-9) / n, 4) if n else None
+    return out
+
+
+def treffer(faelle: list[tuple], m3: dict, kl: dict[int, str] | None = None, preise: dict[int, int] | None = None) -> dict:
+    """MESSAUFTRAG TRAIN-TREFFER: auf dem Prüf-Drittel (wie trainieren3) je Fall Fehler gegen den echten Preis +24 Std. – alt = Startwerte 3b, gelernt =
+    Modell 3 (Gruppen-w Band×Dichte, wenn genutzt, sonst allgemein – wie das Gehirn). Gesamt, Items mit < WENIG_PREISE Punkten, je Warengruppe (fcGroups,
+    Items ohne Klasse fehlen dort). Ändert nichts am Gehirn."""
+    if not m3.get("w"):
+        return {"gemessen": False, "grund": m3.get("grund") or "kein Modell 3"}
+    n = len(faelle)
+    pruef = [f for f in faelle[(2 * n) // 3:] if f[6]]
+    w = tuple(m3["w"])
+    gw = {g: tuple(z["w"]) for g, z in (m3.get("gruppen") or {}).items() if z.get("genutzt") and z.get("w")}
+
+    def paar(fs):
+        return {"alt": anteile([_fehler(vorhersage3(f[2], f[3], f[4], W_START), f[6]) for f in fs]),
+                "gelernt": anteile([_fehler(vorhersage3(f[2], f[3], f[4], gw.get(gruppe(f[2], f[5]), w)), f[6]) for f in fs])}
+    out = {"gemessen": True, "gesamt": paar(pruef)}
+    if preise is not None:
+        out["wenig_preise"] = paar([f for f in pruef if preise.get(f[1], 0) < WENIG_PREISE])
+    if kl:
+        je: dict[str, list] = {}
+        for f in pruef:
+            c = kl.get(f[1])
+            if c:
+                je.setdefault(c, []).append(f)
+        out["je_klasse"] = {c: paar(je[c]) for c in sorted(je)}
+    return out
+
+
+def treffer_zeile(t: dict) -> str:
+    """Eine Protokollzeile zu TRAIN-TREFFER (Prozent mit 1 Stelle)."""
+    if not t.get("gemessen"):
+        return f"Training Treffer: nicht gemessen ({t.get('grund')})."
+
+    def pz(a):
+        return "/".join("–" if a[str(round(g * 100))] is None else f"{a[str(round(g * 100))] * 100:.1f}" for g in TREFFER_GRENZEN) + " %"
+
+    def ap(p):
+        return f"alt {pz(p['alt'])} -> gelernt {pz(p['gelernt'])}"
+    g = t["gesamt"]
+    z = f"Training Treffer (Prüf-Drittel, Anteil innerhalb ±5/±10/±20/±50 % des Preises +24 Std.): alle {g['alt']['n']} Fälle {ap(g)}"
+    if "wenig_preise" in t:
+        z += f"; Items mit < {WENIG_PREISE} Preisen {t['wenig_preise']['alt']['n']} Fälle {ap(t['wenig_preise'])}"
+    if t.get("je_klasse"):
+        z += "; je Warengruppe (±10 %, alt -> gelernt): " + ", ".join(
+            f"{c} {p['alt']['n']}: " + ("–" if p["alt"]["10"] is None else f"{p['alt']['10'] * 100:.1f} -> {p['gelernt']['10'] * 100:.1f} %")
+            for c, p in t["je_klasse"].items())
+    else:
+        z += "; je Warengruppe: keine Klassen (fcGroups fehlt)"
+    return z + "."
 
 
 def wechsel(alt: dict | None, neu: dict) -> list[str]:
