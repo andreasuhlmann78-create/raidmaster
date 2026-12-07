@@ -422,6 +422,9 @@ class Training:
         m3["faelle_alle"] = len(faelle_alle)
         del faelle_alle
         m3["wechsel"] = hist_train.wechsel(alt, m3)
+        bk = (m3.get("betrieb") or {}).get("klassen") or {}
+        if m3["uebernommen"] and bk and kl:                                  # REGEL-E-GRUPPEN: das Gehirn braucht die Warengruppe der betroffenen Items
+            m3["klasse_je_item"] = {str(i): c for i, c in kl.items() if c in bk}
         if m3["uebernommen"]:
             m3["m7_stand"] = int(neuester)
             m3["m7"] = {str(i): m for i in sm.reihen if (m := sm.m7(i, neuester))}

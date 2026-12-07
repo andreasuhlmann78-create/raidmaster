@@ -336,17 +336,21 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
                     and abs(sum(w) - 1) < 1e-6)
         b = m3.get("betrieb")                                              # LERNSTRATEGIE A/E: Einstellung im Betrieb laut fester Menge (Regel E)
         if isinstance(b, dict):
-            w0, gr, la = b.get("w"), b.get("gruppen") or {}, b.get("lagen") or {}
+            w0, gr, la, kw = b.get("w"), b.get("gruppen") or {}, b.get("lagen") or {}, b.get("klassen") or {}
         else:
-            w0, gr, la = m3.get("w"), {g: z["w"] for g, z in (m3.get("gruppen") or {}).items() if isinstance(z, dict) and z.get("genutzt")}, {}
+            w0, gr, la, kw = m3.get("w"), {g: z["w"] for g, z in (m3.get("gruppen") or {}).items() if isinstance(z, dict) and z.get("genutzt")}, {}, {}
         m7 = m3.get("m7")
-        if (w_ok(w0) and isinstance(gr, dict) and isinstance(la, dict) and all(w_ok(w) for w in list(gr.values()) + list(la.values()))
-                and isinstance(m7, dict)):
+        kje = m3.get("klasse_je_item") if isinstance(m3.get("klasse_je_item"), dict) else {}
+        if (w_ok(w0) and isinstance(gr, dict) and isinstance(la, dict) and isinstance(kw, dict)
+                and all(w_ok(w) for w in list(gr.values()) + list(la.values()) + list(kw.values())) and isinstance(m7, dict)):
             par.update({"w": [float(x) for x in w0], "gruppen": {g: [float(x) for x in w] for g, w in gr.items()},
                         "m7": {int(i): int(v) for i, v in m7.items() if str(i).isdigit() and isinstance(v, (int, float)) and v > 0},
                         "m7_stand": int(m3.get("m7_stand") or 0)})
             if la:
                 par["lagen"] = {k: [float(x) for x in w] for k, w in la.items() if k in ("mittel", "duenn")}
+            if kw and kje:                                                 # REGEL-E-GRUPPEN: Gewichte je Warengruppe
+                par["klassen"] = {str(k): [float(x) for x in w] for k, w in kw.items()}
+                par["klasse_je_item"] = {int(i): str(c) for i, c in kje.items() if str(i).isdigit() and str(c) in par["klassen"]}
             von.append(f"Modell 3 {wann} UTC" + (" (feste Menge)" if isinstance(b, dict) else ""))
         else:
             log("Gehirn: Modell-3-Werte ungültig – ohne Modell 3.")
@@ -357,7 +361,7 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
 
 def b3_kurz(par: dict) -> dict:
     """Für gehirn.json und die Prüfung "gleiche Lage": die 3b-Werte ohne die grosse m7-Tabelle (nur ihr Stand und ihre Grösse)."""
-    k = {x: v for x, v in par.items() if x not in ("m7", "dichte")}
+    k = {x: v for x, v in par.items() if x not in ("m7", "dichte", "klasse_je_item")}
     if "m7" in par:
         k["m7_items"] = len(par["m7"])
     return k
@@ -377,7 +381,9 @@ def ahl_3b(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | No
         import hist_train
         d = (par.get("dichte") or {}).get(iid)                             # LERNSTRATEGIE A: Lage nach Stunden mit minBuyout in 24 Std.
         la = None if d is None else ("duenn" if d <= 3 else "mittel" if d <= 11 else None)
-        w = (par.get("lagen") or {}).get(la) or par.get("gruppen", {}).get(hist_train.gruppe(mb, t[2])) or par["w"]
+        kc = (par.get("klasse_je_item") or {}).get(iid)                    # REGEL-E-GRUPPEN: Warengruppe des Items (nur betroffene Gruppen)
+        w = ((par.get("lagen") or {}).get(la) or (par.get("klassen") or {}).get(kc) or par.get("gruppen", {}).get(hist_train.gruppe(mb, t[2]))
+             or par["w"])
         m7 = par.get("m7", {}).get(iid)
         v = w[0] * mb + w[1] * m24 + w[2] * (m7 if m7 else m24)
     else:

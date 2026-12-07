@@ -29,6 +29,7 @@ NUR_MB = [1.0, 0.0, 0.0]                                            # Kandidat "
 # Reicht der Wahl-Teil nicht: der auf der festen Menge V1 BELEGTE Kandidat (Bericht 1006, Prüf 249'284): mittel (1'108) nur minBuyout 27,0 % < 3b 29,7 % <
 # m7-lastig 33,9 %; dünn (147) 3b 37,8 % < minBuyout 39,7 % < m7-lastig 46,2 %.
 LAGE_VORGABE = {"mittel": NUR_MB, "duenn": list(ht.W_START)}
+KLASSE_KLEIN = 10_000                                               # REGEL-E-GRUPPEN: darunter behält eine Warengruppe die Startwerte
 H = 3600
 
 
@@ -50,13 +51,15 @@ def lage(f) -> str:
     return next(n for n, lo, hi in LAGEN if lo <= d <= hi)
 
 
-def param_vorhersage(f, par: dict) -> float:
-    """Gewichte: eigene der Lage (mittel/duenn, wenn gelernt) vor eigenen der Gruppe (Band×Dichte) vor allgemeinen."""
-    w = (par.get("lagen") or {}).get(lage(f)) or (par.get("gruppen") or {}).get(ht.gruppe(f[2], f[5])) or par["w"]
+def param_vorhersage(f, par: dict, kl: dict | None = None) -> float:
+    """Gewichte: eigene der Lage (mittel/duenn) vor eigenen der Warengruppe (REGEL-E-GRUPPEN, kl = {Item: Warengruppe}) vor eigenen der Gruppe
+    (Band×Dichte) vor allgemeinen."""
+    w = ((par.get("lagen") or {}).get(lage(f)) or ((par.get("klassen") or {}).get((kl or {}).get(f[1])) if kl else None)
+         or (par.get("gruppen") or {}).get(ht.gruppe(f[2], f[5])) or par["w"])
     return ht.vorhersage3(f[2], f[3], f[4], tuple(w))
 
 
-def kandidat(lern: list, wahl: list) -> dict:
+def kandidat(lern: list, wahl: list, kl: dict | None = None) -> dict:
     """Allgemeine Gewichte auf dem Lern-Teil; je Gruppe (Band×Dichte) eigene, wenn ≥ GRUPPE_LERN Lernfälle UND auf dem WAHL-Teil (≥ GRUPPE_WAHL_N) besser
     in Median und Mittel als die allgemeinen."""
     w = ht.waehle(lern)
@@ -93,12 +96,42 @@ def kandidat(lern: list, wahl: list) -> dict:
                 beste = (w_l, m)
         if beste:
             lagen[name] = list(beste[0])
-    return {"w": list(w), "gruppen": gr, "lagen": lagen}
+    out = {"w": list(w), "gruppen": gr, "lagen": lagen}
+    # AUFTRAG REGEL-E-GRUPPEN (Supervisor 07.12. 11:39): je Warengruppe (fcGroups) eigene Gewichte. Messung 07.12. (Bericht 1210): in KLEINEN Warengruppen
+    # schwankt "Kandidat gegen Startwerte" von Zeitraum zu Zeitraum um mehr als die 0,5 Punkte der Regel E (de: 24 Std. vor der festen Menge 10,99 gegen
+    # 9,60 %, danach 8,44 gegen 9,13 %; Wahl-Teil 7,47 gegen 8,55 %, feste Menge 10,70 gegen 9,84 %) – dort ist kein Vorteil belegt. Darum:
+    #  - Warengruppe mit < KLASSE_KLEIN Fällen ausserhalb der festen Menge (Lern + Wahl): Startwerte bleiben (im Zweifel nichts ändern);
+    #  - sonst Startwerte oder "nur minBuyout" statt des Kandidaten, wenn sie auf ALLEN Fällen der Warengruppe ausserhalb der festen Menge besser sind in
+    #    Median UND Mittel (feste Optionen, nichts darauf gelernt -> keine Verzerrung zugunsten einer Option).
+    # Beurteilt wird danach auf der festen Menge (Regel E unverändert).
+    klassen = {}
+    if kl:
+        alle_c: dict[str, list] = {}
+        for f in lern + wahl:
+            c = kl.get(f[1])
+            if c and f[6]:
+                alle_c.setdefault(c, []).append(f)
+        for c in sorted(set(kl.values())):
+            fs = alle_c.get(c, [])
+            if len(fs) < KLASSE_KLEIN:
+                klassen[c] = list(ht.W_START)
+                continue
+            m_ohne = ht.kennz([ht._fehler(param_vorhersage(f, out, kl), f[6]) for f in fs])
+            beste = None
+            for w_c in (ht.W_START, tuple(NUR_MB)):
+                probe = dict(out, klassen={c: list(w_c)})
+                m = ht.kennz([ht._fehler(param_vorhersage(f, probe, kl), f[6]) for f in fs])
+                if ht.besser(m, m_ohne) and (beste is None or (m["median"], m["mittel"]) < (beste[1]["median"], beste[1]["mittel"])):
+                    beste = (w_c, m)
+            if beste:
+                klassen[c] = list(beste[0])
+    out["klassen"] = klassen
+    return out
 
 
 def messen(pruef: list, par: dict, kl: dict | None = None) -> dict:
     """Kennzahlen (n, Median, Mittel, ±5/10/20/50 %) gesamt, je Lage und je Warengruppe."""
-    es = [(f, ht._fehler(param_vorhersage(f, par), f[6])) for f in pruef]
+    es = [(f, ht._fehler(param_vorhersage(f, par, kl), f[6])) for f in pruef]
 
     def kz(liste):
         e = [x for _f, x in liste]
@@ -160,7 +193,7 @@ def schwachstellen(lern: list, wahl: list, pruef: list, par: dict, kl: dict | No
     for z, fs in je.items():
         if len(fs) < ZELLE_MIN_N:
             continue
-        e = [ht._fehler(param_vorhersage(f, par), f[6]) for f in fs]
+        e = [ht._fehler(param_vorhersage(f, par, kl), f[6]) for f in fs]
         a = ht.anteile(e)
         zeilen.append({"zelle": list(z), "n": len(fs), "median": round(ht._median(e), 4), "le10": a["10"], "le20": a["20"],
                        "start_median": ht.mess(fs, ht.W_START)["median"]})
@@ -176,7 +209,7 @@ def schwachstellen(lern: list, wahl: list, pruef: list, par: dict, kl: dict | No
             continue
         w_z = ht.waehle(fl)
         m_w = ht.kennz([ht._fehler(ht.vorhersage3(f[2], f[3], f[4], w_z), f[6]) for f in fw])
-        m_b = ht.kennz([ht._fehler(param_vorhersage(f, par), f[6]) for f in fw])
+        m_b = ht.kennz([ht._fehler(param_vorhersage(f, par, kl), f[6]) for f in fw])
         if ht.besser(m_w, m_b):
             zl["eigene_w"] = list(w_z)
             zl["eigene_median"] = ht.mess([f for f in pruef if zelle(f, kl) == z], w_z)["median"]
@@ -217,7 +250,7 @@ def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: l
         uhr[0] = jetzt
     out["dauer_s"] = dauer
     schritt("teilen")
-    k = kandidat(lern, wahl)
+    k = kandidat(lern, wahl, kl)
     schritt("kandidat_wahl")
     m_k, m_b, m_s = messen(pruef, k, kl), messen(pruef, betrieb, kl), messen(pruef, START, kl)
     schritt("messen")
@@ -236,7 +269,7 @@ def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: l
     schritt("schwachstellen")
     if allianz:                                                          # F: nur messen
         vor = [f for f in allianz if f[0] + 25 * H < pm["von"]]
-        k_a = kandidat(lern + vor, wahl)
+        k_a = kandidat(lern + vor, wahl, kl)
         out["allianz"] = {"lernfaelle": len(vor), "kandidat": k_a, "mess": messen(pruef, k_a, kl)}
         schritt("allianz")
     return out
@@ -251,6 +284,8 @@ def zeile(f: dict) -> str:
     z = (f"Training feste Menge V{f['version']} ({f['pruef']} Prüffälle; Lern {f['lern']}, Wahl {f['wahl']}): Start {pz(s['gesamt']['median'])} %, Betrieb "
          f"{pz(b['gesamt']['median'])} %, Kandidat {pz(k['gesamt']['median'])} % (±10 {pz(k['gesamt']['le10'])}, ±20 {pz(k['gesamt']['le20'])}); je Lage Kandidat "
          + ", ".join(f"{n} {k['lage'][n]['n']}: {pz(k['lage'][n]['median'])} %" for n, _lo, _hi in LAGEN)
+         + (f"; Warengruppen eigen: " + ", ".join(f"{c} {w}" for c, w in sorted((f["kandidat"].get("klassen") or {}).items()))
+            if (f.get("kandidat") or {}).get("klassen") else "")
          + f"; {'ÜBERNOMMEN' if f['uebernommen'] else 'Betrieb bleibt'} ({f['grund']})" + ("; Rückweg zur zuletzt guten Einstellung" if f.get("rueckweg") else ""))
     if f.get("allianz"):
         z += f"; mit Allianz ({f['allianz']['lernfaelle']} Lernfälle, nur gemessen) {pz(f['allianz']['mess']['gesamt']['median'])} %"

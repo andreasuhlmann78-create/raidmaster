@@ -163,3 +163,76 @@ class Schwachstellen(unittest.TestCase):
         pruef = [f(PM["von"], k, mb=1000 * (k + 1), m7=1000 * (k + 1), z=1000 * (k + 1)) for k in range(5) for _ in range(200)]
         kl = {k: f"K{k:02d}" for k in range(5)}
         self.assertEqual(len(hf.schwachstellen([], [], pruef, par, kl, top=3)), 3)
+
+
+class RegelEGruppen(unittest.TestCase):
+    """AUFTRAG REGEL-E-GRUPPEN: kleine Warengruppen behalten Startwerte; grosse nehmen Startwerte/nur minBuyout nur, wenn ausserhalb der festen Menge besser."""
+
+    def setUp(self):
+        self.alt = hf.KLASSE_KLEIN
+        hf.KLASSE_KLEIN = 300
+
+    def tearDown(self):
+        hf.KLASSE_KLEIN = self.alt
+
+    def test_klein_gross_besser_schlechter(self):
+        lern = ([f(0, k, mb=1000, m24=1000, m7=1100, z=1100) for k in range(1, 2000)]          # allgemein: m7 ist die Wahrheit -> Kandidat m7-lastig
+                + [f(0, 9001, mb=1000, m24=1000, m7=1100, z=1000) for _ in range(299)]       # "klein": 299 Fälle -> Startwerte
+                + [f(0, 9002, mb=1000, m24=1200, m7=1300, z=1000) for _ in range(400)]       # "mb": minBuyout ist die Wahrheit -> nur minBuyout
+                + [f(0, 9003, mb=1000, m24=1000, m7=1100, z=1100) for _ in range(400)])      # "gut": Kandidat schon richtig -> nichts
+        kl = {9001: "klein", 9002: "mb", 9003: "gut"}
+        k = hf.kandidat(lern, [], kl)
+        self.assertEqual(k["klassen"], {"klein": list(ht.W_START), "mb": [1.0, 0.0, 0.0]})
+
+    def test_vorrang_lage_vor_klasse_vor_gruppe(self):
+        par = {"w": [0.0, 0.0, 1.0], "gruppen": {ht.gruppe(1000, 10): [0.0, 1.0, 0.0]}, "lagen": {"mittel": [1.0, 0.0, 0.0]},
+               "klassen": {"X": [0.5, 0.5, 0.0]}}
+        kl = {1: "X"}
+        self.assertEqual(hf.param_vorhersage(f(0, 1, mb=1000, m24=2000, m7=3000, d=12), par, kl), 1500)    # Klasse
+        self.assertEqual(hf.param_vorhersage(f(0, 1, mb=1000, m24=2000, m7=3000, d=5), par, kl), 1000)     # Lage geht vor
+        self.assertEqual(hf.param_vorhersage(f(0, 2, mb=1000, m24=2000, m7=3000, d=12), par, kl), 2000)    # ohne Klasse: Gruppe
+        self.assertEqual(hf.param_vorhersage(f(0, 1, mb=1000, m24=2000, m7=3000, d=12), par), 2000)        # ohne kl: Gruppe
+
+    def test_e_greift_nicht_mehr_wegen_kleiner_gruppe(self):
+        """Vorher: Kandidat schlechter in Warengruppe "de" -> Betrieb bleibt. Mit Startwerten für die kleine Gruppe -> übernommen."""
+        lern = [f(PM["von"] - 40 * H - (k % 500) * 60, k + 1, m7=1100, z=1100) for k in range(3000)]
+        de = [f(PM["von"] - 40 * H, 5001 + k, m24=1000, m7=1300, z=1000) for k in range(50)]     # klein, dort ist Start (m24) richtig
+        pruef = ([f(PM["von"] + k * 60, k + 1, m7=1100, z=1100) for k in range(600)]
+                 + [f(PM["von"] + k * 60, 5001 + k % 50, m24=1000, m7=1300, z=1000) for k in range(600)])
+        kl = {5001 + k: "de" for k in range(50)}
+        r = hf.lauf(lern + de + pruef, None, kl, pm=PM)
+        self.assertTrue(r["uebernommen"], r["grund"])
+        self.assertEqual(r["kandidat"]["klassen"]["de"], list(ht.W_START))
+        self.assertIn("Warengruppen eigen: de [0.1, 0.9, 0.0]", hf.zeile(r))
+
+
+class GehirnKlassen(unittest.TestCase):
+    def test_ahl_3b_klasse(self):
+        par = dict(gehirn.B3_START, w=[0.0, 0.0, 1.0], gruppen={}, m7={5: 3000, 6: 3000}, klassen={"de": [0.0, 1.0, 0.0]}, klasse_je_item={5: "de"},
+                   klemme=None)
+        t = (1, 1000, 10, None, None, None, None, 1)
+        self.assertEqual(gehirn.ahl_3b(t, set(), 5, 2000, par), 2000)                    # Warengruppe de: 24-Std.-Median
+        self.assertEqual(gehirn.ahl_3b(t, set(), 6, 2000, par), 3000)                    # andere: allgemein
+        self.assertEqual(gehirn.ahl_3b(t, set(), 5, 2000, dict(par, lagen={"mittel": [1.0, 0.0, 0.0]}, dichte={5: 5})), 1000)   # Lage vor Klasse
+        self.assertNotIn("klasse_je_item", gehirn.b3_kurz(par))
+
+    def test_training_werte_liest_klassen(self):
+        import json
+        import daten
+        from test_daten import TOKEN, FakeGitHub
+        gh = FakeGitHub()
+        orig = daten.urllib.request.urlopen
+        daten.urllib.request.urlopen = gh
+        self.addCleanup(setattr, daten.urllib.request, "urlopen", orig)
+        api = daten.GitHubAPI(gh.repo, TOKEN)
+        gh.refs["main"] = "0" * 40
+        d = {"format": 1, "gerechnet": 1000, "uebernommen": False,
+             "modell3": {"uebernommen": True, "m7": {"5": 3000}, "betrieb": {"w": [0.1, 0.0, 0.9], "gruppen": {}, "lagen": {}, "klassen": {"de": [0.1, 0.9, 0.0]}},
+                         "klasse_je_item": {"5": "de", "7": "andere"}}}
+        gh.refs[gehirn.TRAINING_ZWEIG] = api.commit("t", api.make_tree({gehirn.TRAINING_DATEI: api.blob(json.dumps(d).encode())}))
+        par, von = gehirn.training_werte(api, 1000 + 60)
+        self.assertEqual((par["klassen"], par["klasse_je_item"]), ({"de": [0.1, 0.9, 0.0]}, {5: "de"}))
+        d["modell3"]["betrieb"]["klassen"] = {"de": [0.5, 0.9, 0.0]}                         # Summe ≠ 1 -> ungültig, ohne Modell 3
+        gh.refs[gehirn.TRAINING_ZWEIG] = api.commit("t", api.make_tree({gehirn.TRAINING_DATEI: api.blob(json.dumps(d).encode())}))
+        par, von = gehirn.training_werte(api, 1000 + 60, log=lambda *_: None)
+        self.assertNotIn("w", par)
