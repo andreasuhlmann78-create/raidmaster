@@ -1,0 +1,53 @@
+Bericht Discord-Sitzung – PREIS-DB1: PLAN, Teil SERVER (für den gemeinsamen Plan-Bericht mit RaidMaster) – zur Prüfung, nichts gebaut
+Stand 08.12.2026 00:18 (Europe/Zurich). Bezug: auftraege/Discord/offen-discord.txt AUFTRAG PREIS-DB1 (Entscheid 06.12. 01:34/01:36, Start ab 08.12.).
+Arbeitsteilung laut Auftrag: RaidMaster = Schema, Füllen, Lesen im Code (zentral/), Tests; Discord = Server-Seite. Dieser Bericht ist der Discord-Teil;
+die RaidMaster-Sitzung übernimmt ihn in den gemeinsamen Plan (oder antwortet mit Änderungen). Im Repo nur "Nutzung geklärt".
+
+0) GRUNDLAGEN (gemessen/belegt)
+- Server: 2 vCPU, 3,9 GB RAM, Platte 58 GB, 32 GB frei (07.12. 07:12 UTC; nach Bot 1.5.209 werden ~9 GB alte Code-Sicherungen frei).
+- Runner: gs-stunde (MemoryMax 400M, CPUQuota 50 %), gs-lang (1200M, 100 %), beide Benutzer gsrunner, kein Zugriff auf /opt/raidmaster. Echter Speicher
+  heute: 60 MB / 156 MB (Rest Datei-Zwischenspeicher), oom_kill 0.
+- Datenmengen (Zweige, Wächter-Lauf 07.12. 08:37 UTC): Daten-Repo 367 MB, historie 17 MB + je Allianz-Markt ~16 MB; Startpreis-Tabelle Horde 7'574 Items.
+  Verlauf: 1 Stand je Markt und Stunde, je Item 5 Zahlen (minBuyout, median, menge, absatz×10, Zeit).
+
+(a) ORT, FORMAT, GRÖSSE (Server-Seite; Tabellen/Schlüssel macht RaidMaster)
+- Datei /home/gsrunner/preisdb/preise.sqlite (Ordner 700, Besitzer gsrunner), SQLite mit WAL, synchronous=NORMAL, busy_timeout 30 s, cache 64 MB.
+  Nur die Runner lesen/schreiben; der Bot liest die DB NICHT (Abschottung bleibt), sondern nur eine kleine Status-Datei (siehe f/g).
+- Grössen-Schätzung (Verdacht, beim ersten Einspielen zu MESSEN): Stundenwerte 5 Märkte × 24 × ~7'500 Items ≈ 0,9 Mio. Zeilen/Tag; bei ~40–60 B je Zeile
+  (Schlüssel Markt+Item+Zeit, 4 Zahlen, WITHOUT ROWID) ≈ 40–55 MB/Tag ≈ 1,2–1,6 GB je 30 Tage. Mit der bestehenden Regel "älter als 30 Tage ->
+  Tageswerte" bleibt die DB etwa bei 2 GB + ~5 MB/Tag Tageswerte (≈ 2 GB/Jahr). Passt in 32 GB frei; Grenze im Wächter (g).
+- sqlite3 (Befehlszeile) wird für Sicherung/Prüfung gebraucht: apt install sqlite3 (in einem Skript, nur nach Freigabe).
+
+(c) SCHREIBER UND SPERREN
+- Zwei mögliche Schreiber (gs-stunde: 1 Tabelle je Stunde; gs-lang: Geschichte/Training/Verdichtung). SQLite erlaubt nur EINEN Schreiber zur Zeit:
+  jeder Schreibvorgang mit BEGIN IMMEDIATE + busy_timeout 30 s; gs-lang schreibt in kleinen Stücken (≤ 5 s je Vorgang, z. B. 20'000 Zeilen), damit der
+  Stunden-Job höchstens Sekunden wartet. Zusätzlich Datei-Sperre /home/gsrunner/preisdb/schreiben.lock mit flock -w 600 (Zeitlimit 10 Min.;
+  danach Abbruch mit Meldung statt Hängen – Direktive "keine Sperre ohne Zeitlimit").
+- Lesen (Training/Gehirn) blockiert nie (WAL). Verdichtung/VACUUM nur in gs-lang, nachts, mit derselben Sperre.
+
+(d) RÜCKFALL
+- Läuft ein Workflow wieder bei GitHub (Variable gelöscht), fehlt die DB: der Code liest wie heute aus den Zweigen (RaidMaster baut den Rückfall).
+  Kommt der Server zurück, holt gs-lang die fehlenden Stunden aus dem Zweig "verlauf" nach (gleiche Quelle, daher "Zahlen gleich").
+
+(e) SICHERUNG (Discord baut)
+- In gs-sicherung (täglich 03:41 UTC) zusätzlich: sqlite3 preise.sqlite ".backup <tmp>" (konsistent trotz WAL) -> PRAGMA integrity_check = ok ->
+  Zählungen (Zeilen je Markt) in die Status-Datei -> gzip -> age (öffentlicher Teil, wie die privaten Repos) -> 7 Stände. Platz: ~2 GB × ~0,35 (gzip,
+  Verdacht) × 7 ≈ 5 GB. Wiederherstellung getestet wie bei den Repos (Sandbox-Test + einmal echt mit dem Passwort des Nutzers).
+- Läuft als gsrunner mit MemoryMax 800M; .backup liest seitenweise (kein Speicherproblem). Zeitfenster 03:41 kollidiert nicht mit dem Stunden-Job
+  (:00–:05) – sonst wartet die Sicherung über die Sperre.
+
+(f) PRÜFBARKEIT (RaidMaster schreibt den Auszug ins Daten-Repo; Server liefert die Zahlen)
+- Täglicher Auszug (Zählungen je Markt/Tag, Prüfsummen, 100 Stichproben-Zeilen) schreibt der gs-lang-Lauf ins PRIVATE Daten-Repo (DATEN_TOKEN der
+  Runner). Zusätzlich /var/lib/gs-preisdb/status.txt (nur Zahlen: Grösse, Zeilen je Markt, letzte Schreibzeit, integrity) für den Bot-Wächter.
+
+(g) GRENZEN UND WÄCHTER IM BOT (Discord baut)
+- Speicher: cache 64 MB, kein mmap -> passt in 400M/1200M. Bot unbeeinträchtigt (eigener Dienst, CPUWeight 20 für die Runner).
+- Bot-Wächter (neu, im 6-Std.-Wächter): (1) Platte: shutil.disk_usage("/") < 8 GB frei -> Meldung; (2) status.txt der DB: letzte Schreibzeit > 3 Std. oder
+  integrity ≠ ok -> Meldung; (3) DB-Grösse > 6 GB -> Hinweis (Verdichtung prüfen). Je Zustand 1 Meldung, Entwarnung bei Erholung (wie Sicherung/Runner).
+
+(h) ÖFFENTLICHES REPO: keine Daten, keine Preise, keine Server-Adresse; Abmachungen nur "Nutzung geklärt".
+
+REIHENFOLGE (Vorschlag): 1. Gemeinsamer Plan angenommen -> 2. Discord: Skript preisdb_einrichten.sh (Ordner, Rechte, sqlite3, Sperre, Status-Ordner) +
+Sicherung erweitern + Bot-Wächter -> 3. RaidMaster: Schema + Einspielen (verlauf/historie) + Prüfung "Zahlen gleich" -> 4. Messung der echten Grösse
+(Nachtrag zu a) -> 5. Lesen im Training/Gehirn mit Rückfall.
+Zur Prüfung.
