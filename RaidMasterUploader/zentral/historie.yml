@@ -1,6 +1,6 @@
 # AHL-HIST1 + HIST-VOLLGAS1 (Entscheid Nutzer 06.12. 07:38 "volles Tempo, 5 % unter max"): Preisgeschichte holen (zentral/historie.py).
 # Eigener Ablauf (NICHT im stündlichen Job). Tempo: 95 % der AHledger-Grenze (ohne Schlüssel bis 09.12. 285/Min., ab 10.12. 28,5/Min.; mit Schlüssel 285/Min.),
-# höchstens 2 gleichzeitige Abrufe mit EINEM Takt; in den Minuten 15–19 jeder Stunde (UTC) keine neuen Abrufe (Stunden-Job :17 ruft dann AHledger).
+# gleichzeitige Abrufe stufenweise 2 -> 4 -> 8 -> 16 (HIST-TEMPO2, je Stufe gemessen) mit EINEM Takt; in den Minuten 15–19 jeder Stunde (UTC) keine neuen Abrufe (Stunden-Job :17 ruft dann AHledger).
 # Reihenfolge der Märkte: unser Markt, dann die vier EU-Allianz-Märkte (waehle_markt), je Markt eigener Zweig im PRIVATEN Daten-Repo.
 # KETTE (HIST-VOLLGAS1 (2), HIST-KETTE): endet ein Lauf mit "weiter", stösst er den nächsten Lauf SELBST an. "weiter" heisst: Zeitgrenze / Grenze je
 # Lauf, ODER Markt fertig und ein anderer Markt mit Tabelle noch offen (MARKTWECHSEL), ODER "3 Fehler hintereinander" (FEHLER: der nächste Lauf wartet

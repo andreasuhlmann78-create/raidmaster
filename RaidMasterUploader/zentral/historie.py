@@ -26,7 +26,7 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
     eigener Index (markt geprüft), Reihenfolge nach Tagesumsatz der Tabelle im Zweig "maerkte" (maerkte.pruefen: Kopf-Kennung = Markt). Der Zweig
     "historie" (unser Markt) bleibt unverändert und ist der einzige, den das Training (hist_train) liest.
   * HIST-VOLLGAS1 (Entscheid Nutzer 06.12. 07:38 "volles Tempo, 5 % unter max"): run() holt mit 95 % der AHledger-Grenze (rate_je_minute: ohne
-    Schlüssel bis 09.12. 285/Min., ab 10.12. 28,5/Min.; mit Schlüssel 285/Min.) – höchstens PARALLEL (2) gleichzeitige Abrufe, EIN Takt ab Beginn +
+    Schlüssel bis 09.12. 285/Min., ab 10.12. 28,5/Min.; mit Schlüssel 285/Min.) – anfangs PARALLEL (2) gleichzeitige Abrufe (HIST-TEMPO2: Stufen bis 16), EIN Takt ab Beginn +
     gleitendes 60-s-Fenster (nie mehr als floor(Rate) Beginne in 60 s); in PAUSE_MINUTEN (15–19 UTC jeder Stunde) keine neuen Abrufe, weil dann der
     Stunden-Job AHledger ruft (gewählt statt 280/Min.: wirkt auch ab 10.12., wo 28,5 + 5 Abrufe des Stunden-Jobs über 30 lägen). Jede 429/503: Takt ×2,
     Retry-After abwarten; 3× -> Lauf endet, ALT_DAUER (24 Std.) der alte Takt (HIST-TAKT). Zwischensicherung alle 500. Ergebnis über GITHUB_OUTPUT
@@ -36,7 +36,8 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
     "weiter", der nächste Lauf wartet FEHLER_PAUSE (5 Min.) und holt mit Takt ×2; erst nach KETTE_FEHLER_MAX (3) Fehler-Abbrüchen in Folge OHNE einen
     Erfolg dazwischen "gestoppt" (Lauf rot = Meldung). Ein Lauf mit Erfolg ohne Fehler-Abbruch setzt Zähler/Pause/Faktor zurück; endet ein Lauf mit Erfolgen
     im Fehler-Abbruch, zählt er als 1. der Folge (Takt ×2 ab 1). Je Lauf Tempo-Messwerte im Protokoll; Median der
-    letzten 50 Antworten > 1,5 s -> 1 gleichzeitiger Abruf, < 1,0 s -> wieder 2 (Befund TEMPO).
+    HIST-TEMPO2: gleichzeitige Abrufe stufenweise 2 -> 4 -> 8 -> 16 (je Stufe gemessen, bei Anstieg/Timeouts/429 eine zurück), Timeout 75 s, Timeout-Items
+    später erneut statt Abbruch; je Lauf "erledigt x von y, Tempo z/Min., Rest ca. n Std.".
   * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
 Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
@@ -89,7 +90,7 @@ SICHERN_ALLE = 100
 VOLL_ANTEIL = 0.95
 GRENZE_OHNE_ALT, GRENZE_OHNE_NEU, GRENZE_MIT = 300, 30, 300   # Abrufe je Minute; ohne Schlüssel ab NEU_AB nur noch 30
 NEU_AB = calendar.timegm((2026, 12, 10, 0, 0, 0))             # 10.12.2026 00:00 UTC
-PARALLEL = 2                       # höchstens 2 gleichzeitige Abrufe, EIN gemeinsamer Takt + gleitendes 60-s-Fenster
+PARALLEL = 2                       # erste Stufe (HIST-TEMPO2: STUFEN bis 16; 1 = ohne Threads/Stufen), EIN gemeinsamer Takt + gleitendes 60-s-Fenster
 PAUSE_MINUTEN = (15, 20)           # [15, 20) jeder Stunde (UTC): keine neuen Abrufe – der Stunden-Job (:17) ruft dann AHledger (zählt mit)
 SICHERN_ALLE_VOLL = 500
 REST_JE_LAUF_VOLL = 20000          # praktisch unbegrenzt – die Zeitgrenze MAX_DAUER begrenzt
@@ -101,15 +102,55 @@ ALT_DAUER = 24 * 3600              # keine Sperre ohne Zeitlimit (Oberste Direkt
 KETTE_FEHLER_MAX = 3
 FEHLER_PAUSE = 300                 # Sekunden (5 Min.), am Anfang des nächsten Laufs abgewartet
 TAKT_FAKTOR_MAX = 8.0
-# Befund HIST-VOLLGAS1-TEMPO (Supervisor 06.12. 13:35): Median der letzten LANGSAM_FENSTER Antworten > LANGSAM_MEDIAN -> nur noch 1 gleichzeitiger Abruf;
-# fällt er unter SCHNELL_MEDIAN, wieder PARALLEL. Geprüft alle 10 Antworten.
-LANGSAM_FENSTER, LANGSAM_MEDIAN, SCHNELL_MEDIAN = 50, 1.5, 1.0
+# AUFTRAG HIST-TEMPO2 (Nutzer 07.12. 05:14 "die fehlenden Daten so bald wie möglich holen"; ersetzt "Antwort > 1,5 s -> 1 Abruf"): Engpass ist die
+# Antwortzeit (30d: Median 18 s), nicht die Grenze 285/Min. Gleichzeitige Abrufe stufenweise STUFEN (2 -> 4 -> 8 -> 16), Takt + 60-s-Fenster bleiben.
+# Je Stufe STUFE_PROBE Antworten messen (nur Abrufe, die IN dieser Stufe begannen): Median, Timeouts, 429/503. Median > STUFE_ANSTIEG × Median der Stufe
+# darunter ODER Timeouts gehäuft (≥ 2 und ≥ 10 %) ODER ≥ 2× 429/503 -> eine Stufe zurück und für den Rest des Laufs nicht mehr höher; sonst eine Stufe hoch.
+# Die erreichte Stufe steht im Index ("parallel") und ist der Start des nächsten Laufs (nach Fehler-Abbruch eine Stufe tiefer); jeder Lauf prüft 1× höher.
+STUFEN = (2, 4, 8, 16)
+STUFE_PROBE = 24
+STUFE_ANSTIEG = 1.5
+# Timeouts (HIST-TEMPO2 (3)): Wartezeit je Abruf HIST_TIMEOUT (≥ 60 s verlangt, 30d-Median 18 s). Ein Timeout-Item kommt nach TIMEOUT_NOCHMAL_NACH weiteren
+# Abrufen noch 1× dran (sonst im nächsten Lauf); Timeouts zählen NICHT in "3 Fehler hintereinander". Erst max(TIMEOUT_FOLGE_MIN, 2 × Stufe) Timeouts
+# hintereinander (ohne eine Antwort dazwischen = Netz weg) gelten als Fehler-Abbruch (HIST-KETTE-FEHLER: Pause, Kette geht weiter).
+HIST_TIMEOUT = 75
+TIMEOUT_NOCHMAL_NACH = 50
+TIMEOUT_FOLGE_MIN = 3
 
 
 def rate_je_minute(now: float, mit_schluessel: bool) -> float:
     """95 % der erlaubten Grenze: mit Schlüssel 285/Min.; ohne Schlüssel bis 09.12. 23:59:59 UTC 285/Min., ab 10.12. 28,5/Min."""
     grenze = GRENZE_MIT if mit_schluessel else (GRENZE_OHNE_ALT if now < NEU_AB else GRENZE_OHNE_NEU)
     return grenze * VOLL_ANTEIL
+
+
+_SSL = None
+
+
+def http_get_hist(url: str, headers: dict):
+    """Wie zentral.http_get (Zertifikat geprüft, HTTP-Fehler als Status), aber Wartezeit HIST_TIMEOUT und EIN gemeinsamer SSL-Kontext (nicht je Abruf
+    neu geladen). Nur für die Preisgeschichte – der stündliche Job bleibt bei zentral.http_get."""
+    import ssl
+    import urllib.error
+    import urllib.request
+    global _SSL
+    if _SSL is None:
+        _SSL = ssl.create_default_context()
+    req = urllib.request.Request(url, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=HIST_TIMEOUT, context=_SSL) as r:
+            return r.status, dict(r.headers), r.read(MAX_ANTWORT + 1)
+    except urllib.error.HTTPError as e:
+        return e.code, dict(e.headers or {}), b""
+
+
+def ist_timeout(e: BaseException) -> bool:
+    """Zeitüberschreitung (auch in urllib.error.URLError verpackt)."""
+    import socket
+    if isinstance(e, (TimeoutError, socket.timeout)):
+        return True
+    r = getattr(e, "reason", None)
+    return isinstance(r, (TimeoutError, socket.timeout)) or "timed out" in str(e).lower()
 
 
 class _Sofort:
@@ -570,11 +611,17 @@ class Historie:
         stop = False
         halt = False                                                       # True -> Kette NICHT weiter (403, 404, 429-Grenze)
         fehler_abbruch = False                                             # HIST-KETTE-FEHLER: Lauf endet, Kette geht nach Pause weiter
-        par = PARALLEL                                                     # TEMPO: bei langsamer Antwort 1
+        stufen = tuple(x for x in STUFEN if x >= PARALLEL) if PARALLEL > 1 else (1,)   # HIST-TEMPO2
+        gemerkt = int(index.get("parallel") or 0)
+        i0 = max([k for k, x in enumerate(stufen) if x <= gemerkt] or [0])
+        S = {"i": i0, "ober": len(stufen) - 1, "n": 0, "z": [], "to": 0, "q": 0, "med": {}, "fenster": 0}
         spitze = 0
         wechsel: list[str] = []
         je_minute: dict[int, list[float]] = {}
-        ex = self.ausfuehrer or (concurrent.futures.ThreadPoolExecutor(max_workers=PARALLEL) if PARALLEL > 1 else _Sofort())
+        n_timeout = timeout_folge = n_nochmal = 0
+        nochmal: deque = deque()                                           # (Item, Abrufe beim Timeout)
+        nochmal_ids: set = set()
+        ex = self.ausfuehrer or (concurrent.futures.ThreadPoolExecutor(max_workers=max(stufen)) if max(stufen) > 1 else _Sofort())
         laufend: dict = {}
         it = iter(wahl)
 
@@ -582,6 +629,52 @@ class Historie:
             a = self.clock()
             st, h, body = self.get(API.format(markt=self.markt, iid=iid, range=r), self._kopf())
             return st, h, body, self.clock() - a
+
+        def naechstes():
+            nonlocal n_nochmal
+            if nochmal and abrufe - nochmal[0][1] >= TIMEOUT_NOCHMAL_NACH:
+                n_nochmal += 1
+                return nochmal.popleft()[0]
+            x = next(it, None)
+            if x is None and nochmal:
+                n_nochmal += 1
+                return nochmal.popleft()[0]
+            return x
+
+        def stufe_messen(tag, e, st, dauer):
+            """HIST-TEMPO2 (2): nur Antworten, deren Abruf in der JETZIGEN Stufe begann; nach STUFE_PROBE entscheiden."""
+            i = S["i"]
+            if tag != stufen[i] or len(stufen) == 1:
+                return
+            S["n"] += 1
+            if e is not None:
+                S["to"] += 1 if ist_timeout(e) else 0
+            else:
+                S["z"].append(dauer)
+                S["q"] += 1 if st in (429, 503) else 0
+            if S["n"] < STUFE_PROBE:
+                return
+            z = sorted(S["z"])
+            med = z[len(z) // 2] if z else float("inf")
+            S["med"][stufen[i]] = med
+            unten = S["med"].get(stufen[i - 1]) if i > 0 else None
+            gehaeuft = (S["to"] >= 2 and S["to"] * 10 >= S["n"]) or S["q"] >= 2
+            langsam = unten is not None and med > unten * STUFE_ANSTIEG
+            S["fenster"] += 1
+            if (gehaeuft or langsam) and i > 0:
+                S["i"] = S["ober"] = i - 1
+                was = "zurück"
+            elif not gehaeuft and i < S["ober"]:
+                S["i"] = i + 1
+                was = "hoch"
+            else:
+                was = ""
+            if was:
+                text = (f"Stufe {stufen[i]}: {S['n']} Antworten, Median {med:.2f} s" + (f" (Stufe {stufen[i - 1]}: {unten:.2f} s)" if unten is not None else "")
+                        + f", Timeouts {S['to']}, 429/503 {S['q']} -> {was} auf {stufen[S['i']]} gleichzeitig")
+                wechsel.append(f"Abruf {abrufe}: {text}")
+                self.log(f"Historie: {text}.")
+            S["n"], S["z"], S["to"], S["q"] = 0, [], 0, 0
 
         def frueheste(jetzt: float) -> tuple[float, float]:
             """(frühester Beginn, Anteil davon durch die Stunden-Job-Pause)."""
@@ -601,8 +694,8 @@ class Historie:
 
         try:
             while True:
-                while not stop and len(laufend) < par:
-                    iid = next(it, None)
+                while not stop and len(laufend) < stufen[S["i"]]:
+                    iid = naechstes()
                     if iid is None:
                         break
                     jetzt = self.clock()
@@ -618,31 +711,41 @@ class Historie:
                     letzter = t
                     beginne.append(t)
                     abrufe += 1
-                    laufend[ex.submit(abruf, iid)] = (iid, t)
+                    laufend[ex.submit(abruf, iid)] = (iid, t, stufen[S["i"]])
                     spitze = max(spitze, len(laufend))
                 if not laufend:
                     break
                 fertig_f, _ = concurrent.futures.wait(list(laufend), return_when=concurrent.futures.FIRST_COMPLETED)
                 for fut in sorted(fertig_f, key=lambda f: laufend[f][1]):
-                    iid, t = laufend.pop(fut)
-                    try:
+                    iid, t, tag = laufend.pop(fut)
+                    fe = fut.exception()
+                    if fe is not None and not isinstance(fe, Exception):
+                        raise fe                                                   # z. B. KeyboardInterrupt: nicht verschlucken
+                    if fe is None:
                         st, h, body, dauer = fut.result()
+                    else:
+                        st = h = body = dauer = None
+                    stufe_messen(tag, fe, st, dauer)
+                    if fe is None:
+                        timeout_folge = 0                                          # eine Antwort kam: das Netz ist da
                         zeiten.append(dauer)
                         je_minute.setdefault(int((t - t0) // 60), []).append(dauer)
-                        if len(zeiten) >= LANGSAM_FENSTER and len(zeiten) % 10 == 0 and PARALLEL > 1:
-                            letzte = sorted(zeiten[-LANGSAM_FENSTER:])
-                            m50 = letzte[len(letzte) // 2]
-                            if par > 1 and m50 > LANGSAM_MEDIAN:
-                                par = 1
-                                wechsel.append(f"Abruf {abrufe}: Median {m50:.2f} s -> 1 gleichzeitig")
-                                self.log(f"Historie: Antwort langsam (Median der letzten {LANGSAM_FENSTER} {m50:.2f} s > {LANGSAM_MEDIAN:g} s) – nur noch 1 gleichzeitig.")
-                            elif par == 1 and m50 < SCHNELL_MEDIAN:
-                                par = PARALLEL
-                                wechsel.append(f"Abruf {abrufe}: Median {m50:.2f} s -> {PARALLEL} gleichzeitig")
-                                self.log(f"Historie: Antwort wieder schnell (Median {m50:.2f} s < {SCHNELL_MEDIAN:g} s) – wieder {PARALLEL} gleichzeitig.")
                         if st in status_zahl:
                             status_zahl[st] += 1
-                    except Exception as e:  # noqa: BLE001
+                    elif ist_timeout(fe):                                          # HIST-TEMPO2 (3): später erneut, nicht "3 Fehler"
+                        n_timeout += 1
+                        timeout_folge += 1
+                        neu_dran = iid not in nochmal_ids
+                        if neu_dran:
+                            nochmal_ids.add(iid)
+                            nochmal.append((iid, abrufe))
+                        self.log(f"Historie: Item {iid}: Zeitüberschreitung ({HIST_TIMEOUT} s) – " +
+                                 ("kommt später noch 1× dran." if neu_dran else "bleibt offen (nächster Lauf)."))
+                        if timeout_folge >= max(TIMEOUT_FOLGE_MIN, 2 * stufen[S["i"]]):
+                            grund, stop, fehler_abbruch = f"{timeout_folge} Zeitüberschreitungen hintereinander", True, True
+                        continue
+                    else:
+                        e = fe
                         fehler_folge += 1
                         self.log(f"Historie: Item {iid}: kein Netz ({fremd.net_reason(e)}).")
                         if fehler_folge >= 3:
@@ -716,6 +819,9 @@ class Historie:
             index["fertig"][r] = int(self.clock())
         kette = ""
         gestoppt = False
+        stufe_ende = stufen[max(S["i"] - 1, 0)] if fehler_abbruch else stufen[S["i"]]   # HIST-TEMPO2: nach Fehler-Abbruch eine Stufe tiefer starten
+        if len(stufen) > 1:
+            index["parallel"] = stufe_ende
         if fehler_abbruch and rest:                                        # HIST-KETTE-FEHLER
             n = (0 if ok else int(index.get("fehler_abbrueche") or 0)) + 1   # Lauf mit Erfolgen: die Folge beginnt neu (er war nicht aussichtslos)
             if n >= KETTE_FEHLER_MAX:
@@ -744,7 +850,12 @@ class Historie:
         p90 = sz[min(len(sz) - 1, int(len(sz) * 0.9))] if sz else 0.0
         dauer = self.clock() - t0
         # Befund HIST-VOLLGAS1-TEMPO: Messwerte je Lauf (Ursache belegen, erst dann ändern); die Zusammenfassung bleibt die LETZTE Zeile
-        self.log(f"Historie Tempo: gleichzeitig Spitze {spitze}, Mittel {sum(sz) / max(dauer, 1e-9):.2f} (Summe Antwortzeiten / Dauer); Antwort Mittel "
+        netto = max(dauer - zeit_pause, 1e-9)
+        tempo = ok / netto * 60
+        self.log(f"Historie Fortschritt {self.markt} range {r}: erledigt {len(alle) - rest} von {len(alle)}, Tempo {tempo:.0f}/Min. (ohne Pausen), Rest ca. "
+                 + (f"{rest / tempo / 60:.1f} Std." if tempo > 0 else "unbekannt (0 geholt)."))
+        self.log(f"Historie Tempo: gleichzeitig Spitze {spitze}, Mittel {sum(sz) / max(dauer, 1e-9):.2f} (Summe Antwortzeiten / Dauer), Stufe Start "
+                 f"{stufen[i0]} Ende {stufen[S['i']]} (nächster Lauf {stufe_ende}); Zeitüberschreitungen {n_timeout} (davon später erneut {n_nochmal}); Antwort Mittel "
                  f"{mittel:.2f} s, 90 % {p90:.2f} s, max {sz[-1] if sz else 0:.2f} s; Zeit in Sicherungen {zeit_sichern:.0f} s, in Takt/Fenster {zeit_takt:.0f} s, "
                  f"in Pausen {zeit_pause:.0f} s" + (f"; Wechsel: {'; '.join(wechsel)}" if wechsel else "") + ".")
         if je_minute:
@@ -789,7 +900,7 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str
     if markt != fremd.MARKT:
         log(f"Historie: Markt {markt} (unser Markt ist fertig).")
     rng = RANGE_MIT if (key or "").strip() else RANGE_OHNE
-    erg = Historie(api, get or zentral.http_get, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
+    erg = Historie(api, get or http_get_hist, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
                    schluessel_wert=key, markt=markt, voll=True).lauf()
     if erg == "fertig":                                                    # Befund HIST-KETTE-MARKTWECHSEL: "fertig" nur, wenn KEIN Markt mehr offen ist
         naechster, _ = waehle_markt(api, rng, clock(), log)
