@@ -1,3 +1,15 @@
+TESTROUTINE 0.65.610 Teil berufe (Supervisor 07.12.2026 16:55; Lauf des Nutzers 16:55 nach /reload, Entwicklermodus an): 11 OK / 0 FEHLER, Sandbox OK.
+ Ketten-Nachrechnungen alle 8 nachgerechnet – stimmen (z. B. 2583: 3240+180+380 = 3800, 5279−3800 = +1479 = 39 %). Neue Befunde:
+TR610a (MITTEL, Verdacht, zu messen): Nach dem /reload ist der geteilte Entzauber-Bestand halbiert: deShared 2 -> 1, "geteilte" 248 -> 94, je Gruppe 2:4 88->44,
+   2:5 25->12, 2:6 70->25, 2:2 8->4, 2:1 2->1. Zwischen 16:20 und 16:55 kein Sync-Ereignis, das das erklärt. Geht beim Laden/Speichern ein Absender verloren
+   (TR609f-Umfeld)? Belegen; geteilte Daten dürfen beim Reload nicht verschwinden. Auch hier geht die Summe nicht auf: 1+4+0+44+12+25 = 86, nicht 94 (TR609j).
+TR610b (MITTEL): Markt-Index "heute +3.1 % / 7 Tage +5.8 %" (16:20) -> "+11.4 % / +7.4 %" (16:55), ohne neuen Vollscan (beide: letzter Vollscan 323055 Auktionen).
+   Gleiche Daten müssen denselben Index geben. Verdacht, zu messen: nach dem Laden andere Grundlage (PD7 geladen 20707 statt 20690 Items) oder Uhrzeit-Fenster.
+TR610c (NIEDRIG): "Speicher Prognose/Vollscan/Lernen" 866 KB -> 1362 KB nach dem Reload (+496 KB) – woher?
+TR610d (NIEDRIG, Zahl geht nicht auf): "Ketten … 9 mit Gewinn ≥ 20 %", gezeigt werden 8 (2583, 6264, 2569, 4305, 4307, 4308, 4343, 2996).
+TR610e (FRAGE, Gold-Rechnung): Ist "verk." in den Ketten der Erlös nach 5 % AH-Gebühr? Wenn nicht, ist jeder Ketten-Gewinn um 5 % des Werts zu hoch (2583: −264).
+   Im Text "Werte: verk. … (nach Gebühr)" schreiben.
+
 610f (MITTEL, Supervisor 07.12.2026 16:53; Bild 16:53): Nach "Entwickler-Modus: aus" (16:38) meldet /ahs testroutine zweimal "Diese Funktion gehört zum Testmodus und
  ist nicht freigeschaltet", während GoldSentinel im selben Chat "Testmodus: an" meldet. Ursache belegt: A:RequireDev (AHAnalyzerPro.lua:59-64) prüft den
  Entwicklermodus (TEST-DEV1, so gewollt). Der Text ist aber falsch und verwirrt: "Testmodus" statt Entwicklermodus, und kein Weg genannt. Bitte:
