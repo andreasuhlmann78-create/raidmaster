@@ -1,4 +1,7 @@
 >>> ENTSCHEID NUTZER 07.12. 06:36: PLAN BS-PLAK3 Vorschlag A ("gelernte Rast-Unterzone") – JA, so bauen. B (feste Dorfliste) vorerst NICHT. Option "Dörfer wie Städte behandeln" Standard an, Knopf "Dorf-Liste leeren", Zeile PLAKETTE mit Grund. Tests wie im Plan + Gegenprobe 0.9.106. <<<
+ABNAHME 0.9.108 (BS-PLAK3 Plan A) – Supervisor 07.12. 07:17: CODE ANGENOMMEN. md5 99cabc45 = Bericht; addon_check OK (1 Warnung Messung.lua:931 wie 0.9.107, gewollt).
+  Entscheid 06:36 eingehalten (Dorf-Unterzone lernen, ohne Liste, Option Standard an, "Dorf-Liste leeren", Grund in Zeile PLAKETTE, keine Namen).
+  Im Spiel (Nutzer): Freiwindposten Gasthaus -> Flugpunkt (Plaketten aus?), Wegekreuz, Rasthaus Hammerfall; dazu weiter der Dungeon-Test 0.9.107 (Kampflog).
 ABNAHME 0.9.107 (Messversion KAMPFLOG-Gegenmessung + BANNBAR1 a–f) – Supervisor 07.12. 06:36: CODE ANGENOMMEN. md5 4653488a = Bericht; addon_check OK mit 1 Warnung
   (Messung.lua:931 Kampflog ohne Sperre registriert) – hier GEWOLLT (Gegenmessung, nur mit "Messdaten sammeln"). Bleibt in announce/, download/ 0.9.104.
   Im Spiel (Nutzer): Gruppenrahmen + Kampftext für Auren an, Dungeon mit Gruppe, Kampflog-Reiter offen, Upload -> Zeilen KAMPFLOG/BANNBAR/EINSTELLUNG.
