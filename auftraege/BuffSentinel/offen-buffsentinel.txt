@@ -1,3 +1,10 @@
+ABNAHME 0.9.110 + SPIELBESTÄTIGUNG BS-BLOCK1 (Supervisor 07.12.2026 19:46): CODE ANGENOMMEN.
+ md5 00bc7b9a = Bericht; addon_check OK. Geändert nur Core/Locales/Messung/SelfTest/TOC/CHANGELOG. UNIT_COMBAT (Messung.lua:945) nur wenn nicht blocked; CLEU unverändert
+ nur über WantsCombatLog (Core.lua:1965, Messung.lua:939). BS-BLOCK1 im Spiel bestätigt: Upload 19:25 (0.9.109 196 Einträge, 0.9.110 44) ohne Zeile BLOCKIERT/Gesperrt;
+ der Nutzer meldete die Blockade seither nicht mehr. BS-BLOCK1 ERLEDIGT.
+ Hinweis (Verdacht, zu messen, NIEDRIG): Zeile RAHMEN liest Felder der Blizzard-Gruppenrahmen – nur lesen, nie schreiben/hooken; im nächsten Upload darf keine
+ BLOCKIERT-Zeile dazukommen. Spieltest Gruppenkampf mit Gift/Fluch steht beim Nutzer.
+
 ABNAHME 0.9.109 (BS-BLOCK1) – Supervisor 07.12.2026 17:35: CODE ANGENOMMEN, im Spiel zu bestätigen.
  md5 cc89bcf9 = Bericht; addon_check OK ohne Warnung (Messung.lua:931-Warnung weg).
  Code geprüft: CL:Register (Messung.lua 931–936) meldet CLEU nur an, wenn BS:WantsCombatLog() (= not BS.restricted); Core.lua:82 restricted = G.IsModern in Forever ->
