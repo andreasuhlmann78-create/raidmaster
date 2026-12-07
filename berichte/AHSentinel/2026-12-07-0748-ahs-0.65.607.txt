@@ -1,0 +1,31 @@
+AHSentinel 0.65.607 – SICHT-600e Preisverlauf mit Shift (Freigabe 07.12. 06:48) + 600f Rest Seelenstaub nachgerechnet – umgesetzt, zur Prüfung
+Zeit 07:48 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.606 aufgebaut.
+Zip md5 e9dae1eb. FULL 838/0. addon_check: OK, kein FEHLER. SN-Dateien byte-gleich mit 0.65.606 (cmp). Geändert: Tooltip.lua, CHANGELOG, Version.
+
+1) SICHT-600e UMGESETZT wie freigegeben
+   - Shift gedrückt -> Verlauf 7 Tage (auch bei Option aus). Ort über TT.CalcPlace (dieselbe Platzsuche wie die Rechnungs-Box, B8): rechts neben dem
+     äussersten Rahmen (Tooltip oder Vergleichs-Tooltip), sonst links, sonst darunter. Vergleichs-Tooltips erscheinen oft erst nach dem Aufbau -> solange der
+     Verlauf daneben steht, alle 0,1 s Platz prüfen, neu angehängt nur bei Änderung (wie B8).
+   - Shift los -> der Client baut den Tooltip neu auf -> Option aus: weg; Option an: wie bisher UNTER dem Tooltip (Frage 1). < 2 Preise: nichts (Frage 2).
+   - Rechnungs-Box (Entwicklermodus): zählt den Verlauf neben dem Tooltip als belegt -> nie übereinander (Box rechts neben dem Verlauf).
+   ABWEICHUNG (eigene Messung, bitte prüfen): Breite 240 überlappte in 9 von 12 Sprachen Titel "AHSentinel  Preisverlauf (7 Tage)" und Höchstpreis
+   (deDE 249, enUS 255, frFR/esES/esMX 294, itIT 271, ptBR 288, ruRU 243 Pixel nötig; koKR/zhCN/zhTW passen). Der Rahmen ist jetzt 240 breit und nur so
+   breit wie nötig, wenn der Text mehr braucht. Gilt auch für den Verlauf unter dem Tooltip (dort war er bisher mindestens tooltip-breit; ein schmaler
+   Tooltip hatte dasselbe Überlappen).
+   Leistung: Shift-Aufbau ganz neu (Tooltip + Verlauf, Zwischenspeicher geleert) 0,95 ms im Sim (Ziel <= 2 ms); gleiches Item danach nur neu angehängt.
+
+2) TESTS
+   - Neu s575_shift_verlauf (18): ohne Shift nichts; Shift -> sichtbar, TOPLEFT an TOPRIGHT des Tooltips; Breite = max(240, Text); Titel und Höchstpreis
+     passen; Shift zeigt weiter mehr Zeilen; Aufbau <= 2 ms; Shift los -> weg; Option an ohne Shift -> unter/über dem Tooltip; Platzwahl rechts / neben
+     Vergleichs-Tooltip / links / darunter; Rechnungs-Box rechts neben dem Verlauf; < 2 Preise -> nichts.
+   - 12 Sprachen PASS. Gegenprobe 0.65.606: 3 Fehler (erwartet). s420 (Option Verlauf), s1_tooltip, s369 PASS.
+
+3) 600f REST – Seelenstaub 11083 (Daten daten-sv-de-11083) NACHGERECHNET, Ursache NICHT belegt
+   - Figur-A ab 05.12.: 202 Entzauberungen (18:01–18:32), davon Seelenstaub 537 Stück. Verkauft ab 05.12.: 608 Stück, davon ohne Kostenbasis (free) 71.
+     608 − 537 = 71 = genau free -> die Kostenbasis ist richtig umgebucht; 71 Staub wurden verkauft, die NICHT aus diesen Entzauberungen gebucht sind.
+     cb[Figur-A][11083] = 0 (alles verkauft), keine Kauf-/Umbuchungszeile (buy/xfer) für 11083.
+   - Herkunft der 71 offen. Verdacht, zu messen: (a) Staub per Post von Figur-C (cb Figur-C 107 Stück, bt "open" = Anfangsbestand) – ein Versand an
+     die eigene Figur müsste als xfer gebucht sein; (b) Staub aus Entzauberungen VOR 05.12. bzw. vor dem Stichtag im Taschenbestand (dann old > 0 – ist 0);
+     (c) Entzauberungen, deren Ergebnis nicht gebucht wurde (dann fehlten DE-Zeilen – 202 Zeilen, jede mit genau 1 Material).
+   - Bitte aus dem Upload: books.log k="xfer" und k="sale"/"buy" mit via/src "mail" für 11083 aller Figuren, dazu books.since und oldStock[Figur-A][11083].
+     Dann belege ich die Herkunft. Bis dahin bleibt der Erlös ehrlich "Herkunft unbekannt" (kein geschätzter Einstand).
