@@ -1,10 +1,10 @@
-# Stand 07.12.2026 08:28 · Version 0.65.608 veröffentlicht (Diag UNTER30 an der Quelle von Unter Ø30) · wach, Wecker stehen
+# Stand 07.12.2026 08:30 · Version 0.65.608 veröffentlicht (Diag UNTER30 an der Quelle von Unter Ø30) · wach, Wecker stehen
 
 ## Gerade in Arbeit
 - Nichts begonnen nach 608. Kopie /tmp/claude-0/ahs608 = veröffentlicht.
 
 ## Nächste Schritte (Reihenfolge)
-1. 600f Rest Seelenstaub: 608 verkauft − 537 aus Entzaubern = 71 free; Herkunft offen – Daten xfer/mail 11083, since, oldStock beim Supervisor angefragt.
+1. 600f Seelenstaub: Post und Altbestand ausgeschlossen (Daten 08:19); Verdacht Entzaubern am offenen AH ohne erkannte Entzauberung -> Beleg über Diag BEUTE + ENTZ-VERTEILUNG beim nächsten Upload, dann Plan.
 2. Nach Upload: Diag BEUTE + HAENDLER-HAENGT (600d Beleg), Diag UNTER30 (Quelle der 1c, 593e) -> dann Plan.
 3. Startdatei (raidmaster/startpreise) einbinden, sobald da. Weitere offene Punkte aus offen-ahsentinel.txt nach Schwere.
 
