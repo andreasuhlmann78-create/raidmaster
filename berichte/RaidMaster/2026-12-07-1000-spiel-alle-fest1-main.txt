@@ -1,0 +1,13 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 10:00 (Zürich)
+Thema: Abnahme 670a704e – spiel-alle + fest1 gemeinsam per Prüf-Ablauf auf main
+
+MAIN-COMMIT für training.yml UND ahledger.yml zusammen: aabe1397 (davor 8b727173 = spiel-alle bf53edb2; aabe1397 = fest1 27fd9734).
+ - diff je angenommener Commit gegen main in seinen eigenen Dateien ausser gehirn.py: leer (beide).
+ - gehirn.py (beide Zweige ändern sie): belegt, dass der gemeinsame Stand GENAU die Vereinigung ist – diff 27fd9734 -> main = genau die Änderung von
+   spiel-alle, diff bf53edb2 -> main = genau die Änderung von fest1 (zeilenweise verglichen, kein Konflikt, verschiedene Stellen).
+ - Tests auf dem gemeinsamen Stand: 655 grün (644 + 11 aus fest1; ohne Cache). Push geschützt, auf origin geprüft (regel_e, alle_je_lage vorhanden).
+
+VERTRÄGLICHKEIT (falls kurz getrennt): Das Gehirn 83ebc968 liest aus einer training.json von fest1 nur modell3.uebernommen (jetzt der Entscheid der Regel E
+ samt Verlauf-Veto) und dann modell3.w, die alten Gruppen mit "genutzt" und m7 – also die Gewichte aus trainieren3 (heute ebenfalls [0,1/0/0,9]) statt
+ betrieb/lagen; mittel/dünn bekommen dann die allgemeinen statt der Startwerte. Sagt E "nicht übernommen", nutzt 83ebc968 gar kein Modell 3 (Stufe 3b mit
+ den Verlauf-Werten) – gültige Werte in beiden Fällen, kein Absturz, nur nicht die Lagen-Gewichte; darum beide Pins zusammen auf aabe1397.
