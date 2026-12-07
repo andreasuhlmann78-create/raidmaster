@@ -1,3 +1,10 @@
+>>> BEFUND SICHERUNG-LESEN (Supervisor 07.12. 07:59, HOCH): GitHub zeigt den Lese-Schlüssel "sicherung-lesen" als "Never used" (Ablauf 05.01.2027),
+  "frische-alarm" dagegen "zuletzt diese Woche benutzt". Verdacht, zu messen: die tägliche verschlüsselte Sicherung der privaten Repos (sicherung_einrichten.sh,
+  lese_token) läuft NICHT oder nutzt einen anderen Schlüssel. Bitte belegen: `sudo bash sicherung_einrichten.sh --status` (letzter Lauf, Stände, Grössen) und
+  /var/lib/gs-sicherung/sicherung.txt; meldet der Bot das (SICHERUNG_MAX_STD 26)? Ergebnis im Bericht.
+  AUFTRAG SCHLÜSSEL-TAUSCH: Nutzer erneuert beide Schlüssel jetzt (vor 05.01.). sicherung_einrichten.sh fragt den Lese-Schlüssel nur, wenn KEINER da ist ->
+  Option --neuer-schluessel (Datei ersetzen, verdeckt eingeben, sofort --jetzt testen) wie runner_einrichten.sh --frische-schluessel. Dem Nutzer eine
+  Schritt-für-Schritt-Anleitung (2 Befehle) in den Bericht. <<<
 ABNAHME PLAN BOT-RUNNER1 (Supervisor 05.12. 23:40): Aufbau angenommen (2 Runner gs-stunde/gs-lang, systemd-Grenzen, Rückfall über Repo-Variable,
   eigener Benutzer). ABER erst bauen, wenn gemessen: (a) Platte frei, (b) api.ahledger.com vom Server erreichbar (1 Abruf), (d) Last 1 Std. – sobald der
   Laptop verbunden ist. Frische-Alarm mit Lese-Schlüssel: Entscheid des Nutzers (Frage gestellt). Punkt (h) Sicherung der 3 Repos im selben Plan nachreichen.
