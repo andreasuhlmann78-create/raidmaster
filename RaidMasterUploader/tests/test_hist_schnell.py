@@ -251,7 +251,8 @@ class Schnell(unittest.TestCase):
         self.assertTrue(in_neu & set(roh4[p]) == {i for i in in_neu if historie.block_pfad(int(i)) == p})
 
     def test_leser_neu_ersetzt_block_eintrag(self):
-        """Auflage (2): Leser streamt Block für Block; ein Item aus h/neu/ ersetzt seinen (älteren) Eintrag im Block, jedes Item genau 1×."""
+        """Auflage (2): Leser streamt Block für Block, jedes Item genau 1×. Seit HIST-WAECHTER1 (a) NACHZIEHEN: ein Item aus h/neu/ wird mit seinem
+        (älteren) Eintrag im Block VEREINIGT (Stundenpunkte nach Zeit, neuere gewinnt) statt ihn zu ersetzen."""
         import hist_train
         alt = {"range": "7d", "series": [{"t": "2026-12-01T10:00:00Z", "min": 50, "quantity": 1}]}
         neu = {"range": "7d", "series": [{"t": "2026-12-05T10:00:00Z", "min": 70, "quantity": 1}, {"t": "2026-12-05T11:00:00Z", "min": 71, "quantity": 1}]}
@@ -266,7 +267,7 @@ class Schnell(unittest.TestCase):
             _f, z = hist_train.lies_historie(self.api, log=self.logs.append)
         finally:
             hist_train.faelle_aus_reihe, hist_train.FENSTER_MIN_WERTE = orig, alt_min
-        self.assertEqual(sorted(gesehen), [(7, [70, 71]), (14, [50]), (2100, [70, 71])])   # 7 aus h/neu/, 14 aus dem Block, 2100 nur in h/neu/
+        self.assertEqual(sorted(gesehen), [(7, [50, 70, 71]), (14, [50]), (2100, [70, 71])])   # 7 Block + h/neu/ vereinigt, 14 Block, 2100 nur h/neu/
         self.assertEqual((z["items"], z["bloecke"]), (3, 2))
 
     def test_holen_liest_keinen_block(self):

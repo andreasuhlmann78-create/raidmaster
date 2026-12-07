@@ -135,13 +135,15 @@ class Lauf(unittest.TestCase):
         self.api = daten.GitHubAPI(self.gh.repo, TOKEN)
         self.gh.refs["main"] = "0" * 40
         self.logs = []
-        self.lage = (True, 100, [])
-        self.alt = hw.kette_lage
+        self.lage = {"haupt": True, "nachziehen": False, "fortschritt": 100, "fertig": [], "format": []}
+        self.alt = hw.kette_lage, hw.speicher
         hw.kette_lage = lambda api, rng, now, log: self.lage
+        self.sp = {"repo_kb": 1000, "zweige": {"historie": 5 * 1048576}, "groesste": ["historie:h/0001.json.gz", 1048576]}
+        hw.speicher = lambda api: self.sp
 
     def tearDown(self):
         daten.urllib.request.urlopen = self.orig
-        hw.kette_lage = self.alt
+        hw.kette_lage, hw.speicher = self.alt
 
     def zustand(self):
         z, _h = hw.lies_zustand(self.api)
@@ -172,9 +174,9 @@ class Lauf(unittest.TestCase):
 
     def test_markt_fertig_und_alle_fertig_je_1x(self):
         job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 3000, "success")]}, {"ahledger.yml": J, "training.yml": J})
-        self.lage = (True, 100, ["forever.pvp.horde.eu"])
+        self.lage = dict(self.lage, fertig=["forever.pvp.horde.eu"])
         hw.lauf(job, self.api, "main", "30d", J, self.logs.append)
-        self.lage = (False, 200, ["forever.pvp.horde.eu", "forever.pvp.alliance.eu"])
+        self.lage = dict(self.lage, haupt=False, fortschritt=200, fertig=["forever.pvp.horde.eu", "forever.pvp.alliance.eu"])
         hw.lauf(job, self.api, "main", "30d", J + 1800, self.logs.append)
         hw.lauf(job, self.api, "main", "30d", J + 3600, self.logs.append)
         texte = [m["text"] for m in self.zustand()["meldungen"]]
@@ -187,12 +189,51 @@ class Lauf(unittest.TestCase):
         hw.lauf(job, self.api, "main", "7d", J, self.logs.append)
         hw.lauf(job, self.api, "main", "7d", J + 30 * M, self.logs.append)              # kein Fortschritt -> Stufe 1
         self.assertEqual(self.zustand()["ablaeufe"]["historie.yml"]["stufe"], 1)
-        self.lage = (True, 150, [])
+        self.lage = dict(self.lage, fortschritt=150)
         job.r["historie.yml"] = [run("in_progress", J + 50 * M)]
         hw.lauf(job, self.api, "main", "7d", J + 60 * M, self.logs.append)
         st = self.zustand()["ablaeufe"]["historie.yml"]
         self.assertEqual((st["stufe"], st["fortschritt"]), (0, 150))
         self.assertEqual(self.zustand()["meldungen"][-1]["text"], "Preisgeschichte läuft wieder.")
+
+    def test_nachziehen_haelt_kette_am_laufen_alle_fertig_nur_1x(self):
+        job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 30 * M, "success")]}, {"ahledger.yml": J, "training.yml": J})
+        self.lage = dict(self.lage, haupt=False, nachziehen=True, fertig=["forever.pvp.horde.eu"])
+        erg = hw.lauf(job, self.api, "main", "30d", J, self.logs.append)
+        self.assertEqual(erg["historie.yml"], "anstossen")
+        hw.lauf(job, self.api, "main", "30d", J + 86400, self.logs.append)               # nächster Tag: wieder Nachziehen
+        texte = [m["text"] for m in self.zustand()["meldungen"]]
+        self.assertEqual(texte.count("Alle Märkte fertig (Preisgeschichte 30d)."), 1)
+
+    def test_format_meldung_1x_je_ereignis(self):
+        job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 30 * M, "failure")]}, {"ahledger.yml": J, "training.yml": J})
+        self.lage = dict(self.lage, format=[("forever.pvp.horde.eu", 77, ["series[].min"])])
+        hw.lauf(job, self.api, "main", "7d", J, self.logs.append)
+        hw.lauf(job, self.api, "main", "7d", J + 30 * M, self.logs.append)
+        self.lage = dict(self.lage, format=[("forever.pvp.horde.eu", 99, ["series"])])
+        hw.lauf(job, self.api, "main", "7d", J + 60 * M, self.logs.append)
+        texte = [m["text"] for m in self.zustand()["meldungen"] if m["text"].startswith("Format")]
+        self.assertEqual(texte, ["Format geändert (Preisgeschichte, Markt forever.pvp.horde.eu): fehlende Felder series[].min – alte Daten bleiben, "
+                                 "Läufe stoppen nach 3 solchen Antworten, bis es geklärt ist.",
+                                 "Format geändert (Preisgeschichte, Markt forever.pvp.horde.eu): fehlende Felder series – alte Daten bleiben, "
+                                 "Läufe stoppen nach 3 solchen Antworten, bis es geklärt ist."])
+        self.assertIn("Format der AHledger-Antwort geändert", self.zustand()["ablaeufe"]["historie.yml"]["grund"])
+
+    def test_speicher_meldung_ab_70_prozent_1x_je_tag(self):
+        job = FakeJob({}, {"ahledger.yml": J, "training.yml": J})
+        self.lage = dict(self.lage, haupt=False)
+        self.sp = {"repo_kb": int(0.7 * 5 * 1048576) - 1, "zweige": {}, "groesste": ["x", int(0.7 * 100 * 1048576) - 1]}
+        hw.lauf(job, self.api, "main", "7d", J, self.logs.append)
+        self.assertFalse([m for m in self.zustand()["meldungen"] if m["text"].startswith("Speicher")])   # knapp darunter: still
+        self.sp = {"repo_kb": int(0.7 * 5 * 1048576), "zweige": {}, "groesste": ["historie:h/0002.json.gz", int(0.7 * 100 * 1048576)]}
+        for k in range(3):
+            hw.lauf(job, self.api, "main", "7d", J + k * 3600, self.logs.append)
+        hw.lauf(job, self.api, "main", "7d", J + 86400, self.logs.append)
+        sp = [m["text"] for m in self.zustand()["meldungen"] if m["text"].startswith("Speicher")]
+        self.assertEqual(len(sp), 2)                                                     # 1× je Tag
+        self.assertEqual(sp[0], "Speicher: Daten-Repo 3.50 GB (≥ 70 % von 5 GB); Datei historie:h/0002.json.gz 70.0 MB (≥ 70 % von 100 MB) – bitte "
+                                "verdichten planen (Vorschlag im Bericht); der Wächter löscht nie etwas.")
+        self.assertEqual(self.zustand()["speicher"]["repo_kb"], int(0.7 * 5 * 1048576))
 
     def test_meldungen_begrenzt(self):
         z = {"format": 1, "ablaeufe": {}, "meldungen": [{"zeit": k, "text": "x"} for k in range(60)], "maerkte_fertig": []}
@@ -209,15 +250,32 @@ class KetteLage(unittest.TestCase):
         self.addCleanup(setattr, daten.urllib.request, "urlopen", orig)
         api = daten.GitHubAPI(gh.repo, TOKEN)
         gh.refs["main"] = "0" * 40
-        idx = {"format": 2, "items": {"1": {"7d": [200, 1, 9]}, "2": {"7d": [404, 1, 0]}, "3": {"30d": [200, 1, 9]}}, "fertig": {"7d": 1}}
+        idx = {"format": 2, "items": {"1": {"7d": [200, 10, 9]}, "2": {"7d": [404, 20, 0]}, "3": {"30d": [200, 300, 9], "7d": [200, 4000, 9]}},
+               "fertig": {"7d": 1}, "format_geaendert": {"zeit": 77, "fehlend": ["series[].min"]}}
         gh.refs[historie.ZWEIG] = api.commit("x", api.make_tree({historie.INDEX: api.blob(json.dumps(idx).encode())}))
-        alt = historie.waehle_markt
+        alt = historie.waehle_markt, historie.waehle_nachziehen
         historie.waehle_markt = lambda api, rng, now, log: (None, [])
+        historie.waehle_nachziehen = lambda api, now, log: "forever.pvp.horde.eu"
         try:
-            self.assertEqual(hw.kette_lage(api, "7d", J, print), (False, 2, ["forever.pvp.horde.eu"]))
-            self.assertEqual(hw.kette_lage(api, "30d", J, print)[1:], (1, []))
+            self.assertEqual(hw.kette_lage(api, "7d", J, print),
+                             {"haupt": False, "nachziehen": True, "fortschritt": 10 + 20 + 300 + 4000, "fertig": ["forever.pvp.horde.eu"],
+                              "format": [("forever.pvp.horde.eu", 77, ["series[].min"])]})   # Fortschritt = Summe ALLER Abrufzeiten
+            self.assertEqual(hw.kette_lage(api, "30d", J, print)["fertig"], [])
         finally:
-            historie.waehle_markt = alt
+            historie.waehle_markt, historie.waehle_nachziehen = alt
+
+
+class Speicher(unittest.TestCase):
+    def test_zweige_und_groesste(self):
+        gh = FakeGitHub()
+        orig = daten.urllib.request.urlopen
+        daten.urllib.request.urlopen = gh
+        self.addCleanup(setattr, daten.urllib.request, "urlopen", orig)
+        api = daten.GitHubAPI(gh.repo, TOKEN)
+        gh.refs["main"] = "0" * 40
+        gh.refs[historie.ZWEIG] = api.commit("x", api.make_tree({"a": api.blob(b"x" * 10), "b": api.blob(b"y" * 30)}))
+        sp = hw.speicher(api)
+        self.assertEqual((sp["zweige"], sp["groesste"]), ({historie.ZWEIG: 40}, [f"{historie.ZWEIG}:b", 30]))
 
 
 class Api(unittest.TestCase):
