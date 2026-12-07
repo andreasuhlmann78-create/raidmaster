@@ -1,0 +1,18 @@
+BuffSentinel 0.9.108 – BS-PLAK3 Plan A (Entscheid 07.12. 06:36) – umgesetzt, zur Prüfung. Testversion in announce/, download/ bleibt 0.9.104.
+
+Umgesetzt (Dispel.lua BS-PLAK3, Core.lua Ereignisse, Options.lua, Locales EN/DE, CHANGELOG EN/DE):
+- BS.PlateWhere: Instanz -> an; Rast -> aus UND Unterzone lernen (BS.VillageLearn); Option "Dörfer wie Städte" an und Unterzone gelernt -> aus
+  (Grund "Dorf (gelernt)"); sonst an.
+- Schlüssel: C_Map.GetBestMapForUnit("player") .. ":" .. GetSubZoneText() – nur als Schlüssel in BuffSentinelDB.villages (kontoweit), nie angezeigt,
+  nicht in Protokollzeilen (Zeile "Dorf gelernt" nennt nur die Karten-ID und die Anzahl). Ohne Unterzonen-Text wird NIE gelernt (sonst ganzes Gebiet).
+  Höchstens BS.VILLAGE_MAX = 300, der älteste (kleinste Zeitstempel) fliegt raus; erneuter Besuch frischt den Zeitstempel auf.
+- Anlässe ohne Takt: ZONE_CHANGED und ZONE_CHANGED_INDOORS (neu angemeldet, Anlass "Unterzone gewechselt"), ZONE_CHANGED_NEW_AREA,
+  PLAYER_UPDATE_RESTING, PLAYER_ENTERING_WORLD, Gruppe, Kampfende. Im Kampf nur vormerken (wie BS-PLAK2).
+- Optionen (Hilfen, "mehr"): "Dörfer wie Städte" (Standard an; aus = nur Rast wie 0.9.106) und Knopf "Dorf-Liste leeren" (Chat: Anzahl).
+- Grenzen (Verdacht, zu messen, wie im Plan): Gasthaus in anderer Unterzone als der Flugpunkt; Unterzonen grösser als das Dorf.
+Tests: T302 neu – erster Besuch Flugpunkt an (wie 0.9.106); Gasthaus -> aus + gelernt (Zeile mit Karte 1441); zurück zum Flugpunkt derselben
+Unterzone -> bleibt aus, kein Setzen; andere Unterzone -> an; Instanz -> an; Option aus -> Flugpunkt an, wieder an -> aus; ohne Unterzone kein Lernen;
+Grenze (3 -> ältester raus); Leeren. Gegenprobe 0.9.106 (ohne Dorf-Wissen) -> T302 rot "flight,reason,other,optOn".
+T292/T293/T298/T299 legen GetSubZoneText = "" fest (kein Lernen im Test, auch im Spiel).
+Spieltest (Nutzer): Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall – Plaketten im Dorf aus? Zeile PLAKETTE "Dorf (gelernt)".
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.108.BuffSentinel.zip: OK. md5 99cabc45…
