@@ -1,4 +1,12 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
+ABNAHME 0.65.604 – Supervisor 07.12. 06:12: ANGENOMMEN. md5 9e3b690e = Bericht; addon_check OK. SN: Sniper.lua genau die freigegebene Stelle (1 Zeile + 1 Kommentar,
+  diff gelesen: "beendet (ohne Ergebnis)" nur wenn lastScanFail in der Sperre); UI_Sniper, Watcher, UI_Watcher, Buy, Seller gleich 603 (cmp). Eigene Läufe UI_REAL:
+  s572_v604 PASS 28 (603 FAIL 8), s369_ttweg_weg_im_kopf PASS 9 (603 FAIL 5).
+  Abweichungen BESTÄTIGT: (4) "Neu laden" statt "Neu" (Schlüssel-Konflikt mit Einkaufslisten – richtig erkannt); (5a) "» " statt "►" (Schrift-Sicherheit,
+  gleiche Regel wie LevelPilot M2 – richtig); (5b) eine Zeile je Weg statt zwei Spalten – angenommen, kein eigener Umbau nötig.
+  (6) Eintrag von Hand / Lager: Erklärung angenommen (Vermögen = nur Taschen/Bank; Meldung nach dem Speichern zeigt es jetzt).
+  Im Spiel offen: Tooltip zwei Zeilen (Aurorahandschuhe/-armschienen), Aktiv|Verkauft, "Neu laden", Live-Fenster "n ohne Preis", Diag BEUTE nach Farmen
+  mit Ladebildschirm, Liste-Kauf. CurseForge weiter nur nach OK des Nutzers.
 ABNAHMEN Supervisor 07.12. 06:06 – 0.65.599 bis 0.65.603 ANGENOMMEN (Code und Tests; Spielproben unten):
   md5 Zip = Bericht: 600 7ad70502, 602 b51c6dfe, 603 230b10ae (599 nur noch in 600 enthalten, Zip aus announce/ entfernt). addon_check 603: OK (600/602 nur
   "niedriger als 603" – erwartet). SN: Buy.lua nur 598->600 geändert, genau 8 Zeilen (opts.list an BuyItem/ConfirmCommodity, Freigabe 13:52); Sniper.lua,
