@@ -1,3 +1,10 @@
+>>> VORRANG 07.12. 07:47 (Nutzer: "wir haben so viele Daten aus den anderen Märkten Horde und Allianz – warum trainiert es nicht damit?"): Teil F ZUERST.
+  1. STAFFEL 2a JETZT: Training (training.yml) mit Modell 3 und der 30d-Geschichte Horde (818 010 Fälle) – nur Training, das stündliche Gehirn bleibt auf
+     2185503f, bis E (Übernahme-Regel) steht. Dafür reicht für den Supervisor die kurze Liste: welche Dateien/Commits wirken im TRAINING, was schreibt das
+     Training, liest ahledger.yml davon etwas schon heute? (nur dann ist ein Schritt fürs stündliche Gehirn nötig). Dann pinnt der Supervisor training.yml sofort.
+  2. ALLIANZ ALS LERNFÄLLE direkt danach: 7d (fertig) + 30d (läuft) der vier EU-Allianz-Märkte als zusätzliche Fälle, getrennt markiert. Messung auf der
+     Horde-Prüfmenge: Horde allein vs. Horde + Allianz (Median, ±10/±20 %, je Warengruppe). Nur übernehmen, wenn Horde besser wird. Bericht mit Zahlen.
+  Danach C, B, A, E, D wie im Auftrag GEHIRN-LERNSTRATEGIE1.
 >>> AUFTRAG GEHIRN-LERNSTRATEGIE1 (Entscheid Nutzer 07.12. 07:39: "gezielte Strategie für das Lernen des Gehirns", Vorschläge A–F ALLE angenommen) – Supervisor 07.12. 07:39 <<<
   BELEGE (Supervisor, Job-Logs 04.12.–07.12., 13 Trainingsläufe, 98 Stundenläufe):
   - Training Median Prüfen "Startwerte -> gelernt": 12,01->12,01 · 11,78->11,53 · 11,16->10,12 · 11,00->10,57 · 11,05->10,75 · 11,13->10,93 · 11,25->11,11 ·
