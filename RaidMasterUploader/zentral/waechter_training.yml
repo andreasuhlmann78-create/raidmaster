@@ -1,0 +1,41 @@
+# AUFTRAG WAECHTER-TRAIN1 (Entscheid Nutzer 08.12. 00:19/00:22, Supervisor 45e2b356 / d51a41a7 / 44ee1bed): zweiter, eigener Trainingslauf – lernt die Frage
+# des Wächters ("lohnt sich ein Kauf zu diesem Preis?", zentral/waechter_training.py). Das Marktwert-Training (training.yml) bleibt unverändert.
+# Liest die Zweige "historie" und "training" (klassen.json) des PRIVATEN Daten-Repos nur und schreibt NUR den eigenen Zweig "waechter-training"
+# (waechter_training.json). Kein Abruf bei AHledger. Vorlage – der Supervisor setzt sie nach ANGENOMMEN im Job-Repo ein.
+# ANSTOSS ohne neuen cron-job (Vorschlag Supervisor 44ee1bed): der Wächter (hist_waechter.yml) stösst diesen Ablauf per workflow_dispatch an, nur wenn
+# kein Lauf dieses Ablaufs und keiner des Marktwert-Trainings läuft oder wartet (kein Stau: fällt sonst aus) und seit Fenster-Beginn noch kein
+# erfolgreicher Lauf da ist. TAKT (Nutzer 00:25–00:27, Supervisor c0fe7b46): ANLAUF stündlich in den drei Stunden jedes 4-Std.-Blocks ohne
+# Marktwert-Training (00, 01, 02, 04, 05, 06, … UTC; Fenster 58 Min.); nach "aufgeholt" (modus "wechsel" in waechter_training.json) 1:1 alle 2 Std.:
+# 01, 05, 09, 13, 17, 21 UTC (Fenster 110 Min.). Das Marktwert-Training bleibt 03:41, 07:41, … UTC. Darum hier KEIN schedule.
+# Dauer gemessen 08.12. (lokal, alle 7'328 Items): 12 s, Speicher-Spitze 140 MB.
+name: Wächter-Training (Anlauf stündlich 3:1, danach alle 4 Std. im Wechsel)
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: "Runner (der Wächter weicht damit auf ubuntu-latest aus)"
+        required: false
+        default: ""
+permissions:
+  contents: read
+concurrency:
+  group: waechter-training
+  cancel-in-progress: false
+jobs:
+  trainieren:
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 30
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@v4
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: Wächter-Training
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+        run: python3 rm/RaidMasterUploader/zentral/waechter_training.py
