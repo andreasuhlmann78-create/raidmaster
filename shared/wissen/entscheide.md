@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 07.12.2026
+- 16:38 AHS Entwicklermodus: Nutzer spielt ohne Entwicklermodus ("ohne modus"); Gehirn-Anteil und Seitenfenster bleiben nur im Entwicklermodus (609a/b erledigt).
 - 15:23 AHS Einkaufsliste: gleiche Item-ID und gleicher Preis/Stück = eine Zeile (Summe Stück, Anzahl Angebote); verschiedene Preise bleiben getrennt (Auftrag LISTE-GRUPPE1).
 - 08:19 Gehirn: alle Daten von allen Items – Prüfung im Spiel über alle Items (nicht nur seltene), getrennt nach Lage; alle Quellen lernen, übernommen nur was nachweislich besser ist.
 - 07:52 Wächter gibt NIE auf ("voll automatisch, egal was passiert"): wachsende Pause bis 60 Min., Ausweich-Runner, gilt auch für Stunden-Job und Training.

@@ -1,3 +1,21 @@
+SICHT-610 (Supervisor 07.12.2026 16:39; Bild des Nutzers 16:38, AHS 0.65.610, Entwicklermodus AUS, Auktionshaus Undercity):
+ENTSCHEID 16:38 zu 609a/609b (Frage 1 der AHS-Sitzung): Nutzer hat den Entwicklermodus ausgeschaltet ("ohne modus", Chat "Entwickler-Modus: aus").
+   Ohne Modus sind "Marktwert: Gehirn (x %)" und das Seitenfenster weg – belegt im Bild. Kein Umbau nötig; 609a/609b damit erledigt.
+610a (HOCH, Gold-Sicherheit, gehört zu 609m): Tooltip Ältestenarmschienen: Marktwert (Median 14 Tage) 16s99, Angebot 16s95, aber AHledger-Trend
+   "Ø7 48s59 · Ø30 38s54, steigend · jetzt −65 % zu Ø7". Ø7 ist 2,9× der Median – die Durchschnitte von AHledger sind von Ausreissern verzerrt, "steigend"
+   passt nicht zu −65 %. Prüfen und belegen: nimmt Flippen/Kaufen irgendwo Ø7/Ø30 von AHledger als Wiederverkaufswert? Dann wäre hier ein Schein-Gewinn
+   von ~31s je Stück. Nie Ø7/Ø30 von AHledger als Verkaufswert; Trendzeile nur zeigen, wenn Ø7 nicht mehr als z. B. 1,5× vom eigenen Median abweicht,
+   sonst "AHledger-Schnitt unzuverlässig (Ausreisser)". Test mit diesem Fall.
+610b (MITTEL, Zahl geht nicht auf): Entzaubern Gewinn +87 aus den sichtbaren Zahlen nicht nachrechenbar. Tabelle: 77 % × 3,63 × 5s48 = 1532,
+   18 % × 1,43 × 10s89 = 280, 5 % × 1,00 × 11s59 = 58 -> Erwartung 1870; Kauf 1695 -> Differenz 175; mit 5 % AH-Gebühr ~82. +87 passt zu keiner Variante.
+   Bitte die Rechnung für genau dieses Item belegen (Diag-Zeile) und in der Tabelle so zeigen, dass der Spieler sie ohne Entwicklermodus nachrechnen kann
+   (z. B. Zeile "Erwartet nach Gebühr X − Kauf Y = Gewinn Z").
+610c (MITTEL, gehört zu 609n): Fusszeile "letzter Scan vor 23 Min. (letzter Versuch ohne Antwort vor 22 Min.)". Der Scan um ~16:15 war vollständig; der
+   "Versuch ohne Antwort" 1 Minute später fällt in die Testroutine (Teil server 16:14, 154 s). Verdacht, zu messen: Versuche der Testroutine zählen in die
+   echte Fusszeile – das wäre ein Sandbox-Leck. Belegen; Testroutine-Versuche nie in die echte Anzeige.
+610d (NIEDRIG): Fusszeile "Empfangen: 0 Daten von 0 Spielern" neben "Sync über Gilde: 3 Mitspieler" wirkt widersprüchlich. Beschriften, was "Empfangen"
+   meint (Markt-Netz) im Unterschied zum Gilden-Sync.
+
 CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Bilder des Nutzers 16:27–16:28, WoW Forever 1.60.1, Undercity):
  - /dump select(4, GetBuildInfo()) -> [1]=16001, [2]="", [3]=" "  => Interface 16001 bestätigt (TOC bleibt 16001).
  - /dump GetNumTradeSkills -> nil (empty result)  => alte Berufe-API fehlt in Forever, Weiche "modern" ist richtig.
