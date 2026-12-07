@@ -1,5 +1,9 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+ERGEBNIS TRAINING STAFFEL 3e (07.12.2026 16:00, Supervisor, Lauf 47842409807 auf 7de47e97, grün): Speicher frei 3038 MB, Grenze 1519 MB, Spitze 424 MB (28 % der Grenze);
+Dauer 308 s (vorher 878 s). Feste Menge V1: Start/Betrieb 11,49 % -> Kandidat 10,15 % (±10 49,67, ±20 66,14), Warengruppen klein -> Startwerte, REGEL E: ÜBERNOMMEN.
+TRAIN-SPEICHER und REGEL-E-GRUPPEN damit im Betrieb belegt. Nächste Messung: Prüfstein AHledger (08.12. ~10 Uhr) und Live-Prüfstein mit dem nächsten Upload.
+
 ABNAHME pruefung/speicher1 73fd8cc7 (07.12.2026 15:09, Supervisor): ANGENOMMEN. 678 Tests grün (ohne Cache). Beleg überzeugt (Ursache = Daten: Horde-Nachziehen 10:29 UTC,
 +233'610 Fälle; Code 20d4b6d5->054f74dc unverändert im Training). Eigene Gegenprobe: Ausdünnen im Code ausgeschaltet ("(t // 3600) % LERN_SCHRITT == 0" -> True)
 -> test_train_speicher 1 rot. hist_train.lies_historie: neuer Parameter behalten=None, alte Aufrufer unverändert. HINWEIS (Verdacht, zu messen): RLIMIT_AS begrenzt den
