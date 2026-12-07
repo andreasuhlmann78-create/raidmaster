@@ -1,4 +1,9 @@
 ABNAHME HIST-KETTE + HIST-TEMPO2 (Bericht 0527, Zweig pruefung/kette1 368d9dbe) – Supervisor 07.12. 06:08: ANGENOMMEN.
+BEFUND HIST-TEMPO2-STUFE (Supervisor 07.12. 06:42, Lauf 47754160232 mit 368d9dbe): Horde 30d FERTIG (erledigt 7150 von 7150, 103/Min.). Antworten jetzt schnell
+  (Median 0,26–0,80 s, max 12 s, 0 Timeouts, 0 × 429). Die Stufenregel fällt aber auf Rauschen herein: 8 -> 16 (0,26 -> 0,48 s = +85 %) -> zurück, dann
+  0,66 / 0,80 s -> bis auf 2 zurück; "nächster Lauf 2". Bei Antworten unter 1 s ist +50 % kein Zeichen von Überlast.
+  VERLANGT: zurück nur, wenn Median > 1,5 × Stufe darunter UND Median > 2 s (feste Untergrenze), oder Timeouts/429 wie bisher. Test mit den Zahlen dieses Laufs
+  (0,26 -> 0,48 s darf NICHT zurückstufen) + Gegenprobe. Danach Pin neu melden.
   Nachgeprüft: 5dedd34d gegen b583beae im Uploader-Baum gleich (diff leer); diff main…368d9dbe nur die 7 genannten Dateien; 586 Tests grün (eigener Lauf, ohne
   Cache); Grenze 285/Min. unverändert, STUFEN (2,4,8,16), HIST_TIMEOUT 75, TAKT_FAKTOR_MAX 8, Stopp nach 3 Fehler-Abbrüchen ohne Erfolg (keine Sperre ohne Ende).
   Vorlage historie.yml gegen die eingesetzte Fassung verglichen: gleichwertig (runs-on fromJSON mit Rückfall, curl-Anstoss; Unterschiede nur Kommentare/Schreibweise).
