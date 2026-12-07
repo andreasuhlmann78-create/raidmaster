@@ -1,3 +1,12 @@
+ABNAHME 0.65.614 (enthält 0.65.613) – Supervisor 07.12.2026 21:54: CODE ANGENOMMEN, im Spiel zu bestätigen.
+ md5 70cee3b8 = Bericht; addon_check OK; SN-Dateien byte-gleich mit 0.65.612.
+ Eigene Läufe 614 / Gegenprobe 612: s605 Quelle-Text PASS 7/7 / FAIL 5 · s606 Angebote gruppiert PASS 6/6 / FAIL 3 · s608 Einstellrisiko PASS 5/5 / FAIL 3 ·
+ s609 Blend Ausreisser PASS 4/4 / FAIL 1 · s610 Index Tagesmedian PASS 4/4 / FAIL 1 · s611 Heute Flip beobachten PASS 5/5 / FAIL 2 · s607 SK1-Post PASS 6/6 / FAIL 1.
+ QUELLE-TEXT1, LISTE-GRUPPE1, 610a-Zusatz, 610b, 610h(b), TR609i (Schalter beobachten, bis Entscheid), TR610b erledigt (Code). 610g: Erklärung angenommen
+ (6× neu einstellen à 15s), "(6×)" jetzt sichtbar; ob 7 Einstellungen für ein Rezept realistisch sind, bleibt Messauftrag (A:SellOutlook "queue").
+ 610h(a) braucht eine Änderung an Seller.lua (SN-Datei) – Freigabe des Nutzers nötig, gefragt. TR610f: Diag SK1-POST, Auswertung mit nächstem Upload.
+ Gehirn-Training 20:37 UTC übernommen-Lauf ok (Spitze 437 MB); GitHub-Störung 19:29 UTC liess den AHledger-Lauf 19:16 UTC hängen ("queued"), 20:16 lief normal.
+
 SPIEL 0.65.612 (Supervisor 07.12.2026 19:46; Upload 19:25, Diag v0.65.612, Krieger 36 seit 18:26 und 19:18): keine neuen FEHLER – letzte Tooltip-Fehler 17:29/17:32
  noch mit 0.65.610. TR609a damit im Spiel vorläufig bestätigt (rund 1 Std. Spiel), weiter beobachten. BEUTE: wieder nur Ladebildschirm-Zeilen.
 
