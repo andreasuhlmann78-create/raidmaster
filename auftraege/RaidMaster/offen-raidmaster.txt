@@ -1,3 +1,18 @@
+ABNAHMEN Supervisor 07.12. 08:15 (Berichte 0740–0759):
+  - STAFFEL 2a: training.yml -> 40302fc9 GEPINNT (auf main, 595 grün eigener Lauf; gehirn.py-Änderungen wirken nur über ahledger.yml, das bleibt 2185503f). Lauf
+    sofort angestossen. Rückweg 2185503f.
+  - C (Lücke): ANGENOMMEN – überzeugend belegt (Itemauswahl: 70/153 ohne AHledger-Wert 55,5 %, mit Wert 16,6 %; Quelle/Ziel < 1 Punkt). Folgerungen
+    (B/A/E getrennt dicht/dünn/ohne) ANGENOMMEN. Verdacht 4 (3b-Art auf dünnen Items schlechter) als Messauftrag in D.
+  - F (Allianz-Lernfälle, 30d-Monatsmerkmal): Messung ANGENOMMEN, Ergebnis "nicht übernehmen" BESTÄTIGT. Richtigstellung 30d = tageweise angenommen.
+    Vorschlag "Allianz-Messung fester Teil des Trainings, übernimmt nie selbst" JA, mit A/E. Hinweis E (Gruppenwahl auf dem Prüfteil geschönt): JA, getrennter Wahl-Teil.
+  - B (pruefung/lern-b ba5071ac): CODE ANGENOMMEN (Lage mit_e0/e15/e6/ohne gut). Pin braucht ahledger.yml -> zusammen mit STAFFEL 2b, nach 2 guten Trainings-
+    läufen auf 40302fc9 (Supervisor schaut). Bitte lern-b per Prüf-Ablauf auf main.
+  - HIST-WAECHTER1 inkl. Ergänzung (a)(b)(c) (e9ab457d): ANGENOMMEN, 629 grün. EINGESETZT im Job-Repo: hist_waechter.yml (Abweichung Supervisor: stündlich
+    "7 * * * *" statt 7,37 – GitHub-Minuten), historie.yml-Vorlage mit Eingabe runner, beide Pin e9ab457d. Erster Lauf 47770040957 grün: alle drei "nichts",
+    Speicher Daten-Repo 355 MB, MELDUNG Horde 30d fertig, Allianz pvp 30d fertig. Abweichung runs-on (nicht eigener Runner) BESTÄTIGT.
+  - Meldungen an Discord: an das Discord-Projekt weitergegeben (Weg über die Lauf-Protokolle, Lese-Schlüssel des Bots hat actions:read aufs Job-Repo).
+  Nächste: A (feste Prüfmenge, dicht/dünn, Wahl-Teil), E, D.
+
 >>> VORRANG 07.12. 07:47 (Nutzer: "wir haben so viele Daten aus den anderen Märkten Horde und Allianz – warum trainiert es nicht damit?"): Teil F ZUERST.
   1. STAFFEL 2a JETZT: Training (training.yml) mit Modell 3 und der 30d-Geschichte Horde (818 010 Fälle) – nur Training, das stündliche Gehirn bleibt auf
      2185503f, bis E (Übernahme-Regel) steht. Dafür reicht für den Supervisor die kurze Liste: welche Dateien/Commits wirken im TRAINING, was schreibt das

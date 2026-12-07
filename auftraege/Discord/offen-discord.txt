@@ -1,3 +1,7 @@
+AUFTRAG WAECHTER-MELDUNGEN (Supervisor 07.12. 08:15): Im Job-Repo läuft stündlich der Wächter (hist_waechter.yml). Er schreibt Zeilen "MELDUNG: …" ins Lauf-Protokoll
+  (und waechter.json im Daten-Repo, Zweig waechter). Der Bot soll neue MELDUNG-Zeilen in #bot-befehle posten (je Zeile 1×, gemerkt nach Lauf-ID/Zeit).
+  Weg: der vorhandene Lese-Schlüssel "frische-alarm" hat actions:read aufs Job-Repo -> letzte Läufe von hist_waechter.yml und deren Protokoll lesen.
+  Kein neuer Schlüssel nötig. Keine Preise/Namen. Tests + Bericht. (Nach dem Schlüssel-Tausch bleibt es derselbe Schlüssel-Name.)
 >>> BEFUND SICHERUNG-LESEN (Supervisor 07.12. 07:59, HOCH): GitHub zeigt den Lese-Schlüssel "sicherung-lesen" als "Never used" (Ablauf 05.01.2027),
   "frische-alarm" dagegen "zuletzt diese Woche benutzt". Verdacht, zu messen: die tägliche verschlüsselte Sicherung der privaten Repos (sicherung_einrichten.sh,
   lese_token) läuft NICHT oder nutzt einen anderen Schlüssel. Bitte belegen: `sudo bash sicherung_einrichten.sh --status` (letzter Lauf, Stände, Grössen) und
