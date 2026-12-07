@@ -1,0 +1,37 @@
+LevelPilot 3.13.38 – Bericht an die Prüf-Sitzung: M4 Bank-Figur (Entscheid des Nutzers 07.12. 06:35 "Beides"), Elite-Merker sparsamer
+Stand 07.12.2026 06:45 · umgesetzt, zur Prüfung
+Zip: announce/levelpilot__levelpilot-3.13.38.LevelPilot.zip (md5 e8d2e17e24e3e2afba8291ae517432bf, 2 894 104 Bytes)
+
+1. M4 (Bild Nutzer 06.12. 09:00, Bank-Figur Stufe 1 in Orgrimmar: "Route wird geplant …", "Flugpunkt holen bei Doras")
+- P.QuietReason() (Planner.lua): "here" = Spieler-Schalter je Figur (LP.char.quietHere, neu in CHAR_DEFAULTS); "bank" = automatisch,
+  wenn LP.db.autoQuiet (ab Werk an) UND Stufe 1 UND 0 Erfahrung (UnitXP) UND LP.char.turnedIn leer (nie eine Quest abgegeben) UND die
+  Karte des Spielers eine Hauptstadt ist (P.CAPITALS: 1453 Sturmwind, 1454 Orgrimmar, 1455 Eisenschmiede, 1456 Donnerfels,
+  1457 Darnassus, 1458 Unterstadt). "nie gelevelt" ist damit belegt prüfbar (Stufe 1 + 0 EP + keine Abgabe).
+- P:Replan: bei Ruhe nur EIN Hinweis-Schritt (NOTE "QUIET", ohne Ort -> keine Navigation, kein "Route wird geplant"), Zustand "quiet";
+  Text "LevelPilot ruht: Figur auf Stufe 1 in einer Hauptstadt (z. B. Bank-Figur). Sobald sie die Stadt verlässt oder Erfahrung
+  bekommt, plant LevelPilot wieder. Immer aus: Zentrale » Extras." bzw. "LevelPilot ist für diese Figur ausgeschaltet. Einschalten: …".
+  Ende der Ruhe: Zonenwechsel und Stufe planen neu wie bisher (LP:Coalesce "replan").
+- UI:QuietCheck (UI.lua, bei PLAN_CHANGED): bei Ruhe schliesst sich der Guide einmal je Sitzung von selbst, ohne LP.char.hidden zu
+  setzen; plant LevelPilot wieder, öffnet er sich wie vorher (ausser der Spieler hatte ihn selbst geschlossen). Minimap-Knopf öffnet ihn.
+- Zentrale » Extras, rechte Spalte: Überschrift "Diese Figur" (-410), "LevelPilot für diese Figur aus" (je Figur, neuer CharToggle,
+  -430), "Bank-Figuren still (Stufe 1 in einer Hauptstadt)" (-450, Kontoschalter). Seite ist 470 hoch -> passt.
+- T411 (Bereich J, Ersatz für UnitLevel/UnitXP nur über WithEnv): "Stufe 1/0 EP/Orgrimmar -> still true · Gegenproben: Durotar true,
+  Stufe 2 true, EP true, Quest abgegeben true, Schalter Bank aus true · je Figur aus true · Planung nur Hinweis true". T31 (alle
+  Schalter an/aus): 75 Schalter, keine Fehler.
+
+2. Elite-Merker (3.13.37) sparsamer: statt eines Merkers je Kartenzelle jetzt eine Liste nur der Elite-Spawns (D:EliteAt prüft, ob
+   ein Elite-Spawn mit genau dem Level der Zelle die Zelle besetzt). Danger:Build im Nachbau 15× gemessen: 3.13.36 Median 24/23 ms,
+   3.13.38 Median 24/25 ms (gleich). T410 unverändert OK (20/20 Elite erkannt, 20/20 normale nicht).
+
+3. T261 im Nachbau: ein ganzer Lauf ergab 1031 ms – alle Teile gleichmässig höher (start 425, backup 196 – Sicherung ist unverändert),
+   also Last der Maschine. Gegenprobe abwechselnd im selben Zeitraum (Bereich J): 3.13.36 697/724 ms, 3.13.38 754/708 ms – gleich.
+   Ganzer Lauf danach: 732 ms, ALLE TESTS OK.
+
+Prüfungen vor dem Push
+- Nachbau ganze Routine (Priester 10, Daten 28.11.): ALLE TESTS OK, längstes Bild 29,0 ms, über 40 ms 0, gesperrte Abgabe T154/T353 (wie bisher).
+- addon_check: OK. Gemeinsame Dateien GoldSentinel*.lua mit cmp gleich shared/.
+- Offline-Routine (run_offline.py, diese Zip): 40 Läufe, 40 ohne FEHLER.
+- Sprachen: 7 neue Schlüssel in allen 9 Tabellen (Menünamen wie in der jeweiligen Zentrale). CHANGELOG EN/DE.
+
+Entscheid des Nutzers 07.12. 06:35: "Wo war ich?" beim Einloggen bleibt ab Werk an (Frage aus Bericht 27.11. 09:43 erledigt, nichts geändert).
+Nächster Punkt: M6 (Flugmeister oben auf dem Turm – Ortsliste belegen).
