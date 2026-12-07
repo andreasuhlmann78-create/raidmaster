@@ -1,21 +1,21 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 07.12.2026 17:17 · Version 0.9.109 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.104. 0.9.109 = BS-BLOCK1: CLEU im Forever-Client nie anmelden (Blockade-Meldung seit 0.9.107 bei jedem Reload), Zeile BLOCKIERT.
-Ergebnis Gegenmessung: CLEU in Forever gesperrt (belegt 07.12. taint.log). 0.9.107/0.9.108 Code angenommen, Daten offen.
+## Stand 07.12.2026 18:52 · Version 0.9.110 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.104. 0.9.109 Code angenommen; Daten 07.12. 17:31–17:57: BLOCKIERT 0, AURA gesperrt (Build 71309), Kampflog-Fenster im Kampf lesbar,
+Rahmen gefunden aber 0 Symbole, Kampftext 0, Dorf gelernt wirkt. 0.9.110 = Text 'stimmt schon', Zeile RAHMEN, UNIT_COMBAT nur ungesperrt.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei Annahme 0.9.109 + /reload ohne Meldung: prom.sh 0.9.109. Dann Daten 0.9.107/108: Upload auswerten – KAMPFLOG (angekommen gesamt / UNIT_COMBAT), BANNBAR (Rahmen lesbar? Kampftext? Kampflog-Fenster?),
-   EINSTELLUNG -> Bericht mit Zahlen; je nach Beleg Plan BS-KAMPFLOG1/BANNBAR Schritt 2 (Raster aus lesbarer Quelle) oder Hinweis-Empfehlung.
-2. BS-PLAK3: Spieltest 0.9.108 auswerten (Dorf gelernt? Flugpunkt aus?); B (Liste) nur nach Beleg + Entscheid.
-3. prom.sh erst nach ANGENOMMEN + Daten (vorher git status sauber). Weitere Messungen: LEISTUNG, ZAEHLER, WAFFE, ABKLING; T279; Nr. 5/6.
+1. Bei Annahme 0.9.110 + Daten: prom.sh (vorher git status sauber!). Welche Version nach download/, entscheidet Supervisor.
+2. Gruppenkampf-Daten auswerten: Kampflog-Fenster "betroffen" lesbar im Kampf? RAHMEN-Felder -> Messung (a)/(d) auf echte Felder richten;
+   Kampftext in Gruppe. Bei Beleg: Plan Raster aus lesbarer Quelle (Kampflog-Fenster) zur Entscheidung.
+3. Weitere Messungen: ZAEHLER, WAFFE im Kampf. T279. Später Nr. 5/6; T249, T149.
 
 ## Offen beim Nutzer
 - Spieltest 0.9.107: Gruppenrahmen + Kampftext Auren an, Dungeon mit Gruppe, Kampflog-Reiter offen, Upload.
-- Spieltest 0.9.109: /reload ohne Blockade-Meldung? Dann 0.9.108-Test: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
+- Spieltest 0.9.110: Gruppenkampf mit Gift/Fluch auf einem Mitglied, Kampflog-Reiter offen, Upload. Bestätigen: keine Blockade-Meldung mehr. Dörfer: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
