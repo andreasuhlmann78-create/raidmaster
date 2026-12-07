@@ -152,9 +152,9 @@ class Lauf(unittest.TestCase):
     def test_alle_drei_und_zustand(self):
         job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 30 * M, "failure")],
                        "ahledger.yml": [run("completed", J - 3 * 3600, J - 3 * 3600, "failure")], "training.yml": [run("in_progress", J - 60)]},
-                      {"ahledger.yml": J - 3 * 3600, "training.yml": J - 3600})
+                      {"ahledger.yml": J - 3 * 3600, "training.yml": J - 3600, "waechter_training.yml": J - 60})
         erg = hw.lauf(job, self.api, "main", "30d", J, self.logs.append)
-        self.assertEqual(erg, {"historie.yml": "anstossen", "ahledger.yml": "anstossen", "training.yml": "nichts"})
+        self.assertEqual(erg, {"historie.yml": "anstossen", "ahledger.yml": "anstossen", "training.yml": "nichts", "waechter_training.yml": "nichts"})
         self.assertEqual(job.anstoss, [("historie.yml", "main", None), ("ahledger.yml", "main", None)])
         z = self.zustand()
         self.assertEqual(z["ablaeufe"]["historie.yml"]["fortschritt"], 100)
@@ -173,7 +173,8 @@ class Lauf(unittest.TestCase):
         self.assertEqual((job.abbruch, job.anstoss[0]), ([5], ("historie.yml", "main", "ubuntu-latest")))
 
     def test_markt_fertig_und_alle_fertig_je_1x(self):
-        job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 3000, "success")]}, {"ahledger.yml": J, "training.yml": J})
+        job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 3000, "success")]}, {"ahledger.yml": J, "training.yml": J,
+                                                                                          "waechter_training.yml": 10 ** 10})
         self.lage = dict(self.lage, fertig=["forever.pvp.horde.eu"])
         hw.lauf(job, self.api, "main", "30d", J, self.logs.append)
         self.lage = dict(self.lage, haupt=False, fortschritt=200, fertig=["forever.pvp.horde.eu", "forever.pvp.alliance.eu"])

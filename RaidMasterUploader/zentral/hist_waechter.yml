@@ -1,5 +1,6 @@
 # AUFTRAG HIST-WAECHTER1 (Nutzer 07.12. 07:50/07:52 "voll automatisch, egal was passiert"): Wächter für Preisgeschichte (historie.yml), Stunden-Job
-# (ahledger.yml) und Training (training.yml). Alle 30 Min.: läuft/wartet ein Ablauf -> nichts; sollte er laufen und tut es nicht -> anstossen, ohne
+# (ahledger.yml), Training (training.yml) und – WAECHTER-TRAIN1 – Wächter-Training (waechter_training.yml: Anlauf stündlich ausser in den Marktwert-
+# Stunden 03/07/11/15/19/23 UTC, nach "aufgeholt" nur 01/05/09/13/17/21 UTC). Alle 30 Min.: läuft/wartet ein Ablauf -> nichts; sollte er laufen und tut es nicht -> anstossen, ohne
 # Erfolg mit wachsender Pause 5 -> 15 -> 30 -> 60 Min. (danach alle 60 Min.), NIE aufgeben; wartet ein Lauf > 20 Min. auf einen Runner -> abbrechen und auf
 # ubuntu-latest neu anstossen. Zustand und Meldungen im Daten-Repo, Zweig "waechter", Datei waechter.json (keine Preise, keine Namen).
 # Minute 7 und 37: nicht :00 und nicht 15–19 (AHledger-Pause des Stunden-Jobs :17).

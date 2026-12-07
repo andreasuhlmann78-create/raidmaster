@@ -6,6 +6,10 @@ Supervisor oder Projekt:
                 letzte seit RUHE_KETTE (20 Min.) beendet -> anstossen. "Erfolg" = mehr Items geholt als beim letzten Blick (Summe über alle Märkte).
   ahledger.yml  (Stunden-Job): kein erfolgreicher Lauf seit 2 Std. und keiner läuft/wartet -> anstossen. "Erfolg" = ein neuer erfolgreicher Lauf.
   training.yml  (Training): dasselbe mit 5 Std.
+  waechter_training.yml (Wächter-Training, WAECHTER-TRAIN1, Supervisor 44ee1bed / c0fe7b46): angestossen nur im Fenster, wenn seit Fenster-Beginn
+                kein erfolgreicher Lauf da ist – ANLAUF stündlich in den 3 Stunden jedes 4-Std.-Blocks ohne Marktwert-Training (Fenster 58 Min.),
+                nach "aufgeholt" ab 01, 05, 09, 13, 17, 21 UTC (2 Std. nach dem Marktwert-Training, Fenster 110 Min.). Training und Wächter-
+                Training werden nie nebeneinander angestossen (läuft/wartet das andere -> nichts, nächster Wächter-Lauf).
 
 NIE AUFGEBEN (Ergänzung 07:52): bleibt der Erfolg nach einem Anstoss aus (gestoppt, 403, 404, 429, Netzfehler, Lauf rot, ohne Ergebnis), wird weiter
 angestossen mit wachsender Pause PAUSEN_MIN 5 -> 15 -> 30 -> 60 Min., danach höchstens alle 60 Min. Der Wächter selbst läuft alle 30 Min., kürzere
@@ -49,7 +53,27 @@ MELDE_ABSTAND = 6 * 3600
 MELDUNGEN_MAX = 50
 ABLAEUFE = {"historie.yml": {"art": "kette", "name": "Preisgeschichte"},
             "ahledger.yml": {"art": "takt", "name": "Stunden-Job", "max_alter": 2 * 3600},
-            "training.yml": {"art": "takt", "name": "Training", "max_alter": 5 * 3600}}
+            "training.yml": {"art": "takt", "name": "Training", "max_alter": 5 * 3600, "nicht_neben": "waechter_training.yml"},
+            # AUFTRAG WAECHTER-TRAIN1 (Anstoss 44ee1bed, Takt Nutzer 00:25–00:27 / Supervisor c0fe7b46). Marktwert-Training unverändert 03:41, 07:41, …
+            # UTC (Stunden ≡ 3 mod 4). ANLAUF: in den drei übrigen Stunden jedes 4-Std.-Blocks je 1× Wächter-Training (Fenster FENSTER_MIN_ANLAUF);
+            # nach "aufgeholt" (modus "wechsel" in waechter_training.json): 1:1 alle 2 Std. -> 01, 05, 09, 13, 17, 21 UTC (Fenster FENSTER_MIN).
+            # Nie neben dem Marktwert-Training (und umgekehrt); läuft/wartet ein Lauf, fällt der Anstoss aus (kein Stau).
+            "waechter_training.yml": {"art": "fenster", "name": "Wächter-Training", "nicht_neben": "training.yml",
+                                      "stunden": (1, 5, 9, 13, 17, 21), "stunden_anlauf": tuple(h for h in range(24) if h % 4 != 3)}}
+FENSTER_MIN = 110                     # Wechsel: spätester Anstoss 02:50 (bei 01) + timeout 30 Min. -> fertig vor dem Marktwert-Training 03:41
+FENSTER_MIN_ANLAUF = 58               # Anlauf: spätester Anstoss 02:58 (bei 02) + timeout 30 Min. -> fertig vor 03:41; nie in die nächste Stunde
+ZWEIG_WT, DATEI_WT = "waechter-training", "waechter_training.json"
+
+
+def wt_modus(api) -> str:
+    """"anlauf" (Standard, auch ohne/unlesbare Datei) oder "wechsel" – aus dem Ergebnis des Wächter-Trainings (nur lesen)."""
+    try:
+        head = api.head(ZWEIG_WT)
+        sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == DATEI_WT), None) if head else None
+        d = json.loads(api.blob_text(sha).decode("utf-8")) if sha else {}
+    except (ValueError, AttributeError):
+        d = {}
+    return "wechsel" if isinstance(d, dict) and d.get("modus") == "wechsel" else "anlauf"
 WARTEND = ("queued", "waiting", "pending", "requested")
 
 
@@ -57,6 +81,16 @@ def iso(t: str | None) -> int:
     if not t:
         return 0
     return calendar.timegm(time.strptime(t[:19], "%Y-%m-%dT%H:%M:%S"))
+
+
+def fenster_beginn(jetzt: int, stunden) -> int:
+    """Beginn (volle Stunde UTC) des letzten Fensters ≤ jetzt."""
+    t = jetzt - jetzt % 3600
+    for _ in range(25):
+        if time.gmtime(t).tm_hour in stunden:
+            return t
+        t -= 3600
+    return 0
 
 
 def pause(stufe: int) -> int:
@@ -273,8 +307,26 @@ def lauf(job: GitHubJob, api, ref: str, rng: str, jetzt: int | None = None, log=
                 ok = job.letzter_erfolg(datei)
                 erfolg = ok > int(st.get("letzter_erfolg") or 0) and bool(st.get("letzter_erfolg"))
                 st["letzter_erfolg"] = ok
-                soll = jetzt - ok > a["max_alter"]
-                grund = f"letzter erfolgreicher Lauf vor {std(jetzt - ok)} Std." if ok else "kein erfolgreicher Lauf gefunden"
+                if a["art"] == "fenster":
+                    modus = wt_modus(api)
+                    stunden, fmin = (a["stunden"], FENSTER_MIN) if modus == "wechsel" else (a["stunden_anlauf"], FENSTER_MIN_ANLAUF)
+                    beginn = fenster_beginn(jetzt, stunden)
+                    im_fenster = jetzt - beginn < fmin * 60
+                    soll = im_fenster and ok < beginn
+                    grund = (f"kein erfolgreicher Lauf seit Fenster-Beginn {time.strftime('%H:%M', time.gmtime(beginn))} UTC"
+                             + (f" (letzter vor {std(jetzt - ok)} Std.)" if ok else ""))
+                    if not im_fenster and not erfolg:                     # ausserhalb: nichts anstossen, Stufe/Meldung bleiben bis zum Erfolg
+                        erg[datei] = "nichts"
+                        log(f"Wächter {a['name']}: nichts (ausserhalb des Fensters, Takt {modus})")
+                        continue
+                else:
+                    soll = jetzt - ok > a["max_alter"]
+                    grund = f"letzter erfolgreicher Lauf vor {std(jetzt - ok)} Std." if ok else "kein erfolgreicher Lauf gefunden"
+                neben = a.get("nicht_neben")
+                if soll and neben and any(r.get("status") != "completed" for r in job.runs(neben)):
+                    erg[datei] = "nichts"                                 # nie gleichzeitig mit dem anderen Training: nächster Wächter-Lauf
+                    log(f"Wächter {a['name']}: nichts ({ABLAEUFE[neben]['name']} läuft oder wartet)")
+                    continue
             (aktion, run_id), meld = entscheide(datei, runs, jetzt, st, soll, erfolg, grund)
             if aktion == "ausweichen":
                 job.abbrechen(run_id)
