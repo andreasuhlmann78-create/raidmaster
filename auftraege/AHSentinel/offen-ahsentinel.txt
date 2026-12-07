@@ -1,5 +1,12 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+ABNAHME 0.65.609 (STARTPREISE-EINBAU) – Supervisor 07.12.2026 12:52: ANGENOMMEN. Zip md5 529fb447 = Bericht; addon_check im Repo OK. SN-Dateien (Sniper, UI_Sniper, Watcher,
+UI_Watcher, Buy, Seller) byte-gleich mit 0.65.608 (cmp). Data/AHSentinel_Start.lua md5 9acea247 = geprüfte Datei. Fremd.lua: Startwert nur mit opts.start und nur ohne
+eigenen frischen Preis; opts.start nur in Tooltip (2×) und UI_MarketView (Anzeige) – Kauf-Wege sehen ihn nie. Eigene Läufe UI_REAL: s578 PASS 18/18, s556 PASS 25/25;
+Gegenprobe 0.65.608: s578 FAIL, s556 FAIL (1). Grund 2. FULL nachvollziehbar (s341 Data/, s412 Breite, s13 Warten auf Neuberechnung) – gut.
+HINWEIS NÄCHSTE VERSION: Die eingebaute Datei ist der Stand 08:36 UTC (mit Item 1728). raidmaster/startpreise/ wird jetzt täglich erneuert und lässt Items ohne
+Beleg weg (Stand 10:53 UTC: 7'567 Items, 1728 weg). Bei jeder neuen Version die aktuelle Datei aus raidmaster/startpreise/ unverändert übernehmen (md5 im Bericht).
+
 ERLEDIGT MT-07a (07.12.2026 11:16, Supervisor – Prüfsystem, kein AHSentinel-Code): merge_journals nimmt je Schlüssel jetzt die höchste Anzahl über alle Stände
 (überzählige Vorkommen aus dem älteren Stand). Test test_kern_daten 22/22 (Gegenprobe alter Code: 2 Prüfungen rot), test_markt_tabellen_alle 27/27.
 Ab der nächsten Markt-Tabelle fällt 2:1:a nicht mehr durch den Ring. ABNAHME Bericht 10:18 (Wege 600d/600f, s261/s264): s577 mit Gegenprobe 604 überzeugt;
