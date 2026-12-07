@@ -11720,3 +11720,13 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       bis 0.7 155 -> 9, Verkauf de:1 11 -> 2); Kaufen bis 0.8 (425 -> 481) und Verkauf de:5 (34 -> 34) nicht mehr darunter.
     BEFUND MT-06b (Speicher, Fortsetzung MT-05a): ohne Auslagerung nach 35 s vom System beendet (rc 137, 8 GB, kein Swap). Mit 14-GB-Auslagerungsdatei rc 0 (bis zum Abbruch MT-06a).
     KERN-ABGLEICH 06.12.: amtlich nicht gelaufen (MT-06a). Diagnose: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL) – kein Befund.
+>>> MT-Prüfung 07.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:38) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-07-0544-markt-tabellen.txt. Tests 20/20, 27/27, 6/6; beide Werkzeuge rc 0 (MT-06a behoben). Neue Fassung lädt (lupa), 11 452 Bytes,
+    keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 50 Zellen (80), p 0..1, n >= 30 – ok. 46 Dateien, alle 4 Rechner, keine Datei von gestern fehlt
+    (neu: tage/06.12. JD5SLR5, NVITMSE, M6UO3AL, gepackt). Unter 16.11. weiter 5 Zellen: Entzaubern 2:4:a 1279 -> 840, 2:1:a 750 -> 590; Kaufen bis 0.6 21 -> 1,
+    bis 0.7 155 -> 9; Verkauf de:1 11 -> 2.
+    BEFUND MT-07a (Prüfsystem, für den Supervisor – nicht AHSentinel-Code): Fallzahl gegen gestern fällt, Entzaubern 2:1:a 591 -> 590. Ursache belegt
+      (Gegenprobe ohne Stände 06.12. = 591): merge_journals nimmt alle Vorkommen eines Schlüssels nur aus dem neuesten Stand, der ihn hat. Schlüssel
+      D;578755;4343;155 (15.11. 07:48, 2:1:a) steht in tage/05.12. NVITMSE 5-mal, im neueren NVITMSE 06.12. nur 4-mal. Verdacht, zu messen: ein Vorkommen
+      fiel aus dem Ring (3000). Nur Befund, keine Änderung am Werkzeug.
+    KERN-ABGLEICH 07.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand) – kein Befund.
