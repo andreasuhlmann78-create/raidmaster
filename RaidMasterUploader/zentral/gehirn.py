@@ -670,6 +670,27 @@ class Gehirn:
         except Exception as e:  # noqa: BLE001
             self.log(f"Startpreise: Fehler ({type(e).__name__}: {str(e)[:200]}) – Gehirn-Parameter trotzdem gesichert.")
             meta["start_items"] = 0
+        ahl_text = ""
+        try:                                                                   # GEHIRN-LERNSTRATEGIE1 B: Prüfstein AHledger – Fehler hier stoppen nie
+            import pruefstein_ahl as pa
+            aj = pa.leer()
+            if vfiles.get(pa.DATEI):
+                try:
+                    aj = json.loads(gzip.decompress(self.api.blob_text(vfiles[pa.DATEI])).decode("utf-8"))
+                except (ValueError, OSError):
+                    self.log("Prüfstein AHledger: Journal unlesbar – neu begonnen.")
+                    aj = pa.leer()
+            pa.messen(aj, pa.staende(vfiles, verlauf.STUNDEN), lambda pf: verlauf.lies_stunde(self.api.blob_text(vfiles[pf]))[1], jetzt)
+            letzte_a = max([int(x) for x in aj["runden"]] + [int(x) for x in aj["gemessen"]], default=0)
+            if stand - letzte_a >= pa.ABSTAND:
+                aj["runden"][str(stand)] = pa.runde(alle, table, unpl, ahl_wert)
+            auswertung = pa.auswerten(aj)
+            meta["pruefstein_ahl"] = {"gesamt": auswertung, "je_tag": pa.je_tag(aj), "offen": len(aj["runden"]),
+                                      "ohne_ziel_stand": int(aj.get("ohne_ziel_stand") or 0)}
+            entries[pa.DATEI] = self.api.blob(gzip.compress(json.dumps(aj, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
+            ahl_text = pa.zeile(auswertung, len(aj["runden"]), int(aj.get("ohne_ziel_stand") or 0))
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Prüfstein AHledger: Fehler ({type(e).__name__}: {str(e)[:200]}) – Gehirn-Parameter trotzdem gesichert.")
         entries[META] = self.api.blob(json.dumps(meta, sort_keys=True, separators=(",", ":")).encode("utf-8"))
         entries[JOURNAL] = self.api.blob(gzip.compress(json.dumps(journal, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
         base = self.api.tree_of.get(vhead)
@@ -682,4 +703,6 @@ class Gehirn:
                  f"{', Modell 3 w ' + str(b3['w']) + ', eigene Gruppen ' + str(len(b3.get('gruppen') or {})) + ', m7 für ' + str(len(b3.get('m7') or {})) + ' Items' if b3.get('w') else ''}, "
                  f"Klemme {b3['klemme']} ({b3_von}); Stufe 3c: {p['stufe_3c']['urteil']} ({p['stufe_3c']['faelle']} betroffene Fälle), "
                  f"Aufkauf jetzt bei {aufk} Items (Stand ~24 Std. vorher: {len(v24)} Items).")
+        if ahl_text:
+            self.log(ahl_text)                                                 # getrennt vom Prüfstein im Spiel (eigene Scans)
         return "gerechnet"
