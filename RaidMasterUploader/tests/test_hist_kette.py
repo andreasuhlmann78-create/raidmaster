@@ -2,7 +2,8 @@
 - ein fertiger Markt hält die Kette nicht an, solange ein anderer Markt mit Tabelle offen ist; "fertig" erst, wenn keiner mehr offen ist,
 - "3 Fehler hintereinander" beendet nur den Lauf: "weiter", nächster Lauf nach 5 Min. Pause mit Takt ×2; erst 3 Fehler-Abbrüche in Folge -> "gestoppt",
 - ein Lauf mit Erfolg setzt die Fehlerfolge zurück (keine Bremse ohne Ende),
-- Tempo-Messwerte je Lauf im Protokoll; Median der letzten 50 Antworten > 1,5 s -> 1 gleichzeitiger Abruf, < 1,0 s -> wieder 2."""
+- HIST-TEMPO2 (Auftrag 07.12. 05:14): gleichzeitige Abrufe 2 -> 4 -> 8 -> 16 je Stufe gemessen (Median +50 %, Timeouts, 429 -> eine zurück), Timeout 75 s,
+  Timeout-Items später erneut statt Abbruch, je Lauf "erledigt x von y, Tempo z/Min., Rest ca. n Std."."""
 from __future__ import annotations
 
 import math
@@ -99,61 +100,191 @@ class Fehler(unittest.TestCase):
 
 
 class Tempo(unittest.TestCase):
+    """HIST-TEMPO2: Stufen 2 -> 4 -> 8 -> 16, je Stufe gemessen; Timeouts später erneut; Fortschritt je Lauf."""
     setUp, tearDown, sleep, zweig = th.Ablauf.setUp, th.Ablauf.tearDown, th.Ablauf.sleep, th.Ablauf.zweig
 
-    def test_messwerte_im_protokoll(self):
-        self.net.dauer = 0.3
-        historie.Historie(self.api, self.net, "2.3.44", sleep=self.sleep, clock=lambda: self.clock[0], log=self.logs.append,
-                          voll=True, ausfuehrer=historie._Sofort()).lauf()
-        t = [z for z in self.logs if z.startswith("Historie Tempo:")]
-        self.assertEqual(len(t), 1)
-        for teil in ("gleichzeitig Spitze 2", "Antwort Mittel 0.30 s", "90 % 0.30 s", "Zeit in Sicherungen", "in Takt/Fenster", "in Pausen"):
-            self.assertIn(teil, t[0])
-        m = [z for z in self.logs if z.startswith("Historie Antwort je Minute")]
-        self.assertEqual(len(m), 1)
-        self.assertIn("0: ", m[0])
-        self.assertTrue(self.logs[-1].startswith("Historie (voll"))                    # Zusammenfassung bleibt die letzte Zeile
-
-    def test_langsam_auf_1_und_zurueck_auf_2(self):
-        gleichzeitig: list[int] = []
-        orig_submit = historie._Sofort.submit
+    def lauf(self, dauer=lambda offen, iid, n: 0.3, sonder=lambda offen, iid, n: None):
+        """Lauf mit Zähl-Ausführer: gleichzeitig[k] = laufende Abrufe beim k-ten Beginn; dauer/sonder je (laufend, Item, wievielter Abruf dieses Items)."""
+        self.gleichzeitig: list[int] = []
         offen = [0]
+        je_item: dict = {}
+        orig_submit = historie._Sofort.submit
+        test = self
 
         class Zaehler(historie._Sofort):
             def submit(s, fn, *a):
                 offen[0] += 1
-                gleichzeitig.append(offen[0])
+                test.gleichzeitig.append(offen[0])
                 return orig_submit(s, fn, *a)
-        ex = Zaehler()
-        h = historie.Historie(self.api, self.net, "2.3.44", sleep=self.sleep, clock=lambda: self.clock[0], log=self.logs.append,
-                              voll=True, ausfuehrer=ex)
+
+        def get(url, headers):
+            iid = int(url.split("/")[-1].split("?")[0])
+            je_item[iid] = je_item.get(iid, 0) + 1
+            self.net.dauer = dauer(offen[0], iid, je_item[iid])
+            x = sonder(offen[0], iid, je_item[iid])
+            if x is not None:
+                self.net.calls.append((iid, self.clock[0], url, dict(headers)))
+                self.clock[0] += self.net.dauer
+                if isinstance(x, BaseException):
+                    raise x
+                return x
+            return self.net(url, headers)
         orig_wait = historie.concurrent.futures.wait
 
         def wait(fs, return_when=None):
             r = orig_wait(fs, return_when=return_when)
             offen[0] -= len(r.done)
             return r
-        anz = [0]
-
-        def get(url, headers):
-            anz[0] += 1
-            self.net.dauer = 2.0 if anz[0] <= 100 else 0.2                              # erst langsam (2 s), dann schnell
-            return self.net(url, headers)
-        h.get = get
         historie.concurrent.futures.wait = wait
         try:
-            h.lauf()
+            return historie.Historie(self.api, get, "2.3.44", sleep=self.sleep, clock=lambda: self.clock[0], log=self.logs.append,
+                                     voll=True, ausfuehrer=Zaehler()).lauf()
         finally:
             historie.concurrent.futures.wait = orig_wait
-        log = "\n".join(self.logs)
-        self.assertIn("Antwort langsam (Median der letzten 50 2.00 s > 1.5 s) – nur noch 1 gleichzeitig.", log)
-        self.assertIn("Antwort wieder schnell", log)
-        self.assertIn("Wechsel: Abruf 50: Median 2.00 s -> 1 gleichzeitig", log)
-        i1 = 50
-        self.assertEqual(max(gleichzeitig[:i1]), 2)                                     # vorher 2 gleichzeitig
-        j = next(k for k in range(i1, len(gleichzeitig)) if gleichzeitig[k] == 2)       # wieder 2 erst nach "schnell"
-        self.assertTrue(all(g == 1 for g in gleichzeitig[i1:j]))
-        self.assertGreater(j, 100)
+
+    def text(self):
+        return "\n".join(self.logs)
+
+    def test_messwerte_und_fortschritt_im_protokoll(self):
+        self.assertEqual(self.lauf(), "fertig")
+        t = [z for z in self.logs if z.startswith("Historie Tempo:")]
+        self.assertEqual(len(t), 1)
+        for teil in ("gleichzeitig Spitze 16", "Stufe Start 2 Ende 16 (nächster Lauf 16)", "Zeitüberschreitungen 0", "Antwort Mittel 0.30 s",
+                     "90 % 0.30 s", "Zeit in Sicherungen", "in Takt/Fenster", "in Pausen"):
+            self.assertIn(teil, t[0])
+        f = [z for z in self.logs if z.startswith("Historie Fortschritt")]
+        self.assertEqual(len(f), 1)
+        self.assertRegex(f[0], r"^Historie Fortschritt forever\.pvp\.horde\.eu range 7d: erledigt 1000 von 1000, Tempo \d+/Min\. \(ohne Pausen\), Rest ca\. 0\.0 Std\.$")
+        self.assertEqual(len([z for z in self.logs if z.startswith("Historie Antwort je Minute")]), 1)
+        self.assertTrue(self.logs[-1].startswith("Historie (voll"))                    # Zusammenfassung bleibt die letzte Zeile
+
+    def test_fortschritt_rest_in_stunden(self):
+        self.clock[0] = float(historie.NEU_AB + 21 * 60)                               # ab 10.12. ohne Schlüssel 28,5/Min. -> Zeitgrenze
+        self.assertEqual(self.lauf(dauer=lambda o, i, n: 0.0), "weiter")
+        f = [z for z in self.logs if z.startswith("Historie Fortschritt")][0]
+        erledigt = int(f.split("erledigt ")[1].split(" von")[0])
+        tempo = int(f.split("Tempo ")[1].split("/Min.")[0])
+        rest_std = float(f.split("Rest ca. ")[1].split(" Std.")[0])
+        self.assertEqual(tempo, 28)                                                     # 627 in 22 Min. ≈ 28,5/Min.
+        self.assertAlmostEqual(rest_std, (1000 - erledigt) / (erledigt / 22) / 60, delta=0.1)   # unabhängig nachgerechnet
+
+    def test_stufen_hoch_bis_16_und_gemerkt(self):
+        self.lauf()
+        log = self.text()
+        for a, b in ((2, 4), (4, 8), (8, 16)):
+            self.assertIn(f"Historie: Stufe {a}: 24 Antworten, Median 0.30 s", log)
+            self.assertIn(f"-> hoch auf {b} gleichzeitig.", log)
+        self.assertEqual(max(self.gleichzeitig), 16)
+        self.assertEqual(max(self.gleichzeitig[:24]), 2)                                # erst 24 Antworten auf Stufe 2
+        index, _ = self.zweig()
+        self.assertEqual(index["parallel"], 16)
+        index["fertig"] = {}
+        index["items"] = {}
+        h = historie.Historie(self.api, self.net, "x", log=self.logs.append, clock=lambda: self.clock[0], sleep=self.sleep)
+        head, files, _ = h._lesen()
+        h._sichern(head, files, index, {})
+        self.lauf()
+        self.assertEqual(max(self.gleichzeitig[:16]), 16)                               # nächster Lauf beginnt mit der gemerkten Stufe
+        self.assertIn("Stufe Start 16", [z for z in self.logs if z.startswith("Historie Tempo:")][-1])
+
+    def test_median_steigt_um_mehr_als_50_prozent_eine_stufe_zurueck(self):
+        self.lauf(dauer=lambda o, i, n: 1.0 if o <= 4 else 2.0)
+        log = self.text()
+        self.assertIn("Historie: Stufe 8: 24 Antworten, Median 2.00 s (Stufe 4: 1.00 s), Timeouts 0, 429/503 0 -> zurück auf 4 gleichzeitig.", log)
+        self.assertNotIn("auf 16 gleichzeitig", log)
+        k = next(n for n, g in enumerate(self.gleichzeitig) if g > 4)
+        self.assertLessEqual(max(self.gleichzeitig[k + 24:]), 4)                         # nach den 24 Proben der Stufe 8 nie mehr über 4
+        index, _ = self.zweig()
+        self.assertEqual(index["parallel"], 4)
+
+    def test_anstieg_genau_50_prozent_bleibt(self):
+        self.lauf(dauer=lambda o, i, n: 1.0 if o <= 4 else 1.5)
+        self.assertIn("Stufe 8: 24 Antworten, Median 1.50 s (Stufe 4: 1.00 s), Timeouts 0, 429/503 0 -> hoch auf 16", self.text())
+
+    def test_timeouts_gehaeuft_eine_stufe_zurueck(self):
+        r = self.lauf(sonder=lambda o, i, n: TimeoutError("timed out") if o >= 5 and i % 3 == 0 and n == 1 else None)
+        log = self.text()
+        self.assertRegex(log, r"Historie: Stufe 8: 24 Antworten, Median 0\.30 s \(Stufe 4: 0\.30 s\), Timeouts [2-9]\d*, 429/503 0 -> zurück auf 4 gleichzeitig\.")
+        self.assertEqual(r, "fertig")                                                   # Timeout-Items später erneut geholt
+
+    def test_429_gehaeuft_eine_stufe_zurueck(self):
+        o = self.order
+        ziel = {o[30], o[33]}                                                          # beide in Stufe 4 (Abruf 25–48)
+        self.lauf(sonder=lambda of, i, n: (429, {}, b"") if i in ziel and n == 1 else None)
+        self.assertIn("429/503 2 -> zurück auf 2 gleichzeitig.", self.text())
+
+    def test_timeout_item_spaeter_erneut_statt_abbruch(self):
+        o = self.order
+        ziel = {o[5], o[6], o[7]}                                                      # 3 Timeouts hintereinander auf Stufe 2: KEIN Abbruch (Grenze 4)
+        r = self.lauf(sonder=lambda of, i, n: TimeoutError("timed out") if i in ziel and n == 1 else None)
+        self.assertEqual(r, "fertig")
+        for iid in ziel:
+            nr = [k for k, c in enumerate(self.net.calls) if c[0] == iid]
+            self.assertEqual(len(nr), 2)                                                # 1× Timeout, 1× später erneut
+            self.assertGreaterEqual(nr[1] - nr[0], historie.TIMEOUT_NOCHMAL_NACH)
+        self.assertIn(f"Historie: Item {o[5]}: Zeitüberschreitung (75 s) – kommt später noch 1× dran.", self.logs)
+        self.assertNotIn("Fehler hintereinander", self.text())
+        self.assertIn("Zeitüberschreitungen 3 (davon später erneut 3)", self.text())
+
+    def test_zweiter_timeout_bleibt_offen_fuer_naechsten_lauf(self):
+        o = self.order
+        r = self.lauf(sonder=lambda of, i, n: TimeoutError("timed out") if i == o[5] else None)
+        self.assertEqual(r, "weiter")                                                   # 999 geholt, 1 offen
+        self.assertIn(f"Historie: Item {o[5]}: Zeitüberschreitung (75 s) – bleibt offen (nächster Lauf).", self.logs)
+        self.assertEqual(len([c for c in self.net.calls if c[0] == o[5]]), 2)
+
+    def test_netz_weg_viele_timeouts_fehler_abbruch_kette_weiter(self):
+        r = self.lauf(sonder=lambda o, i, n: TimeoutError("timed out"))
+        self.assertEqual(r, "weiter")
+        self.assertIn("Ende: 4 Zeitüberschreitungen hintereinander", self.logs[-1])     # Stufe 2: max(3, 2×2) = 4
+        index, _ = self.zweig()
+        self.assertEqual((index["fehler_abbrueche"], index["parallel"]), (1, 2))
+
+    def test_fehler_abbruch_eine_stufe_tiefer(self):
+        o = self.order
+        tot = set(o[200:])
+        self.lauf(sonder=lambda of, i, n: OSError("kein Netz") if i in tot else None)
+        index, _ = self.zweig()
+        self.assertIn("Ende: 3 Fehler hintereinander", self.logs[-1])
+        self.assertEqual(index["parallel"], 8)                                          # Stufe 16 erreicht, nach Fehler-Abbruch 8
+
+    def test_ist_timeout(self):
+        import socket
+        import urllib.error
+        self.assertTrue(historie.ist_timeout(TimeoutError()))
+        self.assertTrue(historie.ist_timeout(socket.timeout("timed out")))
+        self.assertTrue(historie.ist_timeout(urllib.error.URLError(TimeoutError("timed out"))))
+        self.assertTrue(historie.ist_timeout(urllib.error.URLError("_ssl.c:1000: The read operation timed out")))
+        self.assertFalse(historie.ist_timeout(OSError("kein Netz")))
+        self.assertFalse(historie.ist_timeout(urllib.error.URLError(ConnectionRefusedError())))
+
+    def test_eigener_abruf_wartet_75_s_ein_ssl_kontext(self):
+        import urllib.request
+        gesehen = []
+
+        class Antwort:
+            status, headers = 200, {"X": "1"}
+
+            def __enter__(s):
+                return s
+
+            def __exit__(s, *a):
+                return False
+
+            def read(s, n):
+                gesehen.append(n)
+                return b"{}"
+        orig = urllib.request.urlopen
+        urllib.request.urlopen = lambda req, timeout=None, context=None: gesehen.append((timeout, id(context))) or Antwort()
+        try:
+            historie.http_get_hist("https://api.ahledger.com/v1/prices/x/1?range=30d", {})
+            historie.http_get_hist("https://api.ahledger.com/v1/prices/x/2?range=30d", {})
+        finally:
+            urllib.request.urlopen = orig
+        self.assertEqual(gesehen[0][0], 75)
+        self.assertGreaterEqual(historie.HIST_TIMEOUT, 60)                              # Auftrag: mindestens 60 s
+        self.assertEqual(gesehen[0][1], gesehen[2][1])                                  # derselbe SSL-Kontext
+        self.assertEqual(gesehen[1], historie.MAX_ANTWORT + 1)
 
 
 class Marktwechsel(unittest.TestCase):

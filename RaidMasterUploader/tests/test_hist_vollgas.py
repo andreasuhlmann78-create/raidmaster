@@ -77,6 +77,8 @@ class Voll(unittest.TestCase):
         self.assertGreater(fenster_max(self.beginne()), 28)
 
     def test_429_takt_doppelt_retry_after_dann_alter_takt(self):
+        alt, historie.STUFEN = historie.STUFEN, (2,)                                   # 2 gleichzeitig fest (Stufen: test_hist_kette)
+        self.addCleanup(setattr, historie, "STUFEN", alt)
         self.net.dauer = 0.0
         o = self.order
         self.net.sonder[o[50]] = (429, {"Retry-After": "30"}, b"")
@@ -199,17 +201,50 @@ class Parallel(unittest.TestCase):
                 aktiv[0] -= 1
             iid = int(url.split("/")[-1].split("?")[0])
             return 200, {}, json.dumps({"range": "7d", "series": [], "item": {"id": iid}}).encode()
-        orig = historie.rate_je_minute, historie.PAUSE_MINUTEN, historie.REST_JE_LAUF_VOLL, historie.ERSTLAUF
+        orig = historie.rate_je_minute, historie.PAUSE_MINUTEN, historie.REST_JE_LAUF_VOLL, historie.ERSTLAUF, historie.STUFEN
         historie.rate_je_minute, historie.PAUSE_MINUTEN, historie.REST_JE_LAUF_VOLL, historie.ERSTLAUF = (lambda now, k: 600.0), (0, 0), 0, 40
+        historie.STUFEN = (2,)                                                         # HIST-TEMPO2: Stufen echt in test_stufen_echte_threads
         try:
             r = historie.Historie(job.api, get, "x", log=job.logs.append, voll=True).lauf()        # 40 Items, Takt 0,1 s, Antwort 0,25 s
         finally:
-            historie.rate_je_minute, historie.PAUSE_MINUTEN, historie.REST_JE_LAUF_VOLL, historie.ERSTLAUF = orig
+            historie.rate_je_minute, historie.PAUSE_MINUTEN, historie.REST_JE_LAUF_VOLL, historie.ERSTLAUF, historie.STUFEN = orig
         self.assertEqual(len(beginne), 40)
         self.assertEqual(spitze[0], 2)                                                  # nie mehr als 2 gleichzeitig
         self.assertGreaterEqual(min(y - x for x, y in zip(beginne, beginne[1:])), 0.1 - 0.02)   # gemeinsamer Takt (Toleranz Thread-Start)
         self.assertEqual(r, "weiter")                                                  # 40 von 1000 geholt
         self.assertLessEqual(max(beginne) - min(beginne), 40 * 0.25 / 2 + 1.0)        # parallel: ~5 s statt 10 s nacheinander
+
+
+    def test_stufen_echte_threads(self):
+        """HIST-TEMPO2 mit echten Threads: Stufe 2 -> 4 nach 10 Antworten (Probe hier 10), nie mehr als 4, Takt bleibt."""
+        job = th.Ablauf("test_zeitgrenze")
+        job.setUp()
+        self.addCleanup(job.tearDown)
+        aktiv, spitze, beginne, sperre = [0], [0], [], threading.Lock()
+
+        def get(url, headers):
+            with sperre:
+                aktiv[0] += 1
+                spitze[0] = max(spitze[0], aktiv[0])
+                beginne.append(time.monotonic())
+            time.sleep(0.4)
+            with sperre:
+                aktiv[0] -= 1
+            iid = int(url.split("/")[-1].split("?")[0])
+            return 200, {}, json.dumps({"range": "7d", "series": [], "item": {"id": iid}}).encode()
+        namen = ("rate_je_minute", "PAUSE_MINUTEN", "REST_JE_LAUF_VOLL", "ERSTLAUF", "STUFEN", "STUFE_PROBE")
+        orig = [getattr(historie, n) for n in namen]
+        for n, v in zip(namen, ((lambda now, k: 600.0), (0, 0), 0, 50, (2, 4), 10)):
+            setattr(historie, n, v)
+        try:
+            historie.Historie(job.api, get, "x", log=job.logs.append, voll=True).lauf()
+        finally:
+            for n, v in zip(namen, orig):
+                setattr(historie, n, v)
+        self.assertEqual(len(beginne), 50)
+        self.assertEqual(spitze[0], 4)
+        self.assertGreaterEqual(min(y - x for x, y in zip(beginne, beginne[1:])), 0.1 - 0.02)
+        self.assertIn("Historie: Stufe 2: 10 Antworten", "\n".join(job.logs))
 
 
 if __name__ == "__main__":
