@@ -1,24 +1,26 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 06.12.2026 09:16 · Version 0.9.106 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.104. 0.9.105 Code angenommen (Daten offen). 0.9.106 = BS-PLAK2 (Plaketten nach Ort: Instanz/draussen an, Rast aus)
-+ BS-KAMPFLOG1 Schritt 1 (Zeile KAMPFLOG je Kampf, eigener Rahmen, nur zählen).
+## Stand 07.12.2026 05:08 · Version 0.9.107 (Messversion in announce/, wartet auf Annahme)
+download/ = 0.9.104. 0.9.106 Code angenommen (Spieltest: Kampflog 0 Ereignisse). 0.9.107 = KAMPFLOG-Gegenmessung (vor Filter, ab Login,
+UNIT_COMBAT) + BS-BANNBAR1 a–f (Zeilen BANNBAR, EINSTELLUNG). Plan BS-PLAK3 (gelernte Rast-Unterzone) abgelegt, wartet auf Entscheid.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei "0.9.106 ANGENOMMEN" + Daten: prom.sh 0.9.106 (vorher git status sauber!).
-2. Upload auswerten: KAMPFLOG (angemeldet? Aura-Ereignisse auf Mitgliedern? Zauber-ID lesbar?) -> bei Beleg BS-KAMPFLOG1 Schritt 2 (Raster aus
-   dem Kampflog, Art aus Zauber-ID, Zeitlimit je Eintrag); PLAKETTE (Ort Dorf erkannt?); AURA (Build, gesperrt?).
-3. Weitere Messungen: LEISTUNG Speicher, ZAEHLER, WAFFE im Kampf, ABKLING. T279. Später Nr. 5 / Nr. 6; T249, T149.
+1. Bei Annahme 0.9.107 + Daten: Upload auswerten – KAMPFLOG (angekommen gesamt / UNIT_COMBAT), BANNBAR (Rahmen lesbar? Kampftext? Kampflog-Fenster?),
+   EINSTELLUNG -> Bericht mit Zahlen; je nach Beleg Plan BS-KAMPFLOG1/BANNBAR Schritt 2 (Raster aus lesbarer Quelle) oder Hinweis-Empfehlung.
+2. BS-PLAK3 nach Entscheid (Plan A gelernte Rast-Unterzone / B Liste) umsetzen.
+3. prom.sh erst nach ANGENOMMEN + Daten (vorher git status sauber). Weitere Messungen: LEISTUNG, ZAEHLER, WAFFE, ABKLING; T279; Nr. 5/6.
 
 ## Offen beim Nutzer
-- Spieltest 0.9.106: Stadt <-> draussen (Plaketten aus/an?), ein Dorf, ein Dungeon mit Gruppe, Upload.
+- Spieltest 0.9.107: Gruppenrahmen + Kampftext Auren an, Dungeon mit Gruppe, Kampflog-Reiter offen, Upload.
+- Entscheid Plan BS-PLAK3 (A gelernte Rast-Unterzone; B Koordinatenliste später?).
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 06.12. 15:26 BS-PLAK3 Dörfer aus (Plan zuerst); 15:28/15:29 BANNBAR1 d–f mit messen; 15:31 Umsetzung erst 07.12.
 - 06.12. 09:04 (BS-PLAK2): Freundes-Plaketten nicht ständig – an draussen/Instanz/PvP, aus in Stadt/Dorf.
 - 06.12. 09:07/09:08 (BS-KAMPFLOG1): 1 messen + 2 nutzen, 3 nein; alle Mitglieder gleich, keine Namen.
 - 01.12. 07:11 (über Supervisor, BS-PLAK1): Freundes-Plaketten automatisch an, Standard AN, nicht auf Offizier warten; zurück nur beim Ausschalten.
