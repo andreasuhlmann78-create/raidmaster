@@ -1,0 +1,80 @@
+AHSentinel 0.65.612 (enthält 0.65.611) – Berichtigung 609h, TR609d/e/g/h/i/j/k/l/m/n, 610a/c/d/e/f, TR610a/d/e + Inhalt 0.65.611 – umgesetzt, zur Prüfung
+Zeit 18:06 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.611 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 cc1eff4e. FULL 867/0 (SHAPE_CHECK, 0 Fehler); addon_check OK; 0.65.611 nicht veröffentlicht (FULL 846/4: T389 erwartete genau 4 Tooltip-Zeilen, 609k fügt die Rendite-Zeile hinzu – Prüfregel angepasst; T617/T734/T750 unter Last, in 612 0 Fehler). SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.610 und 0.65.611 (cmp).
+Geändert: UI_MarketView.lua, MarketCore.lua, Books.lua, SelfCheck.lua, Forecast.lua, Kern.lua, Names.lua, AHAnalyzerPro.lua, UI_Ledger.lua, UI_Profit.lua,
+Fremd.lua, Waves.lua, Disenchant.lua, Sync.lua, Ketten.lua, TestRoutine.lua, 10 Locales, CHANGELOG (Abschnitte 0.65.611 und 0.65.612). Jede Änderung mit Test und Gegenprobe auf 0.65.611 (FAIL).
+
+TR609g (HOCH, Tagesbilanz 06.12. "Handel −1 · gebucht +1856398"): BELEGT mit den Spieldaten 07.12. 16:27 (Upload DESKTOP-…/forever).
+  SICHT-593g (Abgleich mit dem Posteingang, Books.lua BK:ReconcileInbox) setzte am 06.12. um 14:51:35 (42 Buchungen) und 18:11:23 (331) bei 373 längst
+  abgeholten Verkäufen e.tm = jetzt, e.tmx = 1 (nur Markierung). BK:BookedFlowByDay las e.tm als Abholtag -> 1'881'740 Kupfer am 06.12. gebucht
+  (davon 1'856'399 auf der Figur mit "Handel −1"). Jetzt: e.tm mit e.tmx zählt nicht als Abholtag -> Tag der Rechnung (BK.FlowTime; gleich in SelfCheck).
+  Nachgerechnet mit den Spieldaten: Tag 06.12. Lücke vorher −1'944'019 (alle Figuren), nachher −62'279. SUMME der 25 Tage bleibt −141'140 (die Verkäufe
+  liegen jetzt an ihren Rechnungstagen, ebenfalls im Messzeitraum). Grösste Tageslücke jetzt 21.11. −194'671 – Ursache noch offen (Verdacht, zu messen).
+  Test s592 (+ Gegenprobe). s565 Briefkasten, s566 von Hand, s549, s523 PASS.
+TR609n (SK1-d Handel 06.12. 14:04 Gold −30000, gebucht nichts): Handel ohne Buchung (nur Gold, Tausch, Gold+Ware gleiche Richtung) -> gemessenes Gold
+  im Geldfluss von "handel" nach "spielerhandel" (ausserhalb Handel, BK.FLOW_GAME) umgebucht (BK:FlowMove); SK1-d vergleicht gegen die Umbuchung.
+  Gold-Zerlegung zählt "spielerhandel" weiter beim Ort Handel (unverändert). Nur gemessenes Gold, nicht aus dem Fenster. Test s593 (+ Gegenprobe), s561 PASS.
+TR609i (Gold-Sicherheit): Markt › Flippen bei Weg flip "lernt" (n < 20): Zeilen "Beobachten: … – kein Kaufvorschlag, solange der Weg lernt", kind lookup
+  (Knopf nur "Details", kein Kaufen, kein Sniper-Ziel), Diag FLIP-LERNT. Die Zeilen werden vorher wie bisher an den Kern gemeldet (MK:NoteRows), damit der
+  Weg lernen kann. HINWEIS: "Heute tun" bleibt bei FL-1 (lernender Weg = kleine Probe, 10 % des Budgets) – TR609i nennt nur Markt › Flippen; soll Heute
+  auch nur beobachten? Bitte entscheiden. Test s589 (12 Sprachen, + Gegenprobe), s374/s375/s484/s287/s288/s581 PASS.
+Berichtigung 609h: Ø30 gegen eigenen Verlauf geprüft: eigener Median der letzten 7 Tage (≥ 3 Einträge an ≥ 2 Tagen); liegt er selbst ≥ 10 % unter Ø30,
+  fehlt das Item (Ø30 passt nicht zum Markt), gezählt, Diag UNTER30 (Item, eigener Median, Ø30). Erklärtext der Ansicht nennt das (12 Sprachen).
+  Die Zeile nannte schon "jetzt X (eigener Scan vor …) · … zu Ø30 Z (AHledger, vor …)". Test s588 (12 Sprachen, + Gegenprobe), s580/s485/s576 PASS.
+TR609a: die Stelle Tooltip.lua:1992 (06.12.) ist BlizzW "lw + …" – seit 0.65.611 über Plain() (Tooltip.lua 2064–2067), Test s584.
+TR609h (T126): (1) Ausgabe mit zwei Nachkommastellen. (2) Verdacht, zu messen: der Schritt bis Names.lua:240 trug die Arbeit des Aufrufers seit seiner
+  letzten Pause. Jetzt Pause vor dem Namen-Aufbau, nach der Item-Liste, mit Suchtext alle 100 statt 500 Items. Test s590 (+ Gegenprobe).
+TR609j: Zeile "Geteilte gesamt 248 = in Gruppen mit eigenen Ergebnissen 193 + ohne eigene 55 (2:3:w 1 · 2:7:a 18 · 2:8:a 8 · 2:8:w 1 · 3:2 4 · 3:3 6 ·
+  3:4 4 · 3:5 4 · 3:6 9)" – Zahlen mit den Spieldaten nachgerechnet. Test s594 (+ Gegenprobe).
+TR609k: "mit Ergebnis" enthielt die Abbrüche; offene Käufe und Entzauberungen ohne Ergebnis fehlten in der Zeile; beiseitegelegte zählen nicht zu den Fällen.
+  Jetzt: "Fälle gesamt N (…) = mit Ergebnis X (davon abgebrochen Y) + offen Z (Einstellen, Kaufen, Entzaubern) + unbekannt U", Rest rot, falls ≠ 0;
+  "beiseitegelegt n (nicht in den Fällen)". Abbrüche und Unbekannte nur aus dem Journal (ohne Zusammenfassung). Test s595 (+ Gegenprobe), s75 PASS.
+TR609l: Bericht-Zeile "Gewinn … (Erlös − eingesetzt − Gebühren ± Entzauber-Ausbeute)" und Tooltip-Rechnung nennen die Ausbeute. Test s591 (12 Sprachen).
+TR609m (Frage): Weg belegt – GoldSentinelMarktTabellen.lua kommt fest mit dem Addon (aus shared/markt-tabellen, erzeugt von der Prüf-Sitzung; letzte
+  Fassung "erstellt 16.11."). Im Spiel wird sie nie neu. Neue Tabellen = Aufgabe der Prüf-Sitzung (README Entscheid 14.11. "täglich neu"). Zeile jetzt
+  "(fest mit dem Addon, x Tage alt)" ab 3 Tagen. Test s596 (+ Gegenprobe).
+TR609d (T1012 "14× gemischt"): BELEG – nach dem Austausch des Satzes rechnet VS:Finish weiter; VS:PlausiFremd gibt je 500 AHledger-Items ab
+  (~7'000 Items = 14 Abgaben; im Nachbau ohne AHledger-Daten 0). Der Leser der Prüfung sah den vollständigen NEUEN Satz und zählte ihn als Mischung
+  (Prüfung falsch, nicht der Code). T1012 akzeptiert jetzt "alter Satz ganz" oder "neuer Satz ganz", stellt Abgaben nach dem Austausch nach.
+  Test s599 (Teil m mit 7'000 AHledger-Items; Gegenprobe 0.65.611 FAIL).
+TR609e (Schnäppchen, 72 Befunde): "Stand: Scan vor …" überdeckte die Seiten-Leiste (gleiche Höhe). Jetzt links neben der Leiste, bei zu wenig Platz
+  rechtsbündig darüber (Kurzform/leer als letzte Stufe, Tooltip bleibt). Zahlen-Spalten 88 statt 82 px (Name 146 px, zweizeilig): "99g 99s 99c" passt.
+  Nachbau mit wechselnden Daten: s598 (Teil ui, 300 Schnäppchen, lange Namen, 19 Seiten, alle Ansichten, deDE/enUS/ruRU/frFR) 0 Befunde in Kaufen ›
+  Schnäppchen; Gegenprobe 0.65.611: 90 Befunde. s597 (12 Sprachen), s404 (172 von 172 Ansichten, 0 Befunde) PASS.
+  Nicht umgesetzt in dieser Version: Sniper "Kaufen mit: Mausrad …" über "2 Einträge" (UI_Sniper.lua = SN-Datei, Freigabe nötig), Buchhaltung (3 Befunde),
+  Spaltenköpfe Gebote/Unter Entzauberwert (im Nachbau nicht nachgestellt – Verdacht, zu messen: Kopf-Texte je Modus breiter als die Spalte).
+610a (Gold-Sicherheit): Code-Beleg – keine Kauf-Rechnung nimmt Ø7/Ø30 von AHledger als Verkaufswert: FlipCheck (seit 0.65.611 AHledger nur senkend),
+  Entzauberwert aus AHledger nur Anzeige (D:DealValueShown, kein Kauf), Lagerwert/Einkaufsliste/Übersicht nur Anzeige. Trend: weicht Ø7 mehr als 1,5×
+  vom EIGENEN Marktwert ab -> "AHledger-Schnitt unzuverlässig (Ausreisser): Ø7 …, eigener Marktwert …", keine Richtung; Markt-Details ohne Kurzform;
+  Wellen ohne diese Items. Test s600 (+ Gegenprobe). Offen: A:MarketValueBlend "gemischt" (Anzeige) nimmt Ø7 je 50 % – gleiche Grenze dort? Frage.
+TR610a (geteilte Entzauberungen nach /reload 248 -> 94): BELEGT mit den Spieldaten 16:27 und 16:59 – D:MigrateShared (beim Laden) benannte Schlüssel
+  "@konto" (G13, Konto-Kennung) wie Namen in SenderKey("@konto") um. Beim ersten Laden entstand so eine Kopie "#…" (Stand 22.11., 94 Entzauberungen); bei jedem
+  weiteren Laden gab es diese schon -> die frischen Konto-Daten (154, 07.12. 15:50) wurden gelöscht. Nachgerechnet: SenderKey("@…") = der vorhandene "#…"-Schlüssel.
+  Jetzt: "@"-Schlüssel bleiben, die alte Kopie "#…" desselben Kontos wird entfernt (Diag DE-GETEILT). Die verlorenen 154 kommen mit der nächsten vollständigen
+  Sendung des Kontos zurück. Test s601 (zweimal laden; Gegenprobe 0.65.611 FAIL). 248 vs 86/94 (TR609j-Zeile) = Summe beider Absender.
+610f: Meldung von A:RequireDev jetzt "Nur im Entwicklermodus – einschalten mit /ahs entwickler an" (12 Sprachen; alter Text aus allen Locales entfernt). Test s602.
+TR610e (Frage): JA – "verk." ist der Erlös nach 5 % AH-Gebühr (Crafting EvalRecipe: A:NetSale = brutto − A:SaleFee) und danach A:RealValue (erwartete
+  Neu-Einstellungen); "ent." = D:DealValue netto. Text jetzt "Werte nach Gebühr: verk. …". TR610d: Zeile zeigt die besten 8, jetzt "… und n weitere". Test s603.
+610d: belegt – S:RecvText zählt nur übernommene PREISE (S:CountRecv in S:HandleData), die Diag-Zeile SYNC alle Sendungen (Entzauber-Daten, Namen …). Text jetzt
+  "Preise empfangen: x von y Spielern" (12 Sprachen; alter Text entfernt). Test s604.
+610c: belegt im Code als 609n – 0.65.610 löschte st.attempt nach einem fertigen Scan nie; der echte Schnell-Vollscan der Testroutine (Teil server, erlaubt:
+  fullScan) blieb so als "offener Versuch" stehen, beim nächsten Laden zu "Versuch ohne Antwort". Behoben in 0.65.611 (s587). Kein weiteres Sandbox-Leck gefunden
+  (lastScanFail steht nicht in ALLOWED_PART und wird nur bei Fehlschlag, Neuladen eines offenen Versuchs und VS:Finish-Fehler gesetzt).
+
+NÄCHSTE PUNKTE (0.65.613 in Arbeit, noch nicht getestet): QUELLE-TEXT1 (SourceLabel/ShortAge/Tooltip/Markt-Details ohne Entwicklermodus
+  "Marktwert (mit Hilfe von AHledger)"), LISTE-GRUPPE1 (Angebotsliste: gleicher Stückpreis + gleiche Variante aus dem Link = eine Zeile, auch Einzelstücke;
+  Auswahl je Zeile), 610b ("Entzauberwert (nach 5 % Gebühr)", Anteil mit einer Nachkommastelle), TR610f (Diag SK1-POST je Briefkasten-Sitzung + Test).
+  Danach: 610e Einkauf-Ergebnisliste, TR609e Rest, 609i, 609c, Tageslücke 21.11., TR610c.
+
+INHALT 0.65.611 (nie einzeln veröffentlicht, Einzelheiten im Bericht-Entwurf 611, hier kurz):
+- 609m (SEHR HOCH) A:FlipCheck: ohne eigenen Marktwert kein Vorschlag ("nurfremd"); AHledger nur senkend. Test s586, s423 angepasst.
+- 609n (HOCH) gültiger Scan schliesst st.attempt; "letzter Scan vor 22 Std." nach /reload behoben. Test s587.
+- 609h (HOCH) Unter Ø30: Lockangebote (< 10 % von Ø30) ausgeblendet, Zeile "jetzt X (eigener Scan vor …)". Test s580.
+- 609l (HOCH) Aktualisieren: Stand = Ende der Neuberechnung, SCAN_FINISHED rechnet die sichtbare Ansicht neu, "Wird berechnet" mit Dauer/Grund, Diag AKTUALISIEREN. Test s581.
+- 609g "1 Teil" (s582), 609k Rendite-Basis im Tooltip (s583), TR609a Plain() für geschützte Werte (s584, jetzt auch nur lw / nur rw geheim,
+  Fall Tooltip.lua:2058 Krieger 36 aus dem Upload 17:30 – Gegenprobe 0.65.610 FAIL), TR609b T926 ohne Händler-Untergrenze, TR609f Sync-Puffer auch in der
+  Abschlussphase (s585). Startdatei 7594111d.
+TR610b (Markt-Index 16:20 -> 16:55 ohne neuen Vollscan): Code-Beleg – MV:Index vergleicht den jetzigen Preis (A:GetCurrent, auch Sync-Preise) mit dem Preis
+  genau 24 Std./7 Tage vor JETZT (gleitendes Fenster); zwischen 16:20 und 16:55 kamen Sync-Preise (Diag SYNC empfangen 10) und die Bezugspunkte wanderten um 35 Min.
+  Gleiche Daten + gleiche Uhrzeit geben denselben Wert. Vorschlag (Freigabe?): Bezug = Tages-Median des Vortags bzw. vor 7 Tagen statt Punkt-Preis.
+TR610c (Speicher +496 KB nach /reload): noch nicht gemessen (Verdacht, zu messen: Neuaufbau der Lauf-Zwischenspeicher/Index nach dem Laden).

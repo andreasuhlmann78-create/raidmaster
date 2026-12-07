@@ -1,25 +1,23 @@
-# Stand 07.12.2026 17:14 · Version 0.65.610 veröffentlicht · 0.65.611 NICHT veröffentlicht (FULL 846/4) · 0.65.612 gebaut, FULL läuft
+# Stand 07.12.2026 18:06 · Version 0.65.612 veröffentlicht (enthält 611; FULL 867/0, Zip cc1eff4e) · 0.65.613 in Arbeit
 
 ## Gerade in Arbeit
-- 0.65.612 (/tmp/claude-0/ahs612, enthält 611): Berichtigung 609h (Ø30 gegen eigenen Median), TR609d/e/g/h/i/j/k/l/m/n, 610a/d/e/f, TR610a (geteilte Konto-Daten), T389 an 609k angepasst.
-- FULL 612 läuft (full612.txt). Bericht-Entwurf /tmp/claude-0/rel/bericht612.txt. Danach veröffentlichen.
+- 0.65.613 (/tmp/claude-0/ahs613): QUELLE-TEXT1, LISTE-GRUPPE1 (UI_Buy StackGroups mit Variante, Auswahl je g.key), 610b (Entzauberwert nach Gebühr, Anteil 1 Nachkommastelle), TR610f (Diag SK1-POST). Tests s605/s606/s607 geschrieben, noch nicht gelaufen.
 
 ## Nächste Schritte (Reihenfolge)
-1. FULL 612 auswerten (T617/T734/T750 in s272 waren bei 611 Verdacht Last), veröffentlichen, Bericht.
-2. QUELLE-TEXT1 (Entscheid 16:38: "Marktwert (mit Hilfe von AHledger)" ohne Entwicklermodus, alle Stellen, 12 Sprachen).
-3. LISTE-GRUPPE1 (Entscheid 16:39: Angebotsliste nach Klick, gleiche ID+Stückpreis = eine Zeile; Achtung Suffix-Ausrüstung: Link ohne uniqueID als Schlüssel).
-4. 610b (Entzaubern-Rechnung sichtbar nachrechenbar), TR610b (Markt-Index nach Reload), TR610c (Speicher +496 KB), TR610f (SK1-b Post nie ausgewertet).
-5. TR609e Rest (Spaltenköpfe Gebote/Entzauberwert, Buchhaltung; Sniper = SN-Datei), 609i, 609c, Tageslücke 21.11. −194'671.
+1. 613: Tests s605–s607 + betroffene (Tooltip-Anteile, s5606), 12 Sprachen, FULL, veröffentlichen.
+2. 610e Einkauf-Ergebnisliste gleiche Zeilen (Derwischstiefel), TR609e Rest (Spaltenköpfe Gebote/Entzauberwert, Buchhaltung), 609i Trends (Freigabe), 609c.
+3. TR610b Vorschlag Tages-Median (Freigabe), TR610c Speicher messen, Tageslücke 21.11. −194'671.
+4. Nach Upload: SK1-POST, BEUTE, HAENDLER-HAENGT, UNTER30, FLIP-LERNT, DE-GETEILT lesen.
 
 ## Offen beim Nutzer
 - Frage: "Heute tun" bei Flippen ohne eigene Fälle auch nur beobachten (FL-1 erlaubt Probe)?
 - CurseForge nur nach OK aus dem Spieltest.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 16:38 Entwicklermodus aus (609a/b erledigt). 16:38 QUELLE-TEXT1. 16:39 LISTE-GRUPPE1 = Angebotsliste nach Klick (alle über Supervisor).
+- 16:38 Entwicklermodus aus (609a/b erledigt); 16:38 QUELLE-TEXT1; 16:39 LISTE-GRUPPE1 = Angebotsliste nach Klick.
 
 ## Wichtig zu wissen
-- Startdatei: bei jeder Version unverändert aus raidmaster/startpreise/ (md5 7594111d).
-- Während FULL keine weiteren Tests starten (Zeitmessungen schlagen sonst aus).
-- Spieldaten: goldsentinel-daten (detached origin/main), entpackt /tmp/claude-0/gb/d1207 (16:27) und d1656 (16:59).
-- pub.sh mit voller Version. s264 unter Last >16 ms bekannt.
+- Startdatei unverändert aus raidmaster/startpreise/ (md5 7594111d).
+- Während FULL keine weiteren Tests starten (Zeitmessungen schlagen aus: 611 T617/T734).
+- Spieldaten: goldsentinel-daten (detached origin/main); entpackt /tmp/claude-0/gb/d1207, d1656.
+- pub.sh mit voller Version; Bericht 612 in berichte/AHSentinel/2026-12-07-*-ahs-0.65.612.txt.
