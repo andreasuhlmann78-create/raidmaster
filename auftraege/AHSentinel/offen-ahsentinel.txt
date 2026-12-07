@@ -10,6 +10,10 @@ AUFTRAG FARM-UI1 (MITTEL, Nutzer 18:00 "diese Anzeige ist auch nicht gerade sexy
  Bitte vor dem Bau 1–2 Entwürfe als Bild/Skizze im Bericht, der Nutzer entscheidet.
  NUTZER 18:01: "er kann sie ja strecken und verschiebbar machen so ähnlich wie AHledger" -> Fenster in der Grösse ziehbar (Ecke) und frei verschiebbar,
  Lage/Grösse je Figur gespeichert, Aufbau ähnlich dem AHledger-Fenster (schlanke Leiste, Inhalt passt sich der Grösse an). Keine Namen/Logos von AHledger übernehmen.
+ NUTZER 18:01 (2): "und alles anzeigen: Loot pro Stunde, XP, Verkäufe die noch im Briefkasten warten etc." -> Inhalt erweitern (je nach Grösse mehr/weniger):
+   Beute/Std (geschätzt) und Gold/Std (sicher), EP/Std und Zeit bis Stufe (wenn LevelPilot da: dessen Wert übernehmen statt doppelt rechnen; sonst selbst aus
+   PLAYER_XP_UPDATE), Verkäufe im Briefkasten (Gold, das auf Abholung wartet, Anzahl Rechnungen; bekannt aus Buchhaltung "unterwegs"/Post-Abbild), laufende eigene
+   Auktionen (Anzahl/Wert), Taschen frei. Jede Zahl mit Quelle im Tooltip; geschätzt klar als ~ kennzeichnen. Kleine Grösse = nur die wichtigsten 2–3 Zahlen.
 
 SICHT-610 Nachtrag 3 (Supervisor 07.12.2026 17:53; Bilder 17:53, Bankfigur Orgrimmar, Verkaufen › Einstellen, Dauer 24 Std.):
 610g (HOCH, Zahl falsch): Pläne: Funkelndes Mithrilrapier, Preis 28s84, Händler 25s. Anzeige: Einstellgebühr 15s · brutto 28s84 · AH-Gebühr 1s44 · Erlös 27s40 ·
