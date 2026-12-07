@@ -1,5 +1,10 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+NACHTRAG 4 SICHT-609 (Bilder 15:44, Supervisor 07.12.2026 15:47): 609k erweitert – Buchhaltung 30 Tage / Seit Neustart "43g62s76, Rendite 24 %": Gewinn nachgerechnet richtig
+ (198g20s05 − 153g86s99 − 32s18 − 38s12 = 43g62s76); Rendite passt nicht: Gewinn/Eingesetzt 28,4 %, Gewinn/Verkauft 22,0 %. Basis belegen, im Tooltip nennen.
+ Nachgerechnet richtig: "Handel pro Stunde 42s52 bei 102,6 Std." (43g62s76 / 102,6). Farmen-Sitzungen weiter "100 % verkauft – echt 0/Std" (600d offen).
+ Gesehen, in Ordnung: Credits (AHledger-Nennung, Startwerte "nur zur Anzeige, nie für Käufe"), Scan 317'599 Einträge / 7'189 Items in 62,5 s, Optionen.
+
 NACHTRAG 3 SICHT-609 (Bilder des Nutzers 07.12. 15:41–15:44, 0.65.609, Rundgang durch alle Reiter, Supervisor 07.12.2026 15:46):
  609h (HOCH, Gold-Sicherheit/Anzeige – 593e/ROH-1C weiter offen): Markt › Unter Ø30 zeigt fast nur "jetzt 2c (−100 % zu Ø30 44s06) – AHledger, vor 2 Std.",
       "jetzt 10c (−100 % zu Ø30 87s45)" usw. Die Liste-Erklärung sagt "Dein aktueller Preis (eigener Scan, höchstens 6 Std. alt)", die Zeilen nennen aber AHledger
