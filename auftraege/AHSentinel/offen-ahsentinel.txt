@@ -1,3 +1,10 @@
+NACHTRAG TR609e (Supervisor 07.12.2026 16:27; Testroutine Teil ui 0.65.609, 16:20): 6 OK / 1 FEHLER.
+ - T750 UI-CLEAN1: jetzt 136 Befunde (abgeschnitten 8, überlappt 128) statt 151 (15/136) beim ersten Lauf – gleiche Version, also schwankt die Zahl mit den Daten.
+   Geprüft 176 von 176 Ansichten (Klassisch+Modern, 100+130 %, deDE). Dazu 148 gekürzt mit Tooltip (kein FEHLER).
+ - Schwerpunkt: Kaufen › Schnäppchen allein 72 Befunde (auch Unteransicht "Unter Händlerpreis"). Bitte zuerst dort ansetzen; Ziel bleibt 0.
+ - Test muss mit wechselnden Daten stabil 0 ergeben (Nachbau mit langen Namen/grossen Zahlen in Schnäppchen), nicht nur mit dem Datenstand eines Laufs.
+ - Sonst in diesem Teil: Sandbox OK, SK1-a Händler 1/1 stimmig. Markt-Reiter-Zeilen jetzt Flippen 14, Händler 1, Entzaubern 0.
+
 ABNAHME 0.65.610 + BEFUNDE TESTROUTINE TR609g–n (Supervisor 07.12.2026 16:26; Testroutine des Nutzers 0.65.609 um 16:14 und 16:20)
 
 ABNAHME 0.65.610: ANGENOMMEN (609e erledigt).
