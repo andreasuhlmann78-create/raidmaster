@@ -13,6 +13,8 @@ F ALLIANZ (nur messen, übernimmt NIE): derselbe Kandidat zusätzlich mit den Al
 """
 from __future__ import annotations
 
+import time
+
 import hist_train as ht
 
 PRUEFMENGE = {"version": 1, "von": 1796299200, "bis": 1796428800}   # 03.12.2026 12:00 UTC bis 05.12.2026 00:00 UTC (Horde 7d vollständig, Bericht 0742)
@@ -197,6 +199,7 @@ def schwach_zeile(zeilen: list[dict]) -> str:
 def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: list | None = None, pm: dict = PRUEFMENGE) -> dict:
     """Ein Training auf der festen Menge. alt_fest = "fest" aus dem letzten training.json (Einstellung im Betrieb, zuletzt gute)."""
     alt_fest = alt_fest or {}
+    t_teilen = time.monotonic()
     lern, wahl, pruef = teile(faelle, pm)
     out = {"version": pm["version"], "von": pm["von"], "bis": pm["bis"], "lern": len(lern), "wahl": len(wahl), "pruef": len(pruef)}
     gleiche_menge = alt_fest.get("version") == pm["version"]
@@ -205,23 +208,37 @@ def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: l
     if not pruef or not lern:
         out.update({"betrieb": betrieb, "zuletzt_gut": gut, "uebernommen": False, "grund": "zu wenige Fälle (Lern- oder Prüfteil leer)"})
         return out
+    uhr = [t_teilen]
+    dauer: dict[str, float] = {}
+
+    def schritt(name):                                                  # HINWEIS TRAIN-LAUFZEIT (Supervisor 10:54): Laufzeit je Teil
+        jetzt = time.monotonic()
+        dauer[name] = round(dauer.get(name, 0.0) + jetzt - uhr[0], 1)
+        uhr[0] = jetzt
+    out["dauer_s"] = dauer
+    schritt("teilen")
     k = kandidat(lern, wahl)
+    schritt("kandidat_wahl")
     m_k, m_b, m_s = messen(pruef, k, kl), messen(pruef, betrieb, kl), messen(pruef, START, kl)
+    schritt("messen")
     m_g = messen(pruef, gut, kl) if gut != betrieb else m_b
     out.update({"kandidat": k, "mess_kandidat": m_k, "mess_betrieb": m_b, "mess_start": m_s})
     if m_g["gesamt"]["median"] is not None and m_b["gesamt"]["median"] is not None and m_g["gesamt"]["median"] < m_b["gesamt"]["median"]:
         betrieb, m_b = dict(gut), m_g                                    # Rückweg: zuletzt gute war besser
         out["rueckweg"] = True
     ok, grund = regel_e(m_k, m_b)
+    schritt("regel_e")
     if ok:
         gut = dict(betrieb)
         betrieb = dict(k, von=f"Training Version {pm['version']}")
     out.update({"betrieb": betrieb, "zuletzt_gut": gut, "uebernommen": ok, "grund": grund})
     out["schwachstellen"] = schwachstellen(lern, wahl, pruef, betrieb, kl)   # D: nur messen
+    schritt("schwachstellen")
     if allianz:                                                          # F: nur messen
         vor = [f for f in allianz if f[0] + 25 * H < pm["von"]]
         k_a = kandidat(lern + vor, wahl)
         out["allianz"] = {"lernfaelle": len(vor), "kandidat": k_a, "mess": messen(pruef, k_a, kl)}
+        schritt("allianz")
     return out
 
 
