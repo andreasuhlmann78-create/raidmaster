@@ -1,5 +1,21 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+NACHTRAG 3 SICHT-609 (Bilder des Nutzers 07.12. 15:41–15:44, 0.65.609, Rundgang durch alle Reiter, Supervisor 07.12.2026 15:46):
+ 609h (HOCH, Gold-Sicherheit/Anzeige – 593e/ROH-1C weiter offen): Markt › Unter Ø30 zeigt fast nur "jetzt 2c (−100 % zu Ø30 44s06) – AHledger, vor 2 Std.",
+      "jetzt 10c (−100 % zu Ø30 87s45)" usw. Die Liste-Erklärung sagt "Dein aktueller Preis (eigener Scan, höchstens 6 Std. alt)", die Zeilen nennen aber AHledger
+      als Quelle des jetzt-Preises -> Widerspruch zur eigenen Regel. Ein jetzt-Preis von 1–10 Kupfer gegen Ø30 im Silberbereich ist ein Lockangebot, kein Marktpreis.
+      Verlangt: jetzt-Preis nur aus eigenem Scan (<= 6 Std.) wie beschrieben; Lockangebote (z. B. < 10 % Ø30 bei Menge 1) aussortieren; Test mit Gegenprobe.
+ 609i (Verdacht, zu messen): Markt › Trends "Leveling-Ware fällt: 7 Tage −48 %, 30 Tage −100 %" (Wildranke u. a.): −100 % hiesse Preis 0. Herkunft der 30-Tage-Zahl
+      belegen (fehlende Werte als 0? AHledger tief30 mit 1c-Angeboten?). Detail Wildranke: "Gehirn (0 % eigene Preise)".
+ 609j (Verdacht, zu messen): Chat "Entzaubern lohnt: 1 Teile mit über 30 % Rendite in den Live-Angeboten" (15:41) und Markt › Entzaubern "Zurzeit nichts unter dem
+      Entzauber-Wert mit mindestens 20 % Gewinn (geprüft: 341 Items … neuester Preis vor 1 Min.)" (15:43) – zwei Wege, gegensätzliche Aussage. Gleiche Grundlage?
+ 609k (Verdacht, zu messen): Buchhaltung › 7 Tage "Gewinn 10g87s88, Rendite 18 %": Gewinn rechnet auf (34g05s54 − 21g40s84 − 7s95 − 1g68s87 Entzauber-Ausbeute
+      = 10g87s88, nachgerechnet), aber 18 % passt weder zu Gewinn/Eingesetzt (50,8 %) noch zu Gewinn/Verkauft (31,9 %). Basis der Rendite belegen und anzeigen.
+      Dazu weiter "Herkunft unbekannt: 5g84s25" (600f offen).
+ 609a erweitert: "Gehirn (x % eigene Preise)" auch im Markt-Detailfeld (Seidenstoffballen, Wollstoff, Wildranke, Hausgemachter Kirschkuchen).
+ Gesehen, in Ordnung: Wächter prüft einzeln nach und meldet "nicht gesichert: Weiterverkauf lernt noch"; Sniper "Treffer je Weg"; Heute/Mein Lager/Flippen/Lücken/
+      Überfüllt/Händler-Listen laden; Schnell-Vollscan gestartet 15:43 -> Upload abwarten (BEUTE, HAENDLER-HAENGT, UNTER30, Prüfstein).
+
 NACHTRAG 2 SICHT-609 (Bilder des Nutzers 07.12. 15:41–15:42, 0.65.609, Supervisor 07.12.2026 15:45):
  609a erweitert: Wächter-Fenster unten links "Vergleich: Gehirn (Marktwert)" – Wort "Gehirn" auch hier weg (Entscheid 19:33; früherer Auftrag sagte schon
       "ohne Gehirn-Wort ausser im Entwicklermodus").
