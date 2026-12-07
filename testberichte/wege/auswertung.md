@@ -103,7 +103,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Arathihochland (1417)
 
-- Wegstücke 879, Knoten 1269, zusammenhängende Teile 5
+- Wegstücke 880, Knoten 1269, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1148 Knoten, Bereich 21–87 / 23–93
   - Teil 2: 59 Knoten, Bereich 51–58 / 69–82
@@ -367,6 +367,13 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
   - Teil 6: 2 Knoten, Bereich 60–60 / 39–40
 - **Widerspruch:** gesperrt (FEST) bei 60.3,23.5, aber 28× gelaufen
 - Gesperrte Wegstücke: 1
+
+## Azshara (1447)
+
+- Wegstücke 2, Knoten 11, zusammenhängende Teile 2
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 7 Knoten, Bereich 38–39 / 48–50
+  - Teil 2: 4 Knoten, Bereich 36–37 / 52–53
 
 ## Teufelswald (1448)
 
@@ -1247,3 +1254,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 4791 | 1445 | 35.2,30.7 -> 35.2,30.7 | 0.0 % | klein |
 | 260383 | 1445 | kein Ort im Datenpaket -> 70.3,19.0 | - | fehlt im Datenpaket |
 | 6491 | 1444 | kein Ort im Datenpaket -> 73.0,44.9 | - | fehlt im Datenpaket |
+| 6491 | 1417 | kein Ort im Datenpaket -> 48.7,55.7 | - | fehlt im Datenpaket |

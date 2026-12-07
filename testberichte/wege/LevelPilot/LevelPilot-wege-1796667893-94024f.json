@@ -1,0 +1,112 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 36,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796667893-94024f",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 6491,
+   "map": 1417,
+   "new": [
+    48.7,
+    55.7
+   ],
+   "nopack": true,
+   "t": 1796667863
+  }
+ ],
+ "time": 1796667893,
+ "version": "3.13.40",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel",
+      "1417|d|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      86.3,
+      31.4,
+      85.9,
+      31.3,
+      85.3,
+      31.1,
+      85,
+      30.9
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1417,
+   "name": "Arathihochland"
+  },
+  {
+   "edges": [
+    {
+     "n": 1,
+     "p": [
+      35.7,
+      53.4,
+      35.9,
+      53,
+      36.2,
+      52.7,
+      36.5,
+      52.6,
+      36.8,
+      52.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      39.5,
+      48.2,
+      39.4,
+      47.8,
+      39.3,
+      48.3,
+      39.1,
+      48.6,
+      39,
+      49,
+      38.8,
+      49,
+      38.4,
+      49.3,
+      38.4,
+      49.7,
+      38.2,
+      50.1,
+      37.9,
+      50.4,
+      37.6,
+      50.5
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1447,
+   "name": "Azshara"
+  }
+ ]
+}
