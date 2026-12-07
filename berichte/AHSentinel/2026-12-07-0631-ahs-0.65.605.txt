@@ -1,0 +1,43 @@
+AHSentinel 0.65.605 – SICHT-600f Ursache belegt (= Folge von 600d) + Schutz gegen hängende Händler-Bilanz – umgesetzt, zur Prüfung
+Zeit 06:31 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.604 aufgebaut. Daten: auftraege/AHSentinel/daten-sv-upload-1651-2026-12-06.txt.
+Zip md5 b47fb6f9. FULL 836/0. addon_check: OK, kein FEHLER. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Seller, Buy) byte-gleich mit 0.65.604 (cmp). Geändert nur Books.lua.
+
+1) SICHT-600f "Herkunft unbekannt heute 4g35s75" – AUF DEN KUPFER NACHGERECHNET
+   Alle Verkäufe 06.12. (t >= 1796511600, st ~= x) aus books.log: 45 Verkäufe, Erlös 56 352. Anteil ohne Kostenbasis (rev × free / q): 43 575 = 4g35s75 =
+   die Anzeige. Alle 31 Verkäufe mit free > 0 sind HÄNDLER-Verkäufe von Figur-B, OHNE bt (kein Posten im Lager), cost 0, free = q:
+   1513, 1686, 1687, 1784, 1810, 1825, 1828 (2×), 3801, 4553 (2), 4784 (3), 6438 (3), 276158, 276160 (5 + 1), 273044, 279846, 273039, 273036, 9839, 7408,
+   251963, 279847, 4607, 4606 (2), 3771, 6400, 1205, 274084 – Zeitpunkte 13:53 bis 14:13.
+   Die 14 Händler-Verkäufe 11:46 (1702, 3399, 3402, 4093, 4555, 4556, 5114, 6300, 6302, 11385, 11416, 19937, 19938) haben bt "loot", free 0 und fs (Sitzung
+   1/2) = richtig als gefarmt erkannt. Gefarmte Beute mit Posten zählt also schon heute NICHT als unbekannt (Punkt (3) erfüllt, wenn sie gezählt wird).
+   Die unbekannten Stück sind genau Gegenstände aus den Sitzungen 3/4 (S3 bag1: 3771, 4607; S4: 1205, 4606×2 – Supervisor 600d) -> 600f ist die FOLGE von 600d:
+   was nicht als Beute gebucht wurde, hat beim Verkauf keinen Posten.
+
+2) SICHT-600d – Ursache im Code eingegrenzt (Verdacht, zu messen – Beleg mit der BEUTE-/HAENDLER-HAENGT-Zeile im nächsten Upload)
+   Ablauf aus den Daten: Ladebildschirm 11:45:23 (Sitzung 2 Ende) -> Händler-Besuch 11:46:32 (14 Verkäufe gebucht) -> Sitzungen 3 (12:22, m1424) und 4 (13:01,
+   m1416): mob 0 UND keine Beute -> nächster Händler 13:53 (31 Verkäufe "unbekannt"). Mob-Gold UND Beute fehlen gleichzeitig; gemeinsamer Weg im Code:
+   OnLootMsg gibt "anderer Weg" zurück und FlowContext ordnet Gold dem "haendler" zu, solange BK.hb (Händler-Bilanz) oder flowOpen.merchant gesetzt ist.
+   Beides wird NUR bei MERCHANT_CLOSED gelöst (HBClose). Fehlt dieses Ereignis oder bricht HBClose mit Fehler ab (pcall schluckt ihn, self.hb = nil wurde
+   nie erreicht), bleibt die Bilanz bis zum nächsten MERCHANT_SHOW offen – genau das Fenster 11:46 bis 13:53.
+   Gegenprobe 0.65.604 im Sim (s573): Fenster zu ohne MERCHANT_CLOSED -> Beute "anderer Weg", Gold "haendler" (11 Fehler) = derselbe Ausfall.
+   Testroutine ausgeschlossen: sie hätte Beute UND Gold ebenfalls gesperrt (Skip), läuft aber nur von Hand – kein Beleg dafür in den Daten.
+
+3) UMGESETZT (Books.lua)
+   - BK:MerchantStale: Händlerfenster (MerchantFrame) zu, aber Bilanz/Händler-Merker offen -> schliessen (HBClose, Rest wie immer als "händler unklar"),
+     Diag "HAENDLER-HAENGT" mit dem Zustand. Bei Beute sofort (Beute am Händler gibt es nicht), bei Gold erst nach MERCHANT_STALE_S = 5 s (Gold kommt oft
+     kurz nach dem Schliessen), beim Ladebildschirm sofort (nach der BEUTE-Messzeile, damit der alte Zustand belegt bleibt). Nie in der Testroutine.
+     Ohne MerchantFrame im Spiel: keine Änderung.
+   - HBClose: Fehler beim Abrechnen lässt die Bilanz nie mehr offen (Diag mit Fehlertext).
+   Keine Übersetzungen nötig (Diag ist Deutsch, keine Anzeige). CHANGELOG EN/DE.
+
+4) TESTS
+   - Neu s573_haendler_haengt (21): offen -> anderer Weg; normales Schliessen -> keine Diag-Zeile; Fenster zu ohne Ereignis -> Beute gezählt + Diag;
+     Gold erst nach 5 s "beute"; Ladebildschirm sofort; Fehler in HBSettle -> geschlossen + Diag; Testroutine -> nichts geschlossen.
+   - Gegenprobe 0.65.604: 11 Fehler (erwartet).
+   - Alle 17 Szenarien mit Händler/Bilanz/Beute PASS (s6, s13, s257, s272e, s34, s36, s372, s48, s523, s549, s550, s551, s554, s570, s572, s573, smoke_all).
+
+5) NOCH OFFEN zu 600f
+   - Seelenstaub 11083 (Figur-A, 05.12. 18:50 bis 22:01, bt "de"): 5 Verkäufe mit free 22/8/11/20/10 = mehr Staub verkauft als aus dem Entzaubern
+     gebucht. Ursache NICHT belegt (Entzauber-Ausbeute nicht ganz gebucht? Staub per Post von einer anderen Figur?) – dafür fehlen im Datenauszug
+     db.cb und die de-Buchungen. Bitte aus dem Upload: books.log k="de" vom 05.12. und cb[Figur-A][11083], dann belege ich es.
+   - Punkt (4) Test Kauf -> Entzaubern -> Verkauf mit Herkunft "Entzaubert aus <Item>": Umbuchung existiert (dq/dk/dn je Verkauf); eigener Test folgt mit
+     der Ursache oben.

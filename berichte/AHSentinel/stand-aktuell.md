@@ -1,21 +1,24 @@
-# Stand 07.12.2026 05:53 · Version 0.65.604 veröffentlicht (Aktiv|Verkauft, Neu laden, Tooltip zwei Zeilen, Quest-Beute/ohne Preis, Lager-Meldung) · wach, Wecker stehen
+# Stand 07.12.2026 06:31 · Version 0.65.605 veröffentlicht (Händler-Bilanz hängt: Schutz + Messung; 600f belegt = Folge 600d) · wach, Wecker stehen
 
 ## Gerade in Arbeit
-- Nichts begonnen nach 604. Kopie /tmp/claude-0/ahs604 = veröffentlicht.
+- Nichts begonnen nach 605. Kopie /tmp/claude-0/ahs605 = veröffentlicht.
 
 ## Nächste Schritte (Reihenfolge)
-1. Antwort Supervisor auf Abweichungen 604 ("Neu laden" statt "Neu"; 600c » statt ►, eine Zeile statt AddDoubleLine).
-2. Nach Upload: Diag BEUTE auswerten (SICHT-600d Ursache), ROH-1C/Unter Ø30 Quelle (Daten daten-sv-upload-1651).
-3. Weitere offene SICHT-600-Punkte nach Schwere (offen-ahsentinel.txt), Startdatei (raidmaster/startpreise) einbinden, sobald da.
+1. Antwort Supervisor auf 604 (Abweichungen "Neu laden", » statt ►, eine Zeile) und 605.
+2. 600f Rest: Seelenstaub 11083 mit free (05.12.) – braucht books.log k="de" 05.12. und cb[Figur-A][11083] aus dem Upload (beim Supervisor angefragt).
+3. Nach Upload: Diag BEUTE und HAENDLER-HAENGT auswerten (600d Beleg), ROH-1C/Unter Ø30 Quelle.
+4. SICHT-600e Plan (Preisverlauf mit Shift rechts neben dem Tooltip) – Plan zuerst im Bericht.
+5. Startdatei (raidmaster/startpreise) einbinden, sobald da.
 
 ## Offen beim Nutzer
-- Farmen mit Ladebildschirm, dann Upload (BEUTE). CurseForge nur nach OK aus dem Spieltest.
+- Farmen mit Händlerbesuch/Ladebildschirm, dann Upload. CurseForge nur nach OK aus dem Spieltest. Bestätigung Knopfname "Neu laden".
 
 ## Entscheide des Nutzers seit letztem Stand
-- 07.12. 05:04 Sparbetrieb vorbei: interner Wecker (15 Min.) + stündlicher send_later-Wecker, nach jedem Feuern neu stellen.
+- keine neuen seit 05:04.
 
 ## Wichtig zu wissen
-- T499 prüft "Vollscan ohne Antwort – nichts übernommen." wörtlich. s272 T647 / s264 unter Last: allein nachmessen.
-- Tooltip-Kopf: TT.BEST_MARK "» " vor der besten Zeile; T964 erwartet Zeile 3/3.
-- OnLootMsg: 2. Rückgabe "anderer Weg" (Schnittstelle), 3. Rückgabe die Wege. Quest-Beute zählt fürs Farmen.
+- 600f "Herkunft unbekannt" 06.12. = 43 575 Kupfer = 31 Händlerverkäufe Figur-B ohne Posten (13:53–14:13), Beute aus Sitzung 3/4 nie gebucht.
+- BK:MerchantStale: Beute sofort, Gold nach 5 s, Ladebildschirm sofort; Diag HAENDLER-HAENGT. Nie in der Testroutine.
+- Tooltip-Kopf: TT.BEST_MARK "» "; T964 erwartet 3/3.
+- pub.sh: Version VOLL angeben (0.65.NNN), sonst bricht die Prüfung ab (604: Code-Commit hiess "AHSentinel 604").
 - Hintergrund-Start nur mit run_in_background (nie &). FULL: run_par.sh.
