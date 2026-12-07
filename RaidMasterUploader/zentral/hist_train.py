@@ -122,7 +122,7 @@ def faelle_aus_reihe(iid: int, r: list[tuple], min_werte: int | None = None) -> 
     return out
 
 
-def lies_historie(api, log=print, min_werte: int | None = None, zweig: str | None = None) -> tuple[list[tuple], dict]:
+def lies_historie(api, log=print, min_werte: int | None = None, zweig: str | None = None, behalten=None) -> tuple[list[tuple], dict]:
     """Alle Fälle der Geschichte (7d) + Zahlen zum Lesen. Liest den Zweig "historie" (oder zweig, z. B. einen Allianz-Markt) nur.
     min_werte: Mindestzahl Punkte im 24-Std.-Fenster (None = FENSTER_MIN_WERTE; 1 = alle Items, Entscheid 08:19)."""
     mw = FENSTER_MIN_WERTE if min_werte is None else min_werte
@@ -163,7 +163,8 @@ def lies_historie(api, log=print, min_werte: int | None = None, zweig: str | Non
         preise[int(iid)] = len(r)
         if len(r) >= mw:
             items += 1
-            faelle.extend(faelle_aus_reihe(int(iid), r, mw))
+            fs = faelle_aus_reihe(int(iid), r, mw)
+            faelle.extend(fs if behalten is None else [f for f in fs if behalten(f[0])])   # TRAIN-SPEICHER: beim Lesen ausdünnen, je Item
     vorhanden = {x for x in files if x and x.startswith("h/") and not x.startswith(hi.NEU) and x.endswith(".json.gz")}
     for p in sorted(vorhanden | set(je_block) | {hi.block_pfad(int(i)) for i in neu7}):
         eintraege: dict[str, dict] = {}
