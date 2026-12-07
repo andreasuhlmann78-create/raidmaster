@@ -1,3 +1,10 @@
+CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Bilder des Nutzers 16:27–16:28, WoW Forever 1.60.1, Undercity):
+ - /dump select(4, GetBuildInfo()) -> [1]=16001, [2]="", [3]=" "  => Interface 16001 bestätigt (TOC bleibt 16001).
+ - /dump GetNumTradeSkills -> nil (empty result)  => alte Berufe-API fehlt in Forever, Weiche "modern" ist richtig.
+ - /dump GetMerchantItemCostInfo -> function  => Händler-Kosten sind in Forever lesbar.
+ - GetMerchantItemCostItem und C_TradeSkillUI.GetAllRecipeIDs wurden nicht gedumpt (noch offen, niedrig).
+ => T169, T103 und T163 (Funktion vorhanden, also gilt der Hinweis 'Kosten nicht lesbar' in Forever nicht) im Client bestätigt.
+
 ABNAHME 0.9.103 (PS-SCAN1, "ahledger"-Kennzeichnung) – Supervisor 05.12. 23:40: ANGENOMMEN (Code + Bericht), addon_check OK, md5 2eb42222. Ursache belegt
 ABNAHME 0.9.104 (Marge im Berufsfenster) – Supervisor 07.12. 07:11: ANGENOMMEN (Code). md5 25c65245 = Bericht; addon_check OK; eigener run_offline auf dem Zip: OK 269 · FEHLER 0
   · Sandbox OK. Entscheide 05.12. 23:42 eingehalten (Marge UND Zahl wenn Platz, Standard an, Prozent auf den Verkaufswert: 2s70/4s68 = 58 %).

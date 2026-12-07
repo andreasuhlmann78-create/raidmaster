@@ -1,3 +1,10 @@
+CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Bilder des Nutzers 16:27–16:28, WoW Forever 1.60.1, Undercity):
+ - /dump select(4, GetBuildInfo()) -> [1]=16001, [2]="", [3]=" "  => Interface 16001 bestätigt (TOC bleibt 16001).
+ - /dump GetNumTradeSkills -> nil (empty result)  => alte Berufe-API fehlt in Forever, Weiche "modern" ist richtig.
+ - /dump GetMerchantItemCostInfo -> function  => Händler-Kosten sind in Forever lesbar.
+ - GetMerchantItemCostItem und C_TradeSkillUI.GetAllRecipeIDs wurden nicht gedumpt (noch offen, niedrig).
+ => T151, T08/T88 und T149 im Client bestätigt (T149: Funktion da; ob MerchantCosts Werte liest, zeigt der nächste Händler-Teil).
+
 NACHTRAG TR609e (Supervisor 07.12.2026 16:27; Testroutine Teil ui 0.65.609, 16:20): 6 OK / 1 FEHLER.
  - T750 UI-CLEAN1: jetzt 136 Befunde (abgeschnitten 8, überlappt 128) statt 151 (15/136) beim ersten Lauf – gleiche Version, also schwankt die Zahl mit den Daten.
    Geprüft 176 von 176 Ansichten (Klassisch+Modern, 100+130 %, deDE). Dazu 148 gekürzt mit Tooltip (kein FEHLER).
