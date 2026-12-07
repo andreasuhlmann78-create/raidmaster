@@ -1,3 +1,14 @@
+BERICHTIGUNG 610b + SICHT-610 Nachtrag 1 (Supervisor 07.12.2026 16:51; Bild des Nutzers 16:50, 0.65.610):
+ 610b BERICHTIGT (jetzt NIEDRIG): Die Rechnung geht auf, wenn man die gemessenen Anteile der Gruppe (nicht die gerundeten % der Tabelle) und 5 % AH-Gebühr nimmt.
+   Beleg 1 (Bronzene Stulpen, Gruppe 2:4): 1049/1400×1,52×5s59 + 273/1400×1,52×20s41 + 78/1400×70s96 = 1639 × 0,95 = 1557 = "Entzauberwert 15s57" (genau);
+   verkaufen 14s10 × 0,95 = 1340 -> "+2s17" genau. Beleg 2 (Ältestenarmschienen, Gruppe 2:5): 1875 × 0,95 = 1781 − 1695 = +86 (Anzeige +87, 1 Kupfer
+   Rundung der angezeigten Materialpreise). Mein "passt zu keiner Variante" war falsch – ich hatte die gerundeten Tabellen-% genommen.
+   Bleibt nur: damit der Spieler es nachrechnen kann, im Tooltip "nach 5 % Gebühr" nennen und die Spalte Ø mit einer Nachkommastelle (z. B. 74,9 %) zeigen.
+ 610e (NIEDRIG, Hinweis zu LISTE-GRUPPE1): Kaufen › Einkauf zeigt "Derwischstiefel" 23/28 zweimal mit 15s46 und je 1 Stück als zwei Zeilen. Die Regel des Nutzers
+   ("gleiche Item-ID, gleicher Preis = eine Zeile") sinngemäss auch hier anwenden; bei Ausrüstung nur, wenn der Link gleich ist (Zufallswerte "des …").
+ Gut im Bild: Fusszeile 16:50 "letzter Scan vor 35 Min." ohne "Versuch ohne Antwort" (zu 610c: der Zusatz verschwindet wieder – trotzdem belegen, woher er kam).
+   AHledger-Trend hier stimmig (Ø7 15s19, jetzt −7 %). "Scan alt – vor 35 Min." oben im Tooltip sichtbar.
+
 ENTSCHEID 16:39 zu Frage 3 der AHS-Sitzung (Supervisor 07.12.2026 16:39): LISTE-GRUPPE1 gilt für die Ansicht, die nach einem Klick auf ein Item die Liste
  der Angebote zeigt (Nutzer: "ja"). Dort: gleiche Item-ID und gleicher Preis/Stück = eine Zeile (Summe Stück, Anzahl Angebote), verschiedene Preise getrennt.
  Buy.lua bleibt unverändert (Kauf je Angebot wie bisher).
