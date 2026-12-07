@@ -1,0 +1,37 @@
+AHSentinel 0.65.609 – AUFTRAG STARTPREISE-EINBAU (Supervisor 07.12. 10:57) – umgesetzt, zur Prüfung
+Zeit 12:42 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.608 aufgebaut. Plan 0133 (06.12.), Fragen beantwortet in Abnahme 0.65.595.
+Zip md5 529fb447. FULL zweiter Lauf 840/1 (s13_ilvl_filter#altesAH, siehe 6c – Test angepasst, unter Last 6/6 PASS); erster Lauf 835/6 (siehe 6). addon_check: OK, kein FEHLER. SN-Dateien byte-gleich mit 0.65.608 (cmp). Geändert: Data/AHSentinel_Start.lua (neu), AHSentinel.toc, Fremd.lua, UI_MarketView.lua, CHANGELOG, Version.
+
+UMGESETZT
+1) Datei: raidmaster/startpreise/AHSentinel_Start.lua UNVERÄNDERT ins Addon kopiert nach Data/AHSentinel_Start.lua (md5 9acea247 = Prüfung Supervisor; Data/ wie die übrigen Datendateien), in der .toc direkt VOR Fremd.lua
+   (setzt nur AHSentinelStartDB). Bauliste enthält sie; nach dem Bau geprüft, dass sie in der Zip liegt (md5). Zip 9'246'493 Bytes (+41'747 zu 0.65.608); Startdatei in der Zip md5 9acea247.
+2) Leser (seit 0.65.595, F:StartDB/F:StartValue): mit der echten Datei gültig – format 1, felder, markt forever.pvp.horde.eu, 7'574 Zeilen gezählt = items_anzahl.
+3) NEU in Fremd.lua (Pflicht "nie über eigenen frischen Scans"): A:MarketValueBlend gibt KEINEN Startwert mehr, sobald das Item einen eigenen frischen Preis
+   hat (GetCurrent nicht älter als EIGEN_FRISCH_S) – auch wenn dieser für einen Marktwert noch nicht reicht. Vorher (0.65.608) stand bei einem Item mit
+   frischem eigenem Scan, aber noch ohne Marktwert, der Startwert (Gegenprobe s556 e0 / s578).
+4) Gold-Sicherheit unverändert und mit der echten Datei geprüft: Startwert nur über MarketValueBlend(id, { start = true }) (Tooltip, Markt-Details).
+   GetMarketValue / OwnMarketValueRaw bleiben eigen -> Sniper, Kaufen, Einkaufsliste (Li:Limit "kein eigener Marktwert"), Klickkauf, Empfehlungen sehen
+   ihn nie.
+5) Ausreisser 1728 (120'000'000c, "m"): nur Anzeige "Startwert (Stand 07.12.2026)"; keine Gewinn-Zeile im Tooltip (Verzauberer-Ansicht geprüft), kein
+   Höchstpreis, kein Kauf. Verdacht "Ausreisser" bleibt beim Hersteller der Datei (RaidMaster) zu messen; AHSentinel filtert Startwerte nicht selbst
+   (sie rechnen nirgends).
+
+6) Erster FULL (835/6) fand zwei echte Punkte, beide behoben: (a) s341 Regel OVF1 zählte die Datendatei (Schlüssel "format = 1") als Code ohne SafeString
+   -> Datei liegt jetzt unter Data/ (die Regel nimmt Data/ aus, wie Names/Search); Datei selbst unverändert. (b) s412 enUS/enGB/frFR/ruRU: Markt-Details
+   "Menge - · ≈ Startwert (Stand 07.12.2026)" zu breit -> letzte Stufe der gemessenen Kürzung mit Datum ohne Jahr ("Startwert (Stand 07.12.)");
+   s412 danach 12 Sprachen PASS. (c) s13_ilvl_filter#altesAH (Markt-Liste leer, "0 von 0") nur unter Last (zweiter FULL wieder). GEMESSEN: 6 Läufe
+   gleichzeitig: 0.65.608 6/6 PASS, 0.65.609 4/6 – Suche und Scan waren fertig, aber die Markt-Liste wird nach dem Scan im Hintergrund neu gerechnet
+   (A:CachedValue "itemlist": bis dahin alter Stand, danach CACHE_UPDATED -> UI:CacheRefresh nach 0,5 s). Der Test las die Liste sofort nach dem Klick.
+   Mit der Startdatei ist mehr Speicher belegt (Sim +~1 MB nach Scan: 40'660 -> 41'691 KB), die Neuberechnung braucht unter Last manchmal ein Bild mehr.
+   Im Spiel sieht der Spieler die Liste nach dem Neurechnen gefüllt (Ereignis). Test wartet jetzt darauf (wie s13 sonst auch auf Suche/Scan): 6/6 PASS
+   unter Last. BuildItemList selbst 0,8 (608) / 0,9 ms (609).
+
+LEISTUNG (Sim): Datei laden 4,6–6,7 ms, ~2'019 KB Speicher (einmal beim Einloggen, im Ladebildschirm); erste Prüfung (7'574 Zeilen zählen) < 16 ms.
+
+TESTS
+- Neu s578_startdatei_echt (18): echte Datei geladen und gültig, 7'574; 1728 Anzeige ja / GetMarketValue nil / eigener Marktwert nil / Liste kauft nicht /
+  Tooltip "Startwert (Stand …)" ohne Gewinnaussicht; 2589 mit frischem eigenem Preis -> kein Startwert; 2592 nur alter eigener Preis -> Startwert/eigen;
+  Laden und Prüfung gemessen. Gegenprobe 0.65.608: Datei fehlt (1 Fehler, danach Abbruch).
+- s556_startpreise angepasst (25): (e)/(f) mit einem Item ohne eigenen Preis (das bisherige Item hat nach dem Scan (c) einen frischen eigenen Preis);
+  neu (e0) frischer eigener Preis -> kein Startwert. Gegenprobe 0.65.608: (e0) FAIL.
+- s485, s420, s1_tooltip PASS.

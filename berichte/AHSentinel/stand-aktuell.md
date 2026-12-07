@@ -1,12 +1,12 @@
-# Stand 07.12.2026 10:18 · Version 0.65.608 veröffentlicht (Diag UNTER30 an der Quelle von Unter Ø30) · wach, Wecker stehen
+# Stand 07.12.2026 12:42 · Version 0.65.609 veröffentlicht (Startdatei eingebaut) · wach, Wecker stehen
 
 ## Gerade in Arbeit
-- Nichts begonnen. 0.65.608 veröffentlicht + angenommen. Danach nur Tests: s577 (Weg Händler hängt -> farmen -> Verkauf), Leistung s261/s264 gemessen (Bericht).
+- Nichts begonnen nach 609. Kopie /tmp/claude-0/ahs609 = veröffentlicht.
 
 ## Nächste Schritte (Reihenfolge)
-1. 600f Seelenstaub: Post und Altbestand ausgeschlossen (Daten 08:19); Verdacht Entzaubern am offenen AH ohne erkannte Entzauberung -> Beleg über Diag BEUTE + ENTZ-VERTEILUNG beim nächsten Upload, dann Plan.
+1. 600f Seelenstaub: Post und Altbestand ausgeschlossen; Verdacht Entzaubern am offenen AH ohne erkannte Entzauberung -> Beleg über Diag BEUTE + ENTZ-VERTEILUNG beim nächsten Upload, dann Plan.
 2. Nach Upload: Diag BEUTE + HAENDLER-HAENGT (600d Beleg), Diag UNTER30 (Quelle der 1c, 593e) -> dann Plan.
-3. Startdatei (raidmaster/startpreise) einbinden, sobald da. Weitere offene Punkte aus offen-ahsentinel.txt nach Schwere.
+3. Startdatei: eingebaut in 609 (bei neuer Datei von RaidMaster: unverändert kopieren, md5 im Bericht). Weitere offene Punkte aus offen-ahsentinel.txt nach Schwere.
 
 ## Offen beim Nutzer
 - Spieltest: Tooltip zwei Zeilen, Aktiv|Verkauft, Neu laden, n ohne Preis, Shift-Verlauf, Farmen mit Händler/Ladebildschirm + Upload. CurseForge nur nach OK.
