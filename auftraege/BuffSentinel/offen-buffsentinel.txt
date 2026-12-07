@@ -1,6 +1,7 @@
 NACHTRAG BS-BLOCK1 (Supervisor 07.12.2026 17:13): Nutzer: "das Kampflog erscheint ja auch so" – das Kampflog läuft trotz gesperrter CLEU-Anmeldung. Die Anmeldung
  bringt also nichts und kostet nur die Blockade-Meldung -> CLEU-Anmeldung im Forever-Client ersatzlos entfernen (Auftrag Punkt 1). Was BS fürs Kampflog
  tatsächlich nutzt (Blizzard-Kampflog, UNIT_COMBAT, COMBAT_TEXT_UPDATE), im Bericht mit Beleg nennen.
+ Nutzer präzisiert: das Kampflog kommt ÜBER DEN CHAT (Kampflog-Reiter im Chat). Belegen, ob BS die Chat-Zeilen liest und ob das allein reicht.
 
 BS-BLOCK1 URSACHE BELEGT (SEHR HOCH, Supervisor 07.12.2026 17:10; taint.log des Nutzers, taintLog 2, Blockade kommt bei JEDEM /reload, BS 0.9.108):
  taint.log 17:02:23.630: "An action was blocked because of taint from BuffSentinel" – Stapel: pcall() <- Messung.lua:931 Register() <- Messung.lua:1013
