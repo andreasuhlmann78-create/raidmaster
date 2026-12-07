@@ -1,0 +1,22 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 07:48 (Zürich)
+Thema: VORRANG Teil F (805a247b) – 1. STAFFEL 2a kurze Liste fürs Pinnen von training.yml; Befund zur 30d-Geschichte
+
+1. STAFFEL 2a – training.yml -> main 40302fc9 (vorher 2185503f). Kurz:
+   - WIRKT IM TRAINING: training.py (m7 je Fall, Modell 3, ITEM-KLASSE messen, TRAIN-TREFFER), hist_train.py (neu: liest Zweig historie, Modell 3, Tor gegen
+     Startwerte + Verlauf), klassen.py (neu, fcGroups aus den Scans, Zwischenspeicher). gehirn.py wird vom Training nur für Hilfsfunktionen importiert.
+   - DAS TRAINING SCHREIBT: training.json (wie bisher + Schlüssel "modell3" mit w, Gruppen-w, Treffer, m7-Tabelle ~7'200 Items, wenn übernommen) und
+     klassen.json (Zweig training).
+   - LIEST AHLEDGER.YML (2185503f) DAVON HEUTE ETWAS? Nein, nichts Neues: das alte gehirn.py liest aus training.json nur format, gerechnet, uebernommen,
+     gelernt (a/unter/klemme) – diese Felder rechnet das neue Training unverändert (Verlauf-Training gleich, nur m7 als Zusatzmerkmal je Fall für die
+     Verlauf-Prüfung von Modell 3). "modell3" und klassen.json ignoriert es. -> Kein Schritt fürs stündliche Gehirn nötig; es bleibt auf 2185503f.
+   - Rückweg: training.yml -> 2185503f.
+   - Zu erwarten im Lauf: Zeilen "Training Geschichte: 7214 Items, 818010 Fälle … Modell 3 w [0.1, 0.0, 0.9] … ÜBERNOMMEN/Startwerte bleiben" und
+     "Training Treffer …"; Dauer Geschichte lokal 49 s, Speicher Lesen bis 312 MB.
+
+2. BEFUND 30d (Richtigstellung): Die 818'010 Fälle stammen aus der 7d-Geschichte (stündliche Punkte). Die 30d-Geschichte ist TAGESWEISE: je Item ~30 Punkte
+   (Median 30), je Tag min/median/p25/p75/Menge/Auktionen (gelesen im Zweig historie, Block h/0001: 155 Items mit 30d, Median 30 Punkte; 7d Median 163).
+   Das heutige Modell 3 braucht ≥ 12 Punkte in 24 Std. -> mit 30d entstehen daraus KEINE neuen Fälle. Was 30d bringen kann (zur Messung, nicht geraten):
+   a) neues Merkmal "Monatsmitte" (Median der Tages-p25 bzw. -Median der letzten 30 Tage, nur Tage vor der Vorhersage) in den heutigen 818'010 Fällen,
+      gemessen auf demselben Prüf-Drittel gegen Modell 3 ohne dieses Merkmal;
+   b) ein eigenes Tagesmodell (morgen-Tages-min aus den Vortagen) – anderes Ziel als die Stundenvorhersage, nur als zweite Zahl.
+   Ich baue a) zuerst, zusammen mit 2. (Allianz als Lernfälle: deren 7d ist stündlich und passt direkt).
