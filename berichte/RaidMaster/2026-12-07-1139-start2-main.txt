@@ -1,0 +1,7 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 11:39 (Zürich)
+Thema: Abnahme 8c1f9ed8 – pruefung/start2 per Prüf-Ablauf auf main
+
+MAIN-COMMIT für training.yml + ahledger.yml zusammen: 054f74dc (Laufzeit 3f3a12d9, Ausreisser b1803c79, Plan C 59cba4cf, in dieser Reihenfolge übernommen).
+ diff 59cba4cf (Zweig-Ende) gegen main in RaidMasterUploader/ und .github/workflows/startpreise.yml: leer. 665 Tests grün vor dem Push (ohne Cache), Push
+ geschützt (nichts unter RaidMasterUploader/ oder .github/ dazwischen geändert), auf origin geprüft (startpreise.yml md5 2c7a0f99).
+ startpreise.yml ist damit aktiv: täglich 06:41 UTC; bis STARTPREISE_LESEN + DATEN_REPO eingetragen sind, endet der Lauf rot ohne Änderung.
