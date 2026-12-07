@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 08.12.2026
+- 00:19/00:22 Gehirn: Wächter soll aufs Gehirn (oberste Prio); dafür zweiter, eigener Trainingslauf "Wächter-Training" neben dem Marktwert-Training (WAECHTER-TRAIN1 an RM).
 - 00:15 AHS Ton bei Verkauf: Münz-Ton wie beim Geld-Plündern statt Schlachtzugswarnung/Bereitschaftscheck (TON-VERKAUF1).
 - 00:08 AHS Tooltip: von AHledger nur "AHledger (günstigstes)" (+ Nennung) zeigen, den Rest muss man nicht sehen (TT-AHL1).
 - 00:02 AHS Farmen live: Entwurf A (schlanke Leiste); der Tooltip muss viel schöner und verständlicher werden (FARM-UI1).

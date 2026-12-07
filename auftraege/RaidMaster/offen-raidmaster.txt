@@ -1,3 +1,19 @@
+AUFTRAG WAECHTER-TRAIN1 (OBERSTE PRIORITÄT, Entscheid des Nutzers 08.12. 00:19/00:22 – Supervisor 00:23):
+ Nutzer: "ich will den Wächter auch auf dem Gehirn … oberste Prio" und "wir könnten ja zwei Läufe starten, einmal wie gehabt und einmal Wächter-Training".
+ ZIEL: Ein ZWEITER, eigener Trainingslauf im Job-Repo, der lernt, ob ein Kauf zu einem bestimmten Preis sich lohnt (die Frage des Wächters) – das bestehende
+ Marktwert-Training bleibt unverändert (Pins 7de47e97, nichts daran ändern).
+ 1. Eigener Workflow waechter_training.yml (nur workflow_dispatch, eigene concurrency-Gruppe "waechter-training", cancel aus), Anstoss zeitversetzt zum
+    Marktwert-Training (z. B. +2 Std., über den bestehenden Wächter-/cron-job-Weg – Einrichtung des Anstosses meldet ihr, der Nutzer stellt ihn ein). Eigene
+    Speichergrenze (RLIMIT_AS wie speicher1), timeout-minutes 30, eigenes Ergebnis-File; das Marktwert-Ergebnis wird nicht angefasst.
+ 2. Lern-Ziel: aus der Preisgeschichte rückwirkend Fälle bauen "Angebot zu Preis p bei Zeit t, Kaufpreis/eigener Wert = q" -> Ausgang: innert X Tagen (X je Gruppe,
+    Startwert 3) nach 5 % AH-Gebühr und Einstellgebühr mit Gewinn ≥ Mindestgewinn verkaufbar? (ja/nein + realisierte Rendite). Nur Fälle, die sich mit den Daten
+    wirklich entscheiden lassen (Item später gesehen; sonst "unbekannt", nicht als nein zählen).
+ 3. Ausgabe je Warengruppe × Preislage × Band: Kaufgrenze q* (höchster Kaufpreis/Wert mit Erwartung ≥ Mindestgewinn) und Trefferquote; dazu Sicherheitsmarge.
+ 4. Messung mit fester Prüfmenge (zeitlich getrennt, kein Lecken) gegen die heutige Regel des Wächters (fester Faktor/Marge aus AHS) – Kennzahlen: Anteil Käufe mit
+    Gewinn, Gewinn je eingesetztem Gold, verpasste Schnäppchen. Übernahme nur, wenn nachweislich besser (Regel wie E). Ergebnis-Datei für AHS (ohne Namen).
+ 5. Bericht mit Zahlen; Projekte prüfen sich nicht selbst – Abnahme durch die Prüf-Sitzung. Danach Auftrag an AHS, den Wächter anzubinden.
+ Bis dahin (Vorschlag Prüf-Sitzung, Nutzer gefragt): Gehirn darf die Kaufgrenze des Wächters höchstens SENKEN, nie einen teureren Kauf auslösen.
+
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
 ERGEBNIS TRAINING STAFFEL 3e (07.12.2026 16:00, Supervisor, Lauf 47842409807 auf 7de47e97, grün): Speicher frei 3038 MB, Grenze 1519 MB, Spitze 424 MB (28 % der Grenze);
