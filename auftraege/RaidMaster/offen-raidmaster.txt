@@ -1,5 +1,12 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+ABNAHME pruefung/speicher1 73fd8cc7 (07.12.2026 15:09, Supervisor): ANGENOMMEN. 678 Tests grün (ohne Cache). Beleg überzeugt (Ursache = Daten: Horde-Nachziehen 10:29 UTC,
++233'610 Fälle; Code 20d4b6d5->054f74dc unverändert im Training). Eigene Gegenprobe: Ausdünnen im Code ausgeschaltet ("(t // 3600) % LERN_SCHRITT == 0" -> True)
+-> test_train_speicher 1 rot. hist_train.lies_historie: neuer Parameter behalten=None, alte Aufrufer unverändert. HINWEIS (Verdacht, zu messen): RLIMIT_AS begrenzt den
+Adressraum, nicht den belegten Speicher; bei grossen virtuellen Reservierungen kann das Training zu früh "Speicher knapp" melden – dann ist es rot mit Meldung, nicht
+"Killed"; bitte im nächsten Bericht "Speicher frei", Grenze und Spitze vom Bot-Server nennen. Bitte auf main bringen und Commit melden; ich pinne training.yml +
+ahledger.yml zusammen und stosse das Training an.
+
 TRAIN-SPEICHER BESTÄTIGT (07.12.2026 13:24, Supervisor): Auch Lauf 47808953977 auf 7ac51997 (allein auf dem Runner 12:09–12:24 UTC) endete "Killed", exit 137.
 Zwei von zwei Läufen seit 054f74dc abgebrochen -> Training lernt zurzeit nicht, Betrieb bleibt auf dem Training von 10:23 UTC (20d4b6d5, ohne Warengruppen).
 Discord-Bot lebt (Discord-Prüfung 12:17 UTC: alles gepostet, 0.65.609 drin). Nächster automatischer Anstoss durch den Stunden-Job etwa alle 4 Std. -> bis zur
