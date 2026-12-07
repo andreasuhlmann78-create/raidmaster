@@ -1,13 +1,12 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 08:10 · Uploader 2.3.44 · main 40302fc9 (Pin historie d21b84d7) · zur Abnahme: waechter1 e9ab457d (Wächter + Nachziehen/Speicher/Format), lern-b ba5071ac, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
+## Stand 07.12.2026 09:29 · Uploader 2.3.44 · main 83ebc968 (lern-b + waechter1) · Pins: historie/waechter e9ab457d, training 40302fc9, ahledger 2185503f · zur Abnahme: spiel-alle bf53edb2, fest1 27fd9734, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan UPLOADER-SCHLÜSSEL (0906) wartet
+- 07.12. 09:29 A/E (feste Menge V1, Regel E) + Prüfstein im Spiel alle Items auf Prüfzweigen (Bericht 0929); 09:06 Plan Uploader-Schlüssel.
 - 07.12. 08:10 HIST-WAECHTER1 Ergänzung (a)(b)(c) auf pruefung/waechter1 (Bericht 0810).
 - 07.12. 07:59 HIST-WAECHTER1 auf pruefung/waechter1; F gemessen (0753: Allianz/30d bringen nichts); STAFFEL 2a Liste (0748).
 - 07.12. 07:47 LERNSTRATEGIE B (Prüfstein AHledger) auf pruefung/lern-b; C gemessen (Bericht 0742: Lücke = Itemauswahl).
 - 07.12. 07:40 stufe1 + treffer1 auf main; Liste STAFFEL 2 (Bericht 0740). Neu: GEHIRN-LERNSTRATEGIE1 (C, B, A, E, D, F).
-- 07.12. 07:08 TRAIN-TREFFER auf pruefung/treffer1; Messung: gelernt ±10 % 49,8 %, ±20 % 66,2 %, ±50 % 87,3 % (Bericht 0708).
   Berichte 0645 (Umsetzung) und 0710 (main).
-- Uploader 2.3.37 (zentraler Abruf) angenommen 05:10, fast-forward main 03f08be9. Zeitplan Job-Repo 17 * * * * (Supervisor).
 - UP-FREMD-VERLAUF + Nachtragen angenommen (07:05/07:00), main 81afaf6b; 7 alte Stände eingespielt (Supervisor), Zweig verlauf läuft.
 - AUSWERTUNG1 Teil 1 (Aktivität, AKT-1/AKT-2) angenommen 08:55, fast-forward main e0a801d7 (Bericht 1310).
 - 2.3.38 (ZEN-500) + Teil 2 + AKT-3 angenommen 19:10 -> main b8f17c97 (Bericht 1915).
@@ -17,7 +16,7 @@
 - VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
 
 ## Nächste Schritte (Reihenfolge)
-1. GEHIRN-LERNSTRATEGIE1: F ✓ gemessen, C ✓, B zur Prüfung, WAECHTER1 zur Prüfung; weiter A (feste Prüfmenge, dicht/dünn, eigener Wahl-Teil), E, D; Lernkurve täglich im Bericht; Fortschritt der 30d-Kette (Allianz) in Berichten. 07.12. ~21:40: main + prognose3. Dann param_pruefen, Startpreise täglich, gereifte Fälle täglich, Daten-Repo-Grösse wöchentlich.
+1. Nach Annahme: spiel-alle + fest1 auf main, Pins melden. Dann D (Schwachstellen-Tabelle je Warengruppe/Band/Dichte, 10 schlechteste Zellen), UPLOADER-SCHLÜSSEL nach Annahme des Plans; Lernkurve täglich.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -25,6 +24,7 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 07.12. 08:19 alle Items fürs Gehirn (Prüfstein, Training, feste Menge); 08:58/09:00 Uploader-Schlüssel neu setzen (nur PC/Laptop prüfen).
 - 07.12. 07:47 Teil F zuerst (mit allen Daten trainieren); 07:50/07:52 Abläufe voll automatisch, Wächter gibt nie auf (HIST-WAECHTER1).
 - 07.12. 07:39 gezielte Lernstrategie fürs Gehirn, Vorschläge A–F alle angenommen (GEHIRN-LERNSTRATEGIE1).
 - 07.12. 07:02 Frage "liegt das Gehirn rund 88 % richtig?" -> Messauftrag TRAIN-TREFFER.

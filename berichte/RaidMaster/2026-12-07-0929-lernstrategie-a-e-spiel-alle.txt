@@ -1,0 +1,34 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 09:29 (Zürich)
+Thema: Entscheid Nutzer 08:19 ("alle Items") (1) Prüfstein im Spiel und (3) A/E über alle Items – umgesetzt, zur Prüfung (zwei Zweige)
+
+1) pruefung/spiel-alle = bf53edb2 (auf main 83ebc968), diff gehirn.py (+52), tests/test_gehirn_alle.py (neu, 5). md5 gehirn.py 63e00c26. 644 grün.
+ - Journal speichert im Betrieb ALLE Items (runde(..., alle_items=True)); gehirn.messen zählt zusätzlich "alle": jedes Item mit eigenem Ziel (24–72 Std.),
+   Vorhersage im Betrieb (beste k/h), je Lage mit_e0/mit_e15/mit_e6/ohne (wie B; ohne = kein brauchbarer minBuyout) und gesamt: n, Median, Mittel, ±10/±20.
+ - Der bisherige Prüfstein (≤ 5 Stundenwerte: k/h-Wahl, an/aus, 3b/3c-Schatten) rechnet GENAU wie vorher (Test: Ergebnis mit/ohne dichte Zeilen gleich).
+ - Eigene Zeile "Prüfstein im Spiel (alle Items, Entscheid 08:19): n Fälle, Median …, ±10 …, ±20 …; mit_e0 …; mit_e15 …; mit_e6 …; ohne …" (nur mit Fällen).
+ - Verdacht, zu messen: Journal wächst von ~300–460 auf bis ~7'700 Items je Runde (bis 14 Runden) – grob 2–4 MB gz; (b) misst die Grösse.
+ - Gegenproben: dichte in alten Prüfstein -> 2 rot; Betrieb nur dünne -> 1; unplausibel ignoriert -> 1; Lage 1–6 -> 1; ohne Kappung -> 1.
+ - Pin: ahledger.yml (stündlich) – mit STAFFEL 2b.
+
+2) pruefung/fest1 = 27fd9734 (auf main 83ebc968; unabhängig von spiel-alle, beide ändern gehirn.py an verschiedenen Stellen), diff 10 Dateien:
+ hist_fest.py (neu), hist_train.py, training.py, gehirn.py, Tests (test_hist_fest.py neu 11; Anpassungen). md5 hist_fest 137cbd74, hist_train 9f5c681f,
+ training c54b6dfc, gehirn 65f72a08. 650 grün.
+ A FESTE PRÜFMENGE V1: Horde-Fälle mit Vorhersagezeit 03.12. 12:00 – 05.12. 00:00 UTC, ALLE Items (ab 1 Punkt im 24-Std.-Fenster; Fall trägt jetzt die
+   Dichte als 11. Wert). Lern-Teil: Ziel + 1 Std. vor dem Fenster oder Beginn > Fensterende + 1 Std.; WAHL-Teil = Items mit Id % 5 == 0 im Lern-Teil – nur
+   dort wird über Gruppen-/Lagen-Gewichte entschieden (Hinweis E). Ergebnis je Lage dicht (≥ 12) / mittel (4–11) / duenn (1–3), gesamt, je Warengruppe.
+   Die bisherige Rechnung (trainieren3, Treffer, Klassen) läuft unverändert auf den dichten Fällen (Filter Dichte ≥ 12 = altes Fenster).
+ E ÜBERNAHME: Kandidat nur, wenn Median ≥ 0,2 Punkte besser als die Einstellung im Betrieb UND keine Warengruppe UND keine Lage (n ≥ 500) > 0,5 Punkte
+   schlechter (Lage ergänzt – Folgerung C). Rückweg automatisch: ist "zuletzt gut" besser als "Betrieb", kommt sie zurück. Neue Version der Menge -> Start
+   bei den Startwerten. Das Verlauf-Tor bleibt als VETO (Kandidat auf dem Verlauf nicht besser -> Betrieb bleibt).
+ F ALLIANZ: jeder Lauf misst "Kandidat + Allianz-Lernfälle (vor dem Fenster)" auf derselben Menge – übernimmt nie (Test).
+ GEHIRN: training_werte nutzt modell3.betrieb (w, Gruppen, Lagen); ahl_3b wählt Gewichte der Lage nach der Dichte des Items (Stunden mit minBuyout in den
+   letzten 24 Std. aus dem Verlauf, gleiche Grösse wie im Training), dann Gruppe, dann allgemein. b3_kurz ohne die Dichte-Tabelle.
+ ERSTE MESSUNG (lokal, echte Daten, Code dieses Zweigs): 821'762 Fälle (7'218 Items; 818'010 dicht + 3'752 mittel/dünn); Prüf 249'284, Lern 316'395,
+   Wahl 79'756. Start 11,53 % -> Kandidat 10,30 % (±10 49,35 %, ±20 65,93 %); dicht 10,26 %; mittel (1'108) und dünn (147) bleiben bei den Startwerten
+   (29,27 % / 37,75 %), weil der Wahl-Teil dort < 500 Fälle hat (292 / 34) – Befund vorher: auf wenigen Fällen gelernte Gewichte waren auf der festen Menge
+   SCHLECHTER (mittel 29,27 -> 33,33 %), E hätte dann alles blockiert. Ergebnis: ÜBERNOMMEN. Mit Allianz (657'863 Lernfälle) 10,21 % – nur gemessen.
+   Laufzeit lokal Geschichte + Allianz + feste Menge ~131 s, Speicher bis ~0,9 GB (Verdacht: training.yml Zeitgrenze 10 Min. reicht; zu messen im Lauf).
+ Gegenproben: Puffer weg, Wahl = Lern, E 0,1 statt 0,2, Lage nicht geprüft, kein Rückweg, Allianz übernimmt, Lagen ohne Startwerte, Gehirn ohne Lagen,
+   Verlauf-Veto weg, Klassen-Grenze 499 -> je 1 rot. Wiederhergestellt.
+ PINS: training.yml (Training rechnet A/E) und ahledger.yml (Gehirn liest betrieb/lagen) – Vorschlag: training.yml zuerst; ahledger.yml mit STAFFEL 2b
+   zusammen mit lern-b (auf main) und spiel-alle.
