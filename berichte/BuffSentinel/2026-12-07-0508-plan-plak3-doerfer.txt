@@ -1,0 +1,22 @@
+BuffSentinel – PLAN BS-PLAK3 (Dörfer wie Städte: Freundes-Plaketten aus) – zur Entscheidung durch Nutzer/Supervisor. Kein Code gebaut.
+
+Ausgangslage (belegt): IsResting() ist in Dörfern nur im Gasthaus-Bereich wahr (Nutzer 06.12. 15:26, Freiwindposten). Städte sind ganz Rastgebiet.
+
+Vorschlag A (empfohlen) – "gelernte Rast-Unterzone", ohne feste Liste, sprachunabhängig je Client:
+- Wird IsResting() wahr (PLAYER_UPDATE_RESTING), merkt BS die aktuelle Unterzone als Dorf: Schlüssel = uiMapID (C_Map.GetBestMapForUnit("player"))
+  + Unterzonen-Text (GetSubZoneText(), so wie der Client ihn liefert; nur als Schlüssel gespeichert, nie angezeigt/hochgeladen).
+  Gespeichert kontoweit (BuffSentinelDB.global.villages), höchstens 300 Einträge, älteste fliegen raus.
+- Sollwert neu: Instanz -> an; Rast ODER gemerkte Dorf-Unterzone -> aus; sonst an.
+- Anlässe ohne Takt: ZONE_CHANGED (Unterzone), ZONE_CHANGED_INDOORS, ZONE_CHANGED_NEW_AREA, PLAYER_UPDATE_RESTING, Kampfende. Im Kampf nur vormerken.
+- Folge: Beim ERSTEN Besuch eines Dorfs gehen die Plaketten erst am Gasthaus aus, danach im ganzen Dorf (ganze Unterzone). Kein Raten, keine Liste.
+- Grenzen (Verdacht, zu messen): (1) Dörfer, deren Gasthaus in einer anderen Unterzone liegt als der Flugpunkt -> Flugpunkt bleibt "an"; (2) Unterzonen,
+  die grösser als das Dorf sind (z. B. ein Dorf ohne eigene Unterzone) -> ganze Unterzone "aus". Die Zeile PLAKETTE nennt künftig den Grund
+  ("Dorf gelernt"/"Rast"), damit beides im Upload sichtbar wird.
+Vorschlag B (Zusatz, nur nach A und nach Beleg): Startliste je Fraktion mit uiMapID + Mittelpunkt (Gasthaus) + Radius über
+  C_Map.GetPlayerMapPosition – Quelle: Gasthaus-/Flugmeister-Koordinaten (Referenzseite/Wiki, zitiert). Nachteil: Koordinaten je Dorf beschaffen und
+  belegen (~60 Siedlungen), GetPlayerMapPosition in Forever erst messen (geschützt?). Nur wenn A in der Praxis nicht reicht.
+Option: "Dörfer wie Städte behandeln" (Vorgabe an) unter Hilfen; aus = nur Rast (wie 0.9.106). Gelernte Dörfer per Knopf "Dorf-Liste leeren".
+Tests (bei Umsetzung): Gasthaus -> Unterzone gelernt -> am Flugpunkt derselben Unterzone aus; andere Unterzone -> an; Instanz -> an; Option aus -> nur Rast;
+  im Kampf erst am Kampfende; gleicher Ort mehrmals 1 Setzen; Liste begrenzt (301. Eintrag verdrängt den ältesten); Gegenprobe 0.9.106 (Flugpunkt "an").
+  Prüffälle im Spiel: Freiwindposten, Wegekreuz (Crossroads), Rasthaus Hammerfall.
+Entscheid nötig: A ja/nein (und ob B später).
