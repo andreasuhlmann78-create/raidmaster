@@ -1,3 +1,5 @@
+CLIENT-PRÜFUNG Nachtrag (Supervisor 07.12.2026 16:52; Bild 16:52, Händlerin in Undercity offen): /dump GetMerchantItemCostItem -> function => vorhanden.
+
 CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Bilder des Nutzers 16:27–16:28, WoW Forever 1.60.1, Undercity):
  - /dump select(4, GetBuildInfo()) -> [1]=16001, [2]="", [3]=" "  => Interface 16001 bestätigt (TOC bleibt 16001).
  - /dump GetNumTradeSkills -> nil (empty result)  => alte Berufe-API fehlt in Forever, Weiche "modern" ist richtig.
