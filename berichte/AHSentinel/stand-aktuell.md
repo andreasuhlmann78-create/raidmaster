@@ -1,4 +1,4 @@
-# Stand 07.12.2026 12:42 · Version 0.65.609 veröffentlicht (Startdatei eingebaut) · wach, Wecker stehen
+# Stand 07.12.2026 13:22 · Version 0.65.609 veröffentlicht (Startdatei eingebaut) · wach, Wecker stehen
 
 ## Gerade in Arbeit
 - Nichts begonnen nach 609. Kopie /tmp/claude-0/ahs609 = veröffentlicht.
@@ -6,7 +6,7 @@
 ## Nächste Schritte (Reihenfolge)
 1. 600f Seelenstaub: Post und Altbestand ausgeschlossen; Verdacht Entzaubern am offenen AH ohne erkannte Entzauberung -> Beleg über Diag BEUTE + ENTZ-VERTEILUNG beim nächsten Upload, dann Plan.
 2. Nach Upload: Diag BEUTE + HAENDLER-HAENGT (600d Beleg), Diag UNTER30 (Quelle der 1c, 593e) -> dann Plan.
-3. Startdatei: eingebaut in 609 (bei neuer Datei von RaidMaster: unverändert kopieren, md5 im Bericht). Weitere offene Punkte aus offen-ahsentinel.txt nach Schwere.
+3. Startdatei: 609 angenommen (Stand 08:36, md5 9acea247). Bei JEDER neuen Version die aktuelle Datei aus raidmaster/startpreise/ unverändert nach Data/ kopieren (jetzt md5 7594111d, 7'567 Items, 1728 weg), md5 im Bericht, s578 Zahl anpassen.
 
 ## Offen beim Nutzer
 - Spieltest: Tooltip zwei Zeilen, Aktiv|Verkauft, Neu laden, n ohne Preis, Shift-Verlauf, Farmen mit Händler/Ladebildschirm + Upload. CurseForge nur nach OK.
