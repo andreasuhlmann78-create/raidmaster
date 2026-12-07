@@ -1,0 +1,30 @@
+AHSentinel – SICHT-609a–f und LISTE-GRUPPE1: Analyse (Code belegt), Stand, Fragen
+Zeit 15:29 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. 0.65.610 (609e + neue Startdatei) im FULL.
+
+609a "Marktwert: Gehirn (9 % eigene Preise)" – BELEG IM CODE: der Text kommt NUR aus Fremd.lua F:SourceLabel (gehirn) hinter "if A:IsDev()"; ohne
+  Entwicklermodus steht nur "Marktwert" (seit 0.65.582, angenommen). Gleich in UI_MarketView (Details) und Watcher:RefLabel. Das Bild zeigt also den
+  ENTWICKLERMODUS (Knopf "Test" sichtbar; so auch Supervisor 06.12. 08:59 "Gehirn … erscheinen nur, weil beim Nutzer der Entwicklermodus an ist – richtig").
+  Entscheid 05.12. 23:08 (AHS-Sitzung): "Im Entwicklermodus bleiben 'Marktwert: Gehirn (x %)' und das Seitenfenster sichtbar." -> FRAGE AN DEN NUTZER (gestellt):
+  auch im Entwicklermodus ausblenden, oder Entwicklermodus ausschalten (/ahs entwickler aus)?
+609b Seitenfenster "Rechnung je Entzauberung" – gleicher Beleg: einziger Aufruf TT:ShowCalc in Tooltip.lua hinter A:IsDev() (kein anderer Weg; Einkaufsliste
+  nutzt denselben Tooltip). -> gleiche Frage.
+609a erweitert ("gemischt: eigener Scan vor 21 Std. + AHledger" ohne Entwicklermodus): das ist die Quellenangabe nach den Entscheiden 04.12. 19:45/19:47
+  ("Alter bei jedem AHledger-Wert", Nennung AHledger). Widerspricht 19:33 nur, wenn 19:33 auch AHledger meint. -> FRAGE (gestellt): soll bei AHledger/gemischt
+  im Spiel auch nur "Marktwert" stehen (Alter/Quelle dann nur im Entwicklermodus und in den Credits)?
+609c "274 Stück · ~1106/Tag (geschätzt)": Wert 1:1 aus AHledger (Addon-API soldPerDay bzw. Dateifeld absatzTag -> r.absatzTag), keine Umrechnung im Code
+  (Fremd.lua F.API_FELDER, Zeile ~433). Ob AHledger selbst 1106 meldet: Messung nötig (Rohwert im Diag). Plan: Diag "AHL-ABSATZ" für Werte > 500/Tag
+  (Item, Rohfeld, Menge) einmal je Item und Sitzung; Anzeige bis zum Beleg weiter "(geschätzt)". Auf Wunsch zusätzlich ausblenden über einer Grenze.
+609d 13s89 / 13s90: verschiedene Stände – Liste = aktuelle Suche (Sofortkauf des Angebots), Tooltip-Zeile = "Günstigstes Angebot (Scan vor 21 Std.)" aus
+  dem letzten Vollscan (anderes Angebot oder neu eingestellt), Rechnung "Kaufpreis" = Listen-Kontext (13s89). Kein Rundungsfehler: einzelne Rüstung, Stückpreis =
+  Sofortkauf (keine Division). Vorschlag: so lassen (die Zeile nennt das Alter); Verdacht, zu messen, nur falls ein Stapel betroffen ist.
+609e UMGESETZT (0.65.610, im FULL): EINE Quelle TT:MatCalcPrice für Tabelle UND Rechnung; Angebot > 2 × Marktwert -> Tabelle zeigt den Rechenpreis (Marktwert)
+  und eine Zeile "X: Angebot 80s99 – mehr als doppelt so teuer wie der Marktwert, gerechnet mit 31s26". Beleg: 80s99 / 31s26 = 2,59 > MAT_JUMP 2 (AHS-DE-MATPREIS1).
+  Test s579 (Sprung / kein Sprung, 12 Sprachen) PASS, Gegenprobe 0.65.609 FAIL (Tabelle 7500). s526/s526b/s1/s369 PASS.
+609f erledigt sich mit 609b.
+
+LISTE-GRUPPE1: Kaufen › Einkauf – die Ergebnisliste fasst schon je Item-ID zusammen (LegacyAH BuildBrowseResults agg[itemID]); Einzel-Angebote stehen je
+  Zeile nur in der DETAIL-Ansicht eines Items (Rüstung, nicht stapelbar: kein "Zusammengefasst"). Stapelware hat dort schon "Zusammengefasst" (gleicher
+  Stückpreis = 1 Zeile, Menge + Angebote, Kauf Klick für Klick über die bestehenden Wege). Plan: dieselbe Zusammenfassung auch für nicht stapelbare Items,
+  Schlüssel = Stückpreis + Item-Variante (itemString ohne uniqueID/linkLevel: ID, Verzauberung, Suffix) + eigen; Umschalter "Einzelne Angebote anzeigen"
+  (Gebote nur dort, wie heute). Kein Eingriff in Buy.lua (Kauf je Angebot über B:BuyItem wie in "Zusammengefasst"). FRAGE (gestellt): ist es diese
+  Ansicht (Klick auf ein Item -> Liste der Angebote)? Ohne Bild nicht sicher.
