@@ -13,6 +13,8 @@ AUFTRAG WAECHTER-TRAIN1 (OBERSTE PRIORITÄT, Entscheid des Nutzers 08.12. 00:19/
     Gewinn, Gewinn je eingesetztem Gold, verpasste Schnäppchen. Übernahme nur, wenn nachweislich besser (Regel wie E). Ergebnis-Datei für AHS (ohne Namen).
  5. Bericht mit Zahlen; Projekte prüfen sich nicht selbst – Abnahme durch die Prüf-Sitzung. Danach Auftrag an AHS, den Wächter anzubinden.
  Bis dahin (Vorschlag Prüf-Sitzung, Nutzer gefragt): Gehirn darf die Kaufgrenze des Wächters höchstens SENKEN, nie einen teureren Kauf auslösen.
+ TAKT (Nutzer 00:23): "alle 2 Stunden ein Training … 1× normal und 1× Wächter" -> abwechselnd alle 2 Std.: Marktwert-Training wie bisher alle 4 Std.,
+ Wächter-Training ebenfalls alle 4 Std., um 2 Std. versetzt (nie gleichzeitig). Anstoss-Zeiten im Bericht nennen; der Nutzer stellt den cron-job ein.
 
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
