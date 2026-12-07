@@ -1,0 +1,37 @@
+AHSentinel 0.65.614 (enthält 0.65.613) – QUELLE-TEXT1, LISTE-GRUPPE1, 610a-Zusatz, 610b, 610g, 610h (b), TR609i Heute, TR610b, TR610f (Diag) – umgesetzt, zur Prüfung
+Zeit 21:03 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.612 aufgebaut; 0.65.613 nicht einzeln veröffentlicht (FULL 866/5: Prüfungen T273/T467/T468/T789 kannten die neue Beschriftung/Nachkommastelle von 610b – angepasst). Startdatei unverändert (md5 7594111d).
+Zip md5 70cee3b8. FULL 874/0 (SHAPE_CHECK, 2. Lauf; 1. Lauf 868/6 s. unten); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.612 (cmp).
+Geändert: Fremd.lua, Tooltip.lua, UI_MarketView.lua, UI_Buy.lua, UI_Sell.lua, SelfCheck.lua, MarketCore.lua, TestRoutine.lua, 10 Locales, CHANGELOG (0.65.613 + 0.65.614). Jede Änderung mit Test und Gegenprobe 0.65.612.
+
+QUELLE-TEXT1 (Entscheid 16:38): ohne Entwicklermodus heissen Werte ganz oder teilweise aus AHledger "Marktwert (mit Hilfe von AHledger)" (F:SourceLabel);
+  F:ShortAge ohne Alter ("mit Hilfe von AHledger", veraltete Daten bleiben orange) – damit alle Stellen, die ShortAge/RefText nutzen (Tooltip, Markt-Details,
+  Unter Ø30, Verkaufen-Fenster, Wächter-Zeile ohne Änderung an UI_Watcher.lua); AHledger-Zeile im Tooltip ohne "Stand vor …" (veraltet bleibt sichtbar);
+  Zusammensetzung "Marktwert gemischt: eigener … und AHledger …, je 50 %" und "gemischt, " in den Markt-Details nur im Entwicklermodus. Nennung bleibt.
+  Test s605 (12 Sprachen; Gegenprobe 0.65.612 FAIL 5/7). Alle bisherigen Tests laufen mit Entwicklermodus an (unverändert).
+LISTE-GRUPPE1 (Entscheid 16:39): Angebotsliste nach Klick (UI_Buy): gleicher Stückpreis = eine Zeile (Summe Stück, Anzahl Angebote), auch bei Einzelstücken
+  (zusammengefasst, sobald zwei Angebote dieselbe Zeile ergäben; Knopf "Einzelne Angebote anzeigen" bleibt). Zum Schlüssel gehört die Variante aus dem Link
+  (Verzauberung, Suffix "… des Bären") – verschiedene Ausrüstung fällt nie zusammen. Auswahl je Zeile (g.key statt Stückpreis). Kauf weiter je Angebot
+  (Buy.lua unverändert). Test s606 (12 Sprachen; Gegenprobe FAIL), s-Stapelansicht (5606) angepasst.
+610b: "Entzauberwert (nach 5 % Gebühr)", gemessener Anteil je Material mit einer Nachkommastelle (74,9 %). 12 Sprachen.
+610g (HOCH): BELEG – Einstellrisiko = Gebühr × (erwartete Einstellungen − 1) (UI_Sell, A:ExpectedListings, Forever). Beim Rapier 7 erwartete Einstellungen
+  = 6× neu einstellen à 15s = 90s; die Zahl ist also nicht unmöglich, aber die Wiederholungen standen nicht da. Jetzt Zeile "… Einstellrisiko (6×)" (passt sie
+  nicht neben die Zahl, ohne Zusatz) und Tooltip "Einstellrisiko = 6× neu einstellen à 15s (erwartet 7 Einstellungen bis zum Verkauf)". Ob 7 Einstellungen für
+  ein Rezept realistisch sind (A:SellOutlook "queue"), bleibt Verdacht, zu messen. Test s608 (12 Sprachen; Gegenprobe FAIL).
+610h (b): Meldung des vorigen Items wird beim Item-Wechsel geleert. Test s608. (a) 19s96/57 %: Text und Anteil kommen aus Se:FeeAsk (Seller.lua = SN-Datei)
+  mit dem Preis und der Gebühr zum Zeitpunkt des Klicks; 19s96/57 % passt zu einem Preis von ~35s – Verdacht, zu messen (Preis im Feld beim Klick ≠ angezeigter).
+  Änderung an Seller.lua nur mit Freigabe.
+TR610f: Diag SK1-POST je Briefkasten-Sitzung (Fluss Post, genommen, gemessen, Orte). Im Nachbau zählt SK1-b genau 1 Fall (s607, auch mit 0.65.612) – der
+  Fehler im Spiel ist also spielspezifisch; die Diag-Zeile zeigt beim nächsten Upload, welcher Teil fehlt.
+TR609a Zusatz (17:32): s584 deckt jetzt "beide geheim / nur lw / nur rw" ab (in 0.65.612 schon behoben; Gegenprobe 0.65.610 FAIL).
+FARM-UI1: zwei Entwürfe im Bericht 2026-12-07-1812-farm-ui1-entwuerfe.txt (+ Bilder), Nutzer entscheidet; noch nichts gebaut.
+
+0.65.614 dazu (Antworten Supervisor 18:40):
+610a-Zusatz: A:MarketValueBlend mischt nicht mehr, wenn AHledger mehr als 1,5× vom eigenen Marktwert abweicht (nur eigen, info.fremdVerworfen). Test s609 (12 Sprachen;
+  Gegenprobe 0.65.613: gemischt 32s79 statt eigen 16s99).
+TR610b: MV:Index Bezug = Tages-Median des Vortags bzw. vor 7 Tagen (ganze Kalendertage, nur bestätigte Preise). Test s610: 16:20 und 16:55 derselbe Index
+  (Gegenprobe 0.65.613: +10 % / −45 %).
+TR609i Heute tun (Schalter MK.TODAY_FLIP_OBSERVE = true, false = FL-1-Probe wie bisher): Flip/Gebot eines lernenden Wegs -> "Beobachten: … – kein Kaufvorschlag, solange der Weg lernt", kind lookup, kein Knopf in den Einkauf
+  (bis zum Entscheid des Nutzers; ersetzt dort FL-1 "kleine Probe"). Test s611 (12 Sprachen; Gegenprobe FAIL).
+Prüfungen angepasst (TestRoutine, eigene Datei): T273/T467/T468 lesen die Beschriftung über TT:DEValueLabel(), T789 erwartet den Anteil mit einer Nachkommastelle.
+Erster FULL 0.65.614: 868/6 – s423 (Testdaten AHledger 80 bei eigenem 40 = 2× -> jetzt richtig nicht gemischt; Testdaten auf 55 gesetzt), s522 (Gehirn-Prüfung (h)
+  läuft mit FL-1-Probe: Schalter im Test aus), T582 (akzeptiert die Beobachten-Zeile) – alle drei sind Prüfungen, die das neue Verhalten nicht kannten.
