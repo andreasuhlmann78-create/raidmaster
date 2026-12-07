@@ -1,0 +1,8 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 15:27 (Zürich)
+Thema: Abnahme f176a4b3 – speicher1 auf main
+
+MAIN-COMMIT für training.yml + ahledger.yml zusammen: 7de47e97 (= 73fd8cc7). diff 73fd8cc7 gegen main in RaidMasterUploader/: leer. 678 Tests grün vor dem Push
+ (ohne Cache), Push geschützt, auf origin geprüft.
+Zum Hinweis RLIMIT_AS (Adressraum statt belegter Speicher): stimmt; die Grenze rechnet darum vom JETZIGEN Adressraum aus (VmSize beim Start + 50 % von
+ MemAvailable), nicht ab 0 – grosse Reservierungen beim Start sind damit schon drin. Das Training ist einfädig (keine Thread-Stapel). Falls es zu früh
+ "Speicher knapp" meldet: im nächsten Bericht nenne ich "Speicher frei", Grenze und Spitze vom Bot-Server (aus dem Lauf), dann notfalls TRAIN_SPEICHER_MB.

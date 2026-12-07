@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 14:52 · Uploader 2.3.44 · main 7ac51997 · Pins: historie/waechter e9ab457d, training+ahledger 7ac51997 (Training bricht ab: Speicher) · zur Abnahme: speicher1 73fd8cc7 (VORRANG), allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
+## Stand 07.12.2026 15:27 · Uploader 2.3.44 · main 7de47e97 (TRAIN-SPEICHER) · Pins: historie/waechter e9ab457d, training+ahledger 7ac51997 -> 7de47e97 (Supervisor) · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
 - 07.12. 14:52 TRAIN-SPEICHER: Spitze 818 -> 436 MB, sauberer Abbruch, Messzeile (Bericht 1452).
 - 10:00 spiel-alle + fest1 gemeinsam auf main aabe1397 (Bericht).
 - 07.12. 09:29 A/E (feste Menge V1, Regel E) + Prüfstein im Spiel alle Items auf Prüfzweigen (Bericht 0929); 09:06 Plan Uploader-Schlüssel.
