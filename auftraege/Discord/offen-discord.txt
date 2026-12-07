@@ -1,3 +1,9 @@
+SCHLÜSSEL-TAUSCH ERLEDIGT (Supervisor 07.12. 08:55): Nutzer hat "sicherung-lesen-2027" und "frische-alarm-2027" (Ablauf 06.12.2027) erzeugt und eingetragen.
+  Sicherung: --neuer-schluessel -> "Neuer Schlüssel funktioniert – alter gelöscht", ok=3 fehler=0 (07:49 UTC). Frische: --frische-schluessel -> "Eingetragen".
+  Alte Schlüssel in GitHub gelöscht. HINWEIS: GitHub zeigt auch beim nachweislich benutzten sicherung-lesen-2027 "Never used" -> die Anzeige hinkt nach;
+  Befund SICHERUNG-LESEN damit erklärt (kein Fehler). BITTE PRÜFEN: Bot-Protokoll der nächsten Frische-Prüfung nach 07:48 UTC – läuft sie mit dem neuen
+  Schlüssel (kein "kein Lese-Schlüssel"/401)? Ergebnis im Bericht. Zwei fehlgeschlagene Test-Sicherungen 07:43/07:45 UTC entstanden durch falsch eingefügten
+  Schlüssel (Bedienung, kein Fehler) – Rückfall auf den alten hat korrekt gegriffen.
 AUFTRAG WAECHTER-MELDUNGEN (Supervisor 07.12. 08:15): Im Job-Repo läuft stündlich der Wächter (hist_waechter.yml). Er schreibt Zeilen "MELDUNG: …" ins Lauf-Protokoll
   (und waechter.json im Daten-Repo, Zweig waechter). Der Bot soll neue MELDUNG-Zeilen in #bot-befehle posten (je Zeile 1×, gemerkt nach Lauf-ID/Zeit).
   Weg: der vorhandene Lese-Schlüssel "frische-alarm" hat actions:read aufs Job-Repo -> letzte Läufe von hist_waechter.yml und deren Protokoll lesen.
