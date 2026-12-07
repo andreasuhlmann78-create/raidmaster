@@ -188,18 +188,33 @@ class Tempo(unittest.TestCase):
         self.assertIn("Stufe Start 16", [z for z in self.logs if z.startswith("Historie Tempo:")][-1])
 
     def test_median_steigt_um_mehr_als_50_prozent_eine_stufe_zurueck(self):
-        self.lauf(dauer=lambda o, i, n: 1.0 if o <= 4 else 2.0)
+        self.lauf(dauer=lambda o, i, n: 1.4 if o <= 4 else 2.5)
         log = self.text()
-        self.assertIn("Historie: Stufe 8: 24 Antworten, Median 2.00 s (Stufe 4: 1.00 s), Timeouts 0, 429/503 0 -> zurück auf 4 gleichzeitig.", log)
+        self.assertIn("Historie: Stufe 8: 24 Antworten, Median 2.50 s (Stufe 4: 1.40 s), Timeouts 0, 429/503 0 -> zurück auf 4 gleichzeitig.", log)
         self.assertNotIn("auf 16 gleichzeitig", log)
         k = next(n for n, g in enumerate(self.gleichzeitig) if g > 4)
         self.assertLessEqual(max(self.gleichzeitig[k + 24:]), 4)                         # nach den 24 Proben der Stufe 8 nie mehr über 4
         index, _ = self.zweig()
         self.assertEqual(index["parallel"], 4)
 
+    def test_rauschen_unter_2_s_stuft_nicht_zurueck(self):
+        """Befund HIST-TEMPO2-STUFE, Zahlen aus Lauf 47754160232: Stufe 8 Median 0,26 s, Stufe 16 Median 0,48 s (+85 %) -> KEIN Rückschritt."""
+        self.lauf(dauer=lambda o, i, n: 0.26 if o <= 8 else 0.48)
+        log = self.text()
+        self.assertIn("Historie: Stufe 8: 24 Antworten, Median 0.26 s", log)
+        self.assertNotIn("zurück", log)
+        self.assertEqual(max(self.gleichzeitig), 16)
+        self.assertIn("Stufe Start 2 Ende 16 (nächster Lauf 16)", [z for z in self.logs if z.startswith("Historie Tempo:")][0])   # bleibt auf 16
+        index, _ = self.zweig()
+        self.assertEqual(index["parallel"], 16)
+
+    def test_ueber_50_prozent_aber_genau_2_s_bleibt(self):
+        self.lauf(dauer=lambda o, i, n: 1.0 if o <= 4 else 2.0)                       # +100 %, aber nicht ÜBER 2 s
+        self.assertNotIn("zurück", self.text())
+
     def test_anstieg_genau_50_prozent_bleibt(self):
-        self.lauf(dauer=lambda o, i, n: 1.0 if o <= 4 else 1.5)
-        self.assertIn("Stufe 8: 24 Antworten, Median 1.50 s (Stufe 4: 1.00 s), Timeouts 0, 429/503 0 -> hoch auf 16", self.text())
+        self.lauf(dauer=lambda o, i, n: 2.0 if o <= 4 else 3.0)                       # über 2 s, aber genau +50 %
+        self.assertIn("Stufe 8: 24 Antworten, Median 3.00 s (Stufe 4: 2.00 s), Timeouts 0, 429/503 0 -> hoch auf 16", self.text())
 
     def test_timeouts_gehaeuft_eine_stufe_zurueck(self):
         r = self.lauf(sonder=lambda o, i, n: TimeoutError("timed out") if o >= 5 and i % 3 == 0 and n == 1 else None)

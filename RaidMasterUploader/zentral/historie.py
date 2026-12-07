@@ -105,11 +105,12 @@ TAKT_FAKTOR_MAX = 8.0
 # AUFTRAG HIST-TEMPO2 (Nutzer 07.12. 05:14 "die fehlenden Daten so bald wie möglich holen"; ersetzt "Antwort > 1,5 s -> 1 Abruf"): Engpass ist die
 # Antwortzeit (30d: Median 18 s), nicht die Grenze 285/Min. Gleichzeitige Abrufe stufenweise STUFEN (2 -> 4 -> 8 -> 16), Takt + 60-s-Fenster bleiben.
 # Je Stufe STUFE_PROBE Antworten messen (nur Abrufe, die IN dieser Stufe begannen): Median, Timeouts, 429/503. Median > STUFE_ANSTIEG × Median der Stufe
-# darunter ODER Timeouts gehäuft (≥ 2 und ≥ 10 %) ODER ≥ 2× 429/503 -> eine Stufe zurück und für den Rest des Laufs nicht mehr höher; sonst eine Stufe hoch.
+# darunter UND > STUFE_MEDIAN_MIN (2 s; Befund HIST-TEMPO2-STUFE: 0,26 -> 0,48 s ist Rauschen, keine Überlast) ODER Timeouts gehäuft (≥ 2 und ≥ 10 %) ODER ≥ 2× 429/503 -> eine Stufe zurück und für den Rest des Laufs nicht mehr höher; sonst eine Stufe hoch.
 # Die erreichte Stufe steht im Index ("parallel") und ist der Start des nächsten Laufs (nach Fehler-Abbruch eine Stufe tiefer); jeder Lauf prüft 1× höher.
 STUFEN = (2, 4, 8, 16)
 STUFE_PROBE = 24
 STUFE_ANSTIEG = 1.5
+STUFE_MEDIAN_MIN = 2.0             # Befund HIST-TEMPO2-STUFE (Supervisor 07.12. 06:42): "langsamer" erst ab Median > 2 s – darunter ist +50 % Rauschen
 # Timeouts (HIST-TEMPO2 (3)): Wartezeit je Abruf HIST_TIMEOUT (≥ 60 s verlangt, 30d-Median 18 s). Ein Timeout-Item kommt nach TIMEOUT_NOCHMAL_NACH weiteren
 # Abrufen noch 1× dran (sonst im nächsten Lauf); Timeouts zählen NICHT in "3 Fehler hintereinander". Erst max(TIMEOUT_FOLGE_MIN, 2 × Stufe) Timeouts
 # hintereinander (ohne eine Antwort dazwischen = Netz weg) gelten als Fehler-Abbruch (HIST-KETTE-FEHLER: Pause, Kette geht weiter).
@@ -659,7 +660,7 @@ class Historie:
             S["med"][stufen[i]] = med
             unten = S["med"].get(stufen[i - 1]) if i > 0 else None
             gehaeuft = (S["to"] >= 2 and S["to"] * 10 >= S["n"]) or S["q"] >= 2
-            langsam = unten is not None and med > unten * STUFE_ANSTIEG
+            langsam = unten is not None and med > unten * STUFE_ANSTIEG and med > STUFE_MEDIAN_MIN
             S["fenster"] += 1
             if (gehaeuft or langsam) and i > 0:
                 S["i"] = S["ober"] = i - 1
