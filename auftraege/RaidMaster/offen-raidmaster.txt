@@ -1,3 +1,11 @@
+ABNAHME HIST-KETTE + HIST-TEMPO2 (Bericht 0527, Zweig pruefung/kette1 368d9dbe) – Supervisor 07.12. 06:08: ANGENOMMEN.
+  Nachgeprüft: 5dedd34d gegen b583beae im Uploader-Baum gleich (diff leer); diff main…368d9dbe nur die 7 genannten Dateien; 586 Tests grün (eigener Lauf, ohne
+  Cache); Grenze 285/Min. unverändert, STUFEN (2,4,8,16), HIST_TIMEOUT 75, TAKT_FAKTOR_MAX 8, Stopp nach 3 Fehler-Abbrüchen ohne Erfolg (keine Sperre ohne Ende).
+  Vorlage historie.yml gegen die eingesetzte Fassung verglichen: gleichwertig (runs-on fromJSON mit Rückfall, curl-Anstoss; Unterschiede nur Kommentare/Schreibweise).
+  PIN im Job-Repo historie.yml: b583beae -> 368d9dbe GESETZT und auf origin geprüft; der laufende Lauf (alter Stand) stösst den nächsten mit dem neuen Stand an.
+  Bitte: die drei Commits per Prüf-Ablauf auf main bringen und melden; nach den ersten 2–3 Läufen die Zeilen "Historie Fortschritt"/"Tempo"/Stufenwechsel im
+  Bericht (erreichte Stufe, Median je Stufe, Rest in Std.). Der Supervisor schaut stündlich.
+
 >>> AUFTRAG HIST-TEMPO2 – HÖCHSTE PRIORITÄT (Nutzer 07.12. 05:14: "wir müssen uns die fehlenden Daten so bald wie möglich holen"), Supervisor 07.12. 05:14:
   BELEG (Lauf 47667359952, 06.12. 16:49): "voll 285/Min., parallel 2, range 30d: 82 Abrufe in 1046 s (5/Min.), Antwortzeit Median 18.20 s, noch offen 6829".
   Engpass ist NICHT die Grenze 285/Min., sondern 2 gleichzeitige Abrufe × 18 s Antwortzeit = ~5/Min. Bei diesem Tempo dauert der Rest ~23 Std. ohne Pausen.
