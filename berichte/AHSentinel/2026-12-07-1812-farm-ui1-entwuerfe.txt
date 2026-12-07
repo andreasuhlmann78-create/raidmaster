@@ -1,0 +1,13 @@
+AHSentinel – FARM-UI1 (Farmen live aufräumen): zwei Entwürfe, der Nutzer entscheidet (vor dem Bau, Auftrag Supervisor 18:00)
+Zeit 18:12 (Europe/Zurich, 07.12.). Bilder: 2026-12-07-1812-farm-ui1-entwurf-a.png, -b.png (Beispielzahlen).
+
+Gemeinsam für beide: verschiebbar, Grösse ziehbar (Ecke), Lage/Grösse je Figur gespeichert; Zahlen gross, Text klein; Erklärungen nur beim Überfahren;
+ohne Beute nur eine Zeile ("Farmen · 2 Min. · noch keine Beute"); im Kampf durchsichtiger, im Tod ausgeblendet; nach Tod/Neustart Hinweis
+"neue Sitzung (vorige: … in … Min.)"; geschätzt immer mit "~", Quelle je Zahl im Tooltip; EP/Std und Zeit bis Stufe von LevelPilot, wenn vorhanden (nur lesen),
+sonst eigene Messung aus PLAYER_XP_UPDATE; Briefkasten = Gold "unterwegs/im Briefkasten" aus der Buchhaltung; Auktionen = eigene laufende (Anzahl/Wert);
+keine Namen/Logos von AHledger. 12 Sprachen, UI-CLEAN-Test für beide Grössen.
+
+Entwurf A – schlanke Leiste: eine Zeile, Inhalt passt sich der Breite an (schmal: Sicher · Beute · Gold/Std; breiter: + EP/Std, Briefkasten, Taschen).
+Entwurf B – kleines Fenster nach LevelPilot-Art: Kopfzeile (Gebiet, Minuten), drei grosse Zahlen (Gold/Std sicher, Beute/Std ~, EP/Std), Zeilen
+(Gold bisher, Top-Beute, Briefkasten, Auktionen), Fusszeile (Taschen, Zeit bis Stufe); klein gezogen nur die zwei Gold-Zahlen.
+Frage an den Nutzer: A oder B (oder Mischung)? Bis zur Antwort baue ich nichts daran.
