@@ -31,5 +31,5 @@ TESTS neu: test_hist_nachziehen.py (13: vereine, Pflichtfelder, Nachziehen holt 
  Stichtag ignoriert -> 2; fertig nicht frisch -> 1; Format ignoriert -> 2; Merker bleibt -> 1; neue Felder still -> 1; Wächter ohne Nachziehen -> 1;
  Speicher-Meldung mehrfach -> 1; Format-Meldung mehrfach -> 1. Wiederhergestellt, 629 grün.
 PINS nach Annahme: historie.yml + hist_waechter.yml -> derselbe Stand (historie.py ändert das Speichern: vereinigen; Format-Prüfung wirkt sofort auch im
- laufenden 30d-Lauf – 30d-Antworten haben t/min, geprüft an Block h/0001); training.yml -> ebenfalls (Leser vereinigt) – sonst sieht das Training nach dem
- ersten Nachziehen nur den alten Punkt je Item doppelt nicht, aber auch nicht die neuen Tage.
+ laufenden 30d-Lauf – 30d-Antworten haben t/min, geprüft an Block h/0001); training.yml -> ebenfalls (Leser vereinigt) – sonst liest das alte Training
+ nach dem ersten Nachziehen je Item nur die NEUESTE Antwort und verliert die älteren Tage (bis zum Zusammenführen, danach stehen sie im Block vereinigt).
