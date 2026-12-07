@@ -1,0 +1,38 @@
+# AUFTRAG HIST-WAECHTER1 (Nutzer 07.12. 07:50/07:52 "voll automatisch, egal was passiert"): Wächter für Preisgeschichte (historie.yml), Stunden-Job
+# (ahledger.yml) und Training (training.yml). Alle 30 Min.: läuft/wartet ein Ablauf -> nichts; sollte er laufen und tut es nicht -> anstossen, ohne
+# Erfolg mit wachsender Pause 5 -> 15 -> 30 -> 60 Min. (danach alle 60 Min.), NIE aufgeben; wartet ein Lauf > 20 Min. auf einen Runner -> abbrechen und auf
+# ubuntu-latest neu anstossen. Zustand und Meldungen im Daten-Repo, Zweig "waechter", Datei waechter.json (keine Preise, keine Namen).
+# Minute 7 und 37: nicht :00 und nicht 15–19 (AHledger-Pause des Stunden-Jobs :17).
+name: Wächter (Preisgeschichte, Stunden-Job, Training)
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch: {}
+permissions:
+  contents: read
+  actions: write                     # Läufe lesen, anstossen (workflow_dispatch), einen hängenden Lauf abbrechen
+concurrency:
+  group: waechter
+  cancel-in-progress: false
+jobs:
+  waechter:
+    # Der Wächter selbst NICHT auf dem eigenen Runner (sonst steht er mit ihm still). Eigene Variable möglich: vars.RUNNER_WAECHTER (JSON-Feld).
+    runs-on: ${{ vars.RUNNER_WAECHTER && fromJSON(vars.RUNNER_WAECHTER) || 'ubuntu-latest' }}
+    timeout-minutes: 5
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@v4
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: Abläufe prüfen und bei Bedarf anstossen
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ github.ref_name }}
+          AHLEDGER_KEY: ${{ secrets.AHLEDGER_KEY }}   # nur: leer -> range 7d, sonst 30d (wie historie.yml); nie ins Protokoll
+        run: python3 rm/RaidMasterUploader/zentral/hist_waechter.py
