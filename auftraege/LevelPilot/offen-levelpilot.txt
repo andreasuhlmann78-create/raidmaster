@@ -1,4 +1,7 @@
 >>> ENTSCHEID NUTZER 07.12. 06:36 zu M4 BANK-FIGUR: (c) BEIDES – automatisch still bei Stufe 1 in einer Hauptstadt (Figur hat nie gelevelt) UND Schalter "LevelPilot für diese Figur aus" (je Figur gespeichert). <<<
+ABNAHME 3.13.40 (LP-TAKT-16 T352, 4 Bilder benennen) – Supervisor 07.12. 09:50: ANGENOMMEN (Code). md5 95d03e1b = Bericht; addon_check OK. Ursache T352 belegt (pairs über
+  31'500 Knoten/75'500 Kanten am Stück), Behebung mit Pausen ohne pairs über wachsende Tabellen – richtig; T375 49 -> 19,2 ms durch weniger Hilfstexte – gut.
+  "Verhältnis Spiel/Nachbau ~1,8" bleibt Verdacht bis zum Ingametest (Feld ganzeBilder). Weiter mit Rest LP-TAKT-16 nach den Messwerten.
 ABNAHME 3.13.39 (M6 Flugmeister oben auf dem Turm) – Supervisor 07.12. 08:19: ANGENOMMEN (Code). md5 ddf558d0 = Bericht; addon_check OK. Nur belegte Orte (Doras, Tal,
   Zeppelin-Türme, je 2–3 Quellen) – richtig, Devrak bewusst weggelassen. Messauftrag an den Nutzer: unten am Aufgang Doras-Turm und Donnerfels-Turm /lp pos.
 ABNAHME 3.13.38 (M4 Bank-Figur, Elite sparsamer) – Supervisor 07.12. 07:11: ANGENOMMEN (Code). md5 e8d2e17e = Bericht; addon_check OK. Entscheid 06:35 "beides"
