@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 09:29 · Uploader 2.3.44 · main 83ebc968 (lern-b + waechter1) · Pins: historie/waechter e9ab457d, training 40302fc9, ahledger 2185503f · zur Abnahme: spiel-alle bf53edb2, fest1 27fd9734, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan UPLOADER-SCHLÜSSEL (0906) wartet
+## Stand 07.12.2026 09:29 · Uploader 2.3.44 · main 83ebc968 (lern-b + waechter1) · Pins: historie/waechter e9ab457d, training 40302fc9, ahledger 83ebc968 (Staffel 2b live 09:15) · zur Abnahme: spiel-alle bf53edb2, fest1 27fd9734, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan UPLOADER-SCHLÜSSEL (0906) wartet
 - 07.12. 09:29 A/E (feste Menge V1, Regel E) + Prüfstein im Spiel alle Items auf Prüfzweigen (Bericht 0929); 09:06 Plan Uploader-Schlüssel.
 - 07.12. 08:10 HIST-WAECHTER1 Ergänzung (a)(b)(c) auf pruefung/waechter1 (Bericht 0810).
 - 07.12. 07:59 HIST-WAECHTER1 auf pruefung/waechter1; F gemessen (0753: Allianz/30d bringen nichts); STAFFEL 2a Liste (0748).
