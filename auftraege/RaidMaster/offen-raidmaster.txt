@@ -1,5 +1,14 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+BEFUND TRAIN-SPEICHER (HOCH, 07.12.2026 12:51, Supervisor): Training-Lauf 47808743373 (Pin 054f74dc, Bot-Server, allein auf dem Runner 11:32:23–11:45:50 UTC –
+die Kette lief davor 11:09–11:32 und danach ab 11:46, also NICHT gleichzeitig) endete mit "Killed", exit 137 = Speicher voll (OOM-Killer). Der Lauf
+davor auf 20d4b6d5 (10:08–10:23) ging noch durch. Verdacht, zu messen: Spitze knapp an der Grenze des Bot-Servers (lokal ~0,9 GB laut Bericht 11:09),
+der Discord-Bot läuft auf demselben Server – Gefahr für den Bot. Mein Lauf 47808953977 auf 7ac51997 wartet noch und droht dasselbe.
+AUFTRAG: (1) Speicher-Spitze des Trainings messen (je Teil, wie die Laufzeit-Zeile; resource.getrusage/tracemalloc) und im Protokoll ausgeben;
+(2) Spitze deutlich senken (z. B. Geschichte/Allianz in Teilen lesen statt alles im Speicher, Allianz-Messung nur 1× täglich oder aus dem Training
+nehmen) – Ziel mit Beleg: Spitze < 50 % des freien Speichers auf dem Bot-Server; (3) Training bricht sauber mit Meldung ab statt "Killed", wenn der Speicher
+knapp wird. Tests mit Gegenprobe. Bis dahin: Betrieb bleibt auf dem letzten gültigen Training (10:23 UTC).
+
 ABNAHME pruefung/klassen-e 17d18d6d (07.12.2026 12:14, Supervisor): BELEG UND CODE ANGENOMMEN, eine AUFLAGE vor main. 670 Tests grün (ohne Cache). Beleg überzeugt
 (Vorzeichen in de/leather/metal wechselt je Zeitraum = Rauschen; grosse Gruppen stabil); Regel E unverändert, Vorrang Lage > Warengruppe > Gruppe, Gehirn
 prüft klasse_je_item (nur gültige Klassen). BEFUND TEST-LÜCKE: Meine Gegenprobe "if len(fs) < KLASSE_KLEIN" -> "if False" in hist_fest.py lässt
