@@ -89,5 +89,16 @@ vals = [J[i] for i in range(1, len(J) + 1)]
 check("Journal: Schlüssel aus dem neuesten Stand (2 Vorkommen, neuestes Ergebnis), B aus altem Stand ergänzt, nichts doppelt",
       len(vals) == 4 and sum(1 for v in vals if v.startswith("P;100;")) == 2 and any(v.endswith("de;s;1") and v.startswith("P;100") for v in vals)
       and any(v.startswith("B;90") for v in vals) and any(v.startswith("P;200") for v in vals))
+# Befund MT-07a: älterer Stand hat einen Schlüssel öfter (ältestes Vorkommen im neueren aus dem Ring) -> Anzahl = Höchstwert, nie weniger
+lua.execute("""
+C1 = { forecast = { list = { "D;500;11;3;x;1", "D;500;11;3;x;1", "D;500;11;3;x;1", "B;400;8;1;40" } } }
+C2 = { forecast = { list = { "D;500;11;3;x;2", "D;500;11;3;x;2", "B;600;8;1;40" } } }
+""")
+JC = mt.merge_journals([G.C1, G.C2]).forecast.list
+vc = [JC[i] for i in range(1, len(JC) + 1)]
+check("Journal MT-07a: Schlüssel 3× im alten, 2× im neuen Stand -> 3 Vorkommen (2 neue + 1 altes), nichts doppelt",
+      sum(1 for v in vc if v.startswith("D;500;11;3")) == 3 and sum(1 for v in vc if v.endswith(";2")) == 2 and len(vc) == 5)
+JC2 = mt.merge_journals([G.C2, G.C1]).forecast.list
+check("Journal MT-07a: Reihenfolge der Stände egal", len(JC2) == 5)
 print(f"{ok}/{ok + fail} Prüfungen bestanden")
 sys.exit(1 if fail else 0)

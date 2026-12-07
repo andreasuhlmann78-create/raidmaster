@@ -1,5 +1,10 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+ERLEDIGT MT-07a (07.12.2026 11:16, Supervisor – Prüfsystem, kein AHSentinel-Code): merge_journals nimmt je Schlüssel jetzt die höchste Anzahl über alle Stände
+(überzählige Vorkommen aus dem älteren Stand). Test test_kern_daten 22/22 (Gegenprobe alter Code: 2 Prüfungen rot), test_markt_tabellen_alle 27/27.
+Ab der nächsten Markt-Tabelle fällt 2:1:a nicht mehr durch den Ring. ABNAHME Bericht 10:18 (Wege 600d/600f, s261/s264): s577 mit Gegenprobe 604 überzeugt;
+Umbau CompactHistory nur nach Messung im Spiel (Diag pd7). Aufräumen der Befunde mache ich bei der nächsten Abnahme.
+
 STARTDATEI DA – AUFTRAG STARTPREISE-EINBAU (07.12.2026 10:57, Supervisor): raidmaster/startpreise/AHSentinel_Start.lua (Commit 417708e7) ist vom Supervisor
 unabhängig geprüft: gleich wie die Quelle im Daten-Repo (md5 9acea247), startpreise.pruefen ohne Fehler, format 1, markt forever.pvp.horde.eu,
 stand 07.12. 08:36 UTC, 7'574 Items (e 499 / m 6'982 / a 93), jede ID genau einmal, Werte 1c bis 120'000'000c, Nennung AHledger drin.

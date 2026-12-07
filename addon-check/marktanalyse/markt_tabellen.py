@@ -135,9 +135,11 @@ def merge_journals(dbs):
     verfügen"). Das Journal im Addon hält nur die neuesten 3000 Einträge – ältere Fälle stehen nur noch in älteren Ständen.
     Schlüssel = Art + Felder, die sich nach dem Schreiben nie ändern (KEY_FIELDS). Ein Schlüssel kommt aus dem NEUESTEN Stand,
     der ihn hat – mit allen seinen Vorkommen (zwei gleiche Einstellungen in derselben Minute bleiben zwei) und dem neuesten
-    Ergebnis (r, sq …). Ältere Stände füllen nur Schlüssel, die im neueren fehlen."""
+    Ergebnis (r, sq …). Ältere Stände füllen nur Schlüssel, die im neueren fehlen – UND Vorkommen, die im neueren fehlen: Hat ein älterer
+    Stand einen Schlüssel öfter (das älteste Vorkommen fiel im neueren aus dem Ring), kommen nur die überzähligen Vorkommen aus dem älteren
+    Stand dazu (Anzahl = Höchstwert über alle Stände; Befund MT-07a 07.12.2026: D;578755;4343;155 5× in 05.12., 4× in 06.12. -> 2:1:a 591 -> 590)."""
     order = sorted(dbs, key=_newest_t, reverse=True)
-    taken, out = set(), []
+    taken, out = {}, []
     for db in order:
         L = db.forecast and db.forecast.list
         if not L:
@@ -150,9 +152,10 @@ def merge_journals(dbs):
             p = s.split(";")
             here[(s[0],) + tuple(p[1:1 + KEY_FIELDS[s[0]]])].append(s)
         for k, ss in here.items():
-            if k not in taken:
-                taken.add(k)
-                out.extend(ss)
+            n = taken.get(k, 0)
+            if len(ss) > n:                       # neuer Schlüssel: alle Vorkommen; schon da: nur die überzähligen (älteste zuerst übrig im Ring)
+                out.extend(ss[n:] if n == 0 else ss[:len(ss) - n])
+                taken[k] = len(ss)
     out.sort(key=lambda s: int(s.split(";")[1]) if s.split(";")[1].isdigit() else 0)
     return _Journal(out)
 
