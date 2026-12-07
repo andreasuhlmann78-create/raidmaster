@@ -1,3 +1,8 @@
+TESTROUTINE 0.65.610 Teil post (Supervisor 07.12.2026 16:58; Lauf 16:58): 8 OK / 0 FEHLER, Sandbox OK.
+TR610f (MITTEL, alt TB168-3 / SK1-B1, nicht erledigt): SK1-b Post weiter "0 Fälle · älter: 0 Fälle" seit 14.11. 13:35, obwohl A7 210 Post-Geld-Abholungen misst.
+   Die Post-Selbstkontrolle hat also noch nie einen Fall ausgewertet. Belegen (Diag beim Schliessen des Briefkastens: genommen/money/COD) und mit Test
+   "Briefkasten mit 1 Rechnung leeren -> SK1-b 1 Fall" abdichten.
+
 UPLOAD 16:56 (Supervisor 07.12.2026 16:58; Diag-Export AHS 0.65.610 vom 16:55:59, 329 Zeilen) ausgewertet:
  - FEHLER: keine neuen. Letzte Einträge TR609a (Tooltip.lua:1992, 149× / 87×) stammen vom 06.12. 15:40/15:42 – heute nicht wieder aufgetreten. Bleibt trotzdem
    offen (Ursache beheben, Test s584).
