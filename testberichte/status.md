@@ -1,13 +1,13 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-07 14:27 UTC
+Ausgewertet: 2026-12-07 14:33 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
 | AHSentinel | 06.12.2026 10:46 UTC | 0.65.595 | forever 1.60.1 (Interface 16001) | 8 | 1 | 1 | 0 | 454 |
-| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 11 |
+| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 17 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 46528 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 0 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 0 |
@@ -18,20 +18,20 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| AHSentinel | 385 | `testberichte/diagnose/AHSentinel/0.65.600-f555ae15c22d.txt` |
-| BuffSentinel | 386 | `testberichte/diagnose/BuffSentinel/0.9.106-fc0f5caf36bf.txt` |
+| AHSentinel | 386 | `testberichte/diagnose/AHSentinel/0.65.609-3cc36505c536.txt` |
+| BuffSentinel | 387 | `testberichte/diagnose/BuffSentinel/0.9.108-e45edcb26ed4.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
-| GSSniperLog | 131 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
-| GuildSentinel | 500 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
-| LevelPilot | 389 | `testberichte/diagnose/LevelPilot/3.13.36-ff0ade67dfd8.txt` |
-| ProfessionSentinel | 470 | `testberichte/diagnose/ProfessionSentinel/0.9.103-faebb67404aa.txt` |
-| ThreatSentinel | 442 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
+| GSSniperLog | 132 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
+| GuildSentinel | 501 | `testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt` |
+| LevelPilot | 390 | `testberichte/diagnose/LevelPilot/3.13.40-d11a85da784a.txt` |
+| ProfessionSentinel | 471 | `testberichte/diagnose/ProfessionSentinel/0.9.104-5c90b12b3bc6.txt` |
+| ThreatSentinel | 443 | `testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 504 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796599624-29813f.json` |
+| LevelPilot | 505 | `testberichte/wege/LevelPilot/LevelPilot-wege-1796653060-351b4a.json` |
 
 ## AHSentinel
 
@@ -263,7 +263,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 **Testlauf 0.9.104 · forever 1.60.1 (Interface 16001) · 02.12.2026 09:00 UTC** – OK 1 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 8× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.9.106 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 14:44 UTC
+- 14× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.9.106, 0.9.108 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 14:19 UTC
 - 1× `TestB`: Core.lua:2: Test zwei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
 - 1× `TestC`: Core.lua:3: Test drei – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC
 - 1× `TestA`: Core.lua:1: Test eins – Version 0.9.100 · forever 1.60.1 (Interface 16001) · zuletzt 01.12.2026 12:48 UTC

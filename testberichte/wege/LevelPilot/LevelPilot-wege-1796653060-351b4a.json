@@ -1,0 +1,48 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796653060-351b4a",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796653060,
+ "version": "3.13.40",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Undercity"
+     ],
+     "n": 1,
+     "p": [
+      61.9,
+      51,
+      61,
+      49.3,
+      60.4,
+      47.3
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  }
+ ]
+}
