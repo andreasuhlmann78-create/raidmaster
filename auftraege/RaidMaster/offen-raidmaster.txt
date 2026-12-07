@@ -1,5 +1,10 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+TRAIN-SPEICHER BESTÄTIGT (07.12.2026 13:24, Supervisor): Auch Lauf 47808953977 auf 7ac51997 (allein auf dem Runner 12:09–12:24 UTC) endete "Killed", exit 137.
+Zwei von zwei Läufen seit 054f74dc abgebrochen -> Training lernt zurzeit nicht, Betrieb bleibt auf dem Training von 10:23 UTC (20d4b6d5, ohne Warengruppen).
+Discord-Bot lebt (Discord-Prüfung 12:17 UTC: alles gepostet, 0.65.609 drin). Nächster automatischer Anstoss durch den Stunden-Job etwa alle 4 Std. -> bis zur
+Lösung jedes Mal ein Abbruch auf dem Bot-Server. Vorrang vor allem anderen bei RM. Bitte im Bericht auch: was seit 20d4b6d5 mehr Speicher braucht (Beleg).
+
 BEFUND TRAIN-SPEICHER (HOCH, 07.12.2026 12:51, Supervisor): Training-Lauf 47808743373 (Pin 054f74dc, Bot-Server, allein auf dem Runner 11:32:23–11:45:50 UTC –
 die Kette lief davor 11:09–11:32 und danach ab 11:46, also NICHT gleichzeitig) endete mit "Killed", exit 137 = Speicher voll (OOM-Killer). Der Lauf
 davor auf 20d4b6d5 (10:08–10:23) ging noch durch. Verdacht, zu messen: Spitze knapp an der Grenze des Bot-Servers (lokal ~0,9 GB laut Bericht 11:09),
