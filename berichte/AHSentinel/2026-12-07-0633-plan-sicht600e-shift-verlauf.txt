@@ -1,0 +1,39 @@
+AHSentinel – PLAN SICHT-600e Preisverlauf mit Shift (Nutzer 06.12. 17:18 "wenn man Shift drückt, sollte der Chart sichtbar sein", "rechts daneben") – zur Freigabe
+Zeit 06:33 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Noch kein Code. Gelesen: Tooltip.lua (GetChart, Points, ShowChart, HideChart, AddLines-Ende,
+TT.CalcPlace/PlaceCalc, CacheKey), psychologie.md, leistung.md.
+Stand: 0.65.605 veröffentlicht, 0.65.606 (600g Rest: Briefkasten-Stand in "Verkauft") im FULL.
+
+IST (belegt im Code)
+- Verlauf = Rahmen AHAnalyzerProTooltipChart, 240×92, nur wenn Option "Preisverlauf 7 Tage im Tooltip" (settings.tooltipChart, Standard aus) an ist;
+  Ort: UNTER dem Tooltip (über ihm, wenn unten kein Platz), Breite = Tooltip-Breite. Aufruf am Ende von TT:AddLines (nur GameTooltip/ItemRefTooltip).
+- Shift zeigt heute schon "alles" (Rechnung, Realer Wert, Trend …): der Client baut den Tooltip beim Drücken/Loslassen neu auf, TT:CacheKey enthält Shift
+  -> AddLines läuft bei jedem Wechsel. Das gibt den Auslöser ohne neues Ereignis.
+- Für die Rechnungs-Box gibt es schon die Platzsuche TT.CalcPlace (rechts neben dem äussersten Rahmen inkl. Vergleichs-Tooltips ShoppingTooltip1/2, sonst
+  links, sonst darunter) – getestet (B8).
+
+SOLL
+1. Shift gedrückt -> Verlauf 7 Tage sichtbar, auch wenn die Option aus ist. Shift los -> der Tooltip wird neu aufgebaut -> Verlauf weg (Option aus) bzw. wie
+   bisher unter dem Tooltip (Option an). Alles, was Shift heute zeigt, bleibt (nichts verloren: der Verlauf ist ein eigener Rahmen, keine Tooltip-Zeile).
+2. Ort mit Shift: RECHTS neben dem Tooltip, oben bündig. Sind Vergleichs-Tooltips ("Ausgerüstet", erscheinen mit Shift bei Ausrüstung) sichtbar: rechts
+   neben dem äussersten (gleiche Regel TT.CalcPlace). Passt rechts nicht auf den Bildschirm -> links daneben; passt beides nicht -> darunter wie bisher.
+   Breite mit Shift fest 240 (nicht Tooltip-Breite – sonst wäre er neben einem breiten Tooltip riesig).
+3. Rechnungs-Box (nur Entwicklermodus) und Verlauf nie übereinander: mit Shift kommt die Box an den Verlauf angehängt (Platzsuche mit Verlauf als belegtem
+   Rahmen).
+4. Zu wenig Daten (< 2 Preise in 7 Tagen): kein leerer Rahmen; stattdessen nichts (wie heute). Verdacht: ein Hinweis "kein Verlauf (zu wenig Preise)" wäre
+   hilfreich – nur auf Wunsch (Tooltip nicht überladen, psychologie.md).
+
+LEISTUNG (leistung.md)
+- Zeichnen nur bei Shift (kein Zeichnen ohne Shift bei ausgeschalteter Option). Gleiches Item, gleiche Daten, gleiche Breite -> nur neu anhängen (drawKey,
+  N3 besteht). Points liest nur die Einträge im Zeitraum (RF-M1). Typisch < 200 Punkte -> eine Schleife. Kein OnUpdate, kein Timer.
+- Messung im Test: Zeit für Shift-Aufbau mit 7 Tagen Verlauf (Ziel ≤ 2 ms je Aufbau im Sim, wie Tooltip-Ziele).
+
+TESTS (+ Gegenprobe 0.65.606)
+- Option aus, ohne Shift -> kein Verlauf; mit Shift -> Verlauf sichtbar, rechts neben dem Tooltip (TOPLEFT an TOPRIGHT), Breite 240; Shift los -> weg.
+- Option an, ohne Shift -> wie bisher unter dem Tooltip (Regression).
+- Vergleichs-Tooltip sichtbar -> Verlauf rechts neben dem Vergleichs-Tooltip; Tooltip am rechten Rand -> links; beides voll -> darunter.
+- < 2 Preise -> nichts. Shift-Zeilen ("alles") unverändert vorhanden. Rechnungs-Box (Entwicklermodus) überlappt den Verlauf nicht.
+- 12 Sprachen (Titel "Preisverlauf (7 Tage)" passt in 240).
+
+FRAGEN (zur Freigabe)
+1. Ort mit Option AN und OHNE Shift: weiter unter dem Tooltip (Vorschlag, keine Änderung für wer es so eingestellt hat) – oder auch dort rechts daneben?
+2. Hinweis "kein Verlauf (zu wenig Preise)" mit Shift zeigen – ja/nein? (Vorschlag: nein)
