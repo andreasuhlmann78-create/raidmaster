@@ -1,3 +1,21 @@
+ENTSCHEIDE DES NUTZERS 08.12. 00:02–00:03 + ABNAHME 0.65.616 (Supervisor 08.12.2026 00:04):
+1. FARM-UI1: ENTWURF A (schlanke Leiste). Nutzer: "der Tooltip muss noch viel schöner werden und verständlicher". -> Tooltip neu gestalten: klare Abschnitte mit
+   Überschriften (Diese Sitzung / Pro Stunde / Beute / Unterwegs), Zahlen rechtsbündig in einer Spalte, Farben sparsam (grün sicher, grau geschätzt ~),
+   kurze Alltagswörter statt Formeln ("Sicher = Mob-Gold + Händlerverkauf" -> "Sicher: Gold, das du schon hast"), Top-Beute als kleine Liste mit Symbol und Wert,
+   "Post" statt "Rechnungen" (Entscheid 18:25). Vor dem Bau 1 Bild des neuen Tooltips im Bericht; Nutzer schaut drauf.
+2. TR609i "Heute tun" bei lernendem Flip-Weg: NEIN zu "nur beobachten" -> MK.TODAY_FLIP_OBSERVE = false (FL-1 kleine Probe, 10 % Budget, wie vorher). Markt › Flippen
+   bleibt beim Beobachten (s589). 609m gilt weiter (nie nur AHledger). Test s611 auf den Entscheid anpassen.
+3. FREIGABE Seller.lua (SN-Datei) für 610h(a): "ja, aber sehr vorsichtig" -> NUR Se:FeeAsk (Text/Anteil der roten Warnung: Preis und Gebühr aus derselben Quelle wie
+   die angezeigte Zeile "Einstellgebühr"). Keine andere Zeile in Seller.lua ändern; im Bericht den vollständigen Diff von Seller.lua zeigen; alle Verkaufs-Tests
+   (Einstellen, Serie, Gebühr, Doppel-Klick) + Test mit den Spielzahlen (Rapier 28s84, Gebühr 15s, 24 Std.) + Gegenprobe. Eigene Version nur dafür.
+4. FREIGABE UI_Sniper.lua (SN-Datei) für die Zeile "Kaufen mit: Mausrad …" über "2 Einträge": "Vorsicht…" – Lesart der Prüf-Sitzung: erlaubt, nur Anordnung/Position
+   dieser Textzeile, keine Logik, keine Tasten-/Mausrad-Bindung anfassen. Vollständiger Diff im Bericht, Sniper-Tests alle + UI-CLEAN; eigene Version, nicht zusammen mit 3.
+ABNAHME 0.65.616: CODE ANGENOMMEN. md5 8034726e; addon_check OK; SN-Dateien byte-gleich mit 0.65.615; geändert nur UI_Ledger/Fremd. s614 Gold-Leiste PASS 4/4 /
+   Gegenprobe 615 FAIL 1 · s615 AHL-ABSATZ-Diag PASS 4/4 / FAIL 2.
+SPIEL (Upload 23:59, 0.65.612 20:17 und 0.65.616 23:49): keine neuen FEHLER seit 0.65.612 (mehrere Sitzungen) – TR609a im Spiel BESTÄTIGT, erledigt.
+   AHL-ABSATZ liefert Zeilen (z. B. Item 10051 Absatz 924/Tag bei Menge 221, Ø7 1g82; Item 6657 5413/Tag bei Menge 4133) – Auswertung gegen den eigenen gemessenen
+   Absatz folgt durch die Prüf-Sitzung (Verdacht, zu messen: AHledger zählt Abgänge inkl. Abbrüche/Ablauf).
+
 ABNAHME 0.65.615 – Supervisor 07.12.2026 22:59: CODE ANGENOMMEN, im Spiel zu bestätigen.
  md5 027f3147 = Bericht; addon_check OK; SN-Dateien byte-gleich mit 0.65.614; geändert nur UI_Buy/UI_Main/UI_Profit (+ Version/TOC/CHANGELOG).
  Eigene Läufe 615 / Gegenprobe 614: s612 Ergebnisliste gruppiert PASS 5/5 / FAIL 2 · s613 Spaltenköpfe PASS 3/3 / FAIL 1 · s404 (172 Ansichten) PASS / PASS.

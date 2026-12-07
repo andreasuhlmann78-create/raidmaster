@@ -7,6 +7,12 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 08.12.2026
+- 00:02 AHS Farmen live: Entwurf A (schlanke Leiste); der Tooltip muss viel schöner und verständlicher werden (FARM-UI1).
+- 00:02 AHS "Heute tun" bei lernendem Flip-Weg: NICHT nur beobachten – kleine Probe (FL-1) bleibt erlaubt; Markt › Flippen beobachtet weiter.
+- 00:03 Freigabe Seller.lua (SN) "ja, aber sehr vorsichtig" – nur Text/Anteil der roten Gebühren-Warnung (610h a).
+- 00:03 Freigabe UI_Sniper.lua (SN) "Vorsicht…" – nur Anordnung der Zeile "Kaufen mit: Mausrad …" (Lesart Prüf-Sitzung, Nutzer informiert).
+
 ## 07.12.2026
 - 18:25 AHS Wortwahl: wartende Verkäufe im Briefkasten heissen "Post", nicht "Rechnungen" (FARM-UI1).
 - 18:01 AHS Farmen live zeigt alles: Beute/Std, EP/Std, Verkäufe im Briefkasten usw. (FARM-UI1).
