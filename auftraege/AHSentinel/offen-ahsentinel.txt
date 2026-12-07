@@ -1,5 +1,15 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+NACHTRAG SICHT-609 (Bilder des Nutzers 07.12. 15:21, 0.65.609, Supervisor 07.12.2026 15:22):
+ 609e (HOCH, Gold-Sicherheit): Tooltip Auroraarmschienen – zwei verschiedene Preise für DASSELBE Material im selben Bild: Tabelle "Materialien" zeigt Großer leuchtender
+      Splitter Preis 80s99, das Seitenfenster "Rechnung je Entzauberung" rechnet mit 31s26 (0,0544 × 31s26 = 1s70). Dazu die Zeile "Großer leuchtender Splitter-Preis
+      seit dem letzten Scan gestiegen". Welcher Preis gilt, belegen; Gewinn "Entzaubern: −3s16" beruht auf 31s26 (mit 80s99 wären es −0s59). Eine Quelle für beide
+      Stellen; Test mit Gegenprobe (Materialpreis ändern -> Tabelle UND Rechnung UND Gewinn-Zeile ändern sich gleich).
+ 609a erweitert: Auch "Marktwert (gemischt: eigener Scan vor 21 Std. + AHledger)" und im Seitenfenster "Marktwert gemischt: eigener … und AHledger …, je 50 %"
+      sind Quellenangaben, die laut Entscheid 19:33 nicht in die Anzeige gehören (nur Protokoll/Entwicklermodus). Der Wert selbst stimmt: (19s99 + 22s87) / 2 = 21s43.
+ 609c bestätigt: Azurblaue Seidenkapuze wieder "274 Stück · ~1106/Tag"; Auroraarmschienen "33 Stück · ~17/Tag" wirkt plausibel – also Ausreisser je Item, Herkunft belegen.
+ 609f (klein): Das Seitenfenster überdeckt den Vergleichs-Tooltip "Ausgerüstet" teilweise (Bild 15:21:33) – erledigt sich mit 609b (Fenster nicht zeigen).
+
 BEFUNDE SICHT-609 (Bild des Nutzers 07.12. 15:11, 0.65.609, Kaufen › Einkauf, Tooltip Azurblaue Seidenkapuze, Supervisor 07.12.2026 15:21):
  609a (HOCH, Entscheid 05.12. 19:33 – seit 0.65.579 offen): Tooltip zeigt weiter "Marktwert: Gehirn (9 % eigene Preise)". Verlangt: nur "Marktwert", nie "Gehirn" und
       nie "(x % eigene Preise)"; Quelle nur im Protokoll/Entwicklermodus. Test mit Gegenprobe (Textsuche im Tooltip aller Wege: Liste, Taschen, Markt, Händler).
