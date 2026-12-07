@@ -1,0 +1,53 @@
+AHSentinel 0.65.604 – umgesetzt, zur Prüfung
+Zeit 05:53 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Grundlage: Entscheid Nutzer 07.12. 05:04 (Sparbetrieb vorbei, Wecker stehen: intern alle
+15 Min. + stündlich send_later), Freigaben 17:28 (600b, 600c), 18:15 (600h), 18:28 (Gold/Std alle Beute), 18:30 (eine Textstelle Sniper.lua), Nutzer 17:23
+(Eintrag von Hand / Lager).
+Zip md5 9e3b690e. FULL 834/1 (s532: zweiter Klick auf Verkauft prüfte das alte Umschalten – durch 600h gewollt geändert, Test angepasst: zurück über Aktiv; danach s532 PASS, 12 Sprachen PASS). addon_check: OK, kein FEHLER.
+
+UMGESETZT
+1) Sniper.lua – NUR die freigegebene Stelle (Freigabe 18:30): Diag "SNIPER-SPERRE" am Ende der Sperre: "Ende: Vollscan beendet (ohne Ergebnis) nach x s"
+   wenn db.lastScanFail während der Sperre gesetzt wurde, sonst wie bisher "Ende: Vollscan fertig nach x s". diff gegen 0.65.603: genau 1 geänderte Zeile
+   + 1 Kommentarzeile darüber (Herkunft der Freigabe). UI_Sniper, Watcher, UI_Watcher, Seller, Buy: byte-gleich mit 0.65.603 (cmp).
+2) Gold/Std alle Beute (Entscheid 18:28): Books OnLootMsg ruft FarmNote/FarmSession:OnLoot auch für Art "quest" (Herstellen weiter nicht – aus eigener
+   Ware). BK:FarmRates zählt inflow loot+gather+quest; Stück ohne Wert (OpeningValue 0) als noPrice. FarmSession:Numbers n.noPrice (UnitForecast nil/0),
+   Live-Fenster Zeile 3 "… · n ohne Preis", Farm-Tooltip in der Buchhaltung "· n ohne Preis". Damit steht ein Questgegenstand ohne jeden Preis sichtbar da
+   statt still 0 (Plan "Questgegenstand ohne Preis": Anzeige n ohne Preis; Bewertung bleibt 0, bis ein Preis da ist – kein geschätzter Wert).
+3) SICHT-600h (Entscheid 18:15 "genau so"): Meine Auktionen: Aktualisieren | Aktiv (n) | Verkauft (n). Beschriftung fest, gewählter Knopf "> Text <",
+   Breite nach dem übersetzten Text. Aktiv n = sichtbare eigene Auktionen ohne verkaufte. Tooltip Verkauft ohne "Nochmal klicken: zurück" (neuer Schlüssel,
+   Übersetzungen aus dem alten Text ohne letzte Zeile).
+4) SICHT-600b: Kopf-Knopf Aktualisieren als Textknopf, Breite nach dem Text. ABWEICHUNG: Text "Neu laden" statt "Neu" – L["Neu"] ist schon der Knopf
+   "neue Liste" (Einkaufslisten); derselbe Schlüssel hätte beide Knöpfe in allen Sprachen gleich übersetzt. Bitte bestätigen oder anderen Text nennen.
+5) SICHT-600c Tooltip (Verzauberer, mit Kaufpreis): IMMER zwei Zeilen, fest Händler dann Entzaubern; die bessere farbig (grün ≥ 0, rot < 0) und gross
+   (bigText), die andere grau; ohne bestätigten Händlerpreis "Beim Händler: unbekannt (Preis nicht bestätigt)" grau.
+   ABWEICHUNGEN vom Plan 17:04 (bitte prüfen):
+   a) Kennzeichen "» " statt "►": ► (U+25BA) kommt im Addon nirgends vor und ist in den Spiel-Schriften (Friz Quadrata, koKR/zhCN/zhTW) nicht sicher
+      vorhanden (Kästchen statt Pfeil); » ist Latin-1. Eine Stelle (TT.BEST_MARK) – austauschbar.
+   b) Eine Zeile je Weg ("Beim Händler: Gewinn +13c") statt AddDoubleLine (Weg links, Betrag rechts): die Selbsttests im Spiel (TestRoutine T964,
+      T469/T470, GainWord an 6 Stellen) und 4 Sim-Szenarien lesen die Zeile als ganzen Text. Die zweispaltige Form ist ein eigener Umbau mit allen diesen
+      Prüfungen – auf Wunsch als eigener Punkt.
+   T964 angepasst: Entzaubern steht jetzt in beiden Fällen in Zeile 3 (Händler-Zeile davor) – Prüfung "gleiche Zeile für Gewinn und Verlust" bleibt.
+6) Eintrag von Hand / Lager (Nutzer 17:23) – BELEGT im Code:
+   - Ein Einkauf von Hand legt einen Posten in die Kostenbasis (db.cb, Put mit Herkunft "hand"): er zählt in "Lager (dieser Charakter): Einstand …" der
+     Buchhaltung und im Gewinn beim Verkauf.
+   - Der Reiter "Vermögen" (Extras:InventoryValue) zählt NUR gelesene Taschen und Bank aller Figuren – ein Eintrag von Hand erscheint dort nie. Das ist
+     die Stelle, an der ein Eintrag von Hand "nicht im Lager" ist (Verdacht, dass der Spieler dort geschaut hat – nicht gemessen).
+   - NEU: nach dem Speichern zweite Zeile im Fenster: "<Item>: im Lager n Stück – Kostenbasis jetzt Ø x" (n = BK:HaveCount: Taschen, Bank, Post-Anhänge,
+     eigene Auktionen dieser Figur; Ø = Einstand/Menge des Postens) bzw. "<Item>: nicht im Lager – zählt nur im Gewinn" bzw. "… – keine Kostenbasis mehr".
+   - "Fehlt im Lager, obwohl in der Tasche": dafür gibt es keinen Beleg im Code (HaveCount liest Taschen auch live mit GetItemCount); falls der Spieler
+     es so erlebt, bitte Item und Zeit – das Diag VON-HAND hat jede Buchung.
+7) Locales 12 Sprachen: 9 neue Texte (Aktiv (%d), Neu laden, %d ohne Preis, drei Lager-Meldungen, Händler unbekannt, Tooltip Aktiv, Tooltip Verkauft).
+   CHANGELOG EN/DE.
+
+TESTS
+- Neu s572_v604 (28 Prüfungen): (1) Sniper-Text fertig / beendet (ohne Ergebnis) mit Zeit; (2) Quest-Beute -> Art quest, FarmNote, FarmRates noPrice 3,
+  FarmSession noPrice 3; (3) Aktiv/Verkauft: Markierung, feste Beschriftung, Umschalten, Text passt, Knopfzeile endet im Fenster; (4) "Neu laden" ohne
+  Textur, Text passt; (5) Eintrag von Hand: "nicht im Lager", "im Lager 62 Stück – Ø 50c", Zurücksetzen leert, längste Meldung passt.
+- s369 erweitert um 600c (Reihenfolge, Kennzeichen, grosse Zeile, "unbekannt").
+- 12 Sprachen s572: alle PASS. s10_layout_fill 12 Sprachen: PASS.
+- Gegenprobe 0.65.603: s572 8 Fehler, s369 5 Fehler (erwartet).
+- Gezielt PASS: s1_tooltip, s2_undercut_modes/cancel, s10, s404_t750d, s523, s523b, s550–s559, s562, s565–s571.
+
+OFFEN / NÄCHSTE SCHRITTE
+- SICHT-600d Ursache: Diag BEUTE (seit 0.65.603) braucht einen Upload nach Farmen mit Ladebildschirm.
+- ROH-1C: Quelle der 1c in "Unter Ø30" messen (nächster Upload).
+- CurseForge nur nach OK des Nutzers aus dem Spieltest.
