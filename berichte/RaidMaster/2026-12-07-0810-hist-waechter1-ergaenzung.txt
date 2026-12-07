@@ -1,0 +1,35 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 08:10 (Zürich)
+Thema: HIST-WAECHTER1 Ergänzung Supervisor 07:53 (a) Nachziehen, (b) Speicher, (c) Antwort-Format – umgesetzt, zur Prüfung
+Zweig pruefung/waechter1 = e9ab457d (2 Commits: 5ac059af Wächter [Bericht 0759] + e9ab457d Ergänzung), diff gegen main 9 Dateien unter RaidMasterUploader/.
+md5 historie.py 9138a631, hist_train.py 2d3f07b9, hist_waechter.py e9e665d1. Tests 629 grün (ohne Cache).
+
+(a) NACHZIEHEN (historie.py, hist_train.py, hist_waechter.py):
+ - Ist für einen Markt 7d "fertig" und das ≥ 24 Std. her (NACHZIEH_ALTER), wählt run() ihn – NACH allen offenen Märkten der Haupt-range – zum Nachziehen:
+   range 7d (Stundenwerte), offen = alle Items, deren 7d-Abruf vor/gleich diesem "fertig" lag. Danach "fertig" frisch -> nächster Nachzieh-Tag; ist kein Item
+   offen, wird "fertig" trotzdem frisch gesetzt (sonst sofort wieder fällig – Test). Weitere fällige Märkte -> "weiter" (Kette).
+ - Nichts geht verloren: die neue Antwort wird mit der alten VEREINIGT (historie.vereine: series-Punkte nach t, neuere gewinnt bei gleichem t, übrige Felder
+   aus der neueren) – beim Zusammenführen UND im Leser des Trainings (Block, gemischte und Block-neu-Dateien). Damit wächst die 7d-Stundenreihe Tag für Tag.
+   Verhaltensänderung, bewusst: vorher ersetzte ein späterer Abruf den früheren (Test test_leser_neu_ersetzt_block_eintrag angepasst: Block + neu vereinigt).
+ - Wächter: "soll laufen" = offener Markt ODER Nachziehen fällig; Erfolg = Summe der Abrufzeiten im Index gestiegen (zählt auch nachgezogene Items);
+   "Alle Märkte fertig" bleibt 1× (Nachziehen setzt es nicht zurück).
+ - Last (Rechnung): Nachziehen aller Märkte ~31'000 Items/Tag; mit Schlüssel 285/Min. -> ~1,8 Std./Tag; OHNE Schlüssel ab 10.12. 28,5/Min. -> ~18 Std./Tag.
+ - Verdacht, zu messen: Speicher des Trainings wächst mit der Geschichte (heute 312 MB bei 7 Tagen; je Tag ~+1/7 bei gleicher Itemzahl). Darum (b).
+(b) SPEICHER (Wächter, jeder Lauf): Daten-Repo-Grösse (GitHub "size"), je Zweig historie* Summe der Dateien, grösste Datei -> Protokoll und waechter.json
+ "speicher". Meldung ab 70 % von 5 GB (Repo) bzw. 100 MB (Datei), höchstens 1× je Tag, mit dem Hinweis "verdichten planen – der Wächter löscht nie etwas".
+ Vorschlag zum Verdichten (erst bei Meldung, Entscheid Nutzer): Stundenpunkte älter als 30 Tage je Tag auf min/Median/Menge zusammenfassen (wie die 30d-
+ Tageswerte), in eigene Datei archiv/…, Original erst nach Abgleich löschen.
+(c) FORMAT (historie.py voller Lauf): Pflichtfelder einer 200-Antwort: Objekt, "series" (Liste, leer erlaubt), je Punkt "t" und "min" (min darf null sein).
+ Fehlen sie: Antwort NICHT gespeichert, Item bleibt offen; nach 3 solchen hintereinander Ende "FORMAT GEÄNDERT …", Ergebnis "format" (Lauf rot, kein
+ Selbst-Anstoss), index "format_geaendert" {zeit, fehlend, Schlüssel}; die nächste gute Antwort löscht den Merker. Der Wächter meldet "Format geändert
+ (Preisgeschichte, Markt …): fehlende Felder …" 1× je Ereignis und stösst mit den Pausen-Stufen weiter an (stoppt jeweils nach 3 Antworten, ohne Schaden).
+ Neue Felder (nicht im gespeicherten Schema): nur 1× je Lauf gemeldet, index "schema_neu", Daten werden gespeichert.
+TESTS neu: test_hist_nachziehen.py (13: vereine, Pflichtfelder, Nachziehen holt alle 60 + vereinigt 2 Punkte je Item, genau 24 Std., Stichtag inkl. gleicher
+ Sekunde, ohne offene fertig frisch, Leser vereinigt Block-neu-Dateien, Format stoppt/behält/Merker weg, 2 schlechte kein Stopp, neue Felder, run(): Nachziehen,
+ nächster Markt "weiter", Haupt-range geht vor); test_hist_waechter.py +5 (Nachziehen hält Kette, "alle fertig" 1×, Format 1× je Ereignis, Speicher 70 %
+ genau + 1× je Tag, Zweig-Grössen). test_hist_allianz Helfer index_fertig: "fertig" jetzt frisch (sonst wäre Nachziehen fällig).
+ Gegenproben (je zurückgedreht, __pycache__ gelöscht): ersetzen statt vereinen -> rot; Leser ersetzt -> rot; nie nachziehen -> 3; 25 statt 24 Std. -> 1;
+ Stichtag ignoriert -> 2; fertig nicht frisch -> 1; Format ignoriert -> 2; Merker bleibt -> 1; neue Felder still -> 1; Wächter ohne Nachziehen -> 1;
+ Speicher-Meldung mehrfach -> 1; Format-Meldung mehrfach -> 1. Wiederhergestellt, 629 grün.
+PINS nach Annahme: historie.yml + hist_waechter.yml -> derselbe Stand (historie.py ändert das Speichern: vereinigen; Format-Prüfung wirkt sofort auch im
+ laufenden 30d-Lauf – 30d-Antworten haben t/min, geprüft an Block h/0001); training.yml -> ebenfalls (Leser vereinigt) – sonst sieht das Training nach dem
+ ersten Nachziehen nur den alten Punkt je Item doppelt nicht, aber auch nicht die neuen Tage.

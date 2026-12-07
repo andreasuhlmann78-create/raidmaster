@@ -1,11 +1,11 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 07:59 · Uploader 2.3.44 · main 40302fc9 (Pin historie d21b84d7) · zur Abnahme: waechter1 5ac059af, lern-b ba5071ac, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
+## Stand 07.12.2026 08:10 · Uploader 2.3.44 · main 40302fc9 (Pin historie d21b84d7) · zur Abnahme: waechter1 e9ab457d (Wächter + Nachziehen/Speicher/Format), lern-b ba5071ac, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
+- 07.12. 08:10 HIST-WAECHTER1 Ergänzung (a)(b)(c) auf pruefung/waechter1 (Bericht 0810).
 - 07.12. 07:59 HIST-WAECHTER1 auf pruefung/waechter1; F gemessen (0753: Allianz/30d bringen nichts); STAFFEL 2a Liste (0748).
 - 07.12. 07:47 LERNSTRATEGIE B (Prüfstein AHledger) auf pruefung/lern-b; C gemessen (Bericht 0742: Lücke = Itemauswahl).
 - 07.12. 07:40 stufe1 + treffer1 auf main; Liste STAFFEL 2 (Bericht 0740). Neu: GEHIRN-LERNSTRATEGIE1 (C, B, A, E, D, F).
 - 07.12. 07:08 TRAIN-TREFFER auf pruefung/treffer1; Messung: gelernt ±10 % 49,8 %, ±20 % 66,2 %, ±50 % 87,3 % (Bericht 0708).
-- 07.12. 06:51 kette1 auf main (Bericht 0651); Befund HIST-TEMPO2-STUFE (2-s-Untergrenze) auf pruefung/stufe1.
   Berichte 0645 (Umsetzung) und 0710 (main).
 - Uploader 2.3.37 (zentraler Abruf) angenommen 05:10, fast-forward main 03f08be9. Zeitplan Job-Repo 17 * * * * (Supervisor).
 - UP-FREMD-VERLAUF + Nachtragen angenommen (07:05/07:00), main 81afaf6b; 7 alte Stände eingespielt (Supervisor), Zweig verlauf läuft.
