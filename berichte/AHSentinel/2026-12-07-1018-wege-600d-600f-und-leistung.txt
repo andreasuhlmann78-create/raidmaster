@@ -1,0 +1,23 @@
+AHSentinel – Arbeit ohne Spieldaten (Hinweis Supervisor 07.12. 10:06): Testabdeckung Wege 600d/600f + Leistungsmessung s261/s264 – Bericht
+Zeit 10:18 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Keine neue Version (nur Tests, Branch ahs-tests-vorab).
+
+1) NEUER TEST s577_weg_haendler_farmen_verkauf (9 Prüfungen) – der ganze Weg aus dem Upload 06.12. nachgebaut:
+   Händler offen, Fenster zu ohne MERCHANT_CLOSED -> 3 Stück Beute + 394 Mob-Gold -> nächster Händler verkauft die 3 Stück für 150.
+   0.65.608: Beute "loot", Mob-Gold "beute", Posten 3, Verkauf bt "loot" free 0, "Herkunft unbekannt" 0 -> PASS.
+   Gegenprobe 0.65.604: Beute nil (anderer Weg), Mob-Gold "haendler", Posten 0, Verkauf free 3, "Herkunft unbekannt" 150 = genau das Bild aus 600f
+   (5 Fehler). Damit ist der Mechanismus im Sim belegt; ob er im Spiel die Ursache war, zeigt HAENDLER-HAENGT im nächsten Upload.
+
+2) LEISTUNG s261/s264 (allein gemessen, je 3 Läufe, 0.65.608)
+   - s261_watch_de_load: längstes Bild 7 / 8 / 6 ms (Grenze im Test bestanden).
+   - s264_pd7_portions (7165 Items × 150 Einträge): längster Schritt 8,3 / 10,8 / 8,1 ms, längstes Bild 8,4 / 10,9 / 8,2 ms (Grenze 16 ms). Unter Last
+     (FULL mit 2 Arbeitern) früher 16,9 ms.
+   - Zerlegung eines Schritts (eigene Messung, 300 Items): je Item Flat 0,001 · NeedsCompact 0,002 · ToRows 0,058 · CompactHistory 0,067 · ToFlat 0,044 ms
+     = 0,17 ms; einzelnes Item höchstens 2,3 ms. Der Schritt mit 8–11 ms ist also NICHT die Rechnung, sondern die Speicherbereinigung, die in diesen
+     Schritt fällt (ToRows baut je Item 150 Tabellen = Müll). Verdacht, zu messen im Spiel: dort gleiches Muster (Diag pd7 "längster Schritt").
+   - Möglicher Umbau (nur auf Wunsch, kein Auftrag): CompactHistory direkt auf der flachen Liste (ohne 150 Tabellen je Item) -> weniger Müll, kürzere
+     Bereinigung. Gewinn vorher im Sim messen (Ziel: längster Schritt < 5 ms auch unter Last).
+   - s272 T647 (Testroutine "alles"): nur unter Last langsamer, allein PASS (bekannt seit 0.65.603) – keine neue Messung nötig.
+
+3) "Aufräumen alter Befunde mit ANGENOMMEN": offen-ahsentinel.txt ändert nur die Prüf-Sitzung (CLAUDE.md). Aus meiner Sicht abgeschlossen und zum
+   Aufräumen bereit: SICHT-593d/593f (0.65.595), 600a (602), 600b/600c/600h/600i (603/604), 600g (606), 600e (607), Eintrag von Hand + Lager-Meldung (604),
+   Klick-Kauf (600, Spielprobe offen). Offen bleiben: 600d (Messung), 600f Seelenstaub (Messung), 593e/ROH-1C (Messung UNTER30), Startdatei.
