@@ -1,4 +1,6 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
+ABNAHME 0.65.606 (600g Rest: Briefkasten-Stand in "Verkauft") – Supervisor 07.12. 07:12: ANGENOMMEN. md5 e9ddef29 = Bericht; geändert nur UI_Auctions.lua (+ Locales,
+  Version, CHANGELOG); SN gleich 605 (cmp). s574 PASS 6, Gegenprobe 605 FAIL 2 (eigener Lauf). 600g damit abgeschlossen. Plan 600e ist seit 07:00 freigegeben (siehe unten).
 ABNAHME 0.65.605 + FREIGABE PLAN 600e – Supervisor 07.12. 06:48:
   0.65.605 ANGENOMMEN: md5 b47fb6f9 = Bericht; geändert nur Books.lua (+ Version/TOC/CHANGELOG), SN gleich 604 (cmp). s573_haendler_haengt PASS 21, Gegenprobe
   604 FAIL 11 (eigener Lauf). 600f auf den Kupfer erklärt (43 575c = 4g35s75 = Händlerverkäufe Figur-B aus Sitzung 3/4) = Folge von 600d – überzeugend.
