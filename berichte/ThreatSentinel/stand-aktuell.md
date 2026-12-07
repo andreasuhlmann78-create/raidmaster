@@ -1,21 +1,22 @@
 # Stand ThreatSentinel
 
-## Stand 29.11.2026 09:36 · Version 2.5.34 (Testversion, nur announce/) · download/ = 2.5.33 (angenommen)
-2.5.34 = TS-M1-LAGE1: Gruppe = Mitspieler ohne Spieler (GetNumGroupMembers, groupV 2), S/G/R/?, DD-Klassen ohne Rolle -> D (nur Messung),
-2.5.33-Zähler -> m1.lagenAlt, Ringpuffer-Kämpfe belegbar neu gezählt (M1.MigrateLagen, lagenV 2, lagenMig). Test T-M1e.
-announce md5 dac1793ed81c96237db4174865b831fc · Commit da573822 · Bericht 2026-11-29-0934-version-2.5.34-ts-m1-lage1.txt.
-Daten 29.11. 09:09: 2.5.33 fehlerfrei (37 Kämpfe, errors 0, Kosten max 0,14 ms), Zugriff sit=l det=g; tMe draussen lesbar (Verdacht: Instanz geschützt).
+## Stand 07.12.2026 05:18 · Version 2.5.34 (ANGENOMMEN 29.11. 09:55, liegt in download/ seit 07.12. 05:16, Commit 171158a9, Workflow grün)
+2.5.34 = TS-M1-LAGE1 (Gruppe ohne Spieler, S/G/R/?, DD-Klassen ohne Rolle -> D, Umbuchung). Im Spiel belegt: allein S, Gruppe G (Nutzer 29.11. 10:48).
+Spieltest 06.12.: 0 Fehler, 16 Prüfungen nur als Tank in Instanz prüfbar (kein Befund).
+Werkzeuge jetzt unter /home/claude/werkzeug/ (publish.sh = nur announce/, freigeben.sh <Version> = nach download/); altes Scratchpad ausser Gebrauch.
 
 ## Gerade in Arbeit
 Nichts.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei neuer Version: publish.sh (nur announce/), nach "ANGENOMMEN" freigeben.sh <Version>, Workflow grün prüfen.
+1. Bei neuer Version: /home/claude/werkzeug/publish.sh (nur announce/), nach "ANGENOMMEN" freigeben.sh <Version>, Workflow grün prüfen.
 2. Mit neuen Messdaten (Uploader): Ziel je 10 Kämpfe Tank und DD in Instanz, Schlachtzug – Auswertung je Lage im Bericht.
    KEIN Code an der Anzeige bis zum Entscheid des Nutzers.
 3. SPÄTER: gemeinsame Befehlsliste (CH-G) erst auf Anweisung.
 
 ## Offen beim Nutzer
+- Selbsttest als TANK (Verteidigungshaltung) in einer Instanz: 16 offene Prüfungen (Aggroverlust, Zurückholen, Plaketten, Töne, Spott)
+  und Instanz-Kämpfe für die Messung TS-M1-c.
 - Prüflisten-Punkt M1 in WoW Forever: /ts messung kampf, EIN Gegner 5 s, dann /ts messung kampf + 3 oder mehr Gegner, dann /reload.
 - Abnahme SYNC-ROLLE im Gruppenspiel mit älterer Version; Stufe-3-Messung (Era/TBC, Entwicklermodus, Kampf); Prüfliste OPT.
 

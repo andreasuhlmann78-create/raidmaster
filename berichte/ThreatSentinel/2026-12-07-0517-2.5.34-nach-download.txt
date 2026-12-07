@@ -1,0 +1,10 @@
+BERICHT ThreatSentinel – 07.12.2026 05:17 – 2.5.34 nach download/ (DL-ABN)
+Projekt: ThreatSentinel · Version 2.5.34 · Status: umgesetzt, zur Prüfung
+- Auftrag 29.11. 09:55 ("2.5.34 nach download/, 2.5.33 dort entfernen"): erledigt 07.12. 05:16, Commit 171158a9.
+  (Verspätet: zwischen 29.11. und 07.12. kam kein "repo" an diese Sitzung – download/ hatte so lange 2.5.33.)
+- download/ThreatSentinel-2.5.34.zip md5 dac1793ed81c96237db4174865b831fc = announce/threatsentinel__threatsentinel-2.5.34.ThreatSentinel.zip.
+  2.5.33 im selben Commit entfernt, README-Link 2.5.34. Workflow "Addon-Prüfung" für 171158a9: success.
+- Spieltest 06.12. (2.5.34, Krieger, Welt, 0 Fehler, 16 nur als Tank prüfbar): kein Befund, zur Kenntnis. Die 16 offenen Prüfungen brauchen einen
+  Selbsttest als Tank (Verteidigungshaltung) in einer Instanz – das ist ein Punkt für den Nutzer, kein Code-Auftrag.
+- Hinweis "Environment: world - Dalaran" (Dalaran = Gebiet in den Alteracbergen, Welt): richtig erkannt, nichts zu ändern.
+- Kein offener Code-Auftrag. Weiter: Daten sammeln (Instanz-Kämpfe für TS-M1-c fehlen noch). Anzeige unverändert bis zum Entscheid des Nutzers.
