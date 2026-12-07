@@ -259,6 +259,7 @@ class Training:
         faelle = sm.fertig()
         erg = trainieren(faelle)
         t_verlauf = self.clock() - t0
+        t_verlauf_mb = speicher_spitze_mb()                                   # TRAIN-SPEICHER: Spitze nach dem Verlauf-Training
         erg["modell3"] = self._modell3(faelle, sm, neuester)
         erg.update({"format": 1, "stand": int(neuester), "ohne_volles_fenster": sm.ohne_fenster, "fenster_min_werte": FENSTER_MIN_WERTE, "gerechnet": int(self.clock()), "staende": sm.staende, "staende_9_felder": felder9,
                     "stichprobe_k": k, "items": len(sm.reihen), "dauer_lesen_s": round(t_lesen, 1), "dauer_s": round(self.clock() - t0, 1),
@@ -305,6 +306,9 @@ class Training:
         self.log("Training Laufzeit (s): Verlauf-Training " + f"{t_verlauf:.0f}; " + ", ".join(f"{k} {v:.0f}" for k, v in lz.items())
                  + (" – darin feste Menge: " + ", ".join(f"{k} {v:.0f}" for k, v in teile_f.items()) if teile_f else "")
                  + f"; gesamt {erg['dauer_s']:.0f}.")
+        spm = m3.get("speicher_mb") or {}
+        self.log("Training Speicher-Spitze (MB, bis Ende des Teils): Verlauf-Training " + f"{t_verlauf_mb}; "
+                 + ", ".join(f"{k} {v}" for k, v in spm.items()) + f"; Grenze {SPEICHER_GRENZE_MB[0] or 'keine'}.")
         return "uebernommen" if erg.get("uebernommen") or m3.get("uebernommen") else "gerechnet"
 
     def _klassen(self) -> dict[int, str]:
@@ -359,11 +363,22 @@ class Training:
         lz: dict[str, float] = {}                                          # HINWEIS TRAIN-LAUFZEIT: Laufzeit je Teil
         uhr = [self.clock()]
 
+        sp: dict[str, int] = {}                                           # BEFUND TRAIN-SPEICHER: Speicher-Spitze je Teil (MB)
+
         def schritt(name):
             jetzt = self.clock()
             lz[name] = round(jetzt - uhr[0], 1)
             uhr[0] = jetzt
-        faelle_alle, info = hist_train.lies_historie(self.api, self.log, min_werte=1)   # Entscheid 08:19: ALLE Items (ab 1 Punkt im Fenster)
+            sp[name] = speicher_spitze_mb()
+        import hist_fest
+        von, bis = hist_fest.PRUEFMENGE["von"], hist_fest.PRUEFMENGE["bis"]
+        # BEFUND TRAIN-SPEICHER (2): ausserhalb der festen Menge nur jede LERN_SCHRITT-te Stunde behalten (beim LESEN, je Item – die Spitze sinkt);
+        # die feste Menge bleibt vollständig (V1 vergleichbar). Beleg lokal 07.12.: jede 2. Stunde -> Kandidat 10,15 % wie mit allen Stunden.
+        # Das tägliche Nachziehen lässt die Geschichte wachsen (Beleg: 7d "fertig" 07.12. 10:29 UTC -> 821'762 -> 1'055'372 Fälle): ausserhalb der
+        # festen Menge nur die letzten LERN_TAGE Tage -> die Spitze bleibt beschränkt.
+        ab = int(self.clock()) - LERN_TAGE * 86400
+        faelle_alle, info = hist_train.lies_historie(self.api, self.log, min_werte=1,   # Entscheid 08:19: ALLE Items (ab 1 Punkt im Fenster)
+                                                     behalten=lambda t: von <= t < bis or (t >= ab and (t // 3600) % LERN_SCHRITT == 0))
         schritt("laden_geschichte")
         faelle_h = [f for f in faelle_alle if f[10] >= hist_train.FENSTER_MIN_WERTE]   # bisherige Rechnung unverändert (dichte Fälle)
         preise = info.pop("preise_je_item", None)                           # TRAIN-TREFFER: nur Messung, nicht ins Ergebnis
@@ -381,29 +396,24 @@ class Training:
         try:                                                                   # ITEM-KLASSE: nur messen (Plan 0335), stoppt nichts
             kl = self._klassen()
             m3["item_klasse"] = hist_train.klassen_messen(faelle_h, m3, kl)
+        except MemoryError:                                                    # TRAIN-SPEICHER: nie verschlucken -> sauberer Abbruch in run()
+            raise
         except Exception as e:  # noqa: BLE001
             self.log(f"Training: Item-Klasse – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne Klassen weiter.")
             m3["item_klasse"] = {"gemessen": False, "fehler": type(e).__name__}
         schritt("klassen")
         try:                                                                   # MESSAUFTRAG TRAIN-TREFFER: nur messen, stoppt nichts
             m3["treffer"] = hist_train.treffer(faelle_h, m3, kl, preise)
+        except MemoryError:                                                    # TRAIN-SPEICHER: nie verschlucken -> sauberer Abbruch in run()
+            raise
         except Exception as e:  # noqa: BLE001
             self.log(f"Training: Treffer – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne Treffer weiter.")
             m3["treffer"] = {"gemessen": False, "grund": type(e).__name__}
-        try:                                                                   # LERNSTRATEGIE A/E (+ F nur gemessen): feste Menge entscheidet
-            import hist_fest
-            allianz = []
-            try:
-                import historie
-                import maerkte
-                for mk in maerkte.FEST:
-                    a, _i = hist_train.lies_historie(self.api, lambda *_: None, min_werte=1, zweig=historie.zweig_fuer(mk))
-                    allianz += [f for f in a if f[0] + 25 * 3600 < hist_fest.PRUEFMENGE["von"]]
-            except Exception as e:  # noqa: BLE001
-                self.log(f"Training: Allianz-Fälle nicht lesbar ({type(e).__name__}) – ohne Allianz-Messung.")
-            schritt("treffer_und_allianz_laden")
-            fest = hist_fest.lauf(faelle_alle, alt.get("fest"), kl, allianz)
-            del allianz
+        try:                                                                   # LERNSTRATEGIE A/E: feste Menge entscheidet
+            # BEFUND TRAIN-SPEICHER (2): die Allianz-Messung (F, nur gemessen, nie übernommen) ist NICHT mehr im Training – sie brauchte ~370 MB
+            # (Messung 07.12.: Spitze 818 MB mit, 447 MB ohne). Ergebnis F steht im Bericht 0753/0929; eine getrennte Messung wäre ein eigener Ablauf.
+            schritt("treffer")
+            fest = hist_fest.lauf(faelle_alle, alt.get("fest"), kl, None)
             schritt("feste_menge")
             m3["grund_vorher"] = m3.get("grund")
             if fest.get("uebernommen"):                                      # Verlauf-Tor bleibt als Veto (eigene Scans/Verlauf, Bericht C)
@@ -417,6 +427,8 @@ class Training:
             m3["betrieb"] = fest.get("betrieb")
             m3["uebernommen"] = bool(fest.get("betrieb") and fest["betrieb"].get("von") != hist_fest.START["von"])
             m3["grund"] = "feste Menge: " + str(fest.get("grund"))
+        except MemoryError:                                                    # TRAIN-SPEICHER: nie verschlucken -> sauberer Abbruch in run()
+            raise
         except Exception as e:  # noqa: BLE001
             self.log(f"Training: feste Menge – Fehler ({type(e).__name__}: {str(e)[:200]}) – Regel wie bisher.")
         m3["faelle_alle"] = len(faelle_alle)
@@ -430,18 +442,76 @@ class Training:
             m3["m7"] = {str(i): m for i in sm.reihen if (m := sm.m7(i, neuester))}
         schritt("rest")
         m3["laufzeit_s"] = lz
+        m3["speicher_mb"] = sp
         m3["dauer_s"] = round(self.clock() - t1, 1)
         return m3
 
 
-def run(env=None, clock=time.time, log=print) -> str:
+LERN_SCHRITT = 2                       # BEFUND TRAIN-SPEICHER: ausserhalb der festen Menge jede 2. Stunde
+LERN_TAGE = 10                         # BEFUND TRAIN-SPEICHER: ausserhalb der festen Menge nur die letzten 10 Tage
+SPEICHER_ANTEIL = 0.5                  # BEFUND TRAIN-SPEICHER (3): höchstens 50 % des beim Start freien Speichers
+SPEICHER_GRENZE_MB = [0]               # gesetzte Grenze (für die Protokollzeile)
+
+
+def speicher_spitze_mb() -> int:
+    """Höchster belegter Speicher (RSS) dieses Ablaufs bisher, MB."""
+    try:
+        import resource
+        return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
+    except (ImportError, OSError):
+        return 0
+
+
+def _kb(datei: str, feld: str) -> int | None:
+    try:
+        with open(datei, encoding="ascii") as f:
+            for zeile in f:
+                if zeile.startswith(feld + ":"):
+                    return int(zeile.split()[1])
+    except (OSError, ValueError, IndexError):
+        return None
+    return None
+
+
+def speicher_grenze(env, log) -> int | None:
+    """BEFUND TRAIN-SPEICHER (3): Grenze für den eigenen Adressraum = jetziger Adressraum + SPEICHER_ANTEIL × MemAvailable (oder TRAIN_SPEICHER_MB).
+    Wird sie erreicht, meldet Python MemoryError statt dass der Server den Ablauf (und womöglich den Bot) mit "Killed" beendet. None = nicht setzbar."""
+    try:
+        import resource
+    except ImportError:
+        return None
+    frei = _kb("/proc/meminfo", "MemAvailable")
+    jetzt = _kb("/proc/self/status", "VmSize")
+    if frei is None or jetzt is None:
+        return None
+    budget_kb = int(env.get("TRAIN_SPEICHER_MB") or 0) * 1024 or int(frei * SPEICHER_ANTEIL)
+    grenze = (jetzt + budget_kb) * 1024
+    try:
+        resource.setrlimit(resource.RLIMIT_AS, (grenze, resource.getrlimit(resource.RLIMIT_AS)[1]))
+    except (ValueError, OSError) as e:
+        log(f"Training: Speicher-Grenze nicht setzbar ({type(e).__name__}) – ohne Grenze.")
+        return None
+    SPEICHER_GRENZE_MB[0] = budget_kb // 1024
+    quelle = "fest eingestellt (TRAIN_SPEICHER_MB)" if env.get("TRAIN_SPEICHER_MB") else f"{int(SPEICHER_ANTEIL * 100)} % des freien"
+    log(f"Training: Speicher frei {frei // 1024} MB, Grenze für dieses Training {budget_kb // 1024} MB ({quelle}).")
+    return budget_kb // 1024
+
+
+def run(env=None, clock=time.time, log=print, grenze_setzen=True) -> str:
     env = os.environ if env is None else env
     repo, token = env.get("DATEN_REPO") or "", env.get("DATEN_TOKEN") or ""
     if not repo or not token:
         log("Fehler: DATEN_REPO und DATEN_TOKEN fehlen.")
         return "fehler"
-    return Training(daten.GitHubAPI(repo, token), clock=clock, log=log).lauf()
+    if grenze_setzen:
+        speicher_grenze(env, log)
+    try:
+        return Training(daten.GitHubAPI(repo, token), clock=clock, log=log).lauf()
+    except MemoryError:
+        log(f"Training ABGEBROCHEN: Speicher knapp (Grenze {SPEICHER_GRENZE_MB[0]} MB = {int(SPEICHER_ANTEIL * 100)} % des freien Speichers, "
+            f"Spitze {speicher_spitze_mb()} MB) – nichts gespeichert, der Betrieb bleibt beim letzten Training.")
+        return "speicher"
 
 
 if __name__ == "__main__":
-    sys.exit(1 if run() == "fehler" else 0)
+    sys.exit(1 if run() in ("fehler", "speicher") else 0)

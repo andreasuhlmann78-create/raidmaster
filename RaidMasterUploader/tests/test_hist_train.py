@@ -140,9 +140,12 @@ class ImJob(unittest.TestCase):
         self.api = daten.GitHubAPI(self.gh.repo, TOKEN)
         self.gh.refs["main"] = "0" * 40
         self.logs: list[str] = []
+        self.lern_schritt = training.LERN_SCHRITT
+        training.LERN_SCHRITT = 1                                                       # kleine Testdaten: nicht ausdünnen (eigener Test: test_train_speicher)
 
     def tearDown(self):
         daten.urllib.request.urlopen = self.orig
+        training.LERN_SCHRITT = self.lern_schritt
 
     def historie(self, wert):
         """30 Items × 170 Stunden; min springt im 3-Std.-Takt, m7 bleibt stabil – Wahrheit nach wert()."""
