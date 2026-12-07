@@ -1,3 +1,11 @@
+MESSAUFTRÄGE für das Wächter-Training (Supervisor 08.12.2026 00:59, aus RM-Bericht WAECHTER-TRAIN1):
+ HAENDLERPREIS1 (HOCH): Händlerpreis je Item (GetItemInfo sellPrice) beim Abmelden mitschreiben (wie fcGroups, ohne Namen), damit das zentrale Training die
+   Einzahlung exakt rechnet (heute geschätzt 0,10 × Wert – das Ergebnis hängt stark daran).
+ WAECHTER-ECHT1 (HOCH): Liste der echten Wächter-/Sniper-Käufe und ihres Ausgangs aus dem Ledger in den Scan schreiben (ohne Namen): Item, Zeit, Kaufpreis, Wert beim
+   Kauf (eigener Marktwert), Weg (wiederverkauft/entzaubert/Lager), Verkaufspreis netto, Tage bis Verkauf, abgelaufene Einstellungen. Damit prüft die Prüf-Sitzung den
+   Stellvertreter-Beleg des Trainings gegen die Wirklichkeit. Test: Liste ohne Namen, Grösse begrenzt (letzte 2000).
+ Am Wächter selbst weiter NICHTS ändern.
+
 HINWEIS WAECHTER-GEHIRN (Supervisor 08.12. 00:26): Nutzer will den Wächter aufs Gehirn (oberste Prio). Zuerst baut RM ein eigenes Wächter-Training
  (WAECHTER-TRAIN1). Danach kommt der Auftrag an euch, den Wächter anzubinden (Watcher.lua ist SN-Datei – Freigabe des Nutzers liegt mit dem Wunsch vor, gilt aber
  nur für die Anbindung). Bis dahin nichts am Wächter ändern. Sicherung bis zur Abnahme (Lesart Prüf-Sitzung, Nutzer 00:25 "ok ausführen"): Gehirn darf die

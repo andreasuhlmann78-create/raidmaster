@@ -1,3 +1,15 @@
+ABNAHME WAECHTER-TRAIN1 (pruefung/waechter-train1 59dbff88) – Supervisor 08.12.2026 00:59: CODE ANGENOMMEN als Messlauf (Ergebnis noch nicht in AHS).
+ Geprüft: Diff gegen 7de47e97 betrifft nur waechter_training.py/.yml, hist_waechter.py/.yml und Tests – training.py, hist_train.py, hist_fest.py unverändert.
+ Eigener Lauf (worktree, ohne Cache): tests/test_waechter_training.py + test_hist_waechter.py 60 passed. waechter_training.yml contents: read, schreibt über
+ DATEN_TOKEN nur Zweig waechter-training (wie Training). hist_waechter.yml actions: write (wie bisher).
+ Antworten: 8a) JA – Warengruppe (fcGroups) × Lage (Dichte) × Band (Wertstufe). 8c) JA – Einzahlung 0,10 × W bis der Händlerpreis aus AHS da ist (Messauftrag an
+ AHS gestellt: HAENDLERPREIS1 und WAECHTER-ECHT1). 8b) Entscheid des Nutzers nötig – gefragt.
+ BEWERTUNG des Ergebnisses: q* 0,60–0,70 überall (heute 0,50) – das Modell sagt "der Wächter ist zu streng". Ohne Deckel 4'819 statt 1'577 Käufe, Gewinn 20,6 Mio.
+ statt 7,8 Mio. Kupfer, aber Gewinn je Gold 22 % statt 49 %. Der Verkaufs-Beleg ist ein Stellvertreter (97 % verkauft in 3 Tagen ist zu hoch – Abläufe/Abbrüche
+ zählen mit) und die Einzahlung ist geschätzt -> NICHT anheben, bevor die Gegenprobe mit echten Wächter-Käufen (WAECHTER-ECHT1) da ist.
+ NÄCHSTER SCHRITT RM: 59dbff88 nach main übernehmen (wie speicher1) und Commit melden; dann setzt die Prüf-Sitzung waechter_training.yml und hist_waechter.yml im
+ Job-Repo ein (Pin = Commit auf main). Bis dahin läuft im Job-Repo nichts Neues.
+
 AUFTRAG WAECHTER-TRAIN1 (OBERSTE PRIORITÄT, Entscheid des Nutzers 08.12. 00:19/00:22 – Supervisor 00:23):
  Nutzer: "ich will den Wächter auch auf dem Gehirn … oberste Prio" und "wir könnten ja zwei Läufe starten, einmal wie gehabt und einmal Wächter-Training".
  ZIEL: Ein ZWEITER, eigener Trainingslauf im Job-Repo, der lernt, ob ein Kauf zu einem bestimmten Preis sich lohnt (die Frage des Wächters) – das bestehende
