@@ -2,9 +2,10 @@
 # Eigener Ablauf (NICHT im stündlichen Job). Tempo: 95 % der AHledger-Grenze (ohne Schlüssel bis 09.12. 285/Min., ab 10.12. 28,5/Min.; mit Schlüssel 285/Min.),
 # höchstens 2 gleichzeitige Abrufe mit EINEM Takt; in den Minuten 15–19 jeder Stunde (UTC) keine neuen Abrufe (Stunden-Job :17 ruft dann AHledger).
 # Reihenfolge der Märkte: unser Markt, dann die vier EU-Allianz-Märkte (waehle_markt), je Markt eigener Zweig im PRIVATEN Daten-Repo.
-# KETTE (HIST-VOLLGAS1 (2)): endet ein Lauf mit "weiter" (Zeitgrenze / Grenze je Lauf), stösst er den nächsten Lauf SELBST an. Bei "fertig",
-# "keine_tabelle", "gebremst", "fehler" oder ohne Ergebnis: KEIN Anstoss -> nie eine Endlosschleife (der Ablauf kann nur "weiter" melden, wenn er Items
-# geholt hat und noch offene übrig sind). concurrency verhindert zwei gleichzeitige Läufe; ein angestossener Lauf wartet, bis dieser fertig ist.
+# KETTE (HIST-VOLLGAS1 (2), HIST-KETTE): endet ein Lauf mit "weiter", stösst er den nächsten Lauf SELBST an. "weiter" heisst: Zeitgrenze / Grenze je
+# Lauf, ODER Markt fertig und ein anderer Markt mit Tabelle noch offen (MARKTWECHSEL), ODER "3 Fehler hintereinander" (FEHLER: der nächste Lauf wartet
+# 5 Min. und holt mit Takt ×2). Bei "fertig" (kein Markt mehr offen), "keine_tabelle", "gebremst" (403/404/3× 429), "gestoppt" (3 Fehler-Abbrüche in Folge
+# ohne Erfolg – Lauf rot = Meldung), "fehler" oder ohne Ergebnis: KEIN Anstoss -> nie eine Endlosschleife. concurrency verhindert zwei gleichzeitige Läufe; ein angestossener Lauf wartet, bis dieser fertig ist.
 # range: ohne Geheimnis AHLEDGER_KEY 7d (Stundenwerte), mit Schlüssel 30d. Der Schlüssel geht nur in den Kopf "Authorization: Bearer …", nie ins Protokoll.
 # Vorlage – der Supervisor setzt sie im Job-Repo ein (RAIDMASTER_COMMIT ersetzen) und stösst den ersten Lauf an.
 name: AHledger Preisgeschichte (Kette)
@@ -18,7 +19,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   holen:
-    runs-on: ${{ vars.RUNNER_LANG || 'ubuntu-latest' }}
+    runs-on: ${{ vars.RUNNER_LANG && fromJSON(vars.RUNNER_LANG) || 'ubuntu-latest' }}   # Variable ist ein JSON-Feld (Befund Supervisor 06.12. 08:33)
     timeout-minutes: 25
     steps:
       - name: Uploader-Code (fester Stand)
@@ -40,4 +41,7 @@ jobs:
         if: ${{ success() && steps.lauf.outputs.ergebnis == 'weiter' }}
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run historie.yml --repo "${{ github.repository }}" --ref "${{ github.ref_name }}"
+        run: |                                # mit curl wie der Training-Anstoss in ahledger.yml (gh ist auf dem Bot-Server nicht belegt)
+          curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/historie.yml/dispatches" \
+            -d '{"ref":"${{ github.ref_name }}"}'

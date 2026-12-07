@@ -31,6 +31,12 @@ Tempo (Entscheid Nutzer 05.12. 19:50 "zuerst die 300 wichtigsten, danach stückw
     Stunden-Job AHledger ruft (gewählt statt 280/Min.: wirkt auch ab 10.12., wo 28,5 + 5 Abrufe des Stunden-Jobs über 30 lägen). Jede 429/503: Takt ×2,
     Retry-After abwarten; 3× -> Lauf endet, ALT_DAUER (24 Std.) der alte Takt (HIST-TAKT). Zwischensicherung alle 500. Ergebnis über GITHUB_OUTPUT
     ("ergebnis=…"); historie.yml stösst NUR bei "weiter" den nächsten Lauf an (Kette ohne Pause, nie endlos).
+  * HIST-KETTE (Befunde Supervisor 06.12. 10:27 MARKTWECHSEL, 07.12. 05:01 FEHLER): ist ein Markt fertig, meldet run() "weiter", solange waehle_markt()
+    noch einen ANDEREN offenen Markt mit Tabelle findet ("fertig" nur, wenn keiner mehr offen ist). "3 Fehler hintereinander" beendet nur den Lauf: Ergebnis
+    "weiter", der nächste Lauf wartet FEHLER_PAUSE (5 Min.) und holt mit Takt ×2; erst nach KETTE_FEHLER_MAX (3) Fehler-Abbrüchen in Folge OHNE einen
+    Erfolg dazwischen "gestoppt" (Lauf rot = Meldung). Ein Lauf mit Erfolg ohne Fehler-Abbruch setzt Zähler/Pause/Faktor zurück; endet ein Lauf mit Erfolgen
+    im Fehler-Abbruch, zählt er als 1. der Folge (Takt ×2 ab 1). Je Lauf Tempo-Messwerte im Protokoll; Median der
+    letzten 50 Antworten > 1,5 s -> 1 gleichzeitiger Abruf, < 1,0 s -> wieder 2 (Befund TEMPO).
   * AHL-HIST1-502b: bricht ein Lauf an einem Fehler ab (z. B. GitHub 5xx nach allen Wiederholungen), werden die schon geholten Items vorher gesichert.
   * Je Lauf zusätzlich höchstens MAX_DAUER Sekunden (Workflow-Grenze 25 Min.); kein Abruf beginnt an oder nach der Grenze (Pause eingerechnet).
 Ablauf (eigener Ablauf historie.yml, NICHT im stündlichen Job – passt nicht in dessen 5-Min.-Rahmen):
@@ -52,6 +58,7 @@ import calendar
 import concurrent.futures
 import gzip
 import json
+import math
 import os
 import sys
 import time
@@ -88,6 +95,15 @@ SICHERN_ALLE_VOLL = 500
 REST_JE_LAUF_VOLL = 20000          # praktisch unbegrenzt – die Zeitgrenze MAX_DAUER begrenzt
 VOLL_429_MAX = 3                   # 3× 429/503 in einem Lauf -> Lauf endet, danach ALT_DAUER lang der alte Takt (HIST-TAKT)
 ALT_DAUER = 24 * 3600              # keine Sperre ohne Zeitlimit (Oberste Direktive)
+# HIST-KETTE-FEHLER (Supervisor 07.12. 05:01): "3 Fehler hintereinander" beendet nur den LAUF, nicht die Kette – nächster Lauf nach FEHLER_PAUSE mit Takt ×2
+# (index "takt_faktor", höchstens TAKT_FAKTOR_MAX); erst nach KETTE_FEHLER_MAX solchen Abbrüchen IN FOLGE stoppt die Kette (Ergebnis "gestoppt", Lauf rot).
+# Ein Lauf mit mindestens einem Erfolg setzt die Folge zurück (ohne Fehler-Abbruch auf 0, mit Fehler-Abbruch auf 1) – keine Bremse ohne Ende.
+KETTE_FEHLER_MAX = 3
+FEHLER_PAUSE = 300                 # Sekunden (5 Min.), am Anfang des nächsten Laufs abgewartet
+TAKT_FAKTOR_MAX = 8.0
+# Befund HIST-VOLLGAS1-TEMPO (Supervisor 06.12. 13:35): Median der letzten LANGSAM_FENSTER Antworten > LANGSAM_MEDIAN -> nur noch 1 gleichzeitiger Abruf;
+# fällt er unter SCHNELL_MEDIAN, wieder PARALLEL. Geprüft alle 10 Antworten.
+LANGSAM_FENSTER, LANGSAM_MEDIAN, SCHNELL_MEDIAN = 50, 1.5, 1.0
 
 
 def rate_je_minute(now: float, mit_schluessel: bool) -> float:
@@ -381,6 +397,7 @@ class Historie:
         offen = [i for i in alle if ist_offen(i)]
         if not offen:
             index["fertig"][r] = index["fertig"].get(r) or int(t0)
+            self._sichern(head, files, index, {})                          # HIST-KETTE-MARKTWECHSEL: "fertig" muss im Index stehen, sonst wählt run() ihn wieder
             self.log(f"Historie: alle {len(alle)} Items mit range {r} geholt – 0 Abrufe.")
             return "fertig"
         if self.voll and t0 < float(index.get("alt_bis") or 0):
@@ -515,12 +532,23 @@ class Historie:
         Jede 429/503: Takt ×2 für den Rest des Laufs, Retry-After abwarten; VOLL_429_MAX -> Lauf endet, danach ALT_DAUER der alte Takt.
         Zwischensicherung alle SICHERN_ALLE_VOLL (nur anhängen, h/neu/). Ergebnis-Behandlung wie im alten Weg (403, 404, Fehlerfolge, JSON)."""
         rate = rate_je_minute(t0, bool(self._key))
-        takt = 60.0 / rate
+        faktor = min(max(1.0, float(index.get("takt_faktor") or 1)), TAKT_FAKTOR_MAX)     # HIST-KETTE-FEHLER: nach Fehler-Abbruch Takt ×2
+        takt = 60.0 / rate * faktor
         fenster_max = int(rate)
+        zeit_pause = zeit_takt = zeit_sichern = 0.0                       # TEMPO: Messung je Lauf
+        pause_bis = float(index.get("pause_bis") or 0)
+        jetzt0 = self.clock()
+        if pause_bis > jetzt0:
+            w = min(pause_bis - jetzt0, FEHLER_PAUSE + 60)                # Schutz gegen einen falschen Wert im Index
+            self.log(f"Historie: Pause nach Fehler-Abbruch ({int(index.get('fehler_abbrueche') or 0)}. in Folge) – warte {w:.0f} s, Takt ×{faktor:g}.")
+            self.sleep(w)
+            zeit_pause += w
         top_offen = [i for i in alle[:ERSTLAUF] if ist_offen(i)]
         rest_offen = [i for i in alle[ERSTLAUF:] if ist_offen(i)]
         wahl = top_offen + rest_offen[:REST_JE_LAUF_VOLL]
         art = f"voll {rate:g}/Min., Takt {takt:.4f} s, parallel {PARALLEL}, Top {ERSTLAUF}: {len(top_offen)} offen"
+        if faktor > 1:
+            art += f", Takt ×{faktor:g} nach Fehler-Abbruch"
         items = index["items"]
         teil: dict[str, dict] = {}
         nr = [0]
@@ -540,7 +568,12 @@ class Historie:
         zeiten: list[float] = []
         status_zahl = {429: 0, 403: 0, 503: 0}
         stop = False
-        halt = False                                                       # True -> Kette NICHT weiter (Fehler, 403, 404, 429-Grenze)
+        halt = False                                                       # True -> Kette NICHT weiter (403, 404, 429-Grenze)
+        fehler_abbruch = False                                             # HIST-KETTE-FEHLER: Lauf endet, Kette geht nach Pause weiter
+        par = PARALLEL                                                     # TEMPO: bei langsamer Antwort 1
+        spitze = 0
+        wechsel: list[str] = []
+        je_minute: dict[int, list[float]] = {}
         ex = self.ausfuehrer or (concurrent.futures.ThreadPoolExecutor(max_workers=PARALLEL) if PARALLEL > 1 else _Sofort())
         laufend: dict = {}
         it = iter(wahl)
@@ -550,7 +583,8 @@ class Historie:
             st, h, body = self.get(API.format(markt=self.markt, iid=iid, range=r), self._kopf())
             return st, h, body, self.clock() - a
 
-        def frueheste(jetzt: float) -> float:
+        def frueheste(jetzt: float) -> tuple[float, float]:
+            """(frühester Beginn, Anteil davon durch die Stunden-Job-Pause)."""
             t = jetzt
             if letzter is not None:
                 t = max(t, letzter + takt)
@@ -561,27 +595,31 @@ class Historie:
             t = max(t, nicht_vor_intern)
             m = time.gmtime(t).tm_min
             if PAUSE_MINUTEN[0] <= m < PAUSE_MINUTEN[1]:
-                t = (int(t) // 3600) * 3600 + PAUSE_MINUTEN[1] * 60
-            return t
+                p = (int(t) // 3600) * 3600 + PAUSE_MINUTEN[1] * 60
+                return p, p - t
+            return t, 0.0
 
         try:
             while True:
-                while not stop and len(laufend) < PARALLEL:
+                while not stop and len(laufend) < par:
                     iid = next(it, None)
                     if iid is None:
                         break
                     jetzt = self.clock()
-                    t = frueheste(jetzt)
+                    t, p_anteil = frueheste(jetzt)
                     if t - t0 >= MAX_DAUER:                              # kein Abruf beginnt an oder nach der Zeitgrenze
                         grund, stop = "Zeitgrenze", True
                         break
                     if t > jetzt:
                         self.sleep(t - jetzt)
+                        zeit_pause += min(p_anteil, t - jetzt)
+                        zeit_takt += t - jetzt - min(p_anteil, t - jetzt)
                     t = self.clock()
                     letzter = t
                     beginne.append(t)
                     abrufe += 1
                     laufend[ex.submit(abruf, iid)] = (iid, t)
+                    spitze = max(spitze, len(laufend))
                 if not laufend:
                     break
                 fertig_f, _ = concurrent.futures.wait(list(laufend), return_when=concurrent.futures.FIRST_COMPLETED)
@@ -590,13 +628,25 @@ class Historie:
                     try:
                         st, h, body, dauer = fut.result()
                         zeiten.append(dauer)
+                        je_minute.setdefault(int((t - t0) // 60), []).append(dauer)
+                        if len(zeiten) >= LANGSAM_FENSTER and len(zeiten) % 10 == 0 and PARALLEL > 1:
+                            letzte = sorted(zeiten[-LANGSAM_FENSTER:])
+                            m50 = letzte[len(letzte) // 2]
+                            if par > 1 and m50 > LANGSAM_MEDIAN:
+                                par = 1
+                                wechsel.append(f"Abruf {abrufe}: Median {m50:.2f} s -> 1 gleichzeitig")
+                                self.log(f"Historie: Antwort langsam (Median der letzten {LANGSAM_FENSTER} {m50:.2f} s > {LANGSAM_MEDIAN:g} s) – nur noch 1 gleichzeitig.")
+                            elif par == 1 and m50 < SCHNELL_MEDIAN:
+                                par = PARALLEL
+                                wechsel.append(f"Abruf {abrufe}: Median {m50:.2f} s -> {PARALLEL} gleichzeitig")
+                                self.log(f"Historie: Antwort wieder schnell (Median {m50:.2f} s < {SCHNELL_MEDIAN:g} s) – wieder {PARALLEL} gleichzeitig.")
                         if st in status_zahl:
                             status_zahl[st] += 1
                     except Exception as e:  # noqa: BLE001
                         fehler_folge += 1
                         self.log(f"Historie: Item {iid}: kein Netz ({fremd.net_reason(e)}).")
                         if fehler_folge >= 3:
-                            grund, stop, halt = "3 Fehler hintereinander", True, True
+                            grund, stop, fehler_abbruch = "3 Fehler hintereinander", True, True
                         continue
                     if st in (429, 503):
                         n429 += 1
@@ -634,7 +684,7 @@ class Historie:
                         fehler_folge += 1
                         self.log(f"Historie: Item {iid}: {('HTTP ' + str(st)) if st != 200 else 'Antwort leer, zu gross oder kein JSON'}.")
                         if fehler_folge >= 3:
-                            grund, stop, halt = "3 Fehler hintereinander", True, True
+                            grund, stop, fehler_abbruch = "3 Fehler hintereinander", True, True
                         continue
                     fehler_folge = 0
                     erfolg = True
@@ -645,7 +695,9 @@ class Historie:
                     items.setdefault(str(iid), {})[r] = [200, int(t), len(body)]
                     ok += 1
                     if ok % SICHERN_ALLE_VOLL == 0:
+                        a_s = self.clock()
                         head, files = self._sichern(head, files, index, neu_datei())
+                        zeit_sichern += self.clock() - a_s
                         teil = {}
         except Exception as e:  # noqa: BLE001 – wie 502b: Geholtes nicht verlieren
             if abrufe:
@@ -662,17 +714,49 @@ class Historie:
         rest = len([i for i in alle if ist_offen(i)])
         if rest == 0:
             index["fertig"][r] = int(self.clock())
+        kette = ""
+        gestoppt = False
+        if fehler_abbruch and rest:                                        # HIST-KETTE-FEHLER
+            n = (0 if ok else int(index.get("fehler_abbrueche") or 0)) + 1   # Lauf mit Erfolgen: die Folge beginnt neu (er war nicht aussichtslos)
+            if n >= KETTE_FEHLER_MAX:
+                index["fehler_abbrueche"], index["takt_faktor"], index["pause_bis"] = 0, 1, 0   # von Hand neu angestossen: wieder volle Versuche
+                index["kette_gestoppt"] = int(self.clock())
+                gestoppt = True
+                kette = f" KETTE GESTOPPT: {n} Fehler-Abbrüche in Folge – Netz/AHledger prüfen, dann von Hand anstossen."
+            else:
+                index["fehler_abbrueche"] = n
+                index["takt_faktor"] = min((1.0 if ok else faktor) * 2, TAKT_FAKTOR_MAX)
+                index["pause_bis"] = int(math.ceil(self.clock() + FEHLER_PAUSE))   # aufgerundet: nie kürzer als 5 Min.
+                kette = (f" Fehler-Abbruch {n}/{KETTE_FEHLER_MAX} in Folge – Kette geht weiter: nächster Lauf nach {FEHLER_PAUSE // 60} Min. Pause, "
+                         f"Takt ×{index['takt_faktor']:g}.")
+        elif ok and (index.get("fehler_abbrueche") or float(index.get("takt_faktor") or 1) != 1 or index.get("pause_bis")):
+            index["fehler_abbrueche"], index["takt_faktor"], index["pause_bis"] = 0, 1, 0
+            kette = " Fehlerfolge zurückgesetzt (Takt wieder ×1)."
         if abrufe:
+            a_s = self.clock()
             self._sichern(head, files, index, neu_datei())
+            zeit_sichern += self.clock() - a_s
         mit = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 200)
         ohne = sum(1 for v in items.values() if (v.get(r) or [0])[0] == 404)
-        med = sorted(zeiten)[len(zeiten) // 2] if zeiten else 0.0
+        sz = sorted(zeiten)
+        med = sz[len(sz) // 2] if sz else 0.0
+        mittel = sum(sz) / len(sz) if sz else 0.0
+        p90 = sz[min(len(sz) - 1, int(len(sz) * 0.9))] if sz else 0.0
         dauer = self.clock() - t0
+        # Befund HIST-VOLLGAS1-TEMPO: Messwerte je Lauf (Ursache belegen, erst dann ändern); die Zusammenfassung bleibt die LETZTE Zeile
+        self.log(f"Historie Tempo: gleichzeitig Spitze {spitze}, Mittel {sum(sz) / max(dauer, 1e-9):.2f} (Summe Antwortzeiten / Dauer); Antwort Mittel "
+                 f"{mittel:.2f} s, 90 % {p90:.2f} s, max {sz[-1] if sz else 0:.2f} s; Zeit in Sicherungen {zeit_sichern:.0f} s, in Takt/Fenster {zeit_takt:.0f} s, "
+                 f"in Pausen {zeit_pause:.0f} s" + (f"; Wechsel: {'; '.join(wechsel)}" if wechsel else "") + ".")
+        if je_minute:
+            self.log("Historie Antwort je Minute (Minute: Abrufe/Median s): " + ", ".join(
+                f"{k}: {len(v)}/{sorted(v)[len(v) // 2]:.2f}" for k, v in sorted(je_minute.items())) + ".")
         self.log(f"Historie ({art}, range {r}): {abrufe} Abrufe ({ok} mit Geschichte), Ende: {grund if rest else 'alle geholt'}; gesamt {mit} mit "
                  f"Geschichte, {ohne} ohne, noch offen {rest}; Dauer {dauer:.0f} s ({abrufe / max(dauer, 1) * 60:.0f}/Min.); Antwortzeit Median {med:.2f} s; "
-                 f"429: {status_zahl[429]}, 503: {status_zahl[503]}, 403: {status_zahl[403]}.")
+                 f"429: {status_zahl[429]}, 503: {status_zahl[503]}, 403: {status_zahl[403]}.{kette}")
         if rest == 0:
             return "fertig"
+        if gestoppt:
+            return "gestoppt"
         if halt or index.get("nicht_vor", 0) > t0:
             return "gebremst"
         return "weiter"
@@ -704,8 +788,17 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str
         return "fertig"
     if markt != fremd.MARKT:
         log(f"Historie: Markt {markt} (unser Markt ist fertig).")
-    return Historie(api, get or zentral.http_get, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
-                    schluessel_wert=key, markt=markt, voll=True).lauf()
+    rng = RANGE_MIT if (key or "").strip() else RANGE_OHNE
+    erg = Historie(api, get or zentral.http_get, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
+                   schluessel_wert=key, markt=markt, voll=True).lauf()
+    if erg == "fertig":                                                    # Befund HIST-KETTE-MARKTWECHSEL: "fertig" nur, wenn KEIN Markt mehr offen ist
+        naechster, _ = waehle_markt(api, rng, clock(), log)
+        if naechster and naechster != markt:
+            log(f"Historie: {markt} fertig – nächster offener Markt {naechster}, Kette geht weiter.")
+            return "weiter"
+        if naechster == markt:
+            log(f"Historie: {markt} meldet fertig, steht im Index aber noch offen – Kette hält (Verdacht, zu prüfen).")
+    return erg
 
 
 if __name__ == "__main__":
@@ -715,4 +808,4 @@ if __name__ == "__main__":
         _ergebnis_melden("fehler")
         raise
     _ergebnis_melden(ergebnis)
-    sys.exit(1 if ergebnis == "fehler" else 0)
+    sys.exit(1 if ergebnis in ("fehler", "gestoppt") else 0)         # "gestoppt" (3 Fehler-Abbrüche in Folge): Lauf rot = Meldung
