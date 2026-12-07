@@ -16,6 +16,12 @@ AUFTRAG HIST-WAECHTER1 (Nutzer 07.12. 07:50: "könnte man das nicht voll automat
     "läuft wieder" 1×. Fällt der eigene Runner (vars.RUNNER_LANG) aus: Lauf auf ubuntu-latest ausweichen.
   - Gleiches für den STÜNDLICHEN Job (ahledger.yml) und das Training (training.yml): fehlt seit > 2 Std. (bzw. > 5 Std.) ein erfolgreicher Lauf und läuft keiner
     -> anstossen, gleiche Pausen-Stufen und Meldung. Ziel: Daten kommen ohne Zutun von Nutzer, Supervisor oder Projekt.
+  - ERGÄNZUNG SUPERVISOR 07.12. 07:53 (Frage Nutzer "haben wir noch was vergessen?"):
+    (a) NACHZIEHEN: nach "alle Märkte fertig" veraltet die Geschichte täglich. Der Wächter stösst 1× täglich einen Nachzieh-Lauf je Markt an (nur die Tage seit
+        dem letzten Abruf, z. B. range 7d, alle Items), damit die 30 Tage immer aktuell bleiben. Ohne neue Tage: nichts.
+    (b) SPEICHER: Grösse des Daten-Repos und der Zweige historie* je Lauf messen; Meldung ab 70 % der GitHub-Grenze (Repo ~5 GB empfohlen, Datei 100 MB),
+        Vorschlag zum Verdichten im Bericht – nie still Daten löschen.
+    (c) ANTWORT-FORMAT: ändert AHledger das Format (Felder fehlen/neu), stoppt der Lauf nicht still, sondern meldet "Format geändert" und behält die alten Daten.
   - Meldung über den Discord-Bot (bestehender Weg, nie Webhook-URL im Repo): nur "Markt <Kennung> fertig", "alle Märkte fertig", "Kette gestoppt – Hilfe nötig"
     (je Ereignis 1×, kein Spam). Keine Preise, keine Namen.
   - Tests: Zustände (läuft, wartet, offen+alt, offen+frisch, gestoppt 1..10, 403/429, Runner weg, Stundenjob fehlt, fertig) -> richtige Handlung und Pause;
