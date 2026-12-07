@@ -1,8 +1,8 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-07T16:52:30Z (Commit 5b05756), Server: Alpine Vanguard
+Geprüft: 2026-12-07T17:29:41Z (Commit c90b578), Server: Alpine Vanguard
 
-**Ergebnis: ✅ alles im Discord**
+**Ergebnis: ⏳ alles da oder unterwegs (Bot hat noch nicht abgeholt)**
 
 Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.
 
@@ -10,7 +10,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ✅ ok | AHSentinel | 0.65.486 | #ahsentinel | 2026-12-01 17:08 UTC | 5 Tage |
+| ✅ ok | AHSentinel | 0.65.486 | #ahsentinel | 2026-12-01 17:08 UTC | 6 Tage |
 | ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 8 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
@@ -19,15 +19,15 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 14 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 28 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.610.md | #ahsentinel | 100 % | 94 Min. |
+| ⏳ wartet | ahsentinel__ahsentinel-0.65.612.md | #ahsentinel | 4 % | 22 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 33 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.1.md | #barrow-taktik | 100 % | 34 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 33 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.109.md | #buffsentinel | 100 % | 35 Min. |
+| ✅ ok | buffsentinel__buffsentinel-0.9.109.md | #buffsentinel | 100 % | 72 Min. |
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 25 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.66.md | #guildsentinel | 100 % | 10 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.1.md | #hyjal-taktik | 100 % | 34 Tage |
-| ✅ ok | levelpilot__levelpilot-3.13.40.md | #levelpilot | 100 % | 8 Std. |
+| ✅ ok | levelpilot__levelpilot-3.13.40.md | #levelpilot | 100 % | 9 Std. |
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 19 Tage |
 | ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 36 Tage |
 | ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 34 Tage |
@@ -38,6 +38,13 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 8 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 35 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.34.md | #threatsentinel | 100 % | 8 Tage |
+
+**announce/ahsentinel__ahsentinel-0.65.612.md** – fehlt im Discord:
+- `## AHSentinel 0.65.612`
+- `(enthält auch 0.65.611 / includes 0.65.611)`
+- `- Markt › Flippen: Solange der Weg Flippen noch lernt (zu wenig eigene Fälle), schlägt die Liste keinen Kauf mehr vor. Die Zeilen heissen „Beobachten: …“, der K`
+- `- Markt › Unter Ø30: Liegen deine eigenen Preise der letzten 7 Tage selbst schon so tief, fehlt das Item in der Liste. Dann passt der 30-Tage-Schnitt von AHledg`
+- `- Buchhaltung, Tagesbilanz: Alte, längst abgeholte Verkäufe, die beim Abgleich mit dem Briefkasten als „abgeholt“ markiert wurden, zählen nicht mehr als Gold am`
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
