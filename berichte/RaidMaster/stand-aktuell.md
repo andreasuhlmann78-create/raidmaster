@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 10:00 · Uploader 2.3.44 · main aabe1397 (spiel-alle + fest1) · Pins: historie/waechter e9ab457d, training 40302fc9 + ahledger 83ebc968 -> beide auf aabe1397 (Supervisor) · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan UPLOADER-SCHLÜSSEL (0906) wartet
+## Stand 07.12.2026 10:06 · Uploader 2.3.44 · main aabe1397 (spiel-alle + fest1) · zur Abnahme: schwach1 cafd8f9b · Pins: historie/waechter e9ab457d, training 40302fc9 + ahledger 83ebc968 -> beide auf aabe1397 (Supervisor) · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan UPLOADER-SCHLÜSSEL (0906) wartet
 - 10:00 spiel-alle + fest1 gemeinsam auf main aabe1397 (Bericht).
 - 07.12. 09:29 A/E (feste Menge V1, Regel E) + Prüfstein im Spiel alle Items auf Prüfzweigen (Bericht 0929); 09:06 Plan Uploader-Schlüssel.
 - 07.12. 08:10 HIST-WAECHTER1 Ergänzung (a)(b)(c) auf pruefung/waechter1 (Bericht 0810).
@@ -16,7 +16,7 @@
 - VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
 
 ## Nächste Schritte (Reihenfolge)
-1. D (Schwachstellen-Tabelle je Warengruppe/Band/Dichte, 10 schlechteste Zellen); UPLOADER-SCHLÜSSEL nach Annahme des Plans; Lernkurve täglich.
+1. D ✓ zur Prüfung (schwach1, Bericht 1006); UPLOADER-SCHLÜSSEL nach Annahme des Plans (0906); Lernkurve täglich (feste Menge, Prüfstein AHledger, im Spiel).
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 

@@ -1,0 +1,26 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 10:06 (Zürich)
+Thema: GEHIRN-LERNSTRATEGIE1 D – Schwachstellen – umgesetzt, zur Prüfung; erste Tabelle (lokal, echte Daten)
+Zweig pruefung/schwach1 = cafd8f9b (auf main aabe1397), diff hist_fest.py (+61), training.py (+2), 2 Testdateien. md5 hist_fest 3b766629, training ab33afc8.
+Tests 657 grün (ohne Cache).
+
+WAS: Jedes Training rechnet auf der festen Menge V1 eine Fehler-Tabelle je Zelle Warengruppe (fcGroups, sonst "–") × Preisband × Lage (dicht/mittel/dünn)
+ mit der Einstellung im Betrieb: n, Median, ±10, ±20 und Median der Startwerte zum Vergleich; die 10 schlechtesten Zellen (Median) ab n 200 -> training.json
+ modell3.fest.schwachstellen + Zeile "Training Schwachstellen …". Je Zelle eigene Gewichte NUR GEMESSEN: auf dem Lern-Teil der Zelle gewählt (≥ 1'000),
+ genommen nur wenn auf dem Wahl-Teil (≥ 200) besser in Median UND Mittel, dann ihr Median auf der festen Menge. Übernommen wird hier nichts (Regel E).
+ERSTE TABELLE (Prüf 249'284 Fälle; ohne Warengruppen, weil in den gelesenen Daten noch kein fcGroups; nur 6 Zellen ≥ 200):
+  Zelle (Band|Lage)   n        Median Betrieb / Start   ±10      eigene Gewichte
+  1s-1g|mittel        585      29,9 / 29,9 %            31,1 %   zu wenige Fälle (Lern 449, Wahl 126)
+  1g-10g|mittel       381      29,7 / 29,7 %            29,4 %   zu wenige Fälle (Lern 514, Wahl 132)
+  <1s|dicht           12'833   15,4 / 15,4 %            43,8 %   auf dem Wahl-Teil nicht besser
+  >10g|dicht          16'736   15,4 / 16,3 %            36,5 %   [0/0,2/0,8] -> 15,5 % (nicht besser auf der festen Menge)
+  1s-1g|dicht         150'590  10,2 / 11,2 %            49,7 %   nicht besser
+  1g-10g|dicht        67'870    8,7 / 10,2 %            53,2 %   nicht besser
+MESSAUFTRAG Verdacht 4 aus C (3b-Art auf dünnen Items schlechter), gleiche Menge:
+  mittel (1'108): nur minBuyout 27,0 % | Startwerte 3b (0,1/0,9/0) 29,7 % | m7-lastig (0,1/0/0,9) 33,9 %  -> BELEGT: je mehr 24-Std./7-Tage-Median, desto
+    schlechter; minBuyout allein ist dort am besten.
+  dünn (147): minBuyout 39,7 % | 3b 37,8 % | m7-lastig 46,2 % -> m7-lastig deutlich schlechter; 3b knapp besser als minBuyout (n klein).
+  unter 1 Silber (dicht, 12'855): nur minBuyout 15,4 % (heutige Regel) | 3b 18,4 % | m7-lastig 19,7 % | auf dem Lern-Teil gewählt (0,3/0/0,7) 19,4 %
+    -> die Regel "unter 1s nur minBuyout" ist BELEGT richtig.
+VORSCHLAG (zur Entscheidung, nicht gebaut): für Lage mittel/dünn "nur minBuyout" (1/0/0) als dritten Kandidaten neben Startwerten/gelernt zulassen; heute
+ verhindert der Wahl-Teil < 500 jede Wahl (Startwerte). Mit dem täglichen Nachziehen wachsen die Fälle – die Tabelle zeigt, wann der Wahl-Teil 500 erreicht.
+PIN: training.yml (nur Training).
