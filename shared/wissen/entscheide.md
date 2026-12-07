@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 07.12.2026
+- 16:39 AHS LISTE-GRUPPE1 gilt für die Angebotsliste nach Klick auf ein Item.
 - 16:38 AHS Quellenangabe: ohne Entwicklermodus nur "Marktwert (mit Hilfe von AHledger)" statt "gemischt: … + AHledger"; Einzelheiten nur im Entwicklermodus (Auftrag QUELLE-TEXT1).
 - 16:38 AHS Entwicklermodus: Nutzer spielt ohne Entwicklermodus ("ohne modus"); Gehirn-Anteil und Seitenfenster bleiben nur im Entwicklermodus (609a/b erledigt).
 - 15:23 AHS Einkaufsliste: gleiche Item-ID und gleicher Preis/Stück = eine Zeile (Summe Stück, Anzahl Angebote); verschiedene Preise bleiben getrennt (Auftrag LISTE-GRUPPE1).

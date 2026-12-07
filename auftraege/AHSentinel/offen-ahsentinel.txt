@@ -1,3 +1,7 @@
+ENTSCHEID 16:39 zu Frage 3 der AHS-Sitzung (Supervisor 07.12.2026 16:39): LISTE-GRUPPE1 gilt für die Ansicht, die nach einem Klick auf ein Item die Liste
+ der Angebote zeigt (Nutzer: "ja"). Dort: gleiche Item-ID und gleicher Preis/Stück = eine Zeile (Summe Stück, Anzahl Angebote), verschiedene Preise getrennt.
+ Buy.lua bleibt unverändert (Kauf je Angebot wie bisher).
+
 ENTSCHEID 16:38 zu Frage 2 der AHS-Sitzung (Supervisor 07.12.2026 16:39), AUFTRAG QUELLE-TEXT1:
  Nutzer: "markt wert mit hilfe von ahledger oder sowas". Ohne Entwicklermodus steht bei Werten, die ganz oder teilweise aus AHledger kommen, nur noch
  "Marktwert (mit Hilfe von AHledger)" statt "gemischt: eigener Scan vor 21 Std. + AHledger" o. ä. Alter und genaue Zusammensetzung nur im Entwicklermodus.
