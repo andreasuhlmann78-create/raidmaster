@@ -1,0 +1,17 @@
+AHSentinel 0.65.617 – Tageslücke 21.11. (verschicktes Post-Gold) – umgesetzt, zur Prüfung
+Zeit 00:02 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.616 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 904607f2. FULL 879/0 (SHAPE_CHECK); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.616 (cmp).
+Geändert: Books.lua, CHANGELOG. Änderung mit Test und Gegenprobe 0.65.616.
+
+Ursache Tageslücke 21.11. (Spieldaten-Upload 07.12. 16:59, Geldfluss gegen Buchungen je Figur und Tag):
+  (1) Figur A (anonym, #28): Fluss "post" −98'880, gebucht dazu nichts. Das ist per Post VERSCHICKTES Gold (Geld + Porto an einen Twink/Mitspieler).
+      Der SendMail-Hook in Books.lua merkte sich nur Gegenstände, nicht das Geld -> die Abbuchung zählte als Post = Handel -> Lücke.
+      Jetzt: BK:NoteSendMoney merkt beim Abschicken GetSendMailMoney + GetSendMailPrice vor; die folgende Abbuchung am Briefkasten bis zu diesem Betrag
+      ist "spielerpost" (ausserhalb Handel, wie empfangenes Gold ohne Rechnung, F1). Andere Abbuchungen (Nachnahme) bleiben "post". Vormerkung endet mit
+      dem Schliessen des Briefkastens. Test s616 (Geld+Porto, Nachnahme, Brief nur mit Porto; Gegenprobe 0.65.616 FAIL 6/10).
+      Verdacht, zu messen: dass GetSendMailMoney direkt nach SendMail (Nach-Hook) im Spiel noch den Betrag liefert (Blizzard-Code setzt das Feld erst bei
+      MAIL_SEND_SUCCESS zurück). Der nächste Upload zeigt es: Fluss spielerpost negativ an Tagen mit verschicktem Gold.
+  (2) Figur B (anonym, #31): Fluss "post" +467'981 gegen AH-Verkäufe mit tmx 566'383 am selben Tag. Seit 0.65.612 (TR609g) zählen Verkäufe mit tmx am
+      Tag der Rechnung, das wirkliche Abholen liegt aber teils an anderen Tagen -> die Lücke verschiebt sich zwischen Tagen, die Summe über die Tage bleibt
+      gleich. Keine Code-Änderung; Befund zur Kenntnis (Tageswerte mit tmx-Verkäufen sind nur über mehrere Tage aussagekräftig).
+Gezielte Tests: 23 Szenarien mit Geldfluss/Post/SK1 PASS (u. a. s549, s592, s593, s607, s523).
