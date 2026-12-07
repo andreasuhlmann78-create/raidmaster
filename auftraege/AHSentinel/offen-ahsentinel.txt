@@ -1,5 +1,14 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+BERICHTIGUNG 609h + TR609a (Supervisor 07.12.2026 16:13, Upload des Nutzers 07.12. 15:49, Diag UNTER30 gelesen):
+ 609h BERICHTIGT – meine Annahme "jetzt-Preis aus AHledger" war FALSCH. Die Diag-Zeilen UNTER30 belegen: der jetzt-Preis kommt aus eigenen Scans/Sync und ist über Stunden
+      stabil (z. B. Item 264078: 15:11 Sync 2c×84, 06.12. 18:00 eigen Vollscan 2c×84, 17:17 2c×98; Item 11754: 19c×32050 / 25c×18622 / 10c×18455). "AHledger" bezieht sich
+      auf Ø30 (z. B. 1146c bzw. 579c). Echte Ursache, zu messen: Ø30 von AHledger passt für diese Items nicht zum Markt (Mittelwert durch hohe Einzelangebote verzerrt?).
+      Verlangt jetzt: Ø30 gegen eigenen Median/Verlauf plausibilisieren (z. B. eigene Preise über 7 Tage stabil weit unter Ø30 -> nicht in "Unter Ø30"); Zeilentext so, dass
+      klar ist, dass Ø30 von AHledger kommt und jetzt aus eigenem Scan; Test mit Gegenprobe.
+ TR609a: Fehler Tooltip.lua:1992 (secret number, tainted) besteht laut Diag seit 06.12. 15:40 (149×) und 15:42 (87×), also nicht erst seit 0.65.609. Bitte trotzdem höchste Dringlichkeit.
+ Gesehen: Diag BEUTE und HAENDLER-HAENGT sind in diesem Upload nicht enthalten (kein Händler/Farmen seit 0.65.608) – Messung offen.
+
 BEFUNDE TESTROUTINE IM SPIEL 0.65.609 (Nutzer 07.12. 15:44, Ausgabe nur beim Supervisor – enthält Figurdaten, nicht im Repo; Supervisor 07.12.2026 15:50): 6 FEHLER, 1085 OK.
  TR609a (SEHR HOCH): T196 Fehlerschleife – 149× Tooltip.lua:1992 "attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by
       'AHSentinel')" und 87× "attempt to compare local 'rw' (a secret number value …)". Forever liefert geschützte Werte ("Geschützte Werte: ja"); Tooltip.lua rechnet
