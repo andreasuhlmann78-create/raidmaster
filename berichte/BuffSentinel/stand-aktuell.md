@@ -1,21 +1,21 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 07.12.2026 06:54 · Version 0.9.108 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.104. 0.9.107 Messversion Code angenommen (Daten offen). 0.9.108 = BS-PLAK3 Plan A (gelernte Rast-Unterzone,
-Option "Dörfer wie Städte", Knopf "Dorf-Liste leeren", BuffSentinelDB.villages max 300).
+## Stand 07.12.2026 17:17 · Version 0.9.109 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.104. 0.9.109 = BS-BLOCK1: CLEU im Forever-Client nie anmelden (Blockade-Meldung seit 0.9.107 bei jedem Reload), Zeile BLOCKIERT.
+Ergebnis Gegenmessung: CLEU in Forever gesperrt (belegt 07.12. taint.log). 0.9.107/0.9.108 Code angenommen, Daten offen.
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei Annahme 0.9.107 + Daten: Upload auswerten – KAMPFLOG (angekommen gesamt / UNIT_COMBAT), BANNBAR (Rahmen lesbar? Kampftext? Kampflog-Fenster?),
+1. Bei Annahme 0.9.109 + /reload ohne Meldung: prom.sh 0.9.109. Dann Daten 0.9.107/108: Upload auswerten – KAMPFLOG (angekommen gesamt / UNIT_COMBAT), BANNBAR (Rahmen lesbar? Kampftext? Kampflog-Fenster?),
    EINSTELLUNG -> Bericht mit Zahlen; je nach Beleg Plan BS-KAMPFLOG1/BANNBAR Schritt 2 (Raster aus lesbarer Quelle) oder Hinweis-Empfehlung.
 2. BS-PLAK3: Spieltest 0.9.108 auswerten (Dorf gelernt? Flugpunkt aus?); B (Liste) nur nach Beleg + Entscheid.
 3. prom.sh erst nach ANGENOMMEN + Daten (vorher git status sauber). Weitere Messungen: LEISTUNG, ZAEHLER, WAFFE, ABKLING; T279; Nr. 5/6.
 
 ## Offen beim Nutzer
 - Spieltest 0.9.107: Gruppenrahmen + Kampftext Auren an, Dungeon mit Gruppe, Kampflog-Reiter offen, Upload.
-- Spieltest 0.9.108: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
+- Spieltest 0.9.109: /reload ohne Blockade-Meldung? Dann 0.9.108-Test: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
