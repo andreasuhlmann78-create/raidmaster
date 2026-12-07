@@ -1,0 +1,26 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 12:10 (Zürich)
+Thema: AUFTRAG REGEL-E-GRUPPEN (31747e5c) – umgesetzt, zur Prüfung; start2 war schon auf main (054f74dc, Bericht 1139)
+Zweig pruefung/klassen-e = 17d18d6d (auf main), diff hist_fest.py, training.py, gehirn.py, tests/test_hist_fest.py (+5 Tests). md5 hist_fest 0f359262,
+training 777ad696, gehirn eb4bc344. Tests 670 grün (ohne Cache).
+
+BELEG (lokal, echte Daten inkl. klassen.json aus dem Zweig training, 4'184 Items mit Warengruppe; feste Menge V1 253'417 Fälle):
+ 1) Erster Versuch: Warengruppe auf dem WAHL-Teil entscheiden -> de/leather blieben schlechter (Wahl-Teil = Items mit Id % 5 == 0: in kleinen Gruppen nur
+    wenige Items, z. B. de Wahl 373 Fälle: Kandidat 7,47 % besser als Start 8,55 %, auf der festen Menge aber 10,70 gegen 9,84 %).
+ 2) Zweiter Versuch: auf allen Fällen ausserhalb der festen Menge, inkl. "auf der Gruppe gelernt" -> de noch 10,47 gegen 9,84 % (gelernte Option begünstigt).
+ 3) Ursache gemessen – in kleinen Gruppen ist der Unterschied Rauschen, Vorzeichen wechselt je Zeitraum:
+      de:      24 Std. vor der festen Menge Kandidat 10,99 / Start 9,60 % | nach der festen Menge 8,44 / 9,13 %  (781 / 1'126 Fälle)
+      leather: 9,05 / 9,20 % | 11,04 / 8,85 %;   metal: 8,22 / 6,52 % | 9,25 / 8,09 %
+      grosse Gruppen stabil: gear2 10,79 / 12,61 % | 11,99 / 14,96 %;  consum 21,07 / 21,82 % | 17,59 / 18,18 %
+UMGESETZT (Kandidat, danach Regel E unverändert inkl. Rückweg und Verlauf-Veto):
+ - Warengruppe mit < 10'000 Fällen ausserhalb der festen Menge (heute de, leather, metal, herb, cloth): STARTWERTE bleiben (kein Vorteil belegt).
+ - Grosse Warengruppen: Startwerte oder "nur minBuyout" statt des Kandidaten nur, wenn auf ALLEN Fällen der Gruppe ausserhalb der festen Menge besser in
+   Median UND Mittel (feste Optionen, nichts darauf gelernt). Heute: keine (consum/gear2/gear3/misc behalten den Kandidaten).
+ - Vorrang der Gewichte: Lage (mittel/dünn) > Warengruppe > Gruppe Band×Dichte > allgemein. Gehirn: modell3.betrieb.klassen + modell3.klasse_je_item (nur Items
+   der betroffenen Gruppen); ungültige Gewichte -> ohne Modell 3 (Test).
+ERGEBNIS feste Menge V1: Start 11,49 % -> Kandidat 10,15 % (±10 49,68, ±20 66,12); dicht 10,11, mittel 24,75, dünn 36,43 %;
+ je Warengruppe Start -> Kandidat: consum 19,56 -> 17,07; gear2 14,23 -> 12,68; gear3 24,03 -> 20,05; misc 16,41 -> 14,74; de 9,84 = 9,84; leather 8,41 = 8,41;
+ metal 6,48 = 6,48; herb 11,28 = 11,28; cloth 4,17 = 4,17.  Regel E: ÜBERNOMMEN (1,34 Punkte besser, keine Gruppe/Lage schlechter). Dauer lokal 64 s.
+Gegenproben: kleine Gruppe ohne Startwerte -> 2 rot; ohne minBuyout-Option -> 1; ohne besser-Prüfung -> 1; Warengruppe vor Lage -> 1; Gehirn ohne Klassen
+ -> 1; Klassen-Gewichte ungeprüft -> 1. Wiederhergestellt.
+PIN nach Annahme: training.yml + ahledger.yml zusammen (Gehirn liest klassen/klasse_je_item).
+Laufzeit Runner (31747e5c): 878 s, Geschichte 833 s – 30 Min. reichen (2×); die Zeile je Teil kommt mit dem Pin von 054f74dc.

@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 11:39 · Uploader 2.3.44 · main 054f74dc (start2: Laufzeit, Ausreisser, Startpreise täglich) · Pins: historie/waechter e9ab457d, training+ahledger 20d4b6d5 -> 054f74dc (Supervisor) · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
+## Stand 07.12.2026 12:10 · Uploader 2.3.44 · main 054f74dc · Pins: historie/waechter e9ab457d, training+ahledger 054f74dc · zur Abnahme: klassen-e 17d18d6d (REGEL-E-GRUPPEN), allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet · Startpreise täglich LIVE
 - 10:00 spiel-alle + fest1 gemeinsam auf main aabe1397 (Bericht).
 - 07.12. 09:29 A/E (feste Menge V1, Regel E) + Prüfstein im Spiel alle Items auf Prüfzweigen (Bericht 0929); 09:06 Plan Uploader-Schlüssel.
 - 07.12. 08:10 HIST-WAECHTER1 Ergänzung (a)(b)(c) auf pruefung/waechter1 (Bericht 0810).
