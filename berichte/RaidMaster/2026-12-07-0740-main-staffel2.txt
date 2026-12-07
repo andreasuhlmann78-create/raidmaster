@@ -1,0 +1,39 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 07:40 (Zürich)
+
+A) ABNAHMEN d3d45546 – per Prüf-Ablauf auf main
+  d21b84d7 (HIST-TEMPO2-STUFE) -> main 490017a3; ab3f7410 (TRAIN-TREFFER) -> main 40302fc9.
+  diff je angenommener Commit gegen main in seinen eigenen Dateien: leer (beide). Tests vor dem Push 595 grün (ohne Cache). Push geschützt (nichts unter
+  RaidMasterUploader/ auf main dazwischen geändert), auf origin geprüft (def treffer, STUFE_MEDIAN_MIN 2.0).
+  main-Commits: historie 490017a3 (Baum gleich d21b84d7, Pin d21b84d7 bleibt gleichwertig), Training/Gehirn 40302fc9.
+
+B) STAFFEL 2 – Liste 2185503f -> 40302fc9 (Code unter RaidMasterUploader/zentral/, ohne Tests)
+  Was wirkt WO:
+   ahledger.yml (stündlich) startet zentral.py -> gehirn.py. Von den Änderungen wirkt dort NUR gehirn.py (+64):
+    - training_werte(): liest zusätzlich training.json "modell3"; nur wenn modell3.uebernommen UND w/Gruppen-w gültig (3 Zahlen 0–1, Summe 1) UND m7-Tabelle da
+      -> Vorhersage 3b = w1·minBuyout + w2·Median24 + w3·Median7Tage (Gruppen-w Band×Dichte, wo genutzt; ohne m7 des Items -> Median24); Klemme bleibt.
+      Sonst unverändert a·minBuyout + (1−a)·Median24 (heute a 0,2 aus dem Verlauf-Training, Klemme 0,75/1,25).
+    - b3_kurz(): gehirn.json speichert die 3b-Werte ohne die grosse m7-Tabelle (nur Stand + Anzahl). "Gleiche Lage" vergleicht diese Kurzform.
+    - braucht hist_train.gruppe() (Import im selben Checkout).
+    Ohne modell3 in training.json (= solange training.yml auf 2185503f steht) rechnet das neue gehirn.py GENAU wie bisher (b3_kurz = b3, Test
+    test_hist_train ImGehirn). STARTPREISE1 ist schon in 2185503f (kein Unterschied in startpreise.py/gehirn-Startpreise-Teil).
+   training.yml (alle 4 Std.) startet training.py: neu Modell 3 aus dem Zweig historie (hist_train.py +376, neu), m7 je Item im Verlauf-Training,
+    ITEM-KLASSE nur messen (klassen.py +78, Zwischenspeicher klassen.json im Zweig training), TRAIN-TREFFER-Zeile. Schreibt training.json mit "modell3"
+    (inkl. m7-Tabelle ~7'200 Items, Verdacht ~150 KB, zu messen) + klassen.json. Das alte gehirn.py (2185503f) liest nur format/uebernommen/gelernt -> ignoriert
+    modell3 (Zusatzschlüssel), also wirkt Schritt 1 im stündlichen Lauf noch NICHT.
+   historie.py/historie.yml: nur Preisgeschichte (eigener Pin, schon gesetzt).
+  Erwartete Wirkung (gemessen lokal auf dem Zweig historie, Stand 07.12. 06:22, Prüf-Drittel 272'670 Fälle, Ziel min +24 Std., ohne Klemme):
+                          Median  Mittel  ±5 %   ±10 %  ±20 %  ±50 %
+    heute stündlich a 0,2  11,46 % 23,43 % 34,4 % 47,1 % 62,3 % 83,8 %
+    Startwerte a 0,1       11,52 % 23,48 % 34,4 % 47,0 % 62,1 % 83,7 %
+    Modell 3 (0,1/0/0,9)   10,35 % 20,64 % 35,5 % 49,3 % 65,9 % 87,2 %  (mit 4 Gruppen-w: ±10 % 49,8, ±20 % 66,2, ±50 % 87,3)
+    -> erwartet im Gehirn: Median −1,1 Punkte, ±10 % +2,2…2,7 Punkte, ±20 % +3,6…3,9 Punkte. Im Live-Prüfstein (eigene Scans, MdAPE 25,5 %) – Verdacht, zu
+    messen: kleinerer Gewinn, weil Ziel und Quelle dort anders sind (genau das klärt GEHIRN-LERNSTRATEGIE1 C).
+  Laufzeit Training (lokal gemessen): Geschichte lesen + Modell 3 + Treffer 49 s; Speicher Lesen bis 312 MB (Bericht HIST-VOLLGAS1).
+  Vorschlag Schritte und Rückweg:
+   1. training.yml -> 40302fc9. Prüfen im Lauf: Zeilen "Training Geschichte: … ÜBERNOMMEN/Startwerte bleiben" und "Training Treffer"; training.json mit modell3.
+      Rückweg: training.yml -> 2185503f (training.json wird beim nächsten Lauf ohne modell3 neu geschrieben; gehirn bleibt ohnehin alt).
+   2. nach 2 guten Läufen ahledger.yml -> 40302fc9. Prüfen: Gehirn-Zeile "Werte 3b: … Modell 3 w [0.1, 0.0, 0.9], eigene Gruppen n, m7 für n Items
+      (… + Modell 3 … UTC)". Rückweg sofort ohne Codewechsel: training.yml zurück (dann kein modell3 -> altes Verhalten) ODER ahledger.yml -> 2185503f.
+  Hinweis: Modell 3 lernt heute nur aus der 7d-Geschichte; 30d (F) folgt in GEHIRN-LERNSTRATEGIE1.
+
+C) GEHIRN-LERNSTRATEGIE1 (820524d5) gelesen – ich beginne mit C (Lücke Training 11,8 % gegen Live 25,5 % auf denselben Fällen).
