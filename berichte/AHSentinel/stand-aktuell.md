@@ -1,7 +1,7 @@
-# Stand 07.12.2026 08:30 · Version 0.65.608 veröffentlicht (Diag UNTER30 an der Quelle von Unter Ø30) · wach, Wecker stehen
+# Stand 07.12.2026 10:18 · Version 0.65.608 veröffentlicht (Diag UNTER30 an der Quelle von Unter Ø30) · wach, Wecker stehen
 
 ## Gerade in Arbeit
-- Nichts begonnen nach 608. Kopie /tmp/claude-0/ahs608 = veröffentlicht.
+- Nichts begonnen. 0.65.608 veröffentlicht + angenommen. Danach nur Tests: s577 (Weg Händler hängt -> farmen -> Verkauf), Leistung s261/s264 gemessen (Bericht).
 
 ## Nächste Schritte (Reihenfolge)
 1. 600f Seelenstaub: Post und Altbestand ausgeschlossen (Daten 08:19); Verdacht Entzaubern am offenen AH ohne erkannte Entzauberung -> Beleg über Diag BEUTE + ENTZ-VERTEILUNG beim nächsten Upload, dann Plan.
