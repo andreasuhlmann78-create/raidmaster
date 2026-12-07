@@ -1,0 +1,25 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 09:06 (Zürich)
+Thema: (1) Abnahmen 03e7dddb per Prüf-Ablauf auf main; (2) PLAN AUFTRAG UPLOADER-SCHLÜSSEL (1a332c11 + Ergänzung 5e005c0e) – Plan zuerst, wie verlangt
+
+(1) AUF MAIN: lern-b ba5071ac -> 592f6988; waechter1 5ac059af -> 83216b45, e9ab457d -> 83ebc968 (Ende main 83ebc968). diff je angenommener Commit gegen
+    main in seinen Dateien: leer. 639 Tests grün vor dem Push (ohne Cache), Push geschützt, auf origin geprüft. Pins bleiben gleichwertig (Bäume gleich).
+
+(2) PLAN UPLOADER-SCHLÜSSEL (nichts gebaut, bis angenommen; nie config.json/uploader_config.json/daten_config.json im Repo, nie ein Schlüssel im Protokoll)
+ Belegt im Code: der Uploader hält Repo + Schlüssel in daten_config.json neben sich; Daten-Repo-einrichten.bat fragt verdeckt ab, prüft Form, Zugriff und
+ "privat" und speichert NUR bei Erfolg (alter Schlüssel bleibt sonst). Es fehlt: Schreib-Test, Ablaufdatum, Warnung.
+ a) ERKENNEN, welcher Rechner welchen Schlüssel nutzt (ohne Schlüssel zu lesen/zeigen): GitHub schickt bei fein begrenzten Schlüsseln in JEDER Antwort den
+    Kopf "github-authentication-token-expiration" (nur Datum/Zeit). Den NAMEN des Schlüssels liefert die API nicht – das Datum unterscheidet aber eindeutig
+    (PC "Uploader 2" 09.02.2027, Laptop 12.11.2027). Uploader 2.3.45: GitHubAPI merkt sich den Kopf; der Uploader schreibt "schluessel_ablauf" (Datum) je
+    Rechner in stand.json des Daten-Repos (privat) und zeigt es in der Statuszeile/Daten-Verbindung-testen.bat ("Schlüssel gültig bis 09.02.2027").
+    Damit liest der Supervisor nach dem nächsten Upload beider Rechner im Daten-Repo ab, wo "Uploader 2" steckt (Prüfung nur PC und Laptop, Ergänzung 09:00).
+ b) TAUSCHEN: "Schlüssel-tauschen.bat" (neu, = uploader.py --schluessel-tauschen): zeigt Repo und Ablauf des jetzigen Schlüssels (nie den Schlüssel),
+    fragt den neuen verdeckt ab (Enter = abbrechen), prüft Form, Zugriff, privat UND schreibt testweise (ein Blob anlegen = harmlos, wird nirgends
+    eingehängt); nur bei Erfolg ersetzt er den alten in daten_config.json (vorher Kopie daten_config.alt.json, nach Erfolg gelöscht), sonst bleibt alles.
+    Danach sofort ein Test-Upload (Daten-Verbindung testen) und Meldung "neuer Schlüssel gültig bis …". Offiziers-Anleitung entfällt vorerst (Ergänzung).
+ c) WARNUNG 30 und 7 Tage vor Ablauf (alle Rechner): im Uploader beim Start und nach jedem Upload eine deutliche Zeile ("Schlüssel läuft am … ab – mit
+    Schlüssel-tauschen.bat erneuern"), je Schwelle höchstens 1× am Tag; dazu steht "schluessel_ablauf" in stand.json – der Bot kann daraus warnen
+    (Bot = Discord-Projekt; Vorschlag: Lese-Weg wie Wächter-Meldungen über das Job-Repo oder Lese-Schlüssel Daten-Repo – Entscheid Supervisor).
+ TESTS (geplant): Kopf gelesen/fehlt, stand.json mit Datum, Warnung genau bei 30/7 Tagen (Tagesgrenze), Tausch: falsche Form / kein Zugriff / öffentlich /
+    Schreib-Test scheitert -> alter bleibt; Erfolg -> ersetzt + Kopie weg; nie ein Schlüssel in Ausgaben (Prüfung über alle Protokollzeilen); Gegenproben.
+ Veröffentlichung: neue Uploader-Version 2.3.45 + Zip, über den bestehenden Selbst-Update-Weg (beide Rechner holen sie selbst).
+ Offene Frage an den Supervisor/Nutzer: Name der .bat "Schlüssel-tauschen.bat" (ohne Umlaut "Schluessel-tauschen.bat", wie die anderen .bat) – Vorschlag ohne Umlaut.
