@@ -1,0 +1,28 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 07:53 (Zürich)
+Thema: VORRANG Teil F (805a247b) Punkt 2 + 30d – Messung auf der Horde-Prüfmenge (lokal, nur gelesen, Code von main). Kein Code geändert.
+
+PRÜFMENGE (fest für diese Messung): Horde 7d, 818'010 Fälle, jüngstes Drittel 272'670 Fälle (ab 03.12. 10:00 UTC), Ziel AHledger-min +24 Std.
+Nachbau-Kontrolle: Modell 3 ohne Gruppen 10,35 % / 20,64 % (= Endstand), mit Gruppen-w 10,09 %, ±10 % 49,8 (= TRAIN-TREFFER).
+
+1) ALLIANZ ALS LERNFÄLLE (7d stündlich, je Markt eigener Zweig; nur Fälle, deren Ziel +24 Std. VOR dem Horde-Prüfteil liegt – kein Blick in die Zukunft):
+   normal 739'408 Fälle (6'692 Items) -> 281'564 nutzbar; pvp 728'900 (7'276) -> 295'003; rppvp 71'505 (4'628) -> 14'539; rp 0 Fälle (5'170 Items,
+   Reihen zu kurz für ≥ 12 Punkte in 24 Std. – Verdacht, zu prüfen). Zusammen +591'106 Lernfälle (Horde-Lernteil 545'340 -> 1'123'243; gezählt 577'903 nach
+   Zielgrenze inkl. Stunde Toleranz).
+                              w allgemein     Gruppen-w  Median   Mittel   ±5      ±10     ±20     ±50
+   Horde allein               (0,1/0/0,9)     4          10,09 %  20,49 %  35,8 %  49,8 %  66,2 %  87,3 %
+   Horde + Allianz            (0,1/0/0,9)     5          10,15 %  20,50 %  35,7 %  49,7 %  66,2 %  87,3 %
+   Je Gruppe (Band|Dichte, n, Median, ±10): besser nur >10g|dicht (814 Fälle: 10,93 -> 7,84 %, ±10 46,6 -> 60,8 %); schlechter 1s-1g|duenn (9'590:
+   15,00 -> 16,51 %, 43,4 -> 40,0 %) und 1g-10g|duenn (7'257: 21,22 -> 21,52 %, 31,7 -> 29,9 %); alle anderen 9 Gruppen gleich.
+   -> Nach der Regel "nur übernehmen, wenn Horde besser wird": NICHT übernehmen. Die allgemeinen Gewichte sind identisch; Allianz ändert nur Gruppen-w,
+      und dort überwiegt der Schaden bei dünnen Gruppen.
+2) 30d ALS MERKMAL (30d ist tageweise, Bericht 07:48): "Monats-Median" der Tageswerte der 30 Tage VOR der Vorhersage (mind. 7 Tage), für 98,2 % der Fälle da.
+   Gewichte (minBuyout, 24 Std., 7 Tage, Monat) in 0,1-Schritten auf dem Lernteil gewählt (Mittel), geprüft auf dem Prüfteil:
+   - Tagesmedian: gewählt Gewicht Monat 0 -> keine Wirkung (10,35 %).
+   - Tages-p25: gewählt (0,1/0,1/0,6/0,2): Median 10,35 -> 10,66 % (schlechter), Mittel 20,64 -> 20,61 %, ±10 49,3 -> 48,6 % -> NICHT übernehmen.
+FOLGERUNG (Zahlen, keine Vermutung): Mehr Fälle desselben Typs (Allianz) und ein Monatsmerkmal verbessern die Horde-Vorhersage +24 Std. nicht. Der grosse
+Hebel liegt laut Bericht C bei den DÜNNEN Items (Live 55,5 % ohne AHledger-Wert zur Vorhersage) – dort sind Allianz-Fälle sogar schädlich.
+HINWEIS für E (Verdacht, belegt im Code): trainieren3 wählt "Gruppe genutzt" mit dem Vergleich AUF DEM PRÜFTEIL (besser(pruef_w, pruef_allg)) – damit ist
+die Prüfzahl mit Gruppen (10,09 %) leicht geschönt. Für E/A eine feste Prüfmenge, die nie zur Wahl benutzt wird, plus ein eigener Wahl-Teil.
+VORSCHLAG: Allianz-Messung als festen Teil ins Training (jeder Lauf misst "Horde allein vs. + Allianz" auf der festen Menge, übernimmt nie von selbst) –
+zusammen mit A/E bauen, damit sie dieselbe feste Menge benutzt. Laufzeit lokal 163 s, Speicher 780 MB (Verdacht: auf dem GitHub-Runner 7 GB genug).
+Weiter mit A (feste Prüfmenge, Teilmengen dicht/dünn, getrennter Wahl-Teil).
