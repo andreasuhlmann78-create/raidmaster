@@ -1,0 +1,38 @@
+# Plan C STARTPREISE täglich (freigegeben Supervisor 07.12. 10:57): holt die neueste Startdatei aus dem privaten Daten-Repo (NUR-LESE-Schlüssel), prüft sie
+# (RaidMasterUploader/zentral/startpreise.py) und veröffentlicht startpreise/AHSentinel_Start.lua, nur wenn ihr Stand neuer ist. Commit mit dem kurzlebigen
+# GITHUB_TOKEN (nur dieses Repo, verfällt nach dem Lauf). Geheimnis STARTPREISE_LESEN (fein begrenzt: nur Daten-Repo, Contents: Read) und Variable
+# DATEN_REPO legt der Nutzer in den Einstellungen dieses Repos an – nie in Dateien. Ohne sie endet der Lauf rot, ohne etwas zu ändern.
+name: Startpreise veröffentlichen
+on:
+  schedule:
+    - cron: "41 6 * * *"               # täglich 06:41 UTC (nicht :00, nicht 15–19)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: startpreise
+  cancel-in-progress: false
+jobs:
+  startpreise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Startdatei holen und prüfen
+        id: holen
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          STARTPREISE_LESEN: ${{ secrets.STARTPREISE_LESEN }}
+        run: python3 RaidMasterUploader/zentral/startpreise_holen.py
+      - name: Veröffentlichen (nur bei neuer Datei)
+        if: ${{ steps.holen.outputs.ergebnis == 'neu' }}
+        run: |
+          git config user.name "GoldSentinel"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add startpreise/AHSentinel_Start.lua
+          git diff --cached --quiet && exit 0
+          git commit -m "Startpreise: AHSentinel_Start.lua aktualisiert (täglich, geprüft) [skip ci]"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done
+          exit 1
