@@ -1,0 +1,11 @@
+AHSentinel 0.65.610 – SICHT-609e Materialpreis aus EINER Quelle (HOCH, Gold-Sicherheit) + neue Startdatei – umgesetzt, zur Prüfung
+Zeit 16:18 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.609 aufgebaut.
+Zip md5 5ed227b4. FULL 841/1 (s264_pd7_portions 16,9 ms nur unter Last – bekannt; allein 7,0 und 8,8 ms PASS). addon_check: OK, kein FEHLER. SN-Dateien byte-gleich mit 0.65.609 (cmp). Geändert: Tooltip.lua, 10 Locales, Data/AHSentinel_Start.lua, CHANGELOG, Version.
+
+1) 609e BELEG: Tabelle "Materialien" las A:GetCurrent (günstigstes Angebot 80s99), die Rechnung (TT:RealCalc) nahm bei einem Angebot über MAT_JUMP (2) ×
+   Marktwert den Marktwert (AHS-DE-MATPREIS1, Gold-Sicherheit): 80s99 / 31s26 = 2,59 > 2 -> gerechnet 31s26. Zwei Stellen, zwei Quellen.
+   UMGESETZT: TT:MatCalcPrice(id) – EINE Funktion für Tabelle UND Rechnung (und damit Gewinn-Zeile). Bei Sprung zeigt die Tabelle den Rechenpreis und darunter
+   "X: Angebot 80s99 – mehr als doppelt so teuer wie der Marktwert, gerechnet mit 31s26" (ersetzt für dieses Material "Preis seit dem letzten Scan gestiegen").
+   12 Sprachen. Test s579 (Sprung + ohne Sprung): Tabelle = Rechnung, Hinweis mit beiden Zahlen; Gegenprobe 0.65.609: Tabelle 7500 (FAIL). s526/s526b/s526m/s1/s369 PASS.
+2) Startdatei aktualisiert (Hinweis Supervisor 12:52): raidmaster/startpreise/AHSentinel_Start.lua unverändert nach Data/ (md5 7594111d, 7'567 Items, 1728 nicht mehr drin).
+   s578 liest Zahl und teuerstes Item jetzt aus der Datei (täglich erneuert) – PASS.
