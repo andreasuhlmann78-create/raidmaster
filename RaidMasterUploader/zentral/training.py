@@ -298,6 +298,8 @@ class Training:
         if m3.get("fest"):
             import hist_fest
             self.log(hist_fest.zeile(m3["fest"]))
+            if m3["fest"].get("schwachstellen") is not None:
+                self.log(hist_fest.schwach_zeile(m3["fest"]["schwachstellen"]))
         return "uebernommen" if erg.get("uebernommen") or m3.get("uebernommen") else "gerechnet"
 
     def _klassen(self) -> dict[int, str]:

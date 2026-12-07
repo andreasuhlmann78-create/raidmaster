@@ -99,7 +99,8 @@ class ImTraining(unittest.TestCase):
         self.assertEqual(t["wenig_preise"]["alt"]["n"], 0)                                 # 170 Preise je Item
         self.assertEqual(t["gesamt"]["alt"]["n"], m3["pruef"])
         self.assertIn(hist_train.treffer_zeile(t), self.logs)
-        self.assertTrue(self.logs[-1].startswith("Training feste Menge V1"))             # feste Menge (LERNSTRATEGIE A/E) als letzte Zeile
+        self.assertTrue(self.logs[-2].startswith("Training feste Menge V1"))             # feste Menge (LERNSTRATEGIE A/E)
+        self.assertTrue(self.logs[-1].startswith("Training Schwachstellen"))             # dann D als letzte Zeile
 
 
 if __name__ == "__main__":

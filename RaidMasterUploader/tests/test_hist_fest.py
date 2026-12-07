@@ -127,3 +127,33 @@ class Gehirn(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Schwachstellen(unittest.TestCase):
+    def test_tabelle_sortiert_min_n_und_eigene_w(self):
+        par = {"w": [0.0, 0.0, 1.0], "gruppen": {}}
+        pruef = ([f(PM["von"], 1, mb=1000, m7=1000, z=1000) for _ in range(250)]                 # Zelle 1s-1g|dicht: 0 %
+                 + [f(PM["von"], 2, mb=150_000, m7=180_000, z=150_000) for _ in range(250)]         # >10g|dicht: 20 %
+                 + [f(PM["von"], 3, mb=50, m7=60, z=50, d=5) for _ in range(199)])               # <1s|mittel: zu klein (199)
+        lern = [f(0, 6, mb=150_000, m24=180_000, m7=180_000, z=150_000) for _ in range(1000)]       # dort ist minBuyout richtig
+        wahl = [f(0, 5, mb=150_000, m24=180_000, m7=180_000, z=150_000) for _ in range(200)]
+        z = hf.schwachstellen(lern, wahl, pruef, par, {1: "Stoff", 2: "Waffe"})
+        self.assertEqual([x["zelle"] for x in z], [["Waffe", ">10g", "dicht"], ["Stoff", "1s-1g", "dicht"]])
+        self.assertEqual((z[0]["n"], z[0]["median"], z[0]["le10"]), (250, 0.2, 0.0))
+        self.assertEqual(z[0]["eigene_w"], None)                                                  # Zelle mit Klasse "Waffe": Lern/Wahl ohne Klasse
+        z2 = hf.schwachstellen(lern, wahl, pruef, par, None)
+        self.assertEqual(z2[0]["zelle"], ["–", ">10g", "dicht"])
+        self.assertEqual((z2[0]["eigene_w"], z2[0]["eigene_median"]), ([1.0, 0.0, 0.0], 0.0))     # eigene w auf dem Wahl-Teil besser -> gemessen
+        self.assertEqual(z2[1]["grund"], "zu wenige Fälle (Lern 0 < 1000 oder Wahl 0 < 200)")
+        lern2 = lern + [f(0, 7, mb=1000, m24=900, m7=1000, z=1000) for _ in range(1000)]           # 1s-1g: Betrieb (m7) schon exakt
+        wahl2 = wahl + [f(0, 10, mb=1000, m24=900, m7=1000, z=1000) for _ in range(200)]
+        z3 = hf.schwachstellen(lern2, wahl2, pruef, par, None)
+        self.assertEqual((z3[1]["eigene_w"], z3[1]["grund"]), (None, "eigene Gewichte auf dem Wahl-Teil nicht besser"))
+        self.assertIn("–|>10g|dicht: 250, 20.0 / ", hf.schwach_zeile(z2))
+        self.assertEqual(hf.schwach_zeile([]), "Training Schwachstellen: keine Zelle mit genug Fällen.")
+
+    def test_top_10(self):
+        par = {"w": [0.0, 0.0, 1.0], "gruppen": {}}
+        pruef = [f(PM["von"], k, mb=1000 * (k + 1), m7=1000 * (k + 1), z=1000 * (k + 1)) for k in range(5) for _ in range(200)]
+        kl = {k: f"K{k:02d}" for k in range(5)}
+        self.assertEqual(len(hf.schwachstellen([], [], pruef, par, kl, top=3)), 3)
