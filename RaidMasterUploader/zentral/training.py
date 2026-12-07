@@ -295,6 +295,9 @@ class Training:
                  f"Dauer Verlauf {t_verlauf:.0f} s, Geschichte {m3.get('dauer_s', 0):.0f} s, gesamt {erg['dauer_s']:.0f} s.")
         if m3.get("treffer"):
             self.log(hist_train.treffer_zeile(m3["treffer"]))
+        if m3.get("fest"):
+            import hist_fest
+            self.log(hist_fest.zeile(m3["fest"]))
         return "uebernommen" if erg.get("uebernommen") or m3.get("uebernommen") else "gerechnet"
 
     def _klassen(self) -> dict[int, str]:
@@ -346,7 +349,8 @@ class Training:
             alt = (json.loads(self.api.blob_text(sha).decode("utf-8")).get("modell3") or {}) if sha else {}
         except (ValueError, AttributeError):
             alt = {}
-        faelle_h, info = hist_train.lies_historie(self.api, self.log)
+        faelle_alle, info = hist_train.lies_historie(self.api, self.log, min_werte=1)   # Entscheid 08:19: ALLE Items (ab 1 Punkt im Fenster)
+        faelle_h = [f for f in faelle_alle if f[10] >= hist_train.FENSTER_MIN_WERTE]   # bisherige Rechnung unverändert (dichte Fälle)
         preise = info.pop("preise_je_item", None)                           # TRAIN-TREFFER: nur Messung, nicht ins Ergebnis
         m3 = hist_train.trainieren3(faelle_h)
         m3.update(info)
@@ -368,6 +372,35 @@ class Training:
         except Exception as e:  # noqa: BLE001
             self.log(f"Training: Treffer – Fehler ({type(e).__name__}: {str(e)[:200]}) – ohne Treffer weiter.")
             m3["treffer"] = {"gemessen": False, "grund": type(e).__name__}
+        try:                                                                   # LERNSTRATEGIE A/E (+ F nur gemessen): feste Menge entscheidet
+            import hist_fest
+            allianz = []
+            try:
+                import historie
+                import maerkte
+                for mk in maerkte.FEST:
+                    a, _i = hist_train.lies_historie(self.api, lambda *_: None, min_werte=1, zweig=historie.zweig_fuer(mk))
+                    allianz += [f for f in a if f[0] + 25 * 3600 < hist_fest.PRUEFMENGE["von"]]
+            except Exception as e:  # noqa: BLE001
+                self.log(f"Training: Allianz-Fälle nicht lesbar ({type(e).__name__}) – ohne Allianz-Messung.")
+            fest = hist_fest.lauf(faelle_alle, alt.get("fest"), kl, allianz)
+            del allianz
+            m3["grund_vorher"] = m3.get("grund")
+            if fest.get("uebernommen"):                                      # Verlauf-Tor bleibt als Veto (eigene Scans/Verlauf, Bericht C)
+                kd = fest["kandidat"]
+                vk = hist_train.pruef_verlauf(faelle_v, tuple(kd["w"]), {g: {"w": w, "genutzt": True} for g, w in (kd.get("gruppen") or {}).items()})
+                fest["verlauf"] = vk
+                if vk.get("zaehlt") and not vk.get("besser"):
+                    fest.update({"betrieb": fest["zuletzt_gut"], "uebernommen": False,
+                                 "grund": str(fest.get("grund")) + "; Verlauf NICHT besser -> Betrieb bleibt"})
+            m3["fest"] = fest
+            m3["betrieb"] = fest.get("betrieb")
+            m3["uebernommen"] = bool(fest.get("betrieb") and fest["betrieb"].get("von") != hist_fest.START["von"])
+            m3["grund"] = "feste Menge: " + str(fest.get("grund"))
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Training: feste Menge – Fehler ({type(e).__name__}: {str(e)[:200]}) – Regel wie bisher.")
+        m3["faelle_alle"] = len(faelle_alle)
+        del faelle_alle
         m3["wechsel"] = hist_train.wechsel(alt, m3)
         if m3["uebernommen"]:
             m3["m7_stand"] = int(neuester)

@@ -178,6 +178,8 @@ class ImJob(unittest.TestCase):
         par, von = gehirn.training_werte(self.api, T + 700, self.logs.append)
         self.assertEqual((par["w"], len(par["m7"]), par["m7"][1]), ([1.0, 0.0, 0.0], 30, 1000))
         self.assertIn("Modell 3", von)
+        self.assertIn("(feste Menge)", von)                                             # LERNSTRATEGIE E: Einstellung im Betrieb aus der festen Menge
+        self.assertEqual(par["w"], m3["betrieb"]["w"])
         self.assertNotIn("m7", gehirn.b3_kurz(par))
         self.assertEqual(gehirn.b3_kurz(par)["m7_items"], 30)
 
@@ -197,7 +199,8 @@ class ImJob(unittest.TestCase):
         self.assertTrue(m3["verlauf"]["zaehlt"])
         self.assertFalse(m3["verlauf"]["besser"])                                      # … im Verlauf nicht
         self.assertFalse(m3["uebernommen"])                                            # Verlauf entscheidet
-        self.assertIn("Verlauf entscheidet", m3["grund"])
+        self.assertIn("Verlauf NICHT besser -> Betrieb bleibt", m3["grund"])          # seit LERNSTRATEGIE E: Veto des Verlaufs auf die feste Menge
+        self.assertEqual(m3["betrieb"]["von"], "Startwerte 3b")
         self.assertNotIn("m7", m3)
         par, _von = gehirn.training_werte(self.api, T + 700, self.logs.append)
         self.assertNotIn("w", par)

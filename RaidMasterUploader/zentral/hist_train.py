@@ -98,14 +98,16 @@ def _nah(ts: list[int], ziel: int, tol: int = H):
     return best
 
 
-def faelle_aus_reihe(iid: int, r: list[tuple]) -> list[tuple]:
-    """Fälle (t, iid, mb, m24, m7, menge, z24, z48, z72, rausch) – Merkmale nur aus Punkten ≤ t, Ziel aus derselben Reihe."""
+def faelle_aus_reihe(iid: int, r: list[tuple], min_werte: int | None = None) -> list[tuple]:
+    """Fälle (t, iid, mb, m24, m7, menge, z24, z48, z72, rausch, dichte) – Merkmale nur aus Punkten ≤ t, Ziel aus derselben Reihe.
+    dichte = Punkte in (t − 24 Std., t] (GEHIRN-LERNSTRATEGIE1 A, Entscheid 08:19: alle Items, Ergebnis je Lage); min_werte None = FENSTER_MIN_WERTE."""
+    mw = FENSTER_MIN_WERTE if min_werte is None else min_werte
     ts = [x[0] for x in r]
     mins = [x[1] for x in r]
     out = []
     for j, (t, mb, menge) in enumerate(r):
         lo24 = bisect.bisect_right(ts, t - 24 * H)
-        if ts[0] > t - 24 * H or j + 1 - lo24 < FENSTER_MIN_WERTE:
+        if ts[0] > t - 24 * H or j + 1 - lo24 < mw:
             continue
         q = _nah(ts, t + 24 * H)
         if q is None:
@@ -116,13 +118,15 @@ def faelle_aus_reihe(iid: int, r: list[tuple]) -> list[tuple]:
         z48, z72 = _nah(ts, t + 48 * H), _nah(ts, t + 72 * H)
         nb = [mins[i] for i in range(max(0, q - 3), min(len(ts), q + 4)) if i != q and abs(ts[i] - ts[q]) <= 2 * H]
         out.append((t, iid, mb, m24, m7, menge, mins[q], mins[z48] if z48 is not None else None, mins[z72] if z72 is not None else None,
-                    _median(nb) if nb else None))
+                    _median(nb) if nb else None, j + 1 - lo24))
     return out
 
 
-def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
-    """Alle Fälle der Geschichte (7d) + Zahlen zum Lesen. Liest den Zweig "historie" nur."""
-    head = api.head(ZWEIG_HIST)
+def lies_historie(api, log=print, min_werte: int | None = None, zweig: str | None = None) -> tuple[list[tuple], dict]:
+    """Alle Fälle der Geschichte (7d) + Zahlen zum Lesen. Liest den Zweig "historie" (oder zweig, z. B. einen Allianz-Markt) nur.
+    min_werte: Mindestzahl Punkte im 24-Std.-Fenster (None = FENSTER_MIN_WERTE; 1 = alle Items, Entscheid 08:19)."""
+    mw = FENSTER_MIN_WERTE if min_werte is None else min_werte
+    head = api.head(zweig or ZWEIG_HIST)
     if not head:
         return [], {"items": 0, "bloecke": 0}
     files = {e.get("path"): e.get("sha") for e in api.tree(head)}
@@ -157,9 +161,9 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
         nonlocal items
         r = reihe_aus_antwort(a7)
         preise[int(iid)] = len(r)
-        if len(r) >= FENSTER_MIN_WERTE:
+        if len(r) >= mw:
             items += 1
-            faelle.extend(faelle_aus_reihe(int(iid), r))
+            faelle.extend(faelle_aus_reihe(int(iid), r, mw))
     vorhanden = {x for x in files if x and x.startswith("h/") and not x.startswith(hi.NEU) and x.endswith(".json.gz")}
     for p in sorted(vorhanden | set(je_block) | {hi.block_pfad(int(i)) for i in neu7}):
         eintraege: dict[str, dict] = {}

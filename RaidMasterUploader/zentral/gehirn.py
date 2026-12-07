@@ -272,6 +272,11 @@ def ahl_3c(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | No
 
 def median24(api, vfiles: dict, stand: int) -> dict[int, int]:
     """Stufe 3b: je Item der Median der minBuyout-Werte aller Verlauf-Stundendateien mit stand − 24 Std. < Zeit ≤ stand (nie spätere Stände)."""
+    return median24_und_dichte(api, vfiles, stand)[0]
+
+
+def median24_und_dichte(api, vfiles: dict, stand: int) -> tuple[dict[int, int], dict[int, int]]:
+    """Wie median24, dazu je Item die ANZAHL Stunden mit minBuyout im Fenster (= Dichte wie im Training: Punkte im 24-Std.-Fenster; LERNSTRATEGIE A)."""
     werte: dict[int, list[int]] = {}
     for p, sha in vfiles.items():
         if not (p and p.startswith(verlauf.STUNDEN) and p.endswith(".csv.gz")):
@@ -289,7 +294,7 @@ def median24(api, vfiles: dict, stand: int) -> dict[int, int]:
         for iid, r in rows.items():
             if r[0] is not None and r[0] > 0:
                 werte.setdefault(iid, []).append(r[0])
-    return {i: int(round(_median(v))) for i, v in werte.items()}
+    return {i: int(round(_median(v))) for i, v in werte.items()}, {i: len(v) for i, v in werte.items()}
 
 
 B3_START = {"a": B3_MB, "unter": True, "klemme": list(B3_KLEMME)}   # Startwerte (Supervisor 05.12. 19:30)
@@ -329,13 +334,20 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
         def w_ok(w):
             return (isinstance(w, list) and len(w) == 3 and all(isinstance(x, (int, float)) and 0 <= x <= 1 for x in w)
                     and abs(sum(w) - 1) < 1e-6)
-        gr = {g: z["w"] for g, z in (m3.get("gruppen") or {}).items() if isinstance(z, dict) and z.get("genutzt")}
+        b = m3.get("betrieb")                                              # LERNSTRATEGIE A/E: Einstellung im Betrieb laut fester Menge (Regel E)
+        if isinstance(b, dict):
+            w0, gr, la = b.get("w"), b.get("gruppen") or {}, b.get("lagen") or {}
+        else:
+            w0, gr, la = m3.get("w"), {g: z["w"] for g, z in (m3.get("gruppen") or {}).items() if isinstance(z, dict) and z.get("genutzt")}, {}
         m7 = m3.get("m7")
-        if w_ok(m3.get("w")) and all(w_ok(w) for w in gr.values()) and isinstance(m7, dict):
-            par.update({"w": [float(x) for x in m3["w"]], "gruppen": {g: [float(x) for x in w] for g, w in gr.items()},
+        if (w_ok(w0) and isinstance(gr, dict) and isinstance(la, dict) and all(w_ok(w) for w in list(gr.values()) + list(la.values()))
+                and isinstance(m7, dict)):
+            par.update({"w": [float(x) for x in w0], "gruppen": {g: [float(x) for x in w] for g, w in gr.items()},
                         "m7": {int(i): int(v) for i, v in m7.items() if str(i).isdigit() and isinstance(v, (int, float)) and v > 0},
                         "m7_stand": int(m3.get("m7_stand") or 0)})
-            von.append(f"Modell 3 {wann} UTC")
+            if la:
+                par["lagen"] = {k: [float(x) for x in w] for k, w in la.items() if k in ("mittel", "duenn")}
+            von.append(f"Modell 3 {wann} UTC" + (" (feste Menge)" if isinstance(b, dict) else ""))
         else:
             log("Gehirn: Modell-3-Werte ungültig – ohne Modell 3.")
     if not von:
@@ -345,7 +357,7 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
 
 def b3_kurz(par: dict) -> dict:
     """Für gehirn.json und die Prüfung "gleiche Lage": die 3b-Werte ohne die grosse m7-Tabelle (nur ihr Stand und ihre Grösse)."""
-    k = {x: v for x, v in par.items() if x != "m7"}
+    k = {x: v for x, v in par.items() if x not in ("m7", "dichte")}
     if "m7" in par:
         k["m7_items"] = len(par["m7"])
     return k
@@ -363,7 +375,9 @@ def ahl_3b(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | No
         return mb
     if mb is not None and par.get("w"):                                    # Modell 3 (GEHIRN-HIST-TRAIN1): Gewichte der Gruppe, sonst allgemein
         import hist_train
-        w = par.get("gruppen", {}).get(hist_train.gruppe(mb, t[2])) or par["w"]
+        d = (par.get("dichte") or {}).get(iid)                             # LERNSTRATEGIE A: Lage nach Stunden mit minBuyout in 24 Std.
+        la = None if d is None else ("duenn" if d <= 3 else "mittel" if d <= 11 else None)
+        w = (par.get("lagen") or {}).get(la) or par.get("gruppen", {}).get(hist_train.gruppe(mb, t[2])) or par["w"]
         m7 = par.get("m7", {}).get(iid)
         v = w[0] * mb + w[1] * m24 + w[2] * (m7 if m7 else m24)
     else:
@@ -619,7 +633,9 @@ class Gehirn:
             except (ValueError, OSError):
                 self.log("Gehirn: Journal unlesbar – neu begonnen.")
         jetzt = max(int(self.clock()), stand)
-        m24 = median24(self.api, vfiles, stand)                              # Stufe 3b: nur Stände ≤ stand
+        m24, dichte24 = median24_und_dichte(self.api, vfiles, stand)         # Stufe 3b: nur Stände ≤ stand
+        if b3.get("lagen"):
+            b3 = dict(b3, dichte=dichte24)                                   # LERNSTRATEGIE A: Gewichte je Lage brauchen die Dichte je Item
         v24 = vor24(self.api, vfiles, stand)                                  # Stufe 3c: Stand ~24 Std. vorher
         p = messen(journal, hist, jetzt)                                      # zuerst messen (nur Runden VOR dieser Tabelle) …
         letzte = max((int(s) for s in journal["runden"]), default=0)
