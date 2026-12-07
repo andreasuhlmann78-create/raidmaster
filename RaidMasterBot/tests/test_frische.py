@@ -169,35 +169,53 @@ class Frische(unittest.TestCase):
 
     def test_T_RUNNER_WAECHTER(self):
         m = self.m
-        orig = m._systemctl_show
+        orig = (m._systemctl_show, m._cgroup)
         MB = 1024 * 1024
-        units = {}
+        units, cg = {}, {}
         m._systemctl_show = lambda u: dict(units.get(u, {"LoadState": "not-found"}))
+        m._cgroup = lambda u, root=None: dict(cg.get(u, {}))
+        m.state.data.pop("runner_waechter", None)
         try:
             self.assertEqual(run(m.runner_check()), "keine_runner")
-            ok = {"LoadState": "loaded", "ActiveState": "active", "MemoryCurrent": str(100 * MB), "MemoryPeak": str(200 * MB),
+            ok = {"LoadState": "loaded", "ActiveState": "active", "MemoryCurrent": str(390 * MB), "MemoryPeak": str(400 * MB),
                   "MemoryMax": str(400 * MB), "NRestarts": "0"}
-            units = {"gs-runner-stunde.service": ok, "gs-runner-lang.service": dict(ok, MemoryMax=str(1200 * MB)),
+            units = {"gs-runner-stunde.service": ok, "gs-runner-lang.service": dict(ok, MemoryMax=str(1200 * MB), MemoryPeak=str(1200 * MB)),
                      "raidmaster.service": dict(ok, MemoryMax="infinity", MemoryPeak="[not set]")}
+            cg = {"gs-runner-stunde.service": {"anon": 60 * MB, "file": 125 * MB, "oom_kill": 0},
+                  "gs-runner-lang.service": {"anon": 156 * MB, "oom_kill": 0}}
             with self.assertLogs(m.log, level="INFO") as cm:
-                self.assertEqual(run(m.runner_check()), "ok")
-            self.assertIn("stunde active jetzt 100 MB · Spitze 200 MB · Grenze 400", cm.output[0])
-            self.assertIn("raidmaster active jetzt 100 MB · Spitze ? MB · Grenze keine", cm.output[0])
-            units["gs-runner-stunde.service"] = dict(ok, MemoryPeak=str(360 * MB))             # 90 % von 400
+                self.assertEqual(run(m.runner_check()), "ok")                    # Spitze = Grenze nur durch Zwischenspeicher -> kein Alarm
+            self.assertIn("stunde active jetzt 390 MB (davon echt 60 MB) · Spitze 400 MB · Grenze 400 · oom_kill 0", cm.output[0])
+            self.assertIn("raidmaster active jetzt 390 MB (davon echt ? MB) · Spitze ? MB · Grenze keine", cm.output[0])
+            cg["gs-runner-stunde.service"] = {"anon": 365 * MB, "oom_kill": 0}       # echter Speicher ≥ 90 %
             self.assertEqual(run(m.runner_check()), "meldung")
             self.assertEqual(run(m.runner_check()), "schon_gemeldet")
-            self.assertIn("Runner stunde: Speicher-Spitze 360 MB von 400 MB", self.msgs[-1])
-            units["gs-runner-lang.service"] = dict(ok, ActiveState="failed", MemoryMax=str(1200 * MB))
-            self.assertEqual(run(m.runner_check()), "meldung")                                  # neuer Zustand -> neue Meldung
+            self.assertIn("Runner stunde: echter Speicher 365 MB von 400 MB", self.msgs[-1])
+            cg["gs-runner-stunde.service"] = {"anon": 60 * MB, "oom_kill": 0}
+            cg["gs-runner-lang.service"] = {"anon": 156 * MB, "oom_kill": 2}          # neue Abbrüche
+            self.assertEqual(run(m.runner_check()), "meldung")
+            self.assertIn("Runner lang: 2 Abbruch/Abbrüche wegen Speichergrenze (oom_kill)", self.msgs[-1])
+            self.assertEqual(run(m.runner_check()), "entwarnung")                   # Zähler unverändert -> wieder ok
+            units["gs-runner-lang.service"] = dict(ok, ActiveState="failed")
+            self.assertEqual(run(m.runner_check()), "meldung")
             self.assertIn("Runner lang ist failed", self.msgs[-1])
-            units["gs-runner-stunde.service"] = ok
             units["gs-runner-lang.service"] = dict(ok, MemoryMax=str(1200 * MB))
             self.assertEqual(run(m.runner_check()), "entwarnung")
             self.assertEqual(run(m.runner_check()), "ok")
-            self.assertEqual(len(self.msgs), 3)
+            self.assertEqual(len(self.msgs), 5)
         finally:
-            m._systemctl_show = orig
+            m._systemctl_show, m._cgroup = orig
             m.state.data.pop("runner_waechter", None)
+
+    def test_cgroup_lesen(self):
+        d = os.path.join(self.dir, "u.service")
+        os.makedirs(d)
+        with open(os.path.join(d, "memory.stat"), "w") as f:
+            f.write("anon 62435328\nfile 130826240\nkernel 1\n")
+        with open(os.path.join(d, "memory.events"), "w") as f:
+            f.write("low 0\nhigh 0\nmax 9387\noom 0\noom_kill 3\n")
+        self.assertEqual(self.m._cgroup("u.service", self.dir), {"anon": 62435328, "file": 130826240, "oom_kill": 3})
+        self.assertEqual(self.m._cgroup("fehlt.service", self.dir), {})
 
     def test_status_datei(self):
         d = os.path.join(self.dir, "status")

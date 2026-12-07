@@ -24,6 +24,11 @@ Ab 1.5.208 (Auftrag "Runner beobachten", Supervisor 06.12. 01:35: Speicher-Spitz
   ActiveState, MemoryCurrent, MemoryPeak, MemoryMax, NRestarts. Protokollzeile mit allen Werten (für die Berichte). Meldung in #bot-befehle nur bei
   neuem Zustand: Runner nicht "active" oder Spitze ≥ 90 % der Grenze (Hinweis: die Spitze zählt auch Datei-Zwischenspeicher mit, den der Kern vor
   einem Abbruch freigibt – Verdacht, zu messen, nicht sicher ein Problem). Ohne Runner (nicht eingerichtet) still.
+
+Ab 1.5.209 (gemessen 07.12. 07:10 UTC): MemoryPeak lag bei beiden Runnern GENAU auf der Grenze (400/1200 MB), aber nur durch den
+Datei-Zwischenspeicher: memory.stat anon 60/156 MB, file 125/200 MB, memory.events oom_kill 0 (max-Ereignisse 9'387/409 = Kern hat Zwischenspeicher
+freigegeben). Die Spitze taugt also nicht als Alarm. Neu je Runner aus /sys/fs/cgroup/system.slice/<dienst>/: anon (echter Speicher) und oom_kill.
+Meldung bei: nicht "active", NEUEN oom_kill (Zähler gestiegen) oder anon ≥ 90 % der Grenze. Spitze nur noch im Protokoll.
 """
 from __future__ import annotations
 
@@ -238,6 +243,22 @@ async def sicherung_check(now: datetime | None = None, path: str = SICHERUNG_DAT
 
 
 RUNNER_UNITS = ("gs-runner-stunde.service", "gs-runner-lang.service")
+CGROUP = "/sys/fs/cgroup/system.slice"
+
+
+def _cgroup(unit: str, root: str = CGROUP) -> dict:
+    """anon (Byte) aus memory.stat und oom_kill aus memory.events; fehlt etwas: Schlüssel fehlt. In Tests ersetzt."""
+    out = {}
+    for fname, keys in (("memory.stat", ("anon", "file")), ("memory.events", ("oom_kill",))):
+        try:
+            with open(os.path.join(root, unit, fname), "r", encoding="utf-8") as f:
+                for ln in f:
+                    k, _, v = ln.partition(" ")
+                    if k in keys:
+                        out[k] = int(v)
+        except (OSError, ValueError):
+            pass
+    return out
 BOT_UNIT = "raidmaster.service"
 SPITZE_ANTEIL = 0.9
 
@@ -266,38 +287,49 @@ async def runner_check() -> str:
     """Liefert "keine_runner", "ok", "meldung", "schon_gemeldet", "entwarnung"."""
     import asyncio
     infos = {u: await asyncio.to_thread(_systemctl_show, u) for u in RUNNER_UNITS + (BOT_UNIT,)}
+    cg = {u: await asyncio.to_thread(_cgroup, u) for u in infos}
     runner = {u: i for u, i in infos.items() if u in RUNNER_UNITS and i.get("LoadState") == "loaded"}
     if not runner:
         if not any(infos.values()):
             log.warning("Runner-Wächter: systemctl show liefert nichts (Verdacht: im Bot-Dienst nicht erlaubt) – Wächter ruht")
         return "keine_runner"
+    st = state.data.setdefault("runner_waechter", {})
+    kills = st.setdefault("oom_kill", {})
     teile, probleme = [], []
     for u, i in infos.items():
         name = u.replace(".service", "").replace("gs-runner-", "")
         cur, peak, lim = _mb(i.get("MemoryCurrent")), _mb(i.get("MemoryPeak")), _mb(i.get("MemoryMax"))
-        teile.append(f"{name} {i.get('ActiveState', '?')} jetzt {cur if cur is not None else '?'} MB · Spitze "
-                     f"{peak if peak is not None else '?'} MB · Grenze {lim if lim is not None else 'keine'} · Neustarts {i.get('NRestarts', '?')}")
+        c = cg.get(u) or {}
+        anon = c["anon"] // (1024 * 1024) if "anon" in c else None
+        oom = c.get("oom_kill")
+        teile.append(f"{name} {i.get('ActiveState', '?')} jetzt {cur if cur is not None else '?'} MB (davon echt "
+                     f"{anon if anon is not None else '?'} MB) · Spitze {peak if peak is not None else '?'} MB · Grenze "
+                     f"{lim if lim is not None else 'keine'} · oom_kill {oom if oom is not None else '?'} · Neustarts {i.get('NRestarts', '?')}")
         if u in runner:
             if i.get("ActiveState") != "active":
                 probleme.append(f"Runner {name} ist {i.get('ActiveState', '?')}")
-            elif peak is not None and lim and peak >= SPITZE_ANTEIL * lim:
-                probleme.append(f"Runner {name}: Speicher-Spitze {peak} MB von {lim} MB")
+            if oom is not None:
+                vorher = kills.get(u)
+                if vorher is not None and oom > vorher:
+                    probleme.append(f"Runner {name}: {oom - vorher} Abbruch/Abbrüche wegen Speichergrenze (oom_kill)")
+                kills[u] = oom
+            if anon is not None and lim and anon >= SPITZE_ANTEIL * lim:
+                probleme.append(f"Runner {name}: echter Speicher {anon} MB von {lim} MB")
     log.info("Runner: %s", " | ".join(teile))
-    st = state.data.setdefault("runner_waechter", {})
     problem = "; ".join(probleme)
     if problem:
         if st.get("problem") == problem:
             return "schon_gemeldet"
         st["problem"] = problem
         state.save()
-        await _melden(f"⚠️ Runner auf dem Bot-Server: {problem}. (Spitze zählt auch Datei-Zwischenspeicher – Verdacht, zu prüfen.) "
-                      f"Prüfen: sudo bash /opt/raidmaster/tools/runner_einrichten.sh --status")
+        await _melden(f"⚠️ Runner auf dem Bot-Server: {problem}. Prüfen: sudo bash /opt/raidmaster/tools/runner_einrichten.sh --status")
         return "meldung"
     if st.get("problem"):
         st["problem"] = ""
         state.save()
         await _melden("✅ Runner auf dem Bot-Server wieder ok.")
         return "entwarnung"
+    state.save()                                        # oom_kill-Zähler merken
     return "ok"
 
 

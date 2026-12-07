@@ -170,11 +170,18 @@ def _bot_files(base: str) -> list[str]:
     return [n for n in os.listdir(base) if n not in KEEP and not n.startswith(".")]
 
 
+# B2 (gemessen 07.12.2026): jede Code-Sicherung kopierte announce/ mit (2,4 GB) -> 5 Sicherungen = 9,3 GB. announce/ ist kein Code: Es kommt mit
+# jedem Update aus dem Repo und wird beim Zurückspielen nicht gebraucht. Darum nicht sichern und beim Zurückspielen nicht löschen (ab Bot 1.5.209).
+BACKUP_SKIP = {"announce", "announce_entfernt"}
+
+
 def backup_current(base: str) -> str:
     stamp = time.strftime("%Y%m%d-%H%M%S")
     target = os.path.join(base, "backup", "code-" + stamp)
     os.makedirs(target, exist_ok=True)
     for name in _bot_files(base):
+        if name in BACKUP_SKIP:
+            continue
         src = os.path.join(base, name)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(target, name))
@@ -500,6 +507,8 @@ def restore(base: str, backup: str):
     if not backup or not os.path.isdir(backup):
         raise UpdateError("Keine Sicherung gefunden.")
     for name in _bot_files(base):
+        if name in BACKUP_SKIP and not os.path.exists(os.path.join(backup, name)):
+            continue                                    # B2: announce/ nicht in der Sicherung -> den jetzigen Stand behalten
         path = os.path.join(base, name)
         if os.path.isdir(path):
             shutil.rmtree(path, ignore_errors=True)

@@ -29,7 +29,9 @@ class Sicherung(unittest.TestCase):
         self.assertIn("mktemp -d /dev/shm/", self.s)                        # unverschlüsselt nur im Arbeitsspeicher
         self.assertIn("GIT_CONFIG_VALUE_0", self.s)                         # Schlüssel über die Umgebung
         self.assertNotRegex(self.s, r'git[^\n]*-c\s+"?http\.extraHeader')   # nie auf der Befehlszeile
-        self.assertEqual(len(re.findall(r"read -rsp", self.s)), 1)
+        self.assertEqual(len(re.findall(r"read -rsp", self.s)), 2)          # Einrichten + --neuer-schluessel
+        self.assertIn('mv "$SDIR/lese_token.alt" "$SDIR/lese_token"', self.s)   # misslingt der Test: alter Schlüssel zurück
+        self.assertIn("grep -q '^fehler=0$'", self.s)
         self.assertNotRegex(self.s, r"passphrase|PASSWORT=")                # Passwort wird nie in eine Variable/Datei gelegt
         self.assertIn("InaccessiblePaths=/opt/raidmaster", self.s)
         if shutil.which("bash"):

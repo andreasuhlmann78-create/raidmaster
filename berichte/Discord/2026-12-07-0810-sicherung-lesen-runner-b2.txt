@@ -1,0 +1,54 @@
+Bericht Discord-Sitzung – BEFUND SICHERUNG-LESEN, Schlüssel-Tausch, Runner-Werte, B2 belegt + behoben (Bot 1.5.209) – zur Prüfung
+Stand 07.12.2026 08:10 (Europe/Zurich). Gemessen auf dem Bot-Server über den Laptop (ssh), 07.12. 07:07–07:12 UTC. Bezug: auftraege/Discord/offen-discord.txt
+BEFUND SICHERUNG-LESEN (07:59, HOCH), AUFTRAG SCHLÜSSEL-TAUSCH, ABNAHME 1.5.208 ("erste Werte im Bericht"), offen B2.
+
+1) SICHERUNG-LESEN – gemessen: die Sicherung LÄUFT und holt die privaten Repos
+- /var/lib/gs-sicherung/sicherung.txt: zeit=20261207-0341 ok=3 fehler=0 · raidmaster 966 MB 3 Stände · goldsentinel-daten 344 MB 4 Stände ·
+  goldsentinel-ahledger 1 MB 4 Stände. Timer: letzter Lauf 07.12. 03:41:16 UTC, nächster 08.12. 03:41. Systemprotokoll 07.12. 03:42:01 gleiches Ergebnis.
+  (06.12. 03:41: Dienst "Finished", Ergebnis über den Bot belegt: "Sicherung: ok (06.12. 04:41 …)".) 4 Stände je privatem Repo = 06.12. 00:05, 00:12,
+  06.12. 03:41, 07.12. 03:41 – davon 00:05 der bekannte unbrauchbare (F3).
+- Der eingetragene Lese-Schlüssel (lese_token, 93 Zeichen, "github_pat_…", Datei vom 06.12. 00:08:52 UTC) ist ein fein begrenzter Schlüssel, der
+  BEIDE privaten Repos lesen kann (GET /repos/… -> 200 für daten und ahledger) und am 05.01.2027 00:07:40 UTC abläuft. Der Frische-Schlüssel ist ein
+  ANDERER (Ablauf 00:00:50 UTC, daten -> 404, ahledger -> 200, wie gewollt).
+- Der Bot meldet die Sicherung (Wächter seit 1.5.206): Protokoll alle 6 Std. "Sicherung: ok (…)"; bei fehler>0 oder > 26 Std. käme eine Meldung.
+- Folgerung: "Never used" bei "sicherung-lesen" heisst NICHT, dass die Sicherung steht. Verdacht, zu prüfen im GitHub-Konto: Bei der Einrichtung
+  wurde der erste Schlüssel falsch eingefügt (Homezugriff 0119: "lese_token gelöscht, neu eingetragen") – vermutlich gibt es ZWEI Einträge; benutzt wird
+  der um 06.12. ~01:07 (Zürich) erzeugte. Beim Schlüssel-Tausch beide alten löschen.
+- Offen gelegt: Bei dieser Messung stand der Schlüssel für Sekundenbruchteile auf der Befehlszeile eines curl-Aufrufs auf dem Server (nur für root/ubuntu
+  sichtbar, kein Fremdzugang). Beim Tausch wird er ohnehin ersetzt. Künftig nur über Datei/Umgebung.
+
+2) SCHLÜSSEL-TAUSCH (Auftrag 07:59)
+- sicherung_einrichten.sh --neuer-schluessel (neu): fragt verdeckt, legt den alten beiseite, startet sofort eine Sicherung; nur bei fehler=0 wird der alte
+  gelöscht, sonst automatisch zurück. runner_einrichten.sh --frische-schluessel (gab es schon) ersetzt den Frische-Schlüssel; der Bot liest ihn ≤ 15 Min.
+- ANLEITUNG FÜR DEN NUTZER (Ablauf 1 Jahr wählen!):
+  a) GitHub -> Profilbild -> Settings -> Developer settings -> Personal access tokens -> Fine-grained tokens -> "Generate new token":
+     Name "sicherung-lesen-2027", Expiration "Custom" -> 1 Jahr, Repository access "Only select repositories": goldsentinel-daten + goldsentinel-ahledger,
+     Permissions -> Repository permissions -> Contents: Read-only -> "Generate token" -> kopieren.
+     Am Server (ssh -t …):   sudo bash /opt/raidmaster/tools/sicherung_einrichten.sh --neuer-schluessel     -> einfügen, Enter
+     Erwartet: "Neuer Schlüssel funktioniert – alter gelöscht." und ok=3 fehler=0.
+  b) Gleich: Name "frische-alarm-2027", 1 Jahr, nur goldsentinel-ahledger, Repository permissions -> Actions: Read-only -> kopieren.
+     Am Server:   sudo bash /opt/raidmaster/tools/runner_einrichten.sh --frische-schluessel     -> einfügen, Enter
+  c) Danach in GitHub die alten Schlüssel (sicherung-lesen, frische-alarm, ggf. doppelte) löschen ("Delete").
+  Hinweis: Das Skript --neuer-schluessel ist erst nach dem Update auf Bot 1.5.209 auf dem Server (Bot holt es ≤ 30 Min.; prüfen: sudo cat /opt/raidmaster/VERSION).
+
+3) RUNNER-WERTE (Bot-Protokoll "Runner:", 06.12. 06:58 bis 07.12. 06:58 UTC, 5 Abfragen) + cgroup 07.12. 07:10
+- stunde: jetzt 209–221 MB, Spitze 400 MB = Grenze 400 · lang: jetzt 239–378 MB, Spitze 1200 MB = Grenze 1200 · Neustarts 0 · Bot raidmaster:
+  jetzt 2'576–2'831 MB, Spitze 3'013 MB.
+- Ursache der Spitzen (belegt, memory.stat/events): stunde anon 60 MB + Datei-Zwischenspeicher 125 MB, lang anon 156 MB + 200 MB; oom_kill 0 bei beiden;
+  "max"-Ereignisse 9'387 / 409 = der Kern hat an der Grenze Zwischenspeicher freigegeben, KEIN Job wurde abgebrochen. Bot: anon 600 MB (echter Speicher),
+  Rest 1'826 MB Zwischenspeicher (Dateien in announce/, backup/). -> Grenzen reichen; Bot unbeeinträchtigt.
+- Folge: Die 1.5.208-Meldung "Speicher-Spitze 400 von 400" war ein Fehlalarm. Bot 1.5.209: Wächter nimmt anon (echter Speicher) und oom_kill
+  (neue Abbrüche) aus /sys/fs/cgroup statt der Spitze; Spitze nur noch im Protokoll. Beim ersten Lauf von 1.5.209 kommt 1× "✅ Runner … wieder ok".
+  Test test_frische.test_T_RUNNER_WAECHTER neu (Zwischenspeicher-Spitze kein Alarm, anon ≥ 90 %, neue oom_kill, failed, Entwarnung), test_cgroup_lesen.
+
+4) B2 /opt/raidmaster 13 GB – BELEGT und behoben
+- du (07:12 UTC): backup 9,3 GB (4 Code-Sicherungen je 2,3–2,4 GB, davon je 2,3–2,4 GB announce/), announce 2,4 GB (561 ZIPs), addon 1,6 GB.
+  Verdacht vom 06.12. damit bestätigt: Die Code-Sicherung kopierte announce/ mit.
+- Bot 1.5.209: updater.backup_current lässt announce/ und announce_entfernt/ weg; restore behält das jetzige announce/, wenn es in der Sicherung fehlt
+  (alte Sicherungen mit announce/ werden wie bisher vollständig zurückgespielt). Tests tests/test_backup_b2.py (T-B2-BACKUP). Wirkung: die nächsten
+  5 Updates ersetzen die alten Sicherungen -> ~9 GB frei, ohne etwas von Hand zu löschen.
+- VORSCHLAG (Entscheid Supervisor/Nutzer, nicht gebaut): announce/ auf dem Server hat 561 ZIPs, im Repo gilt seit DC-ANN2 "3 neueste + stabile" –
+  der Server löscht alte ZIPs nie (nur bei fehlender .md). Gleiche Regel auf dem Server anwenden (~2 GB). addon/ (1,6 GB, alle alten Addon-ZIPs):
+  je Addon die 3 neuesten behalten. Beides nur ZIP-Anhänge, keine .md, keine Discord-Beiträge.
+
+Bot-Tests 582 OK. Bot 1.5.209. Zur Prüfung.

@@ -1,14 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 06.12.2026 01:43 · Bot 1.5.208 (Runner-Wächter) · Server 2 vCPU / 3,9 GB / 58 GB
+## Stand 07.12.2026 08:12 · Bot 1.5.209 (B2-Sicherungen ohne announce, Runner-Wächter anon/oom, --neuer-schluessel) · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
-- BOT-RUNNER1 EINGERICHTET (Homezugriff 01:19): 2 Runner, sudo-Regel, Frische-Alarm, Sicherung (03:41 UTC) laufen. Auswertung + Bot 1.5.206:
-  Bericht 2026-12-06-0121-bot-runner1-auswertung.txt (zur Prüfung).
-- Einrichtung angenommen (01:35); bot-neustart.yml läuft (Supervisor-Probe grün). D1/D2 -> Bot 1.5.207, Bericht 2026-12-06-0129.
-- LIVE seit 01:30 (Variablen gesetzt). Runner-Wächter im Bot 1.5.208 (Bericht 0142). Beim nächsten ssh: journalctl | grep "Runner:", B2 messen.
-- PREIS-DB1 (Plan mit RaidMaster) erst ab Montag 08.12. (Entscheid 01:37). F3 erledigt (Stände bleiben, 01:34).
-- Offen beim Nutzer: F3 (2 unbrauchbare Stände sofort löschen?), Lese-Schlüssel laufen 05.01.2027 ab (Bot warnt 7 Tage vorher), B2 messen.
+- Bericht 2026-12-07-0810 (zur Prüfung): SICHERUNG-LESEN gemessen (Sicherung läuft ok=3, Schlüssel liest beide Repos, Ablauf 05.01. 00:07:40 UTC),
+  Schlüssel-Tausch-Anleitung (NUTZER, 2 Befehle), Runner-Werte (Spitzen nur Zwischenspeicher, oom_kill 0), B2 belegt (backup 9,3 GB) + behoben.
+- Heute: PREIS-DB1-Plan mit RaidMaster beginnen (Entscheid 01:37: ab Montag). Vorschlag offen: alte ZIPs in announce/ und addon/ auf dem Server.
+- Server-Zugang: Laptop (device_bash, ssh -i ~/rmkey); /opt/raidmaster nur mit sudo (750).
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).

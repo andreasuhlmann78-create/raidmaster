@@ -14,6 +14,7 @@
 #   sudo bash sicherung_einrichten.sh               einrichten (NUTZER: Passwort 2x, Lese-Schlüssel 1x – alles verdeckt)
 #   sudo bash sicherung_einrichten.sh --jetzt       eine Sicherung sofort (Test)
 #   sudo bash sicherung_einrichten.sh --status      Stände, Grössen, letzter Lauf
+#   sudo bash sicherung_einrichten.sh --neuer-schluessel   Lese-Schlüssel ersetzen (NUTZER, verdeckt) und sofort testen (Auftrag 07.12.)
 #
 # Lese-Schlüssel (NUTZER): GitHub -> Settings -> Developer settings -> Fine-grained tokens -> nur goldsentinel-daten und
 # goldsentinel-ahledger, Repository permissions -> Contents: Read-only, Ablaufdatum. Wird nur in einer Datei von gsrunner (600) abgelegt.
@@ -177,6 +178,28 @@ setup() {
     say "Eingerichtet. Test: sudo bash $0 --jetzt"
 }
 
+new_key() {
+    say "== Lese-Schlüssel ersetzen (NUTZER) =="
+    [ -d "$SDIR" ] || fail "Sicherung ist nicht eingerichtet – zuerst ohne Option starten"
+    local token=""
+    read -rsp "NEUER Lese-Schlüssel (Contents read, goldsentinel-daten + goldsentinel-ahledger) eingeben (wird nicht angezeigt): " token; echo
+    [ -n "$token" ] || fail "kein Schlüssel eingegeben – der alte bleibt"
+    ( umask 077; printf '%s\n' "$token" > "$SDIR/lese_token.neu" )
+    token=""
+    chown "$RUSER:$RUSER" "$SDIR/lese_token.neu"; chmod 600 "$SDIR/lese_token.neu"
+    [ -f "$SDIR/lese_token" ] && mv "$SDIR/lese_token" "$SDIR/lese_token.alt"
+    mv "$SDIR/lese_token.neu" "$SDIR/lese_token"
+    say "Eingetragen. Test-Sicherung läuft …"
+    if systemctl start gs-sicherung.service && grep -q '^fehler=0$' "$STATUS_DIR/sicherung.txt"; then
+        rm -f "$SDIR/lese_token.alt"
+        say "Neuer Schlüssel funktioniert – alter gelöscht."
+    else
+        [ -f "$SDIR/lese_token.alt" ] && mv "$SDIR/lese_token.alt" "$SDIR/lese_token"
+        say "FEHLER mit dem neuen Schlüssel – der ALTE ist wieder eingetragen. Neuen Schlüssel prüfen (Repos, Contents: Read-only)."
+    fi
+    status
+}
+
 run_now() {
     systemctl start gs-sicherung.service && say "Sicherung ok." || say "Sicherung mit Fehlern – siehe unten."
     status
@@ -194,7 +217,8 @@ case "${1:-}" in
     --pruefen) need_root --pruefen; check ;;
     --jetzt)   need_root --jetzt; run_now ;;
     --status)  need_root --status; status ;;
+    --neuer-schluessel) need_root --neuer-schluessel; new_key ;;
     "")        need_root; setup ;;
-    -h|--hilfe) sed -n '2,25p' "$0" ;;
-    *)         fail "unbekannte Option '$1' (--pruefen, --jetzt, --status, --hilfe)" ;;
+    -h|--hilfe) sed -n '2,26p' "$0" ;;
+    *)         fail "unbekannte Option '$1' (--pruefen, --jetzt, --status, --neuer-schluessel, --hilfe)" ;;
 esac
