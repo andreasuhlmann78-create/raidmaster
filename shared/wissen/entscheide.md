@@ -7,6 +7,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 07.12.2026
+- 05:04 Sparbetrieb vorbei: Supervisor und AHS arbeiten wieder mit Weckern (interner Wecker + zusätzlicher stündlicher Wecker je Sitzung).
+
 ## 06.12.2026
 - 18:30 Freigabe SN-Schutz: Sniper.lua nur Diag-Text "Vollscan fertig" -> bei Abbruch "Vollscan beendet (ohne Ergebnis)".
 - 18:28 AHS Gold/Std: alles, was in die Taschen wandert, zählt mit Wert – auch Quest-Beute (Marktwert, sonst Händlerpreis; ohne beides: Plan, bis dahin 0 und sichtbar).
