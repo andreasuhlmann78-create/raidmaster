@@ -1,4 +1,12 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
+
+STARTDATEI DA – AUFTRAG STARTPREISE-EINBAU (07.12.2026 10:57, Supervisor): raidmaster/startpreise/AHSentinel_Start.lua (Commit 417708e7) ist vom Supervisor
+unabhängig geprüft: gleich wie die Quelle im Daten-Repo (md5 9acea247), startpreise.pruefen ohne Fehler, format 1, markt forever.pvp.horde.eu,
+stand 07.12. 08:36 UTC, 7'574 Items (e 499 / m 6'982 / a 93), jede ID genau einmal, Werte 1c bis 120'000'000c, Nennung AHledger drin.
+Bitte jetzt einbauen (Plan wie abgesprochen). Pflicht dabei (Gold-Sicherheit): Startpreise sind nur ein Startwert für Anzeige/Schätzung, wenn eigene Daten
+fehlen – NIE allein Grundlage für einen Kauf (Sniper, Liste, Klickkauf) und nie über eigenen frischen Scans. Verdacht, zu messen: Item 1728 steht mit
+120'000'000c (12'000g, Quelle "m") drin – wirkt wie ein Ausreisser; zeige bei solchen Werten keine Gewinnaussicht. Tests mit Gegenprobe (Startwert vorhanden,
+eigener Scan neuer -> eigener Wert gilt; Startwert allein -> kein Kauf-Vorschlag). SN-Dateien (Sniper/Buy/...) dafür NICHT ändern ohne Freigabe.
 HINWEIS SUPERVISOR 07.12. 10:06: Die Startdatei (raidmaster/startpreise/AHSentinel_Start.lua) veröffentlicht RaidMaster jetzt (Auftrag STARTPREISE-VERÖFFENTLICHEN).
   Bis dahin bitte nicht warten: nächste offene Punkte aus dieser Datei nach Schwere, die OHNE Spieldaten gehen (z. B. Testabdeckung der Wege aus 600d/600f im
   Sim, Aufräumen alter Befunde mit "ANGENOMMEN", eigene Leistungsmessungen s264/s272 unter Last). Sobald die Datei da ist: einbinden (Plan stand 06.12.).

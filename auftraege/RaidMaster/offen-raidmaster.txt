@@ -1,5 +1,11 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+ABNAHME STARTPREISE (07.12.2026 10:57, Supervisor): startpreise/AHSentinel_Start.lua 417708e7 geprüft (= Quelle, Zählung stimmt) – angenommen. ABNAHME schwach1/minBuyout
+20d4b6d5: 658 Tests grün, Gegenprobe (Vorgabe mittel = Startwerte -> rot) bestätigt; training.yml + ahledger.yml zusammen auf 20d4b6d5 gepinnt (Rückweg aabe1397),
+Training neu angestossen (Lauf 47795114493). Plan C (startpreise.yml im raidmaster-Repo mit Nur-Lese-Schlüssel) FREIGEGEBEN zum Bau, Schlüssel legt der Nutzer an.
+BEFUND START-AUSREISSER (Verdacht, zu messen): Item 1728 = 120'000'000c (12'000g, "m"), Item 3475 = 12'000'000c. Bitte belegen, woher der Wert kommt (eigene Scans/
+AHledger/Gewichtung) und eine Ausreisser-Regel für die Startdatei vorschlagen (z. B. gegen Händlerpreis/Warengruppe/Median der Quellen); Tests mit Gegenprobe.
+
 HINWEIS TRAIN-LAUFZEIT (07.12.2026 10:54, Supervisor): Erster Trainingslauf auf Staffel 3 (aabe1397, Lauf 47787764755) nach dem Zeitlimit von 10 Min.
 abgebrochen (Schritt Training 09:34:47 -> 09:44:55 UTC, "operation was canceled"). Vorher auf 40302fc9: rund 4 Min. Ich habe im Job-Repo
 training.yml auf 30 Min. gesetzt und neu angestossen. Bitte: Laufzeit je Teil (Laden, feste Menge, Wahl-Teil, Regel E, Schwachstellen) in einer
