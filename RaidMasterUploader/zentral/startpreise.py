@@ -48,6 +48,17 @@ KOPF = [
 ENDE = ["\t},", "}"]
 
 
+MENGE_OHNE_BELEG = 2
+
+
+def ohne_beleg(t) -> bool:
+    """BEFUND START-AUSREISSER (Supervisor 07.12. 10:57): Ein Item gehört NICHT in die Startdatei, wenn sein Wert keinen Beleg im Markt hat – AHledger meldet
+    in 30 Tagen KEINEN Verkauf (absatz_x10 genau 0; unbekannt = behalten) UND höchstens MENGE_OHNE_BELEG Stück im Angebot. Dann ist der Wert nur der
+    Angebotspreis eines einzelnen Verkäufers (Beleg Item 1728: 1 Angebot 12'000 g, 0 Verkäufe in 30 Tagen, eigene Scans dasselbe Angebot).
+    t = Tabellenzeile wie fremd.parse_table (median, minBuyout, menge, med7, med30, tief30, hoch30, absatz_x10) oder None (Item nicht in der Tabelle)."""
+    return bool(t) and len(t) > 7 and t[7] == 0 and (t[2] or 0) <= MENGE_OHNE_BELEG
+
+
 def start_lua(stand: int, erzeugt: int, werte: dict[int, tuple[int, str]]) -> str:
     """werte = {id: (wert in Kupfer, "e"/"m"/"a")} -> Dateitext (IDs sortiert)."""
     n = {q: sum(1 for _w, x in werte.values() if x == q) for q in "ema"}

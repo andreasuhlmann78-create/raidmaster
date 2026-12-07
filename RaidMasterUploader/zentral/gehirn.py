@@ -712,7 +712,9 @@ class Gehirn:
         entries[PARAM] = self.api.blob(text.encode("utf-8"))
         try:                                                                   # STARTPREISE1: Fehler hier stoppen den Gehirn-Lauf nie
             import startpreise
-            start = {iid: (int(round(pr)), "e" if w >= 1 else ("a" if n == 0 else "m")) for iid, (pr, w, n) in alle.items()}
+            start = {iid: (int(round(pr)), "e" if w >= 1 else ("a" if n == 0 else "m")) for iid, (pr, w, n) in alle.items()
+                     if not startpreise.ohne_beleg(table.get(iid))}                # START-AUSREISSER: ohne Beleg nicht in die Startdatei
+            meta["start_ohne_beleg"] = len(alle) - len(start)
             stext = startpreise.start_lua(stand, int(self.clock()), start)
             while len(stext.encode("utf-8")) > startpreise.MAX_ROH and start:   # Grenze hart: unwichtigste zuerst weg (Reihenfolge wichtig)
                 for iid in list(start)[-max(1, len(start) // 20):]:
@@ -720,6 +722,8 @@ class Gehirn:
                 stext = startpreise.start_lua(stand, int(self.clock()), start)
             entries[startpreise.DATEI] = self.api.blob(stext.encode("utf-8"))
             meta["start_items"], meta["start_bytes"] = len(start), len(stext.encode("utf-8"))
+            self.log(f"Startpreise: {len(start)} Items, {meta['start_ohne_beleg']} ohne Beleg weggelassen (0 Verkäufe in 30 Tagen und ≤ "
+                     f"{startpreise.MENGE_OHNE_BELEG} Angebote), {meta['start_bytes']} Byte.")
         except Exception as e:  # noqa: BLE001
             self.log(f"Startpreise: Fehler ({type(e).__name__}: {str(e)[:200]}) – Gehirn-Parameter trotzdem gesichert.")
             meta["start_items"] = 0
