@@ -1,3 +1,6 @@
+TESTROUTINE 0.65.610 Teil haendler (Supervisor 07.12.2026 16:56; Lauf 16:55): 9 OK / 0 FEHLER, Sandbox OK, SK1-a Händler 1/1 stimmig. Keine neuen Befunde
+ (TR610a–e gelten unverändert, gleiche Werte). HAENDLER-HAENGT: kein Hängen gemeldet; Messung erst mit dem nächsten Upload auswertbar.
+
 TESTROUTINE 0.65.610 Teil berufe (Supervisor 07.12.2026 16:55; Lauf des Nutzers 16:55 nach /reload, Entwicklermodus an): 11 OK / 0 FEHLER, Sandbox OK.
  Ketten-Nachrechnungen alle 8 nachgerechnet – stimmen (z. B. 2583: 3240+180+380 = 3800, 5279−3800 = +1479 = 39 %). Neue Befunde:
 TR610a (MITTEL, Verdacht, zu messen): Nach dem /reload ist der geteilte Entzauber-Bestand halbiert: deShared 2 -> 1, "geteilte" 248 -> 94, je Gruppe 2:4 88->44,
