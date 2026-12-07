@@ -1,0 +1,21 @@
+AHSentinel 0.65.608 – ROH-1C/SICHT-593e: Diag an der Quelle von Markt › Unter Ø30 (Auftrag Supervisor 06.12. 17:25) – umgesetzt, zur Prüfung
+Zeit 08:28 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.607 aufgebaut.
+Zip md5 44fe6557. FULL 839/0. addon_check: OK, kein FEHLER. SN-Dateien byte-gleich mit 0.65.607 (cmp). Geändert: UI_MarketView.lua, CHANGELOG, Version.
+
+BELEG IM CODE (woher "jetzt" in Unter Ø30 kommt)
+- MV:BuildUnter30 -> F:Trend(itemID) -> t.cur = A:GetCurrent(itemID), nur wenn höchstens EIGEN_FRISCH_S alt. A:GetCurrent nimmt den NEUESTEN
+  verwendbaren Eintrag des Preisverlaufs (Flag bit0 = unbestätigt wird übersprungen). Ist der neueste Eintrag aus Sync (bit1) und gibt es einen eigenen
+  aus derselben Stunde, gilt der eigene (S3) – sonst gilt der Sync-Preis. Der Rohscan selbst hatte kein Angebot < 2c/Stück (ROH-1C 16:43, angenommen).
+  Verdacht, zu messen: die 1c-Werte kommen als Sync-Preis (anderer Spieler) oder aus einem Seiten-Scan, nicht aus dem Vollscan.
+
+UMGESETZT (nur Messung, Anzeige unverändert)
+- Diag "UNTER30" für die obersten Zeilen (so sortiert, wie der Spieler sie sieht), je Item einmal je Sitzung, höchstens 10:
+  "Item ID · jetzt Pc · Ø30 Mc (AHledger) · Verlauf: <Zeit> <Stückpreis>c×<Menge> eigen|Sync [Vollscan] | … (die 3 neuesten verwendbaren Einträge)".
+  Keine Namen, nur Item-IDs. Nicht in der Testroutine.
+
+TESTS
+- Neu s576_unter30_quelle (8): A1 eigener Preis -> "80c×10 eigen"; A4 neuester Preis aus Sync -> "jetzt 30c" und "30c×7 Sync", davor "100c×10 eigen";
+  Anzeige unverändert; zweiter Aufbau schreibt nichts. Gegenprobe 0.65.607: 4 Fehler (erwartet). s485_fremd_unter30 PASS.
+
+IM SPIEL NÖTIG
+- Markt › Unter Ø30 öffnen (Expertenmodus), dann Upload -> Diag UNTER30 zeigt für die 1c-Zeilen die Quelle. Danach Plan (Untergrenze bzw. Quelle ausfiltern).

@@ -1,11 +1,11 @@
-# Stand 07.12.2026 07:48 · Version 0.65.607 veröffentlicht (Preisverlauf mit Shift) · wach, Wecker stehen
+# Stand 07.12.2026 08:28 · Version 0.65.608 veröffentlicht (Diag UNTER30 an der Quelle von Unter Ø30) · wach, Wecker stehen
 
 ## Gerade in Arbeit
-- Nichts begonnen nach 607. Kopie /tmp/claude-0/ahs607 = veröffentlicht.
+- Nichts begonnen nach 608. Kopie /tmp/claude-0/ahs608 = veröffentlicht.
 
 ## Nächste Schritte (Reihenfolge)
 1. 600f Rest Seelenstaub: 608 verkauft − 537 aus Entzaubern = 71 free; Herkunft offen – Daten xfer/mail 11083, since, oldStock beim Supervisor angefragt.
-2. Nach Upload: Diag BEUTE + HAENDLER-HAENGT (600d Beleg), ROH-1C/Unter Ø30 Quelle.
+2. Nach Upload: Diag BEUTE + HAENDLER-HAENGT (600d Beleg), Diag UNTER30 (Quelle der 1c, 593e) -> dann Plan.
 3. Startdatei (raidmaster/startpreise) einbinden, sobald da. Weitere offene Punkte aus offen-ahsentinel.txt nach Schwere.
 
 ## Offen beim Nutzer
