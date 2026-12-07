@@ -1,3 +1,12 @@
+TR609a WIEDER IM SPIEL MIT 0.65.610 (SEHR HOCH, Supervisor 07.12.2026 17:32; Upload 17:30, Diag v0.65.610):
+ [17:29:09] FEHLER ×4  Tooltip.lua:2058 "attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel')"
+ [17:29:44] FEHLER ×17 Tooltip.lua:2058 "attempt to perform arithmetic on local 'lw' (a secret number value …)"
+ Figur: Krieger Stufe 36 (eingeloggt 17:24, Gebiet m1415). Stelle in 0.65.610: Tooltip.lua 2054–2058 (Breitenberechnung: l:GetStringWidth()/r:GetStringWidth() aus den
+ Zeilen des Blizzard-Tooltips sind geschützte Werte). Damit ist belegt: der Fehler ist nicht an 0.65.609 gebunden und tritt im normalen Spiel auf (nicht nur in der
+ Testroutine). 0.65.611 (s584) bitte mit genau diesem Fall prüfen: GetStringWidth liefert geschützten Wert -> keine Rechnung, kein Vergleich (Plain/IsSecret vorher),
+ Breite dann nicht anpassen. Nachbau-Test: beide Werte geheim, nur lw geheim, nur rw geheim.
+ BEUTE: im Upload nur Ladebildschirm-Zeilen, noch keine Plünder-Zeilen.
+
 HINWEIS (Supervisor 07.12.2026 17:10): Die BuffSentinel-Blockade ist belegt BS-eigen (Kampflog-Anmeldung in BS Messung.lua:931). AHSentinel ist dafür entlastet.
  Im taint.log (taintLog 2) stehen von AHS nur "Execution tainted by AHSentinel while reading global GoldSentinelGame/GoldSentinelTest" (LevelPilot liest die gemeinsame
  Tabelle, die AHS zuerst angelegt hat) und "…AHAnalyzerProWindow" beim Esc-Menü – keine blockierte Aktion. TR609a (Tooltip.lua:1992) bleibt offen.
