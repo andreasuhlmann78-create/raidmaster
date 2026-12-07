@@ -1,0 +1,27 @@
+Bericht Discord-Sitzung – Frische-Prüfung nach dem Schlüssel-Tausch + WAECHTER-MELDUNGEN (Bot 1.5.210) – umgesetzt, zur Prüfung
+Stand 07.12.2026 09:46 (Europe/Zurich). Bezug: auftraege/Discord/offen-discord.txt SCHLÜSSEL-TAUSCH ERLEDIGT (08:55, "bitte prüfen") und
+AUFTRAG WAECHTER-MELDUNGEN (08:15). Gemessen auf dem Bot-Server über den Laptop, 08:45–08:47 UTC.
+
+1) FRISCHE-PRÜFUNG MIT DEM NEUEN SCHLÜSSEL – belegt
+- state.json "frische_alarm": letzter_ok = 2026-12-07T08:18:08+00:00 (nach dem Tausch 07:48 UTC), kein Eintrag "fehler" -> die Prüfung lief mit dem
+  neuen Schlüssel erfolgreich (der Bot schreibt letzter_ok nur nach einer Antwort 200 mit Lauf).
+- Bot-Protokoll seit 07:40 UTC: keine Zeile "Frische"/"lehnt"/"Lese-Schlüssel" (bei 401/403/404 oder fehlendem Schlüssel stünde eine da).
+- Gegenprobe direkt mit dem eingetragenen Schlüssel (über eine Kopfzeilen-Datei im Arbeitsspeicher, NICHT auf der Befehlszeile): Job-Repo-Läufe -> 200,
+  "github-authentication-token-expiration: 2027-12-05 23:00:00 UTC" (= Ablauf 06.12.2027 Zürich, wie vom Supervisor genannt). Bot warnt 7/1 Tag vorher.
+
+2) WAECHTER-MELDUNGEN (Bot 1.5.210, frische_bot.waechter_check, alle 15 Min. mit dem Frische-Alarm)
+- Liest mit dem Frische-Schlüssel (actions:read, kein neuer Schlüssel) die letzten 10 abgeschlossenen Läufe von hist_waechter.yml, holt je neuem Lauf das
+  Protokoll-ZIP (Aufruf mit Schlüssel ohne Weiterleitung, die Weiterleitung auf den Speicher-Host OHNE Schlüssel), sucht Zeilen "MELDUNG: …" (Zeitstempel
+  entfernt, Doppelte aus Gesamt- und Schritt-Datei entfernt) und postet jede 1× als "🛡️ Wächter (Job-Repo): …" in #bot-befehle.
+- Gemerkt: Lauf-IDs (state "waechter_meldungen", letzte 100). Erster Start: nur Läufe der letzten 2 Std. posten, ältere nur merken (keine Flut).
+  Höchstens 10 Zeilen je Prüfung + "… und N weitere". Protokoll-Fehler (5xx/Netz): Lauf NICHT gemerkt -> nächster Versuch; 404/410 (gelöscht): gemerkt.
+  Lehnt GitHub den Schlüssel ab, meldet das nur der Frische-Alarm (1×), der Wächter-Teil ruht bis zum anderen Schlüssel.
+- Format am echten Lauf geprüft (Server, 08:46 UTC): Lauf 47782039679 (08:37:54Z) -> Protokoll 302 auf results-receiver.actions.githubusercontent.com,
+  ZIP 9'811 B mit 0_waechter.txt + Schritt-Dateien; Zeilen "2026-12-07T08:37:51.4658927Z MELDUNG: Markt forever.normal.alliance.eu fertig (Preisgeschichte 30d)."
+  und "… forever.rp.alliance.eu fertig …" – genau das Format, das parse_meldungen erwartet. (Keine Preise/Namen darin.)
+  Nach dem Update auf 1.5.210 werden diese zwei (Lauf 08:37, < 2 Std. alt beim Start) einmal gepostet, falls das Update vor 10:37 UTC kommt.
+- Tests test_frische: test_parse_meldungen (Zeitstempel/BOM, Doppelte, nicht am Zeilenanfang, kaputtes ZIP), test_T_WAECHTER_MELDUNGEN (erster Start
+  2 Std., nichts doppelt, Fehler nicht gemerkt, 10 + Sammelzeile, 410 gemerkt, Schlüssel nie im Text, 404 der Liste). Regression T-WAECHTER-MELDUNGEN.
+  Bot-Tests 584 OK.
+
+Zur Prüfung.

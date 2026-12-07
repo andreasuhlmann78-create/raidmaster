@@ -1,12 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 07.12.2026 08:12 · Bot 1.5.209 (B2-Sicherungen ohne announce, Runner-Wächter anon/oom, --neuer-schluessel) · Server 2 vCPU / 3,9 GB / 58 GB
+## Stand 07.12.2026 09:47 · Bot 1.5.210 (Wächter-Meldungen) · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
-- Bericht 2026-12-07-0810 (zur Prüfung): SICHERUNG-LESEN gemessen (Sicherung läuft ok=3, Schlüssel liest beide Repos, Ablauf 05.01. 00:07:40 UTC),
-  Schlüssel-Tausch-Anleitung (NUTZER, 2 Befehle), Runner-Werte (Spitzen nur Zwischenspeicher, oom_kill 0), B2 belegt (backup 9,3 GB) + behoben.
-- Heute: PREIS-DB1-Plan mit RaidMaster beginnen (Entscheid 01:37: ab Montag). Vorschlag offen: alte ZIPs in announce/ und addon/ auf dem Server.
-- Server-Zugang: Laptop (device_bash, ssh -i ~/rmkey); /opt/raidmaster nur mit sudo (750).
+- Schlüssel getauscht (Nutzer 07:49 UTC, Ablauf 06.12.2027); Frische mit neuem Schlüssel belegt; Wächter-Meldungen -> Bot 1.5.210 (Bericht 0946).
+- 08:40 auf Wunsch des Nutzers SSH-Schlüssel "nutzer-wunsch-2026-12-07" bei ubuntu eingetragen (Herkunft unbekannt; entfernen auf Wunsch).
+- Als Nächstes: PREIS-DB1-Plan mit RaidMaster. Vorschlag offen: alte ZIPs announce/ + addon/ auf dem Server (Bericht 0810).
+- Server-Zugang: Laptop (device_bash, ssh -i ~/rmkey); /opt/raidmaster nur mit sudo (750). Schlüssel nie auf Befehlszeilen.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, auftraege/Discord/ lesen (git log --oneline -5 -- auftraege/Discord/).

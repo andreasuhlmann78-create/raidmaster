@@ -16,6 +16,7 @@ cron-job.org meldet trotzdem "204". Nur dieser Alarm merkt es.
 Ab 1.5.206 (Befund Einrichtung 06.12. 01:19: beide Lese-Schlüssel laufen am 05.01.2027 ab):
 - Ablauf-Warnung: GitHub sendet bei fein begrenzten Schlüsseln den Kopf "github-authentication-token-expiration". 7 Tage vorher (und erneut
   1 Tag vorher) 1 Meldung in #bot-befehle: Lese-Schlüssel frische-alarm UND sicherung-lesen erneuern (beide wurden gleichzeitig erzeugt).
+- Wächter-Meldungen aus dem Job-Repo: siehe Abschnitt WAECHTER-MELDUNGEN unten (ab 1.5.210).
 - Sicherungs-Wächter (sicherung_check, täglich): liest /var/lib/gs-sicherung/sicherung.txt (schreibt gs-sicherung). fehler > 0 oder letzter Lauf
   älter als 26 Std. -> 1 Meldung je neuem Zustand, Entwarnung bei Erholung. Sonst nur eine Protokollzeile.
 
@@ -33,7 +34,10 @@ Meldung bei: nicht "active", NEUEN oom_kill (Zähler gestiegen) oder anon ≥ 90
 from __future__ import annotations
 
 import hashlib
+import io
 import os
+import re
+import zipfile
 from datetime import datetime, timezone
 
 from discord.ext import tasks
@@ -345,12 +349,123 @@ async def sicherung_loop():
         log.exception("Runner-Wächter fehlgeschlagen")
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# WAECHTER-MELDUNGEN (Auftrag Supervisor 07.12.2026 08:15, ab Bot 1.5.210): Der Wächter im Job-Repo (hist_waechter.yml, stündlich) schreibt Zeilen
+# "MELDUNG: …" ins Lauf-Protokoll (nie Preise, Namen, Geheimnisse – hist_waechter.py). Der Bot liest mit dem Frische-Schlüssel (actions:read) die
+# letzten abgeschlossenen Läufe, holt deren Protokoll (ZIP) und postet jede MELDUNG-Zeile 1× in #bot-befehle. Gemerkt: Lauf-IDs (state
+# "waechter_meldungen": {"gesehen": [ids], "seit": ISO}). Erster Start: nur Läufe der letzten 2 Std. (keine Flut alter Meldungen).
+# Höchstens 10 Zeilen je Prüfung (Rest als "… und N weitere"). Protokoll-Download: Weiterleitung OHNE Schlüssel holen (fremder Speicher-Host).
+WAECHTER_WORKFLOW = "hist_waechter.yml"
+WAECHTER_MAX_POST = 10
+WAECHTER_ERSTSTART_STD = 2
+_TS = re.compile(r"^\ufeff?\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\s?")
+
+
+def parse_meldungen(zip_bytes: bytes) -> list[str]:
+    """Alle Zeilen "MELDUNG: …" aus einem Lauf-Protokoll (ZIP mit Textdateien je Schritt), ohne Zeitstempel, ohne Doppelte, in Reihenfolge."""
+    out: list[str] = []
+    try:
+        zf = zipfile.ZipFile(io.BytesIO(zip_bytes))
+    except zipfile.BadZipFile:
+        return out
+    names = sorted(n for n in zf.namelist() if n.endswith(".txt"))
+    # GitHub legt den ganzen Job zusätzlich als <n>_<job>.txt auf der obersten Ebene ab: Doppelte über den Text entfernen
+    for n in names:
+        for raw in zf.read(n).decode("utf-8", "replace").splitlines():
+            ln = _TS.sub("", raw).strip()
+            if ln.startswith("MELDUNG: "):
+                text = ln[len("MELDUNG: "):].strip()
+                if text and text not in out:
+                    out.append(text)
+    return out
+
+
+async def _get_logs(url: str, token: str) -> tuple[int, bytes]:
+    """Protokoll-ZIP holen: erster Aufruf mit Schlüssel ohne Weiterleitung, die Weiterleitung ohne Schlüssel. In Tests ersetzt."""
+    import aiohttp
+    headers = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json",
+               "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "RaidMasterBot"}
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=60)) as session:
+        async with session.get(url, headers=headers, allow_redirects=False) as resp:
+            if resp.status in (301, 302, 303, 307, 308) and resp.headers.get("Location"):
+                loc = resp.headers["Location"]
+            else:
+                return resp.status, b""
+        async with session.get(loc, headers={"User-Agent": "RaidMasterBot"}) as resp2:
+            if resp2.status != 200:
+                return resp2.status, b""
+            data = await resp2.content.read(20 * 1024 * 1024)        # Wächter-Protokolle sind klein; Obergrenze 20 MB
+            return 200, data
+
+
+async def waechter_check(now: datetime | None = None) -> str:
+    """Liefert "kein_token", "gesperrt", "fehler_<status>", "netz", "keine_neuen" oder "gepostet_<n>"."""
+    now = now or datetime.now(timezone.utc)
+    token = read_token()
+    if not token:
+        return "kein_token"
+    bad = (state.data.get("frische_alarm") or {}).get("fehler") or {}
+    if bad.get("token") == token_id(token):
+        return "gesperrt"                                   # Ablehnung meldet schon der Frische-Alarm (1×)
+    repo = (cfg.get("jobrepo") or STD_REPO).strip()
+    url = f"{API}/repos/{repo}/actions/workflows/{WAECHTER_WORKFLOW}/runs?status=completed&per_page=10"
+    try:
+        status, data, _h = await _get(url, token)
+    except Exception as e:  # noqa: BLE001
+        log.warning("Wächter-Meldungen: GitHub nicht erreichbar (%s)", type(e).__name__)
+        return "netz"
+    if status != 200:
+        log.warning("Wächter-Meldungen: GitHub antwortet %d", status)
+        return f"fehler_{status}"
+    st = state.data.setdefault("waechter_meldungen", {})
+    erst = "gesehen" not in st
+    seen = set(st.setdefault("gesehen", []))
+    runs = sorted(data.get("workflow_runs") or [], key=lambda r: r.get("id") or 0)
+    texts: list[str] = []
+    neu_ids: list[int] = []
+    for r in runs:
+        rid = r.get("id")
+        if not rid or rid in seen:
+            continue
+        t = _parse(r.get("updated_at"))
+        if erst and (t is None or (now - t).total_seconds() > WAECHTER_ERSTSTART_STD * 3600):
+            neu_ids.append(rid)                             # erster Start: alte Läufe nur merken, nicht posten
+            continue
+        try:
+            code, blob = await _get_logs(f"{API}/repos/{repo}/actions/runs/{rid}/logs", token)
+        except Exception as e:  # noqa: BLE001
+            log.warning("Wächter-Meldungen: Protokoll %s nicht geholt (%s) – nächster Versuch in 15 Min.", rid, type(e).__name__)
+            break                                           # nicht als gesehen merken -> wird erneut versucht
+        if code != 200:
+            if code == 410 or code == 404:                  # Protokoll gelöscht/abgelaufen: nichts mehr zu holen
+                neu_ids.append(rid)
+                continue
+            log.warning("Wächter-Meldungen: Protokoll %s -> %d – nächster Versuch in 15 Min.", rid, code)
+            break
+        texts += [x for x in parse_meldungen(blob) if x not in texts]
+        neu_ids.append(rid)
+    if neu_ids:
+        st["gesehen"] = (st["gesehen"] + neu_ids)[-100:]
+        state.save()
+    if not texts:
+        return "keine_neuen"
+    for x in texts[:WAECHTER_MAX_POST]:
+        await _melden("🛡️ Wächter (Job-Repo): " + x[:1800])
+    if len(texts) > WAECHTER_MAX_POST:
+        await _melden(f"🛡️ Wächter (Job-Repo): … und {len(texts) - WAECHTER_MAX_POST} weitere Meldungen (Lauf-Protokolle von {WAECHTER_WORKFLOW}).")
+    return f"gepostet_{len(texts)}"
+
+
 @tasks.loop(minutes=15)
 async def frische_loop():
     try:
         await check()
     except Exception:  # noqa: BLE001
         log.exception("Frische-Alarm fehlgeschlagen")
+    try:
+        await waechter_check()
+    except Exception:  # noqa: BLE001
+        log.exception("Wächter-Meldungen fehlgeschlagen")
 
 
 STATUS_DIR = "/var/lib/raidmaster-status"

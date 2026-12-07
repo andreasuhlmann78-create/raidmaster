@@ -217,6 +217,67 @@ class Frische(unittest.TestCase):
         self.assertEqual(self.m._cgroup("u.service", self.dir), {"anon": 62435328, "file": 130826240, "oom_kill": 3})
         self.assertEqual(self.m._cgroup("fehlt.service", self.dir), {})
 
+    @staticmethod
+    def _zip(files):
+        import io as _io
+        import zipfile as _zf
+        b = _io.BytesIO()
+        with _zf.ZipFile(b, "w") as z:
+            for n, t in files.items():
+                z.writestr(n, t)
+        return b.getvalue()
+
+    def test_parse_meldungen(self):
+        blob = self._zip({
+            "0_waechter.txt": "\ufeff2026-12-07T08:00:01.1234567Z Wächter historie.yml: nichts\n"
+                              "2026-12-07T08:00:02.0000000Z MELDUNG: Kette Preisgeschichte steht seit 3 Std. – Grund x\n"
+                              "2026-12-07T08:00:02.5Z MELDUNG: alle Märkte fertig\n",
+            "waechter/3_Wächter laufen lassen.txt": "2026-12-07T08:00:02.0000000Z MELDUNG: Kette Preisgeschichte steht seit 3 Std. – Grund x\n"
+                                                      "2026-12-07T08:00:03Z echo MELDUNG: nicht am Zeilenanfang\n"})
+        self.assertEqual(self.m.parse_meldungen(blob), ["Kette Preisgeschichte steht seit 3 Std. – Grund x", "alle Märkte fertig"])
+        self.assertEqual(self.m.parse_meldungen(b"kein zip"), [])
+
+    def test_T_WAECHTER_MELDUNGEN(self):
+        m = self.m
+        self.token()
+        orig = m._get_logs
+        logs, got = {}, []
+
+        async def get_logs(url, token):
+            rid = int(url.split("/runs/")[1].split("/")[0])
+            got.append(rid)
+            return logs.get(rid, (200, self._zip({"a.txt": ""})))
+        m._get_logs = get_logs
+        m.state.data.pop("waechter_meldungen", None)
+        t = lambda h: (NOW - timedelta(hours=h)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            self.runs = [{"id": 1, "updated_at": t(5)}, {"id": 2, "updated_at": t(1)}]
+            logs[1] = (200, self._zip({"a.txt": "2026-12-07T01:00:00Z MELDUNG: alt\n"}))
+            logs[2] = (200, self._zip({"a.txt": "2026-12-07T05:00:00Z MELDUNG: Markt EU-1 fertig\n"}))
+            self.assertEqual(run(m.waechter_check(NOW)), "gepostet_1")          # erster Start: nur letzte 2 Std.
+            self.assertEqual(got, [2])
+            self.assertEqual(self.msgs, ["🛡️ Wächter (Job-Repo): Markt EU-1 fertig"])
+            self.assertIn("workflows/hist_waechter.yml/runs?status=completed", self.calls[-1][0])
+            self.assertEqual(run(m.waechter_check(NOW)), "keine_neuen")         # nichts doppelt
+            self.runs.append({"id": 3, "updated_at": t(0.1)})
+            logs[3] = (500, b"")
+            self.assertEqual(run(m.waechter_check(NOW)), "keine_neuen")         # Protokoll-Fehler: nicht gemerkt
+            self.assertNotIn(3, m.state.data["waechter_meldungen"]["gesehen"])
+            logs[3] = (200, self._zip({"a.txt": "".join(f"2026-12-07T06:00:00Z MELDUNG: M{i}\n" for i in range(12))}))
+            self.assertEqual(run(m.waechter_check(NOW)), "gepostet_12")
+            self.assertEqual(len(self.msgs), 1 + 10 + 1)                       # höchstens 10 + Sammelzeile
+            self.assertIn("und 2 weitere", self.msgs[-1])
+            self.runs.append({"id": 4, "updated_at": t(0)})
+            logs[4] = (410, b"")
+            self.assertEqual(run(m.waechter_check(NOW)), "keine_neuen")         # abgelaufenes Protokoll: gemerkt, nicht wiederholt
+            self.assertIn(4, m.state.data["waechter_meldungen"]["gesehen"])
+            self.assertFalse(any(GEHEIM in x for x in self.msgs))
+            self.status = 404
+            self.assertEqual(run(m.waechter_check(NOW)), "fehler_404")
+        finally:
+            m._get_logs = orig
+            m.state.data.pop("waechter_meldungen", None)
+
     def test_status_datei(self):
         d = os.path.join(self.dir, "status")
         self.assertFalse(self.m.write_status("1.5.205", NOW, d))            # Ordner fehlt -> nichts
