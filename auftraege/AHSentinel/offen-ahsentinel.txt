@@ -1,3 +1,9 @@
+BEUTE-1 Nachtrag (Supervisor 07.12.2026 17:44; Nutzer 17:44 + Taschenbild): Getötet wurden NUR Spinnen und Raptoren. Damit sind auch "Schwerer Stein ×4"
+ (~2s40) keine Beute – Spinnen/Raptoren lassen weder Erz noch Stein fallen. Falsch gezählt also mindestens 5s40 von 8s53 (63 %). Plausibel bleiben nur
+ Raptorbalg, Raptorei, Raptorkrallen-Amulett. Prüfen, ob Ware aus Bergbau/Taschen-Umsortierung in die Sitzung rutscht; Quest-Items der Spinnen (im Taschenbild
+ mehrere Stapel) zählen richtigerweise nicht, wenn sie keinen Preis haben – dann aber nicht als "ohne Preis" mitzählen. Beleg-Diag: je Beute-Zeile Quelle
+ (LOOT_READY/CHAT_MSG_LOOT/Taschen-Unterschied) und Zeit, damit ich es nachprüfen kann.
+
 BEUTE-1 (HOCH, Zahl falsch – Supervisor 07.12.2026 17:44; Nutzer 17:44 zum Bild 17:37): "Farmen live" zählt Eisenerz ×2 (~3s) als Beute dieser Sitzung,
  das Eisenerz lag aber schon vorher in den Taschen. BERICHTIGUNG meines Nachtrags 2 ("Kein Befund"): die Summe 8s53 ist rechnerisch richtig, enthält aber
  mindestens 3s, die keine Beute sind. Ursache belegen (Verdacht, zu messen: Taschen-Abbild zum Start fehlt/zu spät, oder BAG_UPDATE nach Ladebildschirm/
