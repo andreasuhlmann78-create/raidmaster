@@ -1,3 +1,26 @@
+>>> AUFTRAG GEHIRN-LERNSTRATEGIE1 (Entscheid Nutzer 07.12. 07:39: "gezielte Strategie für das Lernen des Gehirns", Vorschläge A–F ALLE angenommen) – Supervisor 07.12. 07:39 <<<
+  BELEGE (Supervisor, Job-Logs 04.12.–07.12., 13 Trainingsläufe, 98 Stundenläufe):
+  - Training Median Prüfen "Startwerte -> gelernt": 12,01->12,01 · 11,78->11,53 · 11,16->10,12 · 11,00->10,57 · 11,05->10,75 · 11,13->10,93 · 11,25->11,11 ·
+    11,77->11,73 · 11,81->11,66 · 12,01->12,10 · 12,25->12,18 · 11,97->11,91 · 11,90->11,78 (%). Gewinn durch Lernen meist 0,1–0,5 Punkte; Prüffälle wachsen
+    6 582 -> 29 640, darum schwankt schon "Startwerte" 11,0–12,3 % -> Kurve nicht vergleichbar.
+  - Live-Prüfstein (gegen eigene Scans): MdAPE alt 0,3093 / neu 0,2551 bei 153 gereiften Fällen – seit 06.12. 18:18 KEIN neuer Fall (keine Uploads seit
+    20:05); Stufe 3b braucht 200. Live-Fehler ~25,5 % gegen Training 11,8 % = doppelt.
+  - TRAIN-TREFFER (Bericht 0708): ±10 % 47,0 -> 49,8 %, ±20 % 62,1 -> 66,2 % (alt -> Modell 3).
+  REIHENFOLGE und Inhalt:
+  C) LÜCKE KLÄREN (zuerst): Training-Fehler und Live-Fehler auf DENSELBEN Fällen messen; belegen, was jeweils das Ziel ist (Median/minBuyout, AHledger vs.
+     eigener Scan, Zeitpunkt +24 Std.) und welcher Teil der 25,5 % aus Zieldefinition, Datenquelle oder Itemauswahl kommt. Bericht mit Zahlen, Verdacht als Verdacht.
+  B) LIVE-PRÜFSTEIN ÜBER AHLEDGER: im stündlichen Lauf je Item die Vorhersage merken, nach 24 Std. gegen den AHledger-Stundenwert prüfen (eigene Zahl
+     "Prüfstein AHledger: n Fälle, MdAPE alt/neu, ±10/±20 %"); der Prüfstein aus eigenen Scans bleibt getrennt als "im Spiel". Grösse begrenzen (Speicher), Test.
+  A) FESTE PRÜFMENGE: eine feste, gespeicherte Menge (z. B. 7 Tage + feste Itemliste, Versionsnummer), auf der JEDES Training zusätzlich misst -> echte
+     Lernkurve. Wechsel der Menge nur mit neuer Versionsnummer und beidem gemessen.
+  E) ÜBERNAHME-REGEL: neue Einstellungen nur, wenn auf der festen Menge Median mind. 0,2 Punkte besser UND in keiner Warengruppe mit n >= 500 schlechter als
+     +0,5 Punkte; sonst Startwerte behalten; Rückweg automatisch (letzte gute Einstellung gemerkt). Tests mit Gegenproben.
+  D) SCHWACHSTELLEN: Fehler-Tabelle je Warengruppe (fcGroups), Preisband und Angebotsdichte (Median, ±10/±20 %, n), die 10 schlechtesten Zellen zuerst;
+     je Zelle eigene w nur, wenn auf der festen Menge belegt besser.
+  F) MEHR DATEN: Modell 3 mit 30d-Geschichte (Staffel 2, siehe Abnahme oben – Liste zuerst), Allianz-Märkte als zusätzliche Lernfälle (getrennt markiert,
+     nie mit Horde vermischt gemessen), Nutzer lädt täglich einen Vollscan hoch.
+  BERICHT je Schritt; Lernkurve (feste Menge, Live AHledger, Live eigene Scans) täglich als Zahlenreihe im Bericht – der Supervisor macht daraus das Bild.
+
 ABNAHME HIST-KETTE + HIST-TEMPO2 (Bericht 0527, Zweig pruefung/kette1 368d9dbe) – Supervisor 07.12. 06:08: ANGENOMMEN.
 ABNAHMEN Supervisor 07.12. 07:11:
   - HIST-TEMPO2-STUFE (pruefung/stufe1 d21b84d7): ANGENOMMEN. diff nur historie.py (+STUFE_MEDIAN_MIN 2.0) und test_hist_kette.py; 588 grün (eigener Lauf, ohne
