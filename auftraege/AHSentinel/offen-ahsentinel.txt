@@ -1,5 +1,17 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+BEFUNDE SICHT-609 (Bild des Nutzers 07.12. 15:11, 0.65.609, Kaufen › Einkauf, Tooltip Azurblaue Seidenkapuze, Supervisor 07.12.2026 15:21):
+ 609a (HOCH, Entscheid 05.12. 19:33 – seit 0.65.579 offen): Tooltip zeigt weiter "Marktwert: Gehirn (9 % eigene Preise)". Verlangt: nur "Marktwert", nie "Gehirn" und
+      nie "(x % eigene Preise)"; Quelle nur im Protokoll/Entwicklermodus. Test mit Gegenprobe (Textsuche im Tooltip aller Wege: Liste, Taschen, Markt, Händler).
+ 609b (HOCH, Entscheid 05.12. 17:03): Das Seitenfenster "Rechnung je Entzauberung – Anteile aus 1400 eigenen Entzauberungen" steht weiter NEBEN dem Item-Tooltip.
+      Laut Entscheid nur im Hintergrund (Prüfung), nicht anzeigen. Bitte alle Wege finden, die es öffnen (hier: Einkaufsliste mit Schalter "Entzaubern lohnt: aus").
+ 609c (Verdacht, zu messen): Zeile AHledger "274 Stück · ~1106/Tag (geschätzt)" für ein grünes Rüstungsteil – 1106 Verkäufe pro Tag wirken unplausibel. Herkunft der
+      Zahl belegen (Feld, Umrechnung absatz_x10?) und gegen AHledger-Rohwert prüfen; Regel: Absatz nur nach Beleg L2–L4 anzeigen.
+ 609d (Verdacht, zu messen): Liste Preis/Stück 13s89, Tooltip "Günstigstes Angebot (Scan vor 21 Std.) 13s90", Rechnung "Kaufpreis 13s89" – 1 Kupfer Unterschied.
+      Rundung Stapelpreis/Menge? Alle drei Stellen müssen dieselbe Zahl zeigen.
+ Nachgerechnet (stimmt): 1,14×5s20=5s93 · 0,2964×20s34=6s03 · 0,0557×70s97=3s95 · Summe 15s91 · Gebühr 5 % = 79c · 15s12 − 13s89 = +1s23.
+ Hinweis: Die übrigen vier Bilder (06.12. 18:12–18:22, 0.65.600, Meine Auktionen) sind älter und durch 600g/600h abgedeckt.
+
 ABNAHME 0.65.609 (STARTPREISE-EINBAU) – Supervisor 07.12.2026 12:52: ANGENOMMEN. Zip md5 529fb447 = Bericht; addon_check im Repo OK. SN-Dateien (Sniper, UI_Sniper, Watcher,
 UI_Watcher, Buy, Seller) byte-gleich mit 0.65.608 (cmp). Data/AHSentinel_Start.lua md5 9acea247 = geprüfte Datei. Fremd.lua: Startwert nur mit opts.start und nur ohne
 eigenen frischen Preis; opts.start nur in Tooltip (2×) und UI_MarketView (Anzeige) – Kauf-Wege sehen ihn nie. Eigene Läufe UI_REAL: s578 PASS 18/18, s556 PASS 25/25;
