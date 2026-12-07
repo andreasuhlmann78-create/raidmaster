@@ -1,0 +1,58 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 05:27 (Zürich)
+Thema: HIST-KETTE-FEHLER + HIST-KETTE-MARKTWECHSEL + AUFTRAG HIST-TEMPO2 (Punkte 1–4) – umgesetzt, zur Prüfung
+Zweig: pruefung/kette1 = 368d9dbe (3 Commits auf origin/main cd81e9e5):
+  5dedd34d HIST-VOLLGAS1 (= angenommenes b583beae, unverändert neu aufgesetzt – war noch nicht auf main)
+  c5f83f81 HIST-KETTE (Marktwechsel, Fehler-Abbruch, Vorlage historie.yml)
+  368d9dbe HIST-TEMPO2 (Stufen, Timeouts, Fortschritt)
+Diff gegen main nur 7 Dateien unter RaidMasterUploader/ (historie.py, historie.yml, hist_train.py, 4 Testdateien). Tests 586 grün (vorher 564).
+md5 historie.py c66dcd8d, historie.yml cbd0de61. PIN für historie.yml nach Annahme: 368d9dbe (training.yml und ahledger.yml unberührt).
+
+1. KETTE OHNE LÜCKE (HIST-TEMPO2 (1))
+ a) Marktwechsel: run() meldet nach "fertig" nur dann "fertig", wenn waehle_markt() KEINEN anderen offenen Markt mit Tabelle mehr findet; sonst
+    "weiter" mit Zeile "Historie: <Markt> fertig – nächster offener Markt <Markt>, Kette geht weiter.". Schutz gegen Endlosschleife: liefert waehle_markt()
+    denselben Markt, bleibt "fertig" (Zeile "… Verdacht, zu prüfen"). Zusätzlich gefunden und behoben: ein Lauf, der 0 offene Items fand, setzte "fertig"
+    im Index, SICHERTE ihn aber nicht -> run() hätte denselben Markt immer wieder gewählt. Jetzt gesichert (Test test_alle_schon_fertig_im_index_gesichert).
+ b) "3 Fehler hintereinander": beendet nur den Lauf, Ergebnis "weiter". Index: fehler_abbrueche +1, pause_bis = Ende + 300 s (aufgerundet),
+    takt_faktor ×2 (höchstens 8). Der nächste Lauf wartet die Pause am Anfang ab (Zeile "Pause nach Fehler-Abbruch (n. in Folge) – warte 300 s, Takt ×2")
+    und holt mit doppeltem Takt. Erst nach 3 Fehler-Abbrüchen in Folge OHNE einen Erfolg dazwischen: Ergebnis "gestoppt", Zeile "KETTE GESTOPPT: …",
+    Ablauf endet mit Code 1 (Lauf rot = Meldung), Zähler/Pause/Faktor auf 0 -> ein Anstoss von Hand hat wieder volle 3 Versuche (keine Sperre ohne Ende).
+    Ein Lauf mit Erfolg ohne Fehler-Abbruch setzt alles zurück; endet ein Lauf MIT Erfolgen im Fehler-Abbruch, zählt er als 1. der Folge.
+    Unverändert Halt (kein Anstoss): 403, 5× 404 ohne Erfolg, 3× 429/503 (alter Takt 24 Std.), "keine_tabelle", "fertig".
+ c) Vorlage historie.yml nachgezogen (Befund 06.12. 08:33): runs-on mit fromJSON(vars.RUNNER_LANG), Anstoss mit curl an
+    /repos/<repo>/actions/workflows/historie.yml/dispatches statt gh. Bitte gegen die eingesetzte Fassung im Job-Repo vergleichen (sehe ich nicht).
+
+2. GLEICHZEITIGE ABRUFE STUFENWEISE (HIST-TEMPO2 (2)) – ersetzt die Regel "Antwort > 1,5 s -> 1 Abruf" (nie in Betrieb gewesen)
+  Stufen 2 -> 4 -> 8 -> 16; Takt 60/285 s ab Beginn + gleitendes 60-s-Fenster bleiben (Grenze 285/Min. unverändert, Test).
+  Je Stufe 24 Antworten (nur Abrufe, die IN der Stufe begannen): Median, Zeitüberschreitungen, 429/503. Entscheid:
+   - Median > 1,5 × Median der Stufe darunter, ODER Zeitüberschreitungen ≥ 2 und ≥ 10 %, ODER ≥ 2× 429/503 -> eine Stufe zurück, für den Rest des
+     Laufs nicht mehr höher (genau +50 % bleibt erlaubt, Test);
+   - sonst eine Stufe hoch. Jeder Wechsel als Zeile "Stufe a: 24 Antworten, Median x s (Stufe darunter: y s), Timeouts t, 429/503 q -> hoch/zurück auf b".
+  Erreichte Stufe im Index ("parallel") = Start des nächsten Laufs (nach Fehler-Abbruch eine Stufe tiefer); jeder Lauf versucht 1× höher.
+  Rechnung zum Beleg 47667359952 (Median 18,2 s): 2 gleichzeitig = 6,6/Min. (gemessen 5); 16 gleichzeitig = 53/Min., Rest 6'829 ≈ 2,2 Std. statt ~23 Std.
+  – Verdacht, zu messen: ob AHledger bei 16 gleichzeitig gleich schnell antwortet; genau das misst und begrenzt die Stufenregel.
+
+3. ZEITÜBERSCHREITUNGEN (HIST-TEMPO2 (3))
+  Eigener Abruf http_get_hist: Wartezeit 75 s (verlangt ≥ 60 s; bisher zentral.http_get mit 60 s), EIN SSL-Kontext für alle Abrufe (bisher je Abruf
+  neu geladen); der stündliche Job bleibt bei zentral.http_get. Letzter Abrufbeginn bei 22 Min. + 75 s + Sicherung < 25 Min. Workflow-Grenze.
+  Zeitüberschreitung -> Item kommt nach 50 weiteren Abrufen noch 1× dran (sonst nächster Lauf), zählt NICHT in "3 Fehler hintereinander".
+  Erst max(3, 2 × Stufe) Zeitüberschreitungen hintereinander ohne jede Antwort dazwischen (= Netz weg) -> Fehler-Abbruch wie 1b (Kette weiter).
+  Andere Netzfehler (kein Timeout) zählen wie bisher in "3 Fehler hintereinander".
+
+4. FORTSCHRITT MESSBAR (HIST-TEMPO2 (4)) – je Lauf im Protokoll (vor der Zusammenfassung, die letzte Zeile bleibt):
+  "Historie Fortschritt <Markt> range <r>: erledigt x von y, Tempo z/Min. (ohne Pausen), Rest ca. n Std." (Rest für diesen Markt; unabhängig nachgerechnet im Test)
+  "Historie Tempo: gleichzeitig Spitze, Mittel (Summe Antwortzeiten / Dauer), Stufe Start/Ende/nächster Lauf, Zeitüberschreitungen (davon später erneut),
+   Antwort Mittel/90 %/max, Zeit in Sicherungen, in Takt/Fenster, in Pausen; Wechsel: …"  (Befund HIST-VOLLGAS1-TEMPO: Ursache belegen)
+  "Historie Antwort je Minute (Minute: Abrufe/Median s): …"
+  Zur Ursache TEMPO (Lauf 1, 66/Min. bei Median 0,68 s): Verdacht, zu messen – der MITTELWERT (lange Ausreisser) bestimmt das Tempo, nicht der Median;
+  die neue Tempo-Zeile zeigt Mittel, 90 % und max je Lauf.
+
+TESTS (neu test_hist_kette.py 21, test_hist_vollgas.py +1 mit echten Threads: Stufe 2 -> 4, nie mehr als 4, Takt hält):
+  Gegenproben (je Änderung zurückgedreht, __pycache__ gelöscht): Marktwechsel aus -> 2 rot; Fehler hält wieder -> 4 rot; Grenze 4 statt 3 -> 2 rot;
+  keine Pause -> 1; fertig nicht gesichert -> 1; Erfolg setzt Folge nicht neu -> 1; Takt nicht ×2 -> 1; Anstieg 3,0 statt 1,5 -> 1; kein Hochstufen -> 8;
+  Timeouts nicht gehäuft -> 1; 429 nicht gehäuft -> 1; Timeout zählt als Fehler -> 4; kein Nochmal -> 3; Nochmal sofort -> 1; Stufe nicht gemerkt -> 4;
+  nach Fehler nicht tiefer -> 1; Timeout 60 statt 75 -> 3; Timeout-Folge fest 3 -> 1; Rückschritt ohne Obergrenze -> 1. Alle wiederhergestellt, 586 grün.
+  Keine AHledger-Abrufe für Tests (Nachbau).
+
+HINWEISE
+- Nach Annahme bringe ich die drei Commits per Prüf-Ablauf auf main (vollgas1 ist dann auch auf main) und melde den Pin.
+- Speicher bei 16 gleichzeitig: je Antwort höchstens 2 MB, 30d-Antworten klein; Zwischensicherung alle 500 bleibt.

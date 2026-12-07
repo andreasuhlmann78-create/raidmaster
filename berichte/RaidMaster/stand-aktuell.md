@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 06.12.2026 08:40 · Uploader 2.3.44 · main (+Allianz-Geschichte cfd4cdc2) · zur Abnahme: vollgas1 b583beae, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
+## Stand 07.12.2026 05:27 · Uploader 2.3.44 · main (+Allianz-Geschichte cfd4cdc2) · zur Abnahme: kette1 368d9dbe (enthält vollgas1), allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
+- 07.12. 05:27 HIST-KETTE (Marktwechsel, 3 Fehler -> Pause statt Halt) + HIST-TEMPO2 (Stufen 2–16, Timeout 75 s, Fortschritt) auf pruefung/kette1, Bericht 0527.
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
   Berichte 0645 (Umsetzung) und 0710 (main).
@@ -10,18 +11,12 @@
 - AUSWERTUNG1 Teil 1 (Aktivität, AKT-1/AKT-2) angenommen 08:55, fast-forward main e0a801d7 (Bericht 1310).
 - 2.3.38 (ZEN-500) + Teil 2 + AKT-3 angenommen 19:10 -> main b8f17c97 (Bericht 1915).
 - eigen-3 angenommen 19:35 -> main 0cdef23d. Messwerkzeug: MM-RETRY/MM-DOPPEL behoben -> 770e3375 (Bericht 1940), Lauf durch Supervisor.
-- 2.3.39 + 2.3.40 live (main dfcc5a3d, md5 a70d1a35). Pin 166ce3f1 (Supervisor gesetzt 06:55).
-- Gehirn Stufe 2 (P1–P3, Journal) angenommen 07:45 -> main 1a4621e6 = neuer Pin (Bericht 0740); P4 wartet auf AHS (Gruppe je Item).
-- REGEL (RM-PIN1): jede Annahme unter zentral/ -> neuen Pin im Bericht melden. Plan Gehirn Stufe 2 P1–P5 im Bericht 0650.
-- MARKT-ALLE: Plan angenommen 19:35 (S1–S5); S2 wartet auf AHS-MESSEN-ALLE.
-- GitHub-Zeitpläne konto-weit kaputt (Ticket); Anstoss künftig cron-job.org (Entscheid 15:56, Supervisor); kein Anstoss aus dem Uploader (15:51).
-- Uploader 2.3.35 (Teilen AHledger gildenweit, 502-Rückfall, Absturz-Rückfall, Meldungen) angenommen 15:58, fast-forward main 2f2345f4, md5 1364acfa.
 
 ## Gerade in Arbeit
 - VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
 
 ## Nächste Schritte (Reihenfolge)
-1. HIST-VOLLGAS1 (Vorrang 1): (3) allianz-tabellen 5b03ee66 für ahledger.yml jetzt; (1)+(2) vollgas1 b583beae für historie.yml (Kette). Staffel heute ~21:40: 2185503f. 07.12. ~21:40: main + prognose3. Dann param_pruefen, Startpreise täglich, gereifte Fälle täglich, Daten-Repo-Grösse wöchentlich.
+1. HIST-TEMPO2 (höchste Priorität): kette1 368d9dbe nach Annahme auf main (inkl. vollgas1), Pin melden; Fortschritt der 30d-Kette in Berichten. 07.12. ~21:40: main + prognose3. Dann param_pruefen, Startpreise täglich, gereifte Fälle täglich, Daten-Repo-Grösse wöchentlich.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
@@ -29,6 +24,7 @@
 - Nach dem Selbst-Update auf 2.3.31/2.3.32: einmal WoW neu starten (neuer Addon-Ordner AHSentinel_Fremd; Verdacht, zu messen: /reload reicht nicht).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 07.12. 05:14 (über Supervisor) fehlende Daten so bald wie möglich holen -> HIST-TEMPO2.
 - 06.12. 08:40 Wecker aus (15-Min.- und Sicherheits-Wecker gelöscht) – Arbeit nur noch auf "repo".
 - 06.12. 07:38 Preisgeschichte volles Tempo, 5 % unter max (HIST-VOLLGAS1); 01:40 arbeiten bis alles erledigt (Wecker an).
 - 05.12. 23:07/23:42 Daten für Forever EU Allianz sammeln – alle vier Märkte (pvp, normal, rp, rppvp); Geschichte erst nach Horde, einzeln.
