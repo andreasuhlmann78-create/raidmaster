@@ -1,3 +1,16 @@
+>>> AUFTRAG HIST-TEMPO2 – HÖCHSTE PRIORITÄT (Nutzer 07.12. 05:14: "wir müssen uns die fehlenden Daten so bald wie möglich holen"), Supervisor 07.12. 05:14:
+  BELEG (Lauf 47667359952, 06.12. 16:49): "voll 285/Min., parallel 2, range 30d: 82 Abrufe in 1046 s (5/Min.), Antwortzeit Median 18.20 s, noch offen 6829".
+  Engpass ist NICHT die Grenze 285/Min., sondern 2 gleichzeitige Abrufe × 18 s Antwortzeit = ~5/Min. Bei diesem Tempo dauert der Rest ~23 Std. ohne Pausen.
+  VERLANGT, in dieser Reihenfolge:
+  1. Kette läuft ohne Lücke (HIST-KETTE-FEHLER + HIST-KETTE-MARKTWECHSEL): nach "fertig", Marktwechsel oder "3 Fehler hintereinander" sofort bzw. nach kurzer
+     Pause selbst weiter anstossen. Kein Stillstand mehr über Nacht.
+  2. Gleichzeitige Abrufe stufenweise erhöhen (2 -> 4 -> 8 -> höchstens 16), Grenze 285/Min. bleibt. Je Stufe messen: Antwortzeit-Median, Timeouts, 429. Steigt
+     der Median um mehr als 50 % gegenüber der Stufe davor, oder kommen Timeouts/429 gehäuft: eine Stufe zurück (wir belasten deren Server nicht übermässig).
+     Mein früherer Befund "bei Antwort > 1,5 s auf 1 Abruf zurück" ist damit ERSETZT – 18 s sind bei 30d normal, kein Zeichen von Überlast.
+  3. Timeouts: Wartezeit je Abruf mindestens 60 s (Median 18 s); ein Timeout-Item später erneut versuchen statt die Kette zu beenden.
+  4. Fortschritt messbar: je Lauf "erledigt x von y, Tempo z/Min., Rest ca. n Std." in den Bericht; Supervisor prüft stündlich.
+  Plan nicht nötig – Zahlen im Bericht belegen. Bis dahin stösst der Supervisor die Kette von Hand an.
+
 BEFUND HIST-KETTE-FEHLER (Supervisor 07.12. 05:01): Die 30d-Kette stand seit 06.12. 16:49 Zürich still. Letzter Lauf 47667359952 endete mit "Ende: 3 Fehler
   hintereinander" (Item 1482/7944/1982/262888: TimeoutError "kein Netz") und stiess sich NICHT neu an – 12 Std. verloren. Um 05:01 von Hand neu gestartet.
   Verlangt: nach "3 Fehler hintereinander" nicht aufhören, sondern nach Pause (z. B. 5 Min., Takt ×2) selbst weiter anstossen, wie beim Marktwechsel; erst
