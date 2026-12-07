@@ -1,0 +1,30 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 07:47 (Zürich)
+Thema: GEHIRN-LERNSTRATEGIE1 Schritt B – Live-Prüfstein über AHledger – umgesetzt, zur Prüfung
+Zweig pruefung/lern-b = ba5071ac (auf main 40302fc9), diff nur gehirn.py (+23), pruefstein_ahl.py (neu), tests/test_pruefstein_ahl.py (neu, 10 Tests).
+md5 gehirn.py 6e127cd4, pruefstein_ahl.py 573b00ef. Tests 605 grün (ohne Cache).
+
+WAS ES TUT (im stündlichen Gehirn-Lauf, ahledger.yml):
+ - Höchstens alle 6 Std. eine Runde: je Item (bis 9'000, Reihenfolge = Wichtigkeit wie Param) [neu, alt, Lage]. neu = die Vorhersage, die das Gehirn gerade
+   ausliefert (Prior der Startpreise, mit 3b/3c/Modell 3, k/h – genau der Wert in Start.lua). alt = AHledger-Wert zur Vorhersagezeit (minBuyout, sonst
+   med7/med30) = "Preis bleibt, wie er ist".
+ - Lage (aus Bericht C – sonst bleibt die Zahl eine Mischung): mit_e0 / mit_e15 / mit_e6 = AHledger-minBuyout da und 0 / 1–5 / > 5 eigene Stundenwerte;
+   ohne = kein brauchbarer minBuyout (fehlt/unplausibel).
+ - Messen: frühestens 24 Std. + 90 Min. nach der Runde gegen den Verlauf-Stunden-Stand, der am nächsten an +24 Std. liegt (± 90 Min.); Ziel = AHledger-
+   minBuyout; Items ohne Zielpreis zählen nicht (gezählt als ohne_ziel_preis). Kein Stand im Fenster -> Runde nach 27 Std. weg (ohne_ziel_stand +1).
+   Fehler |V − Z| ÷ Z, gekappt bei 100 % (wie Training/Prüfstein im Spiel).
+ - Speicher: auswertung/gehirn-ahl-journal.json.gz im Zweig verlauf; offen höchstens ~5 Runden (Verdacht ~60 KB gz je Runde, zu messen); gemessen nur
+   Häufigkeiten in 0,1-%-Stufen je Lage, 7 Tage. Median und ±5/10/20/50 % daraus (auf 0,1 Punkte genau).
+ - Ausgabe: gehirn.json "pruefstein_ahl" (gesamt je Lage, je_tag = Lernkurve: n, Median neu/alt, ±10/±20 neu) und eine EIGENE Protokollzeile nach der
+   Gehirn-Zeile: "Prüfstein AHledger (7 Tage, r Runden gemessen, o offen, x ohne Ziel-Stand): alle n Fälle, MdAPE alt a / neu b %, ±10 % … -> …, ±20 % …;
+   mit_e0 n: neu …; mit_e15 …; mit_e6 …; ohne …". Der Prüfstein im Spiel (eigene Scans) bleibt unverändert und getrennt.
+ - Fehler darin stoppen den Gehirn-Lauf nie (Test).
+TESTS: Kategorien, Runde + Grenze, Kennzahlen von Hand ({0, 10, 18, 100 %} -> Median 14 %, ±5 25 %, ±10 50 %, ±20/±50 75 %), nächster Stand (20 statt
+ 40 Min.), Warten bis +24 Std. + 90 Min., offen bis 27 Std. dann weg, 7 Tage, Lernkurve je Tag, Zeile; im Gehirn-Lauf von Hand: Vorhersage 1900/1511 gemerkt,
+ nach 24 Std. Ziel 2000/1000 -> 5 % / 51,1 % (alt 50 % / 0 %) -> Median neu 28,05 %, alt 25 %.
+ Gegenproben: ohne Warten -> 1 rot; weitester statt nächster Stand -> 1; ohne Kappung -> 2; Lage 1–6 statt 1–5 -> 1; Median bei gerader Zahl falsch -> 3;
+ 8 statt 7 Tage -> 2; Runde nie weg -> 1; im Gehirn keine Runde -> 2; keine Zeile -> 1. Wiederhergestellt.
+PIN: wirkt nur im stündlichen Lauf -> ahledger.yml. ACHTUNG Staffel: ba5071ac enthält alles bis main 40302fc9, also auch STAFFEL 2 für gehirn.py
+ (liest modell3 – wirkt erst, wenn training.yml modell3 schreibt; Bericht 0740). Vorschlag: zusammen mit Schritt 2 der Staffel (ahledger.yml) pinnen,
+ oder vorher allein – dann ändert sich im Gehirn nur der Prüfstein, solange training.yml auf 2185503f steht (kein modell3 in training.json).
+Erste Zahlen frühestens ~25,5 Std. nach dem Pin (erste Runde + 24 Std. + 90 Min.); täglich als Zahlenreihe im Bericht.
+Nächster Schritt: A (feste Prüfmenge mit Versionsnummer im Training).

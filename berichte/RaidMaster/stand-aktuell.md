@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 07:40 · Uploader 2.3.44 · main 40302fc9 (stufe1 490017a3 + treffer1 40302fc9 angenommen; Pin historie d21b84d7) · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Staffel 2 Liste im Bericht 0740 · Wecker AUS
+## Stand 07.12.2026 07:47 · Uploader 2.3.44 · main 40302fc9 (Pin historie d21b84d7) · zur Abnahme: lern-b ba5071ac, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Staffel 2 Liste 0740 · Wecker AUS
+- 07.12. 07:47 LERNSTRATEGIE B (Prüfstein AHledger) auf pruefung/lern-b; C gemessen (Bericht 0742: Lücke = Itemauswahl).
 - 07.12. 07:40 stufe1 + treffer1 auf main; Liste STAFFEL 2 (Bericht 0740). Neu: GEHIRN-LERNSTRATEGIE1 (C, B, A, E, D, F).
 - 07.12. 07:08 TRAIN-TREFFER auf pruefung/treffer1; Messung: gelernt ±10 % 49,8 %, ±20 % 66,2 %, ±50 % 87,3 % (Bericht 0708).
 - 07.12. 06:51 kette1 auf main (Bericht 0651); Befund HIST-TEMPO2-STUFE (2-s-Untergrenze) auf pruefung/stufe1.
@@ -17,7 +18,7 @@
 - VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
 
 ## Nächste Schritte (Reihenfolge)
-1. GEHIRN-LERNSTRATEGIE1 in Reihenfolge C (Lücke 11,8 % vs. 25,5 % auf denselben Fällen), B, A, E, D, F; Lernkurve täglich im Bericht; Fortschritt der 30d-Kette (Allianz) in Berichten. 07.12. ~21:40: main + prognose3. Dann param_pruefen, Startpreise täglich, gereifte Fälle täglich, Daten-Repo-Grösse wöchentlich.
+1. GEHIRN-LERNSTRATEGIE1: C ✓ (0742), B ✓ zur Prüfung (0747), weiter A (feste Prüfmenge, dicht/dünn getrennt), E, D, F; Lernkurve täglich im Bericht; Fortschritt der 30d-Kette (Allianz) in Berichten. 07.12. ~21:40: main + prognose3. Dann param_pruefen, Startpreise täglich, gereifte Fälle täglich, Daten-Repo-Grösse wöchentlich.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
