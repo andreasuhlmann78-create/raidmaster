@@ -1,4 +1,7 @@
 ABNAHME HIST-KETTE + HIST-TEMPO2 (Bericht 0527, Zweig pruefung/kette1 368d9dbe) – Supervisor 07.12. 06:08: ANGENOMMEN.
+MESSAUFTRAG TRAIN-TREFFER (Nutzer 07.12. 07:02: "das Gehirn liegt rund 88 % richtig?" – aus Median-Fehler 11,8 % nicht ablesbar): Das Training schreibt zusätzlich je
+  Lauf auf den Prüffällen den ANTEIL der Vorhersagen innerhalb ±5 %, ±10 %, ±20 % und ±50 % des echten Preises (alt vs. gelernt), dazu derselbe Anteil je
+  Warengruppe (fcGroups) und für Items mit < 10 Preisen. Eine Zeile im Protokoll + im Bericht; Test mit kleinem Beispiel (Zahlen von Hand nachgerechnet) + Gegenprobe.
 BEFUND HIST-TEMPO2-STUFE (Supervisor 07.12. 06:42, Lauf 47754160232 mit 368d9dbe): Horde 30d FERTIG (erledigt 7150 von 7150, 103/Min.). Antworten jetzt schnell
   (Median 0,26–0,80 s, max 12 s, 0 Timeouts, 0 × 429). Die Stufenregel fällt aber auf Rauschen herein: 8 -> 16 (0,26 -> 0,48 s = +85 %) -> zurück, dann
   0,66 / 0,80 s -> bis auf 2 zurück; "nächster Lauf 2". Bei Antworten unter 1 s ist +50 % kein Zeichen von Überlast.
