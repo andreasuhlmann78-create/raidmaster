@@ -1,3 +1,8 @@
+ABNAHME 0.65.615 – Supervisor 07.12.2026 22:59: CODE ANGENOMMEN, im Spiel zu bestätigen.
+ md5 027f3147 = Bericht; addon_check OK; SN-Dateien byte-gleich mit 0.65.614; geändert nur UI_Buy/UI_Main/UI_Profit (+ Version/TOC/CHANGELOG).
+ Eigene Läufe 615 / Gegenprobe 614: s612 Ergebnisliste gruppiert PASS 5/5 / FAIL 2 · s613 Spaltenköpfe PASS 3/3 / FAIL 1 · s404 (172 Ansichten) PASS / PASS.
+ 610e und TR609e (Spaltenköpfe) erledigt (Code). Offen aus TR609e: Sniper-Zeile (UI_Sniper.lua, SN – Freigabe nötig), Buchhaltung "3 Einträge".
+
 ABNAHME 0.65.614 (enthält 0.65.613) – Supervisor 07.12.2026 21:54: CODE ANGENOMMEN, im Spiel zu bestätigen.
  md5 70cee3b8 = Bericht; addon_check OK; SN-Dateien byte-gleich mit 0.65.612.
  Eigene Läufe 614 / Gegenprobe 612: s605 Quelle-Text PASS 7/7 / FAIL 5 · s606 Angebote gruppiert PASS 6/6 / FAIL 3 · s608 Einstellrisiko PASS 5/5 / FAIL 3 ·
