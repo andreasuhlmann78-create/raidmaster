@@ -1,0 +1,305 @@
+BuffSentinel-Protokoll v0.9.109 · 07.12. 17:30
+Client deDE · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  07.12. 17:24 L36 WARRIOR v0.9.109 forever
+  07.12. 17:12 L10 PRIEST v0.9.108 forever
+  07.12. 17:10 L10 PRIEST v0.9.108 forever
+  07.12. 17:09 L10 PRIEST v0.9.108 forever
+  07.12. 17:09 L10 PRIEST v0.9.108 forever
+  07.12. 17:02 L10 PRIEST v0.9.108 forever
+  07.12. 17:02 L10 PRIEST v0.9.108 forever
+  07.12. 16:58 L10 PRIEST v0.9.108 forever
+  07.12. 16:56 L10 PRIEST v0.9.108 forever
+  07.12. 16:48 L10 PRIEST v0.9.108 forever
+
+== Diagnose
+  Fehler in dieser Sitzung: 0
+  Version forever · Sperren: ja · Kampflog: nein · Aurenzugriff verweigert: 0
+  PRÜFLISTE BuffSentinel: 3 von 14 erledigt
+    DURA auto 22.11. 16:51 – durability 25%
+    READY auto 20.11. 19:31 – alles bereit
+    PERF auto 20.11. 19:26 – 0.1 ms, 0/177
+    JAEGER offen
+    PET offen
+    INFIRE offen
+    HEXER offen
+    TOTEM offen
+    WAFFE offen
+    REAG offen
+    RESTOCK offen
+    RF offen
+    ENTZ offen
+    RASTER offen
+  Leistung im letzten Kampf: Kampf: längster Rahmen durch BuffSentinel 0.8 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 226 Rahmen · Lua-Speicher im längsten Rahmen +4 KB (negativ = Speicherbereinigung lief darin)
+  Vorrat je Taschen-Ereignis: 177 Ereignisse, Mittel 3.02 ms, höchstens 8.55 ms
+  MARKT-NETZ: v10 · an · Scans mitgelesen 0 · gesendet/empfangen 0/0 · gespeicherte Items 6612
+  MARKT-NETZ v10 · an · Addons: AHSentinel, BuffSentinel, GuildSentinel, LevelPilot, ProfessionSentinel, RaidMaster, ThreatSentinel
+  MARKT-NETZ Scans 0 (davon vom Host übergeben 0; zuletzt 0 Auktionen, 0 Items, 0 ms in 0 Bildern) · Vergleiche 0 · abgebrochen 0
+  MARKT-NETZ Items 7655 (eigen 7601, Netz 54, Absatz gemessen 1230) · gesendet 0 · empfangen 0 · angenommen 0 · Warteschlange 0
+  MARKT-NETZ verworfen: nichts
+  MARKT-NETZ Test-IDs entfernt: 0
+  SYNC GoldSentinelSync 3 · Wege: GUILD · Mitspieler (1 Std.): AHSentinel 1, BuffSentinel 1, GoldSentinelMarkt 1, GoldSentinelTest 1, GuildSentinel 1, LevelPilot 1, LevelPilotG 1, ThreatSentinel 1
+  SYNC gesendet 87 · empfangen 111 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 5 (mit Sync 2: 5, pausiert 2) · gesendet 17 · weitergegeben 0 · offline 2 · Listen 2 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  SYNC BuffSentinel gesendet 6 · empfangen 4
+  BS-M1 Messung Reinigen (BuffSentinelDB.m1, nur lesen, Option ein): Addon 0.9.109 · Build 71309/16001 · zuletzt 07.12. 17:29 · Durchläufe 19 (+861 zusammengefasst) · Kosten je Bild max 3.41 ms, über 1 ms: 1134 von 9076 · Grösse ~19594 Byte
+  - kampf 07.12. 17:29 v0.9.109 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 4 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 4 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 11 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 4 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 07.12. 17:29 v0.9.109 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.06 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 2 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 2 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 9 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 2 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 07.12. 17:28 v0.9.109 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 4 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 4 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 9 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 07.12. 17:28 v0.9.109 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 3 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 3 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 9 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 07.12. 17:27 v0.9.109 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 6 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 6 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 17 · geschützt 0 · nil 0 · davon bekannte Buffs 2
+      unitAura: Ereignisse 6 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 07.12. 17:27 v0.9.109 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 3 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 3 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 7 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 4 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+    zusammengefasst: idx: Fehler 855, lesbar 2, nil 4 · idxRAID: Fehler 855, nil 6 · slots: Fehler 855, lesbar 2, nil 4 · unitAuras: Fehler 855, lesbar 2, sonst 4 · instanceID: lesbar 2, sonst 859 · forEach: Fehler 855, lesbar 2, sonst 4 · unitDebuff: fehlt 861 · blizzRahmen: sonst 861 · blizzMax: geschützt 232, sonst 443 · plaketten: geschützt 232 · cast: geschützt 675 · aktionCD: geschützt 86 · aktionCDaus: lesbar 61 · unitAura: geschützt 847, sonst 7 · namen: sonst 7 · cvars: fehlt 7 · rahmen: fehlt 7
+    Buff-Dauer eigener Buffs (Zauber-ID=Sekunden, ausserhalb des Kampfs gelesen): 435=24, 1243=3600, 2479=30, 3268=7, 7927=8, 8213=3600, 11549=180, 12976=20, 20230=15, 29131=10, 402975=20, 429959=7200, 1229739=60, 1229741=3600, 1248406=900, 1249521=900, 1301168=8, 1316048=5
+
+== Einträge (200, neueste zuerst)
+[07.12. 17:29] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 219 geschützt 40 · Durchsichten 17 (max 0.60 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 612
+[07.12. 17:29] BANNBAR Kampf: Proben 17 · Gruppenrahmen 5 (gezeigt 17) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 11 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 17 geschützt 0
+[07.12. 17:29] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 67.0 s · erster Takt 177 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 3, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:29] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 4 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 226 Rahmen · Lua-Speicher im längsten Rahmen +4 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:29] PLAKETTE Freundes-Plaketten: schon an (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 17:29] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 220 geschützt 40 · Durchsichten 17 (max 0.64 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 612
+[07.12. 17:29] BANNBAR Kampf: Proben 18 · Gruppenrahmen 5 (gezeigt 18) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 18 geschützt 0
+[07.12. 17:29] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 99.2 s · erster Takt 179 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 7, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:29] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 2 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.9 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 248 Rahmen · Lua-Speicher im längsten Rahmen +6 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:29] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 232 geschützt 40 · Durchsichten 18 (max 0.63 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 652
+[07.12. 17:29] BANNBAR Kampf: Proben 17 · Gruppenrahmen 5 (gezeigt 17) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 17 geschützt 0
+[07.12. 17:29] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 118.8 s · erster Takt 103 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 3, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:29] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.9 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 240 Rahmen · Lua-Speicher im längsten Rahmen -478 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:28] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 245 geschützt 40 · Durchsichten 19 (max 0.61 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 692
+[07.12. 17:28] BANNBAR Kampf: Proben 16 · Gruppenrahmen 5 (gezeigt 16) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 16 geschützt 0
+[07.12. 17:28] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 158.1 s · erster Takt 110 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 7, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:28] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 221 Rahmen · Lua-Speicher im längsten Rahmen +4 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:28] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 375 geschützt 40 · Durchsichten 29 (max 0.62 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 1092
+[07.12. 17:28] BANNBAR Kampf: Proben 29 · Gruppenrahmen 5 (gezeigt 29) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 29 geschützt 0
+[07.12. 17:28] ZAEHLER Zähler im Kampf: gestartet durch Zauber 2, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 2 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 123.1 s · erster Takt 160 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 8, andere 8, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:28] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 6 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 397 Rahmen · Lua-Speicher im längsten Rahmen +5 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:27] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 258 geschützt 40 · Durchsichten 20 (max 0.60 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 732
+[07.12. 17:27] BANNBAR Kampf: Proben 19 · Gruppenrahmen 5 (gezeigt 19) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 19 geschützt 0
+[07.12. 17:27] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 143.7 s · erster Takt 37 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:27] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 4 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:27] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 270 Rahmen · Lua-Speicher im längsten Rahmen +4 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:27] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 258 geschützt 40 · Durchsichten 20 (max 0.62 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 732
+[07.12. 17:27] BANNBAR Kampf: Proben 16 · Gruppenrahmen 5 (gezeigt 16) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 16 geschützt 0
+[07.12. 17:27] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 163.4 s · erster Takt 77 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 7, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:27] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 2 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:27] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 221 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:26] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 258 geschützt 40 · Durchsichten 20 (max 0.60 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 732
+[07.12. 17:26] BANNBAR Kampf: Proben 19 · Gruppenrahmen 5 (gezeigt 19) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 19 geschützt 0
+[07.12. 17:26] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 1 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 132.6 s · erster Takt 18 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 4, andere 7, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:26] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 257 Rahmen · Lua-Speicher im längsten Rahmen +5 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:26] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 259 geschützt 40 · Durchsichten 20 (max 0.72 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 743
+[07.12. 17:26] BANNBAR Kampf: Proben 16 · Gruppenrahmen 5 (gezeigt 16) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 16 geschützt 0
+[07.12. 17:26] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 150.2 s · erster Takt 161 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:26] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 3 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 216 Rahmen · Lua-Speicher im längsten Rahmen -38 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:26] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 336 geschützt 40 · Durchsichten 26 (max 0.64 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 972
+[07.12. 17:26] BANNBAR Kampf: Proben 24 · Gruppenrahmen 5 (gezeigt 24) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 24 geschützt 0
+[07.12. 17:26] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 1 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 117.3 s · erster Takt 18 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 5, andere 8, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:26] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 6 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.9 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 328 Rahmen · Lua-Speicher im längsten Rahmen +5 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:25] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 219 geschützt 40 · Durchsichten 17 (max 0.59 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 612
+[07.12. 17:25] BANNBAR Kampf: Proben 16 · Gruppenrahmen 5 (gezeigt 16) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 16 geschützt 0
+[07.12. 17:25] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 138.2 s · erster Takt 93 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 3, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:25] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 212 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:25] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 259 geschützt 40 · Durchsichten 20 (max 0.60 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 735
+[07.12. 17:25] BANNBAR Kampf: Proben 17 · Gruppenrahmen 5 (gezeigt 17) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 17 geschützt 0
+[07.12. 17:25] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 158.9 s · erster Takt 26 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:25] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 4 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 219 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:24] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 296 geschützt 111 · Durchsichten 23 (max 0.80 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 775
+[07.12. 17:24] BANNBAR Kampf: Proben 31 · Gruppenrahmen 5 (gezeigt 31) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 1 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 0 geschützt 0
+[07.12. 17:24] ZAEHLER Zähler im Kampf: gestartet durch Zauber 1, vor dem Kampf 1 · Meldungen 2 (Vorwarnung 1, Ablauf 1, Wiederholung 0) · neu gewirkt 1 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 6.3 s · erster Takt 0 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 2, aus 0, gedrosselt 0 · Ziel ich 6, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[07.12. 17:24] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 6 (Gruppe) · Info isFullUpdate=geschützt addedA
+[07.12. 17:24] PLAKETTE Freundes-Plaketten: schon an (Anlass Kampfende, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 17:24] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.9 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 399 Rahmen · Lua-Speicher im längsten Rahmen +20 KB (negativ = Speicherbereinigung lief darin)
+[07.12. 17:24] PLAKETTE Freundes-Plaketten: schon an (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 17:24] EINSTELLUNG Einstellungen 5/5 (debuff/dispel/buff/aura/combattext): showDispelDebuffs=1 tooltipShowAuraCasterNames=0 tooltipShowAuraSpellIDs=0
+[07.12. 17:24] EINSTELLUNG Einstellungen 4/5 (debuff/dispel/buff/aura/combattext): nameplateEnemyPlayerAuraDisplay=\x02G nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowAllPersonalAuras=0 nameplateShowDebuffsOnFriendly=1 noBuffDebuffFilterOnTarget=1 raidFramesDispelIndicatorAnimatedBorder=0 raidFramesDispelIndicatorOverlay=1 raidFramesDispelIndicatorOverlayAnimation=0 raidFramesDispelIndicatorType=2 raidFramesDisplayBuffs=1 raidFramesDisplayDebuffs=1 raidFramesDisplayLargerRoleSpecificDebuffs=1 raidFramesDisplayOnlyDispellableDebuffs=1 shipyardMissionTutorialAreaBuff=0 showCastableBuffs=0
+[07.12. 17:24] EINSTELLUNG Einstellungen 3/5 (debuff/dispel/buff/aura/combattext): floatingCombatTextFloatMode_v2=1 floatingCombatTextFriendlyHealers_v2=0 floatingCombatTextHonorGains_v2=1 floatingCombatTextLowManaHealth_v2=1 floatingCombatTextPeriodicEnergyGains_v2=0 floatingCombatTextPetMeleeDamage_v2=1 floatingCombatTextPetSpellDamage_v2=1 floatingCombatTextReactives_v2=1 floatingCombatTextRepChanges_v2=0 floatingCombatTextSpellMechanicsOther_v2=0 floatingCombatTextSpellMechanics_v2=0 nameplateAuraScale=1.000000 nameplateDebuffPadding=0 nameplateEnemyNpcAuraDisplay=\x02G
+[07.12. 17:24] EINSTELLUNG Einstellungen 2/5 (debuff/dispel/buff/aura/combattext): floatingCombatTextCombatDamageDirectionalOffset_v2=1.000000 floatingCombatTextCombatDamageDirectionalScale_v2=0.000000 floatingCombatTextCombatDamage_v2=1 floatingCombatTextCombatHealingAbsorbSelf_v2=1 floatingCombatTextCombatHealingAbsorbTarget_v2=1 floatingCombatTextCombatHealing_v2=1 floatingCombatTextCombatLogPeriodicSpells_v2=1 floatingCombatTextCombatState_v2=1 floatingCombatTextComboPoints_v2=0 floatingCombatTextDamageReduction_v2=1 floatingCombatTextDodgeParryMiss_v2=1 floatingCombatTextEnergyGains_v2=0
+[07.12. 17:24] EINSTELLUNG Einstellungen 1/5 (debuff/dispel/buff/aura/combattext): AuraDebugger=0 AuraEventLog=0 CAADebuffSelfAlert=0 CAASayYourDebuffs=1 CAASayYourDebuffsFormat=0 CAASayYourDebuffsMinDuration=1.500000 CAASayYourDebuffsVoice=0 CAASayYourDebuffsVolume=100 FrameBufferCacheForceNoHeaps=0 GamepadShowAutoAuraTooltip=1 Sound_DSPBufferSize=0 buffDurations=1 collapseExpandBuffs=1 enableFloatingCombatText=1 enablePetBattleFloatingCombatText_v2=1 floatingCombatTextAuraFade_v2=0 floatingCombatTextAuras_v2=1 floatingCombatTextCombatDamageAllAutos_v2=1
+[07.12. 17:24] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers...
+[07.12. 17:24] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 17:24] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 17:12] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFrien...
+[07.12. 17:12] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 17:12] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 17:10] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 17:10] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 17:10] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 17:10] PLAKETTE Freundes-Plaketten: schon an (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 17:09] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 17:09] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 17:09] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 17:09] PLAKETTE Freundes-Plaketten: schon an (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 17:09] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 17:09] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 17:09] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 17:02] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 17:02] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 17:02] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 17:02] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 17:02] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 17:02] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 16:58] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 16:58] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 16:58] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 16:58] PLAKETTE Freundes-Plaketten: schon an (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 16:56] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 16:56] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 16:56] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 16:51] PLAKETTE Freundes-Plaketten: schon an (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 16:48] PLAKETTE Freundes-Plaketten: schon an (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 16:48] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 16:48] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 16:48] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 16:37] PLAKETTE Freundes-Plaketten: schon an (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 16:37] SYNC gesendet 6, empfangen 4, verworfen 0
+[07.12. 16:27] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 16:27] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 16:27] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 16:20] PLAKETTE Dorf gelernt (Rastgebiet, Karte 1458) – die ganze Unterzone gilt jetzt als Dorf · bekannte Dörfer 3
+[07.12. 16:19] PLAKETTE Freundes-Plaketten: schon an (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 16:19] SYNC ×3 gesendet 6, empfangen 4, verworfen 0
+[07.12. 15:49] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 15:49] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 15:49] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 15:49] SYNC ×3 gesendet 6, empfangen 4, verworfen 0
+[07.12. 15:20] PLAKETTE Freundes-Plaketten: schon an (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 15:19] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 15:19] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 15:19] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 15:17] PLAKETTE Freundes-Plaketten: schon an (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 15:17] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 15:17] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 15:17] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[07.12. 15:10] PLAKETTE Freundes-Plaketten: schon an (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 15:10] PLAKETTE Dorf gelernt (Rastgebiet, Karte 1458) – die ganze Unterzone gilt jetzt als Dorf · bekannte Dörfer 2
+[07.12. 15:09] PLAKETTE Freundes-Plaketten: schon an (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[07.12. 15:09] PLAKETTE Dorf gelernt (Rastgebiet, Karte 1458) – die ganze Unterzone gilt jetzt als Dorf · bekannte Dörfer 1
+[07.12. 15:09] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[07.12. 15:09] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[07.12. 15:09] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[06.12. 18:18] SYNC gesendet 11, empfangen 21, verworfen 0
+[06.12. 18:08] SYNC gesendet 6, empfangen 4, verworfen 0
+[06.12. 17:58] PLAKETTE Freundes-Plaketten: schon an (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[06.12. 17:58] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[06.12. 17:58] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[06.12. 17:58] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[06.12. 17:51] SYNC gesendet 16, empfangen 23, verworfen 0
+[06.12. 17:41] SYNC ×5 gesendet 6, empfangen 0, verworfen 0
+[06.12. 16:51] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 name...
+[06.12. 16:51] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[06.12. 16:51] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[06.12. 16:49] SYNC gesendet 6, empfangen 11, verworfen 0
+[06.12. 16:39] PLAKETTE Freundes-Plaketten: schon an (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[06.12. 16:39] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFrien...
+[06.12. 16:39] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[06.12. 16:39] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[06.12. 15:43] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 285 geschützt 40 · Durchsichten 22 (max 0.74 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 816
+[06.12. 15:43] KAMPFLOG Kampflog: angemeldet · Mitglieder 1 (GUID geschützt 0) · Ereignisse 0 (Art geschützt 0) · Aura-Ereignisse 0 · Ziel geschützt 0 · auf Mitgliedern 0 · auf anderen 0 · angelegt 0 entfernt 0 Stapel 0 erneuert 0 · DEBUFF 0 BUFF 0 (Typ geschützt 0) · Zauber-ID lesbar 0 geschützt 0 · erster Debuff nach - · Plaketten-Leuchten im selben Kampf 0
+[06.12. 15:43] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 52.0 s · erster Takt 122 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[06.12. 15:43] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedA
+[06.12. 15:43] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 246 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[06.12. 15:43] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 285 geschützt 40 · Durchsichten 22 (max 0.62 ms), Takt max 0.05 ms · im Kampf übersprungen (schon geschützt) 812
+[06.12. 15:43] KAMPFLOG Kampflog: angemeldet · Mitglieder 1 (GUID geschützt 0) · Ereignisse 0 (Art geschützt 0) · Aura-Ereignisse 0 · Ziel geschützt 0 · auf Mitgliedern 0 · auf anderen 0 · angelegt 0 entfernt 0 Stapel 0 erneuert 0 · DEBUFF 0 BUFF 0 (Typ geschützt 0) · Zauber-ID lesbar 0 geschützt 0 · erster Debuff nach - · Plaketten-Leuchten im selben Kampf 0
+[06.12. 15:43] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 74.3 s · erster Takt 164 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 4, andere 5, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[06.12. 15:43] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 4 (Gruppe) · Info isFullUpdate=geschützt addedA
+[06.12. 15:43] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 224 Rahmen · Lua-Speicher im längsten Rahmen +4 KB (negativ = Speicherbereinigung lief darin)
+[06.12. 15:43] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 585 geschützt 40 · Durchsichten 45 (max 0.69 ms), Takt max 0.07 ms · im Kampf übersprungen (schon geschützt) 1760
+[06.12. 15:43] KAMPFLOG Kampflog: angemeldet · Mitglieder 1 (GUID geschützt 0) · Ereignisse 0 (Art geschützt 0) · Aura-Ereignisse 0 · Ziel geschützt 0 · auf Mitgliedern 0 · auf anderen 0 · angelegt 0 entfernt 0 Stapel 0 erneuert 0 · DEBUFF 0 BUFF 0 (Typ geschützt 0) · Zauber-ID lesbar 0 geschützt 0 · erster Debuff nach - · Plaketten-Leuchten im selben Kampf 0
+[06.12. 15:43] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 128.0 s · erster Takt 38 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 7, andere 15, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[06.12. 15:43] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 13 (Gruppe) · Info isFullUpdate=geschützt added
+[06.12. 15:43] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 589 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[06.12. 15:42] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 3, verglichen 3, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 283 geschützt 40 · Durchsichten 22 (max 0.61 ms), Takt max 0.07 ms · im Kampf übersprungen (schon geschützt) 805
+[06.12. 15:42] KAMPFLOG Kampflog: angemeldet · Mitglieder 1 (GUID geschützt 0) · Ereignisse 0 (Art geschützt 0) · Aura-Ereignisse 0 · Ziel geschützt 0 · auf Mitgliedern 0 · auf anderen 0 · angelegt 0 entfernt 0 Stapel 0 erneuert 0 · DEBUFF 0 BUFF 0 (Typ geschützt 0) · Zauber-ID lesbar 0 geschützt 0 · erster Debuff nach - · Plaketten-Leuchten im selben Kampf 0
+[06.12. 15:42] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 159.2 s · erster Takt 37 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 3, andere 6, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[06.12. 15:42] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 4 (Gruppe) · Info isFullUpdate=geschützt addedA
+[06.12. 15:42] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 313 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[06.12. 15:41] ABKLING Kampf: geschätzt gestartet 6, geschätzt beim Ende 4, verglichen 4, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 558 geschützt 80 · Durchsichten 43 (max 0.64 ms), Takt max 0.06 ms · im Kampf 
