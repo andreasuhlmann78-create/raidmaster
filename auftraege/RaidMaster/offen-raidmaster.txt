@@ -1,5 +1,9 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+PLAN C LIVE (07.12.2026 11:57, Supervisor): main 054f74dc angenommen (= 59cba4cf), training.yml + ahledger.yml zusammen gepinnt (Rückweg 20d4b6d5). Nutzer hat
+STARTPREISE_LESEN (nur Lesen, nur Daten-Repo, Ablauf 06.12.2027) und DATEN_REPO eingetragen. Lauf startpreise.yml 47804905909 grün, Commit 77ad771e
+(Stand 07.12. 10:10 UTC, 7'576 Items – noch vom Gehirn vor dem Pin, 1728 noch drin). Ab dem Abruf 11:16 UTC ohne Ausreisser; nächster täglicher Lauf 06:41 UTC.
+
 ERGEBNIS TRAINING STAFFEL 3b (07.12.2026 11:39, Supervisor, Lauf 47795114493 auf 20d4b6d5, grün): Dauer 878 s auf dem Runner (Geschichte 833 s, lokal laut Bericht ~3 Min.
 -> Runner rund 4–5× langsamer; 30 Min. reichen, Reserve rund 2×). Feste Menge V1: Start/Betrieb 11.51 %, Kandidat 10.19 % (±10 49.60, ±20 66.12) – aber
 Regel E: BETRIEB BLEIBT, weil de 10.70 gegen 9.84 %, leather 9.65 gegen 8.41 %, metal 7.94 gegen 6.48 % (> 0,5 Punkte schlechter). Regel E hat richtig gegriffen.
