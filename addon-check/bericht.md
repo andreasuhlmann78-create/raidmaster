@@ -9,7 +9,7 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 - **WARNUNG** Version 0.65.486 in download/ wartet auf CurseForge 18:00 – Discord hat schon 0.65.612 (gewollt, Entscheid 15.11. 13:16)
 
 ## BuffSentinel-0.9.104.zip: OK (1 Warnungen)
-- **WARNUNG** Version 0.9.104 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.109 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
+- **WARNUNG** Version 0.9.104 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.110 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
 ## GuildSentinel-0.9.66.zip: OK
 
