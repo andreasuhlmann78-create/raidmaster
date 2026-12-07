@@ -1,0 +1,63 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796659687-e62bae",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796659687,
+ "version": "3.13.40",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache",
+      "1444|o|Camp Mojache"
+     ],
+     "n": 2,
+     "p": [
+      75.5,
+      43.8,
+      75.7,
+      43.7,
+      75.9,
+      43.6,
+      76.1,
+      43.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 1,
+     "p": [
+      76.1,
+      43.2,
+      76.3,
+      43,
+      76.1,
+      42.8
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1444,
+   "name": "Feralas"
+  }
+ ]
+}
