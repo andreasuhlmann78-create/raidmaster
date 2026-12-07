@@ -73,6 +73,14 @@ import fremd  # noqa: E402
 
 API = "https://api.ahledger.com/v1/prices/{markt}/{iid}?range={range}"
 RANGE_OHNE, RANGE_MIT = "7d", "30d"
+# HIST-WAECHTER1 (a) NACHZIEHEN (Supervisor 07.12. 07:53): ist ein Markt für 7d "fertig" und das älter als NACHZIEH_ALTER, gilt er wieder als offen für
+# einen Nachzieh-Lauf mit range 7d (Stundenwerte): offen sind alle Items, deren 7d-Abruf VOR diesem "fertig" lag. Die neue Antwort wird mit der alten
+# VEREINIGT (Stundenpunkte nach Zeit, neuere gewinnt) – nie ersetzt, so wächst die Geschichte Tag für Tag (nichts wird gelöscht).
+NACHZIEH_RANGE = RANGE_OHNE
+NACHZIEH_ALTER = 24 * 3600
+# HIST-WAECHTER1 (c) FORMAT: fehlen in FORMAT_FOLGE Antworten hintereinander Pflichtfelder (series, series[].t, series[].min), endet der Lauf mit
+# "format" (rot), nichts davon wird gespeichert, die alten Daten bleiben; index "format_geaendert" meldet der Wächter. Neue Felder: nur gemeldet.
+FORMAT_FOLGE = 3
 RANGES = ("24h", "7d", "30d", "90d")
 ZWEIG = "historie"
 INDEX = "index.json"
@@ -152,6 +160,53 @@ def ist_timeout(e: BaseException) -> bool:
         return True
     r = getattr(e, "reason", None)
     return isinstance(r, (TimeoutError, socket.timeout)) or "timed out" in str(e).lower()
+
+
+def vereine(alt, neu):
+    """NACHZIEHEN: zwei gespeicherte Antworten DERSELBEN range zu einer – Punkte der "series" nach "t" vereinigt (neuere Antwort gewinnt bei gleichem t),
+    alle übrigen Felder aus der neueren. Ohne zwei series-Listen: die neuere unverändert."""
+    if not isinstance(alt, dict) or not isinstance(neu, dict):
+        return neu
+    sa, sn = alt.get("series"), neu.get("series")
+    if not isinstance(sa, list) or not isinstance(sn, list):
+        return neu
+    m = {}
+    for x in sa + sn:
+        if isinstance(x, dict) and x.get("t") is not None:
+            m[str(x["t"])] = x
+    out = dict(neu)
+    out["series"] = [m[k] for k in sorted(m)]
+    return out
+
+
+def format_fehlt(obj) -> list[str]:
+    """HIST-WAECHTER1 (c): fehlende Pflichtfelder einer 200-Antwort (leer = in Ordnung; leere series ist erlaubt)."""
+    if not isinstance(obj, dict):
+        return ["Antwort ist kein Objekt"]
+    ser = obj.get("series")
+    if not isinstance(ser, list):
+        return ["series"]
+    fehlt = []
+    for feld in ("t", "min"):
+        if any(not isinstance(x, dict) or feld not in x for x in ser):
+            fehlt.append(f"series[].{feld}")
+    return fehlt
+
+
+def waehle_nachziehen(api, now: float, log=print) -> str | None:
+    """NACHZIEHEN: erster Markt (Reihenfolge wie waehle_markt), dessen 7d "fertig" älter als NACHZIEH_ALTER ist und der eine gültige Tabelle hat."""
+    import maerkte
+    for m in (fremd.MARKT,) + tuple(maerkte.FEST):
+        head = api.head(zweig_fuer(m))
+        sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == INDEX), None) if head else None
+        try:
+            idx = json.loads(api.blob_text(sha).decode("utf-8")) if sha else {}
+        except ValueError:
+            idx = {}
+        f = (idx.get("fertig") or {}).get(NACHZIEH_RANGE)
+        if f and now - float(f) >= NACHZIEH_ALTER and tabelle_lesen(api, m, now, log):
+            return m
+    return None
 
 
 class _Sofort:
@@ -279,7 +334,7 @@ def _je_range(v, standard: str) -> dict:
 
 class Historie:
     def __init__(self, api, get, version: str, sleep=time.sleep, clock=time.time, log=print, schluessel_wert: str | None = None,
-                 markt: str | None = None, voll: bool = False, ausfuehrer=None):
+                 markt: str | None = None, voll: bool = False, ausfuehrer=None, nachziehen: bool = False):
         self.api, self.get, self.sleep, self.clock, self.log = api, get, sleep, clock, log
         self.voll = voll                                                 # HIST-VOLLGAS1: run() setzt True; ohne -> bisheriger Takt (HIST-TAKT)
         self.ausfuehrer = ausfuehrer
@@ -288,6 +343,9 @@ class Historie:
         self.ua = f"RaidMasterUploader/{version} (AHSentinel; Preisgeschichte)"
         self._key = (schluessel_wert or "").strip() or None
         self.range = RANGE_MIT if self._key else RANGE_OHNE
+        self.nachziehen = nachziehen                                       # HIST-WAECHTER1 (a): range 7d, offen = vor dem letzten "fertig" geholt
+        if nachziehen:
+            self.range = NACHZIEH_RANGE
 
     def _kopf(self) -> dict:
         k = {"User-Agent": self.ua, "Accept": "application/json"}
@@ -402,7 +460,8 @@ class Historie:
             for q, t in teile:
                 for iid, ranges in t.items():
                     eintrag = _je_range(block[iid], RANGE_MIT) if iid in block else {}
-                    eintrag.update(ranges)
+                    for rr, v in ranges.items():                          # NACHZIEHEN: vereinigen statt ersetzen (nichts geht verloren)
+                        eintrag[rr] = vereine(eintrag.get(rr), v)
                     block[iid] = eintrag
                 ok_q.add(q)
             roh = gzip.compress(json.dumps(block, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0)
@@ -434,11 +493,14 @@ class Historie:
         items = index["items"]
         alle = reihenfolge(table)
 
+        stichtag = int((index.get("fertig") or {}).get(r) or 0) if self.nachziehen else 0
+
         def ist_offen(i):
-            return r not in items.get(str(i), {})
+            e = items.get(str(i), {}).get(r)
+            return e is None or (bool(stichtag) and int(e[1]) <= stichtag)   # gleiche Sekunde wie "fertig" = noch vor dem Stichtag
         offen = [i for i in alle if ist_offen(i)]
         if not offen:
-            index["fertig"][r] = index["fertig"].get(r) or int(t0)
+            index["fertig"][r] = int(t0) if self.nachziehen else (index["fertig"].get(r) or int(t0))
             self._sichern(head, files, index, {})                          # HIST-KETTE-MARKTWECHSEL: "fertig" muss im Index stehen, sonst wählt run() ihn wieder
             self.log(f"Historie: alle {len(alle)} Items mit range {r} geholt – 0 Abrufe.")
             return "fertig"
@@ -612,6 +674,7 @@ class Historie:
         stop = False
         halt = False                                                       # True -> Kette NICHT weiter (403, 404, 429-Grenze)
         fehler_abbruch = False                                             # HIST-KETTE-FEHLER: Lauf endet, Kette geht nach Pause weiter
+        format_folge, format_stop, neue_felder_gemeldet = 0, False, False  # HIST-WAECHTER1 (c)
         stufen = tuple(x for x in STUFEN if x >= PARALLEL) if PARALLEL > 1 else (1,)   # HIST-TEMPO2
         gemerkt = int(index.get("parallel") or 0)
         i0 = max([k for k, x in enumerate(stufen) if x <= gemerkt] or [0])
@@ -790,11 +853,27 @@ class Historie:
                         if fehler_folge >= 3:
                             grund, stop, fehler_abbruch = "3 Fehler hintereinander", True, True
                         continue
+                    fehlt = format_fehlt(obj)                                   # HIST-WAECHTER1 (c)
+                    if fehlt:
+                        format_folge += 1
+                        self.log(f"Historie: Item {iid}: Antwort ohne {', '.join(fehlt)} – nicht gespeichert (alte Daten bleiben).")
+                        if format_folge >= FORMAT_FOLGE:
+                            index["format_geaendert"] = {"zeit": int(t), "fehlend": fehlt, "schluessel": schluessel(obj)[:40]}
+                            grund, stop, halt, format_stop = f"FORMAT GEÄNDERT – {FORMAT_FOLGE}× ohne {', '.join(fehlt)}; nichts davon gespeichert", True, True, True
+                        continue
+                    format_folge = 0
+                    index.pop("format_geaendert", None)
                     fehler_folge = 0
                     erfolg = True
                     if not index.get("schema"):
                         index["schema"] = schluessel(obj)
                         self.log("Historie: Aufbau der Antwort (nur Schlüssel): " + ", ".join(index["schema"]) + ".")
+                    elif not neue_felder_gemeldet:
+                        neu_f = sorted(set(schluessel(obj)) - set(index["schema"]))
+                        if neu_f:
+                            neue_felder_gemeldet = True
+                            index["schema_neu"] = {"zeit": int(t), "felder": neu_f[:40]}
+                            self.log("Historie: neue Felder in der Antwort (nur gemeldet): " + ", ".join(neu_f[:40]) + ".")
                     teil.setdefault(str(iid), {})[r] = obj
                     items.setdefault(str(iid), {})[r] = [200, int(t), len(body)]
                     ok += 1
@@ -865,6 +944,8 @@ class Historie:
         self.log(f"Historie ({art}, range {r}): {abrufe} Abrufe ({ok} mit Geschichte), Ende: {grund if rest else 'alle geholt'}; gesamt {mit} mit "
                  f"Geschichte, {ohne} ohne, noch offen {rest}; Dauer {dauer:.0f} s ({abrufe / max(dauer, 1) * 60:.0f}/Min.); Antwortzeit Median {med:.2f} s; "
                  f"429: {status_zahl[429]}, 503: {status_zahl[503]}, 403: {status_zahl[403]}.{kette}")
+        if format_stop:
+            return "format"
         if rest == 0:
             return "fertig"
         if gestoppt:
@@ -891,20 +972,29 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str
         return "fehler"
     api = daten.GitHubAPI(repo, token)
     key = env.get("AHLEDGER_KEY")
-    markt, uebersprungen = waehle_markt(api, RANGE_MIT if (key or "").strip() else RANGE_OHNE, clock(), log)
-    if markt is None:
-        if uebersprungen:
-            log(f"Historie: kein offener Markt mit gültiger Tabelle ({len(uebersprungen)} übersprungen) – 0 Abrufe.")
-            return "keine_tabelle"
-        log("Historie: alle Märkte für diese range fertig – 0 Abrufe.")
-        return "fertig"
-    if markt != fremd.MARKT:
-        log(f"Historie: Markt {markt} (unser Markt ist fertig).")
     rng = RANGE_MIT if (key or "").strip() else RANGE_OHNE
+    markt, uebersprungen = waehle_markt(api, rng, clock(), log)
+    nachziehen = False
+    if markt is None:
+        markt = waehle_nachziehen(api, clock(), log)                       # HIST-WAECHTER1 (a): alle fertig -> täglich nachziehen
+        nachziehen = markt is not None
+        if not nachziehen:
+            if uebersprungen:
+                log(f"Historie: kein offener Markt mit gültiger Tabelle ({len(uebersprungen)} übersprungen) – 0 Abrufe.")
+                return "keine_tabelle"
+            log("Historie: alle Märkte für diese range fertig und nachgezogen – 0 Abrufe.")
+            return "fertig"
+        log(f"Historie: Nachziehen {markt} (range {NACHZIEH_RANGE}, Items vor dem letzten Fertig).")
+    elif markt != fremd.MARKT:
+        log(f"Historie: Markt {markt} (unser Markt ist fertig).")
     erg = Historie(api, get or http_get_hist, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
-                   schluessel_wert=key, markt=markt, voll=True).lauf()
+                   schluessel_wert=key, markt=markt, voll=True, nachziehen=nachziehen).lauf()
     if erg == "fertig":                                                    # Befund HIST-KETTE-MARKTWECHSEL: "fertig" nur, wenn KEIN Markt mehr offen ist
         naechster, _ = waehle_markt(api, rng, clock(), log)
+        if naechster is None:
+            naechster = waehle_nachziehen(api, clock(), log)
+            if naechster == markt and nachziehen:
+                naechster = None                                           # derselbe Markt eben nachgezogen (fertig jetzt frisch) – Schutz
         if naechster and naechster != markt:
             log(f"Historie: {markt} fertig – nächster offener Markt {naechster}, Kette geht weiter.")
             return "weiter"
@@ -920,4 +1010,4 @@ if __name__ == "__main__":
         _ergebnis_melden("fehler")
         raise
     _ergebnis_melden(ergebnis)
-    sys.exit(1 if ergebnis in ("fehler", "gestoppt") else 0)         # "gestoppt" (3 Fehler-Abbrüche in Folge): Lauf rot = Meldung
+    sys.exit(1 if ergebnis in ("fehler", "gestoppt", "format") else 0)         # "gestoppt" (3 Fehler-Abbrüche in Folge): Lauf rot = Meldung

@@ -34,8 +34,10 @@ class Allianz(unittest.TestCase):
     def maerkte_zweig(self, inhalt: dict):
         self.gh.refs[maerkte.ZWEIG] = self.api.commit("M", self.api.make_tree({f"{k}.txt": self.api.blob(v) for k, v in inhalt.items()}))
 
-    def index_fertig(self, markt, rng="7d"):
-        idx = {"format": 2, "markt": markt, "items": {}, "fertig": {rng: 1}, "nicht_vor": 0, "laeufe": 1, "nennung": fremd.NENNUNG}
+    def index_fertig(self, markt, rng="7d", wann=None):
+        """fertig "jetzt" (frisch, kein Nachziehen) – wann=… für ältere Stände (HIST-WAECHTER1 (a))."""
+        idx = {"format": 2, "markt": markt, "items": {}, "fertig": {rng: int(self.clock[0] if wann is None else wann)}, "nicht_vor": 0, "laeufe": 1,
+               "nennung": fremd.NENNUNG}
         self.gh.refs[historie.zweig_fuer(markt)] = self.api.commit("I", self.api.make_tree({historie.INDEX: self.api.blob(json.dumps(idx).encode())}))
 
     def lauf(self, markt):

@@ -15,6 +15,10 @@ RUNNER WEG: wartet ein Lauf länger als QUEUE_MAX_MIN (20 Min.) auf einen Runner
 neu anstossen (hat der Ablauf kein solches Eingabefeld: ohne). Auch das zählt als Anstoss (gleiche Pausen-Stufen).
 NIE ZWEI LÄUFE: angestossen wird nur, wenn keiner läuft oder wartet; die Abläufe haben dazu je eine concurrency-Gruppe.
 
+ERGÄNZUNG SUPERVISOR 07:53: (a) NACHZIEHEN – sind alle Märkte fertig, hält das tägliche Nachziehen (historie.waehle_nachziehen, range 7d, Antworten werden
+vereinigt) die Kette am Laufen; Erfolg = neue Abrufzeiten im Index. (b) SPEICHER – je Lauf Grösse des Daten-Repos und der Zweige historie* + grösste
+Datei; Meldung ab 70 % von 5 GB (Repo) bzw. 100 MB (Datei), höchstens 1× je Tag; nie wird etwas gelöscht. (c) FORMAT – historie.py stoppt nach 3 Antworten
+ohne Pflichtfelder ("format", rot) und schreibt index "format_geaendert"; der Wächter meldet "Format geändert" 1× je Ereignis.
 MELDUNGEN (nie Preise, nie Namen, nie Geheimnisse) – stehen im Protokoll und in waechter.json "meldungen" (Zweig "waechter" im Daten-Repo; der Bot
 kann sie von dort lesen – Auslieferung über den Bot ist Sache des Discord-Projekts):
   "Kette <Ablauf> steht seit x Std. – Grund … – Wächter versucht weiter (nächster Versuch in n Min.)"  höchstens 1× je 6 Std. und erst ab Stufe 1
@@ -146,11 +150,13 @@ class GitHubJob:
                 raise
 
 
-def kette_lage(api, rng: str, now: float, log) -> tuple[bool, int, list[str]]:
-    """(ein Markt offen, Summe geholter Items aller Märkte für rng, fertige Märkte)."""
+def kette_lage(api, rng: str, now: float, log) -> dict:
+    """Lage der Preisgeschichte über alle Märkte: haupt = ein Markt für rng offen; nachziehen = ein Markt fällig zum täglichen Nachziehen (a);
+    fortschritt = Summe der Abrufzeiten aller Index-Einträge (steigt bei JEDEM neuen Abruf, auch beim Nachziehen); fertig = Märkte mit rng fertig;
+    format = [(Markt, Zeit, fehlende Felder)] aus index "format_geaendert" (c)."""
     import maerkte
     import fremd
-    summe, fertig = 0, []
+    summe, fertig, fmt = 0, [], []
     for m in (fremd.MARKT,) + tuple(maerkte.FEST):
         head = api.head(historie.zweig_fuer(m))
         sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == historie.INDEX), None) if head else None
@@ -158,11 +164,51 @@ def kette_lage(api, rng: str, now: float, log) -> tuple[bool, int, list[str]]:
             idx = json.loads(api.blob_text(sha).decode("utf-8")) if sha else {}
         except ValueError:
             idx = {}
-        summe += sum(1 for v in (idx.get("items") or {}).values() if isinstance(v, dict) and v.get(rng))
+        for v in (idx.get("items") or {}).values():
+            if isinstance(v, dict):
+                summe += sum(int(e[1]) for e in v.values() if isinstance(e, list) and len(e) > 1 and isinstance(e[1], (int, float)))
         if (idx.get("fertig") or {}).get(rng):
             fertig.append(m)
+        f = idx.get("format_geaendert")
+        if isinstance(f, dict):
+            fmt.append((m, int(f.get("zeit") or 0), list(f.get("fehlend") or [])))
     markt, _ = historie.waehle_markt(api, rng, now, log)
-    return markt is not None, summe, fertig
+    nz = historie.waehle_nachziehen(api, now, log) if markt is None else None
+    return {"haupt": markt is not None, "nachziehen": nz is not None, "fortschritt": summe, "fertig": fertig, "format": fmt}
+
+
+SPEICHER_REPO_KB = 5 * 1024 * 1024    # (b) GitHub empfiehlt ein Repo unter ~5 GB
+SPEICHER_DATEI = 100 * 1024 * 1024    # (b) harte Grenze je Datei 100 MB
+SPEICHER_ANTEIL = 0.7
+
+
+def speicher(api) -> dict:
+    """HIST-WAECHTER1 (b): Grösse des Daten-Repos (GitHub "size", KB) und je Zweig historie* (Summe der Dateien, Bytes) + grösste Datei."""
+    import maerkte
+    import fremd
+    out = {"repo_kb": int((api.repo_info() or {}).get("size") or 0), "zweige": {}, "groesste": ["", 0]}
+    for m in (fremd.MARKT,) + tuple(maerkte.FEST):
+        z = historie.zweig_fuer(m)
+        head = api.head(z)
+        if not head:
+            continue
+        ents = api.tree(head)
+        out["zweige"][z] = sum(int(e.get("size") or 0) for e in ents)
+        for e in ents:
+            if int(e.get("size") or 0) > out["groesste"][1]:
+                out["groesste"] = [f"{z}:{e.get('path')}", int(e.get("size") or 0)]
+    return out
+
+
+def speicher_meldung(sp: dict) -> str:
+    teile = []
+    if sp["repo_kb"] >= SPEICHER_ANTEIL * SPEICHER_REPO_KB:
+        teile.append(f"Daten-Repo {sp['repo_kb'] / 1048576:.2f} GB (≥ 70 % von 5 GB)")
+    if sp["groesste"][1] >= SPEICHER_ANTEIL * SPEICHER_DATEI:
+        teile.append(f"Datei {sp['groesste'][0]} {sp['groesste'][1] / 1048576:.1f} MB (≥ 70 % von 100 MB)")
+    if not teile:
+        return ""
+    return ("Speicher: " + "; ".join(teile) + " – bitte verdichten planen (Vorschlag im Bericht); der Wächter löscht nie etwas.")
 
 
 def lies_zustand(api) -> tuple[dict, str | None]:
@@ -201,19 +247,28 @@ def lauf(job: GitHubJob, api, ref: str, rng: str, jetzt: int | None = None, log=
         try:
             runs = job.runs(datei)
             if a["art"] == "kette":
-                soll, summe, fertig = kette_lage(api, rng, jetzt, lambda *_: None)
-                erfolg = summe > int(st.get("fortschritt") or 0)
-                st["fortschritt"] = summe
-                for m in fertig:
+                lage = kette_lage(api, rng, jetzt, lambda *_: None)
+                soll = lage["haupt"] or lage["nachziehen"]                # (a) auch das tägliche Nachziehen hält die Kette am Laufen
+                erfolg = lage["fortschritt"] > int(st.get("fortschritt") or 0)
+                st["fortschritt"] = lage["fortschritt"]
+                for m in lage["fertig"]:
                     if m not in z["maerkte_fertig"]:
                         z["maerkte_fertig"].append(m)
                         neu_meld.append(f"Markt {m} fertig (Preisgeschichte {rng}).")
-                if not soll and fertig and not st.get("alle_fertig_gemeldet"):
+                if not lage["haupt"] and lage["fertig"] and not st.get("alle_fertig_gemeldet"):
                     neu_meld.append(f"Alle Märkte fertig (Preisgeschichte {rng}).")
                     st["alle_fertig_gemeldet"] = 1
-                elif soll:
+                elif lage["haupt"]:
                     st["alle_fertig_gemeldet"] = 0
+                gemeldet_f = st.setdefault("format_gemeldet", [])
                 grund = ""
+                for m, zt, fehlt in lage["format"]:                       # (c) 1× je Ereignis
+                    grund = f"Format der AHledger-Antwort geändert (fehlt: {', '.join(fehlt)})"
+                    if f"{m}|{zt}" not in gemeldet_f:
+                        gemeldet_f.append(f"{m}|{zt}")
+                        neu_meld.append(f"Format geändert (Preisgeschichte, Markt {m}): fehlende Felder {', '.join(fehlt)} – alte Daten bleiben, "
+                                        "Läufe stoppen nach 3 solchen Antworten, bis es geklärt ist.")
+                st["format_gemeldet"] = gemeldet_f[-20:]
             else:
                 ok = job.letzter_erfolg(datei)
                 erfolg = ok > int(st.get("letzter_erfolg") or 0) and bool(st.get("letzter_erfolg"))
@@ -232,6 +287,17 @@ def lauf(job: GitHubJob, api, ref: str, rng: str, jetzt: int | None = None, log=
         except Exception as e:  # noqa: BLE001 – ein Ablauf darf die anderen nie aufhalten
             erg[datei] = "fehler"
             log(f"Wächter {a['name']}: Fehler ({type(e).__name__}: {str(e)[:200]}) – nächster Versuch beim nächsten Wächter-Lauf.")
+    try:                                                                   # (b) Speicher je Lauf messen, Meldung höchstens 1× je Tag
+        sp = speicher(api)
+        z["speicher"] = sp
+        log(f"Wächter Speicher: Daten-Repo {sp['repo_kb'] / 1024:.0f} MB; " + ", ".join(f"{k} {v / 1048576:.0f} MB" for k, v in sp["zweige"].items())
+            + f"; grösste Datei {sp['groesste'][1] / 1048576:.1f} MB.")
+        sm = speicher_meldung(sp)
+        if sm and jetzt - int(z.get("speicher_gemeldet") or 0) >= 86400:
+            neu_meld.append(sm)
+            z["speicher_gemeldet"] = jetzt
+    except Exception as e:  # noqa: BLE001
+        log(f"Wächter Speicher: Fehler ({type(e).__name__}: {str(e)[:200]}).")
     for m in neu_meld:
         log("MELDUNG: " + m)
         z["meldungen"].append({"zeit": jetzt, "text": m})

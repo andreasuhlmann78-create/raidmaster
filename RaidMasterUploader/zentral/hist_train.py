@@ -151,7 +151,7 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
             continue
         for iid, v in (lies(p) or {}).items():
             if isinstance(v, dict) and v.get("7d") is not None:
-                neu7[iid] = v["7d"]
+                neu7[iid] = hi.vereine(neu7.get(iid), v["7d"])                   # NACHZIEHEN: vereinigt wie beim Zusammenführen
 
     def nimm(iid, a7):
         nonlocal items
@@ -167,11 +167,11 @@ def lies_historie(api, log=print) -> tuple[list[tuple], dict]:
             for iid, v in (lies(p) or {}).items():
                 eintraege[iid] = (v or {}).get("7d")
         for iid in [i for i in neu7 if hi.block_pfad(int(i)) == p]:
-            eintraege[iid] = neu7.pop(iid)
+            eintraege[iid] = hi.vereine(eintraege.get(iid), neu7.pop(iid))
         for q in je_block.get(p, []):
             for iid, v in (lies(q) or {}).items():
                 if isinstance(v, dict) and v.get("7d") is not None:
-                    eintraege[iid] = v["7d"]
+                    eintraege[iid] = hi.vereine(eintraege.get(iid), v["7d"])
         for iid, a7 in eintraege.items():
             nimm(iid, a7)
         del eintraege
