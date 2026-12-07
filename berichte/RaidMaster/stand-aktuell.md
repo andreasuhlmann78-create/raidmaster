@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 07.12.2026 05:27 · Uploader 2.3.44 · main (+Allianz-Geschichte cfd4cdc2) · zur Abnahme: kette1 368d9dbe (enthält vollgas1), allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
+## Stand 07.12.2026 06:51 · Uploader 2.3.44 · main e13c34a4 (vollgas1+kette+tempo2 angenommen, Pin 368d9dbe) · zur Abnahme: stufe1 d21b84d7, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Wecker AUS
+- 07.12. 06:51 kette1 auf main (Bericht 0651); Befund HIST-TEMPO2-STUFE (2-s-Untergrenze) auf pruefung/stufe1.
 - 07.12. 05:27 HIST-KETTE (Marktwechsel, 3 Fehler -> Pause statt Halt) + HIST-TEMPO2 (Stufen 2–16, Timeout 75 s, Fortschritt) auf pruefung/kette1, Bericht 0527.
 - RaidMaster 3.0.54 (RM-MB1) angenommen 28.11. 22:15 -> download/ (md5 029c1f39), README-Link, 3.0.53 entfernt.
 - UP-FREMD1 Stufe A+B: Uploader 2.3.31 angenommen 06:55, Zweig rebased und per fast-forward auf main (b34c12bd), Zip md5 4d3a081e.
@@ -16,7 +17,7 @@
 - VORRANG GEHIRN: 1 Takt ✓ main, 2 Staffel ✓, 3 Endstand ✓ (Bericht, 7214 Items: Modell 3 10,35 %, 9 Prognose-Gruppen), 4 3d verworfen, 5 Prüfstein ✓, 6 Item-Klasse: Messung gebaut, wartet auf fcGroups in einem Scan.
 
 ## Nächste Schritte (Reihenfolge)
-1. HIST-TEMPO2 (höchste Priorität): kette1 368d9dbe nach Annahme auf main (inkl. vollgas1), Pin melden; Fortschritt der 30d-Kette in Berichten. 07.12. ~21:40: main + prognose3. Dann param_pruefen, Startpreise täglich, gereifte Fälle täglich, Daten-Repo-Grösse wöchentlich.
+1. HIST-TEMPO2: stufe1 d21b84d7 nach Annahme auf main, Pin melden; Fortschritt der 30d-Kette (Allianz) in Berichten. 07.12. ~21:40: main + prognose3. Dann param_pruefen, Startpreise täglich, gereifte Fälle täglich, Daten-Repo-Grösse wöchentlich.
 2. Nach 1–2 Tagen: index.json "luecken_zahl" lesen (nur lesen) -> Zeitplan 17 vs. 17,47 / 55-Min.-Sperre begründen.
 3. AUSWERTUNG1 Teil 3 (b2, c/k_g, Gang). 4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 

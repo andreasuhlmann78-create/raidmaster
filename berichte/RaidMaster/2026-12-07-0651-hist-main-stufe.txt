@@ -1,0 +1,24 @@
+Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 06:51 (Zürich)
+
+A) ABNAHME HIST-KETTE + HIST-TEMPO2 (ff5512aa) – per Prüf-Ablauf auf main gebracht
+  5dedd34d, c5f83f81, 368d9dbe auf origin/main gesetzt -> 4aedb2a5, f85f6387, e13c34a4 (Ende main = e13c34a4 bzw. später).
+  diff 368d9dbe..main in den 7 Dateien des Zweigs: leer. Tests vor dem Push 586 grün (ohne Cache). Geschützt: zwischen Test und Push nichts unter
+  RaidMasterUploader/ auf main geändert. Auf origin geprüft (STUFEN in historie.py vorhanden). Damit ist auch HIST-VOLLGAS1 auf main.
+  Pin historie.yml bleibt gleichwertig 368d9dbe (gleicher Baum) – bis zur Annahme von B.
+
+B) BEFUND HIST-TEMPO2-STUFE (1b4cb526) – umgesetzt, zur Prüfung
+  Zweig pruefung/stufe1 = d21b84d7 (auf main e13c34a4), diff nur historie.py (+STUFE_MEDIAN_MIN) und test_hist_kette.py. md5 historie.py ab8173f0.
+  Regel jetzt: zurück wegen Antwortzeit nur, wenn Median > 1,5 × Median der Stufe darunter UND Median > 2 s (STUFE_MEDIAN_MIN = 2.0).
+  Timeouts gehäuft (≥ 2 und ≥ 10 %) und ≥ 2× 429/503 wie bisher.
+  Tests (588 grün):
+   - test_rauschen_unter_2_s_stuft_nicht_zurueck: Zahlen aus Lauf 47754160232 (Stufe 8 0,26 s, Stufe 16 0,48 s = +85 %) -> kein Rückschritt, Ende
+     und nächster Lauf Stufe 16.
+   - test_ueber_50_prozent_aber_genau_2_s_bleibt: 1,0 -> 2,0 s (+100 %, nicht ÜBER 2 s) -> kein Rückschritt.
+   - test_median_steigt…: 1,4 -> 2,5 s -> zurück auf 4 (vorher 1,0 -> 2,0 s; angepasst, da 2,0 s jetzt nicht mehr reicht).
+   - test_anstieg_genau_50_prozent_bleibt: jetzt 2,0 -> 3,0 s (über 2 s, genau +50 %) -> hoch auf 16.
+  Gegenproben: Untergrenze entfernt -> 2 rot; Untergrenze 3 s statt 2 s -> 1 rot. Wiederhergestellt, 588 grün.
+  PIN nach Annahme für historie.yml: d21b84d7 (bzw. der main-Commit nach dem Übertrag, melde ich).
+
+C) Fortschritt/Tempo der ersten Läufe (Bitte aus ff5512aa): die Logs der Job-Läufe sehe ich aus dieser Sitzung nicht (Job-Repo nicht zugänglich).
+  Aus dem Befund 1b4cb526 übernommen: Horde 30d fertig (7150 von 7150, 103/Min.), Median 0,26–0,80 s, max 12 s, 0 Zeitüberschreitungen, 0× 429;
+  Stufen 8 -> 16 -> zurück bis 2 (= der behobene Fehler). Nach Annahme von B sollten die Allianz-Märkte auf 16 bleiben – Verdacht, zu messen.
