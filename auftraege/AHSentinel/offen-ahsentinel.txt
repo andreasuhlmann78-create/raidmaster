@@ -1,3 +1,8 @@
+HINWEIS WAECHTER-GEHIRN (Supervisor 08.12. 00:26): Nutzer will den Wächter aufs Gehirn (oberste Prio). Zuerst baut RM ein eigenes Wächter-Training
+ (WAECHTER-TRAIN1). Danach kommt der Auftrag an euch, den Wächter anzubinden (Watcher.lua ist SN-Datei – Freigabe des Nutzers liegt mit dem Wunsch vor, gilt aber
+ nur für die Anbindung). Bis dahin nichts am Wächter ändern. Sicherung bis zur Abnahme (Lesart Prüf-Sitzung, Nutzer 00:25 "ok ausführen"): Gehirn darf die
+ Kaufgrenze des Wächters höchstens senken, nie einen teureren Kauf auslösen.
+
 AUFTRAG TON-VERKAUF1 (NIEDRIG, Entscheid des Nutzers 08.12. 00:15 – Supervisor 00:16): Bei "verkauft" (Verkaufs-Meldung) statt Schlachtzugswarnung/Bereitschafts-
  check den Münz-Ton, der beim Plündern von Geld bei einem Mob erklingt. Verdacht, zu messen: SOUNDKIT.LOOT_WINDOW_COIN_SOUND (120, "LootCoinSmall"). Vor dem Einbau
  in Forever prüfen, dass SOUNDKIT.LOOT_WINDOW_COIN_SOUND existiert (sonst Zahl 120 bzw. Fallback der bisherige Ton). Kanal "SFX". Option "Ton bei Verkauf" (an/aus)

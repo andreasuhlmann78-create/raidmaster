@@ -19,6 +19,7 @@ AUFTRAG WAECHTER-TRAIN1 (OBERSTE PRIORITÄT, Entscheid des Nutzers 08.12. 00:19/
  stösst das Wächter-Training selbst an (gh/REST workflow_dispatch mit GITHUB_TOKEN, permissions actions: write) – nur in den Stunden, die 2 Std. nach dem
  Marktwert-Training liegen, und nur, wenn kein Lauf der Gruppe läuft. So braucht es keinen weiteren Schlüssel. Falls doch ein cron-job nötig ist: richtet die
  Prüf-Sitzung ihn über den Browser des Nutzers ein (Nutzer 00:25 einverstanden), ohne Schlüssel zu sehen oder einzugeben.
+ NUTZER 00:25: "ok ausführen, ich will aber 2 Stunden im Wechsel" -> bestätigt: alle 2 Std. ein Lauf, abwechselnd Marktwert / Wächter. Bitte so umsetzen.
 
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
