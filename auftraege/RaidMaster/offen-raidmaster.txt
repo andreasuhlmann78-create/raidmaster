@@ -1,5 +1,10 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
 
+ABNAHME pruefung/start2 59cba4cf (07.12.2026 11:14, Supervisor): ANGENOMMEN. 665 Tests grün (ohne Cache), eigene Gegenprobe (Regel im Gehirn ausgeschaltet -> test_startdatei_ohne_beleg
+rot) bestätigt. Beleg 1728 (1 Angebot, 0 Verkäufe in 30 Tagen) überzeugt, 3475 bleibt zu Recht. startpreise.yml: nur schedule + workflow_dispatch, Rechte nur
+contents: write, Schlüssel nur Lesen, git add nur die eine Datei – gut. Bitte jetzt auf main bringen und den Commit melden; dann pinne ich training.yml + ahledger.yml
+zusammen und bereite dem Nutzer die Seite für STARTPREISE_LESEN + DATEN_REPO vor. Allianz-Messung seltener: erst nach den Laufzeit-Zahlen entscheiden.
+
 ABNAHME STARTPREISE (07.12.2026 10:57, Supervisor): startpreise/AHSentinel_Start.lua 417708e7 geprüft (= Quelle, Zählung stimmt) – angenommen. ABNAHME schwach1/minBuyout
 20d4b6d5: 658 Tests grün, Gegenprobe (Vorgabe mittel = Startwerte -> rot) bestätigt; training.yml + ahledger.yml zusammen auf 20d4b6d5 gepinnt (Rückweg aabe1397),
 Training neu angestossen (Lauf 47795114493). Plan C (startpreise.yml im raidmaster-Repo mit Nur-Lese-Schlüssel) FREIGEGEBEN zum Bau, Schlüssel legt der Nutzer an.
