@@ -1,8 +1,8 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 07.12.2026 05:08 · Version 0.9.107 (Messversion in announce/, wartet auf Annahme)
-download/ = 0.9.104. 0.9.106 Code angenommen (Spieltest: Kampflog 0 Ereignisse). 0.9.107 = KAMPFLOG-Gegenmessung (vor Filter, ab Login,
-UNIT_COMBAT) + BS-BANNBAR1 a–f (Zeilen BANNBAR, EINSTELLUNG). Plan BS-PLAK3 (gelernte Rast-Unterzone) abgelegt, wartet auf Entscheid.
+## Stand 07.12.2026 06:54 · Version 0.9.108 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.104. 0.9.107 Messversion Code angenommen (Daten offen). 0.9.108 = BS-PLAK3 Plan A (gelernte Rast-Unterzone,
+Option "Dörfer wie Städte", Knopf "Dorf-Liste leeren", BuffSentinelDB.villages max 300).
 
 ## Gerade in Arbeit
 Nichts angefangen.
@@ -10,16 +10,17 @@ Nichts angefangen.
 ## Nächste Schritte (Reihenfolge)
 1. Bei Annahme 0.9.107 + Daten: Upload auswerten – KAMPFLOG (angekommen gesamt / UNIT_COMBAT), BANNBAR (Rahmen lesbar? Kampftext? Kampflog-Fenster?),
    EINSTELLUNG -> Bericht mit Zahlen; je nach Beleg Plan BS-KAMPFLOG1/BANNBAR Schritt 2 (Raster aus lesbarer Quelle) oder Hinweis-Empfehlung.
-2. BS-PLAK3 nach Entscheid (Plan A gelernte Rast-Unterzone / B Liste) umsetzen.
+2. BS-PLAK3: Spieltest 0.9.108 auswerten (Dorf gelernt? Flugpunkt aus?); B (Liste) nur nach Beleg + Entscheid.
 3. prom.sh erst nach ANGENOMMEN + Daten (vorher git status sauber). Weitere Messungen: LEISTUNG, ZAEHLER, WAFFE, ABKLING; T279; Nr. 5/6.
 
 ## Offen beim Nutzer
 - Spieltest 0.9.107: Gruppenrahmen + Kampftext Auren an, Dungeon mit Gruppe, Kampflog-Reiter offen, Upload.
-- Entscheid Plan BS-PLAK3 (A gelernte Rast-Unterzone; B Koordinatenliste später?).
+- Spieltest 0.9.108: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 07.12. 06:36 BS-PLAK3 Plan A ja, B vorerst nicht; Option Standard an; Knopf Dorf-Liste leeren.
 - 06.12. 15:26 BS-PLAK3 Dörfer aus (Plan zuerst); 15:28/15:29 BANNBAR1 d–f mit messen; 15:31 Umsetzung erst 07.12.
 - 06.12. 09:04 (BS-PLAK2): Freundes-Plaketten nicht ständig – an draussen/Instanz/PvP, aus in Stadt/Dorf.
 - 06.12. 09:07/09:08 (BS-KAMPFLOG1): 1 messen + 2 nutzen, 3 nein; alle Mitglieder gleich, keine Namen.
