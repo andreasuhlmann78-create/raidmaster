@@ -1,5 +1,18 @@
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
+BEFUNDE TESTROUTINE IM SPIEL 0.65.609 (Nutzer 07.12. 15:44, Ausgabe nur beim Supervisor – enthält Figurdaten, nicht im Repo; Supervisor 07.12.2026 15:50): 6 FEHLER, 1085 OK.
+ TR609a (SEHR HOCH): T196 Fehlerschleife – 149× Tooltip.lua:1992 "attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by
+      'AHSentinel')" und 87× "attempt to compare local 'rw' (a secret number value …)". Forever liefert geschützte Werte ("Geschützte Werte: ja"); Tooltip.lua rechnet
+      damit -> Lua-Fehler UND Taint. Verdacht, zu messen: dieser Taint kann auch "BuffSentinel wurde geblockt" (BS-BLOCK1) auslösen. Verlangt: vor jeder Rechnung/
+      jedem Vergleich mit Werten aus Tooltip/API auf geschützte Werte prüfen und dann auslassen; Test mit Gegenprobe.
+ TR609b (HOCH, Gold): T926 Verkaufsvorschlag – ist Kapuze 2160 statt 1458, Silberrute 132 statt 7. Verdacht, zu messen: Startwerte (neu in 0.65.609) fliessen in den
+      Vorschlag ein (Vorschlag nie aus Startwert allein). Ursache belegen, Gegenprobe 0.65.608.
+ TR609c: T920 Seelengebunden – Gegenprobe "Preis false" statt true; evtl. gleiche Ursache wie TR609a (Tooltip bricht ab).
+ TR609d: T1012 AHS-SP1 (b) – 14× gemischter Satz während der Verdichtung (soll 0).
+ TR609e: T750 UI-CLEAN1 – 151 Befunde (15 abgeschnitten, 136 überlappt); Ziel 0.
+ TR609f: T000S Sandbox – deShared nach der Routine verändert (wiederhergestellt). Welcher Test schreibt in echte Daten? Belegen und abdichten.
+ Bekannt, zum Wissen: Zuverlässigkeit 80–100 % vorhergesagt 97 %/verkauft 36 % (TB138-4); Geldfluss-Lücke 3,3 % (Ziel ≤ 1 %).
+
 BEFUND 609l AKTUALISIEREN (Nutzer 07.12. 15:47: "irgendwie habe ich das Gefühl, dass der Refresh-Knopf nicht wirklich funktioniert", HOCH, Supervisor 07.12.2026 15:47):
  Beleg aus den Bildern 15:42–15:44 (0.65.609): Knopf "Aktualisieren" (Tooltip "dieser Reiter, Shift-Klick: alles neu rechnen"). Nach dem Schnell-Vollscan 15:43
  (Fusszeile "letzter Scan vor 33 Sek." -> "vor 1 Min.", 7'189 Items) zeigt Markt weiter "Stand 15:42"; in "Mein Lager" bleibt "Wollstoff Marktwert 2s87, Preis nicht
