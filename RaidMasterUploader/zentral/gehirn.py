@@ -395,7 +395,7 @@ def prior(eigen_wert: float | None, n: int, alter: float | None, ahl: int | None
 # Vorhersage-Journal (P2): speichern jetzt, messen ≥ 24 Std. später
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 def runde(hist: dict, table: dict, stand: int, unpl: set, m24: dict | None = None, par: dict | None = None,
-          vor: dict | None = None) -> dict[str, list]:
+          vor: dict | None = None, alle_items: bool = False) -> dict[str, list]:
     """Vorhersage-Bausteine je Item mit ≤ WENIG Stundenwerten zur Zeit stand: [alt (Marktwert oder null), eigener Wert, n, Alter, ahl, tab].
     Gespeichert werden die BAUSTEINE (nicht der Prior), damit später jedes (k, h) auf denselben Fällen gemessen werden kann.
     GEHIRN-BESSER1 Stufe 3a: tab = ALLE 8 Werte der aktuellen AHledger-Zeile (Positionen wie fremd.parse_table, null wenn das Item fehlt) und als
@@ -407,7 +407,7 @@ def runde(hist: dict, table: dict, stand: int, unpl: set, m24: dict | None = Non
     for iid in sorted(set(hist) | set(table)):
         rows = hist.get(iid, [])
         wert, n, neu = eigen_teil(rows, stand)
-        if n > WENIG:
+        if n > WENIG and not alle_items:                                  # Entscheid Nutzer 07.12. 08:19: im Betrieb ALLE Items (alle_items=True)
             continue
         ahl = ahl_wert(table.get(iid), unpl, iid)
         if wert is None and ahl is None:
@@ -434,6 +434,7 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
     """Alle gereiften Runden (stand + 24 Std. ≤ jetzt) gegen die eigenen Preise. Fehler |V − Z| ÷ Z, gekappt bei 1.
     Fälle A (3–5 Stundenwerte, alt vorhanden): alt und jedes (k, h); Fälle B (0–2): nur neu je (k, h)."""
     fa, fb = [], []
+    alle_f: list[tuple] = []                                          # Entscheid 08:19: ALLE Items mit eigenem Ziel, je Lage
     for s_txt, rows in sorted(journal.get("runden", {}).items(), key=lambda x: int(x[0])):
         s = int(s_txt)
         if s + ZIEL_VON > jetzt:
@@ -448,7 +449,11 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
             ahl3b = zeile[6] if hat3b else ahl
             ahl_live = zeile[7] if hat3c else ahl3b
             halb = hat3b and duenn(zeile[5])
-            (fa if alt is not None else fb).append((alt, wert, n, alter, ahl_live, z, ahl, halb, hat3b, ahl3b, hat3c))
+            f = (alt, wert, n, alter, ahl_live, z, ahl, halb, hat3b, ahl3b, hat3c)
+            alle_f.append((lage(zeile), f))
+            if n > WENIG:                                             # bisheriger Prüfstein (Wahl k/h, an/aus, 3b/3c) unverändert nur ≤ 5 Stundenwerte
+                continue
+            (fa if alt is not None else fb).append(f)
 
     def fehler(v, z):
         return min(1.0, abs(v - z) / z)
@@ -481,6 +486,7 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
     erg.update({"k": best[0], "h_std": best[1] // STUNDE})
     (erg["neu_median"], erg["neu_mittel"]), (erg["neu_ohne_alt_median"], erg["neu_ohne_alt_mittel"]) = je[best]
     erg["je_kh"] = {f"{k}|{h // STUNDE}": [list(a), list(b)] for (k, h), (a, b) in je.items()}
+    erg["alle"] = alle_je_lage(alle_f, lambda f: vor(f, best[0], best[1]))
     s3 = [f for f in fa + fb if f[8]]                                  # Schatten-Messung 3b: gleiche Fälle, gleiches (k, h), mit gegen ohne
     k, h = best
     mit = kennz([fehler(vor(f, k, h, True, "3b"), f[5]) for f in s3])
@@ -493,6 +499,37 @@ def messen(journal: dict, hist: dict, jetzt: int) -> dict:
     erg["stufe_3c"] = {"faelle": len(s3c), "faelle_mit_3c_daten": sum(1 for f in fa + fb if f[10]), "mit_median": mit[0], "mit_mittel": mit[1],
                        "ohne_median": ohne[0], "ohne_mittel": ohne[1], "urteil": urteil(len(s3c), mit, ohne)}
     return erg
+
+
+LAGEN = ("mit_e0", "mit_e15", "mit_e6", "ohne")                       # wie pruefstein_ahl (Bericht C): AHledger-minBuyout da? eigene Stundenwerte 0 / 1–5 / > 5
+
+
+def lage(zeile: list) -> str:
+    """Lage einer Journal-Zeile zur Vorhersagezeit. Mit Tabellenzeile (ab Stufe 3a): minBuyout > 0 und nicht unplausibel; ältere Zeilen: ahl vorhanden."""
+    n = int(zeile[2] or 0)
+    tab = zeile[5] if len(zeile) >= 6 else None
+    mit = bool(tab[1] and tab[1] > 0 and not (len(tab) > 8 and tab[8])) if isinstance(tab, list) and len(tab) > 1 else zeile[4] is not None
+    if not mit:
+        return "ohne"
+    return "mit_e0" if n == 0 else "mit_e15" if n <= WENIG else "mit_e6"
+
+
+def alle_je_lage(faelle: list[tuple], vorhersage) -> dict:
+    """Entscheid 08:19: Fehler der Vorhersage im Betrieb (beste k/h) gegen den eigenen Scan, je Lage und gesamt: n, Median, Mittel, ±10/±20 %."""
+    def kz(es):
+        if not es:
+            return {"n": 0, "median": None, "mittel": None, "le10": None, "le20": None}
+        return {"n": len(es), "median": round(_median(es), 4), "mittel": round(sum(es) / len(es), 4),
+                "le10": round(sum(1 for e in es if e <= 0.10 + 1e-9) / len(es), 4), "le20": round(sum(1 for e in es if e <= 0.20 + 1e-9) / len(es), 4)}
+    je: dict[str, list[float]] = {k: [] for k in LAGEN}
+    for la, f in faelle:
+        v = vorhersage(f)
+        if v is None or not f[5]:
+            continue
+        je[la].append(min(1.0, abs(v - f[5]) / f[5]))
+    out = {k: kz(v) for k, v in je.items()}
+    out["gesamt"] = kz([e for v in je.values() for e in v])
+    return out
 
 
 def urteil(n: int, mit: tuple, ohne: tuple) -> str:
@@ -624,7 +661,7 @@ class Gehirn:
         p = messen(journal, hist, jetzt)                                      # zuerst messen (nur Runden VOR dieser Tabelle) …
         letzte = max((int(s) for s in journal["runden"]), default=0)
         if stand - letzte >= JOURNAL_ABSTAND:                                 # … dann diese Runde speichern (höchstens alle 6 Std.)
-            journal["runden"][str(stand)] = runde(hist, table, stand, unpl, m24, b3, v24)
+            journal["runden"][str(stand)] = runde(hist, table, stand, unpl, m24, b3, v24, alle_items=True)
         for s in [s for s in journal["runden"] if int(s) < jetzt - JOURNAL_ALTER]:
             del journal["runden"][s]
         an, modus, grund = entscheid(p)                                       # GEHIRN-BESSER1: immer an, Prüfstein meldet nur
@@ -703,6 +740,13 @@ class Gehirn:
                  f"{', Modell 3 w ' + str(b3['w']) + ', eigene Gruppen ' + str(len(b3.get('gruppen') or {})) + ', m7 für ' + str(len(b3.get('m7') or {})) + ' Items' if b3.get('w') else ''}, "
                  f"Klemme {b3['klemme']} ({b3_von}); Stufe 3c: {p['stufe_3c']['urteil']} ({p['stufe_3c']['faelle']} betroffene Fälle), "
                  f"Aufkauf jetzt bei {aufk} Items (Stand ~24 Std. vorher: {len(v24)} Items).")
+        al = p.get("alle") or {}
+        if (al.get("gesamt") or {}).get("n"):
+            def pz(x):
+                return "–" if x is None else f"{x * 100:.1f}"
+            self.log(f"Prüfstein im Spiel (alle Items, Entscheid 08:19): {al['gesamt']['n']} Fälle, Median {pz(al['gesamt']['median'])} %, ±10 % "
+                     f"{pz(al['gesamt']['le10'])}, ±20 % {pz(al['gesamt']['le20'])}; "
+                     + "; ".join(f"{k} {al[k]['n']}: {pz(al[k]['median'])} %" for k in LAGEN) + ".")
         if ahl_text:
             self.log(ahl_text)                                                 # getrennt vom Prüfstein im Spiel (eigene Scans)
         return "gerechnet"
