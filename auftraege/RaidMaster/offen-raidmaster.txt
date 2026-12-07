@@ -1,4 +1,14 @@
 >>> ENTSCHEID NUTZER 07.12. 08:19: "nicht nur die seltenen Items prüfen – ich will alle Daten von allen Items für das Gehirn". Darum:
+AUFTRAG UPLOADER-SCHLÜSSEL (Nutzer 07.12. 08:58: "bitte auch neu setzen"; Supervisor): Der GitHub-Schlüssel "GoldSentinel Uploader 2" läuft am 09.02.2027 ab
+  (Laptop hat eigenen "GoldSentinel Laptop", Ablauf 12.11.2027). Der Nutzer weiss nicht, auf welchen Rechnern "Uploader 2" eingetragen ist.
+  (1) Herausfinden, OHNE Schlüssel zu lesen oder zu zeigen: je Rechner (AUSPLUSLAPTOP, DESKTOP-NVITMSE, DESKTOP-JD5SLR5, MININT-…) welchen Schlüssel-NAMEN
+      bzw. welches Ablaufdatum der Uploader nutzt – z. B. Uploader meldet beim Start GET /user/… bzw. die Antwort-Kopfzeile
+      "github-authentication-token-expiration" (nur das Datum) in seine Statuszeile/Diag. Nie config.json/uploader_config.json im Repo anfassen.
+  (2) Einfacher Weg zum Tauschen im Uploader: Menüpunkt/Option "Neuen Schlüssel eintragen" (verdeckt eingeben, sofort Test-Upload, nur bei Erfolg ersetzen,
+      sonst alten behalten) – wie sicherung_einrichten.sh --neuer-schluessel. Offiziere sollen das selbst können (Schritt-für-Schritt-Text für Discord, ohne Schlüssel).
+  (3) Warnung im Uploader und im Bot 30 und 7 Tage vor Ablauf (Datum aus (1)).
+  Danach erzeugt der Nutzer neue Schlüssel (Supervisor bereitet die GitHub-Seite vor). Bericht mit Plan zuerst.
+
   (1) Prüfstein im Spiel (gehirn.messen): ALLE Items mit eigenem Scan prüfen, nicht nur Items mit <= 5 eigenen Stundenwerten; Ausgabe getrennt nach Lage
       (mit_e0/mit_e15/mit_e6/ohne wie in B) UND gesamt. (2) B (Prüfstein AHledger, alle bis 9'000 Items) mit STAFFEL 2b zügig: sobald 2 Trainingsläufe auf
       40302fc9 gut sind, pinnt der Supervisor ahledger.yml. (3) Training und feste Prüfmenge (A) über ALLE Items (dicht und dünn), Ergebnisse je Lage.
