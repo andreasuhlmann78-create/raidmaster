@@ -1,8 +1,9 @@
 # Stand Discord-Sitzung
 
-## Stand 07.12.2026 09:47 · Bot 1.5.210 (Wächter-Meldungen) · Server 2 vCPU / 3,9 GB / 58 GB
+## Stand 07.12.2026 18:11 · Bot 1.5.211 (Begrüssung neuer Mitglieder, /begruessung-vip) · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
+- 07.12. Gilden-Anfrage (DM) beantwortet; Bot 1.5.211 begrüsst Neue (bis 31.12. alle kurz, VIP per /begruessung-vip – Name nur im state).
 - Schlüssel getauscht (Nutzer 07:49 UTC, Ablauf 06.12.2027); Frische mit neuem Schlüssel belegt; Wächter-Meldungen -> Bot 1.5.210 (Bericht 0946).
 - 08:40 auf Wunsch des Nutzers SSH-Schlüssel "nutzer-wunsch-2026-12-07" bei ubuntu eingetragen (Herkunft unbekannt; entfernen auf Wunsch).
 - Als Nächstes: PREIS-DB1-Plan mit RaidMaster. Vorschlag offen: alte ZIPs announce/ + addon/ auf dem Server (Bericht 0810).
@@ -17,6 +18,7 @@
 - nichts. Token "github_actions_token" hat der Nutzer 25.11. 14:43 selbst auf dem Server eingetragen (Bot lief da 1.5.197).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 07.12. 18:03 Interessent + Freunde beim Beitritt per Bot begrüssen.
 - 06.12. 00:11 Sicherung der privaten Repos verschlüsselt (raidmaster unverschlüsselt); 00:02 Server vergrössert (2 vCPU/4 GB/60 GB).
 - 06.12. 00:19 "ich will ein Passwort": Wiederherstellen nur mit Passwort des Nutzers. Umsetzung: Schlüsselpaar, privater Teil mit dem
   Passwort geschützt (age -p bzw. gpg); Server verschlüsselt nur, das Passwort liegt NIE auf dem Server.

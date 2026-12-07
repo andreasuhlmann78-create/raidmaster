@@ -1,0 +1,18 @@
+Bericht Discord-Sitzung – Begrüssung neuer Mitglieder (Bot 1.5.211) – umgesetzt, zur Prüfung
+Stand 07.12.2026 18:10 (Europe/Zurich). Wunsch des Nutzers 18:03: einen Interessenten und seine Freunde beim Beitritt mit dem Bot begrüssen.
+Anlass: Gilden-Anfrage per Direktnachricht am 07.12. (Gruppe; Antwort mit Einladungslink 12:53, OK des Nutzers). Keine Spielernamen im Repo.
+
+- begruessung_bot.py: beim Beitritt (on_member_join) Begrüssung in #allgemein (sonst #willkommen), Nennung nur des Mitglieds (kein everyone/keine
+  Rollen), Hinweis auf #bewerbung (Charakter, Klasse, Stufe; ein Gründer meldet sich im Spiel).
+  - Persönliche Begrüssung ("schön, dass ihr da seid … wer alles mitkommt") für Namen in der VIP-Liste. Die Liste liegt NUR in state.json auf dem
+    Server; eintragen mit dem neuen Befehl /begruessung-vip name:<Discord-Name> (Gildenleitung, Antwort nur für den Aufrufer). Ist die Person schon
+    da (seit 07.12. 11:00 UTC beigetreten), wird sie sofort bzw. beim nächsten Start 1× begrüsst.
+  - Mitspieler sind nicht beim Namen bekannt: bis 31.12.2026 bekommt JEDES neue Mitglied eine kurze Begrüssung ("Kommst du mit einer Gruppe? Dann
+    schreib gern dazu, mit wem."). Danach still wie vorher. Verlängern/dauerhaft: Entscheid des Nutzers.
+  - Je Person 1× (state "begruessung"/"gegruesst"), nie Bots, keine Rollen, keine PN, nur der eigene Server.
+- Hinweis: Die geplante Aufgabe "Discord und Zenial Betreuung" begrüsst neue Mitglieder ebenfalls (als Nutzer) – doppelte Begrüssung möglich;
+  Anpassung nur auf Wunsch des Nutzers.
+- Befehlsliste: /begruessung-vip (Gildenleitung, Server), tests/data/befehle.txt neu geschrieben.
+- Tests tests/test_begruessung.py (T-BEGRUESSUNG: persönlich/kurz, 1×, Bots, Zeitfenster, Gross/Klein, fremder Server, Ersatzkanal, Nachholen nur
+  seit der Anfrage, ohne Liste nur kurz, kein Name im Code). Bot-Tests 589 OK.
+Zur Prüfung.

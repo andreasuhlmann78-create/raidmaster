@@ -254,6 +254,10 @@ class RaidBot(discord.Client):
                 guild0 = bot_guild()
                 if guild0 is not None and guild0.me.guild_permissions.manage_channels:
                     # ab 1.5.189 (D-MITGL1): alle vier Mitglieder-Kanäle samt Rechten (vorher nur 🔊 Gildenhalle)
+                    try:
+                        await begruessung_bot.catch_up(guild0)          # ab 1.5.211: VIP-Begrüssung nachholen
+                    except Exception:
+                        log.exception("Begrüssung nachholen fehlgeschlagen")
                     rep = await server_setup.ensure_member_channels(guild0)
                     before = state.data.get("mitglieder_warnung")
                     rep = server_setup.report_to_post(rep, state.data)       # D1 (ab 1.5.206): gleiche Warnung nicht bei jedem Start
@@ -383,6 +387,10 @@ class RaidBot(discord.Client):
             await handle_member_join(member)
         except Exception:
             log.exception("Beitritt konnte nicht verarbeitet werden")
+        try:
+            await begruessung_bot.greet(member)      # Wunsch Nutzer 07.12. (ab 1.5.211): neue Mitglieder begrüssen
+        except Exception:
+            log.exception("Begrüssung fehlgeschlagen")
 
     async def on_message(self, message: discord.Message):
         route = uploader_setup.route_message(cfg, message.channel.id, message.webhook_id)
@@ -463,6 +471,7 @@ import update_bot  # noqa: E402,F401 – D-3 Schritt 20: Selbst-Update (meldet /
 from update_bot import report_update_result, update_loop  # noqa: E402
 import betrieb_bot  # noqa: E402,F401 – D-3 Schritt 21: Server-Betrieb (meldet /daten-import beim Import an)
 from betrieb_bot import backup_loop, icon_map_loop, tb_cleanup_loop  # noqa: E402
+import begruessung_bot  # noqa: E402 – ab 1.5.211: Begrüssung neuer Mitglieder (Wunsch Nutzer 07.12.)
 import pug_bot  # noqa: E402,F401 – D-3 Schritt 22: PUG-Einladung (meldet /pug-einladung beim Import an)
 from pug_bot import handle_member_join, refresh_invite_cache  # noqa: E402
 import handwerk_bot  # noqa: E402,F401 – D-3 Schritt 23: Berufe-Verzeichnis (meldet /handwerk, /berufe an)

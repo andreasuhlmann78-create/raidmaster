@@ -42,6 +42,7 @@ COMMAND_INFO = {
     "raid wiederkehrend loeschen": ("Gildenleitung", "Raids"),
     "uploader-daten-senden": ("Gildenchef", "Server"),
     "pug-einladung": ("Gildenleitung", "Raids"),
+    "begruessung-vip": ("Gildenleitung", "Server"),
     "einladung": ("Gildenleitung", "Server"),
     "mitgliederbereich einrichten": ("Gildenleitung", "Server"),
     "mitglied aufnehmen": ("Gildenleitung", "Server"),
