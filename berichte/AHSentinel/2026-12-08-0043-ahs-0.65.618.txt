@@ -1,0 +1,9 @@
+AHSentinel 0.65.618 – TR609i nach Entscheid des Nutzers 08.12. 00:02 (Heute tun: FL-1-Probe statt nur beobachten) – umgesetzt, zur Prüfung
+Zeit 00:43 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.617 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 757674d4. FULL 879/0 (SHAPE_CHECK); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.617 (cmp).
+Geändert: MarketCore.lua (eine Zeile: MK.TODAY_FLIP_OBSERVE = false), CHANGELOG. Test s611 auf den Entscheid angepasst.
+
+TR609i: "Heute tun" schlägt beim lernenden Flip-Weg wieder die FL-1-Probe vor (höchstens 10 % Budget je Item, Menge gekürzt, grau "lernt noch"), wie vor 0.65.614.
+  Markt › Flippen bleibt beim Beobachten (MarketCore ApplyRelease, s589 unverändert). 609m (nie nur AHledger) unverändert.
+  Test s611: Standard = Probe (Kauf-Weg bleibt, 5 -> 2 Stück bei 10 %-Budget 100c / 50c, grau lernend); Teil b Schalter an = "Beobachten: …".
+  Gegenprobe 0.65.617 FAIL 3/6. 24 Szenarien mit Heute tun PASS.

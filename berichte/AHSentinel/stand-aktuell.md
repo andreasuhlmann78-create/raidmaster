@@ -1,22 +1,24 @@
-# Stand 08.12.2026 00:02 · Version 0.65.617 veröffentlicht (FULL 879/0, Zip 904607f2) · 0.65.615 vom Supervisor angenommen
+# Stand 08.12.2026 00:43 · Version 0.65.618 veröffentlicht (FULL 879/0, Zip 757674d4) · 0.65.616 vom Supervisor angenommen
 
 ## Gerade in Arbeit
-- nichts im Code offen.
+- 0.65.619: 610h(a) Se:FeeAsk (Seller.lua, Freigabe 00:02 "sehr vorsichtig"): Warnung nennt Item + Preis, Diag FEE-ASK. Kopie /tmp/claude-0/ahs619, Test s617.
 
 ## Nächste Schritte (Reihenfolge)
-1. TR610c Speicher +496 KB nach /reload messen.
-2. 609i Trends (Plan Median, Freigabe); Sniper-Überdeckung "Kaufen mit: Mausrad" (SN, Freigabe).
-3. FARM-UI1 nach Wahl A/B ("Post" statt "Rechnungen").
-4. Nach Upload: SK1-POST, FLIP-LERNT, DE-GETEILT, UNTER30, AHL-ABSATZ auswerten; Fluss spielerpost negativ an Tagen mit verschicktem Gold prüfen (Verdacht GetSendMailMoney im Nach-Hook).
+1. 0.65.619 Seller FeeAsk (eigene Version, Diff im Bericht).
+2. 0.65.620 TT-AHL1 (Tooltip nur "AHledger (günstigstes)" + Nennung; Patch /tmp/claude-0/gb/p620.py).
+3. 0.65.621 UI_Sniper "Kaufen mit: Mausrad" über "2 Einträge" – nur Position (eigene Version).
+4. FARM-UI1 Entwurf A bauen, sobald der Nutzer das Tooltip-Bild gesehen hat (Bericht 2026-12-08-0009-farm-ui1-tooltip-entwurf).
+5. TR610c Speicher nach /reload messen.
 
 ## Offen beim Nutzer
-- FARM-UI1 A/B. TR609i Heute dauerhaft beobachten oder FL-1-Probe (Schalter MK.TODAY_FLIP_OBSERVE). 610h(a) Freigabe Seller.lua (SN). CurseForge nach Spieltest-OK.
+- Blick auf FARM-UI1 Tooltip-Bild. Frage: "Ungewöhnlich billig"-Warnung im Tooltip behalten (TT-AHL1)? CurseForge nach Spieltest-OK.
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen.
+- 08.12. 00:02: FARM-UI1 Entwurf A, Tooltip schöner; TR609i Probe statt beobachten; Freigabe Seller.lua (nur FeeAsk) und UI_Sniper (nur Zeilen-Position).
+- 08.12. 00:08: TT-AHL1 – im Tooltip von AHledger nur "günstigstes" + Nennung.
+- 08.12. 00:17: Ton 120 bestätigt.
 
 ## Wichtig zu wissen
-- Tageslücke 21.11.: (1) verschicktes Post-Gold war "post" -> jetzt "spielerpost" (0.65.617); (2) tmx-Verkäufe am Rechnungstag verschieben die Lücke zwischen Tagen, Summe gleich.
+- 0.65.617: verschicktes Post-Gold = spielerpost (Verdacht: GetSendMailMoney im Nach-Hook, beim Upload prüfen).
 - Startdatei unverändert (md5 7594111d). Während FULL keine weiteren Tests (Zeitmessungen).
-- Spaltenköpfe: t:UpdateHeader – bei Überdeckung ohne Pfeil, dann zweizeilig (nie kürzen).
 - Arbeitskopie /home/claude/AHSentinel mit cp -a (kein rsync). pub.sh mit voller Version.
