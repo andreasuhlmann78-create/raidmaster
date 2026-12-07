@@ -1,0 +1,11 @@
+AHSentinel 0.65.616 – TR609e (Buchhaltung › Gold), 609c (Diag AHL-ABSATZ) – umgesetzt, zur Prüfung
+Zeit 23:19 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.615 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 8034726e. FULL 878/0 (SHAPE_CHECK); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.615 (cmp).
+Geändert: UI_Ledger.lua, Fremd.lua, CHANGELOG. Jede Änderung mit Test und Gegenprobe 0.65.615.
+
+TR609e (UI-CLEAN1 im Spiel 07.12.: Buchhaltung › Gold "3 Einträge" über "Gildenbank"/"Entzaubern"): die Figuren-Tabelle ist schmal (~450 px), ihre Seiten-Leiste
+  (16 px über der Tabelle) lag in der Knopfreihe der Ansichten (Knöpfe bis −126, Leiste ab −117). Die Ansicht Gold steht jetzt 16 px tiefer (−150), Höhe 284,
+  Tabelle 11 Zeilen, Diagramm 278 px – nichts ragt heraus. Test s614 (30 Figuren, 12 Sprachen; Gegenprobe 0.65.615: 8 Überdeckungen inkl. "30 Einträge"/Gildenbank).
+  s404 (deDE/enUS/ruRU/koKR) 0 Befunde. (Kurzform der Leiste allein reichte nicht: "<", "1 / 3", ">" lagen weiter in der Knopfreihe.)
+609c (SICHT-609 "~1106/Tag"): Absatz/Tag kommt 1:1 aus AHledger (absatzTag). Neu Diag AHL-ABSATZ für Werte > 500/Tag – je Item einmal je Sitzung, höchstens 10:
+  Item, Absatz/Tag, Menge im AH, Ø7, Alter. Damit lässt sich beim nächsten Upload prüfen, ob die Zahl zu Menge und Preis passt. Test s615 (Gegenprobe FAIL).
