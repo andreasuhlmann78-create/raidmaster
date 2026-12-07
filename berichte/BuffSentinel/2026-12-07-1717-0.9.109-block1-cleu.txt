@@ -1,0 +1,25 @@
+BuffSentinel 0.9.109 – BS-BLOCK1 (SEHR HOCH) – umgesetzt, zur Prüfung. Testversion in announce/ (md5 cc89bcf9…), download/ bleibt 0.9.104.
+
+Ursache: belegt durch den Supervisor (taint.log 07.12. 17:02, Stapel Messung.lua:931 Register <- EarlyRegister <- Core.lua). Ich bestätige aus dem
+Code: 0.9.107 hat die Anmeldung beim Einloggen eingeführt (CL:EarlyRegister in PLAYER_LOGIN, nur mit "Messdaten sammeln") – das passt zu "bei jedem
+/reload". Mein Fehler: ich habe angenommen, pcall fange eine Ablehnung still ab; im Forever-Client löst schon der Versuch ADDON_ACTION_BLOCKED aus.
+Umgesetzt:
+1. CL:Register: im gesperrten Client (BS:WantsCombatLog() == false, d. h. BS.restricted – derselbe Schalter, der den bisherigen Kampflog-Weg
+   BS.hasCombatLog in Forever schon immer ausschaltet) wird COMBAT_LOG_EVENT_UNFILTERED NIE angemeldet – weder früh noch im Kampf. Ergebnis
+   festgehalten: CL.regErr = "in diesem Client gesperrt (ADDON_ACTION_BLOCKED, belegt 07.12.) – nie angemeldet". Gegenmessung KAMPFLOG beendet:
+   CL:Start kehrt sofort zurück, keine Zeile KAMPFLOG mehr in Forever.
+2. Zeile BLOCKIERT bei ADDON_ACTION_BLOCKED und (neu angemeldet) ADDON_ACTION_FORBIDDEN für BuffSentinel: "Gesperrt (<Art>): Funktion <…> · letzter
+   eigener Schritt <Ereignis>" (BS.lastStep = zuletzt im Ereignis-Wrapper behandeltes Ereignis), höchstens 20 je Sitzung, andere Addons nicht.
+3. Test T303: gesperrter Client -> RegisterEvent für CLEU 0 Aufrufe, keine Zeile KAMPFLOG, COMBAT_TEXT_UPDATE weiter angemeldet; Gegenprobe ungesperrt
+   (Stand 0.9.108) -> 1 Aufruf; Zeile BLOCKIERT exakt, fremdes Addon keine Zeile, Grenze 20. Gegenprobe im Code (Sperr-Prüfung weg) -> T303 rot.
+   T300 prüft die Zählung jetzt ausdrücklich im ungesperrten Client. addon_check: keine Warnung Messung.lua:931 mehr (0 Warnungen).
+Nachtrag (Supervisor 17:13) – was BS fürs Kampflog in Forever wirklich nutzt (Beleg aus dem Code):
+- Den Blizzard-Kampflog selbst nutzt BS NICHT (BS.hasCombatLog = BS:WantsCombatLog() = not BS.restricted -> in Forever aus; Core.lua ~1962).
+  Das Kampflog-Fenster des Spiels läuft unabhängig davon (Blizzard-Oberfläche) – deshalb "erscheint es auch so".
+- Bleibt angemeldet (Mess-Rahmen, nur mit "Messdaten sammeln"): UNIT_COMBAT (Gegenprobe-Zähler) und COMBAT_TEXT_UPDATE (BS-BANNBAR1 e). Beide stehen
+  im taint.log NICHT als blockiert; UNIT_COMBAT dient nach Ende der Gegenmessung keinem Zweck mehr – Vorschlag: mit der Auswertung BANNBAR entfernen.
+- Das Kampflog-FENSTER liest nur BS-BANNBAR1 (f) über GetMessageInfo (nur lesen, keine Anmeldung).
+Nebenbefund NIEDRIG (IsSecret-Lesen in RealmPart Core.lua:607 laut taint.log): nicht geändert (harmlos laut Supervisor).
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.109.BuffSentinel.zip: OK.
+Bis zur Annahme: "Messdaten sammeln" aus verhindert die Meldung auch mit 0.9.107/0.9.108.
+Spieltest (Nutzer): 0.9.109, /reload – Meldung darf nicht mehr kommen.
