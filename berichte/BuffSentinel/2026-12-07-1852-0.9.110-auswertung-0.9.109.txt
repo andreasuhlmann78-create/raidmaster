@@ -1,0 +1,27 @@
+BuffSentinel – Auswertung Spieldaten 0.9.109 (Upload 07.12. 18:06, Rechner B, 17 Kämpfe 17:31–17:57, Stufe ~10, ohne Gruppe) + 0.9.110 – zur Prüfung.
+
+Auswertung (nur Belege aus dem Upload):
+- BS-BLOCK1: Zeile BLOCKIERT 0, Zeile KAMPFLOG 0 (nicht mehr geschrieben) -> mit 0.9.109 keine gesperrte Aktion protokolliert; dazu passt, dass der
+  Nutzer weiterspielen konnte. Bestätigung "Meldung kam nicht" bitte vom Nutzer.
+- AURA (17×): Build 71309/16001, "Kampf=true Sperre=true ShouldAurasBeSecret=true · idx/slots/unitAuras/forEach Fehler(gesperrt)" -> Auren im Kampf
+  im neuen Client weiterhin gesperrt (jetzt mit Build belegt).
+- LEISTUNG: längster Rahmen 0,8–0,9 ms, über 16 ms 0 von 1423 Rahmen.
+- BANNBAR (17×): Gruppenrahmen gefunden 5 (CompactPartyFrameMember1–5), gezeigt 1 je Probe (allein -> nur eigener Rahmen). Debuff-/bannbar-/Buff-
+  Symbole: 0 (auch nicht "versteckt") -> die Felder debuffFrames/dispelDebuffFrames/buffFrames gibt es in diesem Client so nicht (Verdacht, zu messen).
+  Kampftext: 0 Ereignisse, obwohl floatingCombatTextAuras_v2=1 und enableFloatingCombatText=1 (Zeilen EINSTELLUNG) -> COMBAT_TEXT_UPDATE kommt bei Addons
+  nicht an oder es gab keine Auren-Wechsel (allein, Stufe 10: Verdacht, zu messen in Gruppe).
+  Kampflog-Fenster: im Kampf letzte Zeile LESBAR (z. B. 62 lesbar / 0 geschützt), neue Zeilen je Kampf 0–2, "betroffen"/"schwindet" 0 -> lesbar,
+  aber noch kein Kampf mit Auren-Zeilen. Wichtigster offener Punkt: Gruppenkampf mit Debuff auf einem Mitglied.
+- EINSTELLUNG (5 Zeilen): u. a. raidFramesDisplayDebuffs=1, raidFramesDisplayOnlyDispellableDebuffs=1, raidFramesDispelIndicatorOverlay=1,
+  raidFramesDispelIndicatorType=2, showDispelDebuffs=1, nameplateShowDebuffsOnFriendly=1, CAASayYourDebuffs=1 (Kampf-Audiohinweise des Clients) ->
+  der Client HAT einen Bann-Hinweis in den Gruppenrahmen (Overlay). Ob ein Addon ihn lesen kann: nächster Schritt (RAHMEN).
+- PLAKETTE/BS-PLAK3: "automatisch ausgeschaltet (Anlass Unterzone gewechselt … nachher 0) · Ort Dorf (gelernt)" -> gelernte Dörfer wirken im Spiel.
+  Textfehler: "schon an" erschien auch bei Soll aus (Plaketten richtig aus) -> korrigiert.
+0.9.110 (Testversion):
+1. Zustand "already" heisst jetzt "stimmt schon"/"already as wanted" (Text, keine Logik).
+2. Zeile RAHMEN einmal je Sitzung: Tabellen-Felder des ersten gezeigten Gruppenrahmens mit buff/debuff/dispel/aura/icon im Namen (+ Anzahl) und Zahl
+   der Unter-Rahmen – nur Feldnamen, keine Spielernamen. Damit lässt sich die Messung (a)/(d) auf die echten Felder richten.
+3. UNIT_COMBAT nur noch im ungesperrten Client angemeldet (Supervisor 17:35 einverstanden).
+Tests: T301 + RAHMEN-Zeile exakt; T303 + UNIT_COMBAT 0 Aufrufe in Forever. Nachbau 8× PASS.
+Spieltest (Nutzer): Gruppenkampf mit Gift/Fluch auf einem Mitglied, Kampflog-Reiter offen, Upload.
+addon_check buffsentinel__buffsentinel-0.9.110.BuffSentinel.zip: OK. md5 00bc7b9a…
