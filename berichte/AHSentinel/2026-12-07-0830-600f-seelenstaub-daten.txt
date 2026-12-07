@@ -1,0 +1,17 @@
+AHSentinel – 600f Seelenstaub: Auswertung der Nachlieferung 08:19 (daten-sv-11083-xfer) – Analyse, kein Code
+Zeit 08:30 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. 0.65.608 veröffentlicht (Diag UNTER30).
+
+DATEN: books.since 1794411726 (lange vor 05.12.); für 11083 keine xfer/buy/Post-Zeile (alle Figuren), oldStock leer; Arten sale 111, fee 61, own 7, depx 7.
+-> (a) Post von einer anderen Figur und (b) Altbestand vor dem Stichtag sind AUSGESCHLOSSEN (beides hätte eine Zeile bzw. old > 0).
+
+BLEIBT (c): 71 Staub kamen in die Taschen, ohne dass AHSentinel sie gebucht hat. Wege im Code, über die Staub in die Taschen kommt:
+  1. Entzaubern über D (Disenchant.lua) -> BK:OnDisenchant -> k="de" mit Material (202 Zeilen, je 1 Material, Summe 537).
+  2. Beute-Meldung (CHAT_MSG_LOOT) -> BK:OnLootMsg -> Posten "loot". ABER: ist das Auktionshaus offen (A:IsAHOpen), gibt OnLootMsg "anderer Weg" zurück
+     und bucht NICHTS (Schutz gegen Doppelbuchung von AH-/Post-Ware).
+  Verdacht, zu messen: Entzauberungen, die D nicht als Entzaubern erkannt hat (z. B. Beute-Fenster sofort zu / Auto-Beute, oder ein Entzaubern ausserhalb
+  des Entzauber-Fensters), am offenen Auktionshaus -> der Staub kam nur als Beute-Meldung, die wegen "AH offen" verworfen wurde -> kein Posten -> beim
+  Verkauf "Herkunft unbekannt". 05.12. 18:01–18:32 wurde am AH entzaubert (Verkäufe ab 18:03 im selben Zeitraum).
+MESSUNG schon im Spiel: Diag BEUTE (seit 0.65.603) schreibt jede eigene, nicht gezählte Beute-Meldung mit Grund ("anderer Weg (… AH 1 …)", [item:11083]).
+  Ausserdem ENTZ-VERTEILUNG je erkanntem Entzaubern. Nächstes Entzaubern am AH + Upload: Anzahl BEUTE-Zeilen mit 11083 gegen ENTZ-VERTEILUNG mit 11083 –
+  mehr Beute-Meldungen als erkannte Entzauberungen = Beleg. Erst dann ändern (Plan: Beute-Meldung eines Entzauber-Materials kurz nach einem Entzauber-
+  Zauber ohne erkannte Entzauberung als "de ohne Teil" buchen, Herkunft "Entzaubert (Teil unbekannt)").
