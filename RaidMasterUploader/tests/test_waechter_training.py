@@ -216,6 +216,24 @@ class Messen(unittest.TestCase):
         klein = {"band:1g-10g": {"heute": {"kaeufe": 499, "je_gold": 0.30}, "gelernt": {"kaeufe": 400, "je_gold": 0.2}}}
         self.assertTrue(wt.regel_e(m(0.70, 0.30, 0.71, 0.31, klein))[0])
 
+    def test_kandidat_ohne_deckel_betrieb_mit_deckel(self):
+        z2 = ("y", "dicht", "1s-1g")
+        pruef = {(self.Z, 40): [3, 1, 0, 3, 400, 300.0, 4], (self.Z, 65): [5, 0, 0, 5, 650, 400.0, 5], (z2, 65): [1, 1, 0, 1, 130, 10.0, 2]}
+        g = {"zellen": {"x|dicht|1s-1g": {"q_stern": 0.7}, "y|dicht|1s-1g": {"q_stern": 0.3}},
+             "ebenen": {"lage_band": {"dicht|1s-1g": {"q_stern": 0.6}}, "band": {"1s-1g": {"q_stern": 0.6}}, "alle": {"*": {"q_stern": 0.65}}}}
+        m = wt.messen(pruef, g)
+        self.assertEqual(m["gelernt"]["kaeufe"], 4)                                    # mit Deckel: x nur bis 0,50, y bis 0,30
+        self.assertEqual(m["ohne_deckel"]["kaeufe"], 9)                                # Kandidat: x bis 0,70 (65 gekauft), y bis 0,30
+        k = wt.kandidat(g, m)
+        self.assertEqual((k["zellen"], k["band"], k["alle"], k["im_spiel"]), ({"x|dicht|1s-1g": 0.7, "y|dicht|1s-1g": 0.3}, {"1s-1g": 0.6}, 0.65, False))
+        self.assertEqual(k["mehr"], {"kaeufe": 9 - 4, "ja": 8 - 3, "gewinn": 700 - 300})  # heute: nur (x, 0,40)
+        self.assertEqual(k["heute"]["kaeufe"], 4)
+        self.assertIsInstance(k["besser_regel_e"], bool)
+        self.assertEqual(m["gruppen"]["klasse:x"]["kandidat"]["kaeufe"], 9)
+        b = wt.betrieb_aus(g)                                                           # Spiel: nie über 0,50
+        self.assertEqual((b["zellen"], b["lage_band"], b["band"], b["alle"]),
+                         ({"x|dicht|1s-1g": 0.5, "y|dicht|1s-1g": 0.3}, {"dicht|1s-1g": 0.5}, {"1s-1g": 0.5}, 0.5))
+
     def test_verpasste_schnaeppchen(self):
         z2 = ("y", "dicht", "1s-1g")
         pruef = {(self.Z, 40): [3, 1, 0, 3, 400, 300.0, 4], (z2, 40): [2, 0, 0, 2, 200, 150.0, 2]}
@@ -269,6 +287,10 @@ class ImJob(unittest.TestCase):
         self.assertEqual(d["parameter"]["schwelle_heute"], 0.5)
         self.assertIsInstance(d["uebernommen"], bool)
         self.assertEqual(d["betrieb"] is not None, d["uebernommen"])
+        self.assertFalse(d["kandidat"]["im_spiel"])
+        for wert in list((d["betrieb"] or {}).get("zellen", {}).values()) + list((d["betrieb"] or {}).get("band", {}).values()):
+            self.assertLessEqual(wert, 0.5)                                             # Betrieb nie über der heutigen Schwelle
+        self.assertIn("Wächter-Training Kandidat (Testumgebung, nicht im Spiel)", "\n".join(self.logs))
         self.assertNotIn(b"Gegenstand", roh)                                           # keine Namen
         text = "\n".join(self.logs)
         for z in ("Wächter-Training: 40 Items", "Wächter-Training Prüfmenge: heute (50 %)", "Wächter-Training Laufzeit"):
@@ -297,25 +319,28 @@ class ImJob(unittest.TestCase):
 
 class Takt(unittest.TestCase):
     def erg(self, ja, gold, ueb):
-        return {"messung": {"gelernt": {"anteil_ja": ja, "je_gold": gold}}, "uebernommen": ueb}
+        # Kennzahlen des KANDIDATEN (ohne Deckel); die gelernte Regel mit Deckel zählt für den Takt nicht (Entscheid 01:04)
+        return {"messung": {"ohne_deckel": {"anteil_ja": ja, "je_gold": gold}, "gelernt": {"anteil_ja": 0.0, "je_gold": 0.0}}, "uebernommen": ueb}
 
     def test_anlauf_bis_aufgeholt_dann_wechsel_bleibt(self):
         alt = {}
-        folge = [(0.70, 0.30, False), (0.70, 0.30, False), (0.70, 0.30, False),        # ruhig, aber noch keine Übernahme -> Anlauf
-                 (0.72, 0.33, True),                                                    # erste Übernahme, Änderung 3 Punkte
-                 (0.725, 0.335, True),                                                  # 1 ruhiger Lauf
-                 (0.728, 0.338, False)]                                                 # 2. ruhiger Lauf -> aufgeholt
+        folge = [(0.70, 0.30, False),
+                 (0.73, 0.34, False),                                                   # Änderung 4 Punkte
+                 (0.735, 0.345, False),                                                 # 1 ruhiger Lauf
+                 (0.738, 0.348, False)]                                                 # 2. ruhiger Lauf -> aufgeholt, auch OHNE Übernahme (8b)
         modi = []
         for i, (ja, g, u) in enumerate(folge):
             alt = dict(alt, **wt.takt(alt, self.erg(ja, g, u), 1000 + i))
             modi.append(alt["modus"])
-        self.assertEqual(modi, ["anlauf"] * 5 + ["wechsel"])
-        self.assertEqual((alt["erste_uebernahme"], alt["aufgeholt"]), (1003, 1005))
+        self.assertEqual(modi, ["anlauf"] * 3 + ["wechsel"])
+        self.assertEqual((alt["erste_uebernahme"], alt["aufgeholt"]), (None, 1003))
+        alt2 = dict({}, **wt.takt({}, self.erg(0.7, 0.3, True), 7))
+        self.assertEqual(alt2["erste_uebernahme"], 7)                                  # wird weiter berichtet
         alt = dict(alt, **wt.takt(alt, self.erg(0.5, 0.1, False), 2000))               # danach starke Änderung: bleibt Wechsel
-        self.assertEqual((alt["modus"], alt["aufgeholt"]), ("wechsel", 1005))
+        self.assertEqual((alt["modus"], alt["aufgeholt"]), ("wechsel", 1003))
 
     def test_grenze_1_punkt_und_ohne_kaeufe(self):
-        alt = {"erste_uebernahme": 1, "kennzahlen_verlauf": [{"anteil_ja": 0.70, "je_gold": 0.30}, {"anteil_ja": 0.70, "je_gold": 0.30}]}
+        alt = {"kennzahlen_verlauf": [{"anteil_ja": 0.70, "je_gold": 0.30}, {"anteil_ja": 0.70, "je_gold": 0.30}]}
         self.assertEqual(wt.takt(alt, self.erg(0.71, 0.30, False), 5)["modus"], "anlauf")   # genau 1 Punkt: nicht < 1
         self.assertEqual(wt.takt(alt, self.erg(0.7099, 0.30, False), 5)["modus"], "wechsel")
         self.assertEqual(wt.takt(alt, self.erg(None, None, False), 5)["modus"], "anlauf")

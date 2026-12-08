@@ -22,7 +22,8 @@ LERNEN (Lern-Teil): je Warengruppe (klassen.json) × Lage (dicht/mittel/duenn wi
   Marge = q_punkt − q*; Trefferquote = Anteil "ja" der Lern-Fälle mit q ≤ q*. Zu wenig Fälle (< ZELLE_MIN_N) -> Lage×Band, Band, alle.
 PRÜFEN (fest, PRUEFMENGE_W Version 1): Prüf-Items (feste Hälfte nach Item-Nummer) mit t im Prüf-Fenster; Lern-Fälle nur von den ANDEREN Items, mit Beginn
   vor dem Prüf-Fenster oder ab Fenster-Ende + X (siehe teil()). Heute: Kauf wenn q ≤ 0,50 (db.threshold 50). Gelernt: q ≤
-  min(q*, 0,50) – ZWISCHENREGEL (Supervisor 00:23): das Gehirn darf die Kaufgrenze nur SENKEN. Kennzahlen: Anteil Käufe "ja", Anteil mit Gewinn > 0,
+  min(q*, 0,50) – ZWISCHENREGEL (Supervisor 00:23): das Gehirn darf die Kaufgrenze nur SENKEN ("betrieb"). KANDIDAT (Entscheid Nutzer 08.12. 01:04):
+  q* ohne Deckel, eigene Kennzahlen und Regel E gegen heute – nur Testumgebung, nicht im Spiel. Kennzahlen: Anteil Käufe "ja", Anteil mit Gewinn > 0,
   Gewinn je eingesetztem Gold, verpasste Schnäppchen (Käufe "ja" von heute, die gelernt ausfallen). Übernahme wie Regel E: Anteil "ja" UND Gewinn je Gold
   je ≥ E_BESSER besser, und keine Gruppe (≥ E_GRUPPE_N heutige Käufe) im Gewinn je Gold mehr als E_GRUPPE_SCHLECHTER schlechter.
 """
@@ -339,7 +340,7 @@ def kennzahlen(pruef: dict, regel) -> dict:
 def messen(pruef: dict, gelernt: dict) -> dict:
     heute = kennzahlen(pruef, lambda z: SCHWELLE_HEUTE)
     neu = kennzahlen(pruef, lambda z: grenze(gelernt, z))
-    frei = kennzahlen(pruef, lambda z: grenze(gelernt, z, deckel=False))       # nur zur Auskunft (Zwischenregel verbietet Anheben), nie für die Übernahme
+    frei = kennzahlen(pruef, lambda z: grenze(gelernt, z, deckel=False))       # KANDIDAT ohne Deckel (Entscheid 01:04: nur Testumgebung, nie "betrieb")
     verpasst = {"ja": heute["ja"] - neu["ja"], "gewinn": heute["gewinn"] - neu["gewinn"], "kaeufe": heute["kaeufe"] - neu["kaeufe"]}
     gruppen = {}
     for art, idx in (("klasse", 0), ("lage", 1), ("band", 2)):
@@ -347,9 +348,28 @@ def messen(pruef: dict, gelernt: dict) -> dict:
             teil_ = {k: v for k, v in pruef.items() if k[0][idx] == wert}
             gh = kennzahlen(teil_, lambda z: SCHWELLE_HEUTE)
             gn = kennzahlen(teil_, lambda z: grenze(gelernt, z))
+            gf = kennzahlen(teil_, lambda z: grenze(gelernt, z, deckel=False))
             gruppen[f"{art}:{wert}"] = {"heute": {k: gh[k] for k in ("kaeufe", "anteil_ja", "je_gold", "gewinn")},
-                                        "gelernt": {k: gn[k] for k in ("kaeufe", "anteil_ja", "je_gold", "gewinn")}}
+                                        "gelernt": {k: gn[k] for k in ("kaeufe", "anteil_ja", "je_gold", "gewinn")},
+                                        "kandidat": {k: gf[k] for k in ("kaeufe", "anteil_ja", "je_gold", "gewinn")}}
     return {"heute": heute, "gelernt": neu, "verpasst": verpasst, "gruppen": gruppen, "ohne_deckel": frei}
+
+
+def kandidat(gelernt: dict, m: dict) -> dict:
+    """ENTSCHEID NUTZER 08.12. 01:04 ("damit der Wächter nicht ganz so streng ist … in der Testumgebung, im Spiel noch nicht"): q* je Zelle OHNE Deckel
+    (darf über 0,50 liegen) mit Kennzahlen gegen heute auf der Prüfmenge und dem Ergebnis der Regel E. Nur Auskunft/Testumgebung – AHS bindet nichts an;
+    "betrieb" bleibt ≤ 0,50 (nur senken), bis der Nutzer nach WAECHTER-ECHT1 und HAENDLERPREIS1 über das Spiel entscheidet."""
+    frei = {"heute": m["heute"], "gelernt": m["ohne_deckel"],
+            "gruppen": {g: {"heute": v["heute"], "gelernt": v["kandidat"]} for g, v in m["gruppen"].items()}}
+    besser, grund = regel_e(frei)
+    k = m["ohne_deckel"]
+    return {"zellen": {z: v["q_stern"] for z, v in sorted(gelernt["zellen"].items())},
+            "lage_band": {z: v["q_stern"] for z, v in sorted(gelernt["ebenen"]["lage_band"].items())},
+            "band": {z: v["q_stern"] for z, v in sorted(gelernt["ebenen"]["band"].items())},
+            "alle": gelernt["ebenen"]["alle"]["*"]["q_stern"] if "*" in gelernt["ebenen"]["alle"] else None,
+            "kennzahlen": k, "heute": m["heute"], "besser_regel_e": besser, "grund": grund,
+            "mehr": {"kaeufe": k["kaeufe"] - m["heute"]["kaeufe"], "ja": k["ja"] - m["heute"]["ja"], "gewinn": k["gewinn"] - m["heute"]["gewinn"]},
+            "im_spiel": False}
 
 
 def regel_e(m: dict) -> tuple[bool, str]:
@@ -387,7 +407,18 @@ def zeile(m: dict) -> str:
                 f"{x['je_gold'] * 100:.1f} %, Gewinn {x['gewinn']}c") if x["kaeufe"] else "keine Käufe"
     v = m["verpasst"]
     return (f"Wächter-Training Prüfmenge: heute ({SCHWELLE_HEUTE * 100:.0f} %) {k(m['heute'])}; gelernt {k(m['gelernt'])}; verpasste Schnäppchen "
-            f"{v['ja']} Käufe 'ja' ({v['gewinn']}c Gewinn, {v['kaeufe']} Käufe weniger). Nur Auskunft, ohne Deckel (verboten): {k(m['ohne_deckel'])}.")
+            f"{v['ja']} Käufe 'ja' ({v['gewinn']}c Gewinn, {v['kaeufe']} Käufe weniger). Kandidat ohne Deckel (nur Testumgebung, nicht im Spiel): "
+            f"{k(m['ohne_deckel'])}.")
+
+
+def betrieb_aus(gelernt: dict) -> dict:
+    """Grenzen für AHS (nur bei Übernahme): immer ≤ SCHWELLE_HEUTE – Zwischenregel "nur senken" gilt im Spiel weiter (Entscheid 01:04)."""
+    def g(v):
+        return min(SCHWELLE_HEUTE, v["q_stern"])
+    return {"schwelle_heute": SCHWELLE_HEUTE, "zellen": {k: g(v) for k, v in gelernt["zellen"].items()},
+            "lage_band": {k: g(v) for k, v in gelernt["ebenen"]["lage_band"].items()},
+            "band": {k: g(v) for k, v in gelernt["ebenen"]["band"].items()},
+            "alle": g(gelernt["ebenen"]["alle"]["*"]) if "*" in gelernt["ebenen"]["alle"] else SCHWELLE_HEUTE}
 
 
 def rechnen(api, kl: dict[int, str], log=print, dep: float = EINZAHLUNG_JE_W, pm: dict = PRUEFMENGE_W) -> dict:
@@ -400,22 +431,16 @@ def rechnen(api, kl: dict[int, str], log=print, dep: float = EINZAHLUNG_JE_W, pm
     gelernt = lernen(sm.lern)
     m = messen(sm.pruef, gelernt)
     ok, grund = regel_e(m)
-    betrieb = None
-    if ok:
-        def g(v):
-            return min(SCHWELLE_HEUTE, v["q_stern"])
-        betrieb = {"schwelle_heute": SCHWELLE_HEUTE, "zellen": {k: g(v) for k, v in gelernt["zellen"].items()},
-                   "lage_band": {k: g(v) for k, v in gelernt["ebenen"]["lage_band"].items()},
-                   "band": {k: g(v) for k, v in gelernt["ebenen"]["band"].items()},
-                   "alle": g(gelernt["ebenen"]["alle"]["*"]) if "*" in gelernt["ebenen"]["alle"] else SCHWELLE_HEUTE}
+    betrieb = betrieb_aus(gelernt) if ok else None
     return {"format": 1, "zahl": dict(sm.zahl, items=zahl["items"], bloecke=zahl["bloecke"]), "gelernt": gelernt, "messung": m,
-            "uebernommen": ok, "grund": grund, "betrieb": betrieb}
+            "uebernommen": ok, "grund": grund, "betrieb": betrieb, "kandidat": kandidat(gelernt, m)}
 
 
 # TAKT (Nutzer 00:25–00:27, Supervisor c0fe7b46): ANLAUF stündlich – in jedem 4-Std.-Block 1× Marktwert (wie bisher) und 3× Wächter-Training; sobald das
 # Wächter-Training "aufgeholt" hat, 1:1 alle 2 Std. im Wechsel. Den Takt wählt der Wächter (hist_waechter.py) nach "modus" in dieser Datei.
-# AUFGEHOLT (Vorschlag Prüf-Sitzung, so umgesetzt): erste Übernahme nach Regel E bestanden UND die letzten zwei Läufe hintereinander mit einer Änderung
-# < AUFGEHOLT_PP bei Anteil "ja" UND Gewinn je Gold (gelernte Regel, Prüfmenge) gegen ihren Vorgänger. Bleibt danach gesetzt (kein Zurückschalten).
+# AUFGEHOLT (Entscheid Nutzer 08.12. 01:04, Frage 8b: auch OHNE Übernahme): die letzten zwei Läufe hintereinander mit einer Änderung < AUFGEHOLT_PP bei
+# Anteil "ja" UND Gewinn je Gold des KANDIDATEN (ohne Deckel – das ist, was jetzt gelernt wird; mit Deckel ist die gelernte Regel heute = die heutige und
+# wäre immer "ruhig") auf der Prüfmenge gegen ihren Vorgänger. Bleibt danach gesetzt (kein Zurückschalten). erste_uebernahme wird nur noch berichtet.
 AUFGEHOLT_PP = 0.01
 VERLAUF_MAX = 10
 
@@ -433,7 +458,7 @@ def lies_alt(api) -> dict:
 
 def takt(alt: dict, erg: dict, jetzt: int) -> dict:
     """{modus, erste_uebernahme, aufgeholt, kennzahlen_verlauf, aenderung_pp} aus dem vorigen Stand und diesem Lauf."""
-    g = erg["messung"]["gelernt"]
+    g = erg["messung"]["ohne_deckel"]
     verlauf = [x for x in (alt.get("kennzahlen_verlauf") or []) if isinstance(x, dict)]
     verlauf = (verlauf + [{"gerechnet": jetzt, "anteil_ja": g.get("anteil_ja"), "je_gold": g.get("je_gold"), "uebernommen": erg["uebernommen"]}])[-VERLAUF_MAX:]
     erste = alt.get("erste_uebernahme") or (jetzt if erg["uebernommen"] else None)
@@ -444,7 +469,7 @@ def takt(alt: dict, erg: dict, jetzt: int) -> dict:
         return round(max(abs(a["anteil_ja"] - b["anteil_ja"]), abs(a["je_gold"] - b["je_gold"])), 6)   # gerundet: genau 1 Punkt ist nicht < 1
     aend = [diff(verlauf[i], verlauf[i - 1]) for i in range(max(1, len(verlauf) - 2), len(verlauf))]
     ruhig = len(aend) == 2 and all(d is not None and d < AUFGEHOLT_PP for d in aend)
-    aufgeholt = alt.get("aufgeholt") or (jetzt if erste and ruhig else None)
+    aufgeholt = alt.get("aufgeholt") or (jetzt if ruhig else None)
     return {"modus": "wechsel" if aufgeholt else "anlauf", "erste_uebernahme": erste, "aufgeholt": aufgeholt, "kennzahlen_verlauf": verlauf,
             "aenderung_pp": [None if d is None else round(d * 100, 2) for d in aend]}
 
@@ -453,9 +478,8 @@ def takt_zeile(t: dict) -> str:
     a = ", ".join("–" if d is None else f"{d:.2f}".replace(".", ",") for d in t["aenderung_pp"]) or "–"
     if t["modus"] == "wechsel":
         return f"Wächter-Training Takt: 1:1 alle 2 Std. im Wechsel (aufgeholt); Änderung der letzten Läufe (Punkte): {a}."
-    return (f"Wächter-Training Takt: Anlauf stündlich (3 Wächter : 1 Marktwert je 4 Std.) – aufgeholt, wenn erste Übernahme "
-            f"({'ja' if t['erste_uebernahme'] else 'noch nicht'}) UND zwei Läufe hintereinander < {AUFGEHOLT_PP * 100:.0f} Punkt Änderung "
-            f"(zuletzt: {a}).")
+    return (f"Wächter-Training Takt: Anlauf stündlich (3 Wächter : 1 Marktwert je 4 Std.) – aufgeholt, wenn zwei Läufe hintereinander "
+            f"< {AUFGEHOLT_PP * 100:.0f} Punkt Änderung beim Kandidaten (zuletzt: {a}).")
 
 
 def schreiben(api, doc: dict):
@@ -482,6 +506,10 @@ def lauf(api, clock=time.time, log=print) -> str:
         f"(+{z['pruef_unbekannt']} unbekannt).")
     log(zeile(erg["messung"]))
     log(f"Wächter-Training: {'ÜBERNOMMEN' if erg['uebernommen'] else 'nicht übernommen'} – {erg['grund']}.")
+    kd = erg["kandidat"]
+    log(f"Wächter-Training Kandidat (Testumgebung, nicht im Spiel): q* alle {kd['alle']}, Bänder "
+        + ", ".join(f"{b} {q}" for b, q in kd["band"].items()) + f"; Regel E gegen heute {'bestanden' if kd['besser_regel_e'] else 'nicht bestanden'} "
+        f"({kd['grund']}); {kd['mehr']['kaeufe']:+d} Käufe, {kd['mehr']['gewinn']:+d}c Gewinn.")
     log(takt_zeile(erg))
     log(f"Wächter-Training Laufzeit {erg['dauer_s']:.0f} s, Speicher-Spitze {erg['speicher_mb']} MB, Grenze {training.SPEICHER_GRENZE_MB[0] or 'keine'}.")
     schreiben(api, erg)
