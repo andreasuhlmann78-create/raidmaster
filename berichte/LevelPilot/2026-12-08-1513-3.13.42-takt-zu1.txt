@@ -1,0 +1,35 @@
+LevelPilot 3.13.42 – Bericht an die Prüf-Sitzung: LP-TAKT-ZU1 (MITTEL) – eigene Portion je Bild laut Takt
+Stand 08.12.2026 15:13 · umgesetzt, zur Prüfung
+Zip: announce/levelpilot__levelpilot-3.13.42.LevelPilot.zip (md5 7b480e8517b5d73cc9e926841fe613aa, 2 901 821 Bytes)
+
+1. Ursache belegt (Code TestRoutine.lua/GoldSentinelTakt.lua + Nachbau 3.13.40):
+- Die Routine misst ihre Zeit in Abschnitten: TR.SegStart beim Fortsetzen, TR.SegEnd nur, wenn TR.Safe selbst abgegeben hat.
+- Gibt eine innere Coroutine ab (PCallY/Coop -> Takt.Sliced; z. B. Graph:Path mit LP:Yield), endet die Portion OHNE TR.SegEnd:
+  (a) für dieses Bild gibt es keine eigene Portion -> ganze Zeit "Spiel/Umgebung"; (b) der offene Abschnitt läuft weiter bis zum
+  nächsten TR.Safe und umfasst dann mehrere Bilder (zu lang, falsches Bild).
+- Zusätzlich ordnete TR.WholeTick die eigene Portion zeitlich unscharf zu (TR.lastOwn wurde erst beim Fortsetzen im NÄCHSTEN Bild gesetzt;
+  ob WholeTick vor oder nach dem Takt läuft, hängt an der Reihenfolge der OnUpdate-Rahmen).
+- Beleg Nachbau 3.13.40: "50.0 ms: Portion laut Takt 29.5 ms, davon in Abschnitten der Routine 4.0 ms · bei Reisen–Grundregeln";
+  Takt "über 16 ms" und Routine "eigene Portion über 16 ms" wichen ab (Spiel 01.12.: 116/112 gegen 0).
+
+2. Behebung (nur TestRoutine.lua):
+- TR:CountFrame (Hook onPortion, läuft direkt nach jeder Portion): offenen Abschnitt schliessen (Ende = Beginn der Portion laut Takt
+  + Dauer), Merker "fortsetzen"; je Bild (GetTime = Bild-Kennung) die Portion LAUT TAKT mit Etikett und Abschnitten merken
+  (TR.portionByFrame; mehrere gleiche Kennungen nur, wenn eine Prüfung den Takt selbst antreibt -> die längste, nicht die Summe).
+- TR.Safe: nach einer Abgabe ohne TR.Safe den Abschnitt ab Beginn der neuen Portion (job.frameStart) wieder öffnen.
+- TR.WholeTick: eigene Portion des gemessenen (vorigen) Bildes aus TR.portionByFrame[Kennung des vorigen Aufrufs] – unabhängig von
+  der Reihenfolge der Rahmen. Ohne Eintrag (Prüfung T385 mit Ersatzwerten) wie bisher.
+- Erster Versuch mit Summe je Kennung gab im Nachbau ein Scheinbild "T348–T351 218 ms" (Prüfungen treiben dort den Takt selbst bei
+  stehender Uhr) -> längste statt Summe.
+
+3. Messung Nachbau (ganzer Lauf): Takt "über 16 ms: 43", Feld ganzeBilder "davon eigene Portion über 16 ms: 44" und "davon Portion laut
+   Takt über 16 ms: 44" – jetzt gleich (der Takt-Text entsteht ein Bild vor dem Ende). In jeder Zeile "Portion laut Takt X ms, davon in
+   Abschnitten der Routine X ms" gleich gross. T385 (mit Ersatzwerten) OK.
+   Im Spiel erwartet: die "4 übrigen Bilder" (116/112) verschwinden als Widerspruch – Verdacht, zu messen.
+
+Prüfungen vor dem Push
+- Nachbau ganze Routine (Priester 10, Daten 28.11.): ALLE TESTS OK, längstes Bild 26,7 ms (T32), über 40 ms 0, T261 717 ms; gesperrte Abgabe nur T353.
+- addon_check: OK. Gemeinsame Dateien GoldSentinel*.lua mit cmp gleich shared/.
+- Offline-Routine (run_offline.py, diese Zip): 40 Läufe, 40 ohne FEHLER.
+Spieltest-Liste: unverändert wie im Bericht 2026-12-08-1159 (Punkt 7: Feld ganzeBilder – Zahlen "eigene Portion" und "laut Takt" gleich?).
+Nächster Punkt: LP-T261-REST (start/Wegnetz/Gefahrenkarte, backup), dann LP-SPEI1, LP-AUFF1.
