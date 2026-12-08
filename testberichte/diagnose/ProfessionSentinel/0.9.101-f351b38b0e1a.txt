@@ -1,0 +1,41 @@
+forever 1.60.1 71309|16001|2026-12-08 19:04
+ProfessionSentinel 0.9.101 – Diagnose-Protokoll · 08.12.2026 19:04
+Client forever 1.60.1 (71309) · Interface 16001 · Sprache deDE
+Sitzungen: 143 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=gold, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 14 angefragt, 18 ausgeführt
+  Langsamste Wege dieser Sitzung: Aufgabe heute 6.4 ms ×531 · Alles neu (erster Teil) 5.9 ms ×5 · Neuaufbau (Teil) 5.3 ms ×220 · Berufswechsel (sofort) 1.1 ms ×1 · Aufgabe rezepte-api 1 0.9 ms ×7 · Lebenslinien im Berufsfenster 0.7 ms ×5 · Aufgabe treffer 0.0 ms ×1
+  Hintergrund-Aufgaben: heute ×8, Teil max 6.4 ms · rezepte-api 1 ×7, Teil max 0.9 ms · treffer ×1, Teil max 0.0 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 3: 99 neu, 0 gemerkt · Lauf 4: 99 neu, 0 gemerkt · Lauf 5: 0 neu, 99 gemerkt · Lauf 6: 8 neu, 91 gemerkt · Lauf 7: 0 neu, 99 gemerkt · Lauf 8: 11 neu, 88 gemerkt
+  WorthUpTo vergessen: 18:14:10 ledger (100 Antworten) · 18:14:57 ledger (100 Antworten) · 18:14:57 Händler: Kauf/Verkauf (0 Antworten)
+  WorthUpTo ohne Antwort (nil, nach 10 Min. neu gefragt): Einfaches Lagerfeuerset, Langzahniger Matschschnapper, Glitschhautmakrele, Glänzender Kleinfisch, Alchimielaboratorium, Manabrunnen, Trank der Raserei, Fischglas, Gewächshaus, Räucherkerze
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (21, neueste zuerst, höchstens 200)
+[08.12. 19:04:02] AUFBAU ×454, diese Sitzung 5 direkt · 454 Anfragen · Summe je Aufbau 122.6 ms (höchste), längstes Bild 13.5 ms (letzter Aufbau 1 Bilder) (zuletzt 0.0 ms) (v0.9.101)
+[08.12. 18:29:38] AUFBAU ×184, diese Sitzung 3 Heute herstellen · 270 Anfragen · Summe je Aufbau 45.3 ms (höchste), längstes Bild 7.3 ms (letzter Aufbau 1 Bilder) (zuletzt 2.1 ms) (v0.9.101)
+[08.12. 18:29:36] AUFBAU ×596, diese Sitzung 3 TRADE_SKILL_SHOW · 1914 Anfragen · Summe je Aufbau 121.2 ms (höchste), längstes Bild 11.2 ms (letzter Aufbau 8 Bilder) (zuletzt 39.9 ms) (v0.9.101)
+[07.12. 16:59:49] AUFBAU ×1086, diese Sitzung 0 TRADE_SKILL_LIST_UPDATE · 1675 Anfragen · Summe je Aufbau 48.1 ms (höchste), längstes Bild 15.3 ms (letzter Aufbau 4 Bilder) (zuletzt 20.3 ms) (v0.9.101)
+[07.12. 16:59:29] AUFBAU ×426, diese Sitzung 0 Scan · 439 Anfragen · Summe je Aufbau 58.5 ms (höchste), längstes Bild 7.2 ms (letzter Aufbau 1 Bilder) (zuletzt 2.4 ms) (v0.9.101)
+[07.12. 16:59:18] AUFBAU ×20, diese Sitzung 0 Gold je Stunde · 24 Anfragen · Summe je Aufbau 3.7 ms (höchste), längstes Bild 3.7 ms (letzter Aufbau 1 Bilder) (zuletzt 2.8 ms) (v0.9.101)
+[07.12. 16:58:39] AUFBAU ×44, diese Sitzung 0 Herstellen fertig · 70 Anfragen · Summe je Aufbau 18.3 ms (höchste), längstes Bild 7.5 ms (letzter Aufbau 4 Bilder) (v0.9.101)
+[06.12. 17:39:04] AUFBAU ×36, diese Sitzung 0 Rezept-Alarm · 39 Anfragen · Summe je Aufbau 15.3 ms (höchste), längstes Bild 8.5 ms (letzter Aufbau 2 Bilder) (zuletzt 11.2 ms) (v0.9.101)
+[06.12. 12:04:23] AUFBAU ×13, diese Sitzung 0 AHSentinel:ledger · 15 Anfragen · Summe je Aufbau 62.9 ms (höchste), längstes Bild 6.2 ms (letzter Aufbau 85 Bilder) (v0.9.101)
+[06.12. 12:00:01] KLICK ×10, diese Sitzung 0 Himmelblauer Farbstoff · Zauber 1249630 · RecipeID 1249630 · Liste · ausgewählt: ja · 1.2 ms (zuletzt 1.0 ms) (v0.9.101)
+[05.12. 15:57:27] LANGSAM ×6 Neuaufbau (Teil) · 19.1 ms (zuletzt 18.2 ms) (v0.9.100)
+[05.12. 15:57:27] LANGSAM ×6 UI:Aufbau (Teil) · 19.1 ms (zuletzt 18.3 ms) (v0.9.100)
+[03.12. 21:00:19] AUFBAU Warteschlange · 1 Anfragen · 61.8 ms (v0.9.100)
+[28.11. 22:55:18] KAUF Eiskalte Milch · gewünscht 20 · gekauft 20 · 5s
+[28.11. 22:55:08] KAUF Eiskalte Milch · gewünscht 30 · gekauft 30 · 7s 50c
+[28.11. 22:54:20] KAUF Scharfe Gewürze · gewünscht 9 · gekauft 9 · 3s 60c
+[28.11. 22:54:13] KAUF ×2 Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[28.11. 21:14:27] KLICK ×4 Elixier der großen Stärke · Zauber 11472 · RecipeID 11472 · Liste · ausgewählt: ja · 5.0 ms (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms
