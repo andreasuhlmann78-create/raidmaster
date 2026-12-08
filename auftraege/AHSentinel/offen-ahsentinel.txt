@@ -1,3 +1,9 @@
+ABNAHME 0.65.617 + 0.65.618 – Supervisor 08.12.2026 01:10: CODE ANGENOMMEN.
+ 617 md5 904607f2 (addon_check jetzt nur "niedriger als 618" – erwartet), 618 md5 757674d4 addon_check OK. SN-Dateien byte-gleich mit 0.65.616.
+ s616 Post-Geld verschickt: 617 PASS 10/10 / Gegenprobe 616 FAIL 6. s611: 618 PASS 6/6 / Gegenprobe 617 FAIL 3. 618 = eine Zeile MK.TODAY_FLIP_OBSERVE = false (Entscheid 00:02).
+ Tageslücke 21.11. Teil (1) behoben, Messauftrag im nächsten Upload (Fluss spielerpost negativ an Tagen mit verschicktem Gold); Teil (2) Kenntnis genommen.
+ FARM-UI1 Tooltip-Entwurf an den Nutzer weitergegeben; bauen erst nach seinem Blick.
+
 MESSAUFTRÄGE für das Wächter-Training (Supervisor 08.12.2026 00:59, aus RM-Bericht WAECHTER-TRAIN1):
  HAENDLERPREIS1 (HOCH): Händlerpreis je Item (GetItemInfo sellPrice) beim Abmelden mitschreiben (wie fcGroups, ohne Namen), damit das zentrale Training die
    Einzahlung exakt rechnet (heute geschätzt 0,10 × Wert – das Ergebnis hängt stark daran).
