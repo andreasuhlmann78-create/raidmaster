@@ -128,9 +128,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2394, Knoten 1258, zusammenhängende Teile 18
+- Wegstücke 2397, Knoten 1259, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1215 Knoten, Bereich 25–86 / 21–78
+  - Teil 1: 1216 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
   - Teil 3: 7 Knoten, Bereich 58–59 / 81–83
   - Teil 4: 4 Knoten, Bereich 58–60 / 81–82
@@ -410,7 +410,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2253, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2256, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -472,9 +472,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3486, Knoten 1259, zusammenhängende Teile 3
+- Wegstücke 3490, Knoten 1267, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1257 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1265 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4
@@ -1279,3 +1279,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 3539 | 1424 | 60.4,26.2 -> 60.6,26.3 | 0.2 % | klein |
 | 6176 | 1416 | 80.5,66.9 -> 80.4,66.9 | 0.1 % | klein |
 | 5819 | 1458 | 61.6,29.0 -> 61.5,28.4 | 0.6 % | klein |
+| 4551 | 1458 | 63.3,48.6 -> 63.6,48.8 | 0.4 % | klein |
