@@ -1,28 +1,28 @@
-# Stand 08.12.2026 10:31 · Supervisor (Prüf-Sitzung)
+# Stand 08.12.2026 16:06 · Supervisor (Prüf-Sitzung)
 
 ## Gerade in Arbeit
-- Stunden-Wache per send_later. AHS im DAUERBETRIEB1 (seit 03:47): Supervisor versorgt AHS mit Arbeit (oben in offen-ahsentinel.txt).
+- Spieltest AHS 0.65.633 beim Nutzer (Liste 0848): Schritte 1–4 bestanden (Münzton AH offen/zu, kein Ton bei eigenem Abbruch). Offen 5–12 (Farmen-Leiste, Gewinn-Zeile,
+  Bevor du gehst, Sniper, Gebühr, Markt, 2× Vollscan, Prüfliste + Upload).
+- Stunden-Wache per send_later (bei jeder Wache ZUERST neu stellen – 11:30 vergessen).
 
 ## Nächste Schritte (Reihenfolge)
-1. AHS: ARBEIT-0955 prüfen (B1 Münzton über AUCTION_CANCELED eigene ID, B2 D:Prior-Zwischenspeicher, Gold-Werte gleich). A1–A5 angenommen; Spieltest-Liste 0848 an Nutzer. Masterplan laut Inventur 07:47 ohne Spiel/Freigabe/Entscheid nichts Baubares mehr. 622a wartet auf Freigabe Sniper.lua (Nutzer). TON-622 (0.65.625) wartet auf Spieltest + Upload (TON-EREIGNIS/TON-ZAEHLER). Gegenprobe, SN-Dateien cmp/Diff.
-2. Wächter-Training (Job-Repo, Pin 9e43da27, Rückweg adb720b3/e9ab457d) je Wache: Modus, Zahlen; nach "aufgeholt" 1:1. RM soll vendorPrices + waechterEcht nutzen (HINWEIS HAENDLERPREIS1).
-3. Prüfstein AHledger: erste Runde 09:16 UTC – 7 033 Fälle, MdAPE 11,4 -> 10,9 %, ±20 % 60,9 -> 63,4 (Gehirn besser, vorläufig bis ≥ 3 Runden); "ohne" eigene Daten 33,5 % = Schwachstelle.
-4. Nächster Upload: FEHLER, FEE-ASK, SK1-POST, AHL-ABSATZ, spielerpost, erstes waechterEcht (ab 0.65.621).
-5. Wenn AHS keine offenen Punkte mehr hat: Masterplan-Reihenfolge prüfen und nächste Punkte oben eintragen.
+1. Detailprüfung (Tests + Gegenprobe): GS 0.9.67, TS 2.5.35, BS 0.9.112/113, LP 3.13.41/3.13.42, PS 0.9.106, RM pruefung/waechter-haendler 5e0f27b2.
+2. Uploader 2.3.45 ist auf main 67e3aa6d: Pin-Vorschlag RM für hist_waechter/waechter_training prüfen und Pin im Job-Repo setzen (Rückweg 9e43da27).
+3. AHS: 0.65.634/635 (619d Fix, Messzeile TON-WEG, GetItemInfo-Rückfall in 7 Dateien), 633a/b/c; danach Masterplan.
+4. Prüfstein AHledger: Runden 2+ (bisher 1: 11,4 -> 10,9 %); Wächter-Training 1:1; AHL-ABSATZ-FILTER1 ab Tag 3 bewerten (Tag 1: AHledger 4–46× über eigen).
+5. PREIS-DB1 Schritt 2 (Discord preisdb_einrichten.sh) prüfen, wenn Bericht kommt.
 
 ## Offen beim Nutzer
-- Freigabe Sniper.lua nur Sn:StatsText (622a "Ø - s"). Entscheide F2 (AHledger-Absatz als Hauptwert), W4 (Blizzard-Daten im Zip).
-- Spiel: Farmen-live-Leiste + Tooltip 0.65.623 mit Bild (623a Abstände). Münzton mit 0.65.625 bei echtem Verkauf testen, danach Upload. (entwickler ein + Sniper-Zeile bestätigt 04:39.)
-- Spieltest BS Gruppenkampf mit Gift/Fluch. CurseForge 18:00 nur mit OK.
-- UPLOADER-SCHLÜSSEL läuft 09.02.2027 ab (Erinnerung 26.01.2027).
+- E2 PREIS-DB1: A (Verlauf auf GitHub bleibt) oder B (nach Schatten-Woche 7 Tage).
+- Alte ZIPs auf dem Server löschen? (Liste Discord). SSH-Schlüssel "nutzer-wunsch-2026-12-07" entfernen?
+- F2 (AHledger-Absatz Hauptwert) – nach AHL-ABSATZ-FILTER1-Zahlen. W4 ruht bis CurseForge-Zahlen je Client.
+- BS Gruppenkampf Gift/Fluch; CurseForge 18:00 nur mit OK. UPLOADER-SCHLÜSSEL Ablauf 09.02.2027.
 
-## Entscheide des Nutzers seit letztem Stand (in entscheide.md eingetragen)
-- 08.12. 03:47 DAUERBETRIEB1 (AHS durcharbeiten, interner Wecker + 1-Std.-Extra-Wecker, danach Masterplan).
-- 08.12. 03:58 "Ungewöhnlich billig" nur im Entwicklermodus; ~04:00 Sniper "Tabelle tiefer" (beide in der AHS-Sitzung).
+## Entscheide des Nutzers seit letztem Stand (in entscheide.md)
+- 11:22 Freigabe Sniper.lua nur Sn:StatsText (umgesetzt 0.65.632). 11:25 AHL-ABSATZ-FILTER1 (nur messen, Gehirn-Schutz). 12:28 PREIS-DB1 E1 30 Tage.
+- 15:28 Erinnerung: Entzaubern in Forever ab Skill 1 (stand schon in wirtschaft-forever.md seit 21.11. – vorher lesen!).
 
 ## Wichtig zu wissen
-- 09:58 Abgenommen AHS 0.65.628 + 0.65.629. 08:58 Entwürfe Rezeptdaten (PS 0.9.105 freigegeben) + Blueposts (TS/BS/AHS) übertragen. Abgenommen (Code) 08:50: AHS 0.65.627. 07:48: AHS 0.65.626 (619b, 619e, 623a/b). Wächter-Training 05:37: unverändert 1577 Käufe / 49,1 %, Kandidat nicht übernommen. 06:45: AHS 0.65.624 (619a, 619c, 620b, TT-AHL1) + 0.65.625 (TON-622 Weg + Messung). 05:40: AHS 0.65.623 FARM-UI1. 04:35: AHS 0.65.621 (TON-VERKAUF1 + Chat, 620a, WAECHTER-ECHT1) und 0.65.622 (Sniper-Zeile). HAENDLERPREIS1 bestätigt: vendorPrices 9322 Einträge.
-- Discord BOT-CI1 erledigt (5eaa4ffe).
-- Job-Repo: training/ahledger Pin 7de47e97; hist_waechter + waechter_training 9e43da27; Zeitplan nur über cron-job.org (Wächter Minute 37).
-- AHS: Testroutine/SK1/Diag nur mit Entwicklermodus an (ab 0.65.621 geht auch "ein"). BS-BLOCK1 erledigt.
-- Börsen-Kern: Supervisor nicht mehr zuständig (Nutzer 07.12. 15:45); Zweitmeinung 08.12. als Claude Doc.
+- Abgenommen heute u. a.: AHS 0.65.621–0.65.633, PS 0.9.105, Uploader 2.3.45, Pläne PREIS-DB1 + Uploader-Schlüssel. TON-622 erledigt (16:05).
+- Job-Repo Pins: training/ahledger 7de47e97; hist_waechter + waechter_training 9e43da27; Zeitplan nur cron-job.org.
+- Befunde heute im Spiel: 633a (Einzahl), 633b (verkaufte Auktion in Aktiv mit Abbrechen), 633c (Gebühr 7c/90c), PS-SKILL-LEER1 (Ladehinweis), PS-WRAP1.
