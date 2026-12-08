@@ -1,3 +1,9 @@
+SPIEL PS 0.9.105 (Supervisor 08.12.2026 15:43; Bild 15:39:31, Schneiderei 119/150): neues Rezept "Azurblaue Seidenhose" gelernt -> Rangliste sofort nachgeführt
+ ("10 gelernt, 51 zum Lernen", vorher 9/52; Rezept oben im Skillweg 135, "16× bis gelb"), "Rezept listen" erscheint im Quest-Tracker – gut. Detail nachgerechnet:
+ ergibt 15s74 − Kosten 35s60 = −19s86, −19,86/15,74 = −126 % – richtig.
+PS-WRAP1 (NIEDRIG, Text): in der Detailzeile bricht "Marge −19s 86c (−126" um, "%)" steht allein auf der nächsten Zeile. Klammer mit Prozent nie trennen
+ (geschütztes Leerzeichen bzw. ganze Klammer in die nächste Zeile), 12 Sprachen. Test mit langem Betrag.
+
 PS-SKILL-LEER1 NACHTRAG (Supervisor 08.12.2026 15:40, Bilder 15:36:04–15:36:11, PS 0.9.105, Schneiderei 119/150): Rangliste beim Öffnen LEER (nur "Warteschlange leer …"),
  1 s später gefüllt ("61 Rezepte bringen bei Fertigkeit 119 Punkte · 9 gelernt, 52 zum Lernen", Heute herstellen, Skillweg, Leveln). Ursache = Aufbau im Hintergrund, kein
  Datenfehler. Bleibt nur: während des Aufbaus einen Satz zeigen ("Rangliste wird berechnet …") statt leerer Fläche. Nachgerechnet richtig: Heute herstellen 5× je Stück
