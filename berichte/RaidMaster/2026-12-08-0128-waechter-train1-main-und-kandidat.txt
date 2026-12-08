@@ -1,0 +1,53 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 08.12.2026 01:28 · WAECHTER-TRAIN1: Übernahme auf main (Abnahme ab93715a) + Entscheid des Nutzers 01:04 (a0fe39f2)
+Stand: Teil 1 auf main. Teil 2 umgesetzt, zur Prüfung.
+
+1. AUF MAIN (Abnahme ab93715a "59dbff88 nach main übernehmen")
+ - main adb720b3 = cherry-pick -x von 59dbff88.
+ - Diff gegen 59dbff88 in RaidMasterUploader/ leer.
+ - Ganze Suite ohne Cache: 717 bestanden, 31 Untertests.
+ - Geschützter Push: RaidMasterUploader/ und .github/ waren auf main zwischen Test und Push unverändert.
+ - PIN für das Job-Repo: adb720b3 (waechter_training.yml und hist_waechter.yml).
+   Solange die Prüf-Sitzung sie nicht einsetzt, läuft im Job-Repo nichts Neues.
+   Ist Teil 2 angenommen, gilt der neue Pin aus Teil 2.
+
+2. ENTSCHEID 01:04 – Zweig pruefung/waechter-train2, Commit 359ed50c (auf main adb720b3)
+ a) Kandidat ohne Deckel (nur Testumgebung):
+    - Neues Feld "kandidat" in waechter_training.json:
+      - q* je Zelle, Lage×Band, Band und alle, OHNE Deckel (darf über 0,50 liegen);
+      - Kennzahlen gegen heute auf der Prüfmenge (auch je Warengruppe, Lage und Band);
+      - Ergebnis der Regel E, "mehr" (Käufe, "ja", Gewinn gegen heute) und im_spiel: false.
+    - Eigene Protokollzeile "Wächter-Training Kandidat (Testumgebung, nicht im Spiel)".
+ b) Im Spiel noch nicht:
+    - "betrieb" (das Feld für AHS) entsteht wie bisher nur bei Übernahme nach Regel E und ist IMMER ≤ 0,50 (neu als Funktion betrieb_aus, eigener Test).
+    - AHS bindet nichts an.
+ c) 8b "aufgeholt" auch ohne Übernahme:
+    - Gilt, wenn zwei Läufe hintereinander < 1 Punkt Änderung bei Anteil "ja" UND Gewinn je Gold haben; danach 1:1 alle 2 Std. (01/05/09/13/17/21 UTC).
+    - Gemessen wird am KANDIDATEN. Mit Deckel ist die gelernte Regel heute gleich der heutigen und wäre immer "ruhig"; das, was jetzt gelernt wird, ist der Kandidat.
+    - erste_uebernahme wird nur noch berichtet. Bitte bestätigen, falls die Prüf-Sitzung die gedeckelte Regel meinte.
+
+3. MESSUNG LOKAL (echte Daten, 7'328 Items, 11,4 s, 141 MB; Einzahlung 0,10 × W)
+ - Kandidat q*: alle 0,70; Band 1s–1g 0,70, 1g–10g 0,60; Zellen gear2 1s–1g 0,70, gear3 1g–10g 0,75, misc 1s–1g 0,65, ohne 1s–1g 0,70.
+ - Prüfmenge:
+
+   | Regel | Käufe | "ja" | Gewinn je Gold | Gewinn |
+   |---|---|---|---|---|
+   | heute (Kauf ab 50 %) | 1'577 | 72,1 % | 49,1 % | 7'822'178c |
+   | Kandidat | 4'819 | 73,6 % | 22,1 % | 20'561'461c |
+
+   Kandidat gegen heute: +3'242 Käufe, +2'410 "ja", +12'739'283c.
+ - Regel E für den Kandidaten: NICHT bestanden (Gewinn je Gold schlechter).
+ - Je Gruppe auffällig: Warengruppe "ohne" (Items ohne fcGroups-Klasse) mit Kandidat 1'199 Käufe, Gewinn 1'760'246c gegen heute 419 Käufe, 2'342'714c.
+   Dort brächte Anheben WENIGER Gewinn (je Gold 5,6 % statt 37,8 %). In allen anderen Gruppen ist der Gewinn höher, je Gold tiefer.
+ - "betrieb": keiner (nicht übernommen), also gilt im Spiel weiter die heutige Regel.
+
+4. TESTS UND GEGENPROBEN
+ - test_waechter_training.py: 40 Tests (neu: Kandidat ohne Deckel/Betrieb mit Deckel; Takt angepasst). Ganze Suite auf 359ed50c: 718 bestanden, 31 Untertests.
+ - 28 Gegenproben alle rot, neu darunter:
+   - Kandidat gedeckelt; Kandidat-Zellen gedeckelt;
+   - Betrieb ohne Deckel; Betrieb ohne Übernahme;
+   - Aufgeholt nur mit Übernahme; Takt auf gedeckelter Regel; Aufgeholt nicht bleibend.
+
+5. OFFEN
+ - Abnahme von pruefung/waechter-train2 (359ed50c), danach Übernahme auf main und neuer Pin.
+ - Gegenprobe mit echten Käufen (WAECHTER-ECHT1) und exakte Einzahlung (HAENDLERPREIS1) liegen bei AHS.
+   Erst danach entscheidet der Nutzer über das Spiel.

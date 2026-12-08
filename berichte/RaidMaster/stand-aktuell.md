@@ -1,28 +1,29 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 08.12.2026 00:47 · Uploader 2.3.44 · main 7de47e97 · Pins: historie/waechter e9ab457d, training+ahledger 7de47e97 · zur Abnahme: waechter-train1 59dbff88, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
-- 08.12. 00:45 WAECHTER-TRAIN1 auf pruefung/waechter-train1 (59dbff88), Bericht 2026-12-08-0045:
-  - neues Modul waechter_training.py und Workflow waechter_training.yml;
-  - Anstoss durch den Wächter: Anlauf stündlich 3:1, nach "aufgeholt" 01/05/09/13/17/21 UTC;
-  - Marktwert-Training unverändert.
-  - Messung: heute = gelernt (1'577 Käufe, "ja" 72,1 %, je Gold 49,1 %), nicht übernommen. q* ≥ 0,60 überall; das Gehirn würde nur anheben, was verboten ist.
+## Stand 08.12.2026 01:29 · Uploader 2.3.44 · main adb720b3 (WAECHTER-TRAIN1) · Pins: historie/waechter e9ab457d, training+ahledger 7de47e97; neu einzusetzen: waechter_training.yml + hist_waechter.yml (adb720b3 bzw. nach Teil 2) · zur Abnahme: waechter-train2 359ed50c, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
+- 08.12. 01:28 Bericht 0128:
+  - WAECHTER-TRAIN1 auf main adb720b3 (Abnahme ab93715a).
+  - Entscheid 01:04 auf pruefung/waechter-train2 (359ed50c): Kandidat ohne Deckel (Testumgebung), Betrieb ≤ 0,50, "aufgeholt" ohne Übernahme.
+  - Kandidat: q* alle 0,70; 4'819 statt 1'577 Käufe, Gewinn +12,7 Mio. c, je Gold 22,1 statt 49,1 %; Regel E nicht bestanden.
+- 08.12. 00:45 WAECHTER-TRAIN1 gebaut (Bericht 0045), Code als Messlauf angenommen.
 - 07.12. 15:27 TRAIN-SPEICHER auf main 7de47e97; Bot-Server-Lauf 424 MB, übernommen (b920892e).
 - 07.12. 10:34 Startpreise veröffentlicht (417708e7); Plan C (startpreise.yml täglich 06:41 UTC) live.
 
 ## Gerade in Arbeit
-- Nichts offen in Arbeit. WAECHTER-TRAIN1 wartet auf die Abnahme durch die Prüf-Sitzung.
+- Nichts offen in Arbeit. waechter-train2 (359ed50c) wartet auf die Abnahme.
 
 ## Nächste Schritte (Reihenfolge)
-1. Antworten der Prüf-Sitzung zu WAECHTER-TRAIN1 (Bericht 0045, Fragen a–c) umsetzen. Nach Annahme: cherry-pick auf main, Suite, geschützter Push, Pin melden.
+1. Nach Annahme von waechter-train2: cherry-pick auf main, Suite, geschützter Push, Pin melden.
 2. Prüfmenge V2 streng getrennt, sobald die Stundenreihe ≥ 12 Tage lang ist.
 3. Einzahlung exakt, sobald AHS Händlerpreise liefert (Messauftrag-Vorschlag im Bericht).
 4. UPLOADER-SCHLÜSSEL nach Annahme des Plans (0906). Lernkurve täglich: feste Menge, Prüfstein AHledger, im Spiel.
 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
-- Frage 8b im Bericht 0045: soll "aufgeholt" auch ohne erste Übernahme gelten, nach N stabilen Läufen? Sonst bleibt der Anlauf (stündlich) bestehen.
+- Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 08.12. 01:04 Wächter-Training ohne Deckel in der Testumgebung, im Spiel noch nicht; "aufgeholt" auch ohne Übernahme (8b ja).
 - 08.12. 00:19/00:22 Wächter aufs Gehirn, zweites Training "Wächter" (oberste Prio, WAECHTER-TRAIN1).
 - 08.12. 00:23 alle 2 Std. ein Training, abwechselnd. 00:25 "2 Stunden im Wechsel" bestätigt. Prüf-Sitzung richtet einen allfälligen cron-job ein.
 - 08.12. 00:26 Anlauf 3:1, bis das Wächter-Training aufgeholt hat.
