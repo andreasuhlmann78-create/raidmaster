@@ -1,0 +1,129 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 08.12.2026 11:49 · PREIS-DB1 – GEMEINSAMER PLAN-BERICHT (Teil RaidMaster + Übernahme Teil Discord) – zur Prüfung, NICHTS gebaut
+Bezug: ARBEIT-1150 Punkt 1; AUFTRAG PREIS-DB1 (Entscheid Nutzer 06.12. 01:34/01:36, Start 08.12.); Discord-Teil berichte/Discord/2026-12-08-0018-preis-db1-plan-server.txt.
+Den Discord-Teil (Ort, Rechte, Sperre, Sicherung, Bot-Wächter) übernehme ich UNVERÄNDERT. Ergänzungen und Abweichungen sind unten mit "-> Discord" markiert.
+Im öffentlichen Repo nur "Nutzung geklärt"; keine Daten, keine Preise, keine Server-Adresse.
+
+0) GEMESSEN STATT GESCHÄTZT (Probe-Einspielen lokal, 08.12. 11:40; Daten-Repo-Stand 08.12. 09:53 UTC; nur Messung, ausserhalb des Repos)
+- Schema wie (a), SQLite 3.53 (Python-Modul sqlite3), WAL, ein Markt (Horde).
+- Verlauf: alle 85 Stundendateien (03.12. 14:22 – 08.12. 09:53 UTC; 4,7 Tage, Lücken), 605'091 Zeilen.
+  - Dauer 2,5 s; Grösse 31,7 MB, also 9,0 MB je 24 Stände.
+  - Das sind ~0,37 MB je Stand, mit Index; Gzip-Dateien im Zweig: ~0,14 MB je Stand.
+- Preisgeschichte Horde (7d, stündlich): 1'385'750 Zeilen (~8,4 Tage).
+  - Dauer 10,9 s; Grösse +47,2 MB.
+  - Das sind ~5,6 MB je Tag Geschichte und Markt.
+- Abfragen:
+  - Reihe eines Items (84 Stände): 21 ms.
+  - Alle Items der letzten 24 Std. (142'772 Zeilen): 60 ms.
+  - Speicher-Spitze des Probelaufs 254 MB (Python mit allen Zeilen einer Datei im Speicher).
+- Allianz-Märkte: je Stand 4'408–7'182 Items (Zweig verlauf-maerkte), also gleich gross wie Horde.
+- Hochrechnung bei 24 Ständen/Tag, 5 Märkten:
+  - Stundenwerte 5 × 9,0 ≈ 45 MB/Tag (Discord-Schätzung 40–55 MB: passt).
+  - Dazu Geschichte ~5,6 MB/Tag je Markt, solange geholt wird.
+  - 30 Tage Stundenwerte ≈ 1,35 GB.
+
+(a) TABELLEN, SCHLÜSSEL, INDIZES (Datei laut Discord: /home/gsrunner/preisdb/preise.sqlite)
+- markt(id INTEGER PRIMARY KEY, kennung TEXT UNIQUE): forever.pvp.horde.eu = 1, Allianz-Märkte 2–5 (aus /v1/markets bzw. Zweig "maerkte").
+  - Jede Datenzeile trägt die Markt-Nummer, und jede Tabelle hat genau EINE Quelle. Quellen werden nie in einer Tabelle gemischt (Auftrag: "nie mischen").
+- stunde (Quelle: AHledger-Stundentabelle, wie Zweig verlauf bzw. verlauf-maerkte):
+  - Spalten: markt, t (Stand), item, mb, median, menge, absatz10, med7, med30, tief30, hoch30.
+  - PRIMARY KEY(markt, t, item) WITHOUT ROWID: Anfügen je Stunde läuft der Reihe nach, und "alle Items zu Zeit t" ist schnell.
+  - INDEX (markt, item, t) für die Reihe eines Items. Leere Werte = NULL, wie heute "".
+- tag (Quelle: Tageswerte älter als 30 Tage, wie verlauf-tage/): markt, tag, item, die 9 Felder von tages_datei, staende; PRIMARY KEY(markt, tag, item).
+- hist7 (Quelle: Preisgeschichte 7d stündlich, Zweige historie / historie-<markt>):
+  - Spalten: markt, item, t, min, p25, median, p75, menge, auktionen; PRIMARY KEY(markt, item, t) WITHOUT ROWID.
+  - Vereinen wie historie.vereine: gleicher Zeitpunkt -> die neuere Antwort gewinnt (INSERT OR REPLACE).
+- hist30 (Quelle: Preisgeschichte 30d Tageswerte): markt, item, tag, min, p25, median, p75, menge, auktionen; PRIMARY KEY(markt, item, tag).
+- eingespielt (Buchführung, macht alles wiederholbar):
+  - Spalten: quelle, markt, pfad, sha (Git-Blob), stand, zeilen, summe_mb, summe_menge, eingespielt_um; PRIMARY KEY(quelle, markt, pfad, sha).
+  - Was schon drin ist, wird nicht noch einmal gelesen.
+- schema(version) – Lesen nur bei bekannter Version, sonst Rückfall (d).
+- Eigene Scans (main, Rechner-Ordner) erst in einer 2. Stufe. Dafür eine eigene Tabelle ohne Rechner- und Kontonamen (nur Markt + Item); Plan dazu folgt.
+
+(b) ÜBERNAHME DER VORHANDENEN DATEN + PRÜFUNG "ZAHLEN GLEICH"
+- Eine Schritt-Funktion "abgleichen":
+  1. Liest die Dateiliste der Zweige (verlauf, verlauf-maerkte, historie, historie-<markt>).
+  2. Spielt jede Datei ein, deren (pfad, sha) noch nicht in "eingespielt" steht.
+  3. Prüft danach je Datei: Zeilenzahl, Σ mb, Σ menge und eine Prüfsumme der sortierten Zeilen aus der DB = dieselben Werte aus der Datei.
+  4. Erst dann bucht sie "eingespielt". Bei Abweichung: Rollback, Meldung, Datei bleibt offen.
+- Erste Übernahme = derselbe Abgleich, nur länger: ~1,8 Mio. Zeilen in < 1 Min. (gemessen 13,4 s für Horde).
+  - In Stücken ≤ 20'000 Zeilen je Schreibvorgang (Discord c).
+  - Speicher: zeilenweise statt ganzer Dateien, Ziel < 300 MB (gs-lang 1200M).
+- Danach Stichprobe 100 Zeilen (fest nach Item×Zeit-Prüfsumme gewählt) mit Datei + Zeile gegenübergestellt -> Auszug (f).
+
+(c) WER SCHREIBT WANN (nie zwei Schreiber gleichzeitig)
+- GitHub bleibt die QUELLE: jeder Job schreibt wie heute zuerst in den Zweig. Erst NACH dem erfolgreichen Commit spielt er dieselben Zeilen in die DB ein.
+  - Scheitert die DB, scheitert der Job NICHT (Meldung im Protokoll). Der nächste Abgleich holt nach.
+- Stunden-Job (gs-stunde, ahledger.yml):
+  - nach "Verlauf abgelegt" die neue Stunde (Horde) und die neuen Stände der Allianz-Märkte (verlauf_maerkte);
+  - 1 Schreibvorgang, ~7'000–35'000 Zeilen, < 2 s.
+- Geschichte (gs-lang, historie.yml): nach jedem _sichern die gesicherten Blöcke (hist7/hist30), in Stücken.
+- Abgleich (gs-lang): am Anfang jedes Marktwert-Trainings (alle 4 Std.).
+  - Holt alles nach, was fehlt (Ausfall des Servers, Läufe bei GitHub).
+  - Verdichtet > 30 Tage zu "tag", wie der Zweig verlauf es tut. Gleiche Regel, sonst wäre "Zahlen gleich" nicht prüfbar.
+- Sperre: BEGIN IMMEDIATE + busy_timeout 30 s, und zusätzlich die Datei-Sperre schreiben.lock mit Zeitlimit 10 Min. (Discord c).
+  - In Python mit fcntl.flock (LOCK_NB) in einer Schleife bis zum Zeitlimit, danach Abbruch mit Meldung.
+  - Lesen sperrt nie (WAL).
+- VACUUM nur bei Bedarf und nur im Abgleich nachts (03:00–04:00 UTC ausser 03:41), unter derselben Sperre.
+
+(d) LESEN MIT RÜCKFALL (Code in zentral/, neues Modul preisdb.py)
+- EINE Lese-Schicht mit zwei gleichwertigen Wegen: "DB" und "Zweig". Der Zweig-Weg ist der heutige Code, unverändert verschoben.
+  - stunden(markt, von, bis) -> [(t, {item: Zeile})], gleiche Form wie verlauf.lies_stunde;
+  - reihe7(markt) -> je Item (t, min, menge), gleiche Form wie hist_train.reihe_aus_antwort;
+  - tage(markt, von, bis).
+- Wahl je Lauf:
+  - DB nur, wenn die Variable PREISDB gesetzt ist, die Datei lesbar ist, schema.version passt UND der neueste Stand in der DB = der neueste im Zweig ist (frisch).
+  - Sonst der Zweig, mit Protokollzeile "Preis-DB fehlt/alt -> Zweige". Läuft ein Workflow wieder bei GitHub (keine Variable), gilt automatisch der Zweig.
+- Einführung in 3 Stufen, jede einzeln zur Prüfung:
+  1. Nur Schreiben + Abgleich + Auszug (niemand liest).
+  2. SCHATTEN: Gehirn und Training lesen beide Wege und vergleichen die Eingangsdaten (Zeilenzahl + Prüfsumme je Stand bzw. Item).
+     - Genutzt wird weiter der Zweig. Gemessen wird eine Woche lang; erst wenn sie IMMER gleich sind, kommt Stufe 3.
+  3. Lesen aus der DB, mit Rückfall.
+  - Ergebnisse des Gehirns müssen mit beiden Wegen bitgleich sein (Test). Sonst gilt die Schutzregel (Regel E / letzter guter Stand) wie bei AHL-ABSATZ-FILTER1.
+- Nutzen danach: Training liest 30 Tage Stunden in Sekunden statt Datei für Datei über die GitHub-Schnittstelle (Verdacht, zu messen: heute ein grosser Teil der Laufzeit – im Bericht zu Stufe 3 mit Messung belegt).
+  Startpreise, Prognose und Wächter-Training lesen dieselbe Schicht.
+
+(e) SICHERUNG -> Discord (übernommen)
+- sqlite3 .backup -> integrity_check -> gzip -> age, 7 Stände, Wiederherstellung getestet.
+- Ergänzung RaidMaster: nach einer Wiederherstellung holt der Abgleich (b) die Dateien nach, die seit der Sicherung dazukamen. Belegt durch Test "DB von gestern + Abgleich = DB von heute".
+
+(f) PRÜFBARKEIT FÜR DEN SUPERVISOR
+- Täglich (im ersten Abgleich nach 00:00 UTC) in den PRIVATEN Daten-Repo, eigener Zweig "preisdb-auszug", ein Commit ohne Vorgänger, Datei auszug.json:
+  - je Markt × Tag × Tabelle: Zeilen, Σ mb/min, Σ menge, Anzahl Stände;
+  - Prüfsumme je Tag;
+  - 100 Stichproben-Zeilen, jede mit Quelle (Zweig, Pfad, sha) – der Supervisor kann sie im Zweig selbst nachsehen;
+  - Ergebnis integrity_check; Grösse der DB.
+- Zusätzlich die Status-Datei für den Bot-Wächter (Discord f/g): nur Zahlen.
+
+(g) GRENZEN
+- Runner-Speicher: Python liest dateiweise, schreibt in Stücken; cache_size 64 MB, kein mmap (Discord). Ziel Spitze < 300 MB (gs-lang 1200M), Stunden-Job < 150 MB (gs-stunde 400M).
+- Laufzeit des Stunden-Jobs: +< 2 s je Stunde.
+- Platte (Hochrechnung aus 0):
+  - Stundenwerte 5 Märkte × 30 Tage ≈ 1,35 GB, Tageswerte danach ~0,4 MB/Tag je Markt;
+  - Geschichte ~5,6 MB/Tag je Markt, nur solange geholt wird;
+  - Sicherung 7 × gzip.
+  - Ergibt etwa 2–3 GB DB + ~5 GB Sicherung von 32 GB frei.
+- Der Bot liest die DB nie (Discord a).
+
+(h) ÖFFENTLICHES REPO
+- Code und Tests ja (preisdb.py, Testdaten erfunden).
+- Keine Daten, keine Pfade mit Namen, keine Server-Adresse, nichts über AHledger ausser "Nutzung geklärt".
+
+ENTSCHEIDE, DIE DER NUTZER TREFFEN SOLLTE (Vorschlag in Klammern)
+ E1 Stundenwerte länger als 30 Tage in der DB halten?
+    - Vorschlag: zunächst 30 Tage wie der Zweig, danach Tageswerte. So bleibt "Zahlen gleich" prüfbar. Jeder weitere Monat Stundenwerte kostet ~1,35 GB.
+    - Langzeit = Tageswerte für immer, Geschichte für immer.
+ E2 Soll der Zweig "verlauf" später kleiner werden (nur noch 7 Tage), sobald die DB eine Woche Schatten (Stufe 2) bestanden hat?
+    - Vorschlag: NEIN, vorerst nicht. GitHub bleibt Quelle und Rückfall; 367 MB sind unkritisch.
+
+REIHENFOLGE (gemeinsam, ersetzt die Liste im Discord-Teil)
+ 1. Plan angenommen.
+ 2. Discord: preisdb_einrichten.sh (Ordner, Rechte, sqlite3-Befehl, Sperre, Status-Ordner, Variable PREISDB für gs-stunde/gs-lang).
+    -> Discord: bitte im Skript auch "python3 -c 'import sqlite3; print(sqlite3.sqlite_version)'" prüfen (≥ 3.24 für UPSERT) und ausgeben.
+ 3. RaidMaster, Prüfzweig preisdb1: preisdb.py (Schema, abgleichen, Auszug, Lese-Schicht mit beiden Wegen) + Einhängen in ahledger/historie/training (nur Schreiben).
+    - Tests mit Gegenproben: Einspielen idempotent; "Zahlen gleich" schlägt bei veränderter Zeile an; Sperre mit Zeitlimit; Rückfall bei fehlender/alter/falscher DB;
+      Abgleich nach Ausfall; Verdichtung = tages_datei; Auszug ohne Namen; bitgleiche Lese-Ergebnisse beider Wege.
+ 4. Discord: Sicherung + Bot-Wächter.
+ 5. Erste Übernahme auf dem Server + Messung (Grösse, Dauer, Speicher) + Auszug -> Supervisor prüft "Zahlen gleich".
+ 6. Stufe 2 Schatten (1 Woche), dann Stufe 3 Lesen – jeweils mit eigenem Bericht.
+
+Zur Prüfung.
