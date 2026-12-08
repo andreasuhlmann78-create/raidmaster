@@ -1,0 +1,14 @@
+AHSentinel 0.65.638 – 633d (verkaufte Auktion unter „Unterwegs“) und 633e (Beste Beute mit Kupfer/Quelle) – umgesetzt, zur Prüfung
+Zeit 19:11 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.637 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 7f7a38f7. FULL 908/2 (s647/s648 = Tests der nächsten Versionen 639/640, erwartet; 910 Läufe = Plan, kein Platzfehler – 1. Versuch 18:25 wegen voller Platte ungültig, wiederholt). SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.637 (cmp). Keine SN-Datei geändert.
+Geändert: Comfort.lua (K:ForgetSold), UI_FarmLive.lua (LV:Unit gibt die Quelle mit, LV:MoneyC), CHANGELOG. Keine neuen Locale-Texte (L["Händler"] gibt es in allen 10 Dateien).
+
+633d – Ursache belegt: db.ownedEnds (kontoweite Liste laufender Auktionen, Grundlage für „Unterwegs · Auktionen laufen“) wurde nur beim Ablauf/Scan bereinigt; ein
+  erkannter Verkauf (OWN_AUCTION_SOLD) liess den Eintrag stehen. Fix: K:ForgetSold hört auf OWN_AUCTION_SOLD (jeder Weg: Meldung, Benachrichtigung, abbruch-eigen, seit 634
+  auch SS:MarkOwnSold) und entfernt GENAU diese Auktion (nach auctionID; ohne ID das erste Item gleicher ID und Menge). Gilt kontoweit (Eintrag liegt in A.db, nicht je Charakter).
+  Beispiel Spieltest 16:32: Wollstoffballen 8s85 um 15:42 verkauft -> vorher „Auktionen laufen 1 (~8s 85)“, nachher 0 laufend; das Gold steht unter „Verkauft, Gold unterwegs“.
+633e – belegt: „~3s“ ist der HÄNDLERPREIS (FS:UnitForecast nimmt den Händlerpreis, wenn AH-Erlös × Verkaufschance darunter liegt; Seidenstoff 1s50 × 2 = 3s00), nicht gerundet –
+  nur die 0 Kupfer fehlte in der Anzeige. Fix: „Beste Beute“ zeigt immer Kupfer (unter 100 Gold: „3s 00c“) und „ Händler“ bei Händlerpreis.
+
+Test s646 (neu): PASS 9/9, 12 Sprachen, altes AH PASS. Gegenprobe 0.65.637: FAIL 4 (verkaufte Auktion bleibt laufend, Beste Beute ohne Quelle und ohne Kupfer).
+Im Spiel zu bestätigen: nach einem Verkauf (Münzton) zeigt „Farmen live“-Tooltip „Unterwegs“ den Posten nicht mehr als laufend; „Beste Beute“ mit Kupfer und „Händler“.
