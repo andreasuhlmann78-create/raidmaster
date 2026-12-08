@@ -1,3 +1,7 @@
+FREIGABE 622a (Nutzer 08.12.2026 11:22 "AHS darf es ändern" – Supervisor 11:23): Sniper.lua NUR Sn:StatsText (Statuszeile "… 0 Stück · Ø - s"). Ohne Wert den Teil
+ weglassen, mit Wert benennen (z. B. "Ø Reaktion 1,4 s"), 12 Sprachen. Keine andere Zeile in Sniper.lua; Diff im Bericht vollständig; eigene Version nur dafür.
+ Test + Gegenprobe; übrige SN-Dateien byte-gleich.
+
 ABNAHME 0.65.630 (B1 / TON-622 b2) – Supervisor 11:20: CODE ANGENOMMEN, im Spiel zu bestätigen (Spieltest-Liste Schritte 2–4). md5 aa71194b; SN-Dateien byte-gleich
  mit 629; nur Comfort.lua. s636 PASS 15/15, Gegenprobe 629 FAIL 4. CancelAuction nur nachgehängt (hooksecurefunc, kein Eingriff in den geschützten Aufruf). Weiter: B2.
 
