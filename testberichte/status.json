@@ -1,21 +1,62 @@
 {
- "ausgewertet": "2026-12-07T23:22:50Z",
+ "ausgewertet": "2026-12-08T00:03:11Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
-   "berichte": 216,
+   "berichte": 217,
    "letzter_test": {
-    "id": "AHSentinel-1796659106-281eba-1",
-    "version": "0.65.610",
-    "time": 1796659105,
+    "id": "AHSentinel-1796685440-e60bf4-1",
+    "version": "0.65.616",
+    "time": 1796685235,
     "counts": {
-     "client": 0,
-     "fehler": 0,
-     "ok": 8,
-     "uebersprungen": 0
+     "client": 17,
+     "fehler": 4,
+     "ok": 1086,
+     "uebersprungen": 32
     }
    },
-   "fehler_tests": [],
+   "fehler_tests": [
+    {
+     "addon": "AHSentinel",
+     "art": "test",
+     "version": "0.65.616",
+     "client": "forever 1.60.1 (Interface 16001)",
+     "id": "T908",
+     "name": "CSV-Export als Hintergrund-Aufgabe: Fenster mit CSV, kein Bild der Aufgabe über 16 ms",
+     "detail": "ergebnis: angestossen true · fertig true · Fenster true · längstes Bild csv:export 40.8 ms (längster Schritt 40.7 ms bis Ende csv:export) | erwartet: angestossen · fertig · Fenster · < 16 ms",
+     "bericht": "AHSentinel-1796685440-e60bf4-1"
+    },
+    {
+     "addon": "AHSentinel",
+     "art": "test",
+     "version": "0.65.616",
+     "client": "forever 1.60.1 (Interface 16001)",
+     "id": "T669",
+     "name": "T-UI-V3 Verkaufen > Einstellen: lange Hinweise -> höchstens 2 Zeilen über dem Knopf, Rest im Tooltip (i); Zeilen ohne …",
+     "detail": "ergebnis: sichtbar 2 von 6 (2 Zeilen) · (i) true · Überlappungen 0 · abgeschnitten 1 (Gewinn-Text) · Chance in Gebühren-Zeile false · knapp 2 Zeilen sichtbar 0 | erwartet: sichtbar 1–2 von 6 (≤ 2 Zeilen) · (i) true · Überlappungen 0 · abgeschnitten 0 · Chance in Gebühren-Zeile false",
+     "bericht": "AHSentinel-1796685440-e60bf4-1"
+    },
+    {
+     "addon": "AHSentinel",
+     "art": "test",
+     "version": "0.65.616",
+     "client": "forever 1.60.1 (Interface 16001)",
+     "id": "T750",
+     "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
+     "detail": "ergebnis: 99 Befunde · dazu 166 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 172 von 172 Ansichten · dazu 1 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 74 · überlappt 25 · gekürzt (Tooltip) 166 · je Ansicht: Markt > Markt > Übe… | erwartet: 0 Befunde · geprüft m von m",
+     "bericht": "AHSentinel-1796685440-e60bf4-1"
+    },
+    {
+     "addon": "AHSentinel",
+     "art": "test",
+     "version": "0.65.616",
+     "client": "forever 1.60.1 (Interface 16001)",
+     "id": "T196",
+     "name": "Keine Fehlerschleife (gleiche Meldung > 10×)",
+     "detail": "ergebnis: 18× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel'); 149× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, w… | erwartet: keine",
+     "bericht": "AHSentinel-1796685440-e60bf4-1"
+    }
+   ],
    "fehler_spiel": [
     {
      "addon": "AHSentinel",
@@ -277,6 +318,46 @@
  "offen": [
   {
    "addon": "AHSentinel",
+   "art": "test",
+   "version": "0.65.616",
+   "client": "forever 1.60.1 (Interface 16001)",
+   "id": "T908",
+   "name": "CSV-Export als Hintergrund-Aufgabe: Fenster mit CSV, kein Bild der Aufgabe über 16 ms",
+   "detail": "ergebnis: angestossen true · fertig true · Fenster true · längstes Bild csv:export 40.8 ms (längster Schritt 40.7 ms bis Ende csv:export) | erwartet: angestossen · fertig · Fenster · < 16 ms",
+   "bericht": "AHSentinel-1796685440-e60bf4-1"
+  },
+  {
+   "addon": "AHSentinel",
+   "art": "test",
+   "version": "0.65.616",
+   "client": "forever 1.60.1 (Interface 16001)",
+   "id": "T669",
+   "name": "T-UI-V3 Verkaufen > Einstellen: lange Hinweise -> höchstens 2 Zeilen über dem Knopf, Rest im Tooltip (i); Zeilen ohne …",
+   "detail": "ergebnis: sichtbar 2 von 6 (2 Zeilen) · (i) true · Überlappungen 0 · abgeschnitten 1 (Gewinn-Text) · Chance in Gebühren-Zeile false · knapp 2 Zeilen sichtbar 0 | erwartet: sichtbar 1–2 von 6 (≤ 2 Zeilen) · (i) true · Überlappungen 0 · abgeschnitten 0 · Chance in Gebühren-Zeile false",
+   "bericht": "AHSentinel-1796685440-e60bf4-1"
+  },
+  {
+   "addon": "AHSentinel",
+   "art": "test",
+   "version": "0.65.616",
+   "client": "forever 1.60.1 (Interface 16001)",
+   "id": "T750",
+   "name": "UI-CLEAN1 Fenster/Reiter/Unterreiter/Ansichten/Fenster/Dialoge (Klassisch/Modern, 100 %/130 %): nichts überlappt, nicht…",
+   "detail": "ergebnis: 99 Befunde · dazu 166 gekürzt mit Tooltip (kein FEHLER) (AH offen · Klassisch+Modern · 100+130 % · deDE · geprüft 172 von 172 Ansichten · dazu 1 nur mit Spielzustand (T750b, im Client)) · je Art: abgeschnitten 74 · überlappt 25 · gekürzt (Tooltip) 166 · je Ansicht: Markt > Markt > Übe… | erwartet: 0 Befunde · geprüft m von m",
+   "bericht": "AHSentinel-1796685440-e60bf4-1"
+  },
+  {
+   "addon": "AHSentinel",
+   "art": "test",
+   "version": "0.65.616",
+   "client": "forever 1.60.1 (Interface 16001)",
+   "id": "T196",
+   "name": "Keine Fehlerschleife (gleiche Meldung > 10×)",
+   "detail": "ergebnis: 18× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel'); 149× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, w… | erwartet: keine",
+   "bericht": "AHSentinel-1796685440-e60bf4-1"
+  },
+  {
+   "addon": "AHSentinel",
    "art": "spiel",
    "wo": "Tooltip",
    "msg": "Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel')",
@@ -434,11 +515,11 @@
  "extras": {
   "diagnose": {
    "AHSentinel": {
-    "anzahl": 394,
-    "neueste": "testberichte/diagnose/AHSentinel/0.65.616-a1a3234efc03.txt"
+    "anzahl": 395,
+    "neueste": "testberichte/diagnose/AHSentinel/0.65.616-d2e05d503581.txt"
    },
    "BuffSentinel": {
-    "anzahl": 399,
+    "anzahl": 400,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.110-8d68087a938c.txt"
    },
    "GSMesstest": {
@@ -446,23 +527,23 @@
     "neueste": "testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt"
    },
    "GSSniperLog": {
-    "anzahl": 141,
+    "anzahl": 142,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt"
    },
    "GuildSentinel": {
-    "anzahl": 513,
+    "anzahl": 514,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.66-ff55d3899ba0.txt"
    },
    "LevelPilot": {
-    "anzahl": 402,
+    "anzahl": 403,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.40-f6a8563e26a5.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 483,
+    "anzahl": 484,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.104-dd4113d3168d.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 455,
+    "anzahl": 456,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.34-ff435c1740a9.txt"
    }
   },
