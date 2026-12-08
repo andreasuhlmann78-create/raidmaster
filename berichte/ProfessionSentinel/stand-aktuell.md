@@ -1,10 +1,10 @@
-# Stand 08.12.2026 11:52 · Version 0.9.105 (announce), 0.9.101 (download)
+# Stand 08.12.2026 16:23 · Version 0.9.107 (announce), 0.9.101 (download)
 
 ## Gerade in Arbeit
-- 0.9.105 NUR announce/ (Release v0.9.105, Repo a4cfdfa, md5 fb153946…), Bericht 2026-12-08-1152-version-0.9.105.txt – zur Prüfung:
-  Rezeptdaten-Entwurf 08.12. (Vorspulen, unverändert) + HERSTELL-SPITZE1 (Gewinn zum Marktwert bei Angebot > 1,5 × Marktwert, wie AHS).
-- 0.9.102–0.9.104 angenommen, ohne Spieltest; download/ hat 0.9.101 (PS-DL nur nach Freigabe).
-- Weiter nach ARBEIT-1150 Punkt 3 (ohne Spiel): PS-TQ1 a) mit echten Daten, Gilden-Sync-Tag ohne Realm, MITTEL 2/4, Lesbarkeit L1–L8, "AH ~Preis".
+- 0.9.107 NUR announce/ (Release v0.9.107, Repo 5b9a8da, md5 3a705e72…), Bericht 2026-12-08-1623-version-0.9.107.txt – zur Prüfung: PS-SKILL-LEER1, PS-WRAP1.
+- 0.9.106 NUR announce/ (Repo 177ef95, md5 465b3195…), Bericht 2026-12-08-1550 – Lesbarkeit L1/L8 (tests/lesbarkeit_check.py), "AH ~Preis" Frage an Supervisor.
+- 0.9.105 angenommen (12:30); 0.9.102–0.9.105 ohne PS-DL; download/ hat 0.9.101.
+- Weiter ARBEIT-1150 Punkt 3: PS-TQ1 a) mit echten Daten, MITTEL 2/4 (Gilden-Sync-Tag: PS hat keinen eigenen Sync – belegt im Bericht 0.9.106).
 
 ## Nächste Schritte (Reihenfolge)
 1. ARBEIT-1150 Punkt 3 der Reihe nach (oben).

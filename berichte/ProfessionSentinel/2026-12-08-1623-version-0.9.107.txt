@@ -1,0 +1,23 @@
+ProfessionSentinel 0.9.107 – umgesetzt, zur Prüfung
+Bezug: offen-professionsentinel.txt PS-SKILL-LEER1 (Supervisor 08.12. 15:22) + Nachtrag (15:40), Spiel 0.9.105 / PS-WRAP1 (15:43). DL-ABN: nur announce/.
+Vorher heute: 0.9.106 (Lesbarkeit L1/L8) in announce/, Bericht 2026-12-08-1550-version-0.9.106.txt.
+
+PS-SKILL-LEER1 – Ursache (Nachtrag Supervisor, Bilder 15:36:04–:11): Aufbau im Hintergrund, kein Datenfehler. Im Code: UI.StartBuild startet den
+ portionierten Aufbau; bis zu seinem SetDP (Ende des Aufbaus) zeigt das Fenster nichts, die Zusammenfassung ist beim ersten Öffnen leer.
+ Umgesetzt: solange in dieser Sitzung noch keine Liste gezeigt wurde (UI.listShown, gesetzt in SetDP), schreibt UI.StartBuild in die Zusammenfassung
+ "Die Liste wird berechnet …" (EN "The list is being computed …"); der Aufbau ersetzt sie wie bisher durch die echte Zusammenfassung. Ist schon eine
+ Liste da, bleibt sie mit ihrer Zusammenfassung stehen (kein Flackern auf "wird berechnet").
+ Test T316 (vor der ersten Liste: Text im Aufbau gesehen; Gegenprobe Liste da -> Zusammenfassung unverändert). Gegenprobe ohne die Zeile in
+ UI.StartBuild -> FEHLER "vor der ersten Liste: ".
+PS-WRAP1 – Ursache: Lifeline.lua LL.MarginText formte " (%s%d %%)" mit Leerzeichen vor "%"; die Spielschrift bricht an Leerzeichen um -> "(−126" / "%)".
+ Jetzt "(−126%)" ohne Leerzeichen in der Klammer – trennbar nur noch VOR der Klammer, die Klammer bleibt ganz. Das Format steht im Code (nicht in den
+ Locales), gilt also für jede Sprache des Clients. Gegen geschütztes Leerzeichen entschieden: ob die Spielschrift U+00A0 nicht umbricht, ist nicht
+ belegt (wäre Verdacht); ohne Leerzeichen ist es sicher. Tooltip-Text der Einstellung angepasst ("+2s 70c (+58%)").
+ Test T314 erweitert (langer Betrag −19s 86c: Klammer genau "-126%", kein Leerzeichen darin; bisherige Fälle auf "(+58%)", "(-12%)").
+Spiel 0.9.105 (Supervisor 15:43): gelesen – Rangliste nach Lernen sofort nachgeführt, Detailrechnung −126 % richtig. Kein Auftrag.
+Tests: run_offline forever 271/0, era 252/0, retail 248/0, forever --lua51 272/0; check_actions OK; gen_locale_keys OK (631); lesbarkeit_check OK;
+ yield_check OK; Smoketest: AUTOTEST OK forever/era/retail; addon_check: OK. md5 announce-Zip (Release v0.9.107, Repo 5b9a8da): 3a705e72d236e1a7546d1e161ee3abd6.
+ (retail heute Mittag 247 -> jetzt 248, forever --lua51 270 -> 272: die Zahl der automatisch prüfbaren Fälle schwankt mit der Uhr/Datum – Verdacht, zu
+ messen; 0 Fehler in jedem Lauf.)
+Abnahme im Spiel: /reload, Reiter Skillen öffnen -> kurz "Die Liste wird berechnet …", dann die Rangliste; Detailzeile eines Verlust-Rezepts -> "(−126%)"
+ nicht getrennt.
