@@ -1,3 +1,14 @@
+SICHT-620 (Supervisor 08.12.2026 02:19; Bilder 02:18, AHS 0.65.620, Markt › Heute):
+620a (MITTEL, Bedienfalle): Nutzer tippte "/ahs entwickler ein" -> Chat "Kein Befehl – /ahs hilfe" UND "[AHSentinel] Entwickler-Modus: aus". "ein" (deutsch/schweizerisch
+   üblich) schaltet also AUS statt an. Lösung: "an", "ein", "on", "1" = an; "aus", "off", "0" = aus; alles andere -> nur Zustand nennen + Hilfe, NICHTS umschalten. 12 Sprachen
+   für die Hilfe. Test: "ein" -> an; "xyz" -> unverändert; Gegenprobe 0.65.620.
+620b (MITTEL, Gold): Heute "Stelle 5x Grüne Leinenarmschienen her (+15s46 je Stück)" = 77s30. Details daneben: Preis 19s90, Marktwert 6s93, Trend 7 Tage +300 %, 30 Tage +959 %,
+   "nicht kaufen – über deiner Kaufgrenze 3s70". Der Herstell-Gewinn rechnet mit dem jetzigen Spitzenpreis (19s90 × 0,95 − Kosten ≈ +15s46). Zum Marktwert wären es nur
+   ~+3s (6s93 × 0,95 − ~3s44). Verdacht, zu messen: Heute/Herstellen nimmt bei Preisspitze das Angebot statt min(Angebot, Marktwert) bzw. ohne Hinweis "Preis gerade
+   +300 % – kann schnell fallen". Bitte belegen; Herstell-Gewinn bei Spitze höchstens zum Marktwert (oder klar markieren), Test mit diesen Zahlen.
+ Nachgerechnet und richtig: Händler-Flip 43× Blendungspulver (1s25 − 1s17) × 43 = 3s44; Leinenstiefel 5 × 3s68 = 18s40; Leinenschuhe 2 × 7s40 = 14s80;
+   Giftiger Smoothie 17 × (11s57 × 0,95 − 2s99) ≈ 1g36 (angezeigt 1g35s83).
+
 TON-VERKAUF1 Nachtrag (Nutzer 08.12. 02:15 – Supervisor 02:16): "der Münzton ist, wenn etwas verkauft wird im AH … könnte man über den Chat auslesen".
  Auslöser = die Systemmeldung "Es wurde ein Käufer für Eure Auktion gefunden: %s" (ERR_AUCTION_SOLD_S, CHAT_MSG_SYSTEM) – AHS hat das Muster schon (Diag VERKAUF-MELDUNG
  "Vorlage … Muster ja"). Bei geschützter (secret) Meldung: kein Vergleich auf den Text (Taint!), sondern Rückfall auf die vorhandene Verkaufs-Erkennung (Rechnung im
