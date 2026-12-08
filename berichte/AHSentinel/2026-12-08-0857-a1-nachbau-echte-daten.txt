@@ -1,0 +1,27 @@
+BERICHT AHSentinel – A1 Nachbau mit echten Daten (ARBEIT-0848, leistung.md Regel 7) · 08.12.2026 08:57
+Projekt-Sitzung AHSentinel. Daten: Upload 08.12. 04:53 (marketData 7 668 Items, Journal 3 000), Addon 0.65.628, Lua 5.1, ZC=23 520 Auktionen je Scan.
+Messung: Test s338_sp3_nachlauf_messung mit REAL_SV (2 Vollscans im Nachbau, dann jede Nachlauf-Aufgabe einzeln, Speicherbereinigung angehalten).
+Eigene Messwerte sind Hinweise, keine Freigabe; ein Nachbau-Wert gilt erst nach Eichung an einem Spielwert.
+
+1. T459 Nachlauf-Speicher (angelegter Speicher je Aufgabe = Abfall, den die Speicherbereinigung danach wegräumt)
+                              warm (Reihenfolge wie im Spiel)   kalt (Zwischenspeicher vorher geleert)
+   forecast-eval                    397 KB                         412 KB
+   learn:factor                     170 KB                       2 077 KB  (VS:MeasuredRate 2 703 KB, A:GetLiquidity 1 907 KB inkl.)
+   cache:itemlist                   258 KB                       3 133 KB  (A:GetMarketValue 2 876 KB)
+   core:realcheck                 1 583 KB                       4 454 KB  (D:Prior 1 279 KB/7 848 Aufrufe, MK:LimitMismatch 330 KB/3)
+   sync-send BroadcastScan        1 032 KB                       1 032 KB
+   Summe Nachlauf                 ~3,4 MB                        ~11,1 MB
+   Gesamtlaufzeit des Tests 41 s (Nachbau, nicht Spielzeit). Grösster fester Posten auch warm: D:Prior (Entzauber-Vorwissen) 1,28 MB je Vollscan;
+   zweiter: Sync-Versand 1,0 MB. Kalt wiederholt jede Aufgabe die Marktwert-Rechnung (GetMarketValue 2,9 MB je Durchgang) – im Spiel läuft warm.
+   -> Ohne Spiel belegt: Nachlauf legt mit echten Daten ~3,4 MB Abfall an (Ziel "bleibend ≤ 10 MB" betrifft den Rest nach der Bereinigung – das misst nur
+      das Spiel). Verdacht, zu messen: im Spiel bleibend +26 MB (Notiz VOLLSCAN-2X 02.12.) kommt nicht aus dem Nachlauf allein (3,4 MB), sondern aus Daten,
+      die der Scan behält (fullScan.ladAll 557 KB + sigs 332 KB, TR610c) und aus anderen Addons. Fehlende Spielzeile: VOLLSCAN "Bleibender Speicher … vorher/
+      nachher, Bereinigungen" nach 2 Vollscans mit 0.65.628 (Spieltest-Liste Schritt 11).
+   Möglicher nächster Bau (nur nach Freigabe, Gold-Werte unverändert = G9): D:Prior je Item zwischenspeichern statt je Vollscan neu (1,28 MB weniger Abfall).
+2. SP1 (b) gemischter Satz während der Verdichtung: im Code belegt und behoben in 0.65.612 (TR609d): die 14 "Mischungen" waren Abgaben von VS:PlausiFremd NACH dem
+   Austausch (je 500 AHledger-Items, ~7 000 Items = 14) – der Leser sah den vollständigen neuen Satz, die Prüfung T1012 zählte falsch. Nachbau s599 (Teil m,
+   7 000 AHledger-Items) PASS, im FULL 0.65.628 grün. Fehlende Spielzeile: Testroutine T1012 im Spiel mit 0.65.612+ (Spieltest-Liste Schritt 12, TR-ALLES).
+3. SN-LAG2 (Sniper, Zeit je Raste bei 7 708 Items): Sniper-Code ist SN-SCHUTZ, Messung ohne Änderung nur im Spiel möglich. Verdacht, zu messen: die Raste-Zeit
+   hängt an der Zahl der Angebote je Suche (Befund 30.11.: 16–35 ms bei 300–350 Angeboten), nicht an den 7 708 Items. Fehlende Spielzeile: "LANGSAM Empfänger
+   Sniper.lua … von SEARCH_RESULTS" mit Angebotszahl (Protokoll LANGSAM, Sniper 10 Min. laufen lassen). Kein Bau ohne Freigabe des Nutzers.
+"umgesetzt, zur Prüfung".
