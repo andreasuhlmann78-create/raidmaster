@@ -1,0 +1,19 @@
+AHSentinel 0.65.631 – B2: D:Prior-Zwischenspeicher (Leistung, G9 – Gold-Werte gleich) – umgesetzt, zur Prüfung
+Zeit 11:28 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.630 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 2d2e49ee. FULL 899/0 (BESTANDEN 899, FEHLGESCHLAGEN 0); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.630 (cmp).
+Geändert: nur Disenchant.lua (D:PriorRaw mit Zwischenspeicher, neue D:PriorCache, D:PriorCalc = bisherige Rechnung); CHANGELOG EN/DE.
+
+Bau: je Item wird gemerkt, zu welcher Entzauber-Gruppe es gehört (oder "nicht entzauberbar" aus festen Iteminfos); die Ertrags-Tabelle gibt es je Gruppe EINMAL
+  (Schlüssel = Gruppe; blau ab Itemstufe 56 eigener Schlüssel wegen Nexus-Anteil). Gültigkeit gebunden an Forever ja/nein (GreenTable, Grosse Magieessenz) und
+  Addon-Version – ändert sich eins, wird neu gerechnet. "Nie entzauberbar" (db.deNever, kann sich jederzeit ändern: MarkNever, Freigabe im DE-Fenster, Merge)
+  wird bei JEDEM Aufruf frisch geprüft. Nicht geladene Iteminfo wird nicht gemerkt. Während der Testroutine wird nie gelesen/geschrieben (keine Testwerte danach).
+  Alle Aufrufer lesen die Tabellen nur (wie schon beim Zwischenspeicher der Kandidaten-Prüfung WACH-1b); T861 (Testroutine) ersetzt D:PriorRaw und bleibt gültig.
+Beleg Gold-Werte gleich (Test s637 mit REAL_SV = Upload 04:53): alle 7 708 Item-IDs des Uploads, Iteminfo fest aus der ID nachgebildet (der Upload enthält keine
+  Qualität/Stufe), 3 600 davon entzauberbar: Ergebnis mit Speicher = Rechnung ohne Speicher für 7 708 von 7 708 (serialisiert: Material, Chance, Ø, min, max, Gruppe).
+  Dazu fest: grün Rüstung/Waffe, blau < 56 und ≥ 56, episch, Qualität 1, Hemd, Zauberstab.
+Abfall je Durchgang über alle 7 708 Items (Nachbau, Speicherbereinigung angehalten): GetItemInfo allein 1 247 KB · ohne Speicher 2 438 KB · mit Speicher 0 KB.
+  -> sicher eingespart: ~1 191 KB Tabellen je Vollscan; die 1 247 KB GetItemInfo sind Nachbau-Texte (Item-Link/Symbol je Aufruf neu) – im Spiel vermutlich
+  kleiner (Verdacht, zu messen). BERICHTIGUNG zu A1: die dort D:Prior zugerechneten 1 279 KB enthielten diesen Nachbau-Anteil.
+  s338 (Nachlauf, REAL_SV): core:realcheck 1 583 KB (0.65.630) -> 296 KB (0.65.631); D:Prior 1 279 KB -> 0 KB.
+Bleibender Speicher: Gruppen-Tabellen (~40) + je Item ein Schlüssel und eine Zahl (geschätzt ~0,3 MB bei 7 700 Items, Verdacht, zu messen).
+Test s637: PASS 16/16 (ohne REAL_SV), 18/18 mit REAL_SV, 12 Sprachen PASS, altes AH PASS. Gegenprobe 0.65.630 FAIL (D:PriorCalc fehlt).
