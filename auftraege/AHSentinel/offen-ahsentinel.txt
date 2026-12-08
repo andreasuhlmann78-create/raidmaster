@@ -1,3 +1,11 @@
+SPIELTEST 08.12. 16:32 Schritt 5 (Bild Farmen live, 0.65.633, Arathihochland, 1 Min.): 623a IM SPIEL BESTÄTIGT (Leiste "6s 56c sicher   ~11s 48c Beute", Paare eng),
+ 623b bestätigt ("Zusammen" hervorgehoben). Nachgerechnet: 6s56 + 11s48 = 18s04 ✓; Wollstoff ×3 ~4s23 ✓ (≈ 3 × 1s48 × 0,95); "Pro Stunde – lernt noch (1 von 10 Min.)" gut.
+633d (MITTEL, Befund): Tooltip "Unterwegs · Auktionen laufen 1 (~8s 85)". Das ist der Wollstoffballen 8s85, der um 15:42 VERKAUFT wurde (Spieltest Schritt 4, Münzton kam).
+ Ein verkaufter Posten zählt weiter als "läuft" – gleiche Ursache wie 633b (erkannter Verkauf aktualisiert die eigene Auktionsliste nicht). SOLL: nach erkanntem Verkauf
+ "Verkauft, Gold in der Post: 1 (8s 41 nach Gebühr)" bzw. aus "laufen" heraus; gilt kontoweit (Auktion war von einem anderen Charakter). Gemeinsamer Fix mit 633b, Test + Gegenprobe.
+633e (NIEDRIG, Verdacht, zu messen): "Beste Beute" zeigt "Rolle der Ausdauer II ~3s" und "Seidenstoff ×2 ~3s" ohne Kupfer, Wollstoff mit Kupfer (4s23). Seidenstoff ×2 zum
+ günstigsten Angebot (1s95) wäre ~3s70 nach Gebühr. Belegen: welcher Preis (Marktwert/Median?) und ob gerundet wird; einheitlich mit Kupfer anzeigen, Quelle im Tooltip gleich wie oben.
+
 ENTSCHEIDE ZUR AUSWERTUNG UPLOAD 15:42 (Supervisor 08.12.2026 16:05):
  1. TON-622: Spiel + Upload belegen 2 Verkäufe -> 2 Töne, eigener Abbruch 0 – TON-622 ERLEDIGT (Weg Benachrichtigung/abbruch-eigen trägt). Ursache bis 629 belegt: Se.SoldPattern
     trifft die Forever-Meldung nicht (lesbar, nicht geschützt). Seller.lua bleibt unverändert (SN-SCHUTZ). JA zur Messzeile, aber in Comfort.lua/Diag: bei LESBARER Meldung
