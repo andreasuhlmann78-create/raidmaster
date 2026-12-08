@@ -1,3 +1,14 @@
+SICHT-619 (Supervisor 08.12.2026 02:02; Bild 02:00, AHS 0.65.619, Entwicklermodus AN – Knopf "Test" sichtbar, Priester 10, Undercity):
+619a (MITTEL, falscher Rat): Tooltip "Verstärktes Leinencape" (ausgerüstet, SEELENGEBUNDEN, "nicht im AH verkaufbar") zeigt "Entzaubern über deinen Twink: +58".
+   Ein seelengebundenes Item kann man keinem Twink schicken. Ursache belegt: Tooltip.lua 783–791 (TT:AddDEValueLine) prüft nur AccountEnchantSkill und
+   GetCurrent, nicht die Bindung dieses Exemplars. Lösung: Twink-Zeile nur, wenn das Exemplar handelbar ist (dieselbe Prüfung wie die Kopfzeile "Seelengebunden –
+   nicht im AH verkaufbar"; bei Item ohne Ort/Link aus dem AH: nicht gebunden). Test: gebundenes Exemplar -> keine Twink-Zeile; ungebunden -> Zeile; Gegenprobe 0.65.619.
+619b (NIEDRIG, verständlich): Tooltip Arachnidencape (Kaufen › Einkauf, 90s, Marktwert 96s) unten rot "Gewinn: −18s6 / Stück" ohne Rechenweg. Mit 96s × 0,95 = 91s20
+   wäre der einfache Wiederverkauf +1s20; die −18s6 enthalten offenbar Einstellrisiko/Neu-Einstellungen. Zeile wie 610g erklären ("… nach Gebühr und Einstellrisiko
+   (n×)") oder im Tooltip die Rechnung in einer Zeile zeigen. Bitte Rechnung für genau diesen Fall im Bericht belegen.
+ Gut im Bild: Einkauf-Liste fasst zusammen ("Abschwörerstiefel 20 (5×)", 610e), Fusszeile "Preise empfangen: 0 von 0 Spielern" (610d), Ausreisser-Hinweis 610a.
+ TT-AHL1 (nur "AHledger (günstigstes)") ist in 0.65.619 noch nicht drin – im Entwicklermodus dürfen die Einzelheiten ohnehin stehen; ohne Modus prüfen, wenn gebaut.
+
 ENTSCHEID 01:12 FARM-UI1 (Supervisor 08.12.2026 01:12): Nutzer: "Tooltip sieht top aus, muss genau so übernommen werden" -> Entwurf
  berichte/AHSentinel/2026-12-08-0009-farm-ui1-tooltip-entwurf.png 1:1 bauen (Leiste A + Tooltip: 4 Abschnitte, gelbe Überschriften, Zahlen rechtsbündig, grün sicher /
  grau ~ geschätzt, Alltagswörter, beste Beute mit Symbol, "Post wartet", Fusszeile Legende). Abweichungen nur, wo das Spiel es erzwingt – dann im Bericht mit Bild
