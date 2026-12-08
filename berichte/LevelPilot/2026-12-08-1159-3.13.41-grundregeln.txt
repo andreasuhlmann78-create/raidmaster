@@ -1,0 +1,40 @@
+LevelPilot 3.13.41 – Bericht an die Prüf-Sitzung: LP-TAKT-16 Rest (ARBEIT-1150), Bild "Reisen svc–Grundregeln"
+Stand 08.12.2026 11:59 · umgesetzt, zur Prüfung
+Zip: announce/levelpilot__levelpilot-3.13.41.LevelPilot.zip (md5 1a64237a03f796012037ef8366de46af, 2 900 768 Bytes)
+
+1. Auswahl: im Nachbau (Daten 28.11.) waren von T21/T30/T291/T270/T292/T128/T221/T263/T234/T267 alle Stücke unter 16 ms
+   (T270 14,2, T291 11,9, T292 11,0, T263 9,8, T221 9,6, T128 8,9, T267 7,0, T30 6,0; T21 nicht unter den 60 längsten). Längstes
+   eigenes Stück ohne Speicherbereinigung war "Grundregeln 29,1 ms" (im Spiel: "Reisen svc–Grundregeln" bis 79,8 ms, MITTEL seit 24.11.).
+2. Ursache belegt (Messkopie: Zeit je Fall von TR:Invariants und je Ereignis-Handler):
+   - Fall 3 (Art "Kampf") 45–80 ms am Stück, weitere Kampf-Fälle 22–44 ms. Darin: MERCHANT_CLOSED-Handler Advisor.lua:835 (soon ->
+     LP:Throttle("advisor") ruft A:RunJob SOFORT; in der Routine laufen Aufträge am Stück) 31,6 ms und MERCHANT_SHOW-Handler
+     Advisor.lua:852 (Ziel "Reparieren/Verkaufen" erreicht -> P:Replan) 12,4 ms. Beides im pcall des Falls -> keine Abgabe möglich.
+   - Die Regel prüft nur "keine geschützte Aktion im Kampf"; Ratgeber und Neuplanung machen keine.
+3. Behebung (nur TestRoutine.lua): im Kampf-Fall Drosseln "advisor" und "merchmark" belegt (nur vorgemerkt, danach unverändert
+   zurück), P:Replan gezählt statt gerechnet; die angestossene Neuplanung holt die Schleife danach ausserhalb des pcall nach
+   (PCallY, darf abgeben). Geschützte Aktionen werden wie vorher geprüft. T272: 1000 Fälle, keine Verletzung.
+   Zwischenstand gefunden und behoben: zuerst hatte ich P.priority nach dem Fall zurückgesetzt -> T270 "nach /reload anderer Plan:
+   PRIO:TRAIN…" (die Routine verlässt sich darauf, dass das Händler-Ereignis das Ziel "Reparieren" löst). Jetzt wie vorher, nur in Portionen.
+4. Messung (Nachbau, Maschine heute langsamer; Vergleich abwechselnd im selben Zeitraum):
+   - Stück "Grundregeln": 3.13.40 182,2 ms (Bereich J) / 40,8 ms (ganzer Lauf) -> 3.13.41 16,3 / 13,8 ms.
+   - Messkopie: kein Fall ausser der Wegsuche (Art 0, gibt ab) mehr über 4 ms.
+   - Hinweis: T270 schlug im Bereich-J-Lauf auch mit 3.13.40 fehl (gleiche Meldung PRIO:TRAIN) – zeitabhängig, mit 3.13.41 in allen
+     Läufen OK. Verdacht: hing an der Reihenfolge Händler-Ereignis/Neuplanung; zu beobachten.
+5. T261 im Nachbau heute 856–1281 ms für BEIDE Versionen (abwechselnd: 3.13.40 1281/889, 3.13.41 856/1040) – Last der Maschine,
+   die Änderung berührt das Einloggen nicht. Darum zeigt der ganze Lauf 3.13.41 "1 FEHLER (T261 1187 ms)"; Gegenlauf 3.13.40 911 ms.
+   Längstes Bild ganzer Lauf: 3.13.41 54,1 ms (T32, Speicherbereinigung), 3.13.40 56,0 ms (T32) – gleich; über 40 ms 1 vs 8.
+
+Prüfungen vor dem Push
+- Nachbau ganze Routine: alle Tests OK ausser T261 (Maschinenlast, siehe 5). gesperrte Abgabe nur T353.
+- addon_check: OK. Gemeinsame Dateien GoldSentinel*.lua mit cmp gleich shared/.
+- Offline-Routine (run_offline.py, diese Zip): 40 Läufe, 40 ohne FEHLER.
+
+Spieltest-Liste (gesammelt, ≤ 10 Schritte, ARBEIT-1150):
+1. Orgrimmar -> Desolace: Reise-Zeile (Flug Crossroads, "Unterwegs Flugpunkt holen: Tharm").
+2. In Orgrimmar mit Gasthaus Orgrimmar: kein Ruhestein-Schritt.
+3. Questlog 40/40: kein "Annehmen", Hinweis an 2. Stelle.
+4. Bank-Figur einloggen: Guide zu, kein Chat.
+5. "Zum Flugmeister: Orgrimmar": gelbe Zeile "Oben auf dem Turm …".
+6. Unten am Aufgang Doras-Turm und Windreiter-Turm Donnerfels: /lp pos (Koordinaten für den Wegpunkt).
+7. /lp testroutine kalt, /reload, 60 s warten, /lp testroutine alles, /reload (Felder einloggen, ganzeBilder "Portion laut Takt").
+Nächster Punkt: LP-TAKT-ZU1 (innere Coroutinen), dann LP-T261-REST, LP-SPEI1, LP-AUFF1.
