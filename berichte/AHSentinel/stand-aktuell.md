@@ -1,10 +1,10 @@
-# Stand 08.12.2026 16:54 · Version 0.65.635 veröffentlicht (FULL 905/1 [s644 = nächste Version], Zip 5ff42f1e) · 0.65.627–633 vom Supervisor angenommen (Code)
+# Stand 08.12.2026 17:37 · Version 0.65.636 veröffentlicht (FULL 906/2 [s645/s646 = nächste Versionen], Zip 8b8cd48a) · 0.65.627–635 vom Supervisor angenommen (Code)
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
 - 0.65.634 (633a/b/c) veröffentlicht. Spieltest 0.65.633 beim Nutzer: Schritte 1–4 bestanden, TON-622 erledigt (Supervisor 16:05).
 - 0.65.635 (619d) veröffentlicht. 633d/633e gebaut als 0.65.638 (p638a.py, Test s646).
-- 0.65.636 (TON-WEG je Ton, VERKAUF-TEXT einmal je Sitzung; /tmp/claude-0/ahs636, s644 PASS) gebaut.
+- 0.65.636 (TON-WEG, VERKAUF-TEXT) veröffentlicht. FARM-AFK1 (Supervisor 16:52) gebaut als 0.65.639 (p639a.py, s647).
 - 0.65.637 (GetItemInfo-Rückfall in API/Books/DEWindow/RaidSupply/Sync/UI_MarketView, Freigabe 16:05 Punkt 3) in Arbeit (/tmp/claude-0/ahs637).
 
 ## Nächste Schritte (Reihenfolge)

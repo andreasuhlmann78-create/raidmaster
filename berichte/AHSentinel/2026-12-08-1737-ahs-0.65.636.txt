@@ -1,0 +1,12 @@
+AHSentinel 0.65.636 – TON-622 Nachtrag (Entscheid Supervisor 16:05 Punkt 1): Messzeilen TON-WEG und VERKAUF-TEXT – umgesetzt, zur Prüfung
+Zeit 17:37 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.635 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 8b8cd48a. FULL 906/2 – Fehlschläge nur s645/s646 = Tests der nächsten Versionen 0.65.637/638 (Gegenproben, erwartet rot); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.635 (cmp). Seller.lua unverändert.
+Geändert: Comfort.lua (SS:WegDiag, SS:OnSale(weg), SS:TextDiag), Diag.lua (NODEV + TON-WEG, VERKAUF-TEXT); CHANGELOG.
+
+TON-WEG: je GESPIELTEM Ton eine Zeile "Ton <Sound-ID> · Weg chat | benachrichtigung | abbruch-eigen | erkannt (Post/AH-Liste)" – eigene Art, wird nicht mehr von den
+  Vollscan-Zeilen in TON-EREIGNIS verdrängt; ohne Entwicklermodus (letzte 10).
+VERKAUF-TEXT: einmal je Sitzung, wenn eine LESBARE Systemmeldung wie die Vorlage ERR_AUCTION_SOLD_S beginnt (Text vor dem ersten Platzhalter, mind. 5 Zeichen) – auch wenn
+  Se.SoldPattern nicht trifft: Vorlage + Text (je höchstens 120 Zeichen, "|" ersetzt), Länge, Muster ja/nein. Die Meldung enthält nur den Item-Namen (keine Spielernamen).
+  Damit kann das Muster in Seller.lua später mit Freigabe des Nutzers berichtigt werden.
+Test s644 (neu): Vorlage + Text gekürzt einmal je Sitzung, andere Meldung -> keine Zeile; TON-WEG abbruch-eigen und erkannt, je Ton genau eine Zeile. PASS 9/9, 12 Sprachen,
+  altes AH. Gegenprobe 0.65.635 FAIL 6 (im FULL 0.65.635 als einziger Fehlschlag sichtbar).
