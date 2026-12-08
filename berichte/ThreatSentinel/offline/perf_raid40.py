@@ -149,6 +149,18 @@ Scene.Run(sc2, function()
   ns.simAccess = (MODE == "secret") and "secret" or "open"
   ns.Threat:Tick()
   collectgarbage("collect")   -- nur im Nachbau, vor der Messung
+  PROF = {}
+  local function wrap(tbl, name, label)
+    local orig = tbl[name]
+    if type(orig) ~= "function" then return end
+    local function after(label, g, ...) PROF[label] = (PROF[label] or 0) + collectgarbage("count") - g; return ... end
+    tbl[name] = function(...) local g = collectgarbage("count"); return after(label, g, orig(...)) end
+  end
+  for _, w in ipairs({ { ns.Threat, "Evaluate" }, { ns.Plates, "Update" }, { ns.Alerts, "Evaluate" }, { ns.HUD, "Update" },
+      { ns, "TankUnit" }, { ns, "SameUnit" }, { ns, "Compat" }, { ns, "ThreatMode" }, { ns.Threat, "BuildHint" }, { ns, "Diag" },
+      { ns.Log or {}, "Record" }, { ns.Log or {}, "Mob" }, { ns.Sync or {}, "Claim" }, { ns, "IsDev" }, { ns.Meter or {}, "Render" } }) do
+    if w[1] then wrap(w[1], w[2], tostring(w[2])) end
+  end
   mem0 = collectgarbage("count")
   for s = 1, 1200 do
     if s % 20 == 0 then
@@ -157,22 +169,46 @@ Scene.Run(sc2, function()
         else Scene.Hold(sc2, "tsfake" .. i, "raid" .. (3 + i % 30), { player = 80 }) end
       end
     end
+    collectgarbage("stop"); local g0 = collectgarbage("count")
     local t0 = clock(); ns.Threat:Tick(); ticks[#ticks + 1] = (clock() - t0) * 1000
+    gTick = (gTick or 0) + collectgarbage("count") - g0; collectgarbage("restart")
     evalSum = (evalSum or 0) + (ns.Threat.lastEvaluated or 0)
     for e = 1, 10 do
       local u = "tsfake" .. ((s * 10 + e) % 40 + 1)
       local t1 = clock()
+      collectgarbage("stop"); local g1 = collectgarbage("count")
       ns.Threat:EvalOne(u)
+      gEv = (gEv or 0) + collectgarbage("count") - g1; collectgarbage("restart")
       if ns.M1 then ns.M1:OnThreatEvent("UNIT_THREAT_LIST_UPDATE", u) end
       evs[#evs + 1] = (clock() - t1) * 1000
     end
   end
   mem1 = collectgarbage("count")
+  collectgarbage("stop")
+  local gs = collectgarbage("count")
+  for k = 1, 100 do
+    for i = 1, 24 do
+      local mob = "tsfake" .. i
+      for _, u in ipairs(ns.groupUnits) do pcall(ns.API.UnitDetailedThreatSituation, u, mob) end
+    end
+  end
+  SCENE_KB = (collectgarbage("count") - gs) / 100
+  local fr = CreateFrame("Frame", nil, UIParent)
+  local tx = fr:CreateTexture()
+  collectgarbage("stop"); local gm = collectgarbage("count")
+  for k = 1, 1000 do fr:ClearAllPoints(); fr:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 1, 2); fr:SetAlpha(0.5); tx:SetVertexColor(1, 0, 0, 1); fr:Show() end
+  MOCK_KB = (collectgarbage("count") - gm) / 1000
+  collectgarbage("restart")
+  collectgarbage("restart")
 end)
 printed[#printed + 1] = "MODUS " .. MODE .. " (Modus des Addons im Kampf: " .. tostring(ns:ThreatMode()) .. ")"
 printed[#printed + 1] = "DURCHLAUF (Tick) " .. stats(ticks)
 printed[#printed + 1] = "EREIGNIS (UNIT_THREAT_LIST_UPDATE) " .. stats(evs)
 printed[#printed + 1] = string.format("BEWERTET je Durchlauf im Mittel %.1f Mobs, Stand höchstens %s Durchläufe alt, Budget %s ms", (evalSum or 0) / 1200, tostring(ns.Threat.maxWait), tostring(ns.Threat.BUDGET_MS))
+printed[#printed + 1] = string.format("NEU ANGELEGT: je Durchlauf %.2f KB, je Ereignis %.3f KB", (gTick or 0) / 1200, (gEv or 0) / 12000)
+printed[#printed + 1] = string.format("NACHBILDUNG Fenster-Aufrufe (ClearAllPoints+SetPoint+SetAlpha+SetVertexColor+Show): %.3f KB je Satz", MOCK_KB or -1)
+printed[#printed + 1] = string.format("NACHBILDUNG allein (UnitDetailedThreatSituation 40 x 24, ohne Addon): %.2f KB", SCENE_KB or -1)
+do local ks = {} for k in pairs(PROF) do ks[#ks+1]=k end table.sort(ks, function(a,b) return PROF[a] > PROF[b] end) for i=1, math.min(15,#ks) do printed[#printed+1] = string.format("PROFIL %-14s %9.0f KB", ks[i], PROF[ks[i]]) end end
 printed[#printed + 1] = string.format("SPEICHER +%.0f KB in 5 Min. (ohne Bereinigung dazwischen)", mem1 - mem0)
 printed[#printed + 1] = string.format("FAKTOR Spiel/Nachbau %.2f (3,37 / %.3f)", 3.37 / cal, cal)
 return table.concat(printed, "\\n")

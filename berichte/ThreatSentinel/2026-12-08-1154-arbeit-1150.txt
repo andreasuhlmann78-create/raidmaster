@@ -47,3 +47,12 @@ Anzeige unverändert (Entscheid offen). Kein Spiel nötig für diese Arbeit.
    6. Wenn möglich ein Schlachtzug (ein paar Kämpfe genügen) – zählt als R.
    7. /reload oder ausloggen – der Uploader bringt ThreatSentinel.lua (Messung m1) und das Protokoll.
    8. Optional zur Kontrolle: /ts messung (Entwicklermodus) – Zeile "Ziel TS-M1-c: Tank in Instanz n/10 · DD in Instanz n/10 · Schlachtzug n".
+
+NACHTRAG 08.12.2026 15:20 – Speicher im Nachbau (Verdacht aus Abschnitt 2 geprüft)
+- perf_raid40.py misst jetzt neu angelegten Speicher bei angehaltener Speicherbereinigung: je Durchlauf 56,7 KB, je Ereignis 1,96 KB (Era, 40×40).
+- Profil (Wrapper ohne eigene Tabellen): fast alles in Plates:Update -> P:Apply (Plaketten-Rahmen, Leuchten, Puls); Threat:Evaluate selbst wenig.
+- Gegenprobe der Nachbildung: UnitDetailedThreatSituation 40×24 ohne Addon = 0,00 KB; ein Satz Fenster-Aufrufe der Nachbildung
+  (ClearAllPoints+SetPoint+SetAlpha+SetVertexColor+Show) = 0,375 KB (~75 Byte je Aufruf). P:Apply macht ~25 solche Aufrufe je Mob
+  ≈ 1,9 KB = der gemessene Wert je Ereignis. Im Spiel sind das C-Aufrufe ohne Lua-Speicher.
+- Ergebnis: Die +4 MB/5 Min. und die seltenen Ereignisse über 1 ms im Nachbau kommen aus der Nachbildung der Fenster, nicht aus ThreatSentinel.
+  Belastbar ist nur ein Wert aus dem Spiel (collectgarbage("count") im Schlachtzug) – Verdacht, zu messen; kein Code-Auftrag daraus.
