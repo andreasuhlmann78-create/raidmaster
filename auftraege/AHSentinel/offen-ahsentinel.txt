@@ -2,6 +2,9 @@
  Die Version, an der du gerade baust, noch fertig machen (Tests, Gegenprobe, addon_check, Discord, Bericht, stand-aktuell.md, Push nachprüfen). DANACH: beide internen Wecker
  (Arbeits-Wecker und 1-Std.-Extra-Wecker) löschen und keine neuen stellen, nichts Neues beginnen. Die offenen Punkte (GetItemInfo-Rückfall, FARM-AFK1, FARM-EP1, 633d/e,
  Händlerpreis-Widerspruch unten) bleiben in dieser Datei für die nächste Sitzung. Bis der Nutzer wieder anstösst.
+GOLDBILANZ1 (MITTEL, Frage Nutzer 08.12. 19:30 "wie sieht es mit der Goldvermehrung aus?" – erst nach dem Neustart): Bericht aus den Uploads: je Woche seit 05.11. Bargeld aller
+ Charaktere (Konto, je Realm getrennt), Lagerwert (Taschen/Bank/Post/AH, vorsichtig bewertet), realisierter Gewinn aus der Buchhaltung (Kauf->Verkauf/Entzaubern) und Abstimmung
+ mit dem Gold (buchhaltung.md). Eine Zahl je Woche "Vermögen" + "davon durch AHS-Handel". Keine Namen im Repo (Charaktere nummerieren).
 HINWEIS HAENDLERPREIS-WIDERSPRUCH (NIEDRIG, aus RaidMaster 15:17, Verdacht, zu messen – erst nach dem Neustart): 34 Items haben in verschiedenen Uploads verschiedene
  vendorPrices (z. B. 0 gegen 13, 345 gegen 703). Belegen, woher (Item-Daten noch nicht geladen -> 0? andere Spielversion/Rechner?). 0 nie speichern, wenn nicht sicher.
 
