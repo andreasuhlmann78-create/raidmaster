@@ -7,6 +7,8 @@
 633c (NIEDRIG, Verdacht, zu messen): Einstellgebühr Seidenstoff ×1 heute 15:16 "90c", am 08.12. 04:47 "7c" (Preis 1s95 bzw. 1s97). Laufzeit verschieden? Belegen, dass die
  angezeigte Gebühr = GetAuctionDeposit = tatsächlich abgezogenes Gold (Geld vorher/nachher, Laufzeit) – Diag FEE-ASK/EINSTELLEN.
 
+SPIELTEST 08.12. 15:42 (Nutzer, 0.65.633): Schritt 4 bestanden – Verkauf ausserhalb des AH (Wollstoffballen) mit Münzton, nicht doppelt. TON-622 damit im Spiel
+ bestätigt (AH offen, AH zu, eigener Abbruch ohne Ton); Auslöser-Weg zeigt TON-EREIGNIS im Upload.
 SPIELTEST 08.12. 15:33 (Nutzer, 0.65.633): Schritt 3 erfüllt – eigene Auktion selbst abgebrochen, KEIN Münzton (TON-622 kein Fehlalarm bestätigt).
 SPIELTEST 08.12. 15:17 (Nutzer, 0.65.633), Schritte der Liste 0848: 1 erfüllt (Begrüssung, keine Lua-Fehler); 2 erfüllt – Münzton beim Verkauf im offenen AH
  ertönt (TON-622 Fall "AH offen" im Spiel bestätigt; welcher Weg auslöste, zeigt TON-EREIGNIS im Upload). 3–12 folgen.
