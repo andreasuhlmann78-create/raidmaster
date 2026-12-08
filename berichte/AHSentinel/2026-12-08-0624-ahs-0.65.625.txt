@@ -1,0 +1,19 @@
+AHSentinel 0.65.625 – TON-622 (HOCH: kein Münzton bei echtem Verkauf) – umgesetzt, zur Prüfung
+Zeit 06:24 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.624 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 622a5025. FULL 892/0 (SHAPE_CHECK); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.624 (cmp) – Seller.lua unverändert.
+Geändert: Comfort.lua (SaleSound), Diag.lua (NODEV-Arten), CHANGELOG.
+
+BEFUND dazu (wichtig für alle Messaufträge): Das Diagnose-Protokoll schreibt nur im Entwicklermodus (TEST-DEV1); ohne Modus bleiben nur die NODEV-Arten
+  (diagNoDev, je Art 10). Der Nutzer spielt seit 08.12. 02:05 ohne Entwicklermodus -> FEE-ASK, SK1-POST, UNTER30, AHL-ABSATZ, FLIP-LERNT, DE-GETEILT konnten im
+  Upload 03:05 nicht stehen (belegt: diag.entries ohne diese Arten, diagNoDev ohne diese Arten). Jetzt sind sie NODEV-Arten (je Art die letzten 10, im diagExport).
+(a) MESSUNG: Diag TON-CHAT je Systemmeldung (höchstens 20 je Sitzung): "geschützt ja/nein · Länge · Muster ja/nein" – bei geschützter Meldung kein Textzugriff
+  (nur GoldSentinelGame.AnySecret), nie der Text. TON-ZAEHLER beim Abmelden: Systemmeldungen gesamt / geschützt / Verkauf erkannt, Seller.saleMsg geschützt/lesbar
+  (nur gelesen), AH-Ereignisse gesamt / "verkauft", Töne. Beides auch ohne Entwicklermodus.
+(b) AUSLÖSER OHNE TEXT: SS:OnNotify auf AUCTION_HOUSE_SHOW_NOTIFICATION und AUCTION_HOUSE_SHOW_FORMATTED_NOTIFICATION; Art = Zahl; "verkauft" nur, wenn das
+  Spiel Enum.AuctionHouseNotification.AuctionSold kennt (nie geraten). Verdacht, zu messen: ob Forever diese Ereignisse schickt – dafür TON-EREIGNIS je Ereignis
+  rund um Auktionen (diese zwei + AUCTION_HOUSE_AUCTION_CREATED, OWNED_AUCTIONS_UPDATED, AUCTION_HOUSE_AUCTIONS_EXPIRED, AUCTION_CANCELED, UPDATE_PENDING_MAIL; höchstens 30
+  je Sitzung) mit Argument-Typen (geschützt / Zahl n / string) und dem Enum-Wert. Kein Ton auf irgendeine Systemmeldung.
+(c) Je Verkauf genau 1 Ton: Ereignis und lesbare Meldung zählen gemeinsam (chatN), spätere Erkennung (SALE_SEEN) zählt nur ab, Drossel 2 s.
+Test s630 (geschützte Meldung allein 0 Ton; Ereignis "verkauft" 1 Ton 120; zweites Ereignis in 0,5 s 0; spätere Erkennung 0; Art "überboten" 0; Messzeilen ohne
+  Entwicklermodus gespeichert, nie der geschützte Text; 12 Sprachen PASS; Gegenprobe 0.65.624 FAIL 4). s533, s619, s623, s511 a/b, s615 PASS.
+Nächster Spieltest (Nutzer): ein echter Verkauf -> Ton? Danach Upload: TON-CHAT/TON-EREIGNIS/TON-ZAEHLER zeigen, welcher Weg im Spiel ankommt.
