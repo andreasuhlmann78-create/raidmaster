@@ -1,3 +1,6 @@
+633a (NIEDRIG, Text – Supervisor 08.12.2026 15:17, Bild Spieltest 15:16, 0.65.633): Chat "Seit deinem letzten Besuch sind 1 Auktionen abgelaufen – …".
+ Bei 1 Einzahl: "ist 1 Auktion abgelaufen", sonst "sind n Auktionen abgelaufen" (Einzahl/Mehrzahl in allen 12 Sprachen, auch bei ähnlichen Zählzeilen prüfen). Test + Gegenprobe.
+
 ABNAHME 0.65.632 (622a) + 0.65.633 (AHL-ABSATZ-FILTER1 Weg 1+2) – Supervisor 08.12.2026 15:05: CODE ANGENOMMEN.
  632: Diff Sniper.lua nur Sn:StatsText (2 Zeilen + Kommentar, Freigabe 11:22 eingehalten); übrige SN-Dateien byte-gleich. s638 PASS 7/7, Gegenprobe 631 FAIL 4.
  633: SN-Dateien byte-gleich mit 632; s639 PASS 19/19, Gegenprobe 632 FAIL 1. Nur Messung (Hintergrund-Aufgabe nach eigenem Scan), Hauptwert unverändert.
