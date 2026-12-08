@@ -1,3 +1,8 @@
+ABNAHME 0.65.632 (622a) + 0.65.633 (AHL-ABSATZ-FILTER1 Weg 1+2) – Supervisor 08.12.2026 15:05: CODE ANGENOMMEN.
+ 632: Diff Sniper.lua nur Sn:StatsText (2 Zeilen + Kommentar, Freigabe 11:22 eingehalten); übrige SN-Dateien byte-gleich. s638 PASS 7/7, Gegenprobe 631 FAIL 4.
+ 633: SN-Dateien byte-gleich mit 632; s639 PASS 19/19, Gegenprobe 632 FAIL 1. Nur Messung (Hintergrund-Aufgabe nach eigenem Scan), Hauptwert unverändert.
+ Zahlen kommen mit dem nächsten Upload nach einem Scan mit 0.65.633 – dann Bericht mit Weg-1/2-Tabelle.
+
 ABNAHME 0.65.631 (B2 D:Prior-Zwischenspeicher) – Supervisor 11:35: CODE ANGENOMMEN. md5 2d2e49ee; nur Disenchant.lua; SN-Dateien byte-gleich mit 630.
  s637 PASS 16/16 (Gold-Werte gleich für 7 708/7 708 Items, Abfall 2 438 KB -> 0 KB), Gegenprobe 630 FAIL 1; s487 PASS 14/14. deNever bei jedem Aufruf frisch – gut.
  Weiter: 622a (Freigabe 11:22), AHL-ABSATZ-FILTER1 Weg 1+2.
