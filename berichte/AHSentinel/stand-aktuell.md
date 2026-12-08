@@ -1,15 +1,15 @@
-# Stand 08.12.2026 15:03 · Version 0.65.633 veröffentlicht · 0.65.627–0.65.633 vom Supervisor angenommen (Code)
+# Stand 08.12.2026 16:12 · Version 0.65.634 veröffentlicht (FULL 904/0, Zip 7439f0a2) · 0.65.627–633 vom Supervisor angenommen (Code)
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
-- 0.65.632 (622a) und 0.65.633 (AHL-ABSATZ-FILTER1 Weg 1+2) angenommen (Supervisor 15:05). Nichts Baubares offen; Uploads 13:47 (Stand 05:18, 0.65.622)
-  und MININT 14:05 (0.65.486) ohne neue Daten.
+- 0.65.634 (633a/b/c) veröffentlicht. Spieltest 0.65.633 beim Nutzer: Schritte 1–4 bestanden, TON-622 erledigt (Supervisor 16:05).
+- 0.65.635 (619d Waves ReqLevel C_Item-Rückfall, /tmp/claude-0/ahs635, s643) – FULL als Nächstes.
+- 0.65.636 (TON-WEG je Ton, VERKAUF-TEXT einmal je Sitzung; /tmp/claude-0/ahs636, s644 PASS) gebaut.
+- 0.65.637 (GetItemInfo-Rückfall in API/Books/DEWindow/RaidSupply/Sync/UI_MarketView, Freigabe 16:05 Punkt 3) in Arbeit (/tmp/claude-0/ahs637).
 
 ## Nächste Schritte (Reihenfolge)
-1. Neue Aufträge/Befunde des Supervisors (alle 20 Min. Repo).
-2. Neuer Upload (goldsentinel-daten neuer als ef2513a): TON-EREIGNIS (abbruch-eigen), MA4 (619d), FARM-BEUTE, VOLLSCAN-Speicher,
-   AHL-ABSATZ-FILTER (db.ahlAbsatzFilter, ab 3 Tagen) auswerten -> Berichte.
-3. A5 Preise Tränke weiter beobachten bis 15.12.
+1. 635 FULL/veröffentlichen, dann 636, dann 637 (je Stelle Test + Bericht vorher/nachher).
+2. Uploads auswerten (AHL-ABSATZ-FILTER ab Tag 3, MA4 nach 635, EINSTELLEN 633c nach 634).
 
 ## Offen beim Nutzer
 - Spieltest: Münzton bei echtem Verkauf, Farmen-live-Leiste, "Bevor du gehst", Gewinn-Zeile mit Rechenweg; danach Upload.

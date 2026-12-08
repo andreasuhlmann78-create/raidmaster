@@ -1,0 +1,22 @@
+AHSentinel 0.65.634 – 633b (verkauft aus "Aktiv"), 633a (Einzahl), 633c (Messung Einstellgebühr) – umgesetzt, zur Prüfung
+Zeit 16:12 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.633 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 7439f0a2. FULL 904/0 (BESTANDEN 904, FEHLGESCHLAGEN 0); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.633 (cmp).
+Geändert: Comfort.lua (SS:MarkOwnSold, Einzahl Ablauf), UI_Auctions.lua (X je Zeile, Aktiv ohne verkaufte), UI_Main.lua (Tabelle: Tooltip je Zeile aus action.label),
+  Ledger.lua (Diag EINSTELLEN), Diag.lua (NODEV + EINSTELLEN), Locale-Dateien (3 Texte × 10), CHANGELOG.
+
+633b (MITTEL): Ursache: Der Münzton-Weg (0.65.630, AUCTION_CANCELED mit eigener ID) spielte nur den Ton; die Zeile blieb aktiv (o.sold nicht gesetzt, nichts gebucht),
+  und die Liste "Aktiv" zeigte verkaufte Zeilen bewusst weiter (Se:VisibleOwned) mit X. Der Klick ging an Se:Cancel – Seller.lua sucht dann über die auctionID eine
+  AKTIVE Zeile und versuchte den Abbruch ("Wird abgebrochen …", danach rot "schon verkauft").
+  (1) Erkannter Verkauf (gleiche Bedingung wie der Ton: ID in der eigenen Liste, kein eigener Abbruch, kein Vollscan/keine Testroutine – unabhängig vom Ton-Schalter):
+      genau die Zustandsänderung von Se:OnSold für DIESE Zeile (sold/status "verkauft"/alerted, einmal OWN_AUCTION_SOLD -> Buchhaltung ausstehend -> Liste "Verkauft",
+      SELLER_CHANGED). Kein Namens-Suchen (zwei gleiche Items bleiben getrennt). Seller.lua unverändert (nur deren Zeilen-Daten, wie Se:OnSold sie setzt).
+      Reihenfolge: erst Ton/Zählung, dann Buchung – deren SALE_SEEN zählt ab (kein zweiter Ton). Diag TON-EREIGNIS "… · als verkauft gebucht".
+      Liste "Aktiv" zeigt verkaufte Zeilen nicht mehr (ausser Einstellung showSold an).
+  (2) Verkauft: X grau, Tooltip "Schon verkauft – das Gold kommt per Post" (12 Sprachen), Klick ruft Se:Cancel nicht auf.
+  Tests: s640 (neu) PASS 14/14, 12 Sprachen, altes AH; Gegenprobe 0.65.633 FAIL 7. s2_sold an (1)/(2) angepasst (Gegenprobe 633 FAIL 2), s636 Schritt SALE_SEEN
+  an die Buchung angepasst (1 Ton, Zeile verkauft). s619/s623/s630 PASS.
+633a (NIEDRIG): "Seit deinem letzten Besuch ist 1 Auktion abgelaufen …" bzw. "sind n Auktionen …"; ebenso "1 Auktion läuft in den nächsten 2 Std. ab." (gleiche Funktion
+  K:LoginExpiryCheck). Weitere Zählzeilen mit "sind/wurden/haben %d" im Code gesucht: keine weitere. Test s641 PASS 6/6, 12 Sprachen; Gegenprobe 633 FAIL 2.
+633c (NIEDRIG, Verdacht, zu messen): Diag EINSTELLEN (ohne Entwicklermodus, letzte 10) je Einstellung: Item, Menge × Auktionen, Laufzeit (Std.), Stückpreis, erwartete
+  Gebühr, wirklich abgezogen (Gold vorher − nachher, Feld measured). Damit lässt sich 90c gegen 7c (Laufzeit?) mit dem nächsten Upload belegen. Test s642 PASS 6/6
+  (abgezogen = Geld vorher − nachher), altes AH PASS; Gegenprobe 633 FAIL 3.
