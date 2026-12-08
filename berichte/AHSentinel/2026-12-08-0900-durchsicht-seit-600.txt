@@ -4,7 +4,7 @@ Comfort 153, UI_Main 120, UI_Profit 114, TestRoutine 78, UI_Auctions 77, Forecas
 
 1. Locales: alle L["…"]-Texte der 12 meistgeänderten Dateien (UI_FarmLive, UI_MarketView, Tooltip, Books, Comfort, UI_Main, UI_Profit, UI_Auctions, Forecast,
    FarmSession, Fremd, AHAnalyzerPro) gegen enUS (A.EN, 3 143 Schlüssel) und 9 weitere Sprachen (je 3 144) geprüft (Skript): 0 fehlende Schlüssel. deDE = Schlüssel.
-2. Alte Clients (altes AH, SIM_LEGACY=1): alle 22 Tests der Versionen 0.65.616–0.65.628 (s616–s634) einzeln im alten AH gelaufen: 21 PASS. s617 (Gebühr-Warnung)
+2. Alte Clients (altes AH, SIM_LEGACY=1): alle 18 Tests der Versionen 0.65.617–0.65.628 (s616–s634, ohne s622) + s554 einzeln im alten AH gelaufen: 18 PASS. s617 (Gebühr-Warnung)
    FAIL 4 = Testfehler, kein Code-Fehler: im alten AH ist die Gebühr die eigene Schätzung (LegacyAH AH.EstimateDeposit, bis ein Faktor gelernt ist), der Test-Stub
    Sim.Deposit greift dort nicht. Test gilt jetzt nur dem neuen AH (Commit auf ahs-tests-vorab). C_Container mit Rückfall GetContainerNumFreeSlots (UI_FarmLive),
    Enum.AuctionHouseNotification nur wenn vorhanden (Comfort, nie geraten) – in Ordnung.
