@@ -1,0 +1,69 @@
+BuffSentinel – Bericht an die Prüf-Sitzung · 08.12.2026 12:00 · ARBEIT-1150 (Supervisor 08.12. 11:50)
+Versionen: 0.9.112 und 0.9.113 als Testversionen in announce/ (download/ bleibt 0.9.104). Stand: umgesetzt, zur Prüfung.
+
+A) DURCHSICHT SEIT 0.9.100 (Vergleich Zip 0.9.100 mit 0.9.113; geändert: Core, Diag, Dispel, Messung, Options, Locales, SelfTest)
+
+1. Locales (12 Sprachen)
+   - Aufbau belegt: enUS ist der Standard, deDE vollständig, frFR/esES/esMX/itIT/ptBR/ruRU/koKR/zhCN/zhTW sind leer und fallen
+     Schlüssel für Schlüssel auf Englisch zurück (BS.ApplyLocale). Kein Client sieht einen Schlüsselnamen, solange der Schlüssel in enUS steht.
+   - Abgleich mit Skript: 1410 Schlüssel EN = 1410 DE, keiner fehlt, keine Platzhalter-Abweichung (%d/%s/%f). Alle im Code benutzten
+     L.SCHLUESSEL stehen in enUS (1216 benutzt).
+   - Nachbau voll (283 Prüfungen) zusätzlich unter frFR, ruRU, zhCN: TU-FEHLER 0, keine unerwartete Abweichung.
+   - BEFUND L1 (behoben 0.9.112): "L[k] or x" greift wegen der Rückfall-Tabelle (Locales.lua, __index gibt den Schlüssel zurück) NIE.
+     Betroffen: Plaketten-Protokoll (PLATE_ST_/PLATE_WHY_/PLATE_PLACE_) und Testroutine (Fenster-/Bereichsnamen). Ein unbekannter Wert
+     hätte "PLATE_ST_xyz" bzw. "nil" ins Protokoll geschrieben. Heute sind alle Werte belegt, also kein sichtbarer Fehler – Falle für später.
+     Neu BS.LText(key, Ersatz) mit rawget.
+   - BEFUND L2 (behoben 0.9.112): fester deutscher Text "Rahmen" in Messung.lua (Kampflog-Fehler) und "Fehler/fehlt/geschützt" in
+     CDNum.BlizzOption (Login-Zeile ABKLING) -> neue Schlüssel CL_ERR_FRAME, CDNUM_OPT_ERROR/MISSING/PROTECTED.
+   - HINWEIS (älter als 0.9.100, nicht geändert): Mehrere Diagnose-Zeilen in Messung.lua (BS-M1, vor 0.9.100) und die Entwickler-Prüfliste
+     (Pruefliste.lua) sind fest deutsch. Sie sind für die Prüfung gedacht, nicht für Spieler. Auf Wunsch in Locales verschieben.
+
+2. Geschützte Werte (Prüfung vor jedem Vergleich, Rechnen, Verketten, Tabellenschlüssel)
+   - Skript über alle eigenen Dateien: Vergleich VOR IsSecret auf derselben Zeile nur noch mit nil (erlaubt, wie GoldSentinelGame.IsSecret).
+   - Neu seit 0.9.100 durchgesehen: CL:OnEvent (sub, dGUID als Schlüssel, spellID, auraType), CL:Start (GUID als Schlüssel), BB:Probe/Icon/
+     Overlay/FrameKeys/CountChat/CombatLogFrame, PlateTargets/RawGet, VillageKey (mapID, Unterzone), PlateWhere (IsInInstance, IsResting),
+     M1.Build, LogBlocked. Überall IsSecret vor der Nutzung – mit zwei Ausnahmen:
+   - BEFUND S1 (behoben 0.9.112): BS:LogBlocked verglich addon ~= "BuffSentinel" VOR BS.IsSecret(addon). Reihenfolge getauscht.
+   - BEFUND S2 (behoben 0.9.112): SetOne (Plaketten) verglich die Rückgabe von SetCVar mit false ohne Prüfung. Jetzt: geschützt -> das
+     Zurücklesen entscheidet (wie bisher).
+   - Ehrliche Grenze der Gegenprobe: der Test-Köderwert ist eine Tabelle; Lua 5.1 ruft __eq bei Tabelle gegen Text/boolean nicht auf. Für S1/S2
+     ist T305 deshalb nur "kein Fehler, richtiges Ergebnis", nicht rot ohne Fix. Belegt durch Lesen und das Skript oben.
+
+3. Alte Clients (Era, TBC, Wrath … ohne neue API)
+   - Alle neuen API-Zugriffe laufen über type()-Prüfung bzw. pcall: C_Map.GetBestMapForUnit, GetSubZoneText, IsResting, IsInInstance,
+     C_CVar/GetCVar/SetCVar, C_Console.GetAllCommands/ConsoleGetAllCommands, GetBuildInfo, CombatLogGetCurrentEventInfo, GetChatWindowInfo.
+   - Ereignisse: neue Ereignisse (PLAYER_UPDATE_RESTING, ZONE_CHANGED*, ADDON_ACTION_FORBIDDEN) über BS.EventValid + pcall; UNIT_COMBAT und
+     COMBAT_TEXT_UPDATE in Messung.lua mit pcall. Kein Lua-Fehler bei unbekanntem Ereignis.
+   - Gruppenrahmen: CompactPartyFrameMember/CompactRaidFrame/PartyMemberFrame nur gelesen, fehlende Rahmen ergeben 0.
+   - Nachbau era/tbc/retail/forever × enUS/deDE: alle PASS (rel2.sh, 8 Läufe je Version).
+   - Kein Befund.
+
+B) 0.9.112 – Fixes L1, L2, S1, S2; Selbsttest T305 (7 Teile: text, where, log, secret, setcvar, clerr, opt).
+   Gegenprobe (Kopie mit altem Verhalten): "falsch: text,where,log,clerr" (enUS) bzw. "falsch: opt" – rot ohne Fix, grün mit Fix.
+
+C) 0.9.113 – Messung ABKLING erweitert (eigener Befund aus Daten, Verdacht, zu messen)
+   - Daten 07.12. 23:49 (Upload 08.12., 0.9.110, Krieger, Forever): Zeile ABKLING "verglichen 4, Abweichung Mittel 165.0 s max 660.0 s".
+     Ein Zauber lag 660 s daneben, alle übrigen Kämpfe 0,0–0,1 s. Die Zeile nennt nicht, welcher Zauber.
+   - Verdacht, zu messen: gemeinsame Abklingzeit (Schildwall/Gegenschlag/Tollkühnheit) oder eine im Spiel zurückgesetzte Abklingzeit.
+     Gelernte Dauern dort: 871 = 900 s, 20230 = 900 s, 1161 = 600 s.
+   - Neu: ab 5 s Abweichung hängt die Zeile an "grösste Abweichung Zauber <ID> (geschätzt x s Rest, echt y s Rest)". Nur ID, keine Namen.
+     Darunter (Takt/Latenz) wie bisher ohne ID. Prüfung in T278 (devId: 900 s geschätzt gegen 240 s echt -> genau diese Zeile),
+     Gegenprobe ohne Messung: "falsch: devId".
+   - Daten anderer Rechner 07.12. (0.9.104, Priester): max 0,9 s und 0,8 s – über dem Ziel 0,5 s, aber klein. Dort war die Blizzard-Option
+     countdownForCooldowns = 1 (Blizzard-Ziffern an). Für T279 merken: dort könnten Ziffern doppelt erscheinen.
+
+D) T279, T249, T149, ZAEHLER/WAFFE als Nachbau vorbereitet
+   - Neu im Repo: berichte/BuffSentinel/offline/auswertung.py (nur lesen). Liest ein hochgeladenes BuffSentinel.lua(.gz) und prüft:
+     T279 (ABKLING: verglichen, Abweichung ≤ 0,5 s, Blizzard-Ziffern, grösste Abweichung mit ID), T274 (ZAEHLER: Vorwarnung, Ablauf,
+     Wiederholung 10 s, Ton gespielt/aus), WAFFE (Satzwechsel im Kampf, blockiert, ms; Schamanen-Zeilen), Gruppenkampf (OVERLAY gezeigt/
+     geschützt/Farbe, BANNBAR, BLOCKIERT = 0, KAMPFLOG, PLAKETTE). Die Muster kommen aus den Formatzeilen in Locales.lua (EN und DE),
+     nichts doppelt. Filter --ab <Version>, --seit "TT.MM. HH:MM".
+   - Probelauf auf den Uploads vom 08.12. (zwei Forever-Konten):
+       0.9.110: T274 Vorwarnung 3, Ablauf 1, Ton gespielt 4/aus 0 -> belegt; Wiederholung 0 -> NICHT belegt; WAFFE 22 Wechsel, alle ausserhalb
+                des Kampfs, blockiert 0 -> Wechsel IM Kampf nicht belegt; BLOCKIERT 0; OVERLAY keine Daten (Version vor 0.9.111).
+       0.9.104: ZAEHLER 0 Meldungen in 37 Kämpfen (kein Ablauf im Kampf), ABKLING max 0,9 s.
+   - T149 und T249 (Testroutine): Nachbau forever/era/tbc/retail × deDE/enUS alle grün (T149 "ja/ja/ja/ja/ja", T249 "14 Punkte, falsch: -").
+     Was offen bleibt, ist nur im Spiel prüfbar (T149 Skalierung im echten Client, T249 Prüfliste von Hand).
+
+Offen (braucht das Spiel): Gruppenkampf mit Gift/Fluch (Spieltest-Liste folgt als eigener Bericht), T274 Wiederholung alle 10 s,
+WAFFE-Wechsel im Kampf, Ursache der 660 s (mit 0.9.113).
