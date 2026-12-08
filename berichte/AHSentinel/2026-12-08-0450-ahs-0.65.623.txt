@@ -1,0 +1,22 @@
+AHSentinel 0.65.623 – FARM-UI1 Entwurf A (Leiste + Tooltip 1:1 nach Bild 2026-12-08-0009, Entscheid des Nutzers 01:12) – umgesetzt, zur Prüfung
+Zeit 04:50 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.622 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 63b4f875. FULL 887/0 (SHAPE_CHECK); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.622 (cmp).
+Geändert: UI_FarmLive.lua (Leiste + Tooltip neu), FarmSession.lua (Erfahrung der Sitzung: FS:XPBase/OnXP/XPRate, PLAYER_XP_UPDATE), 10 Locales (20 Texte), CHANGELOG.
+
+LEISTE: eine Zeile "Gebiet · n Min. | 8s 53c sicher | ~1g 20s Beute | 42s 65c /Std | ✉ 3g 20s", verschiebbar, Breite am rechten Rand ziehbar (220–900 px, je Figur
+  gemerkt, Standard 580 = alle 5 Teile passen in allen 12 Sprachen, gemessen). Zu schmal -> zuerst Post, dann Gebiet, dann je Std. weg; sicher und Beute bleiben immer.
+TOOLTIP (eigenes Fenster wie im Bild): Titel + "Gebiet · seit n Min.", 4 Abschnitte mit gelber Überschrift und Linie, Zahlen rechtsbündig in einer Spalte,
+  grün = sicher, grau mit ~ = geschätzt, Fusszeile Legende. Zeilen: Sicher: Gold, das du schon hast / Beute in den Taschen (geschätzt) / Zusammen (~) /
+  [Vorige Sitzung (n Min.), wenn vor ≤ 30 Min. beendet] · Gold / mit Beute (geschätzt) / Erfahrung (EP je Std.) · Beste Beute (Symbol, Name ×Stück, ~Wert, bis 3) /
+  "n Sachen ohne Preis" · Unterwegs: Post wartet / Auktionen laufen n (~Wert) / Stufe n in etwa (Zeit) – leere Zeilen und ein leerer Abschnitt fallen weg.
+QUELLEN: sicher/Beute/je Std. wie bisher (FS); Zusammen = sicher + Beute (Entscheid "genau so" – bisher nie zusammengezählt, psychologie.md); Erfahrung aus
+  PLAYER_XP_UPDATE während der Sitzung (Stufenaufstieg: Rest der alten Stufe + neue EP), je AKTIVE Std. ab 10 Min., Höchststufe ohne Zeile; Post wartet =
+  BK:Underway (unterwegs + Briefkasten, 30 s zwischengespeichert); Auktionen laufen = A.db.ownedEnds mit Ende in der Zukunft (Stand beim letzten Lesen im AH, ~).
+NACHGERECHNET (Test s621 mit den Zahlen des Bildes): sicher 853, Beute 12 000 (6×900 + 3×1200 + 2200 + 4×200), 12 Min. -> 4265/Std (42s65c), zusammen 12 853
+  (1g28s53c), mit Beute 64 265/Std (6g42s65c), 680 EP in 12 Min. = 3 400 EP/Std, (6667 − 1000) / 3400 × 3600 = 6000 s = "1 Std. 40 Min.", Post 20 000 + 12 000 =
+  3g20s, 7 Auktionen 120 000 = ~12g (abgelaufene nicht), 2 ohne Preis. 12 Sprachen PASS (kein Text gekürzt, Leiste passt). Gegenprobe 0.65.622 FAIL.
+ABWEICHUNGEN vom Bild (vom Spiel/den Daten erzwungen): (1) Leiste mit vollem Gebietsnamen ("Arathihochland"), im Bild "Arathi" – Kurznamen gibt es im Spiel
+  nicht; (2) Geldbeträge mit Kupfer, wo vorhanden ("42s 65c" statt "42s"), wie überall im Addon; (3) Legende in esES/esMX/itIT/ptBR/ruRU kürzer übersetzt, damit sie
+  in einer Zeile steht. Bild der Anordnung aus dem Nachbau (Textlagen gemessen): 2026-12-08-0450-farm-ui1-gebaut.png.
+Bisherige Tests angepasst: s554 (keine Taschen-Zeile mehr in der Leiste, Breite der Teile), s562 (Top-Beute jetzt im Tooltip, Zeilen passen). s550, s551, s555,
+  s577, s404 PASS. Leistung unverändert: nur Ereignisse, ≤ 1× je Sekunde, Tooltip rechnet nur beim Überfahren.
