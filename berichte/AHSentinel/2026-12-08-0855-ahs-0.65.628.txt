@@ -1,0 +1,13 @@
+AHSentinel 0.65.628 – BEUTE-1 Rest (Diag je Beute-Zeile: Quelle/Zeit) – umgesetzt, zur Prüfung
+Zeit 08:55 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.627 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 e2474166. FULL 896/0 (BESTANDEN 896, FEHLGESCHLAGEN 0); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.627 (cmp).
+Geändert: FarmSession.lua (FS:OnLoot), Books.lua (1 Zeile: Aufruf mit Quelle), Diag.lua (NODEV-Liste + "FARM-BEUTE"); CHANGELOG.
+
+BEUTE-1 Rest (NIEDRIG, 07.12. 17:48 "Wunsch nach Diag je Beute-Zeile (Quelle/Zeit)"): jede Beute, die die Farm-Sitzung zählt, schreibt Diag FARM-BEUTE
+  "Sitzung <n> · Item <id> ×<Menge> · Quelle Chat <loot|gather|quest> · <HH:MM:SS> · aktiv <s> s". Auch ohne Entwicklermodus (diagNoDev, die letzten 10),
+  im Entwicklermodus im normalen Diag. Keine Namen, nur Item-IDs. In der Testroutine keine Zeile.
+  Quelle: heute zählt die Sitzung nur die eigene Beute-Meldung im Chat (BK:OnLootMsg, CHAT_MSG_LOOT); "gather" = Meldung bis 6 s nach dem Sammeln
+  (Bergbau/Kräuter/Kürschnern), "quest" = bis 3 s nach Quest-Abgabe, sonst "loot". Taschen-Unterschied und LOOT_READY zählen nicht (keine weitere Quelle).
+  Nicht gezählte Meldungen (Händler/Post/Handel/AH offen, Herstellen) schreiben keine FARM-BEUTE-Zeile (sie stehen wie bisher in "BEUTE").
+Test s634 (neu): 3 Leinen geplündert -> "Quelle Chat loot"; 2 Erz nach Sammeln -> "Quelle Chat gather"; Uhrzeit + Sitzungs-Nummer in der Zeile; Händler offen
+  -> keine Zeile; 13 weitere -> höchstens 10 behalten. Gegenprobe 0.65.627: s634 FAIL 6 von 10 (keine FARM-BEUTE-Zeile); 12 Sprachen PASS; s554 31/31, s621 38/38 PASS.
