@@ -1,0 +1,43 @@
+Bericht GuildSentinel 0.9.67 – Meine Woche bei gleichem Namen auf zwei Heimat-Realms (08.12.2026 12:43)
+Auftrag: offen-guildsentinel.txt, EINGANG Bericht ARBEIT-1150 (Supervisor 08.12. 12:30): Befund "als Version mit Test + Gegenprobe
+beheben (MITTEL)". Status: umgesetzt, zur Prüfung.
+Discord: ja (announce/guildsentinel__guildsentinel-0.9.67.*). CurseForge: nein – download/ erst nach Annahme und um 18:00 (DL-ABN).
+GS-Repo: 5f1e33e. Zip md5 042bebf73e1986f27a84c41a2f5aec23, 74 Dateien (gleiche Dateiliste wie 0.9.66).
+
+Ursache (belegt, Bericht 08.12. 11:56, Nachbau): GetRealmName in WoW Forever seit ~21.11. leer. ns.CharKey (Core.lua) fand für den
+eigenen Namen zwei Schlüssel "Realm A|Name", "Realm B|Name" -> gab "|Name" zurück; MW:Chars blendete "|Name" aus (Name gibt es mehrfach)
+und isMe (MyWeek.lua:92) verlangte realmOf == leerer Realm -> kein "dieser Charakter", aktuelle Sperren unsichtbar.
+
+Änderung
+- Core.lua ns.CharKey, nur bei leerem Realm, mehreren Treffern, für den EIGENEN Namen:
+  1. nur Einträge mit gleicher Klasse (UnitClass, ändert sich nie). Passt keiner -> "|Name" (dritter Charakter gleichen Namens,
+     eigener Eintrag, nichts überschrieben).
+  2. darunter gleiche Stufe; passt keine (inzwischen aufgestiegen) -> alle mit gleicher Klasse.
+  3. dann der zuletzt gespeicherte (t), bei Gleichstand fest der kleinere Schlüssel.
+  Unverändert: ein Treffer -> dieser (0.9.64); mit Realm -> "Realm|Name"; Listen ohne Klasse (Bank-Charaktere = true, alte Einträge
+  ohne c) und fremde Namen -> "|Name" wie bisher (nichts geraten).
+- MyWeek.lua: "dieser Charakter" = Schlüssel, unter dem Scan speichert (key == Key()); "|Name" wird nicht ausgeblendet, wenn es der
+  aktuelle Schlüssel ist.
+- CHANGELOG DE/EN. Keine neuen Texte (Locales unverändert). Gemeinsame Dateien 7× byte-gleich mit shared/ (cmp).
+
+Tests (offline, Nachbau)
+- Neu test/run_realm2.lua, je Client 16001/11508/20505: 23 Prüfungen bestanden, 0 Fehlermeldungen:
+  Krieger auf Realm A + Magier auf Realm B, eingeloggt als Krieger 60 mit Raid-Sperre: gespeichert unter "Realm A|Brakko", Realm B
+  unverändert, alter "|Brakko" (aus 0.9.66) entfernt, genau ein "dieser Charakter" (oben, mit Sperre), 3 Einträge, nichts doppelt;
+  gleiche Klasse -> Stufe entscheidet (auch gegen neueren Eintrag); gleiche Klasse+Stufe -> zuletzt gespeichert; alles gleich -> fester
+  Schlüssel; Stufe passt nicht -> zuletzt gespeicherter Krieger, nicht der neuere Magier; keine Klasse passt -> "|Brakko", Magier und
+  Schurke unverändert, "|Brakko" sichtbar als "dieser Charakter" mit Sperre (4 Einträge); Einträge ohne Klasse -> "|Brakko";
+  mit Realm, ein Treffer, kein Treffer wie bisher; Bank (true) zwei Treffer -> "|Brakko", ein Treffer wie bisher; fremder Name -> "|Mira".
+- Gegenprobe mit dem Code von 0.9.66 (git 81dac0d), je Client: Daten unter "|Brakko", KEIN "dieser Charakter" (der Befund) – bestätigt.
+- Bestehender Test run_realmleer.lua Prüfung 3 ("zwei Realms -> |Name, beide unberührt", Einträge ohne Klasse) bleibt unverändert grün.
+  Zwischenstand: eine erste Fassung (ohne Klassen-Pflicht) machte genau diese Prüfung rot (hätte einen fremden Eintrag überschrieben)
+  -> Regel 1 "nur gleiche Klasse, sonst |Name" eingeführt.
+- test/run_alle.sh: 289 Läufe, 0 rot, 22 021 Einzelprüfungen bestanden, 0 fehlgeschlagen.
+  Abgleich: vorher 283 Läufe / 21 946; neu 6 Läufe (3× run_realm2 + 3× Gegenprobe) und 3×23 + 3×2 = 75 Prüfungen -> 22 021. Geht auf.
+- addon_check GuildSentinel-0.9.67.zip: "Lua-Syntaxprüfung mit: luac5.1 (Lua 5.1)" – OK, keine Warnung, kein FEHLER.
+
+Grenze (ehrlich): ohne Realm-Namen ist bei gleicher Klasse UND gleicher Stufe auf zwei Realms nicht zu unterscheiden, welcher es ist –
+dann gilt der zuletzt gespeicherte; die Sperren beider stehen dann in einem Eintrag. Verdacht, zu messen, ob das im Spiel vorkommt.
+
+Spieltest (in die Liste vom 08.12. 11:56 als Schritt 3 aufnehmen): mit einem Charakter, dessen Name auf zwei Realms existiert,
+/gs > Meine Woche -> genau dieser Charakter "· dieser Charakter" oben, Sperren wie /raidinfo.
