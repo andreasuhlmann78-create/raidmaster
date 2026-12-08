@@ -1,0 +1,36 @@
+ProfessionSentinel 0.9.106 – Lesbarkeit L1/L8 und ARBEIT-1150 Punkt 3 – umgesetzt, zur Prüfung
+Bezug: offen-professionsentinel.txt ARBEIT-1150 (08.12. 11:50) Punkt 3; Hinweis Lesbarkeit L1–L8 (auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt);
+ Abnahme 0.9.105 (12:30) gelesen. DL-ABN: nur announce/.
+
+Lesbarkeit – neue Prüfung tests/lesbarkeit_check.py (Teil der Projekt-Tests, Aufruf "python3 tests/lesbarkeit_check.py ProfessionSentinel"):
+ L1 Kontrast: jede feste Textfarbe in den eigenen Dateien (|cffRRGGBB; SetTextColor/AddLine/AddDoubleLine mit festen Zahlen) gegen den schwarzen
+    Tooltip-/Fenstergrund, Grenze Kontrastverhältnis 4,5:1 (WCAG 2.x, relative Leuchtdichte – messbar und belegt, nicht geschätzt); dazu
+    durchsichtige Schrift (SetAlpha < 0,9 auf Schriftzeilen: name/text/label/hint/…). Berechnete Farben (Ausdrücke) prüft das Skript nicht – von Hand.
+ L8 Schriftgrösse: keine Vorlage *Tiny / *ExtraSmall / *Small2, kein SetFont unter 10.
+ Befunde vor 0.9.106 (8):
+    L1 Locales.lua TAG_DE "|cffa335ee" (Kontrast 4,30) -> "|cffb048ff" (5,22, gleicher Lila-Ton, heller).
+    L1 UI.lua gelernter Rezeptname: Farbe "Qualität × 0,4 + 0,3" UND SetAlpha(0,6): von Hand nachgerechnet je Qualität (ohne Alpha) episch 4,48,
+       selten 4,61; mit Alpha 0,6 darunter (normal 0,42 Grau -> 3,9). Jetzt "× 0,4 + 0,33" ohne Alpha: episch 4,98, selten 5,12, schlecht 6,87.
+    L1 UI.lua 5× durchsichtige Schrift: Stufe gelernter Rezepte (0,6), Quellen-Hinweis gelernter Rezepte (0,7), Lehrer der anderen Fraktion Name/Stufe
+       (0,45) und Ort (0,6) -> volle Deckkraft. "Gelernt" zeigt weiter das Häkchen und das blasse Symbol, "andere Fraktion" das blasse Wappen und
+       der rote Zusatz "[andere Fraktion]" (unverändert).
+    L8 UI.lua Hinweis unter den Einträgen der Rezeptliste "GameFontNormalTiny" -> "GameFontNormalSmall". Danach: OK.
+ Gegenprobe: Farbe "|cff404040" eingesetzt -> "L1 Locales.lua:471 |cff404040 Kontrast 2.03", Rückgabe 1.
+ L2–L7 (nicht statisch prüfbar, Stand belegt):
+  L3 gleiche Zahl: Tooltip-Urteil, Gold-Liste, Marge im Berufsfenster und "Heute herstellen" rechnen alle aus Prices.Recipe/UI.Profit (eine Rechnung;
+     T306/T314/T315). L4 Summen: Plan "Noch zu kaufen" = AD.Shopping-Summe (T309), Sniper-Budget = Σ Menge × Max-Preis (T307).
+  L7 unsicher/alt: unsichere Daten (pr.flag) -> kein Gewinn (UI.Profit nil -> "?"), AHledger-Werte nie für Kauf/Sniper (T250), Flut -> "Jetzt nicht".
+  L2, L5, L6 brauchen Bilder aus dem Spiel – auf die Spieltest-Liste (stand-aktuell.md).
+ Bild-Hinweis: die Rezeptliste-Zeilen wurden mit dem grösseren Hinweis nicht nachgemessen (Attrappe) – im Spiel prüfen, ob die Zeile den Text noch fasst
+ (Breite 104 px, "…" bei Überlänge, kein Umbruch).
+ARBEIT-1150 Punkt 3, weitere Punkte:
+ - Gilden-Sync-Tag ohne Realm: ProfessionSentinel hat KEINEN eigenen Sync (kein SendAddonMessage/RegisterAddonMessagePrefix in den eigenen Dateien,
+   gesucht). Gilden-Daten liest PS nur aus GuildSentinel: Guild.lua GU.FindGuild nimmt den Eintrag "<Realm>|<Gilde>" und bei leerem Realm (Forever)
+   den einzigen passenden – Mitglieder je Kurzname einmal (PS-REALM, angenommen). Nichts zu tun; der Sync-Tag gehört GuildSentinel.
+ - "AH ~Preis": in den Aufträgen und Berichten nicht auffindbar (nur als Stichwort in meiner eigenen stand-aktuell.md). Frage an den Supervisor: was
+   ist gemeint? Bis dahin nicht umgesetzt (nicht raten).
+ - PS-TQ1 a) mit echten Daten und MITTEL 2/4: nächste Arbeit (folgt mit eigenem Bericht).
+Hinweis Tests: run_offline retail zeigt seit heute Mittag 247 statt 248 bestanden (54 statt 53 nicht automatisch) – auch OHNE die Änderungen von
+ 0.9.106 (git stash, gleiches Ergebnis) -> ein Fall hängt vom Datum/der Uhr ab; Ursache folgt (Verdacht, zu messen), kein Fehler.
+Tests: run_offline forever 270/0, era 251/0, retail 247/0, forever --lua51 270/0; check_actions OK; gen_locale_keys OK (630); yield_check OK;
+ lesbarkeit_check OK; Smoketest: AUTOTEST OK forever/era/retail; addon_check: OK. md5 announce-Zip (Release v0.9.106, Repo 177ef95): 465b31957c78810395741b2db31053ce.
