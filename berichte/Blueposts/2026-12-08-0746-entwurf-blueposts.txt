@@ -1,0 +1,75 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe "Blueposts", Lauf 08.12.2026 07:46 MEZ (06:46 UTC). Letzter Stand: 07.12.2026 21:50 MEZ.
+Quellen: Hotfix-Post US 2403040/20 direkt gelesen (Blizzard-Forum), gegengeprüft mit bluetracker.gg (EU 639885,
+Kopie 08.12. 01:38 UTC) und Wowhead-Bluetracker (Suchtreffer). classicwowforever.com nicht freigegeben;
+wowforeverinfo.com / theforeverera.com nur alte Kopien (07.12. 07:3x UTC).
+Keine Schwere HOCH. Nichts zu Auktionshaus, Einzahlung, Post, Händlerpreisen, Addon-API/Interface, Chat, Gilde,
+Schliesskassetten-Fix oder Rückkehr der Schurkengifte zu BoE.
+
+NEUER POST
+A) Kaivax #20, "WoW: Forever Hotfixes – December 7, 2026", 08.12.2026 01:19 UTC (US-Datum 07.12.)
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/2403040/20
+   (EU: https://eu.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-7-2026/639885)
+   In eigenen Worten:
+   - Klassen: Class Tuning Welle 2 ist jetzt AKTIV (angekündigt in 2438971). Werte wie angekündigt, direkt gelesen:
+     Druide Wildheit: Zermalmen (Maul) Bedrohung 1.2 (vorher 1.75), Aufschlitzen Waffenschaden-Bedrohung 1.5 (3.33),
+     DoT-Bedrohung 2.3 (3.33), Primal Bite 2.1 (3); Aufschlitzen 20 % Waffenschaden je Stapel (10 %);
+     Natürliche Reaktion 2–10 % Ausweichen; Dickes Fell 1/2/3 Rüstung je Stufe.
+     Paladin: Rechtschaffener Zorn +80 % Bedrohung (+33 %); Seal/Judgement of Fury, Heiliger Schild ca. -18 % Schaden;
+     Seal of Fury 100 % Absorption (50 %); Improved RF 4/8/12 %; Heiliger Schock +20 % Heilung, Oath of Light ca. +50 %.
+     Priester: Schattenwirken 3 %/Stapel (2 %), Improved Mind Flay 18/25 % (10/20 %).
+     Schurke: Ausweiden +11 %, Tödliches Gift +35 %, Sofort wirkendes Gift +20 %, Erdrosseln/Blutung +18 %,
+     Verstümmeln 100 % (+50 % gegen vergiftete Ziele), Aggression 10/20/30 %, Blutsturz 145 %/210 % (Dolch),
+     Boot Knife verbilligt nächsten Finishing Move um 10 Energie, Death Mark Obergrenze +50 %.
+     Schamane: Call of Thunder -50 % Mana Blitzschlag/Kettenblitz, Lightning Mastery 2 min, Maelstrom Weapon
+     +1–9 % Zaubertreffer und +3–15 % Blitzschlag-Schaden je Stapel.
+     Zusätzlich: einige Priester- und Jäger-Talente aus früher Entwicklung waren fälschlich wählbar -> entfernt,
+     Punkte zurückerstattet (Talente nicht genannt).
+   - Dungeons: Seelengebundene Boss-Beute (auch Düsterbruch-Tribut-Truhe) nur noch für Spieler, die beim Kill dabei waren.
+   - Gegenstände: Trank des Dämonentötens / Trank des Wildtiertötens geben jetzt die Fernkampf-Angriffskraft gegen
+     Dämonen/Wildtiere (vorher nicht); Draconic Infused Emblem; Whitemane's Chapeau; Anzeigefehler Waffenkunde.
+   - Berufe: Schneiderei – Muster: Cenarische Kräutertasche war bei Mishta (Silithus) nicht sichtbar, jetzt behoben.
+   - Quests: "A Taste of Flame" (Mauser für alle in der Gruppe), mehr Bussarde für Ödland-Reagenzien-Quests.
+
+BEWERTUNG JE PROJEKT (Vorschläge – Supervisor entscheidet, ob sie in offen-*.txt kommen)
+
+1) ThreatSentinel – BP-2026-12-08-1 (NIEDRIG, Messauftrag jetzt fällig)
+   Nachfolger von Vorschlag 1 im Entwurf 04.12. 21:51 (nicht übertragen; grep auftraege/ThreatSentinel: kein BP-12-04).
+   Druiden-Bedrohung ist jetzt AKTIV gesenkt. ThreatSentinel 2.5.34 liest Bedrohung aus dem Client, keine festen
+   Multiplikatoren (grep 1.75/Maul/Lacerate in den .lua ohne Locales: kein Treffer) -> Anzeige bleibt richtig.
+   Betroffen nur der Rat DEFICIT_DRUID "Zermalmen reicht"/"Maul is enough" (Locales.lua Z. 21/808; Threat.lua Z. 78,
+   Core.lua Z. 588, TestMode.lua Z. 44). Ob der Rat noch stimmt: Verdacht, zu messen (Bär-Bedrohung je Kampfsekunde
+   nach 08.12. 01:19 UTC gegen vorher; Aufschlitzen hat jetzt mehr Schaden, aber weniger Bedrohung je Schaden).
+   Paladin: RF-Erkennung über Aura 25780 (Core.lua Z. 786, Meter.lua Z. 170) unverändert gültig; nur Wert +80 %.
+   Test T-BP-2026-12-08-1: Testmodus Druide mit Rückstand zeigt einen Rat, der zur Messung passt; Messwerte im Bericht.
+
+2) BuffSentinel – BP-2026-12-08-2 (NIEDRIG, Hinweis)
+   Nur Werte geändert. 0.9.104 Data/Shaman.lua Z. 42–45/93: Maelstrom-Hinweis ab 5 Stapeln bleibt sinnvoll
+   (je Stapel jetzt mehr Blitzschlag-Schaden). Schattenwirken/Gifte: nur Werte, BuffSentinel prüft Vorhandensein.
+   Entfernte Priester-/Jäger-Talente (nicht genannt): falls ein Eintrag mit talents={…} auf ein solches Talent
+   prüft, wäre er nach dem Rückerstatten still inaktiv -> nur beobachten, kein Fehler belegt.
+   Test T-BP-2026-12-08-2: Talentprüfung mit fehlendem Talent erzeugt keinen Lua-Fehler und keinen Fehlalarm.
+
+3) ProfessionSentinel – BP-2026-12-08-3 (NIEDRIG, keine Datenänderung nötig)
+   Data_Forever.lua Z. 1243 (Cenarische Kräutertasche, Muster 22310, Händler 15179 Mishta) und Z. 8006 (Mishta)
+   stimmen schon. Das Muster ist jetzt wirklich kaufbar (Ruf Zirkel des Cenarius, fa=609 fr=4 wie hinterlegt).
+   Kein Auftrag; nur falls ProfessionSentinel "Händler: nicht verfügbar" o. ä. gemessen hatte, das zurücknehmen.
+
+4) AHSentinel – BP-2026-12-08-4 (NIEDRIG, Markthinweis)
+   Trank des Dämonentötens / des Wildtiertötens wirken jetzt für Jäger (Fernkampf-AK) -> Nachfrage/Preis kann steigen
+   (Verdacht, zu messen). Cenarische Kräutertasche: Muster jetzt erhältlich -> mehr Angebot, Preis kann fallen
+   (Verdacht, zu messen). Keine Regel ins Gehirn, nur messen.
+
+5) RaidMaster/Discord – NIEDRIG (Hinweis)
+   Seelengebundene Boss-Beute nur für Anwesende beim Kill (bisher Dungeons). Falls der Bot/Uploader Beute-Regeln
+   erklärt: passt. Raid-Öffnung bleibt 09.12. 15:00 PST / 10.12. 00:00 MEZ (kein neuer Post).
+
+6) LevelPilot – NIEDRIG: Quest-Fixes "A Taste of Flame" und Ödland-Bussarde; kein Code-Einfluss erwartet (nicht gelesen).
+7) GuildSentinel: nichts.
+
+TERMINE
+- Class Tuning Welle 2: ERLEDIGT, aktiv seit 08.12.2026 01:19 UTC (Kaivax #20).
+- Weiter offen: Schliesskassetten-Fix, Rückkehr Schurkengifte/Blendungspulver zu BoE, Raid-Öffnung 09./10.12.
+
+Stand nachgeführt in research/blueposts-stand.md. Kein Eintrag in auftraege/, kein Log, keine Nachrichten (Regel 14.11.).
