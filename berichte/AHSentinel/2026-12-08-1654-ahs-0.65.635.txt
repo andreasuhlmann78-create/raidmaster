@@ -1,0 +1,15 @@
+AHSentinel 0.65.635 – 619d Ursache behoben: Stufe der Items ohne globales GetItemInfo – umgesetzt, zur Prüfung
+Zeit 16:54 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.634 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 5ff42f1e. FULL 905/1 – einziger Fehlschlag s644 = Test der nächsten Version 0.65.636 (TON-WEG), auf 0.65.635 erwartungsgemäss rot; addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.634 (cmp).
+Geändert: nur Waves.lua (W:ReqLevel, 2 Zeilen + Kommentar); CHANGELOG.
+
+Beleg (Bericht Upload 15:42): MA4 15:17:06 "7708 Items, ohne Stufe 0 · gespeichert 0", alle Bänder 0 Items. Der einzige Weg in W:ReqLevel, der nil liefert, ohne zu zählen und
+  ohne zu speichern: kein GetItemInfo. Waves.lua nutzte nur das globale GetItemInfo; WoW Forever (Interface 16001) hat nur C_Item.GetItemInfo.
+Jetzt: Rückfall auf C_Item.GetItemInfo (wie die übrigen Dateien); fehlt beides, wird das Item als "ohne Stufe" gezählt (sichtbar in MA4, Neuversuch nach 10 Min.).
+  Die Drossel A:ItemInfoAllowed gilt weiter (höchstens 50 Server-Anfragen je Sekunde); gelesene Stufen werden gespeichert (db.reqLevel).
+  Erwartung im Spiel: erste MA4-Zeile nach dem Laden mit "ohne Stufe" > 0 (Item-Cache kalt, Neuversuch), danach gespeichert ≈ Items; "belegt" erst nach 5 Tagen mit Scans
+  (Tagesmedian je Band) – die Anzeige "0 von 5 Tagen" zählt ab jetzt hoch.
+Test s643 (neu): ohne globales GetItemInfo -> Stufe 27 über C_Item, gespeichert, Band 26-45; ohne beides -> nil und gezählt. PASS 8/8, 12 Sprachen, altes AH; Gegenprobe
+  0.65.634 FAIL 4. s243, s367 (MR4) im FULL.
+Nicht geändert (gleiche Ursache, Entscheid Supervisor – Werte können sich ändern): bare GetItemInfo in API.lua:692, Books.lua:1277, DEWindow.lua:240, RaidSupply.lua:138/141,
+  Sync.lua:381, UI_MarketView.lua:712/890.
