@@ -1,0 +1,31 @@
+SPIELTEST-LISTE AHSentinel (A3, ARBEIT-0848) · 08.12.2026 08:48 · für Version 0.65.628 (oder neuer)
+Ein Durchgang, ca. 45 Min. Entwicklermodus AUS lassen (alle Messzeilen speichern seit 0.65.625–628 auch ohne Modus). Am Ende Ausloggen + Upload.
+Je Schritt: TUN · SOLL · erledigt damit.
+
+ 1. Vorbereitung: 0.65.628 installieren, einloggen.
+    SOLL: genau 1 Begrüssungszeile im Chat, keine Lua-Fehler. · Grundlage für alle Schritte.
+ 2. Verkauf im offenen AH: 1 billiges Stück (z. B. 1 Stoff) knapp unter dem günstigsten Angebot einstellen, AH offen lassen und warten, bis es verkauft ist.
+    SOLL: genau 1 Münzton und Chat "Verkauft: …". · TON-622 (sonst belegen TON-EREIGNIS/TON-CHAT im Upload, welches Ereignis kam).
+ 3. Gegenfall: eine eigene Auktion selbst abbrechen.
+    SOLL: KEIN Münzton. · TON-622 (kein falscher Alarm).
+ 4. Verkauf ausserhalb des AH: noch 1 Stück einstellen, AH schliessen, weggehen, bis die Verkaufsmeldung kommt; danach Briefkasten.
+    SOLL: 1 Münzton (bei der Meldung oder spätestens am Briefkasten), nie 2. · TON-622 / TON-VERKAUF1 + SK1-POST-Messzeile beim Schliessen des Briefkastens.
+ 5. Farmen 5–10 Min.: Gegner töten und plündern, dazu 1× Bergbau oder Kräuter. Bild der Leiste "Farmen live" und ihres Tooltips.
+    SOLL: in der Leiste steht jedes Wort direkt an seinem Betrag ("8s 53c sicher"), Abstand nur zwischen den Paaren; im Tooltip "Zusammen" hervorgehoben.
+    · 623a, 623b, BEUTE-1 (Messzeilen FARM-BEUTE mit Quelle loot/gather).
+ 6. Kaufen › Einkauf: Maus auf ein Item mit roter Zeile "Gewinn: −… / Stück". Bild.
+    SOLL: darunter graue Zeile "= <bester Weg> (<Weg>) − Preis <Preis>". · 619b.
+ 7. Hauptfenster "Bevor du gehst". Bild, dann auf einen Item-Knopf klicken.
+    SOLL: 3 Items mit Anzahl und Preis + "… und n weitere"; Zeile "liegen in: …"; Klick öffnet das Item in Verkaufen › Einstellen. · 619e.
+ 8. Kaufen › Sniper öffnen. Bild.
+    SOLL: Zeile "Kaufen mit: Mausrad" vollständig lesbar, Tabelle darunter, nichts überlappt. · Sniper-Zeile (622).
+ 9. Verkaufen › Einstellen: Item mit hoher Einstellgebühr (z. B. Waffe mit hohem Händlerpreis) wählen, dann ein anderes Item.
+    SOLL: Warnung nennt Gebühr, Item und Preis; beim Itemwechsel neu berechnet oder weg. · 610h/619 (FEE-ASK-Messzeile).
+10. Markt öffnen, Kopfzeile "Marktrichtung je Stufe". Bild.
+    SOLL: Zahl der Tage > 0 oder klare Angabe; im Upload Messzeile MA4. · 619d.
+11. Zwei Vollscans direkt nacheinander (AH offen, sonst nichts tun).
+    SOLL: kein spürbares Ruckeln; Messzeilen VOLLSCAN/Speicher. · T459, SP1 (b), SN-LAG2, Prüfliste VOLLSCAN-2X (0.66.0).
+12. Prüfliste 0.66.0: Beruf mit vielen Rezepten öffnen (Schneiderei), Maus 3 s auf ein Rezept (TT-REZEPT); AH › Meine Auktionen sofort nach /reload
+    "Aktualisieren", Maus auf "Abbrechen" (ABBRECHEN-GRAU); zuletzt "/ahs testroutine alles" (TR-ALLES, nichts anklicken). Dann Ausloggen + Upload.
+    SOLL: Prüfliste zeigt die Punkte erledigt; Testroutine 0 FEHLER. · 0.66.0-Prüfliste Teil 1 (siehe A4).
+Bilder und Upload wertet der Supervisor aus. Keine Namen in Bildbeschreibungen nötig.
