@@ -1,0 +1,29 @@
+ProfessionSentinel 0.9.105 – umgesetzt, zur Prüfung
+Bezug: offen-professionsentinel.txt REZEPTDATEN-ENTWURF 08.12. (Supervisor 08:58 freigegeben zum Zusammenführen), HINWEIS HERSTELL-SPITZE1 (08.12. 06:45),
+ CLIENT-PRÜFUNG /dump (07.12. 16:29/16:52 – zur Kenntnis, kein Auftrag). DL-ABN: nur announce/.
+
+Rezeptdaten: Branch entwurf-2026-12-08 (4c97df3) per Vorspulen auf main übernommen (Nachfahre von 4472f54 = 0.9.104, keine Zusammenführung nötig),
+ unverändert: 11 Dateien (Data_Forever/Era/Retail, TOC×4 0.9.105, Retail-TOC 120107, Core ns.VERSION, CHANGELOG EN/DE, snapshot.json). Inhalt wie im
+ Entwurf berichte/Rezeptdaten/2026-12-08-0800-entwurf-rezeptdaten.txt. Retail-TOC 120107 bleibt "Verdacht, im Retail-Client zu bestätigen" (Entwurf).
+ Ältere Entwurfs-Branches (11-24 … 12-07) NICHT gelöscht (nur mit Bestätigung des Nutzers).
+
+HERSTELL-SPITZE1 – gleiche Regel wie AHSentinel 0.65.624 (Comfort.lua K:CraftSpike, gelesen):
+ - PriceSource.lua PS.CraftSpike(itemID): Angebot = AHSentinel GetCurrent (eigener letzter Scan), Marktwert = OwnMarketValue, sonst GetMarketValue
+   (die alten öffentlichen Funktionen, laut API.lua Z. 9 unverändert). Spitze nur bei Angebot > 1,5 × Marktwert (PS.CRAFT_SPIKE_X); Abzug je Stück
+   = (Angebot − Marktwert) × (1 − AH-Anteil) (PS.CutPct). Ohne Angebot/Marktwert/AHSentinel: keine Spitze (nie geraten).
+ - Prices.lua P.Recipe: nur beim AH-Verkauf (valueSource "ah", nicht gebunden; "Lohnt bis" nur auf dem Weg Wiederverkauf) sinkt der Verkaufswert um
+   Abzug × Stück je Herstellung (gerundet) -> pr.net, pr.bestNet und alles, was daraus rechnet (Tooltip, Gold-Liste, Marge im Berufsfenster,
+   "Heute herstellen" / TodayCrafts) rechnen gleich; auch der beste Weg von AHSentinel (PS.BestWay, Weg AH) wird um den Abzug gekürzt. ≤ 0 -> "Heute herstellen" nimmt nur net > 0 (Today.lua Z. 99) -> keine Zeile.
+   Händlerware und Entzaubern: keine Spitze.
+ - Tooltip: Zeile "Preisspitze: Angebot 19s 90c, Marktwert 6s 93c – Gewinn zum Marktwert gerechnet" (Platz der Marktlage-Zeile, Tooltip nicht länger;
+   Flut geht vor).
+ - Zahlen des Spiels: (19s 90c − 6s 93c) × 0,95 = 12s 32,15c Abzug je Stück -> +15s 46c wird +3s 14c (AHS: ~+3s 14c).
+ Test T315 (Abzug 1232,15; 15s46 -> 314; Grenze genau 1,5 × keine Spitze, 1 Kupfer mehr Spitze; ohne Marktwert / ohne AHSentinel keine; im Rezept
+ mit 2 Stück je Herstellung Abzug 2464 genau vom Gewinn; Tooltip-Zeile; riesige Spitze -> Gewinn ≤ 0; Händlerware ungekappt).
+ Gegenprobe ohne die Regel in Prices.lua -> FEHLER "Gewinn 3582 -> 3582 (Abzug nil, soll 2464)".
+CLIENT-PRÜFUNG /dump: zur Kenntnis (Interface 16001, GetNumTradeSkills fehlt -> modernes Berufsfenster, GetMerchantItemCostInfo/-Item vorhanden). Kein
+ Code geändert.
+Tests: run_offline forever 270/0, era 251/0, retail 248/0, forever --lua51 270/0; check_actions OK; gen_locale_keys OK (630); yield_check OK;
+ Smoketest: AUTOTEST OK forever/era/retail; addon_check: OK. md5 announce-Zip (Release v0.9.105, Repo a4cfdfa): fb1539464f9cdb4b218ac4bb37dfd378.
+Abnahme im Spiel: Produkt mit Preisspitze (z. B. Grüne Leinenarmschienen, Angebot > 1,5 × Marktwert) -> Tooltip "Preisspitze …", Gewinn wie AHSentinel;
+ "Heute herstellen" ohne Scheingewinn.
