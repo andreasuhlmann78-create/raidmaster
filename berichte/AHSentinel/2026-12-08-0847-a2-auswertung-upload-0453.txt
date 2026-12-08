@@ -1,0 +1,29 @@
+BERICHT AHSentinel – A2 Auswertung Upload 08.12. 04:53 (ARBEIT-0848) · 08:47
+Projekt-Sitzung AHSentinel. Datei: goldsentinel-daten aktuell/DESKTOP-NVITMSE/forever (AHSentinel.lua, 29,7 MB entpackt), mit lua5.1 gelesen. Keine Namen.
+Lief: 0.65.622 (diagExport "AHSentinel-Protokoll v0.65.622 · 08.12. 04:53:28"), Client deDE, Forever 1.60.1, Geschützte Werte ja, Entwicklermodus AUS
+(db.diag 0 Einträge -> nur diagNoDev und diagExport auswertbar).
+
+1. Was FEHLT, weil 0.65.622 lief (nicht wegen eines Fehlers):
+  - FEE-ASK, SK1-POST, UNTER30, AHL-ABSATZ, FLIP-LERNT, DE-GETEILT, TON-CHAT/TON-EREIGNIS/TON-ZAEHLER: diese Arten speichern ohne Entwicklermodus erst ab 0.65.625
+    (NODEV-Liste), MA4 ab 0.65.626, FARM-BEUTE ab 0.65.628. Im Upload daher keine dieser Zeilen.
+  - HAENDLER: vendorPrices vorhanden (wie 00:01), nichts Neues.
+  - waechterEcht vorhanden (Feld seit 0.65.621) – Inhalt nicht Teil von A2.
+2. 619d: db.reqLevel 0 Einträge, db.ma4log 0 Einträge – wie im Upload 03:05. Ursache weiter offen; Beleg kommt mit Diag MA4 (ab 0.65.626, auch ohne Entwicklermodus).
+3. Verkauf 04:47 Seidenstoff (TON-622) – NEUER BELEG (1 Fall, Verdacht, zu messen):
+  - Eingestellt 04:47:11 (saleObs.pending[4306]: t 04:47:11, 1 Stück, u 197, dep 7; Buchung fee 7 zur selben Zeit).
+  - diagNoDev ABBRECHEN [08.12. 04:47:54]: "AUCTION_CANCELED auctionID 507193256 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene ja".
+    Die Nutzerin/der Nutzer hat nichts abgebrochen; 43 s nach dem Einstellen = Zeitpunkt der Verkaufsmeldung im Bild 04:47. "eigene ja" heisst: die auctionID stand
+    in der EIGENEN Auktionsliste (Se.owned). Kein Abbruch angefragt (pendingCancel nil).
+  - Kein Verkauf gebucht (books.log endet mit fee 4306; saleObs.pending[4306] weiter offen) – passt zu "keine Zeile Verkauft:" im Bild.
+  -> Verdacht, zu messen: WoW Forever meldet den Verkauf einer eigenen Auktion (AH offen) als AUCTION_CANCELED mit der echten auctionID – wie schon beim eigenen
+     Sniper-Kauf belegt (AHS-SN-CAN1, 27.11.). Damit gäbe es einen Auslöser OHNE geschützten Text.
+  -> Vorschlag (nicht gebaut, Entscheid Supervisor): Münzton (und Diag) bei AUCTION_CANCELED, wenn die ID in der eigenen Auktionsliste steht UND kein eigener Abbruch
+     offen ist (Se.pendingCancel leer, keine CancelAuction in den letzten 15 s). Bau nur in Comfort.lua (SS:OnNotify bekommt AUCTION_CANCELED schon seit 0.65.625;
+     liest Seller-Zustand nur, Seller.lua bleibt unverändert). Gegenfall: Abbruch durch den Spieler (pendingCancel gesetzt) -> kein Ton. Gilt nur bei offenem AH;
+     ausserhalb bleibt AUCTION_HOUSE_SHOW_NOTIFICATION (625) bzw. SALE_SEEN. Bestätigung mit 0.65.625+ über TON-EREIGNIS (zeigt AUCTION_CANCELED mit Zeit).
+  - Weitere ABBRECHEN-Zeilen 04:27:46–47 (9×, "eigene nein · während Vollscan ja") sind fremde Auktionen während des Vollscans (bekannt, AHS-CAN2), kein Bezug.
+4. Farmen-Sitzungen: books.farmSess 21 Sitzungen (17 in der Liste), letzte Nr. 19: 07.12. 23:39–23:49, Scharlachrotes Kloster, aktiv 564 s, 0 Items, Gold 0,
+   Ende "Ladebildschirm". Keine Sitzung zwischen 03:05 und 04:53 – BEUTE-1 nicht auswertbar (Diag FARM-BEUTE erst ab 0.65.628).
+5. Sonst: DATEN-Z0 04:28:43 (7203 Items, AHledger 99 %), Gehirn-Parameter gültig (3000 Items), PRUEFSTEIN 0 Fälle unten/oben (300 offen), B1-MESSUNG 03:05 (9 Post-Fälle).
+Ergebnis: Upload bestätigt TON-622 (kein Ton, kein Verkauf erkannt) und liefert einen möglichen Auslöser ohne Text (AUCTION_CANCELED eigene ID). Rest braucht 0.65.625+.
+"umgesetzt, zur Prüfung" – Bewertung beim Supervisor.
