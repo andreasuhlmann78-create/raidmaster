@@ -1,39 +1,37 @@
-# Stand GuildSentinel – 27.11.2026 18:20 · Version 0.9.66 (Discord, angenommen, im Spiel abgenommen 27.11. 11:19); CurseForge 0.9.66 hochgeladen 18:04 (Datei-ID 9850937)
+# Stand GuildSentinel – 08.12.2026 11:58 · Version 0.9.66 (Discord + CurseForge, auf curseforge.com sichtbar, Supervisor 08.12. 11:48)
 
 ## Gerade in Arbeit
-- GS-CF3 umgesetzt, zur Prüfung: Bericht 2026-11-27-1820-curseforge-0.9.66.txt. download/ = nur GuildSentinel-0.9.66.zip
-  (md5 1f5a743a9f920e0216cca17aafbae885, gleich wie announce/), 0.9.61 entfernt (Commit b704b3d0).
-- Workflows zu b704b3d0: CurseForge-Upload success, Addon-Prüfung success; Discord-Prüfung success (nachgetragen).
-  uploaded.json GuildSentinel endet mit 0.9.61, 0.9.66.
+- ARBEIT-1150 umgesetzt, zur Prüfung: Bericht 2026-12-08-1156-arbeit-1150.txt.
+  1. README-Link auf download/GuildSentinel-0.9.66.zip (0.9.61 nicht mehr verlinkt).
+  2. Spieltest-Liste 0.9.66 (8 Schritte) im Bericht – wartet auf den Durchgang des Nutzers.
+  3. Durchsicht: Tests 283 Läufe / 0 rot / 21 946; Locales 9× fehlend 0 Fehler 0; shared 7× byte-gleich.
+     BEFUND Meine Woche: gleicher Name auf zwei Realms + leerer Realm -> kein "dieser Charakter", aktuelle Daten unsichtbar
+     (gemessen, Nachbau). Verdacht niedrig: Professions.lua:265/:1047 GetRecipeInfo ohne pcall. Wartet auf Auftrag.
+- GS-CF3 (27.11.) und GS-REK1 (Supervisor 28.11.: im Betrieb bestanden) erledigt laut Supervisor.
 
 ## Nächste Schritte (Reihenfolge)
-1. Sichtbarkeit von 0.9.66 auf curseforge.com bestätigen (Seite für diese Sitzung gesperrt -> Nutzer/Supervisor).
-2. README-Link auf download/GuildSentinel-0.9.66.zip umstellen – zeigt noch auf die entfernte 0.9.61 (Link führt ins Leere).
-   Laut Auftrag erst nach Sichtbarkeit; Vorschlag im Bericht: sofort umstellen. Wartet auf Entscheid.
-3. Bei jedem "repo": offen-guildsentinel.txt lesen, neue Aufträge umsetzen.
-4. Ingametest 0.9.66 (Einladung fremder Gilde -> keine Antwort; "ginv?" -> Antwort+Fragen; Einlog-Zeile; Meine Woche; Testroutine mit
-   vorher angeschaltetem Testmodus; Bank-Charakter; SEITE-Zeile im Protokoll).
-5. Offen: Entscheid T270 250 statt 500 Mitglieder; FRAGE L5 (reine Gegenstands-Tooltips).
+1. Bei jedem "repo": offen-guildsentinel.txt lesen; kommt ein Auftrag zum Befund Meine Woche, als 0.9.67 umsetzen
+   (Vorschlag: bei leerem Realm den Treffer mit höchstem t statt "|Name"), Test mit zwei Realms + Gegenprobe 0.9.66.
+2. Rückmeldung Spieltest-Liste auswerten.
+3. Offen: Entscheid T270 250 statt 500 Mitglieder; FRAGE L5 (reine Gegenstands-Tooltips).
 
 ## Offen beim Nutzer
-- CurseForge-Seite: ist GuildSentinel 0.9.66 sichtbar? README-Link sofort umstellen?
-- Ingametest; bestätigen, ob am 25.11. der Testmodus vor der Routine an war (Ursache GS-R1 nach dem Ende).
-- GS-TAINT1: Knopf "Ränge im Spiel bearbeiten" drücken, Fehlerliste ansehen.
+- Spieltest-Liste 0.9.66 (Bericht 08.12. 11:56) in einem Durchgang.
+- T270 / L5.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 27.11. 13:14: Wecker (geplante Nachricht in dieser Sitzung) auf 18:00 für GS-CF3 – ausgelöst 18:01, ausgeführt.
-- 27.11. 11:21: GuildSentinel 0.9.66 heute 18:00 auf CurseForge; "Marktdaten teilen" bleibt unter "Daten & Abgleich".
+- 08.12. 11:43 (über Supervisor ARBEIT-1150): "versorge alle mit Arbeit".
 
 ## Wichtig zu wissen
-- 0.9.66: Rc:Classify (invite/apply/maybe), Rc.INVITE/APPLY/YOURS, Rc.HasWord/Lower, Rc:CleanInvites (ns:Listen GS_GUILD!),
-  ns.LoginLine, ns.HintOnce (settings.hintSeen), ns.errorLineShown. TestRoutine flüstert "darf ich eurer gilde beitreten?".
-- 0.9.65: GuildSentinelDB.myweekFixT, Meine Woche "Stand vom …". 0.9.64: ns.RosterEntry, ns.CharKey, T321, T118 mit Roster:Scan.
-- Offline: test/run_alle.sh 283 Läufe, 21 946 Einzelprüfungen; Gegenproben 0.9.63 (f192579) und 0.9.65 (c30a398) aus git.
-- addon_check mit Syntaxprüfung: PATH=/home/claude/guildsentinel/tools:$PATH (luac5.1-Wrapper, braucht /home/claude/lua51;
-  NICHT über Symlink aufrufen – dann besteht er den Probetest nicht). lua51 bauen: tools/lua51src, make linux, cp lua /home/claude/lua51.
+- 0.9.66: Rc:Classify (invite/apply/maybe), Rc:CleanInvites (ns:Listen GS_GUILD), ns.LoginLine (nur ohne Entwicklermodus),
+  ns.HintOnce (settings.hintSeen), SEITE-Zeile beim Ausloggen. 0.9.65 myweekFixT. 0.9.64 ns.RosterEntry, ns.CharKey.
+- Offline: test/run_alle.sh (5 Min.); Gegenproben 0.9.63 (f192579), 0.9.65 (c30a398) aus git.
+- addon_check mit Syntaxprüfung: PATH=/home/claude/guildsentinel/tools:$PATH (luac5.1-Wrapper braucht /home/claude/lua51;
+  NICHT über Symlink). lua51 bauen: tools/lua51src, make linux, cp lua /home/claude/lua51.
+- Wecker: keine geplanten Aufgaben; laut offen-Datei Bash im Hintergrund "sleep 900" (auftraege/hinweis-interner-wecker-2026-11-15.txt).
 - Testdateien NIE überschreiben: vor Write prüfen, ob es die Datei gibt.
-- GS-Repo umgezogen: github.com/andreasuhlmann78-create/GuildSentinel (Push geht noch über die Weiterleitung).
-- Veröffentlichen: cmp shared/ (7 Dateien), GS commit+push, Zip (zip -r GuildSentinel), addon_check (kein FEHLER, Zeile "luac5.1"),
-  announce/guildsentinel__guildsentinel-<V>.md + .GuildSentinel.zip DAZULEGEN (nichts löschen), Bericht, stand-aktuell.md, push,
-  git show origin/main prüfen, Zip dem Nutzer schicken.
-- CurseForge: Zip nach download/ nur mit OK des Nutzers bzw. 18:00 nach Annahme (DL-ABN); README-Link nach Sichtbarkeit.
+- GS-Repo: github.com/andreasuhlmann78-create/GuildSentinel.
+- Veröffentlichen: cmp shared/ (7), GS commit+push, Zip, addon_check (kein FEHLER, Zeile "luac5.1"), announce/ DAZULEGEN (nichts
+  löschen), Bericht, stand-aktuell.md, push, git show origin/main prüfen, Zip dem Nutzer schicken. download/ erst nach Annahme
+  um 18:00 (DL-ABN); README-Link nach Sichtbarkeit auf CurseForge.
+- AHledger-Abmachungen nie im Repo erwähnen (nur "Nutzung geklärt").

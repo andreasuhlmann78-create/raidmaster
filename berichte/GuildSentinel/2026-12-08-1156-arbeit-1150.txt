@@ -1,0 +1,54 @@
+Bericht GuildSentinel – ARBEIT-1150 (08.12.2026 11:56)
+Auftrag: auftraege/GuildSentinel/offen-guildsentinel.txt, ARBEIT-1150 (Supervisor 08.12. 11:50).
+Status: umgesetzt, zur Prüfung. Keine neue Version (kein Code geändert). CurseForge: nein (nichts Neues).
+
+1. README-Link (umgesetzt, zur Prüfung)
+- README.md: GuildSentinel-Link von download/GuildSentinel-0.9.61.zip (entfernt seit 27.11.) auf download/GuildSentinel-0.9.66.zip.
+- Nachgeprüft: git show origin/main:README.md | grep -c "download/GuildSentinel-0.9.66.zip" = 1; "GuildSentinel-0.9.61" im README 0×;
+  download/GuildSentinel-0.9.66.zip liegt auf origin/main (md5 1f5a743a9f920e0216cca17aafbae885, Bericht 27.11. 18:20).
+
+2. Spieltest-Liste 0.9.66 (ein Durchgang, 8 Schritte; Version 0.9.66 von CurseForge oder download/)
+   Vorbereitung: Entwicklermodus AUS (sonst fehlt die Einlog-Zeile in Schritt 1 – Absicht).
+   1. Einloggen: im Chat GENAU EINE Zeile "GuildSentinel 0.9.66 – /gs öffnet das Fenster". Nach /reload wieder genau eine.
+   2. Bewerbung: ein Zweitcharakter oder Freund (nicht in der Gilde) flüstert "ginv?" -> automatische Antwort + Bewerbungsfragen,
+      Eintrag in Rekrutierung > Bewerber. (Einladungen fremder Gilden: im Betrieb schon bestanden, GS-REK1 erledigt 28.11.)
+   3. /gs > Meine Woche: dieser Charakter steht oben mit "· dieser Charakter", Raid-Sperren stimmen mit /raidinfo überein.
+      Ein Twink, der seit dem 21.11. nicht eingeloggt war, zeigt "Stand vom … – seit dem 21.11. bis Version 0.9.64 nicht gespeichert …"
+      statt "alles frei".
+   4. Bank-Charakter: auf dem Bank-Charakter in den Einstellungen "Bank-Charakter (Bestand an Discord)" einschalten -> Hinweis
+      "Öffne Bank und Briefkasten einmal …"; Bank und Briefkasten öffnen; aus- und wieder einloggen -> Häkchen ist noch gesetzt.
+   5. Hinweise nur einmal: bei einem offenen Gildentermin oder einer offenen Umfrage erscheint der Hinweis "… ohne deine Antwort" /
+      "… offene Umfrage(n)" einmal; nach /reload NICHT nochmals (erst wieder bei einem neuen Termin bzw. einer neuen Umfrage).
+   6. /gs > Führung > Ränge: Knopf "Ränge im Spiel bearbeiten" drücken -> Rang-Fenster des Spiels geht auf, keine Lua-Fehlermeldung
+      (GS-TAINT1). Mit BugSack/!BugGrabber: Fehlerliste danach ansehen.
+   7. Nur mit Entwicklermodus: zuerst /gs test (Testmodus AN), dann /gs testroutine. Nach dem Ende: Testmodus ist wieder an, keine
+      Lua-Fehler; /gs test (aus) -> Mitgliederliste zeigt wieder die echten Mitglieder (Ursache GS-R1).
+   8. Nächste Sitzung: /gs protokoll -> Zeile "SEITE … Seite members in dieser Sitzung n× geöffnet …" aus der letzten Sitzung vorhanden;
+      keine Zeile FEHLER aus diesem Durchgang.
+   Zurückmelden: je Schritt OK oder was anders war (Bildschirmfoto/Protokoll genügt).
+
+3. Durchsicht alte Clients / Locales / geschützte Werte (Code 0.9.66, Stand GS-Repo 81dac0d)
+- Offline-Tests: test/run_alle.sh – 283 Läufe, 0 rot, 21 946 Einzelprüfungen bestanden, 0 fehlgeschlagen (gleich wie bei der
+  Veröffentlichung am 27.11.; Clients 11508, 16001, 20505/20506; alle 10 Sprachen in den Routine-Läufen).
+- Locales: tools/loc/check.py für esES, esMX, frFR, itIT, koKR, ptBR, ruRU, zhCN, zhTW: je 1472 von 1472 übersetzt, fehlend 0,
+  Fehler 0 (überzählig 41 = alte, nicht mehr benutzte Schlüssel, schaden nicht). Die *.partN.json sind Arbeitsdateien (Meldung
+  "FEHLEND" dort erwartet). check.py mit "source" stürzt ab (TypeError) – nur das Werkzeug, keine Spieler-Wirkung.
+- Gemeinsame Dateien: alle 7 (Game 3, Test 4, Sync 2, Dev 2, Markt, Pruefliste 1, Takt 3) byte-gleich mit raidmaster/shared (cmp).
+- Alte Clients (C_-Aufrufe ohne Prüfung, ob es sie gibt): 3 Stellen gefunden.
+  * Cooldowns.lua:26 C_Spell.GetSpellCooldown – geprüft eine Zeile darüber (if C_Spell and …), kein Befund.
+  * Professions.lua:265 und :1047 C_TradeSkillUI.GetRecipeInfo(id) ohne pcall und ohne Prüfung, ob die Funktion besteht; geschützt ist
+    nur GetAllRecipeIDs. Wirkung: nur wenn ein Client GetAllRecipeIDs hat, aber GetRecipeInfo nicht (in den 5 Interface-Versionen
+    nicht bekannt) – Verdacht, niedrig, zu messen. Vorschlag: pcall wie bei GetAllRecipeIDs.
+- Geschützte Werte / leerer Realm (GetRealmName seit ~21.11. leer):
+  * BEFUND (gemessen offline, Nachbau scratch mw_me.lua): Meine Woche, wenn derselbe Name auf ZWEI Heimat-Realms gespeichert ist
+    ("Realm A|Brakko", "Realm B|Brakko") und der Realm leer ist: ns.CharKey findet 2 Treffer -> speichert unter "|Brakko"; dieser
+    Eintrag wird ausgeblendet (Regel "|Name nur, wenn es ihn sonst nicht gibt"), und KEINER der beiden wird als "dieser Charakter"
+    markiert (MyWeek.lua:92 isMe verlangt realmOf == aktueller Realm "", das passt nur auf den ausgeblendeten "|Brakko"; Zeile 102
+    "names[nm] == 1" greift nicht, weil names["Brakko"] = 3). Ergebnis gemessen: "Brakko (Realm A) false,
+    Brakko (Realm B) false" – die aktuellen Sperren dieses Charakters sind unsichtbar. Selten (gleicher Name auf zwei Realms), aber
+    falsch. Vorschlag: bei leerem Realm den zuletzt gespeicherten (höchstes t) der Treffer nehmen statt "|Name". Bitte als Auftrag
+    freigeben oder ablehnen.
+  * Links.lua:194 ThreatSentinel-Rolle liest DB.chars["Name - " .. Realm]; bei leerem Realm "Name - ". Ob ThreatSentinel seinen
+    Schlüssel ebenso bildet: Verdacht, zu messen (Sache der ThreatSentinel-Sitzung; GuildSentinel liest nur).
+  * Bulk.lua:115 GRM-Schlüssel "Gilde-" bei leerem Realm: fällt auf die erste Gilde mit diesem Namen zurück – kein Befund.
+- Offen beim Nutzer (unverändert): T270 250 statt 500 Mitglieder; FRAGE L5 (reine Gegenstands-Tooltips in T317).
