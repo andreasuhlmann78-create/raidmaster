@@ -1,4 +1,4 @@
-# Stand 08.12.2026 10:00 · Supervisor (Prüf-Sitzung)
+# Stand 08.12.2026 10:31 · Supervisor (Prüf-Sitzung)
 
 ## Gerade in Arbeit
 - Stunden-Wache per send_later. AHS im DAUERBETRIEB1 (seit 03:47): Supervisor versorgt AHS mit Arbeit (oben in offen-ahsentinel.txt).
@@ -6,7 +6,7 @@
 ## Nächste Schritte (Reihenfolge)
 1. AHS: ARBEIT-0955 prüfen (B1 Münzton über AUCTION_CANCELED eigene ID, B2 D:Prior-Zwischenspeicher, Gold-Werte gleich). A1–A5 angenommen; Spieltest-Liste 0848 an Nutzer. Masterplan laut Inventur 07:47 ohne Spiel/Freigabe/Entscheid nichts Baubares mehr. 622a wartet auf Freigabe Sniper.lua (Nutzer). TON-622 (0.65.625) wartet auf Spieltest + Upload (TON-EREIGNIS/TON-ZAEHLER). Gegenprobe, SN-Dateien cmp/Diff.
 2. Wächter-Training (Job-Repo, Pin 9e43da27, Rückweg adb720b3/e9ab457d) je Wache: Modus, Zahlen; nach "aufgeholt" 1:1. RM soll vendorPrices + waechterEcht nutzen (HINWEIS HAENDLERPREIS1).
-3. Prüfstein AHledger: 09:16 UTC noch 0 Runden gemessen (4 offen, Reife ~25,5 Std. ab 07.12. ~08:46) – erste Zahlen ab Lauf 10:16; Gehirn-Prüfstein eigene Scans 398 Fälle MdAPE 30,1 % neu / 33,3 % alt.
+3. Prüfstein AHledger: erste Runde 09:16 UTC – 7 033 Fälle, MdAPE 11,4 -> 10,9 %, ±20 % 60,9 -> 63,4 (Gehirn besser, vorläufig bis ≥ 3 Runden); "ohne" eigene Daten 33,5 % = Schwachstelle.
 4. Nächster Upload: FEHLER, FEE-ASK, SK1-POST, AHL-ABSATZ, spielerpost, erstes waechterEcht (ab 0.65.621).
 5. Wenn AHS keine offenen Punkte mehr hat: Masterplan-Reihenfolge prüfen und nächste Punkte oben eintragen.
 
