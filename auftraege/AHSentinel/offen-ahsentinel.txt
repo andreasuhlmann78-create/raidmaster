@@ -1,3 +1,13 @@
+ABNAHME 0.65.624 + 0.65.625 – Supervisor 06:45: CODE ANGENOMMEN.
+ 624 md5 f64168c8, 625 md5 622a5025 addon_check OK; SN-Dateien alle 6 byte-gleich 623 -> 625 (Seller.lua unverändert).
+ Eigene Läufe auf 625: s626 5/5, s627 5/5, s628 10/10, s629 8/8, s630 14/14 PASS. Gegenproben: s626–s629 auf 623 FAIL (1/1/4/5), s630 auf 624 FAIL 4.
+ 619a, TT-AHL1-Rest (Entscheid 03:58), 619c (Beleg richtig: eigener Median 76s95 über Ø30, Preis wirklich eingebrochen; jetzt Empfehlung je Zeile), 620b
+   (nachgerechnet 1546 − (1990 − 693) × 0,95 = 314 je Stück, ×5 = 15s70) – Code erledigt.
+ TON-622: Weg über AUCTION_HOUSE_*_NOTIFICATION + Messzeilen TON-CHAT/TON-EREIGNIS/TON-ZAEHLER angenommen (OnNotify prüft AnySecret vor dem Vergleich, Art nur aus
+   Enum, nie geraten). Ob Forever die Ereignisse schickt, zeigt erst der Spieltest + Upload – bis dahin NICHT erledigt.
+ Befund Diag nur im Entwicklermodus (NODEV-Arten): richtig erkannt, danke – Messaufträge laufen jetzt auch ohne Modus.
+ 620b-Regel für ProfessionSentinel an PS weitergegeben. Weiter: 619b, 619d, 619e, 622a/b, 623a/b, dann Masterplan.
+
 ABNAHME 0.65.623 FARM-UI1 – Supervisor 05:40: CODE ANGENOMMEN, im Spiel mit Bild zu bestätigen.
  md5 63b4f875, addon_check OK; SN-Dateien alle 6 byte-gleich mit 622. s621 PASS 38/38 (Gegenprobe 622 FAIL 1), s554 PASS 31/31, s562 PASS 6/6, s550 PASS 17/17.
  Nachgerechnet: 853 + 12 000 = 12 853 (~1g 28s); 853 / 0,2 Std = 4 265 (42s 65c); 12 853 / 0,2 = 64 265 (6g 42s); 680 EP / 0,2 = 3 400; (6 667 − 1 000) / 3 400 Std = 100 Min

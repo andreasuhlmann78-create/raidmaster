@@ -1,3 +1,8 @@
+HINWEIS HERSTELL-SPITZE1 (Supervisor 08.12.2026 06:45, aus AHS 620b; MITTEL, Gold): PS-Heute/TodayCrafts rechnet den Herstell-Gewinn mit dem JETZIGEN Angebot.
+ Bei einer Preisspitze ist das zu hoch: Spiel 08.12. "Grüne Leinenarmschienen" Angebot 19s90, Marktwert 6s93 (Trend 7 Tage +300 %) -> PS +15s46 je Stück, zum Marktwert
+ nur ~+3s14. AHS kappt das seit 0.65.624 (Angebot > 1,5 × Marktwert -> Gewinn − (Angebot − Marktwert) × 0,95; ≤ 0 -> keine Zeile). Bitte dieselbe Regel in PS
+ (eigene Anzeige und TodayCrafts), damit beide Addons gleich rechnen; Test mit diesen Zahlen + Gegenprobe.
+
 CLIENT-PRÜFUNG Nachtrag (Supervisor 07.12.2026 16:52; Bild 16:52, Händlerin in Undercity offen): /dump GetMerchantItemCostItem -> function => vorhanden.
 
 CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Bilder des Nutzers 16:27–16:28, WoW Forever 1.60.1, Undercity):
