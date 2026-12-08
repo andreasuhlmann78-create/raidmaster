@@ -1,3 +1,14 @@
+SICHT-619 Nachtrag 1 (Supervisor 08.12.2026 02:10; Bilder 02:01–02:09, 0.65.619, ab 02:05 Entwicklermodus AUS):
+ Nachgerechnet und richtig: Waldläuferumhang "Beim Händler: Gewinn +2s09" (42s38 − 40s29); Entzaubern −24s09 (0,742×1,50×6s77 + 0,203×1,54×25s63 + 0,054×27s53 =
+   17s03 × 0,95 = 16s18 − 40s29 = −24s11, Rundung); Anteile mit Nachkommastelle (610b) sichtbar.
+ 619a bestätigt auch ohne Entwicklermodus (Verstärktes Leinencape, seelengebunden, "Entzaubern über deinen Twink: +58").
+619c (MITTEL, Verdacht, zu messen): Markt › Unter Ø30 zeigt 20 Zeilen mit −69 % bis −88 % "zu Ø30 … (mit Hilfe von AHledger)", z. B. Ironforgebrustplatte: jetzt 10s,
+   Details "Trend 7 Tage −90 %, 30 Tage −79 %" (eigene Daten), "nicht kaufen – Preis 10s über deiner Kaufgrenze 7s59". Nach der Berichtigung 609h (0.65.612) sollte ein Item
+   fehlen, wenn der EIGENE 7-Tage-Median ≥ 10 % unter Ø30 liegt – bei −79/−90 % eigenem Trend ist das hier offensichtlich so. Belegen (Diag UNTER30 für dieses Item:
+   eigener Median, Einträge, Tage) – greift die Regel nicht, oder fehlen die ≥ 3 Einträge an ≥ 2 Tagen? Eine Liste, in der fast jede Zeile "nicht kaufen" ist, hilft nicht.
+619d (NIEDRIG): Kopf Markt "Marktrichtung je Stufe: noch zu wenig Daten (0 von 5 Tagen)" – nach Wochen Daten? Seit TR610b (Tagesmedian) neu gezählt? Erklären/belegen.
+ TT-AHL1: ohne Entwicklermodus stehen im Tooltip noch "39 Stück · ~12/Tag (geschätzt)" und "Trend: AHledger-Schnitt unzuverlässig …" – kommt mit TT-AHL1 weg (noch nicht gebaut).
+
 SICHT-619 (Supervisor 08.12.2026 02:02; Bild 02:00, AHS 0.65.619, Entwicklermodus AN – Knopf "Test" sichtbar, Priester 10, Undercity):
 619a (MITTEL, falscher Rat): Tooltip "Verstärktes Leinencape" (ausgerüstet, SEELENGEBUNDEN, "nicht im AH verkaufbar") zeigt "Entzaubern über deinen Twink: +58".
    Ein seelengebundenes Item kann man keinem Twink schicken. Ursache belegt: Tooltip.lua 783–791 (TT:AddDEValueLine) prüft nur AccountEnchantSkill und
