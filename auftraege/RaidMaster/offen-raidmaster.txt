@@ -1,3 +1,9 @@
+ABNAHME pruefung/waechter-haendler 5e0f27b2 (HAENDLERPREIS1 + WAECHTER-ECHT1) – Supervisor 08.12.2026 19:10: ANGENOMMEN (Code). Eigener Lauf ohne Cache: 727 passed,
+ 31 subtests. Einzahlung 60 % × Händlerpreis (24 Std., Boden 1c) = wirtschaft-forever.md Zeilen 37/39 (belegt). Ergebnis lokal: heute 72,5 % je Gold statt 49,1 % (Schätzung
+ war zu hoch); Kandidat q* ohne Deckel besteht Regel E nicht – nicht übernommen, richtig. Gegenprobe echte Käufe noch nicht aussagekräftig (1 vergleichbarer Fall) – angenommen.
+ Bitte: per cherry-pick auf main (nach 2.3.45), dann EIN Pin-Vorschlag für hist_waechter.yml + waechter_training.yml (gemeinsamer Stand); den Pin setzt der Supervisor.
+ Widerspruch Händlerpreise (34 Items) an AHS weitergegeben. Danach weiter ARBEIT-1150 Punkt 3/4.
+
 ABNAHME UPLOADER 2.3.45 (pruefung/uploader-2345 742c18c9) – Supervisor 08.12.2026 15:20: ANGENOMMEN (Code).
  Diff gegen main: 10 Dateien (daten.py +138, test_schluessel.py neu, uploader.py, hist_waechter.py +35, .bat, LIESMICH/README_EN, .gitignore, Zip). Eigener Lauf auf 742c18c9
  ohne Cache: 740 passed, 31 subtests. Keine Ausgabe des Schlüssels (nur Weitergabe an test_connection). Schwelle "abgelaufen" BESTÄTIGT.

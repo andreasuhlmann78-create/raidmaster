@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 08.12.2026
+- 19:06 AHS-Dauerbetrieb endet: laufende Version fertig bringen, dann Wecker aus und Pause bis zum nächsten Anstoss.
 - 18:50 CurseForge heute nichts hochladen (AHS-Spieltest erst fertig; geprüfte Version an einem nächsten Tag um 18:00).
 - 16:49 Farmen/Silber pro Stunde: kurze AFK-Pausen (z. B. 5 Min.) gehören dazu und werden mitgezählt – Messung nicht anhalten (FARM-AFK1). Grenze für lange Abwesenheit: Vorschlag 30 Min., Antwort offen.
 - 12:28 PREIS-DB1 E1: Stundenwerte 30 Tage in der DB, danach Tageswerte ("ja"). E2: "ja" – Lesart wird beim Nutzer nachgefragt (Zweig verlauf verkleinern vs. Vorschlag behalten); bis zur Klärung bleibt der Zweig, betrifft erst die Zeit nach der Schatten-Woche.
