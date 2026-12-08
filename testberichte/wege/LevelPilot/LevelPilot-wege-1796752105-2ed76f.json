@@ -1,0 +1,81 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796752105-2ed76f",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796752105,
+ "version": "3.13.42",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1458|o|Das Magieviertel",
+      "1458|o|Das Magieviertel",
+      "1458|o|Das Magieviertel",
+      "1458|o|Das Magieviertel",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle",
+      "1458|o|Die Kanäle"
+     ],
+     "n": 1,
+     "p": [
+      70.6,
+      30.3,
+      70.8,
+      28.5,
+      71.7,
+      26.8,
+      71.1,
+      24.9,
+      69.9,
+      23.9,
+      68.5,
+      23.6,
+      67.1,
+      24,
+      66.3,
+      25.7,
+      66,
+      27.8,
+      66,
+      30,
+      65.7,
+      32,
+      64.5,
+      33.3,
+      63.4,
+      34.6,
+      62.4,
+      36.1
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  }
+ ]
+}

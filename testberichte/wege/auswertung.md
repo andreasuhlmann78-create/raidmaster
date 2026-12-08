@@ -103,17 +103,15 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Arathihochland (1417)
 
-- Wegstücke 1065, Knoten 1406, zusammenhängende Teile 8
+- Wegstücke 1116, Knoten 1461, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1265 Knoten, Bereich 21–87 / 23–93
+  - Teil 1: 1347 Knoten, Bereich 21–87 / 23–93
   - Teil 2: 59 Knoten, Bereich 51–58 / 69–82
   - Teil 3: 41 Knoten, Bereich 67–72 / 47–56
-  - Teil 4: 21 Knoten, Bereich 47–51 / 73–80
-  - Teil 5: 6 Knoten, Bereich 47–48 / 77–80
-  - Teil 6: 6 Knoten, Bereich 46–47 / 75–77
-  - Teil 7: 5 Knoten, Bereich 70–71 / 36–38
-  - Teil 8: 3 Knoten, Bereich 70–71 / 33–34
-- **Widerspruch:** gesperrt (FEST) bei 74.4,37.1, aber 143× gelaufen
+  - Teil 4: 6 Knoten, Bereich 47–48 / 77–80
+  - Teil 5: 5 Knoten, Bereich 70–71 / 36–38
+  - Teil 6: 3 Knoten, Bereich 70–71 / 33–34
+- **Widerspruch:** gesperrt (FEST) bei 74.4,37.1, aber 145× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Ödland (1418)
@@ -475,9 +473,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3499, Knoten 1267, zusammenhängende Teile 3
+- Wegstücke 3501, Knoten 1269, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1265 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1267 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4
@@ -503,16 +501,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Flusslande (2548)
 
-- Wegstücke 4437, Knoten 2678, zusammenhängende Teile 13
+- Wegstücke 4460, Knoten 2730, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 2617 Knoten, Bereich 16–88 / 15–97
-  - Teil 2: 15 Knoten, Bereich 88–89 / 26–32
+  - Teil 1: 2685 Knoten, Bereich 16–88 / 15–97
+  - Teil 2: 15 Knoten, Bereich 88–89 / 27–32
   - Teil 3: 6 Knoten, Bereich 58–58 / 32–33
-  - Teil 4: 6 Knoten, Bereich 79–80 / 30–32
-  - Teil 5: 6 Knoten, Bereich 80–81 / 32–33
-  - Teil 6: 5 Knoten, Bereich 60–61 / 76–78
-  - Teil 7: 5 Knoten, Bereich 90–90 / 27–29
-  - Teil 8: 5 Knoten, Bereich 78–78 / 33–35
+  - Teil 4: 5 Knoten, Bereich 60–61 / 76–78
+  - Teil 5: 5 Knoten, Bereich 90–90 / 27–29
+  - Teil 6: 4 Knoten, Bereich 90–91 / 39–40
+  - Teil 7: 3 Knoten, Bereich 61–62 / 35–35
+  - Teil 8: 3 Knoten, Bereich 89–90 / 29–30
 
 ## Shen'dralas (2652)
 
@@ -1287,3 +1285,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 7784 | 1446 | 60.2,64.7 -> 60.3,64.7 | 0.1 % | klein |
 | 7882 | 1446 | 67.1,23.9 -> 67.0,23.9 | 0.1 % | klein |
 | 10880 | 1454 | 37.7,75.2 -> 52.2,78.6 | 14.9 % | deutlich falsch |
+| 2308 | 1458 | 74.1,33.3 -> 74.2,33.0 | 0.3 % | klein |
+| 2771 | 1417 | 74.2,33.9 -> 74.2,33.8 | 0.1 % | klein |
+| 4486 | 1458 | 63.8,49.5 -> 63.7,49.2 | 0.3 % | klein |
+| 14729 | 1458 | 71.7,29.2 -> 72.0,29.4 | 0.4 % | klein |
