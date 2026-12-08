@@ -1,39 +1,35 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 08.12.2026 11:25 · Version 0.9.111 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.104. 0.9.110 angenommen, BS-BLOCK1 erledigt. RAHMEN belegt: Forever-Gruppenrahmen ohne debuffFrames, aber mit DispelOverlay.
-0.9.111 = Zeile OVERLAY je Kampf (gezeigt/geschützt/Farbe), RAHMEN mit Kindern, T304 fehlende Talente (BP-2026-12-08-2).
+## Stand 08.12.2026 12:01 · Version 0.9.113 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.104. Angenommen (Code) bis 0.9.111. ARBEIT-1150 umgesetzt, zur Prüfung:
+0.9.112 = Durchsicht seit 0.9.100 (BS.LText statt "L[k] or x", IsSecret vor Vergleich in LogBlocked/SetOne, Texte CL_ERR_FRAME/CDNUM_OPT_*), T305.
+0.9.113 = ABKLING nennt Zauber-ID der grössten Abweichung ab 5 s (Daten 07.12. 23:49: 660 s), geprüft in T278 (devId).
+Berichte 08.12. 12:00 (Durchsicht) und 12:01 (Spieltest-Liste Gruppenkampf, 8 Schritte).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei Annahme 0.9.111 + Daten: prom.sh (vorher git status sauber!). Welche Version nach download/, entscheidet Supervisor.
-2. Gruppenkampf-Daten auswerten: OVERLAY gezeigt/lesbar bei Gift/Fluch? Kampflog-Fenster "betroffen" lesbar? RAHMEN-Kinder;
-   Kampftext in Gruppe. Bei Beleg: Plan Raster aus lesbarer Quelle (Kampflog-Fenster) zur Entscheidung.
-3. Weitere Messungen: ZAEHLER, WAFFE im Kampf. T279. Später Nr. 5/6; T249, T149.
+1. Bei Annahme + Daten: prom.sh (vorher git status sauber!). Welche Version nach download/, entscheidet Supervisor.
+2. Gruppenkampf-Upload auswerten: python3 berichte/BuffSentinel/offline/auswertung.py <BuffSentinel.lua.gz> --ab 0.9.113
+   (OVERLAY, BANNBAR "betroffen", BLOCKIERT, ABKLING-ID, ZAEHLER). Bei Beleg: Plan Raster aus lesbarer Quelle zur Entscheidung.
+3. Ursache 660 s belegen, sobald ABKLING mit Zauber-ID kommt (Verdacht gemeinsame Abklingzeit Krieger 871/20230).
+4. Offen im Spiel: T274 Wiederholung 10 s, WAFFE-Wechsel IM Kampf, T279 (Blizzard-Ziffern doppelt?), T149/T249 im Client.
 
 ## Offen beim Nutzer
-- Spieltest 0.9.107: Gruppenrahmen + Kampftext Auren an, Dungeon mit Gruppe, Kampflog-Reiter offen, Upload.
-- Spieltest 0.9.111: Gruppenkampf mit Gift/Fluch auf einem Mitglied, Kampflog-Reiter offen, Upload. Bestätigen: keine Blockade-Meldung mehr. Dörfer: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
-- Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
-- Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
+- Spieltest Gruppenkampf (Bericht 12:01): Gift/Fluch auf Mitspieler, Kampflog-Reiter offen, Upload.
+- Dörfer: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
+- Waffenwechsel im Kampf (WAFFE); Schlachtruf im Kampf auslaufen lassen > 10 s (Wiederholung).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 07.12. 06:36 BS-PLAK3 Plan A ja, B vorerst nicht; Option Standard an; Knopf Dorf-Liste leeren.
-- 06.12. 15:26 BS-PLAK3 Dörfer aus (Plan zuerst); 15:28/15:29 BANNBAR1 d–f mit messen; 15:31 Umsetzung erst 07.12.
-- 06.12. 09:04 (BS-PLAK2): Freundes-Plaketten nicht ständig – an draussen/Instanz/PvP, aus in Stadt/Dorf.
-- 06.12. 09:07/09:08 (BS-KAMPFLOG1): 1 messen + 2 nutzen, 3 nein; alle Mitglieder gleich, keine Namen.
-- 01.12. 07:11 (über Supervisor, BS-PLAK1): Freundes-Plaketten automatisch an, Standard AN, nicht auf Offizier warten; zurück nur beim Ausschalten.
-- 30.11. 19:23 (über Supervisor, BS-PLAK1): "Ja bitte" zu "zuerst messen, dann Option" (Plaketten für Freunde automatisch, nur ausserhalb Kampf).
+- keine
 
 ## Wichtig zu wissen
-- Hilfsskripte jetzt in /home/claude/scratch (altes Scratchpad stillgelegt); rel2.sh/prom.sh vor Gebrauch auf Pfade prüfen.
-- Quelle /home/claude/BuffSentinel (kein Git; nach Neustart aus download/<letzte Zip> bzw. announce-Zip wiederherstellen!). Skripte im scratchpad:
-  rel2.sh <alt> <neu> "<msg>" (Version, CHANGELOG, Zip als announce-Anhang, Nachbau 8×, addon_check, push – NICHT download/; bricht der
-  Nachbau ab: Versionsschritt in toc/Core/CHANGELOG von Hand zurück), prom.sh <v> (nach ANGENOMMEN), rep2.sh <thema> "<msg>" < Text,
-  test/off.py (lupa, Lua 5.1), loc.py <json {KEY:[en,de]}>. Daten-Repo /home/claude/goldsentinel-daten nur lesen (git show origin/main:…).
-- Nachbau erwartet rot: T13 T28 T45 T51 T95. T232 flackert im Nachbau (Serverzeit) – gemeldet.
-- Leistung: Ereignis-Wrapper misst Zeit + Lua-Speicher (BS.MemKB); Vorrat im Kampf über BS:SupplySoon (2 s, Zeitgeber läuft immer ab).
-- Shared nur unverändert: Sync 3, Markt v10, Dev v2, Test 4. Berichte nur "umgesetzt, zur Prüfung". announce/ nie löschen.
-- Keine Rechner-/Kontonamen, Realms oder Spielernamen in Berichte.
+- Hilfsskripte in /home/claude/scratch: rel2.sh <alt> <neu> "<msg>" (braucht en.md/de.md/ann.md; Zip nach announce/, Nachbau 8×,
+  addon_check, push; bricht der Nachbau ab: Versionsschritt in toc/Core/CHANGELOG von Hand zurück), prom.sh <v> (nach ANGENOMMEN),
+  rep2.sh <thema> "<msg>" < Text (vorher nichts Fremdes stagen, sonst Pull-Abbruch), test/off.py, loc.py <json {KEY:[en,de]}>.
+- Quelle /home/claude/BuffSentinel (kein Git; nach Neustart aus der letzten announce-Zip wiederherstellen). Daten-Repo nur lesen.
+- Locales: nur enUS/deDE gepflegt, 9 weitere fallen auf Englisch zurück. Zusammengesetzte Schlüssel nur über BS.LText.
+- Test-Köderwert (Tabelle) löst bei Vergleich mit Text/boolean kein __eq aus: solche Reihenfolge-Fehler per Lesen/Skript prüfen.
+- Nachbau erwartet rot: T13 T28 T45 T95 (T51 nur einzelne Läufe). Shared nur unverändert. Berichte nur "umgesetzt, zur Prüfung".
+- Keine Rechner-/Kontonamen, Realms oder Spielernamen in Berichte. announce/ nie löschen.
