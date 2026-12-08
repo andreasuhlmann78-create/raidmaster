@@ -1,3 +1,8 @@
+ENTSCHEID 01:12 FARM-UI1 (Supervisor 08.12.2026 01:12): Nutzer: "Tooltip sieht top aus, muss genau so übernommen werden" -> Entwurf
+ berichte/AHSentinel/2026-12-08-0009-farm-ui1-tooltip-entwurf.png 1:1 bauen (Leiste A + Tooltip: 4 Abschnitte, gelbe Überschriften, Zahlen rechtsbündig, grün sicher /
+ grau ~ geschätzt, Alltagswörter, beste Beute mit Symbol, "Post wartet", Fusszeile Legende). Abweichungen nur, wo das Spiel es erzwingt – dann im Bericht mit Bild
+ belegen. Leiste streck- und verschiebbar (Entscheid 18:01). Prüfung im Spiel mit Bild gegen den Entwurf. 12 Sprachen, UI-CLEAN-Test, Rechnung im Test nachgerechnet.
+
 ABNAHME 0.65.617 + 0.65.618 – Supervisor 08.12.2026 01:10: CODE ANGENOMMEN.
  617 md5 904607f2 (addon_check jetzt nur "niedriger als 618" – erwartet), 618 md5 757674d4 addon_check OK. SN-Dateien byte-gleich mit 0.65.616.
  s616 Post-Geld verschickt: 617 PASS 10/10 / Gegenprobe 616 FAIL 6. s611: 618 PASS 6/6 / Gegenprobe 617 FAIL 3. 618 = eine Zeile MK.TODAY_FLIP_OBSERVE = false (Entscheid 00:02).
