@@ -1,3 +1,18 @@
+TON-622 (HOCH, Befund – Supervisor 08.12.2026 04:55; Bild 04:47, AHS 0.65.622, Orgrimmar, Spielbestätigung des Nutzers "kein Ton"):
+ Echter Verkauf: Chat "[AHSentinel] Eingestellt: 1x Seidenstoff für 1s97/Stück", "Auktion erstellt.", dann Systemmeldung "Es wurde ein Käufer für Eure Auktion gefunden:
+ Seidenstoff" – KEIN Ton, und auch KEINE AHS-Zeile "Verkauft: …" danach. Seller.lua OnSold druckt diese Zeile bei jeder erkannten Meldung -> die Meldung wurde von
+ AHS nicht erkannt. Upload 08.12. 00:01: Diag VERKAUF-MELDUNG nur "Vorlage … %1$s · Muster ja", nie "erkannt, Item …" (die Zeile käme beim ersten Treffer).
+ Verdacht, zu messen: Die Meldung ist in Forever GESCHÜTZT (secret) -> Seller zählt saleMsg.secret und bricht ab, SS:OnChat gibt "geschuetzt" zurück, der Rückfall
+ SALE_SEEN kommt erst beim nächsten Briefkasten/AH-Besuch -> kein Ton im Moment des Verkaufs. Zweite Möglichkeit: Muster passt nicht (z. B. Zusatz im Text).
+ Bitte:
+ a) belegen: Diag TON-CHAT je CHAT_MSG_SYSTEM-Meldung, die mit dem Verkauf zusammenfällt: secret ja/nein, Länge, Muster-Treffer ja/nein (ohne Text bei secret);
+    Zähler saleMsg.secret/readable ins Diag (beim Abmelden).
+ b) Auslöser ohne Text suchen, der in Forever NICHT geschützt ist – Verdacht, zu messen: Ereignis AUCTION_HOUSE_SHOW_FORMATTED_NOTIFICATION /
+    AUCTION_HOUSE_SHOW_NOTIFICATION (Art = Zahl, z. B. "Auktion verkauft"), auch ausserhalb des AH. Jedes Ereignis rund um den Verkauf mit Zeit und Argument-Typen
+    (secret ja/nein) ins Diag, damit wir sehen, was im Moment des Verkaufs ankommt. Kein Ton auf JEDE Systemmeldung (falscher Alarm).
+ c) Je Verkauf genau 1 Ton bleibt; Test mit geschützter Meldung + Ereignis -> 1 Ton; Gegenprobe 0.65.622 -> 0 Ton.
+ Diesen Befund vor FARM-UI1 (Nutzer wartet im Spiel darauf).
+
 SPIEL 0.65.622 (Nutzer 08.12. 04:39): "/ahs entwickler ein" und "aus" schalten richtig – SICHT-620a IM SPIEL BESTÄTIGT, erledigt.
 SICHT-622 (Supervisor 08.12.2026 04:42; Bild 04:38, AHS 0.65.622, Kaufen › Sniper, Undercity):
  Sniper-Zeile IM SPIEL BESTÄTIGT: Status 3 Zeilen ("Kaufen mit: Mausrad  Sniper-Modus AUS" / "Alle Ziele, auch gelöschte · Heute: 0 Treffer …" bricht um),
