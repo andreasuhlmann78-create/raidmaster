@@ -1,6 +1,8 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 08.12.2026 01:29 · Uploader 2.3.44 · main adb720b3 (WAECHTER-TRAIN1) · Pins: historie/waechter e9ab457d, training+ahledger 7de47e97; neu einzusetzen: waechter_training.yml + hist_waechter.yml (adb720b3 bzw. nach Teil 2) · zur Abnahme: waechter-train2 359ed50c, allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
+## Stand 08.12.2026 01:41 · Uploader 2.3.44 · main 9e43da27 (Entscheid 01:04) · Pins: historie e9ab457d, waechter + waechter_training adb720b3 (Supervisor 01:30, Testlauf ok), training+ahledger 7de47e97; Pin 9e43da27 nachzuziehen · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
+- 08.12. 01:41 Entscheid 01:04 auf main 9e43da27 (cherry-pick 359ed50c, 718 Tests); Pin für waechter_training.yml nachzuziehen.
+- 08.12. 01:30 Supervisor: WAECHTER-TRAIN1 im Job-Repo eingesetzt (adb720b3), Testlauf ok (46 s, 136 MB); Anstoss stündlich :37 (cron-job.org).
 - 08.12. 01:28 Bericht 0128:
   - WAECHTER-TRAIN1 auf main adb720b3 (Abnahme ab93715a).
   - Entscheid 01:04 auf pruefung/waechter-train2 (359ed50c): Kandidat ohne Deckel (Testumgebung), Betrieb ≤ 0,50, "aufgeholt" ohne Übernahme.
@@ -10,10 +12,10 @@
 - 07.12. 10:34 Startpreise veröffentlicht (417708e7); Plan C (startpreise.yml täglich 06:41 UTC) live.
 
 ## Gerade in Arbeit
-- Nichts offen in Arbeit. waechter-train2 (359ed50c) wartet auf die Abnahme.
+- Nichts offen in Arbeit. Pin 9e43da27 wartet auf das Nachziehen durch die Prüf-Sitzung.
 
 ## Nächste Schritte (Reihenfolge)
-1. Nach Annahme von waechter-train2: cherry-pick auf main, Suite, geschützter Push, Pin melden.
+1. Erste Läufe im Job-Repo lesen (Takt, Kandidat), sobald die Prüf-Sitzung sie meldet.
 2. Prüfmenge V2 streng getrennt, sobald die Stundenreihe ≥ 12 Tage lang ist.
 3. Einzahlung exakt, sobald AHS Händlerpreise liefert (Messauftrag-Vorschlag im Bericht).
 4. UPLOADER-SCHLÜSSEL nach Annahme des Plans (0906). Lernkurve täglich: feste Menge, Prüfstein AHledger, im Spiel.

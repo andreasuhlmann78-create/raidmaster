@@ -1,0 +1,16 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 08.12.2026 · WAECHTER-TRAIN1 Entscheid 01:04 auf main (nach 6c906c21 "Neuer Commit auf main -> Prüf-Sitzung zieht den Pin nach")
+Stand: umgesetzt, zur Prüfung.
+
+- main 9e43da27 = cherry-pick -x von pruefung/waechter-train2 359ed50c (Inhalt: Bericht 2026-12-08-0128, Teil 2).
+- Diff gegen 359ed50c in RaidMasterUploader/ leer.
+- Ganze Suite ohne Cache: 718 bestanden, 31 Untertests.
+- Geschützter Push: RaidMasterUploader/ und .github/ waren auf main zwischen Test und Push unverändert.
+- PIN für das Job-Repo: 9e43da27 (waechter_training.yml; hist_waechter.py ist gegenüber adb720b3 unverändert, ein Nachziehen dort ist für die Funktion nicht nötig,
+  aber für einen gemeinsamen Stand möglich).
+- Was der Pin ändert: Feld "kandidat" (q* ohne Deckel, Kennzahlen, Regel E, im_spiel false); "betrieb" nur bei Übernahme und immer ≤ 0,50;
+  "aufgeholt" = zwei Läufe hintereinander < 1 Punkt Änderung beim Kandidaten, auch ohne Übernahme.
+- Zeitplan: Anstoss nur über cron-job.org 9026470 (Minute 37, stündlich) – passt: Anlauf-Fenster 58 Min. (ein Versuch je Stunde um :37),
+  Wechsel-Fenster 110 Min. (Versuche um hh:37 und hh+1:37; mit timeout 30 Min. fertig vor dem Marktwert-Training um :41 zwei Stunden später).
+  Hinweis: mit nur einem Wächter-Durchgang je Stunde fällt im Anlauf eine Stunde aus, wenn der Anstoss scheitert (nächster Versuch in der nächsten Wächter-Stunde).
+- Erwartung: Da die Prüfmenge fest ist und die Lern-Daten sich bis zum nächsten Nachziehen kaum ändern, dürften die nächsten zwei Läufe "ruhig" sein ->
+  modus "wechsel" voraussichtlich nach dem 3. Lauf mit dem neuen Pin (Verdacht, zu messen – steht im Protokoll "Wächter-Training Takt").
