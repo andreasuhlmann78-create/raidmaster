@@ -1,7 +1,7 @@
 # Stand 08.12.2026 16:06 · Supervisor (Prüf-Sitzung)
 
 ## Gerade in Arbeit
-- Spieltest AHS 0.65.633 beim Nutzer (Liste 0848): Schritte 1–4 bestanden (Münzton AH offen/zu, kein Ton bei eigenem Abbruch). Offen 5–12 (Farmen-Leiste, Gewinn-Zeile,
+- Spieltest AHS: Schritte 1–5 bestanden (08.12.), 6–12 an einem nächsten Spieltag mit neuester Version. CurseForge 08.12.: nichts (Nutzer 18:50).
   Bevor du gehst, Sniper, Gebühr, Markt, 2× Vollscan, Prüfliste + Upload).
 - Stunden-Wache per send_later (bei jeder Wache ZUERST neu stellen – 11:30 vergessen).
 
