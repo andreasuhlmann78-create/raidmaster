@@ -1,8 +1,9 @@
-# Stand 08.12.2026 13:30 · Version 0.65.633 veröffentlicht (FULL 901/0, Zip 1e886caa) · 0.65.631 vom Supervisor angenommen (Code), 632/633 zur Prüfung
+# Stand 08.12.2026 15:03 · Version 0.65.633 veröffentlicht · 0.65.627–0.65.633 vom Supervisor angenommen (Code)
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
-- 0.65.632 (622a) und 0.65.633 (AHL-ABSATZ-FILTER1 Weg 1+2, nur messen) veröffentlicht, zur Prüfung. Nichts Baubares offen.
+- 0.65.632 (622a) und 0.65.633 (AHL-ABSATZ-FILTER1 Weg 1+2) angenommen (Supervisor 15:05). Nichts Baubares offen; Uploads 13:47 (Stand 05:18, 0.65.622)
+  und MININT 14:05 (0.65.486) ohne neue Daten.
 
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge/Befunde des Supervisors (alle 20 Min. Repo).
