@@ -1,3 +1,10 @@
+WAECHTER-TRAIN1 EINGESETZT (Supervisor 08.12.2026 01:30): Job-Repo – waechter_training.yml neu (Pin adb720b3) und hist_waechter.yml Pin e9ab457d -> adb720b3
+ (Rückweg e9ab457d). Zeitplan im Job-Repo NICHT wieder eingefügt (Entscheid 07.12. 09:39: Anstoss nur über cron-job.org 9026470, Minute 37) – nur ref und Kopfzeile
+ geändert. Testlauf von Hand 47953940109: success, 46 s, Spitze 136 MB, Zahlen = Bericht (heute 1577 Käufe 72,1 % ja, 49,1 % je Gold; ohne Deckel 4819 / 22,1 %),
+ nicht übernommen. Ab jetzt stösst der Wächter stündlich an (Anlauf 3:1).
+ OFFEN für RM (Entscheid 01:04): Kandidat OHNE Deckel als eigenes Feld + "aufgeholt" auch ohne Übernahme nach 2 stabilen Läufen; "betrieb" bleibt ≤ 0,50. Neuer
+ Commit auf main -> Prüf-Sitzung zieht den Pin nach.
+
 ENTSCHEID DES NUTZERS 08.12. 01:04 zu WAECHTER-TRAIN1 (Supervisor 01:04): "ich würde wechseln, ja, damit der Wächter nicht ganz so streng ist … also in der
  Testumgebung, im Spiel noch nicht".
  8b) JA: "aufgeholt" gilt auch OHNE Übernahme, wenn zwei Läufe hintereinander stabil sind (< 1 Punkt bei Anteil "ja" und Gewinn je Gold) -> dann 1:1 alle 2 Std.
