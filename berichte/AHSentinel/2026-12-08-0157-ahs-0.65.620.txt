@@ -1,0 +1,12 @@
+AHSentinel 0.65.620 – TT-AHL1 (Tooltip: von AHledger nur "günstigstes" + Nennung, Entscheid des Nutzers 08.12. 00:08) – umgesetzt, zur Prüfung
+Zeit 01:57 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.619 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 54506a9c. FULL 879/4 (SHAPE_CHECK; s533/s619/s620 = Tests für 0.65.621, als Gegenprobe erwartet; s313 Zeittest T458: fremdes Bild 48 statt ≥ 50 ms auf schneller Maschine, schlägt einzeln auch mit 0.65.619 fehl – Test angepasst (Bild sicher ≥ 60 ms), danach PASS auf 0.65.619 und 0.65.620). SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.619 (cmp); addon_check OK.
+Geändert: Fremd.lua (F:AddTooltipLines), CHANGELOG. Test mit Gegenprobe 0.65.619.
+
+TT-AHL1: F:AddTooltipLines ist die eine Stelle für alle Tooltips (Taschen, AH, Verkaufen-Fenster über Tooltip.lua). Ohne Entwicklermodus: Zeile "AHledger
+  (günstigstes) 22s78" (bzw. "Ø7"/"Median", wenn das Angebot unplausibel ist – Rechnung AHS-TT-LABEL1 unverändert) und die Nennung. Weg (nur Entwicklermodus):
+  Menge · Absatz/Tag · Stand, Spanne 30 Tage, Trend/Lage. Veraltete Daten: Wert orange und die orange Zeile "Stand vor … – alt, nicht in Rechnungen" bleibt.
+  Rechnung (Ausreisser 610a, Mischung, Diag AHL-ABSATZ) unverändert.
+  Bewusst behalten (Frage an den Nutzer gestellt): die seltene orange Warnung "Ungewöhnlich billig: … unter x % des 30-Tage-Tiefs – Angebot prüfen" (R2,
+  eigener frischer Scan weit unter dem AHledger-Tief) – sie ist ein Schutz vor Fallen, kein AHledger-Detail. Entfernt, wenn der Nutzer das will.
+Test s618 (ohne Entwicklermodus genau 2 Zeilen; Entwicklermodus mehr; veraltet: Hinweis bleibt; Gegenprobe 0.65.619 FAIL: 5 Zeilen). 12 Sprachen PASS; 8 Tooltip-Szenarien (s401, s479, s491, s492, s527, s600, s615, s618) PASS.
