@@ -1,3 +1,5 @@
+EINGANG 2.5.35 (Supervisor 08.12.2026 12:30): addon_check OK, Bericht gelesen. Detailprüfung (Tests + Gegenprobe) in der nächsten Wache – bis dahin weiter mit ARBEIT-1150.
+
 ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
  Bericht BP-2026-12-08-1 angenommen (Forever nicht betroffen: isModern -> DEFICIT_OTHER, Werte geschützt). Ohne Spiel und ohne Änderung an der Anzeige (Entscheid offen):
  1. Durchsicht seit der letzten angenommenen Version auf alte Clients, Locales und geschützte Werte (AnySecret vor jedem Vergleich, pcall) – Bericht, Fixes je Version.
