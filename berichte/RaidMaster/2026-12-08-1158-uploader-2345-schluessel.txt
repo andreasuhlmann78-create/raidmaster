@@ -1,0 +1,55 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 08.12.2026 11:58 · ARBEIT-1150 Punkt 2: Uploader 2.3.45 (UPLOADER-SCHLÜSSEL, Plan 2026-12-07-0906 angenommen 11:50)
+Stand: umgesetzt, zur Prüfung. Zweig pruefung/uploader-2345, Commit 742c18c9 (auf main nach dem PREIS-DB1-Plan). Nichts veröffentlicht: der Selbst-Update-Weg
+greift erst, wenn der Stand auf main ist.
+
+1. WAS GEBAUT IST (genau nach dem angenommenen Plan, mit den Vorgaben der Abnahme)
+ a) Ablaufdatum
+    - GitHubAPI merkt sich bei jeder Antwort (auch Fehler-Antworten) aus dem Kopf "github-authentication-token-expiration" NUR den Tag (JJJJ-MM-TT).
+    - Der Uploader schreibt ihn je Rechner als "schluessel_ablauf" in stand.json (privates Daten-Repo).
+    - Er zeigt ihn in der Statuszeile ("· Schlüssel bis 09.02.2027") und in Daten-Verbindung-testen.bat ("Schlüssel gültig bis …"; ohne Kopf: "Ablaufdatum unbekannt …").
+ b) Schluessel-tauschen.bat (Name ohne Umlaut wie entschieden) = uploader.py --schluessel-tauschen
+    - Zeigt Repo und Ablauf des jetzigen Schlüssels, nie den Schlüssel.
+    - Fragt den neuen verdeckt ab; nur Enter = abbrechen.
+    - Prüft Form, Zugriff, privat und einen Schreib-Test (ein harmloser Blob, nirgends eingehängt).
+    - Erst dann ersetzt er den alten:
+      - Kopie daten_config.alt.json -> speichern -> Lese-Probe;
+      - Erfolg: Kopie gelöscht; Fehler: Kopie zurück.
+    - Danach Verbindungstest mit "Schlüssel gültig bis …".
+    - daten_config.alt.json steht neu in .gitignore.
+ c) Warnung
+    - Wann: beim Start (gemerkter Tag aus uploader_state.json, ohne Netz) und nach jedem Upload.
+    - Schwellen: ≤ 30 Tage, ≤ 7 Tage, abgelaufen; je Schwelle höchstens 1× am Tag.
+    - Text: "Prüfung: WARNUNG – … läuft in N Tagen ab (TT.MM.JJJJ). Neuen Schlüssel auf github.com erstellen und mit Schluessel-tauschen.bat eintragen."
+    - "abgelaufen" ist eine Ergänzung zum Plan (dieselbe Meldung, Schwelle 0) – bitte bestätigen.
+ d) Bot-Warnung über den Lese-Weg der Wächter-Meldungen (Abnahme: KEIN zusätzlicher Lese-Schlüssel)
+    - hist_waechter.py liest bei jedem Lauf stand.json aus dem Hauptzweig des Daten-Repos.
+    - Je Ablauftag und Schwelle EINE "MELDUNG:" im Protokoll (der Bot postet sie wie die anderen Wächter-Meldungen).
+    - Gemerkt in waechter.json "schluessel_gemeldet".
+    - Nie Rechner-Namen, nur Datum und Anzahl Rechner, z. B. "Schlüssel fürs Daten-Repo (2 Rechner) läuft in 30 Tagen ab (09.02.2027). Am betroffenen
+      Rechner neuen Schlüssel …".
+    - Nur Rechner, die in den letzten 60 Tagen geliefert haben. "Heute" = Datum UTC.
+    - Ein Fehler beim Lesen hält die übrigen Wächter-Teile nicht auf.
+ e) Version 2.3.45, LIESMICH/README_EN, Zip neu (26 Dateien, + Schluessel-tauschen.bat; ohne tests/, zentral/, .json).
+    - Der Zip-Test "echte Zip im Repo besteht" läuft mit 2.3.45.
+
+2. TESTS UND GEGENPROBEN
+ - tests/test_schluessel.py (neu, 22 Tests).
+   - Abgedeckt: Kopf lesen, Schwellen inkl. Sommerzeit-Wechsel, Kopf bei Fehler-Antwort, Verbindungstest, stand.json, Statuszeile.
+   - Warnung: 1× je Tag/Schwelle, beim Start, neue Schwelle am selben Tag.
+   - Tausch: nicht eingerichtet / Enter / falsche Form / kein Zugriff / nicht privat / Schreib-Test scheitert / Erfolg / Speichern scheitert / Datei unlesbar.
+   - Bot-Meldung: einmal je Schwelle, alte Rechner zählen nicht, keine Namen; dazu Wächter-Lauf von Anfang bis Ende.
+   - Nach jedem Tausch-Test: kein Schlüssel in irgendeiner Ausgabe.
+ - test_daten.FakeGitHub: kann den Ablauf-Kopf senden und mehrere gültige Schlüssel kennen. Bestehende Tests sind unverändert.
+ - Ganze Suite auf 742c18c9 ohne Cache: 740 bestanden, 31 Untertests.
+ - 23 Gegenproben, alle rot:
+   - Kopf: nicht gemerkt (Erfolg/Fehler); leerer Kopf löscht das Datum.
+   - Schwellen: Sommerzeit abgeschnitten; Schwelle nicht inklusiv; abgelaufen zu spät.
+   - Warnung: jedes Mal; Schwelle nicht im Merker; nicht nach dem Upload; nicht beim Start.
+   - Anzeige: stand.json ohne Datum; Statuszeile ohne Datum; Verbindungstest ohne Datum.
+   - Tausch: kein Schreib-Test; privat nicht geprüft; Kopie bleibt; kein Zurück bei Speicherfehler; keine Lese-Probe; Enter bricht nicht ab.
+   - Bot: meldet doppelt; alte Rechner zählen; Wächter ruft nicht auf; Rechner-Namen in der Meldung.
+
+3. EINSETZEN NACH ANNAHME
+ - main: cherry-pick, Suite, geschützter Push. Danach holen beide Rechner 2.3.45 selbst (Selbst-Update).
+ - Job-Repo: hist_waechter.yml auf den neuen main-Pin, damit die Bot-Meldung läuft. Sie greift erst, wenn die Rechner mit 2.3.45 geliefert haben.
+ - Danach liest der Supervisor in stand.json ab, welcher Rechner welchen Schlüssel nutzt (PC 09.02.2027 / Laptop 12.11.2027 laut Plan).

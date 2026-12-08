@@ -1,30 +1,27 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 08.12.2026 01:41 · Uploader 2.3.44 · main 9e43da27 (Entscheid 01:04) · Pins: historie e9ab457d, waechter + waechter_training adb720b3 (Supervisor 01:30, Testlauf ok), training+ahledger 7de47e97; Pin 9e43da27 nachzuziehen · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · Plan Uploader-Schlüssel (0906) wartet
-- 08.12. 01:41 Entscheid 01:04 auf main 9e43da27 (cherry-pick 359ed50c, 718 Tests); Pin für waechter_training.yml nachzuziehen.
-- 08.12. 01:30 Supervisor: WAECHTER-TRAIN1 im Job-Repo eingesetzt (adb720b3), Testlauf ok (46 s, 136 MB); Anstoss stündlich :37 (cron-job.org).
-- 08.12. 01:28 Bericht 0128:
-  - WAECHTER-TRAIN1 auf main adb720b3 (Abnahme ab93715a).
-  - Entscheid 01:04 auf pruefung/waechter-train2 (359ed50c): Kandidat ohne Deckel (Testumgebung), Betrieb ≤ 0,50, "aufgeholt" ohne Übernahme.
-  - Kandidat: q* alle 0,70; 4'819 statt 1'577 Käufe, Gewinn +12,7 Mio. c, je Gold 22,1 statt 49,1 %; Regel E nicht bestanden.
-- 08.12. 00:45 WAECHTER-TRAIN1 gebaut (Bericht 0045), Code als Messlauf angenommen.
-- 07.12. 15:27 TRAIN-SPEICHER auf main 7de47e97; Bot-Server-Lauf 424 MB, übernommen (b920892e).
-- 07.12. 10:34 Startpreise veröffentlicht (417708e7); Plan C (startpreise.yml täglich 06:41 UTC) live.
+## Stand 08.12.2026 11:59 · Uploader 2.3.44 (2.3.45 zur Abnahme) · main nach 9e43da27 (Wächter-Training, Pins 9e43da27 im Job-Repo) · historie e9ab457d, training+ahledger 7de47e97 · zur Abnahme: uploader-2345 742c18c9, PREIS-DB1-Plan 1149, allianz-tabellen 5b03ee66, prognose3 3e48f758
+- 08.12. 11:58 ARBEIT-1150 Punkt 2: Uploader 2.3.45 auf pruefung/uploader-2345 742c18c9 (Bericht 1158):
+  - Ablaufdatum des Schlüssels (stand.json, Statuszeile), Warnung 30/7 Tage, Schluessel-tauschen.bat;
+  - Bot-Meldung über den Wächter; 740 Tests, 23 Gegenproben rot.
+- 08.12. 11:49 ARBEIT-1150 Punkt 1: PREIS-DB1 gemeinsamer Plan-Bericht (1149), mit Probe-Einspielen gemessen: 9 MB je 24 Stände/Markt, Geschichte 5,6 MB/Tag. Nichts gebaut.
+- 08.12. 01:47 Supervisor: Wächter-Training 9e43da27 angenommen und eingesetzt, läuft stündlich.
 
 ## Gerade in Arbeit
-- Nichts offen in Arbeit. Pin 9e43da27 wartet auf das Nachziehen durch die Prüf-Sitzung.
+- ARBEIT-1150 Punkte 3–5 als Nächstes (Reihenfolge des Supervisors).
 
 ## Nächste Schritte (Reihenfolge)
-1. Erste Läufe im Job-Repo lesen (Takt, Kandidat), sobald die Prüf-Sitzung sie meldet.
-2. Prüfmenge V2 streng getrennt, sobald die Stundenreihe ≥ 12 Tage lang ist.
-3. Einzahlung exakt, sobald AHS Händlerpreise liefert (Messauftrag-Vorschlag im Bericht).
-4. UPLOADER-SCHLÜSSEL nach Annahme des Plans (0906). Lernkurve täglich: feste Menge, Prüfstein AHledger, im Spiel.
+1. AHL-ABSATZ-FILTER1 Weg 3: Absatz-Schiedsrichter (echte Verkäufe aus dem Upload gegen AHledger- und eigene Absatz-Vorhersage), nur messen.
+2. Prüfstein-Schwachstelle "ohne eigene Daten" (271 Fälle, 33,5 %): Fehler-Tabelle je Warengruppe/Preisband, Ursache belegen. Gehirn-Änderung nur nach Regel E + beide Prüfsteine.
+3. Wächter-Training: Einzahlung exakt mit vendorPrices aus dem Upload; Gegenprobe mit waechterEcht (WAECHTER-ECHT1).
+4. Nach Annahme: 2.3.45 auf main (Selbst-Update), PREIS-DB1 bauen (Prüfzweig preisdb1, Stufe 1).
 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
 - Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 08.12. 11:25 AHL-ABSATZ-FILTER1 (Schutz: nichts ins Gehirn, wenn ein Prüfstein schlechter wird). 11:43 "versorge alle mit Arbeit" (ARBEIT-1150).
 - 08.12. 01:04 Wächter-Training ohne Deckel in der Testumgebung, im Spiel noch nicht; "aufgeholt" auch ohne Übernahme (8b ja).
 - 08.12. 00:19/00:22 Wächter aufs Gehirn, zweites Training "Wächter" (oberste Prio, WAECHTER-TRAIN1).
 - 08.12. 00:23 alle 2 Std. ein Training, abwechselnd. 00:25 "2 Stunden im Wechsel" bestätigt. Prüf-Sitzung richtet einen allfälligen cron-job ein.
