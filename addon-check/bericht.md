@@ -15,7 +15,7 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 - **WARNUNG** Version 0.9.66 in download/ wartet auf CurseForge 18:00 – Discord hat schon 0.9.67 (gewollt, Entscheid 15.11. 13:16)
 
 ## LevelPilot-3.13.34.zip: OK (1 Warnungen)
-- **WARNUNG** Version 3.13.34 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 3.13.41 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
+- **WARNUNG** Version 3.13.34 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 3.13.42 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
 ## ProfessionSentinel-0.9.101.zip: OK (1 Warnungen)
 - **WARNUNG** Version 0.9.101 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.105 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
