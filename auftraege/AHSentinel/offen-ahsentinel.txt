@@ -1,3 +1,10 @@
+AUFTRAG AHL-ABSATZ-FILTER1 (MITTEL, Entscheid Nutzer 08.12.2026 11:25 – Supervisor 11:27): prüfen, wo der AHledger-Absatz stimmt – NUR MESSEN, Hauptwert bleibt unverändert
+ (F2 offen; eigene Messung zuerst, AHledger "geschätzt"). Wortlaut: "Ja mach das so, aber wenn die Zahlen vom Gehirn schlechter werden, bitte aufpassen."
+ Weg 1 je Item: wo AHS und AHledger beide einen Absatz haben, Verhältnis AHledger/eigen je Tag; "stimmt", wenn an ≥ 3 Tagen zwischen 0,5 und 2, sonst "unzuverlässig".
+ Weg 2 je Gruppe: Verhältnis (Median) je Warengruppe (fcGroups) × Preisband (<1s, 1s–1g, 1g–10g, >10g), nur Zellen mit ≥ 20 Items; daraus Korrekturfaktor.
+ Ausgabe: Diag AHL-ABSATZ-FILTER (NODEV, beim Abmelden: je Gruppe/Band n, Median-Verhältnis, Anteil "stimmt") + db.ahlAbsatzFilter (klein, ohne Namen) für den Upload.
+ Im Spiel ändert sich NICHTS an Empfehlungen/Mengen/Tooltip, bis der Nutzer F2 mit diesen Zahlen entscheidet. Tests + Gegenprobe; Bericht mit Zahlen aus dem nächsten Upload.
+
 FREIGABE 622a (Nutzer 08.12.2026 11:22 "AHS darf es ändern" – Supervisor 11:23): Sniper.lua NUR Sn:StatsText (Statuszeile "… 0 Stück · Ø - s"). Ohne Wert den Teil
  weglassen, mit Wert benennen (z. B. "Ø Reaktion 1,4 s"), 12 Sprachen. Keine andere Zeile in Sniper.lua; Diff im Bericht vollständig; eigene Version nur dafür.
  Test + Gegenprobe; übrige SN-Dateien byte-gleich.

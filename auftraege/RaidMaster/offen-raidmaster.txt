@@ -1,3 +1,11 @@
+AUFTRAG AHL-ABSATZ-FILTER1 Weg 3 (MITTEL, Entscheid Nutzer 08.12.2026 11:25 – Supervisor 11:27): Schiedsrichter zwischen AHledger-Absatz und eigener Messung –
+ echte Ergebnisse des Nutzers (Verkauft / Abgelaufen, Zeit bis Verkauf; aus Upload: saleObs/books/waechterEcht) gegen die Vorhersage beider Quellen KURZ VOR dem Einstellen
+ (Absatz/Tag -> erwartete Zeit bis Verkauf bzw. Verkaufswahrscheinlichkeit 48 Std.). Kennzahl je Quelle und Gruppe: Treffer "verkauft binnen 48 Std." (Brier oder
+ Anteil richtig) + Median-Fehler der Zeit. Nur MESSEN, im Training/Bericht ausgeben ("Absatz-Schiedsrichter: n Fälle, AHledger x / eigen y").
+ SCHUTZ (Nutzer: "wenn die Zahlen vom Gehirn schlechter werden, bitte aufpassen"): nichts davon fliesst ins Gehirn oder in die Parameterdatei, ohne dass Prüfstein
+ AHledger UND Prüfstein im Spiel mindestens gleich gut bleiben (Regel E, feste Menge); sonst automatisch der letzte gute Stand. Der Supervisor prüft die Prüfsteine
+ bei jeder Wache und hält an, sobald ein Wert über 2 Läufe schlechter wird.
+
 PRÜFSTEIN AHLEDGER – ERSTE RUNDE (Supervisor 08.12.2026 10:30, Lauf 48027660831 "AHledger zentral" 09:16 UTC, Pin unverändert):
  1 Runde gemessen (3 offen): 7 033 Fälle, MdAPE alt 11,4 % -> neu 10,9 % (−0,5 Punkte), ±10 % 47,6 -> 48,2, ±20 % 60,9 -> 63,4 -> Gehirn im Betrieb BESSER als ohne.
  Je Lage (neu): mit_e6 6 666 Fälle 10,3 %; mit_e15 19: 11,4 %; mit_e0 77: 20,0 %; ohne eigene Daten 271: 33,5 %.
