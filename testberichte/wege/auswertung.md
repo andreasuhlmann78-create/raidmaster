@@ -103,16 +103,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Arathihochland (1417)
 
-- Wegstücke 947, Knoten 1328, zusammenhängende Teile 10
+- Wegstücke 977, Knoten 1395, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1176 Knoten, Bereich 21–87 / 23–93
+  - Teil 1: 1259 Knoten, Bereich 21–87 / 23–93
   - Teil 2: 59 Knoten, Bereich 51–58 / 69–82
   - Teil 3: 41 Knoten, Bereich 67–72 / 47–56
   - Teil 4: 18 Knoten, Bereich 48–51 / 73–80
-  - Teil 5: 11 Knoten, Bereich 38–42 / 40–44
-  - Teil 6: 9 Knoten, Bereich 32–34 / 43–46
-  - Teil 7: 5 Knoten, Bereich 70–71 / 36–38
-  - Teil 8: 4 Knoten, Bereich 78–78 / 38–40
+  - Teil 5: 6 Knoten, Bereich 47–48 / 77–80
+  - Teil 6: 5 Knoten, Bereich 70–71 / 36–38
+  - Teil 7: 4 Knoten, Bereich 78–78 / 38–40
+  - Teil 8: 3 Knoten, Bereich 70–71 / 33–34
 - **Widerspruch:** gesperrt (FEST) bei 74.4,37.1, aber 132× gelaufen
 - Gesperrte Wegstücke: 1
 
