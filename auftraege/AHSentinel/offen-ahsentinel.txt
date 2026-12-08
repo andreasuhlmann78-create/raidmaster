@@ -1,3 +1,13 @@
+SICHT-622 (Supervisor 08.12.2026 04:42; Bild 04:38, AHS 0.65.622, Kaufen › Sniper, Undercity):
+ Sniper-Zeile IM SPIEL BESTÄTIGT: Status 3 Zeilen ("Kaufen mit: Mausrad  Sniper-Modus AUS" / "Alle Ziele, auch gelöschte · Heute: 0 Treffer …" bricht um),
+   darunter mit Abstand "2 Einträge", dann die Tabelle – nichts überlappt. Erledigt.
+ Nachgerechnet und richtig: Tooltip Seidenes Stirnband – Twink +1s25 = 18s35 − 17s10; "Max 14s01 liegt 9 % über Lohnt bis 12s87" (14,01/12,87 = 1,089).
+   Seelengebundener Helm: "nicht im AH verkaufbar", Händlerpreis 69s76 = Verkaufspreis, keine Twink-Zeile (gut).
+622a (NIEDRIG, Text): Status endet mit "0 Stück · Ø - s" – ohne Wert steht eine Einheit allein und man weiss nicht, was gemeint ist. Ohne Wert den Teil weglassen,
+   mit Wert benennen (z. B. "Ø Reaktion 1,4 s"), 12 Sprachen.
+622b (NIEDRIG, öffentliches Repo): Kommentare in Fremd.lua (Zeile 37) und UI_Credits.lua nennen eine "Bedingung von AHledger". Nach Regel (raidmaster/CLAUDE.md "Immer")
+   im öffentlichen Code nur "Nutzung geklärt" schreiben. Der Nennungstext selbst bleibt genau so, englisch.
+
 ABNAHME 0.65.621 + 0.65.622 – Supervisor 04:35: CODE ANGENOMMEN (Spiel-Bestätigung offen, siehe unten).
  621 md5 a5f34e91 (addon_check: nur "NIEDRIGER als 0.65.622" – erwartet), 622 md5 6bc2f310 addon_check OK.
  SN-Dateien: 621 alle 6 byte-gleich mit 620; 622 Sniper/Watcher/UI_Watcher/Buy/Seller byte-gleich mit 621, UI_Sniper.lua 7 Diff-Zeilen = genau der Diff im Bericht
