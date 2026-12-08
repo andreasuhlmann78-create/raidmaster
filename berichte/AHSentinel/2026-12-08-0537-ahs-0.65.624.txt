@@ -1,0 +1,21 @@
+AHSentinel 0.65.624 – 619a, 619c, 620b, TT-AHL1 Rest (Entscheid 03:58) – umgesetzt, zur Prüfung
+Zeit 05:37 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.623 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 f64168c8. FULL 891/0 (SHAPE_CHECK); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.623 (cmp).
+Geändert: Tooltip.lua, Fremd.lua, Comfort.lua, UI_MarketView.lua, 10 Locales (1 Text), CHANGELOG. Jede Änderung mit Test und Gegenprobe 0.65.623.
+
+619a (MITTEL): TT:AddBoundLines (Kopfzeile "Seelengebunden – nicht im AH verkaufbar") ruft TT:AddDEValueLine jetzt mit bound = true -> keine Zeile "Entzaubern über
+  deinen Twink" für ein gebundenes Exemplar; ungebunden unverändert. Test s626 (Gegenprobe 0.65.623: "+15" beim gebundenen Exemplar).
+TT-AHL1 Rest (Entscheid des Nutzers 08.12. 03:58 "nein soll sie nicht"): "Ungewöhnlich billig …" (R2) nur noch im Entwicklermodus. Test s627 (ohne Modus kein
+  Hinweis, mit Modus wie s508; Gegenprobe FAIL).
+619c (MITTEL): BELEG (Spieldaten 08.12. 03:05, Markt "Alle|Horde"): Ironforgebrustplatte 6731 – eigene Preise der letzten 7 Tage 31 Einträge an 8 Tagen, Median 7695c
+  (76s95), Verlauf 79s98 (02.12.) -> 76s95 -> 60s92 (05.12.) -> 60s (06.12.) -> 10s (07.12. 23:58, 24 Stück; 08.12. 01:58, 11 Stück). Die Berichtigung 609h greift
+  nur, wenn der EIGENE Median ≥ 10 % unter Ø30 liegt – hier liegt er darüber, der Preis ist wirklich eingebrochen. Die Liste war also richtig, half aber nicht
+  beim Entscheiden (Detail "nicht kaufen"). Jetzt: je Zeile (höchstens 40) die Empfehlung aus MV:Advice – "kaufen bis x" (grün) oben, "nicht kaufen"/"liegen
+  lassen" grau darunter, Anzahl kaufbar in MV.unter30Buy. Test s629 (Gegenprobe: nur nach %, ohne Empfehlung); s485 angepasst (Zeilentext + Empfehlung).
+  (Diag UNTER30 stand im Upload nicht mehr im Protokoll – Ringpuffer; der Beleg ist aus dem Preisverlauf gerechnet.)
+620b (MITTEL): Quelle der Zeile = ProfessionSentinel (Heute tun, Abschnitt 8 ProfessionSentinelAPI.TodayCrafts; der Upload hat ProfessionSentinel – eigene
+  Herstell-Vorschläge von AHS laufen nur ohne PS, Ketten erst nach Ke.LIVE). PS rechnet mit dem jetzigen Angebot. AHS kappt jetzt (K:CraftSpike): ist das Angebot
+  > 1,5 × eigener Marktwert, Gewinn je Stück = PS-Gewinn − (Angebot − Marktwert) × (1 − AH-Anteil); ≤ 0 -> keine Zeile; Hinweis nennt beides. Spielzahlen:
+  1546 − (1990 − 693) × 0,95 = 314 je Stück (+3s14, ×5 = 15s70 statt 77s30) – passt zur Rechnung des Supervisors (~+3s). Test s628 (Spitze, ohne Spitze
+  unverändert, kein Gewinn -> keine Zeile; Gegenprobe 0.65.623 FAIL 4). Für ProfessionSentinel: dieselbe Regel gehört eigentlich in PS – Hinweis an den Supervisor.
+Tests: s626–s629 je 12 Sprachen PASS; 23 Szenarien mit Tooltip/Heute/ProfessionSentinel/Unter Ø30 PASS.

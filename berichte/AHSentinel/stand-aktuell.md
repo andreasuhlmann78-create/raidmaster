@@ -1,8 +1,8 @@
-# Stand 08.12.2026 04:50 · Version 0.65.623 veröffentlicht (FULL 887/0, Zip 63b4f875) · 0.65.622 vom Supervisor angenommen
+# Stand 08.12.2026 05:37 · Version 0.65.624 veröffentlicht (FULL 891/0, Zip f64168c8) · 0.65.623 vom Supervisor angenommen (Code)
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
-- 0.65.624 (619a, 619c, 620b, TT-AHL1b) – Tests s626–s629 PASS 12 Sprachen, FULL als Nächstes.
+- 0.65.625 TON-622 HOCH (/tmp/claude-0/ahs625, s630) – FULL als Nächstes; dann 0.65.626 619b, 619e, 623a/b (p625b, p625e, p626f).
 
 ## Nächste Schritte (Reihenfolge)
 2. 0.65.624 MITTEL: 619a Twink-Zeile gebunden (p624a.py), 619c Unter Ø30 Empfehlung je Zeile (p624d.py; Beleg Ironforgebrustplatte 6731 eigener Median 76s95/31 Einträge/8 Tage),
