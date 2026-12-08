@@ -33,6 +33,9 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    after the first time, restart WoW once so the game loads the new file.
    From 2.3.43 the uploader also retries creating files in the data repo on short GitHub outages (500/502/503/504).
    From 2.3.44 it also retries reading from the data repo (branch, commit, tree, file).
+   From 2.3.45 the uploader shows until when the data repo key is valid (status line and Daten-Verbindung-testen.bat) and warns
+   30 and 7 days before it expires. Create a new key on github.com and enter it with Schluessel-tauschen.bat: the old key is only
+   replaced after the new one has been checked (access, private, write) – otherwise nothing changes.
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

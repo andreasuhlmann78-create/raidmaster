@@ -420,6 +420,40 @@ def markt_kennungen(data: bytes) -> set[str]:
     return out
 
 
+ABLAUF_KOPF = "github-authentication-token-expiration"   # UPLOADER-SCHLÜSSEL (2.3.45): nur Datum/Zeit, nie der Schlüssel
+ABLAUF_WARNEN = (30, 7)                                  # Tage vor Ablauf: Warnung (je Schwelle höchstens 1× am Tag)
+ABLAUF_RE = re.compile(r"(\d{4})-(\d{2})-(\d{2})")
+
+
+def ablauf_tag(kopf) -> str:
+    """"JJJJ-MM-TT" aus dem Kopf github-authentication-token-expiration (z. B. "2027-02-09 12:00:00 +0100"), sonst ""."""
+    m = ABLAUF_RE.search(str(kopf or ""))
+    return f"{m.group(1)}-{m.group(2)}-{m.group(3)}" if m else ""
+
+
+def tag_text(tag: str) -> str:
+    """"2027-02-09" -> "09.02.2027"."""
+    j, m, t = tag.split("-")
+    return f"{t}.{m}.{j}"
+
+
+def ablauf_meldung(tag: str, heute: str) -> tuple[int, str] | None:
+    """(Schwelle, Text) bei ≤ 30 / ≤ 7 Tagen bis zum Ablauf oder abgelaufen (Schwelle 0); sonst None. heute = "JJJJ-MM-TT" (Ortszeit)."""
+    if not tag:
+        return None
+    rest = (time.mktime(time.strptime(tag, "%Y-%m-%d")) - time.mktime(time.strptime(heute, "%Y-%m-%d"))) / 86400
+    rest = int(round(rest))                                   # Sommerzeit: 23/25 Std. -> ganze Tage
+    if rest < 0:
+        return 0, (f"Prüfung: WARNUNG – der Schlüssel fürs Daten-Repo ist am {tag_text(tag)} abgelaufen. "
+                   "Neuen Schlüssel auf github.com erstellen und mit Schluessel-tauschen.bat eintragen.")
+    for schwelle in sorted(ABLAUF_WARNEN):
+        if rest <= schwelle:
+            wann = "heute" if rest == 0 else ("morgen" if rest == 1 else f"in {rest} Tagen")
+            return schwelle, (f"Prüfung: WARNUNG – der Schlüssel fürs Daten-Repo läuft {wann} ab ({tag_text(tag)}). "
+                              "Neuen Schlüssel auf github.com erstellen und mit Schluessel-tauschen.bat eintragen.")
+    return None
+
+
 class GitHubAPI:
     """Nur die paar Aufrufe, die die Lieferung braucht. Der Token steht nie in einer Meldung."""
 
@@ -432,6 +466,7 @@ class GitHubAPI:
         self.sleep = time.sleep
         self.wiederholt = 0                  # Zahl der Wiederholungen nach 5xx (für Meldungen/Tests)
         self.tree_of: dict[str, str] = {}      # UP-422-GROSS: Commit -> Baum (für base_tree)
+        self.ablauf = ""                       # UPLOADER-SCHLÜSSEL (2.3.45): Ablauftag des Schlüssels laut GitHub ("JJJJ-MM-TT"), "" = unbekannt
 
     def _req(self, method: str, path: str, body: dict | None = None, ok404: bool = False):
         problem = token_problem(self._token)
@@ -449,9 +484,11 @@ class GitHubAPI:
             req.add_header("Content-Type", "application/json")
         try:
             with urllib.request.urlopen(req, timeout=self.timeout, context=self._ctx) as resp:
+                self._merke_ablauf(getattr(resp, "headers", None))
                 raw = resp.read()
                 return json.loads(raw.decode("utf-8")) if raw else {}
         except urllib.error.HTTPError as e:
+            self._merke_ablauf(getattr(e, "headers", None))
             code = e.code
             remaining = str((getattr(e, "headers", None) or {}).get("X-RateLimit-Remaining") or "")
             try:
@@ -477,6 +514,15 @@ class GitHubAPI:
             if "certificate_verify_failed" in str(getattr(e, "reason", e)).lower():
                 self._ctx = None                       # nach einer certifi-Installation neu aufbauen
             raise GitHubError(describe_error(e)) from None
+
+    def _merke_ablauf(self, headers):
+        """UPLOADER-SCHLÜSSEL (2.3.45): GitHub schickt bei fein begrenzten Schlüsseln in jeder Antwort das Ablaufdatum – nur das Datum merken."""
+        try:
+            tag = ablauf_tag(headers.get(ABLAUF_KOPF)) if headers is not None else ""
+        except (AttributeError, TypeError):
+            tag = ""
+        if tag:
+            self.ablauf = tag
 
     def repo_info(self) -> dict:
         return self._req("GET", f"/repos/{self.repo}") or {}
@@ -579,7 +625,13 @@ def test_connection(conf: dict, log=print) -> bool:
         log(f"Verbindung zu {conf['repo']}: erreichbar, aber NICHT privat – der Uploader liefert nichts.")
         return False
     log(f"Verbindung zu {conf['repo']}: OK (privat, Zugriff vorhanden).")
+    log(ablauf_zeile(api.ablauf))
     return True
+
+
+def ablauf_zeile(tag: str) -> str:
+    return (f"Schlüssel gültig bis {tag_text(tag)}." if tag else
+            "Ablaufdatum des Schlüssels unbekannt (GitHub meldet keines – Schlüssel ohne Ablauf oder älterer Schlüssel-Typ).")
 
 
 class Daten:
@@ -646,9 +698,30 @@ class Daten:
                     + (f" · {self.d['tage']} Tage" if self.d.get("tage") else ""))
         else:
             line = "Prüfung: noch nichts geliefert"
+        if self.d.get("schluessel_ablauf"):
+            line += f" · Schlüssel bis {tag_text(self.d['schluessel_ablauf'])}"
         if self.last_error:
             line += f" · FEHLER: {self.last_error}"
         return line
+
+    # -- UPLOADER-SCHLÜSSEL (2.3.45): Ablaufdatum merken und warnen
+    def ablauf_pruefen(self, now: float) -> str | None:
+        """Ablauftag aus der letzten GitHub-Antwort übernehmen (uploader_state.json) und bei ≤ 30 / ≤ 7 Tagen bzw. abgelaufen warnen –
+        je Schwelle höchstens 1× am Tag. Rückgabe: die Warnung oder None."""
+        if self.api.ablauf and self.api.ablauf != self.d.get("schluessel_ablauf"):
+            self.d["schluessel_ablauf"] = self.api.ablauf
+            self.save()
+        heute = time.strftime("%Y-%m-%d", time.localtime(now))
+        m = ablauf_meldung(str(self.d.get("schluessel_ablauf") or ""), heute)
+        if not m:
+            return None
+        merk = f"{m[0]}|{heute}|{self.d['schluessel_ablauf']}"
+        if self.d.get("ablauf_gewarnt") == merk:
+            return None
+        self.d["ablauf_gewarnt"] = merk
+        self.save()
+        self.log(m[1])
+        return m[1]
 
     # -- UP-ALT (2): neueste veröffentlichte Version
     def latest(self, now: float) -> str:
@@ -930,6 +1003,7 @@ class Daten:
                      "maerkte": sorted(getattr(self, "_maerkte", set())),        # MARKT-ALLE S2b: nur Kennungen, nie Namen
                      "grundregeln": list(self.d.get("grundregeln") or []),      # TU5: Verletzungen (ohne Namen)
                      "uploader": self.version or "unbekannt",                   # UP-DS2 (1)
+                     **({"schluessel_ablauf": self.api.ablauf} if self.api.ablauf else {}),   # UPLOADER-SCHLÜSSEL (2.3.45): nur das Datum
                      "neueste": self._latest or self.version or "",        # UP-ALT: neueste veröffentlichte beim Liefern (Info)
                      "mindestversion": self._want or MIN_BUILTIN,            # UP-MIN1: galt beim Liefern
                      **({"update": dict(self.d["update"])} if isinstance(self.d.get("update"), dict) else {}),   # UP-UPD1
@@ -1201,6 +1275,7 @@ class Daten:
         packed = f", gepackt {fmt_mb(sum(len(d) for d, _ in cur.values()))} statt {fmt_mb(unp)}" if unp else ""
         self.log(f"Prüfung: geliefert ({len(cur)} Dateien{packed}, Repo {fmt_mb(total)}, "
                  f"{len(self.days_now)} Tag(e) von höchstens {DAYS_KEEP}).")
+        self.ablauf_pruefen(now)                      # UPLOADER-SCHLÜSSEL (2.3.45): nach jedem Upload
         return True
 
 
@@ -1239,6 +1314,69 @@ def read_secret(prompt: str) -> str:
             chars.append(c)
             sys.stdout.write("*")
         sys.stdout.flush()
+
+
+TAUSCH_TEST = b"GoldSentinel Schluessel-Test\n"          # harmloser Schreib-Test: ein Blob, der nirgends eingehängt wird
+DATEN_CONFIG_ALT = "daten_config.alt.json"
+
+
+def schluessel_tauschen(here: str, ask_secret=None, log=print, api_cls=None) -> bool:
+    """Schluessel-tauschen.bat (UPLOADER-SCHLÜSSEL, 2.3.45; Plan 07.12. 09:06, angenommen 08.12.): Repo und Ablauf des jetzigen Schlüssels zeigen (nie den
+    Schlüssel), neuen verdeckt abfragen (Enter = abbrechen), prüfen: Form, Zugriff, privat UND Schreib-Test (ein Blob anlegen). Nur bei Erfolg ersetzt
+    er den alten in daten_config.json (vorher Kopie daten_config.alt.json, nach Erfolg gelöscht); sonst bleibt alles, wie es war."""
+    ask_secret = ask_secret or read_secret
+    api_cls = api_cls or GitHubAPI
+    conf, problem = read_config(here)
+    if not conf:
+        log(f"Nicht möglich: {problem}." if problem else "Noch nicht eingerichtet – zuerst Daten-Repo-einrichten.bat.")
+        return False
+    log("Schlüssel fürs Daten-Repo tauschen")
+    log(f"Repo: {conf['repo']}")
+    alt = api_cls(conf["repo"], conf["token"], timeout=60)
+    try:
+        alt.repo_info()
+        log("Jetziger Schlüssel: " + ablauf_zeile(alt.ablauf))
+    except GitHubError as e:
+        log(f"Jetziger Schlüssel: nicht mehr gültig oder nicht erreichbar ({e}).")
+    neu = ask_secret("Neuen Schlüssel einfügen (Rechtsklick oder Strg+V, Enter; nur Enter = abbrechen): ").strip()
+    if not neu:
+        log("Abgebrochen – nichts geändert.")
+        return False
+    problem = token_problem(neu)
+    if problem:
+        log(f"{problem} – nichts geändert, der alte Schlüssel bleibt.")
+        return False
+    api = api_cls(conf["repo"], neu, timeout=60)
+    try:
+        info = api.repo_info()
+        if info.get("private") is not True:
+            log(f"{conf['repo']} ist NICHT privat – aus Sicherheitsgründen nichts geändert, der alte Schlüssel bleibt.")
+            return False
+        if not api.blob(TAUSCH_TEST):
+            raise GitHubError("Schreib-Test ohne Antwort")
+    except GitHubError as e:
+        log(f"Prüfung des neuen Schlüssels fehlgeschlagen: {e} – nichts geändert, der alte Schlüssel bleibt.")
+        return False
+    pfad, kopie = os.path.join(here, DATEN_CONFIG), os.path.join(here, DATEN_CONFIG_ALT)
+    try:
+        with open(pfad, "rb") as f:
+            altes = f.read()
+        with open(kopie, "wb") as f:
+            f.write(altes)
+        save_config(here, conf["repo"], neu)
+    except OSError as e:
+        log(f"Speichern fehlgeschlagen ({type(e).__name__}) – der alte Schlüssel bleibt.")
+        if os.path.exists(kopie):
+            os.replace(kopie, pfad)
+        return False
+    if read_config(here)[0] != {"repo": conf["repo"], "token": neu}:
+        os.replace(kopie, pfad)
+        log("Gespeicherte Datei nicht lesbar – der alte Schlüssel ist wiederhergestellt.")
+        return False
+    os.remove(kopie)
+    log("Neuer Schlüssel gespeichert (geprüft: Zugriff, privat, Schreiben).")
+    test_connection({"repo": conf["repo"], "token": neu}, log)
+    return True
 
 
 def setup_interactive(here: str, ask=input, ask_secret=None, log=print) -> bool:

@@ -40,6 +40,7 @@ def unz(d: bytes) -> bytes:
 class Resp:
     def __init__(self, data):
         self.data = json.dumps(data).encode() if data is not None else b""
+        self.headers = {}                # UPLOADER-SCHLÜSSEL (2.3.45): Antwort-Köpfe (Ablauf des Schlüssels)
 
     def read(self):
         return self.data
@@ -66,6 +67,8 @@ class FakeGitHub:
         self.tree_posts = []             # UP-422-GROSS: alle Bäume, die angelegt werden sollten
         self.tree_timeout = None         # UP-422-GROSS: body -> True, wenn GitHub mit "request timed out" (422) antworten soll
         self.tree_5xx, self.tree_5xx_code = None, 502   # UP-502-BAUM: body -> True, wenn GitHub mit 5xx antworten soll
+        self.ablauf = None               # UPLOADER-SCHLÜSSEL (2.3.45): Kopf github-authentication-token-expiration (None = keiner)
+        self.gueltig = {TOKEN}           # UPLOADER-SCHLÜSSEL (2.3.45): Schlüssel, die GitHub annimmt (Tausch-Test)
 
     @property
     def ref(self):
@@ -88,6 +91,12 @@ class FakeGitHub:
         return daten.urllib.error.HTTPError(url, code, "x", {}, io.BytesIO(b"{}"))
 
     def __call__(self, req, timeout=None, context=None):
+        r = self._antwort(req, timeout, context)
+        if self.ablauf is not None:
+            r.headers = {daten.ABLAUF_KOPF: self.ablauf}
+        return r
+
+    def _antwort(self, req, timeout=None, context=None):
         url, method = req.full_url, req.get_method()
         self.calls.append((method, url, dict(req.header_items())))
         self.contexts.append(context)
@@ -95,7 +104,7 @@ class FakeGitHub:
             raise self.fail
         if not self.online:
             raise daten.urllib.error.URLError(daten.socket.gaierror(11001, "getaddrinfo failed"))
-        if req.get_header("Authorization") != "Bearer " + TOKEN or not self.token_ok:
+        if req.get_header("Authorization") not in ("Bearer " + t for t in self.gueltig) or not self.token_ok:
             raise self.err(url, 401)
         body = json.loads(req.data) if req.data else None
         base = f"https://api.github.com/repos/{self.repo}"
