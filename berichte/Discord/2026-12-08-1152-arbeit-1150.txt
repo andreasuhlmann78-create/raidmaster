@@ -1,0 +1,30 @@
+Bericht Discord-Sitzung – ARBEIT-1150: Preis-DB-Vorbereitung, Platte-/DB-Wächter (Bot 1.5.212), alte ZIPs (Liste + Vorschlag), SSH-Schlüssel – zur Prüfung
+Stand 08.12.2026 11:52 (Europe/Zurich). Bezug: auftraege/Discord/offen-discord.txt ARBEIT-1150 (Supervisor 11:50). Auf dem Server NICHTS ausgeführt
+(PC/Laptop gerade nicht verbunden; ausserdem erst nach Annahme bzw. Bestätigung des Nutzers).
+
+1) PREIS-DB1 – vorbereitet und getestet, nicht ausgeführt
+- tools/preisdb_einrichten.sh (--pruefen / einrichten / --status / --hilfe): sqlite3 installieren (falls fehlt), /home/gsrunner/preisdb (700, gsrunner),
+  Sperrdatei schreiben.lock (600) für "flock -w 600" (Zeitlimit 10 Min.), /var/lib/gs-preisdb (755, gsrunner) für status.txt. Kein Schema (macht RaidMaster).
+  shellcheck 0 Meldungen; --pruefen im Container: bricht ohne gsrunner sauber ab ("zuerst runner_einrichten.sh"), ändert nichts.
+- Status-Datei-Format für RaidMaster (vom Bot gelesen): /var/lib/gs-preisdb/status.txt, je Zeile "schluessel=wert": zeit=<UTC ISO, z. B. 2026-12-08T10:00:00Z>,
+  groesse_mb=<Zahl>, integrity=ok|<Meldung von PRAGMA integrity_check>, beliebig weitere (z. B. zeilen_<markt>=<Zahl>).
+- Bot 1.5.212 (frische_bot, alle 15 Min., ohne Netz):
+  - Platten-Wächter: freier Platz auf "/" < 8 GB -> 1 Meldung (Zahl in der Meldung, Zustand ohne Zahl -> kein Wiederholen bei schwankendem Platz), Entwarnung.
+  - Preis-DB-Wächter: status.txt fehlt -> still; zeit älter als 3 Std., integrity ≠ ok oder groesse_mb > 6144 -> Meldung; Entwarnung bei Erholung.
+  - Nebenbei behoben (gleiche Ursache): Runner-Wächter merkte den Zustand MIT Zahl ("echter Speicher 365 MB") -> bei schwankendem Speicher wäre alle 6 Std.
+    erneut gemeldet worden. Jetzt Zustand ohne Zahl. Test ergänzt.
+- Tests: test_frische.test_T_PLATTE_PREISDB_WAECHTER, test_T_RUNNER_WAECHTER (+ schwankende Zahl). Bot-Tests 594 OK.
+
+2) ALTE ZIPs AUF DEM SERVER – Liste/Vorschlag (Löschen NUR nach Bestätigung des Nutzers)
+- Werkzeug tools/server_zips_aufraeumen.py: Trockenlauf (Standard) zeigt je Ordner Anzahl/MB behalten/entfernen und jede Datei mit Grösse; löscht erst
+  mit --ausfuehren. Regeln: announce/ – ZIP weg nur, wenn sie im Repo (main) nicht mehr liegt UND die DC-ANN2-Regel (3 neueste + stabile) sie entfernen würde;
+  addon/ – <Addon>-<Version>.zip weg nur, wenn nicht im Repo download/ und es je Addon 3 neuere gibt; nie .md, Uploader, neueste Version. Ohne Repo-Liste
+  (GitHub git/trees) Abbruch, nichts gelöscht. Test test_server_zips (T-SERVER-ZIPS).
+- Erwartung (Repo heute: announce/ 26 ZIPs, download/ 10 ZIPs; Server 07.12.: announce/ 561 ZIPs 2,4 GB, addon/ 1,6 GB): grob ~535 ZIPs (~2,3 GB) in
+  announce/ und der grösste Teil von addon/ (~1,4 GB, Verdacht) -> ~3,5–4 GB frei. Genaue Liste = Trockenlauf beim nächsten Server-Zugang:
+  sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/tools/server_zips_aufraeumen.py      (Ausgabe in den Nachtrag, dann Bestätigung des Nutzers)
+
+3) SSH-SCHLÜSSEL "nutzer-wunsch-2026-12-07" (bei ubuntu, eingetragen 07.12. 08:40 auf ausdrücklichen Wunsch des Nutzers; Fingerabdruck SHA256:2bbK1kqB…dQoc)
+- Wofür: noch nicht festgehalten – der Nutzer wird gefragt (Antwort kommt in den Stand/Nachtrag). Entfernen nur auf Wunsch des Nutzers (Sicherung der Datei
+  vorher: authorized_keys.vor-2026-12-07 auf dem Server).
+Zur Prüfung.

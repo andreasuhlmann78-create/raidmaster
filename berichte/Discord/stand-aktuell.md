@@ -1,8 +1,10 @@
 # Stand Discord-Sitzung
 
-## Stand 08.12.2026 03:27 · Bot 1.5.211 · Server 2 vCPU / 3,9 GB / 58 GB
+## Stand 08.12.2026 11:53 · Bot 1.5.212 (Platte-/Preis-DB-Wächter) · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
+- ARBEIT-1150 (Bericht 1152): preisdb_einrichten.sh + server_zips_aufraeumen.py vorbereitet (nicht ausgeführt); beim nächsten Server-Zugang
+  Trockenlauf ZIPs -> Liste an Nutzer. Offen beim Nutzer: Zweck SSH-Schlüssel nutzer-wunsch-2026-12-07.
 - BOT-CI1 behoben (nur Test, Bericht 0324): Bot-Tests auf GitHub wieder grün (Lauf zu 5eaa4ffe).
 - 07.12. Gilden-Anfrage (DM) beantwortet; Bot 1.5.211 begrüsst Neue (bis 31.12. alle kurz, VIP per /begruessung-vip – Name nur im state).
 - Schlüssel getauscht (Nutzer 07:49 UTC, Ablauf 06.12.2027); Frische mit neuem Schlüssel belegt; Wächter-Meldungen -> Bot 1.5.210 (Bericht 0946).
@@ -40,8 +42,6 @@
   raid-addon-zusammenfassung-3.0.0: nicht nachposten (Entscheid RaidMaster-Sitzung 10:30, übernommen).
 
 ## Ältere Entscheide (schon übertragen, zur Sicherheit)
-- 23.11.: announce/*.md nie löschen (11:36). 33 wiederhergestellt (11:45). Alte Versionen nie wieder posten (12:03).
-
 ## Wichtig zu wissen
 - AHledger: Abmachungen, Mails, Bedingungen NIE im öffentlichen Repo (Entscheid 05.12. 22:21) – nur "Nutzung geklärt".
 - Bot-Server DNS: zusätzlich 1.1.1.1/9.9.9.9 (resolved.conf.d/ersatz-dns.conf, 27.11.). Bei "Temporary failure in name

@@ -191,6 +191,8 @@ class Frische(unittest.TestCase):
             self.assertEqual(run(m.runner_check()), "meldung")
             self.assertEqual(run(m.runner_check()), "schon_gemeldet")
             self.assertIn("Runner stunde: echter Speicher 365 MB von 400 MB", self.msgs[-1])
+            cg["gs-runner-stunde.service"] = {"anon": 370 * MB, "oom_kill": 0}       # Zahl schwankt -> keine neue Meldung
+            self.assertEqual(run(m.runner_check()), "schon_gemeldet")
             cg["gs-runner-stunde.service"] = {"anon": 60 * MB, "oom_kill": 0}
             cg["gs-runner-lang.service"] = {"anon": 156 * MB, "oom_kill": 2}          # neue Abbrüche
             self.assertEqual(run(m.runner_check()), "meldung")
@@ -277,6 +279,39 @@ class Frische(unittest.TestCase):
         finally:
             m._get_logs = orig
             m.state.data.pop("waechter_meldungen", None)
+
+    def test_T_PLATTE_PREISDB_WAECHTER(self):
+        m = self.m
+        m.state.data.pop("server_waechter", None)
+        try:
+            G = 1024 ** 3
+            self.assertEqual(run(m.platte_check(20 * G)), "ok")
+            self.assertEqual(run(m.platte_check(int(7.5 * G))), "meldung")
+            self.assertIn("nur noch 7.5 GB frei (Grenze 8 GB)", self.msgs[-1])
+            self.assertEqual(run(m.platte_check(int(7.4 * G))), "schon_gemeldet")  # Zahl schwankt -> keine neue Meldung
+            self.assertEqual(run(m.platte_check(9 * G)), "entwarnung")
+            p = os.path.join(self.dir, "status.txt")
+            self.assertEqual(run(m.preisdb_check(NOW, p)), "keine_datei")
+            ok = "zeit=2026-12-06T11:30:00Z\ngroesse_mb=1900\nintegrity=ok\nzeilen_forever.pvp.horde.eu=123\n"
+            with open(p, "w") as f:
+                f.write(ok)
+            self.assertEqual(run(m.preisdb_check(NOW, p)), "ok")
+            with open(p, "w") as f:
+                f.write(ok.replace("11:30", "08:30"))                                   # 3,5 Std. alt
+            self.assertEqual(run(m.preisdb_check(NOW, p)), "meldung")
+            self.assertIn("älter als 3 Std.", self.msgs[-1])
+            self.assertEqual(run(m.preisdb_check(NOW, p)), "schon_gemeldet")
+            with open(p, "w") as f:
+                f.write(ok.replace("integrity=ok", "integrity=*** in database main ***").replace("1900", "7000"))
+            self.assertEqual(run(m.preisdb_check(NOW, p)), "meldung")
+            self.assertIn("Prüfung der DB: *** in database main ***", self.msgs[-1])
+            self.assertIn("Grösse 6.8 GB", self.msgs[-1])
+            with open(p, "w") as f:
+                f.write(ok)
+            self.assertEqual(run(m.preisdb_check(NOW, p)), "entwarnung")
+            self.assertEqual(len(self.msgs), 5)
+        finally:
+            m.state.data.pop("server_waechter", None)
 
     def test_status_datei(self):
         d = os.path.join(self.dir, "status")

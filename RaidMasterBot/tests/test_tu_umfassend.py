@@ -432,6 +432,8 @@ REGRESSIONEN = {
     "T-B2-BACKUP": ("test_backup_b2", "B2", "test_T_B2_BACKUP_ohne_announce_und_zurueckspielen"),
     "T-WAECHTER-MELDUNGEN": ("test_frische", "Frische", "test_T_WAECHTER_MELDUNGEN"),
     "T-BEGRUESSUNG": ("test_begruessung", "Begruessung", "test_T_BEGRUESSUNG"),
+    "T-PLATTE-PREISDB": ("test_frische", "Frische", "test_T_PLATTE_PREISDB_WAECHTER"),
+    "T-SERVER-ZIPS": ("test_server_zips", "ServerZips", "test_T_SERVER_ZIPS_trockenlauf_und_ausfuehren"),
     "T-D1-WARNUNG": ("test_mitglieder_kanaele", "Kanaele", "test_D1_warnung_nur_bei_aenderung"),
     "T-D2-UPDATE": ("test_update_bot", "Update", "test_D2_nur_melden_wenn_bot_oder_addon_sich_aendert"),
     "T-108": ("test_update_schleife", "CopyNew", "test_gleiche_version_zweimal_nichts_geaendert"),

@@ -299,7 +299,7 @@ async def runner_check() -> str:
         return "keine_runner"
     st = state.data.setdefault("runner_waechter", {})
     kills = st.setdefault("oom_kill", {})
-    teile, probleme = [], []
+    teile, probleme, keys = [], [], []          # keys = gleichbleibender Zustand (ohne schwankende Zahlen) gegen Wiederholungen
     for u, i in infos.items():
         name = u.replace(".service", "").replace("gs-runner-", "")
         cur, peak, lim = _mb(i.get("MemoryCurrent")), _mb(i.get("MemoryPeak")), _mb(i.get("MemoryMax"))
@@ -312,19 +312,23 @@ async def runner_check() -> str:
         if u in runner:
             if i.get("ActiveState") != "active":
                 probleme.append(f"Runner {name} ist {i.get('ActiveState', '?')}")
+                keys.append(f"{name}:{i.get('ActiveState', '?')}")
             if oom is not None:
                 vorher = kills.get(u)
                 if vorher is not None and oom > vorher:
                     probleme.append(f"Runner {name}: {oom - vorher} Abbruch/Abbrüche wegen Speichergrenze (oom_kill)")
+                    keys.append(f"{name}:oom{oom}")
                 kills[u] = oom
             if anon is not None and lim and anon >= SPITZE_ANTEIL * lim:
                 probleme.append(f"Runner {name}: echter Speicher {anon} MB von {lim} MB")
+                keys.append(f"{name}:speicher")
     log.info("Runner: %s", " | ".join(teile))
     problem = "; ".join(probleme)
+    key = "; ".join(keys)
     if problem:
-        if st.get("problem") == problem:
+        if st.get("problem") == key:
             return "schon_gemeldet"
-        st["problem"] = problem
+        st["problem"] = key
         state.save()
         await _melden(f"⚠️ Runner auf dem Bot-Server: {problem}. Prüfen: sudo bash /opt/raidmaster/tools/runner_einrichten.sh --status")
         return "meldung"
@@ -456,6 +460,82 @@ async def waechter_check(now: datetime | None = None) -> str:
     return f"gepostet_{len(texts)}"
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------
+# PLATTE + PREIS-DB (PREIS-DB1 Server-Teil g, ARBEIT-1150 08.12.2026, ab Bot 1.5.212) – alle 15 Min. mit dem Frische-Alarm, ohne Netz:
+# - Platte: freier Platz auf "/" < PLATTE_MIN_GB -> 1 Meldung je Zustand, Entwarnung bei Erholung (Lehre DC-UPL1: volle Platte legte den Bot lahm).
+# - Preis-DB: /var/lib/gs-preisdb/status.txt (schreibt der Runner-Job von RaidMaster; Format "schluessel=wert" je Zeile: zeit=<UTC ISO>,
+#   groesse_mb=<Zahl>, integrity=ok|<Text>, weitere Zeilen frei, z. B. zeilen_<markt>=<Zahl>). Meldung bei: letzte Schreibzeit > PREISDB_MAX_STD,
+#   integrity ≠ ok, Grösse > PREISDB_MAX_MB. Fehlt die Datei (DB noch nicht eingerichtet): still.
+PLATTE_MIN_GB = 8
+PREISDB_STATUS = "/var/lib/gs-preisdb/status.txt"
+PREISDB_MAX_STD = 3
+PREISDB_MAX_MB = 6144
+
+
+def _read_kv(path: str) -> dict | None:
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            return {k.strip(): v.strip() for k, sep, v in (ln.partition("=") for ln in f.read().splitlines()) if sep}
+    except OSError:
+        return None
+
+
+async def _zustand(key: str, problem: str, ok_text: str, text: str | None = None) -> str:
+    """Gemeinsame Regel: neue Probleme 1× melden, Entwarnung bei Erholung. `problem` ist der gemerkte Zustand (gleichbleibend), `text` die
+    Meldung (darf Zahlen enthalten, die sich laufend ändern). Liefert "ok", "meldung", "schon_gemeldet", "entwarnung"."""
+    st = state.data.setdefault("server_waechter", {})
+    if problem:
+        if st.get(key) == problem:
+            return "schon_gemeldet"
+        st[key] = problem
+        state.save()
+        await _melden(f"⚠️ {text or problem}")
+        return "meldung"
+    if st.get(key):
+        st[key] = ""
+        state.save()
+        await _melden(f"✅ {ok_text}")
+        return "entwarnung"
+    return "ok"
+
+
+async def platte_check(free_bytes: int | None = None) -> str:
+    import shutil
+    if free_bytes is None:
+        try:
+            free_bytes = shutil.disk_usage("/").free
+        except OSError:
+            return "unbekannt"
+    gb = free_bytes / 1024 ** 3
+    problem = "Platte fast voll" if gb < PLATTE_MIN_GB else ""          # gleichbleibender Zustand: freier Platz schwankt laufend
+    text = (f"Platte des Bot-Servers fast voll: nur noch {gb:.1f} GB frei (Grenze {PLATTE_MIN_GB} GB). Prüfen: sudo du -sh /opt/raidmaster/* "
+            f"/home/gsrunner/* | sort -h | tail")
+    return await _zustand("platte", problem, f"Platte wieder ok ({gb:.1f} GB frei).", text)
+
+
+async def preisdb_check(now: datetime | None = None, path: str = PREISDB_STATUS) -> str:
+    now = now or datetime.now(timezone.utc)
+    kv = _read_kv(path)
+    if kv is None:
+        return "keine_datei"
+    probleme = []
+    t = _parse(kv.get("zeit", ""))
+    if t is None:
+        probleme.append("Status ohne gültige Zeit")
+    elif (now - t).total_seconds() / 3600 > PREISDB_MAX_STD:
+        probleme.append(f"letzte Schreibzeit {_zeit(t)} (älter als {PREISDB_MAX_STD} Std.)")
+    if kv.get("integrity", "") != "ok":
+        probleme.append(f"Prüfung der DB: {kv.get('integrity', 'fehlt')[:100]}")
+    try:
+        mb = float(kv.get("groesse_mb", ""))
+        if mb > PREISDB_MAX_MB:
+            probleme.append(f"Grösse {mb / 1024:.1f} GB (> {PREISDB_MAX_MB / 1024:.0f} GB – Verdichtung prüfen)")
+    except ValueError:
+        pass
+    problem = ("Preis-DB auf dem Bot-Server: " + "; ".join(probleme)) if probleme else ""
+    return await _zustand("preisdb", problem, "Preis-DB wieder ok.")
+
+
 @tasks.loop(minutes=15)
 async def frische_loop():
     try:
@@ -466,6 +546,11 @@ async def frische_loop():
         await waechter_check()
     except Exception:  # noqa: BLE001
         log.exception("Wächter-Meldungen fehlgeschlagen")
+    for name, fn in (("Platten-Wächter", platte_check), ("Preis-DB-Wächter", preisdb_check)):
+        try:
+            await fn()
+        except Exception:  # noqa: BLE001
+            log.exception("%s fehlgeschlagen", name)
 
 
 STATUS_DIR = "/var/lib/raidmaster-status"
