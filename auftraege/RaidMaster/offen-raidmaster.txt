@@ -1,3 +1,8 @@
+ABNAHME 9e43da27 (Entscheid 01:04) + EINGESETZT – Supervisor 08.12.2026 01:47: ANGENOMMEN. Diff nur waechter_training.py + Test; grenze(deckel=False) nur für
+ "kandidat"/"ohne_deckel", "betrieb" weiter min(0,50, q*). Eigener Lauf 61 passed. Job-Repo: beide Pins 9e43da27 (Rückweg adb720b3, davor e9ab457d).
+ Testlauf 47956523341 success, 42 s, 147 MB: Kandidat q* 0,70 (1g–10g 0,60), +3'242 Käufe, +12,7 Mio. Kupfer, Regel E nicht bestanden (je Gold schlechter);
+ Takt Anlauf, "aufgeholt" ab zwei ruhigen Läufen. Läuft ab jetzt stündlich über den Wächter.
+
 WAECHTER-TRAIN1 EINGESETZT (Supervisor 08.12.2026 01:30): Job-Repo – waechter_training.yml neu (Pin adb720b3) und hist_waechter.yml Pin e9ab457d -> adb720b3
  (Rückweg e9ab457d). Zeitplan im Job-Repo NICHT wieder eingefügt (Entscheid 07.12. 09:39: Anstoss nur über cron-job.org 9026470, Minute 37) – nur ref und Kopfzeile
  geändert. Testlauf von Hand 47953940109: success, 46 s, Spitze 136 MB, Zahlen = Bericht (heute 1577 Käufe 72,1 % ja, 49,1 % je Gold; ohne Deckel 4819 / 22,1 %),
