@@ -1,0 +1,48 @@
+BERICHT ThreatSentinel – 08.12.2026 11:54 – ARBEIT-1150 (Durchsicht, Leistung, Spieltest-Liste)
+Projekt: ThreatSentinel · Version 2.5.35 (Testversion, NUR announce/) · Status: umgesetzt, zur Prüfung
+announce/threatsentinel__threatsentinel-2.5.35.ThreatSentinel.zip md5 331dad54bbaf03cd3d1c2e30a45cf95b, Commit 6536bb75.
+addon_check "## ThreatSentinel-2.5.35.zip: OK", kein FEHLER, keine WARNUNG. download/ bleibt 2.5.34 bis "ANGENOMMEN".
+Anzeige unverändert (Entscheid offen). Kein Spiel nötig für diese Arbeit.
+
+1) DURCHSICHT (ganzer Code 2.5.34; seit der letzten angenommenen Version gab es keine Änderung)
+   a) Locales: enUS 630 = deDE 630 Schlüssel, keiner nur in einer Sprache; Platzhalter (%s/%d/%.0f …) je Schlüssel in beiden Sprachen gleich;
+      jeder im Code benutzte L.SCHLÜSSEL und jede Options-/Prüflisten-Beschriftung hat einen Eintrag (zusammengesetzte SND_*/TEST_ACC_* mit Ersatz).
+   b) Geschützte Werte – neues Werkzeug berichte/ThreatSentinel/offline/secret_lint.py (Werte aus API/pcall, die vor IsSecret/Safe in and/or/not/if
+      stehen) plus Suche nach API-Aufrufen direkt in Bedingungen. Gefunden und in 2.5.35 behoben:
+      - Threat.lua Tick Z. 426 und EvalOne Z. 579, ThreatAccess.lua Z. 47/160/281, Core.lua (ActiveSolo/Tank-Abfragen), DDView.lua Z. 156/163,
+        Meter.lua, Log.lua, Specs.lua, DamageMeter.lua, Sync.lua, Nameplates.lua, Mover.lua, Alerts.lua: API.UnitAffectingCombat("player"),
+        API.IsInGroup(), API.IsInRaid() standen direkt in and/or/not/if (38 Zeilen in 13 Dateien). Neu: ns:InCombat() / ns:InGroup() / ns:InRaid()
+        (Core.lua Z. 199–204) = ns.Safe(…), geschützt -> vorsichtiger Ersatz (Kampf ja, Gruppe ja, Schlachtzug nein). Zeilen, die schon
+        ns.Safe(API.UnitAffectingCombat("player"), x) hatten, behalten ihren eigenen Ersatz x.
+      - Alerts.lua Z. 302, HUD.lua Z. 67: inCombat jetzt mit ns.Safe (vorher ungeprüft in "and").
+      - DDView.lua Update: "not status" auf einer evtl. geschützten Stufe -> zuerst ns.IsSecret(status), dann nur durchreichen (ohne Prozent nichts).
+      - Core.lua ns.Aura: Aura-Tabelle aus C_UnitAuras nur nach ns.IsSecret testen (alle Aufrufer haben schon pcall).
+      Im Spiel bisher ohne Fehler (Spieltest 06.12.: 0 Lua-Fehler) – es ist Vorsorge gegen geschützte Spieler-Zustände, nicht ein belegter Fehler.
+      Übrige Treffer geprüft, kein Fehler: Meter.lua 216/218 (Readable() vorher), Nameplates.lua 30 (Frame, nie geschützt), Messung.lua 629/631
+      (Funktionen), Core.lua 344 (in pcall), UICheck.lua 608 (secret() vorher). secret_hook.py auf Messung.lua: 0 geschützte Tests.
+   c) Alte Clients: Offline-Routine Era alles 324/330, Forever 320/326 – je 6 bekannte Nachbildungsfälle, ausserhalb 0. Die neuen Helfer lesen
+      ns.API zur Aufrufzeit (Tests, die API ersetzen, wirken weiter).
+2) LEISTUNG (leistung.md) – Nachbau berichte/ThreatSentinel/offline/perf_raid40.py <Ordner|Zip> Era|Forever:
+   Schlachtzug 40, 40 Mobs mit Plaketten, Kampf 5 Min.: 1 200 Durchläufe (alle 0,25 s), 12 000 Bedrohungs-Ereignisse (10 je Durchlauf),
+   Halter-Wechsel alle 5 s, echte Uhr für das Zeitbudget (os.clock). Eichung am Spiel: TU1-L04t Spiel 2.5.19–2.5.21 = 3,34–3,40 ms,
+   Nachbau 3,30 ms (Faktor Spiel/Nachbau ≈ 1,0).
+   - Era/TBC (lesbare Werte, Modus VOLL), Budget heute 3 ms:
+     Durchlauf (Tick) Mittel 3,02 ms, Median 3,09, 95 % 3,39, 99 % 3,53, max 5,06 ms – ALLE 1 200 über 1 ms (Zeitbudget 3 ms greift; 36 von 40 Mobs
+     je Durchlauf, Stand höchstens 2 Durchläufe alt).
+     Ereignis (UNIT_THREAT_LIST_UPDATE -> EvalOne) Mittel 0,069 ms, Median 0,059, 95 % 0,121, 99 % 0,169, max 2,21 ms – 5 von 12 000 über 1 ms
+     (Verdacht, zu messen: Speicherbereinigung; der Nachbau legt +4 068 KB in 5 Min. an, vor allem neue Tabellen je Durchlauf).
+   - WoW Forever (geschützt, Modus ANZEIGE): Durchlauf Mittel 0,008 ms, max 0,10 ms; Ereignis Mittel 0,001 ms – nichts über 1 ms; +1 415 KB.
+   - Ziel < 1 ms je Ereignis: Bedrohungs-Ereignisse erfüllt (99 % 0,17 ms). Der Durchlauf alle 0,25 s liegt im Schlachtzug Era/TBC bei ~3 ms
+     (innerhalb leistung.md "laufende Arbeit ≤ 2–4 ms", aber über 1 ms). Gegenprobe mit Budget 0,8 ms: Durchlauf Mittel 1,02 ms, 99 % 1,38;
+     nur noch 7,2 Mobs je Durchlauf, Stand bis 9 Durchläufe (2,25 s) alt für Mobs ohne eigenes Ereignis.
+     VORSCHLAG (nicht umgesetzt – ändert, wie spät eine Warnung bei Mobs ohne Bedrohungs-Ereignis kommen kann): T.BUDGET_MS 3 -> 0,8 und
+     die Listen je Durchlauf (loose) wiederverwenden. Entscheid durch Prüf-Sitzung/Nutzer.
+3) SPIELTEST-LISTE für die Messziele (TS-M1-c: je 10 Kämpfe Tank und DD in Instanz, Schlachtzug) – höchstens 8 Schritte:
+   1. ThreatSentinel 2.5.34 (oder neuer) aus download/, Optionen > Mithelfen > "Addon verbessern helfen" an lassen (Standard).
+   2. Als Tank: Krieger in Verteidigungshaltung (oder Rolle Tank gesetzt), mit Gruppe in eine Instanz.
+   3. Ganze Instanz tanken (mind. 10 Kämpfe). Nichts eintippen nötig.
+   4. Am Ende /ts selbsttest (bzw. Selbsttest wie am 06.12.) – schliesst die 16 Prüfungen "nur als Tank".
+   5. Als DD (Krieger ohne Verteidigungshaltung oder DD-Klasse) eine zweite Instanz mit mind. 10 Kämpfen.
+   6. Wenn möglich ein Schlachtzug (ein paar Kämpfe genügen) – zählt als R.
+   7. /reload oder ausloggen – der Uploader bringt ThreatSentinel.lua (Messung m1) und das Protokoll.
+   8. Optional zur Kontrolle: /ts messung (Entwicklermodus) – Zeile "Ziel TS-M1-c: Tank in Instanz n/10 · DD in Instanz n/10 · Schlachtzug n".

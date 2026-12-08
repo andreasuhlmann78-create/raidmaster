@@ -1,15 +1,16 @@
 # Stand ThreatSentinel
 
-## Stand 08.12.2026 11:21 · Version 2.5.34 (ANGENOMMEN, in download/ seit 07.12. 05:16; Abnahme DL 07.12. 06:12)
-2.5.34 = TS-M1-LAGE1 (Gruppe ohne Spieler, S/G/R/?, DD-Klassen ohne Rolle -> D, Umbuchung). Im Spiel belegt: allein S, Gruppe G (Nutzer 29.11. 10:48).
-Spieltest 06.12.: 0 Fehler, 16 Prüfungen nur als Tank in Instanz prüfbar (kein Befund).
-Werkzeuge jetzt unter /home/claude/werkzeug/ (publish.sh = nur announce/, freigeben.sh <Version> = nach download/); altes Scratchpad ausser Gebrauch.
+## Stand 08.12.2026 11:56 · Version 2.5.35 (Testversion, nur announce/) · download/ = 2.5.34 (angenommen)
+2.5.35 = ARBEIT-1150: ns:InCombat/InGroup/InRaid (Core.lua) statt ungeprüfter API in Bedingungen (38 Zeilen, 13 Dateien), DDView Stufe,
+Aura-Tabelle. announce md5 331dad54bbaf03cd3d1c2e30a45cf95b · Commit 6536bb75 · Bericht 2026-12-08-1154-arbeit-1150.txt.
+Leistung (perf_raid40.py, geeicht an TU1-L04t): Ereignis 99 % 0,17 ms; Durchlauf Era-Schlachtzug ~3 ms (Budget 3), Forever 0,008 ms.
+BP-2026-12-08-1 angenommen (Forever nicht betroffen).
 
 ## Gerade in Arbeit
-Nichts. BP-2026-12-08-1 geprüft: Rat DEFICIT_DRUID in Forever nicht betroffen (isModern -> DEFICIT_OTHER; Werte geschützt -> kein Rat),
-Bericht abgelegt, keine neue Version.
+Nichts.
 
 ## Nächste Schritte (Reihenfolge)
+0. Sobald "ANGENOMMEN" für 2.5.35: freigeben.sh 2.5.35. Vorschlag Budget 0,8 ms wartet auf Entscheid (Bericht 1154).
 1. Bei neuer Version: /home/claude/werkzeug/publish.sh (nur announce/), nach "ANGENOMMEN" freigeben.sh <Version>, Workflow grün prüfen.
 2. Mit neuen Messdaten (Uploader): Ziel je 10 Kämpfe Tank und DD in Instanz, Schlachtzug – Auswertung je Lage im Bericht.
    KEIN Code an der Anzeige bis zum Entscheid des Nutzers.
