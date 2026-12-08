@@ -1,0 +1,27 @@
+AHSentinel 0.65.637 – GetItemInfo-Rückfall an 7 Stellen (Freigabe Supervisor 16:05 Punkt 3) – umgesetzt, zur Prüfung
+Zeit 18:22 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.636 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 cc57af59. FULL 907/2 (s646/s647 = Tests der nächsten Versionen 638/639, erwartet). SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.636 (cmp). Keine SN-Datei geändert.
+Geändert: je eine Zeile "local GetItemInfo = GetItemInfo or (C_Item and C_Item.GetItemInfo)" (wie in den übrigen Dateien) in API.lua, Books.lua, DEWindow.lua,
+  RaidSupply.lua, Sync.lua, UI_MarketView.lua; CHANGELOG. Nur WoW Forever (kein globales GetItemInfo) betroffen – andere Clients unverändert.
+
+Test s645 (neu): Addon OHNE globales GetItemInfo geladen (wie Forever) und je Stelle geprüft. PASS 9/9, 12 Sprachen, altes AH. Gegenprobe 0.65.636: FAIL 7 – an JEDER Stelle
+  nil/leer (im FULL 0.65.636 sichtbar): Books nil/nil, Sync "unbekannt", MarketView nil/nil, RaidSupply fehlt, DEWindow ohne Symbol, API "Item im Client nein".
+
+Was sich im Spiel (Forever) ändert – je Stelle, vorher -> nachher:
+1. API.lua:692 – nur Messzeile API-LANGSAM: "Item im Client nein" (immer) -> richtig ja/nein. Keine Anzeige, kein Wert.
+2. Books.lua:1277 BK:IsConsumable (Lager-Abgleich CF2, GOLD-WERT): vorher Klasse immer unbekannt -> jedes fehlende Nicht-Händler-Item wurde beim Abgleich ZURÜCKGESTELLT
+   ("nie fehlt", CF2-a) – Lagerbestand und Lagerwert blieben, auch wenn die Ware weg war. Nachher: Verbrauchsgut (Klasse 0/5/6) fehlt -> still "verbraucht" (Kosten in den
+   Eigenverbrauch); anderes fehlt -> "fehlt" mit Reparatur-Zeile, Diag BUCHHALTUNG und EINER Sammelzeile im Chat je Sitzung (abschaltbar /ahs fehlbestand).
+   Beispiel (Rechnung nach dem Code): 5 Heiltränke für je 10s im Lager, 3 getrunken: vorher Lager 5 × 10s = 50s; nachher Lager 2 × 10s = 20s, 30s "verbraucht".
+   VERDACHT, ZU MESSEN: beim ersten Abgleich nach dem Update werden ALLE seit Wochen aufgeschobenen Fehlbestände auf einmal gebucht (Lagerwert sinkt einmalig, eine Sammelzeile
+   im Chat). Grösse unbekannt (Taschenstand nicht im Upload). Bitte im Spieltest nach dem Update Buchhaltung › Reparatur/Protokoll ansehen.
+3. DEWindow.lua:240 – Sperrliste im Entzauber-Fenster: vorher ohne Symbol -> nachher mit Item-Symbol. Nur Anzeige.
+4. RaidSupply.lua:138/141 – Raid-Vorräte: vorher wurden Verbrauchsgüter aus dem eigenen Rhythmus (Learn) nicht aufgenommen -> nachher zusätzlich in der Liste
+   (Klasse 0, Unterklassen 1/2/3/5/6). Nur Hinweis/Liste, kein Kauf.
+5. Sync.lua:381 S:DevCause – Grund einer Preis-Abweichung im Netz: vorher nie "variante" (Rüstung/Waffe mit Zufallswerten) -> nachher "variante" bei Klasse 2/4.
+   Wirkung: Abweichungen bei Varianten werden als solche erkannt statt "unbekannt"/"bewegt" (Protokoll/Plausibilität des Netzes).
+6. UI_MarketView.lua:712 MV:ItemInfo (GOLD-NAH, Markt › Entzaubern): vorher Stufe immer unbekannt -> MV:DEOffer gab für JEDES Item "Stufe unbekannt" zurück, die
+   Entzauber-Kaufliste (Angebote mit Wert/Gewinn/"bis") müsste in Forever leer gewesen sein (aus dem Code, im Spiel nicht belegt – Verdacht, zu messen: Bild Markt › Entzaubern vor/nach dem Update). Nachher erscheinen dort Zeilen (gleiche Rechnung wie in den anderen Clients, Mindestgewinn,
+   Bestätigung bei blau/violett). Beispiel (Nachbau s645): Testbrust grün Stufe 25 -> vorher nil/nil, nachher Seltenheit 2, Stufe 25.
+7. UI_MarketView.lua:890 (Heute tun / Entzauber-Prüfung): vorher Seltenheit unbekannt -> als grün (2) behandelt; nachher echte Seltenheit: graue/weisse Items fallen weg,
+   blaue/violette werden als solche geprüft.
