@@ -1,3 +1,9 @@
+ABNAHME 0.65.626 – Supervisor 07:48: CODE ANGENOMMEN (619b, 619e, 623a, 623b; 619d nur Messung, bleibt offen bis Upload MA4).
+ md5 8f427a15 addon_check OK; SN-Dateien alle 6 byte-gleich mit 625. s631 7/7, s632 12/12, s633 6/6, s621 38/38, s554 31/31 PASS; Gegenprobe 625: s631 FAIL 2, s632 FAIL 2,
+ s633 FAIL 3. 619b Rechenweg nachgerechnet: 71s94 + 18s06 = 90s; 71s94 / 0,95 = 75s73 (Verdacht ResalePrice – die neue Zeile zeigt es im Spiel).
+ Im Spiel zu bestätigen: Leiste Farmen live (Paare eng), "Bevor du gehst" mit Items, Gewinn-Zeile mit Rechenweg.
+ Weiter: 622a, 622b, dann MASTERPLAN (auftraege/AHSentinel/masterplan-ahsentinel.txt) Punkt für Punkt umsetzen.
+
 ABNAHME 0.65.624 + 0.65.625 – Supervisor 06:45: CODE ANGENOMMEN.
  624 md5 f64168c8, 625 md5 622a5025 addon_check OK; SN-Dateien alle 6 byte-gleich 623 -> 625 (Seller.lua unverändert).
  Eigene Läufe auf 625: s626 5/5, s627 5/5, s628 10/10, s629 8/8, s630 14/14 PASS. Gegenproben: s626–s629 auf 623 FAIL (1/1/4/5), s630 auf 624 FAIL 4.
