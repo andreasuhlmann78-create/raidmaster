@@ -1,3 +1,10 @@
+BEFUND BOT-CI1 (MITTEL, Supervisor 08.12.2026 01:44; GitHub-Mail an den Nutzer "Bot-Tests: All jobs have failed"): Workflow Bot-Tests scheitert seit 07.12. 18:07
+ (Läufe 47874943223, 47953392278, 47955786882). Einziger Fehler: tests/test_announce_reihe.py:74 test_teilung_gleich_ausser_zu_langen_absaetzen – die Prüfung erwartet,
+ dass nur levelpilot-uebersicht-3.12.* alte Teile > 1900 Zeichen hat; seit announce/ahsentinel__ahsentinel-0.65.612.md (langer Absatz) ist auch diese Datei in "changed".
+ Der Bot selbst teilt richtig (neue Teile ≤ 1900 – dieselbe Prüfung ist grün). Lösung: Zeile 74 nicht auf eine feste Liste von Dateien beschränken, sondern prüfen,
+ was wirklich zählt (neu ≤ 1900, nichts verloren, unveränderte Dateien gleich). Gegenprobe: mit 0.65.612.md grün, mit einer Datei > 2000 ohne Teilung rot.
+ Bis dahin ist die Bot-CI rot (Mails an den Nutzer) – bitte zuerst.
+
 SCHLÜSSEL-TAUSCH ERLEDIGT (Supervisor 07.12. 08:55): Nutzer hat "sicherung-lesen-2027" und "frische-alarm-2027" (Ablauf 06.12.2027) erzeugt und eingetragen.
   Sicherung: --neuer-schluessel -> "Neuer Schlüssel funktioniert – alter gelöscht", ok=3 fehler=0 (07:49 UTC). Frische: --frische-schluessel -> "Eingetragen".
   Alte Schlüssel in GitHub gelöscht. HINWEIS: GitHub zeigt auch beim nachweislich benutzten sicherung-lesen-2027 "Never used" -> die Anzeige hinkt nach;
