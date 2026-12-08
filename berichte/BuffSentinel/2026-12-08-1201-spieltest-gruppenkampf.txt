@@ -1,0 +1,17 @@
+BuffSentinel – Spieltest-Liste Gruppenkampf mit Gift/Fluch · 08.12.2026 · ARBEIT-1150 · Version 0.9.113 (Testversion, announce/)
+Ziel: belegen, ob im Forever-Client im Kampf ein bannbarer Debuff eines Mitspielers irgendwo LESBAR ist (Blizzard-Bann-Overlay am
+Gruppenrahmen, Kampflog-Fenster) – Grundlage für den Plan "Raster aus lesbarer Quelle". Nebenbei: keine Sperr-Meldung, ABKLING, ZAEHLER.
+
+1. 0.9.113 installieren, im Spiel /reload. Blizzard-Einstellungen: "Raid-artige Gruppenrahmen" an, "Bannbare Debuffs anzeigen" an.
+2. Im Chat den Reiter "Kampflog" offen lassen (nicht schliessen, nicht wegklicken).
+3. Gruppe mit mindestens einem Mitspieler bilden. Du spielst eine Klasse, die Gift oder Fluch entfernen kann.
+4. Gegner suchen, die Gift oder Fluch wirken. Kämpfen, bis ein MITSPIELER (nicht du) betroffen ist; etwa 10 Sekunden nicht entfernen.
+5. Dabei hinschauen: Leuchtet am Gruppenrahmen des Mitspielers Blizzards farbiger Bann-Rahmen? Steht im Kampflog-Reiter
+   "… ist von … betroffen"? Erscheint die Meldung "Aktion blockiert"? Dann den Debuff entfernen.
+6. Schritt 4–5 zwei- bis dreimal wiederholen (gern einmal Gift, einmal Fluch). Sonst normal spielen, Schlachtruf o. ä. auslaufen lassen.
+7. /bsen protokoll öffnen und schliessen, dann /reload (speichert), Uploader laufen lassen.
+8. Kurz melden: ungefähre Uhrzeit der Kämpfe, Bann-Rahmen gesehen ja/nein, Kampflog-Zeile gesehen ja/nein, Sperr-Meldung ja/nein.
+
+Auswertung (ohne Spiel, sobald hochgeladen): python3 berichte/BuffSentinel/offline/auswertung.py <BuffSentinel.lua.gz> --ab 0.9.113
+-> OVERLAY gezeigt > 0 (lesbar/geschützt, Farbe), BANNBAR Kampflog-Zeilen "betroffen", BLOCKIERT 0, ABKLING mit Zauber der grössten
+Abweichung, ZAEHLER Wiederholung. Kosten: kein Gold. Dauer: nicht gemessen (je nach Gegnersuche).
