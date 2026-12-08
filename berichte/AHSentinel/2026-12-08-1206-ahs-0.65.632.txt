@@ -1,0 +1,29 @@
+AHSentinel 0.65.632 – 622a Sniper-Statuszeile (Freigabe Nutzer 11:22: Sniper.lua NUR Sn:StatsText) – umgesetzt, zur Prüfung
+Zeit 12:06 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.631 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 b4f200e8. FULL 900/0 (BESTANDEN 900, FEHLGESCHLAGEN 0); addon_check OK. SN-Dateien UI_Sniper, Watcher, UI_Watcher, Buy, Seller byte-gleich mit 0.65.631 (cmp); Sniper.lua nur Sn:StatsText (Diff unten).
+Geändert: Sniper.lua (Sn:StatsText), TestRoutine.lua (Erwartungen T757 und T785 auf die neue Zeile, sonst nichts), Locale-Dateien (3 neue Texte × 10 Sprachen), CHANGELOG.
+
+Ohne Reaktionszeit (reactN = 0) endet die Zeile mit "… n Stück" – kein "Ø - s" mehr; mit Reaktionszeit "· Ø Reaktion 1,4 s" (deDE Komma, sonst Punkt).
+Neue Texte: "Heute: %d Treffer · %d mit Kauf · %d verpasst · %d offen · %d Stück", dasselbe mit "· %d ohne Raste", " · Ø Reaktion %s s" (12 Sprachen).
+Test s638 (neu): ohne Reaktionszeit kein Ø-Teil, Zeile = Text bis "Stück"; mit 14/10 -> endet mit " · Ø Reaktion 1,4 s"; mit "ohne Raste" ebenso. PASS 7/7, 12 Sprachen
+  PASS. Gegenprobe 0.65.631: FAIL 4 ("· Ø - s" steht da). s349, s350, s625 (Sniper-Zeile, 12 Sprachen) PASS.
+
+Vollständiger Diff Sniper.lua (0.65.631 -> 0.65.632):
+  --- 0.65.631/Sniper.lua
+  +++ 0.65.632/Sniper.lua
+  @@ -2998,11 +2998,13 @@
+       local idle = math.min(st.idle or 0, math.max(0, st.hits - st.bought - missed))      -- AHS-SN-CNT1: ohne Raste
+       -- TB196-3: der Rest (Treffer noch ohne Ausgang) wird genannt, sonst geht die Zahl nicht auf; kurze Form (eine Zeile)
+       local open = math.max(0, st.hits - st.bought - missed - idle)
+  +    -- 622a (Freigabe Nutzer 08.12. 11:22): ohne Reaktionszeit kein "Ø - s" (Einheit ohne Wert), mit Wert benannt "Ø Reaktion 1,4 s"
+  +    local tail = st.reactN > 0 and string.format(L[" · Ø Reaktion %s s"], react) or ""
+       if idle > 0 then
+  -        return string.format(L["Heute: %d Treffer · %d mit Kauf · %d verpasst · %d ohne Raste · %d offen · %d Stück · Ø %s s"], st.hits, st.bought, missed, idle, open, st.pieces or 0, react)
+  +        return string.format(L["Heute: %d Treffer · %d mit Kauf · %d verpasst · %d ohne Raste · %d offen · %d Stück"], st.hits, st.bought, missed, idle, open, st.pieces or 0) .. tail
+       end
+       -- SN-B11 (f) / P186-4: "mit Kauf" = Treffer mit Kauf, "Stück" = gekaufte Stück (nie dasselbe Wort für zwei Zahlen)
+  -    return string.format(L["Heute: %d Treffer · %d mit Kauf · %d verpasst · %d offen · %d Stück · Ø %s s"], st.hits, st.bought, missed, open, st.pieces or 0, react)
+  +    return string.format(L["Heute: %d Treffer · %d mit Kauf · %d verpasst · %d offen · %d Stück"], st.hits, st.bought, missed, open, st.pieces or 0) .. tail
+   end
+   
+   -- D3: viele Treffer, wenig gekauft -> andere sind schneller

@@ -1,16 +1,16 @@
-# Stand 08.12.2026 11:28 · Version 0.65.631 veröffentlicht (FULL 899/0, Zip 2d2e49ee) · 0.65.628/629 vom Supervisor angenommen (Code), 630/631 zur Prüfung
+# Stand 08.12.2026 12:06 · Version 0.65.632 veröffentlicht (FULL 900/0, Zip b4f200e8) · 0.65.631 vom Supervisor angenommen (Code)
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
-- ARBEIT-0955 erledigt: B1 = 0.65.630 (Münzton AUCTION_CANCELED eigene ID), B2 = 0.65.631 (D:Prior-Zwischenspeicher). Beide "zur Prüfung".
+- 622a = 0.65.632 veröffentlicht (Sniper-Statuszeile, Freigabe 11:22). AHL-ABSATZ-FILTER1 = 0.65.633 (/tmp/claude-0/ahs633): s639 PASS (12 Sprachen, altes AH),
+  Gegenprobe 632 FAIL – FULL als Nächstes. Preisband nach eigenem Marktwert (sonst AHledger-Median); Zellen-Schlüssel "gruppe/band".
 
 ## Nächste Schritte (Reihenfolge)
-1. Neue Aufträge/Befunde des Supervisors (alle 20 Min. Repo).
-2. Neuer Upload (goldsentinel-daten neuer als ef2513a): TON-EREIGNIS (abbruch-eigen), MA4 (619d), FARM-BEUTE, VOLLSCAN-Speicher auswerten.
-3. 622a nach Freigabe Sniper.lua; A5 Preise Tränke weiter beobachten bis 15.12.
+1. 0.65.633 FULL, Zip, addon_check, veröffentlichen; Zahlen aus dem nächsten Upload (db.ahlAbsatzFilter, Diag AHL-ABSATZ-FILTER) als Bericht.
+2. Neue Aufträge/Befunde des Supervisors (alle 20 Min. Repo); neuer Upload -> TON-EREIGNIS (abbruch-eigen), MA4, FARM-BEUTE auswerten.
+3. A5 Preise Tränke weiter beobachten bis 15.12.
 
 ## Offen beim Nutzer
-- Freigabe Sniper.lua für 622a (nur Sn:StatsText).
 - Spieltest: Münzton bei echtem Verkauf, Farmen-live-Leiste, "Bevor du gehst", Gewinn-Zeile mit Rechenweg; danach Upload.
 - CurseForge nur 18:00 mit OK.
 
