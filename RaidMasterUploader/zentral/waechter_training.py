@@ -44,7 +44,8 @@ sys.path.insert(0, HERE)
 import daten  # noqa: E402
 import hist_train as ht  # noqa: E402
 import historie as hi  # noqa: E402
-import training  # noqa: E402  (nur die Speichergrenze wie TRAIN-SPEICHER und das Lesen von klassen.json; nichts davon wird geändert)
+import training  # noqa: E402
+import upload  # noqa: E402  (nur die Speichergrenze wie TRAIN-SPEICHER und das Lesen von klassen.json; nichts davon wird geändert)
 
 ZWEIG, DATEI = "waechter-training", "waechter_training.json"
 ZWEIG_HIST = "historie"
@@ -56,7 +57,8 @@ MIN_PCT = 0.10                         # AHS Watcher: BRAIN_MIN_PCT
 MIN_PREIS = 100                        # AHS Watcher: BRAIN_MIN_PRICE (1s)
 TAGE_START = 3                         # X Tage (Startwert, je Warengruppe änderbar in TAGE_JE_KLASSE)
 TAGE_JE_KLASSE: dict[str, int] = {}
-EINZAHLUNG_JE_W = 0.10                 # Verdacht, zu messen (Händlerpreis fehlt): Einzahlung je verlorener 24-Std.-Auktion als Anteil vom Wert
+EINZAHLUNG_JE_W = 0.10                 # nur noch Rückfall für Items OHNE Händlerpreis (Verdacht): Einzahlung je verlorener 24-Std.-Auktion als Anteil vom Wert
+EINZAHLUNG_24H = 0.60                  # HAENDLERPREIS1 (belegt, wirtschaft-forever.md): Händlerpreis × 5 % je 2 Std. -> 24 Std. = 60 %, Minimum 1c je Auktion
 DECKUNG = 0.5                          # "nein" nur, wenn ≥ 50 % der Stunden der X Tage Punkte haben und die Reihe bis t + X − 2 Std. reicht
 Z = 1.645                              # Sicherheitsmarge: einseitig 95 %
 ZELLE_MIN_N = 200                      # entschiedene Lern-Fälle je Zelle, sonst nächste Ebene
@@ -118,8 +120,18 @@ def ausgang(ts: list[int], mins: list[int], mengen: list, j: int, s: float, tage
     return "nicht", (1 - GEBUEHR) * mins[letzter] / s - dep * tage
 
 
-def faelle_item(iid: int, r: list[tuple], kl: str, dep: float = EINZAHLUNG_JE_W, pm: dict = PRUEFMENGE_W):
-    """Fälle eines Items: (teil, zelle, q, p, W, ausgang, g). Nur Kauf-Kandidaten (p ≥ 1s, 10 % ≤ q ≤ 1)."""
+def einzahlung_je_w(w: float, hp: int | None, dep: float | None = None) -> float:
+    """Einzahlung je verlorener 24-Std.-Auktion (1 Stück) als Anteil vom Wert W: exakt aus dem Händlerpreis (HAENDLERPREIS1: max(1c, 60 % × Händlerpreis));
+    ohne Händlerpreis EINZAHLUNG_JE_W; dep (Zahl) erzwingt einen festen Anteil (nur für die Empfindlichkeits-Messung)."""
+    if dep is not None:
+        return dep
+    if hp is None:
+        return EINZAHLUNG_JE_W
+    return max(1, math.floor(EINZAHLUNG_24H * hp)) / w
+
+
+def faelle_item(iid: int, r: list[tuple], kl: str, dep: float | None = None, pm: dict = PRUEFMENGE_W, hp: int | None = None):
+    """Fälle eines Items: (teil, zelle, q, p, W, ausgang, g). Nur Kauf-Kandidaten (p ≥ 1s, 10 % ≤ q ≤ 1). hp = Händlerpreis (Kupfer je Stück) oder None."""
     tage = TAGE_JE_KLASSE.get(kl, TAGE_START)
     ts = [x[0] for x in r]
     mins = [x[1] for x in r]
@@ -138,8 +150,46 @@ def faelle_item(iid: int, r: list[tuple], kl: str, dep: float = EINZAHLUNG_JE_W,
         tl = teil(iid, t, tage, pm)
         if tl is None:
             continue
-        a, g = ausgang(ts, mins, mengen, j, w, tage, dep)
+        a, g = ausgang(ts, mins, mengen, j, w, tage, einzahlung_je_w(w, hp, dep))
         out.append((tl, (kl, lage(j + 1 - lo), band(w)), p / w, p, w, a, g))
+    return out
+
+
+def echt_vergleich(r: list[tuple], zeilen: list[tuple[int, dict]], tage: int, hp: int | None, dep: float | None = None) -> list[tuple[str, str]]:
+    """WAECHTER-ECHT1: je echtem Kauf (t_upload, Zeile) (wirklich, Stellvertreter). Wirklich: "entzaubert" (nicht vergleichbar), "verkauft ≤ X T." /
+    "verkauft > X T." / "verkauft (Zeit unbekannt)" (weg verkauft/teil), "nicht verkauft" (lager, Kauf ≥ X Tage vor dem Upload), "offen" (lager, jünger).
+    Stellvertreter: Ausgang wie im Training ab der ersten Stunde der Reihe ≤ 1 Std. nach dem Kauf, s = W; "ohne Reihe", wenn dort kein Fall möglich ist."""
+    ts = [x[0] for x in r]
+    mins = [x[1] for x in r]
+    mengen = [x[2] for x in r]
+    out = []
+    for tu, z in zeilen:
+        try:
+            tk = int(z["t"])
+        except (TypeError, ValueError):
+            continue
+        weg = z.get("weg")
+        if weg == "entzaubert":
+            wirk = "entzaubert"
+        elif weg in ("verkauft", "teil"):
+            try:
+                d = float(z.get("tage") or "")
+                wirk = f"verkauft ≤ {tage} T." if d <= tage else f"verkauft > {tage} T."
+            except ValueError:
+                wirk = "verkauft (Zeit unbekannt)"
+        elif str(z.get("abgl") or "0") in ("", "0"):
+            wirk = "lager, nie abgelaufen"                         # nicht belegt eingestellt (z. B. zum Entzaubern gekauft) – nicht vergleichbar
+        else:
+            wirk = "nicht verkauft" if tu - tk >= tage * TAG else "offen"
+        j = bisect.bisect_left(ts, tk)
+        stv = "ohne Reihe"
+        if j < len(ts) and ts[j] - tk <= H and ts[0] <= ts[j] - 24 * H:
+            lo = bisect.bisect_right(ts, ts[j] - 24 * H)
+            if lo < j:
+                w = ht._median(mins[lo:j])
+                if w:
+                    stv = ausgang(ts, mins, mengen, j, w, tage, einzahlung_je_w(w, hp, dep))[0]
+        out.append((wirk, stv))
     return out
 
 
@@ -421,19 +471,39 @@ def betrieb_aus(gelernt: dict) -> dict:
             "alle": g(gelernt["ebenen"]["alle"]["*"]) if "*" in gelernt["ebenen"]["alle"] else SCHWELLE_HEUTE}
 
 
-def rechnen(api, kl: dict[int, str], log=print, dep: float = EINZAHLUNG_JE_W, pm: dict = PRUEFMENGE_W) -> dict:
+def rechnen(api, kl: dict[int, str], log=print, dep: float | None = None, pm: dict = PRUEFMENGE_W, up: dict | None = None) -> dict:
+    """up = upload.lies(): {"haendler": {Item: Kupfer}, "echt": [(t_upload, Zeile)]} (None = ohne Händlerpreise, ohne Gegenprobe)."""
     sm = Sammler()
+    haendler = (up or {}).get("haendler") or {}
+    echt_je: dict[int, list] = {}
+    for tu, z in (up or {}).get("echt") or []:
+        if str(z.get("id", "")).isdigit():
+            echt_je.setdefault(int(z["id"]), []).append((tu, z))
+    hp_zahl = {"faelle_mit": 0, "faelle_ohne": 0}
+    vergleich: dict[str, int] = {}
 
     def je_item(iid, r):
-        for f in faelle_item(iid, r, kl.get(iid, "ohne"), dep, pm):
+        hp = haendler.get(iid)
+        kl_ = kl.get(iid, "ohne")
+        ff = faelle_item(iid, r, kl_, dep, pm, hp)
+        hp_zahl["faelle_mit" if hp is not None else "faelle_ohne"] += len(ff)
+        for f in ff:
             sm.nimm(f)
+        for wirk, stv in echt_vergleich(r, echt_je.pop(iid, []), TAGE_JE_KLASSE.get(kl_, TAGE_START), hp, dep):
+            vergleich[f"{wirk}|{stv}"] = vergleich.get(f"{wirk}|{stv}", 0) + 1
     zahl = lies_reihen(api, je_item, log)
+    for rest in echt_je.values():                                        # Käufe von Items ohne Preisgeschichte
+        for wirk, stv in echt_vergleich([], rest, TAGE_START, None):
+            vergleich[f"{wirk}|{stv}"] = vergleich.get(f"{wirk}|{stv}", 0) + 1
     gelernt = lernen(sm.lern)
     m = messen(sm.pruef, gelernt)
     ok, grund = regel_e(m)
     betrieb = betrieb_aus(gelernt) if ok else None
+    echt = (up or {}).get("echt") or []
     return {"format": 1, "zahl": dict(sm.zahl, items=zahl["items"], bloecke=zahl["bloecke"]), "gelernt": gelernt, "messung": m,
-            "uebernommen": ok, "grund": grund, "betrieb": betrieb, "kandidat": kandidat(gelernt, m)}
+            "uebernommen": ok, "grund": grund, "betrieb": betrieb, "kandidat": kandidat(gelernt, m),
+            "einzahlung": {"art": "fest" if dep is not None else "haendlerpreis", "items_mit_haendlerpreis": len(haendler), **hp_zahl},
+            "echt": {"kaeufe": len(echt), "vergleich": dict(sorted(vergleich.items()))}}
 
 
 # TAKT (Nutzer 00:25–00:27, Supervisor c0fe7b46): ANLAUF stündlich – in jedem 4-Std.-Block 1× Marktwert (wie bisher) und 3× Wächter-Training; sobald das
@@ -495,11 +565,18 @@ def lauf(api, clock=time.time, log=print) -> str:
     t0 = clock()
     alt = lies_alt(api)
     kl = klassen_lesen(api, log)
-    erg = rechnen(api, kl, log)
+    try:
+        up = upload.lies(api, lambda x: log("Wächter-Training: " + x))
+    except MemoryError:
+        raise
+    except Exception as e:  # noqa: BLE001 – ohne Uploads: Rückfall-Einzahlung, keine Gegenprobe; das Training läuft weiter
+        log(f"Wächter-Training: Uploads nicht lesbar ({type(e).__name__}) – Einzahlung ohne Händlerpreise.")
+        up = None
+    erg = rechnen(api, kl, log, up=up)
     erg.update(takt(alt, erg, int(clock())))
     erg.update({"gerechnet": int(clock()), "dauer_s": round(clock() - t0, 1), "speicher_mb": training.speicher_spitze_mb(),
                 "parameter": {"mindestgewinn": MINDESTGEWINN, "gebuehr": GEBUEHR, "schwelle_heute": SCHWELLE_HEUTE, "tage": TAGE_START,
-                              "tage_je_klasse": TAGE_JE_KLASSE, "einzahlung_je_w": EINZAHLUNG_JE_W, "z": Z, "zelle_min_n": ZELLE_MIN_N},
+                              "tage_je_klasse": TAGE_JE_KLASSE, "einzahlung_je_w": EINZAHLUNG_JE_W, "einzahlung_24h": EINZAHLUNG_24H, "z": Z, "zelle_min_n": ZELLE_MIN_N},
                 "pruefmenge": PRUEFMENGE_W})
     z = erg["zahl"]
     log(f"Wächter-Training: {z['items']} Items, Fälle Lern {z['lern']} (+{z['lern_unbekannt']} unbekannt), Prüf {z['pruef']} "
@@ -511,6 +588,12 @@ def lauf(api, clock=time.time, log=print) -> str:
         + ", ".join(f"{b} {q}" for b, q in kd["band"].items()) + f"; Regel E gegen heute {'bestanden' if kd['besser_regel_e'] else 'nicht bestanden'} "
         f"({kd['grund']}); {kd['mehr']['kaeufe']:+d} Käufe, {kd['mehr']['gewinn']:+d}c Gewinn.")
     log(takt_zeile(erg))
+    ez = erg["einzahlung"]
+    log(f"Wächter-Training Einzahlung: aus Händlerpreisen ({ez['items_mit_haendlerpreis']} Items) – Fälle mit {ez['faelle_mit']}, ohne {ez['faelle_ohne']} "
+        f"(Rückfall {EINZAHLUNG_JE_W:.2f} × Wert).")
+    v = erg["echt"]["vergleich"]
+    log(f"Wächter-Training Gegenprobe echte Käufe (WAECHTER-ECHT1): {erg['echt']['kaeufe']} Käufe – "
+        + (", ".join(f"{k.replace('|', ' / Stellvertreter ')}: {n}" for k, n in v.items()) or "keine") + ".")
     log(f"Wächter-Training Laufzeit {erg['dauer_s']:.0f} s, Speicher-Spitze {erg['speicher_mb']} MB, Grenze {training.SPEICHER_GRENZE_MB[0] or 'keine'}.")
     schreiben(api, erg)
     return "uebernommen" if erg["uebernommen"] else "gerechnet"
