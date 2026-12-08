@@ -1,3 +1,7 @@
+PS-SKILL-LEER1 (NIEDRIG, Verdacht, zu messen – Supervisor 08.12.2026 15:22; Bild vom Nutzer, 08.12. 04:53, Schneiderei 110/150, PS 0.9.104): Reiter Skillen › Rangliste ist
+ LEER (keine Zeile), Fusszeile "Warteschlange leer … Quellen 2026-11-25". Bei 110/150 Schneiderei müsste die Rangliste Rezepte zum Skillen zeigen. Belegen: Daten noch
+ im Aufbau (Hintergrund-Aufgabe) oder Fehler? Mit 0.9.105 nachbauen; Leer-Zustand sollte einen Satz zeigen ("wird berechnet …" bzw. "keine Rezepte, weil …"). Test.
+
 ABNAHME 0.9.105 – Supervisor 08.12.2026 12:30: CODE ANGENOMMEN. addon_check OK. Data_Forever/Retail/Era im Zip byte-gleich mit Branch entwurf-2026-12-08 (cmp);
  main a4cfdfa = Entwurf + HERSTELL-SPITZE1 (PS.CraftSpike: Angebot > 1,5 × Marktwert -> Wert − (Angebot − MW) × (1 − AH-Anteil) je Stück × Ø Ausbeute, nur AH-Weg, nicht
  gebunden; bestNet ebenso; Hinweiszeile) – gleiche Regel wie AHS 0.65.624. download/ und CurseForge nur nach "PS-DL frei"/18:00-Regel mit OK des Nutzers.

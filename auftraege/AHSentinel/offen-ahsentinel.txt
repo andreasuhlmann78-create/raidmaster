@@ -1,3 +1,12 @@
+633b (MITTEL, Befund – Supervisor 08.12.2026 15:22; Bilder 15:17:48–15:17:55, 0.65.633, Verkaufen › Meine Auktionen, Spieltest Schritt 3):
+ Nach dem Verkauf (Chat "Es wurde ein Käufer … gefunden: Seidenstoff", Münzton kam) steht die Zeile "Seidenstoff 1 · 1s95 · verkauft" weiter in der Ansicht
+ "> Aktiv (0) <" mit X-Knopf; Tooltip "Auktion abbrechen (Einstellgebühr ist verloren)". Klick -> "Wird abgebrochen: 1x Seidenstoff …", danach
+ "Abbruch nicht bestätigt – deine Auktionen werden neu geladen" + rot "Diese Auktion ist schon verkauft."; erst "Aktualisieren" nimmt die Zeile weg.
+ SOLL: (1) erkannter Verkauf (gleicher Auslöser wie der Münzton) verschiebt die Zeile sofort aus "Aktiv" nach "Verkauft"; (2) bei Status verkauft kein X bzw. grau, Tooltip
+ "Schon verkauft – das Gold kommt per Post", kein Abbruch-Versuch (kein Verlust-Text über Einstellgebühr). Passt zu Prüfliste 0.66.0 ABBRECHEN-GRAU. Test + Gegenprobe.
+633c (NIEDRIG, Verdacht, zu messen): Einstellgebühr Seidenstoff ×1 heute 15:16 "90c", am 08.12. 04:47 "7c" (Preis 1s95 bzw. 1s97). Laufzeit verschieden? Belegen, dass die
+ angezeigte Gebühr = GetAuctionDeposit = tatsächlich abgezogenes Gold (Geld vorher/nachher, Laufzeit) – Diag FEE-ASK/EINSTELLEN.
+
 SPIELTEST 08.12. 15:17 (Nutzer, 0.65.633), Schritte der Liste 0848: 1 erfüllt (Begrüssung, keine Lua-Fehler); 2 erfüllt – Münzton beim Verkauf im offenen AH
  ertönt (TON-622 Fall "AH offen" im Spiel bestätigt; welcher Weg auslöste, zeigt TON-EREIGNIS im Upload). 3–12 folgen.
 
