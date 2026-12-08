@@ -1,0 +1,37 @@
+BERICHT AHSentinel – Auswertung Upload 08.12. 15:42 (DESKTOP-NVITMSE, Forever, AHS 0.65.633) · 15:51
+Projekt-Sitzung AHSentinel. diagExport "v0.65.633 · 15:42:26", letzter Scan 15:20. Ausgewertet: diagNoDev (ohne Entwicklermodus) + db.ahlAbsatzFilter. Keine Namen.
+
+1. TON-622 (Spieltest Schritte 2–4 laut Supervisor bestanden): TON-ZAEHLER "Systemmeldungen 7 (geschützt 0, Verkauf erkannt 0) · AH-Ereignisse 155 (verkauft 2) · Töne 2".
+   -> 2 Verkäufe, 2 Töne, beide über den Weg abbruch-eigen (0.65.630); die Systemmeldungen waren LESBAR (geschützt 0), aber das Muster traf nie (Muster nein, Längen
+   23–76). Belegt damit: Ursache für den fehlenden Ton bis 0.65.629 war NICHT der Schutz, sondern dass Se.SoldPattern die Forever-Meldung nicht trifft (Verdacht 2 aus
+   TON-622). Das Muster steht in Seller.lua (SN-Datei) – Text der Meldung nicht im Protokoll (Datenschutz-Regel: nie Text). Vorschlag: Messzeile mit der Vorlage
+   ERR_AUCTION_SOLD_S und dem Text NUR bei lesbarer Meldung ohne Namen (Item-Name ist kein Spielername) – oder bleibt so, weil abbruch-eigen trägt. Entscheid Supervisor.
+   Letzte Zeile TON-EREIGNIS 15:41:23 "Weg abbruch-eigen · auctionID 513226998 · schon" (Ton kam Sekunden vorher über einen anderen Weg; ältere Zeilen von 10 Zeilen
+   AUCTION_CANCELED des Vollscans 15:21:05 verdrängt – dort richtig KEIN Ton: Vollscan-Sperre).
+2. 619d URSACHE BELEGT: MA4 15:17:06 "Stufenbänder: 7708 Items, ohne Stufe 0 (0 %) · gespeichert 0 · … alle Bänder 0 Tage/0 Items". In W:ReqLevel gibt es genau einen
+   Weg, der nil liefert, ohne zu zählen (reqMiss) und ohne zu speichern: kein GetItemInfo. Waves.lua nutzt nur das GLOBALE GetItemInfo (ohne Rückfall auf
+   C_Item.GetItemInfo wie die anderen Dateien); WoW Forever (Interface 16001) hat es nicht (vgl. Befund 08:35 Tooltip U2). -> 0.65.635: Rückfall auf C_Item.GetItemInfo,
+   fehlt beides wird gezählt. Test s643 (ohne globales GetItemInfo -> Stufe 27 über C_Item, gespeichert, Band 26-45). Folgt nach 0.65.634.
+   BEFUND (gleiche Ursache, nicht geändert, Entscheid nötig, da Werte sich ändern können): bare GetItemInfo ohne Rückfall auch in API.lua:692, Books.lua:1277 (classID),
+   DEWindow.lua:240, RaidSupply.lua:138/141, Sync.lua:381 (classID), UI_MarketView.lua:712/890 (Qualität/Stufe) – in Forever liefern diese Stellen nichts.
+3. AHL-ABSATZ-FILTER1 – erste Zahlen (1 Tag, 15:21, 1 108 Items mit beiden Werten; "stimmt" erst ab 3 Tagen):
+   Zelle (Gruppe/Preisband)   n    Median AHledger/eigen   Korrektur
+   misc/1s-1g               248          11,34               0,09
+   gear2/1s-1g              219           4,76               0,21
+   consum/1s-1g             198          13,82               0,07
+   consum/<1s               106           7,22               0,14
+   misc/<1s                  60          24,56               0,04
+   leather/1s-1g             43          37,95               0,03
+   misc/1g-10g               35          19,48               0,05
+   herb/1s-1g                33          46,18               0,02
+   gear2/1g-10g              33           7,49               0,13
+   metal/1s-1g               31          42,08               0,02
+   de/1s-1g                  23          15,91               0,06
+   gear3/1g-10g              20           4,10               0,24
+   -> Tag 1: AHledger-Absatz liegt in JEDER Zelle 4–46× über dem eigenen gemessenen Absatz (Rohstoffe am stärksten: Kräuter 46×, Metall 42×, Leder 38×; Ausrüstung
+   am wenigsten: 4–7×). Passt zur Messung des Supervisors (4,6× / 13×). Verdacht, zu messen: der eigene Absatz ist eine Untergrenze (nur zwischen zwei eigenen Scans
+   sichtbare Verkäufe), AHledger zählt alle Abgänge. Bewertung "stimmt" ab Tag 3. Nichts im Spiel geändert.
+4. Weitere: AHL-ABSATZ (Diag 609c) Seidenstoff 34 206/Tag bei 14 872 im AH, Leinen 35 236, Item 2515 99 147/Tag – Grössenordnung wie oben.
+   ABBRECHEN 15:33 eigener Abbruch richtig erkannt (ID 113 ≠ erwartet -> Liste geprüft -> bestätigt), Schritt 3 kein Ton – richtig.
+   reqLevel 0 / ma4log 0 – erklärt durch Punkt 2.
+"umgesetzt, zur Prüfung".
