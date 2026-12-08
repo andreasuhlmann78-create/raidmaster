@@ -2,7 +2,8 @@ BERICHT AHSentinel – Auswertung Upload 08.12. 15:42 (DESKTOP-NVITMSE, Forever,
 Projekt-Sitzung AHSentinel. diagExport "v0.65.633 · 15:42:26", letzter Scan 15:20. Ausgewertet: diagNoDev (ohne Entwicklermodus) + db.ahlAbsatzFilter. Keine Namen.
 
 1. TON-622 (Spieltest Schritte 2–4 laut Supervisor bestanden): TON-ZAEHLER "Systemmeldungen 7 (geschützt 0, Verkauf erkannt 0) · AH-Ereignisse 155 (verkauft 2) · Töne 2".
-   -> 2 Verkäufe, 2 Töne, beide über den Weg abbruch-eigen (0.65.630); die Systemmeldungen waren LESBAR (geschützt 0), aber das Muster traf nie (Muster nein, Längen
+   -> 2 als verkauft erkannte AH-Ereignisse, 2 Töne (Zähler "verkauft" zählt die Wege Benachrichtigung Art 4 und abbruch-eigen zusammen – welcher Weg je Ton, ist
+   wegen der 10-Zeilen-Grenze nicht mehr zu sehen); keiner über die Chat-Meldung: die Systemmeldungen waren LESBAR (geschützt 0), aber das Muster traf nie (Muster nein, Längen
    23–76). Belegt damit: Ursache für den fehlenden Ton bis 0.65.629 war NICHT der Schutz, sondern dass Se.SoldPattern die Forever-Meldung nicht trifft (Verdacht 2 aus
    TON-622). Das Muster steht in Seller.lua (SN-Datei) – Text der Meldung nicht im Protokoll (Datenschutz-Regel: nie Text). Vorschlag: Messzeile mit der Vorlage
    ERR_AUCTION_SOLD_S und dem Text NUR bei lesbarer Meldung ohne Namen (Item-Name ist kein Spielername) – oder bleibt so, weil abbruch-eigen trägt. Entscheid Supervisor.
