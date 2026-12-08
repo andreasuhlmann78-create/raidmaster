@@ -76,7 +76,7 @@ import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
 import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; ohne Ablaufdatum ab 2.3.32)
 
-VERSION = "2.3.44"
+VERSION = "2.3.45"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400
@@ -1276,6 +1276,12 @@ def main():
         daten.setup_interactive(HERE)
         input("Enter zum Beenden ...")
         return
+    if "--schluessel-tauschen" in sys.argv:          # UPLOADER-SCHLÜSSEL (2.3.45): Schluessel-tauschen.bat
+        if sys.platform == "win32":
+            daten.ensure_certifi(print, background=False)
+        daten.schluessel_tauschen(HERE)
+        input("Enter zum Beenden ...")
+        return
     if "--addons-auto" in sys.argv:
         i = sys.argv.index("--addons-auto") + 1
         addons_toggle(sys.argv[i] if i < len(sys.argv) else "")
@@ -1367,6 +1373,8 @@ def main():
             log(f"Abgleich: {e}")
         log("Abgleich läuft automatisch: nach dem Beenden von WoW hoch, neuer Stand vom anderen Rechner sofort.")
     deliverer = make_daten(reporter.st, path, syncer)
+    if deliverer is not None:
+        deliverer.ablauf_pruefen(time.time())        # UPLOADER-SCHLÜSSEL (2.3.45): Warnung 30/7 Tage vor Ablauf schon beim Start (gemerkter Tag)
     # UP-UPD1: diese Version meldet "läuft" (nach einem Update wartet die alte darauf), danach Rückfrage bei neuer Version
     if early_running and selfupdate.record_update(HERE, VERSION, reporter.st):   # UP-UPD1-c: gelungenes Update in den Zustand
         save_state(reporter.st)

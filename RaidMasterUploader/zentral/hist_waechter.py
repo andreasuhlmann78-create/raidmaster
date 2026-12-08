@@ -245,6 +245,36 @@ def speicher_meldung(sp: dict) -> str:
     return ("Speicher: " + "; ".join(teile) + " – bitte verdichten planen (Vorschlag im Bericht); der Wächter löscht nie etwas.")
 
 
+SCHLUESSEL_AKTIV_TAGE = 60          # nur Rechner, die in den letzten 60 Tagen geliefert haben
+
+
+def schluessel_meldungen(api, jetzt: int, gemeldet: list) -> list[str]:
+    """UPLOADER-SCHLÜSSEL (Plan 07.12. 09:06, angenommen 08.12. 11:50: Bot-Warnung über den Lese-Weg wie die Wächter-Meldungen, KEIN zusätzlicher
+    Lese-Schlüssel): stand.json im Hauptzweig des Daten-Repos lesen; je Ablauftag (Uploader ab 2.3.45 schreibt "schluessel_ablauf" je Rechner) bei
+    ≤ 30 / ≤ 7 Tagen bzw. abgelaufen EINE Meldung je Tag+Schwelle (gemeldet: Liste "JJJJ-MM-TT|Schwelle", wird ergänzt). Nie Rechner-Namen: nur Datum
+    und Anzahl Rechner. Heute = Datum UTC."""
+    head = api.head("main")
+    sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == "stand.json"), None) if head else None
+    stand = json.loads(api.blob_text(sha).decode("utf-8")) if sha else {}
+    je_tag: dict[str, int] = {}
+    for v in (stand.values() if isinstance(stand, dict) else []):
+        if isinstance(v, dict) and jetzt - int(v.get("zeit") or 0) <= SCHLUESSEL_AKTIV_TAGE * 86400:
+            tag = daten.ablauf_tag(v.get("schluessel_ablauf"))
+            if tag:
+                je_tag[tag] = je_tag.get(tag, 0) + 1
+    heute = time.strftime("%Y-%m-%d", time.gmtime(jetzt))
+    out = []
+    for tag, n in sorted(je_tag.items()):
+        m = daten.ablauf_meldung(tag, heute)
+        if not m or f"{tag}|{m[0]}" in gemeldet:
+            continue
+        gemeldet.append(f"{tag}|{m[0]}")
+        wer = "1 Rechner" if n == 1 else f"{n} Rechner"
+        out.append(m[1].replace("Prüfung: WARNUNG – der Schlüssel fürs Daten-Repo", f"Schlüssel fürs Daten-Repo ({wer})")
+                   .replace("Neuen Schlüssel", "Am betroffenen Rechner neuen Schlüssel"))
+    return out
+
+
 def lies_zustand(api) -> tuple[dict, str | None]:
     head = api.head(ZWEIG)
     if not head:
@@ -350,6 +380,11 @@ def lauf(job: GitHubJob, api, ref: str, rng: str, jetzt: int | None = None, log=
             z["speicher_gemeldet"] = jetzt
     except Exception as e:  # noqa: BLE001
         log(f"Wächter Speicher: Fehler ({type(e).__name__}: {str(e)[:200]}).")
+    try:                                                                   # UPLOADER-SCHLÜSSEL: Ablauf der Schlüssel der Rechner
+        neu_meld += schluessel_meldungen(api, jetzt, z.setdefault("schluessel_gemeldet", []))
+        z["schluessel_gemeldet"] = z["schluessel_gemeldet"][-50:]
+    except Exception as e:  # noqa: BLE001
+        log(f"Wächter Schlüssel: Fehler ({type(e).__name__}: {str(e)[:200]}).")
     for m in neu_meld:
         log("MELDUNG: " + m)
         z["meldungen"].append({"zeit": jetzt, "text": m})
