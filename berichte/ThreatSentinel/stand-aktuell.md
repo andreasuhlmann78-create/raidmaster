@@ -1,12 +1,13 @@
 # Stand ThreatSentinel
 
-## Stand 07.12.2026 05:18 · Version 2.5.34 (ANGENOMMEN 29.11. 09:55, liegt in download/ seit 07.12. 05:16, Commit 171158a9, Workflow grün)
+## Stand 08.12.2026 11:21 · Version 2.5.34 (ANGENOMMEN, in download/ seit 07.12. 05:16; Abnahme DL 07.12. 06:12)
 2.5.34 = TS-M1-LAGE1 (Gruppe ohne Spieler, S/G/R/?, DD-Klassen ohne Rolle -> D, Umbuchung). Im Spiel belegt: allein S, Gruppe G (Nutzer 29.11. 10:48).
 Spieltest 06.12.: 0 Fehler, 16 Prüfungen nur als Tank in Instanz prüfbar (kein Befund).
 Werkzeuge jetzt unter /home/claude/werkzeug/ (publish.sh = nur announce/, freigeben.sh <Version> = nach download/); altes Scratchpad ausser Gebrauch.
 
 ## Gerade in Arbeit
-Nichts.
+Nichts. BP-2026-12-08-1 geprüft: Rat DEFICIT_DRUID in Forever nicht betroffen (isModern -> DEFICIT_OTHER; Werte geschützt -> kein Rat),
+Bericht abgelegt, keine neue Version.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei neuer Version: /home/claude/werkzeug/publish.sh (nur announce/), nach "ANGENOMMEN" freigeben.sh <Version>, Workflow grün prüfen.

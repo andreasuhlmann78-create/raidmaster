@@ -1,0 +1,20 @@
+BERICHT ThreatSentinel – 08.12.2026 11:21 – BP-2026-12-08-1 (Class Tuning Welle 2, Rat DEFICIT_DRUID)
+Projekt: ThreatSentinel · Version 2.5.34 · Status: geprüft im Code – Rat ist in WoW Forever NICHT betroffen, keine Änderung, zur Prüfung
+
+1) Wo der Rat entsteht (Code 2.5.34, belegt):
+   - Threat.lua Z. 76–80 (BuildHint): ein Rückstand-Rat entsteht NUR, wenn der eigene Anteil lesbar ist
+     ("if m.myPull and m.myPull >= db.deficitThreshold"; Standard 90, Core.lua Z. 81).
+   - Threat.lua Z. 154–159 / 205–207 (ReadThreat): ist der Prozentwert geschützt (IsSecret(scaled, "threatValues")), wird valuesSecret = true und
+     danach myPull = nil gesetzt. In WoW Forever sind die Prozente geschützt (gemessen TS-M1-b/c: UnitDetailedThreatSituation 5/5 geschützt,
+     Spieltest 06.12.: Bedrohungswerte "fallback", 1'289 Zeilen SECRET) -> in Forever erscheint gar kein Rückstand-Rat.
+   - Welcher Text: DEFICIT_DRUID nur bei "DRUID and not ns.isModern" (Threat.lua Z. 78, Core.lua Z. 588, TestMode.lua Z. 44).
+     ns.isModern = GoldSentinelGame G.IsModern; G.MODERN = { forever = true, retail = true } (GoldSentinelGame.lua Z. 74/115) -> in Forever
+     bekäme ein Druide höchstens DEFICIT_OTHER "Bedrohung reicht", nie "Zermalmen reicht".
+   - Test T06 (Testroutine) prüft genau das je Spielversion: forever/retail -> DEFICIT_OTHER, era/tbc -> DEFICIT_DRUID; im Spieltest 06.12. grün.
+2) Folge: "Zermalmen reicht"/"Maul is enough" erscheint nur in Classic Era / TBC (alte API, lesbare Werte). Der Hotfix (Kaivax #20,
+   "WoW: Forever Hotfixes – December 7, 2026") gilt laut Titel nur für WoW Forever – dort zeigt ThreatSentinel den Rat nicht. Keine Änderung nötig.
+3) Messung "Bär-Bedrohung je Kampfsekunde vorher/nachher": mit ThreatSentinel in Forever NICHT messbar – die Bedrohungs-Zahlen sind dort für
+   Addons geschützt (nur die Stufe ist lesbar), das Kampflog lässt sich in Forever nicht anmelden (löst "geblockt" aus). Eine Zahl dazu
+   würde geraten -> nicht erhoben. Die Anzeige (Stufe aus dem Client) bleibt mit dem Hotfix richtig, weil ThreatSentinel keine festen
+   Faktoren rechnet (grep 1.75/Maul/Lacerate in den .lua ohne Locales: kein Treffer, wie im Blueposts-Entwurf).
+4) Falls Forever später lesbare Prozente bekommt (Zeile "ZUGRIFF GEÄNDERT" der Messung TS-M1): dann prüfe ich den Rat für Druiden neu.
