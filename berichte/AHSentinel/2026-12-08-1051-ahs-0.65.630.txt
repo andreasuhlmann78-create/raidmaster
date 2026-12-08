@@ -1,0 +1,16 @@
+AHSentinel 0.65.630 – B1 / TON-622 b2: Münzton bei AUCTION_CANCELED mit eigener auctionID – umgesetzt, zur Prüfung
+Zeit 10:51 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.629 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 aa71194b. FULL 898/0 (BESTANDEN 898, FEHLGESCHLAGEN 0); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.629 (cmp) – Seller-Zustand nur gelesen.
+Geändert: nur Comfort.lua (SS:OnNotify leitet AUCTION_CANCELED an SS:OnOwnCanceled; SS:NoteCancel + Hooks); CHANGELOG EN/DE.
+
+Beleg (aus A2): Upload 04:53 diagNoDev ABBRECHEN 04:47:54 "AUCTION_CANCELED auctionID 507193256 … unerwartet · eigene ja", 43 s nach dem Einstellen (04:47:11),
+  kein pendingCancel, kein Verkauf gebucht. Verdacht bleibt, bis der Spieltest (Liste Schritt 2–4) es bestätigt.
+Regel (Freigabe 09:58): Ton nur wenn (1) auctionID steht in Se.owned, (2) Se.pendingCancel leer, (3) kein CancelAuction in den letzten 15 s – erfasst über
+  hooksecurefunc auf C_AuctionHouse.CancelAuction (neues AH) und das globale CancelAuction (altes AH), also auch Abbrüche über das Blizzard-Fenster,
+  (4) kein Vollscan, (5) keine Testroutine. Geschützte auctionID -> kein Vergleich. Ein Ton je Verkauf: gleiche Zählung wie Ereignis/Meldung (chatN/chatT),
+  ein späteres SALE_SEEN desselben Verkaufs zählt nur ab. Diag TON-EREIGNIS "Weg abbruch-eigen · auctionID … · ton | schon | kein Ton (<Grund>)".
+Reihenfolge der Ereignis-Empfänger: Seller verarbeitet einen eigenen Abbruch (entfernt die Zeile, leert pendingCancel). Läuft Seller zuerst, steht die ID nicht
+  mehr in Se.owned -> kein Ton; läuft Comfort zuerst, ist pendingCancel gesetzt -> kein Ton. Beide Reihenfolgen still.
+Test s636 (neu): eigene ID ohne Abbruch -> 1 Ton (120) + Diag; SALE_SEEN danach -> kein 2. Ton; fremde ID -> 0; pendingCancel -> 0; CancelAuction vor < 15 s
+  -> 0; Vollscan -> 0; spätere zweite eigene -> 2. Ton; Hook auf C_AuctionHouse.CancelAuction merkt die Zeit. PASS 15/15, 12 Sprachen PASS, altes AH PASS 14/14
+  (Hook-Teil nur neues AH). Gegenprobe 0.65.629: FAIL 4. s619, s623, s630 (bisherige Ton-Wege) PASS.

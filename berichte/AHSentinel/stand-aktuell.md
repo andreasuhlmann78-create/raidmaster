@@ -1,15 +1,14 @@
-# Stand 08.12.2026 09:42 · Version 0.65.629 veröffentlicht (FULL 897/0, Zip bd4ba2fe) · 0.65.627 vom Supervisor angenommen (Code), 628/629 zur Prüfung
+# Stand 08.12.2026 10:51 · Version 0.65.630 veröffentlicht (FULL 898/0, Zip aa71194b) · 0.65.628/629 vom Supervisor angenommen (Code)
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
-- ARBEIT-0848 erledigt: A1 (Nachbau echte Daten), A2 (Upload 04:53), A3 (Spieltest-Liste 12 Schritte), A4 (Prüfliste 0.66.0), A5 (Blueposts-Messbasis),
-  Durchsicht seit 0.65.600 (D1/D2 -> 0.65.629). Alles "zur Prüfung".
+- ARBEIT-0955: B1 = 0.65.630 veröffentlicht (Münzton AUCTION_CANCELED eigene ID). B2 = 0.65.631 (D:Prior-Zwischenspeicher, /tmp/claude-0/ahs631):
+  s637 PASS (REAL_SV Upload 04:53: alle 7 708 Items gleich; Abfall 2 438 KB -> 0; s338 realcheck 1 583 -> 296 KB) – FULL als Nächstes.
 
 ## Nächste Schritte (Reihenfolge)
-1. Neue Aufträge/Befunde des Supervisors (alle 20 Min. Repo).
-2. TON-622: Vorschlag Münzton bei AUCTION_CANCELED mit eigener ID (Beleg A2, 1 Fall) – nur nach Entscheid Supervisor bauen (Comfort.lua).
-3. D:Prior-Zwischenspeicher (A1, 1,28 MB Abfall je Vollscan) – nur nach Freigabe (G9: Gold-Werte gleich).
-4. 622a nach Freigabe Sniper.lua; 619d/BEUTE-1/TON-622 nach Upload mit 0.65.626+/628; A5 Preise Tränke weiter beobachten bis 15.12.
+1. 0.65.631 FULL, Zip, addon_check, veröffentlichen, Bericht (mit Hinweis: A1-Wert enthielt 1 247 KB Nachbau-GetItemInfo).
+2. Neue Aufträge/Befunde des Supervisors (alle 20 Min. Repo); neuer Upload -> TON-EREIGNIS/MA4/FARM-BEUTE auswerten.
+3. 622a nach Freigabe Sniper.lua; A5 Preise Tränke weiter beobachten bis 15.12.
 
 ## Offen beim Nutzer
 - Freigabe Sniper.lua für 622a (nur Sn:StatsText).
