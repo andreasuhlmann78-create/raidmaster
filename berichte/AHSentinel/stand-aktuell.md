@@ -1,8 +1,8 @@
-# Stand 08.12.2026 06:24 · Version 0.65.625 veröffentlicht (FULL 892/0, Zip 622a5025) · 0.65.623 vom Supervisor angenommen (Code)
+# Stand 08.12.2026 07:06 · Version 0.65.626 veröffentlicht (FULL 895/0, Zip 8f427a15) · 0.65.625 vom Supervisor angenommen (Code)
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
-- 0.65.626 (619b, 619e, 623a/b, MA4-Messung 619d) – Tests PASS 12 Sprachen, FULL als Nächstes.
+- 0.65.627 622b Kommentare + TR610c Beleg (/tmp/claude-0/ahs627) – FULL als Nächstes. 622a wartet auf Freigabe Sniper.lua.
 
 ## Nächste Schritte (Reihenfolge)
 2. 0.65.624 MITTEL: 619a Twink-Zeile gebunden (p624a.py), 619c Unter Ø30 Empfehlung je Zeile (p624d.py; Beleg Ironforgebrustplatte 6731 eigener Median 76s95/31 Einträge/8 Tage),

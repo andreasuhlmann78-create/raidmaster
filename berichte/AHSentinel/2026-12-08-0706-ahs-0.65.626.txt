@@ -1,0 +1,20 @@
+AHSentinel 0.65.626 – 619b, 619e, 623a, 623b, 619d (Messung) – umgesetzt, zur Prüfung
+Zeit 07:06 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.625 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 8f427a15. FULL 895/0 (SHAPE_CHECK); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.625 (cmp).
+Geändert: Tooltip.lua, UI_MarketView.lua, UI_Main.lua, UI_FarmLive.lua, Waves.lua, Diag.lua, 10 Locales (5 Texte), CHANGELOG.
+
+619b: TT:AddProfitLine zeigt unter "Gewinn: ±x / Stück" grau "= <bester Weg> (<Weg>) − Preis <p>". Rechnung (Code): bester Weg = A:BestWay/A:ChooseWay – beim
+  Wiederverkauf A:RealValue = realistischer Verkaufspreis aus Angebotsleiter und Absatz (A:ResalePrice) × (1 − 5 %), NICHT der Marktwert. Arachnidencape: 90s − 18s6 =
+  71s94 = bester Weg; rechnerisch 71s94 / 0,95 = 75s73 realistischer Wiederverkauf vor Gebühr statt Marktwert 96s (Verdacht, zu messen: A:ResalePrice lieferte im Spiel
+  ~75s73, weil Angebote/Absatz unter 96s lagen – die neue Zeile zeigt den Wert künftig direkt). Händler-Kauf: Weg steht
+  schon in der Zeile (AHS-VEN-GW1), keine zweite Zeile. Test s631 (−18s6 und "= 71s94 (im AH verkaufen (nach Gebühren)) − Preis 90s"; Gegenprobe FAIL).
+619e: MV:BeforeYouGo liefert zusätzlich top (3 wertvollste Einstell-Items: Name, Anzahl in den Taschen, Vorschlag Se:Suggest je Stück, sonst ~Wert je Stück),
+  more (Rest) und keepWhere (Items, die liegen bleiben, je Ort: Taschen dieser Figur, Bank, Twinks, Post, Auktionen). Fenster: Zeile "liegen in: …" unter Schritt 3,
+  je Item ein Knopf "Einstellen: Name ×n · Preis je Stück" (Klick -> Verkaufen mit dem Item), "… und n weitere (Mein Lager)"; Höhe passt sich an. Die drei
+  Schritte selbst unverändert (T808 PASS). Test s632 (12 Sprachen), s232 zählt nur die Schritte.
+623a: Leiste – jedes Wort am rechten Rand seines Betrags verankert (4 px), jedes Paar am vorigen (14 px) – im Spiel immer eng, unabhängig von gemessenen Breiten
+  (Wegfall-Rechnung bleibt). 623b: "Zusammen" links und rechts in GameFontHighlight (grösser als die übrigen Zeilen). Test s633 (Gegenprobe FAIL); s621, s554 PASS.
+619d (NIEDRIG) – Stand der Ursache (Verdacht, zu messen): Upload 03:05 hat KEIN db.reqLevel (also nie eine Stufe gespeichert) und db.ma4log leer; 7707 Items im Markt.
+  W:ReqLevel speichert nur nach einer Antwort von GetItemInfo; die Anfragen sind gedrosselt (A:ItemInfoAllowed, 50/s) – fehlt > 10 % der Stufen, rechnet die Aufgabe
+  nach 10 Min. neu, aber nur wenn der Markt-Reiter dann wieder gezeichnet wird (W:LevelBands läuft nur aus der Kopfzeile). Diag MA4 kam ohne Entwicklermodus nie an.
+  Jetzt: MA4 als NODEV-Art mit Items, ohne Stufe, gespeicherte Stufen, zurückgestellte Anfragen, Tage/Items je Band – der nächste Upload zeigt, woran es hängt.
