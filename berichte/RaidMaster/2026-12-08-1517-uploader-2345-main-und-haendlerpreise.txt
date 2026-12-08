@@ -1,0 +1,79 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 08.12.2026 15:17 · (A) Uploader 2.3.45 auf main (Abnahme 79e3daf0) · (B) ARBEIT-1150 Punkt 5 HAENDLERPREIS1 + WAECHTER-ECHT1
+Stand: (A) auf main; (B) umgesetzt, zur Prüfung.
+
+(A) UPLOADER 2.3.45 AUF MAIN
+ - main 67e3aa6d = cherry-pick -x von 742c18c9.
+ - Diff gegen 742c18c9 leer (RaidMasterUploader/, Zip, .gitignore).
+ - Ganze Suite ohne Cache: 740 bestanden, 31 Untertests.
+ - Geschützter Push: RaidMasterUploader/, .github/ und die Zip waren zwischen Test und Push auf main unverändert.
+ - Der Selbst-Update-Weg holt 2.3.45 ab jetzt auf beide Rechner.
+ - PIN-VORSCHLAG Job-Repo (setzt der Supervisor nach eigener Prüfung):
+   - hist_waechter.yml 9e43da27 -> 67e3aa6d. hist_waechter.py hat neu die Schlüssel-Meldung; Rückweg 9e43da27.
+   - waechter_training.yml: kann auf 9e43da27 bleiben (waechter_training.py in 2.3.45 unverändert) oder für einen gemeinsamen Stand ebenfalls 67e3aa6d.
+     Nach Annahme von (B) gilt ohnehin der neue Pin aus (B).
+ - Die Bot-Meldung greift erst, wenn die Rechner mit 2.3.45 geliefert haben (Feld "schluessel_ablauf" in stand.json).
+
+(B) EINZAHLUNG EXAKT + GEGENPROBE ECHTE KÄUFE – Zweig pruefung/waechter-haendler, Commit 5e0f27b2 (auf main vor 2.3.45; Übernahme per cherry-pick)
+ 1. Gebaut
+    - zentral/upload.py (neu): liest die Forever-Uploads im Hauptzweig (aktuell/*/forever/*/AHSentinel.lua.gz), nur lesen, keine Rechner-/Kontonamen in der Ausgabe.
+      - vendorPrices: nur ganz.
+      - waechterEcht: v = 1, Feldliste = "t;id;q;pr;mv;hp;src;weg;rq;net;tage;abgl", Anzahl n, jede Zeile 12 Felder; sonst verworfen.
+    - waechter_training.py:
+      - Einzahlung je abgelaufener 24-Std.-Auktion = max(1c, floor(60 % × Händlerpreis)) / W.
+        60 % = 12 × 5 % je 2 Std., wirtschaft-forever.md belegt; AHS stellt standardmässig 24 Std. ein (A.DURATION_HOURS[3]).
+      - Ohne Händlerpreis Rückfall 0,10 × W, gezählt.
+      - Gegenprobe je echtem Kauf: "wirklich / Stellvertreter".
+      - Neue Felder "einzahlung" und "echt", zwei Protokollzeilen.
+ 2. Gefunden in den echten Uploads (4 Forever-Dateien, Daten-Repo 08.12. 14:06)
+    - Händlerpreise für 10'630 Items.
+    - 34 Items mit WIDERSPRÜCHLICHEN Werten zwischen Uploads, z. B. 0 gegen 13, 345 gegen 703.
+      Regel: der höhere Wert gilt (höhere Einzahlung = vorsichtige Seite, 0 = unbekannt).
+      Bitte an AHS weitergeben: woher kommen zwei Werte für dasselbe Item (Verdacht, zu messen: Item-Daten noch nicht geladen bzw. andere Spielversion)?
+    - waechterEcht nur in 1 Upload: 1'229 Käufe (15.11.–05.12.), alle "sniper", keine "watcher".
+      - Davon 1'169 entzaubert, 59 lager (50 davon nie abgelaufen, also belegt nicht eingestellt), 1 teil verkauft (ohne Zeit, vor 0.65.621).
+    - Wichtig für die Zählung: gleiche Sekunde + gleicher Preis sind MEHRERE echte Käufe (einzelne Auktionen) und werden nicht zusammengelegt.
+      Mein erster Ansatz hätte 1'014 davon fälschlich verworfen; Test + Gegenprobe "gleiche Käufe zusammengelegt".
+ 3. Gegenprobe Stellvertreter (WAECHTER-ECHT1) – Ergebnis: mit den heutigen Daten NICHT aussagekräftig
+
+    | wirklich | Stellvertreter | Anzahl |
+    |---|---|---|
+    | entzaubert | ohne Reihe | 970 |
+    | entzaubert | verkauft | 199 |
+    | lager, nie abgelaufen | ohne Reihe | 48 |
+    | lager, nie abgelaufen | verkauft | 2 |
+    | nicht verkauft | ohne Reihe | 6 |
+    | nicht verkauft | unbekannt | 2 |
+    | nicht verkauft | verkauft | 1 |
+    | verkauft (Zeit unbekannt) | ohne Reihe | 1 |
+
+    - Vergleichbar (wirklich eingestellt UND Stellvertreter entschieden): 1 Fall, und dort lag der Stellvertreter FALSCH (sagte "verkauft").
+    - "ohne Reihe": der Kauf liegt vor der Stundenreihe (Reihe ab 29.11.).
+    - Folgerung: Der Stellvertreter kann erst mit echten Wächter-Käufen, die zum Wiederverkauf eingestellt werden, geprüft werden. Die Sniper-Käufe werden fast alle entzaubert.
+      Vorschlag an den Nutzer/AHS: ein paar Wächter-Käufe wirklich einstellen (oder abwarten), dann zählt die Gegenprobe jede Stunde mit.
+ 4. Messung lokal auf den echten Daten (7'379 Items, 15,4 s, Spitze 285 MB)
+
+    | | heute (q ≤ 0,50) | Kandidat ohne Deckel |
+    |---|---|---|
+    | Käufe | 1'595 | 4'447 |
+    | "ja" | 71,1 % | 71,6 % |
+    | Gewinn > 0 | 85,0 % | 83,3 % |
+    | Gewinn je Gold | 72,5 % | 31,8 % |
+    | Gewinn | 11'569'334c | 39'596'576c |
+
+    - Mit der Schätzung 0,10 × W war "heute" 49,1 % je Gold. Die echte Einzahlung ist viel kleiner als geschätzt.
+    - Alle Fälle hatten einen Händlerpreis (303'567 mit, 0 ohne).
+    - Kandidat q*: alle 0,65; Bänder 1s–1g 0,65, 1g–10g 0,60, > 10g 0,75; Zellen consum|dicht|1s–1g 0,75, gear2 0,65, misc 0,65.
+    - Regel E für den Kandidaten: nicht bestanden (Gewinn je Gold schlechter). Die gelernte Regel mit Deckel ist = heute: nicht übernommen.
+    - Je Gruppe: überall mehr Gewinn insgesamt, aber weniger je Gold. "ohne" (keine Warengruppe): 1'352'957c -> 3'202'599c.
+      Mit der exakten Einzahlung ist das Anheben jetzt auch dort im Gewinn besser, anders als im Bericht 0128 mit 0,10 × W.
+ 5. Tests und Gegenproben
+    - tests/test_upload.py (neu, 9 Tests), Suite auf 5e0f27b2 ohne Cache: 727 bestanden.
+      Auf dem Stand vor 2.3.45; nach dem cherry-pick auf main kommen die 2.3.45-Tests dazu.
+    - 18 Gegenproben alle rot:
+      - Einzahlung: kein 1c-Minimum; 12 statt 24 Std.; Rückfall 0; fester Anteil ignoriert; Fälle ohne Händlerpreis; Händlerpreis nicht genutzt.
+      - Gegenprobe: nie eingestellt = nicht verkauft; offen fehlt; Zeit egal; Reihe weit nach dem Kauf; Käufe doppelt gezählt.
+      - Upload: letzter statt höchster Wert; gleiche Käufe zusammengelegt; älterer Upload gewinnt; fremde Einträge angenommen; Anzahl / Feldzahl nicht geprüft; alle Uploads statt Forever.
+
+OFFEN (ARBEIT-1150)
+ - Punkt 3 AHL-ABSATZ-FILTER1 Weg 3 (Absatz-Schiedsrichter) und Punkt 4 Prüfstein-Schwachstelle "ohne" – als Nächstes.
+ - PREIS-DB1 Schritt 3 (preisdb.py, Prüfzweig preisdb1) nach Punkt 3/4 bzw. sobald das Discord-Skript freigegeben ist.
