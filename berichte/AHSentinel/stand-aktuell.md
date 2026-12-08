@@ -1,21 +1,25 @@
-# Stand 08.12.2026 07:06 · Version 0.65.626 veröffentlicht (FULL 895/0, Zip 8f427a15) · 0.65.625 vom Supervisor angenommen (Code)
+# Stand 08.12.2026 07:45 · Version 0.65.627 veröffentlicht (FULL 895/0, Zip 197b5f78) · 0.65.626 vom Supervisor angenommen (Code)
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
-- 0.65.627 622b Kommentare + TR610c Beleg (/tmp/claude-0/ahs627) – FULL als Nächstes. 622a wartet auf Freigabe Sniper.lua.
+- 0.65.628 BEUTE-1 Rest: Messzeile FARM-BEUTE je gezählter Beute (Quelle Chat loot/gather/quest, Uhrzeit, auch ohne Entwicklermodus).
+  Kopie /tmp/claude-0/ahs628, Test s634 PASS 10/10 (Gegenprobe 627 FAIL 6), FULL als Nächstes.
 
 ## Nächste Schritte (Reihenfolge)
-2. 0.65.624 MITTEL: 619a Twink-Zeile gebunden (p624a.py), 619c Unter Ø30 Empfehlung je Zeile (p624d.py; Beleg Ironforgebrustplatte 6731 eigener Median 76s95/31 Einträge/8 Tage),
-   620b Herstell-Gewinn Preisspitze (p624c.py, Quelle ProfessionSentinel TodayCrafts), TT-AHL1b "Ungewöhnlich billig" nur Entwicklermodus (p624b.py).
-3. 0.65.625 NIEDRIG: 619b Gewinn-Zeile Kaufen erklären, 619d Marktrichtung 0 von 5 Tagen, 619e Bevor du gehst Items nennen.
-4. Danach masterplan-ahsentinel.txt Punkt für Punkt.
+1. 0.65.628 FULL, Zip, addon_check, veröffentlichen.
+2. Inventur Masterplan Stand 08.12. (Bericht): was noch baubar ist, sonst Spieldaten/Abnahme/Freigabe nennen.
+3. 622a (Sniper-Statistik "0 Stück · Ø - s") – erst nach Freigabe Sniper.lua durch den Nutzer.
+4. 619d nach dem nächsten Upload mit Diag MA4 auswerten; TON-622 nach Spieltest + Upload (TON-CHAT/-EREIGNIS/-ZAEHLER).
 
 ## Offen beim Nutzer
-- CurseForge nach Spieltest-OK (18:00).
+- Freigabe Sniper.lua für 622a (nur Sn:StatsText).
+- Spieltest: Münzton bei echtem Verkauf, Farmen-live-Leiste, "Bevor du gehst", Gewinn-Zeile mit Rechenweg; danach Upload.
+- CurseForge nur 18:00 mit OK.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 08.12. 03:47 DAUERBETRIEB1. 03:58 "Ungewöhnlich billig" im Tooltip: nein (nur Entwicklermodus). Sniper-Zeile: "Tabelle tiefer".
+- keine neuen (zuletzt 08.12. 03:47 DAUERBETRIEB1, 03:58 "Ungewöhnlich billig" nur Entwicklermodus, Sniper-Zeile "Tabelle tiefer").
 
 ## Wichtig zu wissen
-- Gestartete FULL nur mit run_in_background (nicht mit &). Container-Neustart möglich: /tmp/claude-0 bleibt.
-- pub.sh: vorher Test-Änderungen committen. Startdatei unverändert (md5 7594111d).
+- Gestartete FULL nur mit run_in_background (nicht mit &). Während FULL keine anderen Tests.
+- pub.sh: vorher Test-Änderungen committen. Startdatei unverändert (md5 7594111d). Zip liegt in /tmp/claude-0/rel.
+- SN-Freigaben: Seller.lua nur Se:FeeAsk, UI_Sniper.lua nur Lage "Kaufen mit: Mausrad", Watcher.lua nur Wächter-Training.

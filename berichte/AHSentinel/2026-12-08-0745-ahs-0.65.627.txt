@@ -1,0 +1,16 @@
+AHSentinel 0.65.627 – 622b (Kommentare im öffentlichen Code), TR610c (Beleg), 622a (Freigabe angefragt) – umgesetzt, zur Prüfung
+Zeit 07:45 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.626 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 197b5f78. FULL 895/0 (BESTANDEN 895, FEHLGESCHLAGEN 0); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.626 (cmp).
+Geändert: nur Kommentare in Fremd.lua (3 Stellen), UI_Credits.lua (1), API.lua (1); CHANGELOG. Kein Verhalten geändert (Diff = 5 Kommentarzeilen + Version).
+
+622b: "Bedingung(en) von AHledger" in Code-Kommentaren ersetzt durch "Nutzung geklärt" (Regel raidmaster/CLAUDE.md "Immer"). Gesucht in allen .lua des Addons
+  (Bedingung/Erlaubnis/Abmachung + AHledger): keine weitere Stelle. Nennungstext "Prices from AHledger (ahledger.com)" unverändert. Hinweis: ältere Versionen im
+  Repo-Verlauf enthalten die alten Kommentare weiter (Verlauf wird nicht umgeschrieben) – Entscheid beim Supervisor/Nutzer, falls nötig.
+622a: Sn:StatsText steht in Sniper.lua (SN-Datei); die Freigabe für UI_Sniper.lua gilt nur für die Lage der Zeile. Freigabe beim Nutzer angefragt (08.12. 06:4x) –
+  bis dahin nichts geändert.
+TR610c (NIEDRIG) – BELEG (Upload 08.12. 03:05): "Speicher Prognose/Vollscan/Lernen" = Learn.SizeOf über forecast 221 KB + forecastStats 4 + forecastHours 34 +
+  fullScan 1093 + learn 49 = 1399 KB (passt zu 1362 KB nach dem Reload). Grösster Teil fullScan.ladAll 557 KB (7261 Items, 453 486 Byte Text, Stand 08.12. 01:57)
+  + fullScan.sigs 332 KB (597 Items). ladAll wird beim Ausloggen/Reload geschrieben (VS:SaveLadAll, AHS-LOHNT1 01.12.: Leitern ALLER Items des letzten Vollscans,
+  damit "Lohnt bis" nach dem Reload rechnen kann) – Verweise auf dieselben Texte, im Arbeitsspeicher keine doppelte Kopie. Die +496 KB nach dem Reload sind damit
+  die Leitern des Vollscans, der vor dem Reload lief (vorher stand eine kleinere/ältere Kopie oder keine). Kein Leck; Verhalten wie geplant. Verdacht, zu messen:
+  Grösse vor dem Reload am 07.12. 16:20 (Upload davor nicht vorhanden).
