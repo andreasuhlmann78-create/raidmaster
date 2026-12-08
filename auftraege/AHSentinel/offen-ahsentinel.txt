@@ -1,3 +1,8 @@
+ABNAHME 0.65.634 (633a, 633b, 633c-Messung) + 0.65.635 (619d) – Supervisor 08.12.2026 17:10: CODE ANGENOMMEN. SN-Dateien 633 -> 635 byte-gleich.
+ Eigene Läufe auf 635: s640 14/14, s641 6/6, s642 6/6, s643 8/8 PASS. Gegenproben: s640–s642 auf 633 FAIL (7/2/3), s643 auf 634 FAIL 4.
+ Im Spiel zu bestätigen: verkaufte Auktion verlässt "Aktiv" sofort, kein Abbrechen-X; Marktrichtung > 0 Tage (nach Scan). 633d (Unterwegs) mit 633b-Fix mitprüfen.
+ Weiter: 0.65.636 TON-WEG, GetItemInfo-Rückfall 7 Dateien, FARM-AFK1, 633e.
+
 FARM-AFK1 (MITTEL, Entscheid Nutzer 08.12.2026 16:49 – Supervisor 16:52): Wortlaut "die Silbermessung muss nicht stoppen, weil man mal 5 Minuten AFK ist … das gehört dazu".
  Heute (FarmSession.lua FS.IDLE_S = 300, FS:Activity): Lücken > 5 Min. zwischen zwei Aktivitäten zählen NICHT als aktive Zeit -> Gold/Std. wird zu hoch.
  SOLL: Pausen gehören zur Sitzung – die ganze Zeit von Start bis Ende zählt (Ende wie bisher: Rasten/Stadt/Gasthaus, AH-Fenster, Ladebildschirm, Abmelden, Stopp von Hand).
