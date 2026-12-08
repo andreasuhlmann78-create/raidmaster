@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 08.12.2026
+- 12:28 PREIS-DB1 E1: Stundenwerte 30 Tage in der DB, danach Tageswerte ("ja"). E2: "ja" – Lesart wird beim Nutzer nachgefragt (Zweig verlauf verkleinern vs. Vorschlag behalten); bis zur Klärung bleibt der Zweig, betrifft erst die Zeit nach der Schatten-Woche.
 - 11:25 AHledger-Absatz prüfen (AHL-ABSATZ-FILTER1): Weg 1 je Item, Weg 2 je Gruppe/Preisband (AHS), Weg 3 gegen echte Verkäufe (RM-Training) – nur messen; F2 danach mit Zahlen. "Wenn die Zahlen vom Gehirn schlechter werden, aufpassen": nichts ins Gehirn ohne Prüfsteine mindestens gleich gut.
 - 11:22 Freigabe Sniper.lua nur Sn:StatsText (622a "Ø - s"), eigene Version.
 - 03:58 AHS Tooltip: Warnung "Ungewöhnlich billig" nein – nur im Entwicklermodus (Entscheid in der AHS-Sitzung).
