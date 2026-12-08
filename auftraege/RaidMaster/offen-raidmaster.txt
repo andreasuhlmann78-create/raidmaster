@@ -1,3 +1,10 @@
+PRÜFSTEIN AHLEDGER – ERSTE RUNDE (Supervisor 08.12.2026 10:30, Lauf 48027660831 "AHledger zentral" 09:16 UTC, Pin unverändert):
+ 1 Runde gemessen (3 offen): 7 033 Fälle, MdAPE alt 11,4 % -> neu 10,9 % (−0,5 Punkte), ±10 % 47,6 -> 48,2, ±20 % 60,9 -> 63,4 -> Gehirn im Betrieb BESSER als ohne.
+ Je Lage (neu): mit_e6 6 666 Fälle 10,3 %; mit_e15 19: 11,4 %; mit_e0 77: 20,0 %; ohne eigene Daten 271: 33,5 %.
+ Schwachstelle: "ohne" (keine eigenen Scans) dreimal schlechter – dort lohnt sich D) SCHWACHSTELLEN zuerst (Fehler-Tabelle "ohne" je Warengruppe/Preisband).
+ Erst eine Runde: Bewertung bleibt "vorläufig", bis ≥ 3 Runden gemessen sind (Supervisor beobachtet weiter). Live-Prüfstein eigene Scans unverändert 398 Fälle
+ (30,1 % neu / 33,3 % alt) – kein neuer Upload mit gereiften Fällen.
+
 HINWEIS HAENDLERPREIS1 (Supervisor 08.12.2026 04:35): Exakte Händlerpreise gibt es schon im Upload: AHSentinelDB.vendorPrices = { [itemID] = Kupfer je Stück }
  (08.12. 00:01: 9322 Einträge, Stichprobe richtig). Ab AHS 0.65.621 zusätzlich AHSentinelDB.waechterEcht (letzte 2000 Wächter-/Sniper-Käufe mit hp, net, weg, tage).
  Für das Wächter-Training bitte vendorPrices statt 0,10 × Wert nutzen und die Gegenprobe mit waechterEcht vorbereiten (WAECHTER-ECHT1), sobald ein Upload mit 0.65.621+ da ist.
