@@ -1,3 +1,14 @@
+ABNAHME 0.65.623 FARM-UI1 – Supervisor 05:40: CODE ANGENOMMEN, im Spiel mit Bild zu bestätigen.
+ md5 63b4f875, addon_check OK; SN-Dateien alle 6 byte-gleich mit 622. s621 PASS 38/38 (Gegenprobe 622 FAIL 1), s554 PASS 31/31, s562 PASS 6/6, s550 PASS 17/17.
+ Nachgerechnet: 853 + 12 000 = 12 853 (~1g 28s); 853 / 0,2 Std = 4 265 (42s 65c); 12 853 / 0,2 = 64 265 (6g 42s); 680 EP / 0,2 = 3 400; (6 667 − 1 000) / 3 400 Std = 100 Min
+   ("1 Std. 40 Min."); Stufe = UnitLevel + 1 (richtig). Abweichungen (voller Gebietsname, Kupfer, kürzere Legende) angenommen.
+ Vergleich mit Entwurf 0009, im Spiel prüfen (Verdacht, zu messen – Nachbau 0450 kann Textbreiten falsch messen):
+ 623a (MITTEL, Lesbarkeit) Leiste: im Bild 0450 steht das Wort weit weg von seinem Betrag und nahe am nächsten ("8s 53c     sicher   ~1g 20s     Beute   42s 65c     /Std")
+   -> liest sich "sicher ~1g 20s", "Beute 42s 65c". Im Entwurf: Betrag + Wort eng zusammen ("8s 53c sicher"), "/Std" direkt am Betrag, Abstand nur ZWISCHEN den Paaren;
+   Beträge grösser/fett als die Wörter. Code sieht INNER 4 / GAP 14 vor – stimmt das im Spiel nicht, Breite ohne Farbcodes messen.
+ 623b (NIEDRIG) Tooltip: "Zusammen" im Entwurf fett (Summe hervorheben), im Bau normal.
+ Vorrang bleibt TON-622 (Münzton bei echtem Verkauf).
+
 TON-622 (HOCH, Befund – Supervisor 08.12.2026 04:55; Bild 04:47, AHS 0.65.622, Orgrimmar, Spielbestätigung des Nutzers "kein Ton"):
  Echter Verkauf: Chat "[AHSentinel] Eingestellt: 1x Seidenstoff für 1s97/Stück", "Auktion erstellt.", dann Systemmeldung "Es wurde ein Käufer für Eure Auktion gefunden:
  Seidenstoff" – KEIN Ton, und auch KEINE AHS-Zeile "Verkauft: …" danach. Seller.lua OnSold druckt diese Zeile bei jeder erkannten Meldung -> die Meldung wurde von
