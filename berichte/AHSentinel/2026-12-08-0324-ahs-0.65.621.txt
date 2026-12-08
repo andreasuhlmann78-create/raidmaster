@@ -1,0 +1,28 @@
+AHSentinel 0.65.621 – TON-VERKAUF1 (+ Nachtrag Chat-Meldung), WAECHTER-ECHT1, HAENDLERPREIS1 (Befund: schon vorhanden), SICHT-620a – umgesetzt, zur Prüfung
+Zeit 03:24 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.620 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 a5f34e91. FULL 885/1 (SHAPE_CHECK; einziger Fehlschlag s621 = Test für 0.65.623 FARM-UI1, als Gegenprobe erwartet; erster FULL 869/14 Sandbox-Befund behoben, siehe unten); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.620 (cmp) – am Wächter nichts geändert.
+Geändert: Comfort.lua (SaleSound), Forecast.lua (Feld rt, Fc:SaveEcht), AHAnalyzerPro.lua (Abmelden, DB_SHAPE_TOP waechterEcht=t, Schalter entwickler), 10 Locales (2 Texte), CHANGELOG.
+
+TON-VERKAUF1 (Entscheid 00:15, im Spiel bestätigt 00:17): Ton bei Verkauf Standard = Münzen (SOUNDKIT.LOOT_WINDOW_COIN_SOUND, ohne SOUNDKIT Kit 120), Kanal SFX,
+  Drossel 2 s (vorher 3 s). Alter Standard "Glocke" (READY_CHECK) wird EINMAL auf Münzen umgestellt (settings.saleSoundMig1); danach selbst gewählter Ton bleibt.
+  Option an/aus unverändert, andere Töne weiter wählbar, Ersatz-Ton wenn einer nicht spielt. Altes AH: Münzklang beim Käufer-Chat (Seller.lua) unverändert.
+  Umstellung schreibt nur, wenn wirklich "glocke" gespeichert ist, und nie während der Testroutine (erster FULL 869/14: Sandbox-Befund settings.saleSoundKey/
+  saleSoundMig1 in 13 Testroutinen-Szenarien – behoben, alle 13 einzeln PASS). Nebenbei: Vergleich mit Se.lastSale.time jetzt mit time() (vorher GetTime gegen time()).
+  Test s619 (Kit 120 ohne SOUNDKIT, SFX, Migration einmal, Drossel 1,5 s nein / 2,1 s ja, mit SOUNDKIT; Gegenprobe 0.65.620 FAIL), s533 angepasst (120 statt "nie 120").
+TON-VERKAUF1 Nachtrag (Nutzer 02:15, Supervisor 02:16): SS:OnChat auf CHAT_MSG_SYSTEM mit dem Muster aus Seller (Se.SoldPattern, ERR_AUCTION_SOLD_S) – Ton auch
+  ohne bekannte Auktion. Je Verkauf ein Ton: Meldung zuerst -> spätere Erkennung (SALE_SEEN, z. B. Liste der eigenen Auktionen) zählt nur ab (bis 1 Std.); Erkennung
+  zuerst (gleiches Ereignis) -> Meldung ohne Ton; spielt Seller.lua den Münzklang (Ton bei Treffern + Verkaufs-Meldung an) -> kein zweiter. Geschützte Meldung
+  (GoldSentinelGame.AnySecret): kein Textvergleich, Rückfall auf SALE_SEEN. Seller.lua unverändert. Test s623 (unbekannte Auktion -> 1 Ton; 2 Meldungen in 0,5 s -> 1;
+  spätere Erkennung derselben 2 Verkäufe -> 0; Erkennung ohne Meldung -> 1; geschützt -> kein Ton, Rückfall gibt Ton; andere Meldung -> nichts; 12 Sprachen;
+  Gegenprobe 0.65.620 FAIL).
+SICHT-620a: "ein" kannte der Schalter nicht (nichts umgeschaltet, nur Zustand "aus" gemeldet; "Kein Befehl – /ahs hilfe" ist der Tipp-Hinweis CmdHint, weil "entwickler"
+  absichtlich nicht in der Befehlsliste steht). Jetzt an/ein/on/1 = an, aus/off/0 = aus, leer = Zustand, anderes = nichts umschalten + Hinweis mit den gültigen Wörtern
+  (12 Sprachen). Test s624 (Gegenprobe 0.65.620 FAIL 2).
+WAECHTER-ECHT1 (HOCH): beim Abmelden AHSentinelDB.waechterEcht = { v = 1, t, n, f = "t;id;q;pr;mv;hp;src;weg;rq;net;tage;abgl", s = { Zeilen } }, die letzten 2000
+  Wächter-/Sniper-Käufe (Kauf-Fälle B mit src watcher/sniper), ohne Namen. weg = verkauft/entzaubert/teil/lager; net = Netto-Erlös je Stück (rv/rq); tage = Kauf bis
+  letztes Ergebnis (neues Feld rt im Kauf-Fall, ab 0.65.621 – ältere Fälle leer); abgl = Einstell-Fälle dieses Items mit Ergebnis "e"/"t" zwischen Kauf und Ergebnis
+  (bzw. jetzt) – Verdacht, zu messen: bei mehreren Käufen desselben Items zählen die Einstellungen bei jedem dieser Käufe. hp = Händlerpreis je Stück.
+  Test s620 (verkauft 2×300 -> netto 430, 2,5 Tage, 1 abgelaufen; entzaubert 0,5 Tage; Lager; normaler Kauf nicht in der Liste; Grenze; keine Namen; Gegenprobe FAIL).
+HAENDLERPREIS1: BEFUND – schon vorhanden. AHSentinelDB.vendorPrices = { [itemID] = Händlerpreis je Stück } wird bei jedem GetItemInfo-Lesen aus dem Spiel
+  geschrieben (A:GetVendorPrice; keine mitgelieferte Tabelle mehr seit dem Aufräumen der Testpreise). Im Upload 07.12. 16:59: 9306 Einträge. Das Training kann
+  diese Tabelle direkt nutzen (statt 0,10 × Wert). Zusätzlich steht hp je Wächter-Kauf in waechterEcht. Keine weitere Änderung – bitte bestätigen oder genauer sagen.
