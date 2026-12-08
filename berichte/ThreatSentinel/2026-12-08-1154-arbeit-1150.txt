@@ -41,7 +41,8 @@ Anzeige unverändert (Entscheid offen). Kein Spiel nötig für diese Arbeit.
    1. ThreatSentinel 2.5.34 (oder neuer) aus download/, Optionen > Mithelfen > "Addon verbessern helfen" an lassen (Standard).
    2. Als Tank: Krieger in Verteidigungshaltung (oder Rolle Tank gesetzt), mit Gruppe in eine Instanz.
    3. Ganze Instanz tanken (mind. 10 Kämpfe). Nichts eintippen nötig.
-   4. Am Ende /ts selbsttest (bzw. Selbsttest wie am 06.12.) – schliesst die 16 Prüfungen "nur als Tank".
+   4. Vorher /gsdev (Entwicklermodus): die Ini-Prüfung läuft beim Tanken von selbst; am Ende /ts log bericht (der Bericht wie am 06.12.)
+      – schliesst die 16 Prüfungen "nur als Tank".
    5. Als DD (Krieger ohne Verteidigungshaltung oder DD-Klasse) eine zweite Instanz mit mind. 10 Kämpfen.
    6. Wenn möglich ein Schlachtzug (ein paar Kämpfe genügen) – zählt als R.
    7. /reload oder ausloggen – der Uploader bringt ThreatSentinel.lua (Messung m1) und das Protokoll.
