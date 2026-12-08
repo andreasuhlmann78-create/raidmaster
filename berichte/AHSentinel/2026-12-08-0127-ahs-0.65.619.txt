@@ -1,0 +1,39 @@
+AHSentinel 0.65.619 – 610h (a) Se:FeeAsk (Seller.lua, Freigabe des Nutzers 08.12. 00:02 "ja, aber sehr vorsichtig") – umgesetzt, zur Prüfung
+Zeit 01:27 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.618 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 84effa50. FULL 880/1 (SHAPE_CHECK; einziger Fehlschlag s618 = Test für 0.65.620 TT-AHL1, auf 0.65.619 als Gegenprobe erwartet); addon_check OK. SN-Dateien Sniper, UI_Sniper, Watcher, UI_Watcher, Buy byte-gleich mit 0.65.618 (cmp); Seller.lua NUR in Se:FeeAsk geändert (Diff unten).
+Geändert: Seller.lua (Se:FeeAsk), 10 Locales (1 neuer Text), CHANGELOG. Eigene Version nur dafür (Auftrag Punkt 3).
+
+Beleg 610h (a): Die Zeile "Einstellgebühr" im Verkaufen-Fenster (UI_Sell: Se:Deposit -> CalculateItemDeposit(loc, Laufzeit, Menge)) und die Gebühr der Warnung
+  (Se:Post: CalculateItemDeposit(loc, Laufzeit, 1) bzw. Se:Deposit) sind für Einzelstücke DIESELBE Quelle mit denselben Argumenten (Menge 1, gleiche Laufzeit aus
+  dem Fenster). Für den Rapier (15s bei 28s84) ergibt die Rechnung 52 %, nie 19s96/57 %. 19s96 / 57 % passt zu einem Preis von ~35s – zu einem ANDEREN Item.
+  Die Warnung stammte also vom vorher gewählten Item und blieb stehen (= Teil b, in 0.65.613 behoben: Meldung wird beim Item-Wechsel geleert). Verdacht, zu messen
+  (Diag FEE-ASK zeigt es beim nächsten Upload).
+Änderung (nur Text + Diag, wann gefragt wird, ist unverändert): die Warnung nennt Item und Preis, aus denen Gebühr und Anteil gerechnet sind:
+  "Achtung: Die Einstellgebühr 15s für Rapier ist 52 % vom Preis 28s 84c. Nochmals klicken, um trotzdem einzustellen." (12 Sprachen). Neu Diag FEE-ASK
+  (Item, Stückpreis, Menge, Laufzeit, Gebühr, Preis gesamt, Anteil; keine Namen).
+Tests: s617 (Verkaufen-Fenster: Zeile Einstellgebühr = Gebühr in der Warnung, Item + Preis genannt, erster Klick nicht eingestellt, zweiter Klick eingestellt;
+  Spielzahlen Rapier 28s84/15s/24 Std. -> 52 %; Bestätigung und 1s-Grenze unverändert; 12 Sprachen PASS; Gegenprobe 0.65.618 FAIL 3/12).
+  43 Szenarien mit Einstellen/Serie/Gebühr/Neu einstellen/Doppel-Klick: 42 PASS einzeln; s270c_reload_a braucht die Datei aus s270b (läuft im FULL als Einheit).
+Hinweis: Beim Veröffentlichen von 0.65.618 kam der Test s617 (nur Tests, nicht in der Zip) schon mit in den Code-Commit von 0.65.618. Zip 0.65.618 unverändert.
+
+Vollständiger Diff Seller.lua (0.65.618 -> 0.65.619):
+--- ahs618/Seller.lua	2026-12-05 22:47:28.763659298 +0100
++++ ahs619/Seller.lua	2026-12-08 00:07:49.954235511 +0100
+@@ -1276,8 +1276,15 @@
+         return nil
+     end
+     self.feeConfirm = { key = key, time = Now() }
+-    return string.format(L["Achtung: Die Einstellgebühr %s ist %d %% vom Preis. Nochmals klicken, um trotzdem einzustellen."],
+-        A:FormatMoney(dep), math.floor(share + 0.5)) .. (A:DepositRefunded() and L[" (wird beim Verkauf erstattet)"] or "")
++    -- 610h (a) (Supervisor 07.12. 17:53, Freigabe des Nutzers 08.12. 00:02 "ja, aber sehr vorsichtig"): die Warnung nennt Item und Preis, aus denen Gebühr und
++    -- Anteil gerechnet sind (dieselben Zahlen wie die Rechnung: dep / (Stückpreis × Menge)) – eine Warnung zu einem anderen Item ist so erkennbar.
++    -- Diag FEE-ASK mit denselben Zahlen (Beleg im Spiel). Nur Text und Diag; wann gefragt wird, ist unverändert.
++    local total = unitPrice * (qty or 1)
++    local name = (A.GetItemName and A:GetItemName(itemID)) or ("#" .. tostring(itemID))
++    if A.Diag then pcall(A.Diag.Add, A.Diag, "FEE-ASK", string.format("Item %s · Stückpreis %d · Menge %d · Laufzeit %s · Gebühr %d · Preis gesamt %d · Anteil %.1f %%",
++        tostring(itemID), unitPrice, qty or 1, tostring(duration), dep, total, share)) end
++    return string.format(L["Achtung: Die Einstellgebühr %s für %s ist %d %% vom Preis %s. Nochmals klicken, um trotzdem einzustellen."],
++        A:FormatMoney(dep), name, math.floor(share + 0.5), A:FormatMoney(total)) .. (A:DepositRefunded() and L[" (wird beim Verkauf erstattet)"] or "")
+ end
+ -- AHS-W2E2 (Entscheid des Nutzers 01.12. 04:07 "Erst ab 1s Gebühr fragen"): Rückfrage nur, wenn die Gebühr den Anteil überschreitet UND mindestens
+ -- 1s beträgt. Gilt für alle Clients, auch WoW Forever (dort seit der Wartung 17./18.11. Mindesteinzahlung 1c, Spieldaten 30.11. db.minDeposit = 1).
