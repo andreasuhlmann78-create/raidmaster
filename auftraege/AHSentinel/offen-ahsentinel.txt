@@ -1,3 +1,11 @@
+FARM-EP1 (MITTEL, Wunsch Nutzer 08.12.2026 17:53 "fehlt da nicht XP pro Stunde?" – Supervisor 17:58; Bilder 16:31/16:50/17:32, Leiste Farmen live):
+ Die Leiste zeigt nur "sicher · Beute · Gold/Std", keine EP/Std. EP/Std steht heute nur im Tooltip (Zeile "Erfahrung", erst nach 10 Min. und nur wenn s.xp > 0).
+ SOLL: (1) Leiste: nach Gold/Std "· 22 k EP/Std" (nicht auf Höchststufe; vor 10 Min. "EP lernt noch" bzw. weglassen – gleiche Regel wie Gold/Std), Tooltip wie bisher mit
+ "Stufe N in etwa …". (2) BELEGEN, dass s.xp im Spiel wirklich zählt (PLAYER_XP_UPDATE, UnitXP in Forever evtl. geschützt – 629 D2): Diag FARM-EP je Sitzung (xp, aktive s,
+ geschützt ja/nein). LevelPilot zeigt zur selben Zeit "22k EP/h" – Werte sollten zusammenpassen (gleiche Zeitregel FARM-AFK1). Test + Gegenprobe.
+ Beobachtung dazu: 16:50 Leiste "15 Min." (gleiche 6s56/~11s48 wie nach 1 Min.), 17:32 nur noch "6 Min." in derselben Gegend -> Sitzung neu gestartet; mit FARM-AFK1 klären,
+ ob eine Pause > 5 Min. die Sitzung beendet hat (Diag Start/Ende-Grund je Sitzung).
+
 ABNAHME 0.65.634 (633a, 633b, 633c-Messung) + 0.65.635 (619d) – Supervisor 08.12.2026 17:10: CODE ANGENOMMEN. SN-Dateien 633 -> 635 byte-gleich.
  Eigene Läufe auf 635: s640 14/14, s641 6/6, s642 6/6, s643 8/8 PASS. Gegenproben: s640–s642 auf 633 FAIL (7/2/3), s643 auf 634 FAIL 4.
  Im Spiel zu bestätigen: verkaufte Auktion verlässt "Aktiv" sofort, kein Abbrechen-X; Marktrichtung > 0 Tage (nach Scan). 633d (Unterwegs) mit 633b-Fix mitprüfen.
