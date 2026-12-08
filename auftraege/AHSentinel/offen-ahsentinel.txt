@@ -1,3 +1,15 @@
+TON-VERKAUF1 Nachtrag (Nutzer 08.12. 02:15 – Supervisor 02:16): "der Münzton ist, wenn etwas verkauft wird im AH … könnte man über den Chat auslesen".
+ Auslöser = die Systemmeldung "Es wurde ein Käufer für Eure Auktion gefunden: %s" (ERR_AUCTION_SOLD_S, CHAT_MSG_SYSTEM) – AHS hat das Muster schon (Diag VERKAUF-MELDUNG
+ "Vorlage … Muster ja"). Bei geschützter (secret) Meldung: kein Vergleich auf den Text (Taint!), sondern Rückfall auf die vorhandene Verkaufs-Erkennung (Rechnung im
+ Briefkasten/AUCTION_*), dort ebenfalls Ton. Je Verkauf genau 1 Ton (Drossel 2 Sek. bleibt), nur eigene Verkäufe. Test: Meldung lesbar -> 1 Ton; geschützt -> kein Fehler,
+ kein Textvergleich; zwei Meldungen in 1 Sek. -> 1 Ton.
+ABNAHME 0.65.619 + 0.65.620 – Supervisor 02:16: CODE ANGENOMMEN.
+ 619 md5 84effa50: Seller.lua-Diff Zeile für Zeile geprüft – NUR Se:FeeAsk, nur Text (Item + Preis) und Diag FEE-ASK (in pcall); Bedingung/Bestätigung unverändert
+   (Freigabe "sehr vorsichtig" eingehalten). Übrige SN-Dateien byte-gleich. s617 PASS 12/12 / Gegenprobe 618 FAIL 3. Erklärung 19s96 = Warnung vom vorigen Item
+   (Teil b, in 0.65.613 behoben) angenommen; Beleg mit Diag FEE-ASK im nächsten Upload.
+ 620 md5 54506a9c addon_check OK; SN-Dateien byte-gleich mit 619; s618 Tooltip nur günstigstes PASS 7/7 / Gegenprobe 619 FAIL 2. TT-AHL1 erledigt (Code).
+ Frage "Ungewöhnlich billig"-Warnung im Tooltip behalten? -> an den Nutzer gegeben.
+
 619e (NIEDRIG, Bedienung – Supervisor 08.12.2026 02:11; Bild 02:11 "Bevor du gehst"): "2. 7 Items einstellen." nennt keine Items – der Spieler muss erst "Mein Lager"
  öffnen und suchen. Die 3 wertvollsten der 7 direkt nennen (Name, Anzahl, Vorschlagspreis) und "… und 4 weitere"; Klick auf ein Item öffnet es in Verkaufen › Einstellen.
  Ebenso "3. Darf liegen bleiben: 60 Items" – Ort nennen (Taschen/Bank/Twinks), da diese Figur nur 10 belegte Taschenplätze hat (66/76 frei).
