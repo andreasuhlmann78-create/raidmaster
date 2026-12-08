@@ -1,3 +1,11 @@
+ENTSCHEID DES NUTZERS 08.12. 01:04 zu WAECHTER-TRAIN1 (Supervisor 01:04): "ich würde wechseln, ja, damit der Wächter nicht ganz so streng ist … also in der
+ Testumgebung, im Spiel noch nicht".
+ 8b) JA: "aufgeholt" gilt auch OHNE Übernahme, wenn zwei Läufe hintereinander stabil sind (< 1 Punkt bei Anteil "ja" und Gewinn je Gold) -> dann 1:1 alle 2 Std.
+ DECKEL: Im Training (Testumgebung) die Zwischenregel "nur senken" AUFHEBEN – das Modell darf eine höhere Kaufgrenze als 0,50 lernen, messen und als Kandidat
+ ausgeben (Feld z. B. "kandidat" mit q* je Zelle, Kennzahlen gegen heute auf der Prüfmenge). IM SPIEL NOCH NICHT: das Feld "betrieb" für AHS bleibt ≤ 0,50
+ (nur senken), AHS bindet nichts an. Erst nach Gegenprobe mit echten Käufen (WAECHTER-ECHT1) und exakter Einzahlung (HAENDLERPREIS1) entscheidet der Nutzer
+ über das Spiel. Tests anpassen (Kandidat ohne Deckel, Betrieb mit Deckel) + Gegenprobe.
+
 ABNAHME WAECHTER-TRAIN1 (pruefung/waechter-train1 59dbff88) – Supervisor 08.12.2026 00:59: CODE ANGENOMMEN als Messlauf (Ergebnis noch nicht in AHS).
  Geprüft: Diff gegen 7de47e97 betrifft nur waechter_training.py/.yml, hist_waechter.py/.yml und Tests – training.py, hist_train.py, hist_fest.py unverändert.
  Eigener Lauf (worktree, ohne Cache): tests/test_waechter_training.py + test_hist_waechter.py 60 passed. waechter_training.yml contents: read, schreibt über

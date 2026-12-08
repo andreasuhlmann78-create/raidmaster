@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 08.12.2026
+- 01:04 Wächter-Training: im Training (Testumgebung) darf der Wächter weniger streng lernen (kein Deckel "nur senken"); im Spiel noch nicht. "Aufgeholt" auch ohne Übernahme nach 2 stabilen Läufen.
 - 00:27 Gehirn (berichtigt): Anlauf stündlich – je 4 Std. 3× Wächter-Training + 1× Marktwert-Training (Marktwert-Takt bleibt 4 Std.), danach 1:1 alle 2 Std.
 - 00:26 Gehirn: Anlauf 3:1 (Wächter:Marktwert) alle 2 Std., bis das Wächter-Training aufgeholt hat, dann 1:1 im Wechsel.
 - 00:23 Gehirn: alle 2 Std. ein Training, abwechselnd Marktwert und Wächter (je alle 4 Std., 2 Std. versetzt).
