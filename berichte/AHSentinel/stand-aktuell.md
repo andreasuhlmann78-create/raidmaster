@@ -1,21 +1,22 @@
-# Stand 08.12.2026 03:24 · Version 0.65.621 veröffentlicht (FULL 885/1 = nur s621 für 0.65.623, Zip a5f34e91) · 0.65.620 vom Supervisor angenommen
+# Stand 08.12.2026 04:06 · Version 0.65.622 veröffentlicht (FULL 886/1 = nur s621 für 0.65.623, Zip 6bc2f310) · 0.65.620 vom Supervisor angenommen
 
 ## Gerade in Arbeit
-- 0.65.622 Sniper-Zeile (Entscheid Nutzer: Tabelle tiefer, y-90, Status WordWrap max 3) – FULL als Nächstes; dann 0.65.623 FARM-UI1 (ahsF), 0.65.624 620b.
+- DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
+- 0.65.623 FARM-UI1 (/tmp/claude-0/ahs623, Test s621 PASS 38/38; Leiste: Gebiet/Post fallen bei 470 px weg -> Breite/Kurzname anpassen, Bild aus FARM_SHOT).
 
 ## Nächste Schritte (Reihenfolge)
-2. 0.65.621 TON-VERKAUF1 (Münze 120, 2 s) + WAECHTER-ECHT1 (db.waechterEcht) + HAENDLERPREIS1 (vendorPrices schon in SV, 9306 Einträge – melden). Kopie ahs621, Tests s619/s620/s533.
-3. 0.65.622 UI_Sniper "Kaufen mit: Mausrad" über "2 Einträge" – nur Position, eigene Version.
-4. 0.65.623 FARM-UI1 1:1 nach Bild 2026-12-08-0009 (Entscheid 01:12): Leiste A + Tooltip 4 Abschnitte; Quellen EP/Std, Post wartet, Auktionen laufen klären.
-5. TR610c Speicher nach /reload messen.
+1. 0.65.623 FARM-UI1 (Bild gegen Entwurf im Bericht).
+2. 0.65.624 MITTEL: 619a Twink-Zeile gebunden (p624a.py), 619c Unter Ø30 Empfehlung je Zeile (p624d.py; Beleg Ironforgebrustplatte 6731 eigener Median 76s95/31 Einträge/8 Tage),
+   620b Herstell-Gewinn Preisspitze (p624c.py, Quelle ProfessionSentinel TodayCrafts), TT-AHL1b "Ungewöhnlich billig" nur Entwicklermodus (p624b.py).
+3. 0.65.625 NIEDRIG: 619b Gewinn-Zeile Kaufen erklären, 619d Marktrichtung 0 von 5 Tagen, 619e Bevor du gehst Items nennen.
+4. Danach masterplan-ahsentinel.txt Punkt für Punkt.
 
 ## Offen beim Nutzer
-- "Ungewöhnlich billig"-Warnung im Tooltip behalten (TT-AHL1)? CurseForge nach Spieltest-OK.
+- CurseForge nach Spieltest-OK (18:00).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 08.12. 01:12: FARM-UI1 Tooltip "genau so übernehmen".
+- 08.12. 03:47 DAUERBETRIEB1. 03:58 "Ungewöhnlich billig" im Tooltip: nein (nur Entwicklermodus). Sniper-Zeile: "Tabelle tiefer".
 
 ## Wichtig zu wissen
-- Am Wächter nichts ändern bis Auftrag Anbindung (Hinweis 00:26).
-- pub.sh: vorher eigene Test-Änderungen committen (sonst landen sie im Release-Commit).
-- Startdatei unverändert (md5 7594111d). Während FULL keine weiteren Tests (Zeitmessungen).
+- Gestartete FULL nur mit run_in_background (nicht mit &). Container-Neustart möglich: /tmp/claude-0 bleibt.
+- pub.sh: vorher Test-Änderungen committen. Startdatei unverändert (md5 7594111d).

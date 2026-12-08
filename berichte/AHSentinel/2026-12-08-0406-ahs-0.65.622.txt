@@ -1,0 +1,39 @@
+AHSentinel 0.65.622 – Sniper-Zeile "Kaufen mit: Mausrad …" über "2 Einträge" (UI_Sniper.lua, Freigabe 08.12. 00:02 + Entscheid des Nutzers "Tabelle tiefer") – umgesetzt, zur Prüfung
+Zeit 04:06 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.621 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 6bc2f310. FULL 886/1 (SHAPE_CHECK; einziger Fehlschlag s621 = Test für 0.65.623 FARM-UI1, Gegenprobe erwartet); addon_check OK. SN-Dateien Sniper, Watcher, UI_Watcher, Buy, Seller byte-gleich mit 0.65.621 (cmp); UI_Sniper.lua nur Lage (Diff unten).
+Geändert: UI_Sniper.lua (2 Stellen), CHANGELOG. Eigene Version nur dafür (nicht mit Seller.lua zusammen).
+
+Beleg (s625, Nachbau mit echten Textbreiten, 2 Ziele): Status 2 Zeilen ab y 664 (Zeile 1 "Kaufen mit: Mausrad     Sniper-Modus AUS" 224 px, Zeile 2 "Alle Ziele,
+  auch gelöschte · Heute: 0 Treffer · …" 554 px deDE / 605 px ruRU) – Spalte nur 440/448 px. Die Anzahl "2 Einträge" steht 3 px über der Ziel-Tabelle (y 648–634,
+  x 418–474) und lag in der Zeile 2 (y 650–636). Im Spiel bricht Zeile 2 in der Breite 440 um -> 3 Zeilen -> noch tiefer in die Tabelle hinein.
+  Nur durch Verschieben der Textzeile lösbar war es nicht (über ihr die Knopfreihe bis y 668, 4 px Luft) -> Nutzer gefragt, Entscheid "Tabelle tiefer".
+Umsetzung: Status höchstens 3 Zeilen (SetWordWrap, SetMaxLines 3), Ziel-Tabelle beginnt 28 px tiefer (FillColumn y - 90 statt y - 62; Boden unverändert,
+  d. h. 1–2 Ziele weniger sichtbar, Blättern/Rollen bleibt). Keine Logik, keine Tasten-/Mausrad-Bindung geändert.
+Tests: s625 (12 Sprachen PASS: Status bis y 622, Anzahl ab y 620; Gegenprobe 0.65.621 FAIL). 19 Sniper-Szenarien (s1, s10, s11, s24, s266, s350–s354, s360, s362,
+  s388, s390, s393, s460, s81, sniper_commodity) und s404 (UI-CLEAN) PASS.
+  Verdacht, zu messen: Abstand Status-Unterkante zu "2 Einträge" im Nachbau 2 px – im Spiel mit Bild prüfen.
+
+Vollständiger Diff UI_Sniper.lua (0.65.621 -> 0.65.622):
+--- ahs621/UI_Sniper.lua	2026-12-03 20:55:23.819285609 +0100
++++ ahs622/UI_Sniper.lua	2026-12-08 03:20:26.672257388 +0100
+@@ -309,6 +309,11 @@
+ 
+     p.status = UI:Label(p, "", "GameFontHighlightSmall", C.text)
+     p.status:SetWidth(440)
++    -- Sniper-Zeile (Bild Supervisor 07.12. "Kaufen mit: Mausrad …" über "2 Einträge"; Entscheid des Nutzers 08.12. "Tabelle tiefer"): die zweite Zeile
++    -- ("Alle Ziele, auch gelöschte · Heute: …", deDE 554 px) ist breiter als die Spalte (440) und bricht im Spiel um -> bis 3 Zeilen. Höchstens 3 Zeilen;
++    -- die Ziel-Tabelle beginnt darunter (Layout: y - 90 statt y - 62). Nur Lage, keine Logik.
++    if p.status.SetWordWrap then p.status:SetWordWrap(true) end
++    if p.status.SetMaxLines then p.status:SetMaxLines(3) end
+ 
+     -- Ziele
+     p.targets = UI:Table(p, {
+@@ -622,7 +627,7 @@
+         self.armBtn:SetPoint("TOPLEFT", 0, y)
+         self.status:ClearAllPoints()
+         self.status:SetPoint("TOPLEFT", 0, y - 30)
+-        self.targets:FillColumn(0, y - 62, 448, 102)   -- SN-BTN1: +38 für den Haupt-Knopf "Kaufen"; zwei Zeilen Status (Kaufen mit … / Heute: …)    -- linke Spalte; darunter Knöpfe und Meldung
++        self.targets:FillColumn(0, y - 90, 448, 102)   -- Sniper-Zeile 08.12.: Platz für 3 Status-Zeilen (vorher y - 62)   -- SN-BTN1: +38 für den Haupt-Knopf "Kaufen"; zwei Zeilen Status (Kaufen mit … / Heute: …)    -- linke Spalte; darunter Knöpfe und Meldung
+         self.filterBtn:SetText(open and L["Filter <<"] or L["Filter >>"])
+     end
+ 
