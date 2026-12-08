@@ -1,0 +1,22 @@
+AHSentinel 0.65.633 – AHL-ABSATZ-FILTER1 Weg 1 + 2 (nur messen) – umgesetzt, zur Prüfung
+Zeit 13:30 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.632 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 1e886caa. FULL 901/0 (zweiter Lauf; BESTANDEN 901, FEHLGESCHLAGEN 0); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.632 (cmp).
+Geändert: Fremd.lua (neuer Abschnitt am Ende), Diag.lua (NODEV + "AHL-ABSATZ-FILTER"), AHAnalyzerPro.lua (LOW_JOBS + "kern:ahlfilter", DB_SHAPE_TOP
+  + ahlAbsatzFilter=t); CHANGELOG EN/DE. Keine Locale-Texte (nur Protokoll).
+
+Ablauf: nach jedem eigenen Scan (SCAN_FINISHED, nicht in Testroutine/Testmodus) Hintergrund-Aufgabe "kern:ahlfilter" (niedriger Vorrang, pausiert beim Snipen wie alle
+  kern:-Aufgaben, A:Pause je Item) über die Items des Scans.
+Weg 1 je Item: Verhältnis = AHledger absatzTag (nicht alt) / EIGENER gemessener Absatz (VS:MeasuredRate – nur "gemessen", ohne Vorwissen/AHledger); je Tag der
+  letzte Wert, höchstens 7 Tage. "stimmt" = an ≥ 3 Tagen 0,5–2; "unzuverlässig" = ≥ 3 Tage gemessen, weniger im Bereich; sonst "offen".
+Weg 2 je Zelle Warengruppe (Fc:Group, wie fcGroups) / Preisband (<1s, 1s-1g, 1g-10g, >10g) nach EIGENEM Marktwert (ohne eigenen Wert: AHledger-Median) – Auslegung:
+  "eigene Messung zuerst". Nur Zellen mit ≥ 20 Items: n, Median Verhältnis, Anteil "stimmt" (von bewerteten), Korrekturfaktor = 1 / Median.
+Ablage db.ahlAbsatzFilter = { v = 1, items = { [ID] = "JJJJMMTT:Verhältnis,…" }, zellen = { ["gruppe/band"] = { n, med, stimmt, bewertet, korr } }, t, heute } –
+  nur IDs und Zahlen. Diag AHL-ABSATZ-FILTER beim Abmelden (ohne Entwicklermodus): 9 grösste Zellen + 1 Zusammenfassung (NODEV behält 10).
+Sandbox (T000S): erster FULL 893/8 – die Aufgabe (vor der Testroutine eingereiht) schrieb während der Routine db.ahlAbsatzFilter (8 Tests: s42, s42b, s61, s88,
+  s290a, s462, s42@enUS). Behoben: F:AFRun bricht ab, solange eine Testroutine läuft (beim Start und vor jedem Item); Test s639 prüft das (Gegenprobe ohne Abbruch).
+  Dabei einmal T373 (Hintergrund-Aufgabe ≥ 16 ms, Zeitmessung unter Last) in s88 – 4 weitere Läufe PASS, die eigene Aufgabe läuft in der Routine nicht.
+Nur messen: kein Leser ausser F:AFDiag; Hauptwert (A:PerDayInfo), Empfehlungen, Mengen, Tooltip, Gehirn unverändert (Test prüft PerDayInfo vorher = nachher).
+Test s639 (neu): 30 Items × 4 Tage (+ 2. Scan am selben Tag), 20 mit Verhältnis 1,5, 10 mit 6,0, 1 ohne eigene Messung: 30 gespeichert, 4 Tage, stimmt/unzuverlässig,
+  Zelle cloth/1s-1g n 30, Median 1,5, Korrektur 1/1,5, stimmt 20/30; Zelle < 20 Items -> keine; Diag ohne Entwicklermodus (Zusammenfassung + Zelle); Hauptwert gleich;
+  Ablage nur IDs/Zahlen. PASS 19/19, 12 Sprachen PASS, altes AH PASS. Gegenprobe 0.65.632: FAIL (F:AFRun fehlt).
+Zahlen: kommen mit dem nächsten Upload (nach ≥ 3 Tagen mit Scans für "stimmt"); Bericht dann mit Zahlen je Zelle.
