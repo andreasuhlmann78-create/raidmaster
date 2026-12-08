@@ -70,8 +70,20 @@ class Reihe(unittest.TestCase):
             joined = "\n".join(new)
             for ln in t.splitlines():
                 self.assertIn(ln, joined, fn)           # nichts verloren
-        self.assertIn("levelpilot__levelpilot-uebersicht-3.12.94.md", changed)
-        self.assertTrue(all(fn.startswith("levelpilot__levelpilot-uebersicht-3.12.") for fn in changed), changed)
+        self.assertIn("levelpilot__levelpilot-uebersicht-3.12.94.md", changed)   # der bekannte Fall vom 24.11. bleibt erkannt
+        # BOT-CI1 (08.12.): keine feste Liste mehr – jede neue Ankündigung mit langem Absatz (z. B. ahsentinel-0.65.612) darf hier stehen.
+        # Was zählt, ist oben für JEDE Datei geprüft: neue Teile ≤ 1900, nichts verloren, unveränderte Dateien gleich wie früher.
+        for fn in changed:
+            t = read(fn)
+            self.assertNotEqual(ar.split_parts(t), ar.old_split(t), fn)       # nur wirklich geänderte Teilungen
+
+    def test_bot_ci1_gegenprobe(self):
+        """Gegenprobe BOT-CI1: ein Absatz > 2000 Zeichen ohne Teilung wäre zu lang (alt rot), die neue Teilung hält ≤ 1900 ohne Verlust."""
+        t = "**Kopf**\n\n" + "Wort " * 450 + "\n\nSchluss"
+        self.assertTrue(any(len(p) > 1900 for p in ar.old_split(t)))
+        new = ar.split_parts(t)
+        self.assertTrue(all(len(p) <= 1900 for p in new))
+        self.assertEqual("".join(new).replace("\n", "").replace(" ", ""), t.replace("\n", "").replace(" ", ""))
 
     def test_die_drei_fehlenden_zeilen(self):
         t = read("levelpilot__levelpilot-uebersicht-3.12.94.md")

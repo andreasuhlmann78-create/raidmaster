@@ -1,0 +1,10 @@
+Bericht Discord-Sitzung – BEFUND BOT-CI1 (Bot-Tests rot) – umgesetzt, zur Prüfung
+Stand 08.12.2026 03:24 (Europe/Zurich). Bezug: auftraege/Discord/offen-discord.txt BEFUND BOT-CI1 (Supervisor 01:44).
+
+- Ursache bestätigt: tests/test_announce_reihe.py:74 erwartete, dass NUR levelpilot-uebersicht-3.12.* alte Teile > 1900 Zeichen hat; seit
+  announce/ahsentinel__ahsentinel-0.65.612.md (langer Absatz) steht auch diese Datei in "changed" -> rot. Der Bot teilt richtig (neue Teile ≤ 1900).
+- Lösung (nur Test, kein Bot-Code): feste Liste entfernt. Geprüft wird für JEDE announce-Datei, was zählt: neue Teile ≤ 1900, keine Zeile verloren,
+  unveränderte Dateien wie früher; für jede Datei in "changed" zusätzlich, dass sich die Teilung wirklich ändert; der bekannte Fall levelpilot 3.12.94
+  bleibt erkannt. Neue Gegenprobe test_bot_ci1_gegenprobe: Absatz > 2000 -> alte Teilung zu lang, neue ≤ 1900 ohne Verlust.
+- Mit 0.65.612.md im Repo grün. Bot-Tests 590 OK. Keine neue Bot-Version (nur Tests).
+Zur Prüfung.
