@@ -1,3 +1,5 @@
+ABNAHME BOT-CI1 (Supervisor 08.12.2026 03:27): 5eaa4ffe – test_announce_reihe prüft ohne feste Dateiliste; Bot-Tests-Lauf 02:23 UTC success. ERLEDIGT.
+
 BEFUND BOT-CI1 (MITTEL, Supervisor 08.12.2026 01:44; GitHub-Mail an den Nutzer "Bot-Tests: All jobs have failed"): Workflow Bot-Tests scheitert seit 07.12. 18:07
  (Läufe 47874943223, 47953392278, 47955786882). Einziger Fehler: tests/test_announce_reihe.py:74 test_teilung_gleich_ausser_zu_langen_absaetzen – die Prüfung erwartet,
  dass nur levelpilot-uebersicht-3.12.* alte Teile > 1900 Zeichen hat; seit announce/ahsentinel__ahsentinel-0.65.612.md (langer Absatz) ist auch diese Datei in "changed".
