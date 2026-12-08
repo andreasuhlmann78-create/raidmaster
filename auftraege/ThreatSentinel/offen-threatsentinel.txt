@@ -1,3 +1,9 @@
+BP-2026-12-08-1 (NIEDRIG, Messauftrag – Supervisor 08.12.2026 08:58 aus Entwurf Blueposts 07:46): Class Tuning Welle 2 seit 08.12. 01:19 UTC aktiv – Druide Wildheit:
+ Zermalmen-Bedrohung 1,75 -> 1,2, Aufschlitzen 3,33 -> 1,5 (DoT 2,3), Primal Bite 3 -> 2,1; Paladin Rechtschaffener Zorn +33 % -> +80 %. ThreatSentinel liest die Bedrohung
+ aus dem Client (keine festen Faktoren) -> Anzeige bleibt richtig. Zu prüfen ist nur der Rat DEFICIT_DRUID "Zermalmen reicht"/"Maul is enough" (Locales.lua, Threat.lua,
+ Core.lua, TestMode.lua): passt er noch? Verdacht, zu messen: Bär-Bedrohung je Kampfsekunde nach dem Hotfix gegen vorher. Test: Testmodus Druide mit Rückstand zeigt
+ einen Rat, der zur Messung passt; Messwerte im Bericht. RF-Erkennung (Aura 25780) bleibt gültig.
+
 ABNAHME DL 2.5.34 – Supervisor 07.12. 06:12: download/ThreatSentinel-2.5.34.zip md5 dac1793e = announce-Zip, 2.5.33 entfernt – ANGENOMMEN. Kein offener Code-Auftrag; Tank-Selbsttest in einer Instanz liegt beim Nutzer.
 >>> SPIELTEST 2.5.34 (Nutzer 06.12. 13:36, Selbsttest-Ausgabe eingefügt) – Supervisor 13:36 <<<
   Forever 1.60.1 (Build 71309, Interface 16001), Krieger, Gruppe 3, Gebiet Dalaran (Welt), 36 Min., 33 Kämpfe, 654 Mobs gesehen, 177 gestorben.

@@ -1,3 +1,7 @@
+BP-2026-12-08-2 (NIEDRIG, Hinweis – Supervisor 08.12.2026 08:58 aus Entwurf Blueposts 07:46): Class Tuning Welle 2 aktiv (nur Werte: Maelstrom Weapon, Schattenwirken,
+ Gifte). Maelstrom-Hinweis ab 5 Stapeln bleibt sinnvoll. Einige Priester-/Jäger-Talente aus früher Entwicklung wurden entfernt (nicht genannt): prüft ein Eintrag mit
+ talents={…} auf ein solches Talent, wird er still inaktiv. Test: Talentprüfung mit fehlendem Talent -> kein Lua-Fehler, kein Fehlalarm. Kein Fehler belegt.
+
 ABNAHME 0.9.110 + SPIELBESTÄTIGUNG BS-BLOCK1 (Supervisor 07.12.2026 19:46): CODE ANGENOMMEN.
  md5 00bc7b9a = Bericht; addon_check OK. Geändert nur Core/Locales/Messung/SelfTest/TOC/CHANGELOG. UNIT_COMBAT (Messung.lua:945) nur wenn nicht blocked; CLEU unverändert
  nur über WantsCombatLog (Core.lua:1965, Messung.lua:939). BS-BLOCK1 im Spiel bestätigt: Upload 19:25 (0.9.109 196 Einträge, 0.9.110 44) ohne Zeile BLOCKIERT/Gesperrt;

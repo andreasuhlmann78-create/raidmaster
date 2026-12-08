@@ -1,3 +1,12 @@
+>>> REZEPTDATEN-ENTWURF 08.12. 07:20 (geplante Aufgabe) – vom Supervisor 08.12. 08:58 geprüft und FREIGEGEBEN zum Zusammenführen:
+ Branch entwurf-2026-12-08 (4c97df3, Basis main 4472f54 = 0.9.104, ist Nachfahre von main). Selbst nachgesehen: git diff main..entwurf = 11 Dateien, 45+/30−;
+ Forever: 4 Reagenzien (SAF-T-Griffe/-Kupferbombe 2570->2589; Himmelswallsoufflé 6889×2+10284 -> 6889×1+2678; Zangenhappen 10284 -> 2678), 8 Händlerwaren farmbar 1->0,
+ Lindea Rabonne 50.6/61 -> 50/62.7; Retail +1 Rezept (1317428), 3 Stufen; Era nur Kopfzeile; TOC Retail 120105 -> 120107 (Verdacht, im Retail-Client zu bestätigen).
+ Stimmt mit dem Entwurf überein (berichte/Rezeptdaten/2026-12-08-0800-entwurf-rezeptdaten.txt). Tests laut Entwurf: Smoketest Exit 0, Offline 0 Fehler.
+ PS-Sitzung: zusammenführen als 0.9.105 (oder nächste freie Nummer – dann TOC×4, Core.lua ns.VERSION, CHANGELOG EN/DE anpassen), addon_check ohne FEHLER, Discord
+ mit dem Beitrag aus Abschnitt 5 des Entwurfs. CurseForge nur 18:00 mit OK des Nutzers. Ältere Entwurfs-Branches (11-24 … 12-07) sind damit überholt; Löschen nur mit
+ Bestätigung des Nutzers. Blueposts 08.12. (BP-2026-12-08-3): Cenarische Kräutertasche bei Mishta jetzt kaufbar – Daten stimmen schon, kein Auftrag.
+
 HINWEIS HERSTELL-SPITZE1 (Supervisor 08.12.2026 06:45, aus AHS 620b; MITTEL, Gold): PS-Heute/TodayCrafts rechnet den Herstell-Gewinn mit dem JETZIGEN Angebot.
  Bei einer Preisspitze ist das zu hoch: Spiel 08.12. "Grüne Leinenarmschienen" Angebot 19s90, Marktwert 6s93 (Trend 7 Tage +300 %) -> PS +15s46 je Stück, zum Marktwert
  nur ~+3s14. AHS kappt das seit 0.65.624 (Angebot > 1,5 × Marktwert -> Gewinn − (Angebot − Marktwert) × 0,95; ≤ 0 -> keine Zeile). Bitte dieselbe Regel in PS
