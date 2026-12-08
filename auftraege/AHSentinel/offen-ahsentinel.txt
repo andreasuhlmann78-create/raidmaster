@@ -1,3 +1,19 @@
+ARBEIT-0848 (Supervisor 08.12.2026 08:50 – DAUERBETRIEB1: AHS mit Arbeit versorgen; Inventur 07:47 gelesen, Vorschlag "ein Spieltest deckt alles ab" angenommen):
+ ABNAHME 0.65.627 (622b): CODE ANGENOMMEN – md5 197b5f78, Diff 626->627 nur Kommentare (Fremd.lua 3, UI_Credits.lua 1, API.lua 1) + Version/CHANGELOG, keine
+   "Bedingung … AHledger" mehr im Code; SN-Dateien unverändert. Repo-Verlauf wird NICHT umgeschrieben (Regel). TR610c-Beleg (ladAll 557 KB, kein Leck) angenommen.
+ 622a: Freigabe für Sniper.lua (nur Sn:StatsText) habe ich beim Nutzer nochmals angefragt – bis dahin nicht anfassen.
+ Neue Arbeit ohne Spiel, in dieser Reihenfolge (je Punkt Bericht/Version wie immer):
+ A1 (MITTEL) NACHBAU MIT ECHTEN DATEN (leistung.md Regel 7): Upload 08.12. 04:53 (goldsentinel-daten, nur lokal) in den Nachbau laden und messen:
+    T459 Nachlauf-Speicher nach Vollscan (MB vorher/nachher, Speicherbereinigungen), SP1 (b) gemischter Satz während der Verdichtung (soll 0), SN-LAG2 (Zeit je Raste
+    mit 7 708 Items). Ziel: was ohne Spiel belegbar ist, belegen; Rest als "Verdacht, zu messen" mit genau der Diag-Zeile, die im Spiel fehlt.
+ A2 (MITTEL) AUSWERTUNG UPLOAD 04:53: alles, was er schon zeigt – FEE-ASK/SK1-POST/HAENDLER (falls drin), Verkauf 04:47 Seidenstoff (Seller.saleMsg secret/readable
+    falls gespeichert, Diag VERKAUF-MELDUNG), db.reqLevel (619d), Farmen-Sitzungen. Was fehlt, weil 0.65.622 lief: genau so benennen.
+ A3 (NIEDRIG) SPIELTEST-LISTE: EINE Datei auftraege-tauglich als Bericht berichte/AHSentinel/<Zeit>-spieltest-liste.txt – höchstens 12 Schritte, je Schritt: was tun,
+    was sehen (Soll), welcher Befund damit erledigt ist (TON-622, 619d, BEUTE-1, T459/SP1, Bestätigungen 621–626, 0.66.0-Prüfliste Teil 1). Deutsch, kurz, ohne Namen.
+ A4 (NIEDRIG) Masterplan Schritt 5 (0.66.0 Abnahme-Prüfliste 02.12.) auf Stand 0.65.628 bringen: welche Punkte durch neuere Versionen schon belegt sind (mit Test-ID),
+    damit der Nutzer im Spiel nur noch das prüft, was nur dort geht.
+ Danach, falls noch Zeit: Code-Durchsicht der Dateien mit den meisten Änderungen seit 0.65.600 auf alte Clients/Locales/Taint (pcall, AnySecret) – Befunde als Bericht.
+
 ABNAHME 0.65.626 – Supervisor 07:48: CODE ANGENOMMEN (619b, 619e, 623a, 623b; 619d nur Messung, bleibt offen bis Upload MA4).
  md5 8f427a15 addon_check OK; SN-Dateien alle 6 byte-gleich mit 625. s631 7/7, s632 12/12, s633 6/6, s621 38/38, s554 31/31 PASS; Gegenprobe 625: s631 FAIL 2, s632 FAIL 2,
  s633 FAIL 3. 619b Rechenweg nachgerechnet: 71s94 + 18s06 = 90s; 71s94 / 0,95 = 75s73 (Verdacht ResalePrice – die neue Zeile zeigt es im Spiel).
