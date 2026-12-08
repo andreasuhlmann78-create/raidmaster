@@ -1,3 +1,16 @@
+ABNAHME 0.65.621 + 0.65.622 – Supervisor 04:35: CODE ANGENOMMEN (Spiel-Bestätigung offen, siehe unten).
+ 621 md5 a5f34e91 (addon_check: nur "NIEDRIGER als 0.65.622" – erwartet), 622 md5 6bc2f310 addon_check OK.
+ SN-Dateien: 621 alle 6 byte-gleich mit 620; 622 Sniper/Watcher/UI_Watcher/Buy/Seller byte-gleich mit 621, UI_Sniper.lua 7 Diff-Zeilen = genau der Diff im Bericht
+   (SetWordWrap/SetMaxLines 3, FillColumn y-90 statt y-62) – nur Lage, Freigabe eingehalten.
+ Eigene Läufe auf 622: s619 PASS 13/13, s620 PASS 12/12, s623 PASS 13/13, s624 PASS 10/10, s625 PASS 4/4; Sniper s350, s393, s404 PASS.
+ Gegenproben: s619/s620/s623/s624 auf 0.65.620 FAIL (5/1/4/2), s625 auf 0.65.621 FAIL 1.
+ Code gelesen: SS:OnChat prüft AnySecret VOR jedem Textvergleich (geschützt -> kein Vergleich), pcall um den Aufruf, Testroutine aus. Migration Glocke->Münzen nur einmal.
+ TON-VERKAUF1, SICHT-620a, WAECHTER-ECHT1, Sniper-Zeile: Code erledigt. Im Spiel zu bestätigen: Münzton bei echtem Verkauf (1×), "/ahs entwickler ein", Sniper-Zeile mit Bild.
+ HAENDLERPREIS1: Befund des AHS RICHTIG, bestätigt – vendorPrices im Upload 08.12. 00:01: 9322 Einträge, Stichprobe stimmt (Leinenstoff 13, Wollstoff 33, Kupfererz 5,
+   Seidenstoff 150, Runenstoff 400 Kupfer). Kein Bau nötig; Nutzung im Training an RaidMaster weitergegeben.
+ Entscheide des Nutzers (in der AHS-Sitzung, übernommen in entscheide.md): 03:58 "Ungewöhnlich billig" im Tooltip nein (nur Entwicklermodus); Sniper-Zeile "Tabelle tiefer".
+ Weiter nach DAUERBETRIEB1: FARM-UI1 (genau nach Entwurf), 619a–e, 620b, TT-AHL1-Rest, Diag SK1-POST/FEE-ASK, dann Masterplan.
+
 DAUERBETRIEB1 – ANWEISUNG (Entscheid Nutzer 08.12.2026 03:47 – Supervisor 03:50): AHS arbeitet ab jetzt ohne Pause durch, bis der Nutzer es beendet.
  Wortlaut: "ich will, dass AHS durcharbeitet mit internem Wecker und 1h Extra-Wecker auch intern ... wenn der Wecker klingelt ins Repo schauen und abarbeiten, was da ist ...
  du versorgst AHS mit Arbeit ... wenn nichts mehr da ist, weiter mit Masterplan".

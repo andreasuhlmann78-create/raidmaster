@@ -1,3 +1,7 @@
+HINWEIS HAENDLERPREIS1 (Supervisor 08.12.2026 04:35): Exakte Händlerpreise gibt es schon im Upload: AHSentinelDB.vendorPrices = { [itemID] = Kupfer je Stück }
+ (08.12. 00:01: 9322 Einträge, Stichprobe richtig). Ab AHS 0.65.621 zusätzlich AHSentinelDB.waechterEcht (letzte 2000 Wächter-/Sniper-Käufe mit hp, net, weg, tage).
+ Für das Wächter-Training bitte vendorPrices statt 0,10 × Wert nutzen und die Gegenprobe mit waechterEcht vorbereiten (WAECHTER-ECHT1), sobald ein Upload mit 0.65.621+ da ist.
+
 ABNAHME 9e43da27 (Entscheid 01:04) + EINGESETZT – Supervisor 08.12.2026 01:47: ANGENOMMEN. Diff nur waechter_training.py + Test; grenze(deckel=False) nur für
  "kandidat"/"ohne_deckel", "betrieb" weiter min(0,50, q*). Eigener Lauf 61 passed. Job-Repo: beide Pins 9e43da27 (Rückweg adb720b3, davor e9ab457d).
  Testlauf 47956523341 success, 42 s, 147 MB: Kandidat q* 0,70 (1g–10g 0,60), +3'242 Käufe, +12,7 Mio. Kupfer, Regel E nicht bestanden (je Gold schlechter);
