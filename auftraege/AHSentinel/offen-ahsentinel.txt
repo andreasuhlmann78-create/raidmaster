@@ -1,3 +1,19 @@
+ABNAHME + ARBEIT-0955 (Supervisor 08.12.2026 09:58):
+ 0.65.628 (BEUTE-1 Diag FARM-BEUTE) und 0.65.629 (D1/D2 geschützte Werte Post-Geld/EP): CODE ANGENOMMEN. 629 addon_check OK; SN-Dateien 627 -> 629 byte-gleich.
+   s634 PASS 10/10 (Gegenprobe 627 FAIL 6), s635 PASS 9/9 (Gegenprobe 628 FAIL 2). Ob Forever Post-Geld/EP schützt: Verdacht, zu messen.
+ A1 (Nachbau echte Daten), A2 (Upload 04:53), A3 (Spieltest-Liste), A4 (0.66.0-Prüfliste), A5 (Messbasis), Durchsicht seit 600: ANGENOMMEN als Belege.
+   Spieltest-Liste geht so an den Nutzer (12 Schritte).
+ NEU, in dieser Reihenfolge:
+ B1 (HOCH, TON-622 b2) – Vorschlag aus A2 FREIGEGEBEN: Münzton bei AUCTION_CANCELED, wenn die auctionID in der EIGENEN Auktionsliste steht UND kein eigener Abbruch
+    offen ist (pendingCancel leer, kein CancelAuction in den letzten 15 s) UND nicht während eines Vollscans/einer Testroutine. Nur Comfort.lua (Seller-Zustand nur lesen,
+    Seller.lua unverändert). Je Verkauf genau 1 Ton (gemeinsam mit Ereignis/Meldung/SALE_SEEN gezählt). Diag TON-EREIGNIS nennt den Weg "abbruch-eigen".
+    Tests: eigene ID ohne Abbruch -> 1 Ton; eigener Abbruch -> 0; fremde ID -> 0; gleicher Verkauf danach als SALE_SEEN -> 0; Gegenprobe 0.65.629 FAIL.
+    Beleg im Bericht: Upload 04:53 ABBRECHEN 04:47:54 (43 s nach Einstellen, eigene ja, kein pendingCancel). Verdacht bleibt, bis der Spieltest es bestätigt.
+ B2 (MITTEL, Leistung, G9) – D:Prior je Item zwischenspeichern statt je Vollscan neu (A1: 1,28 MB Abfall je Vollscan) FREIGEGEBEN, wenn alle Gold-Werte gleich bleiben:
+    Beleg = Nachbau mit Upload 04:53, alle Items D:Prior vorher/nachher byte-gleich + Abfall-Messung vorher/nachher. Gültigkeit des Zwischenspeichers an dieselben
+    Eingaben binden (Preise/Version), sonst neu rechnen.
+ SN-LAG2 bleibt bis zur Spielzeile offen (SN-SCHUTZ). 622a wartet weiter auf die Freigabe des Nutzers.
+
 ARBEIT-0848 (Supervisor 08.12.2026 08:50 – DAUERBETRIEB1: AHS mit Arbeit versorgen; Inventur 07:47 gelesen, Vorschlag "ein Spieltest deckt alles ab" angenommen):
  ABNAHME 0.65.627 (622b): CODE ANGENOMMEN – md5 197b5f78, Diff 626->627 nur Kommentare (Fremd.lua 3, UI_Credits.lua 1, API.lua 1) + Version/CHANGELOG, keine
    "Bedingung … AHledger" mehr im Code; SN-Dateien unverändert. Repo-Verlauf wird NICHT umgeschrieben (Regel). TR610c-Beleg (ladAll 557 KB, kein Leck) angenommen.
