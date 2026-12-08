@@ -12279,3 +12279,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       D;578755;4343;155 (15.11. 07:48, 2:1:a) steht in tage/05.12. NVITMSE 5-mal, im neueren NVITMSE 06.12. nur 4-mal. Verdacht, zu messen: ein Vorkommen
       fiel aus dem Ring (3000). Nur Befund, keine Änderung am Werkzeug.
     KERN-ABGLEICH 07.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand) – kein Befund.
+>>> MT-Prüfung 08.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:39) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-08-0548-markt-tabellen.txt. Tests 22/22, 27/27, 6/6; beide Werkzeuge rc 0 (mit 14-GB-Auslagerung;
+    ohne: rc 137 OOM nach ~25 s, wie MT-04a..06b). Neue Fassung lädt (lupa), 11 302 Bytes, keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 48 Zellen (78),
+    p 0..1, n >= 30 – ok. 52 Dateien, alle 4 Rechner, keine Datei von gestern fehlt (neu: tage/07.12. alle 4, tage/08.12. NVITMSE, M6UO3AL, gepackt).
+    Unter 16.11. weiter 5 Zellen: Entzaubern 2:4:a 1279 -> 840, 2:1:a 750 -> 607; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9; Verkauf de:1 11 -> 2.
+    Gegen gestern fällt keine Fallzahl der Tabelle. 2:1:a 590 -> 607 nur durch MT-07a-Behebung (d042b467; gestriger Datensatz nachgerechnet = 607).
+    Kern gilde 50 -> 48 Zellen und kleinere Kern-n: Alterung nach Kern-Gewicht (14/30 Tage), belegt (0 von 3 279 Rohzähler-Tagen gefallen) – kein Befund.
+    KERN-ABGLEICH 08.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand) – kein Befund.

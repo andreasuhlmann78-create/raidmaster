@@ -1,0 +1,65 @@
+Markt-Tabellen täglich – 08.12.2026 (geplante Aufgabe, Lauf 05:39–05:48 MEZ)
+=========================================================================
+Ergebnis: Tabelle gerechnet, geprüft, NICHT committet – Entscheid des Nutzers 25.11. 06:31 ("16.11. behalten", Fallzahl-Regel gilt weiter):
+dieselben 5 Zellen wie gestern liegen weiter unter der Repo-Fassung 16.11. Keine Fallzahl der Tabelle fällt gegen gestern. Kern-Abgleich 0/0/0.
+Committet: testberichte/markt/kern/2026-12-08.md, dieser Bericht, Eintrag "MT-Prüfung 08.12.2026" unten in auftraege/AHSentinel/offen-ahsentinel.txt,
+Zeile im nachrichten-log. Repo-Tabelle bleibt Stand 16.11.
+
+Datenlage
+- Daten-Repo main: neuester Commit 08.12. 04:54 MEZ (< 36 Std.). Flacher Klon, ein Commit: Tage aus den Ordnernamen.
+  Neueste Daten in der Tabelle (datenBis): 08.12. 04:47 MEZ.
+- 52 Dateien, alle 4 Rechner; ungepackt nur 21.–23.11., alle neueren gepackt (.lua.gz). Neu gegen gestern (46): tage/07.12. aller 4 Rechner,
+  tage/08.12. NVITMSE und M6UO3AL (alle gepackt). Keine Datei von gestern fehlt. aktuell/ aller 4 Rechner gepackt.
+- Tests: test_kern_daten.py 22/22, test_markt_tabellen_alle.py 27/27, test_sv_gz.py 6/6.
+- Speicher: erster Lauf ohne Auslagerung nach ~25 s vom System beendet (rc 137, OOM, Prozess 6,1 GB, 8 GB, kein Swap) – wie MT-04a..06b.
+  Mit 14-GB-Auslagerungsdatei: markt_tabellen.py rc 0 in 155 s, kern_abgleich.py rc 0 in 47 s.
+
+Prüfung der neuen Fassung (nur Arbeitsordner, verworfen)
+- Lädt in Lua (lupa) ok · 11 302 Bytes < 50 KB ok · keine Spieler-, Rechner- oder Realm-Namen (nur Zahlen und Schlüssel) ok · Zustände nur offen/durch ok ·
+  kern: nur Wege markt und gilde, 78 Zellen (markt 30, gilde 48), p 0..1, n >= 30 ok · Teil alle: 4 Tage, weggelassen 0.
+- Unter Repo-Fassung 16.11. (5 Zellen, wie gestern): Entzaubern 2:4:a 1279 -> 840, 2:1:a 750 -> 607; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9;
+  Verkauf de bis 0.90 11 -> 2.
+- Gegen gestern: keine Fallzahl der Tabelle fällt.
+- Entzaubern 2:1:a gestern berichtet 590, heute 607: Werkzeug geändert (Commit d042b467, 07.12. 11:16 MEZ, MT-07a behoben – höchste Anzahl je Schlüssel
+  über alle Stände). Nachgerechnet mit den 42 Ständen bis 06.12. (= gestriger Datensatz) mit dem heutigen Werkzeug: 607 – Anstieg also nur durch die
+  Behebung, heute keine neuen 2:1:a-Fälle. Wellen und Kern (80 Zellen) dieser Nachrechnung = gestriger Bericht.
+
+Teil kern: gilde 50 -> 48 Zellen, alle Kern-n etwas kleiner (z. B. markt g:misc 595 154 -> 573 946, gilde sell:g:misc 370 -> 334). Ursache belegt, kein Befund:
+  Gewichtung wie Kern.lua (<= 14 Tage 1, <= 30 Tage 0,5, älter 0); zwei Speicher sind einen bzw. zwei Tage weiter (Stichtag 06.12. -> 08.12.), ältere Tage
+  verlieren Gewicht. Gegenprobe: 3 Kern-Speicher (gleiche kern.since gestern/heute), 3 279 Rohzähler-Tage von gestern, davon heute 0 kleiner oder fehlend;
+  heutige Speicher mit gestrigem Stichtag gewichtet: markt g:misc 595 154 (= gestern), gilde sell:g:misc 376 (> 370). Weggefallen unter n 30:
+  gilde sell:cloth:3 (gestern n 30) und sell:g:leather (gestern n 31).
+
+Wellen je Band (heute; gestern in Klammern)
+  5-25 offen 1.250 (offen 1.488) · 26-35 offen 1.259 (offen 2.251) · 36-45 offen 1.162 (offen 1.361) · 46-55 durch 1.065 (durch 1.056) ·
+  56-60 durch 1.005 (durch 0.962). Alle 10 Tage. Kein Zustandswechsel.
+
+Entzaubern (n, nKauf, Tabelle, Gewinn, Mindest)
+  2:4:a 840/785/0.966/0.219/0.20 (gleich) · 2:1:a 607/0/0.991/–/0.20 (590, siehe oben) · 2:6:a 266/225/1.012/0.275/0.20 (gleich) ·
+  2:5:a 235/222/0.964/0.163/0.30 (gleich) · 2:3:a 96/0/1.009/–/0.20 (gleich) · 2:7:a n 17, Tabelle 0.954 (gleich) · 2:8:a n 8, Tabelle 1.209 (gleich) ·
+  3:6 n 9, Tabelle 1.000 (gleich).
+  n < 5, nicht gewertet: 2:2:a 4, 2:3:w 1, 2:8:w 1, 3:2 3 (2), 3:3 3, 3:4 2, 3:5 4.
+  Mindestgewinn je Gruppe: 0.20 ausser 2:5:a 0.30, 2:2:a / 2:3:w / 2:8:a / 2:8:w 0.25.
+
+Kaufstufen (n, Gewinn) – alle gleich wie gestern
+  bis 0.6 1 (Einzelfall, n < 5, nicht gewertet) · bis 0.7 9 +58.1 % · bis 0.8 481 +24.8 % · bis 0.9 662 +22.1 % · darüber 91 +2.4 %.
+
+Verkaufsquoten (n je Stufe bis 0.90/0.97/1.03/1.10/darüber, Quote)
+  de:     2 · 25 · 61 · 13 · 37   Quote 0.50/0.40/0.64/0.42/0.55   (Stufe 5: 34 -> 37)
+  misc:   51 · 26 · 43 · 25 · 54  Quote 0.59/0.65/0.74/0.68/0.69   (49/24/42/25/53)
+  consum: 38 · 12 · 16 · 6 · 32   Quote 0.74/0.75/0.63/0.67/0.76   (34/11/16/4/29)
+  kleine n (nicht gewertet): cloth 5/6/16/5/4 (gleich), gear2 6/2/6/3/10 (6/2/6/2/9), herb 2/5/4/3/7 (gleich), leather 1/6/4/3/6 (1/5/4/3/5),
+  gear3 1/1 (gleich), metal 6/3/4/1 (5/3/4/1).
+
+Teil kern: 3 Quellen, 78 Zellen (markt 30, gilde 48).
+  Weg markt weitergegeben (Brier 0.0367 < 0.0396, n 1 728 007; 0.0534 < 0.0572; 0.0573 < 0.0581).
+  Weg gilde weitergegeben (0.0844 < 0.0889; 0.0971 < 0.1081; 0.1003 < 0.1125).
+
+Kern-Abgleich (testberichte/markt/kern/2026-12-08.md)
+  Quellen je Konto der neueste Stand: JD5SLR5, NVITMSE, M6UO3AL (neuester Tag laut Daten 07.12. / 08.12. / 08.12.).
+  Zellen, die nicht aufgehen: 0 / 0 / 0 (Ziel 0). "Kern hält ältere Fälle": 0 / 5 / 5 (kein Fehler, KERN-S1b).
+  Verkauf ausserhalb 95 %: 0 / 1 / 3 (NVITMSE metal:5; M6UO3AL misc:1, misc:2, misc:4). -> kein KERN-ABGLEICH-Befund.
+
+Änderungen gegen gestern: 6 neue Stände (07.12. alle Rechner, 08.12. zwei); Wellen-Indizes 5-25 bis 36-45 gesunken (weiter offen), 56-60 über 1;
+Entzaubern 2:1:a 590 -> 607 (nur Werkzeug-Behebung MT-07a), 3:2 2 -> 3; Verkauf de, misc, consum, gear2, leather, metal wachsen; Kaufen gleich;
+kern gilde 50 -> 48 Zellen (Alterung, belegt). Zweige ausser main nicht gelesen (Anweisung nimmt nur main).
