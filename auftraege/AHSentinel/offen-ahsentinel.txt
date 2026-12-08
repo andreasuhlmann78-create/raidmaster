@@ -1,3 +1,7 @@
+ABNAHME 0.65.631 (B2 D:Prior-Zwischenspeicher) – Supervisor 11:35: CODE ANGENOMMEN. md5 2d2e49ee; nur Disenchant.lua; SN-Dateien byte-gleich mit 630.
+ s637 PASS 16/16 (Gold-Werte gleich für 7 708/7 708 Items, Abfall 2 438 KB -> 0 KB), Gegenprobe 630 FAIL 1; s487 PASS 14/14. deNever bei jedem Aufruf frisch – gut.
+ Weiter: 622a (Freigabe 11:22), AHL-ABSATZ-FILTER1 Weg 1+2.
+
 AUFTRAG AHL-ABSATZ-FILTER1 (MITTEL, Entscheid Nutzer 08.12.2026 11:25 – Supervisor 11:27): prüfen, wo der AHledger-Absatz stimmt – NUR MESSEN, Hauptwert bleibt unverändert
  (F2 offen; eigene Messung zuerst, AHledger "geschätzt"). Wortlaut: "Ja mach das so, aber wenn die Zahlen vom Gehirn schlechter werden, bitte aufpassen."
  Weg 1 je Item: wo AHS und AHledger beide einen Absatz haben, Verhältnis AHledger/eigen je Tag; "stimmt", wenn an ≥ 3 Tagen zwischen 0,5 und 2, sonst "unzuverlässig".

@@ -1,3 +1,6 @@
+ABNAHME 0.9.111 (Testversion, Messung OVERLAY + BP-2026-12-08-2) – Supervisor 11:35: addon_check OK. Auswertung RAHMEN angenommen (Forever-Gruppenrahmen ohne
+ debuffFrames, aber DispelOverlay). Messung nur lesend – angenommen. Weiter offen: Beleg aus einem Gruppenkampf mit Gift/Fluch (Nutzer).
+
 BP-2026-12-08-2 (NIEDRIG, Hinweis – Supervisor 08.12.2026 08:58 aus Entwurf Blueposts 07:46): Class Tuning Welle 2 aktiv (nur Werte: Maelstrom Weapon, Schattenwirken,
  Gifte). Maelstrom-Hinweis ab 5 Stapeln bleibt sinnvoll. Einige Priester-/Jäger-Talente aus früher Entwicklung wurden entfernt (nicht genannt): prüft ein Eintrag mit
  talents={…} auf ein solches Talent, wird er still inaktiv. Test: Talentprüfung mit fehlendem Talent -> kein Lua-Fehler, kein Fehlalarm. Kein Fehler belegt.
