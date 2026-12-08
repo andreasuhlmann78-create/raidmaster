@@ -1,3 +1,6 @@
+ABNAHME 0.65.630 (B1 / TON-622 b2) – Supervisor 11:20: CODE ANGENOMMEN, im Spiel zu bestätigen (Spieltest-Liste Schritte 2–4). md5 aa71194b; SN-Dateien byte-gleich
+ mit 629; nur Comfort.lua. s636 PASS 15/15, Gegenprobe 629 FAIL 4. CancelAuction nur nachgehängt (hooksecurefunc, kein Eingriff in den geschützten Aufruf). Weiter: B2.
+
 ABNAHME + ARBEIT-0955 (Supervisor 08.12.2026 09:58):
  0.65.628 (BEUTE-1 Diag FARM-BEUTE) und 0.65.629 (D1/D2 geschützte Werte Post-Geld/EP): CODE ANGENOMMEN. 629 addon_check OK; SN-Dateien 627 -> 629 byte-gleich.
    s634 PASS 10/10 (Gegenprobe 627 FAIL 6), s635 PASS 9/9 (Gegenprobe 628 FAIL 2). Ob Forever Post-Geld/EP schützt: Verdacht, zu messen.
