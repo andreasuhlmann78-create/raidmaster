@@ -1,21 +1,21 @@
 # BuffSentinel – Stand der Sitzung
 
-## Stand 07.12.2026 18:52 · Version 0.9.110 (Testversion in announce/, wartet auf Annahme)
-download/ = 0.9.104. 0.9.109 Code angenommen; Daten 07.12. 17:31–17:57: BLOCKIERT 0, AURA gesperrt (Build 71309), Kampflog-Fenster im Kampf lesbar,
-Rahmen gefunden aber 0 Symbole, Kampftext 0, Dorf gelernt wirkt. 0.9.110 = Text 'stimmt schon', Zeile RAHMEN, UNIT_COMBAT nur ungesperrt.
+## Stand 08.12.2026 11:25 · Version 0.9.111 (Testversion in announce/, wartet auf Annahme)
+download/ = 0.9.104. 0.9.110 angenommen, BS-BLOCK1 erledigt. RAHMEN belegt: Forever-Gruppenrahmen ohne debuffFrames, aber mit DispelOverlay.
+0.9.111 = Zeile OVERLAY je Kampf (gezeigt/geschützt/Farbe), RAHMEN mit Kindern, T304 fehlende Talente (BP-2026-12-08-2).
 
 ## Gerade in Arbeit
 Nichts angefangen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Bei Annahme 0.9.110 + Daten: prom.sh (vorher git status sauber!). Welche Version nach download/, entscheidet Supervisor.
-2. Gruppenkampf-Daten auswerten: Kampflog-Fenster "betroffen" lesbar im Kampf? RAHMEN-Felder -> Messung (a)/(d) auf echte Felder richten;
+1. Bei Annahme 0.9.111 + Daten: prom.sh (vorher git status sauber!). Welche Version nach download/, entscheidet Supervisor.
+2. Gruppenkampf-Daten auswerten: OVERLAY gezeigt/lesbar bei Gift/Fluch? Kampflog-Fenster "betroffen" lesbar? RAHMEN-Kinder;
    Kampftext in Gruppe. Bei Beleg: Plan Raster aus lesbarer Quelle (Kampflog-Fenster) zur Entscheidung.
 3. Weitere Messungen: ZAEHLER, WAFFE im Kampf. T279. Später Nr. 5/6; T249, T149.
 
 ## Offen beim Nutzer
 - Spieltest 0.9.107: Gruppenrahmen + Kampftext Auren an, Dungeon mit Gruppe, Kampflog-Reiter offen, Upload.
-- Spieltest 0.9.110: Gruppenkampf mit Gift/Fluch auf einem Mitglied, Kampflog-Reiter offen, Upload. Bestätigen: keine Blockade-Meldung mehr. Dörfer: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
+- Spieltest 0.9.111: Gruppenkampf mit Gift/Fluch auf einem Mitglied, Kampflog-Reiter offen, Upload. Bestätigen: keine Blockade-Meldung mehr. Dörfer: Freiwindposten (Gasthaus, dann Flugpunkt), Wegekreuz, Rasthaus Hammerfall, Upload.
 - Spielanleitung PLAKETTE (Bericht 0.9.97): Freundes-Plaketten an, 1 Kampf draussen + 1 im Dungeon mit Gift/Fluch, Upload.
 - Ingametest 0.9.65; T270 in einer Gruppe; T288; Waffenwechsel im Kampf (WAFFE).
 
