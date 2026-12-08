@@ -1,3 +1,9 @@
+FARM-AFK1 (MITTEL, Entscheid Nutzer 08.12.2026 16:49 – Supervisor 16:52): Wortlaut "die Silbermessung muss nicht stoppen, weil man mal 5 Minuten AFK ist … das gehört dazu".
+ Heute (FarmSession.lua FS.IDLE_S = 300, FS:Activity): Lücken > 5 Min. zwischen zwei Aktivitäten zählen NICHT als aktive Zeit -> Gold/Std. wird zu hoch.
+ SOLL: Pausen gehören zur Sitzung – die ganze Zeit von Start bis Ende zählt (Ende wie bisher: Rasten/Stadt/Gasthaus, AH-Fenster, Ladebildschirm, Abmelden, Stopp von Hand).
+ Schutz gegen "Rechner lief über Nacht": erst nach 30 Min. ohne jede Aktivität endet die Sitzung beim letzten Ereignis (Vorschlag Supervisor, dem Nutzer gemeldet – bis zu seiner
+ Antwort gilt 30 Min.). Gleiche Regel für "Farmen je Gebiet"/BK:FarmNote und die Pro-Stunde-Zeile der Leiste. Test: 5 Min. AFK zählt voll; 31 Min. -> Ende; Gegenprobe 0.65.633.
+
 SPIELTEST 08.12. 16:32 Schritt 5 (Bild Farmen live, 0.65.633, Arathihochland, 1 Min.): 623a IM SPIEL BESTÄTIGT (Leiste "6s 56c sicher   ~11s 48c Beute", Paare eng),
  623b bestätigt ("Zusammen" hervorgehoben). Nachgerechnet: 6s56 + 11s48 = 18s04 ✓; Wollstoff ×3 ~4s23 ✓ (≈ 3 × 1s48 × 0,95); "Pro Stunde – lernt noch (1 von 10 Min.)" gut.
 633d (MITTEL, Befund): Tooltip "Unterwegs · Auktionen laufen 1 (~8s 85)". Das ist der Wollstoffballen 8s85, der um 15:42 VERKAUFT wurde (Spieltest Schritt 4, Münzton kam).
