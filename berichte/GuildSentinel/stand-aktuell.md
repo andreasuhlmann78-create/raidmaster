@@ -1,4 +1,4 @@
-# Stand GuildSentinel – 08.12.2026 12:45 · Version 0.9.67 (Discord, zur Prüfung); CurseForge 0.9.66 (sichtbar)
+# Stand GuildSentinel – 08.12.2026 19:01 · Version 0.9.67 (Discord, zur Prüfung); CurseForge 0.9.66 (sichtbar)
 
 ## Gerade in Arbeit
 - 0.9.67 auf Discord: Meine Woche bei gleichem Namen auf zwei Realms (Befund ARBEIT-1150, Auftrag Supervisor 12:30).
@@ -8,7 +8,8 @@
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jedem "repo"/Wecker: offen-guildsentinel.txt lesen.
-2. Wird 0.9.67 angenommen: um 18:00 announce-Zip als download/GuildSentinel-0.9.67.zip (gleiche md5), 0.9.66 entfernen, Workflows
+2. CurseForge: Entscheid 08.12. 18:50 "heute nichts" (download/ unverändert, 0.9.66). Nächster Termin erst nach Spieltest und nur
+   mit OK des Nutzers; dann: um 18:00 announce-Zip als download/GuildSentinel-0.9.67.zip (gleiche md5), 0.9.66 entfernen, Workflows
    grün, uploaded.json; README-Link erst wenn auf curseforge.com sichtbar. Ohne Annahme: nichts nach download/ (DL-ABN).
 3. Verdacht niedrig aus Durchsicht: Professions.lua:265/:1047 GetRecipeInfo ohne pcall – nur mit Auftrag.
 4. Rückmeldung Spieltest-Liste (Bericht 08.12. 11:56 + Schritt Meine Woche zwei Realms aus Bericht 12:43) auswerten.
@@ -19,7 +20,7 @@
 - T270 / L5.
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen (Auftrag 12:30 kam vom Supervisor).
+- 08.12. 18:50: CurseForge heute nichts hochladen; nächster Termin nach Spieltest, nur mit OK.
 
 ## Wichtig zu wissen
 - 0.9.67 ns.CharKey (leerer Realm, mehrere Treffer, eigener Name): nur gleiche Klasse (sonst "|Name"), dann Stufe, dann höchstes t.
