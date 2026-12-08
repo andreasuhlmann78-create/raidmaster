@@ -1,0 +1,20 @@
+BuffSentinel 0.9.111 – Auswertung RAHMEN (Upload 08.12. 04:54) + BP-2026-12-08-2 – umgesetzt, zur Prüfung. Testversion in announce/, download/ bleibt 0.9.104.
+
+1) Auswertung Zeile RAHMEN (0.9.110, 07.12. 23:50, Rechner B): "Rahmen cp: Tabellen-Felder mit buff/debuff/dispel/aura/icon: BigDefensiveBuff(0)
+   DispelOverlay(0) centerStatusIcon(0) pingIconFrame(0) readyCheckIcon(0) roleIcon(0) · Unter-Rahmen 6".
+   Belegt: Die Gruppenrahmen in Forever haben KEINE Felder debuffFrames/dispelDebuffFrames/buffFrames (deshalb 0 Symbole in BANNBAR). Es gibt
+   DispelOverlay – passend zu den Einstellungen raidFramesDispelIndicatorOverlay=1 und raidFramesDispelIndicatorType=2. BANNBAR 23:50 ("Wechsel 1",
+   gezeigt 21 bei 11 Proben) zeigt, dass mehrere Rahmen sichtbar waren (Gruppe). BLOCKIERT: keine Zeile -> das Lesen der Felder sperrt nichts.
+   Umgesetzt (Messung, nur lesen): je Probe für jeden gezeigten Rahmen DispelOverlay: IsShown gezeigt/geschützt, bei gezeigt Farbe (GetVertexColor
+   des Overlays oder seiner ersten Region) lesbar/geschützt. Eigene Zeile OVERLAY je Kampf (BANNBAR hätte mit 4-stelligen Zahlen 599 Bytes erreicht –
+   nichts abschneiden). RAHMEN nennt zusätzlich je Unter-Rahmen Art:Schlüssel (GetObjectType, GetParentKey) – nur Blizzard-Feldnamen.
+   Verdacht, zu messen: Ist das Overlay im Kampf lesbar gezeigt, wenn ein Mitglied einen bannbaren Debuff hat, wäre das die Quelle fürs Raster
+   (Art evtl. über die Farbe). Erst mit Beleg aus einem Gruppenkampf mit Gift/Fluch -> Plan zur Entscheidung.
+2) BP-2026-12-08-2 (entfernte Priester-/Jäger-Talente): BS prüft Talente nur über BS:HasTalent (Name im Talentbaum) / HasTalentSpell (Zauber-ID
+   bekannt); fehlt das Talent, ist talentMatch nil -> nicht empfohlen, nicht eingeschaltet (ausser vom Spieler bewusst), kein Alarm. Diese Einträge
+   (Priester 3, Jäger 2 + 1 gemeinsamer) sind ohnehin nur in anderen Client-Zweigen geladen, in Forever gar nicht.
+   T304 neu: Priester/Jäger, ohne Talente und mit fremdem Talent, alle Einträge zwangsweise geladen -> kein Lua-Fehler, alle Talent-Einträge inaktiv,
+   Statustext ohne Fehler, Abdeckung 12 Prüfungen. Gegenprobe (Talent immer "gelernt") -> T304 rot "inactive".
+T301 an Overlay angepasst (gezeigt/geschützt/Farbe). Nachbau 8× siehe unten.
+Spieltest (Nutzer): Gruppenkampf mit Gift/Fluch auf einem Mitglied, Upload. Zu lesen: OVERLAY (gezeigt > 0? geschützt?), RAHMEN (Kinder).
+Nachbau 8× PASS. addon_check buffsentinel__buffsentinel-0.9.111.BuffSentinel.zip: OK. md5 54552072…
