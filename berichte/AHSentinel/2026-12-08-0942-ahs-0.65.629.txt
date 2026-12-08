@@ -1,0 +1,12 @@
+AHSentinel 0.65.629 – Durchsicht D1/D2: geschützte Werte bei Post-Geld und Erfahrung – umgesetzt, zur Prüfung
+Zeit 09:42 (Europe/Zurich, 08.12.). Projekt-Sitzung AHSentinel. Auf 0.65.628 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 bd4ba2fe. FULL 897/0 (BESTANDEN 897, FEHLGESCHLAGEN 0); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.628 (cmp).
+Geändert: Books.lua (BK:NoteSendMoney, 2 Zeilen + Kommentar), FarmSession.lua (FS:XPNow, 2 Zeilen + Kommentar); CHANGELOG. Grundlage: Bericht Durchsicht seit 0.65.600.
+
+D1: BK:NoteSendMoney prüft GetSendMailMoney/GetSendMailPrice mit GoldSentinelGame.AnySecret, bevor gerechnet wird. Geschützt -> 0 vorgemerkt (Abbuchung bleibt
+  "post" wie vor 0.65.617) statt nur das Porto (halbe Zuordnung). Lesbar -> unverändert (Geld + Porto).
+D2: FS:XPNow gibt bei geschützten EP/Stufe nil zurück -> keine EP-Zeile in "Farmen live" statt Vergleich auf geschütztem Wert (im pcall verschluckt).
+Test s635 (neu): geschützter Betrag -> kein Fehler, 0 vorgemerkt, sendPending leer; lesbar 1000 + 30 = 1030; geschützte EP -> nil; lesbare EP 1200/5000/20.
+  PASS 9/9, 12 Sprachen PASS, altes AH PASS. Gegenprobe 0.65.628: FAIL 2 ("bekommen 30, erwartet 0"; sendPending 30). s616, s621 PASS.
+  Hinweis: der Teil EP ist im Nachbau nur Abdeckung (ein geschützter Wert lässt sich in Lua 5.1 nicht mit Typ "number" nachbauen).
+Ob Forever diese Werte überhaupt schützt: Verdacht, zu messen (keine Spielzeile bisher).

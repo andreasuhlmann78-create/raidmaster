@@ -1,14 +1,15 @@
-# Stand 08.12.2026 08:55 · Version 0.65.628 veröffentlicht (FULL 896/0, Zip e2474166) · 0.65.627 vom Supervisor angenommen (Code)
+# Stand 08.12.2026 09:42 · Version 0.65.629 veröffentlicht (FULL 897/0, Zip bd4ba2fe) · 0.65.627 vom Supervisor angenommen (Code), 628/629 zur Prüfung
 
 ## Gerade in Arbeit
 - DAUERBETRIEB1 (Nutzer 03:47): Arbeits-Wecker 20 Min. + Extra-Wecker 1 Std. (send_later, intern), beim Klingeln neu stellen.
-- ARBEIT-0848 (Supervisor): A2, A3, A4 abgelegt (Berichte 08:47/08:48). A1 Nachbau mit echten Daten (Upload 04:53): s338 gemessen, Bericht folgt.
+- ARBEIT-0848 erledigt: A1 (Nachbau echte Daten), A2 (Upload 04:53), A3 (Spieltest-Liste 12 Schritte), A4 (Prüfliste 0.66.0), A5 (Blueposts-Messbasis),
+  Durchsicht seit 0.65.600 (D1/D2 -> 0.65.629). Alles "zur Prüfung".
 
 ## Nächste Schritte (Reihenfolge)
-1. A1-Bericht (T459/SP1 b/SN-LAG2; was nur im Spiel messbar ist als "Verdacht, zu messen").
-2. Code-Durchsicht seit 0.65.600 (alte Clients/Locales/Taint), Befunde als Bericht.
-3. TON-622 Vorschlag AUCTION_CANCELED eigene ID -> nur nach Entscheid Supervisor bauen (Comfort.lua).
-4. 622a nach Freigabe Sniper.lua; 619d/BEUTE-1 nach Upload mit 0.65.626+/628.
+1. Neue Aufträge/Befunde des Supervisors (alle 20 Min. Repo).
+2. TON-622: Vorschlag Münzton bei AUCTION_CANCELED mit eigener ID (Beleg A2, 1 Fall) – nur nach Entscheid Supervisor bauen (Comfort.lua).
+3. D:Prior-Zwischenspeicher (A1, 1,28 MB Abfall je Vollscan) – nur nach Freigabe (G9: Gold-Werte gleich).
+4. 622a nach Freigabe Sniper.lua; 619d/BEUTE-1/TON-622 nach Upload mit 0.65.626+/628; A5 Preise Tränke weiter beobachten bis 15.12.
 
 ## Offen beim Nutzer
 - Freigabe Sniper.lua für 622a (nur Sn:StatsText).
