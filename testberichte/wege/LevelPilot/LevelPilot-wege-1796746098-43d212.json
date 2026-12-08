@@ -1,0 +1,549 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71309",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 37,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1796746098-43d212",
+ "kind": "wege",
+ "npc": [],
+ "qo": [
+  {
+   "a": "A",
+   "l": 37,
+   "m": 1417,
+   "q": 79624,
+   "t": 1796745825
+  }
+ ],
+ "time": 1796746098,
+ "version": "3.13.42",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 2,
+     "p": [
+      55.3,
+      38,
+      54.9,
+      37.7,
+      54.5,
+      37.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 3,
+     "p": [
+      55.3,
+      38,
+      55.4,
+      37.4,
+      55.5,
+      36.9,
+      56,
+      36.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 1,
+     "p": [
+      55.3,
+      38,
+      55,
+      38.3,
+      55.5,
+      38.3,
+      55.9,
+      38.8,
+      56.5,
+      38.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Fels'gor",
+      "1417|o|Fels'gor",
+      "1417|o|Fels'gor",
+      "1417|o|Fels'gor",
+      "1417|o|Fels'gor",
+      "1417|o|Fels'gor",
+      "1417|o|Fels'gor",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|"
+     ],
+     "n": 1,
+     "p": [
+      37.5,
+      43.6,
+      37.8,
+      43.5,
+      38.2,
+      43.3,
+      38.6,
+      42.7,
+      39.1,
+      42.6,
+      39.5,
+      42.3,
+      39.7,
+      41.8,
+      40.1,
+      41.8,
+      40.4,
+      41.7,
+      40.8,
+      41.6,
+      41.1,
+      41.2,
+      41.4,
+      40.8,
+      41.5,
+      40.2,
+      41.8,
+      39.9,
+      42.1,
+      39.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor"
+     ],
+     "n": 1,
+     "p": [
+      32,
+      46,
+      31.6,
+      45.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      78.3,
+      39.7,
+      78.1,
+      39.2,
+      77.9,
+      38.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel"
+     ],
+     "n": 2,
+     "p": [
+      78.2,
+      37.7,
+      78.3,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Kreis der Östlichen Bindung",
+      "1417|o|Kreis der Östlichen Bindung"
+     ],
+     "n": 1,
+     "p": [
+      67.5,
+      31.5,
+      68.1,
+      31.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 1,
+     "p": [
+      58.6,
+      36.8,
+      58.4,
+      37.2,
+      58.2,
+      37.6,
+      58.1,
+      38.1,
+      57.7,
+      38.7,
+      57.6,
+      39.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 1,
+     "p": [
+      55.6,
+      41.3,
+      56,
+      41.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor"
+     ],
+     "n": 1,
+     "p": [
+      34,
+      44.5,
+      34.3,
+      44.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor",
+      "1417|d|Fels'gor"
+     ],
+     "n": 3,
+     "p": [
+      34,
+      44.5,
+      33.2,
+      43.7,
+      32.8,
+      43.4,
+      32.6,
+      43.9,
+      32.6,
+      44.4,
+      32.5,
+      44.9,
+      32.9,
+      45.6,
+      33.1,
+      46.1,
+      33.6,
+      45.8,
+      33.7,
+      45.3,
+      34,
+      44.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall"
+     ],
+     "n": 1,
+     "p": [
+      73.8,
+      40.6,
+      74.2,
+      40.3,
+      74.5,
+      40.2,
+      74.6,
+      39.4,
+      74.5,
+      38.5,
+      74.5,
+      37.9,
+      74.7,
+      37.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall"
+     ],
+     "n": 1,
+     "p": [
+      74.2,
+      36.4,
+      73.7,
+      35.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall"
+     ],
+     "n": 1,
+     "p": [
+      74.2,
+      36.4,
+      74.8,
+      36.9,
+      74.7,
+      37.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall"
+     ],
+     "n": 2,
+     "p": [
+      74.2,
+      36.4,
+      73.9,
+      36.8,
+      73.8,
+      37.3,
+      74,
+      37.7,
+      74.7,
+      37.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 1,
+     "p": [
+      56.5,
+      38.9,
+      56.8,
+      39.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 2,
+     "p": [
+      56.5,
+      38.9,
+      56.4,
+      39.4,
+      56.8,
+      39.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel"
+     ],
+     "n": 1,
+     "p": [
+      77.9,
+      38.8,
+      78.3,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel",
+      "1417|o|Schlucht der Trockenstoppel"
+     ],
+     "n": 1,
+     "p": [
+      77.9,
+      38.8,
+      78,
+      38.1,
+      78.3,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall",
+      "1417|o|Hammerfall"
+     ],
+     "n": 1,
+     "p": [
+      71.9,
+      40,
+      71.9,
+      41,
+      72.2,
+      41.2,
+      72.5,
+      40.9,
+      72.8,
+      40.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Hammerfall",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|",
+      "1417|o|"
+     ],
+     "n": 2,
+     "p": [
+      71.4,
+      37.6,
+      71.1,
+      37.2,
+      70.8,
+      36.9,
+      70.5,
+      36.5,
+      70.1,
+      35.9,
+      69.9,
+      35.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 1,
+     "p": [
+      56.4,
+      41.6,
+      56,
+      41.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|d|Bauernhof der Dabyries"
+     ],
+     "n": 1,
+     "p": [
+      56.8,
+      39.6,
+      57,
+      39.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries",
+      "1417|o|Bauernhof der Dabyries"
+     ],
+     "n": 2,
+     "p": [
+      56,
+      41.4,
+      56.4,
+      40.5,
+      56.5,
+      40.1,
+      56.6,
+      40.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1417,
+   "name": "Arathihochland"
+  }
+ ]
+}
