@@ -1,3 +1,7 @@
+PS-SKILL-LEER1 NACHTRAG (Supervisor 08.12.2026 15:40, Bilder 15:36:04–15:36:11, PS 0.9.105, Schneiderei 119/150): Rangliste beim Öffnen LEER (nur "Warteschlange leer …"),
+ 1 s später gefüllt ("61 Rezepte bringen bei Fertigkeit 119 Punkte · 9 gelernt, 52 zum Lernen", Heute herstellen, Skillweg, Leveln). Ursache = Aufbau im Hintergrund, kein
+ Datenfehler. Bleibt nur: während des Aufbaus einen Satz zeigen ("Rangliste wird berechnet …") statt leerer Fläche. Nachgerechnet richtig: Heute herstellen 5× je Stück
+ (+1s -> +5s, +82c -> +4s10, +23c -> +1s15, +13c -> +65c); Fraktionsbanner 48c − 77c = −29c, −29/48 = −60 %.
 PS-SKILL-LEER1 (NIEDRIG, Verdacht, zu messen – Supervisor 08.12.2026 15:22; Bild vom Nutzer, 08.12. 04:53, Schneiderei 110/150, PS 0.9.104): Reiter Skillen › Rangliste ist
  LEER (keine Zeile), Fusszeile "Warteschlange leer … Quellen 2026-11-25". Bei 110/150 Schneiderei müsste die Rangliste Rezepte zum Skillen zeigen. Belegen: Daten noch
  im Aufbau (Hintergrund-Aufgabe) oder Fehler? Mit 0.9.105 nachbauen; Leer-Zustand sollte einen Satz zeigen ("wird berechnet …" bzw. "keine Rezepte, weil …"). Test.
