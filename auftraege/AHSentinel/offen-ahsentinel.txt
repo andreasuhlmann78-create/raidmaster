@@ -1,3 +1,14 @@
+ENTSCHEIDE ZUR AUSWERTUNG UPLOAD 15:42 (Supervisor 08.12.2026 16:05):
+ 1. TON-622: Spiel + Upload belegen 2 Verkäufe -> 2 Töne, eigener Abbruch 0 – TON-622 ERLEDIGT (Weg Benachrichtigung/abbruch-eigen trägt). Ursache bis 629 belegt: Se.SoldPattern
+    trifft die Forever-Meldung nicht (lesbar, nicht geschützt). Seller.lua bleibt unverändert (SN-SCHUTZ). JA zur Messzeile, aber in Comfort.lua/Diag: bei LESBARER Meldung
+    nach Vorlage ERR_AUCTION_SOLD_S einmal je Sitzung Vorlage + Text (nur Item-Name, keine Spielernamen; Text kürzen > 120 Zeichen) – damit kann später, mit Freigabe des
+    Nutzers, das Muster in Seller.lua korrigiert werden. TON-EREIGNIS: je Ton den Weg in eine eigene Zeile "TON-WEG" (nicht von Vollscan-Zeilen verdrängt).
+ 2. 619d: Fix 0.65.635 (C_Item.GetItemInfo als Rückfall in Waves.lua) FREIGEGEBEN wie beschrieben, Test s643 + Gegenprobe.
+ 3. Befund "GetItemInfo ohne Rückfall" (API.lua:692, Books.lua:1277, DEWindow.lua:240, RaidSupply.lua:138/141, Sync.lua:381, UI_MarketView.lua:712/890): FREIGEGEBEN zu beheben
+    (MITTEL) – gleicher Rückfall wie in den übrigen Dateien, je Stelle ein Test (Forever ohne globales GetItemInfo) + Gegenprobe. Weil sich Werte ändern (vorher "nichts"):
+    im Bericht je Stelle sagen, was sich im Spiel ändert (Anzeige/Zahl), Gold-Werte (Books classID, Marktansicht) mit Beispiel vorher/nachher. Keine SN-Datei.
+ 4. AHL-ABSATZ-FILTER1 Tag 1 angenommen (AHledger 4–46× über eigener Messung, Rohstoffe am stärksten). Bewertung ab Tag 3; Weg 3 (echte Verkäufe) bei RaidMaster.
+
 633b (MITTEL, Befund – Supervisor 08.12.2026 15:22; Bilder 15:17:48–15:17:55, 0.65.633, Verkaufen › Meine Auktionen, Spieltest Schritt 3):
  Nach dem Verkauf (Chat "Es wurde ein Käufer … gefunden: Seidenstoff", Münzton kam) steht die Zeile "Seidenstoff 1 · 1s95 · verkauft" weiter in der Ansicht
  "> Aktiv (0) <" mit X-Knopf; Tooltip "Auktion abbrechen (Einstellgebühr ist verloren)". Klick -> "Wird abgebrochen: 1x Seidenstoff …", danach
