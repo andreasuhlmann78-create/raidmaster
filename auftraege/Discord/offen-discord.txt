@@ -1,3 +1,8 @@
+ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ PREIS-DB1: Server-Teil liegt vor; RaidMaster liefert heute seinen Teil (ARBEIT-1150 RM). Bis dahin: Skript für sqlite3-Installation und den Speicher-Wächter
+ (Grenze, Meldung) VORBEREITEN und testen, nicht ausführen. Alte ZIPs auf dem Server (Bericht 0810): Liste mit Grösse und Vorschlag als Bericht – Löschen nur nach
+ Bestätigung des Nutzers. SSH-Schlüssel "nutzer-wunsch-2026-12-07": im Bericht festhalten, wofür er gebraucht wird; entfernen nur auf Wunsch des Nutzers.
+
 ABNAHME BOT-CI1 (Supervisor 08.12.2026 03:27): 5eaa4ffe – test_announce_reihe prüft ohne feste Dateiliste; Bot-Tests-Lauf 02:23 UTC success. ERLEDIGT.
 
 BEFUND BOT-CI1 (MITTEL, Supervisor 08.12.2026 01:44; GitHub-Mail an den Nutzer "Bot-Tests: All jobs have failed"): Workflow Bot-Tests scheitert seit 07.12. 18:07

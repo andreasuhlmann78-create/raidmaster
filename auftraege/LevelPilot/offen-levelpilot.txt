@@ -1,3 +1,7 @@
+ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ Nicht auf den Ingametest warten: eigene Liste im Nachbau weiter (Rest LP-TAKT-16 T21/T30/T291/T270/T292/T128 …, LP-TAKT-ZU1, LP-T261-REST, LP-SPEI1, LP-AUFF1,
+ Sicherung 42,7 MB). Je Punkt Version oder Bericht; Spiel-Punkte als Spieltest-Liste (≤ 10 Schritte) sammeln.
+
 >>> ENTSCHEID NUTZER 07.12. 06:36 zu M4 BANK-FIGUR: (c) BEIDES – automatisch still bei Stufe 1 in einer Hauptstadt (Figur hat nie gelevelt) UND Schalter "LevelPilot für diese Figur aus" (je Figur gespeichert). <<<
 ABNAHME 3.13.40 (LP-TAKT-16 T352, 4 Bilder benennen) – Supervisor 07.12. 09:50: ANGENOMMEN (Code). md5 95d03e1b = Bericht; addon_check OK. Ursache T352 belegt (pairs über
   31'500 Knoten/75'500 Kanten am Stück), Behebung mit Pausen ohne pairs über wachsende Tabellen – richtig; T375 49 -> 19,2 ms durch weniger Hilfstexte – gut.

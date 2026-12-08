@@ -1,3 +1,9 @@
+ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ 1. Rezeptdaten-Entwurf 08.12. zusammenführen und veröffentlichen (Freigabe 08:58, siehe unten).
+ 2. HERSTELL-SPITZE1 (Herstell-Gewinn bei Preisspitze kappen wie AHS 0.65.624).
+ 3. Danach eigene Liste aus stand-aktuell.md ohne Spiel: PS-TQ1 a) mit echten Daten (Upload goldsentinel-daten), Gilden-Sync-Tag ohne Realm, MITTEL 2/4,
+    Lesbarkeit L1–L8, "AH ~Preis". Spiel-Punkte (Marge-Lage, PS-PERF-NB1) als Liste für den nächsten Spieltest sammeln.
+
 >>> REZEPTDATEN-ENTWURF 08.12. 07:20 (geplante Aufgabe) – vom Supervisor 08.12. 08:58 geprüft und FREIGEGEBEN zum Zusammenführen:
  Branch entwurf-2026-12-08 (4c97df3, Basis main 4472f54 = 0.9.104, ist Nachfahre von main). Selbst nachgesehen: git diff main..entwurf = 11 Dateien, 45+/30−;
  Forever: 4 Reagenzien (SAF-T-Griffe/-Kupferbombe 2570->2589; Himmelswallsoufflé 6889×2+10284 -> 6889×1+2678; Zangenhappen 10284 -> 2678), 8 Händlerwaren farmbar 1->0,

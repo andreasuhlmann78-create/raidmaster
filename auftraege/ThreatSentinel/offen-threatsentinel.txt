@@ -1,3 +1,9 @@
+ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ Bericht BP-2026-12-08-1 angenommen (Forever nicht betroffen: isModern -> DEFICIT_OTHER, Werte geschützt). Ohne Spiel und ohne Änderung an der Anzeige (Entscheid offen):
+ 1. Durchsicht seit der letzten angenommenen Version auf alte Clients, Locales und geschützte Werte (AnySecret vor jedem Vergleich, pcall) – Bericht, Fixes je Version.
+ 2. Leistung nach shared/wissen/leistung.md: Nachbau mit echter Grösse (Raid 40, Kampf 5 Min.), Zeit je Bild/Ereignis messen, Ziel < 1 ms je Ereignis – Bericht.
+ 3. Spieltest-Liste (≤ 8 Schritte) für die Messziele (je 10 Kämpfe Tank/DD in Instanz, Schlachtzug) als Bericht.
+
 BP-2026-12-08-1 (NIEDRIG, Messauftrag – Supervisor 08.12.2026 08:58 aus Entwurf Blueposts 07:46): Class Tuning Welle 2 seit 08.12. 01:19 UTC aktiv – Druide Wildheit:
  Zermalmen-Bedrohung 1,75 -> 1,2, Aufschlitzen 3,33 -> 1,5 (DoT 2,3), Primal Bite 3 -> 2,1; Paladin Rechtschaffener Zorn +33 % -> +80 %. ThreatSentinel liest die Bedrohung
  aus dem Client (keine festen Faktoren) -> Anzeige bleibt richtig. Zu prüfen ist nur der Rat DEFICIT_DRUID "Zermalmen reicht"/"Maul is enough" (Locales.lua, Threat.lua,

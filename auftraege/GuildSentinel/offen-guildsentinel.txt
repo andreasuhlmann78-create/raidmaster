@@ -1,3 +1,9 @@
+ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ Sichtbarkeit bestätigt: GuildSentinel-0.9.66 steht auf curseforge.com (Forever, Classic, TBC; Hauptdatei, 27.11.) – Supervisor 08.12. 11:48.
+ 1. README-Link jetzt auf download/GuildSentinel-0.9.66.zip umstellen (zeigt noch auf die entfernte 0.9.61) – Push nachprüfen.
+ 2. Ingametest 0.9.66 als Spieltest-Liste (≤ 8 Schritte) im Bericht, damit der Nutzer ihn in einem Durchgang machen kann.
+ 3. Offene Fragen (T270 250 statt 500, L5) bleiben beim Nutzer; bis dahin Durchsicht auf alte Clients/Locales/geschützte Werte, Befunde als Bericht.
+
 >>> INTERNER WECKER (Nutzer 20:17/20:22, gilt sofort): keine geplanten Aufgaben mehr anlegen (brauchen Freigabe), stattdessen
     Bash im Hintergrund "sleep 900" als Wecker – Ablauf in auftraege/hinweis-interner-wecker-2026-11-15.txt. Nur einer gleichzeitig.
 

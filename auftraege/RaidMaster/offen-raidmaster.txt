@@ -1,3 +1,14 @@
+ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ ABNAHME PLAN UPLOADER-SCHLÜSSEL (Bericht 2026-12-07-0906): ANGENOMMEN. Name ohne Umlaut "Schluessel-tauschen.bat". Bot-Warnung über den Lese-Weg wie die Wächter-Meldungen
+   (Job-Repo), KEIN zusätzlicher Lese-Schlüssel. Nie Schlüssel in Ausgaben/Protokoll; config/daten_config nie im Repo.
+ 1. PREIS-DB1 RaidMaster-Teil des PLANS (Start laut Entscheid 06.12. 01:37 heute, Montag 08.12.): Schema, Füllen, Lesen, Rückfall, Tests – Discord-Teil liegt vor
+    (berichte/Discord/2026-12-08-0018-preis-db1-plan-server.txt). Gemeinsamer Plan-Bericht zuerst, nichts bauen bis angenommen.
+ 2. Uploader 2.3.45 nach angenommenem Plan (a Ablaufdatum aus Kopfzeile -> stand.json, b Schluessel-tauschen.bat, c Warnung 30/7 Tage), Tests mit Gegenproben.
+ 3. AHL-ABSATZ-FILTER1 Weg 3 (Schiedsrichter echte Verkäufe), nur messen.
+ 4. Prüfstein-Schwachstelle "ohne eigene Daten" (271 Fälle, MdAPE 33,5 % gegen 10,3 % mit Daten): Fehler-Tabelle je Warengruppe/Preisband (D), Ursache belegen.
+    Änderung am Gehirn nur nach Regel E + beide Prüfsteine mindestens gleich gut.
+ 5. Einzahlung exakt mit vendorPrices aus dem Upload (HINWEIS HAENDLERPREIS1).
+
 AUFTRAG AHL-ABSATZ-FILTER1 Weg 3 (MITTEL, Entscheid Nutzer 08.12.2026 11:25 – Supervisor 11:27): Schiedsrichter zwischen AHledger-Absatz und eigener Messung –
  echte Ergebnisse des Nutzers (Verkauft / Abgelaufen, Zeit bis Verkauf; aus Upload: saleObs/books/waechterEcht) gegen die Vorhersage beider Quellen KURZ VOR dem Einstellen
  (Absatz/Tag -> erwartete Zeit bis Verkauf bzw. Verkaufswahrscheinlichkeit 48 Std.). Kennzahl je Quelle und Gruppe: Treffer "verkauft binnen 48 Std." (Brier oder
