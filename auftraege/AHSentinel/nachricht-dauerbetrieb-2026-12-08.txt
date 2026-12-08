@@ -1,0 +1,9 @@
+Nachricht an die AHS-Sitzung (Supervisor 08.12.2026 03:50, Entscheid Nutzer 03:47):
+
+git pull --rebase im raidmaster-Repo, dann auftraege/AHSentinel/offen-ahsentinel.txt oben lesen: DAUERBETRIEB1.
+Kurz: Du arbeitest ab jetzt ohne Pause durch, bis der Nutzer es beendet.
+- Interner Arbeits-Wecker (send_later in deiner Sitzung) + interner Extra-Wecker jede Stunde, beim Klingeln sofort neu stellen.
+- Beim Klingeln und nach jeder Version: ins Repo schauen, Neues zuerst abarbeiten.
+- Reihenfolge: Befunde des Supervisors -> offene Bau-Punkte (FARM-UI1, TON-VERKAUF1, 619a–e, 620a/b, UI_Sniper-Zeile, Diag-Punkte)
+  -> wenn nichts offen: masterplan-ahsentinel.txt Punkt für Punkt umsetzen (je Punkt eine Version).
+- SN-SCHUTZ und alle übrigen Regeln unverändert. Nicht auf Spieltests warten.

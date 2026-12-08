@@ -1,3 +1,19 @@
+DAUERBETRIEB1 – ANWEISUNG (Entscheid Nutzer 08.12.2026 03:47 – Supervisor 03:50): AHS arbeitet ab jetzt ohne Pause durch, bis der Nutzer es beendet.
+ Wortlaut: "ich will, dass AHS durcharbeitet mit internem Wecker und 1h Extra-Wecker auch intern ... wenn der Wecker klingelt ins Repo schauen und abarbeiten, was da ist ...
+ du versorgst AHS mit Arbeit ... wenn nichts mehr da ist, weiter mit Masterplan".
+ 1. INTERNER WECKER (Arbeits-Wecker): in der AHS-Sitzung selbst (send_later in dieser Sitzung, KEIN cron-job, kein externer Dienst). Nach jeder gepushten Version bzw.
+    jedem Bericht sofort: git pull --rebase, diese Datei oben lesen, nächsten Punkt beginnen; dazu den Wecker so stellen, dass die Sitzung nie still steht.
+ 2. EXTRA-WECKER 1 STD. (Sicherheit, ebenfalls intern per send_later): klingelt jede Stunde, auch wenn gerade gearbeitet wird. Beim Klingeln: git pull --rebase,
+    git log --oneline -5 -- auftraege/AHSentinel/, Neues zuerst, sonst weiter; den Extra-Wecker JEDES MAL sofort für die nächste Stunde neu stellen.
+ 3. REIHENFOLGE: Befunde/Aufträge des Supervisors in dieser Datei (neueste oben, MITTEL vor NIEDRIG) -> offene Bau-Punkte (FARM-UI1 genau nach Entwurf, TON-VERKAUF1,
+    619a–e, 620a/b, UI_Sniper-Zeile, Diag HAENDLERPREIS1/WAECHTER-ECHT1/SK1-POST/FEE-ASK) -> wenn nichts mehr offen ist: auftraege/AHSentinel/masterplan-ahsentinel.txt
+    Punkt für Punkt UMSETZEN (je Punkt eine Version, ohne Spiel), nicht nur vorbereiten. Nie untätig warten (Spieltests kommen später, nicht darauf warten).
+ 4. Je Version wie immer: Tests + Gegenprobe, addon_check ohne FEHLER, CHANGELOG EN/DE, Discord sofort, Bericht berichte/AHSentinel/, stand-aktuell.md, Push nachprüfen.
+    "umgesetzt, zur Prüfung" – abnehmen tut der Supervisor.
+ 5. Unverändert: SN-SCHUTZ (Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua nur mit Freigabe; Freigaben: Seller.lua nur Se:FeeAsk,
+    UI_Sniper.lua nur Zeile "Kaufen mit: Mausrad", Watcher.lua nur Anbindung Wächter-Training). CurseForge/download nur 18:00 mit OK des Nutzers.
+ Der Supervisor prüft jede neue Version in seiner Stunden-Wache und legt neue Arbeit hier oben ab.
+
 SICHT-620 (Supervisor 08.12.2026 02:19; Bilder 02:18, AHS 0.65.620, Markt › Heute):
 620a (MITTEL, Bedienfalle): Nutzer tippte "/ahs entwickler ein" -> Chat "Kein Befehl – /ahs hilfe" UND "[AHSentinel] Entwickler-Modus: aus". "ein" (deutsch/schweizerisch
    üblich) schaltet also AUS statt an. Lösung: "an", "ein", "on", "1" = an; "aus", "off", "0" = aus; alles andere -> nur Zustand nennen + Hilfe, NICHTS umschalten. 12 Sprachen

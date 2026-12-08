@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 08.12.2026
+- 03:47 AHS Dauerbetrieb (DAUERBETRIEB1): AHS arbeitet ohne Pause durch, bis der Nutzer es beendet – interner Arbeits-Wecker + interner Extra-Wecker jede Stunde (send_later in der AHS-Sitzung); beim Klingeln ins Repo schauen und abarbeiten; Supervisor versorgt AHS mit Arbeit; wenn nichts offen: Masterplan umsetzen.
 - 01:12 AHS Farmen live: Tooltip-Entwurf 2026-12-08-0009 genau so übernehmen (FARM-UI1).
 - 01:04 Wächter-Training: im Training (Testumgebung) darf der Wächter weniger streng lernen (kein Deckel "nur senken"); im Spiel noch nicht. "Aufgeholt" auch ohne Übernahme nach 2 stabilen Läufen.
 - 00:27 Gehirn (berichtigt): Anlauf stündlich – je 4 Std. 3× Wächter-Training + 1× Marktwert-Training (Marktwert-Takt bleibt 4 Std.), danach 1:1 alle 2 Std.
