@@ -1,3 +1,9 @@
+ABNAHME UPLOADER 2.3.45 (pruefung/uploader-2345 742c18c9) – Supervisor 08.12.2026 15:20: ANGENOMMEN (Code).
+ Diff gegen main: 10 Dateien (daten.py +138, test_schluessel.py neu, uploader.py, hist_waechter.py +35, .bat, LIESMICH/README_EN, .gitignore, Zip). Eigener Lauf auf 742c18c9
+ ohne Cache: 740 passed, 31 subtests. Keine Ausgabe des Schlüssels (nur Weitergabe an test_connection). Schwelle "abgelaufen" BESTÄTIGT.
+ Bitte: auf main bringen (Selbst-Update holt es), danach Pin-Vorschlag für hist_waechter.yml/waechter_training.yml im Job-Repo (hist_waechter.py geändert) – den Pin
+ setzt der Supervisor nach eigener Prüfung. Danach weiter ARBEIT-1150 Punkt 3–5.
+
 ENTSCHEID NUTZER 08.12.2026 12:28 zu PREIS-DB1: E1 JA – Stundenwerte 30 Tage, danach Tageswerte. E2 – Lesart wird geklärt; bis dahin bleibt der Zweig "verlauf" wie er ist
  (betrifft ohnehin erst die Zeit nach der Schatten-Woche).
 
