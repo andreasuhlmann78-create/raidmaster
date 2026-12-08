@@ -1,0 +1,36 @@
+BERICHT AHSentinel – Inventur Masterplan Stand 08.12.2026 07:47 (DAUERBETRIEB1 Punkt 3: "wenn nichts mehr offen ist: Masterplan Punkt für Punkt")
+Projekt-Sitzung AHSentinel. Grundlage: masterplan-ahsentinel.txt (v2 27.11. + Nachträge), Inventuren 01.12./04.12., offen-ahsentinel.txt bis Abnahme 0.65.626 (07:48).
+
+1. Offene Bau-Punkte aus offen-ahsentinel.txt (Stand jetzt)
+  - 0.65.627 (622b Kommentare, TR610c Beleg) veröffentlicht 07:45, zur Prüfung.
+  - 0.65.628 BEUTE-1 Rest (Diag FARM-BEUTE je Beute-Zeile, Quelle/Zeit) gebaut, s634 PASS 10/10, Gegenprobe 627 FAIL 6; FULL läuft, danach Veröffentlichung.
+  - 622a (Sniper-Statistik "0 Stück · Ø - s"): Stelle Sn:StatsText in Sniper.lua (SN-Datei) – wartet auf Freigabe des Nutzers (gefragt 08.12.).
+  - 619d (Marktrichtung "0 von 5 Tagen"): Messzeile MA4 seit 0.65.626 auch ohne Entwicklermodus – Auswertung mit dem nächsten Upload.
+  - TON-622 (Münzton beim echten Verkauf): Weg über AUCTION_HOUSE_*_NOTIFICATION + Messzeilen gebaut (625) – Spieltest + Upload nötig.
+  - Im Spiel zu bestätigen (Abnahmen 621–626): Münzton, "/ahs entwickler ein", Sniper-Zeile, Farmen live (Leiste/Tooltip), "Bevor du gehst", Gewinn-Rechenweg.
+
+2. Masterplan Abschnitt D – je Schritt
+  Schritt 1 Inventur ............ erledigt (27.11., 01.12., 04.12., diese).
+  Schritt 2 Stabilität .......... AHS-I4 erreicht, VS-121b geschlossen, SN-RATE1 bestanden (Supervisor 28.11.). Rest T459 Nachlauf-Speicher, SP1 (d),
+                                  SN-LAG2: brauchen Messung im Spiel (Upload mit Vollscan + Diag VOLLSCAN/LANGSAM). TR610c (Speicher +496 KB) belegt: ladAll, kein Leck.
+  Schritt 2b Anzeige ............ laut Nachtrag 28.11. und Abnahmen bis 0.65.626 gebaut/angenommen; neue Befunde laufen über offen-ahsentinel.txt (Punkt 1).
+  Schritt 3 Gehirn .............. GEHIRN-PLUS Stufe 1 (0.65.561) + Stufe B (0.65.576) angenommen; AHS-DATEN-NUTZEN Z0/R3/R2/R1/R7/R4 gebaut (0.65.564–0.65.575).
+                                  Offen nur mit Daten/Belegen: R5/R6 (nach Beleg L3/L4), R8 (ab 3 Wochen Daten, frühestens ~26.12.), R9 (nach W4),
+                                  G10 Eichung (ab ≥ 30 echten Fällen je Gruppe), B11 Gehirn-Prior (nach Beleg L4).
+  Schritt 4 Buchhaltung ......... R1–R7 gebaut (0.65.468, angenommen); 4.1–4.4 = Abnahme im Spiel.
+  Schritt 5 Rechenkern = 0.66.0 . alles gebaut; Abnahme-Runde mit Prüfliste vorbereitet (Bericht 2026-12-02-1835-abnahme-066-vorbereitet.txt) – braucht den Nutzer im Spiel.
+  Schritt 6/7 Oberfläche/0.67/0.68  laut Inventur 01.12. gebaut; Rest = Abnahme im Spiel.
+  Zeitkritisch Raid 9.12. ....... Hinweis H8 gebaut (Activity.lua, ab 25.11., nach 9.12. aus); "x % unter Raid-Tag-Preis" nur mit gemessenem Effekt (keine Daten).
+
+3. Offen nur mit Entscheid/Freigabe (nichts davon vorweggenommen)
+  - F2 AHledger-Absatz als Hauptwert (Entscheid Nutzer; Zahlen Supervisor 4,6× / 13× über eigener Messung).
+  - B2 Warnung in Sniper-/Wächter-/Einkauf-Fenster: Nutzer F1 "keine Warnung dort" – erledigt als "nicht bauen".
+  - W4 Blizzard-Daten im Zip (Entscheid (c) beim Nutzer seit 04.12.).
+  - "Kleine KI aus dem Rechenkern" (seit 14.11.), 8i Kelly, I3, I4, I6 – kein Bau ohne Freigabe.
+  - Wächter-Training (Watcher.lua) – erst wenn der Auftrag kommt.
+
+4. Ergebnis
+  Nach 0.65.628 ist ohne Spieldaten (Upload), Freigabe (Sniper.lua 622a) oder Entscheid nichts Baubares mehr offen. Ich arbeite weiter, sobald eins davon kommt,
+  und schaue alle 20 Min. ins Repo (Arbeits-Wecker) bzw. jede Stunde (Extra-Wecker). Vorschlag an den Supervisor: nächster Spieltest mit Upload deckt TON-622,
+  619d (MA4), BEUTE-1 (FARM-BEUTE), T459/SP1 (Vollscan) und die Spiel-Bestätigungen 621–626 in einem Durchgang ab.
+  Alles "umgesetzt, zur Prüfung" – Abnahme beim Supervisor.
