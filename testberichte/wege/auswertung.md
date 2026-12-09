@@ -4,9 +4,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1713, Knoten 1185, zusammenhängende Teile 10
+- Wegstücke 1715, Knoten 1186, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1081 Knoten, Bereich 35–67 / 8–84
+  - Teil 1: 1082 Knoten, Bereich 35–67 / 8–84
   - Teil 2: 64 Knoten, Bereich 46–60 / 84–98
   - Teil 3: 14 Knoten, Bereich 44–46 / 57–60
   - Teil 4: 8 Knoten, Bereich 34–37 / 42–44
@@ -1310,3 +1310,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 9118 | 1449 | 45.5,8.7 -> 45.6,8.6 | 0.1 % | klein |
 | 9270 | 1449 | 44.0,7.1 -> 44.0,7.3 | 0.2 % | klein |
 | 9274 | 1449 | 43.6,7.2 -> 43.6,7.1 | 0.1 % | klein |
+| 3145 | 1411 | 42.9,69.2 -> 42.9,69.2 | 0.0 % | klein |
+| 3156 | 1411 | 40.7,68.5 -> 40.6,68.4 | 0.1 % | klein |
+| 3157 | 1411 | 42.4,69.0 -> 42.4,69.0 | 0.0 % | klein |
+| 3159 | 1411 | 40.5,68.0 -> 40.6,68.0 | 0.1 % | klein |
+| 3287 | 1411 | 40.6,62.6 -> 40.6,62.7 | 0.1 % | klein |
+| 5887 | 1411 | 42.4,69.2 -> 42.4,69.1 | 0.1 % | klein |
+| 6786 | 1411 | 52.1,68.3 -> 52.1,68.3 | 0.0 % | klein |
+| 6928 | 1411 | 51.5,41.6 -> 51.6,41.7 | 0.1 % | klein |
+| 9796 | 1411 | 42.7,67.2 -> 42.7,67.3 | 0.1 % | klein |
+| 11378 | 1411 | 44.6,68.7 -> 44.6,68.6 | 0.1 % | klein |
+| 12776 | 1411 | 40.6,68.4 -> 40.6,68.3 | 0.1 % | klein |
+| 267327 | 1411 | kein Ort im Datenpaket -> 40.8,67.9 | - | fehlt im Datenpaket |
+| 267328 | 1411 | kein Ort im Datenpaket -> 40.6,68.2 | - | fehlt im Datenpaket |
