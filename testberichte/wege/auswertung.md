@@ -221,9 +221,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 251, Knoten 597, zusammenhängende Teile 13
+- Wegstücke 254, Knoten 619, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 416 Knoten, Bereich 24–82 / 53–83
+  - Teil 1: 438 Knoten, Bereich 24–82 / 53–83
   - Teil 2: 69 Knoten, Bereich 61–66 / 43–56
   - Teil 3: 38 Knoten, Bereich 6–18 / 52–62
   - Teil 4: 24 Knoten, Bereich 68–73 / 48–53
