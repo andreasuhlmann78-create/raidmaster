@@ -74,7 +74,7 @@ def waechter_echt(text: str) -> tuple[int, list[dict]] | None:
     return zahlen["t"], zeilen
 
 
-def lies(api, log=print) -> dict:
+def lies(api, log=print, je_text=None) -> dict:
     """Alle Forever-Uploads im Hauptzweig: {"haendler": {Item: Kupfer}, "echt": [(t_upload, Zeile)], "zahl": {...}} – ohne Namen. Händlerpreise:
     je Item der höchste Wert aller Uploads (Widersprüche werden gezählt); Item mit 0 überall = 0 (Einzahlung dann 1c)."""
     head = api.head("main")
@@ -92,6 +92,8 @@ def lies(api, log=print) -> dict:
         except (OSError, ValueError) as x:
             log(f"Upload unlesbar ({type(x).__name__}) – ausgelassen.")
             continue
+        if je_text is not None:                          # AHL-ABSATZ-FILTER1 Weg 3: Schiedsrichter sammelt aus demselben Text (kein zweites Lesen)
+            je_text(text)
         vp = haendlerpreise(text)
         if vp:
             zahl["mit_haendler"] += 1
