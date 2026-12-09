@@ -733,7 +733,7 @@ class Gehirn:
         except Exception as e:  # noqa: BLE001
             self.log(f"Startpreise: Fehler ({type(e).__name__}: {str(e)[:200]}) – Gehirn-Parameter trotzdem gesichert.")
             meta["start_items"] = 0
-        ahl_text = ""
+        ahl_text = band_text = ""
         try:                                                                   # GEHIRN-LERNSTRATEGIE1 B: Prüfstein AHledger – Fehler hier stoppen nie
             import pruefstein_ahl as pa
             aj = pa.leer()
@@ -748,10 +748,12 @@ class Gehirn:
             if stand - letzte_a >= pa.ABSTAND:
                 aj["runden"][str(stand)] = pa.runde(alle, table, unpl, ahl_wert)
             auswertung = pa.auswerten(aj)
+            jb = pa.je_band(aj)                                                # PRÜFSTEIN-BAND: nur Messung
             meta["pruefstein_ahl"] = {"gesamt": auswertung, "je_tag": pa.je_tag(aj), "offen": len(aj["runden"]),
-                                      "ohne_ziel_stand": int(aj.get("ohne_ziel_stand") or 0)}
+                                      "ohne_ziel_stand": int(aj.get("ohne_ziel_stand") or 0), "je_band": jb}
             entries[pa.DATEI] = self.api.blob(gzip.compress(json.dumps(aj, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
             ahl_text = pa.zeile(auswertung, len(aj["runden"]), int(aj.get("ohne_ziel_stand") or 0))
+            band_text = pa.zeile_band(jb)
         except Exception as e:  # noqa: BLE001
             self.log(f"Prüfstein AHledger: Fehler ({type(e).__name__}: {str(e)[:200]}) – Gehirn-Parameter trotzdem gesichert.")
         entries[META] = self.api.blob(json.dumps(meta, sort_keys=True, separators=(",", ":")).encode("utf-8"))
@@ -775,4 +777,6 @@ class Gehirn:
                      + "; ".join(f"{k} {al[k]['n']}: {pz(al[k]['median'])} %" for k in LAGEN) + ".")
         if ahl_text:
             self.log(ahl_text)                                                 # getrennt vom Prüfstein im Spiel (eigene Scans)
+        if band_text:
+            self.log(band_text)                                                # PRÜFSTEIN-BAND (nur Messung)
         return "gerechnet"

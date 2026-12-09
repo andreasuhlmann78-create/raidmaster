@@ -41,7 +41,9 @@ class Bausteine(unittest.TestCase):
         tab = {1: (1, 500, 3, None, None, None, None, 1), 2: (1, None, 3, 400, None, None, None, 1)}
         alle = {1: (612.4, 0.0, 0), 2: (380.0, 0.2, 2), 3: (90.0, 1.0, 9)}
         r = pa.runde(alle, tab, set(), gehirn.ahl_wert)
-        self.assertEqual(r, {"1": [612, 500, "mit_e0"], "2": [380, 400, "ohne"], "3": [90, None, "ohne"]})   # alt bei 2 = med7 (ahl_wert)
+        self.assertEqual(r, {"1": [612, 500, "mit_e0", ""], "2": [380, 400, "ohne", "m"], "3": [90, None, "ohne", "z"]})   # alt bei 2 = med7 (ahl_wert)
+        # PRÜFSTEIN-BAND: 4. Feld = Art bei "ohne" (z keine Zeile, m ohne minBuyout, u unplausibel)
+        self.assertEqual(pa.runde({1: (612.4, 0.0, 0)}, tab, {1}, gehirn.ahl_wert)["1"][2:], ["ohne", "u"])
         alt, pa.MAX_ITEMS = pa.MAX_ITEMS, 2
         try:
             self.assertEqual(list(pa.runde(alle, tab, set(), gehirn.ahl_wert)), ["1", "2"])   # die wichtigsten zuerst (Reihenfolge von alle)
@@ -123,7 +125,7 @@ class ImGehirn(unittest.TestCase):
         self.lage({8: [(t - H, 500)]}, {7: (1, 1000, 9, 1500, 1500, 10), 8: (1, 1000, 1, 1500, 1500, 50)}, t)
         self.assertEqual(self.lauf(t + 60), "gerechnet")
         aj = json.loads(gzip.decompress(self.zweig()[pa.DATEI]))
-        self.assertEqual(aj["runden"][str(t)], {"7": [1900, 1000, "mit_e0"], "8": [1511, 1000, "mit_e15"]})
+        self.assertEqual(aj["runden"][str(t)], {"7": [1900, 1000, "mit_e0", ""], "8": [1511, 1000, "mit_e15", ""]})
         meta = json.loads(self.zweig()[gehirn.META])
         self.assertEqual((meta["pruefstein_ahl"]["offen"], meta["pruefstein_ahl"]["gesamt"]["runden"]), (1, 0))
         # 24 Std. später: AHledger minBuyout 7 = 2000, 8 = 1000
@@ -139,8 +141,15 @@ class ImGehirn(unittest.TestCase):
         self.assertEqual(list(aj["runden"]), [str(t + 24 * H)])                         # neue Runde gemerkt
         z = [x for x in self.out if x.startswith("Prüfstein AHledger")]
         self.assertTrue(z and "alle 2 Fälle, MdAPE alt 25.0 / neu 28.1 %" in z[-1])
-        self.assertTrue(self.out[-1].startswith("Prüfstein AHledger"))
-        self.assertIn("Prüfstein 0 gereifte Fälle", self.out[-2])                       # Prüfstein im Spiel bleibt getrennt
+        self.assertTrue(self.out[-2].startswith("Prüfstein AHledger"))
+        self.assertIn("Prüfstein 0 gereifte Fälle", self.out[-3])                       # Prüfstein im Spiel bleibt getrennt
+        # PRÜFSTEIN-BAND (nur Messung): Preisband nach alt (1000c -> 1s-1g), 1-%-Stufen, ±10 % verloren/gewonnen
+        self.assertEqual(g["hb"], {"mit_e0": {"1s-1g": {"neu": {"50": 1}, "alt": {"500": 1}}}, "mit_e15": {"1s-1g": {"neu": {"520": 1}, "alt": {"0": 1}}}})
+        self.assertEqual(g["pm10"], {"mit_e0": {"1s-1g": {"verloren": 0, "gewonnen": 1}}, "mit_e15": {"1s-1g": {"verloren": 1, "gewonnen": 0}}})
+        jb = meta["pruefstein_ahl"]["je_band"]
+        self.assertEqual(jb["lagen"]["mit_e15"]["1s-1g"], {"n": 1, "neu_median": 0.52, "alt_median": 0.0, "neu_le10": 0.0, "alt_le10": 1.0,
+                                                           "verloren": 1, "gewonnen": 0})
+        self.assertEqual(self.out[-1], "Prüfstein je Preisband (1 Runden, nur Messung): mit_e6 neu/alt – | ohne: –.")
 
     def test_fehler_stoppt_gehirn_nie(self):
         t = tg.T0 - tg.T0 % H
@@ -157,3 +166,40 @@ class ImGehirn(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Band(unittest.TestCase):
+    """PRÜFSTEIN-BAND (freigegeben 09.12. 14:10): Häufigkeiten je Lage × Preisband, ±10 % verloren/gewonnen, "ohne" je Art – nur Messung."""
+
+    def test_stufe_und_band(self):
+        self.assertEqual([pa._stufe10(x) for x in (0, 1, 100, 101, 109, 110, 1000)], [0, 10, 100, 110, 110, 110, 1000])
+        self.assertEqual([pa.band(w) for w in (99, 100, 9999, 10_000, 99_999, 100_000)], ["<1s", "1s-1g", "1s-1g", "1g-10g", "1g-10g", ">10g"])
+        self.assertEqual((pa.art_ohne(None, False), pa.art_ohne((1, 0, 3), False), pa.art_ohne((1, 50, 3), True), pa.art_ohne((1, 50, 3), False)),
+                         ("z", "m", "u", ""))
+
+    def test_messen_mit_alten_und_neuen_runden(self):
+        z = {1: (1000,), 2: (1000,), 3: (20000,), 4: (5000,), 5: (5000,), 6: (500,), 7: (12000,), 8: (2000,)}
+        aj = pa.leer()
+        aj["runden"]["1000"] = {"1": [1050, 1000, "mit_e6", ""], "2": [1200, 1000, "mit_e6", ""], "3": [20000, 25000, "mit_e6", ""],
+                                "7": [9000, 12000, "mit_e6", ""],      # neu 1s-1g, alt 1g-10g -> Band nach alt; verloren
+                                "8": [2300, 2200, "mit_e6", ""],       # alt genau 10 % daneben (100 Promille) zählt als "in ±10 %"; neu 15 % -> verloren
+                                "4": [4000, None, "ohne", "z"], "5": [2000, 5000, "ohne", "u"], "6": [400, None, "ohne"]}   # 6: alte Runde ohne Art
+        st = [(1000 + pa.ZIEL, "p")]
+        self.assertEqual(pa.messen(aj, st, lambda p: z, 1000 + pa.ZIEL + pa.TOL), ["1000"])
+        g = aj["gemessen"]["1000"]
+        self.assertEqual(g["pm10"]["mit_e6"], {"1s-1g": {"verloren": 2, "gewonnen": 0}, "1g-10g": {"verloren": 1, "gewonnen": 1}})
+        self.assertEqual(g["hb"]["mit_e6"]["1g-10g"], {"neu": {"0": 1, "250": 1}, "alt": {"250": 1, "0": 1}})
+        self.assertEqual(g["oa"], {"z": {"200": 1}, "u": {"600": 1}, "?": {"200": 1}})
+        jb = pa.je_band(aj)
+        self.assertEqual(jb["runden"], 1)
+        self.assertEqual(jb["lagen"]["mit_e6"]["1s-1g"]["n"], 3)
+        self.assertEqual(jb["ohne_art"]["u"], {"n": 1, "neu_median": 0.6, "neu_le10": 0.0})
+        self.assertEqual(jb["lagen"]["ohne"], {"1s-1g": {"n": 3, "neu_median": 0.2, "alt_median": 0.0, "neu_le10": 0.0, "alt_le10": 1.0,
+                                                         "verloren": 1, "gewonnen": 0}})               # Band nach alt (5000) bzw. neu (4000, 400); 5: alt genau
+        t = pa.zeile_band(jb)
+        self.assertIn("1s-1g 3: 15/0 %, ±10 % −2/+0", t)
+        self.assertIn("keine Zeile 1: 20 %; unplausibel 1: 60 %; alt 1: 20 %", t)
+        # gemessene Runden ohne die neuen Felder (vor der Erweiterung) zählen nicht und stören nicht
+        aj["gemessen"]["900"] = {"ziel_stand": 1, "ohne_ziel_preis": 0, "h": {k: {"neu": {}, "alt": {}} for k in pa.KATEGORIEN}}
+        self.assertEqual(pa.je_band(aj)["runden"], 1)
+        self.assertEqual(pa.auswerten(aj)["runden"], 2)
