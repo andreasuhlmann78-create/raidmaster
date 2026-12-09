@@ -12437,3 +12437,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Gegen gestern fällt keine Fallzahl der Tabelle. 2:1:a 590 -> 607 nur durch MT-07a-Behebung (d042b467; gestriger Datensatz nachgerechnet = 607).
     Kern gilde 50 -> 48 Zellen und kleinere Kern-n: Alterung nach Kern-Gewicht (14/30 Tage), belegt (0 von 3 279 Rohzähler-Tagen gefallen) – kein Befund.
     KERN-ABGLEICH 08.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand) – kein Befund.
+>>> MT-Prüfung 09.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:39) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-09-0544-markt-tabellen.txt. Tests 22/22, 27/27, 6/6; beide Werkzeuge rc 0 (mit 14-GB-Auslagerung;
+    ohne: rc 137 OOM, wie MT-04a..08). Neue Fassung lädt (lupa), 11 501 Bytes, keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 49 Zellen (79),
+    p 0..1, n >= 30 – ok. 52 Dateien, alle 4 Rechner, dieselben Pfade wie gestern, keine fehlt (aktuell/ und tage/08.12. neu hochgeladen, datenBis 08.12. 22:31).
+    Unter 16.11. weiter 5 Zellen: Entzaubern 2:4:a 1279 -> 840, 2:1:a 750 -> 607; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9; Verkauf de:1 11 -> 2.
+    Gegen gestern fällt keine Fallzahl der Tabelle (neu: Entzaubern 2:9:a n 12; Verkauf misc/consum/cloth wachsen; Kaufen darüber 91 -> 94).
+    Wellen = gestern (angefangener Tag 08.12. zählt nicht, Fenster endet am 07.12.) – kein Befund.
+    KERN-ABGLEICH 09.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand) – kein Befund.
