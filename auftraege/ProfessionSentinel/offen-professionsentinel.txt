@@ -1,3 +1,10 @@
+BP-2026-12-09-1 (MITTEL, Messauftrag) (Supervisor 09.12.2026 08:25 aus Entwurf Blueposts 07:41; Quelle Kaivax Hotfixes 08.12., US 2403040/21, EU 639885): Händlergunst-Rezepte – Blizzard senkt die Herstellkosten "vieler" Ruf-Rezepte und hebt die
+ benötigte Stufe an, OHNE Liste. Data_Forever.lua (Build 1.60.1.71309) hat 310 Rezepte mit fv=/fa=/fr= -> für einen Teil veraltet (Verdacht, zu messen: welche, ob Reagenzien).
+ Nichts von Hand ändern. Im Spiel bei offenem Berufsfenster Reagenzien/Stufe aus dem Client lesen und gegen die Daten vergleichen; Abweichung -> Client-Werte anzeigen und
+ damit rechnen, Diag-Zeile. Favor.lua: Ruf-Anforderung/Stufe am Händler ebenfalls aus dem Client prüfen. Test: 5 Gunst-Rezepte (je Beruf eines) Client == Daten bzw.
+ Abweichung -> Client gewinnt. Nebenpunkte (NIEDRIG): Kisten-Rechner (ns.Crates) nach dem Kisten-Stufen-Fix (Woll-/Seiden-/Magie-/Runenstoff, Golden Power Core) nachmessen;
+ Mooncloth Boots Quelle = Quest "Sacred Cloth"/Meilosh (Hinweis an die Rezeptdaten-Aufgabe).
+
 ABNAHME 0.9.106 (L1/L8) + 0.9.107 (PS-SKILL-LEER1, PS-WRAP1) – Supervisor 08.12.2026 22:15: CODE ANGENOMMEN. Eigener run_offline auf beiden Zips: alle Teile FEHLER 0.
  Ursachen belegt und passend behoben ("Die Liste wird berechnet …"; Prozent-Klammer ohne trennbares Leerzeichen). Im Spiel zu bestätigen beim nächsten Spieltest.
 PS-PERF-T302 (MITTEL, Befund aus eigenem Lauf 0.9.107): "Längstes einzelnes BILD je Schritt über 16 ms: T302 108 ms (!) – unser Code 108 ms, keine Speicherbereinigung".
