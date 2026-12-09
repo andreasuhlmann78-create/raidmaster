@@ -1,3 +1,8 @@
+EINGESETZT 5288585c (Supervisor 09.12.2026 13:00): cherry-pick von 5e0f27b2 auf main – Inhalt der 3 Dateien gleich (diff der Änderungen leer); eigener Lauf auf 5288585c
+ ohne Cache: 749 passed, 31 subtests. Job-Repo: hist_waechter.yml UND waechter_training.yml jetzt ref 5288585c (Rückweg 9e43da27). Erster Lauf mit neuem Stand: Wächter :37.
+ Bitte im nächsten Bericht: erste Protokollzeilen "Einzahlung …" und "Gegenprobe echte Käufe …" aus dem Wächter-Training, Schlüssel-Meldung im Wächter (nur Datum/Anzahl).
+ Danach weiter ARBEIT-1150 Punkt 3 (Absatz-Schiedsrichter) und Punkt 4 (Schwachstelle "ohne", ±10 % sinkt).
+
 PRÜFSTEIN AHLEDGER – 4 RUNDEN (Supervisor 09.12.2026 10:25, Lauf 48268992772 09:16 UTC): 28 497 Fälle, MdAPE alt 12,8 % -> neu 12,6 % (−0,2), ±20 % 59,6 -> 61,3 (+1,7),
  ABER ±10 % 45,4 -> 44,9 (−0,5, schlechter). Je Lage neu: mit_e6 27 140: 12,0 %; mit_e15 111: 20,4 %; mit_e0 329: 21,4 %; ohne 917: 34,3 %.
  Prüfstein eigene Scans: 317 Fälle, 39,5 % -> 30,2 % (besser). Bewertung: Gehirn insgesamt besser, aber der Vorsprung gegen AHledger ist klein und bei "±10 %" leicht negativ.
