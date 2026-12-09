@@ -1,0 +1,79 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 51,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796826100-521a58",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796826100,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 23,
+     "p": [
+      54,
+      69.6,
+      54.3,
+      68.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 14,
+     "p": [
+      53.6,
+      64.6,
+      53.2,
+      65.6,
+      52.1,
+      66.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 9,
+     "p": [
+      51.1,
+      69.4,
+      51.4,
+      67.3,
+      52.1,
+      66.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
