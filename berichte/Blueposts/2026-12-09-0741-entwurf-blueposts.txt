@@ -1,0 +1,86 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe "Blueposts", Lauf 09.12.2026 07:41 MEZ (06:41 UTC). Letzter Stand: 08.12.2026 21:50 MEZ.
+Quellen: Hotfix-Post US 2403040/21 DIREKT gelesen (Blizzard-Forum, Titel jetzt "WoW: Forever Hotfixes - December 8, 2026"),
+gegengeprüft mit bluetracker.gg (EU 639885, Kopie 09.12. 01:14 UTC, gleicher Inhalt) und Wowhead-Bluetracker (Suchtreffer).
+Kategorie US 352 (Bug Report) direkt gelesen: am 08./09.12. nur Kaivax im Hotfix-Thread als Staff sichtbar.
+Keine Schwere HOCH. Nichts zu Auktionshaus, Einzahlung, Post, Händler-Verkaufspreisen, Addon-API/Interface, Chat, Gilde,
+Raid-Öffnung/Wartung, Schliesskassetten-Fix oder Rückkehr der Schurkengifte zu BoE.
+
+NEUER POST
+A) Kaivax #21, "WoW: Forever Hotfixes – December 8, 2026", 09.12.2026 01:09 UTC (US-Datum 08.12.)
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/2403040/21
+   (EU: https://eu.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-8-2026/639885)
+   In eigenen Worten:
+   - BERUFE / HÄNDLERGUNST (Merchant's Favor):
+     * Allgemein: Herstellkosten vieler Ruf-Rezepte "deutlich gesenkt", Rufgewinn erhöht, benötigte Stufe an die
+       Berufsstufe angepasst (erhöht). WELCHE Rezepte und welche Mengen: im Post NICHT genannt.
+     * Craftsman's Writs: jetzt einmalige Quests statt täglich. Geselle 175 Ruf (vorher 75), bis 1g (50s);
+       Experte 225 (125), bis 2g50s (1g), neu ab Stufe 20; Fachmann 300 (200), bis 6g (2g), neu ab Stufe 35.
+     * Neue einmalige Quests bei Dokimi / Marcy Baker: "You're Hired!" (nach "Shipping Label", 3 gefüllte Waylaid
+       Crates; 3000 Ruf, 25 Händlergunst, Sealed Journeyman Writ) und "Special Deliveries" (3 Writs; 4000 Ruf,
+       30 Händlergunst, Wahl Sealed Journeyman/Expert/Artisan Writ).
+     * Waylaid Crates und Writs etwas häufiger. Fehler behoben: Woll-, Seiden-, Magie-, Runenstoff und Golden Power
+       Cores gaben eine zu tiefe Kisten-Stufe.
+     * Ingenieur: Bauplan Gyrofreeze Ice Reflector wieder bei Xizzer Fizzbolt. Leder: Muster Stormshroud Pants wieder bei
+       Leonard Porter / Werg Thickblade. Schneider: Mooncloth Boots werden mit Quest "Sacred Cloth" richtig gelernt
+       (fehlt es: bei Meilosh ab Schneiderei 240 neu lernen).
+   - Klassen: Jäger-Begleiter Trefferchance aus Fernkampf-Treffer, Leben +25 %, Nahkampfschaden -20 %, Tier heilen +25 %,
+     Summon Hawk Fix. Hexenmeister-Diener Leben +25 %, Schaden -20 %, Lebenslinie +25 %. Paladin/Hexenmeister
+     Lehrling-Reiten-Fix (Stufe 40). Untote: Berührung des Grabes 4 % statt 5 %, Heilung +25 %.
+   - Gegenstände: viele Heil-/Absorbeffekte +25 % (u. a. Gesundheitsstein, Manna-Kekse, Ankh of Life, Recombobulator),
+     Lesser Arcanum of Constitution +50 %; Fixes Iceblade Hacker, Warblade of Caer Darrow, Dreadfrost Saber,
+     Defias Enforcer's Garb, Revelation-Verzauberung.
+   - Quests: Dokumentenkiste "More Valuable Than Gold" jetzt BoP; Moonsilver Blade (Paladin "Old Fire-Eye") nicht mehr
+     an Händler verkaufbar (Ersatz bei Ott, Tarrens Mühle); Symbol of Life Ersatz zuverlässiger.
+
+BEWERTUNG JE PROJEKT (Vorschläge – Supervisor entscheidet, ob sie in offen-*.txt kommen)
+
+1) ProfessionSentinel – BP-2026-12-09-1 (MITTEL, Messauftrag – sonst falsche Herstellkosten/Gewinne bei Gunst-Rezepten)
+   Data_Forever.lua (build 1.60.1.71309, erzeugt 08.12. 06:22 UTC) hat 310 Rezepte mit fv=/fa=/fr= (Gunst-/Ruf-Rezepte,
+   z. B. Z. 1350 Enchant Gloves – Holy Power). Blizzard senkt die Herstellkosten "vieler" davon und hebt die Stufen an –
+   ohne Liste. Diese Daten sind damit für einen Teil der Rezepte VERALTET (Verdacht, zu messen: welche Rezepte, ob
+   Reagenzien oder Gunst-Preis gemeint sind – "crafting costs" spricht für Reagenzien).
+   Lösung: nichts von Hand ändern. Nächster Lauf "ProfessionSentinel Rezeptdaten-Update" mit neuem Client-Build
+   (nach 1.60.1.71309) vergleicht alle fv-Rezepte (Reagenzien, Stufe); im Spiel die Reagenzien beim offenen Berufsfenster
+   aus dem Client lesen und gegen die Daten prüfen (Abweichung im Diagnose-Log melden). Favor.lua liest Gunst-Kosten
+   schon am Händler (GetMerchantItemCostInfo) – Ruf-Anforderung (fr) und Stufe dort ebenfalls aus dem Client prüfen.
+   Test T-BP-2026-12-09-1: für 5 Gunst-Rezepte (je Beruf eines) Reagenzien Client == Data_Forever.lua; bei Abweichung
+   zeigt das Addon die Client-Werte und rechnet die Kosten daraus.
+   Nebenpunkte (NIEDRIG): Craftsman's Writs jetzt einmalig mit neuen Ruf-/Gold-Werten und Stufen 20/35 – ProfessionSentinel
+   kennt Writs bisher nicht (grep: kein Code), kein Fehler. Neue Quests geben 25/30 Händlergunst + Sealed Writs ->
+   Gunst-Planer (Favor.lua F.GOALS, "noch X Gunst") könnte sie als Quelle nennen (Wunsch, kein Auftrag).
+   Kisten-Stufen-Fix (Stoffe/Golden Power Core) ist serverseitig; Kisten-Rechner (ns.Crates, Data_Forever.lua Z. 2339)
+   nachmessen, ob Gunst je Kiste für diese Bündel noch stimmt.
+   Gyrofreeze Ice Reflector (Xizzer Fizzbolt) und Stormshroud Pants (Porter/Thickblade): Händler stehen schon in den
+   Daten (Z. 1107, Z. 957) -> stimmt jetzt wieder, kein Auftrag. Mooncloth Boots (Z. 994): Quelle leer ({}), Quelle ist
+   Quest "Sacred Cloth"/Meilosh – nur Hinweis an die Rezeptdaten-Aufgabe.
+
+2) AHSentinel – BP-2026-12-09-2 (NIEDRIG, nur beobachten/messen; Hinweis, kein Code)
+   - Gunst-Rezepte billiger + Kisten häufiger + Kisten-Fix: Verdacht auf mehr Nachfrage nach Woll-/Seiden-/Magie-/Runenstoff
+     und Golden Power Core ab 09.12. 01:09 UTC – Preisdaten der nächsten Tage nicht als Ausreisser verwerfen.
+   - Bauplan Gyrofreeze Ice Reflector und Muster Stormshroud Pants wieder beim Händler kaufbar -> AH-Preise dieser
+     Rezept-Gegenstände dürften fallen (Händlerpreis als Obergrenze).
+   - Writs geben mehr Gold (bis 1g / 2g50s / 6g, einmalig) – Gold-Quelle, für Buchhaltung ohne Einfluss.
+
+3) LevelPilot – BP-2026-12-09-3 (NIEDRIG, Hinweis)
+   Neue einmalige Quests "You're Hired!" / "Special Deliveries" (Dokimi/Marcy Baker); Writs jetzt einmalige Quests mit
+   Stufe 20/35; Paladin/Hexenmeister Lehrling-Reiten-Fix. Nur falls LevelPilot Quests/Reiten führt.
+
+4) ThreatSentinel – (NIEDRIG, Hinweis) Jäger- und Hexenmeister-Begleiter: Nahkampfschaden -20 %, Leben +25 % -> weniger
+   Begleiter-Bedrohung. ThreatSentinel liest Bedrohung aus dem Client (siehe BP-2026-12-08-1) -> kein Auftrag.
+
+5) BuffSentinel – (NIEDRIG, Hinweis) Nur Werte (Gesundheitsstein/Heileffekte +25 %), keine neuen Buffs -> kein Auftrag.
+
+6) RaidMaster / Discord – nichts Neues. Raid-Öffnung 09.12. 15:00 PST / 10.12. 00:00 MEZ unverändert; kein Blue-Post zu
+   Wartung oder Verschiebung bis 06:41 UTC.
+
+NICHT ÜBERNOMMEN
+- "Hunter Community Pulse: 12/8" (im Hotfix-Thread verlinkt) – Inhalt nicht gelesen, Klassen-Forum; Jäger-Diskussion,
+  nichts für Addons erwartet. Abendlauf: nachsehen, ob Blue.
+- "Skinning broken" (verlinkt) – Spieler-Thema, keine Staff-Antwort gefunden.
+
+VORMERKUNGEN
+- Raid-Öffnung 10.12. 00:00 MEZ -> Abendlauf 09.12. und Morgenlauf 10.12.: Hotfix-/Wartungs-Posts zur Öffnung.
+- Schliesskassetten-Fix, Rückkehr Schurkengifte/Blendungspulver zu BoE: weiter nicht gemeldet.
+- Neuer Client-Build nach 1.60.1.71309 (Gunst-Rezepte): für ProfessionSentinel-Rezeptdaten-Update.
