@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4095, Knoten 1564, zusammenhängende Teile 27
+- Wegstücke 4100, Knoten 1564, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1496 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -357,11 +357,11 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 663, Knoten 565, zusammenhängende Teile 6
+- Wegstücke 670, Knoten 613, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 475 Knoten, Bereich 39–79 / 17–39
+  - Teil 1: 513 Knoten, Bereich 39–79 / 17–46
   - Teil 2: 66 Knoten, Bereich 58–60 / 41–65
-  - Teil 3: 16 Knoten, Bereich 52–53 / 38–46
+  - Teil 3: 26 Knoten, Bereich 34–40 / 52–63
   - Teil 4: 4 Knoten, Bereich 65–66 / 33–33
   - Teil 5: 2 Knoten, Bereich 62–62 / 34–34
   - Teil 6: 2 Knoten, Bereich 60–60 / 39–40
@@ -391,6 +391,19 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
   - Teil 4: 3 Knoten, Bereich 65–65 / 8–8
   - Teil 5: 1 Knoten, Bereich 65–65 / 7–7
 
+## Un'Goro-Krater (1449)
+
+- Wegstücke 54, Knoten 284, zusammenhängende Teile 27
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 106 Knoten, Bereich 46–75 / 13–33
+  - Teil 2: 48 Knoten, Bereich 39–53 / 56–68
+  - Teil 3: 17 Knoten, Bereich 59–64 / 21–29
+  - Teil 4: 11 Knoten, Bereich 37–40 / 24–28
+  - Teil 5: 9 Knoten, Bereich 70–72 / 64–68
+  - Teil 6: 8 Knoten, Bereich 57–58 / 48–51
+  - Teil 7: 7 Knoten, Bereich 74–76 / 38–40
+  - Teil 8: 7 Knoten, Bereich 74–75 / 59–64
+
 ## Moonglade (1450)
 
 - Wegstücke 6, Knoten 49, zusammenhängende Teile 1
@@ -411,7 +424,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2274, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2275, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1294,3 +1307,6 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 3537 | 1424 | 55.4,34.7 -> 57.9,19.6 | 15.3 % | deutlich falsch |
 | 7406 | 1434 | 28.4,76.4 -> 28.3,76.3 | 0.1 % | klein |
 | 260873 | 1434 | kein Ort im Datenpaket -> 28.3,76.2 | - | fehlt im Datenpaket |
+| 9118 | 1449 | 45.5,8.7 -> 45.6,8.6 | 0.1 % | klein |
+| 9270 | 1449 | 44.0,7.1 -> 44.0,7.3 | 0.2 % | klein |
+| 9274 | 1449 | 43.6,7.2 -> 43.6,7.1 | 0.1 % | klein |
