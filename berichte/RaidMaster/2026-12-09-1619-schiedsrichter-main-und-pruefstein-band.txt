@@ -1,0 +1,45 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 09.12.2026 16:19 · (A) Schiedsrichter auf main + Pin-Vorschlag · (B) erste Zeilen mit 5288585c · (C) PRÜFSTEIN-BAND (freigegeben 14:10)
+Stand: (A) auf main; (C) umgesetzt, zur Prüfung.
+
+(A) ABSATZ-SCHIEDSRICHTER AUF MAIN (Abnahme ff9d5dad)
+ - main ecacd50b = cherry-pick -x von 6dafbd44; Diff gegen 6dafbd44 in RaidMasterUploader/ leer.
+ - Suite ohne Cache: 756 bestanden, 31 Untertests. Geschützter Push.
+ - PIN-VORSCHLAG Job-Repo: waechter_training.yml 5288585c -> ecacd50b. Rückweg 5288585c.
+   - hist_waechter.yml darf auf ecacd50b mitgehen (hist_waechter.py unverändert seit 2.3.45) oder bei 5288585c bleiben.
+ - Achtung Laufzeit: der Lauf 13:39 UTC mit 5288585c dauerte 86,8 s (lokal 15 s) und hatte eine Speicher-Spitze von 199 MB.
+   - Verdacht, zu messen: das Lesen der 4 Uploads über die GitHub-Schnittstelle (je ~20–60 MB entpackt).
+   - Mit dem Schiedsrichter kommt das Lesen der passenden Verlauf-Stände dazu (höchstens ~60 Stunden-Dateien).
+   - Zeitlimit 30 Min. ist weit weg. Ich lese die Laufzeit des ersten Laufs mit ecacd50b nach.
+
+(B) ERSTE ERGEBNISSE MIT 5288585c (Bitte 3fe23922) – aus waechter_training.json im Daten-Repo, Lauf 09.12. 13:39 UTC (Wächter-Takt "wechsel")
+ - Einzahlung: aus Händlerpreisen, 10'663 Items. Fälle mit Händlerpreis 358'965, ohne 4 (Rückfall 0,10 × W).
+ - Gegenprobe echte Käufe: 1'229 Käufe. Gleiche Tabelle wie lokal gemessen (Bericht 1517):
+   - entzaubert/ohne Reihe 970, entzaubert/verkauft 199;
+   - lager, nie abgelaufen 48 + 2;
+   - nicht verkauft: ohne Reihe 6, unbekannt 2, verkauft 1;
+   - verkauft (Zeit unbekannt) 1.
+ - heute (q ≤ 0,50): 1'595 Käufe, Gewinn je Gold 72,5 %. Laufzeit 86,8 s, Spitze 199 MB.
+ - Schlüssel-Meldung im Wächter: keine (richtig). stand.json: 2 Rechner mit 2.3.45, Ablauf 2027-02-09; 2 Einträge noch 2.3.44.
+   Erste Meldung (≤ 30 Tage) am 10.01.2027, sie nennt nur Datum und Anzahl Rechner.
+
+(C) PRÜFSTEIN-BAND – pruefung/pruefstein-band 2e4def6e (auf main ecacd50b). Nur Messung, Werte unverändert.
+ - pruefstein_ahl.runde merkt als 4. Feld die Art bei "ohne": z = keine AHledger-Zeile, u = minBuyout unplausibel, m = Zeile ohne minBuyout.
+   Ältere Runden mit 3 Feldern zählen als "?" (kein Fehler, Test).
+ - messen() schreibt je Runde zusätzlich:
+   - "hb": Lage × Preisband. Band nach dem Wert zur Vorhersagezeit: alt, sonst neu. Häufigkeiten in 1-%-Stufen, AUFgerundet, damit "±10 %" exakt bleibt.
+   - "pm10": ±10 % verloren/gewonnen je Lage × Band.
+   - "oa": "ohne" je Art.
+   - Die bestehenden Häufigkeiten "h" (0,1-%-Stufen) sind unverändert (Gegenprobe).
+   - Speicher je Runde: höchstens 16 Zellen × 2 × 101 Stufen + 4 × 101.
+ - Auswertung je_band(): meta.pruefstein_ahl.je_band, dazu eine eigene Protokollzeile, z. B.
+   "Prüfstein je Preisband (N Runden, nur Messung): mit_e6 neu/alt 1s-1g n: 13/14 %, ±10 % −414/+423; … | ohne: keine Zeile n: 27 %; unplausibel n: 57 %; …".
+   - Es zählen nur Runden, die NACH dem Einsatz gemessen wurden (ältere haben die Felder nicht).
+ - Tests: test_pruefstein_ahl.py: neue Klasse Band (2 Tests, mit Grenzfall genau 10 %), 2 bestehende auf das 4. Feld angepasst. Suite 758 bestanden.
+ - 11 Gegenproben, 10 rot:
+   - abrunden statt aufrunden; Grenze 10 % falsch; gewonnen fehlt; Band nach neu; alte Runden als z;
+   - unplausibel nicht erkannt; alte Runden gezählt; bestehende Häufigkeit verändert; Zeile nicht protokolliert; je_band nicht in meta.
+   - Eine ist gleichwertig ("Art auch bei mit"): bei "mit" ist die Art immer leer.
+ - Einsatz: betrifft den Gehirn-Lauf (ahledger.yml, Pin 7de47e97). Nach Annahme cherry-pick auf main, dann Pin-Vorschlag ahledger.yml.
+   Die Werte des Gehirns bleiben bitgleich: nur Journal, meta und eine zusätzliche Protokollzeile.
+
+NÄCHSTES: PREIS-DB1 Schritt 3 (preisdb.py auf Prüfzweig preisdb1), Kandidaten aus Punkt 4 erst nach ≥ 3 Runden mit PRÜFSTEIN-BAND.

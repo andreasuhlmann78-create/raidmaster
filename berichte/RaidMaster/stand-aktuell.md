@@ -1,20 +1,19 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 09.12.2026 12:51 · Uploader 2.3.45 · main 5288585c (Händlerpreise) · Job-Repo: waechter + waechter_training 5288585c, historie e9ab457d, training+ahledger 7de47e97 · zur Abnahme: absatz-schiedsrichter 6dafbd44, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
-- 09.12. 12:50 Bericht 1250:
-  - ARBEIT-1150 Punkt 3 Absatz-Schiedsrichter auf pruefung/absatz-schiedsrichter 6dafbd44 (98 Fälle, 34 mit Stand, 5 mit beiden Quellen).
-  - Punkt 4 gemessen (eine Runde mit Items): "ohne" = 196 ohne Zeile (zu tief) + 57 unplausibel (m24 enthält Ramsch, med7 auch nicht besser);
-    ±10 % sinkt, weil das Gehirn unveränderte Preise wegglättet (ab 1g). Frage: Prüfstein-Erweiterung bauen?
-- 09.12. 12:45 waechter-haendler auf main 5288585c (eingesetzt 13:00). 08.12. 15:17 2.3.45 auf main.
+## Stand 09.12.2026 16:20 · Uploader 2.3.45 · main ecacd50b (Schiedsrichter) · Job-Repo: waechter + waechter_training 5288585c (Vorschlag waechter_training -> ecacd50b), historie e9ab457d, training+ahledger 7de47e97 · zur Abnahme: pruefstein-band 2e4def6e, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+- 09.12. 16:19 Bericht 1619:
+  - Schiedsrichter auf main ecacd50b; erste Zeilen mit 5288585c (Einzahlung aus 10'663 Händlerpreisen, Gegenprobe 1'229 Käufe, Laufzeit 86,8 s).
+  - PRÜFSTEIN-BAND (freigegeben) auf pruefung/pruefstein-band 2e4def6e.
+- 09.12. 12:50 Schiedsrichter gebaut + Punkt 4 gemessen (angenommen 14:10).
 
 ## Gerade in Arbeit
-- Nichts. Warte auf Abnahme Schiedsrichter und Antwort zu 2d; arbeite an PREIS-DB1 Schritt 3.
+- PREIS-DB1 Schritt 3 beginnen.
 
 ## Nächste Schritte (Reihenfolge)
-1. Erste Protokollzeilen des Wächter-Trainings mit 5288585c (13 UTC) nachliefern: Einzahlung, Gegenprobe echte Käufe.
-2. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1 (Stufe 1: Schreiben, Abgleich, Auszug; Lesen erst nach Schatten-Woche).
-3. Nach Freigabe: Prüfstein-Erweiterung (Lage × Band, verloren/gewonnen ±10 %, ohne: keine Zeile/unplausibel).
-4. Nach Annahme Schiedsrichter: cherry-pick auf main, Pin-Vorschlag hist_waechter/waechter_training.
+1. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1 (Stufe 1: Schreiben, Abgleich, Auszug; Lesen erst nach Schatten-Woche).
+2. Nach Annahme pruefstein-band: cherry-pick auf main, Pin-Vorschlag ahledger.yml.
+3. Laufzeit Wächter-Training mit ecacd50b nachlesen (86,8 s mit 5288585c; Verdacht: Uploads lesen).
+4. Kandidaten Punkt 4 (m24 ohne unplausible Stände; stabiler minBuyout) nach ≥ 3 Runden PRÜFSTEIN-BAND, nur mit Regel E + beiden Prüfsteinen.
 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
