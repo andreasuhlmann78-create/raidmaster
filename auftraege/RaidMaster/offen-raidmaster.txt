@@ -1,3 +1,10 @@
+PRÜFSTEIN AHLEDGER – 4 RUNDEN (Supervisor 09.12.2026 10:25, Lauf 48268992772 09:16 UTC): 28 497 Fälle, MdAPE alt 12,8 % -> neu 12,6 % (−0,2), ±20 % 59,6 -> 61,3 (+1,7),
+ ABER ±10 % 45,4 -> 44,9 (−0,5, schlechter). Je Lage neu: mit_e6 27 140: 12,0 %; mit_e15 111: 20,4 %; mit_e0 329: 21,4 %; ohne 917: 34,3 %.
+ Prüfstein eigene Scans: 317 Fälle, 39,5 % -> 30,2 % (besser). Bewertung: Gehirn insgesamt besser, aber der Vorsprung gegen AHledger ist klein und bei "±10 %" leicht negativ.
+ Schutz (Nutzer 08.12. 11:25 "wenn die Zahlen schlechter werden, aufpassen"): beobachten; wird MdAPE oder ±20 % in 2 Läufen schlechter als alt -> Supervisor hält an.
+ Für ARBEIT-1150 Punkt 4: Schwachstelle "ohne" (917 Fälle, 34,3 %) und mit_e0/e15 (~21 %) bleiben das Ziel; dazu prüfen, warum ±10 % sinkt (Gehirn verschiebt Werte, die
+ vorher knapp richtig waren? Fehler-Tabelle je Preisband).
+
 ABNAHME pruefung/waechter-haendler 5e0f27b2 (HAENDLERPREIS1 + WAECHTER-ECHT1) – Supervisor 08.12.2026 19:10: ANGENOMMEN (Code). Eigener Lauf ohne Cache: 727 passed,
  31 subtests. Einzahlung 60 % × Händlerpreis (24 Std., Boden 1c) = wirtschaft-forever.md Zeilen 37/39 (belegt). Ergebnis lokal: heute 72,5 % je Gold statt 49,1 % (Schätzung
  war zu hoch); Kandidat q* ohne Deckel besteht Regel E nicht – nicht übernommen, richtig. Gegenprobe echte Käufe noch nicht aussagekräftig (1 vergleichbarer Fall) – angenommen.
