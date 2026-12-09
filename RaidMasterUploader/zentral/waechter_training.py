@@ -45,6 +45,7 @@ import daten  # noqa: E402
 import hist_train as ht  # noqa: E402
 import historie as hi  # noqa: E402
 import training  # noqa: E402
+import schiedsrichter  # noqa: E402
 import upload  # noqa: E402  (nur die Speichergrenze wie TRAIN-SPEICHER und das Lesen von klassen.json; nichts davon wird geändert)
 
 ZWEIG, DATEI = "waechter-training", "waechter_training.json"
@@ -565,14 +566,22 @@ def lauf(api, clock=time.time, log=print) -> str:
     t0 = clock()
     alt = lies_alt(api)
     kl = klassen_lesen(api, log)
+    sr = schiedsrichter.Sammlung()
     try:
-        up = upload.lies(api, lambda x: log("Wächter-Training: " + x))
+        up = upload.lies(api, lambda x: log("Wächter-Training: " + x), je_text=sr.nimm)
     except MemoryError:
         raise
     except Exception as e:  # noqa: BLE001 – ohne Uploads: Rückfall-Einzahlung, keine Gegenprobe; das Training läuft weiter
         log(f"Wächter-Training: Uploads nicht lesbar ({type(e).__name__}) – Einzahlung ohne Händlerpreise.")
         up = None
     erg = rechnen(api, kl, log, up=up)
+    try:                                                                 # AHL-ABSATZ-FILTER1 Weg 3: nur messen, nie ins Gehirn
+        erg["absatz_schiedsrichter"] = schiedsrichter.bewerten(sr.faelle, sr.verh, schiedsrichter.stand_leser(api, log))
+        log(schiedsrichter.zeile(erg["absatz_schiedsrichter"]))
+    except MemoryError:
+        raise
+    except Exception as e:  # noqa: BLE001 – die Messung darf das Training nie aufhalten
+        log(f"Absatz-Schiedsrichter: nicht gerechnet ({type(e).__name__}).")
     erg.update(takt(alt, erg, int(clock())))
     erg.update({"gerechnet": int(clock()), "dauer_s": round(clock() - t0, 1), "speicher_mb": training.speicher_spitze_mb(),
                 "parameter": {"mindestgewinn": MINDESTGEWINN, "gebuehr": GEBUEHR, "schwelle_heute": SCHWELLE_HEUTE, "tage": TAGE_START,
