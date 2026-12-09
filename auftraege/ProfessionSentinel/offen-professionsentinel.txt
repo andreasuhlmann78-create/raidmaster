@@ -1,3 +1,9 @@
+>>> REZEPTDATEN-ENTWURF 09.12. 07:22 (geplante Aufgabe) – vom Supervisor 09.12. 09:25 geprüft und FREIGEGEBEN zum Zusammenführen:
+ Branch entwurf-2026-12-09 (3d0b91e, Basis main 5b9a8da = 0.9.107, Nachfahre von main), 11 Dateien 26+/18−. Einzige inhaltliche Änderung: Händler-Verkaufspreis von
+ 6 Forever-Zutaten (273125, 273127–273131) 25000 -> 5000 Kupfer. UNABHÄNGIG BELEGT: AHSentinel-Upload des Nutzers 08.12. (vendorPrices aus dem Spiel) = 5000 bei allen sechs.
+ Sonst nur Kopfzeilen (Builds Forever 71346, Retail 71368, QuestieDB 09.12.). PS-Sitzung: als 0.9.108 (bzw. nächste freie Nummer) zusammenführen, addon_check, Discord.
+ CurseForge nur mit OK des Nutzers. Alte Entwurfs-Branches: Löschen nur mit Bestätigung des Nutzers.
+
 BP-2026-12-09-1 (MITTEL, Messauftrag) (Supervisor 09.12.2026 08:25 aus Entwurf Blueposts 07:41; Quelle Kaivax Hotfixes 08.12., US 2403040/21, EU 639885): Händlergunst-Rezepte – Blizzard senkt die Herstellkosten "vieler" Ruf-Rezepte und hebt die
  benötigte Stufe an, OHNE Liste. Data_Forever.lua (Build 1.60.1.71309) hat 310 Rezepte mit fv=/fa=/fr= -> für einen Teil veraltet (Verdacht, zu messen: welche, ob Reagenzien).
  Nichts von Hand ändern. Im Spiel bei offenem Berufsfenster Reagenzien/Stufe aus dem Client lesen und gegen die Daten vergleichen; Abweichung -> Client-Werte anzeigen und
