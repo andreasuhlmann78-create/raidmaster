@@ -7,6 +7,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 09.12.2026
+- 12:41 Stunden-Wache des Supervisors beenden, wenn alles gut läuft (beendet 12:45).
+
 ## 08.12.2026
 - 19:06 AHS-Dauerbetrieb endet: laufende Version fertig bringen, dann Wecker aus und Pause bis zum nächsten Anstoss.
 - 18:50 CurseForge heute nichts hochladen (AHS-Spieltest erst fertig; geprüfte Version an einem nächsten Tag um 18:00).
