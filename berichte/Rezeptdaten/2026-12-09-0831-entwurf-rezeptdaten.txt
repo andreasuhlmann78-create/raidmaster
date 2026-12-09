@@ -1,0 +1,78 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update», Lauf 09.12.2026 07:22 (MEZ)
+Geplante Version: 0.9.108 (höchste veröffentlichte: 0.9.107 – GitHub-Release v0.9.107,
+announce/professionsentinel__professionsentinel-0.9.107.md; 0.9.108 ist nirgends veröffentlicht, um 08:31 nochmals geprüft)
+Branch: entwurf-2026-12-09 im ProfessionSentinel-Repo, Commit 3d0b91e (Basis main 5b9a8da = 0.9.107)
+NICHT auf main, kein Release, nichts in announce/ oder download/ (Vorrang-Regel, Entscheid 14.11. 08:55).
+Der Entwurf vom 08.12. (entwurf-2026-12-08, 4c97df3) ist bereits in main (a4cfdfa, 0.9.105); alle älteren Entwurfs-Branches
+(entwurf-2026-11-24 bis -12-08) können gelöscht werden.
+ACHTUNG Versionsnummer: Erscheint vor dem Zusammenführen eine 0.9.108 der ProfessionSentinel-Sitzung, muss dieser Entwurf eine
+Nummer höher (nur TOC x4, Core.lua ns.VERSION, CHANGELOG-Überschriften EN/DE).
+
+1. Datenstand dieses Laufs
+- Clients: Forever 1.60.1.71346 (main: 71309), Era 1.15.9.71313 (unverändert), Retail 12.1.7.71368 (main: 71319)
+- QuestieDB: 34d557b vom 09.12.2026 (main: 83878a6 vom 07.12.)
+- report.md (nur Forever): "No changes since the last run." CHANGES=0. Client-Rezepte Forever 2495.
+  (report.md erfasst nur neue Rezepte/Quellen gegen den Snapshot – keine geänderten Gegenstandswerte. git diff zeigt eine
+  inhaltliche Änderung ausser den Kopfzeilen, darum Schritt 5 statt 4.)
+- Rezepte: Forever 2316, Era 1267, Retail 10173 – alle unverändert.
+- Era und Retail: nur Kopfzeilen (Build, QuestieDB, Datum). Retail-Vollständigkeit: bp= in Data_Retail.lua 4244 = main 4244.
+- pipeline/state/snapshot.json: nur Stand-Zeile.
+
+2. Inhalt gegenüber main 0.9.107 (einzige inhaltliche Änderung)
+WoW Forever – ns.Items Spalte 3 (Händler-Verkaufspreis, P.VendorSell) 25000 -> 5000 Kupfer (2g 50s -> 50s) bei sechs Gegenständen:
+  273125 Lichs Zeigefinger, 273127 Golemherz, 273128 Funke des Schöpfers, 273129 Essenz der Anarchie, 273130 Untoter Motor,
+  273131 Schreie in Flaschen.
+  Beleg: wago.tools wowf ItemSparse (Build 1.60.1.71346) SellPrice = 5000, BuyPrice = 20000, Qualität 2 bei allen sechs.
+  Das sind die Hauptzutaten der «Lager aufschlagen»-Rezepte (z. B. 1263078 Alchemielaboratorium, 1263073 Meisterschmiede,
+  1263082 Arkane Schmiede, 1263083 Werkbank des Anarchisten, 1263079 Nähmaschine, 1263080 Webstuhl).
+  Spalte 4 (Händler-Kaufpreis) bleibt 0 und Spalte 5 (farmbar) 0 – beide unverändert gegenüber main.
+  Folge im Addon: nur der Händler-Verkaufswert dieser Zutaten sinkt; Einkaufswege und Rezeptkosten sonst unverändert
+  (Verdacht, nicht getrennt im Client gemessen).
+Zählung neu: Rezepte 0 / Quellen 0 / Händler 0 / Drops 0 / Lehrer 0 / geänderte Stufen 0 in allen drei Spielversionen;
+geänderte Gegenstandswerte: Forever 6.
+Interface-Nummern unverändert (Retail weiter 12.1.7 -> 120107; Forever 16001; Era 11509, 11508).
+Nicht geändert: README.md "## Features (0.9.68)" – steht nicht auf der Vorversion 0.9.107, darum belassen.
+
+3. Prüfungen
+3a) Lua 5.1 (lupa.luajit21, loadstring, ns.RecipeRows), vor und nach dem Versionswechsel: Forever 2316, Era 1267, Retail 10173
+    Rezepte, kein Einbruch; 0 Zeilen gelb > grün oder grün > grau; ns.Trainers[165] Forever 31, Era 30; ns.Crates Forever 30. OK
+3b) python3 -I tests/run_smoketest.py: Exit 0, vor UND nach dem Versionswechsel (Branch-Stand 0.9.108) gleich.
+    DEV LOCK, SELFTEST, GOAL ASK, PLAN, NEW070, AUTOTEST, TODAY, FAVOR je forever/era/retail OK, kein ERROR,
+    check_actions OK ("Aktionen mit Folgen nur in ns.Act").
+    Mock-Testroutine: forever OK 240 · FEHLER 30 · übersprungen 23 · im Client 9; era OK 227 · FEHLER 27 · übersprungen 44 ·
+    im Client 4; retail OK 223 · FEHLER 27 · übersprungen 49 · im Client 3 (gegenüber 08.12. je +2 OK durch 0.9.105–0.9.107;
+    FEHLER-Zahlen unverändert = Attrappen-Grenze, wie bisher).
+    Hinweis Laufzeit: der Smoketest braucht jetzt rund 35 Minuten (etwa 12 je Spielversion) – Verdacht, zu messen, ob das an
+    0.9.106/0.9.107 liegt.
+3c) python3 -I tests/run_offline.py ProfessionSentinel: Exit 0, vor und nach dem Versionswechsel.
+    Nach dem Wechsel: forever 271/302 · 0 Fehler, era 252/302 · 0 Fehler, retail 249/302 · 0 Fehler (vor dem Wechsel 248/302,
+    54 statt 53 "nicht automatisch prüfbar" – dieselbe Schwankung um einen Test wie am 08.12.; Ursache nicht gemessen);
+    Fehlerfenster des Spiels 0; alle Aktionen im Mock abgefangen, keine echte Aktion.
+
+4. CHANGELOG (im Branch)
+EN:
+## 0.9.108
+- WoW Forever: item data updated to client 1.60.1.71346 – the vendor sell price of the six "Make Camp" key reagents (Lich's Index Finger, Golem Heart, Maker's Spark, Essence of Anarchy, Undeath Engine, Bottled Screams) is now 50 silver (before: 2 gold 50 silver)
+- Data sources (QuestieDB) as of 9 Dec 2026; recipes unchanged for all game versions
+DE:
+## 0.9.108
+- WoW Forever: Gegenstandsdaten auf Client 1.60.1.71346 – der Händler-Verkaufspreis der sechs Hauptzutaten für „Lager aufschlagen“ (Lichs Zeigefinger, Golemherz, Funke des Schöpfers, Essenz der Anarchie, Untoter Motor, Schreie in Flaschen) ist jetzt 50 Silber (vorher 2 Gold 50 Silber)
+- Datenquellen (QuestieDB) vom 09.12.2026; Rezepte in allen Spielversionen unverändert
+
+5. Vorbereiteter Discord-Beitrag
+📦 **ProfessionSentinel 0.9.108** – Daten aktualisiert 📚
+
+• **WoW Forever:** Gegenstandsdaten nach dem neuesten Client (1.60.1.71346).
+• **WoW Forever:** Die sechs Hauptzutaten für „Lager aufschlagen“ (Lichs Zeigefinger, Golemherz, Funke des Schöpfers, Essenz der Anarchie, Untoter Motor, Schreie in Flaschen) bringen beim Händler jetzt 50 Silber statt 2 Gold 50 Silber – die Werte im Addon entsprechen wieder dem Spiel.
+• **Datenquellen** vom 09.12.2026; Rezepte für Forever, Classic Era und Retail unverändert.
+
+**Installation:** ZIP unten herunterladen, entpacken und den Ordner **ProfessionSentinel** in `Interface/AddOns` ersetzen. Deine Einstellungen bleiben erhalten.
+
+6. Datenstand-Absatz (python3 -I pipeline/datenstand.py ~/ps-work/library.json 0.9.108)
+**📊 Datenstand**
+Stand: Client-Build 1.60.1.71346 · Quellen vom 09.12.2026 · Addon-Version 0.9.108
+**2316 Rezepte**, davon **1059 neu in WoW Forever**:
+Lederverarbeitung 549 · Schmiedekunst 469 · Schneiderei 438 · Ingenieurskunst 253 · Verzauberkunst 234 · Alchimie 185 · Kochkunst 128 · Erste Hilfe 32 · Bergbau 18 · Überlebenskunst 1 · Angeln 3 · Kräuterkunde 3 · Kürschnerei 3
+Quellen: 800 Rezepte vom Händler · 531 als Drop/Weltdrop · 76 aus Quests · 438 vom Lehrer · bei **479** ist die Quelle noch nicht erfasst (meist neue Forever-Rezepte)
