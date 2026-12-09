@@ -1,0 +1,87 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 09.12.2026 12:50 · ARBEIT-1150 Punkt 3 (Absatz-Schiedsrichter) + Punkt 4 (Schwachstelle "ohne", ±10 % sinkt) + Stand nach Einsatz 5288585c
+Stand: Punkt 3 umgesetzt, zur Prüfung (pruefung/absatz-schiedsrichter 6dafbd44). Punkt 4 nur gemessen, Ursachen mit Zahlen, KEINE Gehirn-Änderung.
+
+0) NACH EINSATZ 5288585c (Bitte 3fe23922)
+ - Erste Protokollzeilen mit dem neuen Stand: noch keine. Der letzte Lauf des Wächter-Trainings im Daten-Repo ist vom 09.12. 09:38 UTC, also vor dem neuen Pin; dort fehlen "einzahlung"/"echt".
+   - Takt: "wechsel" (aufgeholt seit 08.12. 04:58 UTC, Änderung 0,0/0,0 Punkte).
+   - Nächster Wechsel-Lauf: 13 UTC (Wächter :37, 14:37 Zürich). Die Zeilen liefere ich nach, sobald sie im Daten-Repo stehen.
+ - Schlüssel: stand.json zeigt 2 Rechner mit 2.3.45 und "schluessel_ablauf" 2027-02-09 (2 weitere noch 2.3.44).
+   - Noch keine Bot-Meldung, das ist richtig: noch 62 Tage, die erste Meldung kommt am 10.01.2027 (≤ 30 Tage).
+ - Hinweis: waechter.json enthielt "Wächter-Training steht seit 5,0 Std." und danach "läuft wieder". Das war vor dem neuen Pin und ist nur zur Kenntnis.
+
+1) PUNKT 3 – ABSATZ-SCHIEDSRICHTER (AHL-ABSATZ-FILTER1 Weg 3), pruefung/absatz-schiedsrichter 6dafbd44 (auf main 5288585c)
+ a) Daten (aus dem Code von AHS SaleOutcome.lua belegt)
+    - Wahrheit = saleObs.res je Brief "t;o;n;g;d;u" (v verkauft / a abgelaufen / b abgebrochen). Abgebrochene zählen nicht.
+    - Einstellzeit: verkauft = t − d (d zählt ab dem Einstellen, exakt).
+    - Einstellzeit abgelaufen = t − Laufzeit (t = Brief GELESEN – Verdacht: früher eingestellt).
+    - Laufzeit: Seller-Einstellung je Item (Stufe 1/2/3 = 2/8/24 Std.; die meisten Items stehen auf 2 Std.!), sonst 24.
+    - Vorhersage kurz vor dem Einstellen:
+      - AHledger = absatzx10/10 des Verlauf-Stands ≤ 2 Std. davor;
+      - eigen = AHledger ÷ Verhältnis aus ahlAbsatzFilter (Weg 1, Tag des Einstellens oder Vortag).
+    - P(verkauft in der Laufzeit) = P(Poisson(Absatz × L/24) ≥ k) mit k = unsere Stück + Stück vor uns.
+      - "Vor uns" ist 0, wenn wir am/unter dem günstigsten standen, sonst die Menge des Stands (obere Grenze, Verdacht).
+    - Kennzahlen: Brier (kleiner = besser) und Anteil richtig, je Quelle auf DENSELBEN Fällen, dazu AHledger über alle.
+ b) Gemessen lokal auf den Uploads (09.12. 11:38 Zürich) und dem Zweig verlauf
+    - 98 Fälle (76 verkauft, 22 abgelaufen) aus 2 Konten; die doppelten Briefe (gleiches Konto auf 2 Rechnern) zählen einmal.
+    - Mit Verlauf-Stand: 34. Die übrigen 64 wurden vor dem 03.12. 14 UTC eingestellt (vorher gibt es keinen Stundenverlauf).
+    - AHledger über alle 34: Brier 0,176, richtig 79 %, mittleres p 0,81 gegen echt 0,68 – AHledger zu optimistisch.
+    - Beide Quellen: nur 5 Fälle. AHledger Brier 0,199 / eigen 0,182, beide 80 % richtig.
+      - Eigene Verhältnisse gibt es erst seit 08.12. (AHS 0.65.633), darum so wenige.
+    - Das ist ein MESSINSTRUMENT, noch keine Aussage. Die Zahl der Fälle wächst mit jedem Upload; der Wächter-Trainingslauf schreibt sie jedes Mal mit.
+ c) Nicht messbar mit den heutigen Daten: "Zeit bis Verkauf".
+    - d endet beim LESEN des Briefs, nicht beim Verkauf; dazu ~1 Std. Postweg bei Verkäufen.
+    - Messauftrag-Vorschlag an AHS: beim Post-Scan die Verkaufszeit aus dem Brief ableiten (Ablauftage des Briefs -> Sendezeit) und als eigenes Feld in saleObs.res speichern.
+      Ebenso die echte Einstellzeit bei "abgelaufen" (e.t ist im pending-Eintrag vorhanden, geht beim Ergebnis verloren).
+ d) Ausgabe
+    - Feld "absatz_schiedsrichter" in waechter_training.json und die Protokollzeile
+      "Absatz-Schiedsrichter: n Fälle (m mit Verlauf-Stand), beide Quellen k: AHledger … / eigen …; AHledger über alle … – nur Messung, nicht im Gehirn."
+    - Nie in "betrieb", nie ins Gehirn (Test). Ein Fehler hält das Training nicht auf (Test).
+ e) Tests: test_schiedsrichter.py (7), Suite 756 bestanden.
+    - 13 Gegenproben alle rot:
+      - Fälle: abgebrochen zählt; Doppelte zählen; Einstellzeit = Briefzeit; Ablauf ohne Laufzeit; Menge vor uns ignoriert.
+      - Stand/Rechnung: alter Stand; Vortag nicht genommen; Laufzeit falsch; Quellen nicht auf gleiche Fälle; Dauer-Stufen falsch; Standard-Laufzeit falsch.
+      - Weg: nicht gerechnet; Text nicht weitergegeben.
+
+2) PUNKT 4 – SCHWACHSTELLE "OHNE" UND "±10 % SINKT" (nur gemessen; eine gereifte Runde mit Item-Einzelheiten, darum VORLÄUFIG)
+ Das Journal hält gemessene Runden nur als Häufigkeiten (keine Items). Darum habe ich die offene Runde 08.12. 09:53 UTC (7'594 Items) lokal gegen den Stand
+ 09.12. 09:02 (−51 Min., innerhalb ±90) gemessen: 7'055 Fälle. Gleiche Grössen wie der Prüfstein; Verlauf-Stände 08.12. 09:53 und das 24-Std.-Fenster gelesen.
+ a) Je Lage (neu / alt)
+    | Lage | n | MdAPE neu | MdAPE alt | ±10 % neu | ±10 % alt |
+    |---|---|---|---|---|---|
+    | mit_e6 | 6'696 | 13,1 % | 14,0 % | 42,8 % | 43,7 % |
+    | mit_e15 | 28 | 19,0 % | 19,0 % | 39,3 % | 35,7 % |
+    | mit_e0 | 78 | 28,4 % | 27,7 % | 29,5 % | 23,1 % |
+    | ohne | 253 | 35,7 % | – (alt nur 57: 82,5 %) | 23,3 % | – |
+    Das passt zur Runden-Zusammenfassung des Supervisors (ohne 34,3 %, mit_e6 12,0 % über 4 Runden).
+ b) "ohne" sind ZWEI verschiedene Fälle
+    - 196 ohne jede AHledger-Zeile zur Vorhersagezeit (Item nicht gelistet): MdAPE 26,9 %.
+      - Systematisch zu TIEF: 68 % unter dem Ziel, Median −11,8 %. Am meisten gear2 (75, 31,6 %) und Warengruppe "ohne" (70, 25,8 %).
+      - Verdacht, zu messen: Kommt ein Item nach einer Lücke zurück, wird es höher eingestellt als der alte eigene Wert. Das Gehirn nutzt dann nur den eigenen
+        (älteren) Wert, w = 1.
+    - 57 mit UNPLAUSIBLEM minBuyout (÷ med7 > 10 oder < 0,1): MdAPE 56,5 %. Ursache BELEGT:
+      - Stufe 3b nimmt bei unplausiblem minBuyout den 24-Std.-Median m24 (gehirn.ahl_3b: "mb is None -> m24").
+      - m24 enthält aber genau diese Ramsch-Preise: m24 liegt im Median 82 % unter med7, und bei 31 von 57 ist neu = m24 (±2 %).
+      - Beispiel consum: neu 55c gegen Ziel 5'500c, med7 1'544c.
+      - ABER: med7 statt m24 wäre hier NICHT besser (MdAPE 82,5 %, ±10 % 2 von 57 gegen 5 von 57), weil das Ziel bei diesen Items selbst stark schwankt.
+        Nur 5,5 % der "ohne"-Ziele sind unplausibel, also ist es kein reiner Messfehler des Prüfsteins.
+      - Eine einfache Regel löst es also nicht. Kandidaten zum Messen über mehr Runden: m24 ohne unplausible Stände, Mischung med7/m24, oder für diese Items keine
+        Empfehlung ("unsicher").
+ c) "±10 % sinkt" (mit_e6): das Gehirn verschiebt Werte, die beim alten Preis genau richtig waren
+    - Verloren = alt in ±10 %, neu nicht; gewonnen = umgekehrt:
+      | Band | n | verloren | gewonnen | Ziel = alt genau (Preis unverändert) | dort neu in ±10 % |
+      |---|---|---|---|---|---|
+      | 1s–1g | 3'887 | 414 | 423 | 9 % | 84 % |
+      | 1g–10g | 2'008 | 284 | 241 | 6 % | 68 % |
+      | > 10g | 505 | 84 | 68 | 6 % | 57 % |
+    - Bei den verlorenen liegt neu im Median 16–20 % neben alt, in beide Richtungen.
+    - Das Gehirn glättet zum Median (m24/eigen). Das senkt den Median-Fehler, kostet aber Treffer, wo der Preis einfach gleich bleibt – vor allem ab 1g.
+    - Kandidat zum Messen: wenn der minBuyout in den letzten N Ständen unverändert ist ("stabil"), mehr Gewicht auf minBuyout. Nur über Regel E + beide Prüfsteine.
+ d) Vorschlag, damit das ohne Handarbeit über alle Runden geht (MESSUNG, keine Wirkung auf Werte):
+    - pruefstein_ahl schreibt je gemessener Runde zusätzlich Häufigkeiten je Lage × Preisband, dazu die Zähler "verloren/gewonnen ±10 %" und
+      "ohne: keine Zeile / unplausibel".
+    - Das ist eine Änderung am Gehirn-Lauf (Pin ahledger), darum erst nach Freigabe. Soll ich das bauen?
+
+3) OFFEN
+ - Abnahme pruefung/absatz-schiedsrichter (6dafbd44).
+ - Freigabe 2d (Prüfstein-Erweiterung). Kandidaten aus 2b/2c erst nach mehr Runden und nur mit Regel E + beiden Prüfsteinen.
+ - PREIS-DB1 Schritt 3 (preisdb.py, Prüfzweig preisdb1) als Nächstes, sobald nichts anderes vorgeht.

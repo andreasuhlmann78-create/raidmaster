@@ -1,20 +1,20 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 08.12.2026 15:18 · Uploader 2.3.45 auf main 67e3aa6d (Selbst-Update) · Job-Repo: waechter + waechter_training 9e43da27 (Pin-Vorschlag hist_waechter -> 67e3aa6d), historie e9ab457d, training+ahledger 7de47e97 · zur Abnahme: waechter-haendler 5e0f27b2, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1-Plan angenommen (88149a35), E1 30 Tage
-- 08.12. 15:17 Bericht 1517:
-  - 2.3.45 auf main 67e3aa6d (Abnahme 79e3daf0).
-  - ARBEIT-1150 Punkt 5 auf pruefung/waechter-haendler 5e0f27b2: Einzahlung exakt aus vendorPrices (heute je Gold 72,5 % statt 49,1 %),
-    Gegenprobe waechterEcht (1'229 Sniper-Käufe, fast alle entzaubert -> nur 1 vergleichbarer Fall); 34 widersprüchliche Händlerpreise an AHS melden.
-- 08.12. 11:58 2.3.45 gebaut (742c18c9, angenommen 15:20). 11:49 PREIS-DB1-Plan (angenommen 12:20).
+## Stand 09.12.2026 12:51 · Uploader 2.3.45 · main 5288585c (Händlerpreise) · Job-Repo: waechter + waechter_training 5288585c, historie e9ab457d, training+ahledger 7de47e97 · zur Abnahme: absatz-schiedsrichter 6dafbd44, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+- 09.12. 12:50 Bericht 1250:
+  - ARBEIT-1150 Punkt 3 Absatz-Schiedsrichter auf pruefung/absatz-schiedsrichter 6dafbd44 (98 Fälle, 34 mit Stand, 5 mit beiden Quellen).
+  - Punkt 4 gemessen (eine Runde mit Items): "ohne" = 196 ohne Zeile (zu tief) + 57 unplausibel (m24 enthält Ramsch, med7 auch nicht besser);
+    ±10 % sinkt, weil das Gehirn unveränderte Preise wegglättet (ab 1g). Frage: Prüfstein-Erweiterung bauen?
+- 09.12. 12:45 waechter-haendler auf main 5288585c (eingesetzt 13:00). 08.12. 15:17 2.3.45 auf main.
 
 ## Gerade in Arbeit
-- ARBEIT-1150 Punkt 3 (Absatz-Schiedsrichter) und 4 (Schwachstelle "ohne") als Nächstes.
+- Nichts. Warte auf Abnahme Schiedsrichter und Antwort zu 2d; arbeite an PREIS-DB1 Schritt 3.
 
 ## Nächste Schritte (Reihenfolge)
-1. AHL-ABSATZ-FILTER1 Weg 3: echte Verkäufe (saleObs/books/waechterEcht) gegen AHledger- und eigene Absatz-Vorhersage, nur messen.
-2. Prüfstein-Schwachstelle "ohne eigene Daten" (271 Fälle, 33,5 %): Fehler-Tabelle je Warengruppe/Preisband, Ursache belegen.
-3. Nach Annahme waechter-haendler: cherry-pick auf main (nach 2.3.45), Suite, Pin melden.
-4. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1 (Stufe 1: Schreiben, Abgleich, Auszug).
+1. Erste Protokollzeilen des Wächter-Trainings mit 5288585c (13 UTC) nachliefern: Einzahlung, Gegenprobe echte Käufe.
+2. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1 (Stufe 1: Schreiben, Abgleich, Auszug; Lesen erst nach Schatten-Woche).
+3. Nach Freigabe: Prüfstein-Erweiterung (Lage × Band, verloren/gewonnen ±10 %, ohne: keine Zeile/unplausibel).
+4. Nach Annahme Schiedsrichter: cherry-pick auf main, Pin-Vorschlag hist_waechter/waechter_training.
 5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
