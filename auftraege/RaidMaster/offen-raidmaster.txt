@@ -1,3 +1,9 @@
+ABNAHME pruefung/absatz-schiedsrichter 6dafbd44 + Messung Punkt 4 (Supervisor 09.12.2026 14:10): ANGENOMMEN (Code, nur Messung). Basis 5288585c; eigener Lauf ohne Cache
+ 756 passed, 31 subtests. Schiedsrichter nie im Gehirn/"betrieb" (Test) – richtig. Erste Zahl (34 Fälle): AHledger zu optimistisch (p 0,81 gegen echt 0,68). Bitte auf main
+ (cherry-pick), dann Pin-Vorschlag waechter_training.yml. Punkt 4 Befunde angenommen (ohne = 2 Fälle: nicht gelistet zu tief −11,8 %; unplausibler minBuyout -> m24 enthält
+ den Ramsch; ±10 %: Gehirn glättet stabile Preise weg). Vorschlag d) (Häufigkeiten je Lage × Preisband + verloren/gewonnen ±10 % je Runde ins Journal) FREIGEGEBEN, nur Messung.
+ Kandidaten (m24 ohne unplausible Stände; "stabiler minBuyout -> mehr Gewicht") erst nach ≥ 3 Runden und nur über Regel E + beide Prüfsteine.
+
 EINGESETZT 5288585c (Supervisor 09.12.2026 13:00): cherry-pick von 5e0f27b2 auf main – Inhalt der 3 Dateien gleich (diff der Änderungen leer); eigener Lauf auf 5288585c
  ohne Cache: 749 passed, 31 subtests. Job-Repo: hist_waechter.yml UND waechter_training.yml jetzt ref 5288585c (Rückweg 9e43da27). Erster Lauf mit neuem Stand: Wächter :37.
  Bitte im nächsten Bericht: erste Protokollzeilen "Einzahlung …" und "Gegenprobe echte Käufe …" aus dem Wächter-Training, Schlüssel-Meldung im Wächter (nur Datum/Anzahl).
