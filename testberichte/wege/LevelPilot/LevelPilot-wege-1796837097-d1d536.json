@@ -1,0 +1,2021 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 51,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1796837097-d1d536",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 4551,
+   "map": 1458,
+   "new": [
+    63.7,
+    48.8
+   ],
+   "old": [
+    63.3,
+    48.6
+   ],
+   "t": 1796836923
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 51,
+   "m": 1458,
+   "q": 736,
+   "t": 1796836851
+  }
+ ],
+ "time": 1796837097,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 24,
+     "p": [
+      30,
+      31,
+      30.1,
+      31.5,
+      30.3,
+      31.9,
+      30.4,
+      32.4,
+      30.6,
+      32.8,
+      30.8,
+      33.3,
+      31.1,
+      33.8,
+      31.2,
+      34.2,
+      31.4,
+      34.8,
+      31.7,
+      35.1,
+      32,
+      35.7,
+      32.2,
+      36.1,
+      32.3,
+      36.7,
+      32.5,
+      37,
+      32.8,
+      37.5,
+      32.9,
+      38,
+      33.1,
+      38.2,
+      33.2,
+      38.5,
+      33.6,
+      38.8,
+      33.8,
+      39.4,
+      33.9,
+      39.8,
+      34.2,
+      40,
+      34.5,
+      40.6,
+      34.6,
+      40.7,
+      34.9,
+      41.2,
+      35.2,
+      41.8,
+      35.3,
+      41.9,
+      35.6,
+      42.5,
+      35.8,
+      43,
+      36,
+      43.2,
+      36.3,
+      43.7,
+      36.5,
+      44.2,
+      36.7,
+      44.4,
+      37,
+      45,
+      37.2,
+      45.4,
+      37.4,
+      45.7,
+      37.7,
+      46.2,
+      37.9,
+      46.6,
+      38.2,
+      46.9,
+      38.4,
+      47.4,
+      38.6,
+      47.8,
+      38.9,
+      48.1,
+      39,
+      48.4,
+      39.2,
+      48.8,
+      39.5,
+      49.3,
+      39.7,
+      49.5,
+      39.9,
+      49.9,
+      40.2,
+      50.5,
+      40.5,
+      50.8,
+      40.7,
+      51.4,
+      41.1,
+      51.7,
+      41.3,
+      52.1,
+      41.6,
+      52.6,
+      41.9,
+      53,
+      42.2,
+      53.4,
+      42.4,
+      53.8,
+      42.6,
+      54.1,
+      42.8,
+      54.4,
+      43,
+      54.6,
+      43.2,
+      55,
+      43.4,
+      55.1,
+      43.5,
+      55.5,
+      43.9,
+      55.9,
+      44.1,
+      56.1,
+      44.3,
+      56.3,
+      44.6,
+      56.6,
+      44.9,
+      56.9,
+      45,
+      57.2,
+      45.3,
+      57.3,
+      45.7,
+      57.7,
+      45.9,
+      57.9,
+      46.2,
+      58.3,
+      46.6,
+      58.5,
+      46.8,
+      58.7,
+      47.2,
+      59.1,
+      47.4,
+      59.4,
+      47.7,
+      59.5,
+      48.1,
+      59.9,
+      48.3,
+      60,
+      48.8,
+      60.3,
+      49.3,
+      60.7,
+      49.7,
+      60.8,
+      49.8,
+      61.1,
+      50.1,
+      61.1,
+      50.3,
+      61.4,
+      50.8,
+      61.6,
+      51,
+      61.7,
+      51.5,
+      61.8,
+      51.8,
+      62,
+      52.1,
+      62,
+      52.3,
+      62.2,
+      52.8,
+      62.2,
+      53.1,
+      62.2,
+      53.3,
+      62.3,
+      53.6,
+      62.4,
+      53.9,
+      62.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1420,
+   "name": "Tirisfal"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 3,
+     "p": [
+      57.1,
+      11.4,
+      57.1,
+      10.9,
+      57.4,
+      10.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      57.1,
+      11.4,
+      57.1,
+      11.7,
+      57,
+      12.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      57.1,
+      11.4,
+      57.4,
+      11.6,
+      57.3,
+      11.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      57.1,
+      11.4,
+      57.3,
+      11.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59,
+      9.3,
+      58.8,
+      8.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59,
+      9.3,
+      58.8,
+      9.6,
+      58.8,
+      10
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59,
+      9.3,
+      58.6,
+      9.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59,
+      9.3,
+      59.2,
+      9.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59,
+      9.3,
+      58.7,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59,
+      9.3,
+      59.4,
+      9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59,
+      9.3,
+      59.1,
+      9.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.6,
+      9.4,
+      58.1,
+      9.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.6,
+      9.4,
+      58.7,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      58.6,
+      9.4,
+      58.4,
+      9.6,
+      58.1,
+      10.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.6,
+      9.4,
+      58.4,
+      9.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      63,
+      7.8,
+      63.1,
+      7.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.8,
+      6.6,
+      63,
+      6.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.8,
+      6.6,
+      62.5,
+      6.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      62.8,
+      6.6,
+      63.1,
+      6.3,
+      63.3,
+      6.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      62.8,
+      6.6,
+      62.6,
+      7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.1,
+      8.2,
+      62.1,
+      8.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      62.1,
+      8.2,
+      62,
+      7.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.1,
+      8.2,
+      61.8,
+      8.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      61.1,
+      9,
+      61.6,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      61.1,
+      9,
+      60.9,
+      9.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 3,
+     "p": [
+      61.1,
+      9,
+      60.8,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      61.1,
+      9,
+      61.3,
+      8.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59.7,
+      10.4,
+      59.8,
+      10.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.2,
+      8.7,
+      58.4,
+      8.5,
+      58.8,
+      8.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.5,
+      6.7,
+      62.6,
+      7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      62.5,
+      6.7,
+      62.3,
+      6.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      57,
+      12.3,
+      57,
+      12.7,
+      57,
+      13.1,
+      57,
+      13.5,
+      57.1,
+      13.9,
+      57.2,
+      14.4,
+      57.2,
+      14.8,
+      57,
+      15,
+      56.7,
+      15,
+      56.6,
+      15.5,
+      56.5,
+      15.9,
+      56.6,
+      16.4,
+      56.4,
+      16.8,
+      56.1,
+      16.9,
+      55.8,
+      16.9,
+      55.5,
+      16.9,
+      55.1,
+      16.8,
+      54.8,
+      16.7,
+      54.8,
+      16.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      57.3,
+      11.1,
+      57.5,
+      10.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      57.3,
+      11.1,
+      57.4,
+      10.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      57.6,
+      11.2,
+      57.8,
+      11.1,
+      58.1,
+      10.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.7,
+      10.4,
+      59.1,
+      10.2,
+      59.3,
+      10.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      58.7,
+      10.4,
+      58.5,
+      10.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.7,
+      10.4,
+      58.8,
+      10
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.4,
+      9,
+      59,
+      8.7,
+      58.8,
+      8.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 4,
+     "p": [
+      59.4,
+      9,
+      59.4,
+      9.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59.4,
+      9,
+      59.7,
+      9.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.4,
+      9,
+      59.8,
+      8.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.4,
+      9,
+      59.2,
+      9.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.1,
+      10.1,
+      58.3,
+      10,
+      58.8,
+      10
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      58.1,
+      10.1,
+      58.1,
+      9.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.1,
+      10.1,
+      58.2,
+      10.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.1,
+      10.1,
+      58.1,
+      10.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 6,
+     "p": [
+      58.1,
+      10.1,
+      57.7,
+      10.3,
+      57.5,
+      10.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.7,
+      9.2,
+      59.6,
+      9.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.7,
+      9.2,
+      59.4,
+      9.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 3,
+     "p": [
+      59.7,
+      9.2,
+      59.9,
+      9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      63.1,
+      7.5,
+      63.1,
+      7.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 3,
+     "p": [
+      63.1,
+      7.5,
+      63.4,
+      7.2,
+      63.4,
+      7,
+      63.5,
+      6.6,
+      63.3,
+      6.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.6,
+      7,
+      63,
+      6.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      62.6,
+      7,
+      62.4,
+      7.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      61.8,
+      8.5,
+      61.5,
+      8.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      61.8,
+      8.5,
+      62,
+      7.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      60.8,
+      9.1,
+      60.5,
+      9.1,
+      60.3,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      60.8,
+      9.1,
+      60.5,
+      8.7,
+      60.2,
+      8.7,
+      60,
+      8.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      60.8,
+      9.1,
+      60.9,
+      9.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.7,
+      9.1,
+      58.5,
+      9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.3,
+      10.1,
+      59.5,
+      10.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59.3,
+      10.1,
+      59.5,
+      9.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59.3,
+      10.1,
+      59.4,
+      9.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      58.4,
+      9.3,
+      58.5,
+      9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.4,
+      9.3,
+      58.1,
+      9.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      62.8,
+      8.4,
+      62.9,
+      8.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.8,
+      8.4,
+      62.5,
+      8.4,
+      62.3,
+      8.7,
+      62.1,
+      8.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.8,
+      8.4,
+      62.6,
+      8.1,
+      62.3,
+      7.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.3,
+      6.9,
+      62.1,
+      7.5,
+      62,
+      7.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      62.3,
+      6.9,
+      62.4,
+      7.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 4,
+     "p": [
+      57.4,
+      10.8,
+      57.5,
+      10.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59.9,
+      9,
+      60.3,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59.9,
+      9,
+      60,
+      8.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 3,
+     "p": [
+      59.9,
+      9,
+      59.6,
+      9.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      63.3,
+      6.5,
+      63,
+      6.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 3,
+     "p": [
+      62.4,
+      7.4,
+      62.3,
+      7.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      61.5,
+      8.7,
+      61.3,
+      8.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      61.5,
+      8.7,
+      61.6,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.5,
+      9.8,
+      59.6,
+      9.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.5,
+      9.8,
+      59.8,
+      10.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.5,
+      9.8,
+      59.4,
+      9.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.5,
+      9.8,
+      59.5,
+      10.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.5,
+      9.8,
+      59.2,
+      9.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      59.5,
+      10.1,
+      59.8,
+      10.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.8,
+      8.8,
+      58.5,
+      9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      61.7,
+      9,
+      61.6,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      61.7,
+      9,
+      62.1,
+      8.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      61.7,
+      9,
+      62.1,
+      9,
+      62.1,
+      8.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      61.7,
+      9,
+      61.3,
+      8.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      60,
+      8.6,
+      60.3,
+      9.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      62,
+      7.9,
+      62.3,
+      7.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.1,
+      10.9,
+      58.5,
+      10.7,
+      58.5,
+      10.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.1,
+      10.9,
+      58.2,
+      10.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59.4,
+      9.5,
+      59.6,
+      9.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 2,
+     "p": [
+      59.4,
+      9.5,
+      59.2,
+      9.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      60.3,
+      9.1,
+      60.3,
+      9.4,
+      60.6,
+      9.5,
+      60.9,
+      9.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 1,
+     "p": [
+      58.5,
+      10.4,
+      58.2,
+      10.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore",
+      "1445|o|Dreadmurk Shore"
+     ],
+     "n": 3,
+     "p": [
+      59.8,
+      10.1,
+      60.1,
+      9.9,
+      60.3,
+      10.1,
+      60.6,
+      10.1,
+      60.8,
+      9.7,
+      60.9,
+      9.3
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1445,
+   "name": "Marschen von Dustwallow"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 37,
+     "p": [
+      45.6,
+      63.9,
+      46.4,
+      64.2,
+      47.1,
+      64.4,
+      47.8,
+      65.9,
+      48.7,
+      65.7,
+      49.7,
+      65.5,
+      50.9,
+      67.2,
+      51.9,
+      68,
+      52.2,
+      68.8,
+      53,
+      69.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 13,
+     "p": [
+      52.1,
+      69.9,
+      53,
+      69.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 65,
+     "p": [
+      53,
+      69.9,
+      53.4,
+      69,
+      54.3,
+      68.4,
+      53,
+      69.9
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 10,
+     "p": [
+      63.6,
+      48.7,
+      65.6,
+      49.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 31,
+     "p": [
+      67.8,
+      39.6,
+      67.2,
+      41.2,
+      66.9,
+      42.6,
+      65.7,
+      43.9,
+      66.1,
+      46.1,
+      65.6,
+      49.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 14,
+     "p": [
+      65.9,
+      52.7,
+      65.6,
+      49.2
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  }
+ ]
+}

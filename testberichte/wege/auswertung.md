@@ -129,7 +129,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2420, Knoten 1259, zusammenhängende Teile 18
+- Wegstücke 2421, Knoten 1259, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1216 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
@@ -347,9 +347,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 213, Knoten 678, zusammenhängende Teile 3
+- Wegstücke 312, Knoten 724, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 675 Knoten, Bereich 29–69 / 11–61
+  - Teil 1: 721 Knoten, Bereich 29–69 / 6–61
   - Teil 2: 2 Knoten, Bereich 70–71 / 19–19
   - Teil 3: 1 Knoten, Bereich 46–46 / 35–35
 - **Widerspruch:** gesperrt (FEST) bei 61.4,39.1, aber 6× gelaufen
@@ -424,7 +424,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2279, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2282, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -486,7 +486,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3511, Knoten 1269, zusammenhängende Teile 3
+- Wegstücke 3514, Knoten 1269, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1267 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
@@ -1323,3 +1323,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 12776 | 1411 | 40.6,68.4 -> 40.6,68.3 | 0.1 % | klein |
 | 267327 | 1411 | kein Ort im Datenpaket -> 40.8,67.9 | - | fehlt im Datenpaket |
 | 267328 | 1411 | kein Ort im Datenpaket -> 40.6,68.2 | - | fehlt im Datenpaket |
+| 4551 | 1458 | 63.3,48.6 -> 63.7,48.8 | 0.4 % | klein |

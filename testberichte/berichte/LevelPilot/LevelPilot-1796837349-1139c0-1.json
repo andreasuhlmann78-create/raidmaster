@@ -1,0 +1,32 @@
+{
+ "addon": "LevelPilot",
+ "counts": {},
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 51,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [
+  {
+   "count": 2,
+   "first": 1796837123,
+   "last": 1796837123,
+   "msg": "Interface/AddOns/LevelPilot/Graph.lua:2114: attempt to index upvalue 'G' (a nil value)",
+   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/LevelPilot/Core.lua]:484: in function 'Report'\n[Interface/AddOns/LevelPilot/Core.lua]:595: in function 'Try'\n[Interface/AddOns/LevelPilot/Graph.lua]:2492: in function <Interface/AddOns/LevelPilot/Graph.lua:2492>\n[C]: in function 'pcall'\n[Interface/AddOns/LevelPilot/Core.lua]:531: in function 'PCall'\n[Interface/AddOns/LevelPilot/Core.lua]:217: in function <Interface/AddOns/LevelPilot/Core.lua:213>\n",
+   "version": "3.13.34",
+   "wo": "Wegdaten"
+  }
+ ],
+ "f": 1,
+ "id": "LevelPilot-1796837349-1139c0-1",
+ "kind": "fehler",
+ "time": 1796837349,
+ "version": "3.13.34"
+}
