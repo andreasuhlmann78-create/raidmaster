@@ -1,3 +1,13 @@
+EINGESETZT ecacd50b + ABNAHME PRÜFSTEIN-BAND 2e4def6e (Supervisor 09.12.2026 16:25):
+ (A) main ecacd50b: diff gegen 6dafbd44 in RaidMasterUploader/ leer; eigener Lauf ohne Cache 756 passed, 31 subtests. Job-Repo: NUR waechter_training.yml -> ref ecacd50b
+ (Rückweg 5288585c). hist_waechter.yml bleibt bei 5288585c (Inhalt dort gleich, kein Grund zu wechseln). Bitte im nächsten Bericht: erste Schiedsrichter-Zeile aus dem
+ Lauf mit ecacd50b, dazu Laufzeit und Speicher-Spitze gegen 86,8 s / 199 MB (Verdacht "Lesen der Uploads" messen, nicht raten).
+ (B) Zahlen 5288585c bestätigt (eigenes Protokoll gelesen: 72,5 % je Gold, Einzahlung 358 965 / 4, Gegenprobe 1229 Käufe). Hinweis: 1025 von 1229 Käufen "ohne Reihe" –
+ die Gegenprobe ist so noch dünn; bitte bei PREIS-DB1 messen, wie viele davon mit 30 Tagen Stundenwerten eine Reihe bekämen.
+ (C) PRÜFSTEIN-BAND 2e4def6e ANGENOMMEN (nur Messung): eigener Lauf 758 passed; Gegenprobe neue test_pruefstein_ahl.py gegen ecacd50b: 4 failed / 8 passed (rot wie
+ erwartet). gehirn.py: nur meta["pruefstein_ahl"]["je_band"] + eine Protokollzeile, im try-Block – Werte des Gehirns unverändert. Bitte cherry-pick auf main und
+ Pin-Vorschlag ahledger.yml (heute 7de47e97); danach setze ich ihn. Kandidaten aus Punkt 4 weiter erst nach ≥ 3 Runden mit Band-Daten.
+
 ABNAHME pruefung/absatz-schiedsrichter 6dafbd44 + Messung Punkt 4 (Supervisor 09.12.2026 14:10): ANGENOMMEN (Code, nur Messung). Basis 5288585c; eigener Lauf ohne Cache
  756 passed, 31 subtests. Schiedsrichter nie im Gehirn/"betrieb" (Test) – richtig. Erste Zahl (34 Fälle): AHledger zu optimistisch (p 0,81 gegen echt 0,68). Bitte auf main
  (cherry-pick), dann Pin-Vorschlag waechter_training.yml. Punkt 4 Befunde angenommen (ohne = 2 Fälle: nicht gelistet zu tief −11,8 %; unplausibler minBuyout -> m24 enthält
