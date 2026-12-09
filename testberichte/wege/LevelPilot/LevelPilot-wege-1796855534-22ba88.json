@@ -1,0 +1,2551 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 51,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1796855534-22ba88",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 5598,
+   "map": 1425,
+   "new": [
+    33.7,
+    75.1
+   ],
+   "old": [
+    33.8,
+    75.2
+   ],
+   "t": 1796850539
+  },
+  {
+   "id": 7806,
+   "map": 1425,
+   "new": [
+    49.3,
+    37.8
+   ],
+   "old": [
+    49.4,
+    37.7
+   ],
+   "t": 1796847799
+  },
+  {
+   "id": 14738,
+   "map": 1425,
+   "new": [
+    79.3,
+    79.1
+   ],
+   "old": [
+    79.4,
+    79.1
+   ],
+   "t": 1796851211
+  }
+ ],
+ "qo": [
+  {
+   "a": "A",
+   "l": 51,
+   "m": 1425,
+   "q": 485,
+   "t": 1796847447
+  },
+  {
+   "a": "T",
+   "l": 51,
+   "m": 1425,
+   "q": 485,
+   "t": 1796847799
+  },
+  {
+   "a": "A",
+   "l": 51,
+   "m": 1425,
+   "q": 836,
+   "t": 1796847799
+  },
+  {
+   "a": "A",
+   "l": 51,
+   "m": 1425,
+   "q": 836,
+   "t": 1796847945
+  },
+  {
+   "a": "T",
+   "l": 51,
+   "m": 1425,
+   "q": 7839,
+   "t": 1796848533
+  },
+  {
+   "a": "T",
+   "l": 51,
+   "m": 1425,
+   "q": 77,
+   "t": 1796850374
+  },
+  {
+   "a": "A",
+   "l": 51,
+   "m": 1425,
+   "q": 81,
+   "t": 1796850374
+  },
+  {
+   "a": "T",
+   "l": 51,
+   "m": 1425,
+   "q": 1429,
+   "t": 1796850539
+  },
+  {
+   "a": "A",
+   "l": 51,
+   "m": 1425,
+   "q": 1444,
+   "t": 1796850540
+  },
+  {
+   "a": "A",
+   "l": 51,
+   "m": 1425,
+   "q": 1446,
+   "t": 1796850540
+  },
+  {
+   "a": "T",
+   "l": 51,
+   "m": 1425,
+   "q": 7844,
+   "t": 1796851182
+  },
+  {
+   "a": "T",
+   "l": 51,
+   "m": 1425,
+   "q": 7828,
+   "t": 1796851189
+  },
+  {
+   "a": "A",
+   "l": 51,
+   "m": 1425,
+   "q": 7841,
+   "t": 1796851211
+  },
+  {
+   "a": "T",
+   "l": 51,
+   "m": 1435,
+   "q": 1444,
+   "t": 1796853660
+  },
+  {
+   "a": "A",
+   "l": 51,
+   "m": 1435,
+   "q": 1445,
+   "t": 1796853660
+  }
+ ],
+ "time": 1796855534,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock"
+     ],
+     "n": 1,
+     "p": [
+      59.5,
+      38.6,
+      59.1,
+      38.4,
+      58.7,
+      38.4,
+      58.2,
+      38.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      57.9,
+      50.4,
+      57.6,
+      50.1,
+      57.3,
+      49.8,
+      57.1,
+      49.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|Hiri'watha",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|Shindiggers Lager",
+      "1425|o|Shindiggers Lager",
+      "1425|o|Shindiggers Lager",
+      "1425|o|Shindiggers Lager",
+      "1425|o|Shindiggers Lager",
+      "1425|o|Shindiggers Lager"
+     ],
+     "n": 2,
+     "p": [
+      35.9,
+      63.1,
+      35.7,
+      63,
+      35.2,
+      62.5,
+      34.7,
+      62.5,
+      34.3,
+      62.5,
+      34,
+      62.8,
+      33.7,
+      62.5,
+      33.3,
+      62.1,
+      33,
+      61.5,
+      33,
+      60.9,
+      33.1,
+      60.2,
+      33.3,
+      59.7,
+      33.5,
+      59.1,
+      33.6,
+      58.5,
+      33.5,
+      57.8,
+      33.2,
+      57.4,
+      32.9,
+      57,
+      32.5,
+      56.7,
+      32.1,
+      56.5,
+      31.7,
+      56.6,
+      31.3,
+      56.3,
+      30.9,
+      56.2,
+      30.5,
+      55.9,
+      30.1,
+      55.7,
+      29.7,
+      55.5,
+      29.2,
+      55.3,
+      28.8,
+      55.1,
+      28.4,
+      54.7,
+      28.1,
+      54.4,
+      27.6,
+      54.3,
+      27.6,
+      53.6,
+      27.4,
+      53,
+      27.4,
+      52.4,
+      27.6,
+      51.9,
+      27.6,
+      51.2,
+      27.5,
+      50.6,
+      27.4,
+      49.9,
+      27.4,
+      49.3,
+      27.5,
+      48.7,
+      27.2,
+      48.4,
+      26.8,
+      48.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee"
+     ],
+     "n": 1,
+     "p": [
+      35.9,
+      63.1,
+      36,
+      62.4,
+      36,
+      61.8,
+      36.2,
+      61.4,
+      36.5,
+      61,
+      36.6,
+      60.5,
+      36.8,
+      60,
+      37.1,
+      59.7,
+      37.4,
+      59.6,
+      37.7,
+      59.7,
+      38.1,
+      59.8,
+      38.3,
+      60.1,
+      38.4,
+      60.7,
+      38.6,
+      61.2,
+      38.8,
+      61.8,
+      39.1,
+      62.3,
+      39.5,
+      62.5,
+      40,
+      62.6,
+      40.4,
+      62.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor"
+     ],
+     "n": 3,
+     "p": [
+      35.9,
+      63.1,
+      36.1,
+      63.8,
+      36.1,
+      64.4,
+      35.9,
+      65,
+      36,
+      65.5,
+      36,
+      66.1,
+      35.9,
+      66.9,
+      35.7,
+      67.5,
+      35.7,
+      68,
+      35.4,
+      68.7,
+      35,
+      69.1,
+      34.8,
+      69.8,
+      34.8,
+      70.4,
+      34.9,
+      71.1,
+      34.9,
+      71.7,
+      34.7,
+      72.3,
+      34.3,
+      72.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor"
+     ],
+     "n": 1,
+     "p": [
+      33.3,
+      74.8,
+      33.6,
+      75.1,
+      33.5,
+      74.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Jintha'Alor",
+      "1425|o|Jintha'Alor",
+      "1425|o|Jintha'Alor",
+      "1425|o|Jintha'Alor"
+     ],
+     "n": 1,
+     "p": [
+      68.8,
+      67.1,
+      68.4,
+      67.2,
+      68.1,
+      67.5,
+      67.7,
+      67.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      58.2,
+      50.6,
+      58.6,
+      50.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      46.1,
+      65.1,
+      46.1,
+      64.6,
+      46.4,
+      64.3,
+      46.6,
+      64.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      45.1,
+      65.8,
+      44.9,
+      66.2,
+      45,
+      66.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      78.7,
+      80.4,
+      78.8,
+      79.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      48.3,
+      37.8,
+      48.6,
+      37.8,
+      49.1,
+      37.8,
+      49.5,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha"
+     ],
+     "n": 2,
+     "p": [
+      48.3,
+      37.8,
+      47.9,
+      37.9,
+      47.6,
+      37.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      48.3,
+      37.8,
+      48.6,
+      38.2,
+      48.9,
+      38.3,
+      49.2,
+      38.5,
+      49.5,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha"
+     ],
+     "n": 1,
+     "p": [
+      48.1,
+      42.6,
+      48.2,
+      42.1,
+      48.4,
+      41.3,
+      48.7,
+      40.9,
+      49,
+      40.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      49.4,
+      65.1,
+      48.9,
+      65.2,
+      48.6,
+      65.2,
+      48.2,
+      65.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      49.4,
+      65.1,
+      49.8,
+      65.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      49.4,
+      65.1,
+      49.6,
+      64.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      78.6,
+      78.8,
+      78.8,
+      78.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 4,
+     "p": [
+      78.6,
+      78.8,
+      78.2,
+      78.4,
+      77.8,
+      78.1,
+      77.6,
+      78.3,
+      77.3,
+      77.8,
+      77,
+      77.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 2,
+     "p": [
+      78.6,
+      78.8,
+      78.9,
+      79.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      50.4,
+      65.8,
+      50.7,
+      65.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor"
+     ],
+     "n": 2,
+     "p": [
+      33.5,
+      74.4,
+      33.5,
+      73.9,
+      33.8,
+      73.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor"
+     ],
+     "n": 1,
+     "p": [
+      33.5,
+      74.4,
+      33.3,
+      74.3,
+      33,
+      74.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      54.4,
+      45.9,
+      54.8,
+      46.2,
+      55,
+      46.5,
+      55.2,
+      47,
+      55.4,
+      47.4,
+      55.7,
+      47.8,
+      55.9,
+      48.1,
+      56.2,
+      48.5,
+      56.5,
+      48.8,
+      56.7,
+      49.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      67.4,
+      60.5,
+      67.7,
+      60.8,
+      68,
+      61,
+      68.4,
+      61.4,
+      68.7,
+      61.7,
+      68.9,
+      62
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      49.2,
+      65.6,
+      49.3,
+      66,
+      48.9,
+      65.9,
+      48.5,
+      66,
+      48.1,
+      66
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      78.9,
+      79.2,
+      79.1,
+      79.6,
+      78.8,
+      79.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      78.9,
+      79.2,
+      78.8,
+      79.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee"
+     ],
+     "n": 1,
+     "p": [
+      42,
+      63.1,
+      42.1,
+      62.3,
+      42.1,
+      61.7,
+      42,
+      61.2,
+      42.3,
+      60.9,
+      42.5,
+      60.6,
+      42.9,
+      60.3,
+      43.2,
+      60.1,
+      43.6,
+      59.9,
+      44,
+      59.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|d|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 4,
+     "p": [
+      78.2,
+      81.2,
+      78,
+      81.8,
+      77.7,
+      81.5,
+      77.6,
+      80.8,
+      77.7,
+      80.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock"
+     ],
+     "n": 1,
+     "p": [
+      57.9,
+      38.6,
+      57.6,
+      38.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 2,
+     "p": [
+      46.9,
+      65.7,
+      47,
+      66.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee"
+     ],
+     "n": 1,
+     "p": [
+      45.5,
+      59.4,
+      45.1,
+      59.7,
+      44.8,
+      60.1,
+      44.4,
+      60.3,
+      44,
+      60.1,
+      44,
+      59.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Valorwindsee",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor"
+     ],
+     "n": 1,
+     "p": [
+      42,
+      63.5,
+      42.2,
+      64,
+      42.2,
+      64.7,
+      42,
+      64.9,
+      41.6,
+      64.6,
+      41.2,
+      64.3,
+      40.9,
+      63.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      75.6,
+      65.8,
+      75.6,
+      66.4,
+      75.6,
+      66.9,
+      75.5,
+      67.4,
+      75.3,
+      67.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 2,
+     "p": [
+      77.7,
+      80.2,
+      77.8,
+      79.4,
+      77.4,
+      79.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      77.7,
+      80.2,
+      78.1,
+      79.8,
+      78.5,
+      79.5,
+      78.8,
+      79.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      77.7,
+      80.2,
+      77.5,
+      79.9,
+      77.4,
+      79.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock"
+     ],
+     "n": 2,
+     "p": [
+      57.6,
+      38.5,
+      57.3,
+      38.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|d|Skulk Rock",
+      "1425|d|Skulk Rock"
+     ],
+     "n": 1,
+     "p": [
+      57.6,
+      38.5,
+      57.5,
+      39.2,
+      57.8,
+      39.8,
+      57.9,
+      40.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock"
+     ],
+     "n": 1,
+     "p": [
+      57.6,
+      38.5,
+      57.3,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      49.6,
+      64.7,
+      49.3,
+      64.4,
+      49.1,
+      64,
+      49.5,
+      63.4,
+      50.1,
+      62.8,
+      50.5,
+      62.4,
+      50.6,
+      61.9,
+      50.4,
+      61.3,
+      50.3,
+      60.7,
+      50.2,
+      60.1,
+      50,
+      59.4,
+      49.8,
+      58.9,
+      49.4,
+      58.4,
+      49.5,
+      57.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      49.6,
+      64.7,
+      50,
+      64.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      43.2,
+      55.7,
+      43.7,
+      55.6,
+      44,
+      55.3,
+      44.4,
+      54.9,
+      44.7,
+      54.5,
+      45.5,
+      53.9,
+      45.8,
+      54.2,
+      46.2,
+      54.6,
+      46.4,
+      55.2,
+      46.2,
+      55.7,
+      46.2,
+      56.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      77,
+      70.8,
+      77,
+      71.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      77,
+      70.8,
+      77.2,
+      70.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 4,
+     "p": [
+      77,
+      70.8,
+      76.5,
+      71.3,
+      76.6,
+      72.1,
+      76.5,
+      72.7,
+      76.5,
+      73.4,
+      76.6,
+      74,
+      76.6,
+      74.7,
+      76.7,
+      75.4,
+      77,
+      75.7,
+      77.1,
+      76.4,
+      77,
+      77.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      77,
+      70.8,
+      77.2,
+      70.2,
+      77.4,
+      69.6,
+      77.5,
+      69,
+      77.7,
+      68.1,
+      77.7,
+      67.6,
+      77.8,
+      67,
+      77.9,
+      66.3,
+      78,
+      65.7,
+      78.3,
+      65,
+      78.4,
+      64.5,
+      78.5,
+      63.9,
+      78.5,
+      63.4,
+      78.6,
+      62.8,
+      78.6,
+      62.3,
+      78.8,
+      61.9,
+      79.1,
+      61.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 6,
+     "p": [
+      77,
+      77.8,
+      77,
+      77.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 3,
+     "p": [
+      77,
+      77.8,
+      77.1,
+      78.6,
+      77.4,
+      79.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      52.2,
+      62.7,
+      51.9,
+      63.1,
+      51.8,
+      63.6,
+      51.5,
+      63.9,
+      51.3,
+      64.3,
+      51.1,
+      64.8,
+      51,
+      65.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock"
+     ],
+     "n": 2,
+     "p": [
+      57.5,
+      42.6,
+      57.7,
+      43.3,
+      57.9,
+      43.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock"
+     ],
+     "n": 2,
+     "p": [
+      57.3,
+      37.5,
+      57,
+      37.8,
+      57.3,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock"
+     ],
+     "n": 2,
+     "p": [
+      57.3,
+      37.5,
+      57.5,
+      37.9,
+      57.3,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      57.3,
+      37.5,
+      57.7,
+      37.5,
+      58,
+      37.5,
+      58.3,
+      37.8,
+      58.7,
+      37.9,
+      59.1,
+      37.9,
+      59.5,
+      38.2,
+      59.8,
+      38.6,
+      60.1,
+      39.2,
+      60.3,
+      39.7,
+      60.5,
+      40.2,
+      60.9,
+      40.6,
+      61.3,
+      40.8,
+      61.8,
+      40.7,
+      62.2,
+      40.7,
+      62.6,
+      40.9,
+      63.1,
+      41,
+      63.5,
+      41.1,
+      63.8,
+      41.5,
+      64.1,
+      42,
+      64.3,
+      42.5,
+      64.7,
+      42.9,
+      65,
+      43.4,
+      65.4,
+      43.8,
+      65.9,
+      43.7,
+      66.3,
+      43.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      47.9,
+      66.4,
+      47.6,
+      66.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      75.3,
+      67.9,
+      75,
+      67.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      75.3,
+      67.9,
+      75.1,
+      68.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha"
+     ],
+     "n": 1,
+     "p": [
+      52.9,
+      38.9,
+      52.6,
+      39,
+      52.4,
+      39.4,
+      52.2,
+      40.1,
+      52.1,
+      40.7,
+      51.8,
+      41.3,
+      51.6,
+      41.8,
+      51.3,
+      42.3,
+      50.9,
+      42.6,
+      50.5,
+      42.8,
+      50.2,
+      43.3,
+      49.9,
+      43.6,
+      49.5,
+      43.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      71.4,
+      65,
+      71.7,
+      65.3,
+      72,
+      65.6,
+      72.3,
+      65.9,
+      72.6,
+      66
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      47.6,
+      66.4,
+      47.4,
+      66.7,
+      47.1,
+      67,
+      47,
+      67.6,
+      46.6,
+      67.9,
+      46.3,
+      68,
+      46,
+      68,
+      46.2,
+      68.4,
+      46.4,
+      68.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      47.6,
+      66.4,
+      47.8,
+      66.8,
+      48,
+      67.2,
+      48.3,
+      67.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      47.6,
+      66.4,
+      47,
+      66.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Valorwindsee",
+      "1425|o|Valorwindsee"
+     ],
+     "n": 2,
+     "p": [
+      44,
+      59.5,
+      44.3,
+      59.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      75.3,
+      66.5,
+      75.2,
+      67,
+      75,
+      67.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      75.1,
+      68.8,
+      75.1,
+      68.2,
+      75,
+      67.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Revantusk"
+     ],
+     "n": 3,
+     "p": [
+      75.1,
+      68.8,
+      75.3,
+      69.5,
+      75.4,
+      70.1,
+      75.4,
+      70.6,
+      75.5,
+      71.2,
+      75.6,
+      71.8,
+      75.7,
+      72.5,
+      75.9,
+      73.1,
+      76,
+      73.8,
+      76.1,
+      74.4,
+      76.2,
+      75.1,
+      76.4,
+      75.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 1,
+     "p": [
+      76.8,
+      76.7,
+      76.4,
+      75.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 6,
+     "p": [
+      76.8,
+      76.7,
+      77,
+      77.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 5,
+     "p": [
+      76.8,
+      76.7,
+      76.8,
+      76,
+      76.4,
+      75.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      54.1,
+      44.9,
+      54.2,
+      45.4,
+      53.9,
+      45.8,
+      53.7,
+      46.2,
+      53.2,
+      46.4,
+      53.3,
+      46.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha"
+     ],
+     "n": 1,
+     "p": [
+      46.1,
+      38.1,
+      46.3,
+      38.6,
+      46.5,
+      39.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 3,
+     "p": [
+      71.2,
+      47.3,
+      70.8,
+      47.3,
+      70.7,
+      47.7,
+      70.4,
+      48.3,
+      70.7,
+      48.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|Skulk Rock",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      57.3,
+      38.1,
+      56.9,
+      38.5,
+      56.4,
+      38.4,
+      56,
+      38.3,
+      55.6,
+      38.2,
+      55.2,
+      38.1,
+      54.7,
+      37.9,
+      54.3,
+      37.8,
+      53.9,
+      37.6,
+      53.6,
+      37.5,
+      53.3,
+      37.2,
+      53.1,
+      37.9,
+      52.8,
+      38.2,
+      52.3,
+      38.3,
+      51.9,
+      38.3,
+      51.5,
+      38.4,
+      51,
+      38.6,
+      50.7,
+      38.8,
+      50.2,
+      38.8,
+      49.8,
+      38.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha"
+     ],
+     "n": 1,
+     "p": [
+      49.7,
+      40.5,
+      49.6,
+      39.7,
+      49.8,
+      39.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha"
+     ],
+     "n": 3,
+     "p": [
+      49.7,
+      40.5,
+      49.3,
+      40.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|Agol'watha",
+      "1425|o|",
+      "1425|o|Agol'watha"
+     ],
+     "n": 2,
+     "p": [
+      49.7,
+      40.5,
+      50,
+      40.2,
+      50,
+      39.7,
+      49.8,
+      39.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      66.1,
+      44.4,
+      65.8,
+      44.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      75.6,
+      61.7,
+      75.7,
+      61.1,
+      76.2,
+      61.1,
+      76.6,
+      61.1,
+      76.9,
+      61.6,
+      76.9,
+      62.2,
+      76.7,
+      62.8,
+      76.4,
+      63.3,
+      76,
+      63.7,
+      75.7,
+      64.2,
+      75.5,
+      64.8,
+      75.5,
+      65.3,
+      75.3,
+      65.8,
+      75,
+      66.3,
+      74.8,
+      67,
+      75,
+      67.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 3,
+     "p": [
+      71,
+      48.2,
+      70.7,
+      48.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor"
+     ],
+     "n": 1,
+     "p": [
+      33.8,
+      73.5,
+      34,
+      73,
+      34.3,
+      72.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Shadra'Alor",
+      "1425|o|Shadra'Alor"
+     ],
+     "n": 1,
+     "p": [
+      33.8,
+      73.5,
+      34.3,
+      72.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      70.7,
+      48.5,
+      70.7,
+      49.1,
+      71,
+      49.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      65.6,
+      43.1,
+      66,
+      42.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      66,
+      42.9,
+      66.2,
+      42.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      66,
+      42.9,
+      66.3,
+      43.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      65.4,
+      44.7,
+      65.7,
+      45.1,
+      66,
+      45.4,
+      66.3,
+      45.4,
+      66.7,
+      45.2,
+      66.8,
+      44.7,
+      66.7,
+      44.2,
+      66.6,
+      43.8,
+      66.3,
+      43.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Agol'watha",
+      "1425|o|"
+     ],
+     "n": 3,
+     "p": [
+      49.8,
+      39.3,
+      49.8,
+      38.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      71,
+      49.9,
+      71,
+      49.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      71,
+      49.4,
+      70.7,
+      49.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      71,
+      49.4,
+      71.3,
+      49.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 4,
+     "p": [
+      49.8,
+      38.5,
+      49.5,
+      38.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      48.5,
+      64.5,
+      48.2,
+      65.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      47,
+      66.2,
+      47.4,
+      65.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      47.8,
+      65.4,
+      48.2,
+      65.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      47.8,
+      65.4,
+      47.4,
+      65.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul",
+      "1425|o|Der Altar von Zul"
+     ],
+     "n": 1,
+     "p": [
+      47.8,
+      65.4,
+      47.2,
+      65.4,
+      47.4,
+      65.7
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1425,
+   "name": "Hinterland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1435|d|Stonard",
+      "1435|d|Stonard",
+      "1435|o|Stonard"
+     ],
+     "n": 3,
+     "p": [
+      47.9,
+      55.2,
+      47.5,
+      54.6,
+      47,
+      54.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1435|d|Stonard",
+      "1435|o|Stonard"
+     ],
+     "n": 1,
+     "p": [
+      47.9,
+      55.2,
+      47,
+      54.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1435|d|Stonard",
+      "1435|d|Stonard"
+     ],
+     "n": 8,
+     "p": [
+      47.9,
+      55.2,
+      48.6,
+      55.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1435|o|Stonard",
+      "1435|o|Stonard",
+      "1435|o|Stonard",
+      "1435|o|Stonard"
+     ],
+     "n": 2,
+     "p": [
+      47,
+      54.1,
+      46.4,
+      53.9,
+      46,
+      54.1,
+      47,
+      54.1
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1435,
+   "name": "Sümpfe des Elends"
+  }
+ ]
+}

@@ -221,16 +221,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 254, Knoten 619, zusammenhängende Teile 13
+- Wegstücke 352, Knoten 871, zusammenhängende Teile 22
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 438 Knoten, Bereich 24–82 / 53–83
-  - Teil 2: 69 Knoten, Bereich 61–66 / 43–56
+  - Teil 1: 567 Knoten, Bereich 24–82 / 48–83
+  - Teil 2: 134 Knoten, Bereich 48–67 / 37–56
   - Teil 3: 38 Knoten, Bereich 6–18 / 52–62
-  - Teil 4: 24 Knoten, Bereich 68–73 / 48–53
+  - Teil 4: 27 Knoten, Bereich 68–73 / 47–53
   - Teil 5: 17 Knoten, Bereich 18–23 / 54–58
-  - Teil 6: 7 Knoten, Bereich 53–54 / 50–54
-  - Teil 7: 7 Knoten, Bereich 49–51 / 56–59
-  - Teil 8: 6 Knoten, Bereich 76–77 / 84–87
+  - Teil 6: 12 Knoten, Bereich 42–46 / 59–63
+  - Teil 7: 11 Knoten, Bereich 50–53 / 39–44
+  - Teil 8: 10 Knoten, Bereich 43–46 / 54–56
 
 ## Dun Morogh (1426)
 
@@ -261,7 +261,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 170, Knoten 688, zusammenhängende Teile 6
+- Wegstücke 174, Knoten 688, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 452 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
@@ -1324,3 +1324,6 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 267327 | 1411 | kein Ort im Datenpaket -> 40.8,67.9 | - | fehlt im Datenpaket |
 | 267328 | 1411 | kein Ort im Datenpaket -> 40.6,68.2 | - | fehlt im Datenpaket |
 | 4551 | 1458 | 63.3,48.6 -> 63.7,48.8 | 0.4 % | klein |
+| 5598 | 1425 | 33.8,75.2 -> 33.7,75.1 | 0.1 % | klein |
+| 7806 | 1425 | 49.4,37.7 -> 49.3,37.8 | 0.1 % | klein |
+| 14738 | 1425 | 79.4,79.1 -> 79.3,79.1 | 0.1 % | klein |
