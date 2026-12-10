@@ -564,8 +564,16 @@ def schreiben(api, doc: dict):
 
 def lauf(api, clock=time.time, log=print) -> str:
     t0 = clock()
+    teile: dict[str, dict] = {}                                          # WT-ZEITEN (Supervisor 16:25 "messen, nicht raten"): Laufzeit + Speicher je Teil
+    marke = [t0]
+
+    def teil_fertig(name: str):
+        jetzt = clock()
+        teile[name] = {"s": round(jetzt - marke[0], 1), "mb": training.speicher_spitze_mb()}
+        marke[0] = jetzt
     alt = lies_alt(api)
     kl = klassen_lesen(api, log)
+    teil_fertig("vorlauf")
     sr = schiedsrichter.Sammlung()
     try:
         up = upload.lies(api, lambda x: log("Wächter-Training: " + x), je_text=sr.nimm)
@@ -574,7 +582,9 @@ def lauf(api, clock=time.time, log=print) -> str:
     except Exception as e:  # noqa: BLE001 – ohne Uploads: Rückfall-Einzahlung, keine Gegenprobe; das Training läuft weiter
         log(f"Wächter-Training: Uploads nicht lesbar ({type(e).__name__}) – Einzahlung ohne Händlerpreise.")
         up = None
+    teil_fertig("uploads")
     erg = rechnen(api, kl, log, up=up)
+    teil_fertig("reihen_und_lernen")
     try:                                                                 # AHL-ABSATZ-FILTER1 Weg 3: nur messen, nie ins Gehirn
         erg["absatz_schiedsrichter"] = schiedsrichter.bewerten(sr.faelle, sr.verh, schiedsrichter.stand_leser(api, log))
         log(schiedsrichter.zeile(erg["absatz_schiedsrichter"]))
@@ -582,11 +592,12 @@ def lauf(api, clock=time.time, log=print) -> str:
         raise
     except Exception as e:  # noqa: BLE001 – die Messung darf das Training nie aufhalten
         log(f"Absatz-Schiedsrichter: nicht gerechnet ({type(e).__name__}).")
+    teil_fertig("schiedsrichter")
     erg.update(takt(alt, erg, int(clock())))
     erg.update({"gerechnet": int(clock()), "dauer_s": round(clock() - t0, 1), "speicher_mb": training.speicher_spitze_mb(),
                 "parameter": {"mindestgewinn": MINDESTGEWINN, "gebuehr": GEBUEHR, "schwelle_heute": SCHWELLE_HEUTE, "tage": TAGE_START,
                               "tage_je_klasse": TAGE_JE_KLASSE, "einzahlung_je_w": EINZAHLUNG_JE_W, "einzahlung_24h": EINZAHLUNG_24H, "z": Z, "zelle_min_n": ZELLE_MIN_N},
-                "pruefmenge": PRUEFMENGE_W})
+                "pruefmenge": PRUEFMENGE_W, "teile": teile})
     z = erg["zahl"]
     log(f"Wächter-Training: {z['items']} Items, Fälle Lern {z['lern']} (+{z['lern_unbekannt']} unbekannt), Prüf {z['pruef']} "
         f"(+{z['pruef_unbekannt']} unbekannt).")
@@ -604,6 +615,8 @@ def lauf(api, clock=time.time, log=print) -> str:
     log(f"Wächter-Training Gegenprobe echte Käufe (WAECHTER-ECHT1): {erg['echt']['kaeufe']} Käufe – "
         + (", ".join(f"{k.replace('|', ' / Stellvertreter ')}: {n}" for k, n in v.items()) or "keine") + ".")
     log(f"Wächter-Training Laufzeit {erg['dauer_s']:.0f} s, Speicher-Spitze {erg['speicher_mb']} MB, Grenze {training.SPEICHER_GRENZE_MB[0] or 'keine'}.")
+    log("Wächter-Training Teile: " + ", ".join(f"{n} {v['s']:.1f} s / Spitze {v['mb']} MB" for n, v in teile.items())
+        + " (Spitze = bisher höchster Speicher des Laufs).")
     schreiben(api, erg)
     return "uebernommen" if erg["uebernommen"] else "gerechnet"
 

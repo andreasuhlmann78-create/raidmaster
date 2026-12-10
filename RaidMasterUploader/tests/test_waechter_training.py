@@ -295,6 +295,17 @@ class ImJob(unittest.TestCase):
         text = "\n".join(self.logs)
         for z in ("Wächter-Training: 40 Items", "Wächter-Training Prüfmenge: heute (50 %)", "Wächter-Training Laufzeit"):
             self.assertIn(z, text)
+        # WT-ZEITEN: Laufzeit und Speicher je Teil, Summe = Gesamtdauer (bis aufs Schreiben)
+        self.assertEqual(set(d["teile"]), {"vorlauf", "uploads", "reihen_und_lernen", "schiedsrichter"})   # Datei sortiert die Schlüssel
+        self.assertTrue(all(set(v) == {"s", "mb"} for v in d["teile"].values()))
+        self.assertTrue(any(x.startswith("Wächter-Training Teile: vorlauf ") and "uploads" in x and "schiedsrichter" in x for x in self.logs))
+
+    def test_teile_zeiten_genau(self):
+        self.daten()
+        uhr = iter(float(x) for x in (0, 2, 7, 22, 25, 30, 30, 30, 30, 30))
+        wt.lauf(self.api, clock=lambda: next(uhr), log=self.logs.append)
+        d = json.loads(self.gh.blobs[self.gh.trees[self.gh.commits[self.gh.refs[wt.ZWEIG]]["tree"]][wt.DATEI]])
+        self.assertEqual({k: v["s"] for k, v in d["teile"].items()}, {"vorlauf": 2.0, "uploads": 5.0, "reihen_und_lernen": 15.0, "schiedsrichter": 3.0})
 
     def test_lauf_ohne_geschichte(self):
         r = wt.lauf(self.api, clock=lambda: float(T0), log=self.logs.append)
