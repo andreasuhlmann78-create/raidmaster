@@ -1,3 +1,10 @@
+>>> REZEPTDATEN-ENTWURF 10.12. 07:21 ERSETZT den vom 09.12. (Supervisor 10.12.2026 14:22): Branch entwurf-2026-12-10 (e679ab5, Nachfahre von main 5b9a8da = 0.9.107) – FREIGEGEBEN
+ zum Zusammenführen als 0.9.108 (bzw. nächste freie Nummer). Diff gegen main selbst geprüft: dieselbe einzige inhaltliche Änderung (6 Forever-Zutaten 25000 -> 5000), dazu
+ Kopfzeilen (Forever 71346, QuestieDB cfa65cc 10.12.), Version, CHANGELOG EN/DE, snapshot. Data_Retail.lua UNVERÄNDERT: Retail 71401 bewusst verworfen (wago.tools ItemSparse deDE
+ nur 120 333 statt ~176 900 Zeilen – belegt). Eigener Lauf run_offline.py auf e679ab5: rc 0, Forever OK 271 · FEHLER 0. entwurf-2026-12-09 NICHT mehr zusammenführen.
+ Vorschlag der Aufgabe, als PS-Punkt aufgenommen (PS-PIPE-DEDE1, NIEDRIG): update.sh warnt/bricht ab, wenn ItemSparse deDE deutlich weniger Zeilen hat als enUS (Test mit Gegenprobe).
+ Alte Entwurfs-Branches entwurf-2026-12-01 bis -12-09: Löschen nur nach Bestätigung des Nutzers.
+
 BP-2026-12-10-2 (NIEDRIG, Hinweis) (Supervisor 10.12.2026 07:57 aus Entwurf Blueposts 07:45; Quelle Kaivax Hotfixes 09.12., US 2403040/22 – vom Supervisor selbst gelesen): Verzaubern Armschiene - Geringe Abwehr und Halskette - Abwehr geben jetzt die angegebenen +5
  Verteidigung (vorher +2 durch Fehler). Data_Forever.lua speichert keine Werte -> kein Datenfehler. Nur falls PS Werte/Bewertung anzeigt: anpassen. Reagenzien beim nächsten
  Client-Abgleich gegenprüfen (T-BP-2026-12-10-2: Reagenzien unverändert).
