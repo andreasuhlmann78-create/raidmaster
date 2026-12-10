@@ -1,0 +1,43 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR
+Geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen" – Lauf 10.12.2026 07:45 MEZ (06:45 UTC)
+Geprüft seit: 09.12.2026 20:47 UTC (letzter Lauf). Nichts in auftraege/ geschrieben (Regel Supervisor 14.11.).
+
+NEUE BLIZZARD-POSTS (direkt bzw. gegengeprüft)
+1) Kaivax #22 "WoW: Forever Hotfixes - December 9, 2026" – 09.12.2026 21:48:47 UTC (JSON created_at, direkt gelesen)
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-november-10-2026/2403040/22
+   Inhalt (eigene Worte): Stratholme-Fixes (Ezra Grimm, Dathrohan); Weltbuffs Segen des Kriegshäuptlings, Macht von
+   Sturmwind, Ruf des Drachentöters wirken jetzt in ALLEN Hauptstädten; Kriegshäuptling/Sturmwind NICHT mehr in Durotar,
+   Brachland, Wald von Elwynn, Westfall, Rotkammgebirge; Dunkelmond-Decks jetzt funktionsfähig; Verzauberkunst:
+   Armschiene - Geringe Abwehr und Halskette - Abwehr geben +5 Verteidigung statt +2; Quest-Fixes (Man in the Iron
+   Chains, Bloody Missive, Release Them, Amulet of Secrets, Wet Job). Nichts zu AH, Post, Händlerpreisen, Addon-API,
+   Chat, Gilde, Raid-Sperren.
+2) Blizzard-News "World of Warcraft: Forever Raids Now Live!" – 09.12.2026 23:00 UTC (über Spiegel bluetracker.gg EU,
+   Kopie 10.12. 04:06 UTC; Originaladresse https://news.blizzard.com/en-us/article/24320506/world-of-warcraft-forever-raids-now-live)
+   Raids AKTIV: Barrow Deeps 10, Hyjal Summit 20, Onyxia 40 (Drakefire-Amulett im Inventar jedes Mitglieds).
+   Reset: NA/LatAm Di 07:00 PST, EU Mi 04:00 GMT (= 05:00 MEZ), KR/TW Do. Keine Loot-Regeln, nichts zu Addons.
+3) Nachgetragen (nur Spiegel classicwowforever.com, Blue-Post selbst NICHT gelesen): Kaivax Antwort #16 in
+   "Darkmoon decks still cant be used?" (US 2443604, 09.12. 00:14 UTC): Decks werden ca. 2 Std. vor Raid-Öffnung aktiv.
+   Durch #22 bestätigt. Kaivax Antwort #53 in "Character Gone" (09.12. 21:04 UTC) = Support-Einzelfall, nichts für uns.
+Kein Blue zu Raid-Startproblemen, Schliesskassetten-Fix oder Gifte/Blendungspulver BoE.
+
+VORSCHLÄGE AN DEN SUPERVISOR (keine Aufträge geschrieben)
+- AHSentinel BP-2026-12-10-1 (MITTEL): Dunkelmond-Decks seit 09.12. abgebbar -> Karten/Decks (und ihre Zutaten) können
+  im Preis springen; Verlauf vor dem 09.12. ist für diese Gegenstände kein Massstab. Lösung: Sprung nicht als Ausreisser
+  verwerfen, Prognose/Empfehlung für Dunkelmond-Karten und -Decks ab 09.12. neu aufbauen (Messauftrag: Preise vor/nach
+  09.12. im Daten-Repo vergleichen). Test T-BP-2026-12-10-1: Preissprung einer Dunkelmond-Karte am Stichtag wird als
+  Marktwechsel erkannt, nicht als Ausreisser gefiltert.
+- ProfessionSentinel BP-2026-12-10-2 (NIEDRIG): Geringe Abwehr (13646) und Halskette - Abwehr (1249060) jetzt +5
+  Verteidigung. Data_Forever.lua speichert keine Werte (nur Reagenzien/Stufen) -> kein Datenfehler; nur Hinweis
+  (Nachfrage/Bewertung kann steigen). Test T-BP-2026-12-10-2: keine Änderung an Reagenzien beider Rezepte (Abgleich
+  nächster Client-Build).
+- BuffSentinel BP-2026-12-10-3 (NIEDRIG, nur falls BuffSentinel Weltbuff-Orte nennt): Kriegshäuptling/Sturmwind/
+  Drachentöter in allen Hauptstädten, nicht mehr in den 5 Startgebieten. Im Code nichts dazu gefunden (grep).
+- LevelPilot BP-2026-12-10-4 (NIEDRIG): Quest-Fixes (Abgabe "The Man in the Iron Chains" am Gefängnis-Eingang,
+  "The Bloody Missive" bei Bartender Lillian kaufbar, "Release Them" kürzere Wartezeit).
+- RaidMaster/Discord BP-2026-12-10-5 (NIEDRIG): Raids seit 09.12. 23:00 UTC aktiv; EU-Reset Mi 04:00 GMT = 05:00 MEZ.
+  Bot nennt "Verfall jeden Mittwoch (Raid-Reset)" – passt zum Wochentag. Hinweis: Uhrzeit/Termine des Bots gegen
+  05:00 MEZ prüfen. Raid-Inhalt selbst = Aufgabe "Raids und Taktiken".
+
+TERMINE (in research/blueposts-stand.md)
+- Raid-Öffnung: ERLEDIGT (aktiv seit 09.12. 23:00 UTC).
+- Weiter offen: Schliesskassetten-Fix, Gifte/Blendungspulver BoE, Gunst-Rezepte-Liste (Client-Build).
