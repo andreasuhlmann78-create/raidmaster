@@ -12453,3 +12453,11 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Gegen gestern fällt keine Fallzahl der Tabelle (neu: Entzaubern 2:9:a n 12; Verkauf misc/consum/cloth wachsen; Kaufen darüber 91 -> 94).
     Wellen = gestern (angefangener Tag 08.12. zählt nicht, Fenster endet am 07.12.) – kein Befund.
     KERN-ABGLEICH 09.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand) – kein Befund.
+
+>>> MT-Prüfung 10.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:39) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-10-0544-markt-tabellen.txt. Tests 22/22, 27/27, 6/6; beide Werkzeuge rc 0 (mit 14-GB-Auslagerung).
+    Neue Fassung lädt (lupa), 11 505 Bytes, keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 49 Zellen (79), p 0..1, n >= 30 – ok.
+    54 Dateien, alle 4 Rechner, keine fehlt (neu: tage/09.12. AUSPLUSLAPTOP + M6UO3AL, gepackt; datenBis 09.12. 18:12).
+    Unter 16.11. weiter 5 Zellen: Entzaubern 2:4:a 1279 -> 840, 2:1:a 750 -> 607; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9; Verkauf de:1 11 -> 2.
+    Gegen gestern fällt keine Fallzahl der Tabelle (Kaufen darüber 94 -> 95; Verkauf misc/consum/cloth/herb wachsen). Wellen: Band 5-25 offen -> durch (1.336).
+    KERN-ABGLEICH 10.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (AUSPLUSLAPTOP, JD5SLR5, M6UO3AL – je Konto der neueste Stand) – kein Befund.

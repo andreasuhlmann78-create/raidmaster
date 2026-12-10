@@ -1,0 +1,55 @@
+Markt-Tabellen täglich – 10.12.2026 (geplante Aufgabe, Lauf 05:39–05:44 MEZ)
+=========================================================================
+Ergebnis: Tabelle gerechnet, geprüft, NICHT committet – Entscheid des Nutzers 25.11. 06:31 ("16.11. behalten", Fallzahl-Regel gilt weiter):
+dieselben 5 Zellen wie gestern liegen weiter unter der Repo-Fassung 16.11. Keine Fallzahl der Tabelle fällt gegen gestern. Kern-Abgleich 0/0/0.
+Committet: testberichte/markt/kern/2026-12-10.md, dieser Bericht, Eintrag "MT-Prüfung 10.12.2026" unten in auftraege/AHSentinel/offen-ahsentinel.txt,
+Zeile im nachrichten-log. Repo-Tabelle bleibt Stand 16.11.
+
+Datenlage
+- Daten-Repo main: neuester Commit 09.12. 23:33 MEZ (< 36 Std.). Flacher Klon, ein Commit: Tage aus den Ordnernamen.
+  Neueste Daten in der Tabelle (datenBis): 09.12. 18:12 MEZ (gestern 08.12. 22:31).
+- 54 Dateien (gestern 52), alle 4 Rechner (AUSPLUSLAPTOP, DESKTOP-NVITMSE, DESKTOP-JD5SLR5, MININT-M6UO3AL); ungepackt nur 21.–23.11.,
+  alle neueren gepackt (.lua.gz). Neu: Tages-Ordner 09.12. (AUSPLUSLAPTOP, M6UO3AL, beide gepackt); aktuell/ aller 4 Rechner gepackt. Keine Datei fehlt.
+- Tests: test_kern_daten.py 22/22, test_markt_tabellen_alle.py 27/27, test_sv_gz.py 6/6 (lupa neu installiert).
+- Speicher: gleich mit 14-GB-Auslagerungsdatei gerechnet (ohne: OOM wie MT-04a..09). markt_tabellen.py rc 0 in 193 s, kern_abgleich.py rc 0 in 51 s.
+
+Prüfung der neuen Fassung (nur Arbeitsordner, verworfen)
+- Lädt in Lua (lupa) ok · 11 505 Bytes < 50 KB ok · keine Spieler-, Rechner- oder Realm-Namen (nur Zahlen und Schlüssel) ok · Zustände nur offen/durch ok ·
+  kern: nur Wege markt und gilde, 79 Zellen (markt 30, gilde 49), p 0..1, n >= 30 ok · Teil alle: 4 Tage, weggelassen 0.
+- Unter Repo-Fassung 16.11. (5 Zellen, wie gestern): Entzaubern 2:4:a 1279 -> 840, 2:1:a 750 -> 607; Kaufen bis 0.6 21 -> 1, bis 0.7 155 -> 9;
+  Verkauf de bis 0.90 11 -> 2.
+- Gegen gestern: keine Fallzahl der Tabelle fällt.
+
+Wellen je Band (gestern in Klammern) – alle 10 Tage; Fenster rückt um den jetzt ganzen Tag 08.12. weiter:
+  5-25 durch 1.336 (offen 1.250, ZUSTANDSWECHSEL offen -> durch) · 26-35 offen 1.270 (1.259) · 36-45 offen 1.251 (1.162) ·
+  46-55 durch 1.098 (1.065) · 56-60 durch 1.005 (1.005).
+
+Entzaubern (n, nKauf, Tabelle, Gewinn, Mindest) – alle gleich wie gestern
+  2:4:a 840/785/0.966/0.219/0.20 · 2:1:a 607/0/0.991/–/0.20 · 2:6:a 266/225/1.012/0.275/0.20 · 2:5:a 235/222/0.964/0.163/0.30 ·
+  2:3:a 96/0/1.009/–/0.20 · 2:7:a n 17, Tabelle 0.954 · 2:9:a n 12, Tabelle 1.017 · 2:8:a n 8, Tabelle 1.209 · 3:6 n 9, Tabelle 1.000.
+  n < 5, nicht gewertet: 2:2:a 4, 2:3:w 1, 2:8:w 2, 3:2 3, 3:3 3, 3:4 2, 3:5 4.
+  Mindestgewinn je Gruppe: 0.20 ausser 2:5:a 0.30, 2:2:a / 2:3:w / 2:8:a / 2:8:w 0.25.
+
+Kaufstufen (n, Gewinn)
+  bis 0.6 1 (Einzelfall, n < 5, nicht gewertet) · bis 0.7 9 +58.1 % · bis 0.8 481 +24.8 % · bis 0.9 662 +22.1 % · darüber 95 +2.7 % (gestern 94, +2.4 %).
+
+Verkaufsquoten (n je Stufe bis 0.90/0.97/1.03/1.10/darüber, Quote; gestern in Klammern)
+  de:     2 · 25 · 61 · 13 · 37   Quote 0.50/0.40/0.64/0.42/0.55   (gleich)
+  misc:   56 · 29 · 45 · 26 · 63  Quote 0.55/0.59/0.71/0.69/0.60   (54/28/45/26/60)
+  consum: 40 · 12 · 17 · 6 · 32   Quote 0.70/0.75/0.59/0.67/0.76   (40/12/16/6/32)
+  kleine n (nicht gewertet): cloth 6/8/19/5/4 (5/8/19/5/4), herb 2/5/4/4/8 (2/5/4/3/7), gear2 6/2/6/3/10 (gleich), leather 1/6/4/3/6 (gleich),
+  gear3 1/1 (gleich), metal 6/3/4/1 (gleich).
+
+Teil kern: 3 Quellen, 79 Zellen (markt 30, gilde 49; gestern 30/49).
+  Weg markt weitergegeben (Brier 0.0367 < 0.0396, n 1 728 007; 0.0534 < 0.0572; 0.0573 < 0.0581).
+  Weg gilde weitergegeben (0.0846 < 0.0889; 0.0971 < 0.1081; 0.0999 < 0.1121).
+
+Kern-Abgleich (testberichte/markt/kern/2026-12-10.md)
+  Quellen je Konto der neueste Stand: AUSPLUSLAPTOP, JD5SLR5, M6UO3AL (neuester Tag laut Daten 09.12. / 07.12. / 09.12.).
+  Konto der Nutzer-Rechner jetzt über AUSPLUSLAPTOP (gestern NVITMSE) – gleiches Konto, neuerer Stand.
+  Zellen, die nicht aufgehen: 0 / 0 / 0 (Ziel 0). "Kern hält ältere Fälle": 5 / 0 / 5 (kein Fehler, KERN-S1b).
+  Verkauf ausserhalb 95 %: 1 / 3 / 4. -> kein KERN-ABGLEICH-Befund.
+
+Änderungen gegen gestern: neuer Tages-Ordner 09.12. (2 Dateien); Wellen: Band 5-25 offen -> durch, Indizes 26-35/36-45/46-55 steigen;
+Entzaubern unverändert; Kaufen "darüber" 94 -> 95; Verkauf misc, consum, cloth, herb wachsen; kern 79 Zellen wie gestern.
+Zweige ausser main nicht gelesen (Anweisung nimmt nur main).
