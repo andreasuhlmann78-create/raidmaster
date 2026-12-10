@@ -12,12 +12,11 @@
 5. AHS beim Neustart: FARM-AFK1, FARM-EP1, GOLDBILANZ1, Händlerpreis-Widerspruch, VERKAUFSZEIT1, BP-2026-12-09-2, BP-2026-12-10-1; Spieltest 6–12.
 
 ## Offen beim Nutzer
-- Geplante Aufgabe "Raids und Taktiken" einschalten – Raids sind seit 09.12. 23:00 UTC offen (Einschalten durch Supervisor blockiert, braucht Bestätigung).
 - E2 PREIS-DB1 (A/B), FARM-AFK1 Grenze 30 Min.?, alte Server-ZIPs, SSH-Schlüssel, F2/W4, CurseForge.
 - Laptop-Prüfung 09.12.: AllGlider und oz-client zuordnen, TeamViewer nötig?
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen.
+- 10.12. 08:06: Nutzer hat die geplante Aufgabe "Raids und Taktiken" selbst eingeschaltet (täglich 07:54) – ersten Entwurf in berichte/Raids/ prüfen und übertragen.
 
 ## Wichtig zu wissen
 - Job-Repo Pins: training 7de47e97; ahledger 8a71fb73 (Rückweg 7de47e97); hist_waechter 5288585c; waechter_training ecacd50b (Rückweg 5288585c).
