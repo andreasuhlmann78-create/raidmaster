@@ -14,14 +14,14 @@ Nicht bestätigte Zahlen bleiben unverändert stehen (nicht löschen).
 
 | Nr | Zeile | Boss | Text heute | bestätigt | Quelle | geprüft am |
 |---:|---:|---|---|---|---|---|
-| 1 | 131 | Kurinnaxx | Raserei bei ca. 30 % | offen | | |
-| 2 | 147 | Buru der Verschlinger | Phase 2 (ca. 20 %) | offen | | |
-| 3 | 152 | Ayamiss der Jäger | Phase 2 (ca. 70 %) | offen | | |
-| 4 | 157 | Ossirian der Narbenlose | Zauberschwäche ca. 45 Sek. | offen | | |
-| 5 | 180 | Schlachtwache Sartura | Wutanfall bei ca. 20 % | offen | | |
-| 6 | 233 | Maexxna | Netzspray betäubt ca. 8 Sek. | offen | | |
-| 7 | 248 | Loatheb | Heiler ca. einmal pro Minute | offen | | |
-| 8 | 269 | Flickwerk | Berserker nach ca. 7 Minuten | offen | | |
+| 1 | 131 | Kurinnaxx | Raserei bei ca. 30 % | ja: 30 % – Original-Wert (Classic), auf Forever nicht eigens bestätigt (Raid auf Forever nicht angekündigt) | https://warcraft.wiki.gg/wiki/Kurinnaxx ("At 30% HP, Kurinnaxx will enrage"; seit Patch 1.10.1 30 % statt 20 %) | 2026-12-10 |
+| 2 | 147 | Buru der Verschlinger | Phase 2 (ca. 20 %) | ja: ca. 20 % – Original-Wert (Classic), auf Forever nicht eigens bestätigt (Raid auf Forever nicht angekündigt) | https://warcraft.wiki.gg/wiki/Buru_the_Gorger ("Phase 2 starts around 20%") | 2026-12-10 |
+| 3 | 152 | Ayamiss der Jäger | Phase 2 (ca. 70 %) | ja: ca. 70 % – Original-Wert (Classic), auf Forever nicht eigens bestätigt (Raid auf Forever nicht angekündigt) | https://warcraft.wiki.gg/wiki/Ayamiss_the_Hunter ("Around 70%, phase 2 begins") | 2026-12-10 |
+| 4 | 157 | Ossirian der Narbenlose | Zauberschwäche ca. 45 Sek. | ja: 45 Sek. – Original-Wert (Classic), auf Forever nicht eigens bestätigt (Raid auf Forever nicht angekündigt) | https://warcraft.wiki.gg/wiki/Ossirian_the_Unscarred ("a 45 second debuff on Ossirian") | 2026-12-10 |
+| 5 | 180 | Schlachtwache Sartura | Wutanfall bei ca. 20 % | ja: 20 % – Original-Wert (Classic), auf Forever nicht eigens bestätigt (Raid auf Forever nicht angekündigt) | https://warcraft.wiki.gg/wiki/Battleguard_Sartura ("At 20% she will become enraged") | 2026-12-10 |
+| 6 | 233 | Maexxna | Netzspray betäubt ca. 8 Sek. | ja: 8 Sek. (alle 40 Sek.) – Original-Wert (Classic), auf Forever nicht eigens bestätigt (Raid auf Forever nicht angekündigt) | https://warcraft.wiki.gg/wiki/Maexxna_(Classic) ("incapacitating everyone for 8 seconds") | 2026-12-10 |
+| 7 | 248 | Loatheb | Heiler ca. einmal pro Minute | ja: 1 Heilzauber pro Minute (gemeinsame Abklingzeit, gilt auch für Reinigen/Bannen) – Original-Wert (Classic), auf Forever nicht eigens bestätigt (Raid auf Forever nicht angekündigt) | https://warcraft.wiki.gg/wiki/Loatheb_(Classic) ("1 minute linked cooldown on all healing spells") | 2026-12-10 |
+| 8 | 269 | Flickwerk | Berserker nach ca. 7 Minuten | ja: 7 Minuten – Original-Wert (Classic), auf Forever nicht eigens bestätigt (Raid auf Forever nicht angekündigt) | https://warcraft.wiki.gg/wiki/Patchwerk_(Classic) ("Berserk - 7 minute timer") | 2026-12-10 |
 | 9 | 279 | Gluth | Dezimieren auf ca. 5 % Leben | offen | | |
 | 10 | 284 | Thaddius | Berserker nach ca. 5 Minuten | offen | | |
 | 11 | 413 | Hydross der Unstete | Formwechsel bei ca. 3-4 Stapeln | offen | | |

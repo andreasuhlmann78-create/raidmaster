@@ -1,0 +1,50 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+Geplante Aufgabe "Raids und Taktiken für WoW Forever" – Lauf 10.12.2026 08:09 MEZ
+Nichts veröffentlicht: keine Änderung an announce/, RaidMasterBot/forever_raids.json, RaidMasterBot/raid_materials.json.
+Geändert: research/forever_taktiken.md, research/raidmaster-taktikzahlen.md (erlaubt).
+
+LAGE: Barrow Deeps (10), Hyjalgipfel (20) und Onyxia (40) sind seit 09.12.2026 23:00 UTC (= 10.12. 00:00 MEZ) offen
+(Blizzard https://news.blizzard.com/en-us/article/24320506). Reset EU Mittwoch 05:00 MEZ. Noch KEINE öffentlichen Logs oder
+Kill-Videos (Wowhead 384174: Weltersten Hyjal durch Vexillum "ohne öffentliche Logs/POV"); Wowhead-Bossseiten "Coming Soon".
+
+A – NEUE RAIDS: keine. forever_raids.json braucht keine Änderung (forever/opens/size für barrow, hyjal, ony stimmen).
+
+B – TAKTIK-ENTWÜRFE (Dateien daneben, Ziel announce/ ohne ".entwurf"):
+1) barrow-taktik__uebersicht-1.2.entwurf.md (ersetzt 1.1; 1.1 unterschied sich von 1.0 nur im Kanal-Link {#regeln})
+   Neu: Raid offen, keine Einstimmung, Eingänge, Reset, Rollen 2 Tanks/2–3 Heiler/5–6 DD (Warcraft Tavern),
+   Brosche der Wächter aus 5 Bruchstücken öffnet Tür zu Boss 6–8, Ruf bei The Watchers nötig (Menge unbestätigt).
+   ACHTUNG Bossname: Wowhead (Stand 09.12.) und Warcraft Tavern nennen "Chillhowl", warcraft.wiki.gg (Stand 05.12.) noch
+   "Deepscar Matriarch" -> im Beitrag als "noch nicht bestätigt" markiert. Reihenfolge Wowhead (Boss 1–5 vor der Tür,
+   Well of Sorrow/Del'lynar/Sonya dahinter); Warcraft Tavern hat eine andere Reihenfolge -> Reihenfolge unbestätigt.
+2) hyjal-taktik__uebersicht-1.2.entwurf.md
+   Neu: Raid offen, keine Einstimmung, Reset; The Wild King = letzter Kill beim Weltersten (Wowhead-News) -> "wahrscheinlich
+   Endboss" (vorher Nythus laut Wiki); Wege nach Bandalar (Quest "The Gods of the Summit", 3 Pfade – nur Warcraft Tavern,
+   als unbestätigt markiert); 4 Natur-Fläschchen und Legendär Taldramir (Wowhead-Übersicht).
+3) hyjal-taktik__bandalar-1.0.entwurf.md – erste Boss-Taktik (MT/OT1, Heiler, Schaden, Aufgaben).
+   Quellen: Warcraft Tavern (Herkunft der Zahlen nicht angegeben) + classicwowforever.com (Fan-Seite, sagt "Kills der
+   Eröffnungsnacht", WIP). Beide stimmen bei Fähigkeiten, Kegel nach vorn, Treant-Tank, Flächenschaden überein.
+   WIDERSPRUCH: Wucherwurzeln – WT "5 Spieler, bannbar", CWF "MT" -> im Beitrag offen gelassen. Zahlen (15 m, 7 Treants,
+   3 Ziele, 10 m, 4–5 Heiler) als "laut Warcraft Tavern" gekennzeichnet; 1,88 Mio. HP nicht übernommen.
+   Deutsche Fähigkeitsnamen (Wilder Hieb, Naturgewalt, Himmelszorn, Wucherwurzeln) = eigene Übersetzung, englischer Name
+   dabei. Supervisor-Entscheid nötig: jetzt schon posten (mit Hinweis "erste Fassung") oder auf Logs warten.
+
+C – MATERIALIEN/REZEPTE: nichts Bestätigtes. Raid-Beute bei Wowhead noch nicht eingepflegt. Natur-Fläschchen-Rezepte
+   "wahrscheinlich Raid-Drop" (Wowhead) – unbestätigt, nicht eingetragen. Malleable Essence of Nature weiter nur Datamining.
+
+D – RESISTENZ-KANÄLE: keine. Für Barrow/Hyjal keine Resistenz-Angaben aus zuverlässigen Quellen. Onyxia: Blizzard
+   (24320506) bestätigt erneut "Feuerresistenz vorher aufbauen" – Kanal #onyxia-feuerresi besteht schon.
+   Onyxia-Einstimmung jetzt bestätigt (Drachenfeueramulett im Inventar jedes Mitglieds) – Widerspruch vom 03.11. geklärt.
+
+E – TAKTIK-ZAHLEN (research/raidmaster-taktikzahlen.md, Nr. 1–8 geprüft, alle warcraft.wiki.gg selbst abgerufen):
+   1 Kurinnaxx Raserei 30 %            ja: 30 %   (wiki Kurinnaxx, seit 1.10.1 30 % statt 20 %)
+   2 Buru Phase 2 ca. 20 %             ja: ca. 20 % (wiki Buru_the_Gorger)
+   3 Ayamiss Phase 2 ca. 70 %          ja: ca. 70 % (wiki Ayamiss_the_Hunter)
+   4 Ossirian Schwäche 45 Sek.         ja: 45 Sek. (wiki Ossirian_the_Unscarred)
+   5 Sartura Wutanfall 20 %            ja: 20 %   (wiki Battleguard_Sartura)
+   6 Maexxna Netzspray 8 Sek.          ja: 8 Sek., alle 40 Sek. (wiki Maexxna_(Classic))
+   7 Loatheb 1× pro Minute heilen      ja: 1 Heilzauber/Minute, gilt auch für Reinigen/Bannen (wiki Loatheb_(Classic))
+   8 Flickwerk Berserker 7 Min.        ja: 7 Min. (wiki Patchwerk_(Classic))
+   Alle: Original-Wert (Classic), auf Forever nicht eigens bestätigt – AQ/Naxx sind auf Forever nicht angekündigt.
+   Deckt sich mit dem RaidMaster-Bericht vom 25.11. Nächster Lauf: Nr. 9–16. Keine Abweichung -> RaidData.lua bleibt.
+
+Hinweis an Supervisor: Hinweis Blueposts BP-2026-12-10-5 (Reset 05:00 MEZ) passt; die Übersichten nennen "Mittwoch 05:00".

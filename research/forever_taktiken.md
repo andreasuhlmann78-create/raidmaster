@@ -6,12 +6,14 @@ Gepflegt von der täglichen Recherche-Aufgabe. Nur Bestätigtes aus zuverlässig
 
 | Raid (key) | Größe | Öffnet | Ankündigung | Quelle | Stand |
 |---|---|---|---|---|---|
-| Barrow Deeps (barrow) | 10 | 2026-12-09 | Blizzard Raid-Überblick, 8 Bosse, Eingänge Hyjal/Winterquell/Blackmaw Hold | https://worldofwarcraft.blizzard.com/news/24303009 | schon in forever_raids.json, korrekt |
-| Hyjalgipfel (hyjal) | 20 | 2026-12-09 | Blizzard Raid-Überblick, 13 Bosse, neue Bosse, wählbare Wege | https://worldofwarcraft.blizzard.com/news/24303009 | schon in forever_raids.json, korrekt |
-| Onyxias Hort (ony) | 40 | 2026-12-09 | Blizzard Raid-Überblick, Einstimmung (Drachenfeueramulett) bleibt | https://worldofwarcraft.blizzard.com/news/24303009 | "opens": "2026-12-09" am 2026-10-27 ergänzt, size 40 korrekt |
+| Barrow Deeps (barrow) | 10 | 2026-12-09 | Blizzard Raid-Überblick, 8 Bosse, Eingänge Hyjal/Winterquell/Blackmaw Hold | https://worldofwarcraft.blizzard.com/news/24303009 | schon in forever_raids.json, korrekt; **offen seit 09.12.2026 23:00 UTC** (Blizzard 24320506), keine Einstimmung |
+| Hyjalgipfel (hyjal) | 20 | 2026-12-09 | Blizzard Raid-Überblick, 13 Bosse, neue Bosse, wählbare Wege | https://worldofwarcraft.blizzard.com/news/24303009 | schon in forever_raids.json, korrekt; **offen seit 09.12.2026 23:00 UTC**, keine Einstimmung; Weltersten-Clear durch Vexillum (Wowhead 384174) |
+| Onyxias Hort (ony) | 40 | 2026-12-09 | Blizzard Raid-Überblick, Einstimmung (Drachenfeueramulett) bleibt | https://worldofwarcraft.blizzard.com/news/24303009 | "opens": "2026-12-09" am 2026-10-27 ergänzt, size 40 korrekt; offen seit 09.12.; Einstimmung **bestätigt** (Blizzard 24320506: Drachenfeueramulett im Inventar jedes Mitglieds) |
 | Molten Core (mc) | 40 | – | **nicht** unter den 3 offiziellen Start-Raids; Sommer 2027 „überarbeiteter ikonischer Raid“ ohne Namen | warcraft.wiki.gg/wiki/World_of_Warcraft:_Forever | "forever": true in JSON ist **noch nicht bestätigt** (Hinweis an GoldSentinel) |
 | BWL, ZG, AQ20, AQ40, Naxx | – | – | keine offizielle Ankündigung für Forever | – | unverändert |
 | Scharlachrote Enklave (noch kein key) | – | – | Podcast-Aussage Aggrend „kommt irgendwann zurück“ (laut Wowhead), kein Datum/keine Größe | https://www.wowhead.com/forever/news/season-of-discoverys-scarlet-enclave-raid-to-return-in-wow-forever-383855 | Entwurf 17.11. beim Supervisor, nicht in JSON |
+
+Reset aller Raids (Blizzard 24320506): EU Mittwoch 05:00 MEZ, NA Dienstag 07:00 PST.
 
 Roadmap laut Blizzard (über warcraft.wiki.gg): Frühjahr 2027 „2 neue Raids“, Sommer 2027 „überarbeiteter ikonischer Raid + neuer Raid“ – Namen/Daten noch offen.
 
@@ -25,8 +27,13 @@ Roadmap laut Blizzard (über warcraft.wiki.gg): Frühjahr 2027 „2 neue Raids�
 | announce/mc-feuerresi__feuerresi-1.0.md | mc | 1.0 | 2026-10-27 | Neuer Kanal #mc-feuerresi (Wunsch GoldSentinel, Bot 1.5.74 "extra_channels"): FR-Bedarf je Rolle/Boss, Tränke/Buffs (Horde), herstellbare FR-Teile je Beruf; Stand Classic, Forever-Berufe noch prüfen; einige Itemnamen noch englisch | warcraft.wiki.gg Ragnaros (tactics), Icy Veins Ragnaros, Wowhead FR-Tank-Guide, Warcraft Tavern FR-Guide |
 | announce/onyxia-feuerresi__feuerresi-1.0.md | ony | 1.0 | 2026-10-28 | Neuer Kanal #onyxia-feuerresi (extra_channels): Blizzard-Vorschau sagt offiziell „Feuerresi vor Onyxia aufbauen“; Bedarf je Rolle (MT/OTs Resi-Teile, Rest Großer Feuerschutztrank), Fähigkeiten mit Classic-Schadenswerten, Tränke/Buffs (Horde); genaue Forever-Werte noch nicht bestätigt | Blizzard News 24303009, warcraft.wiki.gg Onyxia_(Classic), Icy Veins Onyxia Classic, Warcraft Tavern FR-Guide |
 
+| berichte/Raids/barrow-taktik__uebersicht-1.2.entwurf.md | barrow | 1.2 (Entwurf) | 2026-12-10 | Raid offen, Chillhowl statt Deepscar Matriarch (unbestätigt), Brosche der Wächter/Tür zu Boss 6–8, Ruf Wächter, keine Einstimmung, Reset | Blizzard 24320506, Wowhead Barrow-Übersicht (09.12.), Warcraft Tavern, Blizzard Watch 03.12. |
+| berichte/Raids/hyjal-taktik__uebersicht-1.2.entwurf.md | hyjal | 1.2 (Entwurf) | 2026-12-10 | Raid offen, The Wild King letzter Kill Weltersten (wahrscheinlich Endboss), Wege nach Bandalar (unbestätigt), Natur-Fläschchen, Legendär Taldramir | Blizzard 24320506, Wowhead Hyjal-Übersicht + 384174, Warcraft Tavern Bandalar |
+| berichte/Raids/hyjal-taktik__bandalar-1.0.entwurf.md | hyjal | 1.0 (Entwurf) | 2026-12-10 | erste Boss-Taktik, Fähigkeiten aus 2 Guides, Widersprüche (Wurzel-Ziele, Zahlen) als unbestätigt markiert, keine Logs | Warcraft Tavern Bandalar, classicwowforever.com (Fan-Seite, „Kills der Eröffnungsnacht“) |
+
 ### Bosslisten (Namen aus Spiel-Client/Legacy-Challenges laut Blizzard Watch; Reihenfolge laut warcraft.wiki.gg, noch nicht bestätigt)
-- **Barrow Deeps (8):** Deepscar Matriarch, Khalith the Dreadspinner, Amethrax, Ravus and Darlissa, Elder Tangleclaw, Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow (Endboss)
+- Stand 2026-12-10: Barrow erster Boss laut Wowhead (09.12.) und Warcraft Tavern **Chillhowl** statt Deepscar Matriarch (warcraft.wiki.gg Stand 05.12. noch Deepscar) – noch nicht bestätigt. Wowhead: Boss 1–5 vor der Brosche-Tür, Well of Sorrow/Del'lynar/Sonya dahinter. Hyjal: The Wild King letzter Kill beim Weltersten.
+- **Barrow Deeps (8, alt):** Deepscar Matriarch, Khalith the Dreadspinner, Amethrax, Ravus and Darlissa, Elder Tangleclaw, Well of Sorrow, Del'lynar Songwood, Sonya Darkhallow (Endboss)
 - **Hyjalgipfel (13):** Bandalar, Time-Lost Battalion, Old Gloomlurker, Kathris the Haunted, Elder Minderel, Council of Thorns, The Wild King, Ancient of Decay, Sylvestris Dusksong, Gharalis the Abyssal, Anara Chillwind, Tracker Stillwind, Nythus the Dreambound (Endboss)
 
 ### Was noch fehlt
@@ -43,11 +50,13 @@ Roadmap laut Blizzard (über warcraft.wiki.gg): Frühjahr 2027 „2 neue Raids�
 - 2026-11-18: nichts Neues. Keine neue offizielle Raid-Ankündigung (Suchtreffer nur ältere Roadmap-Artikel vom 13.09.2026). Blizzard-Hotfix-Artikel 24315281 trägt jetzt den Titel „November 17, 2026“ (Text nicht abrufbar); Pokde-Zusammenfassung (aktualisiert 17.11.) nennt als neuesten Hotfix 13.11. und nichts zu Raids – nur Wiederholung: 09.12. Onyxia (40, Drachenfeueramulett), Hyjalgipfel (20, 13 Bosse), Barrow Deeps (10, 8 Bosse). Keine Bossfähigkeiten, Resistenzen oder Materialien. Quellen: http://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-november-13-2026, https://pokde.net/gaming/pc-master-race/world-of-warcraft-forever-hotfixes-adjust-leveling-ahead-of-december-9-raids
 - 2026-11-24: nichts Neues. Keine neue offizielle Raid-Ankündigung (Wowhead-Überblick, aktualisiert 21.11.2026: weiter nur Barrow 10, Hyjal 20, Onyxia 40 ab 09.12., MC nicht erwähnt, keine Bossfähigkeiten/Resistenzen/Materialien). Forever-Hotfixes 16. und 17.11. (Warcraft Tavern) ohne Raid-Inhalt (nur Dungeons Drowned City/UBRS, Angeln, Klassen, Berufe). Suchtreffer zu Barrow-„Resi-Vorbereitung“ nur von Boost-/SEO-Seiten → nicht verwendet. warcraft.wiki.gg heute nicht abrufbar. Quellen: https://www.wowhead.com/forever/guide/overview-features-zones-raids, https://www.warcrafttavern.com/forever/news/fishing-rack-adjustments-wow-forever-hotfixes-for-november-16/, https://www.warcrafttavern.com/forever/news/cozy-sleeping-bag-shendralas-wow-forever-hotfixes-for-november-17/
 - 2026-11-25: nichts Neues zu Barrow/Hyjal/Onyxia. Wowhead-Raid-Übersicht (aktualisiert 19.11.2026) nennt weiter nur Bossanzahl (Barrow 8, Hyjal 13, Onyxia 1), Größen 10/20/40, Start 09.12.; Fähigkeiten, Resistenzen, Tier-Sets und Beute „Coming Soon“ (Hinweise in Leserkommentaren nicht verwendet). Keine neuen Forever-Hotfixes nach 17.11. gefunden. **Scharlachrote Enklave (Scarlet Enclave, SoD-Raid):** laut Wowhead (Artikel 383855) im offiziellen WoW-Forever-Podcast von Aggrend als „wird irgendwann zurückkommen“ erwähnt – ohne Datum, Größe oder Bosse; liegt seit 17.11. als Entwurf beim Supervisor (berichte/Raids/2026-11-17-0657-entwurf-raids.txt), darum heute kein neuer Entwurf; kein Eintrag in forever_raids.json, solange Datum/Größe fehlen. Quellen: https://www.wowhead.com/forever/guide/raids-overview-hub-dates-locations, https://www.wowhead.com/forever/news/season-of-discoverys-scarlet-enclave-raid-to-return-in-wow-forever-383855
+- 2026-12-10: **Raids offen seit 09.12. 23:00 UTC.** Keine öffentlichen Logs/Videos (Wowhead 384174: Weltersten Hyjal ohne Logs/POV); Wowhead-Bossseiten Barrow/Hyjal „Coming Soon“, warcraft.wiki.gg Barrow Stand 05.12. ohne Fähigkeiten. Barrow noch nicht gecleart (Stand Wowhead-News). Erste Boss-Taktik nur für Bandalar (Entwurf, unbestätigte Einzelheiten markiert). Wächter-Ruf für Brosche: Menge unbestätigt (Wowhead nennt nur Datamining-Stufen – nicht verwendet). Bandalar-Werte von Warcraft Tavern (1,88 Mio. HP, Treants 35,1k) ohne Herkunftsangabe – nicht als bestätigt übernommen. Keine Resistenz-Hinweise für Barrow/Hyjal aus zuverlässigen Quellen. Onyxia: Einstimmung jetzt durch Blizzard bestätigt; keine Forever-Änderung an der Begegnung gefunden. Quellen: https://news.blizzard.com/en-us/article/24320506, https://www.wowhead.com/forever/guide/raids/barrow-deeps-overview, https://www.wowhead.com/forever/guide/raids/hyjal-summit-overview, https://www.wowhead.com/forever/news/world-first-hyjal-summit-cleared-by-vexillum-in-wow-forever-384174, https://www.warcrafttavern.com/forever/guides/barrow-deeps/, https://www.warcrafttavern.com/forever/guides/bandalar
+- Was noch fehlt (Stand 10.12.): Taktiken für 7 Barrow- und 12 Hyjal-Bosse; Bestätigung Bandalar (Logs/Video); deutsche Namen; Ruf-Menge Brosche; Materialien/Rezepte (Raid-Beute bei Wowhead noch nicht eingepflegt); Resistenzbedarf Barrow/Hyjal.
 - Onyxia-Feuerresi: konkrete Forever-Zahlen/Rezepte nach Öffnung (09.12.2026) prüfen, ggf. Version 1.1.
 
 ## (C) Materialien & Rezepte
 
-Eingetragen in raid_materials.json: noch nichts Neues (nichts offiziell bestätigt).
+Eingetragen in raid_materials.json: noch nichts Neues (nichts offiziell bestätigt). Stand 2026-12-10: Raids offen, aber Beute-/Materiallisten bei Wowhead noch nicht eingepflegt; Wowhead nennt 4 raid-exklusive Natur-Fläschchen (Rezepte „wahrscheinlich“ Raid-Drop – unbestätigt, nicht eingetragen).
 
 Noch nicht bestätigt (nur Datamining Beta, nicht eintragen):
 - **Malleable Essence of Nature** – angeblich nur durch Entzaubern von Items aus Hyjalgipfel und Barrow Deeps; je 3 Stück pro Teil der handwerklich hergestellten Tier-Sets („Artisan set“), Beruf unklar. Quelle: https://www.icy-veins.com/wow-forever/news/wow-forever-crafted-tier-sets-datamined-recipes-costs-and-set-bonuses/ (18.09.2026, Datamining)
@@ -56,8 +65,8 @@ Noch nicht bestätigt (nur Datamining Beta, nicht eintragen):
 
 | Raid | Letzte Prüfung | Ergebnis |
 |---|---|---|
-| mc | 2026-11-24 | weiterhin nicht unter den offiziellen Forever-Raids (Wowhead-Überblick 21.11.), keine Änderungen, nichts gepostet |
-| ony | 2026-11-24 | keine Forever-Änderungen (Hotfixes bis 17.11. ohne Onyxia) an der Begegnung gefunden, nichts gepostet (Feuerresi-Kanal seit 2026-10-28) |
-| barrow | 2026-11-24 | nur Podcast-Teaser ohne Bossnamen (Buff mit Preis, Spinnenpaar), keine offiziellen Bossinfos/Resistenzen/Materialien, nichts gepostet |
-| hyjal | 2026-11-24 | nur Podcast-Teaser ohne Bossnamen (untoter Krokilisk, 2 Phasen), keine offiziellen Bossinfos/Resistenzen/Materialien, nichts gepostet |
-| bwl, zg, aq20, aq40, naxx | 2026-11-24 | keine Forever-Ankündigung (Launch WoW Forever laut Blizzard Watch 04.11.2026) |
+| mc | 2026-12-10 | weiterhin nicht unter den offiziellen Forever-Raids (Wowhead-Überblick 21.11.), keine Änderungen, nichts gepostet |
+| ony | 2026-12-10 | Einstimmung bestätigt (Blizzard 24320506); keine Forever-Änderungen (Hotfixes bis 09.12. ohne Onyxia-Begegnung) an der Begegnung gefunden, nichts gepostet (Feuerresi-Kanal seit 2026-10-28) |
+| barrow | 2026-12-10 | offen; Übersicht 1.2 als Entwurf (Chillhowl, Brosche); noch keine Boss-Taktiken mit Quelle |
+| hyjal | 2026-12-10 | offen, Weltersten-Clear; Übersicht 1.2 + Bandalar 1.0 als Entwurf |
+| bwl, zg, aq20, aq40, naxx | 2026-12-10 | keine Forever-Ankündigung (Launch WoW Forever laut Blizzard Watch 04.11.2026) |
