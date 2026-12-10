@@ -1,21 +1,22 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 10.12.2026 07:50 · Uploader 2.3.45 · main 8a71fb73 (PRÜFSTEIN-BAND) · Job-Repo: waechter 5288585c, waechter_training ecacd50b, historie e9ab457d, training+ahledger 7de47e97 (Vorschlag ahledger -> 8a71fb73) · zur Abnahme: wt-zeiten f8785922, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
-- 10.12. 07:49 Bericht 0749:
-  - PRÜFSTEIN-BAND auf main 8a71fb73 (Pin-Vorschlag ahledger.yml, mit daten.py aus 2.3.45 im Lauf).
-  - Erster Schiedsrichter-Lauf: 35 Fälle; 6 mit beiden Quellen, eigen besser (Brier 0,151 gegen 0,332). 47,5 s / 179 MB.
-  - "ohne Reihe" = genau die 1'025 Käufe vor 30.11. 04 UTC (DB hilft nicht).
-  - WT-ZEITEN auf pruefung/wt-zeiten f8785922.
-- 09.12. 16:19 Schiedsrichter auf main ecacd50b (eingesetzt 16:25).
+## Stand 10.12.2026 19:50 · Uploader 2.3.45 · main a2a2b3fd (WT-ZEITEN) · Job-Repo: waechter 5288585c, waechter_training ecacd50b (Vorschlag -> a2a2b3fd), historie e9ab457d, ahledger 8a71fb73, training 7de47e97 · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+- 10.12. 19:49 Bericht 1949:
+  - WT-ZEITEN auf main a2a2b3fd.
+  - Erste Band-Zahlen: 2 Runden; ±10 %-Verlust fast nur > 10g.
+  - Gehirn-Werte 7de47e97 -> 8a71fb73 bitgleich (22 Läufe, Param.lua gleich).
+  - Hinweis Kommentar historie.yml notiert.
+- 10.12. 07:49 PRÜFSTEIN-BAND auf main 8a71fb73 (eingesetzt ahledger 07:57).
 
 ## Gerade in Arbeit
 - PREIS-DB1 Schritt 3 beginnen.
 
 ## Nächste Schritte (Reihenfolge)
 1. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1 (Stufe 1: Schreiben, Abgleich, Auszug; Lesen erst nach Schatten-Woche).
-2. Nach Annahme wt-zeiten: cherry-pick auf main, Pin-Vorschlag waechter_training.yml, gemessene Teile berichten.
-3. Kandidaten Punkt 4 (m24 ohne unplausible Stände; stabiler minBuyout) nach ≥ 3 Runden PRÜFSTEIN-BAND, nur mit Regel E + beiden Prüfsteinen.
-4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+2. Teile-Zeiten aus dem ersten Lauf mit a2a2b3fd berichten.
+3. Kandidaten Punkt 4 (m24 ohne unplausible Stände; stabiler minBuyout, v. a. > 10g) nach ≥ 3 Runden mit Band-Daten, nur mit Regel E + beiden Prüfsteinen.
+4. Bei der nächsten Änderung an historie.yml: Kommentar AHLEDGER_KEY in der Vorlage berichtigen (KOMMENTAR-SCHLÜSSEL1).
+5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
 - Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).

@@ -1,0 +1,39 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 10.12.2026 19:49 · (A) WT-ZEITEN auf main + Pin-Vorschlag · (B) erste Zahlen "Prüfstein je Preisband" · (C) Gehirn-Werte bitgleich · (D) Hinweis Kommentar
+Stand: (A) auf main; (B)/(C) gemessen.
+
+(A) WT-ZEITEN AUF MAIN (Abnahme 9b17033b)
+ - main a2a2b3fd = cherry-pick -x von f8785922; Diff gegen f8785922 in RaidMasterUploader/ leer.
+ - Suite ohne Cache: 759 bestanden, 31 Untertests. Geschützter Push.
+ - PIN-VORSCHLAG Job-Repo: waechter_training.yml ecacd50b -> a2a2b3fd. Rückweg ecacd50b. Von waechter_training.py seit ecacd50b geändert: nur WT-ZEITEN.
+   Die übrigen Unterschiede sind gehirn.py / pruefstein_ahl.py (PRÜFSTEIN-BAND), die der Wächter-Trainingslauf nicht lädt.
+ - Die gemessenen Teile (vorlauf / uploads / reihen_und_lernen / schiedsrichter) liefere ich aus dem ersten Lauf mit a2a2b3fd.
+
+(B) PRÜFSTEIN JE PREISBAND – erste Zahlen (auswertung/gehirn.json im Daten-Repo, Gehirn-Lauf 10.12. 17:39 UTC, Pin 8a71fb73)
+ - 2 gemessene Runden mit Band-Daten (Runden 09.12. 05:47 und 14:05 UTC). Gesamt-Prüfstein 9 Runden: MdAPE alt 14,3 -> neu 14,2 %; ±10 % 43,0 -> 42,1;
+   ±20 % 57,6 -> 59,3. Die Schutzregel (MdAPE oder ±20 % schlechter) greift nicht.
+ - mit_e6 je Band:
+
+   | Band | n | MdAPE neu/alt | ±10 % neu/alt | ±10 % verloren | ±10 % gewonnen |
+   |---|---|---|---|---|---|
+   | < 1s | 534 | 15 / 15 % | 45,1 / 45,7 % | 12 | 9 |
+   | 1s–1g | 7'165 | 14 / 15 % | 43,5 / 42,6 % | 758 | 828 |
+   | 1g–10g | 4'189 | 22 / 22 % | 35,1 / 34,8 % | 416 | 430 |
+   | > 10g | 993 | 21 / 20 % | 28,2 / 31,9 % | 146 | 109 |
+
+   -> Der Verlust bei ±10 % sitzt in diesen 2 Runden fast nur über 10g (−37 Fälle netto); 1s–1g und 1g–10g gewinnen.
+      Das bestätigt die Einzel-Runde von gestern nur zum Teil (dort auch 1g–10g). Erst ab ≥ 3 Runden werte ich Kandidaten aus.
+ - ohne je Band: MdAPE neu 1s–1g 38 % (282), 1g–10g 29 % (182), > 10g 49 % (57), < 1s 71 % (33).
+ - "ohne" je Art: in diesen 2 Runden nur "?" (554, MdAPE 38 %). Die Runden wurden vor dem Einsatz gemerkt, ohne 4. Feld.
+   Die Trennung z/u/m kommt ab den Runden, die nach 8a71fb73 gemerkt wurden (Messung jeweils +24 Std.).
+ - Protokollzeile: "Prüfstein je Preisband (2 Runden, nur Messung): mit_e6 neu/alt <1s 534: 15/15 %, ±10 % −12/+9; 1s-1g 7165: 14/15 %, ±10 % −758/+828; …".
+   Hergeleitet aus meta je_band, weil ich das Job-Protokoll nicht lesen kann. Bitte im Protokoll gegenprüfen.
+
+(C) GEHIRN-WERTE BITGLEICH 7de47e97 -> 8a71fb73 (gemessen, nicht nur gelesen)
+ - Alle Gehirn-Tests (test_gehirn, test_gehirn_alle, test_pruefstein_ahl) einmal mit dem Code 7de47e97 und einmal mit 8a71fb73 laufen lassen.
+ - Nach JEDEM Gehirn-Lauf alle geschriebenen Dateien ausser gehirn.json und den Journalen festgehalten (SHA-256): 22 Läufe, 21 davon mit auswertung/Param.lua.
+ - Ergebnis: alle 22 Prüfsummen gleich, auch Param.lua, Stunden-Dateien und index.json. diff leer.
+ - Dazu diff gehirn.py 7de47e97..8a71fb73: 6 Zeilen dazu, 2 weg, nur meta "je_band" und die Protokollzeile.
+
+(D) HINWEIS KOMMENTAR-SCHLÜSSEL1: notiert. Bei der nächsten Änderung an historie.yml ziehe ich den Kommentar in der Vorlage nach.
+
+NÄCHSTES: PREIS-DB1 Schritt 3 (preisdb.py, Prüfzweig preisdb1).
