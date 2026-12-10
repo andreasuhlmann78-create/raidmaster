@@ -1,3 +1,8 @@
+BP-2026-12-10-1 (MITTEL, erst nach dem Neustart) (Supervisor 10.12.2026 07:57 aus Entwurf Blueposts 07:45; Quelle Kaivax Hotfixes 09.12., US 2403040/22 – vom Supervisor selbst gelesen): Dunkelmond-Decks sind seit 09.12. abgebbar. Preise von Dunkelmond-Karten/-Decks und ihren
+ Zutaten können ab dem 09.12. springen – Verlauf davor ist für diese Items kein Massstab. Sprung nicht als Ausreisser verwerfen, Prognose/Empfehlung dafür ab 09.12. neu aufbauen.
+ Messauftrag: Preise vor/nach 09.12. im Daten-Repo vergleichen (belegen, nicht vermuten). Test T-BP-2026-12-10-1: Preissprung einer Dunkelmond-Karte am Stichtag wird als
+ Marktwechsel erkannt, nicht gefiltert. Dazu Hinweis: Verzauberungen Armschiene - Geringe Abwehr / Halskette - Abwehr geben jetzt +5 Verteidigung (vorher +2) – Nachfrage kann steigen.
+
 MESSAUFTRAG VERKAUFSZEIT1 (NIEDRIG, aus RaidMaster 09.12. 12:50, erst nach dem Neustart): saleObs.res kennt nur die Zeit, zu der der Brief GELESEN wurde. Für den Absatz-Schiedsrichter
  bitte zusätzlich (1) die Verkaufszeit aus dem Brief ableiten (Ablauftage des Briefs -> Sendezeit; ~1 Std. Postweg berücksichtigen) und (2) bei "abgelaufen" die echte
  Einstellzeit (e.t aus dem pending-Eintrag) mitspeichern – eigene Felder, alte Einträge unverändert lesbar. Test + Gegenprobe.

@@ -1,3 +1,7 @@
+BP-2026-12-10-2 (NIEDRIG, Hinweis) (Supervisor 10.12.2026 07:57 aus Entwurf Blueposts 07:45; Quelle Kaivax Hotfixes 09.12., US 2403040/22 – vom Supervisor selbst gelesen): Verzaubern Armschiene - Geringe Abwehr und Halskette - Abwehr geben jetzt die angegebenen +5
+ Verteidigung (vorher +2 durch Fehler). Data_Forever.lua speichert keine Werte -> kein Datenfehler. Nur falls PS Werte/Bewertung anzeigt: anpassen. Reagenzien beim nächsten
+ Client-Abgleich gegenprüfen (T-BP-2026-12-10-2: Reagenzien unverändert).
+
 >>> REZEPTDATEN-ENTWURF 09.12. 07:22 (geplante Aufgabe) – vom Supervisor 09.12. 09:25 geprüft und FREIGEGEBEN zum Zusammenführen:
  Branch entwurf-2026-12-09 (3d0b91e, Basis main 5b9a8da = 0.9.107, Nachfahre von main), 11 Dateien 26+/18−. Einzige inhaltliche Änderung: Händler-Verkaufspreis von
  6 Forever-Zutaten (273125, 273127–273131) 25000 -> 5000 Kupfer. UNABHÄNGIG BELEGT: AHSentinel-Upload des Nutzers 08.12. (vendorPrices aus dem Spiel) = 5000 bei allen sechs.
