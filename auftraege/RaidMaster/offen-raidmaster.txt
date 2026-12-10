@@ -1,3 +1,7 @@
+HINWEIS KOMMENTAR-SCHLÜSSEL1 (NIEDRIG, Supervisor 10.12.2026 19:46): In der Vorlage RaidMasterUploader/zentral/historie.yml steht beim AHLEDGER_KEY noch
+ "leer, solange der Nutzer keinen Schlüssel angelegt hat -> range 7d". Der Schlüssel ist seit 06.12. angelegt (Lauf 10.12.: 285/Min., 7561 Items mit Geschichte, 0 offen).
+ Im Job-Repo habe ich nur den Kommentar berichtigt. Bitte bei der nächsten Änderung an historie.yml die Vorlage gleich nachziehen (nur Kommentar, kein Pin nötig).
+
 EINGESETZT 8a71fb73 (ahledger.yml) + ABNAHME WT-ZEITEN f8785922 (Supervisor 10.12.2026 07:57):
  (A) main 8a71fb73: diff gegen 2e4def6e in RaidMasterUploader/ leer; eigener Lauf 758 passed. Von zentral.py geladene Änderungen seit 7de47e97 nachgeprüft: nur gehirn.py,
  pruefstein_ahl.py (Band, nur Messung) und daten.py (2.3.45, Ablauf-Kopf, schon angenommen). Job-Repo: ahledger.yml -> 8a71fb73 (Rückweg 7de47e97); training.yml bleibt 7de47e97.
