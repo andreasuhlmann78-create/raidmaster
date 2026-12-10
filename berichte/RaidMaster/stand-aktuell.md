@@ -1,20 +1,21 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 09.12.2026 16:20 · Uploader 2.3.45 · main ecacd50b (Schiedsrichter) · Job-Repo: waechter + waechter_training 5288585c (Vorschlag waechter_training -> ecacd50b), historie e9ab457d, training+ahledger 7de47e97 · zur Abnahme: pruefstein-band 2e4def6e, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
-- 09.12. 16:19 Bericht 1619:
-  - Schiedsrichter auf main ecacd50b; erste Zeilen mit 5288585c (Einzahlung aus 10'663 Händlerpreisen, Gegenprobe 1'229 Käufe, Laufzeit 86,8 s).
-  - PRÜFSTEIN-BAND (freigegeben) auf pruefung/pruefstein-band 2e4def6e.
-- 09.12. 12:50 Schiedsrichter gebaut + Punkt 4 gemessen (angenommen 14:10).
+## Stand 10.12.2026 07:50 · Uploader 2.3.45 · main 8a71fb73 (PRÜFSTEIN-BAND) · Job-Repo: waechter 5288585c, waechter_training ecacd50b, historie e9ab457d, training+ahledger 7de47e97 (Vorschlag ahledger -> 8a71fb73) · zur Abnahme: wt-zeiten f8785922, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+- 10.12. 07:49 Bericht 0749:
+  - PRÜFSTEIN-BAND auf main 8a71fb73 (Pin-Vorschlag ahledger.yml, mit daten.py aus 2.3.45 im Lauf).
+  - Erster Schiedsrichter-Lauf: 35 Fälle; 6 mit beiden Quellen, eigen besser (Brier 0,151 gegen 0,332). 47,5 s / 179 MB.
+  - "ohne Reihe" = genau die 1'025 Käufe vor 30.11. 04 UTC (DB hilft nicht).
+  - WT-ZEITEN auf pruefung/wt-zeiten f8785922.
+- 09.12. 16:19 Schiedsrichter auf main ecacd50b (eingesetzt 16:25).
 
 ## Gerade in Arbeit
 - PREIS-DB1 Schritt 3 beginnen.
 
 ## Nächste Schritte (Reihenfolge)
 1. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1 (Stufe 1: Schreiben, Abgleich, Auszug; Lesen erst nach Schatten-Woche).
-2. Nach Annahme pruefstein-band: cherry-pick auf main, Pin-Vorschlag ahledger.yml.
-3. Laufzeit Wächter-Training mit ecacd50b nachlesen (86,8 s mit 5288585c; Verdacht: Uploads lesen).
-4. Kandidaten Punkt 4 (m24 ohne unplausible Stände; stabiler minBuyout) nach ≥ 3 Runden PRÜFSTEIN-BAND, nur mit Regel E + beiden Prüfsteinen.
-5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+2. Nach Annahme wt-zeiten: cherry-pick auf main, Pin-Vorschlag waechter_training.yml, gemessene Teile berichten.
+3. Kandidaten Punkt 4 (m24 ohne unplausible Stände; stabiler minBuyout) nach ≥ 3 Runden PRÜFSTEIN-BAND, nur mit Regel E + beiden Prüfsteinen.
+4. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
 
 ## Offen beim Nutzer
 - Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).

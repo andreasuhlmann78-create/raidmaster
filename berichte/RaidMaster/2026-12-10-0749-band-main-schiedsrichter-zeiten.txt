@@ -1,0 +1,39 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 10.12.2026 07:49 · (A) PRÜFSTEIN-BAND auf main + Pin-Vorschlag ahledger.yml · (B) erster Lauf mit ecacd50b · (C) "ohne Reihe" bei PREIS-DB1 ·
+(D) WT-ZEITEN zur Prüfung
+Stand: (A) auf main; (D) umgesetzt, zur Prüfung.
+
+(A) PRÜFSTEIN-BAND AUF MAIN (Abnahme 7f7df010)
+ - main 8a71fb73 = cherry-pick -x von 2e4def6e; Diff gegen 2e4def6e in RaidMasterUploader/ leer.
+ - Suite ohne Cache: 758 bestanden, 31 Untertests. Geschützter Push.
+ - PIN-VORSCHLAG Job-Repo: ahledger.yml 7de47e97 -> 8a71fb73. Rückweg 7de47e97. training.yml bleibt 7de47e97.
+   ACHTUNG, beim Prüfen mit einschliessen: zwischen 7de47e97 und 8a71fb73 hat der stündliche Lauf (zentral.py) DREI geänderte Dateien:
+   - pruefstein_ahl.py + gehirn.py: PRÜFSTEIN-BAND, nur Messung.
+   - daten.py aus Uploader 2.3.45 (angenommen): GitHubAPI merkt sich zusätzlich den Ablauf-Kopf; im Job ohne Wirkung, kein Schlüssel in Ausgaben.
+   - Alle übrigen Änderungen seit 7de47e97 betreffen nur Uploader, Wächter, Wächter-Training und Schiedsrichter (nicht von zentral.py geladen).
+
+(B) ERSTER LAUF MIT ecacd50b (waechter_training.json im Daten-Repo, Lauf 10.12. 05:38 UTC, Takt "wechsel")
+ - Schiedsrichter: 99 Fälle, 35 mit Verlauf-Stand (64 eingestellt vor dem 03.12. 14 UTC).
+   - AHledger über alle 35: Brier 0,200, richtig 77 %, mittleres p 0,81 gegen echt 0,66 (weiter zu optimistisch).
+   - Beide Quellen 6 Fälle: AHledger Brier 0,332 / richtig 67 % – eigen Brier 0,151 / richtig 83 %. Echt 0,50; p AHledger 0,83, eigen 0,66.
+   - Noch sehr wenige Fälle, aber die Richtung stimmt mit dem Befund aus Weg 1 überein (AHledger-Absatz zu hoch).
+ - Laufzeit 47,5 s, Speicher-Spitze 179 MB (mit 5288585c: 86,8 s / 199 MB). Mit dem Schiedsrichter also SCHNELLER als vorher.
+   Der Verdacht "Lesen der Uploads" ist damit weder belegt noch widerlegt: die Laufzeit schwankt von Lauf zu Lauf.
+   Darum (D): Zeiten je Teil im Protokoll statt raten.
+
+(C) "OHNE REIHE" (1'025 von 1'229 Käufen) – gemessen, Bitte (B) 7f7df010
+ - Ursache belegt: GENAU diese 1'025 Käufe liegen vor dem 30.11. 04 UTC.
+   - Die Stundenreihe beginnt am 29.11. 04 UTC (Preisgeschichte); der Stellvertreter braucht 24 Std. Vorlauf.
+   - Käufe nach Tag: 15.11. 732, 16.11. 9, 20.11. 7, 21.11. 250, 24.11. 2, 27.11. 1, 28.11. 9, 29.11. 15 – danach 02.12. 5, 05.12. 199.
+ - PREIS-DB1 mit 30 Tagen Stundenwerten bringt für diese Käufe KEINE Reihe: die Stunden vor dem 29.11. wurden nie aufgezeichnet.
+   Der Zweig verlauf beginnt erst am 03.12., die Preisgeschichte am 29.11.
+ - Nur Tageswerte (30d der Preisgeschichte) reichen weiter zurück. Der stündliche Stellvertreter kann sie nicht nutzen.
+ - Die Gegenprobe wird also erst mit neuen Wächter-Käufen dichter, die eingestellt statt entzaubert werden.
+
+(D) WT-ZEITEN – pruefung/wt-zeiten f8785922 (auf main 8a71fb73)
+ - Wächter-Training misst Laufzeit und Speicher-Spitze je Teil: vorlauf (alter Stand, Warengruppen), uploads, reihen_und_lernen, schiedsrichter.
+ - Feld "teile" in waechter_training.json, Protokollzeile "Wächter-Training Teile: … s / Spitze … MB". Ergebnisse sonst unverändert.
+ - Tests: 1 neu (Uhr von Hand: 2 / 5 / 15 / 3 s), 1 erweitert. Suite 759 bestanden. 3 Gegenproben rot:
+   Uploads nicht gemessen; Zeit ab Start statt je Teil; nicht in der Datei.
+ - Nach Annahme: cherry-pick auf main, Pin-Vorschlag waechter_training.yml. Dann liefere ich die gemessenen Teile.
+
+NÄCHSTES: PREIS-DB1 Schritt 3 (preisdb.py, Prüfzweig preisdb1).
