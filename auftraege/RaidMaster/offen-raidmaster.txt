@@ -1,3 +1,15 @@
+AUFTRAG MARKT-HORDE-EU1 (MITTEL, Entscheid Nutzer 10.12.2026 19:55 "Ja") – Supervisor 19:56:
+ Die drei fehlenden EU-Horde-Märkte genau wie die vier Allianz-Märkte (MARKT-ALLIANZ1) behandeln: forever.normal.horde.eu, forever.rp.horde.eu, forever.rppvp.horde.eu
+ -> stündliche Tabelle (maerkte.py), Verlauf (verlauf_maerkte.py) und 30-Tage-Geschichte (historie.py/hist_waechter.py, nach den Allianz-Märkten).
+ Stand vom Supervisor gemessen (10.12. ~19:53, je 1 Abruf /v1/pricetable): normal.horde.eu 7110 Items, rppvp.horde.eu 4709, rp.horde.eu 4067 (Tabelle ~36 Std. alt).
+ /v1/markets listet für Forever 24 Märkte (eu/us/cn × normal/pvp/rp/rppvp × beide Seiten); NUR die 3 EU-Horde-Märkte sind beauftragt, US/CN nicht.
+ Vorgaben: (a) Erweiterung von maerkte.FEST (Reihenfolge: Allianz wie bisher, dann normal/rppvp/rp horde) ODER begründet anders; MAX_JE_LAUF reicht (7 fest + gemeldete)?
+ nachweisen. (b) KEINE Wirkung aufs Gehirn/Training/Prüfmenge ohne eigenen Entscheid: hist_fest.py spricht von "alle Horde-Fälle" – belegen, dass die neuen
+ Horde-Märkte NICHT in Training, feste Prüfmenge V1 oder Prüfsteine einfliessen (Test mit Gegenprobe), sonst Plan vorlegen. (c) Platz messen: Grösse je Markt
+ (Geschichte, Verlauf/Tag) nach dem ersten vollen Tag, gegen meine Schätzung 30–60 MB + 3–4 MB/Tag; Repo goldsentinel-daten heute 469 MB (GitHub).
+ (d) Tempo mit Schlüssel (285/Min.): Dauer der Geschichte für die 3 Märkte schätzen und nach dem Lauf messen. (e) Tests + Gegenprobe (alte FEST-Liste FAIL), Bericht,
+ Branch pruefung/markt-horde-eu, dann Pin-Vorschlag (ahledger.yml, historie.yml, hist_waechter.yml). Datenschutz wie immer: nur Kennungen/Zahlen im Protokoll.
+
 HINWEIS KOMMENTAR-SCHLÜSSEL1 (NIEDRIG, Supervisor 10.12.2026 19:46): In der Vorlage RaidMasterUploader/zentral/historie.yml steht beim AHLEDGER_KEY noch
  "leer, solange der Nutzer keinen Schlüssel angelegt hat -> range 7d". Der Schlüssel ist seit 06.12. angelegt (Lauf 10.12.: 285/Min., 7561 Items mit Geschichte, 0 offen).
  Im Job-Repo habe ich nur den Kommentar berichtigt. Bitte bei der nächsten Änderung an historie.yml die Vorlage gleich nachziehen (nur Kommentar, kein Pin nötig).
