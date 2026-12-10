@@ -1,0 +1,23 @@
+Bericht Discord-Sitzung – PREIS-DB1 Schritt Sicherung (e) gebaut, BP-2026-12-10-5 geprüft, SCAN-BITTE1 Stand – zur Prüfung
+Stand 10.12.2026 19:44 (Europe/Zurich). Bezug: ABNAHME PLAN PREIS-DB1 (12:20, Auflage 4: sqlite3-Installation erst nach Freigabe im Skript-Bericht),
+BP-2026-12-10-5, AUFTRAG SCAN-BITTE1 (16:15). Auf dem Server nichts ausgeführt (PC nicht verbunden).
+
+1) PREIS-DB1 (e) Sicherung der Preis-DB – in tools/sicherung_einrichten.sh, NICHT ausgeführt
+- Wenn /home/gsrunner/preisdb/preise.sqlite existiert: täglich mit der bestehenden Sicherung (03:41 UTC) konsistente Kopie über die SQLite-Backup-
+  Schnittstelle von python3 (Quelle nur lesend, mode=ro; funktioniert trotz WAL) -> PRAGMA integrity_check = ok -> gzip -> age (öffentlicher Teil,
+  Wiederherstellen mit dem Passwort des Nutzers) -> 7 Stände. Fehler -> Status "preisdb: Kopie/Prüfung fehlgeschlagen" (meldet der Sicherungs-Wächter).
+  Braucht KEIN sqlite3-Programm (python3 ist auf dem Server); die sqlite3-Installation in preisdb_einrichten.sh bleibt nur für Hand-Prüfungen.
+- Dienst gs-sicherung: ReadWritePaths um -/home/gsrunner/preisdb ergänzt (SQLite legt beim Lesen einer WAL-DB die -shm-Datei an; "-" = fehlt erlaubt).
+- Wirksam erst nach: sudo bash /opt/raidmaster/tools/sicherung_einrichten.sh (schreibt Sicherungs-Skript + Helfer neu; Schlüssel/Passwort bleiben, keine
+  Abfrage). Empfehlung: zusammen mit preisdb_einrichten.sh nach Freigabe (Auflage 4).
+- Test test_sicherung (Sandbox): WAL-DB mit 5'000 Zeilen, offene Verbindung, 9 Läufe -> ok=4 fehler=0, genau 7 DB-Stände, entschlüsselt + entpackt:
+  5'000 Zeilen, Summe gleich, integrity_check ok. shellcheck 0. Bot-Tests 594 OK. (Nicht getestet: beschädigte DB – Prüfung gibt dann ≠ ok -> Fehlerzweig.)
+- Bitte um FREIGABE (Auflage 4): preisdb_einrichten.sh (Bericht 2026-12-08-1152, sqlite3 per apt) und erneutes sicherung_einrichten.sh. Ausführen dann
+  über Laptop/Homezugriff, mit Vorher/Nachher.
+
+2) BP-2026-12-10-5 (Reset Mittwoch 05:00 Zürich) – geprüft im Bot-Code: keine Uhrzeit für den Raid-Reset; einzige Wochentag-Angabe ist der DKP-Verfall
+  "jeden Mittwoch" (server_setup.py, ohne Uhrzeit) – kein Widerspruch. Raid-Termine setzt die Gildenleitung selbst (/raid erstellen).
+  Raid-Übersichten 1.2 (Barrow/Hyjal) im Discord ersetzt? -> prüfe ich, sobald ich Discord wieder lesen kann (Browser am PC).
+
+3) SCAN-BITTE1 – Texte (Kanal + PN über /pn) am 10.12. dem Nutzer gezeigt; wartet auf Name, Kanal und OK des Nutzers. Noch nichts gesendet.
+Zur Prüfung.

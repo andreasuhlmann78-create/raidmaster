@@ -4,6 +4,9 @@
 #
 #   raidmaster (öffentlich)                        -> unverschlüsselt, 3 Stände
 #   goldsentinel-daten, goldsentinel-ahledger     -> verschlüsselt (age), 7 Stände
+#   Preis-DB /home/gsrunner/preisdb/preise.sqlite  -> verschlüsselt (age), 7 Stände, nur wenn vorhanden (PREIS-DB1 Server-Teil e, ab 10.12.2026):
+#     konsistente Kopie über die SQLite-Backup-Schnittstelle (python3, trotz WAL), PRAGMA integrity_check = ok, gzip, age; Status-Zeile
+#     "preisdb: ok <MB> MB, <N> Stände". Nach einer Änderung dieses Skripts: sudo bash sicherung_einrichten.sh erneut (Schlüssel bleiben).
 #
 # Verschlüsselung: Schlüsselpaar (age). Den privaten Teil schützt das PASSWORT des Nutzers (age -p); unverschlüsselt existiert er nur
 # kurz im Arbeitsspeicher (/dev/shm) und wird sofort gelöscht. Auf dem Server liegen nur: öffentlicher Teil (zum Verschlüsseln) und der
@@ -34,6 +37,8 @@ STATUS_DIR="/var/lib/gs-sicherung"            # eigener Ordner (nicht der Status
 OWNER="andreasuhlmann78-create"
 # Repo : Stände : verschlüsselt (Vorschlag angenommen 06.12. 00:20)
 REPOS=("raidmaster:3:nein" "goldsentinel-daten:7:ja" "goldsentinel-ahledger:7:ja")
+DB_DIR="${RHOME}/preisdb"
+DB_KEEP=7
 
 say()  { printf '%s\n' "$*"; }
 fail() { printf 'ABBRUCH: %s\n' "$*" >&2; exit 1; }
@@ -103,11 +108,40 @@ for r in "\${REPOS[@]}"; do
     ok=\$((ok+1)); zeilen+=("\$name: ok \$(du -m "\$datei" | cut -f1) MB, \$(ls -1 "\$ziel"/"\$name"-*.bundle* | wc -l) Stände")
 done
 auth=""; unset GIT_CONFIG_COUNT GIT_CONFIG_KEY_0 GIT_CONFIG_VALUE_0
+db="${DB_DIR}/preise.sqlite"
+if [ -f "\$db" ]; then
+    ziel="\$SDIR/staende/preisdb"; mkdir -p "\$ziel"; tmp="\$ziel/.preisdb-\$stamp.sqlite"
+    if python3 /usr/local/sbin/gs-sicherung-db.py "\$db" "\$tmp" >/dev/null 2>&1 \
+       && gzip -c "\$tmp" | age -R "\$KDIR/oeffentlich.txt" -o "\$ziel/preisdb-\$stamp.sqlite.gz.age"; then
+        rm -f "\$tmp"
+        ls -1t "\$ziel"/preisdb-*.sqlite.gz.age 2>/dev/null | tail -n +\$((${DB_KEEP}+1)) | xargs -r rm -f
+        ok=\$((ok+1)); zeilen+=("preisdb: ok \$(du -m "\$ziel/preisdb-\$stamp.sqlite.gz.age" | cut -f1) MB, \$(ls -1 "\$ziel"/preisdb-*.sqlite.gz.age | wc -l) Stände")
+    else
+        rm -f "\$tmp" "\$ziel/preisdb-\$stamp.sqlite.gz.age"; fehler=\$((fehler+1)); zeilen+=("preisdb: Kopie/Prüfung fehlgeschlagen")
+    fi
+fi
 printf 'zeit=%s\nok=%s\nfehler=%s\n' "\$stamp" "\$ok" "\$fehler" > "${STATUS_DIR}/sicherung.txt.neu" && printf '%s\n' "\${zeilen[@]}" >> "${STATUS_DIR}/sicherung.txt.neu" && mv "${STATUS_DIR}/sicherung.txt.neu" "${STATUS_DIR}/sicherung.txt"
 logger -t gs-sicherung "Sicherung \$stamp: ok \$ok, Fehler \$fehler – \${zeilen[*]}"
 [ "\$fehler" -eq 0 ]
 EOF
     chmod 755 /usr/local/sbin/gs-sicherung
+    cat > /usr/local/sbin/gs-sicherung-db.py <<'PYEOF'
+#!/usr/bin/env python3
+"""BOT-RUNNER1 (h) / PREIS-DB1 (e): konsistente Kopie der Preis-DB (SQLite-Backup-Schnittstelle, auch bei WAL) + PRAGMA integrity_check.
+Aufruf: gs-sicherung-db.py <quelle> <ziel>; Rückgabe 0 nur bei integrity_check = ok."""
+import sqlite3
+import sys
+
+src = sqlite3.connect(f"file:{sys.argv[1]}?mode=ro", uri=True, timeout=30)
+dst = sqlite3.connect(sys.argv[2])
+src.backup(dst, pages=2000)
+src.close()
+res = dst.execute("PRAGMA integrity_check").fetchone()[0]
+dst.close()
+print(res)
+sys.exit(0 if res == "ok" else 1)
+PYEOF
+    chmod 755 /usr/local/sbin/gs-sicherung-db.py
     cat > /etc/systemd/system/gs-sicherung.service <<EOF
 [Unit]
 Description=GoldSentinel Sicherung der Repos (BOT-RUNNER1 h)
@@ -124,7 +158,7 @@ IOSchedulingClass=idle
 CPUWeight=10
 MemoryMax=800M
 InaccessiblePaths=/opt/raidmaster
-ReadWritePaths=${SDIR} ${STATUS_DIR}
+ReadWritePaths=${SDIR} ${STATUS_DIR} -${DB_DIR}
 ProtectSystem=strict
 NoNewPrivileges=yes
 PrivateTmp=yes

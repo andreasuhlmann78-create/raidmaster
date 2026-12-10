@@ -55,7 +55,15 @@ class Sicherung(unittest.TestCase):
                 f.write("github_pat_SANDBOX\n")
             body = re.search(r"^write_job\(\) \{.*?^\}", self.s, re.S | re.M).group(0)
             body = body.replace("/usr/local/sbin/gs-sicherung", f"{out}/gs-sicherung").replace("/etc/systemd/system/", f"{out}/")
-            prog = (f'RUSER=x; SDIR={home}; KDIR={home}/schluessel; OWNER=o; MIN_FREE_GB=1; STATUS_DIR={status}\n'
+            dbdir = os.path.join(T, "preisdb")
+            os.makedirs(dbdir)
+            import sqlite3
+            con = sqlite3.connect(os.path.join(dbdir, "preise.sqlite"))
+            con.execute("PRAGMA journal_mode=WAL")
+            con.execute("CREATE TABLE p (m TEXT, i INT, t INT, v INT, PRIMARY KEY (m, i, t)) WITHOUT ROWID")
+            con.executemany("INSERT INTO p VALUES (?,?,?,?)", [("forever", i, 1, i * 7) for i in range(5000)])
+            con.commit()                                                        # WAL offen lassen (wie im Betrieb)
+            prog = (f'RUSER=x; SDIR={home}; KDIR={home}/schluessel; OWNER=o; MIN_FREE_GB=1; STATUS_DIR={status}; DB_DIR={dbdir}; DB_KEEP=7\n'
                     f'REPOS=("raidmaster:3:nein" "goldsentinel-daten:7:ja" "goldsentinel-ahledger:7:ja")\n{body}\nwrite_job\n')
             subprocess.run(["bash"], input=prog, text=True, check=True)
             job = os.path.join(out, "gs-sicherung")
@@ -77,7 +85,16 @@ class Sicherung(unittest.TestCase):
             sh(f"age -d -i {T}/id -o {T}/r.bundle {st}/goldsentinel-daten/{daten[-1]} && git clone -q -b main {T}/r.bundle {T}/wieder")
             self.assertEqual(open(f"{T}/wieder/a").read().split(), ["goldsentinel-daten"] + [str(i) for i in range(1, 10)])
             s = open(os.path.join(status, "sicherung.txt")).read()
-            self.assertIn("ok=3\nfehler=0", s)
+            self.assertIn("ok=4\nfehler=0", s)                                   # 3 Repos + Preis-DB
+            self.assertIn("preisdb: ok", s)
+            dbst = sorted(os.listdir(os.path.join(st, "preisdb")))
+            self.assertEqual(len(dbst), 7)
+            sh(f"age -d -i {T}/id {st}/preisdb/{dbst[-1]} | gunzip > {T}/w.sqlite")
+            w = sqlite3.connect(f"{T}/w.sqlite")
+            self.assertEqual(w.execute("select count(*), sum(v) from p").fetchone(), (5000, 7 * sum(range(5000))))
+            self.assertEqual(w.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+            w.close()
+            con.close()
             self.assertNotIn("SANDBOX", s)
         finally:
             shutil.rmtree(T, ignore_errors=True)

@@ -1,8 +1,10 @@
 # Stand Discord-Sitzung
 
-## Stand 08.12.2026 11:53 · Bot 1.5.212 (Platte-/Preis-DB-Wächter) · Server 2 vCPU / 3,9 GB / 58 GB
+## Stand 10.12.2026 19:45 · Bot 1.5.212 · Server 2 vCPU / 3,9 GB / 58 GB
 
 ## Gerade in Arbeit
+- PREIS-DB1 angenommen (08.12. 12:20; E1 30 Tage Stundenwerte). DB-Sicherung gebaut (Bericht 2026-12-10-1944), wartet auf Freigabe (Auflage 4).
+- SCAN-BITTE1: Texte gezeigt, wartet auf Name/Kanal/OK des Nutzers (Name NIE ins Repo). Raid-Übersichten 1.2 im Discord prüfen (Browser).
 - ARBEIT-1150 (Bericht 1152): preisdb_einrichten.sh + server_zips_aufraeumen.py vorbereitet (nicht ausgeführt); beim nächsten Server-Zugang
   Trockenlauf ZIPs -> Liste an Nutzer. Offen beim Nutzer: Zweck SSH-Schlüssel nutzer-wunsch-2026-12-07.
 - BOT-CI1 behoben (nur Test, Bericht 0324): Bot-Tests auf GitHub wieder grün (Lauf zu 5eaa4ffe).
@@ -42,8 +44,6 @@
   raid-addon-zusammenfassung-3.0.0: nicht nachposten (Entscheid RaidMaster-Sitzung 10:30, übernommen).
 
 ## Ältere Entscheide (schon übertragen, zur Sicherheit)
-## Wichtig zu wissen
-- AHledger: Abmachungen, Mails, Bedingungen NIE im öffentlichen Repo (Entscheid 05.12. 22:21) – nur "Nutzung geklärt".
 - Bot-Server DNS: zusätzlich 1.1.1.1/9.9.9.9 (resolved.conf.d/ersatz-dns.conf, 27.11.). Bei "Temporary failure in name
   resolution" im Protokoll -> DNS prüfen (resolvectl status, getent hosts discord.com).
 - Bot auf dem Infomaniak-Server, Updates automatisch von GitHub, /update geht auch. Bot-Meldungen in #bot-befehle.
