@@ -1,3 +1,14 @@
+>>> AUSWERTUNG MESSVERSION 2 (0.65.642, Spiel 12.12. 00:04–00:11, Upload PC 00:12; Supervisor 00:13) <<<
+ Selbst gelesen (7 Zeilen EINKAUF-ZEIT):
+ - Name: 1. Live-Zeile 0,2 s, fertig 0,2 s, HasFull true, Grund vollständig. -> sehr gut.
+ - Breit (Kategorie / +Qualität / +iLvl): 1. Live-Zeile 0,2–0,8 s (gut). ENDE IMMER durch "Zeitgrenze 10 s", HasFull FALSE, 12–13 Nachlade-Anfragen,
+   6000–6500 Live-Zeilen (≈ 500 je Nachladen) -> Liste ist NICHT vollständig; bei iLvl-Filter bleiben nach dem Filtern 695–963 von ~6500 geholten.
+ - Sortierung gesendet "0↑"; "Reihenfolge Preis ?" und "Zeilen Blizzard ?" weiterhin NICHT gemessen (Lücke der Messzeile).
+ Folgerungen/Vorgaben für den Umbau: (1) Reihenfolge Preis belegen (kommen die Zeilen wirklich nach minPrice aufsteigend? dann ist der Abschnitt nach 10 s der teure Rest);
+ (2) iLvl-Suche: benötigte Stufe (minLevel/maxLevel) als Vorfilter in die Anfrage, grosszügig, nie Treffer verlieren (Test mit Gegenprobe) – weniger Zeilen, schneller vollständig;
+ (3) Ende: nicht starr 10 s – vollständig ODER Nutzer sieht "n geholt, weitere laden …" mit Weiterladen im Hintergrund, Liste springt oben nicht; (4) Zeit je Nachladen
+ und Gesamtzahl im Protokoll. Sniper/Wächter unberührt.
+
 PRÜFUNG 0.65.642 (Messversion 2, Supervisor 12.12.2026 00:07): Bericht gelesen; SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Seller) byte-gleich mit 0.65.638 (cmp, selbst).
  Berichtigung des Plans und Folgen für 640/641 sauber – angenommen. Vorschlag Punkt 13 modern ANGENOMMEN als Plan: Zelle "339 gesamt" (grau) + Stückzahl zum Preis für die
  obersten sichtbaren Zeilen über eigene gedrosselte Item-Suche (nicht Sniper/Wächter) – Kosten zuerst messen. Spieltest 4 Suchen mit 0.65.642 beim Nutzer angefragt.
