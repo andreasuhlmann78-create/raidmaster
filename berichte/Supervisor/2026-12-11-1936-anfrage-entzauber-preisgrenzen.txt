@@ -21,3 +21,20 @@ ZUSATZ (Kontext, NICHT belegt – nur als Variante rechnen, klar als "vermutet" 
 
 Daten: Scan liegt in den SavedVariables am PC des Nutzers (kommt über den üblichen Weg/Uploader).
 Keine Namen, keine Inhalte aus privaten Nachrichten.
+
+NACHTRAG 11.12.2026 19:55 – Web-Recherche zum Arcane Salvager (Nutzer: "suche im Netz, ob das stimmt")
+  KORREKTUR zum Video: NICHT "+1 Staub/Essenz bei jeder Entzauberung", sondern eine CHANCE auf +1.
+  - Offizieller Buff-Text (laut Issue velibkolay/CraftWise #453): "While near Arcane Salvager, chance of bonus
+    disenchanting output is increased." Aura-ID 1283701 ("Boosted Disenchanting") – damit lässt sich im Addon
+    sauber messen, ob der Buff beim Entzaubern aktiv war (mit/ohne getrennt zählen).
+  - Community-Wert: 50 % Chance auf +1 Staub oder Essenz (Ø +0,5) – Quelle Video/Sheet, NICHT verifiziert
+    (Addons Salvager, SalvageCalc nutzen ihn als Startwert).
+  - Einzige Zahl aus Daten: Autor des Addons "Salvager" sieht in seinen Entzauberungen den Extra-Staub in etwa
+    1/3 der Fälle (Stichprobe nicht genannt).
+  - Widersprüchliche Spielerberichte: EU-Forum 04.10. "teils doppelt so viel"; Reddit 23.09. "kein messbarer
+    Unterschied" (beide ohne Zahlen).
+  - Splitter: nirgends ein Bonus erwähnt. Nur grün / Dauer 15 Min. / gilt für andere am Feuer: nicht belegt.
+  - Belegt: Abklingzeit aller Lagerfeuer-Objekte 3600 s (geteilt); Rezept Verzauberkunst 140, 2 Visionenstaub +
+    1 Geringe Netheressenz.
+  -> Für die Salvager-Spalte höchstens Ø +0,33 bis +0,5 Staub/Essenz je Entzauberung als "vermutet"; Messauftrag
+     über Aura 1283701 vorschlagen.
