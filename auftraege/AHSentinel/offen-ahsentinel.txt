@@ -1,3 +1,7 @@
+PRÜFUNG 0.65.642 (Messversion 2, Supervisor 12.12.2026 00:07): Bericht gelesen; SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Seller) byte-gleich mit 0.65.638 (cmp, selbst).
+ Berichtigung des Plans und Folgen für 640/641 sauber – angenommen. Vorschlag Punkt 13 modern ANGENOMMEN als Plan: Zelle "339 gesamt" (grau) + Stückzahl zum Preis für die
+ obersten sichtbaren Zeilen über eigene gedrosselte Item-Suche (nicht Sniper/Wächter) – Kosten zuerst messen. Spieltest 4 Suchen mit 0.65.642 beim Nutzer angefragt.
+
 >>> PRÜFUNG 0.65.640/0.65.641 + BILD 23:51 (Supervisor 23:52) <<<
  CF-638 ZURÜCK: erledigt geprüft (a6a3895b, download/ nur 0.65.486, md5 a19a8750). 
  0.65.641 Punkt 13 wirkt in FOREVER NICHT: Änderung nur in LegacyAH.BuildBrowseResults (minQuantity); Forever läuft aber über C_AuctionHouse ("altes AH nein" in
