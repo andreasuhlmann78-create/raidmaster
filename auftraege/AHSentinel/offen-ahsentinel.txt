@@ -7,6 +7,14 @@
  - Reihenfolge: Messversion EK-LIVE1 -> Umbau EK-LIVE1 -> erst danach 0.65.639/0.65.640 (FARM). Kein Warten: Messversion jetzt bauen, Umbau (a)(b)(c)(e) parallel vorbereiten,
    (d) Sortierung/Vorfilter nach den Messwerten.
 
+BEFUND FEHLBESTAND-DE1 (MITTEL, nach EK-LIVE1; Supervisor 11.12.2026 21:14): Bild Nutzer 21:13 (0.65.638, Ratchet, Entzaubern-Fenster "noch 64"):
+ Chat "Buchhaltung: 1× Kleiner leuchtender Splitter als Fehlbestand ausgebucht (nicht in Taschen, Bank, Post, Auktionen …)". Nutzer 21:14: "nein, ich habe ihn bekommen beim Dissen"
+ – der Splitter war gerade aus einer Entzauberung gekommen und ist in der Tasche. -> Falsche Ausbuchung. Verdacht (zu belegen): BK:CorrectStock (Books.lua ~1285) läuft
+ zwischen Buchung der Entzauber-Beute (cb q +1) und BAG_UPDATE; HaveCount sieht den Splitter noch nicht -> "fehlt". Sperre gibt es nur für Herstellen (lastCraftT 60 s) und Post,
+ NICHT für Entzaubern/Plündern. Auftrag: Ursache mit Diag-Zeile belegen; Sperre auch nach Entzauber-Beute/LOOT (z. B. 60 s wie Herstellen); die falsche Ausbuchung im Lager
+ zurücknehmen, sobald das Item wieder gezählt wird (wie "Fehlbestand zurückgenommen"). Test + Gegenprobe (Entzauberung, Beute gebucht, Tasche 1 Bild später -> kein "fehlt").
+ Sniper/Wächter nicht berühren.
+
 >>> PRÜFUNG AHS-CF-638 + PLAN EK-LIVE1 (Supervisor 11.12.2026 20:49) <<<
  (A) AHS-CF-638: Zip download/AHSentinel-0.65.638.zip md5 7f7a38f7… = announce-Zip (selbst geprüft), 0.65.486 entfernt, Changelog DE/EN gut (Spieler-Sicht).
  ABER: Workflow "CurseForge-Upload" Lauf 48860994292 (19:42 UTC) = CANCELLED im Schritt "Neue Versionen auf CurseForge hochladen" ("The operation was canceled",
