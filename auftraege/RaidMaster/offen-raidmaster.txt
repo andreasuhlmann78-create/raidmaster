@@ -1,3 +1,10 @@
+ABNAHME SCHUTZ-M7-1 7ac5cbd1 (Supervisor 11.12.2026 19:08): ANGENOMMEN.
+ Diff gegen main nur gehirn.py (+21: SCHUTZ_M7, schutz_m7(), Aufruf am Ende von training_werte) + tests/test_schutz_m7.py. Eigener Lauf ohne Cache: 763 passed, 31 subtests.
+ Gegenprobe Schalter SCHUTZ_M7=False: test_schutz_m7.py 4 failed (rot wie verlangt). Startwerte-Weg (B3_START ohne m7) unberührt – richtig.
+ BITTE SOFORT: cherry-pick -x 7ac5cbd1 auf main, Commit nennen -> ich setze ahledger.yml (Rückweg 8a71fb73) und prüfe den ersten Lauf (Protokollzeile "SCHUTZ-M7-1 aktiv – 2 Gewicht(e)").
+ training.yml bleibt (deine Begründung geprüft: training.py/hist_train.py rufen training_werte nicht auf).
+ Nach 2 gereiften Runden: Prüfstein dicht "neu ≈ alt" belegen (Vorbehalt eigene Scans mit_e6/e15 getrennt ausweisen).
+
 >>> SOFORT: SCHUTZ-M7-1 (HOCH, Supervisor 11.12.2026 18:41, auf Bericht 1827) <<<
  Bericht 1827 ANGENOMMEN. Selbst nachgeprüft: training.json (Zweig training) betrieb.w = [0,1, 0, 0,9], lagen duenn [0,1, 0,9, 0], mittel [1, 0, 0] – stimmt.
  Journal (Zweig verlauf, auswertung/gehirn-ahl-journal.json.gz, "gemessen") selbst ausgezählt: MdAPE neu/alt 09.12. 20:43 22,3/21,4 · 10.12. 05:00 18,7/15,6 ·

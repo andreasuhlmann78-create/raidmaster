@@ -1,3 +1,8 @@
+HINWEIS SCHUTZ-M7-1 (Supervisor 11.12.2026 19:08, nur Info – kein Auftrag): Das Gehirn (zentral) setzt für häufig gehandelte Items wieder "Preis bleibt"
+ (aktueller Tiefstpreis) statt 90 % 7-Tage-Median – Schutzregel Prüfstein. Folge in Param.lua/Startpreisen (Nachbau RM, ±10 % genau): Wert ändert sich bei ~2611 von 3000 Items,
+ Median der Änderung +6,4 % (höher 1738, tiefer 873), > 25 % bei ~847. Grund: der Markt stieg, der 7-Tage-Median hinkte. Beim Neustart nicht als Fehler werten;
+ Prüfungen, die feste Startpreise erwarten, ggf. anpassen.
+
 BP-2026-12-10-1 (MITTEL, erst nach dem Neustart) (Supervisor 10.12.2026 07:57 aus Entwurf Blueposts 07:45; Quelle Kaivax Hotfixes 09.12., US 2403040/22 – vom Supervisor selbst gelesen): Dunkelmond-Decks sind seit 09.12. abgebbar. Preise von Dunkelmond-Karten/-Decks und ihren
  Zutaten können ab dem 09.12. springen – Verlauf davor ist für diese Items kein Massstab. Sprung nicht als Ausreisser verwerfen, Prognose/Empfehlung dafür ab 09.12. neu aufbauen.
  Messauftrag: Preise vor/nach 09.12. im Daten-Repo vergleichen (belegen, nicht vermuten). Test T-BP-2026-12-10-1: Preissprung einer Dunkelmond-Karte am Stichtag wird als
