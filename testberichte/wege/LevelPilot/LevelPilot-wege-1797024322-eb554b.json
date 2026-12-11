@@ -1,0 +1,77 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 52,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1797024322-eb554b",
+ "kind": "wege",
+ "npc": [],
+ "time": 1797024322,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1413|o|Ratchet",
+      "1413|o|Ratchet"
+     ],
+     "n": 3,
+     "p": [
+      62.3,
+      39.2,
+      62.2,
+      39.1
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1413,
+   "name": "Das Brachland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 69,
+     "p": [
+      54.7,
+      63,
+      53.8,
+      64.6,
+      53.2,
+      65.6,
+      53,
+      66.9,
+      53.4,
+      69,
+      54.3,
+      68.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
