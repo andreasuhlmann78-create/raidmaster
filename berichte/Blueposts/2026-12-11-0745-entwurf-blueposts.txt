@@ -1,0 +1,38 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR
+Geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen" – Lauf 11.12.2026 07:45 MEZ (06:45 UTC)
+Geprüft seit: 10.12.2026 20:55 UTC (letzter Lauf). Nichts in auftraege/ geschrieben (Regel Supervisor 14.11.).
+
+NEUE BLIZZARD-POSTS (direkt bzw. gegengeprüft)
+1) Kaivax #23 "WoW: Forever Hotfixes - December 10, 2026" – 11.12.2026 02:13 UTC (Forum direkt gelesen;
+   gegengeprüft classicwowforever.com, Kopie 04:44 UTC, 58 Einzelpunkte; Wowhead-Tracker, Blizzard-News 24315281)
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/2403040/23
+   EU: https://eu.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-10-2026/639885
+   Inhalt (eigene Worte):
+   - Jäger: Sprengfalle trifft zuverlässig, löst Einfangen (Entrapment) aus; Spreng-/Frostfalle mehrerer Jäger auf
+     demselben Ziel möglich (4 Fixes).
+   - Schwarzfelsspitze: Rend Blackhand, Feuerwache Glutseher, Lord Valthalak jetzt Elite; Chromatische Elitewachen
+     erscheinen mit General Drakkisath neu. Ruinen von Lordaeron: Ghulseuche schwächer.
+   - Barrow Deeps und Hyjalgipfel: alle Gegner -25 % Nahkampfschaden, dazu Leben/Schaden einzelner Bosse und Trash
+     gesenkt (Ziel laut Entwicklern: gleichmässigere Raid-Schwierigkeit).
+   - Gegner: Ashen Acolyte (Felbloood Scar) zaubert mehr; Murloc Tideskimmer (Riverglades) Heiltrank schwächer, 1,5 s.
+   - Gegenstand: Draconic Infused Emblem jetzt korrekt "einzigartig angelegt".
+   - PvP: Kriegshymnenschlucht Flaggen-Eroberung 180 statt 80 Ehre.
+   - Quest Sengende Schlucht "Suntara Stones": wird abgebrochen, wenn der Singed Letter gelöscht wird; Brief ohne
+     erneute Dorius-Eskorte erhältlich, wenn schon einmal gemacht.
+   Nichts zu AH, Gebühren, Post, Händlerpreisen, Berufen/Rezepten, Addon-API, Chat/Kanälen, Gilde, Raid-Sperren,
+   Bedrohung, Erfahrung.
+2) Kein Blue-Text zum Not-Neustart 10.12. 07:00 UTC (Ursache weiter unbelegt). Kein Blue zu Schliesskassetten-Fix
+   oder Rückkehr Gifte/Blendungspulver zu BoE.
+
+VORSCHLÄGE AN DEN SUPERVISOR (keine Aufträge geschrieben, alles NIEDRIG)
+- RaidMaster/Discord BP-2026-12-11-1 (NIEDRIG, Hinweis): Barrow Deeps/Hyjal stark abgeschwächt (Nahkampf -25 %,
+  Boss-Leben/-Schaden). RaidMaster/RaidData.lua speichert keine Lebens-/Schadenszahlen (grep geprüft) -> kein
+  Datenfehler. Taktiktexte mit Zahlen = Aufgabe "Raids und Taktiken". Kein Test nötig.
+- LevelPilot BP-2026-12-11-2 (NIEDRIG, Hinweis): Quest "Suntara Stones" (Sengende Schlucht) – Abbruch bei gelöschtem
+  Singed Letter, Brief ohne erneute Eskorte. Nur falls LevelPilot die Eskorte als Pflichtschritt führt:
+  Test T-BP-2026-12-11-2: Route schlägt Eskorte nicht erneut vor, wenn sie schon erledigt war.
+- BuffSentinel/ThreatSentinel: Jäger-Fallen-Fixes betreffen weder Buffs noch Bedrohung -> nichts.
+- AHSentinel/ProfessionSentinel/GuildSentinel: nichts. (Raid-Abschwächung kann Nachfrage nach Raid-Verbrauchsgütern
+  senken – nur Verdacht, zu messen; kein Auftrag.)
+
+VORGEMERKT (unverändert): Schurkengifte/Blendungspulver BoE-Rückkehr, Schliesskassetten-Fix.
