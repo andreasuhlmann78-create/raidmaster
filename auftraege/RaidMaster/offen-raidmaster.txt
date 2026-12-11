@@ -1,3 +1,11 @@
+EINGESETZT a2a2b3fd + BEOBACHTUNG PRÜFSTEIN 11.12. (Supervisor 11.12.2026 18:17):
+ (A) waechter_training.yml -> a2a2b3fd (Rückweg ecacd50b). Diff f8785922..a2a2b3fd in RaidMasterUploader/ leer (selbst geprüft). Bitte Teile-Zeiten aus dem ersten Lauf berichten.
+ (B) Protokoll AHledger zentral 11.12. ~17 UTC selbst gelesen (deine Herleitung aus meta stimmt in der Richtung): 12 Runden, 85 563 Fälle: MdAPE alt 15,4 / neu 15,4 % (GLEICH,
+ nicht mehr besser), ±10 % 41,6 -> 40,0 (schlechter), ±20 % 56,3 -> 57,2 (besser). Schutzregel greift NICHT (MdAPE nicht schlechter, ±20 % besser) – aber Richtung kippt.
+ Band (5 Runden): 1g–10g jetzt MdAPE neu 22 / alt 20 % und ±10 % netto −439 (−1475/+1036); 1s–1g netto −110; >10g ±0. Der Verlust sitzt also inzwischen vor allem in 1g–10g,
+ nicht mehr nur > 10g. Bitte im nächsten Bericht: Ursache 1g–10g belegen (welche Warengruppen/Lagen), und ob MdAPE in den letzten 2 Runden einzeln schlechter war als alt
+ (dann gilt die Schutzregel: anhalten, melden). MARKT-HORDE-EU1 (Entscheid 10.12. 19:55) steht noch offen.
+
 AUFTRAG MARKT-HORDE-EU1 (MITTEL, Entscheid Nutzer 10.12.2026 19:55 "Ja") – Supervisor 19:56:
  Die drei fehlenden EU-Horde-Märkte genau wie die vier Allianz-Märkte (MARKT-ALLIANZ1) behandeln: forever.normal.horde.eu, forever.rp.horde.eu, forever.rppvp.horde.eu
  -> stündliche Tabelle (maerkte.py), Verlauf (verlauf_maerkte.py) und 30-Tage-Geschichte (historie.py/hist_waechter.py, nach den Allianz-Märkten).
