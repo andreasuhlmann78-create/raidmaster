@@ -69,6 +69,10 @@ AUFTRAG DE-UEBERSICHT1 (HÖCHSTE PRIO DIREKT NACH EK-LIVE1 – Nutzer 22:39 "wic
      LETZTEN SCAN neu – keine neue Abfrage ans AH. Für den Spieler sieht das aus wie "geht nicht". VORGABE (Entscheid 20:37 gilt auch hier): Aktualisieren in der
      Entzauber-Ansicht holt die Angebote der gezeigten Items LIVE (Weg aus EK-LIVE1, nicht Sniper/Wächter), zeigt "Stand live hh:mm"; ohne AH offen klar sagen
      "Scan vor x Min. – AH öffnen zum Aktualisieren". Test + Gegenprobe.
+ (b5) BEFUND 23:58 (Bild Nutzer 23:58, 0.65.641): In "Entzaubern lohnt" fehlt das Rechtsklick-Menü (Azurblaue Seidenkapuze nicht in den Sniper übernehmbar).
+     Ursache im Code: UI_Buy.lua p.deTable = UI:Table(... noMenu = true ...) (Zeile ~488) – Menü bewusst abgeschaltet. VORGABE: dasselbe Rechtsklick-Menü wie in der
+     Einkauf-Liste (Sniper-Ziel, Watchlist, Einkaufsliste, Preisverlauf …); Rechtsklick kauft NIE (Mausrad-Kauf bleibt). Sniper-Dateien nicht ändern – nur der bestehende
+     Weg "Sniper-Ziel" (UI:OpenSniperFor) wird aufgerufen. Test + Gegenprobe.
  (c) NEUER NAME für Schalter und Ansicht: 3 Vorschläge in einfachem Deutsch + Englisch im Plan (psychologie.md: sagt, was man davon hat); Nutzer wählt.
  (d) Live-Preise aus EK-LIVE1, keine alten Scan-Preise. Sniper und Wächter NICHT anfassen. Plan zuerst.
 
