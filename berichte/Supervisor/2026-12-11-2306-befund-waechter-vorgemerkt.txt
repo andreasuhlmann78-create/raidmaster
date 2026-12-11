@@ -12,3 +12,8 @@ Supervisor-Durchsicht Watcher.lua (AHSentinel 0.65.639), Frage des Nutzers 23:03
 4. Entzauber-Meldung nutzt DEBuy:Value = Kaufgrenze (LimitFromNet), nicht den Wert – gleicher Befund wie DE-UEBERSICHT1 (b3).
 5. Kommentar LegacyAH.lua Kopf: "Moderne Clients (WoW Forever …) haben C_AuctionHouse" – widerspricht dem belegten alten AH in Forever (Entscheide 19:45 Raste/Waren).
 Vorschlag für später: zuerst nur messen (Punkt 1), dann Entscheid des Nutzers über einen Umbau.
+
+BERICHTIGUNG Supervisor 11.12. 23:21 (Messung EINKAUF-ZEIT 0.65.639: "altes AH nein"): Forever nutzt C_AuctionHouse (modern). Punkt 1 oben ("altes AH, 50/Seite,
+sorts wirken nicht") ist damit FALSCH bzw. offen: im modernen AH sendet der Wächter sorts {sortOrder 0} und blättert mit RequestMoreBrowseResults (MAX_PAGES 10);
+ob 10 Seiten reichen und ob sortOrder 0 = Preis aufsteigend ist, bleibt zu messen. Punkt 5 (Kommentar LegacyAH) ist KEIN Befund – der Kommentar stimmt.
+Punkte 2–4 bleiben.

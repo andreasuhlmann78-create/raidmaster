@@ -1,3 +1,15 @@
+>>> AUSWERTUNG MESSUNG EK-LIVE1 (Spiel 11.12. 22:56–23:11, 0.65.639, Upload PC 23:15; Supervisor 23:21) – PLAN (d) NEU AUFSETZEN <<<
+ 10 Zeilen EINKAUF-ZEIT selbst gelesen. HAUPTBEFUND: "altes AH nein" in ALLEN Zeilen -> WoW Forever läuft über C_AuctionHouse (modern), NICHT LegacyAH.
+ Bestätigt durch EINSTELLEN 22:41 "Seelenstaub Menge 244 × 1 Auktion" (Waren-Stapel). Die Annahme im Plan 20:46 ("Forever = altes AH, 50 je Seite, unsortiert,
+ SortAuctionSetSort") ist FALSCH – Punkt (d) und die Messzeile darauf neu bauen (Browse-Query mit sorts, RequestMoreBrowseResults, HasFullBrowseResults).
+ Zahlen: Name: 1. Live-Zeile 1,0–1,3 s, fertig 1,1–1,3 s. Kategorie+iLvl+Qualität: 1. Live-Zeile 0,8–2,9 s, Ende 10,2–10,3 s "fertig" (638–1234 Live-Zeilen).
+ Kategorie+Qualität (Rüstung grün ohne iLvl): 1. Live-Zeile 1,5–1,7 s, Ende 10,1–10,2 s, Live-Zeilen GENAU 6000 (zweimal).
+ Lücken der Messung (modern): Seiten ?/?, Angebote 0 von ?, günstigstes auf Seite ?, Seite 0 aufsteigend ? – nur für LegacyAH gebaut -> für C_AuctionHouse ergänzen:
+ Anzahl RequestMoreBrowseResults, HasFullBrowseResults am Ende, ob die Live-Zeilen nach minPrice aufsteigend kommen (Brüche), welche sorts gesendet wurden.
+ VERDACHT, zu belegen: (i) "Ende ~10 s fertig" in jeder breiten Suche = Zeitgrenze, nicht echte Vollständigkeit; (ii) "6000 Live-Zeilen" = Obergrenze (abgeschnitten?).
+ Weiter: Messversion 2 nur für diese Lücken (klein), dann Umbau (a)–(e) mit modernen Mitteln (sorts = Preis aufsteigend in der Anfrage). Sniper/Wächter unberührt.
+ Hinweis: Kommentar im Kopf von LegacyAH.lua ("Forever modern") war richtig – der Plan nicht.
+
 PRÜFUNG 0.65.639 (Messversion EK-LIVE1, Supervisor 11.12.2026 21:41): addon_check OK; zip md5 eeb114fb wie Bericht; Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua,
  Seller.lua byte-gleich mit 0.65.638 (cmp, selbst geprüft); geändert nur AHAnalyzerPro.lua, Buy.lua, LegacyAH.lua, Diag.lua, toc, CHANGELOG. Messung im Spiel steht aus (Nutzer).
  Zu AHS-CF-638: Abbruch durch diese Sitzung auf Wunsch des Nutzers – gut. ABER download/AHSentinel-0.65.638.zip liegt NOCH im Repo (md5 7f7a38f7) -> Revert von 2a8c2fa1
