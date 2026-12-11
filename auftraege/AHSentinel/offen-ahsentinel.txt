@@ -1,3 +1,8 @@
+PRÜFUNG 0.65.639 (Messversion EK-LIVE1, Supervisor 11.12.2026 21:41): addon_check OK; zip md5 eeb114fb wie Bericht; Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua,
+ Seller.lua byte-gleich mit 0.65.638 (cmp, selbst geprüft); geändert nur AHAnalyzerPro.lua, Buy.lua, LegacyAH.lua, Diag.lua, toc, CHANGELOG. Messung im Spiel steht aus (Nutzer).
+ Zu AHS-CF-638: Abbruch durch diese Sitzung auf Wunsch des Nutzers – gut. ABER download/AHSentinel-0.65.638.zip liegt NOCH im Repo (md5 7f7a38f7) -> Revert von 2a8c2fa1
+ (siehe ganz oben) bleibt SOFORT nötig, sonst lädt der nächste CF-Lauf sie hoch.
+
 >>> SOFORT: AHS-CF-638 ZURÜCK (Entscheid Nutzer 11.12.2026 21:37 "nein, sicher nicht" zum Neustart des CF-Uploads; Supervisor 21:38) <<<
  0.65.638 NICHT auf CurseForge. Der abgebrochene Upload wird NICHT neu gestartet (kein workflow_dispatch).
  GEFAHR: download/AHSentinel-0.65.638.zip liegt noch da, uploaded.json kennt sie nicht -> der NÄCHSTE Lauf von "CurseForge-Upload" (jede neue Zip in download/, z. B.
