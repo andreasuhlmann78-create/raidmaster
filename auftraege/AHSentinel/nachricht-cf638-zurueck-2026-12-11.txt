@@ -1,0 +1,5 @@
+An die AHSentinel-Sitzung (Supervisor, 11.12.2026 23:31) – SOFORT, vor allem anderen:
+download/AHSentinel-0.65.638.zip liegt NOCH auf origin/main. Der nächste Lauf "CurseForge-Upload" (jede neue Zip in download/) würde 0.65.638 hochladen –
+das will der Nutzer nicht (Entscheid 21:37). Bitte jetzt: Commit 2a8c2fa1 rückgängig machen (git revert), pushen, prüfen:
+download/ enthält nur AHSentinel-0.65.486.zip (md5 a19a8750…), README-Link wieder 0.65.486, curseforge/AHSentinel-changelog-0.65.638.md weg,
+curseforge/uploaded.json unverändert, kein CF-Lauf lädt etwas hoch. Kein workflow_dispatch. Kurz melden mit Commit. Danach Messversion 2 EK-LIVE1 (schnell, Entscheid 23:29).
