@@ -7,6 +7,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 12.12.2026
+
+- 00:15 AHS Suche-Umbau: "nicht wieder tottesten" – nur Tests der geänderten Stellen + addon_check, dann veröffentlichen; Spieltest macht der Nutzer.
 ## 11.12.2026
 - 23:29: Messversion 2 (EK-LIVE1) schnell bauen, nur gezielte Tests (kein stundenlanger Voll-Lauf), solange nur die Messzeile geändert wird.
 - 23:26: AHS prüft für ALLE Entzauber-Materialien jede Stelle, an der der Händlerpreis statt des AH-Werts verwendet wird, und behebt einheitlich. -> TT-STAPELWERT1 Nachtrag.
