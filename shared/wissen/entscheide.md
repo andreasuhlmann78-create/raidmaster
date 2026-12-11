@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 11.12.2026
+- 23:25: Händlerpreis im Tooltip nur zeigen, wenn er den AH-Wert netto erreicht/übertrifft oder kein AH-Preis da ist (bei Staub usw. weglassen). -> TT-STAPELWERT1.
 - 23:24: Tooltip-Zeile "n in den Taschen" soll den AH-Wert des Stapels zeigen (nicht nur Händler). -> AHS TT-STAPELWERT1 (mit TT-PROZENT1).
 - 22:39: DE-UEBERSICHT1 (Entzauber-Übersicht mit realem Gewinn) = höchste Priorität direkt nach der Suche EK-LIVE1.
 - 22:37: Liste "Entzaubern lohnt" (bzw. neue Übersicht) muss den REALEN Gewinn zeigen (= Tooltip-Gewinn), nicht den Abstand zur Kaufgrenze. -> AHS DE-UEBERSICHT1 (b3).

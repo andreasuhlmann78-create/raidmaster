@@ -57,6 +57,9 @@ AUFTRAG TT-STAPELWERT1 (zusammen mit TT-PROZENT1, nach EK-LIVE1/DE-UEBERSICHT1; 
  Gesamtpreis zeigen, was die Sachen im AH wert sind". VORGABE: Zeile "n in den Taschen" zeigt zusätzlich den AH-Wert des Stapels, netto nach 5 % (Preis = derselbe
  aktuelle Preis wie "Günstigstes Angebot"; Alter erkennbar), z. B. "82 in den Taschen: AH 4g 33s 93c · Händler 82c". Bestehende Zeilen sonst unverändert.
  Test + Gegenprobe (82 × 5s57 × 0,95 = 4g 33s 93c).
+ NACHTRAG 23:25 (Nutzer 23:25 "bei Staub etc. interessiert der Händlerpreis nicht … kein Mensch verkauft so was für den Betrag"): Händlerpreis (Zeile "Händler:" und
+ "· Händler …" in der Stapel-Zeile) nur zeigen, wenn er den AH-Wert netto erreicht oder übertrifft ODER es keinen AH-Preis gibt. Sonst weglassen. Stapel-Zeile dann nur
+ "82 in den Taschen: AH 4g 33s 93c". Test + Gegenprobe (Seelenstaub: keine Händler-Zeile; Item mit Händler > AH: Händler-Zeile bleibt; Item ohne AH-Preis: Händler bleibt).
 
 AUFTRAG TT-PROZENT1 (NIEDRIG, ERST NACH EK-LIVE1; Entscheid Nutzer 11.12.2026 21:20, Supervisor 21:20): Gewinn-Zeile im Tooltip zusätzlich mit Prozent:
  "Gewinn: +2s 47c / Stück (+16 %)" – Prozent = Gewinn / Kaufpreis, ganze Zahl, abgerundet; Rechenzeile darunter bleibt. Farbe UNVERÄNDERT: grün ab +1c (Nutzer: "das ist richtig,
