@@ -302,6 +302,27 @@ TRAINING_ZWEIG, TRAINING_DATEI = "training", "training.json"          # GEHIRN-V
 TRAINING_ALTER = 3 * TAG                                               # älter -> Startwerte (Training ausgefallen)
 
 
+SCHUTZ_M7 = True   # SCHUTZ-M7-1 (Supervisor 11.12.2026 18:41 auf Bericht RM 1827, Schutzregel Prüfstein AHledger vom 08.12. 11:25): jedes Gewicht mit
+#                    m7-Anteil > 0 (Modell 3: dicht/allgemein [0,1, 0, 0,9], Gruppe 1s-1g|mittel [0,3, 0, 0,7]) gilt im Gehirn als "Preis bleibt" [1, 0, 0].
+#                    Gewichte ohne m7 (duenn [0,1, 0,9, 0], mittel [1, 0, 0], Warengruppen) bleiben. Das Training kann den Schutz NICHT überschreiben (er wirkt
+#                    hier beim Lesen); aufheben nur mit Code-Änderung nach Abnahme von Plan c (rollende Prüfmenge).
+PREIS_BLEIBT = [1.0, 0.0, 0.0]
+
+
+def schutz_m7(par: dict) -> int:
+    """SCHUTZ-M7-1: alle Gewichte mit m7-Anteil > 0 in par (w, gruppen, lagen, klassen) auf PREIS_BLEIBT setzen. Rückgabe: Anzahl ersetzter Gewichte."""
+    n = 0
+    if par.get("w") and par["w"][2] > 0:
+        par["w"] = list(PREIS_BLEIBT)
+        n += 1
+    for teil in ("gruppen", "lagen", "klassen"):
+        for k, w in list((par.get(teil) or {}).items()):
+            if w[2] > 0:
+                par[teil][k] = list(PREIS_BLEIBT)
+                n += 1
+    return n
+
+
 def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
     """GEHIRN-VERLAUF1: (Werte, Herkunft) – die im Training ÜBERNOMMENEN Werte (Zweig "training"), wenn gültig und ≤ 3 Tage alt; sonst Startwerte."""
     try:
@@ -356,6 +377,11 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
             log("Gehirn: Modell-3-Werte ungültig – ohne Modell 3.")
     if not von:
         return dict(B3_START), "Startwerte (Training: " + str(d.get("grund") or "nicht übernommen")[:120] + ")"
+    if SCHUTZ_M7 and par.get("w"):
+        n = schutz_m7(par)
+        log(f"Gehirn: SCHUTZ-M7-1 aktiv – {n} Gewicht(e) mit 7-Tage-Median auf \"Preis bleibt\" [1, 0, 0] gesetzt (Training kann das nicht überschreiben).")
+        if n:
+            von.append(f"Schutz m7 ({n})")
     return par, " + ".join(von)
 
 
