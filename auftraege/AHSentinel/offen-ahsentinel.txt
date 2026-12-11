@@ -1,3 +1,11 @@
+>>> SOFORT: AHS-CF-638 (HOCH, Entscheid Nutzer 11.12.2026 20:16 "also pushen", Supervisor 20:16) <<<
+ CurseForge steht seit 01.12. auf 0.65.486; Gildenmitglieder (2 Rechner) und fremde Nutzer bleiben dort stehen. Der Nutzer will die neue Version JETZT
+ (Ausnahme von der 18:00-Regel, sein Entscheid). Zu laden: genau die angenommene 0.65.638 (announce/ahsentinel__ahsentinel-0.65.638.AHSentinel.zip, 08.12. 19:31,
+ ABNAHME 0.65.637 + 0.65.638) – KEINE neue Version bauen, nichts ändern (AHS-Pause gilt sonst weiter).
+ Ablauf wie AHS-CF7/01.12.: geprüfte Zip nach download/AHSentinel-0.65.638.zip (Inhalt bitgleich mit der announce-Zip, md5 im Commit), alte
+ download/AHSentinel-0.65.486.zip entfernen, CF-Changelog DE/EN (curseforge/AHSentinel-changelog-0.65.638.md: Zusammenfassung 0.65.487–0.65.638, kurz, Spieler-Sicht),
+ addon_check vorher. Danach: Workflow-Lauf grün, curseforge/uploaded.json enthält 0.65.638, Bericht mit Datei-ID. Kein Discord-Beitrag nötig (0.65.638 ist dort schon).
+
 NACHTRAG SALVAGER1 (Supervisor 11.12.2026 19:53): Web-Recherche der Homezugriff-Sitzung: Buff ist eine CHANCE auf Bonus ("chance of bonus disenchanting output
  is increased"), Aura-ID 1283701 "Boosted Disenchanting" (Quelle: Issue eines Fremd-Addons, nicht Blizzard). Community-Wert 50 %, ein Addon-Autor sah ~1/3 – beides unbelegt.
  Messen: je Entzauberung festhalten, ob Aura 1283701 aktiv war (UnitAura/AuraUtil – Forever-tauglich prüfen), mit/ohne getrennt zählen; Splitter-Bonus und "nur grün" mitprüfen.
