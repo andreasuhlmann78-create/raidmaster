@@ -6,6 +6,9 @@
  Ebenso 0.65.640 (a)(b)(c) gegen den modernen Weg prüfen (galt die Umsetzung nur LegacyAH?). Bericht: welche Teile von 640/641 im modernen AH wirken.
  Bild 23:51 zusätzlich: "Entzaubern lohnt: an" bleibt leer ("Erst im Einkauf suchen…"), solange die Suche läuft – Kandidaten erst nach Ende? prüfen (DE-UEBERSICHT1).
  Positiv: Liste nach Preis aufsteigend (2s22 zuerst), keine "~"-Mengen mehr.
+ BEFUND 23:53 (Nutzer 23:53 "er sucht immer noch"): Einkauf Rüstung grün ohne iLvl (0.65.641) zeigt minutenlang "Suche läuft …" (Bilder 23:51/23:52, 1/238 Seiten) –
+ endet nicht. Ursache belegen (EINKAUF-ZEIT des Laufs, Zeitgrenze/Seitenzahl im modernen AH seit 0.65.640?). Eine Suche MUSS enden (keine Sperre ohne Zeitlimit) und
+ früh brauchbar sein. HOCH, vor Punkt 13.
 
 >>> AUSWERTUNG MESSUNG EK-LIVE1 (Spiel 11.12. 22:56–23:11, 0.65.639, Upload PC 23:15; Supervisor 23:21) – PLAN (d) NEU AUFSETZEN <<<
  10 Zeilen EINKAUF-ZEIT selbst gelesen. HAUPTBEFUND: "altes AH nein" in ALLEN Zeilen -> WoW Forever läuft über C_AuctionHouse (modern), NICHT LegacyAH.
