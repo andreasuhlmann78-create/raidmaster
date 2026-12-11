@@ -1,3 +1,10 @@
+>>> SOFORT: AHS-CF-638 ZURÜCK (Entscheid Nutzer 11.12.2026 21:37 "nein, sicher nicht" zum Neustart des CF-Uploads; Supervisor 21:38) <<<
+ 0.65.638 NICHT auf CurseForge. Der abgebrochene Upload wird NICHT neu gestartet (kein workflow_dispatch).
+ GEFAHR: download/AHSentinel-0.65.638.zip liegt noch da, uploaded.json kennt sie nicht -> der NÄCHSTE Lauf von "CurseForge-Upload" (jede neue Zip in download/, z. B.
+ GuildSentinel, oder projects.json) lädt 0.65.638 doch hoch (curseforge/upload.py nimmt die neueste Zip je Addon). Darum SOFORT: Commit 2a8c2fa1 rückgängig
+ (git revert: 0.65.486-Zip zurück nach download/, README-Link zurück, CF-Changelog 0.65.638 weg), push, prüfen: download/ enthält nur AHSentinel-0.65.486.zip
+ (md5 wie vor 2a8c2fa1), uploaded.json unverändert, KEIN CurseForge-Lauf lädt etwas hoch. Bericht. Der nächste CF-Termin erst nach EK-LIVE1 und nur mit OK des Nutzers.
+
 >>> ENTSCHEID NUTZER 20:51 ZU EK-LIVE1 (Supervisor 20:51) – DRINGEND, VORRANG VOR ALLEM ANDEREN (ausser dem CF-Neustart AHS-CF-638) <<<
  Wortlaut: "Die Suche hat Vorrang und muss dringend abgeschlossen werden. Sniper wird nicht angerührt, genau so wenig wie Wächter."
  - FREIGABE Buy.lua und UI_Buy.lua (LegacyAH.lua nur soweit die Einkauf-Suche es braucht) für EK-LIVE1.
@@ -71,7 +78,7 @@ BEFUND FEHLBESTAND-DE1 (MITTEL, nach EK-LIVE1; Supervisor 11.12.2026 21:14): Bil
  Die Liste zeigt also den TIEFSTEN Preis neben der GESAMT-Menge aller Preise – das liest sich wie "426 Stück zu 14s40". VORGABE: In der Liste neben dem Preis nur die
  Stückzahl ZU diesem Preis (Live), zusätzlich optional "n bis +5 %"; Gesamtmenge nur als eigene Angabe ("339 gesamt"). Keine "~"-Mengen aus altem Scan.
  Gleiche Zahl in Liste und Detail (Test: Liste "31 zu 7s99" = erste Detailzeile; Gegenprobe 0.65.638).
- REIHENFOLGE (Nutzer 21:36, Supervisor 21:36): 1. AHS-CF-638 Neustart · 2. EK-LIVE1 komplett inkl. Punkt 13 (Menge zum Preis) · 3. DE-UEBERSICHT1 · 4. TT-PROZENT1 ·
+ REIHENFOLGE (Nutzer 21:36/21:37, Supervisor 21:36): 1. AHS-CF-638 ZURÜCK (revert, KEIN Upload) · 2. EK-LIVE1 komplett inkl. Punkt 13 (Menge zum Preis) · 3. DE-UEBERSICHT1 · 4. TT-PROZENT1 ·
  5. FEHLBESTAND-DE1 · 6. FARM 0.65.639/640 · danach Rest. Bericht mit Plan an den Supervisor, bevor gebaut wird.
 
 HINWEIS EK-SNIPER-SICHT1 (NIEDRIG, erst nach dem Neustart, Supervisor 11.12.2026 20:34; Frage des Nutzers 20:32 "weshalb findet man in Suche dies Item nicht sofort?"):

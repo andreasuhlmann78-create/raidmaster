@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 11.12.2026
+- 21:37: CurseForge-Upload 0.65.638 NICHT neu starten ("nein, sicher nicht") – ersetzt 20:16. CF bleibt 0.65.486 bis nach EK-LIVE1 und OK des Nutzers. -> AHS-CF-638 ZURÜCK.
 - 21:34: DE-UEBERSICHT1: "genügend Stück" = ab 20 Stück unter der Grenze.
 - 21:33: Übersicht "kaufen bis je Stufenband" ja; Name "Entzaubern lohnt" ist Mist (neuer Name, Nutzer wählt); Funktion zeigt alles Lohnende, aber nur Items in genügender Stückzahl. Nach EK-LIVE1. -> AHS DE-UEBERSICHT1.
 - 21:20: Tooltip-Gewinn-Zeile zeigt zusätzlich Prozent; grün bleibt ab +1c (keine Färbung nach 20 %). Erst NACH EK-LIVE1. -> AHS TT-PROZENT1.
