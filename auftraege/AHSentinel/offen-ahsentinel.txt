@@ -1,3 +1,10 @@
+>>> BILD 00:38 – Tooltip "Entzaubern statt verkaufen −6s76" unklar (Nutzer: "entzaubern statt verkaufen?"; Supervisor 00:38) – gehört zu TT-PROZENT1/TT-Paket <<<
+ Pfadfinderhandschuhe: Entzauberwert 22s99, Marktwert (Median 14 T.) 18s48, Letztes Angebot (vor 50 Min.) 31s31. Nachgerechnet: 31s31 × 0,95 = 29s74,45; − 22s99 = 6s75,45
+ -> die Zeile vergleicht mit dem LETZTEN ANGEBOT. Zum Median wäre Entzaubern +5s43 besser (18s48 × 0,95 = 17s56). Ein einzelnes altes Angebot ist kein erzielbarer Verkaufspreis.
+ Vorgabe: (a) Vergleich mit dem realistischen Verkaufswert (Marktwert/Median netto; wenn aktuelles Angebot tiefer, das tiefere) – nie mit einem einzelnen alten höheren Angebot;
+ (b) Text eindeutig: "Entzaubern lohnt: +x" (grün) bzw. "Verkaufen bringt x mehr" (rot), Basis in Klammern. Test + Gegenprobe mit diesen Zahlen.
+ Nebenbei bestätigt: Einkauf-Liste zeigt für dasselbe Item "Entzauberungswert 18s99", Tooltip 22s99 -> bekannter Befund b3 (DB:Value = Kaufgrenze, DE-UEBERSICHT1).
+
 >>> BILD 00:36 (0.65.644, Rüstung grün, iLvl 46–50; Supervisor 00:37) – VERDACHT, ZU MESSEN <<<
  (1) Gleiches Item mehrfach mit VERSCHIEDENEN Preisen (Blutgewebte Stiefel 99s, 1g19, 1g19s64 … 13g45s64), jede Zeile "n gesamt" (6, 12, 16, 3 …) – die
      Zahl wirkt wie Stück ZU DIESEM PREIS, nicht "gesamt". Label prüfen: "gesamt" nur, wo es wirklich totalQuantity des Items ist.
