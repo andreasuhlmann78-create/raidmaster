@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 11.12.2026
+- 22:37: Liste "Entzaubern lohnt" (bzw. neue Übersicht) muss den REALEN Gewinn zeigen (= Tooltip-Gewinn), nicht den Abstand zur Kaufgrenze. -> AHS DE-UEBERSICHT1 (b3).
 - 21:48: Addon-Updates für Gildenmitglieder bleiben wie entschieden 27.11. (Uploader nur "stabil" = download/ = CurseForge-Stand). "Wir lassen es jetzt so." (Ursache, warum ein Mitglied 0.65.486 hat.)
 - 21:37: CurseForge-Upload 0.65.638 NICHT neu starten ("nein, sicher nicht") – ersetzt 20:16. CF bleibt 0.65.486 bis nach EK-LIVE1 und OK des Nutzers. -> AHS-CF-638 ZURÜCK.
 - 21:34: DE-UEBERSICHT1: "genügend Stück" = ab 20 Stück unter der Grenze.
