@@ -1,0 +1,41 @@
+ANTWORT Supervisor 11.12.2026 19:39 auf Anfrage 1936 (Homezugriff, Auftrag Nutzer 19:35): Entzauber-Preisgrenzen je Stufenband
+Grundlage: AHS-Upload PC 11.12. 19:35, eigener Scan 19:30 (Tiefstpreise), gegengeprüft mit AHledger-Tabelle 19:07 (Abweichung meist <5 %).
+Formel wirtschaft-forever.md §4: Wert = Σ Chance × Ø-Menge × Preis × 0,95; kaufen bis = Wert / 1,20 (Tabelle verlässlich: Staub-Faktoren eigen/Tabelle Chance 0,999, Menge 1,01 bei 2806 eigenen Entzauberungen -> 20 % nach Entscheid 13.11. 23:45). Einzahlungsverlust NICHT abgezogen.
+Rüstung: eigene Zählung, wo n>=30 (Bänder 1-15, 21-25, 26-30, 31-35, 36-40), sonst Tabelle. Waffe: nur Tabelle (Forever-Leitfaden 20/75/5, keine eigenen Waffen-Daten).
+Salvager-Spalte VERMUTET (Video, nicht gemessen): +1 Staub bzw. +1 Essenz je grüner Entzauberung.
+
+--- Rüstung ---
+Faktoren Staub (eigen/Tabelle, gewichtet): Chance 0.999 Menge 1.01 n 2806
+1-15 eigen n=767 Wert 2s 74c | bis 20% 2s 28c 25% 2s 19c | Salvager + 1s 81c bis20 3s 79c | [('Seltsamer Staub', 0.79, 1.5, 188, None), ('Gr.Magie', 0.21, 1.57, 200, None)]
+16-20 Tabelle Wert 5s 41c | bis 20% 4s 50c 25% 4s 32c | Salvager + 2s 55c bis20 6s 63c | [('Seltsamer Staub', 0.75, 2.5, 188, None), ('Gr.Magie', 0.2, 1.5, 640, None), ('Kl.Gleissender Spl.', 0.05, 1, 500, None)]
+21-25 eigen n=68 Wert 9s 82c | bis 20% 8s 18c 25% 7s 85c | Salvager + 2s 80c bis20 10s 52c | [('Seltsamer Staub', 0.84, 5.0, 188, None), ('Ger.Astral', 0.1, 1.57, 1339, None), ('Kl.Gleissender Spl.', 0.06, 1.0, 500, None)]
+26-30 eigen n=1400 Wert 25s 46c | bis 20% 21s 22c 25% 20s 37c | Salvager + 12s 96c bis20 32s 02c | [('Seelenstaub', 0.75, 1.52, 560, None), ('Gr.Astral', 0.2, 1.52, 4849, None), ('Gr.Gleissender Spl.', 0.06, 1.0, 10849, None)]
+31-35 eigen n=222 Wert 17s 60c | bis 20% 14s 67c 25% 14s 08c | Salvager + 5s 62c bis20 19s 35c | [('Seelenstaub', 0.77, 3.63, 560, None), (11134, 0.18, 1.43, 877, None), ('Kl.Leuchtender Spl.', 0.05, 1.0, 1140, None)]
+36-40 eigen n=349 Wert 15s 57c | bis 20% 12s 98c 25% 12s 46c | Salvager + 9s 18c bis20 20s 63c | [('Visionenstaub', 0.74, 1.5, 726, None), (11135, 0.2, 1.54, 2106, None), ('Gr.Leuchtender Spl.', 0.05, 1.0, 3175, None)]
+41-45 Tabelle Wert 46s 86c | bis 20% 39s 05c 25% 37s 48c | Salvager + 19s 97c bis20 55s 69c | [('Visionenstaub', 0.75, 3.5, 726, None), (11174, 0.2, 1.5, 7790, None), ('Kl.Strahlender Spl.', 0.05, 1, 13799, None)]
+46-50 Tabelle Wert 95s 82c | bis 20% 79s 85c 25% 76s 66c | Salvager + 59s 81c bis20 1g 29s | [('Traumstaub', 0.75, 1.5, 2116, None), (11175, 0.2, 1.5, 23548, None), ('Gr.Strahlender Spl.', 0.05, 1, 12840, None)]
+51-55 Tabelle Wert 97s 87c | bis 20% 81s 56c 25% 78s 29c | Salvager + 43s 16c bis20 1g 17s | [('Traumstaub', 0.75, 3.5, 2116, None), (16202, 0.2, 1.5, 14781, None), ('Kl.Glänzender Spl.', 0.05, 1, 6272, None)]
+56-60 Tabelle Wert 1g 54s | bis 20% 1g 28s 25% 1g 23s | Salvager + 95s 34c bis20 2g 07s | [('Illusionsstaub', 0.75, 1.5, 1922, None), (16203, 0.2, 1.5, 42976, None), ('Gr.Glänzender Spl.', 0.05, 1, 23430, None)]
+61-65 Tabelle Wert 2g 63s | bis 20% 2g 19s 25% 2g 10s | Salvager + 95s 34c bis20 2g 98s | [('Illusionsstaub', 0.75, 3.5, 1922, None), (16203, 0.2, 2.5, 42976, None), ('Gr.Glänzender Spl.', 0.05, 1, 23430, None)]
+BLAU
+1-25 Kl.Gleissender Spl. Preis 500 minQty None Wert 4s 75c bis20 3s 95c bis25 3s 80c
+26-30 Gr.Gleissender Spl. Preis 10849 minQty None Wert 1g 03s bis20 85s 88c bis25 82s 45c
+31-35 Kl.Leuchtender Spl. Preis 1140 minQty None Wert 10s 83c bis20 9s 02c bis25 8s 66c
+36-40 Gr.Leuchtender Spl. Preis 3175 minQty None Wert 30s 16c bis20 25s 13c bis25 24s 13c
+41-45 Kl.Strahlender Spl. Preis 13799 minQty None Wert 1g 31s bis20 1g 09s bis25 1g 04s
+46-50 Gr.Strahlender Spl. Preis 12840 minQty None Wert 1g 21s bis20 1g 01s bis25 97s 58c
+51-55 Kl.Glänzender Spl. Preis 6272 minQty None Wert 59s 58c bis20 49s 65c bis25 47s 66c
+56-65 Gr.Glänzender Spl. Preis 23430 minQty None Wert 2g 22s bis20 1g 85s bis25 1g 78s
+
+--- Waffe ---
+1-15 Waffe Wert 2s 81c bis20 2s 34c
+16-20 Waffe Wert 7s 97c bis20 6s 64c
+21-25 Waffe Wert 8s 86c bis20 7s 38c
+26-30 Waffe Wert 13s 58c bis20 11s 32c
+31-35 Waffe Wert 13s 63c bis20 11s 36c
+36-40 Waffe Wert 26s 08c bis20 21s 73c
+41-45 Waffe Wert 94s 63c bis20 78s 86c
+46-50 Waffe Wert 2g 63s bis20 2g 19s
+51-55 Waffe Wert 1g 75s bis20 1g 45s
+56-60 Waffe Wert 4g 75s bis20 3g 96s
+61-65 Waffe Wert 7g 89s bis20 6g 57s

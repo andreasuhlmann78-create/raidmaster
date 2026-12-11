@@ -1,3 +1,9 @@
+MESSAUFTRAG SALVAGER1 (NIEDRIG, erst nach dem Neustart, Supervisor 11.12.2026 19:39; Anlass: Nutzer sah ein Video): Lagerfeuer-Objekt "Arcane Salvager"
+ (Verzauberkunst 140+) soll laut Video 15 Min. lang +1 Staub bzw. +1 Essenz je Entzauberung geben, nur bei grünen Teilen, nicht bei Splittern; Abklingzeit 1 Std.
+ ALLES VERMUTET. Messen nach wirtschaft-forever.md §0 (3 Messungen): Entzauberungen mit/ohne Buff je Stufenband zählen (deLog, Buff-Name im Protokoll), offen: Abklingzeit
+ je Figur oder Konto, wirkt der Buff auch für andere am Feuer. Erst nach "belegt" in den Entzauberungswert einrechnen. Test T-SALVAGER1 mit Gegenprobe (ohne Buff = alter Wert).
+ Dazu Befund: Waffen-Entzauberungen fehlen in deStats ganz (nur 2:k:a) – zählt AHS Waffen getrennt? prüfen.
+
 HINWEIS SCHUTZ-M7-1 (Supervisor 11.12.2026 19:08, nur Info – kein Auftrag): Das Gehirn (zentral) setzt für häufig gehandelte Items wieder "Preis bleibt"
  (aktueller Tiefstpreis) statt 90 % 7-Tage-Median – Schutzregel Prüfstein. Folge in Param.lua/Startpreisen (Nachbau RM, ±10 % genau): Wert ändert sich bei ~2611 von 3000 Items,
  Median der Änderung +6,4 % (höher 1738, tiefer 873), > 25 % bei ~847. Grund: der Markt stieg, der 7-Tage-Median hinkte. Beim Neustart nicht als Fehler werten;
