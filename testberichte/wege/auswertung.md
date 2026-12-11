@@ -254,7 +254,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2799, Knoten 1147, zusammenhängende Teile 1
+- Wegstücke 2801, Knoten 1147, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -424,7 +424,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2285, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2286, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1331,3 +1331,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 3296 | 1454 | kein Ort im Datenpaket -> 50.9,70.2 | - | fehlt im Datenpaket |
 | 3309 | 1454 | 49.6,69.1 -> 49.5,69.0 | 0.1 % | klein |
 | 9272 | 1449 | 43.5,7.4 -> 43.5,7.4 | 0.0 % | klein |
+| 2490 | 1434 | 28.1,76.2 -> 28.1,76.1 | 0.1 % | klein |
