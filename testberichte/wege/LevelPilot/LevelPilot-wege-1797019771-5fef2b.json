@@ -1,0 +1,45 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "SHAMAN",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 5,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1797019771-5fef2b",
+ "kind": "wege",
+ "npc": [],
+ "time": 1797019771,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1411|d|Klingenhügel",
+      "1411|o|Klingenhügel"
+     ],
+     "n": 1,
+     "p": [
+      51.6,
+      41.7,
+      51.8,
+      42
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1411,
+   "name": "Durotar"
+  }
+ ]
+}
