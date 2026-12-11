@@ -160,3 +160,23 @@ Tests: 10 Szenario-Läufe + 5 Zufallsläufe, 165/165 OK, 5× wiederholt, 0,03 ms
   Senden und gehört zum jüngsten. Folge: "offene Käufe" stieg scheinbar bis 4, ein erneutes Senden hiess "doppelt".
   1.7: Fehler -> jüngster offener Kauf der letzten Sekunde (sonst ältester), Zeile "gehört zu Angebot n (gesendet vor x ms)";
   Code 4 beendet den Kauf (nicht mehr offen), erneutes Senden danach = "wiederholt". Tests 170/170, 5× wiederholt.
+
+## GSSalvagerMess 1.0 (11.12.2026, Auftrag des Nutzers 19:57) – Arcane Salvager beim Entzaubern messen
+
+Frage: Gibt der Buff des Lagerfeuer-Objekts "Arcane Salvager" (Aura 1283701 "Boosted Disenchanting", laut Fremd-Quellen) mehr
+Staub/Essenz? Wie viel im Mittel, auch bei Splittern, nur bei grünen Teilen? (Messauftrag SALVAGER1, wirtschaft-forever.md §0)
+
+**Passiv:** zählt nur Entzauberungen (Zauber 13262) und ihre Beute; kauft nichts, ändert nichts, keine Spielernamen.
+Buff erkannt über Aura-ID 1283701 ODER Buff-Name mit "Disenchant"/"Entzauber"/"Salvag" (falls die ID nicht stimmt).
+Entzaubertes Teil = was nach dem Zauber in der Tasche fehlt (Itemstufe, Qualität, Rüstung/Waffe). Gruppen
+"Qualität:Band:a/w:mit|ohne", Band wie AHSentinel (1 = bis 15 … 11 = 61–65). "Über Max" = Menge über dem Tabellen-Höchstwert
+(kann nur ein Bonus sein).
+
+Bedienung: Ordner `GSSalvagerMess` nach `Interface/AddOns`. Gleiche Itemstufe je 40+ mal MIT Buff (am Feuer) und OHNE.
+`/gssal` Stand mit Unterschied je Entzauberung, `/gssal buffs` zeigt aktive Buffs mit ID (Aura-ID prüfen), `/gssal leeren`.
+Ergebnis beim Ausloggen/`/reload` als GSDIAG1 -> Uploader -> testberichte/diagnose/GSSalvagerMess/. Ohne Uploader: `/gssal` aus dem Chat.
+
+Test: `lua5.1 shared/messtest/GSSalvagerMess/test_gssalvagermess.lua shared/messtest/GSSalvagerMess/GSSalvagerMess.lua` – 18/18
+(ohne/mit Buff, Beute vor SUCCEEDED, Tasche später aktualisiert, Abbruch/Monster-Beute, Waffe/Blau/Band 1, Buff über Namen,
+Zusammenfassung/Export, Befehle/Globale, Zufallslauf 2000). Gegenproben: falsche Aura-ID ohne Namensregel -> rot; ohne
+Nachsehen der Tasche -> 2 rot. addon_check: OK (nur Hinweise gemeinsame Dateien – Messwerkzeug, nicht veröffentlicht).
