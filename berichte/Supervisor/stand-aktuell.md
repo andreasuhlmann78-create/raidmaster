@@ -5,7 +5,7 @@
 - AHS: Messversion 2 EK-LIVE1 (schnell, nur gezielte Tests – Entscheid 23:29). Danach Spieltest 4 Suchen, dann Umbau.
 
 ## Nächste Schritte (Reihenfolge AHS, Nutzer 21:36/22:39/23:28)
-1. AHS-CF-638 ZURÜCK: download/AHSentinel-0.65.638.zip liegt NOCH auf origin/main -> Revert prüfen (Risiko: nächster CF-Lauf lädt hoch).
+1. AHS-CF-638 ZURÜCK: ERLEDIGT 21:45 (a6a3895b), geprüft 23:52 – download/ nur 0.65.486. (Meine Nachricht 23:31 war veraltet – vor dem Schreiben nicht neu geprüft.)
 2. EK-LIVE1: Forever = MODERNES AH (Messung 23:11, "altes AH nein"); Verdacht 10-s-Grenze und 6000-Zeilen-Obergrenze; Messversion 2 prüfen.
 3. DE-UEBERSICHT1 (höchste Prio nach Suche): kaufen-bis je Band, ab 20 Stück, realer Gewinn = Tooltip, neuer Name, Markt-Aktualisieren live (b3/b4).
 4. TT-STAPELWERT1 (Prio hoch): Stapelwert im AH, Händlerpreis nur wenn relevant; ALLE Entzauber-Materialien auf Händlerpreis-Bewertung prüfen.
