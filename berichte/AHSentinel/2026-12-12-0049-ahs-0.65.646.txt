@@ -1,0 +1,12 @@
+AHSentinel 0.65.646 – EK-LIVE1 (11) global nach Preis während der Suche + (3) Anzeige "n geholt, weitere werden geladen" – umgesetzt, zur Prüfung
+Zeit 00:49 (Europe/Zurich, 12.12.). Auf 0.65.645 aufgebaut. Startdatei unverändert. Zip md5 b4f98c19. addon_check OK. Kein Gesamttest (Entscheid 00:15): 59 Einkauf-Tests PASS,
+ s538 in 12 Sprachen PASS. SN-Dateien byte-gleich mit 0.65.645 (cmp). Geändert: UI_Buy.lua, Locale (1 Text in 10 Dateien), CHANGELOG.
+Bild 00:36 (2) BELEGT im Code 0.65.645: UI_Buy p:StableOrder gruppierte WÄHREND der Suche je itemID (AHS-EK-GUENSTIG-ZUERST1: Varianten unter dem günstigsten Angebot
+ des Items); nach dem Ende sortierte die Tabelle normal. Die 60-s-Suche aus 0.65.643 macht diese Phase lang -> Stiefel 99s…13g45 vor Umhang 99s. Jetzt: auch während der
+ Suche einfach nach der gewählten Spalte (Standard Preis/Stück ↑) – global günstigstes oben (Nutzer 11.12. 20:40). Fehlklick-Schutz RowJustChanged bleibt.
+Bild 00:36 (1) Label: jede Zeile der modernen Browse-Antwort ist EIN itemKey (Item + Itemstufe/Suffix = Variante); totalQuantity gilt für diese Variante. "6 gesamt" bei
+ Blutgewebte Stiefel 99s = alle 6 Angebote DIESER Variante, nicht des Items. Nicht geändert – Vorschlag: Variante im Namen zeigen (Suffix/Itemstufe), dann ist klar,
+ wofür "gesamt" gilt (Messauftrag AHS-SN-FIND1/EINKAUF-VARIANTE besteht schon).
+(3) Statuszeile während der Suche: "Suche läuft … | 1234 geholt, weitere werden geladen …".
+Test s538 angepasst (a: global 156,200,297,587,1050,1998 statt je Item; Anzeige "6 geholt"). Gegenprobe 0.65.645: FAIL 2.
+Offen in EK-LIVE1: iLvl->Stufe-Vorfilter (erst messen), automatische Stückzahl für oberste 5 Zeilen (freigegeben nach Sniper-Messung).
