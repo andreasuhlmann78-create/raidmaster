@@ -1,0 +1,13 @@
+AHSentinel 0.65.645 – DE-ROI20 (20 % Mindestrendite beim Entzaubern einstellbar) – umgesetzt, zur Prüfung
+Zeit 00:43 (Europe/Zurich, 12.12.). Projekt-Sitzung AHSentinel. Auf 0.65.644 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 a1b39423. addon_check OK. Kein Gesamttest (Entscheid 00:15): gezielt alle 10 Szenarien mit DEBuy/DEMinRoi/deBuyRoi/DE_MIN_GAIN/DEMinGain/ROI_STEPS/deRoiBtn + s655 PASS,
+ s655 und s255 in 12 Sprachen PASS. SN-Dateien byte-gleich mit 0.65.644 (cmp). Geändert: DEBuy.lua, UI_Buy.lua (Tooltip-Schlüssel), TestRoutine.lua (T827, T633), Locale (1 Text in 11 Dateien geändert), CHANGELOG.
+Nutzer 00:21 "ich will dass 20% auch möglich sind", 00:20 "vergiss es", 00:28 "was Supervisor gesagt hat stimmt" -> umgesetzt wie DE-ROI20.
+Ursache (Code 0.65.644): DB:DEMinRoi = max(Einstellung, A:DEMinGain/A.DE_MIN_GAIN 30) -> jede Stufe unter 30 wirkungslos; Knopf zeigte DEMinRoi -> 30/50/100.
+Neu: (1) Hat der Spieler eine Stufe gewählt (settings.deBuyRoi), GILT sie; kleinste Stufe 20 % (ROI_STEPS 20/30/50/100; alter gespeicherter Wert 10 -> 20).
+ (2) Ohne eigene Wahl unverändert DE30/DE30b (je Gruppe, sonst 30 %). (3) Knopf wechselt von der angezeigten Stufe aus. (4) Gleiche Grenze überall, weil Tooltip.lua,
+ MarketCore.lua, Disenchant.lua und die Wächter-Meldung DEB:DEMinRoi lesen (Wächter-Logik unverändert). (5) Bleibt: 10c Mindestgewinn je Teil, 10 % Abschlag unter 10
+ echten Entzauberungen. (6) Flippen (DB:MinRoi) unverändert. Tooltip: "Kleinste Stufe 20 %" (11 Sprachen).
+Test s655: Stufe 20 -> Preis 10s bei Wert 12s50 lohnt, 10s87 (15 %) nicht; Stufe 30 -> 10s nicht; Knopf 30,50,100,20; ohne Wahl 30. Gegenprobe 0.65.644: FAIL 6.
+ s255 angepasst (Tooltip "Kleinste Stufe 20 %", Stufen ≥ 20). TestRoutine T827 (kleinste Stufe 20) und T633 (30 % gilt ohne eigene Wahl) angepasst – nicht im Spiel gelaufen.
+Im Spiel bitte: Kaufen › Einkauf › Entzaubern lohnt: Knopf "Rendite ab" bis 20 % klicken – Liste zeigt Teile ab 20 %.

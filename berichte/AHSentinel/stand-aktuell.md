@@ -1,8 +1,9 @@
-# Stand 12.12.2026 00:26 · Version 0.65.644 veröffentlicht (EK-LIVE1 Punkt 13 modern, Zip 19c3aa96)
+# Stand 12.12.2026 00:43 · Version 0.65.645 veröffentlicht (DE-ROI20, Zip a1b39423)
 
 ## Gerade in Arbeit
 - EK-LIVE1 (HOCH, Vorrang, Entscheid Nutzer 20:51; Freigabe Buy.lua + UI_Buy.lua; Sniper/Wächter NICHT anfassen).
 - EK-LIVE1 veröffentlicht: 639/642 Messung, 640 nur Live, 641 Punkt 13 altes AH, 643 Suche bis vollständig, 644 Punkt 13 modern ("n gesamt", nach Öffnen Stück/gesamt).
+- 0.65.645 DE-ROI20: Stufe 20 % beim Entzaubern einstellbar und wirksam (Nutzer 00:21/00:28).
 
 ## Nächste Schritte (Reihenfolge)
 1. Offen EK-LIVE1: automatische Stückzahl für oberste Zeilen (nach Freigabe/Messung), iLvl->Stufe-Vorfilter, Anzeige "n geholt, weitere laden". Spieltest 643/644.
@@ -15,7 +16,7 @@
 
 ## Entscheide des Nutzers seit letztem Stand
 - 11.12. 20:16 CF 0.65.638 sofort; 20:37/20:38/20:40 EK-LIVE1 (nur Live-Preise, schnellster Weg, günstigstes zuerst, breite Suche gleich schnell); 20:42 "nicht den push sondern den Auftrag";
-  20:51 Suche Vorrang, Freigabe Buy.lua/UI_Buy.lua, Sniper/Wächter unberührt; 21:20/21:23 TT-PROZENT1; 21:33/21:34 DE-UEBERSICHT1 (ab 20 Stück); 21:35 Punkt 13 Menge zum Preis; 21:36 Reihenfolge; 21:37 kein CF-Upload; 22:39 DE-UEBERSICHT1 höchste Prio nach EK-LIVE1; 23:24–23:28 TT-STAPELWERT1 (hoch) + Händlerpreis nur wenn relevant + alle DE-Materialien prüfen; 23:29 Messversion nur gezielte Tests.
+  20:51 Suche Vorrang, Freigabe Buy.lua/UI_Buy.lua, Sniper/Wächter unberührt; 21:20/21:23 TT-PROZENT1; 21:33/21:34 DE-UEBERSICHT1 (ab 20 Stück); 21:35 Punkt 13 Menge zum Preis; 21:36 Reihenfolge; 21:37 kein CF-Upload; 22:39 DE-UEBERSICHT1 höchste Prio nach EK-LIVE1; 23:24–23:28 TT-STAPELWERT1 (hoch) + Händlerpreis nur wenn relevant + alle DE-Materialien prüfen; 23:29 Messversion nur gezielte Tests; 00:15 nicht tottesten; 00:21/00:28 DE-ROI20.
 
 ## Wichtig zu wissen
 - Entscheid Nutzer 23:29/00:01: für Suche-Umbau/Messversionen KEIN Gesamttest (00:15 "nicht wieder tottesten"), nur gezielte Tests, gleich veröffentlichen. FULL sonst nur mit run_in_background + timeout 7200000; vorher /tmp/tmp.* löschen; danach Läufe = PLAN und "No space" = 0 prüfen.
