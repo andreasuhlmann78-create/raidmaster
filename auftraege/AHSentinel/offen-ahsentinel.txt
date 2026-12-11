@@ -60,6 +60,11 @@ AUFTRAG TT-STAPELWERT1 (zusammen mit TT-PROZENT1, nach EK-LIVE1/DE-UEBERSICHT1; 
  NACHTRAG 23:25 (Nutzer 23:25 "bei Staub etc. interessiert der Händlerpreis nicht … kein Mensch verkauft so was für den Betrag"): Händlerpreis (Zeile "Händler:" und
  "· Händler …" in der Stapel-Zeile) nur zeigen, wenn er den AH-Wert netto erreicht oder übertrifft ODER es keinen AH-Preis gibt. Sonst weglassen. Stapel-Zeile dann nur
  "82 in den Taschen: AH 4g 33s 93c". Test + Gegenprobe (Seelenstaub: keine Händler-Zeile; Item mit Händler > AH: Händler-Zeile bleibt; Item ohne AH-Preis: Händler bleibt).
+ NACHTRAG 23:26 (Nutzer 23:26 "AHS soll alle Waren, die aus dem Dissen stammen, prüfen, ob sonst noch wo derselbe [Fehler] besteht"): Für ALLE Entzauber-Materialien
+ (Staub, Essenzen, Splitter, Nexuskristall – Liste wie Disenchant.lua) jede Stelle suchen, an der sie mit dem HÄNDLERPREIS statt mit dem AH-Wert bewertet oder angezeigt
+ werden: Tooltip, Buchhaltung (Lagerwert, Einstand, Fehlbestand, Entzauber-Ausbeute), Verkaufen/Verkaufsplan, Farmen ("Händler"-Weg, beste Beute), Markt, Heute tun,
+ Taschen-/Bank-Summen. Ergebnis als Liste "Stelle · heute · richtig" im Bericht, dann einheitlich beheben (Händlerwert nur, wenn er den AH-Wert netto erreicht oder kein
+ AH-Preis da ist – Entscheid 23:25). Test je Stelle mit Seelenstaub (AH 5s57, Händler 1c) + Gegenprobe. Sniper/Wächter nicht anfassen.
 
 AUFTRAG TT-PROZENT1 (NIEDRIG, ERST NACH EK-LIVE1; Entscheid Nutzer 11.12.2026 21:20, Supervisor 21:20): Gewinn-Zeile im Tooltip zusätzlich mit Prozent:
  "Gewinn: +2s 47c / Stück (+16 %)" – Prozent = Gewinn / Kaufpreis, ganze Zahl, abgerundet; Rechenzeile darunter bleibt. Farbe UNVERÄNDERT: grün ab +1c (Nutzer: "das ist richtig,
