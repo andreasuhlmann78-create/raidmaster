@@ -1,0 +1,22 @@
+AHSentinel 0.65.640 – EK-LIVE1 Umbau (a) nur Live-Zeilen, (b) kein stilles Ausblenden nach Sniper-Kauf, (c) Zwischenspeicher 30 s – umgesetzt, zur Prüfung
+Zeit 22:11 (Europe/Zurich, 11.12.). Projekt-Sitzung AHSentinel. Auf 0.65.639 (Messversion) aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 db5cb7b8. FULL 910/2 (912 Läufe = Plan, kein Platzfehler; s647/s648 = FARM-Tests, erwartet). SN-Dateien Sniper, UI_Sniper, Watcher, UI_Watcher, Seller byte-gleich mit 0.65.639 (cmp). Geändert: Buy.lua, UI_Buy.lua (Freigabe Nutzer 20:51), CHANGELOG.
+Gemeinsame Wege (Abfrage-Warteschlange, OthersBusy, Drossel, TryStart, Blocks) NICHT geändert; geändert sind nur Teile, die allein die Einkauf-Suche nutzt.
+
+(a) Buy.lua B:Search: keine Aufgabe "buy-snapshot" mehr (Scan-Zeilen bis 24 Std. alt); Zwischenstand (buy-partial) und Endergebnis (buy-final) = nur Live-Zeilen
+    (vorher Merge mit Scan-Zeilen, bei unvollständiger Suche auch am Ende). UI_Buy: während der Suche nur B.partial (vorher B.partial oder B.snapshot).
+    Folge: Kaufen nur auf Live-Zeilen; ein Item, das die Live-Suche nicht findet, steht nicht in der Liste (kein alter Preis).
+(b) UI_Buy: DropSniperBought (AHS-EK-SNIPER-WEG1) wird nicht mehr aufgerufen – vom Sniper gekaufte Items bleiben mit Live-Preis.
+(c) CACHE_SECS 180 -> 30; Meldung "Stand von vor n Sek. – 'Suchen' lädt neu." wie bisher.
+(e) Name exakt: NOCH NICHT – kommt mit (d) nach den Messwerten (Risiko, Teiltreffer zu verlieren, erst messen).
+
+WICHTIG – Grenze dieser Version (ehrlich): Der Fall des Nutzers 20:32 (Grüne Eisenarmschienen in iLvl 31–35 grün nicht gefunden) ist damit NUR teilweise gelöst.
+ Ausgeblendet wird nichts mehr. Liegt das Item aber im alten AH auf einer Seite > 20 (Einkauf holt höchstens 20 Seiten à 50; Server liefert nicht nach Preis, Verdacht),
+ findet die Live-Suche es nicht – bis 0.65.639 stand dann eine Scan-Zeile da, jetzt nichts. Abhilfe ist (d) (Sortierung/Qualität in der Anfrage/Stufe-Vorfilter)
+ nach den Messwerten aus 0.65.639 (EINKAUF-ZEIT zeigt "abgeschnitten n Seiten" und die Seite des günstigsten Angebots).
+
+Tests: s650 (neu) PASS 13/13, 12 Sprachen PASS; Gegenprobe 0.65.639 FAIL 2 (Scan-Zeilen während der Suche; Zwischenspeicher 180 s). Angepasst an den Entscheid (bisher anderes Soll): s11_buy_instant_snapshot (keine Scan-Zeilen, Gegenprobe 639 FAIL 2),
+ s467 (Scan-Zeilen 0 statt 10780), s469 (Suche 3: 0 Scan-Zeilen statt 300), s538 (erste Live-Treffer statt Scan-Liste), s543 (Sniper-Kauf: Item bleibt).
+ s543 neu besteht auch auf 639 (dort wurden nur Scan-Zeilen ausgeblendet, die es jetzt nicht mehr gibt) – die Gegenprobe für (a)/(b) ist s11 + s650.
+ Alle 56 Einkauf-Tests auf 640: PASS (nach Anpassung). Sniper-/Wächter-Szenarien im FULL unverändert PASS.
+Im Spiel bitte: Kaufen › Einkauf iLvl 31–35 grün – keine grauen "~"-Zeilen mehr, Preise = Live; Grüne Eisenarmschienen sichtbar? (wenn nein: EINKAUF-ZEIT zeigt warum).
