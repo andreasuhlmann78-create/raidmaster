@@ -1,0 +1,41 @@
+AHSentinel – Plan EK-LIVE1 (Einkauf-Suche nur mit Live-Preisen, schnell, günstigstes zuerst) – PLAN, noch nichts gebaut
+Zeit 11.12.2026 (Europe/Zurich). Projekt-Sitzung AHSentinel. Grundlage: Code 0.65.638 (Buy.lua, UI_Buy.lua, LegacyAH.lua), Upload AUSPLUSLAPTOP 11.12. 20:18.
+
+1. IST (Code belegt)
+- Buy:Search (Buy.lua 326 ff.): startet die Blizzard-Suche UND baut parallel "Scan-Zeilen" aus A.db.marketData (B:Snapshot, bis 24 Std. alt,
+  SNAPSHOT_MAX_AGE). Merge() (Buy.lua ~760): Live-Zeilen gehen vor, Scan-Zeilen FÜLLEN AUF (r.fromScan, grau mit "~"). -> Ursache für "alter Scan vor 23 Min." in der Liste.
+- Ergebnis-Zwischenspeicher CACHE_SECS = 180 s (Buy.lua 246): gleiche Suche innerhalb 3 Min. zeigt das alte Ergebnis ("Stand von vor n Sek.").
+- AHS-EK-SNIPER-WEG1 (UI_Buy.lua 115, DropSniperBought): Scan-Zeilen eines vom Sniper gekauften Items werden ausgeblendet -> Item "verschwindet".
+- WoW Forever = altes AH (LegacyAH.lua): QueryAuctionItems(text, minLevel, maxLevel, page, usable, rarity=nil, getAll, exact, filters); 50 Zeilen je Seite,
+  Server sperrt zwischen Seiten ein paar Sekunden (CanSendAuctionQuery); höchstens SEARCH_MAX_PAGES = 10 Seiten (500 Angebote) je Einkauf-Suche.
+  Keine Sortierung in der Anfrage -> Blizzard liefert NICHT nach Preis; das günstigste Angebot kann auf Seite 9 stehen.
+  minLevel/maxLevel der Anfrage = BENÖTIGTE Stufe, nicht Itemstufe; Qualität (rarity) wird heute NICHT in der Anfrage mitgegeben, sondern danach gefiltert.
+- Messung vorhanden: nur "Einkauf-Seite: 19–31 ms · Zeilen 9332" (Rechenzeit je Seite im Spiel), KEINE Zeit bis erste Zeile / bis komplett je Suche.
+
+2. MESSUNG ZUERST (Punkt 4/8/12) – baubar ohne SN-Datei, als eigene Version:
+- Neue Messzeile EINKAUF-ZEIT je Suche (auch ohne Entwicklermodus): Suchart (Name / Kategorie / iLvl-Bereich / Qualität), Zeit bis 1. Live-Zeile,
+  bis komplett, Seiten (geholt/gesamt), Wartezeit der Drossel je Seite, Angebote, davon unter dem bisher günstigsten der 1. Seite (= "kam zu spät").
+  Ort: Beobachter in UI_Buy.lua (liest B.search/B.partial/B.results, ändert Buy.lua nicht).
+- Probe "Sortierung in der Anfrage" (Verdacht, zu messen): Gibt es in Forever SortAuctionSetSort/SortAuctionApplySort("list", "unitprice"/"buyout")?
+  /ahs messen meldet: vorhanden ja/nein, und ob Seite 0 danach aufsteigend nach Stückpreis kommt (nur lesen, nichts kaufen).
+- Messfälle im Spiel (Nutzer, ein Durchgang reicht, Werte kommen mit dem Upload): iLvl 46–50 grün, iLvl 31–35 grün, Rüstung ohne Filter, ein Name (z. B. Grüne Eisenarmschienen).
+
+3. VORSCHLAG UMBAU (nach Messung; Kern in Buy.lua = SN-SCHUTZ -> nur mit Freigabe des Nutzers)
+(a) Keine Scan-Zeilen mehr mit Preis in der Einkauf-Liste: Snapshot liefert höchstens "wird geprüft"-Zeilen ohne Preis und ohne Kaufen, bis die Live-Suche sie bestätigt
+    oder fertig ist (dann weg). Kaufen nur auf Live-Zeilen. (Vorgabe 1/3)
+(b) DropSniperBought entfällt: das Item bleibt mit seinem Live-Preis stehen. (Vorgabe 2)
+(c) Zwischenspeicher: nur derselbe Suchaufruf von vor höchstens 30 s, sichtbar "Stand vor x s"; sonst neu suchen. (Vorgabe 9)
+(d) Tempo: falls die Probe "Sortierung" ja ergibt -> Anfrage nach Stückpreis aufsteigend: Seite 0 = die 50 günstigsten, erste Zeilen nach EINER Seite (~1 s),
+    weitere Seiten hängen teurere hinten an (oben springt nichts). Qualität als rarity in die Anfrage. iLvl ist im alten AH kein Anfrage-Filter (nur benötigte
+    Stufe) -> Itemstufe weiter danach filtern; bei Kategorie Rüstung/Waffe zusätzlich die passende benötigte Stufe als Vorfilter (Verdacht: iLvl 46–50 ≈ Stufe 41–50,
+    zu messen, nie Treffer verlieren -> Bereich grosszügig).
+    Ergibt die Probe nein: Seiten nacheinander (Drossel erlaubt nichts Paralleles), Live-Zeilen sofort sortiert einreihen; neue günstigere Zeilen erscheinen oben nur,
+    wenn der Spieler nicht gerade in der Liste klickt/zeigt (sonst Hinweis "n günstigere gefunden").
+(e) Name/ID: exakte Anfrage (exact=true) für genau dieses Item statt Teiltext.
+Tests (Vorgabe 5): Scan 14s40, live 17s -> 17s; Sniper kauft -> Item bleibt mit Live-Preis; alter Scan ohne Live-Treffer -> kein Kaufpreis; Reihenfolge aufsteigend
+während die Suche läuft; jeweils Gegenprobe 0.65.638.
+
+4. REIHENFOLGE
+ (1) Version Messung (EINKAUF-ZEIT + Sortier-Probe), ohne SN-Datei -> Spiel -> Upload auswerten -> Plan mit Zahlen an den Supervisor.
+ (2) Umbau (a)–(e) nach Freigabe Buy.lua durch den Nutzer.
+Offen: 0.65.639 (FARM-AFK1) und 0.65.640 (FARM-EP1) gebaut, nicht getestet – kommen VOR der Messversion oder danach, wie der Nutzer will.
