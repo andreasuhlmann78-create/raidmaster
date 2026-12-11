@@ -1,3 +1,9 @@
+HINWEIS EK-SNIPER-SICHT1 (NIEDRIG, erst nach dem Neustart, Supervisor 11.12.2026 20:34; Frage des Nutzers 20:32 "weshalb findet man in Suche dies Item nicht sofort?"):
+ Fall: Sniper kauft Grüne Eisenarmschienen (15s, 249 Angebote), Kaufen › Einkauf (iLvl 31–35, Grün) zeigt das Item gar nicht. Ursache im Code belegt: AHS-EK-SNIPER-WEG1
+ (UI_Buy.lua DropSniperBought) blendet Scan-Zeilen eines Items aus, sobald der Sniper es NACH dem Scan gekauft hat – gewollt, aber für den Spieler nicht nachvollziehbar
+ (GRUNDSATZ NACHVOLLZIEHBAR). Vorschlag (Plan zuerst): Zeile nicht verstecken, sondern grau mit kurzem Grund ("Sniper kauft – Stand aus Scan vor x Min.") oder
+ Live-Abfrage dieses Items; Test mit Gegenprobe.
+
 >>> SOFORT: AHS-CF-638 (HOCH, Entscheid Nutzer 11.12.2026 20:16 "also pushen", Supervisor 20:16) <<<
  CurseForge steht seit 01.12. auf 0.65.486; Gildenmitglieder (2 Rechner) und fremde Nutzer bleiben dort stehen. Der Nutzer will die neue Version JETZT
  (Ausnahme von der 18:00-Regel, sein Entscheid). Zu laden: genau die angenommene 0.65.638 (announce/ahsentinel__ahsentinel-0.65.638.AHSentinel.zip, 08.12. 19:31,
