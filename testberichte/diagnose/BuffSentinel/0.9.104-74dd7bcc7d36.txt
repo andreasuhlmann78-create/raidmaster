@@ -1,0 +1,301 @@
+BuffSentinel-Protokoll v0.9.104 · 11.12. 23:14
+Client deDE · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  11.12. 23:12 L52 PRIEST v0.9.104 forever
+  11.12. 22:25 L52 PRIEST v0.9.104 forever
+  11.12. 21:11 L52 PRIEST v0.9.104 forever
+  11.12. 21:09 L52 PRIEST v0.9.104 forever
+  11.12. 21:08 L5 SHAMAN v0.9.104 forever
+  11.12. 20:17 L52 PRIEST v0.9.104 forever
+  11.12. 20:05 L52 PRIEST v0.9.104 forever
+  11.12. 18:24 L52 PRIEST v0.9.104 forever
+  11.12. 15:36 L52 PRIEST v0.9.104 forever
+  11.12. 12:13 L52 PRIEST v0.9.104 forever
+
+== Diagnose
+  Fehler in dieser Sitzung: 0
+  Version forever · Sperren: ja · Kampflog: nein · Aurenzugriff verweigert: 0
+  Leistung: noch kein Kampf gemessen
+  Vorrat je Taschen-Ereignis: 149 Ereignisse, Mittel 0.08 ms, höchstens 0.17 ms
+  MARKT-NETZ: v10 · an · Scans mitgelesen 0 · gesendet/empfangen 0/88 · gespeicherte Items 0
+  MARKT-NETZ v10 · an · Addons: AHSentinel, BuffSentinel, GuildSentinel, LevelPilot, ProfessionSentinel, RaidMaster, ThreatSentinel
+  MARKT-NETZ Scans 0 (davon vom Host übergeben 0; zuletzt 0 Auktionen, 0 Items, 0 ms in 0 Bildern) · Vergleiche 0 · abgebrochen 0
+  MARKT-NETZ Items 7742 (eigen 6897, Netz 845, Absatz gemessen 1029) · gesendet 0 · empfangen 88 · angenommen 791 · Warteschlange 0
+  MARKT-NETZ verworfen: ausreisser 1
+  MARKT-NETZ Test-IDs entfernt: 0
+  SYNC GoldSentinelSync 3 · Wege: GUILD+PARTY · Mitspieler (1 Std.): AHSentinel 1, BuffSentinel 1, GoldSentinelMarkt 1, GoldSentinelTest 0, GuildSentinel 1, LevelPilot 1, LevelPilotG 1, ThreatSentinel 1
+  SYNC gesendet 434 · empfangen 257 · verworfen: duplicate 31 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 6 (mit Sync 2: 5, pausiert 4) · gesendet 4 · weitergegeben 0 · offline 4 · Listen 2 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  SYNC BuffSentinel gesendet 20 · empfangen 5
+  BS-M1 Messung Reinigen (BuffSentinelDB.m1, nur lesen, Option ein): Addon 0.9.104 · Build 16001 · zuletzt 11.12. 21:03 · Durchläufe 16 (+2185 zusammengefasst) · Kosten je Bild max 0.44 ms, über 1 ms: 0 von 19881 · Grösse ~19482 Byte
+  - kampf 11.12. 21:03 v0.9.104 b16001 · party 2 · player:PRIEST/party:PRIEST · Rolle DAMAGER · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 2, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 2 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 2 · befreundete Spieler höchstens 1 (geschützt 0) · mit Symbol höchstens 1 · Symbol geschützt 0 · Behälter AurasFrame
+      cast: eigene Zauber im Kampf: ID lesbar 0 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 2 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 11.12. 20:59 v0.9.104 b16001 · party 2 · player:PRIEST/party:PRIEST · Rolle DAMAGER · max 0.09 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 2, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 3 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 3 · befreundete Spieler höchstens 2 (geschützt 0) · mit Symbol höchstens 2 · Symbol geschützt 0 · Behälter AurasFrame
+      cast: eigene Zauber im Kampf: ID lesbar 1 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 3 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 11.12. 20:58 v0.9.104 b16001 · party 2 · player:PRIEST/party:PRIEST · Rolle DAMAGER · max 0.06 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 2, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 7 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 7 · befreundete Spieler höchstens 2 (geschützt 0) · mit Symbol höchstens 2 · Symbol geschützt 0 · Behälter AurasFrame
+      cast: eigene Zauber im Kampf: ID lesbar 4 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 11 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 11.12. 19:37 v0.9.104 b16001 · solo · player:PRIEST/- · Rolle NONE · max 0.06 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 6, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 7 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 7 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 3 · geschützt 0 · nil 0 · davon bekannte Buffs 2
+      unitAura: Ereignisse 9 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 11.12. 19:35 v0.9.104 b16001 · solo · player:PRIEST/- · Rolle NONE · max 0.07 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 6, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 1 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 1 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 0 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 1 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 11.12. 19:34 v0.9.104 b16001 · solo · player:PRIEST/- · Rolle NONE · max 0.18 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 6, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 1 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 1 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 0 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 1 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+    zusammengefasst: idx: Fehler 2165, lesbar 5, nil 15 · idxRAID: Fehler 2165, lesbar 1, nil 19 · slots: Fehler 2165, lesbar 5, nil 15 · unitAuras: Fehler 2165, lesbar 5, sonst 15 · instanceID: lesbar 5, sonst 2180 · forEach: Fehler 2165, lesbar 5, sonst 15 · unitDebuff: fehlt 2185 · blizzRahmen: sonst 2185 · blizzMax: geschützt 1551, sonst 188 · plaketten: geschützt 1315 · cast: geschützt 1687 · unitAura: geschützt 1901, sonst 260 · namen: sonst 24 · cvars: fehlt 24 · rahmen: fehlt 24
+    Buff-Dauer eigener Buffs (Zauber-ID=Sekunden, ausserhalb des Kampfs gelesen): 431=21, 435=24, 552=20, 673=3600, 1006=600, 1127=27, 1129=30, 1133=27, 1135=30, 2479=30, 2791=3600, 6346=180, 8098=1800, 9592=10, 10256=30, 10898=30, 10899=30, 10927=15, 10928=15, 10937=3600, 10951=600, 14818=3600, 14819=3600, 14893=15, 19262=600, 19710=900, 20572=15, 20578=10, 27827=15, 401877=30, 429959=7200, 1229739=60, 1229741=3600, 1240848=30, 1248421=900, 1251946=30, 1277326=15, 1277327=15, 1280341=3600, 1294058=10, 1299026=8, 1309728=15
+
+== Einträge (200, neueste zuerst)
+[11.12. 23:12] PLAKETTE Freundes-Plaketten: schon an (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 1, nachher -)
+[11.12. 23:12] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=1 nameplateShowFriendlyNpcs=1 nameplateShowFriendlyPlayerGuardians=1 nameplateShowFriendlyPlayerMinions=1 nameplateShowFriendlyPlayerPets=1 nameplateShowFriendlyPlayerTotems=1 nameplateShowFriendlyPlayers=1 nameplateShowFriendlyRealmName=1 nameplateShowOnlyNameForFriendlyPlayerUnits=0 nameplateUseClassColorForF...
+[11.12. 23:12] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 1
+[11.12. 23:12] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 23:05] SYNC ×4 gesendet 10, empfangen 5, verworfen 5 (duplicate 5)
+[11.12. 22:25] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=1 nameplateShowFriendlyNpcs=1 nameplateShowFriendlyPlayerGuardians=1 nameplateShowFriendlyPlayerMinions=1 nameplateShowFriendlyPlayerPets=1 nameplateShowFriendlyPlayerTotems=1 nameplateShowFriendlyPlayers=1 nameplateShowFriendlyRealmName=1 nameplateShowOnlyNameForFriendlyPlayerUnits=0 nameplateUseClassColorForF...
+[11.12. 22:25] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 1
+[11.12. 22:25] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 22:21] SYNC ×2 gesendet 36, empfangen 24, verworfen 24 (duplicate 24)
+[11.12. 22:01] SYNC gesendet 28, empfangen 18, verworfen 18 (duplicate 18)
+[11.12. 21:51] SYNC ×4 gesendet 20, empfangen 12, verworfen 12 (duplicate 12)
+[11.12. 21:11] PLAKETTE Freundes-Plaketten: schon an (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 1, nachher -)
+[11.12. 21:11] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=1 nameplateShowFriendlyNpcs=1 nameplateShowFriendlyPlayerGuardians=1 nameplateShowFriendlyPlayerMinions=1 nameplateShowFriendlyPlayerPets=1 nameplateShowFriendlyPlayerTotems=1 nameplateShowFriendlyPlayers=1 nameplateShowFriendlyRealmName=1 nameplateShowOnlyNameForFriendlyPlayerUnits=0 nameplateUseClassColorForF...
+[11.12. 21:11] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 1
+[11.12. 21:11] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 21:09] PLAKETTE Freundes-Plaketten: schon an (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 1, nachher -)
+[11.12. 21:09] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=1 nameplateShowFriendlyNpcs=1 nameplateShowFriendlyPlayerGuardians=1 nameplateShowFriendlyPlayerMinions=1 nameplateShowFriendlyPlayerPets=1 nameplateShowFriendlyPlayerTotems=1 nameplateShowFriendlyPlayers=1 nameplateShowFriendlyRealmName=1 nameplateShowOnlyNameForFriendlyPlayerUnits=0 nameplateUseClassColorForF...
+[11.12. 21:09] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 1
+[11.12. 21:09] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 21:08] WAFFE mh=- oh=- totem=-
+[11.12. 21:08] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=1 nameplateShowFriendlyNpcs=1 nameplateShowFriendlyPlayerGuardians=1 nameplateShowFriendlyPlayerMinions=1 nameplateShowFriendlyPlayerPets=1 nameplateShowFriendlyPlayerTotems=1 nameplateShowFriendlyPlayers=1 nameplateShowFriendlyRealmName=1 nameplateShowOnlyNameForFriendlyPlayerUnits=0 nameplateUseClassColorForF...
+[11.12. 21:08] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 1
+[11.12. 21:08] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 21:07] SYNC gesendet 20, empfangen 11, verworfen 11 (duplicate 11)
+[11.12. 21:06] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 6 · Durchsichten 1 (max 0.15 ms), Takt max 0.00 ms · im Kampf übersprungen (schon geschützt) 0
+[11.12. 21:06] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 2, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 21:06] RASTER Kampf: Plaketten-Proben 1 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 2 · max 0.03 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 21:06] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 136.3 s · erster Takt 99 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 0, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 21:06] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 10 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 21:03] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 0 geschützt 45 · Durchsichten 6 (max 0.52 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 184
+[11.12. 21:03] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 8, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 21:03] RASTER Kampf: Plaketten-Proben 4 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 8 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 21:03] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 331.8 s · erster Takt 0 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 1, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 21:03] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 49 Rahmen · Lua-Speicher im längsten Rahmen +21 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 21:00] PLAKETTE Freundes-Plaketten: schon an (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 1, nachher -)
+[11.12. 20:59] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 3 (max 0.51 ms), Takt max 0.02 ms · im Kampf übersprungen (schon geschützt) 90
+[11.12. 20:59] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 6 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 58, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 20:59] RASTER Kampf: Plaketten-Proben 29 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 58 · max 0.12 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 20:59] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 552.4 s · erster Takt 38 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 1, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 20:59] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 351 Rahmen · Lua-Speicher im längsten Rahmen +0 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 20:58] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 10 (max 0.52 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 405
+[11.12. 20:58] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 10 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 40, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 20:58] RASTER Kampf: Plaketten-Proben 20 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 40 · max 0.16 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 20:58] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937 · Rest beim Kampfbeginn 3381.8 s · erster Takt 106 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 1 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 1, andere 3, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 20:58] PLAKETTE Freundes-Plaketten: schon an (Anlass Kampfende, Einstellung nameplateShowFriendlyPlayers = 1, nachher -)
+[11.12. 20:58] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 263 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin) · Vorrat im Kampf: Ereignisse 3, gezählt 0 (gebündelt)
+[11.12. 20:57] SYNC ×4 gesendet 10, empfangen 5, verworfen 5 (duplicate 5)
+[11.12. 20:17] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=1 nameplateShowFriendlyNpcs=1 nameplateShowFriendlyPlayerGuardians=1 nameplateShowFriendlyPlayerMinions=1 nameplateShowFriendlyPlayerPets=1 nameplateShowFriendlyPlayerTotems=1 nameplateShowFriendlyPlayers=1 nameplateShowFriendlyRealmName=1 nameplateShowOnlyNameForFriendlyPlayerUnits=0 nameplateUseClassColorForF...
+[11.12. 20:17] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 1
+[11.12. 20:17] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 20:15] SYNC gesendet 18, empfangen 11, verworfen 11 (duplicate 11)
+[11.12. 20:05] PLAKETTE Freundes-Plaketten: schon an (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=1 nameplateShowFriendlyNpcs=1 nameplateShowFriendlyPlayerGuardians=1 nameplateShowFriendlyPlayerMinions=1 nameplateShowFriendlyPlayerPets=1 nameplateShowFriendlyPlayerTotems=1 nameplateShowFriendlyPlayers=1 nameplateShowFriendlyRealmName=1 nameplateShowOnlyNameForFriendlyPlayerUnits=0 nameplateUseClassColorForF...
+[11.12. 20:05] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 1
+[11.12. 20:05] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 20:04] SYNC gesendet 79, empfangen 29, verworfen 1 (duplicate 1)
+[11.12. 19:54] SYNC gesendet 61, empfangen 23, verworfen 0
+[11.12. 19:44] SYNC gesendet 57, empfangen 17, verworfen 0
+[11.12. 19:37] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 35 geschützt 190 · Durchsichten 9 (max 0.53 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 180
+[11.12. 19:37] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 1 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 23, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:37] RASTER Kampf: Plaketten-Proben 23 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 23 · max 0.01 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:37] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937 · Rest beim Kampfbeginn 2684.7 s · erster Takt 146 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 1, andere 2, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:37] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 278 Rahmen · Lua-Speicher im längsten Rahmen +30 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:35] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 39 geschützt 6 · Durchsichten 1 (max 0.51 ms), Takt max 0.06 ms · im Kampf übersprungen (schon geschützt) 0
+[11.12. 19:35] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 1 · sichtbare Plaketten max 3 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 27, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:35] RASTER Kampf: Plaketten-Proben 27 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 27 · max 0.02 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:35] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937 · Rest beim Kampfbeginn 2800.9 s · erster Takt 37 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 0, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:35] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (Refresh), über 16 ms: 0 von 315 Rahmen · Lua-Speicher im längsten Rahmen +1 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:34] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 34 geschützt 11 · Durchsichten 1 (max 0.51 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 0
+[11.12. 19:34] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 1 · sichtbare Plaketten max 4 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 15, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:34] RASTER Kampf: Plaketten-Proben 15 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 15 · max 0.01 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:34] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937 · Rest beim Kampfbeginn 2840.6 s · erster Takt 164 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 0, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:34] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 170 Rahmen · Lua-Speicher im längsten Rahmen +0 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:34] SYNC gesendet 53, empfangen 11, verworfen 0
+[11.12. 19:33] ABKLING Kampf: geschätzt gestartet 22, geschätzt beim Ende 6, verglichen 6, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 530 · Durchsichten 62 (max 0.56 ms), Takt max 0.15 ms · im Kampf übersprungen (schon geschützt) 2260
+[11.12. 19:33] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 1 · sichtbare Plaketten max 3 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 51, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:33] RASTER Kampf: Plaketten-Proben 51 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 51 · max 0.02 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:33] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937 · Rest beim Kampfbeginn 2957.2 s · erster Takt 102 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 17, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:33] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.8 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 671 Rahmen · Lua-Speicher im längsten Rahmen +26 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:32] ABKLING Kampf: geschätzt gestartet 11, geschätzt beim Ende 5, verglichen 5, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 360 · Durchsichten 51 (max 0.52 ms), Takt max 0.06 ms · im Kampf übersprungen (schon geschützt) 1935
+[11.12. 19:32] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 1 · sichtbare Plaketten max 4 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 63, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:32] RASTER Kampf: Plaketten-Proben 63 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 63 · max 0.02 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:32] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 2 (Vorwarnung 1, Ablauf 1, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 31.9 s · erster Takt 107 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 2, aus 0, gedrosselt 0 · Ziel ich 3, andere 14, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:32] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_SLOT_CHANGED), über 16 ms: 0 von 816 Rahmen · Lua-Speicher im längsten Rahmen +30 KB (negativ = Speicherbereinigung lief darin) · Vorrat im Kampf: Ereignisse 3, gezählt 1 (gebündelt)
+[11.12. 19:30] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 4 (max 0.51 ms), Takt max 0.02 ms · im Kampf übersprungen (schon geschützt) 105
+[11.12. 19:30] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 10, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:30] RASTER Kampf: Plaketten-Proben 5 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 10 · max 0.03 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:30] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 99.9 s · erster Takt 150 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 1, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:30] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 66 Rahmen · Lua-Speicher im längsten Rahmen +20 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:29] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 1 (max 0.50 ms), Takt max 0.01 ms · im Kampf übersprungen (schon geschützt) 0
+[11.12. 19:29] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 4 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 12, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:29] RASTER Kampf: Plaketten-Proben 4 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 12 · max 0.07 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:29] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 141.2 s · erster Takt 111 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 0, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (Refresh), über 16 ms: 0 von 41 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:28] ABKLING Kampf: geschätzt gestartet 6, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.2 s max 0.4 s · Lesungen echt 0 geschützt 45 · Durchsichten 15 (max 0.50 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 630
+[11.12. 19:28] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 26, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:28] RASTER Kampf: Plaketten-Proben 13 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 26 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:28] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 215.4 s · erster Takt 73 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 2, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:28] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 175 Rahmen · Lua-Speicher im längsten Rahmen +0 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:27] ABKLING Kampf: geschätzt gestartet 9, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 41 geschützt 90 · Durchsichten 22 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 859
+[11.12. 19:27] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 36, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:27] RASTER Kampf: Plaketten-Proben 18 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 36 · max 0.05 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:27] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 302.8 s · erster Takt 134 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 3, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:27] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 231 Rahmen · Lua-Speicher im längsten Rahmen +27 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:26] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.8 s max 0.8 s · Lesungen echt 0 geschützt 45 · Durchsichten 13 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 506
+[11.12. 19:26] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 20, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:26] RASTER Kampf: Plaketten-Proben 10 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 20 · max 0.03 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:26] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 346.1 s · erster Takt 35 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 2, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:26] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 128 Rahmen · Lua-Speicher im längsten Rahmen +19 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:25] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.3 s max 0.7 s · Lesungen echt 41 geschützt 45 · Durchsichten 7 (max 0.50 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 229
+[11.12. 19:25] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 14, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:25] RASTER Kampf: Plaketten-Proben 7 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 14 · max 0.05 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:25] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 368.7 s · erster Takt 148 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 2, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 93 Rahmen · Lua-Speicher im längsten Rahmen +17 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:25] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 14 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 585
+[11.12. 19:25] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 28, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:25] RASTER Kampf: Plaketten-Proben 14 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 28 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:25] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 393.7 s · erster Takt 31 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 3, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 190 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:25] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.2 s max 0.4 s · Lesungen echt 0 geschützt 45 · Durchsichten 14 (max 0.50 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 548
+[11.12. 19:25] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 3 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 22, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:25] RASTER Kampf: Plaketten-Proben 11 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 22 · max 0.03 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:25] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 425.6 s · erster Takt 21 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 3, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:25] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 157 Rahmen · Lua-Speicher im längsten Rahmen +26 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:24] SYNC gesendet 35, empfangen 0, verworfen 0
+[11.12. 19:24] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 36 geschützt 45 · Durchsichten 9 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 324
+[11.12. 19:24] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 24, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:24] RASTER Kampf: Plaketten-Proben 12 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 24 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:24] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 485.1 s · erster Takt 66 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 3, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:24] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 156 Rahmen · Lua-Speicher im längsten Rahmen +18 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:23] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.2 s max 0.4 s · Lesungen echt 0 geschützt 45 · Durchsichten 12 (max 0.51 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 495
+[11.12. 19:23] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 2 · sichtbare Plaketten max 2 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 20, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:23] RASTER Kampf: Plaketten-Proben 10 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 20 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:23] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 517.0 s · erster Takt 137 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 1 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 2, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:23] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 137 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:21] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 5 · Durchsichten 1 (max 0.18 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 0
+[11.12. 19:21] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 4 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 36, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:21] RASTER Kampf: Plaketten-Proben 12 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 36 · max 0.09 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:21] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 19.8 s · erster Takt 78 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 0, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:21] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (Refresh), über 16 ms: 0 von 154 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:21] ABKLING Kampf: geschätzt gestartet 3, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.5 s max 0.5 s · Lesungen echt 0 geschützt 45 · Durchsichten 7 (max 0.52 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 270
+[11.12. 19:21] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 3 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 21, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:21] RASTER Kampf: Plaketten-Proben 7 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 21 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:21] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 29.0 s · erster Takt 0 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 1, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:21] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 90 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:21] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 0 geschützt 45 · Durchsichten 9 (max 0.52 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 360
+[11.12. 19:21] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 4 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 81, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:21] RASTER Kampf: Plaketten-Proben 27 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 81 · max 0.05 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:21] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 80.7 s · erster Takt 163 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 1, andere 2, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:21] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 380 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:20] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 5 (max 0.51 ms), Takt max 0.02 ms · im Kampf übersprungen (schon geschützt) 180
+[11.12. 19:20] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 4 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 21, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:20] RASTER Kampf: Plaketten-Proben 7 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 21 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:20] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 90.5 s · erster Takt 68 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 2, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.6 ms (Refresh), über 16 ms: 0 von 92 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:20] ABKLING Kampf: geschätzt gestartet 5, geschätzt beim Ende 2, verglichen 2, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 16 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 675
+[11.12. 19:20] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 5 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 60, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:20] RASTER Kampf: Plaketten-Proben 20 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 60 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:20] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 121.3 s · erster Takt 122 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 3, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:20] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 273 Rahmen · Lua-Speicher im längsten Rahmen +4 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:19] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 16 (max 0.51 ms), Takt max 0.03 ms · im Kampf übersprungen (schon geschützt) 634
+[11.12. 19:19] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 6 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 54, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:19] RASTER Kampf: Plaketten-Proben 18 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 54 · max 0.06 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:19] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 141.6 s · erster Takt 29 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 2, andere 5, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:19] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 274 Rahmen · Lua-Speicher im längsten Rahmen +21 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:19] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 7 (max 0.51 ms), Takt max 0.02 ms · im Kampf übersprungen (schon geschützt) 270
+[11.12. 19:19] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 3 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 36, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:19] RASTER Kampf: Plaketten-Proben 12 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 36 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:19] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 166.9 s · erster Takt 168 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 3, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:19] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 152 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:19] ABKLING Kampf: geschätzt gestartet 2, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.2 s max 0.2 s · Lesungen echt 0 geschützt 45 · Durchsichten 5 (max 0.52 ms), Takt max 0.09 ms · im Kampf übersprungen (schon geschützt) 180
+[11.12. 19:19] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 3 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 27, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:19] RASTER Kampf: Plaketten-Proben 9 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 27 · max 0.05 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:19] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 180.8 s · erster Takt 180 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 2, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:19] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 120 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:18] ABKLING Kampf: geschätzt gestartet 1, geschätzt beim Ende 1, verglichen 1, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 45 · Durchsichten 5 (max 0.51 ms), Takt max 0.01 ms · im Kampf übersprungen (schon geschützt) 180
+[11.12. 19:18] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 3 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 24, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:18] RASTER Kampf: Plaketten-Proben 8 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 24 · max 0.12 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:18] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 194.1 s · erster Takt 40 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 1, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[11.12. 19:18] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.4 ms (UNIT_SPELLCAST_SUCCEEDED), über 16 ms: 0 von 106 Rahmen · Lua-Speicher im längsten Rahmen +2 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 19:18] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 0 geschützt 4 · Durchsichten 1 (max 0.11 ms), Takt max 0.02 ms · im Kampf übersprungen (schon geschützt) 0
+[11.12. 19:18] PLAKETTE Kampf: Freundes-Plaketten (nameplateShowFriends) nameplateShowFriendlyPlayers=1 · Ort draussen · Gruppen-Einheiten 3 · sichtbare Plaketten max 3 (davon freundlich max 0) · je Einheit und Probe: Plakette lesbar 0, gesperrt (forbidden) 0, keine Plakette 9, kein Aura-Behälter 0, Behälter ohne Symbol 0
+[11.12. 19:18] RASTER Kampf: Plaketten-Proben 3 · Leuchten durch Plakette 0 · verworfen (geschützt) 0 · keine Plakette/kein Behälter/kein Symbol 9 · max 0.04 ms · Symbol ohne Debuff-Merkmal (nicht geleuchtet) 0 · Symbol-Felder -
+[11.12. 19:18] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 2 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 10937,10951 · Rest beim Kampfbeginn 210.0 s · erster Takt 192 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 0, andere 1, gesch�

@@ -1,0 +1,31 @@
+{
+ "addon": "LevelPilot",
+ "counts": {},
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 52,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [
+  {
+   "count": 4,
+   "msg": "Interface/AddOns/LevelPilot/Graph.lua:2114: attempt to index upvalue 'G' (a nil value)",
+   "nur_zaehler": true,
+   "version": "3.13.34",
+   "vorher": 2,
+   "wo": "Wegdaten"
+  }
+ ],
+ "f": 1,
+ "id": "LevelPilot-1797027269-f98acc-1",
+ "kind": "fehler",
+ "time": 1797027269,
+ "version": "3.13.34"
+}
