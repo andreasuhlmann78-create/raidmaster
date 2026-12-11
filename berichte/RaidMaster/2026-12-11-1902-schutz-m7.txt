@@ -1,0 +1,46 @@
+Bericht RaidMaster-Sitzung · 11.12.2026 19:02 · SCHUTZ-M7-1 b) (Supervisor 11.12. 18:41)
+Status: umgesetzt, zur Prüfung. Prüfzweig pruefung/schutz-m7, Stand 7ac5cbd1 (Basis main a2a2b3fd). main unverändert.
+
+(1) Kleinste Änderung – nur RaidMasterUploader/zentral/gehirn.py + Test
+- Neuer Schalter gehirn.SCHUTZ_M7 = True und schutz_m7(par): am Ende von training_werte() wird jedes Gewicht mit m7-Anteil > 0
+  (allgemein w, gruppen, lagen, klassen) durch "Preis bleibt" [1, 0, 0] ersetzt. Gewichte ohne m7 bleiben unverändert.
+- Wirkt beim LESEN von training.json im Gehirn -> das Training kann den Schutz nicht überschreiben (es schreibt weiter, was es lernt;
+  der Prüfstein misst weiter, ob m7 wieder besser wäre). Aufheben = ein Schalter.
+- Protokoll: "Gehirn: SCHUTZ-M7-1 aktiv – n Gewicht(e) … gesetzt"; Herkunft "… + Schutz m7 (n)".
+- Mit dem Betrieb vom 11.12. 15:25 UTC: 2 Gewichte ersetzt = allgemein w [0,1/0/0,9] und Gruppe 1s-1g|mittel [0,3/0/0,7].
+  Lage dicht hat kein eigenes Gewicht -> fällt auf allgemein w zurück -> jetzt [1, 0, 0]. Unverändert: Lage duenn [0,1/0,9/0] (m24),
+  Lage mittel [1/0/0], Klassen cloth/de/herb/leather/metal [0,1/0,9/0], Gruppe 1s-1g|duenn [0,4/0,6/0].
+- Tests: tests/test_schutz_m7.py (4): heutiger Betrieb; Training kann nicht überschreiben; dichtes Item = minBuyout (1000) und
+  Klasse "de" bleibt 1900 – Gegenprobe Schalter aus gibt 2800; ohne m7 wird nichts ersetzt.
+  Suite nach Löschen von __pycache__: 763 bestanden.
+- Gegenproben (5, alle ROT wie verlangt): Schalter aus; allgemein w nicht geschützt; Lagen/Klassen nicht geschützt;
+  auch Gewichte ohne m7 ersetzt; Training überschreibt den Schutz.
+
+(2) Nachbau vorher/nachher – dichte Items (≥ 12 Stände mit minBuyout in 24 Std.), Ziel minBuyout 24 Std. später (±90 Min.)
+  Runde          n      MdAPE alt (mb)   mit Schutz   ±10 % alt/Schutz   durch Klemme verschoben
+  09.12. 20:43   6928   21,20 %          21,16 %      32,9 / 32,9         90
+  10.12. 05:00   6638   15,41 %          15,38 %      40,2 / 40,3         54
+  10.12. 11:11   6843   17,16 %          17,15 %      38,7 / 38,7        119
+  Die 4. Runde (11.12. 17:25 UTC) hat noch kein Ziel (24 Std. nicht um).
+  -> Mit Schutz = alt (Abweichung ≤ 0,04 Prozentpunkte). Der kleine Rest kommt von der Klemme [0,9; 1,1] × [tief30; hoch30]
+     (gelernt, bleibt aktiv; verschiebt 54–119 Items, leicht zum Besseren).
+  Vorbehalt (Verdacht, zu messen): Der Prior mischt eigene Scans mit Gewicht w (status "m"/"e"). Für Items mit eigenen Preisen
+  (Prüfstein-Kategorie mit_e6/mit_e15) kann "neu" darum leicht von "alt" abweichen – das ist nicht der m7-Fehler.
+  Erwartung im Prüfstein: dicht "neu ≈ alt"; nachzusehen in den ersten 2 Runden nach dem Einsetzen.
+
+(3) Wirkung im Spiel (Param.lua vom 11.12. 17:03 UTC, 3000 Items; Nachbau mit Tabelle/Verlauf desselben Standes)
+- Wert ändert sich bei 2611 von 3000 Items (87 %).
+- Median |Änderung| 14,8 %; Median Änderung +6,4 %; höher 1738, tiefer 873; mehr als 10 %: 1580; mehr als 25 %: 847.
+  Lesart: m7 lag bei steigendem Markt unter dem aktuellen minBuyout -> die meisten Startpreise steigen auf den Marktstand.
+- Gegenprobe Nachbau: bei Items ohne eigene Preise (w = 0, 2889) trifft der alte Nachbau den Param.lua-Wert auf ±1 Kupfer bei 2599
+  (90,0 %). Rest = Verdacht, zu messen (Stand-Grenze der 24-Std.-Fenster bzw. Aufkauf-Erkennung) – die Zahlen in (3) sind darum
+  auf etwa ±10 % der Items genau, nicht exakt.
+- Hinweis: Das ist eine grosse Änderung im Spiel auf einen Schlag. Sie ist gewollt (Prüfstein: m7 schlechter), sollte aber
+  bei AHS/Nutzer bekannt sein (Startpreise vieler Items höher).
+
+(4) Pin-Vorschlag (setzt die Prüf-Sitzung)
+- Nach Abnahme: cherry-pick -x 7ac5cbd1 auf main; dann ahledger.yml (der stündliche Gehirn-Lauf, zentral.py) auf den neuen main-Stand.
+- training.yml: NICHT nötig – training.py/hist_train.py rufen training_werte nicht auf (nur Erwähnung im Docstring); der Schutz
+  wirkt allein im Gehirn. Andere Pins unverändert.
+
+Weiter (Reihenfolge 18:41): Teile-Zeiten WT -> MARKT-HORDE-EU1 -> Plan c) -> PREIS-DB1 Schritt 3.

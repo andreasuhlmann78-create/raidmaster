@@ -1,25 +1,28 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 11.12.2026 18:28 · Uploader 2.3.45 · main a2a2b3fd · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 8a71fb73, training 7de47e97 · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+## Stand 11.12.2026 19:02 · Uploader 2.3.45 · main a2a2b3fd · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 8a71fb73, training 7de47e97 · zur Abnahme: schutz-m7 7ac5cbd1, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+- 11.12. 19:02 Bericht 1902: SCHUTZ-M7-1 b) umgesetzt, zur Prüfung (pruefung/schutz-m7 7ac5cbd1). Dichte Items = mb (MdAPE = alt); im Spiel ändern sich 2611/3000 Werte, Median |Δ| 14,8 %. Pin-Vorschlag nur ahledger.yml.
 - 11.12. 18:27 Bericht 1827 DRINGEND: Schutzregel Prüfstein AHledger greift (3 Runden einzeln MdAPE schlechter).
   - Ursache belegt: Betrieb w = [0,1 mb, 0, 0,9 m7]; m7 hinkt dem steigenden Markt nach (vor allem gear2/ohne in 1g–10g). Nachbau = Prüfstein.
   - Vorschlag: b) dichte Items vorerst "Preis bleibt", c) rollende Prüfmenge als Plan. ANGEHALTEN, nichts geändert.
 - 10.12. 19:49 WT-ZEITEN auf main (eingesetzt 11.12. 18:17).
 
 ## Gerade in Arbeit
-- MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu.
+- Teile-Zeiten aus dem ersten Wächter-Training-Lauf mit a2a2b3fd.
 
 ## Nächste Schritte (Reihenfolge)
-1. Entscheid zu Bericht 1827 umsetzen (Schutz b / Plan c), sobald er da ist – hat Vorrang.
+1. Teile-Zeiten aus dem ersten Lauf mit a2a2b3fd berichten.
 2. MARKT-HORDE-EU1: FEST-Liste, Verlauf, Geschichte; Nachweis "nicht in Training/Prüfmenge/Prüfsteinen"; Platz und Tempo.
-3. Teile-Zeiten aus dem ersten Lauf mit a2a2b3fd berichten.
-4. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1.
-5. Bei der nächsten Änderung an historie.yml: Kommentar AHLEDGER_KEY berichtigen (KOMMENTAR-SCHLÜSSEL1) – kommt mit MARKT-HORDE-EU1.
+3. Plan c) (rollende Prüfmenge 2 Tage zusätzlich zu V1) – nur Plan.
+4. Nach Abnahme schutz-m7: cherry-pick auf main; Prüfstein dicht "neu ≈ alt" in 2 Runden nachsehen.
+5. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1.
+6. Bei der nächsten Änderung an historie.yml: Kommentar AHLEDGER_KEY berichtigen (KOMMENTAR-SCHLÜSSEL1) – kommt mit MARKT-HORDE-EU1.
 
 ## Offen beim Nutzer
 - Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 11.12. 18:41 (Supervisor) SCHUTZ-M7-1 b) sofort; Reihenfolge danach Teile-Zeiten → MARKT-HORDE-EU1 → Plan c) → PREIS-DB1 3.
 - 08.12. 12:28 PREIS-DB1 E1 JA (Stundenwerte 30 Tage, danach Tageswerte); E2 wird geklärt, Zweig "verlauf" bleibt.
 - 08.12. 11:25 AHL-ABSATZ-FILTER1 (Schutz: nichts ins Gehirn, wenn ein Prüfstein schlechter wird). 11:43 "versorge alle mit Arbeit" (ARBEIT-1150).
 - 08.12. 01:04 Wächter-Training ohne Deckel in der Testumgebung, im Spiel noch nicht; "aufgeholt" auch ohne Übernahme (8b ja).
@@ -32,7 +35,7 @@
 - Keine eigenen AHledger-Abrufe für Tests: gespeicherte Antwort nutzen oder im Bericht zählen.
 - Repo öffentlich: keine Namen, Rechnernamen oder Tokens. config.json, uploader_config.json, sync_config.json und daten_config.json nie anfassen.
 - Abläufe: Marktwert-Training (training.yml) 03:41/07:41/… UTC; Wächter-Training (waechter_training.yml) nur über den Wächter, nie nebeneinander.
-- Lokales Messen: /home/claude/mess/lokal.py (Lese-API über den Klon des Daten-Repos), wt2.py (Wächter-Training), gegenproben.py (24 Gegenproben).
+- Lokales Messen: /home/claude/mess/lokal.py (Lese-API über den Klon des Daten-Repos), wt2.py (Wächter-Training), gegenproben.py (24 Gegenproben), schutz_nachbau.py/schutz_param.py (SCHUTZ-M7-1).
   Diese Dateien liegen nur im Arbeitsordner.
 - Wächter-Training Ergebnis: Daten-Repo, Zweig "waechter-training", waechter_training.json (modus anlauf/wechsel, betrieb nur bei Übernahme).
 - Daten-Repo Stundenreihe 29.11. 04:00 – 07.12. 10:00 UTC (8,4 Tage), 7'328 Items.
