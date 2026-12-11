@@ -1,0 +1,18 @@
+AHSentinel 0.65.641 – EK-LIVE1 Punkt 13 ("Verfügbar" = Stück zum angezeigten Preis, Gesamtmenge grau daneben) – umgesetzt, zur Prüfung
+Zeit 22:52 (Europe/Zurich, 11.12.). Projekt-Sitzung AHSentinel. Auf 0.65.640 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 6e07b31f. FULL 911/2 (913 Läufe = Plan, kein Platzfehler; s647/s648 = FARM-Tests, erwartet). SN-Dateien Sniper, UI_Sniper, Watcher, UI_Watcher, Seller byte-gleich mit 0.65.640 (cmp).
+Geändert: LegacyAH.lua (BuildBrowseResults: zusätzliches Feld minQuantity = Stück zum günstigsten Stückpreis; minPrice/totalQuantity UNVERÄNDERT – Sniper/Wächter lesen nur
+ diese), Buy.lua (ReadBrowse: qty = minQuantity, qtyAll = totalQuantity; Merk-Schlüssel BrowseSig mit minQuantity), UI_Buy.lua (Zelle "31 / 339", grau die Gesamtmenge,
+ Spalten-Tooltip), Locale (1 Text in 10 Dateien), CHANGELOG.
+
+Ursache belegt (Code 0.65.640): LegacyAH BuildBrowseResults fasst je Item zusammen: minPrice = tiefster Stückpreis, totalQuantity = ALLE Angebote; die Liste zeigte
+ totalQuantity neben minPrice ("339" neben 7s99). Fall Mitspieler 21:35: 339 Angebote, 31 zu 7s99 -> jetzt "31 / 339".
+Neues AH (Retail): liefert nur die Gesamtmenge -> dort unverändert (qtyAll leer).
+"n bis +5 %" (optional) nicht umgesetzt.
+
+Test s651 (neu): PASS 14/14, 12 Sprachen PASS (Liste 31 zu 7s99, qtyAll 339, Zelle "31 / 339", Detail alle 339 Angebote, erste Detailzeile 7s99 mit 31 Stück = Liste). Gegenprobe 0.65.640: FAIL 4 (Liste 339 neben 7s99, keine Gesamtmenge, Detail 31 ≠ Liste 339).
+Alle 57 Einkauf-Tests auf 641 PASS.
+VERDACHT, ZU MESSEN (Detail, altes AH): Die Detailsuche gilt als fertig, wenn 0,75 s lang keine neue Seite kam (B:Poll, items). Ist die Seitensperre des Servers länger,
+ zeigt das Detail nur Seite 0 (in der Nachbildung mit 3 s Sperre: 50 von 339 Angeboten, erste Zeile NICHT das günstigste). Im Bild 21:35 zeigte das Detail alle 339 -> im
+ Spiel offenbar kurz genug; Messung folgt über EINKAUF-ZEIT (Ø s je Seite). Der Test nutzt darum 0,3 s Sperre wie im Spiel beobachtet.
+Im Spiel bitte: Kaufen › Einkauf – Spalte "Verfügbar" zeigt "Stück / gesamt"; Item öffnen -> erste Zeile gleiche Stückzahl.
