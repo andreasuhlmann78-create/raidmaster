@@ -1,3 +1,12 @@
+>>> ENTSCHEID NUTZER 20:51 ZU EK-LIVE1 (Supervisor 20:51) – DRINGEND, VORRANG VOR ALLEM ANDEREN (ausser dem CF-Neustart AHS-CF-638) <<<
+ Wortlaut: "Die Suche hat Vorrang und muss dringend abgeschlossen werden. Sniper wird nicht angerührt, genau so wenig wie Wächter."
+ - FREIGABE Buy.lua und UI_Buy.lua (LegacyAH.lua nur soweit die Einkauf-Suche es braucht) für EK-LIVE1.
+ - NICHT anfassen: Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Seller.lua (ausser bestehende Freigaben) – auch nicht indirekt: der Sniper und der Wächter
+   müssen sich mit dem Umbau genau gleich verhalten (Test: Sniper-/Wächter-Szenarien der Testroutine vorher/nachher gleich; Gegenprobe). Gemeinsame Funktionen in
+   Buy.lua, die Sniper/Wächter nutzen (z. B. Abfrage-Warteschlange, OthersBusy, Drossel), NICHT im Verhalten ändern – Einkauf-Suche bekommt eigene Wege.
+ - Reihenfolge: Messversion EK-LIVE1 -> Umbau EK-LIVE1 -> erst danach 0.65.639/0.65.640 (FARM). Kein Warten: Messversion jetzt bauen, Umbau (a)(b)(c)(e) parallel vorbereiten,
+   (d) Sortierung/Vorfilter nach den Messwerten.
+
 >>> PRÜFUNG AHS-CF-638 + PLAN EK-LIVE1 (Supervisor 11.12.2026 20:49) <<<
  (A) AHS-CF-638: Zip download/AHSentinel-0.65.638.zip md5 7f7a38f7… = announce-Zip (selbst geprüft), 0.65.486 entfernt, Changelog DE/EN gut (Spieler-Sicht).
  ABER: Workflow "CurseForge-Upload" Lauf 48860994292 (19:42 UTC) = CANCELLED im Schritt "Neue Versionen auf CurseForge hochladen" ("The operation was canceled",

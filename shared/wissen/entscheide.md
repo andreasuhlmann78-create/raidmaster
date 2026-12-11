@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 11.12.2026
+- 20:51: Einkauf-Suche (EK-LIVE1) hat VORRANG, dringend. Freigabe Buy.lua/UI_Buy.lua dafür. Sniper und Wächter werden NICHT angerührt. FARM 0.65.639/640 erst danach.
 - 20:40: Auch BREITE Suchen (z. B. nur iLvl 46–50) gleich schnell; Reihenfolge immer günstigstes zuerst, teuerstes zuletzt (live). -> AHS EK-LIVE1 Punkte 10–12.
 - 20:38: Beim Suchen im Einkauf zählt der SCHNELLSTE Weg, Items zu finden (zusammen mit 20:37: live und aktuell). -> AHS EK-LIVE1 Punkte 6–9.
 - 20:37: AHS Kaufen › Einkauf: bei Suchen IMMER aktuelle Preise (live), nie ein alter Scan; kein Item darf still verschwinden (auch nicht, wenn der Sniper es kauft). -> AHS EK-LIVE1.
