@@ -257,7 +257,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2801, Knoten 1147, zusammenhängende Teile 1
+- Wegstücke 2817, Knoten 1159, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -275,7 +275,11 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Westfall (1436)
 
-- Wegstücke 22, Knoten 106, zusammenhängende Teile 1
+- Wegstücke 33, Knoten 122, zusammenhängende Teile 3
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 113 Knoten, Bereich 35–46 / 72–100
+  - Teil 2: 8 Knoten, Bereich 43–44 / 67–69
+  - Teil 3: 1 Knoten, Bereich 73–73 / 73–73
 
 ## Sumpfland (1437)
 
@@ -351,11 +355,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 312, Knoten 724, zusammenhängende Teile 3
+- Wegstücke 316, Knoten 727, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 721 Knoten, Bereich 29–69 / 6–61
-  - Teil 2: 2 Knoten, Bereich 70–71 / 19–19
-  - Teil 3: 1 Knoten, Bereich 46–46 / 35–35
+  - Teil 2: 3 Knoten, Bereich 75–76 / 14–14
+  - Teil 3: 2 Knoten, Bereich 70–71 / 19–19
+  - Teil 4: 1 Knoten, Bereich 46–46 / 35–35
 - **Widerspruch:** gesperrt (FEST) bei 61.4,39.1, aber 6× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -397,7 +402,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Un'Goro-Krater (1449)
 
-- Wegstücke 54, Knoten 284, zusammenhängende Teile 27
+- Wegstücke 55, Knoten 286, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 106 Knoten, Bereich 46–75 / 13–33
   - Teil 2: 48 Knoten, Bereich 39–53 / 56–68
@@ -428,7 +433,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2291, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2293, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1336,3 +1341,6 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 3309 | 1454 | 49.6,69.1 -> 49.5,69.0 | 0.1 % | klein |
 | 9272 | 1449 | 43.5,7.4 -> 43.5,7.4 | 0.0 % | klein |
 | 2490 | 1434 | 28.1,76.2 -> 28.1,76.1 | 0.1 % | klein |
+| 3000 | 1449 | 44.1,7.2 -> 44.1,7.2 | 0.0 % | klein |
+| 3144 | 1454 | kein Ort im Datenpaket -> 34.4,39.2 | - | fehlt im Datenpaket |
+| 6491 | 1445 | kein Ort im Datenpaket -> 39.7,30.8 | - | fehlt im Datenpaket |

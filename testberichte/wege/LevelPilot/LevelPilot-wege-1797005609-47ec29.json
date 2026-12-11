@@ -1,0 +1,1071 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 52,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [
+  {
+   "blocked": false,
+   "map": 1436,
+   "t": 1797004332,
+   "x": 53.2,
+   "y": 69.5
+  }
+ ],
+ "id": "LevelPilot-wege-1797005609-47ec29",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 3000,
+   "map": 1449,
+   "new": [
+    44.1,
+    7.2
+   ],
+   "old": [
+    44.1,
+    7.2
+   ],
+   "t": 1797003035
+  },
+  {
+   "id": 3144,
+   "map": 1454,
+   "new": [
+    34.4,
+    39.2
+   ],
+   "nopack": true,
+   "t": 1797003191
+  },
+  {
+   "id": 6491,
+   "map": 1445,
+   "new": [
+    39.7,
+    30.8
+   ],
+   "nopack": true,
+   "t": 1797002507
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 52,
+   "q": 95309,
+   "t": 1797001785
+  },
+  {
+   "a": "A",
+   "l": 52,
+   "q": 95454,
+   "t": 1797001786
+  },
+  {
+   "a": "T",
+   "l": 52,
+   "q": 95454,
+   "t": 1797001949
+  },
+  {
+   "a": "A",
+   "l": 52,
+   "q": 96369,
+   "t": 1797001950
+  },
+  {
+   "a": "A",
+   "l": 52,
+   "q": 96335,
+   "t": 1797001976
+  },
+  {
+   "a": "T",
+   "l": 52,
+   "q": 96369,
+   "t": 1797001993
+  },
+  {
+   "a": "A",
+   "l": 52,
+   "q": 95483,
+   "t": 1797001993
+  },
+  {
+   "a": "T",
+   "l": 52,
+   "q": 96335,
+   "t": 1797002349
+  },
+  {
+   "a": "A",
+   "l": 52,
+   "q": 96337,
+   "t": 1797002350
+  },
+  {
+   "a": "T",
+   "l": 52,
+   "m": 1449,
+   "q": 94291,
+   "t": 1797003036
+  },
+  {
+   "a": "T",
+   "l": 52,
+   "m": 1454,
+   "q": 96334,
+   "t": 1797003204
+  },
+  {
+   "a": "T",
+   "l": 52,
+   "m": 1454,
+   "q": 95483,
+   "t": 1797003284
+  },
+  {
+   "a": "T",
+   "l": 52,
+   "m": 1436,
+   "q": 96337,
+   "t": 1797004654
+  }
+ ],
+ "time": 1797005609,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1434|o|Das Basislager von Grom'gol",
+      "1434|o|Das Basislager von Grom'gol",
+      "1434|o|Das Basislager von Grom'gol",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff",
+      "1434|o|Das Finstere Riff"
+     ],
+     "n": 6,
+     "p": [
+      31.2,
+      30.3,
+      31,
+      30.2,
+      30.8,
+      30.1,
+      30.6,
+      30,
+      30.2,
+      29.8,
+      30,
+      29.7,
+      29.7,
+      29.6,
+      29.4,
+      29.6,
+      29.1,
+      29.5,
+      28.8,
+      29.5,
+      28.5,
+      29.5,
+      28.2,
+      29.5,
+      27.9,
+      29.5,
+      27.6,
+      29.5,
+      27.2,
+      29.5,
+      27,
+      29.5,
+      26.8,
+      29.5,
+      26.6,
+      29.6,
+      26.4,
+      29.6,
+      26.2,
+      29.6,
+      26,
+      29.6,
+      25.7,
+      29.6,
+      25.5,
+      29.7,
+      25.3,
+      29.7,
+      25,
+      29.7,
+      24.8,
+      29.7,
+      24.5,
+      29.8,
+      24.4,
+      29.8,
+      24.1,
+      29.8,
+      23.9,
+      29.9,
+      23.5,
+      29.9,
+      23.3,
+      29.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 2,
+     "p": [
+      29.2,
+      22.6,
+      29.1,
+      22.3,
+      28.9,
+      22.1,
+      28.7,
+      21.5,
+      28.4,
+      21.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 2,
+     "p": [
+      22.2,
+      18.1,
+      22.2,
+      18.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die Insel Yojamba",
+      "1434|o|Die Insel Yojamba"
+     ],
+     "n": 1,
+     "p": [
+      20.5,
+      14.9,
+      20.3,
+      14.6,
+      20.1,
+      14.4,
+      19.9,
+      14.1,
+      19.6,
+      13.9,
+      19.5,
+      13.6,
+      19.3,
+      13.3,
+      19.3,
+      12.9,
+      19,
+      12.6,
+      18.8,
+      12.4,
+      18.5,
+      12.3,
+      18.3,
+      12.4,
+      18,
+      12.4,
+      17.8,
+      12.3,
+      17.6,
+      12.3,
+      17.3,
+      12.2,
+      17.1,
+      12.1,
+      16.9,
+      12.1,
+      16.7,
+      12.2,
+      16.5,
+      12.2,
+      16.2,
+      12.2,
+      16,
+      12.2,
+      15.8,
+      12.2,
+      15.6,
+      12.1,
+      15.4,
+      12.3,
+      15.2,
+      12.5,
+      14.9,
+      12.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 3,
+     "p": [
+      28.5,
+      21.8,
+      28.4,
+      21.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1434|o|Das Basislager von Grom'gol",
+      "1434|o|Das Basislager von Grom'gol",
+      "1434|o|Das Basislager von Grom'gol",
+      "1434|o|Das Basislager von Grom'gol",
+      "1434|o|Das Basislager von Grom'gol"
+     ],
+     "n": 11,
+     "p": [
+      31.5,
+      28.9,
+      31.7,
+      28.8,
+      32.1,
+      28.7,
+      32.2,
+      28.9,
+      32.4,
+      29.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 2,
+     "p": [
+      22.2,
+      18.3,
+      22,
+      18.1,
+      21.8,
+      17.7,
+      21.7,
+      17.5,
+      21.5,
+      17.3,
+      21.4,
+      16.8,
+      21.4,
+      16.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1434|o|Die ungezähmte Küste",
+      ""
+     ],
+     "n": 2,
+     "p": [
+      22.2,
+      18.3,
+      22.4,
+      18.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 4,
+     "p": [
+      22.2,
+      18.3,
+      22.6,
+      18.5,
+      22.7,
+      18.8,
+      23,
+      18.4,
+      23,
+      18.1,
+      23.3,
+      18.1,
+      23.6,
+      18.4,
+      23.8,
+      18.6,
+      24,
+      18.7,
+      24.4,
+      18.6,
+      24.6,
+      18.7,
+      24.8,
+      19.2,
+      24.9,
+      19.5,
+      25.2,
+      19.4,
+      25.4,
+      19.5,
+      25.6,
+      19.7,
+      26,
+      19.6,
+      26.1,
+      19.5,
+      26.5,
+      19.5,
+      26.7,
+      19.9,
+      26.9,
+      19.9,
+      27.3,
+      20.1,
+      27.5,
+      20.2,
+      27.6,
+      20.5,
+      27.8,
+      20.7,
+      27.9,
+      21,
+      28.2,
+      21.4,
+      28.4,
+      21.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 1,
+     "p": [
+      20.6,
+      15.1,
+      21,
+      15.3,
+      21.2,
+      15.5,
+      21.4,
+      15.7,
+      21.6,
+      16,
+      21.5,
+      16.3,
+      21.4,
+      16.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die Insel Yojamba"
+     ],
+     "n": 1,
+     "p": [
+      14,
+      12.3,
+      14.5,
+      12.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 3,
+     "p": [
+      28.3,
+      21.6,
+      28.4,
+      21.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 1,
+     "p": [
+      21.5,
+      16.9,
+      21.4,
+      16.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "",
+      "1434|o|Ruinen von Zuuldaia",
+      "1434|o|Ruinen von Zuuldaia"
+     ],
+     "n": 2,
+     "p": [
+      20.4,
+      15,
+      20.5,
+      14.9,
+      20.6,
+      15.1
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste",
+      "1434|o|Die ungezähmte Küste"
+     ],
+     "n": 2,
+     "p": [
+      12.9,
+      12.1,
+      13.1,
+      12.2,
+      13.4,
+      12.2,
+      13.6,
+      12.3,
+      13.8,
+      12.3,
+      14,
+      12.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1434|o|Die Insel Yojamba",
+      "1434|o|Die Insel Yojamba",
+      "1434|o|Die Insel Yojamba"
+     ],
+     "n": 2,
+     "p": [
+      14.5,
+      12.6,
+      14.7,
+      12.7,
+      14.9,
+      12.8
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1434,
+   "name": "Schlingendorntal"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore"
+     ],
+     "n": 1,
+     "p": [
+      43,
+      94.5,
+      42.5,
+      94.4,
+      42.2,
+      93.9,
+      41.9,
+      93.5,
+      41.6,
+      93.1,
+      41.4,
+      92.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1436|o|Moonbrook",
+      "1436|o|Moonbrook",
+      "1436|o|Moonbrook",
+      "1436|o|Moonbrook",
+      "1436|d|Moonbrook",
+      "1436|d|Moonbrook"
+     ],
+     "n": 1,
+     "p": [
+      43,
+      67.1,
+      43,
+      67.7,
+      43.1,
+      68.2,
+      43.3,
+      68.7,
+      43.6,
+      68.3,
+      43.7,
+      67.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1436|d|Moonbrook",
+      "1436|d|Moonbrook"
+     ],
+     "n": 1,
+     "p": [
+      43.4,
+      67.9,
+      43.7,
+      67.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore"
+     ],
+     "n": 1,
+     "p": [
+      37.9,
+      87.6,
+      38.4,
+      87.8,
+      38.5,
+      88.4,
+      38.6,
+      89,
+      38.8,
+      89.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1436|o|Longshore",
+      "1436|o|Longshore"
+     ],
+     "n": 1,
+     "p": [
+      44.2,
+      96.2,
+      43.9,
+      95.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1436|o|",
+      "1436|o|"
+     ],
+     "n": 1,
+     "p": [
+      73,
+      72.9,
+      73.3,
+      72.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1436|d|Moonbrook",
+      "1436|d|Moonbrook"
+     ],
+     "n": 3,
+     "p": [
+      43.9,
+      67.4,
+      43.7,
+      67.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1436|d|Moonbrook",
+      "1436|d|Moonbrook",
+      "1436|d|Moonbrook"
+     ],
+     "n": 4,
+     "p": [
+      43.7,
+      67.8,
+      43.5,
+      67.1,
+      43.4,
+      66.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore"
+     ],
+     "n": 2,
+     "p": [
+      43,
+      94.5,
+      43.3,
+      95,
+      43.6,
+      95.4,
+      43.9,
+      95.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore"
+     ],
+     "n": 2,
+     "p": [
+      41.4,
+      92.3,
+      41,
+      92.2,
+      40.7,
+      91.9,
+      40.4,
+      91.6,
+      40.1,
+      91.3,
+      39.7,
+      90.9,
+      39.4,
+      90.5,
+      39.1,
+      90.1,
+      38.8,
+      89.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore",
+      "1436|o|Longshore"
+     ],
+     "n": 3,
+     "p": [
+      45.9,
+      97.8,
+      45.5,
+      97.7,
+      45.2,
+      97.4,
+      44.8,
+      97,
+      44.5,
+      96.6,
+      44.2,
+      96.2
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1436,
+   "name": "Westfall"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1445|d|Insel Alcaz",
+      "1445|d|Insel Alcaz"
+     ],
+     "n": 1,
+     "p": [
+      75.4,
+      13.9,
+      75.6,
+      13.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|d|Insel Alcaz",
+      "1445|d|Insel Alcaz",
+      "1445|d|Insel Alcaz",
+      "1445|d|Insel Alcaz"
+     ],
+     "n": 1,
+     "p": [
+      75.6,
+      13.7,
+      75.2,
+      13.6,
+      75.1,
+      13.9,
+      75.3,
+      14.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|d|Insel Alcaz",
+      "1445|d|Insel Alcaz"
+     ],
+     "n": 3,
+     "p": [
+      75.6,
+      13.7,
+      75.8,
+      13.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1445|o|Brackenwall",
+      "1445|o|Brackenwall",
+      "1445|o|Brackenwall",
+      "1445|o|Brackenwall"
+     ],
+     "n": 5,
+     "p": [
+      35.6,
+      31.6,
+      35.8,
+      31.5,
+      36.1,
+      31.5,
+      36.3,
+      31.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1445,
+   "name": "Marschen von Dustwallow"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht"
+     ],
+     "n": 1,
+     "p": [
+      44.4,
+      6.9,
+      44.7,
+      6.6,
+      45,
+      6.4,
+      45.3,
+      6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1449,
+   "name": "Un'Goro-Krater"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 6,
+     "p": [
+      49.9,
+      70.2,
+      49.8,
+      71.4,
+      50.5,
+      70.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 26,
+     "p": [
+      54.3,
+      68.4,
+      54,
+      69.6,
+      53,
+      69.9,
+      52.1,
+      69.9,
+      51.4,
+      70.8
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
