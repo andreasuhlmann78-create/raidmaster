@@ -19,6 +19,7 @@
 - 10.12. 08:06: Nutzer hat die geplante Aufgabe "Raids und Taktiken" selbst eingeschaltet (täglich 07:54) – ersten Entwurf in berichte/Raids/ prüfen und übertragen.
 
 ## Wichtig zu wissen
+- 11.12. 07:57 Nutzer: Laptop nicht mehr zum Arbeiten, nur noch PC. Diese Sitzung ist noch mit dem Laptop verbunden -> Gerätezugriff erst wieder, wenn der Nutzer den Chat in der Desktop-App am PC öffnet.
 - Raids 10.12.: Übersichten Barrow/Hyjal 1.2 in announce/; Bandalar 1.0 zurückgehalten bis Logs (Wowhead verlinkt jetzt Vexillum-Logs).
 - Job-Repo Pins: training 7de47e97; ahledger 8a71fb73 (Rückweg 7de47e97); hist_waechter 5288585c; waechter_training ecacd50b (Rückweg 5288585c).
 - Schiedsrichter erster Lauf: 35 Fälle, AHledger p 0,81 gegen echt 0,66 (zu optimistisch). "ohne Reihe" = Käufe vor 30.11., nicht behebbar.

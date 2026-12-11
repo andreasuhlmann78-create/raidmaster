@@ -7,6 +7,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 11.12.2026
+- 07:57: Laptop ist ab jetzt NICHT mehr zum Arbeiten gedacht – nur noch der PC. Sitzungen nutzen für Gerätezugriff (Dateien, eingebauter Browser, Uploader, Spiel) nur den PC.
+
 ## 10.12.2026
 - 19:55: Die drei fehlenden EU-Horde-Märkte (Normal, RP, RP-PvP) werden wie die vier EU-Allianz-Märkte geholt (stündlich, Verlauf, 30-Tage-Geschichte). US/CN nicht. -> RaidMaster MARKT-HORDE-EU1.
 - 16:14: Discord bittet ein Mitglied per Kanal und PM um mehr AH-Scans (Name nur direkt an die Discord-Sitzung). -> Discord SCAN-BITTE1.
