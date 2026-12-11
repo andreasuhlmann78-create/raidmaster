@@ -52,6 +52,12 @@ AUFTRAG DE-UEBERSICHT1 (HÖCHSTE PRIO DIREKT NACH EK-LIVE1 – Nutzer 22:39 "wic
  (c) NEUER NAME für Schalter und Ansicht: 3 Vorschläge in einfachem Deutsch + Englisch im Plan (psychologie.md: sagt, was man davon hat); Nutzer wählt.
  (d) Live-Preise aus EK-LIVE1, keine alten Scan-Preise. Sniper und Wächter NICHT anfassen. Plan zuerst.
 
+AUFTRAG TT-STAPELWERT1 (zusammen mit TT-PROZENT1, nach EK-LIVE1/DE-UEBERSICHT1; Entscheid Nutzer 11.12.2026 23:24, Supervisor 23:24):
+ Bild Seelenstaub-Tooltip: "Händler: 1c" und darunter "82 in den Taschen: 82c" – die Gesamt-Zeile rechnet nur mit dem HÄNDLERPREIS. Nutzer: "es müsste doch den
+ Gesamtpreis zeigen, was die Sachen im AH wert sind". VORGABE: Zeile "n in den Taschen" zeigt zusätzlich den AH-Wert des Stapels, netto nach 5 % (Preis = derselbe
+ aktuelle Preis wie "Günstigstes Angebot"; Alter erkennbar), z. B. "82 in den Taschen: AH 4g 33s 93c · Händler 82c". Bestehende Zeilen sonst unverändert.
+ Test + Gegenprobe (82 × 5s57 × 0,95 = 4g 33s 93c).
+
 AUFTRAG TT-PROZENT1 (NIEDRIG, ERST NACH EK-LIVE1; Entscheid Nutzer 11.12.2026 21:20, Supervisor 21:20): Gewinn-Zeile im Tooltip zusätzlich mit Prozent:
  "Gewinn: +2s 47c / Stück (+16 %)" – Prozent = Gewinn / Kaufpreis, ganze Zahl, abgerundet; Rechenzeile darunter bleibt. Farbe UNVERÄNDERT: grün ab +1c (Nutzer: "das ist richtig,
  das soll so sein"), rot darunter – KEINE Färbung nach der 20-%-Grenze. Gilt für alle Stellen mit dieser Zeile (TT:ProfitLine/AddProfitLine), Händler-Zeile ebenso.
