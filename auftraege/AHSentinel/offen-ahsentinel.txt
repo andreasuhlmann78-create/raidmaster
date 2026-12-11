@@ -9,6 +9,11 @@
  BEFUND 23:53 (Nutzer 23:53 "er sucht immer noch"): Einkauf Rüstung grün ohne iLvl (0.65.641) zeigt minutenlang "Suche läuft …" (Bilder 23:51/23:52, 1/238 Seiten) –
  endet nicht. Ursache belegen (EINKAUF-ZEIT des Laufs, Zeitgrenze/Seitenzahl im modernen AH seit 0.65.640?). Eine Suche MUSS enden (keine Sperre ohne Zeitlimit) und
  früh brauchbar sein. HOCH, vor Punkt 13.
+ BEFUND 23:55 (Nutzer 23:55 "ganze Rüstung mit Entzaubern lohnt an findet nichts", Code 0.65.641 vom Supervisor gelesen): DEBuy.lua DB:Candidates liest NUR
+ A.Buy.results (Ergebnis einer FERTIGEN Suche); während "Suche läuft" stehen die Live-Treffer in B.partial – Candidates sieht sie nicht (Buy.lua 405–417/950/990:
+ results wird erst am Ende gesetzt). Dazu endet die breite Suche nicht (Befund oben) -> die Liste bleibt leer bzw. zeigt die VORIGE Suche.
+ VORGABE: Entzauber-Kandidaten auch aus den laufenden Live-Treffern (B.partial) rechnen und laufend ergänzen; leere Liste nur mit Grund ("Suche läuft – n Teile geprüft,
+ noch keins lohnt" statt "Erst im Einkauf suchen"). Test: Suche läuft mit 3 lohnenden Live-Zeilen -> 3 Kandidaten sichtbar; Gegenprobe 0.65.641 (0).
 
 >>> AUSWERTUNG MESSUNG EK-LIVE1 (Spiel 11.12. 22:56–23:11, 0.65.639, Upload PC 23:15; Supervisor 23:21) – PLAN (d) NEU AUFSETZEN <<<
  10 Zeilen EINKAUF-ZEIT selbst gelesen. HAUPTBEFUND: "altes AH nein" in ALLEN Zeilen -> WoW Forever läuft über C_AuctionHouse (modern), NICHT LegacyAH.
