@@ -1,0 +1,439 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 52,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [
+  {
+   "blocked": false,
+   "map": 1414,
+   "t": 1796989995,
+   "x": 38.5,
+   "y": 57.8
+  }
+ ],
+ "id": "LevelPilot-wege-1796996012-4744cb",
+ "kind": "wege",
+ "npc": [],
+ "qo": [
+  {
+   "a": "T",
+   "l": 52,
+   "m": 1431,
+   "q": 94223,
+   "t": 1796988027
+  },
+  {
+   "a": "T",
+   "l": 52,
+   "m": 1413,
+   "q": 100363,
+   "t": 1796988456
+  },
+  {
+   "a": "A",
+   "l": 52,
+   "m": 1413,
+   "q": 94291,
+   "t": 1796988466
+  }
+ ],
+ "time": 1796996012,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1413|o|",
+      "1413|o|"
+     ],
+     "n": 2,
+     "p": [
+      49.8,
+      29.2,
+      49.7,
+      29.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads"
+     ],
+     "n": 5,
+     "p": [
+      51.1,
+      29.4,
+      51.1,
+      29.5,
+      51.2,
+      29.8,
+      51.3,
+      30,
+      51.5,
+      30.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|",
+      "1413|o|",
+      "1413|o|",
+      "1413|o|",
+      "1413|o|",
+      "1413|o|"
+     ],
+     "n": 10,
+     "p": [
+      51,
+      29.3,
+      50.8,
+      29.1,
+      50.5,
+      29.1,
+      50.4,
+      29.2,
+      50.2,
+      29.3,
+      50.1,
+      29.4,
+      50.1,
+      29.3,
+      49.9,
+      29.3,
+      49.7,
+      29.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads",
+      "1413|o|Crossroads"
+     ],
+     "n": 5,
+     "p": [
+      52.4,
+      30.7,
+      52.2,
+      30.7,
+      52,
+      30.7,
+      51.9,
+      30.6,
+      51.8,
+      30.6,
+      51.7,
+      30.5,
+      51.5,
+      30.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1413|o|",
+      "1413|o|"
+     ],
+     "n": 1,
+     "p": [
+      49.6,
+      29.3,
+      49.7,
+      29.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1413|o|",
+      "1413|o|",
+      "1413|o|",
+      "1413|o|",
+      "1413|o|",
+      "1413|o|"
+     ],
+     "n": 6,
+     "p": [
+      49.7,
+      29.4,
+      49.6,
+      29.6,
+      49.7,
+      29.8,
+      49.8,
+      29.6,
+      49.9,
+      29.5,
+      49.7,
+      29.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1413,
+   "name": "Das Brachland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1431|d|Katakomben des Morgenwaldes",
+      "1431|d|Katakomben des Morgenwaldes",
+      "1431|d|Katakomben des Morgenwaldes",
+      "1431|d|Katakomben des Morgenwaldes",
+      "1431|d|Katakomben des Morgenwaldes",
+      "1431|o|Katakomben des Morgenwaldes",
+      "1431|o|Katakomben des Morgenwaldes",
+      "1431|o|Friedhof von Rabenflucht"
+     ],
+     "n": 1,
+     "p": [
+      26.2,
+      36.5,
+      26,
+      35.8,
+      25.9,
+      35,
+      25,
+      34.6,
+      24.2,
+      34.7,
+      23.7,
+      34.9,
+      23.6,
+      35.7,
+      23.4,
+      36.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1431,
+   "name": "Dämmerwald"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1443|o|Das Tal der Speere",
+      "1443|o|Das Tal der Speere"
+     ],
+     "n": 2,
+     "p": [
+      32.5,
+      60.1,
+      32.3,
+      60.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1443|o|Shadowprey",
+      "1443|o|Shadowprey",
+      "1443|o|Shadowprey",
+      "1443|o|Shadowprey",
+      "1443|o|Shadowprey",
+      "1443|o|Shadowprey"
+     ],
+     "n": 10,
+     "p": [
+      21.6,
+      74.3,
+      21.7,
+      73.8,
+      22.1,
+      73.3,
+      22.3,
+      72.9,
+      22.8,
+      72.4,
+      23,
+      72.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1443|o|Das Tal der Speere",
+      "1443|o|Das Tal der Speere"
+     ],
+     "n": 1,
+     "p": [
+      31.8,
+      60.1,
+      32.3,
+      60.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1443|o|Das Tal der Speere",
+      "1443|o|Das Tal der Speere"
+     ],
+     "n": 3,
+     "p": [
+      32.3,
+      60.4,
+      32.1,
+      60.7
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1443,
+   "name": "Desolace"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 21,
+     "p": [
+      51,
+      69.7,
+      51.4,
+      67.3,
+      52.1,
+      66.3,
+      52.9,
+      64.6,
+      53.6,
+      64.6,
+      54.5,
+      64.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 20,
+     "p": [
+      55.7,
+      63.1,
+      54.5,
+      64.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 38,
+     "p": [
+      45.6,
+      63.9,
+      46.4,
+      64.2,
+      47.8,
+      65.9,
+      48.7,
+      65.7,
+      49.7,
+      65.5,
+      50.9,
+      67.2,
+      51.9,
+      68,
+      52.7,
+      68.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 66,
+     "p": [
+      52.7,
+      68.4,
+      53.4,
+      69,
+      54.3,
+      68.4,
+      54,
+      69.6,
+      52.7,
+      68.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 34,
+     "p": [
+      52.7,
+      68.4,
+      53,
+      66.9,
+      53.2,
+      65.6,
+      53.8,
+      64.6,
+      54.5,
+      64.5
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
