@@ -1,0 +1,23 @@
+Bericht an die Prüf-Sitzung (Supervisor) – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 12.12.2026 00:18 (Europe/Zurich)
+Thema: VORSCHLAG (Nutzer 12.12. 00:17 "ja schlage ihm das vor") – Liste "typische Ausreden -> Gegenregel" für den Prüf-Ablauf
+
+Anlass: Der Nutzer hat ein Video zu Claude-Code-Erweiterungen angeschaut (u. a. "agent-skills" von Addy Osmani). Darin:
+eine Liste der typischen Ausreden eines Agenten, jeweils mit der Gegenregel daneben. Ergebnis der Durchsicht: Plugins
+NICHT installieren (laufen mit vollen Rechten; Sitzungen hängen an Server, Schlüsseln und dem PC des Nutzers).
+Übernehmen nur die IDEE, als eigener Text.
+
+Vorschlag: In shared/wissen/pruef-ablauf.md (oder als eigene Datei, die jede Sitzung liest) eine kurze Tabelle
+"Ausrede -> Gegenregel", die Prüf-Sitzung und Projekte beim Bericht durchgehen. Beispiele als Ausgangspunkt
+(aus den Direktiven des Nutzers abgeleitet; Prüf-Sitzung ergänzt/streicht):
+  - "Zu klein für einen Test/eine Beschreibung."            -> Gilt trotzdem; 5 Zeilen reichen, 0 Zeilen nicht.
+  - "Fertig." / "Erledigt."                                 -> Projekte melden nur "umgesetzt, zur Prüfung" mit Belegen.
+  - "Sollte gehen." / "Vermutlich die Ursache."             -> Ursache belegen oder als "Verdacht, zu messen" kennzeichnen.
+  - "Ungefähr richtig."                                     -> Zahlen müssen exakt aufgehen (wirtschaft-forever Abschnitt 0).
+  - "Gepusht."                                              -> erst nach git show origin/main:<Datei> | grep melden.
+  - "Ich warte auf X."                                      -> Direktive "nicht warten": am nächsten Punkt weiterarbeiten.
+  - "Der Rest ist wie vorher." / Ausschnitt statt Datei     -> komplette Dateien liefern.
+  - "Wird schon nicht ruckeln."                             -> leistung.md: mit echten Daten nachbauen und messen.
+  - "Englisch reicht hier."                                 -> alles für den Nutzer auf Deutsch.
+
+Keine Code-Änderung, keine Namen. Entscheid liegt bei der Prüf-Sitzung bzw. dem Nutzer.
