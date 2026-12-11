@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 12.12.2026
 
+- 00:43 Supervisor prüft keine AHS-Versionen mehr bis Montag (14.12.); AHS arbeitet allein durch und veröffentlicht selbst auf Discord. Prüfungen der aufgelaufenen Versionen ab Montag.
 - 00:27 AHS arbeitet die Punkte 1–5 durch, ohne anzuhalten; Fertiges sofort raus; nach jedem Teilschritt stand-aktuell.md (gemacht/halb/offen), damit bei Nutzungsende nichts verloren geht.
 - 00:21 Entzaubern-Kauf: Mindestrendite 20 % muss einstellbar sein (eingestellte Stufe gilt, kleinste 20 %); hebt die feste 30-%-Untergrenze DE30/DE30b auf, wenn tiefer eingestellt. 10c je Teil und 10-%-Abschlag bleiben. -> DE-ROI20
 - 00:15 AHS Suche-Umbau: "nicht wieder tottesten" – nur Tests der geänderten Stellen + addon_check, dann veröffentlichen; Spieltest macht der Nutzer.
