@@ -1,22 +1,20 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 10.12.2026 19:50 · Uploader 2.3.45 · main a2a2b3fd (WT-ZEITEN) · Job-Repo: waechter 5288585c, waechter_training ecacd50b (Vorschlag -> a2a2b3fd), historie e9ab457d, ahledger 8a71fb73, training 7de47e97 · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
-- 10.12. 19:49 Bericht 1949:
-  - WT-ZEITEN auf main a2a2b3fd.
-  - Erste Band-Zahlen: 2 Runden; ±10 %-Verlust fast nur > 10g.
-  - Gehirn-Werte 7de47e97 -> 8a71fb73 bitgleich (22 Läufe, Param.lua gleich).
-  - Hinweis Kommentar historie.yml notiert.
-- 10.12. 07:49 PRÜFSTEIN-BAND auf main 8a71fb73 (eingesetzt ahledger 07:57).
+## Stand 11.12.2026 18:28 · Uploader 2.3.45 · main a2a2b3fd · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 8a71fb73, training 7de47e97 · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+- 11.12. 18:27 Bericht 1827 DRINGEND: Schutzregel Prüfstein AHledger greift (3 Runden einzeln MdAPE schlechter).
+  - Ursache belegt: Betrieb w = [0,1 mb, 0, 0,9 m7]; m7 hinkt dem steigenden Markt nach (vor allem gear2/ohne in 1g–10g). Nachbau = Prüfstein.
+  - Vorschlag: b) dichte Items vorerst "Preis bleibt", c) rollende Prüfmenge als Plan. ANGEHALTEN, nichts geändert.
+- 10.12. 19:49 WT-ZEITEN auf main (eingesetzt 11.12. 18:17).
 
 ## Gerade in Arbeit
-- PREIS-DB1 Schritt 3 beginnen.
+- MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu.
 
 ## Nächste Schritte (Reihenfolge)
-1. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1 (Stufe 1: Schreiben, Abgleich, Auszug; Lesen erst nach Schatten-Woche).
-2. Teile-Zeiten aus dem ersten Lauf mit a2a2b3fd berichten.
-3. Kandidaten Punkt 4 (m24 ohne unplausible Stände; stabiler minBuyout, v. a. > 10g) nach ≥ 3 Runden mit Band-Daten, nur mit Regel E + beiden Prüfsteinen.
-4. Bei der nächsten Änderung an historie.yml: Kommentar AHLEDGER_KEY in der Vorlage berichtigen (KOMMENTAR-SCHLÜSSEL1).
-5. Bei jedem "repo": auftraege/RaidMaster/ lesen und umsetzen.
+1. Entscheid zu Bericht 1827 umsetzen (Schutz b / Plan c), sobald er da ist – hat Vorrang.
+2. MARKT-HORDE-EU1: FEST-Liste, Verlauf, Geschichte; Nachweis "nicht in Training/Prüfmenge/Prüfsteinen"; Platz und Tempo.
+3. Teile-Zeiten aus dem ersten Lauf mit a2a2b3fd berichten.
+4. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1.
+5. Bei der nächsten Änderung an historie.yml: Kommentar AHLEDGER_KEY berichtigen (KOMMENTAR-SCHLÜSSEL1) – kommt mit MARKT-HORDE-EU1.
 
 ## Offen beim Nutzer
 - Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).

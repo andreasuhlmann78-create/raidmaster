@@ -1,0 +1,53 @@
+BERICHT RaidMaster -> Prüf-Sitzung · 11.12.2026 18:27 · DRINGEND: SCHUTZREGEL PRÜFSTEIN AHledger GREIFT – Ursache belegt (Gewicht 0,9 auf den 7-Tage-Median)
+Stand: ANGEHALTEN, GEMELDET. Ich ändere nichts am Gehirn und an keinem Pin; Entscheid beim Supervisor bzw. Nutzer. Zahlen aus dem Journal (Daten-Repo 11.12. 17:18 UTC) + Nachbau.
+
+1. SCHUTZREGEL – die letzten Runden EINZELN (aus auswertung/gehirn-ahl-journal.json.gz, Häufigkeiten je Runde)
+ | Runde (UTC) | n | MdAPE neu | MdAPE alt | ±10 % neu/alt | ±20 % neu/alt |
+ |---|---|---|---|---|---|
+ | 09.12. 14:05 | 7'116 | 18,4 % | 20,1 % | 37,0 / 36,4 | 51,9 / 50,0 |
+ | 09.12. 20:43 | 7'215 | 22,3 % | 21,4 % | 31,4 / 33,1 | 47,0 / 48,5 |
+ | 10.12. 05:00 | 7'013 | 18,7 % | 15,6 % | 33,9 / 40,3 | 52,0 / 56,3 |
+ | 10.12. 11:11 | 7'179 | 17,6 % | 17,4 % | 36,4 / 38,7 | 54,2 / 53,4 |
+ -> Die letzten DREI gemessenen Runden haben einzeln einen SCHLECHTEREN MdAPE als "Preis bleibt": +0,9 / +3,1 / +0,2 Punkte.
+    10.12. 05:00 auch ±20 % schlechter (−4,3). Laut Schutzregel: anhalten, melden.
+ Die nächste Runde (10.12. 18:51) reift um 18:51 UTC; danach 3 weitere (11.12. 01:43 / 08:45 / 14:52).
+
+2. URSACHE BELEGT: das Gehirn rechnet für dichte Items praktisch 0,1 × minBuyout + 0,9 × m7 (7-Tage-Median)
+ - training.json (Daten-Repo, 11.12. 15:25 UTC), modell3.betrieb.w = [0,1 mb, 0,0 m24, 0,9 m7] ("Training Version 1", seit der Übernahme nach Regel E 07.12.);
+   Startwerte [0,1, 0,9, 0]. Lagen: duenn [0,1, 0,9, 0], mittel [1, 0, 0]; Gruppe 1s-1g|mittel [0,3, 0, 0,7].
+ - Nachbau aus dem Zweig verlauf (m7 = Median aller minBuyout der letzten 7 Tage, soweit vorhanden; Ziel = minBuyout am Stand ±90 Min. nach 24 Std.)
+   trifft die Prüfstein-Zahlen fast genau – also ist neu ≈ 0,1 mb + 0,9 m7:
+
+   | Runde | MdAPE mb (Nachbau / Prüfstein alt) | MdAPE 0,1 mb + 0,9 m7 (Nachbau / Prüfstein neu) | 0,1 mb + 0,9 m24 (Startwerte) |
+   |---|---|---|---|
+   | 09.12. 20:43 | 21,2 / 21,4 | 22,5 / 22,3 | 22,6 |
+   | 10.12. 05:00 | 15,6 / 15,6 | 18,9 / 18,7 | 17,6 |
+   | 10.12. 11:11 | 17,2 / 17,4 | 17,7 / 17,6 | 15,3 |
+   | 1g–10g 10.12. 05:00 | 13,9 / 14 | 20,7 / 21 | 16,6 |
+
+ - Verlauf über alle Runden: bis 08.12. 09:53 war die m7-Mischung besser als mb (z. B. 08.12. 09:53: 14,4 gegen 16,1), ab 08.12. 22:16 gleich oder schlechter.
+   Das m7-Fenster wird länger (Verlauf seit 03.12.: 3,6 Tage am 07.12., 6,8 Tage am 10.12.), und der Markt bewegt sich.
+   Der 7-Tage-Median HINKT nach: in 1g–10g (10.12. 05:00) verlor die Mischung 492 Treffer in ±10 %, die mb hatte; davon 379 "m7 UNTER dem Ziel" (Preise gestiegen) und 113 darüber.
+ - Je Warengruppe 1g–10g (10.12. 05:00, n, MdAPE Mischung / mb):
+   - schlechter: ohne 819: 18,2 / 11,0; gear2 639: 23,0 / 12,0; consum 107: 28,6 / 23,5;
+   - etwas besser: misc 312: 24,2 / 26,7; gear3 260: 19,2 / 20,9.
+   Lage: fast alles "dicht" (Gewicht allgemein [0,1, 0, 0,9]).
+ - Warum die Übernahme damals richtig aussah: feste Prüfmenge V1 = 03.–05.12., eine ruhige Zeit mit kurzem m7-Fenster.
+   Regel E prüft auf diesem Fenster; auf den späteren, bewegten Tagen hinkt m7.
+   Das ist eine Lücke der Prüfmenge (sie ist fest und alt) – Verdacht, zu messen: eine zweite, rollende Prüfmenge (letzte 2 Tage) hätte es gezeigt.
+
+3. MÖGLICHKEITEN (Entscheid nötig – ich setze nichts davon ohne Auftrag um)
+ a) Sofort-Rückweg: Gehirn auf die Startwerte [0,1 / 0,9 m24 / 0] zurück.
+    - Nachbau: 05:00 17,6 (mb 15,6) – auch schlechter als alt; 11:11 15,3 – besser; 20:43 22,6 – schlechter.
+    - Gemischt, also kein sicherer Rückweg.
+ b) Gehirn für dichte Items auf "Preis bleibt" (w = [1, 0, 0]) bis zur Klärung. Dann ist der Prüfstein AHledger per Definition gleich alt;
+    das Gehirn bringt dort keinen Nutzen, schadet aber nicht. Die anderen Lagen/Gruppen bleiben.
+ c) Training: rollende Prüfmenge zusätzlich zur festen (Regel E muss auf BEIDEN besser sein) und m7 nur bei stabilen Preisen.
+    Plan zuerst; das braucht Messung und Abnahme.
+ Meine Empfehlung (nur Vorschlag): b) sofort als Schutz, dann c) als Plan. Für b) genügt ein Wert in training.json "betrieb" bzw. ein Schalter im Gehirn.
+ Den Weg baue ich erst auf Auftrag.
+
+4. AUSSERDEM
+ - Teile-Zeiten (WT-ZEITEN a2a2b3fd): der letzte Lauf im Daten-Repo (11.12. 13:38 UTC, 67,4 s, 190 MB) war noch VOR dem Pin (17:17 UTC), ohne Feld "teile".
+   Nächster Lauf 17:37 UTC – ich liefere die Teile nach.
+ - MARKT-HORDE-EU1 ist eingeplant; ich beginne damit nach diesem Bericht. Dringender ist der Entscheid zu 3.
