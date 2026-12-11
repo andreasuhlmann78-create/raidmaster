@@ -1,0 +1,18 @@
+AHSentinel 0.65.643 – EK-LIVE1 (d) modern, Teil 1: breite Einkauf-Suche lädt bis "vollständig" statt 10 s; Messzeile ergänzt – umgesetzt, zur Prüfung
+Zeit 00:20 (Europe/Zurich, 12.12.). Projekt-Sitzung AHSentinel. Auf 0.65.642 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 5a0dc3aa. addon_check OK. KEIN Gesamttest (Entscheid Nutzer 00:15 "nicht wieder tottesten"): gezielt 60 Einkauf-/Suche-Tests auf 643 PASS (alle Szenarien mit
+ A.Buy/Einkauf/DEBuy + s649–s653), s653 in 12 Sprachen PASS. SN-Dateien Sniper, UI_Sniper, Watcher, UI_Watcher, Seller byte-gleich mit 0.65.642 (cmp). Geändert: Buy.lua, CHANGELOG.
+
+Ursache (Messung 0.65.639 und 0.65.642, Spiel; Code Buy.lua B:Poll): modern endete die Suche bei "timedOut" = 10 s ab START, auch wenn Blizzard noch nachlieferte
+ (12–13 Nachlade-Anfragen, 6000–6500 Zeilen, HasFull false).
+Neu (nur B:Poll, kind browse = Einkauf; Sniper/Wächter haben eigene Wege): Ende bei HasFull true, Seitengrenze (modern B.MODERN_MAX_PAGES = 60 Nachlade-Anfragen,
+ altes AH unverändert 20), 3 s ohne neue Antwort, oder Obergrenze B.SEARCH_HARD_MAX = 60 s ab Start; die 10 s gelten nur noch, solange GAR NICHTS kam.
+ Liste füllt sich laufend (buy-partial wie bisher), günstigste zuerst (AHS-EK-GUENSTIG-ZUERST1).
+Messzeile: "Zeilen Blizzard" aus GetBrowseResults (GetNumBrowseResults gibt es modern nicht -> bisher "?"), damit auch "Reihenfolge Preis" gemessen; "Nachlade-Anfragen n (Ø x s)";
+ Grund kennt jetzt "Obergrenze 60 s".
+Test s653 (neu, modern, 10 Zeilen je Antwort, 1,5 s je Nachladen): Suche läuft über 10 s, HasFull true, Grund vollständig, Zeilen gezählt. Gegenprobe 0.65.642: FAIL 6 (Ende 10,1 s).
+Noch offen (Plan, Vorgaben Supervisor 00:13): (2) iLvl -> benötigte Stufe als Vorfilter in der Anfrage (nie Treffer verlieren, erst messen); (3) Anzeige "n geholt, weitere laden …";
+ Punkt 13 modern (Stück zum Preis über eigene gedrosselte Item-Suche für die obersten Zeilen, Kosten messen); (e) Name exakt (Name ist schon 0,2 s – nicht nötig, Verdacht).
+Welche Teile von 640/641 wirken modern (Supervisor 23:52): 640 (a)(b)(c) JA – Buy.lua B:Search/B:Poll und UI_Buy sind vom AH-Weg unabhängig (Tests s650/s11 laufen modern bzw. beide).
+ 641 Punkt 13 NEIN (nur LegacyAH).
+Im Spiel bitte: Rüstung grün ohne iLvl / iLvl 46–50 grün – Suche läuft bis "fertig" (bis 60 s), Messzeile zeigt "Grund vollständig" und "Reihenfolge Preis".
