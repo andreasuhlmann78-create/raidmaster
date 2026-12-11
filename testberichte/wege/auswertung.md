@@ -4,7 +4,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1715, Knoten 1186, zusammenhängende Teile 10
+- Wegstücke 1737, Knoten 1186, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1082 Knoten, Bereich 35–67 / 8–84
   - Teil 2: 64 Knoten, Bereich 46–60 / 84–98
@@ -221,15 +221,15 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 361, Knoten 917, zusammenhängende Teile 24
+- Wegstücke 443, Knoten 1027, zusammenhängende Teile 26
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 567 Knoten, Bereich 24–82 / 48–83
+  - Teil 1: 592 Knoten, Bereich 24–82 / 48–83
   - Teil 2: 134 Knoten, Bereich 48–67 / 37–56
-  - Teil 3: 38 Knoten, Bereich 6–18 / 52–62
-  - Teil 4: 33 Knoten, Bereich 31–48 / 48–53
+  - Teil 3: 99 Knoten, Bereich 28–48 / 43–53
+  - Teil 4: 38 Knoten, Bereich 6–18 / 52–62
   - Teil 5: 27 Knoten, Bereich 68–73 / 47–53
-  - Teil 6: 17 Knoten, Bereich 18–23 / 54–58
-  - Teil 7: 13 Knoten, Bereich 31–33 / 43–48
+  - Teil 6: 22 Knoten, Bereich 80–85 / 46–56
+  - Teil 7: 17 Knoten, Bereich 18–23 / 54–58
   - Teil 8: 12 Knoten, Bereich 42–46 / 59–63
 
 ## Dun Morogh (1426)
@@ -264,7 +264,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 174, Knoten 688, zusammenhängende Teile 6
+- Wegstücke 177, Knoten 688, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 452 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
@@ -433,7 +433,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2293, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2297, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -495,7 +495,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3514, Knoten 1269, zusammenhängende Teile 3
+- Wegstücke 3516, Knoten 1269, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1267 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
@@ -1344,3 +1344,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 3000 | 1449 | 44.1,7.2 -> 44.1,7.2 | 0.0 % | klein |
 | 3144 | 1454 | kein Ort im Datenpaket -> 34.4,39.2 | - | fehlt im Datenpaket |
 | 6491 | 1445 | kein Ort im Datenpaket -> 39.7,30.8 | - | fehlt im Datenpaket |
+| 5204 | 1458 | 50.1,68.0 -> 49.7,68.0 | 0.4 % | klein |
