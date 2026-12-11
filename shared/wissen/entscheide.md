@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 11.12.2026
+- 20:37: AHS Kaufen › Einkauf: bei Suchen IMMER aktuelle Preise (live), nie ein alter Scan; kein Item darf still verschwinden (auch nicht, wenn der Sniper es kauft). -> AHS EK-LIVE1.
 - 20:16: AHSentinel 0.65.638 SOFORT auf CurseForge ("also pushen"; Ausnahme von 18:00). Grund: CF stand seit 01.12. auf 0.65.486, Gildenmitglieder blieben dort. -> AHS-CF-638.
 - 07:57: Laptop ist ab jetzt NICHT mehr zum Arbeiten gedacht – nur noch der PC. Sitzungen nutzen für Gerätezugriff (Dateien, eingebauter Browser, Uploader, Spiel) nur den PC.
 

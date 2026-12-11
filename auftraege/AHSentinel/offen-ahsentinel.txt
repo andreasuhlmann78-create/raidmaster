@@ -1,3 +1,14 @@
+>>> AUFTRAG EK-LIVE1 (HOCH, Entscheid Nutzer 11.12.2026 20:37; ERSETZT den Hinweis EK-SNIPER-SICHT1 darunter) – Supervisor 20:37 <<<
+ Wortlaut Nutzer: "ich will, dass dieses Item ersichtlich ist, und wenn ich Items suche, sollen die immer den richtigen Preis haben … und nicht einen alten Scan
+ vor 23 Minuten … wenn ich Items suche, dann müssen die aktuell sein."
+ VORGABEN: (1) Kaufen › Einkauf zeigt bei einer Suche Preise und Mengen NUR aus der aktuellen Live-Suche (Blizzard-Suche dieses Aufrufs). Kein Preis aus einem älteren
+ Scan, der wie ein aktueller aussieht. (2) Kein Item verschwindet still: auch Items, die der Sniper gerade kauft, stehen mit ihrem LIVE-Preis in der Liste
+ (AHS-EK-SNIPER-WEG1 entfällt bzw. wird durch Live-Preis ersetzt). (3) Solange die Live-Suche läuft: Zeilen ohne Live-Bestätigung höchstens als "wird geprüft"
+ ohne alten Preis (oder gar nicht) – nie mit altem Preis zum Kaufen. (4) Tempo/Drossel: Plan zuerst mit Messung (wie lange dauert die Live-Suche einer Kategorie mit
+ iLvl-Filter, Seiten, Drossel des AH; leistung.md beachten), dann bauen. (5) Tests mit Gegenprobe: Scan-Preis 14s40, live 17s -> Liste zeigt 17s; Sniper hat das Item
+ gekauft -> Item bleibt sichtbar mit Live-Preis; alter Scan ohne Live-Treffer -> kein Kaufpreis.
+ Reihenfolge beim Neustart: EK-LIVE1 vor den anderen NIEDRIG-Punkten. Bericht mit Plan an den Supervisor, bevor gebaut wird.
+
 HINWEIS EK-SNIPER-SICHT1 (NIEDRIG, erst nach dem Neustart, Supervisor 11.12.2026 20:34; Frage des Nutzers 20:32 "weshalb findet man in Suche dies Item nicht sofort?"):
  Fall: Sniper kauft Grüne Eisenarmschienen (15s, 249 Angebote), Kaufen › Einkauf (iLvl 31–35, Grün) zeigt das Item gar nicht. Ursache im Code belegt: AHS-EK-SNIPER-WEG1
  (UI_Buy.lua DropSniperBought) blendet Scan-Zeilen eines Items aus, sobald der Sniper es NACH dem Scan gekauft hat – gewollt, aber für den Spieler nicht nachvollziehbar
