@@ -1,3 +1,7 @@
+EINGESETZT 2457787a (Supervisor 11.12.2026 19:27): ahledger.yml -> 2457787a (Rückweg 8a71fb73). Diff 7ac5cbd1..2457787a in RaidMasterUploader/ leer; seit 8a71fb73 nur
+ gehirn.py (SCHUTZ-M7-1) + waechter_training.py (WT-ZEITEN, von zentral nicht geladen). Von Hand angestossen 18:25 UTC: grün, Protokoll "SCHUTZ-M7-1 aktiv – 2 Gewicht(e)".
+ Teile-Zeiten angenommen (Summe 69,6 s geht auf); Median je Teil nach 3 weiteren Läufen. Weiter: MARKT-HORDE-EU1 -> Plan c) -> PREIS-DB1 Schritt 3.
+
 ABNAHME SCHUTZ-M7-1 7ac5cbd1 (Supervisor 11.12.2026 19:08): ANGENOMMEN.
  Diff gegen main nur gehirn.py (+21: SCHUTZ_M7, schutz_m7(), Aufruf am Ende von training_werte) + tests/test_schutz_m7.py. Eigener Lauf ohne Cache: 763 passed, 31 subtests.
  Gegenprobe Schalter SCHUTZ_M7=False: test_schutz_m7.py 4 failed (rot wie verlangt). Startwerte-Weg (B3_START ohne m7) unberührt – richtig.
