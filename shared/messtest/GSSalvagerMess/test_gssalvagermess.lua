@@ -43,11 +43,13 @@ local function World()
         W.ev("UNIT_SPELLCAST_START", "player", "g", 13262)
         W.t = W.t + 3
         if opts.fail then W.ev("UNIT_SPELLCAST_INTERRUPTED", "player", "g", 13262); return end
-        if not opts.bagLate then W.bags["0:" .. slot] = nil end
+        if not (opts.bagLate or opts.afterClose or opts.never) then W.bags["0:" .. slot] = nil end
         W.loot = loot
         if opts.lootFirst then W.ev("LOOT_READY") ; W.ev("UNIT_SPELLCAST_SUCCEEDED", "player", "g", 13262)
         else W.ev("UNIT_SPELLCAST_SUCCEEDED", "player", "g", 13262); W.ev("LOOT_READY") end
         if opts.bagLate then W.bags["0:" .. slot] = nil; for _, fn in ipairs(W.timers) do fn() end; W.timers = {} end
+        if opts.afterClose then W.t = W.t + 0.3; W.bags["0:" .. slot] = nil; W.ev("LOOT_CLOSED") end
+        if opts.never then W.t = W.t + 11; local ts = W.timers; W.timers = {}; for _, fn in ipairs(ts) do fn() end end
         W.loot = {}
         W.t = W.t + 2
     end
@@ -119,6 +121,24 @@ local allowed = { GSSalvagerMessDB = true, GSSalvagerMess = true, SLASH_GSSALVAG
 for k in pairs(W.env) do
     if not allowed[k] and type(k) == "string" and k:match("^GS") then check(false, "fremde Globale " .. k) end
 end
+
+-- 9b) 1.1: Teil verschwindet erst beim Schliessen des Beute-Fensters (Forever); Teil nie gefunden -> trotzdem gezählt als "?"
+local V = World()
+V.auras = { { "Verbesserte Entzauberung", 1283701 } }
+V.bags["0:1"] = L(100); V.de(1, { { 11083, 6 } }, { afterClose = true })
+check(V.env.GSSalvagerMessDB.groups["2:4:a:mit"] and V.env.GSSalvagerMessDB.groups["2:4:a:mit"].over == 1, "1.1: Teil nach LOOT_CLOSED erkannt, 6 Staub über Max")
+V.bags["0:2"] = L(100); V.de(2, { { 11083, 2 } }, { never = true })
+check(V.env.GSSalvagerMessDB.groups["?:?:?:mit"] and V.env.GSSalvagerMessDB.groups["?:?:?:mit"].n == 1, "1.1: nie gefunden -> nach 10 s als ? gezählt")
+-- zwei Entzauberungen kurz hintereinander, das erste Teil verschwindet erst nach der zweiten Beute
+V.bags["0:3"] = L(100); V.bags["0:4"] = L(101)
+V.ev("UNIT_SPELLCAST_START", "player", "g", 13262); V.t = V.t + 3
+V.loot = { { 11083, 3 } }; V.ev("UNIT_SPELLCAST_SUCCEEDED", "player", "g", 13262); V.ev("LOOT_READY"); V.loot = {}
+V.bags["0:3"] = nil
+V.ev("UNIT_SPELLCAST_START", "player", "g", 13262); V.t = V.t + 3
+V.bags["0:4"] = nil
+V.loot = { { 11083, 4 } }; V.ev("UNIT_SPELLCAST_SUCCEEDED", "player", "g", 13262); V.ev("LOOT_READY"); V.loot = {}
+V.ev("LOOT_CLOSED")
+check(V.env.GSSalvagerMessDB.groups["2:4:a:mit"].n == 3, "1.1: zwei schnelle Entzauberungen beide gezählt")
 
 -- 10) Zufallslauf: 2000 Entzauberungen, Summen gehen auf
 local R = World()

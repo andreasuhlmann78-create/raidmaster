@@ -101,6 +101,15 @@ HINWEIS EK-SNIPER-SICHT1 (NIEDRIG, erst nach dem Neustart, Supervisor 11.12.2026
  download/AHSentinel-0.65.486.zip entfernen, CF-Changelog DE/EN (curseforge/AHSentinel-changelog-0.65.638.md: Zusammenfassung 0.65.487–0.65.638, kurz, Spieler-Sicht),
  addon_check vorher. Danach: Workflow-Lauf grün, curseforge/uploaded.json enthält 0.65.638, Bericht mit Datei-ID. Kein Discord-Beitrag nötig (0.65.638 ist dort schon).
 
+MESSUNG 1 SALVAGER1 (Supervisor 11.12.2026 , GSSalvagerMess 1.0, testberichte/diagnose/GSSalvagerMess/1.0-94dcc540de9a.txt; 141 Entzauberungen,
+ laut Nutzer Grüne Eisenarmschienen = grün, iLvl 33, Band 31–35, Rüstung; Gruppe im Protokoll "?" wegen Messfehler 1.0, in 1.1 behoben):
+ - Aura 1283701 = "Verbesserte Entzauberung" (im Spiel erkannt).
+ - BONUS VORHANDEN: nur MIT Buff Mengen über dem Tabellen-Höchstwert: Seelenstaub ×6 in 15 von 66 Staub-Ergebnissen (Höchstwert 5), Geringe Mystikessenz ×3 in 3 von 27
+   (Höchstwert 2). OHNE Buff nie (Staub 2–5, Essenz 1–2). Splitter mit Buff immer ×1 (5 von 5) -> kein Splitter-Bonus gesehen.
+ - Ø je Staub-Ergebnis: mit 4,00 (n 66) / ohne 3,25 (n 32; langfristig eigene Daten Band 31–35: 3,63, n 222). Ø je Essenz-Ergebnis: mit 1,70 (n 27) / ohne 1,50 (n 8).
+   -> Bonus je Staub-Ergebnis +0,37 (gegen langfristig) bis +0,75 (gegen diese Sitzung); Essenz zu wenige Fälle.
+ - Status: 1 Messung, NICHT belegt (§0: 3 Messungen). Weiter messen mit 1.1, je 40+ mit/ohne, auch andere Bänder.
+
 NACHTRAG SALVAGER1 (Supervisor 11.12.2026 19:53): Web-Recherche der Homezugriff-Sitzung: Buff ist eine CHANCE auf Bonus ("chance of bonus disenchanting output
  is increased"), Aura-ID 1283701 "Boosted Disenchanting" (Quelle: Issue eines Fremd-Addons, nicht Blizzard). Community-Wert 50 %, ein Addon-Autor sah ~1/3 – beides unbelegt.
  Messen: je Entzauberung festhalten, ob Aura 1283701 aktiv war (UnitAura/AuraUtil – Forever-tauglich prüfen), mit/ohne getrennt zählen; Splitter-Bonus und "nur grün" mitprüfen.

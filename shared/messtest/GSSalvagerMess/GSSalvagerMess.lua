@@ -19,8 +19,12 @@
 -- Ergebnis: beim Ausloggen oder /reload als "GSDIAG1|GSSalvagerMess|…" in GSSalvagerMessDB.export (RaidMasterUploader bringt es
 -- nach testberichte/diagnose/GSSalvagerMess/). Ohne Uploader: /gssal und die Zeilen aus dem Chat schicken.
 -- Keine Spielernamen im Ergebnis (nur ItemIDs, Zahlen, Buff-Namen).
+--
+-- 1.1 (Protokoll 11.12. 21:59: alle 141 Entzauberungen als "?:?:?" – das Teil verschwand erst NACH dem Beute-Fenster aus der Tasche):
+--   das entzauberte Teil wird bis 10 s lang gesucht (bei LOOT_CLOSED, BAG_UPDATE_DELAYED und alle 0,5 s), erst dann gezählt;
+--   jede Beute wird gezählt, auch wenn das Teil nie gefunden wird ("?"). Aura 1283701 = "Verbesserte Entzauberung" im Spiel bestätigt.
 
-local ADDON, VERSION = "GSSalvagerMess", "1.0"
+local ADDON, VERSION = "GSSalvagerMess", "1.1"
 local DE_SPELL = 13262
 local AURA_ID = 1283701
 local AURA_WORDS = { "disenchant", "entzauber", "salvag" }
@@ -188,12 +192,22 @@ local function OnLoot()
     end
     if #mats == 0 then Log("BEUTE leer – nicht gezählt"); return end
     local link = FindGone(p.bags)
-    if not link and C_Timer and C_Timer.After then
-        -- Tasche noch nicht aktualisiert: kurz danach nochmals nachsehen
-        C_Timer.After(0.5, function() Count(p, mats, FindGone(p.bags)) end)
-        return
+    if link then Count(p, mats, link); return end
+    -- 1.1: das Teil verschwindet in Forever erst, wenn das Beute-Fenster zu ist -> bis 10 s nachsehen
+    S.waiting = { p = p, mats = mats, t = Now() }
+    local function try()
+        local w = S.waiting
+        if not w then return end
+        local l = FindGone(w.p.bags)
+        if l or Now() - w.t >= 10 then
+            S.waiting = nil
+            Count(w.p, w.mats, l)
+        elseif C_Timer and C_Timer.After then
+            C_Timer.After(0.5, try)
+        end
     end
-    Count(p, mats, link)
+    S.Try = try
+    if C_Timer and C_Timer.After then C_Timer.After(0.5, try) else S.waiting = nil; Count(p, mats, nil) end
 end
 
 Count = function(p, mats, link)
@@ -278,11 +292,16 @@ S.BuildExport = BuildExport
 
 local f = CreateFrame("Frame")
 for _, e in ipairs({ "PLAYER_LOGIN", "PLAYER_LOGOUT", "UNIT_SPELLCAST_START", "UNIT_SPELLCAST_SUCCEEDED", "UNIT_SPELLCAST_FAILED",
-    "UNIT_SPELLCAST_INTERRUPTED", "LOOT_READY", "LOOT_OPENED" }) do f:RegisterEvent(e) end
+    "UNIT_SPELLCAST_INTERRUPTED", "LOOT_READY", "LOOT_OPENED", "LOOT_CLOSED", "BAG_UPDATE_DELAYED" }) do f:RegisterEvent(e) end
 f:SetScript("OnEvent", function(_, ev, a1, a2, a3)
     if ev == "PLAYER_LOGIN" then DB(); return end
     if ev == "PLAYER_LOGOUT" then BuildExport(); return end
-    if ev == "LOOT_READY" or ev == "LOOT_OPENED" then OnLoot(); return end
+    if ev == "LOOT_READY" or ev == "LOOT_OPENED" then
+        local w = S.waiting                           -- 1.1: offene Zählung der vorigen Entzauberung zuerst abschliessen
+        if w then S.waiting = nil; Count(w.p, w.mats, FindGone(w.p.bags)) end
+        OnLoot(); return
+    end
+    if ev == "LOOT_CLOSED" or ev == "BAG_UPDATE_DELAYED" then if S.Try then S.Try() end return end
     if a1 ~= "player" then return end
     -- Classic: unit, castGUID, spellID
     local spellID = tonumber(a3)
