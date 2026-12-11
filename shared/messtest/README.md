@@ -180,3 +180,8 @@ Test: `lua5.1 shared/messtest/GSSalvagerMess/test_gssalvagermess.lua shared/mess
 (ohne/mit Buff, Beute vor SUCCEEDED, Tasche später aktualisiert, Abbruch/Monster-Beute, Waffe/Blau/Band 1, Buff über Namen,
 Zusammenfassung/Export, Befehle/Globale, Zufallslauf 2000). Gegenproben: falsche Aura-ID ohne Namensregel -> rot; ohne
 Nachsehen der Tasche -> 2 rot. addon_check: OK (nur Hinweise gemeinsame Dateien – Messwerkzeug, nicht veröffentlicht).
+
+### GSSalvagerMess 1.1 (11.12. 22:19, aus Protokoll 21:59)
+- Befund 1.0: alle 141 Entzauberungen als "?:?:?" – in Forever verschwindet das Teil erst, wenn das Beute-Fenster zu ist. 1.1 sucht das Teil bis 10 s
+  (LOOT_CLOSED, BAG_UPDATE_DELAYED, alle 0,5 s) und schliesst eine offene Zählung ab, wenn die nächste Beute kommt. Tests 21/21; Gegenprobe 1.0: 2 rot.
+- Aura 1283701 heisst im Spiel "Verbesserte Entzauberung" (erkannt).
