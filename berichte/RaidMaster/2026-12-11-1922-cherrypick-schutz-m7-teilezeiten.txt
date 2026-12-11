@@ -1,0 +1,26 @@
+Bericht RaidMaster-Sitzung · 11.12.2026 · Cherry-pick SCHUTZ-M7-1 + Teile-Zeiten Wächter-Training
+Status: umgesetzt, zur Prüfung.
+
+1) SCHUTZ-M7-1 auf main (Abnahme Supervisor 19:08)
+- cherry-pick -x 7ac5cbd1 -> main 2457787a.
+- Diff RaidMasterUploader/ gegen den angenommenen Stand 7ac5cbd1: leer.
+- Suite ohne __pycache__: 763 bestanden, 31 Subtests.
+- Gesicherter Push: zwischen Test und Push keine Änderung an RaidMasterUploader/ oder .github/ auf origin/main.
+- Pin-Vorschlag: ahledger.yml -> 2457787a (Rückweg 8a71fb73). training.yml bleibt.
+- Erwartete Protokollzeile im ersten Lauf: "Gehirn: SCHUTZ-M7-1 aktiv – 2 Gewicht(e) …".
+- Prüfstein "dicht neu ≈ alt" belege ich nach 2 gereiften Runden; Items mit eigenen Scans (mit_e6/mit_e15) weise ich getrennt aus.
+
+2) Teile-Zeiten Wächter-Training (erster Lauf mit a2a2b3fd: 11.12. 17:37 UTC, Modus wechsel)
+  Teil               Sekunden   Speicher (MB, Höchststand bis dahin)
+  vorlauf               2,3        32
+  uploads               4,8       157
+  reihen_und_lernen    57,7       203
+  schiedsrichter        4,8       203
+  Summe                69,6  = dauer_s 69,6 (geht auf); speicher_mb 203.
+- Umfang: 7537 Items, 110 Blöcke, 208'163 Lern- und 79'237 Prüfpunkte.
+- Lesart: 83 % der Zeit steckt in "reihen_und_lernen". Uploads + Schiedsrichter zusammen 9,6 s.
+  Der Sprung auf 157 MB kommt in "uploads" (Verdacht, zu messen: Zwischenspeicher der echten Käufe/Upload-Texte).
+- Vergleich frühere Läufe ohne Teile: 86,8 s/199 MB, 47,5 s/179 MB, 67,4 s/190 MB. Ein Lauf mit Teilen ist zu wenig für eine Aussage
+  über einen Trend; ich berichte nach weiteren 3 Läufen Median je Teil.
+
+Weiter: MARKT-HORDE-EU1 (Prüfzweig pruefung/markt-horde-eu).

@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 11.12.2026 19:02 · Uploader 2.3.45 · main a2a2b3fd · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 8a71fb73, training 7de47e97 · zur Abnahme: schutz-m7 7ac5cbd1, allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+## Stand 11.12.2026 19:22 · Uploader 2.3.45 · main 2457787a (SCHUTZ-M7-1) · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 8a71fb73 (Vorschlag 2457787a), training 7de47e97 · zur Abnahme: allianz-tabellen 5b03ee66, prognose3 3e48f758 · PREIS-DB1 angenommen
+- 11.12.2026 1 SCHUTZ-M7-1 angenommen, cherry-pick 2457787a auf main; Teile-Zeiten WT berichtet (69,6 s, 83 % reihen_und_lernen).
 - 11.12. 19:02 Bericht 1902: SCHUTZ-M7-1 b) umgesetzt, zur Prüfung (pruefung/schutz-m7 7ac5cbd1). Dichte Items = mb (MdAPE = alt); im Spiel ändern sich 2611/3000 Werte, Median |Δ| 14,8 %. Pin-Vorschlag nur ahledger.yml.
 - 11.12. 18:27 Bericht 1827 DRINGEND: Schutzregel Prüfstein AHledger greift (3 Runden einzeln MdAPE schlechter).
   - Ursache belegt: Betrieb w = [0,1 mb, 0, 0,9 m7]; m7 hinkt dem steigenden Markt nach (vor allem gear2/ohne in 1g–10g). Nachbau = Prüfstein.
@@ -8,13 +9,13 @@
 - 10.12. 19:49 WT-ZEITEN auf main (eingesetzt 11.12. 18:17).
 
 ## Gerade in Arbeit
-- Teile-Zeiten aus dem ersten Wächter-Training-Lauf mit a2a2b3fd.
+- MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu.
 
 ## Nächste Schritte (Reihenfolge)
-1. Teile-Zeiten aus dem ersten Lauf mit a2a2b3fd berichten.
+1. Prüfstein nach Pin 2457787a: dicht "neu ≈ alt" nach 2 gereiften Runden (mit_e6/e15 getrennt).
 2. MARKT-HORDE-EU1: FEST-Liste, Verlauf, Geschichte; Nachweis "nicht in Training/Prüfmenge/Prüfsteinen"; Platz und Tempo.
 3. Plan c) (rollende Prüfmenge 2 Tage zusätzlich zu V1) – nur Plan.
-4. Nach Abnahme schutz-m7: cherry-pick auf main; Prüfstein dicht "neu ≈ alt" in 2 Runden nachsehen.
+4. Teile-Zeiten WT: Median je Teil nach 3 weiteren Läufen.
 5. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1.
 6. Bei der nächsten Änderung an historie.yml: Kommentar AHLEDGER_KEY berichtigen (KOMMENTAR-SCHLÜSSEL1) – kommt mit MARKT-HORDE-EU1.
 
