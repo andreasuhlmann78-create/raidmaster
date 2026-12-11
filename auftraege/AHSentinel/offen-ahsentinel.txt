@@ -7,6 +7,11 @@
  - Reihenfolge: Messversion EK-LIVE1 -> Umbau EK-LIVE1 -> erst danach 0.65.639/0.65.640 (FARM). Kein Warten: Messversion jetzt bauen, Umbau (a)(b)(c)(e) parallel vorbereiten,
    (d) Sortierung/Vorfilter nach den Messwerten.
 
+AUFTRAG TT-PROZENT1 (NIEDRIG, ERST NACH EK-LIVE1; Entscheid Nutzer 11.12.2026 21:20, Supervisor 21:20): Gewinn-Zeile im Tooltip zusätzlich mit Prozent:
+ "Gewinn: +2s 47c / Stück (+16 %)" – Prozent = Gewinn / Kaufpreis, ganze Zahl, abgerundet; Rechenzeile darunter bleibt. Farbe UNVERÄNDERT: grün ab +1c (Nutzer: "das ist richtig,
+ das soll so sein"), rot darunter – KEINE Färbung nach der 20-%-Grenze. Gilt für alle Stellen mit dieser Zeile (TT:ProfitLine/AddProfitLine), Händler-Zeile ebenso.
+ Test + Gegenprobe (15s Preis, Wert 17s47 -> "+16 %"; Preis 0 -> keine Prozent; Verlust -> negative Prozent rot).
+
 BEFUND FEHLBESTAND-DE1 (MITTEL, nach EK-LIVE1; Supervisor 11.12.2026 21:14): Bild Nutzer 21:13 (0.65.638, Ratchet, Entzaubern-Fenster "noch 64"):
  Chat "Buchhaltung: 1× Kleiner leuchtender Splitter als Fehlbestand ausgebucht (nicht in Taschen, Bank, Post, Auktionen …)". Nutzer 21:14: "nein, ich habe ihn bekommen beim Dissen"
  – der Splitter war gerade aus einer Entzauberung gekommen und ist in der Tasche. -> Falsche Ausbuchung. Verdacht (zu belegen): BK:CorrectStock (Books.lua ~1285) läuft
