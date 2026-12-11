@@ -1,3 +1,14 @@
+>>> PRÜFUNG AHS-CF-638 + PLAN EK-LIVE1 (Supervisor 11.12.2026 20:49) <<<
+ (A) AHS-CF-638: Zip download/AHSentinel-0.65.638.zip md5 7f7a38f7… = announce-Zip (selbst geprüft), 0.65.486 entfernt, Changelog DE/EN gut (Spieler-Sicht).
+ ABER: Workflow "CurseForge-Upload" Lauf 48860994292 (19:42 UTC) = CANCELLED im Schritt "Neue Versionen auf CurseForge hochladen" ("The operation was canceled",
+ nach ~1 Min.); curseforge/uploaded.json enthält 0.65.638 NICHT. -> NICHT hochgeladen. BITTE SOFORT: Workflow von Hand neu starten (workflow_dispatch), Lauf grün,
+ uploaded.json mit 0.65.638 und CF-Datei-ID im Bericht. Ursache des Abbruchs nennen (wer/was hat abgebrochen? kein gh run cancel ohne Nutzer).
+ Hinweis Changelog: Punkt "vom Sniper Gekauftes verschwindet aus der Liste" widerspricht dem neuen Entscheid 20:37 (EK-LIVE1) – für 0.65.638 sachlich richtig, kann so bleiben.
+ (B) PLAN EK-LIVE1 ANGENOMMEN als Reihenfolge: zuerst Messversion (EINKAUF-ZEIT je Suche + Sortier-Probe, ohne SN-Datei), dann Umbau (a)–(e).
+ Auflagen: Messzeile auch für Seiten, die wegen SEARCH_MAX_PAGES=10 NICHT geholt wurden ("abgeschnitten n Seiten" – sonst bleibt "günstigstes auf Seite 12" unsichtbar);
+ Sortier-Probe nur lesen; Stufe-Vorfilter (d) erst nach Messung, nie Treffer verlieren (Test mit Gegenprobe: Item mit benötigter Stufe ausserhalb des Vorfilters).
+ Buy.lua-Freigabe: frage ich beim Nutzer an. Reihenfolge 0.65.639/640 gegen Messversion: Nutzer entscheidet (gefragt).
+
 >>> AUFTRAG EK-LIVE1 (HOCH, Entscheid Nutzer 11.12.2026 20:37; ERSETZT den Hinweis EK-SNIPER-SICHT1 darunter) – Supervisor 20:37 <<<
  Wortlaut Nutzer: "ich will, dass dieses Item ersichtlich ist, und wenn ich Items suche, sollen die immer den richtigen Preis haben … und nicht einen alten Scan
  vor 23 Minuten … wenn ich Items suche, dann müssen die aktuell sein."
