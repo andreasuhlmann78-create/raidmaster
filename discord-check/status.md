@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-10T21:17:44Z (Commit e348a26), Server: Alpine Vanguard
+Geprüft: 2026-12-11T20:17:41Z (Commit 2a8c2fa), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -10,34 +10,34 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ✅ ok | AHSentinel | 0.65.486 | #ahsentinel | 2026-12-01 17:08 UTC | 9 Tage |
-| ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 12 Tage |
+| ✅ ok | AHSentinel | 0.65.638 | #ahsentinel | 2026-12-11 20:04 UTC | 35 Min. |
+| ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 13 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
 
 | | Datei | Kanal | Abdeckung | seit Push |
 |---|---|---|---|---|
-| ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 17 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 31 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.638.md | #ahsentinel | 100 % | 2 Tage |
-| ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 36 Tage |
-| ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 7 Std. |
-| ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 36 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.113.md | #buffsentinel | 100 % | 2 Tage |
-| ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 28 Tage |
-| ✅ ok | guildsentinel__guildsentinel-0.9.67.md | #guildsentinel | 100 % | 2 Tage |
-| ✅ ok | hyjal-taktik__uebersicht-1.2.md | #hyjal-taktik | 100 % | 7 Std. |
-| ✅ ok | levelpilot__levelpilot-3.13.42.md | #levelpilot | 100 % | 2 Tage |
-| ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 22 Tage |
-| ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 39 Tage |
-| ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 37 Tage |
-| ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 43 Tage |
-| ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 44 Tage |
-| ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 27 Tage |
-| ✅ ok | professionsentinel__professionsentinel-0.9.107.md | #professionsentinel | 100 % | 2 Tage |
-| ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 12 Tage |
-| ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 38 Tage |
-| ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 2 Tage |
+| ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 18 Tage |
+| ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 32 Tage |
+| ✅ ok | ahsentinel__ahsentinel-0.65.638.md | #ahsentinel | 100 % | 3 Tage |
+| ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 37 Tage |
+| ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 30 Std. |
+| ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 37 Tage |
+| ✅ ok | buffsentinel__buffsentinel-0.9.113.md | #buffsentinel | 100 % | 3 Tage |
+| ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 29 Tage |
+| ✅ ok | guildsentinel__guildsentinel-0.9.67.md | #guildsentinel | 100 % | 3 Tage |
+| ✅ ok | hyjal-taktik__uebersicht-1.2.md | #hyjal-taktik | 100 % | 30 Std. |
+| ✅ ok | levelpilot__levelpilot-3.13.42.md | #levelpilot | 100 % | 3 Tage |
+| ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 23 Tage |
+| ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 40 Tage |
+| ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 38 Tage |
+| ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 44 Tage |
+| ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 45 Tage |
+| ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 28 Tage |
+| ✅ ok | professionsentinel__professionsentinel-0.9.107.md | #professionsentinel | 100 % | 3 Tage |
+| ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 13 Tage |
+| ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 39 Tage |
+| ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 3 Tage |
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
