@@ -1,0 +1,13 @@
+AHSentinel 0.65.644 – EK-LIVE1 Punkt 13 für das moderne AH (WoW Forever) – umgesetzt, zur Prüfung
+Zeit 00:26 (Europe/Zurich, 12.12.). Projekt-Sitzung AHSentinel. Auf 0.65.643 aufgebaut. Startdatei unverändert (md5 7594111d).
+Zip md5 19c3aa96. addon_check OK. Kein Gesamttest (Entscheid Nutzer 00:15): gezielt 62 Einkauf-/Suche-Tests auf 644 PASS, s654 in 12 Sprachen PASS.
+SN-Dateien Sniper, UI_Sniper, Watcher, UI_Watcher, Seller byte-gleich mit 0.65.643 (cmp). Geändert: Buy.lua, UI_Buy.lua, Locale (2 Texte in 10 Dateien), CHANGELOG.
+
+Befund Supervisor 23:52 / Bild 23:51 ("157", "46 (6×)"): moderne Browse-Antwort liefert je Item nur minPrice + totalQuantity – die Stückzahl zum Preis ist dort nicht bekannt.
+Umsetzung: (1) Zeilen aus der modernen Browse-Antwort tragen qtyIsTotal; Zelle "157 gesamt" (grau) statt nackter Zahl; Spalten-Tooltip erklärt es.
+ (2) B:NoteQtyAtPrice: Sobald das Item im Detail geladen ist (bestehende Item-Suche des Einkaufs, kein Sniper-/Wächter-Weg, keine zusätzliche Anfrage), übernimmt die Liste die
+ Stückzahl zum günstigsten fremden Sofortkauf-Stückpreis ("16 / 71", gleiche Zahl wie die erste Detailzeile) und diesen Preis.
+Nicht umgesetzt (Plan angenommen 00:07, Kosten zuerst messen): automatische Item-Suche für die obersten sichtbaren Zeilen – jede Item-Suche ist eine Server-Anfrage
+ (gleiche Drossel wie Sniper); ohne Messung riskiere ich, den Sniper auszubremsen. Vorschlag: höchstens die obersten 5 Zeilen, nur bei stehender Liste, je 1 Anfrage/2 s – nach Freigabe.
+Test s654 (neu, modern): Zelle "n gesamt" -> nach Öffnen Stück zum Preis = Detail, Preis = Detail. Gegenprobe 0.65.643: FAIL 4.
+Im Spiel bitte: Rüstung grün – Spalte "Verfügbar" zeigt "n gesamt"; ein Item öffnen, zurück: Zeile zeigt "Stück / gesamt".

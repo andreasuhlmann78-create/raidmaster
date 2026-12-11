@@ -1,11 +1,11 @@
-# Stand 12.12.2026 00:20 · Version 0.65.643 veröffentlicht (EK-LIVE1 (d) Teil 1: Suche bis vollständig statt 10 s, Zip 5a0dc3aa)
+# Stand 12.12.2026 00:26 · Version 0.65.644 veröffentlicht (EK-LIVE1 Punkt 13 modern, Zip 19c3aa96)
 
 ## Gerade in Arbeit
 - EK-LIVE1 (HOCH, Vorrang, Entscheid Nutzer 20:51; Freigabe Buy.lua + UI_Buy.lua; Sniper/Wächter NICHT anfassen).
-- EK-LIVE1 veröffentlicht: 639/642 Messung, 640 nur Live (a/b/c, wirkt modern), 641 Punkt 13 (nur altes AH – modern offen), 643 Suche bis vollständig (60 s).
+- EK-LIVE1 veröffentlicht: 639/642 Messung, 640 nur Live, 641 Punkt 13 altes AH, 643 Suche bis vollständig, 644 Punkt 13 modern ("n gesamt", nach Öffnen Stück/gesamt).
 
 ## Nächste Schritte (Reihenfolge)
-1. Offen EK-LIVE1: Punkt 13 modern (Stück zum Preis über eigene Item-Suche, Kosten messen), iLvl->Stufe-Vorfilter, Anzeige "n geholt, weitere laden". Spieltest 643.
+1. Offen EK-LIVE1: automatische Stückzahl für oberste Zeilen (nach Freigabe/Messung), iLvl->Stufe-Vorfilter, Anzeige "n geholt, weitere laden". Spieltest 643/644.
 2. Nach Abnahme EK-LIVE1 (Nutzer 21:50: Supervisor + Spieltest): DE-UEBERSICHT1 (Plan zuerst) -> TT-PROZENT1 -> FEHLBESTAND-DE1 -> FARM (am 08.12. gebaut: ahsFARM_a/_b, gb/p639a.py, p640a.py, loc639/640.json, Tests s647/s648; neu auf die dann neueste Version).
 3. Danach SALVAGER1, VERKAUFSZEIT1, BP-Punkte, GOLDBILANZ1, Händlerpreis-Widerspruch (offen-ahsentinel.txt).
 
