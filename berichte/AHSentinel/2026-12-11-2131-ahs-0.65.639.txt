@@ -1,0 +1,22 @@
+AHSentinel 0.65.639 – EK-LIVE1 Messversion (Messzeile EINKAUF-ZEIT je Einkauf-Suche, Sortier-Probe nur lesen) – umgesetzt, zur Prüfung
+Zeit 21:31 (Europe/Zurich, 11.12.). Projekt-Sitzung AHSentinel. Auf 0.65.638 aufgebaut (die am 08.12. gebauten FARM-Versionen kommen danach, Entscheid 20:51). Startdatei unverändert (md5 7594111d).
+Zip md5 eeb114fb. FULL 909/2 (911 Läufe = Plan, kein Platzfehler; s647/s648 = Tests der FARM-Versionen, erwartet). SN-Dateien Sniper, UI_Sniper, Watcher, UI_Watcher, Seller byte-gleich mit 0.65.638 (cmp). Buy.lua geändert (Freigabe Nutzer 20:51).
+Geändert: Buy.lua (B:MeasureTick/MeasureEnd/MeasureKind/SortApi, ein pcall-Aufruf im Einkauf-Ticker NACH Poll/TryStart), LegacyAH.lua (AH.BrowsePageStats, nur lesen),
+  Diag.lua (EINKAUF-ZEIT auch ohne Entwicklermodus), CHANGELOG. Keine Locale-Texte (Messzeile deutsch, wie alle Messzeilen).
+Verhalten: nichts geändert – Suche, Anfragen, Drossel, OthersBusy, Sniper und Wächter unverändert (nur gelesen: B.search, B.partial, B.results, Seiten der Legacy-Suche).
+
+Messzeile (je Suche, beim Ende oder Ablösen):
+ "Art <Name|Kategorie+iLvl+Qualität+Stufe|alles> · 1. Live-Zeile x s (besteht auch den iLvl-Filter der Liste) · Scan-Zeile x s · Ende x s (fertig|abgelöst|AH zu) ·
+  Seiten geholt/gesamt (abgeschnitten n) · Ø x s je Seite · Angebote geholt von <Server gesamt> · Live-Zeilen n, Scan-Zeilen n · günstigstes auf Seite p (unter Seite 0) ·
+  Seite 0 aufsteigend ja|nein (Brüche/Angebote) · Sortier-API <SortAuctionSetSort,…|keine> · altes AH ja|nein". Keine Namen, keine Item-IDs.
+ Auflage Supervisor erfüllt: "abgeschnitten n" = Seiten laut Server minus geholte (MAX_PAGES 20 im Einkauf).
+Beispiel aus dem Nachbau (Server sortiert nach Qualität, nicht nach Preis; 3 s Sperre je Seite): "Art Qualität · 1. Live-Zeile 0.5 s · Ende 22.4 s (fertig) · Seiten 8/8
+ (abgeschnitten 0) · Ø 2.8 s je Seite · Angebote 359 von 359 · Live-Zeilen 108 · günstigstes auf Seite 7 (unter Seite 0) · Seite 0 aufsteigend nein (24 Brüche / 50)".
+ -> Verdacht, im Spiel zu messen: Forever liefert ebenso unsortiert; dann steht das günstigste oft auf einer späten Seite, und bei > 20 Seiten fehlt es ganz.
+
+Test s649 (neu): PASS 20/20, 12 Sprachen PASS. Gegenprobe 0.65.638: FAIL 13 (keine EINKAUF-ZEIT-Zeile). Bestehende Einkauf-Tests s11_buy_switch_fast, s12_bid_deals_legacy PASS.
+Im Spiel bitte (ein Durchgang reicht, Werte kommen mit dem Upload): Kaufen › Einkauf (1) Rüstung iLvl 46–50 grün, (2) Rüstung iLvl 31–35 grün, (3) Rüstung ohne Filter,
+ (4) Name "Grüne Eisenarmschienen" – je Suche bis "fertig" warten. Danach Plan (d) mit Zahlen.
+Nächste Version 0.65.640: Umbau (a) nur Live-Zeilen, (b) kein stilles Ausblenden nach Sniper-Kauf, (c) Zwischenspeicher 30 s – vorbereitet.
+CurseForge 0.65.638: Lauf 48860994292 wurde von DIESER Sitzung abgebrochen (gh run cancel 20:42), weil der Nutzer 20:42 schrieb "nicht den psuh sondern den auftrag..".
+ Nichts hochgeladen. Neustart nur mit ausdrücklichem Ja des Nutzers im Chat (gefragt 20:55).

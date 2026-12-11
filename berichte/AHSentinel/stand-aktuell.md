@@ -1,24 +1,25 @@
-# Stand 08.12.2026 19:12 · Version 0.65.638 veröffentlicht (FULL 908/2 [s647/s648 = Tests von 639/640], Zip 7f7a38f7) · DAUERBETRIEB1 BEENDET (Nutzer 19:06)
+# Stand 11.12.2026 21:31 · Version 0.65.639 veröffentlicht (EK-LIVE1 Messversion, FULL 909/2 [s647/s648 = FARM], Zip eeb114fb)
 
 ## Gerade in Arbeit
-- Nichts. Ende DAUERBETRIEB1 (Entscheid Nutzer 19:06 "Version noch bringen und dann mal schlafen gehen"): 0.65.638 fertig veröffentlicht, beide internen Wecker gelöscht.
-- Heute veröffentlicht, zur Prüfung: 0.65.637 (GetItemInfo-Rückfall 7 Stellen, s645), 0.65.638 (633d verkaufte Auktion aus "Unterwegs", 633e Beste Beute mit Kupfer/Händler, s646).
+- EK-LIVE1 (HOCH, Vorrang, Entscheid Nutzer 20:51; Freigabe Buy.lua + UI_Buy.lua; Sniper/Wächter NICHT anfassen).
+- 0.65.640 Umbau (a) nur Live-Zeilen, (b) kein stilles Ausblenden nach Sniper-Kauf, (c) Zwischenspeicher 30 s: Patch gb/pek2.py vorbereitet, noch nicht gebaut/getestet.
 
-## Nächste Schritte (Reihenfolge) – erst wenn der Nutzer wieder anstösst
-1. 0.65.639 FARM-AFK1: gebaut (Arbeitsordner, p639a.py + loc639.json auf Kopie 638), Test s647 im Repo (Zweig ahs-tests-vorab). Noch NICHT getestet:
-   s647 + Gegenprobe 638, alle Farm-Tests (s554/s621 …) auf die IDLE-Änderung 300 -> 1800 s prüfen, FULL, veröffentlichen.
-2. 0.65.640 FARM-EP1: gebaut (p640a.py + loc640.json auf Kopie 639; Leiste 6 Teile, "22 k EP/Std", Standardbreite 680, Messzeile FARM-EP), Test s648 im Repo. Noch NICHT getestet.
-   Hinweis: Arbeitsordner /tmp gehen bei neuer Sitzung evtl. verloren -> Patches neu anwenden (Skripte nur im Arbeitsordner; Inhalt in Bericht 0.65.638 nicht enthalten).
-3. Händlerpreis-Widerspruch (NIEDRIG, Verdacht, zu messen, aus offen 19:06).
-4. Uploads auswerten (AHL-ABSATZ-FILTER ab Tag 3, MA4, EINSTELLEN, TON-WEG, VERKAUF-TEXT, später FARM-EP).
+## Nächste Schritte (Reihenfolge)
+1. 0.65.640 (pek2.py auf Kopie 639): betroffene Tests (Scan-Zeilen, SNIPER-WEG1, Cache 180 s) an den Entscheid anpassen, neue Tests (14s40 -> 17s live; Sniper-Kauf bleibt sichtbar;
+   alter Scan ohne Live-Treffer -> kein Preis), Sniper-/Wächter-Szenarien vorher/nachher gleich, FULL, veröffentlichen.
+2. Messwerte EINKAUF-ZEIT aus dem Upload (Spiel: iLvl 46–50 grün, 31–35 grün, Rüstung ohne Filter, Name) -> Plan (d) Sortierung/Vorfilter an Supervisor, dann bauen; (e) Name exakt.
+3. Danach FARM: am 08.12. gebaute FARM-AFK1/FARM-EP1 (Arbeitsordner ahsFARM_a/_b, gb/p639a.py, p640a.py, loc639/640.json, Tests s647/s648) neu auf die dann neueste Version.
+4. Danach TT-PROZENT1, FEHLBESTAND-DE1, SALVAGER1, VERKAUFSZEIT1, BP-Punkte, GOLDBILANZ1, Händlerpreis-Widerspruch (offen-ahsentinel.txt).
 
 ## Offen beim Nutzer
-- Spieltest pausiert (18:56): Schritte 6–12 am nächsten Spieltag, mit der neuesten abgenommenen Version.
-- CurseForge: Entscheid 18:50 heute nichts; nächster Termin nach Spieltest, nur mit OK.
+- CurseForge 0.65.638: Lauf 20:42 von dieser Sitzung abgebrochen (Nutzer "nicht den psuh sondern den auftrag"). Zip liegt in download/. Neustart nur mit Ja im Chat (gefragt).
+- Spiel: 4 Einkauf-Suchen mit 0.65.639 für die Messung. Spieltest 6–12 offen.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 08.12. 19:06 Ende DAUERBETRIEB1. 18:50 CurseForge heute nichts. 18:56 Spieltest pausiert. 17:53 Wunsch EP/Std (FARM-EP1). 16:49 FARM-AFK1.
+- 11.12. 20:16 CF 0.65.638 sofort; 20:37/20:38/20:40 EK-LIVE1 (nur Live-Preise, schnellster Weg, günstigstes zuerst, breite Suche gleich schnell); 20:42 "nicht den push sondern den Auftrag";
+  20:51 Suche Vorrang, Freigabe Buy.lua/UI_Buy.lua, Sniper/Wächter unberührt; 21:20/21:23 TT-PROZENT1.
 
 ## Wichtig zu wissen
-- FULL nur mit run_in_background + timeout 7200000; vorher /tmp/tmp.* löschen (Platte voll am 08.12. 18:25, FULL 638 wiederholt); danach Läufe = PLAN und "No space" = 0 prüfen.
-- Startdatei unverändert (md5 7594111d). SN-Freigaben verbraucht; Seller.lua bleibt unverändert (Verkaufsmuster erst mit Freigabe).
+- FULL nur mit run_in_background + timeout 7200000; vorher /tmp/tmp.* löschen; danach Läufe = PLAN und "No space" = 0 prüfen.
+- Altes AH (Forever): Seiten nicht nach Preis (Verdacht, Messung läuft), Sperre ~3 s je Seite, Einkauf holt höchstens 20 Seiten.
+- Startdatei unverändert (md5 7594111d). Seller.lua unverändert.
