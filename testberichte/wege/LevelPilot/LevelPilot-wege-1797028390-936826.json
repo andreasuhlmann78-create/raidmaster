@@ -1,0 +1,133 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1797028390-936826",
+ "kind": "wege",
+ "npc": [],
+ "time": 1797028390,
+ "version": "3.13.42",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 2,
+     "p": [
+      53.2,
+      64.7,
+      52.5,
+      65.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 10,
+     "p": [
+      51.1,
+      69.4,
+      52,
+      68.3,
+      52.5,
+      67,
+      52.6,
+      65.8,
+      53.6,
+      64.6,
+      54.1,
+      63.8,
+      54.9,
+      62.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 4,
+     "p": [
+      53.7,
+      64.6,
+      54.3,
+      64
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 1,
+     "p": [
+      52.2,
+      66.8,
+      51.4,
+      66.7,
+      52.5,
+      65.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 4,
+     "p": [
+      55.5,
+      63.2,
+      54.3,
+      64
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 1,
+     "p": [
+      53.7,
+      64.6,
+      53.2,
+      64.7
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
