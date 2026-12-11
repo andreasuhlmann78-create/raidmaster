@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 12.12.2026
 
+- 00:21 Entzaubern-Kauf: Mindestrendite 20 % muss einstellbar sein (eingestellte Stufe gilt, kleinste 20 %); hebt die feste 30-%-Untergrenze DE30/DE30b auf, wenn tiefer eingestellt. 10c je Teil und 10-%-Abschlag bleiben. -> DE-ROI20
 - 00:15 AHS Suche-Umbau: "nicht wieder tottesten" – nur Tests der geänderten Stellen + addon_check, dann veröffentlichen; Spieltest macht der Nutzer.
 ## 11.12.2026
 - 23:29: Messversion 2 (EK-LIVE1) schnell bauen, nur gezielte Tests (kein stundenlanger Voll-Lauf), solange nur die Messzeile geändert wird.

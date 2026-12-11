@@ -1,3 +1,13 @@
+>>> DE-ROI20 – Entzaubern: 20 % Mindestrendite einstellbar (Nutzer 12.12. 00:21, Bild 0.65.642; Supervisor 00:22) <<<
+ Nutzer: "man kann nur 30% eintragen..ich will dass 20% auch möglich sind zum einstellen".
+ Ursache belegt (Code 0.65.642): DEBuy.lua DB:DEMinRoi() = max(MinRoi, A.DE_MIN_GAIN or 30) – ohne itemID immer 30; Knopf "Rendite ab %d %%"
+ zeigt DEMinRoi() -> Stufen 10/20 (ROI_STEPS) wirken nie, Knopf springt scheinbar nur 30/50/100. Tooltip "Kleinste Stufe 10 %" stimmt damit nicht.
+ Vorgabe: Die eingestellte Stufe gilt, kleinste einstellbare Stufe 20 % (ROI_STEPS = 20, 30, 50, 100). Damit ist die feste 30-%-Untergrenze (DE30/DE30b)
+ für den Kauf zum Entzaubern durch den Nutzer AUFGEHOBEN, soweit er tiefer einstellt. Bleibt: 10c Mindestgewinn je Teil, 10-%-Abschlag unter 10 echten
+ Entzauberungen. Gleiche Grenze überall (Einkauf, Markt > Entzaubern, Tooltip, Wächter-Meldung "Entzaubern lohnt" – nur Anzeige/Grenze, Wächter-Logik nicht anfassen).
+ Tooltip-Text anpassen (DE/EN). Test: Knopf 20 -> Teil mit 25 % Rendite erscheint, mit 15 % nicht; Gegenprobe mit 30. Klein – darf mit der nächsten Version
+ mit (Suche hat Vorrang), nicht tottesten.
+
 >>> ENTSCHEID NUTZER 12.12. 00:15: "aber bitte nicht wieder tottesten" <<<
  Für den Suche-Umbau: nur die eigenen Tests der geänderten Stellen (Suche/Einkauf) + addon_check, dann sofort veröffentlichen.
  KEINE stundenlangen Gesamt-Testläufe. Der echte Test ist der Spieltest des Nutzers. (Supervisor 00:15)
