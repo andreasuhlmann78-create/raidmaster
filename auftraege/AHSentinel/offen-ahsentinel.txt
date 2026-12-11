@@ -1,3 +1,6 @@
+NACHTRAG SALVAGER1 (Supervisor 11.12.2026 19:53): Web-Recherche der Homezugriff-Sitzung: Buff ist eine CHANCE auf Bonus ("chance of bonus disenchanting output
+ is increased"), Aura-ID 1283701 "Boosted Disenchanting" (Quelle: Issue eines Fremd-Addons, nicht Blizzard). Community-Wert 50 %, ein Addon-Autor sah ~1/3 – beides unbelegt.
+ Messen: je Entzauberung festhalten, ob Aura 1283701 aktiv war (UnitAura/AuraUtil – Forever-tauglich prüfen), mit/ohne getrennt zählen; Splitter-Bonus und "nur grün" mitprüfen.
 MESSAUFTRAG SALVAGER1 (NIEDRIG, erst nach dem Neustart, Supervisor 11.12.2026 19:39; Anlass: Nutzer sah ein Video): Lagerfeuer-Objekt "Arcane Salvager"
  (Verzauberkunst 140+) soll laut Video 15 Min. lang +1 Staub bzw. +1 Essenz je Entzauberung geben, nur bei grünen Teilen, nicht bei Splittern; Abklingzeit 1 Std.
  ALLES VERMUTET. Messen nach wirtschaft-forever.md §0 (3 Messungen): Entzauberungen mit/ohne Buff je Stufenband zählen (deLog, Buff-Name im Protokoll), offen: Abklingzeit
