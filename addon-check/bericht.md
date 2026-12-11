@@ -6,7 +6,7 @@ Tests der gemeinsamen Datei: bestanden 30/30 Prüfungen bestanden; GoldSentinelG
 Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 
 ## AHSentinel-0.65.486.zip: FEHLER
-- **FEHLER** Version 0.65.486 ist NIEDRIGER als schon veröffentlichte 0.65.640 (Discord (announce/)). Neue Version muss höher sein als 0.65.640, sonst bekommen Spieler das Update nicht.
+- **FEHLER** Version 0.65.486 ist NIEDRIGER als schon veröffentlichte 0.65.641 (Discord (announce/)). Neue Version muss höher sein als 0.65.641, sonst bekommen Spieler das Update nicht.
 
 ## BuffSentinel-0.9.104.zip: OK (1 Warnungen)
 - **WARNUNG** Version 0.9.104 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 0.9.113 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
@@ -25,7 +25,7 @@ Lua-Syntaxprüfung mit: lupa (Lua 5.1)
 ## ThreatSentinel-2.5.34.zip: OK (1 Warnungen)
 - **WARNUNG** Version 2.5.34 in download/ ist die angenommene stabile Version – Discord hat schon die Testversion 2.5.35 (gewollt, DL-ABN 27.11.: download/ erst nach Annahme)
 
-## ahsentinel__ahsentinel-0.65.640.AHSentinel.zip: OK
+## ahsentinel__ahsentinel-0.65.641.AHSentinel.zip: OK
 
 ## guildsentinel__guildsentinel-0.9.67.GuildSentinel.zip: OK
 
