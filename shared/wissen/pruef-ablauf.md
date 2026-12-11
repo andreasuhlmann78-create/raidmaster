@@ -105,6 +105,7 @@ dann Messauftrag statt Regel.
   ergänzen (Abschnitt E), damit er nicht wieder durchrutscht.
 
 ## E. Prüfregeln aus Fehlern (fortlaufend)
+- 11.12. 18:41 Gehirn-Gewicht 0,9 auf m7 wurde am 07.12. nach Regel E übernommen, geprüft nur auf der festen Prüfmenge V1 (03.–05.12., ruhig, kurzes m7-Fenster); ab 08.12. hinkt m7 im bewegten Markt -> Prüfstein AHledger 3 Runden schlechter. REGEL: Jede Übernahme ins Gehirn zusätzlich auf einer ROLLENDEN Prüfmenge (letzte 2 Tage) prüfen; feste Prüfmenge allein genügt nicht. Prüfstein-Runden auch EINZELN ansehen, nicht nur den Gesamtwert.
 - 01.12.2026 (Nachtrag W2-E 04:08, falsch "Forever verlangt ohnehin 1s"): Bevor eine Spielregel als geltend in einen Auftrag geht, in wirtschaft-forever.md prüfen, ob dort ein offenes "nachmessen"/"angekündigt" steht, und die Messfelder der Addons in den Spieldaten lesen (z. B. AHS db.minDeposit). Angekündigte Regeländerungen nach dem Datum aktiv nachmessen, nicht liegen lassen.
 - 23.11. Lua-Fehler "Märkte vereinen" (G2) lief seit 21.11. 34× im Protokoll, ohne dass eine Prüfung ihn meldete. REGEL: bei JEDER Prüfung
   alle FEHLER-Zeilen aller Diagnosen seit der letzten geprüften Version zählen (grep " FEHLER "), jede Art einem Auftrag zuordnen.

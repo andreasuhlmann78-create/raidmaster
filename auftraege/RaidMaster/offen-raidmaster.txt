@@ -1,3 +1,17 @@
+>>> SOFORT: SCHUTZ-M7-1 (HOCH, Supervisor 11.12.2026 18:41, auf Bericht 1827) <<<
+ Bericht 1827 ANGENOMMEN. Selbst nachgeprüft: training.json (Zweig training) betrieb.w = [0,1, 0, 0,9], lagen duenn [0,1, 0,9, 0], mittel [1, 0, 0] – stimmt.
+ Journal (Zweig verlauf, auswertung/gehirn-ahl-journal.json.gz, "gemessen") selbst ausgezählt: MdAPE neu/alt 09.12. 20:43 22,3/21,4 · 10.12. 05:00 18,7/15,6 ·
+ 10.12. 11:11 17,6/17,4; ±20 % 10.12. 05:00 52,0/56,3 – deckt sich mit deiner Tabelle. Schutzregel (Entscheid Nutzer 08.12. 11:25) greift: 3 Runden einzeln schlechter.
+ ENTSCHEID SUPERVISOR: Weg b) als Schutz SOFORT bauen – Lage "dicht" (und jede Gruppe, deren Gewicht m7 > 0 hat) auf "Preis bleibt" w = [1, 0, 0], bis c) abgenommen ist.
+ Lagen/Gruppen ohne m7 (duenn [0,1, 0,9, 0], mittel [1, 0, 0]) bleiben unverändert. Weg a) NICHT (Nachbau gemischt).
+ Vorgaben b): (1) kleinste Änderung (Schalter/Wert, kein Umbau), Training darf den Schutz NICHT überschreiben, solange er an ist (Test + Gegenprobe: Training mit
+ m7-Kandidat -> Betrieb bleibt [1,0,0]). (2) Nachweis vorher/nachher am Nachbau der 4 Runden: dichte Items = mb (MdAPE = alt). (3) Param.lua/Startpreise: welche Items
+ ändern sich im Spiel und um wie viel (Anzahl, Median der Änderung) – nur Zahlen. (4) Branch pruefung/schutz-m7, Bericht, Pin-Vorschlag (training.yml/ahledger.yml).
+ Prüfstein läuft weiter und muss danach "neu = alt" für dicht zeigen.
+ Danach Plan c) (nicht bauen ohne Abnahme): rollende Prüfmenge (letzte 2 Tage) zusätzlich zur festen V1; Regel E muss auf BEIDEN besser sein; m7 nur bei stabilen Preisen
+ (Regel und Messung vorschlagen). Lücke der festen Prüfmenge als Prüfregel festhalten.
+ Reihenfolge: SCHUTZ-M7-1 b) -> Teile-Zeiten WT -> MARKT-HORDE-EU1 -> Plan c) -> PREIS-DB1 Schritt 3.
+
 EINGESETZT a2a2b3fd + BEOBACHTUNG PRÜFSTEIN 11.12. (Supervisor 11.12.2026 18:17):
  (A) waechter_training.yml -> a2a2b3fd (Rückweg ecacd50b). Diff f8785922..a2a2b3fd in RaidMasterUploader/ leer (selbst geprüft). Bitte Teile-Zeiten aus dem ersten Lauf berichten.
  (B) Protokoll AHledger zentral 11.12. ~17 UTC selbst gelesen (deine Herleitung aus meta stimmt in der Richtung): 12 Runden, 85 563 Fälle: MdAPE alt 15,4 / neu 15,4 % (GLEICH,
