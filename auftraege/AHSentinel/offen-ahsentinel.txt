@@ -1,3 +1,11 @@
+>>> PRÜFUNG 0.65.643 + 0.65.644 (Supervisor 00:31, kurz – Nutzung knapp) <<<
+ Berichte gelesen. Selbst: SN-Dateien Sniper/UI_Sniper/Watcher/UI_Watcher/Seller in 644 byte-gleich mit 642 (cmp). Buy.lua: SEARCH_HARD_MAX 60, MODERN_MAX_PAGES 60,
+ Ende bei vollständig / 3 s Ruhe / Seitengrenze – entspricht Vorgabe (3). Angenommen vorbehaltlich Spieltest. Punkt 13 modern: "n gesamt" + Stück zum Preis nach Öffnen
+ angenommen; automatische Item-Suche für die obersten Zeilen: Vorschlag (höchstens 5 Zeilen, stehende Liste, 1 Anfrage/2 s) FREIGEGEBEN, aber erst nach Messung, ob der
+ Sniper dabei Runden verliert (Messzeile).
+ Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
+ Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
+
 >>> ENTSCHEID NUTZER 12.12. 00:27 – DURCHARBEITEN (Supervisor 00:27) <<<
  Nutzer: "er soll durcharbeiten ohne stehen zu bleiben und was fertig ist, ist fertig ... er soll sich aber merken, was gemacht und was nicht ... falls er stehen bleibt wegen der Nutzung".
  Ablauf: Reihenfolge 1 EK-LIVE1 (+DE-ROI20) -> 2 DE-UEBERSICHT1 -> 3 TT-STAPELWERT1 -> 4 TT-PROZENT1 (3+4 gern in EINE Version) -> 5 FEHLBESTAND-DE1 -> FARM.
