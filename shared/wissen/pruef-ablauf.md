@@ -51,6 +51,22 @@ Spieler-Verständnis?). Dann als Auftrag freigeben und dem Nutzer kurz melden. R
 Widerspruch zu einem Entscheid, neuer Grundsatz/neue Richtung, spürbare Kosten (Nutzung). Nie raten, wo eine Messung fehlt:
 dann Messauftrag statt Regel.
 
+## A0. Ausreden -> Gegenregel (übernommen 12.12. 00:19, Vorschlag Homezugriff 12.12. 00:18; nur Idee, kein Plugin)
+Vor jedem Bericht/jeder Abnahme kurz durchgehen – gilt für Prüf-Sitzung UND Projekte:
+| Ausrede | Gegenregel |
+|---|---|
+| "Zu klein für Test/Beschreibung." | Gilt trotzdem; 5 Zeilen reichen, 0 nicht. |
+| "Fertig." / "Erledigt." (Projekt) | Nur "umgesetzt, zur Prüfung" mit Belegen. |
+| "Sollte gehen." / "Vermutlich die Ursache." | Belegen oder "Verdacht, zu messen". |
+| "Ungefähr richtig." | Zahlen gehen exakt auf (wirtschaft-forever §0). |
+| "Gepusht." | Erst nach `git show origin/main:<Datei> \| grep` melden. |
+| "Ich warte auf X." | Nicht warten – nächster Punkt. |
+| "Der Rest ist wie vorher." | Komplette Dateien. |
+| "Wird schon nicht ruckeln." | leistung.md: mit echten Daten nachbauen, messen. |
+| "Englisch reicht hier." | Alles für den Nutzer Deutsch. |
+| "Stand von vorhin stimmt noch." | Vor jeder Meldung frisch prüfen (Fehler Supervisor 11.12. 23:31). |
+| "Sicher ist sicher, noch ein Gesamttest." | Nur geänderte Stellen + addon_check, dann raus; Spieltest macht der Nutzer (12.12. 00:15). |
+
 ## A. Bei jeder neuen Version (Pflicht, in dieser Reihenfolge)
 1. `git pull --rebase`; Bericht des Projekts (Projekte prüfen sich nicht selbst – "erledigt" setzt nur die Prüf-Sitzung) in `berichte/<Projekt>/` ganz lesen; Behauptungen nicht glauben, prüfen.
 2. `python3 addon-check/addon_check.py download/<Addon>-<Version>.zip` -> kein FEHLER, Warnungen begründet.
