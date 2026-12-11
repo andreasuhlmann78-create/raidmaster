@@ -32,6 +32,11 @@ AUFTRAG DE-UEBERSICHT1 (HÖCHSTE PRIO DIREKT NACH EK-LIVE1 – Nutzer 22:39 "wic
      Sicherheitsmarge, dazu PlannedValue mit geplanter Menge) – die Spalte heisst aber "Entzauberungswert" und "Gewinn/Rendite" ist der Abstand zur KAUFGRENZE, nicht der Gewinn.
      Verstösst gegen SN2115b (eine Gewinn-Zahl überall). VORGABE: in der neuen Ansicht Spalten eindeutig: "Wert (nach Gebühren)" = Tooltip-Wert, "Gewinn" und "%" = wie
      Tooltip-Gewinn-Zeile (TT-PROZENT1), dazu "kaufen bis" als eigene Spalte. Test: Liste und Tooltip zeigen für dasselbe Angebot dieselbe Zahl (Gegenprobe 0.65.639).
+ (b4) BEFUND 22:51 (Bild Nutzer 22:50, 0.65.639, "bei Markt › Entzaubern funktioniert das Refreshing nicht"): 22:44 und 22:50 identische Zahlen (39× bis 19s60, Wert 23s53,
+     Gewinn 2g04s67), "letzter Scan vor 24 Min.". Ursache im Code: UI_MarketView.lua Knopf "Aktualisieren" (Zeile ~1684) setzt nur p.fresh und rechnet p:Refresh() aus dem
+     LETZTEN SCAN neu – keine neue Abfrage ans AH. Für den Spieler sieht das aus wie "geht nicht". VORGABE (Entscheid 20:37 gilt auch hier): Aktualisieren in der
+     Entzauber-Ansicht holt die Angebote der gezeigten Items LIVE (Weg aus EK-LIVE1, nicht Sniper/Wächter), zeigt "Stand live hh:mm"; ohne AH offen klar sagen
+     "Scan vor x Min. – AH öffnen zum Aktualisieren". Test + Gegenprobe.
  (c) NEUER NAME für Schalter und Ansicht: 3 Vorschläge in einfachem Deutsch + Englisch im Plan (psychologie.md: sagt, was man davon hat); Nutzer wählt.
  (d) Live-Preise aus EK-LIVE1, keine alten Scan-Preise. Sniper und Wächter NICHT anfassen. Plan zuerst.
 
