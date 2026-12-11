@@ -26,6 +26,12 @@ AUFTRAG DE-UEBERSICHT1 (MITTEL, ERST NACH EK-LIVE1; Entscheid Nutzer 11.12.2026 
  (b) Die Funktion zeigt ALLES Lohnende (alle Stufenbänder, Rüstung+Waffen, grün+blau), aber NUR Items mit GENÜGEND Stück unter der Grenze – die Grenze (Stück) fragt der
      Supervisor beim Nutzer an; bis dahin als Einstellung vorbereiten, Vorschlag mit Messung (wie viele Items fallen bei 1/3/5/10 Stück weg).
  (b2) Entscheid Nutzer 21:34: GENÜGEND = AB 20 STÜCK unter der Grenze (Einstellung, Standard 20).
+ (b3) BEFUND 22:32 (Bild Nutzer 22:32, 0.65.639, Azurblaue Seidenkapuze iLvl 29, Preis 18s): Liste "Entzaubern lohnt" zeigt Entzauberungswert 19s60 · Gewinn +1s60 ·
+     Rendite 9 %; der Tooltip desselben Items zur selben Zeit "Entzaubern: Gewinn +5s61" (Wert 23s61 = Material-Tabelle im Tooltip: 0,749×1,52×5s55 + 0,195×1,52×43s84
+     + 0,056×98s99, ×0,95 – vom Supervisor nachgerechnet, geht auf). Ursache im Code: DEBuy.lua DB:Value gibt MK:LimitFromNet zurück ("lohnt bis" mit Mindestrendite und
+     Sicherheitsmarge, dazu PlannedValue mit geplanter Menge) – die Spalte heisst aber "Entzauberungswert" und "Gewinn/Rendite" ist der Abstand zur KAUFGRENZE, nicht der Gewinn.
+     Verstösst gegen SN2115b (eine Gewinn-Zahl überall). VORGABE: in der neuen Ansicht Spalten eindeutig: "Wert (nach Gebühren)" = Tooltip-Wert, "Gewinn" und "%" = wie
+     Tooltip-Gewinn-Zeile (TT-PROZENT1), dazu "kaufen bis" als eigene Spalte. Test: Liste und Tooltip zeigen für dasselbe Angebot dieselbe Zahl (Gegenprobe 0.65.639).
  (c) NEUER NAME für Schalter und Ansicht: 3 Vorschläge in einfachem Deutsch + Englisch im Plan (psychologie.md: sagt, was man davon hat); Nutzer wählt.
  (d) Live-Preise aus EK-LIVE1, keine alten Scan-Preise. Sniper und Wächter NICHT anfassen. Plan zuerst.
 
