@@ -1,3 +1,10 @@
+>>> BILD 00:36 (0.65.644, Rüstung grün, iLvl 46–50; Supervisor 00:37) – VERDACHT, ZU MESSEN <<<
+ (1) Gleiches Item mehrfach mit VERSCHIEDENEN Preisen (Blutgewebte Stiefel 99s, 1g19, 1g19s64 … 13g45s64), jede Zeile "n gesamt" (6, 12, 16, 3 …) – die
+     Zahl wirkt wie Stück ZU DIESEM PREIS, nicht "gesamt". Label prüfen: "gesamt" nur, wo es wirklich totalQuantity des Items ist.
+ (2) Sortierung Preis/Stück ↑ gruppiert nach Item (Stiefel bis 13g45, dann Umhang ab 99s) – nicht global günstigste zuerst (Nutzer 11.12.: "günstigstes zuerst,
+     teuerstes zum Schluss"). Prüfen und belegen.
+ (3) "Suche läuft …" und Seite 1/113 sichtbar – Ende in der Messzeile belegen (Upload folgt).
+
 >>> PRÜFUNG 0.65.643 + 0.65.644 (Supervisor 00:31, kurz – Nutzung knapp) <<<
  Berichte gelesen. Selbst: SN-Dateien Sniper/UI_Sniper/Watcher/UI_Watcher/Seller in 644 byte-gleich mit 642 (cmp). Buy.lua: SEARCH_HARD_MAX 60, MODERN_MAX_PAGES 60,
  Ende bei vollständig / 3 s Ruhe / Seitengrenze – entspricht Vorgabe (3). Angenommen vorbehaltlich Spieltest. Punkt 13 modern: "n gesamt" + Stück zum Preis nach Öffnen
