@@ -424,7 +424,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2283, Knoten 1045, zusammenhängende Teile 3
+- Wegstücke 2285, Knoten 1045, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1040 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1328,3 +1328,6 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 7806 | 1425 | 49.4,37.7 -> 49.3,37.8 | 0.1 % | klein |
 | 14738 | 1425 | 79.4,79.1 -> 79.3,79.1 | 0.1 % | klein |
 | 8659 | 1454 | 55.5,34.1 -> 55.6,34.1 | 0.1 % | klein |
+| 3296 | 1454 | kein Ort im Datenpaket -> 50.9,70.2 | - | fehlt im Datenpaket |
+| 3309 | 1454 | 49.6,69.1 -> 49.5,69.0 | 0.1 % | klein |
+| 9272 | 1449 | 43.5,7.4 -> 43.5,7.4 | 0.0 % | klein |
