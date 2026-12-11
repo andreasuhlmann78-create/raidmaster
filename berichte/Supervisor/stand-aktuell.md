@@ -12,6 +12,7 @@
 5. AHS beim Neustart: FARM-AFK1, FARM-EP1, GOLDBILANZ1, Händlerpreis-Widerspruch, VERKAUFSZEIT1, BP-2026-12-09-2, BP-2026-12-10-1; Spieltest 6–12.
 
 ## Offen beim Nutzer
+- Wächter-Befund VORGEMERKT (berichte/Supervisor/…-befund-waechter-vorgemerkt.txt): erst auf Wunsch des Nutzers weitergeben; Wächter bis dahin nicht anfassen.
 - E2 PREIS-DB1 (A/B), FARM-AFK1 Grenze 30 Min.?, alte Server-ZIPs, SSH-Schlüssel, F2/W4, CurseForge.
 - Laptop-Prüfung 09.12.: AllGlider und oz-client zuordnen, TeamViewer nötig?
 

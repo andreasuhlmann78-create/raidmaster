@@ -1,0 +1,14 @@
+VORGEMERKT – KEIN AUFTRAG (Nutzer 11.12.2026 23:05 "behalte die Erkenntnis für später"). Wächter NICHT anfassen (Entscheid 20:51).
+Supervisor-Durchsicht Watcher.lua (AHSentinel 0.65.639), Frage des Nutzers 23:03 "hinterfrage die Funktionen vom Wächter".
+
+1. Abdeckung (Verdacht, zu messen): Forever = altes AH (QueryAuctionItems, 50 Angebote/Seite, Server-Sperre zwischen Seiten). Wächter MAX_PAGES = 10 je Runde
+   (= 500 Angebote) über ALLE gewählten Handwerkswaren-Kategorien zusammen; sorts {sortOrder 0} wirkt im alten AH nicht -> er sieht die ersten 500 in Server-
+   Reihenfolge, nicht die günstigsten; vermutlich jede Runde ähnliche. Entzauber-Runde (jede 2.) = alle Waffen+Rüstung mit derselben 500-Grenze.
+   Messbar ohne Verhaltensänderung: Seiten laut Server gegen geholte je Runde (wie EINKAUF-ZEIT in 0.65.639); Sortier-Probe aus 0.65.639 gilt auch hier.
+2. Vergleichswert: Treffer = Preis <= Schwelle (Standard 50 %) × Median 14 Tage (bzw. AHledger Ø7 wenn eigener > 48 Std. alt). Träge in bewegten Märkten
+   (Mondstoff −33 % in 5 Tagen, Grosse Astralessenz ×3 und zurück) – gleiches Muster wie Gehirn-m7 (SCHUTZ-M7-1). 50 % ist hoch -> wenige Meldungen.
+3. Selbstbremse: MAX_NEW 5 Kandidaten je Runde, jede Einzelprüfung über unsichtbares Sniper-Prüf-Ziel; pausiert GANZ bei Sniper mit Zielen, 6 s nach eigener
+   Einkauf-Suche, während Vollscan.
+4. Entzauber-Meldung nutzt DEBuy:Value = Kaufgrenze (LimitFromNet), nicht den Wert – gleicher Befund wie DE-UEBERSICHT1 (b3).
+5. Kommentar LegacyAH.lua Kopf: "Moderne Clients (WoW Forever …) haben C_AuctionHouse" – widerspricht dem belegten alten AH in Forever (Entscheide 19:45 Raste/Waren).
+Vorschlag für später: zuerst nur messen (Punkt 1), dann Entscheid des Nutzers über einen Umbau.
