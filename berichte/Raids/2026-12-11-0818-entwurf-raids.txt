@@ -1,0 +1,51 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+Geplante Aufgabe "Raids und Taktiken für WoW Forever" – Lauf 11.12.2026 08:18 MEZ
+Nichts veröffentlicht: keine Änderung an announce/, RaidMasterBot/forever_raids.json, RaidMasterBot/raid_materials.json.
+Geändert: research/forever_taktiken.md, research/raidmaster-taktikzahlen.md (erlaubt).
+
+LAGE: Blizzard-Hotfixes 10.12. (https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-december-10-2026,
+gegengeprüft Icy Veins https://www.icy-veins.com/wow-forever/news/big-nerfs-wow-forever-raid-tuning-pass-december-10th/ und
+Wowhead-Blue-Tracker): Barrow Deeps und Hyjalgipfel stark abgeschwächt – alle Gegner -25 % Nahkampfschaden, Leben/Schaden
+einzelner Bosse -10 bis -20 %. Onyxia unverändert. Weiter KEINE öffentlichen Logs/Kill-Videos gefunden.
+
+A – NEUE RAIDS: keine. forever_raids.json unverändert richtig.
+
+B – TAKTIK-ENTWÜRFE (Dateien daneben, Ziel announce/ ohne ".entwurf"):
+1) barrow-taktik__uebersicht-1.3.entwurf.md (ersetzt 1.2)
+   - Chillhowl jetzt BESTÄTIGT: Blizzard nennt ihn im Hotfix als Boss (Leben -20 %). "Deepfrost Matriarch" im Hotfix ist Trash;
+     warcraft.wiki.gg (Stand 05.12.) nennt noch "Deepscar Matriarch" -> überholt.
+   - Neuer Abschnitt "Raid wurde leichter" (Nerfs 10.12.), Helfer Broodweaver Arrax (Khalith), 4 Totems (Tangleclaw) – alles aus dem Hotfix.
+   - Reihenfolge bleibt "noch nicht bestätigt" (Wowhead und Warcraft Tavern widersprechen sich weiter).
+2) hyjal-taktik__uebersicht-1.3.entwurf.md (ersetzt 1.2)
+   - The Wild King = Endboss: warcraft.wiki.gg (bearbeitet 10.12.) "Final boss", Warcraft Tavern (Rootspire: Council -> Nythus ->
+     Wild King) und Weltersten-Kill stimmen überein -> nicht mehr als unbestätigt markiert. Bitte prüfen, ob das reicht.
+   - Aufbau in 3 Flügeln (beliebige Reihenfolge) + Schluss: Wiki-Liste und Warcraft Tavern gruppieren gleich. "Innerhalb eines
+     Flügels der Reihe nach" nur Warcraft Tavern -> im Text als noch nicht bestätigt markiert.
+   - Nerfs 10.12., Starfall von Anara jetzt mit Bodenmarkierung, bekanntes Problem Quest "The Wild King Must Die" ohne Belohnung (Blizzard).
+   - Namensschreibung: Blizzard "Elder Minderel" (Warcraft Tavern "Minderei" = Tippfehler), "Sylvestris" (Wiki "Sylvesteris").
+3) hyjal-taktik__bandalar-1.1.entwurf.md (ersetzt den zurückgehaltenen 1.0-Entwurf)
+   - NEU: Dornen-Aura (Thorns) – laut Blizzard-Hotfix Teil der Begegnung ("Thorns aura damage -15 %"); fehlte in 1.0 und in beiden
+     Guides. Wirkung als "wie bei Dornen üblich" beschrieben; ob auf Bandalar oder Treants und Werte: noch nicht bestätigt.
+   - Nerfs (Bandalar/Treants -20 % Leben). Sonst wie 1.0, weiterhin OHNE Logs/Video -> Supervisor-Entscheid wie am 10.12.
+   Nicht entworfen: Warcraft Tavern hat Guides zu Ancient of Decay, Old Gloomlurker, Gharalis, Anara – ohne Logs, gleicher
+   Massstab wie Bandalar -> zurückgestellt. Method (bekannte Gilde) hat Guides zu Chillhowl, Elder Tangleclaw, Khalith, Bandalar,
+   Ancient of Decay (https://www.method.gg/wow-forever/raids) – Einzelseiten heute NICHT abrufbar (Fehler bzw. Freigabe nicht
+   beantwortet); nächster Lauf erneut, dann Taktiken daraus.
+
+C – MATERIALIEN/REZEPTE: nichts Bestätigtes (Beute-Listen weiter nicht eingepflegt). Nichts eingetragen.
+
+D – RESISTENZ-KANÄLE: keine. Weder Hotfix noch Wiki noch Guides nennen Resistenzbedarf für Barrow/Hyjal. (Viele Frost-/Natur-
+   Fähigkeiten – nur Verdacht, kein Beleg.) Onyxia: #onyxia-feuerresi besteht, keine Forever-Änderung.
+
+E – TAKTIK-ZAHLEN (research/raidmaster-taktikzahlen.md, Nr. 9–16, Quellen selbst abgerufen):
+    9 Gluth Dezimieren 5 %            ja: 5 % des max. Lebens, alle ~105 Sek. (warcraft.wiki.gg Gluth_(Classic))
+   10 Thaddius Berserker 5 Min.        ja: 5 Min. (warcraft.wiki.gg Thaddius_(original))
+   11 Hydross 3-4 Stapel               ABWEICHEND: 4 Stapel (Icy Veins: Frost nach der 4. Anwendung wechseln, Natur bei 100 % = 4. Stufe)
+   12 Naj'entus Enrage 8 Min.          KEINE QUELLE (wiki, Icy Veins, Warcraft Tavern nennen keinen Timer) – bleibt stehen
+   13 Naj'entus Nadelstachel 10 m      ABWEICHEND: 6 Yards (wiki "6 yards apart", Icy Veins "within six yards", WT 6 yards)
+   14 Mutter Shahraz Raserei 10 %      ja: 10 % (Icy Veins)
+   15 Illidan Maiev 30 %               ja: 30 % (warcraft.wiki.gg Illidan_Stormrage_(tactics))
+   16 Nalorakk alle 45 Sek.            TEILWEISE: ~45 Sek. bis zur ersten Bärengestalt (Icy Veins); regelmässiger 45-Sek.-Wechsel nicht belegt
+   Alle: Original-Wert, auf Forever nicht eigens bestätigt (TBC-/Naxx-Raids auf Forever nicht angekündigt).
+   Deckt sich mit dem RaidMaster-Bericht 25.11. (Nr. 11, 13 abweichend; Nr. 12 ohne Quelle). Nächster Lauf: Nr. 17–25.
+   RaidData.lua nicht angefasst.
