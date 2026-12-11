@@ -1,6 +1,6 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-11 23:22 UTC
+Ausgewertet: 2026-12-11 23:49 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
@@ -19,14 +19,14 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
 | AHSentinel | 396 | `testberichte/diagnose/AHSentinel/0.65.618-a762e12cebbf.txt` |
-| BuffSentinel | 439 | `testberichte/diagnose/BuffSentinel/0.9.113-e642dec0bfaf.txt` |
+| BuffSentinel | 440 | `testberichte/diagnose/BuffSentinel/0.9.113-e642dec0bfaf.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSalvagerMess | 4 | `testberichte/diagnose/GSSalvagerMess/1.1-543ebbf81fb4.txt` |
-| GSSniperLog | 160 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
-| GuildSentinel | 553 | `testberichte/diagnose/GuildSentinel/0.9.67-f6e21804fa8f.txt` |
-| LevelPilot | 442 | `testberichte/diagnose/LevelPilot/3.13.42-e894895dac46.txt` |
-| ProfessionSentinel | 523 | `testberichte/diagnose/ProfessionSentinel/0.9.107-d9998aa9d464.txt` |
-| ThreatSentinel | 495 | `testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt` |
+| GSSniperLog | 161 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
+| GuildSentinel | 554 | `testberichte/diagnose/GuildSentinel/0.9.67-f6e21804fa8f.txt` |
+| LevelPilot | 443 | `testberichte/diagnose/LevelPilot/3.13.42-e894895dac46.txt` |
+| ProfessionSentinel | 524 | `testberichte/diagnose/ProfessionSentinel/0.9.107-d9998aa9d464.txt` |
+| ThreatSentinel | 496 | `testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt` |
 
 ## Wegdaten (GSWEGE1)
 
