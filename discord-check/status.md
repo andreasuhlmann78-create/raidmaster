@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-11T21:47:56Z (Commit 774a09e), Server: Alpine Vanguard
+Geprüft: 2026-12-11T22:21:18Z (Commit 064588c), Server: Alpine Vanguard
 
 **Ergebnis: ❌ es fehlt etwas**
 
@@ -10,7 +10,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ❌ fehlt | AHSentinel | 0.65.486 | #ahsentinel | - | 62 Min. |
+| ❌ fehlt | AHSentinel | 0.65.486 | #ahsentinel | - | 95 Min. |
 | ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 13 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 18 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 32 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.640.md | #ahsentinel | 100 % | 36 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.641.md | #ahsentinel | 100 % | 28 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 37 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 32 Std. |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 37 Tage |
