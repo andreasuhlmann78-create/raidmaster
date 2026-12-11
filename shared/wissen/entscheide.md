@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 11.12.2026
+- 21:33: Übersicht "kaufen bis je Stufenband" ja; Name "Entzaubern lohnt" ist Mist (neuer Name, Nutzer wählt); Funktion zeigt alles Lohnende, aber nur Items in genügender Stückzahl. Nach EK-LIVE1. -> AHS DE-UEBERSICHT1.
 - 21:20: Tooltip-Gewinn-Zeile zeigt zusätzlich Prozent; grün bleibt ab +1c (keine Färbung nach 20 %). Erst NACH EK-LIVE1. -> AHS TT-PROZENT1.
 - 20:51: Einkauf-Suche (EK-LIVE1) hat VORRANG, dringend. Freigabe Buy.lua/UI_Buy.lua dafür. Sniper und Wächter werden NICHT angerührt. FARM 0.65.639/640 erst danach.
 - 20:40: Auch BREITE Suchen (z. B. nur iLvl 46–50) gleich schnell; Reihenfolge immer günstigstes zuerst, teuerstes zuletzt (live). -> AHS EK-LIVE1 Punkte 10–12.

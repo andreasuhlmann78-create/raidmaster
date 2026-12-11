@@ -7,6 +7,15 @@
  - Reihenfolge: Messversion EK-LIVE1 -> Umbau EK-LIVE1 -> erst danach 0.65.639/0.65.640 (FARM). Kein Warten: Messversion jetzt bauen, Umbau (a)(b)(c)(e) parallel vorbereiten,
    (d) Sortierung/Vorfilter nach den Messwerten.
 
+AUFTRAG DE-UEBERSICHT1 (MITTEL, ERST NACH EK-LIVE1; Entscheid Nutzer 11.12.2026 21:33, Supervisor 21:33):
+ Wortlaut: "Ja, klingt gut, aber der Name ist Mist … diese Funktion soll alles zeigen, aber nur Items, die in genügender Stückzahl vorhanden sind."
+ (a) Übersicht "kaufen bis je Stufenband" (grün Rüstung / grün Waffe / blau getrennt, Itemstufe 1–15 … 61–65) im heutigen Schalter "Entzaubern lohnt" (Einkauf),
+     Rechnung wie Supervisor-Bericht berichte/Supervisor/2026-12-11-1939-entzauber-preisgrenzen.txt (Entzauberungswert nach 5 % / (1 + Mindestgewinn je Gruppe)).
+ (b) Die Funktion zeigt ALLES Lohnende (alle Stufenbänder, Rüstung+Waffen, grün+blau), aber NUR Items mit GENÜGEND Stück unter der Grenze – die Grenze (Stück) fragt der
+     Supervisor beim Nutzer an; bis dahin als Einstellung vorbereiten, Vorschlag mit Messung (wie viele Items fallen bei 1/3/5/10 Stück weg).
+ (c) NEUER NAME für Schalter und Ansicht: 3 Vorschläge in einfachem Deutsch + Englisch im Plan (psychologie.md: sagt, was man davon hat); Nutzer wählt.
+ (d) Live-Preise aus EK-LIVE1, keine alten Scan-Preise. Sniper und Wächter NICHT anfassen. Plan zuerst.
+
 AUFTRAG TT-PROZENT1 (NIEDRIG, ERST NACH EK-LIVE1; Entscheid Nutzer 11.12.2026 21:20, Supervisor 21:20): Gewinn-Zeile im Tooltip zusätzlich mit Prozent:
  "Gewinn: +2s 47c / Stück (+16 %)" – Prozent = Gewinn / Kaufpreis, ganze Zahl, abgerundet; Rechenzeile darunter bleibt. Farbe UNVERÄNDERT: grün ab +1c (Nutzer: "das ist richtig,
  das soll so sein"), rot darunter – KEINE Färbung nach der 20-%-Grenze. Gilt für alle Stellen mit dieser Zeile (TT:ProfitLine/AddProfitLine), Händler-Zeile ebenso.
