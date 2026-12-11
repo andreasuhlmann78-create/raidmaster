@@ -7,6 +7,9 @@
  Lücken der Messung (modern): Seiten ?/?, Angebote 0 von ?, günstigstes auf Seite ?, Seite 0 aufsteigend ? – nur für LegacyAH gebaut -> für C_AuctionHouse ergänzen:
  Anzahl RequestMoreBrowseResults, HasFullBrowseResults am Ende, ob die Live-Zeilen nach minPrice aufsteigend kommen (Brüche), welche sorts gesendet wurden.
  VERDACHT, zu belegen: (i) "Ende ~10 s fertig" in jeder breiten Suche = Zeitgrenze, nicht echte Vollständigkeit; (ii) "6000 Live-Zeilen" = Obergrenze (abgeschnitten?).
+ ENTSCHEID NUTZER 23:29 (Supervisor 23:29): "Er soll die Messung bauen, aber nicht 2 Stunden testen – solange es nur um diese Änderung geht." -> Messversion 2 SCHNELL:
+ nur Messzeile (keine Verhaltensänderung). Prüfen nur: neuer Test der Messzeile mit Gegenprobe, die Einkauf-Szenarien (s11/s12/s649), addon_check, cmp der SN-Dateien
+ (Sniper/UI_Sniper/Watcher/UI_Watcher/Seller byte-gleich). KEIN voller FULL-Lauf für diese Version. Für den späteren Umbau gilt wieder der volle Testumfang.
  Weiter: Messversion 2 nur für diese Lücken (klein), dann Umbau (a)–(e) mit modernen Mitteln (sorts = Preis aufsteigend in der Anfrage). Sniper/Wächter unberührt.
  Hinweis: Kommentar im Kopf von LegacyAH.lua ("Forever modern") war richtig – der Plan nicht.
 
