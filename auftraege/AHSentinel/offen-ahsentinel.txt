@@ -23,7 +23,7 @@
 >>> ENTSCHEID NUTZER 12.12. 00:27 – DURCHARBEITEN (Supervisor 00:27) <<<
  Nutzer: "er soll durcharbeiten ohne stehen zu bleiben und was fertig ist, ist fertig ... er soll sich aber merken, was gemacht und was nicht ... falls er stehen bleibt wegen der Nutzung".
  Ablauf: Reihenfolge 1 EK-LIVE1 (+DE-ROI20) -> 2 DE-UEBERSICHT1 -> 3 TT-STAPELWERT1 -> 4 TT-PROZENT1 (3+4 gern in EINE Version) -> 5 FEHLBESTAND-DE1 -> FARM.
- - Nicht auf Spieltests oder Antworten warten: jeden fertigen Punkt sofort veröffentlichen (download/ + announce/, NICHT CurseForge), Bericht kurz, nächster Punkt.
+ - Nicht auf Spieltests oder Antworten warten: jeden fertigen Punkt sofort SELBST auf Discord veröffentlichen (NUR announce/; NICHT download/ – das lädt sofort zu CurseForge hoch; CurseForge nur mit OK des Nutzers) – Nutzer 00:41 "er soll selbst im DC veröffentlichen, wenn eine Version fertig ist", Bericht kurz, nächster Punkt.
  - Nach JEDEM Teilschritt berichte/AHSentinel/stand-aktuell.md neu schreiben + pushen + prüfen: was fertig (Version), was halb (welche Dateien/Stellen schon
    geändert, was fehlt), was als Nächstes. Halbfertiges nie veröffentlichen; Zwischenstand gern als WIP-Commit im eigenen Repo (Zweig), damit nichts verloren geht.
  - Nicht tottesten (00:15). Sniper/Wächter unberührt.
