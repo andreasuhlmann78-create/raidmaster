@@ -160,7 +160,14 @@
  SPIELTEST 11:14: Punkt 10 bestanden – Markt › Entzaubern "Sniper" bei Vorfahren-Wollwäsche: "Ziel gesetzt … 20 Stück, max. 2s42/Stück, Budget 48s40" (= 20 × 2s42;
  2s42 = lohnt bis = Wert 2s91 ÷ 1,2). Sniper-Tooltip "0/20 gekauft · Rest 48s40". NACH DEM RELEASE (klein, Verdacht zu messen): Markt-Zeile Helle Handschuhe "Wert 9s92",
  Einkaufsliste 11:12 "9s93" – Vollscan lief dazwischen (11:13), also wohl Preisänderung; bei gleichem Stand messen. Hinweis "Weg Entzaubern lernt noch (12 von 20 Fällen)"
- neben "gemessen n = 767" kann verwirren (anderes Mass: eigene Gewinn-Fälle vs. Ausbeute) – Wort klarer machen. OFFEN im Spieltest: 5, 6. <<<
+ neben "gemessen n = 767" kann verwirren (anderes Mass: eigene Gewinn-Fälle vs. Ausbeute) – Wort klarer machen. OFFEN im Spieltest: 5, 6.
+ BEFUND (Nutzer 11:16, vor dem Release belegen): Nach dem Abbruch 11:06 versucht AHS den Vollscan alle 5 Min. neu (11:08 "letzter Versuch ohne Antwort", 11:13
+ "Schnell-Vollscan gestartet …", Knopf "Scan läuft …"). Nutzer: "obwohl das gar nicht geht". Verdacht, zu messen: Der Server sperrt den Vollscan nach einem Versuch
+ für eine Wartezeit (vermutlich ~15 Min., BELEGEN mit Diag/Zeitstempeln aus 11:06–11:20) – dann sind die 5-Min.-Versuche nutzlos und "Scan läuft …" täuscht.
+ Zusätzlich zeigt die Statuszeile während "Scan läuft …" wieder "letzter Scan vor 12 Sek./17 Sek." (11:13/11:14), um 11:11 noch "vor 28 Min." -> wird die Scan-Zeit
+ beim Start/Datenempfang gesetzt statt beim erfolgreichen Ende? (Verdacht von 11:07 also NICHT widerlegt.) Belegen: Kam um 11:13 eine Antwort? Endete der Scan
+ erfolgreich? Erwartet: (1) Neuversuch erst nach der belegten Server-Wartezeit, mit Anzeige "nächster Vollscan möglich um hh:mm"; (2) "letzter Scan" nur nach
+ erfolgreichem Abschluss; (3) kein "Scan läuft …", solange keine Daten kommen. <<<
 
 >>> ENTSCHEID NUTZER 10:45 – RELEASE-SCHLUSS: Materialpreise beim AH-Öffnen vorab holen (TT-LIVE1 Rest) wird auf NACH dem Release verschoben. Nach TT-STIMMT1 ist vor dem
  Release nichts mehr offen -> Version veröffentlichen (nur announce/), Bericht, dann Release-Spieltest des Nutzers (Liste im Bericht: was geändert seit 0.65.656 und was im
