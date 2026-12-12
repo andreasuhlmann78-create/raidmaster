@@ -1,0 +1,333 @@
+BuffSentinel-Protokoll v0.9.113 · 12.12. 08:32
+Client deDE · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 20
+  12.12. 08:28 L10 PRIEST v0.9.113 forever
+  12.12. 08:05 L10 PRIEST v0.9.113 forever
+  12.12. 08:02 L10 PRIEST v0.9.113 forever
+  12.12. 07:26 L10 PRIEST v0.9.113 forever
+  12.12. 06:50 L10 PRIEST v0.9.113 forever
+  12.12. 06:45 L10 PRIEST v0.9.113 forever
+  12.12. 06:28 L10 PRIEST v0.9.113 forever
+  12.12. 06:17 L10 PRIEST v0.9.113 forever
+  12.12. 06:10 L10 PRIEST v0.9.113 forever
+  12.12. 00:49 L10 PRIEST v0.9.113 forever
+
+== Diagnose
+  Fehler in dieser Sitzung: 0
+  Version forever · Sperren: ja · Kampflog: nein · Aurenzugriff verweigert: 0
+  PRÜFLISTE BuffSentinel: 3 von 14 erledigt
+    DURA auto 22.11. 16:51 – durability 25%
+    READY auto 20.11. 19:31 – alles bereit
+    PERF auto 20.11. 19:26 – 0.1 ms, 0/177
+    JAEGER offen
+    PET offen
+    INFIRE offen
+    HEXER offen
+    TOTEM offen
+    WAFFE offen
+    REAG offen
+    RESTOCK offen
+    RF offen
+    ENTZ offen
+    RASTER offen
+  Leistung: noch kein Kampf gemessen
+  Vorrat je Taschen-Ereignis: 1 Ereignisse, Mittel 0.13 ms, höchstens 0.13 ms
+  MARKT-NETZ: v10 · an · Scans mitgelesen 0 · gesendet/empfangen 0/0 · gespeicherte Items 6612
+  MARKT-NETZ v10 · an · Addons: AHSentinel, BuffSentinel, GuildSentinel, LevelPilot, ProfessionSentinel, RaidMaster, ThreatSentinel
+  MARKT-NETZ Scans 0 (davon vom Host übergeben 0; zuletzt 0 Auktionen, 0 Items, 0 ms in 0 Bildern) · Vergleiche 0 · abgebrochen 0
+  MARKT-NETZ Items 7755 (eigen 7711, Netz 44, Absatz gemessen 1279) · gesendet 0 · empfangen 0 · angenommen 0 · Warteschlange 0
+  MARKT-NETZ verworfen: nichts
+  MARKT-NETZ Test-IDs entfernt: 0
+  SYNC GoldSentinelSync 3 · Wege: GUILD · Mitspieler (1 Std.): AHSentinel 0, BuffSentinel 0, GoldSentinelMarkt 0, GoldSentinelTest 0, GuildSentinel 0, LevelPilot 0, LevelPilotG 0, ThreatSentinel 0
+  SYNC gesendet 46 · empfangen 0 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 4 (mit Sync 2: 4, pausiert 3) · gesendet 3 · weitergegeben 0 · offline 3 · Listen 2 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  SYNC BuffSentinel gesendet 18 · empfangen 0
+  BS-M1 Messung Reinigen (BuffSentinelDB.m1, nur lesen, Option ein): Addon 0.9.113 · Build 71346/16001 · zuletzt 11.12. 21:06 · Durchläufe 17 (+1148 zusammengefasst) · Kosten je Bild max 3.41 ms, über 1 ms: 1134 von 11656 · Grösse ~19395 Byte
+  - kampf 11.12. 21:06 v0.9.113 b71346/16001 · party 2 · player:PRIEST/party:PRIEST · Rolle DAMAGER · max 0.09 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 2, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 1 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 1 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 0 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 2 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 11.12. 21:03 v0.9.113 b71346/16001 · party 2 · player:PRIEST/party:PRIEST · Rolle DAMAGER · max 0.10 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 2, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 3 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 3 · befreundete Spieler höchstens 1 (geschützt 0) · mit Symbol höchstens 1 · Symbol geschützt 0 · Behälter AurasFrame
+      cast: eigene Zauber im Kampf: ID lesbar 0 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 3 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 11.12. 20:58 v0.9.113 b71346/16001 · party 2 · player:PRIEST/party:PRIEST · Rolle DAMAGER · max 0.08 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      instanceID: ich keine ID gelesen   andere keine ID gelesen
+      forEach: ich Fehler(gesperrt)   andere Fehler(gesperrt)
+      unitDebuff: ich fehlt   andere fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 2, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 16 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 16 · befreundete Spieler höchstens 1 (geschützt 0) · mit Symbol höchstens 1 · Symbol geschützt 0 · Behälter AurasFrame
+      cast: eigene Zauber im Kampf: ID lesbar 2 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 23 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+  - kampf 08.12. 18:29 v0.9.113 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.08 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 3 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 3 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 16 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 08.12. 18:28 v0.9.113 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.08 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 4 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 4 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 17 · geschützt 0 · nil 0 · davon bekannte Buffs 0
+      unitAura: Ereignisse 7 (Gruppe) · Info isFullUpdate=geschützt addedAuras=nil · erste neue Aura -
+  - kampf 08.12. 18:27 v0.9.113 b71309/16001 · solo · player:WARRIOR/- · Rolle NONE · max 0.09 ms
+      Zustand: Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true
+      idx: ich Fehler(gesperrt)
+      idxRAID: ich Fehler(gesperrt)
+      slots: ich Fehler(gesperrt)
+      unitAuras: ich Fehler(gesperrt)
+      instanceID: ich keine ID gelesen
+      forEach: ich Fehler(gesperrt)
+      unitDebuff: ich fehlt
+      blizzRahmen: Rahmen gefunden 5, gezeigt 1, mit Debuff 0, mit bannbarem Debuff 0
+      blizzMax: Proben 6 · höchstens mit Debuff 0 · höchstens mit bannbarem Debuff 0 · Sichtbarkeit geschützt 0
+      plaketten: Proben 6 · befreundete Spieler höchstens 0 (geschützt 0) · mit Symbol höchstens 0 · Symbol geschützt 0 · Behälter -
+      cast: eigene Zauber im Kampf: ID lesbar 19 · geschützt 0 · nil 0 · davon bekannte Buffs 1
+      unitAura: Ereignisse 8 (Gruppe) · Info isFullUpdate=geschützt addedAuras=geschützt · erste neue Aura -
+    zusammengefasst: idx: Fehler 1137, lesbar 7, nil 4 · idxRAID: Fehler 1137, nil 11 · slots: Fehler 1137, lesbar 7, nil 4 · unitAuras: Fehler 1137, lesbar 7, sonst 4 · instanceID: lesbar 7, sonst 1141 · forEach: Fehler 1137, lesbar 7, sonst 4 · unitDebuff: fehlt 1148 · blizzRahmen: sonst 1148 · blizzMax: geschützt 514, sonst 443 · plaketten: geschützt 512 · cast: geschützt 957 · aktionCD: geschützt 86 · aktionCDaus: lesbar 61 · unitAura: geschützt 1127, sonst 9 · namen: sonst 12 · cvars: fehlt 12 · rahmen: fehlt 12
+    Buff-Dauer eigener Buffs (Zauber-ID=Sekunden, ausserhalb des Kampfs gelesen): 435=24, 1243=3600, 2479=30, 2565=7, 3268=7, 7927=8, 8100=1800, 8213=3600, 10838=8, 11549=180, 12976=20, 20230=15, 29131=10, 402975=20, 429959=7200, 1229739=60, 1229741=3600, 1248406=900, 1249521=900, 1301168=8, 1316048=5
+
+== Einträge (200, neueste zuerst)
+[12.12. 08:28] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[12.12. 08:28] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 08:28] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 08:28] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 08:25] SYNC gesendet 18, empfangen 0, verworfen 0
+[12.12. 08:19] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[12.12. 08:15] SYNC gesendet 6, empfangen 0, verworfen 0
+[12.12. 08:05] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 08:05] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 08:05] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 08:02] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 08:02] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 08:02] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 07:56] SYNC ×3 gesendet 6, empfangen 0, verworfen 0
+[12.12. 07:26] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 07:26] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 07:26] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 07:20] SYNC gesendet 30, empfangen 0, verworfen 0
+[12.12. 07:10] SYNC gesendet 18, empfangen 0, verworfen 0
+[12.12. 07:00] SYNC gesendet 6, empfangen 0, verworfen 0
+[12.12. 06:52] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[12.12. 06:50] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 06:50] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 06:50] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 06:45] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 06:45] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 06:45] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 06:38] SYNC gesendet 18, empfangen 0, verworfen 0
+[12.12. 06:37] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[12.12. 06:28] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 06:28] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 06:28] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 06:27] SYNC gesendet 6, empfangen 0, verworfen 0
+[12.12. 06:17] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 06:17] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 06:17] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 06:10] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[12.12. 06:10] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 06:10] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 06:10] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 00:49] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[12.12. 00:49] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 00:49] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 00:49] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 00:44] SYNC gesendet 6, empfangen 4, verworfen 0
+[12.12. 00:34] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 00:34] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 00:34] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 00:31] SYNC ×2 gesendet 6, empfangen 4, verworfen 0
+[12.12. 00:13] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[12.12. 00:11] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 00:11] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 00:11] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 00:08] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 00:08] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 00:08] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 00:07] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[12.12. 00:06] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[12.12. 00:06] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[12.12. 00:06] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[12.12. 00:04] SYNC gesendet 24, empfangen 9, verworfen 9 (duplicate 9)
+[11.12. 23:59] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 23:54] SYNC gesendet 12, empfangen 4, verworfen 4 (duplicate 4)
+[11.12. 23:44] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[11.12. 23:44] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[11.12. 23:44] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 23:43] SYNC gesendet 12, empfangen 4, verworfen 4 (duplicate 4)
+[11.12. 23:33] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[11.12. 23:33] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[11.12. 23:33] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 23:31] SYNC ×2 gesendet 44, empfangen 15, verworfen 15 (duplicate 15)
+[11.12. 23:11] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 23:11] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[11.12. 23:11] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[11.12. 23:11] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 23:09] SYNC ×5 gesendet 34, empfangen 13, verworfen 13 (duplicate 13)
+[11.12. 22:19] SYNC ×2 gesendet 24, empfangen 8, verworfen 8 (duplicate 8)
+[11.12. 22:08] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 22:08] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 22:08] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 22:08] PLAKETTE Dorf gelernt (Rastgebiet, Karte 1414) – die ganze Unterzone gilt jetzt als Dorf · bekannte Dörfer 23
+[11.12. 22:03] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:59] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 nam...
+[11.12. 21:59] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[11.12. 21:59] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 21:51] SYNC ×4 gesendet 24, empfangen 0, verworfen 0
+[11.12. 21:21] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:21] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:13] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:11] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:11] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:11] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers...
+[11.12. 21:11] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[11.12. 21:11] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 21:08] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:08] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:08] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:07] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:07] PLAKETTE Dorf gelernt (Rastgebiet, Karte 1413) – die ganze Unterzone gilt jetzt als Dorf · bekannte Dörfer 22
+[11.12. 21:06] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 16 geschützt 0 · Durchsichten 1 (max 0.35 ms), Takt max 0.00 ms · im Kampf übersprungen (schon geschützt) 0
+[11.12. 21:06] OVERLAY Kampf: Proben 7 · Bann-Overlay des Clients auf Gruppenrahmen 14 · gezeigt 0 · geschützt 0 · Farbe lesbar 0 geschützt 0
+[11.12. 21:06] BANNBAR Kampf: Proben 7 · Gruppenrahmen 5 (gezeigt 14) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 0 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 7 geschützt 0
+[11.12. 21:06] AURA Kampf: Auren lesen (Build 71346/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt)   andere Fehler(gesperrt) · slots ich Fehler(gesperrt)   andere Fehler(gesperrt) · unitAuras ich Fehler(gesperrt)   andere Fehler(gesperrt) · forEach ich Fehler(gesperrt)   andere Fehler(gesperrt) · UNIT_AURA Ereignisse 2 (Gruppe) · Info isFullUpdate=geschützt addedA
+[11.12. 21:06] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.2 ms (Refresh), über 16 ms: 0 von 82 Rahmen · Lua-Speicher im längsten Rahmen +0 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 21:03] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 13 geschützt 3 · Durchsichten 1 (max 0.51 ms), Takt max 0.00 ms · im Kampf übersprungen (schon geschützt) 0
+[11.12. 21:03] OVERLAY Kampf: Proben 8 · Bann-Overlay des Clients auf Gruppenrahmen 16 · gezeigt 0 · geschützt 0 · Farbe lesbar 0 geschützt 0
+[11.12. 21:03] BANNBAR Kampf: Proben 8 · Gruppenrahmen 5 (gezeigt 16) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 0 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 8 geschützt 0
+[11.12. 21:03] AURA Kampf: Auren lesen (Build 71346/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt)   andere Fehler(gesperrt) · slots ich Fehler(gesperrt)   andere Fehler(gesperrt) · unitAuras ich Fehler(gesperrt)   andere Fehler(gesperrt) · forEach ich Fehler(gesperrt)   andere Fehler(gesperrt) · UNIT_AURA Ereignisse 3 (Gruppe) · Info isFullUpdate=geschützt addedA
+[11.12. 21:03] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.3 ms (BANNBAR-Probe), über 16 ms: 0 von 87 Rahmen · Lua-Speicher im längsten Rahmen +10 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 21:02] SYNC gesendet 34, empfangen 14, verworfen 14 (duplicate 14)
+[11.12. 21:00] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:00] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:00] ABKLING Kampf: geschätzt gestartet 0, geschätzt beim Ende 0, verglichen 0, Abweichung Mittel 0.0 s max 0.0 s · Lesungen echt 44 geschützt 12 · Durchsichten 8 (max 0.38 ms), Takt max 0.01 ms · im Kampf übersprungen (schon geschützt) 72
+[11.12. 21:00] OVERLAY Kampf: Proben 113 · Bann-Overlay des Clients auf Gruppenrahmen 226 · gezeigt 0 · geschützt 0 · Farbe lesbar 0 geschützt 0
+[11.12. 21:00] BANNBAR Kampf: Proben 113 · Gruppenrahmen 5 (gezeigt 226) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 0 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 113 geschützt 0
+[11.12. 21:00] AURA Kampf: Auren lesen (Build 71346/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt)   andere Fehler(gesperrt) · slots ich Fehler(gesperrt)   andere Fehler(gesperrt) · unitAuras ich Fehler(gesperrt)   andere Fehler(gesperrt) · forEach ich Fehler(gesperrt)   andere Fehler(gesperrt) · UNIT_AURA Ereignisse 23 (Gruppe) · Info isFullUpdate=geschützt added
+[11.12. 21:00] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Kampfende, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 21:00] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.5 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 1496 Rahmen · Lua-Speicher im längsten Rahmen +4 KB (negativ = Speicherbereinigung lief darin)
+[11.12. 20:58] RAHMEN Rahmen cp: Tabellen-Felder mit buff/debuff/dispel/aura/icon: BigDefensiveBuff(0) DispelOverlay(0) centerStatusIcon(0) pingIconFrame(0) readyCheckIcon(0) roleIcon(0) · Unter-Rahmen 6 · Kinder StatusBar:healthBar StatusBar:TempMaxHealthLoss StatusBar:powerBar Button:centerStatusIcon Frame:readyCheckIcon Frame:pingIconFrame
+[11.12. 20:58] EINSTELLUNG Einstellungen 5/5 (debuff/dispel/buff/aura/combattext): showDispelDebuffs=1 tooltipShowAuraCasterNames=0 tooltipShowAuraSpellIDs=0
+[11.12. 20:58] EINSTELLUNG Einstellungen 4/5 (debuff/dispel/buff/aura/combattext): nameplateEnemyPlayerAuraDisplay=\x02G nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowAllPersonalAuras=0 nameplateShowDebuffsOnFriendly=1 noBuffDebuffFilterOnTarget=1 raidFramesDispelIndicatorAnimatedBorder=0 raidFramesDispelIndicatorOverlay=1 raidFramesDispelIndicatorOverlayAnimation=0 raidFramesDispelIndicatorType=2 raidFramesDisplayBuffs=1 raidFramesDisplayDebuffs=1 raidFramesDisplayLargerRoleSpecificDebuffs=1 raidFramesDisplayOnlyDispellableDebuffs=0 shipyardMissionTutorialAreaBuff=0 showCastableBuffs=0
+[11.12. 20:58] EINSTELLUNG Einstellungen 3/5 (debuff/dispel/buff/aura/combattext): floatingCombatTextFloatMode_v2=1 floatingCombatTextFriendlyHealers_v2=0 floatingCombatTextHonorGains_v2=1 floatingCombatTextLowManaHealth_v2=1 floatingCombatTextPeriodicEnergyGains_v2=0 floatingCombatTextPetMeleeDamage_v2=1 floatingCombatTextPetSpellDamage_v2=1 floatingCombatTextReactives_v2=1 floatingCombatTextRepChanges_v2=0 floatingCombatTextSpellMechanicsOther_v2=0 floatingCombatTextSpellMechanics_v2=0 nameplateAuraScale=1.000000 nameplateDebuffPadding=0 nameplateEnemyNpcAuraDisplay=\x02G
+[11.12. 20:58] EINSTELLUNG Einstellungen 2/5 (debuff/dispel/buff/aura/combattext): floatingCombatTextCombatDamageDirectionalOffset_v2=1.000000 floatingCombatTextCombatDamageDirectionalScale_v2=0.000000 floatingCombatTextCombatDamage_v2=1 floatingCombatTextCombatHealingAbsorbSelf_v2=1 floatingCombatTextCombatHealingAbsorbTarget_v2=1 floatingCombatTextCombatHealing_v2=1 floatingCombatTextCombatLogPeriodicSpells_v2=1 floatingCombatTextCombatState_v2=1 floatingCombatTextComboPoints_v2=0 floatingCombatTextDamageReduction_v2=1 floatingCombatTextDodgeParryMiss_v2=1 floatingCombatTextEnergyGains_v2=0
+[11.12. 20:58] EINSTELLUNG Einstellungen 1/5 (debuff/dispel/buff/aura/combattext): AuraDebugger=0 AuraEventLog=0 CAADebuffSelfAlert=0 CAASayYourDebuffs=1 CAASayYourDebuffsFormat=0 CAASayYourDebuffsMinDuration=1.500000 CAASayYourDebuffsVoice=0 CAASayYourDebuffsVolume=100 FrameBufferCacheForceNoHeaps=0 GamepadShowAutoAuraTooltip=1 Sound_DSPBufferSize=0 buffDurations=1 collapseExpandBuffs=1 enableFloatingCombatText=1 enablePetBattleFloatingCombatText_v2=1 floatingCombatTextAuraFade_v2=0 floatingCombatTextAuras_v2=1 floatingCombatTextCombatDamageAllAutos_v2=1
+[11.12. 20:56] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 20:56] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 20:56] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 20:56] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 20:52] SYNC ×4 gesendet 22, empfangen 9, verworfen 9 (duplicate 9)
+[11.12. 20:12] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[11.12. 20:12] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[11.12. 20:12] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 20:05] SYNC gesendet 30, empfangen 19, verworfen 9 (duplicate 9)
+[11.12. 19:59] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:59] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:57] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:57] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:56] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:55] SYNC gesendet 18, empfangen 8, verworfen 0
+[11.12. 19:51] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gruppe, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:50] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:50] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:50] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:48] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:45] SYNC gesendet 6, empfangen 4, verworfen 0
+[11.12. 19:35] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[11.12. 19:35] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[11.12. 19:35] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[11.12. 19:35] SYNC gesendet 11, empfangen 9, verworfen 0
+[11.12. 19:25] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[11.12. 19:25] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[11.12. 19:25] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[11.12. 19:25] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[08.12. 18:52] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:52] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[08.12. 18:52] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[08.12. 18:52] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[08.12. 18:48] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:48] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[08.12. 18:48] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[08.12. 18:48] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[08.12. 18:47] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:47] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:47] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Einloggen/Gebiet, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1 · Einstellungen mit nameplate+friend: SoftTargetNameplateFriend=0 nameplateFriendlyPlayerAuraDisplay=\x02C nameplateShowDebuffsOnFriendly=1 nameplateShowFriendlyClassColor=0 nameplateShowFriendlyNpcs=0 nameplateShowFriendlyPlayerGuardians=0 nameplateShowFriendlyPlayerMinions=0 nameplateShowFriendlyPlayerPets=0 nameplateShowFriendlyPlayerTotems=0 nameplateShowFriendlyPlayers=0 ...
+[08.12. 18:47] ABKLING Abklingzeit-Zahlen: 96 Aktionsknöpfe gefunden · Blizzard-Ziffern-Option (countdownForCooldowns): 0
+[08.12. 18:47] SYNC Weg=GoldSentinelSync 3 (Gilde/Gruppe/Netz)
+[08.12. 18:44] SYNC gesendet 105, empfangen 77, verworfen 0
+[08.12. 18:43] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:42] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:41] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:41] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:40] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Gebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:39] PLAKETTE Freundes-Plaketten: automatisch eingeschaltet (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher 1) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:34] SYNC gesendet 88, empfangen 54, verworfen 0
+[08.12. 18:33] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:33] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Rastgebiet gewechselt, Einstellung nameplateShowFriendlyPlayers = 0, nachher -) · Ort Stadt/Dorf (Rast) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:32] PLAKETTE Freundes-Plaketten: automatisch ausgeschaltet (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher 0) · Ort Dorf (gelernt) · Soll aus · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:31] PLAKETTE Freundes-Plaketten: stimmt schon (Anlass Unterzone gewechselt, Einstellung nameplateShowFriendlyPlayers = 1, nachher -) · Ort draussen · Soll an · Hauptschalter nameplateShowFriends=nil · nameplateShowAll=1
+[08.12. 18:30] ABKLING Kampf: geschätzt gestartet 7, geschätzt beim Ende 5, verglichen 4, Abweichung Mittel 0.1 s max 0.1 s · Lesungen echt 503 geschützt 40 · Durchsichten 42 (max 1.01 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 1608
+[08.12. 18:30] OVERLAY Kampf: Proben 30 · Bann-Overlay des Clients auf Gruppenrahmen 30 · gezeigt 0 · geschützt 0 · Farbe lesbar 0 geschützt 0
+[08.12. 18:30] BANNBAR Kampf: Proben 30 · Gruppenrahmen 5 (gezeigt 30) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 0 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 30 geschützt 0
+[08.12. 18:30] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 82.0 s · erster Takt 152 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 5, andere 12, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[08.12. 18:30] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 5 (Gruppe) · Info isFullUpdate=geschützt addedA
+[08.12. 18:30] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 1.0 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 420 Rahmen · Lua-Speicher im längsten Rahmen +3 KB (negativ = Speicherbereinigung lief darin)
+[08.12. 18:29] ABKLING Kampf: geschätzt gestartet 4, geschätzt beim Ende 4, verglichen 3, Abweichung Mittel 0.0 s max 0.1 s · Lesungen echt 431 geschützt 40 · Durchsichten 36 (max 0.61 ms), Takt max 0.04 ms · im Kampf übersprungen (schon geschützt) 1369
+[08.12. 18:29] OVERLAY Kampf: Proben 31 · Bann-Overlay des Clients auf Gruppenrahmen 31 · gezeigt 0 · geschützt 0 · Farbe lesbar 0 geschützt 0
+[08.12. 18:29] BANNBAR Kampf: Proben 31 · Gruppenrahmen 5 (gezeigt 31) · Debuff-Symbole 0 gezeigt 0 geschützt 0 Textur 0/geschützt 0 · bannbar 0 gezeigt 0 geschützt 0 Textur 0/0 · Buff 0 gezeigt 0 geschützt 0 Textur 0/0 · Wechsel 0 · Kampftext Auren an 0 aus 0 schädlich an 0 aus 0, Name lesbar 0 geschützt 0 · Kampflog-Fenster neue Zeilen 0 (betroffen 0, schwindet 0, Text geschützt 0) · im Kampf letzte Zeile lesbar 31 geschützt 0
+[08.12. 18:29] ZAEHLER Zähler im Kampf: gestartet durch Zauber 0, vor dem Kampf 1 · Meldungen 0 (Vorwarnung 0, Ablauf 0, Wiederholung 0) · neu gewirkt 0 · angezeigt ja · Zauber-IDs 11549 · Rest beim Kampfbeginn 125.5 s · erster Takt 111 ms · beim Kampfbeginn schon abgelaufen 0 · Vorwarnungen ausserhalb 0 · Ton gespielt 0, aus 0, gedrosselt 0 · Ziel ich 4, andere 12, geschützt 0 · Einzelziel-Buff nicht auf mich (Zähler behalten) 0
+[08.12. 18:29] AURA Kampf: Auren lesen (Build 71309/16001) · Kampf=true Sperre=true ShouldAurasBeSecret=lesbar(boolean)=true · idx ich Fehler(gesperrt) · slots ich Fehler(gesperrt) · unitAuras ich Fehler(gesperrt) · forEach ich Fehler(gesperrt) · UNIT_AURA Ereignisse 7 (Gruppe) · Info isFullUpdate=geschützt addedA
+[08.12. 18:29] LEISTUNG Kampf: längster Rahmen durch BuffSentinel 0.7 ms (ACTIONBAR_UPDATE_COOLDOWN), über 16 ms: 0 von 419 Rahmen · Lua-Speicher im längsten Rahmen +19 KB (negativ = Speicherbereinigung lief darin)
