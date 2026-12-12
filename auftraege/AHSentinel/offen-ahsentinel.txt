@@ -140,6 +140,15 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> ENTSCHEID NUTZER 10:21 – TT-STIMMT1 (vor dem Release): "Mir ist wichtig, dass der Tooltip sicher immer stimmt."
+ 1. Selbstprobe im Code: Beim Bauen des Entzauber-Blocks den Wert AUS DEN ANGEZEIGTEN ZEILEN nachrechnen (Anteil × Ø × Preis, Summe, Gebühr wie D:NetValue) und mit dem
+    angezeigten Wert vergleichen. Abweichung > 1c -> Diag TT-STIMMT + sichtbarer Hinweis "Wert wird geprüft" statt einer falschen Zahl. Nur Vergleich, kein Rechnen im Takt.
+ 2. Dieselbe Zahl: Tooltip-Wert == Liste (Entzauber-Schnäppchen) == Markt › Entzaubern == Grundlage von "lohnt bis" für dasselbe Item – Testroutine über ALLE Stufenbänder
+    und alle drei Quellen (gemessen / Pool / Tabelle), inkl. Wechsel bei n = 29 -> 30.
+ 3. Gewinn-Zeile = Wert − Preis, "Lohnt bis" = Wert ÷ (1 + Stufe) − Sicherheitsabschlag: im selben Test nachrechnen.
+ 4. Gegenprobe: absichtlich falsche Zeile im Test -> Selbstprobe schlägt an.
+ Bericht mit Zahlen. Nur Geändertes testen, aber diesen Test vollständig (alle Bänder). <<<
+
 >>> PRÜFUNG 0.65.662 (Supervisor 10:20): Datei-Abgleich gegen announce 661 = genau Bericht (Disenchant, Tooltip, UI_MarketView, API, Forecast, TestRoutine, Locale+9,
  CHANGELOG, toc, Version); Sniper/Wächter/Buy/Seller unverändert. Code D:BandYield gelesen: nur ab n >= 30 und nicht "few", Anteile = Spalte Ø; DealValue nutzt sie
  vor Pool/Tabelle, Gebühr über D:NetValue. Gegenprobe s672 (11s34 / lohnt bis ≤ 9s45) passt zu meiner Rechnung 09:35. Angenommen (Spieltest am Schluss).

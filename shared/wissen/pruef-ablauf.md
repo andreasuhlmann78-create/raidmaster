@@ -356,3 +356,5 @@ die es dort gibt.
 - E 30.11.2026 (AHS-LAY-RU1, Supervisor-Fehlbefund 13:42): s10_layout_fill ruRU rot kam vom Nachbau (Breite aus #text = UTF-8-BYTES), nicht vom Addon.
   REGEL: Ein Layout-Befund, der nur in einer Sprache mit Nicht-ASCII-Schrift (ru, ko, zh) auftritt, erst melden, wenn die Mess-Hilfe Zeichen statt Bytes
   zählt (Gegenprobe: dieselbe Beschriftung in ASCII gleicher Zeichenzahl) – sonst als "Verdacht, zu messen" formulieren.
+
+- TT-STIMMT1 (Nutzer 12.12. 10:21): Jedes Tooltip-Bild mit Entzauber-/Gewinnzahlen nachrechnen (Zeilen -> Wert -> Gewinn -> lohnt bis). Bei Abweichung erst Quelle der Zeilen klären (gemessen/Pool/Tabelle), dann Befund – nicht vorschnell "Gebühr fehlt" (Fehler Supervisor 09:35).

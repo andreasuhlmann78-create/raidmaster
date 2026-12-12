@@ -1,0 +1,9 @@
+Neuer Auftrag vor dem Release (offen-ahsentinel.txt oben):
+ENTSCHEID NUTZER 10:21 – TT-STIMMT1 (vor dem Release): "Mir ist wichtig, dass der Tooltip sicher immer stimmt."
+ 1. Selbstprobe im Code: Beim Bauen des Entzauber-Blocks den Wert AUS DEN ANGEZEIGTEN ZEILEN nachrechnen (Anteil × Ø × Preis, Summe, Gebühr wie D:NetValue) und mit dem
+    angezeigten Wert vergleichen. Abweichung > 1c -> Diag TT-STIMMT + sichtbarer Hinweis "Wert wird geprüft" statt einer falschen Zahl. Nur Vergleich, kein Rechnen im Takt.
+ 2. Dieselbe Zahl: Tooltip-Wert == Liste (Entzauber-Schnäppchen) == Markt › Entzaubern == Grundlage von "lohnt bis" für dasselbe Item – Testroutine über ALLE Stufenbänder
+    und alle drei Quellen (gemessen / Pool / Tabelle), inkl. Wechsel bei n = 29 -> 30.
+ 3. Gewinn-Zeile = Wert − Preis, "Lohnt bis" = Wert ÷ (1 + Stufe) − Sicherheitsabschlag: im selben Test nachrechnen.
+ 4. Gegenprobe: absichtlich falsche Zeile im Test -> Selbstprobe schlägt an.
+ Bericht mit Zahlen. Nur Geändertes testen, aber diesen Test vollständig (alle Bänder).

@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 12.12.2026
+- 10:21 AHS TT-STIMMT1: Der Tooltip muss sicher immer stimmen – Selbstprobe (Wert aus angezeigten Zeilen nachrechnen), gleiche Zahl überall, Test über alle Bänder. Vor dem Release.
 - 10:20 AHS DE-BAND1: kein Deckel nach oben, gemessene Anteile gelten in beide Richtungen; AHledger-Messungen mitzählen, falls AHledger solche liefert (abklären).
 - 09:56 AHS DE-BAND1: Entzauber-Wert je Stufenband mit gemessenen Anteilen (genug Messungen), sonst Tabelle; Tooltip zeigt die Rechenzeilen + Quelle. Vor dem Release.
 
