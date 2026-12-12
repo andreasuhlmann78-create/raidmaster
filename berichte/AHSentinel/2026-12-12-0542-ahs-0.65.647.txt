@@ -1,0 +1,13 @@
+AHSentinel 0.65.647 – DE-UEBERSICHT1 Schritt S1 (b3 Spalten wie Tooltip, b5 Rechtsklick-Menü, Liste schon während der Suche) – umgesetzt, zur Prüfung
+Zeit 05:42 (Europe/Zurich, 12.12.). Auf 0.65.646 aufgebaut. Startdatei unverändert. Zip md5 fc46667b. addon_check OK. Kein Gesamttest (00:15): gezielt 67 DE-/Einkauf-Tests
+ PASS (nach Korrektur s261, s.u.), s656 in 12 Sprachen PASS. Sniper/UI_Sniper/Watcher/UI_Watcher/Seller/Buy byte-gleich mit 0.65.646. Geändert: DEBuy.lua, UI_Buy.lua, CHANGELOG.
+Plan: berichte/AHSentinel/2026-12-12-0534-plan-de-uebersicht1.txt.
+S1: (b3) DEB:Candidates liefert zusätzlich worth = D:DealValue net (Tooltip-Wert nach Gebühren), gain = worth − Preis, gainPct; value bleibt Kaufgrenze. Spalten:
+ Item · Preis · Wert · Lohnt bis · Gewinn · Rendite % (vorher "Entzauberungswert" = Kaufgrenze, Gewinn = Abstand zur Kaufgrenze). Kauf-Urteil unverändert (Judge).
+ Zahlen Bild 22:32 im Test: Wert 23s61, Lohnt bis 19s60, Preis 18s -> Gewinn +5s61, 31 % (vorher Liste 19s60 / +1s60 / 9 %).
+ (b5) deTable ohne noMenu -> UI:ShowItemMenu wie Einkauf-Liste; Rechtsklick kauft nie (Test: Geld/Taschen unverändert). Mausrad-Kauf unverändert.
+ (Bild 23:51) während der Suche Kandidaten aus B.partial, höchstens alle 2 s neu gerechnet.
+ Speicher: Wert nur für die Anzeige (nosort=false); die Wächter-Prüfung (nosort) rechnet ihn nicht – erster Stand verletzte s261 (5,56 KB/Zeile > 3 KB), korrigiert.
+CHANGELOG enthält den Hinweis zu DE-ROI20 ("Knopf prüfen", Supervisor 05:29).
+Test s656 (neu): Gegenprobe 0.65.646 FAIL 7. Variante im Namen (angenommen 05:29): NOCH NICHT – kommt mit S2.
+Offen (Plan): S2 Übersicht je Stufenband (Frage an Nutzer: "ab 20 Stück" je Band oder je Item?), S3 Markt › Entzaubern live aktualisieren, S4 Name (3 Vorschläge im Plan).

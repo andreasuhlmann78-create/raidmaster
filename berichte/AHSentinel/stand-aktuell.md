@@ -1,18 +1,19 @@
-# Stand 12.12.2026 00:49 · Version 0.65.646 veröffentlicht (EK-LIVE1 global nach Preis, Zip b4f98c19)
+# Stand 12.12.2026 05:42 · Version 0.65.647 veröffentlicht (DE-UEBERSICHT1 S1, Zip fc46667b)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
 ## Fertig (veröffentlicht, zur Prüfung)
 - EK-LIVE1: 639/642 Messung, 640 nur Live-Preise, 641 Punkt 13 altes AH, 643 Suche bis vollständig (60 s), 644 Punkt 13 modern ("n gesamt", nach Öffnen Stück/gesamt),
   646 global nach Preis während der Suche + "n geholt, weitere werden geladen".
-- DE-ROI20: 645 (Stufe 20 % beim Entzaubern wirksam).
+- DE-ROI20: 645 (Stufe 20 % beim Entzaubern wirksam). 645/646 vom Supervisor angenommen (05:29, vorbehaltlich Spieltest).
+- DE-UEBERSICHT1 S1: 647 (Spalten wie Tooltip, Rechtsklick-Menü, Liste während der Suche). Plan: berichte/AHSentinel/2026-12-12-0534-plan-de-uebersicht1.txt.
 
 ## Halb / offen in Punkt 1 (EK-LIVE1)
 - iLvl->Stufe-Vorfilter in der Anfrage: erst messen (nie Treffer verlieren). Automatische Stückzahl für oberste 5 Zeilen: freigegeben nach Messung Sniper-Runden.
 - Label Varianten (Bild 00:36 (1)): Vorschlag Variante im Namen – nicht gebaut.
 
 ## Nächste Schritte (Reihenfolge Nutzer 00:27)
-2. DE-UEBERSICHT1 (Übersicht "kaufen bis je Stufenband", ab 20 Stück, neuer Name – 3 Vorschläge; Befunde b3 Wert=Kaufgrenze, b4 Aktualisieren live, b5 Rechtsklick-Menü).
+2. DE-UEBERSICHT1 weiter: S2 Übersicht je Stufenband (+ Variante im Namen; Frage je Band/je Item offen), S3 Markt › Entzaubern live, S4 Name (Nutzer wählt).
 3. TT-STAPELWERT1 + 4. TT-PROZENT1 (eine Version; Händlerpreis nur wenn relevant; Bild 00:38 "Entzaubern statt verkaufen" mit Median statt altem Angebot).
 5. FEHLBESTAND-DE1. Dann FARM (gebaut 08.12.: ahsFARM_a/_b, gb/p639a.py, p640a.py, loc639/640.json, Tests s647/s648 – neu auf die dann neueste Version).
 Danach: alle DE-Materialien Händlerpreis-Prüfung (00:26), SALVAGER1, VERKAUFSZEIT1, BP-Punkte, GOLDBILANZ1, Händlerpreis-Widerspruch.
