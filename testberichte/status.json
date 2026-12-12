@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-12T18:15:42Z",
+ "ausgewertet": "2026-12-12T20:28:08Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -173,20 +173,6 @@
      "wo": "Lua",
      "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
      "anzahl": 68031,
-     "versionen": [
-      "0.9.66"
-     ],
-     "clients": [
-      "forever 1.60.1 (Interface 16001)"
-     ],
-     "stack": null
-    },
-    {
-     "addon": "GuildSentinel",
-     "art": "spiel",
-     "wo": "ADDON_ACTION_FORBIDDEN",
-     "msg": "Invite()",
-     "anzahl": 4,
      "versionen": [
       "0.9.66"
      ],
@@ -419,20 +405,6 @@
    "stack": null
   },
   {
-   "addon": "GuildSentinel",
-   "art": "spiel",
-   "wo": "ADDON_ACTION_FORBIDDEN",
-   "msg": "Invite()",
-   "anzahl": 4,
-   "versionen": [
-    "0.9.66"
-   ],
-   "clients": [
-    "forever 1.60.1 (Interface 16001)"
-   ],
-   "stack": null
-  },
-  {
    "addon": "LevelPilot",
    "art": "spiel",
    "wo": "Wegdaten",
@@ -464,7 +436,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.618-a762e12cebbf.txt"
    },
    "BuffSentinel": {
-    "anzahl": 466,
+    "anzahl": 467,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt"
    },
    "GSMesstest": {
@@ -472,34 +444,34 @@
     "neueste": "testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt"
    },
    "GSSalvagerMess": {
-    "anzahl": 12,
+    "anzahl": 13,
     "neueste": "testberichte/diagnose/GSSalvagerMess/1.1-f94ba5ec4172.txt"
    },
    "GSSniperLog": {
-    "anzahl": 178,
+    "anzahl": 179,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt"
    },
    "GuildSentinel": {
-    "anzahl": 580,
+    "anzahl": 581,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt"
    },
    "LevelPilot": {
-    "anzahl": 469,
+    "anzahl": 470,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.42-e894895dac46.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 550,
+    "anzahl": 551,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 522,
+    "anzahl": 523,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 591,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797098388-7f0a85.json"
+    "anzahl": 592,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797106359-8cd710.json"
    }
   }
  }
