@@ -144,7 +144,13 @@
  toc, Version); Sniper/Wächter/Buy/Seller unverändert. Code: D:ValueYield/D:YieldSum vorhanden, Selbstprobe TT-STIMMT im Tooltip. Wichtig belegt: in 662 wich der Tooltip in
  175/175 Fällen von der Liste ab (eigene Rechnung TT:RealCalc) – jetzt ein Ertrag, eine Rechnung; T1057 175 Prüfungen 0 Abweichungen, Gegenprobe greift. Angenommen.
  NÄCHSTER SCHRITT: Release-Spieltest des Nutzers nach der Liste im Bericht 10:50 (Punkte 1–10). Danach CurseForge nur mit OK des Nutzers.
- SPIELTEST 10:54: Punkt 3 bestanden (Einkauf Behälter, 12 Einträge, kein "Suche läuft" mehr). Punkt 1 bestätigt 08:34. <<<
+ SPIELTEST 10:54: Punkt 3 bestanden (Einkauf Behälter, 12 Einträge, kein "Suche läuft" mehr). Punkt 1 bestätigt 08:34.
+ SPIELTEST 10:58–11:05 (8 Bilder), Supervisor nachgerechnet: Punkt 4 bestanden ("live vor 0 s / 82 s / 179 s"). Punkt 7 bestanden (Stufen-Knopf oben, "5 Einträge" frei).
+ Punkt 8 bestanden ("Wert rechnet mit: gemessen (Spalte Ø, n = 172)" Rüstung 21–25, n = 767 Rüstung 5–15). Punkt 9 bestanden: in allen 6 Items Tooltip = Liste
+ (Wert, lohnt bis, Gewinn), z. B. Helle Handschuhe 10s31 − 8s = 2s31, 10s31 ÷ 1,2 = 8s58; nach Preisänderung 11:05 beide 10s23 / 8s52 / +2s23; Geprägte 3s03 → 3s01 in beiden.
+ Wert aus den Zeilen nachgerechnet: 74,4 %×4,98×2s07 + 14,0 %×1,58×11s18 + 11,6 %×5s99 = 10s84 × 0,95 = 10s30 (≈ 10s31, Rundung der angezeigten %). Nirgends "wird geprüft".
+ KLEINIGKEIT (nach dem Release): Zeile "Bestand <Figur> 1" steht im Leinencape-Tooltip einmal zwischen "Wert rechnet mit" und "Gewinn" (10:58), einmal unter "Lohnt bis"
+ (11:05) – Bestandszeile nie mitten in den Rechenblock. OFFEN im Spieltest: Punkte 2, 5, 6, 10. <<<
 
 >>> ENTSCHEID NUTZER 10:45 – RELEASE-SCHLUSS: Materialpreise beim AH-Öffnen vorab holen (TT-LIVE1 Rest) wird auf NACH dem Release verschoben. Nach TT-STIMMT1 ist vor dem
  Release nichts mehr offen -> Version veröffentlichen (nur announce/), Bericht, dann Release-Spieltest des Nutzers (Liste im Bericht: was geändert seit 0.65.656 und was im
