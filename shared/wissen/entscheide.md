@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 12.12.2026
 
+- 08:37 Tooltip so aktuell wie Einkauf: jüngster bekannter Preis (live vor Scan) mit Alter; Wert/Gewinn gleiche Rechnung wie die Liste. (AHS Release-Punkt 4)
 - 07:18 Leistung: "Ruckler im Spiel sind nicht ganz so schlimm, solange das Spiel nicht einfriert … man kann es im Spiel messen und beheben." -> Langsamere Test-Szenarien (Zeitüberschreitung) sind KEIN Grund, eine Version zurückzuhalten, solange nichts einfriert; im Spiel messen (Messzeile), danach beheben. Einfrieren bleibt Stopp-Grund.
 - 07:13 SCHUTZ-REST2: addon_check vor Push bleibt; Supervisor wiederholt nicht bei grünem GitHub-Lauf; 12 Sprachen nur bei Text-/Platzhalter-Änderung; >15 Min. anhalten und eingrenzen (Gold-Tests nie streichen); Zeit je Testblock im Bericht.
 - 06:21 DE-POOL1: Entzauber-Chancen über alle Bänder gleicher Art (Qualität × Rüstung/Waffe) zusammen messen; passt der Pool zur Vorgabe, gilt sie in jedem Band ohne Wenig-Daten-Abschlag, sonst der Pool-Wert.
