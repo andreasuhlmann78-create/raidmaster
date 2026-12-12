@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 12.12.2026
+- 11:29 AHS: keine Tages-/Lern-Grenzen für Käufe des Spielers (L7-Tagesbudget sperrt nicht mehr, nur Hinweis); Schutz je Kauf (Max, lohnt bis, Menge) bleibt. Sniper-Budget als Hinweis statt Grenze: Rückfrage offen.
 - 10:45 AHS: Materialpreise vorab holen nach dem Release; nach TT-STIMMT1 Release-Spieltest.
 - 10:21 AHS TT-STIMMT1: Der Tooltip muss sicher immer stimmen – Selbstprobe (Wert aus angezeigten Zeilen nachrechnen), gleiche Zahl überall, Test über alle Bänder. Vor dem Release.
 - 10:20 AHS DE-BAND1: kein Deckel nach oben, gemessene Anteile gelten in beide Richtungen; AHledger-Messungen mitzählen, falls AHledger solche liefert (abklären).
