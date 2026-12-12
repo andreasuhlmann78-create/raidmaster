@@ -140,6 +140,12 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> ENTSCHEID NUTZER 09:13 (Bild 09:12, 0.65.659) – SNIPER-BUDGETMELDUNG WEG, vor dem Release: Das Fenster "Budget von 5g aufgebraucht (27 Stück gekauft).
+ Weiter kaufen? Budget um 5g auffüllen  [Ja] [Nein]" soll verschwinden ("die snipermeldung mit dem budget kann verschwinden"). NUR dafür sind die Sniper-Dateien freigegeben
+ (Sperre bleibt sonst). GOLD-SICHERHEIT: Das Budget bleibt eine harte Grenze – ist es aufgebraucht, kauft der Sniper für dieses Ziel NICHTS mehr und füllt NIE von selbst auf;
+ nur ein Hinweis in der Statuszeile/Zielzeile ("Budget aufgebraucht"). Auffüllen nur von Hand (Budget-Feld). Test mit Gegenprobe: Budget leer -> kein Kauf, kein Fenster.
+ Dazu VERDACHT, ZU MESSEN (gleiches Bild): Fenster "27 Stück gekauft", Zielzeile "3/1000", unten "gekauft 30" – drei Zahlen für dasselbe? Belegen und eine Zahl mit Basis zeigen. <<<
+
 >>> BILD 09:09 (0.65.659) – OPTIK, vor dem Release: In der Entzauber-Schnäppchen-Ansicht liegt der Knopf "ab 50 Stück je Stufe" ÜBER der Zeile "99 Einträge" und der
  Seiten-Navigation (< 1 2 3 … 7 >) oben rechts der Liste – Texte überlappen, Seitenpfeile kaum klickbar. ENTSCHEID NUTZER 09:11: Knopf HOCH
  auf die Zeile darüber setzen ("bitte hoch auf die nächste zeile"); "99 Einträge" und Seiten-Navigation bleiben, wo sie sind. In allen Fenstergrössen prüfen (UICheck),
