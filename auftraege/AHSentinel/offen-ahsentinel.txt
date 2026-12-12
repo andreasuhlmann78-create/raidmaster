@@ -140,6 +140,11 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> NUTZUNG KNAPP (Nutzer 12.12. 08:23, ca. 1 %; Supervisor 08:23) – NUR DAS: <<<
+ (1) DE-MAUSRAD1: Mausrad über Entzauber-Liste nur scrollen (UI_Buy Z. 505/506 OnMouseWheel->BuyNext entfernen; Kauf nur per Knopf). (2) VOLLSCAN-ZU1: unabhängig vom AH-Zustand
+ nicht übernehmen, wenn gelesen − gültig > max(5, 1 %) (Vollscan.lua nach TrimRead). Je 1 gezielter Test + Gegenprobe, addon_check, Discord-Version, kurzer Bericht DEUTSCH.
+ Gesamttest + CurseForge erst im nächsten Nutzungsfenster. Alles andere aus dem RELEASE-PLAN bleibt offen.
+
 >>> RELEASE-PLAN (Nutzer 12.12. 08:20 "Tests beenden, Anpassungen machen, damit wir releasen können"; Supervisor 08:20) <<<
  MUSS vor CurseForge (Reihenfolge): (1) DE-MAUSRAD1 (Mausrad kauft – Gold). (2) VOLLSCAN-ZU1 wirkt nicht (Teil-Scan 23,7 % übernommen – Daten). (3) "Suche läuft …" hängt
  (Anzeige). (4) Eine erklärte Gewinnzahl je Kauf (Liste "+3s37" vs. Kopf "erwartet +82c"; "lohnt bis" warum tiefer, Sicherheit-Text).
