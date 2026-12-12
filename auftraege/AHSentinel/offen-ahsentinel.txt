@@ -20,6 +20,15 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> PRÜFUNG 0.65.645 + 0.65.646 (Supervisor 12.12. 05:29, auf Wunsch des Nutzers 05:26) <<<
+ Selbst: addon_check 646 OK (0 FEHLER). Sniper/UI_Sniper/Watcher/UI_Watcher/Seller/Buy in 646 byte-gleich mit 644 (cmp). download/ nur 0.65.486 (CF unberührt, gut).
+ DE-ROI20 (645): DEBuy.lua gelesen – ROI_STEPS 20/30/50/100, eigene Wahl gilt (min. 20), ohne Wahl DE30/DE30b, CycleRoi ab angezeigter Stufe -> entspricht Auftrag. ANGENOMMEN
+   vorbehaltlich Spieltest. HINWEIS (Verdacht, zu prüfen): Wer früher irgendwann auf 10 geklickt hatte (wirkte nie), hat jetzt ungefragt 20 % statt 30 % – im CHANGELOG
+   erwähnen ("Rendite-Knopf prüfen"), damit es niemanden überrascht.
+ EK-LIVE1 (11)+(3) (646): UI_Buy p:StableOrder ohne Gruppierung je Item, Statuszeile "n geholt, weitere werden geladen" – entspricht Bild 00:36 (2) und Vorgabe (3). ANGENOMMEN
+   vorbehaltlich Spieltest. Bild 00:36 (1) "gesamt" je Variante: Begründung (itemKey = Variante) plausibel, Vorschlag "Variante im Namen" ANGENOMMEN – mit DE-UEBERSICHT1 oder später.
+ Weiter: Punkt 2 DE-UEBERSICHT1.
+
 >>> ENTSCHEID NUTZER 12.12. 00:27 – DURCHARBEITEN (Supervisor 00:27) <<<
  Nutzer: "er soll durcharbeiten ohne stehen zu bleiben und was fertig ist, ist fertig ... er soll sich aber merken, was gemacht und was nicht ... falls er stehen bleibt wegen der Nutzung".
  Ablauf: Reihenfolge 1 EK-LIVE1 (+DE-ROI20) -> 2 DE-UEBERSICHT1 -> 3 TT-STAPELWERT1 -> 4 TT-PROZENT1 (3+4 gern in EINE Version) -> 5 FEHLBESTAND-DE1 -> FARM.
