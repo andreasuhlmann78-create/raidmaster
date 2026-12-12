@@ -1,0 +1,482 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 52,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1797076532-746e54",
+ "kind": "wege",
+ "npc": [],
+ "qo": [
+  {
+   "a": "T",
+   "l": 53,
+   "m": 1449,
+   "q": 3883,
+   "t": 1797075871
+  },
+  {
+   "a": "T",
+   "l": 53,
+   "m": 1449,
+   "q": 3882,
+   "t": 1797075885
+  },
+  {
+   "a": "T",
+   "l": 53,
+   "m": 1449,
+   "q": 5150,
+   "t": 1797075896
+  },
+  {
+   "a": "T",
+   "l": 53,
+   "m": 1449,
+   "q": 4284,
+   "t": 1797075951
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1449,
+   "q": 4287,
+   "t": 1797075952
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1449,
+   "q": 4288,
+   "t": 1797075952
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1449,
+   "q": 4285,
+   "t": 1797075953
+  }
+ ],
+ "time": 1797076532,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht"
+     ],
+     "n": 2,
+     "p": [
+      51.8,
+      15.2,
+      51.8,
+      15.8,
+      52,
+      16.4,
+      51.5,
+      16.7,
+      51.1,
+      16.9,
+      50.7,
+      17.3,
+      50.3,
+      17.6,
+      49.8,
+      17.5,
+      49.5,
+      17.1,
+      49.2,
+      16.5,
+      48.9,
+      16,
+      48.6,
+      15.5,
+      48.2,
+      15.1,
+      47.8,
+      14.8,
+      47.4,
+      14.7,
+      46.9,
+      14.7,
+      46.5,
+      14.4,
+      46,
+      14.2,
+      45.9,
+      13.3,
+      45.6,
+      12.7,
+      45.4,
+      12.1,
+      45.2,
+      11.6,
+      45,
+      10.9,
+      44.8,
+      10.3,
+      44.5,
+      10,
+      43.9,
+      9.6,
+      44.1,
+      9,
+      44,
+      8.4,
+      43.9,
+      7.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Fungal Rock",
+      "1449|o|Fungal Rock",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|",
+      "1449|o|",
+      "1449|o|",
+      "1449|o|",
+      "1449|o|",
+      "1449|o|",
+      "1449|o|",
+      "1449|o|",
+      "1449|o|"
+     ],
+     "n": 2,
+     "p": [
+      63.7,
+      19.4,
+      64,
+      20,
+      64.4,
+      20.3,
+      64.7,
+      20.6,
+      65.4,
+      20.8,
+      65.8,
+      21,
+      66,
+      21.4,
+      66.6,
+      21,
+      67.1,
+      20.8,
+      67.5,
+      20.9,
+      67.8,
+      20.7,
+      67.8,
+      20.1,
+      67.8,
+      19.5,
+      68.1,
+      19.4,
+      68.5,
+      19,
+      68.5,
+      18.5,
+      68.6,
+      18.1,
+      68.3,
+      17.7,
+      68.1,
+      17.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari"
+     ],
+     "n": 2,
+     "p": [
+      54.2,
+      18.2,
+      54,
+      17.7,
+      53.8,
+      16.8,
+      53.7,
+      16,
+      53.5,
+      15.4,
+      53.4,
+      14.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari"
+     ],
+     "n": 1,
+     "p": [
+      51.9,
+      14.2,
+      51.7,
+      14.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari"
+     ],
+     "n": 1,
+     "p": [
+      51.9,
+      14.2,
+      52.4,
+      14.2,
+      52.8,
+      14.4,
+      53.1,
+      14.7,
+      53.4,
+      14.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari"
+     ],
+     "n": 3,
+     "p": [
+      51.9,
+      14.2,
+      51.6,
+      13.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht"
+     ],
+     "n": 2,
+     "p": [
+      43.3,
+      4.1,
+      43.7,
+      3.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht"
+     ],
+     "n": 4,
+     "p": [
+      43.3,
+      4.1,
+      43.3,
+      5,
+      43.2,
+      5.6,
+      43.1,
+      6.4,
+      43.4,
+      6.8,
+      43.6,
+      7.2,
+      43.9,
+      7.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht",
+      "1449|d|Marshals Zuflucht"
+     ],
+     "n": 1,
+     "p": [
+      43.3,
+      4.1,
+      43,
+      4.4,
+      42.6,
+      4.4,
+      42.3,
+      4.5,
+      42,
+      4.9,
+      41.6,
+      4.9,
+      41.3,
+      4.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Teergruben von Lakkari",
+      "1449|o|Teergruben von Lakkari"
+     ],
+     "n": 1,
+     "p": [
+      53.4,
+      14.9,
+      53,
+      15.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht"
+     ],
+     "n": 1,
+     "p": [
+      43.9,
+      7.5,
+      44,
+      7.9,
+      44.5,
+      7.4,
+      44.7,
+      6.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht"
+     ],
+     "n": 2,
+     "p": [
+      44.4,
+      6.9,
+      44.7,
+      6.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht",
+      "1449|o|Marshals Zuflucht"
+     ],
+     "n": 3,
+     "p": [
+      45.3,
+      6,
+      45,
+      6.4,
+      44.7,
+      6.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1449,
+   "name": "Un'Goro-Krater"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 18,
+     "p": [
+      54.3,
+      68.4,
+      53,
+      69.9,
+      52.1,
+      69.9,
+      51,
+      69.7
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}

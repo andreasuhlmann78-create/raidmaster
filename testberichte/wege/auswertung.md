@@ -402,9 +402,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Un'Goro-Krater (1449)
 
-- Wegstücke 55, Knoten 286, zusammenhängende Teile 27
+- Wegstücke 68, Knoten 323, zusammenhängende Teile 24
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 106 Knoten, Bereich 46–75 / 13–33
+  - Teil 1: 158 Knoten, Bereich 41–75 / 4–33
   - Teil 2: 48 Knoten, Bereich 39–53 / 56–68
   - Teil 3: 17 Knoten, Bereich 59–64 / 21–29
   - Teil 4: 11 Knoten, Bereich 37–40 / 24–28
@@ -433,7 +433,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2365, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2366, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
