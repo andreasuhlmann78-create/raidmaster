@@ -1,0 +1,11 @@
+AHSentinel 0.65.650 – DE-UEBERSICHT1 Schritt S3 (b4): Markt › Entzaubern "Aktualisieren" prüft live – umgesetzt, zur Prüfung
+Zeit 06:11 (Europe/Zurich, 12.12.). Auf 0.65.649 aufgebaut. Startdatei unverändert. Zip md5 2d4345b9. addon_check OK.
+SCHUTZ-REST1: (1) Datei-Abgleich gegen announce 0.65.649: geändert AHAnalyzerPro.lua/AHSentinel.toc (Version), CHANGELOG.md/.de.md, UI_MarketView.lua, Locale.lua + 10 Locale_*.lua –
+ sonst alles gleich; GoldSentinelGame/Test/Sync/Dev = shared/. (2) Abnehmer: Knopf "Aktualisieren" (alle Markt-Ansichten), MV:DEFooter, Ereignis SELLER_CHANGED -> alle 58 Szenarien
+ mit refreshBtn/DEFooter/marketview/MarketView + smoke_all (Ladetest) PASS. (3) addon_check OK. (4) s658 neu PASS, 12 Sprachen PASS (erster Lauf: 6 Sprachen FAIL wegen zu lockerer
+ Prüfung im TEST – Text war richtig; Test prüft jetzt den genauen Satz je Sprache); Gegenprobe 0.65.649: FAIL (kein Live, DELiveText fehlt). (5) nicht berührt: Kauf-Wege, Einstellungen;
+ Leistung: höchstens 20 Preisprüfungen je Klick in die bestehende Warteschlange (gedrosselt wie jede Preisprüfung). (6) kein Gesamttest.
+Umsetzung: MV:DELiveRefresh – AH offen: A.Seller:CheckPrice(id, false, silent) für die ersten 20 gezeigten Zeilen (bestehende Preisprüfung wie Einkaufslisten Li:CheckPrices;
+ Seller.lua unverändert; kein Sniper-/Wächter-Weg). Die Prüfung schreibt den Live-Preis (A:VerifyPrice) -> die Ansicht rechnet neu (p.fresh, nach SELLER_CHANGED).
+ Fusszeile: "Live-Prüfung: noch n von m Items" -> "Stand live hh:mm". AH zu: "Scan vor x Min. – AH öffnen zum Aktualisieren".
+Offen DE-UEBERSICHT1: Variante im Item-Namen (Einkauf). Danach Punkt 3+4 TT-STAPELWERT1/TT-PROZENT1.
