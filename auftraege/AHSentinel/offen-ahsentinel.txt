@@ -140,6 +140,11 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> PRÜFUNG 0.65.659 (TT-LIVE1 Teil 1) – Supervisor: Datei-Abgleich 658->659 = Bericht (Tooltip, neue TooltipLive.lua in toc, Locale, CHANGELOG, Version); Seller/Sniper/Wächter
+ unverändert, CheckPriceBg existiert schon in Seller.lua; GitHub grün; download/ nur 0.65.486. S1–S7 nach Bericht umgesetzt. ANGENOMMEN vorbehaltlich Spieltest am Schluss.
+ Materialien vorab: Ziel bleibt Tooltip vollständig in ~1–2 s; RefreshMats beim Öffnen nur für Materialien, die auf aktuellen Entzauber-/Verkaufswegen vorkommen (nicht 15 blind),
+ Alter-Grenze nach Messung. Weiter: eine erklärte Gewinnzahl, dann Release-Spieltest. <<<
+
 >>> PRÜFUNG 0.65.658 ("Suche läuft" hängt) – Supervisor: Datei-Abgleich 657->658 = Bericht (nur UI_Buy + CHANGELOG/Version); Ursache belegt (deMode kehrte vor dem Leeren
  der Statuszeile zurück; meine Vermutung 06:45 bestätigt). Tests 47 s – gut. ANGENOMMEN vorbehaltlich Spieltest. Weiter: Release-Punkt (4) TT-LIVE1. <<<
 
