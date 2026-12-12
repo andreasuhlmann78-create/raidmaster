@@ -1,4 +1,4 @@
-# Stand 12.12.2026 05:42 · Version 0.65.647 veröffentlicht (DE-UEBERSICHT1 S1, Zip fc46667b)
+# Stand 12.12.2026 05:58 · Version 0.65.648 veröffentlicht (DE-UEBERSICHT1 S2+S4, Zip c8d4ec2d)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
@@ -6,14 +6,14 @@
 - EK-LIVE1: 639/642 Messung, 640 nur Live-Preise, 641 Punkt 13 altes AH, 643 Suche bis vollständig (60 s), 644 Punkt 13 modern ("n gesamt", nach Öffnen Stück/gesamt),
   646 global nach Preis während der Suche + "n geholt, weitere werden geladen".
 - DE-ROI20: 645 (Stufe 20 % beim Entzaubern wirksam). 645/646 vom Supervisor angenommen (05:29, vorbehaltlich Spieltest).
-- DE-UEBERSICHT1 S1: 647 (Spalten wie Tooltip, Rechtsklick-Menü, Liste während der Suche). Plan: berichte/AHSentinel/2026-12-12-0534-plan-de-uebersicht1.txt.
+- DE-UEBERSICHT1 S1: 647 (Spalten wie Tooltip, Rechtsklick-Menü, Liste während der Suche; angenommen 05:47). S2+S4: 648 (ab 20 Stück je Stufe, Name Entzauber-Schnäppchen). Plan: berichte/AHSentinel/2026-12-12-0534-plan-de-uebersicht1.txt.
 
 ## Halb / offen in Punkt 1 (EK-LIVE1)
 - iLvl->Stufe-Vorfilter in der Anfrage: erst messen (nie Treffer verlieren). Automatische Stückzahl für oberste 5 Zeilen: freigegeben nach Messung Sniper-Runden.
 - Label Varianten (Bild 00:36 (1)): Vorschlag Variante im Namen – nicht gebaut.
 
 ## Nächste Schritte (Reihenfolge Nutzer 00:27)
-2. DE-UEBERSICHT1 weiter: S2 Übersicht je Stufenband (+ Variante im Namen; Frage je Band/je Item offen), S3 Markt › Entzaubern live, S4 Name (Nutzer wählt).
+2. DE-UEBERSICHT1 weiter: S3 Markt › Entzaubern live aktualisieren; Variante im Item-Namen; Wächter-Meldung mit neuem Namen (12 Sprachen).
 3. TT-STAPELWERT1 + 4. TT-PROZENT1 (eine Version; Händlerpreis nur wenn relevant; Bild 00:38 "Entzaubern statt verkaufen" mit Median statt altem Angebot).
 5. FEHLBESTAND-DE1. Dann FARM (gebaut 08.12.: ahsFARM_a/_b, gb/p639a.py, p640a.py, loc639/640.json, Tests s647/s648 – neu auf die dann neueste Version).
 Danach: alle DE-Materialien Händlerpreis-Prüfung (00:26), SALVAGER1, VERKAUFSZEIT1, BP-Punkte, GOLDBILANZ1, Händlerpreis-Widerspruch.
@@ -22,7 +22,7 @@ Danach: alle DE-Materialien Händlerpreis-Prüfung (00:26), SALVAGER1, VERKAUFSZ
 - Spieltest EK-LIVE1 mit 0.65.646 (Rüstung grün / iLvl 46–50: bis "fertig", Item öffnen). CurseForge bleibt 0.65.486 (Entscheid 21:37).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 12.12. 00:15 nicht tottesten; 00:21/00:28 DE-ROI20; 00:27 durcharbeiten; 00:41 nur Discord, nicht download/.
+- 12.12. 00:15 nicht tottesten; 00:21/00:28 DE-ROI20; 00:27 durcharbeiten; 00:41 nur Discord, nicht download/; 05:47 je Stufenband, Name Entzauber-Schnäppchen.
 
 ## Wichtig zu wissen
 - WoW Forever = MODERNES AH (C_AuctionHouse). Arbeitsordner /tmp/claude-0/ahsNNN, Patches gb/pekN.py. Tests ahs-tests-vorab (scenarios_new.lua s649–s655).

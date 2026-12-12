@@ -1,0 +1,14 @@
+AHSentinel 0.65.648 – DE-UEBERSICHT1 Schritte S2+S4 (Stufen-Grenze "ab 20 Stück je Stufe", Name "Entzauber-Schnäppchen") – umgesetzt, zur Prüfung
+Zeit 05:58 (Europe/Zurich, 12.12.). Auf 0.65.647 aufgebaut. Startdatei unverändert. Zip md5 c8d4ec2d. addon_check OK. Kein Gesamttest (00:15): gezielt alle DE-/Einkauf-Szenarien
+ (68) + alle 15 Szenarien mit deBtn/deTable/Candidates PASS; s657 in 12 Sprachen PASS. Sniper/UI_Sniper/Watcher/UI_Watcher/Seller/Buy byte-gleich mit 0.65.647.
+Geändert: DEBuy.lua (BAND_STEPS, BandMin, CycleBandMin, BandFilter, BandDiag, qtyIsTotal in Kandidaten), UI_Buy.lua (Knopf, Spalte Stufe, Status, Name), Diag.lua (DE-UEBERSICHT
+ ohne Entwicklermodus), Locale (8 Texte in 10 Dateien), CHANGELOG.
+Entscheide 05:47: (1) je STUFENBAND – Band = D:Prior-Gruppe (Qualität, Itemstufe, Rüstung/Waffen, Bezeichnung aus D:KeyInfo, z. B. "Rüstung 41–45");
+ Stück = Σ Menge der Kandidaten (alle schon unter "Lohnt bis"); modern ist die Menge einer Zeile die Gesamtmenge der Variante -> obere Schranke "bis zu n" (Tooltip).
+ Item-Zeilen nur aus Bändern mit ≥ Einstellung (Standard 20; Knopf 1/5/10/20/50). Status "Stufen gezeigt n von m".
+ (2) Name "Entzauber-Schnäppchen" (EN "Disenchant bargains") für den Schalter. NICHT umbenannt: der lange Text der Wächter-Meldung ("… dann Schalter \"Entzaubern lohnt: an\" …",
+ 12 Sprachen) – folgt mit der nächsten Version, damit die Meldung den neuen Namen nennt (Verdacht, zu prüfen: weitere Texte mit dem alten Namen, grep folgt).
+Messzeile DE-UEBERSICHT je fertiger Suche: "Kandidaten n · Stufen m (davon k mit oberer Schranke) · ab 1: a Stufen/b Teile · ab 3 · ab 5 · ab 10 · ab 20 · Einstellung ab N".
+Tests: s657 neu (Gegenprobe 0.65.647 FAIL 3). s51 und s656 auf Stufen-Grenze 1 gestellt (prüfen Einzelteile, nicht die Grenze) – ohne das blendet die neue Grenze ihr Einzelteil aus (erwartet).
+ TestRoutine-Selbsttests im Spiel, die "Entzaubern lohnt" mit einem Einzelteil prüfen, können durch die Grenze 20 leer werden – Verdacht, beim Spieltest zu sehen.
+Offen DE-UEBERSICHT1: S3 Markt › Entzaubern live aktualisieren; Variante im Item-Namen; Wächter-Meldung mit neuem Namen.
