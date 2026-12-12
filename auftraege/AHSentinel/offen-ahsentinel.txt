@@ -20,6 +20,13 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> PRÜFUNG 0.65.648 (DE-UEBERSICHT1 S2+S4; Supervisor 12.12. 06:04) <<<
+ Selbst: Datei-Abgleich ALLER Dateien gegen 0.65.647 – geändert genau DEBuy, UI_Buy, Diag, Locale×10, CHANGELOG×2 sowie AHAnalyzerPro.lua/.toc (nur Versionsnummer, diff
+ belegt) = Bericht. Sniper/Wächter/Seller/Buy gleich. download/ nur 0.65.486. Je Stufenband ≥ 20, Name "Entzauber-Schnäppchen", Messzeile – entspricht Entscheiden 05:47.
+ ANGENOMMEN vorbehaltlich Spieltest. Hinweise: (a) "bis zu n" überschätzt, weil totalQuantity auch teurere Stücke der Variante zählt – so angekündigt, ok; im Tooltip klar sagen.
+ (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
+ Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
+
 >>> REGEL SCHUTZ-REST1 (Entscheid Nutzer 12.12. 05:58; ab der nächsten Version Pflicht) <<<
  Andere Teile schützen ohne Tottesten – Wortlaut und 6 Punkte in shared/wissen/pruef-ablauf.md "E-Regel 12.12.2026 05:59 – SCHUTZ-REST1". Kurz: (1) alle Dateien gegen die vorige
  announce/-Version vergleichen, nur die im Bericht genannten dürfen sich ändern; (2) Aufrufer geänderter Funktionen mittesten; (3) Ladetest + addon_check; (4) gezielte Tests
