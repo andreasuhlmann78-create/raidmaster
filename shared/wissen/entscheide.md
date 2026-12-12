@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 12.12.2026
+- 11:31 AHS: Sniper-Eingabe nimmt Preise mit Leerzeichen an ("2s 42") – Freigabe nur für den Preis-Parser.
 - 11:29 AHS: keine Tages-/Lern-Grenzen für Käufe des Spielers (L7-Tagesbudget sperrt nicht mehr, nur Hinweis); Schutz je Kauf (Max, lohnt bis, Menge) bleibt. Sniper-Budget bleibt harte Grenze je Ziel (geklärt 11:31).
 - 10:45 AHS: Materialpreise vorab holen nach dem Release; nach TT-STIMMT1 Release-Spieltest.
 - 10:21 AHS TT-STIMMT1: Der Tooltip muss sicher immer stimmen – Selbstprobe (Wert aus angezeigten Zeilen nachrechnen), gleiche Zahl überall, Test über alle Bänder. Vor dem Release.
