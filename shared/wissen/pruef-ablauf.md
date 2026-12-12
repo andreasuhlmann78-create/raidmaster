@@ -203,6 +203,20 @@ K:Show) bei JEDER Prüfung einer Version, die diese Regel ändert, mitziehen und
 alten Stand ("Rückfall" statt P2). Und: Wählt ein Werkzeug "den neuesten Stand", muss es bei Gleichstand eindeutig entscheiden
 (jüngster Journal-Eintrag), nicht nach Dateireihenfolge – Test mit beiden Reihenfolgen.
 
+### E-Regel 12.12.2026 05:59 – SCHUTZ-REST1: andere Teile schützen ohne Tottesten (Entscheid des Nutzers 12.12. 05:58, gilt für AHS, sinngemäss alle Addons)
+Anlass: Stichprobe 730 AHS-Berichte – nur wenige echte Rückschritte in unberührten Teilen (0.65.170 Sortierung, 0.65.341 Ladefehler, ab 0.65.389 roter Tooltip-Test
+unbemerkt), aber teuer. Gesamttest bei jeder Version kostet Stunden (Nutzer 00:15 "nicht tottesten"). Pflicht je Version:
+1. DATEI-ABGLEICH: Zip gegen die VORIGE veröffentlichte Version (announce/), alle Dateien. Jede geänderte Datei muss im Bericht unter "Geändert:" stehen – sonst FEHLER.
+   Gemeinsame Dateien (GoldSentinel*.lua) nur byte-gleich mit shared/. Liste "geändert/gleich" in den Bericht.
+2. ABNEHMER: Für jede geänderte Funktion die Aufrufer suchen (grep); deren Szenarien gehören zu den gezielten Tests (E-Regel 17.11. 22:45). Byte-Gleichheit schützt
+   NICHT vor Fehlern über Funktionen, die eine geänderte Datei bereitstellt (Bsp. DEMinRoi -> Tooltip/Markt/Wächter-Meldung).
+3. LADETEST + addon_check (Nachbau mit den Spiel-Funktionen des Spiel-Zweigs, E-Regel 18.11. 06:40; Forever = modernes AH).
+4. GEZIELTE TESTS der geänderten Teile + Abnehmer, mit Gegenprobe auf der Vorversion.
+5. IMMER mit, wenn berührt: Gold-Sicherheit (Buy/Kauf-Wege -> alle Kauf-Schutz-Tests), Leistung (Scan/Liste/Schleifen -> Tempo-Test leistung.md),
+   gespeicherte Einstellungen (Werte ändern Bedeutung -> Test mit alten SavedVariables, Bsp. deBuyRoi 10 -> 20).
+6. GESAMTTEST nur: vor jeder CurseForge-Version UND mindestens 1× je Woche (damit rote Tests nicht wochenlang unbemerkt bleiben wie ab 0.65.389). Rote Tests aus dem
+   Gesamttest sofort im Bericht, nie stillschweigend anpassen.
+
 ### E-Regel 17.11.2026 00:30 – Rechtsprüfungen gelten weiter, bis der Nutzer sie aufhebt
 Anlass: F-OPT-2 (Navmesh) und das Strassennetz/die Orte aus den Spieldateien (16.11.) wurden beauftragt, ohne die Rechtsprüfung vom
 9.11. (EULA 1.C.01/1.C.06/1.C.02.ii, anweisung-wegpunkte-strassen.txt Punkt 12) zu beachten; LevelPilot hat den Widerspruch gefunden.

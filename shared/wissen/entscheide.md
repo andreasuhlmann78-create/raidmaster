@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 12.12.2026
 
+- 05:58 SCHUTZ-REST1: andere Teile billig schützen (Datei-Abgleich, Aufrufer, Ladetest, gezielte Tests; Gold/Leistung/alte Einstellungen wenn berührt); Gesamttest nur vor CurseForge und 1×/Woche. (pruef-ablauf E)
 - 05:47 Entzauber-Übersicht: "ab 20 Stück" je Stufenband (nicht je Item); Name "Entzauber-Schnäppchen". -> DE-UEBERSICHT1
 - 00:43 Supervisor prüft keine AHS-Versionen mehr bis Montag (14.12.); AHS arbeitet allein durch und veröffentlicht selbst auf Discord. Prüfungen der aufgelaufenen Versionen ab Montag.
 - 00:27 AHS arbeitet die Punkte 1–5 durch, ohne anzuhalten; Fertiges sofort raus; nach jedem Teilschritt stand-aktuell.md (gemacht/halb/offen), damit bei Nutzungsende nichts verloren geht.
