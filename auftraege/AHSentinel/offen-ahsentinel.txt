@@ -179,7 +179,10 @@
  SPIELTEST 11:25 Punkt 5 NICHT prüfbar: Klick "Nächstes kaufen" -> nichts (nur kurzer Ruckler), keine Meldung im Chat. Unten rot "Tagesbudget Entzaubern erreicht (0) – die
  Trefferquote ist noch unter 60 %." BEFUND (vor dem Release, Anzeige): (1) Klick ohne jede Rückmeldung – bei Sperre im Chat/Statuszeile sagen, WARUM nicht gekauft wird;
  (2) "erreicht (0)" ist irreführend -> "Tagesbudget 0 – Kauf gesperrt, solange die Trefferquote unter 60 % liegt (jetzt x %)"; (3) Knopf sichtbar gesperrt, solange gesperrt;
- (4) Ruckler beim Klick messen (Diag). Belegen: seit welcher Version gilt die Sperre (Kauf 08:18 ging noch)? Ob die Sperre bleibt, entscheidet der Nutzer. <<<
+ (4) Ruckler beim Klick messen (Diag). Belegen: seit welcher Version gilt die Sperre (Kauf 08:18 ging noch)? Ob die Sperre bleibt, entscheidet der Nutzer.
+ NACHTRAG Supervisor (Code 663 DEBuy.lua Z. 290–296 gelesen): Sperre = alte Regel "Stufe 2 L7" (Ln:BudgetLeft("d") < Preis), nicht neu; die rote Zeile IST die Antwort
+ auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
+ (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
 >>> ENTSCHEID NUTZER 10:45 – RELEASE-SCHLUSS: Materialpreise beim AH-Öffnen vorab holen (TT-LIVE1 Rest) wird auf NACH dem Release verschoben. Nach TT-STIMMT1 ist vor dem
  Release nichts mehr offen -> Version veröffentlichen (nur announce/), Bericht, dann Release-Spieltest des Nutzers (Liste im Bericht: was geändert seit 0.65.656 und was im
