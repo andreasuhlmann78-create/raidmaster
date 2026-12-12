@@ -24,6 +24,10 @@
  Statuszeile "Suche läuft …" auf Bildern 06:34:05, 06:35:30, 06:35:45, 06:38:50, 06:39 (Entzauber-Schnäppchen an). SEARCH_HARD_MAX = 60 s – ob das je eine neue Suche war
  oder EINE Suche über 4+ Min. bzw. ein hängender Status, ist auf den Bildern nicht zu erkennen. Bitte belegen (EINKAUF-ZEIT-Zeilen: Start/Ende je Suche) und, falls der
  Status hängt, beheben.
+ NACHTRAG 06:45 (7 Bilder 06:39:56–06:44:47, 0.65.651, eine Suche, Entzauber-Schnäppchen an): "Stand 06:41" bleibt, Liste ab 06:41:43 unverändert, Statuszeile
+ "Suche läuft …" noch 06:44:47 (> 3 Min., SEARCH_HARD_MAX 60 s) -> BEFUND BELEGT (Bild). Verdacht Ursache: die Meldung "Suche läuft …" (UI_Buy setMessage/results.empty, Z. 973–984)
+ gehört zur normalen Einkauf-Liste; solange die Entzauber-Schnäppchen-Ansicht offen ist, wird sie nach Suchende nicht neu gesetzt. Belegen (EINKAUF-ZEIT Ende-Zeile) + beheben;
+ Statuszeile zeigt nach Ende "fertig · n Einträge · hh:mm". Test + Gegenprobe (DE-Ansicht an, Suche endet -> kein "läuft").
  NACHTRAG 06:40 Nutzer: NICHT neu gesucht -> "Suche läuft" stand mind. 06:34–06:39 nach EINER Suche = BEFUND (Status hängt oder Suche endet nicht). Spieltest folgt. Hose-Tooltip 06:39 unverändert: Liste 4s43, Tooltip +1s32 (= 4s86) – Messzeile DE-WERT-VERGLEICH gibt es erst ab 0.65.652.
 
 >>> SPIELTEST 06:38 Stufen-Grenze "ab 50" (0.65.651; Supervisor 06:39) – Vorschlag GENAUE STÜCKZAHL <<<
