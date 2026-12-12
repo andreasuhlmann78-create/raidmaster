@@ -140,6 +140,13 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> SPIELTEST 09:30 (0.65.660, Buchhaltung nach Entzaubern der 30 Kapuzen) – Supervisor nachgerechnet:
+ GEHT AUF: Heute 1g67s38 − 1g31s19 = 36s19 (28 %); Kopf 1g79s29 − 1g31s19 − 11s91 Ausbeute = 36s19. 7 Tage 68g00s40 − 28g99s41 = 39g00s99. 30 Tage 233g47s36 − 161g70s69
+ = 71g76s67; Kopf 233g73s52 − 161g33s58 − 37s11 − 26s16 = 71g76s67. Handel/Std 71g76s67 ÷ 120 Std = 59s81. Alles exakt.
+ VERDACHT, ZU MESSEN: Die 30 Kapuzen kosteten 5g47s50 (Post 09:15). Sichtbar sind nur "Lager aus Entzaubern" eingesetzt 2g86s66 (67 Stück) + Heute Entzaubern eingesetzt
+ 1g31s19 = 4g17s85 – es fehlen 1g29s65, falls beides die Kapuzen sind. Belegen: Wohin ist die Kostenbasis der 30 Kapuzen gebucht (Lager, verkauft, Fehlbestand,
+ Entzauber-Ausbeute)? Muss als Umbuchung vollständig auf die Materialien gehen (buchhaltung.md). Nur Anzeige/Buchung, kein Gold-Weg. <<<
+
 >>> PRÜFUNG 0.65.660 (Supervisor 09:28): Datei-Abgleich gegen announce 659 = genau die im Bericht genannten Dateien (DEBuy, UI_Buy, UI_MarketView, TestRoutine,
  Locale + 9 Sprachen, CHANGELOG EN/DE, toc, Version); Sniper/Wächter/Seller/Buy unverändert. Code DEBuy Z. 319–333: "erwartet" = Wert − Preis mit Basis im Text, Kaufgrenze
  unverändert. Angenommen (Spieltest am Schluss). ZIELZÄHLER: Beleg 09:19 nachgerechnet – Auffüllen hätte Rest 10g − 5g47s50 = 4g52s50 ergeben, gezeigt 4g43s45 = neues Ziel
