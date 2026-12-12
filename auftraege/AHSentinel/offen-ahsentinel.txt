@@ -20,6 +20,15 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> SPIELTEST 06:16 (0.65.649, 2 Bilder; Supervisor 06:18) – Entzauber-Schnäppchen <<<
+ Einstellung: Rüstung, Grün, iLvl ab 35 bis 41, Rendite ab 20 %, ab 20 Stück je Stufe. Suche beendet ("2 Einträge", "Stufen gezeigt 2 von 2").
+ (1) BEFUND HOCH: Liste zeigt Raue bronzene Gamaschen iLvl 21 (Stufe 21–25) und Zauberbinder-Hose iLvl 16 (16–20) – der iLvl-Filter 35–41 wirkt in der
+     Entzauber-Schnäppchen-Liste NICHT (Kandidaten aus B.partial/Ergebnissen ohne UI:FilterIlvl?). Ursache belegen, Filter wie in der Einkauf-Liste anwenden. Test + Gegenprobe.
+ (2) Rechnung Liste nachgerechnet: Gamaschen 8s94 − 7s35 = +1s59, 21,6 % ✓; Hose 4s47 − 3s54 = +93c, 26,3 % ✓; Lohnt bis Hose 3s72 = 4s47/1,2 ✓.
+ (3) VERDACHT, zu belegen: Hose – Tooltip "Entzaubern: Gewinn +1s36" (= Wert 4s90 bei Angebot 3s54), Liste "Wert 4s47" (−43c). Gamaschen Tooltip +1s60 / Liste +1s59 (1c Rundung).
+     Hose hat "noch 1/30" (wenige Entzauberungen) -> vermutlich Abschlag nur in der Liste. Vorgabe b3 war "Wert/Gewinn wie Tooltip": entweder beide mit demselben
+     Abschlag oder Abschlag sichtbar benennen (z. B. "Wert 4s47 (−10 % wenig Daten)"). Gleiche Zahl an beiden Orten.
+
 >>> PRÜFUNG 0.65.649 + 0.65.650 (Supervisor 12.12. 06:13) <<<
  Selbst: Datei-Abgleich 648->649 und 649->650 deckt sich genau mit den Berichten (SCHUTZ-REST1 sauber angewendet, gut). Sniper/Wächter/Seller/Buy unverändert,
  download/ nur 0.65.486. 649 Wächter-Meldung mit neuem Namen (+ ruRU-Fehler aus 648 behoben) und 650 Markt › Entzaubern "Aktualisieren" live (höchstens 20 Preisprüfungen,
