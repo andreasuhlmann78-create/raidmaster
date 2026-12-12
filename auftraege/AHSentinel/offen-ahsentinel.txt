@@ -140,6 +140,12 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> PRÜFUNG 0.65.654 (VOLLSCAN-ZU1) + 0.65.655 (MARKT-SNIPER-MAX1) – Supervisor 07:59 <<<
+ Selbst: Datei-Abgleich 653->654 und 654->655 = Berichte; Sniper/Watcher/Seller/Buy/DEBuy/MarketCore unverändert; download/ nur 0.65.486; GitHub-Prüfung beide grün (addon_check
+ nicht wiederholt, SCHUTZ-REST2 b). Ursachen belegt, Entscheid "Teil-Scan nicht übernehmen" begründet. Beide ANGENOMMEN vorbehaltlich Spieltest.
+ T620: Erwartung bitte aus der eingestellten Stufe BERECHNEN (DEB:DEMinRoi), nicht fest 833 – sonst fällt nicht auf, wenn ohne Wahl 20 statt 30 % gälte.
+ Freigabe-Fragen (UI_Sniper.lua/Sniper.lua gesperrt) gehen an den Nutzer: (a) Prefill "lohnt bis" im Sniper-Formular, (b) Warnung "Max über lohnt bis" für alle Ziele.
+
 >>> SPIELTEST 07:44 (0.65.653; Supervisor 07:45) – Wert vs. echtes Ergebnis <<<
  Band 21–25 jetzt Wert 10s41 = Tabelle exakt (0,75×5×1s91 + 0,20×1,5×12s + 0,05×1×4s = 10s96, ×0,95 = 10s41), "lohnt bis" 7s97 (nicht Wert/1,2 = 8s68 – strengere gelernte Marge? belegen und im Tooltip sagen, WARUM).
  Echter Versuch 07:00–07:07 (20 Gemusterte bronzene Armschienen, gleiches Band): 62 Staub (3,1/Teil statt 3,75), 5 Essenz, 4 Splitter; eingestellt zu 1s90/10s99/3s99 -> ≈ 1g79 netto
