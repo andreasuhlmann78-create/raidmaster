@@ -184,6 +184,12 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> BEFUND (Spieltest 11:52, 0.65.665, Nutzer: "nach Nächstes kaufen hat die Suchfunktion ein Problem") – VERDACHT, ZU MESSEN, vor dem Release klären:
+ Vor den Käufen (11:24/11:45, Rüstung bzw. Alle, Grün) zeigte die Suche 13 bzw. 4 Einträge und "Suche läuft … 19997 geholt". Nach 4 Käufen (11:47–11:49) zeigt "Suchen"
+ nur noch 2 Einträge (auch bei "ab 1 Stück je Stufe"), kurz leer ("Erst im Einkauf suchen …"), aber KEIN "Suche läuft … geholt" mehr; Statuszeile bleibt "Gekauft: 1x …".
+ Belegen (Diag/Code): Startet "Suchen" nach DEBuy-Käufen überhaupt eine neue Browse-Suche? Bleibt eine Sperre/inFlight/B.search hängen? Werden B.results nur noch gefiltert
+ statt neu geholt? Gegenprobe: dieselbe Suche vor und nach einem Kauf. <<<
+
 >>> PRÜFUNG 0.65.664 + 0.65.665 (Supervisor 11:43) – RELEASE-KANDIDAT 665: Datei-Abgleich 663->664 (Vollscan, UI_Main, Locale+9, CHANGELOG, toc, Version) und
  664->665 (AHAnalyzerPro, DEBuy, Learn, TestRoutine, Locale+9, CHANGELOG, toc) = genau Berichte; Sniper/UI_Sniper/Watcher/Buy/Seller unverändert. Code gelesen:
  A:ParseGold (Zahl ohne Einheit nach g/s = nächstkleinere Einheit, nur 0–99, nach c -> nil; Rechnung nachgeprüft: "2s 42"=242, "2s42"=242, "1g 20"=12000);
