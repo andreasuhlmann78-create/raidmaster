@@ -20,6 +20,12 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> WUNSCH MARKT-SNIPER1 (Nutzer 12.12. 06:52; Supervisor 06:52) – klein, mit der nächsten Version <<<
+ Nutzer: "wäre cool, wenn man von der Seite [Markt › Entzaubern] auch direkt im Sniper adden könnte, so wie an anderen Stellen".
+ Heute: nur über Zeile wählen -> Knopf "Sniper" im Detail-Feld rechts. Vorgabe: Rechtsklick auf eine Zeile der Markt-Listen (mind. Entzaubern, sinnvoll alle Markt-Ansichten)
+ öffnet DASSELBE Menü wie Einkauf/Entzauber-Schnäppchen (UI:ShowItemMenu: Als Sniper-Ziel, Watchlist, Einkaufsliste …). Sniper-Höchstpreis = "lohnt bis" der Zeile.
+ Rechtsklick kauft nie. Sniper-Code nicht ändern (nur bestehenden Eintrag-Weg nutzen). Test + Gegenprobe, SCHUTZ-REST1.
+
 >>> PRÜFUNG 0.65.653 DE-POOL1 + SPIELTEST 06:45–06:46 (6 Bilder; Supervisor 06:47) <<<
  Selbst: Datei-Abgleich 652->653 = Bericht (Disenchant, Tooltip, Locale, CHANGELOG, Version); Sniper/Wächter/Seller/Buy/DEBuy/MarketCore unverändert; download/ nur 0.65.486.
  Pool grüne Rüstung n 2184: 75,0/19,6/5,4 % zur Vorgabe 75/20/5 – passt; Gamaschen-Band 83,8/10,3 als Zufall begründet (Binomial) – nachvollziehbar. ANGENOMMEN vorbehaltlich Spieltest.
