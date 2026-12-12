@@ -143,7 +143,9 @@
 >>> PRÜFUNG 0.65.662 (Supervisor 10:20): Datei-Abgleich gegen announce 661 = genau Bericht (Disenchant, Tooltip, UI_MarketView, API, Forecast, TestRoutine, Locale+9,
  CHANGELOG, toc, Version); Sniper/Wächter/Buy/Seller unverändert. Code D:BandYield gelesen: nur ab n >= 30 und nicht "few", Anteile = Spalte Ø; DealValue nutzt sie
  vor Pool/Tabelle, Gebühr über D:NetValue. Gegenprobe s672 (11s34 / lohnt bis ≤ 9s45) passt zu meiner Rechnung 09:35. Angenommen (Spieltest am Schluss).
- OFFEN – Entscheid des Nutzers: Deckel nach oben (Band über der Tabelle -> Wert steigt, bei n = 30 Unsicherheit ~7 Punkte). <<<
+ ENTSCHEID NUTZER 10:20: KEIN Deckel nach oben ("wir haben genug Messungen") – gemessen gilt in beide Richtungen, wie in 662 gebaut. Dazu Nutzer: Messungen
+ aus AHledger sollen mitzählen, wenn es sie gibt. AUFTRAG (nach dem Release, nur Abklärung): belegen, ob AHledger überhaupt Entzauber-Ausbeuten liefert (bisher nur Preise
+ bekannt); wenn ja, Vorschlag wie sie mit eigenen/geteilten Messungen zusammengehen (Quelle im Tooltip nennen). Nichts raten. <<<
 
 >>> ENTSCHEID NUTZER 09:56 – DE-BAND1 (a): Entzauber-Wert rechnet je STUFENBAND mit den GEMESSENEN Anteilen (Chance × Ø Menge je Material), sobald das Band genug eigene
  Messungen hat; sonst Tabelle (75/20/5) mit Pool wie bisher. Der Tooltip zeigt genau die Zeilen, mit denen gerechnet wird, und die Quelle ("gemessen, n = …" bzw. "Tabelle").
