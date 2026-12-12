@@ -20,6 +20,13 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> SPIELTEST 06:38 Stufen-Grenze "ab 50" (0.65.651; Supervisor 06:39) – Vorschlag GENAUE STÜCKZAHL <<<
+ Tooltip: "Rüstung 5–15 bis zu 38 · zu wenige / 16–20 bis zu 198 · gezeigt / 21–25 bis zu 326 · gezeigt". Die obere Schranke (totalQuantity der Variante, auch teure Stücke)
+ ist stark überhöht: Markt › Entzaubern zeigt im selben Moment exakt "44× bis 7s37" (Gamaschen), "28× bis 2s20" (Kettenhose) usw. – aus dem Vollscan, der JEDE Auktion mit Preis kennt.
+ Mit "bis zu 326" wird die Grenze 20/50 fast nie wirksam. VORGABE: Stück je Band = GENAUE Zahl unter "Lohnt bis" aus dem letzten Vollscan (wie Markt), Live-Suche nur für
+ die Preise; ist der Scan älter als 30 Min., Zahl als "≈ n (Scan vor x Min.)" kennzeichnen; "bis zu" nur, wenn kein Scan da ist. Test + Gegenprobe.
+ Beobachtung (Verdacht, nach Suchende prüfen): Gamaschen (Markt: 44× unter 7s37) fehlen in der Einkauf-Liste 06:38 bei laufender Suche, 06:16 waren sie da.
+
 >>> SPIELTEST 06:37 Markt › Entzaubern (0.65.651, 4 Bilder; Supervisor 06:37) <<<
  Nachgerechnet, geht auf: Gamaschen 44 × (8s85 − 7s36) = 65s56, 20 % ✓; Kettenhose 28 × (2s64 − Ø 2s14) ≈ 14s, 23 % ✓; Kettengürtel 20 × ~0s44 ≈ 8s90, 20 % ✓; Hose 4s43 − 3s54 = 89c, 25 % ✓.
  Rendite-Stufe 20 % wirkt auch im Markt ✓. Gleicher Wert im gleichen Band (Armschienen/Gamaschen 8s85) ✓.
