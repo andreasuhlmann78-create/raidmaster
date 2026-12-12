@@ -192,7 +192,12 @@
  NÄCHSTER SCHRITT: Release-Spieltest A/B/C + Punkt 5 laut Bericht 11:39, danach CurseForge NUR mit OK des Nutzers.
  SPIELTEST 11:41–11:43 (noch 0.65.664): C teilweise bestanden – Knopf "Vollscan: wartet auf den Server …", "letzter Scan vor 59 Min." bleibt beim Warten und während
  "Scan läuft …"; Ende "Scan fertig: 285785 Einträge, 7245 verschiedene Items (79.6 Sek.)", danach "letzter Scan vor 1 Min.", Knopf "Nächster Scan in 13:37" (≈ 15 Min. ✓).
- Noch offen: C-Abbruchweg (AH verlassen -> "Nächster Vollscan möglich um hh:mm"), A und B mit 0.65.665. <<<
+ Noch offen: C-Abbruchweg (AH verlassen -> "Nächster Vollscan möglich um hh:mm"), A und B mit 0.65.665.
+ SPIELTEST 11:45–11:48 (0.65.665): B bestanden – Sniper Max "2s 42" -> Vorschau "= 2s 42". A bestanden (Kauf): "Nächstes kaufen" kaufte Pfadfinderarmschienen für 14s29,
+ keine L7-Sperre mehr; Gold 53g29s69 -> 53g15s40 = 14s29 EXAKT. Zweiter Klick (Azurblaue Seidenhose): "Kauf fehlgeschlagen: Angebot ist weg (vermutlich schon gekauft)",
+ Zeile verschwindet – richtig. KLEIN, nach dem Release: (1) Die Meldung "Kauf gesendet … erwartet +G = Wert W − Preis; Kaufgrenze L" war im Chat NICHT zu sehen (nur
+ "Gekauft: 1x … für 14s29"); vermutlich nur in der Statuszeile und sofort überschrieben -> auch in den Chat oder bis zum nächsten Klick stehen lassen. (2) Kopf "erwartet +5s66",
+ Liste/Tooltip vorher +5s65 – 1c (Rundung/Preisstand beim Kauf?) belegen. Offen im Spieltest: nur noch C-Abbruchweg. <<<
 
 >>> ENTSCHEID NUTZER 11:29 – KEINE TAGESGRENZEN FÜR DEN SPIELER ("ich will für mich als Spieler gar keine Grenzen … und wenn ich 1000g am Tag Sniper-Käufe mache"):
  Die Lern-Sperre "Stufe 2 L7" (Tagesbudget Entzaubern, solange Trefferquote < 60 %) und jede andere Tages-/Lern-Grenze dürfen Käufe des Spielers NICHT sperren
