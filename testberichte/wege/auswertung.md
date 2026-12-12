@@ -415,7 +415,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Moonglade (1450)
 
-- Wegstücke 6, Knoten 49, zusammenhängende Teile 1
+- Wegstücke 7, Knoten 100, zusammenhängende Teile 1
 
 ## Silithus (1451)
 
@@ -433,7 +433,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2444, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2446, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -458,7 +458,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 1953× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 1979× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
@@ -1378,3 +1378,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 10302 | 1449 | 30.9,50.4 -> 30.9,50.5 | 0.1 % | klein |
 | 11188 | 1452 | 60.8,37.8 -> 60.8,37.8 | 0.0 % | klein |
 | 14527 | 1449 | 34.3,40.8 -> 36.3,43.1 | 3.0 % | deutlich falsch |
+| 14843 | 1454 | kein Ort im Datenpaket -> 50.9,71.7 | - | fehlt im Datenpaket |
