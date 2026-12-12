@@ -1,0 +1,20 @@
+AHSentinel 0.65.653 – DE-POOL1 (Entzauber-Chancen über alle Bänder derselben Art) – umgesetzt, zur Prüfung
+Zeit 06:40 (Europe/Zurich, 12.12.). Auf 0.65.652 aufgebaut. Startdatei unverändert. Zip md5 aa1bbe22. addon_check OK.
+SCHUTZ-REST1: (1) Datei-Abgleich gegen announce 0.65.652: geändert AHAnalyzerPro.lua/AHSentinel.toc (Version), CHANGELOG.md/.de.md, Disenchant.lua, Tooltip.lua, Locale (1 Text,
+ 11 Dateien); sonst gleich; GoldSentinel* = shared/. Sniper/Watcher/Seller/Buy/DEBuy/MarketCore unverändert.
+ (2) Abnehmer D:DealValue / D:EstimateRows / Tooltip: alle Szenarien mit DealValue|Disenchant|DEBuy|LimitFromNet|deStats|PlannedValue (62) + alle Tooltip-Szenarien (88)
+ + alle Markt-Ansichten (58) + smoke_all = 208 PASS. Gold-Sicherheit (5): die Kaufgrenze ändert sich NUR über D:DealValue (Wert und n); Sniper-/Kauf-Szenarien mit
+ Entzauber-Grenze sind darin enthalten und PASS. (3) Ladetest + addon_check OK. (4) s661 neu PASS, 12 Sprachen PASS; Gegenprobe 0.65.652 FAIL 6. (6) kein Gesamttest.
+Umsetzung (Disenchant.lua): D:PoolStats(Art = Qualität:Rüstung/Waffe) zählt über ALLE Gruppen der Art (eigene + geteilte, D:Combined) je Tabellen-Platz (Staub/Essenz/Splitter):
+ Abweichung Anteil d_i = Σ(Treffer − Chance×n)/Σn, Mengenfaktor q_i = ΣMenge/Σ(Treffer×Ø laut Tabelle); passt bei |d_i| ≤ 5 Pp. und |q_i−1| ≤ 10 %. Ab 30 (Pool):
+ passt -> jede Gruppe der Art rechnet mit der Vorgabe (Basis "pool"), sonst mit Chance+d_i und Menge×q_i ("pool-gemessen"); n = Pool -> kein Wenig-Daten-Abschlag
+ (MK:SafetyMargin(n) und FEW_DATA). Unter 30: wie bisher. Preis-Korrektur je Gruppe (D:CorrectionFor, nur nach unten) gilt weiter. Neue Entzauberung -> Pool neu.
+ D:EstimateRows nutzt denselben Ertrag (Aufschlüsselung im Tooltip = Wert). Tooltip: "alle Stufen: n" statt "noch n/30", wenn der Pool trägt; Quelle "(Ø n)".
+(3) Gamaschen-Band (2:3:a, 21–25) im Upload DESKTOP-NVITMSE 12.12.: eigene 68: Staub 57 (83,8 %), Essenz 7 (10,3 %), Splitter 4 (5,9 %), Vorgabe 75/20/5.
+ Binomial: P(Staub ≥ 57 | 75 %) = 5,7 %, P(Essenz ≤ 7 | 20 %) = 2,6 % – auffällig, aber bei 6 Bändern erwartbar (Zufall plausibel). Pool grüne Rüstung ohne Band 1–15
+ (Tabelle 80/20): n 2184 eigene -> Staub 75,0 %, Essenz 19,6 %, Splitter 5,4 %; Mengen je Treffer +0 … +5 % (z. B. Seelenstaub 1,52 / 3,68; Visionenstaub 1,50) -> PASST
+ zur Vorgabe. Mit geteilten (Gildenmitglied) 2:4–2:9:a ebenfalls im Pool. Forever weicht NICHT ab (Verdacht verworfen, Grundlage 2184 Entzauberungen).
+ Grüne Waffen: Pool nur 6 (geteilt) -> wie bisher je Band. Blau: 1 Material je Band, Anteil immer 100 %.
+(4) Salvager: noch keine getrennte Zählung (SALVAGER1 offen) – Buff-Ausbeute ist, falls im Spiel genutzt, im Pool enthalten (Verdacht, zu messen).
+(5) Liste/Tooltip/Markt: alle über D:DealValue -> gleiche Basis. Der Unterschied Hose 4s47/4s90 (SPIELTEST 06:16 (3)) wird mit der Messzeile aus 0.65.652 belegt.
+Folge im Spiel: Teile in wenig entzauberten grünen Rüstungs-Stufen bekommen den vollen Vorgabe-Wert (vorher Mischung mit 1–2 Messungen + Wenig-Daten-Abschlag).
