@@ -20,6 +20,15 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> BEFUND HOCH (GOLD) MARKT-SNIPER-MAX1 (Spieltest 06:53–06:55, 0.65.653, 3 Bilder; Supervisor 06:55) – VOR allem anderen <<<
+ Markt › Entzaubern: Gemusterte bronzene Armschienen "148× bis 8s13", Detail "kaufen bis 8s13 · Wert 9s76". Knopf "Sniper" im Detail-Feld setzt aber
+ "Ziel gesetzt: … 20 Stück, max. 8s75/Stück, Budget 1g75" (Chat + Zielliste "8s75"). 8s75 > Kaufgrenze 8s13: bei 8s75 nur 9s76 − 8s75 = 1s01 = 11,5 % statt eingestellt
+ 20 % -> der Sniper kauft über der Grenze, die der Spieler eingestellt hat. Vorgabe: Sniper-Höchstpreis aus dem Markt = GENAU "lohnt bis" der Zeile (derselbe Wert wie
+ Liste/Detail, DEB:DEMinRoi). Ursache belegen (welche Formel ergibt 8s75?), beheben, alle Wege prüfen, die ein Sniper-Ziel setzen (Markt-Knopf, Rechtsklick-Menüs,
+ Einkauf, Entzauber-Schnäppchen) – überall dieselbe Grenze. Sniper-Code selbst nicht ändern, nur den übergebenen Höchstpreis. Test + Gegenprobe (8s13 statt 8s75). SCHUTZ-REST1 Gold.
+ Nebenbei (Verdacht, zu klären): Chat 06:53 "Treffer: 1x Zauberbinder-Hose für 3s54" – Zauberbinder-Hose steht nicht in der Zielliste (3 Ziele). Woher kam der Treffer?
+ Gut: Ziel aus dem Markt mit 20 Stück statt 148 (vorsichtig) – Stückzahl im Bericht begründen.
+
 >>> WUNSCH MARKT-SNIPER1 (Nutzer 12.12. 06:52; Supervisor 06:52) – klein, mit der nächsten Version <<<
  Nutzer: "wäre cool, wenn man von der Seite [Markt › Entzaubern] auch direkt im Sniper adden könnte, so wie an anderen Stellen".
  Heute: nur über Zeile wählen -> Knopf "Sniper" im Detail-Feld rechts. Vorgabe: Rechtsklick auf eine Zeile der Markt-Listen (mind. Entzaubern, sinnvoll alle Markt-Ansichten)
