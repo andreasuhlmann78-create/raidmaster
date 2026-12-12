@@ -140,6 +140,12 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> RELEASE-PLAN (Nutzer 12.12. 08:20 "Tests beenden, Anpassungen machen, damit wir releasen können"; Supervisor 08:20) <<<
+ MUSS vor CurseForge (Reihenfolge): (1) DE-MAUSRAD1 (Mausrad kauft – Gold). (2) VOLLSCAN-ZU1 wirkt nicht (Teil-Scan 23,7 % übernommen – Daten). (3) "Suche läuft …" hängt
+ (Anzeige). (4) Eine erklärte Gewinnzahl je Kauf (Liste "+3s37" vs. Kopf "erwartet +82c"; "lohnt bis" warum tiefer, Sicherheit-Text).
+ DANACH: Gesamttest (SCHUTZ-REST1 6, vor CF Pflicht) -> Bericht -> Supervisor-Prüfung -> CurseForge NUR mit OK des Nutzers.
+ KANN NACH dem Release: Stückzahl je Band aus Vollscan, MARKT-SNIPER1, TT-STAPELWERT1/TT-PROZENT1, FEHLBESTAND-DE1, FARM, SALVAGER1, Sniper-Vorschläge (Freigabe offen).
+
 >>> BEFUND HOCH (GOLD) DE-MAUSRAD1 – Scrollen in der Entzauber-Schnäppchen-Liste KAUFT (Bild 08:16/08:17, 0.65.655; Supervisor 08:18) – SOFORT, vor allem anderen <<<
  Nutzer: nach dem Finden aller Items kam "Angebote werden geladen - gleich nochmal." (rot), er hatte nichts gekauft/geklickt; Liste hat 27–30 Einträge mit Bildlaufleiste.
  Code 0.65.655 selbst gelesen: UI_Buy.lua Z. 505/506 – deF:SetScript("OnMouseWheel", BuyNext) UND p.deTable:SetScript("OnMouseWheel", BuyNext). Die Meldung stammt aus
