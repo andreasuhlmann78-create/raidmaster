@@ -140,6 +140,10 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> ENTSCHEID NUTZER 10:45 – RELEASE-SCHLUSS: Materialpreise beim AH-Öffnen vorab holen (TT-LIVE1 Rest) wird auf NACH dem Release verschoben. Nach TT-STIMMT1 ist vor dem
+ Release nichts mehr offen -> Version veröffentlichen (nur announce/), Bericht, dann Release-Spieltest des Nutzers (Liste im Bericht: was geändert seit 0.65.656 und was im
+ Spiel zu prüfen ist). CurseForge nur mit OK des Nutzers. <<<
+
 >>> ENTSCHEID NUTZER 10:21 – TT-STIMMT1 (vor dem Release): "Mir ist wichtig, dass der Tooltip sicher immer stimmt."
  1. Selbstprobe im Code: Beim Bauen des Entzauber-Blocks den Wert AUS DEN ANGEZEIGTEN ZEILEN nachrechnen (Anteil × Ø × Preis, Summe, Gebühr wie D:NetValue) und mit dem
     angezeigten Wert vergleichen. Abweichung > 1c -> Diag TT-STIMMT + sichtbarer Hinweis "Wert wird geprüft" statt einer falschen Zahl. Nur Vergleich, kein Rechnen im Takt.
