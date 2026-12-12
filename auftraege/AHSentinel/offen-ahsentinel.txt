@@ -148,6 +148,18 @@
  im Tooltip, wie der Wert selbst." Vorgabe mit Schutz: nur bei offenem AH; erst nach ~0,5 s Verweilen auf dem Item; je Item und je Material höchstens 1 Anfrage pro 60 s (Zwischenspeicher
  mit Alter); Materialien des Items (Staub/Essenz/Splitter) als Waren-Suche mit-aktualisiert; niedrigste Priorität – gibt den Vorrang an Sniper/Wächter/Einkauf ab (Sniper-Code
  NICHT ändern, nur selbst warten); Tooltip aktualisiert sich bei Antwort ("live vor x s"). Messzeile TT-LIVE (Anfragen/Min, Wartezeit, Sniper-Runden davor/danach). Nach dem Release.
+ TT-LIVE1 ZUSATZ (Supervisor-Prüfung auf Schwachstellen, Nutzer 08:38 "prüfe es nochmals"):
+ S1 Ergebnis-Konflikt: das moderne AH hat EINEN Such-/Ergebnis-Zustand. Eine Tooltip-Suche darf eine laufende Einkauf-Suche, die offene Detailansicht oder eine Sniper-Suche NIE
+    ersetzen/abbrechen. -> Nur über die bestehende gedrosselte Preisprüfungs-Warteschlange (wie 0.65.650 Markt-Aktualisieren, A.Seller:CheckPrice), nie während B.search/B.detail
+    lädt oder der Sniper wartet; Antworten eindeutig zuordnen (itemKey), fremde Antworten nicht übernehmen.
+ S2 Drossel: zusätzlich GESAMT-Grenze (z. B. höchstens 1 Tooltip-Anfrage je 2 s), bei AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED sofort 30 s Pause.
+ S3 Nur AHS-Tooltips über Items, nicht bei jedem Taschen-/Chat-Tooltip ungefragt (oder: Taschen nur, wenn das Item auf einem Kauf-/Verkaufsweg ist).
+ S4 Lockangebote: Live-Preis für eine sinnvolle Menge (bestehende Lockangebot-Regel), nicht das eine 1-Stück-Angebot.
+ S5 GOLD: Kaufgrenze ("lohnt bis") nie allein aus einem Live-Spitzenpreis der Materialien – Materialwert für die Grenze = min(live, Median) bzw. bestehende vorsichtige Rechnung;
+    Anzeige darf live sein, Grenze bleibt vorsichtig.
+ S6 Dieselbe Material-Preisquelle (mit Alter) für Tooltip UND Liste/Markt – sonst entsteht wieder der Unterschied aus Bild 08:33.
+ S7 Tooltip nur neu zeichnen, wenn die Maus noch auf demselben Item ist; kein Flackern.
+ Test + Gegenprobe je Punkt; Messzeile TT-LIVE zusätzlich: verworfene Antworten, Drossel-Pausen.
  ENTSCHEID NUTZER 08:37: "Der Tooltip muss so aktuell sein wie Einkauf." -> Tooltip nimmt den jüngsten Preis, den AHS kennt (Live-Suche/Einkauf/Sniper/Preisprüfung vor Scan),
  mit Alter ('live vor x s' bzw. 'Scan vor x Min.'); Wert und Gewinn mit derselben Rechnung wie die Einkauf-Liste. Teil von Release-Punkt (4).
  NACHTRAG zu Release-Punkt (4) (Bild 08:33, 0.65.657, Gemusterte bronzene Armschienen): Liste Preis 6s90 (live) · Wert 9s92 · +3s02; Tooltip 'Günstigstes Angebot (Scan vor 6 Min.) 7s39',
