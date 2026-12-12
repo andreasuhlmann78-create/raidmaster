@@ -23,7 +23,8 @@
 >>> SPIELTEST 06:39 (0.65.651; Supervisor 06:40) – VERDACHT "Suche läuft" zu lange <<<
  Statuszeile "Suche läuft …" auf Bildern 06:34:05, 06:35:30, 06:35:45, 06:38:50, 06:39 (Entzauber-Schnäppchen an). SEARCH_HARD_MAX = 60 s – ob das je eine neue Suche war
  oder EINE Suche über 4+ Min. bzw. ein hängender Status, ist auf den Bildern nicht zu erkennen. Bitte belegen (EINKAUF-ZEIT-Zeilen: Start/Ende je Suche) und, falls der
- Status hängt, beheben. Hose-Tooltip 06:39 unverändert: Liste 4s43, Tooltip +1s32 (= 4s86) – Messzeile DE-WERT-VERGLEICH gibt es erst ab 0.65.652.
+ Status hängt, beheben.
+ NACHTRAG 06:40 Nutzer: NICHT neu gesucht -> "Suche läuft" stand mind. 06:34–06:39 nach EINER Suche = BEFUND (Status hängt oder Suche endet nicht). Spieltest folgt. Hose-Tooltip 06:39 unverändert: Liste 4s43, Tooltip +1s32 (= 4s86) – Messzeile DE-WERT-VERGLEICH gibt es erst ab 0.65.652.
 
 >>> SPIELTEST 06:38 Stufen-Grenze "ab 50" (0.65.651; Supervisor 06:39) – Vorschlag GENAUE STÜCKZAHL <<<
  Tooltip: "Rüstung 5–15 bis zu 38 · zu wenige / 16–20 bis zu 198 · gezeigt / 21–25 bis zu 326 · gezeigt". Die obere Schranke (totalQuantity der Variante, auch teure Stücke)
