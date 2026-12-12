@@ -140,6 +140,12 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> ENTSCHEID NUTZER 09:56 – DE-BAND1 (a): Entzauber-Wert rechnet je STUFENBAND mit den GEMESSENEN Anteilen (Chance × Ø Menge je Material), sobald das Band genug eigene
+ Messungen hat; sonst Tabelle (75/20/5) mit Pool wie bisher. Der Tooltip zeigt genau die Zeilen, mit denen gerechnet wird, und die Quelle ("gemessen, n = …" bzw. "Tabelle").
+ Liste, Tooltip, Markt › Entzaubern und Kaufgrenze ("lohnt bis") nutzen dieselbe Zahl. Schwelle "genug Messungen" belegen und im Bericht nennen (Vorschlag mit Begründung,
+ z. B. aus DE-POOL1). Gegenprobe Bild 09:35: Schimmernde Stiefel -> Wert 11s34 (statt 11s98), lohnt bis 11s34 ÷ 1,2 = 9s45, dann Sicherheitsabschlag.
+ Gold: macht den Kauf nur vorsichtiger. Vor dem Release (nächste Version). Nur Geändertes testen, Gold-Tests nie streichen. <<<
+
 >>> PRÜFUNG 0.65.661 (Supervisor 09:57): Datei-Abgleich gegen announce 660 = genau Bericht (Sniper, UI_Buy, TestRoutine, Locale+9, CHANGELOG, toc, Version).
  Sniper.lua Diff gelesen: nur Zweig SB1 – statt AskRefill kein Kauf + Hinweis + Diag; kein Auffüllen. Angenommen (Spieltest am Schluss).
  BEFUND 09:35 WAR FALSCH (Supervisor): Nachgerechnet (0,75×5×2s36 + 0,20×1,5×11s83 + 0,05×1×4s98) × 0,95 = 12s02 − ~4c = 11s98 – Gebühr ist drin.
