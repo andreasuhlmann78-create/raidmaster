@@ -1,4 +1,4 @@
-# Stand 12.12.2026 10:50 · Version 0.65.663 veröffentlicht (TT-STIMMT1, RELEASE-KANDIDAT, Zip 0d4f3625)
+# Stand 12.12.2026 11:26 · Version 0.65.664 veröffentlicht (Vollscan-Wartezeit, RELEASE-KANDIDAT, Zip c8936850)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
@@ -13,7 +13,7 @@
 - SCHUTZ-REST2 (07:13) gilt: Testlauf > 15 Min. anhalten/eingrenzen, Zeit je Testblock im Bericht, 12 Sprachen nur bei Locale-Änderung.
 
 ## Gerade in Arbeit / Reihenfolge (Supervisor 07:08)
-0. RELEASE (Entscheid 10:45): 663 = Kandidat, Release-Spieltest des Nutzers (Liste im Bericht 663), CurseForge nur mit OK. Mat-Vorabholen NACH dem Release.
+0. RELEASE (Entscheid 10:45): 664 = Kandidat (663 + Befund 11:16), Release-Spieltest des Nutzers (Liste im Bericht 663), CurseForge nur mit OK. Mat-Vorabholen NACH dem Release.
 0z. RELEASE-PLAN: (1) 657, (2) 657, (3) 658, (4a) TT-LIVE1 659, (4b) Gewinnzahl 660 umgesetzt -> 661 Budgetfenster weg + Stufen-Knopf; Gold-Befund 09:35 -> Entscheid 09:56 DE-BAND1 in 662 (Band gemessen ab 30) -> Release-Spieltest; Mat-Vorabholen nur für aktuelle Wege nach Messung. Entscheid 08:42: kein Gesamttest, nur Geändertes testen.
 0a. NUTZUNG KNAPP (08:23): nur DE-MAUSRAD1 + VOLLSCAN -> 657 erledigt. Gesamttest + CurseForge im nächsten Nutzungsfenster (Release-Plan Supervisor).
 0b. VOLLSCAN-ZU2 in 656 (Grundlinie aus letzten Scans, Sperre auch ohne Schliess-Ereignis). 654/655 angenommen 07:59.

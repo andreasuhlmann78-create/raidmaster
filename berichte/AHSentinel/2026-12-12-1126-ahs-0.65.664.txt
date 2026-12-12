@@ -1,0 +1,19 @@
+AHSentinel 0.65.664 – BEFUND 11:16 (Vollscan-Neuversuch nach 5 Min., "letzter Scan" während des Wartens) – umgesetzt, zur Prüfung · neuer Release-Kandidat
+Zeit 11:26 (Europe/Zurich, 12.12.). Auf 0.65.663 aufgebaut. Zip md5 c8936850. addon_check OK. Startdatei unverändert.
+Ursachen BELEGT (Code 0.65.663 + Test s674 Gegenprobe):
+ (1) VS:Wait gab nach JEDEM Fehlschlag ausser "verworfen" die kurze Wartezeit MIN_GAP_FAIL (5 Min.) – auch nach "unvollständig" (11:06, Daten kamen, AH verlassen). Kamen Daten,
+     hat der Server den Vollscan aber gewährt; seine Sperre (vermutet ~15 Min., M1c misst sie) läuft ab dem Aufruf -> der 5-Min.-Versuch 11:13 war zu früh.
+     Woher der Versuch 11:13 kam: ein Schnell-Vollscan startet NUR über Klick/Befehl (VS:Start aus A:StartFullScan nicht-leise, /ahs vollscan, Minimap, Messen); der automatische
+     Scan-Wunsch (TryWantedScan) ruft StartFullScan(silent) und nimmt nie den Schnell-Vollscan. Also kein Automat alle 5 Min., sondern die zu frühe Freigabe beim nächsten Klick.
+     Ob 11:13 eine Antwort kam: im Upload/Diag M1c nachsehen (Verdacht, zu messen) – Code kann es ohne die Daten nicht sagen.
+ (2) VS:Start setzte A.db.lastScanTime = jetzt beim START (Rücksetzen nur bei Fehlschlag) -> "letzter Scan vor 12 Sek." während des Wartens. Der Verdacht von 11:07 stimmt also.
+ (3) Knopf zeigte "Scan läuft …", sobald ein Versuch offen war (A:IsScanning), auch ohne Daten.
+Neu: (1) Wartezeit kurz nur, wenn gar nichts kam (keine Antwort, leer, AH zu vor der Antwort); nach "unvollständig"/"AH zu beim Einlesen" MIN_GAP ab dem Aufruf. Fehlschlag- und
+ Ablehnungsmeldung: "Nächster Vollscan möglich um hh:mm." (2) lastScanTime erst in VS:Finish nach gültigem Scan = Start des Versuchs (wie bisher der Wert, nur später gesetzt);
+ Seiten-Scan unverändert. (3) Knopf "Vollscan: wartet auf den Server …" (kurz "wartet …"), solange keine Daten kamen; danach "Scan läuft …".
+Tests: s674 (12 Prüfungen) PASS – nach "unvollständig" 900 s, nach "keine Antwort" 300 s, Meldung mit Uhrzeit, letzter Scan unverändert beim Warten und = Start nach Erfolg, Knopf
+ "wartet"; Gegenprobe 663 FAIL 4. s529 an das neue Verhalten angepasst ("während des Versuchs: letzter Scan unverändert"). Abnehmer: 55 Vollscan + lastScanTime/Knopf-Szenarien +
+ s662/s663/s665 + smoke_all = 77 PASS (160 s + s529). 12 Sprachen s674 PASS. Datei-Abgleich gegen announce 663: Vollscan, UI_Main, Locale + 9 Sprachen (3 Texte), CHANGELOG EN/DE,
+ toc, Version – sonst nichts.
+Release-Spieltest-Liste wie Bericht 0.65.663, dazu: 11. AH verlassen während "Markt scannen" -> Meldung "… Nächster Vollscan möglich um hh:mm" (≈ 15 Min. später); Knopf vor
+ der Antwort "Vollscan: wartet auf den Server …"; Statuszeile "letzter Scan" bleibt beim alten Wert bis ein Scan fertig ist.
