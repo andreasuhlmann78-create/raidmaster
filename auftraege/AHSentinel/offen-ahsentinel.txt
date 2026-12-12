@@ -172,7 +172,10 @@
  "vor 12 Sek." um 11:13 war falsch (Verdacht BESTÄTIGT). Sniper-Kopf zeigt "Vollscan-Sperre noch 5 Min." – AHS kennt die Sperre also; trotzdem Neuversuch nach 5 Min. -> belegen. <<<
 >>> BEFUND (Spieltest 11:19, Sniper-Formular, vor dem Release – klein): Max/Stück "2s 42" (mit Leerzeichen) wird nicht angenommen -> rot "Bitte einen Max-Preis pro Stück
  eingeben (Gold, Silber, Kupfer)", kein Ziel. AHS zeigt Preise selbst mit Leerzeichen ("2s 42") – Eingabe muss das annehmen (auch "2s42", "2 42"? nur wenn eindeutig).
- Nur UI_Sniper-Eingabe (Parser) – Freigabe dafür nötig, Nutzer fragen; sonst Platzhalter "z. B. 2s42" klar. <<<
+ Nur UI_Sniper-Eingabe (Parser) – Freigabe dafür nötig, Nutzer fragen; sonst Platzhalter "z. B. 2s42" klar.
+ SPIELTEST 11:22: Punkt 6 bestanden – Ziel Seltsamer Staub max 2s, Budget 5s: Sniper bot nur 2 Stück an ("Kaufbar jetzt 2 Stück"), Kauf 2 × 1s98 = 3s96 (Chat, exakt),
+ danach "2/20 · Budget 5s aufgebraucht", Rest 1s04, nächste Angebote "über Budget", KEIN Fenster, kein weiterer Kauf. Nach dem Release (Wort): "aufgebraucht" bei 1s04 Rest ->
+ "Rest 1s04 reicht nicht für das nächste Stück". OFFEN im Spieltest: nur noch Punkt 5. <<<
 
 >>> ENTSCHEID NUTZER 10:45 – RELEASE-SCHLUSS: Materialpreise beim AH-Öffnen vorab holen (TT-LIVE1 Rest) wird auf NACH dem Release verschoben. Nach TT-STIMMT1 ist vor dem
  Release nichts mehr offen -> Version veröffentlichen (nur announce/), Bericht, dann Release-Spieltest des Nutzers (Liste im Bericht: was geändert seit 0.65.656 und was im
