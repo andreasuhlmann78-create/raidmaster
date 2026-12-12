@@ -140,6 +140,12 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> PRÜFUNG 0.65.660 (Supervisor 09:28): Datei-Abgleich gegen announce 659 = genau die im Bericht genannten Dateien (DEBuy, UI_Buy, UI_MarketView, TestRoutine,
+ Locale + 9 Sprachen, CHANGELOG EN/DE, toc, Version); Sniper/Wächter/Seller/Buy unverändert. Code DEBuy Z. 319–333: "erwartet" = Wert − Preis mit Basis im Text, Kaufgrenze
+ unverändert. Angenommen (Spieltest am Schluss). ZIELZÄHLER: Beleg 09:19 nachgerechnet – Auffüllen hätte Rest 10g − 5g47s50 = 4g52s50 ergeben, gezeigt 4g43s45 = neues Ziel
+ (3 × 18s85 von 5g). Verdacht "Auffüllen setzt zurück" WIDERLEGT. Vorschlag "Ziel für dasselbe Item neu setzen -> Zähler übernehmen" wartet auf Nutzer-Entscheid (Sniper gesperrt).
+ NOCH OFFEN vor Release: Optik 09:09/09:11 (Stufen-Knopf eine Zeile hoch), Budgetmeldung weg 09:13, Materialien beim AH-Öffnen (TT-LIVE1). <<<
+
 >>> ENTSCHEID NUTZER 09:13 (Bild 09:12, 0.65.659) – SNIPER-BUDGETMELDUNG WEG, vor dem Release: Das Fenster "Budget von 5g aufgebraucht (27 Stück gekauft).
  Weiter kaufen? Budget um 5g auffüllen  [Ja] [Nein]" soll verschwinden ("die snipermeldung mit dem budget kann verschwinden"). NUR dafür sind die Sniper-Dateien freigegeben
  (Sperre bleibt sonst). GOLD-SICHERHEIT: Das Budget bleibt eine harte Grenze – ist es aufgebraucht, kauft der Sniper für dieses Ziel NICHTS mehr und füllt NIE von selbst auf;
