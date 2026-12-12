@@ -140,6 +140,15 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> BEFUND HOCH (GOLD) DE-MAUSRAD1 – Scrollen in der Entzauber-Schnäppchen-Liste KAUFT (Bild 08:16/08:17, 0.65.655; Supervisor 08:18) – SOFORT, vor allem anderen <<<
+ Nutzer: nach dem Finden aller Items kam "Angebote werden geladen - gleich nochmal." (rot), er hatte nichts gekauft/geklickt; Liste hat 27–30 Einträge mit Bildlaufleiste.
+ Code 0.65.655 selbst gelesen: UI_Buy.lua Z. 505/506 – deF:SetScript("OnMouseWheel", BuyNext) UND p.deTable:SetScript("OnMouseWheel", BuyNext). Die Meldung stammt aus
+ DEBuy.lua Z. 289 (Kauf-Weg "nächstes kaufen"). -> Jede Mausrad-Raste über der Liste ist ein KAUF-Schritt (1. Raste lädt, 2. Raste kauft). Wer die lange Liste mit dem
+ Mausrad durchblättern will, kauft. Diesmal nur verhindert, weil noch geladen wurde.
+ Vorgabe: Mausrad über der Liste = NUR scrollen. Kaufen nur über Knopf "Nächstes kaufen" bzw. eine eigene, klar erkennbare Kauf-Fläche/Taste (wie Sniper "Mausrad"-Modus nur,
+ wenn ausdrücklich eingeschaltet und angezeigt). Alle anderen Listen mit OnMouseWheel->Kauf ebenso prüfen (Einkauf, Markt). Test + Gegenprobe (Mausrad über Liste -> kein Kauf,
+ kein Lade-Schritt). Sniper.lua/UI_Sniper.lua nicht anfassen.
+
 >>> BEFUND HOCH VOLLSCAN-ZU1 WIRKT NICHT (Spieltest 08:03–08:05, 0.65.655; Upload PC 08:06; Supervisor 08:08) – SOFORT <<<
  Nutzer startet "Markt scannen" (Schnell-Vollscan), verlässt das AH während des Scans (Bild 08:04:48 ausserhalb), dann Chat "Scan fertig: 193717 Einträge, 7061 Items (38,1 Sek.)",
  "AH-Scan fertig: 7061 Items". Upload (Scan-Zeile je Vollscan, selbst gelesen): "253846;193717;1847;2.0;1649;7061;17293;0" -> 253 846 gelesen, nur 193 717 gültig
