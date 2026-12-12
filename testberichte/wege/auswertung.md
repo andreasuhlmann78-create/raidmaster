@@ -402,9 +402,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Un'Goro-Krater (1449)
 
-- Wegstücke 68, Knoten 323, zusammenhängende Teile 24
+- Wegstücke 78, Knoten 332, zusammenhängende Teile 24
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 158 Knoten, Bereich 41–75 / 4–33
+  - Teil 1: 167 Knoten, Bereich 42–75 / 4–33
   - Teil 2: 48 Knoten, Bereich 39–53 / 56–68
   - Teil 3: 17 Knoten, Bereich 59–64 / 21–29
   - Teil 4: 11 Knoten, Bereich 37–40 / 24–28
@@ -433,7 +433,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2366, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2367, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -458,7 +458,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 1622× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 1641× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
