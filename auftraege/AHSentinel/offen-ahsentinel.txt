@@ -140,6 +140,11 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> ENTSCHEID NUTZER 12.12. 07:18 – Ruckler <<<
+ "Ruckler im Spiel sind jetzt nicht ganz so schlimm, solange es nicht so schlimm ist, dass das Spiel einfriert … zudem kann man es ingame messen und beheben."
+ -> Zeitüberschreitungen in Test-Szenarien (z. B. s42/s42b/s88/s272/s274) halten eine Version NICHT zurück, solange kein Einfrieren droht; im Bericht nennen (Gegenprobe 0.65.653:
+ gleich = Testumgebung, schlechter = Verdacht) und im Spiel per Messzeile messen, danach beheben. Einfrieren bleibt Stopp-Grund.
+
 >>> REGEL SCHUTZ-REST2 (Entscheid Nutzer 12.12. 07:13; ab sofort) <<<
  (a) addon_check vor dem Push bleibt. (c) 12 Sprachen nur bei geänderten Locale-Texten oder Platzhaltern/Argumenten von string.format(L[...]), sonst deDE+enUS.
  (d) Testlauf > 15 Min.: anhalten, Hängen prüfen, eingrenzen – Kauf-/Gold-Tests nie streichen. (e) Zeit je Testblock in jeden Bericht. Wortlaut: pruef-ablauf.md.
