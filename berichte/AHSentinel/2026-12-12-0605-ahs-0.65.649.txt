@@ -1,0 +1,11 @@
+AHSentinel 0.65.649 – DE-UEBERSICHT1 S4 Nachtrag: Wächter-Meldung nennt den Schalter "Entzauber-Schnäppchen: an" – umgesetzt, zur Prüfung
+Zeit 06:05 (Europe/Zurich, 12.12.). Auf 0.65.648 aufgebaut. Startdatei unverändert. Zip md5 134ae7c8. addon_check OK.
+SCHUTZ-REST1 (Regel 05:58, erstmals angewendet):
+ (1) Datei-Abgleich Zip 0.65.649 gegen announce/ahsentinel__ahsentinel-0.65.648.AHSentinel.zip: geändert AHAnalyzerPro.lua (Version), AHSentinel.toc (Version), CHANGELOG.md,
+     CHANGELOG.de.md, DEBuy.lua, Locale.lua + 10 Locale_*.lua – alle übrigen Dateien gleich. GoldSentinelGame/Test/Sync/Dev byte-gleich mit shared/.
+ (2) Abnehmer: die zwei Texte nutzt nur DB:WatchCheck (DEBuy.lua) -> Szenarien mit WatchCheck/Meldung: s9_ema, s373, s582, s657.
+ (3) Ladetest (smoke_all) + addon_check OK. (4) gezielt 19 Szenarien (Meldung + alle mit deBtn/deTable/Candidates) PASS; s582 in 12 Sprachen PASS;
+     Gegenprobe 0.65.648: s373 FAIL 10, s582 FAIL 10 (alter Name). (5) nicht berührt: Kauf-Wege, Leistung, gespeicherte Einstellungen. (6) kein Gesamttest (nur vor CF / 1×/Woche).
+Geändert: DEBuy.lua (2 Text-Schlüssel), Locale (2 Texte je Sprache umbenannt: im Wert ist nur der Schaltername ersetzt durch die Übersetzung von "Entzauber-Schnäppchen: an"),
+ Locale_ruRU: Name "Скидки на распыление: вкл/выкл" (vorher in 0.65.648 versehentlich gleich wie der alte Name "Выгодно распылить"), CHANGELOG.
+Offen DE-UEBERSICHT1: S3 Markt › Entzaubern live aktualisieren; Variante im Item-Namen.
