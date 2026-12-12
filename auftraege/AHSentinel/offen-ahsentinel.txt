@@ -140,6 +140,15 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> BEFUND HOCH VOLLSCAN-ZU1 WIRKT NICHT (Spieltest 08:03–08:05, 0.65.655; Upload PC 08:06; Supervisor 08:08) – SOFORT <<<
+ Nutzer startet "Markt scannen" (Schnell-Vollscan), verlässt das AH während des Scans (Bild 08:04:48 ausserhalb), dann Chat "Scan fertig: 193717 Einträge, 7061 Items (38,1 Sek.)",
+ "AH-Scan fertig: 7061 Items". Upload (Scan-Zeile je Vollscan, selbst gelesen): "253846;193717;1847;2.0;1649;7061;17293;0" -> 253 846 gelesen, nur 193 717 gültig
+ = 60 129 OHNE DATEN (23,7 %). Frühere Scans: gelesen − gültig = 0–10 (z. B. 267908;267900; 277875;277867). Trotzdem übernommen: GSMARKT1-Zeilen 08:04:45 mit 193717 (Teil-Scan
+ geht damit auch an Gehirn/Uploads!). Erwartet nach 0.65.654: AH zu UND > max(5, 1 %) ohne Daten -> nichts übernehmen. -> Die Erkennung "AH zu beim Einlesen" greift im Spiel
+ NICHT (run.closedWhileReading nicht gesetzt? anderes Ereignis/Distanz statt AUCTION_HOUSE_CLOSED? A:IsAHOpen?). Unabhängig vom AH-Zustand: Zeilen ohne Daten > 1 % allein
+ muss schon reichen, um NICHT zu übernehmen. Messzeile "Einlesen: … gültig … AH beim Ende" fehlt im Upload – prüfen, ob sie geschrieben wird.
+ Folge-Schaden: Markt-Daten 08:04 sind ein Teil-Scan (7061 statt ~7260 Items) – beim nächsten vollständigen Scan ersetzt; RM/Gehirn: Upload 08:06 enthält GSMARKT1 mit 193717 -> RM informieren.
+
 >>> PRÜFUNG 0.65.654 (VOLLSCAN-ZU1) + 0.65.655 (MARKT-SNIPER-MAX1) – Supervisor 07:59 <<<
  Selbst: Datei-Abgleich 653->654 und 654->655 = Berichte; Sniper/Watcher/Seller/Buy/DEBuy/MarketCore unverändert; download/ nur 0.65.486; GitHub-Prüfung beide grün (addon_check
  nicht wiederholt, SCHUTZ-REST2 b). Ursachen belegt, Entscheid "Teil-Scan nicht übernehmen" begründet. Beide ANGENOMMEN vorbehaltlich Spieltest.

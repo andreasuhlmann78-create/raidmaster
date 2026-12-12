@@ -1,3 +1,7 @@
+>>> HINWEIS 08:08 (Supervisor): AHS-Upload PC 12.12. 08:06 enthält einen TEIL-Scan (GSMARKT1 Zeitstempel 1797059085/86, 193 717 statt ~270 000 gültige Auktionen, 7061 statt ~7260 Items;
+ AH während des Einlesens geschlossen, Fehler VOLLSCAN-ZU1 in AHS noch nicht wirksam). Diesen Scan für Gehirn/Training/Prüfstein NICHT als vollständigen Markt werten (fehlende Items
+ nicht als "weg" zählen). Erkennung: gelesen − gültig > 1 % in der Scan-Zeile (253846;193717). <<<
+
 EINGESETZT 2457787a (Supervisor 11.12.2026 19:27): ahledger.yml -> 2457787a (Rückweg 8a71fb73). Diff 7ac5cbd1..2457787a in RaidMasterUploader/ leer; seit 8a71fb73 nur
  gehirn.py (SCHUTZ-M7-1) + waechter_training.py (WT-ZEITEN, von zentral nicht geladen). Von Hand angestossen 18:25 UTC: grün, Protokoll "SCHUTZ-M7-1 aktiv – 2 Gewicht(e)".
  Teile-Zeiten angenommen (Summe 69,6 s geht auf); Median je Teil nach 3 weiteren Läufen. Weiter: MARKT-HORDE-EU1 -> Plan c) -> PREIS-DB1 Schritt 3.
