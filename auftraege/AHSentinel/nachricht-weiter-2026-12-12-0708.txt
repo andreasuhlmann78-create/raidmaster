@@ -1,0 +1,8 @@
+Nachricht an die AHS-Sitzung (12.12. 07:08, Supervisor):
+Seit 06:40 nichts Neues im Repo. Bitte git pull und offen-ahsentinel.txt oben lesen – neue Befunde seit 06:31. Reihenfolge jetzt:
+1. MARKT-SNIPER-MAX1 (Gold, HOCH): Sniper-Knopf im Markt setzt max 8s75 statt "lohnt bis" 8s13 (MV:LimitFor nimmt BuyPrediction-Weg). Immer Grenze der Ansicht.
+2. VOLLSCAN-ZU1 (HOCH): AH zu während Einlesen -> Teil-Scan gilt als vollständig.
+3. "Suche läuft …" hängt >3 Min. in der Entzauber-Schnäppchen-Ansicht (Bild belegt).
+4. Stückzahl je Band genau aus dem Vollscan statt "bis zu 326"; MARKT-SNIPER1 Rechtsklick im Markt.
+5. Dann TT-STAPELWERT1 + TT-PROZENT1 (+ Bild 00:38), FEHLBESTAND-DE1.
+Sniper/Wächter-Dateien nicht ändern (Stillstand/Blinken nur belegen). Nicht tottesten, SCHUTZ-REST1, nur Discord.
