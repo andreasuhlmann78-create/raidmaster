@@ -1,0 +1,23 @@
+AHSentinel 0.65.661 – Sniper-Budgetfenster weg (Entscheid 09:13) + Stufen-Knopf eine Zeile hoch (Bild 09:09/Entscheid 09:11) + BEFUND GOLD 09:35 geprüft – umgesetzt, zur Prüfung
+Zeit 09:52 (Europe/Zurich, 12.12.). Auf 0.65.660 aufgebaut. Zip md5 85f7dedb. addon_check OK. Startdatei unverändert.
+(1) Sniper.lua (NUR dafür freigegeben): Zweig SB1 (Budget aufgebraucht + Treffer) ruft kein AskRefill mehr -> kein Fenster "Budget auffüllen?". Rückgabe: kein Kauf,
+ Hinweis "Budget aufgebraucht (x) – kein Kauf. Mehr Budget nur von Hand im Budget-Feld." + Diag SNIPER-BUDGET. Budget bleibt harte Grenze, nie automatisch aufgefüllt.
+ Bestehende Kopf-/Zielzeilen "Budget aufgebraucht" (UI_Sniper) unverändert. Testroutine T559–T564 neu gefasst: kein Fenster, kein Kauf; von Hand erhöhtes Budget -> nächster
+ Dreh kauft; Server nicht bereit -> kein Kauf; wenig Gold -> Budget unverändert; mehrere Drehs -> nie aufgefüllt; Max/Menge unverändert.
+(2) UI_Buy.lua: deBandBtn TOPRIGHT (0, 0) = obere Knopfzeile; Wächter-/Fenster-Knopf bleiben an ihrer Stelle (TOPRIGHT −156, −28); Statuszeile endet vor dem Knopf
+ "Entzauber-Fenster" (gekürzt statt überdeckt). Test s671: 100 % Deutsch und 130 % Englisch – keine Überlappung zwischen Knöpfen, Statuszeile und Seitenpfeilen; Stufen-Knopf
+ auf Höhe der oberen Zeile (Gegenprobe 660: Stufen-Knopf/Seitenpfeile überlappen, Höhe 772 statt 800).
+(3) BEFUND HOCH (GOLD) 09:35 – Schimmernde Stiefel "Wert 11s98": GEPRÜFT, Gebühr ist DRIN, nichts geändert (Vorgabe Punkt 4).
+ Code: D:DealValue Pool-Zweig (DE-POOL1) -> net = D:NetValue(v, Ertrag) = v − D:MaterialFee (Forever: je Material 5 % + Einzahlungsverlust je Stück, A:FeePerPiece);
+ Tooltip-Zeile "Entzauberwert (nach 5 % Gebühr)" zeigt genau dieses net; Liste (DEB worth = DealValue net) und Markt (DEOffer net) dieselbe Zahl.
+ Woher die Differenz kommt: Passt der Pool zur Vorgabe (pool.fits), rechnet der Wert mit der TABELLE 75 % × 5 / 20 % × 1,5 / 5 % × 1, nicht mit den im Tooltip
+ gezeigten gemessenen Anteilen des Bandes (74,4 % × 4,98 / 14,0 % × 1,58 / 11,6 % × 1,00). Nachgerechnet mit den Preisen des Bildes:
+ 0,75 × 5 × 2s36 = 8s85 · 0,20 × 1,5 × 11s83 = 3s55 · 0,05 × 1 × 4s98 = 25c -> 12s65 brutto · × 0,95 = 12s02 · − Einzahlungsrisiko ≈ 4c = 11s98 ✓ (geht auf).
+ Mit den gemessenen Anteilen wären es 11s94 brutto -> 11s34 netto. Die ~64c sind also Tabelle statt gemessener Anteil (wenig Essenz in diesem Band: 14 % statt 20 %),
+ nicht die Gebühr. Das deckt sich mit Spieltest 07:44 (Wert = Tabelle exakt, echtes Ergebnis ≈ 14 % darunter).
+ Verdacht, zu messen / Vorschlag (Entscheid nötig): (a) Toleranz POOL "passt" (Chance ±5 Punkte, Menge ±10 %) ist für ein Band mit 14 statt 20 % Essenz zu weit –
+ Pool passt für die ganze Art, das einzelne Band nicht; (b) im Tooltip die Zeilen zeigen, mit denen der Wert WIRKLICH rechnet ("Tabelle, Pool passt" bzw. gemessene Anteile),
+ damit Zeilen und Wert übereinstimmen. Beides ändert die Kaufgrenze (Gold) -> erst nach Entscheid des Nutzers.
+SCHUTZ-REST: Datei-Abgleich gegen announce 660: Sniper, UI_Buy, TestRoutine, Locale + 9 Sprachen (1 Text), CHANGELOG EN/DE, toc, Version – sonst nichts.
+ Tests: 51 Budget-/Layout-Szenarien + 10 Entzauber-Einkauf + s671 + smoke_all = 62 PASS, s271d a/b zusammen PASS (Teil b braucht Teil a, lief bei paralleler Verteilung allein) – 222 s;
+ erster Versuch mit 176 Sniper-Szenarien nach 590 s abgebrochen (zu breit, eingegrenzt). 12 Sprachen s671 PASS. addon_check ~2 Min.
