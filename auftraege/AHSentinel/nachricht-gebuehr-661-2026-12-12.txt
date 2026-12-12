@@ -1,0 +1,11 @@
+Bitte noch in 0.65.661 aufnehmen (Nutzer 09:38): BEFUND HOCH (GOLD) aus offen-ahsentinel.txt, Bild 09:35.
+
+Tooltip Schimmernde Stiefel (Rüstung 21–25): 74,4 % × 4,98 × 2s36 + 14,0 % × 1,58 × 11s83 + 11,6 % × 1,00 × 4s98 = 11s94 brutto.
+Angezeigt "Wert 11s98". Mit 5 % AH-Gebühr (× 0,95) wären es 11s34. Verdacht: Entzauber-Wert ist brutto, die Gebühr fehlt.
+Folge: Gewinn je Stück ~60c zu hoch, "Lohnt bis" 9s98 statt 9s45 – Kaufgrenze ~5 % zu hoch.
+
+1. Ursache im Code belegen (D:DealValue, Tooltip, Liste, Markt › Entzaubern) – wo fällt das × 0,95 weg?
+2. Gebühr einmal und überall gleich abziehen; im Tooltip zeigen: "Wert nach 5 % Gebühr".
+3. Gegenprobe mit genau diesem Beispiel (Wert 11s34, Lohnt bis 11s34 ÷ 1,2 = 9s45, dann Sicherheitsabschlag).
+4. Falls die 11s98 doch netto sind: im Bericht begründen, woher die ~64c kommen – dann nichts ändern.
+Nur Geändertes testen (Entscheid 08:42), Gold-Tests nie streichen. Bericht wie immer.
