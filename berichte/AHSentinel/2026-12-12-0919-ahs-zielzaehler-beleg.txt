@@ -1,0 +1,8 @@
+AHSentinel – Beleg zum Verdacht "Zielzähler 3/1000 statt 30/1000" (Supervisor 09:15, Bild Post) – nur Code gelesen (Sniper.lua gesperrt, nichts geändert)
+Code 0.65.660: Sn:RefillAnswer (Budget auffüllen) ändert nur t.budget (+ budget0 merken) – bought/spent bleiben. "Budget auffüllen" setzt den Zähler also NICHT zurück.
+Sn:SetTarget legt dagegen IMMER ein neues Ziel an (t = { …, bought = 0, spent = 0 }), auch wenn es für dasselbe Item schon eines gibt.
+Die Zahlen passen genau dazu: altes Ziel 27 Stück für 4g90s95 (Budget 5g), danach NEUES Ziel mit Budget 5g: 3 × 18s85 = 56s55, Rest 4g43s45, Zähler 3/1000.
+Bei "Budget auffüllen" wäre der Rest 5g + 5g − 5g47s50 = 4g52s50 gewesen, nicht 4g43s45.
+-> Verdacht, zu messen: Das Ziel wurde neu gesetzt (Knopf "Sniper" in Markt/Einkauf/Rechtsklick oder "Ziel setzen" im Sniper-Formular), nicht aufgefüllt.
+Vorschlag (braucht Freigabe des Nutzers, Sniper.lua gesperrt): SetTarget auf ein bestehendes Ziel desselben Items -> bought/spent übernehmen (Max/Menge/Budget neu) oder vorher
+ fragen "Ziel ersetzen – Zähler 27 behalten?". Gold war korrekt (Buchhaltung geht auf, Supervisor 09:15).
