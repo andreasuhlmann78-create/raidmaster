@@ -140,7 +140,14 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
->>> BEFUND HOCH (GOLD) – Bild 09:35 (0.65.660, Tooltip Schimmernde Stiefel / Blutbadcape, Rüstung 21–25), vor dem Release:
+>>> PRÜFUNG 0.65.661 (Supervisor 09:57): Datei-Abgleich gegen announce 660 = genau Bericht (Sniper, UI_Buy, TestRoutine, Locale+9, CHANGELOG, toc, Version).
+ Sniper.lua Diff gelesen: nur Zweig SB1 – statt AskRefill kein Kauf + Hinweis + Diag; kein Auffüllen. Angenommen (Spieltest am Schluss).
+ BEFUND 09:35 WAR FALSCH (Supervisor): Nachgerechnet (0,75×5×2s36 + 0,20×1,5×11s83 + 0,05×1×4s98) × 0,95 = 12s02 − ~4c = 11s98 – Gebühr ist drin.
+ Echter Punkt: Wert rechnet mit der TABELLE (Pool passt), der Tooltip zeigt aber die gemessenen Band-Anteile (14 % statt 20 % Essenz) -> Zeilen und Wert passen nicht
+ zusammen; mit gemessenen Anteilen wären es 11s34. Vorschlag AHS (a) Pool-Toleranz je Band enger / (b) Tooltip zeigt die Zeilen, mit denen gerechnet wird
+ -> wartet auf Entscheid des Nutzers (ändert Kaufgrenze). <<<
+
+[ÜBERHOLT durch PRÜFUNG 0.65.661, Befund falsch] >>> BEFUND HOCH (GOLD) – Bild 09:35 (0.65.660, Tooltip Schimmernde Stiefel / Blutbadcape, Rüstung 21–25), vor dem Release:
  Nachgerechnet aus den angezeigten Zahlen: 74,4 % × 4,98 × 2s36 + 14,0 % × 1,58 × 11s83 + 11,6 % × 1,00 × 4s98 = 11s94 (brutto). Angezeigt "Wert 11s98".
  Mit 5 % AH-Gebühr (× 0,95, wirtschaft-forever.md) wären es 11s34. Die Preise sind die AH-Angebotspreise (2s36/11s83/4s98 = "Günstigstes" in Meine Auktionen 09:32).
  -> VERDACHT BELEGT, ZU BESTÄTIGEN: "Wert" ist BRUTTO, die 5 % Gebühr fehlt. Folge: Gewinn je Stück ~60c zu hoch, "Lohnt bis" 9s98 statt 9s45 (= 11s34 ÷ 1,2),
