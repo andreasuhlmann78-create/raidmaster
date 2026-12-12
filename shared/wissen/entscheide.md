@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 12.12.2026
 
+- 07:13 SCHUTZ-REST2: addon_check vor Push bleibt; Supervisor wiederholt nicht bei grünem GitHub-Lauf; 12 Sprachen nur bei Text-/Platzhalter-Änderung; >15 Min. anhalten und eingrenzen (Gold-Tests nie streichen); Zeit je Testblock im Bericht.
 - 06:21 DE-POOL1: Entzauber-Chancen über alle Bänder gleicher Art (Qualität × Rüstung/Waffe) zusammen messen; passt der Pool zur Vorgabe, gilt sie in jedem Band ohne Wenig-Daten-Abschlag, sonst der Pool-Wert.
 - 05:58 SCHUTZ-REST1: andere Teile billig schützen (Datei-Abgleich, Aufrufer, Ladetest, gezielte Tests; Gold/Leistung/alte Einstellungen wenn berührt); Gesamttest nur vor CurseForge und 1×/Woche. (pruef-ablauf E)
 - 05:47 Entzauber-Übersicht: "ab 20 Stück" je Stufenband (nicht je Item); Name "Entzauber-Schnäppchen". -> DE-UEBERSICHT1

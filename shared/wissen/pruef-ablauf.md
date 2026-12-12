@@ -214,6 +214,12 @@ unbemerkt), aber teuer. Gesamttest bei jeder Version kostet Stunden (Nutzer 00:1
 4. GEZIELTE TESTS der geänderten Teile + Abnehmer, mit Gegenprobe auf der Vorversion.
 5. IMMER mit, wenn berührt: Gold-Sicherheit (Buy/Kauf-Wege -> alle Kauf-Schutz-Tests), Leistung (Scan/Liste/Schleifen -> Tempo-Test leistung.md),
    gespeicherte Einstellungen (Werte ändern Bedeutung -> Test mit alten SavedVariables, Bsp. deBuyRoi 10 -> 20).
+SCHUTZ-REST2 (Entscheid des Nutzers 12.12. 07:13, ergänzt SCHUTZ-REST1):
+ a) addon_check bleibt bei der Projekt-Sitzung VOR dem Push (Discord veröffentlicht sofort beim Push, die GitHub-Prüfung läuft erst danach und hält nichts auf).
+ b) Der Supervisor wiederholt addon_check NICHT, wenn der GitHub-Lauf "Addon-Prüfung" für den Commit grün ist (sonst selbst laufen lassen).
+ c) 12 Sprachen nur, wenn Locale-Texte ODER Argumente/Platzhalter von string.format(L[...]) geändert sind; sonst deDE + enUS.
+ d) Testlauf > 15 Min.: anhalten, Hängen prüfen, Zeit je Testblock in den Bericht, gezielt eingrenzen. Kauf-/Gold-Tests NIE streichen.
+ e) Jeder Bericht nennt die Zeit je Testblock (gezielte Tests, Abnehmer, Sprachen, Ladetest/addon_check).
 6. GESAMTTEST nur: vor jeder CurseForge-Version UND mindestens 1× je Woche (damit rote Tests nicht wochenlang unbemerkt bleiben wie ab 0.65.389). Rote Tests aus dem
    Gesamttest sofort im Bericht, nie stillschweigend anpassen.
 

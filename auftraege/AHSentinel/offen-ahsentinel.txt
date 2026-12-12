@@ -140,6 +140,11 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> REGEL SCHUTZ-REST2 (Entscheid Nutzer 12.12. 07:13; ab sofort) <<<
+ (a) addon_check vor dem Push bleibt. (c) 12 Sprachen nur bei geänderten Locale-Texten oder Platzhaltern/Argumenten von string.format(L[...]), sonst deDE+enUS.
+ (d) Testlauf > 15 Min.: anhalten, Hängen prüfen, eingrenzen – Kauf-/Gold-Tests nie streichen. (e) Zeit je Testblock in jeden Bericht. Wortlaut: pruef-ablauf.md.
+ Anlass: Testlauf "scan tests 237" lief 07:10 seit 42 Min. Antworten an den Nutzer auf Deutsch.
+
 >>> REGEL SCHUTZ-REST1 (Entscheid Nutzer 12.12. 05:58; ab der nächsten Version Pflicht) <<<
  Andere Teile schützen ohne Tottesten – Wortlaut und 6 Punkte in shared/wissen/pruef-ablauf.md "E-Regel 12.12.2026 05:59 – SCHUTZ-REST1". Kurz: (1) alle Dateien gegen die vorige
  announce/-Version vergleichen, nur die im Bericht genannten dürfen sich ändern; (2) Aufrufer geänderter Funktionen mittesten; (3) Ladetest + addon_check; (4) gezielte Tests
