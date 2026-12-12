@@ -141,8 +141,9 @@
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
 >>> BILD 09:09 (0.65.659) – OPTIK, vor dem Release: In der Entzauber-Schnäppchen-Ansicht liegt der Knopf "ab 50 Stück je Stufe" ÜBER der Zeile "99 Einträge" und der
- Seiten-Navigation (< 1 2 3 … 7 >) oben rechts der Liste – Texte überlappen, Seitenpfeile kaum klickbar. Knopf versetzen (z. B. links neben "Zähler zurücksetzen" in die Knopfreihe)
- oder Navigation tiefer; in allen Fenstergrössen prüfen (UICheck). Nur UI_Buy.lua. <<<
+ Seiten-Navigation (< 1 2 3 … 7 >) oben rechts der Liste – Texte überlappen, Seitenpfeile kaum klickbar. ENTSCHEID NUTZER 09:11: Knopf HOCH
+ auf die Zeile darüber setzen ("bitte hoch auf die nächste zeile"); "99 Einträge" und Seiten-Navigation bleiben, wo sie sind. In allen Fenstergrössen prüfen (UICheck),
+ nichts darf sich überlappen. Nur UI_Buy.lua. <<<
 
 >>> PRÜFUNG 0.65.659 (TT-LIVE1 Teil 1) – Supervisor: Datei-Abgleich 658->659 = Bericht (Tooltip, neue TooltipLive.lua in toc, Locale, CHANGELOG, Version); Seller/Sniper/Wächter
  unverändert, CheckPriceBg existiert schon in Seller.lua; GitHub grün; download/ nur 0.65.486. S1–S7 nach Bericht umgesetzt. ANGENOMMEN vorbehaltlich Spieltest am Schluss.
