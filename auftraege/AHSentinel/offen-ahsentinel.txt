@@ -20,6 +20,18 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> AUFTRAG DE-POOL1 – Entzauber-Chancen über alle Bänder (Entscheid Nutzer 12.12. 06:21; Supervisor 06:22) – direkt nach den Befunden SPIELTEST 06:16 <<<
+ Nutzer: "auch wenn ich nur wenige Items aus dem Band entzaubert habe, haben wir Bänder, wo wir viele entzaubert haben … ist über die Bänder gesehen nicht ähnliche Dropchance?"
+ Grundlage: Anteile (Staub/Essenz/Splitter) sind Spielregel je Qualität + Rüstung/Waffe, gleich über alle Stufenbänder; je Band ändern sich nur Material und Menge.
+ Bestätigt Entscheid 11.12. 23:49–23:51 (gilt die Tabelle in gemessenen Gruppen, voller Vorteil auch in neuen) – offenbar noch nicht so umgesetzt (Hose "noch 1/30" mit Abschlag).
+ (1) Über ALLE Bänder derselben Art (Qualität × Rüstung/Waffe) die gemessenen Anteile und Mengen zusammenzählen (Pool); Vertrauensbereich angeben.
+ (2) Passt der Pool zur Vorgabe (Anteil ±5 Prozentpunkte, Ø-Menge ±10 %), gilt für JEDES Band dieser Art die Vorgabe ohne Wenig-Daten-Abschlag. Passt er nicht, gilt der
+     Pool-Wert (gemessen) für alle Bänder dieser Art – Abschlag nur noch, wenn auch der Pool zu klein ist (< 30 Entzauberungen).
+ (3) Hinweis Bild 06:16: Gamaschen-Band gemessen 83,8 % Staub / 10,3 % Essenz statt 75/20 – mit dem Pool prüfen (Zufall oder Forever anders?); Ergebnis in den Bericht.
+ (4) Salvager-Ausbeute (Buff) aus dem Pool heraushalten (eigene Zählung, SALVAGER1).
+ (5) Liste, Tooltip und Markt nutzen dieselbe Rechnung (gleiche Zahl, vgl. SPIELTEST 06:16 (3)). Anzeige "noch n/30" nur noch, wenn auch der Pool unsicher ist.
+ Test + Gegenprobe (Band mit 1 Messung, Pool 300 passend -> voller Wert; Pool abweichend -> Pool-Wert). SCHUTZ-REST1. Nicht tottesten.
+
 >>> SPIELTEST 06:16 (0.65.649, 2 Bilder; Supervisor 06:18) – Entzauber-Schnäppchen <<<
  Einstellung: Rüstung, Grün, iLvl ab 35 bis 41, Rendite ab 20 %, ab 20 Stück je Stufe. Suche beendet ("2 Einträge", "Stufen gezeigt 2 von 2").
  (1) BEFUND HOCH: Liste zeigt Raue bronzene Gamaschen iLvl 21 (Stufe 21–25) und Zauberbinder-Hose iLvl 16 (16–20) – der iLvl-Filter 35–41 wirkt in der
