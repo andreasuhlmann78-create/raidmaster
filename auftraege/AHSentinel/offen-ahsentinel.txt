@@ -167,7 +167,12 @@
  Zusätzlich zeigt die Statuszeile während "Scan läuft …" wieder "letzter Scan vor 12 Sek./17 Sek." (11:13/11:14), um 11:11 noch "vor 28 Min." -> wird die Scan-Zeit
  beim Start/Datenempfang gesetzt statt beim erfolgreichen Ende? (Verdacht von 11:07 also NICHT widerlegt.) Belegen: Kam um 11:13 eine Antwort? Endete der Scan
  erfolgreich? Erwartet: (1) Neuversuch erst nach der belegten Server-Wartezeit, mit Anzeige "nächster Vollscan möglich um hh:mm"; (2) "letzter Scan" nur nach
- erfolgreichem Abschluss; (3) kein "Scan läuft …", solange keine Daten kommen. <<<
+ erfolgreichem Abschluss; (3) kein "Scan läuft …", solange keine Daten kommen.
+ NACHTRAG 11:19 (Bilder): Um 11:18 wieder "letzter Scan vor 36 Min. (letzter Versuch ohne Antwort vor 31 Sek.)" – der Scan 11:13 hat also NICHTS gebracht, die Anzeige
+ "vor 12 Sek." um 11:13 war falsch (Verdacht BESTÄTIGT). Sniper-Kopf zeigt "Vollscan-Sperre noch 5 Min." – AHS kennt die Sperre also; trotzdem Neuversuch nach 5 Min. -> belegen. <<<
+>>> BEFUND (Spieltest 11:19, Sniper-Formular, vor dem Release – klein): Max/Stück "2s 42" (mit Leerzeichen) wird nicht angenommen -> rot "Bitte einen Max-Preis pro Stück
+ eingeben (Gold, Silber, Kupfer)", kein Ziel. AHS zeigt Preise selbst mit Leerzeichen ("2s 42") – Eingabe muss das annehmen (auch "2s42", "2 42"? nur wenn eindeutig).
+ Nur UI_Sniper-Eingabe (Parser) – Freigabe dafür nötig, Nutzer fragen; sonst Platzhalter "z. B. 2s42" klar. <<<
 
 >>> ENTSCHEID NUTZER 10:45 – RELEASE-SCHLUSS: Materialpreise beim AH-Öffnen vorab holen (TT-LIVE1 Rest) wird auf NACH dem Release verschoben. Nach TT-STIMMT1 ist vor dem
  Release nichts mehr offen -> Version veröffentlichen (nur announce/), Bericht, dann Release-Spieltest des Nutzers (Liste im Bericht: was geändert seit 0.65.656 und was im
