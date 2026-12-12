@@ -154,7 +154,9 @@
  SPIELTEST 11:07: Punkt 2 bestanden – "Schnell-Vollscan gestartet …", AH verlassen -> rot "Vollscan fehlgeschlagen – nichts übernommen. Scan abgebrochen: Auktionshaus
  geschlossen – nächster Versuch in 5 Min."  VERDACHT, ZU MESSEN (vor dem Release prüfen, klein): Während "Scan läuft …" zeigte die Statuszeile "letzter Scan vor 7 Sek."
  (vorher "vor 23 Min.") – wird die Scan-Zeit schon beim START gesetzt? Nach einem fehlgeschlagenen Scan muss "letzter Scan" die Zeit des letzten ERFOLGREICHEN Scans zeigen
- (sonst wirken alte Preise frisch). Belegen; falls so, nur Anzeige/Zeitstempel korrigieren. OFFEN im Spieltest: 5, 6, 10. <<<
+ (sonst wirken alte Preise frisch). Belegen; falls so, nur Anzeige/Zeitstempel korrigieren. OFFEN im Spieltest: 5, 6, 10.
+ NACHTRAG 11:11: Nach dem Abbruch zeigt die Statuszeile "letzter Scan vor 28 Min. (letzter Versuch ohne Antwort vor 3 Min.)" – richtig. Verdacht Scan-Zeit
+ WIDERLEGT, nichts ändern. (Die "vor 7 Sek." während des Scans: nur nach dem Release klären, ob dort kurz die Versuchszeit stand.) <<<
 
 >>> ENTSCHEID NUTZER 10:45 – RELEASE-SCHLUSS: Materialpreise beim AH-Öffnen vorab holen (TT-LIVE1 Rest) wird auf NACH dem Release verschoben. Nach TT-STIMMT1 ist vor dem
  Release nichts mehr offen -> Version veröffentlichen (nur announce/), Bericht, dann Release-Spieltest des Nutzers (Liste im Bericht: was geändert seit 0.65.656 und was im
