@@ -144,6 +144,10 @@
  Selbst: Datei-Abgleich 655->656 (Vollscan, TestRoutine, Locale, CHANGELOG, Version) und 656->657 (UI_Buy, Vollscan, CHANGELOG, Version) = Berichte; Sniper/Wächter unverändert;
  download/ nur 0.65.486. UI_Buy 657: kein OnMouseWheel mehr (grep). Vollscan 657 VS:Incomplete: missing = n − count > max(5, 1 %) -> nicht übernehmen, unabhängig vom AH – entspricht
  Vorgabe 08:24. T620 berechnet + Gegenprobe ohne Wahl – erledigt wie gewünscht. Beide ANGENOMMEN vorbehaltlich Spieltest (Mausrad über Liste; AH während Scan verlassen).
+ ENTSCHEID NUTZER 08:38 (TT-LIVE1): "Der Tooltip soll einen kurzen Scan auslösen, damit es ganz aktuell ist, und dabei müssten die Materialien ebenfalls aktuell sein
+ im Tooltip, wie der Wert selbst." Vorgabe mit Schutz: nur bei offenem AH; erst nach ~0,5 s Verweilen auf dem Item; je Item und je Material höchstens 1 Anfrage pro 60 s (Zwischenspeicher
+ mit Alter); Materialien des Items (Staub/Essenz/Splitter) als Waren-Suche mit-aktualisiert; niedrigste Priorität – gibt den Vorrang an Sniper/Wächter/Einkauf ab (Sniper-Code
+ NICHT ändern, nur selbst warten); Tooltip aktualisiert sich bei Antwort ("live vor x s"). Messzeile TT-LIVE (Anfragen/Min, Wartezeit, Sniper-Runden davor/danach). Nach dem Release.
  ENTSCHEID NUTZER 08:37: "Der Tooltip muss so aktuell sein wie Einkauf." -> Tooltip nimmt den jüngsten Preis, den AHS kennt (Live-Suche/Einkauf/Sniper/Preisprüfung vor Scan),
  mit Alter ('live vor x s' bzw. 'Scan vor x Min.'); Wert und Gewinn mit derselben Rechnung wie die Einkauf-Liste. Teil von Release-Punkt (4).
  NACHTRAG zu Release-Punkt (4) (Bild 08:33, 0.65.657, Gemusterte bronzene Armschienen): Liste Preis 6s90 (live) · Wert 9s92 · +3s02; Tooltip 'Günstigstes Angebot (Scan vor 6 Min.) 7s39',
