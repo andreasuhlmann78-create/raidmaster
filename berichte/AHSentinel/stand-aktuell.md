@@ -1,4 +1,4 @@
-# Stand 12.12.2026 06:40 · Version 0.65.653 veröffentlicht (DE-POOL1, Zip aa1bbe22)
+# Stand 12.12.2026 07:44 · Version 0.65.654 veröffentlicht (VOLLSCAN-ZU1, Zip 2883a438)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
@@ -7,6 +7,15 @@
   646 global nach Preis während der Suche + "n geholt, weitere werden geladen".
 - DE-ROI20: 645 (Stufe 20 % beim Entzaubern wirksam). 645/646 vom Supervisor angenommen (05:29, vorbehaltlich Spieltest).
 - DE-UEBERSICHT1 S1: 647 (Spalten wie Tooltip, Rechtsklick-Menü, Liste während der Suche; angenommen 05:47). S2+S4: 648 (ab 20 Stück je Stufe, Name Entzauber-Schnäppchen), 649 Wächter-Meldung mit neuem Namen, 650 S3 Markt › Entzaubern live (648 angenommen 06:04), 651 Variante im Namen -> DE-UEBERSICHT1 umgesetzt. Plan: berichte/AHSentinel/2026-12-12-0534-plan-de-uebersicht1.txt.
+
+## Neu seit 06:40
+- 653 DE-POOL1, 654 VOLLSCAN-ZU1 (+ Seiten-Scan halber Scan, LegacyAH-Reihenfolge, Testroutine T856/T620 Erwartungen nachgeführt).
+- SCHUTZ-REST2 (07:13) gilt: Testlauf > 15 Min. anhalten/eingrenzen, Zeit je Testblock im Bericht, 12 Sprachen nur bei Locale-Änderung.
+
+## Gerade in Arbeit / Reihenfolge (Supervisor 07:08)
+1. MARKT-SNIPER-MAX1 (Gold): Sniper-Knopf Markt › Entzaubern nimmt BuyPrediction-Weg (8s75) statt Lohnt bis (8s13) -> Grenze der Ansicht. Sniper-Dateien nicht ändern.
+2. "Suche läuft" >3 Min. belegen. 3. Stückzahl je Band aus Vollscan; MARKT-SNIPER1 Rechtsklick. 4. TT-STAPELWERT1+TT-PROZENT1 (+Bild 00:38), FEHLBESTAND-DE1, FARM.
+- Verdacht, zu messen: D:PlannedValue speichert je Entzauber-GRUPPE, DealValue ist aber je Item (gemessen/Korrektur) -> mögliche Ursache Liste/Tooltip-Abweichung.
 
 ## Halb / offen in Punkt 1 (EK-LIVE1)
 - iLvl->Stufe-Vorfilter in der Anfrage: erst messen (nie Treffer verlieren). Automatische Stückzahl für oberste 5 Zeilen: freigegeben nach Messung Sniper-Runden.
@@ -27,3 +36,4 @@ Danach: alle DE-Materialien Händlerpreis-Prüfung (00:26), SALVAGER1, VERKAUFSZ
 ## Wichtig zu wissen
 - WoW Forever = MODERNES AH (C_AuctionHouse). Arbeitsordner /tmp/claude-0/ahsNNN, Patches gb/pekN.py. Tests ahs-tests-vorab (scenarios_new.lua s649–s655).
 - Startdatei unverändert (md5 7594111d). Sniper/Wächter/Seller-Dateien unverändert seit 0.65.638.
+

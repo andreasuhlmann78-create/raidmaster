@@ -1,0 +1,27 @@
+AHSentinel 0.65.654 – VOLLSCAN-ZU1 (Befund HOCH: AH zu während des Einlesens galt als vollständiger Scan) – umgesetzt, zur Prüfung
+Zeit 07:44 (Europe/Zurich, 12.12.). Auf 0.65.653 aufgebaut. Startdatei unverändert. Zip md5 2883a438. addon_check OK.
+SCHUTZ-REST1: (1) Datei-Abgleich gegen announce 0.65.653: AHAnalyzerPro, toc, CHANGELOG EN/DE, LegacyAH, Locale + 9 Sprachen, TestRoutine, Vollscan – sonst nichts (SN-Dateien, Buy, DEBuy, Disenchant, MarketCore byte-gleich; Startdatei 7594111d). (2) Abnehmer: alle Szenarien mit Vollscan/Seiten-Scan (StartFullScan, FullScan, T.scan) = 237 Szenarien + smoke_all: 235 PASS, 5 FAIL (siehe unten).
+ (3) Ladetest + addon_check OK. (4) s662/s663 neu PASS, Gegenprobe 0.65.653: s662 FAIL 4, s663 FAIL 2. (5) Gold/Kauf nicht berührt; Daten: ein Teil-Scan überschreibt jetzt
+ KEINE Daten mehr (Vollscan) bzw. gilt als halber Scan (Seiten-Scan). (6) kein Gesamttest.
+Ursache BELEGT (Code 0.65.653): Vollscan.lua – das AUCTION_HOUSE_CLOSED-Ereignis wurde in der Lese-Phase ignoriert ("if not run or run.reading then return end"); ReadPortion
+ übersprang Zeilen ohne Daten still; danach Finish wie vollständig. Seiten-Scan: A:SetAHOpenState(false) -> FinishScan(Ergebnisse > 0) OHNE "halb".
+Neu: (1) Vollscan merkt das Schliessen auch beim Einlesen (run.closedWhileReading); ReadPortion zählt Zeilen ohne Daten (r.invalid, erste Stelle). Nach dem Lesen:
+ AH zu UND mehr als max(5, 1 %) Zeilen ohne Daten -> nichts übernehmen, alte Daten und "letzter Scan" bleiben, Meldung "Vollscan fehlgeschlagen – nichts übernommen. Scan
+ unvollständig – AH geschlossen nach x von n Auktionen, Daten nicht übernommen." Entscheid (Vorgabe 1 "je nach Messung"): NICHT als Teil-Scan übernehmen – ein Vollscan
+ ersetzt die Item-Daten ganz (Track/Digest je Item), ein Rest-Teil würde fehlende Items wie "weg" aussehen lassen; die alten Daten sind besser als ein halber Ersatz.
+ AH zu, aber alle Zeilen da (Client hatte die Liste schon) -> normal übernehmen (Test s662 Teil 2).
+ (2) Messzeile VOLLSCAN je Einlesen: "Einlesen: n Zeilen · gültig g · ohne Daten u (erste bei i) · AH beim Ende offen|zu" (Verdacht, zu messen: ab welcher Zeile der
+ Client nach dem Schliessen nichts mehr liefert).
+ (3) Seiten-Scan: AH zu mitten im Scan -> FinishScan(…, halb): bestehender Weg "Scan unvollständig: gefundene Preise sind gespeichert, fehlende Items gelten nicht als weg."
+Weiter: SPIELTEST 06:38 (Stückzahl je Band genau aus dem Vollscan), 06:39 ("Suche läuft" belegen), 06:37 Sicherheit-Text; dann TT-STAPELWERT1/TT-PROZENT1.
+Rote Tests im Abnehmerlauf (SCHUTZ-REST2 d) – alle 5 auch auf 0.65.653 rot (Gegenprobe), also NICHT durch 654:
+ - T856 (WACH-1) in s42/s42b/s88/s272: Erwartung veraltet seit 0.65.647 (DE-UEBERSICHT1 S1: Einkauf rechnet je Zeile den Tooltip-Wert -> 2 + 6 = 8 Rechnungen; Wächter bleibt 2).
+ - T620 in s272: Erwartung veraltet seit 0.65.645 (DE-ROI20: gewählte Stufe 20 % gilt -> Lohnt bis = Wert / 1,2 = 833 statt 769).
+   Beide Erwartungen in TestRoutine.lua angepasst (begründet im Code); s42/s42b/s88 danach PASS. Mein Versäumnis: bei 645/647 die Testroutine nicht mitgeprüft.
+ - T647 (Tempo Heute ≤ 8 ms) in s272: Zeitmessung im Nachbau unter Last, auf 653 genauso – Verdacht, zu messen (im Client).
+ - s274 Zeitüberschreitung: auf 653 genauso (900 s) – langsames Szenario, kein Bezug zu 654.
+Zusätzlich gefunden + behoben (12 Sprachen): s663 war je nach Sprache rot – Ursache BELEGT: Reihenfolge der Ereignis-Empfänger ist nicht festgelegt; LegacyAH räumte bei
+ AUCTION_HOUSE_CLOSED die gesammelten Seiten weg, bevor der Hauptteil den halben Scan abschloss -> "Scan ohne Ergebnis". Fix: LegacyAH schliesst zuerst ab (A:SetAHOpenState,
+ zweiter Aufruf tut nichts), dann aufräumen. s663 4× in 12 Sprachen PASS (vorher 5/12); 29 Legacy-Szenarien + smoke_all PASS.
+Zeit je Testblock: Abnehmer 237+smoke 2348 s (zu lang, ab jetzt eingegrenzt) · Gegenprobe 653 s42/s88 108 s, s272/s274 900 s · Testroutine 654 222 s · Legacy 29+smoke 255 s ·
+ Sprachen s662/s663 12× je ~6 s · addon_check 118 s.
