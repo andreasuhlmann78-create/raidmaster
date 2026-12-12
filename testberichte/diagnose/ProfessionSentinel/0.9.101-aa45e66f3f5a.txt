@@ -1,0 +1,42 @@
+forever 1.60.1 71346|16001|2026-12-12 22:48
+ProfessionSentinel 0.9.101 – Diagnose-Protokoll · 12.12.2026 22:48
+Client forever 1.60.1 (71346) · Interface 16001 · Sprache deDE
+Sitzungen: 151 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=gold, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 123 angefragt, 149 ausgeführt
+  Langsamste Wege dieser Sitzung: Neuaufbau (Teil) 16.7 ms! ×1273 · Aufgabe heute 15.8 ms ×4136 · Aufgabe alarm-preise 6.0 ms ×20 · Alles neu (erster Teil) 5.9 ms ×43 · Aufgabe rezepte-api 1 4.9 ms ×71 · Aufgabe alarm 3.7 ms ×2 · Berufswechsel (sofort) 3.4 ms ×5 · Lebenslinien im Berufsfenster 0.7 ms ×43
+  Hintergrund-Aufgaben: alarm ×2, Teil max 3.7 ms · alarm-preise ×10, Teil max 6.0 ms · heute ×70, Teil max 15.8 ms · rezepte-api 1 ×71, Teil max 4.9 ms · treffer ×1, Teil max 0.0 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 65: 103 neu, 0 gemerkt · Lauf 66: 103 neu, 0 gemerkt · Lauf 67: 103 neu, 0 gemerkt · Lauf 68: 0 neu, 103 gemerkt · Lauf 69: 0 neu, 103 gemerkt · Lauf 70: 0 neu, 103 gemerkt
+  WorthUpTo vergessen: 21:57:08 ledger (103 Antworten) · 21:59:13 ledger (103 Antworten) · 21:59:16 ledger (84 Antworten) · 21:59:18 Händler: Kauf/Verkauf (19 Antworten) · 21:59:19 ledger (44 Antworten) · 22:13:55 ledger (257 Antworten) · 22:16:51 ledger (103 Antworten) · 22:19:12 ledger (109 Antworten)
+  WorthUpTo ohne Antwort (nil, nach 10 Min. neu gefragt): Item 250326, Item 2460, Mojowahnsinn der Gurubashi, Item 215162, Item 213372, Item 250326, Item 2460, Mojowahnsinn der Gurubashi, Item 215162, Item 213372
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (22, neueste zuerst, höchstens 200)
+[12.12. 22:48:39] AUFBAU ×533, diese Sitzung 59 direkt · 533 Anfragen · Summe je Aufbau 138.9 ms (höchste), längstes Bild 16.7 ms (letzter Aufbau 1 Bilder) (zuletzt 0.0 ms) (v0.9.101)
+[12.12. 22:23:25] AUFBAU ×204, diese Sitzung 14 Heute herstellen · 295 Anfragen · Summe je Aufbau 45.3 ms (höchste), längstes Bild 11.8 ms (letzter Aufbau 3 Bilder) (zuletzt 15.2 ms) (v0.9.101)
+[12.12. 22:23:24] AUFBAU ×24, diese Sitzung 3 Gold je Stunde · 28 Anfragen · Summe je Aufbau 7.8 ms (höchste), längstes Bild 5.0 ms (letzter Aufbau 2 Bilder) (v0.9.101)
+[12.12. 22:07:01] AUFBAU ×604, diese Sitzung 7 TRADE_SKILL_SHOW · 1949 Anfragen · Summe je Aufbau 125.1 ms (höchste), längstes Bild 11.2 ms (letzter Aufbau 11 Bilder) (zuletzt 55.1 ms) (v0.9.101)
+[12.12. 22:00:23] AUFBAU ×439, diese Sitzung 11 Scan · 452 Anfragen · Summe je Aufbau 58.5 ms (höchste), längstes Bild 12.8 ms (letzter Aufbau 1 Bilder) (zuletzt 3.6 ms) (v0.9.101)
+[12.12. 21:59:57] AUFBAU ×1111, diese Sitzung 21 TRADE_SKILL_LIST_UPDATE · 1718 Anfragen · Summe je Aufbau 48.1 ms (höchste), längstes Bild 15.3 ms (letzter Aufbau 1 Bilder) (zuletzt 1.0 ms) (v0.9.101)
+[12.12. 21:59:55] LANGSAM ×7, diese Sitzung 1 Neuaufbau (Teil) · 16.7 ms (v0.9.101)
+[12.12. 21:59:55] LANGSAM ×7, diese Sitzung 1 UI:Aufbau (Teil) · 16.7 ms (v0.9.101)
+[12.12. 21:55:18] AUFBAU ×41, diese Sitzung 5 Rezept-Alarm · 45 Anfragen · Summe je Aufbau 15.3 ms (höchste), längstes Bild 10.0 ms (letzter Aufbau 1 Bilder) (zuletzt 1.2 ms) (v0.9.101)
+[12.12. 20:54:44] AUFBAU AHSentinel:scan · 1 Anfragen · Summe je Aufbau 129.1 ms (höchste), längstes Bild 9.6 ms (letzter Aufbau 156 Bilder) (v0.9.101)
+[11.12. 16:21:52] AUFBAU ×45, diese Sitzung 0 Herstellen fertig · 71 Anfragen · Summe je Aufbau 18.3 ms (höchste), längstes Bild 7.5 ms (letzter Aufbau 1 Bilder) (zuletzt 0.1 ms) (v0.9.101)
+[06.12. 12:04:23] AUFBAU ×13, diese Sitzung 0 AHSentinel:ledger · 15 Anfragen · Summe je Aufbau 62.9 ms (höchste), längstes Bild 6.2 ms (letzter Aufbau 85 Bilder) (v0.9.101)
+[06.12. 12:00:01] KLICK ×10, diese Sitzung 0 Himmelblauer Farbstoff · Zauber 1249630 · RecipeID 1249630 · Liste · ausgewählt: ja · 1.2 ms (zuletzt 1.0 ms) (v0.9.101)
+[03.12. 21:00:19] AUFBAU Warteschlange · 1 Anfragen · 61.8 ms (v0.9.100)
+[28.11. 22:55:18] KAUF Eiskalte Milch · gewünscht 20 · gekauft 20 · 5s
+[28.11. 22:55:08] KAUF Eiskalte Milch · gewünscht 30 · gekauft 30 · 7s 50c
+[28.11. 22:54:20] KAUF Scharfe Gewürze · gewünscht 9 · gekauft 9 · 3s 60c
+[28.11. 22:54:13] KAUF ×2 Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[28.11. 21:14:27] KLICK ×4 Elixier der großen Stärke · Zauber 11472 · RecipeID 11472 · Liste · ausgewählt: ja · 5.0 ms (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms
