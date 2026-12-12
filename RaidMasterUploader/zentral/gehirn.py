@@ -102,8 +102,10 @@ _KV = re.compile(rb'\["([a-z]+)"\] = ([^,\n]*)')
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 # Eigene Daten
 # ---------------------------------------------------------------------------------------------------------------------------------------------
-def lies_history(data: bytes) -> dict[int, list[tuple[int, int, int]]]:
-    """{id: [(t, p, q), …] aufsteigend} aus AHSentinelDB.data[id].history. Ohne unbestätigte Einträge (u = true/1) und ohne p ≤ 0; q fehlt -> -1 (unbekannt)."""
+def lies_history(data: bytes, ohne: set | None = None) -> dict[int, list[tuple[int, int, int]]]:
+    """{id: [(t, p, q), …] aufsteigend} aus AHSentinelDB.data[id].history. Ohne unbestätigte Einträge (u = true/1) und ohne p ≤ 0; q fehlt -> -1 (unbekannt).
+    ohne = Scan-Zeiten, deren Einträge wegfallen (VOLLSCAN-ZU1: Teil-Scans, siehe teilscans)."""
+    ohne = ohne or set()
     data = data.replace(b"\r\n", b"\n")
     i = data.find(b'["data"] = {')
     if i < 0:
@@ -120,7 +122,7 @@ def lies_history(data: bytes) -> dict[int, list[tuple[int, int, int]]]:
                 q = int(kv[b"q"]) if kv.get(b"q", b"").strip() not in (b"", b"nil") else UNBEKANNT_MENGE
             except (KeyError, ValueError):
                 continue
-            if p > 0:
+            if p > 0 and t not in ohne:
                 rows.append((t, p, q))
         if rows:
             out[int(m.group(1))] = sorted(rows)
@@ -693,7 +695,17 @@ class Gehirn:
         if (alt_meta.get("scan_shas") == scan_shas and alt_meta.get("tabelle_stand") == stand and alt_meta.get("stufe") == 4
                 and alt_meta.get("an_regel") == AN_REGEL and alt_meta.get("b3_werte") == b3_kurz(b3)):
             return "nichts"                                                   # gleiche Lage -> nichts neu (GEHIRN-SPRUNG1)
-        hist = zusammen([lies_history(gzip.decompress(self.api.blob_text(sha))) for sha in scan_shas])
+        hists, teil_zeiten, teil_offen = [], set(), 0
+        for sha in scan_shas:
+            roh = gzip.decompress(self.api.blob_text(sha))
+            ts, offen = eigen.teilscans(roh)                                        # VOLLSCAN-ZU1: Teil-Scans nicht als Markt werten
+            teil_zeiten |= ts
+            teil_offen += offen
+            hists.append(lies_history(roh, ts))
+        hist = zusammen(hists)
+        if teil_zeiten or teil_offen:
+            self.log(f"Gehirn: VOLLSCAN-ZU1 – {len(teil_zeiten)} Teil-Scan(s) ausgelassen"
+                     + (f", {teil_offen} nicht zuordenbar (bleiben drin)" if teil_offen else "") + ".")
         unpl = set(aktivitaet.unplausibel(table))
         journal = {"format": 1, "runden": {}}
         if vfiles.get(JOURNAL):
@@ -734,7 +746,7 @@ class Gehirn:
         aufk = sum(1 for i, t in table.items() if aufkauf(t, v24.get(i), unpl, i))
         meta = {"format": 1, "stufe": 4, "stufe_3b": p.get("stufe_3b"), "stufe_3c": p.get("stufe_3c"), "median24_items": len(m24),
                 "vor24_items": len(v24), "aufkauf_jetzt": aufk,
-                "b3_werte": b3_kurz(b3), "b3_herkunft": b3_von, "scan_shas": scan_shas, "scans": len(scan_shas),
+                "b3_werte": b3_kurz(b3), "b3_herkunft": b3_von, "scan_shas": scan_shas, "scans": len(scan_shas), "teilscans": len(teil_zeiten), "teilscans_offen": teil_offen,
                 "history_neueste": max((r[-1][0] for r in hist.values()), default=0), "tabelle_stand": stand, "gerechnet": int(self.clock()),
                 "items": len(items), "bytes": len(text.encode("utf-8")), "an": an, "modus": modus, "an_regel": AN_REGEL, "grund": grund,
                 "pruefung": p,

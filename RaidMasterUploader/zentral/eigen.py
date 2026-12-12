@@ -20,6 +20,7 @@ from __future__ import annotations
 import gzip
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -36,6 +37,70 @@ MAX_JE_LAUF = 2
 ABSTAND_MAX = 7200
 TOP = 300
 ZEILEN_MAX = 500
+
+
+TEILSCAN_GRENZE = 0.01      # VOLLSCAN-ZU1 (Supervisor 12.12.2026 08:08): gelesen − gültig > 1 % von gelesen = Teil-Scan (AH während des Einlesens zu)
+_E = re.compile(rb'\{\n((?:\["[a-z]+"\] = [^\n]*\n)*)\}')
+_KV = re.compile(rb'\["([a-z]+)"\] = ([^,\n]*)')
+_M1D = re.compile(rb'\["m1d"\] = \{\n((?:"[^"\n]*",?\n)*)\}')
+
+
+def _block(data: bytes, start: int) -> bytes:
+    """Text des Lua-Blocks, dessen "{" bei start steht (Klammern gezählt, Texte in "…" übersprungen)."""
+    tiefe, i, n = 0, start, len(data)
+    while i < n:
+        c = data[i]
+        if c == 34:                                                           # "
+            i += 1
+            while i < n and data[i] != 34:
+                i += 2 if data[i] == 92 else 1
+        elif c == 123:
+            tiefe += 1
+        elif c == 125:
+            tiefe -= 1
+            if tiefe == 0:
+                return data[start:i + 1]
+        i += 1
+    return b""
+
+
+def teilscans(data: bytes) -> tuple[set[int], int]:
+    """VOLLSCAN-ZU1: Zeiten der Vollscans, die AHSentinel als Teil-Scan gespeichert hat (AH während des Einlesens geschlossen).
+    Erkennung: fullScan.m1d-Zeile "gelesen;gültig;…" mit gelesen − gültig > TEILSCAN_GRENZE · gelesen. Zuordnung zur Scan-Zeit über scanLog
+    (Eintrag mit replicate und entries = gültig, eindeutig). Rückgabe (Zeiten, nicht zuordenbare Teil-Scans). Ohne m1d/scanLog: (leer, 0)."""
+    data = data.replace(b"\r\n", b"\n")
+    m = _M1D.search(data)
+    if not m:
+        return set(), 0
+    teil = []
+    for z in re.findall(rb'"([^"\n]*)"', m.group(1)):
+        f = z.split(b";")
+        try:
+            gelesen, gueltig = int(f[0]), int(f[1])
+        except (IndexError, ValueError):
+            continue
+        if gelesen > 0 and gelesen - gueltig > TEILSCAN_GRENZE * gelesen:
+            teil.append(gueltig)
+    if not teil:
+        return set(), 0
+    je_gueltig: dict[int, list[int]] = {}
+    i = data.find(b'["scanLog"] = {')
+    if i >= 0:
+        for e in _E.findall(_block(data, data.index(b"{", i))):
+            kv = dict(_KV.findall(e))
+            try:
+                if kv.get(b"replicate", b"").strip() == b"true":
+                    je_gueltig.setdefault(int(kv[b"entries"]), []).append(int(kv[b"t"]))
+            except (KeyError, ValueError):
+                continue
+    zeiten, offen = set(), 0
+    for g in teil:
+        ts = je_gueltig.get(g) or []
+        if len(ts) == 1:
+            zeiten.add(ts[0])
+        else:
+            offen += 1
+    return zeiten, offen
 
 
 def ist_scan(path: str) -> bool:
@@ -88,6 +153,7 @@ def b1(scan_t: int, own: tuple, stand: int, rows: dict, unpl: set | None) -> dic
 class Eigen:
     def __init__(self, api, log=print, tmpdir: str | None = None):
         self.api, self.log, self.tmpdir = api, log, tmpdir
+        self._teil: set = set()
 
     def lauf(self) -> str:
         """Rückgabe: nichts (keine neuen Scans) / kein_verlauf / gerechnet."""
@@ -123,6 +189,10 @@ class Eigen:
                 continue
             t = int(own[0])
             bekannt.add(t)
+            if t in self._teil:                                               # VOLLSCAN-ZU1: Teil-Scan nie gegen AHledger vergleichen
+                doc["zeilen"].append({"scan": t, "stand": None, "grund": "Teil-Scan (VOLLSCAN-ZU1)"})
+                neue_zeilen += 1
+                continue
             nah = [s for s in staende if abs(s - t) <= ABSTAND_MAX and vfiles.get(verlauf.pfad(s))]
             if not nah:
                 doc["zeilen"].append({"scan": t, "stand": None, "grund": "kein Verlauf-Stand ≤ 2 Std."})
@@ -146,6 +216,7 @@ class Eigen:
 
     def _lesen(self, sha: str):
         data = gzip.decompress(self.api.blob_text(sha))
+        self._teil = teilscans(data)[0]
         fd, path = tempfile.mkstemp(suffix=".lua", dir=self.tmpdir)
         try:
             with os.fdopen(fd, "wb") as f:
