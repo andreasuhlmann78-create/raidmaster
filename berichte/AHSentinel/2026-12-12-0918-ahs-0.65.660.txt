@@ -1,0 +1,16 @@
+AHSentinel 0.65.660 – Release-Punkt (4) Teil 2: eine erklärte Gewinnzahl je Kauf + Sicherheit-Text – umgesetzt, zur Prüfung
+Zeit 09:18 (Europe/Zurich, 12.12.). Auf 0.65.659 aufgebaut. Zip md5 85cc030a. addon_check OK. Startdatei unverändert.
+Ursache BELEGT (Code 0.65.659 + Test s670 Gegenprobe): DEB:Next/OnPurchaseResult zählten "erwartet" = profit aus DB:Judge = Kaufgrenze ("lohnt bis") − Preis, also nur den
+ Abstand zur Grenze; die Liste zeigt seit 647 Gewinn = Wert (D:DealValue netto, wie Tooltip) − Preis. Daher Liste "+3s37" und Kopf "erwartet +82c". Gegenprobe 659: erwartet 6835
+ statt 8594 (= Wert − Preis der Zeile).
+Neu: (1) DEBuy: erwartet = Wert − Preis (top.worth aus der Liste), Sitzungssumme ebenso; Kauf-Meldung "Kauf gesendet: X für P (erwartet +G = Wert W − Preis; Kaufgrenze L)".
+ Kauf-Entscheid unverändert (Judge, nur bis "lohnt bis"). Ohne Wert (Wächter-Weg) alter Text.
+ (2) DB:LimitWhy: "Lohnt bis = Wert ÷ (1 + Stufe %)"; liegt die Grenze tiefer, Zeile "dazu x Sicherheitsabschlag (wenige eigene Messungen, Materialpreis-Risiko) -> L"
+ (= MK:LimitFromNet: SafetyMargin, Halte-Risiko, Obergrenze Anteil). Im Zeilen-Tooltip der Entzauber-Liste mit "Gewinn = Wert − Preis".
+ Beispiel Bild 07:44: Wert 10s41, Stufe 20 % -> 8s68; lohnt bis 7s97 -> "dazu 71c Sicherheitsabschlag".
+ (3) Markt: "Sicherheit: niedrig" -> "Sicherheit der Preisdaten dieses Items: niedrig" (MV:Safety = A:IsReliable des Items, nicht die Ausbeute) – Spieltest 06:37.
+Tests (angepasst, begründet): TestRoutine T231 – Wert per D:DealValue 10s gestellt (wie Kaufgrenze), Summe bleibt +12s; s512 sucht den neuen Sicherheit-Text.
+SCHUTZ-REST: Datei-Abgleich gegen announce 659: DEBuy, UI_Buy, UI_MarketView, TestRoutine, Locale + 9 Sprachen (5 Texte), CHANGELOG EN/DE, toc, Version – sonst nichts.
+ Abnehmer: 56 Einkauf + 25 Entzauber-Einkauf + 58 Markt + s670 + Testroutine + smoke_all = 142 PASS (170 s + Nachlauf s42/s512); 12 Sprachen s670/s512 PASS.
+ Gold: nur Anzeige/Zählung; Kaufgrenze und Kaufweg unverändert.
+Release-Punkte (1)–(4) damit umgesetzt. Offen: Materialien beim AH-Öffnen nur für aktuelle Wege (Supervisor 09:05) nach Messung TT-LIVE; Release-Spieltest.

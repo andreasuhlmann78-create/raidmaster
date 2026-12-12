@@ -1,4 +1,4 @@
-# Stand 12.12.2026 08:58 · Version 0.65.659 veröffentlicht (TT-LIVE1, Zip 8eebb97c)
+# Stand 12.12.2026 09:18 · Version 0.65.660 veröffentlicht (eine Gewinnzahl, Zip 85cc030a)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
@@ -13,7 +13,7 @@
 - SCHUTZ-REST2 (07:13) gilt: Testlauf > 15 Min. anhalten/eingrenzen, Zeit je Testblock im Bericht, 12 Sprachen nur bei Locale-Änderung.
 
 ## Gerade in Arbeit / Reihenfolge (Supervisor 07:08)
-0. RELEASE-PLAN: (1) 657, (2) 657, (3) 658, (4a) TT-LIVE1 659 umgesetzt. Jetzt (4b) eine erklärte Gewinnzahl je Kauf (+ Mat-Vorabholen 2 Min. nach Messung). Entscheid 08:42: kein Gesamttest, nur Geändertes testen.
+0. RELEASE-PLAN: (1) 657, (2) 657, (3) 658, (4a) TT-LIVE1 659, (4b) Gewinnzahl 660 umgesetzt -> Release-Spieltest; Mat-Vorabholen nur für aktuelle Wege nach Messung. Entscheid 08:42: kein Gesamttest, nur Geändertes testen.
 0a. NUTZUNG KNAPP (08:23): nur DE-MAUSRAD1 + VOLLSCAN -> 657 erledigt. Gesamttest + CurseForge im nächsten Nutzungsfenster (Release-Plan Supervisor).
 0b. VOLLSCAN-ZU2 in 656 (Grundlinie aus letzten Scans, Sperre auch ohne Schliess-Ereignis). 654/655 angenommen 07:59.
 1. MARKT-SNIPER-MAX1 umgesetzt in 655 (Knopf + Empfehlung = lohnt bis der Zeile). Vorschlag offen: Formular-Vorbelegung/Warnung in Sniper-Dateien (Freigabe nötig).
