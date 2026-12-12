@@ -533,6 +533,10 @@ def lua_syntax_error(src: str, name: str):
 _PUBLISHED = None
 
 
+# Zurückgenommene download/-Versionen (je Eintrag Entscheid des Nutzers): zählen bei "Version niedriger" nicht als stabil veröffentlicht
+ZURUECKGENOMMEN = {"ahsentinel": {"0.65.638"}}     # CF-638-ZURÜCK, Nutzer 11.12.2026 21:37 ("nein sicher nicht"), zurückgenommen 21:45 (a6a3895b)
+
+
 def published_versions():
     global _PUBLISHED
     if _PUBLISHED is not None:
@@ -798,7 +802,10 @@ def check_zip(path, shared_ref=None, dev_max=None):
             top = higher[-1]
             # GS-Hinweis 15.11. 20:25: CurseForge-Addons liegen bis 18:00 absichtlich mit der älteren Zip in download/,
             # während Discord (announce/) schon die neue hat – das ist gewollt, kein FEHLER
-            only_discord = all(known[v] <= {"Discord (announce/)"} for v in higher)
+            # CF-638-ZURÜCK (Entscheid des Nutzers 11.12.2026 21:37, Rücknahme 21:45): ausdrücklich zurückgenommene download/-Versionen zählen wie
+            # Discord-Versionen – sonst schlug jede spätere Prüfung fälschlich an (Lauf 12.12. 00:49). Nur hier eingetragene Versionen, sonst bleibt FEHLER.
+            zurueck = ZURUECKGENOMMEN.get(zaddon.lower(), set())
+            only_discord = all(known[v] <= {"Discord (announce/)"} or v in zurueck for v in higher)
             # DL-ABN 27.11.2026 (Uploader 2.3.29+: download/ = stabil, wird bei allen Mitspielern automatisch installiert):
             # für ALLE Addons liegt download/ absichtlich hinter Discord, bis der Supervisor die neuere Version annimmt
             if not from_announce and path.parent.name == "download" and only_discord:

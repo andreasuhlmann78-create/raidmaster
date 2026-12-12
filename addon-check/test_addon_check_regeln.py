@@ -249,6 +249,11 @@ with tempfile.TemporaryDirectory() as d:
               not any(l == "FEHLER" and "NIEDRIGER" in t for l, t in r) and any(l == "WARNUNG" and "DL-ABN" in t for l, t in r))
         r = a.check_zip(make_zip(dl, "ProbeGit", "1.0.1", {"Core.lua": "local x = 1\n"}))
         check("CF-Addon, höhere Version schon in download/ -> weiter FEHLER", any(l == "FEHLER" and "NIEDRIGER" in t for l, t in r))
+        zr = a.ZURUECKGENOMMEN
+        a.ZURUECKGENOMMEN = {"probegit": {"1.0.2"}}
+        r = a.check_zip(make_zip(dl, "ProbeGit", "1.0.1", {"Core.lua": "local x = 1\n"}))
+        check("zurückgenommene download/-Version (CF-638-ZURÜCK) -> nur Warnung", not any(l == "FEHLER" and "NIEDRIGER" in t for l, t in r))
+        a.ZURUECKGENOMMEN = zr
         r = a.check_zip(make_zip(d, "ProbeCF", "1.0.1", {"Core.lua": "local x = 1\n"}))
         check("CF-Addon ausserhalb download/ -> weiter FEHLER", any(l == "FEHLER" and "NIEDRIGER" in t for l, t in r))
     finally:
