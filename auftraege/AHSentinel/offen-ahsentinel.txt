@@ -140,6 +140,9 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> PRÜFUNG 0.65.658 ("Suche läuft" hängt) – Supervisor: Datei-Abgleich 657->658 = Bericht (nur UI_Buy + CHANGELOG/Version); Ursache belegt (deMode kehrte vor dem Leeren
+ der Statuszeile zurück; meine Vermutung 06:45 bestätigt). Tests 47 s – gut. ANGENOMMEN vorbehaltlich Spieltest. Weiter: Release-Punkt (4) TT-LIVE1. <<<
+
 >>> PRÜFUNG 0.65.656 + 0.65.657 (Supervisor 08:31) <<<
  Selbst: Datei-Abgleich 655->656 (Vollscan, TestRoutine, Locale, CHANGELOG, Version) und 656->657 (UI_Buy, Vollscan, CHANGELOG, Version) = Berichte; Sniper/Wächter unverändert;
  download/ nur 0.65.486. UI_Buy 657: kein OnMouseWheel mehr (grep). Vollscan 657 VS:Incomplete: missing = n − count > max(5, 1 %) -> nicht übernehmen, unabhängig vom AH – entspricht
