@@ -1,0 +1,47 @@
+Bericht RaidMaster-Sitzung · 12.12.2026 · VOLLSCAN-ZU1 – Teil-Scans nicht als Markt werten (Hinweis Supervisor 12.12. 08:08)
+Status: umgesetzt, zur Prüfung. Prüfzweig pruefung/teilscan, Stand a26dacc4 (Basis main e6378e1f). main unverändert.
+
+1) Was die Cloud bisher mit einem Teil-Scan machte (belegt am Upload 12.12. 08:06)
+- Fehlende Items zählten NICHT als "weg": Das Gehirn liest je Item die eigene history; ein Item ohne Eintrag behält einfach ältere Werte.
+- ABER die Einträge der gelesenen Items gingen mit falschen Werten ins Gehirn (Prior mit Gewicht w) und in eigen.json:
+  Teil-Scan 1797059092 gegen den Scan 32 Min. davor (gleicher Rechner): 6932 Items, p höher bei 33,9 %, tiefer bei 0,0 %, Median Menge 0,775.
+  Zum Vergleich: normale Scan-Paare desselben Tages p höher 4,5–6,0 %, tiefer 6,5–10,4 %, Median Menge 1,000.
+  -> Bei einem Teil-Scan fehlen die günstigeren Angebote, also steigt der eigene Preis und sinkt die Menge.
+- eigen.json enthält schon eine Zeile für 1797059092 (verglichen gegen Stand 1797058396). Ich lasse sie stehen (Daten des Jobs). Neue Teil-Scans
+  bekommen ab dem Einsetzen die Zeile mit Grund.
+
+2) Erkennung (wie vom Supervisor vorgegeben, nur Zahlen)
+- fullScan.m1d (letzte 10 Vollscans je Datei): "gelesen;gültig;…". Teil-Scan, wenn gelesen − gültig > 1 % von gelesen.
+- Trennung in den 40 m1d-Zeilen der 4 aktuellen Uploads: 37 Zeilen 0,000–0,007 % fehlend, 3 Zeilen 8,2 %, 23,7 %, 28,4 %. Die Grenze 1 % liegt
+  weit zwischen beiden Gruppen.
+- Zeit des Scans: scanLog-Eintrag mit replicate = true und entries = gültig, nur bei eindeutigem Treffer. Kein oder mehrdeutiger Treffer ->
+  bleibt drin und wird gezählt ("nicht zuordenbar"). In den aktuellen Uploads: 0.
+- Gefunden: 3 Teil-Scans – 1797024317 (28,4 % fehlend, anderer Rechner), 1797027215 (8,2 %), 1797059092 (23,7 %).
+  Signatur 1797027215: p höher 11,7 %, tiefer 0,0 %, Median Menge 0,966. Bei 1797024317 ist sie weniger deutlich (höher 18,2 %, tiefer 27,6 %,
+  Menge 0,818), weil nur ein Scan eines anderen Rechners 2,3 Std. davor zum Vergleich da ist.
+- Grenze (Verdacht, zu messen): m1d hält nur 10 Scans je Datei; ältere Teil-Scans in der 14-Tage-history kann die Cloud nicht erkennen.
+  Abhilfe gehört zu VOLLSCAN-ZU1 bei AHS (Teil-Scan gar nicht erst als vollständig speichern).
+
+3) Änderung
+- eigen.teilscans(data) -> (Zeiten, nicht zuordenbar).
+- gehirn.lies_history(data, ohne) lässt Einträge dieser Zeiten weg, und zwar je Datei vor dem Vereinigen. Nach dem Filter bleibt für keine der
+  3 Zeiten ein Eintrag aus einer anderen Datei übrig.
+- Protokollzeile "Gehirn: VOLLSCAN-ZU1 – n Teil-Scan(s) ausgelassen"; gehirn.json bekommt teilscans/teilscans_offen.
+- eigen.py: Teil-Scan -> Zeile {"stand": null, "grund": "Teil-Scan (VOLLSCAN-ZU1)"}, kein Vergleich.
+- Prüfstein: misst die Vorhersagen des Gehirns, wirkt also mit. Training und Wächter-Training lesen keine eigene history -> nicht betroffen.
+- Wirkung heute: 19'521 von 226'094 history-Einträgen fallen weg; 7398 Items verlieren Einträge, keines verliert alle eigenen Werte.
+- Tempo: Erkennung 59–88 ms je Datei (19,5–30,5 MB).
+
+4) Tests und Gegenproben
+- tests/test_teilscan.py (10): echter Fall 12.12.; Grenze genau 1 % (vollständig) gegen 1 % + 1 (Teil-Scan); nicht zuordenbar bleibt drin;
+  ohne Marke / LF; Klammer in Text; nur Vollscans mit replicate; lies_history ohne; Gehirn im Job
+  (Item 8: Teil-Scan -> 1900 "a", Gegenprobe vollständiger Scan -> 1511 "m"); eigen.py im Job (Teil-Scan nicht verglichen, voller Scan
+  verglichen 1,2).
+- Suite ohne __pycache__: 773 bestanden.
+- 7 Gegenproben, alle ROT: Grenze >= statt >; history ohne Filter; Gehirn gibt Zeiten nicht weiter; eigen vergleicht Teil-Scan;
+  Zuordnung nicht eindeutig; Text-Klammern gezählt; replicate nicht verlangt.
+
+5) Pin-Vorschlag (setzt die Prüf-Sitzung)
+- Nach Abnahme: cherry-pick -x a26dacc4 auf main, dann ahledger.yml (Gehirn + eigen.py laufen in zentral.py). Andere Pins bleiben.
+
+Danach weiter mit MARKT-HORDE-EU1 -> Plan c) -> PREIS-DB1 Schritt 3.
