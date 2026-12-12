@@ -189,7 +189,10 @@
  A:ParseGold (Zahl ohne Einheit nach g/s = nächstkleinere Einheit, nur 0–99, nach c -> nil; Rechnung nachgeprüft: "2s 42"=242, "2s42"=242, "1g 20"=12000);
  Ln:BudgetLeft gibt nil (sperrt nie), BudgetInfo nur Hinweis. Schutz je Kauf + deBuyMax bleiben. Hinweis: L7 wirkte auch auf Wächter-Flip-Hürde und Heute-Vorschläge
  – fällt dort ebenfalls weg (deckt sich mit "keine Grenzen für den Spieler"; Max/lohnt bis gelten weiter). Angenommen.
- NÄCHSTER SCHRITT: Release-Spieltest A/B/C + Punkt 5 laut Bericht 11:39, danach CurseForge NUR mit OK des Nutzers. <<<
+ NÄCHSTER SCHRITT: Release-Spieltest A/B/C + Punkt 5 laut Bericht 11:39, danach CurseForge NUR mit OK des Nutzers.
+ SPIELTEST 11:41–11:43 (noch 0.65.664): C teilweise bestanden – Knopf "Vollscan: wartet auf den Server …", "letzter Scan vor 59 Min." bleibt beim Warten und während
+ "Scan läuft …"; Ende "Scan fertig: 285785 Einträge, 7245 verschiedene Items (79.6 Sek.)", danach "letzter Scan vor 1 Min.", Knopf "Nächster Scan in 13:37" (≈ 15 Min. ✓).
+ Noch offen: C-Abbruchweg (AH verlassen -> "Nächster Vollscan möglich um hh:mm"), A und B mit 0.65.665. <<<
 
 >>> ENTSCHEID NUTZER 11:29 – KEINE TAGESGRENZEN FÜR DEN SPIELER ("ich will für mich als Spieler gar keine Grenzen … und wenn ich 1000g am Tag Sniper-Käufe mache"):
  Die Lern-Sperre "Stufe 2 L7" (Tagesbudget Entzaubern, solange Trefferquote < 60 %) und jede andere Tages-/Lern-Grenze dürfen Käufe des Spielers NICHT sperren
