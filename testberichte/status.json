@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-12T16:13:31Z",
+ "ausgewertet": "2026-12-12T17:58:45Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -172,7 +172,7 @@
      "art": "spiel",
      "wo": "Lua",
      "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-     "anzahl": 71022,
+     "anzahl": 64618,
      "versionen": [
       "0.9.66"
      ],
@@ -186,14 +186,14 @@
      "art": "spiel",
      "wo": "ADDON_ACTION_FORBIDDEN",
      "msg": "Invite()",
-     "anzahl": 7,
+     "anzahl": 4,
      "versionen": [
       "0.9.66"
      ],
      "clients": [
       "forever 1.60.1 (Interface 16001)"
      ],
-     "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:433: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:426>\n[C]: in function 'Invite'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/SlashCommands.lua]:1091: in function '?'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrameEditBox.lua]:271: in function 'ParseText'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrameEditBox.lua]:296: in function 'SendText'\n..."
+     "stack": null
     }
    ]
   },
@@ -409,7 +409,7 @@
    "art": "spiel",
    "wo": "Lua",
    "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-   "anzahl": 71022,
+   "anzahl": 64618,
    "versionen": [
     "0.9.66"
    ],
@@ -423,14 +423,14 @@
    "art": "spiel",
    "wo": "ADDON_ACTION_FORBIDDEN",
    "msg": "Invite()",
-   "anzahl": 7,
+   "anzahl": 4,
    "versionen": [
     "0.9.66"
    ],
    "clients": [
     "forever 1.60.1 (Interface 16001)"
    ],
-   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/GoldSentinelTest.lua]:433: in function <Interface/AddOns/AHSentinel/GoldSentinelTest.lua:426>\n[C]: in function 'Invite'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/SlashCommands.lua]:1091: in function '?'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrameEditBox.lua]:271: in function 'ParseText'\n[Interface/AddOns/Blizzard_ChatFrameBase/Shared/ChatFrameEditBox.lua]:296: in function 'SendText'\n..."
+   "stack": null
   },
   {
    "addon": "LevelPilot",
@@ -464,7 +464,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.618-a762e12cebbf.txt"
    },
    "BuffSentinel": {
-    "anzahl": 464,
+    "anzahl": 465,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt"
    },
    "GSMesstest": {
@@ -472,34 +472,34 @@
     "neueste": "testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt"
    },
    "GSSalvagerMess": {
-    "anzahl": 11,
+    "anzahl": 12,
     "neueste": "testberichte/diagnose/GSSalvagerMess/1.1-f94ba5ec4172.txt"
    },
    "GSSniperLog": {
-    "anzahl": 177,
+    "anzahl": 178,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt"
    },
    "GuildSentinel": {
-    "anzahl": 578,
+    "anzahl": 579,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt"
    },
    "LevelPilot": {
-    "anzahl": 467,
+    "anzahl": 468,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.42-e894895dac46.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 548,
+    "anzahl": 549,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 520,
+    "anzahl": 521,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 589,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797091076-339c06.json"
+    "anzahl": 590,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797097399-68265c.json"
    }
   }
  }
