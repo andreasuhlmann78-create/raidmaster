@@ -20,6 +20,13 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> PRÜFUNG 0.65.651 + 0.65.652 (Supervisor 12.12. 06:28) <<<
+ Selbst: Datei-Abgleich 650->651 (Buy.lua, CHANGELOG, Version) und 651->652 (DEBuy, Diag, Tooltip, UI_Buy, CHANGELOG, Version) = Berichte. Sniper/UI_Sniper/Watcher/UI_Watcher/
+ Seller unverändert, download/ nur 0.65.486. Buy.lua-Diff gelesen: nur VariantName + Name in ReadBrowse (Freigabe 20:51 gedeckt). 652 iLvl-Filter vor der Stufen-Zählung –
+ Ursache belegt. Beide ANGENOMMEN vorbehaltlich Spieltest. Hinweis: Wo der Name als Schlüssel dient (Favoriten, Sniper-Ziel per Name, Einkaufsliste, Suche nach Name),
+ muss weiter der GRUNDNAME/itemID gelten, nicht der Variantenname – kurz belegen (grep) und im nächsten Bericht nennen.
+ SPIELTEST 06:16 (3) Wert Liste/Tooltip: noch Verdacht – Messzeile DE-WERT-VERGLEICH; mit DE-POOL1 angleichen.
+
 >>> AUFTRAG DE-POOL1 – Entzauber-Chancen über alle Bänder (Entscheid Nutzer 12.12. 06:21; Supervisor 06:22) – direkt nach den Befunden SPIELTEST 06:16 <<<
  Nutzer: "auch wenn ich nur wenige Items aus dem Band entzaubert habe, haben wir Bänder, wo wir viele entzaubert haben … ist über die Bänder gesehen nicht ähnliche Dropchance?"
  Grundlage: Anteile (Staub/Essenz/Splitter) sind Spielregel je Qualität + Rüstung/Waffe, gleich über alle Stufenbänder; je Band ändern sich nur Material und Menge.
