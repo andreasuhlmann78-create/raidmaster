@@ -175,7 +175,11 @@
  Nur UI_Sniper-Eingabe (Parser) – Freigabe dafür nötig, Nutzer fragen; sonst Platzhalter "z. B. 2s42" klar.
  SPIELTEST 11:22: Punkt 6 bestanden – Ziel Seltsamer Staub max 2s, Budget 5s: Sniper bot nur 2 Stück an ("Kaufbar jetzt 2 Stück"), Kauf 2 × 1s98 = 3s96 (Chat, exakt),
  danach "2/20 · Budget 5s aufgebraucht", Rest 1s04, nächste Angebote "über Budget", KEIN Fenster, kein weiterer Kauf. Nach dem Release (Wort): "aufgebraucht" bei 1s04 Rest ->
- "Rest 1s04 reicht nicht für das nächste Stück". OFFEN im Spieltest: nur noch Punkt 5. <<<
+ "Rest 1s04 reicht nicht für das nächste Stück". OFFEN im Spieltest: nur noch Punkt 5.
+ SPIELTEST 11:25 Punkt 5 NICHT prüfbar: Klick "Nächstes kaufen" -> nichts (nur kurzer Ruckler), keine Meldung im Chat. Unten rot "Tagesbudget Entzaubern erreicht (0) – die
+ Trefferquote ist noch unter 60 %." BEFUND (vor dem Release, Anzeige): (1) Klick ohne jede Rückmeldung – bei Sperre im Chat/Statuszeile sagen, WARUM nicht gekauft wird;
+ (2) "erreicht (0)" ist irreführend -> "Tagesbudget 0 – Kauf gesperrt, solange die Trefferquote unter 60 % liegt (jetzt x %)"; (3) Knopf sichtbar gesperrt, solange gesperrt;
+ (4) Ruckler beim Klick messen (Diag). Belegen: seit welcher Version gilt die Sperre (Kauf 08:18 ging noch)? Ob die Sperre bleibt, entscheidet der Nutzer. <<<
 
 >>> ENTSCHEID NUTZER 10:45 – RELEASE-SCHLUSS: Materialpreise beim AH-Öffnen vorab holen (TT-LIVE1 Rest) wird auf NACH dem Release verschoben. Nach TT-STIMMT1 ist vor dem
  Release nichts mehr offen -> Version veröffentlichen (nur announce/), Bericht, dann Release-Spieltest des Nutzers (Liste im Bericht: was geändert seit 0.65.656 und was im
