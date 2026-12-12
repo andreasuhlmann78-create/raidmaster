@@ -192,7 +192,8 @@
  NACHTRAG Supervisor 11:56 (Code 665 gelesen): B:Search setzt detail = nil und startet neu (Zwischenspeicher nur 30 s); DEB:Next lädt nur einmal die Angebote des Teils
  (B:Open), kein Dauer-Suchen. Die 2 Einträge passen zum Markt: Azurblaue weg (anderer Käufer), Pfadfinder gekauft, Werte gesunken (Staub billiger: 2s71 -> 2s68, lohnt bis
  2s25 -> 2s23). Wahrscheinlich KEIN Fehler. Bleibt klein: während der Suche zeigt die Entzauber-Statuszeile weiter "Gekauft: …" statt "Suche läuft …" – Nutzer meint, die
- Suche laufe nicht. Nach dem Release: Statuszeile beim Suchen auf "Suche läuft … n geholt" setzen. <<<
+ Suche laufe nicht. Nach dem Release: Statuszeile beim Suchen auf "Suche läuft … n geholt" setzen.
+ SPIELTEST 11:56: Suche läuft nach den Käufen normal ("Suche läuft … 14000 / 19000 geholt"), neue Preise (Geprägte jetzt 1s90). KEIN Fehler – Befund erledigt aus Sicht Test. <<<
 
 >>> PRÜFUNG 0.65.664 + 0.65.665 (Supervisor 11:43) – RELEASE-KANDIDAT 665: Datei-Abgleich 663->664 (Vollscan, UI_Main, Locale+9, CHANGELOG, toc, Version) und
  664->665 (AHAnalyzerPro, DEBuy, Learn, TestRoutine, Locale+9, CHANGELOG, toc) = genau Berichte; Sniper/UI_Sniper/Watcher/Buy/Seller unverändert. Code gelesen:
