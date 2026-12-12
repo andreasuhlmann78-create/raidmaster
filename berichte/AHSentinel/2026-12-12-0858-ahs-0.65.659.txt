@@ -1,0 +1,15 @@
+AHSentinel 0.65.659 – Release-Punkt (4) Teil 1: TT-LIVE1 Tooltip-Live-Suche mit Schutz S1–S7 – umgesetzt, zur Prüfung
+Zeit 08:58 (Europe/Zurich, 12.12.). Auf 0.65.658 aufgebaut. Zip md5 8eebb97c. addon_check OK. Startdatei unverändert. Neue Datei TooltipLive.lua (toc nach Tooltip.lua).
+Ablauf: Tooltip einer AHS-Liste (UI:Table-Zeile, Tooltip.rowCtx) oder eines Taschen-Items mit Weg (Entzaubern/verkaufbar), AH offen -> nach 0,5 s Verweilen
+ A.Seller:CheckPriceBg(Item) + bis 3 Materialien (D:Prior) -> Antwort -> Tooltip neu (RefreshData, sonst OnEnter des Besitzers) -> "Günstigstes Angebot (live vor x s)".
+S1: nur die bestehende Hintergrund-Warteschlange der Preisprüfung (hinten an); sie startet nur, wenn Sniper, Wächter, Einkauf und Scan frei sind (Seller CanStartSearch,
+ unverändert). Keine eigene Suche, keine fremde Antwort übernommen (Preisprüfung ordnet je Item zu). Seller.lua/Sniper.lua nicht geändert.
+S2: je Item/Material 60 s, gesamt 2 s, nach AUCTION_HOUSE_THROTTLED_MESSAGE_DROPPED 30 s Pause. S3: Chat-Links (ItemRefTooltip) und AH zu -> nichts.
+S4: Preis = erstes echtes Angebot ohne Lockangebote (bestehende Regel der Preisprüfung). S5: Test s669 – Materialien live auf 2× Marktwert (2 Stück) -> "lohnt bis"
+ nicht höher (bestehende Deckel in D:MatPriceRaw: Preisleiter/Ausreisser); KEIN neuer Rechenweg. Verdacht, zu messen: Spitze mit grosser Menge.
+S6: Tooltip, Liste und Markt lesen dieselbe Quelle (A:GetCurrent mit Zeit, von der Preisprüfung gesetzt). S7: neu gezeichnet nur, wenn derselbe Tooltip/Besitzer/Item noch
+ sichtbar ist; sonst "verworfen" gezählt. Messzeile TT-LIVE (≤ 1×/Min.): Anfragen, Material, übersprungen (Drossel/Item/Pause), neu gezeichnet, verworfen, Pausen.
+Offen in Punkt (4): Materialpreise beim AH-Öffnen mit 2-Min-Zwischenspeicher (heute: RefreshMats beim Öffnen, wenn älter als 30 Min.) – erst messen (TT-LIVE-Zeile),
+ sonst 15 Anfragen bei jedem Öffnen; "eine erklärte Gewinnzahl" je Kauf -> nächste Version. Modernes AH-Browse-Fenster von Blizzard (keine AHS-Zeile) löst nichts aus.
+Tests: s668 (17 Prüfungen) PASS, Gegenprobe 658 FAIL (keine Anfrage); s669 PASS; Abnehmer 88 Tooltip-Szenarien + s658 + smoke_all = 91 PASS (38 s); 12 Sprachen s668 PASS.
+Datei-Abgleich gegen announce 658: Tooltip, TooltipLive (neu), Locale + 9 Sprachen (1 Text), CHANGELOG EN/DE, toc, Version – sonst nichts.
