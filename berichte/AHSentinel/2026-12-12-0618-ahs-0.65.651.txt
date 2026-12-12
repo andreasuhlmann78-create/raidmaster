@@ -1,0 +1,10 @@
+AHSentinel 0.65.651 – Variante im Namen (Bild 00:36 (1), Vorschlag angenommen 05:29) – umgesetzt, zur Prüfung
+Zeit 06:18 (Europe/Zurich, 12.12.). Auf 0.65.650 aufgebaut. Startdatei unverändert. Zip md5 206e39d9. addon_check OK.
+SCHUTZ-REST1: (1) Datei-Abgleich gegen announce 0.65.650: geändert NUR AHAnalyzerPro.lua/AHSentinel.toc (Version), Buy.lua, CHANGELOG.md/.de.md; GoldSentinel* = shared/.
+ Buy.lua: Freigabe Nutzer 20:51 (EK-LIVE1, Einkauf-Suche) – geändert nur ReadBrowse (Name) + neue Hilfsfunktion VariantName; Sniper/Wächter nutzen ReadBrowse nicht.
+ (2) Abnehmer ReadBrowse: Einkauf-Zwischenstand/Ergebnis, ProbeDone, Kandidaten Entzauber-Schnäppchen (Name) -> 74 Szenarien (alle Einkauf + alle mit deBtn/deTable/Candidates
+ + s650/653/654) PASS. (3) Ladetest (smoke_all) + addon_check OK. (4) s659 neu PASS, 12 Sprachen PASS, Gegenprobe 0.65.650 FAIL 2. (5) Kauf-Wege nicht berührt (Name nur Anzeige).
+ Leistung: GetItemKeyInfo nur für Schlüssel mit Suffix, Antwort je Schlüssel gemerkt. (6) kein Gesamttest.
+Beleg (Messzeile EINKAUF-VARIANTE, Upload AUSPLUSLAPTOP/DESKTOP-NVITMSE 12.12.): "393 Items in mehreren Zeilen · Item 10256: 22 Zeilen [61/14311 Abenteurerarmschienen der Ausdauer
+ 61/14331 … der Bestie …]" -> GetItemKeyInfo(itemKey).itemName enthält in Forever den Suffix-Namen. Fehlt die Antwort (Client lädt noch): Grundname.
+DE-UEBERSICHT1 damit aus meiner Sicht vollständig umgesetzt (S1–S4 + Variante) – zur Prüfung. Weiter: Punkt 3+4 TT-STAPELWERT1/TT-PROZENT1 (eine Version).

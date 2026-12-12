@@ -1,4 +1,4 @@
-# Stand 12.12.2026 06:11 · Version 0.65.650 veröffentlicht (DE-UEBERSICHT1 S3 Markt › Entzaubern live, Zip 2d4345b9)
+# Stand 12.12.2026 06:18 · Version 0.65.651 veröffentlicht (Variante im Namen, Zip 206e39d9)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
@@ -6,14 +6,14 @@
 - EK-LIVE1: 639/642 Messung, 640 nur Live-Preise, 641 Punkt 13 altes AH, 643 Suche bis vollständig (60 s), 644 Punkt 13 modern ("n gesamt", nach Öffnen Stück/gesamt),
   646 global nach Preis während der Suche + "n geholt, weitere werden geladen".
 - DE-ROI20: 645 (Stufe 20 % beim Entzaubern wirksam). 645/646 vom Supervisor angenommen (05:29, vorbehaltlich Spieltest).
-- DE-UEBERSICHT1 S1: 647 (Spalten wie Tooltip, Rechtsklick-Menü, Liste während der Suche; angenommen 05:47). S2+S4: 648 (ab 20 Stück je Stufe, Name Entzauber-Schnäppchen), 649 Wächter-Meldung mit neuem Namen, 650 S3 Markt › Entzaubern live (648 angenommen 06:0x). Plan: berichte/AHSentinel/2026-12-12-0534-plan-de-uebersicht1.txt.
+- DE-UEBERSICHT1 S1: 647 (Spalten wie Tooltip, Rechtsklick-Menü, Liste während der Suche; angenommen 05:47). S2+S4: 648 (ab 20 Stück je Stufe, Name Entzauber-Schnäppchen), 649 Wächter-Meldung mit neuem Namen, 650 S3 Markt › Entzaubern live (648 angenommen 06:04), 651 Variante im Namen -> DE-UEBERSICHT1 umgesetzt. Plan: berichte/AHSentinel/2026-12-12-0534-plan-de-uebersicht1.txt.
 
 ## Halb / offen in Punkt 1 (EK-LIVE1)
 - iLvl->Stufe-Vorfilter in der Anfrage: erst messen (nie Treffer verlieren). Automatische Stückzahl für oberste 5 Zeilen: freigegeben nach Messung Sniper-Runden.
 - Label Varianten (Bild 00:36 (1)): Vorschlag Variante im Namen – nicht gebaut.
 
 ## Nächste Schritte (Reihenfolge Nutzer 00:27)
-2. DE-UEBERSICHT1 weiter: Variante im Item-Namen (Einkauf).
+2. (DE-UEBERSICHT1 umgesetzt, zur Prüfung.)
 3. TT-STAPELWERT1 + 4. TT-PROZENT1 (eine Version; Händlerpreis nur wenn relevant; Bild 00:38 "Entzaubern statt verkaufen" mit Median statt altem Angebot).
 5. FEHLBESTAND-DE1. Dann FARM (gebaut 08.12.: ahsFARM_a/_b, gb/p639a.py, p640a.py, loc639/640.json, Tests s647/s648 – neu auf die dann neueste Version).
 Danach: alle DE-Materialien Händlerpreis-Prüfung (00:26), SALVAGER1, VERKAUFSZEIT1, BP-Punkte, GOLDBILANZ1, Händlerpreis-Widerspruch.
