@@ -27,6 +27,15 @@
  Liste/Detail, DEB:DEMinRoi). Ursache belegen (welche Formel ergibt 8s75?), beheben, alle Wege prüfen, die ein Sniper-Ziel setzen (Markt-Knopf, Rechtsklick-Menüs,
  Einkauf, Entzauber-Schnäppchen) – überall dieselbe Grenze. Sniper-Code selbst nicht ändern, nur den übergebenen Höchstpreis. Test + Gegenprobe (8s13 statt 8s75). SCHUTZ-REST1 Gold.
  Nebenbei (Verdacht, zu klären): Chat 06:53 "Treffer: 1x Zauberbinder-Hose für 3s54" – Zauberbinder-Hose steht nicht in der Zielliste (3 Ziele). Woher kam der Treffer?
+ NACHTRAG 06:58 – Nutzer: "nichts selber eingetippt". Code 0.65.653 selbst gelesen: UI_MarketView d.sniperBtn -> MV:LimitFor(itemID) -> Fc:BuyPrediction(itemID);
+ NUR wenn der vorhergesagte Weg "d" ist, gilt DELimitFor ("lohnt bis" 8s13), sonst Ln:BuyLimit(ev, way) eines ANDEREN Wegs (vermutlich -> 8s75). Die Detail-Anzeige der
+ Entzauber-Ansicht zeigt dagegen 8s13. Verdacht stark: in der Ansicht Entzaubern muss der Knopf IMMER die Entzauber-Grenze nehmen (Weg der Ansicht, nicht BuyPrediction).
+ Belegen (way/ev für Item Gemusterte bronzene Armschienen loggen), beheben, Test + Gegenprobe. Gilt sinngemäss für jede Markt-Ansicht: Grenze des WEGS DER ANSICHT.
+ ZWEITER PUNKT (Nutzer 06:58): "wenn ich was zum Sniper adde, steht er wie still; erst als ich bei den Bronze-Armschienen draufgeklickt habe, fing er an zu blinken – aber
+ nur 1–2 Sekunden". Code Sniper.lua SetTarget: urgentKey (sofort suchen) nur "if db.armed" – beim Setzen aus dem Markt war der Sniper-Modus laut Chat erst danach
+ AUS/AN geschaltet. Bitte mit Sniper-Diag (Zeitpunkte Ziel gesetzt / erste Suche / Treffer / Blinken) BELEGEN, warum nach "Ziel setzen" nichts sichtbar passierte und warum das
+ Treffer-Blinken nur 1–2 s dauert, obwohl "Kaufbar jetzt: 20 Stück" weiter galt. ACHTUNG: Sniper.lua/UI_Sniper.lua sind gesperrt ("Sniper wird nicht angerührt") –
+ nur Ursache belegen und Vorschlag machen; Änderung erst nach Freigabe des Nutzers (über Supervisor).
  NACHTRAG Bild 06:55: Sniper-Eingabe zeigt "8s 75c" / "1g 75s" – ob der Markt-Knopf das vorbelegt oder der Nutzer es selbst eingetippt hat, ist offen (Frage an Nutzer).
  Bei Grüne Eisenarmschienen warnt AHS schon: "Max 15s liegt 20 % über Lohnt bis (12s55) … Knopf 'Max folgt Lohnt bis'" – dieselbe Warnung fehlt beim Armschienen-Ziel 8s75 > 8s13 (prüfen).
  Gut: Ziel aus dem Markt mit 20 Stück statt 148 (vorsichtig) – Stückzahl im Bericht begründen.
