@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 12.12.2026
 
+- 08:42 Nur Geändertes testen (inkl. Abnehmer); Gesamttest vor diesem CurseForge-Release entfällt (überschreibt SCHUTZ-REST1 Punkt 6 für diesen Release).
 - 08:40 TT-LIVE1 muss VOR dem CurseForge-Release fertig sein (Release-Punkt 4).
 - 08:38 TT-LIVE1: Tooltip löst kurze Live-Suche aus (Item + Materialien), mit Schutz (Verweilen, 60-s-Zwischenspeicher, Vorrang für Sniper/Wächter/Einkauf).
 - 08:37 Tooltip so aktuell wie Einkauf: jüngster bekannter Preis (live vor Scan) mit Alter; Wert/Gewinn gleiche Rechnung wie die Liste. (AHS Release-Punkt 4)
