@@ -1,0 +1,9 @@
+AHSentinel 0.65.658 – Release-Punkt (3) "Suche läuft … hängt" (Spieltest 06:39) – umgesetzt, zur Prüfung
+Zeit 08:47 (Europe/Zurich, 12.12.). Auf 0.65.657 aufgebaut. Zip md5 5dafadab. addon_check OK. Startdatei unverändert.
+Ursache BELEGT (Code 0.65.657 + Test s667 Gegenprobe): UI_Buy p:Refresh führte die Statuszeile ("Suche läuft …  Seite x von y | n geholt") nur im Zweig der normalen
+ Ergebnis-Liste nach und leerte sie dort beim Suchende (wasSearching). Mit offener Ansicht Entzauber-Schnäppchen (deMode) kehrte Refresh vorher zurück -> der letzte Text blieb
+ stehen, bis man die Ansicht wechselte. Die Suche selbst war fertig (Liste schon vollständig) – nur die Zeile hing.
+Neu: auch im Zweig Entzauber-Schnäppchen Fortschritt während der Suche (gleicher Text) und Leeren beim Ende. Nur UI_Buy.lua (Anzeige), keine Kauf-Logik.
+Test s667: Suche starten, Entzauber-Schnäppchen öffnen, Suche endet -> kein "Suche läuft …" (Gegenprobe 657: Zeile bleibt). Abnehmer: 56 Einkauf + 25 Entzauber-Einkauf + s666/s667
+ + smoke_all = 84 PASS (47 s). Datei-Abgleich gegen announce 657: UI_Buy, CHANGELOG EN/DE, toc, Version – sonst nichts. Keine Locale-Änderung.
+Nächster Release-Punkt: (4) TT-LIVE1 (S1–S7) + eine erklärte Gewinnzahl.
