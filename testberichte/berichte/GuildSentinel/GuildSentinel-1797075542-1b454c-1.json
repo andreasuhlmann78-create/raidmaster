@@ -1,0 +1,31 @@
+{
+ "addon": "GuildSentinel",
+ "counts": {},
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 53,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "errors": [
+  {
+   "count": 2918,
+   "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
+   "nur_zaehler": true,
+   "version": "0.9.66",
+   "vorher": 2585,
+   "wo": "Lua"
+  }
+ ],
+ "f": 1,
+ "id": "GuildSentinel-1797075542-1b454c-1",
+ "kind": "fehler",
+ "time": 1797075542,
+ "version": "0.9.66"
+}
