@@ -1,0 +1,37 @@
+AHSentinel 0.65.663 – TT-STIMMT1 (Entscheid Nutzer 10:21 "dass der Tooltip sicher immer stimmt") – umgesetzt, zur Prüfung · RELEASE-KANDIDAT (Entscheid 10:45)
+Zeit 10:50 (Europe/Zurich, 12.12.). Auf 0.65.662 aufgebaut. Zip md5 0d4f3625. addon_check OK. Startdatei unverändert.
+Ursache BELEGT (Code 0.65.662 + T1057 Gegenprobe): Tooltip-Kopf ("Entzaubern: Gewinn", "Entzauberwert") und Rechnung kamen aus TT:RealCalc – eigener Ertrag (eigene/Gilde ab 30
+ sonst Vorgabe), eigene Preise (A:GetCurrent/TT:MatCalcPrice), eigene Gebühr-Rundung, OHNE Korrektur (KF2). Liste/Markt/lohnt bis kamen aus D:DealValue (D:MatPrice, Pool, Korrektur).
+ T1057 auf 0.65.662 (Testroutine von 663 eingesetzt): 175 von 175 Fällen Tooltip ≠ Liste, z. B. 2:1:a Tabelle Tooltip 3313. Das erklärt auch frühere Unterschiede Liste/Tooltip.
+Neu: (a) Disenchant: D:ValueYield = EIN Ertrag (Band gemessen ≥ 30 -> Pool -> tatsächlich ≥ 10 -> Tabelle) und D:YieldSum (je Zeile Anteil × Ø × Preis auf ganze Kupfer);
+ D:DealValue, D:GetValue, D:ActualValue rechnen damit (Wert = Summe der gerundeten Zeilen; Unterschied zu vorher ≤ 1c je Material).
+ (b) Tooltip TT:RealCalc nimmt genau diesen Ertrag und D:MatPrice; Gebühr wie D:NetValue (Forever: 5 % abgerundet + Rest = Einzahlungsrisiko aus D:MaterialFee; sonst 5 %);
+ Korrektur (KF2/MR1-V) wie D:DealValue, mit eigener Zeile "Korrektur aus deinen Ergebnissen ×f". Preis-Spalte im Materialblock = D:MatPrice (Sprung-Angebot als Hinweiszeile).
+ (c) Selbstprobe (1): nach dem Rechnen Wert aus den Zeilen gegen D:DealValue; > 1c -> kein Betrag, Kopf "Entzauberwert wird geprüft (Abweichung im Protokoll)",
+ Wertzeile "wird geprüft", Diag TT-STIMMT (je Item 1×). Nur beim Aufbau des Tooltips (Zwischenspeicher wie bisher), kein Rechnen im Takt. TT:CheckCalc prüft zusätzlich
+ Gebühr/Wert/Korrektur und meldet die Selbstprobe.
+Test (2)(3)(4) – Testroutine T1057 (läuft auch im Spiel mit /ahs testroutine): 35 Stufenbänder (grün Rüstung+Waffe, blau, episch) × 5 Fälle = 175 Prüfungen: Tabelle, Pool,
+ Pool angepasst, n = 29 (Tabelle) und n = 30 (gemessen), Wechsel 29 -> 30 je Band geprüft. Je Fall: Tooltip-Zeilen = Urteil = Liste (Wert) = Markt (PlannedValue 1 Stück)
+ = Grundlage lohnt bis (A.Core:DELimit); Liste Gewinn = Wert − Preis; lohnt bis Liste = Tooltip = A.Core:DELimit, nie über Wert ÷ (1 + Stufe); Erklärung DEB:LimitWhy passt.
+ Ergebnis: 175 Prüfungen, 0 Abweichungen; Quellen band 35, pool 35, pool-gemessen 35, Tabelle 70; falsche Zeile (Menge × 1,1) -> Selbstprobe schlägt an. Gegenprobe 662: 175 Abweichungen.
+Tests angepasst (begründet im Code): s526 Fall 2–4 Tooltip-Preis = Preis der Kaufgrenze (D:MatPrice) statt Marktwert (1448 statt 1450 im dünnen Fall); T973 Gewinn aus D:DealValue
+ (56 statt 57 – Forever-Gebühr wie D:NetValue).
+SCHUTZ-REST: Datei-Abgleich gegen announce 662: Disenchant, Tooltip, TestRoutine, Locale + 9 Sprachen (2 Texte), CHANGELOG EN/DE, toc, Version – sonst nichts.
+ Abnehmer: 62 DealValue + 88 Tooltip + 25 Entzauber-Einkauf + 58 Markt + 56 Einkauf + s526/s526b/s672 + smoke_all = 292 PASS (123 s); Testroutine s42 + s673 PASS; 12 Sprachen
+ s526b/s672 PASS.
+
+RELEASE (Entscheid 10:45): vor dem Release nichts mehr offen; "Materialpreise beim AH-Öffnen vorab" nach dem Release. CurseForge NUR mit OK des Nutzers.
+GEÄNDERT SEIT 0.65.656 (im Spiel zu prüfen – Wo / Schritte / erwartet):
+ 1. 657 Mausrad – Einkauf › Entzauber-Schnäppchen: Mausrad über der Liste drehen -> Liste scrollt, nichts gekauft ("Gekauft 0"). [bestätigt 08:34]
+ 2. 657 Vollscan – "Markt scannen", während des Einlesens das AH verlassen -> rote Meldung "Vollscan fehlgeschlagen – nichts übernommen … nur x von n Auktionen mit Daten", alte Preise bleiben.
+ 3. 658 Statuszeile – Einkauf suchen, währenddessen Entzauber-Schnäppchen öffnen -> nach dem Ende kein "Suche läuft …" mehr.
+ 4. 659 Tooltip live – AH offen, Maus 1 s auf einem Item in einer AHS-Liste/Taschen -> Tooltip baut sich neu auf, "Günstigstes Angebot (live vor x s)"; Sniper/Wächter laufen weiter.
+ 5. 660 Gewinnzahl – Entzauber-Schnäppchen "Nächstes kaufen" -> Meldung "erwartet +G = Wert W − Preis; Kaufgrenze L"; G = Spalte Gewinn der Zeile. Zeilen-Tooltip: "Gewinn = Wert − Preis",
+    "Lohnt bis = Wert ÷ (1 + 20 %)" (+ Abschlag). Markt-Zeilen-Tooltip: "Sicherheit der Preisdaten dieses Items: …".
+ 6. 661 Sniper-Budget – Ziel mit kleinem Budget, Budget aufbrauchen -> KEIN Fenster "auffüllen?", kein weiterer Kauf, Hinweis "Budget aufgebraucht …"; Budget von Hand erhöhen -> kauft weiter.
+ 7. 661 Optik – Entzauber-Schnäppchen: Knopf "ab n Stück je Stufe" in der oberen Knopfzeile, nichts überdeckt "99 Einträge"/Seitenpfeile.
+ 8. 662 Band gemessen – Tooltip eines Items aus einem Band mit ≥ 30 eigenen Entzauberungen (z. B. Schimmernde Stiefel): Zeile "Wert rechnet mit: gemessen (Spalte Ø, n = …)",
+    Wert ≈ Spalte Ø × Preis (Bild 09:35: ≈ 11s30 statt 11s98); unter 30: "Tabelle (Spalte Vorgabe)".
+ 9. 663 Tooltip stimmt – Wert im Tooltip = Spalte Wert der Liste = Markt › Entzaubern für dasselbe Item; Shift: Rechnung Zeile für Zeile nachrechenbar; nirgends "wird geprüft"
+    (falls doch: Protokoll TT-STIMMT hochladen). /ahs testroutine -> T1057 grün.
+ 10. 655 (schon angenommen) Markt › Entzaubern Knopf "Sniper" -> Max = lohnt bis der Zeile.
