@@ -1,0 +1,23 @@
+AHSentinel 0.65.665 – Entscheid 11:29/11:31 (L7 nur Hinweis) + Preis-Parser "2s 42" (Freigabe 11:31) + Befund 11:16/11:19 (schon in 0.65.664) – umgesetzt, zur Prüfung · Release-Kandidat
+Zeit 11:39 (Europe/Zurich, 12.12.). Auf 0.65.664 aufgebaut. Zip md5 98987911. addon_check OK. Startdatei unverändert.
+(1) L7: Ursache der Sperre 11:25 BELEGT: DEBuy:Next prüfte Ln:BudgetLeft("d") < Preis -> "Tagesbudget Entzaubern erreicht (0)" -> kein Kauf (Regel "Stufe 2 L7", alt; der Kauf 08:18
+ ging noch, weil das Tagesbudget damals nicht aufgebraucht war – heute zählten die Sniper-Käufe (u. a. Kapuzen 5g47s50, Weg d) darauf).
+ Neu: Learn.lua Ln:BudgetLeft gibt immer nil (= keine Grenze) -> sperrt nirgends mehr: Nächstes kaufen (DEBuy), Heute-Vorschläge Flip (Comfort), Wächter-Flip-Hürde (Watcher.lua
+ liest BudgetLeft – Datei NICHT geändert, wirkt über Learn). Die Rechnung bleibt als Ln:BudgetInfo: Kauf-Meldung bekommt den Hinweis "Hinweis: Tagesbudget Entzaubern überschritten
+ (Budget x, heute y, Trefferquote z % < 60 %) – Kauf trotzdem möglich."; Lern-Bericht "Budget (nur Hinweis)". Schutz je Kauf unverändert (Max, lohnt bis, Menge, Wert-/Preisprüfung,
+ Gold-Grenze des Sammelkaufs deBuyMax). Sniper-Budget je Ziel unverändert (661). Testroutine T-L-Budget/T324 auf BudgetInfo umgestellt (+ "BudgetLeft sperrt nie").
+(2) Befund 11:16/11:19 Vollscan: umgesetzt in 0.65.664 (Bericht 11:26) – Neuversuch nach Daten-Abbruch erst nach 15 Min. (Meldung "Nächster Vollscan möglich um hh:mm"),
+ "letzter Scan" erst nach erfolgreichem Ende, Knopf "Vollscan: wartet auf den Server …" ohne Daten. Die Sniper-Kopfzeile "Vollscan-Sperre noch x Min." liest dieselbe VS:Wait ->
+ zeigt jetzt nach "unvollständig" die 15 Min. Beleg 11:13: Start nur per Klick (kein Automat); dass er nichts brachte, bestätigt Nachtrag 11:19.
+(3) Preis-Parser (A:ParseGold, von allen Geld-Eingaben genutzt, auch Sniper Max/Budget): Zahl ohne Einheit NACH einer Einheit = nächstkleinere Einheit ("2s 42" = 242c, "1g 20" =
+ 1g20s); nur ganze Zahlen 0–99, danach nichts mehr; nach Kupfer -> ungültig. Sniper.lua/UI_Sniper.lua NICHT geändert. Test s675: "2s 42"/"2s42"/"2 s 42" = 242, "1g 2s 3c" = 10203,
+ "1g 20" = 12000; "abc", "2s 42 7", "5c 3", "2s 420", "" -> nil (rote Meldung wie bisher); "42" im Kauf-Feld = 42c wie bisher. Gegenprobe 664: "2s 42"/"2s42" -> nil.
+Tests: s675 (19) PASS, Gegenprobe 664 FAIL 7 (u. a. Kauf gesperrt). Abnehmer: 18 Szenarien mit Geld-Eingabe/Budget + 25 Entzauber-Einkauf + s674 + Testroutine + smoke_all = 48 PASS
+ (139 s); 56 Einkauf (Gold) + smoke 57 PASS (39 s); 12 Sprachen s675 PASS. Datei-Abgleich gegen announce 664: AHAnalyzerPro (Parser, Version), DEBuy, Learn, TestRoutine,
+ Locale + 9 Sprachen (1 Text), CHANGELOG EN/DE, toc – sonst nichts.
+RELEASE-SPIELTEST (diese Punkte + Punkt 5):
+ A. Einkauf › Entzauber-Schnäppchen "Nächstes kaufen" (2×: laden, kaufen) -> es wird gekauft, Meldung "Kauf gesendet … erwartet +G = Wert W − Preis; Kaufgrenze L" (Punkt 5);
+    ist das Tagesbudget aufgebraucht, hängt "Hinweis: Tagesbudget … – Kauf trotzdem möglich." an – kein roter Stopp mehr.
+ B. Sniper-Formular Max/Stück "2s 42" (und "2s42") -> Ziel wird gesetzt mit max. 2s42; "abc" -> rote Meldung wie bisher.
+ C. Vollscan: AH während "Markt scannen" verlassen -> "… Nächster Vollscan möglich um hh:mm" (≈ 15 Min.); vor der Antwort Knopf "Vollscan: wartet auf den Server …";
+    "letzter Scan" bleibt alt bis ein Scan fertig ist; Sniper-Kopf "Vollscan-Sperre noch ~15 Min.".
