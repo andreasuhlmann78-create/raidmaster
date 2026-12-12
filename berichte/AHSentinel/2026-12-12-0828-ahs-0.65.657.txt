@@ -1,0 +1,15 @@
+AHSentinel 0.65.657 – DE-MAUSRAD1 (Gold) + VOLLSCAN-ZU1 nach Vorgabe 08:24 – umgesetzt, zur Prüfung
+Zeit 08:28 (Europe/Zurich, 12.12.). Auf 0.65.656 aufgebaut. Zip md5 10293585. addon_check OK. Startdatei unverändert.
+(1) DE-MAUSRAD1: UI_Buy.lua – die zwei OnMouseWheel->BuyNext (Bereich + Liste) entfernt; die Liste nutzt wieder ihren eigenen Bildlauf (UI:Table). Kauf nur per Knopf
+ "Nächstes kaufen". Test s666: Mausrad über Bereich und Liste -> DEB:Next 0× (Gegenprobe 656: 4×), Bildlauf vorhanden.
+ Andere Listen geprüft (grep OnMouseWheel): UI_Main Z. 2561/3493 = Sniper-Mausrad-Kauf (A.Sniper:WheelBuy, gewollte Funktion des Snipers, gesperrt, nicht angefasst);
+ Z. 1502/5800 = reiner Bildlauf. Sonst keine Liste mit Kauf am Mausrad.
+(2) VOLLSCAN-ZU1: VS:Incomplete – NICHT übernehmen, wenn gelesen − gültig > max(5, 1 %), unabhängig vom AH-Zustand (Vorgabe 08:24; ersetzt die Grundlinien-Regel aus 656,
+ Grundlinie steht nur noch in der Messzeile). Alte Daten bleiben, Meldung "Scan unvollständig – nur x von n Auktionen mit Daten …". Test s665: 253846/193717 -> nicht
+ übernommen; 11/1000 fehlend -> nicht, 10/1000 -> übernommen; Scan mit 24 % ohne Sofortkauf bzw. ganz ohne Daten, AH offen -> nicht übernommen. Gegenprobe 656 FAIL 3.
+ HINWEIS (Verdacht, zu messen): Server mit vielen reinen Gebots-Auktionen (Item ohne Sofortkauf) würden nie mehr einen Vollscan übernehmen – in Forever normal 0–10 Zeilen, unkritisch.
+ Warum closedWhileReading nicht gesetzt wurde: Code setzt es nur beim Ereignis AUCTION_HOUSE_CLOSED WÄHREND run.reading; zusätzlich galt "zu" bei A:IsAHOpen() falsch.
+ Beides traf 08:04 offenbar nicht zu – Verdacht: beim Weggehen kam das Ereignis erst nach dem Einlesen (38 s Scan) bzw. die fehlenden Zeilen haben ein Item, aber keinen
+ Sofortkauf (dann zählte 655 sie nicht als "ohne Daten"). Messzeile VOLLSCAN "Einlesen" trennt seit 656: ohne Daten / ohne Sofortkauf / Ereignis ja/nein / offen.
+Datei-Abgleich gegen announce 656: UI_Buy, Vollscan, CHANGELOG EN/DE, toc, Version – sonst nichts (keine Locale-Änderung -> deDE/enUS).
+Tests: 10+15 Entzauber-Einkauf + 55 Vollscan-Szenarien + s662/s663/s665/s666 + smoke_all = 84 PASS (85 s). addon_check ~2 Min. Gesamttest + CurseForge: nächstes Nutzungsfenster.
