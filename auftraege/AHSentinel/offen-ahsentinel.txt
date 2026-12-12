@@ -20,6 +20,12 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> ENTSCHEIDE NUTZER 12.12. 05:47 zu DE-UEBERSICHT1 (Plan 05:34) + PRÜFUNG 0.65.647 <<<
+ (1) "ab 20 Stück" gilt JE STUFENBAND (Summe aller Teile des Bandes unter der Grenze); Item-Zeilen nur aus Bändern mit ≥ 20. Obere Schranke "bis n" wie im Plan vorgeschlagen.
+ (2) Name: "Entzauber-Schnäppchen" (EN "Disenchant bargains") für Schalter und Ansicht.
+ Prüfung 0.65.647 (S1): Bericht gelesen; selbst: Sniper/UI_Sniper/Watcher/UI_Watcher/Seller/Buy byte-gleich mit 0.65.646 (cmp), download/ nur 0.65.486. Spalten Wert/Lohnt bis/
+ Gewinn wie Tooltip, Rechtsklick-Menü, Kandidaten aus B.partial – entspricht b3/b5/Bild 23:51. ANGENOMMEN vorbehaltlich Spieltest. Weiter S2–S4.
+
 >>> PRÜFUNG 0.65.645 + 0.65.646 (Supervisor 12.12. 05:29, auf Wunsch des Nutzers 05:26) <<<
  Selbst: addon_check 646 OK (0 FEHLER). Sniper/UI_Sniper/Watcher/UI_Watcher/Seller/Buy in 646 byte-gleich mit 644 (cmp). download/ nur 0.65.486 (CF unberührt, gut).
  DE-ROI20 (645): DEBuy.lua gelesen – ROI_STEPS 20/30/50/100, eigene Wahl gilt (min. 20), ohne Wahl DE30/DE30b, CycleRoi ab angezeigter Stufe -> entspricht Auftrag. ANGENOMMEN
