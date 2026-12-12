@@ -147,7 +147,7 @@
  ENTSCHEID NUTZER 08:38 (TT-LIVE1): "Der Tooltip soll einen kurzen Scan auslösen, damit es ganz aktuell ist, und dabei müssten die Materialien ebenfalls aktuell sein
  im Tooltip, wie der Wert selbst." Vorgabe mit Schutz: nur bei offenem AH; erst nach ~0,5 s Verweilen auf dem Item; je Item und je Material höchstens 1 Anfrage pro 60 s (Zwischenspeicher
  mit Alter); Materialien des Items (Staub/Essenz/Splitter) als Waren-Suche mit-aktualisiert; niedrigste Priorität – gibt den Vorrang an Sniper/Wächter/Einkauf ab (Sniper-Code
- NICHT ändern, nur selbst warten); Tooltip aktualisiert sich bei Antwort ("live vor x s"). Messzeile TT-LIVE (Anfragen/Min, Wartezeit, Sniper-Runden davor/danach). Nach dem Release.
+ NICHT ändern, nur selbst warten); Tooltip aktualisiert sich bei Antwort ("live vor x s"). Messzeile TT-LIVE (Anfragen/Min, Wartezeit, Sniper-Runden davor/danach). VOR dem Release (Nutzer 08:40).
  TT-LIVE1 ZUSATZ (Supervisor-Prüfung auf Schwachstellen, Nutzer 08:38 "prüfe es nochmals"):
  S1 Ergebnis-Konflikt: das moderne AH hat EINEN Such-/Ergebnis-Zustand. Eine Tooltip-Suche darf eine laufende Einkauf-Suche, die offene Detailansicht oder eine Sniper-Suche NIE
     ersetzen/abbrechen. -> Nur über die bestehende gedrosselte Preisprüfungs-Warteschlange (wie 0.65.650 Markt-Aktualisieren, A.Seller:CheckPrice), nie während B.search/B.detail
@@ -174,7 +174,7 @@
 
 >>> RELEASE-PLAN (Nutzer 12.12. 08:20 "Tests beenden, Anpassungen machen, damit wir releasen können"; Supervisor 08:20) <<<
  MUSS vor CurseForge (Reihenfolge): (1) DE-MAUSRAD1 (Mausrad kauft – Gold). (2) VOLLSCAN-ZU1 wirkt nicht (Teil-Scan 23,7 % übernommen – Daten). (3) "Suche läuft …" hängt
- (Anzeige). (4) Eine erklärte Gewinnzahl je Kauf (Liste "+3s37" vs. Kopf "erwartet +82c"; "lohnt bis" warum tiefer, Sicherheit-Text).
+ (Anzeige). (4) TT-LIVE1 + Tooltip so aktuell wie Einkauf (Nutzer 08:40: "muss vor dem Release", inkl. S1–S7) zusammen mit: Eine erklärte Gewinnzahl je Kauf (Liste "+3s37" vs. Kopf "erwartet +82c"; "lohnt bis" warum tiefer, Sicherheit-Text).
  DANACH: Gesamttest (SCHUTZ-REST1 6, vor CF Pflicht) -> Bericht -> Supervisor-Prüfung -> CurseForge NUR mit OK des Nutzers.
  KANN NACH dem Release: Stückzahl je Band aus Vollscan, MARKT-SNIPER1, TT-STAPELWERT1/TT-PROZENT1, FEHLBESTAND-DE1, FARM, SALVAGER1, Sniper-Vorschläge (Freigabe offen).
 

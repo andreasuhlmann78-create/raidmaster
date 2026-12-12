@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 12.12.2026
 
+- 08:40 TT-LIVE1 muss VOR dem CurseForge-Release fertig sein (Release-Punkt 4).
 - 08:38 TT-LIVE1: Tooltip löst kurze Live-Suche aus (Item + Materialien), mit Schutz (Verweilen, 60-s-Zwischenspeicher, Vorrang für Sniper/Wächter/Einkauf).
 - 08:37 Tooltip so aktuell wie Einkauf: jüngster bekannter Preis (live vor Scan) mit Alter; Wert/Gewinn gleiche Rechnung wie die Liste. (AHS Release-Punkt 4)
 - 07:18 Leistung: "Ruckler im Spiel sind nicht ganz so schlimm, solange das Spiel nicht einfriert … man kann es im Spiel messen und beheben." -> Langsamere Test-Szenarien (Zeitüberschreitung) sind KEIN Grund, eine Version zurückzuhalten, solange nichts einfriert; im Spiel messen (Messzeile), danach beheben. Einfrieren bleibt Stopp-Grund.
