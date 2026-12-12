@@ -1,4 +1,4 @@
-# Stand 12.12.2026 09:52 · Version 0.65.661 veröffentlicht (Budgetfenster weg, Stufen-Knopf, Zip 85f7dedb)
+# Stand 12.12.2026 10:10 · Version 0.65.662 veröffentlicht (DE-BAND1, Zip 1342f117)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
@@ -13,7 +13,7 @@
 - SCHUTZ-REST2 (07:13) gilt: Testlauf > 15 Min. anhalten/eingrenzen, Zeit je Testblock im Bericht, 12 Sprachen nur bei Locale-Änderung.
 
 ## Gerade in Arbeit / Reihenfolge (Supervisor 07:08)
-0. RELEASE-PLAN: (1) 657, (2) 657, (3) 658, (4a) TT-LIVE1 659, (4b) Gewinnzahl 660 umgesetzt -> 661 Budgetfenster weg + Stufen-Knopf; Gold-Befund 09:35 geprüft (Gebühr drin, Tabelle statt Band-Anteil – Entscheid offen) -> Release-Spieltest; Mat-Vorabholen nur für aktuelle Wege nach Messung. Entscheid 08:42: kein Gesamttest, nur Geändertes testen.
+0. RELEASE-PLAN: (1) 657, (2) 657, (3) 658, (4a) TT-LIVE1 659, (4b) Gewinnzahl 660 umgesetzt -> 661 Budgetfenster weg + Stufen-Knopf; Gold-Befund 09:35 -> Entscheid 09:56 DE-BAND1 in 662 (Band gemessen ab 30) -> Release-Spieltest; Mat-Vorabholen nur für aktuelle Wege nach Messung. Entscheid 08:42: kein Gesamttest, nur Geändertes testen.
 0a. NUTZUNG KNAPP (08:23): nur DE-MAUSRAD1 + VOLLSCAN -> 657 erledigt. Gesamttest + CurseForge im nächsten Nutzungsfenster (Release-Plan Supervisor).
 0b. VOLLSCAN-ZU2 in 656 (Grundlinie aus letzten Scans, Sperre auch ohne Schliess-Ereignis). 654/655 angenommen 07:59.
 1. MARKT-SNIPER-MAX1 umgesetzt in 655 (Knopf + Empfehlung = lohnt bis der Zeile). Vorschlag offen: Formular-Vorbelegung/Warnung in Sniper-Dateien (Freigabe nötig).

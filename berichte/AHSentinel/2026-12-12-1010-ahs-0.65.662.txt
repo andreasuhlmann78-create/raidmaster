@@ -1,0 +1,20 @@
+AHSentinel 0.65.662 – DE-BAND1 (Entscheid Nutzer 09:56): Entzauber-Wert je Stufenband aus den gemessenen Anteilen – umgesetzt, zur Prüfung
+Zeit 10:10 (Europe/Zurich, 12.12.). Auf 0.65.661 aufgebaut. Zip md5 1342f117. addon_check OK. Startdatei unverändert.
+Neu: D:BandYield(itemID) = gemessene Anteile des Bandes (Chance = Entzauberungen mit Material / n, Ø Menge = Summe / Anzahl) – GENAU die Zahlen der Tooltip-Spalte "Ø"
+ (TT:MeasuredShares: eigene ab 30, sonst eigene + geteilte ab 30). D:DealValue rechnet damit ZUERST (Grundlage "band"), Gebühr wie überall über D:NetValue (Forever: 5 % +
+ Einzahlungsrisiko je Material), Korrektur (KF2) nur nach unten wie bei "actual". Sonst unverändert: Pool (DE-POOL1) bzw. Tabelle.
+ Dieselbe Zahl überall, weil alle über D:DealValue gehen: Liste Entzauber-Schnäppchen (worth), Tooltip (Entzauberwert, Urteil), Markt › Entzaubern (DEOffer), Kaufgrenze
+ (A.Core:DELimit/LimitFromNet, DEB:Value -> D:PlannedValue), Sniper-Entzauber-Ziele, API, Prognose (Forecast "a"). Aufschlüsselung (D:EstimateRows, TT:DisenchantMats) und
+ Mengenrechnung (D:PerPartMats) nehmen dieselben Anteile. Tooltip-Block Materialien: neue Zeile "Wert rechnet mit: gemessen (Spalte Ø, n = …)" bzw. "… Tabelle (Spalte
+ Vorgabe)" / "gemessen (n = …)" / "Tabelle, angepasst an alle Stufen (n = …)". Markt-Spalte "echt aus n" und Sicherheit gelten auch für "band".
+Schwelle "genug Messungen" = 30 (D.BAND_MIN = TT.DE2_MIN). Begründung: dieselbe Grenze, ab der der Tooltip die Spalte Ø schon zeigt ("noch n/30" darunter), wie Pool
+ (POOL_MIN 30) und Preis-Korrektur (CORR_MIN_N 30) – also nie eine Zahl im Tooltip, mit der nicht gerechnet wird. Statistik: bei 30 Fällen Standardfehler der Essenz-Chance
+ (20 %) ≈ 7 Punkte; da der Wert damit nur gesenkt ODER gehoben werden kann, ist die Korrektur nach unten (KF2) und der Sicherheitsabschlag (wenige Messungen) weiter aktiv.
+ Hinweis: bei Bändern über der Tabelle steigt der Wert dadurch auch – Entscheid 09:56 sagt "gemessen"; Verdacht, zu messen, ob dort ein Deckel nach oben gewünscht ist.
+Gegenprobe Bild 09:35 (Test s672, Schimmernde Stiefel nachgebaut, 500 Messungen 74,4/14,0/11,6 %, Ø 4,98/1,58/1,00, Preise 2s36/11s83/4s98, reine 5 %-Gebühr):
+ brutto 11s94, Wert 11s34, lohnt bis ≤ 9s45 (11s34 ÷ 1,2, dann Sicherheitsabschlag) – Gegenprobe 0.65.661: 12s65 / 12s02 (Tabelle). Im Spiel (Forever) zusätzlich
+ Einzahlungsrisiko je Material (≈ 4c) -> ≈ 11s30. Unter 30 Messungen: Tabelle 12s65 wie bisher, Tooltip "Tabelle".
+Testroutine T789: 6 statt 5 Zeilen (neue Quellen-Zeile), begründet im Code.
+SCHUTZ-REST: Datei-Abgleich gegen announce 661: Disenchant, Tooltip, UI_MarketView, API, Forecast, TestRoutine, Locale + 9 Sprachen (4 Texte), CHANGELOG EN/DE, toc, Version.
+ Abnehmer: 62 DealValue/Entzaubern + 88 Tooltip + 25 Entzauber-Einkauf + s672 + Testroutine + smoke_all = 177 PASS (187 s, T789 nachgeführt) + 58 Markt + smoke 59 PASS (28 s);
+ 12 Sprachen s672 PASS. Gold: Kaufgrenze sinkt, wo ein Band weniger bringt als die Tabelle.
