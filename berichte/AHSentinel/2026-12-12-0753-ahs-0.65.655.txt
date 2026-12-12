@@ -1,0 +1,21 @@
+AHSentinel 0.65.655 – MARKT-SNIPER-MAX1 (Befund HOCH, Gold: Sniper-Knopf Markt › Entzaubern setzte max 8s75 statt "lohnt bis" 8s13) – umgesetzt, zur Prüfung
+Zeit 07:53 (Europe/Zurich, 12.12.). Auf 0.65.654 aufgebaut. Startdatei unverändert. Zip md5 ed153cbe. addon_check OK.
+Ursache BELEGT (Code 0.65.654 + Test s664 Gegenprobe): UI_MarketView d.sniperBtn -> MV:LimitFor(itemID) -> Fc:BuyPrediction; nur bei Weg "d" galt DELimitFor, sonst
+ Ln:BuyLimit(ev, way) des vorhergesagten Wegs. Gegenprobe 654 mit Weg "e"/BuyLimit 875 und Zeile lohnt bis 813: Ziel Max 875 – UND die Detail-Empfehlung zeigte ebenfalls
+ "kaufen bis 8s75" (MV:Advice nahm denselben Weg) -> zwei Grenzen im selben Detail. Das passt zur Supervisor-Vermutung (06:58). Welche Zahl im Spiel genau 8s75 ergab:
+ neu Messzeile MARKT-SNIPER (Item, Max, vorhergesagter Weg) – Verdacht, zu messen.
+Neu: (1) MV:LimitFor(itemID, view): in Ansicht "de" immer Entzauber-Weg: "lohnt bis" der gezeigten Zeile (MV.deShown, dieselbe Zahl wie Liste/Detail), ohne Zeile A.Core:DELimit.
+ (2) Knopf "Sniper" in Markt › Entzaubern: Max = diese Grenze, Ziel als Entzauber-Ziel {de=true} wie "Kaufen" in derselben Ansicht (MV:BuyDE) -> Max folgt "lohnt bis";
+ ohne Grenze KEIN Ziel (vorher Rückfall auf Marktwert) + Meldung. 20 Stück: unverändert vorsichtiger Anfang (statt 148 = ganze Zeile; wer mehr will, nimmt "Kaufen" der Zeile).
+ (3) MV:Advice(itemID, view): in "de" ebenfalls Weg Entzaubern (keine Flip-Grenze) -> Empfehlung "kaufen bis 8s13".
+ Andere Ansichten unverändert (Test).
+Alle Wege, die ein Sniper-Ziel setzen (gelesen): Markt › Entzaubern "Kaufen" (MV:BuyDE r.upto) ✓, Gewinn-Fenster Entzaubern (BuyDE) ✓, Händler (VendorTargetPlan) ✓,
+ Wächter (o.maxPrice, Watcher.lua gesperrt) unverändert, Einkaufsliste (vom Spieler gesetzt). Rechtsklick-Menü "Als Sniper-Ziel eintragen" und Einkauf "Sniper-Ziel"
+ öffnen das Formular (UI_Sniper p:Prefill, gesperrt) mit dem AKTUELLEN Preis als Vorschlag – der Spieler bestätigt selbst. Vorschlag: dort "lohnt bis" vorbelegen –
+ braucht Freigabe (UI_Sniper.lua gesperrt). Warnung "Max liegt über Lohnt bis" (Sniper.lua MaxOverLimit) prüft nur bei vorhergesagtem Weg "d" – darum fehlte sie beim
+ Armschienen-Ziel; neue Ziele aus der Entzauber-Ansicht sind jetzt Entzauber-Ziele (Max folgt) -> Warnung nicht nötig. Änderung an Sniper.lua nur nach Freigabe.
+ Stillstand/Blinken: noch nicht belegt (nächster Schritt mit "Suche läuft").
+SCHUTZ-REST1/2: (1) Datei-Abgleich gegen announce 654: UI_MarketView, Locale + 9 Sprachen (1 neuer Text), CHANGELOG EN/DE, toc, Version – sonst nichts; Sniper/Watcher/Seller/
+ Buy/DEBuy/MarketCore byte-gleich. (2) Abnehmer LimitFor/Advice: 58 Markt-Tests + s664 + smoke_all 60 PASS (25 s); Testroutine s42 PASS (107 s, T891 Advice dabei).
+ (3) addon_check OK (115 s). (4) s664 PASS, Gegenprobe 654 FAIL 4. 12 Sprachen s664 PASS (5 s). (5) Gold: Max nie mehr über lohnt bis aus dieser Ansicht; kein Kauf-Code geändert.
+Weiter: "Suche läuft" >3 Min. (Spieltest 06:39), Stillstand/Blinken belegen, Stückzahl je Band aus Vollscan, MARKT-SNIPER1 Rechtsklick, TT-STAPELWERT1/TT-PROZENT1.
