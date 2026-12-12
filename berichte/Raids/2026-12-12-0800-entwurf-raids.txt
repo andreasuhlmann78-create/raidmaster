@@ -1,0 +1,62 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+Geplante Aufgabe "Raids und Taktiken für WoW Forever" – Lauf 12.12.2026 08:00 MEZ
+Nichts veröffentlicht: keine Änderung an announce/, RaidMasterBot/forever_raids.json, RaidMasterBot/raid_materials.json.
+Geändert: research/forever_taktiken.md, research/raidmaster-taktikzahlen.md (erlaubt).
+Noch offen beim Supervisor (vom 11.12.): barrow-/hyjal-taktik__uebersicht-1.3, hyjal-taktik__bandalar-1.1 (jetzt durch 1.2 ersetzt).
+
+LAGE: Die Boss-Guides von Method (method.gg, Autor Celz) sind heute abrufbar. Method ist eine bekannte Gilde, die Seiten
+verlinken aber KEINE Logs oder Kill-Videos (nur Wowhead-Zauberseiten und Raidplan-Bilder). Der Massstab "Guides bekannter
+Gilden mit echten Kill-Videos oder Logs" ist damit nur halb erfüllt -> Entscheid des Supervisors, ob das reicht (am 10.12. wurde
+Bandalar 1.0 mangels Logs zurückgehalten). Fähigkeitsnamen sind, wo möglich, durch den Blizzard-Hotfix 10.12. gestützt.
+Keine neuen Blizzard-Hotfixes nach dem 10.12. (Artikel 24315281). Weiter keine öffentlichen Warcraft-Logs gefunden.
+
+A – NEUE RAIDS: keine. forever_raids.json unverändert richtig.
+
+B – TAKTIK-ENTWÜRFE (Dateien daneben, Ziel announce/ ohne ".entwurf"):
+1) barrow-taktik__chillhowl-1.0.entwurf.md – NEU. Quelle Method (10.12.). Blizzard-Hotfix stützt: Chillhowl, Blizzard,
+   Stalagmite Upheaval. Rest (Rime Slam/Bitter Cold +2 %/Stapel, Snowlder Toss 5 m, Frigid Squall 35 m/10 s, Furious Smash 20 m)
+   nur Method.
+2) barrow-taktik__elder-tangleclaw-1.0.entwurf.md – NEU. Quelle Method (10.12.). Blizzard stützt: 4 Totems, Crushing Waters.
+   Method nennt zwei leicht verschiedene Totem-Prioritäten -> im Text offen gesagt, Faustregel angegeben.
+3) barrow-taktik__khalith-the-dreadspinner-1.0.entwurf.md – NEU. Quelle Method (11.12.). Blizzard stützt: Broodweaver Arrax,
+   Ruinous Blight. Die Enrage-/Berserk-Zahlen bei Method wirken widersprüchlich (Khalith +50, Arrax +500 Angriffsschaden) ->
+   im Beitrag ohne Zahlen, nur "schlägt viel schneller zu / Berserker".
+4) hyjal-taktik__bandalar-1.2.entwurf.md – ersetzt 1.1. Jetzt zwei Guides (Method + Warcraft Tavern) in den Grundzügen
+   übereinstimmend; neu: Zeiten (Treants 15–20 s, dann jede Minute; Wurzeln 9 s ab ~45 s, Magie, sofort bannen; Himmelszorn ab
+   ~48 s, 3 Spieler, 10 m; Hieb ~alle 20 s), Dornen treffen laut Method die Nahkämpfer am Boss, 3 Tanks empfohlen. Anzahl
+   gewurzelter Spieler weiter "noch nicht bestätigt".
+   Alle Abschnitte unter 1900 Zeichen (gemessen: max. 971).
+   Nicht entworfen: Method Well of Sorrow und Amethrax heute nicht abrufbar (Fehler der Seite) -> nächster Lauf. Method-Guides
+   Ancient of Decay, Time-Lost Battalion, Old Gloomlurker, Onyxia noch nicht gelesen -> nächster Lauf.
+   Übersichten: kein 1.4. Barrow-Reihenfolge laut Method-Navigation UND Warcraft Tavern gleich (Chillhowl, Elder Tangleclaw,
+   Khalith, Well of Sorrow, Amethrax, Del'lynar, Ravus and Darlissa, Sonya), Wowhead (10.12., selbst "unbestätigt") anders und
+   legt Well of Sorrow hinter die Brosche-Tür -> Widerspruch, bleibt "noch nicht bestätigt".
+   Hinweis Supervisor: Die Beiträge nennen "Paladine" beim Bannen (so in Method/Bandalar 1.1) – bitte prüfen, ob das für unsere
+   Horde-Gilde auf Forever passt.
+
+C – MATERIALIEN/REZEPTE: nichts Bestätigtes. Wowhead nennt nur Brosche-Bruchstücke, Unsullied Owl Statuette (Ruf) und
+   Raid-Fläschchen-Rezepte "noch nicht verfügbar". Nichts eingetragen.
+
+D – RESISTENZ-KANÄLE: keine. Keine Quelle (Blizzard, Method, Warcraft Tavern, Wowhead) nennt Resistenzbedarf für Barrow/Hyjal.
+   Frost bei Chillhowl, Natur/Feuer bei Tangleclaw = nur Verdacht, zu messen.
+
+E – TAKTIK-ZAHLEN (research/raidmaster-taktikzahlen.md, Nr. 17–24, Quellen selbst abgerufen):
+   17 Kalecgos Spektrale Erschöpfung 1 Min.  ja: 60 Sek. (warcraft.wiki.gg Kalecgos_(tactics))
+   18 Hans'gar/Franzok 85/55/30 %          ABWEICHEND: 85/55/25 % (Icy Veins: Hans'gar raus 85–70 % und 25–15 %, Pressen 55–40 %)
+   19 Darmac 85/65/45 %                    ja (Icy Veins; mythisch zusätzlich 25 %)
+   20 Garothi 65/35 %                      TEILWEISE: Schwellen gehören zum Apokalypse-Antrieb (danach Ausrottung); wiki 65/35 % hc/mythisch,
+                                           60/20 % normal; Icy Veins 65/25 % -> Quellen widersprechen sich beim 2. Wert
+   21 Tarragrue 10 %                       ja: 10 % (warcraft.wiki.gg The_Tarragrue_(tactics))
+   22 Tarragrue 10 % (Wichtig-Text)        ja: 10 % (wie 21)
+   23 Leuchtendo/Torq 40 m                 ja: 40 Yards (Raised Guard, warcraft.wiki.gg Cauldron_of_Carnage) – Einheit Yards, nicht Meter
+   24 Rik Resonanz 4–6 Stapel              ja: 4–6 (Icy Veins, Kurzfassung "nach 5 Stapeln Sonic Blast")
+   Alle: Original-Wert, auf Forever nicht eigens bestätigt (Raids auf Forever nicht angekündigt).
+   Deckt sich mit RaidMaster-Bericht 25.11. (Nr. 18 abweichend 25 %). Nächster Lauf: Nr. 25 (letzte offene Zeile).
+   RaidData.lua nicht angefasst.
+
+Quellen: https://www.method.gg/wow-forever/raids, https://www.method.gg/wow-forever/raids/the-barrow-deeps/chillhowl,
+https://www.method.gg/wow-forever/raids/the-barrow-deeps/elder-tangleclaw,
+https://www.method.gg/wow-forever/raids/the-barrow-deeps/khalith-the-dreadspinner,
+https://www.method.gg/wow-forever/raids/hyjal-summit/bandalar, https://www.warcrafttavern.com/forever/guides/barrow-deeps/,
+https://www.wowhead.com/forever/guide/raids/barrow-deeps-overview,
+https://worldofwarcraft.blizzard.com/en-us/news/24315281/wow-forever-hotfixes-december-10-2026
