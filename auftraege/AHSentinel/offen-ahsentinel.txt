@@ -20,6 +20,12 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> SPIELTEST 06:37 Markt › Entzaubern (0.65.651, 4 Bilder; Supervisor 06:37) <<<
+ Nachgerechnet, geht auf: Gamaschen 44 × (8s85 − 7s36) = 65s56, 20 % ✓; Kettenhose 28 × (2s64 − Ø 2s14) ≈ 14s, 23 % ✓; Kettengürtel 20 × ~0s44 ≈ 8s90, 20 % ✓; Hose 4s43 − 3s54 = 89c, 25 % ✓.
+ Rendite-Stufe 20 % wirkt auch im Markt ✓. Gleicher Wert im gleichen Band (Armschienen/Gamaschen 8s85) ✓.
+ Für DE-POOL1: Hose-Tooltip im Markt sagt "Tabelle · hochgerechnet aus 2867 eigenen Entzauberungen" – der Pool ist also schon da (2867!), trotzdem Wenig-Daten-Abschlag (4s43 statt 4s86).
+ Klarheit (Psychologie): Zeilen mit "echt aus 768" zeigen gleichzeitig "Sicherheit: niedrig" – für den Spieler widersprüchlich. Sagen, WORAUF sich "Sicherheit" bezieht (z. B. Preis/Absatz statt Ausbeute).
+
 >>> SPIELTEST 06:33 (0.65.651, 3 Bilder; Supervisor 06:34) – Beleg zu SPIELTEST 06:16 (3) <<<
  Liste vs. Tooltip nachgerechnet: Gemusterte bronzene Armschienen (Band 21–25, gemessen Ø 83,8 %/10,3 %/5,9 %): Liste Wert 8s85 / +1s85, Tooltip +1s86 bei 7s -> 8s86: gleich (1c).
  Zauberbinder-Hose (Band 16–20, "noch 1/30"): Liste 4s43 / +89c, Tooltip +1s32 bei 3s54 -> 4s86; Verhältnis 4,43/4,86 = 0,911 (06:16: 4,47/4,90 = 0,912).
