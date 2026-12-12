@@ -140,6 +140,12 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> PRÜFUNG 0.65.656 + 0.65.657 (Supervisor 08:31) <<<
+ Selbst: Datei-Abgleich 655->656 (Vollscan, TestRoutine, Locale, CHANGELOG, Version) und 656->657 (UI_Buy, Vollscan, CHANGELOG, Version) = Berichte; Sniper/Wächter unverändert;
+ download/ nur 0.65.486. UI_Buy 657: kein OnMouseWheel mehr (grep). Vollscan 657 VS:Incomplete: missing = n − count > max(5, 1 %) -> nicht übernehmen, unabhängig vom AH – entspricht
+ Vorgabe 08:24. T620 berechnet + Gegenprobe ohne Wahl – erledigt wie gewünscht. Beide ANGENOMMEN vorbehaltlich Spieltest (Mausrad über Liste; AH während Scan verlassen).
+ Offen bis Release: "Suche läuft" hängt, eine erklärte Gewinnzahl, dann Gesamttest -> CurseForge mit OK des Nutzers.
+
 >>> NUTZUNG KNAPP (Nutzer 12.12. 08:23, ca. 1 %; Supervisor 08:23) – NUR DAS: <<<
  (1) DE-MAUSRAD1: Mausrad über Entzauber-Liste nur scrollen (UI_Buy Z. 505/506 OnMouseWheel->BuyNext entfernen; Kauf nur per Knopf). (2) VOLLSCAN-ZU1: unabhängig vom AH-Zustand
  nicht übernehmen, wenn gelesen − gültig > max(5, 1 %) (Vollscan.lua nach TrimRead). Je 1 gezielter Test + Gegenprobe, addon_check, Discord-Version, kurzer Bericht DEUTSCH.
