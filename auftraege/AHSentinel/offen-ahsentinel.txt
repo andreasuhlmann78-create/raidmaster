@@ -20,6 +20,12 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> PRÜFUNG 0.65.649 + 0.65.650 (Supervisor 12.12. 06:13) <<<
+ Selbst: Datei-Abgleich 648->649 und 649->650 deckt sich genau mit den Berichten (SCHUTZ-REST1 sauber angewendet, gut). Sniper/Wächter/Seller/Buy unverändert,
+ download/ nur 0.65.486. 649 Wächter-Meldung mit neuem Namen (+ ruRU-Fehler aus 648 behoben) und 650 Markt › Entzaubern "Aktualisieren" live (höchstens 20 Preisprüfungen,
+ bestehende gedrosselte Warteschlange, Seller.lua unverändert) – ANGENOMMEN vorbehaltlich Spieltest. Verdacht, im Spieltest zu sehen: 20 Preisprüfungen während Sniper läuft –
+ bremst es den Sniper? (Messzeile). Weiter: Variante im Item-Namen, dann TT-STAPELWERT1+TT-PROZENT1.
+
 >>> PRÜFUNG 0.65.648 (DE-UEBERSICHT1 S2+S4; Supervisor 12.12. 06:04) <<<
  Selbst: Datei-Abgleich ALLER Dateien gegen 0.65.647 – geändert genau DEBuy, UI_Buy, Diag, Locale×10, CHANGELOG×2 sowie AHAnalyzerPro.lua/.toc (nur Versionsnummer, diff
  belegt) = Bericht. Sniper/Wächter/Seller/Buy gleich. download/ nur 0.65.486. Je Stufenband ≥ 20, Name "Entzauber-Schnäppchen", Messzeile – entspricht Entscheiden 05:47.
