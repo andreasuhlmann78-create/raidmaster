@@ -1,4 +1,4 @@
-# Stand 12.12.2026 07:53 · Version 0.65.655 veröffentlicht (MARKT-SNIPER-MAX1, Zip ed153cbe)
+# Stand 12.12.2026 08:23 · Version 0.65.656 veröffentlicht (VOLLSCAN-ZU2, Zip 38c18bb9)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
@@ -13,6 +13,7 @@
 - SCHUTZ-REST2 (07:13) gilt: Testlauf > 15 Min. anhalten/eingrenzen, Zeit je Testblock im Bericht, 12 Sprachen nur bei Locale-Änderung.
 
 ## Gerade in Arbeit / Reihenfolge (Supervisor 07:08)
+0. VOLLSCAN-ZU2 in 656 (Grundlinie aus letzten Scans, Sperre auch ohne Schliess-Ereignis). 654/655 angenommen 07:59.
 1. MARKT-SNIPER-MAX1 umgesetzt in 655 (Knopf + Empfehlung = lohnt bis der Zeile). Vorschlag offen: Formular-Vorbelegung/Warnung in Sniper-Dateien (Freigabe nötig).
 2. "Suche läuft" + Sniper Stillstand/Blinken belegen >3 Min. belegen. 3. Stückzahl je Band aus Vollscan; MARKT-SNIPER1 Rechtsklick. 4. TT-STAPELWERT1+TT-PROZENT1 (+Bild 00:38), FEHLBESTAND-DE1, FARM.
 - Verdacht, zu messen: D:PlannedValue speichert je Entzauber-GRUPPE, DealValue ist aber je Item (gemessen/Korrektur) -> mögliche Ursache Liste/Tooltip-Abweichung.

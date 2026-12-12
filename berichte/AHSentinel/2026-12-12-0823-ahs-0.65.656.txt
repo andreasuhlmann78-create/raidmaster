@@ -1,0 +1,19 @@
+AHSentinel 0.65.656 – VOLLSCAN-ZU2 (Befund HOCH 08:08: VOLLSCAN-ZU1 wirkte im Spiel nicht, 23,7 % ohne Daten übernommen) + T620 berechnet – umgesetzt, zur Prüfung
+Zeit 08:23 (Europe/Zurich, 12.12.). Auf 0.65.655 aufgebaut. Startdatei unverändert. Zip md5 38c18bb9. addon_check OK.
+Ursache (Code 0.65.655, belegt soweit ohne Spieldaten möglich): die Sperre griff nur bei "AH zu" (Ereignis während des Einlesens ODER A:IsAHOpen() falsch) UND
+ Zeilen GANZ ohne Daten (kein Item). Die Upload-Zahl 253846;193717 ist M1d = gelesen;GÜLTIG (gültig = Item UND Sofortkauf). Zwei Lücken: (a) "ohne Daten" zählte Zeilen mit
+ Item, aber ohne Sofortkauf nicht mit; (b) kam das Schliessen nicht an (AH verlassen ohne AUCTION_HOUSE_CLOSED bzw. ahOpen blieb wahr), galt das AH als offen -> keine Sperre.
+ Welche der beiden im Spiel zutraf: Verdacht, zu messen – die Messzeile trennt das jetzt (siehe unten). Dass die Messzeile im Upload 08:06 fehlte: in 655 wird sie
+ geschrieben (s662 prüft sie); Verdacht, zu messen, ob sie in der hinteren Reihe des Protokolls verdrängt wurde – neu steht die Entscheidung in derselben Zeile.
+Neu (Vollscan.lua): VS:MissingBaseline() = unterer Median von (gelesen − gültig)/gelesen der letzten angenommenen Vollscans (st.m1d, ab 3 Scans; normal 0–10 Zeilen ≈ 0 %).
+ VS:Incomplete: NICHT übernehmen, wenn (a) AH zu und fehlend > max(5, 1 %), (b) Zeilen ohne Item > max(5, 1 %), oder (c) fehlend > Toleranz + 2 × Grundlinie –
+ (c) gilt UNABHÄNGIG vom AH-Zustand (Vorgabe Supervisor). Ohne Grundlinie (erste Scans) nur (a)/(b): Server mit vielen reinen Gebots-Auktionen werden nie dauerhaft gesperrt.
+ Fall 08:04 (253846/193717, Grundlinie ≈ 0) -> nicht übernommen, Meldung "Scan unvollständig – nur 193717 von 253846 Auktionen mit Daten (AH während des Scans verlassen?)".
+ Messzeile VOLLSCAN "Einlesen: n · gültig · ohne Daten (erste bei) · ohne Sofortkauf · AH beim Ende (Ereignis ja/nein, offen) · Grundlinie · übernommen/NICHT (Grund)".
+T620 (Supervisor 07:59): Erwartung jetzt aus DEB:DEMinRoi berechnet (Stufe 20 -> 833) UND Gegenprobe ohne Wahl (-> 769, DE30) im selben Check.
+SCHUTZ-REST1/2: (1) Datei-Abgleich gegen announce 655: Vollscan, TestRoutine, Locale + 9 Sprachen (1 Text), CHANGELOG EN/DE, toc, Version – sonst nichts.
+ (2) Abnehmer: 57 Vollscan-Szenarien + s662/s663/s665 + smoke_all: 60 PASS, 1 FAIL = s272 nur noch T647 (Tempo im Nachbau, auf 653 gleich; T856/T620 jetzt grün) – 508 s.
+ (3) addon_check OK (123 s). (4) s665 PASS (18 Prüfungen), Gegenprobe 655 FAIL 3 (Fall 1 und 3 übernommen). 12 Sprachen s665/s662 PASS.
+ (5) Daten-Sicherheit: ein unvollständiger Scan überschreibt nichts mehr; Kauf/Gold nicht berührt.
+Folge-Schaden 08:04 (Supervisor): Teil-Scan bleibt bis zum nächsten vollständigen Vollscan; RM informiert durch Supervisor.
+Weiter: "Suche läuft" >3 Min., Sniper Stillstand/Blinken belegen, Stückzahl je Band aus Vollscan, MARKT-SNIPER1, TT-STAPELWERT1/TT-PROZENT1 (+ Spieltest 07:44).
