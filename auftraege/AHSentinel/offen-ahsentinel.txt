@@ -36,6 +36,8 @@
  AUS/AN geschaltet. Bitte mit Sniper-Diag (Zeitpunkte Ziel gesetzt / erste Suche / Treffer / Blinken) BELEGEN, warum nach "Ziel setzen" nichts sichtbar passierte und warum das
  Treffer-Blinken nur 1–2 s dauert, obwohl "Kaufbar jetzt: 20 Stück" weiter galt. ACHTUNG: Sniper.lua/UI_Sniper.lua sind gesperrt ("Sniper wird nicht angerührt") –
  nur Ursache belegen und Vorschlag machen; Änderung erst nach Freigabe des Nutzers (über Supervisor).
+ NACHTRAG Bilder 07:00 (0.65.653): Sniper kaufte danach 20/20 Armschienen zu je 7s (Ziel erfüllt 1g40, "Treffer 20 · gekauft 20 (100 %)", Ø Reaktion 24,1 -> 15,8 s).
+ Statuszeile vorher "sucht gerade: Grüne Eisenarmschienen" -> Verdacht: "steht still" = Sniper war beim anderen Ziel in der Runde (urgentKey nur wenn armed). Mit Diag belegen.
  NACHTRAG Bild 06:55: Sniper-Eingabe zeigt "8s 75c" / "1g 75s" – ob der Markt-Knopf das vorbelegt oder der Nutzer es selbst eingetippt hat, ist offen (Frage an Nutzer).
  Bei Grüne Eisenarmschienen warnt AHS schon: "Max 15s liegt 20 % über Lohnt bis (12s55) … Knopf 'Max folgt Lohnt bis'" – dieselbe Warnung fehlt beim Armschienen-Ziel 8s75 > 8s13 (prüfen).
  Gut: Ziel aus dem Markt mit 20 Stück statt 148 (vorsichtig) – Stückzahl im Bericht begründen.
