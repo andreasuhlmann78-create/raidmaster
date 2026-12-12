@@ -1,0 +1,36 @@
+AHSentinel – PLAN DE-UEBERSICHT1 (Übersicht "kaufen bis je Stufenband" im Schalter "Entzaubern lohnt") – PLAN, noch nichts gebaut
+Zeit 12.12.2026 (Europe/Zurich). Projekt-Sitzung AHSentinel. Grundlage Code 0.65.646 (UI_Buy.lua, DEBuy.lua, Disenchant.lua, UI_MarketView.lua), Supervisor-Bericht
+2026-12-11-1939-entzauber-preisgrenzen.txt (Formel: Wert = Σ Chance × Menge × Preis × 0,95; kaufen bis = Wert / (1 + Mindestgewinn der Gruppe)).
+
+IST (Code belegt)
+- Schalter "Entzaubern lohnt: an" (UI_Buy p.deTable, Zeile ~469) zeigt DEB:Candidates(B.results) = Teile aus der LETZTEN EINKAUF-SUCHE; Spalten Item/iLvl/Preis/
+  "Entzauberungswert"/Gewinn/Rendite. "Entzauberungswert" = DB:Value = MK:LimitFromNet = KAUFGRENZE ("lohnt bis"), nicht der Wert (Befund b3 bestätigt).
+- Kandidaten erst, wenn die Suche fertig ist (Candidates liest B.results; B.partial nicht) -> bei 60-s-Suche lange leer (Bild 23:51).
+- Kein Rechtsklick-Menü: p.deTable = UI:Table(... noMenu = true ...) (UI_Buy Zeile ~481) (Befund b5 bestätigt).
+- Markt › Entzaubern "Aktualisieren" (UI_MarketView ~1684): p.fresh = true; p:Refresh() – rechnet nur den letzten Scan neu (Befund b4 bestätigt).
+
+PLAN (eine Version je Schritt, jeweils veröffentlichen)
+S1 (b3, b5, Laufendes): Spalten eindeutig – "Wert (nach Gebühren)" = Tooltip-Wert (D:PlannedValue/DealValue ohne Mindestgewinn), "kaufen bis" (DB:Value, wie heute),
+   "Gewinn" und "%" = Wert − Preis wie die Tooltip-Gewinn-Zeile (eine Zahl überall, SN2115b). Kauf-Urteil unverändert (Preis ≤ kaufen bis).
+   Rechtsklick-Menü wie Einkauf-Liste (noMenu weg, gleicher Menü-Weg; Rechtsklick kauft nie; Sniper-Dateien unberührt – nur UI:OpenSniperFor).
+   Kandidaten schon während der Suche aus B.partial (Neuberechnung höchstens 1×/2 s, als Hintergrund-Aufgabe wie heute).
+   Tests: Liste = Tooltip für dasselbe Angebot (Zahlen aus Bild 22:32: Wert 23s61, Preis 18s -> Gewinn +5s61); Rechtsklick-Menü vorhanden, kein Kauf; Gegenprobe 646.
+S2 (a, b, b2, d): Übersicht je Stufenband oben im Schalter: Zeilen = Band (1–15, 16–20 … 61–65) × (grün Rüstung / grün Waffe / blau); Spalten Wert, kaufen bis
+   (Mindestgewinn der Gruppe bzw. eingestellte Stufe, DE-ROI20), Stück unter der Grenze, günstigstes Angebot. Nur LIVE-Daten aus der Einkauf-Suche (EK-LIVE1), kein Scan.
+   "Genügend": nur Bänder/Items mit mindestens N Stück unter der Grenze (Einstellung, Standard 20 – Entscheid 21:34).
+   OFFENE FRAGE an den Nutzer (über Supervisor): gilt "ab 20 Stück" je BAND (Summe aller Teile des Bandes unter der Grenze) oder je ITEM? Grüne Teile sind fast immer
+   Einzelstücke – je Item würde fast nichts übrig bleiben. Vorschlag: je Band; Item-Zeilen darunter nur aus Bändern mit ≥ 20. Messung dazu in S2: Anzahl Bänder/Items, die
+   bei 1/3/5/10/20 Stück übrig bleiben (Messzeile DE-UEBERSICHT, ohne Namen).
+   Datenquelle: eine breite Live-Suche "Rüstung+Waffen grün/blau" (Einkauf-Weg, bis vollständig) – moderne Browse-Antwort kennt je Variante minPrice + Gesamtmenge,
+   NICHT wie viele Stück unter der Grenze liegen. Für "Stück unter der Grenze" braucht es je Item die Item-Suche (Kosten wie Punkt 13: gedrosselt, oberste Items zuerst).
+   -> Vorschlag: Band-Summe = Σ Gesamtmenge der Varianten, deren minPrice ≤ kaufen bis (obere Schranke, als "bis n" gekennzeichnet); genaue Zahl nach Item-Suche.
+S3 (b4): Markt › Entzaubern "Aktualisieren" holt die gezeigten Items live (Einkauf-Weg, gedrosselt), zeigt "Stand live hh:mm"; AH zu -> "Scan vor x Min. – AH öffnen zum
+   Aktualisieren". Test + Gegenprobe.
+S4 (c): neuer Name für Schalter und Ansicht – Vorschläge (Nutzer wählt):
+   1. "Gewinn durch Entzaubern" / "Profit by disenchanting"   (sagt den Nutzen)
+   2. "Billig kaufen, entzaubern" / "Buy cheap, disenchant"   (sagt, was man tut)
+   3. "Entzauber-Schnäppchen" / "Disenchant bargains"         (kurz, wie "Schnäppchen" im Kaufen-Reiter)
+   Bis zur Wahl bleibt "Entzaubern lohnt".
+Dazu (angenommen 05:29): Variante im Namen der Einkauf-Liste (Itemstufe/Suffix), damit "n gesamt" eindeutig ist – mit S1.
+Nebenbei (Supervisor 05:29): CHANGELOG 0.65.647 erwähnt "Wer früher den Rendite-Knopf auf 10 % gestellt hatte, steht jetzt auf 20 % – Knopf prüfen".
+Sniper/Wächter: nicht angefasst. Nicht tottesten: je Schritt gezielte Tests (DE- und Einkauf-Szenarien) + 12 Sprachen für neue Tests.
