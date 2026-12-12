@@ -1,0 +1,190 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "DRUID",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 49,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1796832783-a6f220",
+ "kind": "wege",
+ "npc": [],
+ "time": 1796832783,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 15,
+     "p": [
+      51.4,
+      68.7,
+      51.1,
+      67.3,
+      50,
+      65.7,
+      49.4,
+      65.5,
+      48.3,
+      65.2,
+      47.2,
+      65.1,
+      46.2,
+      64.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "n": 4,
+     "p": [
+      53.1,
+      69.8,
+      52.7,
+      68.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      ""
+     ],
+     "n": 2,
+     "p": [
+      51.4,
+      68.7,
+      52.7,
+      68.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 3,
+     "p": [
+      53.1,
+      69.8,
+      54.6,
+      68
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 6,
+     "p": [
+      43.5,
+      60.3,
+      44.4,
+      58.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 39,
+     "p": [
+      42.1,
+      55.3,
+      43,
+      57.4,
+      44.4,
+      58.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 12,
+     "p": [
+      42.1,
+      55.3,
+      44,
+      54.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 46,
+     "p": [
+      42.1,
+      55.3,
+      41.1,
+      53.8,
+      40.5,
+      52.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 3,
+     "p": [
+      44.4,
+      58.3,
+      44,
+      54.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1456|o|",
+      "1456|o|"
+     ],
+     "n": 3,
+     "p": [
+      45.1,
+      56.1,
+      44,
+      54.9
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1456,
+   "name": "Thunder Bluff"
+  }
+ ]
+}
