@@ -1,0 +1,12 @@
+AHSentinel 0.65.652 – SPIELTEST 06:16 (1) iLvl-Filter in Entzauber-Schnäppchen + (3) Messzeile DE-WERT-VERGLEICH – umgesetzt, zur Prüfung
+Zeit 06:27 (Europe/Zurich, 12.12.). Auf 0.65.651 aufgebaut. Startdatei unverändert. Zip md5 66c2b59c. addon_check OK.
+SCHUTZ-REST1: (1) Datei-Abgleich gegen announce 0.65.651: geändert AHAnalyzerPro.lua/AHSentinel.toc (Version), CHANGELOG.md/.de.md, DEBuy.lua, Diag.lua, Tooltip.lua, UI_Buy.lua;
+ sonst gleich; GoldSentinel* = shared/. (2) Abnehmer: TT:DisenchantVerdict (alle Tooltip-Szenarien: 88 ausgewählt, 87 gelaufen PASS), RefreshDE/Candidates (alle 26 DE-Szenarien
+ + smoke_all PASS). (3) Ladetest + addon_check OK. (4) s660 neu PASS, 12 Sprachen PASS; Gegenprobe 0.65.651 FAIL 4. (5) Kauf-Wege nicht berührt (Filter nur Anzeige; Mausrad
+ kauft von oben = nur noch gefilterte Teile – gewollt). (6) kein Gesamttest.
+(1) Ursache BELEGT (Code 0.65.651): UI_Buy p:RefreshDE nahm DEB:Candidates(B.results/B.partial) ohne UI:FilterIlvl; die Einkauf-Liste filtert die Itemstufe nur bei der Anzeige
+ (die Suche selbst kennt keinen iLvl-Filter). Jetzt gleicher Filter (Itemstufe der Variante), VOR der Zählung "ab 20 Stück je Stufe".
+(3) Ursache NOCH NICHT belegt (Verdacht): Liste Hose Wert 4s47, Tooltip 4s90. Beide rufen D:DealValue; Unterschied vermutlich Rechenmodus/Materialpreis-Zwischenspeicher
+ (D.matCache) oder Gehirn-Modus. Messzeile DE-WERT-VERGLEICH (ohne Entwicklermodus, je Item 1×): "Item · Liste (Modus, Gehirn) · Tooltip (Modus) · Grundlage · Korrektur · Entzauberungen".
+ Wird mit DE-POOL1 (eine Rechnung, Pool statt Wenig-Daten-Abschlag) ohnehin angeglichen. Bitte: Hose-Tooltip zeigen, nachdem die Liste sie gezeigt hat -> Upload.
+Weiter: DE-POOL1 (Entscheid 06:21).

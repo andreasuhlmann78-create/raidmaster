@@ -1,4 +1,4 @@
-# Stand 12.12.2026 06:18 · Version 0.65.651 veröffentlicht (Variante im Namen, Zip 206e39d9)
+# Stand 12.12.2026 06:27 · Version 0.65.652 veröffentlicht (Spieltest 06:16: iLvl-Filter Entzauber-Schnäppchen, Zip 66c2b59c)
 
 ## DURCHARBEITEN (Entscheid Nutzer 12.12. 00:27/00:41): Punkte der Reihe nach, Fertiges sofort auf Discord (nur announce/, NIE download/, CF nur mit OK), nicht tottesten.
 
@@ -13,7 +13,7 @@
 - Label Varianten (Bild 00:36 (1)): Vorschlag Variante im Namen – nicht gebaut.
 
 ## Nächste Schritte (Reihenfolge Nutzer 00:27)
-2. (DE-UEBERSICHT1 umgesetzt, zur Prüfung.)
+2. (DE-UEBERSICHT1 umgesetzt; 652 Spieltest 06:16 (1) iLvl-Filter, (3) Messzeile DE-WERT-VERGLEICH.) Als Nächstes: DE-POOL1 (Entscheid 06:21: Chancen über alle Bänder gepoolt, kein Wenig-Daten-Abschlag wenn Pool passt; Liste=Tooltip).
 3. TT-STAPELWERT1 + 4. TT-PROZENT1 (eine Version; Händlerpreis nur wenn relevant; Bild 00:38 "Entzaubern statt verkaufen" mit Median statt altem Angebot).
 5. FEHLBESTAND-DE1. Dann FARM (gebaut 08.12.: ahsFARM_a/_b, gb/p639a.py, p640a.py, loc639/640.json, Tests s647/s648 – neu auf die dann neueste Version).
 Danach: alle DE-Materialien Händlerpreis-Prüfung (00:26), SALVAGER1, VERKAUFSZEIT1, BP-Punkte, GOLDBILANZ1, Händlerpreis-Widerspruch.
@@ -22,7 +22,7 @@ Danach: alle DE-Materialien Händlerpreis-Prüfung (00:26), SALVAGER1, VERKAUFSZ
 - Spieltest EK-LIVE1 mit 0.65.646 (Rüstung grün / iLvl 46–50: bis "fertig", Item öffnen). CurseForge bleibt 0.65.486 (Entscheid 21:37).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 12.12. 00:15 nicht tottesten; 00:21/00:28 DE-ROI20; 00:27 durcharbeiten; 00:41 nur Discord, nicht download/; 05:47 je Stufenband, Name Entzauber-Schnäppchen; 05:58 SCHUTZ-REST1 (Datei-Abgleich, Abnehmer, Ladetest, gezielt+Gegenprobe; Gesamttest nur vor CF und 1×/Woche).
+- 12.12. 00:15 nicht tottesten; 00:21/00:28 DE-ROI20; 00:27 durcharbeiten; 00:41 nur Discord, nicht download/; 05:47 je Stufenband, Name Entzauber-Schnäppchen; 06:21 DE-POOL1; 05:58 SCHUTZ-REST1 (Datei-Abgleich, Abnehmer, Ladetest, gezielt+Gegenprobe; Gesamttest nur vor CF und 1×/Woche).
 
 ## Wichtig zu wissen
 - WoW Forever = MODERNES AH (C_AuctionHouse). Arbeitsordner /tmp/claude-0/ahsNNN, Patches gb/pekN.py. Tests ahs-tests-vorab (scenarios_new.lua s649–s655).
