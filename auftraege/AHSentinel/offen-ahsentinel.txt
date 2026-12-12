@@ -144,6 +144,8 @@
  Selbst: Datei-Abgleich 655->656 (Vollscan, TestRoutine, Locale, CHANGELOG, Version) und 656->657 (UI_Buy, Vollscan, CHANGELOG, Version) = Berichte; Sniper/Wächter unverändert;
  download/ nur 0.65.486. UI_Buy 657: kein OnMouseWheel mehr (grep). Vollscan 657 VS:Incomplete: missing = n − count > max(5, 1 %) -> nicht übernehmen, unabhängig vom AH – entspricht
  Vorgabe 08:24. T620 berechnet + Gegenprobe ohne Wahl – erledigt wie gewünscht. Beide ANGENOMMEN vorbehaltlich Spieltest (Mausrad über Liste; AH während Scan verlassen).
+ NACHTRAG zu Release-Punkt (4) (Bild 08:33, 0.65.657, Gemusterte bronzene Armschienen): Liste Preis 6s90 (live) · Wert 9s92 · +3s02; Tooltip 'Günstigstes Angebot (Scan vor 6 Min.) 7s39',
+ 'Entzaubern: Gewinn +2s20' (= Wert 9s59 bei 7s39?, nicht 9s92) – Nutzer fragt 'warum unterscheiden sich die Preise'. Tooltip: Live-Preis zeigen, wenn eine Suche ihn kennt; Wert in Tooltip und Liste gleich; Basis jeder Zahl nennen.
  SPIELTEST 08:34 (Nutzer): Mausrad über Entzauber-Liste gescrollt -> nichts gekauft ("Gekauft 0") – DE-MAUSRAD1 im Spiel BESTÄTIGT. Scan-Test (AH verlassen) steht noch aus.
  Offen bis Release: "Suche läuft" hängt, eine erklärte Gewinnzahl, dann Gesamttest -> CurseForge mit OK des Nutzers.
 
