@@ -140,6 +140,12 @@
  (b) Alten Namen überall ersetzen (grep, auch Wächter-Meldung, Hilfe/announce-Hilfe). (c) Selbsttests im Spiel mit Einzelteil: Grenze im Test auf 1 setzen, nicht leer laufen lassen.
  Ab der nächsten Version gilt SCHUTZ-REST1 (Datei-Abgleich-Liste in den Bericht).
 
+>>> SPIELTEST 07:44 (0.65.653; Supervisor 07:45) – Wert vs. echtes Ergebnis <<<
+ Band 21–25 jetzt Wert 10s41 = Tabelle exakt (0,75×5×1s91 + 0,20×1,5×12s + 0,05×1×4s = 10s96, ×0,95 = 10s41), "lohnt bis" 7s97 (nicht Wert/1,2 = 8s68 – strengere gelernte Marge? belegen und im Tooltip sagen, WARUM).
+ Echter Versuch 07:00–07:07 (20 Gemusterte bronzene Armschienen, gleiches Band): 62 Staub (3,1/Teil statt 3,75), 5 Essenz, 4 Splitter; eingestellt zu 1s90/10s99/3s99 -> ≈ 1g79 netto
+ = ≈ 8s96 je Teil, d. h. ≈ 14 % unter dem angezeigten Wert. Angezeigte Rendite (41 %) daher zu optimistisch; die strengere Kaufgrenze 7s97 fängt es auf (gut). Bitte: nach Verkauf
+ der Mats Ist-Ergebnis in der Buchhaltung gegen Erwartung stellen (Lerndaten), und im Tooltip/Liste die Rendite auf "lohnt bis" bzw. gelernte Marge beziehen, nicht nur auf die Tabelle.
+
 >>> ENTSCHEID NUTZER 12.12. 07:18 – Ruckler <<<
  "Ruckler im Spiel sind jetzt nicht ganz so schlimm, solange es nicht so schlimm ist, dass das Spiel einfriert … zudem kann man es ingame messen und beheben."
  -> Zeitüberschreitungen in Test-Szenarien (z. B. s42/s42b/s88/s272/s274) halten eine Version NICHT zurück, solange kein Einfrieren droht; im Bericht nennen (Gegenprobe 0.65.653:
