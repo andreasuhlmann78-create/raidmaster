@@ -184,6 +184,13 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.664 + 0.65.665 (Supervisor 11:43) – RELEASE-KANDIDAT 665: Datei-Abgleich 663->664 (Vollscan, UI_Main, Locale+9, CHANGELOG, toc, Version) und
+ 664->665 (AHAnalyzerPro, DEBuy, Learn, TestRoutine, Locale+9, CHANGELOG, toc) = genau Berichte; Sniper/UI_Sniper/Watcher/Buy/Seller unverändert. Code gelesen:
+ A:ParseGold (Zahl ohne Einheit nach g/s = nächstkleinere Einheit, nur 0–99, nach c -> nil; Rechnung nachgeprüft: "2s 42"=242, "2s42"=242, "1g 20"=12000);
+ Ln:BudgetLeft gibt nil (sperrt nie), BudgetInfo nur Hinweis. Schutz je Kauf + deBuyMax bleiben. Hinweis: L7 wirkte auch auf Wächter-Flip-Hürde und Heute-Vorschläge
+ – fällt dort ebenfalls weg (deckt sich mit "keine Grenzen für den Spieler"; Max/lohnt bis gelten weiter). Angenommen.
+ NÄCHSTER SCHRITT: Release-Spieltest A/B/C + Punkt 5 laut Bericht 11:39, danach CurseForge NUR mit OK des Nutzers. <<<
+
 >>> ENTSCHEID NUTZER 11:29 – KEINE TAGESGRENZEN FÜR DEN SPIELER ("ich will für mich als Spieler gar keine Grenzen … und wenn ich 1000g am Tag Sniper-Käufe mache"):
  Die Lern-Sperre "Stufe 2 L7" (Tagesbudget Entzaubern, solange Trefferquote < 60 %) und jede andere Tages-/Lern-Grenze dürfen Käufe des Spielers NICHT sperren
  ("Nächstes kaufen", Sniper, Einkauf). Erlaubt bleibt nur ein HINWEIS (z. B. "Quote erst 45 % – Entzaubern noch unsicher"). Unverändert bleiben die Schutzregeln je Kauf:
