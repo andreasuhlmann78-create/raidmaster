@@ -20,6 +20,18 @@
  Verdacht, zu messen (Spieltest): Bremst eine bis 60 s laufende Einkauf-Suche den Sniper/Wächter (gleiche Drossel)? In der Messzeile festhalten.
  Weiter offen in Punkt 1: (2) iLvl-Vorfilter, (3) Anzeige "n geholt, weitere laden …", DE-ROI20.
 
+>>> BEFUND HOCH VOLLSCAN-ZU1 (Nutzer 12.12. 06:31; Supervisor 06:31) – VOR DE-POOL1 <<<
+ Nutzer: "wenn ich das AH scanne und bevor der Scan fertig ist das AH verlasse, meldet AHS ganz normal, dass er alle Items gescannt hat".
+ Code 0.65.652 Vollscan.lua (selbst gelesen): AUCTION_HOUSE_CLOSED -> GiveUp nur, solange NICHT run.reading (Z. 225 "if not run or run.reading then return end",
+ GiveUp Z. 212 ebenso). In der Lese-Phase (A:Job "fullscan", ReadPortion) wird das Schliessen also ignoriert; ReadPortion überspringt jede Zeile still, bei der
+ GetReplicateItemInfo nichts liefert ("if ok and itemID and buyout>0"), danach TrimRead/Finish wie ein vollständiger Scan.
+ VERDACHT, zu messen: nach dem Schliessen liefert GetReplicateItemInfo nil -> Rest wird still übersprungen -> Teil-Scan wird als vollständiger Scan gespeichert
+ (Items fehlen = wirken "nicht im Angebot", Preise/Mengen falsch, Gehirn/Uploads bekommen Teil-Daten).
+ Vorgabe: (1) In ReadPortion zählen, wie viele Zeilen gültig waren; AH zu (A:IsAHOpen false) ODER gültig < n (Toleranz klein, messen) -> Scan NICHT als vollständig
+ abschliessen: Meldung "Scan unvollständig – AH geschlossen nach x von n Auktionen, Daten nicht übernommen" (bzw. als Teil-Scan klar markiert, ohne alte Daten zu
+ überschreiben – je nachdem, was die Messung zeigt; Entscheid im Bericht begründen). (2) Messzeile VOLLSCAN: gelesen/gültig/n, AH offen beim Ende. (3) Test + Gegenprobe
+ (Nachbau: GetReplicateItemInfo ab Index k nil, AH zu -> kein "fertig"). Gleiches für andere Scan-Wege prüfen (Markt-Scan, Seiten-Scan, falls vorhanden). SCHUTZ-REST1.
+
 >>> PRÜFUNG 0.65.651 + 0.65.652 (Supervisor 12.12. 06:28) <<<
  Selbst: Datei-Abgleich 650->651 (Buy.lua, CHANGELOG, Version) und 651->652 (DEBuy, Diag, Tooltip, UI_Buy, CHANGELOG, Version) = Berichte. Sniper/UI_Sniper/Watcher/UI_Watcher/
  Seller unverändert, download/ nur 0.65.486. Buy.lua-Diff gelesen: nur VariantName + Name in ReadBrowse (Freigabe 20:51 gedeckt). 652 iLvl-Filter vor der Stufen-Zählung –
