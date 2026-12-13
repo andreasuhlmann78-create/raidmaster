@@ -1,0 +1,48 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "WARRIOR",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 38,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1797146247-474eca",
+ "kind": "wege",
+ "npc": [],
+ "time": 1797146247,
+ "version": "3.13.42",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1413|d|Crossroads",
+      "1413|d|Crossroads",
+      "1413|o|Crossroads"
+     ],
+     "n": 12,
+     "p": [
+      52,
+      29.9,
+      52,
+      30.2,
+      52.1,
+      30.4
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1413,
+   "name": "Das Brachland"
+  }
+ ]
+}
