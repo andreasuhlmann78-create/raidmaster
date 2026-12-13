@@ -1,6 +1,6 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-13 17:28 UTC
+Ausgewertet: 2026-12-13 17:33 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
@@ -19,20 +19,20 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
 | AHSentinel | 396 | `testberichte/diagnose/AHSentinel/0.65.618-a762e12cebbf.txt` |
-| BuffSentinel | 488 | `testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt` |
+| BuffSentinel | 489 | `testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
-| GSSalvagerMess | 16 | `testberichte/diagnose/GSSalvagerMess/1.1-f94ba5ec4172.txt` |
-| GSSniperLog | 190 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
-| GuildSentinel | 602 | `testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt` |
-| LevelPilot | 491 | `testberichte/diagnose/LevelPilot/3.13.42-fb0a3ee592cb.txt` |
-| ProfessionSentinel | 572 | `testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt` |
-| ThreatSentinel | 544 | `testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt` |
+| GSSalvagerMess | 17 | `testberichte/diagnose/GSSalvagerMess/1.1-f94ba5ec4172.txt` |
+| GSSniperLog | 191 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
+| GuildSentinel | 603 | `testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt` |
+| LevelPilot | 492 | `testberichte/diagnose/LevelPilot/3.13.42-fb0a3ee592cb.txt` |
+| ProfessionSentinel | 573 | `testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt` |
+| ThreatSentinel | 545 | `testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 613 | `testberichte/wege/LevelPilot/LevelPilot-wege-1797181993-6665ed.json` |
+| LevelPilot | 615 | `testberichte/wege/LevelPilot/LevelPilot-wege-1797182538-6a8f6c.json` |
 
 ## AHSentinel
 
