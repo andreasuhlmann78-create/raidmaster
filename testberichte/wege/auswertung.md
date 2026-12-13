@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4185, Knoten 1571, zusammenhängende Teile 27
+- Wegstücke 4194, Knoten 1571, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1503 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -355,12 +355,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 340, Knoten 745, zusammenhängende Teile 4
+- Wegstücke 383, Knoten 932, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 721 Knoten, Bereich 29–69 / 6–61
-  - Teil 2: 19 Knoten, Bereich 70–76 / 14–19
-  - Teil 3: 4 Knoten, Bereich 68–70 / 19–20
-  - Teil 4: 1 Knoten, Bereich 46–46 / 35–35
+  - Teil 1: 839 Knoten, Bereich 29–69 / 6–61
+  - Teil 2: 30 Knoten, Bereich 33–34 / 50–65
+  - Teil 3: 24 Knoten, Bereich 33–38 / 67–73
+  - Teil 4: 19 Knoten, Bereich 70–76 / 14–19
+  - Teil 5: 11 Knoten, Bereich 37–39 / 25–28
+  - Teil 6: 4 Knoten, Bereich 68–70 / 19–20
+  - Teil 7: 4 Knoten, Bereich 34–35 / 65–67
+  - Teil 8: 1 Knoten, Bereich 46–46 / 35–35
 - **Widerspruch:** gesperrt (FEST) bei 61.4,39.1, aber 6× gelaufen
 - Gesperrte Wegstücke: 1
 
@@ -433,7 +437,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2482, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2483, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1394,3 +1398,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 14757 | 1425 | 59.7,77.8 -> 59.6,77.7 | 0.1 % | klein |
 | 257316 | 1440 | kein Ort im Datenpaket -> 78.4,68.9 | - | fehlt im Datenpaket |
 | 257322 | 1440 | kein Ort im Datenpaket -> 64.8,80.1 | - | fehlt im Datenpaket |
+| 4500 | 1445 | 36.3,31.4 -> 36.3,31.4 | 0.0 % | klein |
+| 4501 | 1445 | 37.2,33.1 -> 37.1,33.0 | 0.1 % | klein |
+| 4502 | 1445 | 37.4,31.4 -> 37.3,31.4 | 0.1 % | klein |
+| 4792 | 1445 | 55.4,26.3 -> 55.4,26.2 | 0.1 % | klein |
+| 4880 | 1445 | 46.9,17.5 -> 46.9,17.4 | 0.1 % | klein |
+| 4883 | 1445 | 36.4,30.9 -> 36.4,30.9 | 0.0 % | klein |
+| 4983 | 1445 | 41.0,36.7 -> 41.0,36.6 | 0.1 % | klein |
