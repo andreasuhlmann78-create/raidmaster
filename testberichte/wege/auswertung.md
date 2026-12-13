@@ -4,10 +4,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1741, Knoten 1186, zusammenhängende Teile 10
+- Wegstücke 1748, Knoten 1186, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1082 Knoten, Bereich 35–67 / 8–84
-  - Teil 2: 64 Knoten, Bereich 46–60 / 84–98
+  - Teil 2: 64 Knoten, Bereich 46–59 / 84–98
   - Teil 3: 14 Knoten, Bereich 44–46 / 57–60
   - Teil 4: 8 Knoten, Bereich 34–37 / 42–44
   - Teil 5: 5 Knoten, Bereich 46–48 / 44–44
@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4194, Knoten 1571, zusammenhängende Teile 27
+- Wegstücke 4200, Knoten 1571, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1503 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -375,9 +375,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 670, Knoten 613, zusammenhängende Teile 6
+- Wegstücke 686, Knoten 615, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 513 Knoten, Bereich 39–79 / 17–46
+  - Teil 1: 515 Knoten, Bereich 39–79 / 17–46
   - Teil 2: 66 Knoten, Bereich 58–60 / 41–65
   - Teil 3: 26 Knoten, Bereich 34–40 / 52–63
   - Teil 4: 4 Knoten, Bereich 65–66 / 33–33
