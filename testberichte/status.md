@@ -1,14 +1,14 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-13 13:51 UTC
+Ausgewertet: 2026-12-13 15:38 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 07.12.2026 23:13 UTC | 0.65.616 | forever 1.60.1 (Interface 16001) | 1086 | 4 | 32 | 17 | 267 |
-| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 59 |
-| GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 120064 |
+| AHSentinel | 07.12.2026 23:13 UTC | 0.65.616 | forever 1.60.1 (Interface 16001) | 1086 | 4 | 32 | 17 | 39 |
+| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 55 |
+| GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 112677 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 6 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 0 |
 | RaidMaster | 25.11.2026 13:44 UTC | 3.0.49 | forever 1.60.1 (Interface 16001) | 10 | 0 | 0 | 0 | 0 |
@@ -19,14 +19,14 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
 | AHSentinel | 396 | `testberichte/diagnose/AHSentinel/0.65.618-a762e12cebbf.txt` |
-| BuffSentinel | 485 | `testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt` |
+| BuffSentinel | 486 | `testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSalvagerMess | 16 | `testberichte/diagnose/GSSalvagerMess/1.1-f94ba5ec4172.txt` |
-| GSSniperLog | 188 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
-| GuildSentinel | 599 | `testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt` |
-| LevelPilot | 488 | `testberichte/diagnose/LevelPilot/3.13.42-fb0a3ee592cb.txt` |
-| ProfessionSentinel | 569 | `testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt` |
-| ThreatSentinel | 541 | `testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt` |
+| GSSniperLog | 189 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
+| GuildSentinel | 600 | `testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt` |
+| LevelPilot | 489 | `testberichte/diagnose/LevelPilot/3.13.42-fb0a3ee592cb.txt` |
+| ProfessionSentinel | 570 | `testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt` |
+| ThreatSentinel | 542 | `testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt` |
 
 ## Wegdaten (GSWEGE1)
 
@@ -102,8 +102,6 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [CLIENT] T197 K – Gewinn-Fenster am Berufsfenster (anleitung: Berufsfenster öffnen (mit und ohne ProfessionSentinel), dann /ahs testroutine k: T192 ohne "überdeckt", T195 ohne Fehler)
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 144× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.598 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 14:44 UTC
-- 84× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.598 · forever 1.60.1 (Interface 16001) · zuletzt 06.12.2026 14:44 UTC
 - 35× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.610 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:51 UTC
 - 4× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.610 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:29 UTC
 
@@ -210,7 +208,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 **Testlauf 0.9.104 · forever 1.60.1 (Interface 16001) · 02.12.2026 09:00 UTC** – OK 1 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 59× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.9.106, 0.9.108 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:17 UTC
+- 55× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.9.108 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:17 UTC
 
 ## GuildSentinel
 
@@ -356,7 +354,7 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [SKIP] T318 K – L7 unsichere/alte Werte ohne Kauf-/Verkaufsempfehlung (grund: nicht anwendbar: GuildSentinel gibt keine Kauf-/Verkaufsempfehlung; den Marktwert liefert AHSentinel (GetMarketValue) fertig)
 
 **Fehler im Spiel (letzte 7 Tage)**
-- 120064× `Lua`: Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel') – Version 0.9.66 · forever 1.60.1 (Interface 16001) · zuletzt 13.12.2026 13:36 UTC
+- 112677× `Lua`: Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel') – Version 0.9.66 · forever 1.60.1 (Interface 16001) · zuletzt 13.12.2026 13:36 UTC
 
 ## LevelPilot
 
