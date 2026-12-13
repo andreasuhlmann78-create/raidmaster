@@ -1,0 +1,41 @@
+forever 1.60.1 71346|16001|2026-12-13 20:53
+ProfessionSentinel 0.9.101 – Diagnose-Protokoll · 13.12.2026 20:53
+Client forever 1.60.1 (71346) · Interface 16001 · Sprache deDE
+Sitzungen: 158 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=gold, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 0 angefragt, 1 ausgeführt
+  Langsamste Wege dieser Sitzung: Aufgabe heute 2.8 ms ×203 · Aufgabe rezepte-api 1 0.8 ms ×1 · Alles neu (erster Teil) 0.3 ms ×1 · Neuaufbau (Teil) 0.2 ms ×1 · Aufgabe treffer 0.0 ms ×1 · Lebenslinien im Berufsfenster 0.0 ms ×1
+  Hintergrund-Aufgaben: heute ×2, Teil max 2.8 ms · rezepte-api 1 ×1, Teil max 0.8 ms · treffer ×1, Teil max 0.0 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 1: 114 neu, 0 gemerkt · Lauf 2: 0 neu, 114 gemerkt
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (23, neueste zuerst, höchstens 200)
+[13.12. 20:48:05] AUFBAU ×657, diese Sitzung 1 direkt · 657 Anfragen · Summe je Aufbau 138.9 ms (höchste), längstes Bild 16.7 ms (letzter Aufbau 1 Bilder) (zuletzt 0.2 ms) (v0.9.101)
+[13.12. 20:34:31] AUFBAU ×1175, diese Sitzung 0 TRADE_SKILL_LIST_UPDATE · 1831 Anfragen · Summe je Aufbau 82.1 ms (höchste), längstes Bild 23.2 ms (letzter Aufbau 1 Bilder) (zuletzt 4.5 ms) (v0.9.101)
+[13.12. 20:34:29] AUFBAU ×469, diese Sitzung 0 Scan · 488 Anfragen · Summe je Aufbau 101.8 ms (höchste), längstes Bild 21.5 ms (letzter Aufbau 1 Bilder) (zuletzt 6.8 ms) (v0.9.101)
+[13.12. 20:34:14] AUFBAU ×232, diese Sitzung 0 Heute herstellen · 332 Anfragen · Summe je Aufbau 109.4 ms (höchste), längstes Bild 11.8 ms (letzter Aufbau 1 Bilder) (zuletzt 3.6 ms) (v0.9.101)
+[13.12. 20:34:13] AUFBAU ×36, diese Sitzung 0 Gold je Stunde · 42 Anfragen · Summe je Aufbau 7.8 ms (höchste), längstes Bild 5.0 ms (letzter Aufbau 1 Bilder) (zuletzt 4.0 ms) (v0.9.101)
+[13.12. 20:31:14] AUFBAU ×626, diese Sitzung 0 TRADE_SKILL_SHOW · 2023 Anfragen · Summe je Aufbau 137.9 ms (höchste), längstes Bild 11.2 ms (letzter Aufbau 84 Bilder) (zuletzt 112.1 ms) (v0.9.101)
+[13.12. 17:10:46] KAUF ×2 seit 13.12., diese Sitzung 0 Item 17021 · gewünscht 20 · gekauft 20 · 1g 40s
+[13.12. 16:34:41] AUFBAU ×49, diese Sitzung 0 Herstellen fertig · 75 Anfragen · Summe je Aufbau 20.3 ms (höchste), längstes Bild 7.5 ms (letzter Aufbau 1 Bilder) (zuletzt 0.1 ms) (v0.9.101)
+[13.12. 14:22:00] AUFBAU ×15, diese Sitzung 0 AHSentinel:ledger · 17 Anfragen · Summe je Aufbau 135.1 ms (höchste), längstes Bild 6.8 ms (letzter Aufbau 200 Bilder) (v0.9.101)
+[13.12. 14:12:23] AUFBAU ×51, diese Sitzung 0 Rezept-Alarm · 56 Anfragen · Summe je Aufbau 20.0 ms (höchste), längstes Bild 10.5 ms (letzter Aufbau 1 Bilder) (zuletzt 10.5 ms) (v0.9.101)
+[13.12. 14:07:38] LANGSAM ×11, diese Sitzung 0 Neuaufbau (Teil) · 23.2 ms (zuletzt 18.0 ms) (v0.9.101)
+[13.12. 14:07:38] LANGSAM ×11, diese Sitzung 0 UI:Aufbau (Teil) · 23.2 ms (zuletzt 18.0 ms) (v0.9.101)
+[12.12. 20:54:44] AUFBAU AHSentinel:scan · 1 Anfragen · Summe je Aufbau 129.1 ms (höchste), längstes Bild 9.6 ms (letzter Aufbau 156 Bilder) (v0.9.101)
+[06.12. 12:00:01] KLICK ×10, diese Sitzung 0 Himmelblauer Farbstoff · Zauber 1249630 · RecipeID 1249630 · Liste · ausgewählt: ja · 1.2 ms (zuletzt 1.0 ms) (v0.9.101)
+[03.12. 21:00:19] AUFBAU Warteschlange · 1 Anfragen · 61.8 ms (v0.9.100)
+[28.11. 22:55:18] KAUF Eiskalte Milch · gewünscht 20 · gekauft 20 · 5s
+[28.11. 22:55:08] KAUF Eiskalte Milch · gewünscht 30 · gekauft 30 · 7s 50c
+[28.11. 22:54:20] KAUF Scharfe Gewürze · gewünscht 9 · gekauft 9 · 3s 60c
+[28.11. 22:54:13] KAUF ×2 Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[28.11. 21:14:27] KLICK ×4 Elixier der großen Stärke · Zauber 11472 · RecipeID 11472 · Liste · ausgewählt: ja · 5.0 ms (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms

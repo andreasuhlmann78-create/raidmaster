@@ -281,9 +281,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 241, Knoten 862, zusammenhängende Teile 10
+- Wegstücke 244, Knoten 863, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 532 Knoten, Bereich 5–88 / 0–75
+  - Teil 1: 533 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
   - Teil 3: 82 Knoten, Bereich 68–88 / 36–50
   - Teil 4: 33 Knoten, Bereich 78–86 / 0–9
@@ -456,7 +456,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2514, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2519, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -481,12 +481,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 2402× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 2492× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1235, Knoten 823, zusammenhängende Teile 7
+- Wegstücke 1236, Knoten 823, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 774 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -1452,3 +1452,11 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 12636 | 1423 | 70.5,47.6 -> 70.5,47.7 | 0.1 % | klein |
 | 261992 | 1423 | kein Ort im Datenpaket -> 63.0,43.1 | - | fehlt im Datenpaket |
 | 10922 | 1448 | 51.2,82.1 -> 51.2,82.2 | 0.1 % | klein |
+| 3621 | 1447 | 21.8,52.1 -> 21.9,52.0 | 0.1 % | klein |
+| 4046 | 1456 | 69.9,30.9 -> 70.3,30.7 | 0.4 % | klein |
+| 5769 | 1456 | 78.6,28.6 -> 78.8,28.8 | 0.3 % | klein |
+| 5770 | 1456 | 75.7,31.6 -> 75.5,31.2 | 0.4 % | klein |
+| 8576 | 1447 | 22.3,51.5 -> 22.3,51.6 | 0.1 % | klein |
+| 8587 | 1447 | 22.6,51.4 -> 22.5,51.4 | 0.1 % | klein |
+| 9087 | 1456 | 71.1,34.2 -> 70.9,33.4 | 0.8 % | klein |
+| 247473 | 1447 | kein Ort im Datenpaket -> 22.5,51.8 | - | fehlt im Datenpaket |
