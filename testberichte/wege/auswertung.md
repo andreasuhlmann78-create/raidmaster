@@ -4,7 +4,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1749, Knoten 1186, zusammenhängende Teile 10
+- Wegstücke 1751, Knoten 1186, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1082 Knoten, Bereich 35–67 / 8–84
   - Teil 2: 64 Knoten, Bereich 46–59 / 84–98
@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4200, Knoten 1571, zusammenhängende Teile 27
+- Wegstücke 4211, Knoten 1571, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1503 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -116,7 +116,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 777, Knoten 1066, zusammenhängende Teile 17
+- Wegstücke 779, Knoten 1066, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 936 Knoten, Bereich 3–61 / 7–93
   - Teil 2: 42 Knoten, Bereich 56–68 / 23–45
@@ -129,7 +129,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2512, Knoten 1294, zusammenhängende Teile 18
+- Wegstücke 2518, Knoten 1294, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1251 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
@@ -199,14 +199,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Östliche Pestländer (1423)
 
-- Wegstücke 54, Knoten 245, zusammenhängende Teile 16
+- Wegstücke 73, Knoten 250, zusammenhängende Teile 16
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 62 Knoten, Bereich 55–72 / 44–52
+  - Teil 1: 66 Knoten, Bereich 55–72 / 43–52
   - Teil 2: 55 Knoten, Bereich 25–49 / 60–74
   - Teil 3: 29 Knoten, Bereich 5–14 / 44–57
   - Teil 4: 20 Knoten, Bereich 19–24 / 74–77
   - Teil 5: 13 Knoten, Bereich 5–5 / 36–43
-  - Teil 6: 12 Knoten, Bereich 62–65 / 60–63
+  - Teil 6: 12 Knoten, Bereich 62–64 / 60–63
   - Teil 7: 10 Knoten, Bereich 61–64 / 49–53
   - Teil 8: 9 Knoten, Bereich 67–68 / 62–64
 
@@ -226,14 +226,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 1035, Knoten 1338, zusammenhängende Teile 24
+- Wegstücke 1117, Knoten 1345, zusammenhängende Teile 24
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1021 Knoten, Bereich 24–82 / 37–84
+  - Teil 1: 1027 Knoten, Bereich 24–82 / 37–84
   - Teil 2: 99 Knoten, Bereich 28–48 / 43–53
   - Teil 3: 38 Knoten, Bereich 6–18 / 52–62
   - Teil 4: 27 Knoten, Bereich 68–73 / 47–53
   - Teil 5: 23 Knoten, Bereich 80–85 / 46–56
-  - Teil 6: 19 Knoten, Bereich 54–60 / 46–54
+  - Teil 6: 20 Knoten, Bereich 54–60 / 46–54
   - Teil 7: 17 Knoten, Bereich 18–23 / 54–58
   - Teil 8: 14 Knoten, Bereich 57–58 / 64–69
 
@@ -243,7 +243,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Sengende Schlucht (1427)
 
-- Wegstücke 1, Knoten 2, zusammenhängende Teile 1
+- Wegstücke 2, Knoten 59, zusammenhängende Teile 1
+
+## Brennende Steppe (1428)
+
+- Wegstücke 2, Knoten 91, zusammenhängende Teile 2
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 71 Knoten, Bereich 38–66 / 22–51
+  - Teil 2: 20 Knoten, Bereich 26–28 / 19–32
 
 ## Wald von Elwynn (1429)
 
@@ -251,7 +258,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Gebirgspass der Totenwinde (1430)
 
-- Wegstücke 4, Knoten 124, zusammenhängende Teile 1
+- Wegstücke 5, Knoten 127, zusammenhängende Teile 1
 
 ## Dämmerwald (1431)
 
@@ -266,21 +273,23 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2818, Knoten 1159, zusammenhängende Teile 1
+- Wegstücke 2826, Knoten 1159, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 184, Knoten 756, zusammenhängende Teile 6
+- Wegstücke 208, Knoten 782, zusammenhängende Teile 9
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 520 Knoten, Bereich 5–88 / 0–75
+  - Teil 1: 522 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
   - Teil 3: 36 Knoten, Bereich 68–88 / 36–41
   - Teil 4: 33 Knoten, Bereich 78–86 / 0–9
-  - Teil 5: 9 Knoten, Bereich 33–36 / 60–67
-  - Teil 6: 3 Knoten, Bereich 45–46 / 38–39
+  - Teil 5: 18 Knoten, Bereich 65–67 / 46–58
+  - Teil 6: 9 Knoten, Bereich 33–36 / 60–67
+  - Teil 7: 4 Knoten, Bereich 74–75 / 57–59
+  - Teil 8: 3 Knoten, Bereich 45–46 / 38–39
 
 ## Westfall (1436)
 
@@ -364,7 +373,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Marschen von Dustwallow (1445)
 
-- Wegstücke 383, Knoten 932, zusammenhängende Teile 8
+- Wegstücke 388, Knoten 932, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 839 Knoten, Bereich 29–69 / 6–61
   - Teil 2: 30 Knoten, Bereich 33–34 / 50–65
@@ -379,9 +388,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tanaris (1446)
 
-- Wegstücke 686, Knoten 615, zusammenhängende Teile 6
+- Wegstücke 714, Knoten 624, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 515 Knoten, Bereich 39–79 / 17–46
+  - Teil 1: 524 Knoten, Bereich 39–79 / 17–46
   - Teil 2: 66 Knoten, Bereich 58–60 / 41–65
   - Teil 3: 26 Knoten, Bereich 34–40 / 52–63
   - Teil 4: 4 Knoten, Bereich 65–66 / 33–33
@@ -415,16 +424,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Un'Goro-Krater (1449)
 
-- Wegstücke 78, Knoten 332, zusammenhängende Teile 24
+- Wegstücke 93, Knoten 425, zusammenhängende Teile 32
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 167 Knoten, Bereich 42–75 / 4–33
-  - Teil 2: 48 Knoten, Bereich 39–53 / 56–68
-  - Teil 3: 17 Knoten, Bereich 59–64 / 21–29
-  - Teil 4: 11 Knoten, Bereich 37–40 / 24–28
-  - Teil 5: 9 Knoten, Bereich 70–72 / 64–68
-  - Teil 6: 8 Knoten, Bereich 57–58 / 48–51
-  - Teil 7: 7 Knoten, Bereich 74–76 / 38–40
-  - Teil 8: 7 Knoten, Bereich 74–75 / 59–64
+  - Teil 2: 54 Knoten, Bereich 39–53 / 56–68
+  - Teil 3: 22 Knoten, Bereich 41–52 / 35–38
+  - Teil 4: 17 Knoten, Bereich 59–64 / 21–29
+  - Teil 5: 16 Knoten, Bereich 53–57 / 31–35
+  - Teil 6: 15 Knoten, Bereich 56–60 / 35–37
+  - Teil 7: 14 Knoten, Bereich 54–60 / 72–77
+  - Teil 8: 11 Knoten, Bereich 37–40 / 24–28
 
 ## Moonglade (1450)
 
@@ -432,10 +441,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Silithus (1451)
 
-- Wegstücke 4, Knoten 73, zusammenhängende Teile 2
+- Wegstücke 6, Knoten 74, zusammenhängende Teile 2
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 65 Knoten, Bereich 53–82 / 19–37
-  - Teil 2: 8 Knoten, Bereich 49–52 / 37–40
+  - Teil 2: 9 Knoten, Bereich 49–52 / 37–40
 
 ## Winterspring (1452)
 
@@ -446,7 +455,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2487, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2490, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -476,9 +485,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1218, Knoten 821, zusammenhängende Teile 7
+- Wegstücke 1234, Knoten 823, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 772 Knoten, Bereich 23–78 / 12–87
+  - Teil 1: 774 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
   - Teil 3: 8 Knoten, Bereich 18–24 / 3–6
   - Teil 4: 5 Knoten, Bereich 26–31 / 2–4
@@ -536,7 +545,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Flusslande (2548)
 
-- Wegstücke 4592, Knoten 2749, zusammenhängende Teile 10
+- Wegstücke 4593, Knoten 2749, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 2699 Knoten, Bereich 16–88 / 15–97
   - Teil 2: 18 Knoten, Bereich 88–89 / 26–32
@@ -1423,3 +1432,19 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 4551 | 1458 | 63.3,48.6 -> 63.3,48.3 | 0.3 % | klein |
 | 11036 | 1423 | 71.9,48.3 -> 71.9,48.4 | 0.1 % | klein |
 | 13220 | 1451 | 81.9,18.9 -> 81.8,19.0 | 0.1 % | klein |
+| 1443 | 1435 | 47.9,54.8 -> 48.0,55.0 | 0.2 % | klein |
+| 3028 | 1456 | 56.1,46.4 -> 56.2,46.9 | 0.5 % | klein |
+| 3084 | 1456 | kein Ort im Datenpaket -> 46.3,46.4 | - | fehlt im Datenpaket |
+| 5598 | 1425 | 33.8,75.2 -> 33.7,75.1 | 0.1 % | klein |
+| 6568 | 1446 | 51.0,27.4 -> 51.1,27.3 | 0.1 % | klein |
+| 6746 | 1456 | 45.8,64.7 -> 45.7,64.3 | 0.4 % | klein |
+| 7801 | 1425 | 26.7,48.6 -> 26.7,48.5 | 0.1 % | klein |
+| 7806 | 1425 | 49.4,37.7 -> 49.4,37.7 | 0.0 % | klein |
+| 8496 | 1413 | 62.5,38.7 -> 62.5,38.7 | 0.0 % | klein |
+| 9078 | 1418 | 2.9,47.8 -> 3.1,47.7 | 0.2 % | klein |
+| 9544 | 1428 | 66.1,22.0 -> 65.9,22.1 | 0.2 % | klein |
+| 10881 | 1456 | 56.6,48.1 -> 42.9,57.1 | 16.4 % | deutlich falsch |
+| 11869 | 1456 | 40.9,62.7 -> 40.7,62.2 | 0.5 % | klein |
+| 13177 | 1428 | 65.7,24.2 -> 65.5,24.3 | 0.2 % | klein |
+| 14634 | 1427 | kein Ort im Datenpaket -> 37.6,26.6 | - | fehlt im Datenpaket |
+| 257743 | 1430 | kein Ort im Datenpaket -> 46.9,75.1 | - | fehlt im Datenpaket |
