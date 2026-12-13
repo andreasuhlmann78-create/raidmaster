@@ -433,7 +433,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2470, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2472, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -458,7 +458,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 2115× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 2158× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
@@ -1391,3 +1391,5 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 14757 | 1425 | 59.7,77.8 -> 59.6,77.9 | 0.1 % | klein |
 | 230317 | 1454 | kein Ort im Datenpaket -> 34.9,37.8 | - | fehlt im Datenpaket |
 | 14757 | 1425 | 59.7,77.8 -> 59.6,77.7 | 0.1 % | klein |
+| 257316 | 1440 | kein Ort im Datenpaket -> 78.4,68.9 | - | fehlt im Datenpaket |
+| 257322 | 1440 | kein Ort im Datenpaket -> 64.8,80.1 | - | fehlt im Datenpaket |
