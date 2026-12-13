@@ -199,16 +199,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Östliche Pestländer (1423)
 
-- Wegstücke 19, Knoten 184, zusammenhängende Teile 9
+- Wegstücke 32, Knoten 221, zusammenhängende Teile 14
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 55 Knoten, Bereich 25–49 / 60–74
-  - Teil 2: 51 Knoten, Bereich 55–72 / 44–50
+  - Teil 1: 56 Knoten, Bereich 55–72 / 43–50
+  - Teil 2: 55 Knoten, Bereich 25–49 / 60–74
   - Teil 3: 29 Knoten, Bereich 5–14 / 44–57
   - Teil 4: 20 Knoten, Bereich 19–24 / 74–77
   - Teil 5: 13 Knoten, Bereich 5–5 / 36–43
-  - Teil 6: 8 Knoten, Bereich 55–55 / 50–54
-  - Teil 7: 3 Knoten, Bereich 54–55 / 55–56
-  - Teil 8: 3 Knoten, Bereich 63–64 / 52–53
+  - Teil 6: 11 Knoten, Bereich 62–64 / 60–63
+  - Teil 7: 8 Knoten, Bereich 55–55 / 50–54
+  - Teil 8: 8 Knoten, Bereich 59–61 / 68–70
 
 ## Vorgebirge von Hillsbrad (1424)
 
@@ -226,9 +226,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 867, Knoten 1189, zusammenhängende Teile 28
+- Wegstücke 910, Knoten 1271, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 728 Knoten, Bereich 24–82 / 48–84
+  - Teil 1: 818 Knoten, Bereich 24–82 / 48–84
   - Teil 2: 134 Knoten, Bereich 48–67 / 37–56
   - Teil 3: 99 Knoten, Bereich 28–48 / 43–53
   - Teil 4: 38 Knoten, Bereich 6–18 / 52–62
@@ -247,7 +247,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Gebirgspass der Totenwinde (1430)
 
-- Wegstücke 2, Knoten 49, zusammenhängende Teile 1
+- Wegstücke 3, Knoten 124, zusammenhängende Teile 1
 
 ## Dämmerwald (1431)
 
@@ -269,9 +269,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 177, Knoten 688, zusammenhängende Teile 6
+- Wegstücke 178, Knoten 707, zusammenhängende Teile 6
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 452 Knoten, Bereich 5–88 / 0–75
+  - Teil 1: 471 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
   - Teil 3: 36 Knoten, Bereich 68–88 / 36–41
   - Teil 4: 33 Knoten, Bereich 78–86 / 0–9
@@ -442,7 +442,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2484, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2485, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
