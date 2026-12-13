@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4184, Knoten 1571, zusammenhängende Teile 27
+- Wegstücke 4185, Knoten 1571, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1503 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -221,9 +221,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 690, Knoten 1183, zusammenhängende Teile 28
+- Wegstücke 867, Knoten 1189, zusammenhängende Teile 28
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 724 Knoten, Bereich 24–82 / 48–84
+  - Teil 1: 728 Knoten, Bereich 24–82 / 48–84
   - Teil 2: 134 Knoten, Bereich 48–67 / 37–56
   - Teil 3: 99 Knoten, Bereich 28–48 / 43–53
   - Teil 4: 38 Knoten, Bereich 6–18 / 52–62
@@ -463,7 +463,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1217, Knoten 821, zusammenhängende Teile 7
+- Wegstücke 1218, Knoten 821, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 772 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -1390,6 +1390,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 9118 | 1449 | 45.5,8.7 -> 45.6,8.5 | 0.2 % | klein |
 | 14757 | 1425 | 59.7,77.8 -> 59.6,77.9 | 0.1 % | klein |
 | 230317 | 1454 | kein Ort im Datenpaket -> 34.9,37.8 | - | fehlt im Datenpaket |
+| 256388 | 1413 | kein Ort im Datenpaket -> 49.9,29.3 | - | fehlt im Datenpaket |
 | 14757 | 1425 | 59.7,77.8 -> 59.6,77.7 | 0.1 % | klein |
 | 257316 | 1440 | kein Ort im Datenpaket -> 78.4,68.9 | - | fehlt im Datenpaket |
 | 257322 | 1440 | kein Ort im Datenpaket -> 64.8,80.1 | - | fehlt im Datenpaket |
