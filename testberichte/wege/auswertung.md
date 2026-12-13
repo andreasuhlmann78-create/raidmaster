@@ -1463,3 +1463,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 264333 | 2482 | kein Ort im Datenpaket -> 18.0,60.4 | - | fehlt im Datenpaket |
 | 265788 | 2482 | kein Ort im Datenpaket -> 13.7,53.1 | - | fehlt im Datenpaket |
 | 266802 | 2482 | kein Ort im Datenpaket -> 80.0,70.8 | - | fehlt im Datenpaket |
+| 228216 | 1452 | kein Ort im Datenpaket -> 61.3,37.0 | - | fehlt im Datenpaket |
