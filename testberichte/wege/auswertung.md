@@ -449,14 +449,11 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Winterspring (1452)
 
-- Wegstücke 4, Knoten 6, zusammenhängende Teile 2
-- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 3 Knoten, Bereich 61–61 / 38–38
-  - Teil 2: 3 Knoten, Bereich 60–60 / 36–37
+- Wegstücke 5, Knoten 6, zusammenhängende Teile 1
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2528, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2531, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1460,3 +1457,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 8587 | 1447 | 22.6,51.4 -> 22.5,51.4 | 0.1 % | klein |
 | 9087 | 1456 | 71.1,34.2 -> 70.9,33.4 | 0.8 % | klein |
 | 247473 | 1447 | kein Ort im Datenpaket -> 22.5,51.8 | - | fehlt im Datenpaket |
+| 244511 | 2482 | kein Ort im Datenpaket -> 13.8,54.6 | - | fehlt im Datenpaket |
+| 244512 | 2482 | kein Ort im Datenpaket -> 13.1,52.9 | - | fehlt im Datenpaket |
+| 256222 | 2482 | kein Ort im Datenpaket -> 73.3,81.7 | - | fehlt im Datenpaket |
+| 264333 | 2482 | kein Ort im Datenpaket -> 18.0,60.4 | - | fehlt im Datenpaket |
+| 265788 | 2482 | kein Ort im Datenpaket -> 13.7,53.1 | - | fehlt im Datenpaket |
+| 266802 | 2482 | kein Ort im Datenpaket -> 80.0,70.8 | - | fehlt im Datenpaket |
