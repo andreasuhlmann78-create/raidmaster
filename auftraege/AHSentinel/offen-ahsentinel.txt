@@ -1,3 +1,10 @@
+ENTSCHEID NUTZER 14.12. 20:50 – ZIELZÄHLER (Antwort auf Frage 691) -> Auftrag H29 (in die H-Reihenfolge nach H23):
+ Variante B: erneutes Setzen eines Ziels = Zähler (gekauft Stück, ausgegeben Gold) beginnt bei 0. Dazu MERKEN: je Item die letzten Einstellungen des Spielers
+ (Menge, Budget, Max, Qualität/iLvl/Stufen-Filter) – auch wenn er sie im laufenden Ziel ändert (z. B. 30 -> 300 Stück, 9g -> 900g). Beim Neusetzen desselben Items
+ (Sniper-Formular, Markt › "In den Sniper übernehmen", Wächter "übernehmen") diese Werte übernehmen. Max: übernommen nur, wenn er nicht über "lohnt bis" liegt –
+ sonst Warnung wie bisher (zweiter Klick). Gespeichert in den SavedVariables (bleibt nach /reload), alte Daten ohne Merker -> wie bisher. Test: ändern, entfernen,
+ neu setzen -> Werte da, Zähler 0; Gegenprobe Vorversion.
+
 ENTSCHEID NUTZER 14.12. 20:45 – REIHENFOLGE (pausenlos, nicht warten):
  1. Alle offenen H-Punkte: H21 (zuerst, höchste Stufe), H22, H23, dann H5, H6, H7, H8, H10, H11b, H12, H14, H15, H16, H17, H18, H19, H20, H24, H25, H26, H27, H28.
  2. Danach alle übrigen offenen Aufträge dieser Datei (ältere Einträge, die noch nicht umgesetzt sind – Liste im Bericht nennen).
