@@ -1,9 +1,8 @@
-# Stand 14.12.2026 06:32 · Version 0.65.669 veröffentlicht (K4 PREIS-RUND1, Zip b35e24fe) · CurseForge = 0.65.665
+# Stand 14.12.2026 06:40 · Version 0.65.670 veröffentlicht (K1b Salvager-Vorschau, Zip c97a1900) · CurseForge = 0.65.665
 ## Gerade in Arbeit
 - Zweitprüfung 665 (Auftrag 14.12. 05:30, Strategie berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt), PAUSENLOS (05:32).
 ## Nächste Schritte (Reihenfolge)
-0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669. Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
-4. K1b: Vorschau Zuordnung alter Messungen aus GSSalvagerMess (nur anzeigen).
+0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
 5. Block 2 B1 VERKAUF-ABBR1, B2 RECHNUNG-ZUORD1, B3 Altfälle-Vorschau; Block 3 S1 SYNC-N1, S2 MERGE1; Block 4 A1 SUCHE-VOLL1, A2 MARKT-DETAIL1, A3 Sniper "veraltet".
 ## Offen beim Nutzer
 - CurseForge nach Spieltest + OK. Deckel nach oben für gemessene Bänder (Frage 12.12.) – mit K1 neu zu sehen.
