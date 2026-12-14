@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 14.12.2026
+- 21:08 AHSentinel CurseForge: "das macht AHS selber" – AHS legt die Release-Zip selbst nach download/ (ersetzt die Regel "AHS nie über download/" für dieses Release), aber erst nach "RELEASE FREI SUPERVISOR" (Supervisor hat Kandidat, vollen Testlauf und Spieler-Notizen doppelt geprüft).
 - 21:08 AHSentinel CurseForge-Release (Entscheid 21:06): muss NICHT um 18:00 sein – veröffentlichen, sobald alles Wichtige erledigt und doppelt geprüft ist (Ausnahme von der 18:00-Regel für dieses Release).
 - 21:06 AHSentinel CurseForge: Sobald alles Wichtige erledigt ist, OHNE Spieltest auf CurseForge veröffentlichen. Der Supervisor sorgt dafür, dass die Spieler viel Freude am neuen Release haben (gute, verständliche Release-Notes, gemeldete Wünsche erfüllt, keine Rückschritte). Release wie üblich um 18:00 über download/, Supervisor prüft vorher doppelt.
 - 21:01 Freigaben: Der Supervisor darf Freigaben für AHS an Stelle des Nutzers geben – "lieber alles 2 mal prüfen"; ist er nicht sicher, wartet der Punkt auf den Nutzer, der Rest läuft weiter. Nie vom Supervisor: CurseForge, Löschen, Rechner des Nutzers, Abmachungen mit Dritten.

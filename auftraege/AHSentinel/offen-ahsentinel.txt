@@ -6,7 +6,10 @@ ENTSCHEID NUTZER 14.12. 21:06 – CURSEFORGE OHNE SPIELTEST, SOBALD ALLES WICHTI
  curseforge/AHSentinel-changelog-0.65.665.md): zuerst "Was du davon hast" in einfachen Worten, gemeldete Wünsche zuerst ("Ihr habt gemeldet – erledigt":
  Trank-Preise, Farm-Leiste), Sniper/Tooltip klarer, Salvager-Wert, Buchhaltung; keine internen Nummern (H…, K…), keine Spieler-/Figurennamen. Als Datei
  berichte/AHSentinel/<Zeit>-release-notizen-entwurf.md. AHS veröffentlicht NICHT auf CurseForge (nur announce/ wie immer).
- Der Supervisor prüft doppelt, schreibt die endgültigen Notizen nach curseforge/ und legt die Zip nach download/ – sofort, nicht erst um 18:00 (Nutzer 21:08).
+ NACHTRAG NUTZER 21:08 "das macht AHS selber": AHS veröffentlicht SELBST auf CurseForge, sobald oben "RELEASE FREI SUPERVISOR 0.65.x" steht (Supervisor hat Kandidat,
+ vollen Testlauf und Spieler-Notizen doppelt geprüft). Dann sofort (nicht erst 18:00): alte AHSentinel-*.zip in download/ per git mv durch die bitgleiche announce-Zip
+ ersetzen (md5 vergleichen), Notizen als curseforge/AHSentinel-changelog-<Version>.md (vom Supervisor freigegebener Text), README-Versionszeile falls vorhanden;
+ Commit "AHSentinel <Version> für CurseForge (Entscheid Nutzer 14.12. 21:06/21:08, ohne Spieltest; md5 …)", push, nachprüfen, Bericht. Ohne diesen Eintrag: NIE download/.
 
 CURSEFORGE-MELDUNGEN 13.12. (Bericht berichte/Supervisor/2026-12-14-2103-curseforge-meldungen.txt, Supervisor 21:10) – zwei Aufträge, Reihenfolge direkt nach H23:
  H31 (HOCH, Spieler) TRANK-PREISE-ALT: Ein Spieler meldet, mehrere Tränke/Elixiere ("Greater Cleric", "Phalanx" u. a.) zeigen Preise von vor 2+ Tagen, obwohl er
