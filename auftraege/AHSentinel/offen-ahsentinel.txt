@@ -1,3 +1,19 @@
+PRÜFUNG 0.65.714 (Supervisor 15.12. 00:45, AHS-Nachtprüfung) – ANGENOMMEN (H34). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 713->714 Disenchant.lua, Tooltip.lua, AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – genau wie
+  im Bericht. Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 3ee6b49a wie berichtet. addon_check OK
+  (mit Lua-Syntaxprüfung, luac 5.1).
+ Diff Zeile für Zeile: Disenchant.lua 2226 (D:DealValue) Bedingung nur noch "f < 1" – die Hochrechnung nach oben (src "hochgerechnet", basis "estimate", f > 1)
+  entfällt, Korrekturen nach unten (KF2 bzw. hochgerechnet < 1, dann basis "hochgerechnet") bleiben – genau Variante (a) der Freigabe 22:03 und Entscheid K1
+  (14.12. 05:35). Tooltip.lua 536 dieselbe Regel (Selbstprobe TT-STIMMT1 bleibt gleich wie DealValue). Abnehmer nachgesehen: Tooltip 1981–1986 zeigt die Faktor-Zeile
+  nur bei fnet ~= rnet (also nur noch f < 1); UI_MarketView 903 Hinweis "hochgerechnet aus n" nur bei basis "hochgerechnet" = nur noch f < 1 – wie berichtet.
+  Richtung: Wert und "lohnt bis" sinken nur – nie mehr Gold riskiert.
+ Zahlen NACHGERECHNET: 8 401 × 1,10 = 9 241 (alt 92s41) -> jetzt 84s01; 8 401 × 0,95 = 7 980,95 -> 7 981; 8 401 × 0,90 = 7 560,9 -> 7 561 – geht auf.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1): s725 auf 714 PASS 7/7, auf 713 FAIL 1 (Gegenprobe); s711 auf 714 PASS 11/11, auf 713 FAIL 3 (Gegenprobe).
+  Abnehmer auf 714: s672, s676, s710, s724, s275, s677, s682, s685, s702, s703, s42 (auto), s56, s70, smoke_all – alle PASS.
+ Im Spiel bestätigen (Prüfer 15.12.): offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.714.
+ Keine offene FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT.
+ NÄCHSTER PUNKT: H33 (Test s700), "/ahs preisquelle", T647 -> RELEASE-KANDIDAT (voller Lauf). Danach H36, H37, H35. AHS still: nein (letzter Commit 00:22).
+
 PRÜFUNG 0.65.713 (Supervisor 15.12. 00:21, Sicherheits-Wecker) – ANGENOMMEN (H30b nur Einstand zurück, Freigabe 14.12. 23:45). Neu: H37 (NIEDRIG).
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 712->713 Books.lua, AHAnalyzerPro (nur Version), Locale + 9 Locale_*, CHANGELOG EN/DE, toc – genau wie
   im Bericht. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 74fc25be wie berichtet. addon_check OK (mit

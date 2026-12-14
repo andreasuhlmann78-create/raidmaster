@@ -29,6 +29,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H30b Fehlbestand Entzauber – nur Einstand: wie H30 oben "/ahs fehlbestand de übernehmen"; wo die Stück schon stimmten, steht jetzt je Material "nur Einstand x
    zurück (n Stück stimmten schon)" – Stück im Lager bleiben gleich, der Einstand im Lager steigt, der Fehlbestand sinkt um denselben Betrag, Gold oben gleich.
    Zweites "übernehmen" -> nichts mehr; "/ahs fehlbestand de zurück" -> Stück und Einstand wie vorher. Zahlen vorher/nachher bitte melden.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.714 (Supervisor 15.12. 00:45, Code geprüft):
+  H34 Entzauber-Wert: Tooltip eines entzauberbaren Items aus einer Gruppe mit unter 10 eigenen Entzauberungen -> die Zeile "Materialien … − Gebühren … = …"
+   zeigt KEIN "× 1,xx hochgerechnet" mehr; Gewinn und "lohnt bis" rechnen mit dem reinen Tabellenwert (niedriger als vorher). Wo eine Korrektur unter 1 steht
+   ("× 0,xx Korrektur aus deinen Ergebnissen"), bleibt sie. Markt › Entzaubern: Hinweis "hochgerechnet aus …" nur noch dort, wo der Wert sinkt. Bild bitte.
 
 
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).
