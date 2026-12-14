@@ -1,3 +1,13 @@
+ENTSCHEID NUTZER 14.12. 20:52 – QUALITÄT: "fleissig, aber saubere und gute Arbeit – wenig Fehler beim Coden". Gilt für jede Version ab jetzt:
+ 1. Ein Punkt je Version, kleinster Diff. Nichts nebenbei "mitverbessern".
+ 2. Vor dem Bauen: Ursache im Code belegen (Datei:Zeile), alle Aufrufer der geänderten Funktion suchen (grep) und im Bericht nennen.
+ 3. Nach dem Bauen den eigenen Diff Zeile für Zeile durchlesen (zweiter Blick): nil-Fälle, alte gespeicherte Daten (alte Clients nie brechen), Sprachen, Rundung,
+    geschützte Werte (WoW Forever), Leistung (leistung.md) – Fund vor dem Veröffentlichen beheben, nicht danach.
+ 4. Tests: neues Szenario + Gegenprobe auf der Vorversion (muss rot sein) + alle betroffenen Abnehmer + Gold-Tests immer + 12 Sprachen. Ein roter Test = keine Version.
+ 5. Jede Zahl im Bericht nachrechnen; Zeit aus TZ=Europe/Zurich date (701 hatte eine falsche Zeit); geänderte Zeilen mit Nummern; Vermutungen als "Verdacht, zu messen".
+ 6. Bei Unsicherheit lieber Messzeile/Vorschau als Umbau. Lieber eine Version weniger als eine falsche.
+ Der Supervisor prüft weiter jede Version; wiederholte Fehlerarten kommen als Prüfregel in shared/wissen/pruef-ablauf.md.
+
 ENTSCHEID NUTZER 14.12. 20:51 – FREIGABE "/ahs fehlbestand de übernehmen" (Antwort auf Frage 692) -> Auftrag H30 (nach H29):
  Wie im Bericht 692 vorgeschlagen: je Entzauber-Material die Vorschlags-Stück (min("fehlt" nicht zurückgenommen, Stück aus Entzaubern im selben Zeitraum)) und deren
  Einstand zurück ins Lager; die betroffenen "fehlt"-Buchungen -> "doppelt gebucht" (nicht mehr im Fehlbestand). Bedingungen: vorher Sicherung (wie K1c, höchstens 5),

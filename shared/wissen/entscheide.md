@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 14.12.2026
+- 20:52 AHSentinel: fleissig und pausenlos, aber saubere, gute Arbeit – wenig Fehler beim Coden. Qualität vor Tempo (Erste Direktive). Regeln dazu oben in offen-ahsentinel.txt (QUALITÄT 20:52).
 - 20:51 AHSentinel: "/ahs fehlbestand de übernehmen" – ja, bauen (Korrektur der doppelt gebuchten Entzauber-Beute aus der Vorschau 692, mit Sicherung und "zurück").
 - 20:50 AHSentinel Sniper-Zielzähler (Frage 691): Variante B – beim erneuten Setzen eines Ziels beginnt der Zähler (gekauft Stück/Gold) bei 0. ABER AHS merkt sich je Item die LETZTEN Einstellungen des Spielers (Menge, Budget, Max, Filter) – z. B. 30 -> 300 Stück, 9g -> 900g – und übernimmt sie beim Neusetzen als Vorschlag.
 - 20:45 AHSentinel Reihenfolge: zuerst ALLE offenen Punkte abarbeiten (H-Liste aus den Spieltests, H21 zuerst), dann die übrigen offenen Aufträge in offen-ahsentinel.txt, wenn auch die fertig: Masterplan. Pausenlos.
