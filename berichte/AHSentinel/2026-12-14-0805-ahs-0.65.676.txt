@@ -1,0 +1,17 @@
+AHSentinel 0.65.676 – Nachtrag B2b RECHNUNG-UNGEKL1 (Befund Supervisor 07:50: ungeklärte Rechnung sichtbar, im Gold-Abgleich eingegangen) – umgesetzt, zur Prüfung
+Zeit 08:05 (Europe/Zurich, 14.12.). Auf 0.65.675 aufgebaut. Zip md5 a5afc6d1. addon_check OK. Startdatei unverändert. Nur announce/.
+Befund bestätigt (Gegenprobe s686 auf 675): Gold +570 aus der Rechnung, Buchhaltung erklärt nur −1000 -> "nicht gebucht +570"; nirgends sichtbar.
+Änderung: Books.lua – ungeklärte Rechnung bleibt in db.unclearInv (NICHT im Log, damit sie nirgends als Erlös/Gewinn zählt), neu mit Netto (net); Grenze 1000 (vorher 200,
+ Entfernen mit Diag). Gold-Abgleich zählt sie als eingegangen: Reconcile (je Figur, Zeitraum), ReconcileAll, BookedFlowByDay (Tag des Abholens, sonst der Rechnung,
+ + erstattete Anzahlung), OnTakeMoney (Abholen = gebucht, setzt tm/dr -> Selbstkontrolle meldet nichts), ReconcileInbox (nicht mehr im Posteingang = abgeholt).
+ Summary/Details: unclearN/unclear (nicht im Erlös). Neu BK:UnclearTotals, UnclearCands (gleiche Auswahl wie OnInvoice), AssignUnclear (Menge muss genau aufgehen,
+ Erlös anteilig nach Stück, Summe = Netto; Abholzeit/Anzahlung übernommen; Merkmal hz), UnclearCommand.
+ UI_Ledger.lua Details: orange Zeile "Ungeklärt: n Rechnungen, x – Gold ist da, nicht im Gewinn (Liste und Zuordnen: /ahs ungeklaert)" (nur wenn vorhanden); Fenster
+ 23 statt 22 Zeilen, Höhe 610 (vorher 588; mit allen Zeilen wären es sonst 23 > 22). Profit-Tooltip unverändert (BH-TT1).
+ AHAnalyzerPro.lua: Befehl /ahs ungeklaert (ungeklärt, unclear): Liste mit Kandidaten je Rechnung + Hilfe; "/ahs ungeklaert 1 1+3" ordnet zu. 12 Texte in 10 Sprachen.
+Tests: neu s686 (Reconcile −430/−430/0, ReconcileAll 0, Geldfluss −430, Summary 1/570/Erlös 0, Details-Zeile sichtbar, Abholen gilt als gebucht, Liste + Hilfe,
+ 4+3 ≠ 6 abgelehnt ohne Änderung, 4+2 zugeordnet 380+190, danach Erlös 570, Abgleich 0) PASS 20/20, Gegenprobe 675 FAIL 14. 12 Sprachen PASS.
+ Abnehmer: 187 Szenarien (Buchhaltung/Rechnung/Ledger/Befehle/Details-Fenster) + Testroutine + smoke_all PASS; s4_craft_panel einmal rot im Parallellauf, allein
+ 3× PASS (auch auf 675) – Verdacht Lauf-Flake, nicht B2b. Datei-Abgleich gegen announce 675: Books, UI_Ledger, AHAnalyzerPro, Locale + 9, CHANGELOG, toc.
+Spieltest: nur wenn eine Rechnung ungeklärt wird (Diag "Rechnung ungeklärt") – dann Details-Zeile und /ahs ungeklaert prüfen.
+Weiter (pausenlos): Block 4 A1 SUCHE-VOLL1.
