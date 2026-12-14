@@ -1,0 +1,12 @@
+AHSentinel 0.65.700 – H1 SNIPER-AUS-VERALTET (Live-Prüfung 699, HOCH, nur Anzeige) – umgesetzt, zur Prüfung
+Zeit 19:19 (Europe/Zurich, 14.12.). Auf 0.65.699 aufgebaut. Zip md5 be2e75ac. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 699: nur UI_Sniper.lua, AHAnalyzerPro (Version), CHANGELOG EN/DE, toc. Sniper.lua, Watcher, UI_Watcher, Buy, Seller, Books unverändert.
+GEÄNDERTE ZEILEN UI_Sniper.lua (alle): 886 (lokale Zähler elapsed, ageEl), 889 (ageEl hochzählen), 895–909 neu (Block H1 im OnUpdate). Sonst keine.
+URSACHE (bestätigt wie Supervisor): OnUpdate frischte nur bei Suche / pending / Sniper an + AH offen / doneUntil auf; bei AUS wurde listStale nie neu berechnet.
+NEU: solange der Reiter sichtbar ist und ein Ergebnis da ist, höchstens 1× je s den angezeigten Zustand prüfen = (Sn:IsResultFresh() + Alters-Text A:FormatAgo);
+ nur wenn er sich ändert -> p:RefreshAuto() (derselbe Refresh baut Zeile "veraltet", Kopf "gesucht vor" und Knopf -> ein Zustand). Kein Neuaufbau ohne Änderung
+ (im Minutenbereich höchstens 1× je Min.). Kaufweg (IsResultFresh beim Kauf, PlanNext, Buy) unberührt.
+Tests: neu s710 (Treffer, Sniper aus, 125 s ohne Refresh von Hand -> Zeile "veraltet", Kopf "vor 2 Min."; weitere 20 s -> 0 Neuaufbauten) PASS 8/8, Gegenprobe 699 FAIL 2
+ (bleibt "kaufbar", "gesucht vor 1 Sek."); 12 Sprachen PASS. Abnehmer: ALLE 200 Sniper/Wächter/Listen-Szenarien PASS (s271d a+b über run_all), Testroutine (s42),
+ smoke_all, UI-Testroutine (4) PASS.
+Weiter: H2 (+ H11 belegen), H3, H4, H6, H7, H5, H8, H10.

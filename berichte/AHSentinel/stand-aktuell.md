@@ -1,6 +1,6 @@
-# Stand 14.12.2026 15:47 · Version 0.65.699 veröffentlicht (HAENDLERPREIS-PRUEF, Zip aefde552) · CurseForge = 0.65.665
+# Stand 14.12.2026 19:19 · Version 0.65.700 veröffentlicht (H1 Sniper aus veraltet, Zip be2e75ac) · CurseForge = 0.65.665
 ## Gerade in Arbeit
-- Nichts Baubares offen: Zweitprüfung 665 (666–680), Montagsprogramm a)–g) (681–695) und Inventur-Punkte 2a–2e (696–699) umgesetzt.
+- Live-Prüfung 699 (Supervisor 19:05): Aufträge H1–H11, Freigabe sensible Dateien mit Vorsicht (Nutzer 19:00). H1 = 700. Reihenfolge H2(+H11), H3, H4, H6, H7, H5, H8, H10.
 - Supervisor angenommen bis 0.65.698; 699 zur Prüfung. Wecker (Auftrag 06:14) prüft das Repo weiter, nach jedem Wecken neu setzen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort umsetzen (HOCH vor allem).
