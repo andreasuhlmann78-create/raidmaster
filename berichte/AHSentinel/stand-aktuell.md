@@ -1,9 +1,9 @@
-# Stand 14.12.2026 08:13 · Version 0.65.677 veröffentlicht (A2 MARKT-DETAIL1, Zip a57526c2) · CurseForge = 0.65.665
+# Stand 14.12.2026 08:28 · Version 0.65.678 veröffentlicht (A3 Sniper veraltet, Zip 486e2dfe) · CurseForge = 0.65.665
 ## Gerade in Arbeit
 - Zweitprüfung 665 (Auftrag 14.12. 05:30, Strategie berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt), PAUSENLOS (05:32).
 ## Nächste Schritte (Reihenfolge)
-0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674, S2 675. B2b 676 (Befund Supervisor 07:50). Block 4: A2 677. Supervisor: 666–674 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
-5. A3 Sniper "veraltet" (jetzt); A1 SUCHE-VOLL1 wartet auf Freigabe Buy.lua (Frage 08:07).
+0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674, S2 675. B2b 676 (Befund Supervisor 07:50). Block 4: A2 677, A3 678. Supervisor: 666–674 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
+5. A1 SUCHE-VOLL1 wartet auf Freigabe Buy.lua (Frage 08:07). Danach Liste "später" (Material-Vorabruf, Stück je Band, MARKT-SNIPER1, TT-STAPELWERT1/TT-PROZENT1, FEHLBESTAND-DE1, FARM, Sniper-Vorschläge) – je nach Repo-Auftrag.
 ## Offen beim Nutzer
 - Frage 08:07: Buy.lua für A1 SUCHE-VOLL1 freigeben? (E2 nur K3/K4)
 - CurseForge nach Spieltest + OK. Altfälle (B3) übernehmen erst nach OK (E3). Deckel nach oben für gemessene Bänder (Frage 12.12.) – mit K1 neu zu sehen.

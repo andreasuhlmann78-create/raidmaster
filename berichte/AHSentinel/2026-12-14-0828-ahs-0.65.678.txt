@@ -1,0 +1,13 @@
+AHSentinel 0.65.678 – Zweitprüfung Block 4 A3 SNIPER-VERALTET (Anzeige "veraltet" statt "kaufbar") – umgesetzt, zur Prüfung
+Zeit 08:28 (Europe/Zurich, 14.12.). Auf 0.65.677 aufgebaut. Zip md5 486e2dfe. addon_check OK. Startdatei unverändert. Nur announce/.
+Freigabe: Sniper/Wächter für Zweitprüfungs-Punkte "mit Vorsicht" (Nutzer 05:32). Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua: KEINE Zeile geändert.
+Ursache (BELEGT, UI_Sniper.lua 565/578 in 677): Zeilen zeigten l.status "kaufbar" (grün) auch bei veraltetem Ergebnis; Zusammenfassung sagte "veraltet", Kaufweg kauft
+ daraus nicht (IsResultFresh, Zeile 681) -> nur Anzeige falsch (wie Code-Befund 11).
+Geänderte Zeilen UI_Sniper.lua (alle): 548 STATUS_COLOR "veraltet" = grau; 550–556 neue lokale Funktion ShownStatus(l) ("kaufbar" + p.listStale -> "veraltet");
+ 573 Preis grün nur bei ShownStatus "kaufbar"; 586 Status-Spalte über ShownStatus; 787 self.listStale = nicht gehalten UND r == Sn.result UND nicht IsResultFresh
+ (gleiche Bedingung wie die Zusammenfassung "veraltet", Zeile ~809). Kaufweg, Budget-/Max-Prüfung, l.status selbst unverändert. Text "veraltet" in 10 Sprachen.
+Tests: neu s688 (frisch "kaufbar"; nach 120 s veraltet -> "veraltet", Preis nicht grün, l.status unverändert) PASS 8/8, Gegenprobe 677 FAIL 2. 12 Sprachen PASS.
+ Abnehmer: ALLE 200 Sniper/Wächter/Listen-Szenarien (3 Teile) PASS (s271d a+b zusammen über run_all), UI-Testroutine-Läufe (4), Testroutine, smoke_all PASS.
+ Datei-Abgleich gegen announce 677: UI_Sniper, Locale + 9, CHANGELOG EN/DE, toc, AHAnalyzerPro (Version) – sonst nichts.
+Spieltest: Sniper-Ziel suchen, 2 Min. warten ohne neue Suche -> Zeilen grau "veraltet"; neue Suche -> wieder grün "kaufbar".
+Stand Zweitprüfung: alle Punkte umgesetzt ausser A1 SUCHE-VOLL1 (wartet auf Freigabe Buy.lua, Frage an den Nutzer 08:07).
