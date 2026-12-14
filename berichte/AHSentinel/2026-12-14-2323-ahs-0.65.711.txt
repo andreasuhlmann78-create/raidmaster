@@ -1,0 +1,26 @@
+AHSentinel 0.65.711 – H30 FEHLBESTAND-DE ÜBERNEHMEN (Freigabe des Nutzers 14.12. 20:51 auf Frage 692) – umgesetzt, zur Prüfung
+Zeit 23:23 (Europe/Zurich, 14.12.). Auf 0.65.710 aufgebaut. Zip md5 cbdcdead. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 710: Books.lua (nur neue Funktionen), AHAnalyzerPro (Befehl, SV-Form, Version), 10 Locale-Dateien, CHANGELOG EN/DE, toc. Kein Gold-Weg,
+ Sniper/Buy/Seller/Watcher unverändert. Bestehende Buchungs-Wege (Put/Take/CorrectStock/UndoMissingArrived) unverändert – nur aufgerufen.
+
+UMSETZUNG (Books.lua 2297–2453, neu; AHAnalyzerPro 7122–7126 Befehl, 1480 SV-Form books.deDblBackup/deDblSeq):
+ "/ahs fehlbestand de übernehmen" (BK:DEDoubleApply), nur für die eingeloggte Figur (deren Bestand kann gezählt werden):
+ - je Entzauber-Material seit Beginn der Beute-Erfassung: Vorschlag = min(fehlt nicht zurückgenommen, Stück aus Entzaubern − schon übernommen) – wie die Vorschau.
+ - H10-Abgleich: zurück nur min(Vorschlag, gezählter Bestand − Lager) mit BK:HaveCount (Taschen + Bank + Post + Auktionen); der Rest wird je Material genannt
+   ("x Stück nicht im Bestand – nicht zurückgebucht").
+ - neueste "fehlt"-Buchungen zuerst: ganz -> why "doppelt gebucht" + undone (nicht mehr im Fehlbestand, nicht im Eigenbedarf); teilweise -> Stück/Einstand der
+   Buchung kleiner. Ins Lager mit Put (Einstand der Buchung, bei Teilmenge anteilig, mit dn/dk/oq/oc wie UndoMissingArrived).
+ - Sicherung je Lauf (höchstens 5): Posten vorher/nachher; je Buchung e.ddRuns mit den alten Werten. Merker: übernommene Stück zählen ab -> zweiter Lauf nichts.
+ - Chat je Material: Lager Stück (Einstand) vorher -> nachher · Fehlbestand vorher -> nachher; Summe; Hinweis "Gold und Gewinn unverändert".
+ "/ahs fehlbestand de zurück" (BK:DEDoubleUndo): letzter Lauf – Buchungen aus e.ddRuns genau zurück; Posten unverändert seit dem Lauf -> genau der alte Posten;
+  sonst nur die übernommenen Stück/Einstand abziehen (Meldung sagt es). Ohne Zusatz "de": wie bisher Vorschau; "/ahs fehlbestand" schaltet wie bisher.
+GOLD/GEWINN: keine Gold-/Kassen-/Verkaufsbuchung berührt; "fehlt" ist nicht im Gewinn (UI_Ledger "Fehlbestand (nicht im Gewinn)") – Test: Summary.profit gleich.
+WICHTIG ZUM VERSTÄNDNIS (belegt im Test s703 aus 692): Im typischen Altfall stimmt die STÜCKZAHL nach der Ausbuchung (Lager = Bestand) – dann bucht der
+ H10-Abgleich KEINE Stück zurück (Differenz wird genannt), der falsche Einstand-Anteil bleibt. FRAGE AN SUPERVISOR/NUTZER: Soll für diesen Fall zusätzlich nur der
+ Einstand (ohne Stück) zurück in den Posten (Umbuchung Fehlbestand -> Lager-Einstand, Stück unverändert)? Ohne OK bleibt es so wie beauftragt.
+TESTS (gezielt): neu s722 PASS 17/17 (Zahlen wie Live-Prüfung: Essenz fehlt 88, Bestand 98 > Lager 10 -> 88 zurück, Lager 98 / 147 000; Staub fehlt 47, entzaubert 30,
+ Bestand 25 > Lager 20 -> nur 5 zurück, 25 nicht im Bestand; Gewinn gleich, Fehlbestand −133 500; Buchungen ganz/teilweise; zweiter Lauf 0; zurück genau; zurück
+ nach Änderung des Postens 13 / 19 500), Gegenprobe 710 FAIL 7; 12 Sprachen 12/12. Abnehmer: s702, s703, s457 (SV-Form), Befehle s12/s70, Buchhaltungs-Liste u676
+ und Beute/Entzaubern/Lager-Liste fb692 (zusammen 388) PASS, Testroutine s42, smoke_all, UI-Testroutine, 56 Einkauf-Gold PASS.
+Im Spiel (Nutzer): erst "/ahs fehlbestand de" (Vorschau), dann "/ahs fehlbestand de übernehmen" auf der Figur mit dem Material; Zahlen melden.
+Weiter: H12, H34, H33 (s700), /ahs preisquelle, T647 klären -> Release-Kandidat.
