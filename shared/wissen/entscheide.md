@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 14.12.2026
+- 19:00 AHSentinel: "Es dürfen sensible Dinge angerührt werden, aber nur mit Vorsicht." -> Freigabe für die Aufträge der Live-Prüfung (H1–H10): Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller, Books dürfen geändert werden – kleinster Diff, alle betroffenen Szenarien + Gold-Tests, Gegenprobe, jede geänderte Zeile im Bericht nennen; Kaufweg nur ändern, wenn ein Auftrag es verlangt.
 - 09:25 Alle Aufträge/Antworten an AHS nur über das Repo; der Nutzer fügt nichts in die Sitzung ein. AHS wartet nie im Chat auf Antworten.
 - 09:20 AHS: nach der Zweitprüfung das Montagsprogramm (alles 'nach dem Release' vom 12.12.), danach Masterplan v2.
 - 09:20 AHS K1c: alte Entzauberungen, die /ahs salvager eindeutig als ohne/mit Buff zuordnet, übernehmen (unklare nicht), einmalig, mit Zurücksetzen.

@@ -1,3 +1,7 @@
+ENTSCHEID NUTZER 14.12. 19:00 – FREIGABE SENSIBLE DATEIEN "nur mit Vorsicht": Für H1–H10 dürfen Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller, Books geändert werden
+ (ersetzt die Einschränkung "nur Anzeige / Buy nur NoteQtyAtPrice / Seller gesperrt" im Eintrag LIVE-PRÜFUNG). Bedingungen: kleinster Diff, alle betroffenen Szenarien
+ + Gold-Tests (nie weglassen), Gegenprobe auf der Vorversion, jede geänderte Zeile im Bericht nennen; Kaufweg nur, wenn ein Auftrag es verlangt.
+
 LIVE-PRÜFUNG 0.65.699 (Supervisor 14.12. 19:05) – NEUE AUFTRÄGE H1–H10, Einzelheiten: befund-live-pruefung-699-2026-12-14.txt
  HOCH: H1 Sniper AUS -> Anzeige bleibt grün "kaufbar"/"gesucht vor 8 s" (nur Anzeige, Kaufweg korrekt). H2 Tooltip "Entzaubern: Gewinn" ohne "(+n %)" (Schritt 20 nicht bestanden).
  MITTEL: H3 Einkaufsliste-Menge nach Kauf (Buy.lua NoteQtyAtPrice – Freigabe nur diese Anzeige-Funktion), H4 offene Tooltips nicht neu gebaut.
