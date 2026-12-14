@@ -7,6 +7,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 14.12.2026
+- 05:30 AHS Zweitprüfung 665: alles umsetzen. E1 Entzauber-Kaufgrenze ohne Salvager-Buff (Buff nur Zusatzzeile; ersetzt 12.12. 10:20 für gebuffte Messungen), E2 Buy.lua frei nur für K3/K4, E3 Altbuchungen nur Vorschau, Korrektur nach OK.
+
 ## 12.12.2026
 - 12:01 AHS 0.65.665: CurseForge-Release JETZT freigegeben (Ausnahme von 18:00, nur dieser Release). Veröffentlicht die AHS-Sitzung.
 - 11:31 AHS: Sniper-Eingabe nimmt Preise mit Leerzeichen an ("2s 42") – Freigabe nur für den Preis-Parser.
