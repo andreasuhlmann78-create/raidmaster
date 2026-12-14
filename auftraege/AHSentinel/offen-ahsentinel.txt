@@ -1,3 +1,8 @@
+H12 (Supervisor 14.12. 19:36, Upload 19:23) – K1c übernimmt nicht alles: 42 Entzauberungen 13.12. ab 19:24 (Items 10140/10142 u. a., Stufe 61) stehen im Mess-Log
+ mit gleicher Zeit (±0 s) und Beute, deLog-Eintrag aber b = nil, bk = nil. Verdacht: Gruppe unbekannt, weil Item-Daten beim Lauf nicht geladen ("unklar").
+ Auftrag: belegen; dann bei fehlenden Item-Daten A:RequestItemInfo + nach dem Laden nachholen (nur eindeutige, weiter mit Sicherung), Meldung nennt "x warten auf
+ Item-Daten". Auswertung Salvager: berichte/Supervisor/2026-12-14-1915-salvager-auswertung.txt (Obergrenze +1 bei Staub/Essenz belegt, Chancen unverändert).
+
 H11 (Supervisor 14.12. 19:10, Bild Nutzer 19:05) – ZAHL GEHT NICHT AUF, Verdacht, zu messen: Tooltip Giftschleierfäustlinge (iLvl 49, Preis 1g00s18):
  "Entzaubern: Gewinn −8s87". Mit den im Tooltip gezeigten Zahlen (Vorgabe 75 % × 1,5 × 22s22 + 20 % × 1,5 × 1g94s78 + 5 % × 1 × 99s99 = 88s43 brutto) kommt
  −11s75 (ohne Gebühr) bzw. −16s17 (5 %) heraus, nie −8s87. Vermutung: D:MatPriceRaw nimmt teils den Marktwert statt der Spalte "Preis".
