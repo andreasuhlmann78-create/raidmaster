@@ -1,6 +1,6 @@
-# Stand 14.12.2026 11:01 · Version 0.65.685 veröffentlicht (Montag e1 TT-PROZENT1, Zip c68e8a23) · CurseForge = 0.65.665
+# Stand 14.12.2026 11:20 · Version 0.65.686 veröffentlicht (Montag e2 Bestandszeile, Zip bfa5897e) · CurseForge = 0.65.665
 ## Gerade in Arbeit
-- Zweitprüfung 665 komplett (666–680), Spieltest-Liste im Bericht 0950. Montagsprogramm: a) 681, b) 682, c) 683, d) 684, e1 TT-PROZENT1 685. Jetzt e2 Bestandszeile + Sicherheit-Text, dann e3 TT-STAPELWERT1 (Prüfliste aller Stellen).
+- Zweitprüfung 665 komplett (666–680), Spieltest-Liste im Bericht 0950. Montagsprogramm: a) 681, b) 682, c) 683, d) 684, e1 TT-PROZENT1 685, e2 Bestandszeile 686. Jetzt e3 Sicherheit-Text, dann e4 TT-STAPELWERT1 (Prüfliste aller Stellen).
 ## Nächste Schritte (Reihenfolge)
 0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674, S2 675. B2b 676 (Befund Supervisor 07:50). Block 4: A2 677, A3 678, A1 679, K1c 680. Supervisor: 666–684 angenommen (Zweitprüfung vollständig, 10:10) (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
 5. Montagsprogramm a)–g) (offen-ahsentinel Entscheid 09:20), je Punkt eine Version -> danach Masterplan (Inventur zuerst).

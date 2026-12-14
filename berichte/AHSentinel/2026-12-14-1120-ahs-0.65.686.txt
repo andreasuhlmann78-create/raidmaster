@@ -1,0 +1,14 @@
+AHSentinel 0.65.686 – Montagsprogramm e) Teil 2: Bestandszeile nie im Rechenblock – umgesetzt, zur Prüfung
+Zeit 11:20 (Europe/Zurich, 14.12.). Auf 0.65.685 aufgebaut. Zip md5 bfa5897e. addon_check OK. Startdatei unverändert. Nur announce/.
+Befund (Spieltest 12.12. 10:58/11:05): Zeile "Bestand <Figur> 1" einmal zwischen "Wert rechnet mit" und "Gewinn", einmal unter "Lohnt bis". Die Zeile stammt NICHT von
+ AHSentinel und keinem GoldSentinel-Addon (alle aktuellen Zips durchsucht) – ein anderes Addon des Nutzers (Verdacht: Taschen-/Twink-Addon). Ursache der wechselnden Lage
+ BELEGT im Code 685: UI_Main UI:Table OnEnter hängte die Zeilen der Tabelle (cfg.tooltipLines: "Gewinn = Wert − Preis", "Lohnt bis …") NACH SetHyperlink an, also hinter
+ die Zeilen anderer Addons (10:58); baute der Client den Tooltip neu auf, trug Tooltip.lua sie in TT:Handle VOR den fremden ein (11:05).
+Änderung: Tooltip.lua TT:Handle – beim ersten Aufbau aus einer Tabellenzeile (rowCtx.inEnter, Besitzer = Zeile) die Tabellen-Zeilen direkt hinter unserem Block
+ (gleicher Durchgang, rc.extraDone); Neuaufbau wie bisher. UI_Main.lua – Tabellen-Zeilen nur noch, wenn Handle sie nicht schon geschrieben hat. Fremde Zeilen stehen
+ damit immer vor oder nach dem ganzen AHS-Block, nie mitten in der Rechnung. Keine Zeile doppelt.
+Tests: neu s696 (fremdes Addon per TooltipDataProcessor: Zeile nach "Gewinn … = Wert …", einmal; Tabellen-Zeile einmal) PASS 8/8, Gegenprobe 685 FAIL 1. 12 Sprachen PASS.
+ Abnehmer: 168 Tooltip-Szenarien, 70 Einkauf/Entzauber, 66 Markt, UI-Testroutine (4), Testroutine, smoke_all PASS.
+ Datei-Abgleich gegen announce 685: Tooltip, UI_Main, CHANGELOG EN/DE, toc, AHAnalyzerPro (Version) – sonst nichts.
+Spieltest: Entzauber-Schnäppchen, Maus über eine Zeile -> die fremde "Bestand …"-Zeile steht unter "Lohnt bis", nicht mehr dazwischen.
+Weiter (pausenlos): e) Teil 3 "Sicherheit"-Text, dann Teil 4 TT-STAPELWERT1 mit Prüfliste.
