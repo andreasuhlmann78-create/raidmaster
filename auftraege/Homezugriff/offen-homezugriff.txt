@@ -13,3 +13,13 @@ NACHTRAG Supervisor 14.12. 21:15: Für den 2-Std.-Durchgang läuft schon ein int
  nur öffentliche Seiten, ohne Login). Darum KEINEN zweiten gleichen Wecker anlegen. Diese Sitzung (eingeloggt, am PC) ergänzt nur, was der Cloud-Wecker nicht sieht:
  Benachrichtigungen und private Nachrichten – bei Gelegenheit, ohne eigenen Wecker. Vor jedem Bericht den neuesten berichte/Supervisor/*-curseforge-meldungen.txt lesen
  und nichts doppelt melden.
+
+ENTSCHEID NUTZER 14.12. 21:13 – ANTWORTEN AN SPIELER ERLAUBT: Homezugriff (eingeloggt am PC) darf auf CurseForge den Spielern antworten, die etwas gemeldet haben –
+ aber NUR, wenn die Lösung in einem veröffentlichten Release ist (Datei auf CurseForge freigegeben, Version enthält die Korrektur laut Supervisor-Eintrag
+ "PRÜFUNG … ANGENOMMEN" und Release-Notizen). Regeln:
+ - Antwort direkt unter dem Kommentar des Spielers, in seiner Sprache, kurz und freundlich: Dank, was behoben ist, ab welcher Version, wo es zu finden ist.
+ - Nur Tatsachen aus den Release-Notizen; nichts versprechen, was nicht drin ist; keine internen Nummern; keine Namen anderer Spieler.
+ - Ist die Lösung nur teilweise drin: genau das sagen. Ist sie nicht drin: NICHT antworten (Supervisor entscheidet).
+ - Text vorher in berichte/Supervisor/<Zeit>-curseforge-antworten.txt ablegen (Spieler A/B, Wortlaut), dann posten, danach "gepostet <Zeit>" ergänzen.
+ - Aktuell offen (warten auf das nächste Release): Spieler mit Trank-Preisen (13.12. ~20:11 UTC) und Spieler mit Farm-Leiste (13.12. ~07:01 UTC).
+ Der Cloud-Wecker (ohne Login) postet nie – nur diese Sitzung.
