@@ -13,6 +13,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H23 Sniper-Chat (0.65.708): dabei je Angebot genau EINE Chat-Zeile "Treffer: …", auch wenn der Server langsam antwortet.
   H32 Farm-Leiste (0.65.709): Farm-Sitzung starten -> Leiste zeigt im Tooltip "AHSentinel · Farmen live"; Maus auf X -> Hinweis "nur für diese Sitzung …";
    Rechtsklick auf die Leiste -> verschwindet dauerhaft + Chat-Zeile; Optionen › Anzeige & Tooltip "Farm-Leiste" wieder an; "/ahs farmleiste aus" / "an" (Chat).
+ NEU ZU TESTEN seit 0.65.710 (Supervisor 23:19, Code geprüft):
+  H29 Sniper-Merker (0.65.710): Ziel für ein billiges Item setzen (z. B. Menge 30, Budget 50s, Max unter "lohnt bis"), im laufenden Ziel auf Menge 40 ändern
+   ("Ziel aktualisiert"), Ziel entfernen. Dasselbe Item wieder ins leere Sniper-Formular (Vorschlag/Shift-Klick) -> Menge 40, Budget, Max und Filter stehen schon
+   drin + Hinweis "Letzte Einstellungen … übernommen"; nach "Ziel setzen" zeigt das Ziel gekauft 0 / ausgegeben 0. Markt › Rechtsklick "In den Sniper übernehmen"
+   desselben Items -> ebenso die gemerkten Werte, Max nie über "lohnt bis" (sonst Chat-Hinweis "gemerkter Max … liegt über …"). Nach /reload noch da. Nichts kaufen nötig.
 
 
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).

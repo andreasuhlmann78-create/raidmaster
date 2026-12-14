@@ -1,3 +1,22 @@
+PRÜFUNG 0.65.710 (Supervisor 14.12. 23:19, Sicherheits-Wecker) – ANGENOMMEN (H29). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 709->710 Sniper.lua, Watcher.lua, UI_MarketView.lua, UI_Sniper.lua, SniperTest.lua, AHAnalyzerPro
+  (Version + SV-Form sniper.lastSet=t), Locale + 9 Locale_* (je 2 Texte, %s-Zahl 3 in allen 10), CHANGELOG EN/DE, toc – genau wie im Bericht. Buy.lua, Seller.lua,
+  Books.lua unverändert. md5 c454eed9 wie berichtet. addon_check 710 OK (Lua-Syntax mit lupa).
+ H29 ZIELZÄHLER + MERKER (Diff Zeile für Zeile): Sniper.lua nur NEUE Funktionen (Remember/Remembered/LimitFor/ApplyRemembered) + Remember in SetTarget (nach dem
+  Anlegen, ausser f.noMemo) und in RefillAnswer. Sn:PriceOK, PlanNext, Buy, Budget/Max-Prüfung UNVERÄNDERT. Zähler bought/spent = 0 beim Neusetzen (wie 709) – Variante B.
+  Gold-Schutz nachvollzogen: gemerkter Max wird in Markt/Wächter nur übernommen, wenn ≤ cap ("lohnt bis" bzw. Vorschlag/Wächter-Grenze), sonst Vorschlag + Meldung;
+  Markt › Entzaubern "Kaufen" (BuyDE): 10-%-Grenze je Item danach weiter gegen den übernommenen Max geprüft (cap < mp -> kein Ziel), Budget ≤ Grenze; gemerktes
+  Budget unter einem Stück verworfen; Formular füllt nur bei LEEREM Formular, Max über "lohnt bis" weiter mit Warnung + zweitem Klick. Sandbox: Remember tut in
+  Testroutine/Selbsttest nichts; Sniper-Test setzt noMemo. Speicher: höchstens 300 Items, ältestes fällt weg (je Aufruf einer dazu, einer weg – geht auf).
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1.5): s721 auf 710 PASS 22/22, auf 709 FAIL (Gegenprobe); s290a PASS 9/9. Abnehmer 132 Szenarien (Sniper, Wächter, Kauf,
+  Listen, Gold, Markt) auf 710: 131 PASS, 1 FAIL = s700_markt_sniper_menu (bekannt H33, auf 709 ebenso rot) – nichts Neues durch 710.
+ Hinweise (kein Befund): (1) "Budget auffüllen" merkt das Gesamtbudget (ursprünglich + aufgefüllt); beim nächsten Neusetzen startet das Ziel mit diesem Budget –
+  passt zum Entscheid 20:50 ("auch im laufenden Ziel geändert", 9g -> 900g); in den Spieler-Notizen so sagen ("deine letzten Einstellungen, auch aufgefülltes Budget").
+  (2) RefillAnswer prüft noMemo nicht (steht nicht am Ziel) – bei Sniper-Testzielen praktisch nicht erreichbar (Budget = Max × Menge), harmlos.
+  (3) s272 T647 (Zeitgrenze "Heute in Portionen") – AHS meldet rot auch auf 709; vor dem Release-Kandidaten Ursache belegen (wie angekündigt), voller Lauf muss grün sein.
+ Im Spiel bestätigen (Prüfer 15.12.): siehe offen-spieltest.txt "NEU ZU TESTEN" H29.
+ NÄCHSTER PUNKT: H30, H12, H34, H33 (Test), "/ahs preisquelle" -> RELEASE-KANDIDAT (voller Lauf). Keine offene FRAGE AN SUPERVISOR. AHS still: nein (letzter Commit 23:08).
+
 PRÜFUNG 0.65.707–709 (Supervisor 14.12. 22:03, AHS-Nachtprüfung) – ANGENOMMEN. Neu: H33 (Test s700 rot seit 704), H34 (Freigabe Frage 701), H35 (NIEDRIG, Messfelder nach Pause).
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 706->707 Sniper.lua, TestRoutine.lua, AHAnalyzerPro (Version), CHANGELOG EN/DE, toc; 707->708 Sniper.lua
   (+ Version, CHANGELOG, toc); 708->709 UI_FarmLive, UI_Main, AHAnalyzerPro, TestRoutine, Locale + 9 Locale_*, CHANGELOG EN/DE, toc – genau wie in den Berichten.
