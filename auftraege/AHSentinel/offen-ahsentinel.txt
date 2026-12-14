@@ -1,3 +1,15 @@
+SPIELTEST RUNDE 3 TEIL F (Verzauberer, Prüfer 20:39–20:42, 0.65.704; Supervisor 20:50):
+ OK: 27 (3 Teile entzaubert, kein "Fehlbestand", Material einmal im Lager, Zahlen nachgerechnet 6s19 − 5s23 = 96c, 18 %), 23 (3 × 1s45 × 0,95 = 4s13),
+  Tooltip gekauftes Teil (−1s03 / +53c, nachgerechnet). 15: Meldung kommt ("0 ohne / 0 mit, 24 nicht eindeutig") – bestätigt H12 (offene Fälle bleiben unklar).
+ H25 (MITTEL) Buchhaltung › Entzaubern › Heute: Kopf "Gewinn −88c · Entzauber-Ausbeute −88c" neben Tabelle "Gewinn 96c". Beides stimmt nach seiner Regel (Kopf = realisiert,
+  nur Glück/Pech der Ausbeute gegen den erwarteten Wert, Books.lua 1046/1055; Tabelle = Materialwert − Kaufpreis, noch nicht verkauft) – aber ohne Namen widersprüchlich.
+  Auftrag: Kopf und Tabelle benennen ("realisiert" / "erwartet, Material noch im Lager") und "Entzauber-Ausbeute" erklären (Tooltip: Ausbeute über/unter Erwartung).
+  "Verkauft 0" trotz Verkauf von 4 Holz ist richtig (Gold kommt erst mit der Post) – im Kopf "x verkauft, Gold unterwegs" zeigen.
+ H26 (NIEDRIG) Tooltip eines eigenen, seelengebundenen Teils: "Entzauberwert 2s27, Händlerpreis 29c", aber keine Zeile "Entzaubern lohnt: +x (gegen Händlerpreis …)".
+  Nach 696 soll ohne Marktwert der Händlerpreis die Basis sein – prüfen, warum die Zeile fehlt (seelengebunden?), dann zeigen.
+ H27 (NIEDRIG) Verkaufen › Meine Auktionen bei geschlossenem AH: zusätzlich "Keine eigenen Auktionen …" obwohl 8 aktiv – bei geschlossenem AH nur den orangen Hinweis.
+ H28 (NIEDRIG, Text) Chat "Post abgeholt: 0c, 9 Items" zählt Anhänge (Mailer.lua 587), nicht Stück (17) – "9 Sendungen (17 Stück)" schreiben.
+
 PRÜFUNG 0.65.703–704 (Supervisor 14.12. 20:35) – ANGENOMMEN.
  703 H4: nur UI_Main (ttWatch, 2× je s, nur bei Änderung und solange der Tooltip dem Knopf gehört). Kein Gold-Weg.
  704 H13: Beleg D:StaleMain (Material ≥ 25 % Wertanteil älter 6 Std. / nicht im Scan) nachvollzogen. Markt › SniperFor (UI_MarketView 2094–2101): veraltet -> kein Ziel,
