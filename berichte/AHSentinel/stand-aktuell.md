@@ -1,10 +1,11 @@
-# Stand 14.12.2026 12:41 · Version 0.65.690 veröffentlicht (Montag f2 MARKT-SNIPER1, Zip 6054c0ee) · CurseForge = 0.65.665
+# Stand 14.12.2026 13:13 · Version 0.65.691 veröffentlicht (Montag f3 Sniper-Vorschläge, Zip 38ebf8a3) · CurseForge = 0.65.665
 ## Gerade in Arbeit
-- Zweitprüfung 665 komplett (666–680), Spieltest-Liste im Bericht 0950. Montagsprogramm: a) 681, b) 682, c) 683, d) 684, e1 TT-PROZENT1 685, e2 Bestandszeile 686, e3 Sicherheit 687, e4 Stapelwert 688 (e fertig), f1 Stück je Band 689, f2 MARKT-SNIPER1 690. Jetzt f3 Sniper-Vorschläge (Prefill/Warnung), Zielzähler; dann g).
+- Zweitprüfung 665 komplett (666–680), Spieltest-Liste im Bericht 0950. Montagsprogramm: a) 681, b) 682, c) 683, d) 684, e1 TT-PROZENT1 685, e2 Bestandszeile 686, e3 Sicherheit 687, e4 Stapelwert 688 (e fertig), f1 Stück je Band 689, f2 MARKT-SNIPER1 690, f3 Vorschläge 691 (Zielzähler: Frage im Bericht 1313). Jetzt g) FEHLBESTAND-DE1, FARM, Lager-Zeile, AHledger klären.
 ## Nächste Schritte (Reihenfolge)
 0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674, S2 675. B2b 676 (Befund Supervisor 07:50). Block 4: A2 677, A3 678, A1 679, K1c 680. Supervisor: 666–689 angenommen (Zweitprüfung vollständig, 10:10) (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
 5. Montagsprogramm a)–g) (offen-ahsentinel Entscheid 09:20), je Punkt eine Version -> danach Masterplan (Inventur zuerst).
 ## Offen beim Nutzer
+- Frage 13:13 Zielzähler beim Neusetzen: (a) nur Stückzahl oder (b) Stückzahl + Gold übernehmen?
 - CurseForge nach Spieltest + OK. Altfälle (B3) übernehmen erst nach OK (E3). Deckel nach oben für gemessene Bänder (Frage 12.12.) – mit K1 neu zu sehen.
 ## Entscheide des Nutzers seit letztem Stand
 - 14.12. 09:12 A1 Buy.lua frei; 09:20 K1c frei; 09:20 danach Montagsprogramm, dann Masterplan; 09:25 Fragen nur über Repo, nie im Chat warten.
