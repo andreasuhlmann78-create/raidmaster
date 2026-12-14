@@ -1,0 +1,20 @@
+AHSentinel 0.65.699 – HAENDLERPREIS-WIDERSPRUCH (Inventur 14:28 Punkt 2e): Befund belegt im Daten-Repo + Messzeile im Spiel – umgesetzt, zur Prüfung
+Zeit 15:39 (Europe/Zurich, 14.12.). Auf 0.65.698 aufgebaut. Zip md5 aefde552. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 698: AHAnalyzerPro (Version + A:VendorProbe/ClientBuild + Client in der HAENDLERPREIS-Zeile), Diag (2 Arten ohne Entwicklermodus), CHANGELOG, toc.
+Keine Rechnung geändert (Nachführen aus dem Spiel = HP1 wie bisher).
+BELEG (Daten-Repo goldsentinel-daten, Zweig sicherung, tage/2026-12-12 + aktuell, nur Forever-Dateien; keine Namen, Konten nur als Kennung-Kürzel):
+ - 3 Konten (5cb3d536 auf 2 Rechnern, 741a4b9a, 36a99f17), alle Interface 16001, Markt forever.pvp.horde.eu -> gleicher Client-Stand.
+ - 18 Items mit verschiedenen Werten (RaidMaster zählte 34 über mehr Dateien/Tage): 7 Schurkengifte (3775 Verkrüppelndes Gift 0/13, 5237 0/18, 6947 0/5, 6951 0/75,
+   8926 0/75, 8984 0/100, 10918 0/42) und 11 Forever-eigene Items (Nummern ≥ 250000, z. B. 253905 345/703 – ein Konto durchweg ≈ doppelt).
+ - Je Konto sind die Werte über die Tage gleich (11.12./12.12./aktuell) – kein Zufall beim Laden, sondern ein fester Stand je Konto.
+ - Code (A:GetVendorPrice): gemerkt wird nur der Wert aus GetItemInfo; nachgeführt nur, wenn das Item in einer Sitzung gelesen wird. Wird ein Item nie mehr gelesen,
+   bleibt der alte Stand (z. B. von vor dem Hotfix 10.11. "Händlerpreise gesenkt", HP1). Eine andere Quelle schreibt vendorPrices nicht (vendorShared ist getrennt).
+ -> VERDACHT (zu messen): veraltete gemerkte Werte je Konto (vor dem Hotfix bzw. aus einem älteren Item-Stand), nicht zwei verschiedene Spielstände heute.
+    0 entsteht nur aus dem Spiel (sellPrice 0); "0 nie speichern, wenn nicht sicher" ist damit erfüllt – unsicher ("noch nicht geladen") speichert AHS nichts.
+MESSUNG (neu, belegt es im nächsten Upload je Konto): einmal je Sitzung, 60 s nach dem Laden, nur in Forever: genau diese 18 Items im Spiel neu lesen, gemerkte Zahl
+ nachführen und EINE Zeile ins Protokoll HAENDLERPREIS-PRUEF (auch ohne Entwicklermodus): "Client <Version/Build/Interface> · Versuch n · ungeladen k · id:gemerkt>Spiel …";
+ Item-Daten noch nicht geladen -> höchstens 2× nach 30 s nachfragen, sonst "?". Dazu nennt die bestehende Zeile HAENDLERPREIS ("Tabelle x -> Spiel y") jetzt den Client und
+ steht auch ohne Entwicklermodus im Upload. Liefern danach alle drei Konten denselben Spielwert, ist der Verdacht bestätigt (und die Tabellen gleichen sich selbst an).
+Test: neu s708 (Versuch 1 mit ungeladenem Item -> keine Zeile; Versuch 3 -> "3775:0>13", "253905:703>345", Tabelle nachgeführt; ohne Entwicklermodus; ausserhalb Forever nichts)
+ PASS 10/10, Gegenprobe 698 FAIL 2; 12 Sprachen PASS. Abnehmer: 63 Szenarien mit Händlerpreis, Testroutine (s42), smoke_all, UI-Testroutine (4) PASS.
+Inventur-Punkte 2a–2e damit umgesetzt. Weiter: Masterplan Schritt 5 – Prüfliste/Abnahme-Runde 0.66.0 auf Stand 699 bringen (Bericht), dann nächste offene Punkte.
