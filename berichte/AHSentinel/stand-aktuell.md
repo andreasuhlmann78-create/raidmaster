@@ -1,9 +1,9 @@
-# Stand 14.12.2026 07:36 · Version 0.65.674 veröffentlicht (S1 SYNC-N1, Zip a550d36a) · CurseForge = 0.65.665
+# Stand 14.12.2026 07:50 · Version 0.65.675 veröffentlicht (S2 MERGE1, Zip 12c36359) · CurseForge = 0.65.665
 ## Gerade in Arbeit
 - Zweitprüfung 665 (Auftrag 14.12. 05:30, Strategie berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt), PAUSENLOS (05:32).
 ## Nächste Schritte (Reihenfolge)
-0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674. Supervisor 07:05: 666–671 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
-5. Block 3 S2 MERGE1 (jetzt); Block 4 A1 SUCHE-VOLL1, A2 MARKT-DETAIL1, A3 Sniper "veraltet".
+0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674, S2 675. Supervisor 07:05: 666–671 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
+5. Block 4 A1 SUCHE-VOLL1 (jetzt), A2 MARKT-DETAIL1, A3 Sniper "veraltet".
 ## Offen beim Nutzer
 - CurseForge nach Spieltest + OK. Altfälle (B3) übernehmen erst nach OK (E3). Deckel nach oben für gemessene Bänder (Frage 12.12.) – mit K1 neu zu sehen.
 ## Entscheide des Nutzers seit letztem Stand
@@ -16,4 +16,5 @@
 - B1: AUCTION_CANCELED eigene ID -> o.saleUnclear + QueryOwned, gebucht nur über CheckOwned (Server-Zeile verkauft). MarkOwnSold ungenutzt.
 - B2: ungeklärte Rechnungen in db.unclearInv (Diag 'Rechnung ungeklärt'), keine Entnahme. s647/s648 (FARM) auch auf 665 rot.
 - BK:InvoicePlan = einzige Auswahl-Rechnung (OnInvoice + Vorschau).
+- S2: Merge-Paket bleibt bis Erfolg (pkg.ahsDone, 3 Versuche).
 - Release-Ablauf wie bisher (pub.sh nur announce/), Tests in tests/wowsim/scenarios_new.lua, Testlisten /tmp/claude-0/gb/*.txt.
