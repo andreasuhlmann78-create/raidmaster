@@ -184,6 +184,11 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> WECKER (Nutzer 14.12. 06:14 "Wecker für dich und AHS, ich will, dass AHS durcharbeitet"): Die AHS-Sitzung setzt sich SELBST einen Wecker in DIESER Sitzung
+ (send_later, ca. 20 Min., Text z. B. "Weiter mit dem nächsten Punkt der Zweitprüfung – stand-aktuell.md lesen"), und setzt ihn nach jedem Wecken neu, solange Punkte
+ aus der Zweitprüfung offen sind. Keine neue Sitzung starten (nur EINE Sitzung je Addon) – der Supervisor kann die AHS-Sitzung nicht selbst wecken.
+ Läuft beim Wecken noch Arbeit: nichts tun, nur neuen Wecker. Stösst die Sitzung an die Nutzungsgrenze: Stand sichern, Wecker auf die Zeit nach dem Zurücksetzen. <<<
+
 >>> ENTSCHEID NUTZER 14.12. 05:35 – ZU K1 (DE-BUFF1), Schwelle und Standard: "Stufenbänder mit weniger als 10 Entzauberungen mit dem Standard-Durchschnittswert rechnen,
  Salvager-Buff wie bei allen anderen Bändern als Zusatzinfo."
  - Gezählt werden für die Kaufgrundlage nur Entzauberungen OHNE Buff (E1). Hat ein Band < 10 davon -> Standard-Durchschnittswert = Tabelle (Chance × Ø Menge der Vorgabe,
