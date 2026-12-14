@@ -1,0 +1,33 @@
+AHSentinel 0.65.692 – Montagsprogramm g) Teil 1: FEHLBESTAND-DE1 – Ursache belegt, behoben, Altfälle nur als Vorschau – umgesetzt, zur Prüfung
+Zeit 13:48 (Europe/Zurich, 14.12.). Auf 0.65.691 aufgebaut. Zip md5 92a90f6e. addon_check OK. Startdatei unverändert. Nur announce/.
+Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua: KEINE Zeile geändert. Datei-Abgleich gegen 691: AHAnalyzerPro, Books, Disenchant (1 Zeile),
+ Locale + 9, CHANGELOG EN/DE, toc – sonst nichts.
+
+URSACHE (belegt im Code + Nachbau; der Verdacht "Abgleich zwischen Buchung und BAG_UPDATE" war nur ein Nebenweg):
+ Die Entzauber-Beute wurde ZWEIMAL ins Lager gebucht – (1) DE_LOOT -> BK:OnDisenchant (Put, Art "de", mit Einstand) und (2) die Beute-Meldung
+ "Ihr erhaltet Beute: …" -> BK:OnLootMsg (Put, Art "loot", Kostenbasis 0; seit 0.65.577 AHS-ALLES-TRACKEN). OnLootMsg schloss Herstellen aus
+ (lastCraftT), Entzaubern nicht. Lager = Taschen + Beute; der nächste Lager-Abgleich (30 s nach BAG_UPDATE_DELAYED) fand das Zuviel nirgends und buchte es
+ als "fehlt" aus (Chat "1× Kleiner leuchtender Splitter als Fehlbestand ausgebucht"). Die Stückzahl war danach wieder richtig, aber der Einstand: "fehlt"
+ nimmt den Durchschnitts-Einstand mit (auch Teile des echten Entzauber-Einstands) -> Lager-Einstand zu tief, Fehlbestand zu hoch.
+ Nebenwirkung, gleiche Ursache: Entzauber-Material zählte zusätzlich als "Beute" in der Zufluss-Statistik (inflow) und in Farm-Sitzungen (FS:OnLoot) – zu FARM.
+ Gegenprobe 0.65.691 im Test s702: Lager Staub 4 statt 2, Meldung als "loot" gebucht, danach "fehlt" ausgebucht (9 Prüfungen rot).
+BEHEBUNG (Books.lua, Disenchant.lua 1 Zeile):
+ - OnDisenchant merkt die Beute (BK:NoteDELoot, 15 s); die passende Beute-Meldung wird damit verrechnet, nicht gebucht ("Entzaubern gebucht").
+ - Kommt die Meldung VOR der Zählung (Taschen-Weg), wartet sie (D.castT = Entzauber-Zauber ≤ 15 s, nur Entzauber-Material) und wird bei der Zählung
+   verrechnet; wird keine Entzauberung gezählt, nach 16 s normal als Beute gebucht (nichts geht verloren).
+ - Teilmengen: verrechnet wird nur, was die Entzauberung brachte; der Rest ist Beute.
+ - Sperre des Lager-Abgleichs 60 s nach einer Entzauber-Buchung (wie Herstellen) – deckt den Nebenweg (Taschen noch nicht nachgezogen) ab.
+ - Diag "BEUTE-DE" (höchstens 20 je Laden): jede verrechnete/wartende/nachgebuchte Meldung – damit im Spiel bestätigen.
+ - Testroutine: Merker/Sperre nur ausserhalb der Testroutine (sonst sperrten Entzauber-Tests die Lager-Tests T659/T699/T663/T666/T701/T996 – im ersten Lauf gesehen, behoben).
+ZURÜCKNEHMEN (Auftrag "falsche Ausbuchung zurücknehmen"): Die bestehende Rücknahme (UndoMissingArrived) greift hier NICHT, weil die Stücke nie fehlten
+ (Taschen = Lager nach der Ausbuchung). Falsch ist nur der Einstand. Nach Entscheid E3 (alte Buchungen nur Vorschau) neu: /ahs fehlbestand de – zeigt
+ je Entzauber-Material seit Beginn der Beute-Erfassung: "fehlt" (nicht zurückgenommen) Stück/Einstand, Stück aus Entzaubern, Vorschlag min(beide) Stück und
+ deren Einstand zurück ins Lager. Ändert nichts. "/ahs fehlbestand" ohne Zusatz schaltet wie bisher den Chat-Hinweis.
+FRAGE AN DEN NUTZER (über Supervisor): Soll die Korrektur nach der Vorschau gebaut werden (/ahs fehlbestand de übernehmen: Einstand der Vorschlags-Stücke
+ zurück ins Lager, Buchung "fehlt" -> "doppelt gebucht", nicht mehr im Fehlbestand; mit Sicherung und "zurück")? Ohne OK bleibt es Vorschau.
+Tests: neu s702 (a Hook-Weg, b Sperre + kein fehlt, c Meldung zuerst, d keine Entzauberung -> Beute nach Wartezeit, e alte Beute > 15 s, f Teilmenge,
+ g Vorschau ändert nichts / Befehl ohne Zusatz schaltet weiter) PASS 21/21, Gegenprobe 691 FAIL 9; 12 Sprachen PASS.
+ Abnehmer: 203 Szenarien mit Beute/Entzaubern/Lager-Abgleich/Farm/Fehlbestand + Buchhaltung (u676) – PASS ausser s647/s648 (FARM, rot seit 665, auf 691
+ gleich rot, Funktion noch nicht gebaut); Paare s501c/s6_chars/sync über run_all PASS; Testroutine (s42), smoke_all, UI-Testroutine (4), s523 PASS.
+Spieltest: Entzaubern (Fenster oder Makro) -> Chat ohne "Fehlbestand", Reiter Buchhaltung: Material einmal im Lager; /ahs fehlbestand de lesen und Zahlen melden.
+Weiter: g) FARM, Lager-Zeile "Lager aus Entzaubern 67 vs. 202 Stück" belegen, AHledger-Ausbeuten nur abklären.
