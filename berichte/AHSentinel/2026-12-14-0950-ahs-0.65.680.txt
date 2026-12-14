@@ -1,0 +1,32 @@
+AHSentinel 0.65.680 – K1c Übernahme alter Messungen (/ahs salvager übernehmen / zurück) – umgesetzt, zur Prüfung · dazu: Zweitprüfung 665 vollständig umgesetzt, Spieltest-Liste 666–680
+Zeit 09:50 (Europe/Zurich, 14.12.). Auf 0.65.679 aufgebaut. Zip md5 42bea31f. addon_check OK. Startdatei unverändert. Nur announce/.
+K1c (Freigabe Nutzer 09:20): Disenchant.lua – Zuordnung als D:BuffMatchList (gleich wie die Vorschau K1b: Zeit ±2 s, gleiches Item, gleiche Beute, nur eindeutig);
+ D:BuffPreview nutzt sie (Ausgabe unverändert + Hinweis "Übernehmen: /ahs salvager übernehmen …"). Neu D:BuffApply: eindeutig ohne -> st.nb, mit -> st.b der Gruppe
+ (st.n/st.mats unverändert – die alten zählten dort schon), unklar draussen; Merker e.b = 0/1 + e.bk = 1 -> zweiter Lauf findet sie nicht (nie doppelt); vorher Sicherung
+ der betroffenen Gruppen (nb/b) in db.deBuffBackup (höchstens 5). Gruppe ohne Zahlen -> unklar (nicht raten). Nur Einträge im deLog. Neu D:BuffUndo: rechnet genau die
+ übernommenen Einträge (e.bk) wieder heraus – neue echte Messungen seit der Übernahme bleiben (besser als Zurückspielen der Sicherung). Befehl: /ahs salvager [übernehmen|zurück]
+ (auch apply/undo). Chat: "x ohne / y mit Buff übernommen, z nicht eindeutig" + je Gruppe "ohne Buff vorher a, nachher b (Standard/gemessen)". Diag DE-BUFF-UEBERNAHME.
+ Je Gruppe vorher/nachher und Wert eines Beispiel-Items: entstehen erst mit den Spieldaten des Nutzers (Befehl ausführen, Chat-Zeilen + Tooltip; Upload) – hier nicht messbar.
+Tests: neu s690 (1 ohne -> nb 1/2, 1 mit -> b 1/3, Gesamt unverändert, Merker, Sicherung, Meldung 1/1/2; zweiter Lauf 0; zurück nimmt 2 heraus, neue Messung bleibt) PASS 15/15,
+ Gegenprobe 679 FAIL. s680 (Vorschau) PASS. 12 Sprachen PASS (s690, s680). Abnehmer: 26 Befehls-/DE-Szenarien + 54 Slash-Szenarien + Testroutine + smoke_all PASS.
+ Datei-Abgleich gegen announce 679: Disenchant, AHAnalyzerPro (Befehl, Version), Locale + 9 (5 Texte), CHANGELOG EN/DE, toc – sonst nichts.
+
+ZWEITPRÜFUNG 665: alle Punkte umgesetzt (K1 666, K2 667, K3 668, K4 669, K1b 670, B1 671, B2 672, B3 673, S1 674, S2 675, B2b 676, A2 677, A3 678, A1 679, K1c 680).
+SPIELTEST-LISTE FÜR DEN NUTZER (666–680, je ein kurzer Schritt):
+ 1 (666 K1) Tooltip eines Entzauber-Items: "Wert rechnet mit: Standard (n ohne Buff = x < 10)" bzw. "gemessen ohne Buff (n = x)"; mit Salvager-Messungen Zusatzzeile "mit Salvager …";
+   "lohnt bis" ändert sich durch den Buff NICHT.
+ 2 (667 K2) Einkauf › Entzauber-Schnäppchen mit iLvl-/Stufen-Filter: "Nächstes kaufen" kauft genau die oberste SICHTBARE Zeile.
+ 3 (668 K3) Während ein Entzauber-Kauf läuft, etwas anderes kaufen (z. B. Sniper): der fremde Kauf zählt nicht als Entzauber-Kauf.
+ 4 (669 K4) Sniper/Einkaufsliste mit Max x: Stapel, deren GESAMTpreis über Max × Menge liegt, werden nicht gekauft (auch wenn gerundeter Stückpreis = Max).
+ 5 (670 K1b) /ahs salvager (mit GSSalvagerMess aktiv): Vorschau je Gruppe, nichts ändert sich.
+ 6 (671 B1) Einen Stapel einstellen, Teil davon bei offenem AH verkaufen: Münzton; Zeile "Verkauf gemeldet …" (X grau); danach nur die verkaufte Menge unter "Verkauft", Rest aktiv.
+ 7 (672 B2) Mehrere Stapel (z. B. 4/3/3) gleichzeitig verkaufen, Post abholen: Buchhaltung bestätigt passende Stapel (3 + 3), Lager nicht doppelt entnommen.
+ 8 (673 B3) /ahs altfaelle: Liste alter Fälle mit vorher/nachher und Summe; nichts wird geändert.
+ 9 (674 S1) Mit einem zweiten Spieler: Gruppen mit > 1000 Entzauberungen kommen beim anderen an (Entzaubern › geteilt).
+10 (675 S2) Paket vom anderen Rechner (Uploader): "übernommen"; Paket danach weg; bei Fehler Meldung "neuer Versuch beim nächsten Einloggen".
+11 (676 B2b) Nur falls eine Rechnung ungeklärt ist: Details-Zeile "Ungeklärt: …" orange; /ahs ungeklaert Liste + Zuordnen "1 1+3"; Gold-Abgleich ohne "nicht gebucht".
+12 (677 A2) Markt: Zeile wählen, Aktualisieren bis sie wegfällt -> Detail zeigt die erste Zeile.
+13 (678 A3) Sniper: Treffer 2 Min. stehen lassen -> Zeilen grau "veraltet"; neue Suche -> grün "kaufbar".
+14 (679 A1) Breite Einkauf-Suche: ohne "vollständig" vom Server orange "Liste unvollständig …"; erneutes Öffnen lädt neu.
+15 (680 K1c) /ahs salvager übernehmen: Meldung x/y/z und Gruppen vorher/nachher; Tooltip-Quelle wechselt bei >= 10 ohne Buff auf "gemessen"; /ahs salvager zurück stellt her.
+Danach (Entscheid 09:20): Montagsprogramm a) Materialpreise beim AH-Öffnen vorab – beginne jetzt.

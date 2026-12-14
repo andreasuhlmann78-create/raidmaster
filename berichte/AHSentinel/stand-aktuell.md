@@ -1,9 +1,9 @@
-# Stand 14.12.2026 09:42 · Version 0.65.679 veröffentlicht (A1 SUCHE-VOLL1, Zip 4ae9945e) · CurseForge = 0.65.665
+# Stand 14.12.2026 09:50 · Version 0.65.680 veröffentlicht (K1c Übernahme, Zip 42bea31f) · CurseForge = 0.65.665
 ## Gerade in Arbeit
-- Zweitprüfung 665 (Auftrag 14.12. 05:30, Strategie berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt), PAUSENLOS (05:32).
+- Zweitprüfung 665 komplett (666–680), Spieltest-Liste im Bericht 0950. Jetzt Montagsprogramm a) Materialpreise beim AH-Öffnen vorab (Entscheid 09:20).
 ## Nächste Schritte (Reihenfolge)
-0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674, S2 675. B2b 676 (Befund Supervisor 07:50). Block 4: A2 677, A3 678, A1 679. Supervisor: 666–678 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
-5. K1c Übernahme alter Messungen (Freigabe 09:20) -> Bericht Spieltest-Liste 666–K1c -> Montagsprogramm a)–g) (Entscheid 09:20) -> Masterplan.
+0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674, S2 675. B2b 676 (Befund Supervisor 07:50). Block 4: A2 677, A3 678, A1 679, K1c 680. Supervisor: 666–678 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
+5. Montagsprogramm a)–g) (offen-ahsentinel Entscheid 09:20), je Punkt eine Version -> danach Masterplan (Inventur zuerst).
 ## Offen beim Nutzer
 - CurseForge nach Spieltest + OK. Altfälle (B3) übernehmen erst nach OK (E3). Deckel nach oben für gemessene Bänder (Frage 12.12.) – mit K1 neu zu sehen.
 ## Entscheide des Nutzers seit letztem Stand
