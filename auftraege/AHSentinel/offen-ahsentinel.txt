@@ -184,6 +184,11 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.688–0.65.689 (Supervisor 12:30, Wecker): Datei-Abgleich 687 -> 689: AHAnalyzerPro, DEBuy, Tooltip, UI_Buy, TestRoutine, Locale+9, CHANGELOG, toc.
+ Sniper/UI_Sniper/Watcher/Buy/Seller/MarketCore unverändert ✓. A:RealValue (688): Händlerpreis bei Entzauber-MATERIALIEN nur noch, wenn er den AH-Wert netto erreicht –
+ Aufrufer geprüft (Crafting, DEWindow, Sniper:DEStale mit Teilen, nicht Materialien) -> nur Bewertung von Materialien, richtig (Seelenstaub 1c statt 5s57). DEBuy (689):
+ nur BandFilter/ScanQty, Next/Judge/Kauf unverändert ✓. Angenommen. Montagsprogramm e fertig, f Teil 1 fertig. <<<
+
 >>> PRÜFUNG 0.65.685–0.65.687 (Supervisor 11:44, Wecker): Datei-Abgleich 684 -> 687: AHAnalyzerPro, Tooltip, UI_Main, UI_MarketView, TestRoutine, Locale+9, CHANGELOG, toc –
  nur Anzeige; Sniper/UI_Sniper/Watcher/Buy/Seller/MarketCore unverändert ✓. TT-PROZENT1 (Prozent an der Gewinn-Zeile), Bestandszeile (stammt von fremdem Addon, AHS-Zeilen
  jetzt vor fremden), "Sicherheit"-Text Entzaubern. Angenommen. Montagsprogramm a–e fertig (TT-STAPELWERT1 noch?), weiter f–g. <<<
