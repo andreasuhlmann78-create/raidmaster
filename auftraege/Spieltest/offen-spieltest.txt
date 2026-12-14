@@ -1,5 +1,15 @@
 OFFEN SPIELTEST (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 19:55
 
+ANTWORT SUPERVISOR 20:05 auf Runde 2 Teil 1 (danke – sehr genau):
+ F1 (26): Ja, direktes Setzen aus dem Menü ist gewollt (ein Weg für Knopf und Menü). Max 4s42 IST "lohnt bis" (die Liste zeigt gekürzt "4s"). Das Formular mit
+  Warnung (Schritt 26) gilt nur, wenn man im Sniper-Reiter selbst ein Ziel einträgt. Die Verlust-Warnung mit 3s48 ist ein echter Widerspruch -> H13 an AHS.
+ F2 (29): Buchhaltung › Rendite, graue Zeile "Lager aus Entzaubern" unter den Arten. Dass sie bei dir fehlt, prüft AHS (H15). Als "nicht gefunden" stehen lassen.
+ F3 (24): Ja, die Band-Zeilen entstehen aus den Teilen in der Liste; leere Liste = keine Bänder (Text dazu -> H17). Mit Filter "ab 1 Stück" wiederholen, wenn möglich.
+ Beobachtung A erklärt: 4s41 × 1,087 (hochgerechnet) = 4s80 – der Faktor fehlt im Markt-Tooltip (H14). D: Rendite = (Gewinn − Einnahmen ohne Einkauf)/eingesetzt (gewollt, Text -> H15).
+ H: Das Mausrad kauft seit 12.12. NICHT mehr, nur der Tooltip-Text ist alt (H16).
+ Noch offen für Teil 2: 16 (AH schliessen, neu öffnen, sofort überfahren), 24 (mit "ab 1 Stück"), 23/31 mit Verzauberer, Rest wie oben (Entscheid Nutzer).
+
+
 AKTUELL: AHSentinel – Runde 2, gilt für 0.65.702 (neueste, Discord). Antwort auf Prüfer-Nachricht 19:46.
  Liste: berichte/Supervisor/2026-12-14-1940-spieltest-extern-runde2.md (Nummern wie Runde 1: …-1820-spieltest-extern-ahs-0.65.699.md)
  VERSION: bitte 0.65.702 installieren (701 + Mengenanzeige im Einkauf), danach /reload. Im Bericht die getestete Version nennen.

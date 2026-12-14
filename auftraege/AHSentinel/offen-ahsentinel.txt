@@ -1,3 +1,24 @@
+SPIELTEST RUNDE 2 TEIL 1 auf 0.65.702 (externer Prüfer 19:49–19:54, ausgewertet Supervisor 20:05) – im Code 0.65.702 nachgeprüft.
+ OK: 20 (Prozent, nachgerechnet), H11-Zeile (16s24 − 81c = 15s43 nachgerechnet), 1 (mit Salvager +17 %, n 98), 22, 21, 25 (Menütext "In den Sniper übernehmen" – gewollt, Liste war ungenau), 23 teilweise.
+ H13 (HOCH, Gold) MARKT-SNIPER-WERT: Markt › Entzaubern › Rechtsklick "In den Sniper übernehmen" (Brünierter Umhang) setzt das Ziel direkt (gewollt, MARKT-SNIPER1,
+  UI_MarketView 2086–2101) mit Max = "lohnt bis" 4s42 (Liste zeigt gekürzt "4s"), Sn:MaxOverValue (Sniper.lua 152) warnt aber "verliert 94c/Stück" gegen A:BestWay = 3s48.
+  Zwei Zahlen für dasselbe Ziel: Markt Wert 4s80 / lohnt bis 4s42 vs Sniper "Verkaufswert" 3s48. Verdacht, zu belegen: BestWay lässt Entzaubern weg (D:StaleMain = Rechnung
+  "Sicherheit niedrig"/Materialpreise alt, Scan vor 48 Min., oder D:WayDE), Markt › Entzaubern rechnet trotzdem "lohnt bis". Auftrag: belegen; dann EINE Aussage – entweder
+  bei veralteter Rechnung im Markt kein "lohnt bis"/kein Ziel (oder deutlich "Preise alt"), oder bei de-Zielen gegen den Entzauber-Wert warnen. Kaufweg nur mit Vorsicht.
+ H14 (MITTEL) MARKT-DE-ERKLÄRUNG: Markt-Zeile Wert 4s80 kommt aus 4s41 × Faktor 1,087 (hochgerechnet) – im Markt-Tooltip fehlt die Zeile "Materialien − Gebühren = … × f = …"
+  (wie H11 im Item-Tooltip). Dazu Widerspruch im Text: "niedrig – Ausbeute aus der Tabelle (noch zu wenige eigene Entzauberungen ohne Buff)" und darunter
+  "hochgerechnet aus 4227 eigenen Entzauberungen" -> in einem Satz erklären (Tabelle dieser Gruppe × Faktor aus allen eigenen). Optik: Detailzeilen rechts abgeschnitten.
+  1c-Rest (2s37/2s38, 4s79/4s80): Rundung der Gebühr je Stück (Forever) – im Text "≈" oder gleiche Rundung wie die Rechnung.
+ H15 (MITTEL) BUCHHALTUNG ZWEI ZAHLEN: Rendite-Ansicht "Entzaubern 178g56s68 (40 %)" vs Ansicht Entzaubern "Gewinn 132g50s81 · Rendite 30 %" (Seit Neustart, 1889 Teile).
+  Belegen, woraus jede Zahl besteht (z. B. realisiert vs. erwartet/Lager); beide Zahlen mit Namen unterscheidbar machen oder angleichen. Zeile "Lager aus Entzaubern"
+  (AHS-BH-REN2, UI_Ledger 544/561) erschien beim Prüfer nicht (30 Tage und Seit Neustart) – belegen, wann sie steht. Gesamt-Rendite 38 % ist (Gewinn − ohne Einkauf)/eingesetzt
+  (UI_Ledger 787, so gewollt) – Formel im Kopf/Tooltip nennen, sonst rechnet der Spieler 69,6 %.
+ H16 (NIEDRIG, Text) UI_Buy.lua 231: Tooltip sagt noch "Jede Mausrad-Raste über der Liste … kauft" – seit DE-MAUSRAD1 (12.12.) kauft das Mausrad nicht mehr. Text anpassen.
+ H17 (NIEDRIG) Band-Tooltip (Schritt 24): ohne Zeilen in der Liste keine Bänder -> nur allgemeiner Text. Mit H5 zusammen: "keine Teile in der Liste (Filter ab n Stück)".
+ H18 (NIEDRIG, zu belegen) Markt › Heute zeigt Vorschlag mit Stand "unplausibel" (Kürschnermesser bis 10s, einstellen 4g00s47) – unplausible nicht als Empfehlung zeigen.
+  Einkauf-Seltenheitsfilter wirkt erst nach "Suchen" (Beobachtung F) – gewollt? sonst sofort filtern.
+ OFFEN 16 (wiederholen: AH neu öffnen, sofort überfahren), 29, 31/32 (Verzauberer, Dunkelmond nicht im AH). 13/19/H3/B/C/D warten auf Entscheid des Nutzers (wer klickt).
+
 PRÜFUNG 0.65.700–702 (Supervisor 14.12. 19:50) – ANGENOMMEN, bei 701 eine kleine Nachbesserung (H11b).
  700 H1: nur UI_Sniper Z. 886–909 (OnUpdate, 1× je s Schlüssel frisch|Alter aus r.stamp – Feld existiert, Sniper.lua 2518; Neuaufbau nur bei Änderung). Kaufweg unberührt.
  701 H2: "Beim Händler"/"Entzaubern: Gewinn" mit TT.PctSuffix (floor(x+0,5) wie die Einkaufstabelle). H11 belegt: Faktor "hochgerechnet" 1,08686 für ungemessene
