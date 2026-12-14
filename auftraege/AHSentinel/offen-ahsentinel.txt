@@ -184,6 +184,11 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.675–0.65.678 (Supervisor 08:36, Wecker): Datei-Abgleich 674 -> 678: AHAnalyzerPro, Books, Merge, TestRoutine, UI_Ledger, UI_MarketView, UI_Sniper, Locale+9,
+ CHANGELOG, toc. Gegen 665: Sniper.lua nur Zeile 308 (K4), Watcher/UI_Watcher/Buy/Seller unverändert. UI_Sniper-Diff gelesen: nur Anzeige (ShownStatus, listStale, Farbe),
+ Kaufweg unberührt ✓. S2 Merge, B2b ungeklärte Rechnung (nicht im Log, im Gold-Abgleich als eingegangen), A2 Detail-Auswahl laut Bericht + Tests. Angenommen.
+ OFFEN: A1 SUCHE-VOLL1 wartet auf Freigabe Buy.lua (Frage AHS 08:07) – an den Nutzer weitergegeben. <<<
+
 >>> PRÜFUNG 0.65.672–0.65.674 (Supervisor 07:50, Wecker): Datei-Abgleich 671 -> 674: AHAnalyzerPro, Books, Disenchant, Locale+9, CHANGELOG, toc – passt zu den Berichten.
  Code gelesen: B2 InvoicePlan (gleiche Menge + Stückpreis ±1c, exakte Teilsumme, "unclear" nur bei verschiedenen Stückpreisen, dann KEINE Entnahme) ✓; B3 OldCasesPreview
  ändert nichts ✓; S1 Kappen mit Faktor, Empfänger je Material Tabellen-Max × 2 ✓. Angenommen.
