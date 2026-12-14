@@ -1,0 +1,32 @@
+AHSentinel 0.65.710 – H29 ZIELZÄHLER (Entscheid des Nutzers 14.12. 20:50, Variante B + Merker) – umgesetzt, zur Prüfung
+Zeit 23:08 (Europe/Zurich, 14.12.). Auf 0.65.709 aufgebaut. Zip md5 c454eed9. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 709: Sniper.lua, Watcher.lua, UI_MarketView.lua, UI_Sniper.lua, SniperTest.lua (2 Zeilen), AHAnalyzerPro (Version + SV-Form), 10 Locale-Dateien,
+ CHANGELOG EN/DE, toc. Kaufweg (PriceOK, PlanNext, Buy), Buy.lua, Seller.lua, Books.lua unverändert.
+
+AUSGANG (Code 709, Beleg 12.12. 09:19): Sn:SetTarget legt jedes Ziel neu an (bought = 0, spent = 0) – Variante B war also schon so. Neu ist der MERKER.
+UMSETZUNG (Zeilen 710):
+ Sniper.lua 319–375: Sn.MEMO_MAX = 300; Sn:Remember(t) speichert je Item (nur Item-Ziele) Max, Menge, Budget, "Menge aus Budget", Seltenheit (quals/qMin/qMax),
+  Itemlevel, Stufe + Zeit in db.sniper.lastSet[itemID]; älteste fallen über 300 weg; Testroutine/Selbsttest merken nichts (Sandbox).
+  Sn:Remembered(itemID); Sn:LimitFor(itemID) (= MV:LimitFor, wie das Formular); Sn:ApplyRemembered(itemID, max, menge, budget, f, cap): gemerkte Werte statt der
+  Vorschläge, Max nur wenn ≤ cap ("lohnt bis"), sonst bleibt der Vorschlag und eine Meldung sagt es; Budget unter einem Stück -> wie bisher Menge × Max.
+ Sniper.lua 427–428: SetTarget merkt (ausser f.noMemo) – auch "Ziel aktualisiert" im laufenden Ziel (z. B. 30 -> 300 Stück, 9s -> 9g).
+ Sniper.lua 3467: Budget auffüllen (RefillAnswer) merkt das neue Budget.
+ UI_Sniper 175–178: Item im Formular gewählt (Vorschlag/Shift-Klick) -> gemerkte Werte, NUR bei leerem Formular (nie Eingaben überschreiben).
+ UI_Sniper 669–694, 697: p:FillRemembered / p:OnItemPicked; Prefill (Rechtsklick "Als Sniper-Ziel") nimmt zuerst die gemerkten Werte. Max über "lohnt bis"
+  -> beim Setzen die bisherige Warnung, erst beim zweiten Klick (LimitWarn, unverändert).
+ UI_MarketView 977–983, 988, 994–995 (Markt › Entzaubern "Kaufen"/BuyDE): gemerkte Werte, Max ≤ "lohnt bis" der Zeile; Gold-Grenze je Item (10 %) gilt danach
+  wie bisher. 2113–2116, 2119–2122 (SniperFor): ebenso, Max ≤ "lohnt bis" bzw. ohne Grenze ≤ Vorschlag.
+ Watcher.lua 987–990, 992 (Adopt): gemerkte Werte, Max ≤ "lohnt bis" (sonst ≤ Grenze des Wächters). Ein vorhandenes Ziel wird wie bisher nie überschrieben.
+ SniperTest.lua 119, 718: Testziele mit { noMemo = true } – der Sniper-Test überschreibt die Einstellungen des Spielers nicht.
+ AHAnalyzerPro 1505: SV-Form "sniper.lastSet=t" (falscher Typ -> verworfen wie alle Felder). 2 neue Texte in 10 Sprachen.
+AUFRUFER SetTarget (grep): UI_Sniper (Formular), UI_MarketView 994/2116/2122, Watcher 990, UI_Profit 330, ShoppingLists 200 (merken mit, Spieler-Aktionen),
+ SelfTest 976/1200 (laufender Selbsttest merkt nicht), SniperTest 119/718 (noMemo), TestRoutine (Sandbox, merkt nicht).
+ZWEITER BLICK: alte Daten ohne lastSet -> alles wie 709 (Remembered nil); Text-Ziele (Suchwort) werden nicht gemerkt; Budget-Grenze je Item im Markt bleibt;
+ Max nie über "lohnt bis" ausser der Spieler bestätigt im Formular zweimal (wie bisher); Testroutine-Sandbox (s290a) grün; Leistung: höchstens 300 Einträge je Setzen.
+TESTS (gezielt): neu s721 PASS 22/22 (setzen, im laufenden Ziel ändern, entfernen, neu setzen per Formular/Vorschlag/Markt/Wächter -> Werte da, Zähler 0; Max über
+ "lohnt bis": Markt nimmt "lohnt bis" + Meldung, Formular warnt + zweiter Klick; Testziel ändert den Merker nicht; db.sniper.lastSet gespeichert), Gegenprobe 709 FAIL;
+ 12 Sprachen 12/12. Abnehmer: alle 200 Sniper/Wächter/Listen-Szenarien PASS (s271d-Paar über run_all), s701, s714, Selbsttests (s17 ×6), Berichte s21/s24, s25, s29,
+ s41, s284, s312, s325, s329, s331, s384, s429, s456, s478, s505, Sandbox s290a, Testroutine s42/s44/s190/s190b/s274, smoke_all, UI-Testroutine, 56 Einkauf-Gold PASS.
+BEFUND NEBENBEI (nicht durch 710): s272_testroutine_alles ist rot mit T647 (Heute in Portionen: Zeitgrenze 8/16 ms) – GEGENPROBE 709 ebenso rot (allein gelaufen,
+ 1075 OK / 1 FEHLER T647). Zeitmessung im Nachbau; vor dem Release-Kandidaten (voller Lauf) prüfe ich, seit wann und warum (wie H33 s700).
+Weiter: H30 (fehlbestand de übernehmen), H12, H34, H33, /ahs preisquelle -> Release-Kandidat.
