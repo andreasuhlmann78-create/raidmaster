@@ -1,0 +1,17 @@
+Supervisor · 14.12.2026 19:15 · Auswertung Arcane Salvager (GSSalvagerMess, alle 20 Uploads in testberichte/diagnose/GSSalvagerMess)
+Skript: doppelte Zeilen entfernt -> 1761 Entzauberungen, 1488 mit Buff (Aura 1283701), 273 ohne. Bei ALLEN 1761: "ilvl 0 item ?" (Item nie erkannt).
+
+KORREKTUR einer eigenen Aussage (19:08 an den Nutzer): "über Max 0" im Kopf der Uploads ist KEIN Beleg. Die Prüfung in GSSalvagerMess
+(Count, Z. ~229) läuft nur bei bekanntem Band und Qualität 2 – bei "?:?:?" nie. Unabhängig nachgezählt gegen das höchste Tabellen-Max je Material:
+
+BELEGT: Mit Buff liegt die Menge oft GENAU 1 über dem Tabellen-Höchstwert, ohne Buff nie.
+ Seltsamer Staub (Max 6): mit 7× 106-mal (4/5/6/7 je ~100 -> gleich verteilt), ohne nie (4/5/6 = 27/31/28)
+ Seelenstaub (5): mit 6× 19 · Traumstaub (5): 6× 17 · Illusionsstaub (5): 6× 16 · Visionenstaub (5): 6× 2
+ Geringe Magie-/Astral-/Mystikessenz, Grosse Astral-/Netheressenz, Geringe Ewige (Max 2): mit 3× 21/30/5/16/2/8 · Grosse Ewige (3): 4× 19
+ Splitter: nie mehr als 1 (mit 0 von ~90).
+ -> Der Buff hebt die Obergrenze der Menge bei Staub und Essenz um 1 an (Verteilung bleibt gleichmässig). Erwartung je Treffer: +0,5 Stück
+    (z. B. Traumstaub 1–2: Ø 1,5 -> 2,0 = +33 %; 2–5: Ø 3,5 -> 4,0 = +14 %). Ob sich auch die Chancen (Staub/Essenz/Splitter) ändern: NICHT belegt
+    (ohne Itemstufe vermischt; Verdacht, zu messen).
+NICHT BELEGBAR mit diesen Daten: Unterschied je Gruppe (Itemstufe fehlt). Dafür AHS deLog (hat Itemstufe) nach /ahs salvager übernehmen + Upload.
+Folgen: AHS verwirft Mengen über Max nicht (Disenchant.lua geprüft) – gut. S1-Empfänger-Grenze "Tabellen-Max × 2" lässt +1 durch – gut.
+ GSSalvagerMess: Item-Erkennung defekt (1.1 behob es nicht) – Werkzeug des Supervisors, Korrektur nur nach OK des Nutzers.
