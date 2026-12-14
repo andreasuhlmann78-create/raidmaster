@@ -3,7 +3,10 @@ ENTSCHEID NUTZER 14.12. 20:52 – QUALITÄT: "fleissig, aber saubere und gute Ar
  2. Vor dem Bauen: Ursache im Code belegen (Datei:Zeile), alle Aufrufer der geänderten Funktion suchen (grep) und im Bericht nennen.
  3. Nach dem Bauen den eigenen Diff Zeile für Zeile durchlesen (zweiter Blick): nil-Fälle, alte gespeicherte Daten (alte Clients nie brechen), Sprachen, Rundung,
     geschützte Werte (WoW Forever), Leistung (leistung.md) – Fund vor dem Veröffentlichen beheben, nicht danach.
- 4. Tests: neues Szenario + Gegenprobe auf der Vorversion (muss rot sein) + alle betroffenen Abnehmer + Gold-Tests immer + 12 Sprachen. Ein roter Test = keine Version.
+ 4. Tests GEZIELT (Nachtrag Nutzer 20:52 "nicht wieder 10000 Tests, kein 2-Stunden-Lauf"; gilt wie Entscheid 12.12. 08:42): neues Szenario + Gegenprobe auf der
+    Vorversion + nur die Abnehmer der geänderten Funktion/Datei + die Gold-Tests (kurz, nie weglassen) + 12 Sprachen nur bei neuem Text. Ziel: Testlauf je Version
+    höchstens etwa 10–15 Min. Der volle Lauf (run_all, Testroutine komplett) nur vor CurseForge oder wenn Kern-Dateien (Books, Buy-Kaufweg, Sniper-Kaufweg) geändert
+    wurden. Ein roter Test = keine Version.
  5. Jede Zahl im Bericht nachrechnen; Zeit aus TZ=Europe/Zurich date (701 hatte eine falsche Zeit); geänderte Zeilen mit Nummern; Vermutungen als "Verdacht, zu messen".
  6. Bei Unsicherheit lieber Messzeile/Vorschau als Umbau. Lieber eine Version weniger als eine falsche.
  Der Supervisor prüft weiter jede Version; wiederholte Fehlerarten kommen als Prüfregel in shared/wissen/pruef-ablauf.md.
