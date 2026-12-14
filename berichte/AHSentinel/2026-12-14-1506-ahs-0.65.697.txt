@@ -1,0 +1,22 @@
+AHSentinel 0.65.697 – BP-2026-12-10-1 Dunkelmond-Stichtag (Inventur 14:28 Punkt 2c) + Abschluss Punkt 2b – umgesetzt, zur Prüfung
+Zeit 15:06 (Europe/Zurich, 14.12.). Auf 0.65.696 aufgebaut. Zip md5 f038a3aa. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 696: nur AHAnalyzerPro (Version + Marktwert-Stichtag), CHANGELOG EN/DE, toc. Sniper/Wächter/Buy/Seller/Books unverändert.
+MESSUNG (Auftrag "Preise vor/nach 09.12. vergleichen – belegen, nicht vermuten"), Tagesdateien testberichte/markt/tages (Horde, Median):
+ 04.12. -> 12.12.: Ass der Bestien 13g65 -> 14g50, Zwei der Bestien 4g00 -> 12g00, Drei 11g21 -> 14g00, Vier 3g00 -> 13g10; 02.12. -> 12.12.: Bestiendeck 35g00 -> 131g65,
+ Fünf der Bestien 2g00 -> 10g00 (12.12.: 3 Scans, 36 von 36 Dunkelmond-Karten/-Decks im Markt). -> Sprung belegt, um ein Mehrfaches.
+URSACHE im Code (A:OwnMarketValueRaw, belegt im Nachbau s706): der Marktwert nimmt 14 Tage; neue hohe Preise mit ×9999-Endung (12.12.: z. B. 9g99s99, 13g99s99) fallen
+ neben dem alten Median als "Mondpreise" (> 3 × Median) weg -> Marktwert bleibt beim alten Stand (s706 auf 696: 350g statt 1299g99s99). Ohne diese Endung zieht die
+ Gewichtung (Halbwertszeit 3 Tage) nach einigen Tagen nach.
+NEU: A.MARKET_BREAK = 40 Items (Karten 4 × 8, Decks 4, Dunkelmond-Karte Heldentum/Blauer Drache/Mahlstrom/Verdrehter Nether; Nummern aus Data/Names), Stichtag
+ A.MARKET_BREAK_T = 09.12.2026 00:00 UTC. A:MarketSince: für diese Items zählen im Marktwert (OwnMarketValueRaw) und in der Zählung (MarketValueInfo/TT3) nur Preise ab dem
+ Stichtag. Alle anderen Items unverändert. G9-Hinweis: das ist ein Umbau mit Wirkung auf Gold-Werte (Verkaufspreis-Vorschlag, lohnt bis) – nur für diese 40 Items und nur
+ auf Auftrag BP-2026-12-10-1. Ab 23.12. (14 Tage nach dem Stichtag) wirkt er nicht mehr (alte Preise wären dann ohnehin aus dem Fenster).
+ "Prognose/Empfehlung neu aufbauen": alles, was auf dem Marktwert rechnet (Tooltip, Verkaufen, Markt, Einbruch-Erkennung), nimmt damit den neuen Stand.
+Test T-BP-2026-12-10-1 = Szenario s706: Bestiendeck 8 Tage 350g vor dem Stichtag, 5 Tage 129g99s99 danach -> Marktwert 129g99s99, Zählung 5; Gegenprobe im selben Test:
+ Item ohne Stichtag mit denselben Preisen bleibt bei 350g; Stichtag/Liste geprüft. PASS 8/8, Gegenprobe 696 FAIL 4; 12 Sprachen PASS.
+ Abnehmer: 66 Markt-Szenarien, 200 Sniper/Wächter/Listen (s271d a+b über run_all), Testroutine (s42), smoke_all, UI-Testroutine (4) PASS.
+Hinweis aus dem Auftrag (Verzauberungen Armschiene – Geringe Abwehr / Halskette – Abwehr jetzt +5 Verteidigung): keine Daten-Grenze nötig, nur Nachfrage; nichts gebaut.
+PUNKT 2b (Spieltest 07:44, Inventur): geprüft, schon umgesetzt – (1) "lohnt bis" begründet: DEB:LimitWhy (0.65.660, Zeilen-Tooltip Einkauf "Lohnt bis = Wert ÷ (1 + 20 %)"
+ + "dazu x Sicherheitsabschlag (wenige eigene Messungen, Materialpreis-Risiko)"), in 663 per Testroutine T1057 geprüft; (2) Ist gegen Erwartung: DE-AUFT1 "Entzauber-Ausbeute"
+ je Entzauberung (seit 199) und "Halten-Verlust" (Verkaufspreis − Preis beim Entzaubern); (3) Wert mit gemessenen Anteilen statt Tabelle: DE-BAND1 (662). Kein Bau.
+Weiter (Inventur): 2d VERKAUFSZEIT1, 2e HAENDLERPREIS-WIDERSPRUCH, dann Prüfliste 0.66.0 auf Stand bringen.
