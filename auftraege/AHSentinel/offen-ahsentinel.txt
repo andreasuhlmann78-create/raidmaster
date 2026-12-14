@@ -184,6 +184,9 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> ZWEITPRÜFUNG 0.65.665 (Supervisor 14.12. 05:20) – STRATEGIE in berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt. NOCH KEIN AUFTRAG:
+ Umsetzung erst nach Entscheid des Nutzers E1–E3 (dort Abschnitt D). Code-Befunde belegt (Abschnitt A, 10 Punkte). Bis dahin nichts davon bauen. <<<
+
 >>> FREIGABE NUTZER 12:01 – CURSEFORGE-RELEASE 0.65.665 JETZT ("jetzt"): Supervisor-Prüfung 664/665 angenommen, Release-Spieltest bestanden (Bilder 10:54–11:59; nur Vollscan-Abbruchweg
  im Spiel nicht wiederholt, durch s674 abgedeckt). Der Nutzer gibt die Veröffentlichung auf CurseForge JETZT frei – ausdrücklich Ausnahme von der 18:00-Regel (nur für diesen Release).
  AHS-Sitzung (nur sie veröffentlicht AHS): unveränderte Zip 0.65.665 (md5 98987911, gleich wie announce) nach download/, addon_check vor dem Push, nach dem Push prüfen, dass

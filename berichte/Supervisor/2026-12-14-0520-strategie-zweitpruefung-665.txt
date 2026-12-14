@@ -1,0 +1,67 @@
+SUPERVISOR – Strategie zur Zweitprüfung AHSentinel 0.65.665 (Bericht des Nutzers vom 13.12., hier nicht abgelegt)
+Stand 14.12.2026 05:20 · Code 0.65.665 (Zip md5 98987911, = CurseForge) selbst gelesen · Zahlen des Berichts NICHT alle nachgerechnet
+
+A. ABGLEICH BERICHT -> CODE (selbst gelesen)
+ BELEGT
+ 1 DEBuy.lua 282: "Nächstes kaufen" nimmt DB:Candidates() OHNE iLvl-Filter und OHNE Stufen-Filter ("ab n Stück"), die Liste (UI_Buy 533–535) zeigt gefiltert
+   -> es kann ein Teil gekauft werden, das NICHT angezeigt ist (immer noch unter "lohnt bis", aber nicht das gezeigte).
+ 2 DEBuy.lua 346–362: OnPurchaseResult zählt den Erfolg jedem offenen inFlight zu (BUY_PURCHASE_RESULT trägt lastPurchase, keine Prüfung auctionID)
+   -> ein anderer Kauf in 15 s kann als Entzauber-Kauf gebucht werden (deBuys = Kostenbasis fürs Entzaubern).
+ 3 AHAnalyzerPro.lua 3700: A.UnitRound rundet auf (floor(x+0.5)) -> 3 Stück für 3s01 = 1s00/Stück besteht Max 1s. Überzahlung höchstens 0,5c je Stück.
+ 4 Comfort.lua 1554/1577–1624: AUCTION_CANCELED einer eigenen Auktion (ohne eigenen Abbruch) bucht die GANZE Zeile als verkauft (MarkOwnSold).
+   Bei Teilverkauf (modernes AH: Rest bekommt neue ID) -> 49 statt 8 als verkauft, Kostenbasis sofort entnommen. Deckt sich mit dem Seelenstaub-Fall.
+ 5 Books.lua 487–553: Rechnung ohne Auktions-ID, Fenster −2 Std./+31 Tage; Mengen-Summe gierig "älteste zuerst" (4,3,3 bei 6 -> nimmt 4, Rest 2 NEU mit
+   zweiter Bestandsentnahme). Exakte Menge: kleinste Erlösdifferenz ohne Obergrenze -> alte Buchung kann bestätigt werden.
+ 6 Disenchant.lua 1814: Salvager-Buff wird nicht getrennt gezählt. Seit DE-BAND1 (0.65.662, Entscheid 10:20 "kein Deckel") rechnen Bänder mit >= 30
+   Messungen mit den GEMESSENEN Anteilen – laut Bericht 1281 von 1459 zugeordneten Messungen MIT Buff -> Wert und "lohnt bis" ohne Salvager zu hoch.
+ 7 Disenchant.lua 680: Senden kappt n auf 1000, Material-Zähler bleiben -> Empfänger verwirft grosse Gruppen bzw. rechnet zu hoch (Anteile > 100 %).
+ 8 Merge.lua 256: Import-Schlüssel kind:t:item:qty:amount ohne Auktions-ID -> zwei echte gleiche Käufe in derselben Sekunde = einer.
+   Merge.lua 359ff: Paket wird VOR der Übernahme gelöscht; Fehler in MergeMarket meldet trotzdem Erfolg.
+ 9 Buy.lua 983–987/1015/1045: moderne Suche endet nach 1 s Stillstand auch ohne HasFull und wird als vollständig gespeichert.
+ 10 UI_MarketView.lua 2313: Detail wechselt nur bei leerem d.itemID -> nach Neuberechnung kann das alte Item mit seinen Knöpfen stehen bleiben.
+ TEILWEISE
+ 11 Sniper "veraltet = kaufbar": Kaufweg prüft IsResultFresh (UI_Sniper 681) -> nur Anzeige falsch, kein Kauf aus veraltetem Treffer belegt.
+ 12 Andere Variante (Suffix) beim Entzauber-Kauf: gekauft wird per auctionID (PlaceBid) – Entzauberwert ist je iLvl gleich, Goldfolge klein.
+ NICHT SELBST GEPRÜFT: Listen-Reservierung (ShoppingLists 370–456), Seller PostFailed, Fehlbestände, Bank/Vermögen, alle Beträge der Tabellen.
+
+B. STRATEGIE – Reihenfolge nach Gold-Risiko, je Punkt EINE Version, Abnehmer-Tests + Gegenprobe (SCHUTZ-REST), Spieltest am Ende des Blocks
+ BLOCK 1 – KAUFEN (zuerst, weil Gold fliesst)
+  K1 DE-BUFF1 (Entscheid E1 nötig): AHS zeichnet bei jeder Entzauberung selbst auf, ob Aura 1283701 aktiv war (wie GSSalvagerMess, nur lesen).
+     Kaufgrundlage ("lohnt bis") = OHNE Buff: gemessene Anteile nur aus Messungen ohne Buff (>= 30), sonst Tabelle/Pool. Buff-Wert als zweite Zeile im
+     Tooltip ("mit Salvager ~ +x %, gemessen n"), nie in die Kaufgrenze. Bestehende Messungen: Buff unbekannt -> "gemischt"; einmalige Zuordnung aus
+     GSSalvagerMess (±1 s, gleiche Materialien) nur als Vorschau mit Zahlen, Übernahme nach OK.
+  K2 DE-NEXT-SICHT1: "Nächstes kaufen" kauft genau die oberste SICHTBARE Zeile (gleiche Zeilen, Filter iLvl+Stufe, gleiche Sortierung wie die Liste).
+     Weicht das geladene Angebot ab (anderes Item/Preis über Zeile) -> kein Kauf, Meldung.
+  K3 DE-ZUORD1: inFlight merkt auctionID; OnPurchaseResult zählt nur, wenn lastPurchase.listing.auctionID gleich ist.
+  K4 PREIS-RUND1: Prüfung Gesamtpreis <= Max × Menge (und Restbudget), nicht gerundeter Stückpreis – Einkauf, Sammelkauf, Listen. (Buy.lua: Freigabe E2)
+ BLOCK 2 – BUCHHALTUNG (Gold bleibt richtig, nur Anzeige/Kostenbasis falsch -> nach Block 1)
+  B1 VERKAUF-ABBR1: AUCTION_CANCELED = Ton/Meldung wie bisher, aber KEINE Verkaufsbuchung der ganzen Zeile; Zeile "ungeklärt" bis Eigene-Auktionen-Liste
+     (neue ID, Rest) oder Rechnung die verkaufte Menge belegt; gebucht wird nur die Differenz.
+  B2 RECHNUNG-ZUORD1: Zuordnung zuerst über passende Einstellung (Menge, Stückpreis ±1c aus Brutto), dann exakte Teilsumme statt gierig; mehrdeutig nur, wenn
+     Kandidaten verschiedene Stückpreise haben -> "ungeklärt", KEINE neue Bestandsentnahme. Kandidaten nicht älter als die Laufzeit der Auktion + 30 Tage Post.
+  B3 Altfälle: nur Vorschau (Vorher/Nachher je Buchung, Summe), Korrektur erst nach OK des Nutzers (E3). Nie automatisch.
+ BLOCK 3 – TEILEN UND IMPORT
+  S1 SYNC-N1: beim Kappen auf 1000 die Material-Zähler im selben Verhältnis kürzen; Empfänger prüft je Material gegen Tabellen-Höchstmenge × Bonus statt pauschal.
+  S2 MERGE1: Schlüssel mit Auktions-ID, wenn beide Seiten sie haben (sonst alter Schlüssel); Paket erst nach Erfolg löschen; Teilfehler sichtbar melden.
+ BLOCK 4 – ANZEIGE
+  A1 SUCHE-VOLL1: ohne HasFull = "unvollständig" anzeigen, nicht als vollständig zwischenspeichern.
+  A2 MARKT-DETAIL1: Detail neu wählen/leeren, wenn das Item nicht mehr in der Liste steht.
+  A3 Sniper-Anzeige "veraltet" statt "kaufbar" (Sniper gesperrt -> Freigabe nötig, später).
+
+C. ZWEITER LAUF – EIGENE FEHLER DER STRATEGIE (und Korrekturen, oben schon eingearbeitet)
+ 1 K1 widerspricht dem Entscheid 10:20 ("kein Deckel") – der fiel ohne das Wissen, dass die Messungen fast alle mit Buff sind. Darf ich nicht selbst kippen
+   -> als Entscheid E1 vorgelegt, nicht als Auftrag.
+ 2 K1 erster Entwurf "dann Tabelle" war zu einfach: der Spieltest 12.12. 07:44 (Armschienen) lag 14 % UNTER der Tabelle, Buff damals unbekannt. Tabelle ist
+   also auch kein sicherer Boden -> ohne Buff-Messungen bleibt der Sicherheitsabschlag (wenige Messungen) aktiv; Verdacht, zu messen.
+ 3 K2 verringert Käufe (versteckte Stufen werden nicht mehr gekauft) – gewollt ("was du siehst, kaufst du"), im Bericht nennen, damit es nicht als Fehler gilt.
+ 4 K3 gilt nur für Einzelauktionen (PlaceBid mit auctionID). Entzauber-Teile sind keine Waren -> passt; Warenweg (Buy.lua 1189) nicht betroffen.
+ 5 B1 erster Entwurf hätte den Verkaufs-Ton an die Buchung gekoppelt -> Ton/Meldung muss bleiben (Nutzerwunsch), nur die Buchung wartet.
+ 6 B2 erster Entwurf "mehrere Kandidaten = mehrdeutig" hätte fast alle Stapelverkäufe (3,3,3) blockiert -> mehrdeutig nur bei VERSCHIEDENEN Stückpreisen.
+ 7 S2: alte Buchungen ohne Auktions-ID dürfen nicht doppelt kommen -> Auktions-ID nur, wenn BEIDE sie haben.
+ 8 S1: ältere Empfänger bekommen jetzt stimmige Zahlen im alten Format -> nicht brechend.
+ 9 Gesperrte Dateien: K4 braucht Buy.lua (Freigabe nur für EK-LIVE1) -> E2; A3 braucht Sniper -> später. Seller.lua wird von B1 NICHT gebraucht (Comfort/Books).
+ 10 Zahlen des Berichts (25g87s53, 18,32 %, Tabellen) habe ich nicht nachgerechnet – Aufträge stützen sich nur auf die Code-Befunde oben.
+
+D. ENTSCHEIDE DES NUTZERS (offen)
+ E1 Entzauber-Kaufgrenze ohne Salvager rechnen (Buff getrennt, nur als Zusatzzeile)?  E2 Freigabe Buy.lua für K4 (Rundung)?
+ E3 Altbuchungen: nur Vorschau, Korrektur später mit OK?
