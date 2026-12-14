@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 14.12.2026
+- 20:55 Wecker: Supervisor prüft AHS alle 30 Min. (Wecker in der Sitzung) + stündliche Sicherheits-Prüfung in der Cloud (ohne Laptop). Für AHS gilt das Gleiche: Arbeits-Wecker + stündlicher Sicherheits-Wecker.
 - 20:52 (Nachtrag) AHSentinel Tests: gezielt statt alles – nicht wieder 10000 Tests und 2 Stunden Testlauf. Je Version etwa 10–15 Min.; voller Lauf nur vor CurseForge oder bei Änderung am Kaufweg/Buchhaltungskern. Gold-Tests nie weglassen.
 - 20:52 AHSentinel: fleissig und pausenlos, aber saubere, gute Arbeit – wenig Fehler beim Coden. Qualität vor Tempo (Erste Direktive). Regeln dazu oben in offen-ahsentinel.txt (QUALITÄT 20:52).
 - 20:51 AHSentinel: "/ahs fehlbestand de übernehmen" – ja, bauen (Korrektur der doppelt gebuchten Entzauber-Beute aus der Vorschau 692, mit Sicherung und "zurück").

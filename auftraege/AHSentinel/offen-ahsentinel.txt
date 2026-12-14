@@ -1,3 +1,9 @@
+ENTSCHEID NUTZER 14.12. 20:55 – WECKER MIT SICHERHEIT (gilt für Supervisor UND AHS): AHS setzt sich selbst zwei Wecker (send_later in der eigenen Sitzung):
+ einen Arbeits-Wecker (nach jeder Version bzw. spätestens alle 30 Min.) und einen Sicherheits-Wecker jede Stunde, der immer neu gesetzt wird – fällt einer aus,
+ weckt der andere. Beim Wecken: git pull --rebase, offen-ahsentinel.txt lesen, am nächsten Punkt weiterarbeiten. Hinweis: send_later kann an den Laptop gebunden sein
+ (dann weckt er nur, wenn der Laptop wach ist) – AHS prüft in list_triggers, ob seine Wecker laufen, und meldet in stand-aktuell.md, wenn nicht.
+ Supervisor: 30-Min.-Wecker in dieser Sitzung + stündliche Cloud-Prüfung "AHS-Nachtprüfung" (läuft ohne Laptop).
+
 ENTSCHEID NUTZER 14.12. 20:52 – QUALITÄT: "fleissig, aber saubere und gute Arbeit – wenig Fehler beim Coden". Gilt für jede Version ab jetzt:
  1. Ein Punkt je Version, kleinster Diff. Nichts nebenbei "mitverbessern".
  2. Vor dem Bauen: Ursache im Code belegen (Datei:Zeile), alle Aufrufer der geänderten Funktion suchen (grep) und im Bericht nennen.
