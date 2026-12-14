@@ -1,3 +1,12 @@
+PRÜFUNG 0.65.699 + Auswertung 619d (Supervisor 14.12. 16:28) – ANGENOMMEN.
+ 699 HAENDLERPREIS-WIDERSPRUCH: nur AHAnalyzerPro (VendorProbe, ClientBuild) + Diag. Probe liest die 18 Items einmal je Sitzung (60 s nach READY, nur Forever,
+  nicht in der Testroutine) über den bestehenden Weg GetVendorPrice neu (HP1-Nachführen wie bisher, nur aus dem Spiel; ungeladen -> "?", nichts gespeichert),
+  höchstens 3 Versuche à 30 s -> zeitbegrenzt. vendorChecked ist initialisiert. Keine Rechnung geändert. Ursache "veraltete gemerkte Werte je Konto" = Verdacht, zu messen
+  (Zeile HAENDLERPREIS-PRUEF im nächsten Upload je Konto).
+ 619d: im Upload 12.12. belegt (alle drei Bänder 7 Tage ≥ 5) – Abschluss nach Spieltest-Schritt 35 (Markt-Kopf zeigt Richtung je Band).
+ Spieltest-Liste 681–699 (berichte/AHSentinel/2026-12-14-1541) liegt für den Nutzer bereit.
+ Offen beim Nutzer weiterhin: Zielzähler (a/b), Korrektur /ahs fehlbestand de übernehmen.
+
 PRÜFUNG 0.65.697–698 (Supervisor 14.12. 15:42) – ANGENOMMEN.
  697 BP-2026-12-10-1: nur AHAnalyzerPro (A:MarketSince in OwnMarketValueRaw + MarketValueInfo). Stichtag 1796774400 = 09.12.2026 00:00 UTC nachgerechnet.
   Alle 40 Item-Nummern gegen Data/Search_enUS geprüft: 4×8 Karten + 4 Decks + 4 Dunkelmond-Karten (Heldentum, Blauer Drache, Mahlstrom, Verdrehter Nether) – richtig,
