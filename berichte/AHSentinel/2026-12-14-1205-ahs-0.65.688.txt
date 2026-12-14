@@ -1,0 +1,25 @@
+AHSentinel 0.65.688 – Montagsprogramm e) Teil 4: TT-STAPELWERT1 (+ Nachträge 23:25/23:26, Prüfliste Händlerpreis) – umgesetzt, zur Prüfung
+Zeit 12:05 (Europe/Zurich, 14.12.). Auf 0.65.687 aufgebaut. Zip md5 8152500f. addon_check OK. Startdatei unverändert. Nur announce/. Prüfung 685–687 gelesen.
+Ursache Bild Seelenstaub ("Händler: 1c", "82 in den Taschen: 82c") BELEGT im Code 687: A:RealValue gibt bei seltenem Absatz (Forever, outlook.rare, nicht eigener Verkauf)
+ den Händlerpreis zurück, sobald es überhaupt einen gibt – auch 1c gegen 5s57 im AH (Nachbau s698 auf 687: RealValue(Seelenstaub, 82) = 82, Händler = ja).
+Änderung: (1) AHAnalyzerPro.lua A:RealValue: Entzauber-Materialien (D:IsMaterial: Staub, Essenzen, Splitter, Nexuskristall) nehmen bei seltenem Absatz den Händlerpreis
+ nur noch, wenn er den AH-Wert netto erreicht; andere Items wie bisher (Regel "Angebot und Absatz" 10.11. unverändert). (2) Tooltip.lua TT:AddBagTotal: mit aktuellem
+ Preis (A:GetCurrent = "Günstigstes Angebot") "n in den Taschen: AH <n × Preis × 0,95> (vor x)" und " · Händler <n × Händler>" nur, wenn Händler ≥ AH-Wert; ohne AH-Preis
+ wie bisher (RealValue, Ersatz + Protokoll GESAMTWERT). Damit fällt auch die Zeile "Händler:" (Block 2) für Entzauber-Materialien weg, solange der AH-Wert höher ist.
+ Nachrechnung Auftrag: 82 × 5s57 × 0,95 = 4339,0… × 10 = 43 390,3c = 4g 33s 90c (im Auftrag stand 4g 33s 93c – Rechenfehler dort oder anderer Preis; Test rechnet exakt).
+PRÜFLISTE Nachtrag 23:26 (alle Stellen mit Händlerpreis – "Stelle · heute · richtig"):
+ - AHAnalyzerPro A:RealValue (seltener Absatz) · Händler auch weit unter AH · FALSCH -> behoben (Entzauber-Materialien). Wirkt auf Tooltip (Händler-/Verkaufen-Zeile,
+   Stapel-Zeile), API RealValue (ProfessionSentinel), Crafting (eigener Wert/Produkt), DEWindow, Sniper DEStale (nur für entzauberbare Ausrüstung, Materialien nie betroffen).
+ - Tooltip AddBagTotal (Stapel) · RealValue -> 82c · FALSCH -> behoben (AH-Wert netto, Händler nur ≥ AH).
+ - Books Lagerwert (Books ~351) · max(AH-Wert, Händler) · richtig.  - Books Händler-Kauf-Aufteilung (1787/1797/2592) · Händler nur als Gewicht beim Kauf VOM Händler · richtig.
+ - FarmSession UnitForecast/Ways (204/296) · Händler nur wenn AH netto < Händler bzw. als eigener Weg · richtig.
+ - Comfort Gilden-/Lagerliste (396) · best = max(AH netto, Händler) · richtig.  - Extras Händler-Kandidaten/Lager (91/237) · Händler nur wenn AH nicht lohnt · richtig.
+ - Seller (751/878/1327/1380/1408) · Händler als Untergrenze (plausibel geprüft) bzw. Einzahlung · richtig.  - Learn BaseValue (420) · max(Händler, Einstand) · richtig.
+ - Kern Händler-Weg (960) · eigener Weg mit Marge · richtig.  - UI_MarketView (607/768/1130) · Ansicht Händler bzw. Vergleich · richtig.  - API (49/78) · Einzahlung · richtig.
+ Ergebnis: die einzige falsche Stelle war A:RealValue (seltener Absatz) und die Stapel-Zeile darauf – beide behoben; Sniper/Wächter nicht angefasst.
+Tests: neu s698 (Stapel 82 × 557 × 0,95 mit Alter, ohne Händler; Händler ≥ AH bleibt; ohne AH-Preis wie bisher; RealValue seltener Absatz: AH-Wert statt 82c) PASS 7/7,
+ Gegenprobe 687 FAIL 3. Angepasst an den Entscheid: s66 (Soll "AH …" statt RealValue), s72 (Ersatzweg nur ohne AH-Preis, Protokoll geprüft wie bisher), TestRoutine T294
+ (Soll AH-Wert mit Preis, sonst Ersatz). 12 Sprachen PASS. Abnehmer: 209 Szenarien (Tooltip, RealValue, Farm, Herstellen, Stapel) + Testroutine + UI-Testroutine + smoke_all PASS.
+ Datei-Abgleich gegen announce 687: AHAnalyzerPro (RealValue, Version), Tooltip, TestRoutine (T294), Locale + 9 (1 Text "vor %s"), CHANGELOG EN/DE, toc – sonst nichts.
+Spieltest: Seelenstaub/Staub in den Taschen -> "82 in den Taschen: AH … (vor x Min.)", keine Zeile "Händler: 1c".
+Montagsprogramm e) damit komplett. Weiter (pausenlos): f) Stückzahl je Band aus dem Vollscan; MARKT-SNIPER1; Sniper-Vorschläge (a)(b); Zielzähler beim erneuten Setzen.
