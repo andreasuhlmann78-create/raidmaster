@@ -1,24 +1,24 @@
-# Stand Supervisor 12.12.2026 08:21
+# Stand 14.12.2026 20:56 · Supervisor · AHS zuletzt angenommen 0.65.704 (CurseForge 0.65.665)
 
 ## Gerade in Arbeit
-- Nichts. Spieltests beendet (Nutzer 08:20 "Tests beenden, Anpassungen machen, damit wir releasen können" / "sauber beenden").
+- Wecker-Schleife (alle 45 Min., send_later): neue AHS-Versionen prüfen, Ergebnis in auftraege/AHSentinel/offen-ahsentinel.txt, neuen Wecker setzen.
+- Nutzer schläft (20:54) – "du schaust, dass AHS läuft". AHS still > 60 Min. -> im Chat melden.
 
 ## Nächste Schritte (Reihenfolge)
-1. AHS RELEASE-PLAN (offen-ahsentinel.txt oben): DE-MAUSRAD1 (Mausrad über Entzauber-Liste kauft, UI_Buy Z. 505/506) -> VOLLSCAN-ZU1 wirkt nicht
-   (Upload 08:06: 253846 gelesen / 193717 gültig übernommen) -> "Suche läuft" hängt -> eine erklärte Gewinnzahl (+3s37 vs. erwartet +82c, lohnt bis 8s21 = gelernte Marge ~31 %).
-   Danach Gesamttest -> Supervisor-Prüfung (Datei-Abgleich, Code lesen, addon_check nur wenn GitHub rot) -> CurseForge NUR mit OK des Nutzers.
-2. Offene Nutzer-Entscheide: Sniper (a) Prefill "lohnt bis" beim Rechtsklick, (b) Warnung "Max über lohnt bis" für alle Ziele (UI_Sniper/Sniper gesperrt); Dauerziel ("warte noch").
-3. Frage an Nutzer offen: Kauf 08:18 1x Raue bronzene Gamaschen 7s39 – absichtlich oder per Mausrad?
-4. RM: Hinweis Teil-Scan 08:04 (GSMARKT1 193717) nicht als vollständigen Markt werten; Prüfstein dicht mit SCHUTZ-M7-1; MARKT-HORDE-EU1.
-5. PS 0.9.108, Salvager 1.1, Discord SCAN-BITTE1, Raids Bandalar.
+1. AHS-Versionen ab 0.65.705 prüfen: zuerst H21 (Sniper fremde Angebote, Kaufweg-Diff Zeile für Zeile), H22, H23, H29, H30, dann übrige H-Punkte.
+2. Neue Berichte in berichte/Spieltest/ bzw. Prüfer-Nachrichten auswerten (Prüfer Pause bis 15.12. abends).
+3. Vor Prüfer-Start 15.12.: auftraege/Spieltest/offen-spieltest.txt um neu zu testende Korrekturen ergänzen.
 
 ## Offen beim Nutzer
-- AHS mit Release-Plan anstossen. CurseForge bleibt 0.65.486 bis OK.
+- CurseForge-Release (nur nach Spieltest + OK).
+- Spieltest-Schritte 28 (Farmen), 9/10 (zweiter Spieler).
 
-## Entscheide des Nutzers seit letztem Stand (in entscheide.md)
-- 07:13 SCHUTZ-REST2 · 07:18 Ruckler kein Stopp-Grund (Einfrieren schon) · 08:20 Tests beenden, Release vorbereiten.
+## Entscheide des Nutzers seit letztem Stand (alle in shared/wissen/entscheide.md, 14.12.)
+- 19:00 sensible Dateien mit Vorsicht frei · 20:22 Prüfer darf kaufen/verkaufen/einstellen · 20:45 Reihenfolge H-Punkte -> Rest -> Masterplan
+- 20:50 Zielzähler B + letzte Einstellungen merken (H29) · 20:51 fehlbestand de übernehmen (H30) · 20:52 Qualitätsregeln + gezielte Tests (10–15 Min.)
 
 ## Wichtig zu wissen
-- Angenommen (vorbehaltlich Spieltest): 0.65.643–0.65.655. 655 Sniper-Knopf Markt = lohnt bis (im Spiel bestätigt 7s97).
-- Echtes Ergebnis 20 Armschienen ≈ 8s96/Teil (Tabelle 10s41) -> angezeigte Rendite zu optimistisch; "lohnt bis" fängt es auf.
-- AHS nur announce/ (Discord), nie download/. Sniper/Wächter-Dateien gesperrt.
+- Salvager belegt: Obergrenze +1 bei Staub/Essenz, Chancen unverändert (berichte/Supervisor/2026-12-14-1915-salvager-auswertung.txt).
+- H21: ReadListings prüft info.itemID nicht; Gold begrenzt durch Sn:PriceOK (≤ Max × Menge).
+- Neues Projekt "Spieltest" vorbereitet (berichte/Supervisor/2026-12-14-1945-neues-projekt-spieltest.md); noch nicht eingerichtet.
+- Figurennamen nie ins Repo (alte Einträge in offen-ahsentinel bereinigt, Verlauf nicht umgeschrieben).
