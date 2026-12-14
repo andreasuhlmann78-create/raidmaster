@@ -1,3 +1,13 @@
+PRÜFUNG 0.65.693–696 (Supervisor 14.12. 14:55) – ANGENOMMEN. Montagsprogramm a)–g) damit umgesetzt; weiter nach Inventur 14:28 (Masterplan).
+ Datei-Abgleich 692->696: Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller unverändert; Books nur BK.FARM_IDLE_S 300 -> 1800. Kein Gold-Weg geändert.
+ 693 FARM-AFK1/EP1: Pausen bis 30 Min. zählen voll, > 30 Min. endet die Sitzung beim letzten Ereignis (Pause zählt nicht) – entspricht Entscheid 08.12. 16:49.
+  EP/Std ab 10 Min., Messzeile FARM-EP (Werte "geschützt" erkannt). Angepasste alte Tests prüften die ersetzte 5-Min.-Regel – zulässig.
+ 694 Lager-Zeile 67 vs. 202: nur Anzeige/Tooltip (Activity, UI_Ledger). Erklärung (fremde Stück + FEHLBESTAND-DE1) schlüssig; Anteile = Verdacht, zu messen (/ahs fehlbestand de).
+ 695 AHledger: nur Messzeile in Fremd.lua (Namen, nie Werte). Befund "liefert keine Ausbeuten" belegt durch Doku-Stand + Diag 06.12.; nichts zu bauen.
+ 696 BILD 00:38: TT:SaleBase = Marktwert, tieferes aktuelles Angebot gilt, dann Gebühr abgerundet; ohne Marktwert kein AH-Vergleich. Bild-Zahlen +5s43 nachgerechnet
+  (18s48 − floor(18s48·5 %) = 17s56; 22s99 − 17s56 = 5s43). Nur Tooltip-Zeile, keine Kaufgrenze.
+ Offen beim Nutzer: Zielzähler (a/b), Korrektur /ahs fehlbestand de übernehmen. Spieltest: Messzeilen FARM-EP, AHLEDGER-API, BEUTE-DE melden.
+
 PRÜFUNG 0.65.692 (Supervisor 14.12. 14:08) – ANGENOMMEN. Montagsprogramm g) Teil 1 FEHLBESTAND-DE1.
  Datei-Abgleich gegen 691: nur AHAnalyzerPro (Version + Befehl), Books, Disenchant (1 Zeile castT), Locales, CHANGELOG, toc. Sniper/Wächter/Buy/Seller unverändert.
  Ursache im Code nachvollzogen: OnDisenchant (Put "de") + OnLootMsg (Put "loot") buchten dieselbe Beute; OnLootMsg schloss nur Herstellen aus. Behebung richtig:
