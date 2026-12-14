@@ -1,3 +1,23 @@
+SNIPER 5 ZIELE (Auftrag Nutzer, Prüfer 20:13–20:16, 0.65.702, nichts gekauft; Supervisor 20:25, Code nachgeprüft):
+ OK: alle 5 Ziele finden Treffer, Reihum-Suche alle 2–4 s, kein Einfrieren gesehen, Goldrand, "weitere Treffer warten", Warnungen + zweiter Klick.
+ H21 (HÖCHSTE STUFE – vor allem anderen) SNIPER-FREMDE-ANGEBOTE: "Treffer: 1x Wollstoff für 40c" (40c = Einfaches Holz), "Seidenstoff für 29c" (sonst 1s88),
+  Wollstoff-Liste oben "40c · 1 von 3" über den echten 2s67-Zeilen; Kupfererz-Zeilen 3s08 mit "1283 %" (gegen den Marktwert von Holz). Code: ReadListings
+  (Sniper.lua 1543–1584) liest Ware mit GetCommoditySearchResultInfo(itemID, i) OHNE Prüfung info.itemID; "fertig" (2093–2096) gilt schon bei nRaw > 0 /
+  HasFullCommoditySearchResults – Zahlen, die noch von der VORIGEN Ware-Suche stammen können. VERDACHT, zu belegen (GSSniperLog/Diag nach /reload): Der Client
+  liefert beim Wechsel der Ware kurz die Angebote der vorigen Suche -> sie landen im Ergebnis des neuen Ziels (r.itemID = neues Item) -> PlanNext plant
+  "Wollstoff 1× 40c", Chat meldet Treffer, Spalte % rechnet gegen das falsche Item.
+  Gold-Schutz besteht (Sn:PriceOK, Sniper.lua 305–309: Server-Preis gesamt ≤ Max × Menge vor dem Bestätigen) – ein Kauf kann also höchstens zum Max des Ziels erfolgen,
+  aber der Treffer ist falsch und der Spieler wird getäuscht.
+  Auftrag: (1) belegen; (2) jede Ware-Zeile nur übernehmen, wenn info.itemID == gesuchtes Item (sonst verwerfen + Diag-Zähler "fremd"); (3) "fertig" erst nach
+  dem Ereignis COMMODITY_SEARCH_RESULTS_UPDATED/ITEM_SEARCH_RESULTS_UPDATED FÜR DIESES Item (bzw. Schlüssel) seit dem Start dieser Suche; (4) Spalte "% Markt"
+  je Zeile mit dem Item der Zeile/des Ergebnisses (UI_Sniper 578–580), nicht mit einem anderen; (5) Test: 5 Ware-Ziele reihum, Client liefert vorige Angebote
+  -> kein Treffer, keine fremde Zeile; Gegenprobe 702 rot. Kaufweg-Änderung mit Vorsicht (Freigabe 19:00).
+ H22 (HOCH) SNIPER-ZÄHLER: "Heute x Treffer · y ohne Raste" stieg in 60 s von 6 auf 47 / 3 auf 44 – dieselben Angebote zählen jede Runde neu. Je Angebot
+  (Item + Preis + Menge bzw. auctionID) nur einmal je Sitzung/Erscheinen zählen. Statistik und Lernwerte, die daraus rechnen, prüfen.
+ H23 (MITTEL) Chat: je Runde neue Zeile "Treffer: … – Mausrad zum Kaufen" für dasselbe Angebot (5 in 20 s) – nur bei NEUEM Treffer melden (AHS-SG6/holdSeen greift hier nicht).
+ H24 (NIEDRIG) Anzeige: Spalte "Gesamt" bei "1 von n" zeigt den Wert des ganzen Angebots statt des Kaufs; Spalte "Menge" abgeschnitten; "Jetzt suchen" bei AUS sucht nur
+  das erste Ziel (Knopftext sagen oder alle); Kopf "Stand 20:02" blieb stehen; "!" vor Zielnamen ohne Erklärung (Tooltip).
+
 SPIELTEST RUNDE 2 TEIL 2 auf 0.65.702 (Prüfer 19:57–20:05, Supervisor 20:15) – Käufe 40c + 39c, Gold stimmt.
  OK: 13 (grün -> grau "veraltet" -> neue Suche grün; Zeitpunkt richtig: Ware gilt 3 s, gehaltener Treffer bis Sn.BTN_HOLD_MAX 30 s – die "2 Min." in der Testliste
   waren falsch), H3 (Liste 857/4509 = Detail), 19 (Budget-Rest, Zeile; der Text "nachgeprüfte Empfehlungen" kommt nur, wenn ein Weg "lernt noch" – MarketCore 311–315,
