@@ -184,6 +184,10 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.690–0.65.691 (Supervisor 13:17, Wecker): Datei-Abgleich 689 -> 691: AHAnalyzerPro, UI_MarketView, UI_Sniper, Locale+9, CHANGELOG, toc. Sniper/Watcher/Buy/
+ Seller/MarketCore/DEBuy unverändert ✓. UI_Sniper nur Formular (Vorschlag lohnt bis, Warnung, zweiter Klick) – Kaufweg unberührt; Markt-Rechtsklick nur Menü, kauft nie.
+ Angenommen. FRAGE Zielzähler an den Nutzer weitergegeben (Empfehlung Supervisor: (a), passt zu Nutzer 12.12. 09:15/11:31 "Ziel neu setzen = mehr kaufen"). <<<
+
 >>> PRÜFUNG 0.65.688–0.65.689 (Supervisor 12:30, Wecker): Datei-Abgleich 687 -> 689: AHAnalyzerPro, DEBuy, Tooltip, UI_Buy, TestRoutine, Locale+9, CHANGELOG, toc.
  Sniper/UI_Sniper/Watcher/Buy/Seller/MarketCore unverändert ✓. A:RealValue (688): Händlerpreis bei Entzauber-MATERIALIEN nur noch, wenn er den AH-Wert netto erreicht –
  Aufrufer geprüft (Crafting, DEWindow, Sniper:DEStale mit Teilen, nicht Materialien) -> nur Bewertung von Materialien, richtig (Seelenstaub 1c statt 5s57). DEBuy (689):
