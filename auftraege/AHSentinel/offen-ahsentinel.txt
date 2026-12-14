@@ -1,3 +1,16 @@
+CURSEFORGE-MELDUNGEN 13.12. (Bericht berichte/Supervisor/2026-12-14-2103-curseforge-meldungen.txt, Supervisor 21:10) – zwei Aufträge, Reihenfolge direkt nach H23:
+ H31 (HOCH, Spieler) TRANK-PREISE-ALT: Ein Spieler meldet, mehrere Tränke/Elixiere ("Greater Cleric", "Phalanx" u. a.) zeigen Preise von vor 2+ Tagen, obwohl er
+  oft scannt. Supervisor-Prüfung 0.65.704: diese Namen stehen NICHT in Data/Search_enUS.lua / Names_enUS.lua (nur "phalanx shield/bracers/…" = Rüstung) – Verdacht:
+  neue Forever-Verbrauchsgüter mit neuen Item-IDs (Patch zu Verbrauchsgütern), die AHS nicht oder unter alter ID führt. Auftrag: mit dem Upload belegen (Item-IDs
+  der Tränke im Vollscan vs. markets-Daten, lastSeen je ID; Blueposts zum Patch), Ursache nennen, beheben (neue IDs werden aus dem Scan übernommen, Name aus
+  GetItemInfo; alte ID -> neue nicht vermischen). Test mit neuer ID, die nur im Scan vorkommt. Kein Raten.
+ H32 (MITTEL, Bedienung/Psychologie) FARM-LEISTE-AUS: Ein Spieler suchte einen halben Tag, welches Addon die "Farming-Live-Leiste" zeigt, und fand keinen Aus-Schalter.
+  Heute: settings.farmLive (UI_FarmLive.lua 32, 555) nur über einen Knopf im Fenster "Farmen", X nur für die Sitzung. Auftrag: (a) Leiste zeigt erkennbar "AHSentinel"
+  (Titel/Tooltip), (b) Tooltip am X: "Nur für diese Sitzung – dauerhaft aus: Rechtsklick / Einstellungen / /ahs farmleiste aus", (c) Schalter in den Optionen,
+  (d) Rechtsklick auf die Leiste: "Leiste dauerhaft ausblenden". Standard (an/aus beim ersten Start) bleibt, wie er ist – WARTET AUF NUTZER (Supervisor-Vorschlag: aus,
+  bis der Spieler das Farm-Fenster einmal öffnet).
+ Hinweis: Antworten auf CurseForge schreibt nur der Nutzer (Veröffentlichung). Vorschlag-Texte stehen im Supervisor-Chat.
+
 ENTSCHEID NUTZER 14.12. 21:01 – FREIGABEN DURCH DEN SUPERVISOR: Fragen/Freigaben, die AHS braucht, in den Bericht schreiben ("FRAGE AN SUPERVISOR: …").
  Der Supervisor entscheidet an Stelle des Nutzers – erst nach doppelter Prüfung (Code + Entscheide des Nutzers); ist er nicht sicher, wartet der Punkt auf den Nutzer.
  Antwort kommt hier als "FREIGABE SUPERVISOR <Zeit>: …" bzw. "WARTET AUF NUTZER: …". AHS arbeitet in jedem Fall am Rest weiter (Entscheid 21:00).
