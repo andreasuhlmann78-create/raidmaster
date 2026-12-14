@@ -1,0 +1,12 @@
+AHSentinel 0.65.703 – H4 TOOLTIP-NEU (Live-Prüfung 699, MITTEL) – umgesetzt, zur Prüfung
+Zeit 20:01 (Europe/Zurich, 14.12.). Auf 0.65.702 aufgebaut. Zip md5 fe62715a. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 702: nur UI_Main.lua, AHAnalyzerPro (Version), CHANGELOG EN/DE, toc. Sniper/Wächter/Buy/Seller/Books unverändert.
+GEÄNDERTE ZEILEN UI_Main.lua: 310–334 neu (Rahmen ttWatch: höchstens 2× je s prüfen, ob der Tooltip noch diesem Knopf gehört und ob sich btn.tooltip geändert hat – nur
+ dann SetText/Show; gehört er nicht mehr dem Knopf (OnLeave versteckt ihn) -> Rahmen aus), 340–341 (ShowTooltip merkt Knopf + Text und startet den Rahmen).
+URSACHE: UI:Button setzt den Tooltip nur in OnEnter; spätere Änderungen von btn.tooltip (Sniper-Modus-Knopf "Gesperrt … Vollscan läuft – noch ca. 1 s",
+ Stufen-Knopf "ab n Stück je Stufe" nach Filterwechsel) kamen erst nach erneutem Überfahren an. Gilt jetzt für alle Knöpfe aus UI:Button.
+ Hinweis: Tooltips mit eigener OnEnter-Funktion (z. B. Zeilen der Tabellen) bauen beim nächsten Überfahren neu; im Spieltest melden, wenn eine Stelle stehen bleibt.
+Tests: neu s713 (offener Tooltip, 2 s ohne Änderung -> 0 Neuaufbauten; Text geändert -> genau ein Neuaufbau mit neuem Text; nach OnLeave nichts mehr) PASS 8/8,
+ Gegenprobe 702 FAIL 2; 12 Sprachen PASS. Abnehmer (UI_Main betrifft alle Fenster): 66 Markt, 70 Entzauber-Einkauf, 166 Tooltip, ALLE 200 Sniper/Wächter/Listen
+ (s271d a+b über run_all), Testroutine (s42), smoke_all, UI-Testroutine (4) PASS.
+Weiter: H13 (HOCH, Gold) Markt-Sniper-Wert, H11b (Faktor 3 Stellen), H14, H15, H6, H7, H5/H17, H16, H18, H8, H10, H12.
