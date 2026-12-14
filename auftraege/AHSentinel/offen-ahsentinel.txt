@@ -1,3 +1,10 @@
+SPIELTEST-STAND 0.65.699 (Supervisor 14.12. 19:40, externer Prüfer + Upload 19:23; Liste berichte/Supervisor/2026-12-14-1820-…):
+ BESTANDEN: 5, 8, 11 (nicht vorgekommen), 17, 18, 19, 21 (Stichprobe), 25, 26, 35, Vollscan 7364 Items; 34 (HAENDLERPREIS-PRUEF: dieses Konto gemerkt = Spiel bei allen 18,
+  Gifte 0>0, 253905 345>345 -> der doppelte Wert liegt beim anderen Konto, dessen Upload fehlt).
+ TEILWEISE: 1 (Standard-Zeile ok, Salvager-Zeile noch nicht gesehen), 2 (Kauf ok, "oberste sichtbare" nicht ausdrücklich), 15 (1241 übernommen, Lücke H12), 27 (nur Vorschau).
+ NICHT BESTANDEN: 13 (H1), 20 (H2).
+ OFFEN: 3, 4, 6, 7, 9, 10, 12, 14, 16, 22, 23, 24, 28, 29, 31, 32, 33 (saleObs.times noch leer), 30 (AHLEDGER-API ohne neue Zeile "Schnittstelle"), FARM-EP fehlt.
+
 H12 (Supervisor 14.12. 19:36, Upload 19:23) – K1c übernimmt nicht alles: 42 Entzauberungen 13.12. ab 19:24 (Items 10140/10142 u. a., Stufe 61) stehen im Mess-Log
  mit gleicher Zeit (±0 s) und Beute, deLog-Eintrag aber b = nil, bk = nil. Verdacht: Gruppe unbekannt, weil Item-Daten beim Lauf nicht geladen ("unklar").
  Auftrag: belegen; dann bei fehlenden Item-Daten A:RequestItemInfo + nach dem Laden nachholen (nur eindeutige, weiter mit Sicherung), Meldung nennt "x warten auf
