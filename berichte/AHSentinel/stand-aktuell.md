@@ -1,6 +1,6 @@
-# Stand 14.12.2026 19:19 · Version 0.65.700 veröffentlicht (H1 Sniper aus veraltet, Zip be2e75ac) · CurseForge = 0.65.665
+# Stand 14.12.2026 19:45 · Version 0.65.701 veröffentlicht (H2+H11 Tooltip nachrechenbar, Zip a42a90f2) · CurseForge = 0.65.665
 ## Gerade in Arbeit
-- Live-Prüfung 699 (Supervisor 19:05): Aufträge H1–H11, Freigabe sensible Dateien mit Vorsicht (Nutzer 19:00). H1 = 700. Reihenfolge H2(+H11), H3, H4, H6, H7, H5, H8, H10.
+- Live-Prüfung 699 (Supervisor 19:05): Aufträge H1–H11, Freigabe sensible Dateien mit Vorsicht (Nutzer 19:00). H1 = 700, H2+H11 = 701 (Faktor hochgerechnet ×1,087 belegt). Weiter H3, H4, H6, H7, H5, H8, H10, H12.
 - Supervisor angenommen bis 0.65.698; 699 zur Prüfung. Wecker (Auftrag 06:14) prüft das Repo weiter, nach jedem Wecken neu setzen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort umsetzen (HOCH vor allem).
@@ -9,6 +9,7 @@
 4. Masterplan Schritt 2 Rest (T459/SP1/SN-LAG2) braucht einen Vollscan im Upload; danach Abnahme-Runde 0.66.0 (Bedingungen im Bericht 1541).
 5. Daten-abhängig: R8 (ab ~26.12.), G10 Eichung (≥ 30 Fälle), R5/R6/B11 nach Beleg.
 ## Offen beim Nutzer
+- Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V) behalten?
 - Frage 13:13 (Bericht 691) Zielzähler beim Neusetzen: (a) nur Stückzahl oder (b) Stückzahl + Gold übernehmen?
 - Frage 13:48 (Bericht 692) Korrektur der Altfälle doppelte Entzauber-Beute nach Vorschau bauen (Einstand zurück ins Lager)?
 - CurseForge nur nach Spieltest + OK (download/ nur 0.65.665).

@@ -1,0 +1,21 @@
+AHSentinel 0.65.701 – H2 TT-PROZENT-DE + H11 Entzauber-Gewinn nachrechenbar (Live-Prüfung 699 / Bild 19:05) – umgesetzt, zur Prüfung
+Zeit 19:45 (Europe/Zurich, 14.12.). Auf 0.65.700 aufgebaut. Zip md5 a42a90f2. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 700: Tooltip, TestRoutine (T789 7 statt 6 Zeilen), AHAnalyzerPro (Version), Locale + 9 (3 Texte), CHANGELOG EN/DE, toc. Sniper/Wächter/Buy/Seller/Books
+ und Disenchant unverändert – keine Rechnung, keine Kaufgrenze geändert.
+H11 BELEGT (Nachbau mit dem Upload 14.12. 19:23, Konto des Nutzers): Gruppe 2:8:a (grün Rüstung 46–50) ist ungemessen -> D:DealValue rechnet Tabelle × Faktor
+ "hochgerechnet aus deinen Entzauberungen" (MR1-V, Summe Beute / Summe Vorhersage aller gemessenen Gruppen, höchstens ×1,10): heute f = 1,08686 (4227 Entzauberungen).
+ Rechnung mit den Bild-Zahlen: brutto 88s43 -> nach 5 % Gebühr 84s01 -> × 1,08686 = 91s31 -> 91s31 − 1g00s18 = −8s87 = genau das Bild. Der Faktor stand nur in der
+ Shift-Rechnung ("Korrektur aus deinen Ergebnissen ×1,09"), nicht im sichtbaren Block -> nicht nachrechenbar. Die Vermutung "MatPriceRaw nimmt teils den Marktwert" trifft
+ hier NICHT zu (Spalte Preis = D:MatPrice = Preis der Rechnung, seit 663 per Selbstprobe T1057 geprüft). Einkauf/Entzauber-Schnäppchen rechnen mit derselben Zahl
+ (D:DealValue) -> Liste = Tooltip; dort erklärt der Zeilen-Tooltip "Lohnt bis = Wert ÷ …" seit 660.
+NEU (H11): im Materialblock immer die Zeile "Materialien 88s43 − Gebühren 4s42 = 84s01 × 1,09 hochgerechnet aus deinen Entzauberungen = 91s31" (bei KF2 "Korrektur aus deinen
+ Ergebnissen"; ohne Faktor nur "Materialien − Gebühren = Wert"). Tooltip.lua Z. 1976–1990 (neu, im Block DE-BAND1 nach "Wert rechnet mit").
+NEU (H2): "Entzaubern: Gewinn x (±n %)" und "Beim Händler: Gewinn x (±n %)" (Tooltip.lua Z. 699–701); Prozent vom Kaufpreis, Rundung wie Einkaufstabelle
+ (TT.PctSuffix Z. 1579–1583: math.floor(g / Preis × 100 + 0,5), vorher abgerundet – gilt damit auch für die Gewinn-Zeile aus 685).
+FRAGE AN DEN NUTZER (Gold-Wert, nichts geändert): Entscheid 05:35 (K1) sagt "Stufenbänder mit weniger als 10 Entzauberungen mit dem Standard-Durchschnittswert rechnen".
+ Der ältere Entscheid MR1-V (16:28) rechnet ungemessene Gruppen mit dem Faktor aus deinen Ergebnissen hoch (heute ×1,09, höchstens ×1,10) – auch "lohnt bis" ist damit
+ bis 10 % höher als mit der reinen Tabelle. Soll unter 10 Messungen (a) die reine Tabelle gelten (Faktor weg, Wert/lohnt bis heute −8 %) oder (b) die Hochrechnung bleiben
+ (wie jetzt, mit der neuen Zeile sichtbar)?
+Tests: neu s711 (Bild-Zahlen: brutto 88s43, 84s01, × 1,10 -> 92s41, Zeile im Block, Kopf "Entzaubern: Gewinn −7s77 (−8 %)") PASS 10/10, Gegenprobe 700 FAIL 2;
+ 12 Sprachen PASS. Abnehmer: 166 Tooltip + 70 Entzauber-Einkauf PASS, Testroutine (s42, T789 angepasst: Inhalt der neuen Zeile in s711), smoke_all, UI-Testroutine (4) PASS.
+Weiter: H3, H4, H6, H7, H5, H8, H10, H12 (Supervisor 19:36).
