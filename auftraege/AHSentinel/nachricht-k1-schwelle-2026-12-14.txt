@@ -1,0 +1,8 @@
+ENTSCHEID NUTZER 14.12. 05:35 – ZU K1 (DE-BUFF1), Schwelle und Standard: "Stufenbänder mit weniger als 10 Entzauberungen mit dem Standard-Durchschnittswert rechnen,
+ Salvager-Buff wie bei allen anderen Bändern als Zusatzinfo."
+ - Gezählt werden für die Kaufgrundlage nur Entzauberungen OHNE Buff (E1). Hat ein Band < 10 davon -> Standard-Durchschnittswert = Tabelle (Chance × Ø Menge der Vorgabe,
+   75/20/5 bzw. die Forever-Werte des Bandes), NICHT Pool, NICHT gemessen. Ab 10 ungebufften Entzauberungen -> gemessene Anteile (ersetzt D.BAND_MIN 30).
+   Der Sicherheitsabschlag für wenige Messungen bleibt (bei n = 10 ist die Essenz-Chance nur auf ca. ±13 Punkte genau – Supervisor-Hinweis, kein Gegenentscheid).
+ - Tooltip, alle Bänder gleich: Zeile "Wert rechnet mit: Standard (n ohne Buff = x < 10)" bzw. "gemessen ohne Buff (n = x)"; darunter Zusatzinfo
+   "mit Salvager: Wert y (+z %, gemessen n = w)" – nur wenn gebuffte Messungen da sind; nie in "lohnt bis".
+ - Test mit Gegenprobe: Band mit 9 / 10 ungebufften Messungen (Wechsel Standard -> gemessen), Band nur mit Buff-Messungen (-> Standard + Zusatzzeile).

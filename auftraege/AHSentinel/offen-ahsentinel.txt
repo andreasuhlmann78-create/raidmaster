@@ -184,6 +184,15 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> ENTSCHEID NUTZER 14.12. 05:35 – ZU K1 (DE-BUFF1), Schwelle und Standard: "Stufenbänder mit weniger als 10 Entzauberungen mit dem Standard-Durchschnittswert rechnen,
+ Salvager-Buff wie bei allen anderen Bändern als Zusatzinfo."
+ - Gezählt werden für die Kaufgrundlage nur Entzauberungen OHNE Buff (E1). Hat ein Band < 10 davon -> Standard-Durchschnittswert = Tabelle (Chance × Ø Menge der Vorgabe,
+   75/20/5 bzw. die Forever-Werte des Bandes), NICHT Pool, NICHT gemessen. Ab 10 ungebufften Entzauberungen -> gemessene Anteile (ersetzt D.BAND_MIN 30).
+   Der Sicherheitsabschlag für wenige Messungen bleibt (bei n = 10 ist die Essenz-Chance nur auf ca. ±13 Punkte genau – Supervisor-Hinweis, kein Gegenentscheid).
+ - Tooltip, alle Bänder gleich: Zeile "Wert rechnet mit: Standard (n ohne Buff = x < 10)" bzw. "gemessen ohne Buff (n = x)"; darunter Zusatzinfo
+   "mit Salvager: Wert y (+z %, gemessen n = w)" – nur wenn gebuffte Messungen da sind; nie in "lohnt bis".
+ - Test mit Gegenprobe: Band mit 9 / 10 ungebufften Messungen (Wechsel Standard -> gemessen), Band nur mit Buff-Messungen (-> Standard + Zusatzzeile). <<<
+
 >>> ENTSCHEID NUTZER 14.12. 05:32 – SNIPER UND WÄCHTER FREIGEGEBEN, MIT VORSICHT; DURCHARBEITEN ("Ich will, dass AHS pausenlos arbeitet!"):
  1. Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua dürfen für die Punkte der Zweitprüfung geändert werden (dazu A3: veralteter Treffer zeigt "veraltet", nie "kaufbar").
     VORSICHT heisst: nur die nötige Stelle, kleinster Diff, Kaufweg und Budget-/Max-Prüfungen unverändert, vor jeder Änderung Ursache belegen; ALLE Sniper- und
