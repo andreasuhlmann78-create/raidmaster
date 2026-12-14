@@ -1,3 +1,10 @@
+ENTSCHEID NUTZER 14.12. 20:51 – FREIGABE "/ahs fehlbestand de übernehmen" (Antwort auf Frage 692) -> Auftrag H30 (nach H29):
+ Wie im Bericht 692 vorgeschlagen: je Entzauber-Material die Vorschlags-Stück (min("fehlt" nicht zurückgenommen, Stück aus Entzaubern im selben Zeitraum)) und deren
+ Einstand zurück ins Lager; die betroffenen "fehlt"-Buchungen -> "doppelt gebucht" (nicht mehr im Fehlbestand). Bedingungen: vorher Sicherung (wie K1c, höchstens 5),
+ "/ahs fehlbestand de zurück" stellt genau her; zweiter Lauf findet nichts mehr (Merker); Gold, Kasse und realisierter Gewinn bleiben unverändert (nur Lager-Einstand
+ und Fehlbestand); Chat je Material vorher/nachher + Summe. Vorher mit H10 abgleichen: Stück nur zurück, soweit der gezählte Bestand (Taschen + Bank + Post +
+ Auktionen) sie hat – sonst die Differenz nennen und nicht zurückbuchen. Test mit Zahlen wie Live-Prüfung (88 Grosse Mystikessenzen, 47 Visionenstaub …), Gegenprobe.
+
 ENTSCHEID NUTZER 14.12. 20:50 – ZIELZÄHLER (Antwort auf Frage 691) -> Auftrag H29 (in die H-Reihenfolge nach H23):
  Variante B: erneutes Setzen eines Ziels = Zähler (gekauft Stück, ausgegeben Gold) beginnt bei 0. Dazu MERKEN: je Item die letzten Einstellungen des Spielers
  (Menge, Budget, Max, Qualität/iLvl/Stufen-Filter) – auch wenn er sie im laufenden Ziel ändert (z. B. 30 -> 300 Stück, 9g -> 900g). Beim Neusetzen desselben Items
