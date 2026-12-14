@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 14.12.2026
+- 09:25 Alle Aufträge/Antworten an AHS nur über das Repo; der Nutzer fügt nichts in die Sitzung ein. AHS wartet nie im Chat auf Antworten.
 - 09:20 AHS: nach der Zweitprüfung das Montagsprogramm (alles 'nach dem Release' vom 12.12.), danach Masterplan v2.
 - 09:20 AHS K1c: alte Entzauberungen, die /ahs salvager eindeutig als ohne/mit Buff zuordnet, übernehmen (unklare nicht), einmalig, mit Zurücksetzen.
 - 09:12 AHS: Buy.lua auch für A1 SUCHE-VOLL1 freigegeben.
