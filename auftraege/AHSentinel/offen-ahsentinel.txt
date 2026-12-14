@@ -1,3 +1,14 @@
+BEFEHL NUTZER 14.12. 20:58 – INTERNE WECKER (Cloud) AUCH FÜR AHS (ersetzt die Wecker-Regel 20:55 für AHS):
+ Der Laptop ist nie mehr wach – an ihn gebundene Wecker (send_later mit bound_device AUSPLUSLAPTOP) lösen NIE aus. Darum:
+ 1. list_triggers: eigene Wecker prüfen. Gebunden an den Laptop -> nicht darauf verlassen.
+ 2. Zwei interne Wecker in der Cloud anlegen (create_trigger OHNE requires_local_device, stündlich, das Minimum): "AHS-Arbeit" zur Minute :22 und
+    "AHS-Arbeit Sicherheit" zur Minute :52 (Entscheid 20:55: Arbeits- + Sicherheits-Wecker).
+ 3. Ihr Text (eigenständig, jede Ausführung startet frisch): raidmaster und AHAnalyzerPro holen (add_repo push), git pull --rebase, berichte/AHSentinel/stand-aktuell.md und
+    oben offen-ahsentinel.txt lesen. REGEL "NUR EINE SITZUNG": Gab es in den letzten 30 Min. einen AHS-Commit (git log -1 --format=%ci -- berichte/AHSentinel/ announce/),
+    arbeitet gerade eine andere AHS-Sitzung -> nichts tun, Ende. Sonst den nächsten Punkt der Reihenfolge (20:45) umsetzen – EIN Punkt, alle Qualitätsregeln (20:52),
+    gezielte Tests, Veröffentlichung nur über announce/ wie bisher, Bericht + stand-aktuell.md, push und nachprüfen. Nie zwei Punkte parallel, nie download/, kein CurseForge.
+ 4. Im nächsten Bericht nennen: Namen, Zeiten und IDs der beiden Wecker.
+
 ENTSCHEID NUTZER 14.12. 20:55 – WECKER MIT SICHERHEIT (gilt für Supervisor UND AHS): AHS setzt sich selbst zwei Wecker (send_later in der eigenen Sitzung):
  einen Arbeits-Wecker (nach jeder Version bzw. spätestens alle 30 Min.) und einen Sicherheits-Wecker jede Stunde, der immer neu gesetzt wird – fällt einer aus,
  weckt der andere. Beim Wecken: git pull --rebase, offen-ahsentinel.txt lesen, am nächsten Punkt weiterarbeiten. Hinweis: send_later kann an den Laptop gebunden sein
