@@ -15,3 +15,6 @@ BELEGT: Mit Buff liegt die Menge oft GENAU 1 über dem Tabellen-Höchstwert, ohn
 NICHT BELEGBAR mit diesen Daten: Unterschied je Gruppe (Itemstufe fehlt). Dafür AHS deLog (hat Itemstufe) nach /ahs salvager übernehmen + Upload.
 Folgen: AHS verwirft Mengen über Max nicht (Disenchant.lua geprüft) – gut. S1-Empfänger-Grenze "Tabellen-Max × 2" lässt +1 durch – gut.
  GSSalvagerMess: Item-Erkennung defekt (1.1 behob es nicht) – Werkzeug des Supervisors, Korrektur nur nach OK des Nutzers.
+NACHTRAG 19:22: Datei des Nutzers (GSSalvagerMessDB, Stand 14.12. 19:18, nicht ins Repo – Rohdaten) unabhängig ausgewertet: 1501 Entzauberungen, alle vom Nutzer
+ (11.12.: 98 mit / 43 ohne · 12.12.: 772 / 134 · 13.12.: 454 / 0), Item bei 0 erkannt. Gleiches Bild: über Max nur mit Buff (Seltsamer Staub 7× 106, Seelenstaub 6× 16,
+ Traumstaub 6× 10, Illusionsstaub 6× 8, Essenzen +1 …), ohne Buff 0. Die übrigen Einträge im Repo (54 mit / 96 ohne) stammen aus einem zweiten Datenstrang.
