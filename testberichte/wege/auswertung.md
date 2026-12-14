@@ -116,7 +116,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 779, Knoten 1066, zusammenhängende Teile 17
+- Wegstücke 783, Knoten 1066, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 936 Knoten, Bereich 3–61 / 7–93
   - Teil 2: 42 Knoten, Bereich 56–68 / 23–45
@@ -129,7 +129,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2558, Knoten 1306, zusammenhängende Teile 18
+- Wegstücke 2560, Knoten 1306, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1263 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
@@ -453,7 +453,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2533, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2541, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -478,7 +478,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 2611× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 2696× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
@@ -515,7 +515,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3550, Knoten 1274, zusammenhängende Teile 3
+- Wegstücke 3551, Knoten 1274, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1272 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
@@ -1464,3 +1464,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 265788 | 2482 | kein Ort im Datenpaket -> 13.7,53.1 | - | fehlt im Datenpaket |
 | 266802 | 2482 | kein Ort im Datenpaket -> 80.0,70.8 | - | fehlt im Datenpaket |
 | 228216 | 1452 | kein Ort im Datenpaket -> 61.3,37.0 | - | fehlt im Datenpaket |
+| 4551 | 1458 | 63.3,48.6 -> 63.6,48.9 | 0.4 % | klein |
+| 8479 | 1427 | 39.1,39.0 -> 38.9,38.8 | 0.3 % | klein |
+| 8509 | 1427 | 39.2,39.0 -> 39.0,39.0 | 0.2 % | klein |
+| 9078 | 1418 | 2.9,47.8 -> 3.0,47.7 | 0.1 % | klein |
+| 9079 | 1418 | 3.0,47.8 -> 3.0,47.7 | 0.1 % | klein |
+| 9082 | 1418 | 3.4,48.1 -> 3.2,48.1 | 0.2 % | klein |
+| 9084 | 1418 | 3.3,48.3 -> 3.2,48.1 | 0.2 % | klein |

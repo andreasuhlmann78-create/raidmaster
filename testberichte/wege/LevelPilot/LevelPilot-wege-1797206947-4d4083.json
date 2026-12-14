@@ -1,0 +1,775 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71346",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 55,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [
+  {
+   "blocked": false,
+   "map": 1427,
+   "t": 1797205905,
+   "x": 43.1,
+   "y": 50.9
+  }
+ ],
+ "id": "LevelPilot-wege-1797206947-4d4083",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 4551,
+   "map": 1458,
+   "new": [
+    63.6,
+    48.9
+   ],
+   "old": [
+    63.3,
+    48.6
+   ],
+   "t": 1797202016
+  },
+  {
+   "id": 8479,
+   "map": 1427,
+   "new": [
+    38.9,
+    38.8
+   ],
+   "old": [
+    39.1,
+    39
+   ],
+   "t": 1797203833
+  },
+  {
+   "id": 8509,
+   "map": 1427,
+   "new": [
+    39,
+    39
+   ],
+   "old": [
+    39.2,
+    39
+   ],
+   "t": 1797205957
+  },
+  {
+   "id": 9078,
+   "map": 1418,
+   "new": [
+    3,
+    47.7
+   ],
+   "old": [
+    2.9,
+    47.8
+   ],
+   "t": 1797203085
+  },
+  {
+   "id": 9079,
+   "map": 1418,
+   "new": [
+    3,
+    47.7
+   ],
+   "old": [
+    3,
+    47.8
+   ],
+   "t": 1797203098
+  },
+  {
+   "id": 9082,
+   "map": 1418,
+   "new": [
+    3.2,
+    48.1
+   ],
+   "old": [
+    3.4,
+    48.1
+   ],
+   "t": 1797203121
+  },
+  {
+   "id": 9084,
+   "map": 1418,
+   "new": [
+    3.2,
+    48.1
+   ],
+   "old": [
+    3.3,
+    48.3
+   ],
+   "t": 1797203147
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 55,
+   "m": 1418,
+   "q": 4133,
+   "t": 1797203085
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1418,
+   "q": 4134,
+   "t": 1797203085
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1418,
+   "q": 4061,
+   "t": 1797203098
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1418,
+   "q": 3821,
+   "t": 1797203121
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1418,
+   "q": 3906,
+   "t": 1797203147
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1418,
+   "q": 4081,
+   "t": 1797203171
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1418,
+   "q": 4061,
+   "t": 1797203433
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1427,
+   "q": 3441,
+   "t": 1797203833
+  },
+  {
+   "a": "T",
+   "l": 55,
+   "m": 1427,
+   "q": 3441,
+   "t": 1797203856
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1427,
+   "q": 3442,
+   "t": 1797203857
+  },
+  {
+   "a": "T",
+   "l": 55,
+   "m": 1427,
+   "q": 3442,
+   "t": 1797204800
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1427,
+   "q": 3443,
+   "t": 1797204800
+  },
+  {
+   "a": "T",
+   "l": 55,
+   "m": 1427,
+   "q": 3443,
+   "t": 1797206033
+  },
+  {
+   "a": "A",
+   "l": 55,
+   "m": 1427,
+   "q": 3452,
+   "t": 1797206033
+  }
+ ],
+ "time": 1797206947,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1418|o|Kargath",
+      "1418|o|Kargath"
+     ],
+     "n": 4,
+     "p": [
+      3.8,
+      48,
+      3.3,
+      47.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|d|Kargath",
+      "1418|o|Kargath"
+     ],
+     "n": 8,
+     "p": [
+      3.6,
+      46.7,
+      4.1,
+      46.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|d|Kargath",
+      "1418|d|Kargath",
+      "1418|d|Kargath"
+     ],
+     "n": 10,
+     "p": [
+      3.6,
+      46.7,
+      3.1,
+      46.3,
+      2.6,
+      46.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1418|d|Kargath",
+      "1418|o|Kargath",
+      "1418|o|Kargath"
+     ],
+     "n": 3,
+     "p": [
+      3.6,
+      46.7,
+      4.1,
+      46,
+      4.2,
+      45.2
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1418,
+   "name": "Ödland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|Die stille Küste",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|Sollidens Bauernhof",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal",
+      "1420|o|Alptraumtal"
+     ],
+     "n": 27,
+     "p": [
+      30.1,
+      31.5,
+      30.3,
+      31.9,
+      30.4,
+      32.4,
+      30.6,
+      32.8,
+      30.8,
+      33.3,
+      31.1,
+      33.8,
+      31.2,
+      34.2,
+      31.4,
+      34.8,
+      31.7,
+      35.1,
+      32,
+      35.7,
+      32,
+      36.1,
+      32.3,
+      36.7,
+      32.5,
+      37,
+      32.8,
+      37.5,
+      32.9,
+      38,
+      33.1,
+      38.2,
+      33.2,
+      38.5,
+      33.6,
+      38.8,
+      33.8,
+      39.4,
+      33.9,
+      39.8,
+      34.1,
+      40,
+      34.5,
+      40.6,
+      34.6,
+      41.1,
+      34.8,
+      41.2,
+      35.2,
+      41.8,
+      35.2,
+      42.3,
+      35.5,
+      42.4,
+      35.8,
+      43,
+      36,
+      43.5,
+      36.3,
+      43.7,
+      36.5,
+      44.2,
+      36.7,
+      44.4,
+      37,
+      45,
+      37.2,
+      45.4,
+      37.4,
+      45.7,
+      37.7,
+      46.2,
+      37.9,
+      46.6,
+      38.2,
+      46.9,
+      38.4,
+      47.4,
+      38.6,
+      47.8,
+      38.9,
+      48.1,
+      39,
+      48.4,
+      39.2,
+      48.8,
+      39.5,
+      49.3,
+      39.7,
+      49.5,
+      39.9,
+      49.9,
+      40.2,
+      50.5,
+      40.4,
+      50.7,
+      40.7,
+      51.4,
+      41.1,
+      51.7,
+      41.3,
+      52.1,
+      41.6,
+      52.6,
+      41.9,
+      53,
+      42.2,
+      53.4,
+      42.4,
+      53.8,
+      42.6,
+      54,
+      42.8,
+      54.4,
+      43,
+      54.6,
+      43.2,
+      55,
+      43.4,
+      55.1,
+      43.5,
+      55.5,
+      43.7,
+      55.7,
+      44.1,
+      56.1,
+      44.3,
+      56.3,
+      44.6,
+      56.6,
+      44.6,
+      56.8,
+      45,
+      57.2,
+      45.3,
+      57.3,
+      45.6,
+      58,
+      45.8,
+      57.9,
+      46.2,
+      58.3,
+      46.6,
+      58.5,
+      46.8,
+      58.7,
+      47,
+      59,
+      47.4,
+      59.4,
+      47.7,
+      59.5,
+      48.1,
+      59.9,
+      48.3,
+      60
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 9,
+     "p": [
+      61.9,
+      65,
+      61.8,
+      64.2,
+      61.5,
+      64,
+      61.4,
+      63.3
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1420,
+   "name": "Tirisfal"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 7,
+     "p": [
+      51,
+      69.7,
+      52.1,
+      69.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 33,
+     "p": [
+      55.7,
+      63.1,
+      54.5,
+      64.5,
+      53.6,
+      64.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 32,
+     "p": [
+      54.3,
+      68.4,
+      54,
+      69.6,
+      53,
+      69.9,
+      52.1,
+      69.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 12,
+     "p": [
+      51.4,
+      70.8,
+      52.1,
+      69.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 27,
+     "p": [
+      51.1,
+      69.4,
+      51.9,
+      68,
+      52.1,
+      66.6,
+      53.2,
+      65.6,
+      53.6,
+      64.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 8,
+     "p": [
+      54.7,
+      63,
+      54.1,
+      63.5,
+      53.6,
+      64.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 17,
+     "p": [
+      52.1,
+      69.9,
+      52.2,
+      68.8,
+      52.2,
+      67.9,
+      52.8,
+      66.3,
+      53.6,
+      64.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 32,
+     "p": [
+      65.9,
+      52.7,
+      65.6,
+      49.2,
+      66.1,
+      46.1,
+      65.7,
+      43.9,
+      67.2,
+      41.2,
+      67.8,
+      39.6,
+      67.1,
+      38.1,
+      66.1,
+      34.6,
+      66.3,
+      31.6,
+      66.1,
+      30,
+      66,
+      27.6,
+      67,
+      25.3,
+      68,
+      22.2,
+      66.9,
+      20.7,
+      66,
+      19.5,
+      66.1,
+      15.9,
+      66.9,
+      12.7,
+      67.1,
+      11,
+      66.2,
+      8.8,
+      66.2,
+      5.4,
+      67.4,
+      2.6,
+      66.3,
+      1.7
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  }
+ ]
+}
