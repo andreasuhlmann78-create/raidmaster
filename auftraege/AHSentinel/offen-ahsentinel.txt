@@ -184,6 +184,13 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.672–0.65.674 (Supervisor 07:50, Wecker): Datei-Abgleich 671 -> 674: AHAnalyzerPro, Books, Disenchant, Locale+9, CHANGELOG, toc – passt zu den Berichten.
+ Code gelesen: B2 InvoicePlan (gleiche Menge + Stückpreis ±1c, exakte Teilsumme, "unclear" nur bei verschiedenen Stückpreisen, dann KEINE Entnahme) ✓; B3 OldCasesPreview
+ ändert nichts ✓; S1 Kappen mit Faktor, Empfänger je Material Tabellen-Max × 2 ✓. Angenommen.
+ BEFUND (klein, Block 2 nachziehen): Eine "ungeklärte" Rechnung (db.unclearInv) ist echtes Gold im Beutel, steht aber nirgends als Erlös – die ausstehenden Verkäufe
+ bleiben "p". Folge: Kasse/Gold-Abgleich und Tagesgewinn zeigen zu wenig, ohne Hinweis. Lösung: ungeklärte Rechnungen in der Buchhaltung sichtbar (Zeile "ungeklärt: x
+ Rechnungen, y Gold" mit Liste, Hilfe zum Zuordnen von Hand) und im Gold-Abgleich als eingegangen zählen (nicht als Gewinn, bis zugeordnet). Test mit Gegenprobe. <<<
+
 >>> PRÜFUNG 0.65.666–0.65.671 (Supervisor 07:05, Wecker): Datei-Abgleich 665 -> 671: AHAnalyzerPro, Comfort, DEBuy, Disenchant, ShoppingLists, Sniper, TestRoutine, Tooltip,
  TooltipLive, UI_Auctions, UI_Buy, Locale+9, CHANGELOG, toc. Buy.lua, Seller.lua, Watcher.lua, UI_Watcher.lua, UI_Sniper.lua UNVERÄNDERT (passt zu den Berichten).
  Code gelesen: K1 D:ValueYield – Band nur mit Messungen ohne Buff (BAND_MIN 10), sonst reine Tabelle, n ohne Buff für Abschlag ✓. K2 DB:Next(visible) ✓. K3 IsOurPurchase
