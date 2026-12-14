@@ -116,7 +116,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 783, Knoten 1066, zusammenhängende Teile 17
+- Wegstücke 784, Knoten 1066, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 936 Knoten, Bereich 3–61 / 7–93
   - Teil 2: 42 Knoten, Bereich 56–68 / 23–45
@@ -1474,3 +1474,13 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 9084 | 1418 | 3.3,48.3 -> 3.2,48.1 | 0.2 % | klein |
 | 268048 | 1454 | kein Ort im Datenpaket -> 47.2,64.9 | - | fehlt im Datenpaket |
 | 4551 | 1458 | 63.3,48.6 -> 62.9,48.0 | 0.7 % | klein |
+| 2921 | 1418 | 26.0,44.9 -> 25.8,45.0 | 0.2 % | klein |
+| 4551 | 1458 | 63.3,48.6 -> 63.0,48.7 | 0.3 % | klein |
+| 6491 | 1428 | kein Ort im Datenpaket -> 63.2,23.7 | - | fehlt im Datenpaket |
+| 8888 | 1428 | 29.0,28.9 -> 29.0,29.0 | 0.1 % | klein |
+| 9136 | 1428 | 80.0,45.4 -> 80.0,45.4 | 0.0 % | klein |
+| 9459 | 1428 | 95.1,31.6 -> 95.1,31.6 | 0.0 % | klein |
+| 9536 | 1428 | 65.2,23.9 -> 65.1,23.8 | 0.1 % | klein |
+| 9544 | 1428 | 66.1,22.0 -> 66.0,22.0 | 0.1 % | klein |
+| 13177 | 1428 | 65.7,24.2 -> 65.6,24.1 | 0.1 % | klein |
+| 14387 | 1428 | 32.1,94.7 -> 26.4,24.5 | 70.4 % | deutlich falsch |
