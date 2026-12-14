@@ -24,12 +24,13 @@ NACH DER INVENTUR (696–699)
 32 (697) Eine Dunkelmond-Karte oder ein Deck überfahren: Marktwert auf dem Stand seit 09.12. (nicht der alte, niedrige).
 33 (698) Nichts zu tun – nach dem Abholen von Verkaufs-Post liegen in den Daten Verkaufszeit/Einstellzeit (saleObs.times).
 34 (699) Nichts zu tun – 1 Min. nach dem Einloggen Messzeile HAENDLERPREIS-PRUEF.
+35 (619d, Auswertung 1543) Markt öffnen: Kopfzeile zeigt je Stufenband eine Richtung ("Preise fallen/steigen/stabil"), nicht "noch zu wenig Daten (0 von 5 Tagen)".
 
 UPLOAD NACH DEM SPIELTEST (Messzeilen, alle auch ohne Entwicklermodus): FARM-EP (693), BEUTE-DE (692, nur Entwickler), AHLEDGER-API (695), HAENDLERPREIS-PRUEF (699),
  HAENDLERPREIS (699). Dazu für Masterplan Schritt 2 Rest: ein Vollscan im Upload (VOLLSCAN/LANGSAM) für T459/SP1/SN-LAG2.
 
 0.66.0 – BEDINGUNGEN (Masterplan 5.4, Stand jetzt)
-[ ] Spieltest-Listen 0950 (1–15) und diese (16–34) im Spiel bestätigt.
+[ ] Spieltest-Listen 0950 (1–15) und diese (16–35) im Spiel bestätigt.
 [ ] Schritt 2 Rest mit Upload (Vollscan ohne Ruckeln, T459/SP1/SN-LAG2).
 [ ] Prüfliste im Spiel (/ahs pruefliste) – Stand der letzten Abnahme 02.12.: 10/14; seither neue Punkte über die Listen oben.
 [x] Code angenommen bis 698; Nachbau je Version grün (Abnehmer + Testroutine + 12 Sprachen).

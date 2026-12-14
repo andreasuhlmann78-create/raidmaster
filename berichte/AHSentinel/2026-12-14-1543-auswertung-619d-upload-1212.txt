@@ -11,7 +11,7 @@ BELEG (Diag MA4, auch ohne Entwicklermodus, je Rechnung):
  - Die "0 von 5 Tagen"-Zeilen im selben Upload stammen aus alten Testroutine-Berichten 0.65.609–0.65.616 (07.12.), nicht aus dem heutigen Stand.
  - Andere Konten im Repo (Gilde): 4 bzw. 3 Tage – dort erscheint "noch zu wenig Daten (x von 5 Tagen)" noch korrekt, bis 5 Tage erreicht sind.
 ERGEBNIS: 619d im Upload belegt behoben (umgesetzt 626, Daten reichen seit ~10.12.). Im Spiel zu bestätigen: Markt-Kopf zeigt je Band "Preise fallen/steigen/stabil"
- (Schritt in die Abnahme-Runde 0.66.0 aufgenommen; Liste 1609). Nachbau mit den echten Daten ist hier nicht aussagekräftig (der Nachbau kennt die Item-Stufen nicht:
+ (als Schritt 35 in die Spieltest-Liste 1541 aufgenommen). Nachbau mit den echten Daten ist hier nicht aussagekräftig (der Nachbau kennt die Item-Stufen nicht:
  0 Items je Band) – darum nur aus der Messzeile.
 Schritt 2 Rest (T459/SP1/SN-LAG2): im Upload 12.12. liegt keine neuere VOLLSCAN-Messung als 08.12. (0.65.619: eigene Arbeit 2 ms, längster Frame beim Einlesen 1,7 ms,
  Lücke 48 ms davon 46 ms ausserhalb AHS). Neue Messung braucht einen Vollscan im nächsten Upload.
