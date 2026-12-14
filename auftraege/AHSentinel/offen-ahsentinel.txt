@@ -1,3 +1,43 @@
+PRÜFUNG 0.65.711–712 (Supervisor 14.12. 23:45, AHS-Nachtprüfung) – ANGENOMMEN (H30, H12). Neu: H36 (NIEDRIG). FREIGABE SUPERVISOR auf FRAGE 711 (Einstand ohne Stück).
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 710->711 Books.lua, AHAnalyzerPro, Locale + 9 Locale_*, CHANGELOG EN/DE, toc; 711->712 Disenchant.lua,
+  AHAnalyzerPro (nur Version), Locale + 9 Locale_*, CHANGELOG EN/DE, toc – genau wie in den Berichten. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua in beiden
+  UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt); Books.lua in 712 unverändert. md5 cbdcdead / 1f1bfe95 wie berichtet. addon_check 712 OK (711 meldet nur
+  "niedriger als 712" – erwartet).
+ 711 H30 FEHLBESTAND-DE ÜBERNEHMEN (Diff Books.lua Zeile für Zeile, nur neue Funktionen 2297–2453 + Befehl AHAnalyzerPro 7120–7127): Vorschlag min(fehlt offen,
+  entzaubert − schon übernommen), H10-Abgleich mit BK:HaveCount (Taschen + Bank + Post + eigene Auktionen) gegen Lager-Stück, Rest genannt – wie Auftrag. Put mit
+  anteiligem Einstand und dn/dk/oq/oc wie UndoMissingArrived; Put/RepairNote berühren nur db.cb bzw. repairLog – kein Gold, keine Kasse, kein Verkauf -> Gewinn
+  gleich. Sicherung höchstens 5, Undo über e.ddRuns (letzter Lauf) nachvollzogen, auch Teil-Buchung über zwei Läufe (erst Teil, dann ganz) geht genau zurück.
+  Skip() in Testroutine/Sandbox. Zahlen NACHGERECHNET: Essenz 88 × 1 500 = 132 000 -> Lager 10 + 88 = 98 / 15 000 + 132 000 = 147 000; Staub n = min(47, 30) = 30,
+  Bestand 25 − Lager 20 = 5 zurück × 300 = 1 500, 25 nicht im Bestand; Fehlbestand −133 500 = 132 000 + 1 500; Undo nach Änderung 98 + 3 − 88 = 13 /
+  147 000 + 4 500 − 132 000 = 19 500 – alles geht auf.
+ 712 H12 SALVAGER (Diff Disenchant.lua Zeile für Zeile): BuffMatchList zählt Einträge ohne Gruppe jetzt (Grund aus D:PriorReason; "Iteminfo noch nicht geladen" ->
+  RequestItemInfo einmal je Item + "wartet"); "nicht eindeutig" aufgeteilt (kein Mess-Eintrag ±2 s / Beute anders / mehrere) – nur Zählung, Zuordnung unverändert.
+  BuffApply: Wiederholung nach 5 s, höchstens 3 Versuche (keine Schleife ohne Ende); schon übernommene haben e.b gesetzt und fallen im Filter (e.b == nil) heraus –
+  nichts doppelt; BuffUndo nimmt alle e.bk zurück, auch aus Wiederholungen. Kaufgrenze ändert sich nur über die schon freigegebene K1c-Übernahme. Ehrlich: Bericht
+  nennt die Ursache der 42 Einträge "VERDACHT, zu messen" – richtig so, das neue Protokoll DE-BUFF-VORSCHAU belegt es im Spiel. 3 neue Texte in allen 10 Locale-Dateien.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1): s722 auf 711 und 712 PASS 17/17, auf 710 FAIL 7 (Gegenprobe); s723 auf 712 PASS 10/10, auf 711 FAIL 2 (Gegenprobe).
+  Abnehmer auf 712: s702, s703, s680, s689, s690, s457_sv_basis/kaputt, s12_chat_commands, s70_cmd_hint, s56_mailrule_menu, s42_testroutine_auto – 11/11 PASS.
+ FREIGABE SUPERVISOR 14.12. 23:45 auf FRAGE 711 ("nur Einstand zurück, wenn die Stück schon stimmen"): JA, als eigene Version vor dem Release-Kandidaten. Bedingungen:
+  (1) gilt nur für die Vorschlags-Stück, die NICHT als Stück zurückkommen (n − back), und höchstens so viele, wie der Lager-Posten nach dem Stück-Abgleich hat;
+  (2) bewegt wird genau der Einstand der betroffenen "fehlt"-Buchungen (anteilig, neueste zuerst) – Lager-Einstand +x, Fehlbestand −x, Stück unverändert, Buchung
+  "fehlt" -> "doppelt gebucht" bzw. kleiner wie bisher; bei Entzauber-Posten den Entzauber-Anteil (dn/dk) mitführen, ohne Stück zu erzeugen; (3) gleiche Sicherung,
+  "zurück" stellt genau her, zweiter Lauf findet nichts; (4) Chat je Material "nur Einstand x zurück (Stück stimmten schon)"; Gold, Kasse, realisierter Gewinn
+  unverändert; (5) Test: Nachbau Altfall 692 (Lager = Bestand nach der Ausbuchung) -> Stück gleich, Lager-Einstand + Anteil, Fehlbestand − Anteil, Gewinn gleich,
+  zurück genau, Gegenprobe 711; dazu Fall "Lager kleiner als n − back" (Rest genannt, nicht gebucht).
+  Doppelt geprüft: (a) Entscheid 20:51 (shared/wissen/entscheide.md) gibt "die Korrektur der doppelt gebuchten Entzauber-Beute aus der Vorschau 692" frei; Bericht 692
+  belegt: "Die Stückzahl war danach wieder richtig … Falsch ist nur der Einstand" – ohne diese Umbuchung bliebe die freigegebene Korrektur im typischen Fall wirkungslos.
+  (b) Code 711: der H10-Abgleich soll nur keine Stück erfinden – den Einstand berührt er nicht; die Umbuchung bewegt nur Einstand, den dieselbe Buchung vorher
+  aus diesem Posten genommen hat (Put "fehlt" mit Durchschnitts-Einstand) – kein erfundener Wert. (c) Richtung: Einstand steigt -> spätere Gewinne eher kleiner,
+  nie mehr Gold riskiert; rückgängig mit "zurück". Keine Ausnahme der Liste "nie selbst freigeben" betroffen.
+ H36 (NIEDRIG, Anzeige/Buchhaltung, nach dem Release möglich) FEHLBESTAND-DE-VORSCHAU = ÜBERNAHME: (1) BK:DEDoublePreview (Books 2253–2295) zählt Entzauberungen und
+  "fehlt" ALLER Figuren und zieht schon übernommene Stück (e.ddRuns) nicht ab; DEDoubleApply rechnet nur für die eingeloggte Figur mit Abzug. Folge: nach einem Lauf
+  zeigt die Vorschau weiter einen Vorschlag (Nachbau s722-Zahlen: Staub Vorschau 30, Übernahme rechnet 25), auf Zweitfiguren andere Zahlen. Auftrag: Vorschau
+  gleiche Rechnung wie Übernahme (Figur, Abzug, Bestand-Abgleich nennen) oder Kopfzeile "alle Figuren". (2) DEDoubleUndo-Zweig "Posten seither verändert"
+  (Books 2437–2442) zieht nur q/c ab, nicht dn/dk/oq/oc – Entzauber-Anteil kann grösser als die Stück werden; mitführen (anteilig) wie Put. Test + Gegenprobe.
+ Im Spiel bestätigen (Prüfer 15.12.): siehe offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.711–712.
+ NÄCHSTER PUNKT: Einstand-Umbuchung (Freigabe oben), H34, H33 (Test s700), "/ahs preisquelle" -> RELEASE-KANDIDAT (voller Lauf, T647 klären). AHS still: nein
+  (letzter Commit 23:37).
+
 PRÜFUNG 0.65.710 (Supervisor 14.12. 23:19, Sicherheits-Wecker) – ANGENOMMEN (H29). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 709->710 Sniper.lua, Watcher.lua, UI_MarketView.lua, UI_Sniper.lua, SniperTest.lua, AHAnalyzerPro
   (Version + SV-Form sniper.lastSet=t), Locale + 9 Locale_* (je 2 Texte, %s-Zahl 3 in allen 10), CHANGELOG EN/DE, toc – genau wie im Bericht. Buy.lua, Seller.lua,

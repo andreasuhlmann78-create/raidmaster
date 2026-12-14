@@ -18,6 +18,13 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    ("Ziel aktualisiert"), Ziel entfernen. Dasselbe Item wieder ins leere Sniper-Formular (Vorschlag/Shift-Klick) -> Menge 40, Budget, Max und Filter stehen schon
    drin + Hinweis "Letzte Einstellungen … übernommen"; nach "Ziel setzen" zeigt das Ziel gekauft 0 / ausgegeben 0. Markt › Rechtsklick "In den Sniper übernehmen"
    desselben Items -> ebenso die gemerkten Werte, Max nie über "lohnt bis" (sonst Chat-Hinweis "gemerkter Max … liegt über …"). Nach /reload noch da. Nichts kaufen nötig.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.711–712 (Supervisor 14.12. 23:45, Code geprüft):
+  H30 Fehlbestand Entzauber (0.65.711): auf der Figur mit dem Entzauber-Material zuerst "/ahs fehlbestand de" (Vorschau, ändert nichts), dann
+   "/ahs fehlbestand de übernehmen" -> je Material Chat "Lager … -> … · Fehlbestand … -> …" und Summe "Gold und Gewinn unverändert"; Gold oben gleich.
+   Zweites "übernehmen" -> nichts mehr. "/ahs fehlbestand de zurück" -> alte Werte wieder. Zahlen (Stück/Einstand vorher/nachher) bitte melden; wenn Stück
+   "nicht im Bestand" genannt werden, ist das richtig, solange die Taschen/Bank sie nicht haben. (Nach der nächsten Version kommt der Einstand auch dann zurück.)
+  H12 Salvager (0.65.712): "/ahs salvager" (Vorschau) und "/ahs salvager übernehmen" -> Chat nennt "x warten auf Item-Daten" und versucht es nach 5 s noch
+   einmal (höchstens 3×); danach Upload – das Protokoll DE-BUFF-VORSCHAU zeigt, warum Einträge draussen bleiben. "/ahs salvager zurück" nimmt alles zurück.
 
 
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).
