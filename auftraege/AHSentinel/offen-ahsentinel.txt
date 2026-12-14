@@ -1,3 +1,29 @@
+PRÜFUNG 0.65.713 (Supervisor 15.12. 00:21, Sicherheits-Wecker) – ANGENOMMEN (H30b nur Einstand zurück, Freigabe 14.12. 23:45). Neu: H37 (NIEDRIG).
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 712->713 Books.lua, AHAnalyzerPro (nur Version), Locale + 9 Locale_*, CHANGELOG EN/DE, toc – genau wie
+  im Bericht. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 74fc25be wie berichtet. addon_check OK (mit
+  Lua-Syntaxprüfung, lupa).
+ Diff Books.lua Zeile für Zeile (nur DEDoubleApply/DEDoubleUndo): alle 5 Bedingungen der Freigabe eingehalten – (1) costN = min(n − back, Posten-Stück nach dem
+  Stück-Abgleich − schon "nur Einstand"); (2) "fehlt"-Buchungen neueste zuerst, anteilig, Posten-Einstand +x, Stück unverändert, Buchung ganz -> "doppelt
+  gebucht" bzw. kleiner, dk mit; (3) Sicherung: "vorher" = Stand vor dem Lauf (auch wenn der Stück-Schritt den Posten schon geändert hat), zweiter Lauf zählt
+  r.co gegen die Posten-Stück und über v.used gegen den Vorschlag – nichts doppelt; (4) Chat je Material + Summenzeile; Gold, Kasse, Gewinn unberührt;
+  (5) Tests. Zurück: while-Schleife nimmt beide Einträge einer Buchung im selben Lauf in umgekehrter Reihenfolge zurück (erst "nur Einstand" -> why "fehlt",
+  dann Stück -> q/cost wieder dazu) – nachvollzogen, genau. Zweig "Posten seither verändert" zieht für "nur Einstand" nur den Einstand ab (keine Stück) – richtig.
+ Zahlen NACHGERECHNET: s724 Essenz 2 × 250 = 500 -> Einstand 500 -> 1 000, dk +500; Staub Vorschlag 5, Posten 3 -> 3 × 300 = 900 -> 1 800, dn/dk 3/1 800, Rest 2;
+  Fehlbestand −(500 + 900) = −1 400. s722 Staub: 5 Stück zurück (1 500) + 25 nur Einstand (7 500) -> 25 / 6 000 + 1 500 + 7 500 = 15 000; Fehlbestand
+  133 500 + 7 500 = 141 000; Rest 47 − 30 = 17 – alles geht auf.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1): s724 auf 713 PASS 15/15, auf 712 FAIL 7 (Gegenprobe); s722 auf 713 PASS 17/17, auf 712 FAIL 5 (Gegenprobe).
+  Abnehmer auf 713: s702, s703, s676, s680, s689, s690, s692, s723, s12 (5 Szenarien), s42, s457 (2), s56, s70, smoke_all – 19/19 PASS.
+ H37 (NIEDRIG, Anzeige/Buchhaltung, nach dem Release möglich) ENTZAUBER-ANTEIL BEI "mix"-POSTEN: Take() nimmt bei der Ausbuchung "fehlt" aus einem "mix"-Posten dn/dk
+  nur ANTEILIG mit (Books 1575 -> Take: dk × dn-Anteil). Zurück kommt der Einstand aber ungleich: 711-Weg (Put mit e.bt = "mix", e ohne dn) gibt dk GAR NICHTS
+  zurück, 713-Weg "nur Einstand" gibt dk den GANZEN Betrag (+c, sobald der Posten dn > 0 hat). Gesamt-Einstand stimmt, nur die Aufteilung Entzauber-Anteil /
+  Handelsware verschiebt sich (z. B. Posten 10 Stück, davon 5 aus Entzaubern: 4 "fehlt" nehmen dk anteilig ~2/4 – nur Einstand gibt alle 4/4 an dk). Auftrag:
+  beide Wege gleich – Entzauber-Anteil anteilig (Verhältnis dk/(c − oc) bzw. dn/(q − oq) wie in Take, oder bei der Ausbuchung dn/dk in die "fehlt"-Buchung
+  schreiben und genau dies zurückgeben). Dazu (b): Zurück-Meldung "… (%d Buchungen, %d Stück)" zählt "nur Einstand"-Stück als Stück und eine Buchung mit zwei
+  Einträgen doppelt – Stück ohne r.co zählen, "nur Einstand" getrennt nennen. Test + Gegenprobe. Gehört zu H36 (2) (gleiche Stelle).
+ Im Spiel bestätigen (Prüfer 15.12.): offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.713.
+ Keine offene FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT.
+ NÄCHSTER PUNKT: H34, H33 (Test s700), "/ahs preisquelle", T647 -> RELEASE-KANDIDAT (voller Lauf). Danach H36, H37, H35. AHS still: nein (letzter Commit 00:03).
+
 PRÜFUNG 0.65.711–712 (Supervisor 14.12. 23:45, AHS-Nachtprüfung) – ANGENOMMEN (H30, H12). Neu: H36 (NIEDRIG). FREIGABE SUPERVISOR auf FRAGE 711 (Einstand ohne Stück).
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 710->711 Books.lua, AHAnalyzerPro, Locale + 9 Locale_*, CHANGELOG EN/DE, toc; 711->712 Disenchant.lua,
   AHAnalyzerPro (nur Version), Locale + 9 Locale_*, CHANGELOG EN/DE, toc – genau wie in den Berichten. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua in beiden

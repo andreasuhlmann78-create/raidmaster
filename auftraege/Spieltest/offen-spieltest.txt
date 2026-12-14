@@ -25,6 +25,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    "nicht im Bestand" genannt werden, ist das richtig, solange die Taschen/Bank sie nicht haben. (Nach der nächsten Version kommt der Einstand auch dann zurück.)
   H12 Salvager (0.65.712): "/ahs salvager" (Vorschau) und "/ahs salvager übernehmen" -> Chat nennt "x warten auf Item-Daten" und versucht es nach 5 s noch
    einmal (höchstens 3×); danach Upload – das Protokoll DE-BUFF-VORSCHAU zeigt, warum Einträge draussen bleiben. "/ahs salvager zurück" nimmt alles zurück.
+ NEU ZU TESTEN seit 0.65.713 (Supervisor 15.12. 00:21, Code geprüft):
+  H30b Fehlbestand Entzauber – nur Einstand: wie H30 oben "/ahs fehlbestand de übernehmen"; wo die Stück schon stimmten, steht jetzt je Material "nur Einstand x
+   zurück (n Stück stimmten schon)" – Stück im Lager bleiben gleich, der Einstand im Lager steigt, der Fehlbestand sinkt um denselben Betrag, Gold oben gleich.
+   Zweites "übernehmen" -> nichts mehr; "/ahs fehlbestand de zurück" -> Stück und Einstand wie vorher. Zahlen vorher/nachher bitte melden.
 
 
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).
