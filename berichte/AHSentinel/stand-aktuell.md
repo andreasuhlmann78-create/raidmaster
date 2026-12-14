@@ -1,8 +1,8 @@
-# Stand 14.12.2026 06:03 · Version 0.65.666 veröffentlicht (K1 DE-BUFF1, Zip b6fc771c) · CurseForge = 0.65.665
+# Stand 14.12.2026 06:10 · Version 0.65.667 veröffentlicht (K2 DE-NEXT-SICHT1, Zip a4b2d7bb) · CurseForge = 0.65.665
 ## Gerade in Arbeit
 - Zweitprüfung 665 (Auftrag 14.12. 05:30, Strategie berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt), PAUSENLOS (05:32).
 ## Nächste Schritte (Reihenfolge)
-1. K2 DE-NEXT-SICHT1: Nächstes kaufen = oberste SICHTBARE Zeile (Filter iLvl + Stufe, gleiche Sortierung); abweichendes Angebot -> kein Kauf.
+0. K1 in 666, K2 in 667 umgesetzt.
 2. K3 DE-ZUORD1: inFlight merkt auctionID, OnPurchaseResult nur bei gleicher auctionID (Buy.lua frei nur K3/K4).
 3. K4 PREIS-RUND1: Gesamtpreis <= Max × Menge statt gerundeter Stückpreis (Einkauf, Sammelkauf, Listen).
 4. K1b: Vorschau Zuordnung alter Messungen aus GSSalvagerMess (nur anzeigen).

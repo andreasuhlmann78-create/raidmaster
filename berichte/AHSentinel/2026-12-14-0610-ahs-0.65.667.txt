@@ -1,0 +1,12 @@
+AHSentinel 0.65.667 – Zweitprüfung Block 1, K2 DE-NEXT-SICHT1 – umgesetzt, zur Prüfung
+Zeit 06:10 (Europe/Zurich, 14.12.). Auf 0.65.666 aufgebaut. Zip md5 a4b2d7bb. addon_check OK. Startdatei unverändert. Nur announce/.
+Ursache BELEGT (Code 666 + Test s677 Gegenprobe): DEBuy.lua DB:Next nahm DB:Candidates() ungefiltert; die Liste (UI_Buy RefreshDE) filterte Itemstufe (UI:FilterIlvl) und
+ Stufen ("ab n Stück", DEB:BandFilter). Gegenprobe 666: Stufen-Filter 50 (Liste leer) -> "Nächstes kaufen" lädt trotzdem 1 Teil.
+Neu: UI_Buy p:VisibleDE(rows) = EINE Kette (Kandidaten -> Itemstufe -> Stufen-Filter), genutzt von der Anzeige UND von "Nächstes kaufen" (bei laufender Suche dieselben
+ B.partial wie die Anzeige); DB:Next(visible) nimmt deren oberste Zeile. Prüfung des geladenen Angebots unverändert (anderes Item -> laden; Preis über Zeile -> übersprungen).
+ Hinweis (Strategie C3): es wird weniger gekauft, wenn Stufen ausgeblendet sind – gewollt ("was du siehst, kaufst du").
+Tests: s677 (9) PASS – Stufen-Filter 50: nichts geladen/gekauft; Itemstufe schliesst oberstes Teil aus: es wird nicht geladen, stattdessen das oberste gezeigte; Gegenprobe 666
+ FAIL 3. Abnehmer: 56 Einkauf (Gold) + 25 Entzauber-Einkauf + s666/s667/s670/s675 + Testroutine + smoke_all = 88 PASS (154 s). Datei-Abgleich gegen announce 666: DEBuy,
+ UI_Buy, CHANGELOG EN/DE, toc, Version – sonst nichts. Keine Locale-Änderung.
+Spieltest: Einkauf › Entzauber-Schnäppchen, Itemstufe in den Suchfeldern so setzen, dass das oberste Teil wegfällt -> "Nächstes kaufen" lädt das oberste GEZEIGTE.
+Weiter (pausenlos): K3 DE-ZUORD1.
