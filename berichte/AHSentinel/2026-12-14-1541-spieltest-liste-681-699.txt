@@ -1,0 +1,36 @@
+BERICHT AHSentinel – Spieltest-Liste 681–699 (Masterplan Schritt 5: Abnahme-Runde vorbereiten) · 14.12.2026
+Projekt-Sitzung AHSentinel. Code angenommen bis 0.65.698 (Supervisor 15:42); 699 zur Prüfung. Die Liste 666–680 steht im Bericht 0950 (15 Schritte) – beide zusammen
+= alles seit dem CurseForge-Stand 0.65.665, was im Spiel bestätigt werden muss. Je Schritt: Wo / was tun / erwartet. Ein Upload nach dem Spieltest belegt die Messzeilen.
+
+MONTAGSPROGRAMM (681–695)
+16 (681 a) AH öffnen: Tooltip eines Entzauber-Items sofort mit frischen Materialpreisen (Zeile "Günstigstes Angebot (live vor x s)" der Materialien < 2 Min.).
+17 (682 b) Einkauf › Entzauber-Schnäppchen "Nächstes kaufen": Chat-Zeile mit Gewinn = genau die Spalte "Gewinn" der Zeile (gleiche Zahl im Kopf und in der Liste).
+18 (683 c) Einkauf › Entzauber-Schnäppchen während einer laufenden Suche: Kopfzeile "Suche läuft … n geholt", danach Ergebnis.
+19 (684 d) Sniper mit Budget-Rest kleiner als ein Stück: Status "Rest x vom Budget y reicht nicht für ein Stück"; Markt-Kopf "… nachgeprüften Empfehlungen …".
+20 (685 e1) Tooltip Gewinn-Zeile: hinter dem Betrag "(+n %)".
+21 (686 e2) Item mit Bestand in den Taschen in einer AHS-Liste überfahren: Bestandszeile genau einmal, an der richtigen Stelle (nicht doppelt, nicht unten).
+22 (687 e3) Markt › Entzaubern, Zeile überfahren: "Sicherheit der Entzauber-Rechnung (Ausbeute und Materialpreise): …".
+23 (688 e4) Stapel Entzauber-Material in den Taschen überfahren: Zeile "AH <Betrag> (vor x)" = Stück × aktueller Preis × 0,95; Händler nur, wenn höher.
+24 (689 f1) Einkauf › Entzauber-Schnäppchen, Band überfahren: "≈ n (Scan vor x)", wenn der Vollscan älter als 30 Min. ist.
+25 (690 f2) Markt-Tabelle: Rechtsklick auf eine Zeile -> Menü mit "Als Sniper-Ziel eintragen" (gleiche Grenze wie der Knopf im Detail).
+26 (691 f3) Sniper-Formular aus dem Markt: Max-Feld = "lohnt bis" ("Vorschlag = lohnt bis"); Max höher eingeben -> orange Warnung, zweiter Klick setzt.
+27 (692 g1) Entzaubern (Fenster oder Makro): kein Chat "… als Fehlbestand ausgebucht"; Buchhaltung: Material genau einmal im Lager. /ahs fehlbestand de lesen (Zahlen melden).
+28 (693 g2) Farmen mit 5–10 Min. AFK: Leiste läuft weiter, Minuten zählen mit; ab 10 Min. "… k EP/Std" nach Gold/Std (nicht auf Höchststufe).
+29 (694 g3) Buchhaltung › Rendite › Zeile "Lager aus Entzaubern" überfahren: Regel, "gesamt n, davon aus Entzaubern m", ggf. Hinweis auf /ahs fehlbestand de.
+30 (695 g4) Nichts zu tun – Messzeile AHLEDGER-API im Upload.
+
+NACH DER INVENTUR (696–699)
+31 (696) Als Verzauberer ein eigenes Teil ohne Angebot überfahren: "Entzaubern lohnt: +x (gegen Marktwert nach Gebühr y)" grün bzw. "Verkaufen bringt x mehr (…)" rot.
+32 (697) Eine Dunkelmond-Karte oder ein Deck überfahren: Marktwert auf dem Stand seit 09.12. (nicht der alte, niedrige).
+33 (698) Nichts zu tun – nach dem Abholen von Verkaufs-Post liegen in den Daten Verkaufszeit/Einstellzeit (saleObs.times).
+34 (699) Nichts zu tun – 1 Min. nach dem Einloggen Messzeile HAENDLERPREIS-PRUEF.
+
+UPLOAD NACH DEM SPIELTEST (Messzeilen, alle auch ohne Entwicklermodus): FARM-EP (693), BEUTE-DE (692, nur Entwickler), AHLEDGER-API (695), HAENDLERPREIS-PRUEF (699),
+ HAENDLERPREIS (699). Dazu für Masterplan Schritt 2 Rest: ein Vollscan im Upload (VOLLSCAN/LANGSAM) für T459/SP1/SN-LAG2.
+
+0.66.0 – BEDINGUNGEN (Masterplan 5.4, Stand jetzt)
+[ ] Spieltest-Listen 0950 (1–15) und diese (16–34) im Spiel bestätigt.
+[ ] Schritt 2 Rest mit Upload (Vollscan ohne Ruckeln, T459/SP1/SN-LAG2).
+[ ] Prüfliste im Spiel (/ahs pruefliste) – Stand der letzten Abnahme 02.12.: 10/14; seither neue Punkte über die Listen oben.
+[x] Code angenommen bis 698; Nachbau je Version grün (Abnehmer + Testroutine + 12 Sprachen).
+Offen beim Nutzer (kein Bau bis zur Antwort): Zielzähler (a/b, Bericht 691), Korrektur /ahs fehlbestand de übernehmen (Bericht 692), CurseForge-Termin.
