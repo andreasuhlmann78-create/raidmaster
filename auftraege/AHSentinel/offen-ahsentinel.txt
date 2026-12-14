@@ -1,3 +1,13 @@
+ENTSCHEID NUTZER 14.12. 21:06 – CURSEFORGE OHNE SPIELTEST, SOBALD ALLES WICHTIGE ERLEDIGT (Supervisor sorgt für "viel Freude am neuen Release"):
+ RELEASE-KRITERIEN (alle vom Supervisor angenommen): H21, H22, H23 (Sniper), H20 (Geld-Eingabe), H29 (Zielzähler), H30 (fehlbestand de übernehmen), H31 (Trank-Preise),
+ H32 (Farm-Leiste abschaltbar, erkennbar AHSentinel), H12 (Salvager-Übernahme). Die übrigen H-Punkte dürfen danach kommen (nächstes Release).
+ RELEASE-KANDIDAT (AHS, sobald die Kriterien umgesetzt sind – vor den übrigen Punkten): (1) VOLLER Testlauf (run_all + Testroutine + 12 Sprachen + Gold-Tests) –
+ alles grün; (2) Bericht "RELEASE-KANDIDAT 0.65.x" mit Ergebnis und Laufzeit; (3) Entwurf der Spieler-Notizen seit 0.65.665 (Deutsch + Englisch, Aufbau wie
+ curseforge/AHSentinel-changelog-0.65.665.md): zuerst "Was du davon hast" in einfachen Worten, gemeldete Wünsche zuerst ("Ihr habt gemeldet – erledigt":
+ Trank-Preise, Farm-Leiste), Sniper/Tooltip klarer, Salvager-Wert, Buchhaltung; keine internen Nummern (H…, K…), keine Spieler-/Figurennamen. Als Datei
+ berichte/AHSentinel/<Zeit>-release-notizen-entwurf.md. AHS veröffentlicht NICHT auf CurseForge (nur announce/ wie immer).
+ Der Supervisor prüft doppelt, schreibt die endgültigen Notizen nach curseforge/ und legt die Zip um 18:00 nach download/.
+
 CURSEFORGE-MELDUNGEN 13.12. (Bericht berichte/Supervisor/2026-12-14-2103-curseforge-meldungen.txt, Supervisor 21:10) – zwei Aufträge, Reihenfolge direkt nach H23:
  H31 (HOCH, Spieler) TRANK-PREISE-ALT: Ein Spieler meldet, mehrere Tränke/Elixiere ("Greater Cleric", "Phalanx" u. a.) zeigen Preise von vor 2+ Tagen, obwohl er
   oft scannt. Supervisor-Prüfung 0.65.704: diese Namen stehen NICHT in Data/Search_enUS.lua / Names_enUS.lua (nur "phalanx shield/bracers/…" = Rüstung) – Verdacht:
