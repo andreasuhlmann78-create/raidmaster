@@ -1,0 +1,11 @@
+AHSentinel 0.65.683 – Montagsprogramm c) Entzauber-Statuszeile beim Suchen – umgesetzt, zur Prüfung
+Zeit 10:14 (Europe/Zurich, 14.12.). Auf 0.65.682 aufgebaut. Zip md5 9fae1638. addon_check OK. Startdatei unverändert. Nur announce/. Prüfung 679–682 (10:10) gelesen.
+Ursache (BELEGT, UI_Buy.lua RefreshDE in 682): deStatus zeigte immer DEB:StatusText ("Gekauft n · … · erwartet …") – auch während einer Browse-Suche; die Suchzeile
+ stand nur in der Meldungszeile (p.message), die nach einem Kauf "Gekauft: 1x …" behielt (Spieltest 11:52: "Suche läuft nicht").
+Änderung (nur UI_Buy.lua RefreshDE): lokale Head(): beim Suchen "Suche läuft ...  n geholt, weitere werden geladen …" (vorhandene Texte, alle Sprachen), sonst wie bisher
+ die Kauf-Zähler; danach "| Stufen gezeigt x von y" wie bisher. Kaufweg unverändert.
+Tests: neu s693 (Suche mit 2 Treffern -> "Suche läuft … 2 geholt", nicht "Gekauft"; nach der Suche Kauf-Zähler) PASS 7/7, Gegenprobe 682 FAIL 3. 12 Sprachen PASS.
+ Abnehmer: 70 Entzauber-/Einkauf-Szenarien + 4 UI-Testroutine-Läufe + Testroutine + smoke_all PASS.
+ Datei-Abgleich gegen announce 682: UI_Buy, CHANGELOG EN/DE, toc, AHAnalyzerPro (Version) – sonst nichts.
+Spieltest: Entzauber-Schnäppchen an, nach einem Kauf neu "Suchen" -> Statuszeile "Suche läuft … n geholt", am Ende wieder "Gekauft n · …".
+Weiter (pausenlos): Montagsprogramm d) Sniper "Rest x reicht nicht für das nächste Stück"; Hinweis "Weg Entzaubern lernt noch (12 von 20)" vs. "n = 767".
