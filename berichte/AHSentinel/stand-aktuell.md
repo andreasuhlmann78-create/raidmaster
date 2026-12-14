@@ -1,9 +1,8 @@
-# Stand 14.12.2026 06:18 · Version 0.65.668 veröffentlicht (K3 DE-ZUORD1, Zip 3cacacc6) · CurseForge = 0.65.665
+# Stand 14.12.2026 06:32 · Version 0.65.669 veröffentlicht (K4 PREIS-RUND1, Zip b35e24fe) · CurseForge = 0.65.665
 ## Gerade in Arbeit
 - Zweitprüfung 665 (Auftrag 14.12. 05:30, Strategie berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt), PAUSENLOS (05:32).
 ## Nächste Schritte (Reihenfolge)
-0. K1 666, K2 667, K3 668 umgesetzt.
-3. K4 PREIS-RUND1: Gesamtpreis <= Max × Menge statt gerundeter Stückpreis (Einkauf, Sammelkauf, Listen).
+0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669. Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
 4. K1b: Vorschau Zuordnung alter Messungen aus GSSalvagerMess (nur anzeigen).
 5. Block 2 B1 VERKAUF-ABBR1, B2 RECHNUNG-ZUORD1, B3 Altfälle-Vorschau; Block 3 S1 SYNC-N1, S2 MERGE1; Block 4 A1 SUCHE-VOLL1, A2 MARKT-DETAIL1, A3 Sniper "veraltet".
 ## Offen beim Nutzer

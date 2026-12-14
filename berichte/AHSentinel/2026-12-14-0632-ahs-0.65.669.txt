@@ -1,0 +1,16 @@
+AHSentinel 0.65.669 – Zweitprüfung Block 1, K4 PREIS-RUND1 – umgesetzt, zur Prüfung (Block 1 K1–K4 damit umgesetzt)
+Zeit 06:32 (Europe/Zurich, 14.12.). Auf 0.65.668 aufgebaut. Zip md5 b35e24fe. addon_check OK. Startdatei unverändert. Nur announce/.
+Ursache BELEGT (Code 668 + Test s679 Gegenprobe): Stapel-Angebote tragen l.price = A.UnitRound(buyout, qty) (kaufmännisch gerundet). ShoppingLists Li:Pick und die Gesamtkosten
+ prüften l.price > max -> 3 Stück für 3s01 bei Max 1s galten als 1s00/Stück = erlaubt. Sniper Sn:PriceOK prüfte Ø <= Max + 0,5c. Gegenprobe 668: Liste nimmt 3 für 3s01,
+ Sniper sagt ja.
+Neu: ShoppingLists Li:Pick: zusätzlich l.buyout > max × l.qty -> "über Höchstpreis"; Gesamtkosten der Liste: nur Stapel mit Gesamtpreis <= Max × Menge, Kosten = echter
+ Gesamtpreis (statt gerundeter Stückpreis × Menge). Sniper.lua (Freigabe 05:32 "mit Vorsicht", kleinster Diff) – GEÄNDERTE ZEILE (einzige):
+   Sniper.lua 308 alt:  return avg <= t.maxPrice + 0.5, avg
+   Sniper.lua 308/309 neu: Kommentar + return total <= t.maxPrice * qty, avg
+ Kaufweg, Budget- und Max-Prüfungen sonst unverändert. Buy.lua NICHT geändert (nicht nötig: Einkauf ohne Max; Entzauber-Sammelkauf Einzelteile qty 1, Judge mit Gesamtpreis).
+Tests: s679 (8) PASS, Gegenprobe 668 FAIL 3. Abnehmer (Auftrag 05:32: ALLE Sniper-/Wächter-Szenarien): 200 Sniper/Wächter/Listen-Szenarien in 3 Teilen + smoke_all
+ = 202 PASS (258 + 186 + 31 s; s271d a/b zusammen PASS – Teil b braucht Teil a), Testroutine s42 + s88 (Sniper scharf) PASS. Datei-Abgleich gegen announce 668: ShoppingLists,
+ Sniper (1 Zeile), CHANGELOG EN/DE, toc, Version – sonst nichts.
+Spieltest Block 1 (K1–K4): Tooltip-Quelle "Standard/gemessen ohne Buff"; Nächstes kaufen nur sichtbare Zeilen; Entzauber-Kauf neben anderem Kauf richtig gebucht;
+ Liste/Sniper kaufen keinen Stapel mit Gesamtpreis über Max × Menge.
+Weiter (pausenlos): K1b Vorschau alte Messungen (GSSalvagerMess), dann Block 2 B1 VERKAUF-ABBR1.
