@@ -1,0 +1,10 @@
+AHSentinel 0.65.668 – Zweitprüfung Block 1, K3 DE-ZUORD1 – umgesetzt, zur Prüfung
+Zeit 06:18 (Europe/Zurich, 14.12.). Auf 0.65.667 aufgebaut. Zip md5 3cacacc6. addon_check OK. Startdatei unverändert. Nur announce/.
+Ursache BELEGT (Code 667 + Test s678 Gegenprobe): DEBuy.lua DB:OnPurchaseResult(ok) zählte jede BUY_PURCHASE_RESULT-Bestätigung dem offenen inFlight zu (lp wurde nicht
+ übergeben/geprüft). Gegenprobe 667: Bestätigung eines anderen Kaufs (Item 2592, Auktion 9999) -> als Entzauber-Kauf gezählt, deBuys +1.
+Neu (nur DEBuy.lua, Buy.lua NICHT nötig – lp trägt die Auktion schon): inFlight merkt l.auctionID; DB:IsOurPurchase(f, lp): mit Auktions-ID auf beiden Seiten -> gleich;
+ sonst gleiches Item; ohne lp (alter Aufrufer) wie bisher. Fremde Bestätigung -> nicht gezählt, Diag DE-ZUORD, eigener Kauf bleibt ausstehend (Zeitlimit 15 s wie bisher).
+ Gilt auch für Fehlschläge (fremder Fehlschlag markiert das eigene Teil nicht mehr als übersprungen).
+Tests: s678 (11) PASS, Gegenprobe 667 FAIL 4. Abnehmer: 56 Einkauf (Gold) + 25 Entzauber-Einkauf + s670/s675/s677 + Testroutine + smoke_all = 86 PASS, 1 FAIL = T647 (Tempo im
+ Nachbau, bekannt seit 653, unabhängig) – 172 s. Datei-Abgleich gegen announce 667: DEBuy, CHANGELOG EN/DE, toc, Version – sonst nichts.
+Weiter (pausenlos): K4 PREIS-RUND1 (Buy.lua, Freigabe E2).
