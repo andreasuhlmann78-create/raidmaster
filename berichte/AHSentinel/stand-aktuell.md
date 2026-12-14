@@ -1,11 +1,11 @@
-# Stand 14.12.2026 07:10 · Version 0.65.672 veröffentlicht (B2 RECHNUNG-ZUORD1, Zip 177892ae) · CurseForge = 0.65.665
+# Stand 14.12.2026 07:22 · Version 0.65.673 veröffentlicht (B3 Altfälle-Vorschau, Zip cca952ed) · CurseForge = 0.65.665
 ## Gerade in Arbeit
 - Zweitprüfung 665 (Auftrag 14.12. 05:30, Strategie berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt), PAUSENLOS (05:32).
 ## Nächste Schritte (Reihenfolge)
-0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672. Supervisor 07:05: 666–671 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
-5. Block 2 B3 Altfälle-Vorschau (jetzt); Block 3 S1 SYNC-N1, S2 MERGE1; Block 4 A1 SUCHE-VOLL1, A2 MARKT-DETAIL1, A3 Sniper "veraltet".
+0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Supervisor 07:05: 666–671 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
+5. Block 3 S1 SYNC-N1 (jetzt), S2 MERGE1; Block 4 A1 SUCHE-VOLL1, A2 MARKT-DETAIL1, A3 Sniper "veraltet".
 ## Offen beim Nutzer
-- CurseForge nach Spieltest + OK. Deckel nach oben für gemessene Bänder (Frage 12.12.) – mit K1 neu zu sehen.
+- CurseForge nach Spieltest + OK. Altfälle (B3) übernehmen erst nach OK (E3). Deckel nach oben für gemessene Bänder (Frage 12.12.) – mit K1 neu zu sehen.
 ## Entscheide des Nutzers seit letztem Stand
 - 14.12. 05:30 Zweitprüfung ganz umsetzen (E1 Kaufgrenze ohne Buff, E2 Buy.lua für K3/K4, E3 Altbuchungen nur Vorschau).
 - 14.12. 05:32 Sniper/Wächter frei mit Vorsicht (nur Zweitprüfung, jede Zeile im Bericht), pausenlos arbeiten.
@@ -15,4 +15,5 @@
 - D:Yield ist jetzt reine Tabelle (Seam D.Yield in Tests). Pool/ActualValue nur noch Anzeige.
 - B1: AUCTION_CANCELED eigene ID -> o.saleUnclear + QueryOwned, gebucht nur über CheckOwned (Server-Zeile verkauft). MarkOwnSold ungenutzt.
 - B2: ungeklärte Rechnungen in db.unclearInv (Diag 'Rechnung ungeklärt'), keine Entnahme. s647/s648 (FARM) auch auf 665 rot.
+- BK:InvoicePlan = einzige Auswahl-Rechnung (OnInvoice + Vorschau).
 - Release-Ablauf wie bisher (pub.sh nur announce/), Tests in tests/wowsim/scenarios_new.lua, Testlisten /tmp/claude-0/gb/*.txt.
