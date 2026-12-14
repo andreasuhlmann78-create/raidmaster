@@ -1,0 +1,23 @@
+AHSentinel 0.65.694 – Montagsprogramm g) Teil 3: Lager-Zeile "Lager aus Entzaubern 67 vs. 202 Stück" belegt und in der Zeile erklärt – umgesetzt, zur Prüfung
+Zeit 14:17 (Europe/Zurich, 14.12.). Auf 0.65.693 aufgebaut. Zip md5 816fc8c6. addon_check OK. Startdatei unverändert. Nur announce/.
+Sniper/Wächter/Buy/Seller und Books.lua: KEINE Zeile geändert. Datei-Abgleich gegen 693: AHAnalyzerPro (Version), Activity (DEStock + matQ), UI_Ledger (Tooltip der Zeile),
+ Locale + 9, CHANGELOG EN/DE, toc. Nur Anzeige, keine Buchung, kein Gold-Weg.
+WELCHE STÜCK ZÄHLEN (Code Act:DEShare/DEStock, belegt): alle Figuren (db.cb), auch Stück in laufenden Auktionen (Einstellen bucht nichts aus, erst die Rechnung),
+ je Posten nur der Anteil aus Entzaubern: Art "de" ganz; "mix" nur p.dn (bzw. alter dq); Eigenbedarf nie. Gekaufte, erbeutete, alte Stück desselben Materials zählen nicht.
+ Jeder Abgang (Verkauf, Fehlbestand, Post) nimmt den Anteil ANTEILIG mit (Take, AHS-BH-REN2 Punkt 2).
+WARUM 67 STATT 202 (zwei Ursachen, im Nachbau s703 belegt; die echten Anteile je Ursache sind ohne neuen Upload nicht messbar = Verdacht, zu messen):
+ (1) Die 202 Stück in "Meine Auktionen" enthalten auch gekaufte/erbeutete Stück desselben Materials – die zählen in der Zeile nicht (s703 (1): 10 gekauft + 4 entzaubert
+     -> Lager 14, Zeile 4).
+ (2) FEHLBESTAND-DE1 (vor 0.65.692): jede Entzauberung buchte die Beute doppelt, der Abgleich buchte das Zuviel als "fehlt" aus – Take nahm dabei den Entzauber-Anteil
+     anteilig mit: 2 entzaubert -> in der Zeile nur 1 Stück und der halbe Einstand (s703 (2): Lager 2 stimmt, Anteil 1 / 500 statt 2 / 1000).
+ Dazu passt der zweite Verdacht im selben Block (09:30, 30 Kapuzen 5g47s50, sichtbar nur 4g17s85, es fehlen 1g29s65): genau dieser Einstand ging mit den "fehlt"-Buchungen
+ in den Fehlbestand. VERDACHT, ZU MESSEN: /ahs fehlbestand de im Spiel zeigt die Summe; erwartet in der Grössenordnung 1g29s65 (plus Fälle anderer Tage).
+IN DER ZEILE ERKLÄRT (Tooltip beim Überfahren von "Lager aus Entzaubern", Tabelle Rendite): Regel (wie oben), "Entzauber-Material im Lager gesamt: n Stück, davon aus
+ Entzaubern: m" und – nur wenn Fälle da sind – "Vor 0.65.692 … (x Stück) als Fehlbestand ausgebucht – dabei ging Einstand y … Vorschau: /ahs fehlbestand de".
+Korrektur der Altfälle: wartet weiter auf die Antwort des Nutzers (Frage 692). Hinweis für die Korrektur: die "fehlt"-Buchungen speichern den mitgenommenen Anteil (dn) nicht;
+ er lässt sich aber aus Einstand und Durchschnitt nachrechnen – Plan dazu kommt mit der Korrektur, falls freigegeben.
+Tests: neu s703 (gekauft zählt nicht, Doppelbuchung + fehlt halbiert den Anteil, Zeile 5/2500 bei 16 im Lager, Vorschau 2/500, Tooltip Regel/Gesamt/Hinweis) PASS 11/11,
+ 12 Sprachen PASS; Gegenprobe 693 FAIL (kein matQ). Abnehmer: 224 Szenarien (Farmen/Beute/Entzaubern/Buchhaltung/Reiter Buchhaltung/DEStock) PASS, Paare über run_all PASS,
+ Testroutine (s42), smoke_all, UI-Testroutine (4) PASS.
+Spieltest: Buchhaltung › Rendite › Zeile "Lager aus Entzaubern" überfahren; Zahlen (gesamt / davon / Hinweis) und /ahs fehlbestand de melden.
+Weiter: g) AHledger-Ausbeuten nur abklären; danach MASTERPLAN (Inventur zuerst).
