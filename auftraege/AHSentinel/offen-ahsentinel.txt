@@ -1,3 +1,10 @@
+LIVE-PRÜFUNG 0.65.699 (Supervisor 14.12. 19:05) – NEUE AUFTRÄGE H1–H10, Einzelheiten: befund-live-pruefung-699-2026-12-14.txt
+ HOCH: H1 Sniper AUS -> Anzeige bleibt grün "kaufbar"/"gesucht vor 8 s" (nur Anzeige, Kaufweg korrekt). H2 Tooltip "Entzaubern: Gewinn" ohne "(+n %)" (Schritt 20 nicht bestanden).
+ MITTEL: H3 Einkaufsliste-Menge nach Kauf (Buy.lua NoteQtyAtPrice – Freigabe nur diese Anzeige-Funktion), H4 offene Tooltips nicht neu gebaut.
+ NIEDRIG: H5 Leer-Text Entzauber-Liste, H6 Sniper-Leer-Text bei AUS/keine Ziele, H7 Meldung "Einmal gesucht – Sniper aus".
+ MESSEN/PRÜFEN: H8 Server-nicht-bereit (gewollt, nur Diag), H9 Prüfliste ohne Entwicklermodus (Vorschlag, nicht bauen), H10 Altfälle gegen echten Bestand belegen.
+ Sniper/UI_Sniper nur Anzeige/Text "mit Vorsicht" (Freigabe 05:32 gilt), Kaufweg in Sniper/Buy NICHT ändern. Seller gesperrt.
+
 PRÜFUNG 0.65.699 + Auswertung 619d (Supervisor 14.12. 16:28) – ANGENOMMEN.
  699 HAENDLERPREIS-WIDERSPRUCH: nur AHAnalyzerPro (VendorProbe, ClientBuild) + Diag. Probe liest die 18 Items einmal je Sitzung (60 s nach READY, nur Forever,
   nicht in der Testroutine) über den bestehenden Weg GetVendorPrice neu (HP1-Nachführen wie bisher, nur aus dem Spiel; ungeladen -> "?", nichts gespeichert),
@@ -2166,7 +2173,7 @@ PLAN ALLES-TRACKEN (3)+(4) (Bericht 0406): A und C angenommen, bauen (Kupfer gen
   unten die 3 Zeilen. Mit Shift den Mittelteil ordentlich als Tabelle (feste Spalten, gleiche Ausrichtung, keine Umbrüche mitten in Zahlen).
 
 >>> NACHTRAG AHS-TT-SCHOEN1 (Nutzer 16:57): "das Grün und Rot ist top … die 3 Zeilen unten auch". -> Farben (Grün Gewinn / Rot) BLEIBEN. Die 3 Zeilen unten im
-  Item-Tooltip BLEIBEN sichtbar ohne Shift (gelber Hinweis "…-Preis seit dem Scan gestiegen", Figuren-Zeile "Valerian Aschenlicht 52=37 +15", "Rechtsklick: nie
+  Item-Tooltip BLEIBEN sichtbar ohne Shift (gelber Hinweis "…-Preis seit dem Scan gestiegen", Figuren-Zeile "<Figur> 52=37 +15", "Rechtsklick: nie
   entzaubern"). Punkt e) daher NICHT ersetzen – höchstens die Figuren-Zeile mit Tooltip/Legende verständlicher machen, Form gleich lassen. Kurzform = 4 Kopfzeilen
   + diese 3 Zeilen. Rest wie beschrieben.
 
@@ -2175,7 +2182,7 @@ PLAN ALLES-TRACKEN (3)+(4) (Bericht 0406): A und C angenommen, bauen (Kupfer gen
   (1) DREI Fenster nebeneinander: links "Rechnung je Entzauberung" liegt ÜBER dem AHS-Entzaubern-Fenster (dessen Knöpfe scheinen durch), rechts der Vergleichs-
       Tooltip "Ausgerüstet" liegt über den Taschen (Taschen-Symbole und "Inventar von …" scheinen durch). (2) Item-Tooltip sehr hoch (~30 Zeilen): AHledger-Block
       des AHledger-Addons UND darunter AHS mit denselben AHledger-Zahlen (13s78, 548 Stück) – doppelt; "Prices from AHledger" zweimal. (3) lange Trend-Zeile,
-      Materialtabelle, gelbe Warnung, kryptische Schlusszeile "Valerian Aschenlicht 52=37 +15" (unverständlich). (4) AHS-Block auch im "Ausgerüstet"-Tooltip.
+      Materialtabelle, gelbe Warnung, kryptische Schlusszeile "<Figur> 52=37 +15" (unverständlich). (4) AHS-Block auch im "Ausgerüstet"-Tooltip.
   SOLL (Vorschlag Supervisor, Nutzer kann ändern): a) KURZ als Standard: höchstens 4 Zeilen – Hauptaussage ("Entzaubern: Gewinn +3s15"), Marktwert (Quelle),
   günstigstes Angebot, ein Hinweis falls wichtig. Alles andere (AHledger-Details, Trend, Materialtabelle, Rechnung je Entzauberung, Figuren-Zeile) nur mit
   Shift – wie das AHledger-Addon ("Hold Shift for the full block"); unten eine graue Zeile "Shift: Details". b) Ist das AHledger-Addon geladen und zeigt es seinen

@@ -1,0 +1,35 @@
+BEFUND Supervisor 14.12.2026 19:05 – Live-Prüfung AHSentinel 0.65.699 durch externen Prüfer (Bericht beim Nutzer; Name nicht im Repo)
+Jeder Punkt im Code 0.65.699 nachgeprüft (Bericht geprüft, nicht geglaubt). Gold-Wege: Testkäufe 5s31 korrekt gebucht, Kauf-/DE-Rechnung stimmt
+(Wollschultern 949c, Lederhandschuhe 175c -> +65c = 37 %, nachgerechnet). Kein Befund im Kaufweg.
+
+H1 SNIPER-AUS-VERALTET (HOCH, nur Anzeige) – BESTÄTIGT.
+ UI_Sniper.lua OnUpdate (ca. Z. 887–893) frischt nur bei Sn.search / Sn.pending / armed+AH offen / doneUntil auf. Sniper AUS -> kein Neuaufbau ->
+ listStale (Z. 809) wird nie neu berechnet: Zeile bleibt grün "kaufbar", "gesucht vor 8 s" bleibt stehen, Knopf sagt "Kein Treffer" (Kaufweg prüft
+ IsResultFresh richtig – kein Fehlkauf). Live: Treffer, Sniper aus, > 2 Min. gewartet -> weiter grün.
+ Auftrag: Alter/"veraltet" auch ohne Sniper-Modus nachführen, solange der Reiter sichtbar ist und ein Ergebnis da ist (höchstens 1× je s, nur Anzeige,
+ kein Neuaufbau ohne Änderung – leistung.md beachten). Zeile, Kopf "gesucht vor" und Knopf aus EINEM Zustand. Kaufweg NICHT ändern.
+H2 TT-PROZENT-DE (Spieltest-Schritt 20 nicht bestanden) – BESTÄTIGT.
+ Tooltip.lua Z. 702 "Entzaubern: Gewinn %s" mit signed(c.gain) ohne Prozent; Z. 1497–1500 GainText(gain, buy) kann es. Auch "Beim Händler: Gewinn" (Z. 701).
+ Auftrag: beide Zeilen mit "(+n %)" vom Kaufpreis, dieselbe Rundung wie die Einkaufstabelle (37 % im Live-Fall). Selbsttests, die diese Zeilen lesen, anpassen.
+H3 EK-MENGE-NACH-KAUF (MITTEL, nur Anzeige) – BESTÄTIGT im Code.
+ Buy.lua B:NoteQtyAtPrice (Z. 916–920) übernimmt die Detail-Menge nur bei r.qtyIsTotal und setzt es danach auf nil -> jede spätere Detail-Abfrage
+ (nach Kauf) wird ignoriert: Liste bleibt 6/9, Detail 4/7 – auch nach erneutem AH-Öffnen. Auftrag: Menge aus jeder neueren Detail-Abfrage bzw. nach
+ bestätigtem Kauf nachführen. Buy.lua: Freigabe nur für diese Anzeige-Funktion (Kaufweg unberührt, jede geänderte Zeile im Bericht nennen).
+H4 TOOLTIP-NEU (MITTEL) – BESTÄTIGT (allgemein: offener Tooltip wird nicht neu gebaut).
+ Live: "Vollscan läuft – noch ca. 1 s" > 40 s nach Ende; Band-Tooltip "35 – zu wenige" nach Filterwechsel 50 -> 1/5. Auftrag: offenen AHS-Tooltip
+ (eigene Knöpfe/Zeilen in UI_Buy, Vollscan-Knopf) bei der Zustandsänderung neu aufbauen, wenn die Maus noch darauf ist.
+H5 DE-LEER-TEXT (NIEDRIG) – BESTÄTIGT. UI_Buy.lua emptyText (Z. 513) ist immer "Erst im Einkauf suchen …". Auftrag: unterscheiden – keine Suche /
+ Suche läuft / keine lohnenden Teile / alle durch Filter (Mindestmenge "ab n Stück je Stufe", Itemstufe) ausgeblendet, mit Anzahl.
+H6 SNIPER-LEER-TEXT (NIEDRIG) – BESTÄTIGT. Sniper.lua Z. 1109/1115 "Kein Angebot unter deinem Max – der Sniper sucht weiter" auch bei AUS und leerer
+ Zielliste. Auftrag: AUS -> "Sniper aus"; keine Ziele -> "Kein Ziel gesetzt". Nur Text.
+H7 SNIPER-KLICK-BEI-AUS (NIEDRIG, Wunsch Klarheit) – KEIN FEHLER: Klick auf ein Ziel bei offenem AH sucht einmal (UI_Sniper Z. 393 Sn:Search, so gebaut).
+ Auftrag: Meldung danach eindeutig "Einmal gesucht – Sniper ist aus, sucht nicht weiter". Kein Verhalten ändern.
+H8 SERVER-NICHT-BEREIT (KEIN FEHLER): Drossel des Servers (A:QueryReady), Meldung und "Treffer bleibt" sind gewollt (GSL1-1/SN-BTN1-2). Nur messen:
+ Diag-Zeile mit Wartezeit bis bereit, wenn > 2 Klicks nötig (Verdacht, zu messen: Häufung nach Suche des Sniper).
+H9 PRUEFLISTE: /ahs pruefliste verlangt den Entwicklermodus – für externe Prüfer nicht erreichbar. Vorschlag (nicht bauen ohne OK): Ansicht ohne
+ Entwicklermodus nur lesen. Supervisor-Liste wird angepasst.
+H10 BUCHHALTUNG ALTFÄLLE (Prüfbedarf, keine Korrektur): Live-Vorschau /ahs altfaelle 38 Fälle, Lager +791 Stück, Gewinn −25g27s91;
+ /ahs fehlbestand de u. a. 88 Grosse Mystikeressenzen, 47 Visionenstaub, 3 Grosse leuchtende Splitter; "Herkunft unbekannt" 145g20s24 (30 Tage).
+ Auftrag: mit dem nächsten Upload belegen, ob die Vorschläge zum echten Bestand (Taschen + Bank + Post + Auktionen) passen – je Material Lager-Soll
+ vs. gezählt. Bericht mit Zahlen. Keine Korrektur ohne OK des Nutzers.
+Reihenfolge: H1, H2, H3, H4, H6, H7, H5, H8, H10. Danach Abnahme durch Supervisor.
