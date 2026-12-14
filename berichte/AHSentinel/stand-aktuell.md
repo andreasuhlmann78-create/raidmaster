@@ -1,6 +1,6 @@
-# Stand 14.12.2026 19:45 · Version 0.65.701 veröffentlicht (H2+H11 Tooltip nachrechenbar, Zip a42a90f2) · CurseForge = 0.65.665
+# Stand 14.12.2026 19:44 · Version 0.65.702 veröffentlicht (H3 Einkaufsmenge nach Kauf, Zip 93a1ca30) · CurseForge = 0.65.665
 ## Gerade in Arbeit
-- Live-Prüfung 699 (Supervisor 19:05): Aufträge H1–H11, Freigabe sensible Dateien mit Vorsicht (Nutzer 19:00). H1 = 700, H2+H11 = 701 (Faktor hochgerechnet ×1,087 belegt). Weiter H3, H4, H6, H7, H5, H8, H10, H12.
+- Live-Prüfung 699 (Supervisor 19:05): Aufträge H1–H11, Freigabe sensible Dateien mit Vorsicht (Nutzer 19:00). H1 = 700, H2+H11 = 701 (Faktor hochgerechnet ×1,087 belegt), H3 = 702. Weiter H4, H6, H7, H5, H8, H10, H12.
 - Supervisor angenommen bis 0.65.698; 699 zur Prüfung. Wecker (Auftrag 06:14) prüft das Repo weiter, nach jedem Wecken neu setzen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort umsetzen (HOCH vor allem).
