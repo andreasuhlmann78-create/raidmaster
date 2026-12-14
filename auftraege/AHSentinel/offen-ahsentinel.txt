@@ -1,3 +1,12 @@
+PRÜFUNG 0.65.692 (Supervisor 14.12. 14:08) – ANGENOMMEN. Montagsprogramm g) Teil 1 FEHLBESTAND-DE1.
+ Datei-Abgleich gegen 691: nur AHAnalyzerPro (Version + Befehl), Books, Disenchant (1 Zeile castT), Locales, CHANGELOG, toc. Sniper/Wächter/Buy/Seller unverändert.
+ Ursache im Code nachvollzogen: OnDisenchant (Put "de") + OnLootMsg (Put "loot") buchten dieselbe Beute; OnLootMsg schloss nur Herstellen aus. Behebung richtig:
+ NoteDELoot/DEChatMatch verrechnen nur die Entzauber-Menge (Rest = Beute), Meldung-zuerst wartet höchstens 15 s und wird sonst als Beute gebucht (geht nicht verloren),
+ Sperre CorrectStock 60 s (mit Zeitlimit, wie Herstellen). Vorschau /ahs fehlbestand de ändert nichts (E3). Kaufweg und Gold-Wege unberührt.
+ Hinweis (kein Befund): Eine wartende Meldung geht bei /reload innerhalb der 15 s verloren – dann gleicht der nächste Lager-Abgleich aus; nur im Spiel beobachten (Diag BEUTE-DE).
+ Frage "Korrektur nach Vorschau bauen (/ahs fehlbestand de übernehmen, mit Sicherung und zurück)?" liegt beim Nutzer – bis zur Antwort Vorschau lassen, weiter mit g) FARM / Lager-Zeile.
+ Frage Zielzähler (a/b) weiterhin offen beim Nutzer.
+
 >>> BILD 00:38 – Tooltip "Entzaubern statt verkaufen −6s76" unklar (Nutzer: "entzaubern statt verkaufen?"; Supervisor 00:38) – gehört zu TT-PROZENT1/TT-Paket <<<
  Pfadfinderhandschuhe: Entzauberwert 22s99, Marktwert (Median 14 T.) 18s48, Letztes Angebot (vor 50 Min.) 31s31. Nachgerechnet: 31s31 × 0,95 = 29s74,45; − 22s99 = 6s75,45
  -> die Zeile vergleicht mit dem LETZTEN ANGEBOT. Zum Median wäre Entzaubern +5s43 besser (18s48 × 0,95 = 17s56). Ein einzelnes altes Angebot ist kein erzielbarer Verkaufspreis.
