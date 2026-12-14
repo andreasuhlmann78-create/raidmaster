@@ -1,0 +1,6 @@
+AHSentinel – H33 TEST-S700-ROT – umgesetzt, zur Prüfung (nur Test, kein Addon-Code, keine Version)
+Zeit: siehe Dateiname (Europe/Zurich, 15.12.). Test im Repo AHAnalyzerPro, Zweig ahs-tests-vorab (kommt mit der nächsten Version nach main).
+Ursache wie vom Supervisor belegt: seit 704 (H13) prüft p:SniperFor D:StaleMain; s700 gab nur MV.LimitFor/MV.Rows als Attrappe vor -> Item 900010 "veraltet" -> kein Ziel.
+Änderung s700: D.StaleMain als Attrappe (frisch für 900010, danach zurück); neu der veraltete Fall: p:SniperFor -> false, kein weiteres Ziel, Meldung nennt "vor 7 Std.".
+Ergebnis: 0.65.714 PASS 10/10; Gegenprobe 0.65.703 (vor H13) FAIL 2 (veraltet setzt dort ein Ziel) – der neue Teil prüft also wirklich H13.
+Weiter: T647 (s272 rot seit mind. 709) klären, /ahs preisquelle -> Release-Kandidat.
