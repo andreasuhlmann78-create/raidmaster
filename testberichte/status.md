@@ -1,13 +1,13 @@
 # Testberichte der GoldSentinel-Addons
 
-Ausgewertet: 2026-12-14 12:58 UTC
+Ausgewertet: 2026-12-14 18:34 UTC
 
 Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> hier. Neue Berichte kommen beim nächsten /reload oder Ausloggen und dem nächsten Lauf des Uploaders.
 
 | Addon | letzter Testlauf | Version | Client | OK | FEHLER | übersprungen | im Client prüfen | Fehler im Spiel (7 Tage) |
 |---|---|---|---|---|---|---|---|---|
-| AHSentinel | 07.12.2026 23:13 UTC | 0.65.616 | forever 1.60.1 (Interface 16001) | 1086 | 4 | 32 | 17 | 39 |
-| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 55 |
+| AHSentinel | 07.12.2026 23:13 UTC | 0.65.616 | forever 1.60.1 (Interface 16001) | 1086 | 4 | 32 | 17 | 0 |
+| BuffSentinel | 02.12.2026 09:00 UTC | 0.9.104 | forever 1.60.1 (Interface 16001) | 1 | 0 | 0 | 0 | 0 |
 | GuildSentinel | 25.11.2026 14:44 UTC | 0.9.63 | forever 1.60.1 (Interface 16001) | 340 | 0 | 24 | 8 | 180129 |
 | LevelPilot | 01.12.2026 12:41 UTC | 3.13.35 | forever 1.60.1 (Interface 16001) | 11 | 0 | 0 | 0 | 6 |
 | ProfessionSentinel | 25.11.2026 15:05 UTC | 0.9.85 | forever 1.60.1 (Interface 16001) | 1 | 1 | 8 | 0 | 0 |
@@ -19,20 +19,20 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
 | AHSentinel | 396 | `testberichte/diagnose/AHSentinel/0.65.618-a762e12cebbf.txt` |
-| BuffSentinel | 502 | `testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt` |
+| BuffSentinel | 503 | `testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt` |
 | GSMesstest | 25 | `testberichte/diagnose/GSMesstest/5.1-f65d607ab777.txt` |
 | GSSalvagerMess | 20 | `testberichte/diagnose/GSSalvagerMess/1.1-ff93d224d560.txt` |
-| GSSniperLog | 193 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
-| GuildSentinel | 616 | `testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt` |
-| LevelPilot | 505 | `testberichte/diagnose/LevelPilot/3.13.42-fb0a3ee592cb.txt` |
-| ProfessionSentinel | 586 | `testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt` |
-| ThreatSentinel | 558 | `testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt` |
+| GSSniperLog | 194 | `testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt` |
+| GuildSentinel | 617 | `testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt` |
+| LevelPilot | 506 | `testberichte/diagnose/LevelPilot/3.13.42-fb0a3ee592cb.txt` |
+| ProfessionSentinel | 587 | `testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt` |
+| ThreatSentinel | 559 | `testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt` |
 
 ## Wegdaten (GSWEGE1)
 
 | Addon | Anzahl | neueste Datei |
 |---|---|---|
-| LevelPilot | 632 | `testberichte/wege/LevelPilot/LevelPilot-wege-1797252138-cc320f.json` |
+| LevelPilot | 633 | `testberichte/wege/LevelPilot/LevelPilot-wege-1797272326-b5038d.json` |
 
 ## AHSentinel
 
@@ -100,10 +100,6 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [CLIENT] T750b U – UI-CLEAN1 Ansichten mit Spielzustand: Post-Knöpfe am Briefkasten: nur am Briefkasten · Beste Rezepte / Gewinn am Beruf… (anleitung: Am Briefkasten stehen, dann "/ahs testroutine ui" – T750 prüft die Ansicht dann mit (Ziel 0 Befunde))
 - [FEHLER] T196 K – Keine Fehlerschleife (gleiche Meldung > 10×) (ergebnis: 18× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel'); 149× Tooltip: Interface/AddOns/AHSentinel/Tooltip.lua:1992: attempt to perform arithmetic on local 'lw' (a secret number value, w… | erwartet: keine)
 - [CLIENT] T197 K – Gewinn-Fenster am Berufsfenster (anleitung: Berufsfenster öffnen (mit und ohne ProfessionSentinel), dann /ahs testroutine k: T192 ohne "überdeckt", T195 ohne Fehler)
-
-**Fehler im Spiel (letzte 7 Tage)**
-- 35× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.610 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:51 UTC
-- 4× `Tooltip`: Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel') – Version 0.65.610 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:29 UTC
 
 ## BuffSentinel
 
@@ -206,9 +202,6 @@ Weg: Addon -> SavedVariables -> RaidMasterUploader -> Discord #testberichte -> h
 - [FEHLER] T250 H – Eigene Rechenzeit je Bild der Testroutine (Last des Spiels nicht mitgezählt) (ergebnis: längste eigene Rechenzeit 66.5 ms (T295), Median der drei längsten 31.3 ms · höchstens 40 ms: nein · höchstens 2× Median: nein)
 
 **Testlauf 0.9.104 · forever 1.60.1 (Interface 16001) · 02.12.2026 09:00 UTC** – OK 1 · FEHLER 0 · übersprungen 0 · im Client prüfen 0
-
-**Fehler im Spiel (letzte 7 Tage)**
-- 55× `ADDON_ACTION_FORBIDDEN`: UNKNOWN() – Version 0.9.108 · forever 1.60.1 (Interface 16001) · zuletzt 07.12.2026 16:17 UTC
 
 ## GuildSentinel
 

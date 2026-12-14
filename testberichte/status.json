@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-14T12:58:16Z",
+ "ausgewertet": "2026-12-14T18:34:15Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -57,36 +57,7 @@
      "bericht": "AHSentinel-1796685440-e60bf4-1"
     }
    ],
-   "fehler_spiel": [
-    {
-     "addon": "AHSentinel",
-     "art": "spiel",
-     "wo": "Tooltip",
-     "msg": "Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel')",
-     "anzahl": 35,
-     "versionen": [
-      "0.65.610"
-     ],
-     "clients": [
-      "forever 1.60.1 (Interface 16001)"
-     ],
-     "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/AHAnalyzerPro.lua]:102: in function <Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:100>\n[tail call]: ?\n[Interface/AddOns/AHSentinel/Tooltip.lua]:2268: in function <Interface/AddOns/AHSentinel/Tooltip.lua:2265>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n..."
-    },
-    {
-     "addon": "AHSentinel",
-     "art": "spiel",
-     "wo": "Tooltip",
-     "msg": "Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel')",
-     "anzahl": 4,
-     "versionen": [
-      "0.65.610"
-     ],
-     "clients": [
-      "forever 1.60.1 (Interface 16001)"
-     ],
-     "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/AHAnalyzerPro.lua]:102: in function <Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:100>\n[tail call]: ?\n[Interface/AddOns/AHSentinel/Tooltip.lua]:2268: in function <Interface/AddOns/AHSentinel/Tooltip.lua:2265>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n..."
-    }
-   ]
+   "fehler_spiel": []
   },
   "BuffSentinel": {
    "berichte": 32,
@@ -102,22 +73,7 @@
     }
    },
    "fehler_tests": [],
-   "fehler_spiel": [
-    {
-     "addon": "BuffSentinel",
-     "art": "spiel",
-     "wo": "ADDON_ACTION_FORBIDDEN",
-     "msg": "UNKNOWN()",
-     "anzahl": 55,
-     "versionen": [
-      "0.9.108"
-     ],
-     "clients": [
-      "forever 1.60.1 (Interface 16001)"
-     ],
-     "stack": null
-    }
-   ]
+   "fehler_spiel": []
   },
   "GuildSentinel": {
    "berichte": 72,
@@ -283,48 +239,6 @@
    "bericht": "AHSentinel-1796685440-e60bf4-1"
   },
   {
-   "addon": "AHSentinel",
-   "art": "spiel",
-   "wo": "Tooltip",
-   "msg": "Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by 'AHSentinel')",
-   "anzahl": 35,
-   "versionen": [
-    "0.65.610"
-   ],
-   "clients": [
-    "forever 1.60.1 (Interface 16001)"
-   ],
-   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/AHAnalyzerPro.lua]:102: in function <Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:100>\n[tail call]: ?\n[Interface/AddOns/AHSentinel/Tooltip.lua]:2268: in function <Interface/AddOns/AHSentinel/Tooltip.lua:2265>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n..."
-  },
-  {
-   "addon": "AHSentinel",
-   "art": "spiel",
-   "wo": "Tooltip",
-   "msg": "Interface/AddOns/AHSentinel/Tooltip.lua:2058: attempt to compare local 'rw' (a secret number value, while execution tainted by 'AHSentinel')",
-   "anzahl": 4,
-   "versionen": [
-    "0.65.610"
-   ],
-   "clients": [
-    "forever 1.60.1 (Interface 16001)"
-   ],
-   "stack": "[C]: in function 'pcall'\n[Interface/AddOns/AHSentinel/AHAnalyzerPro.lua]:102: in function <Interface/AddOns/AHSentinel/AHAnalyzerPro.lua:100>\n[tail call]: ?\n[Interface/AddOns/AHSentinel/Tooltip.lua]:2268: in function <Interface/AddOns/AHSentinel/Tooltip.lua:2265>\n[tail call]: ?\n[C]: in function 'securecallfunction'\n..."
-  },
-  {
-   "addon": "BuffSentinel",
-   "art": "spiel",
-   "wo": "ADDON_ACTION_FORBIDDEN",
-   "msg": "UNKNOWN()",
-   "anzahl": 55,
-   "versionen": [
-    "0.9.108"
-   ],
-   "clients": [
-    "forever 1.60.1 (Interface 16001)"
-   ],
-   "stack": null
-  },
-  {
    "addon": "GuildSentinel",
    "art": "spiel",
    "wo": "Lua",
@@ -370,7 +284,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.618-a762e12cebbf.txt"
    },
    "BuffSentinel": {
-    "anzahl": 502,
+    "anzahl": 503,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.113-feb83d55053e.txt"
    },
    "GSMesstest": {
@@ -382,30 +296,30 @@
     "neueste": "testberichte/diagnose/GSSalvagerMess/1.1-ff93d224d560.txt"
    },
    "GSSniperLog": {
-    "anzahl": 193,
+    "anzahl": 194,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt"
    },
    "GuildSentinel": {
-    "anzahl": 616,
+    "anzahl": 617,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt"
    },
    "LevelPilot": {
-    "anzahl": 505,
+    "anzahl": 506,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.42-fb0a3ee592cb.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 586,
+    "anzahl": 587,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.107-ffca0b45a0d2.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 558,
+    "anzahl": 559,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.35-ef502df6a77b.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 632,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797252138-cc320f.json"
+    "anzahl": 633,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797272326-b5038d.json"
    }
   }
  }
