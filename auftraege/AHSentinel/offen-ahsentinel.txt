@@ -184,6 +184,10 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.683–0.65.684 (Supervisor 10:56, Wecker): Datei-Abgleich 682 -> 684: AHAnalyzerPro, MarketCore, Sniper, UI_Buy, Locale+9, CHANGELOG, toc. Diffs gelesen:
+ Sniper.lua nur Texte in BudgetText/ProgressText (BudgetUsedUp, Kaufweg, Max unverändert) ✓; MarketCore nur ein Text ("nachgeprüften Empfehlungen") ✓; UI_Buy Statuszeile
+ beim Suchen ✓. Angenommen. Montagsprogramm a–d fertig, weiter e–g. <<<
+
 >>> PRÜFUNG 0.65.679–0.65.682 (Supervisor 10:10, Wecker): Datei-Abgleich 678 -> 682: AHAnalyzerPro, Buy, DEBuy, Disenchant, TooltipLive, UI_Buy, Locale+9, CHANGELOG, toc.
  Sniper seit 678 unverändert; Watcher/UI_Watcher/Seller = 665. Buy.lua-Diff gelesen: nur Suche (complete = full == true, resultsIncomplete, Zwischenspeicher) – Kaufweg
  unberührt ✓ (altes AH: complete war dort schon full == true). K1c BuffApply (nur eindeutig, Merker gegen doppelt, Sicherung/zurück), a) Material-Vorabruf, b) Kauf-Meldung
