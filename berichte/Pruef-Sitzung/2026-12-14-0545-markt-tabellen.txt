@@ -1,0 +1,70 @@
+Markt-Tabellen täglich – 14.12.2026 (geplante Aufgabe, Lauf 05:37–05:47 MEZ)
+=========================================================================
+Ergebnis: Tabelle gerechnet, geprüft, NICHT committet – Entscheid des Nutzers 25.11. 06:31 ("16.11. behalten", Fallzahl-Regel gilt weiter):
+nur noch 1 Zelle liegt unter der Repo-Fassung 16.11. (gestern 4): Entzaubern 2:4:a 1279 -> 1180. Keine Fallzahl der Tabelle fällt gegen gestern.
+Kern-Abgleich 0/0/0.
+Committet: testberichte/markt/kern/2026-12-14.md, dieser Bericht, Eintrag "MT-Prüfung 14.12.2026" unten in auftraege/AHSentinel/offen-ahsentinel.txt,
+Zeile im nachrichten-log. Repo-Tabelle bleibt Stand 16.11.
+
+Datenlage
+- Daten-Repo main: neuester Commit 13.12. 23:33 MEZ (< 36 Std.). Neueste Daten in der Tabelle (datenBis): 13.12. 23:30 MEZ (gestern 13.12. 00:12).
+- 62 Dateien (gestern 61), alle 4 Rechner (AUSPLUSLAPTOP, DESKTOP-NVITMSE, DESKTOP-JD5SLR5, MININT-M6UO3AL); ungepackt nur 21.–23.11.,
+  alle neueren gepackt (.lua.gz); aktuell/ aller 4 Rechner gepackt.
+  Neu: Tages-Ordner 13.12. von DESKTOP-NVITMSE (gepackt). Keine Datei von gestern fehlt. Kein Tages-Ordner 10.12. (wie bisher, nur Hinweis).
+- Tests: test_kern_daten.py 22/22, test_markt_tabellen_alle.py 27/27, test_sv_gz.py 6/6 (lupa neu installiert).
+- Speicher: erster Aufruf ohne Auslagerung (8 GB, kein Swap) nach 29 s vom System beendet, nichts geschrieben. Mit 16-GB-Auslagerungsdatei:
+  markt_tabellen.py rc 0 in 187 s, kern_abgleich.py rc 0 in 60 s.
+
+Prüfung der neuen Fassung (nur Arbeitsordner, verworfen)
+- Lädt in Lua (lupa) ok · 12 654 Bytes < 50 KB ok · keine Spieler-, Rechner- oder Realm-Namen (nur Zahlen und Schlüssel, alle Zeichenketten
+  einzeln durchgesehen) ok · Zustände nur offen/durch ok · kern: nur Wege markt und gilde, 82 Zellen (markt 30, gilde 52), p 0..1, n >= 30,
+  0 Verstösse ok · Teil alle: 5 Tage (gestern 4), weggelassen 0.
+- Unter Repo-Fassung 16.11. (1 Zelle): Entzaubern 2:4:a 1279 -> 1180.
+  Nicht mehr darunter: 2:1:a 750 -> 902, Kaufen bis 0.6 21 -> 48, bis 0.7 155 -> 192.
+- Gegen gestern: keine Fallzahl der Tabelle fällt.
+  Gewinn > 20 Pp. verschoben, aber mit vielen neuen Fällen (Regel erlaubt): Kaufen bis 0.8 +30.9 % -> +54.1 % (n 916 -> 1173, +257).
+  Kaufen bis 0.6: +12 566.7 % (n 1) -> +21.3 % (n 48) – gestriger Einzelfall jetzt durch 47 neue Fälle aufgelöst.
+
+Wellen je Band (gestern in Klammern) – alle 10 Tage:
+  5-25 durch 1.056 (durch 1.056) · 26-35 offen 1.245 (offen 1.245) · 36-45 durch 1.052 (1.052) · 46-55 durch 0.989 (0.989) · 56-60 durch 0.879 (0.879).
+  Hinweis: alle fünf Bänder auf drei Stellen gleich wie gestern, obwohl datenBis um ~23 Std. weiter ist (Verdacht: Wellen-Fenster zählt nur
+  ganze Tage bis gestern bzw. der neue NVITMSE-Tag bringt keine neuen Scans in die Bänder; zu messen, kein Befund).
+
+Entzaubern (n, nKauf, Tabelle, Gewinn, Mindest; gestern in Klammern)
+  2:4:a 1180/1124/1.043/0.274/0.20 (1104/1048/1.046/0.275/0.20)
+  2:1:a 902/295/1.098/0.670/0.20 (738/131/1.057/0.614/0.20)
+  2:3:a 761/665/1.049/0.367/0.20 (694/598/1.044/0.368/0.20)
+  2:5:a 409/392/0.994/0.188/0.30 (407/392/0.991/0.188/0.30)
+  2:6:a 266/225/1.012/0.275/0.20 (gleich)
+  2:11:a 146/144/1.045/0.475/0.20 (neu)
+  2:9:a 122/74/1.050/0.048/0.30 (33/–/1.167; erster Gewinnwert)
+  2:8:a 22/4/0.777/-0.570/0.25 (12/–/0.923; Gewinn bei nKauf 4 < 5, nicht gewertet)
+  2:7:a n 21, 0.956 (gleich) · 3:6 n 11 (10) · 3:5 n 6 (5) · 2:8:w n 6, 1.202 (5/1.316) · 3:7 n 5 (1).
+  n < 5, nicht gewertet: 2:2:a 4, 2:3:w 1, 3:2 3, 3:3 3, 3:4 2 (alle gleich); neu 3:8 1, 2:10:a 1, 2:9:w 1, 2:10:w 1.
+  Mindestgewinn je Gruppe: 0.20 ausser 2:5:a / 2:9:a 0.30; 2:2:a / 2:3:w / 2:8:a / 2:8:w / 3:8 / 2:10:a / 2:9:w / 2:10:w 0.25.
+
+Kaufstufen (n, Gewinn; gestern in Klammern)
+  bis 0.6 48 +21.3 % (1 +12 566.7 %) · bis 0.7 192 +63.3 % (138 +47.6 %) · bis 0.8 1173 +54.1 % (916 +30.9 %) ·
+  bis 0.9 1193 +26.1 % (1130 +26.8 %) · darüber 350 +16.6 % (232 +3.8 %).
+
+Verkaufsquoten (n je Stufe bis 0.90/0.97/1.03/1.10/darüber, Quote; gestern n in Klammern)
+  de:      21 · 53 · 90 · 18 · 49  Quote 0.83/0.64/0.67/0.52/0.58   (16 · 39 · 82 · 15 · 41)
+  misc:    64 · 36 · 70 · 30 · 78  Quote 0.59/0.64/0.73/0.67/0.62   (64 · 33 · 63 · 28 · 75)
+  consum:  47 · 16 · 23 · 8 · 36   Quote 0.70/0.63/0.65/0.75/0.70   (40 · 13 · 20 · 7 · 35)
+  kleine n (nicht gewertet): cloth 6/10/23/6/5 (6/10/22/5/5), herb 5/7/5/5/16 (4/7/5/4/9), gear2 6/3/7/4/11 (6/2/7/4/10),
+  leather 2/7/5/5/7 (2/7/4/5/7), gear3 2/1/1/–/2 (1/1/1), metal 7/3/8/1/1 (7/3/7/1).
+
+Teil kern: 3 Quellen, 82 Zellen (markt 30, gilde 52; gestern 30/51).
+  Weg markt weitergegeben (Brier 0.0360 < 0.0388, n 2 612 533; 0.0534 < 0.0572, n 33 884; 0.0324 < 0.0343, n 307 286).
+  Weg gilde weitergegeben (0.0656 < 0.0694, n 168 202; 0.1050 < 0.1199, n 1 890 852; 0.1021 < 0.1158, n 1 723 457).
+
+Kern-Abgleich (testberichte/markt/kern/2026-12-14.md)
+  Quellen je Konto der neueste Stand: JD5SLR5 (14.12.), NVITMSE (13.12.), M6UO3AL (13.12.).
+  Zellen, die nicht aufgehen: 0 / 0 / 0 (Ziel 0). "Kern hält ältere Fälle": 0 / 31 / 5 (gestern 0 / 22 / 5; kein Fehler, KERN-S1b).
+  Verkauf ausserhalb 95 %: 2 / 0 / 2 (gestern 1 / 0 / 2; JD5SLR5 misc:1, misc:3; M6UO3AL herb:5, misc:2). -> kein KERN-ABGLEICH-Befund.
+  Hinweis: NVITMSE "Kern hält ältere Fälle" weiter steigend 5 -> 22 -> 31 (Verdacht: Ring 3000 im Journal läuft über; zu messen, kein Befund laut Regel).
+
+Änderungen gegen gestern: neuer Tages-Ordner 13.12. NVITMSE; datenBis 13.12. 00:12 -> 23:30; Wellen unverändert; Entzaubern 2:1:a +164,
+2:4:a +76, 2:3:a +67, 2:9:a +89, neue Gruppe 2:11:a (146); Kaufen alle Stufen wachsen (bis 0.6 +47, bis 0.8 +257, darüber +118);
+Verkauf alle Gruppen gleich oder grösser; kern 81 -> 82 Zellen; unter 16.11. nur noch 1 statt 4 Zellen (2:4:a, fehlen noch 99 Fälle).
+Zweige ausser main nicht gelesen.
