@@ -1,3 +1,44 @@
+PRÜFUNG 0.65.707–709 (Supervisor 14.12. 22:03, AHS-Nachtprüfung) – ANGENOMMEN. Neu: H33 (Test s700 rot seit 704), H34 (Freigabe Frage 701), H35 (NIEDRIG, Messfelder nach Pause).
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 706->707 Sniper.lua, TestRoutine.lua, AHAnalyzerPro (Version), CHANGELOG EN/DE, toc; 707->708 Sniper.lua
+  (+ Version, CHANGELOG, toc); 708->709 UI_FarmLive, UI_Main, AHAnalyzerPro, TestRoutine, Locale + 9 Locale_*, CHANGELOG EN/DE, toc – genau wie in den Berichten.
+  Buy.lua, Seller.lua, Books.lua, Watcher.lua in allen drei unverändert. md5 cfda5e3c / f0ba410d / 480277d4 wie berichtet. addon_check 707, 708, 709 OK (Lua-Syntax mit lupa).
+ 707 H22 SNIPER-ZÄHLER (Diff Sniper.lua Zeile für Zeile): nur Messung/Zähler (hitSeen, HitFingerprint, HitGone, HitNew, HitCount, MeterHit mit Plan, MeterEnd +prevPresses,
+  RemoveTarget). Sn:PriceOK, PlanNext, Buy, Budget/Max UNVERÄNDERT. Pause/Fortsetzen nachvollzogen: Rasten werden in hitSeen.presses gesammelt, beim Fortsetzen als
+  prevPresses mitgegeben, bei erneuter Pause nicht doppelt addiert – richtig. Tageswechsel leert hitSeen nur ausserhalb der Sandbox; TestRoutine sichert/stellt hitSeen her.
+  Zahlen NACHGEMESSEN (eigener Lauf, Lua 5.1): s717 auf 707 PASS 10/10, auf 706 FAIL 6 mit genau "40 Treffer · 39 ohne Raste" / 54 / 69 wie im Bericht.
+ 708 H23 SNIPER-CHAT: noAnswer = 0 Angebote und keine Antwort (s.answered) und nicht übernommen. Belegt: s.answered wird nur durch SEARCH_RESULTS/BROWSE_RESULTS
+  gesetzt (Sniper.lua 5057/5063), je Stufe zurückgesetzt (1914/1952/1998) – eine echte leere Antwort beendet den Treffer weiter. OfferGone = Block aus 707, dazu im
+  keepHit-Zweig (2700) – Nachtrag H22 richtig. Kaufweg unverändert. s718 auf 708 PASS 9/9, auf 707 FAIL 4 ("6 Treffer · 4 ohne Raste", 6 Chat-Zeilen) wie berichtet.
+ 709 H32 FARM-LEISTE: (a) Titel "AHSentinel · Farmen live", (b) X-Tooltip (modern .tooltip, klassisch OnEnter), (c) Optionen "Anzeige & Tooltip" (Schalter =
+  LV:SetEnabled) + "/ahs farmleiste an|aus" (englisch farmbar on|off), (d) Rechtsklick = dauerhaft aus + Chat. Geprüft: die Leiste hatte vorher KEIN OnMouseUp
+  (UI_FarmLive 220–224 nur Drag mit LeftButton) – nichts überschrieben. 8 neue Texte in allen 10 Locale-Dateien. Standard (nil = an) unverändert – richtig.
+  s720 auf 709 PASS 21/21, auf 708 FAIL 4. Abnehmer 56 Szenarien (Farm, Optionen s74/s260, Befehle, Sprache, s42, s56, smoke) auf 709 alle PASS.
+ Sniper-/Wächter-/Kauf-Abnehmer (140 Szenarien) auf 707 und 708: 139 PASS, 1 FAIL = s700_markt_sniper_menu – NICHT durch 707/708, siehe H33.
+ H31 BEFUND (Bericht 21:45, keine Version): Beleg angenommen. s719 (Branch ahs-tests-vorab) auf 709 PASS 9/9 (neue ID nur im Scan -> Preis frisch + Name).
+  FREIGABE SUPERVISOR 22:03: "/ahs preisquelle" wie vorgeschlagen bauen – NUR LESEN (keine Daten ändern), Ausgabe ohne Spieler-/Figurennamen, als eigene Version
+  nach H29/H30/H12 oder davor, wie es passt (ein Punkt je Version). Doppelt geprüft: Auftrag H31 verlangte "belegen, kein Raten"; Regel 20:52 (6) "lieber Messzeile
+  als Umbau". Für das Release gilt H31 damit als erfüllt (Befund + Messbefehl). In den Spieler-Notizen NICHT "Trank-Preise behoben" schreiben, sondern ehrlich:
+  "Wir haben die Preise neuer Tränke geprüft (bei uns frisch); neu: /ahs preisquelle zeigt, woher ein Preis kommt und wie alt er ist – bitte bei alten Preisen nutzen."
+ H33 (MITTEL, Tests – Release-Kandidat braucht run_all grün) TEST-S700-ROT: s700_markt_sniper_menu ist seit 0.65.704 rot (eigener Lauf: 701–703 PASS, 704–709 FAIL 3:
+  "Sniper-Ziel gesetzt: erwartet 1, bekommen 0"). Ursache belegt: 704 (H13) prüft in p:SniperFor (UI_MarketView 2094–2100 in 704) D:StaleMain – das Szenario setzt
+  MV.LimitFor/MV.Rows als Attrappe, aber nicht D.StaleMain; Item 900010 hat keine Materialpreise -> "veraltet" -> kein Ziel. Das Verhalten 704 ist gewollt (angenommen
+  20:35), der Test ist veraltet. Auftrag: s700 stellt D.StaleMain auf "frisch" (Attrappe wie MV.LimitFor) und prüft zusätzlich den veralteten Fall (kein Ziel,
+  Meldung). Nur Test, kein Addon-Code. Selbstkritik Supervisor: die Prüfung 704 hätte das finden müssen (Abnehmer von UI_MarketView nicht laufen lassen).
+ H34 (MITTEL, Gold-Wert) – FREIGABE SUPERVISOR 22:03 auf FRAGE 701 (K1 oder MR1-V unter 10 Messungen): Variante (a). Unter 10 Entzauberungen ohne Buff gilt die
+  reine Tabelle – die Hochrechnung NACH OBEN (MR1-V, D:DealValue 2185: src "hochgerechnet", basis "estimate", Faktor bis 1,10) entfällt. Korrekturen NACH UNTEN
+  (f < 1, KF2 bzw. hochgerechnet < 1) bleiben als Gold-Schutz. Doppelt geprüft: (1) Entscheid K1 14.12. 05:35 (shared/wissen/entscheide.md) ist neuer und wörtlich:
+  "Bänder mit < 10 Entzauberungen ohne Buff -> Standard-Durchschnittswert (Tabelle)"; MR1-V ist vom 15.11. (2) Code: der Faktor (Disenchant 1787–1798) wird über
+  ALLE gemessenen Gruppen gebildet, ohne Trennung mit/ohne Salvager-Buff – Entscheid E1 (05:30): Kaufgrenze nie aus gebufften Werten. (3) Richtung: "lohnt bis"
+  sinkt (heute ca. −8 %) – nie mehr Gold riskiert. Test: Nachbau Bild 701 (s711) -> Wert ohne × 1,09; Gruppe mit f < 1 bleibt korrigiert; Gegenprobe Vorversion.
+  H11b (Faktor-Anzeige) entfällt damit für "hochgerechnet"; die Zeile zeigt nur noch Korrekturen < 1. Reihenfolge: nach H12, vor dem Release-Kandidaten.
+ H35 (NIEDRIG, Statistik, nach dem Release) SNIPER-MESSUNG-NACH-PAUSE (707): (1) beim Fortsetzen desselben Angebots ist tHit = erster Sichtzeitpunkt (Sniper.lua 2842
+  in 707) -> "Treffer>bestätigt" und reactSum (MeterEnd 2887/2923) enthalten die Zeit, in der ein anderes Ziel vorne stand – Ø Reaktion wirkt langsamer.
+  (2) Rasten je Kauf (2913–2915) und Grund "keine Raste" (2919) zählen nur ep.presses, nicht prevPresses – passt nicht zu idle/missed (2888). Auftrag: Reaktion
+  ab dem letzten Fortsetzen messen (eigenes Feld tFront), (2) presses + prevPresses. Nur Messfelder, Kaufweg nicht anfassen.
+ Offen beim Nutzer (unverändert): Standard der Farm-Leiste beim ersten Start (H32) – WARTET AUF NUTZER (eine Grundeinstellung für alle Spieler; Supervisor-Vorschlag
+  bleibt "aus bis zum ersten Öffnen des Farm-Fensters"). Für das Release nicht nötig: (a)–(d) lösen die Meldung.
+ NÄCHSTER PUNKT: H29, H30, H12, H34, H33 (Test), "/ahs preisquelle" -> RELEASE-KANDIDAT (voller Lauf). AHS still: nein (letzter Commit 21:59).
+
 PRÜFUNG 0.65.705–706 (Supervisor 14.12. 21:24, Sicherheits-Wecker) – ANGENOMMEN.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner): 704->705 AHAnalyzerPro, UI_Main, UI_Sniper, UI_Lists, UI_Watchlist, UI_Buy, Locale + 9 Locale_*, CHANGELOG EN/DE, toc;
   705->706 Sniper.lua, UI_Sniper, AHAnalyzerPro (Version), CHANGELOG EN/DE, toc – genau wie in den Berichten. Buy.lua, Seller.lua, Books.lua, Watcher.lua in beiden unverändert.

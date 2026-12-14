@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 14.12.2026
+- 22:03 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): (1) Frage 701 -> Variante (a): unter 10 Entzauberungen ohne Buff reine Tabelle, keine Hochrechnung nach oben (folgt K1 05:35; Korrekturen nach unten bleiben) – AHS H34. (2) "/ahs preisquelle" (nur lesen) für H31 – Nutzer kann beides ändern.
 - 21:13 CurseForge-Antworten: Homezugriff darf den Spielern antworten, die etwas gemeldet haben, sobald die Lösung in einem veröffentlichten Release ist (kurz, freundlich, nur Tatsachen aus den Release-Notizen; Text vorher in berichte/Supervisor/).
 - 21:10 Nach dem CurseForge-Release: AHS arbeitet weiter. Homezugriff prüft CurseForge alle 2 Std. nach dem Release und berichtet dem Supervisor, was die Spieler schreiben (auftraege/Homezugriff/offen-homezugriff.txt).
 - 21:08 AHSentinel CurseForge: "das macht AHS selber" – AHS legt die Release-Zip selbst nach download/ (ersetzt die Regel "AHS nie über download/" für dieses Release), aber erst nach "RELEASE FREI SUPERVISOR" (Supervisor hat Kandidat, vollen Testlauf und Spieler-Notizen doppelt geprüft).

@@ -7,6 +7,12 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    Ziels, Spalte "% Markt" passt zur Ware der Zeile. Danach Upload (Diag "SNIPER-FREMD" zeigt, wie oft fremde Zeilen verworfen wurden). Nichts kaufen nötig.
   H20 Geld-Eingabe (0.65.705): im Sniper-Formular Max "45c45c" bzw. Budget "30c60c" -> Feld rot "Betrag unklar", KEIN Ziel; ebenso Listen › Max setzen, Beobachten,
    Bieten. Richtige Formen ("1g 20s 5c", "2s 42", "45") gehen weiter.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.707–709 (Supervisor 22:03, Code geprüft):
+  H22 Sniper-Zähler (0.65.707): 3–5 Ziele mit je einem stehenden Billig-Angebot 60 s laufen lassen, NICHT kaufen, keine Raste -> Kopf "Heute x Treffer" steigt
+   nur einmal je Angebot (vorher 6 -> 47 in 60 s), "ohne Raste" bleibt 0, solange die Angebote stehen. Wird ein Angebot weggekauft: genau +1 "ohne Raste".
+  H23 Sniper-Chat (0.65.708): dabei je Angebot genau EINE Chat-Zeile "Treffer: …", auch wenn der Server langsam antwortet.
+  H32 Farm-Leiste (0.65.709): Farm-Sitzung starten -> Leiste zeigt im Tooltip "AHSentinel · Farmen live"; Maus auf X -> Hinweis "nur für diese Sitzung …";
+   Rechtsklick auf die Leiste -> verschwindet dauerhaft + Chat-Zeile; Optionen › Anzeige & Tooltip "Farm-Leiste" wieder an; "/ahs farmleiste aus" / "an" (Chat).
 
 
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).
