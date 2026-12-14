@@ -1,0 +1,25 @@
+Bericht an die Prüf-Sitzung (Supervisor) – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 14.12.2026 21:05 (Europe/Zurich)
+Thema: CurseForge – neue Meldungen seit 06.12. (Auftrag des Nutzers 14.12. 21:02 "schau auf Curse nach neuen Meldungen")
+Quelle: eingebauter Browser am PC, eingeloggt als Projektinhaber; öffentliche API (comments) + Benachrichtigungen. Keine Namen.
+
+STAND
+  AHSentinel (1757594): 42 Beiträge (06.12.: 38). GuildSentinel (1771789): 0 Kommentare.
+  Neue Datei auf CurseForge: AHSentinel-0.65.665.zip (Benachrichtigung 12.12. 11:10 UTC, freigegeben).
+
+NEU seit 06.12.
+  1. Spieler A, 13.12.2026 ~20:11 UTC (Hauptkommentar, NOCH KEINE ANTWORT):
+     Mehrere Tränke/Elixiere aktualisieren den Preis nicht mehr (genannt: "Greater Cleric", "Phalanx" u. a.).
+     Angezeigt werden Preise von vor 2+ Tagen, obwohl er oft das AH scannt. Vermutung des Spielers: hat mit dem
+     jüngsten Patch zu Verbrauchsgütern zu tun.
+     -> Verdacht, zu prüfen: Item-IDs dieser Tränke durch einen Patch geändert/neu (alte IDs im Preis-Speicher,
+        neue werden nicht zugeordnet) ODER Scan überspringt die Kategorie. Betrifft AHSentinel.
+  2. Spieler B, 13.12.2026 ~07:01 UTC (Hauptkommentar, NOCH KEINE ANTWORT):
+     Wunsch: Option in den Einstellungen, um die "Farming-Live-Leiste" (farming live bar) auszuschalten. Er habe
+     einen halben Tag gesucht, welches Addon diese Leiste plötzlich anzeigt, und fand es sehr störend.
+     -> Psychologie/Bedienung: neue Anzeige ohne Ankündigung und ohne Aus-Schalter; erkennbar machen, von welchem
+        Addon sie kommt.
+  3. Zwei Antworten des Autors (~10.12.) auf die Anfrage vom 05.12. (Handelsfenster im Ledger, manuelle Einträge):
+     zugesagt "im nächsten CurseForge-Update". Zur Kenntnis – Zusage prüfen, ob 0.65.665 das enthält.
+
+Keine privaten Nachrichten, keine weiteren Meldungen. GuildSentinel unverändert.
