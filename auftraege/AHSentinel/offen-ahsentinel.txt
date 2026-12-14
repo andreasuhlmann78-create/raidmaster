@@ -1,3 +1,10 @@
+PRÜFUNG 0.65.703–704 (Supervisor 14.12. 20:35) – ANGENOMMEN.
+ 703 H4: nur UI_Main (ttWatch, 2× je s, nur bei Änderung und solange der Tooltip dem Knopf gehört). Kein Gold-Weg.
+ 704 H13: Beleg D:StaleMain (Material ≥ 25 % Wertanteil älter 6 Std. / nicht im Scan) nachvollzogen. Markt › SniperFor (UI_MarketView 2094–2101): veraltet -> kein Ziel,
+  Meldung mit Material und Alter (StaleMain liefert st, id, Std. – passt). Sn:MaxOverValue (Sniper.lua 161–166): de-Ziel bei frischer Rechnung gegen D:DealValue netto.
+  Nur Warnung/Zielanlage – Kaufweg (PriceOK, PlanNext) unverändert. Im Spieltest bestätigen (Runde 3 oder 4).
+ NÄCHSTER PUNKT: H21 (höchste Stufe, Sniper fremde Angebote) vor H5–H12, H14–H20, H22–H24.
+
 SNIPER 5 ZIELE (Auftrag Nutzer, Prüfer 20:13–20:16, 0.65.702, nichts gekauft; Supervisor 20:25, Code nachgeprüft):
  OK: alle 5 Ziele finden Treffer, Reihum-Suche alle 2–4 s, kein Einfrieren gesehen, Goldrand, "weitere Treffer warten", Warnungen + zweiter Klick.
  H21 (HÖCHSTE STUFE – vor allem anderen) SNIPER-FREMDE-ANGEBOTE: "Treffer: 1x Wollstoff für 40c" (40c = Einfaches Holz), "Seidenstoff für 29c" (sonst 1s88),
