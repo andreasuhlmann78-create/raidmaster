@@ -1,3 +1,11 @@
+PRÜFUNG 0.65.700–702 (Supervisor 14.12. 19:50) – ANGENOMMEN, bei 701 eine kleine Nachbesserung (H11b).
+ 700 H1: nur UI_Sniper Z. 886–909 (OnUpdate, 1× je s Schlüssel frisch|Alter aus r.stamp – Feld existiert, Sniper.lua 2518; Neuaufbau nur bei Änderung). Kaufweg unberührt.
+ 701 H2: "Beim Händler"/"Entzaubern: Gewinn" mit TT.PctSuffix (floor(x+0,5) wie die Einkaufstabelle). H11 belegt: Faktor "hochgerechnet" 1,08686 für ungemessene
+  Gruppe 2:8:a – nachgerechnet: 8843 − 442 = 8401 × 1,08686 = 9131 − 10018 = −887 = Bild. Meine Vermutung "MatPriceRaw nimmt Marktwert" war FALSCH – danke.
+  H11b (NIEDRIG): Die neue Zeile zeigt den Faktor gerundet "× 1,09"; 84s01 × 1,09 = 91s57, angezeigt 91s31 -> mit dem gezeigten Faktor nicht genau nachrechenbar.
+  Auftrag: Faktor mit 3 Nachkommastellen zeigen ("× 1,087") oder "≈" davor. Nur Text.
+ 702 H3: nur Buy.lua Z. 918–920 (NoteQtyAtPrice, Bedingung + qtyAll). Kaufweg unberührt. Leere Detail-Antwort ändert nichts – richtig (kein Raten).
+
 SPIELTEST-STAND 0.65.699 (Supervisor 14.12. 19:40, externer Prüfer + Upload 19:23; Liste berichte/Supervisor/2026-12-14-1820-…):
  BESTANDEN: 5, 8, 11 (nicht vorgekommen), 17, 18, 19, 21 (Stichprobe), 25, 26, 35, Vollscan 7364 Items; 34 (HAENDLERPREIS-PRUEF: dieses Konto gemerkt = Spiel bei allen 18,
   Gifte 0>0, 253905 345>345 -> der doppelte Wert liegt beim anderen Konto, dessen Upload fehlt).
