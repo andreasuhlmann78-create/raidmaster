@@ -1,3 +1,10 @@
+ENTSCHEID NUTZER 14.12. 20:45 – REIHENFOLGE (pausenlos, nicht warten):
+ 1. Alle offenen H-Punkte: H21 (zuerst, höchste Stufe), H22, H23, dann H5, H6, H7, H8, H10, H11b, H12, H14, H15, H16, H17, H18, H19, H20, H24, H25, H26, H27, H28.
+ 2. Danach alle übrigen offenen Aufträge dieser Datei (ältere Einträge, die noch nicht umgesetzt sind – Liste im Bericht nennen).
+ 3. Wenn auch die fertig: Masterplan (auftraege/AHSentinel/masterplan-ahsentinel.txt), nächster offener Schritt.
+ Freigabe sensible Dateien "mit Vorsicht" (19:00) gilt. Nach jeder Version Bericht + stand-aktuell.md. Fragen an den Nutzer nur über berichte/, nie warten.
+ Offen beim Nutzer (nicht blockierend): Zielzähler (a/b), /ahs fehlbestand de übernehmen.
+
 SPIELTEST RUNDE 3 TEIL F (Verzauberer, Prüfer 20:39–20:42, 0.65.704; Supervisor 20:50):
  OK: 27 (3 Teile entzaubert, kein "Fehlbestand", Material einmal im Lager, Zahlen nachgerechnet 6s19 − 5s23 = 96c, 18 %), 23 (3 × 1s45 × 0,95 = 4s13),
   Tooltip gekauftes Teil (−1s03 / +53c, nachgerechnet). 15: Meldung kommt ("0 ohne / 0 mit, 24 nicht eindeutig") – bestätigt H12 (offene Fälle bleiben unklar).

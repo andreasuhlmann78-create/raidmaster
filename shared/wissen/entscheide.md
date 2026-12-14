@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 14.12.2026
+- 20:45 AHSentinel Reihenfolge: zuerst ALLE offenen Punkte abarbeiten (H-Liste aus den Spieltests, H21 zuerst), dann die übrigen offenen Aufträge in offen-ahsentinel.txt, wenn auch die fertig: Masterplan. Pausenlos.
 - 20:22 Spieltest AHSentinel: Der externe Prüfer darf im Spiel alles tun, was der Test braucht – kaufen, verkaufen, einstellen, Post, ausnahmsweise auch herumlaufen (Orgrimmar, AH). Kleine Beträge; keine Addon-Dateien ändern.
 - 19:00 AHSentinel: "Es dürfen sensible Dinge angerührt werden, aber nur mit Vorsicht." -> Freigabe für die Aufträge der Live-Prüfung (H1–H10): Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller, Books dürfen geändert werden – kleinster Diff, alle betroffenen Szenarien + Gold-Tests, Gegenprobe, jede geänderte Zeile im Bericht nennen; Kaufweg nur ändern, wenn ein Auftrag es verlangt.
 - 09:25 Alle Aufträge/Antworten an AHS nur über das Repo; der Nutzer fügt nichts in die Sitzung ein. AHS wartet nie im Chat auf Antworten.
