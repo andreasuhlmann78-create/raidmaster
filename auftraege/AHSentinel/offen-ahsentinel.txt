@@ -1,3 +1,11 @@
+PRÜFUNG 0.65.697–698 (Supervisor 14.12. 15:42) – ANGENOMMEN.
+ 697 BP-2026-12-10-1: nur AHAnalyzerPro (A:MarketSince in OwnMarketValueRaw + MarketValueInfo). Stichtag 1796774400 = 09.12.2026 00:00 UTC nachgerechnet.
+  Alle 40 Item-Nummern gegen Data/Search_enUS geprüft: 4×8 Karten + 4 Decks + 4 Dunkelmond-Karten (Heldentum, Blauer Drache, Mahlstrom, Verdrehter Nether) – richtig,
+  keine Sayge-Zettel dabei. Nur diese 40 Items, wirkt nach 23.12. nicht mehr. Kaufweg/Sniper unberührt (Gold-Werte nur über Marktwert dieser Items, wie beauftragt).
+ 698 VERKAUFSZEIT1: Mailer liest daysLeft, SaleOutcome schreibt eigene Liste saleObs.times (res-Zeilen unverändert, Schiedsrichter liest weiter). Keine Buchung geändert.
+  Postweg 1 Std. = Verdacht, zu messen (roh mitgespeichert – gut). Hinweis Schiedsrichter (saleObs.times lesen) ist optional, kein Auftrag an RaidMaster.
+ Offen beim Nutzer weiterhin: Zielzähler (a/b), Korrektur /ahs fehlbestand de übernehmen.
+
 PRÜFUNG 0.65.693–696 (Supervisor 14.12. 14:55) – ANGENOMMEN. Montagsprogramm a)–g) damit umgesetzt; weiter nach Inventur 14:28 (Masterplan).
  Datei-Abgleich 692->696: Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller unverändert; Books nur BK.FARM_IDLE_S 300 -> 1800. Kein Gold-Weg geändert.
  693 FARM-AFK1/EP1: Pausen bis 30 Min. zählen voll, > 30 Min. endet die Sitzung beim letzten Ereignis (Pause zählt nicht) – entspricht Entscheid 08.12. 16:49.
