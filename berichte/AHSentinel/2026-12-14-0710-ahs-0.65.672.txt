@@ -1,0 +1,20 @@
+AHSentinel 0.65.672 – Zweitprüfung Block 2 B2 RECHNUNG-ZUORD1 (Rechnung: Einstellung zuerst, exakte Teilsumme, ungeklärt bei verschiedenen Stückpreisen) – umgesetzt, zur Prüfung
+Zeit 07:10 (Europe/Zurich, 14.12.). Auf 0.65.671 aufgebaut. Zip md5 177892ae. addon_check OK. Startdatei unverändert. Nur announce/. Prüfung 666–671 (Supervisor 07:05) gelesen.
+Ursache (BELEGT im Code 671, Books.lua BK:OnInvoice): (1) gleiche Menge -> kleinste Erlösdifferenz ohne Preisprüfung; (2) sonst Mengen-Summe gierig "älteste zuerst"
+ (4,3,3 bei 6 -> 4 bestätigt, Rest 2 NEU mit zweiter Bestandsentnahme). Gegenprobe s682 auf 671: (a) "ppc" statt "ccp", Lager 8 statt 10, (c) bucht 2 neu.
+Änderung (nur Books.lua OnInvoice): Kandidaten = ausstehende Verkäufe gleiches Item/Figur, Menge <= Rechnung, Fenster −2 Std./+31 Tage (MATCH_AFTER unverändert:
+ = längste Laufzeit 24 Std. (A.DURATION_HOURS {2,8,24}) + 30 Tage Post). Reihenfolge:
+ 1) gleiche Menge UND Stückpreis ±1c (Brutto/Menge gegen gross/q der ausstehenden) -> 1:1 (älteste zuerst);
+ 2) exakte Teilsumme (0/1-Rucksack, älteste bevorzugt) aus den Buchungen mit passendem Stückpreis -> summiert, Erlös anteilig wie bisher;
+ 3) keine passende Einstellung UND Kandidaten mit verschiedenen Stückpreisen -> "ungeklärt": nichts bestätigt, KEINE Bestandsentnahme, keine Buchung; Rechnung in
+    db.unclearInv gemerkt (höchstens 200), Diag BUCHHALTUNG "Rechnung ungeklärt … – nichts entnommen" (für B3);
+ 4) ein Stückpreis für alle (z. B. Gebot unter Sofortkauf): nach Menge – gleiche Menge, sonst exakte Teilsumme, sonst grösste Summe <= Menge + Rest neu (Ware nie
+    ausstehend gebucht, wie bisher); keine Kandidaten -> neu (wie bisher).
+ Zu B1-Verdacht des Supervisors: liefert Forever keine Zeile "verkauft", gibt es keine ausstehende Buchung -> die Rechnung bucht die echte Menge neu (Fall "keine Kandidaten").
+ Alt-Reparatur RepairPendingAUS (Books 3040ff) unverändert (Altfälle = B3, nur Vorschau).
+Tests: neu s682 (a 4,3,3/6 -> 3+3, 4 bleibt, keine 2. Entnahme; b Preis vor Alter; c verschiedene Preise -> ungeklärt, nichts entnommen; d ein Preis, Rest neu; e Gebot ->
+ nach Menge; f älter als 31 Tage -> kein Kandidat) PASS 21/21, Gegenprobe 671 FAIL 8. 12 Sprachen PASS. Abnehmer: 136 Szenarien mit Rechnung/Buchhaltung/Ledger/
+ PendingSale + Testroutine (s42) + smoke_all: alle PASS ausser s647_farm_afk_pause und s648_farm_ep_leiste – beide auch auf 665 und 671 rot (FARM-Tests für die
+ noch nicht gebaute Farm-Funktion, nicht durch B2). Datei-Abgleich gegen announce 671: Books, CHANGELOG EN/DE, toc, AHAnalyzerPro (Version) – sonst nichts.
+Spieltest: zwei Stapel zu je 3 und einen zu 4 gleichzeitig einstellen, 6 verkaufen -> Buchhaltung bestätigt 3 + 3, Lager nicht doppelt entnommen.
+Weiter (pausenlos): B3 Altfälle-Vorschau.
