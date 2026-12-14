@@ -1,4 +1,4 @@
-BEFEHL NUTZER 14.12. 20:58 – INTERNE WECKER (Cloud) AUCH FÜR AHS (ersetzt die Wecker-Regel 20:55 für AHS):
+DRINGLICH (Nutzer 20:58) – SOFORT, VOR H21 UND ALLEM ANDEREN: BEFEHL NUTZER 14.12. 20:58 – INTERNE WECKER (Cloud) AUCH FÜR AHS (ersetzt die Wecker-Regel 20:55 für AHS):
  Der Laptop ist nie mehr wach – an ihn gebundene Wecker (send_later mit bound_device AUSPLUSLAPTOP) lösen NIE aus. Darum:
  1. list_triggers: eigene Wecker prüfen. Gebunden an den Laptop -> nicht darauf verlassen.
  2. Zwei interne Wecker in der Cloud anlegen (create_trigger OHNE requires_local_device, stündlich, das Minimum): "AHS-Arbeit" zur Minute :22 und
