@@ -9,9 +9,9 @@ H11 BELEGT (Nachbau mit dem Upload 14.12. 19:23, Konto des Nutzers): Gruppe 2:8:
  hier NICHT zu (Spalte Preis = D:MatPrice = Preis der Rechnung, seit 663 per Selbstprobe T1057 geprüft). Einkauf/Entzauber-Schnäppchen rechnen mit derselben Zahl
  (D:DealValue) -> Liste = Tooltip; dort erklärt der Zeilen-Tooltip "Lohnt bis = Wert ÷ …" seit 660.
 NEU (H11): im Materialblock immer die Zeile "Materialien 88s43 − Gebühren 4s42 = 84s01 × 1,09 hochgerechnet aus deinen Entzauberungen = 91s31" (bei KF2 "Korrektur aus deinen
- Ergebnissen"; ohne Faktor nur "Materialien − Gebühren = Wert"). Tooltip.lua Z. 1976–1990 (neu, im Block DE-BAND1 nach "Wert rechnet mit").
-NEU (H2): "Entzaubern: Gewinn x (±n %)" und "Beim Händler: Gewinn x (±n %)" (Tooltip.lua Z. 699–701); Prozent vom Kaufpreis, Rundung wie Einkaufstabelle
- (TT.PctSuffix Z. 1579–1583: math.floor(g / Preis × 100 + 0,5), vorher abgerundet – gilt damit auch für die Gewinn-Zeile aus 685).
+ Ergebnissen"; ohne Faktor nur "Materialien − Gebühren = Wert"). Tooltip.lua Z. 1975–1989 (neu, im Block DE-BAND1 nach "Wert rechnet mit").
+NEU (H2): "Entzaubern: Gewinn x (±n %)" und "Beim Händler: Gewinn x (±n %)" (Tooltip.lua Z. 701–703); Prozent vom Kaufpreis, Rundung wie Einkaufstabelle
+ (TT.PctSuffix Z. 1566–1570: math.floor(g / Preis × 100 + 0,5), vorher abgerundet – gilt damit auch für die Gewinn-Zeile aus 685).
 FRAGE AN DEN NUTZER (Gold-Wert, nichts geändert): Entscheid 05:35 (K1) sagt "Stufenbänder mit weniger als 10 Entzauberungen mit dem Standard-Durchschnittswert rechnen".
  Der ältere Entscheid MR1-V (16:28) rechnet ungemessene Gruppen mit dem Faktor aus deinen Ergebnissen hoch (heute ×1,09, höchstens ×1,10) – auch "lohnt bis" ist damit
  bis 10 % höher als mit der reinen Tabelle. Soll unter 10 Messungen (a) die reine Tabelle gelten (Faktor weg, Wert/lohnt bis heute −8 %) oder (b) die Hochrechnung bleiben
@@ -19,3 +19,4 @@ FRAGE AN DEN NUTZER (Gold-Wert, nichts geändert): Entscheid 05:35 (K1) sagt "St
 Tests: neu s711 (Bild-Zahlen: brutto 88s43, 84s01, × 1,10 -> 92s41, Zeile im Block, Kopf "Entzaubern: Gewinn −7s77 (−8 %)") PASS 10/10, Gegenprobe 700 FAIL 2;
  12 Sprachen PASS. Abnehmer: 166 Tooltip + 70 Entzauber-Einkauf PASS, Testroutine (s42, T789 angepasst: Inhalt der neuen Zeile in s711), smoke_all, UI-Testroutine (4) PASS.
 Weiter: H3, H4, H6, H7, H5, H8, H10, H12 (Supervisor 19:36).
+NACHTRAG 19:52: Zeilennummern oben nach diff 700->701 berichtigt; Test s711 war beim ersten Push nicht im Zweig (beim Nachbau zurückgesetzt) – nachgereicht (ahanalyzerpro main d48a02b), PASS 10/10, Gegenprobe 700 FAIL 2, 12 Sprachen PASS.
