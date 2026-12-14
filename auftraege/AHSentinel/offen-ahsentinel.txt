@@ -8,8 +8,9 @@ DRINGLICH (Nutzer 20:58) – SOFORT, VOR H21 UND ALLEM ANDEREN: BEFEHL NUTZER 14
     arbeitet gerade eine andere AHS-Sitzung -> nichts tun, Ende. Sonst den nächsten Punkt der Reihenfolge (20:45) umsetzen – EIN Punkt, alle Qualitätsregeln (20:52),
     gezielte Tests, Veröffentlichung nur über announce/ wie bisher, Bericht + stand-aktuell.md, push und nachprüfen. Nie zwei Punkte parallel, nie download/, kein CurseForge.
  4. Im nächsten Bericht nennen: Namen, Zeiten und IDs der beiden Wecker.
- 5. (Nutzer 20:58 "alles, was den Laptop angeht, kappen"): alle eigenen Wecker/geplanten Aufgaben mit bound_device AUSPLUSLAPTOP abschalten (update_trigger enabled=false,
-    nicht löschen) und keine neuen an den Laptop binden. Am Laptop nichts mehr erwarten oder starten. Im Bericht auflisten, was abgeschaltet wurde.
+ 5. (Nutzer 20:58 "alles, was den Laptop angeht, kappen" – NACHTRAG 20:59: "erst in meinem Beisein"): Am Laptop gebundene Wecker/Aufgaben NICHT selbst abschalten.
+    Nur auflisten (Name, ID, was er tut) und im Bericht + stand-aktuell.md unter "Offen beim Nutzer" nennen. Abgeschaltet wird erst, wenn der Nutzer in der
+    AHS-Sitzung dabei ist und es bestätigt. Keine NEUEN Wecker an den Laptop binden (die Cloud-Wecker aus Punkt 2 trotzdem sofort anlegen).
 
 ENTSCHEID NUTZER 14.12. 20:55 – WECKER MIT SICHERHEIT (gilt für Supervisor UND AHS): AHS setzt sich selbst zwei Wecker (send_later in der eigenen Sitzung):
  einen Arbeits-Wecker (nach jeder Version bzw. spätestens alle 30 Min.) und einen Sicherheits-Wecker jede Stunde, der immer neu gesetzt wird – fällt einer aus,
