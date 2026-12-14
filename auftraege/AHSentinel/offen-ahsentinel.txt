@@ -184,6 +184,14 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.666–0.65.671 (Supervisor 07:05, Wecker): Datei-Abgleich 665 -> 671: AHAnalyzerPro, Comfort, DEBuy, Disenchant, ShoppingLists, Sniper, TestRoutine, Tooltip,
+ TooltipLive, UI_Auctions, UI_Buy, Locale+9, CHANGELOG, toc. Buy.lua, Seller.lua, Watcher.lua, UI_Watcher.lua, UI_Sniper.lua UNVERÄNDERT (passt zu den Berichten).
+ Code gelesen: K1 D:ValueYield – Band nur mit Messungen ohne Buff (BAND_MIN 10), sonst reine Tabelle, n ohne Buff für Abschlag ✓. K2 DB:Next(visible) ✓. K3 IsOurPurchase
+ (auctionID, sonst Item) ✓. K4 Sniper.lua 308: einzige Zeile, total <= Max × Menge (strenger) ✓. B1 Comfort MarkSaleUnclear statt MarkOwnSold, Seller nur aufgerufen ✓.
+ Angenommen (Spieltest offen). SPIELTEST-PUNKTE für den Nutzer (später gesammelt): Tooltip "Standard (n ohne Buff = x)" + Zusatzzeile Salvager; /ahs salvager (nur Vorschau);
+ Teilverkauf eines Stapels -> nur verkaufte Menge gebucht, Rest mit neuer ID. Verdacht, zu messen: liefert Forever nach Teilverkauf die Zeile "verkauft" in der Eigenen-
+ Auktionen-Liste? Wenn nicht, bucht erst die Rechnung (B2 muss dann greifen). <<<
+
 >>> WECKER (Nutzer 14.12. 06:14 "Wecker für dich und AHS, ich will, dass AHS durcharbeitet"): Die AHS-Sitzung setzt sich SELBST einen Wecker in DIESER Sitzung
  (send_later, ca. 20 Min., Text z. B. "Weiter mit dem nächsten Punkt der Zweitprüfung – stand-aktuell.md lesen"), und setzt ihn nach jedem Wecken neu, solange Punkte
  aus der Zweitprüfung offen sind. Keine neue Sitzung starten (nur EINE Sitzung je Addon) – der Supervisor kann die AHS-Sitzung nicht selbst wecken.
