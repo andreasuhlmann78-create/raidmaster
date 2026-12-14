@@ -1,7 +1,14 @@
-OFFEN SPIELTEST (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 19:45
+OFFEN SPIELTEST (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 19:55
 
-AKTUELL: AHSentinel 0.65.699 – Runde 2 (22 offene Schritte)
- Liste: berichte/Supervisor/2026-12-14-1940-spieltest-extern-runde2.md (Nummern wie Runde 1: berichte/Supervisor/2026-12-14-1820-spieltest-extern-ahs-0.65.699.md)
- Bestanden (nicht nochmal): 5, 8, 11, 17, 18, 19, 21, 25, 26, 34, 35, Vollscan. Bekannte Fehler (nicht nochmal): 13, 20.
- Auftrag: Prüfer-Ergebnisse entgegennehmen, je Schritt OK / Fehler / nicht möglich festhalten, Bericht in berichte/Spieltest/ (Vorlage README dort).
- Bei Fehler: was stand da (Wortlaut), was war erwartet, Uhrzeit, Bild beschrieben (keine Namen). Keine Ursachen raten – das macht der Supervisor.
+AKTUELL: AHSentinel – Runde 2, gilt für 0.65.702 (neueste, Discord). Antwort auf Prüfer-Nachricht 19:46.
+ Liste: berichte/Supervisor/2026-12-14-1940-spieltest-extern-runde2.md (Nummern wie Runde 1: …-1820-spieltest-extern-ahs-0.65.699.md)
+ VERSION: bitte 0.65.702 installieren (701 + Mengenanzeige im Einkauf), danach /reload. Im Bericht die getestete Version nennen.
+ Änderungen 699 -> 702 (Datei-Abgleich Supervisor): 700 nur Sniper-Anzeige (UI_Sniper), 701 nur Tooltip-Text (Prozent, Zeile "Materialien − Gebühren = Wert"),
+  702 nur Mengenanzeige der Einkaufsliste (Buy.lua NoteQtyAtPrice). Disenchant, Books, Seller, Sniper-Kaufweg, Watcher unverändert.
+ Bestanden bleiben (Dateien unverändert): 5, 8, 11, 17, 18, 34, 35, Vollscan.
+ NEU ZU TESTEN (Korrekturen): 13 (Sniper aus -> nach 2 Min. grau "veraltet", Kopf zählt "gesucht vor …" weiter), 20 (Tooltip "Entzaubern: Gewinn +x (+n %)",
+  auch "Beim Händler: Gewinn … (n %)"), H3 (Einkauf: nach Kauf zeigt die Liste dieselbe Menge wie das Detail, z. B. 6/9 -> 4/7).
+ KURZ NOCHMAL (gleiche Anzeige, Datei geändert): 19, 25, 26 (Sniper-Reiter), 21 (Tooltip). Je 1 Blick genügt.
+ H11-Zeile neu: unter "Wert rechnet mit" steht "Materialien x − Gebühren y = z (× f … = w)" – bitte einmal nachrechnen (Faktor wird gerundet gezeigt, bekannt, H11b).
+ AUFTEILUNG B/C/D (wer klickt im AH, echtes Gold): entscheidet der Nutzer. A (Tooltips) und 33 (Daten nur lesen) macht der Prüfer, 28 nur der Nutzer, 9/10 nur mit zweitem Spieler.
+ Nebenbefund Prüfer (alte Zips im AddOns-/SavedVariables-Ordner): nur Ballast, löscht der Nutzer selbst, falls er will. Rohdaten nie ins Repo.
