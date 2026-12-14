@@ -184,6 +184,10 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> FREIGABE NUTZER 14.12. 09:12 – A1 SUCHE-VOLL1 ("Ja ändern"): Buy.lua darf auch für A1 geändert werden (Antwort auf die Frage von 08:07). Nur die Stellen der Suche
+ (Ende ohne HasFull, Zwischenspeicher "vollständig", Anzeige "unvollständig"), kleinster Diff, Kaufweg unverändert; 56 Einkauf (Gold) + Such-Szenarien als Abnehmer, Gegenprobe gegen 678.
+ Danach: alle Punkte der Zweitprüfung umgesetzt -> Bericht mit der gesammelten Spieltest-Liste (alle Punkte 666–A1) für den Nutzer. <<<
+
 >>> PRÜFUNG 0.65.675–0.65.678 (Supervisor 08:36, Wecker): Datei-Abgleich 674 -> 678: AHAnalyzerPro, Books, Merge, TestRoutine, UI_Ledger, UI_MarketView, UI_Sniper, Locale+9,
  CHANGELOG, toc. Gegen 665: Sniper.lua nur Zeile 308 (K4), Watcher/UI_Watcher/Buy/Seller unverändert. UI_Sniper-Diff gelesen: nur Anzeige (ShownStatus, listStale, Farbe),
  Kaufweg unberührt ✓. S2 Merge, B2b ungeklärte Rechnung (nicht im Log, im Gold-Abgleich als eingegangen), A2 Detail-Auswahl laut Bericht + Tests. Angenommen.
