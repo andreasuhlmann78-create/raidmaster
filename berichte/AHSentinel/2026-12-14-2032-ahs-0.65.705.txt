@@ -1,0 +1,16 @@
+AHSentinel 0.65.705 – H20 GELD-EINGABE (Spieltest Runde 2, MITTEL, Gold) – umgesetzt, zur Prüfung
+Zeit 20:32 (Europe/Zurich, 14.12.). Auf 0.65.704 aufgebaut. Zip md5 7e09a3ae. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 704: AHAnalyzerPro (Version + A:ParseGold), UI_Main (MoneyInput), UI_Sniper, UI_Lists, UI_Watchlist, UI_Buy, Locale + 9 (3 Texte), CHANGELOG EN/DE, toc.
+ Sniper.lua, Watcher, UI_Watcher, Seller, Books unverändert.
+URSACHE (belegt): A:ParseGold zählte jede Zahl+Einheit zusammen -> "45c45c" = 90c, "30c60c" = 90c, "1g 2g" = 3g. Eine nicht lesbare Budget-Eingabe hätte zudem im
+ Sniper-Formular den Standardwert genommen (Sn:NewTargetDefaults: leer/nil = 5g) – ein Tippfehler konnte also Max verdoppeln oder ein fremdes Budget setzen.
+GEÄNDERTE ZEILEN:
+ AHAnalyzerPro.lua 1185 (seen-Tabelle), 1204–1205 (Einheit doppelt -> nil, "doppelt"), 1225 (Kommentar). Alle anderen Eingaben unverändert ("1g 20s 5c", "2s 42", "45" = 45c).
+ UI_Main.lua 552 (Hinweis rot "Betrag unklar" statt "?"), 573–577 (m:IsUnclear: Text im Feld, aber kein eindeutiger Betrag).
+ UI_Sniper.lua 236–239: Max ODER Budget unklar -> kein Ziel, Meldung "Betrag unklar – bitte Max und Budget prüfen (…)" (nie Standard-Budget).
+ UI_Lists.lua 200 (Max setzen), UI_Watchlist.lua 44–46 (Beobachten), UI_Buy.lua 826 (Bieten): unklar -> nichts setzen, Meldung.
+ Watcher-Felder (Mindestwert, Budget je Schnäppchen) übernehmen schon heute nur lesbare Beträge (sonst nichts) – unverändert.
+Tests: neu s715 (Parser: 45c45c/30c60c/1g 2g unklar, gültige Formen unverändert; Sniper-Formular: Max unklar -> kein Ziel + Hinweis; Budget unklar -> kein Ziel;
+ eindeutig -> Ziel 45c/90c) PASS 13/13, Gegenprobe 704 FAIL 4 (90c); 12 Sprachen PASS. Abnehmer: 17 Szenarien mit Geldfeldern, ALLE 200 Sniper/Wächter/Listen
+ (s271d a+b über run_all), 56 Einkauf-Gold-Szenarien, Testroutine (s42), smoke_all, UI-Testroutine (4) PASS.
+Weiter (Supervisor 20:35): H21 (höchste Stufe, Sniper fremde Angebote), dann H22, H23, H11b, H14, H15, H19, H6, H7, H5/H17, H16, H18, H24, H8, H10, H12.
