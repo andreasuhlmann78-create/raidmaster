@@ -1,3 +1,20 @@
+PRÜFUNG 0.65.705–706 (Supervisor 14.12. 21:24, Sicherheits-Wecker) – ANGENOMMEN.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner): 704->705 AHAnalyzerPro, UI_Main, UI_Sniper, UI_Lists, UI_Watchlist, UI_Buy, Locale + 9 Locale_*, CHANGELOG EN/DE, toc;
+  705->706 Sniper.lua, UI_Sniper, AHAnalyzerPro (Version), CHANGELOG EN/DE, toc – genau wie in den Berichten. Buy.lua, Seller.lua, Books.lua, Watcher.lua in beiden unverändert.
+  md5 7e09a3ae / d88dda18 wie berichtet. addon_check 706 OK (Lua-Syntax mit lupa geprüft); 705 nur FEHLER "niedriger als 706" (Reihenfolge, kein Code-Fehler).
+ 705 H20 GELD-EINGABE: A:ParseGold (seen je Einheit) -> "45c45c", "30c60c", "1g 2g" = nil + "doppelt"; "1g 20s 5c", "2s 42", "45", "12,5" laufen wie vorher (Code
+  Zeile für Zeile nachvollzogen). MoneyInput:IsUnclear (Text da, kein Betrag) sperrt Sniper-Formular (vor CheckHighMax/NewTargetDefaults – nie Standard-Budget 5g),
+  Listen-Max, Beobachten, Bieten. Übrige Geldfelder (Verkaufen, Mindestpreis, Wächter, Buchhaltung von Hand, Rechner) bekommen bei "unklar" nil -> setzen/einstellen
+  nichts, Feld zeigt rot "Betrag unklar". Hinweis (kein Befund): Buchhaltung › von Hand meldet dann "Betrag fehlt" statt "unklar" – bei Gelegenheit gleich benennen.
+ 706 H21 SNIPER-FREMDE-ANGEBOTE (Kaufweg-Datei Sniper.lua, Diff Zeile für Zeile gelesen): ReadListings verwirft Ware-Zeilen mit info.itemID ≠ gesuchtes Item und
+  Einzel-Auktionen mit info.itemKey.itemID ≠ gesuchtes Item, zählt sie (Sn.foreignRows, Diag SNIPER-FREMD höchstens 20); jede Zeile trägt itemID; "fertig" wartet bei
+  fremden Zeilen auf das Ereignis für DIESES Item (answeredOk je Stufe zurückgesetzt, ResultItemID aus Zahl bzw. itemKey) – Zeitlimit unverändert, kein Hängen
+  (gepushte Liste wird danach wie bisher geräumt). UI_Sniper "% Markt" rechnet mit l.itemID. Sn:PriceOK (Gesamt ≤ Max × Menge), PlanNext, Buy, Budget/Max UNVERÄNDERT.
+  Anmerkung (kein Befund): (3) greift nur, wenn fremde Zeilen da sind – der eigentliche Schutz ist der Zeilen-Filter (2), das genügt. Kamen nur fremde Zeilen und danach
+  das eigene Ereignis, gilt die Suche als leer (ggf. zweite Suche per Name) – harmlos.
+ Im Spiel bestätigen (Prüfer 15.12.): Diag SNIPER-FREMD im Upload; 5 Ware-Ziele reihum ohne fremden Treffer; Geldfelder "45c45c" -> rot "Betrag unklar", kein Ziel.
+ NÄCHSTER PUNKT: H22, H23 (Sniper), dann übrige Release-Kriterien H29, H30, H31, H32, H12 -> RELEASE-KANDIDAT. Keine offene FRAGE AN SUPERVISOR.
+
 ENTSCHEID NUTZER 14.12. 21:10 – NACH DEM RELEASE WEITERARBEITEN: Nach dem CurseForge-Release ohne Pause weiter mit den übrigen H-Punkten, dann ältere Aufträge,
  dann Masterplan (Reihenfolge 20:45). Spieler-Meldungen auf CurseForge sammelt die Homezugriff-Sitzung alle 2 Std.; der Supervisor macht daraus Aufträge (vor dem Rest).
 

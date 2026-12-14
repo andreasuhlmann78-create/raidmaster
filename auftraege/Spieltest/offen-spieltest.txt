@@ -2,6 +2,11 @@ OFFEN SPIELTEST (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 19
 
 PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst auf die neueste AHS-Version aktualisieren (Discord), /reload,
  und Runde 3 fortsetzen: 16, 24, 4/4b, 12, 6, 7, 32, 29 + H13-Probe (Rechtsklick Markt › Sniper). Supervisor ergänzt bis dahin die Korrekturen, die neu zu testen sind.
+ NEU ZU TESTEN seit 0.65.705/706 (Supervisor 21:24, Code geprüft):
+  H21 Sniper (0.65.706): 3–5 Ware-Ziele (z. B. Leinen-, Woll-, Seidenstoff, Kupfererz, Einfaches Holz) reihum laufen lassen – kein Treffer mit dem Preis eines ANDEREN
+   Ziels, Spalte "% Markt" passt zur Ware der Zeile. Danach Upload (Diag "SNIPER-FREMD" zeigt, wie oft fremde Zeilen verworfen wurden). Nichts kaufen nötig.
+  H20 Geld-Eingabe (0.65.705): im Sniper-Formular Max "45c45c" bzw. Budget "30c60c" -> Feld rot "Betrag unklar", KEIN Ziel; ebenso Listen › Max setzen, Beobachten,
+   Bieten. Richtige Formen ("1g 20s 5c", "2s 42", "45") gehen weiter.
 
 
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).
