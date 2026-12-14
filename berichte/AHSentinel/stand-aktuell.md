@@ -1,6 +1,6 @@
-# Stand 14.12.2026 09:50 · Version 0.65.680 veröffentlicht (K1c Übernahme, Zip 42bea31f) · CurseForge = 0.65.665
+# Stand 14.12.2026 09:58 · Version 0.65.681 veröffentlicht (Montag a) Material vorab, Zip c02542dc) · CurseForge = 0.65.665
 ## Gerade in Arbeit
-- Zweitprüfung 665 komplett (666–680), Spieltest-Liste im Bericht 0950. Jetzt Montagsprogramm a) Materialpreise beim AH-Öffnen vorab (Entscheid 09:20).
+- Zweitprüfung 665 komplett (666–680), Spieltest-Liste im Bericht 0950. Montagsprogramm: a) 681. Jetzt b) Kauf-Meldung im Chat/bis zum nächsten Klick.
 ## Nächste Schritte (Reihenfolge)
 0. Block 1 umgesetzt: K1 666, K2 667, K3 668, K4 669, K1b 670 (/ahs salvager). Block 2: B1 671, B2 672, B3 673 (/ahs altfaelle). Block 3: S1 674, S2 675. B2b 676 (Befund Supervisor 07:50). Block 4: A2 677, A3 678, A1 679, K1c 680. Supervisor: 666–678 angenommen (Spieltest offen). Wecker gesetzt (Auftrag 06:14), nach jedem Wecken neu.
 5. Montagsprogramm a)–g) (offen-ahsentinel Entscheid 09:20), je Punkt eine Version -> danach Masterplan (Inventur zuerst).
