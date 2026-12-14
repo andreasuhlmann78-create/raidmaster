@@ -1,0 +1,26 @@
+AHSentinel 0.65.666 – Zweitprüfung Block 1, K1 DE-BUFF1 (Entscheide Nutzer 14.12. 05:30 E1 / 05:35 Schwelle 10) – umgesetzt, zur Prüfung
+Zeit 06:03 (Europe/Zurich, 14.12.). Auf 0.65.665 aufgebaut. Zip md5 b6fc771c. addon_check OK. Startdatei unverändert. Nur announce/.
+Ursache BELEGT (Code 665 + Test s676 Gegenprobe): D:Record zählte jede Entzauberung in deStats[Gruppe] ohne Buff-Angabe; DE-BAND1 (TT:MeasuredShares -> D:BandYield) rechnete
+ ab 30 eigenen mit diesen Anteilen; darunter Pool/tatsächlich/Tabelle-mit-Ergebnissen (D:Yield Blend) – alles gemischt mit Salvager-Buff. Gegenprobe 665: 40 Buff-Entzauberungen
+ + 10 ohne -> Wert 42s54 (Buff-Anteile), Tooltip ohne Quelle/Zusatzzeile.
+Neu (Disenchant.lua, Tooltip.lua):
+ - D:SalvagerActive() liest Aura 1283701 (C_UnitAuras.GetPlayerAuraBySpellID, sonst UnitBuff-Schleife; nur lesen). D:Record zählt zusätzlich IN der Gruppe: st.nb (ohne Buff)
+   bzw. st.b (mit Buff); deLog-Eintrag bekommt b = 1/0. In der Gruppe gespeichert -> Sicherung/Zurücksetzen/Testroutine-Sandbox/Zusammenführen bleiben unverändert gültig.
+ - Kaufgrundlage (D:ValueYield -> D:DealValue, Liste, Markt, lohnt bis): ab D.BAND_MIN = 10 Entzauberungen OHNE Buff gemessene Anteile (TT:OwnDEStats = st.nb, keine Gilden-
+   Daten, die tragen keine Buff-Angabe); darunter Standard = reine Tabelle (D:Yield jetzt ohne Verrechnung mit Ergebnissen; nicht Pool, nicht "tatsächlich"); n = Zahl ohne Buff
+   -> Sicherheitsabschlag für wenige Messungen bleibt (MK:SafetyMargin).
+ - D:BuffValue = Wert aus st.b; Tooltip-Zeilen (alle Bänder gleich): "Wert rechnet mit: gemessen ohne Buff (n = x)" bzw. "Standard (n ohne Buff = x < 10)", darunter nur wenn
+   Buff-Messungen da sind "mit Salvager: Wert y (+z %, gemessen n = w)" – nie in lohnt bis (Test: lohnt bis vor/nach Buff-Messungen gleich).
+ - Shift-Rechnung: Kopf "Entzaubern geschätzt" / "gemessen ohne Buff" aus demselben Ertrag wie die Zeilen (vorher Kopf aus D:GetValue-Blend -> passte nicht zur Zeilensumme).
+ - TT.DE2_MIN 10 (Anzeige "noch n/10").
+Bestehende Messungen (Buff unbekannt) zählen nicht mehr für die Kaufgrundlage -> bis 10 neue ohne Buff gesammelt sind, rechnet jedes Band mit dem Standard (vorsichtiger, wo
+ die Buff-Messungen höher lagen). Vorschau der Zuordnung alter Messungen aus GSSalvagerMess (±1 s, gleiche Materialien): folgt als K1b (nur Anzeige, Übernahme nach OK).
+Tests angepasst (begründet je im Code, Entscheid 05:35): s661 (Pool keine Kaufgrundlage mehr), s672 (Schwelle 9/10, neue Quellen-Texte), s8_de_learn (gemessene statt verrechnete
+ Anteile), s59/s269 (Schwelle 10), Testroutine T215 (10 ohne Buff -> "band"), T273 D2 ("noch 0/10" bei gemischten), T743 (gemischt -> Standard), T789 (keine Gilden-Daten,
+ "noch 9/10"), T1057 (Wechsel 9 -> 10, Pool -> Tabelle).
+Tests: s676 (18) PASS, Gegenprobe 665 FAIL 11. Abnehmer: 62 DealValue + 88 Tooltip + 25 Entzauber-Einkauf + 58 Markt + 56 Einkauf (Gold) + s672/s676/s269/s59 + smoke_all
+ = 293 (5 angepasst, dann PASS, 149 s); Testroutine s42 PASS (T1057: 35 Bänder, 175 Prüfungen, 0 Abweichungen, Quellen band 35 / Standard 140); Sync/Merge/Reset 17 PASS;
+ 12 Sprachen s676 PASS. Datei-Abgleich gegen announce 665: Disenchant, Tooltip, TestRoutine, Locale + 9 Sprachen (3 Texte), CHANGELOG EN/DE, toc, Version.
+Spieltest: Tooltip eines Entzauber-Teils: "Wert rechnet mit: Standard (n ohne Buff = 0 < 10)"; nach 10 Entzauberungen ohne Salvager-Buff "gemessen ohne Buff (n = 10)";
+ mit Buff entzaubert -> zusätzlich "mit Salvager: Wert …"; lohnt bis ändert sich durch Buff-Entzauberungen nicht.
+Weiter (pausenlos): K2 DE-NEXT-SICHT1.
