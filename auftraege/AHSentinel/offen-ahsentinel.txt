@@ -1,3 +1,9 @@
+H11 (Supervisor 14.12. 19:10, Bild Nutzer 19:05) – ZAHL GEHT NICHT AUF, Verdacht, zu messen: Tooltip Giftschleierfäustlinge (iLvl 49, Preis 1g00s18):
+ "Entzaubern: Gewinn −8s87". Mit den im Tooltip gezeigten Zahlen (Vorgabe 75 % × 1,5 × 22s22 + 20 % × 1,5 × 1g94s78 + 5 % × 1 × 99s99 = 88s43 brutto) kommt
+ −11s75 (ohne Gebühr) bzw. −16s17 (5 %) heraus, nie −8s87. Vermutung: D:MatPriceRaw nimmt teils den Marktwert statt der Spalte "Preis".
+ Auftrag: belegen (Nachbau mit diesen Zahlen), dann EINE Rechnung: die Spalte "Preis" zeigt genau den Preis, mit dem gerechnet wird (oder Basis nennen),
+ und die Summe im Tooltip ist nachrechenbar. Gleich in Einkauf/Entzauber-Schnäppchen prüfen. Bestätigt auch H2: "Beim Händler: Gewinn −55s37" ohne Prozent.
+
 ENTSCHEID NUTZER 14.12. 19:00 – FREIGABE SENSIBLE DATEIEN "nur mit Vorsicht": Für H1–H10 dürfen Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller, Books geändert werden
  (ersetzt die Einschränkung "nur Anzeige / Buy nur NoteQtyAtPrice / Seller gesperrt" im Eintrag LIVE-PRÜFUNG). Bedingungen: kleinster Diff, alle betroffenen Szenarien
  + Gold-Tests (nie weglassen), Gegenprobe auf der Vorversion, jede geänderte Zeile im Bericht nennen; Kaufweg nur, wenn ein Auftrag es verlangt.
