@@ -1,0 +1,17 @@
+AHSentinel 0.65.696 – BILD 00:38 (12.12.) Tooltip "Entzaubern statt verkaufen" mit realistischem Verkaufswert und klarem Text – umgesetzt, zur Prüfung
+Zeit 14:43 (Europe/Zurich, 14.12.). Auf 0.65.695 aufgebaut. Zip md5 d0c02eaa. addon_check OK. Startdatei unverändert. Nur announce/.
+Erster Punkt nach der Inventur 14:28 (Punkt 2a). Sniper/Wächter/Buy/Seller/Books: KEINE Zeile geändert. Datei-Abgleich gegen 695: AHAnalyzerPro (Version), Tooltip
+ (TT:SaleBase neu, TT:DECompare, TT:AddDECompare), TestRoutine (T467/T959 an die neue Regel), Locale + 9, CHANGELOG EN/DE, toc. Nur Anzeige (Zeile im Tooltip für
+ Verzauberer ohne Kaufpreis) – keine Kaufgrenze, kein Sniper, kein Gold-Weg.
+URSACHE (Code 0.65.695 TT:DECompare): AH-Basis war A:GetCurrent = günstigstes Angebot des letzten Scans (31s31, vor 50 Min.) – 31s31 − 5 % = 29s74 -> 22s99 − 29s74 = −6s76
+ (genau das Bild). Gegenprobe s705 auf 695: −676 / Basis 2975 / "ah".
+NEU (a): AH-Basis = Marktwert (dieselbe Zahl wie die Zeile "Marktwert" – A:MarketValueBlend, sonst A:GetMarketValue); ist das aktuelle günstigste Angebot TIEFER, gilt das
+ tiefere; dann Gebühr wie bisher (abgerundet). Händlerpreis, wenn höher. Ohne Marktwert KEIN AH-Vergleich (ein einzelnes Angebot allein gilt nicht), ohne beide nichts.
+ Bild-Zahlen: 18s48 − 92c = 17s56 -> 22s99 − 17s56 = +5s43 (wie Supervisor nachgerechnet).
+NEU (b): Text eindeutig, Basis in Klammern: grün "Entzaubern lohnt: +5s43 (gegen Marktwert nach Gebühr 17s56)"; rot "Verkaufen bringt x mehr (gegen …)" bzw.
+ "Händler bringt x mehr (gegen Händlerpreis …)"; gleich: "Entzaubern statt verkaufen ±0". Grösse/Ort der Zeile wie bisher (B6).
+Tests: neu s705 (Bild-Zahlen +5s43 Basis Marktwert, Text grün, tieferes Angebot gilt, Verkaufen rot 2s56, Händler 5s, ohne Marktwert kein Vergleich) PASS 11/11,
+ Gegenprobe 695 FAIL 7 (−6s76 / Basis 29s75); 12 Sprachen PASS. Angepasst (neue Regel, Rechnung bleibt in s705/T959 geprüft): Testroutine T959 (Marktwert 400 gesetzt,
+ Ergebnis wie vorher), T467 (erwarteter Text aus DECompare + neue Formulierung). Abnehmer: 166 Tooltip-Szenarien PASS, Testroutine (s42), smoke_all, UI-Testroutine (4) PASS.
+Spieltest: als Verzauberer ein eigenes grünes Teil ohne Angebot überfahren -> Zeile "Entzaubern lohnt: … (gegen Marktwert nach Gebühr …)" bzw. "Verkaufen bringt … mehr".
+Weiter (Inventur 14:28): 2b "lohnt bis" begründen + Rendite-Bezug (Spieltest 07:44), dann BP-2026-12-10-1, VERKAUFSZEIT1, HAENDLERPREIS-WIDERSPRUCH.
