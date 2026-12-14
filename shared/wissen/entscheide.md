@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 14.12.2026
+- 09:20 AHS K1c: alte Entzauberungen, die /ahs salvager eindeutig als ohne/mit Buff zuordnet, übernehmen (unklare nicht), einmalig, mit Zurücksetzen.
 - 09:12 AHS: Buy.lua auch für A1 SUCHE-VOLL1 freigegeben.
 - 05:35 AHS K1: Bänder mit < 10 Entzauberungen ohne Buff -> Standard-Durchschnittswert (Tabelle), ab 10 gemessen (ohne Buff); Salvager-Wert in allen Bändern nur als Zusatzinfo.
 - 05:32 AHS: Sniper und Wächter dürfen angefasst werden, mit Vorsicht (kleinster Diff, alle Sniper-/Wächter-Szenarien, Gegenprobe). AHS soll pausenlos durcharbeiten.
