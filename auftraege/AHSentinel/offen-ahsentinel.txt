@@ -1,3 +1,8 @@
+ENTSCHEID NUTZER 14.12. 21:00 – NIE AUF FREIGABEN WARTEN (allgemein, gilt immer): Nichts tun, das eine Freigabe/Bestätigung des Nutzers braucht und die Arbeit
+ anhält (Berechtigungs-Abfragen, Fragen im Chat, Aktionen ausserhalb von Code/Repo, z. B. auf seinen Rechnern, löschen, CurseForge). Braucht ein Punkt eine Freigabe:
+ im Bericht + stand-aktuell.md unter "Offen beim Nutzer" eintragen, den Punkt überspringen und SOFORT am nächsten Punkt weiterarbeiten, der keine Freigabe braucht.
+ Wird eine Aktion abgelehnt: nicht wiederholen, nicht anders versuchen, vermerken, weiter. Fragen an den Nutzer nur über berichte/ (der Supervisor gibt sie weiter).
+
 DRINGLICH (Nutzer 20:58) – SOFORT, VOR H21 UND ALLEM ANDEREN: BEFEHL NUTZER 14.12. 20:58 – INTERNE WECKER (Cloud) AUCH FÜR AHS (ersetzt die Wecker-Regel 20:55 für AHS):
  Der Laptop ist nie mehr wach – an ihn gebundene Wecker (send_later mit bound_device AUSPLUSLAPTOP) lösen NIE aus. Darum:
  1. list_triggers: eigene Wecker prüfen. Gebunden an den Laptop -> nicht darauf verlassen.
