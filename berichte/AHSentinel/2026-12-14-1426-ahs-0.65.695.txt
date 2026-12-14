@@ -1,0 +1,21 @@
+AHSentinel 0.65.695 – Montagsprogramm g) Teil 4: AHledger-Ausbeuten abgeklärt (nur Abklärung + Messzeile) – umgesetzt, zur Prüfung
+Zeit 14:26 (Europe/Zurich, 14.12.). Auf 0.65.694 aufgebaut. Zip md5 9a79487a. addon_check OK. Startdatei unverändert. Nur announce/.
+Geändert nur Fremd.lua (Messzeile), dazu AHAnalyzerPro (Version), CHANGELOG EN/DE, toc. Keine Rechnung, keine Anzeige, kein Gold-Weg geändert.
+AUFTRAG (Entscheid Nutzer 10:20): belegen, ob AHledger Entzauber-Ausbeuten liefert; wenn ja, Vorschlag. Nichts raten.
+BEFUND (Stand belegt):
+ - Die Schnittstelle AHledgerAPI hat laut ihrer Doku (Plan 04.12. 17:56, Bau 0.65.559) nur: GetPrice, GetMedian, GetMarket, GetMarketLabel, VERSION, CREDIT.
+   GetPrice liefert je Item Preis-/Markt-Felder (minBuyout, median, median7d/30d, low30d/high30d, quantity, soldPerDay, market, updated, snapshot) – keine Entzauber-Ergebnisse.
+ - Im Spiel gemessen (Upload 06.12., Diag AHLEDGER-API): "AHledgerAPI VERSION 1 · Markt forever/pvp/horde/eu" – dieselbe Version wie dokumentiert.
+ - Die Uploader-Tabelle (Cloud) enthält ebenfalls nur Preise.
+ -> Heute: AHledger liefert KEINE Entzauber-Ausbeuten. Es gibt nichts, was mit eigenen/geteilten Messungen zusammengehen könnte; der Entscheid 10:20 ("mitzählen,
+    wenn es sie gibt") hat derzeit nichts umzusetzen.
+ - Einschränkung: die aktuelle Doku-Seite konnte ich heute nicht neu lesen (Abruf brauchte eine Freigabe, die nicht kam). Darum neu eine Messzeile, die im Spiel belegt,
+   was die installierte AHledger-Version wirklich anbietet:
+MESSZEILE (Diag AHLEDGER-API, auch ohne Entwicklermodus, einmal je Sitzung): "… · Schnittstelle <Namen der API> · Entzauber-Namen ja/nein" und beim ersten Item
+ "… · Felder <Namen der Item-Felder> · Entzauber-Namen ja/nein" (nur Namen, nie Werte; erkannt werden u. a. disen/salvag/yield/enchant/ausbeute/dust/essence/shard).
+ Steht dort einmal "ja", melde ich mich mit einem Vorschlag (Quelle im Tooltip, wie mit eigenen/geteilten Messungen zusammen; Gewichtung nach n) – vorher nichts bauen.
+Tests: neu s704 (Namen der Schnittstelle + nein, Item-Felder + nein, keine Werte, neuer Name -> ja) PASS 8/8, Gegenprobe 694 FAIL 3; 12 Sprachen PASS.
+ Abnehmer: 97 Szenarien mit AHledger/Fremd (inkl. Wächter-Vergleichswert) PASS, Testroutine (s42), smoke_all, UI-Testroutine (4) PASS.
+Spieltest: nach dem Einloggen mit AHledger: Upload – Zeile AHLEDGER-API mit "Schnittstelle …" melden.
+Montagsprogramm a)–g) damit vollständig umgesetzt (zur Prüfung). Offen beim Nutzer: Zielzähler (a/b), Korrektur Altfälle doppelte Entzauber-Beute.
+Weiter: MASTERPLAN – zuerst Inventur (Stand je Schritt gegen offen-ahsentinel.txt), Bericht.
