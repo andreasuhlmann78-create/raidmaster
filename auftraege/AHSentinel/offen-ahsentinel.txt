@@ -184,6 +184,10 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.685–0.65.687 (Supervisor 11:44, Wecker): Datei-Abgleich 684 -> 687: AHAnalyzerPro, Tooltip, UI_Main, UI_MarketView, TestRoutine, Locale+9, CHANGELOG, toc –
+ nur Anzeige; Sniper/UI_Sniper/Watcher/Buy/Seller/MarketCore unverändert ✓. TT-PROZENT1 (Prozent an der Gewinn-Zeile), Bestandszeile (stammt von fremdem Addon, AHS-Zeilen
+ jetzt vor fremden), "Sicherheit"-Text Entzaubern. Angenommen. Montagsprogramm a–e fertig (TT-STAPELWERT1 noch?), weiter f–g. <<<
+
 >>> PRÜFUNG 0.65.683–0.65.684 (Supervisor 10:56, Wecker): Datei-Abgleich 682 -> 684: AHAnalyzerPro, MarketCore, Sniper, UI_Buy, Locale+9, CHANGELOG, toc. Diffs gelesen:
  Sniper.lua nur Texte in BudgetText/ProgressText (BudgetUsedUp, Kaufweg, Max unverändert) ✓; MarketCore nur ein Text ("nachgeprüften Empfehlungen") ✓; UI_Buy Statuszeile
  beim Suchen ✓. Angenommen. Montagsprogramm a–d fertig, weiter e–g. <<<
