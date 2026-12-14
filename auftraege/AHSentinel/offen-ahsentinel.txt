@@ -1,3 +1,14 @@
+SPIELTEST RUNDE 2 TEIL 2 auf 0.65.702 (Prüfer 19:57–20:05, Supervisor 20:15) – Käufe 40c + 39c, Gold stimmt.
+ OK: 13 (grün -> grau "veraltet" -> neue Suche grün; Zeitpunkt richtig: Ware gilt 3 s, gehaltener Treffer bis Sn.BTN_HOLD_MAX 30 s – die "2 Min." in der Testliste
+  waren falsch), H3 (Liste 857/4509 = Detail), 19 (Budget-Rest, Zeile; der Text "nachgeprüfte Empfehlungen" kommt nur, wenn ein Weg "lernt noch" – MarketCore 311–315,
+  beim Prüfer nicht der Fall), 14 (Server lieferte alles, Hinweis nicht auslösbar), Verkaufen-Rechnung nachgerechnet (−35c stimmt), L (Budget < Max: Ziel nicht gesetzt).
+ 26 bestätigt: Formular im Sniper warnt + zweiter Klick – nur der Weg Markt › Rechtsklick setzt sofort (siehe H13).
+ H19 (NIEDRIG) Markt › Heute: Klick auf eine Zeile öffnet Einkauf statt "Details rechts" (Tooltip sagt Details) – Tooltip oder Verhalten angleichen.
+ H20 (MITTEL, Gold) Geld-Eingabe ohne Prüfung: "45c45c" im Max-Feld wird zu 90c, "30c60c" im Budget zu 90c (summiert), Name doppelt übernommen. Ein Tippfehler kann
+  den Max-Preis verdoppeln. Auftrag: doppelte Einheiten ablehnen (rote Umrandung + Hinweis "Betrag unklar"), Ziel erst mit eindeutigem Betrag setzen. Alle Geldfelder.
+ Hinweis (kein Fehler): Verkaufen-Dauer 24 Std. "bis morgen weg" kommt aus Act:SessionLeft (AHAnalyzerPro 2850–2859, Schätzung aus der Spielzeit) – für einen anderen
+  Spieler am selben Konto passt die Schätzung nicht; so gewollt.
+
 SPIELTEST RUNDE 2 TEIL 1 auf 0.65.702 (externer Prüfer 19:49–19:54, ausgewertet Supervisor 20:05) – im Code 0.65.702 nachgeprüft.
  OK: 20 (Prozent, nachgerechnet), H11-Zeile (16s24 − 81c = 15s43 nachgerechnet), 1 (mit Salvager +17 %, n 98), 22, 21, 25 (Menütext "In den Sniper übernehmen" – gewollt, Liste war ungenau), 23 teilweise.
  H13 (HOCH, Gold) MARKT-SNIPER-WERT: Markt › Entzaubern › Rechtsklick "In den Sniper übernehmen" (Brünierter Umhang) setzt das Ziel direkt (gewollt, MARKT-SNIPER1,
