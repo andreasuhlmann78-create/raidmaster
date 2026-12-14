@@ -30,3 +30,7 @@ ENTSCHEID NUTZER 14.12. 21:13 – ANTWORTEN AN SPIELER ERLAUBT: Homezugriff (ein
 BEFEHL NUTZER 14.12. 21:14 – WECKER IN DER CLOUD, NICHT AM PC: Der Wecker für den 2-Std.-CurseForge-Check läuft in der Cloud (geplante Aufgabe
  "CurseForge-Meldungen prüfen (Homezugriff, alle 2 Std.)", :43 gerade Stunden). Der eigene Wecker "CurseForge-Check alle 2 Std. (Homezugriff)" ist an den PC gebunden –
  diesen NICHT neu setzen, wenn er auslöst (Kette beenden). Keine Wecker mehr an PC oder Laptop binden. Ohne Frage, ohne auf Freigaben zu warten.
+
+ABLAUF ANTWORTEN (Nutzer 21:18): Der Supervisor gibt Homezugriff die Antwort, sobald die Lösung gebaut UND im CurseForge-Release ist: Eintrag hier
+ "ANTWORT FREI <Zeit> · Spieler A (Kommentar <Datum Zeit>) · Sprache · Text: …". Homezugriff postet genau diesen Text (eingeloggt, unter dem Kommentar des Spielers),
+ danach "gepostet <Zeit>" dahinter schreiben und in berichte/Supervisor/<Zeit>-curseforge-antworten.txt festhalten. Ohne "ANTWORT FREI" nichts posten.
