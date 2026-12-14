@@ -1,0 +1,25 @@
+AHSentinel 0.65.709 – H32 FARM-LEISTE-AUS (CurseForge-Meldung 13.12.) – umgesetzt, zur Prüfung
+Zeit 21:56 (Europe/Zurich, 14.12.). Auf 0.65.708 aufgebaut. Zip md5 480277d4. addon_check OK. Startdatei unverändert. Nur announce/.
+Datei-Abgleich gegen 708: UI_FarmLive, UI_Main, AHAnalyzerPro (Befehl + Version), TestRoutine (T839 Zeilenzahl), 10 Locale-Dateien, CHANGELOG EN/DE, toc.
+Kein Gold-Weg, kein Kaufweg. Standard (settings.farmLive nil = an) UNVERÄNDERT – wartet auf den Nutzer (Supervisor-Vorschlag: aus bis zum ersten Öffnen des Farm-Fensters).
+
+URSACHE (Code 708): Leiste ohne Addon-Namen (Tooltip-Titel nur "Farmen live", UI_FarmLive 444); X blendet nur für die Sitzung aus (236–241: LV.closedFor),
+ Tooltip am X "Schließen (ESC)" sagt das nicht; dauerhaft aus nur über den Knopf im Fenster "Farmen" (LV:SetEnabled 555) – kein Schalter in den Optionen, kein Befehl.
+UMSETZUNG (Zeilen 709):
+ (a) UI_FarmLive 456–458: Tooltip-Titel "AHSentinel · Farmen live" (Addon-Name nicht übersetzt).
+ (b) UI_FarmLive 243–248: Tooltip am X "Nur für diese Sitzung ausblenden – dauerhaft aus: Rechtsklick auf die Leiste, Optionen › Anzeige & Tooltip oder
+     /ahs farmleiste aus" (modern über .tooltip, klassisch eigenes OnEnter).
+ (c) UI_Main 4199 Zeile "Farm-Leiste (Farmen live)" im Bereich "Anzeige & Tooltip" (10 statt 9 Zeilen, Grenze 14), 4364–4372 Schalter an/aus
+     (= LV:SetEnabled, dieselbe Einstellung wie im Farm-Fenster), 5150 Anzeige an/aus. AHAnalyzerPro 7135–7143 Befehl "/ahs farmleiste an|aus"
+     (englisch "farmbar on|off", leer = Zustand), 7176 Gruppe "Einstellungen".
+ (d) UI_FarmLive 249–254: Rechtsklick auf die Leiste = dauerhaft aus + Chat, wie sie wieder angeht; 522–523 Tooltip-Fuss "Rechtsklick: Leiste dauerhaft ausblenden".
+ TestRoutine 21090, 21163–21164: T839 erwartet 58 statt 57 Optionszeilen (neue Zeile). 8 neue Texte in 10 Sprachen.
+AUFRUFER: LV:SetEnabled – Farm-Fenster (unverändert), neu Optionen, Befehl, Rechtsklick. settings.farmLive wird nur über SetEnabled geschrieben.
+ZWEITER BLICK: Linksklick/Ziehen unverändert (OnMouseUp reagiert nur auf RightButton; Ziehen ist LeftButton), X weiterhin nur Sitzung; alte gespeicherte
+ Werte (nil/true/false) gelten wie bisher; Titelbreite: Tooltip 360 px, längster Titel (ruRU) passt; keine Leistungsänderung (nur Klick-Handler).
+TESTS (gezielt): neu s720 PASS 21/21 (Titel, X-Tooltip, X nur Sitzung, Links-/Rechtsklick, Befehl an/aus deutsch+englisch, Optionen-Schalter),
+ Gegenprobe 708 FAIL 4; 12 Sprachen s720 12/12. Abnehmer: alle Farm-Szenarien (s550, s551, s554, s555, s562, s577, s621, s633, s634, s646, s647, s648),
+ Optionen (s74 – jetzt 58 Zeilen, s260 klassisch, s10_window_size, s11_ah_zoom), Befehle (s12, s29, s70), s282 Sprache, Testroutine (s42), smoke_all,
+ UI-Testroutine, 56 Einkauf-Gold PASS.
+OFFEN BEIM NUTZER: Standard der Leiste beim ersten Start (heute an).
+Weiter: H29 Zielzähler (B + Merker), dann H30, H12; dazu H31-Messbefehl (Befund 21:45) – danach Release-Kandidat.
