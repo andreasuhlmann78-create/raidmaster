@@ -184,6 +184,11 @@
  auf den Klick -> Punkt (1) entfällt weitgehend. Bleibt: Text zeigt nur den REST (0), nicht das Budget und nicht die Quote -> "Tagesbudget Entzaubern aufgebraucht
  (Budget x, heute ausgegeben y, Quote z % < 60 %)". Belegen, was heute aufs Budget zählte (Kapuzen 5g47s50 per Sniper?). Nicht vor dem Release nötig. <<<
 
+>>> PRÜFUNG 0.65.679–0.65.682 (Supervisor 10:10, Wecker): Datei-Abgleich 678 -> 682: AHAnalyzerPro, Buy, DEBuy, Disenchant, TooltipLive, UI_Buy, Locale+9, CHANGELOG, toc.
+ Sniper seit 678 unverändert; Watcher/UI_Watcher/Seller = 665. Buy.lua-Diff gelesen: nur Suche (complete = full == true, resultsIncomplete, Zwischenspeicher) – Kaufweg
+ unberührt ✓ (altes AH: complete war dort schon full == true). K1c BuffApply (nur eindeutig, Merker gegen doppelt, Sicherung/zurück), a) Material-Vorabruf, b) Kauf-Meldung
+ im Chat + Rundung Kopf laut Berichte. Angenommen. ZWEITPRÜFUNG 665 DAMIT VOLLSTÄNDIG UMGESETZT (Spieltest-Liste im Bericht 0.65.680). Montagsprogramm läuft (a, b fertig). <<<
+
 >>> ENTSCHEID NUTZER 14.12. 09:25 – NUR ÜBER DAS REPO ("Ich habe nichts eingefügt ... alles über Repo"): Der Nutzer fügt KEINE Texte in die AHS-Sitzung ein. AHS liest Aufträge
  und Antworten auf eigene Fragen ausschliesslich hier (offen-ahsentinel.txt oben) – bei jedem eigenen Wecker git pull --rebase und diese Datei prüfen. Eine Frage an den
  Nutzer nie im Chat abwarten: in den Bericht schreiben, am nächsten Punkt weiterarbeiten, Antwort kommt über den Supervisor ins Repo. Antworten bis jetzt: 09:12 A1 frei,
