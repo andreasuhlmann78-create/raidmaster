@@ -1,0 +1,26 @@
+AHSentinel – H31 TRANK-PREISE-ALT (CurseForge-Meldung 13.12.) – Befund, KEINE Version (Ursache beim Spieler nicht belegbar, Gegenbeleg im Upload)
+Zeit 21:45 (Europe/Zurich, 14.12.). Stand 0.65.708. Kein Raten: unten nur Belegtes; Rest als "Verdacht, zu messen".
+
+1) UPLOAD DES NUTZERS (Daten 14.12. 21:12, Forever, Markt "Alle|Horde", letzter eigener Scan vor 1,7 Std.) – BELEGT:
+ - Die neuen Forever-IDs sind im Addon geführt und frisch: 250329 Elixier der Phalanx, 250330–250334 Klerikerelixiere (250333 Großes Klerikerelixier),
+   250338, 250342, 250932–250955 (Trank des Heilers/Zauberschlags/Raserei …) – je Preis aus dem letzten eigenen Scan (own.data.price), Verlauf bis
+   heute 19:xx. Beispiel 250333: 14 Verlaufspunkte 12.–14.12., letzter 16679 (1g66c79) × 1197 Stück; 250329: letzter 16400.
+ - Alle 145 Tränke/Elixiere/Fläschchen mit Preis im letzten Scan: Alter ≤ 1 Std. KEINES älter als 48 Std. (Liste per Lua aus der SavedVariables).
+   21 weitere (meist "Ausgedient…", Quest-/Rezept-Items) waren nie im Angebot – kein Preis, also auch kein alter.
+ - Doppelte Namen (alte + neue ID): "Elixier der Weisen" 13447 / 250338, "Geringes Arkanelixier" 217398 / 250342 – beide IDs werden getrennt geführt
+   (13447 und 250338 je frisch), nichts vermischt.
+ - Die IDs stehen nicht in Data/Names_*.lua / Search_*.lua (wie vom Supervisor gesehen) – das ist für Preise ohne Belang: Namen kommen aus GetItemInfo
+   (db.names.deDE[250333] = "Großes Klerikerelixier"), die Namenslisten dienen nur der Namenssuche im Markt-Reiter.
+2) CODE-WEG – BELEGT im Nachbau s719 (neu, Test auf ahs-tests-vorab): Item 250333 kommt nur im Scan vor (kein Eintrag in Data/*), gespeicherter Preis von vor
+   3 Tagen -> normaler Scan (Browse) übernimmt Preis frisch + Name; zweite neue ID 250329 nur im Schnell-Vollscan (ReplicateItems) -> ebenso frisch. PASS 9/9.
+3) BLUEPOST (Entwurf Blueposts 12.12. 21:55): "Adjustments to Consumables are Now Live – December 11" ändert Rezepte (weniger Kräuter) und Dauer – keine neuen
+   Item-IDs genannt. Im Upload sind 250333/250329 schon seit Mitte November mit denselben IDs (Verlauf hz ab 12.11.) – die IDs sind nicht mit dem Patch neu.
+ERGEBNIS: "AHS führt neue IDs nicht" ist für die Daten des Nutzers widerlegt. Die Ursache beim Spieler (CurseForge = 0.65.665) ist mit unseren Daten nicht
+ belegbar. VERDACHT, zu messen (beim Spieler):
+ (a) sein Scan wird nicht übernommen (Vollscan "unvollständig"/"AH zu beim Einlesen" verworfen) – dann wären ALLE Preise alt, nicht nur Tränke;
+ (b) Tooltip zeigt für diese Items eine fremde Quelle (AHledger "Stand vor …" bzw. Marktwert gemischt) – wenn AHledger diese IDs nicht neu liefert;
+ (c) er sieht die alte ID mit gleichem Namen (z. B. 13447 statt 250338) im Beutel – deren Preis ist frisch, solange sie im AH ist.
+VORSCHLAG (Messung statt Umbau, Regel 6): Befehl "/ahs preisquelle" (Item-Link oder Maus über Item): Item-ID, Markt-Schlüssel, Zeit des letzten eigenen
+ Preises, Zeit des letzten Scans/Vollscans und dessen Ergebnis (übernommen/verworfen + Grund), Quelle der Tooltip-Zeile (eigen/AHledger/alle). Der Nutzer kann
+ den Spieler bitten, ihn für 2 Tränke einzugeben. Ich baue ihn nach H32 als eigene Version, falls der Supervisor nichts anderes sagt (nicht warten).
+Weiter jetzt: H32 Farm-Leiste (a)–(d); Standard bleibt wie heute (wartet auf Nutzer).
