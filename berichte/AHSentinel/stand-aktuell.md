@@ -1,5 +1,7 @@
-# Stand 15.12.2026 21:46 · Version 0.65.751 veröffentlicht (H55 Ausbeute nach Durchschnitt, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 21:57 · Version 0.65.752 veröffentlicht (H56 (a) Verkauft-Tooltip ohne Kauf-Zeile, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 752 = H56 (a) soldTable buyPrices=false/noProfit + Gewinn beim Verkauf. Bericht 2026-12-15-2157-h56a-verkauft-gewinn.txt, zur Prüfung.
+- 750 angenommen 21:41 mit H56 (a)+(b).
 - 750 = H50 (c) cutLabels (Liste Verkauft). Bericht 2026-12-15-2133-h50c-gebuehr-zeile.txt, zur Prüfung. Nebenbefund Kauf-Zeile im Verkauft-Tooltip gemeldet.
 - 751 = H55 (je Entzauberung, Verkäufe ab ihrer Zeit, Gewicht q−free, Schutz c/dk/Kosten ≥ 0). Bericht 2026-12-15-2146-h55-ausbeute-durchschnitt.txt, zur Prüfung.
 - 747–749 angenommen 21:29. Nutzer: "übernehmen" erst nach Annahme 751 empfehlen.
@@ -17,7 +19,7 @@
 - 740 = H48 (letzter Cloud-Lauf 17:52), angenommen 18:20. 732–739 aus Cloud-Läufen, angenommen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H51 Post-Abholen, H42, H44, H45, H46, H52.
+2. H56 (b) gekürzte Zelle nicht doppelt, H51 Post-Abholen, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
