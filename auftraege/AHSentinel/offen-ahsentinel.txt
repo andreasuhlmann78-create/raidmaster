@@ -1,3 +1,16 @@
+RELEASE FREI SUPERVISOR 0.65.717 (15.12. 04:35, im Chat mit dem Nutzer, zweimal geprüft) – AHS VERÖFFENTLICHT JETZT SELBST AUF CURSEFORGE (Entscheid 21:06/21:08).
+ Prüfung 1 (717): Datei-Abgleich 716->717 nur TooltipLive.lua Z. 16 (local string = A.SafeString or string; A in Z. 15 definiert, A.SafeString in Locale.lua 56) + Version.
+  Sniper/Buy/Seller/Books/Watcher unverändert. toc 0.65.717, Zip md5 bd53337d wie berichtet. Voller Lauf 754/754 PASS, 56 Gold-/Kauf-Szenarien PASS (Bericht 0412).
+ Prüfung 2 (Kriterien und Lückenlosigkeit): jede Version 666–716 hat einen angenommenen PRÜFUNG-Eintrag (keine Lücke). Release-Kriterien angenommen: H20 (705),
+  H21 (706, Kaufweg Zeile für Zeile, Sn:PriceOK unverändert), H22 (707), H23 (708), H32 (709), H29 (710), H30 + H12 (711–712, H30b 713), H31 (Befund + /ahs preisquelle,
+  715), dazu H33/H34 (714/715) und H38 (716). Kein offener Befund zu einem Kriterium. Spieler-Notizen: Befehle im Code nachgeprüft (farmleiste/farmbar an|aus|on|off,
+  preisquelle/pricesource, fehlbestand/shortage de übernehmen|apply|zurück|undo). Eine Korrektur: Satz zu "/ahs salvager" entfernt (braucht ein Mess-Addon, das Spieler
+  nicht haben) – ersetzt durch die Tooltip-Zeile mit Buff.
+ ENDGÜLTIGE NOTIZEN: berichte/Supervisor/2026-12-15-0435-release-notizen-0.65.717-frei.md -> unverändert als curseforge/AHSentinel-changelog-0.65.717.md.
+ AHS jetzt: download/AHSentinel-0.65.665.zip per git mv durch die bitgleiche announce-Zip 0.65.717 ersetzen (md5 bd53337d prüfen), Notizen nach curseforge/,
+  README-Versionszeile falls vorhanden, Commit "AHSentinel 0.65.717 für CurseForge (Entscheid Nutzer 14.12. 21:06/21:08, ohne Spieltest; md5 bd53337d, bitgleich
+  mit announce-Zip)", push, nachprüfen, Eintrag "CURSEFORGE-RELEASE 0.65.717" hier oben. Danach weiter: H36, H37, H35, übrige Punkte, Masterplan.
+
 PRÜFUNG 0.65.716 (Supervisor 15.12. 02:17, Sicherheits-Wecker) – ANGENOMMEN (H38, T647 nach Freigabe). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 715->716 Tooltip.lua (1 Stelle), AHAnalyzerPro (nur Version), Locale + 9 Locale_*, CHANGELOG EN/DE, toc –
   genau wie im Bericht. Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 cfc73469 wie berichtet.
