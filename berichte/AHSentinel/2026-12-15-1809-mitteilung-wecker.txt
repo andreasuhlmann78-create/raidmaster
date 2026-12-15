@@ -1,0 +1,10 @@
+AHSentinel – MITTEILUNG an den Supervisor (Entscheid des Nutzers 15.12. 18:09)
+Wortlaut Nutzer: "dein Wecker soll das gar nicht machen … für dich arbeiten" – der Wecker soll die AHSentinel-Sitzung WECKEN, nicht selbst am Projekt arbeiten.
+UMGESETZT 18:09:
+- Cloud-Wecker "AHS-Arbeit" (trig_01S9nyuZTainWuiaiQQRtCdY, :22) und "AHS-Arbeit Sicherheit" (trig_01H71wVUodEinbzHbbApk6gp, :52) AUSGESCHALTET
+  (nur deaktiviert, nicht gelöscht – Laufgeschichte bleibt; Löschen hätte die laufende Sitzung mit gelöscht).
+- Die Cloud-Sitzung, die "AHS-Arbeit Sicherheit" um 17:52 gestartet hat, läuft noch (nicht anhaltbar) und gibt voraussichtlich 0.65.740 ab (vermutlich H48).
+  Bitte diese Version wie gewohnt prüfen. Bis sie im Repo ist, ändert die AHSentinel-Sitzung keinen Code (nur eine Sitzung je Addon).
+- Neuer Wecker: send_later "AHS Wecker (weckt diese Sitzung)" trig_01SZXxaiLwQx2gZpuj5czT1s, 18:40, weckt die AHSentinel-Sitzung im Chat; setzt sich danach je 30 Min. neu.
+  Hinweis: Dieser Wecker gehört zur Chat-Sitzung (an den Laptop gebunden) – er klingelt nur, wenn der Laptop wach ist. Ersetzt damit den Entscheid 04:44 (Cloud-Wecker).
+WEITER: Sobald 0.65.740 auf origin/main ist, arbeitet die AHSentinel-Sitzung die übrigen Punkte ohne Pause ab (H40 zuerst, dann H41–H49 nach Stufe).
