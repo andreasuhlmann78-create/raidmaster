@@ -1,3 +1,22 @@
+PRÜFUNG 0.65.740 (Supervisor 15.12. 18:20, Sicherheits-Wecker) – ANGENOMMEN (H48 Sniper wartet nicht mehr ohne Ende auf den Einkauf), mit Hinweis H52 (NIEDRIG).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 739->740 Buy.lua, Sniper.lua, UI_Buy.lua, Diag.lua, AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, Locale.lua + 9 Locale_*.lua
+  (je +4 Zeilen, Platzhalter %d gleich). UI_Buy.lua steht im Bericht 1811 nur als "Detail-Ansicht zeigt den Text" – Inhalt passt (d.notStarted statt "0 Angebote").
+  Zip = Repo AHAnalyzerPro 10a61d7 (cmp aller 121 Dateien gleich), md5 921f9af7. addon_check OK (lupa, alle Tests der gemeinsamen Dateien bestanden).
+  Seller.lua, Books.lua, Watcher.lua, Ledger.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT; Sn:PriceOK unberührt; kein Kaufweg geändert (nur Warten/Sperren).
+ Code Zeile für Zeile: B:Blocks zählt wanted nur < WANT_MAX 10 s (w.t erst in TryStart gestempelt, vorher zählt wanted als Sperre – richtig, solange B.search läuft);
+  TryStart verwirft nach 10 s ohne Start (DropWanted: Meldung, Detail-Text, Messzeile SNIPER-WARTET). Sniper TickInner: eigene Uhr blockWhat/blockSince nur für "buy",
+  nach BLOCK_MAX 20 s blockOver -> CanSearch überspringt die Einkauf-Sperre, HoldCheck bricht B.search nicht mehr ab; B.pending hält weiter an (Gold), Grenze = Kauf
+  (PRICE_WAIT 6 s bzw. 30 s, B:BlockInfo). "seller" unverändert über waitSince (s10_buy_priority). Rechnung Bilder 17:27: 20 s + neu 20 s bis HoldCheck 10 s ≈ 40–46 s – passt.
+  Abweichung vom Auftrag (2) (wanted höchstens 10 s statt gar nicht) begründet (Klicks im Einkauf haben Vorrang) – ANGENOMMEN.
+ H52 (NIEDRIG, Verdacht, zu messen) blockOver BLEIBT STEHEN: blockWhat/blockSince/blockOver werden nur zurückgesetzt, wenn B:Blocks() in einem Takt falsch ist.
+  (a) Geht die Einkauf-Sperre ohne Lücke von einer Suche auf die nächste über (Spieler klickt während einer > 20 s langen Einkauf-Suche ein zweites Item -> wanted,
+  danach search), gilt für die NEUE Suche schon "Zeitlimit erreicht": der Sniper weicht ihr nicht aus; die Klick-Suche wartet nur auf eine Lücke zwischen Sniper-
+  Suchen (OthersBusy) und kann nach 10 s mit "bitte nochmal suchen" verworfen werden. (b) Frühe Rücksprünge im Takt (Scan, Vollscan, Spieler-Pause, Sniper aus)
+  lassen eine alte blockSince stehen. Auftrag: Uhr je Sperre an die Identität binden (B.search/B.wanted-Tabelle bzw. pending), bei Wechsel neu zählen; Test:
+  Einkauf-Suche 25 s, bei 22 s zweites Item anklicken -> zweite Suche startet vor der nächsten Sniper-Suche, keine "nicht gestartet"-Meldung; Gegenprobe 740.
+ Spieltest: siehe auftraege/Spieltest/offen-spieltest.txt "NEU ZU TESTEN seit 0.65.740". Reihenfolge unverändert (H40 zuerst); H52 nach H41.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung. AHS still: nein (letzter Commit 18:12).
+
 H51 (MITTEL – Entscheid Nutzer 18:17) KEINE "GEKAUFT"-ZEILE BEIM POST-ABHOLEN: Bild 18:15 – beim Abholen erschien "Gekauft: 2× Runenstoffschultern
  für 4g69s98" und "Gekauft: 1× Seidenstoff für 1s93", obwohl diese Käufe (Sniper, ca. 17:23) schon beim Kauf gemeldet und gebucht waren (Ledger 53× 13867,
  mail=true). Nutzer: "sowas muss er im chat nicht anzeigen". Auftrag: beim Abholen gekaufter Ware keine Chatzeile (nur Summe Post/Gold bleibt);
