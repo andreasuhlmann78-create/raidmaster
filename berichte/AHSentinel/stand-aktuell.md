@@ -1,5 +1,6 @@
-# Stand 15.12.2026 19:31 · Version 0.65.743 veröffentlicht (H41 Sniper-Zähler/Chat, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 19:44 · Version 0.65.744 veröffentlicht (H43 Salvager-Zurück, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 744 = H43 (Salvager-Zurück nur letzter Lauf, e.bkRun/db.deBuffSeq). Bericht 2026-12-15-1954-h43-salvager-zurueck.txt, zur Prüfung; FRAGE ältere ohne Nummer.
 - 743 = H41 (Kennung = günstigstes echtes Angebot, plan.aid). Bericht 2026-12-15-1930-h41-zaehler-pendel.txt, zur Prüfung.
 - 741/742 angenommen 19:19.
 - 742 = H47 (Sn:BuyHold: Fenster bleibt, solange ein Kauf offen ist, ≤ 15 s). Bericht 2026-12-15-1903-h47-fenster-beim-kauf.txt, zur Prüfung.
@@ -7,7 +8,7 @@
 - 740 = H48 (letzter Cloud-Lauf 17:52), angenommen 18:20. 732–739 aus Cloud-Läufen, angenommen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H43 Salvager-Zurück, H49 DE-Umbuchung Kosten, H50 Meine Auktionen, H51 Post-Abholen, H42, H44, H45, H46, H52.
+2. H49 DE-Umbuchung Kosten, H50 Meine Auktionen, H51 Post-Abholen, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
@@ -20,6 +21,7 @@
 ## Wichtig zu wissen
 - Wecker: "AHS Wecker 30 Min." trig_01BqB7CzyTRo4xdC2osWCwg8, "AHS Wecker 60 Min." trig_011GVeVyCxyMB8g3Z7Jxexj6 (send_later in diese Sitzung,
   an AUSPLUSLAPTOP gebunden, feuern trotzdem – belegt 18:40:33 SUCCEEDED). Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
+- 744: Disenchant.lua BuffRunsOpen/BuffLastRun/BuffRunName, BuffApply(print, retry, run), BuffUndo letzter Lauf. s745 neu.
 - 743: Sniper.lua HitFingerprint (c|Item|aid / i|auctionID), Alert-Kennung, ReadListings l.aid, PlanNext plan.aid. s744 neu.
 - 742: Sniper.lua Sn:BuyHold (vor HitWaiting), FinishSearch keepHit/front. s743, s743b neu.
 - 741: Sniper.lua ReadListings (Sn.readIDs, READ_IDS_S 120, foreignID); Diag.lua NODEV_ORDER + SNIPER-FREMD. s742 neu.
