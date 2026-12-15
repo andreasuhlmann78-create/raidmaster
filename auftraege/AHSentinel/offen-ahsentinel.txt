@@ -1,3 +1,26 @@
+PRÜFUNG 0.65.738 (Supervisor 15.12. 16:19, Sicherheits-Wecker) – ANGENOMMEN (H15 Buchhaltung zwei Zahlen, nur Anzeige). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 737->738 AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, UI_Ledger.lua, Locale.lua + 9 Locale_*.lua – genau wie im
+  Bericht 1604. 121 Dateien wie 737. Zip = Repo-Stand 1175355 (cmp aller 121 Dateien gleich). md5 887643bc. addon_check OK.
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, Activity.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT; Sn:PriceOK unberührt. Kaufweg, Gold und Rechnungen unverändert.
+ UI_Ledger.lua Zeile für Zeile: 498–500/553–555 nur Spalten-Tooltips (bewertet/realisiert). 601–618 onHover r.kind "de": r.revenue/r.invested/r.profit = dieselben Felder
+  wie die Zeile; geprüft in Activity.lua 448–452/518: de.revenue enthält Entzauber-Ausbeute (Log "dey"), profit = revenue − invested -> Rechnung im Tooltip geht immer auf.
+  p.bizStock = rows.stock aus Act:Business 551 (nur bei q > 0 gesetzt), Felder q/invested/revenue = Act:DEStock 497 (revenue = Wert jetzt nach Gebühr) – passt zum Text.
+  620–631 Gesamt: roiTot nur mit total.roi und total.cost (Act:Business 527–529; Rückfall ohne Buchhaltung hat keine cost -> alter Weg wie vorher); Formel = Kopfzeile
+  (gleicher Schlüssel, gleiche Felder). Einzahlungs-Zeile unverändert, nur noch bei fo > 0. 812 self.bizStock; 834–841 "Gewinn bewertet" in allen 4 Kürzungsstufen,
+  Erklärung als FitInfo-Hint (254–281: Hint erscheint auch ungekürzt; andere Ansichten rufen FitInfo ohne Hint -> wird geleert).
+ Nachgerechnet: 624g47s46 − 445g90s78 = 178g56s68 (6'244'746 − 4'459'078 = 1'785'668) – stimmt mit s739 und dem Spieltest-Bild.
+ Locale: 11 neue Schlüssel in allen 10 Dateien vorhanden, Platzhalter %s/%d/%% gleich wie Schlüssel (maschinell geprüft).
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, ADDON_DIR = entpacktes Zip): s739_h15_zwei_zahlen PASS in allen 12 Sprachen (deDE 22/22, übrige 23/23); Gegenprobe 737
+  deDE FAIL 12, enUS FAIL 13 (wie Bericht). Abnehmer und Gold/Kauf 44/44 PASS (s13 s228 s297 s376 s377 s381 s382 s390 s404 s406 s433 s438 s464 s496 s51 s54 s559 s581
+  s656 s657 s660 s666 s670 s671 s692 s696 s69 s702 s703 s735 s737 s738 s82 s14_guild_bank s3_ledger_sales s3_ledger_buys s6_stats s9_instant_buy s9_instant_fallback
+  s11_buy_keys s11_buy_instant_snapshot s11_sniper_keeps_going s14_alt_click s14_gold_goal); s3_ledger_persist_a+b, s6_chars_a+b PASS (in Reihe); s42_testroutine_auto
+  PASS deDE/enUS/ruRU.
+ H15 Rest (kein Befund, Messung): Warum die Zeile "Lager aus Entzaubern" beim Prüfer fehlte, ist nur Verdacht (0 Stück aus Entzaubern zur Testzeit bzw. letzte Zeile
+  unter dem Rand) – zu messen im Spieltest 738 (Tooltip der Zeile Entzaubern zeigt jetzt Lager oder Grund). H15 bleibt offen bis zum Bild.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung. Hinweis 736 (Mischfall "einzige") offen.
+ NÄCHSTER PUNKT laut AHS: H16 (UI_Buy 231 Mausrad-Text), H18, H19, H24–H28; H10 braucht Upload. AHS still: nein (letzter AHS-Commit 16:04).
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 738.
+
 PRÜFUNG 0.65.737 (Supervisor 15.12. 15:22, Sicherheits-Wecker) – ANGENOMMEN (H14 Markt-DE-Erklärung, nur Anzeige). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 736->737 AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, Tooltip.lua, UI_MarketView.lua, Locale.lua + 9 Locale_*.lua –
   genau wie im Bericht 1507. 121 Dateien wie 736. Zip = Repo-Stand a309f73 (cmp aller Dateien gleich). md5 237f0c08. addon_check OK (mit lupa, Lua-Syntax geprüft).

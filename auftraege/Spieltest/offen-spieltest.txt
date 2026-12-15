@@ -47,6 +47,13 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.738 (Supervisor 15.12. 16:19, Code geprüft):
+  H15 Buchhaltung zwei Zahlen (0.65.738): Buchhaltung › Rendite (Zeitraum "Seit Neustart" und "30 Tage"), Maus auf Zeile "Entzaubern": Tooltip zeigt
+   "erlöst … − Einstand der verkauften Stück … = …" (= Zahl der Zeile, mit dem Taschenrechner nachrechnen), einen Satz zur Ansicht Entzaubern (bewertet) und
+   "Lager aus Entzaubern: n Stück …" ODER den Grund, warum die Lager-Zeile fehlt -> genau diese Zeile abschreiben/Bild (klärt, warum die Lager-Zeile beim letzten Test fehlte).
+   Maus auf Zeile "Gesamt": Formel "Rendite: (Gewinn … − ohne Einkauf …) / eingesetzt … = n %" – nachrechnen. Ansicht Entzaubern: Kopf zeigt "Gewinn bewertet",
+   Maus auf die Kopfzeile und auf die Spalte Gewinn -> Erklärung. Bild bitte.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.737 (Supervisor 15.12. 15:22, Code geprüft):
   H14 Markt-Erklärung (0.65.737): Markt › Entzaubern, Maus auf eine Zeile. Im Tooltip steht jetzt "Materialien … − Gebühren … = … × Faktor … = …" – mit dem Taschenrechner
    nachrechnen, muss genau den Wert ergeben. Bei einer Zeile "hochgerechnet": EIN Satz "Ausbeute aus der Tabelle dieser Gruppe …, mal Faktor aus n eigenen Entzauberungen",
