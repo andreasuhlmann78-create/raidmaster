@@ -1,8 +1,8 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-14T23:18:35Z (Commit 5942afc), Server: Alpine Vanguard
+Geprüft: 2026-12-15T00:22:13Z (Commit f43278d), Server: Alpine Vanguard
 
-**Ergebnis: ⏳ alles da oder unterwegs (Bot hat noch nicht abgeholt)**
+**Ergebnis: ✅ alles im Discord**
 
 Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.
 
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 21 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 35 Tage |
-| ⏳ wartet | ahsentinel__ahsentinel-0.65.713.md | #ahsentinel | 40 % | 14 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.715.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 40 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 4 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 40 Tage |
@@ -38,11 +38,6 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 16 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 42 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 6 Tage |
-
-**announce/ahsentinel__ahsentinel-0.65.713.md** – fehlt im Discord:
-- `## AHSentinel 0.65.713`
-- `- Buchhaltung: „/ahs fehlbestand de übernehmen“ korrigiert jetzt auch den Einstand, wenn die Stückzahl schon stimmte (Stück bleiben gleich).`
-- `- Accounting: "/ahs shortage de apply" now also corrects the cost when the piece count was already right (pieces stay the same).`
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
