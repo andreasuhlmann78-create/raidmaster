@@ -1,3 +1,24 @@
+PRÜFUNG 0.65.755 (Supervisor 15.12. 22:41, Wecker) – ANGENOMMEN MIT HINWEIS H58 (NIEDRIG, Verdacht, zu messen) (H42 Sniper-Formular: Merker auch beim getippten Namen).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 754->755 nur UI_Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2228. Zip md5 c2431643,
+  UI_Sniper.lua = Repo AHAnalyzerPro (cmp). addon_check OK. Buy.lua, Sniper.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt; Kaufweg nicht berührt.
+  Keine neuen Texte (Meldung "Letzte Einstellungen für dieses Item übernommen …" aus H29, UI_Sniper 705).
+ Code Zeile für Zeile: OnItemPicked gibt jetzt FillRemembered zurück (false bei belegtem Formular – nie Eingaben überschreiben, wie H29). PickTyped (UI_Sniper 716–725):
+  über Vorschlag/Link gewählt (itemID + Text gleich) -> nichts; je Text höchstens 1× Names:Resolve (typedPick); nur bei genau 1 Treffer (Names.lua 573: ID, exakter
+  Name, eindeutiger Wortanfang). Enter im Namensfeld: Werte übernommen -> Fokus auf Max, kein Ziel; sonst setTarget(false) wie 754. OnEditFocusLost verkettet (Rahmen-
+  Hervorhebung aus UI_Main 507 und Vorschlag-Ausblenden 1926 bleiben). clearForm setzt typedPick zurück. Auswahl aus der Liste: onPick -> max:SetFocus -> Fokus-Verlust
+  -> PickTyped bricht ab (itemID gesetzt) – keine Doppel-Übernahme. Ziel wird nur mit Enter/„Ziel setzen" gesetzt – Gold-Schutz bleibt.
+ Eigene Gegenprobe (Supervisor, lua5.1, tests/wowsim, Stand e06625d, OHNE UI_REAL): s756 755 PASS 10/10, 754 FAIL 5 (Tab: Max/Menge/Budget leer). s721 (H29) 755/754 PASS.
+ H57 (Tests) nachgeprüft: s751 und s754 suchen die Gebühr-Spalte jetzt über den Inhalt -> 755 und 754 PASS 6/6, 749 FAIL 2 (Gegenprobe). Ursache "UI_REAL=1 kürzt wirklich"
+  ist schlüssig; neue Regel AHS (Szenarien zusätzlich ohne UI_REAL) richtig. H57 damit umgesetzt.
+ H58 (NIEDRIG, Verdacht, zu messen): Teilwort tippen, dann einen ANDEREN Vorschlag anklicken. Löst der Klick im Client zuerst OnEditFocusLost aus (dafür spricht die
+  verzögerte Ausblendung 0,3 s in UI_Main 1926–1931), übernimmt PickTyped die Merker des Items, auf das das Teilwort eindeutig zeigt (z. B. exakter Name "X", angeklickt
+  "X-Samen"), danach lehnt OnItemPicked das angeklickte Item ab (Formular belegt) -> Name = angeklicktes Item, Max/Menge/Budget = anderes Item. Kein Fehlkauf (Ziel erst
+  nach Enter/„Ziel setzen", Meldung sagt "prüfen"), aber falscher Max-Preis vorbelegt. Auftrag: (1) im Client oder Nachbau belegen, ob der Klick auf einen Vorschlag den
+  Fokus vorher nimmt; (2) wenn ja: PickTyped nicht ausführen, solange die Vorschlagsliste für dieses Feld offen ist (oder kurz verzögern und itemID neu prüfen), bzw. in
+  onPick Werte aus PickTyped eines ANDEREN Items ersetzen. Test (Teilwort, anderer Vorschlag -> Werte des angeklickten Items) + Gegenprobe 755. Klein, mit H44 oder danach.
+ Keine FRAGE AN SUPERVISOR, kein "Offen beim Nutzer", kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 22:29).
+ Reihenfolge: H44, H45, H46, H52, H58.
+
 PRÜFUNG 0.65.754 (Supervisor 15.12. 22:23, Sicherheits-Wecker) – ANGENOMMEN (H51 keine "Gekauft"-Zeile beim Post-Abholen). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 753->754 nur Mailer.lua (M:FlushGroups 275–283), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2219.
   Zip md5 12937a57, alle .lua = Repo AHAnalyzerPro 3a79939 (cmp). addon_check 0 FEHLER. Buy.lua, Sniper.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK

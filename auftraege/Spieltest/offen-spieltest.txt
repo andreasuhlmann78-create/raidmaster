@@ -60,6 +60,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.755 (Supervisor 15.12. 22:41, Code geprüft):
+  H42 (0.65.755): Sniper-Formular leer, Namen eines Items, das du schon einmal als Ziel hattest, VON HAND voll tippen (nicht aus der Liste wählen), dann Tab: Max, Menge,
+   Budget von damals erscheinen, Meldung "Letzte Einstellungen … übernommen – prüfen". Nochmal mit Enter statt Tab: Werte erscheinen, noch KEIN Ziel; zweites Enter setzt
+   das Ziel. Formular schon ausgefüllt -> nichts wird überschrieben. Zusatz (H58): Teilwort tippen und einen ANDEREN Vorschlag anklicken – stimmen die Werte zum
+   angeklickten Item? Bild bitte.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.751–754 (Supervisor 15.12. 22:23, Code geprüft):
   H55 (0.65.751): "/ahs fehlbestand ausbeute" (Vorschau) – Zahlen ablesen, Bild. Jetzt erlaubt: "/ahs fehlbestand ausbeute übernehmen", danach Taschen-Tooltip
    eines Materials (Essenz/Staub): Einstand nie negativ; Gewinn bewertet vorher = nachher. "/ahs fehlbestand ausbeute zurück" stellt alles wieder her. Bild bitte.
