@@ -49,6 +49,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.739 (Supervisor 15.12. 17:19, Code geprüft):
+  H16 Tooltip (0.65.739): Einkauf › Maus auf den Knopf "Entzaubern lohnt" -> Tooltip nennt "Nächstes kaufen" und "Das Mausrad blättert nur in der Liste und kauft
+   nicht". Mausrad über der Entzauber-Liste drehen -> Liste blättert, KEIN Kauf. Nichts kaufen nötig.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.738 (Supervisor 15.12. 16:19, Code geprüft):
   H15 Buchhaltung zwei Zahlen (0.65.738): Buchhaltung › Rendite (Zeitraum "Seit Neustart" und "30 Tage"), Maus auf Zeile "Entzaubern": Tooltip zeigt
    "erlöst … − Einstand der verkauften Stück … = …" (= Zahl der Zeile, mit dem Taschenrechner nachrechnen), einen Satz zur Ansicht Entzaubern (bewertet) und

@@ -1,3 +1,19 @@
+PRÜFUNG 0.65.739 (Supervisor 15.12. 17:19, Sicherheits-Wecker) – ANGENOMMEN (H16 Tooltip "Entzaubern lohnt": Mausrad kauft nicht, nur Text). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 738->739 AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, UI_Buy.lua, Locale.lua + 9 Locale_*.lua – genau wie im
+  Bericht 1700. 121 Dateien wie 738. Zip = Repo-Stand 95d3c66 (cmp aller 121 Dateien gleich). md5 bfcbeec2. addon_check OK (luac5.1).
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, Activity.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT; Sn:PriceOK unberührt. Kaufweg, Gold und Rechnungen unverändert.
+ UI_Buy.lua Zeile für Zeile: 231 nur neuer Tooltip-Schlüssel; 501/524 nur Kommentare. Verhalten passt zum Text: in UI_Buy kein OnMouseWheel-Handler, DEB:Next nur in
+  BuyNext (454), aufgerufen allein vom Knopf p.deNextBtn "Nächstes kaufen" (466); deF:EnableMouseWheel nur für den Bildlauf.
+ Locale: je Datei genau 1 Zeile ersetzt (alter Schlüssel weg), Knopf-Name im Text = vorhandene Übersetzung von "Nächstes kaufen" in allen 10 Dateien (maschinell geprüft).
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, ADDON_DIR = entpacktes Zip): s740_h16_de_tooltip PASS in allen 12 Sprachen (deDE 10/10, enUS/enGB 11/11, übrige 10/10);
+  Gegenprobe 738 deDE FAIL 4, enUS FAIL 3, ruRU FAIL 2 (wie Bericht). Abnehmer s666 s667 s735–s739 s208 s58 s51 s559 s656 s657 s660 s670 s671 s692 s699 s733 s734
+  und Gold/Kauf s9_instant_buy s9_instant_fallback s11_buy_keys s11_buy_instant_snapshot s11_sniper_keeps_going s14_alt_click s14_gold_goal s3_ledger_buys
+  s3_ledger_sales s6_stats s14_guild_bank PASS 31/31. s42_testroutine_auto PASS deDE/enUS/ruRU.
+ HINWEIS (kein Befund, nur Kommentar, bei Gelegenheit): DEBuy.lua Zeile 8 (Kopfkommentar) sagt noch "jede Mausrad-Raste über der Liste … kauft" – nicht sichtbar für Spieler.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung. Hinweis 736 (Mischfall "einzige") offen.
+ NÄCHSTER PUNKT laut AHS: H18, H19, H24–H28; H10 braucht Upload. AHS still: nein (letzter AHS-Commit 17:01).
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 739.
+
 PRÜFUNG 0.65.738 (Supervisor 15.12. 16:19, Sicherheits-Wecker) – ANGENOMMEN (H15 Buchhaltung zwei Zahlen, nur Anzeige). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 737->738 AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, UI_Ledger.lua, Locale.lua + 9 Locale_*.lua – genau wie im
   Bericht 1604. 121 Dateien wie 737. Zip = Repo-Stand 1175355 (cmp aller 121 Dateien gleich). md5 887643bc. addon_check OK.
