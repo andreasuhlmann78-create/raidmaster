@@ -1,5 +1,5 @@
 <!-- ENTWURF der Spieler-Notizen für CurseForge (Sammelupdate seit 0.65.665) – AHS 15.12., zur Prüfung durch den Supervisor. Version wird beim Kandidaten eingesetzt. -->
-## AHSentinel 0.65.716 – Sammelupdate seit 0.65.665 / Collected update since 0.65.665
+## AHSentinel 0.65.717 – Sammelupdate seit 0.65.665 / Collected update since 0.65.665
 
 > Beta-Version. Bitte melde Fehler in den Kommentaren auf CurseForge, am besten mit der Lua-Fehlermeldung und der WoW-Version.
 > Beta version. Please report errors in the comments on CurseForge, ideally with the Lua error message and your WoW version.
