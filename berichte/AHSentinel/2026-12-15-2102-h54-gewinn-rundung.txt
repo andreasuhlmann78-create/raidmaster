@@ -1,0 +1,12 @@
+AHSentinel 0.65.748 – H54 GEWINN BEIM VERKAUF GEHT AUF DEN KUPFER AUF – umgesetzt, zur Prüfung
+Zeit 21:02 (Europe/Zurich, 15.12.). Auf 0.65.747 aufgebaut. Zip md5 0a13f587. addon_check OK (FEHLER 0). Nur announce/.
+Datei-Abgleich gegen 747: nur UI_Auctions.lua (p.SaleGain, 1 Zeile), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (belegt, wie Befund 20:43): UI_Auctions.lua 136 net = Preis − A:FeePerPiece (Forever: Kommazahl, 5 % von 3s10 = 15,5c) -> net 294,5, Gewinn −105,5;
+ Anzeige rundet beide getrennt (2s95 und −1s06).
+KORREKTUR: net = math.floor(Preis − Gebühr + 0,5) (einmal gerundet), Gewinn = net − Einstand. Gerundet wird wie bisher die Anzeige von Netto (A:SplitMoney +0,5),
+ darum zeigt das Netto denselben Betrag wie vorher; nur der Gewinn passt jetzt dazu.
+TESTS: NEU s749_gewinn_beim_verkauf_rundung: 748 PASS 9/9 (Preis 3s10, Gebühr 15,5c -> Netto 295, Gewinn −105, Zeile "−1s05"; Stichprobe Preis 1c–2g in 7c-Schritten
+ × Einstand 1c/99c/4s/19s99/2g = 14 290 Fälle: Netto ganz, Gewinn = Netto − Einstand); Gegenprobe 747 FAIL 4 (Netto 294,5, Gewinn −105,5, 13 575 Fälle falsch).
+ Hinweis Supervisor umgesetzt: s747 "keine Kauf-Gewinnzeile" geschärft (ohne "oder Verkaufs-Zeile da") – 748 PASS 8/8, Gegenprobe 745 jetzt FAIL 3 (vorher 2 von 3 über 35562).
+ Abnehmer: s1_tooltip, s2_* , s12_price_guard, s457, s42, s747, s748 = 17/17; Tooltip tt685 166/166; Gold 56/56.
+NÄCHSTER PUNKT: H50 (b) Zahl verkauft Kopf = Liste = Fuss, dann (c), H51, H42, H44, H45, H46, H52.
