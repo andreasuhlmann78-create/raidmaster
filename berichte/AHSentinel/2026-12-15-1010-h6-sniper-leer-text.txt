@@ -1,0 +1,25 @@
+AHSentinel 0.65.732 – H6 SNIPER-LEER-TEXT (Live-Prüfung 699) – umgesetzt, zur Prüfung
+Zeit 10:10 (Europe/Zurich, 15.12.). Sicherheits-Wecker (letzter AHS-Commit 08:59, > 30 Min.). Auf 0.65.731 aufgebaut. Zip md5 e048b68d. addon_check OK (mit lupa).
+Nur announce/. Datei-Abgleich gegen 731 (diff der entpackten Zips): Sniper.lua, Locale.lua + 9 Locale_*.lua (je 2 neue Zeilen), AHAnalyzerPro (nur Version),
+ CHANGELOG EN/DE, toc. Buy, Seller, Books, Watcher, UI_Sniper unverändert. Kaufweg unverändert (nur der Text der Meldung).
+URSACHE (belegt): Sniper.lua 1181/1187 (Stand 731, ButtonStateRaw "none") und 4285 (OnTriggerInner, Klick ohne Treffer) gaben immer
+ L["Kein Angebot unter deinem Max – der Sniper sucht weiter"] zurück – ohne Blick auf Sniper an/aus oder Ziele. UI_Sniper 447–452 zeigt diesen Grund als Meldungszeile.
+UMSETZUNG (kleinster Diff, Reihenfolge des Befunds H1, H2, H3, H4, H6 …):
+ Sniper.lua 1166 neu Sn:NoHitTip(): keine Ziele (db.targets leer UND keine Prüf-Ziele des Wächters) -> L["Kein Ziel gesetzt"]; sonst Sniper aus (db.armed false)
+  und kein offenes Wächter-Ziel (HasExtraTargets, wie Sn:IsArmed) -> L["Sniper aus"]; sonst Text wie bisher. Billig: next() statt GetTargets (läuft im
+  Knopf-Takt 0,1 s, T458-EIGEN). Aufrufer: 1190, 1196 (statt fester Text), 4294 (Klick ohne Treffer). Zustand/Farbe/Kauf unverändert ("none").
+ Mit Wächter-Ziel bei Sniper aus bleibt der alte Text (der Wächter sucht ja weiter).
+ Neue Texte in 12 Sprachen: "Kein Ziel gesetzt" / "Sniper aus" (deDE Schlüssel; enUS/enGB "No target set"/"Sniper off"; es "Ningún objetivo fijado"/"Sniper
+  desactivado"; fr "Aucune cible définie"/"Sniper désactivé"; it "Nessun obiettivo impostato"/"Sniper disattivato"; ko "설정된 목표 없음"/"스나이퍼 꺼짐";
+  pt "Nenhum alvo definido"/"Sniper desligado"; ru "Цель не задана"/"Снайпер выключен"; zhCN "未设定目标"/"狙击已关闭"; zhTW "未設定目標"/"狙擊已關閉") –
+  Wortwahl wie die bestehenden "Ziel gesetzt: " / "Sniper-Modus: AUS" je Sprache.
+TESTS (Lua 5.1, eigener Lauf):
+ NEU s733_sniper_leer_text (16 Prüfungen): (a) keine Ziele -> Knopf, Klick, Meldungszeile "Kein Ziel gesetzt" (auch Sniper an ohne Ziel), (b) Ziel, Sniper aus
+  -> "Sniper aus", (c) Sniper an, sucht, kein Angebot unter Max -> Text wie bisher; kein Kauf, kein Lua-Fehler. 732: PASS in allen 12 Sprachen.
+  Gegenprobe 731 (deDE, enUS): FAIL 7 (genau (a), (a2), (b)); (c) grün wie erwartet.
+ Angepasst s208_buy_button: prüfte "sucht weiter" beim Klick OHNE Ziel – das ist genau der ersetzte Text. Jetzt Vergleich mit L["Kein Ziel gesetzt"] (genauer als
+  vorher find), "keine Suche" unverändert. deDE PASS 26/26 (enUS/zhCN je 2 rote deutsche Kauftext-Prüfungen – auf 731 genauso, s208 läuft nur deDE).
+ Abnehmer/Gold: 135 Szenarien (alle Kauf/Sniper/Wächter/Budget/Einkauf/DE-Kauf-Szenarien + smoke_all + s42) PASS 135/135. s42 in 12 Sprachen PASS.
+ In-Game-Prüfungen (TestRoutine/SniperTest) lesen den alten Text nicht (T923 nutzt einen anderen Schlüssel).
+IM SPIEL zu testen: Sniper-Reiter, AH offen: ohne Ziel -> "Kein Ziel gesetzt"; mit Ziel, Sniper aus -> "Sniper aus"; Sniper an, kein Angebot -> wie bisher.
+NÄCHSTER PUNKT (Reihenfolge Befund 699): H7 Meldung "Einmal gesucht – Sniper ist aus, sucht nicht weiter", dann H5, H8, H10; danach H14–H19, H24–H28.
