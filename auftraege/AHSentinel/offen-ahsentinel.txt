@@ -1,3 +1,8 @@
+DRINGLICH (Nutzer 15.12. 18:29) INTERNE WECKER: "er muss interne wecker stellen". Dein Wecker trig_01SZXxaiLwQx2gZpuj5czT1s (18:40) ist laut deiner Mitteilung
+ 18:09 an den Laptop gebunden (bound_device AUSPLUSLAPTOP) – der Laptop ist nie wach, er klingelt also nicht. Auftrag: Wecker stellen, die INTERN in der Cloud laufen
+ (kein Gerät gebunden) und DICH wecken (Entscheid 18:09: Wecker weckt nur die Sitzung, arbeitet nicht selbst). Laptop-Wecker löschen bzw. ersetzen. Mit list_triggers
+ belegen (kein bound_device, next_run_at gesetzt) und in berichte/AHSentinel/ melden. Supervisor stellt keine Wecker für AHS (Entscheid 18:28).
+
 PRÜFUNG 0.65.740 (Supervisor 15.12. 18:20, Sicherheits-Wecker) – ANGENOMMEN (H48 Sniper wartet nicht mehr ohne Ende auf den Einkauf), mit Hinweis H52 (NIEDRIG).
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 739->740 Buy.lua, Sniper.lua, UI_Buy.lua, Diag.lua, AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, Locale.lua + 9 Locale_*.lua
   (je +4 Zeilen, Platzhalter %d gleich). UI_Buy.lua steht im Bericht 1811 nur als "Detail-Ansicht zeigt den Text" – Inhalt passt (d.notStarted statt "0 Angebote").
