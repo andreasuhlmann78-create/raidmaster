@@ -1,3 +1,21 @@
+PRÜFUNG 0.65.716 (Supervisor 15.12. 02:17, Sicherheits-Wecker) – ANGENOMMEN (H38, T647 nach Freigabe). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 715->716 Tooltip.lua (1 Stelle), AHAnalyzerPro (nur Version), Locale + 9 Locale_*, CHANGELOG EN/DE, toc –
+  genau wie im Bericht. Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 cfc73469 wie berichtet.
+  addon_check OK (diesmal mit Lua-Syntaxprüfung, lupa).
+ H38 Zeile für Zeile: Tooltip.lua 673–678 – "eigen" -> L["eigener Scan"]; alle anderen Quellen nur das Label. Fremd:SourceLabel (Fremd.lua 384–400) für alle
+  Rückgaben von MarketValueBlend (eigen/gehirn/gemischt/ahledger/start, Fremd.lua 343–378) nachgelesen: ahledger/gemischt ohne Entwicklermodus "Marktwert (mit Hilfe
+  von AHledger)", start "Startwert (Stand …)", gehirn ohne Entwicklermodus "Marktwert" (Entscheid 05.12. 19:33). Unbekannte Quelle -> Label "Marktwert (Median 14
+  Tage)", keine Quelle. Roher Schlüssel nur bei A:IsDev() in Klammern. 2 neue Texte in allen 10 Locale-Dateien (enUS "own scan"; frFR " : ", zhCN/zhTW "："). Nur Anzeige.
+ T647 (Freigabe 01:33) – Bedingungen erfüllt: (1) s272 SIM_ONLY "auto:H T647" mit Kommentar (Grund + Freigabe); (2) s727 = Aufbau 1:1 wie T647 in TestRoutine.lua
+  12052–12082 (5000 Items, Job "t373b", Grenzen Schritt ≤ 8 ms / Bild ≤ 16 ms); (3) Verdacht Speicherbereinigung bleibt "zu messen". Addon-Code dafür unverändert.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, AHAnalyzerPro f4ddae0): s726 auf 716 PASS 23/23, auf 715 FAIL 7 (Gegenprobe, genau die H38-Prüfungen); s727 PASS 5/5
+  (Bild 6,0 ms, kein Schritt über 2 ms erfasst = Erfassungsschwelle T126_STEP_MS); s42 PASS 8/8 – wie berichtet.
+ Spieler-Notizen (Entwurf 0110, ergänzt 5a4e16c): beide Ergänzungen der Vorprüfung drin (Budget "auch aufgefülltes", Preisquelle-Satz), Version 0.65.716. Endprüfung beim
+  RELEASE-KANDIDATEN (voller Lauf auf 716 inkl. s272 und s727 grün).
+ Im Spiel bestätigen (Prüfer 15.12.): offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.716.
+ Keine offene FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT. Kein CurseForge-Release, keine neue Spieler-Meldung, keine neuen Spieltest-Berichte.
+ NÄCHSTER PUNKT: RELEASE-KANDIDAT 0.65.716 (voller Lauf läuft laut Bericht). Danach H36, H37, H35. AHS still: nein (letzter Commit 01:58).
+
 PRÜFUNG 0.65.715 + H33 (Test) (Supervisor 15.12. 01:33, Sicherheits-Wecker) – ANGENOMMEN (H31-Messbefehl, H33). Neu: H38 (MITTEL, vor dem Release). FREIGABE SUPERVISOR auf FRAGE T647.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 714->715 Tooltip.lua, AHAnalyzerPro (Befehl, Gruppe, Version), Locale + 9 Locale_*, CHANGELOG EN/DE, toc –
   genau wie im Bericht. Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 a1cb4c58 wie berichtet.

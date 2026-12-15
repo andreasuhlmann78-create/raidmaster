@@ -39,6 +39,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H31 Preisquelle: im Chat "/ahs preisquelle" mit Maus über einem Trank (z. B. ein neuer Trank/Elixier) bzw. "/ahs preisquelle <Item-Link>" -> Zeilen: günstigstes
    Angebot aus dem eigenen Scan mit Stück und Alter, Marktwert mit Quelle, letzter Scan, Schnell-Vollscan. Alter mit dem Tooltip vergleichen (gleich?). Ohne Angabe
    und ohne Maus -> Hinweis. Gold/Preise ändern sich dabei nicht. Bild bitte (Quelle-Wörter werden mit H38 noch übersetzt).
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.716 (Supervisor 15.12. 02:17, Code geprüft):
+  H38 Preisquelle in Worten: "/ahs preisquelle" über einem Item mit eigenem Scan -> "Quelle: eigener Scan"; über einem Item mit AHledger-Wert -> nur "Marktwert
+   (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
+   ("source: own scan"). Bild bitte.
 
 
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).
