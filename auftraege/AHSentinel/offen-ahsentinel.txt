@@ -1,3 +1,28 @@
+PRÜFUNG 0.65.725 (Supervisor 15.12. 07:57, AHS-Nachtprüfung) – ANGENOMMEN (H39 Teil 5: T778). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 724->725 TestRoutine.lua (nur Prüfung T778, Zeile 19529), AHAnalyzerPro (nur Version), CHANGELOG EN/DE,
+  toc – genau wie im Bericht 0750. Kein Addon-Weg: Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua und alle Locale UNVERÄNDERT (Kaufweg, Sn:PriceOK unberührt).
+  md5 19221433 wie berichtet. addon_check OK.
+ T778 Zeile für Zeile: Bezeichnung = Text bis zum ersten ":" bzw. "：", Leerstellen am Ende weg, Vergleich weiter GENAU mit L["Ruhemodus"] – nicht abgeschwächt.
+  Nachgeprüft an allen 10 Locale (Zeile 2840/2843): fr "Mode silencieux : …" -> "Mode silencieux", zh "安静模式：…"/"安靜模式：…" -> passt, de/es/it/pt/ru/ko
+  wie vorher. tostring(gsub(...)) nimmt nur den ersten Rückgabewert – richtig.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, s42 TR_DUMP): frFR auf 724 T778 rot, auf 725 GANZ grün; zhCN/zhTW ohne T778 (Rest T248, T435, T706, T709, T714, T753);
+  koKR T435 · ruRU T378 · deDE/enUS/esES PASS – deckt sich mit Bericht.
+ Hinweis (kein Befund): Kommentar TestRoutine 19529 nennt frFR "Mode calme" – die Übersetzung heisst "Mode silencieux" (nur Kommentar, bei Gelegenheit richtigstellen).
+ Im Spiel: nur Selbsttest (/ahs test).
+
+PRÜFUNG 0.65.724 (Supervisor 15.12. 07:57, AHS-Nachtprüfung) – ANGENOMMEN (H39 Teil 4: T940). Kein neuer Befund.
+ Datei-Abgleich (cmp): 723->724 TestRoutine.lua (nur Prüfung T940, Zeile 21980–21985), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – wie im Bericht 0738.
+  Kaufweg-Dateien und alle Locale UNVERÄNDERT. md5 0f59307d wie berichtet. addon_check OK.
+ T940 Zeile für Zeile: genau EINE Zeile mit TT:DEValueLabel() (Tooltip.lua 833 = L["Entzauberwert (nach %d %% Gebühr)"], dieselbe Funktion schreibt die Zeile in
+  Tooltip.lua 840/844/853) UND Kurzform L["Entzauberwert"] höchstens 1×; Gewinn- und Rechnungsprüfung unverändert. CountPlain mit find(...,1,true) nötig, weil die
+  Bezeichnung "%" enthält – richtig. TT ist im Block lokal (A.Tooltip). Strenger für doppelte Hauptzeilen; Kurzform-Grenze ≤1 statt ==1 ist nötig, weil sie in
+  esES/ptBR/frFR/itIT/ruRU kein Teil der langen Bezeichnung ist – keine Abschwächung des Geprüften (die Zeile selbst muss genau 1× da sein).
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, s42 TR_DUMP, alle 11 Sprachen auf 723 und 724): T940 rot auf 723 in esES, esMX, ptBR, itIT, ruRU UND frFR – auf 724 in
+  keiner Sprache. 724: deDE/enUS/esES/esMX/itIT/ptBR PASS · frFR T778 · ruRU T378 · koKR T435 · zhCN/zhTW T248, T435, T706, T709, T714, T753, T778 – wie Bericht.
+ Hinweis (kein Befund): CHANGELOG/Announce 724 nennt Spanisch, Portugiesisch, Italienisch, Russisch – Französisch fehlt (war auf 723 auch rot).
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT in 0738/0750. Keine neuen Spieltest-Berichte. NÄCHSTER PUNKT: 726 T248, 727 T435, 728 T378, 729 zh-Wörter, T753;
+  dann H37c. AHS still: nein (letzter AHS-Commit 07:51).
+
 PRÜFUNG 0.65.723 (Supervisor 15.12. 07:36, Sicherheits-Wecker) – ANGENOMMEN (H39 Teil 3: T920). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 722->723 TestRoutine.lua (nur Prüfung T920), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – genau wie
   im Bericht 0712. Kein Addon-Weg: Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Tooltip.lua und alle Locale UNVERÄNDERT (Kaufweg, Sn:PriceOK unberührt).
