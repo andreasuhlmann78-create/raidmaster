@@ -1,3 +1,26 @@
+PRÜFUNG 0.65.723 (Supervisor 15.12. 07:36, Sicherheits-Wecker) – ANGENOMMEN (H39 Teil 3: T920). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 722->723 TestRoutine.lua (nur Prüfung T920), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – genau wie
+  im Bericht 0712. Kein Addon-Weg: Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Tooltip.lua und alle Locale UNVERÄNDERT (Kaufweg, Sn:PriceOK unberührt).
+  md5 c6efdbf7 wie berichtet. addon_check OK.
+ T920 Zeile für Zeile: (a) noVendor nimmt nur den GANZEN Text L["Händlerpreis"] heraus, danach dieselbe Suche wie vorher (L["Preis"].." ", L["Verkaufen:"], L["Marktwert"]).
+  In keiner Sprache ist L["Händlerpreis"] = L["Preis"] oder steckt in einer AH-Zeile (geprüft alle 10 Locale) – eine echte AH-Zeile im gebundenen Tooltip wird weiter
+  gefunden (Marktwert-Suche ohne Leerstelle unberührt, fängt auch zh "市场价（…）"). Nicht abgeschwächt. (b) Gegenprobe zusätzlich über L["Marktwert (Median 14 Tage)"]
+  = echte Kopf-Zeile des Marktwerts (zh ohne Leerstelle) – richtig.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, s42 mit TR_DUMP, alle 11 Sprachen auf 721/722/723): T920 rot auf 722 in esES, esMX, ptBR, itIT, ruRU, zhCN, zhTW UND frFR
+  ("Prix marchand" enthält "Prix ") – auf 723 in keiner Sprache mehr. deDE/enUS s42 PASS. smoke_all deDE/zhCN PASS 52/52.
+  Stand s42 auf 723 (gemessen, deckt sich mit Bericht): esES/esMX/itIT/ptBR T940 · frFR T778, T940 · ruRU T378, T940 · koKR T435 · zhCN/zhTW T248, T435, T706, T709,
+  T714, T753, T778.
+ Hinweis (kein Befund): Bericht 0712 nennt frFR bei T920-"vorher" nicht und bei 0721 stand frFR "nur T778" (gekürzte Liste) – frFR hatte auch T920/T940; Ergebnis stimmt.
+ Im Spiel: nur Selbsttest (/ahs test) – kein eigener Spieltest nötig.
+
+PRÜFUNG 0.65.722 (Supervisor 15.12. 07:36, Sicherheits-Wecker) – ANGENOMMEN (H39 Teil 2: T218). Kein neuer Befund.
+ Datei-Abgleich: 721->722 TestRoutine.lua (nur Prüfung T218), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – wie im Bericht 0649. Kein Addon-Weg, Kaufweg-Dateien
+  UNVERÄNDERT. md5 62070806 wie berichtet. addon_check: einziger FEHLER "niedriger als 0.65.723" (nur weil 723 schon da ist) – sonst OK.
+ T218: Zeit-Teil = Text nach %s aus derselben Übersetzung, mit 10 formatiert – nachgerechnet für alle 10 Übersetzungen: " zum Kaufen (10 s)", " again to buy (10 s)",
+  " 한 번 더 (10초)", " для покупки (10 с)", " 购买（10 秒）", " 購買（10 秒）" … – passt zu Sniper.lua 5221 (string.format(L[...], Taste, left)). Strenger als vorher
+  (ganzer Rest statt "10 s"). Tests: T218 rot auf 721 in koKR, ruRU, zhCN; auf 722 in keiner Sprache.
+ NÄCHSTER PUNKT: H39 T940, dann T778, T435, T248, T378, zh-Rest; dann H37c. Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT. AHS still: nein (letzter Commit 07:12).
+
 PRÜFUNG 0.65.721 (Supervisor 15.12. 06:49, AHS-Nachtprüfung) – ANGENOMMEN (H39 Teil 1: T215). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 720->721 Locale_frFR/itIT/ruRU (je genau Zeile 1652), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc –
   genau wie im Bericht 0636. Kein Programmcode: Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT (Kaufweg, Sn:PriceOK unberührt). md5 02224c14 wie
