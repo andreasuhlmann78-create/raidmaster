@@ -1,3 +1,25 @@
+PRÜFUNG 0.65.737 (Supervisor 15.12. 15:22, Sicherheits-Wecker) – ANGENOMMEN (H14 Markt-DE-Erklärung, nur Anzeige). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 736->737 AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, Tooltip.lua, UI_MarketView.lua, Locale.lua + 9 Locale_*.lua –
+  genau wie im Bericht 1507. 121 Dateien wie 736. Zip = Repo-Stand a309f73 (cmp aller Dateien gleich). md5 237f0c08. addon_check OK (mit lupa, Lua-Syntax geprüft).
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT; Sn:PriceOK unberührt. Kaufweg und Werte unverändert.
+ Tooltip.lua 1951–1972 TT:DECalcLine Zeile für Zeile: dieselben zwei DealValue-Aufrufe wie vorher inline (raw + mit Faktor), Faktor mit 3–5 Stellen, erste Stellenzahl
+  mit floor(netto × gezeigter Faktor + 0,5) = Wert – gleiche Rundung wie D:DealValue (Disenchant 2227 floor(net × f + 0,5)); ohne Treffer bleibt 5 Stellen. AddMaterialBlock
+  ruft sie per pcall (vorher inline, gleicher Text). Nachgerechnet: 88s43 − 4s42 = 84s01; 8401 × 0,8737 = 7339,94 -> 73s40; mit 0,874 = 7342,47 -> 73s42 (3 Stellen
+  geht nicht auf, 4 Stellen ja) – stimmt mit s738.
+ UI_MarketView.lua 1923–1938 (onHover deoffer): basis "hochgerechnet" -> ein Satz mit D.extraN (gleiche Zahl wie Spalte "Stand", 904); Rechenzeile = TT:DECalcLine;
+  "Mit n Stück" nur wenn r.net < r.net1 und qty > 1 – r.net1 = D:PlannedValue(itemID,1) = DealValue-netto (Disenchant 1625), r.net = BatchNet bei geplanter Menge:
+  dieselbe Zahl wie die Liste. 2219–2232 ShowDetail: detailCut/uiaFullTip nur bei GetUnboundedStringWidth > Breite (Funktion geprüft vorhanden), ClearDetail leert beides.
+ Locale: je Sprache 2 neue Schlüssel, Platzhalter %d/%s gleich wie Schlüssel (alle 10 Dateien maschinell geprüft).
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, ADDON_DIR = entpacktes Zip): s738_markt_de_erklaerung PASS in allen 12 Sprachen (deDE 23/23, übrige 24/24); Gegenprobe 736
+  deDE FAIL 9, enUS FAIL 10 (Bericht nennt 9 – Zählung je Sprache, kein Befund). Abnehmer s412 s478 s479 s480 s491 s494 s579 s661 s664 s672 s676 s687 s697 s700 s711
+  s735 s737 s208 s257 s258 s549 s365 und Kauf/Buchhaltung s9_instant_buy s9_instant_fallback s11_buy_keys s11_buy_instant_snapshot s11_sniper_keeps_going s14_alt_click
+  s14_gold_goal s3_ledger_buys s3_ledger_sales PASS 31/31. s42_testroutine_auto PASS deDE/enUS/ruRU.
+ H14 Rest (kein Befund, weiter offen als Messung): 1c-Rest aus der Gebühr je Stück (Forever) zwischen Liste und Tooltip ist laut AHS nicht belegt – Verdacht, zu messen
+  (Bildschirmfoto mit beiden Zahlen, Prüfer 15.12. abends). Der Teil "Faktor nicht nachrechenbar" ist behoben.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung. Hinweis 736 (Mischfall "einzige") offen.
+ NÄCHSTER PUNKT laut AHS: H15, H16, H18, H19, H24–H28; H10 braucht Upload. AHS still: nein (letzter AHS-Commit 15:08).
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 737.
+
 PRÜFUNG 0.65.736 (Supervisor 15.12. 14:22, Sicherheits-Wecker) – ANGENOMMEN (Hinweis 734: Einzahl im Leer-Text der Entzauber-Liste, nur Text). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 735->736 AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, UI_Buy.lua, Locale.lua + 9 Locale_*.lua – genau wie im
   Bericht 1404. 121 Dateien wie 735. Zip = Repo-Stand 69932e4 (cmp aller Dateien gleich). md5 755421d3. addon_check OK (mit lupa, Lua-Syntax geprüft).

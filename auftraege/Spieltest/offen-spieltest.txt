@@ -47,6 +47,12 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.737 (Supervisor 15.12. 15:22, Code geprüft):
+  H14 Markt-Erklärung (0.65.737): Markt › Entzaubern, Maus auf eine Zeile. Im Tooltip steht jetzt "Materialien … − Gebühren … = … × Faktor … = …" – mit dem Taschenrechner
+   nachrechnen, muss genau den Wert ergeben. Bei einer Zeile "hochgerechnet": EIN Satz "Ausbeute aus der Tabelle dieser Gruppe …, mal Faktor aus n eigenen Entzauberungen",
+   kein zweiter widersprüchlicher Satz. Bei Menge > 1 evtl. "Mit n Stück: Wert … je Teil" = gleiche Zahl wie in der Liste. Rechts in den Details: zu lange Zeilen ganz im
+   Tooltip der Details. Wenn Liste und Tooltip um 1c abweichen: Bild mit beiden Zahlen (Messung Gebühr-Rundung). Bild bitte.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.736 (Supervisor 15.12. 14:22, Code geprüft):
   Einzahl Entzauber-Liste (0.65.736): Einkauf, Rüstung grün suchen, Entzauber-Liste öffnen. Ist genau 1 lohnendes Teil da und liegt es ausserhalb der Itemstufe
    in den Suchfeldern -> Text "Das einzige lohnende Teil liegt ausserhalb der Itemstufe …" (keine "1"). Bei mehreren Teilen weiter "Alle n lohnenden Teile …".
