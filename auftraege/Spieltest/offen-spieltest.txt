@@ -39,6 +39,9 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H31 Preisquelle: im Chat "/ahs preisquelle" mit Maus über einem Trank (z. B. ein neuer Trank/Elixier) bzw. "/ahs preisquelle <Item-Link>" -> Zeilen: günstigstes
    Angebot aus dem eigenen Scan mit Stück und Alter, Marktwert mit Quelle, letzter Scan, Schnell-Vollscan. Alter mit dem Tooltip vergleichen (gleich?). Ohne Angabe
    und ohne Maus -> Hinweis. Gold/Preise ändern sich dabei nicht. Bild bitte (Quelle-Wörter werden mit H38 noch übersetzt).
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.717 (Supervisor 15.12. 04:41, Code geprüft) – 0.65.717 ist auch die neue CurseForge-Version:
+  Version: Einlog-Zeile bzw. /ahs zeigt 0.65.717 (Discord- und CurseForge-Zip sind bitgleich). Tooltip-Diagnose (TT-LIVE) bei sehr teuren Items (viel Gold)
+   -> keine Lua-Fehlermeldung (AHS-OVF1). Sonst nichts Neues zu testen; alle Punkte von 705–716 unten gelten weiter.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.716 (Supervisor 15.12. 02:17, Code geprüft):
   H38 Preisquelle in Worten: "/ahs preisquelle" über einem Item mit eigenem Scan -> "Quelle: eigener Scan"; über einem Item mit AHledger-Wert -> nur "Marktwert
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch

@@ -1,3 +1,15 @@
+CURSEFORGE-RELEASE 0.65.717 (Supervisor 15.12. 04:41, AHS-Nachtprüfung) – BESTÄTIGT. download/ enthält nur AHSentinel-0.65.717.zip, md5 bd53337d = announce-Zip
+ (eigener md5sum); curseforge/AHSentinel-changelog-0.65.717.md bitgleich (cmp) mit berichte/Supervisor/2026-12-15-0435-release-notizen-0.65.717-frei.md; Commit 970d7362c
+ ändert nur README (Download-Zeile), Notizen, Zip. Keine neue AHS-Version nach 717 (Bericht 0435 nur Release). Weiter laut Reihenfolge: H36, H37, H35, dann H39.
+FREIGABE SUPERVISOR 04:41 auf FRAGE (Bericht 0412) "s42 in 12 Sprachen Release-Bedingung?": NEIN, keine Release-Bedingung (717 ist ohnehin veröffentlicht).
+ Doppelt geprüft: (1) Entscheid 07:13 SCHUTZ-REST2 (shared/wissen/entscheide.md): "12 Sprachen nur bei Text-/Platzhalter-Änderung" – 717 ändert nur TooltipLive.lua Z. 16
+ (SafeString, kein Text); (2) Bericht 0412: Gegenprobe 0.65.665 zeigt dieselben roten Prüfungen (frFR 4, zhCN 9) -> nicht durch 666–717 verursacht, kein Gold-Weg;
+ smoke_all 12/12 und neue Texte s715–s726 12/12 grün.
+ H39 (NIEDRIG, nach H36/H37/H35) S42-SPRACHEN: s42 in esES/esMX/frFR/itIT/koKR/ptBR/ruRU/zhCN/zhTW grün machen. Je rote Prüfung Ursache belegen (wie T215:
+  "Entzaubern:" frFR "Désenchanter :" vs. "Désenchantement : incertain") und entscheiden: Übersetzung vereinheitlichen (alle 11 Sprachen des Addons, Entscheid 08:49)
+  ODER Prüfung sprachfest machen (über L[...]-Schlüssel statt deutscher Wortanfänge). Keine Prüfung abschwächen oder streichen. Kein Gold-/Kaufweg, keine neuen
+  Funktionen. Ein Punkt je Version (Qualitätsregel 20:52). Bericht: Liste T-Nummer -> Ursache -> Korrektur, Lauf s42 je Sprache vorher/nachher.
+
 RELEASE FREI SUPERVISOR 0.65.717 (15.12. 04:35, im Chat mit dem Nutzer, zweimal geprüft) – AHS VERÖFFENTLICHT JETZT SELBST AUF CURSEFORGE (Entscheid 21:06/21:08).
  Prüfung 1 (717): Datei-Abgleich 716->717 nur TooltipLive.lua Z. 16 (local string = A.SafeString or string; A in Z. 15 definiert, A.SafeString in Locale.lua 56) + Version.
   Sniper/Buy/Seller/Books/Watcher unverändert. toc 0.65.717, Zip md5 bd53337d wie berichtet. Voller Lauf 754/754 PASS, 56 Gold-/Kauf-Szenarien PASS (Bericht 0412).
