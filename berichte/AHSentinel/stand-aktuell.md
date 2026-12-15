@@ -1,6 +1,7 @@
-# Stand 15.12.2026 20:32 · Version 0.65.746 veröffentlicht (H50 (a) Meine Auktionen, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 20:55 · Version 0.65.747 veröffentlicht (H49 (3) Ausbeute umbuchen + H53, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 746 = H50 (a) Meine Auktionen: Gewinn beim Verkauf (BK:UnitCost, noProfit). Bericht 2026-12-15-2033-h50a-meine-auktionen.txt, zur Prüfung.
+- 747 = H49 (3) Befehl /ahs fehlbestand ausbeute (Vorschau/übernehmen/zurück) + H53. Bericht 2026-12-15-2055-h49-ausbeute-umbuchen.txt, zur Prüfung.
+- 746 angenommen 20:44, neu H54 (NIEDRIG, 1c Gewinn beim Verkauf).
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 - 745 = H49 (1)(2)(4) volle Umbuchung beim Entzaubern (dey.amt 0, dey.lk). Bericht 2026-12-15-2010-h49-volle-umbuchung.txt; FRAGE Reparatur (3).
 - 744 = H43 (Salvager-Zurück nur letzter Lauf, e.bkRun/db.deBuffSeq). Bericht 2026-12-15-1954-h43-salvager-zurueck.txt, zur Prüfung; FRAGE ältere ohne Nummer.
@@ -11,7 +12,7 @@
 - 740 = H48 (letzter Cloud-Lauf 17:52), angenommen 18:20. 732–739 aus Cloud-Läufen, angenommen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H49 DE-Umbuchung Kosten, H50 Meine Auktionen, H51 Post-Abholen, H42, H44, H45, H46, H52.
+2. H50 (b) (c) + H54, H51 Post-Abholen, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
@@ -22,8 +23,9 @@
 - 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
 - 15.12. 18:09: Cloud-Wecker AHS-Arbeit (:22) und AHS-Arbeit Sicherheit (:52) aus – Wecker soll nur die Sitzung wecken.
 ## Wichtig zu wissen
-- Wecker: "AHS Wecker 30 Min." trig_01BqB7CzyTRo4xdC2osWCwg8, "AHS Wecker 60 Min." trig_011GVeVyCxyMB8g3Z7Jxexj6 (send_later in diese Sitzung,
+- Wecker: "AHS Wecker 30 Min." trig_01Nib11duvJT3p1EimGjP3gQ, "AHS Wecker 60 Min." trig_017UhmusXoapAdiX2cQCwUc5 (send_later in diese Sitzung,
   an AUSPLUSLAPTOP gebunden, feuern trotzdem – belegt 18:40:33 SUCCEEDED). Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
+- 747: Books DeyScan (dey->de über Figur+Teil+Zeit, Probe Einstand−Σm3 = −amt), DEYieldPreview/Apply/Undo, db.deyRepBackup; UI_Ledger H53. s748 neu.
 - 746: UI_Auctions p.SaleGain + noProfit, UI_Main cfg.noProfit, Tooltip AddProfitLine noProfit, Books BK:UnitCost. s747 neu.
 - 745: Books.lua OnDisenchant allPriced (w = Netto × Stück, Rest aufs grösste); TestRoutine T784 neu. s746 neu.
 - 744: Disenchant.lua BuffRunsOpen/BuffLastRun/BuffRunName, BuffApply(print, retry, run), BuffUndo letzter Lauf. s745 neu.
