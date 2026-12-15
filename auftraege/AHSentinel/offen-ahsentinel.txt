@@ -1,3 +1,11 @@
+H49 (HOCH – Buchhaltung/Gold) ENTZAUBERN-UMBUCHUNG VERLIERT KOSTEN: Daten 15.12. 17:43–17:48 (0.65.738/739, 73× Entzaubern mit Salvager):
+ Books de-Einträge Kosten 1757819c (= Kaufpreise laut Ledger, stimmt), Material-Kostenbasis (books[16204/16203/14344].c, = Summe m[3]) aber nur 1291206c.
+ Differenz 466613c = Summe dey.amt (dey.ex Summe 2465105). Material-Wert dv = 1940169c > Kosten – trotzdem sofort −46g66 gebucht. Laut
+ shared/wissen/buchhaltung.md ist Entzaubern eine UMBUCHUNG: volle Kosten des Items gehen auf die Materialien, Gewinn/Verlust erst beim Verkauf.
+ Auftrag: (1) Herkunft von m[3] und dey.amt belegen (welcher Preis, welche Regel); (2) Kosten vollständig umbuchen (Summe m[3] = cost je Eintrag,
+ auf 1c, Rundungsrest auf das teuerste Material); (3) Bestand reparieren: betroffene Einträge seit Einführung nachrechnen (Sicherung vorher);
+ (4) Test: 1 Item 23680c -> 4 Essenzen: Summe Material-Kosten = 23680c; Gegenprobe 739 rot. Anzeigen (Gewinn heute, Kasse) danach gegen Gold prüfen.
+
 H48 (HÖCHSTE STUFE mit H40 – "Sniper hängt") SNIPER WARTET OHNE ENDE AUF DEN EINKAUF: Bilder des Nutzers 15.12. 17:27–17:28 (0.65.738, 1 Ziel Arkane Robe, Sniper AN):
  Kopf "1 Ziel aktiv · wartet: Einkauf sucht · zuletzt vor 32 s / 38 s / 42 s / 46 s: 0 Treffer", Liste leer, "Ruhemodus: 1 Aufgaben pausiert" – keine Einkauf-Suche
  sichtbar. Code 738: Sniper wartet, solange B:Blocks() (Buy.lua 270: search ~= nil OR wanted ~= nil OR pending ~= nil). B.wanted wird gesetzt (Buy.lua 365/403/422/

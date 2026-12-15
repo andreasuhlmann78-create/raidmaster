@@ -7,6 +7,8 @@ Quelle: Daten-Repo (Lieferung 17:50), deLog des Nutzers, Buchhaltung (Books, bt=
 - Staub-Menge: 2:10 · 3:7 · 4:14 · 5:12 · 6:10 (Schnitt 4,09). Essenz: 2:5 · 3:8 · 4:4 (Schnitt 2,94). Splitter immer 1.
 - Bestätigt erneut: Obergrenze mit Buff +1 (Staub bis 6, Essenz bis 4); nichts darüber.
 - Summe: 217 Staub, 50 Essenz, 3 Splitter. Stimmt mit Books (q = dn = 217/50/3).
-- Kosten (Books c): 21g23s92 + 104g20s92 + 3g67s22 = 129g12s06 (= 1g76s88 je Item).
-- AHS-Wert (Books dv): 31g11s78 + 157g44s00 + 5g45s91 = 194g01s69 -> +64g89s63 vor Auktionsgebühr. Verdacht, zu messen: Verkaufserlös nach Gebühr.
+- KORREKTUR 18:05 (Nutzer: "viel mehr ausgegeben"): Einkauf laut Ledger 75 Käufe (Sniper) = 180g51s80; davon 73 entzaubert
+  (Books de: 175g78s19), 2× 13867 noch im Lager. Material-Kostenbasis in Books nur 129g12s06 – Differenz 46g66s13 = Summe "dey amt"
+  (−466613). AHS bucht beim Entzaubern sofort −46g66 Verlust, obwohl der AHS-Wert der Materialien (dv) 194g01s69 > Kosten ist.
+- Ergebnis richtig gerechnet: 175g78s19 Kosten -> 194g01s69 AHS-Wert = +18g23s50 vor Auktionsgebühr (Verdacht, zu messen: Erlös).
 - Hinweis: deLog ist voll (2000) – ältere Einträge fallen bei jedem neuen heraus (bekannt, siehe H43/Tageswechsel).
