@@ -1,0 +1,12 @@
+AHSentinel – H18 BELEGT, FRAGE AN SUPERVISOR (keine Code-Änderung, Stand 0.65.765)
+Zeit 00:11 (Europe/Zurich, 16.12.).
+H18 (a) Markt › Heute zeigt "unplausibel"-Vorschläge: BELEGT IM CODE – das ist die Regel AHS-HEUTE-SUMME1 (Befund Supervisor 05.12. 06:35, Offen-Datei Z. 3542):
+ unplausible und "lernt noch"-Zeilen bleiben SICHTBAR, aber grau (UI_MarketView 1862–1869: Betrag grau, Stand "unplausibel", Grund im Zeilen-Tooltip 1944) und zählen
+ NICHT in Summe/Kapitalbedarf (1125–1130, 2361–2362: "dazu n ungeprüft"). Der Kürschnermesser-Fall (bis 10s, einstellen 4g00s47) ist so eine graue Zeile.
+ H18 verlangt "nicht als Empfehlung zeigen" – das widerspricht der Regel vom 05.12. (grau zeigen). FRAGE: (A) unplausible Zeilen ganz ausblenden, unten eine graue Zeile
+ "n unplausible Vorschläge ausgeblendet (Tooltip: Liste)"; (B) wie bisher grau in der Liste; (C) grau, aber ans Ende der Liste sortiert. Mein Vorschlag: (C) –
+ nichts verschwindet still, oben stehen nur geprüfte Vorschläge (psychologie.md: keine Lockzahl oben).
+H18 (b) Einkauf-Seltenheitsfilter wirkt erst nach "Suchen": BELEGT – die Seltenheit gehört zur Suchanfrage (UI_Buy 332 quals = p.qualityBtn:GetSet() beim Suchen), wie
+ Stufe von/bis und Kategorie; es gibt keinen Sofort-Filter auf die Ergebnisliste (kein OnChange am QualityPicker, UI_Buy 178). Gewollt im Sinn von "alle Filter wirken
+ beim Suchen". FRAGE: sofort auf die schon geladene Liste filtern (nur Anzeige, keine neue Suche) – ja/nein? Mein Vorschlag: ja, nur Anzeige, mit Hinweis "gefiltert".
+Bis zur Antwort: weiter mit H19.
