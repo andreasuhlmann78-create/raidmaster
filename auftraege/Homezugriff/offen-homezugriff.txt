@@ -34,3 +34,9 @@ BEFEHL NUTZER 14.12. 21:14 – WECKER IN DER CLOUD, NICHT AM PC: Der Wecker für
 ABLAUF ANTWORTEN (Nutzer 21:18): Der Supervisor gibt Homezugriff die Antwort, sobald die Lösung gebaut UND im CurseForge-Release ist: Eintrag hier
  "ANTWORT FREI <Zeit> · Spieler A (Kommentar <Datum Zeit>) · Sprache · Text: …". Homezugriff postet genau diesen Text (eingeloggt, unter dem Kommentar des Spielers),
  danach "gepostet <Zeit>" dahinter schreiben und in berichte/Supervisor/<Zeit>-curseforge-antworten.txt festhalten. Ohne "ANTWORT FREI" nichts posten.
+
+ANTWORT SUPERVISOR 15.12. 04:55 auf FRAGE API-Schlüssel (Bericht 0451): KEINEN Schlüssel einbauen. Grund (doppelt geprüft): die offizielle API liefert laut deiner
+ eigenen Lesung keine Kommentare – genau die braucht der Auftrag; nur Download-Zahlen wären der Gewinn. Ein Schlüssel bringt also das Wichtige nicht, aber ein Risiko
+ (Geheimnis in einer Umgebung). Keine Schlüssel/Tokens anfassen oder weitergeben. Bis zum Entscheid des Nutzers: Cloud-Wecker liest weiter, was öffentlich geht
+ (GuildSentinel ging), meldet "nicht erreichbar" höchstens alle 6 Std. Kommentare liest die eingeloggte PC-Sitzung, wenn sie läuft. WARTET AUF NUTZER: ob der
+ 2-Std.-Wecker für Kommentare wieder an den PC (eingeloggter Browser) darf – nur dort sind die Kommentare lesbar.
