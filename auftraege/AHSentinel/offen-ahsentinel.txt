@@ -1,3 +1,33 @@
+FREIGABE SUPERVISOR 15.12. 23:16 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers) auf FRAGE AN SUPERVISOR 0.65.757 (H45 Live-Preis):
+ Variante (A). (1) SOFORT bauen (unabhängig von der Messung, ehrliche Anzeige): wartet die Tooltip-Anfrage (Seller:WaitReason), steht im Tooltip grau "Live-Preis wartet:
+  <Grund>" (z. B. Sniper-Ruhemodus) statt still "Scan vor x Std."; gilt auch für die Materialzeilen. Text in allen Locales. (2) Alte Tooltip-Anfragen aus der Hintergrund-
+  Liste werfen, sobald die Maus weg ist – ERST, wenn der Upload den Verdacht belegt (TT-LIVE: warteten > 0 im Ruhemodus, Antworten spät/fehlen; dafür zuerst H59), und NUR
+  Anfragen, die der Tooltip gestellt hat (Herkunft merken) – nie Material-Vorabruf beim AH-Öffnen, angeklickte Prüfungen oder andere Hintergrund-Prüfungen.
+ Begründung: Entscheid 08:38 (TT-LIVE1) gibt Sniper/Wächter/Einkauf Vorrang -> (B) und (C) würden den Sniper bremsen und brauchen den Nutzer (bleiben für ihn offen, er kann
+  ändern). (A) ändert keinen Kauf- oder Suchweg. Test: Ruhemodus -> Zeile "Live-Preis wartet: Sniper-Ruhemodus", kein Sniper-Halt; Gegenprobe 757.
+
+PRÜFUNG 0.65.756–0.65.759 (Supervisor 15.12. 23:16, Sicherheits-Wecker) – 756 (H44), 758 (H46 a), 759 (H46 b) ANGENOMMEN; 757 (H45 Schritt 1, Messung) ANGENOMMEN MIT BEFUND H59 (NIEDRIG, Messung).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner, 755/756 aus der Git-Geschichte): 755->756 Timing.lua, TestRoutine.lua; 756->757 Diag.lua, TooltipLive.lua; 757->758
+  UI_MarketView.lua; 758->759 Books.lua (nur Chat-Ausgabe), Locale + 9 Locale_* (1 Text) – je dazu AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Berichte 2244, 2255,
+  2302, 2309. Zip md5 089f8c79 / 2e969d8e / 5b2024b8 / 3677132b = Berichte. 759: alle 91 .lua = Repo AHAnalyzerPro 01fb896 (cmp). addon_check 756–759 je 0 FEHLER.
+  Buy.lua, Sniper.lua, Seller.lua, Watcher.lua UNVERÄNDERT; Books.lua nur Druckzweig in DEDoubleApply. Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ 756 Code Zeile für Zeile: TM:Signal (Timing 445–450) – Art "buy" ohne Aufkauf nur, wenn A:BestWay (AHAnalyzerPro 4796: Entzaubern netto / RealValue je 1 Stück, ChooseWay)
+  > sig.cur (je Stück); sonst nil "kein gewinn". Einziger Weg zum Signal (grep: Evaluate nur aus Signal, Signal nur aus InlineText/Tooltip 1703) -> wirkt überall.
+  Fall Bild nachgerechnet: 3s43 / 0,71 = 4s83 (Median der Stunde) – Beleg stimmt; bester Weg 3s27 < 3s43 -> keine Zeile. TestRoutine: nur Test-Helfer (BestWay im Test).
+ 757 Code: TL:Ask zählt Wartegrund (Seller:WaitReason, vorhanden Seller 437), TL:OnPrices zählt Antworten/Sekunden, TT-LIVE in NODEV_ORDER. Nur Messung, keine Suche geändert.
+ 758 Code: DEEmptyText -> "zuerst scannen" auch bei checked 0 und lastScanTime älter als FRESH_SECONDS (2 Std., AHAnalyzerPro 30; lastScanTime = Scan-START 5842 – während des
+  allerersten Scans steht deshalb schon "geprüft: 0", hinnehmbar). Vorhandener Text.
+ 759 Code: res.q = 0 und res.cost = 0 -> eine Zeile mit res.short; Sicherung nur bei next(backup.pos) (Books 2454) -> kein leerer Lauf. Text in allen 12 Sprachen (geprüft).
+ Eigene Gegenprobe (Supervisor, lua5.1, tests/wowsim Stand 01fb896, je mit UND ohne UI_REAL): s757 756 PASS 9/9, 755 FAIL 3; s758 757 PASS 8/8, 756 FAIL 4; s759 758 PASS 6/6,
+  757 FAIL 2; s760 759 PASS 9/9, 758 FAIL 2; alle vier auf 759 PASS.
+ H59 (NIEDRIG, Messung – belegt im Code): TL:Hover ersetzt self.hover bei JEDEM neuen gewünschten Item (TooltipLive 54–58), TL:OnPrices zählt Antworten nur für self.hover
+  (119–123). Kommt die Antwort erst, nachdem die Maus auf ein anderes Item ging (genau der Verdacht: ≥ 60 s im Ruhemodus), wird sie NIE gezählt -> "Antworten" zu klein,
+  "Ø s" nur aus schnellen Antworten – der Verdacht lässt sich so nicht messen. Auftrag: offene Tooltip-Anfragen je itemID mit Zeit merken (begrenzt, z. B. 50, alte nach
+  10 Min. weg), Antwort bei SELLER_CHANGED für JEDE offene Anfrage zählen (Ø und grösste Wartezeit, "noch offen n"). Test: Anfrage, Maus auf anderes Item, Antwort nach 70 s
+  -> Antworten 1, Ø 70; Gegenprobe 757 (0). Vor H45 Schritt 2.
+ FRAGE AN SUPERVISOR 757 beantwortet (Freigabe oben). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten. Keine neuen
+  Spieltest-Berichte, keine neue Spieler-Meldung (Homezugriff 22:51: nichts Neues). AHS still: nein (letzter Commit 23:09). Reihenfolge: H59 (klein), H45 (A)(1), H46 (c)–(e), H52, H58.
+
 PRÜFUNG 0.65.755 (Supervisor 15.12. 22:41, Wecker) – ANGENOMMEN MIT HINWEIS H58 (NIEDRIG, Verdacht, zu messen) (H42 Sniper-Formular: Merker auch beim getippten Namen).
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 754->755 nur UI_Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2228. Zip md5 c2431643,
   UI_Sniper.lua = Repo AHAnalyzerPro (cmp). addon_check OK. Buy.lua, Sniper.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt; Kaufweg nicht berührt.

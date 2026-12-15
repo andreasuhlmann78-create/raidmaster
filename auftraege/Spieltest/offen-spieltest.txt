@@ -60,6 +60,13 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.756–759 (Supervisor 15.12. 23:16, Code geprüft):
+  H44 (0.65.756): Item mit grünem "Jetzt günstig – kaufen" suchen (Tooltip im AH). Steht es da, muss Entzaubern oder Weiterverkauf im selben Tooltip MEHR bringen als der
+   Preis. Fall wie Barbarische Stoffhandschuhe (Weg unter dem Preis): KEINE grüne Zeile mehr. Bild bitte.
+  H45 (0.65.757, nur Messung): AH offen, Sniper AN, 10–20 Items in der AH-Liste/Tasche je 1–2 s überfahren; danach Upload OHNE Entwicklermodus (Zeile TT-LIVE: "warteten …",
+   "Antworten …"). Nichts kaufen nötig.
+  H46 (0.65.758–759): nach /reload VOR dem ersten Scan Markt › Entzaubern: Text "zuerst im Auktionshaus scannen" (nicht "geprüft: 0 Items"). "/ahs fehlbestand de
+   übernehmen", wenn nichts übernehmbar: genau EINE Zeile "nichts zu übernehmen (n Stück nicht im Bestand)".
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.755 (Supervisor 15.12. 22:41, Code geprüft):
   H42 (0.65.755): Sniper-Formular leer, Namen eines Items, das du schon einmal als Ziel hattest, VON HAND voll tippen (nicht aus der Liste wählen), dann Tab: Max, Menge,
    Budget von damals erscheinen, Meldung "Letzte Einstellungen … übernommen – prüfen". Nochmal mit Enter statt Tab: Werte erscheinen, noch KEIN Ziel; zweites Enter setzt
