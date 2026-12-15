@@ -60,6 +60,13 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.762–764 (Supervisor 16.12. 00:15, Code geprüft):
+  H45 A1 (0.65.762): AH offen, Sniper AN (Ruhemodus), auf ein Item in der Tasche zeigen: steht der Preis noch nicht frisch da, grau "Live-Preis wartet: Sniper-Ruhemodus"
+   (auch in den Entzauber-Materialzeilen). Kommt der Preis, verschwindet die Zeile. Bild bitte.
+  H52 (0.65.763): Einkauf: lange Suche starten (z. B. leeres Suchwort), nach >20 s gleich ein zweites Item anklicken -> die zweite Suche läuft zügig, der Sniper
+   weicht ihr aus (kein langes "wartet auf Lücke"). Danach Upload: Zeilen SNIPER-WARTET.
+  H60 (0.65.764): "/ahs preisquelle <Item>" mit Allianz-Figur -> "Markt Allianz" (deutscher Client), Horde -> "Markt Horde".
+  0.65.765 (H58 Sniper-Formular) noch NICHT testen: Befund H61 (getippter Name + Enter/Tab übernimmt die gemerkten Werte nicht mehr) – Korrektur folgt.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.760–761 (Supervisor 15.12. 23:42, Code geprüft):
   H46 c (0.65.760): "/ahs preisquelle <Item>" -> Kopfzeile "… · Markt Horde" (nicht "Alle|Horde"). Mit einer Allianz-Figur bitte melden, was dort steht.
   H59 (0.65.761, nur Messung): wie H45 – AH offen, Sniper AN, 10–20 Items überfahren, dabei auch auf ein Item zeigen und sofort weiter; nach 1–2 Min. Upload OHNE

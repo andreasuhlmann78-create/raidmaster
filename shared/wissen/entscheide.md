@@ -7,6 +7,10 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 16.12.2026
+
+- 00:15 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS H18 (Bericht 0011) -> (a) Variante (C): unplausible/"lernt noch"-Zeilen in Markt › Heute grau sichtbar, aber immer unter den geprüften (wie schon AHS-HEUTE-SUMME1 (b) 05.12.); (b) JA: Seltenheit im Einkauf sofort auf die geladene Liste, nur Anzeige, Hinweis "gefiltert: n ausgeblendet", Kaufweg unverändert, ausgeblendete Zeilen nie kaufbar. Einzelheiten: offen-ahsentinel.txt oben.
+
 ## 15.12.2026
 
 - 23:16 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS 757 (H45 Live-Preis) -> Variante (A): Tooltip sagt grau "Live-Preis wartet: <Grund>" (sofort); alte Tooltip-Anfragen aus der Hintergrund-Liste werfen erst nach Beleg im Upload und nur eigene Tooltip-Anfragen. Sniper-Vorrang (TT-LIVE1 08:38) bleibt; (B)/(C) bremsen den Sniper -> nur der Nutzer. Einzelheiten: offen-ahsentinel.txt oben.

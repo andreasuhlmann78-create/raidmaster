@@ -1,3 +1,39 @@
+PRÜFUNG 0.65.762–0.65.765 (Supervisor 16.12. 00:15, Sicherheits-Wecker) – 762 (H45 A1), 763 (H52), 764 (H60) ANGENOMMEN; 765 (H58) BEFUND H61 (MITTEL: bricht H42).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner aus der Git-Geschichte): 761->762 Tooltip.lua, Locale.lua + 9 Locale_* (1 Text); 762->763 nur Sniper.lua;
+  763->764 Tooltip.lua, Locale.lua + 9 Locale_* (3 Texte); 764->765 nur UI_Sniper.lua – je dazu AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte
+  2339/2355/0002/0010. Zip md5 7f1d0dbd / 9b4b9223 / 523aea94 / 5100f5ee = Berichte. 765: alle 91 .lua = Repo AHAnalyzerPro b7485eb (cmp). addon_check 765 OK.
+  Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt; Kaufweg nicht berührt (763 ändert nur die Sperr-Uhr in Sn:TickInner).
+ 762 Zeile für Zeile (Tooltip 835–848, 1389–1390): TT:LiveWaitText nur bei offener Tooltip-Anfrage (TL.open) ohne Antwort (stamp < Anfrage), Grund aus
+  Se:WaitReason (Seller 437) in pcall, "AH zu"/"nicht geprüft" ausgenommen; Materialzeilen über r.id (Zeilen tragen id, Tooltip 1724). Text "Live-Preis %s" 10 Dateien je
+  1×; enUS "Live price waiting: sniper quiet mode". Aufrufer: AddHeadBlock-Ende und priceText in DisenchantLines.
+ 763 Zeile für Zeile (Sniper 4827–4873): blockId = Buy.pending/search/wanted (je eigene Tabelle: Buy 396/434/453/514/1215) -> Uhr neu bei neuer Suche; clearBlock bei
+  Scan/Vollscan/Spieler/Sniper aus/Preisprüfung. Jede Sperre bleibt begrenzt (wanted WANT_MAX, search BLOCK_MAX 20 s, pending Grenze des Kaufs). Hinweis (kein Befund):
+  nach einem Kauf in derselben Einkauf-Suche (pending -> search) beginnt die 20-s-Uhr neu – jeder Kauf ist ein Klick des Spielers, also gewollt (Spieler hat Vorrang).
+ 764 Zeile für Zeile (Tooltip 660–662): nur Anzeige übersetzt (Horde/Allianz/Neutral, je 1× in 10 Dateien), A.marketKey unverändert; L["Horde"] usw. nur hier benutzt.
+ Eigene Gegenprobe (lua5.1, Tests b7485eb, je mit UND ohne UI_REAL): s763 762–765 PASS 9/9, 761 FAIL 1; s764 763–765 PASS 9/9, 761/762 FAIL 4; s765 764/765 PASS 6/6,
+  761–763 FAIL 2; s766 765 PASS 7/7, 764 FAIL 3; s756 (H42) 764/765 PASS 10/10. Alles wie Berichte.
+ H61 (MITTEL, belegt im Nachbau) 765 Schutz (a) "Vorschlagsliste offen -> PickTyped tut nichts" BRICHT H42: Tippt der Spieler wirklich (OnTextChanged mit userInput),
+  geht die Vorschlagsliste auf (UI_Main UpdateSuggest) und bleibt beim Enter offen (UI_Sniper ersetzt OnEnterPressed, nichts schliesst sie) bzw. beim Tab noch 0,3 s
+  (UI_Main 1928). Folge: Enter -> PickTyped false -> sofort setTarget ohne die gemerkten Werte; Tab -> keine gemerkten Werte. s756 merkt das nicht, weil es den Namen mit
+  SetText (ohne userInput, keine Liste) einträgt. Beleg: Szenario wie s756, aber Sim:Type(p.item, Name) statt SetText: 764 PASS 5/5, 765 FAIL 2 ("Tab nach echtem Tippen:
+  gemerkte Menge 300 – bekommen leer", "Enter … – bekommen leer"), deDE und enUS, mit und ohne UI_REAL.
+  Auftrag: H42 und H58 beide halten. Vorschlag: (1) Enter ist kein Klick auf einen Vorschlag -> Liste schliessen und PickTyped wie in 764; (2) Fokus-Verlust bei offener
+  Liste: PickTyped erst nach ~0,35 s (C_Timer.After) und nur, wenn bis dahin kein Vorschlag gewählt wurde (box.itemID/itemText gesetzt -> nichts); ohne Liste sofort wie
+  bisher; (3) Schutz (b) (eingetragene Werte von A durch B ersetzen) bleibt. Tests: s756 zusätzlich mit Sim:Type (Liste offen) für Tab und Enter; s766 (1) so umbauen, dass
+  Fokus-Verlust + Klick auf B innerhalb der 0,35 s B ergibt und Fokus-Verlust ohne Klick nach 0,35 s A ergibt; Gegenprobe 765 FAIL. Nach H45 (A)(2) nur, wenn der Upload
+  da ist – sonst SOFORT als nächster Punkt (betrifft eine schon gemeldete Korrektur des Prüfers).
+ Qualität (20:52): Bericht 0010 nennt die Aufrufer – gut. Testlücke: Formular-Tests sollen echtes Tippen (Sim:Type) nutzen, nicht SetText – sonst fehlt die Vorschlagsliste.
+ Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 00:11).
+ Reihenfolge: H61, H18 (Freigabe unten), H45 (A)(2) nach Upload, H19 …
+
+FREIGABE SUPERVISOR 16.12. 00:15 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers) auf FRAGE AN SUPERVISOR H18 (Bericht 0011):
+ (a) Variante (C): unplausible und "lernt noch"-Zeilen bleiben grau sichtbar, stehen aber IMMER unter den geprüften Vorschlägen (innerhalb jeder Gruppe gilt die
+  gewählte Sortierung). Begründung: genau das verlangte schon AHS-HEUTE-SUMME1 (b) vom 05.12. ("unplausible Zeilen ans Listenende") – im Code (UI_MarketView) fehlt
+  bisher nur die Sortierung; Summe/Kapitalbedarf bleiben wie gebaut ohne diese Zeilen. Nichts verschwindet still (psychologie.md). Test mit Gegenprobe 765.
+ (b) JA, nur Anzeige: Seltenheit sofort auf die schon geladene Einkauf-Liste anwenden, mit Hinweis "gefiltert: n ausgeblendet"; Auswahl zurücksetzen zeigt alle wieder;
+  die nächste Suche nutzt die Auswahl wie bisher. Bedingungen: Buy.lua (Kaufweg) unverändert, ausgeblendete Zeilen nie kaufbar/anwählbar, Detail-Ansicht einer
+  ausgeblendeten Zeile schliessen. Geprüft: Buy.lua kauft nur die angeklickte Zeile (keine Schleife über B.results kauft). Test mit Gegenprobe 765.
+
 PRÜFUNG 0.65.760–0.65.761 (Supervisor 15.12. 23:42, Wecker) – 760 (H46 c) ANGENOMMEN MIT BEFUND H60 (NIEDRIG, Text); 761 (H59 Messung) ANGENOMMEN.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner, 759 aus der Git-Geschichte): 759->760 nur Tooltip.lua, 760->761 nur TooltipLive.lua – je dazu AHAnalyzerPro.lua
   (nur Version), toc, CHANGELOG EN/DE – wie Berichte 2318 und 2326. Zip md5 2994d719 / 1be5c252 = Berichte. 761: alle 91 .lua = Repo AHAnalyzerPro a9ae4c0 (cmp).
