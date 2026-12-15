@@ -1,0 +1,11 @@
+AHSentinel 0.65.727 – H39 S42-SPRACHEN, Teil 7: T435 – umgesetzt, zur Prüfung
+Zeit 08:07 (Europe/Zurich, 15.12.). Auf 0.65.726 aufgebaut. Zip md5 ec0aae05. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 726: TestRoutine.lua (nur Prüfung T435), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. Kein Addon-Weg geändert.
+T435 -> URSACHE (belegt): (a) koKR: Fusszeile aus L["%d Stück · %s · erwarteter Gewinn %s · %s"] = "%d개 · …" -> "40개 · 4골 95실 · …"; Prüfung verlangt foot:find("40 ") == 1.
+ (b) zhCN/zhTW: Stufen-Teil über L["%s (Stufe %s): …"]:match("%%s (%b())") – zh "%s（等级 %s）：…" (volle Klammern, ohne Leerstelle) -> kein Treffer -> Rückfall auf
+ deutsch "(Stufe 29)" -> nicht gefunden (Zeile im Lauf: "Item #990007001（等级 29）：40x …"). Übersetzungen richtig.
+ KORREKTUR (Prüfung sprachfest, strenger): (a) Fusszeile muss mit der übersetzten Menge beginnen = Formatanfang bis zum ersten "·" mit 40 ("40개 ", deutsch "40 Stück ");
+ (b) passt das bisherige Muster nicht, Stufen-Teil = Text zwischen erstem %s und Doppelpunkt (":" oder "：") derselben Übersetzung, mit 29 ("（等级 29）").
+ Muster geprüft (lua5.1): zh "（等级 29）", koKR " (레벨 29)", deutsch " (Stufe 29)"; Mengen "%d개 ", "%d Stück ", "%d 件 ", "%d pcs ".
+TESTS: s42 (TR_DUMP) auf 727: koKR GANZ grün (vorher T435), zhCN/zhTW ohne T435 (Rest T706, T709, T714, T753). deDE, enUS PASS.
+NÄCHSTER PUNKT: 728 T378 (ruRU, Lauf läuft), 729 Wortzählung zh (T706/T709/T713/T714/T723), 730 T753 (Wartemeldung zh "（").
