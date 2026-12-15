@@ -1,3 +1,32 @@
+SPIELTEST RUNDE 4 auf 0.65.738 (Prüfer 16:44–17:03, Supervisor 17:25, Code 738 nachgeprüft). Gold stimmt (−1s93 Seidenstoff, −62c Einstellgebühr).
+ OK: A4, A5, A7 (Betrag unklar), A8b (5-Ziele-Lauf: gekauft wurde das angezeigte Item zum angezeigten Preis, Chat/Buchhaltung/Gold stimmen; veraltet -> kein Kauf),
+  B2-Rechnung, B4 preisquelle, C1, C2, C5, F1 (Lager aus Entzaubern erscheint), F2, F3 (Rechnung). Nicht möglich: A9, B3, B5, C3, C4, D1/D2 (keine festen Stapel in Forever).
+ H40 (HÖCHSTE STUFE, Sniper) FREMDER PREIS IM CHAT WIEDER DA: "Treffer: 1x Wollstoff für 40c" (Wollstoff 2s60–2s70, Holz 38–40c) bei 5 Ware-Zielen, obwohl die
+  Fensterliste und "% Markt" stimmten. Code 738: Chat kommt aus Sn:Alert(ownPlan) (Sniper.lua 2314/2796), ownPlan = plan der eben fertigen Suche (2710) mit
+  plan.itemID + plan.total – also ein PLAN mit Wollstoff-ID und 40c. Die Zeilen-Filter aus H21 (ReadListings) greifen offenbar nicht auf dem Weg, der diesen Plan baut
+  (Verdacht, zu belegen: Browse-/Schnellweg, Haltetreffer holdSeen/keepHit oder Plan aus prevResult). Auftrag: mit SNIPER-FREMD/Diag des Uploads nach 17:03 belegen,
+  JEDEN Weg zum Plan (PlanNext und Haltetreffer) auf itemID der Zeile = Ziel-Item prüfen, Test mit 5 Ware-Zielen, die vorige Suche liefert fremde Zeilen ->
+  kein Plan, kein Chat. Kaufweg nur mit Vorsicht; Gold-Schutz Sn:PriceOK blieb wirksam (A8b).
+ H41 (HOCH) SNIPER-ZÄHLER/CHAT NICHT FERTIG (H22/H23): in 75 s "Treffer" 2 -> 16, "ohne Raste" 0 -> 12 bei stehenden Angeboten; "Wollstoff für 2s69" und
+  "Seidenstoff 1s93" je zweimal im Chat. Ursache belegen (HitFingerprint bei schwankender Menge "1 von n"/Preiswechsel 2s69 -> 2s70 -> 2s69?), dann je Angebot
+  einmal zählen/melden. Test mit Preis-Pendel.
+ H42 (MITTEL) MERKER BEIM TIPPEN (H29): Name im Sniper-Formular von Hand getippt (Tab, Enter) -> KEINE gemerkten Werte (Menge leer/1000, Budget 5g). Auftrag H29 verlangte
+  "Sniper-Formular" – auch beim Tippen/Auswählen des Namens übernehmen (gleiches Item eindeutig). Test.
+ H43 (HOCH, Daten) SALVAGER-ZURÜCK NIMMT ZU VIEL: "/ahs salvager zurück" meldete "1501 Übernahmen zurückgenommen", obwohl im Test nur 201 übernommen wurden – die
+  Übernahmen des Nutzers vom 14.12. (1241) sind damit zurückgenommen; neues "übernehmen" brachte nur 226 (496 unklar, 451/226 warten auf Item-Daten). Auftrag:
+  (1) belegen, was "zurück" wiederherstellt (Sicherung von wann?); (2) "zurück" nimmt nur den LETZTEN Lauf zurück (Sicherung je Lauf), mit Vorschau "x zurück";
+  (3) die 1501 alten Buff-Merker aus der ältesten Sicherung wiederherstellen, wenn sie noch da ist (sonst sagen, dass ein erneutes "übernehmen" nach dem Laden der
+  Item-Daten sie zurückholt) – Ergebnis im Bericht mit Zahlen. Nichts löschen.
+ H44 (MITTEL) TOOLTIP "JETZT GÜNSTIG −29 %" FALSCH: Barbarische Stoffhandschuhe, Angebot 3s43, Marktwert 3s44, AHledger 3s98, Entzaubern −43 % – trotzdem grün "Jetzt günstig –
+  kaufen (−29 % unter üblich)". Belegen, gegen welchen Wert die −29 % gerechnet werden; Kauf-Empfehlung nur, wenn ein Weg (Weiterverkauf/Entzaubern) wirklich Gewinn bringt.
+ H45 (MITTEL) LIVE-PREIS NUR TEILWEISE (B1, vorher Schritt 16/AHS 681): nach AH-Öffnen bei manchen Items "Günstigstes Angebot (Scan vor 21 Std.)", Materialzeilen nie "live".
+  Belegen, für welche Items/Materialien der Vorab-Abruf läuft; Materialien eines überfahrenen Entzauber-Items abrufen (gedrosselt, leistung.md).
+ H46 (NIEDRIG) TEXTE: Markt › Entzaubern vor dem ersten Scan "geprüft: 0 Items …" -> "noch kein Scan – erst scannen"; fehlbestand de ohne übernehmbare Stück -> "nichts zu
+  übernehmen (19 Stück nicht im Bestand)" statt derselben Vorschau; "Markt Alle|Horde" in preisquelle -> "Markt Horde"; Verkauf ohne AHS-Zeile "Verkauf gemeldet" (E1)
+  prüfen; Kopf "erhalten 4s20" vs Zeilen 4s21 (Rundung je Auktion) – gleiche Rundung.
+ Erklärt (kein Befund): F3 Tage-Tausch 21.11./14.12. = deLog-Obergrenze 2000 Einträge (älteste fallen weg) – im Tooltip sagen ("Liste zeigt die letzten 2000"); F3 Werte
+  "springen" = Bewertung zu heutigen Preisen (gewollt, steht in der Erklärung); 88s ausgegeben vs eingesetzt -> mit H25/H15 benennen. Reihenfolge: H40, H43, H41, H42, H44, H45, H46.
+
 PRÜFUNG 0.65.739 (Supervisor 15.12. 17:19, Sicherheits-Wecker) – ANGENOMMEN (H16 Tooltip "Entzaubern lohnt": Mausrad kauft nicht, nur Text). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 738->739 AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, UI_Buy.lua, Locale.lua + 9 Locale_*.lua – genau wie im
   Bericht 1700. 121 Dateien wie 738. Zip = Repo-Stand 95d3c66 (cmp aller 121 Dateien gleich). md5 bfcbeec2. addon_check OK (luac5.1).
