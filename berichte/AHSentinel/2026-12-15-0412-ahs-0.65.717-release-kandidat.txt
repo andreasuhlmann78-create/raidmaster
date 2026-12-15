@@ -1,0 +1,25 @@
+AHSentinel 0.65.717 – RELEASE-KANDIDAT 0.65.717 (voller Lauf) + AHS-OVF1 TooltipLive – umgesetzt, zur Prüfung
+Zeit 04:12 (Europe/Zurich, 15.12.). Auf 0.65.716 aufgebaut. Zip md5 bd53337d. addon_check OK. Startdatei unverändert. Nur announce/ (kein download/, kein CurseForge).
+Datei-Abgleich gegen 716: TooltipLive.lua (1 Zeile), AHAnalyzerPro (Version), CHANGELOG EN/DE, toc.
+
+ÄNDERUNG 717 (vom vollen Lauf gefunden, seit mind. 0.65.690 rot): s341_ovf1_format "Regel AHS-OVF1: TooltipLive.lua (Absicherung fehlt/zu spät)". TooltipLive.lua
+ nutzte string.format ohne "local string = A.SafeString or string" (Überlauf-Schutz bei grossen Kupferbeträgen, wie alle anderen Dateien). Neu Zeile 16. Gegenprobe:
+ 716 FAIL, 690 FAIL, 717 PASS. Nur Diagnose-Text (TT-LIVE) betroffen, kein Gold-Weg.
+
+VOLLER LAUF auf 0.65.717 (alle 754 Szenarien, je Szenario einzeln, 2 bzw. 3 Läufer parallel; Start 02:39, Dauer ca. 40 Min.; Liste /tmp nur lokal):
+ - 754 / 754 PASS. Die Paar-Szenarien (sync_send/sync_recv, persist_a/b, s4_lists, s6_chars, s8_de_persist, s459, s501c, s511, s271d, s273) in Reihenfolge – PASS.
+   sync_recv einzeln (ohne sync_send) ist bauartbedingt rot – über run_all als Paar PASS.
+ - Testroutine: s42 (auto) PASS, s44 (Sniper) PASS, s190/s190b/s274 PASS, s272 "alles" PASS (T647 nach Freigabe 01:33 als Nachbau-Abweichung, dazu s727 T647 allein PASS).
+ - Gold: alle 56 Einkauf-/Kauf-Szenarien im vollen Lauf PASS.
+ - Zeitprüfungen unter Last: s276_vs_bild, s332_sniper_own_gc einmal rot bei 3 parallelen Läufern, allein PASS (716 und 690) – Last, kein Befund.
+ - 12 Sprachen: smoke_all 12/12; neue Texte seit 665 je Version 12/12 (s715–s726).
+BEFUND (nicht durch 666–717, belegt): s42 Testroutine in fremden Sprachen rot – deDE/enUS/enGB grün, sonst rote Prüfungen: esES 2, esMX 2, frFR 4, itIT 3, koKR 2, ptBR 2,
+ ruRU 5, zhCN 9, zhTW 9 (T920 ×8, T940 ×6, T215 fr/it/ru, T218 ko/ru/zh, T435 ko/zh, T778 fr/zh, T378 ru, T248/T706/T709/T714/T753 zh).
+ GEGENPROBE 0.65.665 (die CurseForge-Version): frFR dieselben 4, zhCN dieselben 9 -> seit dem letzten Release unverändert.
+ Ursache (ein Beispiel belegt): T215 prüft, ob die Wege-Zeile mit L["Entzaubern:"] beginnt; "Entzaubern: unsicher" heisst in frFR "Désenchantement : incertain",
+ "Entzaubern:" aber "Désenchanter :" (ebenso itIT Disincanto/Disincantare, ruRU Распыление/Распылить) – uneinheitliche Übersetzung bzw. Prüfungen, die
+ deutsche Wortanfänge annehmen. Die übrigen (T920, T940 …) sind zu belegen.
+ FRAGE AN SUPERVISOR: Gehört "s42 in 12 Sprachen grün" zur Release-Bedingung? Vorschlag: nicht für dieses Release (unverändert seit 665, Anzeige in fremden Sprachen,
+ kein Gold-Weg), als Auftrag H39 (Übersetzungen einheitlich + Prüfungen sprachfest) gleich danach. Wenn doch: ich beginne sofort damit.
+SPIELER-NOTIZEN: Entwurf berichte/AHSentinel/2026-12-15-0110-release-notizen-entwurf.md (Version 0.65.716 dort -> wird 0.65.717; Ergänzungen der Vorprüfung drin).
+RELEASE-KANDIDAT 0.65.717 – wartet auf "RELEASE FREI SUPERVISOR 0.65.717" (dann download/ + curseforge/AHSentinel-changelog-0.65.717.md wie Entscheid 21:06/21:08).
