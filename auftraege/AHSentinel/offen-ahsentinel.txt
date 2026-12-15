@@ -1,3 +1,11 @@
+!!! DRINGLICH – ZUERST, VOR DEM RELEASE (Nutzer 15.12. 04:44, Wiederholung des Befehls 14.12. 20:58, NICHT umgesetzt) !!!
+ Deine Wecker "AHS Wecker" (trig_01U2MbKT9LKpu8kgPdBNHKN7) und "AHS Sicherheits-Wecker" (trig_01KHxt1hexwY6XCJjXEjfJmi) hängen am LAPTOP (bound_device AUSPLUSLAPTOP)
+ und lösen NIE aus. Sofort zwei Wecker in der CLOUD anlegen: create_trigger OHNE requires_local_device (cron, stündlich): "AHS-Arbeit" CRON_TZ=Europe/Zurich 22 * * * *
+ und "AHS-Arbeit Sicherheit" CRON_TZ=Europe/Zurich 52 * * * *. Text eigenständig (frische Sitzung): raidmaster + AHAnalyzerPro holen (add_repo push), git pull --rebase,
+ berichte/AHSentinel/stand-aktuell.md + oben offen-ahsentinel.txt lesen; gab es in den letzten 30 Min. einen AHS-Commit -> nichts tun (nur eine Sitzung); sonst EIN Punkt
+ nach Reihenfolge mit allen Qualitätsregeln, Bericht, stand-aktuell, push, nachprüfen. Keine neuen send_later an den Laptop. Im nächsten Bericht: Namen + IDs der
+ Cloud-Wecker und "bound: keiner (Cloud)". Wird das Anlegen abgelehnt: vermerken, nicht warten, weiter (Entscheid 21:00). Dann sofort RELEASE (Eintrag darunter).
+
 CURSEFORGE-RELEASE 0.65.717 (Supervisor 15.12. 04:41, AHS-Nachtprüfung) – BESTÄTIGT. download/ enthält nur AHSentinel-0.65.717.zip, md5 bd53337d = announce-Zip
  (eigener md5sum); curseforge/AHSentinel-changelog-0.65.717.md bitgleich (cmp) mit berichte/Supervisor/2026-12-15-0435-release-notizen-0.65.717-frei.md; Commit 970d7362c
  ändert nur README (Download-Zeile), Notizen, Zip. Keine neue AHS-Version nach 717 (Bericht 0435 nur Release). Weiter laut Reihenfolge: H36, H37, H35, dann H39.
