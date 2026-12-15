@@ -1,5 +1,7 @@
-# Stand 15.12.2026 22:28 · Version 0.65.755 veröffentlicht (H42 Sniper getippter Name, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 22:44 · Version 0.65.756 veröffentlicht (H44 Jetzt günstig nur mit Gewinn, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 756 = H44 TM:Signal buy nur mit A:BestWay > Preis. Bericht 2026-12-15-2244-h44-jetzt-guenstig.txt, zur Prüfung.
+- 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
 - 755 = H42 p:PickTyped (Tab/Enter im Namensfeld). Bericht 2026-12-15-2228-h42-sniper-getippt.txt, zur Prüfung.
 - 754 = H51 FlushGroups ohne k="g". Bericht 2026-12-15-2219-h51-post-ohne-gekauft.txt, zur Prüfung.
 - 753 = H56 (b) AddCutCells roher Text zuerst, Plain ohne |T|t. Bericht 2026-12-15-2210-h56b-zelle-nicht-doppelt.txt, zur Prüfung.
@@ -15,7 +17,7 @@
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H44, H45, H46, H52, H42, H44, H45, H46, H52.
+2. H45, H46, H52, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
