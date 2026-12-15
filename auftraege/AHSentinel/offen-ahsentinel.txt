@@ -1,3 +1,49 @@
+PRÜFUNG 0.65.749 (Supervisor 15.12. 21:29, Sicherheits-Wecker) – ANGENOMMEN (H50 (b) Meine Auktionen: Zahl "verkauft" Kopf = Knopf = Liste = Fuss). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 748->749 nur UI_Auctions.lua, TestRoutine.lua (T354-Helfer), Locale.lua + 9 Locale_* (je 1 Text, Platzhalter gleich),
+  AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2122. Zip md5 f6670d12 = Repo AHAnalyzerPro 585384f (cmp aller 121 Dateien gleich). addon_check OK.
+  Buy.lua, Sniper.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ Code Zeile für Zeile: Kopf zählt jetzt soldN = #uw.rows, Summe Σ r.gross, erhalten Σ r.net aus derselben BK:Underway-Liste wie Knopf (512) und Fuss
+  (underway + inbox = Σ r.net, Books Underway 474–478/9) -> eine Quelle, Kopf "erhalten" = Fuss "zusammen" (eigene floor(b × 0,95) im Kopf weg). Tooltip-Zeile
+  "bis n−1 Kupfer" entfernt (stimmt nicht mehr), neue Erklärzeile. Fuss der gefilterten Liste ("Summe der Liste") zählt weiter die AH-Liste – richtig, da Liste.
+ Eigene Gegenprobe (Supervisor, Nachbau): s750 748 FAIL 2, 749 PASS 10/10; s80 749 PASS (angepasste Erwartung 19 046 / 18 093 unverändert), s42 PASS – wie Bericht.
+
+PRÜFUNG 0.65.748 (Supervisor 15.12. 21:29, Sicherheits-Wecker) – ANGENOMMEN (H54 Gewinn beim Verkauf geht auf den Kupfer auf). Kein neuer Befund.
+ Datei-Abgleich: 747->748 nur UI_Auctions.lua (1 Zeile p.SaleGain), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2102. Zip md5 0a13f587. addon_check OK.
+  Kaufweg-Dateien unverändert. Code: net = math.floor(Preis − Gebühr + 0,5) (Gebühr A:FeePerPiece = Preis × Anteil + Einzahlungsrisiko/Stück, beliebige Kommazahl ->
+  einmal gerundet), Gewinn = net − uc (uc ganzzahlig, BK:UnitCost gerundet). Anzeige Netto unverändert (SplitMoney +0,5 auf ganze Zahl = gleich). Nachgerechnet:
+  3s10/Einstand 4s -> Netto 295, Gewinn −105 = "−1s05 / Stück = 2s95 − Einstand 4s00" (geht auf). Gegenprobe: s749 747 FAIL 4, 748 PASS 9/9; s747 (geschärft) PASS.
+
+PRÜFUNG 0.65.747 (Supervisor 15.12. 21:29, Sicherheits-Wecker) – ANGENOMMEN MIT BEFUND H55 (MITTEL) (H49 (3) alte Entzauber-Ausbeute umbuchen + H53).
+ Datei-Abgleich: 746->747 nur Books.lua (+161 Zeilen neu, keine bestehende Zeile geändert), AHAnalyzerPro.lua (Befehl + Version), UI_Ledger.lua 970 (H53), Locale.lua
+  + 9 Locale_* (je 8 Texte, Platzhalter gleich), toc, CHANGELOG EN/DE – wie Bericht 2055. Zip md5 c3d18713. addon_check: einziger FEHLER "niedriger als 0.65.748" (748
+  liegt schon in announce/). Buy.lua, Sniper.lua, Seller.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ Code Zeile für Zeile: Zuordnung dey -> de über Figur + Teil + Zeit (nicht Nachbarzeile – Befund mit echten Daten belegt, richtig), nur bei Einstand − Σ m[3] = −dey.amt;
+  Δ je Entzauberung nach m[3] auf die Materialien (Rest aufs grösste, Σ = Δ genau); je Figur/Material Lager/verkauft/Rest, Rest = Δ − Lager − verkauft (geht auf).
+  Übernehmen: dey.amt -> 0 (drAmt/drRun), Posten c (+dk), Verkaufs-Kosten (drRuns, Rest auf den letzten), Rest als neue dey-Zeile (drNew). Kein Doppel (drRun/drNew
+  ausgeschlossen). Zurück: genau der letzte Lauf. Vorschau liest nur. Befehl "fehlbestand ausbeute|yield [übernehmen|apply / zurück|undo]" vor "de"; "bernehmen"/"zur"
+  fangen ü/lower() ab. H53: UI_Ledger 970 nur bei deYield ≠ 0 – richtig. Pflicht-Probe richtig ausgelegt: "Gewinn bewertet" (Handel − Lager-Einstand) gleich, nicht
+  Handel allein (die Freigabe 20:16 war hier ungenau formuliert – AHS hat es korrekt begründet).
+ Eigene Gegenprobe (Supervisor, Nachbau): s748 746 FAIL, 747 PASS 36/36, 748 PASS. Zusatzfall Supervisor: 150 Zufallsläufe (2 Figuren, 1–12 Entzauberungen mit 1–3
+  Materialien, Glück und Pech, fremde Zeilen dazwischen, 1/8 ohne Materialliste, Posten mit Durchschnitts-Einstand inkl. gekaufter Stücke, Teilverkäufe; 791 umgebucht,
+  191 ohne Liste): Vorschau ändert nichts 150/150, Σ Lager+verkauft+Rest = Δ = −Ausbeute 150/150, Gewinn bewertet gleich 150/150, Erlös gleich, 2. Übernehmen bucht
+  nichts, zurück stellt alle Daten genau her 150/150, keine negativen Verkaufskosten. ABER negativer Posten-Einstand in 62 Posten -> H55.
+ H55 (MITTEL, Buchhaltung, nur auf Befehl, umkehrbar) GLÜCK + GEKAUFTE STÜCKE -> NEGATIVER LAGER-EINSTAND: DeyScan legt den Lager-Anteil auf die Entzauber-Stücke zuerst
+  (inQ = min(Stück aus Entzaubern, Handelsware im Posten)), der Posten führt aber den DURCHSCHNITTS-Einstand (Take, Books 214): die hoch bewerteten Entzauber-Stücke sind
+  längst anteilig in die verkauften Stücke gegangen. Beleg (Nachbau, 748): 1 Teil Einstand 10s -> 2 Essenzen gebucht 30s (Ausbeute +20s), dazu 8 Essenzen zu 1s gekauft
+  = 10 Stück 38s; 8 verkauft (Durchschnitt 30s40) -> Posten 2 Stück 7s60. Übernehmen: Lager-Anteil −20s, verkauft 0 -> Posten c = −12s40, dk = 0 (dk-Bezug zerstört).
+  Gewinn bewertet bleibt rechnerisch gleich, aber der Lager-Einstand ist sinnlos negativ; spätere Verkäufe nehmen negative Kosten (Gewinn zu hoch). Daten des Nutzers
+  betrifft es NICHT (Bericht: Lager-Anteil 0, alle Materialien ganz verkauft, nur Pech) – aber jeden Spieler, der Entzaubern und Kaufen desselben Materials mischt.
+  Auftrag: Lager-/Verkaufs-Anteil nach dem Durchschnitt wie Take aufteilen – Lager-Anteil = Δ × Handelsware im Posten ÷ (Handelsware im Posten + verkaufte Stück seit der
+  ersten Entzauberung), Rest nach verkauften Stück; dazu Schutz: Posten-Einstand (Handelsware) nach Übernehmen nie < 0, dk in 0..c, Verkaufs-Kosten nie < 0 – was nicht
+  passt, geht in den Rest (dey-Zeile). Test: genau der Fall oben -> Lager-Anteil −4s, verkauft −16s, Posten c = 3s60, Gewinn bewertet gleich; Gegenprobe 747/748
+  c = −12s40. Zufallsprobe (Glück/Pech, gekaufte Stücke, Teilverkäufe) ohne negativen c. Vor dem Fix: Spieler NICHT "übernehmen" empfehlen (Vorschau ist harmlos).
+ Hinweis (NIEDRIG, kein Auftrag): die neue Rest-Zeile (drNew) bekommt t = jetzt -> der Rest erscheint im Zeitraum "heute" statt am Tag der Entzauberung (Summe
+  "alles" richtig). Wenn einfach möglich, beim H55-Fix t der letzten zugehörigen Entzauberung nehmen (nur, wenn Code nichts auf zeitlich sortiertes Log baut).
+ Hinweis (kein Auftrag): Log() ruft für die Rest-Zeile TrimLots (Farm-Posten) auf – "zurück" stellt Farm-Posten nicht her; harmlos (Abgleich, der beim nächsten
+  Ereignis ohnehin käme).
+ Keine FRAGE AN SUPERVISOR in 747–749, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung. AHS still: nein
+  (letzter Commit 21:22). Reihenfolge: H55 (vor weiterer Buchhaltungs-Arbeit), H50 (c), H51, H42, H44, H45, H46, H52.
+
 PRÜFUNG 0.65.746 (Supervisor 15.12. 20:43, Wecker) – ANGENOMMEN (H50 (a) Meine Auktionen: Gewinn beim Verkauf statt Kauf-Gewinn), mit Befund H54 (NIEDRIG).
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 745->746 nur UI_Auctions.lua, UI_Main.lua, Tooltip.lua, Books.lua (nur neue Funktion BK:UnitCost, liest nur),
   Locale.lua + 9 Locale_* (je 1 Text), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2033. Zip md5 597d7051 = Repo AHAnalyzerPro ab9973e (cmp gleich).

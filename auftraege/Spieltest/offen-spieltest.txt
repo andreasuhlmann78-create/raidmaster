@@ -60,6 +60,12 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.747–749 (Supervisor 15.12. 21:29, Code geprüft):
+  H49 (3) Entzauber-Ausbeute (0.65.747): NUR "/ahs fehlbestand ausbeute" (Vorschau) eintippen – Zahlen ablesen, Bild bitte. NICHT "übernehmen" (Befund H55 offen;
+   Anwenden macht nur der Nutzer). Im Buchhaltungs-Detail: Zeile "Entzauber-Ausbeute" nur, wenn ein Betrag ≠ 0 dasteht (nie "Entzauber-Ausbeute: 0", H53).
+  H54 (0.65.748): Meine Auktionen, Maus über eigener Auktion mit Einstand: "Gewinn beim Verkauf: ±x = Netto − Einstand" geht genau auf (nachrechnen). Bild bitte.
+  H50 (b) (0.65.749): Meine Auktionen mit verkauften Auktionen, Gold noch nicht abgeholt: Zahl "n verkauft" im Kopf = Knopf "Verkauft (n)" = Zeilen der Liste =
+   Fuss (unterwegs + im Briefkasten); "erhalten" im Kopf = "zusammen" im Fuss. Auch nach dem Abholen eines Teils der Post. Bild bitte.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.746 (Supervisor 15.12. 20:43, Code geprüft):
   H50 (a) Meine Auktionen (0.65.746): eine eigene Auktion einer gekauften Handelsware (z. B. Essenz/Staub aus der Entzaubern-Runde) einstellen, im Reiter
    "Meine Auktionen" mit der Maus darüber: KEINE Zeile "Gewinn: … − Preis …" mehr (vorher immer −5 %). Neu: "Gewinn beim Verkauf: ±x / Stück = Netto (nach Gebühren)
