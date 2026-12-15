@@ -1,5 +1,6 @@
-# Stand 16.12.2026 00:02 · Version 0.65.764 veröffentlicht (H60 Fraktion übersetzt, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 00:10 · Version 0.65.765 veröffentlicht (H58 Teilwort + anderer Vorschlag, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 765 = H58. Bericht 2026-12-16-0010-h58-teilwort.txt, zur Prüfung.
 - 764 = H60. Bericht 2026-12-16-0002-h60-fraktion.txt, zur Prüfung. 760/761 angenommen 23:42.
 - 763 = H52 blockId. Bericht 2026-12-15-2355-h52-sperr-uhr.txt, zur Prüfung. H46 (d)(e) geprüft ohne Code (Bericht h46de).
 - 762 = H45 (A)(1) TT:LiveWaitText. Bericht 2026-12-15-2339-h45a-live-wartet.txt, zur Prüfung. (A)(2) nach Upload-Beleg.
@@ -17,7 +18,7 @@
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H58; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H45 (A)(2) nach Upload; dann H18, H19, H24–H28, H10 (ältere Reihenfolge); H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?

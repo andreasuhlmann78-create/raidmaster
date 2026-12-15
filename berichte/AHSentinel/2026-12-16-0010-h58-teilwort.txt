@@ -1,0 +1,12 @@
+AHSentinel 0.65.765 – H58 SNIPER-FORMULAR: TEILWORT + ANDERER VORSCHLAG – umgesetzt, zur Prüfung
+Zeit 00:10 (Europe/Zurich, 2026-12-16). Auf 0.65.764 aufgebaut. Zip md5 5100f5ee. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 764: nur UI_Sniper.lua (p:PickTyped, onPick der Namenssuche, clearForm), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Keine neuen Texte.
+ Sniper.lua/Kaufweg unverändert. AUFRUFER: p:PickTyped nur aus Namensfeld OnEditFocusLost/OnEnterPressed (UI_Sniper); onPick nur aus UI:PickSuggestion (UI_Main) und
+ Link/Shift-Klick (SetItemInput + onPick); clearForm aus setTarget (Erfolg).
+(1) BELEG "Klick nimmt zuerst den Fokus": im Nachbau nicht messbar (der Nachbau gibt beim Klick keinen Fokus-Wechsel). Verdacht, zu messen – darum BEIDE Schutzwege gebaut:
+(2) KORREKTUR: a) PickTyped tut nichts, solange die Vorschlagsliste für dieses Feld offen ist (UI.suggest.box == Feld und sichtbar). b) Hat PickTyped die Werte von Item A
+ eingetragen (typedFilledID + Werte gemerkt) und wird dann Vorschlag B gewählt: stehen noch genau die eingetragenen Werte da, werden sie geleert und B füllt (H29: gemerkte
+ Werte von B, sonst leer). Hat der Spieler inzwischen etwas geändert, bleibt es (nie Eingaben überschreiben).
+TESTS: NEU s766_sniper_teilwort_anderer_vorschlag: 765 PASS 7/7 (mit und ohne UI_REAL; A eingetragen -> Vorschlag B -> Werte von B; geänderte Menge bleibt; Liste offen ->
+ nichts übernommen); Gegenprobe 764 FAIL 3. 12 Sprachen 12/12. Sniper-Formular-Szenarien (inkl. s721 H29, s756 H42) + s42 + Gold 92/92.
+NÄCHSTER PUNKT: Liste abgearbeitet (H58 letzter). H45 (A)(2) wartet auf den Upload (TT-LIVE). Danach H18, H19, H24–H28, H10 laut älterer Reihenfolge.
