@@ -1,0 +1,12 @@
+AHSentinel 0.65.769 – H18 (b) EINKAUF: SELTENHEIT SOFORT (NUR ANZEIGE) – umgesetzt, zur Prüfung
+Zeit 00:42 (Europe/Zurich, 2026-12-16). Auf 0.65.768 aufgebaut. Zip md5 4640134d. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 768: nur UI_Buy.lua (QualityPicker mit onChange, p:QualityOf, p:OnQualityChanged, Filter in p:Refresh), Locale + 9 Locale_* (1 Text), AHAnalyzerPro.lua
+ (Version), toc, CHANGELOG EN/DE. Buy.lua (Kaufweg) UNVERÄNDERT.
+UMSETZUNG (Freigabe 00:15 (b)): Auswahl geändert (Klick im Picker, onChange) -> p:OnQualityChanged -> Liste neu. In p:Refresh nach dem iLvl-Filter: Zeilen mit bekannter
+ Seltenheit ausserhalb der Auswahl fallen aus der Liste (nicht anklickbar, nicht kaufbar); unbekannte Seltenheit bleibt sichtbar. Meldung "gefiltert: n ausgeblendet
+ (Seltenheit) – „Alle“ zeigt sie wieder" (einmal je Anzahl). Offenes Item mit ausgeschlossener Seltenheit (aus B.detail.quality bzw. der Ergebniszeile) -> B:Back()
+ (bestehende Funktion: schliesst die Detail-Ansicht, bricht einen reservierten, noch nicht bestätigten Kauf ab – kein Gold). Nächste Suche nutzt die Auswahl wie bisher.
+AUFRUFER: p:OnQualityChanged nur aus dem Picker-onChange (UI:QualityPicker ruft onChange bei Klick auf eine Zeile/"Alle"); p:QualityOf aus Refresh/OnQualityChanged.
+TESTS: NEU s770_einkauf_seltenheit_sofort: 769 PASS 8/8 (mit und ohne UI_REAL; 3 Zeilen -> nur Blau 1 + Meldung "2 ausgeblendet"; echter Klick im Picker -> sofort neu;
+ Alle -> 3; offenes grünes Item geschlossen); Gegenprobe 768 FAIL 3. 12 Sprachen 12/12. Einkauf-Szenarien + Gold + s42 97/97.
+NÄCHSTER PUNKT: H24 (Gesamt bei "1 von n", Menge abgeschnitten, "Jetzt suchen" bei AUS), dann H25–H28, H10.

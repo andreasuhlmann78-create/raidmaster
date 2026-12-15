@@ -1,5 +1,6 @@
-# Stand 16.12.2026 00:34 · Version 0.65.768 veröffentlicht (H18 (a) ungeprüfte unten, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 00:42 · Version 0.65.769 veröffentlicht (H18 (b) Seltenheit sofort, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 769 = H18 (b). Bericht 2026-12-16-0042-h18b-seltenheit-sofort.txt, zur Prüfung.
 - 768 = H18 (a) sortGroup. Bericht 2026-12-16-0034-h18a-unplausibel-unten.txt, zur Prüfung.
 - 767 = H61 PickTyped(force), Enter schliesst Liste, Fokus-Verlust 0,35 s. Bericht 2026-12-16-0025-h61-echtes-tippen.txt, zur Prüfung. 762–764 angenommen 00:15.
 - 766 = H19. Bericht 2026-12-16-0018-h19-heute-tooltip.txt, zur Prüfung. H18: FRAGE an Supervisor (Bericht h18-frage).
@@ -8,8 +9,6 @@
 - 763 = H52 blockId. Bericht 2026-12-15-2355-h52-sperr-uhr.txt, zur Prüfung. H46 (d)(e) geprüft ohne Code (Bericht h46de).
 - 762 = H45 (A)(1) TT:LiveWaitText. Bericht 2026-12-15-2339-h45a-live-wartet.txt, zur Prüfung. (A)(2) nach Upload-Beleg.
 - 761 = H59. Bericht 2026-12-15-2326-h59-tt-live-antworten.txt, zur Prüfung. 756–759 angenommen 23:16; FREIGABE H45 (A): (1) jetzt, (2) erst nach Upload-Beleg.
-- 760 = H46 (c). Bericht 2026-12-15-2318-h46c-preisquelle-markt.txt, zur Prüfung.
-- 759 = H46 (b). Bericht 2026-12-15-2309-h46b-fehlbestand-nichts.txt, zur Prüfung.
 - 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
 - 750 angenommen 21:41 mit H56 (a)+(b).
 - 747–749 angenommen 21:29. Nutzer: "übernehmen" erst nach Annahme 751 empfehlen.
@@ -17,7 +16,7 @@
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H18 (b) Seltenheit sofort, H24–H28, H10; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H24–H28, H10; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
