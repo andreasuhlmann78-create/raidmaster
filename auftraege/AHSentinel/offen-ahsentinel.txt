@@ -1,3 +1,10 @@
+H47 (HOCH, Wunsch Nutzer 15.12. 17:29) SNIPER-FENSTER BLEIBT BEIM KAUF: "Das Fenster soll auf dem Item bleiben, wenn man gerade kauft." Sobald der Spieler bei einem
+ Treffer kauft (Preis anfragen / Bestätigen / Mausrad-Raste), bleibt das Sniper-Fenster (Kopf, Liste, Knopf, "Nächster Kauf") auf diesem Ziel, bis der Kauf fertig,
+ abgebrochen oder abgelaufen ist (Zeitlimit, z. B. 15 s nach der letzten Aktion – keine Sperre ohne Zeitlimit). Andere Ziele suchen im Hintergrund weiter, ihre Treffer
+ warten ("x weitere Treffer warten") und kommen erst danach nach vorne. Kein Wechsel des Ziels zwischen Preisanfrage und Bestätigung. Kaufweg nicht ändern ausser
+ dem Halten; Sn:PriceOK bleibt. Test: 3 Ziele mit Treffern, bei A kaufen, während B fertig wird -> Fenster bleibt bei A bis "Gekauft", dann B; Gegenprobe Vorversion.
+ Reihenfolge: zusammen mit H40/H41 (gleiche Stelle im Sniper), vor H43.
+
 SPIELTEST RUNDE 4 auf 0.65.738 (Prüfer 16:44–17:03, Supervisor 17:25, Code 738 nachgeprüft). Gold stimmt (−1s93 Seidenstoff, −62c Einstellgebühr).
  OK: A4, A5, A7 (Betrag unklar), A8b (5-Ziele-Lauf: gekauft wurde das angezeigte Item zum angezeigten Preis, Chat/Buchhaltung/Gold stimmen; veraltet -> kein Kauf),
   B2-Rechnung, B4 preisquelle, C1, C2, C5, F1 (Lager aus Entzaubern erscheint), F2, F3 (Rechnung). Nicht möglich: A9, B3, B5, C3, C4, D1/D2 (keine festen Stapel in Forever).
