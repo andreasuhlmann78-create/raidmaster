@@ -1,0 +1,31 @@
+BERICHT AHSentinel 0.65.739 – H16 Tooltip "Entzaubern lohnt" (Mausrad kauft nicht mehr) (Spieltest Runde 2, 14.12.) – umgesetzt, zur Prüfung
+Sitzung: AHS-Arbeit Sicherheit (Cloud-Wecker :52), 15.12.2026 17:00. Veröffentlicht nur announce/ (Discord). CurseForge bleibt 0.65.717.
+
+AUFTRAG H16 (NIEDRIG, Text): UI_Buy.lua 231 – Tooltip sagt noch "Jede Mausrad-Raste über der Liste … kauft"; seit DE-MAUSRAD1 (12.12.) kauft das Mausrad nicht mehr.
+URSACHE / BELEG (Code 0.65.738, 1175355):
+- UI_Buy.lua 231: p.deBtn.tooltip = L["Zeigt aus der Suche nur Teile … \nJede Mausrad-Raste über der Liste (oder \"Nächstes kaufen\") kauft das nächste Teil von oben."].
+- UI_Buy.lua 524–527: deF:EnableMouseWheel(true), aber kein OnMouseWheel-Kauf mehr (DE-MAUSRAD1 seit 0.65.657, CHANGELOG.de 657); Bildlauf nur in der Tabelle.
+  Belegt durch s666_de_mausrad_kein_kauf (DEB:Next wird am Mausrad nie aufgerufen). Kauf nur per Knopf p.deNextBtn "Nächstes kaufen" (466, BuyNext).
+- Andere Mausrad-Texte (Locale.lua 451, 466/467, 485, 1650, 3104–3107, 3257–3259, 3279/3280 …) betreffen den Sniper/Einkauf-Knopf, wo das Mausrad weiter kauft
+  (je nach Einstellung) – unverändert richtig. Kein weiterer Text behauptet Mausrad-Kauf in der Entzauber-Liste (grep "Mausrad" in allen Lua-Dateien).
+
+UMSETZUNG (nur Text; Rechnungen, Gold, Kaufweg unverändert):
+- UI_Buy.lua 231: neuer Schlüssel "… übersteigt.\n\"Nächstes kaufen\" kauft das nächste Teil von oben. Das Mausrad blättert nur in der Liste und kauft nicht."
+- UI_Buy.lua 501 und 524: nur Kommentare an DE-MAUSRAD1 angepasst (sagten noch "Mausrad-Kauf bleibt" / "kauft statt zu blättern").
+- Locale.lua (enUS/enGB) + 9 Locale_*.lua: der alte Schlüssel ist an derselben Zeile durch den neuen ersetzt (je 1 Zeile, Skript mit assert genau 1 Treffer).
+  Knopf-Name im Text = vorhandene Übersetzung von "Nächstes kaufen" je Sprache (Test prüft das). Keine Platzhalter.
+- Version 0.65.739, CHANGELOG EN/DE.
+
+TESTS (Lua 5.1, tests/wowsim):
+- NEU s740_h16_de_tooltip PASS in allen 12 Sprachen (deDE 10/10, enUS/enGB 11/11, übrige 10/10): (a) Tooltip = neuer Text, kein "Mausrad-Raste";
+  (b) deDE "Das Mausrad blättert nur … kauft nicht", sonst übersetzt und mit dem Knopf-Namen der Sprache, enUS "does not buy"; (c) alter Schlüssel weg;
+  (d) Verhalten passt zum Text: Mausrad über Bereich und Liste ruft DEB:Next nicht auf, Knopf "Nächstes kaufen" vorhanden.
+  Gegenprobe 0.65.738: deDE FAIL 4, enUS FAIL 3, ruRU FAIL 2.
+- Abnehmer und Gold/Kauf PASS 31/31: s666 s667 s737 s735 s739 s738 s736 s208 s58 s51 s559 s656 s657 s660 s670 s671 s692 s699 s733 s734 s9_instant_buy
+  s9_instant_fallback s11_buy_keys s11_buy_instant_snapshot s11_sniper_keeps_going s14_alt_click s14_gold_goal s3_ledger_buys s3_ledger_sales s6_stats
+  s14_guild_bank. s42_testroutine_auto PASS deDE/enUS/ruRU, smoke_all PASS 52/52.
+- Zip: gleiche 121 Dateien wie 738 (diff -rq: AHAnalyzerPro, toc, CHANGELOG EN/DE, UI_Buy, Locale + 9 Locale_*). addon_check OK (lupa). md5 bfcbeec2.
+  Repo AHAnalyzerPro 95d3c66. Kaufweg- und Rechen-Dateien (Sniper, Buy, Seller, Books, Ledger, Activity, Watcher, DEBuy, Disenchant) unverändert.
+
+IM SPIEL PRÜFEN: Einkauf › Knopf "Entzaubern lohnt" überfahren – Tooltip nennt "Nächstes kaufen" und "Mausrad blättert nur … kauft nicht".
+NÄCHSTER PUNKT: H18, H19, H24–H28; Hinweis 736 (Mischfall "einzige", nur Text); H10 braucht Upload.

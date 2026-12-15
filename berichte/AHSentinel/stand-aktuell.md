@@ -1,20 +1,17 @@
-# Stand 15.12.2026 16:04 · Version 0.65.738 veröffentlicht (H15 Buchhaltung zwei Zahlen, Discord) · CurseForge = 0.65.717 · s739 grün in 12 Sprachen
+# Stand 15.12.2026 17:00 · Version 0.65.739 veröffentlicht (H16 Tooltip Mausrad, Discord) · CurseForge = 0.65.717 · s740 grün in 12 Sprachen
 ## Gerade in Arbeit
-- 16:04 Sicherheits-Wecker (:52): 738 = H15 Buchhaltung zwei Zahlen: Rendite = realisiert (Spalten-Tooltip), Ansicht Entzaubern = "Gewinn bewertet"
-  (Kopf + Hinweis-Tooltip), Zeile Entzaubern erklärt Rechnung + Lager aus Entzaubern (oder Grund ohne Lager), Gesamt mit Formel. Bericht
-  2026-12-15-1604-h15-buchhaltung-zwei-zahlen.txt, zur Prüfung.
+- 17:00 Sicherheits-Wecker (:52): 739 = H16 Tooltip "Entzaubern lohnt" (UI_Buy 231): "Nächstes kaufen" kauft, Mausrad blättert nur. Bericht
+  2026-12-15-1700-h16-de-tooltip-mausrad.txt, zur Prüfung.
+- 16:04: 738 = H15 Buchhaltung zwei Zahlen, angenommen 16:19 (H15 Rest: Bild Spieltest 738, Lager-Zeile).
 - 15:07: 737 = H14 Markt-DE-Erklärung, angenommen 15:22.
 - 14:04: 736 = Einzahl Leer-Text, angenommen 14:22 (Hinweis Mischfall nAll 2/#cand 1 "einzige" – offen, nur Text).
-- 12:59: 735 = H8 Messzeile SERVER-BEREIT, angenommen 13:18.
-- 12:05: 734 = H5 Leer-Text Entzauber-Liste mit Grund (keine Suche / Suche läuft / keine lohnenden Teile / Itemstufe n / ab n Stück je
-  Stufe) + H17 Stufen-Tooltip ohne Stufen. Bericht 2026-12-15-1205-h5-de-leer-text.txt, angenommen 12:17.
-- 05:22 Entscheid Nutzer: ohne Pause durcharbeiten. Angenommen bis 733 (Supervisor 11:16: H7 ohne Befund).
-- Reihenfolge Befund 699 (Supervisor): H1, H2, H3, H4, H6, H7, H5, H8, H10 – H1–H4 = 700–703, H6 = 732, H7 = 733, H5 = 734, H8 = 735. Danach H14–H19, H24–H28 (Spieltest Runde 2).
+- 05:22 Entscheid Nutzer: ohne Pause durcharbeiten. Angenommen bis 738.
+- Reihenfolge Befund 699 (Supervisor): H1–H8 erledigt (700–703, 732–735). Danach H14–H19, H24–H28 (Spieltest Runde 2): H14 737, H15 738, H16 739, H17 734.
 - Heartbeat-Push ≤ 25 Min., damit die Cloud-Wecker nicht parallel arbeiten. Cloud-Wecker (Nutzer 04:44): "AHS-Arbeit" trig_01S9nyuZTainWuiaiQQRtCdY :22,
   "AHS-Arbeit Sicherheit" trig_01H71wVUodEinbzHbbApk6gp :52, beide Cloud, Laptop-Wecker gelöscht.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort umsetzen (HOCH vor allem).
-2. H16 UI_Buy 231 Mausrad-Text, dann H18, H19, H24–H28 (H15 mit 738, H17 mit 734 umgesetzt). Hinweis 736 Mischfall "einzige" (nur Text).
+2. H18 (Markt › Heute unplausible Vorschläge, zu belegen), H19 (Heute-Klick vs Tooltip), H24–H28. Hinweis 736 Mischfall "einzige" (nur Text).
 3. H10 Altfälle gegen echten Bestand (braucht Upload, keine Korrektur ohne OK).
 4. Nach Spieltest/Upload: Spieltest-Listen auswerten; Messzeilen FARM-EP, AHLEDGER-API, HAENDLERPREIS-PRUEF, BEUTE-DE. Daten-abhängig: R8 (ab ~26.12.), G10, R5/R6/B11.
 ## Offen beim Nutzer
@@ -26,6 +23,7 @@
 ## Entscheide des Nutzers seit letztem Stand
 - keine neuen (letzte: 15.12. 05:22 ohne Pause weiterarbeiten; 04:44 Wecker in der Cloud).
 ## Wichtig zu wissen
+- 739: UI_Buy 231 p.deBtn.tooltip neuer Schlüssel (alter an gleicher Zeile in allen Locale ersetzt); Kommentare 501/524. Mausrad-Kauf weg seit 657 (s666). s740 neu.
 - 738: UI_Ledger 498/553 Spalten-Tooltips, 601–618 Zeile Entzaubern (p.bizStock aus Refresh 812), 620–631 Gesamt-Formel, 834–841 Kopf "Gewinn bewertet" + hint. s739 neu.
 - 737: TT:DECalcLine (Tooltip 1954) für Item- und Markt-Tooltip; UI_MarketView onHover 1923–1938, ShowDetail 2219–2232 MV.detailCut. s738 neu.
 - 736: UI_Buy RefreshDE 561–565: nAll == 1 bzw. #cand == 1 -> Einzahl-Schlüssel; ruRU-Mehrzahl bei 2–4 holprig (nur gemeldet). s737 neu.
