@@ -1,3 +1,15 @@
+H48 (HÖCHSTE STUFE mit H40 – "Sniper hängt") SNIPER WARTET OHNE ENDE AUF DEN EINKAUF: Bilder des Nutzers 15.12. 17:27–17:28 (0.65.738, 1 Ziel Arkane Robe, Sniper AN):
+ Kopf "1 Ziel aktiv · wartet: Einkauf sucht · zuletzt vor 32 s / 38 s / 42 s / 46 s: 0 Treffer", Liste leer, "Ruhemodus: 1 Aufgaben pausiert" – keine Einkauf-Suche
+ sichtbar. Code 738: Sniper wartet, solange B:Blocks() (Buy.lua 270: search ~= nil OR wanted ~= nil OR pending ~= nil). B.wanted wird gesetzt (Buy.lua 365/403/422/
+ 1078) und erst in B:TryStart geräumt (455) – TryStart startet aber nur, wenn NICHT B:OthersBusy() (Sniper beschäftigt?) und A:CanQueryNow("user"). VERDACHT, zu belegen:
+ gegenseitiges Warten (Sniper wartet auf wanted, wanted wartet auf freie Drossel/Sniper) bzw. kein Ereignis ruft TryStart erneut -> Sperre ohne Zeitlimit (Verstoss
+ Erste Direktive). Auftrag: (1) mit Diag belegen (Zeitstempel wanted gesetzt/geräumt, Grund); (2) Sniper wartet nur auf eine LAUFENDE Einkauf-Suche (search) bzw.
+ einen laufenden Kauf (pending), nicht auf "wanted"; (3) jede Wartezeit mit Zeitlimit (wanted älter als 10 s ohne Start -> verwerfen + Diag), TryStart auch per Ticker;
+ (4) Kopf zeigt, WORAUF gewartet wird und seit wann. Test: wanted gesetzt, Drossel belegt -> Sniper sucht nach ≤ 10 s weiter; Gegenprobe 738 rot. Leistung beachten.
+ Sonst in den Bildern OK: 2× Arkane Robe zu 2g50s67 gekauft (Max 2g50s88), Gold 19g86s61 -> 14g85s27 = −5g01s34 = 2 × 2g50s67, Ziel 2/100, Rest 44g98s66.
+ Fenster blieb nach dem Kauf auf dem Item (H47 hier erfüllt, im Test mit mehreren Zielen prüfen). Hinweis: Ziel wurde trotz "jeder Kauf verliert ca. 39s11/Stück" gesetzt
+ (bewusst vom Spieler mit zweitem Klick) – richtig so.
+
 H47 (HOCH, Wunsch Nutzer 15.12. 17:29) SNIPER-FENSTER BLEIBT BEIM KAUF: "Das Fenster soll auf dem Item bleiben, wenn man gerade kauft." Sobald der Spieler bei einem
  Treffer kauft (Preis anfragen / Bestätigen / Mausrad-Raste), bleibt das Sniper-Fenster (Kopf, Liste, Knopf, "Nächster Kauf") auf diesem Ziel, bis der Kauf fertig,
  abgebrochen oder abgelaufen ist (Zeitlimit, z. B. 15 s nach der letzten Aktion – keine Sperre ohne Zeitlimit). Andere Ziele suchen im Hintergrund weiter, ihre Treffer
