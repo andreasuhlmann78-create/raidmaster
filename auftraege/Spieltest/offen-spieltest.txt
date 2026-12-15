@@ -47,6 +47,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.736 (Supervisor 15.12. 14:22, Code geprüft):
+  Einzahl Entzauber-Liste (0.65.736): Einkauf, Rüstung grün suchen, Entzauber-Liste öffnen. Ist genau 1 lohnendes Teil da und liegt es ausserhalb der Itemstufe
+   in den Suchfeldern -> Text "Das einzige lohnende Teil liegt ausserhalb der Itemstufe …" (keine "1"). Bei mehreren Teilen weiter "Alle n lohnenden Teile …".
+   Bild bitte, wenn es vorkommt (nichts kaufen nötig).
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.735 (Supervisor 15.12. 13:18, Code geprüft):
   H8 Server-bereit-Messung (0.65.735): Sniper mit einem Ware-Ziel laufen lassen; kommt "Server noch nicht bereit – der Treffer bleibt", weiter klicken bis gekauft.
    Kauf muss wie bisher gehen (nichts Neues sichtbar). Waren es mehr als 2 Klicks: nach dem Upload steht im Protokoll eine Zeile SERVER-BEREIT

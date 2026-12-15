@@ -1,3 +1,20 @@
+PRÜFUNG 0.65.736 (Supervisor 15.12. 14:22, Sicherheits-Wecker) – ANGENOMMEN (Hinweis 734: Einzahl im Leer-Text der Entzauber-Liste, nur Text). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 735->736 AHAnalyzerPro.lua, toc, CHANGELOG EN/DE, UI_Buy.lua, Locale.lua + 9 Locale_*.lua – genau wie im
+  Bericht 1404. 121 Dateien wie 735. Zip = Repo-Stand 69932e4 (cmp aller Dateien gleich). md5 755421d3. addon_check OK (mit lupa, Lua-Syntax geprüft).
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, DEBuy.lua UNVERÄNDERT; Sn:PriceOK unberührt. Kaufweg unverändert.
+ UI_Buy.lua RefreshDE 561–565 Zeile für Zeile: #cand == 0 und nAll == 1 -> Einzahl Itemstufe; #cand == 1 -> Einzahl Filter mit DEB:BandMin(); sonst Mehrzahl wie
+  735. VisibleDE (444) unverändert (cand = nach Itemstufe, nAll = vor Itemstufe) -> Zählung und Filterkette unverändert, "Nächstes kaufen" gleich. Je Sprache
+  2 neue Schlüssel, %d-Anzahl gleich wie Schlüssel, Filtername je Sprache gleich wie in der vorhandenen Mehrzahl-Zeile (geprüft in allen 10 Locale-Dateien).
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, ADDON_DIR = entpacktes Zip): s737_de_einzahl PASS in allen 12 Sprachen (deDE 12/12, übrige 14/14); Gegenprobe 735
+  deDE FAIL 4, enUS FAIL 6 (wie Bericht). Abnehmer s735_de_leer_text, s736_h8_server_bereit, s208, s58, s733, s734, s51, s559, s656, s670, s692, s699 und
+  Kauf s9_instant_buy, s9_instant_fallback, s11_buy_keys, s11_buy_instant_snapshot, s11_sniper_keeps_going, s14_alt_click PASS 18/18.
+ HINWEIS (kein Befund, nur Text, bei Gelegenheit): Mischfall nAll = 2, #cand = 1 (ein Teil ausserhalb der Itemstufe, eines im Filter "ab n Stück") zeigt "Das
+  einzige lohnende Teil ist durch den Filter … ausgeblendet" – "einzige" stimmt dann nicht ganz (vorher "Alle 1 …", ebenso ungenau). Vorschlag: Einzahl-Filtertext
+  nur bei nAll == 1, sonst z. B. "1 lohnendes Teil durch den Filter … ausgeblendet". ruRU-Mehrzahl bei 2–4 (vom AHS gemeldet) ebenso nur Text, kein Befund.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung.
+ NÄCHSTER PUNKT laut AHS: H10 (braucht Upload), dann H14–H16, H18, H19, H24–H28. AHS still: nein (letzter AHS-Commit 14:04).
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 736.
+
 PRÜFUNG 0.65.735 (Supervisor 15.12. 13:18, Sicherheits-Wecker) – ANGENOMMEN (H8 Messzeile SERVER-BEREIT, nur Messung). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner unter /tmp): 734->735 Sniper.lua, Diag.lua, AHAnalyzerPro.lua, CHANGELOG EN/DE, toc – genau wie im Bericht 1259.
   121 Dateien wie 734. Zip = Repo-Stand c393388 (cmp aller Dateien gleich). md5 c5683a4e. addon_check OK.
