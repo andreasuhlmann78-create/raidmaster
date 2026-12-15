@@ -1,0 +1,11 @@
+AHSentinel 0.65.768 – H18 (a) MARKT › HEUTE: UNGEPRÜFTE ZEILEN IMMER UNTEN – umgesetzt, zur Prüfung ((b) Seltenheit sofort folgt als eigene Version)
+Zeit 00:34 (Europe/Zurich, 2026-12-16). Auf 0.65.767 aufgebaut. Zip md5 0b88ba70. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 767: UI_Main.lua (t:Sort: optionale cfg.sortGroup), UI_MarketView.lua (Markt-Tabelle: sortGroup), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+ Keine neuen Texte.
+UMSETZUNG (Freigabe 00:15, Variante C): t:Sort fragt cfg.sortGroup(it) (pcall, Zahl, Standard 0); less vergleicht zuerst die Gruppe (kleiner zuerst, unabhängig von
+ auf-/absteigend), dann wie bisher. Markt-Tabelle: Gruppe 1 = r.implausible oder r.learning. Tabellen ohne sortGroup: Sortierung unverändert (grp = nil).
+ Summe/Kapitalbedarf unverändert (zählen diese Zeilen weiter nicht).
+AUFRUFER: t:Sort aus t:SetData/Kopf-Klick jeder UI:Table; sortGroup nur in der Markt-Tabelle (UI_MarketView).
+TESTS: NEU s769_heute_unplausibel_unten: 768 PASS 6/6 (mit und ohne UI_REAL; Gold absteigend und aufsteigend: geprüfte oben, unplausibel/lernt noch unten); Gegenprobe
+ 767 FAIL 2 (unplausibel mit grösstem Gold oben). Markt- und Tabellen-Szenarien + s42 + Gold 135/135.
+NÄCHSTER PUNKT: H18 (b) Seltenheit im Einkauf sofort (nur Anzeige), dann H24–H28, H10.
