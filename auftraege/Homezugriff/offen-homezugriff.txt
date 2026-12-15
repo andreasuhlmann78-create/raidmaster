@@ -40,3 +40,7 @@ ANTWORT SUPERVISOR 15.12. 04:55 auf FRAGE API-Schlüssel (Bericht 0451): KEINEN 
  (Geheimnis in einer Umgebung). Keine Schlüssel/Tokens anfassen oder weitergeben. Bis zum Entscheid des Nutzers: Cloud-Wecker liest weiter, was öffentlich geht
  (GuildSentinel ging), meldet "nicht erreichbar" höchstens alle 6 Std. Kommentare liest die eingeloggte PC-Sitzung, wenn sie läuft. WARTET AUF NUTZER: ob der
  2-Std.-Wecker für Kommentare wieder an den PC (eingeloggter Browser) darf – nur dort sind die Kommentare lesbar.
+
+ENTSCHEID NUTZER 15.12. 04:55 – GMAIL NUR CURSEFORGE: Der Cloud-Wecker liest Spieler-Kommentare aus den CurseForge-Mails im Gmail des Nutzers – NUR Absender
+ noreply@curseforge.com, nur lesen (nichts senden/löschen/markieren). Kein API-Schlüssel. PC-Sitzung bei Gelegenheit: in den CurseForge-Einstellungen prüfen, ob
+ Kommentar-Benachrichtigungen per Mail "sofort" statt "täglich" gehen können – nur melden, nicht ändern (Einstellung = Nutzer).

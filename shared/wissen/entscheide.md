@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 15.12.2026
+- 04:55 Homezugriff (Cloud-Wecker) darf im Gmail NUR die Mails von noreply@curseforge.com lesen (Spieler-Kommentare); kein CurseForge-API-Schlüssel.
 - 01:33 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage T647 -> Variante (a): s272 führt T647 als Nachbau-Abweichung (SIM_ONLY), T647 wird allein in neuem s727 mit echter Grenze geprüft (muss grün sein); Testroutine-Code bleibt. Grund: rot nur unter Last im vollen Lauf (auch 690), eigene Läufe grün; Entscheid 12.12. 07:18. Auftrag: offen-ahsentinel.txt PRÜFUNG 0.65.715.
 
 ## 14.12.2026
