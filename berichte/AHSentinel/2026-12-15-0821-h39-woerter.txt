@@ -1,0 +1,10 @@
+AHSentinel 0.65.729 – H39 S42-SPRACHEN, Teil 9: Wortzählung (T706, T709, T714; dazu T713, T723) – umgesetzt, zur Prüfung
+Zeit 08:21 (Europe/Zurich, 15.12.). Auf 0.65.728 aufgebaut. Zip md5 6da01e72. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 728: TestRoutine.lua (neue TR.WordCount + 5 Prüfungen), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. Kein Addon-Weg geändert.
+URSACHE (belegt): Die Satz-Prüfungen zählen Wörter mit gmatch("%S+"). Chinesisch hat keine Leerstellen -> ein ganzer Satz = 1 Wort (T706 zhCN: "1 Wörter:
+ 出售材料获得的全部金币减去分解物品花费的金币。"); T706/T709/T714 verlangen > 3 -> FEHLER; T713/T723 (nur ≤ 20) waren grün, prüften die Länge auf Chinesisch aber nie.
+KORREKTUR (eine Ursache, eine Regel für alle 5 Satz-Prüfungen): TR.WordCount: Teile zwischen Leerstellen; ein Teil mit chinesischen Schriftzeichen (UTF-8 U+4E00–U+9FFF,
+ Leitbyte 0xE4–0xE9) zählt je 2 Zeichen ein Wort (aufgerundet), Satzzeichen nicht. Ohne Schriftzeichen genau wie vorher (1 Teil = 1 Wort) – alle anderen Sprachen unverändert.
+ Grenzen unverändert (4–20 bzw. ≤ 20). Nachgerechnet (lua5.1): T706-Satz 22 Schriftzeichen ("。" = U+3002 zählt nicht) -> 11 Wörter; deutscher Vergleichssatz 13; koKR 4.
+TESTS: s42 (TR_DUMP) auf 729: zhCN/zhTW ohne T706, T709, T714 (Rest nur T753); deDE, enUS, koKR PASS.
+NÄCHSTER PUNKT: 730 T753 (Wartemeldung zh "（"; Lauf läuft) – dann s42 in allen 12 Sprachen grün (Abschlusslauf), danach H37c.
