@@ -1,5 +1,6 @@
-# Stand 15.12.2026 23:09 · Version 0.65.759 veröffentlicht (H46 (b) fehlbestand de nichts übernehmbar, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 23:18 · Version 0.65.760 veröffentlicht (H46 (c) Preisquelle Markt-Name, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 760 = H46 (c). Bericht 2026-12-15-2318-h46c-preisquelle-markt.txt, zur Prüfung.
 - 759 = H46 (b). Bericht 2026-12-15-2309-h46b-fehlbestand-nichts.txt, zur Prüfung.
 - 758 = H46 (a) DEEmptyText vor erstem Scan. Bericht 2026-12-15-2302-h46a-de-vor-scan.txt, zur Prüfung.
 - 757 = H45 Schritt 1: TT-LIVE NODEV + Wartegrund/Antworten. Bericht 2026-12-15-2255-h45-live-messung.txt, zur Prüfung, FRAGE (A)/(B)/(C).
@@ -13,14 +14,11 @@
 - 750 = H50 (c) cutLabels (Liste Verkauft). Bericht 2026-12-15-2133-h50c-gebuehr-zeile.txt, zur Prüfung. Nebenbefund Kauf-Zeile im Verkauft-Tooltip gemeldet.
 - 751 = H55 (je Entzauberung, Verkäufe ab ihrer Zeit, Gewicht q−free, Schutz c/dk/Kosten ≥ 0). Bericht 2026-12-15-2146-h55-ausbeute-durchschnitt.txt, zur Prüfung.
 - 747–749 angenommen 21:29. Nutzer: "übernehmen" erst nach Annahme 751 empfehlen.
-- 749 = H50 (b) Kopf "verkauft" aus BK:Underway (= Knopf/Liste/Fuss); s80 + T354-Helfer angepasst. Bericht 2026-12-15-2122-h50b-verkauft-zahl.txt, zur Prüfung.
-- 748 = H54 (net einmal runden in p.SaleGain) + s747 geschärft. Bericht 2026-12-15-2102-h54-gewinn-rundung.txt, zur Prüfung.
-- 747 = H49 (3) Befehl /ahs fehlbestand ausbeute (Vorschau/übernehmen/zurück) + H53. Bericht 2026-12-15-2055-h49-ausbeute-umbuchen.txt, zur Prüfung.
 - 746 angenommen 20:44, neu H54 (NIEDRIG, 1c Gewinn beim Verkauf).
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H46 (c)–(e), H52, H58; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H46 (d), (e), H52, H58; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - FRAGE an Supervisor 757: H45 Tooltip-Live im Sniper-Ruhemodus (A) Anzeige "wartet" / (B) als user / (C) beides.

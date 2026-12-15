@@ -1,0 +1,10 @@
+AHSentinel 0.65.760 – H46 (c) PREISQUELLE: "MARKT HORDE" STATT "ALLE|HORDE" – umgesetzt, zur Prüfung
+Zeit 23:18 (Europe/Zurich, 15.12.). Auf 0.65.759 aufgebaut. Zip md5 2994d719. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 759: nur Tooltip.lua (TT:PriceSource Kopfzeile), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (belegt): TT:PriceSource (Tooltip 656) schrieb tostring(A.marketKey) = A:MarketKey() = MARKET_ALL .. "|" .. Fraktion (AHAnalyzerPro 6460–6471) – interner Schlüssel.
+ Nebenbei: "|" ist im WoW-Chat ein Steuerzeichen (Escape) – der Schlüssel gehört nicht in eine Chatzeile.
+KORREKTUR: beginnt der Schlüssel mit MARKET_ALL .. "|", wird nur der Teil danach gezeigt ("Horde"/"Allianz"/"Neutral"); andere Schlüssel unverändert.
+TESTS: NEU s761_preisquelle_markt_name: 760 PASS 5/5 (mit und ohne UI_REAL); Gegenprobe 759 FAIL 2. 12 Sprachen 12/12.
+ Angepasst: s726_preisquelle (H31) erwartete den internen Schlüssel -> erwartet jetzt die Anzeige ohne "Alle|"; 760 PASS 23/23, 759 FAIL 1 (Gegenprobe).
+ Abnehmer: Preisquelle-Szenarien + s42 + Gold 62/62 (nach s726-Anpassung), Tooltip tt685 166/166.
+NÄCHSTER PUNKT: H46 (d) Verkauf ohne AHS-Zeile "Verkauf gemeldet" (E1) prüfen, dann (e), H52, H58.
