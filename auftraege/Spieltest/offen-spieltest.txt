@@ -53,6 +53,14 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.741–742 (Supervisor 15.12. 19:19, Code geprüft):
+  H40 Sniper fremder Preis (0.65.741): wie H21 – 3–5 Ware-Ziele (Leinen-, Woll-, Seidenstoff, Kupfererz, Einfaches Holz) reihum 5 Min. laufen lassen. Kein Treffer
+   und keine Chat-Zeile "Treffer: …" mit dem Preis eines ANDEREN Ziels (z. B. "Wollstoff für 40c"). Danach Upload OHNE Entwicklermodus: Zeile SNIPER-FREMD
+   ("davon n mit falscher itemID") zeigt, ob der neue Schutz griff. Nichts kaufen nötig.
+  H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
+   "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
+   Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.740 (Supervisor 15.12. 18:20, Code geprüft):
   H48 Sniper wartet (0.65.740): 1 Ziel, Sniper AN, dann im Einkauf eine breite Suche starten (z. B. Kategorie Stoff, dauert > 20 s). Kopf der Sniper-Liste zeigt
    "wartet: Einkauf sucht (seit X s, höchstens noch Y s)"; nach höchstens ~20 s steht kein "wartet" mehr und "zuletzt vor" zählt neu (Sniper sucht wieder).

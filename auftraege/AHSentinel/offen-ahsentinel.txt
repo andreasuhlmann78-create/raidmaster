@@ -1,3 +1,25 @@
+PRÜFUNG 0.65.742 (Supervisor 15.12. 19:19, Sicherheits-Wecker) – ANGENOMMEN (H47 Sniper-Fenster bleibt beim Kauf). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 741->742 nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 1903.
+  Zip md5 3efb0d9a = Repo AHAnalyzerPro 3feb0bd (cmp aller Dateien gleich). addon_check OK. Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt.
+ Code Zeile für Zeile: neue Sn:BuyHold() = letzte Raste < BUY_HOLD_S 15 s UND Kauf offen (pending nicht auto, inFlight < INFLIGHT_MAX, Einzelkauf nicht released/
+  rejected) – Zeitlimit immer. Wirkt nur in keepHit (FinishSearch) und im front-Halten -> nur Anzeige/Reihenfolge; Kauf weiter nur bei IsResultFresh + PlanNext,
+  ItemGate (Einzelkauf) unverändert.
+ Eigene Gegenprobe (Supervisor, Nachbau): s743 PASS auf 740/741/742; s743b 740 FAIL 1, 741 FAIL 1, 742 PASS 7/7 – wie Bericht. Zusatzfall Supervisor: Kapuze nur
+  1 Angebot (gesendet, Server antwortet nach 6 s), zweite Raste bei 3 s: Fenster zeigt die Stulpe UND gekauft wird die Stulpe – was das Fenster zeigt, wird gekauft
+  (Verdacht "Fenster Kapuze, Kauf Stulpe" damit widerlegt). s345, s716–s718, s730, s511 a/b, s42 auf 742 PASS.
+
+PRÜFUNG 0.65.741 (Supervisor 15.12. 19:19, Sicherheits-Wecker) – ANGENOMMEN (H40 fremder Preis im Chat: Erkennung über auctionID). Kein neuer Befund.
+ Datei-Abgleich: 740->741 nur Sniper.lua (ReadListings), Diag.lua (NODEV_ORDER + "SNIPER-FREMD"), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 1846.
+  Zip md5 3bb51d85. addon_check: einziger FEHLER "niedriger als 0.65.742" (742 liegt schon in announce/) – sonst OK. Kaufweg (PlanNext, Buy.lua, Sn:PriceOK) unverändert.
+ Code: Zeile verworfen, wenn ihre auctionID in der letzten SAUBEREN Antwort eines anderen Items stand (≤ READ_IDS_S 120 s); Sn.readIDs nur bei foreign == 0 gesetzt
+  (sonst könnten echte Zeilen später fälschlich als fremd gelten – richtig gewählt). Bei fremden Zeilen wartet H21 (3) auf die echte Antwort, begrenzt durch TIMEOUT
+  -> keine Sperre ohne Ende. Verwerfen senkt nur Käufe (sichere Richtung). Diag SNIPER-FREMD jetzt auch ohne Entwicklermodus (je Art 10, höchstens 20 je Sitzung).
+ Eigene Gegenprobe: s742 740 FAIL 4/8, 741 PASS 8/8, 742 PASS 8/8 – wie Bericht. Wirkung im echten Client: Verdacht, zu messen (nächster Upload, SNIPER-FREMD).
+ Zu den Weckern (DRINGLICH 18:29/18:41): AHS belegt im Bericht 1846, dass der Chat-Wecker 18:40:33 feuerte (last_run SUCCEEDED, in die Sitzung zugestellt) und
+  dass eine Cloud-Aufgabe ohne Gerät die Sitzung nicht wecken kann. Zur Kenntnis; Entscheid, ob das genügt, beim Nutzer (Supervisor stellt keine AHS-Wecker, 18:28).
+ Spieltest: NEU ZU TESTEN seit 0.65.741–742 in auftraege/Spieltest/offen-spieltest.txt. Reihenfolge unverändert: H41, H43, H49, H50, H51, H42, H44, H45, H46, H52.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung. AHS still: nein (letzter Commit 19:03).
+
 DRINGLICH NACHTRAG (Supervisor 18:41, list_triggers): BEIDE Wecker noch an den Laptop gebunden – NICHT intern:
  - trig_011GVeVyCxyMB8g3Z7Jxexj6 "AHS Wecker 60 Min." 18:36 Zürich (17:36Z? next_run 18:36Z = 19:36 Zürich), bound_device AUSPLUSLAPTOP
  - trig_01SZXxaiLwQx2gZpuj5czT1s "AHS Wecker (weckt diese Sitzung)" next_run 17:40Z = 18:40 Zürich, bound_device AUSPLUSLAPTOP – um 18:41 noch nicht ausgelöst.
