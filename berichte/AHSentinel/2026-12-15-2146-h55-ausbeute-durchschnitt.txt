@@ -1,0 +1,24 @@
+AHSentinel 0.65.751 – H55 AUSBEUTE UMBUCHEN NACH DURCHSCHNITT, NIE NEGATIVER EINSTAND – umgesetzt, zur Prüfung
+Zeit 21:46 (Europe/Zurich, 15.12.). Auf 0.65.750 aufgebaut. Zip md5 dde11b33. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 750: nur Books.lua (DeyScan Teil je Material, DEYieldApply Verkaufs-Teil), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Keine neuen Texte.
+UMGESETZT (Auftrag H55) + ZWEI ERWEITERUNGEN, beide mit echten Daten belegt:
+ (1) wie beauftragt: Lager-Anteil = Δ × Handelsware ÷ (Handelsware + verkaufte Stück), Rest nach verkauften Stück; Schutz: Lager-Einstand (Handelsware) nie < 0,
+     dk in 0..c, Verkaufs-Kosten nie < 0 – was nicht passt -> Rest (dey-Zeile). Beträge je Verkauf rechnet DeyScan -> Vorschau = Übernehmen genau.
+ (2) JE ENTZAUBERUNG statt je Material: Δ einer Entzauberung geht nur auf Verkäufe AB ihrer Zeit (frühere Verkäufe trugen ihren Einstand noch nicht). Beleg Desktop-Daten
+     Ausbeute nach Übernehmen (Desktop): nur (1) +572 182c, mit (2) +496 400c, mit (2)+(3) +212 458c (kleinster Rest der drei Varianten, ohne negative Kosten).
+ (3) GEWICHT = Stück MIT Einstand (q − free): Verkäufe ohne Einstand (alter Bestand/ohne Einkauf, cost 0) trugen keinen Durchschnitt. Beleg Desktop: 703 Verkäufe mit
+     cost 0, davon 610 free ≥ q; z. B. 16202: 10 Verkäufe, 8 mit cost 0 -> nach Stück gingen 75 544c in den Schutz/Rest, mit Gewicht (3) 0c Rest.
+TROCKENLAUF ECHTE DATEN (derselbe Code, nichts hochgeladen): Laptop 485 umgebucht, Kosten Verkäufe +13 704, Ausbeute −3 812 -> +9 892 (−2 906 ohne Materialliste,
+ +12 798 Rest), Lager 0, Gewinn-Änderung 0, zurück byte-gleich. Desktop 2 014 umgebucht, Kosten +284 217, Ausbeute −71 759 -> +212 458, Gewinn-Änderung 0, zurück
+ byte-gleich. Rest bleibt bei Glück-Materialien, wo spätere Verkäufe weniger Einstand trugen als ihr Anteil (Schutz greift: Desktop 16203 13 Verkäufe −145 482,
+ 11082/11084/11135/10998 je 1–2). Verdacht, zu messen: diese Posten wurden zwischendurch anders gebucht (z. B. Salvager-Zurück H43/Zusammenführen) – je Posten nachsehen.
+ Gegenüber 747 (ohne Schutz) nachgemessen: 747 hätte negative Verkaufs-Kosten gebucht – Laptop 1 Verkauf (−2 056c), Desktop 68 Verkäufe (Σ −575 088c).
+ Spieler mit 747 haben "übernehmen" hoffentlich nicht benutzt; "zurück" (747/751) stellt es genau her.
+HINWEIS Rest-Zeile t: NICHT umgesetzt – Code baut auf zeitlich sortiertes Log: Books 1182 (Rückwärtssuche "if (e.t or 0) < from then break end") und 1867
+ ("… < Now() − HB_BUYBACK then break end"). Eine Zeile mit altem t am Ende bräche diese Suchen zu früh ab. Rest bleibt mit t = jetzt (Summe "alles" richtig).
+TESTS: NEU s752_ausbeute_umbuchen_gekaufte_stuecke: 751 PASS 26/26 – Fall Supervisor (10s -> 2 Essenzen 30s, 8 zu 1s gekauft, 8 verkauft): Lager −4s, verkauft −16s,
+ Posten 3s60, dk in 0..c, Gewinn bewertet gleich, zurück 7s60; Verkauf VOR der Entzauberung bekommt 0, Verkauf danach −20s; Stück ohne Einstand kein Anteil (Rest 5s);
+ Zufallsprobe 150 Läufe (892 umgebucht; 2 Figuren, Glück/Pech, fremde Zeilen, 1/8 ohne Liste, gekaufte Stücke, Teilverkäufe): Vorschau ändert nichts, Lager+verkauft+Rest
+ = Δ, nie negativer Lager-Einstand/dk/Verkaufs-Kosten (geänderte Posten), Gewinn bewertet gleich, zurück genau – je 150/150. Gegenprobe 750 FAIL (Posten −12s40,
+ Zufall 12 negative). s748 PASS 36/36 (Zahlen unverändert). Buchhaltung h37 + verwandte + Gold + s42: 107/107.
+NÄCHSTER PUNKT: H51, dann H42, H44, H45, H46, H52 (Nebenbefund Kauf-Zeile im Verkauft-Tooltip aus Bericht 750 wartet auf Entscheid).

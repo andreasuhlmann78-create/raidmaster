@@ -1,7 +1,8 @@
-# Stand 15.12.2026 21:33 · Version 0.65.750 veröffentlicht (H50 (c) Gebühr-Zeile beschriftet, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 21:46 · Version 0.65.751 veröffentlicht (H55 Ausbeute nach Durchschnitt, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
 - 750 = H50 (c) cutLabels (Liste Verkauft). Bericht 2026-12-15-2133-h50c-gebuehr-zeile.txt, zur Prüfung. Nebenbefund Kauf-Zeile im Verkauft-Tooltip gemeldet.
-- 747–749 angenommen 21:29; H55 (MITTEL) offen: Lager-Anteil nach Durchschnitt + Schutz c ≥ 0. Bis dahin: Nutzer NICHT "übernehmen" empfehlen.
+- 751 = H55 (je Entzauberung, Verkäufe ab ihrer Zeit, Gewicht q−free, Schutz c/dk/Kosten ≥ 0). Bericht 2026-12-15-2146-h55-ausbeute-durchschnitt.txt, zur Prüfung.
+- 747–749 angenommen 21:29. Nutzer: "übernehmen" erst nach Annahme 751 empfehlen.
 - 749 = H50 (b) Kopf "verkauft" aus BK:Underway (= Knopf/Liste/Fuss); s80 + T354-Helfer angepasst. Bericht 2026-12-15-2122-h50b-verkauft-zahl.txt, zur Prüfung.
 - 748 = H54 (net einmal runden in p.SaleGain) + s747 geschärft. Bericht 2026-12-15-2102-h54-gewinn-rundung.txt, zur Prüfung.
 - 747 = H49 (3) Befehl /ahs fehlbestand ausbeute (Vorschau/übernehmen/zurück) + H53. Bericht 2026-12-15-2055-h49-ausbeute-umbuchen.txt, zur Prüfung.
@@ -16,7 +17,7 @@
 - 740 = H48 (letzter Cloud-Lauf 17:52), angenommen 18:20. 732–739 aus Cloud-Läufen, angenommen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H55 (vor weiterer Buchhaltung), H51 Post-Abholen, H42, H44, H45, H46, H52.
+2. H51 Post-Abholen, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
@@ -27,8 +28,9 @@
 - 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
 - 15.12. 18:09: Cloud-Wecker AHS-Arbeit (:22) und AHS-Arbeit Sicherheit (:52) aus – Wecker soll nur die Sitzung wecken.
 ## Wichtig zu wissen
-- Wecker: "AHS Wecker 30 Min." trig_01Nib11duvJT3p1EimGjP3gQ, "AHS Wecker 60 Min." trig_017UhmusXoapAdiX2cQCwUc5 (send_later in diese Sitzung,
+- Wecker: "AHS Wecker 30 Min." trig_016EpvcAwxPtspp9Sf1qW4UP, "AHS Wecker 60 Min." trig_01LxhwrAvQxVszGyp5EBr2cJ (send_later in diese Sitzung,
   an AUSPLUSLAPTOP gebunden, feuern trotzdem – belegt 18:40:33 SUCCEEDED). Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
+- 751: Books DeyScan a.parts je Entzauberung, a.adds je Verkauf (Schutz), Apply nutzt a.adds. s752 neu (Zufallsprobe 150).
 - 747: Books DeyScan (dey->de über Figur+Teil+Zeit, Probe Einstand−Σm3 = −amt), DEYieldPreview/Apply/Undo, db.deyRepBackup; UI_Ledger H53. s748 neu.
 - 746: UI_Auctions p.SaleGain + noProfit, UI_Main cfg.noProfit, Tooltip AddProfitLine noProfit, Books BK:UnitCost. s747 neu.
 - 745: Books.lua OnDisenchant allPriced (w = Netto × Stück, Rest aufs grösste); TestRoutine T784 neu. s746 neu.
