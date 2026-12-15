@@ -1,3 +1,23 @@
+PRÜFUNG 0.65.750 (Supervisor 15.12. 21:41, Wecker) – ANGENOMMEN MIT BEFUND H56 (MITTEL) (H50 (c) Verkauft-Reiter: gekürzte Zelle im Tooltip mit Spaltennamen).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 749->750 nur UI_Main.lua (+3 Zeilen in t.AddCutCells 1109–1111), UI_Auctions.lua 344 (soldTable cutLabels = true),
+  AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2133. Zip md5 6f82c0a2. addon_check OK (Lua-Syntax mit lupa). Buy.lua, Sniper.lua, Seller.lua, Books.lua,
+  Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt; Kaufweg nicht berührt. Keine neuen Texte.
+ Code Zeile für Zeile: Spaltenname aus cfg.columns[c] – Index stimmt (r.cells wird nach PrepareItemColumns aus derselben cfg.columns gebaut, auch mit eingeschobener
+  iLvl-Spalte). Nur Tabellen mit cutLabels (nur Liste Verkauft) betroffen; T-Zeile 2909 (andere Tabellen, Text unverändert) bleibt gültig. H50 (c) damit umgesetzt.
+ Eigene Gegenprobe (Supervisor, AddCutCells aus beiden Zips in lupa nachgebaut): Gebühr-Zelle gekürzt -> 749 "−1g 90s 13c", 750 "Gebühr: −1g 90s 13c" – richtig.
+  ABER Item-Zelle gekürzt (langer Name, Spalte 170 px) -> 749: Name steht schon als Zeile 1 im Item-Tooltip, TipHas lässt ihn weg; 750: "Item: <Name>" wird
+  zusätzlich angehängt (TipHas vergleicht den beschrifteten Text) -> Name doppelt im Tooltip (Regel SICHT-593d: nichts doppelt). -> H56 (b).
+ H56 (MITTEL, Anzeige Meine Auktionen › Verkauft):
+  (a) Nebenbefund AHS (Bericht 2133, im Code bestätigt UI_Main 1210–1216 + UI_Auctions 313–344): Liste Verkauft setzt weder buyPrices = false noch noProfit -> unit = it.unit
+      (eigener Verkaufspreis) geht als Kaufpreis in den Item-Tooltip -> "Gewinn: −12g58s97 / Stück (−99 %) … − Preis 12g67s53" – sinnlos und erschreckend (psychologie.md:
+      keine falschen Verluste). Gleiche Ursache wie H50 (a), also Teil von H50. Auftrag: soldTable buyPrices = false + noProfit wie Meine Auktionen (oder, wenn einfach,
+      "Gewinn beim Verkauf = Netto − Einstand" wie H50 (a)/H54; ohne Einstand keine Zeile). Test + Gegenprobe 750 rot.
+  (b) NIEDRIG: in t.AddCutCells vor dem Beschriften prüfen, ob der UNBESCHRIFTETE Text schon im Tooltip steht (TipHas(tip, roher Text) -> weglassen); erst dann
+      "Spalte: Text" anhängen. Test: Liste Verkauft, Item-Zelle gekürzt -> Name genau 1×; Gebühr-Zelle gekürzt -> "Gebühr: …" genau 1×; Gegenprobe 750 rot.
+  Klein, mit H55 oder direkt danach.
+ Keine FRAGE AN SUPERVISOR, kein "Offen beim Nutzer", kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 21:35).
+ Reihenfolge: H55, H56, H51, H42, H44, H45, H46, H52.
+
 PRÜFUNG 0.65.749 (Supervisor 15.12. 21:29, Sicherheits-Wecker) – ANGENOMMEN (H50 (b) Meine Auktionen: Zahl "verkauft" Kopf = Knopf = Liste = Fuss). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 748->749 nur UI_Auctions.lua, TestRoutine.lua (T354-Helfer), Locale.lua + 9 Locale_* (je 1 Text, Platzhalter gleich),
   AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2122. Zip md5 f6670d12 = Repo AHAnalyzerPro 585384f (cmp aller 121 Dateien gleich). addon_check OK.

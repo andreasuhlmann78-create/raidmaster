@@ -60,6 +60,9 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.750 (Supervisor 15.12. 21:41, Code geprüft):
+  H50 (c) (0.65.750): Meine Auktionen › Verkauft, Maus über eine Zeile mit gekürzter Gebühr: Tooltip zeigt "Gebühr: −…" (nicht nur den Betrag). Bild bitte.
+   Bekannt (H56 offen, nicht melden): bei sehr langem Item-Namen steht der Name doppelt ("Item: …"), und die Zeile "Gewinn: … − Preis …" (−99 %) ist falsch.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.747–749 (Supervisor 15.12. 21:29, Code geprüft):
   H49 (3) Entzauber-Ausbeute (0.65.747): NUR "/ahs fehlbestand ausbeute" (Vorschau) eintippen – Zahlen ablesen, Bild bitte. NICHT "übernehmen" (Befund H55 offen;
    Anwenden macht nur der Nutzer). Im Buchhaltungs-Detail: Zeile "Entzauber-Ausbeute" nur, wenn ein Betrag ≠ 0 dasteht (nie "Entzauber-Ausbeute: 0", H53).
