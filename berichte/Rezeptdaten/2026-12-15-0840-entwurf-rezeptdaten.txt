@@ -1,0 +1,111 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update», Lauf 15.12.2026 07:21 (MEZ)
+Geplante Version: 0.9.108 (höchste veröffentlichte: 0.9.107 – GitHub-Release v0.9.107,
+announce/professionsentinel__professionsentinel-0.9.107.md; 0.9.108 ist nirgends veröffentlicht, um 08:40 nochmals geprüft)
+Branch: entwurf-2026-12-15 im ProfessionSentinel-Repo, Commit 9414b34 (Basis main 5b9a8da = 0.9.107)
+NICHT auf main, kein Release, nichts in announce/ oder download/ (Vorrang-Regel, Entscheid 14.11. 08:55).
+Dieser Entwurf ERSETZT den Entwurf vom 14.12. (entwurf-2026-12-14, ea82862, ebenfalls 0.9.108, noch nicht in main):
+er enthält dessen Änderungen (Verkaufspreise «Lager aufschlagen», Fraktion Molkar) vollständig und dazu den neuen
+Forever-Client 1.60.1.71427 (6 neue Rezepte, Zutaten bei 191 Rezepten, 1 weiterer Verkaufspreis).
+Bitte nur entwurf-2026-12-15 zusammenführen; entwurf-2026-12-14 und -12-10 können gelöscht werden.
+ACHTUNG Versionsnummer: Erscheint vor dem Zusammenführen eine 0.9.108 der ProfessionSentinel-Sitzung, muss dieser Entwurf eine
+Nummer höher (nur TOC x4, Core.lua ns.VERSION, CHANGELOG-Überschriften EN/DE).
+
+1. Datenstand dieses Laufs
+- Clients: Forever 1.60.1.71427 (main: 71309, Entwurf 14.12.: 71346), Era 1.15.9.71313 (unverändert), Retail 12.1.7.71423 (main: 71319).
+- QuestieDB: 52ebcc9 vom 13.12.2026 (main: 83878a6 vom 07.12.; gleich wie Entwurf 14.12.)
+- report.md: "New recipes (6)" – Dunkeleisenkohlenpfanne, Trommeln des Ruhms, Gesegnetes Mondbrunnenwasser, Tuch der Sterne,
+  Mondguckerlinse, Irrlichtlaterne. CHANGES=6. Client-Rezepte Forever gesamt 2501 (14.12.: 2495).
+- Rezepte im Addon: Forever 2316 -> 2322, Era 1267, Retail 10173 (unverändert).
+- Era und Retail: nur Kopfzeilen (Build/QuestieDB/Datum); Inhalt per Lua-Vergleich aller Tabellen gleich wie main.
+- pipeline/state/snapshot.json: aus ~/ps-work übernommen (Zeile "builds" + 6 neue Rezepte).
+
+2. Inhalt gegenüber main 0.9.107 (nur Data_Forever.lua; per Lua-Vergleich alt/neu aller ns-Tabellen gezählt)
+a) 6 neue Rezepte, alle Lernstufe 300, Farben 315/315/315, Rezept-Gegenstand ohne bekannte Quelle (nur id + rs=300; QuestieDB
+   kennt die Gegenstände 266132–266137 noch nicht):
+   1277779 Gesegnetes Mondbrunnenwasser (Alchimie, Reagenzien) – Rezept 266132
+   1277780 Dunkeleisenkohlenpfanne (Schmiedekunst, Reagenzien) – Pläne 266133
+   1277781 Irrlichtlaterne (Verzauberkunst, Reagenzien) – Formel 266134
+   1277782 Mondguckerlinse (Ingenieurskunst, Teile) – Bauplan 266135
+   1277783 Trommeln des Ruhms (Lederverarbeitung, Reagenzien) – Muster 266136
+   1277784 Tuch der Sterne (Schneiderei, Reagenzien) – Muster 266137
+   Je eine neue Hauptzutat (Qualität 4): 266138 Sonderbarer Fungus, 266139 Incendius' Furor, 266140 Ritualkerze aus Scholomance,
+   266141 Strahlender Machtkristall, 266142 Qualmender Balg der Bestie, 266143 Verhexter Stoff (Quelle unbekannt), dazu
+   Standardzutaten in grosser Menge (z. B. Trommeln des Ruhms: 266142 x1, 15407 Geschmeidiger unverwüstlicher Balg x12,
+   8170 Unverwüstliches Leder x48; Mondbrunnenwasser: 266138 x1, 13468 Schwarzer Lotus x12, 13463 Traumblatt x32).
+   ns.Items: 18 neu (6 Rezepte, 6 Zutaten, 6 Erzeugnisse).
+b) Zutaten (Spalte 17) bei 191 Rezepten geändert: Schneiderei 101, Lederverarbeitung 35, Schmiedekunst 32, Verzauberkunst 18,
+   Ingenieurskunst 5. Einzeln: 350 Mengen kleiner, 1 grösser (1249069 Echtsilbermedium: 11177 Kleiner strahlender Splitter 1 -> 2),
+   37 Zutaten entfallen, 3 neu. Meist betroffen: 249409 Himmelblauer Farbstoff (101 Rezepte), 249430 Magentafarbener Farbstoff (50),
+   4339 Magiestoffballen (26), 4305 Seidenstoffballen (24), 12359 Thoriumbarren (20), 11082 Große Astralessenz (18).
+   Beispiele: 18405 Runenstofftasche ohne 249430 x4 und 249409 x2; 13926 Goldene Perle in 16 Rezepten (Präfekten-Rüstung, goldene Stoffteile) von 2–14 auf 1–2;
+   Sabatons-Reihe 12359 Thoriumbarren 20 -> 12; Reife/Roben/Gamaschen 1257400–1257411 und 1257419–1257424 ohne 11082 Große Astralessenz;
+   Nether-Schulterstücke/-Manschetten 1257450–1257461 ohne 11175 Große Netheressenz.
+   Zutaten ausgetauscht (2 Rezepte, Ingenieurskunst): 1266940 «Tarner 52» (Name so im Client) jetzt 15994 Thoriumapparat x2 +
+   15992 Dichtes Sprengpulver x2 statt 248820 Tobernit x2, 248823 Mahrblatt x4, 7082 Essenz der Luft x6, 251290 Legionitbarren x2;
+   1317270 Ungeweihte Granate 12359 Thoriumbarren x1 statt 12655 Verzauberter Thoriumbarren x2.
+   BELEG: wago.tools SpellReagents enUS Build 1.60.1.71346 und 71427 einzeln geladen und verglichen: genau 191 SpellIDs geändert,
+   18 neu, 0 weg (die 12 neuen ausser den 6 Rezepten sind keine Berufsrezepte). Die Pipeline-Datei ist byte-gleich mit dem
+   direkt geladenen 71427. Zeilenzahl 3320 -> 3338, also kein abgeschnittener Download (vgl. Retail 71401 am 10.12.).
+   Folge im Addon (Verdacht, zu messen): Herstellkosten, Marge, Einkaufslisten und «Heute tun» rechnen bei diesen Rezepten
+   ab jetzt mit den kleineren Mengen – Gewinne steigen; bei den 101 Rezepten mit Farbstoffen meist nur wenige Kupfer/Silber.
+c) ns.Items Spalte 3 (Händler-Verkaufspreis):
+   - wie Entwurf 14.12.: 273125 Lichs Zeigefinger, 273127 Golemherz, 273128 Funke des Schöpfers, 273129 Essenz der Anarchie,
+     273130 Untoter Motor, 273131 Schreie in Flaschen je 25000 -> 5000 Kupfer (2g 50s -> 50s).
+   - NEU: 279271 Teufelsblutseelenbeutel 80000 -> 5000 (8g -> 50s); Erzeugnis von 1306545 (Schneiderei, Spezialtaschen).
+     Folge: Verkaufswert beim Händler dieses Erzeugnisses sinkt – Verdacht, zu messen: Rangliste/Marge dieses Rezepts fällt.
+d) wie Entwurf 14.12.: ns.NPCs[253140] Molkar (Desolace) Spalte 3 (Fraktion) nil -> "AH" (QuestieDB 52ebcc9,
+   foreverNPCFixes.lua). Begründung und Folgen siehe Entwurf 14.12. Abschnitt 2b.
+e) Unverändert: ns.Trainers, ns.Crates, ns.Factions, ns.Professions, ns.ColorsMeasured, ns.ColorsUnknown.
+Zählung: neue Rezepte Forever 6 / Era 0 / Retail 0; neue Quellen 0 (die 6 Rezept-Gegenstände ohne Händler/Drop/Quest);
+neue Händler 0; neue Drops 0; neue Lehrer 0; geänderte Fertigkeitsstufen 0 (Spalten 7–10 bei keinem Rezept geändert);
+geänderte Zutaten Forever 191 Rezepte; geänderte Verkaufspreise Forever 7; geänderte NPC-Fraktion Forever 1.
+Interface-Nummern unverändert (kein neuer Retail-Patch, weiterhin 12.1.7).
+Nicht geändert: README.md "## Features (0.9.68)" – steht nicht auf der Vorversion 0.9.107, darum belassen.
+
+3. Prüfungen
+3a) Lua 5.1 (lupa.luajit21, loadstring, ns.RecipeRows): Forever 2322, Era 1267, Retail 10173 Rezepte, kein Einbruch;
+    0 Zeilen gelb > grün oder grün > grau; ns.Trainers[165] Forever 31, Era 30; ns.Crates Forever 30. OK
+3b) python3 -I tests/run_smoketest.py: Exit 0 vor und nach dem Versionswechsel, kein ERROR; SELFTEST/DEV LOCK/TODAY/FAVOR OK je Version,
+    check_actions OK. Mock-Testroutine (beide Läufe gleich, = 14.12., Attrappen-Grenze): forever OK 240 · FEHLER 30 · übersprungen 23 ·
+    im Client 9; era OK 227 · FEHLER 27 · übersprungen 44 · im Client 4; retail OK 223 · FEHLER 27 · übersprungen 49 · im Client 3.
+3c) python3 -I tests/run_offline.py ProfessionSentinel: Exit 0 vor und nach dem Versionswechsel (zweiter Lauf mit 0.9.108, fertig 08:38).
+    Forever 271/302 · 0 Fehler · 31 nicht prüfbar; Era 252/302 · 0 Fehler · 50; Retail 248/302 · 0 Fehler · 54 (beide Läufe).
+    Fehlerfenster 0 in allen drei; Sandbox (echte Daten unverändert) OK; alle Aktionen im Mock abgefangen, keine echte Aktion.
+    Laufzeit: der Smoketest braucht hier rund 30 Minuten (Forever ~10 min); ein erster Lauf mit 10-Minuten-Grenze wurde
+    abgebrochen und dann ohne Grenze wiederholt – kein Fehler, nur langsam.
+
+4. CHANGELOG (im Branch)
+EN:
+## 0.9.108
+- WoW Forever: recipe data updated to client 1.60.1.71427 – 6 new recipes (skill 300): Blessed Moonwell Water (Alchemy), Dark Iron Brazier (Blacksmithing), Wisplight Lantern (Enchanting), Moongazer's Lens (Engineering), Drums of Glory (Leatherworking), Shroud of Stars (Tailoring); where the recipes come from is not known yet
+- WoW Forever: reagents changed for 191 recipes (Tailoring 101, Leatherworking 35, Blacksmithing 32, Enchanting 18, Engineering 5) – almost always fewer reagents, some reagents dropped completely (e.g. Runecloth Bag without the two dyes, Nether shoulders and cuffs without Greater Nether Essence)
+- WoW Forever: vendor sell price of the six "Make Camp" key reagents (Lich's Index Finger, Golem Heart, Maker's Spark, Essence of Anarchy, Undeath Engine, Bottled Screams) now 50 silver (before 2 gold 50 silver), Felblood Soul Bag now 50 silver (before 8 gold)
+- WoW Forever: Molkar (recipe vendor in Desolace, e.g. "Centaur Hoofwarmers") is now marked as friendly to Alliance and Horde (before: faction unknown)
+- Data sources (QuestieDB) as of 13 Dec 2026; Classic Era and Retail recipes unchanged
+DE:
+## 0.9.108
+- WoW Forever: Rezeptdaten auf Client 1.60.1.71427 – 6 neue Rezepte (Fertigkeit 300): Gesegnetes Mondbrunnenwasser (Alchimie), Dunkeleisenkohlenpfanne (Schmiedekunst), Irrlichtlaterne (Verzauberkunst), Mondguckerlinse (Ingenieurskunst), Trommeln des Ruhms (Lederverarbeitung), Tuch der Sterne (Schneiderei); woher die Rezepte kommen, ist noch nicht bekannt
+- WoW Forever: Zutaten bei 191 Rezepten geändert (Schneiderei 101, Lederverarbeitung 35, Schmiedekunst 32, Verzauberkunst 18, Ingenieurskunst 5) – fast immer weniger Zutaten, einige fallen ganz weg (z. B. Runenstofftasche ohne die beiden Farbstoffe, Nether-Schulterstücke und -Manschetten ohne Große Netheressenz)
+- WoW Forever: Händler-Verkaufspreis der sechs Hauptzutaten für „Lager aufschlagen“ (Lichs Zeigefinger, Golemherz, Funke des Schöpfers, Essenz der Anarchie, Untoter Motor, Schreie in Flaschen) jetzt 50 Silber (vorher 2 Gold 50 Silber), Teufelsblutseelenbeutel jetzt 50 Silber (vorher 8 Gold)
+- WoW Forever: Molkar (Rezepthändler in Desolace, u. a. „Zentaurenhufwärmer“) ist jetzt für Allianz und Horde als freundlich markiert (vorher Fraktion unbekannt)
+- Datenquellen (QuestieDB) vom 13.12.2026; Rezepte in Classic Era und Retail unverändert
+
+5. Vorbereiteter Discord-Beitrag
+📦 **ProfessionSentinel 0.9.108** – neue Forever-Rezepte und günstigere Zutaten 📚
+
+• **WoW Forever:** 6 neue Rezepte auf Fertigkeit 300 – Gesegnetes Mondbrunnenwasser (Alchimie), Dunkeleisenkohlenpfanne (Schmiedekunst), Irrlichtlaterne (Verzauberkunst), Mondguckerlinse (Ingenieurskunst), Trommeln des Ruhms (Lederverarbeitung), Tuch der Sterne (Schneiderei). Woher die Rezepte kommen, ist noch nicht bekannt.
+• **WoW Forever:** Neue Zutaten bei 191 Rezepten (vor allem Schneiderei, Lederverarbeitung, Schmiedekunst) – fast überall weniger Material, z. B. Runenstofftasche ohne Farbstoffe. Kosten und Marge rechnen ab sofort damit.
+• **WoW Forever:** Händler-Verkaufspreise angepasst – die sechs Hauptzutaten für „Lager aufschlagen“ bringen 50 Silber statt 2 Gold 50 Silber, der Teufelsblutseelenbeutel 50 Silber statt 8 Gold.
+• **WoW Forever:** Rezepthändler Molkar in Desolace gilt jetzt für Allianz und Horde als freundlich.
+• **Datenquellen** vom 13.12.2026; Classic Era und Retail unverändert.
+
+**Installation:** ZIP unten herunterladen, entpacken und den Ordner **ProfessionSentinel** in `Interface/AddOns` ersetzen. Deine Einstellungen bleiben erhalten.
+
+6. Datenstand-Absatz (python3 -I pipeline/datenstand.py ~/ps-work/library.json 0.9.108)
+**📊 Datenstand**
+Stand: Client-Build 1.60.1.71427 · Quellen vom 13.12.2026 · Addon-Version 0.9.108
+**2322 Rezepte**, davon **1065 neu in WoW Forever**:
+Lederverarbeitung 550 · Schmiedekunst 470 · Schneiderei 439 · Ingenieurskunst 254 · Verzauberkunst 235 · Alchimie 186 · Kochkunst 128 · Erste Hilfe 32 · Bergbau 18 · Überlebenskunst 1 · Angeln 3 · Kräuterkunde 3 · Kürschnerei 3
+Quellen: 800 Rezepte vom Händler · 531 als Drop/Weltdrop · 76 aus Quests · 438 vom Lehrer · bei **485** ist die Quelle noch nicht erfasst (meist neue Forever-Rezepte)
