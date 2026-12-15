@@ -1,5 +1,6 @@
-# Stand 15.12.2026 22:19 · Version 0.65.754 veröffentlicht (H51 keine Gekauft-Zeile beim Abholen, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 22:28 · Version 0.65.755 veröffentlicht (H42 Sniper getippter Name, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 755 = H42 p:PickTyped (Tab/Enter im Namensfeld). Bericht 2026-12-15-2228-h42-sniper-getippt.txt, zur Prüfung.
 - 754 = H51 FlushGroups ohne k="g". Bericht 2026-12-15-2219-h51-post-ohne-gekauft.txt, zur Prüfung.
 - 753 = H56 (b) AddCutCells roher Text zuerst, Plain ohne |T|t. Bericht 2026-12-15-2210-h56b-zelle-nicht-doppelt.txt, zur Prüfung.
 - 752 = H56 (a) soldTable buyPrices=false/noProfit + Gewinn beim Verkauf. Bericht 2026-12-15-2157-h56a-verkauft-gewinn.txt, zur Prüfung.
@@ -12,16 +13,9 @@
 - 747 = H49 (3) Befehl /ahs fehlbestand ausbeute (Vorschau/übernehmen/zurück) + H53. Bericht 2026-12-15-2055-h49-ausbeute-umbuchen.txt, zur Prüfung.
 - 746 angenommen 20:44, neu H54 (NIEDRIG, 1c Gewinn beim Verkauf).
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
-- 745 = H49 (1)(2)(4) volle Umbuchung beim Entzaubern (dey.amt 0, dey.lk). Bericht 2026-12-15-2010-h49-volle-umbuchung.txt; FRAGE Reparatur (3).
-- 744 = H43 (Salvager-Zurück nur letzter Lauf, e.bkRun/db.deBuffSeq). Bericht 2026-12-15-1954-h43-salvager-zurueck.txt, zur Prüfung; FRAGE ältere ohne Nummer.
-- 743 = H41 (Kennung = günstigstes echtes Angebot, plan.aid). Bericht 2026-12-15-1930-h41-zaehler-pendel.txt, zur Prüfung.
-- 741/742 angenommen 19:19.
-- 742 = H47 (Sn:BuyHold: Fenster bleibt, solange ein Kauf offen ist, ≤ 15 s). Bericht 2026-12-15-1903-h47-fenster-beim-kauf.txt, zur Prüfung.
-- 741 = H40 (auctionID der vorigen Suche = fremd; SNIPER-FREMD ohne Entwicklermodus). Bericht 2026-12-15-1846-h40-fremder-preis.txt, zur Prüfung.
-- 740 = H48 (letzter Cloud-Lauf 17:52), angenommen 18:20. 732–739 aus Cloud-Läufen, angenommen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H42, H42, H44, H45, H46, H52.
+2. H44, H45, H46, H52, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
