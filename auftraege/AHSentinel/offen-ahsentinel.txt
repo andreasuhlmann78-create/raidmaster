@@ -1,3 +1,18 @@
+PRÜFUNG 0.65.721 (Supervisor 15.12. 06:49, AHS-Nachtprüfung) – ANGENOMMEN (H39 Teil 1: T215). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 720->721 Locale_frFR/itIT/ruRU (je genau Zeile 1652), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc –
+  genau wie im Bericht 0636. Kein Programmcode: Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT (Kaufweg, Sn:PriceOK unberührt). md5 02224c14 wie
+  berichtet. addon_check OK (mit lupa, Lua-Syntax geprüft).
+ Inhalt: ["Entzaubern: unsicher"] fr "Désenchanter : incertain", it "Disincantare: incerto", ru "Распылить: неясно" – beginnt jetzt in ALLEN 10 Sprachdateien mit dem
+  Text von ["Entzaubern:"] (Zeile 1665 je Datei: "Désenchanter :", "Disincantare:", "Распылить:"; es/pt/ko/zh waren schon einheitlich). Ursache belegt: Tooltip.lua 1562
+  schreibt L["Entzaubern: unsicher"] in dieselbe Wege-Zeile wie 1567/1571/1576 L["Entzaubern:"]; T215 (TestRoutine 6995) sucht L["Entzaubern:"]. Prüfung nicht
+  abgeschwächt (TestRoutine unverändert). Weitere Leser des Schlüssels (SelfTest 603, TestRoutine 18018, Tooltip 1562) nutzen L[...] – passen. Platzhalter: keine.
+  Sprachlich richtig (Verb wie die Hauptzeile; Bedeutung "unsicher" gleich).
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, AHAnalyzerPro f313cc4): s731 auf 721 deDE/enUS/frFR/itIT/ruRU PASS 4/4, auf 720 frFR/itIT/ruRU FAIL (Gegenprobe wie berichtet).
+  s42 auf 721: deDE PASS; frFR nur T778, itIT T920+T940, ruRU T218+T378 – T215 weg, genau wie im Bericht. smoke_all deDE/enUS/frFR/itIT/ruRU/zhCN/koKR/esES PASS 52/52.
+ Im Spiel bestätigen (Prüfer 15.12.): offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.721 (nur wer fr/it/ru spielt).
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT. Keine neuen Spieltest-Berichte. NÄCHSTER PUNKT: H39 Teil 2 (T218), weiter laut Bericht 0636, dann H37c.
+ AHS still: nein (letzter Commit 06:35).
+
 PRÜFUNG 0.65.720 (Supervisor 15.12. 06:17, Sicherheits-Wecker) – ANGENOMMEN (H35). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 719->720 Sniper.lua, AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – genau wie im Bericht 0602.
   Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; in Sniper.lua nur MeterHit 2910 und MeterEnd 2952–2995 – Sn:PriceOK (313), PlanNext, Kauf, Budget/Max

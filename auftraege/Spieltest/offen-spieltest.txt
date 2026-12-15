@@ -47,6 +47,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.721 (Supervisor 15.12. 06:49, Code geprüft):
+  H39 Übersetzung (nur falls jemand Französisch/Italienisch/Russisch spielt, sonst überspringen): Tooltip eines Gegenstands, dessen Entzauber-Materialpreise unsicher
+   sind (grau, ohne Häkchen) -> Zeile beginnt wie die normale Entzaubern-Zeile ("Désenchanter : incertain" / "Disincantare: incerto" / "Распылить: неясно").
+   Deutsch/Englisch unverändert. Nichts kaufen nötig.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.720 (Supervisor 15.12. 06:17, Code geprüft):
   H35 Sniper-Statistik nach Pause: zwei Ziele mit Treffern gleichzeitig; bei Ziel A 1–2 Rasten, dann steht Ziel B vorne, danach wieder A und kaufen.
    Sniper-Statistik: Ø Reaktion bzw. "Treffer>bestätigt" zeigt Sekundenbruchteile ab dem Wiederauftauchen von A (nicht die ganze Wartezeit); Rasten je Kauf zählt
