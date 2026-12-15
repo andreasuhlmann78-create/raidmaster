@@ -1,5 +1,16 @@
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
+ANTWORT FREI 15.12. 05:13 (Supervisor, Sicherheits-Wecker) – CurseForge-Release 0.65.717 (Commit "AHSentinel 0.65.717 für CurseForge", md5 bd53337d). Doppelt geprüft:
+ PRÜFUNG 709 (H32 Farm-Leiste a–d) und H31 (Befund + /ahs preisquelle, ANGENOMMEN) in offen-ahsentinel.txt, Release-Notizen curseforge/AHSentinel-changelog-0.65.717.md,
+ Zip 717 selbst gelesen (Befehle farmbar/pricesource, enUS "Farming live", "Display & tooltip"). Je Meldung nur EINE Antwort, genau diesen Text posten.
+ANTWORT FREI 15.12. 05:13 · Spieler B (Kommentar 13.12.2026 ~07:01 UTC, Farm-Leiste) · Englisch · Text:
+ Thanks again for the suggestion! Version 0.65.717 is now on CurseForge. The bar now clearly says "AHSentinel · Farming live". To turn it off permanently:
+ right-click the bar, or Options › Display & tooltip, or type /ahs farmbar off. The X only hides it for the current session.
+ANTWORT FREI 15.12. 05:13 · Spieler A (Kommentar 13.12.2026 ~20:11 UTC, Trank-Preise) · Englisch · NUR TEILWEISE GELÖST (Ursache noch nicht gefunden) · Text:
+ Thanks again for the report! Version 0.65.717 is now on CurseForge. We checked the prices of the new potions and elixirs, and in our tests they update normally,
+ so we haven't found the cause yet. New in this version: /ahs pricesource <item> shows where a price comes from and how old it is. If you still see old prices
+ (e.g. Greater Cleric or Phalanx), please run it on that item and post the result here – that will help us fix it.
+
 DRINGLICH (Nutzer 14.12. 21:14): Den eigenen PC-Wecker "CurseForge-Check alle 2 Std. (Homezugriff)" SOFORT abschalten (update_trigger enabled=false) –
  Befehl des Nutzers, keine Rückfrage. Der Cloud-Wecker übernimmt. Danach kurz im nächsten Bericht vermerken.
 
