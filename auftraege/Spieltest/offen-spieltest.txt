@@ -47,6 +47,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.720 (Supervisor 15.12. 06:17, Code geprüft):
+  H35 Sniper-Statistik nach Pause: zwei Ziele mit Treffern gleichzeitig; bei Ziel A 1–2 Rasten, dann steht Ziel B vorne, danach wieder A und kaufen.
+   Sniper-Statistik: Ø Reaktion bzw. "Treffer>bestätigt" zeigt Sekundenbruchteile ab dem Wiederauftauchen von A (nicht die ganze Wartezeit); Rasten je Kauf zählt
+   die Rasten vor der Pause mit. Verschwindet A nach der Pause ohne weitere Raste: Grund nicht "keine Raste". Kaufen selbst unverändert. Bild bitte.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.719 (Supervisor 15.12. 05:46, Code geprüft):
   H37 Fehlbestand mit Entzauber-Anteil: nach "/ahs fehlbestand de übernehmen" einmal "/ahs fehlbestand de zurück" -> Chat "… (x Buchungen, y Stück)" zählt jede Buchung
    nur einmal; wurde auch "nur Einstand" gebucht, steht eine eigene Zeile "dazu nur Einstand für n Stück …". Lager-Stück und Einstand danach genau wie vor dem

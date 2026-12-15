@@ -1,3 +1,22 @@
+PRÜFUNG 0.65.720 (Supervisor 15.12. 06:17, Sicherheits-Wecker) – ANGENOMMEN (H35). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 719->720 Sniper.lua, AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – genau wie im Bericht 0602.
+  Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; in Sniper.lua nur MeterHit 2910 und MeterEnd 2952–2995 – Sn:PriceOK (313), PlanNext, Kauf, Budget/Max
+  unberührt. Keine neuen Texte (Locale unverändert). md5 02fd3600 wie berichtet. addon_check OK.
+ Sniper.lua Zeile für Zeile: (1) Fortsetzen (Zweig "same") setzt tFront = Now(), tHit bleibt erster Sichtzeitpunkt; neuer Treffer ohne tFront -> t0 = tHit (wie 719).
+  t0 ersetzt tHit in reactSum, Treffer>bestätigt (×2), Suche>Treffer, Treffer>Reserv. und lastEpisode; tConfirm/tReserve werden erst nach dem Fortsetzen gesetzt
+  (neue Episode-Tabelle) -> nie vor t0. NoteBargain (G14, 3045) und BuyLog (2928, Entwickler) messen weiter ab tHit – gewollt. (2) pr = presses + prevPresses:
+  prevPresses = hs.presses, das beim Pausieren (2900) je Abschnitt aufsummiert wird -> jede Raste genau einmal, auch bei mehreren Pausen. idle/missed, Rasten je Kauf
+  (inkl. pressMax) und "keine Raste" zählen jetzt gleich.
+ Hinweis (kein Befund): Bedingung 2984 "(ep.presses or ep.prevPresses)" würde einen fortgesetzten Kauf ganz ohne Raste mit 0 zählen (frischer Treffer: übersprungen);
+  im Spiel nicht erreichbar, weil ein Kauf nur über eine Raste (4220, zählt in die laufende Episode) bestätigt wird. Nur Statistik.
+ Zahlen NACHGERECHNET (s730): A t=0, 2 Rasten, B vorne t=10, A fortgesetzt t=30 (Suche t=29), bestätigt t=30,5 -> Reaktion 30,5 − 30 = 0,5 s (719: 30,5 − 0 = 30,5 s);
+  Suche>Treffer 30 − 29 = 1 000 ms; Rasten 2 + 0 = 2, je Kauf 2/1/max 2. C: 3 + 0 = 3 Rasten -> nicht "keine Raste". G14: C ab erstem Sehen 1 + 1 = 2 s.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, AHAnalyzerPro e914385): s730 auf 720 PASS 12/12, auf 719 FAIL 6 (Gegenprobe, genau (1)–(3) wie berichtet).
+  117 Szenarien (Sniper, Kauf/Einkauf, Gold, Budget, s35x, s700–s719, s12, s457, s42, smoke_all, s73) PASS, dazu s271d_a/_b als Paar PASS – 120/120.
+ Im Spiel bestätigen (Prüfer 15.12.): offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.720.
+ Keine offene FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT. Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung (Antworten 717 schon frei, 05:13).
+ NÄCHSTER PUNKT: H39, dann H37c. AHS still: nein (letzter Commit 06:01).
+
 PRÜFUNG 0.65.719 (Supervisor 15.12. 05:46, AHS-Nachtprüfung) – ANGENOMMEN (H37 inkl. (b)). Kein neuer Befund. FREIGABE SUPERVISOR auf FRAGE (Bericht 0536).
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 718->719 Books.lua, AHAnalyzerPro (nur Version), Locale + 9 Locale_* (je 1 Text), CHANGELOG EN/DE, toc –
   genau wie im Bericht 0536. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 d87f5e13 wie berichtet. addon_check OK (lupa).
