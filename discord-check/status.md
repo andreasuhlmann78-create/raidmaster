@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-15T10:41:09Z (Commit 6a97a49), Server: Alpine Vanguard
+Geprüft: 2026-12-15T11:45:24Z (Commit ab7da75), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -10,22 +10,22 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 7 Std. |
+| ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 8 Std. |
 | ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 16 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
 
 | | Datei | Kanal | Abdeckung | seit Push |
 |---|---|---|---|---|
-| ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 21 Tage |
+| ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 22 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 36 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.733.md | #ahsentinel | 100 % | 35 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.734.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 41 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 4 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 41 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.113.md | #buffsentinel | 100 % | 6 Tage |
+| ✅ ok | buffsentinel__buffsentinel-0.9.113.md | #buffsentinel | 100 % | 7 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 33 Tage |
-| ✅ ok | guildsentinel__guildsentinel-0.9.67.md | #guildsentinel | 100 % | 6 Tage |
+| ✅ ok | guildsentinel__guildsentinel-0.9.67.md | #guildsentinel | 100 % | 7 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.2.md | #hyjal-taktik | 100 % | 4 Tage |
 | ✅ ok | levelpilot__levelpilot-3.13.42.md | #levelpilot | 100 % | 6 Tage |
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 27 Tage |
@@ -37,7 +37,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | professionsentinel__professionsentinel-0.9.107.md | #professionsentinel | 100 % | 6 Tage |
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 16 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 42 Tage |
-| ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 6 Tage |
+| ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 7 Tage |
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
