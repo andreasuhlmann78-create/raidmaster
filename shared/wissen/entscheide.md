@@ -7,6 +7,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 15.12.2026
+- 01:33 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage T647 -> Variante (a): s272 führt T647 als Nachbau-Abweichung (SIM_ONLY), T647 wird allein in neuem s727 mit echter Grenze geprüft (muss grün sein); Testroutine-Code bleibt. Grund: rot nur unter Last im vollen Lauf (auch 690), eigene Läufe grün; Entscheid 12.12. 07:18. Auftrag: offen-ahsentinel.txt PRÜFUNG 0.65.715.
+
 ## 14.12.2026
 - 23:45 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage 711 -> JA: "/ahs fehlbestand de übernehmen" bucht auch dann den Einstand der doppelt gebuchten Entzauber-Beute zurück ins Lager, wenn die Stück schon stimmen (nur Einstand, Stück unverändert; Sicherung/zurück; Gold und Gewinn unverändert). Grundlage Entscheid 20:51 + Bericht 692. Auftrag: offen-ahsentinel.txt PRÜFUNG 0.65.711–712.
 - 22:03 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): (1) Frage 701 -> Variante (a): unter 10 Entzauberungen ohne Buff reine Tabelle, keine Hochrechnung nach oben (folgt K1 05:35; Korrekturen nach unten bleiben) – AHS H34. (2) "/ahs preisquelle" (nur lesen) für H31 – Nutzer kann beides ändern.

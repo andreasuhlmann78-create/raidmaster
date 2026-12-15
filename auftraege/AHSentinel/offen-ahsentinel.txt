@@ -1,3 +1,34 @@
+PRÜFUNG 0.65.715 + H33 (Test) (Supervisor 15.12. 01:33, Sicherheits-Wecker) – ANGENOMMEN (H31-Messbefehl, H33). Neu: H38 (MITTEL, vor dem Release). FREIGABE SUPERVISOR auf FRAGE T647.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 714->715 Tooltip.lua, AHAnalyzerPro (Befehl, Gruppe, Version), Locale + 9 Locale_*, CHANGELOG EN/DE, toc –
+  genau wie im Bericht. Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 a1cb4c58 wie berichtet.
+  addon_check OK.
+ Diff Zeile für Zeile: Tooltip.lua 649–690 TT:PriceSource – nur lesende Aufrufe (A:GetItemName, A:GetCurrent, TT:AgeCase, A:MarketValueBlend in pcall, A:GetMarketValue,
+  db.lastScanTime, FullScan:Data); MarketValueBlend selbst schreibt nichts (Fremd.lua 343–380 nachgelesen). Befehl AHAnalyzerPro 7104–7117: Link / Nummer / Name
+  (A:FindItemByName -> Names:Resolve) / Item unter der Maus, sonst Hinweis; Fehler im pcall nur als Chat-Zeile. Gruppe "hilfe". Kein Gold-Weg, keine Spielernamen
+  (Markt-Schlüssel = Server|Fraktion).
+ H33: Test s700 (AHAnalyzerPro 1b19077) Attrappe D.StaleMain wird nach dem Lauf zurückgesetzt; neuer Fall "veraltet -> kein Ziel, Meldung nennt das Alter".
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1): s726 auf 715 PASS 10/10, auf 714 FAIL 7 (Gegenprobe); s700 auf 715 PASS 10/10, auf 714 PASS 10/10, auf 703 FAIL 2
+  (Gegenprobe vor H13) – wie berichtet.
+ H38 (MITTEL, Anzeige/Psychologie, VOR DEM RELEASE-KANDIDATEN – die Spieler-Notizen bitten die Spieler, die Ausgabe zu posten) PREISQUELLE ZEIGT INTERNE SCHLÜSSEL:
+  Tooltip.lua 671 schreibt "· Quelle: <msrc>" mit dem rohen internen Schlüssel ("eigen", "gemischt", "ahledger", "start", "gehirn") – auch im englischen und den
+  anderen 8 Sprachen ("source: eigen"). Gegen Entscheid Nutzer 05.12. 19:33 (im Spiel nie "Gehirn", Quelle nur im Entwicklermodus) und QUELLE-TEXT1 (07.12. 16:38).
+  Auftrag: Quelle als übersetzter Text (z. B. "eigener Scan" / "eigener Scan + AHledger" / "AHledger" / "Startwert"); "gehirn" ohne Entwicklermodus nur "Marktwert"
+  (keine Quelle), roher Schlüssel nur im Entwicklermodus. Ist das Label schon eindeutig (SourceLabel), die Quelle nicht doppelt nennen. Test s726 ergänzen (enUS: kein
+  deutsches Wort; Gehirn an: kein "gehirn" ohne Entwicklermodus) + Gegenprobe 715. Kein Gold-Weg.
+ FREIGABE SUPERVISOR 01:33 auf FRAGE T647 (Bericht 0109, doppelt geprüft: Messung des Berichts + eigene Läufe): Variante (a). Belegt: s272 im eigenen Lauf GRÜN –
+  715 zweimal, 690 einmal (rote Prüfungen nur SA3/SA9, schon SIM_ONLY); bei AHS im vollen Lauf rot (690 und 714), allein grün (6,9 ms). Rot hängt also an der Last der
+  Maschine bzw. dem Zustand nach ~1000 Prüfungen, nicht an 690–715 – Entscheid Nutzer 12.12. 07:18 (langsamere Test-Szenarien kein Grund zum Zurückhalten, solange
+  nichts einfriert; im Spiel messen). Bedingungen: (1) s272 führt "T647" (genaue ID wie in failIds) in SIM_ONLY mit Kommentar (Grund + Verweis auf diese Freigabe);
+  (2) das Mess-Szenario kommt als s727 ins Repo und prüft T647 ALLEIN mit der echten Grenze (Schritt ≤ 8 ms / Bild ≤ 16 ms) – s727 muss im vollen Lauf grün sein;
+  (3) Verdacht Speicherbereinigung bleibt "zu messen" (im Spiel: Messzeile Heute-Portionen nach dem Release). Variante (b) (Testroutine-Code ändern) NICHT.
+ VORPRÜFUNG Spieler-Notizen (Entwurf 0110, noch kein RELEASE-KANDIDAT): Aufbau wie verlangt, gemeldete Wünsche zuerst, keine H-/K-Nummern, keine Namen; Befehle
+  nachgesehen (farmbar off, pricesource, shortage de apply/undo, salvager apply/undo, Optionen › Anzeige & Tooltip – vorhanden). Zu ergänzen: (1) Sniper-Merker
+  "… deine letzten Einstellungen (Menge, Budget – auch aufgefülltes –, Max, Filter)" (Hinweis 710 (1)); (2) Preisquelle-Satz erst nach H38. Endprüfung beim Kandidaten.
+ Im Spiel bestätigen (Prüfer 15.12.): offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.715.
+ Keine weitere offene FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT.
+ NÄCHSTER PUNKT: H38, T647 nach Freigabe (s272 SIM_ONLY + s727) -> RELEASE-KANDIDAT (voller Lauf, Notizen mit Ergänzungen). Danach H36, H37, H35. AHS still: nein
+  (letzter Commit 01:10).
+
 PRÜFUNG 0.65.714 (Supervisor 15.12. 00:45, AHS-Nachtprüfung) – ANGENOMMEN (H34). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 713->714 Disenchant.lua, Tooltip.lua, AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – genau wie
   im Bericht. Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 3ee6b49a wie berichtet. addon_check OK

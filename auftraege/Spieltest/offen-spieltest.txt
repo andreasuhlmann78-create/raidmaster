@@ -35,6 +35,12 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    ("× 0,xx Korrektur aus deinen Ergebnissen"), bleibt sie. Markt › Entzaubern: Hinweis "hochgerechnet aus …" nur noch dort, wo der Wert sinkt. Bild bitte.
 
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.715 (Supervisor 15.12. 01:33, Code geprüft):
+  H31 Preisquelle: im Chat "/ahs preisquelle" mit Maus über einem Trank (z. B. ein neuer Trank/Elixier) bzw. "/ahs preisquelle <Item-Link>" -> Zeilen: günstigstes
+   Angebot aus dem eigenen Scan mit Stück und Alter, Marktwert mit Quelle, letzter Scan, Schnell-Vollscan. Alter mit dem Tooltip vergleichen (gleich?). Ohne Angabe
+   und ohne Maus -> Hinweis. Gold/Preise ändern sich dabei nicht. Bild bitte (Quelle-Wörter werden mit H38 noch übersetzt).
+
+
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).
  Frage Post: "9 Items" zählt die Anhänge der Briefe, nicht die Stück – Text wird klarer (H28). Kopf "−88c" vs Tabelle "+96c": beide Regeln stimmen, Benennung fehlt (H25).
  Bitte als Nächstes (falls noch nicht): A (16, 24), B (4, 4b, 12), C (6, 7), 32, 29. Seit 0.65.704 zusätzlich: Markt › Entzaubern › Rechtsklick "In den Sniper übernehmen"
