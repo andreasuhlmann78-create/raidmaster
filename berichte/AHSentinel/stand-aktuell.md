@@ -1,5 +1,6 @@
-# Stand 15.12.2026 23:55 · Version 0.65.763 veröffentlicht (H52 Sperr-Uhr je Suche, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 00:02 · Version 0.65.764 veröffentlicht (H60 Fraktion übersetzt, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 764 = H60. Bericht 2026-12-16-0002-h60-fraktion.txt, zur Prüfung. 760/761 angenommen 23:42.
 - 763 = H52 blockId. Bericht 2026-12-15-2355-h52-sperr-uhr.txt, zur Prüfung. H46 (d)(e) geprüft ohne Code (Bericht h46de).
 - 762 = H45 (A)(1) TT:LiveWaitText. Bericht 2026-12-15-2339-h45a-live-wartet.txt, zur Prüfung. (A)(2) nach Upload-Beleg.
 - 761 = H59. Bericht 2026-12-15-2326-h59-tt-live-antworten.txt, zur Prüfung. 756–759 angenommen 23:16; FREIGABE H45 (A): (1) jetzt, (2) erst nach Upload-Beleg.
