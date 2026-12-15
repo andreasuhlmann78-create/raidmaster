@@ -1,0 +1,65 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+Geplante Aufgabe "Raids und Taktiken für WoW Forever" – Lauf 15.12.2026 (Start 07:54 MEZ)
+Nichts veröffentlicht: keine Änderung an announce/, RaidMasterBot/forever_raids.json, RaidMasterBot/raid_materials.json.
+Geändert: research/forever_taktiken.md (erlaubt).
+Noch offen beim Supervisor (frühere Läufe): barrow-taktik__uebersicht-1.4, hyjal-taktik__uebersicht-1.3,
+hyjal-taktik__bandalar-1.2, barrow-taktik__chillhowl/elder-tangleclaw/khalith-the-dreadspinner/well-of-sorrow/amethrax-1.0,
+hyjal-taktik__ancient-of-decay/time-lost-battalion/old-gloomlurker/anara-chillwind/kathris-the-haunted-1.0.
+
+LAGE: Neue Blizzard-Hotfixes vom 14.12. (Forum-Thread 2403040, Beitrag #25; selbst heute NICHT abrufbar – Inhalt aus dem
+Blueposts-Entwurf berichte/Blueposts/2026-12-15-0750-entwurf-blueposts.txt, dort direkt gelesen): Barrow – Fehler bei
+Power Overwhelming + Freizaubern behoben, Power Overwhelming nicht mehr aus der Instanz mitnehmbar; Hyjal – Underdusk
+Frenzies (Trash im Wasser vor Gharalis) Nahkampf stark gesenkt; Raid-Beute aller 3 Raids leicht verbessert.
+-> Für Well of Sorrow 1.0 (beim Supervisor) keine Taktik-Änderung nötig (Fehlerbehebung, Mechanik gleich).
+Weiter keine öffentlichen Logs/Kill-Videos gefunden.
+
+A – NEUE RAIDS: kein neuer Eintrag. Nachgetragen (bisher übersehen): Blizzard zeigte am Ende des offiziellen
+   WoW-Forever-Podcasts (Raid-Folge, ca. 03.12.2026, Senior Game Designer Rowan Ryder) einen kurzen Teaser für einen
+   künftigen PIRATEN-Raid für 10 Spieler (Gebiet ähnlich Beutebucht; Piraten, Wasserelementare, Hydra, Oger, Zwergen-
+   Piratenkapitän). OHNE Namen und OHNE Datum. Warcraft Tavern vermutet einen der 2 Frühjahrs-Raids 2027 (nur Vermutung).
+   -> Wie Scharlachrote Enklave: kein Eintrag in forever_raids.json, solange Name/Datum fehlen. Nur in
+   research/forever_taktiken.md vermerkt. Quellen: GamesRadar 04.12.2026, Warcraft Tavern 03.12.2026, Kotaku.
+
+B – TAKTIK-ENTWÜRFE (Datei daneben, Ziel announce/ ohne ".entwurf"):
+1) hyjal-taktik__sylvestris-dusksong-1.0.entwurf.md – NEU. Method (Jurdi, Stand 13.12.), gegengelesen mit Warcraft Tavern
+   (Luxrah, ohne Datum). Übereinstimmend: geteiltes Leben mit Stormwraith, Abschnitte ca. 80 % / 60 %, Charged Shot
+   (Rückstoss -> Tankwechsel), Rupture, Ricochet, Rain of Arrows, Storm Leap (10 Yards, Verlangsamung), Ruination (Fluch).
+   Widersprüche -> im Beitrag "noch nicht bestätigt": Ruination-Ziele (Method selbst 4 UND 8), Blitzaura (Method: um
+   Stormwraith; WT: um einen betroffenen Spieler). Elune's Grace (99 % weniger Schaden auf Sylvestris) nur Method.
+   Naturresistenz: nur WT ("Naturresistenz von Schamane/Jäger") -> als kleiner Hinweis, kein Resi-Kanal.
+   Flügel: beide Guides "nach Time-Lost Battalion"; WT "letzter Boss Verdant Labyrinth" -> so (mit Quelle) im Beitrag.
+2) hyjal-taktik__gharalis-the-abyssal-1.0.entwurf.md – NEU. Method (Jurdi, Stand 13.12.), gegengelesen mit Warcraft Tavern.
+   Übereinstimmend: 4 Perlen von Elune vor dem Pull, Vicious Bite (Blutung 20 Sek., Tankwechsel), Boiling Scream
+   (30 Sek.), Rotting Spit, Reeking Miasma (30 % langsamer, im Wasser weg), Unstable Possession +5 %/+20 %, Kathris kommt
+   heraus, Kampf endet bei Kathris ca. 40 %. Flügel: BEIDE Guides "nach Old Gloomlurker, vor Kathris" (übereinstimmend).
+   Abweichung: Kathris-Phase laut Method 30 Sek., laut WT bis ca. 60 % -> beides genannt.
+   Method-Zahlen (Biss ca. 10k, 3 Dunst-Ziele) nur aus Method. Underdusk-Frenzy-Nerf aus Hotfix 14.12. als
+   "Text selbst noch nicht gelesen" markiert.
+   Abschnitte gemessen: Sylvestris max. 824, Gharalis max. 851 Zeichen (< 1900).
+   Nicht entworfen: Elder Minderel – neuer Guide nur bei Warcraft Tavern (eine Quelle, ohne Logs, kein Method-Guide) ->
+   gleicher Massstab wie Bandalar 1.0 (zurückgehalten), warten auf zweite Quelle.
+   Weiter KEIN Guide aus zuverlässiger Quelle für Barrow Del'lynar, Ravus and Darlissa, Sonya sowie Hyjal Tracker
+   Stillwind, Council of Thorns, Nythus, The Wild King (Treffer nur Boost-/Verkäufer-Seiten, nicht verwendet).
+   Hinweis Supervisor: Warcraft Tavern Hyjal-Übersicht (Stand 15.12.) ordnet Flügel so: Undergrove (Old Gloomlurker,
+   Gharalis, Kathris), Verdant Labyrinth (Ancient of Decay, Time-Lost Battalion, Sylvestris), Southern Peaks (Anara,
+   Elder Minderel, Tracker Stillwind), danach Rootspire (Council of Thorns, Nythus, The Wild King). Method stimmt bei
+   Gharalis/Kathris und Time-Lost Battalion/Sylvestris überein -> Kandidat für Hyjal-Übersicht 1.4 (noch nicht entworfen,
+   weil 1.3 noch beim Supervisor liegt und die Wiki-Liste nicht gegengeprüft ist).
+
+C – MATERIALIEN/REZEPTE: nichts Bestätigtes. Method-Beutelisten Sylvestris (19 Gegenstände) und Gharalis (20) ohne
+   Handwerksmaterialien. Nichts eingetragen.
+
+D – RESISTENZ-KANÄLE: keine. Sylvestris: nur WT erwähnt Naturresistenz-Buffs (keine Mengen, keine Ausrüstung) -> kein Kanal.
+
+E – TAKTIK-ZAHLEN (research/raidmaster-taktikzahlen.md): keine Zeile mehr "offen" (alle 25 seit 13.12. bearbeitet).
+   Nichts zu tun. RaidData.lua nicht angefasst.
+
+Quellen:
+https://www.method.gg/wow-forever/raids/hyjal-summit/sylvestris-dusksong
+https://www.method.gg/wow-forever/raids/hyjal-summit/gharalis-the-abyssal
+https://www.warcrafttavern.com/forever/guides/sylvestris-dusksong/
+https://www.warcrafttavern.com/forever/guides/gharalis-the-abyssal/
+https://www.warcrafttavern.com/forever/guides/hyjal-summit/
+https://www.gamesradar.com/games/world-of-warcraft/world-of-warcraft-forever-unveils-surprise-new-pirate-raid-a-10-man-encounter-blizzards-keeping-quiet-about-for-now/
+https://www.warcrafttavern.com/news/future-pirate-themed-10-player-raid-teased-for-wow-forever/
+https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25
