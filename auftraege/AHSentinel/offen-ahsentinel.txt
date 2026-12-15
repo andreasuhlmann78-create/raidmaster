@@ -1,3 +1,26 @@
+PRÜFUNG 0.65.727 (Supervisor 15.12. 08:36, Sicherheits-Wecker) – ANGENOMMEN (H39 Teil 7: T435). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 726->727 TestRoutine.lua (nur Prüfung T435, Zeile 12804–12815), AHAnalyzerPro (nur Version), CHANGELOG
+  EN/DE, toc – genau wie im Bericht 0807. Kaufweg-Dateien (Sniper, Buy, Seller, Books, Watcher) und alle Locale UNVERÄNDERT, Sn:PriceOK unberührt. md5 ec0aae05 wie
+  berichtet. addon_check OK.
+ T435 Zeile für Zeile: (b) Stufen-Teil nur dann neu, wenn das alte Muster "%s (%b())" NICHT passt (nur zh) – Text zwischen erstem %s und "：" bzw. ":" derselben
+  Übersetzung. (a) Fusszeile muss mit der übersetzten Menge beginnen (Formatanfang bis "·"), strenger als vorher ("40 " -> "40 Stück "). Nachgerechnet (eigenes
+  Lua 5.1-Skript über alle 10 Locale + deutsch): Stufe "(level 29)", "(nivel 29)", "(niveau 29)", "(livello 29)", "(레벨 29)", "(nível 29)", "(уровень 29)",
+  "（等级 29）", "（等級 29）" steht je in der formatierten Zeile; Menge "40 pcs ", "40 uds. ", "40 pièces ", "40 pz. ", "40개 ", "40 un. ", "40 шт. ", "40 件 " je am
+  Anfang der Fusszeile. Kein Teil abgeschwächt.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, s42 TR_DUMP, alle 11 Sprachen auf 725/726/727): koKR T435 auf 725/726 rot, auf 727 GANZ grün; zhCN/zhTW auf 727 nur noch
+  T706, T709, T714, T753; ruRU T378; deDE/enUS/esES/esMX/frFR/itIT/ptBR PASS – deckt sich mit Bericht.
+ Im Spiel: nur Selbsttest (/ahs test).
+
+PRÜFUNG 0.65.726 (Supervisor 15.12. 08:36, Sicherheits-Wecker) – ANGENOMMEN (H39 Teil 6: T248). Kein neuer Befund.
+ Datei-Abgleich (cmp): 725->726 TestRoutine.lua (nur Prüfung T248, Zeile 8401–8409), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – wie im Bericht 0757.
+  Kaufweg-Dateien und alle Locale UNVERÄNDERT. md5 b50d84f5 wie berichtet. addon_check: einziger FEHLER "niedriger als 0.65.727" (nur weil 727 schon da ist).
+ T248 Zeile für Zeile: "keine zweite Gewinn-Zeile" = keine Zeile BEGINNT (A:PlainText, Leerstellen vorn weg) mit der Bezeichnung aus L["Gewinn: %s / Stück"].
+  Belegt im Code: die Gewinn-Zeile schreibt nur TT:AddProfitLine (Tooltip.lua 1642 tooltip:AddLine(txt), txt beginnt mit der Bezeichnung, Tooltip.lua 1627) –
+  eine echte zweite Gewinn-Zeile wird weiter gefunden. Bezeichnungen nachgerechnet: "Profit: ", "Ganancia: ", "Gain : ", "Guadagno: ", "이익: 개당 ", "Lucro: ",
+  "Прибыль: ", "利润：", "利潤：". zh "出售材料后的利润：" beginnt nicht damit -> falscher Fehler weg. Nicht abgeschwächt.
+ Tests NACHGEMESSEN: zhCN/zhTW auf 725 T248 rot, auf 726 nicht mehr (Rest T435, T706, T709, T714, T753); übrige Sprachen wie 725.
+ Hinweis: 0.65.728–730 sind seit 08:13 erschienen – noch NICHT geprüft (nächster Wecker).
+
 PRÜFUNG 0.65.725 (Supervisor 15.12. 07:57, AHS-Nachtprüfung) – ANGENOMMEN (H39 Teil 5: T778). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 724->725 TestRoutine.lua (nur Prüfung T778, Zeile 19529), AHAnalyzerPro (nur Version), CHANGELOG EN/DE,
   toc – genau wie im Bericht 0750. Kein Addon-Weg: Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua und alle Locale UNVERÄNDERT (Kaufweg, Sn:PriceOK unberührt).
