@@ -47,6 +47,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.732 (Supervisor 15.12. 10:16, Code geprüft):
+  H6 Sniper-Text (0.65.732): Sniper-Reiter, AH offen. Ohne Ziel -> unter dem Kaufen-Knopf "Kein Ziel gesetzt" (auch nach Klick auf den Knopf);
+   mit Ziel, Sniper aus -> "Sniper aus"; Sniper an, kein Angebot unter Max -> wie bisher "… der Sniper sucht weiter". Nichts kaufen nötig.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.728–731 (Supervisor 15.12. 08:55, Code geprüft):
   H39 Selbsttest (nur wer Russisch oder Chinesisch spielt, sonst überspringen): "/ahs test" -> T378, T706, T709, T714, T753 nicht mehr rot. Nichts kaufen nötig.
   H37c Ware angekommen (nur wenn es sich ergibt): Item aus gemischtem Lager (gekauft + entzaubert), für das früher "fehlt" gebucht wurde, kommt per Post an ->

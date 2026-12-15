@@ -1,3 +1,17 @@
+PRÜFUNG 0.65.732 (Supervisor 15.12. 10:16, Sicherheits-Wecker) – ANGENOMMEN (H6 Sniper-Leer-Text "Kein Ziel gesetzt" / "Sniper aus"). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner unter /tmp): 731->732 Sniper.lua, Locale.lua + 9 Locale_*.lua (je 2 Zeilen), AHAnalyzerPro (nur Version),
+  CHANGELOG EN/DE, toc – genau wie im Bericht 1010. 121 Dateien wie 731. Zip = Repo-Stand 475f47f (cmp aller Dateien gleich). md5 e048b68d. addon_check OK (lupa).
+  Buy.lua, Seller.lua, Books.lua, Watcher.lua, UI_Sniper UNVERÄNDERT; Sn:PriceOK unberührt. Kaufweg unverändert.
+ Sniper.lua Zeile für Zeile: neu Sn:NoHitTip (1166–1172), nur Text: keine Ziele (db.targets leer UND Sn.extra leer) -> "Kein Ziel gesetzt"; sonst db.armed aus und
+  kein offenes Wächter-Ziel (HasExtraTargets, wie Sn:IsArmed 4619) -> "Sniper aus"; sonst alter Text. Aufrufer 1190/1196 (ButtonStateRaw, Zustand "none" bleibt)
+  und 4294 (OnTriggerInner, Klick ohne Treffer: weiter false/…/true). Billig mit next(), kein GetTargets im 0,1-s-Takt. Alter Text sonst nirgends verglichen
+  (grep: nur noch NoHitTip und s733 (c)). Neue Schlüssel in allen 12 Sprachen, keine Doppel-Schlüssel.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1): s733 PASS 16/16 in deDE, enUS, zhCN · s208_buy_button PASS 26/26.
+ Hinweis (kein Befund): Wächter-Ziele alle erledigt, Sniper aus, keine eigenen Ziele -> "Sniper aus" statt "Kein Ziel gesetzt" – zutreffend genug, nur Text.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung.
+ NÄCHSTER PUNKT laut AHS: H7, H5, H8, H10, dann H14–H19, H24–H28. AHS still: nein (letzter AHS-Commit 10:10).
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 732.
+
 PRÜFUNG 0.65.731 (Supervisor 15.12. 08:55, AHS-Wecker) – ANGENOMMEN (H37c: Entzauber-Anteil bei Ware angekommen, alte mix-Buchungen). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 730->731 Books.lua, AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – wie im Bericht 0836.
   Sniper.lua, Buy.lua, Seller.lua, Watcher.lua und alle Locale UNVERÄNDERT (Kaufweg, Sn:PriceOK unberührt). md5 afea1ec9 wie berichtet. addon_check OK.
