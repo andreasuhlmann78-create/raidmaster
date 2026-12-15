@@ -1,13 +1,14 @@
-# Stand Supervisor – 15.12.2026 18:21 · AHSentinel 0.65.739 (CurseForge 0.65.717)
+# Stand Supervisor – 15.12.2026 19:20 · AHSentinel 0.65.742 geprüft (CurseForge 0.65.717)
 
 ## Gerade in Arbeit
+- 19:19 Sicherheits-Wecker: 0.65.741 (H40) und 0.65.742 (H47) angenommen, kein Befund; Spieltest 741–742 eingetragen.
 - Spieltest Runde 4 + eigene Tests des Nutzers ausgewertet; Aufträge H40–H51 an AHS.
 
 ## Nächste Schritte (Reihenfolge)
 1. AHS-Versionen prüfen/annehmen (Wecker :22/:52 AHS, Prüfung :07/:37).
 2. Morgen: Nutzer holt Gold (Essenz/Staub-Verkauf 17:55–18:10) ab, /reload -> prüfen: Erlös 186g48s66 (Anzeige) vs 186g48s76 (Books rev),
    Ledger-Käufe 75 (nicht 77 durch Post-Abholen 18:15, H51).
-3. AHS-Reihenfolge: H40, H48, H47, H41, H43, H49, H42, H44, H45, H46, H50, H51, dann H18/H19/H24–H28, dann Masterplan.
+3. AHS-Reihenfolge (H40/H47/H48 angenommen): H41, H43, H49, H42, H44, H45, H46, H50, H51, dann H18/H19/H24–H28, dann Masterplan.
 
 ## Offen beim Nutzer
 - Farm-Leiste Standard beim ersten Start (Vorschlag: aus).
