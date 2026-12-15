@@ -1,5 +1,6 @@
-# Stand 15.12.2026 23:26 · Version 0.65.761 veröffentlicht (H59 TT-LIVE jede Antwort, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 23:39 · Version 0.65.762 veröffentlicht (H45 (A)(1) Live-Preis wartet, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 762 = H45 (A)(1) TT:LiveWaitText. Bericht 2026-12-15-2339-h45a-live-wartet.txt, zur Prüfung. (A)(2) nach Upload-Beleg.
 - 761 = H59. Bericht 2026-12-15-2326-h59-tt-live-antworten.txt, zur Prüfung. 756–759 angenommen 23:16; FREIGABE H45 (A): (1) jetzt, (2) erst nach Upload-Beleg.
 - 760 = H46 (c). Bericht 2026-12-15-2318-h46c-preisquelle-markt.txt, zur Prüfung.
 - 759 = H46 (b). Bericht 2026-12-15-2309-h46b-fehlbestand-nichts.txt, zur Prüfung.
@@ -10,16 +11,13 @@
 - 755 = H42 p:PickTyped (Tab/Enter im Namensfeld). Bericht 2026-12-15-2228-h42-sniper-getippt.txt, zur Prüfung.
 - 754 = H51 FlushGroups ohne k="g". Bericht 2026-12-15-2219-h51-post-ohne-gekauft.txt, zur Prüfung.
 - 753 = H56 (b) AddCutCells roher Text zuerst, Plain ohne |T|t. Bericht 2026-12-15-2210-h56b-zelle-nicht-doppelt.txt, zur Prüfung.
-- 752 = H56 (a) soldTable buyPrices=false/noProfit + Gewinn beim Verkauf. Bericht 2026-12-15-2157-h56a-verkauft-gewinn.txt, zur Prüfung.
 - 750 angenommen 21:41 mit H56 (a)+(b).
-- 750 = H50 (c) cutLabels (Liste Verkauft). Bericht 2026-12-15-2133-h50c-gebuehr-zeile.txt, zur Prüfung. Nebenbefund Kauf-Zeile im Verkauft-Tooltip gemeldet.
-- 751 = H55 (je Entzauberung, Verkäufe ab ihrer Zeit, Gewicht q−free, Schutz c/dk/Kosten ≥ 0). Bericht 2026-12-15-2146-h55-ausbeute-durchschnitt.txt, zur Prüfung.
 - 747–749 angenommen 21:29. Nutzer: "übernehmen" erst nach Annahme 751 empfehlen.
 - 746 angenommen 20:44, neu H54 (NIEDRIG, 1c Gewinn beim Verkauf).
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H45 (A)(1) Tooltip "Live-Preis wartet", H46 (d), (e), H52, H58; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H46 (d), (e), H52, H58; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
