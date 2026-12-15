@@ -1,0 +1,27 @@
+BERICHT AHSentinel 0.65.736 – Hinweis Supervisor 734 (Einzahl im Leer-Text der Entzauber-Liste) – umgesetzt, zur Prüfung
+Sitzung: AHS-Arbeit Sicherheit (Cloud-Wecker :52), 15.12.2026 14:04. Veröffentlicht nur announce/ (Discord). CurseForge bleibt 0.65.717.
+
+AUFTRAG (Prüfung 0.65.734, Hinweis, kein Befund): bei genau 1 Teil heisst es "Alle 1 lohnenden Teile …" – sprachlich holprig; bei Gelegenheit Einzahl.
+URSACHE: UI_Buy.lua 562/565 (Stand 735) formatierte immer L["Alle %d lohnenden Teile …"] mit nAll bzw. #cand, auch bei 1.
+
+UMSETZUNG (nur Text, Zählung und Filterkette unverändert):
+- UI_Buy.lua 561–565 (RefreshDE): #cand == 0 und nAll == 1 -> L["Das einzige lohnende Teil liegt ausserhalb der Itemstufe aus den Suchfeldern."];
+  #cand == 1 -> L["Das einzige lohnende Teil ist durch den Filter \"ab %d Stück je Stufe\" ausgeblendet."] mit DEB:BandMin(); sonst wie bisher (Mehrzahl mit Anzahl).
+  Derselbe Text geht wie bisher in deTable.empty und (ohne Stufen) in den Stufen-Tooltip (H17).
+- 2 neue Schlüssel in allen 12 Sprachen (Locale.lua A.EN für enUS/enGB, 9 Locale_*.lua je 2 Zeilen direkt nach den Mehrzahl-Schlüsseln),
+  Platzhalter %d gleich, Filtername je Sprache = vorhandene Übersetzung. koKR mit "하나" (eins) statt "1개", damit wirklich keine Zahl steht.
+- AHAnalyzerPro.lua/toc 0.65.736, CHANGELOG EN/DE.
+- Hinweis (nicht geändert, nur gemeldet): ruRU-Mehrzahl "Все %d выгодных предметов" ist bei 2–4 grammatisch nicht ganz richtig (russisch "предмета");
+  sachlich richtig, nur Text – bei Bedarf als eigener Punkt.
+
+TESTS (Lua 5.1, tests/wowsim):
+- NEU s737_de_einzahl PASS in allen 12 Sprachen (deDE 12/12, übrige 14/14): (a) 1 Teil ausserhalb Itemstufe -> genauer Einzahl-Text, keine Zahl,
+  Tooltip nennt denselben Grund; (b) 1 Teil mit 5 Stück -> Einzahl mit "20"; (c) 2 Teile -> weiter Mehrzahl mit Anzahl (Filter und Itemstufe);
+  (d) Schlüssel je Sprache übersetzt. Gegenprobe 0.65.735: deDE FAIL 4, enUS FAIL 6 (a, b, d) – (c) dort grün.
+- Abnehmer PASS: s735_de_leer_text (deDE, enUS, koKR, zhCN, ruRU), s51, s559, s656, s657, s660, s670, s671, s675, s677, s692, s699, s208, s58, s733,
+  s734, s736, s702, s719, s720, s722, s724, s728, s729, s732. Gold/Kauf: s9_instant_buy, s9_instant_fallback, s11_buy_keys, s11_buy_instant_snapshot,
+  s11_sniper_keeps_going, s14_alt_click PASS. s42_testroutine_auto PASS in allen 12 Sprachen (je 3 parallel).
+- Zip: gleiche 121 Dateien wie 735 (diff -rq: AHAnalyzerPro, toc, CHANGELOG EN/DE, UI_Buy, Locale + 9 Locale_*). addon_check OK (lupa).
+  md5 755421d3. Repo AHAnalyzerPro 69932e4. Kaufweg-Dateien (Sniper, Buy, Seller, Books, Watcher, DEBuy) unverändert.
+
+NÄCHSTER PUNKT: H10 (braucht Upload, keine Korrektur ohne OK), dann H14 Markt-DE-Erklärung, H15, H16, H18, H19, H24–H28.
