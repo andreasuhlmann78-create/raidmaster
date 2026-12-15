@@ -1,3 +1,21 @@
+PRÜFUNG 0.65.734 (Supervisor 15.12. 12:17, Sicherheits-Wecker) – ANGENOMMEN (H5 Leer-Text der Entzauber-Liste nennt den Grund, H17 Stufen-Tooltip). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner unter /tmp): 733->734 UI_Buy.lua, Locale.lua + 9 Locale_*.lua (je 3 Zeilen), AHAnalyzerPro (nur Version),
+  CHANGELOG EN/DE, toc – genau wie im Bericht 1205. 121 Dateien wie 733. Zip = Repo-Stand 83d2f10 (cmp aller Dateien gleich). md5 90b123ac. addon_check OK (lupa).
+  DEBuy.lua, Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt. Kaufweg unverändert (BuyNext nimmt weiter nur shown).
+ UI_Buy.lua Zeile für Zeile: VisibleDE (446–450) gibt zusätzlich #all (vor Itemstufe) zurück, Kette Kandidaten -> FilterIlvl -> BandFilter unverändert.
+  RefreshDE 556–565: why = busy -> "Suche läuft ..."; nAll 0 -> (lastQuery oder results) "letzte Suche fand keine …" sonst alter Text; #cand 0 -> "Alle n … Itemstufe"
+  (n vor dem Filter); sonst "Alle n … ab m Stück je Stufe" (n = nach Itemstufe, m = BandMin). Nur Text in deTable.empty (UI_Main 1471/1723: SetData ändert den
+  Text nicht, zeigt ihn nur bei 0 Zeilen). Tooltip-Zusatz nur bei #bands == 0 – BandFilter (DEBuy 223ff.) legt für jeden Kandidaten eine Stufe an, also
+  #bands == 0 genau wenn #cand == 0 -> Zusatz ist immer einer der ersten drei Gründe, nie widersprüchlich. 2-s-Drossel während der Suche unverändert, keine neue Rechnung.
+  Neue Schlüssel in allen 12 Sprachen (enGB -> enUS), Platzhalter %d gleich, Filtername je Sprache = vorhandene Übersetzung von "ab %d Stück je Stufe". CHANGELOG EN/DE stimmt.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1): s735_de_leer_text PASS 18/18 in deDE, enUS, frFR, koKR, ruRU, zhCN, zhTW; Gegenprobe 733 FAIL 7 (wie Bericht).
+  Test nicht abgeschwächt (prüft genaue Texte inkl. Anzahl). Abnehmer s51, s559, s656, s657, s660, s670, s671, s675, s677, s692, s699, s208, s58, s733, s734,
+  s702, s719, s720, s722, s724, s728, s729, s732 PASS 23/23.
+ Hinweis (kein Befund, nur Text): bei genau 1 Teil heisst es "Alle 1 lohnenden Teile …" – sprachlich holprig, sachlich richtig; bei Gelegenheit Einzahl.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung.
+ NÄCHSTER PUNKT laut AHS: H8, H10, dann H14–H16, H18, H19, H24–H28. AHS still: nein (letzter AHS-Commit 12:09).
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 734.
+
 PRÜFUNG 0.65.733 (Supervisor 15.12. 11:16, Sicherheits-Wecker) – ANGENOMMEN (H7 Sniper-Klick bei AUS: Meldung "Einmal gesucht – Sniper ist aus, sucht nicht weiter"). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner unter /tmp): 732->733 UI_Sniper.lua, Locale.lua + 9 Locale_*.lua (je 1 Zeile), AHAnalyzerPro (nur Version),
   CHANGELOG EN/DE, toc – genau wie im Bericht 1104. 121 Dateien wie 732. Zip = Repo-Stand 43cbff0 (cmp aller Dateien gleich). md5 27bb629a. addon_check OK (lupa).
