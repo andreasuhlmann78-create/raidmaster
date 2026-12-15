@@ -1,0 +1,15 @@
+AHSentinel 0.65.746 – H50 (a) MEINE AUKTIONEN: GEWINN BEIM VERKAUF STATT KAUF-GEWINN – umgesetzt, zur Prüfung ((b) und (c) folgen je als eigene Version)
+Zeit 20:32 (Europe/Zurich, 15.12.). Auf 0.65.745 aufgebaut. Zip md5 597d7051. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 745: UI_Auctions.lua (Tabelle Meine Auktionen: buyPrices aus, noProfit, p.SaleGain, Zeile im tooltipLines), UI_Main.lua (UI:Table OnEnter:
+ cfg.noProfit -> buyContext { noProfit }, rc.noProfit), Tooltip.lua (AddProfitLine: noProfit -> keine Zeile; Neuaufbau mit rc.noProfit), Books.lua (neu BK:UnitCost),
+ Locale + 9 Locale_* (je 1 Text), AHAnalyzerPro (Version), CHANGELOG EN/DE, toc. Kein Kaufweg berührt.
+URSACHE (belegt): UI:Table (UI_Main 1208) setzt für jede Zeile buyContext = Preis der Zeile, ausser cfg.buyPrices == false. Die Tabelle "Meine Auktionen" (UI_Auctions 129)
+ hatte das nicht -> Tooltip.lua TT:AddProfitLine rechnete "Gewinn beim Kauf" = bester Weg nach Gebühren − EIGENER Angebotspreis (Bild 17:55: 3g01s04 − 3g16s88 = −15s84,
+ −5 % = genau die AH-Gebühr).
+KORREKTUR: Meine Auktionen: keine Kauf-Gewinnzeile (buyContext.noProfit, auch beim Neuaufbau des Tooltips durch den Client). Neu im Zeilen-Tooltip (nur laufende Auktion):
+ "Gewinn beim Verkauf: ±x / Stück = Netto (nach Gebühren) − Einstand y" – Netto = Preis/Stück − Gebühr (Forever A:FeePerPiece, sonst Anteil), Einstand = BK:UnitCost
+ (Posten der Figur, nur Handelsware ohne Eigenbedarf, c/q gerundet). Ohne Posten/Einstand 0: keine Zeile.
+TESTS: NEU s747_meine_auktionen_gewinn: 746 PASS 8/8 (Friedensblume, Einstand 4s, Preis 9s01 -> Netto 8s55, Gewinn +4s55; ohne Einstand keine Zeile); Gegenprobe 745
+ FAIL 3 (Kauf-Zeile mit "− Preis" da, keine Verkaufs-Zeile). 12 Sprachen 12/12. Tooltip-Szenarien tt685 (166) + u676 (183) PASS, Verkaufen/Auktionen s1_tooltip,
+ s2_* (8), s42, smoke_all, s12, s457 PASS. Gold 56/56.
+NÄCHSTER PUNKT: H49 (3) Reparatur alter Ausbeute + H53 (Freigabe 20:16), dann H50 (b), (c), H51, H42, H44, H45, H46, H52.
