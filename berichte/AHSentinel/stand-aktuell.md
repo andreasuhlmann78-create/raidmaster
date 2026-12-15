@@ -1,5 +1,6 @@
-# Stand 15.12.2026 14:04 · Version 0.65.736 veröffentlicht (Einzahl Leer-Text DE-Liste, Discord) · CurseForge = 0.65.717 · s42 grün in 12 Sprachen
+# Stand 15.12.2026 15:03 · Version 0.65.736 veröffentlicht (Einzahl Leer-Text DE-Liste, Discord) · CurseForge = 0.65.717 · s42 grün in 12 Sprachen
 ## Gerade in Arbeit
+- 15:03 Sicherheits-Wecker (:52): H14 Markt-DE-Erklärung in Arbeit (Rechenzeile im Markt-Tooltip, ein Satz Tabelle × Faktor, Detailzeilen). 736 angenommen 14:22.
 - 14:04 Sicherheits-Wecker (:52): 736 = Hinweis 734 Einzahl ("Das einzige lohnende Teil …", 12 Sprachen). Bericht 2026-12-15-1404-de-einzahl.txt,
   zur Prüfung. 735 angenommen (Supervisor 13:18, kein Befund).
 - 12:59: 735 = H8 Messzeile SERVER-BEREIT, angenommen 13:18.
