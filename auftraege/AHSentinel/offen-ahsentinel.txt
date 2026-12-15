@@ -1,3 +1,13 @@
+H50 (MITTEL – Anzeige Verkaufen/Meine Auktionen) Bilder Nutzer 15.12. 17:55–18:10 (0.65.739), Essenz/Staub aus der Entzaubern-Runde:
+ (a) Tooltip eigene Auktion "Gewinn: −15s84 / Stück (−5 %) = 3g01s04 (nach Gebühren) − Preis 3g16s88": rechnet gegen den EIGENEN Verkaufspreis ->
+     immer −5 %, sinnlos. Richtig: Netto − Einstand (Kostenbasis aus Books, nach H49 korrekt). Ohne Einstand: Zeile weglassen.
+ (b) Kopf "17 verkauft (196g30s26, erhalten 186g48s66)" aber Knopf "Verkauft (21)" und Fuss "Gold unterwegs 186g52s97 (21 Verkäufe)": die 4 Zeilen
+     Einfaches Holz ("sollte da sein", 16:56) fehlen im Kopf. Eine Zahl, überall gleich (Kopf = Liste = Fuss).
+ (c) Tooltip im Verkauft-Reiter (18:10): Zeile "−1g90s13" ohne Beschriftung am Ende (= Gebühr der markierten Zeile). Beschriften oder weglassen.
+ (d) Messwert (für markt-strategie, kein Code): Anzeige "Verkauft in: ca. 2 Std." (Essenz, Absatz 278/Tag) bzw. "ca. 4 Std." (Staub, 725/Tag) –
+     tatsächlich alles 46 Essenz in 7 Min. (17:57–18:04), 217 Staub bis 18:10. Verdacht, zu messen: Absatz-Schätzung zu tief / Abend-Spitze fehlt.
+ Test je Punkt; Gegenprobe 739 rot.
+
 H49 (HOCH – Buchhaltung/Gold) ENTZAUBERN-UMBUCHUNG VERLIERT KOSTEN: Daten 15.12. 17:43–17:48 (0.65.738/739, 73× Entzaubern mit Salvager):
  Books de-Einträge Kosten 1757819c (= Kaufpreise laut Ledger, stimmt), Material-Kostenbasis (books[16204/16203/14344].c, = Summe m[3]) aber nur 1291206c.
  Differenz 466613c = Summe dey.amt (dey.ex Summe 2465105). Material-Wert dv = 1940169c > Kosten – trotzdem sofort −46g66 gebucht. Laut
