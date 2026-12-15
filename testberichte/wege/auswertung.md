@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4212, Knoten 1571, zusammenhängende Teile 27
+- Wegstücke 4216, Knoten 1571, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1503 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -456,11 +456,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2557, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2558, Knoten 1048, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
   - Teil 3: 2 Knoten, Bereich 42–44 / 30–30
+  - Teil 4: 2 Knoten, Bereich 80–80 / 31–31
 - **Ausreisser:** Wegstück 1: Sprung 4.3 % von 72.1,31.0 nach 70.9,35.1
 - **Ausreisser:** Wegstück 1: Sprung 7.2 % von 70.9,35.1 nach 66.2,40.5
 - **Ausreisser:** Wegstück 1: Sprung 5.2 % von 63.9,37.9 nach 60.7,42.0
@@ -486,7 +487,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1236, Knoten 823, zusammenhängende Teile 7
+- Wegstücke 1237, Knoten 823, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 774 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -1491,3 +1492,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 9080 | 1418 | 5.9,47.6 -> 5.8,47.4 | 0.2 % | klein |
 | 9081 | 1418 | 6.0,47.7 -> 5.8,47.6 | 0.2 % | klein |
 | 3296 | 1454 | kein Ort im Datenpaket -> 53.3,80.1 | - | fehlt im Datenpaket |
+| 3353 | 1454 | 79.8,31.4 -> 79.6,31.1 | 0.4 % | klein |
+| 14942 | 1454 | kein Ort im Datenpaket -> 79.1,31.6 | - | fehlt im Datenpaket |
+| 15006 | 1454 | kein Ort im Datenpaket -> 79.5,29.3 | - | fehlt im Datenpaket |
+| 15350 | 1454 | 80.7,30.5 -> 80.6,30.7 | 0.2 % | klein |
