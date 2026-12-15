@@ -1,0 +1,7 @@
+AHSentinel – H39 ABSCHLUSSLAUF s42 in 12 Sprachen auf 0.65.730 – umgesetzt, zur Prüfung (nur Messung, keine neue Version)
+Lauf je Sprache einzeln (TR_DUMP=1, Lua 5.1, AHAnalyzerPro f0ba55a = 0.65.730, nacheinander):
+ deDE PASS · enUS PASS · enGB PASS · frFR PASS · esES PASS · esMX PASS · itIT siehe unten · ptBR PASS · ruRU PASS · koKR PASS · zhCN PASS · zhTW PASS.
+ itIT im Gesamtlauf 1× rot: V T310 "längste Portion 8.1 ms" (Grenze 8 ms) und beim ersten Wiederholen H T373 "cache:today:10 20,8 ms" – beides Zeitgrenzen, parallel
+  liefen die Abnehmer-/Gold-Läufe von 731 (2 Kerne). Danach itIT allein zweimal hintereinander PASS (ganz grün). -> Verdacht Last, kein Befund; keine Prüfung geändert.
+ Gegenprobe 0.65.720 itIT (gleicher Rechner, allein): T215, T920, T940 rot – genau die in 721/723/724 behobenen.
+Ergebnis H39: s42 in allen 12 Sprachen grün (bis auf Zeitgrenzen unter Last). Vorher (720): 9 Sprachen rot mit zusammen 35 roten Prüfungen (zhCN/zhTW je 9).
