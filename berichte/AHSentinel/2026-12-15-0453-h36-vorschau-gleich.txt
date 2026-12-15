@@ -1,0 +1,33 @@
+AHSentinel 0.65.718 – H36 FEHLBESTAND-DE-VORSCHAU = ÜBERNAHME – umgesetzt, zur Prüfung
+Zeit 04:52 (Europe/Zurich, 15.12.). Auf 0.65.717 aufgebaut. Zip md5 cc445af6. addon_check OK (Lua-Syntax lupa). Startdatei unverändert. Nur announce/ (kein download/, kein CurseForge).
+Datei-Abgleich gegen 717: Books.lua, AHAnalyzerPro (nur Version), Locale + 9 Locale_* (je 2 neue Texte), CHANGELOG EN/DE, toc. Sniper/Buy/Seller/Watcher/UI_Ledger unverändert.
+
+CLOUD-WECKER (DRINGLICH 04:44, umgesetzt 04:52): create_trigger ohne requires_local_device, permission_mode auto:
+ - "AHS-Arbeit" trig_01S9nyuZTainWuiaiQQRtCdY, CRON_TZ=Europe/Zurich 22 * * * * – bound: keiner (Cloud)
+ - "AHS-Arbeit Sicherheit" trig_01H71wVUodEinbzHbbApk6gp, CRON_TZ=Europe/Zurich 52 * * * * – bound: keiner (Cloud)
+ Text eigenständig (Repos per add_repo, pull, stand + offen lesen, AHS-Commit < 30 Min. -> nichts tun, sonst EIN Punkt mit allen Qualitätsregeln, Bericht, stand, push, nachprüfen).
+ Die Laptop-Wecker (send_later 04:40: trig_01X5BSWigwQWHfs2dp9GnT3k, trig_01RvVoArHrb3asou6YYDdYR7; davor trig_01U2Mb…, trig_01KHxt…) gelöscht. Keine neuen send_later.
+
+H36 (1) URSACHE (belegt, 717): BK:DEDoublePreview (Books 2253–2296) zählte "de" und "fehlt" aller Figuren (kein e.ch-Filter, Z. 2266), zog e.ddRuns nicht ab und
+ rechnete ohne BK:HaveCount; DEDoubleApply (2316–2445) nur eingeloggte Figur, mit Abzug und Bestand-Abgleich. Aufrufer (grep): AHAnalyzerPro 7138–7140 (Befehl),
+ UI_Ledger 589 (Tooltip Lager-Zeile, nutzt pv.q/pv.cost).
+ KORREKTUR: Rechnung in local DERun(self, db, D, dry) (Books neu). Apply = DERun(dry=false), unverändertes Verhalten (gleiche Schleifen, gleiche Rundung).
+ Vorschau = DERun(dry=true): auf Kopien der "fehlt"-Buchungen (CopyFlat, ddRuns=nil) und der Lager-Posten (eigene cb-Tabelle, Put/Pos schreiben nur dorthin),
+ deDblSeq/Sicherung/RepairNote/Diag nicht berührt. pv.q = Stück zurück + nur Einstand, pv.cost = Einstand zurück, pv.short = nicht im Bestand.
+ Chat: Kopf nennt Figur und "gleiche Rechnung wie /ahs fehlbestand de übernehmen"; je Material: fehlt, aus Entzaubern, schon übernommen, Vorschlag -> Stück zurück /
+ nur Einstand / nicht im Bestand, Einstand zurück. Nichts mehr offen -> "nichts (mehr) zu übernehmen". 2 neue Texte, 10 Locale-Dateien, Platzhalter-Reihenfolge geprüft.
+ Folge für den Tooltip (UI_Ledger 589, Code unverändert): Hinweis nur noch, wenn "übernehmen" für diese Figur wirklich etwas bucht.
+H36 (2) URSACHE (belegt, 717 Books 2479–2481): Zweig "Posten seither verändert" zog nur q/c ab; Put hatte dn/dk (bei "de" ganz) und oq/oc mitgebucht.
+ KORREKTUR: jede Lauf-Zeile in e.ddRuns merkt jetzt, was Put an dn/dk/oq/oc gab (Feld x=1; "nur Einstand": dk = c, wenn der Posten dn hat). DEDoubleUndo zieht im
+ Zweig "verändert" über SubShare genau das ab; alte Läufe ohne x (aus 711–717) anteilig wie Take (dn × Stück/q0, dk × Einstand/c0); dn ≤ q, dk ≤ c, oq ≤ q, oc ≤ c;
+ q = 0 -> alles leer wie Take. Zweig "unverändert" (Sicherung zurück) unverändert.
+ Zahlen NACHGERECHNET (s728 d): Essenz 98 / 147 000, dn/dk 98 / 147 000; Kauf +3 / +4 500; zurück -> 13 / 19 500, dn 98 − 88 = 10, dk 147 000 − 132 000 = 15 000
+ (717: dn 98 > 13 Stück). (e) alter Lauf: dn 98 − rund(98 × 88 / 101 = 85,39) = 13, dk 147 000 − rund(147 000 × 132 000 / 151 500 = 128 079,2) = 18 921.
+ s728 Staub Bestand 22: Vorschlag 30 -> 2 Stück zurück (2 × 300 = 600) + nur Einstand 22 (5 × 300 + 17 × 300 = 6 600) = 7 200, 30 − 2 − 22 = 6 nicht im Bestand.
+TESTS (Lua 5.1, je einzeln bzw. run_par):
+ - NEU s728_fehlbestand_de_vorschau_gleich: 718 PASS 16/16; Gegenprobe 717 FAIL 9 (genau a–e: Vorschau 128/144 000 statt 118/141 000, nach dem Lauf 27 statt 0,
+   andere Figur 10 statt 0, keine Figur im Chat, dn 98 statt 10). 12 Sprachen 12/12 PASS.
+ - Abnehmer: s702, s703, s722, s723, s724, s676, s680, s689, s690, s12_chat_commands, s42, s457_sv_basis, s457_sv_kaputt, s56, s70, smoke_all – 17/17 PASS (mit s728).
+ - Gold: 56 Einkauf-/Kauf-Szenarien PASS.
+ - s722 (Vorschau vor dem Lauf 118) und s703 (Vorschau 2 / 500) unverändert grün: dort stimmen alte und neue Rechnung überein.
+NÄCHSTER PUNKT: H37 (Entzauber-Anteil bei "mix"-Posten, Zurück-Meldung zählt Stück), dann H35, dann H39.
