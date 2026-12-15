@@ -1,0 +1,27 @@
+AHSentinel 0.65.733 – H7 SNIPER-KLICK-BEI-AUS (Live-Prüfung 699) – umgesetzt, zur Prüfung
+Zeit 11:04 (Europe/Zurich, 15.12.). Sicherheits-Wecker (letzter AHS-Commit 10:10, > 30 Min.). Auf 0.65.732 aufgebaut. Zip md5 27bb629a. addon_check OK (mit lupa).
+Nur announce/. Datei-Abgleich gegen 732 (diff -rq der entpackten Zips): UI_Sniper.lua, Locale.lua + 9 Locale_*.lua (je 1 neue Zeile), AHAnalyzerPro (nur Version),
+ CHANGELOG EN/DE, toc. 121 Dateien wie 732 (Liste aus der alten Zip). Sniper.lua, Buy, Seller, Books, Watcher unverändert. Kaufweg unverändert, Sn:PriceOK unberührt.
+URSACHE (belegt, laut Befund KEIN FEHLER): UI_Sniper.lua 400–402 (Stand 732, onClick der Zielliste): bei offenem AH und nicht erledigtem Ziel ruft der Klick
+ Sn:Search(e.key) (Sniper.lua 2025) – einmal, auch bei Sniper aus. Die Meldung war "Suche: <Name> ..." (Sniper.lua 2096) und sagte nicht, dass danach nichts mehr
+ kommt. Weitersuchen hängt an Sn:IsArmed() (Sniper.lua 1869/4619: db.armed ODER offenes Wächter-Ziel).
+UMSETZUNG (kleinster Diff, nur Text, Verhalten unverändert):
+ UI_Sniper.lua 402–406: wenn Sn:Search ok UND not Sn:IsArmed() -> Meldung L["Einmal gesucht – Sniper ist aus, sucht nicht weiter"] .. " (<Zielname>)".
+ Sniper an oder offenes Wächter-Ziel (sucht weiter) -> Meldung wie bisher "Suche: <Name> ...". Suche abgelehnt (z. B. Server-Drossel, soft) -> wie bisher.
+ Nach 8 s übernimmt die Meldungszeile wie bisher den Knopf-Grund (seit 732 "Sniper aus") – passt zusammen.
+ Neuer Text in 12 Sprachen (deDE Schlüssel; enUS/enGB "Searched once – the sniper is off and won't keep searching"; es/esMX "Buscado una vez – el sniper está
+  desactivado y no sigue buscando"; fr "Recherché une fois – le sniper est désactivé et ne continue pas"; it "Cercato una volta – lo sniper è disattivato e non
+  continua a cercare"; ko "한 번 검색함 – 스나이퍼가 꺼져 있어 더 검색하지 않습니다"; pt "Buscado uma vez – o sniper está desligado e não continua buscando";
+  ru "Поиск выполнен один раз – снайпер выключен и дальше не ищет"; zhCN "已搜索一次——狙击已关闭，不再继续搜索"; zhTW "已搜尋一次——狙擊已關閉，不再繼續搜尋") –
+  Wortwahl wie "Sniper aus" (732) je Sprache. Kein Format-Platzhalter in der Übersetzung (Name wird angehängt).
+TESTS (Lua 5.1, eigener Lauf):
+ NEU s734_sniper_klick_aus (13 Prüfungen): (a) Ziel (Max 1 Kupfer), Sniper aus, Klick auf die Zielzeile -> genau 1 Suche (searchCount +1, Verhalten wie bisher),
+  Meldung = neuer Text + Name, Suche endet, danach 30 s KEINE weitere Suche; (b) Sniper an, Klick -> Meldung ohne Aus-Text ("Suche: <Name> ..."); kein Kauf,
+  kein Lua-Fehler. 733: PASS in allen 12 Sprachen. Gegenprobe 732 (deDE): FAIL 1 – genau (a) Meldung ("Suche: Golddorn ...").
+ Abnehmer: s733, s208_buy_button, s285_ui_clean_teil1 und s460 (klicken Zielzeilen), s58_sniper_messages, s11 (2), s710, s688, s694, s638, s625, s44, s195, s197,
+  s81, s10, s2 PASS 18/18. Gold/Buchung: s702, s719, s720, s722, s724, s728, s729, s732 PASS 8/8. smoke_all PASS 52/52.
+ s42 (Testroutine) in 12 Sprachen PASS. Hinweis: esES war im ersten Lauf (12 parallel) rot, weil der Speicher knapp war (Prozess vom System beendet);
+  allein wiederholt PASS – kein Code-Grund.
+IM SPIEL zu testen: Sniper-Reiter, AH offen, Sniper AUS, auf ein Ziel klicken -> Meldung "Einmal gesucht – Sniper ist aus, sucht nicht weiter (<Name>)", danach
+ keine weitere Suche; Sniper AN, auf ein Ziel klicken -> "Suche: <Name> ..." wie bisher.
+NÄCHSTER PUNKT (Reihenfolge Befund 699): H5 Leer-Text Entzauber-Liste, dann H8, H10; danach H14–H19, H24–H28.

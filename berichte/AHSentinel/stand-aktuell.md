@@ -1,17 +1,18 @@
-# Stand 15.12.2026 10:12 · Version 0.65.732 veröffentlicht (H6, Discord) · CurseForge = 0.65.717 · s42 grün in 12 Sprachen
+# Stand 15.12.2026 11:05 · Version 0.65.733 veröffentlicht (H7, Discord) · CurseForge = 0.65.717 · s42 grün in 12 Sprachen
 ## Gerade in Arbeit
-- 10:10 Sicherheits-Wecker (:52): 732 = H6 Sniper-Leer-Text ("Kein Ziel gesetzt" / "Sniper aus"), Bericht 2026-12-15-1010-h6-sniper-leer-text.txt, zur Prüfung.
-- 05:22 Entscheid Nutzer: ohne Pause durcharbeiten (dem Supervisor mitgeteilt). Angenommen bis 731 (Supervisor 08:55: 728–731 ohne Befund, H39 komplett, s42 12/12 grün).
-- Reihenfolge Befund 699 (Supervisor): H1, H2, H3, H4, H6, H7, H5, H8, H10 – H1–H4 = 700–703, H6 = 732. Danach H14–H19, H24–H28 (Spieltest Runde 2).
+- 11:04 Sicherheits-Wecker (:52): 733 = H7 Sniper-Klick bei AUS -> Meldung "Einmal gesucht – Sniper ist aus, sucht nicht weiter (<Name>)",
+  Verhalten unverändert. Bericht 2026-12-15-1104-h7-sniper-klick-aus.txt, zur Prüfung.
+- 05:22 Entscheid Nutzer: ohne Pause durcharbeiten. Angenommen bis 732 (Supervisor 10:16: H6 ohne Befund).
+- Reihenfolge Befund 699 (Supervisor): H1, H2, H3, H4, H6, H7, H5, H8, H10 – H1–H4 = 700–703, H6 = 732, H7 = 733. Danach H14–H19, H24–H28 (Spieltest Runde 2).
 - Heartbeat-Push ≤ 25 Min., damit die Cloud-Wecker nicht parallel arbeiten. Cloud-Wecker (Nutzer 04:44): "AHS-Arbeit" trig_01S9nyuZTainWuiaiQQRtCdY :22,
   "AHS-Arbeit Sicherheit" trig_01H71wVUodEinbzHbbApk6gp :52, beide Cloud, Laptop-Wecker gelöscht.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort umsetzen (HOCH vor allem).
-2. H7 (NIEDRIG, nur Meldung): Klick auf ein Ziel bei Sniper AUS sucht einmal (UI_Sniper ~393 Sn:Search) -> Meldung "Einmal gesucht – Sniper ist aus, sucht nicht weiter". Kein Verhalten ändern.
-3. H5 Leer-Text Entzauber-Liste (UI_Buy emptyText): keine Suche / Suche läuft / keine lohnenden Teile / alle durch Filter ausgeblendet (mit Anzahl); mit H17 Band-Tooltip.
-4. H8 Diag-Zeile Wartezeit Server bereit (> 2 Klicks), H10 Altfälle gegen echten Bestand (braucht Upload, keine Korrektur ohne OK).
-5. H14 Markt-DE-Erklärung, H15 Buchhaltung zwei Zahlen, H16 UI_Buy 231 Mausrad-Text, H17, H18, H19, H24–H28.
-6. Nach Spieltest/Upload: Spieltest-Listen auswerten; Messzeilen FARM-EP, AHLEDGER-API, HAENDLERPREIS-PRUEF, BEUTE-DE. Daten-abhängig: R8 (ab ~26.12.), G10, R5/R6/B11.
+2. H5 Leer-Text Entzauber-Liste (UI_Buy emptyText ~513): keine Suche / Suche läuft / keine lohnenden Teile / alle durch Filter ausgeblendet (mit Anzahl);
+   mit H17 Band-Tooltip.
+3. H8 Diag-Zeile Wartezeit Server bereit (> 2 Klicks), H10 Altfälle gegen echten Bestand (braucht Upload, keine Korrektur ohne OK).
+4. H14 Markt-DE-Erklärung, H15 Buchhaltung zwei Zahlen, H16 UI_Buy 231 Mausrad-Text, H17, H18, H19, H24–H28.
+5. Nach Spieltest/Upload: Spieltest-Listen auswerten; Messzeilen FARM-EP, AHLEDGER-API, HAENDLERPREIS-PRUEF, BEUTE-DE. Daten-abhängig: R8 (ab ~26.12.), G10, R5/R6/B11.
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V) behalten?
 - Frage 13:13 (Bericht 691) Zielzähler beim Neusetzen: (a) nur Stückzahl oder (b) Stückzahl + Gold übernehmen?
@@ -21,6 +22,7 @@
 ## Entscheide des Nutzers seit letztem Stand
 - keine neuen (letzte: 15.12. 05:22 ohne Pause weiterarbeiten; 04:44 Wecker in der Cloud).
 ## Wichtig zu wissen
+- 733: UI_Sniper 402–406 (onClick Zielliste): Search ok und not Sn:IsArmed() -> neuer Text + " (<Name>)"; mit Wächter-Ziel/Sniper an wie bisher. s734 neu.
 - 732: Sn:NoHitTip (Sniper.lua 1166) – billig mit next(), mit offenem Wächter-Ziel bei Sniper aus bleibt "… sucht weiter". s208 an neuen Text angepasst.
 - 731: EntryShare (Books 1601) auch in UndoMissingArrived (alte mix-Buchungen). 730: H39 komplett (s42 12/12 grün).
 - 692: Entzauber-Beute kam doppelt (DE_LOOT + Beute-Meldung) -> verrechnet, Sperre CorrectStock 60 s; nur ausserhalb Testroutine.
@@ -30,4 +32,5 @@
 - Daten-Repo: /home/claude/goldsentinel-daten (Zweig sicherung), Uploads je Rechner/Konto; nie Namen in Berichte.
 - Release-Ablauf (Cloud): Zip = gleiche 121 Dateien wie Vorversion (Liste aus der alten Zip, zip -X -D), addon_check (lupa), nur announce/.
 - Tests: tests/wowsim/scenarios_new.lua; Lua 5.1 per apt (lua5.1); Lauf: ADDON_DIR=<repo> lua5.1 run.lua <name>, SIM_LOCALE=<loc> je Sprache.
+- s42 nicht 12× parallel laufen lassen (Speicher knapp, Prozess wird beendet -> falsches Rot); höchstens 3–4 gleichzeitig.
 - Flakes: s4_craft_panel, s88 (Parallel-Lauf), s271d_b nur über run_all.
