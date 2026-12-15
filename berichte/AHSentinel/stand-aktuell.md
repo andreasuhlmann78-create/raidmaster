@@ -1,5 +1,7 @@
-# Stand 15.12.2026 21:22 · Version 0.65.749 veröffentlicht (H50 (b) Kopf = Liste = Fuss, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 21:33 · Version 0.65.750 veröffentlicht (H50 (c) Gebühr-Zeile beschriftet, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 750 = H50 (c) cutLabels (Liste Verkauft). Bericht 2026-12-15-2133-h50c-gebuehr-zeile.txt, zur Prüfung. Nebenbefund Kauf-Zeile im Verkauft-Tooltip gemeldet.
+- 747–749 angenommen 21:29; H55 (MITTEL) offen: Lager-Anteil nach Durchschnitt + Schutz c ≥ 0. Bis dahin: Nutzer NICHT "übernehmen" empfehlen.
 - 749 = H50 (b) Kopf "verkauft" aus BK:Underway (= Knopf/Liste/Fuss); s80 + T354-Helfer angepasst. Bericht 2026-12-15-2122-h50b-verkauft-zahl.txt, zur Prüfung.
 - 748 = H54 (net einmal runden in p.SaleGain) + s747 geschärft. Bericht 2026-12-15-2102-h54-gewinn-rundung.txt, zur Prüfung.
 - 747 = H49 (3) Befehl /ahs fehlbestand ausbeute (Vorschau/übernehmen/zurück) + H53. Bericht 2026-12-15-2055-h49-ausbeute-umbuchen.txt, zur Prüfung.
@@ -14,7 +16,7 @@
 - 740 = H48 (letzter Cloud-Lauf 17:52), angenommen 18:20. 732–739 aus Cloud-Läufen, angenommen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H50 (c) Gebühr-Zeile Verkauft-Tooltip, H51 Post-Abholen, H42, H44, H45, H46, H52.
+2. H55 (vor weiterer Buchhaltung), H51 Post-Abholen, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
