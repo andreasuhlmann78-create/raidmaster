@@ -47,6 +47,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.718 (Supervisor 15.12. 05:04, Code geprüft):
+  H36 Fehlbestand-Vorschau: "/ahs fehlbestand de" -> Kopf nennt die Figur und "gleiche Rechnung wie … übernehmen"; Zahlen merken. Dann "/ahs fehlbestand de übernehmen":
+   gebucht wird genau, was die Vorschau zeigte. Danach nochmals "/ahs fehlbestand de" -> "nichts (mehr) zu übernehmen". Auf einer zweiten Figur: nur deren Zahlen.
+   Gold und Gewinn bleiben gleich. Bild bitte (Chat).
 
 ANTWORT SUPERVISOR 20:50 auf Runde 3 Teil F: Danke. 27, 23 OK. 15: Meldung richtig, dass nichts übernommen wurde, ist ein bekannter Fehler (H12).
  Frage Post: "9 Items" zählt die Anhänge der Briefe, nicht die Stück – Text wird klarer (H28). Kopf "−88c" vs Tabelle "+96c": beide Regeln stimmen, Benennung fehlt (H25).

@@ -1,3 +1,25 @@
+PRÜFUNG 0.65.718 (Supervisor 15.12. 05:04, Sicherheits-Wecker) – ANGENOMMEN (H36). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 717->718 Books.lua, AHAnalyzerPro (nur Version), Locale + 9 Locale_* (je 2 Texte), CHANGELOG EN/DE, toc –
+  genau wie im Bericht 0453. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 cc445af6 wie berichtet. addon_check OK (lupa).
+ H36 Books.lua Zeile für Zeile: alter Apply-Körper unverändert in local DERun(self, db, D, dry) verschoben; Apply = DERun(false) (deDblSeq, Sicherung wie vorher).
+  dry: "fehlt"-Buchungen als CopyFlat (ddRuns=nil), Lager-Posten als Kopie in eigener cb-Tabelle; Put/Pos schreiben nur in tdb.cb (Pos fasst nur db.cb an),
+  deDblSeq nicht erhöht, keine Sicherung/Diag – die Vorschau ändert nichts. Filter e.ch == ch und Abzug ddRuns (v.used/v.coUsed) gelten jetzt auch für die Vorschau.
+  (2) Jede Lauf-Zeile merkt dn/dk/oq/oc genau so, wie Put sie bucht (ohne dn bei bt "de" ganz – deckt sich mit Put Z. 286); co-Zeilen merken dk = c, wenn der Posten
+  dn hat. DEDoubleUndo Zweig "verändert": SubShare zieht genau ab, alte Läufe (ohne x) anteilig; dn ≤ q, dk ≤ c, oq ≤ q, oc ≤ c; q = 0 -> alles leer. Aufrufer:
+  Befehl (AHAnalyzerPro 7138–7140) und UI_Ledger 589 (pcall, nutzt pv.q/pv.cost) – passen. Platzhalter der 2 neuen Texte in allen 10 Locale-Dateien gleich (5 bzw. 10).
+ Zahlen NACHGERECHNET: 88 + 5 + 25 = 118 Stück, 132 000 + 1 500 + 7 500 = 141 000; zurück 98 + 3 − 88 = 13 / 147 000 + 4 500 − 132 000 = 19 500, dn 10, dk 15 000;
+  alter Lauf rund(98 × 88 / 101 = 85,39) = 85 -> dn 13, rund(147 000 × 132 000 / 151 500 = 128 079,2) -> dk 18 921; Staub 2 + 22 + 6 = 30, (2 + 22) × 300 = 7 200.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, AHAnalyzerPro 6653ef0): s728 auf 718 PASS 16/16, auf 717 FAIL 9 (Gegenprobe, genau a–e wie berichtet); Abnehmer 17/17 PASS
+  (s702, s703, s722, s723, s724, s676, s680, s689, s690, s12, s457 ×2, s56, s70, smoke_all, s42); Gold/Kauf/Buchhaltung 77 Szenarien PASS.
+ Hinweis (kein Befund): in den 9 fremden Sprachen nennt die Vorschau-Zeile den deutschen Befehl "/ahs fehlbestand de übernehmen" (funktioniert); enUS richtig "shortage de apply".
+ NACHTRAG 717 (unabhängige zweite Messung, Sicherheits-Wecker): eigener VOLLER Lauf auf der veröffentlichten Zip 0.65.717 (run_par, PAR=2, 38 Min.): 988/988 PASS, 0 FAIL
+  (inkl. s276/s332 Zeitprüfungen, s42 deDE/enUS, smoke_all 12 Sprachen). s42 frFR (T215, T778) und zhCN (T218, T248) auf 717 und 665 gleich rot – bestätigt die Freigabe
+  04:41 (H39). T778: Prüfung schneidet mit "^[^:]+" ab – frFR schreibt " : " (Test nimmt deutsche Schreibweise an). Spieler-Notizen 717: englisch "stale" und
+  "add to sniper" heissen im Spiel "outdated" und "Move to the Sniper" – in den nächsten Notizen gleich benennen (kein Befund, Release bleibt).
+ Im Spiel bestätigen (Prüfer 15.12.): offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.718.
+ Keine offene FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT. Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung (Homezugriff 04:48: CurseForge nicht erreichbar).
+ NÄCHSTER PUNKT: H37, H35, H39. AHS still: nein (letzter Commit 04:52).
+
 !!! DRINGLICH – ZUERST, VOR DEM RELEASE (Nutzer 15.12. 04:44, Wiederholung des Befehls 14.12. 20:58, NICHT umgesetzt) !!!
  Deine Wecker "AHS Wecker" (trig_01U2MbKT9LKpu8kgPdBNHKN7) und "AHS Sicherheits-Wecker" (trig_01KHxt1hexwY6XCJjXEjfJmi) hängen am LAPTOP (bound_device AUSPLUSLAPTOP)
  und lösen NIE aus. Sofort zwei Wecker in der CLOUD anlegen: create_trigger OHNE requires_local_device (cron, stündlich): "AHS-Arbeit" CRON_TZ=Europe/Zurich 22 * * * *
