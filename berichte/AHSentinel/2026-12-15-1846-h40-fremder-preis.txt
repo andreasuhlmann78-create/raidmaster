@@ -1,0 +1,20 @@
+AHSentinel 0.65.741 – H40 FREMDER PREIS IM CHAT – umgesetzt, zur Prüfung
+Zeit 18:43 (Europe/Zurich, 15.12.). Auf 0.65.740 aufgebaut (Zip aus announce/, AHAnalyzerPro 10a61d7). Zip md5 3bb51d85. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 740: Sniper.lua (nur ReadListings), Diag.lua (NODEV_ORDER + "SNIPER-FREMD"), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. Kaufweg
+ (PlanNext, Buy, Sn:PriceOK) unverändert. Keine neuen Texte.
+BELEG: Upload 18:19 (DESKTOP, Forever): keine Zeile SNIPER-FREMD – die Art war nur mit Entwicklermodus gespeichert (Diag.lua D:Add -> Store nil ohne Entwickler),
+ Upload ohne Entwicklermodus -> kein Beleg möglich, ob H21 griff. Aus den Testdaten belegt: Ware-Zeilen tragen auctionID (prognose_m2 "Ware auctionID:n,…,itemID:n").
+URSACHE (Nachbau belegt, Verdacht für den echten Client, zu messen): H21 (Sniper.lua 1640/1653) verwirft eine Zeile nur, wenn der Client ihre ECHTE itemID meldet.
+ Liefert der Client beim Warenwechsel die Zeilen der vorigen Suche MIT der itemID des neuen Items, gehen sie durch. Nachbau s742 auf 740 (5 Ware-Ziele, Suchfolge
+ Leinen, Runen, Seide, Wolle): Wollstoff-Ergebnis = Seide-Zeilen (40c, 35s37 …), Treffer und Chat "Treffer: 5x Wollstoff für 2s" (= 5 × 40c Seide).
+KORREKTUR: jede auctionID ist eindeutig. ReadListings merkt die auctionIDs der letzten SAUBEREN Antwort (Sn.readIDs = Item, IDs, Zeit). Eine Zeile, deren auctionID
+ in der vorigen Antwort eines ANDEREN Items (≤ 120 s) stand, ist fremd -> verworfen und gezählt wie H21 (foreign); H21 (3) wartet dann auf die echte Antwort.
+ Diag SNIPER-FREMD nennt "davon mit falscher itemID" und läuft jetzt AUCH OHNE Entwicklermodus (NODEV, je Art die letzten 10) -> der nächste Upload belegt es.
+ Leistung: eine Tabelle mit den IDs der letzten Antwort (wird ersetzt), je Zeile ein Tabellen-Nachschlag.
+TESTS: NEU s742_sniper_fremd_itemid_gelogen: 741 PASS 8/8; Gegenprobe 740 FAIL 4 (fremde Seide-Zeilen bei Wolle, Wolle-Treffer, Chat-Zeile, keine Erkennung).
+ Sniper 200 Szenarien (snpart00–02) PASS; s271d und s511 als a/b-Paar PASS. Dazu s716, s717, s718, s730, s42, s44, smoke_all, s12, s457 ×2 PASS. Gold 56/56 PASS.
+WECKER (DRINGLICH 18:29): Belegt mit list_triggers – die Chat-Wecker (send_later) KLINGELN, obwohl an den Laptop gebunden: trig_01SZXxaiLwQx2gZpuj5czT1s
+ feuerte 18:40:33 (last_run SUCCEEDED, in diese Sitzung zugestellt), ebenso die Nacht-Wecker 03:03/03:29. Eine Cloud-Aufgabe ohne Gerät (create_trigger) kann diese
+ Sitzung NICHT wecken (startet immer eine neue Sitzung) – genau das wollte der Nutzer 18:09 nicht. Darum gelten (Nutzer 18:27): "AHS Wecker 30 Min." trig_01BqB7CzyTRo4xdC2osWCwg8
+ (19:13) und "AHS Wecker 60 Min." trig_011GVeVyCxyMB8g3Z7Jxexj6 (19:36), beide wecken nur diese Sitzung und setzen sich neu. Cloud-Wecker AHS-Arbeit/-Sicherheit aus.
+NÄCHSTER PUNKT: H47 (Sniper-Fenster bleibt beim Kauf), dann H41, H43, H49–H51, H42, H44, H45, H46, H52.

@@ -1,32 +1,24 @@
-# Stand 15.12.2026 18:12 · Version 0.65.740 veröffentlicht (H48 Sniper wartet nicht mehr ohne Ende, Discord) · CurseForge = 0.65.717 · s741 grün in 12 Sprachen
+# Stand 15.12.2026 18:43 · Version 0.65.741 veröffentlicht (H40 fremder Preis im Chat, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 18:12 letzter Lauf des Cloud-Weckers "AHS-Arbeit Sicherheit" (gestartet 17:52, Wecker seit 18:09 aus): 740 = H48. Bericht
-  2026-12-15-1811-h48-sniper-wartet.txt, zur Prüfung. Danach arbeitet wieder nur die AHSentinel-Chat-Sitzung (Mitteilung 1809).
-- 17:00: 739 = H16 Tooltip Mausrad, angenommen 17:19. 738 = H15 angenommen 16:19. 737 = H14 angenommen 15:22.
+- 741 = H40 (auctionID der vorigen Suche = fremd; SNIPER-FREMD ohne Entwicklermodus). Bericht 2026-12-15-1846-h40-fremder-preis.txt, zur Prüfung.
+- 740 = H48 (letzter Cloud-Lauf 17:52), angenommen 18:20. 732–739 aus Cloud-Läufen, angenommen.
 ## Nächste Schritte (Reihenfolge)
-1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort umsetzen (HÖCHSTE STUFE zuerst).
-2. H40 (fremder Preis im Chat, HÖCHSTE STUFE), dann H47 (Fenster bleibt beim Kauf), H43, H41, H42, H44, H45, H46, H49 (Entzaubern-Umbuchung −46g66) nach Stufe.
-3. H18, H19, H24–H28. Hinweis 736 Mischfall "einzige" (nur Text). Hinweis 739: DEBuy.lua Zeile 8 Kopfkommentar Mausrad.
-4. H10 Altfälle gegen echten Bestand (braucht Upload, keine Korrektur ohne OK).
-5. Nach Spieltest/Upload: Messzeilen SNIPER-WARTET (neu 740), EINKAUF-ZEIT (Live-Zeilen bei breiter Suche mit Sniper an), FARM-EP, AHLEDGER-API, HAENDLERPREIS-PRUEF.
+1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
+2. H47 Sniper-Fenster bleibt beim Kauf, H41 Zähler/Chat, H43 Salvager-Zurück, H49 DE-Umbuchung Kosten, H50 Meine Auktionen, H51 Post-Abholen, H42, H44, H45, H46, H52.
+3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
-- Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V) behalten?
-- Frage 13:13 (Bericht 691) Zielzähler beim Neusetzen: (a) nur Stückzahl oder (b) Stückzahl + Gold übernehmen?
-- Frage 13:48 (Bericht 692) Korrektur der Altfälle doppelte Entzauber-Beute nach Vorschau bauen?
+- Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
+- Frage 13:13 (Bericht 691) Zielzähler beim Neusetzen: (a) nur Stückzahl oder (b) Stückzahl + Gold?
 - CurseForge = 0.65.717 (download/), nächster nur nach RELEASE FREI SUPERVISOR.
-- Offene Entscheide Masterplan (kein Bau ohne Freigabe): F2 AHledger-Absatz als Hauptwert, W4, "kleine KI", 8i Kelly, I3/I4/I6, Wächter-Training.
+- Masterplan-Entscheide (F2, W4, kleine KI, 8i Kelly, I3/I4/I6, Wächter-Training) – kein Bau ohne Freigabe.
 ## Entscheide des Nutzers seit letztem Stand
-- 15.12. 18:09: Wecker soll die AHSentinel-Sitzung WECKEN, nicht selbst arbeiten. Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY und trig_01H71wVUodEinbzHbbApk6gp
-  ausgeschaltet; neuer send_later-Wecker der Chat-Sitzung (Laptop) je 30 Min. Ersetzt Entscheid 04:44.
+- 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
+- 15.12. 18:09: Cloud-Wecker AHS-Arbeit (:22) und AHS-Arbeit Sicherheit (:52) aus – Wecker soll nur die Sitzung wecken.
 ## Wichtig zu wissen
-- 740: Buy.lua 272–305 B.WANT_MAX 10, B:Blocks (wanted nur < 10 s), B:BlockInfo, B:DropWanted (d.notStarted, UI_Buy 1109/1136); TryStart 477 Stempel w.t, 486 Verwerfen.
-  Sniper.lua 1903 Sn:BuyWaitText, 1974 CanSearch (nach Zeitlimit kein Halt/kein Abbruch der Einkauf-Suche), 4799–4826 eigene Uhr NUR für "buy" (seller unverändert,
-  s10_buy_priority), Kopf 5102. Diag.lua 33 NODEV "SNIPER-WARTET". 4 neue Texte. s741 neu (Gegenprobe 739 rot).
-- 739: UI_Buy 231 p.deBtn.tooltip neuer Schlüssel. 738: UI_Ledger Zwei Zahlen. 737: TT:DECalcLine. 736: UI_Buy RefreshDE Einzahl.
-- 735: Sniper.lua NoteNotReady/NoteReadyWait, A.queryReadyAt, Diag NODEV "SERVER-BEREIT". 734: UI_Buy VisibleDE. 733: UI_Sniper Zielliste-Klick.
-- 692: Entzauber-Beute doppelt -> verrechnet, Sperre CorrectStock 60 s. 693: FS.IDLE_S/BK.FARM_IDLE_S 1800. 696: TT:SaleBase = Marktwert.
-- 697: A.MARKET_BREAK (40 Dunkelmond-Items) wirkt bis 23.12. 698: saleObs.times "t;o;vt;et;ar". 699: A.VENDOR_PROBE 18 Items.
-- Daten-Repo: /home/claude/goldsentinel-daten (Zweig sicherung), Uploads je Rechner/Konto unter aktuell/; nie Namen in Berichte.
-- Release-Ablauf (Cloud): Zip = gleiche 121 Dateien wie Vorversion (Liste aus der alten Zip, zip -X -D), addon_check mit lupa (pip --break-system-packages), nur announce/.
-- Tests: tests/wowsim/scenarios_new.lua; lua5.1 per apt (vorher apt-get update); Lauf: ADDON_DIR=<repo> lua5.1 run.lua <name>, SIM_LOCALE=<loc> je Sprache.
-- s42 höchstens 3–4 gleichzeitig (Speicher). Flakes: s4_craft_panel, s88 (Parallel-Lauf), s271d_b nur über run_all (braucht Teil a).
+- Wecker: "AHS Wecker 30 Min." trig_01BqB7CzyTRo4xdC2osWCwg8, "AHS Wecker 60 Min." trig_011GVeVyCxyMB8g3Z7Jxexj6 (send_later in diese Sitzung,
+  an AUSPLUSLAPTOP gebunden, feuern trotzdem – belegt 18:40:33 SUCCEEDED). Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
+- 741: Sniper.lua ReadListings (Sn.readIDs, READ_IDS_S 120, foreignID); Diag.lua NODEV_ORDER + SNIPER-FREMD. s742 neu.
+- 740: H48 eigene Warte-Uhr Einkauf, Einkauf-Suche ohne Start in 10 s verworfen (Bericht 1811).
+- pub.sh bricht ab, wenn AHAnalyzerPro nicht auf main ist (Vorfall 722).
+- Release-Ablauf: Zip = gleiche 121 Dateien wie Vorversion (Liste aus der alten Zip), addon_check, nur announce/.
+- Daten-Repo: /home/claude/goldsentinel-daten (Zweig sicherung); Diag nur mit Entwicklermodus, ausser NODEV-Arten.
