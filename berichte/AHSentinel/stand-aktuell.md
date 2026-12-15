@@ -1,5 +1,6 @@
-# Stand 15.12.2026 15:08 · Version 0.65.737 veröffentlicht (H14 Markt-DE-Erklärung, Discord) · CurseForge = 0.65.717 · s42 grün in 12 Sprachen
+# Stand 15.12.2026 15:55 · Version 0.65.737 veröffentlicht (angenommen 15:22) · CurseForge = 0.65.717 · H15 in Arbeit
 ## Gerade in Arbeit
+- 15:55 Sicherheits-Wecker (:52): H15 Buchhaltung zwei Zahlen (Rendite realisiert vs. Entzaubern bewertet, Lager-Zeile, Formel) in Arbeit.
 - 15:07 Sicherheits-Wecker (:52): 737 = H14 Markt › Entzaubern: Rechenzeile im Tooltip (TT:DECalcLine), ein Satz Tabelle × Faktor, Wert bei
   geplanter Menge, Faktor 3–5 Stellen (geht auf), abgeschnittene Detailzeilen im Tooltip. Bericht 2026-12-15-1507-h14-markt-de-erklaerung.txt, zur Prüfung.
 - 14:04: 736 = Einzahl Leer-Text, angenommen 14:22 (Hinweis Mischfall nAll 2/#cand 1 "einzige" – offen, nur Text).
