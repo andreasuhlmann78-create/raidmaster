@@ -1,0 +1,44 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR
+Geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen" – Lauf 15.12.2026 07:50 MEZ (06:50 UTC)
+Geprüft seit: 14.12.2026 20:50 UTC (letzter Lauf).
+Nichts in auftraege/ geschrieben (Regel Supervisor 14.11.). Kein Befund HOCH oder MITTEL.
+Gelesen: US-Hotfix-Thread 2403040 Post #25 direkt; Raid-Items-Thread 2447823 Post #389 direkt;
+gegengeprüft classicwowforever.com Blue-Tracker (Kopie 15.12. 01:44 UTC), endgametools.com, Websuche.
+
+NEUE BLIZZARD-POSTS
+1) Kaivax #389 "WoW Forever Raid Items Update Incoming" – 14.12.2026 13:12 PT (21:12 UTC), AKTIV
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-raid-items-update-incoming/2447823/389
+   Inhalt (eigene Worte): Die Änderung ist live, alle vorgesehenen Raid-Gegenstände sind angepasst.
+   Nichts zu Handelbarkeit, Loot-Regeln, Sperren oder Auktionshaus.
+2) Kaivax #25 "WoW: Forever Hotfixes - December 14, 2026" – 15.12.2026 01:09 UTC (14.12. 17:09 PT), AKTIV
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-14-2026/2403040/25
+   Inhalt (eigene Worte):
+   - Magier: Chance von Winterkälte durch Frostblitz hängt neu von der Zauberzeit ab (Beispiele Blizzard:
+     40 % bei 1 Sek. mit Verb. Frostblitz, 50 % bei 1,5 Sek. ohne).
+   - Barrow Deeps: Fehler mit Power Overwhelming + Freizaubern (Zaubern blockiert) behoben.
+     Hyjal: Underdusk Frenzies Nahkampf stark gesenkt.
+   - Gegenstände: die meiste Raid-Beute aus Barrow Deeps, Hyjal und Onyxia leicht verbessert (= Post 1).
+   - Power Overwhelming lässt sich nicht mehr aus der Raid-Instanz mitnehmen.
+   - NPCs/Quests: Argent-Dawn-Rüstmeisterin Dialog für Horde; mehr Wachen am Flugpunkt Summit of Eternity;
+     "The True Masters" (Prestor/Bolvar) länger verfügbar während "The Great Masquerade".
+   - NICHTS zu AH, Einzahlung, Post, Händler, Berufen/Rezepten, Entzaubern, Addon-API/UI, Gilde, Chat, Raid-Sperren.
+3) KEIN Blue: neuer Client-Build 1.60.1.71427 (vorher 71346), 14.12. 10:41 PT, nur Zweitquelle
+   (classicwowforever.com, Datenvergleich: 1 Zauber/Talent geändert). Patch-Notizen nicht lesbar (Abruf nicht freigegeben).
+
+BEWERTUNG JE PROJEKT (Vorschlag an den Supervisor, alles NIEDRIG bzw. Hinweis)
+- RaidMaster / Discord (NIEDRIG): Raid-Beute-Update aktiv seit 14.12. 21:12 UTC. Falls RaidMaster/Bot Werte
+  oder Stufen von Raid-Gegenständen gespeichert hat (Loot-Listen, Prioritäten): aus dem Client neu lesen, nicht
+  fest einbauen. Termin "14.12. Raid-Beute" erledigt.
+- BuffSentinel (Hinweis): Power Overwhelming nur noch in der Raid-Instanz – falls als Buff geführt, kein
+  Fehler zu erwarten (verschwindet beim Verlassen). Winterkälte-Chance geändert, betrifft nur Debuff-Häufigkeit.
+- ThreatSentinel (Hinweis): keine Bedrohungs-Änderung.
+- AHSentinel / ProfessionSentinel: nichts. Raid-Beute grösstenteils BoP; allenfalls BoE-Raid-Gegenstände
+  haben neue Werte -> Preise können springen (Verdacht, zu messen, kein Auftrag).
+  Client-Build 71427: Abgleich ist Sache der Aufgabe "Rezeptdaten-Update" (Zweitquelle meldet nur 1 Zauber).
+- GuildSentinel, LevelPilot: nichts.
+
+VORGEMERKT (weiter offen)
+- Class Tuning 15.12. (US) / 16.12. (EU): bis 06:50 UTC noch kein "now live"-Post (US-Wartung erst Di US-Zeit).
+  Nächster Lauf prüfen; BuffSentinel Springflut-CD 8 s nachmessen.
+- Quest "The Wild King Must Die" ohne Belohnung: Fix für diese Woche angekündigt, noch nicht gemeldet.
+- Schliesskassetten-Fix, Schurkengifte/Blendungspulver BoP -> BoE, Mindest-Einzahlung 1c: weiter ohne Blue-Bestätigung.
