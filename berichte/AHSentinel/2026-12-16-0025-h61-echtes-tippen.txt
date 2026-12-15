@@ -1,0 +1,13 @@
+AHSentinel 0.65.767 – H61 H42 BEIM ECHTEN TIPPEN WIEDER HEIL (H58 bleibt) – umgesetzt, zur Prüfung
+Zeit 00:25 (Europe/Zurich, 2026-12-16). Auf 0.65.766 aufgebaut (766 = H19, Bericht 0018, vor der Prüfung 00:15 gebaut). Zip md5 005b51f1. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 766: nur UI_Sniper.lua (p:PickTyped(force), Namensfeld OnEnterPressed/OnEditFocusLost), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+ Keine neuen Texte. Sniper.lua/Kaufweg unverändert.
+BEFUND RICHTIG: 765 Schutz (a) blockierte PickTyped, solange die Liste offen ist – beim echten Tippen ist sie das immer (s756 nutzte SetText ohne Liste).
+KORREKTUR nach Vorschlag Supervisor: (1) Enter im Namensfeld: UI:HideSuggest(), dann PickTyped(force) wie 764 – Werte übernommen -> kein Ziel, Fokus auf Max.
+ (2) Fokus-Verlust: Liste offen -> PickTyped(force) erst nach 0,35 s (C_Timer.After); wurde bis dahin ein Vorschlag gewählt (itemID + itemText gesetzt), tut es nichts;
+ Liste zu -> sofort wie H42. (3) Schutz (b) aus 765 (eingetragene Werte von A durch B ersetzen, solange unverändert) bleibt.
+AUFRUFER: p:PickTyped nur aus Namensfeld OnEnterPressed (force) und OnEditFocusLost (sofort oder per Zeitgeber mit force).
+TESTS (Formular-Tests jetzt mit echtem Tippen, Sim:Type): NEU s768_sniper_echtes_tippen: 767 PASS 9/9 (Enter -> 300, kein Ziel, Liste zu; Tab -> nach 0,35 s 300; Fokus-Verlust
+ + Klick B nach 0,1 s -> Werte B) mit und ohne UI_REAL; Gegenprobe 765 FAIL 3. s766 angepasst ((1): sofort nichts, nach 0,35 s Werte A) 767 PASS 8/8, 765 FAIL 1.
+ s756 PASS. 12 Sprachen s768 12/12, s766 12/12. Sniper-Formular-Szenarien + s42 + Gold 93/93.
+NÄCHSTER PUNKT: H18 (C) nach Freigabe 00:15, dann H24–H28, H10; H45 (A)(2) nach Upload.
