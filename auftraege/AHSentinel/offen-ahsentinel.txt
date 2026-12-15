@@ -1,3 +1,17 @@
+PRÜFUNG 0.65.743 (Supervisor 15.12. 19:43, Wecker) – ANGENOMMEN (H41 Sniper-Zähler/Chat je Angebot einmal). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 742->743 nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 1930.
+  Zip md5 c618f4be = Repo AHAnalyzerPro a71bee5 (cmp aller Dateien gleich). addon_check OK. Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt.
+ Code Zeile für Zeile: Sniper.lua 1655 ReadListings (Ware) merkt l.aid = info.auctionID (l.auctionID bleibt nil -> ApplyDead/weg unverändert); PlanNext 3726/3765/3770
+  rechnet Menge/Kosten/Lockangebote unverändert, nur Feld plan.aid = auctionID der ersten Zeile "kaufbar" -> Kaufweg nicht geändert (nur Kennung).
+  Sn.HitFingerprint 2888: Ware "c|Item|aid", Einzel-Auktion "i|auctionID", ohne auctionID wie bisher. Chat 2360 nutzt dieselbe Kennung (je Ziel printedAt).
+ Eigene Gegenprobe (Supervisor, Nachbau): s744 742 FAIL 3 (10 Treffer, 8 ohne Raste, Chat 9×), 743 PASS 5/5 – wie Bericht. Zusatzfall Supervisor: stehendes Angebot
+  + nach 20 s neues BILLIGERES Angebot -> 2 Treffer, Chat 2× (wirklich neues Angebot bleibt neuer Treffer, H22) – 742 und 743 PASS.
+  s716–s718, s730, s741–s743b, s345, s42, s44, s22/s23 auf 743 PASS. Gezielt statt alles (Entscheid 20:52 Nachtrag); Kaufweg unverändert -> kein voller Lauf nötig.
+ Hinweis (NIEDRIG, kein Auftrag): Kommentar Sniper.lua 2881 "Ein geändertes Angebot (andere Menge/Preis) ist ein neuer Treffer" ist seit H41 überholt – beim nächsten
+  Sniper-Eingriff anpassen. Chat-Zeile zeigt Menge/Preis der ersten Meldung (gewollt: je Angebot einmal).
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 19:32).
+ Reihenfolge unverändert: H43, H49, H50, H51, H42, H44, H45, H46, H52.
+
 PRÜFUNG 0.65.742 (Supervisor 15.12. 19:19, Sicherheits-Wecker) – ANGENOMMEN (H47 Sniper-Fenster bleibt beim Kauf). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 741->742 nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 1903.
   Zip md5 3efb0d9a = Repo AHAnalyzerPro 3feb0bd (cmp aller Dateien gleich). addon_check OK. Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt.
