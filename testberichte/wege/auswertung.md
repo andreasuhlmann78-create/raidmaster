@@ -116,7 +116,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 784, Knoten 1066, zusammenhängende Teile 17
+- Wegstücke 791, Knoten 1066, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 936 Knoten, Bereich 3–61 / 7–93
   - Teil 2: 42 Knoten, Bereich 56–68 / 23–45
@@ -126,6 +126,8 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
   - Teil 6: 7 Knoten, Bereich 32–34 / 72–74
   - Teil 7: 6 Knoten, Bereich 61–63 / 58–59
   - Teil 8: 4 Knoten, Bereich 21–22 / 79–80
+- **Ausreisser:** Wegstück 786: Sprung 4.2 % von 22.4,47.6 nach 18.3,46.8
+- **Ausreisser:** Wegstück 786: Sprung 6.3 % von 14.9,45.1 nach 8.6,44.5
 
 ## Tirisfal (1420)
 
@@ -275,7 +277,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2866, Knoten 1159, zusammenhängende Teile 1
+- Wegstücke 2869, Knoten 1159, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
@@ -454,7 +456,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2549, Knoten 1046, zusammenhängende Teile 3
+- Wegstücke 2551, Knoten 1046, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -1484,3 +1486,6 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 9544 | 1428 | 66.1,22.0 -> 66.0,22.0 | 0.1 % | klein |
 | 13177 | 1428 | 65.7,24.2 -> 65.6,24.1 | 0.1 % | klein |
 | 14387 | 1428 | 32.1,94.7 -> 26.4,24.5 | 70.4 % | deutlich falsch |
+| 9077 | 1418 | 5.8,47.5 -> 5.8,47.4 | 0.1 % | klein |
+| 9080 | 1418 | 5.9,47.6 -> 5.8,47.4 | 0.2 % | klein |
+| 9081 | 1418 | 6.0,47.7 -> 5.8,47.6 | 0.2 % | klein |
