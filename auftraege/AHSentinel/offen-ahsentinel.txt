@@ -1,3 +1,42 @@
+PRÜFUNG 0.65.731 (Supervisor 15.12. 08:55, AHS-Wecker) – ANGENOMMEN (H37c: Entzauber-Anteil bei Ware angekommen, alte mix-Buchungen). Kein neuer Befund.
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 730->731 Books.lua, AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – wie im Bericht 0836.
+  Sniper.lua, Buy.lua, Seller.lua, Watcher.lua und alle Locale UNVERÄNDERT (Kaufweg, Sn:PriceOK unberührt). md5 afea1ec9 wie berichtet. addon_check OK.
+ Books Zeile für Zeile: EntryShare unverändert von 2275 nach 1601 verschoben (nicht kopiert; DERun 2362/2400 nutzt dieselbe Funktion, nur EINE Deklaration).
+  UndoMissingArrived 1638: EntryShare(Posten VOR dem Put, Buchung, e.q, e.cost) statt e.dn/e.dk/e.oq/e.oc. take == e.q -> part() gibt gemerkte Werte genau
+  zurück (wie vorher); "de" ohne dn -> nil (Put zählt ganz, wie vorher); nur alte "mix" ohne dn/oq neu mit Anteil. Bedingungen der Freigabe 05:46 alle erfüllt.
+  Gold, Kasse, Gewinn, Gesamt-Einstand unverändert (Put bekommt gleiche Stück/Einstand, nur dn/dk anders).
+ Zahlen nachgerechnet: Posten 10/1000, Anteil 5/600; Ausbuchung 4 (Einstand 400) -> 6/600/3/360; Ware kommt: dn = rund(4 × 3/6) = 2, dk = rund(400 × 360/600) = 240
+  -> 10/1000/5/600 – stimmt.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1): s732 auf 731 PASS 7/7, Gegenprobe 730 FAIL 1 (genau (a), 3/360) · Abnehmer s702, s719, s720, s722, s724, s728, s729
+  auf 731 PASS.
+ Hinweis (kein Befund, gleich wie DERun): alter mix-Posten ganz ohne dn, aber mit dq -> EntryShare nil, Put setzt dn aus dq (REN2b) – beide Rückwege gleich.
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 728–731.
+
+PRÜFUNG 0.65.730 (Supervisor 15.12. 08:55, AHS-Wecker) – ANGENOMMEN (H39 Teil 10: T753). Kein neuer Befund.
+ Datei-Abgleich (cmp): 729->730 TestRoutine.lua (nur Prüfung T753, Zeile 19073–19075), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – wie im Bericht 0828.
+  Kaufweg-Dateien und alle Locale UNVERÄNDERT. md5 c1e3c61d wie berichtet.
+ T753 Zeile für Zeile: Wartemeldung = Meldung BEGINNT mit dem Anfang von L["warte auf Antwort … (%.1f s)"] bis zum ersten "%" (Sniper.lua 791 formatiert genau
+  diese Übersetzung; zhCN 2801 "等待回复 …（"). Strenger als vorher ("(" irgendwo). Kauf-Takt-Bedingungen unverändert. Nicht abgeschwächt.
+
+PRÜFUNG 0.65.729 (Supervisor 15.12. 08:55, AHS-Wecker) – ANGENOMMEN (H39 Teil 9: Wortzählung T706/T709/T713/T714/T723). Kein neuer Befund.
+ Datei-Abgleich (cmp): 728->729 TestRoutine.lua (neue TR.WordCount + 5 Prüfungen), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – wie im Bericht 0821.
+  Kaufweg-Dateien und alle Locale UNVERÄNDERT. md5 6da01e72 wie berichtet.
+ TR.WordCount Zeile für Zeile: Teil ohne 3-Byte-Zeichen mit Leitbyte 0xE4–0xE9 = 1 Wort (alle anderen Sprachen genau wie vorher, Hangul 0xEA–0xED zählt nicht
+  als Schriftzeichen); mit Schriftzeichen ceil(n/2). Grenzen unverändert (4–20 bzw. ≤ 20) – für zh jetzt erst wirklich geprüft (vorher immer 1 Wort) = strenger.
+  Nachgezählt: T706-Satz zhCN 22 Schriftzeichen ("。" U+3002 = Leitbyte 0xE3, zählt nicht) -> 11 Wörter – stimmt.
+ Hinweis (kein Befund, nur Kommentar/Bericht): Leitbyte 0xE4–0xE9 umfasst U+4000–U+9FFF, nicht erst ab U+4E00 (Zeichen U+4000–U+4DFF sind selten, Wirkung keine).
+
+PRÜFUNG 0.65.728 (Supervisor 15.12. 08:55, AHS-Wecker) – ANGENOMMEN (H39 Teil 8: T378). Kein neuer Befund.
+ Datei-Abgleich (cmp): 727->728 TestRoutine.lua (nur Prüfung T378, Zeile 11835–11839), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc – wie im Bericht 0812.
+  Kaufweg-Dateien und alle Locale UNVERÄNDERT. md5 13db03ae wie berichtet.
+ T378 Zeile für Zeile: neu erster Weg = GANZE Meldung L["|cffff5544Kauf fehlgeschlagen|r: Angebot ist weg …"] (find plain) – genau die Übersetzung, die Buy.lua 1308
+  ausgibt (ruRU 1960 vorhanden); alter Vergleich bleibt als zweiter Weg (oder), übrige Bedingungen (dead, 0 Zeilen, zweiter Klick, KAUF-FEHLER) unverändert.
+  Nicht abgeschwächt.
+ Tests 728–730 NACHGEMESSEN (eigener Lauf, Lua 5.1, s42 TR_DUMP): 727 zhTW rot (T706, T709, T714, T753); auf 731 (Testroutine = 730) ALLE 12 Sprachen GANZ grün
+  (deDE, enUS, enGB, esES, esMX, frFR, itIT, koKR, ptBR, ruRU, zhCN, zhTW) – deckt sich mit Bericht. H39 damit aus Sicht Code/Tests vollständig.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT, kein "Offen beim Nutzer" in 0812/0821/0828/0836. Keine neuen Spieltest-Berichte.
+ NÄCHSTER PUNKT laut AHS: übrige H-Punkte (H5, H6, H7, H8, H10, H14–H19, H24–H28). AHS still: nein (letzter AHS-Commit 08:37).
+
 PRÜFUNG 0.65.727 (Supervisor 15.12. 08:36, Sicherheits-Wecker) – ANGENOMMEN (H39 Teil 7: T435). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 726->727 TestRoutine.lua (nur Prüfung T435, Zeile 12804–12815), AHAnalyzerPro (nur Version), CHANGELOG
   EN/DE, toc – genau wie im Bericht 0807. Kaufweg-Dateien (Sniper, Buy, Seller, Books, Watcher) und alle Locale UNVERÄNDERT, Sn:PriceOK unberührt. md5 ec0aae05 wie

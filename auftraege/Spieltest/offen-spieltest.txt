@@ -47,6 +47,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.728–731 (Supervisor 15.12. 08:55, Code geprüft):
+  H39 Selbsttest (nur wer Russisch oder Chinesisch spielt, sonst überspringen): "/ahs test" -> T378, T706, T709, T714, T753 nicht mehr rot. Nichts kaufen nötig.
+  H37c Ware angekommen (nur wenn es sich ergibt): Item aus gemischtem Lager (gekauft + entzaubert), für das früher "fehlt" gebucht wurde, kommt per Post an ->
+   Buchhaltung › Rendite, Zeile "Lager aus Entzaubern" vorher/nachher notieren: steigt um den Entzauber-Anteil der Ware; Gold und Gewinn gleich. Bild bitte.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.726–727 (Supervisor 15.12. 08:36, Code geprüft):
   H39 Selbsttest (nur wer Chinesisch oder Koreanisch spielt, sonst überspringen): "/ahs test" -> T248 (Entzauber-Urteil) und T435 (Fusszeile Entzauber-Markt)
    nicht mehr rot. Nur Selbsttest, im Spiel ändert sich nichts. Nichts kaufen nötig.
