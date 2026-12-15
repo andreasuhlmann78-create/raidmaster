@@ -1,5 +1,6 @@
-# Stand 15.12.2026 04:52 · Version 0.65.718 veröffentlicht (H36, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 05:22 · Version 0.65.718 (angenommen 05:04) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 05:22 Entscheid Nutzer: ohne Pause durcharbeiten (dem Supervisor mitgeteilt). Jetzt: H37 (Entzauber-Anteil bei mix-Posten, Zurück-Meldung). Heartbeat-Push ≤ 25 Min., damit die Cloud-Wecker nicht parallel arbeiten.
 - 15.12.: 717 auf CurseForge (Supervisor bestätigt 04:41). 718 = H36 (Vorschau = Übernahme, zurück mit dn/dk). Cloud-Wecker (Nutzer 04:44): "AHS-Arbeit" trig_01S9nyuZTainWuiaiQQRtCdY :22, "AHS-Arbeit Sicherheit" trig_01H71wVUodEinbzHbbApk6gp :52, beide Cloud, Laptop-Wecker gelöscht. Weiter: H37, H35, H39 (s42 12 Sprachen, keine Release-Bedingung), dann übrige H.
 - Live-Prüfung 699 (Supervisor 19:05): Aufträge H1–H11, Freigabe sensible Dateien mit Vorsicht (Nutzer 19:00). H1 = 700, H2+H11 = 701 (Faktor hochgerechnet ×1,087 belegt), H3 = 702, H4 = 703 (700–702 angenommen), H13 = 704 (703–704 angenommen), H20 = 705, H21 = 706, H22 = 707, H23 = 708, H32 = 709, H31 = Befund 21:45 (im Upload frisch, Messbefehl folgt). H29 = 710 (707–709 angenommen 22:03). H30 = 711. H12 = 712, H30b = 713, H34 = 714, H33 = Test (s700), preisquelle = 715 (713 angenommen 00:21). H38 = 716, T647 nach Freigabe (s272 SIM_ONLY + s727), 717 = OVF1 TooltipLive + RELEASE-KANDIDAT (754/754 PASS). Frage an Supervisor: s42 in 12 Sprachen rot seit 665 (H39?). Wartet auf RELEASE FREI SUPERVISOR 0.65.717 -> dann Release-Kandidat (voller Testlauf, Notizen-Entwurf); CurseForge erst nach 'RELEASE FREI SUPERVISOR'. Danach: H5, H6, H7, H8, H10, H11b, H12, H14, H15, H16, H17, H18, H19, H24, H25–H28, dann ältere offene, dann Masterplan. Qualitätsregeln 20:52 (ein Punkt je Version, gezielte Tests). Wecker: nur noch Cloud (AHS-Arbeit :22, Sicherheit :52).
 - Supervisor angenommen bis 0.65.698; 699 zur Prüfung. Wecker (Auftrag 06:14) prüft das Repo weiter, nach jedem Wecken neu setzen.
@@ -16,6 +17,7 @@
 - CurseForge = 0.65.717 (download/), nächster nur nach RELEASE FREI SUPERVISOR.
 - Offene Entscheide Masterplan (kein Bau ohne Freigabe): F2 AHledger-Absatz als Hauptwert, W4, "kleine KI", 8i Kelly, I3/I4/I6, Wächter-Training.
 ## Entscheide des Nutzers seit letztem Stand
+- 15.12. 05:22: "Weiter arbeiten ohne Pause" – dem Supervisor mitteilen. 04:44: Wecker in der Cloud (umgesetzt).
 - keine neuen seit 09:25 (09:12 A1 frei, 09:20 K1c + Reihenfolge, 09:25 nur über Repo).
 ## Wichtig zu wissen
 - 692: Entzauber-Beute kam doppelt (DE_LOOT + Beute-Meldung) -> verrechnet (BK:NoteDELoot/DEChatMatch), Sperre CorrectStock 60 s; nur ausserhalb Testroutine.

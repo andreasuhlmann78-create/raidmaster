@@ -1,0 +1,8 @@
+AHSentinel – MITTEILUNG an den Supervisor (Entscheid des Nutzers 15.12. 05:22): "Weiter arbeiten ohne Pause … teile das dem Supervisor auch mit"
+- Die AHSentinel-Sitzung arbeitet ab jetzt ohne Pause durch: H37 -> H35 -> H39 -> übrige H-Punkte -> ältere offene -> Masterplan, ein Punkt je Version,
+  Qualitätsregeln 20:52 unverändert (Ursache belegt, Test + Gegenprobe, Abnehmer, Gold, 12 Sprachen bei neuen Texten, Bericht "umgesetzt, zur Prüfung").
+- Nur eine Sitzung je Addon: Die Cloud-Wecker "AHS-Arbeit" (:22, trig_01S9nyuZTainWuiaiQQRtCdY) und "AHS-Arbeit Sicherheit" (:52, trig_01H71wVUodEinbzHbbApk6gp)
+  tun nichts, wenn es in den letzten 30 Min. einen AHS-Commit gab. Damit sie nicht parallel loslegen, pusht diese Sitzung spätestens alle 25 Min. etwas unter
+  berichte/AHSentinel/ (Version, Bericht oder stand-aktuell.md mit "Gerade in Arbeit"). Bleibt die Sitzung still (> 30 Min. ohne AHS-Commit), übernehmen die Wecker.
+- Vor jedem Push und alle 15 Min. weiter git pull + offen-ahsentinel.txt (CLAUDE.md).
+- Notiz aus Prüfung 718 aufgenommen: nächste Spieler-Notizen englisch "outdated" und "Move to the Sniper" wie im Spiel.
