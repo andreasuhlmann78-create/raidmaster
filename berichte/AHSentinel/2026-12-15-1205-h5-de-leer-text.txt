@@ -1,0 +1,32 @@
+AHSentinel 0.65.734 – H5 DE-LEER-TEXT (Live-Prüfung 699) mit H17 Stufen-Tooltip – umgesetzt, zur Prüfung
+Zeit 12:05 (Europe/Zurich, 15.12.). Sicherheits-Wecker (letzter AHS-Commit 11:05, > 30 Min.). Auf 0.65.733 aufgebaut (Repo AHAnalyzerPro 83d2f10).
+Zip md5 90b123ac. addon_check OK (mit lupa). Nur announce/. Datei-Abgleich gegen 733 (diff -rq der entpackten Zips): UI_Buy.lua, Locale.lua + 9 Locale_*.lua
+ (je 3 neue Zeilen nach "Sniper aus"), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. 121 Dateien wie 733 (Liste aus der alten Zip).
+ DEBuy.lua, Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua unverändert. Kaufweg unverändert, Sn:PriceOK unberührt, "Nächstes kaufen" unverändert.
+URSACHE (belegt): UI_Buy.lua 513 (Stand 733) emptyText der Entzauber-Liste fest "Erst im Einkauf suchen …"; RefreshDE (538–566) setzte den Leer-Text nie neu –
+ auch nach einer Suche ohne lohnende Teile oder wenn Itemstufe (UI:FilterIlvl, 446) bzw. DEB:BandFilter (DEBuy 223, "ab n Stück je Stufe") alles ausblendeten.
+ H17: Stufen-Tooltip (Knopf "ab n Stück je Stufe") hatte ohne Stufen nur den allgemeinen Satz.
+UMSETZUNG (kleinster Diff, nur Text):
+ UI_Buy.lua 444–450 VisibleDE: vierte Rückgabe = Anzahl lohnender Teile VOR dem Itemstufen-Filter (BuyNext nimmt weiter nur die erste Rückgabe).
+ UI_Buy.lua 554–563 RefreshDE: Grund für den Leer-Text (nur sichtbar bei 0 Zeilen, Tabelle zeigt/versteckt wie bisher):
+  Suche läuft (B.search/B.wanted "browse") -> L["Suche läuft ..."] (vorhanden);
+  0 lohnende Teile, noch keine Suche (kein B.lastQuery, B.results leer) -> alter Text "Erst im Einkauf suchen …";
+  0 lohnende Teile nach einer Suche -> "Die letzte Suche fand keine Teile, bei denen sich Entzaubern lohnt.";
+  alle n durch die Itemstufe -> "Alle %d lohnenden Teile liegen ausserhalb der Itemstufe aus den Suchfeldern." (n = vor dem Filter);
+  sonst (Stufen zu klein) -> "Alle %d lohnenden Teile durch den Filter \"ab %d Stück je Stufe\" ausgeblendet." (n = nach Itemstufe, %d = DEB:BandMin()).
+ H17 (566): ohne Stufen (#bands == 0) hängt der Stufen-Tooltip denselben Grund an; mit Stufen unverändert (Zeilen "… zu wenige/gezeigt").
+ Rechenlast: keine neue Rechnung (#all ist schon da), 2-s-Drossel während der Suche unverändert.
+ 3 neue Texte in 12 Sprachen (deDE Schlüssel; enUS/enGB über Locale.lua; es/esMX, fr, it, ko, pt, ru, zhCN, zhTW) – Filtername je Sprache wie die vorhandene
+  Übersetzung von "ab %d Stück je Stufe"; Platzhalter %d gleiche Anzahl/Reihenfolge wie deutsch.
+TESTS (Lua 5.1, eigener Lauf):
+ NEU s735_de_leer_text (18 Prüfungen): (a) keine Suche -> alter Text, sichtbar, Tooltip nennt ihn; (b) Suche, nur Teile ohne Gewinn/nicht entzauberbar -> "keine
+  lohnenden Teile" (+ Tooltip); (c) 2 lohnende Teile iLvl 21/16, Suchfeld 35–41 -> "Alle 2 … Itemstufe" (+ Tooltip); (d) Itemstufe frei, 5+5 Stück, ab 20 ->
+  "Alle 2 … ab 20 Stück je Stufe", Tooltip zeigt die Stufe "zu wenige" und KEINEN Zusatz; (e) ab 1 -> 2 Zeilen, Leer-Text versteckt; (f) Suche läuft -> "Suche läuft ...";
+  kein Lua-Fehler. 734: PASS in allen 12 Sprachen. Gegenprobe 733 (deDE): FAIL 7 (b, c, d Texte und Tooltips, f).
+ Abnehmer (Entzauber-Liste/VisibleDE/Stufen-Knopf): s51, s559, s656, s657, s660, s670, s671, s675, s677, s692, s699 PASS 11/11; dazu s208_buy_button, s58, s733,
+  s734 PASS. Gold/Buchung: s702, s719, s720, s722, s724, s728, s729, s732 PASS 8/8. smoke_all PASS 52/52. s42 (Testroutine) in 12 Sprachen PASS (3 gleichzeitig).
+IM SPIEL zu testen: Einkauf › Entzauber-Schnäppchen: (1) ohne Suche -> "Erst im Einkauf suchen …"; (2) Suche z. B. Stoff -> "Die letzte Suche fand keine Teile …";
+ (3) Rüstung grün suchen, Itemstufe-Felder auf einen Bereich ohne Treffer -> "Alle n lohnenden Teile liegen ausserhalb der Itemstufe …"; (4) Felder leer,
+ Knopf auf "ab 50 Stück je Stufe" -> "Alle n … ab 50 Stück je Stufe …" (falls keine Stufe 50 erreicht); (5) Maus auf den Stufen-Knopf bei leerer Liste ohne Stufen
+ -> Tooltip nennt den Grund. Während der Suche: "Suche läuft ...".
+NÄCHSTER PUNKT (Reihenfolge Befund 699): H8 Diag-Zeile Wartezeit Server bereit, H10; danach H14–H16, H18, H19, H24–H28.
