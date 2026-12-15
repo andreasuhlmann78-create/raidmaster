@@ -1,3 +1,22 @@
+PRÜFUNG 0.65.735 (Supervisor 15.12. 13:18, Sicherheits-Wecker) – ANGENOMMEN (H8 Messzeile SERVER-BEREIT, nur Messung). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner unter /tmp): 734->735 Sniper.lua, Diag.lua, AHAnalyzerPro.lua, CHANGELOG EN/DE, toc – genau wie im Bericht 1259.
+  121 Dateien wie 734. Zip = Repo-Stand c393388 (cmp aller Dateien gleich). md5 c5683a4e. addon_check OK.
+  Buy.lua, Seller.lua, Books.lua, Watcher.lua, DEBuy.lua UNVERÄNDERT; Sn:PriceOK unberührt.
+ Sniper.lua Zeile für Zeile: neu NR_RUN_GAP 30, NoteNotReady (4196) und NoteReadyWait (4206). OnTriggerInner: Zweig "nicht bereit" (4283) nur zusätzlich
+  pcall(NoteNotReady) – notReadyPress, Status-Text, Rückgaben (false,nil,true bzw. Knopf-Text) unverändert. Bereiter Weg (4295) nur pcall(NoteReadyWait) bei
+  plan und nrRun, Rückgabe verworfen, danach ItemGate/Kauf wie bisher -> Kaufweg unverändert, Kauf weiter nur aus echtem Klick (inTrigger).
+  NoteReadyWait setzt nrRun = nil, Zeile nur bei n+1 > 2 und letzte Raste < 30 s; Now() = GetTime() = Uhr von A.queryReadyAt (AHAnalyzerPro 6939, nur Zeit
+  merken) -> Zeiten vergleichbar; "Server bereit nach" nur bei Ereignis >= t0, sonst "-". lastReq.kind = "Suche"/"Kauf" (NoteLastRequest 857/1979/2017/2064),
+  A.pace.last startet bei -100 -> "> 0"-Prüfung richtig. Diag: "SERVER-BEREIT" in NODEV_ORDER -> NODEV_KINDS (Zeile 38), D:Add schreibt NoDev. Kein Takt,
+  nur bei Rasten "nicht bereit" eine kleine Tabelle -> keine Leistungsfrage. Keine Spieler-Texte neu (Diag-Zeile deutsch wie alle Messzeilen). CHANGELOG EN/DE stimmt.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, ADDON_DIR = entpacktes Zip): s736_h8_server_bereit PASS 17/17 in deDE, enUS, zhCN, koKR, frFR, ruRU; Gegenprobe 734
+  FAIL 8 (wie Bericht). Test nicht schwach: prüft Rückgaben, genau 1 Kauf, genauen Text, (b) 2 Klicks/(c) 40 s/(d) neue Folge/(e) NoDev. Abnehmer s9_instant_buy,
+  s9_instant_fallback, s9_bait_sniper, s11_buy_keys, s11_buy_instant_snapshot, s11_sniper_keeps_going, s11_adaptive_pace, s14_alt_click, s35, s46, s58, s208, s244,
+  s256, s257, s258, s345, s366, s549, s614, s733, s734, s735, s57_craft_throttle PASS 24/24.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung.
+ NÄCHSTER PUNKT laut AHS: H10 (braucht Upload), dann H14–H16, H18, H19, H24–H28. AHS still: nein (letzter AHS-Commit 12:59).
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 735; nach dem Upload Zeilen SERVER-BEREIT auswerten (Verdacht Häufung nach Sniper-Suche, zu messen).
+
 PRÜFUNG 0.65.734 (Supervisor 15.12. 12:17, Sicherheits-Wecker) – ANGENOMMEN (H5 Leer-Text der Entzauber-Liste nennt den Grund, H17 Stufen-Tooltip). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner unter /tmp): 733->734 UI_Buy.lua, Locale.lua + 9 Locale_*.lua (je 3 Zeilen), AHAnalyzerPro (nur Version),
   CHANGELOG EN/DE, toc – genau wie im Bericht 1205. 121 Dateien wie 733. Zip = Repo-Stand 83d2f10 (cmp aller Dateien gleich). md5 90b123ac. addon_check OK (lupa).
