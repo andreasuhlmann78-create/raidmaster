@@ -1,5 +1,5 @@
 <!-- ENTWURF der Spieler-Notizen für CurseForge (Sammelupdate seit 0.65.665) – AHS 15.12., zur Prüfung durch den Supervisor. Version wird beim Kandidaten eingesetzt. -->
-## AHSentinel 0.65.7xx – Sammelupdate seit 0.65.665 / Collected update since 0.65.665
+## AHSentinel 0.65.716 – Sammelupdate seit 0.65.665 / Collected update since 0.65.665
 
 > Beta-Version. Bitte melde Fehler in den Kommentaren auf CurseForge, am besten mit der Lua-Fehlermeldung und der WoW-Version.
 > Beta version. Please report errors in the comments on CurseForge, ideally with the Lua error message and your WoW version.
@@ -10,12 +10,12 @@
 
 **Ihr habt gemeldet – erledigt:**
 - **Farm-Leiste:** Sie heisst jetzt sichtbar „AHSentinel · Farmen live“. Das X blendet sie nur für diese Sitzung aus (steht im Tooltip). Dauerhaft aus: Rechtsklick auf die Leiste, Optionen › Anzeige & Tooltip oder `/ahs farmleiste aus`.
-- **Preise neuer Tränke:** Wir haben die Preise der neuen Tränke und Elixiere geprüft – bei uns kommen sie frisch aus jedem Scan. Neu: `/ahs preisquelle <Item>` zeigt, woher ein Preis kommt und wie alt er ist. Siehst du alte Preise, gib bitte diesen Befehl ein und schreib uns das Ergebnis.
+- **Preise neuer Tränke:** Wir haben die Preise neuer Tränke geprüft (bei uns frisch); neu: `/ahs preisquelle <Item>` zeigt, woher ein Preis kommt und wie alt er ist – bitte bei alten Preisen nutzen und uns das Ergebnis schreiben.
 
 **Sniper**
 - Keine falschen Treffer mehr: Beim Wechsel zwischen Zielen konnte das Spiel kurz Angebote eines anderen Items liefern (z. B. „Wollstoff für 40c“). Solche Zeilen werden verworfen.
 - „Heute x Treffer“ zählt jedes Angebot einmal; die Chat-Zeile „Treffer: …“ kommt einmal je Angebot, auch wenn der Server eine Suche nicht beantwortet.
-- Der Sniper merkt sich je Item deine letzten Einstellungen (Menge, Budget, Max, Filter) und trägt sie beim erneuten Setzen ein – im Sniper, aus dem Markt und vom Wächter. Der Max geht nie ohne deine Bestätigung über „lohnt bis“.
+- Der Sniper merkt sich je Item deine letzten Einstellungen (Menge, Budget – auch aufgefülltes –, Max, Filter) und trägt sie beim erneuten Setzen ein – im Sniper, aus dem Markt und vom Wächter. Der Max geht nie ohne deine Bestätigung über „lohnt bis“.
 - Das Formular schlägt „lohnt bis“ als Max vor und warnt, wenn dein Max darüber liegt. Bei ausgeschaltetem Sniper zeigen alte Treffer „veraltet“.
 - Höchstpreis prüft den Gesamtpreis eines Stapels (nie über Max × Menge).
 
@@ -47,12 +47,12 @@
 
 **You reported – done:**
 - **Farming bar:** it now visibly says "AHSentinel · Farming live". The X only hides it for this session (said in the tooltip). Permanently off: right-click the bar, Options › Display & tooltip or `/ahs farmbar off`.
-- **Prices of new potions:** we checked the prices of the new potions and elixirs – for us they come fresh from every scan. New: `/ahs pricesource <item>` shows where a price comes from and how old it is. If you see old prices, please run it and post the result.
+- **Prices of new potions:** we checked the prices of new potions (fresh for us); new: `/ahs pricesource <item>` shows where a price comes from and how old it is – please use it if you see old prices and post the result.
 
 **Sniper**
 - No more wrong hits: when switching targets the game could briefly deliver offers of another item (e.g. "Wool Cloth for 40c"). Such rows are discarded.
 - "Today x hits" counts each offer once; the chat line "Hit: …" appears once per offer, even when the server does not answer a search.
-- The sniper remembers your last settings per item (quantity, budget, max, filters) and fills them in when you set the item again – in the sniper, from the market and from the watcher. The max never goes above "worth up to" without your confirmation.
+- The sniper remembers your last settings per item (quantity, budget – also a refilled one –, max, filters) and fills them in when you set the item again – in the sniper, from the market and from the watcher. The max never goes above "worth up to" without your confirmation.
 - The form suggests "worth up to" as max and warns if your max is higher. With the sniper off, old hits show "stale".
 - The max price checks a stack's total (never above max × quantity).
 
