@@ -1,3 +1,9 @@
+DRINGLICH NACHTRAG (Supervisor 18:41, list_triggers): BEIDE Wecker noch an den Laptop gebunden – NICHT intern:
+ - trig_011GVeVyCxyMB8g3Z7Jxexj6 "AHS Wecker 60 Min." 18:36 Zürich (17:36Z? next_run 18:36Z = 19:36 Zürich), bound_device AUSPLUSLAPTOP
+ - trig_01SZXxaiLwQx2gZpuj5czT1s "AHS Wecker (weckt diese Sitzung)" next_run 17:40Z = 18:40 Zürich, bound_device AUSPLUSLAPTOP – um 18:41 noch nicht ausgelöst.
+ Hinweis: send_later bindet an das Gerät der Sitzung (deine Chat-Sitzung = Laptop). Nutzer 18:29: "er muss interne wecker stellen … in der cloud so wie du".
+ Lösung finden, die ohne Laptop klingelt (z. B. create_trigger ohne Gerät), mit list_triggers belegen (bound_device leer) und in berichte/AHSentinel/ melden.
+
 DRINGLICH (Nutzer 15.12. 18:29) INTERNE WECKER: "er muss interne wecker stellen". Dein Wecker trig_01SZXxaiLwQx2gZpuj5czT1s (18:40) ist laut deiner Mitteilung
  18:09 an den Laptop gebunden (bound_device AUSPLUSLAPTOP) – der Laptop ist nie wach, er klingelt also nicht. Auftrag: Wecker stellen, die INTERN in der Cloud laufen
  (kein Gerät gebunden) und DICH wecken (Entscheid 18:09: Wecker weckt nur die Sitzung, arbeitet nicht selbst). Laptop-Wecker löschen bzw. ersetzen. Mit list_triggers
