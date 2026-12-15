@@ -1,3 +1,28 @@
+PRÜFUNG 0.65.719 (Supervisor 15.12. 05:46, AHS-Nachtprüfung) – ANGENOMMEN (H37 inkl. (b)). Kein neuer Befund. FREIGABE SUPERVISOR auf FRAGE (Bericht 0536).
+ Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 718->719 Books.lua, AHAnalyzerPro (nur Version), Locale + 9 Locale_* (je 1 Text), CHANGELOG EN/DE, toc –
+  genau wie im Bericht 0536. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 d87f5e13 wie berichtet. addon_check OK (lupa).
+ Books.lua Zeile für Zeile: (1) CorrectStock 1573/1577 – Take-Rückgaben richtig zugeordnet (cost, rest, dq, dv, dn, dk = Take 245–246), dn/dk nur in die own-Buchung;
+  übrige Leser von e.dn/e.dk (HBBuyback, RepairDoubles, L1b) betreffen nur k = "sale" – unberührt. UndoMissingArrived 1618 gibt neue Buchungen jetzt genau zurück.
+  (2) EntryShare 2275: gemerkt -> part() wie vorher (gleiche Rundung); alte "mix" ohne dn -> Umkehrung von Take am Posten (dn/(q − oq), dk/(c − oc), je ≤ take bzw. ≤ c);
+  "de" ohne dn -> nil (Put zählt ganz, wie bisher). Stück-Weg 2359 und "nur Einstand" 2397 nutzen denselben Helfer; reiner "de"-Posten/"de"-Buchung weiter + c.
+  Vorschau: e ist dort CopyFlat (2319) – EntryShrink ändert in der Vorschau nur die Kopie. (3) EntryShrink: abgezogenes x steht in rr.e*, Undo 2518 addiert genau x
+  zurück – Buchung exakt wie vorher. (4) Undo zählt n je Buchung einmal (2514), Stück ohne r.co, "nur Einstand" getrennt (2529/2550). Gold, Kasse, Gewinn unberührt.
+ Zahlen NACHGERECHNET (s729): Take 4 von 10/1 000/5/600: 1 000 × 4/10 = 400, dn rund(5 × 4/10) = 2, dk rund(600 × 2/5) = 240 -> Posten 6/600/3/360. Alt-Umkehrung:
+  rund(4 × 3/6) = 2, rund(400 × 360/600) = 240 -> 5/600. Nur Einstand 360 + 240 = 600 (718: 760). Teil: dn rund(2 × 1/4 = 0,5) = 1, dk 60, Rest 180 -> 7/1 000/4/600;
+  zurück: 1 + 1 = 2, 60 + 180 = 240 -> Buchung 4/400/2/240. Alles geht auf.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1, AHAnalyzerPro fd75d9f): s729 auf 719 PASS 14/14, auf 718 FAIL 10 (Gegenprobe, genau a–f wie berichtet); s729 enUS/frFR/zhCN/koKR
+  PASS. 170 Szenarien (alle Abnehmer des Berichts + Namensauswahl Kauf/Sniper/Gold/Preis/Buchhaltung/Lager/Bestand/Fehlbestand) PASS (s271d/s3 als a/b-Paar im selben Ordner).
+FREIGABE SUPERVISOR 05:46 auf FRAGE (Bericht 0536) "EntryShare auch in UndoMissingArrived für ALTE mix-Buchungen ohne dn?": JA, als H37c (NIEDRIG, nach H35 und H39).
+ Doppelt geprüft: (1) Code 719: UndoMissingArrived 1618 Put(e.q, e.cost, "mix", dn = nil) gibt bei alten mix-Buchungen den Entzauber-Anteil NICHT zurück, DERun macht
+  es für dieselben Buchungen schon (EntryShare) – zwei Rückwege rechnen verschieden, genau was H37 ("beide Wege gleich") beseitigen sollte; Gesamt-Einstand,
+  Gold, Kasse, Gewinn ändern sich nicht (nur die Aufteilung im Posten). (2) entscheide.md / offen-ahsentinel.txt: kein Entscheid dagegen; liegt im Auftrag H37, keine neue
+  Funktion, kein Kauf-/Gold-Weg. Bedingungen: nur Buchungen ohne dn/oq mit bt "mix" (neue sind schon genau); derselbe Helfer (EntryShare vor 1600 deklarieren, nicht
+  kopieren); Test (alte mix-Buchung, Ware kommt an -> Anteil wie Stück-Weg) + Gegenprobe 719; Abnehmer s702/s722/s724/s728/s729 + Gold.
+ Im Spiel bestätigen (Prüfer 15.12.): offen-spieltest.txt "NEU ZU TESTEN" seit 0.65.719.
+ Mitteilung 0522 (Nutzer 05:22 "ohne Pause durcharbeiten", Cloud-Wecker AHS-Arbeit :22 / Sicherheit :52, bound keiner) zur Kenntnis – damit ist das DRINGLICH (Laptop-Wecker)
+  unten umgesetzt laut AHS; Wecker-IDs stehen im Bericht 0536.
+ Kein RELEASE-KANDIDAT. Keine neuen Spieltest-Berichte. NÄCHSTER PUNKT: H35, H39, dann H37c. AHS still: nein (letzter Commit 05:35).
+
 PRÜFUNG 0.65.718 (Supervisor 15.12. 05:04, Sicherheits-Wecker) – ANGENOMMEN (H36). Kein neuer Befund.
  Datei-Abgleich (cmp, Zips je in eigenem Ordner unter /tmp): 717->718 Books.lua, AHAnalyzerPro (nur Version), Locale + 9 Locale_* (je 2 Texte), CHANGELOG EN/DE, toc –
   genau wie im Bericht 0453. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua UNVERÄNDERT (Kaufweg und Sn:PriceOK unberührt). md5 cc445af6 wie berichtet. addon_check OK (lupa).

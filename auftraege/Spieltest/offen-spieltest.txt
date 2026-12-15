@@ -47,6 +47,12 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.719 (Supervisor 15.12. 05:46, Code geprüft):
+  H37 Fehlbestand mit Entzauber-Anteil: nach "/ahs fehlbestand de übernehmen" einmal "/ahs fehlbestand de zurück" -> Chat "… (x Buchungen, y Stück)" zählt jede Buchung
+   nur einmal; wurde auch "nur Einstand" gebucht, steht eine eigene Zeile "dazu nur Einstand für n Stück …". Lager-Stück und Einstand danach genau wie vor dem
+   "übernehmen". Buchhaltung › Rendite, Zeile "Lager aus Entzaubern": vor "übernehmen", nach "übernehmen" und nach "zurück" Wert notieren (nach "zurück" = vorher).
+   Gold und Gewinn bleiben gleich. Bild bitte (Chat + Zeile).
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.718 (Supervisor 15.12. 05:04, Code geprüft):
   H36 Fehlbestand-Vorschau: "/ahs fehlbestand de" -> Kopf nennt die Figur und "gleiche Rechnung wie … übernehmen"; Zahlen merken. Dann "/ahs fehlbestand de übernehmen":
    gebucht wird genau, was die Vorschau zeigte. Danach nochmals "/ahs fehlbestand de" -> "nichts (mehr) zu übernehmen". Auf einer zweiten Figur: nur deren Zahlen.
