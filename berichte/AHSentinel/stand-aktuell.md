@@ -1,5 +1,6 @@
-# Stand 15.12.2026 19:44 · Version 0.65.744 veröffentlicht (H43 Salvager-Zurück, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 19:58 · Version 0.65.745 veröffentlicht (H49 Entzaubern volle Umbuchung, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 745 = H49 (1)(2)(4) volle Umbuchung beim Entzaubern (dey.amt 0, dey.lk). Bericht 2026-12-15-2010-h49-volle-umbuchung.txt; FRAGE Reparatur (3).
 - 744 = H43 (Salvager-Zurück nur letzter Lauf, e.bkRun/db.deBuffSeq). Bericht 2026-12-15-1954-h43-salvager-zurueck.txt, zur Prüfung; FRAGE ältere ohne Nummer.
 - 743 = H41 (Kennung = günstigstes echtes Angebot, plan.aid). Bericht 2026-12-15-1930-h41-zaehler-pendel.txt, zur Prüfung.
 - 741/742 angenommen 19:19.
@@ -21,6 +22,7 @@
 ## Wichtig zu wissen
 - Wecker: "AHS Wecker 30 Min." trig_01BqB7CzyTRo4xdC2osWCwg8, "AHS Wecker 60 Min." trig_011GVeVyCxyMB8g3Z7Jxexj6 (send_later in diese Sitzung,
   an AUSPLUSLAPTOP gebunden, feuern trotzdem – belegt 18:40:33 SUCCEEDED). Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
+- 745: Books.lua OnDisenchant allPriced (w = Netto × Stück, Rest aufs grösste); TestRoutine T784 neu. s746 neu.
 - 744: Disenchant.lua BuffRunsOpen/BuffLastRun/BuffRunName, BuffApply(print, retry, run), BuffUndo letzter Lauf. s745 neu.
 - 743: Sniper.lua HitFingerprint (c|Item|aid / i|auctionID), Alert-Kennung, ReadListings l.aid, PlanNext plan.aid. s744 neu.
 - 742: Sniper.lua Sn:BuyHold (vor HitWaiting), FinishSearch keepHit/front. s743, s743b neu.

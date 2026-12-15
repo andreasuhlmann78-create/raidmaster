@@ -1,0 +1,20 @@
+AHSentinel 0.65.745 – H49 (1)(2)(4) ENTZAUBERN = VOLLE UMBUCHUNG – umgesetzt, zur Prüfung (Teil 3 "Bestand reparieren" folgt als eigene Version)
+Zeit 19:58 (Europe/Zurich, 15.12.). Auf 0.65.744 aufgebaut. Zip md5 0baab21c. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 744: Books.lua (nur OnDisenchant, Zweig "allPriced"), TestRoutine.lua (nur T784 an die neue Regel), AHAnalyzerPro (nur Version),
+ CHANGELOG EN/DE, toc. Kein Kaufweg berührt. Keine neuen Texte.
+(1) HERKUNFT BELEGT (744: Books.lua BK:OnDisenchant, Zweig "okE and expected and cost > 0 / allPriced"): m[3] = alloc = rund(cost × Netto_m × Stück / ERWARTETER Netto-
+ Wert je Entzauberung) (BK:ExpectedDE: eigene/geteilte Ausbeute der Gruppe ab FEW_DATA, sonst Tabelle; Netto = BK:MatNet = RealPrice − Gebühr je Stück);
+ dey.amt = Σ alloc − cost (Log "dey", "Entzauber-Ausbeute", in BK:Summary s.deYield = sofortiger Gewinn/Verlust). Regel DE-AUFT1 (Supervisor 15.11. 16:22).
+ Mit den Daten 17:43–17:48: Σ cost 1 757 819 − Σ m[3] 1 291 206 = 466 613 = −Σ dey.amt (geht auf); Σ ex 2 465 105 > Netto-Wert der Beute -> Σ m[3] < cost
+ ("Pech" gegen die Erwartung, u. a. weil Netto ≠ Marktwert dv 1 940 169). Die fehlenden 46g66s13 standen sofort als Verlust, beim Verkauf zu viel Gewinn (Nachtrag 18:15).
+(2) KORREKTUR (nur NEUE Entzauberungen): alloc_m = rund(cost × w_m / Σw), w_m = Netto_m × Stück DIESER Beute; Rundungsrest auf das Material mit dem grössten w
+ -> Σ m[3] = cost auf 1c (buchhaltung.md Regel 3 "relativer Verkaufswert"). dey wird weiter geschrieben (Anzahl), aber amt = 0; Glück/Pech gegen die Erwartung
+ nur als Angabe dey.lk (= Σw − erwartet) und in der Diag-Zeile ENTZ-VERTEILUNG. Ohne Erwartung/Preis: bisherige Aufteilung (schon Σ = cost) unverändert.
+(4) TESTS: NEU s746_entzaubern_volle_umbuchung: 745 PASS 9/9 – 1 Teil 23 680c -> 4 Essenzen: Σ Material-Einstand 23 680c, Lager 23 680c, dey.amt 0; 2 Materialien
+ 10 001c: kleineres anteilig nach Netto-Wert, Rest aufs teuerste, Σ 10 001c. Gegenprobe 744 FAIL 6 (Σ 14 997 statt 23 680, Ausbeute −8 683; Σ 4 782 statt 10 001).
+ T784 (Testroutine) an die neue Regel angepasst (1000 Zufalls-Entzauberungen: Lager − Einkauf = 0 = Gewinn; vorher ± Ausbeute) – s42 PASS.
+ Abnehmer 47/47 (alle Buchhaltung/Lager/Fehlbestand/Ausbeute-Szenarien inkl. s377, s382, s486, s495, s496, s583, s590, s591, s696, s697, s703, s737–s739) PASS. Gold 56/56.
+OFFEN aus H49 (nächste Version, eigener Punkt): (3) Bestand reparieren – alte dey-Buchungen seit db.deyFrom: Σ |dey.amt| je Entzauberung zurück auf die Materialien
+ (Lager-Posten, soweit noch da; verkaufte Teile -> Gewinn-Korrektur), mit Sicherung + Vorschau + "zurück" wie H30; dazu die 10c (rev 1 864 876 vs. Anzeige 1 864 866)
+ je Zeile belegen. -> FRAGE AN SUPERVISOR: Reparatur so bauen (Befehl mit Vorschau, erst nach OK anwenden)?
+NÄCHSTER PUNKT: H49 (3) nach Antwort, sonst H50 (Meine Auktionen), H51, H42, H44, H45, H46, H52.
