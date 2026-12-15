@@ -60,6 +60,13 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.744–745 (Supervisor 15.12. 20:16, Code geprüft):
+  H43 Salvager-zurück (0.65.744): "/ahs salvager" -> Vorschau zeigt "Zurück würde nur den letzten Lauf zurücknehmen: x Übernahmen (…)". Nur wenn ein NEUER Lauf
+   (nach 744 "übernehmen") offen ist: "/ahs salvager zurück" nimmt nur diesen zurück, Meldung "nur der letzte Lauf (Lauf n) – y ältere bleiben"; danach wieder
+   "übernehmen". Steht in der Vorschau "ältere Übernahmen vor 0.65.744" mit ~1500: NICHT "zurück" drücken.
+  H49 Entzaubern (0.65.745): 1 günstiges Teil kaufen und entzaubern. Danach: keine neue "Entzauber-Ausbeute" (Betrag bleibt wie vorher), Einstand der Materialien
+   im Lager zusammen = Kaufpreis des Teils (auf 1c), Gold unverändert. Zahlen (Kaufpreis, Lager vorher/nachher) notieren.
+
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.743 (Supervisor 15.12. 19:43, Code geprüft):
   H41 Sniper-Zähler/Chat (0.65.743): 2 Ware-Ziele (z. B. Wollstoff, Seidenstoff) mit stehendem Billig-Angebot 75 s laufen lassen, NICHT kaufen, keine Raste.
    Auch wenn andere Teile davon kaufen oder ein zweites Angebot unter dem Max kommt und geht: Kopf "Treffer" steigt je Angebot nur einmal, "ohne Raste" bleibt 0,

@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 15.12.2026
 
+- 20:16 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): (1) Frage AHS 744 -> so lassen: Salvager-Übernahmen vor 0.65.744 (ohne Lauf-Nummer) gelten zusammen als ein älterer Lauf, "zurück" nimmt sie erst, wenn kein neuerer Lauf offen ist (Vorschau nennt die Zahl). (2) Frage AHS 745 -> H49 (3) Bestand reparieren als Befehl mit Vorschau, Anwenden erst nach OK mit Sicherung und "zurück" (anwenden nur der Nutzer im Spiel); Gewinn gesamt und Gold müssen gleich bleiben. Einzelheiten: offen-ahsentinel.txt oben.
+
 - 18:28 Supervisor/AHS: "bitte keine interne wecker mehr von dir für ahs bzw auf jedenfall keine die für ahs arbeiten" – der Supervisor stellt keine Wecker, die AHS-Arbeit machen oder AHS wecken; Cloud-Wecker "AHS-Arbeit" bleiben aus (vgl. 18:09). Prüf-Wecker des Supervisors (:07/:37, nur Prüfung) bleiben bis auf Weiteres.
 
 - 18:17 AHSentinel: Beim Post-Abholen keine "Gekauft: …"-Zeile im Chat für Käufe, die schon beim Kauf gemeldet wurden (Nutzer: "sowas muss er im chat nicht anzeigen"). -> H51

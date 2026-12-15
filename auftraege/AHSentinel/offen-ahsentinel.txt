@@ -1,3 +1,38 @@
+FREIGABE SUPERVISOR 15.12. 20:16 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers):
+ (1) Frage 744 (H43, Einträge ohne Lauf-Nummer): SO LASSEN – Einträge vor 0.65.744 zählen zusammen als ein älterer Lauf (Nummer 0) und werden erst zurückgenommen,
+  wenn kein neuerer Lauf offen ist; Vorschau und Meldung nennen die Zahl vorher. Grund: nichts wird gelöscht, "übernehmen" holt alles zurück; ohne diese Regel wären
+  die alten Übernahmen gar nicht mehr zurückzunehmen. Prüfung 1: Code BuffUndo/BuffLastRun (744) – Nummer 0 nur, wenn höchster offener Lauf. Prüfung 2: s745 PASS 12/12 (#3 = ältere).
+ (2) Frage 745 (H49 (3) Bestand reparieren): JA, so bauen – Befehl mit VORSCHAU (nur lesen: je alte dey-Buchung seit db.deyFrom Betrag, noch im Lager / schon verkauft,
+  Summen), "übernehmen" erst nach OK mit Sicherung und "zurück" (wie H30/692). Anwenden tut nur der Nutzer selbst im Spiel. Pflicht-Probe im Test: Gewinn GESAMT
+  (Summe aller Zeilen inkl. Entzauber-Ausbeute) und Gold/Kasse vor und nach der Reparatur gleich auf 1c – es wird nur umverteilt (Lager-Einstand bzw. Verkaufs-Gewinn statt
+  "Entzauber-Ausbeute"); Gegenprobe "zurück" stellt jede Zahl wieder her. Die 10c (rev 1 864 876 vs. Anzeige 1 864 866) je Zeile belegen. Grundlage: Entscheid 14.12. 05:30 E3
+  (Altbuchungen nur Vorschau, Korrektur nach OK), buchhaltung.md Regel 3.
+
+PRÜFUNG 0.65.745 (Supervisor 15.12. 20:16, Sicherheits-Wecker) – ANGENOMMEN (H49 (1)(2)(4) Entzaubern = volle Umbuchung), mit Befund H53 (NIEDRIG). H49 (3) offen (Freigabe oben).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 744->745 nur Books.lua, TestRoutine.lua (T784), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2010.
+  Zip md5 0baab21c = Repo AHAnalyzerPro 31596d6 (cmp aller Dateien gleich). Buy.lua, Sniper.lua, Seller.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ Code Zeile für Zeile: BK:OnDisenchant Zweig allPriced (alle Netto > 0 -> Σw > 0): alloc_i = rund(cost × w_i / Σw), w_i = Netto_i × Stück DIESER Beute; Rest (cost − Σ)
+  aufs grösste w -> Σ m[3] = cost; dey wird mit amt = 0 geschrieben (lk = Σw − erwartet nur Angabe) -> s.profit (Books 1065) ändert sich durch neue Entzauberungen
+  nicht mehr; alte dey-Buchungen zählen weiter (so gewollt bis H49 (3)). Ohne Preise: bisherige Aufteilung (schon Σ = cost) unverändert. Entspricht buchhaltung.md Regel 3.
+ Eigene Gegenprobe (Supervisor, Nachbau): s746 744 FAIL 6, 745 PASS 9/9; Zusatzfall Supervisor: 2000 Zufalls-Entzauberungen (1–3 Materialien, 1–5 Stück, Einstand 1–20c
+  und bis 500 000c): 745 Σ Einstand = Teil in 2000/2000, kein negativer Material-Einstand, Σ dey.amt = 0; 744 FAIL (1998 ≠, Σ dey.amt +198 087 328). Abnehmer auf 745 PASS:
+  s42, s377, s382, s486, s495, s496, s583, s590, s591, s680, s690, s696, s697, s703, s723, s737, s738, s739. (Kaufweg unverändert -> kein voller Lauf, Entscheid 20:52.)
+ H53 (NIEDRIG, Anzeige) "Entzauber-Ausbeute: 0": UI_Ledger.lua 970 zeigt die Zeile, sobald deYieldN > 0 – neue Entzauberungen zählen dort jetzt mit amt 0 mit, so steht
+  bei Spielern ohne alte Buchungen "Entzauber-Ausbeute: 0" (verwirrt, nichts gebucht). Auftrag: Zeile nur bei deYield ≠ 0 (wie UI_Ledger 145/164/739), bzw. mit H49 (3)
+  verschwinden lassen; Activity.lua 452 (rows.de.revenue + amt) bleibt richtig. Mit H49 (3) zusammen erledigen.
+
+PRÜFUNG 0.65.744 (Supervisor 15.12. 20:16, Sicherheits-Wecker) – ANGENOMMEN (H43 Salvager-"zurück" nur letzter Lauf). Kein neuer Befund, ein Hinweis (NIEDRIG).
+ Datei-Abgleich: 743->744 nur Disenchant.lua, Locale.lua + 9 Locale_* (je 4 Texte), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 1954. Zip md5 606ea0ad.
+  Buy.lua, Sniper.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt.
+ Code Zeile für Zeile: BuffApply bekommt Lauf-Nummer run = deBuffSeq + 1 (Nachhol-Versuche geben sie weiter), e.bkRun, Sicherung .run; deBuffSeq nur erhöht, wenn etwas
+  übernommen wurde. BuffUndo nimmt nur Einträge mit (bkRun or 0) == höchster offener Lauf; ohne offene Läufe n = 0. Nichts gelöscht. (1)/(3) im Bericht belegt (1501 =
+  alle Läufe seit 14.12., Merker inzwischen durch erneutes "übernehmen" wieder gesetzt).
+ Eigene Gegenprobe: s745 743 FAIL 7, 744 PASS 12/12, 745 PASS 12/12 – wie Bericht; s680, s690, s723 auf 745 PASS.
+ Hinweis (NIEDRIG, kein Auftrag): übernimmt ein Lauf zunächst nichts (alles wartet auf Item-Daten), bleibt deBuffSeq stehen – ein zweites "übernehmen" vor dem Nachhol-
+  Versuch bekommt dieselbe Nummer (beide gelten als ein Lauf). Ein Nachhol-Versuch, der nach "zurück" feuert, übernimmt erneut. Beides selten, nur Zahlen, umkehrbar.
+ Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung. Kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 19:58).
+ Reihenfolge: H49 (3) + H53, H50, H51, H42, H44, H45, H46, H52.
+
 PRÜFUNG 0.65.743 (Supervisor 15.12. 19:43, Wecker) – ANGENOMMEN (H41 Sniper-Zähler/Chat je Angebot einmal). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 742->743 nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 1930.
   Zip md5 c618f4be = Repo AHAnalyzerPro a71bee5 (cmp aller Dateien gleich). addon_check OK. Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt.
