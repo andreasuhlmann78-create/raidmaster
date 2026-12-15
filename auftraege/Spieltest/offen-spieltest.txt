@@ -60,6 +60,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.760–761 (Supervisor 15.12. 23:42, Code geprüft):
+  H46 c (0.65.760): "/ahs preisquelle <Item>" -> Kopfzeile "… · Markt Horde" (nicht "Alle|Horde"). Mit einer Allianz-Figur bitte melden, was dort steht.
+  H59 (0.65.761, nur Messung): wie H45 – AH offen, Sniper AN, 10–20 Items überfahren, dabei auch auf ein Item zeigen und sofort weiter; nach 1–2 Min. Upload OHNE
+   Entwicklermodus. Zeile TT-LIVE: "Antworten n (Ø x s, längste y s) · noch offen n (verfallen n)". Nichts kaufen nötig.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.756–759 (Supervisor 15.12. 23:16, Code geprüft):
   H44 (0.65.756): Item mit grünem "Jetzt günstig – kaufen" suchen (Tooltip im AH). Steht es da, muss Entzaubern oder Weiterverkauf im selben Tooltip MEHR bringen als der
    Preis. Fall wie Barbarische Stoffhandschuhe (Weg unter dem Preis): KEINE grüne Zeile mehr. Bild bitte.

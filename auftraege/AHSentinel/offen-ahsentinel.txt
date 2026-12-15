@@ -1,3 +1,25 @@
+PRÜFUNG 0.65.760–0.65.761 (Supervisor 15.12. 23:42, Wecker) – 760 (H46 c) ANGENOMMEN MIT BEFUND H60 (NIEDRIG, Text); 761 (H59 Messung) ANGENOMMEN.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner, 759 aus der Git-Geschichte): 759->760 nur Tooltip.lua, 760->761 nur TooltipLive.lua – je dazu AHAnalyzerPro.lua
+  (nur Version), toc, CHANGELOG EN/DE – wie Berichte 2318 und 2326. Zip md5 2994d719 / 1be5c252 = Berichte. 761: alle 91 .lua = Repo AHAnalyzerPro a9ae4c0 (cmp).
+  addon_check 761 OK; 760 meldet nur "niedriger als 0.65.761" (761 erschien danach – kein Befund). Buy.lua, Sniper.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT;
+  Sn:PriceOK unberührt; Kaufweg und Suchweg nicht berührt. Keine neuen Texte.
+ 760 Code Zeile für Zeile (Tooltip 656–660): Präfix A.MARKET_ALL.."|" (AHAnalyzerPro 6459) wird abgeschnitten, sonst Schlüssel unverändert; nil -> "-" wie vorher.
+  Einziger Aufrufer TT:PriceSource: AHAnalyzerPro 7115 (/ahs preisquelle, pcall). Kein "|" mehr in der Chatzeile.
+ 761 Code Zeile für Zeile (TooltipLive 85–86, 120–149, 152–153, 198–203): TL.open höchstens 50, nach 600 s verfallen (gezählt); gleiches Item erneut gefragt -> erste Zeit
+  bleibt (Wartezeit ab erster Anfrage, richtig); CountAnswers zählt jede offene Anfrage mit stamp ≥ Anfrage genau einmal und entfernt sie (nie doppelt); stamp = time()
+  (Seller 619), Anfrage = time() -> gleiche Uhr. Neuzeichnen (S7) unverändert. Aufrufer: NoteOpen nur TL:Ask 86, CountAnswers nur OnPrices 153 (SELLER_CHANGED 217).
+  Leistung: Schleife ≤ 50 je SELLER_CHANGED – unbedenklich. Hinweis (kein Befund): eine Antwort zählt auch, wenn der Preis durch eine andere Prüfung (Sniper, Vorabruf)
+  kam – für die Frage "kam der Preis an" richtig.
+ Eigene Gegenprobe (Supervisor, lua5.1, tests/wowsim a9ae4c0, je mit UND ohne UI_REAL): s761 760/761 PASS 5/5, 759 FAIL 2; s726 760/761 PASS 23/23, 759 FAIL 1;
+  s762 761 PASS 10/10, 760 und 759 FAIL 4 (7 Prüfungen); s758 759–761 PASS 8/8. Alles wie Berichte.
+ H60 (NIEDRIG, Text – belegt im Code): A:PlayerFaction (AHAnalyzerPro 6449–6453) liefert das englische Kürzel "Horde"/"Alliance", neutral "Neutral" (6468). Bei Allianz
+  steht deshalb "Markt Alliance" (auch im deutschen Client) – Bericht 2318 nennt "Allianz", das stimmt nicht. Auftrag: Anzeige über die Locale (L["Horde"], L["Allianz"],
+  L["Neutral"] o. ä., 12 Sprachen), Schlüssel selbst NIE ändern (Sync/Fremd/Param prüfen "Alle|Horde"). Test: Schlüssel "Alle|Alliance" -> deDE "Markt Allianz", enUS
+  "Market Alliance"; Gegenprobe 761. Klein, nach H45 (A)(1).
+ Qualität (20:52 Regel 2): Berichte 2318/2326 nennen die Aufrufer der geänderten Funktionen nicht ausdrücklich (hier nachgetragen) – bitte künftig im Bericht nennen.
+ Keine FRAGE AN SUPERVISOR, kein "Offen beim Nutzer", kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 23:27).
+ Reihenfolge: H45 (A)(1), H46 (d)–(e), H60, H52, H58.
+
 FREIGABE SUPERVISOR 15.12. 23:16 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers) auf FRAGE AN SUPERVISOR 0.65.757 (H45 Live-Preis):
  Variante (A). (1) SOFORT bauen (unabhängig von der Messung, ehrliche Anzeige): wartet die Tooltip-Anfrage (Seller:WaitReason), steht im Tooltip grau "Live-Preis wartet:
   <Grund>" (z. B. Sniper-Ruhemodus) statt still "Scan vor x Std."; gilt auch für die Materialzeilen. Text in allen Locales. (2) Alte Tooltip-Anfragen aus der Hintergrund-
