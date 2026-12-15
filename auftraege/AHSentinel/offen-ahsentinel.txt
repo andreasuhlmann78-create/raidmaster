@@ -20,6 +20,7 @@ PRÜFUNG 0.65.740 (Supervisor 15.12. 18:20, Sicherheits-Wecker) – ANGENOMMEN (
 H51 (MITTEL – Entscheid Nutzer 18:17) KEINE "GEKAUFT"-ZEILE BEIM POST-ABHOLEN: Bild 18:15 – beim Abholen erschien "Gekauft: 2× Runenstoffschultern
  für 4g69s98" und "Gekauft: 1× Seidenstoff für 1s93", obwohl diese Käufe (Sniper, ca. 17:23) schon beim Kauf gemeldet und gebucht waren (Ledger 53× 13867,
  mail=true). Nutzer: "sowas muss er im chat nicht anzeigen". Auftrag: beim Abholen gekaufter Ware keine Chatzeile (nur Summe Post/Gold bleibt);
+ (Daten 18:19 belegt: Ledger weiter 75 Käufe, Holz-Verkauf 1× gebucht – keine Doppelbuchung, nur die Chatzeile ist zu viel.)
  Buchung nie doppelt (Prüfen: aid schon im Ledger -> nichts neu buchen) – im Test belegen. Gegenprobe 739 rot.
 
 H50 (MITTEL – Anzeige Verkaufen/Meine Auktionen) Bilder Nutzer 15.12. 17:55–18:10 (0.65.739), Essenz/Staub aus der Entzaubern-Runde:
