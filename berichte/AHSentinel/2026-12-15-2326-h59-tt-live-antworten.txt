@@ -1,0 +1,11 @@
+AHSentinel 0.65.761 – H59 TT-LIVE ZÄHLT JEDE ANTWORT (Messung) – umgesetzt, zur Prüfung
+Zeit 23:26 (Europe/Zurich, 15.12.). Auf 0.65.760 aufgebaut (760 = H46 (c), Bericht 2318 – vor der Prüfung 23:16 gebaut, H46 (c) war in der Reihenfolge). Zip md5 1be5c252.
+ addon_check OK. Nur announce/.
+Datei-Abgleich gegen 760: nur TooltipLive.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Keine neuen Texte, keine Suche geändert.
+BEFUND RICHTIG (TooltipLive 757 Z. 54–58 / 119–123): Antworten zählten nur für self.hover.
+KORREKTUR: TL.open (itemID -> Zeit der Anfrage, höchstens 50, älter als 10 Min. -> verfallen, gezählt); TL:Ask merkt jede Anfrage (TL:NoteOpen); TL:OnPrices ruft zuerst
+ TL:CountAnswers: für JEDE offene Anfrage mit Se.prices[id].stamp ≥ Anfrage -> Antworten +1, Wartezeit, längste; dann aus open entfernt (nie doppelt). Neuzeichnen (S7)
+ unverändert nur für das Item unter der Maus. Messzeile: "Antworten n (Ø x s, längste y s) · noch offen n (verfallen n)".
+TESTS: NEU s762_tt_live_antwort_spaet: 761 PASS 10/10 (mit und ohne UI_REAL; Anfrage A, Maus auf B, Antwort nach 70 s -> Antworten 1, Ø 70, längste 70, offen 0, kein
+ Doppel, Messzeile ohne Entwicklermodus); Gegenprobe 760 FAIL 4 (Antworten 0). s758 PASS. TT-LIVE/NODEV + s42 + Gold 79/79, Tooltip tt685 166/166.
+NÄCHSTER PUNKT: H45 (A)(1) "Live-Preis wartet: <Grund>" im Tooltip (Freigabe 23:16), dann H46 (d), (e), H52, H58.
