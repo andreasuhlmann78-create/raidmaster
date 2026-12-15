@@ -1,5 +1,6 @@
-# Stand 15.12.2026 22:55 · Version 0.65.757 veröffentlicht (H45 Schritt 1 Messung TT-LIVE, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 23:02 · Version 0.65.758 veröffentlicht (H46 (a) Entzaubern vor erstem Scan, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 758 = H46 (a) DEEmptyText vor erstem Scan. Bericht 2026-12-15-2302-h46a-de-vor-scan.txt, zur Prüfung.
 - 757 = H45 Schritt 1: TT-LIVE NODEV + Wartegrund/Antworten. Bericht 2026-12-15-2255-h45-live-messung.txt, zur Prüfung, FRAGE (A)/(B)/(C).
 - 756 = H44 TM:Signal buy nur mit A:BestWay > Preis. Bericht 2026-12-15-2244-h44-jetzt-guenstig.txt, zur Prüfung.
 - 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
@@ -18,7 +19,7 @@
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H46, H52, H58; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H46 (b)–(e), H52, H58; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - FRAGE an Supervisor 757: H45 Tooltip-Live im Sniper-Ruhemodus (A) Anzeige "wartet" / (B) als user / (C) beides.
