@@ -1,0 +1,13 @@
+AHSentinel 0.65.731 – H37c WARE ANGEKOMMEN: ENTZAUBER-ANTEIL BEI ALTEN mix-BUCHUNGEN – umgesetzt, zur Prüfung
+Zeit 08:36 (Europe/Zurich, 15.12.). Auf 0.65.730 aufgebaut. Zip md5 afea1ec9. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 730: Books.lua, AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. Sniper/Buy/Seller/Watcher unverändert.
+UMSETZUNG nach den Bedingungen der Freigabe 05:46: (1) EntryShare unverändert VOR UndoMissingArrived verschoben (Books 1601, vorher 2275; nicht kopiert – DERun
+ 2362/2400 nutzt dieselbe Funktion). (2) UndoMissingArrived (1638): Put mit EntryShare(Posten vor dem Put, Buchung, e.q, e.cost) statt e.dn/e.dk/e.oq/e.oc.
+ Gleichwertig für alle bisherigen Fälle: gemerkte Werte -> part() bei ganzer Buchung = genau e.dn/e.dk/e.oq/e.oc (wie vorher); "de" ohne dn -> nil (Put zählt ganz,
+ wie vorher); NUR alte "mix"-Buchungen ohne dn/oq bekommen neu den Anteil (Umkehrung von Take). Gold, Kasse, Gewinn, Gesamt-Einstand unverändert.
+ZAHLEN (s732): Posten 10 / 1 000, Anteil 5 / 600; Ausbuchung 4 -> 6 / 600 / 3 / 360. Alte Buchung, Ware kommt an: dn + rund(4 × 3/6) = 2, dk + rund(400 × 360/600) = 240
+ -> 10 / 1 000 / 5 / 600 (730: 3 / 360). Neue Buchung: genau zurück (dn 2 / dk 240 gemerkt).
+TESTS: NEU s732_ware_angekommen_mix_anteil: 731 PASS 7/7; Gegenprobe 730 FAIL 1 (genau (a)). Abnehmer 42/42 PASS (Liste wie 719: s702, s722, s724, s728, s729 und alle
+ Buchhaltung/Lager/Bestand/Fehlbestand-Szenarien, s42, s457 ×2, smoke_all). Gold: 56 Einkauf-/Kauf-Szenarien PASS. Keine neuen Texte.
+ABSCHLUSSLAUF H39 (s42 auf 730, 12 Sprachen) läuft noch – Ergebnis folgt im nächsten Bericht.
+NÄCHSTER PUNKT: übrige H-Punkte laut Reihenfolge (H5, H6, H7, H8, H10, H14–H19, H24–H28) – nächster Bericht nennt den Punkt.
