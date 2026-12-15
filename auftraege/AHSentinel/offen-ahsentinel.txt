@@ -1,3 +1,28 @@
+PRÜFUNG 0.65.766–0.65.768 (Supervisor 16.12. 00:43, Wecker) – 767 (H61) und 768 (H18 a) ANGENOMMEN; 766 (H19) ANGENOMMEN MIT BEFUND H62 (NIEDRIG, Text).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner aus der Git-Geschichte): 765->766 UI_MarketView.lua, Locale.lua + 9 Locale_* (1 Text, je 1×); 766->767 nur
+  UI_Sniper.lua; 767->768 UI_Main.lua, UI_MarketView.lua – je dazu AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte 0018/0025/0034.
+  Zip md5 4c8edf4e / 005b51f1 / 0b88ba70 = Berichte. 768: alle 91 .lua = Repo AHAnalyzerPro 233415f (cmp). addon_check 768 OK (766/767 nur "niedriger als 768").
+  Buy.lua, Seller.lua, Books.lua, Watcher.lua, Sniper.lua UNVERÄNDERT (765->768 cmp); Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ 766 Zeile für Zeile (UI_MarketView 1951–1956): nur der Tooltip-Satz; Bedingung p.view == "heute" and r.run wie onClick 1885. Verhalten unverändert (F4).
+ 767 Zeile für Zeile (UI_Sniper 269–288, 733–741): Enter -> UI:HideSuggest() (UI_Main 1957), dann PickTyped(force); Fokus-Verlust bei offener Liste -> C_Timer 0,35 s
+  -> PickTyped(force), das bei gewähltem Vorschlag (itemID + itemText) nichts tut; Liste zu -> sofort wie H42. Schutz (b) bleibt. Genau der Vorschlag aus H61.
+  Hinweis (kein Befund): klickt der Spieler innerhalb der 0,35 s zurück ins Namensfeld und tippt weiter, kann PickTyped(force) mit dem Zwischentext laufen – nur bei
+  eindeutigem Namen (Resolve n == 1) und leerem Formular, je Text einmal; Kauf ist es nie. Wer will: im Zeitgeber zusätzlich "not p.item:HasFocus()".
+ 768 Zeile für Zeile (UI_Main 1573–1590, UI_MarketView 1882): Gruppe vor Richtung (less vergleicht grp zuerst, unabhängig von asc), pcall, Standard 0; Tabellen ohne
+  sortGroup unverändert (grp nil); sc.grp wiederverwendet, je Sortieren 1..n neu gesetzt. Markt › Heute: Gruppe 1 = implausible/learning (MarketCore 410/430 via
+  ApplyTodayRelease). Aufträge des Spielers (pin, kind quick/quicksell) stehen nicht in TODAY_WAY -> nie grau -> bleiben oben. Summe/Kapitalbedarf unverändert (MV 1130).
+ Eigene Gegenprobe (lua5.1, Tests 233415f, je mit UND ohne UI_REAL): s767 766–768 PASS 4/4, 765 FAIL 1; s768 767/768 PASS 9/9, 765/766 FAIL 3; s766 767/768 PASS 8/8,
+  765/766 FAIL 1; s756 765–768 PASS 10/10; s769 768 PASS 6/6, 765–767 FAIL 2. Alles wie Berichte.
+ H62 (NIEDRIG, Text, belegt im Code) 766 Tooltip sagt bei Zeilen ohne Item oder bei "beim Händler verkaufen" etwas anderes, als der Klick tut:
+  Comfort 1190–1191 legt die Händler-Zeile mit run = function() end (also r.run gesetzt) und ohne itemID an -> Tooltip "Details rechts und der passende Reiter (z. B. Einkauf)",
+  Klick (UI_MarketView 1888–1890) schreibt aber nur "Geh zu einem Händler …" (keine Details, kein Reiter). Ebenso Zeilen ohne itemID mit Reiter (z. B. "zurückgekommene Items
+  neu einstellen"): Klick öffnet nur den Reiter, Tooltip verspricht auch "Details rechts" (das stand schon vor 766 so).
+  Auftrag: den Satz aus denselben Zweigen wie onClick bilden: itemID -> "Details rechts"; r.run und kind ~= "vendorsell" -> "der passende Reiter"; vendorsell -> Händler-Satz
+  (gibt es schon). Test: s767 um eine Händler-Zeile und eine Zeile ohne itemID erweitern, Gegenprobe 768 FAIL. Klein – nach H18 (b).
+ Qualität (20:52): Berichte nennen Aufrufer und Gegenproben – gut. 767 hat H61-Testlücke geschlossen (s768 mit Sim:Type).
+ Keine neuen Fragen an den Supervisor, keine neuen Spieltest-Berichte, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 00:35).
+ Reihenfolge: H18 (b), H62, H24–H28, H10; H45 (A)(2) nach Upload.
+
 PRÜFUNG 0.65.762–0.65.765 (Supervisor 16.12. 00:15, Sicherheits-Wecker) – 762 (H45 A1), 763 (H52), 764 (H60) ANGENOMMEN; 765 (H58) BEFUND H61 (MITTEL: bricht H42).
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner aus der Git-Geschichte): 761->762 Tooltip.lua, Locale.lua + 9 Locale_* (1 Text); 762->763 nur Sniper.lua;
   763->764 Tooltip.lua, Locale.lua + 9 Locale_* (3 Texte); 764->765 nur UI_Sniper.lua – je dazu AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte
