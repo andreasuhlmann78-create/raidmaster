@@ -1,5 +1,6 @@
-# Stand 15.12.2026 21:57 · Version 0.65.752 veröffentlicht (H56 (a) Verkauft-Tooltip ohne Kauf-Zeile, Discord) · CurseForge = 0.65.717
+# Stand 15.12.2026 22:10 · Version 0.65.753 veröffentlicht (H56 (b) gekürzte Zelle nicht doppelt, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 753 = H56 (b) AddCutCells roher Text zuerst, Plain ohne |T|t. Bericht 2026-12-15-2210-h56b-zelle-nicht-doppelt.txt, zur Prüfung.
 - 752 = H56 (a) soldTable buyPrices=false/noProfit + Gewinn beim Verkauf. Bericht 2026-12-15-2157-h56a-verkauft-gewinn.txt, zur Prüfung.
 - 750 angenommen 21:41 mit H56 (a)+(b).
 - 750 = H50 (c) cutLabels (Liste Verkauft). Bericht 2026-12-15-2133-h50c-gebuehr-zeile.txt, zur Prüfung. Nebenbefund Kauf-Zeile im Verkauft-Tooltip gemeldet.
@@ -19,7 +20,7 @@
 - 740 = H48 (letzter Cloud-Lauf 17:52), angenommen 18:20. 732–739 aus Cloud-Läufen, angenommen.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H56 (b) gekürzte Zelle nicht doppelt, H51 Post-Abholen, H42, H44, H45, H46, H52.
+2. H51 Post-Abholen, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
@@ -30,7 +31,7 @@
 - 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
 - 15.12. 18:09: Cloud-Wecker AHS-Arbeit (:22) und AHS-Arbeit Sicherheit (:52) aus – Wecker soll nur die Sitzung wecken.
 ## Wichtig zu wissen
-- Wecker: "AHS Wecker 30 Min." trig_016EpvcAwxPtspp9Sf1qW4UP, "AHS Wecker 60 Min." trig_01LxhwrAvQxVszGyp5EBr2cJ (send_later in diese Sitzung,
+- Wecker: "AHS Wecker 30 Min." (send_later, je Wecken neu), "AHS Wecker 60 Min." trig_01LxhwrAvQxVszGyp5EBr2cJ (send_later in diese Sitzung,
   an AUSPLUSLAPTOP gebunden, feuern trotzdem – belegt 18:40:33 SUCCEEDED). Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
 - 751: Books DeyScan a.parts je Entzauberung, a.adds je Verkauf (Schutz), Apply nutzt a.adds. s752 neu (Zufallsprobe 150).
 - 747: Books DeyScan (dey->de über Figur+Teil+Zeit, Probe Einstand−Σm3 = −amt), DEYieldPreview/Apply/Undo, db.deyRepBackup; UI_Ledger H53. s748 neu.
