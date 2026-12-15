@@ -1,3 +1,45 @@
+PRÜFUNG 0.65.754 (Supervisor 15.12. 22:23, Sicherheits-Wecker) – ANGENOMMEN (H51 keine "Gekauft"-Zeile beim Post-Abholen). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 753->754 nur Mailer.lua (M:FlushGroups 275–283), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2219.
+  Zip md5 12937a57, alle .lua = Repo AHAnalyzerPro 3a79939 (cmp). addon_check 0 FEHLER. Buy.lua, Sniper.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK
+  unberührt; Kaufweg nicht berührt. Keine neuen Texte.
+ Code Zeile für Zeile: FlushGroups druckt Gruppen k = "g" nicht mehr und zählt sie nicht in self.lines; DescribeMail, Summe Post, Buchung (Ledger MatchInvoice/KAUF-DOPPELT)
+  unverändert – Entscheid 18:17 erfüllt, keine Doppelbuchung (s755: Kauf genau 1× gebucht, von der Rechnung bestätigt).
+ Eigene Gegenprobe (Supervisor, lua5.1, tests/wowsim): s755 754 PASS 9/9, 753 FAIL 1 ("Gekauft: 5× Golddorn …"). Alle 25 Post-/Brief-/Rechnungs-Szenarien + s42 auf 754 PASS.
+ Hinweis (kein Auftrag): auch ein Kauf OHNE Meldung (ausserhalb AHS gekauft, alter Client) bekommt jetzt keine Chatzeile mehr – gebucht wird er weiter. Gedeckt vom Entscheid.
+
+PRÜFUNG 0.65.753 (Supervisor 15.12. 22:23, Sicherheits-Wecker) – ANGENOMMEN MIT BEFUND H57 (NIEDRIG, Tests) (H56 (b) gekürzte Zelle nicht doppelt im Tooltip).
+ Datei-Abgleich: 752->753 nur UI_Main.lua (Plain 1091 ohne |T…|t, t.AddCutCells 1112–1113), AHAnalyzerPro.lua, toc, CHANGELOG EN/DE – wie Bericht 2210. Zip md5 44c4b1b9.
+  addon_check 0 FEHLER. Kaufweg-Dateien unverändert, Sn:PriceOK unberührt. Keine neuen Texte.
+ Code Zeile für Zeile: vor dem Beschriften TipHas(tip, roher Text); Plain lässt Symbole weg -> "<Symbol> Name" = Zeile 1 "Name". Befund AHS richtig belegt: der Name stand
+  schon in 749 doppelt (ohne Beschriftung) – meine Annahme 21:41 "erst seit 750" war falsch. Plain wird nur von TipHas benutzt (grep).
+ Eigene Gegenprobe (Supervisor): s754 mit der Gebühr-Spalte (Index 6, siehe H57): 753 PASS 5/5, 752 FAIL 1 (Name 2×), 749 FAIL 2 – Funktion richtig. s1_tooltip, s558, s747–s753 PASS.
+ H57 (NIEDRIG, Tests – Bericht stimmt nicht mit dem Repo): s751 (H50 c) und s754 (H56 b) nehmen die Gebühr-Zelle als row.cells[5] – das ist BRUTTO, weil PrepareItemColumns
+  (UI_Main 915) hinter "Item" immer die iLvl-Spalte einschiebt (Item, iLvl, Menge, Preis/Stück, Brutto, Gebühr …). Folge, gemessen mit tests/wowsim (Repo-Stand 17e6ea9,
+  lua5.1): s751 FAIL 1 auf 750, 751, 752 UND 753; s754 FAIL 1 auf 753 ("Gebühr: …" 0× – die Brutto-Zeile steht schon im Tooltip, die Gebühr-Zelle wird nie gekürzt).
+  Die Berichte 2133 und 2210 melden PASS. Mit Index 6 bestehen beide (s751 750–753 PASS, 749 FAIL 2). Auftrag: Spalte im Test über cfg.columns[i].key == "fee" suchen
+  (nie feste Zahl); beide Szenarien neu laufen lassen; klären und im Bericht nennen, warum der eigene Lauf PASS zeigte (anderer Stand der Szenarien? Verdacht, zu messen).
+  Klein, vor dem nächsten Punkt.
+
+PRÜFUNG 0.65.752 (Supervisor 15.12. 22:23, Sicherheits-Wecker) – ANGENOMMEN (H56 (a) Verkauft-Reiter: keine Kauf-Gewinnzeile, dafür "Gewinn beim Verkauf"). Kein neuer Befund.
+ Datei-Abgleich: 751->752 nur UI_Auctions.lua (soldTable 344–356), AHAnalyzerPro.lua, toc, CHANGELOG EN/DE – wie Bericht 2157. Zip md5 e85b566c. Kaufweg unverändert.
+ Code: buyPrices = false + noProfit wie Meine Auktionen; tooltipLines (UI_Main 1217/1224 rufen es) nur mit r.e, cost > 0 und free = 0; Netto/Stück und Einstand/Stück je
+  einmal gerundet, Gewinn = Differenz -> geht auf 1c auf (wie H54). r.e/r.net aus Books 476–477. Text in allen Locales vorhanden (aus H50 a).
+ Eigene Gegenprobe: s753 752 PASS 8/8, 751 FAIL 3; s747/s749/s750 PASS.
+
+PRÜFUNG 0.65.751 (Supervisor 15.12. 22:23, Sicherheits-Wecker) – ANGENOMMEN (H55 Ausbeute umbuchen nach Durchschnitt, nie negativer Einstand). Kein neuer Befund.
+ Datei-Abgleich (750 aus der Git-Geschichte, announce/ schon aufgeräumt): 750->751 nur Books.lua (DeyScan, DEYieldApply), AHAnalyzerPro.lua, toc, CHANGELOG EN/DE – wie Bericht
+  2146. Zip md5 dde11b33. Buy.lua, Sniper.lua, Seller.lua, Watcher.lua UNVERÄNDERT; Books.lua nur DeyScan/DEYieldApply (nur auf Befehl, umkehrbar). Kaufweg nicht berührt.
+ Code Zeile für Zeile: je Entzauberung (parts) Lager-Anteil = Δ·tq/(tq+Σw), w = Stück MIT Einstand (q − free) der Verkäufe AB ihrer Zeit; Rest auf diese Verkäufe (letzter
+  nimmt den Rundungsrest). Schutz: Lager ≥ −tc (Handelsware-Einstand), je Verkauf cost+add ≥ 0; a.left = Δ − Lager − verkauft -> Summe geht immer auf. Vorschau und
+  Übernehmen nutzen dieselben a.adds (Vorschau = Übernehmen). dk in 0..c (Apply). "zurück" unverändert (drRuns/Posten pre/post).
+ Nachgerechnet (Fall Supervisor): Δ −2000c, tq 2, 8 verkauft -> Lager floor(−4000/10+0,5) = −400c, verkauft −1600c, Posten 760 − 400 = 360c = 3s60; Verkaufs-Kosten 24 320 − 1600 ≥ 0. Stimmt.
+ Eigene Gegenprobe: s752 751 PASS 26/26 (inkl. Zufallsprobe 150), 750 FAIL 6; s748, s746, s591, s487, s731 PASS. Erweiterungen (2) je Entzauberung, (3) Gewicht q − free:
+  sachlich richtig (Verkäufe vor der Entzauberung / ohne Einstand trugen den Durchschnitt nicht) – angenommen.
+ Rest-Zeile t: Begründung AHS stimmt (Books 1182/1867 brechen Rückwärtssuchen nach Zeit ab) -> t = jetzt bleibt. Hinweis H55 damit erledigt.
+ Ab 751 darf "übernehmen" wieder empfohlen werden (Spieltest).
+ Keine FRAGE AN SUPERVISOR in 751–754, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung. AHS still: nein
+  (letzter Commit 22:19). Reihenfolge: H57 (klein), H42, H44, H45, H46, H52.
+
 PRÜFUNG 0.65.750 (Supervisor 15.12. 21:41, Wecker) – ANGENOMMEN MIT BEFUND H56 (MITTEL) (H50 (c) Verkauft-Reiter: gekürzte Zelle im Tooltip mit Spaltennamen).
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 749->750 nur UI_Main.lua (+3 Zeilen in t.AddCutCells 1109–1111), UI_Auctions.lua 344 (soldTable cutLabels = true),
   AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2133. Zip md5 6f82c0a2. addon_check OK (Lua-Syntax mit lupa). Buy.lua, Sniper.lua, Seller.lua, Books.lua,
