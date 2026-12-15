@@ -8,6 +8,8 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 15.12.2026
+
+- 18:17 AHSentinel: Beim Post-Abholen keine "Gekauft: …"-Zeile im Chat für Käufe, die schon beim Kauf gemeldet wurden (Nutzer: "sowas muss er im chat nicht anzeigen"). -> H51
 - 17:29 AHSentinel Sniper: Das Fenster bleibt auf dem Item, solange man gerade kauft (kein Zielwechsel zwischen Preisanfrage und Bestätigung; mit Zeitlimit) – H47.
 - 05:46 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS 0536 -> JA: "Ware angekommen" (UndoMissingArrived) gibt auch bei ALTEN "mix"-Fehlbestand-Buchungen ohne dn den Entzauber-Anteil mit demselben Helfer EntryShare zurück (H37c, niedrig, nach H35/H39; Gold/Kasse/Gewinn unverändert). Einzelheiten oben in auftraege/AHSentinel/offen-ahsentinel.txt.
 - 04:55 Homezugriff (Cloud-Wecker) darf im Gmail NUR die Mails von noreply@curseforge.com lesen (Spieler-Kommentare); kein CurseForge-API-Schlüssel.
