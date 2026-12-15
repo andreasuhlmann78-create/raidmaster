@@ -1,8 +1,9 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 12.12.2026 08:19 · Uploader 2.3.45 · main 2457787a · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 2457787a (SCHUTZ-M7-1, eingesetzt 11.12. 19:27), training 7de47e97 · zur Abnahme: teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758
-- 12.12.2026 0 Bericht 2026-12-12-0819: VOLLSCAN-ZU1 umgesetzt, zur Prüfung (pruefung/teilscan a26dacc4): 3 Teil-Scans erkannt, Gehirn lässt 19'521 Einträge weg, eigen.py vergleicht nicht.
-- 11.12.2026 1 SCHUTZ-M7-1 angenommen, cherry-pick 2457787a auf main; Teile-Zeiten WT berichtet (69,6 s, 83 % reihen_und_lernen).
+## Stand 15.12.2026 04:37 · Uploader 2.3.45 · main 2457787a · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 2457787a (SCHUTZ-M7-1, eingesetzt 11.12. 19:27), training 7de47e97 · zur Abnahme: teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758
+- 15.12.2026 04:37 Bericht 2026-12-15-0437: Prüfstein nach Schutz (neu 0,4–0,9 Pkt. über alt, eigene Scans); m7 war 10./11.12. 5–8 Pkt. besser; Plan c) mit Messung ('Mischung nur bei Sprung > 20 %' bestes Mittel 12,85). Entscheid offen.
+- 12.12.2026 08:19 Bericht 2026-12-12-0819: VOLLSCAN-ZU1 umgesetzt, zur Prüfung (pruefung/teilscan a26dacc4): 3 Teil-Scans erkannt, Gehirn lässt 19'521 Einträge weg, eigen.py vergleicht nicht.
+- 11.12.2026 19:22 SCHUTZ-M7-1 angenommen, cherry-pick 2457787a auf main; Teile-Zeiten WT berichtet (69,6 s, 83 % reihen_und_lernen).
 - 11.12. 19:02 Bericht 1902: SCHUTZ-M7-1 b) umgesetzt, zur Prüfung (pruefung/schutz-m7 7ac5cbd1). Dichte Items = mb (MdAPE = alt); im Spiel ändern sich 2611/3000 Werte, Median |Δ| 14,8 %. Pin-Vorschlag nur ahledger.yml.
 - 11.12. 18:27 Bericht 1827 DRINGEND: Schutzregel Prüfstein AHledger greift (3 Runden einzeln MdAPE schlechter).
   - Ursache belegt: Betrieb w = [0,1 mb, 0, 0,9 m7]; m7 hinkt dem steigenden Markt nach (vor allem gear2/ohne in 1g–10g). Nachbau = Prüfstein.
@@ -13,15 +14,15 @@
 - MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu.
 
 ## Nächste Schritte (Reihenfolge)
-1. Prüfstein nach Pin 2457787a: dicht "neu ≈ alt" nach 2 gereiften Runden (mit_e6/e15 getrennt) – ab ca. 12.12. 19:30.
-   Nach Abnahme teilscan: cherry-pick a26dacc4 auf main.
+1. Nach Abnahme teilscan: cherry-pick a26dacc4 auf main.
 2. MARKT-HORDE-EU1: FEST-Liste, Verlauf, Geschichte; Nachweis "nicht in Training/Prüfmenge/Prüfsteinen"; Platz und Tempo.
-3. Plan c) (rollende Prüfmenge 2 Tage zusätzlich zu V1) – nur Plan.
+3. Plan c) gemeldet (2026-12-15-0437); Umsetzung nur nach Entscheid.
 4. Teile-Zeiten WT: Median je Teil nach 3 weiteren Läufen.
 5. PREIS-DB1 Schritt 3: preisdb.py auf Prüfzweig preisdb1.
 6. Bei der nächsten Änderung an historie.yml: Kommentar AHLEDGER_KEY berichtigen (KOMMENTAR-SCHLÜSSEL1) – kommt mit MARKT-HORDE-EU1.
 
 ## Offen beim Nutzer
+- SCHUTZ-M7-1 lassen bis Plan c) gemessen (Vorschlag) oder Sprung-Regel sofort prüfen – Bericht 2026-12-15-0437.
 - Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).
 
 ## Entscheide des Nutzers seit letztem Stand
