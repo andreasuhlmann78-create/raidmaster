@@ -1,3 +1,23 @@
+PRÜFUNG 0.65.746 (Supervisor 15.12. 20:43, Wecker) – ANGENOMMEN (H50 (a) Meine Auktionen: Gewinn beim Verkauf statt Kauf-Gewinn), mit Befund H54 (NIEDRIG).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 745->746 nur UI_Auctions.lua, UI_Main.lua, Tooltip.lua, Books.lua (nur neue Funktion BK:UnitCost, liest nur),
+  Locale.lua + 9 Locale_* (je 1 Text), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE – wie Bericht 2033. Zip md5 597d7051 = Repo AHAnalyzerPro ab9973e (cmp gleich).
+  Buy.lua, Sniper.lua, Seller.lua, Watcher.lua UNVERÄNDERT; Books.lua: keine bestehende Zeile geändert; Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ Code Zeile für Zeile: Ursache belegt (UI_Main 1208: buyContext = Preis der Zeile, auch bei Meine Auktionen = eigener Angebotspreis). Neu: Tabelle Meine Auktionen
+  buyPrices=false + noProfit (einzige Tabelle mit buyPrices=false, grep) -> buyContext { noProfit } (UI_Main 1208) bzw. beim Neuaufbau (Tooltip 2164); TT:AddProfitLine
+  (Tooltip 1637) gibt dann 0 zurück. Einziger Aufrufer im Betrieb: Tooltip 1236 (AddVerdictLines 1689 wird nirgends aufgerufen). Andere Tabellen unverändert
+  (cfg.noProfit nil). BK:UnitCost = (c − Eigenbedarf-Einstand oc) / (q − oq), gerundet; nil ohne Posten/Handelsware – wie Books 202/217. p.SaleGain nur laufende
+  Auktion (o.sold aus), Gebühr Forever A:FeePerPiece sonst Anteil. Keine neuen gespeicherten Felder (alte Daten unberührt).
+ Eigene Gegenprobe (Supervisor, Nachbau): s747 745 FAIL 3, 746 PASS 8/8 – wie Bericht. Abnehmer auf 746 PASS: s1_tooltip, s2_* (9), s12_price_guard, s457 (2),
+  s42_testroutine_auto. Zusatz Supervisor: Tooltip-Cache – CacheKey (Tooltip 2426) unterscheidet noProfit nicht von "ohne Kontext" (belegt: gleicher Schlüssel); harmlos,
+  da ohne Kontext ebenfalls keine Kauf-Zeile entsteht (1236 nur bei Weg "list"/"vendor", Händler steht im Schlüssel). Nachbau beide Reihenfolgen PASS.
+ H54 (NIEDRIG, Anzeige 1c) "Gewinn beim Verkauf" geht nicht immer auf: UI_Auctions 135 net = Preis − A:FeePerPiece (Forever: Kommazahl, z. B. 5 % von 3s10 = 15,5c);
+  angezeigt werden Netto und Gewinn je für sich gerundet (A:SplitMoney +0,5, Gewinn über math.abs). Bei Verlust und Rest genau ,5 ist die Zeile um 1c falsch:
+  Preis 3s10, Einstand 4s (ohne Einzahlungsrisiko) -> "−1s06 / Stück = 2s95 − Einstand 4s00" (2s95 − 4s00 = −1s05). Nachgerechnet (Preis 1c–2g, Einstand 1c–2g): 2,6 % der Fälle.
+  Auftrag: net einmal runden (math.floor(net + 0.5)), dann g = net − uc; Test mit Preis 3s10/Einstand 4s; Gegenprobe 746 rot. Klein, mit H50 (b)/(c) zusammen.
+ Hinweis (kein Auftrag): s747 Zeile 35555 prüft "keine Kauf-Zeile" mit "oder Verkaufs-Zeile da" – die Prüfung greift nur über 35562 ("− Preis"); beim nächsten Anfassen schärfen.
+ Keine Frage an den Supervisor im Bericht. Keine neuen Spieltest-Berichte. Kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 20:32).
+ Reihenfolge: H49 (3) + H53, H50 (b) (c) + H54, H51, H42, H44, H45, H46, H52.
+
 FREIGABE SUPERVISOR 15.12. 20:16 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers):
  (1) Frage 744 (H43, Einträge ohne Lauf-Nummer): SO LASSEN – Einträge vor 0.65.744 zählen zusammen als ein älterer Lauf (Nummer 0) und werden erst zurückgenommen,
   wenn kein neuerer Lauf offen ist; Vorschau und Meldung nennen die Zahl vorher. Grund: nichts wird gelöscht, "übernehmen" holt alles zurück; ohne diese Regel wären
