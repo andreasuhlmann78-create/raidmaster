@@ -1,3 +1,17 @@
+PRÜFUNG 0.65.733 (Supervisor 15.12. 11:16, Sicherheits-Wecker) – ANGENOMMEN (H7 Sniper-Klick bei AUS: Meldung "Einmal gesucht – Sniper ist aus, sucht nicht weiter"). Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner unter /tmp): 732->733 UI_Sniper.lua, Locale.lua + 9 Locale_*.lua (je 1 Zeile), AHAnalyzerPro (nur Version),
+  CHANGELOG EN/DE, toc – genau wie im Bericht 1104. 121 Dateien wie 732. Zip = Repo-Stand 43cbff0 (cmp aller Dateien gleich). md5 27bb629a. addon_check OK (lupa).
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua UNVERÄNDERT; Sn:PriceOK unberührt. Kaufweg unverändert.
+ UI_Sniper.lua Zeile für Zeile: neu 402–406 im onClick der Zielliste, nach Sn:Search(e.key): nur wenn ok UND not Sn:IsArmed() (4619: AH offen, db.armed oder
+  Wächter-Ziel) wird msg ersetzt durch neuen Text + " (" .. Sn:TargetName(t) .. ")". Suche selbst unverändert (genau 1 Aufruf wie bisher). Bei ok ist soft nil
+  (Sn:Search 2025ff.: soft nur auf dem false-Weg) -> Meldung wird gezeigt; Ablehnung (soft/Drossel) wie bisher. TargetName(t) wie bisher in "Suche: "-Text (Zeile 2084).
+  IsArmed ohne Seiteneffekt. Neuer Schlüssel in allen 12 Sprachen (enGB -> enUS, Locale.lua 76), kein Platzhalter, keine Doppel-Schlüssel. CHANGELOG EN/DE stimmt.
+ Tests NACHGEMESSEN (eigener Lauf, Lua 5.1): s734_sniper_klick_aus PASS 13/13 in deDE, enUS, zhCN, koKR; Gegenprobe 732 FAIL 1 (wie Bericht);
+  s733 PASS 16/16 · s208_buy_button PASS 26/26 · s58_sniper_messages PASS 15/15.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte, keine neue Spieler-Meldung (Homezugriff 10:51: nichts Neues).
+ NÄCHSTER PUNKT laut AHS: H5, H8, H10, dann H14–H19, H24–H28. AHS still: nein (letzter AHS-Commit 11:05).
+ Im Spiel: offen-spieltest.txt NEU ZU TESTEN 733.
+
 PRÜFUNG 0.65.732 (Supervisor 15.12. 10:16, Sicherheits-Wecker) – ANGENOMMEN (H6 Sniper-Leer-Text "Kein Ziel gesetzt" / "Sniper aus"). Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner unter /tmp): 731->732 Sniper.lua, Locale.lua + 9 Locale_*.lua (je 2 Zeilen), AHAnalyzerPro (nur Version),
   CHANGELOG EN/DE, toc – genau wie im Bericht 1010. 121 Dateien wie 731. Zip = Repo-Stand 475f47f (cmp aller Dateien gleich). md5 e048b68d. addon_check OK (lupa).

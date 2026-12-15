@@ -47,6 +47,9 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
    (mit Hilfe von AHledger)", ohne zweite Quelle. Nirgends Wörter wie "eigen", "gemischt", "gehirn", "start" allein. Wenn möglich auch einmal auf Englisch
    ("source: own scan"). Bild bitte.
 
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.733 (Supervisor 15.12. 11:16, Code geprüft):
+  H7 Sniper-Klick (0.65.733): Sniper-Reiter, AH offen, Sniper AUS, auf ein Ziel in der Liste klicken -> Meldung "Einmal gesucht – Sniper ist aus, sucht nicht weiter
+   (<Name>)", danach KEINE weitere Suche. Sniper AN, auf ein Ziel klicken -> "Suche: <Name> ..." wie bisher. Nichts kaufen nötig.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.732 (Supervisor 15.12. 10:16, Code geprüft):
   H6 Sniper-Text (0.65.732): Sniper-Reiter, AH offen. Ohne Ziel -> unter dem Kaufen-Knopf "Kein Ziel gesetzt" (auch nach Klick auf den Knopf);
    mit Ziel, Sniper aus -> "Sniper aus"; Sniper an, kein Angebot unter Max -> wie bisher "… der Sniper sucht weiter". Nichts kaufen nötig.
