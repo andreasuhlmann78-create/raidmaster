@@ -12,3 +12,6 @@ Quelle: Daten-Repo (Lieferung 17:50), deLog des Nutzers, Buchhaltung (Books, bt=
   (−466613). AHS bucht beim Entzaubern sofort −46g66 Verlust, obwohl der AHS-Wert der Materialien (dv) 194g01s69 > Kosten ist.
 - Ergebnis richtig gerechnet: 175g78s19 Kosten -> 194g01s69 AHS-Wert = +18g23s50 vor Auktionsgebühr (Verdacht, zu messen: Erlös).
 - Hinweis: deLog ist voll (2000) – ältere Einträge fallen bei jedem neuen heraus (bekannt, siehe H43/Tageswechsel).
+- VERKAUF (Bilder Nutzer 18:10, "Meine Auktionen"): alles verkauft 17:55–18:10. 217 Staub × 14s96 = 32g46s32, 50 Essenz × 3g16s88 = 158g44s00,
+  3 Splitter × 1g79s98 = 5g39s94 -> brutto 196g30s26 (stimmt mit AHS "17 verkauft 196g30s26"), netto nach 5 % 186g48s66.
+  ECHTER GEWINN: 186g48s66 − 175g78s19 = +10g70s47 (6,1 %). 2 Schultern noch im Lager.
