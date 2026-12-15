@@ -1,0 +1,20 @@
+AHSentinel 0.65.742 – H47 SNIPER-FENSTER BLEIBT BEIM KAUF – umgesetzt, zur Prüfung
+Zeit 19:03 (Europe/Zurich, 15.12.). Auf 0.65.741 aufgebaut. Zip md5 3efb0d9a. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 741: Sniper.lua (FinishSearch keepHit/front + neue Sn:BuyHold), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. Kaufweg (OnTriggerInner, Confirm,
+ PlanNext, PromoteHit, Sn:PriceOK, Buy.lua) unverändert. Keine neuen Texte.
+URSACHE (belegt im Nachbau): FinishSearch hält den vorderen Treffer eines anderen Ziels nur, wenn keepHit (Sniper.lua 741: 2673 "IsResultFresh() and hasPlan") und
+ front (2766: unter ROTATE_S 3 s, pending, inFlight < 10 s oder Raste < 1 s). Ein gesendeter EINZELKAUF (itemBuys, Antwort des Servers ausstehend) zählte nicht -> nach
+ 3 s übernahm die nächste fertige Suche (s743b auf 741: 23 Zehntelsekunden bei der Stulpe, während der Kapuzen-Kauf offen war). Zudem gilt ein Waren-Treffer nur 3 s
+ als frisch -> keepHit fiel nach 3 s weg, auch mitten im Kauf.
+ Ware "Preis anfragen -> bestätigen -> unterwegs 6 s" hielt schon auf 741 (Suche ruht bei pending, inFlight im front) – s743 auf 741 und 742 grün (bestätigt die
+ Supervisor-Beobachtung aus den Bildern 17:27 "Fenster blieb").
+KORREKTUR: Sn:BuyHold() = letzte Raste/Klick < BUY_HOLD_S (15 s) UND ein Kauf offen: pending (nicht auto), inFlight < INFLIGHT_MAX oder ein Einzelkauf gesendet
+ (itemBuys nicht released/rejected). Gilt in keepHit (auch bei Waren-Treffer > 3 s) und im front -> anderer Treffer wartet (QueueHit). Kauf fertig/abgelehnt -> frei,
+ danach SN-Z4 wie bisher (s345 grün). Bewusst NICHT gehalten: eine Raste-Serie ohne offenen Kauf (sonst käme bei Dauerkauf nie ein zweites Ziel – SN-Z4/s345).
+TESTS: NEU s743_sniper_fenster_bleibt_beim_kauf (Ware, 3 Ziele, 8 s Preis offen, 6 s unterwegs): 742 PASS 10/10, 741 PASS (schon erfüllt, s. oben).
+ NEU s743b_sniper_fenster_einzelkauf (Ausrüstung, Server bestätigt nach 6 s): 742 PASS 7/7; Gegenprobe 741 FAIL 1 (Fenster wechselte während des offenen Kaufs).
+ Sniper 200 (snpart00–02) PASS; s271d/s511 als Paar PASS; s345, s716–s718, s730, s741, s742, s42, s44, smoke_all, s12, s457 PASS. Gold 55/56 im Lauf –
+ s261_watch_de_load "Aufgabe 18,0 ms > 16" unter Last, allein auf 742 und 741 PASS (Zeitgrenze, kein Befund).
+WECKER: Chat-Wecker feuern (Beleg im Bericht 1846: 18:40:33 SUCCEEDED, in diese Sitzung zugestellt und hier gelesen). Laufend: 30 Min. trig_01BqB7CzyTRo4xdC2osWCwg8,
+ 60 Min. trig_011GVeVyCxyMB8g3Z7Jxexj6.
+NÄCHSTER PUNKT: H41 (Sniper-Zähler/Chat nicht fertig), dann H43, H49, H50, H51, H42, H44, H45, H46, H52.
