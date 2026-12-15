@@ -1,0 +1,38 @@
+BERICHT AHSentinel 0.65.737 – H14 Markt-DE-Erklärung (Spieltest Runde 2, 14.12.) – umgesetzt, zur Prüfung
+Sitzung: AHS-Arbeit Sicherheit (Cloud-Wecker :52), 15.12.2026 15:07. Veröffentlicht nur announce/ (Discord). CurseForge bleibt 0.65.717.
+
+AUFTRAG H14 (MITTEL): Markt-Tooltip ohne Zeile "Materialien − Gebühren = … × f = …" (wie H11); Widerspruch "niedrig – Ausbeute aus der Tabelle (noch zu wenige …)"
+und "hochgerechnet aus 4227 eigenen Entzauberungen"; Detailzeilen rechts abgeschnitten; 1c-Rest -> "≈" oder gleiche Rundung.
+URSACHE (Stand 736):
+- UI_MarketView.lua onHover (Zeilen 1919–1926 in 736): für kind "deoffer" nur Sicherheit + Grund; die Rechenzeile stand nur im Item-Tooltip (Tooltip.lua 2018–2030 in 736).
+- Grund-Text kannte nur hoch/mittel/sonst -> bei basis "hochgerechnet" (MV:DEOffer: safety "niedrig") der Tabellen-Satz, die Spalte "Stand" zugleich r.coreNote
+  "hochgerechnet aus %d eigenen Entzauberungen" (UI_MarketView 904) = zwei Aussagen. Hinweis: seit H34 (K1) gibt es "hochgerechnet" nur noch mit Faktor < 1
+  (D:DealValue, Disenchant 2225–2228); das Bild 4s41 × 1,087 nach oben kommt nicht mehr vor.
+- Faktor mit "%.2f" (Tooltip.lua 2029 in 736): netto × gezeigter Faktor ergab nicht den Wert (D:DealValue rundet net × f mit dem vollen f) – das ist der 1c-Rest
+  zwischen Rechnung und Wert, soweit er aus dem Faktor kommt. Gebühr = Materialien − netto (Differenz), geht immer auf.
+- Detailzeilen (UI_MarketView 2037–2043): SetWordWrap(false), für die Ansicht Entzaubern keine Breitenprüfung (DEDetailLines ohne fits) -> abgeschnitten ohne Tooltip.
+
+UMSETZUNG (nur Anzeige; Kaufweg, Werte, "lohnt bis" unverändert):
+- Tooltip.lua 1950–1973 NEU TT:DECalcLine(itemID): dieselbe Rechenzeile wie bisher, Faktor mit 3 bis 5 Stellen – die erste Stellenzahl, bei der
+  floor(netto × gezeigter Faktor + 0,5) = Wert. Tooltip.lua 2047 (AddMaterialBlock) ruft sie (vorher Zeilen inline).
+- UI_MarketView.lua 1923–1938 (onHover deoffer): bei basis "hochgerechnet" EIN Satz "Ausbeute aus der Tabelle dieser Gruppe (…), mal Faktor aus %d eigenen
+  Entzauberungen aller Gruppen." (D.extraN); danach TT:DECalcLine; wenn r.net < r.net1 und Menge > 1 Zeile "Mit %d Stück: Wert %s je Teil (deine Menge drückt
+  den Materialpreis)." (D3/BatchNet, gleiche Zahl wie "Wert" in der Zeile).
+- UI_MarketView.lua 2219–2232 (ShowDetail, alle Ansichten): Zeile breiter als der Bereich -> MV.detailCut + fs.uiaFullTip (T750-Regel wie Detailtitel);
+  2071 Tooltip der Details zeigt sie ganz; 2154–2155 ClearDetail leert beides. Angezeigte Zeilen selbst unverändert.
+- 2 neue Schlüssel in allen 12 Sprachen (Locale.lua für enUS/enGB, 9 Locale_*.lua je 2 Zeilen), Platzhalter gleich. Version 0.65.737, CHANGELOG EN/DE.
+- NICHT geändert (Grund): "≈" nicht nötig – der Faktor wird so genau gezeigt, dass die Zahl aufgeht. Ein 1c-Rest zwischen Liste und Tooltip aus anderer Quelle
+  (Gebühr je Material im Forever-Netto) ist ohne Messwert nicht belegt – Verdacht, zu messen (Bildschirmfoto mit beiden Zahlen).
+
+TESTS (Lua 5.1, tests/wowsim):
+- NEU s738_markt_de_erklaerung PASS in allen 12 Sprachen (deDE 23/23, übrige 24/24): Nachbau s711 mit f 0,8737 hochgerechnet: 88s43 − 4s42 = 84s01 × 0,8737
+  = 73s40 (mit 0,874 wären es 73s42); (a) Rechenzeile im Markt-Tooltip, (b) ein Satz mit 4227, alter Satz weg, bei "estimate" alter Satz bleibt; (c) Faktor 4
+  Stellen, Item-Tooltip dieselbe Zeile; (d) "Mit 3 Stück: Wert 71s00"; (e) lange Detailzeile in detailCut/uiaFullTip/Tooltip, kurze nicht, kein Rest danach.
+  Gegenprobe 0.65.736: FAIL 9 (a, b×2, c×2, d, e×3).
+- Abnehmer PASS: s412, s478, s479, s480, s491, s494, s579, s661, s664, s672, s676, s687, s697, s700, s711, s735, s737, s208. Gold/Kauf: s9_instant_buy,
+  s9_instant_fallback, s11_buy_keys, s11_buy_instant_snapshot, s11_sniper_keeps_going, s14_alt_click, s14_gold_goal, s257, s258, s3_ledger_buys,
+  s3_ledger_sales, s549, s365 PASS. s42_testroutine_auto PASS in allen 12 Sprachen (je 3 parallel).
+- Zip: gleiche 121 Dateien wie 736 (diff -rq: AHAnalyzerPro, toc, CHANGELOG EN/DE, Tooltip, UI_MarketView, Locale + 9 Locale_*). addon_check OK (lupa).
+  md5 237f0c08. Repo AHAnalyzerPro a309f73. Kaufweg-Dateien (Sniper, Buy, Seller, Books, Watcher, DEBuy, Disenchant) unverändert.
+
+NÄCHSTER PUNKT: H15 Buchhaltung zwei Zahlen, dann H16 (UI_Buy 231 Mausrad-Text), H18, H19, H24–H28; H10 braucht Upload. Hinweis 736 (Mischfall "einzige") offen.

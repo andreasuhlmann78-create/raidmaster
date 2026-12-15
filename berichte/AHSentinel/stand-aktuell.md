@@ -1,8 +1,8 @@
-# Stand 15.12.2026 15:03 · Version 0.65.736 veröffentlicht (Einzahl Leer-Text DE-Liste, Discord) · CurseForge = 0.65.717 · s42 grün in 12 Sprachen
+# Stand 15.12.2026 15:08 · Version 0.65.737 veröffentlicht (H14 Markt-DE-Erklärung, Discord) · CurseForge = 0.65.717 · s42 grün in 12 Sprachen
 ## Gerade in Arbeit
-- 15:03 Sicherheits-Wecker (:52): H14 Markt-DE-Erklärung in Arbeit (Rechenzeile im Markt-Tooltip, ein Satz Tabelle × Faktor, Detailzeilen). 736 angenommen 14:22.
-- 14:04 Sicherheits-Wecker (:52): 736 = Hinweis 734 Einzahl ("Das einzige lohnende Teil …", 12 Sprachen). Bericht 2026-12-15-1404-de-einzahl.txt,
-  zur Prüfung. 735 angenommen (Supervisor 13:18, kein Befund).
+- 15:07 Sicherheits-Wecker (:52): 737 = H14 Markt › Entzaubern: Rechenzeile im Tooltip (TT:DECalcLine), ein Satz Tabelle × Faktor, Wert bei
+  geplanter Menge, Faktor 3–5 Stellen (geht auf), abgeschnittene Detailzeilen im Tooltip. Bericht 2026-12-15-1507-h14-markt-de-erklaerung.txt, zur Prüfung.
+- 14:04: 736 = Einzahl Leer-Text, angenommen 14:22 (Hinweis Mischfall nAll 2/#cand 1 "einzige" – offen, nur Text).
 - 12:59: 735 = H8 Messzeile SERVER-BEREIT, angenommen 13:18.
 - 12:05: 734 = H5 Leer-Text Entzauber-Liste mit Grund (keine Suche / Suche läuft / keine lohnenden Teile / Itemstufe n / ab n Stück je
   Stufe) + H17 Stufen-Tooltip ohne Stufen. Bericht 2026-12-15-1205-h5-de-leer-text.txt, angenommen 12:17.
@@ -13,7 +13,7 @@
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort umsetzen (HOCH vor allem).
 2. H10 Altfälle gegen echten Bestand (braucht Upload, keine Korrektur ohne OK).
-3. H14 Markt-DE-Erklärung, H15 Buchhaltung zwei Zahlen, H16 UI_Buy 231 Mausrad-Text, H18, H19, H24–H28 (H17 mit 734 umgesetzt).
+3. H15 Buchhaltung zwei Zahlen, H16 UI_Buy 231 Mausrad-Text, H18, H19, H24–H28 (H17 mit 734 umgesetzt).
 4. Nach Spieltest/Upload: Spieltest-Listen auswerten; Messzeilen FARM-EP, AHLEDGER-API, HAENDLERPREIS-PRUEF, BEUTE-DE. Daten-abhängig: R8 (ab ~26.12.), G10, R5/R6/B11.
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V) behalten?
@@ -24,6 +24,7 @@
 ## Entscheide des Nutzers seit letztem Stand
 - keine neuen (letzte: 15.12. 05:22 ohne Pause weiterarbeiten; 04:44 Wecker in der Cloud).
 ## Wichtig zu wissen
+- 737: TT:DECalcLine (Tooltip 1954) für Item- und Markt-Tooltip; UI_MarketView onHover 1923–1938, ShowDetail 2219–2232 MV.detailCut. s738 neu.
 - 736: UI_Buy RefreshDE 561–565: nAll == 1 bzw. #cand == 1 -> Einzahl-Schlüssel; ruRU-Mehrzahl bei 2–4 holprig (nur gemeldet). s737 neu.
 - 735: Sniper.lua NoteNotReady 4196 / NoteReadyWait 4206 (Aufrufe 4283/4295), A.queryReadyAt (AHAnalyzerPro 6939), Diag NODEV "SERVER-BEREIT". s736 neu.
 - 734: UI_Buy VisibleDE (444) 4. Rückgabe #all; RefreshDE setzt deTable.empty je Grund, Tooltip-Zusatz nur ohne Stufen. s735 neu.
