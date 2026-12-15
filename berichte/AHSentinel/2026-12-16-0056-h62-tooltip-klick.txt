@@ -1,0 +1,11 @@
+AHSentinel 0.65.771 – H62 MARKT-TOOLTIP AUS DENSELBEN ZWEIGEN WIE DER KLICK – umgesetzt, zur Prüfung
+Zeit 00:56 (Europe/Zurich, 2026-12-16). Auf 0.65.770 aufgebaut (770 = H28, Bericht 0050, vor der Prüfung 00:43 in der Reihenfolge). Zip md5 a575a2df. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 770: UI_MarketView.lua (Zeilen-Tooltip der Markt-Tabelle), Locale + 9 Locale_* (1 Text), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+BEFUND RICHTIG (Comfort 1190–1191 Händler-Zeile run = function() end ohne itemID; Zeilen ohne itemID mit Reiter).
+KORREKTUR: Satz aus denselben Zweigen wie onClick (UI_MarketView onClick ~1882–1900): deoffer oder Item ohne Heute-Schritt -> "Details rechts"; sonst vendorsell ->
+ vorhandener Händler-Satz; Schritt (r.run) -> mit Item "Details rechts und der passende Reiter (z. B. Einkauf)", ohne Item NEU "der passende Reiter"; ohne Item und
+ ohne Schritt -> vorhandener Satz "Für diesen Tipp gibt es kein Fenster …".
+AUFRUFER: onHover der Markt-Tabelle (alle Ansichten).
+TESTS: s767 erweitert (Händler-Zeile, Zeile ohne Item mit Reiter, Tipp ohne Fenster): 771 PASS 7/7 (mit und ohne UI_REAL); Gegenprobe 768 FAIL 3. 12 Sprachen 12/12.
+ Markt-Szenarien + s769 + s42 + Gold 94/94.
+NÄCHSTER PUNKT: H27, dann H24, H25, H26, H10.
