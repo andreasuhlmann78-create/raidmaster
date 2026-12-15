@@ -1,0 +1,10 @@
+AHSentinel 0.65.725 – H39 S42-SPRACHEN, Teil 5: T778 – umgesetzt, zur Prüfung
+Zeit 07:51 (Europe/Zurich, 15.12.). Auf 0.65.724 aufgebaut. Zip md5 19221433. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 724: TestRoutine.lua (nur Prüfung T778), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. Kein Addon-Weg geändert.
+T778 -> URSACHE (belegt): Prüfung nimmt Sn:QuietText() bis zum ersten ":" (txt:match("^[^:]+")) und vergleicht mit L["Ruhemodus"]. Text aus
+ L["Ruhemodus: %d Aufgaben pausiert"]: frFR "Mode silencieux : %d tâches en pause" -> "Mode silencieux " (Leerstelle am Ende) ≠ "Mode silencieux";
+ zhCN/zhTW "安静模式：已暂停 …" (Doppelpunkt "：") -> kein ":" -> ganzer Text ≠ "安静模式". Übersetzungen richtig (Schreibweise der Sprache).
+ KORREKTUR (Prüfung sprachfest, nicht abgeschwächt): Bezeichnung bis zum ersten ":" oder "：", Leerstellen am Ende weg; Vergleich weiter genau mit L["Ruhemodus"].
+ Muster geprüft (lua5.1): "Ruhemodus: 3 Aufgaben pausiert" -> "Ruhemodus", "Mode silencieux : 3 tâches" -> "Mode silencieux", "安静模式：已暂停 3 个任务" -> "安静模式".
+TESTS: s42 (TR_DUMP) auf 725: frFR GANZ grün (vorher T778), zhCN/zhTW ohne T778 (Rest T248, T435, T706, T709, T714, T753). deDE, enUS PASS.
+NÄCHSTER PUNKT: 726 T248 (Lauf läuft), 727 T435, 728 T378, 729 Wortzählung zh, dann T753.
