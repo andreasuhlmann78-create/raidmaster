@@ -1,0 +1,13 @@
+AHSentinel 0.65.722 – H39 S42-SPRACHEN, Teil 2: T218 – umgesetzt, zur Prüfung
+Zeit 06:49 (Europe/Zurich, 15.12.). Auf 0.65.721 aufgebaut. Zip md5 62070806. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 721: TestRoutine.lua (nur Prüfung T218), AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. Kein Addon-Weg geändert.
+T218 -> URSACHE (belegt): TestRoutine (Prüfung T218) verlangt plain:find("10 s") wörtlich; die Statuszeile kommt aus L["|cff33dd55Reserviert - nochmal %s zum Kaufen (%d s)|r"]:
+ koKR "(%d초)", ruRU "(%d с)", zhCN/zhTW "（%d 秒）" -> "10 s" kommt nie vor (Status im Lauf: koKR "… 마우스 휠 한 번 더 (10초)", zhCN "… 再按 鼠标滚轮 购买（10 秒）").
+ Die Statuszeile selbst ist richtig übersetzt. -> KORREKTUR (Prüfung sprachfest, nicht abgeschwächt): Zeit-Teil aus derselben Übersetzung bilden = Text nach dem letzten %s,
+ mit 10 formatiert (deutsch " zum Kaufen (10 s)", koKR " 한 번 더 (10초)", zhCN " 购买（10 秒）") und genau diesen suchen – strenger als vorher (ganzer Rest statt "10 s").
+ Alle 10 Übersetzungen haben %s vor %d (geprüft); ohne %d im Rest Rückfall auf "10 s".
+TESTS: s42 mit TR_DUMP auf 722: T218 in koKR, ruRU, zhCN, zhTW nicht mehr rot (auf 720/721 rot in genau diesen vier). deDE und enUS s42 PASS (keine neue rote Prüfung).
+ Ohne neues Szenario: die Prüfung ist Teil von s42 (je Sprache), Vorher/Nachher oben.
+STAND s42 je Sprache auf 722 (volle Liste mit TR_DUMP, nicht mehr auf 600 Zeichen gekürzt): koKR T435 · ruRU T378, T920, T940 · zhCN/zhTW T248, T435, T706, T709, T714,
+ T753, T778, T920 · frFR T778 (+ weitere, Lauf läuft) · itIT/esES/esMX/ptBR folgen. Nächste Teile: T920/T940 (Prüfung sucht L["Preis"] bzw. zählt "Entzauberwert" als
+ Teilwort – Verdacht, zu messen), T778 (" : " im frFR), T248, T435, T378, dann zh-Rest.
