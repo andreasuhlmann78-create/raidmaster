@@ -1,0 +1,13 @@
+AHSentinel 0.65.806 – H79 KÜRZUNG DURCH EINEN ALTEN CLIENT ERKENNEN (db.deLogFirst) – umgesetzt, zur Prüfung
+Zeit 11:05 (Europe/Zurich, 2026-12-16). Auf 0.65.805 aufgebaut. Zip md5 d49bba2c. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 805: Disenchant.lua (D:LogCutT), TestRoutine.lua (Sandbox-Schlüssel deLogFirst, T507), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
+BEFUND BESTÄTIGT (echter Wechsel im Sim): 805 -> 717/784 kappt 2001 -> 2000 ohne Merker -> 805 setzt danach keinen (deLogCutChk schon true).
+ÄNDERUNG (wie vorgeschlagen, klein): D:LogCutT merkt den ältesten Zeitpunkt (db.deLogFirst). Ist der älteste Eintrag später als gemerkt und hat TrimLog nicht bis dorthin
+ gekürzt (deLogCut < ältester), hat jemand anders gekürzt -> Merker = ältester Eintrag. Eigene Kürzung: TrimLog setzt deLogCut = ältester behaltener -> kein Fehlalarm.
+ Zurücksetzen (leeres Protokoll, später neue Teile) zählt ebenfalls als gekürzt – vorsichtig richtig ("vorher entzaubert" ist dann unbekannt).
+AUFRUFER von D:LogCutT: Books OldIndex (AB8c), D:TrimLog.
+TESTS: NEU s806_delogcut_alter_client_kappt (1999 erste Prüfung kein Merker; 2000 ohne Entfernen kein Merker; alter Client entfernt die 2 ältesten -> Merker = ältester;
+ eigene Kürzung danach -> Merker = ältester behaltener, unverändert) 7/7 mit/ohne UI_REAL, 12/12 Sprachen; Gegenprobe 805 FAIL. NEU Wechsel s806_wechsel_a/b/c (neu 1999 ->
+ ALTER Client 717 bzw. 784 bucht 2 Teile und kappt auf 2000 -> neu): 806 PASS mit 717 und 784; Gegenprobe 805 FAIL (kein Merker). s802–s805-Tests, s42 Testroutine (Sandbox OK),
+ Buchhaltung/Gold (l802p00) 107/107.
+NÄCHSTER PUNKT: DATEN-ARCHIV1 ledger 5000 -> 20000 (Version neu auf 806 aufbauen; Messung liegt vor, siehe Bericht 805).
