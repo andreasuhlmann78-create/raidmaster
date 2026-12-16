@@ -1,3 +1,34 @@
+SPIELTEST RUNDE 5 (externer Prüfer, 0.65.784, 16.12. 04:47–05:06; Daten 05:21) – Auswertung Supervisor 05:35. Bericht des Prüfers liegt beim Nutzer (Figur nie ins Repo).
+H65 (HÖCHSTE STUFE – Gold-Sicherheit) "SERVER NOCH NICHT BEREIT – DER TREFFER BLEIBT" STIMMT NICHT: 2 Ziele Leinenumhang/Leinengürtel. Klick "Kaufen: 1× Leinenumhang
+ für 20c" -> "Server noch nicht bereit – der Treffer bleibt, gleich nochmal klicken". Gleich danach wechselte das Fenster auf das ANDERE Ziel ("Kaufen: 1× Leinengürtel für 22c");
+ der zweite Klick kaufte den Gürtel. Wer der Meldung folgt, kauft ein anderes Item als das, für das er geklickt hat. Auftrag: nach "nicht bereit" bleibt GENAU dieser Treffer im
+ Fenster (Ziel-Wechsel gesperrt, wie H47 beim Kauf), bis gekauft, verworfen oder Zeitlimit (BTN_HOLD_MAX); wechselt das Item doch, muss der Knopf kurz gesperrt sein (≥ 0,5 s)
+ und die Meldung das NEUE Item nennen. Test: nicht bereit -> Fenster/Knopf bleiben beim Umhang; Gegenprobe 784 rot. Diag SERVER-BEREIT zeigt 3–5 Klicks je Kauf (15.12.).
+H66 (HOCH) H41 IM SPIEL NICHT ERFÜLLT: 5 Ware-Ziele, Sniper 5 Min. AN, nichts gekauft: Kopf Treffer 6 -> 18, "ohne Raste" 2 -> 15 (soll 0 bleiben); Chat "Wollstoff für 2s48" 3×,
+ im Wechsel mit 2s47/2s49; "Seidenstoff 1s94" 2×. Ware hat keine auctionID je Angebot – Verdacht, zu belegen: Fingerabdruck Preis+Menge wechselt, wenn sich die oberste Zeile
+ (andere Verkäufer, Teilverkäufe) ändert, bzw. Pendeln zwischen zwei Preisen zählt jedes Mal neu. Mit Diag (je Treffer: Fingerabdruck, alt/neu) belegen, dann Regel: Ware
+ je Ziel und Preisstufe nur 1×, erneut nur nach Kauf oder neuem tieferem Preis; "ohne Raste" nur, wenn das Angebot wirklich verschwand. Test mit Pendel-Daten. Gegenprobe 784 rot.
+H67 (MITTEL) WOLLSTOFF 24c IM CHAT (3. Mal: 14.12. 40c, 15.12. 40c, 16.12. 24c), das Fenster zeigte nie 24c (Wollstoff sonst 2s47–2s49). Diag 05:20: KEINE Zeile SNIPER-FREMD
+ (ohne Entwicklermodus). Auftrag: belegen, woher die Zeile kam (echtes Fehlangebot, das sofort weg war, oder fremder Preis) – Zeile SNIPER-FREMD bzw. je Treffer itemID+Preis+
+ Quelle immer ins Protokoll (auch ohne Entwicklermodus, gekappt). Chat-Treffer nur für Zeilen, die auch im Fenster stehen.
+H68 (NIEDRIG) A3: Diag "[16.12. 04:58:35] SNIPER-WARTET Sperre buy (search) 20.0 s - Zeitlimit" – die Sperre lief also, aber der Kopf zeigte nie "wartet: Einkauf sucht (seit …)".
+ Anzeige belegen/korrigieren.
+H69 (MITTEL) MARKT › HEUTE UND VERKAUFEN ZEIGEN VERSCHIEDENE PREISE: Feuerstein und Zunder – Heute "Verkaufe … ca. 2s63 pro Stück" (Detail: Preis 2s63 · Marktwert 90c ·
+ Preisleiter 2s63: 2 St.), Verkaufen › Preis prüfen: 33 Angebote ab 1s4c, Vorschlag 1s8c, Warnung "Verkauf zurzeit mit Verlust". Regel: EIN Preis für dasselbe Item (alte
+ Preisleiter nach frischerem Live-Preis verwerfen bzw. Alter zeigen). Test.
+H70 (MITTEL) "/ahs preisquelle" FALSCHES ITEM: Maus über "Pläne: Festungsstulpen" (Liste 24g45s87) -> Ausgabe "Festungsstulpen (Item 12639)", 350g29s94 × 3. Item aus dem
+ Link/der Zeile (itemID) nehmen, nie über den Namen auflösen. Test mit Rezept "Pläne: X" neben Item "X".
+H71 (MITTEL) BUCHHALTUNG › ENTZAUBERN NUR 1889 TEILE: ältere fallen still heraus (21.11.: 219 -> 216 -> 143 Teile), mit ihren Ausgaben/Gewinnen (deLog-Kappe 2000). Bis
+ DATEN-ARCHIV1 läuft: Summen je Tag/Gruppe dauerhaft behalten (verdichtet), Ansicht sagt "ältere Einzelteile verdichtet", Gewinn-Summen ändern sich nicht. Gehört zu DATEN-ARCHIV1.
+H72 (NIEDRIG, Texte) (a) nach erfülltem Ziel stehen übrige Zeilen (Menge 1) auf "Stapel zu groß" – richtig "Ziel erfüllt"/"Budget reicht nicht"; (b) Ziel-Tooltip "!": Zeile
+ "vor 118 s" ohne Beschriftung; (c) Buchhaltung Kopf "… · 274 Stück verkauft, Gold unt…" abgeschnitten unter dem Goldmünzen-Bild, nicht im Tooltip; (d) Einkauf: nach "Alle"
+ steht weiter "gefiltert: 940 ausgeblendet …"; (e) "Günstigstes Angebot (live vor 872 s)" – über ~2 Min. nicht mehr "live" nennen; (f) Bedienung: Seltenheits-Liste schliesst
+ beim Verlassen mit der Maus, Klicks gehen dann auf die Angebotsliste darunter (wählte ein Angebot, Sofortkauf aktiv) – Klicks dürfen nicht durchfallen.
+H73 (Verdacht, zu belegen) "/ahs fehlbestand ausbeute" Vorschau: "Rest" je Material teils negativ (Große Astralessenz −3g23s94, Große Mystikeressenz −1g13s72 …). Belegen, was
+ ein negativer Rest bedeutet und ob er stimmt (Zahlen aus der Vorschau 05:04, Summen gehen auf −7g17s59 = Kachel auf).
+ERKLÄRT (kein Befund): B3 Ausbeute +39g48 -> −7g17 und Gewinn −46g66 = genau dey der Entzauber-Runde 15.12. (−466613, vor H49-Fix 745 gebucht); deren Verkauf (+57g37) zählt erst
+ nach Ankunft/Abholung des Goldes. Bereinigung der Altfälle nur über "/ahs fehlbestand ausbeute übernehmen" (Nutzer).
+
 FREIGABE SUPERVISOR 16.12. 05:14 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers; Sicherheits-Wecker)
  auf FRAGE AN SUPERVISOR F2-LUECKE1 (Bericht 2026-12-16-0445):
  (1) Quelle: FREI nur mit der Uploader-Tabelle (AHSentinelFremdDB), wie von AHS vorgeschlagen. Geprüft: Fremd.lua 5–7 (Felder), Entscheid Nutzer 16.12. 04:36
