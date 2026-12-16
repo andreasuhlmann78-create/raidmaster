@@ -1,14 +1,14 @@
-# Stand 16.12.2026 05:12 · Version 0.65.784 (alle bis 784 angenommen) · CurseForge = 0.65.717
+# Stand 16.12.2026 05:29 · Version 0.65.785 veröffentlicht (F2-LUECKE1 Schritt 1 Format, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- H32: Standard AN schon so (Beleg, Bericht 0442, Test s785 auf ahs-tests-vorab, kommt mit nächster Version).
-- F2-LUECKE1: Messung + Plan, Bericht 0445 mit FRAGE AN SUPERVISOR (API speichern? vergangene Lücken? altes Kennzeichen). Kein Bau vor Antwort.
-- W4-BAU: Plan, Bericht 0445 w4-bau-plan, zur Prüfung. Abruf/Datei = Bot-Projekt, AHS nur Lesen + Zip.
+- 785 = F2-LUECKE1 Schritt 1 (Kennzeichen f=18, Zeile l=1+s=1, PD7 fl=6). Bericht 0529, zur Prüfung. Freigabe Supervisor 05:14: nur Uploader-Tabelle,
+  keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
+- DATEN-ARCHIV1 Plan (Bericht 0514) und W4-BAU-Plan (0445) zur Prüfung. H32 Beleg (0442), Test s785 farmleiste kommt mit nächster Version.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. Nach Antwort: F2-LUECKE1 Bau (PD7-Kennzeichen, Füllen, Lesestellen), dann W4-Bau; H10/H45 (A)(2) nach Upload.
+2. F2-LUECKE1 Schritt 2 Füllen, Schritt 3 Anzeige-Lesestellen; dann DATEN-ARCHIV1 nach Prüfung, W4-Bau; H45 (A)(2)/H10 mit Upload 05:05.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
-- Nichts offen (Hinweis Supervisor 04:45: 691/701, fehlbestand de, H32, Masterplan sind beantwortet). Neu nur, was DATEN-ARCHIV1 ergibt (z. B. privates Repo).
+- AHledgerAPI-Werte (Addon im Spiel) speichern? (Supervisor 05:14: entscheidet nur der Nutzer). DATEN-ARCHIV1: Zweig im privaten Daten-Repo oder neues privates Repo?
 - CurseForge = 0.65.717, nächster nur nach RELEASE FREI SUPERVISOR.
 ## Entscheide des Nutzers seit letztem Stand
 - 16.12. 04:12 H32 Farm-Leiste Standard AN; 04:36–04:38 F2-LUECKE1 (AHledger füllt Lücken, keine Markierung je Wert); 04:39 W4 ja (erst Plan).

@@ -1,0 +1,15 @@
+AHSentinel 0.65.785 – F2-LUECKE1 SCHRITT 1: SPEICHERFORMAT KENNZEICHEN AHLEDGER (mit Auflage Supervisor 05:14) – umgesetzt, zur Prüfung
+Zeit 05:29 (Europe/Zurich, 2026-12-16). Auf 0.65.784 aufgebaut. Zip md5 9c0e8fe0. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 784: nur AHAnalyzerPro.lua (RowsToFlat 2119–2120, FlatRow 2134–2135) und PD7.lua (Sum 46, KNOWN 53, Encode 68–70, Decode 86, Same 95,
+ SumFlat 126, EncodeFlat 136/139, DecodeFlat 152, SameFlat 165), Version, toc, CHANGELOG. Noch KEIN Füllen (Schritt 2) – im Spiel entsteht noch kein Punkt.
+FORMAT (Auflage Supervisor): AHledger-Punkt intern f = 18 (16 AHledger + 2 Sync), als Zeile { s = 1, l = 1 }, verpackt fl = 6 (alt: 1 u, 2 s; neu 4 = AHledger).
+ Bit-Tests statt Schwellen: FlatRow "v" nur bei f % 16 >= 8 (vorher f >= 8), EncodeFlat unverpackt nur bei Bit 8 (vorher f >= 8).
+ALTE CLIENTS (≤ 0.65.784, belegt mit derselben Prüfung auf 784): verpackt fl = 6 -> DecodeFlat f = 2 (Sync), Decode e.s = 1; Zeile { s, l } -> RowsToFlat f = 2 –
+ immer Sync, nie eigener Scan, nie "v", nie unbestätigt. Packable alt kennt "l" nicht -> das Item bleibt in Tabellenform (kein Verlust). Sync.lua 443 (OwnLast,
+ f % 4 < 2) nimmt den Punkt nicht – in 784 und 785.
+TESTS: NEU s785_ahledger_kennzeichen_format (17 Prüfungen: Teil "alt" gilt für jede Version – roh/verpackt/Tabellen -> Sync, Sync sendet nicht; Teil "neu":
+ f = 18 hin/zurück, EncodeFlat "100,500,3,,6", Bit 8 bleibt unverpackt, Same/SameFlat unterscheiden AHledger von Sync): 785 PASS 17/17 mit und ohne UI_REAL;
+ Gegenprobe 784 FAIL 9 (genau der Teil "neu"; Teil "alt" PASS = alte Clients sicher). Alle 39 Szenarien, die Preisverlauf/PD7/marketData anfassen (ohne die
+ langen Testroutinen-Läufe), 39/39; PD7/Sync/Chart/Param + Gold 78/78.
+NÄCHSTER PUNKT: F2-LUECKE1 Schritt 2 (Füllen aus der Uploader-Tabelle, Hintergrund-Aufgabe), dann Schritt 3 (Lesestellen der Anzeige prüfen: Sync-Punkte
+ dürfen nicht sichtbar markiert sein).
