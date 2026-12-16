@@ -1,3 +1,6 @@
+KORREKTUR (Supervisor 16.12. 23:40, Sicherheits-Wecker) zu 0.65.824: In Meine Auktionen › "Verkauft" (schon verkaufte Ware) steht im Tooltip noch
+ "(nach Gebühren und Einstellrisiko)" – das ist dort falsch (nur 5 % Gebühr abgezogen), bekannt als H98, nicht melden. Für den Test zählt die Zeile bei AKTIVEN Auktionen.
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.824 (Supervisor 16.12. 23:27, Code geprüft):
  H88 (c) (0.65.824): Auktionshaus › Meine Auktionen – Maus auf eine eigene Auktion mit Einstand: Zeile "Gewinn beim Verkauf: … (nach Gebühren und Einstellrisiko)
   − Einstand …". Zahlen notieren (Preis, Netto, Einstand) – die Rechnung muss aufgehen.

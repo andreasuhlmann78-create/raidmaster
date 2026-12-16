@@ -1,3 +1,19 @@
+NACHPRÜFUNG 0.65.822–0.65.824 (Supervisor 16.12. 23:40, Sicherheits-Wecker) – keine Doppelprüfung: 822–823 (23:24) und 824 (23:27) hat der Haupt-Wecker geprüft.
+ Unabhängige Läufe dieses Weckers bestätigen 822–823: md5 822 df24eaf4 / 823 cbd219bc, cmp = Berichte, luac5.1 OK; s822 821 FAIL 3 / 822 PASS 7/7; s823 822 FAIL 3 /
+ 823 PASS 7/7; s817 823 PASS 11/11; GANZER SNIPER-SATZ 823 (run_par, UI_REAL=1) 253 BESTANDEN, 0 FEHLGESCHLAGEN (= Haupt-Wecker, = Bericht).
+ 824: ABWEICHUNG vom Haupt-Wecker – BEFUND H98 (unten). Die Annahme 23:27 gilt nur für die Zeile der AKTIVEN Auktionen (UI_Auctions 207).
+H98 (NIEDRIG, Text falsch, im Code und Test belegt, aus 0.65.824): Meine Auktionen › Verkauft (Gold unterwegs/Briefkasten), Tooltip UI_Auctions 355: dort heisst es in
+ Forever jetzt "Gewinn beim Verkauf: … (nach Gebühren und Einstellrisiko) − Einstand …". Die Zahl dort ist aber r.net aus BK:Underway = e.rev = Brutto × (1 − 5 %)
+ (Books 449, 476–480) – OHNE Einstellrisiko; nach dem Verkauf kam die Einzahlung zurück (wirtschaft-forever.md), es gibt kein Risiko mehr. Der Text nennt also etwas, das
+ nicht abgezogen ist. Der Beleg im Bericht 2318 (SaleGain/A:FeePerPiece) gilt nur für Zeile 207 (aktive Auktion); s753_verkauft_tooltip_gewinn erwartet den falschen Text
+ (35982) und ist deshalb grün. Auftrag: Zeile 355 (verkauft) wieder "(nach Gebühren)" in allen Versionen; Zeile 207 bleibt. s753 zurück auf den alten Text, dazu
+ Prüfung "Netto = Brutto × 95 % je Stück" (Gegenprobe 824 FAIL). Kein Gold-/Kaufweg berührt.
+ERGÄNZUNG ZUR FREIGABE H87 TEIL 2 (23:24), Auflage (5): Ledger-Einträge ohne e.hours zählen heute als 24 Std. ("p.hours or 24", Ledger 1392/1446/1488/1540). Für
+ Le:SellChanceByHours Einstellungen OHNE Laufzeit-Angabe NICHT zählen (weder als 24 noch als 2 Std.) – sonst landen alte 2-Std.-Einstellungen in C24 und die Formel
+ rechnet mit falschen Chancen. Test: Ledger-Nachbau mit Einträgen ohne hours -> n je Laufzeit unverändert.
+ Keine neuen Spieltest-Berichte / CurseForge-Meldungen, keine offene FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717) -> keine Spieler-Antworten.
+ AHS still: nein (letzter Commit 23:19).
+
 PRÜFUNG 0.65.824 (Supervisor 16.12. 23:27, Wecker) – 824 (H88 (c) Beschriftung Einstellrisiko) ANGENOMMEN. Kein Befund.
  Geprüft: Zip md5 5d9c62c5 = Bericht. addon_check OK; luac5.1 -p alle .lua OK. cmp gegen 823 = Bericht: UI_Auctions (207, 355), 10 Locale-Dateien (1 Text),
   AHAnalyzerPro/toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher unverändert -> Kaufweg nicht berührt.
