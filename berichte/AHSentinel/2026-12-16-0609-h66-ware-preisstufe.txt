@@ -1,0 +1,21 @@
+AHSentinel 0.65.788 – H66 (HOCH) WARE-TREFFER JE ZIEL UND PREISSTUFE EINMAL (Zähler, "ohne Raste", Chat) – umgesetzt, zur Prüfung
+Zeit 06:09 (Europe/Zurich, 2026-12-16). Auf 0.65.787 aufgebaut. Zip md5 a9d41c15. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 787: Sniper.lua (Plan Ware 3825–3830: unit = Stückpreis der günstigsten echten Zeile; 2901–2925 SameOffer/LowerOffer/HitDiag; HitNew 2946;
+ HitCount 2962–2968; MeterHit 2977–2985/3005–3014; Chat 2369–2376), Diag.lua (NODEV-Art "SNIPER-TREFFER"), Version, toc, CHANGELOG. Kaufweg/Sn:PriceOK unverändert
+ (unit ist nur Zähler/Chat).
+URSACHE (belegt, Nachbau s788 auf 787): Der Verdacht "Ware hat keine auctionID" stimmt NICHT – das Protokoll 05:21 (GSTEST prognose_m2) zeigt für Ware
+ "auctionID:n". Ursache ist die Kennung H41 = auctionID der GÜNSTIGSTEN Zeile (HitFingerprint 2889): wechselt die günstigste Zeile (anderer Verkäufer stellt ein,
+ Teilkauf), ändert sich die Kennung -> HitCount/MeterHit zählen "anderes Angebot": alter Treffer HitGone ("ohne Raste" +1), neuer Treffer +1, Chat-Merker printedAt
+ (Kennung) -> neue Zeile; kommt eine frühere Zeile zurück, zählt sie wieder (gemerkt ist nur die letzte Kennung). Nachbau mit Pendel 2s48 -> 2s47/2s49/2s48 …
+ (je 4 s neue Zeile, eine 2s49-Zeile steht): 787: Treffer 9, ohne Raste 8, Chat 9 – das Muster aus dem Spieltest (6 -> 18, 2 -> 15, "2s48" 3×).
+KORREKTUR (Regel laut Auftrag): Ware – je Ziel zählt eine Preisstufe 1×: gleiche oder höhere Stückpreis-Stufe als beim letzten Zählen = derselbe Treffer (kein neuer,
+ kein "ohne Raste", keine Chat-Zeile). Tieferer Preis = neuer Treffer, der laufende bleibt (Rasten/erste Sichtzeit mitgenommen), KEIN "ohne Raste". Nach Kauf/Ende
+ (MeterEnd leert den Merker) oder wenn die Suche kein Angebot ≤ Max mehr findet (OfferGone/HitGone, unverändert = "ohne Raste" nur bei wirklich verschwundenem
+ Angebot) zählt der nächste wieder neu. Einzel-Auktionen unverändert (auctionID). Messzeile SNIPER-TREFFER je gezähltem Treffer (Ziel, Art, Stückpreis, Kennung alt/neu,
+ Grund neu/tiefer/anders), auch ohne Entwicklermodus (je Art die letzten 10) – für den nächsten Spieltest.
+AUFRUFER: FinishSearch -> MeterHit (Treffer vorne) / HitCount (anderes Ziel vorne) / OfferGone; Alert (Chat) aus FinishSearch.
+TESTS: NEU s788_sniper_ware_pendel (Pendel s. oben, nichts gekauft): 788 PASS 7/7 (Treffer 2 = 2s48 + tieferer 2s47, ohne Raste 0, Chat ≤ 2, Messzeile da), mit und
+ ohne UI_REAL, 12/12 Sprachen; Gegenprobe 787 FAIL 4 (9/8/9, keine Messzeile). ANGEPASST s717_sniper_zaehler_einmal (H22): Teil "Leinenstoff ersetzt zum GLEICHEN Preis
+ ohne Lücke" erwartete neuer Treffer + 1 ohne Raste – nach der neuen Regel (H66) derselbe Treffer: jetzt Treffer 3, ohne Raste 1 (787 FAIL 2 = alte Regel). Sniper-Szenarien
+ snpart00–02 + l755 + s743/s743b/s786/s786b + alle s71x–s79x-Sniper (22) + Gold: alle PASS (s271d nur als Paar, PASS).
+NÄCHSTER PUNKT: H67 (Wollstoff 24c im Chat: Herkunft belegen, Chat nur für Zeilen im Fenster), dann H70, H69, F2-LUECKE1 Schritt 2.

@@ -1,5 +1,6 @@
-# Stand 16.12.2026 05:53 · Version 0.65.787 veröffentlicht (H74 Prüfsumme alte Clients, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 06:09 · Version 0.65.788 veröffentlicht (H66 Ware-Treffer je Preisstufe, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 788 = H66 (HOCH). Bericht 0609, zur Prüfung. s717 an H66-Regel angepasst (Ware gleicher Preis = derselbe Treffer).
 - 787 = H74 (Prüfsumme ohne l, alte Clients). Bericht 0553, zur Prüfung. 785 angenommen mit H74. Paar-Test s787 a/b (a neue, b alte Version).
 - 786 = H65 (HÖCHSTE, Gold). Bericht 0546, zur Prüfung. Spieltest Runde 5: H66–H73 offen (H66 HOCH zuerst).
 - 785 = F2-LUECKE1 Schritt 1 (Kennzeichen f=18, Zeile l=1+s=1, PD7 fl=6). Bericht 0529, zur Prüfung. Freigabe Supervisor 05:14: nur Uploader-Tabelle,
@@ -7,7 +8,7 @@
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H66, H67, H70, H69 (Gold/Markt zuerst), F2-LUECKE1 Schritt 2/3, H68, H72, H73; H71 mit DATEN-ARCHIV1; W4 nach Prüfung; H45 (A)(2)/H10 Upload 05:05.
+2. H67, H70, H69, F2-LUECKE1 Schritt 2/3, H68, H72, H73; H71 mit DATEN-ARCHIV1 (Kappungen); W4 nach Prüfung; H45 (A)(2)/H10 Upload.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - AHledgerAPI-Werte (Addon im Spiel) speichern? (Supervisor 05:14: entscheidet nur der Nutzer). DATEN-ARCHIV1: Zweig im privaten Daten-Repo oder neues privates Repo?
