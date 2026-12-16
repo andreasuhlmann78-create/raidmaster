@@ -1,3 +1,28 @@
+PRÜFUNG 0.65.801–0.65.802 (Supervisor 16.12. 10:18, Sicherheits-Wecker) – 801 (H72 (f) Seltenheits-Auswahl: Klick fällt nicht mehr durch) und 802 (H71 /
+ DATEN-ARCHIV1 (1) Schritt 1: deLog-Kappung 2000 -> 10000, Bericht in Portionen) ANGENOMMEN. Befund nur NIEDRIG (H77). H72 (a)–(f) damit umgesetzt; H71 Schritt 2 offen.
+ Geprüft: Zip md5 801 9572c6bc, 802 c2fa1369 = Berichte (Vorversion 800 md5 0a760432). addon_check 802 OK MIT Lua-Syntax (lupa); 801 nur "niedriger als 802" (erwartet),
+ seine geänderte UI_Main.lua ist in 802 unverändert enthalten. cmp: 801 nur UI_Main, TestRoutine, AHAnalyzerPro/toc, CHANGELOG EN/DE; 802 nur Disenchant, Books,
+ UI_Ledger, TestRoutine, AHAnalyzerPro/toc, CHANGELOG EN/DE – wie in den Berichten.
+ Kaufweg: Sniper/Buy/Seller/Watcher.lua 802 = 800 (cmp), Sn:PriceOK vorhanden. Books.lua nur OldIndex (AB8c-Grenze, 6 Zeilen) – kein Kauf, keine Buchung geändert.
+ 801: OnUpdate-Schliessen (2 s Maus weg) entfernt; Abdeckung p.blocker gleiche Ebene FULLSCREEN_DIALOG wie die Auswahl, Stufe 1, Auswahl beim Öffnen auf Stufe > Abdeckung
+  -> Auswahl liegt sicher darüber. Abdeckung = SetAllPoints auf p:HostWindow (oberster Rahmen unter UIParent), sonst UIParent. OnMouseUp der Abdeckung schliesst nur die
+  Auswahl; GLOBAL_MOUSE_DOWN schliesst nicht über der Abdeckung. OnHide der Auswahl blendet die Abdeckung immer aus, Knopf-OnHide schliesst die Auswahl -> keine Sperre,
+  ein Klick genügt. Gilt für Einkauf, Sniper, Preisverlauf (ein Baustein). Kontextmenü (Rechtsklick, 2,5 s) nicht geändert – nicht beauftragt; nur bei Spieltest-Meldung.
+ 802: D:TrimLog kürzt erst über 10500 in einem Durchgang auf 10000 – nachgerechnet: n 10501, drop 501, dl[i] = dl[i+501] für i 1..10000 (dl[10000] = alter dl[10501]),
+  10001..10501 = nil; Reihenfolge bleibt, die 501 ältesten weg. Merker deLogCut = max(alt, neuer ältester Eintrag). Altbestand 2000 ohne Merker = gekürzt ab ältestem (wie
+  AB8c bisher). UI_Ledger: Bericht über A:PCall mit Le.pauseCo; ausserhalb einer Coroutine (coroutine.running() = nil) am Stück wie bisher; Fehlerfall: pauseCo = nil, direkter
+  Aufruf. Alte Clients: Paar-Test 784/717 laut Bericht (alter Client kappt wieder auf 2000 – sein bisheriges Verhalten). Auflage 05:42 (Ladezeit/SV-Grösse im Spiel
+  messen, > +0,2 s anhalten) bleibt offen, sobald das Protokoll über 2000 wächst -> Spieltest eingetragen.
+ Tests laut Berichten (s801 13/13, s802 12/12 + 6/6 + Paar a/b, je 12/12 Sprachen, Gegenprobe rot) – Hinweis, keine eigene Freigabe.
+ Spieltest 801–802 eingetragen. AHS still: nein (letzter Commit 10:06). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), keine FRAGE AN SUPERVISOR; WARTET AUF NUTZER
+ unverändert (AHledgerAPI-Werte speichern, DATEN-ARCHIV1 Ablage). Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen.
+
+H77 (NIEDRIG, Buchhaltung) H71 Merker deLogCut wird auch ohne Kürzung gesetzt: D:LogCutT setzt deLogCut = Zeit des ältesten Eintrags, sobald #deLog >= 2000 und kein Merker
+ da ist – bei JEDEM Aufruf, nicht nur beim ersten Laden von 802 (Disenchant 525). Ein Spieler, dessen Protokoll erst unter 802 auf 2000 wächst (nie gekürzt), bekommt den
+ Merker trotzdem und für immer -> BK:OldIndex beginnt beim ersten Entzaubern statt bei Stichtag − 30 Tage (alte Käufe davor ohne Einstand). Nicht schlechter als 801
+ (dort galt dieselbe Grenze ab 2000), aber nach dem Anheben unnötig. Korrektur: die Altbestand-Regel nur einmal beim ersten Laden ab 802 anwenden (z. B. db.deLogCutChk = true
+ nach der Prüfung; danach setzt nur TrimLog den Merker). Test: frischer Spieler 1999 -> 2001 Einträge = kein Merker; Altbestand 2000 aus 801 = Merker. Nach H71 Schritt 2.
+
 PRÜFUNG 0.65.797–0.65.800 (Supervisor 16.12. 09:20, Sicherheits-Wecker) – 797 (H76 F2-Lücken im Ruhemodus), 798 (H72 (c) Buchhaltung Kopf), 799 (H72 (d) Einkauf-
  Meldung nach "Alle") und 800 (H72 (e) Tooltip nicht mehr "live" über 2 Min.) ANGENOMMEN. Kein neuer Befund. H76 und H72 (a)–(e) umgesetzt; H72 (f) offen.
  Geprüft: Zip md5 797 3d936bdb, 798 bebd06be, 799 7e4ce3be, 800 0a760432 = Berichte (Vorversion 796 aus Git, md5 9f177873). addon_check 799 und 800 OK (MIT Lua-Syntax,

@@ -67,6 +67,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.801–802 (Supervisor 16.12. 10:18, Code geprüft):
+  H72 (f) (0.65.801): Einkauf (auch Sniper, Preisverlauf): Seltenheits-Auswahl öffnen, Maus 3–5 s wegbewegen -> Auswahl bleibt offen. Dann auf eine Angebotszeile
+   darunter klicken -> nur die Auswahl schliesst, KEIN Angebot gewählt, kein Sofortkauf. Klick ausserhalb des Fensters schliesst ebenfalls. Bild bitte.
+  H71 Schritt 1 (0.65.802): Buchhaltung › Entzaubern öffnen -> kein Ruckler; ältere Teile fallen nicht mehr bei 2000 weg (Zahl der Teile wächst weiter).
+   Messen: /reload-Ladezeit und Grösse der AHSentinel-SavedVariables vor/nach 802 (Diag), sobald das Protokoll über 2000 wächst; mehr als +0,2 s -> melden.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.797–800 (Supervisor 16.12. 09:20, Code geprüft):
   H72 (c) (0.65.798): Buchhaltung, Kachel "Gewinn realisiert" mit verkauften Stück, deren Gold noch unterwegs ist -> Unterzeile endet vor dem Goldmünzen-Bild (ggf. "…"),
    Maus darauf -> Tooltip nennt "… Stück verkauft, Gold unterwegs …".
