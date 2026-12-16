@@ -1,0 +1,11 @@
+AHSentinel 0.65.824 – H88 (c) BESCHRIFTUNG "GEWINN BEIM VERKAUF … (NACH GEBÜHREN UND EINSTELLRISIKO)" – umgesetzt, zur Prüfung
+Zeit 23:18 (Europe/Zurich, 2026-12-16). Auf 0.65.823 aufgebaut. Zip md5 5d9c62c5. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 823: UI_Auctions.lua (207, 355), 10 Locale-Dateien (1 neuer Text), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE.
+BELEG: p.SaleGain (UI_Auctions 130–138) rechnet in Forever fee = A:FeePerPiece = Preis × 5 % + erwarteter Einzahlungs-Verlust je Stück (AHAnalyzerPro 4693–4698). Bild Runde 6:
+ 95c − 4c = 91c -> "nach Gebühren" verschwieg das Einstellrisiko. Jetzt in Forever L["Gewinn beim Verkauf: … (nach Gebühren und Einstellrisiko) − Einstand %s"], sonst wie bisher.
+ Zahlen unverändert. Aufrufer: Tooltip Meine Auktionen (aktiv 207, verkauft 355).
+TESTS: s747_meine_auktionen_gewinn und s753_verkauft_tooltip_gewinn erwarten in Forever die neue Beschriftung: 824 PASS, Gegenprobe 823 FAIL (je 1). 12 Sprachen je 12/12, ohne UI_REAL 1/1.
+ Nebenbei Testfehler behoben (bestand schon vor 824): s747 Prüfung "keine Kauf-Gewinnzeile" suchte "이익:"/"利润：" irgendwo im Tooltip und fand es in ko/zh in
+ "판매 시 이익:" -> jetzt nur am Zeilenanfang (s747 in ko/zh/zhTW vorher rot, jetzt grün).
+ Meine-Auktionen-Szenarien (29) + s746/s749/s752 + smoke_all + s42: 36/36 BESTANDEN.
+Plan H87 Teil 2 (Laufzeit) liegt zur Freigabe (Bericht 2318). Nächste: H88 (d) Namen in Pro Item, (b) Tooltip abgeschnitten, (a)/(e) Herkunft.
