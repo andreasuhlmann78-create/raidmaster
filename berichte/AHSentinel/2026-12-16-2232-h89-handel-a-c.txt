@@ -1,0 +1,21 @@
+AHSentinel 0.65.820 – H89 HANDEL (a)+(c): VERLAUF ZEIGT HANDEL UND EINTRÄGE VON HAND, MITSPIELER, HILFE – umgesetzt, zur Prüfung (Plan 2125, Freigabe 21:48)
+Zeit 22:32 (Europe/Zurich, 2026-12-16). Auf 0.65.819 aufgebaut. Zip md5 9957a595. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 819: UI_Ledger.lua, Books.lua (nur TradeShow + 2 Log-Aufrufe), 10 Locale-Dateien (3 neue Texte), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE.
+ÄNDERUNG:
+ (a) UI_Ledger Refresh Zweig "log" (812–827): nach den Ledger-Einträgen das Books-Log des Zeitraums (Le:PeriodStart, gleiche Grenze wie Le:GetEntries); übernommen NUR
+  k=="sale" mit via "spieler"/"hand" und k=="buy" mit src "spieler"/"hand" -> AH-Buchungen (src sniper/buy/mail …) nur aus dem Ledger, nichts doppelt; Händler (vendor) wie bisher nicht.
+  Zeile: net = sale rev / buy −cost, src "handel" bzw. "hand" (Spalte Quelle 372: L["Handel"] / L["Von Hand"]), player = who. A:Pause je 300 wie die Ledger-Schleife.
+  Info-Zeile "%d Buchungen (davon %d Handel/von Hand)" nur wenn > 0, sonst wie bisher. Summen im Kopf (Le:Summary) nicht berührt.
+ Books: TradeShow (3143–3146) merkt who = UnitName("NPC") (pcall); Log k=buy/k=sale "spieler" bekommen who. Mitspieler NIE im Diag (TradeDiag unverändert, Test prüft es).
+ (c) Tooltip am Knopf Verlauf (UI_Ledger 247): "Alle Buchungen: Auktionshaus, Handel mit Spielern und Einträge von Hand (Spalte Quelle: Handel / Von Hand). Handel und Von Hand stehen
+  auch in Pro Item." Wörter in allen Sprachen gleich wie die Spalte (fr "À la main", es/it "A mano" – vom 12-Sprachen-Lauf gefunden und angeglichen).
+ Aufrufer: Refresh <- Ansichts-Knöpfe/Zeitraum/LEDGER_CHANGED (unverändert); TradeShow <- TRADE_SHOW.
+TESTS (nur erfundene Namen):
+ s820_verlauf_handel (Ledger + 2 Handel + 1 von Hand + 1 AH-Kauf im Books-Log -> Verlauf = Ledger + 3; Mitspieler; Zahl geht auf; Quelle "Handel"; Summen gleich; Tooltip)
+  820 PASS 10/10, Gegenprobe 819 FAIL 5. Ohne UI_REAL 1/1, 12 Sprachen 12/12.
+ s820_handel_mitspieler_a/_b (Paar): Handel bucht who, who nicht im Diag, SV speichern; _b mit 820, 784 und 717 geladen, alle Buchhaltungs-Ansichten ohne Fehler -> PASS.
+  Gegenprobe 819 _a FAIL 1 (kein who).
+ Buchhaltung/Gold/DE (l802, 271) + s561/s593/s819/s820 auf 820: 104 + 88 + 83 = 275 BESTANDEN, 0 FEHLGESCHLAGEN.
+RUCKELN (Auflage 4, leistung.md; Nachbau mit echten SVs, grösstes Stück zwischen zwei A:Pause, os.clock):
+ Upload DESKTOP-NVITMSE 16.12. 20:12 (Books-Log 14901): 819 4,2 ms -> 820 7,4 ms (5172 Zeilen, davon 2 Handel/von Hand). AUSPLUSLAPTOP (9096): 3,0 -> 2,8 ms. Ziel ≤ 16 ms eingehalten.
+NUTZER-BELEG (e) offen: 1 Verkauf + 1 Einkauf per Handel, Upload -> HANDEL-Zeilen + Verlauf-Bild. Antwort an Spieler C erst nach CurseForge-Release mit 819+820 (Supervisor: ANTWORT FREI).
