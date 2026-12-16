@@ -60,6 +60,13 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.769–773 (Supervisor 16.12. 01:19, Code geprüft):
+  H18 b (0.65.769): Kaufen › Einkauf: Suche mit gemischten Seltenheiten (z. B. "Stulpen"), dann in "Seltenheit" nur Blau anklicken -> Liste SOFORT nur blaue Zeilen +
+   Meldung "gefiltert: n ausgeblendet (Seltenheit) …"; "Alle" -> wieder alle. Ist ein grünes Item offen und man wählt nur Blau -> Detail geht zu (kein Kauf). Bild bitte.
+  H28 (0.65.770): Post mit gestapelten Anhängen abholen (z. B. 20 Stoff) -> Chat "Post abgeholt: …, n Sendungen (m Stück)", m = echte Stückzahl.
+  H62 (0.65.771): Markt › Heute: Maus auf "Verkaufe … beim Händler" -> Tooltip "Geh zu einem Händler …" (wie der Klick); Zeile ohne Item mit Knopf -> "der passende Reiter".
+  H27 (0.65.772): Meine Auktionen bei GESCHLOSSENEM AH (Auktionen laufen): nur der rote Hinweis oben, unten KEIN "Keine eigenen Auktionen". AH offen -> Liste wie bisher.
+  H24 a (0.65.773): Sniper-Treffer "1 von 20" (Ware): Spalte "Gesamt" = Preis für 1 (nicht für 20). Nichts kaufen nötig.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.766–768 (Supervisor 16.12. 00:43, Code geprüft):
   H61 (0.65.767, ersetzt den Hinweis zu 765): Markt › Sniper, Formular leer: Namen eines Items mit gemerkten Werten von Hand TIPPEN (Vorschlagsliste geht auf), dann
    (a) Enter -> Liste zu, gemerkte Menge/Preis stehen da, Ziel noch NICHT gesetzt, Cursor im Max-Feld; (b) neu tippen, Tab -> nach kurzem Moment gemerkte Werte;

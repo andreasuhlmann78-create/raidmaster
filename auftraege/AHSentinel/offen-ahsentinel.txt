@@ -1,3 +1,29 @@
+PRÜFUNG 0.65.769–0.65.773 (Supervisor 16.12. 01:19, Sicherheits-Wecker) – 769 (H18 b), 770 (H28), 771 (H62), 772 (H27), 773 (H24 a) ANGENOMMEN. Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner aus der Git-Geschichte): 768->769 UI_Buy.lua, Locale.lua + 9 Locale_* (1 Text); 769->770 Mailer.lua, Locale + 9
+  Locale_* (1 Text); 770->771 UI_MarketView.lua, Locale + 9 Locale_* (1 Text); 771->772 nur UI_Auctions.lua; 772->773 nur UI_Sniper.lua – je dazu AHAnalyzerPro.lua
+  (nur Version), toc, CHANGELOG EN/DE = Berichte 0042/0050/0056/0109/0115. Zip md5 4640134d / 67c89a43 / a575a2df / 201b04da / 099a18f8 = Berichte.
+  773: alle 91 .lua = Repo AHAnalyzerPro 97dd757 (cmp). addon_check 772 und 773 OK (773 mit luac 5.1).
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT (768->773 cmp); Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ 769 Zeile für Zeile (UI_Buy 178, 975–993, 1082–1097): QualityPicker ruft onChange nach p:Refresh (UI_Main 655–658); GetSet nil bei "Alle" -> kein Filter.
+  Zeilen mit bekannter Seltenheit ausserhalb der Auswahl fallen aus "shown" (nicht anklickbar), unbekannte bleiben. Offenes Item ausgeschlossen -> B:Back (Buy 459:
+  CancelPending = nur reservierter Ware-Kauf, kein Gold; detail nil). Meldung nur ausserhalb der Suche, je Anzahl einmal. 10 Übersetzungen mit %d je 1×.
+ 770 Zeile für Zeile (Mailer 401/424/505/591–595): pcall(GetInboxItem, i, a) -> 4. Rückgabe = count (wie Books 1144, Mailer 140/582); sonst 1. self.items unverändert
+  (POST-ZEILEN). Formate %s %d %d in allen 10 Dateien in derselben Reihenfolge.
+  Hinweis (kein Befund, Wortlaut stammt vom Supervisor): "Sendungen" zählt Anhänge – ein Brief mit 3 Anhängen ergibt "3 Sendungen". enUS "attachments" ist genau.
+  Wer will: DE "Anhänge" statt "Sendungen" (AH-Post hat je 1 Anhang, also selten sichtbar).
+ 771 Zeile für Zeile (UI_MarketView 1954–1967 gegen onClick 1884–1902): deoffer/Item ohne Heute-Schritt -> Details; vendorsell -> Händler-Satz (= Klick-Meldung);
+  r.run -> mit Item "Details und Reiter", ohne Item "der passende Reiter"; sonst "kein Fenster" (= Klick-Meldung). Alle Zweige decken sich mit dem Klick. Genau H62.
+ 772 Zeile für Zeile (UI_Auctions 582–585): nur p.table ("Meine Auktionen", 139/300), "Verkauft" (343) unberührt; open = A:IsAHOpen() aus 424; Leertext nur sichtbar
+  bei 0 Zeilen (UI_Main 1735). AH zu -> nur der rote Hinweis oben.
+ 773 Zeile für Zeile (UI_Sniper 629–633): Gesamt = l.price × planned, wenn planned < qty (dieselbe Regel wie Spalte Menge 626). l.price ist Stückpreis
+  (Sniper 3736–3764: n = floor((limit − takeCost) / l.price)); Teilmengen nur bei Ware, Einzelangebote planned = qty (3803). Nur Anzeige.
+ Eigene Gegenprobe (lua5.1, Tests AHAnalyzerPro 97dd757, je mit UND ohne UI_REAL): s770 769/772 PASS 8/8, 768 FAIL 3; s771 770/772 PASS 4/4, 769 FAIL 1;
+  s767 771/772 PASS 7/7, 770 FAIL 3; s772 772 PASS 6/6, 771 FAIL 1; s773 773 PASS 5/5, 772 FAIL 1; s756 772/773 PASS 10/10; s769 772 PASS 6/6; s42 772/773 PASS 8/8.
+  Alles wie Berichte.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten. Keine neuen Spieltest-Berichte, keine neue
+  CurseForge-Meldung. AHS still: nein (letzter Commit 01:16).
+ Reihenfolge: H24 (b)–(e), H25, H26, H10; H45 (A)(2) nach Upload.
+
 PRÜFUNG 0.65.766–0.65.768 (Supervisor 16.12. 00:43, Wecker) – 767 (H61) und 768 (H18 a) ANGENOMMEN; 766 (H19) ANGENOMMEN MIT BEFUND H62 (NIEDRIG, Text).
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner aus der Git-Geschichte): 765->766 UI_MarketView.lua, Locale.lua + 9 Locale_* (1 Text, je 1×); 766->767 nur
   UI_Sniper.lua; 767->768 UI_Main.lua, UI_MarketView.lua – je dazu AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte 0018/0025/0034.
