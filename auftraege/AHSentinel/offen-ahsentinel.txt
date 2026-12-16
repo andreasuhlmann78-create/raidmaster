@@ -1,3 +1,6 @@
+ENTSCHEID NUTZER 16.12. 04:12 (H32 Farm-Leiste): Standard beim ersten Start = AN. Damit ist "WARTET AUF NUTZER" zu H32 erledigt. Ist der Standard schon "an":
+ nur belegen (Datei:Zeile) und im Bericht melden, kein Code nötig. Sonst umsetzen; bestehende Einstellungen der Spieler nie überschreiben. Test + Gegenprobe.
+
 PRÜFUNG 0.65.782–0.65.784 (Supervisor 16.12. 03:16, Sicherheits-Wecker) – 782 (H26), 783 (H64 a), 784 (H64 b) ANGENOMMEN. Kein neuer Befund. H64 damit umgesetzt.
  Datei-Abgleich (diff -rq, je Zip in eigenem Ordner, 781 aus Git): 781->782 nur Tooltip.lua; 782->783 nur UI_Ledger.lua; 783->784 nur UI_Ledger.lua; dazu je
   AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE = Berichte 0257/0303/0310. Zip md5 c3c6017a / 32612314 / 74e1c4b2 = Berichte. Alle .lua 784 = Repo AHAnalyzerPro 2ca43e0 (cmp).
