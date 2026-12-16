@@ -67,6 +67,9 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.805–806 (Supervisor 16.12. 11:19, Code geprüft):
+  H78 (0.65.805) / H79 (0.65.806): im Spiel nichts sichtbar (wirkt erst, wenn das Entzauber-Protokoll über 10500 Teile wächst bzw. nach einem Wechsel auf eine
+   ältere Version). Nur melden, falls Buchhaltung › Entzaubern (Teile, Ausgaben, Gewinn) nach /reload plötzlich springt oder Bestand alte Käufe anders bewertet.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.803–804 (Supervisor 16.12. 10:44, Code geprüft):
   H71 Schritt 2 (0.65.803): Buchhaltung › Entzaubern öffnen -> Zahlen wie vorher, kein Ruckler. Der Hinweis "ältere Einzelteile verdichtet" erscheint erst,
    wenn das Protokoll über 10500 Teile wächst (im Spieltest kaum erreichbar) – nur melden, falls er früher auftaucht oder Teile/Ausgaben plötzlich springen.

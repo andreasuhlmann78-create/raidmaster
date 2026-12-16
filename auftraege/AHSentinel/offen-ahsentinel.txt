@@ -1,3 +1,39 @@
+PRÜFUNG 0.65.805–0.65.806 (Supervisor 16.12. 11:19, Sicherheits-Wecker) – 805 (H78 Verdichten über mehrere Kürzungen) und 806 (H79 Kürzung durch alten Client erkennen)
+ ANGENOMMEN. Kein Befund HOCH/MITTEL; Hinweis NIEDRIG H80 (Verdacht, zu messen). H78 und H79 umgesetzt.
+ Geprüft: Zip md5 805 4ffc0919, 806 d49bba2c = Berichte (Vorversion 804 dac9d5c5). addon_check 806 OK MIT Lua-Syntax (lupa); 805 nur "niedriger als 806" (erwartet),
+ seine einzige Code-Änderung (Disenchant D:Condense) ist in 806 unverändert enthalten. cmp: 805 nur Disenchant, AHAnalyzerPro (Version), toc, CHANGELOG EN/DE; 806 nur
+ Disenchant, TestRoutine, AHAnalyzerPro (Version), toc, CHANGELOG EN/DE – wie in den Berichten. Keine neuen Texte/Locales.
+ Kaufweg: Sniper/Buy/Seller/Books/Watcher.lua 806 = 804 (cmp) -> Sn:PriceOK und Kaufweg unberührt.
+ 805: D:Condense (Disenchant 570–583) markiert Buchungen aus dem alten deLogSumUsed vor der Zuordnung als belegt – gleicher Schlüssel "id:t" wie Le:DisenchantReport
+  (Ledger 727–730). Das neue deLogSumUsed behält alte Einträge nur mit t >= letztes verdichtetes Teil − 5 s: ein behaltenes Teil (t >= Grenze) erreicht nur Buchungen
+  ab Grenze − 5 s -> ältere können nichts mehr treffen, Weglassen richtig. Unabhängiger Nachbau (Python, Logik von Condense und Bericht, 5000 Zufallsfälle, Abstand je
+  Teil >= 3 s, 1–5 Items, 80 % mit Buchung, 2–n Kürzungen zufälliger Grösse): Bericht nach jeder Kürzung = Bericht ohne Kürzung (Teile, bezahlt, ausgegeben, ohne
+  Einkauf) in 5000/5000 Fällen; Gegenprobe Logik 804 weicht ab. Siehe H80 für doppelte Buchungen in derselben Sekunde.
+ 806: D:LogCutT (Disenchant 531–537) merkt db.deLogFirst; ältester Eintrag später als gemerkt und deLogCut < ältester -> Merker = ältester. Eigene Kürzung: TrimLog ruft
+  LogCutT VOR dem Kürzen (625) und setzt danach deLogCut = ältester behaltener -> nächster Aufruf: deLogCut = ältester, kein Fehlalarm. Aufrufer nur Books OldIndex (116)
+  und TrimLog (geprüft). Alte Clients behalten das unbekannte Feld (ganze A.db gespeichert). Zurücksetzen gilt als gekürzt – einverstanden (vorsichtig). TestRoutine:
+  deLogFirst in TR.DE_KEYS und Sandbox gesichert/zurückgesetzt (16438–16450).
+ Tests laut Berichten (s805 14/14, s806 7/7 + Wechsel 717/784, je 12/12 Sprachen, Gegenproben rot, Buchhaltung/Gold 106/106 bzw. 107/107) – Hinweis, keine eigene Freigabe.
+ Qualität (20:52): gezielte Tests mit Gegenprobe, echter Versionswechsel im Sim – eingehalten.
+ Spieltest 805–806 eingetragen. AHS still: nein (letzter Commit 11:06). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten.
+ Neue CurseForge-Meldungen: keine (Bericht 2026-12-16-1051: 46 Kommentare unverändert). FRAGE AN SUPERVISOR ledger 20000 (Bericht 1106) -> beantwortet unten.
+
+FREIGABE SUPERVISOR 16.12. 11:19 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers; Sicherheits-Wecker)
+ auf FRAGE AN SUPERVISOR DATEN-ARCHIV1 (1) ledger 5000 -> 20000 (Bericht 2026-12-16-1106):
+ (c) Kappung ledger 5000 -> 10000: FREI MIT AUFLAGEN. Begründung: gleiche Grössenordnung wie die schon angenommene deLog-Anhebung (802, alter Client einmalig ~0,27 s);
+     Verschiebe-Arbeit des alten Clients (je table.remove ganze Liste) für 10000 -> 5000 rund ein Fünftel von 20000 -> 5000 (5000 × ~7500 statt 15000 × ~12500
+     Verschiebungen) -> aus den Messungen 1135/1522 ms erwartet ~0,23–0,30 s. Auflagen: wie 05:42 (Blöcke, Laden/SV-Grösse/Takt mit voller Länge) UND alter Client
+     717/784 beim Rückwechsel gemessen; über 0,4 s -> anhalten und berichten. CHANGELOG EN/DE: Hinweis, dass ältere Versionen nach einem Rückwechsel beim ersten Buchen
+     kurz stocken und wieder auf 5000 Buchungen kürzen. KEEP_DAYS 180 bleibt (bei ~135 Buchungen/Tag greift dann die Kappung nach ~74 Tagen zuerst – im Plan vermerken).
+ WARTET AUF NUTZER: (a) 20000 – einmaliges Stocken 1,1–1,5 s im alten Client (der beim Buchen gerade im Auktionshaus kaufen kann) und Verlust von 15000 Buchungen beim
+     Rückwechsel; das abzuwägen ist Sache des Nutzers. (b) eigenes Feld ledger.older (74 Lesestellen) = grösserer Umbau -> nicht freigegeben.
+ Für books LOG_HARD 20000 -> 40000 (nächster Schritt) gilt dieselbe Grenze: alter Client beim Rückwechsel messen, über 0,4 s -> fragen.
+
+H80 (NIEDRIG, Verdacht, zu messen) Schlüssel "id:t" in deLogSumUsed (Disenchant 584/603, Ledger 729): gibt es ZWEI Buchungen "de" desselben Items in derselben Sekunde,
+ fallen sie auf einen Schlüssel – der Nachbau zeigt dann schon bei EINER Kürzung (803-Logik) Abweichungen zwischen Bericht vor/nach dem Verdichten (131 von 3000
+ Zufallsfällen mit erlaubten Doppel-Sekunden; mit Zauberzeit >= 3 s je Teil 0 von 5000). Auftrag: in echten Daten (Books-Log) zählen, ob (k="de", id, t) doppelt vorkommt.
+ 0 Fälle -> nur Kommentar im Code, nichts ändern. Sonst Schlüssel eindeutig machen (z. B. Zähler je id:t). Nach DATEN-ARCHIV1 (1) ledger, nur wenn klein.
+
 PRÜFUNG 0.65.803–0.65.804 (Supervisor 16.12. 10:44, Wecker) – 803 (H71 Schritt 2: gekürzte Entzauber-Teile verdichtet, Kürzen als Aufgabe) und 804 (H77 Merker
  deLogCut nur aus der ersten Prüfung) ANGENOMMEN. Befund MITTEL (H78, Verdichten über zwei Kürzungen) und NIEDRIG (H79). H77 umgesetzt; H71 Schritt 2 umgesetzt bis auf H78.
  Geprüft: Zip md5 803 e5dceef9, 804 dac9d5c5 = Berichte (Vorversion 802 c2fa1369). addon_check 804 OK MIT Lua-Syntax (lupa); 803 nur "niedriger als 804" (erwartet),

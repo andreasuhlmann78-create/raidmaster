@@ -9,6 +9,9 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 11:19 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS ledger 5000 -> 20000 (Bericht 1106) ->
+  (c) ledger 10000 frei mit Auflagen (alter Client beim Rückwechsel messen, > 0,4 s anhalten; CHANGELOG-Hinweis). WARTET AUF NUTZER: (a) 20000 (alter Client stockt
+  einmalig 1,1–1,5 s, verliert beim Rückwechsel 15000 Buchungen); (b) ledger.older = grosser Umbau, nicht frei. offen-ahsentinel.txt oben.
 - 07:42 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS F2-LUECKE1 Lesestellen (Bericht 0730) -> Variante a+b: AHledger-Punkte nie "aktuell" (GetCurrent) und nie im eigenen Marktwert (OwnMarketValueRaw/GetMarketValue, damit nie im Sniper – Entscheid 04.12. 19:31); nur in der Anzeige des Verlaufs, ohne Markierung je Wert (04:37). Auflage: jede Lesestelle der Historie mit Datei:Zeile als Anzeige/Rechnung einordnen, im Zweifel ohne AHledger. Einzelheiten: offen-ahsentinel.txt oben.
 - 05:42 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS DATEN-ARCHIV1 (Bericht 0514) ->
   (1) Kappungen anheben frei mit Auflagen (je Version deLog -> ledger -> books, Messung Laden/Takt, Kürzen in Blöcken, KEEP_DAYS 180 beachten); (2) feste Kennung "n" frei
