@@ -1,0 +1,22 @@
+AHSentinel 0.65.801 – H72 (f) SELTENHEITS-AUSWAHL: KLICKS FALLEN NICHT MEHR DURCH (kein Schliessen beim Verlassen, Abdeckung) – umgesetzt, zur Prüfung
+Zeit 09:41 (Europe/Zurich, 2026-12-16). Auf 0.65.800 aufgebaut. Zip md5 9572c6bc. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 800: UI_Main.lua (UI:QualityPicker), TestRoutine.lua (T1044: Abdeckung beim gestellten Klick "nicht unter der Maus"), AHAnalyzerPro.lua/toc
+ (Version), CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (belegt, zwei Wege): (1) UI_Main 720–727 (800) OnUpdate der Auswahl: Maus 2 s weg -> menu:Hide(). Der nächste Klick an der Stelle der Auswahl traf die
+ Angebotsliste (UI_Buy, Ebene des Fensters HIGH) -> Angebot gewählt, Sofortkauf aktiv – genau der Spieltest-Ablauf. (2) Klick neben die offene Auswahl: GLOBAL_MOUSE_DOWN
+ (UI_Main 700–702) schloss sie, derselbe Klick ging aber weiter an den Rahmen darunter (die Auswahl hatte keine Abdeckung).
+ÄNDERUNG (nur UI:QualityPicker; gilt für Einkauf, Sniper und Preisverlauf):
+ - OnUpdate-Schliessen entfernt. Schliessen weiter über OK, Knopf, Klick daneben, p:Close (Suchen/Ware), Knopf ausgeblendet.
+ - Neue unsichtbare Abdeckung p.blocker (an UIParent, Ebene FULLSCREEN_DIALOG fest, Stufe 1, Maus + Mausrad an): beim Öffnen SetAllPoints auf das Fenster des Knopfs
+   (p:HostWindow = oberster Rahmen unter UIParent, auch nach Umhängen ins AH), Auswahl darüber (Stufe > Abdeckung). Klick auf die Abdeckung: Druck und Loslassen bleiben dort,
+   OnMouseUp schliesst nur die Auswahl – die Liste darunter bekommt nichts. GLOBAL_MOUSE_DOWN schliesst nicht, wenn die Maus über der Abdeckung ist (sonst verschwände sie
+   vor dem Klick). Ausserhalb des Fensters schliesst ein Klick wie bisher (dort liegt keine Liste von uns). OnHide der Auswahl blendet die Abdeckung aus – keine Sperre:
+   ein Klick genügt.
+AUFRUFER: UI:QualityPicker – UI_Buy 178 (Einkauf), UI_Sniper 218, UI_Charts 69, TestRoutine 16121 (T1044).
+TESTS: NEU s801_seltenheit_klick_faellt_nicht_durch (echter Klick öffnet; 3 s Maus weg -> bleibt offen; Abdeckung sichtbar, über dem Fenster des Knopfs, Ebene
+ FULLSCREEN_DIALOG, Maus an, Auswahl darüber, Angebotsliste darunter; Druck auf Abdeckung lässt offen, Loslassen schliesst beide; kein Angebot gewählt; Klick ausserhalb
+ schliesst): 801 PASS 13/13 mit/ohne UI_REAL, 12/12 Sprachen; Gegenprobe 800 FAIL (nach 3 s zu, keine Abdeckung). Seltenheit/Einkauf/Testroutine 107/107 (s10_quality_picker,
+ s10_sniper_picker_visible, s770, s799, Einkauf 42, Gold 56, s42, s272, s187); T1044 in s42 PASS; Sniper snpart00–02 alle grün ausser s271d_b (Paar-Test einzeln, erwartet).
+HINWEIS (Verdacht, zu messen): das Item-Kontextmenü (UI_Main 5740–5746, Rechtsklick) schliesst ebenfalls nach 2,5 s Maus weg – gleiches Muster; dort liegt meist keine
+ Kaufliste darunter, nicht geändert (nicht im Auftrag). Auf Wunsch dieselbe Abdeckung.
+NÄCHSTER PUNKT: H73 (Rest in "/ahs fehlbestand ausbeute" negativ – belegen).

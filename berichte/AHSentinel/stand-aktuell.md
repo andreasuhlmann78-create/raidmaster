@@ -1,6 +1,6 @@
-# Stand 16.12.2026 09:17 · Version 0.65.800 veröffentlicht (H72 e Tooltip live/geprüft, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 09:41 · Version 0.65.801 veröffentlicht (H72 f Seltenheits-Auswahl, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 793–796 angenommen. 797 = H76, 798–800 = H72 (c)(d)(e): zur Prüfung. Weiter H72 (f) (Klicks fallen durch), dann H73.
+- 793–800 angenommen (Supervisor 09:20). 801 = H72 (f) zur Prüfung. Weiter H73 (Rest negativ belegen), dann DATEN-ARCHIV1 Kappungen (deLog mit H71).
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
