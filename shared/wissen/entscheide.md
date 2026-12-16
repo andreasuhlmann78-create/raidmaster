@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 19:48 AHSentinel H92: Entzauber-Items im Einkauf (Option Entzaubern) sollen so schnell kommen wie in Markt › Entzaubern – Art der Suche wie im Excel-Tool des Nutzers (Rangliste aus vorhandenen Scan-Daten), nicht AHledger-Preise. Nach den Sniper-Punkten.
+
 - 19:25/19:36 AHSentinel Sniper (über den Prüfer): "der Sniper soll mit dem Mausrad SCHNELL kaufen – schnell drehen = mehrere Käufe, nicht einschränken"; "Suchen bleibt Aufgabe des Snipers, aber die Raste muss jederzeit frei zum Kaufen sein, auch während der Suche – Suchen und Kaufen dürfen sich nicht blockieren". Tests vorerst mit 1 Ziel. -> H89/H90.
 
 - 12:18 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS books LOG_HARD 20000 -> 40000 (Bericht 1147) ->

@@ -1,3 +1,12 @@
+H92 (HOCH – Nutzer 16.12. 19:48, nach den Sniper-Punkten H90/H83/H84/H89) ENTZAUBER-ITEMS SCHNELL FINDEN WIE MARKT › ENTZAUBERN: "es geht … um die Art, Items zu suchen,
+ gerade bei Markt Entzaubern oder auch im Kauf, wenn man die Option Entzaubern eingeschaltet hat … die Items müssen schnell kommen. Bei Markt Entzaubern ist es viel schneller
+ und besser als über die Suche mit Entzaubern an." Vorbild: Excel-Tool des Nutzers (AHledger 4.1, liegt beim Nutzer): Rangliste grüner Rüstungen nach Gewinn/Stück aus den schon
+ vorhandenen Scan-Daten (ladAll-Preisstufen + sigs), Spalten Kaufpreis, Stück zum Preis, rentable Stück, Gewinn/Stück, Gewinn gesamt, Max. Kauf, "exakt/mindestens".
+ Auftrag: (1) Messen und belegen, warum Einkauf mit "Entzaubern" langsamer ist als Markt › Entzaubern (Zeit bis zur ersten Zeile, Zahl der AH-Anfragen). (2) Einkauf mit Option
+ Entzaubern: Liste SOFORT aus denselben Daten wie Markt › Entzaubern (letzter Vollscan/Preisstufen, gleiche Rechnung, EIN "lohnt bis"), sortiert nach Gewinn/Stück; Live-Prüfung
+ nur für die angeklickte/oberste Zeile bzw. beim Kauf (Gold-Schutz wie bisher). Alter der Daten sichtbar. (3) Salvager-Buff: Gewinn mit "Obergrenze +1" je Stufe (belegt), nicht pauschal.
+ Ziel: erste Zeilen ≤ 1 s nach Klick (Leistungsziel "pfeilschnell"). Test: gleiche Items/Reihenfolge wie Markt › Entzaubern; Gegenprobe 810 mit Zeitmessung.
+
 H90 (HÖCHSTE STUFE – Teil von H89, VOR H83/H84) RASTEN GEHEN NACH JEDEM KAUF VERLOREN: Prüfer 16.12. 19:36 (0.65.810, 1 Ziel Leinengürtel, Menge 4, Max 50c, 11 Einzel-Angebote
  10× 22c): (a) 5 Rasten schnell (~0,3 s) -> nur 2 Käufe; (b) 3 Rasten langsam (~1 s) -> 1 Kauf; (c) 2 s warten, 1 Raste -> sofort 1 Kauf. 9 Rasten -> 4 Käufe, richtiges Item/Preis,
  kein "nicht bereit". Nach jedem Kauf ~1,5–2 s Totzeit, Rasten darin verfallen OHNE Meldung; "gesucht vor 1 Sek." springt zurück (Verdacht: Neu-Suche nach Kauf sperrt die Raste).
