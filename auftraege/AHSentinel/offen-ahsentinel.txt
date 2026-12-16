@@ -1,3 +1,32 @@
+PRÜFUNG 0.65.792 (Supervisor 16.12. 07:42, Wecker) – 792 (H69 Markt › Heute: ein Preis) ANGENOMMEN. Kein neuer Befund. H69 damit umgesetzt.
+ Geprüft: Zip md5 56ef1b54 = Bericht, addon_check OK (nur Warnung Lua-Syntax ohne luac). cmp aller Dateien gegen 791: nur Comfort.lua, AHAnalyzerPro.lua (nur A.version 21),
+ toc (Version), CHANGELOG EN/DE – wie im Bericht. Sniper/Buy/Seller/Books/Watcher.lua 792 = 791 (cmp) -> Kaufweg und Sn:PriceOK unberührt.
+ Comfort-Diff Zeile für Zeile (K:TodayActions 838–865, nach ApplyTodayRelease, vor TB171-1): nur Zeilen kind "sell" mit itemID/unit/count; GetSalePrice in pcall; nur bei
+  Abweichung ≥ 1c neu gerechnet. Rechnung = Erstellung (Comfort 1159–1180): gold = A:RealValue(total) − K:StockCost, unit/Text = GetSalePrice, gleicher Locale-Schlüssel
+  (in allen Sprachen vorhanden). Kein Gewinn bzw. vendorWins -> Zeile weg (wie add() 980 "gold > 0" und Bedingung "not vendorWins" 1162). Neue Tabelle je Zeile (Kopie),
+  Zwischenspeicher "today:<max>" unverändert; "sell" ist nicht in BRAIN_KINDS (731) -> kein Gehirn-Wert überschrieben. Last: höchstens 3 Verkaufs-Zeilen (1178), RealValue
+  nur bei Preiswechsel – unbedenklich.
+ Tests laut Bericht (s792 7/7 mit/ohne UI_REAL, 12/12 Sprachen, Gegenprobe 791 FAIL 263/200; Markt/Heute 103/103, Gold 57/57) – Hinweis, keine eigene Freigabe.
+ Spieltest H69 eingetragen. AHS still: nein (letzter Commit 07:30). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte.
+
+FREIGABE SUPERVISOR 16.12. 07:42 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers; Wecker)
+ auf FRAGE AN SUPERVISOR F2-LUECKE1 Lesestellen (Bericht 2026-12-16-0730): Variante a+b FREI, mit Auflagen.
+ Geprüft (Code 0.65.792): GetCurrent AHAnalyzerPro 2269–2285 (neuester Eintrag gilt, auch Sync; S3 nur gleiche Stunde) und OwnMarketValueRaw 2519 ff. (Schleife 2536–2546
+  nimmt Sync mit, HS-Kennzeichen) – Befund des Berichts stimmt. Fremd.lua 15–17 (F3: Sniper/Wächter/Kauf/Einstellen nur GetMarketValue = eigene Daten; AHledger nur über
+  A:MarketValueBlend). entscheide.md 04.12. 19:31 "SNIPER: nie mit AHledger-Werten", "nie als eigener Scan"; 16.12. 04:36 "damit die preis historie komplett ist"
+  (= Verlauf), 04:37 keine sichtbare Markierung je Wert. Die Alternative (AHledger im Marktwert) würde über GetMarketValue in den Sniper fliessen -> gegen 19:31, nicht frei.
+ Auflagen für Schritt 2:
+  (1) a) GetCurrent, OwnMarketValueRaw UND jede andere Lesestelle der Historie, die rechnet (Preis, Marktwert, Trend für Empfehlungen, Kaufgrenzen, Lernen/Gehirn/Param,
+      Sync, Prognose/Forecast, Waves, Timing, Disenchant, ShoppingLists, API für andere Addons) überspringen das AHledger-Kennzeichen. Es gibt rund 45 Aufrufe von
+      HF/FLast/HLastUsable (AHAnalyzerPro 26, UI_MarketView 5, Disenchant/Param/Waves je 2, API/Extras/Forecast/MarketCore/ShoppingLists/Sync/Timing/Tooltip/UI_Profit/
+      TestRoutine je 1): im Bericht JEDE Stelle mit Datei:Zeile als "Anzeige (AHledger erlaubt)" oder "Rechnung (ohne AHledger)" einordnen. Im Zweifel: ohne AHledger.
+  (2) b) AHledger-Punkte nur in der Anzeige des Verlaufs (Diagramm, Preisverlauf-Fenster, dort gezeigte Durchschnitte/Trends), ohne Markierung je Wert; ein solcher
+      Anzeige-Wert darf nie in eine Empfehlung, "Heute", Kaufgrenze oder Warnung zurückfliessen. Wert-Rechnungen mit AHledger weiter nur über A:MarketValueBlend.
+  (3) Eigene Werte haben Vorrang; ein Punkt "aktuell"/"live" (Tooltip "Günstigstes Angebot", Verkaufen-Vorschlag) ist nie ein AHledger-Punkt.
+  (4) Tests: AHledger-Punkt als neuester Eintrag -> GetCurrent liefert den letzten eigenen (oder nil), GetMarketValue unverändert gegen Lauf ohne den Punkt, Sniper/PriceOK
+      unverändert; Diagramm zeigt den Punkt; Gegenprobe auf 792 FAIL. Leistung: Bit-Test je Eintrag, keine zusätzliche Schleife.
+ Bleibt WARTET AUF NUTZER: AHledgerAPI-Werte speichern; DATEN-ARCHIV1 Archiv-Ablage.
+
 PRÜFUNG 0.65.790–0.65.791 (Supervisor 16.12. 07:15, Sicherheits-Wecker) – 790 (H67 Chat nur für Treffer im Fenster) und 791 (H70 /ahs preisquelle) ANGENOMMEN. Kein neuer Befund.
  Geprüft: Zip md5 790 bf650902, 791 944470af = Berichte, addon_check OK (nur Warnung Lua-Syntax ohne luac). cmp aller Dateien: 790 gegen 789 nur Sniper.lua,
  AHAnalyzerPro.lua (A.version), toc, CHANGELOG EN/DE; 791 gegen 790 nur AHAnalyzerPro.lua, Tooltip.lua, toc, CHANGELOG EN/DE – wie in den Berichten.

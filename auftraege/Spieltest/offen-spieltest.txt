@@ -67,6 +67,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.792 (Supervisor 16.12. 07:42, Code geprüft):
+  H69 (0.65.792): Item im Lager mit Verkaufs-Zeile in Markt › Heute (z. B. Feuerstein und Zunder, "Verkaufe … ca. X pro Stück"). Im Verkaufen "Preis prüfen" für dieses
+   Item, dann zurück zu Markt › Heute: die Zeile nennt denselben Preis wie die Preisprüfung (oder ist weg, wenn es sich nicht mehr lohnt). Die Zeile "Preisleiter …"
+   im Detail darf noch den alten Scan zeigen (mit Alter). Bild bitte, falls zwei Preise bleiben.
  NEU ZU TESTEN seit 0.65.790–791 (Supervisor 16.12. 07:15, Code geprüft):
   H67 (0.65.790): 2–3 Ware-Ziele (z. B. Leinen- und Wollstoff), Sniper 5 Min. AN. Jede Chat-Zeile "Treffer: …" nennt das Item, das in dem Moment im Fenster steht
    (nie ein anderes, nie "Wollstoff 24c" o. ä.). Ein wartender Treffer bekommt seine Zeile erst, wenn er nach vorne kommt. Leuchten/Ton wie bisher. Danach Upload

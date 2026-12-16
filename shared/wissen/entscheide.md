@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 07:42 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS F2-LUECKE1 Lesestellen (Bericht 0730) -> Variante a+b: AHledger-Punkte nie "aktuell" (GetCurrent) und nie im eigenen Marktwert (OwnMarketValueRaw/GetMarketValue, damit nie im Sniper – Entscheid 04.12. 19:31); nur in der Anzeige des Verlaufs, ohne Markierung je Wert (04:37). Auflage: jede Lesestelle der Historie mit Datei:Zeile als Anzeige/Rechnung einordnen, im Zweifel ohne AHledger. Einzelheiten: offen-ahsentinel.txt oben.
 - 05:42 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS DATEN-ARCHIV1 (Bericht 0514) ->
   (1) Kappungen anheben frei mit Auflagen (je Version deLog -> ledger -> books, Messung Laden/Takt, Kürzen in Blöcken, KEEP_DAYS 180 beachten); (2) feste Kennung "n" frei
   mit Auflagen (eigener Zähler, Schlüssel Konto + Rechner + n). WARTET AUF NUTZER: Archiv-Ablage (Zweig im privaten Daten-Repo oder neues privates Repo). offen-ahsentinel.txt.
