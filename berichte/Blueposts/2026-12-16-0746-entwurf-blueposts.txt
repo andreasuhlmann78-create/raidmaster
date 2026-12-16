@@ -1,0 +1,63 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR
+Geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen" – Lauf 16.12.2026 07:46 MEZ (06:46 UTC)
+Geprüft seit: 15.12.2026 20:52 UTC (letzter Lauf).
+Nichts in auftraege/ geschrieben (Regel Supervisor 14.11.). Kein Befund HOCH oder MITTEL.
+Gelesen: US-Hotfix-Thread 2403040 Post #26 direkt (Zeitstempel 2026-12-15T21:50:23Z);
+Raid-Thread 2452302 Post #1 direkt (2026-12-16T02:13:28Z); gegengeprüft Websuche, wowhead Blue Tracker (EU),
+wow-forever.gg (Kopie 15.12. 19:50 UTC, ohne 16.12.).
+
+NEUE BLIZZARD-POSTS
+1) Kaivax #26 "WoW: Forever Hotfixes - December 15, 2026" – 15.12.2026 21:50 UTC, AKTIV
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-15-2026/2403040/26
+   Inhalt (eigene Worte):
+   - Class Tuning aus der Vorschau 11./12.12. ist live:
+     Paladin: Heiliger Schock Grundheilung +100 %, Oath of Light-Bonus 600 (vorher 345) und ohne Mana,
+       Lichtblitz-Bonus 350 (vorher 175), Infusion des Lichts ohne Aufladungen (Heiliges Licht 1 Sek. schneller
+       während 15 Sek.), Illumination 70 % (vorher 50 %), Light's Vigil -20 % Mana.
+     Priester: Seele der Macht wirkt immer auch auf den Priester; Machtwort: Schild profitiert davon;
+       Seelenschutz 60 % Mana-Rabatt auf Schild (vorher 15 %); Busse Grundheilung +100 %.
+     Schamane: Springflut Abklingzeit 8 Sek. (vorher 12), 20 % Zaubermacht je Tick (vorher 10 %), tickt sofort,
+       Bonus auf Kettenheilung 50 % (vorher 25 %); Manaflut-Totem +25 % Mana; Purification und Tidal Focus neu.
+     Krieger: Eiserner Wille 3 Punkte (5/10/15 % Furcht/Betäubung); Wutanfall neu: 30 % Chance bei jedem
+       Treffer (2–10 % phys. Schaden), 100 % bei kritischem Treffer (5–25 %), 12 Sek.; Tödlicher Stoss 150 %
+       Waffenschaden; Spearing Strike erzeugt 15 Wut, 15 Sek. Abklingzeit.
+     KEINE Änderung an Bedrohungs-Faktoren, Verteidigungshaltung, Rüstung zerreissen, Rache, Schildschlag.
+   - Shaper's Terrace: Snowtalon, Cinder, Bolt und Vitrix droppen Tarnished Undermine Reals
+     (Währung, nach Zweitquellen seelengebunden – nicht im Post belegt).
+   - Barrow Deeps / Hyjal: viele Leben-/Schaden-/Mechanik-Anpassungen.
+   - Silberwald: Beren's Peril Gegner erscheinen langsamer wieder.
+   - Gegenstände: 4er-/Set-Boni Rock Sentinel Slicer, Matron's Call, Spirit of Eskhandar wirken wieder.
+   - Quest "The Wild King Must Die" gibt jetzt eine Belohnung; wer sie schon abgeschlossen hat, holt sie
+     beim Fundbüro-Händler Rix Xizzix in der Beutebucht.
+   - NICHTS zu AH, Einzahlung, Post, Händler, Berufen/Rezepten, Entzaubern, Addon-API/UI, Gilde, Chat,
+     Raid-Sperren, Loot-Regeln. PvP-Ausrüstung 68/70 (Kaivax 15.12. 03:21) NICHT erwähnt.
+2) Kaivax "WoW: Forever Additional Raid Adjustments - December 16" – 16.12.2026 02:13 UTC, ANGEKÜNDIGT ("tomorrow")
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-additional-raid-adjustments-december-16/2452302/1
+   Inhalt (eigene Worte): Hyjal und Barrow Deeps waren zu schwer, Verbrauchsgüter machten den Fortschritt zu
+   teuer. Ab dem Folgetag weniger Leben und Schaden bei fast allen Bossen (Umbrinoth bleibt). Blizzard erwägt
+   gezielte Änderungen an der Verfügbarkeit von Verbrauchsgütern und Materialien; Thema im Podcast im Januar.
+   Nichts zu Loot, Sperren, Raidgrösse, AH.
+
+BEWERTUNG JE PROJEKT (Vorschlag an den Supervisor)
+- BuffSentinel (NIEDRIG): Class Tuning aktiv. Falls Springflut-Abklingzeit, Infusion des Lichts (Aufladungen)
+  oder Krieger-Wutanfall (neue Dauer 12 Sek.) im Addon geführt sind: im Client nachmessen (T-BP-2026-12-16-1:
+  Springflut-CD = 8 Sek.; Infusion des Lichts ohne Stapel 15 Sek.). Nichts fest einbauen ohne Messung.
+- ThreatSentinel (Hinweis): keine Bedrohungs-Änderung. Wutanfall +phys. Schaden erhöht Krieger-Bedrohung nur
+  indirekt über Schaden – kein Auftrag.
+- AHSentinel / ProfessionSentinel (NIEDRIG, Verdacht, zu messen): Raid-Abschwächung (ab 16./17.12.) dürfte
+  die Nachfrage nach Raid-Fläschchen/-Elixieren und Raid-Kräutern senken; Spieler nennen Demonsage/Marefoil-
+  Preise (keine Blizzard-Aussage). Empfehlungen/Prognosen nicht aus den ersten Raid-Wochen hochrechnen;
+  Preisverlauf dieser Waren ab 17.12. beobachten (gehört nach shared/wissen/markt-strategie.md, wenn der
+  Supervisor zustimmt). Angekündigte Verfügbarkeits-Änderung an Verbrauchsgütern/Materialien ist nur
+  "erwogen" – nichts einbauen, Termin vorgemerkt.
+- LevelPilot (Hinweis): "The Wild King Must Die" jetzt mit Belohnung; Beren's Peril langsamer Respawn.
+- RaidMaster / Discord (Hinweis): Raid-Abschwächung angekündigt; Inhalt ist Sache der Aufgabe
+  "Raids und Taktiken für WoW Forever". Keine Änderung an Sperren/Reset.
+- GuildSentinel: nichts.
+
+VORGEMERKT (weiter offen)
+- Raid-Abschwächung BD/Hyjal: nächster Lauf als aktiv vermerken, wenn im Hotfix-Post bestätigt.
+- Verbrauchsgüter-/Material-Verfügbarkeit: nach konkreter Ankündigung suchen (Podcast Januar).
+- PvP-Ausrüstung 68/70: weiter nicht bestätigt (kein Projekt betroffen).
+- Schliesskassetten-Fix, Schurkengifte/Blendungspulver BoP -> BoE, Mindest-Einzahlung 1c: weiter ohne Blue-Bestätigung.
+- Erledigt: Class Tuning 15./16.12. (aktiv), Quest "The Wild King Must Die" (behoben).
