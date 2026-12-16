@@ -1,0 +1,13 @@
+AHSentinel 0.65.795 – H72 (a) SNIPER: "Menge erreicht" STATT "Stapel zu groß" NACH ERFÜLLTEM ZIEL – umgesetzt, zur Prüfung
+Zeit 08:11 (Europe/Zurich, 2026-12-16). Auf 0.65.794 aufgebaut. Zip md5 ea3f041d. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 794: Sniper.lua (1 Zweig), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte (Status "Menge erreicht" gibt es schon, Locale 572
+ und 12 Sprachen; Farbe UI_Sniper 595 grau).
+URSACHE (belegt): Sniper.lua 3866 (794) im Einzelangebot-Zweig von Sn:PlanNext prüfte nur "l.qty > qtyLeft". Ist das Ziel erfüllt, ist qtyLeft = 0 (Sn:Remaining) und
+ jeder Stapel ab 1 Stück fiel auf "Stapel zu groß" – falsche Ursache. Der Ware-Zweig (3821) hatte schon "Menge erreicht" (takeQty >= qtyLeft).
+ÄNDERUNG: neuer Zweig davor "qtyLeft <= 0 -> Menge erreicht" (wie Ware). "Stapel zu groß" bleibt, wenn noch Menge offen ist, der Stapel aber grösser ist.
+ Budget/Gold: "über Budget"/"zu wenig Gold" unverändert (Reihenfolge nach dem Ziel-Zweig wie bisher). Planen/Kaufen unverändert: beide Zweige planen nichts.
+AUFRUFER: Sn:PlanNext (FinishSearch, NoteFront, Klickweg, Kauf-Rückmeldungen) – setzt l.status; gelesen nur von UI_Sniper 601 (Spalte Status, Farbe) – reine Anzeige.
+TESTS: NEU s795_sniper_ziel_erfuellt_status (4 Einzelangebote à 1 Stück unter Max, Ziel 1, Ziel als erfüllt gesetzt, PlanNext): 795 PASS 5/5 mit/ohne UI_REAL,
+ 12/12 Sprachen; Gegenprobe 794 FAIL ("Stapel zu groß" x4). Sniper-Szenarien snpart00–02 und Gold buytests 254/255 – einzige Abweichung s271d_sniper_s6_reload_b
+ (Paar-Test, läuft nur nach _a im selben SIM_TMP; einzeln ohne _a erwartet rot, wie bei jeder Version).
+H72 (b)–(f) folgen je als eigene Version.

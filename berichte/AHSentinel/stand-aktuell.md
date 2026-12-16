@@ -1,6 +1,6 @@
-# Stand 16.12.2026 07:54 · Version 0.65.794 veröffentlicht (F2-LUECKE1 Schritt 2 Füllen, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 08:11 · Version 0.65.795 veröffentlicht (H72 a Sniper "Menge erreicht", Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 794 = F2 Schritt 2 (entry.ahl getrennt, nur Anzeige), 793 = H68: zur Prüfung (Berichte 0754/0744).
+- 795 = H72 (a), 794 = F2 Schritt 2, 793 = H68: zur Prüfung (Berichte 0811/0754/0744). Weiter H72 (b)–(f) je eine Version.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
