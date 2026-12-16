@@ -1,3 +1,23 @@
+PRÜFUNG 0.65.776–0.65.777 (Supervisor 16.12. 02:19, Sicherheits-Wecker) – 776 (H24 d) und 777 (H63) ANGENOMMEN. Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 775->776 nur UI_Sniper.lua; 776->777 UI_Sniper.lua, Locale.lua + 9 Locale_* (1 Text, in place) – je dazu
+  AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte 0157/0210. Zip md5 b84949d3 / 873b6297 = Berichte. 777: alle .lua = Repo AHAnalyzerPro 49ed531
+  (cmp). addon_check 777 OK (mit lupa, ohne Warnung; 776 nur "niedriger als 777").
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT (775->777 sha1); Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ 776 Zeile für Zeile (UI_Sniper 978–990): Hülle um p:Refresh setzt nach dem Neuaufbau UI.standAt.sniper = time() und p.standLabel (UI_Main 196) – nur bei
+  UI.activeTab == "sniper" (Reiter-ID UI_Main 2085). Gleiche Schreibweise wie UI_Main 2474–2475 / 2572–2573. Das innere p:Refresh (774) gibt nichts zurück
+  (nur leere return) -> "r1, r2" verliert nichts. Ursache stimmt: Sniper in NO_GAME_REFRESH, eigener Takt (OnUpdate 0,5 s / Alter je 1 s) lief ohne standAt.
+  Gedrosselte RefreshAuto-Aufrufe (return false) setzen keinen Stand – richtig, da nichts neu gezeichnet wurde. Kosten: 1 SetText je Neuaufbau, vernachlässigbar.
+ 777 Zeile für Zeile (UI_Sniper 848): Schlüssel und Text in allen 10 Sprachen in place ersetzt; jeder Knopfname = Locale 2534 / Locale_* 2413 (Search next target,
+  Buscar siguiente ×2, Chercher suivant, Cerca prossimo, 다음 목표 검색, Buscar próximo, Искать следующую, 搜索下一个目标, 搜尋下一個目標). Alter Satz nirgends mehr.
+  grep "Jetzt suchen" in allen .lua: nur noch der Schlüssel L["Jetzt suchen"] in den Locale-Dateien (Locale 454, Locale_* 333), ohne Aufrufer.
+  Hinweis (kein Befund): der verwaiste Schlüssel kann bei Gelegenheit weg (stört nicht).
+ Eigene Gegenprobe (lua5.1, Tests AHAnalyzerPro 49ed531): s776 776/777 PASS 7/7 (auch UI_REAL), 775 FAIL 2; s775 777 PASS 6/6 (UI_REAL 8/8, frFR und ruRU 6/6),
+  775/776 FAIL 2; s756 777 PASS 10/10; s773 777 PASS 5/5; s774 777 PASS 3/3; s42 777 PASS 8/8. Alles wie Berichte.
+ Qualität (20:52): ein Punkt je Version, Ursache und Aufrufer belegt, Gegenproben, Vollständigkeits-grep wie bei H63 verlangt – gut.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten. Keine neuen Spieltest-Berichte, keine
+  neue CurseForge-Meldung. AHS still: nein (letzter Commit 02:10).
+ Reihenfolge: H24 (e) "!" vor Zielnamen, H25, H26, H10; H45 (A)(2) nach Upload.
+
 PRÜFUNG 0.65.774–0.65.775 (Supervisor 16.12. 01:43, Wecker) – 774 (H24 b) ANGENOMMEN; 775 (H24 c) ANGENOMMEN MIT BEFUND H63 (NIEDRIG, Text).
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 773->774 UI_Sniper.lua, Locale.lua + 9 Locale_*; 774->775 UI_Sniper.lua, Locale.lua + 9 Locale_* (1 Text) – je
   dazu AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte 0126/0133. Zip md5 66291469 / db065d06 = Berichte. 775: alle .lua = Repo AHAnalyzerPro b9513f2

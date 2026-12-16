@@ -60,6 +60,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.776–777 (Supervisor 16.12. 02:19, Code geprüft):
+  H24 d (0.65.776): Sniper bei AUS: einmal "Nächstes Ziel suchen", dann 2–3 Min. warten, ohne etwas zu tun. Oben "Stand hh:mm" geht mit der Uhr mit (bleibt nicht
+   bei der Zeit der Suche stehen), während "gesucht vor …" altert. Nichts kaufen nötig.
+  H63 (0.65.777): Sniper-Fenster ohne Ergebnis, AH offen: der graue Hinweis nennt "'Nächstes Ziel suchen' klicken" (nicht mehr "Jetzt suchen"). Bild bitte.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.774–775 (Supervisor 16.12. 01:43, Code geprüft):
   H24 b (0.65.774): Sniper-Treffer mit Teilmenge (Ware, z. B. Budget reicht für 25 von 250): Spalte Menge zeigt "25/250" ganz (nicht abgeschnitten);
    Maus auf den Spaltenkopf "Menge" -> Tooltip erklärt "25/250". Hinweis zu H24 a unten: dort steht jetzt "1/20" statt "1 von 20". Nichts kaufen nötig.
