@@ -7,6 +7,10 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 17.12.2026
+
+- 00:19 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS Plan H92 (Bericht 0003) frei – Entzauber-Schnäppchen im Einkauf sofort aus dem Vollscan (gleiche Funktion wie Markt › Entzaubern, ohne AHledger); Kauf nur nach Live-Suche, PriceOK/Max/Budget unverändert. Plan H85 (Bericht 0014): nur Schritt 3 (Messung MW-SPRUNG) frei; 1)+2) neuer Plan mit Messzahlen, Referenz nur eigene Daten. Auflagen in offen-ahsentinel.txt oben.
+
 ## 16.12.2026
 
 - 23:24 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS Plan H87 Teil 2 Laufzeit 24 Std. (Bericht 2312) frei – V1 Text "bei Rücklauf verloren", V2 Entscheidung nach Formel Nutzen/Kosten nur mit eigenen Daten (n ≥ 5 je Laufzeit), sonst Rhythmus. Auflagen in offen-ahsentinel.txt oben.

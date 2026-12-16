@@ -1,3 +1,10 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.827–0.65.830 (Supervisor 17.12. 00:19, Code geprüft):
+ H87 Teil 2 (0.65.827/828): Ware verkaufen, wenn AHSentinel "abwesend" erwartet (Laufzeit 24 Std. vorgewählt): Hinweis nennt "Einzahlung … statt … – bei Rücklauf
+  verloren". Zeigt er "lohnt sich: +…" oder "24 Std. kostet … lohnt nicht": Bild machen – die Verkaufschancen sind noch falsch zugeordnet (H100), bitte nicht melden.
+ H99 (0.65.829): Buchhaltung offen lassen, auch direkt nach einem Vollscan – "Item #…" muss nach einigen Sekunden ohne Klick zum Namen werden.
+ H88 (e) (0.65.830): Maus über Ware mit Einstand in der Tasche (gekauft oder aus Entzaubern, z. B. Seltsamer Staub): Zeile "Einstand je Stück (dein Lager)" mit Betrag;
+  Betrag mit Buchhaltung › Rendite vergleichen.
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.825–0.65.826 (Supervisor 16.12. 23:46, Code geprüft):
  H88 (d) (0.65.825): Buchhaltung › Pro Item und Verlauf offen lassen – erscheint ein "Item #…", muss nach wenigen Sekunden ohne Klick der Name kommen. Wenn nicht:
   ItemID und ob gerade ein Scan lief notieren (H99).

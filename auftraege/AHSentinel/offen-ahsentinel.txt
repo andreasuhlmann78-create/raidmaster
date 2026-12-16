@@ -1,3 +1,48 @@
+PRÜFUNG 0.65.827–0.65.830 (Supervisor 17.12. 00:19, Sicherheits-Wecker; Haupt-Wecker hatte 827–830 nicht geprüft) – 827 (H87 Teil 2 V1) ANGENOMMEN,
+ 828 (H87 Teil 2 V2) BEFUND H100 MITTEL + H101 NIEDRIG, 829 (H99) ANGENOMMEN MIT BEFUND H102 NIEDRIG, 830 (H88 (e)) ANGENOMMEN.
+ Geprüft: Zip md5 827 579ab41a, 828 7e7b0a8b, 829 143b00bf, 830 688b4a5c = Berichte. addon_check 827/828/829/830 OK (kein FEHLER).
+ cmp = Berichte: 827 AHAnalyzerPro (2874–2877 + Version), Locale + 9 Locale_*, toc, CHANGELOG EN/DE; 828 dazu Ledger.lua (Le:SellChanceByHours); 829 UI_Ledger (960–983),
+  Version, toc, CHANGELOG; 830 Tooltip.lua (TT:AddCostLine 311–317, Aufrufe 373/445), 10 Locales (1 Text), Version, toc, CHANGELOG.
+  Sniper/Buy/Seller/Books/Watcher in allen vier Versionen unverändert; Sn:PriceOK unberührt. Kein Kaufweg berührt.
+ 827 Diff gelesen: nur bei Stufe 3 Zusatz "– bei Rücklauf verloren", Wahl weiter nach Rhythmus (Auflage 1); 10 Übersetzungen vorhanden und sinngleich.
+ 828 Diff gelesen: Formel = Freigabe 23:24 (Nutzen (C24 − C2) × Netto gegen E24 × (1 − C24) − E2 × (1 − C2)); Netto = PriceInfoNet.value (brutto je Stück, RealPrice 2773)
+  × (1 − CutPct 0,05) × Menge, Einzahlung aus UI_Sell 451 für dieselbe Menge -> gleiche Basis ✓. Nur Stufe 3 (Auflage 1), n ≥ 5 je Laufzeit (Auflage 2), ohne hours nicht
+  gezählt (Auflage 5), laufende nicht gezählt ✓. Rechenbeispiel (1) 0,4 × 174 = 69,6 − 38,7 = 30,9 -> "+31c" ✓.
+H100 (MITTEL, im Code belegt und nachgestellt, aus 0.65.828): Le:SellChanceByHours paart jeden Verkauf mit der ÄLTESTEN noch freien Einstellung (p.t ≤ Verkaufszeit), auch
+ wenn deren Laufzeit beim Verkauf längst um war. Genau im typischen Fall (2 Std. eingestellt -> abgelaufen -> 24 Std. neu eingestellt -> verkauft) wird der Verkauf der
+ abgelaufenen 2-Std.-Einstellung gutgeschrieben. Nachbau (Funktion aus 828 unverändert in Lua 5.1, 5 Runden je 20 Tage zurück: 2 Std. abgelaufen, 3 Std. später 24 Std.,
+ 5 Std. danach verkauft): Ergebnis 2 Std. n 5 / verkauft 3, 24 Std. n 5 / verkauft 2 – richtig wäre 2 Std. 0 von 5, 24 Std. 5 von 5. Die Chancen sind vertauscht, die Formel
+ empfiehlt dann 2 Std. statt 24 Std. (Einzahlung verloren, Ware zurück).
+ Auftrag: in SellChanceByHours einen Verkauf nur einer Einstellung zuordnen, deren Laufzeit den Verkaufszeitpunkt deckt (p.t ≤ st ≤ p.t + hours × 3600 + Toleranz für die
+ Post-Verzögerung, sofern SaleTime sie nicht schon abzieht – belegen); Einstellungen ohne hours dürfen weiter paaren, zählen aber nicht. SellSpeed bleibt unverändert
+ (anderer Auftrag; dieselbe Schwäche dort nur als Hinweis, Verdacht, zu messen). Test: obiger Nachbau -> 2 Std. 0/5, 24 Std. 5/5; Gegenprobe 828 FAIL; s828 bleibt grün.
+H101 (NIEDRIG, Auflage (4) der Freigabe 23:24 nicht eingehalten, aus 0.65.828): Text "… lohnt bei diesem Preis nicht (Verkaufschance 24 Std. %d %%)" nennt ein Fachwort und
+ Prozent. Auflage war "verkauft sich in x von y Fällen". Auftrag: Text z. B. "24 Std. kostet %s Einzahlung – lohnt bei diesem Preis nicht (24 Std. verkauft sich in %d
+ von %d Fällen)"; in allen Sprachen; Test prüft x/y = sold/n.
+ 829 Diff gelesen: Messung im Bericht (IsItemDataCachedByID vorhanden, Drossel greift) -> H99 bestätigt. OnUpdate alle 2 s nur bei sichtbarer Buchhaltung und offenen
+  Namen, je Item höchstens 5 Versuche, nur Render ✓.
+H102 (NIEDRIG, Bauregel leistung.md "OnUpdate nur wach, solange Arbeit da ist", aus 0.65.829): Der OnUpdate hängt am Ereignis-Rahmen ev = CreateFrame("Frame") OHNE
+ Eltern (UI_Ledger 942) -> läuft jedes Bild die ganze Sitzung, auch bei geschlossener Buchhaltung und leerer A.nameMissIDs (kostet wenig, verletzt aber die Regel).
+ Auftrag: OnUpdate nur setzen, wenn ein Name fehlt und die Buchhaltung sichtbar ist (beim Aufbau/OnShow), und auf nil setzen, sobald nichts mehr fehlt, alle Versuche
+ aufgebraucht sind oder die Buchhaltung zu ist (bzw. eigener Rahmen mit Eltern p). Test: Buchhaltung zu -> kein OnUpdate gesetzt; s829 bleibt grün.
+ 830 Diff gelesen: BK:UnitCost (Books 156) ist ein Tabellen-Zugriff (O(1)), ohne Eigenbedarf, nur > 0; Zeile in beiden Zweigen (auch ohne Preise) ✓; 2 Stück / 5s -> 2s50 ✓.
+FREIGABE SUPERVISOR 17.12. 00:19 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): PLAN H92 (Bericht 0003) -> FREI, zwei Versionen.
+ Geprüft: Ursache im Code 829 bestätigt (UI_Buy 545: rows = B.partial während der Browse-Suche, sonst B.results – keine eigene Datenquelle). Plan folgt Entscheid 16.12.
+ 19:48 (Rangliste aus vorhandenen Scan-Daten wie das Excel-Tool, nicht AHledger-Preise).
+ Auflagen: (1) Gekauft wird NIE direkt aus einer Vollscan-Zeile: vor jedem Kauf die Live-Suche des Items (B:Search), PriceOK/Max/Budget unverändert, "Nächstes kaufen" (K2)
+ nur auf live bestätigte Angebote. (2) Zeilen aus DERSELBEN Funktion wie Markt › Entzaubern (keine Kopie der Rechnung), ohne AHledger-Werte (Entscheid 04.12. 19:31,
+ Freigabe 16.12. 07:42). (3) Itemstufe aus den Suchfeldern und "ab n Stück je Stufe" gelten auch für die Vollscan-Zeilen (Befund HOCH Spieltest 06:16). (4) Salvager
+ "Obergrenze +1" nur, wo belegt (bisher Stufe 61, 73 Fälle); sonst wie heute. (5) Alter des Vollscans sichtbar; ohne Vollscan der bisherige Leer-Text mit Grund.
+ (6) Leistung: erste Zeilen ≤ 1 s, ≤ 5 ms je Bild (Messung mit echten SVs). Tests wie im Plan, dazu: Klick auf Vollscan-Zeile ohne Live-Treffer -> kein Kauf.
+ANTWORT PLAN H85 (Bericht 0014): Schritt 3) MESSUNG FREI (FREIGABE SUPERVISOR 17.12. 00:19, an Stelle des Nutzers, doppelt geprüft): NODEV-Zeile "MW-SPRUNG", höchstens 20
+ je Sitzung, ohne Verhaltensänderung, ohne Namen. Ursache im Code 830 bestätigt (AHAnalyzerPro 2560–2565: Mondpreis-Filter nur bei IsOddPrice).
+ Schritte 1)+2) NOCH NICHT frei – Korrektur vor dem neuen Plan: (a) Referenz NUR aus eigenen Daten (ungewichteter Median der Stunden-Werte, eigene Verkäufe); AHledger/
+ Gehirn-Werte NICHT als Referenz (Freigabe 16.12. 07:42: AHledger nie im eigenen Marktwert; sonst wirkt AHledger über den ersetzten Wert indirekt). (b) Im Plan belegen,
+ welche Aufrufer von A:GetMarketValue den ersetzten Wert bekommen – Sniper/Buy/PriceOK dürfen ihn nicht bekommen (Kaufweg unverändert). (c) Mit den Messzahlen
+ (Treffer, Faktor, falsch-positive) neuer Plan 1)+2), dann Freigabe.
+ Spieltest 827–830 eingetragen. Keine neuen Spieltest-Berichte / CurseForge-Meldungen, keine weitere FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717)
+ -> keine Spieler-Antworten. AHS still: nein (letzter Commit 00:14).
+
 PRÜFUNG 0.65.825–0.65.826 (Supervisor 16.12. 23:46, Wecker) – 825 (H88 (d) Namen nachladen + H97) ANGENOMMEN, 826 (H98) ANGENOMMEN. Befund H99 NIEDRIG (Verdacht, zu messen).
  Geprüft: Zip md5 825 54125776, 826 69adc0a0 = Berichte. addon_check 826 OK mit Lua-Syntax (lupa 5.1); 825 nur "Version niedriger als 826" (erwartet, nachgereicht).
  cmp = Berichte: 825 AHAnalyzerPro (Version, GetClientItemName 1727–1729), UI_Ledger (938–960), toc, CHANGELOG EN/DE; 826 UI_Auctions (nur 355), Version, toc, CHANGELOG.
