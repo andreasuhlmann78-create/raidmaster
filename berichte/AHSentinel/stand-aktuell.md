@@ -1,7 +1,6 @@
-# Stand 16.12.2026 02:33 · Version 0.65.779 veröffentlicht (H25 (a) Gewinn benannt, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 02:40 · Version 0.65.780 veröffentlicht (H25 (b) Ausbeute erklärt, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 779 = H25 (a). Bericht 2026-12-16-0233-h25a-gewinn-benannt.txt, zur Prüfung. Danach H25 (b) Tooltip Ausbeute, (c) Gold unterwegs.
-- 778 = H24 (e). Bericht 2026-12-16-0227-h24e-ausrufezeichen.txt, zur Prüfung.
+- 780 = H25 (b), 779 = H25 (a), 778 = H24 (e): zur Prüfung (Berichte 0240/0233/0227). Danach H25 (c) Gold unterwegs im Kopf.
 - 769–777 angenommen (776/777 um 02:1x ohne Befund).
 - 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
 - 750 angenommen 21:41 mit H56 (a)+(b).

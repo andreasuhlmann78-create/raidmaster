@@ -1,0 +1,13 @@
+AHSentinel 0.65.780 – H25 (b) "ENTZAUBER-AUSBEUTE" IM TOOLTIP ERKLÄRT – umgesetzt, zur Prüfung
+Zeit 02:40 (Europe/Zurich, 2026-12-16). Auf 0.65.779 aufgebaut. Zip md5 1183e72e. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 779: nur UI_Ledger.lua (OnEnter der Kachel 126–130, ProfitTooltip 151 Feld out.deYield), Locale + 9 Locale_* (1 Text), AHAnalyzerPro.lua
+ (Version), toc, CHANGELOG EN/DE. Rechnung unverändert (Books.lua unberührt).
+URSACHE (belegt): Kopf-Unterzeile (UI_Ledger 739) und Tooltip-Zeile (ProfitTooltip 150) zeigen "Entzauber-Ausbeute ±x" (BK:Summary s.deYield, Buchung "dey",
+ Books.lua 1067; Bedeutung Books.lua 818–824: tatsächlicher − erwarteter Materialwert einer Entzauberung) – nirgends ein Satz, was das ist.
+KORREKTUR: im Tooltip der Kachel, nur wenn die Ausbeute ≠ 0, grau darunter: "Entzauber-Ausbeute: Die Materialien waren beim Entzaubern mehr (+) oder weniger (−)
+ wert als im Schnitt erwartet – Glück oder Pech, schon im Gewinn." (10 Sprachen). Bewusst NICHT als Zeile in ProfitTooltip: deren Zeilen = Zahlen im Kopf (BH-TT1),
+ TestRoutine 28217–28228 zählt 5 bzw. 4 Zeilen – bleibt so (Feld out.deYield zählt bei # / ipairs nicht).
+AUFRUFER von ProfitTooltip: Kachel-OnEnter (UI_Ledger 126) und TestRoutine 28188/28217/28219 – beide nur ipairs/#.
+TESTS: NEU s780_buchhaltung_ausbeute_erklaert (Summary mit Ausbeute −88 / ohne, echte Maus über der Kachel): 780 PASS 5/5 mit und ohne UI_REAL, 12/12 Sprachen;
+ Gegenprobe 779 FAIL 1. Buchhaltung (l751) + Gold + s69/s779/s780: 110/110.
+NÄCHSTER PUNKT: H25 (c) "x verkauft, Gold unterwegs" im Kopf.
