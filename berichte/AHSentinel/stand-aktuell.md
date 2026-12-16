@@ -1,5 +1,6 @@
-# Stand 16.12.2026 02:27 · Version 0.65.778 veröffentlicht (H24 (e) "!" erklärt, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 02:33 · Version 0.65.779 veröffentlicht (H25 (a) Gewinn benannt, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 779 = H25 (a). Bericht 2026-12-16-0233-h25a-gewinn-benannt.txt, zur Prüfung. Danach H25 (b) Tooltip Ausbeute, (c) Gold unterwegs.
 - 778 = H24 (e). Bericht 2026-12-16-0227-h24e-ausrufezeichen.txt, zur Prüfung.
 - 769–777 angenommen (776/777 um 02:1x ohne Befund).
 - 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
@@ -20,7 +21,7 @@
 - 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
 - 15.12. 18:09: Cloud-Wecker AHS-Arbeit (:22) und AHS-Arbeit Sicherheit (:52) aus – Wecker soll nur die Sitzung wecken.
 ## Wichtig zu wissen
-- Wecker: "AHS Wecker 30 Min." und "AHS Wecker 60 Min." (send_later, je Wecken neu setzen; zuletzt trig_01G6h2emHRt7zQLWLiCtH97q / trig_01F5SegmoAMLDUGyu4QRUS8S).
+- Wecker: "AHS Wecker 30 Min." und "AHS Wecker 60 Min." (send_later, je Wecken neu setzen; zuletzt trig_016VM4vHJLZptzm6rkWq1koZ / trig_01F5SegmoAMLDUGyu4QRUS8S).
   Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
 - 751: Books DeyScan a.parts je Entzauberung, a.adds je Verkauf (Schutz), Apply nutzt a.adds. s752 neu (Zufallsprobe 150).
 - 747: Books DeyScan (dey->de über Figur+Teil+Zeit, Probe Einstand−Σm3 = −amt), DEYieldPreview/Apply/Undo, db.deyRepBackup; UI_Ledger H53. s748 neu.

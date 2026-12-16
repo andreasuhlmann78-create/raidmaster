@@ -1,0 +1,16 @@
+AHSentinel 0.65.779 – H25 (a) KOPF UND TABELLE ENTZAUBERN BENANNT – umgesetzt, zur Prüfung
+Zeit 02:33 (Europe/Zurich, 2026-12-16). Auf 0.65.778 aufgebaut. Zip md5 f34189dd. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 778: nur UI_Ledger.lua (115–116 Kachel, 126 Tooltip-Titel, 500–501 Spalte), Locale + 9 Locale_* (2 Texte), AHAnalyzerPro.lua (Version), toc,
+ CHANGELOG EN/DE. Rechnung unverändert (BK:Summary, Le:DisenchantReport, Books.lua unberührt).
+URSACHE (belegt): Kachel (UI_Ledger 116, cardDefs) und Spalte der Ansicht Entzaubern (UI_Ledger 501) hiessen beide L["Gewinn"]. Kachel = BK:Summary s.profit
+ (realisiert, mit Entzauber-Ausbeute, UI_Ledger 729/736), Spalte = Le:DisenchantReport r.profit (bewertet: Materialwert − ausgegeben, auch unverkauft). Die Zeile
+ über der Tabelle sagt seit H15 schon "Gewinn bewertet" – Kachel und Spaltenkopf nicht.
+KORREKTUR: Kachel und ihr Tooltip-Titel "Gewinn realisiert", Spaltenkopf "Gewinn bewertet" (gleiches Wort wie H15-Zeile und Tooltip der Spalte "Bewertet: …";
+ der Auftrag schlug "erwartet, Material noch im Lager" vor – "bewertet" ist der seit H15 überall benutzte Name, darum dieser, Verdacht auf Verwechslung sonst).
+ Übersetzt: Profit realized / valued, Beneficio realizado / valorado, Ganancia realizada / valorada, Bénéfice réalisé / estimé, Profitto realizzato / stimato,
+ 실현 이익 / 평가 이익, Lucro realizado / avaliado, Прибыль реализованная / оценочная, 已实现利润 / 估值利润, 已實現利潤 / 估值利潤 (bewertet wie die H15-Texte).
+AUFRUFER: p:Refresh Buchhaltung (UI_Ledger 718), Kachel-OnEnter (UI_Ledger 123), UI:Table-Kopf der Ansicht Entzaubern.
+TESTS: NEU s779_buchhaltung_gewinn_benannt (Kachel, Tooltip-Titel mit echter Maus, Spaltenkopf per key gesucht; mit UI_REAL nicht gekürzt): 779 PASS 8/8 (UI_REAL)
+ bzw. 6/6, 12/12 Sprachen; Gegenprobe 778 FAIL 3. ANGEPASST s69_ledger_stock (prüfte Kachel "Gewinn" wörtlich -> L["Gewinn realisiert"]).
+ Buchhaltung (l751) + Gold + s69 + s779: 109/109. TestRoutine T-Tooltip (L["Gewinn"] in ProfitTooltip-Zeile 5) unberührt – die Zeile heisst weiter "Gewinn".
+NÄCHSTER PUNKT: H25 (b) Tooltip "Entzauber-Ausbeute" (über/unter Erwartung), dann H25 (c) "x verkauft, Gold unterwegs" im Kopf.
