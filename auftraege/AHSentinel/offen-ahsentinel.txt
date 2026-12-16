@@ -1,3 +1,43 @@
+PRÜFUNG 0.65.811–0.65.813 (Supervisor 16.12. 20:55, Wecker) – 811 (H83) ANGENOMMEN, kein Befund. 812 (H90) ANGENOMMEN MIT BEFUND HOCH H93 (H65 wieder kaputt).
+ 813 (H84) ANGENOMMEN, kein Befund (trägt H93 aus 812 mit).
+ Geprüft: Zip md5 811 4ffecdac, 812 f0532395, 813 8a7a4b39 = Berichte. addon_check 811/812/813 OK MIT Lua-Syntax (lupa). cmp: 811 gegen 810 nur Sniper, AHAnalyzerPro
+ (Version), toc, CHANGELOG EN/DE; 812 gegen 811 dazu Diag (NODEV SNIPER-PARALLEL) und TestRoutine; 813 gegen 812 nur Sniper + Version/CHANGELOG – je wie im Bericht.
+ Buy/Seller/Books/Watcher.lua 811–813 = 810 (cmp). Sn:PriceOK (Sniper 313–318) unverändert in allen drei.
+ Eigene Sim-Läufe (tests/wowsim, lua5.1, Zips aus announce/): s811 a/b PASS auf 811, Gegenprobe 810 s811_fremd FAIL 4; s812 schnell/langsam/rückfall PASS auf 812,
+ Gegenprobe 811 FAIL 3; s813 PASS auf 813, Gegenprobe 812 FAIL 3 – Zahlen wie in den Berichten. Sniper-Satz (73 Szenarien inkl. snpart, s742, s788–s790, s811–s813):
+ 813 72/73 – rot NUR s786_sniper_nicht_bereit_bleibt (H65), auf 811 grün, auf 812 und 813 rot -> H93.
+ 811 (Diff gelesen): Fingerabdruck Preis+Menge je Waren-Zeile (ForeignSig/RememberSig, ≤ 6 Items, ≤ 120 s); fremd erst bei ≥ 2 gleichen Zeilen oder ALLEN Zeilen; fremde
+  Antwort -> foreign > 0 -> PollSearch wartet bis answeredOk/Zeitlimit (2285). Kann nur einen Treffer verpassen, nie einen falschen erzeugen; Kauf Ware geht weiter über
+  den Server-Preis + PriceOK. Verdacht "Forever liefert bei Ware keine auctionID" ist richtig als Verdacht markiert -> belegt der nächste Upload (SNIPER-FREMD "… mit Preis+Menge").
+  Hinweis (kein Befund): steht bei einem Ziel genau EINE Zeile mit gleichem Preis UND gleicher Menge wie bei einem anderen Ziel, gilt seine Antwort als fremd, solange das
+  andere Ziel alle 120 s gelesen wird -> Treffer dieses Ziels wird dann verpasst. Im Upload beobachten (SNIPER-FREMD häufig für dasselbe Item = dieser Fall).
+ 812 (Diff gelesen, Kaufweg-Änderung VOM AUFTRAG H90 VERLANGT): ItemGate lässt bis ITEM_PARALLEL = 4 offene Einzelkäufe zu (791, 812–822); PlanNext überspringt gesendete
+  auctionIDs (SentState, 3847); Remaining zieht offene Käufe ab (SentFor 541) -> Menge/Budget können durch parallele Sendungen nicht überschritten werden; Gold-Sicherung
+  SN-B10 unverändert; QueryReady prüft weiter jede Raste. ParallelPoor fällt auf "einer nach dem anderen" zurück (≥ 8 gesendet mit offen ≥ 1, < 50 % angekommen).
+  Auflage NIEDRIG (in H93 b): ParallelPoor zählt noch unbeantwortete Käufe als "nicht angekommen" – in einem schnellen Stoss kurz falscher Rückfall + Diag-Zeile möglich.
+ 813 (Diff gelesen): Treffer gilt erst nach GONE_MISSES = 2 Suchen DIESES Ziels in Folge ohne Treffer als weg (goneMiss je Ziel, durch Treffer zurückgesetzt); Chat-Merker
+  und OfferGone (2 Stellen) nur bei goneOK; HitDiag-Aufruf passt zur Signatur (3027). Kauf nicht berührt (ohne Plan kein Kauf). Ursache im Spiel nicht belegt (kein Upload
+  0.65.810) – im Bericht richtig als Nachbau-Beleg gekennzeichnet.
+ Qualität (20:52): je Version gezielter Test mit Gegenprobe – eingehalten. ABER Regressionslauf 812/813 hat s786 (H65, Spieltest Runde 6 BESTANDEN) nicht enthalten.
+
+H93 (HOCH – BEFUND PRÜFUNG 812, Supervisor 16.12. 20:55) H65 WIEDER KAPUTT: NACH "NICHT BEREIT" WECHSELT DAS FENSTER ZUM ANDEREN ZIEL, ZWEITER KLICK KAUFT DAS ANDERE ITEM.
+ BELEGT: s786_sniper_nicht_bereit_bleibt 811 PASS 9/9, 812 und 813 FAIL 4 ("Fenster bleibt beim Treffer von A (gewechselt zu: i:2592 …)", "Klick 2 kauft A (Kauf offen für nil)",
+ "gekauft wurde das Item von A: erwartet 2589, bekommen nil"). Halbierung: 812 OHNE den neuen CanSearch-Block (RASTE_KEEP_S, Sniper 812 Zeile 2048–2052) -> s786 PASS; 812 ohne die
+ ItemGate-Zeile -> weiterhin FAIL. Ursache also der CanSearch-Block.
+ Ablauf im Nachbau (Zeitstempel je 0,25 s): 811 sucht nach dem "nicht bereit"-Klick weiter (Suchen +1,5 s und +2,25 s), der Treffer A bleibt frisch, Fenster bleibt bei A.
+ 812: RASTE_KEEP_S sperrt 2,5 s JEDE Suche, auch die Auffrischung von A; erste Suche erst +2,5 s (Ziel B), bei +3,0 s steht B vorne. Verdacht, zu belegen: der Waren-Treffer A
+ ist dann älter als RESULT_FRESH_COMMODITY = 3 s und verliert den Halt (H65/nrHold bzw. keepHit/PromoteHit).
+ Auftrag: (a) Ursache genau belegen und beheben, ohne H90 zu verlieren – z. B. RASTE_KEEP_S nur für Einzel-Auktionen (H90 betrifft nur sie) und/oder die Suche des
+ gehaltenen/vorderen Ziels in der Sperrzeit erlauben; nrHold muss gelten, solange der Treffer kaufbar ist (H65). s786 + s786b + s812 alle grün, Gegenprobe 813 s786 rot.
+ (b) ParallelPoor: nur beantwortete Käufe bzw. Käufe älter als ItemWaitMax zählen (kein falscher Rückfall im Stoss); Test. (c) Regel für jede Sniper-Version: den GANZEN
+ Sniper-Satz laufen lassen (alle Szenarien mit "sniper"/snpart/s7xx-s8xx Sniper, bei mir 73) und das Ergebnis im Bericht nennen.
+ Reihenfolge: H93 VOR H89 (Gold-/Vertrauenspunkt aus Runde 5, im Spieltest schon bestanden).
+
+FREIGABE SUPERVISOR 16.12. 20:55 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Bericht 2024 "ÄNDERT EINEN FRÜHEREN STAND – bitte
+ prüfen/bestätigen" (GSL1-1 (c) "einer zur Zeit" -> bis 4 parallele Einzelkäufe) -> FREI. Begründung: Entscheid Nutzer 16.12. 19:25/19:36 (entscheide.md: "schnell drehen =
+ mehrere Käufe, nicht einschränken"; "Raste jederzeit frei") verlangt genau das; Code gelesen: Menge/Budget zählen offene Käufe (SentFor), PlanNext nie zweimal dieselbe
+ auctionID, PriceOK und SN-B10 unverändert, abgelehnte Sendungen kosten kein Gold; Rückfall ParallelPoor fängt einen Server ab, der parallel ablehnt (GSL1-1: 47 %).
+ Auflagen: H93 (b); im nächsten Spieltest buyStat "offen 1/≥2" im Upload, Supervisor wertet aus.
 HINWEIS SUPERVISOR 16.12. 20:20 (list_triggers): nur der 30-Min.-Wecker ist geplant (20:29); der 60-Min.-Wecker fehlt (Entscheid 15.12. 18:27: zwei Wecker). Bitte wieder setzen.
  Nutzer 20:18: Tests erst morgen – die ganze Nacht weiterarbeiten. Reihenfolge: H90, H83, H84, H89, dann H65-Rest/H85–H88/H91, dann H92.
 
