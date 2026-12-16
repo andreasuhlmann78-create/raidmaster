@@ -1,3 +1,10 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.817–0.65.819 (Supervisor 16.12. 22:52, Code geprüft):
+ H86 (0.65.817): Sniper-Formular – auf ein Ziel klicken (z. B. Leinengürtel), dann im Item-Feld ein ANDERES Item wählen (z. B. Leinenstoff): es stehen die gemerkten Werte
+  des neuen Items (oder leer), nie die des Gürtels. Selbst getippte Menge bleibt. Bekannte Lücke (H96): gleiches Item nochmal wählen, dann anderes -> alte Werte bleiben.
+ 0.65.818: nichts zu tun (Sicherung, falls der Server parallele Käufe nicht beantwortet). Fällt beim schnellen Drehen auf "einer nach dem anderen" zurück: notieren.
+ H89 Handel (b) (0.65.819): Ware per Handel an einen Mitspieler VERKAUFEN (gegen Gold) und eine Ware per Handel KAUFEN -> danach im Verlauf je ein Eintrag mit richtiger
+  Menge und Gold. Gold-Abstimmung (Testbericht) ohne Lücke. Kein Mitspieler-Name in Notizen für das Repo.
+
 NEU ZU TESTEN (für 15.12. abends – gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.814–0.65.816 (Supervisor 16.12. 21:48, Code geprüft):
  Zuerst auf 0.65.816 (oder neuer) aktualisieren (Discord), /reload. Keine neuen Dateien in berichte/Spieltest/ seit Runde 6.
  H93/H65 (0.65.814): WIEDER TESTEN – die Sperre "nicht mit zwei Ware-Zielen" unten ist aufgehoben. ZWEI Ware-Ziele (z. B. Leinen- und Wollstoff), Treffer A, Klick -> "Server
