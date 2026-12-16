@@ -1,3 +1,12 @@
+H89 (HOCH – Nutzer 16.12. 19:25 über den Prüfer: "der Sniper läuft grundsätzlich nicht gut, das Kaufen ist schwierig … die ganze Funktion"; "mit dem Mausrad SCHNELL kaufen,
+ schnell drehen = mehrere Käufe hintereinander, gewollt, nicht einschränken") SNIPER ALS GANZES: Briefing berichte/Supervisor/2026-12-16-1935-sniper-briefing-pruefer.md (Soll-Ablauf
+ aus den Entscheiden). Belegt: Diag SERVER-BEREIT 15.12. 17:26–17:28: 3–5 Klicks je Kauf ("Server bereit nach 0.4–3.0 s", "vorher Sniper-Kauf/-Suche vor 0.1–0.4 s").
+ Auftrag: (1) Messung je Kauf (immer, ohne Entwicklermodus): Treffer->erste Raste, Raste->Kauf, Zahl "nicht bereit", verlorene Rasten. (2) "nicht bereit" so weit wie möglich
+ vermeiden: Rasten während "nicht bereit" nicht verwerfen, sondern EINE Kaufabsicht merken und ausführen, sobald bereit (innerhalb BTN_HOLD_MAX, nur für das angezeigte Item,
+ Sn:PriceOK unverändert) – nur wenn das Spiel einen Kauf ohne neue Eingabe erlaubt; sonst belegen, warum nicht, und Anzeige "bereit in …" zeigen. Keine Sniper-Suche zwischen zwei
+ Rasten desselben Treffers. (3) Einzel-Auktionen: schnelle Rasten = je Raste ein Kauf, keine Raste geht verloren, kein Ziel-Wechsel während gedreht wird. (4) Sollwerte zur Abnahme
+ (Vorschlag Supervisor): Treffer->Kauf ≤ 1 s ab erster Raste, ≤ 1 "nicht bereit" je Kauf. Zuerst H83/H84 (Vertrauen in Anzeige/Chat), dann H89. Gegenprobe 810 mit Messwerten.
+
 >>> H89 (HOCH, SPIELER-MELDUNG – Reihenfolge: nach H83 (Gold-Sicherheit), vor H84–H88; Supervisor 16.12. 19:16, Sicherheits-Wecker) – Handel mit Spielern erscheint nicht im Verlauf <<<
  Quelle: CurseForge-Kommentar 47 (Spieler C, 16.12. 15:37 UTC, Bericht berichte/Supervisor/2026-12-16-1845-curseforge-meldungen.txt): hat 4 Taschen per
  Handelsfenster verkauft und Gold bekommen, findet im Ledger-Reiter "History" keine Zeile. Wir hatten ihm am 12.12. öffentlich zugesagt: Handel wird im Ledger
