@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 00:40 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS Plan H94 (Bericht 0020, Sniper-Fingerabdruck Restlücken) frei, Umsetzung erst nach den Messdaten H89 (3); Kaufweg unverändert, a2 verzögert nur Chat/Zähler. Einzelheiten offen-ahsentinel.txt.
 - 00:19 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS Plan H92 (Bericht 0003) frei – Entzauber-Schnäppchen im Einkauf sofort aus dem Vollscan (gleiche Funktion wie Markt › Entzaubern, ohne AHledger); Kauf nur nach Live-Suche, PriceOK/Max/Budget unverändert. Plan H85 (Bericht 0014): nur Schritt 3 (Messung MW-SPRUNG) frei; 1)+2) neuer Plan mit Messzahlen, Referenz nur eigene Daten. Auflagen in offen-ahsentinel.txt oben.
 
 ## 16.12.2026

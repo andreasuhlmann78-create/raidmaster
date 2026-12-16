@@ -1,3 +1,36 @@
+PRÜFUNG 0.65.831–0.65.833 (Supervisor 17.12. 00:40, Wecker) – 831 (H85 Schritt 3 Messung MW-SPRUNG) ANGENOMMEN MIT BEFUND H103 NIEDRIG, 832 (H100) ANGENOMMEN MIT
+ BEFUND H104 NIEDRIG (Verdacht, zu messen), 833 (H101) ANGENOMMEN.
+ Geprüft: Zip md5 831 f171d707, 832 e1b87cc2, 833 efbc764a = Berichte (830 = 688b4a5c aus Git). addon_check 831/832/833 OK (kein FEHLER).
+ cmp = Berichte: 831 AHAnalyzerPro (2606–2620 + Version), Diag (NODEV_ORDER + "MW-SPRUNG"), toc, CHANGELOG EN/DE; 832 Ledger (1477–1487, Le.SALE_TOL_S), Version, toc,
+  CHANGELOG; 833 AHAnalyzerPro (2899 Text + Version), 10 Locale-Dateien (je 1 Zeile ersetzt), toc, CHANGELOG.
+  Sniper/Buy/Seller/Books/Watcher in allen drei Versionen unverändert; Sn:PriceOK unberührt. Kein Kaufweg berührt.
+ 831 Diff gelesen: nur Messung – Bedingung v > 3 × allMed oder 3 × v < allMed, m ≥ 3, nicht bei perPrice, nur bei Neurechnung (vor MvSetCache); allMed = ungewichteter
+  Median (2570, dieselbe Schleife); Rückgabewert v unverändert ✓. Je Item 1×/Sitzung, ≤ 20/Sitzung, nicht in der Testroutine, nur ItemID (keine Namen) ✓ = Freigabe 00:19.
+H103 (NIEDRIG, aus 0.65.831, im Code belegt): Ziel der Messung ist "wie oft würde die 3-fach-Regel greifen". Die NODEV-Ablage hält je Art aber nur D.KEEP_N = 10 Zeilen
+ (Diag 28/79, neueste zuerst, über Sitzungen hinweg) – von bis zu 20 Zeilen je Sitzung kommen höchstens 10 im Upload an, die Zählung wird abgeschnitten.
+ Auftrag: zusätzlich eine Summenzeile je Sitzung (z. B. "MW-SPRUNG-SUMME geprüft n · Sprünge k · max. Faktor f", eigene NODEV-Art, eine Zeile, beim Ausloggen bzw.
+ nach der 20. Meldung aktualisiert) ODER KEEP_N für MW-SPRUNG auf 20 – belegen, welche Variante die volle Zahl liefert. Test: 25 Sprung-Items -> Upload zeigt 25 (bzw. Summe 25).
+ 832 Diff gelesen: Paarung p.t ≤ st ≤ p.t + hours × 3600 + 3600; ohne hours paaren wie bisher, zählen nicht (Zählschleife nur mit h) ✓. Nachbau des Supervisors (5 Runden)
+  ergibt mit dieser Bedingung 2 Std. 0/5, 24 Std. 5/5 ✓ (Bericht: Gegenprobe 831 3/5 und 2/5 = Zahlen der Prüfung). Ankunftszeit "arrived" aus daysLeft (Ledger 172) ✓.
+H104 (NIEDRIG, Verdacht, zu messen, aus 0.65.832): Le:SaleTime zieht bei Post-Verkäufen pauschal 1 Std. ab (Ledger 2046). Ist die Auktions-Post in Forever schneller
+ (Zweitquelle: 2 oder 60 Min., nie gemessen; Auftrag H100 verlangte "belegen" – Bericht stützt sich nur auf die Zweitquelle), liegt st bis 58 Min. VOR dem echten Verkauf.
+ Ein Verkauf in der ersten Stunde nach dem Einstellen hat dann st < p.t -> die untere Grenze p.t ≤ st verwirft ihn, die Einstellung zählt als nicht verkauft. Das trifft
+ gerade 2 Std. (bis zur Hälfte der Laufzeit) -> 2-Std.-Chance zu niedrig, Formel neigt zu 24 Std. (Einzahlung). Beispiel: Einstellung 0:00 (2 Std.), Verkauf 0:30,
+ Post 0:32 -> st = −0:28 < 0:00 -> 2 Std. 0/1 statt 1/1.
+ Auftrag: (1) Messen: Zeit der Systemmeldung "Käufer gefunden" (sofort beim Verkauf) gegen "arrived" der Rechnung, NODEV-Zeile "POST-VERZUG Sek. …" (ohne Namen,
+ ≤ 20) -> Lieferzeit belegen, in wirtschaft-forever.md eintragen lassen. (2) Bis dahin die untere Grenze bei src "mail" um dieselbe Unsicherheit öffnen (p.t ≤ st + 3600),
+ Paarung weiter älteste deckende Einstellung zuerst. Test: obiger Fall -> 2 Std. 1/1; Nachbau H100 bleibt 0/5 und 5/5; s832 grün.
+ 833 Diff gelesen: Text ohne Fachwort/Prozent, Argumente h24.sold, h24.n (h24 im Gültigkeitsbereich 2886, nur bei n ≥ CHANCE_MIN_N) ✓; alter Schlüssel in allen 10 Dateien
+  entfernt, neuer genau 1×; ko/zh sinngleich, Reihenfolge verkauft zuerst ✓ (de = Schlüssel). H101 erledigt.
+FREIGABE SUPERVISOR 17.12. 00:40 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): PLAN H94 (Bericht 0020) -> FREI, Umsetzung wie
+ im Plan ERST NACH den Messdaten H89 (3) (SNIPER-KAUF/FREMD aus dem nächsten Upload), NIEDRIG.
+ Geprüft: Sniper.lua 833 1667–1692 (SIG_ITEMS 6 fest, RememberSig merkt jede Antwort, ForeignSig 120 s) – Lücken (a) und (b) im Code bestätigt; Plan entspricht H94.
+ Auflagen: (1) Kaufweg unverändert (Buy/PriceOK/Max/Budget, Kauf nur über Server-Daten) – a2 verzögert nur Chat/Zähler, nie den Kauf; Test "Gold-Abstimmung 0".
+ (2) SIG_ITEMS dynamisch mit fester Obergrenze (z. B. ≤ 24) und Bereinigung nach READ_IDS_S – Speicher belegen. (3) Diag "nicht gemerkt"/"verworfen" ohne Namen,
+ ≤ 20 je Sitzung. (4) Ein verpasster Treffer darf höchstens EINE Antwort lang dauern (Test). (5) Ganzer Sniper-Satz + H40/H83-Tests grün, Gegenprobe 833.
+ Keine neuen Spieltest-Berichte, keine FRAGE AN SUPERVISOR in 0019–0032; "Offen beim Nutzer" im AHS-Stand (AHledgerAPI-Werte speichern, Archiv-Ort) unverändert
+ -> WARTET AUF NUTZER (wie bisher). Spieltest 831–833 eingetragen. AHS still: nein (letzter Commit 00:32).
+
 PRÜFUNG 0.65.827–0.65.830 (Supervisor 17.12. 00:19, Sicherheits-Wecker; Haupt-Wecker hatte 827–830 nicht geprüft) – 827 (H87 Teil 2 V1) ANGENOMMEN,
  828 (H87 Teil 2 V2) BEFUND H100 MITTEL + H101 NIEDRIG, 829 (H99) ANGENOMMEN MIT BEFUND H102 NIEDRIG, 830 (H88 (e)) ANGENOMMEN.
  Geprüft: Zip md5 827 579ab41a, 828 7e7b0a8b, 829 143b00bf, 830 688b4a5c = Berichte. addon_check 827/828/829/830 OK (kein FEHLER).

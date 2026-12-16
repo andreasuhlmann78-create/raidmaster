@@ -1,3 +1,9 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.831–0.65.833 (Supervisor 17.12. 00:40, Code geprüft):
+ H100 (0.65.832): Die Verkaufschancen je Laufzeit sind jetzt richtig zugeordnet – der Hinweis oben "Bild machen … bitte nicht melden" gilt nicht mehr. Zeigt Verkaufen
+  "lohnt sich: +…" oder "24 Std. kostet … lohnt nicht": Bild machen und melden, ob es zu deiner Erfahrung mit der Ware passt.
+ H101 (0.65.833): der Text heisst jetzt "… (24 Std. verkauft sich in x von y Fällen)" – kein Prozent mehr.
+ H85 (0.65.831, nur Messung): nichts zu tun – nach dem Spielen /reload + Upload (Messzeilen MW-SPRUNG).
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.827–0.65.830 (Supervisor 17.12. 00:19, Code geprüft):
  H87 Teil 2 (0.65.827/828): Ware verkaufen, wenn AHSentinel "abwesend" erwartet (Laufzeit 24 Std. vorgewählt): Hinweis nennt "Einzahlung … statt … – bei Rücklauf
   verloren". Zeigt er "lohnt sich: +…" oder "24 Std. kostet … lohnt nicht": Bild machen – die Verkaufschancen sind noch falsch zugeordnet (H100), bitte nicht melden.
