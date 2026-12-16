@@ -1,0 +1,17 @@
+AHSentinel 0.65.798 – H72 (c) BUCHHALTUNG: KOPF-UNTERZEILE ENDET VOR DEM GOLDMÜNZEN-BILD, "GOLD UNTERWEGS" IM TOOLTIP – umgesetzt, zur Prüfung
+Zeit 09:02 (Europe/Zurich, 2026-12-16). Auf 0.65.797 aufgebaut. Zip md5 bebd06be. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 797: UI_Ledger.lua (Kachel "Gewinn realisiert" + Refresh), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (belegt): UI:Card (UI_Main 768–797) verankert f.sub nur mit BOTTOMLEFT (12, 8) – ohne rechte Grenze; das Symbol f.icon liegt rechts (RIGHT −10, 40×40).
+ Die Kachel ist so breit wie der Reiter (p:LayoutCards, UI_Ledger 712–723). Eine lange Unterzeile (Verkauft · Eingesetzt · Gebühren · Ausbeute · Herkunft unbekannt ·
+ "n Stück verkauft, Gold unterwegs x" aus H25 c/H64) lief deshalb unter das Bild und wurde am Rand abgeschnitten. Der Tooltip (OnEnter, UI_Ledger 123–132) zeigt nur
+ p:ProfitTooltip (Erlös, Eingesetzt, Gebühren, Ausbeute, Gewinn, Rendite) – "Gold unterwegs" und "Herkunft unbekannt" fehlten dort.
+ÄNDERUNG (nur UI_Ledger, nur diese Kachel; UI:Card unverändert, andere Kacheln im Addon unberührt):
+ - c.sub zusätzlich RIGHT an c.icon LEFT −6, links ausgerichtet, eine Zeile (SetWordWrap false, SetMaxLines 1) -> endet vor dem Bild, Rest mit "…" (Spiel).
+ - Refresh sammelt p.subExtra: "Gold unterwegs" (always) und "Herkunft unbekannt". OnEnter: "Gold unterwegs" immer; "Herkunft unbekannt" nur, wenn die Unterzeile
+   abgeschnitten ist (FontString:IsTruncated) – BH3-a (keine Zeile "ohne Einkauf" im Tooltip, wenn sie im Kopf steht) bleibt so gewahrt. Alle anderen Teile der
+   Unterzeile stehen schon in den ProfitTooltip-Zeilen. ProfitTooltip selbst unverändert (BH-TT1 "genau die Zahlen im Kopf", TestRoutine).
+AUFRUFER: p:Refresh (Reiter Buchhaltung, ui-refresh) setzt sub/subExtra; OnEnter der Kachel liest sie. Reine Anzeige, keine Rechnung geändert.
+TESTS: NEU s798_buchhaltung_kopf_tooltip (274 Stück verkauft, Gold unterwegs; Kopf nennt es, Tooltip nennt es; UI_REAL: Unterzeile hat Breite und endet vor dem Bild;
+ grosser Kopf in Kachel 300 px -> abgeschnitten -> Tooltip auch "Herkunft unbekannt"): 798 PASS 8/8 mit UI_REAL, 4/4 ohne, 12/12 Sprachen; Gegenprobe 797 FAIL 5/8.
+ Buchhaltung l755/l750/l766/l751 + s781 167/167; Gold buytests 56/56.
+NÄCHSTER PUNKT: H72 (d) Einkauf "gefiltert: … ausgeblendet" nach "Alle", dann (e), (f), H73.
