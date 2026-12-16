@@ -1,3 +1,18 @@
+ERGÄNZUNG ZUR PRÜFUNG 0.65.811–0.65.813 (Supervisor 16.12. 21:01, Sicherheits-Wecker) – KEINE Doppelprüfung: Wecker 20:55 hat 811–813 schon geprüft (H93 = H65-Regression,
+ Freigabe parallele Einzelkäufe). Die unabhängige Prüfung hier bestätigt das (s786: 810/811 PASS, 812/813 FAIL 4; 813 mit RASTE_KEEP_S = 0 -> PASS, mit ITEM_PARALLEL = 1 ->
+ FAIL; Sniper/Gold-Teilmenge 813 99/100, rot nur s786). Zwei Punkte fehlten in der Prüfung 20:55:
+H94 (NIEDRIG, nach H93/H89 – Restlücken H83, aus dem Code 811 belegt, im Spiel Verdacht, zu messen): (a) Kommt die falsch zugeordnete Antwort von einem Item, das in den
+ letzten 120 s noch KEINE saubere Antwort hatte (erste Runde nach dem Öffnen des AH, oder mehr Ware-Ziele als SIG_ITEMS = 6), greift der Fingerabdruck nicht -> der fremde
+ Treffer wird wie in 810 gezeigt, gezählt und im Chat gemeldet. (b) Diese falsche Antwort wird dabei als "saubere" Antwort des falschen Items gemerkt (RememberSig) -> die
+ ECHTEN Antworten des anderen Items gelten danach als fremd, bis das falsche Item wieder sauber gelesen wird (≤ 120 s): verpasste Treffer, nie ein falscher Kauf.
+ Auftrag: Plan zuerst (z. B. SIG_ITEMS ≥ Zahl der Ware-Ziele; eine Antwort, deren Zeilen zu KEINEM gemerkten Item passen, aber kurz nach einem Ziel-Wechsel kommt, erst
+ merken, wenn das vorige Item seine eigene Antwort hatte). Test (a)+(b) mit Gegenprobe 813.
+H95 (MITTEL, zu H90/H89 – Entscheid Nutzer 19:25 "schnell drehen = mehrere Käufe, nicht einschränken") RASTEN UNTER 0,3 s GEHEN STILL VERLOREN: PRESS_DEBOUNCE 0,3 s
+ (Sniper 45; OnTriggerInner, 813 Zeile 4478 "return false, nil, true") übergeht jede Raste, die weniger als 0,3 s nach der vorigen kommt, ohne Meldung und ohne Zählung.
+ Schnelles Drehen liefert mehrere Rasten je 0,1 s -> höchstens ~3 Käufe/s, der Rest verfällt. Der Grund im Bericht 812 ("ein Rad-Ruck liefert mehrere Ereignisse") ist
+ nicht belegt -> Verdacht, zu messen: Abstand der Rad-Ereignisse je Raste ins Protokoll (ohne Entwicklermodus, zu H89 (1)); dann die Sperre für Einzel-Auktionen nur so
+ lang, wie die Messung verlangt (Doppelkauf desselben Angebots verhindert schon SentState/PlanNext). Jede übergangene Raste zählen. Test mit Gegenprobe 813.
+
 PRÜFUNG 0.65.811–0.65.813 (Supervisor 16.12. 20:55, Wecker) – 811 (H83) ANGENOMMEN, kein Befund. 812 (H90) ANGENOMMEN MIT BEFUND HOCH H93 (H65 wieder kaputt).
  813 (H84) ANGENOMMEN, kein Befund (trägt H93 aus 812 mit).
  Geprüft: Zip md5 811 4ffecdac, 812 f0532395, 813 8a7a4b39 = Berichte. addon_check 811/812/813 OK MIT Lua-Syntax (lupa). cmp: 811 gegen 810 nur Sniper, AHAnalyzerPro
