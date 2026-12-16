@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 04:42 AHSentinel "kleine KI": noch nicht bauen. Zuerst Daten dauerhaft sichern (DATEN-ARCHIV1) und lernende Statistik weiter; KI später (Richtwert ≥ 2000 abgeschlossene Verkäufe, nur wenn im Test nachweislich besser). Nutzer: "Ja".
+
 - 04:39 AHSentinel W4: "W4 ja" – Blizzard-Auktionsdaten (Retail/Progression eu+us, verdichtet, Messung 05.12.: ~191 KB gzip) werden im Addon mitgeliefert. Offene Fragen F1–F4 (API-Bedingungen, u. a. 30-Tage-Frist bei öffentlichen Zips) = bekanntes Risiko, vom Nutzer getragen (vgl. 04.12. 20:25).
 
 - 04:38 F2-LUECKE1 freigegeben: "kann so gebaut werden".

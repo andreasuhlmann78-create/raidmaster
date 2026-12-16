@@ -1,3 +1,12 @@
+FREIGABE NUTZER 16.12. 04:42: DATEN-ARCHIV1 (HOCH für den Masterplan, vor der "kleinen KI"; Reihenfolge: nach F2-LUECKE1, vor W4-BAU).
+ Befund Supervisor (Daten 15.12. 18:19): ledger.entries = 5000 (voll, ab 09.11.), deLog = 2000 (voll, ab 21.11.), books.log 14625 (ab 14.11.); im Daten-Repo nur 7 Tagesstände
+ (DU6) -> ältere Käufe/Verkäufe/Entzauberungen gehen verloren. Nur 426 Verkäufe gegen 4014 Käufe im Ledger.
+ Auftrag: (1) PLAN als Bericht: wie jeder Eintrag (ledger, books.log, deLog, Sniper-/Verkaufs-Ergebnisse) dauerhaft ausserhalb der SavedVariables erhalten bleibt,
+ ohne Doppelte (Schlüssel z. B. aid/t/id), ohne Namen (Figuren/Spieler entfernen oder hashen), gepackt, mit Grössenrechnung für 1 Jahr. Wer baut was (Addon: nur
+ sauberes Format/IDs; Archiv-Lauf ausserhalb des Spiels: Uploader = RaidMaster-Projekt bzw. Workflow) – andere Projekte nur über Supervisor beauftragen. Braucht es ein
+ neues privates Repo: als "Offen beim Nutzer" melden (Repos erstellt der Nutzer). (2) Im Addon nichts verlieren, bis das Archiv läuft: prüfen, ob Kappungen ohne
+ Leistungsverlust angehoben werden können (Messung SavedVariables-Grösse/Ladezeit). Keine Rohdaten/Namen ins öffentliche Repo. Supervisor prüft den Plan vor dem Bau.
+
 FREIGABE NUTZER 16.12. 04:39: W4 JA – Blizzard-Auktionsdaten mitliefern (Grundlage: markt-strategie.md "W4 GEMESSEN" 05.12., berichte/Discord/2026-12-04-2014-w4-messen.txt).
  Auftrag W4-BAU (nach F2-LUECKE1): Plan zuerst als Bericht (Quelle/Abruf ausserhalb des Spiels, Format im Zip, Grösse ≤ 200 KB, Alter je Datensatz mitliefern und
  anzeigen, Aktualisierung je Version, eigene/AHledger-Daten haben Vorrang, Leistung beim Laden). Risiko F2 (30-Tage-Frist): Daten mit Erstellzeit, im Spiel nach
