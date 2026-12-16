@@ -428,16 +428,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Un'Goro-Krater (1449)
 
-- Wegstücke 93, Knoten 425, zusammenhängende Teile 32
+- Wegstücke 97, Knoten 484, zusammenhängende Teile 33
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 167 Knoten, Bereich 42–75 / 4–33
-  - Teil 2: 54 Knoten, Bereich 39–53 / 56–68
-  - Teil 3: 22 Knoten, Bereich 41–52 / 35–38
-  - Teil 4: 17 Knoten, Bereich 59–64 / 21–29
-  - Teil 5: 16 Knoten, Bereich 53–57 / 31–35
-  - Teil 6: 15 Knoten, Bereich 56–60 / 35–37
-  - Teil 7: 14 Knoten, Bereich 54–60 / 72–77
-  - Teil 8: 11 Knoten, Bereich 37–40 / 24–28
+  - Teil 2: 60 Knoten, Bereich 74–76 / 36–67
+  - Teil 3: 54 Knoten, Bereich 39–53 / 56–68
+  - Teil 4: 22 Knoten, Bereich 41–52 / 35–38
+  - Teil 5: 17 Knoten, Bereich 59–64 / 21–29
+  - Teil 6: 16 Knoten, Bereich 53–57 / 31–35
+  - Teil 7: 15 Knoten, Bereich 56–60 / 35–37
+  - Teil 8: 14 Knoten, Bereich 54–60 / 72–77
 
 ## Moonglade (1450)
 
