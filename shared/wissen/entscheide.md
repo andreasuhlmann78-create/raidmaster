@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 23:24 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS Plan H87 Teil 2 Laufzeit 24 Std. (Bericht 2312) frei – V1 Text "bei Rücklauf verloren", V2 Entscheidung nach Formel Nutzen/Kosten nur mit eigenen Daten (n ≥ 5 je Laufzeit), sonst Rhythmus. Auflagen in offen-ahsentinel.txt oben.
 - 21:48 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS Plan H89 Handel (Bericht 2125) – Mitspieler-Name beim Handel im SV speichern frei (wie Ledger "Mitspieler" bei AH-Buchungen; nur privates Daten-Repo); nie in Diag/Berichten/Tests/announce. Plan angenommen mit Auflagen. offen-ahsentinel.txt oben.
 - 20:55 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS 0.65.812 bis 4 parallele Einzelkäufe statt "einer zur Zeit" (GSL1-1 (c)) frei – folgt aus Entscheid 19:25/19:36; Menge/Budget zählen offene Käufe, PriceOK unverändert; Rückfall ParallelPoor. Auflagen H93 (b), buyStat im Upload. offen-ahsentinel.txt oben.
 - 19:48 AHSentinel H92: Entzauber-Items im Einkauf (Option Entzaubern) sollen so schnell kommen wie in Markt › Entzaubern – Art der Suche wie im Excel-Tool des Nutzers (Rangliste aus vorhandenen Scan-Daten), nicht AHledger-Preise. Nach den Sniper-Punkten.

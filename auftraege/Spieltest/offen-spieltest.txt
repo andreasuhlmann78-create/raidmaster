@@ -1,3 +1,9 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.822–0.65.823 (Supervisor 16.12. 23:24, Code geprüft):
+ H91 (0.65.822, nur Messung): ganz normal ins Sniper-Formular tippen (Item, Menge, Preise). Öffnet sich dabei ein Spiel-Fenster (PvP, Ruf, Gruppensuche …): Uhrzeit und
+  welches Feld notieren, danach /reload + Upload (Messzeile SNIPER-FOKUS zeigt, warum das Feld den Fokus verlor).
+ H96 (0.65.823): Sniper-Formular – Ziel A anklicken, dasselbe Item A nochmal wählen, dann Item B -> B zeigt seine gemerkten Werte (oder leer), nie die von A.
+  Nur die Seltenheit ändern und dann ein anderes Item wählen -> die gewählte Seltenheit bleibt. (Ersetzt "Bekannte Lücke (H96)" unten.)
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.820–0.65.821 (Supervisor 16.12. 22:55, Code geprüft):
  H89 Handel (a)+(c) (0.65.820): Buchhaltung › Verlauf – nach einem Handel mit einem Mitspieler steht die Zeile dort mit Quelle "Handel" (Mitspieler in der Spalte, nur
   lokal); Info-Zeile "x Buchungen (davon y Handel/von Hand)". Summen oben gleich wie vor dem Handel + Handelsbetrag. Tooltip am Knopf Verlauf lesen. Keine Namen notieren.

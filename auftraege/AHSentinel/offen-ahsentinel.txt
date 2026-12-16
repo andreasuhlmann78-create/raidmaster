@@ -1,3 +1,32 @@
+PRÜFUNG 0.65.822–0.65.823 (Supervisor 16.12. 23:24, Wecker) – 822 (H91 Messung Fokus) ANGENOMMEN, 823 (H96 a–c) ANGENOMMEN. Kein Befund; H97 NIEDRIG (Test-Werkzeug).
+ Keine Doppelprüfung: 817–821 hat der Sicherheits-Wecker 22:52/22:55 geprüft. Eigene Läufe dieses Weckers auf 817–820 bestätigen dessen Ergebnis (s817/s812/s42/s819/s820
+  mit Gegenprobe wie dort; Sniper-Satz 820 249/249; Buchhaltung/Handel/Ledger-Namen auf 820 52 + 2 Paare einzeln PASS).
+ Geprüft: Zip md5 822 df24eaf4, 823 cbd219bc = Berichte. addon_check 822/823 OK; luac5.1 -p alle .lua OK. cmp = Berichte: 822 UI_Sniper (1041–1086), Diag (NODEV-Liste
+  + "SNIPER-FOKUS"), AHAnalyzerPro/toc, CHANGELOG EN/DE; 823 nur UI_Sniper, AHAnalyzerPro/toc, CHANGELOG EN/DE. Sniper.lua 823 = 818, Buy/Seller/Books/Watcher 823 = 821
+  (cmp) -> Kaufweg nicht berührt, Sn:PriceOK unverändert (313).
+ Eigene Sim-Läufe (lua5.1, UI_REAL=1, Zips aus announce/): s822_fokus_messung 821 FAIL 3 / 822 PASS 7/7 · s823_formular_gleiches_item 822 FAIL 3 / 823 PASS 7/7 ·
+  s817_formular_wechsel_item 823 PASS 11/11. GANZER SNIPER-SATZ: 822 (Liste 251) 250 BESTANDEN, 0 FEHLGESCHLAGEN; 823 (Liste 252, s511 _a statt _b) 253 BESTANDEN,
+  0 FEHLGESCHLAGEN (252 + s511_b als Partner von _a = 253, Zahl geht auf; = Bericht).
+ 822 (Diff gelesen): nur Messung. pre() hängt die Marke VOR die bestehenden Enter/Esc/Tab/OnClick-Handler (alle SetScript dieser Felder stehen vorher, UI_Sniper 276/278,
+  UI_Main 511/512 – keiner wird später ersetzt, die Marke geht nicht verloren). Zeile SNIPER-FOKUS nur bei Fokus-Verlust > 0,3 s nach Taste/Knopf, ohne Maustaste,
+  höchstens 1× je 10 s (Zeitlimit). Inhalt: Feldart, Zeiten, Frame-Name des Fokus – keine Spieler-/Itemnamen. p.Layout umhüllt und ruft das Original; A:On hängt an.
+  Ursache H91 richtig als Verdacht markiert -> Upload nach dem nächsten Spieltest auswerten (SNIPER-FOKUS, "Fenster sichtbar").
+ 823 (Diff gelesen): (a) gleiches Item -> autoFill bleibt (763); hat der Spieler inzwischen Werte geändert, greift der Vergleich nicht -> seine Werte bleiben. (b) filterSig
+  = iLvl/Stufe + sortierte Seltenheit (GetSet, pcall) in autoFill und Vergleich. (c) Liste korrigiert. H96 umgesetzt.
+H97 (NIEDRIG, Test-Werkzeug, im Lauf belegt): tests/wowsim/tools/par_plan.py FOLLOW (83–85) kennt die neuen Paare s807_ledger_alte_clients_b und s820_handel_mitspieler_b
+ nicht -> run_par.sh startet sie ohne ihren _a-Partner (eigener SIM_TMP) -> falsch rot (Lauf auf 820: 52 BESTANDEN, 2 FEHLGESCHLAGEN genau diese beiden; nacheinander mit
+ _a beide PASS). Auftrag: beide in FOLLOW aufnehmen; Regel: jedes neue *_b/_c-Szenario gleich dort eintragen (sonst verdeckt ein falsches Rot ein echtes).
+FREIGABE SUPERVISOR 16.12. 23:24 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): PLAN H87 TEIL 2 (Bericht 2312) -> FREI, V1 dann V2.
+ Geprüft: Formel = Korrektur Supervisor 22:55; Rechenbeispiele nachgerechnet: (1) 0,40 × 174 = 69,6c > 90 × 0,5 − 7 × 0,9 = 45 − 6,3 = 38,7c -> 24 Std. ✓ (2) 0,20 × 174
+ = 34,8c < 63 − 6,3 = 56,7c -> 2 Std. ✓ (3) 0 < 45 − 3,5 = 41,5c -> 2 Std. ✓ (4) 0,30 × 200000 = 60000c = 6g > Kosten ✓. Code 823: A:RhythmDuration (AHAnalyzerPro 2848 ff.)
+ wählt heute nur nach Rhythmus; Ledger-Einträge tragen hours (Ledger 1392 ff., Le:SellSpeed) -> Datengrundlage vorhanden. wirtschaft-forever.md (Einzahlung kommt beim
+ Verkauf zurück) und entscheide.md (keine Fach-Texte in Tooltips, 08:43/08:44: "bei Rücklauf verloren" ist verständlich) eingehalten. Kein Gold-/Kaufweg berührt.
+ Auflagen: (1) Formel nur im Fall "abwesend" (heute Stufe 3); spielt der Spieler noch ≥ 2 Std., bleibt 2 Std. wie bisher. (2) Chancen je Item UND je Laufzeit aus eigenen
+ Einstellungen, n ≥ 5 je Laufzeit, sonst Rhythmus wie bisher (Fall 5). Noch laufende Auktionen nicht als Ablauf zählen. (3) Tests: Fälle 1–5 mit Gegenprobe + Gleichstand
+ -> 2 Std. (4) Text nennt Zahlen, keine Fachwörter ("Chance" als "verkauft sich in x von y Fällen").
+ Spieltest 822–823 eingetragen. Keine neuen Spieltest-Berichte. Keine weitere FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein
+ (letzter Commit 23:18). 0.65.824 (H88 c) folgt im nächsten Wecker.
+
 PRÜFUNG 0.65.820–0.65.821 (Supervisor 16.12. 22:55, Sicherheits-Wecker) – 820 (H89 Handel (a)+(c)) ANGENOMMEN, 821 (H87 Teil 1) ANGENOMMEN; H87 Teil 2 (24 Std.)
  PLAN ZURÜCK MIT KORREKTUR (unten). Kein neuer Befund ausser Hinweisen.
  Geprüft: Zip md5 820 9957a595, 821 518e12e4 = Berichte. addon_check 821 OK; luac5.1 -p alle .lua 820/821 OK. cmp = Berichte: 820 UI_Ledger, Books (TradeShow + 2 Log-
