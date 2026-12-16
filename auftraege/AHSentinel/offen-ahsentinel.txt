@@ -1,3 +1,37 @@
+PRÜFUNG 0.65.803–0.65.804 (Supervisor 16.12. 10:44, Wecker) – 803 (H71 Schritt 2: gekürzte Entzauber-Teile verdichtet, Kürzen als Aufgabe) und 804 (H77 Merker
+ deLogCut nur aus der ersten Prüfung) ANGENOMMEN. Befund MITTEL (H78, Verdichten über zwei Kürzungen) und NIEDRIG (H79). H77 umgesetzt; H71 Schritt 2 umgesetzt bis auf H78.
+ Geprüft: Zip md5 803 e5dceef9, 804 dac9d5c5 = Berichte (Vorversion 802 c2fa1369). addon_check 804 OK MIT Lua-Syntax (lupa); 803 nur "niedriger als 804" (erwartet),
+ seine geänderten Ledger/UI_Ledger/Locale-Dateien sind in 804 unverändert enthalten. cmp: 803 nur Disenchant, Ledger, UI_Ledger, Locale + 9 Übersetzungen, AHAnalyzerPro
+ (Version), toc, CHANGELOG EN/DE; 804 nur Disenchant, TestRoutine, AHAnalyzerPro (Version), toc, CHANGELOG EN/DE – wie in den Berichten.
+ Kaufweg: Sniper/Buy/Seller/Books/Watcher.lua 804 = 802 (cmp) -> Sn:PriceOK und Kaufweg unberührt.
+ 803: D:Condense zählt je entferntem Teil in Stunden-Eimer (n/spent/ps bzw. o/os, Beute-Muster "id:menge"); Le:DisenchantReport bewertet die Muster je Teil über
+  DisenchantLootValue × Anzahl (gleiche Rundung je Teil -> gleiche Summe) – Zuordnung der Kosten gleich wie im Bericht (paid, sonst Buchung "de" ±5 s, Reihenfolge).
+  TrimLog: Verdichten über A:PCall; Fehler -> nicht kürzen (Diag DE-KUERZEN) – nichts geht verloren. Nach der Abgabe n = #dl neu gelesen: dl[i] = dl[i+drop] für
+  i 1..n−drop, danach n..n−drop+1 = nil -> während der Aufgabe dazugekommene Teile bleiben. A.db.deLog ersetzt -> nichts gekürzt. Aufgabe "de:kuerzen": A:Job entfernt nur
+  nicht begonnene gleichnamige; RunJobs führt immer A.jobs[1] aus, "de:kuerzen" wird nie aufgeschoben (nicht in QUIET_JOBS/Scan/TR) -> eine zweite, während der Abgabe
+  eingereihte Aufgabe läuft erst nach der ersten und findet ≤ 10500 Teile (Rückgabe 0) – kein doppeltes Verdichten (Code AHAnalyzerPro 649, 934–990 gelesen).
+  Abgabe je 1000 Buchungen / 100 Teile / 25 Eimer im Bericht. Hinweis 12 Sprachen, ein %d. Grenze Stunden-Eimer bei "7"/"30": einverstanden (nur > 333 Teile/Tag).
+ 804: LogCutT wendet die Altbestand-Regel nur bei der ersten Prüfung an (deLogCutChk), "if not dl" davor -> ohne Protokoll wird nichts gemerkt. TestRoutine T507 und
+  TR.DE_KEYS sichern deLogCutChk mit (Sandbox). Grenze (schon über 2000 gewachsen unter 802/803 = Merker bleibt): einverstanden.
+ Tests laut Berichten (s803 16/16 + 10/10, s804 7/7, je 12/12 Sprachen, Gegenprobe rot, Paar 803/784/717) – Hinweis, keine eigene Freigabe.
+ Qualität (20:52): gezielte Tests, Gold/Buchhaltung 274/275 mitgelaufen – eingehalten.
+ Spieltest 803–804 eingetragen. AHS still: nein (letzter Commit 10:36). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), keine FRAGE AN SUPERVISOR; WARTET AUF NUTZER
+ unverändert (AHledgerAPI-Werte speichern, DATEN-ARCHIV1 Ablage). Keine neuen Spieltest-Berichte.
+
+H78 (MITTEL, Buchhaltung) H71 Schritt 2: ab der ZWEITEN Kürzung stimmen die Summen nicht mehr. D:Condense (Disenchant 804 547–600, Zuordnung 568–581) beachtet die Buchungen der
+ VORIGEN Kürzung (A.db.deLogSumUsed) nicht – der Bericht (Ledger ~727) markiert sie als belegt, Condense nicht. Liegt die Grenze der ersten Kürzung in einer Kette
+ gleicher Items (Massen-Entzaubern, Abstand < 5 s, ohne e.paid – Normalfall laut AHS-BH-REN2), nimmt das erste Teil der zweiten Kürzung eine schon verdichtete Buchung
+ noch einmal; die Zuordnung verschiebt sich bis zum Ende der Kette, eigene Buchungen bleiben übrig. Nachbau der Logik (Python, 30 Teile alle 2 s, Einstand 10..39 je Teil,
+ Kürzung je 10): vorher ausgegeben 735, nach Kürzung 1 735, nach Kürzung 2 695 (−40); bei fehlender Ausweich-Buchung wird zudem aus "ohne Einkauf" ein bezahltes Teil.
+ s803 testet nur EINE Kürzung. Auftrag: Condense markiert vor der Zuordnung die Buchungen aus dem alten deLogSumUsed als belegt (gleich wie der Bericht) und übernimmt
+ nahe der neuen Grenze weiter nur die eigenen. Test: zwei (besser drei) Kürzungen nacheinander, Kette gleicher Items über jede Grenze, unterschiedlicher Einstand je Teil
+ -> Bericht "Seit Neustart" nach jeder Kürzung GLEICH (Teile, bezahlt, ausgegeben, ohne Einkauf, Gewinn); Gegenprobe 804 rot. Vor DATEN-ARCHIV1 ledger 20000.
+
+H79 (NIEDRIG, Buchhaltung) H77: nach einem Wechsel zurück auf einen alten Client (z. B. 0.65.717, CurseForge) kappt dieser deLog bei 2000 ohne Merker; deLogCutChk
+ ist schon true -> 804+ setzt den Merker danach nie (BK:OldIndex zählt Käufe vor der Grenze wieder als Bestand). Vorschlag: neben dem Merker den ältesten Zeitpunkt
+ merken (z. B. db.deLogFirst = dl[1].t, gesetzt von LogCutT/TrimLog); ist dl[1].t später als dieser Wert und hat TrimLog nicht gekürzt, hat ein alter Client gekürzt
+ -> Merker = dl[1].t. Test: 804 1999 Teile -> alter Client 2001 (kappt) -> neu -> Merker gesetzt; ohne Wechsel kein Merker. Nach H78; nur wenn klein, sonst begründen.
+
 PRÜFUNG 0.65.801–0.65.802 (Supervisor 16.12. 10:18, Sicherheits-Wecker) – 801 (H72 (f) Seltenheits-Auswahl: Klick fällt nicht mehr durch) und 802 (H71 /
  DATEN-ARCHIV1 (1) Schritt 1: deLog-Kappung 2000 -> 10000, Bericht in Portionen) ANGENOMMEN. Befund nur NIEDRIG (H77). H72 (a)–(f) damit umgesetzt; H71 Schritt 2 offen.
  Geprüft: Zip md5 801 9572c6bc, 802 c2fa1369 = Berichte (Vorversion 800 md5 0a760432). addon_check 802 OK MIT Lua-Syntax (lupa); 801 nur "niedriger als 802" (erwartet),
