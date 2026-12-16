@@ -1,0 +1,19 @@
+AHSentinel 0.65.821 – H87 EINSTELLEN-HINWEIS "HÄNDLER ZAHLT 1s50 – MEHR ALS HIER (1s74)" – Teil 1 umgesetzt, zur Prüfung; Teil 2 (24 Std.) Begründung + Vorschlag
+Zeit 22:44 (Europe/Zurich, 2026-12-16). Auf 0.65.820 aufgebaut. Zip md5 518e12e4. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 820: Seller.lua (VendorBeats 1350–1378, Serie 1694–1697), UI_Sell.lua (721), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (Code 820, belegt mit s821 auf 820): VendorBeats verglich Händler × Menge mit Erlös nach 5 % MINUS DIE GANZE Einzahlung ("WoW Forever: nie erstattet" – falsch, wirtschaft-
+ forever.md Z. 44 belegt: beim Verkauf kommt die Einzahlung zurück). UI_Sell zeigte aber "hier" = Erlös − ERWARTETER Verlust der Einzahlung (loss, 634/642). Bild Runde 6:
+ z. B. Erlös 1s85, Einzahlung 35c, erwarteter Verlust ~10c -> Vergleich 1s50 ≤ 1s50 "Händler mehr", Anzeige 1s75 -> Widerspruch. Dazu "≥" (gleich = "mehr").
+ÄNDERUNG: VendorBeats nimmt den erwarteten Verlust (loss vom Aufrufer; sonst wie UI_Sell: Forever Einzahlung × (ExpectedListings − 1), altes AH Quote-Formel), vergleicht ">",
+ gibt den verglichenen Netto-Wert als 3. Wert zurück. UI_Sell 721 übergibt loss (gleicher Wert wie die Anzeige). Serie (1694–1697) zeigt "hier" = dieser Netto-Wert statt Preis × Menge.
+ Folge Serie: Stücke, die bisher nur wegen der voll abgezogenen Einzahlung übersprungen wurden, werden jetzt eingestellt (Gewinn nach Gebühr und Risiko positiv gegenüber Händler).
+ Aufrufer: UI_Sell Hinweisliste (721), Seller Serie (BatchNext 1694), TestRoutine T981 (Einzahlung 0, unverändert grün).
+ Eigener Fehler unterwegs (vor dem Release gefunden): ExpectedListings liefert ohne Daten nil -> math.max-Fehler (s270d, s6_batch, smoke_all rot) -> abgesichert (tonumber … or 1).
+TESTS: s821_haendler_mehr_als_hier (1s50 < 1s75 -> kein Hinweis; 2s > 1s75 -> Hinweis, Wert 175; gleich -> nicht "mehr"; 1c mehr -> Hinweis; Serie ohne loss) 821 PASS 7/7,
+ Gegenprobe 820 FAIL 3. Ohne UI_REAL 1/1, 12 Sprachen 12/12. Alle Verkaufen-/Serie-Szenarien (113, A.Seller/clickTab sell/Batch) + s42 + s821: 115/115 BESTANDEN.
+TEIL 2 (Verdacht "24 Std. bei billiger Ware lohnt nicht") – Code gelesen, KEIN Code geändert: A:RhythmDuration (AHAnalyzerPro 2848–2872) wählt 24 Std. NUR nach dem Spielrhythmus
+ (Ende der Sitzung < 2 Std. -> "du bist voraussichtlich bis morgen weg"), ohne Gebühren abzuwägen; die Einzahlung beider Laufzeiten wird nur angezeigt. Rechnung zum Bild:
+ 24 Std. 90c gegen 2 Std. 7c (Einzahlung = Händlerpreis × Menge × 5 % je 2 Std., also ×12). Lohnt nur, wenn der erwartete Mehr-Erlös in der Abwesenheit > erwarteter Verlust der
+ Einzahlung (90c × Rücklauf-Wahrscheinlichkeit) ist; bei Ware mit hohem Händlerpreis im Verhältnis zum AH-Preis (Seidenstoff) oft NICHT.
+ Vorschlag (zur Freigabe): 24 Std. nur vorschlagen, wenn (Einzahlung 24 Std. − Einzahlung 2 Std.) × (1 − Verkaufschance 24 Std.) < 5 % des Netto-Erlöses; sonst 2 Std. mit Hinweis
+ "24 Std. kostet x – lohnt bei diesem Preis nicht". Messauftrag: Verkaufschance 24 Std. je Item aus SaleOutcome (Rücklauf-Quote) – noch zu klein für Ware.
