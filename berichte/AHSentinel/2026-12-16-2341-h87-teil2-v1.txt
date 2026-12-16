@@ -1,0 +1,8 @@
+AHSentinel 0.65.827 – H87 TEIL 2 V1: 24 STD. NENNT "BEI RÜCKLAUF VERLOREN" – umgesetzt, zur Prüfung (Plan 2318, Freigabe 23:24)
+Zeit 23:41 (Europe/Zurich, 2026-12-16). Auf 0.65.826 aufgebaut. Zip md5 579ab41a. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 826: AHAnalyzerPro.lua (A:RhythmDuration 2874–2877 + Version), 10 Locale-Dateien (1 neuer Text), toc, CHANGELOG EN/DE.
+ÄNDERUNG: Wahl unverändert nach Rhythmus (Auflage 1). Nur bei Stufe 3 (24 Std.) Text "Einzahlung %s statt %s – bei Rücklauf verloren"; Stufe 1 wie bisher.
+ Aufrufer: UI_Sell Laufzeit-Vorwahl (MR8), TestRoutine T805 (prüft den Anfang "Einzahlung … statt …" – bleibt grün, s42 PASS).
+TESTS: s827_laufzeit_einzahlung_text (abwesend -> 24 Std. mit Zusatz; spielt noch -> 2 Std. ohne Zusatz) 827 PASS 6/6, Gegenprobe 826 FAIL 1. 12 Sprachen 12/12.
+ Verkaufen-/Serie-Szenarien (113) + s42 + smoke_all + s827: 116/116 BESTANDEN.
+Nächste: V2 (Le:SellChanceByHours, n ≥ 5 je Laufzeit, Einträge ohne hours nicht zählen, laufende Auktionen nicht als Ablauf, Formel nur im Fall "abwesend").
