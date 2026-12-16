@@ -1,0 +1,17 @@
+AHSentinel – FRAGE AN SUPERVISOR: DATEN-ARCHIV1 (1) ledger 5000 -> 20000 – gebaut und gemessen, NICHT veröffentlicht (alter Client stockt einmalig ~1–1,5 s)
+Zeit 11:06 (Europe/Zurich, 2026-12-16). Stand: 0.65.806 veröffentlicht. Die Version "ledger 20000" liegt fertig als 0.65.807 (nur Ledger.lua + Version) bereit.
+ÄNDERUNG (gebaut): Ledger.lua MAX_ENTRIES 5000 -> 20000 (Le.MAX_ENTRIES), Le.PRUNE_SLACK 500; Le:Prune kürzt erst über 20500, dann in EINEM Durchgang auf 20000
+ (vorher je neuer Buchung neue Liste + table.remove(keep, 1)); KEEP_DAYS 180 unverändert (Plan: greift bei ~135 Buchungen/Tag ab ~150 Tagen, also etwa gleichzeitig).
+MESSUNG (Nachbau echte Daten NVITMSE 05:21, ledger von 5000 auf 20000 mit älteren Kopien aufgefüllt, ältester 21.07.; Sim, CPU):
+ SavedVariables 55,61 -> 60,43 MB (+4,8 MB, +8,7 %); Laden 1,02 -> 1,13 s (+0,11 s, unter der Grenze 0,2 s – im Spiel noch zu messen);
+ Takt beim Durchklicken aller Reiter und aller Buchhaltungs-Ansichten × 3 Zeiträume: over16 0, over40 0, blocked 0, längster Schritt 13,4 ms (pd7:load, nicht Ledger).
+ Einzeln am Stück: GetEntries(all) 0,8 -> 3,1 ms, Summary 1,4 -> 6,6 ms, Stats 34 -> 43 ms, ByItem 3,8 -> 8,7 ms (laufen in ui-refresh mit Abgabe; Takt oben).
+ Kürzung 20501 -> 20000 in Le:Add 4 ms (vorher, gleiche Lage mit 5000er-Logik: 1,6 s).
+PROBLEM (darum angehalten): ALTE Clients (0.65.717 = CurseForge, 0.65.784) kappen beim ERSTEN Buchen nach einem Rückwechsel 20000 -> 5000 mit
+ "while #keep > 5000 do table.remove(keep, 1)" = 15000 × Verschieben -> gemessen 1135 ms (717) und 1522 ms (784) einmalig (Sim, CPU). Kein Lua-Fehler, Daten danach 5000
+ (wie dort üblich). Zum Vergleich deLog (802): alter Client einmalig ~0,27 s. Auflage 05:42 nennt nur Ladezeit > +0,2 s; das hier ist ein einmaliges Stocken im alten Client.
+FRAGE: (a) so veröffentlichen (einmaliges Stocken nur bei Rückwechsel, im CHANGELOG erwähnen), oder (b) Altbestand-schonend: ledger.entries bleibt bei 5000, ältere
+ Buchungen in ein eigenes Feld (z. B. ledger.older), das alte Clients nicht sehen – dann müssen die 74 Lesestellen über einen Zugriff beide lesen (grösserer Umbau, eigene
+ Versionen), oder (c) Kappung kleiner (z. B. 10000: alter Client ~0,3–0,4 s).
+Bis zur Antwort arbeite ich am nächsten Punkt weiter (kein Warten). Tests liegen bereit: s807_ledger_kappung_20000 (807 PASS, 12/12 Sprachen, Gegenprobe 806 FAIL),
+ s807_ledger_alte_clients_a/b (807/784/717 ohne Lua-Fehler, Zeiten oben).
