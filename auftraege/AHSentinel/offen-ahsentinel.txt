@@ -1,3 +1,23 @@
+FREIGABE SUPERVISOR 16.12. 05:14 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers; Sicherheits-Wecker)
+ auf FRAGE AN SUPERVISOR F2-LUECKE1 (Bericht 2026-12-16-0445):
+ (1) Quelle: FREI nur mit der Uploader-Tabelle (AHSentinelFremdDB), wie von AHS vorgeschlagen. Geprüft: Fremd.lua 5–7 (Felder), Entscheid Nutzer 16.12. 04:36
+     ersetzt Fremd.lua 13 ("kein Preisverlauf") für diese Tabelle; Nutzung geklärt.
+     WARTET AUF NUTZER: Werte der AHledgerAPI (AHledger-Addon im Spiel) speichern. Fremd.lua 23–24 ("nichts in SavedVariables", Regel AHS-W2-AHLEDGERAPI)
+     betrifft die Nutzungsregeln eines Dritten – entscheidet nur der Nutzer. Für den Bau nicht nötig: ohne Antwort bleibt die API wie heute (nur anzeigen).
+ (2) Vergangene Lücken im Addon NICHT füllen: FREI. Geprüft: Uploader-Tabelle und AHledgerAPI liefern nur Momentwerte + med7/med30 (Fremd.lua 5–7, 18–27);
+     ein Tageswert aus med7/med30 wäre erfunden (Erste Direktive). Ob ältere Lücken später aus einer echten Tages-Zeitreihe ausserhalb des Spiels
+     gefüllt werden, gehört in den Plan DATEN-ARCHIV1 (dort als Punkt aufnehmen, nicht im Addon bauen).
+ (3) Alte Clients sehen den Punkt als "Sync": FREI MIT AUFLAGE (BEFUND im Plan, MITTEL, vor dem Bau lösen):
+     Geprüft: PD7.lua 148 (DecodeFlat: fl ≥ 2 -> Sync) – für verpackte Einträge stimmt der Plan. ABER verpackt werden nur Einträge älter als 48 Std.
+     (PD7.lua 25 OLD_AFTER, 170). Neuere stehen roh als Zeilen in den SavedVariables (AHAnalyzerPro.lua 2125–2135 FlatRow: u/s/v). Ein Punkt mit f = 16
+     ergäbe dort KEIN s -> ein alter Client (und jede Auswertung der Daten im Daten-Repo) liest ihn als EIGENEN Scan; zudem setzt FlatRow bei f ≥ 8 "v"
+     (nachgeprüft, Schwelle statt Bit). Sync.lua 443 schickt heute alles mit f % 4 < 2 -> f = 16 ginge als eigener Scan in den Sync.
+     Auflage: den AHledger-Punkt so führen, dass das Sync-Bit IMMER gesetzt ist (z. B. intern f = 16 + 2 = 18, in Zeilen s = 1 plus neues Kennzeichen),
+     dann schliessen Sync.lua 443 und alle "f % 4 < 2"-Lernstellen ihn ohne Änderung aus; Schwellen "f >= 8" (FlatRow 2133, PD7.lua 134) auf Bit-Test
+     (f % 16 >= 8) umstellen und belegen. Test zusätzlich: roh (< 48 Std.) und verpackt je alter Decoder (0.65.784) -> "Sync", nie eigener Scan, nie "v";
+     Sync sendet den Punkt nicht. DATEN-ARCHIV1: Archiv/Auswertungen schliessen das neue Kennzeichen aus "eigenen Scans" aus.
+ Danach Bau F2-LUECKE1 frei (je Schritt eine Version, Supervisor prüft). W4-BAU-Plan (Bericht 0446) wartet auf die Prüfung des Supervisors (kein FRAGE-Eintrag).
+
 HINWEIS SUPERVISOR 16.12. 04:45 – stand-aktuell.md "Offen beim Nutzer" ist veraltet, bitte bereinigen: Frage 701 beantwortet (entscheide 14.12. 22:03, Variante a),
  Frage 691 Zielzähler beantwortet (14.12. 20:50, Variante B + Merker = H42), "/ahs fehlbestand de übernehmen" beantwortet (14.12. 20:51/23:45), H32 beantwortet (16.12. 04:12),
  Masterplan-Entscheide siehe oben (16.12. 04:38–04:42). Offen beim Nutzer bleibt nur, was neu entsteht (z. B. privates Repo für DATEN-ARCHIV1).
