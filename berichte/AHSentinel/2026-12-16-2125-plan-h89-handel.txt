@@ -1,0 +1,32 @@
+AHSentinel – PLAN H89 HANDEL (Handel mit Spielern im Verlauf, Abschluss robust) – zur Prüfung, noch KEIN Code
+Stand 0.65.815 (Code gelesen: Books.lua 3133–3300, UI_Ledger.lua 800–812 und 371, Ledger.lua 667–674). buchhaltung.md und psychologie.md gelesen.
+
+BELEG (Code 815, wie im Auftrag): Verlauf (UI_Ledger 804) liest nur Le:GetEntries (Ledger-Einträge = AH). Handel (BK:TradeSettle 3220/3234: Log k=buy src="spieler",
+ k=sale via="spieler") und "Von Hand" (3353/3358: src/via="hand", hand=1) stehen nur im Books-Log (db.log) -> nie im Verlauf.
+ Quelle-Spalte (UI_Ledger 371) kennt nur mail/sniper/post/buy.
+
+a) VERLAUF (nur Anzeige, keine Buchung geändert):
+ - Im Zweig view=="log" nach den Ledger-Einträgen das Books-Log des Zeitraums (BK:PeriodStart(self.period), gleiche Grenze wie Le:PeriodStart) lesen und NUR Einträge mit
+   (k=="buy" und src=="spieler"/"hand") oder (k=="sale" und via=="spieler"/"hand") übernehmen -> AH-Buchungen stehen weiter nur einmal (aus Ledger), Händler (vendor) wie bisher nicht.
+ - Zeile: t, kind buy/sale, itemID, qty=q, net = sale: rev / buy: −cost, src = "handel" bzw. "hand", player = Mitspieler (neu: tb.who = UnitName("NPC") bei TRADE_SHOW,
+   im Log-Eintrag als who; alte Einträge ohne -> "-"). Spalte Quelle: neue Texte L["Handel"], L["Von Hand"] (12 Sprachen).
+ - Rückwirkend: gilt für alle vorhandenen Books-Log-Einträge (Log reicht bis LOG_HARD; Älteres ist schon heute verdichtet, wird nicht erfunden).
+ - Summen im Kopf (Le:Summary) unverändert; Info-Zeile "%d Buchungen" zählt die zusätzlichen Zeilen mit -> neue Zeile "%d Buchungen (davon %d Handel/von Hand)".
+ - Ruckelfrei: Schleife über db.log mit A:Pause() je 300 wie Ledger-Schleife; Log bis 20000 -> Messung im Nachbau mit echten SVs (f2) vor/nach, Ziel kein Stück > 16 ms (leistung.md).
+b) ABSCHLUSS ROBUST (BK:TradeSettle, Kaufweg Sniper/Buy/Seller unberührt):
+ - Heute: Fenster-Rückfall nur wenn Gold UND Ware 0 (3194). Neu, NUR bei tb.complete (ERR_TRADE_COMPLETE):
+   * Gold gemessen (dm>0), Ware raus 0, Fenster "gebe" hat Items und "bekomme" keine Items -> minus aus Fenster (Quelle "gold gemessen, ware fenster") -> Verkauf.
+   * Gold gemessen (dm<0), Ware rein 0, Fenster "bekomme" hat Items und "gebe" keine -> plus aus Fenster -> Einkauf.
+   * Ware gemessen, Gold 0, Fenster zeigt Gold in passender Richtung -> NICHT aus dem Fenster buchen (Gold muss echt gemessen sein, sonst doppelt mit PLAYER_MONEY/Gold-Abstimmung);
+     stattdessen bis TRADE_WAIT_S auf PLAYER_MONEY warten (gibt es heute schon) und im Diag "Gold kam nicht" vermerken. Verdacht, zu messen, ob das im Spiel vorkommt.
+ - Plausibilität: Fenster-Gold (get−give) muss = dm sein, sonst kein Rückfall (Diag "Fenster passt nicht"). Gold wird nie aus dem Fenster gebucht -> Gold-Abstimmung/SK1-d unverändert.
+ - Tausch, nur Gold, Geschenk, abgebrochen: wie bisher (FlowMove "spielerhandel").
+ - Verdacht im Auftrag (Ware wird verspätet gemessen) wird im Nachbau belegt: Taschen-Änderung erst NACH TradeSettle (BAG_UPDATE_DELAYED > Settle-Zeit) -> 815 bucht "nichts (nur Gold)".
+c) HILFE: Tooltip des Reiters Verlauf + Hilfe-Text Buchhaltung: "Handel mit Spielern und Einträge von Hand stehen im Verlauf (Quelle Handel / Von Hand) und in Pro Item." (12 Sprachen).
+   psychologie.md: Einzelfall sichtbar machen (die eine Handelszeile), keine neue Summe, keine Erfolgs-Übertreibung.
+d) TESTS (je Gegenprobe 815 FAIL): Verkauf per Handel mit verspäteten Taschen; Einkauf per Handel; Tausch; nur Gold; abgebrochen; Verlauf-Zeilen alt (Log ohne who) und neu,
+   keine AH-Doppelzeile; Fenster-Gold ≠ gemessen -> kein Rückfall; alte Clients 717/784 laden SV mit who-Feld; 12 Sprachen; Ruckel-Messung.
+e) Danach Nutzer-Beleg: 1 Verkauf + 1 Einkauf per Handel, Upload.
+UMFANG: zwei Versionen (zuerst b mit Tests, dann a+c), je ein Punkt. Datenformat: nur neues optionales Feld who im Log-Eintrag (alte Clients ignorieren es).
+OFFEN FÜR DIE PRÜFUNG: Mitspieler-Name im SV speichern (nur lokal, nie im Repo) – ok? Ohne Freigabe zeige ich "-".
+Ich arbeite bis zur Antwort an H89 Sniper (2)–(4) weiter (Messung 815 läuft im Spiel).
