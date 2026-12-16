@@ -1,8 +1,8 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-16T16:17:58Z (Commit 2d99e1a), Server: Alpine Vanguard
+Geprüft: 2026-12-16T23:33:02Z (Commit 1caae14), Server: Alpine Vanguard
 
-**Ergebnis: ✅ alles im Discord**
+**Ergebnis: ⏳ alles da oder unterwegs (Bot hat noch nicht abgeholt)**
 
 Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.
 
@@ -10,8 +10,8 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 36 Std. |
-| ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 17 Tage |
+| ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 44 Std. |
+| ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 18 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
 
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 23 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 37 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.810.md | #ahsentinel | 100 % | 3 Std. |
+| ⏳ wartet | ahsentinel__ahsentinel-0.65.832.md | #ahsentinel | 40 % | 5 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 42 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 6 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 42 Tage |
@@ -35,9 +35,14 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 50 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 33 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0.9.107.md | #professionsentinel | 100 % | 8 Tage |
-| ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 17 Tage |
+| ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 18 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 44 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 8 Tage |
+
+**announce/ahsentinel__ahsentinel-0.65.832.md** – fehlt im Discord:
+- `## AHSentinel 0.65.832`
+- `- Verkaufen: Die Verkaufschance je Laufzeit zählt einen Verkauf nur noch für die Einstellung, deren Laufzeit den Verkauf abdeckt.`
+- `- Selling: the sell chance per listing time now counts a sale only for the listing whose time covered the sale.`
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
