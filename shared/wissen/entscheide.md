@@ -9,7 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
-- 04:36 AHSentinel F2 (Ergänzung): "wenn uns daten fehlen soll ahledger die daten ergänzen..damit die preis historie komplett ist" – Lücken in der eigenen Preishistorie (Tage/Stunden ohne eigenen Scan) werden mit AHledger-Werten gefüllt, als fremd markiert (Nennung "Prices from AHledger"), eigene Daten haben immer Vorrang. Nutzung geklärt.
+- 04:36 AHSentinel F2 (Ergänzung): "wenn uns daten fehlen soll ahledger die daten ergänzen..damit die preis historie komplett ist" – Lücken in der eigenen Preishistorie (Tage/Stunden ohne eigenen Scan) werden mit AHledger-Werten gefüllt, eigene Daten haben immer Vorrang. 04:37: KEINE sichtbare Markierung je Wert ("nein..ohne dies") – Herkunft nur intern; allgemeine Nennung bleibt wie bisher. Nutzung geklärt.
 
 - 04:12 AHSentinel H32: Farm-Leiste ist beim ersten Start AN (Nutzer: "An"; Supervisor-Vorschlag "aus" abgelehnt). Ausblenden per Rechtsklick bleibt.
 
