@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 15.12.2026 04:37 · Uploader 2.3.45 · main 2457787a · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 2457787a (SCHUTZ-M7-1, eingesetzt 11.12. 19:27), training 7de47e97 · zur Abnahme: teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758
+## Stand 16.12.2026 05:02 · Uploader 2.3.45 · main 2457787a · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 2457787a (SCHUTZ-M7-1, eingesetzt 11.12. 19:27), training 7de47e97 · zur Abnahme: ahl-mail 73f4bb85, teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758
+- 16.12.2026 05:02 Bericht 2026-12-16-0502: AHL-MAIL1 umgesetzt, zur Prüfung (pruefung/ahl-mail 73f4bb85): verworfen = Warnung, rot bei 3× in Folge / > 6 Std. alt / 401/403 / eigener Fehler.
 - 15.12.2026 04:37 Bericht 2026-12-15-0437: Prüfstein nach Schutz (neu 0,4–0,9 Pkt. über alt, eigene Scans); m7 war 10./11.12. 5–8 Pkt. besser; Plan c) mit Messung ('Mischung nur bei Sprung > 20 %' bestes Mittel 12,85). Entscheid offen.
 - 12.12.2026 08:19 Bericht 2026-12-12-0819: VOLLSCAN-ZU1 umgesetzt, zur Prüfung (pruefung/teilscan a26dacc4): 3 Teil-Scans erkannt, Gehirn lässt 19'521 Einträge weg, eigen.py vergleicht nicht.
 - 11.12.2026 19:22 SCHUTZ-M7-1 angenommen, cherry-pick 2457787a auf main; Teile-Zeiten WT berichtet (69,6 s, 83 % reihen_und_lernen).
@@ -14,7 +15,7 @@
 - MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu.
 
 ## Nächste Schritte (Reihenfolge)
-1. Nach Abnahme teilscan: cherry-pick a26dacc4 auf main.
+1. Nach Abnahme: cherry-pick teilscan a26dacc4 und ahl-mail 73f4bb85 auf main.
 2. MARKT-HORDE-EU1: FEST-Liste, Verlauf, Geschichte; Nachweis "nicht in Training/Prüfmenge/Prüfsteinen"; Platz und Tempo.
 3. Plan c) gemeldet (2026-12-15-0437); Umsetzung nur nach Entscheid.
 4. Teile-Zeiten WT: Median je Teil nach 3 weiteren Läufen.
@@ -26,6 +27,7 @@
 - Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 16.12. 04:50 AHL-MAIL1: keine Fehler-Mail bei verworfener AHledger-Lieferung, Ernstes weiter per Mail.
 - 11.12. 18:41 (Supervisor) SCHUTZ-M7-1 b) sofort; Reihenfolge danach Teile-Zeiten → MARKT-HORDE-EU1 → Plan c) → PREIS-DB1 3.
 - 08.12. 12:28 PREIS-DB1 E1 JA (Stundenwerte 30 Tage, danach Tageswerte); E2 wird geklärt, Zweig "verlauf" bleibt.
 - 08.12. 11:25 AHL-ABSATZ-FILTER1 (Schutz: nichts ins Gehirn, wenn ein Prüfstein schlechter wird). 11:43 "versorge alle mit Arbeit" (ARBEIT-1150).
