@@ -1,0 +1,8 @@
+AHSentinel 0.65.775 – H24 (c) SNIPER-KNOPF SAGT "NÄCHSTES ZIEL" – umgesetzt, zur Prüfung
+Zeit 01:33 (Europe/Zurich, 2026-12-16). Auf 0.65.774 aufgebaut. Zip md5 db065d06. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 774: nur UI_Sniper.lua (Knopftext p.searchBtn), Locale + 9 Locale_* (1 Text), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+URSACHE (belegt): p.searchBtn ruft Sn:CheckNext() (UI_Sniper 520) = nächstes offenes Ziel; Text "Jetzt suchen" klang nach "alle"; Tooltip sagte schon "Nächstes offenes
+ Ziel sofort suchen". KORREKTUR (Variante "Knopftext sagen", keine Verhaltensänderung): Text "Nächstes Ziel suchen" (alle Sprachen kurz, 130 px).
+AUFRUFER: Knopf im Sniper-Fenster (Klick -> Sn:CheckNext, unverändert).
+TESTS: NEU s775_sniper_knopf_naechstes_ziel: 775 PASS (Text + nicht gekürzt, UI_REAL) in 12/12 Sprachen; Gegenprobe 774 FAIL. Sniper-Formular-Szenarien + Gold 91/91.
+NÄCHSTER PUNKT: H24 (d) Kopf "Stand 20:02" bleibt stehen, (e) "!" vor Zielnamen ohne Erklärung.
