@@ -1,0 +1,13 @@
+AHSentinel 0.65.784 – H64 (b) BK:UNDERWAY IM KOPF MIT A:PCALL – umgesetzt, zur Prüfung
+Zeit 03:10 (Europe/Zurich, 2026-12-16). Auf 0.65.783 aufgebaut. Zip md5 74e1c4b2. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 783: nur UI_Ledger.lua (751–753), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (Befund bestätigt, gemessen): UI_Ledger rief BK:Underway in pcall; A:Pause in Underway (Books.lua 468, je 500 Buchungen) gab dort nicht ab (C-Grenze,
+ AHAnalyzerPro 808–813 TaktNote "blocked"). Nachbau 783: Log 3000 Verkäufe, Budget 0, Neuaufbau über ui-refresh -> Takt blocked +6 (= 3000/500), Stelle Books.lua:468.
+ Mein Satz in Bericht 0247 "Underway pausiert selbst" war in pcall falsch.
+KORREKTUR: A:PCall statt pcall (AHAnalyzerPro 721–735: eigene Coroutine, Pausen an die Aufgabe weitergereicht; ausserhalb einer Aufgabe = pcall).
+UI_FarmLive 140 (LV:Post, pcall um Underway) geprüft: läuft NICHT in einer Aufgabe – Aufrufer LV:All (172) <- LV:Refresh (336/348) <- C_Timer.After in LV:Mark (566)
+ bzw. LV:ShowTip (534, Maus). Ohne Aufgabe ist yieldOK aus, A:Pause kehrt sofort zurück, kein "blocked" -> dort keine Änderung nötig (vorbestehend, kein Fehler).
+AUFRUFER: p:Refresh Buchhaltung (aus ui-refresh UI_Main 2473 und direkt bei Klicks – dort wie pcall).
+TESTS: NEU s784_buchhaltung_underway_pausiert (3000 Verkäufe + 1 unterwegs, Budget 0, ui-refresh, Underway gerufen, Takt blocked Δ = 0, Kopf aktuell):
+ 784 PASS 6/6 mit und ohne UI_REAL, 12/12 Sprachen; Gegenprobe 783 FAIL (blocked 6, Books.lua:468). Buchhaltung (l751) + Gold + s69/s532/s779–s784: 114/114.
+NÄCHSTER PUNKT: H10 (braucht Upload) / H45 (A)(2) nach Upload – sonst offen-ahsentinel.txt nach weiteren offenen Punkten durchsehen.
