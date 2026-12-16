@@ -1,0 +1,12 @@
+AHSentinel 0.65.799 – H72 (d) EINKAUF: MELDUNG "gefiltert: n ausgeblendet" VERSCHWINDET NACH "Alle" – umgesetzt, zur Prüfung
+Zeit 09:08 (Europe/Zurich, 2026-12-16). Auf 0.65.798 aufgebaut. Zip md5 7e4ce3be. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 798: UI_Buy.lua (Refresh, Seltenheits-Filter), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (belegt): UI_Buy 1086–1097 (798) setzt die Meldung nur, wenn hidden > 0. "Alle" macht qualityBtn:GetSet() = nil (UI_Main 733–739) -> else-Zweig setzt nur
+ qualHiddenShown = nil, die Meldungszeile p.message behält den alten Text (keine Stelle löschte ihn).
+ÄNDERUNG: Der Filter merkt sich seine Meldung (self.qualMsg). Blendet er nichts mehr aus (GetSet nil oder hidden = 0), wird die Zeile geleert – nur wenn dort noch
+ genau diese Meldung steht (eine neuere Meldung, z. B. Kauf/Fehler, bleibt). Liste, Kauf und Suche unverändert.
+AUFRUFER: p:Refresh (Einkauf-Reiter; OnQualityChanged aus der Seltenheits-Auswahl, Suche, Takt). Reine Anzeige.
+TESTS: NEU s799_einkauf_alle_meldung_weg (geladene Liste grün/blau, "nur Blau" -> Meldung; ECHTER Klick auf "Alle" (allRow) -> 3 Zeilen, Meldung weg; neuere andere
+ Meldung bleibt nach "Alle"): 799 PASS 7/7 mit/ohne UI_REAL, 12/12 Sprachen; Gegenprobe 798 FAIL (Meldung bleibt). Einkauf-Szenarien (42, inkl. s770) + Gold buytests
+ (56) 98/98.
+NÄCHSTER PUNKT: H72 (e) "live vor n s" über ~2 Min., dann (f), H73.
