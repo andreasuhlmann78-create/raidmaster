@@ -1,0 +1,46 @@
+AHSentinel – F2-LUECKE1 (Freigabe Nutzer 16.12. 04:38) – SCHRITT 1: MESSUNG + PLAN, noch kein Code. Mit FRAGE AN SUPERVISOR (unten).
+Zeit 04:45 (Europe/Zurich, 2026-12-16). Stand 0.65.784.
+
+A) WAS AHLEDGER LIEFERT (belegt):
+ - Uploader-Tabelle (RaidMasterUploader/fremd.py 24/46/49; Fremd.lua 5–7): EIN Schnappschuss je Abruf, höchstens 1× je Stunde (INTERVALL 3600), Datenzeit
+   db.stand. Je Item: minBuyout, median, menge, absatzTag, med7, med30, tief30, hoch30. KEINE Tageswerte / keine Zeitreihe.
+ - AHledgerAPI im Spiel (Fremd.lua 18–27): ebenfalls Momentwerte (median, median7d, median30d, low30d, high30d, soldPerDay, updated, snapshot).
+ => Vergangene Lücken lassen sich NICHT tagesgenau füllen. Ab Bau füllbar: je Abruf ein Punkt (median, menge, Zeit = stand). Für die letzten 7/30 Tage gibt es
+    nur Durchschnitte (med7/med30) – als Tageswert wäre das erfunden, darum NICHT als Verlaufspunkt (Vorschlag).
+
+B) LÜCKEN DER EIGENEN HISTORIE (gemessen, Daten-Repo Zweig sicherung, Markt Alle|Horde, letzte 30 Tage, A:GetHistory im Nachbau 0.65.784):
+ - Konto 5cb3d536 (Rechner NVITMSE, bis 15.12. 17:18): 7855 Items, 7824 mit Eintrag, 356987 Einträge. Ganze Tage ohne Scan: 09.12. und 10.12. (0 Items),
+   26.11. nur 1279 Items. Lücken je Item (Tage ohne Eintrag zwischen erstem und letztem): 1 T 7121, 2 T 7740, 3 T 283, 4 T 131, 5 T 98, 6 T 65, ≥7 T 156.
+ - Konto 5cb3d536 (Laptop, bis 08.12.): 7710 Items; 1 T 7562, 2 T 630, 3 T 268, 4 T 143, 5 T 105, 6 T 78, ≥7 T 179; 26.11. nur 1279 Items.
+ - Konto 741a4b9a (DESKTOP-JD5SLR5, bis 15.12.): 7787 Items, viele Lücken: Tage mit 0 Items 02.12., 04.12., 08.12.; fast leer 30.11. (5), 09.–11.12. (8–222),
+   14.12. (1). Lücken: 1 T 21561, 2 T 2352, 3 T 7023, 4 T 1123, 5 T 5227, 6 T 1013, ≥7 T 204.
+ => Lücken sind häufig (vor allem bei Spielern, die nicht täglich scannen) – Nutzen der Füllung ab Bau: belegt.
+
+C) BEFUNDE IM CODE, DIE DEN BAU BETREFFEN (belegt):
+ 1. PD7 speichert nur die Kennzeichen 1 (unbestätigt) und 2 (Sync) (PD7.lua 137); ein Eintrag mit f ≥ 8 verhindert das Verpacken des ganzen Items (PD7.lua 133).
+    Ein neues Kennzeichen "AHledger" braucht eine PD7-Erweiterung. ALTE CLIENTS: PD7.lua 148 liest jedes fl ≥ 2 als "Sync" -> ein alter AHS sähe einen
+    AHledger-Punkt als Sync-Eintrag (nicht als eigenen Scan; Sync ist schon von Lernwerten ausgenommen, z. B. AHAnalyzerPro 2279/2691/3667, Param 235).
+    Vorschlag: neuer Wert fl = 4 im Feld 5 (alte Clients: "Sync" -> unschädlich, nie als eigener Scan); neue Clients: Kennzeichen 16 = AHledger.
+ 2. Lesestellen der Historie: A:HF in ~40 Stellen (AHAnalyzerPro 20, UI_MarketView 5, Param 2, Waves 2, Disenchant 2, je 1: API, Extras, Forecast,
+    MarketCore, ShoppingLists, Sync, Timing, Tooltip, UI_Profit, TestRoutine), A:GetHistory 3 Stellen + UI_Charts. Jede wird geprüft: Lern-/Eichstellen und Sync
+    schliessen AHledger-Punkte aus (wie heute Sync, "f % 4 < 2" -> erweitert), Anzeige (Diagramm, Durchschnitt) nimmt sie ohne Markierung (Entscheid 04:37).
+ 3. Bestehende Regeln im Code (Fremd.lua 13: "Kein Preisverlauf aus diesen Daten … nie gespeichert"; Fremd.lua 23–24 für die AHledgerAPI: "Werte NUR beim
+    Anzeigen abfragen, nichts in SavedVariables"). Fremd.lua 13 ersetzt der Entscheid des Nutzers 16.12. 04:36. Zu 23–24 siehe FRAGE.
+
+D) PLAN (Bau nach Prüfung, je Schritt eine Version, Test + Gegenprobe):
+ 1. PD7: Kennzeichen 16 (AHledger) verpacken als fl = 4 (siehe C1); Lesen alt/neu; Test: Hin- und Rückweg, alter Decoder liest "Sync".
+ 2. Füllen: einmal je neuem db.stand (Uploader-Tabelle, nicht alt, ≤ 24 Std., F:OurMarket) in einer Hintergrund-Aufgabe mit A:Pause/A:PCall: für jedes Item,
+    das schon eine eigene Historie hat, und das am Tag von stand KEINEN eigenen Eintrag hat: Punkt { t = stand, p = median, q = menge, f = 16 }. Höchstens einer je
+    Item und Tag. Eigener Scan am selben Tag später -> der AHledger-Punkt dieses Tages wird entfernt (eigener hat Vorrang, nie überschrieben).
+ 3. Lesestellen (C2) anpassen: Lernen/Eichen/Sync/Param/Gehirn ohne f 16; Anzeige mit. Keine sichtbare Markierung je Wert; Nennung "Prices from AHledger
+    (ahledger.com)" bleibt, wo sie steht.
+ 4. Leistung: Füllen in Portionen (A:Pause je 200 Items), Messung mit echten Daten (7855 Items) – Takt blocked 0, kein Schritt > 8 ms.
+ 5. Test laut Auftrag: Lücke 3 Tage -> mit Abrufen an diesen Tagen gefüllt (intern f 16, ohne sichtbare Markierung); eigener Wert am selben Tag -> eigener bleibt;
+    Gegenprobe 0.65.784. Hinweis: "Lücke 3 Tage gefüllt" geht nur für Tage, an denen ein AHledger-Abruf vorlag (A).
+
+FRAGE AN SUPERVISOR (vor dem Bau):
+ (1) Quelle: nur die Uploader-Tabelle füllen lassen, oder auch Werte aus der AHledgerAPI im Spiel speichern? Für die API steht im Code die Regel
+     "nichts in SavedVariables" (Fremd.lua 23–24) – ohne Klärung baue ich NUR mit der Uploader-Tabelle.
+ (2) Vergangene Lücken: nicht füllen (Vorschlag, da AHledger keine Tageswerte liefert) – einverstanden?
+ (3) Kennzeichen beim alten Client als "Sync" (C1) – einverstanden?
+NÄCHSTER PUNKT bis zur Antwort: W4-BAU-Plan (Bericht).
