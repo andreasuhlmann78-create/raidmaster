@@ -1,12 +1,12 @@
-# Stand 16.12.2026 07:44 · Version 0.65.793 veröffentlicht (H68 Sniper-Kopf Sperre, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 07:54 · Version 0.65.794 veröffentlicht (F2-LUECKE1 Schritt 2 Füllen, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 793 = H68: zur Prüfung (Bericht 0744). 792 angenommen. F2 Lesestellen a+b freigegeben (Auflagen lesen) -> Schritt 2 als Nächstes.
-- 785 = F2-LUECKE1 Schritt 1 (Kennzeichen f=18, Zeile l=1+s=1, PD7 fl=6). Bericht 0529, zur Prüfung. Freigabe Supervisor 05:14: nur Uploader-Tabelle,
+- 794 = F2 Schritt 2 (entry.ahl getrennt, nur Anzeige), 793 = H68: zur Prüfung (Berichte 0754/0744).
+- F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. F2-LUECKE1 Schritt 2/3, H68, H72, H73; H71 mit DATEN-ARCHIV1 (Kappungen); W4 nach Prüfung; H45 (A)(2)/H10 Upload.
+2. H72, H73, DATEN-ARCHIV1 Kappungen (deLog -> mit H71), W4 nach Prüfung; H45 (A)(2)/H10 Upload.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - AHledgerAPI-Werte (Addon im Spiel) speichern? (Supervisor 05:14: entscheidet nur der Nutzer). DATEN-ARCHIV1: Zweig im privaten Daten-Repo oder neues privates Repo?
