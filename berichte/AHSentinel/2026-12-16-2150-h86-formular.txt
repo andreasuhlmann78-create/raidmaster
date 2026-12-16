@@ -1,0 +1,16 @@
+AHSentinel 0.65.817 – H86 SNIPER-FORMULAR ÜBERNAHM WERTE DES VORIGEN ITEMS – umgesetzt, zur Prüfung
+Zeit 21:50 (Europe/Zurich, 2026-12-16). Auf 0.65.816 aufgebaut. Zip md5 a2665351. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 816: UI_Sniper.lua, AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (Code 816 UI_Sniper.lua, belegt mit Nachbau s817 auf 816): Klick auf ein Ziel (onClick 414–430) schreibt dessen Werte ins Formular. Wählt der Spieler danach ein
+ anderes Item (Vorschlag/Shift-Klick -> onPick -> OnItemPicked 738–742, oder getippt -> PickTyped), übernimmt OnItemPicked gemerkte Werte NUR bei leerem Formular
+ ("nie Eingaben des Spielers überschreiben") – die Werte des vorigen Ziels hielt es für Eingaben des Spielers -> sie blieben (Bild Runde 6: Leinenstoff mit 1 / 35c / 35c des Leinengürtels).
+ H58 (typedFilledVals) deckte nur den Fall "Teilwort getippt" ab.
+ÄNDERUNG: Das Addon merkt sich, welche Werte ES für welches Item eingetragen hat (p.autoFill: Max, Menge, Budget, iLvl/Stufe; gesetzt in onClick 436, FillRemembered 735,
+ Prefill 790; geleert in clearForm 245). OnItemPicked (746–755): anderes Item UND Werte vom Spieler unverändert -> Formular leeren (inkl. Filter/Seltenheit), dann wie leeres
+ Formular (gemerkte Werte des neuen Items, sonst leer). Vom Spieler geänderte Werte bleiben (bisherige Regel). Gleiches Item -> unverändert.
+ Aufrufer: OnItemPicked <- onPick (AttachItemSearch) und PickTyped (Tab/Enter/Fokus-Verlust).
+TESTS: s817_formular_wechsel_item (Klick auf Ziel Wollstoff 1/35c/35c -> Leinenstoff gewählt -> 40/20c/50s; Menge vom Spieler geändert -> bleibt; ohne gemerkte Werte -> leer)
+ 817 PASS 11/11, Gegenprobe 816 FAIL 4. Ohne UI_REAL 1/1, 12 Sprachen 12/12. Formular-Tests (alle mit OnItemPicked/PickTyped/Prefill/PickSuggestion, 6) grün.
+ GANZER SNIPER-SATZ (249 Namen) UI_REAL=1: 88 + 80 + 80 = 248 BESTANDEN, 0 FEHLGESCHLAGEN; Paare s511 a/b, s271d a/b PASS.
+H85 (HOCH): begonnen – Messung mit dem Upload DESKTOP-NVITMSE 16.12. 20:12 (0.65.811): marketData im Upload LEER, die Preisgeschichte liegt anders -> Ursache des Werts 49s5
+ noch nicht belegt; folgt als Plan (Plausibilitätsprüfung) nach der Messung. Deshalb H86 vorgezogen.
