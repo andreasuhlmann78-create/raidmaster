@@ -1,0 +1,16 @@
+AHSentinel 0.65.807 – DATEN-ARCHIV1 (1) LEDGER-KAPPUNG 5000 -> 10000 (Freigabe 11:19 (c)) – umgesetzt, zur Prüfung
+Zeit 11:44 (Europe/Zurich, 2026-12-16). Auf 0.65.806 aufgebaut. Zip md5 bf56c661. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 806: Ledger.lua (MAX_ENTRIES, Le:Prune), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE (mit Hinweis Rückwechsel, Auflage). Keine neuen Texte.
+ÄNDERUNG: MAX_ENTRIES 5000 -> 10000 (Le.MAX_ENTRIES), Le.PRUNE_SLACK 500. Le:Prune kürzt über 10500 in EINEM Durchgang auf 10000 (vorher je neuer Buchung neue Liste
+ + table.remove(keep, 1)); Alters-Grenze KEEP_DAYS 180 unverändert (bei ~135 Buchungen/Tag greift die Kappung nach ~74 Tagen zuerst – Plan ergänzt).
+MESSUNG (Nachbau echte Daten NVITMSE 05:21, ledger auf 10000 mit älteren Kopien aufgefüllt, ältester 03.10.; Sim, CPU):
+ SavedVariables 55,61 -> 57,21 MB (+1,6 MB, +2,9 %); Laden 0,97 -> 1,12 s (+0,15 s, unter 0,2 s; Streuung der Messung ±0,05 s – im Spiel zu messen);
+ Takt beim Durchklicken aller Reiter und aller Buchhaltungs-Ansichten × 3 Zeiträume: over16 0, over40 0, blocked 0, längster Schritt 12,5 ms (pd7:load).
+ Einzeln am Stück: GetEntries 1,3 -> 1,5 ms, Summary 2,1 -> 3,0 ms, ByItem 5,1 -> 5,5 ms, Stats 44 -> 37 ms (Streuung; läuft in ui-refresh mit Abgabe).
+ Kürzung 10501 -> 10000 in Le:Add 2,5 ms (806 für dieselbe Lage 300 ms).
+ ALTER CLIENT beim Rückwechsel (Auflage, je 2 Läufe): 0.65.784 191/189 ms, 0.65.717 189/191 ms beim ersten Buchen (kürzt auf 5000) – unter 0,4 s, kein Lua-Fehler.
+AUFRUFER von Le:Prune: Le:Add (jede Buchung). Leser von ledger.entries (74 Stellen) unverändert; keiner nimmt 5000 an (grep "5000" nur MAX_ENTRIES).
+TESTS: NEU s807_ledger_kappung_10000 (9999+1 = 10000 nichts gekürzt; 10500+1 -> 10000, die 501 ältesten weg, Reihenfolge, neueste am Ende; KEEP_DAYS 180 weiter) 8/8 mit/ohne
+ UI_REAL, 12/12 Sprachen; Gegenprobe 806 FAIL 3. NEU Paar s807_ledger_alte_clients_a/b (807 speichert 10000; 807/784/717 laden + buchen ohne Fehler, Zeiten oben).
+ Buchhaltung/Entzaubern/Gold + Ledger-Szenarien + s42 Testroutine 297/297.
+NÄCHSTER PUNKT: H80 (Doppel-Sekunden in echten Daten zählen), dann books LOG_HARD 20000 -> 40000 (gleiche Grenze 0,4 s für alten Client).

@@ -1,6 +1,6 @@
-# Stand 16.12.2026 11:06 · Version 0.65.806 veröffentlicht · ledger 20000 gebaut (ahs807), angehalten: FRAGE AN SUPERVISOR · CurseForge = 0.65.717
+# Stand 16.12.2026 11:44 · Version 0.65.807 veröffentlicht (ledger 10000, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 805 = H78, 806 = H79: zur Prüfung. ledger 20000: Frage (alter Client stockt einmalig ~1–1,5 s), Bericht frage-ledger-20000. Weiter mit nächstem Punkt.
+- 793–806 angenommen (c17e602a). 807 = ledger 10000 zur Prüfung. 20000 WARTET AUF NUTZER. Weiter H80, dann books LOG_HARD 40000, Kennung n.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
