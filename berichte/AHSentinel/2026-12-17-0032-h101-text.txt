@@ -1,0 +1,6 @@
+AHSentinel 0.65.833 – H101 TEXT "VERKAUFT SICH IN X VON Y FÄLLEN" – umgesetzt, zur Prüfung
+Zeit 00:32 (Europe/Zurich, 2026-12-17). Auf 0.65.832 aufgebaut. Zip md5 efbc764a. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 832: AHAnalyzerPro.lua (RhythmDuration: Text, Argumente h24.sold, h24.n), 10 Locale-Dateien (alter Text entfernt, neuer Text), toc, CHANGELOG EN/DE.
+ÄNDERUNG: "24 Std. kostet %s Einzahlung – lohnt bei diesem Preis nicht (24 Std. verkauft sich in %d von %d Fällen)" mit x = verkauft, y = abgeschlossene 24-Std.-Einstellungen.
+ ko/zh-Übersetzungen mit gleicher Argument-Reihenfolge (verkauft zuerst) – im 12-Sprachen-Lauf geprüft. Alter Text aus allen Locale-Dateien entfernt (je genau 1 Zeile).
+TESTS: s828_laufzeit_formel Fall (2) prüft x/y = 3/10: 833 PASS 9/9, Gegenprobe 832 FAIL 1. 12 Sprachen 12/12. smoke_all + s42 + s827/s828/s832: 5/5 BESTANDEN.
