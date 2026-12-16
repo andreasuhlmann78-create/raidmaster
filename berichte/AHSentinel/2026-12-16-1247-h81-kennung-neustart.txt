@@ -1,0 +1,18 @@
+AHSentinel 0.65.809 – H81 KENNUNG n NACH "BUCHHALTUNG NEU" NICHT WIEDERVERWENDET (Zähler ausserhalb der Tabellen) – umgesetzt, zur Prüfung
+Zeit 12:47 (Europe/Zurich, 2026-12-16). Auf 0.65.808 aufgebaut. Zip md5 84e8807b. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 808: Ledger.lua (AI.Counters, AI.All), Books.lua (BK:Restart), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
+BEFUND BESTÄTIGT (Gegenprobe 808 im Sim): Buchen, Vergabe, Restart, Buchen, Vergabe -> Kennungen 1,2,1,2 und eine neue Buchung n = 0.
+ÄNDERUNG (beide Vorschläge):
+ - Zähler AUSSERHALB der Listen-Tabellen: A.db.arcN = { ledger, books, deLog }. Übernahme aus 808 (ledger.nNext, books.nNext, A.db.deLogNext), danach dort entfernt.
+   "Erste Prüfung" hängt am Zähler in arcN – eine ersetzte books-Tabelle (Restart) oder eine Ganz-Übernahme beim Zusammenführen bringt keinen Zähler mit und löst keine
+   Altbestand-Markierung aus.
+ - BK:Restart vergibt vor dem Ersetzen noch fehlende Kennungen (AI.All).
+ Stellen, die eine der drei Tabellen ersetzen (grep "A.db.books =", "A.db.ledger =", "A.db.deLog ="): nur BK:Restart (Books 73); deLog-Kürzung ersetzt Einträge, nicht den
+ Zähler; Merge-Ganz-Übernahme (MergeBooks) – Zähler des anderen Rechners wird nicht mehr gelesen (nur arcN dieses Rechners).
+GRENZE: Wechsel zurück auf 0.65.808 – 808 findet seine Zähler nicht mehr (in arcN) und markiert neu Gebuchtes als Altbestand (n = 0); keine doppelte Kennung. Nur 808 betroffen.
+AUFRUFER: AI.All von READY, PLAYER_LOGOUT und BK:Restart; AI.Counters nur von AI.All.
+TESTS: NEU s809_kennung_nach_neustart (erste Prüfung, 2 Buchungen, Vergabe, Restart, 1 Buchung, Vergabe, 2 Buchungen, Vergabe -> 5 Kennungen, keine doppelt, keine n = 0;
+ Übernahme 41/77/9 aus 808, alte Zähler entfernt) 7/7 mit/ohne UI_REAL, 12/12 Sprachen; Gegenprobe 808 FAIL 5. s808_archiv_kennung_n liest die Zähler jetzt aus arcN
+ (808: aus den Tabellen) – auf 808 und 809 grün; Paar alte Clients (809 -> 809/784/717) grün. Restart-Szenarien, s42 Testroutine, Buchhaltung/Gold (l802p00) 103/103
+ (s808_alte_clients_b einzeln ohne _a erwartet rot).
+NÄCHSTER PUNKT: keine weiteren Aufträge offen ausser WARTET AUF NUTZER (ledger 20000, LOG_HARD 40000, AHledgerAPI speichern, Archiv-Ablage) und W4-BAU-Plan (Prüfung).
