@@ -1,0 +1,15 @@
+AHSentinel 0.65.819 – H89 HANDEL (b): ABSCHLUSS ROBUST (Gold gemessen, Ware aus dem Fenster) – umgesetzt, zur Prüfung (Plan 2125, Freigabe 21:48 mit Auflagen)
+Zeit 22:21 (Europe/Zurich, 2026-12-16). Auf 0.65.818 aufgebaut. Zip md5 6e3ded88. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 818: Books.lua (nur BK:TradeSettle 3198–3214), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte, kein neues Datenfeld (alte Clients unberührt).
+VERDACHT BELEGT IM NACHBAU (s561 (1) zeigt den Ablauf; s819 (1) mit Gegenprobe 818): Gold +500 gemessen, Taschen bis zum Abschluss unverändert (BAG_UPDATE_DELAYED später) ->
+ 818 bucht "nichts (nur Gold)" und schiebt +500 im Geldfluss nach "spielerhandel" -> kein Verkauf, nichts im Verlauf/Pro Item. Im Spiel weiter Verdacht (Nutzer-Beleg e).
+ÄNDERUNG (Books 3198–3214): NUR wenn why == "gemessen", Gold gemessen (dm ≠ 0), Ware auf KEINER Seite gemessen, tb.complete (ERR_TRADE_COMPLETE) UND Fenster-Gold
+ (get − give) = dm: Verkauf (dm > 0, Fenster nur "gebe"-Ware) bzw. Einkauf (dm < 0, nur "bekomme"-Ware) -> Ware aus dem Fenster, Quelle "gold gemessen, ware fenster" im Diag
+ HANDEL. Danach der bestehende Buchungsweg (split, Put/Take, Log, SelfCheck.OnTrade). Gold kommt NIE aus dem Fenster (Auflage 1).
+ Spätere Taschen-Änderung bucht nichts (self.tb ist nach TradeSettle nil; Auflage 2 im Test). Tausch, Fenster-Gold ≠ gemessen, nicht abgeschlossen -> wie bisher "nichts" + FlowMove.
+ Aufrufer: TradeSettle <- Arm()/C_Timer nach TRADE_CLOSED (Books 3270 ff.), unverändert.
+TESTS: s819_handel_ware_aus_fenster (12 Prüfungen: Verkauf aus Fenster + Geldfluss bleibt "handel" + SK1-d stimmig (Gold-Abstimmung Lücke 0); verspätete Taschen/Gold ->
+ kein zweiter Eintrag; Einkauf aus Fenster; Fenster 400 ≠ 500 -> nichts; ohne ERR_TRADE_COMPLETE -> nichts; Tausch -> nichts): 819 PASS 12/12, Gegenprobe 818 FAIL 4.
+ Ohne UI_REAL 1/1, 12 Sprachen 12/12. Buchhaltung/Gold/DE (l802, 271) + s561 + s593 + s819 auf 819: 103 + 88 + 83 = 274 BESTANDEN, 0 FEHLGESCHLAGEN.
+ Sniper.lua 819 = 818 (cmp) -> Sniper-Satz von 818 gilt.
+Nächste: H89 Handel (a)+(c) Verlauf mit Handel/Von Hand + Mitspieler (who) + Hilfe, Ruckel-Messung mit echten SVs.
