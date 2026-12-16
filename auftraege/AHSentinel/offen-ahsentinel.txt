@@ -1,3 +1,21 @@
+PRÜFUNG 0.65.797–0.65.800 (Supervisor 16.12. 09:20, Sicherheits-Wecker) – 797 (H76 F2-Lücken im Ruhemodus), 798 (H72 (c) Buchhaltung Kopf), 799 (H72 (d) Einkauf-
+ Meldung nach "Alle") und 800 (H72 (e) Tooltip nicht mehr "live" über 2 Min.) ANGENOMMEN. Kein neuer Befund. H76 und H72 (a)–(e) umgesetzt; H72 (f) offen.
+ Geprüft: Zip md5 797 3d936bdb, 798 bebd06be, 799 7e4ce3be, 800 0a760432 = Berichte (Vorversion 796 aus Git, md5 9f177873). addon_check 799 und 800 OK (MIT Lua-Syntax,
+ lupa); 797/798 nur "niedriger als 799/800" (erwartet), deren geänderte Dateien sind in 799/800 unverändert enthalten. cmp je Paar: 797 nur AHAnalyzerPro (QUIET_JOBS,
+ Version) + Fremd.lua; 798 nur UI_Ledger; 799 nur UI_Buy; 800 nur Tooltip, TooltipLive, Locale + 9 Übersetzungen – je dazu toc/CHANGELOG EN/DE, wie in den Berichten.
+ Kaufweg: Sniper/Buy/Seller/Books/Watcher.lua 800 = 796 (cmp) -> Sn:PriceOK und Kaufweg unberührt.
+ 797: "f2:" in A.QUIET_JOBS (Präfix-Abgleich QuietJob); einzige Aufgabe mit "f2:" ist "f2:luecke" (Fremd 794). Zeitlimit Sn.QUIET_MAX = 1800 s gilt (keine Sperre ohne
+  Zeitlimit). Messung: bytes += #entry.ahl nur wenn Zeichenkette (Ablage Fremd 746 = Zeichenkette), nur in der Diagnose-Zeile F2-LUECKE – O(1) je Item, keine Rechnung.
+ 798: nur die eine Kachel "Gewinn realisiert" (cardDefs hat 1 Eintrag); sub zusätzlich RIGHT an Bild LEFT −6, eine Zeile. Tooltip: "Gold unterwegs" immer, "Herkunft
+  unbekannt" nur wenn abgeschnitten (IsTruncated) – entspricht H72 (c) "nicht im Tooltip"; ProfitTooltip (BH-TT1) unverändert, gleiche Texte/Locale-Schlüssel. Reine Anzeige.
+ 799: self = p (p:Refresh, UI_Buy 994); setMessage schreibt p.message. Meldung wird nur geleert, wenn dort noch genau die Filter-Meldung steht (neuere bleibt);
+  qualMsg/qualHiddenShown zurückgesetzt -> erscheint beim nächsten Ausblenden wieder. Reine Anzeige.
+ 800: liveAge > TL.LIVE_LABEL_S (120) -> "Günstigstes Angebot (geprüft vor %s)" mit TT.Ago (872 s -> floor(872/60) = "14 Min.", nachgerechnet); liveAge danach nur für
+  die Beschriftung verwendet (grep: keine weitere Lesestelle). Neuer Schlüssel in Locale.lua und allen 9 Übersetzungen, je ein %s. Kein Preis geändert.
+ Tests laut Berichten (s797 9/9, s798 8/8, s799 7/7, s800 5/5, je 12/12 Sprachen und Gegenprobe rot) – Hinweis, keine eigene Freigabe.
+ Spieltest 797–800 eingetragen. AHS still: nein (letzter Commit 09:17). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), keine FRAGE AN SUPERVISOR; WARTET AUF NUTZER
+ unverändert (AHledgerAPI-Werte speichern, DATEN-ARCHIV1 Ablage). Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen.
+
 PRÜFUNG 0.65.796 (Supervisor 16.12. 08:41, Wecker) – 796 (H72 (b) Ziel-Tooltip "geprüft vor … Sek.") ANGENOMMEN. Kein neuer Befund. H72 (a)+(b) umgesetzt; (c)–(f) offen.
  Geprüft: Zip md5 9f177873 = Bericht. addon_check OK (MIT Lua-Syntax, lupa). cmp gegen 795: nur Sniper.lua, UI_Sniper.lua, AHAnalyzerPro.lua (nur A.version 21),
  toc (Version), CHANGELOG EN/DE – wie im Bericht. Buy/Seller/Books/Watcher.lua 796 = 795 (cmp); Sniper-Diff nur Sn:CheckedText (3710–3715) -> Sn:PriceOK und Kaufweg unberührt.
