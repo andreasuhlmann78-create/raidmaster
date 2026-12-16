@@ -1,15 +1,11 @@
-# Stand 16.12.2026 03:10 · Version 0.65.784 veröffentlicht (H64 (b) A:PCall, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 04:46 · Version 0.65.784 (alle bis 784 angenommen) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 784 = H64 (b), 783 = H64 (a), 782 = H26, 780 = H25 (b): zur Prüfung (Berichte 0310/0303/0257/0240). 781 angenommen mit H64.
-- 769–779 angenommen.
-- 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
-- 750 angenommen 21:41 mit H56 (a)+(b).
-- 747–749 angenommen 21:29. Nutzer: "übernehmen" erst nach Annahme 751 empfehlen.
-- 746 angenommen 20:44, neu H54 (NIEDRIG, 1c Gewinn beim Verkauf).
-- 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
+- H32: Standard AN schon so (Beleg, Bericht 0442, Test s785 auf ahs-tests-vorab, kommt mit nächster Version).
+- F2-LUECKE1: Messung + Plan, Bericht 0445 mit FRAGE AN SUPERVISOR (API speichern? vergangene Lücken? altes Kennzeichen). Kein Bau vor Antwort.
+- W4-BAU: Plan, Bericht 0445 w4-bau-plan, zur Prüfung. Abruf/Datei = Bot-Projekt, AHS nur Lesen + Zip.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H10 (Upload); H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. Nach Antwort: F2-LUECKE1 Bau (PD7-Kennzeichen, Füllen, Lesestellen), dann W4-Bau; H10/H45 (A)(2) nach Upload.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
@@ -17,6 +13,7 @@
 - CurseForge = 0.65.717 (download/), nächster nur nach RELEASE FREI SUPERVISOR.
 - Masterplan-Entscheide (F2, W4, kleine KI, 8i Kelly, I3/I4/I6, Wächter-Training) – kein Bau ohne Freigabe.
 ## Entscheide des Nutzers seit letztem Stand
+- 16.12. 04:12 H32 Farm-Leiste Standard AN; 04:36–04:38 F2-LUECKE1 (AHledger füllt Lücken, keine Markierung je Wert); 04:39 W4 ja (erst Plan).
 - 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
 - 15.12. 18:09: Cloud-Wecker AHS-Arbeit (:22) und AHS-Arbeit Sicherheit (:52) aus – Wecker soll nur die Sitzung wecken.
 ## Wichtig zu wissen
