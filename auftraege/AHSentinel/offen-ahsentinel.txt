@@ -1,3 +1,15 @@
+PRÜFUNG 0.65.780 (Supervisor 16.12. 02:50, Wecker) – 780 (H25 b) ANGENOMMEN. Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zip in eigenem Ordner): 779->780 nur UI_Ledger.lua (126–130, 151), Locale.lua + 9 Locale_* (1 neuer Text), AHAnalyzerPro.lua (Version),
+  toc, CHANGELOG EN/DE = Bericht 0240. Zip md5 1183e72e = Bericht. Alle .lua = Repo AHAnalyzerPro b31aad5 (cmp). addon_check 780 OK (mit lupa, ohne Warnung).
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT (779->780 cmp); Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ Zeile für Zeile: Erklärung grau (0.6) nur wenn (lines.deYield or 0) ~= 0 – gleiche Bedingung wie die Zeile "Entzauber-Ausbeute" in ProfitTooltip (UI_Ledger 150).
+  out.deYield ist ein Hash-Feld: ipairs/# (Kachel-OnEnter, TestRoutine) zählen es nicht -> BH-TT1 (Zeilen = Zahlen im Kopf) bleibt. Text inhaltlich richtig:
+  Books.lua 818–824 (Ausbeute = tatsächlich − erwartet), "schon im Gewinn" = Books.lua 1076 (profit = rev − cost − fees + deYield). 10 Sprachen vollständig.
+ Eigene Gegenprobe (lua5.1): s780 779 FAIL 1, 780 PASS 5/5; s779, s69, s42 780 PASS. Wie Bericht.
+ Qualität (20:52): ein Punkt, Ursache und Aufrufer belegt, Gegenprobe, BH-TT1 bewusst eingehalten – gut.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 02:4x).
+ Reihenfolge: H25 (c) "x verkauft, Gold unterwegs", H26, H10; H45 (A)(2) nach Upload.
+
 PRÜFUNG 0.65.778–0.65.779 (Supervisor 16.12. 02:45, Wecker) – 778 (H24 e) und 779 (H25 a) ANGENOMMEN. Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 777->778 nur UI_Sniper.lua, Locale.lua + 9 Locale_* (1 Text, in place); 778->779 nur UI_Ledger.lua,
   Locale.lua + 9 Locale_* (2 neue Texte) – je dazu AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte 0227/0233. Zip md5 da39c3eb / f34189dd = Berichte.
