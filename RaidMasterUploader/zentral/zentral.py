@@ -40,6 +40,54 @@ def uploader_version() -> str:
     return m.group(1) if m else "0"
 
 
+# AHL-MAIL1 (Entscheid des Nutzers 16.12.2026 04:50): eine verworfene AHledger-Lieferung ist eine WARNUNG (Lauf grün, keine Mail). ERNST (rot -> Mail):
+# eigener Fehler (Ausnahme, Schreiben/Push), AHledger sperrt (401/403), VERWORFEN_ROT verworfene Lieferungen in Folge oder letzte gute Tabelle älter als ALT_ROT.
+VERWORFEN_ROT = 3
+ALT_ROT = 6 * 3600
+ERNST_HTTP = ("401", "403")
+
+
+def verworfen_zaehlen(sh, res: str, now: float) -> dict:
+    """Zähler im Vermerk des Zweigs "ahledger" (verworfen_folge, verworfen_zuletzt) und Alter der letzten guten Tabelle ("geholt").
+    Der Zähler gilt nur, solange seit dem letzten Verwerfen keine gute Tabelle kam (geholt ≤ verworfen_zuletzt); eine gute Tabelle eines Uploaders
+    schreibt einen neuen Vermerk ohne Zähler. Schreibt nur bei res == "verworfen" (ein Commit). {"folge": n, "alter_s": s|None}"""
+    meta, tsha = sh.read()
+    geholt = float(meta.get("geholt") or 0)
+    folge = 0
+    if res == "verworfen":
+        if int(meta.get("verworfen_folge") or 0) > 0 and float(meta.get("verworfen_zuletzt") or 0) >= geholt:
+            folge = int(meta["verworfen_folge"])
+        folge += 1
+        sh.write(dict(meta, verworfen_folge=folge, verworfen_zuletzt=int(now)), table_sha=tsha)
+    return {"folge": folge, "alter_s": int(now - geholt) if tsha and geholt else None}
+
+
+def ausgang(r: str, i: dict) -> tuple[int, list[str]]:
+    """AHL-MAIL1: (Exit-Code, Zeilen fürs Protokoll im GitHub-Format). 0 = grün (auch bei Warnung), 1 = rot (Mail an den Nutzer)."""
+    ernst = []
+    if r == "fehler":
+        ernst.append("AHledger zentral: eigener Fehler")
+    if r in ERNST_HTTP:
+        ernst.append(f"AHledger antwortet {r} (gesperrt?)")
+    for teil in ("verlauf", "verlauf_maerkte"):
+        if "fehler" in i.get(teil, []):
+            ernst.append(f"{teil}: Fehler")
+    for teil in ("eigen", "gehirn", "maerkte"):
+        if i.get(teil) == "fehler":
+            ernst.append(f"{teil}: Fehler")
+    a = i.get("ahl") or {}
+    folge, alter = int(a.get("folge") or 0), a.get("alter_s")
+    if folge >= VERWORFEN_ROT:
+        ernst.append(f"AHledger-Lieferung {folge}× in Folge verworfen – Preisquelle weg")
+    if alter is not None and alter > ALT_ROT:
+        ernst.append(f"letzte gute AHledger-Tabelle {alter / 3600:.1f} Std. alt (Grenze {ALT_ROT // 3600} Std.)")
+    zeilen = [f"::error::{e}" for e in ernst]
+    if r == "verworfen" and folge < VERWORFEN_ROT:
+        zeilen.append(f"::warning::AHledger-Lieferung verworfen ({folge}× in Folge, rot ab {VERWORFEN_ROT}×)"
+                      + (f"; letzte gute Tabelle {alter / 3600:.1f} Std. alt" if alter is not None else "") + " – nichts geschrieben, Lauf grün.")
+    return (1 if ernst else 0), zeilen
+
+
 def http_get(url: str, headers: dict):
     """(Status, Kopf, Inhalt) – Zertifikat geprüft; HTTP-Fehler als Status (429/503 mit Retry-After)."""
     req = urllib.request.Request(url, headers=headers)
@@ -79,6 +127,11 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
                     get=get or http_get, clock=clock, shared=fremd.Shared(api, fremd.ZENTRAL, sleep=sleep))
     f._say_once = lambda *a, **k: None                # kein AddOns-Ordner in Actions – Hinweis unnötig
     res = f._tick_shared(clock())
+    try:                                              # AHL-MAIL1: Zähler/Alter; ein Fehler hier ist ernst (Schreiben scheitert) -> rot
+        info["ahl"] = verworfen_zaehlen(f.shared, res, clock())
+    except Exception as e:  # noqa: BLE001
+        log(f"AHledger zentral: Zähler nicht geschrieben ({type(e).__name__}: {str(e)[:200]}).")
+        res = "fehler"
     s = st.get("fremd") or {}
     log(f"AHledger zentral: Ergebnis {res}; Status {s.get('status') or '-'}; Items {s.get('items') or '-'}; Weg {s.get('weg') or '-'}")
     for line in lines:                                # nur Zählwerte/Gründe, nie Tabelleninhalt
@@ -115,7 +168,15 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
     return res
 
 
-if __name__ == "__main__":
+def main(log=print, **kw) -> int:
+    """Ein Lauf + Exit-Code nach AHL-MAIL1. Ausnahmen (z. B. Push scheitert vor dem Zähler) gehen durch -> Python endet mit 1 (rot)."""
     i: dict = {}
-    r = run(info=i)
-    sys.exit(1 if r in ("fehler", "verworfen") or "fehler" in i.get("verlauf", []) or "fehler" in i.get("verlauf_maerkte", []) or "fehler" in (i.get("eigen"), i.get("gehirn"), i.get("maerkte")) else 0)
+    r = run(info=i, log=log, **kw)
+    code, zeilen = ausgang(r, i)
+    for z in zeilen:
+        log(z)
+    return code
+
+
+if __name__ == "__main__":
+    sys.exit(main())

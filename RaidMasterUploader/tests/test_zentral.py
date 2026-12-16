@@ -148,6 +148,101 @@ class Zentral(unittest.TestCase):
         self.assertIn(self.lauf(), ("aktuell", "geteilt", "wartet"))
         self.assertEqual(len(self.net.calls), 1)                            # zentral holte nicht nochmal
 
+    # -- AHL-MAIL1 (Entscheid des Nutzers 16.12.2026 04:50): verworfene Lieferung = Warnung (grün), Ernstes rot -------------------------------------
+    def kaputt(self, an=True):
+        self.net.__class__ = type("Kaputt", (AHledger,), {"__call__": lambda s, u, h: (s.calls.append((s.clock[0], h)) or
+                                                                                      (200, {}, b"GSPRICES1|forever|x\nkaputt\n"))}) if an else AHledger
+
+    def haupt(self):
+        if self.gh.refs["main"] == "0" * 40:                                # echter main-Stand, sonst scheitern Märkte/Eigen/Gehirn am Test-Ref
+            api = daten.GitHubAPI(self.gh.repo, TOKEN)
+            self.gh.refs["main"] = api.commit("Daten", api.make_tree({"LIESMICH.txt": api.blob(b"x")}))
+        self.out.clear()
+        return zentral.main(log=self.out.append, env={"DATEN_REPO": self.gh.repo, "DATEN_TOKEN": TOKEN}, get=self.net,
+                            sleep=lambda s: None, clock=lambda: self.clock[0])
+
+    def zeilen(self, art):
+        return [z for z in self.out if z.startswith(f"::{art}::")]
+
+    def test_verworfen_einmal_gruen_mit_warnung(self):
+        self.assertEqual(self.haupt(), 0)                                   # gute Tabelle
+        self.clock[0] += 3600
+        self.kaputt()
+        self.assertEqual(self.haupt(), 0)
+        self.assertEqual(self.zeilen("error"), [])
+        self.assertEqual(len(self.zeilen("warning")), 1)
+        self.assertIn("verworfen (1× in Folge, rot ab 3×); letzte gute Tabelle 1.0 Std. alt", self.zeilen("warning")[0])
+        meta, tsha = fremd.Shared(daten.GitHubAPI(self.gh.repo, TOKEN), "x").read()
+        self.assertEqual((meta["verworfen_folge"], meta["verworfen_zuletzt"]), (1, int(self.clock[0])))
+        self.assertIsNotNone(tsha)                                          # gute Tabelle bleibt geteilt
+        self.assertNotIn("kaputt", "\n".join(self.out))                    # nie Inhalt im Protokoll
+
+    def test_drei_in_folge_rot(self):
+        self.haupt()
+        self.kaputt()
+        codes = []
+        for _ in range(3):
+            self.clock[0] += 3600
+            codes.append(self.haupt())
+        self.assertEqual(codes, [0, 0, 1])
+        self.assertIn("::error::AHledger-Lieferung 3× in Folge verworfen – Preisquelle weg", self.out)
+        self.assertEqual(self.zeilen("warning"), [])
+
+    def test_gute_tabelle_setzt_zaehler_zurueck(self):
+        self.haupt()
+        for kaputt in (True, True, False, True, True):                     # dazwischen 304 = gute (unveränderte) Tabelle, Vermerk behält Felder
+            self.clock[0] += 3600
+            self.kaputt(kaputt)
+            self.net.mode = "304"
+            self.assertEqual(self.haupt(), 0)
+            self.assertIn("Ergebnis verworfen" if kaputt else "Ergebnis 304", self.out[0])
+        self.assertIn("verworfen (2× in Folge", self.zeilen("warning")[0])
+        meta, _ = fremd.Shared(daten.GitHubAPI(self.gh.repo, TOKEN), "x").read()
+        self.assertEqual(meta["verworfen_folge"], 2)
+
+    def test_gute_tabelle_eines_uploaders_setzt_zurueck(self):
+        self.haupt()
+        self.kaputt()
+        for _ in range(2):
+            self.clock[0] += 3600
+            self.haupt()
+        sh = fremd.Shared(daten.GitHubAPI(self.gh.repo, TOKEN), "pc")      # Uploader holt 2 Std. später eine gute Tabelle (Reserve)
+        meta, tsha = sh.read()
+        sh.write(dict(meta, geholt=int(self.clock[0]) + 60), table_sha=tsha)   # 1 Min. nach dem letzten Verwerfen; Zähler-Felder bleiben stehen
+        self.clock[0] += 3660
+        self.assertEqual(self.haupt(), 0)
+        self.assertIn("verworfen (1× in Folge", self.zeilen("warning")[0])
+
+    def test_alte_tabelle_rot_auch_ohne_verwerfen(self):
+        self.haupt()
+        self.net.mode = "429"                                               # AHledger bremst lange: nichts Brauchbares
+        codes = []
+        for k in range(7):
+            self.clock[0] += 3600
+            codes.append(self.haupt())
+        self.assertEqual(codes, [0, 0, 0, 0, 0, 0, 1])                      # genau 6 Std. grün, 7 Std. rot
+        self.assertEqual(self.zeilen("error"), ["::error::letzte gute AHledger-Tabelle 7.0 Std. alt (Grenze 6 Std.)"])
+
+    def test_401_rot(self):
+        self.net.__class__ = type("Gesperrt", (AHledger,), {"__call__": lambda s, u, h: (s.calls.append((s.clock[0], h)) or (401, {}, b""))})
+        self.assertEqual(self.haupt(), 1)
+        self.assertIn("::error::AHledger antwortet 401 (gesperrt?)", self.out)
+
+    def test_push_scheitert_rot(self):
+        orig = daten.GitHubAPI.make_tree
+        daten.GitHubAPI.make_tree = lambda *a, **k: (_ for _ in ()).throw(RuntimeError("push"))
+        try:
+            with self.assertRaises(RuntimeError):                           # Python endet mit 1 -> rot
+                self.haupt()
+        finally:
+            daten.GitHubAPI.make_tree = orig
+
+    def test_eigener_teilfehler_rot(self):
+        self.assertEqual(zentral.ausgang("ok", {"gehirn": "fehler"})[0], 1)
+        self.assertEqual(zentral.ausgang("ok", {"verlauf": ["ok", "fehler"]})[0], 1)
+        self.assertEqual(zentral.ausgang("fehler", {})[0], 1)
+        self.assertEqual(zentral.ausgang("ok", {"ahl": {"folge": 0, "alter_s": 6 * 3600}}), (0, []))   # genau 6 Std. noch grün
+
     def test_vorlage(self):
         yml = open(os.path.join(HERE, "zentral", "ahledger.yml"), encoding="utf-8").read()
         self.assertIn("workflow_dispatch", yml)
