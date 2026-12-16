@@ -1,0 +1,15 @@
+AHSentinel 0.65.796 – H72 (b) SNIPER: ZIEL-TOOLTIP "geprüft vor … Sek." STATT NUR "vor … s" – umgesetzt, zur Prüfung
+Zeit 08:34 (Europe/Zurich, 2026-12-16). Auf 0.65.795 aufgebaut. Zip md5 9f177873. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 795: Sniper.lua (Sn:CheckedText), UI_Sniper.lua (1 Aufruf), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (belegt): UI_Sniper 109–110 (795) setzt im Ziel-Tooltip (TargetTooltipLines, Kommentar TB196-2 "geprüft vor …") die Zeile aus Sn:CheckedText (Sniper 3710–3713),
+ und die liefert nur L["vor %d s"] -> "vor 118 s" ohne Beschriftung. Der beschriftete Text L["geprüft vor %d Sek."] liegt seit SN-ALLE1 in Locale 2942 und allen 11
+ Übersetzungen, wurde aber nirgends benutzt (grep: nur Locale-Dateien).
+ÄNDERUNG: Sn:CheckedText(key, labeled) – mit labeled = true der beschriftete Text; UI_Sniper 109 ruft mit true. Ohne Argument wie bisher L["vor %d s"]
+ (TestRoutine T727 Zeile 15042 vergleicht genau diesen Text – bleibt grün).
+AUFRUFER von Sn:CheckedText: UI_Sniper 109 (Ziel-Tooltip, jetzt beschriftet), TestRoutine 15018/15028 (T727, unbeschriftet). Reine Anzeige.
+TESTS: NEU s796_sniper_tooltip_geprueft (Ziel, checkedAt = jetzt − 118 s, UI.SniperTooltipLines mit echter Ziel-Zeile aus GetTargets): 796 PASS 6/6 mit/ohne
+ UI_REAL, 12/12 Sprachen (Vergleich über L[...] – sprachneutral); Gegenprobe 795 FAIL (Zeile "vor 118 s"). Testroutine s42/s44/s88/s272 4/4; Sniper snpart00–02 +
+ Gold buytests 254/255 – einzige Abweichung s271d_sniper_s6_reload_b (Paar-Test, einzeln ohne _a erwartet rot, wie bei jeder Version).
+HINWEIS zu 795 (H72 a): Der Auftrag nannte "Ziel erfüllt"/"Budget reicht nicht". Umgesetzt mit dem vorhandenen Status "Menge erreicht" (gleiche Bedeutung, schon in
+ 12 Sprachen, gleich wie bei Ware); bei Budget gibt es weiter die vorhandenen Status "über Budget"/"zu wenig Gold". Neuer Text nur auf Wunsch.
+NÄCHSTER PUNKT: H76 (f2: in QUIET_JOBS), dann H72 (c)–(f), H73.
