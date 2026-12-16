@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-16T12:23:39Z (Commit 63c4c29), Server: Alpine Vanguard
+Geprüft: 2026-12-16T13:23:47Z (Commit ec2e089), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -10,7 +10,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 32 Std. |
+| ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 33 Std. |
 | ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 17 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
@@ -19,14 +19,14 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 23 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 37 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.809.md | #ahsentinel | 100 % | 35 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.810.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 42 Tage |
-| ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 5 Tage |
+| ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 6 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 42 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0.9.113.md | #buffsentinel | 100 % | 8 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 34 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.67.md | #guildsentinel | 100 % | 8 Tage |
-| ✅ ok | hyjal-taktik__uebersicht-1.2.md | #hyjal-taktik | 100 % | 5 Tage |
+| ✅ ok | hyjal-taktik__uebersicht-1.2.md | #hyjal-taktik | 100 % | 6 Tage |
 | ✅ ok | levelpilot__levelpilot-3.13.42.md | #levelpilot | 100 % | 7 Tage |
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 28 Tage |
 | ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 45 Tage |
