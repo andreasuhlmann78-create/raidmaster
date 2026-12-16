@@ -1,0 +1,12 @@
+AHSentinel – H32 FARM-LEISTE BEIM ERSTEN START AN (Entscheid Nutzer 16.12. 04:12) – BELEG, KEIN CODE NÖTIG, zur Prüfung
+Stand: 0.65.784 (keine neue Version).
+BELEG (Datei:Zeile, 0.65.784):
+ - UI_FarmLive.lua 32: LV:Enabled() = Settings().farmLive ~= false -> ohne gespeicherte Wahl (nil, erster Start) AN.
+ - UI_FarmLive.lua 6: Kommentar "Vorgabe AN bei automatischem Start (settings.farmLive ~= false)".
+ - FarmSession.lua 52: Automatik = not (s.farmAuto == false) -> Farm-Sitzung (und damit die Leiste, LV:Wanted 33–37) startet ohne Wahl automatisch.
+ - UI_Main.lua 5162: Knopf in den Optionen zeigt "an", solange farmLive ~= false.
+ - Kein Standardwert farmLive = false irgendwo (grep über alle .lua: einziger Schreiber UI_FarmLive 570, nur beim Klick des Spielers).
+ Bestehende Einstellungen: eine gespeicherte Wahl "aus" (false) bleibt aus – nichts wird überschrieben.
+TEST: NEU s785_farmleiste_standard_an (frische Einstellungen: farmLive nil, LV:Enabled true, farmAuto nicht aus; gesetzte Wahl false bleibt aus): 784 PASS 7/7
+ mit und ohne UI_REAL. Gegenprobe: entfällt (keine Code-Änderung; der Test belegt den bestehenden Zustand). Test liegt auf ahs-tests-vorab und kommt mit der nächsten Version nach main.
+NÄCHSTER PUNKT: F2-LUECKE1 (zuerst messen: Felder/Zeitraster von AHledger, Lücken der eigenen Historie im Daten-Repo), danach W4-BAU-Plan.
