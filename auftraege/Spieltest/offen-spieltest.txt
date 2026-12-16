@@ -67,6 +67,12 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.790–791 (Supervisor 16.12. 07:15, Code geprüft):
+  H67 (0.65.790): 2–3 Ware-Ziele (z. B. Leinen- und Wollstoff), Sniper 5 Min. AN. Jede Chat-Zeile "Treffer: …" nennt das Item, das in dem Moment im Fenster steht
+   (nie ein anderes, nie "Wollstoff 24c" o. ä.). Ein wartender Treffer bekommt seine Zeile erst, wenn er nach vorne kommt. Leuchten/Ton wie bisher. Danach Upload
+   (ohne Entwicklermodus): Zeilen SNIPER-TREFFER/SNIPER-FREMD belegen Preis und Herkunft jeder Zeile. Bild bitte, falls doch ein fremder Preis kommt.
+  H70 (0.65.791): Maus über ein Rezept (z. B. "Pläne: Festungsstulpen") in einer AHSentinel-Liste UND im Auktionshaus/Taschen, dann "/ahs preisquelle" (ohne Angabe):
+   Ausgabe nennt das REZEPT (nicht das hergestellte Item). Gegenprobe über einem normalen Item: nennt dieses Item.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.789 (Supervisor 16.12. 06:40, Code geprüft):
   H75 (0.65.789): Ware-Ziel mit Sniper AN, Chat zeigt "Treffer: …". Ein paar Stück kaufen; steht danach weiter Ware zum selben Preis: genau EINE neue Zeile "Treffer: …"
    im Chat (vorher kam keine mehr). Ohne Kauf bleibt es bei einer Zeile je Preis.

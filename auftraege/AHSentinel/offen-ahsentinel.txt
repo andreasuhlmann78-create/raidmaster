@@ -1,3 +1,23 @@
+PRÜFUNG 0.65.790–0.65.791 (Supervisor 16.12. 07:15, Sicherheits-Wecker) – 790 (H67 Chat nur für Treffer im Fenster) und 791 (H70 /ahs preisquelle) ANGENOMMEN. Kein neuer Befund.
+ Geprüft: Zip md5 790 bf650902, 791 944470af = Berichte, addon_check OK (nur Warnung Lua-Syntax ohne luac). cmp aller Dateien: 790 gegen 789 nur Sniper.lua,
+ AHAnalyzerPro.lua (A.version), toc, CHANGELOG EN/DE; 791 gegen 790 nur AHAnalyzerPro.lua, Tooltip.lua, toc, CHANGELOG EN/DE – wie in den Berichten.
+ Buy/Seller/Books/Watcher.lua 790 = 789 (cmp), 791 unverändert dazu. Sn:PriceOK unverändert im Kaufweg (Sniper 313/1231/4061/4125/4544). Kaufweg unberührt.
+ 790 Sniper-Diff Zeile für Zeile: Sn:Alert(plan, fresh, mode) – "nochat": Note/Pulse ja, keine Chat-Zeile, printedAt/lastAlertID unverändert (Treffer meldet
+  später); "chatonly": nur Chat (keine doppelte snipe-Notiz, kein zweites Leuchten). FinishSearch: shown = plan.key == ownPlan.key, sonst "nochat" (Leuchten/Ton
+  bleiben beim Ziel der eben fertigen Suche, AHS-SG6). NoteFront: bei Wechsel vorne Alert(PlanNext(), "chatonly") in pcall, nur wenn fp.key == k. NoteFront läuft in
+  FinishSearch VOR Alert -> kommt der eigene Treffer nach vorne, druckt NoteFront die Zeile, Alert(nil) danach nicht doppelt (printedAt == id). PlanNext zusätzlich
+  nur bei Wechsel vorne; ohne Zustandsänderung ausser Listen-Markierungen (gleich neu gesetzt) und staleNote – unbedenklich, keine Taktlast. lastAlertID nur noch
+  in TestRoutine gelesen.
+  Hinweis: Herkunft der 24c-Zeile selbst ist laut Bericht nicht belegbar (vor 788 keine Messzeile je Treffer) – der Beleg folgt aus SNIPER-TREFFER im nächsten
+  Spieltest (Spieltest H67 eingetragen). Bleibt dort eine Zeile mit fremdem Preis -> neue H-Nummer.
+ 791 Diff: preisquelle ohne Angabe -> 1. Zeilen-Kontext (A.Tooltip.rowCtx, owner == GameTooltip:GetOwner(), itemID der Zeile – UI_Main 1219 setzt owner/itemID),
+  2. tooltip.__ahsFirst (TT:Handle merkt das ERSTE Item seit dem Leeren; Cleared an OnTooltipCleared UND OnHide, Tooltip 2528/2529/2551 leert es), 3. GetItem wie
+  bisher. Nie über den Namen. GetOwner in pcall. Mit Angabe (Link/Nummer/Name) unverändert. Verdacht des Berichts (GetItem liefert bei Rezepten das angehängte
+  Item) im Spieltest bestätigen (eingetragen). H67 und H70 damit umgesetzt (H67: Herkunft-Beleg im Spieltest offen).
+ Tests laut Berichten (s790 4/4, s791 7/7, je 12/12 Sprachen, Gegenproben FAIL) – Hinweis, keine eigene Freigabe.
+ Keine FRAGE AN SUPERVISOR. WARTET AUF NUTZER unverändert (AHledgerAPI-Werte speichern, DATEN-ARCHIV1 Archiv-Ablage). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717),
+ kein CurseForge-Release -> keine Spieler-Antworten. Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen. AHS still: nein (letzter Commit 07:12).
+
 PRÜFUNG 0.65.789 (Supervisor 16.12. 06:40, Wecker) – 789 (H75 Chat nach Kauf) ANGENOMMEN. Kein neuer Befund. H75 damit umgesetzt.
  Geprüft: Zip md5 57dbab59 = Bericht, addon_check OK (nur Warnung Lua-Syntax ohne luac). cmp aller Dateien gegen 788: Sniper.lua, AHAnalyzerPro.lua (nur A.version 21),
  toc (Version), CHANGELOG EN/DE – wie im Bericht. Buy/Seller/Books/Watcher.lua 789 = 788 (cmp). Sn:PriceOK unverändert und weiter im Kaufweg (Sniper 4054/4118/4537).
