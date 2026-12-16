@@ -1,8 +1,6 @@
-# Stand 16.12.2026 06:09 · Version 0.65.788 veröffentlicht (H66 Ware-Treffer je Preisstufe, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 06:33 · Version 0.65.789 veröffentlicht (H75 Chat nach Kauf, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 788 = H66 (HOCH). Bericht 0609, zur Prüfung. s717 an H66-Regel angepasst (Ware gleicher Preis = derselbe Treffer).
-- 787 = H74 (Prüfsumme ohne l, alte Clients). Bericht 0553, zur Prüfung. 785 angenommen mit H74. Paar-Test s787 a/b (a neue, b alte Version).
-- 786 = H65 (HÖCHSTE, Gold). Bericht 0546, zur Prüfung. Spieltest Runde 5: H66–H73 offen (H66 HOCH zuerst).
+- 789 = H75. Bericht 0633, zur Prüfung. 786–788 angenommen 06:16 (H65, H74, H66).
 - 785 = F2-LUECKE1 Schritt 1 (Kennzeichen f=18, Zeile l=1+s=1, PD7 fl=6). Bericht 0529, zur Prüfung. Freigabe Supervisor 05:14: nur Uploader-Tabelle,
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
@@ -18,7 +16,7 @@
 - 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
 - 15.12. 18:09: Cloud-Wecker AHS-Arbeit (:22) und AHS-Arbeit Sicherheit (:52) aus – Wecker soll nur die Sitzung wecken.
 ## Wichtig zu wissen
-- Wecker: "AHS Wecker 30 Min." und "AHS Wecker 60 Min." (send_later, je Wecken neu setzen; zuletzt trig_01982jxRV1wdwDxFzNiNXnHf / trig_01F5SegmoAMLDUGyu4QRUS8S).
+- Wecker: "AHS Wecker 30 Min." und "AHS Wecker 60 Min." (send_later, je Wecken neu setzen).
   Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
 - 751: Books DeyScan a.parts je Entzauberung, a.adds je Verkauf (Schutz), Apply nutzt a.adds. s752 neu (Zufallsprobe 150).
 - 747: Books DeyScan (dey->de über Figur+Teil+Zeit, Probe Einstand−Σm3 = −amt), DEYieldPreview/Apply/Undo, db.deyRepBackup; UI_Ledger H53. s748 neu.
