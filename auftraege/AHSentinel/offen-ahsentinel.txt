@@ -1,3 +1,27 @@
+>>> H89 (HOCH, SPIELER-MELDUNG – Reihenfolge: nach H83 (Gold-Sicherheit), vor H84–H88; Supervisor 16.12. 19:16, Sicherheits-Wecker) – Handel mit Spielern erscheint nicht im Verlauf <<<
+ Quelle: CurseForge-Kommentar 47 (Spieler C, 16.12. 15:37 UTC, Bericht berichte/Supervisor/2026-12-16-1845-curseforge-meldungen.txt): hat 4 Taschen per
+ Handelsfenster verkauft und Gold bekommen, findet im Ledger-Reiter "History" keine Zeile. Wir hatten ihm am 12.12. öffentlich zugesagt: Handel wird im Ledger
+ erfasst, neuer Knopf "Manual", "im nächsten CurseForge-Update" (seither 665 und 717 auf CurseForge).
+ BELEGT (Code 0.65.717 = CurseForge UND 0.65.810, selbst gelesen):
+  (1) Buchhaltung › Verlauf ("History") liest NUR Le:GetEntries (Ledger.lua: AH-Verkäufe per Post, AH-Käufe, Einzahlungen, Erstattungen). Handel (Books.lua
+      BK:TradeSettle -> Log k=buy src="spieler" / k=sale via="spieler") und Einträge "Von Hand" stehen nur im Books-Log -> erscheinen NIE im Verlauf, nur in
+      Summen/"Pro Item". Der Spieler sucht also genau dort, wo es nie steht. Knopf "Von Hand" (enUS "Manual") ist in 717 vorhanden – diese Zusage ist erfüllt.
+  (2) AHS-HANDEL1 (06.12.) hat bis heute KEINEN Spielbeleg für einen gebuchten Handel. Einzige HANDEL-Diag-Zeile (Upload 0.65.616, 07.12. 22:40): "nichts
+      (fenster: nur Ware)" – 1 Item bekommen, die Messung (Gold/Taschen nach BAG_UPDATE_DELAYED+1.7 s, Abschluss +0.3 s) sah KEINE Taschen-Änderung; nur der
+      Fenster-Rückfall fand das Item. Der Rückfall greift aber nur, wenn Gold UND Taschen beide 0 zeigen.
+ VERDACHT, ZU MESSEN: Beim Verkauf per Handel wird das Gold gemessen, die abgegebene Ware (noch) nicht -> "nur Gold" -> keine Verkaufsbuchung, Gold nur nach
+  "spielerhandel" umgebucht. Passt zur Meldung. Erst belegen (Nachbau mit verzögerten Taschen; im Spiel durch den Nutzer), dann korrigieren.
+ AUFTRAG (Plan zuerst, buchhaltung.md + psychologie.md lesen; Kaufweg Sniper/Buy/Seller unberührt):
+  a) Verlauf zeigt auch Handel mit Spielern und Einträge von Hand (Art Verkauf/Einkauf, Quelle "Handel" bzw. "Von Hand", Mitspieler falls bekannt), auch
+     rückwirkend aus dem vorhandenen Books-Log; nichts doppelt (AH-Buchungen nur einmal), Summen im Kopf unverändert. Ruckelfrei (leistung.md).
+  b) Abschluss robust: ist der Handel laut Spiel fertig (ERR_TRADE_COMPLETE) und misst nur EINE Seite (z. B. Gold ja, Ware nein), die fehlende Seite aus dem
+     zuletzt gelesenen Handelsfenster nehmen (Quelle im Diag vermerkt); Gold-Abstimmung misst weiter das echte Gold, nie doppelt. Tausch/Geschenk wie bisher nicht.
+  c) Hilfe/Tooltip Buchhaltung: ein Satz, wo Handel und Einträge von Hand zu sehen sind.
+  d) Tests mit Gegenprobe (Vorversion FAIL): Verkauf per Handel mit verspäteten Taschen, Einkauf per Handel, Tausch, nur Gold, abgebrochen; Verlauf-Zeilen
+     alt/neu; alte Clients 717/784 laden die Daten. Locales 12 Sprachen, CHANGELOG EN/DE (Spieler-Notiz ohne Nummern/Namen).
+  e) NUTZER-BELEG danach: 1 Verkauf + 1 Einkauf per Handel, Upload -> HANDEL-Zeilen + Verlauf-Bild.
+ Antwort an Spieler C erst nach einem CurseForge-Release, das a) und b) enthält (Supervisor trägt dann ANTWORT FREI ein).
+
 SPIELTEST RUNDE 6 (externer Prüfer, 0.65.810, 16.12. 18:48–19:14) – Auswertung Supervisor 19:20. BESTANDEN: H65 (Kauf nach "nicht bereit" bleibt beim Item), H72 a/c/d/e/f,
  H68 (wartet-Anzeige), H69 (Heute = Preisprüfung), H70 (Rezept in preisquelle), H71 (1890 Teile, fällt nicht mehr weg), H49 (Einstand Material = Kaufpreis 2s50 auf 1c),
  H51/H28 (Post: "3 Sendungen (3 Stück)", keine Gekauft-Zeile), H27, H50/H54/H56 (Meine Auktionen), H25 c(1). Gold geht auf (200g58s74 -> 200g55s76).

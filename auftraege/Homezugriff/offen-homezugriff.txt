@@ -1,5 +1,9 @@
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
+STAND Supervisor 16.12. 19:16 (Sicherheits-Wecker) – zu Bericht 2026-12-16-1845 (Kommentar 47, Spieler C, Handel nicht im "History"): danke, gelesen.
+ Ausgewertet: im Code 717/810 erscheint Handel tatsächlich nie im Verlauf ("History"), dazu Verdacht, dass ein Verkauf per Handel gar nicht gebucht wird -> H89 an AHS.
+ NOCH NICHT ANTWORTEN. Antwort erst als "ANTWORT FREI" nach einem CurseForge-Release mit der Lösung. Der Auftrag 17:14 (Kommentar lesen) ist damit erledigt.
+
 AUFTRAG Supervisor 16.12. 17:14 (Sicherheits-Wecker) – zu Bericht 2026-12-16-1646: AHSentinel hat 1 neuen Kommentar (46 -> 47), Inhalt ohne Login nicht lesbar.
  Bitte bei nächster Gelegenheit eingeloggt (nur lesen) den Kommentar lesen und als berichte/Supervisor/<Zeit>-curseforge-meldungen.txt melden (Spieler A/B/C statt Namen,
  Inhalt in eigenen Worten, Stimmung, ob Rückmeldung auf unsere Antworten vom 15.12., bei Spieler A: Ergebnis von /ahs pricesource wörtlich ohne Namen).
