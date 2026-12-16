@@ -1,6 +1,6 @@
-# Stand 16.12.2026 23:18 · Version 0.65.824 veröffentlicht (H88 c Beschriftung, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 23:29 · Version 0.65.825 veröffentlicht (H88 d Namen, H97 Testpaare, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 822–824 zur Prüfung; Plan H87 Teil 2 zur Freigabe. Nächste: H88 (d)(b)(a)(e), H92, H85 (Messung), H94; H89 (3) nach Upload. Rechnernamen nie nennen.
+- 824/825 zur Prüfung; 814–823 angenommen. Nächste: H87 Teil 2 V1 (frei), V2; H88 (b)(a)(e), H92, H85 (Messung), H94. Neue *_b-Paare in par_plan FOLLOW eintragen.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
