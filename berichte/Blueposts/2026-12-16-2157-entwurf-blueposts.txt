@@ -1,0 +1,34 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR
+Geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen" – Lauf 16.12.2026 21:57 MEZ (20:57 UTC)
+Geprüft seit: 16.12.2026 06:46 UTC (letzter Lauf).
+Nichts in auftraege/ geschrieben (Regel Supervisor 14.11.). Kein Befund HOCH oder MITTEL.
+Gelesen: US-Hotfix-Thread 2403040 (Titel weiter "December 15, 2026", kein Post nach #26);
+PTR-Thread 2452142 Post #1 direkt (2026-12-16T00:04:43Z); Raid-Thread 2452302 (nur Post #1, keine Live-Bestätigung);
+gegengeprüft bluetracker.gg (Stand 19:42 UTC), classicwowforever.com/blue-tracker, Warcraft Tavern, gamerfuzion, mein-mmo.
+
+NEUER BLIZZARD-POST (im Morgenlauf 16.12. 07:46 übersehen – Nachtrag)
+1) Kaivax "The WoW Forever Patch 1.60.2 Public Test Realm" – 16.12.2026 00:04 UTC, PTR OFFEN (nicht live)
+   https://us.forums.blizzard.com/en/wow/t/the-wow-forever-patch-1602-public-test-realm/2452142/1
+   Inhalt (eigene Worte): Der Test-Realm für Patch 1.60.2 ist offen. Man braucht einen eigenen PTR-Client
+   (Battle.net, Spielversion "PTR (WoW: Forever)"). Inhaltsangaben folgen "sehr bald". Kein Termin, keine Notizen.
+   Zweitquelle (Warcraft Tavern 16.12., NICHT Blue, nur beobachtet): Skyborne-Modelle in SD; neue Streamer-Modus-
+   Optionen (Zugänglichkeit > Oberfläche), die Chatfenster und Spielernamen verbergen sollen.
+
+VORSCHLÄGE FÜR AUFTRÄGE (alle NIEDRIG, nur Hinweis/Messauftrag – Supervisor entscheidet)
+- Alle Addons (AHSentinel, BuffSentinel, GuildSentinel, ProfessionSentinel, ThreatSentinel, LevelPilot, RaidMaster):
+  BP-2026-12-16-1 NIEDRIG – Patch 1.60.2 kommt. Verdacht, zu messen: neuer Client-Build, evtl. neue Interface-Nummer.
+  Nichts vorher einbauen. Bei Live-Gang: GetBuildInfo() / Interface-Nummer messen, .toc prüfen (alte Clients nicht brechen).
+  Test T-BP-1602-TOC: Addon lädt ohne "veraltet"-Hinweis und ohne Lua-Fehler im Build 1.60.2.
+- GuildSentinel, RaidMaster (Addon), ThreatSentinel, BuffSentinel (alle, die Spielernamen aus Chat/Gruppe lesen):
+  BP-2026-12-16-2 NIEDRIG – Streamer-Modus auf dem PTR (nur Zweitquelle). Verdacht, zu messen: ob bei aktivem
+  Streamer-Modus Namen in Chat-Ereignissen/UnitName/Gildenliste für Addons verborgen oder ersetzt werden.
+  Nur messen, wenn jemand PTR-Zugang hat; sonst nach Live-Gang. Test T-BP-1602-STREAM: mit Streamer-Modus an/aus
+  dieselben Namen in Gildenliste und Addon-Anzeige.
+- Rezeptdaten-Update (geplante Aufgabe): 1.60.2-Datenvergleich beobachten, sobald Build-Notizen da sind.
+
+KEIN NEUER HOTFIX-POST
+- "Additional Raid Adjustments – December 16" (Kaivax 16.12. 02:13 UTC) weiter nur angekündigt; keine Live-Bestätigung.
+- mein-mmo "Hotfixes from December 16" = Inhalt von Kaivax #26 (EU-Datum), nichts Neues.
+- Nichts zu AH, Einzahlung, Post, Händler, Berufen, Entzaubern, Addon-API, Gilde, Chat, Raid-Sperren, Loot.
+- Weiter offen: Schliesskassetten-Fix, Schurkengifte/Blendungspulver BoE, PvP-Ausrüstung 68/70, Verbrauchsgüter-/
+  Material-Verfügbarkeit (Podcast Januar).
