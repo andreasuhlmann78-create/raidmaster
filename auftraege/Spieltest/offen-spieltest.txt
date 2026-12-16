@@ -67,6 +67,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.807–808 (Supervisor 16.12. 12:18, Code geprüft):
+  0.65.807 Buchhaltung behält bis 10000 Buchungen: Buchhaltung öffnen, alle Ansichten und Zeiträume durchklicken -> Zahlen wie vorher, kein Ruckler; /reload ohne
+   spürbar längeres Laden. Nur falls jemand zurück auf eine ältere Version wechselt: beim ersten Buchen darf es einmal kurz (unter einer halben Sekunde) stocken.
+  0.65.808 feste Nummer je Buchung (für das Archiv): im Spiel nichts sichtbar. Nur melden, falls nach /reload oder Ausloggen ein Lua-Fehler kommt oder die
+   Buchhaltung nach dem Zusammenführen zweier Rechner andere Summen zeigt als vorher.
  NEU ZU TESTEN seit 0.65.805–806 (Supervisor 16.12. 11:19, Code geprüft):
   H78 (0.65.805) / H79 (0.65.806): im Spiel nichts sichtbar (wirkt erst, wenn das Entzauber-Protokoll über 10500 Teile wächst bzw. nach einem Wechsel auf eine
    ältere Version). Nur melden, falls Buchhaltung › Entzaubern (Teile, Ausgaben, Gewinn) nach /reload plötzlich springt oder Bestand alte Käufe anders bewertet.

@@ -9,6 +9,9 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 12:18 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS books LOG_HARD 20000 -> 40000 (Bericht 1147) ->
+  (c) LOG_HARD bleibt 20000, nichts bauen (jede Anhebung über ~21000 lässt den alten Client beim Rückwechsel über 0,4 s stocken); (b) 21000/22000 nicht frei;
+  WARTET AUF NUTZER: (a) 40000 mit einmaligem Stocken 8–10 s im alten Client, (d) books.older (grösserer Umbau). Einzelheiten: offen-ahsentinel.txt oben.
 - 11:19 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS ledger 5000 -> 20000 (Bericht 1106) ->
   (c) ledger 10000 frei mit Auflagen (alter Client beim Rückwechsel messen, > 0,4 s anhalten; CHANGELOG-Hinweis). WARTET AUF NUTZER: (a) 20000 (alter Client stockt
   einmalig 1,1–1,5 s, verliert beim Rückwechsel 15000 Buchungen); (b) ledger.older = grosser Umbau, nicht frei. offen-ahsentinel.txt oben.

@@ -1,3 +1,48 @@
+PRÜFUNG 0.65.807–0.65.808 (Supervisor 16.12. 12:18, Sicherheits-Wecker) – 807 (DATEN-ARCHIV1 (1) ledger-Kappung 5000 -> 10000) ANGENOMMEN, kein Befund.
+ 808 (DATEN-ARCHIV1 (2) Kennung "n") ANGENOMMEN MIT BEFUND MITTEL H81 (Kennung nach "Buchhaltung neu" wiederverwendet). H80 erledigt (Messung 0 Fälle, Kommentar im Code).
+ Geprüft: Zip md5 807 bf56c661, 808 dd55473f = Berichte (Vorversion 806 d49bba2c). addon_check 808 OK MIT Lua-Syntax (lupa); 807 nur "niedriger als 808" (erwartet),
+ seine einzige Code-Änderung (Ledger MAX_ENTRIES/Le:Prune) ist in 808 unverändert enthalten. cmp: 807 nur Ledger, AHAnalyzerPro (Version), toc, CHANGELOG EN/DE; 808 nur
+ Ledger (Le.ArchiveIds am Ende), Merge (mr an 4 Stellen), AHAnalyzerPro (Ausloggen + Version), Disenchant (nur Kommentar H80), toc, CHANGELOG EN/DE – wie in den Berichten.
+ Keine neuen Texte/Locales. Kaufweg: Sniper/Buy/Seller/Books/Watcher.lua 808 = 806 (cmp) -> Sn:PriceOK und Kaufweg unberührt.
+ 807: Le:Prune kürzt erst über 10500 (PRUNE_SLACK) und dann in einem Durchgang: keep[i] = keep[i+drop] für i 1..10000 (Quelle immer hinter dem Ziel -> nichts
+  überschrieben), danach n..10001 = nil -> genau die drop ältesten weg, Reihenfolge bleibt. Alters-Grenze (list[1].t < cutoff) wie vorher. Leser nehmen nirgends ≤ 5000
+  an (Bericht, grep "5000" nur MAX_ENTRIES). Auflagen 11:19 eingehalten: alter Client beim Rückwechsel 784 189/191 ms, 717 189/191 ms (< 0,4 s; passt zur Schätzung
+  0,23–0,30 s), CHANGELOG EN/DE mit Hinweis Rückwechsel, Laden +0,15 s, SV +1,6 MB, Takt ohne over16/over40.
+ 808: AI.Number vergibt bei der ersten Prüfung n = 0 an alles Vorhandene, danach n = Zähler fortlaufend in Listenreihenfolge, nur für Einträge ohne n und ohne mr;
+  Zähler getrennt (ledger.nNext, books.nNext, A.db.deLogNext). Aufruf nach READY und beim Ausloggen (vor dem Speichern), nicht im Sim. Merge setzt mr an allen
+  Einfügestellen (MergeDE, MergeBooks Ganz-Übernahme und Einzel, MergeLedger). Ledger-Kappung, deLog-Kürzung (TrimLog ersetzt nur A.db.deLog, Zähler auf A.db) und
+  Le:Prune behalten Zähler und n. Kein Rechen-/Anzeige-/Merge-Schlüssel liest n oder mr (BookKey/LedgerKey/DEKey gelesen). Kosten ≤ ~41000 Durchläufe nur bei
+  Laden/Ausloggen – einverstanden. Lupa-Nachbau mit dem echten Code von AI.Number bestätigt Zählung 1, 2, … – und den Befund H81.
+ Tests laut Berichten (s807 8/8, Paar alte Clients; s808 14/14, alte Clients 808/784/717, je 12/12 Sprachen, Gegenproben rot, Buchhaltung/Gold 297/297 bzw. 277/277)
+  – Hinweis, keine eigene Freigabe. Qualität (20:52): gezielte Tests mit Gegenprobe, echter Versionswechsel im Sim – eingehalten (Lücke siehe H81: "Buchhaltung neu" fehlt).
+ Spieltest 807–808 eingetragen. AHS still: nein (letzter Commit 12:06). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten.
+ Neue CurseForge-Meldungen: keine seit Bericht 2026-12-16-1051. FRAGE AN SUPERVISOR books LOG_HARD (Bericht 1147) -> beantwortet unten.
+
+H81 (MITTEL, Daten-Archiv, vor dem Uploader-Teil) Kennung "n" in books.log wird nach "/ahs buchhaltung neu" WIEDERVERWENDET – widerspricht Auflage 05:42 (2)
+ "nie wiederverwendet". BK:Restart (Books 64–77, Aufruf aus BK:Command "neu" 4625/4634 und BK:Ensure 81) setzt A.db.books = NewDB(now); NewDB (Books 41–46) kennt
+ nNext nicht -> Zähler weg. Nächster AI.All hält das für die "erste Prüfung": die seit dem Neustart gebuchten Einträge bekommen n = 0 (Altbestand, obwohl neu), danach
+ zählt n wieder ab 1. Archiv-Schlüssel Konto + Rechner + n ist damit doppelt (die vor dem Neustart archivierten n = 1, 2, … kehren wieder) -> der Uploader würde neue
+ Buchungen als schon archiviert überspringen oder alte überschreiben. Beleg: Nachbau mit dem echten Code AI.Number (Ledger 808 2346–2375, lupa): vor Neustart n = 1,2;
+ nach NewDB + Buchung + AI.All + 2 Buchungen + AI.All -> n = 0,1,2 (1 und 2 doppelt).
+ Auftrag: Zähler für books so führen, dass ein Neustart ihn nicht verliert – z. B. BK:Restart übernimmt nNext der alten books-Tabelle (und vergibt vorher noch fehlende n,
+ damit nichts Neues als Altbestand gilt), oder Zähler ausserhalb von A.db.books (wie deLogNext). Gilt sinngemäss für jede Stelle, die ledger/books/deLog-Tabelle samt
+ Zähler ersetzt (Merge-Ganz-Übernahme MergeBooks 177–180 bringt den Zähler des anderen Rechners mit – heute harmlos, da der Rechner vorher keine books hatte; mit
+ Zähler ausserhalb wäre es eindeutig). Test mit Gegenprobe (808 rot): Buchen, AI.All, Restart, Buchen, AI.All -> keine Kennung doppelt, keine neue Buchung n = 0.
+ Kleiner Fix, vor dem Uploader-Teil. Kaufweg nicht anfassen.
+
+FREIGABE SUPERVISOR 16.12. 12:18 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers; Sicherheits-Wecker)
+ auf FRAGE AN SUPERVISOR DATEN-ARCHIV1 (1) books LOG_HARD 20000 -> 40000 (Bericht 2026-12-16-1147):
+ (c) FREI: LOG_HARD bleibt 20000, nichts bauen. Begründung: jede Anhebung über ~21000 lässt den alten Client beim Rückwechsel über die Grenze 0,4 s (11:19) stocken
+     (25000: 1,5–1,6 s; 40000: 8,6–10,2 s) und Buchungen nach dem Stichtag verlieren. Heute 14633 Einträge auf Rechner A -> Grenze erst in ~30 Tagen; bis dahin kann
+     das Archiv (Uploader, sobald der Nutzer die Ablage entschieden hat) die ältesten Buchungen sichern. Die Meldung "Summen unvollständig" ab Erreichen bleibt –
+     ehrlich und richtig. Im Plan vermerken.
+ (b) NICHT FREI: 21000/22000 bringt nur ~1 Woche und liegt laut Messung schon an der Grenze – lohnt den Eingriff nicht.
+ WARTET AUF NUTZER: (a) 40000 mit einmaligem Stocken 8–10 s im alten Client (der gerade im Auktionshaus kaufen kann) – Abwägung des Nutzers, wie ledger 20000.
+     (d) books.older (74 Lesestellen über db.log) = grösserer Umbau -> nicht freigegeben.
+ Hinweis (Verdacht, zu messen, ändert den Entscheid nicht): ledger 10000 -> 5000 (5000 × ~7500 Verschiebungen) braucht 0,19 s; books 25000 -> 20000 (5000 × ~22500)
+  hätte danach ~0,6 s erwarten lassen, gemessen 1,5 s (40000: erwartet ~3 s, gemessen 8,6–10,2 s). Falls die Messung nicht nur table.remove enthält (z. B. weitere
+  Arbeit je Log()-Aufruf im alten Client), beim nächsten Bericht kurz sagen, was mitgemessen ist.
+
 PRÜFUNG 0.65.805–0.65.806 (Supervisor 16.12. 11:19, Sicherheits-Wecker) – 805 (H78 Verdichten über mehrere Kürzungen) und 806 (H79 Kürzung durch alten Client erkennen)
  ANGENOMMEN. Kein Befund HOCH/MITTEL; Hinweis NIEDRIG H80 (Verdacht, zu messen). H78 und H79 umgesetzt.
  Geprüft: Zip md5 805 4ffc0919, 806 d49bba2c = Berichte (Vorversion 804 dac9d5c5). addon_check 806 OK MIT Lua-Syntax (lupa); 805 nur "niedriger als 806" (erwartet),
