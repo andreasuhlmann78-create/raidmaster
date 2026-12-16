@@ -67,6 +67,14 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.793–795 (Supervisor 16.12. 08:18, Code geprüft):
+  H68 (0.65.793): Sniper mit 2–3 Zielen AN, gleichzeitig im Einkauf eine Liste suchen lassen -> die Kopfzeile oben zeigt "wartet: Einkauf sucht (seit … s)"
+   (nicht "sucht selbstständig"), auch wenn noch ein älterer Treffer in der Liste steht. Bild bitte.
+  F2-LUECKE1 (0.65.794): Item, für das HEUTE kein eigener Scan lief (AHledger-Tabelle aktuell): 1–2 Min. nach dem Einloggen Preisverlauf-Fenster öffnen -> ein Punkt
+   für heute erscheint, ohne besondere Markierung. "Aktuell", Marktwert, Sniper-Grenze und Markt › Heute bleiben unverändert (eigene Werte). Nach eigenem Scan am
+   selben Tag zeigt der Verlauf nur noch den eigenen Punkt. Ladezeit nach /reload beobachten.
+  H72 (a) (0.65.795): Sniper-Ziel Menge 1 auf ein Item mit mehreren Einzelangeboten; nach dem Kauf stehen die übrigen Zeilen auf "Menge erreicht" (grau), nicht
+   "Stapel zu groß".
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.792 (Supervisor 16.12. 07:42, Code geprüft):
   H69 (0.65.792): Item im Lager mit Verkaufs-Zeile in Markt › Heute (z. B. Feuerstein und Zunder, "Verkaufe … ca. X pro Stück"). Im Verkaufen "Preis prüfen" für dieses
    Item, dann zurück zu Markt › Heute: die Zeile nennt denselben Preis wie die Preisprüfung (oder ist weg, wenn es sich nicht mehr lohnt). Die Zeile "Preisleiter …"

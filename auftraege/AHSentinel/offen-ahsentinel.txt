@@ -1,3 +1,28 @@
+PRÜFUNG 0.65.793–0.65.795 (Supervisor 16.12. 08:18, Sicherheits-Wecker) – 793 (H68 Sniper-Kopf zeigt Sperre), 794 (F2-LUECKE1 Schritt 2 Lücken füllen) und
+ 795 (H72 (a) "Menge erreicht") ANGENOMMEN. Befund nur NIEDRIG (H76). H68 und H72 (a) damit umgesetzt; H72 (b)–(f) offen.
+ Geprüft: Zip md5 793 e0d4f526, 794 37655ec7, 795 ea3f041d = Berichte. addon_check 795 OK (diesmal MIT Lua-Syntax, lupa); 793/794 nur "niedriger als 795" (erwartet);
+ Lua-Syntax der geänderten Dateien 793/794/795 einzeln geladen: ok. cmp je Paar: 793 nur Sniper.lua + Version/toc/CHANGELOG; 794 nur Fremd/Tooltip/UI_Charts/
+ AHAnalyzerPro (DB_SHAPE f2Stand, Version) + toc/CHANGELOG; 795 nur Sniper.lua + Version/toc/CHANGELOG – wie in den Berichten.
+ Kaufweg: Buy/Seller/Books/Watcher.lua 795 = 792 (cmp); Sn:PriceOK unverändert (Diff der Funktion leer).
+ 793: Sn:WaitText = bisheriger AutoStatus-Text 1:1 herausgezogen (gleiche Locale-Schlüssel); GetStatusText zeigt ihn erst nach Kauf/Reservierung, wartendem frischem
+  Treffer, Vollscan und Suche, nur mit aktiven Zielen und nicht für "treffer". waitReason wird über wait(nil) (Sniper 5007/5008/5015) bzw. beim Entschärfen (4919)
+  gelöscht -> kein stehen gebliebener Warte-Text. Reine Anzeige.
+ 795: neuer Zweig "qtyLeft <= 0 -> Menge erreicht" im Einzelangebot-Zweig von PlanNext, nach "zu teuer", vor "Stapel zu groß" – plant nie etwas (verschärft nur:
+  vorher konnte bei qtyLeft 0 nur ein Stapel mit Menge 0 weiterlaufen). Locale "Menge erreicht" in allen Sprachen vorhanden (Locale 572, H24 (b)).
+ 794: AHledger-Punkte getrennt in entry.ahl (PD7-Flachformat, f = 18) – keine Rechen-Stelle liest ahl (grep: ahl nur in Fremd.lua; A:HF/HistFlat/GetHistory unverändert).
+  A:GetHistoryDisplay arbeitet auf der frischen Kopie von GetHistory (FlatToRows) -> kein Zurückfliessen. Aufrufer nur UI_Charts 269 (Punkte, Trend der gezeigten
+  Punkte = erlaubte Anzeige; "Aktuell" GetCurrent, Median/Min/Max GetStats, EMA GetEMASeries = eigen) und Tooltip-Kurve (Opt-in, nur gezeichnet). Eigene Tage haben
+  Vorrang (Tag-Schlüssel), kein Wert wird überschrieben; nur unser Markt (F:DB/DB2), Tabelle ≤ 24 Std., nicht veraltet; einmal je Stand (f2Stand); > 90 Tage fällt weg.
+  Kein Code kopiert ganze marketData-Einträge (grep pairs(entry)/CopyTable) -> Sync sendet ahl nicht. A:PCall ist coroutine-fähig (A:Pause in der Aufgabe ok).
+  Auflagen 07:42 (1)–(4) erfüllt (Einordnung aller Lesestellen im Bericht; durch die getrennte Ablage sind alle Rechen-Stellen ohne AHledger).
+ Tests laut Berichten (s793 4/4, s794 a 17/17 + b auf 794/784/717, s795 5/5, je Gegenprobe rot, 12/12 Sprachen) – Hinweis, keine eigene Freigabe.
+ Spieltest 793–795 eingetragen. AHS still: nein (letzter Commit 08:12). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), keine FRAGE AN SUPERVISOR offen.
+ Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen.
+H76 (NIEDRIG, Leistung) F2-LUECKE1: die Aufgabe "f2:luecke" (Fremd.lua 789–796, 60 s nach READY, ~0,6 s CPU in Portionen à ~3,7 ms) steht nicht in A.QUIET_JOBS
+ (AHAnalyzerPro 663) – sie läuft also auch im Ruhemodus beim Snipen mit offenem AH (SN-RUHE1 (a): Hintergrund-Rechnungen, die der Sniper nicht braucht, pausieren).
+ Auftrag: "f2:" in QUIET_JOBS aufnehmen (Zeitlimit QUIET_MAX gilt wie bei den anderen); Test: Sniper scharf + AH offen -> f2:luecke wartet, danach läuft sie.
+ Dazu messen (Verdacht im Bericht 794): Grösse von entry.ahl je Spieler nach einigen Tagen (Diag F2-LUECKE: Summe Bytes) – bei > 2 MB berichten.
+
 PRÜFUNG 0.65.792 (Supervisor 16.12. 07:42, Wecker) – 792 (H69 Markt › Heute: ein Preis) ANGENOMMEN. Kein neuer Befund. H69 damit umgesetzt.
  Geprüft: Zip md5 56ef1b54 = Bericht, addon_check OK (nur Warnung Lua-Syntax ohne luac). cmp aller Dateien gegen 791: nur Comfort.lua, AHAnalyzerPro.lua (nur A.version 21),
  toc (Version), CHANGELOG EN/DE – wie im Bericht. Sniper/Buy/Seller/Books/Watcher.lua 792 = 791 (cmp) -> Kaufweg und Sn:PriceOK unberührt.
