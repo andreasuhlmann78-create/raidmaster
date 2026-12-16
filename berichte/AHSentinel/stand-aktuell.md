@@ -1,6 +1,6 @@
-# Stand 16.12.2026 02:40 · Version 0.65.780 veröffentlicht (H25 (b) Ausbeute erklärt, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 02:47 · Version 0.65.781 veröffentlicht (H25 (c) Gold unterwegs im Kopf, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 780 = H25 (b), 779 = H25 (a), 778 = H24 (e): zur Prüfung (Berichte 0240/0233/0227). Danach H25 (c) Gold unterwegs im Kopf.
+- 781 = H25 (c), 780 = H25 (b), 779 = H25 (a), 778 = H24 (e): zur Prüfung (Berichte 0247/0240/0233/0227). Als Nächstes H26.
 - 769–777 angenommen (776/777 um 02:1x ohne Befund).
 - 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
 - 750 angenommen 21:41 mit H56 (a)+(b).
@@ -9,7 +9,7 @@
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H25, H26, H10; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H26, H10; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?

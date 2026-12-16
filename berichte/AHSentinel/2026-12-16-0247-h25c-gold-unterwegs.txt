@@ -1,0 +1,15 @@
+AHSentinel 0.65.781 – H25 (c) KOPF "X STÜCK VERKAUFT, GOLD UNTERWEGS" – umgesetzt, zur Prüfung
+Zeit 02:47 (Europe/Zurich, 2026-12-16). Auf 0.65.780 aufgebaut. Zip md5 59339dad. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 780: nur UI_Ledger.lua (748–757, Unterzeile der Kachel), Locale + 9 Locale_* (1 Text), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+ Rechnung unverändert (BK:Summary, BK:Underway, Books.lua unberührt).
+URSACHE (belegt): "Verkauft %s" in der Unterzeile = BK:Summary s.rev (realisiert, erst mit der Rechnung/dem Gold, UI_Ledger 745) – ein Verkauf mit Gold unterwegs
+ zählt dort richtig 0; die Unterzeile sagte das nicht.
+KORREKTUR: nach den bisherigen Teilen " · %d Stück verkauft, Gold unterwegs %s" aus BK:Underway() (Books.lua 461: Verkäufe der eigenen Figur "unterwegs" und
+ "im Briefkasten" – gleiche Quelle wie die Liste "Verkauft" in Meine Auktionen, H50 b, und FarmLive "Post wartet"); Stück = Σ r.qty, Gold = underway + inbox
+ (Netto). Nur wenn mindestens eine Zeile. Zeitraum-unabhängig (Gold, das noch kommt). Vor dem Lauf über das Log A:Pause() (T126, Portionen; Underway pausiert selbst
+ je 500 Buchungen).
+AUFRUFER: p:Refresh Buchhaltung (UI_Ledger 718 ff.; aus ui-refresh UI_Main 2473 und Klicks).
+TESTS: NEU s781_buchhaltung_gold_unterwegs (PendingSale 4 Stück, Kopf nennt "4 Stück verkauft, Gold unterwegs 950" = Σ Zeilen = underway+inbox; nach Abholen weg;
+ UI_REAL: grösster Kopf mit allen Teilen und 5-stelligem Gold passt in die Kachel): 781 PASS 8/8 bzw. 7/7, 12/12 Sprachen; Gegenprobe 780 FAIL.
+ Buchhaltung (l751) + Gold + s69/s532/s779/s780/s781: 112/112.
+NÄCHSTER PUNKT: H26 (Tooltip seelengebundenes Teil: Zeile "Entzaubern lohnt" fehlt).
