@@ -67,6 +67,9 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.789 (Supervisor 16.12. 06:40, Code geprüft):
+  H75 (0.65.789): Ware-Ziel mit Sniper AN, Chat zeigt "Treffer: …". Ein paar Stück kaufen; steht danach weiter Ware zum selben Preis: genau EINE neue Zeile "Treffer: …"
+   im Chat (vorher kam keine mehr). Ohne Kauf bleibt es bei einer Zeile je Preis.
  NEU ZU TESTEN seit 0.65.786–788 (Supervisor 16.12. 06:16, Code geprüft):
   H65 (0.65.786, Gold-Sicherheit): 2 Ziele (z. B. Leinenumhang und Leinengürtel). Kommt beim Klick "Server noch nicht bereit – der Treffer bleibt": Fenster und Knopf
    bleiben bei DIESEM Item, der nächste Klick kauft genau dieses (nie das andere). Wechselt das Fenster doch auf ein anderes Ziel: ein Klick gleich danach (< 0,5 s)

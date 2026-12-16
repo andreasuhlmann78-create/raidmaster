@@ -1,3 +1,14 @@
+PRÜFUNG 0.65.789 (Supervisor 16.12. 06:40, Wecker) – 789 (H75 Chat nach Kauf) ANGENOMMEN. Kein neuer Befund. H75 damit umgesetzt.
+ Geprüft: Zip md5 57dbab59 = Bericht, addon_check OK (nur Warnung Lua-Syntax ohne luac). cmp aller Dateien gegen 788: Sniper.lua, AHAnalyzerPro.lua (nur A.version 21),
+ toc (Version), CHANGELOG EN/DE – wie im Bericht. Buy/Seller/Books/Watcher.lua 789 = 788 (cmp). Sn:PriceOK unverändert und weiter im Kaufweg (Sniper 4054/4118/4537).
+ Sniper-Diff Zeile für Zeile (3 Stellen, nur Merker, kein Kaufweg): CountItemBuy 728 Sn:ForgetPrinted(b.key) nach lastBuyDone (auch bei spät bestätigtem Kauf 1275 –
+  richtig, Kauf geschah); PurchaseSucceeded 4108 ForgetPrinted(p.key); neue Sn:ForgetPrinted 2917–2923 leert printedAt/printedUnit[tostring(key)] – gleicher Schlüssel
+  wie beim Setzen (2369 pk = tostring(plan.key); inFlight.key = p.key 4071). Folge: nach Kauf höchstens 1 neue Chat-Zeile je Ziel (wie Zähler MeterEnd) – keine Chat-Flut.
+ Tests laut Bericht (s789 PASS 6/6, 12/12 Sprachen, Gegenprobe 788 FAIL; s788 jetzt sprachunabhängig) – Hinweis, keine eigene Freigabe; Szenario liegt im Repo
+  ahanalyzerpro tests/wowsim/scenarios_new.lua.
+ Keine FRAGE AN SUPERVISOR. Offen beim Nutzer (AHS-Stand): AHledgerAPI-Werte speichern / DATEN-ARCHIV1 Repo-Wahl -> WARTET AUF NUTZER (wie 05:14, Abmachung/Daten Dritter
+  bzw. neues Repo = Nutzer). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 06:33).
+
 PRÜFUNG 0.65.786–0.65.788 (Supervisor 16.12. 06:16, Sicherheits-Wecker) – 786 (H65), 787 (H74), 788 (H66) ANGENOMMEN. Befund nur NIEDRIG (H75).
  Geprüft: Zip md5 71a2cd6a / 2d0117bf / a9d41c15 = Berichte; addon_check 788 OK (786/787 nur "niedriger als 788"). cmp aller Dateien je Vorversion = Datei-Abgleich der
  Berichte (786: Sniper, AHAnalyzerPro, TestRoutine, Locale + 9 Locale_* je 1 Text, toc, CHANGELOG; 787: PD7, AHAnalyzerPro; 788: Sniper, Diag, AHAnalyzerPro).
