@@ -67,6 +67,13 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.786–788 (Supervisor 16.12. 06:16, Code geprüft):
+  H65 (0.65.786, Gold-Sicherheit): 2 Ziele (z. B. Leinenumhang und Leinengürtel). Kommt beim Klick "Server noch nicht bereit – der Treffer bleibt": Fenster und Knopf
+   bleiben bei DIESEM Item, der nächste Klick kauft genau dieses (nie das andere). Wechselt das Fenster doch auf ein anderes Ziel: ein Klick gleich danach (< 0,5 s)
+   kauft nicht, der Knopf sagt "Treffer gewechselt: jetzt <Item> …". Bild bitte.
+  H66 (0.65.788): 5 Ware-Ziele, Sniper 5 Min. AN, nichts kaufen. Kopf "Treffer" steigt je Ziel nur einmal je Preis (und bei neuem TIEFEREM Preis), "ohne Raste"
+   bleibt 0, solange Ware ≤ Max steht. Chat: je Ziel und Preis höchstens eine Zeile (kein "2s48" 3× im Wechsel mit 2s47/2s49). Danach Upload: Zeile SNIPER-TREFFER.
+  H74 (0.65.787): im Spiel nichts zu sehen. Zurückgehen auf eine ältere Version ist ab 0.65.787 wieder unschädlich für den Preisverlauf.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.785 (Supervisor 16.12. 05:42, Code geprüft, Befund H74 offen):
   F2-LUECKE1 Schritt 1 (0.65.785): im Spiel ändert sich nichts. Nur prüfen: nach /reload kein Lua-Fehler, Diagnose-Zeile "PD7 geladen: … 0 Fehler",
    Preisverlauf-Diagramm eines oft gescannten Items sieht aus wie vorher. NICHT auf eine ältere Version zurückgehen, bis H74 behoben ist.
