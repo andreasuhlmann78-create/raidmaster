@@ -67,6 +67,9 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN seit 0.65.809 (Supervisor 16.12. 13:17, Code geprüft):
+  0.65.809 feste Nummer auch nach "/ahs buchhaltung neu": im Spiel nichts sichtbar. Nur melden, falls nach "/ahs buchhaltung neu", /reload oder Ausloggen ein
+   Lua-Fehler kommt. Bitte NICHT auf 0.65.808 zurückwechseln (dort werden Nummern doppelt vergeben, wird korrigiert).
  NEU ZU TESTEN seit 0.65.807–808 (Supervisor 16.12. 12:18, Code geprüft):
   0.65.807 Buchhaltung behält bis 10000 Buchungen: Buchhaltung öffnen, alle Ansichten und Zeiträume durchklicken -> Zahlen wie vorher, kein Ruckler; /reload ohne
    spürbar längeres Laden. Nur falls jemand zurück auf eine ältere Version wechselt: beim ersten Buchen darf es einmal kurz (unter einer halben Sekunde) stocken.

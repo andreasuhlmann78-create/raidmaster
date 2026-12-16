@@ -1,3 +1,31 @@
+PRÜFUNG 0.65.809 (Supervisor 16.12. 13:17, Sicherheits-Wecker) – 809 (H81 Kennung n nach "Buchhaltung neu") ANGENOMMEN MIT BEFUND NIEDRIG H82 (Rückwechsel
+ 809 -> 808 -> 809 vergibt Kennungen doppelt). H81 erledigt.
+ Geprüft: Zip md5 809 84e8807b, Vorversion 808 dd55473f = Bericht. addon_check 809 OK MIT Lua-Syntax (lupa). cmp gegen 808: nur Ledger (AI.Counters, AI.All, Kommentar),
+ Books (BK:Restart +2 Zeilen), AHAnalyzerPro (Version), toc, CHANGELOG EN/DE – wie im Bericht. Keine neuen Texte/Locales. Kaufweg: Sniper/Buy/Seller/Watcher.lua 809 = 808
+ (cmp); Books.lua nur BK:Restart geändert (kein Kaufweg) -> Sn:PriceOK und Kaufweg unberührt.
+ 809: Zähler in A.db.arcN {ledger, books, deLog}; AI.Counters übernimmt einmalig ledger.nNext/books.nNext/A.db.deLogNext (nur wenn arcN-Wert fehlt) und löscht die alten
+  Felder. AI.All ruft Counters zuerst -> auch ein BK:Restart beim Laden (BK:Ensure) übernimmt den 808-Zähler, bevor die alte books-Tabelle ersetzt wird. BK:Restart vergibt
+  vor NewDB fehlende n (pcall, im Sim übersprungen wie bisher). "A.db.books =" nur in BK:Restart; Merge-Ganz-Übernahme: fremdes books.nNext wird gelöscht, nur übernommen,
+  wenn dieser Rechner noch keinen books-Zähler hat (dann noch keine eigene Kennung vergeben -> keine Doppelung, nur Lücke).
+  Lupa-Nachbau mit dem echten Code 809 (AI.Number/Counters/All): books.nNext 41 aus 808, 2 Buchungen, Vergabe, 1 Buchung, Vergabe, 1 Buchung ungezählt, Restart-Reihenfolge
+  (AI.All, neue Tabelle), 2 Buchungen, Vergabe -> alte Tabelle 41,42,43,44, neue 45,46, arcN.books 47, books.nNext entfernt. Keine Kennung doppelt, keine neue n = 0.
+ Tests laut Bericht (s809 7/7 mit/ohne UI_REAL, 12/12 Sprachen, Gegenprobe 808 FAIL 5, alte Clients 809/784/717, Buchhaltung/Gold 103/103) – Hinweis, keine eigene
+  Freigabe. Qualität (20:52): gezielter Test mit Gegenprobe – eingehalten; Lücke: Hin- und Rückwechsel (siehe H82), die GRENZE im Bericht "keine doppelte Kennung" stimmt
+  nur für den einfachen Wechsel.
+ Spieltest 809 eingetragen. AHS still: nein (letzter Commit 12:47). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten.
+ Neue CurseForge-Meldungen: keine seit Bericht 2026-12-16-1051. Keine neue FRAGE AN SUPERVISOR.
+
+H82 (NIEDRIG, Daten-Archiv, vor dem Uploader-Teil) Hin- und Rückwechsel 809 -> 808 -> 809 vergibt Kennungen DOPPELT. 809 löscht ledger.nNext/books.nNext/
+ A.db.deLogNext. Startet danach 0.65.808: kein Zähler -> "erste Prüfung" beim Laden (Zähler = 1), beim Ausloggen bekommen die in 808 gebuchten Einträge n = 1, 2, …
+ Zurück auf 809: arcN hat schon einen Zähler, das 808-Feld wird gelöscht, die in 808 vergebenen n = 1, 2 bleiben -> doppelt zu den früheren 1, 2 (Archiv-Schlüssel
+ Konto + Rechner + n). Beleg: lupa-Nachbau mit dem echten Code 808 und 809 (Ledger AI-Teil): 809 (Laden, 3, Vergabe, 3, Vergabe) -> 808 (Laden-Vergabe, 2 Buchungen,
+ Ausloggen-Vergabe) -> 809 (2, Vergabe) ergibt n = 0,0,0,1,2,3,1,2,4,5. Betrifft nur, wer 808 nach 809 nochmals startet (808 nur auf Discord, Uploader noch nicht
+ gebaut) – darum NIEDRIG; "alte Clients nie brechen" gilt trotzdem.
+ Vorschlag: 809 führt die alten Felder zusätzlich mit (nach AI.All: ledger.nNext = arcN.ledger, books.nNext = arcN.books, A.db.deLogNext = arcN.deLog) und AI.Counters
+ nimmt das Grössere (max(arcN.x, altes Feld)) statt die alten Felder zu löschen. Dann zählt 808 richtig weiter, und 809 übernimmt danach dessen Stand; H81 bleibt gelöst
+ (ein fremdes oder fehlendes books.nNext kann den Zähler nur erhöhen, nie senken -> höchstens Lücken). Test mit Gegenprobe (809 rot): obiger Ablauf -> keine Kennung
+ doppelt; dazu H81-Test weiter grün. Kleiner Fix, vor dem Uploader-Teil. Kaufweg nicht anfassen.
+
 PRÜFUNG 0.65.807–0.65.808 (Supervisor 16.12. 12:18, Sicherheits-Wecker) – 807 (DATEN-ARCHIV1 (1) ledger-Kappung 5000 -> 10000) ANGENOMMEN, kein Befund.
  808 (DATEN-ARCHIV1 (2) Kennung "n") ANGENOMMEN MIT BEFUND MITTEL H81 (Kennung nach "Buchhaltung neu" wiederverwendet). H80 erledigt (Messung 0 Fälle, Kommentar im Code).
  Geprüft: Zip md5 807 bf56c661, 808 dd55473f = Berichte (Vorversion 806 d49bba2c). addon_check 808 OK MIT Lua-Syntax (lupa); 807 nur "niedriger als 808" (erwartet),
