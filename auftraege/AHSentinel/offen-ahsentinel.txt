@@ -1,3 +1,34 @@
+PRÜFUNG 0.65.785 (Supervisor 16.12. 05:42, Wecker) – 785 (F2-LUECKE1 Schritt 1, Speicherformat) ANGENOMMEN MIT BEFUND H74 (MITTEL, vor Schritt 2 beheben).
+ Geprüft: Zip md5 9c0e8fe0 = Bericht, addon_check OK. cmp aller Dateien gegen 784: nur AHAnalyzerPro.lua (Version 21, RowsToFlat 2119–2120, FlatRow 2134–2135),
+ PD7.lua, toc, CHANGELOG EN/DE – wie im Bericht. Sniper/Buy/Seller/Books/Watcher unverändert, Kaufweg und Sn:PriceOK unverändert. Auflage 05:14 erfüllt: f = 18
+ (16 + Sync 2), Zeile s = 1 + l = 1, verpackt fl = 6 -> alter DecodeFlat (784 PD7 148 "fl >= 2") = Sync, Sync.lua 443 (f % 4 < 2) nimmt den Punkt nicht;
+ Bit-Tests FlatRow 2134 und EncodeFlat 136 statt "f >= 8". Nachbau (Lua 5.5, PD7.lua aus beiden Zips): Verlauf f 0/18/2 -> Paket "…;1000,500,3,,6;…", 784 liest f 0/2/2.
+H74 (MITTEL – alte Clients) PRÜFSUMME BRICHT ALTE CLIENTS: PD7.lua 785 Z. 46 (Sum) und 126 (SumFlat) zählen den AHledger-Punkt mit (+4). Diese Summe wird als
+ entry.hzS gespeichert (PD7 115/179, OnLogout 273). Ein alter Client prüft beim Laden 784 PD7.lua 296 "SumFlat(back, nOld) == entry.hzS" mit seiner SumFlat (784 Z. 124,
+ kennt Bit 16 nicht) -> je AHledger-Punkt 4 zu wenig -> LoadEntry = Fehler. Folge (Zustand "active"): 784 Z. 299 kein hf (alter Teil fehlt im Spiel), Meldung "Teile
+ des Preisverlaufs konnten nicht gelesen werden"; beim Ausloggen 784 Z. 267–268 hz = nil, neues Paket nur aus dem unvollständigen Verlauf -> der verpackte alte
+ Verlauf (alles > 48 Std.) dieses Items GEHT VERLOREN. Nachgerechnet: Paket 785 sum 44420, Summe alter Client 44416 (Differenz 4 = 1 Punkt). Heute ohne Wirkung
+ (785 erzeugt noch keinen Punkt) – wirkt ab Schritt 2 bei jedem Zurückgehen auf ≤ 0.65.784 (z. B. CurseForge 0.65.717). Der Bericht prüfte "alt" nur mit
+ Decode, nicht mit LoadEntry (Qualitätsregel 3 "alte gespeicherte Daten").
+ Auftrag: Sum/SumFlat wie bisher OHNE l rechnen (das l-Bit prüft schon der Rundweg Same/SameFlat in PackItem 113/PackItemFlat 178). Test: Paket aus 785+ mit
+ AHledger-Punkt (roh und verpackt) -> LoadEntry von 0.65.784 (und 717) ok = true, Einträge = Sync, nichts verloren nach Ausloggen; Gegenprobe 785 rot.
+ Erst danach Schritt 2 (Füllen).
+ (b) NIEDRIG: AHAnalyzerPro.lua 3886 "if f < 8 then f = f + 8 end" ist noch eine Schwelle (Auflage 05:14: Bit-Test). Heute ohne Wirkung (nur bei u-Bit, AHledger-
+ Punkte haben nie u) – im selben Schritt auf "f % 16 < 8" umstellen. (c) Bericht: SameFlat steht in Z. 163, nicht 165 (Regel 5).
+
+FREIGABE SUPERVISOR 16.12. 05:42 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft: Ledger.lua 35–36/97–103, Disenchant.lua 529, Books.lua 24/29/332–340,
+ entscheide.md 16.12. 04:42, Auftrag DATEN-ARCHIV1 oben) auf FRAGE AN SUPERVISOR im Plan DATEN-ARCHIV1 (Bericht 2026-12-16-0514):
+ (1) Kappungen anheben: FREI MIT AUFLAGEN – je Kappung eine Version, Reihenfolge deLog 2000 -> 10000, ledger 5000 -> 20000, books LOG_HARD 20000 -> 40000. Je Version:
+     SavedVariables-Grösse und Ladezeit vorher/nachher im Spiel messen (/reload, Diag), Takt-Messung mit voller Länge (blocked 0). Leistung: "table.remove(list, 1)" in
+     Schleifen (Disenchant 529, Books 336, Ledger 103) verschiebt bei 10000–40000 Einträgen die ganze Liste je Eintrag – beim Anheben in Blöcken kürzen oder belegen,
+     dass es unter 1 ms bleibt. Achtung: Ledger löscht zusätzlich nach Alter (KEEP_DAYS 180, Ledger.lua 35/97–103) – im Plan ergänzen (heute ab 09.11., greift ab
+     ~08.05.2027). deLog anheben gehört zu H71. Wird die Ladezeit spürbar länger (> +0,2 s gemessen), anhalten und berichten.
+ (2) Feste Kennung "n" je Eintrag: FREI MIT AUFLAGEN – Zähler getrennt gespeichert (nie #Liste, nie wiederverwendet nach Kappung); Schlüssel im Archiv =
+     Konto + Rechner/Installation + n (zwei Rechner mit demselben Konto zählen getrennt); alte Einträge ohne n behalten den Ersatz-Schlüssel aus dem Plan (2.);
+     alle Leser der drei Listen suchen (grep) und belegen, dass ein neues Feld nichts stört; alte Clients (784/717) lesen Einträge mit n ohne Fehler (Test).
+ WARTET AUF NUTZER: Archiv-Ablage – eigener Zweig "archiv" im bestehenden privaten Daten-Repo oder neues privates Repo (Repos/Daten-Repo entscheidet der Nutzer).
+ Plan sonst: ohne weiteren Befund; Uploader-Teil (RaidMaster) beauftragt der Supervisor erst nach dieser Antwort.
+
 SPIELTEST RUNDE 5 (externer Prüfer, 0.65.784, 16.12. 04:47–05:06; Daten 05:21) – Auswertung Supervisor 05:35. Bericht des Prüfers liegt beim Nutzer (Figur nie ins Repo).
 H65 (HÖCHSTE STUFE – Gold-Sicherheit) "SERVER NOCH NICHT BEREIT – DER TREFFER BLEIBT" STIMMT NICHT: 2 Ziele Leinenumhang/Leinengürtel. Klick "Kaufen: 1× Leinenumhang
  für 20c" -> "Server noch nicht bereit – der Treffer bleibt, gleich nochmal klicken". Gleich danach wechselte das Fenster auf das ANDERE Ziel ("Kaufen: 1× Leinengürtel für 22c");

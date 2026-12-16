@@ -9,6 +9,9 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 05:42 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS DATEN-ARCHIV1 (Bericht 0514) ->
+  (1) Kappungen anheben frei mit Auflagen (je Version deLog -> ledger -> books, Messung Laden/Takt, Kürzen in Blöcken, KEEP_DAYS 180 beachten); (2) feste Kennung "n" frei
+  mit Auflagen (eigener Zähler, Schlüssel Konto + Rechner + n). WARTET AUF NUTZER: Archiv-Ablage (Zweig im privaten Daten-Repo oder neues privates Repo). offen-ahsentinel.txt.
 - 05:14 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS F2-LUECKE1 (Bericht 0445) -> (1) nur Uploader-Tabelle füllen; AHledgerAPI-Werte speichern WARTET AUF NUTZER (Regel eines Dritten); (2) vergangene Lücken im Addon nicht füllen (keine Tageswerte, nichts erfinden; spätere echte Zeitreihe -> DATEN-ARCHIV1); (3) alte Clients "Sync" ja, mit Auflage: Sync-Bit immer gesetzt (roh < 48 Std. und verpackt), Schwelle f >= 8 als Bit-Test. Einzelheiten: offen-ahsentinel.txt oben.
 - 04:50 Job "AHledger zentral": verworfene AHledger-Lieferung nur Warnung, keine Fehler-Mail; "wenn es was ernstes ist bitte weiterhin ein mail" -> AHL-MAIL1 (RaidMaster).
 
