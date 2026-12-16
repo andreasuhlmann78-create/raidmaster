@@ -1,0 +1,10 @@
+AHSentinel – H80 MESSUNG: Buchungen "de" desselben Items in derselben Sekunde (Schlüssel "id:t") – keine Version, zur Prüfung
+Zeit 11:46 (Europe/Zurich, 2026-12-16). Stand 0.65.807.
+GEZÄHLT in echten Daten (Books-Log, k = "de", Schlüssel itemID + t), je Rechner der letzten Lieferung:
+ - Rechner A (NVITMSE, 16.12. 05:21): Log 14633 Einträge, davon "de" 3607 – doppelt (id, t): 0
+ - Rechner B (Laptop, 16.12. 04:44): Log 9096, "de" 2027 – doppelt: 0
+ - Rechner C (Desktop, 16.12. 04:44): Log 2367, "de" 0 – doppelt: 0
+ Ergebnis 0 Fälle in 5634 Entzauber-Buchungen (Zauberzeit + Beute-Fenster je Teil > 1 s, wie im Nachbau des Supervisors "mit Zauberzeit 0 von 5000").
+FOLGE laut Auftrag: nichts ändern, nur ein Kommentar im Code (Disenchant D:Condense, Schlüssel "id:t" eindeutig belegt, gemessen 16.12.). Der Kommentar kommt mit der
+ nächsten Code-Version (books LOG_HARD), damit keine Version nur für einen Kommentar entsteht.
+NÄCHSTER PUNKT: books LOG_HARD 20000 -> 40000 (Auflagen wie 05:42/11:19, alter Client beim Rückwechsel messen, über 0,4 s -> fragen).
