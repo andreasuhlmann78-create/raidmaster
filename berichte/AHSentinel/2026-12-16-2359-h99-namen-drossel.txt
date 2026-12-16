@@ -1,0 +1,10 @@
+AHSentinel 0.65.829 – H99 NAMEN TROTZ LEERER ITEMINFO-DROSSEL – umgesetzt, zur Prüfung
+Zeit 23:59 (Europe/Zurich, 2026-12-16). Auf 0.65.828 aufgebaut. Zip md5 143b00bf. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 828: UI_Ledger.lua (960–983), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
+MESSUNG (Auftrag): C_Item.IsItemDataCachedByID ist in Forever vorhanden und die Drossel greift – Upload Rechner 1 (16.12., 0.65.811), Diag ITEMINFO:
+ "neue Item-Anfragen 1672 (zurückgestellt 62642)", "1447 (61373)", "1264 (42343)". H99 trifft also zu.
+ÄNDERUNG: Rahmen aus 825 bekommt OnUpdate: alle 2 s, nur wenn die Buchhaltung sichtbar ist und A.nameMissIDs nicht leer: enthält die sichtbare Tabelle (Pro Item/Verlauf,
+ höchstens 500 Einträge geprüft) ein Item ohne Namen -> Render (fragt GetItemInfo erneut, sobald der Topf Platz hat -> Server lädt -> Name). Je Item höchstens 5 Versuche.
+ Keine neue Rechnung, kein Gold-/Kaufweg. Aufrufer: WoW OnUpdate des Rahmens p.nameEvt.
+TESTS: s829_namen_drossel (ItemInfoAllowed false -> "Item #900010"; Topf frei, KEIN Ereignis -> Name nach ≤ 3 s) 829 PASS 4/4, Gegenprobe 828 FAIL 1. Ohne UI_REAL 1/1, 12 Sprachen 12/12.
+ Buchhaltung/Gold/DE (l802) + s820/s825/s829 + smoke_all: 104 + 88 + 83 = 275 BESTANDEN, 0 FEHLGESCHLAGEN.
