@@ -1,6 +1,6 @@
-# Stand 16.12.2026 23:59 · Version 0.65.829 veröffentlicht (H99 Namen Drossel, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 00:03 · Version 0.65.829 veröffentlicht · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 827–829 zur Prüfung. Nächste: H88 (b) Tooltip abgeschnitten, (a) Kupfererz-Herkunft, (e) Einstand Material; H92, H85 (Messung), H94; H89 (3) nach Upload.
+- 827–829 zur Prüfung. Plan H92 (Entzauber-Schnäppchen sofort aus dem Vollscan) zur Freigabe. Jetzt: H88 (a)/(e), H85-Messung; H88 (b) braucht ein Bild. H94; H89 (3) nach Upload.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
