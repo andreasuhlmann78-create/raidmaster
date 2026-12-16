@@ -1,0 +1,14 @@
+AHSentinel 0.65.777 – H63 HINWEIS NENNT DEN KNOPF MIT NEUEM NAMEN – umgesetzt, zur Prüfung
+Zeit 02:10 (Europe/Zurich, 2026-12-16). Auf 0.65.776 aufgebaut. Zip md5 873b6297. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 776: nur UI_Sniper.lua (848, Schlüssel), Locale.lua (432) + 9 Locale_* (311) – derselbe Satz, Schlüssel und Text in place ersetzt (kein neuer
+ Eintrag, alter Schlüssel nirgends mehr), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+URSACHE (belegt, Befund H63): UI_Sniper 848 L["Sniper-Modus einschalten oder 'Jetzt suchen' klicken."] – der Knopf heisst seit 775 "Nächstes Ziel suchen".
+KORREKTUR: Satz in allen 10 Sprachen mit dem Knopfnamen aus Locale 2534 / Locale_* 2413 (Search next target, Buscar siguiente, Chercher suivant, Cerca prossimo,
+ 다음 목표 검색, Buscar próximo, Искать следующую, 搜索下一个目标, 搜尋下一個目標).
+VOLLSTÄNDIGKEIT (Lücke "alle Stellen suchen"): grep über alle .lua/.md nach "Jetzt suchen"/"Search now": sonst nur der unbenutzte Schlüssel L["Jetzt suchen"]
+ (kein Aufrufer im Code, auch nicht TestRoutine) und ein Kommentar in Watcher.lua 235 ("jetzt suchen" als Verb). Kein weiterer Text nennt den alten Knopf.
+AUFRUFER: p:Refresh im Sniper-Reiter, Zweig "kein Ergebnis, Sniper aus, AH offen" (UI_Sniper 841–848).
+TESTS: s775 erweitert (Hinweis nennt L["Nächstes Ziel suchen"], nicht mehr den alten Namen – fr: "Chercher" steckt in "Chercher suivant", darum erst den neuen Namen
+ herausnehmen; mit UI_REAL nicht gekürzt): 777 PASS 8/8 (UI_REAL) bzw. 6/6 (ohne), 12/12 Sprachen; Gegenprobe 776 FAIL 2 (deDE, frFR). Sniper-Szenarien
+ 233/234 – nur s271d_reload_b (bekanntes Paar) -> als Paar PASS 2/2. Gold 56/56.
+NÄCHSTER PUNKT: H24 (e) "!" vor Zielnamen ohne Erklärung (Tooltip).

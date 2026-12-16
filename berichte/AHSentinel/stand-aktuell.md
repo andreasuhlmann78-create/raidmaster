@@ -1,5 +1,6 @@
-# Stand 16.12.2026 01:57 · Version 0.65.776 veröffentlicht (H24 (d) Sniper-Stand, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 02:10 · Version 0.65.777 veröffentlicht (H63 Hinweistext Sniper, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 777 = H63. Bericht 2026-12-16-0210-h63-hinweis.txt, zur Prüfung.
 - 776 = H24 (d). Bericht 2026-12-16-0157-h24d-stand.txt, zur Prüfung. 774/775 angenommen 01:43 mit H63 (Text "Jetzt suchen" im Hinweis).
 - 769–775 angenommen (775 mit H63).
 - 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
@@ -9,7 +10,7 @@
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H63 (777), H24 (e), H25, H26, H10; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H24 (e), H25, H26, H10; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
@@ -20,7 +21,7 @@
 - 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
 - 15.12. 18:09: Cloud-Wecker AHS-Arbeit (:22) und AHS-Arbeit Sicherheit (:52) aus – Wecker soll nur die Sitzung wecken.
 ## Wichtig zu wissen
-- Wecker: "AHS Wecker 30 Min." und "AHS Wecker 60 Min." (send_later, je Wecken neu setzen; zuletzt 30er trig_01G6h2emHRt7zQLWLiCtH97q).
+- Wecker: "AHS Wecker 30 Min." und "AHS Wecker 60 Min." (send_later, je Wecken neu setzen; zuletzt trig_01G6h2emHRt7zQLWLiCtH97q / trig_01F5SegmoAMLDUGyu4QRUS8S).
   Cloud-Wecker trig_01S9nyuZTainWuiaiQQRtCdY / trig_01H71wVUodEinbzHbbApk6gp: aus.
 - 751: Books DeyScan a.parts je Entzauberung, a.adds je Verkauf (Schutz), Apply nutzt a.adds. s752 neu (Zufallsprobe 150).
 - 747: Books DeyScan (dey->de über Figur+Teil+Zeit, Probe Einstand−Σm3 = −amt), DEYieldPreview/Apply/Undo, db.deyRepBackup; UI_Ledger H53. s748 neu.
