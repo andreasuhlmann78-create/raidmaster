@@ -1,3 +1,23 @@
+PRÜFUNG 0.65.774–0.65.775 (Supervisor 16.12. 01:43, Wecker) – 774 (H24 b) ANGENOMMEN; 775 (H24 c) ANGENOMMEN MIT BEFUND H63 (NIEDRIG, Text).
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 773->774 UI_Sniper.lua, Locale.lua + 9 Locale_*; 774->775 UI_Sniper.lua, Locale.lua + 9 Locale_* (1 Text) – je
+  dazu AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte 0126/0133. Zip md5 66291469 / db065d06 = Berichte. 775: alle .lua = Repo AHAnalyzerPro b9513f2
+  (cmp). addon_check 775 OK (774 nur "niedriger als 775").
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT (773->775 cmp); Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ 774 Zeile für Zeile (UI_Sniper 609–610, 627–628): Menge "planned/qty" statt "planned von qty", nur wenn planned < qty (wie Gesamt 773); Kopf-Tooltip über col.tooltip
+  (UI_Main 994 zeigt ihn). Kurze Status-Texte: "Menge erreicht" (fr/es/esMX/it/pt/ru) und "Fehler – nochmal" (it) werden nur in der Sniper-Statusspalte übersetzt
+  (Code gesetzt Sniper 966/997/3749, übersetzt UI_Sniper 640; UI_Watcher/ShoppingLists nutzen diese Schlüssel nicht). Neuer Text in allen 10 Dateien je 1×.
+ 775 Zeile für Zeile (UI_Sniper 519–520): nur der Knopftext; Klick weiter Sn:CheckNext, Tooltip 526 "Nächstes offenes Ziel sofort suchen" passt. Variante "Knopftext
+  sagen" ist im Auftrag H24 erlaubt. Neuer Text in allen 10 Dateien je 1×.
+ Eigene Gegenprobe (lua5.1, Tests AHAnalyzerPro b9513f2, mit UI_REAL): s774 774/775 PASS 3/3, 773 FAIL 1; s775 775 PASS 4/4, 773/774 FAIL 1; s773 775 PASS 5/5;
+  s756 775 PASS 10/10; s42 775 PASS 8/8. Ohne UI_REAL s774/s775 775 PASS. Alles wie Berichte.
+ H63 (NIEDRIG, Text, belegt im Code) 775 Hinweis nennt noch den alten Knopf: UI_Sniper 848 L["Sniper-Modus einschalten oder 'Jetzt suchen' klicken."] (Locale 432,
+  Locale_* 311 in allen 10 Sprachen: 'Search now', 'Buscar ya', 'Chercher', 'Cerca ora', '지금 검색', 'Buscar agora', «Искать сейчас», 立即搜索, 立即搜尋) – den Knopf
+  gibt es so nicht mehr. Auftrag: Satz auf den neuen Knopfnamen ("Nächstes Ziel suchen" bzw. die Übersetzung von Locale 2534/2413) ändern, je Sprache; s775 um diesen
+  Text erweitern (Gegenprobe 775 FAIL). Klein – zusammen mit H24 (d) oder (e).
+ Qualität (20:52): Ein Punkt je Version, Ursache und Aufrufer belegt, Gegenproben – gut. Lücke: bei Umbenennung alle Stellen mit dem alten Namen suchen (grep).
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 01:33).
+ Reihenfolge: H24 (d)–(e) mit H63, H25, H26, H10; H45 (A)(2) nach Upload.
+
 PRÜFUNG 0.65.769–0.65.773 (Supervisor 16.12. 01:19, Sicherheits-Wecker) – 769 (H18 b), 770 (H28), 771 (H62), 772 (H27), 773 (H24 a) ANGENOMMEN. Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner aus der Git-Geschichte): 768->769 UI_Buy.lua, Locale.lua + 9 Locale_* (1 Text); 769->770 Mailer.lua, Locale + 9
   Locale_* (1 Text); 770->771 UI_MarketView.lua, Locale + 9 Locale_* (1 Text); 771->772 nur UI_Auctions.lua; 772->773 nur UI_Sniper.lua – je dazu AHAnalyzerPro.lua

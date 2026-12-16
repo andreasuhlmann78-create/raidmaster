@@ -60,6 +60,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.774–775 (Supervisor 16.12. 01:43, Code geprüft):
+  H24 b (0.65.774): Sniper-Treffer mit Teilmenge (Ware, z. B. Budget reicht für 25 von 250): Spalte Menge zeigt "25/250" ganz (nicht abgeschnitten);
+   Maus auf den Spaltenkopf "Menge" -> Tooltip erklärt "25/250". Hinweis zu H24 a unten: dort steht jetzt "1/20" statt "1 von 20". Nichts kaufen nötig.
+  H24 c (0.65.775): Sniper-Fenster: Knopf heisst "Nächstes Ziel suchen" (ganz lesbar); Klick sucht das nächste offene Ziel. Der graue Hinweis darüber nennt
+   noch "Jetzt suchen" (Befund H63) – bitte nicht melden.
  NEU ZU TESTEN seit 0.65.769–773 (Supervisor 16.12. 01:19, Code geprüft):
   H18 b (0.65.769): Kaufen › Einkauf: Suche mit gemischten Seltenheiten (z. B. "Stulpen"), dann in "Seltenheit" nur Blau anklicken -> Liste SOFORT nur blaue Zeilen +
    Meldung "gefiltert: n ausgeblendet (Seltenheit) …"; "Alle" -> wieder alle. Ist ein grünes Item offen und man wählt nur Blau -> Detail geht zu (kein Kauf). Bild bitte.
