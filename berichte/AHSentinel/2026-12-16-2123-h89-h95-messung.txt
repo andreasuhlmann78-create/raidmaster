@@ -1,0 +1,15 @@
+AHSentinel 0.65.815 – H89 (1) MESSZEILE JE KAUF + H95 MESSUNG RASTEN-ABSTAND/GEDROSSELT – umgesetzt, zur Prüfung
+Zeit 21:23 (Europe/Zurich, 2026-12-16). Auf 0.65.814 aufgebaut. Zip md5 8a5c7221. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 814: Sniper.lua, Diag.lua (NODEV_ORDER + "SNIPER-KAUF"), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Locale-Texte (Messzeile wie alle Diag-Zeilen).
+NUR MESSUNG – Kaufweg, Drossel und Sperren unverändert (H95 verlangt zuerst die Messung; die Drossel wird erst nach dem Upload angepasst).
+INHALT: Sn:MeterEnd (815 Sniper 3169–3178) schreibt bei Ausgang "gekauft" eine Zeile SNIPER-KAUF (ohne Entwicklermodus, NODEV):
+ Item · Treffer->1. Raste · 1. Raste->gekauft · Rasten / nicht bereit / ohne Wirkung (je Treffer) · seit letztem Kauf: Rasten, gedrosselt, kürzester Abstand.
+ Sn:OnTrigger (4474–4500) setzt tFirstPress, zählt je Treffer (rN, nrN, lostN) und – unabhängig vom Treffer – Sn.pressMeter (n, deb, minGap); die Drossel in
+ OnTriggerInner (4516, PRESS_DEBOUNCE/CONFIRM_DEBOUNCE) setzt pressDebounced -> deb +1. Zähler je Zeile neu.
+ Warum "seit letztem Kauf" statt je Treffer (gemessen): nach dem gesendeten Kauf wechselt das Episode-Objekt; von 3 Rasten in 0,2 s zählte die Episode nur 1 (Nachbau).
+ Aufrufer: OnTrigger <- Snipe-Knopf (Mausrad/Taste/Klick); MeterEnd <- Kauf-Abschluss/Treffer-Ende (unverändert).
+TESTS: s815_messung_je_kauf (1 Raste -> 1 Zeile mit Zeiten, NODEV) PASS 7/7, Gegenprobe 814 FAIL 3. s815_rasten_schnell_gemessen (3 Rasten je 0,1 s auf Einzel-Treffer)
+ -> "seit letztem Kauf: Rasten 3, gedrosselt 2, kürzester Abstand 0.100 s" PASS 9/9, Gegenprobe 814 FAIL 5. Beide ohne UI_REAL 1/1 und 12 Sprachen 12/12.
+ GANZER SNIPER-SATZ (Liste tests/wowsim/listen/sniper-satz.txt, jetzt 247 Namen inkl. s815) UI_REAL=1: 88 + 80 + 78 = 246 BESTANDEN, 0 FEHLGESCHLAGEN; Paare s511 a/b und s271d a/b PASS.
+BITTE IM SPIEL: mit 0.65.815 mehrmals schnell per Mausrad kaufen, danach /reload und Upload -> SNIPER-KAUF zeigt, ob Rasten in der Drossel verloren gehen und wie dicht sie kommen (H95), und die Kaufzeiten (H89 (1)).
+Nächste: H89 Handel (Plan), H89 Sniper (2)–(4), H94 nach H89.
