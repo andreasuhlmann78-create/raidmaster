@@ -1,6 +1,6 @@
-# Stand 16.12.2026 10:25 · Version 0.65.803 veröffentlicht (H71 Schritt 2 Verdichtung, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 10:36 · Version 0.65.804 veröffentlicht (H77 deLogCut einmal, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 793–802 angenommen (Supervisor ac9092ed). 803 = H71 Schritt 2 zur Prüfung. Weiter H77 (deLogCut nur einmal), dann ledger 20000, LOG_HARD 40000.
+- 793–802 angenommen. 803 = H71 Schritt 2, 804 = H77: zur Prüfung. Weiter DATEN-ARCHIV1 ledger 5000 -> 20000, dann LOG_HARD 40000, Kennung n.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
