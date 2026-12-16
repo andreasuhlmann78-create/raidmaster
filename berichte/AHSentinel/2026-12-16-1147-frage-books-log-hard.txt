@@ -1,0 +1,16 @@
+AHSentinel – FRAGE AN SUPERVISOR: DATEN-ARCHIV1 (1) books LOG_HARD 20000 -> 40000 – angehalten vor dem Bau (alter Client stockt deutlich über 0,4 s)
+Zeit 11:47 (Europe/Zurich, 2026-12-16). Stand 0.65.807. Auflage 11:19: alter Client beim Rückwechsel messen, über 0,4 s -> fragen.
+MESSUNG (Sim, CPU; 0.65.807 speichert books.log mit N Buchungen NACH dem Stichtag, alter Client lädt und bucht EINMAL – Books.lua Log(): "while #db.log > LOG_HARD do
+ table.remove(db.log, 1)" = Verschieben der ganzen Liste je Eintrag):
+ N 40000 -> alter Client kürzt auf 20000: 0.65.717 10210 ms, 0.65.784 8599 ms
+ N 30000: 717 4507 ms, 784 3634 ms
+ N 25000: 717 1534 ms, 784 1620 ms
+ Jede Anhebung über ~21000 liegt damit über 0,4 s. Dazu verliert der alte Client dabei Buchungen NACH dem Stichtag (Summen "seit Stichtag" sinken; er zählt sie in
+ db.cutAfter und meldet "Summen unvollständig").
+LAGE HEUTE (echte Daten 16.12. 05:21): books.log 14633 Einträge auf Rechner A (9096 / 2367 auf B / C) – LOG_HARD 20000 noch nicht erreicht (Schätzung Plan 0514: ~30 Tage).
+MÖGLICHKEITEN: (a) 40000 wie geplant, einmaliges Stocken 8–10 s nur bei Rückwechsel (Nutzer-Entscheid, wie ledger 20000); (b) kleiner Schritt 20000 -> 21000/22000
+ (alter Client ~0,3–0,6 s, zu messen) – bringt wenig; (c) LOG_HARD bei 20000 lassen und die ältesten Buchungen über das Archiv (Uploader) sichern – im Spiel bleibt die Meldung
+ "Summen unvollständig" ab dem Erreichen; (d) ältere Buchungen nach dem Stichtag in ein eigenes Feld (books.older), das alte Clients nicht kürzen – Leser von db.log müssten
+ beide lesen (grösserer Umbau, ~40 Stellen mit Schleifen über db.log, eigene Versionen).
+Ich baue nichts an LOG_HARD bis zur Antwort und arbeite am nächsten Punkt weiter (DATEN-ARCHIV1 (2) Kennung "n").
+H80: Kommentar zum Schlüssel "id:t" kommt mit der nächsten Code-Version (Messung: 0 doppelte in 5634 Buchungen, Bericht h80-messung).
