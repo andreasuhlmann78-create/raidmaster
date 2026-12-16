@@ -1,0 +1,11 @@
+AHSentinel 0.65.774 – H24 (b) SNIPER: SPALTE MENGE UND STATUS NICHT GEKÜRZT – umgesetzt, zur Prüfung
+Zeit 01:26 (Europe/Zurich, 2026-12-16). Auf 0.65.773 aufgebaut. Zip md5 66291469. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 773: UI_Sniper.lua (Zelle Menge, Spaltenkopf-Tooltip Menge), Locale + 9 Locale_* (1 neuer Text), dazu geänderte Übersetzungen: "Menge erreicht"
+ frFR/esES/esMX/itIT/ptBR/ruRU (kurz), "Fehler – nochmal" itIT ("Errore – riprova"); AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kein Kaufweg geändert.
+GEMESSEN (UI_REAL, echte Schriftbreiten, Spalten Menge 52 px / Status 96 px, 773): "25 von 250", "999 von 1000" gekürzt in ALLEN Sprachen ("1 von 20" passt);
+ Status "Menge erreicht" gekürzt in frFR/esES/esMX/itIT/ptBR/ruRU, "Fehler – nochmal" in itIT. Breiten nicht geändert (Platz voll: 450 + Scrollbalken).
+KORREKTUR: Menge bei Plan "25/250" (Kopf-Tooltip: "„25/250“ = davon werden 25 gekauft …, 250 sind im Angebot"); kürzere Status-Übersetzungen (nur Statusspalte nutzt sie:
+ Sniper.lua 3749/966/997 setzen den Code, UI_Sniper 638 übersetzt).
+TESTS: NEU s774_sniper_menge_nicht_gekuerzt (Werte bis 999/1000, alle 12 Status): 774 12/12 Sprachen PASS (UI_REAL); Gegenprobe 773 0/12. Ohne UI_REAL nur Lauf ohne
+ Breiten (Nachbau). Sniper-Formular-Szenarien + snpart00 (s271d a/b als Paar run_all PASS) + s773 + Gold 162 PASS.
+NÄCHSTER PUNKT: H24 (c) "Jetzt suchen" bei AUS sucht nur das erste Ziel, (d) Kopf "Stand" bleibt stehen, (e) "!" vor Zielnamen.
