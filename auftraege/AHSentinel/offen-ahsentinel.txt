@@ -15,6 +15,9 @@ H90 (HÖCHSTE STUFE – Teil von H89, VOR H83/H84) RASTEN GEHEN NACH JEDEM KAUF 
  Ware (S1 Leinenstoff 5× 19c): OK, 2 Rasten, 0× nicht bereit.
  VORGABE NUTZER (über den Prüfer 19:36): Suchen bleibt Aufgabe des Snipers, ABER die Raste muss jederzeit frei zum Kaufen sein, auch während der Suche – Suchen und Kaufen dürfen
  sich nicht blockieren. Schnell drehen = mehrere Käufe (Entscheid 19:25).
+ ZWEITE MESSUNG (Bilder Nutzer 19:52:15–19:52:28, 1 Ziel Nachtschattenhelm iLvl 61, Max 2g50s52, Einzel-Angebote): 7 Käufe in ~13 s (Zähler 4 -> 11/1000) =
+ ~1 Kauf je 1,9 s trotz schnellem Drehen; dazwischen 2× "Server noch nicht bereit …" auf dem Knopf. Gold 58g62s17 -> 41g62s23 = −16g99s94 = 4 × 2g39 + 3 × 2g47s98 (stimmt auf 1c).
+ Item/Preis immer richtig, Fenster blieb beim Item.
  Auftrag: Ursache belegen (Zeitstempel Raste/Kauf/Suche je Raste ins Protokoll). Lösung: nach einem Kauf bleiben die übrigen schon gelesenen Angebote des Treffers kaufbar; jede Raste
  kauft das nächste kaufbare Angebot der Liste (gleiches Item, Preis ≤ Max, Sn:PriceOK, Budget/Menge/Gold wie bisher); läuft eine Suche, wird sie für die Raste nicht abgewartet bzw.
  die Raste nicht verworfen. Kommt der Kauf vom Server zurück "weg/verkauft", nächstes Angebot. Nie eine Raste still verwerfen: wenn wirklich nichts kaufbar -> kurze Meldung.
