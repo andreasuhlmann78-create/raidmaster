@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 04:36 AHSentinel F2 (Ergänzung): "wenn uns daten fehlen soll ahledger die daten ergänzen..damit die preis historie komplett ist" – Lücken in der eigenen Preishistorie (Tage/Stunden ohne eigenen Scan) werden mit AHledger-Werten gefüllt, als fremd markiert (Nennung "Prices from AHledger"), eigene Daten haben immer Vorrang. Nutzung geklärt.
+
 - 04:12 AHSentinel H32: Farm-Leiste ist beim ersten Start AN (Nutzer: "An"; Supervisor-Vorschlag "aus" abgelehnt). Ausblenden per Rechtsklick bleibt.
 
 - 00:15 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS H18 (Bericht 0011) -> (a) Variante (C): unplausible/"lernt noch"-Zeilen in Markt › Heute grau sichtbar, aber immer unter den geprüften (wie schon AHS-HEUTE-SUMME1 (b) 05.12.); (b) JA: Seltenheit im Einkauf sofort auf die geladene Liste, nur Anzeige, Hinweis "gefiltert: n ausgeblendet", Kaufweg unverändert, ausgeblendete Zeilen nie kaufbar. Einzelheiten: offen-ahsentinel.txt oben.
