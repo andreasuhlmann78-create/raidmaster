@@ -1,6 +1,6 @@
-# Stand 16.12.2026 02:57 · Version 0.65.782 veröffentlicht (H26 Gebunden: Entzaubern lohnt, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 03:03 · Version 0.65.783 veröffentlicht (H64 (a) nicht doppelt, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 782 = H26, 781 = H25 (c), 780 = H25 (b): zur Prüfung (Berichte 0257/0247/0240). 778/779 angenommen 02:45.
+- 783 = H64 (a), 782 = H26, 780 = H25 (b): zur Prüfung (Berichte 0303/0257/0240). 781 angenommen mit H64. Als Nächstes H64 (b) A:PCall.
 - 769–779 angenommen.
 - 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
 - 750 angenommen 21:41 mit H56 (a)+(b).
@@ -9,7 +9,7 @@
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H10 (Upload); H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H64 (b), H10 (Upload); H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
