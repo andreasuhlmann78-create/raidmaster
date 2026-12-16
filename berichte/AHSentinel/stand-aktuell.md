@@ -1,6 +1,6 @@
-# Stand 16.12.2026 19:47 · Version 0.65.811 veröffentlicht (H83 fremde Waren-Zeilen, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 20:24 · Version 0.65.812 veröffentlicht (H90 Rasten, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 811 = H83 zur Prüfung. Neu: H90 (HÖCHSTE, Rasten), H84, H89 Sniper als Ganzes + Handel-Verlauf, H85–H88, H91. Nächstes: H90.
+- 811 = H83, 812 = H90: zur Prüfung. Nutzer 20:18: ganze Nacht weiter. Reihenfolge: H84, H89, H65-Rest/H85–H88/H91, H92.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
