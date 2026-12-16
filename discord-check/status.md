@@ -1,8 +1,8 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-16T01:30:05Z (Commit bb33a15), Server: Alpine Vanguard
+Geprüft: 2026-12-16T02:46:45Z (Commit e9ed854), Server: Alpine Vanguard
 
-**Ergebnis: ⏳ alles da oder unterwegs (Bot hat noch nicht abgeholt)**
+**Ergebnis: ✅ alles im Discord**
 
 Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.
 
@@ -10,7 +10,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Addon | Version | Kanal | Gepostet | seit Push |
 |---|---|---|---|---|---|
-| ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 21 Std. |
+| ✅ ok | AHSentinel | 0.65.717 | #ahsentinel | 2026-12-15 04:03 UTC | 23 Std. |
 | ✅ ok | RaidMaster | 3.0.54 | #raid-addon | 2026-11-27 09:01 UTC | 17 Tage |
 
 ## Ankündigungen (announce/, neueste Fassung je Reihe)
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 22 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 36 Tage |
-| ⏳ wartet | ahsentinel__ahsentinel-0.65.778.md | #ahsentinel | 40 % | 2 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.784.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 41 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 5 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 41 Tage |
@@ -38,11 +38,6 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 17 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 43 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 7 Tage |
-
-**announce/ahsentinel__ahsentinel-0.65.778.md** – fehlt im Discord:
-- `## AHSentinel 0.65.778`
-- `- Sniper: Das „!“ vor einem Zielnamen wird jetzt im Tooltip der Zeile erklärt (hier sind andere schneller).`
-- `- Sniper: the "!" before a target name is now explained in the row tooltip (others are faster here).`
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
