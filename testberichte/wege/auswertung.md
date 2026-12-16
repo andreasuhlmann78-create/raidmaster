@@ -428,7 +428,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Un'Goro-Krater (1449)
 
-- Wegstücke 97, Knoten 484, zusammenhängende Teile 33
+- Wegstücke 108, Knoten 515, zusammenhängende Teile 38
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 167 Knoten, Bereich 42–75 / 4–33
   - Teil 2: 60 Knoten, Bereich 74–76 / 36–67
@@ -436,8 +436,8 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
   - Teil 4: 22 Knoten, Bereich 41–52 / 35–38
   - Teil 5: 17 Knoten, Bereich 59–64 / 21–29
   - Teil 6: 16 Knoten, Bereich 53–57 / 31–35
-  - Teil 7: 15 Knoten, Bereich 56–60 / 35–37
-  - Teil 8: 14 Knoten, Bereich 54–60 / 72–77
+  - Teil 7: 16 Knoten, Bereich 40–45 / 78–85
+  - Teil 8: 15 Knoten, Bereich 56–60 / 35–37
 
 ## Moonglade (1450)
 
@@ -487,7 +487,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1237, Knoten 823, zusammenhängende Teile 7
+- Wegstücke 1238, Knoten 823, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 774 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -1496,3 +1496,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 14942 | 1454 | kein Ort im Datenpaket -> 79.1,31.6 | - | fehlt im Datenpaket |
 | 15006 | 1454 | kein Ort im Datenpaket -> 79.5,29.3 | - | fehlt im Datenpaket |
 | 15350 | 1454 | 80.7,30.5 -> 80.6,30.7 | 0.2 % | klein |
+| 14527 | 1449 | 34.3,40.8 -> 41.2,83.5 | 43.3 % | deutlich falsch |
