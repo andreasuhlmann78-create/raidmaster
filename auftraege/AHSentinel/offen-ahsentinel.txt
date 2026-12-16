@@ -1,3 +1,27 @@
+SPIELTEST RUNDE 6 (externer Prüfer, 0.65.810, 16.12. 18:48–19:14) – Auswertung Supervisor 19:20. BESTANDEN: H65 (Kauf nach "nicht bereit" bleibt beim Item), H72 a/c/d/e/f,
+ H68 (wartet-Anzeige), H69 (Heute = Preisprüfung), H70 (Rezept in preisquelle), H71 (1890 Teile, fällt nicht mehr weg), H49 (Einstand Material = Kaufpreis 2s50 auf 1c),
+ H51/H28 (Post: "3 Sendungen (3 Stück)", keine Gekauft-Zeile), H27, H50/H54/H56 (Meine Auktionen), H25 c(1). Gold geht auf (200g58s74 -> 200g55s76).
+H83 (HÖCHSTE STUFE) FREMDER PREIS IM CHAT – H67 NICHT BEHOBEN (4. Mal): ca. 18:54 "Treffer: 1x Wollstoff für 30c – Mausrad zum Kaufen"; Wollstoff stand im Fenster bei 2s22–2s89,
+ 30c ist der Preis von LEINENSTOFF (Angebote zu 30c, Menge 1092, ebenfalls Ziel). Damit belegt: eine Leinenstoff-Zeile wird als Wollstoff-Treffer gemeldet. Früher: 14.12. 40c,
+ 15.12. 40c, 16.12. früh 24c. Auftrag: Ursache mit Daten belegen (Upload nach dem Test: SNIPER-TREFFER/SNIPER-FREMD um 18:54) und beheben – Treffer/Chat/Mausrad nur aus einer
+ Zeile, deren itemID == Ziel-itemID UND die zu genau dieser Suche gehört (Suchkennung je Anfrage, Antworten anderer Suchen verwerfen). Belegen, dass Mausrad in diesem Fall nie
+ Wollstoff zu einem anderen Preis kauft (Sn:PriceOK greift auf den echten Kaufpreis). Test mit zwei Ware-Zielen und vertauschten Antworten; Gegenprobe 810 rot.
+H84 (HOCH) ZÄHLER/CHAT – H66 NICHT BEHOBEN: 5 Ware-Ziele 18:50–18:55, nichts gekauft: Treffer 19 -> 41, "ohne Raste" 15 -> 22, obwohl Ware ≤ Max die ganze Zeit stand. Chat Wollstoff
+ 1s89, 2s44, 1s89, 2s52, 2s22 (auch HÖHERE Preise nach tieferen, gleicher Preis mehrfach). Regel aus H66 greift im Spiel nicht; mit Diag SNIPER-TREFFER belegen (Fingerabdruck alt/neu
+ je Zeile) und so bauen, dass die Prüfregel mit echten Pendel-Daten aus dem Upload grün ist. Gegenprobe 810 rot.
+H85 (HOCH) AUSREISSER BEWERTET VERMÖGEN UND EMPFEHLUNG: Fraktionsbanner Marktwert 49s5 (Markt-Detail Runde 5: 1s35, Trend +5500 %) -> Vermögen 10 × 49s5 = 4g90s50 und Markt
+ empfiehlt "Stelle 5x Fraktionsbanner her (+46s4 je Stück)". Plausibilitätsprüfung für Marktwert (Sprung > x-fach gegen Median/AHledger/Verkaufsdaten -> nicht übernehmen,
+ grau "unplausibel"); keine Herstell-Empfehlung auf unplausiblen Preis. Test.
+H86 (MITTEL) SNIPER-FORMULAR ÜBERNIMMT WERTE DES VORIGEN ITEMS: Leinenstoff-Vorgabe war "1 Stück, max 35c, Budget 35c" (= Werte des zuvor gewählten Leinengürtels), gemerkt war
+ 40 / 20c / 50s. Beim Wechsel des Items im Formular die gemerkten Werte des NEUEN Items setzen (bzw. leeren), nie die des alten stehen lassen.
+H87 (MITTEL) EINSTELLEN-HINWEIS FALSCH: Seidenstoff "Händler zahlt 1s50 – mehr als hier (1s74)" – 1s50 ist weniger. Vergleich/Text korrigieren (nur zeigen, wenn Händler wirklich
+ mehr zahlt). Dazu Verdacht, zu prüfen: Dauer-Vorschlag "24 Stunden: du bist voraussichtlich bis morgen weg" bei billiger Ware (24 Std. 90c Gebühr gegen 7c bei 2 Std.) – lohnt
+ der Vorschlag nach Gebühr? Begründung belegen.
+H88 (NIEDRIG) (a) Ziel-Tooltip Kupfererz "Treffer 4 · gekauft 1 (25 %)" – laut Prüfer nie Kupfererz gekauft: Herkunft belegen (Ledger); (b) Zahlen rechts im Ziel-Tooltip abgeschnitten
+ ("2s5…"); (c) Meine Auktionen "Gewinn beim Verkauf: +71c = 91c (nach Gebühren) − Einstand 20c" – 91c = 95c − 4c Einstellrisiko, Beschriftung nennen ("nach Gebühren und Einstellrisiko");
+ (d) Buchhaltung › Pro Item: Zeilen "Item #274084", "Item #277867" ohne Namen (Name nachladen bzw. aus Cache); (e) Tooltip eines Materials aus Entzaubern zeigt keinen Einstand
+ (Seltsamer Staub, Einstand 2s50 laut Rendite) – Einstand-Zeile im Taschen-Tooltip wie bei gekaufter Ware.
+
 PRÜFUNG 0.65.810 (Supervisor 16.12. 14:16, Sicherheits-Wecker) – 810 (H82 Hin- und Rückwechsel 809+ -> 808 -> 810) ANGENOMMEN, kein Befund. H82 erledigt.
  Geprüft: Zip md5 810 85ef528e = Bericht, Vorversion 809 84e8807b. addon_check 810 OK MIT Lua-Syntax (lupa). cmp gegen 809: nur Ledger (AI.Counters, neu AI.Mirror,
  AI.All +1 Zeile, Kommentar), AHAnalyzerPro (Version), toc, CHANGELOG EN/DE – wie im Bericht. Keine neuen Texte/Locales. Kaufweg: Sniper/Buy/Seller/Books/Watcher.lua
