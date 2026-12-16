@@ -67,6 +67,8 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.796 (Supervisor 16.12. 08:41, Code geprüft):
+  H72 (b) (0.65.796): Sniper-Ziel, das schon einmal gesucht wurde: Maus über die Ziel-Zeile -> im Tooltip steht "geprüft vor … Sek." (nicht mehr nur "vor … s").
  NEU ZU TESTEN seit 0.65.793–795 (Supervisor 16.12. 08:18, Code geprüft):
   H68 (0.65.793): Sniper mit 2–3 Zielen AN, gleichzeitig im Einkauf eine Liste suchen lassen -> die Kopfzeile oben zeigt "wartet: Einkauf sucht (seit … s)"
    (nicht "sucht selbstständig"), auch wenn noch ein älterer Treffer in der Liste steht. Bild bitte.
