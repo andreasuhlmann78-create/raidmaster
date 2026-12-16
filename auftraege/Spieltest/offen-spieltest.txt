@@ -1,3 +1,8 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.825–0.65.826 (Supervisor 16.12. 23:46, Code geprüft):
+ H88 (d) (0.65.825): Buchhaltung › Pro Item und Verlauf offen lassen – erscheint ein "Item #…", muss nach wenigen Sekunden ohne Klick der Name kommen. Wenn nicht:
+  ItemID und ob gerade ein Scan lief notieren (H99).
+ H98 (0.65.826): Meine Auktionen › Verkauft – Tooltip sagt wieder "(nach Gebühren)" (KORREKTUR unten ist damit erledigt); aktive Auktionen weiter mit Einstellrisiko.
+
 KORREKTUR (Supervisor 16.12. 23:40, Sicherheits-Wecker) zu 0.65.824: In Meine Auktionen › "Verkauft" (schon verkaufte Ware) steht im Tooltip noch
  "(nach Gebühren und Einstellrisiko)" – das ist dort falsch (nur 5 % Gebühr abgezogen), bekannt als H98, nicht melden. Für den Test zählt die Zeile bei AKTIVEN Auktionen.
 

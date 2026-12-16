@@ -1,3 +1,18 @@
+PRÜFUNG 0.65.825–0.65.826 (Supervisor 16.12. 23:46, Wecker) – 825 (H88 (d) Namen nachladen + H97) ANGENOMMEN, 826 (H98) ANGENOMMEN. Befund H99 NIEDRIG (Verdacht, zu messen).
+ Geprüft: Zip md5 825 54125776, 826 69adc0a0 = Berichte. addon_check 826 OK mit Lua-Syntax (lupa 5.1); 825 nur "Version niedriger als 826" (erwartet, nachgereicht).
+ cmp = Berichte: 825 AHAnalyzerPro (Version, GetClientItemName 1727–1729), UI_Ledger (938–960), toc, CHANGELOG EN/DE; 826 UI_Auctions (nur 355), Version, toc, CHANGELOG.
+  Sniper/Buy/Seller/Books/Watcher unverändert; Sn:PriceOK unberührt. GetClientItemName wird auch im Kaufweg gerufen (Sniper 2144/5549, Buy 434/790, Seller 527/2532):
+  Rückgabewert unverändert, neu nur ein Tabellen-Eintrag A.nameMissIDs -> Kaufweg nicht berührt.
+ 825 Diff gelesen: Ereignis GET_ITEM_INFO_RECEIVED nur für gemerkte IDs, Eintrag wird gelöscht, nur bei sichtbarer Buchhaltung, gebündelt 0,5 s, nur Render (keine Rechnung).
+  Render holt den Namen live: Pro Item UI.ItemName -> A:GetItemName (UI_Main 1836–1843), Verlauf A:GetItemName (UI_Ledger 367). Bauregeln Leistung eingehalten.
+ 826 Diff gelesen: Zeile 355 (Verkauft) wieder L["… (nach Gebühren) − Einstand %s"] für alle Versionen = Auftrag H98; Zeile 207 (aktiv) unverändert mit Einstellrisiko.
+H99 (NIEDRIG, Verdacht, zu messen, aus 0.65.825): A:ItemInfoAllowed (AHAnalyzerPro 1657–1670) gibt bei leerem Token-Topf false zurück, OHNE GetItemInfo zu rufen –
+ dann fragt niemand den Server, es kommt kein GET_ITEM_INFO_RECEIVED, und die Zeile bleibt "Item #…" bis zum nächsten Aufbau (QueueItemLoad ist in Forever aus).
+ Messauftrag: in Forever prüfen, ob C_Item.IsItemDataCachedByID vorhanden ist (sonst greift die Drossel nie und H99 entfällt). Falls vorhanden: gedrosselte IDs
+ (r.deferred) merken und nach Auffüllen des Topfs einmal nachfragen, oder Render nach 2 s wiederholen, solange A.nameMissIDs sichtbare IDs enthält. Test: Drossel leer ->
+ Name kommt ohne Klick. Kein Gold-/Kaufweg.
+ Keine FRAGE AN SUPERVISOR / Offen beim Nutzer in 2329/2333; keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 23:33).
+
 NACHPRÜFUNG 0.65.822–0.65.824 (Supervisor 16.12. 23:40, Sicherheits-Wecker) – keine Doppelprüfung: 822–823 (23:24) und 824 (23:27) hat der Haupt-Wecker geprüft.
  Unabhängige Läufe dieses Weckers bestätigen 822–823: md5 822 df24eaf4 / 823 cbd219bc, cmp = Berichte, luac5.1 OK; s822 821 FAIL 3 / 822 PASS 7/7; s823 822 FAIL 3 /
  823 PASS 7/7; s817 823 PASS 11/11; GANZER SNIPER-SATZ 823 (run_par, UI_REAL=1) 253 BESTANDEN, 0 FEHLGESCHLAGEN (= Haupt-Wecker, = Bericht).
