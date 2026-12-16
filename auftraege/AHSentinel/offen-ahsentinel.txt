@@ -1,3 +1,19 @@
+PRÜFUNG 0.65.810 (Supervisor 16.12. 14:16, Sicherheits-Wecker) – 810 (H82 Hin- und Rückwechsel 809+ -> 808 -> 810) ANGENOMMEN, kein Befund. H82 erledigt.
+ Geprüft: Zip md5 810 85ef528e = Bericht, Vorversion 809 84e8807b. addon_check 810 OK MIT Lua-Syntax (lupa). cmp gegen 809: nur Ledger (AI.Counters, neu AI.Mirror,
+ AI.All +1 Zeile, Kommentar), AHAnalyzerPro (Version), toc, CHANGELOG EN/DE – wie im Bericht. Keine neuen Texte/Locales. Kaufweg: Sniper/Buy/Seller/Books/Watcher.lua
+ 810 = 809 (cmp) -> Sn:PriceOK und Kaufweg unberührt.
+ 810: AI.Counters nimmt je Liste max(arcN, altes Feld) und löscht die alten Felder nicht mehr; AI.Mirror schreibt nach jeder Vergabe arcN zurück in ledger.nNext/
+  books.nNext/A.db.deLogNext. Ein fehlendes Feld (neue books-Tabelle nach BK:Restart, 809-Stand ohne Felder) senkt nichts (H81 bleibt gelöst), ein fremdes kann nur
+  erhöhen (Lücke, nie doppelt). Aufrufer AI.All: READY (pcall), Ausloggen (AHAnalyzerPro 6922, pcall), BK:Restart (pcall vor NewDB).
+  Lupa-Nachbau mit dem echten Code 810 (AI-Teil) und 808-Logik (books.nNext): 810 (books.nNext 41, 3) -> 808 (2) -> 810 (2) -> Restart (alte Tabelle, neue ohne nNext,
+  2) -> 808 (1) -> 810 ergibt n = 41..50 lückenlos, keine doppelt, keine 0; arcN.books = books.nNext = 51.
+  Rest-Grenze im Bericht (Wechsel auf 808 zwischen BK:Restart und nächster Vergabe): praktisch nicht erreichbar, weil die neue books-Tabelle erst beim Ausloggen/
+  /reload gespeichert wird und davor AI.All (Ausloggen) die alten Felder schreibt; nur 808 betroffen. Kein Befund.
+ Tests laut Bericht (s810_wechsel a/b/c PASS, Gegenprobe 809 FAIL 1,2,3,1,2,4,5; s809/s808 grün mit/ohne UI_REAL, 12/12 Sprachen; alte Clients 784/717; s42 und
+  Buchhaltung/Gold 101/101) – Hinweis, keine eigene Freigabe. Qualität (20:52): gezielter Test mit Gegenprobe (echter Client 808 im Sim) – eingehalten.
+ Spieltest 810 eingetragen. AHS still: nein (letzter Commit 13:47). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten.
+ Neue CurseForge-Meldungen: keine seit Bericht 2026-12-16-1051. Keine neue FRAGE AN SUPERVISOR.
+
 PRÜFUNG 0.65.809 (Supervisor 16.12. 13:17, Sicherheits-Wecker) – 809 (H81 Kennung n nach "Buchhaltung neu") ANGENOMMEN MIT BEFUND NIEDRIG H82 (Rückwechsel
  809 -> 808 -> 809 vergibt Kennungen doppelt). H81 erledigt.
  Geprüft: Zip md5 809 84e8807b, Vorversion 808 dd55473f = Bericht. addon_check 809 OK MIT Lua-Syntax (lupa). cmp gegen 808: nur Ledger (AI.Counters, AI.All, Kommentar),
