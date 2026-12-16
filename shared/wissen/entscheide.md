@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 16.12.2026
 
+- 19:25/19:36 AHSentinel Sniper (über den Prüfer): "der Sniper soll mit dem Mausrad SCHNELL kaufen – schnell drehen = mehrere Käufe, nicht einschränken"; "Suchen bleibt Aufgabe des Snipers, aber die Raste muss jederzeit frei zum Kaufen sein, auch während der Suche – Suchen und Kaufen dürfen sich nicht blockieren". Tests vorerst mit 1 Ziel. -> H89/H90.
+
 - 12:18 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS books LOG_HARD 20000 -> 40000 (Bericht 1147) ->
   (c) LOG_HARD bleibt 20000, nichts bauen (jede Anhebung über ~21000 lässt den alten Client beim Rückwechsel über 0,4 s stocken); (b) 21000/22000 nicht frei;
   WARTET AUF NUTZER: (a) 40000 mit einmaligem Stocken 8–10 s im alten Client, (d) books.older (grösserer Umbau). Einzelheiten: offen-ahsentinel.txt oben.

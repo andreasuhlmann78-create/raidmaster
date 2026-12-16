@@ -1,3 +1,16 @@
+H90 (HÖCHSTE STUFE – Teil von H89, VOR H83/H84) RASTEN GEHEN NACH JEDEM KAUF VERLOREN: Prüfer 16.12. 19:36 (0.65.810, 1 Ziel Leinengürtel, Menge 4, Max 50c, 11 Einzel-Angebote
+ 10× 22c): (a) 5 Rasten schnell (~0,3 s) -> nur 2 Käufe; (b) 3 Rasten langsam (~1 s) -> 1 Kauf; (c) 2 s warten, 1 Raste -> sofort 1 Kauf. 9 Rasten -> 4 Käufe, richtiges Item/Preis,
+ kein "nicht bereit". Nach jedem Kauf ~1,5–2 s Totzeit, Rasten darin verfallen OHNE Meldung; "gesucht vor 1 Sek." springt zurück (Verdacht: Neu-Suche nach Kauf sperrt die Raste).
+ Ware (S1 Leinenstoff 5× 19c): OK, 2 Rasten, 0× nicht bereit.
+ VORGABE NUTZER (über den Prüfer 19:36): Suchen bleibt Aufgabe des Snipers, ABER die Raste muss jederzeit frei zum Kaufen sein, auch während der Suche – Suchen und Kaufen dürfen
+ sich nicht blockieren. Schnell drehen = mehrere Käufe (Entscheid 19:25).
+ Auftrag: Ursache belegen (Zeitstempel Raste/Kauf/Suche je Raste ins Protokoll). Lösung: nach einem Kauf bleiben die übrigen schon gelesenen Angebote des Treffers kaufbar; jede Raste
+ kauft das nächste kaufbare Angebot der Liste (gleiches Item, Preis ≤ Max, Sn:PriceOK, Budget/Menge/Gold wie bisher); läuft eine Suche, wird sie für die Raste nicht abgewartet bzw.
+ die Raste nicht verworfen. Kommt der Kauf vom Server zurück "weg/verkauft", nächstes Angebot. Nie eine Raste still verwerfen: wenn wirklich nichts kaufbar -> kurze Meldung.
+ Test: 11 Einzel-Angebote, 5 Rasten im 0,3-s-Takt -> 4 Käufe (Menge 4), keine Raste ohne Wirkung ausser nach "Ziel erfüllt"; Gegenprobe 810 rot. Leistung beachten.
+H91 (MITTEL) TIPPEN INS SNIPER-FORMULAR LÖST SPIEL-TASTENKÜRZEL AUS: zweimal öffneten sich PvP-, Ruf- bzw. Gruppensuche-Fenster beim Tippen (Verdacht: Feld verliert kurz den Fokus,
+ z. B. nach Vorschlagsliste/Auto-Übernahme H42/H61). Fokus belegen (wann ClearFocus), Feld behält den Fokus bis Enter/Tab/Esc. Test.
+
 H89 (HOCH – Nutzer 16.12. 19:25 über den Prüfer: "der Sniper läuft grundsätzlich nicht gut, das Kaufen ist schwierig … die ganze Funktion"; "mit dem Mausrad SCHNELL kaufen,
  schnell drehen = mehrere Käufe hintereinander, gewollt, nicht einschränken") SNIPER ALS GANZES: Briefing berichte/Supervisor/2026-12-16-1935-sniper-briefing-pruefer.md (Soll-Ablauf
  aus den Entscheiden). Belegt: Diag SERVER-BEREIT 15.12. 17:26–17:28: 3–5 Klicks je Kauf ("Server bereit nach 0.4–3.0 s", "vorher Sniper-Kauf/-Suche vor 0.1–0.4 s").
