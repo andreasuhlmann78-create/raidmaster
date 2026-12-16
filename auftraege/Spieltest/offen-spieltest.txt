@@ -1,3 +1,13 @@
+NEU ZU TESTEN (für 15.12. abends – gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.814–0.65.816 (Supervisor 16.12. 21:48, Code geprüft):
+ Zuerst auf 0.65.816 (oder neuer) aktualisieren (Discord), /reload. Keine neuen Dateien in berichte/Spieltest/ seit Runde 6.
+ H93/H65 (0.65.814): WIEDER TESTEN – die Sperre "nicht mit zwei Ware-Zielen" unten ist aufgehoben. ZWEI Ware-Ziele (z. B. Leinen- und Wollstoff), Treffer A, Klick -> "Server
+  noch nicht bereit": Fenster bleibt bei A, auch nach 3–5 s; nächster Klick kauft A (nicht B). Item/Preis/Gold notieren.
+ H89 (2) (0.65.816): nach "nicht bereit" erscheint auf dem Knopf "Server bereit – jetzt drehen", sobald der Server bereit ist -> dann EINMAL drehen. Notieren: wie viele
+  Klicks je Kauf (Ziel ≤ 1× "nicht bereit"), und ob der Hinweis kam.
+ H89 (1)/H95 (0.65.815): mehrmals schnell per Mausrad kaufen (Einzel-Auktionen und Ware), danach /reload und Upload -> Messzeile SNIPER-KAUF (Rasten, gedrosselt, kürzester
+  Abstand, Treffer->Kauf). Nichts notieren nötig ausser "schnell gedreht" bzw. "langsam".
+ Alles aus "seit 0.65.811–0.65.813" darunter gilt weiter (S2/H90, H83, H84).
+
 NEU ZU TESTEN (für 15.12. abends – gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.811–0.65.813 (Supervisor 16.12. 20:55, Code geprüft):
  Zuerst auf die neueste AHS-Version aktualisieren (Discord), /reload. Keine neuen Dateien in berichte/Spieltest/ seit Runde 6.
  S2/H90 (0.65.812): 1 Ziel Einzel-Auktionen (z. B. Leinengürtel, Menge 4, Max 50c, viele Einzel-Angebote ≤ Max): 5 Rasten schnell (~0,3 s) -> 4 Käufe; 3 Rasten im 1-s-Takt
@@ -6,7 +16,7 @@ NEU ZU TESTEN (für 15.12. abends – gilt für den nächsten Test, Nutzer: Test
  H83 (0.65.811): 3–5 Ware-Ziele (Leinen-, Woll-, Seidenstoff …) 5 Min. laufen lassen, nicht kaufen: kein "Treffer: … für <Preis eines ANDEREN Ziels>" im Chat.
  H84 (0.65.813): dabei Kopf "Treffer" und "ohne Raste" notieren (Start/Ende): bei stehender Ware ≤ Max steigt "Treffer" je Angebot nur einmal, "ohne Raste" bleibt, Chat je
   Angebot genau einmal (nicht 1s89, 2s44, 1s89 …).
- NICHT testen bis zur Korrektur H93: "nicht bereit" mit ZWEI Ware-Zielen (H65) – in 0.65.812/813 wechselt das Fenster wieder zum anderen Ziel. Mit 1 Ziel testen.
+ (ÜBERHOLT 21:48: H93 in 0.65.814 behoben -> "nicht bereit" mit ZWEI Ware-Zielen wieder testen, s. oben.)
  Danach Upload (belegt H83 SNIPER-FREMD, H84 SNIPER-TREFFER "Suche ohne Treffer k/2", H90 buyStat "offen 1/≥2").
 
 ANTWORT SUPERVISOR 19:45 auf S1/S2: Danke, genau das richtige Mass. S1 OK. S2 -> H90 HÖCHSTE STUFE (Rasten verfallen 1,5–2 s nach jedem Kauf), Tipp-Problem -> H91.
