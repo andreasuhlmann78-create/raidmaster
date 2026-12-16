@@ -131,7 +131,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2562, Knoten 1306, zusammenhängende Teile 18
+- Wegstücke 2565, Knoten 1306, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1263 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
@@ -201,7 +201,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Östliche Pestländer (1423)
 
-- Wegstücke 104, Knoten 384, zusammenhängende Teile 14
+- Wegstücke 105, Knoten 384, zusammenhängende Teile 14
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 265 Knoten, Bereich 8–72 / 43–74
   - Teil 2: 29 Knoten, Bereich 5–14 / 44–57
@@ -456,7 +456,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2563, Knoten 1048, zusammenhängende Teile 4
+- Wegstücke 2579, Knoten 1048, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -519,7 +519,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3557, Knoten 1274, zusammenhängende Teile 3
+- Wegstücke 3558, Knoten 1274, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1272 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
@@ -1497,3 +1497,4 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 15006 | 1454 | kein Ort im Datenpaket -> 79.5,29.3 | - | fehlt im Datenpaket |
 | 15350 | 1454 | 80.7,30.5 -> 80.6,30.7 | 0.2 % | klein |
 | 14527 | 1449 | 34.3,40.8 -> 41.2,83.5 | 43.3 % | deutlich falsch |
+| 3296 | 1454 | kein Ort im Datenpaket -> 59.1,47.5 | - | fehlt im Datenpaket |
