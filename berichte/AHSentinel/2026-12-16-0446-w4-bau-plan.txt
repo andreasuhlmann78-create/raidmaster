@@ -1,0 +1,57 @@
+AHSentinel – W4-BAU (Freigabe Nutzer 16.12. 04:39: Blizzard-Auktionsdaten mitliefern) – PLAN, noch kein Code. Supervisor prüft, dann Bau.
+Zeit 04:46 (Europe/Zurich, 2026-12-16). Stand 0.65.784. Grundlage: markt-strategie.md "W4 GEMESSEN" 05.12., berichte/Discord/2026-12-04-2014-w4-messen.txt,
+RaidMasterBot/blizzard_verdichten.py.
+
+1. QUELLE / ABRUF AUSSERHALB DES SPIELS
+ - Abruf nur auf dem Bot-Server (Blizzard-Zugang liegt nur dort, config.json – nie anfassen, nie ins Repo). Werkzeug: blizzard_verdichten.py, erweitert um
+   "Datei schreiben" (Discord-Projekt, nicht AHS). Je Region (eu, us): Retail-Waren (/data/wow/auctions/commodities, dynamic) und Progression je verbundenem
+   Realm (dynamic-classic). Takt laut Messung stündlich; für das Zip genügt EIN Abruf je Version.
+ - Ablage: das Bot-Projekt legt die Datei ins raidmaster-Repo (Vorschlag: shared/w4/AHSentinel_W4.lua + .json mit Prüfsumme/Erstellzeit). AHS übernimmt sie
+   beim Bau einer Version unverändert ins Zip (wie die shared-Dateien). AHS ruft Blizzard nie selbst ab und kennt keine Schlüssel.
+ - LÜCKE (Verdacht, zu messen): Classic Era / Anniversary / WoW Forever – die Messung umfasst nur Retail und Progression (MoP). Für Forever gibt es Blizzard-Daten
+   vermutlich nicht (eigener Markt, dort AHledger). W4 gilt darum zuerst nur für Retail und Progression; was Blizzard für Era/Anniversary liefert, misst das
+   Bot-Projekt vorher.
+
+2. FORMAT IM ZIP
+ - Eine Datei Data_W4.lua, im toc NACH den Grunddateien: AHSentinelW4 = { format = 1, quelle = "Blizzard", erstellt = <Unixzeit>,
+   maerkte = { ["eu.retail.waren"] = { erstellt = <Unixzeit>, d = "<Zeichenkette>" }, ["eu.prog.<realmId>"] = { … }, … } }.
+ - d = Einträge "id,preis,menge" in Basis 36, getrennt durch ";" (Vorschlag des Bot-Projekts, ~12–16 Zeichen je Item). EINE Zeichenkette je Markt: beim Laden
+   entsteht keine Tabelle je Item (Lua-Parser liest nur Strings) -> Ladezeit klein.
+ - Erstellzeit je Markt (erstellt) = Alter je Datensatz.
+
+3. GRÖSSE ≤ 200 KB
+ - Gemessen: alle Märkte eu+us verdichtet 373 KB, gzip 191 KB (≈ 12 B/Item). Im Zip wird deflate-komprimiert (≈ gzip) -> rund 190 KB Anteil am Zip, aber 373 KB
+   Text im Speicher. Vorschlag, um sicher unter 200 KB (auch ausgepackt) zu bleiben: nur Items, die ein Spieler handeln kann und die in den letzten Abrufen
+   Menge > 0 hatten; Progression nur Realms mit Angeboten; Prüfung beim Bau (addon_check-Regel: Data_W4.lua ≤ 200 KB, sonst kein Zip).
+   Reicht das nicht: Retail-Waren und Progression getrennt halten und je Client-Art (Interface im toc) nur die passende Datei laden (Retail 120105/120107,
+   Progression 50504) – Verdacht, zu messen, wie viel das spart.
+
+4. ALTER ANZEIGEN, 30-TAGE-FRIST (Risiko F2)
+ - Überall, wo ein Blizzard-Wert steht: Quelle + Alter ("Blizzard-Daten, vor 3 Tagen"); älter als 24 Std. orange wie AHledger (Fremd.lua 12).
+ - Im Spiel nach 30 Tagen ab erstellt NIE mehr verwenden (keine Anzeige, keine Rechnung) – Prüfung bei jedem Lesen (time() − erstellt > 30 × 86400 -> nil).
+   Das veröffentlichte Zip bleibt älter auf CurseForge liegen; die Daten darin werden aber nicht mehr benutzt.
+ - Nennung (Blizzard-Bedingungen 2.13): "Auction data: Blizzard Entertainment" sichtbar dort, wo die Werte stehen; keine Blizzard-Marken im Addon-Titel.
+
+5. VORRANG
+ - Rangfolge im Wert für Anzeige/Empfehlung (A:MarketValueBlend): eigener frischer Scan > AHledger (Uploader-Tabelle, dann AHledgerAPI) > Blizzard-Datei.
+   Blizzard nur, wo beide anderen fehlen oder alt sind.
+ - Wie AHledger (Fremd.lua F3): Sniper, Wächter, Kaufen und Einstellen rechnen NIE mit Blizzard-Werten (nur echte aktuelle Angebote).
+ - Nie in die eigene Preishistorie, nie Lern-/Eichdaten, nie über Sync (wie W2-Regeln).
+
+6. AKTUALISIERUNG JE VERSION
+ - Bei jedem AHS-Release: neueste Datei aus dem Repo nehmen, wenn sie jünger als 24 Std. ist; sonst die Version ohne neue Daten bauen und im Bericht melden.
+   Das Release-Skript prüft Erstellzeit und Grösse (Abbruch statt still alter Daten).
+
+7. LEISTUNG BEIM LADEN
+ - Laden: nur die Zeichenketten (kein Zerlegen). Lesen: beim ersten Zugriff auf einen Markt in einer Hintergrund-Aufgabe in Portionen (A:Pause je 500 Items,
+   A:PCall) in eine Zahlentabelle id -> (preis, menge); vorher liefert das Lesen nil. Messung mit der echten Datei: Ladezeit (Bild) und Aufbau (Takt blocked 0,
+   kein Schritt > 8 ms), Speicher vor/nach.
+
+8. TESTS (beim Bau)
+ - Datei fehlt / Format falsch / älter 30 Tage -> nichts angezeigt, kein Fehler. Vorrang: eigener Wert und AHledger schlagen Blizzard. Sniper/Kauf lesen nie
+   Blizzard. Alter + Nennung sichtbar (12 Sprachen). Grösse-Prüfung bricht ab. Gegenprobe 0.65.784.
+
+OFFEN / FÜR DEN SUPERVISOR
+ - Die vier Fragen zu den Blizzard-Bedingungen aus dem Discord-Bericht (F1 Addon als Application, F2 30-Tage-Frist beim veröffentlichten Zip, F3 CurseForge als
+   Dritter, F4 abgeleitete Daten) sind durch die Freigabe des Nutzers entschieden? Ich gehe davon aus, dass die Freigabe 04:39 sie abdeckt – bitte bestätigen.
+ - Zuständigkeit: Abruf und Datei schreiben = Discord-/Bot-Projekt (Auftrag dort), AHS nur Lesen + Zip. Reihenfolge laut Auftrag: nach F2-LUECKE1.
