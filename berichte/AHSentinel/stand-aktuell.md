@@ -1,6 +1,6 @@
-# Stand 17.12.2026 00:19 · Version 0.65.831 veröffentlicht (H85 Messung MW-SPRUNG, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 00:27 · Version 0.65.832 veröffentlicht (H100 Paarung, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 827–831 zur Prüfung; Pläne H92 und H85 (1+2) zur Freigabe. Nächste: H94 Plan; H88 (a)(b) brauchen Upload/Bild; H89 (3) nach Upload.
+- 831/832 zur Prüfung; 827–830 geprüft (H100–H102). Nächste: H101, H102, H92 V1 (frei), H92 V2; H85 1+2 und H94 nach Freigabe; H89 (3) nach Upload.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
