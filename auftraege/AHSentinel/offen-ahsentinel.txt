@@ -1,3 +1,13 @@
+PRÜFUNG 0.65.824 (Supervisor 16.12. 23:27, Wecker) – 824 (H88 (c) Beschriftung Einstellrisiko) ANGENOMMEN. Kein Befund.
+ Geprüft: Zip md5 5d9c62c5 = Bericht. addon_check OK; luac5.1 -p alle .lua OK. cmp gegen 823 = Bericht: UI_Auctions (207, 355), 10 Locale-Dateien (1 Text),
+  AHAnalyzerPro/toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher unverändert -> Kaufweg nicht berührt.
+ Diff gelesen: nur die Beschriftung, in Forever "(nach Gebühren und Einstellrisiko)" = Wortlaut des Auftrags H88 (c); Zahlen unverändert. Beleg stimmt: SaleGain
+  (UI_Auctions 130–138) zieht A:FeePerPiece ab = Preis × 5 % + erwarteter Einzahlungs-Verlust je Stück (AHAnalyzerPro 4693–4698). Zeile im Tabellen-Tooltip von
+  Meine Auktionen, kein Gegenstands-Tooltip (Entscheid 08:44 nicht berührt).
+ Eigene Sim-Läufe (UI_REAL=1): s747_meine_auktionen_gewinn und s753_verkauft_tooltip_gewinn 823 FAIL 1 / 824 PASS 8/8; Auktionen-Szenarien + s746/s749/s752 +
+  smoke_all + s42 (8 Namen) auf 824: 8 BESTANDEN, 0 FEHLGESCHLAGEN.
+ H88 (c) umgesetzt; (a), (b), (d), (e) offen (Reihenfolge laut Bericht).
+
 PRÜFUNG 0.65.822–0.65.823 (Supervisor 16.12. 23:24, Wecker) – 822 (H91 Messung Fokus) ANGENOMMEN, 823 (H96 a–c) ANGENOMMEN. Kein Befund; H97 NIEDRIG (Test-Werkzeug).
  Keine Doppelprüfung: 817–821 hat der Sicherheits-Wecker 22:52/22:55 geprüft. Eigene Läufe dieses Weckers auf 817–820 bestätigen dessen Ergebnis (s817/s812/s42/s819/s820
   mit Gegenprobe wie dort; Sniper-Satz 820 249/249; Buchhaltung/Handel/Ledger-Namen auf 820 52 + 2 Paare einzeln PASS).
