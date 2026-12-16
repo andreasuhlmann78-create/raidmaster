@@ -1,3 +1,12 @@
+AHL-MAIL1 (MITTEL, Entscheid Nutzer 16.12. 04:50) Job "AHledger zentral" (Repo goldsentinel-ahledger): verworfene AHledger-Lieferung soll KEINE Fehler-Mail mehr auslösen.
+ Befund Supervisor: Lauf 49708553217 (16.12. 03:16 UTC) endet mit exit code 1, obwohl der Job korrekt arbeitet: "Tabelle verworfen (Zeile 2 ungültig) – nichts geschrieben",
+ alle 4 Allianz-Märkte "verworfen (Zeile 2 ungültig)". Letzte 10 Läufe: 7 ok, 3 so gescheitert -> jedes Mal Mail "Run failed" an den Nutzer.
+ Nutzer: "aber wenn es was ernstes ist bitte weiterhin ein mail."
+ Auftrag: (1) Ungültige/leere Lieferung von AHledger = WARNUNG: Lauf grün (exit 0), Zeile "::warning::" im Protokoll + Zähler im Status (z. B. "verworfen n× in Folge").
+ (2) ERNST bleibt rot (exit 1 -> Mail): eigener Fehler (Python-Ausnahme, Schreiben/Push scheitert, Schlüssel ungültig/abgelaufen, 401/403), Tests rot, UND wenn AHledger
+ mehrere Läufe in Folge nichts Brauchbares liefert (Vorschlag: ab 3 Läufen bzw. Daten älter als 6 Std.) – dann ist die Preisquelle wirklich weg.
+ (3) Test für beide Wege (Lieferung "Zeile 2 ungültig" -> grün+Warnung; 3× in Folge -> rot; Push-Fehler -> rot). Keine Schlüssel in Dateien/Protokoll. Bericht in berichte/RaidMaster/.
+
 >>> HINWEIS 08:08 (Supervisor): AHS-Upload PC 12.12. 08:06 enthält einen TEIL-Scan (GSMARKT1 Zeitstempel 1797059085/86, 193 717 statt ~270 000 gültige Auktionen, 7061 statt ~7260 Items;
  AH während des Einlesens geschlossen, Fehler VOLLSCAN-ZU1 in AHS noch nicht wirksam). Diesen Scan für Gehirn/Training/Prüfstein NICHT als vollständigen Markt werten (fehlende Items
  nicht als "weg" zählen). Erkennung: gelesen − gültig > 1 % in der Scan-Zeile (253846;193717). <<<
