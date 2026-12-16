@@ -1,0 +1,75 @@
+Markt-Tabellen täglich – 16.12.2026 (geplante Aufgabe, Lauf 05:37–05:47 MEZ)
+=========================================================================
+Ergebnis: Tabelle gerechnet, geprüft, NICHT committet – Entscheid des Nutzers 25.11. 06:31 ("16.11. behalten", Fallzahl-Regel gilt weiter):
+weiterhin 1 Zelle unter der Repo-Fassung 16.11.: Entzaubern 2:4:a 1279 -> 1180 (unverändert, keine neuen Fälle in dieser Gruppe).
+NEU: Kern-Abgleich geht NICHT auf – 17 / 0 / 2 Zellen (gestern 0 / 0 / 0) -> Befund "KERN-ABGLEICH 16.12.2026" unten in
+auftraege/AHSentinel/offen-ahsentinel.txt. Keine Fallzahl der Tabelle fällt gegen gestern.
+Committet: testberichte/markt/kern/2026-12-16.md, dieser Bericht, Einträge "MT-Prüfung 16.12.2026" und "KERN-ABGLEICH 16.12.2026" in
+auftraege/AHSentinel/offen-ahsentinel.txt, Zeile im nachrichten-log. Repo-Tabelle bleibt Stand 16.11.
+
+Datenlage
+- Daten-Repo main: neuester Commit 16.12. 05:21 MEZ (< 36 Std.). datenBis der neuen Fassung: 16.12. 05:04 MEZ (gestern 14.12. 20:41).
+- 68 Dateien (gestern 64), alle 4 Rechner; ungepackt nur 21.–23.11., alle neueren gepackt (.lua.gz); aktuell/ aller 4 Rechner gepackt.
+  Neu (+4): tage/15.12. DESKTOP-JD5SLR5, DESKTOP-NVITMSE, MININT-M6UO3AL; tage/16.12. DESKTOP-NVITMSE. Keine Datei von gestern fehlt.
+  aktuell/ = neuester Tages-Ordner bei JD5SLR5 (15.12.), M6UO3AL (15.12.), NVITMSE (16.12.); AUSPLUSLAPTOP weiter = tage/09.12.
+  Hinweis: Das Werkzeug beschriftet JD5SLR5 mit "neuester Tag 16.12.", die Datei ist aber byte-gleich mit tage/15.12. (Beschriftung, kein Datenfehler).
+- Tests: test_kern_daten.py 22/22, test_markt_tabellen_alle.py 27/27, test_sv_gz.py 6/6 (lupa neu installiert).
+- Speicher: erster Aufruf ohne Auslagerung (8 GB, kein Swap) nach 22 s vom System beendet, nichts geschrieben (wie an den Vortagen).
+  Mit 16-GB-Auslagerungsdatei: markt_tabellen.py rc 0 in 173 s, kern_abgleich.py rc 0 in 58 s.
+
+Prüfung der neuen Fassung (nur Arbeitsordner, verworfen)
+- Lädt in Lua (lupa) ok · 12 669 Bytes < 50 KB ok · keine Spieler-, Rechner- oder Realm-Namen (alle Zeichenketten durchgesehen: nur Bänder,
+  Gruppen- und Zellschlüssel, Zustände, Feldnamen) ok · Zustände nur offen/durch ok · kern: nur Wege markt und gilde, 82 Zellen (markt 30,
+  gilde 52), p 0..1, n >= 30, 0 Verstösse ok · Teil alle: 5 Tage, weggelassen 0.
+- Gegen Repo-Fassung 16.11.: einzige fallende Fallzahl Entzaubern 2:4:a 1279 -> 1180 (maschinell über alle n-Felder geprüft).
+- Gegen gestern: keine Fallzahl fällt. Grösste Gewinn-Änderung Entzaubern 2:11:a 0.475 -> 0.339 (-13.6 Pp., +73 Fälle) – unter 20 Pp.
+
+Wellen je Band (gestern in Klammern) – alle 10 Tage:
+  5-25 offen 0.811 (offen 1.050) · 26-35 offen 0.771 (offen 1.181) · 36-45 durch 0.861 (durch 1.097) · 46-55 offen 1.011 (offen 1.357) ·
+  56-60 offen 0.890 (offen 1.053).
+  Hinweis: Zustände gleich wie gestern, Indizes aber alle um 0.16–0.41 tiefer (zwei Tage neue Scans im Fenster). Verdacht, zu messen – kein Befund.
+
+Entzaubern (n, nKauf, Tabelle, Gewinn, Mindest; gestern in Klammern)
+  2:4:a 1180/1124/1.043/0.274/0.20 (gleich)
+  2:1:a 905/298/1.097/0.666/0.20 (gleich)
+  2:3:a 761/665/1.049/0.367/0.20 (gleich)
+  2:5:a 409/392/0.994/0.188/0.30 (gleich)
+  2:6:a 266/225/1.012/0.275/0.20 (gleich)
+  2:11:a 219/217/1.099/0.339/0.20 (146/144/1.045/0.475/0.20)
+  2:9:a 122/74/1.050/0.048/0.30 (gleich)
+  2:8:a 22/4/0.777/-0.570/0.25 (gleich; Gewinn bei nKauf 4 < 5, nicht gewertet)
+  2:7:a n 21, 0.956 · 3:6 n 11 · 3:5 n 6 · 2:8:w n 6, 1.202 · 3:7 n 5 (alle gleich).
+  n < 5, nicht gewertet: 2:2:a 4, 2:3:w 1, 3:2 3, 3:3 3, 3:4 2, 3:8 1, 2:10:a 1, 2:9:w 1, 2:10:w 1 (alle gleich).
+  Mindestgewinn je Gruppe: 0.20 ausser 2:5:a / 2:9:a 0.30; 2:2:a / 2:3:w / 2:8:a / 2:8:w / 3:8 / 2:10:a / 2:9:w / 2:10:w 0.25.
+
+Kaufstufen (n, Gewinn; gestern in Klammern)
+  bis 0.6 48 +21.3 % (gleich) · bis 0.7 192 +63.3 % (gleich) · bis 0.8 1176 +54.1 % (gleich) ·
+  bis 0.9 1193 +26.1 % (gleich) · darüber 429 +11.7 % (350 +16.6 %).
+
+Verkaufsquoten (n je Stufe bis 0.90/0.97/1.03/1.10/darüber, Quote; gestern n in Klammern)
+  de:      27 · 60 · 97 · 19 · 52  Quote 0.83/0.59/0.63/0.50/0.56   (23 · 59 · 96 · 19 · 52)
+  misc:    70 · 41 · 73 · 31 · 84  Quote 0.63/0.66/0.74/0.68/0.60   (64 · 37 · 71 · 30 · 78)
+  consum:  48 · 18 · 24 · 9 · 37   Quote 0.71/0.61/0.63/0.78/0.68   (47 · 16 · 23 · 8 · 36)
+  kleine n (nicht gewertet): cloth 6/11/23/6/5 (6/10/23/6/5), herb 12/9/8/6/19 (5/7/5/5/16), gear2 6/3/8/4/11 (6/3/7/4/11),
+  leather 2/7/5/5/7 (gleich), gear3 3/1/1/–/2 (2/1/1/–/2), metal 7/5/8/1/1 (7/3/8/1/1).
+
+Teil kern: 3 Quellen, 82 Zellen (markt 30, gilde 52; gestern 30/52).
+  Weg markt weitergegeben (JD5SLR5 0.0534 < 0.0572, n 33 884; NVITMSE 0.0370 < 0.0398, n 2 425 326; M6UO3AL 0.0324 < 0.0343, n 307 286).
+  Weg gilde weitergegeben (JD5SLR5 0.1026 < 0.1168, n 1 793 717; NVITMSE 0.0655 < 0.0692, n 168 178; M6UO3AL 0.0987 < 0.1107, n 1 677 910).
+  Hinweis: Brier-Prüfmengen kleiner als gestern (NVITMSE markt 2 660 710 -> 2 425 326; gilde JD5SLR5 1 890 852 -> 1 793 717, M6UO3AL
+  1 759 634 -> 1 677 910). Betrifft nur die Prüfmenge der Wege (Fenster), keine Tabellenzelle. Verdacht, zu messen.
+
+Kern-Abgleich (testberichte/markt/kern/2026-12-16.md)
+  Quellen je Konto der neueste Stand: JD5SLR5 (15.12.), NVITMSE (16.12.), M6UO3AL (15.12.).
+  Zellen, die nicht aufgehen: 17 / 0 / 2 (Ziel 0; gestern 0 / 0 / 0). "Kern hält ältere Fälle": 0 / 31 / 0 (gestern 0 / 31 / 5).
+  JD5SLR5: 17 Zellen "FEHLT IM KERN", zusammen 213 Journal-Fälle, 151 im Kern (62 fehlen); grösste Lücken misc:3 36->25, misc:5 37->27,
+    misc:1 18->9, herb:2 6->2. Alle Zellen einzeln im Befund.
+  M6UO3AL: gear2:1 1->0, misc:5 29->28 (je 1 Fall, innerhalb der Rand-Toleranz ±1 des Werkzeugs).
+  Beobachtung (Verdacht, zu messen): beide Offiziers-Rechner laufen im Stand 15.12. erstmals mit AHSentinel 0.65.717 (vorher 0.65.665);
+  NVITMSE (0.65.784) geht auf. -> Befund "KERN-ABGLEICH 16.12.2026" in auftraege/AHSentinel/offen-ahsentinel.txt.
+  Verkauf ausserhalb 95 %: 1 / 1 / 4 (gestern 2 / 0 / 3).
+
+Änderungen gegen gestern: +4 Tages-Dateien; datenBis 14.12. 20:41 -> 16.12. 05:04; Wellen-Indizes alle tiefer (Zustände gleich);
+Entzaubern 2:11:a +73; Kaufen darüber +79; Verkauf de +6, misc +19, consum +6, herb +16; kern 82 Zellen (gleich);
+Kern-Abgleich neu 17 / 0 / 2 nicht aufgehende Zellen; unter 16.11. weiter 1 Zelle (2:4:a, fehlen 99 Fälle).
+Zweige ausser main nicht gelesen.

@@ -14756,3 +14756,22 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Gegen gestern fällt keine Fallzahl (Entzaubern 2:1:a +3, Kaufen bis 0.8 +3, Verkauf de +17, misc +2); keine Gewinn-Änderung > 20 Pp.
     Wellen nach fünf gleichen Tagen deutlich bewegt: 46-55 durch 0.989 -> offen 1.357, 56-60 durch 0.879 -> offen 1.053, 5-25 durch -> offen (Verdacht, zu messen).
     KERN-ABGLEICH 15.12.: Zellen, die nicht aufgehen 0 / 0 / 0 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand) – kein Befund.
+
+>>> MT-Prüfung 16.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:37) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-16-0545-markt-tabellen.txt. Tests 22/22, 27/27, 6/6; beide Werkzeuge rc 0 (mit 16-GB-Auslagerung).
+    Neue Fassung lädt (lupa), 12 669 Bytes, keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 52 Zellen (82), p 0..1, n >= 30 – ok.
+    68 Dateien, alle 4 Rechner, keine fehlt (neu: tage/15.12. JD5SLR5, NVITMSE, M6UO3AL und tage/16.12. NVITMSE, alle gepackt; datenBis 16.12. 05:04).
+    Unter 16.11. weiter 1 Zelle: Entzaubern 2:4:a 1279 -> 1180 (unverändert, fehlen 99 Fälle).
+    Gegen gestern fällt keine Fallzahl (Entzaubern 2:11:a 146 -> 219, Kaufen darüber 350 -> 429, Verkauf leicht mehr); keine Gewinn-Änderung > 20 Pp.
+    (2:11:a 0.475 -> 0.339 = -13.6 Pp. mit 73 neuen Fällen). Wellen-Indizes alle deutlich tiefer (z. B. 26-35 1.181 -> 0.771), Zustände gleich wie gestern.
+
+>>> KERN-ABGLEICH 16.12.2026 – BEFUND: Zellen, die nicht aufgehen 17 / 0 / 2 (JD5SLR5, NVITMSE, M6UO3AL – je Konto der neueste Stand; gestern 0 / 0 / 0).
+    Nur Befund, keine Lösung. Einzelheiten: testberichte/markt/kern/2026-12-16.md (Abschnitt "Harte Prüfung seit Kern-Start").
+    DESKTOP-JD5SLR5 (Stand tage/15.12. = aktuell), alle "FEHLT IM KERN" (Journal Fälle/verkauft -> Kern Fälle/verkauft):
+      cloth:3 13/10.00 -> 12/9.00 · consum:1 6/6 -> 4/4 · consum:2 7/7 -> 6/6 · consum:4 4/4 -> 3/3 · consum:5 13/8.35 -> 10/5.35 ·
+      herb:1 10/10 -> 9/9 · herb:2 6/6 -> 2/2 · herb:3 6/5 -> 3/3 · herb:4 4/4 -> 2/2 · herb:5 15/15 -> 11/11 · leather:2 6/6 -> 5/5 ·
+      leather:3 4/3 -> 3/2 · misc:1 18/15.83 -> 9/7 · misc:2 12/11 -> 8/8 · misc:3 36/33 -> 25/24 · misc:4 16/14 -> 12/11 · misc:5 37/24 -> 27/17.
+      Zusammen 213 Journal-Fälle, 151 im Kern (62 fehlen).
+    MININT-M6UO3AL (Stand tage/15.12. = aktuell): gear2:1 1/1 -> 0/0 · misc:5 29/15 -> 28/14 (je 1 Fall, liegt in der Rand-Toleranz "±1" des Werkzeugs).
+    Beobachtung (Verdacht, zu messen): Beide Offiziers-Rechner zeigen im Stand 15.12. erstmals die AHSentinel-Fassung 0.65.717 (Stand 13./14.12.: 0.65.665);
+    bis 14.12. gingen alle Zellen auf. DESKTOP-NVITMSE (0.65.784) geht auf (0 Zellen).
