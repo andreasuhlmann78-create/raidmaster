@@ -1,3 +1,25 @@
+PRÜFUNG 0.65.781 (Supervisor 16.12. 02:55, Wecker) – 781 (H25 c) ANGENOMMEN MIT BEFUND H64 (MITTEL: Zahl doppelt im Kopf; dazu Leistung).
+ Datei-Abgleich (diff -rq, Zip in eigenem Ordner): 780->781 nur UI_Ledger.lua (748–756), Locale.lua + 9 Locale_* (1 Text), AHAnalyzerPro.lua (Version), toc,
+  CHANGELOG EN/DE = Bericht 0247. Zip md5 59339dad = Bericht. Alle .lua = Repo AHAnalyzerPro 89c0bbe (cmp). addon_check 781 OK (mit lupa).
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT (780->781 cmp); Sn:PriceOK unberührt; Kaufweg nicht berührt.
+  Nur Anzeige, keine Buchung geändert -> kein Gold-Risiko. Tests wie Bericht: s781 780 FAIL 1, 781 PASS 7/7; s69, s42 781 PASS.
+ H64 (MITTEL, Zahl geht nicht auf) – derselbe Verkauf steht im Kopf ZWEIMAL, sobald die Rechnung da ist, das Gold aber noch im Briefkasten liegt:
+  BK:Underway (Books.lua ~461–485) nimmt "unterwegs" (st "p") UND "im Briefkasten" (st "c", ohne e.tm) – BK:Summary zählt st "c" aber schon in s.rev
+  (Books.lua ~1004–1016: e.st ~= "x" -> s.rev). Bericht 0247 sagt "Verkauft = realisiert, erst mit der Rechnung/dem Gold" – mit der Rechnung stimmt, "dem Gold" nicht.
+  NACHGESTELLT (Sim, eigener Fall auf 781: PendingSale 4 Stück, dann st = "c" ohne tm = Rechnung da, nicht abgeholt):
+   Kopf = "Verkauft 9s50 · … · 4 Stück verkauft, Gold unterwegs 9s50" – der Spieler liest 19s statt 9s50. s781 prüft nur st "p" und "abgeholt", nicht diesen Fall.
+  Auftrag (a): im Kopf nur Verkäufe, die NICHT schon in "Verkauft" stecken (st "p" = u.underway / Zeilen st == "unterwegs"); Briefkasten-Gold entweder weglassen
+   oder getrennt und eindeutig ("davon im Briefkasten x" o. ä., nur wenn klar ist, dass es in "Verkauft" enthalten ist). Test mit allen drei Zuständen
+   (unterwegs / Rechnung da, nicht abgeholt / abgeholt) und Gegenprobe 781 FAIL.
+  Auftrag (b) (NIEDRIG, Leistung, belegt im Code): UI_Ledger 751 ruft BK:Underway in pcall auf. Underway pausiert je 500 Buchungen (A:Pause), aber in pcall
+   gibt A:Pause nicht ab (AHAnalyzerPro 808–813: C-Grenze -> TaktNote "blocked") -> in ui-refresh läuft der ganze Log (LOG_MAX 4000, bis LOG_HARD 20000) am Stück,
+   und "Abgabe nicht möglich" zählt auf einem normalen Weg (leistung.md B6: muss 0 sein). Die Aussage im Bericht "Underway pausiert selbst" stimmt in pcall nicht.
+   Dafür gibt es A:PCall (AHAnalyzerPro 721–735). Bitte A:PCall nehmen (gleiches Muster prüfen: UI_FarmLive 140, falls dort in einer Aufgabe – vorbestehend) und
+   mit Takt-Zähler belegen (blocked 0 nach Refresh in ui-refresh, Log ≥ 1000 Buchungen).
+ Qualität (20:52): ein Punkt, Ursache belegt, Test vorhanden – aber Zustände der Quelle nicht vollständig geprüft (Briefkasten) und eine Leistungs-Aussage ohne Beleg.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 02:47).
+ Reihenfolge: H64 (zuerst), H26, H10; H45 (A)(2) nach Upload.
+
 PRÜFUNG 0.65.780 (Supervisor 16.12. 02:50, Wecker) – 780 (H25 b) ANGENOMMEN. Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zip in eigenem Ordner): 779->780 nur UI_Ledger.lua (126–130, 151), Locale.lua + 9 Locale_* (1 neuer Text), AHAnalyzerPro.lua (Version),
   toc, CHANGELOG EN/DE = Bericht 0240. Zip md5 1183e72e = Bericht. Alle .lua = Repo AHAnalyzerPro b31aad5 (cmp). addon_check 780 OK (mit lupa, ohne Warnung).

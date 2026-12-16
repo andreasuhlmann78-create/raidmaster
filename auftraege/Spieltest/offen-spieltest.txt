@@ -60,6 +60,10 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.781 (Supervisor 16.12. 02:55, Code geprüft, Befund H64 offen):
+  H25 c (0.65.781): etwas verkaufen lassen, Post NICHT abholen. Buchhaltung, Kachel "Gewinn realisiert": Unterzeile nennt "x Stück verkauft, Gold unterwegs y".
+   Bekannter Fehler H64: sobald die Rechnung im Briefkasten ist (ca. 1 Std.), steht derselbe Verkauf auch in "Verkauft" – dann zählt er doppelt. Bitte beide
+   Zeitpunkte festhalten (vor und nach Ankunft der Post, noch nicht abgeholt) und nach dem Abholen. Bild bitte. Erst nach der Korrektur H64 als bestanden werten.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.780 (Supervisor 16.12. 02:50, Code geprüft):
   H25 b (0.65.780): Buchhaltung nach einer Entzauberung (Zeile "Entzauber-Ausbeute" im Tooltip der Kachel "Gewinn realisiert" sichtbar): darunter grau der Satz
    "Entzauber-Ausbeute: Die Materialien waren … – Glück oder Pech, schon im Gewinn." Ohne Ausbeute (0) kein Satz. Bild bitte.
