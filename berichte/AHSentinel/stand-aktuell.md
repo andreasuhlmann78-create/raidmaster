@@ -1,6 +1,6 @@
-# Stand 16.12.2026 21:23 · Version 0.65.815 veröffentlicht (H89 (1) + H95 Messzeile SNIPER-KAUF, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 21:37 · Version 0.65.816 veröffentlicht (H89 (2) Suchpause nach nicht bereit, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 811–814 zur Prüfung, 815 = Messung H89 (1)/H95: zur Prüfung, Upload aus dem Spiel nötig. Danach H89 Handel (Plan), H89 Sniper (2)–(4), H94, H65-Rest/H85–H88/H91, H92.
+- 811–816 zur Prüfung (815 Messung, 816 H89 (2)). Plan H89 Handel liegt zur Prüfung. Danach H89 (3) nach Upload/H95, H94, H65-Rest/H85–H88/H91, H92.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
