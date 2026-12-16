@@ -1,3 +1,31 @@
+PRÜFUNG 0.65.820–0.65.821 (Supervisor 16.12. 22:55, Sicherheits-Wecker) – 820 (H89 Handel (a)+(c)) ANGENOMMEN, 821 (H87 Teil 1) ANGENOMMEN; H87 Teil 2 (24 Std.)
+ PLAN ZURÜCK MIT KORREKTUR (unten). Kein neuer Befund ausser Hinweisen.
+ Geprüft: Zip md5 820 9957a595, 821 518e12e4 = Berichte. addon_check 821 OK; luac5.1 -p alle .lua 820/821 OK. cmp = Berichte: 820 UI_Ledger, Books (TradeShow + 2 Log-
+ Aufrufe), 10 Locale-Dateien (3 Texte), AHAnalyzerPro/toc, CHANGELOG EN/DE; 821 Seller (VendorBeats, Serie), UI_Sell 721, AHAnalyzerPro/toc, CHANGELOG EN/DE.
+ Sniper.lua/Buy.lua/Watcher.lua 821 = 819 bzw. 816 (cmp) -> Kaufweg nicht berührt, Sniper-Satz 819 (251/251) gilt.
+ Eigene Sim-Läufe (UI_REAL=1): s820_verlauf_handel 819 FAIL 5 / 820–821 PASS 10/10 · s820_handel_mitspieler_a/_b 819 FAIL / 820–821 PASS · s821_haendler_mehr_als_hier
+  819/820 FAIL 3 / 821 PASS 7/7 · alle Verkaufen-/Serie-/Händler-Szenarien + s42 (57 Namen) auf 821: 57 BESTANDEN, 0 FEHLGESCHLAGEN.
+ 820 (Diff gelesen, Auflagen 21:48): Verlauf nimmt aus dem Books-Log NUR sale via spieler/hand und buy src spieler/hand -> AH-Buchungen nur aus dem Ledger, nichts doppelt
+  (3); Summen im Kopf (Le:Summary) nicht berührt; Zahl "davon Handel/von Hand" = nB, geht auf (Test). Zeitraum gleiche Grenze (Le:PeriodStart). A:Pause je 300 Zeilen.
+  Mitspieler (who = UnitName("NPC") bei TRADE_SHOW) nur im SV-Log, TradeDiag unverändert (kein Name im Diag) – Auflage erfüllt; Tests nur mit erfundenen Namen.
+  Ruckeln (4): 7,4 ms grösstes Stück mit echtem SV (14901 Log-Zeilen) ≤ 16 ms – eingehalten (Messung AHS, nicht nachgemessen: echte SVs liegen nicht im Repo).
+ 821 (Diff gelesen, wirtschaft-forever.md gelesen): Grundlage stimmt – "Beim Verkauf: Einzahlung kommt zurück" ist belegt (4× exakt); verloren nur bei Ablauf/Abbruch.
+  VendorBeats rechnet jetzt denselben erwarteten Verlust wie die Anzeige (UI_Sell 634–642, Forever: Einzahlung × (ExpectedListings − 1)) und vergleicht ">" -> Hinweis
+  und Zahl passen. Serie zeigt den verglichenen Netto-Wert (negativ mit "−").
+  HINWEIS (kein Befund, Verdacht, zu messen): ohne Verkaufsdaten liefert ExpectedListings 1 -> erwarteter Einzahlungs-Verlust 0. Die Serie stellt damit billige Ware ein,
+  bei der der Händler nur knapp weniger zahlt, und riskiert die volle Einzahlung, wenn sie nicht verkauft. War vorher (ganze Einzahlung abgezogen) zu vorsichtig, ist jetzt
+  ohne Daten zu optimistisch. Messauftrag: Rücklauf-Quote der Serie-Stücke ohne Daten (SaleOutcome) nach einer Woche auswerten.
+ ANTWORT AUF VORSCHLAG H87 Teil 2 (24 Std., Bericht 2244) – PLAN ZURÜCK MIT KORREKTUR (kein Code frei): Die vorgeschlagene Regel "(Einz. 24 − Einz. 2) × (1 − Chance 24)
+  < 5 % Netto" wiegt nur die Kosten, nicht den Nutzen. Richtig ist der Vergleich beider Wege während der Abwesenheit:
+  24 Std. lohnt, wenn (Chance24 − Chance2) × Netto-Erlös > Einz.24 × (1 − Chance24) − Einz.2 × (1 − Chance2).
+  Beispiel aus dem Bild (Einz. 90c / 7c, Netto 1s74): auch bei Chance24 = 50 %, Chance2 = 10 % -> Nutzen 0,4 × 174 = 70c gegen Kosten 45c − 6c = 39c -> 24 Std. lohnt hier
+  doch; bei Chance24 = 30 % nicht (35c gegen 63c − 6c = 57c). Ohne gemessene Chancen also NICHT automatisch umschalten: 24 Std. weiter nach dem Rhythmus vorschlagen, aber
+  die Einzahlung 24 Std. sichtbar machen ("24 Std. kostet 90c Einzahlung, bei Rücklauf verloren") und erst mit gemessenen Chancen (SaleOutcome je Laufzeit) nach der
+  Formel entscheiden. Neuer Plan mit Rechenbeispielen und Test, dann Freigabe.
+ Hinweis Berichte (Repo öffentlich): Berichte 2150 und 2232 nennen Rechnernamen aus Uploads – künftig "Rechner 1/2" schreiben.
+ Spieltest 820–821 eingetragen. Keine neue FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT, kein CurseForge-Release (Stand 0.65.717) -> keine Spieler-Antworten (Antwort an
+ Spieler zur Handel-Meldung erst nach CurseForge-Release mit 819+820). AHS still: nein (letzter Commit 22:44).
+
 PRÜFUNG 0.65.817–0.65.819 (Supervisor 16.12. 22:52, Sicherheits-Wecker) – 817 (H86) ANGENOMMEN MIT BEFUND NIEDRIG H96, 818 (Regression 814 ParallelPoor) ANGENOMMEN,
  819 (H89 Handel (b)) ANGENOMMEN. Haupt-Wecker hatte 817–819 nicht geprüft (oberster Eintrag war 814–816).
  Geprüft: Zip md5 817 a2665351, 818 4afe3a29, 819 6e3ded88 = Berichte (816-Zip aus Commit 6423ee1ab, md5 ee8f1ade). addon_check 819 nur "niedriger als 821" (erwartet);

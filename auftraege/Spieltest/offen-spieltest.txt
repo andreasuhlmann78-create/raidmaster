@@ -1,3 +1,9 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.820–0.65.821 (Supervisor 16.12. 22:55, Code geprüft):
+ H89 Handel (a)+(c) (0.65.820): Buchhaltung › Verlauf – nach einem Handel mit einem Mitspieler steht die Zeile dort mit Quelle "Handel" (Mitspieler in der Spalte, nur
+  lokal); Info-Zeile "x Buchungen (davon y Handel/von Hand)". Summen oben gleich wie vor dem Handel + Handelsbetrag. Tooltip am Knopf Verlauf lesen. Keine Namen notieren.
+ H87 (0.65.821): Verkaufen › Seidenstoff o. ä. billige Ware: der rote Hinweis "Händler zahlt … – mehr als hier" erscheint NUR, wenn die Händler-Zahl wirklich grösser ist
+  als die Zahl "hier". Item, beide Zahlen notieren.
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.817–0.65.819 (Supervisor 16.12. 22:52, Code geprüft):
  H86 (0.65.817): Sniper-Formular – auf ein Ziel klicken (z. B. Leinengürtel), dann im Item-Feld ein ANDERES Item wählen (z. B. Leinenstoff): es stehen die gemerkten Werte
   des neuen Items (oder leer), nie die des Gürtels. Selbst getippte Menge bleibt. Bekannte Lücke (H96): gleiches Item nochmal wählen, dann anderes -> alte Werte bleiben.
