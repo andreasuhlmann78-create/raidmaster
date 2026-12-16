@@ -1,0 +1,17 @@
+AHSentinel 0.65.790 – H67 CHAT-TREFFER NUR FÜR DEN TREFFER IM FENSTER – umgesetzt, zur Prüfung
+Zeit 07:00 (Europe/Zurich, 2026-12-16). Auf 0.65.789 aufgebaut. Zip md5 bf650902. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 789: nur Sniper.lua (Sn:Alert 2350–2382 Parameter mode; FinishSearch 2843–2848; NoteFront 3417–3420), Version, toc, CHANGELOG. Keine Texte. Kaufweg unverändert.
+URSACHE (belegt im Nachbau s790 auf 789): FinishSearch rief Sn:Alert für den Treffer der eben fertigen Suche (ownPlan, AHS-SG6) – auch wenn vorne ein ANDERES Ziel
+ stehen blieb (keepHit, ROTATE_S; der Treffer wartet in der Schlange). Die Chat-Zeile nannte dann ein Item, das im Fenster nicht stand. Nachbau 789: "Treffer: 5x Wollstoff …"
+ bei Fenster "Leinenstoff". Herkunft der 24c-Zeile selbst (Fehlangebot, das sofort weg war, oder anderes) ist aus dem Protokoll 05:21 nicht belegbar (keine Messzeile je
+ Treffer vor 788). Seit 788 schreibt SNIPER-TREFFER je gezähltem Treffer Ziel/Art/Stückpreis/Kennung auch ohne Entwicklermodus (SNIPER-FREMD war schon NODEV) –
+ der nächste Spieltest belegt es. Hinweis aus dem Nachbau: ein Einzelangebot weit unter dem Markt (24c bei Markt 2s47) wurde als Lockangebot nicht zum Treffer.
+KORREKTUR: (1) Alert(plan, fresh, mode): mode "nochat" = Leuchten/Ton/Notiz ohne Chat-Zeile, "chatonly" = nur Chat-Zeile. (2) FinishSearch: Treffer dieser Suche
+ vorne -> wie bisher; steht vorne ein anderes Ziel -> "nochat" (Leuchten/Ton bleiben beim Ziel der eben fertigen Suche, AHS-SG6/T1017 unverändert). (3) NoteFront: kommt
+ ein Treffer nach vorne (Rotation, PromoteHit, wartender Treffer), meldet der Chat ihn ("chatonly", Merker je Angebot wie bisher – keine Doppelten).
+AUFRUFER: FinishSearch (Ende jeder Suche), NoteFront (FinishSearch, PromoteHit, Klickweg H65).
+TESTS: NEU s790_sniper_chat_nur_fenster (2 Ware-Ziele, 30 s Rotation, jede Chat-Zeile nennt das Item im Fenster): 790 PASS 4/4 mit und ohne UI_REAL, 12/12 Sprachen;
+ Gegenprobe 789 FAIL 1. s718 (je Angebot eine Chat-Zeile) PASS, s42 Testroutine (T1017 AHS-SG6) PASS – eine erste Fassung (Alert nur bei Treffer vorne) brach T1017 und
+ s718; darum Leuchten/Ton getrennt vom Chat und Chat beim Vorrücken. Sniper-Szenarien snpart00–02 + l755 + alle s71x–s79x-Sniper + Gold + s42: 313/314, einzig
+ s271d_reload_b (nur als Paar) -> Paar PASS 2/2.
+NÄCHSTER PUNKT: H70 (/ahs preisquelle falsches Item), H69, F2-LUECKE1 Schritt 2.
