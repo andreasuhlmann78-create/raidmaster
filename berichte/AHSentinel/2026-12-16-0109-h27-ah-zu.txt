@@ -1,0 +1,10 @@
+AHSentinel 0.65.772 – H27 MEINE AUKTIONEN BEI GESCHLOSSENEM AH – umgesetzt, zur Prüfung
+Zeit 01:09 (Europe/Zurich, 2026-12-16). Auf 0.65.771 aufgebaut. Zip md5 201b04da. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 771: nur UI_Auctions.lua (Ende p:Refresh), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Keine neuen Texte.
+URSACHE (belegt): Liste "Meine Auktionen" hat emptyText "Keine eigenen Auktionen …" (UI_Auctions 300, UI_Main t.empty 1478); bei geschlossenem AH ist die Liste leer,
+ der Kopf sagt schon (rot/orange) "Auktionshaus öffnen, um deine Auktionen zu sehen." (580) -> beide Texte, der untere falsch, wenn Auktionen laufen.
+KORREKTUR: am Ende von p:Refresh: AH zu -> Leertext der Liste "", AH offen -> wieder der bisherige Text. Liste "Verkauft" unverändert.
+AUFRUFER: p:Refresh (SELLER_CHANGED, Reiterwechsel, AH öffnen/schliessen).
+TESTS: NEU s772_meine_auktionen_ah_zu: 772 PASS 6/6 (mit und ohne UI_REAL; offen -> Text, zu -> leer + Hinweis oben, wieder offen -> Text); Gegenprobe 771 FAIL 1.
+ 12 Sprachen 12/12. Meine-Auktionen-/Tabellen-Szenarien + s42 + Gold 101/101.
+NÄCHSTER PUNKT: H24, dann H25, H26, H10.

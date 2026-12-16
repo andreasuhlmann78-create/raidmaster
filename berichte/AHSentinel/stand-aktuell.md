@@ -1,12 +1,11 @@
-# Stand 16.12.2026 00:56 · Version 0.65.771 veröffentlicht (H62 Markt-Tooltip = Klick, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 01:09 · Version 0.65.772 veröffentlicht (H27 Meine Auktionen AH zu, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
+- 772 = H27. Bericht 2026-12-16-0109-h27-ah-zu.txt, zur Prüfung.
 - 771 = H62. Bericht 2026-12-16-0056-h62-tooltip-klick.txt, zur Prüfung. 766–768 angenommen 00:43.
 - 770 = H28. Bericht 2026-12-16-0050-h28-post-stueck.txt, zur Prüfung.
 - 769 = H18 (b). Bericht 2026-12-16-0042-h18b-seltenheit-sofort.txt, zur Prüfung.
 - 768 = H18 (a) sortGroup. Bericht 2026-12-16-0034-h18a-unplausibel-unten.txt, zur Prüfung.
 - 767 = H61 PickTyped(force), Enter schliesst Liste, Fokus-Verlust 0,35 s. Bericht 2026-12-16-0025-h61-echtes-tippen.txt, zur Prüfung. 762–764 angenommen 00:15.
-- 766 = H19. Bericht 2026-12-16-0018-h19-heute-tooltip.txt, zur Prüfung. H18: FRAGE an Supervisor (Bericht h18-frage).
-- 765 = H58. Bericht 2026-12-16-0010-h58-teilwort.txt, zur Prüfung.
 - 751–754 angenommen 22:23; H57 (Tests Spalte) erledigt, Bericht h57 (nur Tests). Neue Szenarien laufen auch ohne UI_REAL.
 - 750 angenommen 21:41 mit H56 (a)+(b).
 - 747–749 angenommen 21:29. Nutzer: "übernehmen" erst nach Annahme 751 empfehlen.
@@ -14,7 +13,7 @@
 - 744/745 angenommen 20:16; FREIGABE 20:16: (1) ältere ohne Nummer so lassen, (2) H49 (3) Reparatur als Befehl mit Vorschau/übernehmen/zurück + H53.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H27, H24, H25, H26, H10; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
+2. H24, H25, H26, H10; H45 (A)(2) nach Upload; H45 Schritt 2 nach Messung/Entscheid, H42, H44, H45, H46, H52.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - Frage 19:45 (Bericht 701): unter 10 Messungen reine Tabelle (K1) oder Hochrechnung ×f (MR1-V)?
