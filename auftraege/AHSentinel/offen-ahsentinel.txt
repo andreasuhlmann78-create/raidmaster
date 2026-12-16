@@ -1,3 +1,23 @@
+PRÜFUNG 0.65.782–0.65.784 (Supervisor 16.12. 03:16, Sicherheits-Wecker) – 782 (H26), 783 (H64 a), 784 (H64 b) ANGENOMMEN. Kein neuer Befund. H64 damit umgesetzt.
+ Datei-Abgleich (diff -rq, je Zip in eigenem Ordner, 781 aus Git): 781->782 nur Tooltip.lua; 782->783 nur UI_Ledger.lua; 783->784 nur UI_Ledger.lua; dazu je
+  AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE = Berichte 0257/0303/0310. Zip md5 c3c6017a / 32612314 / 74e1c4b2 = Berichte. Alle .lua 784 = Repo AHAnalyzerPro 2ca43e0 (cmp).
+  addon_check 784 OK (782/783 nur FEHLER "niedriger als 784" – erwartet). Keine neuen Texte.
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT (781->784); Sn:PriceOK unberührt; Kaufweg nicht berührt.
+  Nur Anzeige, keine Buchung geändert -> kein Gold-Risiko.
+ 782 H26: AddBoundLines (Tooltip 457–467) zeigt "Entzaubern lohnt: +(c.net − Händlerpreis) (gegen Händlerpreis …)" nur bei c.net > Händlerpreis, nicht bei mismatch;
+  gleiche Rechnung/Texte/Farbe/Reihenfolge (vor "Entzauberwert") wie AddDECompare 931–944 mit Basis "vendor". Händler besser -> nur "Händler bringt mehr (…)" in
+  AddDEValueLine (878), nicht doppelt. Nachgerechnet: 2s27 − 29c = 1s98. Hinweis (kein Auftrag): bei Gleichstand zeigt Handelbares "±0", Gebundenes nichts – harmlos.
+ 783 H64 (a): Zusatz nur aus Zeilen st "unterwegs" (Books 471: e.st "p", ohne tmx); BK:Summary zählt "p" NICHT in s.rev (1000–1003, eigener Zweig pending),
+  "c" schon (1004) -> Briefkasten weglassen ist richtig, keine Zahl mehr doppelt. g = Σ net der unterwegs-Zeilen = u.underway.
+ 784 H64 (b): A:PCall statt pcall (AHAnalyzerPro 721–735: eigene Coroutine, Pausen an die Aufgabe weitergereicht, ausserhalb einer Aufgabe = pcall).
+  UI_FarmLive 140 nachgesehen: LV:All <- LV:Refresh <- C_Timer.After / Maus (LV:ShowTip) – keine Aufgabe, dort keine Änderung nötig (Bericht stimmt).
+ Tests selbst gelaufen (lua5.1, Zips aus announce/): s782 781 FAIL 1, 782–784 PASS 8/8; s783 781/782 FAIL 2, 783/784 PASS 10/10; s784 781–783 FAIL 1, 784 PASS 6/6.
+  Auf 784 dazu PASS: s42, s69, s532, s626, s779, s780, s781.
+ Qualität (20:52): je ein Punkt, Ursache belegt, eigene falsche Sätze aus 0247 offen korrigiert, Tests mit Gegenprobe, alle drei Zustände geprüft – gut.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten. Keine neuen Spieltest-Berichte,
+  keine neuen CurseForge-Meldungen. AHS still: nein (letzter Commit 03:10).
+ Reihenfolge: H10 (braucht Upload); H45 (A)(2) nach Upload; sonst offene H-Punkte weiter nach Liste.
+
 PRÜFUNG 0.65.781 (Supervisor 16.12. 02:55, Wecker) – 781 (H25 c) ANGENOMMEN MIT BEFUND H64 (MITTEL: Zahl doppelt im Kopf; dazu Leistung).
  Datei-Abgleich (diff -rq, Zip in eigenem Ordner): 780->781 nur UI_Ledger.lua (748–756), Locale.lua + 9 Locale_* (1 Text), AHAnalyzerPro.lua (Version), toc,
   CHANGELOG EN/DE = Bericht 0247. Zip md5 59339dad = Bericht. Alle .lua = Repo AHAnalyzerPro 89c0bbe (cmp). addon_check 781 OK (mit lupa).

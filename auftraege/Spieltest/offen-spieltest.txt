@@ -60,6 +60,12 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.782–784 (Supervisor 16.12. 03:16, Code geprüft):
+  H26 (0.65.782): Maus über ein eigenes seelengebundenes Teil, dessen Entzauberwert über dem Händlerpreis liegt: grüne Zeile "Entzaubern lohnt: +x (gegen
+   Händlerpreis y)" über "Entzauberwert". Teil, bei dem der Händler mehr bringt: KEINE lohnt-Zeile, nur "Händler bringt mehr (…)" in der Zeile Entzauberwert. Bild bitte.
+  H64 (0.65.783/784): ersetzt den bekannten Fehler bei H25 c unten – nach Ankunft der Post (noch nicht abgeholt) steht der Verkauf NUR noch in "Verkauft",
+   der Zusatz "Gold unterwegs" verschwindet. Vor Ankunft: Zusatz da, "Verkauft" ohne diesen Verkauf. Nach dem Abholen: kein Zusatz. Bild je Zeitpunkt bitte.
+   Buchhaltung bei grossem Log öffnen: kein Ruckeln.
  NEU ZU TESTEN (für 15.12. abends) seit 0.65.781 (Supervisor 16.12. 02:55, Code geprüft, Befund H64 offen):
   H25 c (0.65.781): etwas verkaufen lassen, Post NICHT abholen. Buchhaltung, Kachel "Gewinn realisiert": Unterzeile nennt "x Stück verkauft, Gold unterwegs y".
    Bekannter Fehler H64: sobald die Rechnung im Briefkasten ist (ca. 1 Std.), steht derselbe Verkauf auch in "Verkauft" – dann zählt er doppelt. Bitte beide
