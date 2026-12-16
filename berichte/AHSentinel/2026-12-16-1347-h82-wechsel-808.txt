@@ -1,0 +1,14 @@
+AHSentinel 0.65.810 – H82 KEINE DOPPELTE KENNUNG BEI HIN- UND RÜCKWECHSEL 809+ -> 808 -> 810 – umgesetzt, zur Prüfung
+Zeit 13:47 (Europe/Zurich, 2026-12-16). Auf 0.65.809 aufgebaut. Zip md5 85ef528e. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 809: Ledger.lua (AI.Counters, neu AI.Mirror, AI.All), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte. Kaufweg unberührt.
+BEFUND BESTÄTIGT (echter Wechsel im Sim, Gegenprobe 809): 809 bucht 3 (n 1–3) -> 808 bucht 2 (n 1, 2) -> 809 bucht 2 -> n 1,2,3,1,2,4,5.
+ÄNDERUNG (Vorschlag des Supervisors): AI.Counters nimmt je Liste das Grössere aus arcN und altem Feld (ledger.nNext, books.nNext, A.db.deLogNext) und löscht die alten
+ Felder nicht mehr; AI.Mirror schreibt nach jeder Vergabe arcN in die alten Felder zurück (für 0.65.808). Ein fremdes oder fehlendes altes Feld kann den Zähler nur erhöhen
+ -> höchstens Lücken, nie doppelt. H81 bleibt gelöst (Zähler weiter in arcN; eine neue books-Tabelle ohne nNext senkt nichts).
+ Rest-Grenze: wird zwischen BK:Restart und der nächsten Vergabe (Laden/Ausloggen) auf 808 gewechselt, fehlt books.nNext in der neuen Tabelle -> 808 hält das für die
+ erste Prüfung (n = 0, keine Doppelung). Nur 808.
+AUFRUFER: AI.All (READY, PLAYER_LOGOUT, BK:Restart) -> Counters/Number/Mirror.
+TESTS: NEU Wechsel s810_wechsel_a/b/c (neu 3 Buchungen -> ECHTER Client 0.65.808 2 Buchungen -> neu 2) -> 7 Kennungen > 0, keine doppelt: 810 PASS; Gegenprobe 809 FAIL
+ (1,2,3,1,2,4,5). s809_kennung_nach_neustart (Prüfung angepasst: alte Felder entfernt (809) oder = arcN (810)) und s808_archiv_kennung_n weiter grün auf 809/810, je mit/ohne
+ UI_REAL, 12/12 Sprachen; alte Clients 784/717 laden ohne Fehler. s42 Testroutine + Buchhaltung/Gold (l802p00) 101/101.
+NÄCHSTER PUNKT: keine Aufträge offen ausser WARTET AUF NUTZER (ledger 20000, LOG_HARD 40000, AHledgerAPI, Archiv-Ablage) und W4-BAU-Plan (Prüfung).
