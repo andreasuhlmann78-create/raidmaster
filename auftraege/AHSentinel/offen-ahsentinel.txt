@@ -1,3 +1,23 @@
+PRÜFUNG 0.65.778–0.65.779 (Supervisor 16.12. 02:45, Wecker) – 778 (H24 e) und 779 (H25 a) ANGENOMMEN. Kein neuer Befund.
+ Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 777->778 nur UI_Sniper.lua, Locale.lua + 9 Locale_* (1 Text, in place); 778->779 nur UI_Ledger.lua,
+  Locale.lua + 9 Locale_* (2 neue Texte) – je dazu AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte 0227/0233. Zip md5 da39c3eb / f34189dd = Berichte.
+  779: alle .lua = Repo AHAnalyzerPro 9097798 (cmp). addon_check 779 OK (mit lupa, ohne Warnung; 778 nur "niedriger als 779").
+  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua, Ledger.lua, DEBuy.lua, Disenchant.lua UNVERÄNDERT (777->779 cmp); Sn:PriceOK unberührt; Kaufweg nicht berührt.
+ 778 Zeile für Zeile (UI_Sniper 142–143): gleiche Bedingung Sn:OthersFaster(e) wie das Zeichen (UI_Sniper 380), gleiche Farbe (1, 0.8, 0 = |cffffcc00). Schlüssel in
+  allen 10 Sprachen in place ersetzt, alter Satz nirgends mehr (grep). Keine Verhaltensänderung.
+  Hinweis (kein Befund): bei Wächter-Zielen bzw. dem aktiven Ziel steht "[Wächter]" bzw. "> " noch vor dem "!" – "vor dem Namen" stimmt trotzdem.
+ 779 Zeile für Zeile (UI_Ledger 115–116, 125, 500–501): Kachel = BK:Summary s.profit (UI_Ledger 728/736, realisiert) -> "Gewinn realisiert" (auch Tooltip-Titel);
+  Spalte Entzaubern = Le:DisenchantReport r.profit (bewertet) -> "Gewinn bewertet", gleiches Wort wie die H15-Zeile (UI_Ledger 836–842) in allen Sprachen
+  (fr "estimé" wie dort). Abweichung vom Vorschlag "erwartet, Material noch im Lager" begründet und richtig: die Spalte bewertet auch verkaufte Materialien,
+  "noch im Lager" wäre falsch. Übrige L["Gewinn"] (UI_Ledger 147/286/556, Crafting, UI_Buy, UI_Profit, Tooltip) sind realisierte bzw. andere Tabellen – unberührt, ok.
+  Rechnung unverändert (Books.lua, Ledger.lua gleich).
+ Eigene Gegenprobe (lua5.1, Tests AHAnalyzerPro origin/main): s778 777 FAIL 2, 778/779 PASS 6/6; s779 777/778 FAIL 3, 779 PASS 6/6; s69 779 PASS 8/8 (778 FAIL 1 =
+  angepasster Test, erwartet); s42 777/778/779 PASS 8/8. Alles wie Berichte.
+ Qualität (20:52): ein Punkt je Version, Ursache mit Datei:Zeile belegt, Aufrufer genannt, Gegenproben, Abweichung vom Auftrag begründet – gut.
+ Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 02:34).
+ H25 (a) erledigt; offen: H25 (b) Tooltip Entzauber-Ausbeute (780 liegt schon im Repo AHAnalyzerPro, noch nicht in announce/ – nächster Wecker), H25 (c).
+ Reihenfolge: H25 (b)–(c), H26, H10; H45 (A)(2) nach Upload.
+
 PRÜFUNG 0.65.776–0.65.777 (Supervisor 16.12. 02:19, Sicherheits-Wecker) – 776 (H24 d) und 777 (H63) ANGENOMMEN. Kein neuer Befund.
  Datei-Abgleich (diff -rq, Zips je in eigenem Ordner): 775->776 nur UI_Sniper.lua; 776->777 UI_Sniper.lua, Locale.lua + 9 Locale_* (1 Text, in place) – je dazu
   AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE = Berichte 0157/0210. Zip md5 b84949d3 / 873b6297 = Berichte. 777: alle .lua = Repo AHAnalyzerPro 49ed531

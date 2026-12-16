@@ -60,6 +60,11 @@ PAUSE (Nutzer 14.12. 20:44): Prüfer macht Pause bis 15.12. abends. Dann zuerst 
   H47 Fenster beim Kauf (0.65.742): 2 Ausrüstungs-Ziele (z. B. Kapuze und Stulpen, je mehrere Angebote). Beim Kapuzen-Treffer kaufen (Raste/Klick): solange
    "Kauf gesendet / warte auf Antwort" steht, bleibt das Fenster auf der Kapuze (springt nicht zur Stulpe). Nach "Gekauft" wechseln die Ziele wieder ab.
    Ebenso Ware: Preis anfragen -> bestätigen -> unterwegs: Fenster bleibt. Prüfen: was im Fenster steht, wird auch gekauft (nie ein anderes Item). Bild bitte.
+ NEU ZU TESTEN (für 15.12. abends) seit 0.65.778–779 (Supervisor 16.12. 02:45, Code geprüft):
+  H24 e (0.65.778): Sniper-Zielliste, Ziel mit gelbem "!" vor dem Namen: Maus darauf -> die gelbe Zeile im Tooltip beginnt mit "„!“ vor dem Namen: Hier sind
+   andere schneller …". Bild bitte. Nichts kaufen nötig.
+  H25 a (0.65.779): Buchhaltung: die Gewinn-Kachel oben heisst "Gewinn realisiert" (auch der Tooltip-Titel); Ansicht Entzaubern: Spalte "Gewinn bewertet".
+   Zahlen unverändert wie vorher. Bild bitte.
  NEU ZU TESTEN seit 0.65.776–777 (Supervisor 16.12. 02:19, Code geprüft):
   H24 d (0.65.776): Sniper bei AUS: einmal "Nächstes Ziel suchen", dann 2–3 Min. warten, ohne etwas zu tun. Oben "Stand hh:mm" geht mit der Uhr mit (bleibt nicht
    bei der Zeit der Suche stehen), während "gesucht vor …" altert. Nichts kaufen nötig.
