@@ -1,12 +1,12 @@
-# Stand 16.12.2026 07:12 · Version 0.65.791 veröffentlicht (H70 preisquelle Zeile, Discord) · CurseForge = 0.65.717
+# Stand 16.12.2026 07:24 · Version 0.65.792 veröffentlicht (H69 Heute ein Preis, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 791 = H70, 790 = H67: zur Prüfung (Berichte 0712/0700). 789 angenommen 06:40.
+- 792 = H69: zur Prüfung (Bericht 0724). 790/791 angenommen 07:15. F2 Schritt 2: GetCurrent darf AHledger-Punkte (Sync-Bit) nie als aktuell nehmen.
 - 785 = F2-LUECKE1 Schritt 1 (Kennzeichen f=18, Zeile l=1+s=1, PD7 fl=6). Bericht 0529, zur Prüfung. Freigabe Supervisor 05:14: nur Uploader-Tabelle,
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H69, F2-LUECKE1 Schritt 2/3, H68, H72, H73; H71 mit DATEN-ARCHIV1 (Kappungen); W4 nach Prüfung; H45 (A)(2)/H10 Upload.
+2. F2-LUECKE1 Schritt 2/3, H68, H72, H73; H71 mit DATEN-ARCHIV1 (Kappungen); W4 nach Prüfung; H45 (A)(2)/H10 Upload.
 3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
 - AHledgerAPI-Werte (Addon im Spiel) speichern? (Supervisor 05:14: entscheidet nur der Nutzer). DATEN-ARCHIV1: Zweig im privaten Daten-Repo oder neues privates Repo?
