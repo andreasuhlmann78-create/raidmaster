@@ -1,3 +1,51 @@
+AUSWERTUNG SPIELTEST RUNDE 7 (Supervisor 17.12. 04:45, Wecker) – 0.65.844, Bericht berichte/Spieltest/2026-12-17-0433-ahsentinel-0.65.844-runde7.txt, Upload 17.12. 04:31
+ (Rechner 1, ohne Entwicklermodus) selbst gelesen. Keine neue AHS-Version seit 844 (geprüft 03:14). Gold geht auf (181g85s67 − 7×22c − 29c − 1c = 181g83s83, selbst nachgerechnet).
+ BESTANDEN: H65/H93 ("nicht bereit"-Meldung 0×, Ware 2 Schritte), H83 (keine fremden Preise im Chat, Leinenstoff 18c->15c passend), H91 (Tippen ohne Spielfenster, ~15 Eingaben),
+  H96 (a)/(b) (gemerkte Werte je Item, Seltenheit bleibt), H88 (c) (Gewinn-Zeile aktive Auktion: 47 − 2 = 45, 45 − 135 = −90 ✓), H88 (e) (Einstand 1s35), H87 Teil 1
+  (Händler-Hinweis nur wenn grösser: 2 Std. keiner, 24 Std. 78c > 55c ✓), H99/H102/H107 (alle 12 Seiten Pro Item mit Namen), Verlauf-Quellen Sniper/Verkaufen ✓.
+ KEIN FEHLER (Prüfer-Punkt C5): Hinweis "Einzahlung … – bei Rücklauf verloren" kommt laut 827 nur, wenn AHS 24 Std. selbst vorschlägt (Stufe 3); vorgewählt war 2 Std. ->
+  Voraussetzung nicht erfüllt. Einzahlung 3c / 46c ist richtig: Leinenstoff 6 × 13c = 78c; 5 % = 3,9 -> 3c, 60 % (24 Std.) = 46,8 -> 46c (wirtschaft-forever.md Z. 37,
+  abgerundet) – "Faktor 15" kommt nur vom Abrunden.
+ IM UPLOAD BELEGT (SNIPER-KAUF, 8 Zeilen = 7 Gürtel + 1 Hose ✓): A1 5 Rasten -> Käufe 04:17:29 (Rasten 1), 04:17:29 (Rasten 2, nicht bereit 1, Abstand 0,424 s),
+  04:17:30 (Rasten 2, nicht bereit 1, 0,429 s) = 5 Rasten, 3 Käufe, 2× "nicht bereit"; A2 04:18:15 "Rasten 2, nicht bereit 1, Abstand 1,115 s" -> auch im 1-s-Takt ging eine
+  Raste an "nicht bereit". Der Prüfer sah dabei KEINE Meldung "nicht bereit" -> die Raste ging still verloren. "gedrosselt" überall 0 -> PRESS_DEBOUNCE (H95) ist NICHT die Ursache.
+  A3: 10 Rasten am Stück -> Zeile 04:19:53 "Rasten 1"; die übrigen 9 stehen in KEINER Zeile (SNIPER-KAUF schreibt nur beim Kauf) -> Messlücke.
+  Sniper-Takt 04:18–04:25: 300 Suchen, "Server nicht bereit" Median 0,30 s je Suche -> die eigene Hintergrund-Suche hält den Server nach jedem Kauf belegt (Verdacht, zu messen,
+  passt zu H89 (2) "keine Sniper-Suche zwischen zwei Rasten desselben Treffers").
+  SNIPER-TREFFER Wollstoff (Ziel 2592): 04:24:18 und 04:25:00 "Suche ohne Treffer 1/2 (Zeilen 73 …)", 04:25:05 "2/2 -> weg", 04:25:10 "Ware … Kennung alt - neu c 2592 676269547
+  · neu" = DIESELBE Kennung wie vorher -> neue Chat-Zeile, Treffer +1, "ohne Raste" +1 (= A5). Seidenstoff (4306) gleiches Muster ("Zeilen 75").
+ Neue Befunde H111–H117 unten. Reihenfolge für AHS: H111, H112, H113, H114, H115, dann H116, H117, dann die bisherige Liste.
+H111 (HOCH – Spieltest Runde 7 A4, Briefing "Was im Fenster steht, wird gekauft") KNOPF ZEIGT ANDERES ITEM ALS DAS FENSTER: 4 Ware-Ziele, 2 von 8 Bildern: 04:21:45 rechts
+ "Leinenstoff (5 Stück für 90c)", Knopf "Preis anfragen (1x Seidenstoff)"; 04:22:00 rechts "Seidenstoff (1 Stück für 1s91)", Knopf "Preis anfragen (1x Wollstoff)". Nichts gekauft
+ (kein Kauf erlaubt) -> welches Item eine Raste dann kauft, ist NICHT belegt. Auftrag: (a) Ursache im Code belegen (Knopf-Text und Fenster aus verschiedenen Quellen bzw. zu
+ verschiedenen Zeitpunkten aktualisiert?) und im Nachbau mit 4 Ware-Zielen und wechselnden Antworten zeigen, welches Item die Raste in diesem Zustand anfragt/kauft. (b) Knopf,
+ Fenster und Raste aus EINER Quelle (dem angezeigten Treffer); wechselt der Treffer, alle drei zugleich. Sn:PriceOK unverändert. Test mit Gegenprobe 844 rot; ganzer Sniper-Satz.
+H112 (HOCH – Spieltest Runde 7 A1–A3, zu H89/H90, im Upload belegt) RASTEN GEHEN STILL AN "NICHT BEREIT" VERLOREN: siehe Auswertung oben (3× "nicht bereit 1" bei
+ Käufen 04:17:29/04:17:30/04:18:15, Prüfer sah 0 Meldungen; gedrosselt 0). Verstösst gegen H90 ("nie eine Raste still verwerfen") und H89 (2) (Kaufabsicht merken).
+ Auftrag: (a) Messung ohne Lücke: Rasten, die in KEINEM Kauf enden (Serie endet nach ~2 s ohne Kauf), als eigene Zeile mit Grund je Raste (gedrosselt / Kauf offen /
+ Kauf läuft / nicht bereit / Ziel erfüllt / kein Treffer / Item-Sperre) – dann ist A3 (10 Rasten -> 1 Kauf) belegbar. (b) Ursache "nicht bereit" belegen: Zeit seit der
+ letzten eigenen Sniper-Suche bzw. dem letzten Kauf je "nicht bereit"-Raste. (c) H89 (2) umsetzen bzw. belegen, warum nicht: nach einem Kauf und während gedreht wird keine
+ Hintergrund-Suche, die den Server belegt; Raste bei "nicht bereit" nicht verwerfen, sondern einmal merken und ausführen, sobald bereit (nur angezeigtes Item, PriceOK).
+ Sollwert (Briefing): 5 Rasten im 0,3-s-Takt -> 4 Käufe (Menge 4); 3 Rasten im 1-s-Takt -> 3 Käufe. Gegenprobe 844 rot. Ganzer Sniper-Satz.
+H113 (MITTEL – Spieltest Runde 7 A5, im Upload belegt) DERSELBE TREFFER WIRD NACH "WEG" NEU GEMELDET: Wollstoff 2s10 stand ≤ Max die ganze Zeit; zwei Suchen ohne eigenen
+ Plan ("Zeilen 73", fremde bisher 0) -> "weg", 5 s später dieselbe Kennung 676269547 als "neu" -> Chat-Zeile doppelt (≥ 5× "Wollstoff für 2s10"), Treffer und "ohne Raste"
+ steigen. Auftrag: (a) belegen, warum eine Wollstoff-Suche mit 73 Zeilen keinen Plan ergibt (Diag-Zeile "ohne Treffer" um itemID der Zeilen und günstigsten Stückpreis
+ ergänzen; Verdacht, zu messen: Antwort einer anderen Suche, die der Fingerabdruck nicht als fremd erkennt). (b) eine Kennung, die schon gemeldet war, nach "weg" nicht als
+ neuen Treffer zählen/melden (Chat höchstens 1× je Angebot und Preis). (c) Sniper.lua 3047: HitDiag schreibt "Einzel", wenn plan = nil – richtig "kein Plan". Test mit den
+ Pendel-Daten aus dem Upload; Gegenprobe 844 rot.
+H114 (MITTEL – Spieltest Runde 7 A7 + Rückmeldung Nutzer 16.12. über den Prüfer) SNIPER-FORMULAR: (a) Leinengürtel gewählt, Menge 7 selbst getippt, dann Wollstoff: Menge 7
+ bleibt (richtig), aber Max 50c/Budget 2s vom Gürtel bleiben statt Wollstoff 3s/3s (Rest von H86/H96). Nur die selbst getippte Menge bleibt; Max/Budget kommen vom neuen Item.
+ (b) Wunsch des Nutzers: beim Ziel setzen kommt der Preis des Items gleich in Max/Stück (früher so); Vorgabewerte ohne gemerkte Werte Menge 20 (heute 1000) und Budget 5g.
+ Herkunft des Preises (günstigstes Angebot oder Marktwert) im Plan nennen, CheckHighMax/Kaufgrenze bleiben. Test mit Gegenprobe 844.
+H115 (MITTEL – Spieltest Runde 7 B1/B3, Verdacht, zu messen) EINKAUF › ENTZAUBER-SCHNÄPPCHEN OHNE SUCHE LEER: Vollscan 04:26 fertig (7880 Items), Liste leer mit
+ "Erst im Einkauf suchen …" (= nAll 0 in UI_Buy 590–593), Markt › Entzaubern zeigt gleichzeitig Wollcape Stufe 16, 33×, 21 % (Rendite-Grenze Einkauf 20 %). Auftrag: belegen,
+ an welcher Stufe es wegfällt (MV:Rows("de") -> Zeilen mit Preiszeit A:GetCurrent -> stale > 1800 s -> DB:Candidates/Rendite), Zahlen je Stufe ins Protokoll; beheben, dass
+ dieselben Teile erscheinen (gleiche Rendite-Rechnung oder Unterschied in der Kopfzeile erklären). Dazu B3: Knopf "Höchstens 5g" aktiv, Liste zeigt Eisenfedergamaschen 47g97 –
+ belegen, ob der Filter nur für "Nächstes kaufen" gilt, und Liste/Knopf gleich machen. Test mit Gegenprobe 844.
+H116 (NIEDRIG – Spieltest Runde 7 C2, im Code belegt) RESTZEIT "1 Std." DIREKT NACH 2 STD. EINSTELLEN: UI_Auctions 23–27 FormatTimeLeft rundet mit math.floor(sec/3600)
+ ab -> 7190 s = "1 Std.". Auf Stunden aufrunden oder "1 Std. 59 Min." zeigen; Test 7190 s / 3600 s / 59 s.
+H117 (NIEDRIG – Upload 04:31:25, wie H105) DIAG "Preisquelle: Markt-Scan vor vor 4 Min.": Diag.lua 180 setzt "vor %s" vor A:FormatAgo, das schon "vor …" liefert. Wie H105
+ bauen (Locale-Text mit FormatAgo, genau ein "vor"/"ago" in allen Sprachen). Andere Aufrufer von FormatAgo mit eigenem "vor" mitprüfen (grep), Test.
 PRÜFUNG 0.65.844 (Supervisor 17.12. 03:14, Sicherheits-Wecker; Haupt-Wecker hatte 844 nicht geprüft) – 844 (H110) ANGENOMMEN.
  Geprüft: Zip md5 844 42286aeb = Bericht 0248; 843 (b3c5979b) aus announce/. addon_check 844 OK (kein FEHLER); Lua-Syntax AHAnalyzerPro.lua zusätzlich mit lupa geprüft: OK.
  cmp = Bericht: nur AHAnalyzerPro.lua (Version + A:NoteMVJump), toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher/DEBuy unverändert; Sn:PriceOK unberührt; Kaufweg unverändert.

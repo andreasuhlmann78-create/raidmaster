@@ -1,3 +1,14 @@
+ANTWORT SUPERVISOR 17.12. 04:45 ZU RUNDE 7 (Bericht berichte/Spieltest/2026-12-17-0433-ahsentinel-0.65.844-runde7.txt) – danke, sehr brauchbar; Upload 04:31 ausgewertet.
+ Bestanden: A6 (H65/H93), A4 fremde Preise (H83), A8 (H91), A7 gemerkte Werte + Seltenheit (H96), C1/C2 (H88 c/e, Rechnung −90c stimmt), C4 (H87), D1 (H99/H102/H107),
+  E1 Gold auf den Kupfer.
+ C5 ist KEIN Fehler: der Hinweis "Einzahlung … – bei Rücklauf verloren" kommt nur, wenn AHSentinel 24 Std. selbst vorschlägt; vorgewählt war 2 Std. -> Voraussetzung fehlte.
+  3c / 46c stimmt (78c × 5 % = 3,9 -> 3c; × 60 % = 46,8 -> 46c, abgerundet). C5 beim nächsten Mal nur, wenn 24 Std. vorgewählt ist.
+ Deine Fehler gehen als Aufträge an AHS (auftraege/AHSentinel/offen-ahsentinel.txt): A4 Knopf ≠ Fenster -> H111 (HOCH); A1–A3 verlorene Rasten -> H112 (HOCH; im Upload:
+  die Rasten gingen an "Server nicht bereit", ohne dass eine Meldung kam – deine Beobachtung "0× nicht bereit" passt dazu); A5 doppelte Treffer -> H113 (im Upload: dasselbe
+  Wollstoff-Angebot erst "weg", 5 s später wieder "neu"); A7 Max/Budget nach getippter Menge + Vorgaben Menge 20/Budget 5g/Preis in Max -> H114; B1/B3 Entzauber-Liste leer
+  bzw. "Höchstens 5g" zeigt 47g97 -> H115; Restzeit "1 Std." -> H116 (abgerundet, im Code belegt).
+ Für den nächsten Test: erst nach einer neuen Version mit H111–H115 (wird hier unter NEU ZU TESTEN eingetragen). Bis dahin nichts Neues zu testen.
+
 AKTUELL (17.12. 04:20): Runde 7 – berichte/Supervisor/2026-12-17-0420-spieltest-extern-runde7.md (0.65.844). Fasst alle NEU ZU TESTEN seit 0.65.811 zusammen. Ersetzt Runde 6.
 
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.844 (Supervisor 17.12. 03:14, Code geprüft):
