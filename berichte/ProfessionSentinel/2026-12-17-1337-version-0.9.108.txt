@@ -1,0 +1,41 @@
+BERICHT ProfessionSentinel 0.9.108 – 17.12.2026 13:37 – umgesetzt, zur Prüfung
+Release v0.9.108 (PS-Repo f68841f), Zip md5 1815d45d540817880d09876534a66c06, nur announce/ (download/ bleibt 0.9.101 bis "PS-DL frei").
+addon_check auf dem Release-Zip: OK.
+
+1. Rezeptdaten-Entwurf 10.12. (freigegeben 10.12. 14:22)
+- Branch entwurf-2026-12-10 (e679ab5) per Vorspulen auf main. Einzige inhaltliche Änderung wie geprüft: Händlerpreis der 6 Forever-Zutaten
+  273125, 273127–273131 von 25000 auf 5000. entwurf-2026-12-09 NICHT zusammengeführt (ersetzt). Alte Entwurfs-Branches nicht gelöscht (nur mit OK des Nutzers).
+
+2. Neu gefunden und behoben (Ursache belegt): Marge-Detailzeile in Classic Era erschien seit 0.9.104 nie
+- Lifeline.lua UpdateEraDetail/UpdateEraCraftDetail fragen ns.API.GetTradeSkillNumReagents / GetCraftNumReagents ab. Beide standen nicht in
+  Core.lua API_GLOBALS -> im Spiel immer nil -> die Funktion kehrt in Zeile 450/465 sofort zurück. T314 stubbte die Einträge selbst und merkte es nicht.
+- Behoben: die 6 Zutaten-Abfragen der klassischen API in API_GLOBALS (nur lesen).
+- Damit es nicht wieder passiert: tests/api_check.py (statisch, ganzer Code: jeder über ns.API benutzte Name muss deklariert sein; ein über
+  "local A = ns.API" benutzter Name zählt nur bis zur nächsten Neubelegung von A). Gegenprobe: Eintrag entfernt -> "FEHLER ns.API.GetTradeSkillNumReagents
+  wird benutzt (Lifeline.lua:450) …"; mit Eintrag "OK (82 benutzte API-Namen, alle deklariert)". Weitere tote Wege: keine.
+- T317 (im Spiel): jede vorhandene Zutaten-Funktion des Clients steht in ns.API. Offline Era: Attrappe hat die Funktionen jetzt (tests/wowmock.lua);
+  Gegenprobe Eintrag entfernt -> T317 FEHLER "GetTradeSkillNumReagents fehlt in ns.API". Forever/Retail: SKIP (modernes Fenster).
+- Im Spiel zu bestätigen: Classic Era, Berufsfenster, Rezept wählen -> Zeile "Marge …" unter den Zutaten.
+
+3. PS-PIPE-DEDE1 (NIEDRIG)
+- Neu pipeline/locale_check.py, in pipeline/update.sh direkt nach den Downloads: ItemSparse und SpellName je Spielversion, deDE muss mindestens 95 %
+  der enUS-Zeilen haben, sonst "ABBRUCH …" und exit 3 – VOR dem Schreiben der Data_*.lua (die alten bleiben unverändert).
+- Test tests/test_locale_check.py: vollständig -> 0; 68 % (der Fall vom 10.12.: 120 333 von ~176 900) -> 3; genau 95 % -> 0; 94,9 % -> 3; Datei fehlt -> 3. Alle OK.
+- Verdacht, zu messen: dass vollständige deDE-Tabellen etwa gleich viele Zeilen haben wie enUS. Der nächste Lauf der Rezeptdaten-Aufgabe gibt die
+  Zeilen je Tabelle als "OK …" aus – bitte dort ablesen; liegt eine vollständige Tabelle unter 95 %, Grenze anpassen.
+
+4. PS-PERF-T302 (MITTEL) – Beleg: nur Testaufbau, kein Spielerweg
+- T302 ruft Jobs.StepNow in einer Schleife im SELBEN Testbild auf (bis die Aufgabe fertig ist). Im Spiel plant Jobs.lua Step genau einmal je Bild
+  (Schedule -> ns.API.TimerAfter(0, Step)), je Bild höchstens J.BUDGET = 6 ms Aufgabenarbeit. Die 82–108 ms sind die Summe vieler Bilder in einem.
+  Versuch, im Test zwischen zwei StepNow abzugeben (GoldSentinelTakt.Check), störte andere Fälle (T302/T297 Zähler) – zurückgenommen.
+- T313 53 ms ("ohne Abgabe Jobs.lua:101 < Market.lua:806"): J.Add läuft nur in der Testroutine synchron (J.Sync -> UI.SyncRefresh, nur bei
+  laufender Testroutine), dort innerhalb pcall(CheckReal). Im Spiel ist "grundregeln" eine Hintergrund-Aufgabe (0.9.103). Kein Spielerweg.
+- T81: längstes Bild 25 ms, darin Speicherbereinigung 16 MB frei (gesamt 1472 ms in 2230 Bildern, also im Mittel 0,66 ms je Bild). Ohne die
+  Bereinigung bleibt das Bild unter 16 ms. Ob die Bereinigung im Spiel so in einem Bild landet: Verdacht, zu messen (der Attrappen-Lua ist
+  nicht der Spiel-Lua; WoW bereinigt schrittweise). Messweg: /ps protokoll beim Durchklicken aller Ansichten.
+
+Tests (alles auf f68841f): run_offline forever 271/303, era 253/303, retail 248/303, forever --lua51 271/303 – je 0 Fehler;
+check_actions OK; Locale-Schlüssel 631; Lesbarkeit OK; yield-Prüfung OK; tests/api_check.py OK; tests/test_locale_check.py OK;
+Smoketest forever/era/retail: alle Teile OK.
+
+Weiter: BP-2026-12-09-1 (Zutaten aus dem Berufsfenster bei Gunst-/Ruf-Rezepten) ist gebaut und getestet (T318), kommt als 0.9.109.
