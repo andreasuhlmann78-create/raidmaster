@@ -1,3 +1,16 @@
+PRÜFUNG 0.65.858 (Supervisor 17.12. 12:44, Wecker) – 858 (H121 Blizzard-Werte nur mit Nennung) ANGENOMMEN. Kein Befund. H121 erledigt.
+ Kaufweg unverändert. Geprüft: Zip md5 858 213f16a6 = Bericht 1232, 122 Dateien (= 857). addon_check 858 OK (kein FEHLER, Lua-Syntax mit lupa). Kein Data_W4.lua ✓.
+ cmp = Bericht: geändert nur Fremd.lua, Tooltip.lua, UI_MarketView.lua, AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher/UI_Sniper/
+  Param/ShoppingLists/UI_Overview/TestRoutine 858 = 857 -> Sn:PriceOK, A:GetMarketValue, Gehirn unverändert ✓.
+ Zeile für Zeile: Fremd.lua 375 Blizzard-Zweig nur noch bei opts.w4 (sonst weiter zu Startwert/nil wie vor 857) ✓. w4 = true nur an Tooltip 358/706/822 und
+  UI_MarketView 1521 – genau die Stellen mit Nennung (Tooltip 362/718/829, Markt-Detail 1555 Alter · Nennung) ✓. Ohne w4: ShoppingLists 136, Tooltip 932 TT:SaleBase,
+  UI_Overview 124, AutoTest 242 ✓. Einziger Zugriff auf W4.Get ausserhalb W4.lua = Fremd.lua 376 (grep) ✓. Aufrufer-Liste im Bericht vollständig ✓.
+ Selbst gelaufen (Nachbau, lua5.1, Tests aus ahanalyzerpro 6fd4707): s858_w4_nur_mit_nennung 858 PASS 11/11 (deDE, enUS, frFR, zhCN), Gegenprobe 857 FAIL 4 (= Bericht);
+  s857_w4_lesen 858 PASS 31/31; s401, s422, s423, s42, s473, s473b, s478, s479, s481–s487 auf 858 PASS (15/15).
+ Spieler-Notiz 858 EN/DE kurz, sinngleich, ohne Nummern/Namen ✓. Spieltest: 858 eingetragen. Keine neuen Spieltest-Berichte, keine FRAGE AN SUPERVISOR (Offen beim Nutzer
+ unverändert: AHledgerAPI speichern, DATEN-ARCHIV1-Ablage – bleiben WARTET AUF NUTZER), kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 12:32).
+ Reihenfolge für AHS: laut BEFEHL 12:38 und Stand/Masterplan weiter; W4 Stufe (3) erst nach (2)/(3) der Prüf-Sitzung bzw. des Discord-Projekts.
+
 AUFTRAG NUTZER 17.12. 12:40 – STARTTEXT FÜR DEN NACHFOLGER AM PC, MIT INTERNEN WECKERN (Pflicht, heute vor dem Wechsel)
 "Wichtig ist: AHS, Supervisor und RM müssen mit internen Weckern arbeiten."
  - Lege berichte/AHSentinel/starttext-nachfolger-pc.txt an (Deutsch, höchstens 40 Zeilen, keine Namen/Tokens). Der Nutzer kopiert ihn heute Abend in den neuen Chat am PC.
