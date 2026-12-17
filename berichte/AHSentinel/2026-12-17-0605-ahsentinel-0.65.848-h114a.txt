@@ -1,0 +1,21 @@
+AHSentinel 0.65.848 – H114 (a) FORMULAR: NUR DIE GETIPPTE MENGE BLEIBT – umgesetzt, zur Prüfung
+Zeit 06:05 (Europe/Zurich, 2026-12-17). Auf 0.65.847 aufgebaut. Zip md5 19ec24e5. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 847: UI_Sniper.lua (noteAuto, FillRemembered, OnItemPicked, emptyFilterSig), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+ Sniper.lua unverändert (Kaufweg, Sn:PriceOK, SetTarget, NewTargetDefaults).
+
+URSACHE (im Code belegt): OnItemPicked (847 UI_Sniper 762–776) leerte die Addon-Werte des vorigen Items nur, wenn ALLE vier Werte (Max, Menge, Budget, Filter) noch
+ genau den Addon-Werten entsprachen. Menge 7 getippt -> Vergleich schlug fehl -> nichts geleert -> danach "anyInput" (Menge ≠ "") -> keine gemerkten Werte des neuen
+ Items. Max 50c / Budget 2s des Gürtels blieben stehen (A7).
+ÄNDERUNG: Vergleich JE FELD. Ein Feld mit dem Addon-Wert des vorigen Items wird geleert; ein Feld mit eigenem, anderem Wert des Spielers bleibt (keep). Ein leeres Feld
+ ist nie "vom Spieler" (z. B. schon von H58 geleert). Gemerkte Werte des neuen Items kommen in die LEEREN Felder (FillRemembered(itemID, keep)); vom Spieler eingetragene
+ Werte werden nie überschrieben. noteAuto merkt behaltene Felder mit einem Platzhalter (KEPT), damit sie beim nächsten Wechsel nicht als Addon-Werte gelten.
+ Neu dadurch auch: ohne vorige Addon-Werte füllt eine Auswahl die leeren Felder (vorher nur bei ganz leerem Formular).
+EIGENER FEHLER IM BAU, VOR DER VERÖFFENTLICHUNG GEFUNDEN: erster Stand zählte ein von H58 schon geleertes Feld als "vom Spieler" -> s766/s768 rot (Werte von B fehlten).
+ Behoben (leeres Feld nie behalten), danach alle grün.
+
+TESTS: s848_formular_menge_bleibt (Ziel Seidenstoff 1/50c/2s angeklickt, Menge 7 getippt, Wollstoff gewählt -> Menge 7, Max 3s, Budget 3s; Item ohne gemerkte Werte ->
+ Max/Budget leer, Menge 7; Max 77c selbst getippt, Wollstoff -> Max 77c, Budget 3s): 848 PASS (mit/ohne UI_REAL, 12 Sprachen), Gegenprobe 847 FAIL 4 (50c/2s bleiben).
+ Formular-Tests (s701, s721, s765, s766, s768, s817, s823, s848 + s271d a/b): 9/9 + Paar BESTANDEN.
+ Ganzer Sniper-Satz (snall00/01/02, 258): 88 + 82 + 88 = 258 BESTANDEN.
+Aufrufer: OnItemPicked <- Vorschlag/Shift-Klick (AttachItemSearch onPick), PickTyped (Tab/Enter/Fokus-Verlust); FillRemembered <- OnItemPicked, Prefill.
+H114 (b): Freigabe Nutzer 06:05 (Max = günstigstes Angebot) gelesen – kommt nach H115–H117 (849–851 liegen schon fertig getestet bereit) als eigene Version.
