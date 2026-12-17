@@ -1,3 +1,12 @@
+AUFTRAG NUTZER 17.12. 12:40 – STARTTEXT FÜR DEN NACHFOLGER AM PC, MIT INTERNEN WECKERN (Pflicht, heute vor dem Wechsel)
+"Wichtig ist: AHS, Supervisor und RM müssen mit internen Weckern arbeiten."
+ - Lege berichte/RaidMaster/starttext-nachfolger-pc.txt an (Deutsch, höchstens 40 Zeilen, keine Namen/Tokens). Der Nutzer kopiert ihn heute Abend in den neuen Chat am PC.
+ - Inhalt: Rolle der Sitzung; zuerst git pull --rebase, CLAUDE.md, berichte/RaidMaster/stand-aktuell.md und auftraege/RaidMaster/offen-*.txt lesen;
+   SOFORT die internen Wecker stellen: send_later in DIESER Sitzung (weckt nur diese Sitzung, arbeitet nicht selbst), mindestens ein Wecker 30 Min. und einer 60 Min. ("RM Wecker 30/60 Min. (weckt diese Sitzung)");
+   jeder Wecker stellt sich nach dem Auslösen selbst neu (gleicher Name); mit list_triggers belegen (Gerät = PC, nicht Laptop) und in berichte/RaidMaster/ melden;
+   danach ohne Pause am nächsten Punkt weiterarbeiten.
+ - Nach jeder Änderung am Stand den Starttext aktuell halten. Push + Nachprüfung wie immer.
+
 BEFEHL NUTZER 17.12. 12:38 – RaidMaster ARBEITET BIS HEUTE ABEND WEITER (bis zum Wechsel an den Nachfolger am PC). Offene Punkte der Reihe nach, Wecker bleiben aus,
  stand-aktuell.md mit Abschnitt "Übergabe an den Nachfolger am PC" nach jedem Schritt (siehe nachricht-weiterarbeiten-bis-wechsel-pc-2026-12-17.txt).
  RaidMaster: zuerst GEHIRN-SPEICHER1 (HÖCHSTE).
