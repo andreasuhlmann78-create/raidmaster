@@ -1,3 +1,12 @@
+AHL-STALL1 (HOCH, Supervisor 17.12. 04:30) AHLEDGER-HORDE-TABELLE SEIT 14.12. 18:37 NICHT MEHR ERNEUERT -> GEHIRN-PARAMETER ABGELAUFEN:
+ Uploader des Nutzers 17.12. 04:13: "Gehirn-Parameter: Datei der Cloud ungültig (abgelaufen) – nicht ins Spiel gelegt". Belegt: Param.lua im Zweig "verlauf" (Commit 17.12. 00:18)
+ hat stand = 1797269830 (14.12. 18:37) und gueltig_bis = stand + 1 Tag (15.12. 18:37) – gehirn.py nimmt stand aus der geteilten AHledger-Tabelle (fremd.Shared "gehirn" ->
+ parse_table), und diese ist seit 14.12. 18:37 nicht neu. Job "AHledger zentral" Lauf 49952271725 (17.12. 01:38 UTC, "success"): "Ergebnis wartet; Status -; Items -; Weg -",
+ Allianz-Märkte "verworfen (Zeile 2 ungültig)", "0 neue Tabellen abgelegt".
+ Auftrag: (1) belegen, warum seit 14.12. 18:37 keine neue Horde-Tabelle mehr abgelegt wird (Abruf "wartet" – Status/Antwort der Quelle je Lauf protokollieren, ohne Schlüssel);
+ (2) beheben bzw. Ersatzweg; (3) AHL-MAIL1 ergänzen: ERNST (Mail) auch, wenn die Horde-Tabelle älter als 6 Std. ist – auch wenn der Lauf sonst grün ist; (4) gehirn.py: kein
+ Parameter mit gueltig_bis in der Vergangenheit schreiben (dann Lauf rot + Grund), statt eine schon abgelaufene Datei abzulegen. Test für (3)/(4). Bericht in berichte/RaidMaster/.
+
 AHL-MAIL1 (MITTEL, Entscheid Nutzer 16.12. 04:50) Job "AHledger zentral" (Repo goldsentinel-ahledger): verworfene AHledger-Lieferung soll KEINE Fehler-Mail mehr auslösen.
  Befund Supervisor: Lauf 49708553217 (16.12. 03:16 UTC) endet mit exit code 1, obwohl der Job korrekt arbeitet: "Tabelle verworfen (Zeile 2 ungültig) – nichts geschrieben",
  alle 4 Allianz-Märkte "verworfen (Zeile 2 ungültig)". Letzte 10 Läufe: 7 ok, 3 so gescheitert -> jedes Mal Mail "Run failed" an den Nutzer.
