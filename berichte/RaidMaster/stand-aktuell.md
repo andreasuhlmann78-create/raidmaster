@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 16.12.2026 05:02 · Uploader 2.3.45 · main 2457787a · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 2457787a (SCHUTZ-M7-1, eingesetzt 11.12. 19:27), training 7de47e97 · zur Abnahme: ahl-mail 73f4bb85, teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758
+## Stand 17.12.2026 04:33 · Uploader 2.3.45 · main 2457787a · Job-Repo: waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, ahledger 2457787a (SCHUTZ-M7-1, eingesetzt 11.12. 19:27), training 7de47e97 · zur Abnahme: ahl-stall 28e42a31 (DRINGEND, enthält ahl-mail 73f4bb85), teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758
+- 17.12.2026 04:33 Bericht 2026-12-17-0433: AHL-STALL1 belegt – AHledger liefert seit 14.12. 11 Felder; behoben auf pruefung/ahl-stall 28e42a31 (≥ 9 lesen, mit 9 teilen), rot bei Daten > 6 Std. / Gehirn abgelaufen.
 - 16.12.2026 05:02 Bericht 2026-12-16-0502: AHL-MAIL1 umgesetzt, zur Prüfung (pruefung/ahl-mail 73f4bb85): verworfen = Warnung, rot bei 3× in Folge / > 6 Std. alt / 401/403 / eigener Fehler.
 - 15.12.2026 04:37 Bericht 2026-12-15-0437: Prüfstein nach Schutz (neu 0,4–0,9 Pkt. über alt, eigene Scans); m7 war 10./11.12. 5–8 Pkt. besser; Plan c) mit Messung ('Mischung nur bei Sprung > 20 %' bestes Mittel 12,85). Entscheid offen.
 - 12.12.2026 08:19 Bericht 2026-12-12-0819: VOLLSCAN-ZU1 umgesetzt, zur Prüfung (pruefung/teilscan a26dacc4): 3 Teil-Scans erkannt, Gehirn lässt 19'521 Einträge weg, eigen.py vergleicht nicht.
@@ -15,7 +16,7 @@
 - MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu.
 
 ## Nächste Schritte (Reihenfolge)
-1. Nach Abnahme: cherry-pick teilscan a26dacc4 und ahl-mail 73f4bb85 auf main.
+1. Nach Abnahme: cherry-pick ahl-mail 73f4bb85 + ahl-stall 28e42a31 (+ teilscan a26dacc4) auf main; Uploader 2.3.46 (fremd.py mit 11 Feldern) nur auf Auftrag.
 2. MARKT-HORDE-EU1: FEST-Liste, Verlauf, Geschichte; Nachweis "nicht in Training/Prüfmenge/Prüfsteinen"; Platz und Tempo.
 3. Plan c) gemeldet (2026-12-15-0437); Umsetzung nur nach Entscheid.
 4. Teile-Zeiten WT: Median je Teil nach 3 weiteren Läufen.

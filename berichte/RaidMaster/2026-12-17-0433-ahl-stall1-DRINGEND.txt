@@ -1,0 +1,59 @@
+Bericht RaidMaster-Sitzung · 17.12.2026 · AHL-STALL1 (DRINGEND) – AHledger hat das Tabellenformat erweitert; seit 14.12. keine neue Tabelle
+Status: umgesetzt, zur Prüfung. Prüfzweig pruefung/ahl-stall, Stand 28e42a31 = AHL-MAIL1 (73f4bb85) + AHL-STALL1. main unverändert.
+Bitte zügig: Solange der Pin nicht gesetzt ist, liegen im Spiel keine Gehirn-Parameter und keine frischen AHledger-Preise.
+
+(1) Ursache – BELEGT
+- Die AHledger-Tabelle hat seit 14.12. ~18:30 UTC 11 statt 9 Felder je Zeile.
+  Neu sind Feld 10 Kaufpreis und Feld 11 Marktpreis, leer, wenn gleich dem Wert davor.
+  Laut AHledger-Doku (developers, "added December 2026") ohne neue Versionskennung; man soll weitere Felder ignorieren.
+- fremd.parse_table verlangte genau 9 Felder -> jede Lieferung "Zeile 2 ungültig" -> nichts geteilt. Betroffen: Horde wie Allianz.
+- Nachweis:
+  * Abruf heute 17.12. ~03:40 UTC: HTTP 200, 371'362 Byte, Stand 17.12. 01:21 UTC, 7370 Zeilen, alle mit 11 Feldern.
+    Alte Regel: "Zeile 2 ungültig" (genau die Meldung im Lauf).
+  * Feld 10/11 leer: beide 2844, nur Feld 10 1757, nur Feld 11 16, keines 2753.
+  * Vermerk ahledger: geholt 14.12. 18:16 UTC, Stand 14.12. 17:37 UTC, letzter Abruf 17.12. 03:16 UTC.
+  * Allianz (maerkte.json): letzte gute 14.12. 18:16–18:17 UTC, seither "verworfen (Zeile 2 ungültig)".
+- Warum "wartet" im Lauf 01:38: Die Uploader holen als Reserve selbst, weil die zentrale Tabelle über 2 Std. alt ist. Jeder Abruf setzt "abruf",
+  danach wartet die Zentrale 1 Std. Auch die Uploader (bis 2.3.45) verwerfen die Tabelle. Dass der Lauf grün war: alter Exit-Code, nur bei
+  "verworfen" rot, bei "wartet" nie.
+
+(2) Behebung (Zweig pruefung/ahl-stall)
+- parse_table: mindestens 9 Felder; jedes Feld eine Zahl oder leer (weiter streng); gelesen werden die ersten 9 wie bisher.
+  Werte am echten Abruf identisch mit der 9-Felder-Fassung.
+- Alte Clients nie brechen: Die geteilte Tabelle (Zweig ahledger) und die Allianz-Tabellen (Zweig maerkte) werden mit 9 Feldern abgelegt
+  (fremd.neun_felder; Kopf und Zeilenenden unverändert).
+  * Uploader bis 2.3.45 lesen die geteilte Tabelle wieder: am echten Abruf 7370 Zeilen.
+  * Altes Format bleibt Byte für Byte gleich.
+  * Grösse 371'362 -> 325'963 Byte.
+- Felder 10/11 werden noch nicht genutzt. Vorschlag für später: Kaufpreis/Marktpreis als Kandidaten im Training, nicht ohne Messung.
+- Uploader: Ihr eigener Reserve-Abruf verwirft weiter, bis eine neue Version kommt. Sie lesen aber die zentrale Tabelle, sobald die Zentrale wieder
+  teilt (≤ 2 Std. alt). Vorschlag: Uploader 2.3.46 mit dieser fremd.py; nur auf Auftrag, damit main/Zip nicht auseinanderlaufen.
+
+(3) AHL-MAIL1 ergänzt (zentral.ausgang)
+- rot zusätzlich, wenn die DATEN der Horde-Tabelle (Stand) älter als 6 Std. sind, auch wenn sie zuletzt bestätigt wurden (304) oder der Lauf sonst
+  grün wäre. Fehlerzeile mit Grund des letzten Abrufs, z. B. "letzter Abruf 17.12. 03:16 UTC: Tabelle verworfen (Zeile 2 ungültig)".
+- Vermerk ahledger: Jeder erfolglose Abruf schreibt abruf_ergebnis (Status, höchstens 120 Zeichen, nie Inhalt oder Schlüssel) und abruf_von
+  (Rechner-Nr. bzw. "zentral"). Bei "wartet" protokolliert die Zentrale den letzten Abruf und das Alter der Tabelle.
+- Verdacht, zu messen: Im Verlauf 05.–14.12. (166 Stände) liegen zwischen zwei Ständen im Median 1,3 Std., höchstens 4,97 Std. (1× über 4 Std.).
+  Ein Stand könnte also ganz selten knapp 6 Std. alt werden, bevor ein neuer kommt (Fehlalarm möglich). Die Grenze bleibt ALT_ROT = 6 Std. wie
+  vorgegeben, einstellbar.
+
+(4) Gehirn
+- gehirn.lauf: Ist Stand + 1 Tag ≤ jetzt, wird nichts abgelegt; Ergebnis "abgelaufen" -> Lauf rot mit Grund.
+
+Tests / Gegenproben
+- tests/test_ahl_stall.py (11): 11 Felder gelesen wie 9; weiter streng (8 Felder, x, -1, 1.5); 9 Felder für alte Uploader (LF und CRLF, altes Format
+  unverändert); Zentrale teilt neues Format mit 9 Feldern; Gegenprobe alte Regel verwirft; Grund im Vermerk + Protokoll bei "wartet";
+  Datenalter trotz 304 -> rot nach 6 Std.; Gehirn abgelaufen -> rot; Gehirn genau abgelaufen legt nichts ab, 1 s vorher rechnet es;
+  Allianz-Tabelle mit 9 Feldern abgelegt.
+- test_zentral: Erwartung angepasst (429 lange: jetzt rot ab 6 Std. + 60 s, weil die Daten selbst so alt sind).
+- Suite: 782 bestanden; zusammen mit teilscan a26dacc4 konfliktfrei, 792 bestanden.
+- 10 Gegenproben, alle ROT: wieder genau 9 Felder; geteilt mit 11; Märkte mit 11; Gehirn legt Abgelaufenes ab; Grenze < statt <=;
+  Datenalter nicht geprüft; Grund nicht im Vermerk; Gehirn abgelaufen nicht rot; CR geht verloren; Zusatzfelder nicht geprüft.
+
+Pin-Vorschlag (setzt die Prüf-Sitzung)
+- Nach Abnahme: cherry-pick -x 73f4bb85 und 28e42a31 auf main (teilscan a26dacc4 kann dazu), dann ahledger.yml auf den neuen main-Stand.
+- Prüfen, ob noch andere Jobs fremd.parse_table nutzen: historie.yml/hist_waechter (historie.py), einspielen, verlauf_maerkte.
+  * Sie lesen die abgelegten 9-Felder-Tabellen, also kein Muss.
+  * Neue Rohabrufe in historie.py (falls dort das Rohformat geholt wird) brauchen den neuen Stand: Pin historie/hist_waechter ebenfalls nachziehen
+    (Verdacht, zu prüfen – ich sehe die Läufe nicht).
