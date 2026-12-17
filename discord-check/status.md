@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-17T13:56:13Z (Commit c361f46), Server: Alpine Vanguard
+Geprüft: 2026-12-17T14:34:45Z (Commit af90774), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 24 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 38 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.858.md | #ahsentinel | 100 % | 2 Std. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.858.md | #ahsentinel | 100 % | 3 Std. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 43 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 7 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 43 Tage |
@@ -34,7 +34,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 50 Tage |
 | ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 51 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 34 Tage |
-| ✅ ok | professionsentinel__professionsentinel-0.9.109.md | #professionsentinel | 100 % | 35 Min. |
+| ✅ ok | professionsentinel__professionsentinel-0.9.110.md | #professionsentinel | 100 % | 35 Min. |
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 18 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 44 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 9 Tage |
