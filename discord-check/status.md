@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-17T07:15:37Z (Commit cc358a3), Server: Alpine Vanguard
+Geprüft: 2026-12-17T11:23:39Z (Commit dfbac6c), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -17,18 +17,18 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 
 | | Datei | Kanal | Abdeckung | seit Push |
 |---|---|---|---|---|
-| ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 23 Tage |
+| ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 24 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 38 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.856.md | #ahsentinel | 100 % | 36 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.857.md | #ahsentinel | 100 % | 35 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 43 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 6 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 43 Tage |
-| ✅ ok | buffsentinel__buffsentinel-0.9.113.md | #buffsentinel | 100 % | 8 Tage |
-| ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 34 Tage |
+| ✅ ok | buffsentinel__buffsentinel-0.9.113.md | #buffsentinel | 100 % | 9 Tage |
+| ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 35 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.67.md | #guildsentinel | 100 % | 8 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.2.md | #hyjal-taktik | 100 % | 6 Tage |
 | ✅ ok | levelpilot__levelpilot-3.13.42.md | #levelpilot | 100 % | 8 Tage |
-| ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 28 Tage |
+| ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 29 Tage |
 | ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 46 Tage |
 | ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 43 Tage |
 | ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 50 Tage |
@@ -37,7 +37,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | professionsentinel__professionsentinel-0.9.107.md | #professionsentinel | 100 % | 8 Tage |
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 18 Tage |
 | ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 44 Tage |
-| ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 8 Tage |
+| ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 9 Tage |
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
 
