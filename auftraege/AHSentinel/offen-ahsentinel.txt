@@ -1,10 +1,15 @@
-ENTSCHEID NUTZER 17.12. 17.12. 19:53 – SNIPER: SUCHE PAUSIERT, SOLANGE GEDREHT WIRD (zu H122/H112, ersetzt den 30-s-Vorschlag)
+ENTSCHEID NUTZER 17.12. 19:53 – SNIPER: SUCHE PAUSIERT, SOLANGE GEDREHT WIRD (zu H122/H112, ersetzt den 30-s-Vorschlag)
  Wortlaut: "wenn eine Raste gedreht wird, soll die Suche kurz stoppen, solange die Rasten gedreht werden".
  Auftrag H122 (c): Jede Raste (am frühesten Punkt, vor jeder Prüfung) startet eine Such-Pause; der Sniper startet KEINE eigene Suche, solange gedreht wird. Die Pause endet
   von selbst kurz nach der letzten Raste (Vorschlag 1,5 s, als Konstante; Direktive "keine Sperre ohne Zeitlimit": zusätzlich Höchstdauer z. B. 10 s am Stück). Danach sucht
   er normal weiter (alle Ziele). Läuft beim ersten Rasten schon eine Suche, deren Antwort abwarten, aber keine neue starten. Raste bei "nicht bereit" einmal merken und
   ausführen, sobald bereit (nur angezeigtes Item, Sn:PriceOK unverändert). Messung: SNIPER-RASTEN "Such-Pause n s" je Serie.
  Sollwert (Prüfliste Runde 9 wiederholen): 3 Rasten in 2 s / 1 s / 0,5 s / sofort -> je 3 Käufe. Gegenprobe 859 rot. Ganzer Sniper-Satz. Kaufweg sonst unverändert.
+ PRÄZISIERUNG NUTZER 17.12. 19:54 (geht vor): "sobald die Raste freigegeben ist, bitte Suche fortsetzen im Rahmen dessen, was uns der Server vorgibt, z. B. Lags und
+  andere Dinge – wobei Lags nicht oft vorkommen". -> KEINE feste Wartezeit (1,5 s entfällt): Die Pause endet, sobald nicht mehr gedreht wird bzw. die letzte Raste
+  verarbeitet ist (Kauf gesendet/abgeschlossen oder verworfen); dann SOFORT weitersuchen, nur gebremst durch die Server-Vorgaben (IsThrottledMessageSystemReady,
+  AUCTION_HOUSE_THROTTLED_SYSTEM_READY/_MESSAGE_DROPPED, laufende Antwort). Keine eigene Zusatzbremse. Höchstdauer bleibt als Sicherung gegen Hängen.
+  Messung: SNIPER-RASTEN "Such-Pause n s" und "Suche wieder nach n s (Grund: Server bereit / Antwort da)".
  H128 (c) Rückbuchung der 4 Leinengürtel: Nutzer hat (noch) nicht entschieden -> NICHT zurückbuchen. Zuerst (a)+(b) Ursache und Schutz; Supervisor fragt erneut.
 
 SPIELTEST RUNDE 9 AUSGEWERTET (Supervisor 17.12. 17.12. 19:51) – Messrunde 0.65.858, Bericht berichte/Spieltest/2026-12-17-1948-ahsentinel-0.65.858-runde9.txt, Upload 19:47:17.
