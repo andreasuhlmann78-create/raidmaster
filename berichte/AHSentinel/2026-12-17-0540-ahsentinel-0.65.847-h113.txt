@@ -1,0 +1,24 @@
+AHSentinel 0.65.847 – H113 DERSELBE TREFFER NACH "WEG" NICHT NEU – umgesetzt, zur Prüfung
+Zeit 05:40 (Europe/Zurich, 2026-12-17). Auf 0.65.846 aufgebaut. Zip md5 ffd2848e. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 846: Sniper.lua (ReadListings Sn.lastRaw, NoPlanWhy, NoteGone, RestoreGone, HitDiag, MeterEnd, HitGone, MeterHit, HitCount,
+ Chat-Merker bei "weg"), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kaufweg, Sn:PriceOK, PlanNext, Suchen unverändert.
+
+(a) MESSUNG: die Zeile SNIPER-TREFFER "Suche ohne Treffer" hat jetzt dazu: "Antwort Ware|Einzel · itemIDs <id>×<Zeilen> (so wie der Server sie liefert, auch
+ fremde) · günstigste <echter Stückpreis> · ≤ Max n (ausgefiltert durch Seltenheit/Stufe m) · Max · Rest Stück / Budget". ReadListings merkt dafür die rohen
+ itemIDs je Antwort (Sn.lastRaw). Damit ist im nächsten Upload belegbar, warum eine Wollstoff-Antwort mit 73 Zeilen keinen Plan ergab (Verdacht, zu messen:
+ Antwort einer anderen Suche / alle über Max / Filter / Rest 0). Ursache noch NICHT belegt – die Upload-Zeilen 17.12. enthalten diese Angaben nicht.
+(b) DIESELBE KENNUNG NACH "WEG": MeterEnd("weg") und HitGone merken den Treffer (Kennung, Zähler "ohne Raste"/"verpasst", Tag) in Sn.goneHits (NoteGone).
+ MeterHit/HitCount: kommt dieselbe Kennung innerhalb GONE_RESTORE_S = 600 s am selben Tag wieder (RestoreGone), läuft der alte Treffer weiter: kein neuer
+ Treffer (st.hits, t.hitN unverändert), der Weg-Zähler wird zurückgenommen (st.idle bzw. st.missed − 1, nie unter 0), Diag "wieder da (dieselbe Kennung)".
+ Chat: bei "weg" bleibt die zuletzt gemeldete Kennung (printedAt) stehen, nur die Preisstufe (printedUnit, H66) wird geleert -> dasselbe Angebot kommt nicht
+ nochmal in den Chat, ein ANDERES Angebot (andere Kennung) auch zum gleichen Preis schon. Vorher (H84) leerte "weg" den Merker -> dieselbe Kennung erneut.
+ Testroutine: NoteGone wie MeterHit/HitGone gesperrt (Sandbox).
+(c) HitDiag: ohne Plan "kein Plan" statt "Einzel" (Sniper.lua HitDiag).
+
+TESTS: s847_weg_dieselbe_kennung (Wollstoff-Ziel, Antworten 3 und 4 mit Zeilen, aber alle 10× über Max -> "weg", danach dieselbe Kennung): Treffer +0,
+ ohne Raste +0, Chat 1×, Zeilen "kein Plan", "Antwort Ware · itemIDs 2592×4 · günstigste 900 · ≤ Max 0 (ausgefiltert 0) · Max 100 · Rest 5 Stück / 500",
+ "wieder da (dieselbe Kennung)". 847 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 846 FAIL 6 (Treffer +1, ohne Raste +1, Chat 2×, "Einzel").
+ Ganzer Sniper-Satz (snall00/01/02, 257 inkl. s42, s511, s813 Pendel, s845, s846, s847): 88 + 82 + 87 = 257 BESTANDEN; Paar s271d a/b 2/2.
+Aufrufer: NoteGone <- MeterEnd("weg") (OfferGone, MeterHit anderes Angebot, Ablauf), HitGone; RestoreGone <- MeterHit, HitCount (<- FinishSearch);
+ NoPlanWhy <- FinishSearch (Zeile "ohne Treffer").
+Nächster Punkt: H114 (a) in Arbeit; zu H114 (b) kommt ein Plan (Herkunft des Preises, Vorgaben 20 Stück / 5g).
