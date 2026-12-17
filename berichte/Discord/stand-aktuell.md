@@ -1,11 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 17.12.2026 20:35 · Bot 1.5.212 · Server Infomaniak 2 vCPU / 3,9 GB / 58 GB (Bot + 2 GitHub-Runner + Sicherung)
+## Stand 17.12.2026 20:36 · Bot 1.5.212 · Server Infomaniak 2 vCPU / 3,9 GB / 58 GB (Bot + 2 GitHub-Runner + Sicherung)
 
 ## Gerade in Arbeit
 - W4-FOREVER: Ergebnis NEIN (Bericht 2026-12-17-2035). Die Forever-Namespaces sind bekannt, aber es gibt keine Realms und keine Auktionen.
   Wartet auf den Supervisor.
-- Alte ZIPs: Werkzeug da (Homezugriff hatte ohne sudo geprüft). Trockenlauf: 795+503 ZIPs entfernen, 6,34 GB frei. WARTET auf OK des Nutzers.
+- Alte ZIPs: Werkzeug da (Homezugriff hatte ohne sudo geprüft). Trockenlauf: 795+503 ZIPs entfernen, 6,34 GB frei. OK des Nutzers 17.12. 20:33, FRÜHESTENS 18.12.
+  Übergabe: 2026-12-17-2035-uebergabe-homezugriff-zips-loeschen.txt (Homezugriff).
   Nach OK (durch Homezugriff oder am PC): Vorher df -h / und Anzahl notieren, dann
   sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/tools/server_zips_aufraeumen.py --ausfuehren
   Danach df -h / und Anzahl notieren und berichten.
@@ -28,9 +29,10 @@
 
 ## Offen beim Nutzer
 - SCAN-BITTE1: Name, Kanal, OK der Texte. Zweck des SSH-Schlüssels "nutzer-wunsch-2026-12-07" (eingetragen 07.12. 08:40; entfernen auf Wunsch).
-- Alte ZIPs löschen: OK? (6,34 GB, Frage 17.12. 20:35). Begrüssung aller Neuen über den 31.12. hinaus?
+- Alte ZIPs: OK erteilt, frühestens 18.12. (Homezugriff anstossen). Begrüssung aller Neuen über den 31.12. hinaus?
 
 ## Entscheide des Nutzers seit letztem Stand
+- 17.12. 20:33 alte ZIPs auf dem Server löschen (6,34 GB): "ja aber nicht mehr heute" -> frühestens 18.12.
 - 17.12. 12:33/12:35 (via Supervisor): Laptop-Wecker aus, Projekte am PC neu; weiterarbeiten bis zum Wechsel, stand-aktuell mit Übergabe.
 - 16.12. 04:39 (via Supervisor) "W4 ja"; 10.12. 16:14 Scan-Bitte an ein Mitglied (Kanal + PM); 08.12. 12:28 PREIS-DB1 E1 30 Tage Stundenwerte.
 - 07.12. 18:03 Interessent + Freunde beim Beitritt per Bot begrüssen (Bot 1.5.211, /begruessung-vip, Name nur im state).
