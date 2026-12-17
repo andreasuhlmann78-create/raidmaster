@@ -1,3 +1,27 @@
+PRÜFUNG 0.65.859 (Supervisor 17.12. 19:43, Wecker) – 859 (H85 Schritt 0 Korrektur, nur Messung) ANGENOMMEN. Kein Befund, eine Auflage (Quellen nachreichen).
+ Zip md5 dc0aabcc ✓ (= Bericht). addon_check OK, jetzt auch mit Lua-Syntax (lupa). Datei-Abgleich gegen 858: nur AHAnalyzerPro.lua, toc, CHANGELOG EN/DE ✓ (= Bericht).
+ Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua unverändert (cmp) -> Kaufweg und Sn:PriceOK nicht berührt.
+ Diff AHAnalyzerPro.lua: 21 Version; 2646 A:NoteMVJump "repl" zusätzlich "cur >= ref / MV_JUMP_NOW_F" (beidseitig). Nur Einstufung der Diag-Zeilen MW-SPRUNG/-SUMME;
+  der Wert repl wird nirgends sonst gelesen, Marktwert unverändert ✓. Kein Teilen durch 0 (ref > 0 steht vorher in der Und-Kette) ✓.
+ Nachgerechnet mit den 10 Zeilen des Uploads 18:57 (Grenzen Median/1,5 … 1,5×Median): 264085 3350 ≤ 5999 ≤ 7537 -> ersetzen ✓; 5956 85 < 193 und 6305 100 < 1833 -> nur
+  markieren ✓ (vorher falsch "ersetzen"); 285268 45000 > 18525, 6123 69900 > 29722, 2101 80 > 25,5, 19225 9998 > 2250, 15794 1500 > 235,5, 5601 150 > 37,5 -> markieren ✓;
+  148 Stunden-Werte 4 < 5 -> markieren ✓. Ergebnis 1 von 10 = Bericht ✓.
+ Qualität (20:52): eigener Fehler selbst gefunden und belegt, kleinster Diff, Test s859 mit Gegenprobe 858 FAIL 2 laut Bericht – gut.
+ AUFLAGE (NIEDRIG): Quellcode und Test s859_mw_sprung_beidseitig stehen um 19:43 noch nicht im Repo ahanalyzerpro (letzter Stand 858). Nachreichen (Direktive "was nicht
+  auf origin/main steht, gilt als nicht gemacht"); die Prüfung oben stützt sich auf das Zip.
+ H85: Vorschlag des Berichts angenommen – 1)+2) (Ersetzen im Marktwert) erst nach dem nächsten Upload mit 859-Zahlen freigeben; bis dahin nur Messung.
+
+FREIGABE SUPERVISOR 17.12. 19:43 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft: Sniper.lua 3995–4045 (859), entscheide.md, offen-ahsentinel.txt) – Frage H113
+ (Bericht messung-upload-1857 Punkt 2): Variante (i). Lockangebot bei "Rest 1" löst weiter keinen Treffer aus (bestehende Regel, Sn:PlanNext 4005–4010 + 4044 "nur
+ Lockangebote … kein Treffer"); NUR Diag-Text statt "kein Plan": "nur Lockangebot (Rest n)". Wenn ohne Kaufweg-Änderung möglich, im Sniper-Fenster bei dieser Lage
+ denselben Grund zeigen (dann versteht der Spieler das Pendel A5). Kaufweg, Plan-Rückgabe und Sn:PriceOK unverändert; Test mit Gegenprobe 859.
+ Variante (ii) (Lockangebot als Treffer kaufen) NICHT freigegeben: ändert, was eine Raste kauft = Kaufweg -> nur der Nutzer.
+
+WARTET AUF NUTZER (Supervisor 17.12. 19:43) – Vorschlag H112 (Bericht messung-upload-1857 Punkt 3): "solange ein kaufbarer Einzel-Treffer (Plan item, frisch ≤ 30 s)
+ im Fenster steht, keine Sniper-Suche". Belegt ist nur EIN Fall (18:16:19, 0,31 s nach eigener Suche). Der Vorschlag berührt den Entscheid 16.12. 19:36 ("Suchen bleibt
+ Aufgabe des Snipers … Suchen und Kaufen dürfen sich nicht blockieren") – er hält andere Ziele bis 30 s an. Abwägung gegen einen Nutzer-Entscheid -> nicht durch den
+ Supervisor. Empfehlung Supervisor: ja, mit Zeitlimit = RESULT_FRESH und nur für Einzel-Treffer, nach der Messung H122 (a). Bis dahin: H122 (a)+(b) wie beauftragt.
+
 AUSWERTUNG HATED-WOW-MCP-VERGLEICH (Supervisor 17.12. 17.12. 19:23) – Bericht berichte/Spieltest/2026-12-17-1930-hated-wow-mcp-vergleich.txt (externer Prüfer, 0.65.858).
  Ergebnis: alle 39 C_AuctionHouse-Funktionen (98 Aufrufe) gibt es in Forever, Argumente stimmen (3 Doku-Abweichungen = Blizzard ruft selbst so auf). Neue Befunde H126, H127.
  Nachgeprüft: Seller.lua 1531/1542 (858) werten nur ok/err von pcall aus; grep ConfirmPost/POST_WARNING/needsConfirmation im ganzen Addon: 0 Treffer ✓.

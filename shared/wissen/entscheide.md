@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 19:43 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS H113 Lockangebot bei Rest 1 -> Variante (i): bleibt ohne Treffer, nur Grund "nur Lockangebot (Rest n)" in Diag/Fenster; (ii) Lockangebot kaufen = Kaufweg -> nur der Nutzer. H112-Vorschlag (keine Sniper-Suche bei frischem Einzel-Treffer) WARTET AUF NUTZER (berührt Entscheid 16.12. 19:36). Einzelheiten: offen-ahsentinel.txt oben.
 - 19:22 Hated WoW MCP (0.10.1) fest als Nachschlagewerk für WoW-API-Fragen (Funktionen, Events, Signaturen, Blizzard-Code), nicht als automatische Prüfung; in der Cloud-Sitzung, kein Server, kein Node am PC. Gilt für alle Sitzungen (Supervisor 19:2x): shared/wissen/nachschlagewerk-wow-api.md, Hinweis in CLAUDE.md.
 
 - 18:27 WoW-MCP-Werkzeuge: nur Hated WoW MCP (Addon-Entwicklung) heute Abend am PC testen (Code vorher geprüft). Preis-Dienste (Forever AH, Umbral, wow-ah-mcp), Spieldaten- und Charakter-Werkzeuge NICHT verwenden.
