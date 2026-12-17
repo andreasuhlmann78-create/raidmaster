@@ -4,8 +4,7 @@ Bezug: auftraege/Discord/offen-discord.txt ABNAHME PLAN BOT-RUNNER1 (Supervisor 
 Plan: berichte/Discord/2026-12-05-2329-bot-runner1-plan.txt (Abschnitt M).
 
 VORAUSSETZUNG
-- Kommandozeile auf einem Rechner, der den Server per ssh erreicht, und der Schlüssel raidmaster_key (laut Nutzer auf dem Laptop unter
-  Documents/RaidMaster-Server/). Benutzer: ubuntu. Server-Adresse kennt der Nutzer (nicht ins Repo). sudo geht ohne Passwort (sudo -n).
+  (Zugang zum Server: kennt der Nutzer – nicht im Repo)
 - Am 05.12. 04:52 hatte die PC-Sitzung keinen Schlüssel und keine Kommandozeile (berichte/Supervisor/2026-12-05-0452-…). Fehlt das wieder:
   nichts versuchen, kurz melden; die Discord-Sitzung misst dann selbst, sobald der Laptop verbunden ist.
 

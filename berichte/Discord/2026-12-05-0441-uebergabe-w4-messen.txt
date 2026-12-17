@@ -26,8 +26,7 @@ das Zugriff hat". Die Discord-Sitzung erreicht den Server erst wieder am Montag 
 3. ZUGANG ZUM SERVER (Infomaniak-VPS, Bot unter /opt/raidmaster, Dienst "raidmaster")
 - Blizzard-Client-ID und -Geheimnis liegen NUR auf dem Server in /opt/raidmaster/config.json. Die Werkzeuge lesen sie selbst über
   blizzard_api_check.credentials(). config.json NIE öffnen, anzeigen oder ändern; Geheimnisse nie ausgeben.
-- SSH: Benutzer ubuntu, Schlüssel liegt auf dem Laptop des Nutzers in Documents/RaidMaster-Server/raidmaster_key (Adresse des Servers kennt
-  der Nutzer; nicht ins Repo schreiben). sudo geht ohne Passwort (sudo -n).
+  (Zugang zum Server: kennt der Nutzer – nicht im Repo)
 - Vorher prüfen, ob der Bot schon 1.5.204 hat: cat /opt/raidmaster/VERSION. Wenn nicht: Datei aus dem Repo nach /tmp kopieren (scp) und
   mit PYTHONPATH=/opt/raidmaster starten (so am 04.12. gemacht).
 

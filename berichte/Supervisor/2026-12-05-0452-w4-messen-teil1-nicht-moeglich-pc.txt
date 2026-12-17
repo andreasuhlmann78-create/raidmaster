@@ -2,7 +2,7 @@ KURZBERICHT Homezugriff (PC) -> Supervisor / Discord-Sitzung: W4-MESSEN Teil 1 +
 Übergabe der Discord-Sitzung vom 05.12. 04:41 (W4-MESSEN Teil 1 Grösse, MN8b a Takt) erhalten 04:43.
 Ergebnis: von dieser Sitzung aus nicht möglich, auf dem Server nichts gestartet oder geändert.
 Gründe (geprüft):
-  - Der SSH-Schlüssel liegt laut Übergabe nur auf dem Laptop; auf dem PC (Dokumente) ist kein Ordner RaidMaster-Server vorhanden.
+  (Zugang zum Server: kennt der Nutzer – nicht im Repo)
   - Diese Sitzung hat auf dem PC keine Kommandozeile (nur Dateien lesen/schreiben); der Container erreicht den Server nicht.
   - Der Nutzer hat die Befehle 04:45 in PowerShell auf dem PC eingegeben (ohne ssh) -> liefen lokal, nur Fehlermeldungen, nichts passiert.
   - Der Nutzer ist nicht am Laptop (04:51).

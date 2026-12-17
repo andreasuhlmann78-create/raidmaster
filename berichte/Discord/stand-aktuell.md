@@ -13,8 +13,7 @@
 
 ## Übergabe an den Nachfolger am PC
 - Repos: andreasuhlmann78-create/raidmaster (dieses; Bot in RaidMasterBot/, Berichte berichte/Discord/, Aufträge auftraege/Discord/).
-- Server-Zugang: ssh ubuntu@<Adresse kennt der Nutzer> mit Schlüssel raidmaster_key (Laptop: Documents/RaidMaster-Server/; am PC war "ssh
-  ubuntu@…" in PowerShell schon möglich). sudo ohne Passwort. /opt/raidmaster ist 750 -> immer sudo. Schlüssel/Tokens NIE auf Befehlszeilen.
+  (Zugang zum Server: kennt der Nutzer – nicht im Repo)
 - Wecker: Diese Sitzung hat KEINE eigenen Wecker/geplanten Aufgaben (Nutzung sparen). Nichts neu zu stellen. (Betreuung "Discord und Zenial"
   gehört zum Projekt Online-Präsenz, nicht hierher.)
 - Nächster Handgriff W4-FOREVER (auf dem Server, nur lesen):
