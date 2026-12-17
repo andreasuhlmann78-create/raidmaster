@@ -4,6 +4,32 @@ FREIGABE NUTZER 17.12. 06:05 – PLAN H114 (b) (Bericht 2026-12-17-0542-plan-h11
  Budget 5g, Schutz CheckHighMax/LimitWarn/PriceOK unverändert – die Warnung "Max über lohnt bis" kommt also weiter, wenn das günstigste Angebot darüber liegt).
  Verdacht im Plan (Ware: Menge leer -> heute 1000 statt Budget/Max) beim Bau belegen und mit Menge 20 lösen.
 
+PRÜFUNG 0.65.847–0.65.848 (Supervisor 17.12. 06:15, Sicherheits-Wecker) – 847 (H113 (a)+(b)+(c)) ANGENOMMEN MIT BEFUND H119 (NIEDRIG), 848 (H114 (a)) ANGENOMMEN.
+ Kaufweg in beiden unverändert.
+ Geprüft: Zip md5 847 ffd2848e = Bericht 0540, 848 19ec24e5 = Bericht 0605; 846 (a2d79f8c) aus announce/. addon_check 848 OK (kein FEHLER); 847 meldet nur "niedriger als
+  848" (Reihenfolge der Prüfung, kein Befund). Lua-Syntax Sniper 847/848, UI_Sniper 848, AHAnalyzerPro 848 mit lupa: OK.
+ cmp = Berichte: 847 nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE; 848 nur UI_Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+  Buy/Seller/Books/Watcher in beiden unverändert; Sniper.lua 848 = 847; Sn:PriceOK, Sn:Buy, Sn:Confirm, OnTriggerInner unberührt.
+ 847 Sniper.lua Zeile für Zeile: (a) ReadListings zählt rohe itemIDs je Antwort (auch fremde, vor dem Verwerfen) -> Sn.lastRaw; NoPlanWhy nur in der Diag-Zeile "Suche ohne
+  Treffer" (günstigste = l.price = echter Stückpreis Ware/Einzel, ≤ Max, davon l.pass == false, Remaining per pcall) ✓ nur Messung. (b) NoteGone in HitGone und
+  MeterEnd("weg") (idle/missed wie gezählt; ep.replaced -> hitSeen schon leer -> NoteGone kehrt zurück ✓); RestoreGone in MeterHit/HitCount nur bei gleicher Kennung, ≤ 600 s,
+  gleicher Tag, Zähler −1 nie unter 0, einmalig (goneHits wird geleert) ✓ -> danach SameOffer = true -> kein HitNew ✓. Chat: printedAt bleibt bei "weg", nur printedUnit
+  geleert -> dieselbe Kennung pr == id -> keine Zeile ✓; andere Kennung zum selben Preis -> sameLevel false -> Zeile ✓. Nach Kauf leert ForgetPrinted weiter beides ✓.
+  (c) HitDiag "kein Plan" ✓. Hinweis: kommt dieselbe Kennung erst nach > 600 s wieder, zählt sie als Treffer, aber ohne Chat-Zeile (printedAt bleibt) – passt zu
+  "Chat höchstens 1× je Angebot", kein Befund.
+ 848 UI_Sniper Zeile für Zeile: OnItemPicked je Feld: Addon-Wert des vorigen Items oder leer -> leeren, sonst keep; Filter: gleich Addon-Wert oder Grundzustand
+  (emptyFilterSig) -> zurücksetzen. FillRemembered füllt nur Felder ohne keep; noteAuto merkt behaltene Felder als KEPT (eigene Tabelle, nie gleich einem Feldwert) ✓.
+  Gleiches Item nochmals (af.id == itemID) -> keep aus nicht leeren Feldern -> alle drei belegt -> nichts überschrieben (H96 (a)) ✓. Ohne gemerkte Werte: return false,
+  autoFill nil -> nächster Wechsel nimmt keep aus nicht leeren Feldern ✓. Testfälle des Berichts nachvollzogen (Menge 7 bleibt, Max 3s/Budget 3s; ohne Werte Max/Budget leer;
+  Max 77c bleibt, Budget 3s) ✓. Ziel setzen weiter über CheckHighMax/LimitWarn ✓. H114 (b) (Freigabe 06:05) noch nicht gebaut – richtig, eigene Version.
+ Spieler-Notizen 847/848 EN/DE kurz, sinngleich, ohne Nummern/Namen ✓.
+H119 (NIEDRIG, aus 0.65.847, im Code belegt, nach H118) RASTEN GEHEN BEI "WIEDER DA" VERLOREN: MeterEnd (847 Sniper 3235) merkt hsGone = hitSeen[ep.key]; hs.presses enthält
+ die Rasten der LAUFENDEN Episode nicht (die stehen in ep.presses, Z. 4669; nur beim Pausieren 3178 kommen sie in hs.presses). RestoreGone setzt hitSeen = g.hs, MeterHit startet
+ die Episode mit prevPresses = hs.presses (3188). Folge: Treffer mit Raste -> "weg" (verpasst +1) -> dieselbe Kennung wieder (verpasst −1) -> wieder weg ohne neue Raste ->
+ pr = 0 -> "ohne Raste" +1 statt "verpasst". Auftrag: in MeterEnd vor NoteGone die Rasten der Episode in den gemerkten Stand übernehmen (presses = pr), Test mit Gegenprobe 847.
+ Nur Zähler, Kaufweg nicht ändern.
+ Spieltest: H113 und H114 (a) eingetragen. Reihenfolge für AHS: H115, H116, H117, H118, H119, dann H114 (b) (laut Bericht 849–851 bereit). Keine neuen Spieltest-Berichte /
+ CurseForge-Meldungen, keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT; CurseForge = 0.65.717 -> keine Spieler-Antworten. AHS still: nein (letzter Commit 06:05).
 PRÜFUNG 0.65.846 (Supervisor 17.12. 05:40, Wecker) – 846 (H112 (a)+(b) Messung, (c) belegt) ANGENOMMEN MIT BEFUND H118 (NIEDRIG). Kaufweg unverändert.
  Geprüft: Zip md5 846 a2d79f8c = Bericht 0524; 845 (4eb99b91) aus announce/. addon_check 846 OK (kein FEHLER); Lua-Syntax Sniper/Diag/AHAnalyzerPro mit lupa: OK.
  cmp = Bericht: nur Sniper.lua, Diag.lua (SNIPER-RASTEN in NODEV_ORDER), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Buy/Seller/Books/Watcher/UI unverändert.

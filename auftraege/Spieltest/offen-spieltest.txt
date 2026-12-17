@@ -1,5 +1,12 @@
 AKTUELL (17.12. 04:20): Runde 7 – berichte/Supervisor/2026-12-17-0420-spieltest-extern-runde7.md (0.65.844). Fasst alle NEU ZU TESTEN seit 0.65.811 zusammen. Ersetzt Runde 6.
 
+NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.847–0.65.848 (Supervisor 17.12. 06:15, Code geprüft):
+ H113 (0.65.847): Runde 7 A5 wiederholen – Ware-Ziel (z. B. Wollstoff) mit stehendem Angebot ≤ Max, Sniper ~3 Min. laufen lassen, nicht kaufen. Erwartet: Chat höchstens 1×
+  je Angebot ("Treffer: …" für dieselbe Menge/Preis nicht wiederholt), Treffer und "ohne Raste" steigen nicht bei jedem Verschwinden/Wiederkommen. Danach /reload + Upload:
+  SNIPER-TREFFER-Zeilen "Suche ohne Treffer" mit "Antwort Ware · itemIDs … · günstigste … · ≤ Max …" und ggf. "wieder da (dieselbe Kennung)".
+ H114 (a) (0.65.848): Runde 7 A7 wiederholen – Sniper-Formular: Item A mit gemerkten Werten wählen, Menge selbst tippen (z. B. 7), dann Item B mit gemerkten Werten wählen.
+  Erwartet: Menge 7 bleibt, Max und Budget von B (nicht von A). Item ohne gemerkte Werte: Max/Budget leer, Menge bleibt. Selbst getipptes Max bleibt beim Wechsel stehen.
+
 NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.846 (Supervisor 17.12. 05:40, Code geprüft):
  H112 (0.65.846, Messung): Runde 7 A1–A3 wiederholen (Ware/Einzel-Ziel, schnell drehen 0,3 s und langsam 1 s, je 5–10 Rasten), danach /reload + Upload.
   Im Protokoll müssen SNIPER-KAUF-Zeilen "· Gründe: …" haben und jede Serie ohne Kauf eine Zeile SNIPER-RASTEN; Summe der Gründe = Rasten der Zeile.
