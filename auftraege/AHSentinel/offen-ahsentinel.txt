@@ -1,3 +1,16 @@
+PRÜFUNG 0.65.845 (Supervisor 17.12. 05:14, Sicherheits-Wecker; Haupt-Wecker hatte 845 nicht geprüft) – 845 (H111 (a)+(b)) ANGENOMMEN. Kein Befund.
+ Geprüft: Zip md5 845 4eb99b91 = Bericht 0502; 844 (42286aeb) aus announce/. addon_check 845 OK (kein FEHLER); Lua-Syntax UI_Sniper.lua und AHAnalyzerPro.lua mit lupa: OK.
+ cmp = Bericht: nur UI_Sniper.lua (p:UpdateBuy), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher/DEBuy unverändert; Sn:PriceOK unberührt;
+  Kaufweg unverändert (nur Anzeige).
+ Diff gelesen (UI_Sniper 516–525): bh = Sn.btnHit.result nur bei Zustand buy/ask; zeigt die rechte Seite ihn nicht (shownR ~= bh) und noch kein Neuaufbau für diesen Treffer
+  (syncHit ~= bh) -> syncHit = bh, sofort p:Refresh (Wrapper setzt lastFull, ungedrosselt), return. Kein Kreislauf selbst nachvollzogen: Refresh ruft UpdateBuy(true) in
+  Z. 839, BEVOR shownR in Z. 882 gesetzt wird – dort ist shownR noch alt, aber syncHit == bh -> überspringt und setzt den Knopf normal; danach showR = buyR = btnHit.result
+  (Ziel vorhanden) -> shownR = bh ✓. Ziel gelöscht -> buyR nil, Seite zeigt anderes, syncHit verhindert Dauer-Neuaufbau ✓. Wechsel A->B->A erneut erkannt (syncHit = B) ✓.
+  Das return überspringt nur den Knopf-Teil, den der innere UpdateBuy(true) schon erledigt ✓. Leistung: ein voller Neuaufbau je Wechsel des vorderen Treffers (Ware ~1 je 3 s) ✓.
+ Ursache (Knopf-Takt 0,1 s via HitWaiting/PromoteHit vs. Drossel REFRESH_GAP 0,5 s) passt zum Code; H65-Sperre 0,5 s bleibt -> Raste kauft erst, wenn das Fenster das Item zeigt.
+ Tests laut Bericht: s845 PASS (12 Sprachen), Gegenprobe 844 FAIL, Sniper-Satz 254/254. Spieler-Notiz EN/DE kurz, sinngleich, ohne Nummern/Namen ✓.
+ Spieltest: H111 Wiederholung A4 eingetragen. Reihenfolge für AHS unverändert: H112, H113, H114, H115, dann H116, H117. Keine neuen Spieltest-Berichte / CurseForge-Meldungen
+ (0451 = Seite nicht erreichbar), keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT; CurseForge = 0.65.717 -> keine Spieler-Antworten. AHS still: nein (letzter Commit 05:02).
 AUSWERTUNG SPIELTEST RUNDE 7 (Supervisor 17.12. 04:45, Wecker) – 0.65.844, Bericht berichte/Spieltest/2026-12-17-0433-ahsentinel-0.65.844-runde7.txt, Upload 17.12. 04:31
  (Rechner 1, ohne Entwicklermodus) selbst gelesen. Keine neue AHS-Version seit 844 (geprüft 03:14). Gold geht auf (181g85s67 − 7×22c − 29c − 1c = 181g83s83, selbst nachgerechnet).
  BESTANDEN: H65/H93 ("nicht bereit"-Meldung 0×, Ware 2 Schritte), H83 (keine fremden Preise im Chat, Leinenstoff 18c->15c passend), H91 (Tippen ohne Spielfenster, ~15 Eingaben),

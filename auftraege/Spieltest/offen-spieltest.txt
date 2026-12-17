@@ -1,5 +1,9 @@
 AKTUELL (17.12. 04:20): Runde 7 – berichte/Supervisor/2026-12-17-0420-spieltest-extern-runde7.md (0.65.844). Fasst alle NEU ZU TESTEN seit 0.65.811 zusammen. Ersetzt Runde 6.
 
+NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.845 (Supervisor 17.12. 05:14, Code geprüft):
+ H111 (0.65.845): Runde 7 A4 wiederholen – 4 Ware-Ziele, Sniper an, ~2 Min. Bilder machen, sobald der vordere Treffer wechselt: Knopf-Text ("Preis anfragen (1x …)"/"Kaufen")
+  und rechte Seite müssen IMMER dasselbe Item nennen (0 von n Bildern abweichend). Ohne Kauf-Erlaubnis nichts kaufen; mit Erlaubnis: gekauftes Item = Item im Fenster.
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.844 (Supervisor 17.12. 03:14, Code geprüft):
  H110 (0.65.844, nur Messung): nichts zu tun – wie H109 nach dem Spielen Ausloggen bzw. /reload + Upload (MW-SPRUNG-SUMME, "Einzelzeilen" = Zahl der MW-SPRUNG-Zeilen).
 
