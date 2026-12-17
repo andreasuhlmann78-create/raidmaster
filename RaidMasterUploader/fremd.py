@@ -53,6 +53,7 @@ TOC_INTERFACE = "11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50504, 
 
 KOPF_RE = re.compile(r"^AHL1\|([a-z0-9/]+)\|(\d{9,11})\|(\d{1,7})$")
 ZAHL_RE = re.compile(r"^\d{0,15}$")
+ZEILE_FELDER = 9                    # Felder je Zeile, die gelesen werden (Item-ID + 8 Werte); mehr sind erlaubt (AHL-STALL1)
 
 
 def enabled(cfg: dict) -> bool:
@@ -105,13 +106,26 @@ def parse_table(body: bytes, now: float, kopf_markt: str = KOPF_MARKT) -> tuple[
     items: dict[int, tuple] = {}
     for i, row in enumerate(rows, 2):
         f = row.split(":")
-        if len(f) != 9 or not all(ZAHL_RE.match(x) for x in f) or not f[0]:
+        # AHL-STALL1: AHledger hängt seit 14.12.2026 ~18:30 UTC zwei Felder an (10 Kaufpreis, 11 Marktpreis; Doku: "nach Position lesen,
+        # weitere Felder ignorieren"). Mindestens ZEILE_FELDER Felder, jedes Feld Zahl oder leer; gelesen werden die ersten 9 wie bisher.
+        if len(f) < ZEILE_FELDER or not all(ZAHL_RE.match(x) for x in f) or not f[0]:
             raise ValueError(f"Zeile {i} ungültig")
         iid = int(f[0])
         if iid <= 0 or iid in items:
             raise ValueError(f"Zeile {i}: Item-ID {iid} ungültig oder doppelt")
-        items[iid] = tuple(int(x) if x != "" else None for x in f[1:])
+        items[iid] = tuple(int(x) if x != "" else None for x in f[1:ZEILE_FELDER])
     return stand, items
+
+
+def neun_felder(body: bytes) -> bytes:
+    """AHL-STALL1: Tabelle mit höchstens ZEILE_FELDER Feldern je Zeile, Kopf und Zeilenenden (\n oder \r\n) unverändert. So lesen Uploader bis 2.3.45
+    (genau 9 Felder) die geteilte Tabelle weiter. Nur für eine Tabelle, die parse_table bestanden hat."""
+    zeilen = body.split(b"\n")
+    for n in range(1, len(zeilen)):
+        z = zeilen[n]
+        cr = z.endswith(b"\r")
+        zeilen[n] = b":".join((z[:-1] if cr else z).split(b":")[:ZEILE_FELDER]) + (b"\r" if cr else b"")
+    return b"\n".join(zeilen)
 
 
 def retry_after(headers: dict, now: float) -> int:
@@ -932,7 +946,7 @@ class Fremd:
         self.s["eigen"] = int(now)
         res, h, body, stand, items = self._fetch(now, base.get("etag") if tsha2 else None)
         if res == "netz":                                 # AHledger hat nichts erhalten -> sofort freigeben, der nächste darf
-            sh.write(dict(base, fehl=int(now)), table_sha=tsha2)
+            sh.write(dict(base, fehl=int(now), abruf_ergebnis=self._ergebnis(), abruf_von=me), table_sha=tsha2)
             self.s["naechster"] = int(now + SHARE_RECHECK)   # bald nachsehen, ob ein anderer Rechner geteilt hat
             return res
         if res == "304" and tsha2:
@@ -947,13 +961,17 @@ class Fremd:
             return res
         if res != "ok":
             extra = {"nicht_vor": int(self.s["naechster"])} if res in ("429", "503") else {}
-            sh.write(dict(base, abruf=int(now), **extra), table_sha=tsha2)
+            sh.write(dict(base, abruf=int(now), abruf_ergebnis=self._ergebnis(), abruf_von=me, **extra), table_sha=tsha2)   # AHL-STALL1
             return res
         self._apply(body, stand, items, now, "selbst geholt", geholt=int(now))
         sh.write({"format": 1, "markt": MARKT, "stand": int(stand), "geholt": int(now), "abruf": int(now), "von": me,
                   "etag": header(h, "ETag"), "nennung": NENNUNG}, table=body)
         self.s["uebernommen"] = int(now)
         return "ok"
+
+    def _ergebnis(self) -> str:
+        """AHL-STALL1: Status des letzten eigenen Abrufs für den Vermerk (nur Gründe/Zahlen, nie Tabelleninhalt oder Schlüssel), höchstens 120 Zeichen."""
+        return str(self.s.get("status") or "-")[:120]
 
     # -- selbst holen (bis 2.3.34 der einzige Weg; ohne Daten-Repo weiterhin) -----------------------------------------------------
     def _tick_own(self, now: float) -> str:
@@ -1013,7 +1031,7 @@ class Fremd:
             self._done()
             self.log(f"Fremdpreise: Tabelle verworfen ({e}) – nichts geschrieben.")
             return "verworfen", h, b"", 0, {}
-        return "ok", h, body, stand, items
+        return "ok", h, neun_felder(body), stand, items           # AHL-STALL1: geteilt/abgelegt wie bisher mit 9 Feldern
 
     def _request(self, headers: dict, now: float):
         """UP-FREMD-DOH: zuerst der Namensdienst des Netzes; bricht die Verbindung ab, EINMAL über DoH (gleicher Abruf-Versuch, zählt

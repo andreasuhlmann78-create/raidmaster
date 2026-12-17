@@ -59,7 +59,10 @@ def verworfen_zaehlen(sh, res: str, now: float) -> dict:
             folge = int(meta["verworfen_folge"])
         folge += 1
         sh.write(dict(meta, verworfen_folge=folge, verworfen_zuletzt=int(now)), table_sha=tsha)
-    return {"folge": folge, "alter_s": int(now - geholt) if tsha and geholt else None}
+    stand = float(meta.get("stand") or 0)
+    return {"folge": folge, "alter_s": int(now - geholt) if tsha and geholt else None,
+            "stand_alter_s": int(now - stand) if tsha and stand else None,                    # AHL-STALL1: Alter der Daten selbst
+            "letzter": str(meta.get("abruf_ergebnis") or ""), "abruf": int(meta.get("abruf") or 0)}
 
 
 def ausgang(r: str, i: dict) -> tuple[int, list[str]]:
@@ -81,6 +84,13 @@ def ausgang(r: str, i: dict) -> tuple[int, list[str]]:
         ernst.append(f"AHledger-Lieferung {folge}× in Folge verworfen – Preisquelle weg")
     if alter is not None and alter > ALT_ROT:
         ernst.append(f"letzte gute AHledger-Tabelle {alter / 3600:.1f} Std. alt (Grenze {ALT_ROT // 3600} Std.)")
+    st_alter = a.get("stand_alter_s")
+    if st_alter is not None and st_alter > ALT_ROT and not (alter is not None and alter > ALT_ROT):
+        ernst.append(f"Horde-Tabelle: Daten von AHledger {st_alter / 3600:.1f} Std. alt (Grenze {ALT_ROT // 3600} Std.)")
+    if i.get("gehirn") == "abgelaufen":
+        ernst.append("Gehirn: AHledger-Tabelle zu alt – Parameter wären schon abgelaufen, nichts ins Spiel gelegt")
+    if ernst and a.get("letzter"):
+        ernst.append(f"letzter Abruf {time.strftime('%d.%m. %H:%M', time.gmtime(a.get('abruf') or 0))} UTC: {a['letzter']}")
     zeilen = [f"::error::{e}" for e in ernst]
     if r == "verworfen" and folge < VERWORFEN_ROT:
         zeilen.append(f"::warning::AHledger-Lieferung verworfen ({folge}× in Folge, rot ab {VERWORFEN_ROT}×)"
@@ -134,6 +144,10 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
         res = "fehler"
     s = st.get("fremd") or {}
     log(f"AHledger zentral: Ergebnis {res}; Status {s.get('status') or '-'}; Items {s.get('items') or '-'}; Weg {s.get('weg') or '-'}")
+    ahl = info.get("ahl") or {}
+    if res == "wartet" and ahl.get("letzter"):                # AHL-STALL1: warum gewartet wird und was der letzte Abruf ergab (ohne Schlüssel)
+        log(f"AHledger zentral: letzter Abruf {time.strftime('%d.%m. %H:%M', time.gmtime(ahl.get('abruf') or 0))} UTC – {ahl['letzter']}; "
+            f"Tabelle {(ahl.get('alter_s') or 0) / 3600:.1f} Std. alt.")
     for line in lines:                                # nur Zählwerte/Gründe, nie Tabelleninhalt
         log(line.split(" Abgleich:")[0])
     sichern()                                         # eigener neuer Stand (bei 304/aktuell: nichts Neues -> nichts geschrieben)

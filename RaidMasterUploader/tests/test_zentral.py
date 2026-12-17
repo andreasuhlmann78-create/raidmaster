@@ -220,8 +220,8 @@ class Zentral(unittest.TestCase):
         for k in range(7):
             self.clock[0] += 3600
             codes.append(self.haupt())
-        self.assertEqual(codes, [0, 0, 0, 0, 0, 0, 1])                      # genau 6 Std. grün, 7 Std. rot
-        self.assertEqual(self.zeilen("error"), ["::error::letzte gute AHledger-Tabelle 7.0 Std. alt (Grenze 6 Std.)"])
+        self.assertEqual(codes, [0, 0, 0, 0, 0, 1, 1])                      # AHL-STALL1: Daten (Stand T0 − 60 s) 6 Std. + 60 s alt -> rot
+        self.assertEqual(self.zeilen("error")[0], "::error::letzte gute AHledger-Tabelle 7.0 Std. alt (Grenze 6 Std.)")
 
     def test_401_rot(self):
         self.net.__class__ = type("Gesperrt", (AHledger,), {"__call__": lambda s, u, h: (s.calls.append((s.clock[0], h)) or (401, {}, b""))})
