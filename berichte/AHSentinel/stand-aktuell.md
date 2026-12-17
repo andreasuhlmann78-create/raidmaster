@@ -1,6 +1,6 @@
-# Stand 17.12.2026 02:22 · Version 0.65.841 veröffentlicht (H104 Messung, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 02:28 · Version 0.65.842 veröffentlicht (H109, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 838–841 zur Prüfung. Frage H92 V2 offen (Salvager vs. E1). H106 WARTET AUF NUTZER. Danach H94 (nach H89 (3)); H85 1+2, H89 (3), H104 Auswertung nach Upload.
+- 841/842 zur Prüfung. Nächste: H92 V2 (e) Variante A (Zusatzangabe Salvager, nur Stufe 61); H106 WARTET AUF NUTZER; H94 nach H89 (3); Auswertungen nach Upload.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
