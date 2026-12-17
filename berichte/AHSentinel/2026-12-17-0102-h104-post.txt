@@ -1,0 +1,11 @@
+AHSentinel 0.65.836 – H104 VERKAUF IN DER ERSTEN STUNDE ZÄHLT (POST-ABZUG) – umgesetzt, zur Prüfung
+Zeit 01:02 (Europe/Zurich, 2026-12-17). Auf 0.65.835 aufgebaut. Zip md5 ff80ab40. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 835: Ledger.lua (Le:SellChanceByHours Paarung), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE.
+BEFUND RICHTIG: Le:SaleTime zieht bei src "mail" 1 Std. ab (Schätzung, nicht gemessen – Verdacht bleibt, H104 Messung offen); mit p.t ≤ st fiel ein früher Verkauf weg.
+ÄNDERUNG: Verkaufszeit als Fenster [lo, hi]: hi = Eingang der Buchung (sl.t, der Verkauf war spätestens dann), lo = SaleTime (frühestens). Passt eine Einstellung, wenn das Fenster
+ ihre Laufzeit schneidet: p.t ≤ hi UND lo ≤ p.t + hours × 3600 + SALE_TOL_S. Damit ist die Schätzung der Post-Verzögerung für die Untergrenze egal; der Fall H100 bleibt richtig.
+ SellSpeed unverändert.
+TESTS: s836_chance_post_frueh (Einstellung 0:00 2 Std., Post 0:32 -> 1/1) 836 PASS, Gegenprobe 835 FAIL (0/1). s832 und s828 auf 836 PASS. 12 Sprachen 12/12.
+ Verkaufen-/Serie-Szenarien + s42 + s827/s828/s832/s836 + smoke_all: 119/119 BESTANDEN.
+Messauftrag H104 offen (Post-Verzögerung in Forever messen: Zeit zwischen "Käufer gefunden" und Rechnung) – Vorschlag: NODEV-Zeile beim Lesen der Rechnung, nach Freigabe.
+Nächste: H92 V1 (frei 00:19).
