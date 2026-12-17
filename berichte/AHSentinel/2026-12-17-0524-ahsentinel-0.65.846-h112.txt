@@ -1,0 +1,36 @@
+AHSentinel 0.65.846 – H112 (a)+(b) MESSUNG JEDE RASTE MIT GRUND, (c) BELEGT – umgesetzt, zur Prüfung
+Zeit 05:24 (Europe/Zurich, 2026-12-17). Auf 0.65.845 aufgebaut. Zip md5 a2d79f8c. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 845: Sniper.lua (OnTrigger/OnTriggerInner, NoteNotch, RastenWhyText, RastenEnd, NoteLastRequest, MeterEnd, EndEpisode, SNIPER-KAUF-Zeile),
+ Diag.lua (SNIPER-RASTEN in NODEV_ORDER), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kaufweg, Sn:PriceOK, Drossel, Suchen unverändert (nur Messung).
+
+(a) MESSUNG OHNE LÜCKE: OnTriggerInner setzt an JEDEM Ausgang einen Grund (Sn.nWhy): gesendet, bestätigt, abgelehnt (Buy/Confirm ohne Erfolg), nicht bereit,
+ gedrosselt, Kauf offen, Kauf läuft, Treffer gewechselt, Item-Sperre, lädt, Ziel erfüllt, kein Treffer, Budget, anderes Ziel, nur Knopf, AH zu, Wächter.
+ Sn:NoteNotch zählt ihn im Zähler seit dem letzten Kauf (pressMeter). SNIPER-KAUF hängt "· Gründe: …" an (Summe = "seit letztem Kauf: Rasten n").
+ Neue Zeile SNIPER-RASTEN (ohne Entwicklermodus): 2 s ohne Raste und kein Kauf offen -> "n Rasten seit der letzten Zeile SNIPER-KAUF in x s · bestätigte Käufe
+ ohne eigene Zeile k · Gründe: …". Jede Raste steht damit in genau einer Zeile. "Käufe ohne eigene Zeile": SNIPER-KAUF gibt es je Treffer (MeterEnd); ein zweiter
+ Kauf im selben Treffer bzw. ohne Treffer-Messung (EndEpisode ohne b.ep) bekam bisher KEINE Zeile – jetzt mitgezählt.
+(b) URSACHE "NICHT BEREIT": je solche Raste "Suche/Kauf/Anfrage" = Sekunden seit der letzten eigenen Sniper-Suche, dem letzten eigenen Kauf (NoteLastRequest je Art)
+ und der letzten Anfrage überhaupt (A.pace.last, alle Teile), höchstens 10 je Zeile.
+ Was schon belegt ist (Upload 05:01, SERVER-BEREIT 16.12. 19:52–19:54, 10 Zeilen): 9 von 10 "vorher Sniper-Kauf vor 0,3–0,5 s", letzte Anfrage (Suche) vor 1,3–4,7 s;
+ Server bereit nach 0,4–3,0 s. -> In diesen Fällen belegte der KAUF selbst die Drossel, keine Hintergrund-Suche. Nur 19:53:24 "vorher Sniper-Suche vor 0,2 s".
+ Die Messung des Runde-7-Musters (17.12.) fehlt: SERVER-BEREIT schreibt erst ab 2 "nicht bereit" in Folge (NoteReadyWait) – die neuen Zeilen schliessen die Lücke.
+ Verdacht, zu messen: A2 (nicht bereit nach 1,115 s) – Drossel nach dem Kauf länger als 1 s oder eine Suche dazwischen; 17.12. zeigen SNIPER-KAUF-Zeilen mit
+ "Treffer->1. Raste 0.05 s" zwischen zwei Gürtel-Käufen eine neue Suche zwischen den Rasten (im Nachbau sucht der Sniper zwischen den Rasten NICHT, s. u.).
+(c) H89 (2) "Raste merken und ausführen, sobald bereit": GEHT NICHT (wie Bericht 0.65.816): Forever blockt Kauf und Reservierung ohne Tastendruck/Mausrad
+ (ADDON_ACTION_BLOCKED, Sn:AutoReserveBlocked "if A:IsForever() then return true end"); ein Kauf aus Zeitgeber/Ereignis ist kein Hardware-Ereignis.
+ Sollwert "5 Rasten à 0,3 s -> 4 Käufe" ist bei der gemessenen Drossel nach einem Kauf (> 0,43 s: A1 "nicht bereit" bei 0,424/0,429 s) nicht erreichbar:
+ Käufe nur bei 0,0 / 0,6 / 1,2 s = 3 (Rasten 2 und 4 fallen in die Drossel) – genau das Muster von A1 (5 Rasten, 3 Käufe, 2× nicht bereit). 4 Käufe gingen nur, wenn
+ die Drossel nach einem Kauf ≤ 0,3 s wäre. "3 Rasten à 1 s -> 3 Käufe" geht, solange die Drossel < 1 s ist und nichts sucht – im Nachbau erfüllt.
+ Hintergrund-Suche während des Drehens: schon gesperrt (Einzel-Auktion: RASTE_KEEP_S 2,5 s nach jeder Raste; Kauf offen: CanSearch "Kauf wartet auf Antwort";
+ nach "nicht bereit": NR_SEARCH_HOLD_S 3 s). Ware (Warenkauf) nicht geändert (H93: Ware-Treffer brauchen Auffrischung alle 3 s) – erst nach Messung (b).
+ Keine Meldung "nicht bereit" je Raste (Runde 7 H65/H93: 0 Meldungen = bestanden) – der Grund steht jetzt im Protokoll.
+
+TESTS: s846_rasten_gruende (Forever-Nachbau: Server nach jedem Kauf 0,5 s nicht bereit; 10 Rasten à 0,3 s, Ziel 3 Stück): 3 gekauft, Rasten aller Zeilen = 10, je Zeile
+ Summe der Gründe = Rasten, "nicht bereit" mit "seit Kauf 0.30", "Ziel erfüllt", SNIPER-RASTEN ohne Entwicklermodus. 846 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12),
+ Gegenprobe 845 FAIL 8 (keine Gründe, keine SNIPER-RASTEN). Nachbau-Zeile 846: "9 Rasten seit der letzten Zeile SNIPER-KAUF in 2.4 s · bestätigte Käufe ohne eigene
+ Zeile 2 · Gründe: gesendet 2, nicht bereit 2, Ziel erfüllt 5 · nicht bereit seit Suche/Kauf/Anfrage (s): 2.70/0.30/2.70 3.30/0.30/3.30".
+ s846_rasten_takt (Beleg (c), Verhalten unverändert -> 845 und 846 PASS): 3 Rasten à 1 s -> 3 Käufe, 0 Suchen, 0 nicht bereit; 5 Rasten à 0,3 s -> 3 Käufe,
+ 2 nicht bereit, 0 Suchen. 12 Sprachen 12/12, ohne UI_REAL PASS.
+ Ganzer Sniper-Satz (snall00/01/02, 256 inkl. s42, s511, s815, s845, s846): 88 + 82 + 86 = 256 BESTANDEN; Paar s271d a/b 2/2.
+Aufrufer: Sn:OnTrigger <- Mausrad/Tasten-Bindung, Kaufknopf (UI_Sniper), Testroutine; RastenEnd <- C_Timer nach jeder Raste; MeterEnd/EndEpisode wie bisher.
+Nächster Punkt: H113.
