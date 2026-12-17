@@ -1,3 +1,7 @@
+ZUGANG ZUM BOT-SERVER (Nutzer 17.12. 20:05: "die Sitzung soll ihn benützen"): Die Discord-Sitzung benutzt den SSH-Schlüssel raidmaster_key des Nutzers –
+ vom Rechner des Nutzers aus (Ordner Documents/RaidMaster-Server, mit der Sitzung verbinden; nach dem Wechsel auf dem PC). Schlüssel NIE ins Repo, nie anzeigen,
+ nie in Berichte; nur über die Verbindung zum Rechner nutzen. Blizzard-Schlüssel bleiben auf dem Server (config.json nie öffnen).
+
 AUFTRAG W4-FOREVER-MESSEN (MITTEL, Supervisor 17.12. 17.12. 19:56 – NUR messen, nichts ausliefern; im Rahmen "W4 ja" 16.12. 04:39)
  Anlass: Messung 05.12. ergab "WoW Forever: kein Namespace" (berichte/Discord/2026-12-05-0441-uebergabe-w4-messen.txt) – W4 deckt darum nur Retail/Progression ab.
  Seither schreiben mehrere Seiten (conquestcapped.com: "Blizzard publishes a snapshot of every WoW Forever Auction House each hour"; Dienste Umbral Market,
