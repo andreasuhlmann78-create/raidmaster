@@ -1,6 +1,6 @@
-# Stand 17.12.2026 07:39 · Version 0.65.856 veröffentlicht (H85 Schritt 0, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 11:47 · Version 0.65.857 veröffentlicht (W4 Stufe 1, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- Runde 7 fertig, 845–855 angenommen. 856 H85 Schritt 0 zur Prüfung. Danach warten auf Upload (H85 Nachtrag 1+2, H89 (3), H94, H95, H104, H88 a/b), Nutzer (H106).
+- Masterplan (Nutzer 09:12): Inventur 17.12. abgelegt; W4-BAU Stufe (1) = 0.65.857 zur Prüfung. (2)/(3) bei Prüf-Sitzung/Discord-Projekt. Sonst wartet alles auf Upload/Nutzer.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
