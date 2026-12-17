@@ -1,0 +1,11 @@
+AHSentinel 0.65.843 – H92 V2 (e) VARIANTE A: SALVAGER NUR ALS ZUSATZZEILE – umgesetzt, zur Prüfung (Freigabe 02:15)
+Zeit 02:35 (Europe/Zurich, 2026-12-17). Auf 0.65.842 aufgebaut. Zip md5 b3c5979b. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 842: UI_Buy.lua (deTable tooltipLines), 10 Locale-Dateien (1 Text), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE.
+ÄNDERUNG: Tooltip einer Zeile der Entzauber-Liste: "mit Salvager: Gewinn ±x (gemessen n = …) – Kaufgrenze ohne Buff" = D:BuffValue (Disenchant 2066, Messung MIT Buff je Gruppe)
+ − Preis, NUR wenn n ≥ D.BAND_MIN (10) – "wo belegt" (z. B. Stufe 61, 73 Fälle). Kaufgrenze, "lohnt bis", Sammelkauf, Sortierung unverändert (E1/K1). Gleiche Messung wie die
+ vorhandene Tooltip-Zeile "mit Salvager: Wert …" (Tooltip.lua 2112–2116).
+ (c) laut Freigabe keine Änderung.
+ Unterwegs gefunden (vor dem Release): pcall(function() return D and D.BuffValue and D:BuffValue(id) end) gibt nur EINEN Wert zurück (and-Kette) -> n fehlte; jetzt direkter pcall.
+TESTS: s843_salvager_zusatz (n = 73 -> Zeile; n = 5 -> keine; lohnt bis gleich) 843 PASS 6/6, Gegenprobe 842 FAIL 1. 12 Sprachen 12/12.
+ Entzauber-Einkauf (35) + s837/s838/s843 + buytests + smoke_all + s42: 96/96 BESTANDEN.
+H92 damit umgesetzt (V1 837/838, V2 843). Offen: H106 (Sortierung) WARTET AUF NUTZER.
