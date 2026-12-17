@@ -1,3 +1,11 @@
+GEHIRN-SPEICHER1 (HÖCHSTE STUFE, Supervisor 17.12. 09:20) PIN d24a7344 (GEHIRN-GEDAECHTNIS1) BRICHT DEN JOB: Läufe 06:16, 07:16, 07:37 UTC (Runner "stunde") enden mit
+ "Killed … zentral.py", exit 137 (Speicher) – damit wieder KEINE neue AHledger-Tabelle und kein Gehirn. Supervisor hat den Pin auf den Rückweg d77e7444 zurückgesetzt (09:20).
+ Der Nachbau im Bericht (330 MB, Verdacht 0,6 GB bei 14 Tagen) hat den echten Speicher im Job nicht getroffen. Auftrag: (1) Speicher des ganzen zentral.py-Laufs mit 33 Runden
+ messen (Spitze, /usr/bin/time -v, im selben Ablauf wie der Job) und gegen den Runner-Speicher setzen (Runner-Grenze belegen); (2) messen() bzw. Journal speichersparend machen
+ (Runden einzeln/streamend lesen, nur benötigte Felder, gz je Runde, Speicher freigeben) ODER Gehirn als eigener Schritt/Prozess mit Grenze; Ziel Spitze ≤ 50 % des Runners;
+ (3) zentral.py: ein Speicher-Abbruch im Gehirn darf die AHledger-Tabelle nie verhindern (Tabelle zuerst ablegen, Gehirn danach getrennt); (4) Test mit Speicher-Grenze (ulimit)
+ + Gegenprobe d24a7344. Sicherungszweige bleiben. Bericht, dann Supervisor-Pin.
+
 ENTSCHEID NUTZER 17.12. 06:05 – WAECHTER-STILL1: Variante A. Auftrag WAECHTER-A1 (MITTEL): Regel E für Grenzen über 0,50 auf GESAMTGEWINN in der Prüfmenge umstellen
  (besser UND Anteil "ja" nicht schlechter UND die zusätzlichen Käufe einzeln im Mittel ≥ Mindestgewinn mit Sicherheitsmarge), dazu ein Limit für gebundenes Gold (je Band oder
  gesamt, Vorschlag mit Zahlen) und die rollende Prüfmenge neben V1. ZUERST NUR MESSUNG (Kandidat, Testumgebung) – nichts ins Spiel ohne Abnahme Supervisor UND Okay des Nutzers.
