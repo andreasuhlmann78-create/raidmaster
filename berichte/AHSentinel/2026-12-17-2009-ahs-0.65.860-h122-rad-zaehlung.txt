@@ -1,0 +1,28 @@
+AHSentinel 0.65.860 – H122 (a) RAD-EREIGNISSE ZÄHLEN + (b) BELEG (NUR MESSUNG) – umgesetzt, zur Prüfung
+Zeit 20:09 (Europe/Zurich, 2026-12-17). Auf 0.65.859 aufgebaut. Zip md5 4662679f. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 859: nur Sniper.lua, AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE. Buy/Seller/Books/Watcher/UI_Sniper unverändert.
+ Kaufweg und Sn:PriceOK unverändert (nur Zähler und Text).
+
+(a) ZÄHLUNG AM FRÜHESTEN PUNKT (Sniper.lua):
+ - Bindung: MakeTrigger OnClick (Auslöser-Knöpfe der Override-Bindung, Maus nicht über einem Fenster) -> Sn:NoteRadEvent("bindung"), VOR OnTrigger und jeder Prüfung.
+ - Fenster: Sn:WheelBuy (Aufrufer UI_Main 2628 und 3566, OnMouseWheel der Addon-/AH-Fenster) -> Sn:NoteRadEvent("fenster") als erste Zeile, nur wenn der Sniper an
+   und das AH offen ist (sonst ist es normales Blättern). Jeder frühe Ausgang VOR der Raste wird mit Grund gezählt (Sn:NoteRadDrop): "nur Knopf",
+   "kein Treffer wartet (Fenster blättert)", "andere Taste", "Wächter-Treffer".
+ - Text Sn:RadText: " · Rad-Ereignisse n (Bindung a, Fenster b) · davon vor der Raste verworfen c: Grund n" – in SNIPER-KAUF und SNIPER-RASTEN direkt VOR " · Gründe:"
+   (Gründe bleibt am Zeilenende; s846 summiert alles hinter "Gründe:"). Je Zeile ab der letzten Zeile (Zähler danach neu).
+ - Ereignisse ganz ohne Raste (alle vorher verworfen): Sn:RadFlush schreibt nach RASTEN_END_S eine eigene Zeile "SNIPER-RASTEN 0 Rasten · Rad-Ereignisse …".
+ - Grenze (ehrlich): Drehen über Fenstern, die das Rad selbst verbrauchen (Listen blättern), erreicht das Addon nie – das ist nicht zählbar.
+(b) BELEG 18:16:19 (Upload 18:57, Diag-Zeilen 237 und 270):
+ - SNIPER-KAUF 18:16:19 "nicht bereit seit Suche/Kauf/Anfrage (s): 0.31/27.75/0.31": letzte eigene Sniper-Suche 0,31 s vor der Raste; die letzte Anfrage ALLER Teile
+   (A.pace.last, A:NoteQuery) ebenfalls 0,31 s -> dieselbe Anfrage: es war die EIGENE Sniper-Suche (Sn:NoteLastRequest("Suche") steht direkt neben A:NoteQuery in
+   StartItemStage 2121, StartNameStage 2159, Sn:Search 2206). Kein anderer Teil hat danach angefragt.
+ - Warum sucht der Sniper bei angezeigtem Treffer: Sn:TickInner 5259–5287 (859): bei HitWaiting nur Halt h2 = HIT_HOLD 3 s (neuer Treffer) bzw. HIT_HOLD_REPEAT 1,5 s
+   (gleicher Treffer, Entscheid Nutzer 28.11. AHS-SN-ROT1); danach fällt der Takt durch und sucht wieder. Der Treffer stand seit 5,05 s ("Treffer->1. Raste 5.05 s") ->
+   Halt abgelaufen -> eigene Suche -> die Raste 0,31 s später fand die Drossel belegt. Das ist die Ursache. Abhilfe = H122 (c) (Entscheid Nutzer 19:53/19:54), nächste Version.
+ - Hinweis zur Zeile SERVER-BEREIT 18:16:19 "vorher Sniper-Kauf vor 0.4 s": diese Angabe gehört zum ANFANG der Folge (18:15:50,8; NR_RUN_GAP 30 s fasst beide
+   "nicht bereit" 26,7 s auseinander zu einer Folge), nicht zur Raste 18:16:17,5. Massgeblich ist die SNIPER-KAUF-Zeile oben.
+TESTS: s860_rad_ereignisse (3 Bindung-Klicks -> Summe Bindung 3 über die Zeilen; 2 Rad-Ereignisse über dem Fenster ohne Treffer -> Zeile "0 Rasten … verworfen 2: kein
+ Treffer wartet (Fenster blättert) 2"): 860 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 859 FAIL 2. Ganzer Sniper-Satz snall00/01/02 + Paar s271d a/b: 262/262 PASS.
+AUFLAGE 859 (Quellen nachreichen): Code und Test 859 stehen seit 19:37/19:38 auf origin/main von ahanalyzerpro (0e74bfe Test s859_mw_sprung_beidseitig, da24824
+ AHAnalyzerPro.lua mit "cur >= ref / self.MV_JUMP_NOW_F"); beim Abruf 19:43 vermutlich noch nicht geholt. 860 ebenso dort.
+NÄCHSTE: 861 H122 (c) Such-Pause während des Drehens (Entscheid Nutzer 19:53, Präzisierung 19:54), dann H123 (gebaut, wartet), H124, H125 (2), H113 (i), H128, H126 (a), H129, H130, H127.
