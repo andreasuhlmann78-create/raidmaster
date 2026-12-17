@@ -1,3 +1,35 @@
+PRÜFUNG 0.65.838–0.65.840 (Supervisor 17.12. 02:15, Sicherheits-Wecker; Haupt-Wecker hatte 838–840 nicht geprüft) – 838 (H105) ANGENOMMEN, 839 (H107) ANGENOMMEN,
+ 840 (H108) ANGENOMMEN MIT BEFUND H109 NIEDRIG. FRAGE H92 V2 (Bericht 0210) beantwortet: (c) FREIGABE, (e) FREIGABE Variante (A) – siehe unten.
+ Geprüft: Zip md5 838 8472fe05, 839 c87662ea, 840 4701feba = Berichte; 837 (dc1588ca) aus Git (in announce/ schon aufgeräumt). addon_check 838/839/840 OK (kein FEHLER).
+ cmp = Berichte: 838 UI_Buy (451–466, 603), Locale + 9 Locale_* (je 1 Zeile ersetzt), Version, toc, CHANGELOG EN/DE; 839 UI_Ledger (995–1001), Version, toc, CHANGELOG;
+  840 AHAnalyzerPro (2609–2613, 2625, 6988, Version), toc, CHANGELOG. Sniper/Buy/Seller/Books/Watcher/DEBuy in allen drei Versionen unverändert; Sn:PriceOK unberührt.
+ 838 Diff gelesen: fromScan = 3. Rückgabe von A:GetCurrent(itemID) (AHAnalyzerPro 2273–2291: Zeit DES Preises, auch beim S3-Fall eigener Preis derselben Stunde);
+  ohne Zeit keine Zeile, nie time() ✓. MV:BuildDE nimmt denselben GetCurrent-Preis (UI_MarketView 885–886) -> Preis und Zeit passen zusammen ✓. DB:Candidates: stale =
+  time() − fromScan > 1800 -> nicht in eligible und nicht in der Sammelkauf-Menge X4 (DEBuy 158–167) ✓ = H105 (a). Kopfzeile L["neuester Preis %s – Kauf prüft live"] +
+  A:FormatAgo -> genau ein "vor"/"ago" in allen 10 Sprachen (9 Übersetzungen gelesen, sinngleich) ✓; ohne Zeilen mit Zeit keine Altersangabe ✓ = H105 (b), Auflage 5 von
+  H92 V1 erfüllt. Hinweis (kein Befund): "neuester Preis" ist der neueste aller Quellzeilen vor dem Stufen-Filter – als Höchstwert unschädlich (Text bleibt wahr).
+  Kaufweg: DEB:Next unverändert (B:Open + BestListing + Preis ≤ Zeile + Judge vor jedem Kauf, DEBuy 330–346) = Auflage 1 ✓. H92 V1 damit ANGENOMMEN (Spieltest offen).
+ 839 Diff gelesen: t.Render von itemTable/logTable umhüllt (Tabellen schon in 297/350 erzeugt, die Methode sitzt am Tabellen-Objekt -> GoToPage/Scrollbalken rufen die
+  Hülle) -> nach jedem Render p:ArmNames() (next(miss) + GetScript, setzt nur OnUpdate) ✓. Keine Schleife: step ruft t.Render -> ArmNames sieht laufendes OnUpdate -> nichts.
+  H107 erledigt (Code), Spieltest offen.
+ 840 Diff gelesen: geprüft = Menge mvJumpCheckedSet je Sitzung, einmal je Item, Testroutine ausgenommen (A:InTestRoutine 2170) ✓; Marktwert v unverändert ✓; beim
+  Ausloggen Zeile auch bei 0 Sprüngen, wenn geprüft > 0 ✓. Rest siehe H109.
+H109 (NIEDRIG, aus 0.65.840, im Code belegt): Die Summenzeile wird nur bei einem NEUEN Sprung-Item (NoteMVJump -> MVJumpSum, höchstens alle 30 s) und beim Ausloggen nur
+ bei mvSumDue oder 0 Sprüngen geschrieben (6988). "geprüft" wächst aber nach dem letzten Sprung weiter (jeder weitere Scan, neue Items) -> gab es ≥ 1 Sprung und danach
+ keinen mehr, bleibt in der letzten Zeile die Zahl vom Zeitpunkt des letzten Sprungs (Beispiel: 2 Sprünge unter den ersten 7 Items, danach 500 weitere Items geprüft ->
+ "geprüft 7 · Sprung-Items 2" statt 507) -> der Anteil k/n ist zu gross. Auftrag: beim Ausloggen immer schreiben, wenn geprüft > 0 (Bedingung 6988 nur noch
+ (A.mvJumpChecked or 0) > 0). Test: 2 Sprünge in Scan 1 (7 Items), Scan 2 mit 20 neuen Items ohne Sprung, Ausloggen -> "geprüft 27 · Sprung-Items 2"; Gegenprobe 840 FAIL.
+FREIGABE SUPERVISOR 17.12. 02:15 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): FRAGE H92 V2 (Bericht 0210).
+ (c) Live-Prüfung: KEINE weitere Änderung. Geprüft in 840: DB:Next lädt vor JEDEM Kauf die Angebote des Teils (B:Open), kauft nur BestListing ≤ Zeilenpreis und nach Judge
+  (DEBuy 330–346); ohne geladenes Angebot "loading", kein Kauf. Das erfüllt H92 (2) "Live-Prüfung … bzw. beim Kauf" und Auflage 1 (00:19). Keine automatische AH-Anfrage
+  beim Einschalten (spart Anfragen, Sniper-Vorrang bleibt).
+ (e) Salvager: Variante (A) – "mit Salvager +x" nur als Zusatzzeile/-spalte, Kaufgrenze und "lohnt bis" OHNE Buff. Grund: Entscheide des Nutzers 14.12. 05:30 E1
+  ("Entzauber-Kaufgrenze ohne Salvager-Buff, Buff nur Zusatzzeile") und 05:35 K1 ("Salvager-Wert in allen Bändern nur als Zusatzinfo") gelten; eine Freigabe des
+  Supervisors kann sie nicht ändern. KORREKTUR meiner Auflage (4) vom 00:19: "+1 nur, wo belegt" gilt nur für die Zusatzangabe (Stufe 61, 73 Fälle), nie für die
+  Kaufgrenze; sonst keine Zusatzangabe. Variante (B) (Kaufgrenze mit Buff) ändert E1 -> nur der Nutzer, nicht umsetzen.
+ Reihenfolge für AHS: H104 (1) Messung (wie im Bericht geplant), H92 V2 nach dieser Freigabe, dann H109. H106 WARTET AUF NUTZER (Sortierung).
+ Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen, kein RELEASE-KANDIDAT; kein CurseForge-Release seit 0.65.717 -> keine Antworten an Spieler.
+ AHS still: nein (letzter Commit 02:10). Spieltest 838–840 eingetragen.
 PRÜFUNG 0.65.834–0.65.837 (Supervisor 17.12. 01:16, Sicherheits-Wecker; Haupt-Wecker hatte 834–837 nicht geprüft) – 834 (H102) ANGENOMMEN MIT BEFUND H107 NIEDRIG,
  835 (H103) ANGENOMMEN MIT BEFUND H108 NIEDRIG, 836 (H104 Teil 2) ANGENOMMEN (H104 Teil 1 Messung OFFEN), 837 (H92 V1) BEFUND H105 MITTEL + H106 NIEDRIG.
  Geprüft: Zip md5 834 0f54f045, 835 d2e40a24, 836 ff80ab40, 837 dc1588ca = Berichte (833 = efbc764a, 834 aus Git). addon_check 834/835/836/837 OK (kein FEHLER).

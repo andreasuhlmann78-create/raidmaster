@@ -1,3 +1,9 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.838–0.65.840 (Supervisor 17.12. 02:15, Code geprüft):
+ H105 (0.65.838) – ersetzt den Hinweis "Bekannt (H105)" bei H92 V1 unten: Einkauf › Entzauber-Schnäppchen ohne eigene Suche: Kopfzeile zeigt "neuester Preis vor … Min. –
+  Kauf prüft live" mit genau EINEM "vor". Teile, deren Preis älter als 30 Min. ist, zählen nicht (nicht kaufbar aus der Liste). Bitte melden, falls "vor vor" erscheint.
+ H107 (0.65.839): Buchhaltung › Pro Item und Verlauf: auf Seite 2 ff. (blättern/scrollen) wird "Item #…" jetzt auch ohne Klick zum Namen. Wenn nicht: Seite und ItemID notieren.
+ H108 (0.65.840, nur Messung): nichts zu tun – nach dem Spielen /reload + Upload (MW-SPRUNG-SUMME, jetzt auch ohne Sprung).
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.834–0.65.837 (Supervisor 17.12. 01:16, Code geprüft):
  H92 V1 (0.65.837): Einkauf › Entzauber-Schnäppchen OHNE eigene Suche öffnen (nach einem Vollscan): die Liste muss sofort erscheinen, dieselben Teile wie Markt › Entzaubern.
   Bekannt (H105, nicht melden): die Kopfzeile zeigt "vor vor … Min." und das Alter kann zu frisch wirken. Einmal "Nächstes kaufen": es lädt zuerst die Angebote, gekauft
