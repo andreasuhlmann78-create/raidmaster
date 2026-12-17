@@ -28,7 +28,7 @@ Nichts angefangen. Kein halbfertiger Stand, alles auf origin/main.
 - Wecker: KEINE. Diese Sitzung hatte nie eine geplante Aufgabe; sie arbeitet bei "Repo"/"Weiter" vom Nutzer. Nichts neu zu stellen.
 - Repos/Ordner: andreasuhlmann78-create/raidmaster (schreiben), Daten-Repo goldsentinel-daten (nur lesen, nur fetch + git show origin/main:…).
   Quelle = Inhalt der neuesten announce-Zip buffsentinel__buffsentinel-0.9.114.BuffSentinel.zip (Quelle hat kein eigenes Git).
-- Hilfsskripte lagen im Arbeitsordner der alten Sitzung (/home/claude/scratch, nicht im Repo): rel2.sh, prom.sh, rep2.sh, loc.py,
+- Hilfsskripte liegen im Repo unter berichte/BuffSentinel/offline/werkzeug/ (vorher nach /home/claude/scratch kopieren): rel2.sh, prom.sh, rep2.sh, loc.py,
   test/off.py. Ohne sie: Nachbau direkt mit berichte/BuffSentinel/offline/run_offline.lua (BS_ROOT, BS_FLAVOR, BS_LOCALE, BS_SHOW),
   addon_check, Zip nach announce/ plus .md, Commit, Push, origin prüfen. CHANGELOG-Abschnitt immer mit "## <Version>" oben einfügen.
 
