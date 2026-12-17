@@ -924,6 +924,11 @@ class Fremd:
             self._apply(body, stand, items, now, quelle, geholt=int(geholt))
             return "geteilt" if von != me else "aktuell"
         wait_until = max(float(meta.get("nicht_vor") or 0), float(meta.get("abruf") or 0) + INTERVALL)
+        if me == ZENTRAL and tsha and now - geholt >= ZENTRAL_MAX and meta.get("abruf_von") != ZENTRAL:
+            # AHL-VORRANG1 (17.12.2026): Ist die geteilte Tabelle ≥ 2 Std. alt und kam der letzte Abruf NICHT von der Zentrale (Uploader-Reserve,
+            # z. B. ein alter Uploader, der die Lieferung verwirft), wartet die Zentrale nicht deren Stunde ab – sonst kommt der Uploader (Takt 5 Min.)
+            # ihr jede Stunde zuvor und die Tabelle bleibt alt. "nicht_vor" (429/503 von AHledger) gilt weiter. Höchstens 1 Abruf der Zentrale je Lauf.
+            wait_until = float(meta.get("nicht_vor") or 0)
         if now < wait_until:
             self.s["naechster"] = int(wait_until + later)
             return "wartet"
