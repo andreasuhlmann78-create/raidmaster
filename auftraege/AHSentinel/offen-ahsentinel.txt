@@ -1,3 +1,41 @@
+SPIELTEST RUNDE 8 AUSGEWERTET (Supervisor 17.12. 18:45, Wecker) – Bericht berichte/Spieltest/2026-12-17-1828-ahsentinel-0.65.858-runde8.txt gegen Code 858 und
+ Upload 17.12. 18:27 (Protokoll 18:26:52). Keine neue AHS-Version seit 858. Neue Befunde H122 (HOCH), H123, H124, H125 (NIEDRIG). Reihenfolge für AHS: H122, H123, H124, H125,
+ dann wie bisher (Masterplan). Kaufweg/Sn:PriceOK nicht berührt – H123–H125 nur Anzeige.
+ Zahlen nachgerechnet: Gold 181g83s83 − 5×29c (1s45) − 1c Einstellgebühr = 181g82s37 = gesehen ✓. Upload: 5 Zeilen SNIPER-KAUF (18:15:49, 18:15:50, 18:16:19, 18:16:20,
+  18:16:47) = 5 Käufe = 5 AUCTION_CANCELED "eigener Kauf" ✓.
+ Gut (OK, belegt): H111 Knopf = Fenster 22/22, H113 Chat ohne Doppel, H114 (a)+(b) Formular, H116 Restzeit "2 Std.", H119 "verpasst" +1/"ohne Raste" +0, C3/C4.
+ Kein Befund: B3 Knopf "Höchstens" schaltet 5g→10g→20g→50g→1g – so gebaut (UI_Buy 497 Tooltip "Klick: wechseln"); die Prüfliste sagte "an" – Fehler der Liste, nicht des Addons.
+  A9: 1. Raste = Preis reservieren ("Reserviert – nochmal Mausrad"), Upload 18:23:15 "Gründe: gesendet 1"; die Warnung Max (Sniper 4135) kommt erst bei der 2. Raste –
+  nicht getestet, kein Befund. A5 "Treffer +15": SNIPER-TREFFER hält nur die letzten 10 Zeilen (18:19:23–18:23:14) -> aus dem Upload nicht nachzählbar, bleibt Verdacht.
+
+H122 (HOCH – Spieltest Runde 8 A1–A3, Upload 18:27, zu H112) RASTEN ERREICHEN DIE MESSUNG NICHT: Prüfer 5 + 3 + ~10 = 18 Rasten -> 5 Käufe (2/4, 2/3, 1/8).
+ Upload: erfasst nur 8 Rasten (SNIPER-KAUF 1+2+2+1+1 + SNIPER-RASTEN 18:15:52 1), Gründe: gesendet 5, nicht bereit 3. Es fehlen 10 Rasten ganz (A3: 1 von ~10 erfasst,
+  Zeile 18:16:47 "Rasten 1"; A1: 4 von 5). Die 3 "nicht bereit" je kurz nach einer eigenen Anfrage (seit Suche/Anfrage 0.31 s, 1.94 s, 2.78 s; SERVER-BEREIT 18:15:50
+  und 18:16:19 "3 Klicks nötig (2 nicht bereit)"). H112 (a) verlangte Messung ohne Lücke – nicht erreicht. Verdacht, zu messen: schnelles Drehen liefert in Forever weniger
+  Rad-Ereignisse als Rasten, oder Rasten fallen VOR OnTriggerInner weg (Bindung/Knopf während "Kauf läuft" verdeckt/gesperrt).
+ Auftrag: (a) jede Rad-Bewegung am frühesten Punkt zählen (Bindung/OnMouseWheel, VOR jeder Prüfung) und in SNIPER-RASTEN "Rad-Ereignisse n" neben "Rasten n" schreiben;
+  so ist belegt, ob die Rasten das Addon gar nicht erreichen oder im Addon wegfallen. (b) Belegen, welche Anfrage 0.31 s vor der Raste 18:16:19 lief (eigene Sniper-Suche
+  nach Kauf?) – H89 (2): während gedreht wird keine eigene Hintergrund-Suche. Nur Messung + (b) belegen; Kaufweg und Sn:PriceOK unverändert. Test mit Gegenprobe 858.
+
+H123 (NIEDRIG – Spieltest Runde 8 B1, im Code + Upload belegt, H115 (a) unvollständig) EINKAUF › ENTZAUBER-SCHNÄPPCHEN OHNE SUCHE: wieder "Erst im Einkauf suchen …",
+ obwohl Markt › Entzaubern zur gleichen Zeit "Zurzeit nichts … (geprüft: 32 Items …)" zeigt. Ursache: MV:Rows("de") liefert nur lohnende Zeilen (Markt leer -> 0 Zeilen),
+ p:DESourceRows (UI_Buy 447–466) gibt dann {} zurück, DEB.lastStats.rows = 0 -> UI_Buy 609 "if rows and stc and stc.rows > 0" greift nicht -> Rückfall auf 606/607.
+ Upload: um 18:23 keine Zeile DE-LISTE "ohne eigene Suche" (NoteDEList 471 kehrt bei rows 0 zurück) ✓. Auftrag: ohne eigene Suche und 0 Zeilen aus dem Scan denselben
+ Text wie Markt › Entzaubern (MV:DEEmptyText, inkl. "zuerst scannen" ohne Scan) statt "Erst im Einkauf suchen". Nur Text. Test mit Gegenprobe 858.
+
+H124 (NIEDRIG – Spieltest Runde 8 B2, im Code + Upload belegt, H120 greift nach einer Suche nicht) LEER-TEXT NACH SUCHE OHNE ZAHLEN: nach Suche Rüstung nur "Die letzte
+ Suche fand keine Teile …". Upload DE-LISTE 18:25:22 "aus der Suche · Zeilen 25192 · Ware 1 · nicht entzauberbar 10840 · über Lohnt bis/unter 10c 14351 · lohnend 0"
+ (1 + 10840 + 14351 = 25192 ✓) – die Zahlen sind da. Ursache: UI_Buy 609 verlangt rows ~= nil; nach einer Suche ist rows = nil (DESourceRows 450). Auftrag: StatsEmptyText
+ auch für die Suche zeigen ("aus der Suche: n geprüft …", Stufen > 0, Summe = n). Nur Text. Test mit Gegenprobe 858.
+
+H125 (NIEDRIG – Spieltest Runde 8 A8 + C2, im Code belegt) ZWEI ANZEIGEN WIDERSPRECHEN DEN REGELN:
+ (1) Sniper.lua 449/450: Hinweis "Menge leer lassen = bis Budget" erscheint auch, wenn der Spieler die Menge im Fenster leer liess – UI_Sniper 281 setzt vorher 20 Stück
+  (H114 (b)), qtyEmpty ist dann false. Im Fenster stimmt der Satz nicht mehr (leer = 20 Stück). Auftrag: Hinweis im Fenster weglassen bzw. passend formulieren.
+ (2) AH-Gebühr bei 19c: Einstellen-Vorschau 0c (Seller.lua 1346 cut = floor(Brutto × 5 %), belegte Regel wirtschaft-forever.md Z. 45 "abgerundet"), Meine Auktionen ›
+  Verkauft 1c / Netto 18c (Books.lua 449 net = floor(Brutto × 95 % + 0,5) = Netto gerundet -> Gebühr aufgerundet). Der Prüfer sah keine echte Abrechnung (Post 19:26).
+  Bei 6279c gäbe Books 314 statt belegt 313. Auftrag: Post-Betrag dieses Verkaufs messen (18c oder 19c), dann beide Stellen auf EINE Regel (Verdacht: Books 449 falsch).
+  Nur Anzeige/Buchung, Kaufweg nicht. Test mit Gegenprobe 858.
+
 PRÜFUNG 0.65.858 (Supervisor 17.12. 12:44, Wecker) – 858 (H121 Blizzard-Werte nur mit Nennung) ANGENOMMEN. Kein Befund. H121 erledigt.
  Kaufweg unverändert. Geprüft: Zip md5 858 213f16a6 = Bericht 1232, 122 Dateien (= 857). addon_check 858 OK (kein FEHLER, Lua-Syntax mit lupa). Kein Data_W4.lua ✓.
  cmp = Bericht: geändert nur Fremd.lua, Tooltip.lua, UI_MarketView.lua, AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher/UI_Sniper/
