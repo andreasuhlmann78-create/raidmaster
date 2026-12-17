@@ -1,0 +1,13 @@
+AHSentinel 0.65.852 – H118 RASTEN-GRÜNDE "FEHLER" UND "WARNUNG MAX" – umgesetzt, zur Prüfung
+Zeit 06:33 (Europe/Zurich, 2026-12-17). Auf 0.65.851 aufgebaut. Zip md5 812e65b5. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 851: Sniper.lua (OnTrigger Fehlerweg, Sn:Buy Gold-Schutz-Warnung, Sn:Confirm stille Rückgabe, RASTEN_ORDER), AHAnalyzerPro.lua (Version), toc,
+ CHANGELOG EN/DE. Nur Messung: Rückgabewerte, Reihenfolge und Kaufweg unverändert (nur "self.nWhy = …" vor bestehenden return, error() weiter wie bisher).
+(1) OnTrigger: wirft OnTriggerInner einen Fehler, wird vor error() der Grund "Fehler" gezählt (NoteNotch per pcall) – die Raste war schon in mz.n.
+(2) Sn:Buy: Gold-Schutz-Warnung ("… Nochmal Taste/Mausrad = trotzdem kaufen.") -> Grund "Warnung Max" (vorher "abgelehnt"). Sn:Confirm: stilles return bei Preis noch nicht
+ da (p.state ~= "ready") -> "Kauf offen" (vorher "abgelehnt"). Hinweis: dieser Confirm-Weg ist über OnTriggerInner praktisch nicht erreichbar (OnTriggerInner prüft
+ "ready" vorher und meldet dann schon "Kauf offen"); belegt nur der Vollständigkeit halber.
+TESTS: s852_rasten_fehler_warnung (Gold-Schutz-Warnung gestellt -> "Warnung Max" 1, kein "abgelehnt"; OnTriggerInner wirft -> Fehler weitergereicht, Grund "Fehler" 1,
+ Summe der Gründe = Rasten): 852 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 851 FAIL 5.
+ Ganzer Sniper-Satz (snall00/01/02, 259): 88 + 82 + 89 = 259 BESTANDEN; Paar s271d a/b 2/2.
+Aufrufer: OnTrigger <- Mausrad/Tasten-Bindung, Kaufknopf, Testroutine; Sn:Buy/Sn:Confirm <- OnTriggerInner.
+Nächste: 853 H119 (im Sniper-Satz), danach H114 (b) als 854.
