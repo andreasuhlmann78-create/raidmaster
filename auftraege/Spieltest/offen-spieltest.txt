@@ -1,5 +1,9 @@
 AKTUELL (17.12. 04:20): Runde 7 – berichte/Supervisor/2026-12-17-0420-spieltest-extern-runde7.md (0.65.844). Fasst alle NEU ZU TESTEN seit 0.65.811 zusammen. Ersetzt Runde 6.
 
+NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.857 (Supervisor 17.12. 12:18, Code geprüft):
+ W4-BAU Stufe (1) (0.65.857, ohne Daten): auf WoW Forever KEINE sichtbare Änderung – Tooltips, Markt-Detail, Einkaufslisten, Marktwerte gleich wie 0.65.856; kein Lua-Fehler
+  beim Login/Laden; im Entwicklermodus/Diagnose KEINE Zeile "W4" (ohne Datei still). Nirgends der Text "Blizzard-Daten" oder "Auction data: Blizzard Entertainment".
+
 NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.856 (Supervisor 17.12. 08:15, Code geprüft):
  H85 Schritt 0 (0.65.856, nur Diagnose): nach Vollscan + Upload -> Zeilen MW-SPRUNG enden mit "jetzt <Preis> (Faktor x) · würde ersetzen | nur markieren";
   MW-SPRUNG-SUMME nennt "würde ersetzen n · nur markieren m", n + m = Sprung-Items. Im Spiel keine sichtbare Änderung (Marktwerte gleich wie 0.65.855).

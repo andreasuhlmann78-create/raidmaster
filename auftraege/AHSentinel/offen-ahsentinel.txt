@@ -1,3 +1,25 @@
+PRÜFUNG 0.65.857 (Supervisor 17.12. 12:18, Sicherheits-Wecker) – 857 (W4-BAU Stufe (1), Auflagen A1–A6) ANGENOMMEN MIT BEFUND H121 (NIEDRIG, erst vor Stufe (3)).
+ Kaufweg unverändert. Geprüft: Zip md5 857 389bf209 = Bericht 1147, 122 Dateien (856: 121). addon_check 857 OK (kein FEHLER, Lua-Syntax mit lupa). Kein Data_W4.lua im Zip ✓ (A6).
+ cmp = Bericht: neu W4.lua (toc nach Fremd.lua), geändert Fremd.lua, Tooltip.lua, UI_MarketView.lua, Diag.lua ("W4" in NODEV_ORDER), Locale.lua + 9 Locale_*, AHAnalyzerPro.lua
+  (nur Version), toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher/UI_Sniper/Param 857 = 856 -> Sn:PriceOK, A:GetMarketValue, Gehirn unverändert (A2) ✓.
+ Zeile für Zeile: A1 Rangfolge in A:MarketValueBlend: Gehirn > eigen (frisch/gemischt/alt, own ~= nil kehrt immer vorher zurück) > AHledger (frV) > BLIZZARD > Startwert;
+  Blizzard eigener Zweig, nie gemischt, pcall ✓. A3 W4:Raw/Market/Get: keine Datei still nil; Format/Markt/Erstellzeit/> 30 Tage/kaputt -> nil + je Grund 1 Diag-Zeile je
+  Sitzung, ohne Namen; 30-Tage-Prüfung auch in W4:Get ✓. Markt: Region nur 1=us/3=eu, retail -> "<r>.retail.waren", mists -> "<r>.prog.<RealmID>", sonst nil ✓.
+  A4 Parse als A:Job "w4:lesen", A:Pause je 500, zwei Zahlen-Tabellen, vorher nil ✓. A5 SourceLabel "blizzard" + Alter, > 24 Std. orange; Nennung genau
+  "Auction data: Blizzard Entertainment" an Tooltip 361/718/829 und Markt-Detail 1555 ✓; 2 Texte in Locale.lua (enUS) + 9 Sprachen, deDE = Schlüssel ✓.
+ Zahlen: 16000 Items / 500 = 32 Portionen ✓; 201 KB / 16000 = 12,6 B/Item (= W4 GEMESSEN ≈ 12 B) ✓.
+ Selbst gelaufen (Nachbau, lua5.1): s857_w4_lesen 857 PASS 31/31, Gegenprobe 856 FAIL ("A.W4 vorhanden"); s478 (angepasst), s42, s401, s422, s423, s473, s479, s481–s487
+  auf 857 PASS (alle 0 Fehler).
+ H121 (NIEDRIG, Supervisor 17.12. 12:18 – blockiert 857 nicht, da ohne Daten; MUSS vor Stufe (3) "Zip mit Data_W4.lua" erledigt sein): A:MarketValueBlend liefert "blizzard"
+  auch an Aufrufer OHNE Nennung/Alter: ShoppingLists.lua 136 (Einkaufsliste: market/marketSrc -> unit = lowest or market, Kosten), Tooltip.lua 932 TT:SaleBase (AH-Verkaufswert
+  im Entzauber-Vergleich), UI_Overview.lua 124 (Mondpreis-Prüfung, nur Filter). Auflage A5 verlangt Quelle + Alter + Nennung dort, wo ein Blizzard-Wert steht.
+  Auftrag: (a) je Stelle entscheiden und belegen: entweder Nennung/Quelle sichtbar, wo der Wert (oder ein daraus gerechneter Betrag) angezeigt wird, oder "blizzard"
+  dort nicht verwenden (wie bisher nil/Startwert-Verhalten); UI_Overview (nur Filter, nichts angezeigt) darf bleiben, im Bericht begründen. (b) Test: mit Test-Datei
+  zeigt keine Anzeige einen Blizzard-Wert ohne Nennung (alle Aufrufer von MarketValueBlend). Kein Eingriff in Kaufwege.
+ Spieler-Notiz 857 EN/DE kurz, sinngleich, ohne Nummern/Namen ✓. Spieltest: 857 eingetragen. Keine neuen Spieltest-Berichte / CurseForge-Meldungen, keine FRAGE AN
+ SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 11:48).
+ Reihenfolge für AHS: neue Befunde/Upload (H85 Nachtrag) vor; H121 vor Stufe (3); sonst laut Stand/Masterplan.
+
 AUFTRAG NUTZER 17.12. 09:12: "Wenn nichts mehr zu tun – mit Masterplan." Sind alle ausführbaren Punkte erledigt (Rest wartet nur auf Upload oder Nutzer-Entscheid:
  H106, AHledgerAPI speichern, DATEN-ARCHIV1-Ablage), dann ohne Pause am Masterplan weiter (auftraege/AHSentinel/masterplan-ahsentinel.txt), in dessen Reihenfolge und mit den
  Masterplan-Entscheiden 16.12. 04:38–04:42 (F2-LUECKE1 fertig, DATEN-ARCHIV1 Teil Addon, W4 erst Plan, "kleine KI" nicht bauen). Grosse neue Funktionen: zuerst Plan als
