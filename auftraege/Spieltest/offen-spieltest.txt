@@ -1,5 +1,9 @@
 AKTUELL (17.12. 04:20): Runde 7 – berichte/Supervisor/2026-12-17-0420-spieltest-extern-runde7.md (0.65.844). Fasst alle NEU ZU TESTEN seit 0.65.811 zusammen. Ersetzt Runde 6.
 
+NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.856 (Supervisor 17.12. 08:15, Code geprüft):
+ H85 Schritt 0 (0.65.856, nur Diagnose): nach Vollscan + Upload -> Zeilen MW-SPRUNG enden mit "jetzt <Preis> (Faktor x) · würde ersetzen | nur markieren";
+  MW-SPRUNG-SUMME nennt "würde ersetzen n · nur markieren m", n + m = Sprung-Items. Im Spiel keine sichtbare Änderung (Marktwerte gleich wie 0.65.855).
+
 NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.853–0.65.855 (Supervisor 17.12. 07:16, Code geprüft):
  H119 (0.65.853): Sniper-Ware-Ziel, auf einen Treffer 1× drehen (nicht kaufen), Angebot verschwindet, kommt wieder, verschwindet erneut -> Tageszähler "verpasst" +1,
   "ohne Raste" +0 (nicht "ohne Raste" beim zweiten Verschwinden).

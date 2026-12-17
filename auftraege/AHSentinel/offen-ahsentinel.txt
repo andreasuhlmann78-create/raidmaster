@@ -1,3 +1,20 @@
+PRÜFUNG 0.65.856 (Supervisor 17.12. 08:15, Sicherheits-Wecker) – 856 (H85 Plan v2 SCHRITT 0, Messung) ANGENOMMEN. Kein Befund.
+ Kaufweg unverändert. Geprüft: Zip md5 856 9afff508, 855 5b59a410 = Berichte 0739/0700. addon_check 856 OK (kein FEHLER, Lua-Syntax mit lupa). Version je 1× in
+  AHAnalyzerPro.lua und toc.
+ cmp = Bericht: nur AHAnalyzerPro.lua, toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher 856 = 855 -> Sn:PriceOK unverändert.
+ Zeile für Zeile: A.MV_JUMP_MIN_HOURS 5 / NOW_F 1,5 nur in NoteMVJump benutzt; A:GetMarketValue / OwnMarketValueRaw (Wert v, MvSetCache) unverändert ✓.
+  GetCurrent nur in NoteMVJump (nach mvJumpSeen- und Testroutinen-Sperre -> je Sprung-Item 1× je Sitzung), pcall, ruft keinen Marktwert auf (keine Rekursion) ✓.
+  "würde ersetzen" = jetzt vorhanden UND Stunden-Werte ≥ 5 UND jetzt ≤ 1,5 × Median; sonst (auch ohne Preis) "nur markieren"; beide Zähler im selben Pfad wie
+  mvJumpItems -> ersetzen + markieren = Sprung-Items, auch über 20 Einzelzeilen hinaus ✓. ref > 0 durch Aufrufer (allMed > 0) gesichert ✓. NODEV/20 Zeilen/ohne Namen ✓.
+ Zahlen nachgerechnet (s856): 12 Stunden-Werte 90..140 + 8× 4905 -> 20 Werte, Median = (10.+11.)/2 = 130 ✓; 4905/130 = 37,7 ✓; 135/130 = 1,0 ≤ 1,5 -> ersetzen ✓;
+  4905/130 = 37,7 > 1,5 -> markieren ✓. Selbst gelaufen: s856 auf 856 PASS 5/5, auf 855 FAIL 3 (Gegenprobe); s831, s835, s840 ×2, s844 auf 856 PASS (6/6).
+ HINWEIS für den Nachtrag zu Schritt 1)+2) (kein Befund, Messung ändert nichts): A:GetCurrent liefert den neuesten Preis der Stunde – eigener bevorzugt, sonst auch
+  einen Sync-Preis (S3). Der Kommentar "eigener Scan-Preis" stimmt nur, wenn kein Sync-Preis neuer ist. Im Nachtrag festlegen, ob "jetzt" für das Ersetzen nur eigene
+  Scans zählen darf (Korrektur 00:19 (a): nur eigene Daten), und Kommentar entsprechend.
+ Spieler-Notiz 856 EN/DE kurz, sinngleich, ohne Nummern/Namen ✓. Spieltest: H85 Schritt 0 (Upload) eingetragen. Keine neuen Spieltest-Berichte / CurseForge-Meldungen,
+ keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 07:39).
+ Reihenfolge für AHS: H85 Nachtrag nach dem nächsten Upload (Schritt-0-Zahlen), dann laut Stand.
+
 FREIGABE SUPERVISOR 17.12. 07:16 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers) – PLAN H85 v2 (Bericht 2026-12-17-0653-plan-h85-v2.txt):
  SCHRITT 0 (Messung) FREI: MW-SPRUNG-Zeile um "jetzt <A:GetCurrent> (Faktor zum Median)" und Einstufung "würde ersetzen / nur markieren", MW-SPRUNG-SUMME um
  "würde ersetzen n, nur markieren m". Bedingungen: NODEV wie bisher, höchstens 20 Einzelzeilen je Sitzung, ohne Namen, KEINE Verhaltensänderung (A:GetMarketValue und
