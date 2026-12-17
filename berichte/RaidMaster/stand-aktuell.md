@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 17.12.2026 06:00 · Uploader 2.3.45 · main d24a7344 (+ AHL-MAIL1, AHL-STALL1, GEHIRN-GEDAECHTNIS1) · Job-Repo: ahledger d24a7344 (17.12. 05:27), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97 · zur Abnahme: teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758; bereit, nur bei Bedarf: ahl-vorrang 005b2c71
+## Stand 17.12.2026 09:13 · Uploader 2.3.45 · main d24a7344 (+ AHL-MAIL1, AHL-STALL1, GEHIRN-GEDAECHTNIS1) · Job-Repo: ahledger d24a7344 (17.12. 05:27), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97 · zur Abnahme: teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758; bereit, nur bei Bedarf: ahl-vorrang 005b2c71
+- 17.12.2026 09:13 Bericht 2026-12-17-0913 DRINGEND: Gehirn schreibt seit Pin d24a7344 nicht (gehirn.json 04:18 UTC); Nachbau lokal ok (34 Runden, 6,4 MB Journal); Protokoll der Läufe nötig; Rückweg Pin d77e7444.
 - 17.12.2026 06:00 Bericht 2026-12-17-0600: Horde-Tabelle wieder frisch (geholt 04:17 von zentral); Verdacht Uploader-Vorlauf nicht bestätigt; Gehirn holt 33 Runden beim nächsten Stand.
 - 17.12.2026 05:03 Berichte 2026-12-17-0503/2026-12-17-0504: GEHIRN-GEDAECHTNIS1 (84-Std.-Regel war Ursache; 33 Runden ohne Lücke gesichert im Zweig sicherung-gehirn-journal-2026-12-17; nur ergänzen, > 14 Tage) und WAECHTER-STILL1 (strukturell: gelernt = heute, Kandidat nie besser je Gold; Vorschlag A).
 - 17.12.2026 04:48 Bericht 2026-12-17-0448: Verdacht Uploader kommt der Zentrale jede Stunde zuvor (alte fremd.py verwirft, setzt abruf); Vorschlag AHL-VORRANG1 auf pruefung/ahl-vorrang 005b2c71.
@@ -31,6 +32,7 @@
 - Entscheid über das Spiel (Kandidat ohne Deckel) erst nach WAECHTER-ECHT1 und HAENDLERPREIS1 (bei AHS).
 
 ## Entscheide des Nutzers seit letztem Stand
+- 17.12. 06:05 WAECHTER-STILL1 Variante A (WAECHTER-A1: erst Plan, Messung in Testumgebung).
 - 17.12. 04:53 Gehirn soll den letzten Stand zurück erhalten (GEHIRN-GEDAECHTNIS1); Wächter-Stillstand prüfen (WAECHTER-STILL1).
 - 16.12. 04:50 AHL-MAIL1: keine Fehler-Mail bei verworfener AHledger-Lieferung, Ernstes weiter per Mail.
 - 11.12. 18:41 (Supervisor) SCHUTZ-M7-1 b) sofort; Reihenfolge danach Teile-Zeiten → MARKT-HORDE-EU1 → Plan c) → PREIS-DB1 3.
