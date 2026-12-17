@@ -1,0 +1,54 @@
+Bericht RaidMaster-Sitzung · 17.12.2026 · GEHIRN-GEDAECHTNIS1 – Gehirn-Journal zurückgeholt, künftig nur ergänzt
+Status: umgesetzt, zur Prüfung. Prüfzweig pruefung/gedaechtnis, Stand fc6cd564 (Basis main 55d120b8). main unverändert.
+
+(1) Ursache – BELEGT (Code + Daten)
+- gehirn.py (bis heute): JOURNAL_ALTER = ZIEL_BIS 72 Std. + 12 Std. = 84 Std. Jede Runde wurde nach dem Messen gelöscht
+  ("danach kann eine Runde nichts mehr reifen").
+- messen() zählt aber JEDEN Lauf alle Fälle neu aus den Runden, die noch im Journal stehen. Die Prüfung kannte also immer nur die letzten 3,5 Tage
+  (≈ 12–13 Runden); das war von Anfang an so, kein Lesefehler.
+- 14.–17.12.: Die AHledger-Tabelle stand still (AHL-STALL1). Eine neue Runde braucht einen neuen Tabellen-Stand (≥ 6 Std. Abstand), also kamen
+  keine neuen Runden; die alten fielen nach 84 Std. weg -> 4 Runden.
+- Keine Spur von "Journal unlesbar – neu begonnen" nötig: Die Zahl der Runden in allen gesicherten Ständen passt genau zu 84 Std.
+  (z. B. 08.12. 18:17: älteste Runde 05.12. 07:09; erwartet ≥ 05.12. 06:17).
+  Nebenbefund: Unlesbar hätte still neu begonnen. Jetzt rot, nichts geschrieben.
+
+(2) Zurückgeholt – OHNE LÜCKE
+- Quellen:
+  * meine lokale Kopie des Daten-Repos mit 29 früheren Ständen des Zweigs verlauf (04.–17.12.);
+  * der Sicherungszweig des Supervisors (dc3c49b9).
+- Zusammengeführt nach Rundenzeit: 33 Runden 05.12. 07:09 bis 14.12. 12:59, Abstände 6,1–8,3 Std., KEINE Lücke 08.–13.12.
+  0 Konflikte: dieselbe Rundenzeit hat in jedem Stand denselben Inhalt.
+- Neu im Daten-Repo (nur hinzugefügt, nichts gelöscht): Zweig "sicherung-gehirn-journal-2026-12-17" (Commit 7000fbf3), auswertung/gehirn-journal.json.gz,
+  33 Runden, 6,1 MB. Der Zweig des Supervisors bleibt.
+- Das Gehirn holt diese Runden mit dem neuen Code beim nächsten Rechnen einmal zurück:
+  * ohne Doppelte, eine vorhandene Runde wird nie überschrieben;
+  * nur innerhalb der Regel;
+  * "nur Stände ≤ Vorhersagezeit" bleibt, weil messen() unverändert ist.
+  gehirn.json "gedaechtnis" = gelesener Sicherungsstand.
+- Nachbau mit den 33 Runden und den aktuellen eigenen Scans: pruefung.faelle 3781 (+2505 ohne alt), gegen 622 am 08.12. und 136 heute.
+  Messen 1,8 s, Journal 17 MB JSON, 330 MB Speicher im Nachbau.
+
+(3) Künftig keine Runde mehr verlieren
+- Das Journal wird nur ergänzt. Einzige Kürzung: Runden älter als JOURNAL_HALTE = 14 Tage. Die eigene history reicht heute 33–41 Tage zurück,
+  die Ziele sind also noch messbar.
+- Protokoll: "Gehirn: Journal n Runde(n) (vorher v, aus Sicherung +s, nach Regel > 14 Tage −r)."
+- Rot (nichts geschrieben, altes Journal bleibt):
+  * "journal_unlesbar";
+  * "journal_verlust" – eine Runde fehlt, die nicht die Regel entfernt hat.
+  zentral.ausgang meldet beides als ::error::.
+- Verdacht, zu messen: Mit 14 Tagen werden es etwa 56 Runden, etwa 10 MB gz / 30 MB JSON. Messen etwa 3–4 s, Speicher etwa 0,6 GB.
+  Das muss ein Lauf im Job bestätigen.
+
+(4) Tests / Gegenproben
+- tests/test_gedaechtnis.py (5):
+  * Runden bleiben über 84 Std. (5 Runden über 120 Std.);
+  * Kürzung nur nach Regel (−1 bei > 14 Tagen);
+  * unlesbar -> rot, nichts geschrieben;
+  * Sicherung einmal zurückholen: +2, 20 Tage alt nicht, vorhandene nicht überschrieben, beim 2. Lauf nicht mehr gelesen;
+  * Verlust ohne Regel -> rot, nichts geschrieben.
+- Suite: 787 bestanden; mit ahl-vorrang + teilscan konfliktfrei, 804 bestanden.
+- 6 Gegenproben, alle ROT: alte 84-Std.-Regel; unlesbar neu beginnen; Verlust nicht geprüft; Sicherung überschreibt; Sicherung jedes Mal gelesen;
+  Sicherung ohne Regel.
+
+WICHTIG für den Pin: Solange der alte Code läuft und die Tabelle wieder frisch ist, löscht er die 4 Runden (13./14.12.) nach 84 Std. erneut.
+Das ist unkritisch, weil sie in der Sicherung stehen. Pin ahledger.yml nach Abnahme: cherry-pick -x fc6cd564 (+ 005b2c71, a26dacc4 nach Entscheid).

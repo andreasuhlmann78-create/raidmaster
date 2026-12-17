@@ -1,0 +1,43 @@
+Bericht RaidMaster-Sitzung · 17.12.2026 · WAECHTER-STILL1 – warum das Wächter-Training "still steht" (nur gemessen, nichts geändert)
+Status: Messung + Vorschlag, zur Prüfung. Kein Code geändert.
+
+1) Fliessen neue Daten ein? JA (11 gesicherte Läufe 08.–17.12., Zweig waechter-training)
+  Lauf          lern     prüf    Items  echte Käufe   heute ja / je Gold   gelernt ja / je Gold   Kandidat ja / je Gold (Käufe)
+  08.12. 09:38   80'155  79'123  7328   –             0,7210 / 0,4908      0,7210 / 0,4908        0,7388 / 0,2212 (4498)
+  09.12. 13:39  135'913  79'224  7418   1229          0,7110 / 0,7249      0,7110 / 0,7249        0,7064 / 0,3103 (4853)
+  11.12. 17:39  208'163  79'237  7537   1229          0,7097 / 0,7280      0,7097 / 0,7280        0,7023 / 0,3140 (5278)
+  15.12. 01:39  311'127  79'249  7610   2802          0,7106 / 0,7285      0,7106 / 0,7285        0,7212 / 0,3172 (4606)
+  17.12. 01:39  381'761  79'249  7614   2847          0,7106 / 0,7285      0,7106 / 0,7285        0,7222 / 0,3172 (4600)
+- Lernfälle ×4,8. Die Prüfmenge (02.–04.12., feste Hälfte der Items) ist fest und darum fast gleich (79k).
+- Seit 14.12. 17:37 kommen keine neuen Verlaufs-Stände (AHL-STALL1). Die letzten Läufe hatten darum fast nichts Neues. Das ist aber NICHT der Grund
+  für den Stillstand (siehe 2).
+
+2) Warum nie übernommen – BELEGT, strukturell
+- "gelernt" (im Spiel, Zwischenregel "nur senken": q ≤ min(q*, 0,50)): Alle 9 Zellen haben q* zwischen 0,55 und 0,75, keine < 0,50.
+  -> min(q*, 0,50) = 0,50 = heute. "gelernt" ist darum Kauf für Kauf GLEICH "heute" (in jedem Lauf identische Kennzahlen, aenderung_pp [0,0; 0,1]).
+  -> Regel E (≥ 0,2 Punkte besser) ist so NIE erreichbar, egal wie viele Daten kommen.
+- "Kandidat" (ohne Deckel, q* 0,65/0,75): Anteil "ja" seit 15.12. besser (0,7222 gegen 0,7106 = +1,2 Punkte, Schwelle 0,2 erfüllt).
+  Gewinn je Gold aber 0,317 gegen 0,729.
+  Das ist zwingend: Die Rendite fällt mit q (gelernt, alle Items):
+    q 0,45–0,50: 0,66;  0,50–0,55: 0,49;  0,55–0,60: 0,35;  0,60–0,65: 0,26;  0,65–0,70: 0,19;  0,70–0,75: 0,09.
+  Jede höhere Grenze nimmt Käufe mit kleinerer Rendite dazu und senkt den Durchschnitt je Gold.
+  -> Eine Grenze über 0,50 kann "Gewinn je Gold besser" NIE erfüllen.
+- Gleichzeitig der GESAMTGEWINN in der Prüfmenge: Kandidat 42,4 Mio. Kupfer gegen heute 11,7 Mio. (+30,8 Mio., +2993 Käufe, davon +2180 "ja").
+  Alle Bänder sind im Gewinn je Gold schlechter (1s–1g 1,09 -> 0,53; 1g–10g 0,66 -> 0,42; >10g 0,73 -> 0,29).
+
+3) Soll die Prüfmenge mitwandern?
+- Ja, zusätzlich (wie Plan c beim Gehirn): eine rollende Prüfmenge (z. B. die letzten 2 Tage mit gereiften Ausgängen) neben V1. Das macht das
+  Ergebnis frischer.
+- Es löst den Stillstand aber nicht, weil der strukturell ist (2).
+
+4) Ist die Schwelle 0,2 Punkte erreichbar? Bei "gelernt" nein (identisch mit heute). Beim Kandidaten nur im Anteil "ja", im Gewinn je Gold nie.
+
+Vorschlag (Entscheid Nutzer – es ändert, was "besser" heisst; nichts im Spiel ohne Abnahme):
+ A) Regel E für Grenzen ÜBER 0,50 umstellen auf: Gesamtgewinn in der Prüfmenge besser UND Anteil "ja" nicht schlechter UND die ZUSÄTZLICHEN
+    Käufe einzeln im Mittel ≥ Mindestgewinn (Rendite der Grenz-Käufe > 0 mit Sicherheitsmarge). Statt "Durchschnitt je Gold".
+    Mit den Zahlen heute würde der Kandidat damit "besser".
+    Risiko: Mehr Gold gebunden (133,7 statt 16,0 Mio. Kupfer eingesetzt). Darum zusätzlich Deckel je Band oder ein Kapital-Limit.
+ B) Regel E lassen und die Zwischenregel "nur senken" aufheben, wo q* < 0,50 wäre. Heute gibt es keine solche Zelle, also keine Wirkung (nur der
+    Vollständigkeit halber).
+ C) Nichts ändern: Der Wächter bleibt dauerhaft bei 0,50 (= heute). Das Training ist dann eine reine Messung.
+Mein Vorschlag: A, zuerst nur als Messung in der Testumgebung (Kandidat), dazu die rollende Prüfmenge; Spiel erst nach Entscheid.
