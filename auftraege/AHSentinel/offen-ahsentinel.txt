@@ -15660,3 +15660,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     MININT-M6UO3AL (Stand tage/15.12. = aktuell): gear2:1 1/1 -> 0/0 · misc:5 29/15 -> 28/14 (je 1 Fall, liegt in der Rand-Toleranz "±1" des Werkzeugs).
     Beobachtung (Verdacht, zu messen): Beide Offiziers-Rechner zeigen im Stand 15.12. erstmals die AHSentinel-Fassung 0.65.717 (Stand 13./14.12.: 0.65.665);
     bis 14.12. gingen alle Zellen auf. DESKTOP-NVITMSE (0.65.784) geht auf (0 Zellen).
+
+>>> MT-Prüfung 17.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:37) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-17-0546-markt-tabellen.txt. Tests 22/22, 27/27, 6/6; beide Werkzeuge rc 0 (mit 16-GB-Auslagerung).
+    Neue Fassung lädt (lupa), 12 664 Bytes, keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 52 Zellen (82), p 0..1, n >= 30 – ok.
+    71 Dateien, alle 4 Rechner, keine fehlt (neu: tage/16.12. JD5SLR5, M6UO3AL und tage/17.12. NVITMSE, alle gepackt).
+    Unter 16.11. weiter 1 Zelle: Entzaubern 2:4:a 1279 -> 1180 (unverändert, fehlen 99 Fälle).
+    Gegen gestern fällt keine Fallzahl (Entzaubern 2:11:a 219 -> 298, Kaufen darüber 429 -> 511, Verkauf leicht mehr); keine Gewinn-Änderung > 20 Pp.
+    (2:11:a 0.339 -> 0.220 = -11.9 Pp. mit 79 neuen Fällen; Kaufen darüber +11.7 % -> +4.3 % = -7.4 Pp. mit 82 neuen Fällen). Wellen-Zustände gleich wie gestern.
+
+>>> KERN-ABGLEICH 17.12.2026 – BEFUND (wie 16.12., nicht kleiner geworden): Zellen, die nicht aufgehen 17 / 0 / 2 (JD5SLR5, NVITMSE, M6UO3AL; gestern 17 / 0 / 2).
+    Nur Befund, keine Lösung. Einzelheiten: testberichte/markt/kern/2026-12-17.md (Abschnitt "Harte Prüfung seit Kern-Start").
+    DESKTOP-JD5SLR5 (Stand tage/16.12. = aktuell, neu gegen gestern): dieselben 17 Zellen "FEHLT IM KERN"; nur herb:3 7/6 -> 4/4 und misc:3 37/34 -> 26/25
+      je +1 Fall in Journal UND Kern (die neuen Fälle kamen an). Zusammen 215 Journal-Fälle, 153 im Kern (weiter 62 fehlen).
+    MININT-M6UO3AL (Stand tage/16.12. = aktuell): gear2:1 1/1 -> 0/0 · misc:5 29/15 -> 28/14 (unverändert, je 1 Fall, Rand-Toleranz ±1).
+    Beobachtung (Verdacht, zu messen): Die Lücke wächst nicht weiter – eher einmaliger Verlust um den 15.12. als laufender Fehler.
