@@ -1,0 +1,36 @@
+Bericht RaidMaster-Sitzung · 17.12.2026 · Nach Abnahme AHL-STALL1: Risiko "Uploader kommt der Zentrale jede Stunde zuvor" + Vorschlag AHL-VORRANG1
+Status: Vorschlag, umgesetzt, zur Prüfung. Prüfzweig pruefung/ahl-vorrang, Stand 005b2c71 (Basis main 55d120b8). main unverändert.
+
+1) Abnahme gesehen
+- main d77e7444 = mein Stand 28e42a31: Diff RaidMasterUploader/ leer, nachgeprüft.
+
+2) Verdacht, zu messen (der Supervisor sieht den Lauf, ich nur den Vermerk) – die Horde-Tabelle kann trotz Pin weiter "wartet" bleiben
+- Vermerk ahledger um 03:48 UTC: letzter Abruf 03:16 UTC (ohne abruf_von, also ein Uploader bis 2.3.45 oder die Zentrale vor dem Pin).
+  Die Zentrale darf erst ab 04:16:45 UTC wieder abrufen.
+- Die Uploader schauen alle 5 Min. nach und holen als Reserve, sobald die zentrale Tabelle ≥ 2 Std. alt ist: ab 04:16:45 + 0–120 s (spread).
+  Die Zentrale startet um :17 laut Cron, auf GitHub oft 20+ Min. später (Lauf 01:38).
+  -> Der Uploader kommt meist zuerst, verwirft mit der alten fremd.py ("Zeile 2 ungültig") und setzt "abruf"; die Zentrale wartet wieder eine Stunde.
+  Das kann sich jede Stunde wiederholen, solange ein Uploader läuft.
+- Prüfen: Lauf ~04:17–04:45 UTC. Steht dort "Ergebnis wartet" und im Vermerk abruf ≈ 04:17 ohne abruf_von, ist der Verdacht belegt.
+
+3) Vorschlag AHL-VORRANG1 (fremd._tick_shared, gilt NUR für die Zentrale)
+- Ist die geteilte Tabelle ≥ 2 Std. alt (ZENTRAL_MAX) und kam der letzte Abruf nicht von der Zentrale (abruf_von ≠ "zentral"; alte Uploader schreiben
+  keines), wartet die Zentrale die Stunde des anderen nicht ab.
+- "nicht_vor" (429/503 von AHledger) gilt immer. Nach einem eigenen Versuch (abruf_von = zentral) gilt die Stunde wieder.
+  Höchstens 1 Abruf der Zentrale je Lauf; zusammen mit Uploadern höchstens etwa 2 Abrufe je Stunde und nur, solange die Tabelle alt ist.
+- Uploader: unverändert (Test).
+- Tests tests/test_ahl_vorrang.py (7):
+  * Uploader kam zuvor -> Zentrale holt;
+  * alter Uploader ohne abruf_von -> holt;
+  * Gegenprobe eigener Abruf -> wartet;
+  * Gegenprobe Tabelle < 2 Std. -> wartet;
+  * nicht_vor gilt;
+  * nach eigenem verworfenem Versuch Stunde gilt;
+  * Uploader ohne Vorrang.
+- Suite: 789 bestanden. 5 Gegenproben, alle ROT: kein Vorrang; nicht_vor ignoriert; auch bei junger Tabelle; auch nach eigenem Abruf;
+  auch für Uploader.
+- Alternative ohne Code: Uploader 2.3.46 mit der neuen fremd.py. Dann teilen auch die Uploader die Tabelle, aber erst, wenn jeder Rechner aktualisiert
+  hat. Vorschlag: VORRANG1 jetzt, 2.3.46 danach.
+- Entscheid beim Supervisor/Nutzer: zusätzliche Abrufe der Zentrale nur in diesem Fall – vereinbar mit "Nutzung geklärt"?
+
+Pin-Vorschlag: nach Abnahme cherry-pick -x 005b2c71 auf main, ahledger.yml auf den neuen main-Stand.
