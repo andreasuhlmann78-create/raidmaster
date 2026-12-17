@@ -1,0 +1,29 @@
+AHSentinel – H122 (c) SUCH-PAUSE BEIM DREHEN: BELEG AUS DEN UPLOADS – DIE PAUSE ALLEIN RETTET KEINE DER VERLORENEN RASTEN (Frage an Supervisor/Nutzer)
+Stand 0.65.860. Noch NICHTS gebaut für (c). Grundlage: Upload 18:57 (Runde 8) und 19:47 (Runde 9), Diag-Zeilen SNIPER-KAUF/-RASTEN, Code 860.
+
+1) WELCHE RASTE GING WARUM VERLOREN (alle 5 Fälle beider Runden, belegt):
+ 18:16:19  1. Raste der Serie  "nicht bereit"  0,31 s nach EIGENER Sniper-Suche (Suche = Anfrage 0.31) – Treffer stand schon 5,05 s
+ 19:31:39  1. Raste der Serie  "nicht bereit"  0,89 s nach EIGENER Sniper-Suche (0.89/31.81/0.89) – Treffer stand 5,60 s
+ 19:33:40  1. Raste der Serie  "nicht bereit"  0,79 s nach EIGENER Sniper-Suche (0.79/87.78/0.79); Raste 2+3 (in 0,2 s) "gedrosselt"
+ 19:32:10  2. Raste (0,62 s nach dem Kauf 19:32:09) "nicht bereit" – letzte Suche 1,93 s vorher, letzter KAUF 0,62 s -> Drossel nach dem eigenen Kauf, keine Suche dazwischen
+ 19:33:40  Raste 2 und 3 "gedrosselt" = PRESS_DEBOUNCE 0,3 s im Kaufweg (Sn:OnTrigger 4705, 860) – nicht die Server-Drossel
+2) WAS DIE PAUSE "SOLANGE GEDREHT WIRD" DARAN ÄNDERT: nichts.
+ - Die Pause beginnt MIT der ersten Raste. Die drei Such-Fälle sind jeweils die ERSTE Raste – die Suche lief schon 0,3–0,9 s VORHER. Ursache ist Sn:TickInner 5259–5287:
+   bei angezeigtem Treffer nur Halt HIT_HOLD 3 s (neu) bzw. HIT_HOLD_REPEAT 1,5 s (Entscheid 28.11.), danach sucht der Sniper wieder.
+ - Zwischen zwei Rasten sucht der Sniper heute schon nicht: RASTE_KEEP_S 2,5 s (H90) und NR_SEARCH_HOLD_S 3 s (H89 (2)). In keiner Zeile beider Uploads lag eine
+   eigene Suche zwischen zwei Rasten einer Serie.
+ - Nachbau 860 (s861_rasten_tempo, Suche 0,9 s Drossel, Kauf 0,5 s): Treffer 4,2 s alt, 3 Rasten im Abstand 2 / 1 / 0,5 s -> 3/3/3 Käufe; "sofort" (0,07 s) -> 1 Kauf (2× gedrosselt).
+3) ZWEI TEILE DES AUFTRAGS SIND SO NICHT BAUBAR (Begründung):
+ a) "Raste bei nicht bereit merken und ausführen, sobald bereit": Forever blockt Kauf/Reservierung ohne Tastendruck/Mausrad (ADDON_ACTION_BLOCKED, Befund 8. Nov.;
+    Sn:AutoReserveBlocked 4195–4201 gibt in Forever immer true; Kommentar H89 (2) 4537/4538). Das Ereignis "bereit" ist kein Tastendruck -> wird geblockt.
+    Möglich ist nur: Treffer halten (H65 nrHold, gibt es) + Meldung "bereit – jetzt drehen" (gibt es) -> die NÄCHSTE Raste kauft.
+ b) "sofort -> 3 Käufe": die 2. und 3. Raste fallen in PRESS_DEBOUNCE 0,3 s = Kaufweg ("Kaufweg sonst unverändert"). Ohne Änderung dort bleibt "sofort" bei 1 Kauf.
+4) VORSCHLAG (wirkt auf die belegte Ursache, Verhalten nur bei angezeigtem Treffer):
+ V1 = H112-Vorschlag: solange ein kaufbarer Treffer angezeigt wird, startet der Sniper KEINE eigene Suche (statt Halt 3 s / 1,5 s). Ende: gekauft, weg, Ziel erfüllt,
+     Spieler wechselt, oder Höchstdauer (Treffer-Frische RESULT_FRESH 30 s, danach EINE Auffrischungs-Suche). Waren-Treffer (nur 3 s frisch) ausgenommen.
+     Dazu die Pause aus (c) (ab jeder Raste keine Suche, endet sobald die Raste verarbeitet ist; Höchstdauer 10 s), damit die Regel auch beim Drehen ohne Treffer gilt.
+     Ändert die Entscheide 28.11. (Halt 3 s / 1,5 s) für Einzel-Treffer -> Entscheid Nutzer nötig.
+ V2 = nur die Pause aus (c) wie beauftragt (wirkt laut Beleg auf keinen gemessenen Fall).
+ Für "sofort": PRESS_DEBOUNCE ist Kaufweg (Schutz gegen Doppelkauf aus EINEM Ereignis). Ob er sinken darf (z. B. 0,1 s), muss erst gemessen werden: wie viele Ereignisse
+     liefert EINE Raste in Forever? Ab 860 steht das in "Rad-Ereignisse n" neben "Rasten n" -> nächster Upload.
+Bis zur Antwort baue ich weiter: H123 (861), H124, H125 (2), H113 (i).
