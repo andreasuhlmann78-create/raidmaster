@@ -1,0 +1,38 @@
+GILT FÜR ALLE SITZUNGEN (Projekte, Hilfs-Sitzungen, Supervisor) – auch für Projekte ohne eigenen Ordner hier. Zuerst die Nachricht 12:33, darunter der Befehl 12:35 (geht vor).
+
+ANWEISUNG DES NUTZERS AN ALLE PROJEKTE (17.12.2026 12:33, weitergegeben vom Supervisor 12:40) – LAPTOP-WECKER AUS, HEUTE ABEND NEU MIT DEM PC
+"Bitte alle Routinen und Wecker, die auf dem Laptop laufen, sofort einstellen und sobald ich am Abend am PC bin, wieder neu aufsetzen. Auch die Projekte selbst
+werden neu mit dem PC verbunden. Bitte alles dafür vorbereiten."
+
+ERLEDIGT (Supervisor 12:34): ausgeschaltet (nicht gelöscht) – alle geplanten Aufgaben mit Bindung an einen Rechner:
+ - "AHS Wecker 30 Min." und "AHS Wecker 60 Min." (an den Laptop gebunden, weckten die AHSentinel-Sitzung)
+ - "Discord und Zenial Betreuung" (an einen Rechner gebunden, Projekt Online-Präsenz)
+ Cloud-Aufgaben ohne Rechner laufen weiter (Supervisor-Prüfungen :07/:37, Homezugriff/CurseForge, Markt-Tabellen, Blueposts, Raids, Rezeptdaten, Markt-Überwachung,
+ Gmail-Aufräumen, Schlüssel-Erinnerung) – sie hängen an keinem Laptop.
+
+FÜR JEDE PROJEKT-SITZUNG BIS HEUTE ABEND:
+ 1. KEINE neuen Wecker/geplanten Aufgaben mit send_later oder an den Laptop gebunden stellen. Ausgeschaltete NICHT wieder einschalten.
+ 2. Laufende Arbeit sauber abschliessen: committen, pushen, nachprüfen (origin/main), berichte/<Projekt>/stand-aktuell.md GANZ neu schreiben – mit Abschnitt
+    "Neu aufsetzen am PC": welche Wecker diese Sitzung braucht (Name, Takt, Zweck, genauer Text), welche Ordner/Repos sie braucht, offene Punkte.
+ 3. Danach nichts Neues mehr anfangen, das einen Wecker braucht. Wartet auf den Neustart am PC.
+
+HEUTE ABEND (wenn der Nutzer am PC ist, Reihenfolge):
+ 1. Nutzer verbindet die Projekte im Claude-Desktop-Programm am PC neu.
+ 2. Jede Projekt-Sitzung liest zuerst ihre stand-aktuell.md und offen-*.txt, stellt dann ihre Wecker neu (an den PC gebunden, wie im Abschnitt "Neu aufsetzen am PC"),
+    belegt sie mit list_triggers (Gerät, nächste Zeit) und meldet es in berichte/<Projekt>/.
+ 3. Supervisor prüft die Liste aller geplanten Aufgaben (kein Laptop mehr, alle nötigen da) und meldet dem Nutzer.
+BEFEHL DES NUTZERS AN ALLE PROJEKTE (17.12.2026 12:35, weitergegeben vom Supervisor) – ERGÄNZT nachricht-laptop-wecker-aus-2026-12-17.txt
+"Die Projekte können noch weiter arbeiten, bis zum Wechsel an ihre Nachfolger auf dem PC."
+
+DAS GILT AB JETZT (ersetzt Punkt 3 "nichts Neues mehr anfangen" der Nachricht von 12:33):
+ 1. WEITERARBEITEN wie bisher: offene Aufträge in eurer offen-*.txt der Reihe nach umsetzen, committen, pushen, nachprüfen. Kein Stillstand.
+ 2. Wecker bleiben aus: keine neuen Wecker auf dem Laptop stellen, ausgeschaltete NICHT wieder einschalten. Ihr arbeitet, solange eure Sitzung läuft.
+ 3. ÜBERGABE AN DEN NACHFOLGER AM PC vorbereiten: berichte/<Projekt>/stand-aktuell.md nach JEDEM erledigten Schritt ganz neu schreiben, so dass die neue
+    Sitzung am PC ohne Rückfrage weitermacht. Pflicht-Abschnitt "Übergabe an den Nachfolger am PC":
+    - Version und was gerade in Arbeit ist (Datei, Stand, nächster Handgriff)
+    - nächste Schritte in Reihenfolge
+    - welche Wecker der Nachfolger neu stellen muss (Name, Takt, genauer Text)
+    - welche Repos/Ordner er braucht
+    - offen beim Nutzer
+ 4. Halbfertiges nie ungepusht liegen lassen: lieber in kleinen Schritten pushen. Was nicht auf origin/main steht, ist für den Nachfolger verloren.
+ 5. Beim Wechsel: Die alte Sitzung hört auf, sobald der Nachfolger am PC gestartet ist (eine Sitzung je Addon). Der Nachfolger liest zuerst stand-aktuell.md und offen-*.txt.
