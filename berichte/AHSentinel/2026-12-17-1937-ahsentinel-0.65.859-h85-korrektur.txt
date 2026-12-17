@@ -1,0 +1,10 @@
+AHSentinel 0.65.859 – H85 SCHRITT 0 KORREKTUR (EIGENER FEHLER, NUR MESSUNG) – umgesetzt, zur Prüfung
+Zeit 19:37 (Europe/Zurich, 2026-12-17). Auf 0.65.858 aufgebaut. Zip md5 dc0aabcc. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 858: nur AHAnalyzerPro.lua (A:NoteMVJump, eine Bedingung + Version), toc, CHANGELOG EN/DE. Werte und Aufrufer unverändert, nur die Einstufung der
+ Messzeile MW-SPRUNG / MW-SPRUNG-SUMME.
+URSACHE (Upload 17.12. 18:57, Bericht messung-upload-1857): "würde ersetzen" prüfte nur jetzt ≤ 1,5 × Median. 5956 (jetzt 85, Median 289) und 6305 (jetzt 100, Median 2750)
+ standen deshalb falsch als "würde ersetzen" – der Markt stand JETZT nicht beim Median.
+ÄNDERUNG: beidseitig Median / 1,5 ≤ jetzt ≤ 1,5 × Median (MV_JUMP_NOW_F), dazu wie bisher ≥ 5 Stunden-Werte.
+TESTS: s859_mw_sprung_beidseitig (Sprung nach oben mit jetzt unter dem Median -> nur markieren; Sprung nach unten mit jetzt beim tiefen Wert -> nur markieren; Banner mit
+ jetzt beim Median -> würde ersetzen): 859 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 858 FAIL 2. MW-Tests s831, s835, s840 ×2, s844, s856, s859: 7/7.
+Die Auswertung des Uploads (H85-Zahlen, Ursachen H113/H112 mit Fragen an den Supervisor) steht im Bericht messung-upload-1857.
