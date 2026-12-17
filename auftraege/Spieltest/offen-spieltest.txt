@@ -1,5 +1,14 @@
 AKTUELL (17.12. 04:20): Runde 7 – berichte/Supervisor/2026-12-17-0420-spieltest-extern-runde7.md (0.65.844). Fasst alle NEU ZU TESTEN seit 0.65.811 zusammen. Ersetzt Runde 6.
 
+NEU ZU TESTEN (für 15.12. abends bzw. den nächsten Test) seit 0.65.849–0.65.852 (Supervisor 17.12. 06:43, Code geprüft):
+ H115 (0.65.849): Runde 7 B1/B3 wiederholen – Vollscan, danach OHNE eigene Suche Einkauf › Entzauber-Schnäppchen öffnen. Erwartet: Teile wie in Markt › Entzaubern
+  (Rendite-Grenze des Einkaufs beachten) oder ein Leer-Text mit Grund und Zahlen statt "Erst im Einkauf suchen". Danach /reload + Upload: Zeile DE-LISTE mit Zahlen je Stufe.
+  B3: "Höchstens 5g" an -> Liste zeigt nur Teile ≤ Rest der Grenze (kein 47g-Teil); alle darüber -> Leer-Text "Alle n lohnenden Teile kosten mehr …", Knopf "Grenze erreicht".
+ H116 (0.65.850): Auktion für 2 Std. einstellen -> Spalte Restzeit sofort "2 Std." (nicht "1 Std."); unter 1 Std. Minuten aufgerundet.
+ H117 (0.65.851): Diagnose/Upload: Zeile "Preisquelle: Markt-Scan vor n Min." mit genau einem "vor".
+ H118 (0.65.852, Messung): mit Sniper-Ziel, dessen Max über "lohnt bis" liegt, 1× drehen (Warnung) -> /reload + Upload: SNIPER-RASTEN/-KAUF-Gründe "Warnung Max"
+  statt "abgelehnt"; Summe der Gründe = Rasten.
+
 NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.847–0.65.848 (Supervisor 17.12. 06:15, Code geprüft):
  H113 (0.65.847): Runde 7 A5 wiederholen – Ware-Ziel (z. B. Wollstoff) mit stehendem Angebot ≤ Max, Sniper ~3 Min. laufen lassen, nicht kaufen. Erwartet: Chat höchstens 1×
   je Angebot ("Treffer: …" für dieselbe Menge/Preis nicht wiederholt), Treffer und "ohne Raste" steigen nicht bei jedem Verschwinden/Wiederkommen. Danach /reload + Upload:

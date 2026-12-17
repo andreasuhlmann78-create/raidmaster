@@ -4,6 +4,32 @@ FREIGABE NUTZER 17.12. 06:05 – PLAN H114 (b) (Bericht 2026-12-17-0542-plan-h11
  Budget 5g, Schutz CheckHighMax/LimitWarn/PriceOK unverändert – die Warnung "Max über lohnt bis" kommt also weiter, wenn das günstigste Angebot darüber liegt).
  Verdacht im Plan (Ware: Menge leer -> heute 1000 statt Budget/Max) beim Bau belegen und mit Menge 20 lösen.
 
+PRÜFUNG 0.65.849–0.65.852 (Supervisor 17.12. 06:43, Wecker) – 849 (H115 (a)+(B3)) ANGENOMMEN MIT BEFUND H120 (NIEDRIG), 850 (H116) ANGENOMMEN, 851 (H117) ANGENOMMEN,
+ 852 (H118 (1)+(2)) ANGENOMMEN. Kaufweg in allen vier unverändert (Sniper nur Messung in 852; Entzauber-Einkauf: Liste gefiltert, Kauf-Prüfung Judge/Next unverändert).
+ Geprüft: Zip md5 849 3611f1c8, 850 41648487, 851 75f86a47, 852 812e65b5 = Berichte 0615/0617/0617/0633; 848 (19ec24e5) und 849 aus der Git-Geschichte (announce/
+  aufgeräumt). addon_check 852 OK (kein FEHLER). Lua-Syntax DEBuy/UI_Buy/Diag/10 Locales 849, UI_Auctions 850, Diag 851, Sniper/AHAnalyzerPro 852 mit lupa: OK.
+ cmp = Berichte: 849 DEBuy, UI_Buy, Diag (DE-LISTE in NODEV_ORDER), Locale + 9 Sprachen (je 2 Texte, Platzhalter %d/%s gleich in allen), Version, toc, CHANGELOG;
+  850 nur UI_Auctions; 851 nur Diag; 852 nur Sniper; je dazu Version, toc, CHANGELOG EN/DE. Buy/Seller/Books/Watcher in allen unverändert; Sn:PriceOK 852 = 851.
+ 849 DEBuy Zeile für Zeile: Stufen-Zähler im 1. Durchlauf (ohne Preis / älter 30 Min. / übersprungen / Ware / nicht entzauberbar) in derselben Reihenfolge wie die alte
+  Bedingung -> jede Zeile genau einmal; 2. Durchlauf über eligible: lohnend / in Arbeit / ohne Wert / darüber -> Summe = Zeilen ✓. lastStats nur ohne nosort (Wächter
+  überschreibt nicht) ✓. AffordFilter: Rest = MaxGold (immer > 0, Vorgabe 5g) − session.paid; Liste nur Preis ≤ Rest; Next (einziger Aufrufer BuyNext mit VisibleDE)
+  meldet "Grenze erreicht", wenn alles darüber; bestehende Prüfung paid + Preis > Max (DEBuy 353) bleibt ✓ -> Liste = Knopf (K2) ✓. Leer-Text-Reihenfolge: Suche läuft
+  / nAll 0 (mit Grund) / alle über Grenze / Itemstufe / Stufen ✓.
+ 850: m = ceil(s/60) ≥ 1; ab 60 Min. Std. aufgerundet. Nachgerechnet: 7190 -> 2 Std., 7200 -> 2, 3600 -> 1, 3599 -> 1 Std., 1790 -> 30 Min., 59 -> 1 Min. ✓ (3601 -> 2 Std.,
+  wie die Restzeit im Spiel aufrundet, kein Befund). Laufzeit-Prüfung Z. 256 in Sekunden unberührt ✓.
+ 851: "Markt-Scan %s" – das "vor"/"ago" nur aus A:FormatAgo ✓.
+ 852 Sniper Zeile für Zeile: "Warnung Max" in Sn:Buy (4132) wird NACH dem "gesendet" aus OnTriggerInner (4748) gesetzt -> überschreibt richtig, NoteNotch (4570) macht nur
+  aus gesendet/bestätigt ein "abgelehnt" ✓. Sn:Confirm "Kauf offen" (4252) ✓. Fehlerweg (OnTrigger): Grund "Fehler" per pcall, dann error() wie bisher ✓. RASTEN_ORDER
+  mit beiden neuen Gründen ✓. Rückgabewerte/Reihenfolge unverändert ✓.
+ Spieler-Notizen 849–852 EN/DE kurz, sinngleich, ohne Nummern/Namen ✓.
+H120 (NIEDRIG, aus 0.65.849, im Code belegt) LEER-TEXT "AUS DEM LETZTEN SCAN …" GEHT NICHT AUF: UI_Buy 610 zeigt "n geprüft" (= alle Zeilen), aber nur die Teile
+ "älter als 30 Min.", "über Lohnt bis", "in Arbeit" – übersprungen, ohne Wert, Ware, nicht entzauberbar, ohne Preis fehlen (Beispiel: 12 geprüft, 0 / 3 / 0, Rest 9 ohne
+ Wert -> Spieler sieht 12 ≠ 3). Erste Direktive: jede Zahl geht auf. Auftrag: im Leer-Text nur Stufen > 0 nennen und alle Ausfälle aufführen (oder "n übrige" so, dass die
+ Summe = geprüft ist). Dazu (Messgenauigkeit DE-LISTE): (1) DEBuy 158 liest FactorPending einmal vor der Schleife, Judge (113) bei jeder Zeile – mit A:Pause() kann es
+ dazwischen wechseln -> Zählung je Zeile mit demselben Wert wie Judge (z. B. Judge-Rückgabe oder Pending je Zeile). (2) "über Lohnt bis" umfasst auch Gewinn < 10c
+ (profit < MIN_PROFIT) -> Bezeichnung genau machen (z. B. "über Lohnt bis/unter 10c Gewinn"). Nur Anzeige/Messung, Kauf-Prüfung nicht ändern. Test mit Gegenprobe 849.
+ Spieltest: H115, H116, H117, H118 eingetragen. Reihenfolge für AHS: H119 (853), H114 (b) (854), dann H120. Keine neuen Spieltest-Berichte, keine FRAGE AN SUPERVISOR /
+ neuen "Offen beim Nutzer" in 0615–0633, kein RELEASE-KANDIDAT; CurseForge = 0.65.717. AHS still: nein (letzter Commit 06:34).
 PRÜFUNG 0.65.847–0.65.848 (Supervisor 17.12. 06:15, Sicherheits-Wecker) – 847 (H113 (a)+(b)+(c)) ANGENOMMEN MIT BEFUND H119 (NIEDRIG), 848 (H114 (a)) ANGENOMMEN.
  Kaufweg in beiden unverändert.
  Geprüft: Zip md5 847 ffd2848e = Bericht 0540, 848 19ec24e5 = Bericht 0605; 846 (a2d79f8c) aus announce/. addon_check 848 OK (kein FEHLER); 847 meldet nur "niedriger als
