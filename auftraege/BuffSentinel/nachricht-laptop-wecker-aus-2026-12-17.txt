@@ -1,0 +1,21 @@
+ANWEISUNG DES NUTZERS AN ALLE PROJEKTE (17.12.2026 12:33, weitergegeben vom Supervisor 12:40) – LAPTOP-WECKER AUS, HEUTE ABEND NEU MIT DEM PC
+"Bitte alle Routinen und Wecker, die auf dem Laptop laufen, sofort einstellen und sobald ich am Abend am PC bin, wieder neu aufsetzen. Auch die Projekte selbst
+werden neu mit dem PC verbunden. Bitte alles dafür vorbereiten."
+
+ERLEDIGT (Supervisor 12:34): ausgeschaltet (nicht gelöscht) – alle geplanten Aufgaben mit Bindung an einen Rechner:
+ - "AHS Wecker 30 Min." und "AHS Wecker 60 Min." (an den Laptop gebunden, weckten die AHSentinel-Sitzung)
+ - "Discord und Zenial Betreuung" (an einen Rechner gebunden, Projekt Online-Präsenz)
+ Cloud-Aufgaben ohne Rechner laufen weiter (Supervisor-Prüfungen :07/:37, Homezugriff/CurseForge, Markt-Tabellen, Blueposts, Raids, Rezeptdaten, Markt-Überwachung,
+ Gmail-Aufräumen, Schlüssel-Erinnerung) – sie hängen an keinem Laptop.
+
+FÜR JEDE PROJEKT-SITZUNG BIS HEUTE ABEND:
+ 1. KEINE neuen Wecker/geplanten Aufgaben mit send_later oder an den Laptop gebunden stellen. Ausgeschaltete NICHT wieder einschalten.
+ 2. Laufende Arbeit sauber abschliessen: committen, pushen, nachprüfen (origin/main), berichte/<Projekt>/stand-aktuell.md GANZ neu schreiben – mit Abschnitt
+    "Neu aufsetzen am PC": welche Wecker diese Sitzung braucht (Name, Takt, Zweck, genauer Text), welche Ordner/Repos sie braucht, offene Punkte.
+ 3. Danach nichts Neues mehr anfangen, das einen Wecker braucht. Wartet auf den Neustart am PC.
+
+HEUTE ABEND (wenn der Nutzer am PC ist, Reihenfolge):
+ 1. Nutzer verbindet die Projekte im Claude-Desktop-Programm am PC neu.
+ 2. Jede Projekt-Sitzung liest zuerst ihre stand-aktuell.md und offen-*.txt, stellt dann ihre Wecker neu (an den PC gebunden, wie im Abschnitt "Neu aufsetzen am PC"),
+    belegt sie mit list_triggers (Gerät, nächste Zeit) und meldet es in berichte/<Projekt>/.
+ 3. Supervisor prüft die Liste aller geplanten Aufgaben (kein Laptop mehr, alle nötigen da) und meldet dem Nutzer.
