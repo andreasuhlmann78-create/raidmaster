@@ -1,0 +1,41 @@
+BuffSentinel – Bericht an die Prüf-Sitzung · 17.12.2026 · Version 0.9.114 (Testversion, announce/) · umgesetzt, zur Prüfung
+
+A) AUSWERTUNG SPIELDATEN 0.9.113 (Upload 17.12. 05:02, Forever, Spielzeit 08.12. 18:07–18:52; Werkzeug offline/auswertung.py --ab 0.9.112)
+   Gruppenkampf (5er-Gruppe, Gruppenrahmen 5, 27 Kämpfe):
+   - OVERLAY: Bann-Overlay des Clients in jeder Probe gesehen (16–78 je Kampf), gezeigt 0, geschützt 0, Farbe lesbar 0.
+   - BANNBAR: Debuff-Symbole 0, bannbar 0 in allen Kämpfen; AURA: Auren im Kampf gesperrt (Build 71309/16001), UNIT_AURA der Gruppe 3–16 je Kampf.
+   - Kampflog-Fenster "neue Zeilen 0" in JEDEM Kampf, die letzte Zeile war aber in jeder Probe lesbar (geschützt 0).
+   - BLOCKIERT 0 (keine Sperr-Meldung). LEISTUNG: längster Rahmen 1,0 ms, über 16 ms: 0.
+   - Offen: Ob in diesen Kämpfen ein Mitspieler Gift/Fluch hatte, steht nicht im Protokoll (bannbar 0 kann "keins da" oder "nicht lesbar" sein).
+     -> Rückmeldung des Nutzers zu Schritt 8 der Spieltest-Liste nötig, sonst Wiederholung mit 0.9.114.
+   Weitere Punkte:
+   - WAFFE im Kampf: BELEGT – 2 Wechsel im Kampf, beide gewechselt, blockiert 0, längster 218 ms.
+   - T274: Vorwarnung 1, Ton gespielt 1/aus 0 belegt; Ablauf 0 und Wiederholung 0 – der Schlachtruf lief in keinem Kampf ab (Rest beim
+     Kampfbeginn z. B. 82 s, Kämpfe kürzer). Kein Fehler, noch nicht gemessen.
+   - T279: 27 Kämpfe, 76 verglichen, max 0,6 s (ein Wert knapp über 0,5 s), Blizzard-Ziffern 0. Zweiter Rechner: 1 Kampf, max 0,1 s.
+     Die Abweichung von 660 s (07.12.) kam nicht wieder; die Zauber-ID (ab 5 s, 0.9.113) erscheint erst beim nächsten Fall.
+   - Freundes-Plaketten: 27 bzw. 103 Zeilen PLAKETTE, Einstellung stimmt / automatisch aus, keine Fehler.
+
+B) BEFUND aus A) – Kampflog-Fenster zählte immer 0 (behoben 0.9.114)
+   Ursache (Code belegt): BB:CountChat verglich GetNumMessages am Kampfbeginn mit dem Kampfende. Ist das Fenster voll, fallen alte Zeilen
+   weg und die Zahl bleibt gleich -> 0 neue Zeilen, auch bei hunderten neuen. Die gleichzeitig lesbare letzte Zeile (jede Probe) passt dazu.
+   Fix: Hook auf AddMessage des Kampflog-Fensters (hooksecurefunc, je Rahmen genau einmal, schwache Tabelle), zählt nur in einem
+   gemessenen Kampf, behält höchstens 300 Texte, wertet erst am Kampfende aus (betroffen/schwindet nach Blizzard-Vorlagen, geschützt
+   gezählt). Neue Zeile KAMPFLOGFENSTER: Hook ja/nein, geschriebene Zeilen, behalten, betroffen, schwindet, geschützt, Zahl beim Start/Ende,
+   Höchstzahl. BANNBAR bleibt unverändert (Vergleich alt/neu möglich). Keine Namen.
+   Selbsttest T306: volles Fenster (5/5) -> neu 4, betroffen 1, schwindet 1, geschützt 1, alte Zählung 0; Zeile ausserhalb des Kampfs nicht
+   gezählt; zweiter Kampf ohne doppelten Haken. Gegenproben: ohne Hook "falsch: first,second"; ohne Einmal-Sperre "falsch: second".
+   Auswertung liest die neue Zeile (Gruppe: Kampflog-Fenster).
+
+C) T126 in Bildern (Nachbau retail/enUS T250 rot: T126 bis 11,7 ms gegen Median 4–5 ms)
+   Ursache belegt: ein Schritt der Speicherbereinigung fiel in T126. Gegenprobe mit gestoppter Bereinigung: 0.9.113 und 0.9.114 gleich
+   (3,4–4,3 ms). Unbenutzte neue Funktionen verschoben nur den Zeitpunkt. Fix: Selftest.Slice() vor und nach dem simulierten Kampfbeginn
+   (Sim stellt den Zustand je Bild her). Danach alle 8 Nachbauten PASS.
+
+D) CHANGELOG: In 0.9.112/0.9.113 fehlten die Überschriften "## 0.9.112/0.9.113" (mein Fehler beim Veröffentlichen). Ergänzt; rel2.sh setzt
+   die Überschrift jetzt selbst und bricht ab, wenn die Version schon drinsteht.
+
+E) BP-2026-12-10-3 (Weltbuffs in allen Hauptstädten): bestätigt – BuffSentinel nennt keine Orte oder Erreichbarkeit dieser Weltbuffs
+   (Suche nach Namen, Zauber-IDs 16609/22888/460940 und Gebietsnamen im ganzen Code: 0 Treffer). Keine Änderung nötig.
+
+F) Wecker: Diese Sitzung hat keine Wecker (keine geplante Aufgabe für BuffSentinel in der Liste). Sie arbeitet, wenn der Nutzer "Repo" schreibt.
