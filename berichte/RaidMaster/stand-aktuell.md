@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 17.12.2026 09:13 · Uploader 2.3.45 · main d24a7344 (+ AHL-MAIL1, AHL-STALL1, GEHIRN-GEDAECHTNIS1) · Job-Repo: ahledger d24a7344 (17.12. 05:27), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97 · zur Abnahme: teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758; bereit, nur bei Bedarf: ahl-vorrang 005b2c71
+## Stand 17.12.2026 12:40 · Uploader 2.3.45 · main 5f20d629 · Job-Repo: ahledger d77e7444 (Rückweg 17.12. 09:20), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97 · zur Abnahme: gehirn-speicher 6462200f (HÖCHSTE STUFE), teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758; bereit bei Bedarf: ahl-vorrang 005b2c71
+- 17.12.2026 12:40 Bericht 2026-12-17-1240: GEHIRN-SPEICHER1 – Journal je Runde, messen Runde für Runde: ganzer Lauf 251 MB (d24a7344: 357, d77e7444: 211); Speicher-Zeilen + Gehirn-Grenze; Tabelle war im Abbruch-Lauf schon abgelegt.
 - 17.12.2026 09:13 Bericht 2026-12-17-0913 DRINGEND: Gehirn schreibt seit Pin d24a7344 nicht (gehirn.json 04:18 UTC); Nachbau lokal ok (34 Runden, 6,4 MB Journal); Protokoll der Läufe nötig; Rückweg Pin d77e7444.
 - 17.12.2026 06:00 Bericht 2026-12-17-0600: Horde-Tabelle wieder frisch (geholt 04:17 von zentral); Verdacht Uploader-Vorlauf nicht bestätigt; Gehirn holt 33 Runden beim nächsten Stand.
 - 17.12.2026 05:03 Berichte 2026-12-17-0503/2026-12-17-0504: GEHIRN-GEDAECHTNIS1 (84-Std.-Regel war Ursache; 33 Runden ohne Lücke gesichert im Zweig sicherung-gehirn-journal-2026-12-17; nur ergänzen, > 14 Tage) und WAECHTER-STILL1 (strukturell: gelernt = heute, Kandidat nie besser je Gold; Vorschlag A).
@@ -20,7 +21,7 @@
 - MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu.
 
 ## Nächste Schritte (Reihenfolge)
-1. Nach Abnahme: cherry-pick teilscan a26dacc4 auf main; ahl-vorrang 005b2c71 nur, wenn wieder 'wartet' ohne abruf_von; Uploader 2.3.46 (fremd.py mit 11 Feldern) nur auf Auftrag.
+1. Nach Abnahme: cherry-pick gehirn-speicher 6462200f (dann Speicher-Zeile des ersten Laufs auswerten) und teilscan a26dacc4; ahl-vorrang 005b2c71 nur, wenn wieder 'wartet' ohne abruf_von; Uploader 2.3.46 (fremd.py mit 11 Feldern) nur auf Auftrag.
 2. MARKT-HORDE-EU1: FEST-Liste, Verlauf, Geschichte; Nachweis "nicht in Training/Prüfmenge/Prüfsteinen"; Platz und Tempo.
 3. Plan c) gemeldet (2026-12-15-0437); Umsetzung nur nach Entscheid.
 4. Teile-Zeiten WT: Median je Teil nach 3 weiteren Läufen.

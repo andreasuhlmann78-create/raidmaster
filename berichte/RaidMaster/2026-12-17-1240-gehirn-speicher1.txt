@@ -1,0 +1,61 @@
+Bericht RaidMaster-Sitzung · 17.12.2026 · GEHIRN-SPEICHER1 – Speicher des Gehirns gesenkt, Speicher je Lauf im Protokoll, eigene Grenze
+Status: umgesetzt, zur Prüfung. Prüfzweig pruefung/gehirn-speicher, Stand 6462200f (Basis main 5f20d629). main unverändert. Sicherungszweige bleiben.
+
+(1) Gemessen – ganzer zentral.py-Lauf wie im Job (Verlauf, Abruf, Märkte, eigene Scans, Gehirn), echte Daten aus der lokalen Kopie, Schreiben im
+    Speicher. Spitze = ru_maxrss des Prozesses; /usr/bin/time gibt es hier nicht.
+  Stand                     Spitze    Dauer   Ergebnis
+  d77e7444 (Rückweg)        211 MB    5,3 s   4 Runden, 59 Fälle
+  d24a7344 (Gedächtnis)     348–357   10,2 s  35 Runden, 3781 Fälle
+  6462200f (neu)            251 MB    8,2 s   35 Runden, 3781 Fälle, MdAPE alt 0,3715 / neu 0,2857 (gleich wie d24a7344)
+- Ursache des Mehrbedarfs, belegt: Das ganze Journal als ein dict sind 113 MB Python-Objekte (33 Runden; JSON-Text 16 MB). Beim Schreiben kamen
+  JSON-Text und gzip-Kopie dazu. messen() allein: 148 MB (ganz) gegen 65 MB (Runde für Runde), gleiche Fälle.
+- Runner-Grenze: kann ich NICHT belegen, weil ich die Läufe des Job-Repos nicht sehe.
+  * Lokal lief selbst d24a7344 mit 357 MB durch. Auf "stunde" reichte es nicht. Also hat der Runner (Bot-Server) zur Laufzeit weniger als etwa
+    0,4–0,5 GB frei für den Job, oder eine Grenze der Steuergruppe (Verdacht, zu messen).
+  * Am 07.12. meldete das Training dort "Speicher frei 3038 MB". Wenn das heute noch stimmt, laufen um :16 andere Jobs gleichzeitig.
+  * NEU im Protokoll jedes Laufs: "Speicher vor dem Gehirn: frei X MB, Grenze Steuergruppe Y, Spitze bisher Z MB" und "… nach dem Gehirn …".
+    Der erste Lauf mit dem neuen Pin belegt Grenze und Spitze.
+
+(2) Speichersparend
+- Journal: eine Datei je Runde, auswertung/gehirn-journal/<stand>.json.gz.
+  * messen() liest Runde für Runde (Generator) und gibt sie frei.
+  * Behaltene und zurückgeholte Runden gehen nur mit ihrem Prüfwert (sha) weiter, ohne Lesen.
+  * Hochgeladen wird je Lauf nur die neue Runde (~0,2 MB statt 6,4 MB).
+- Übergang: Die bisherige Einzeldatei (heute 4 Runden) wird einmal in Runden-Dateien geteilt; eine vorhandene Runden-Datei hat Vorrang. Danach wird
+  die Einzeldatei nicht mehr mitgeführt, alle ihre Runden stehen einzeln.
+- Sicherung: Neuer Zweig im Daten-Repo "sicherung-gehirn-journal-2026-12-17-runden" (Commit f6628968), dieselben 33 Runden, je Runde eine Datei.
+  Der Zweig von heute früh und der des Supervisors bleiben.
+- Ziel "Spitze ≤ 50 % des Runners": Die Grenze aus (3) ERZWINGT es für das Gehirn. Ob 251 MB darunter passen, zeigt die erste Speicher-Zeile.
+
+(3) Tabelle nie verhindert
+- Die Tabelle wird VOR dem Gehirn abgelegt (Reihenfolge in zentral.py: Abruf -> Verlauf -> Märkte -> eigene Scans -> Gehirn).
+- Beleg aus dem abgebrochenen Lauf 06:16 UTC: Im Vermerk ahledger stehen "geholt 06:16 UTC, Stand 05:34" und der Verlauf-Commit 06:16 UTC – die
+  Tabelle WAR abgelegt. Es fehlte "nur" das Gehirn.
+  Hinweis: Die Aussage "wieder KEINE neue AHledger-Tabelle" im Auftrag trifft darum für 06:16 nicht zu (Verdacht: für 07:16/07:37 gleich).
+- Neu: Das Gehirn bekommt eine eigene Grenze für den Adressraum: jetzt + 50 % des freien Speichers (kleiner, falls eine Grenze der Steuergruppe oder
+  eine bestehende harte Grenze enger ist), danach zurückgesetzt.
+  Wird sie erreicht: MemoryError -> "Gehirn: ABGEBROCHEN – Speicher-Grenze erreicht …", Ergebnis "speicher" -> rot mit Meldung statt "Killed".
+  Der Lauf endet sauber, Tabelle und Verlauf sind schon abgelegt.
+
+(4) Tests / Gegenproben
+- tests/test_gedaechtnis.py (13):
+  * Speicher-Spitze von messen() Runde für Runde < 60 % von d24a7344, gleiches Ergebnis (Gegenprobe d24a7344 im Test selbst);
+  * Lauf gibt Runden einzeln weiter (Generator);
+  * Grenze bricht sauber ab (eigener Prozess, 400 MB anfordern -> MemoryError);
+  * Grenze nie über harter Grenze;
+  * Speicher-Abbruch im Job: rot, Tabelle abgelegt, Grenze zurück;
+  * unlesbare Runde / unlesbare Einzeldatei rot;
+  * Einzeldatei wird geteilt;
+  * Sicherung nur per sha, zu alte nie gelesen, beim 2. Lauf nicht mehr gelesen;
+  * Verlust ohne Regel rot;
+  * die bisherigen Gedächtnis-Tests.
+- test_gehirn / test_gehirn_alle auf Runden-Dateien angepasst.
+- Suite: 795 bestanden.
+- 10 Gegenproben, alle ROT: alle Runden auf einmal im Lauf; runden_lesen liest nichts; unlesbare Runde nicht abgefangen; Sicherung überschreibt;
+  Einzeldatei überschreibt Runden-Datei; Einzeldatei bleibt liegen; Sicherung jedes Mal gelesen; MemoryError wie Fehler; Grenze nicht zurück;
+  "speicher" nicht rot.
+- ulimit: Der Nachbau mit "ulimit -v" taugt hier nicht als Beleg, weil der Nachbau Git als Unterprozess nutzt, das unter der Grenze still weniger
+  liest. Den Abbruch selbst belegt der Test im eigenen Prozess.
+
+Pin-Vorschlag (setzt die Prüf-Sitzung): nach Abnahme cherry-pick -x 6462200f auf main, ahledger.yml auf den neuen main-Stand. Bitte die erste
+Zeile "Speicher vor dem Gehirn …" des Laufs prüfen und an mich zurückmelden (Runner-Grenze).
