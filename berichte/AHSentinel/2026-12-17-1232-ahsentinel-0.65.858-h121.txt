@@ -1,0 +1,21 @@
+AHSentinel 0.65.858 – H121 BLIZZARD-WERTE NUR MIT NENNUNG – umgesetzt, zur Prüfung
+Zeit 12:32 (Europe/Zurich, 2026-12-17). Auf 0.65.857 aufgebaut. Zip md5 213f16a6. addon_check OK. Nur announce/. Kein Data_W4.lua im Zip.
+Datei-Abgleich gegen 857: Fremd.lua (A:MarketValueBlend: Blizzard nur mit opts.w4), Tooltip.lua (3 Aufrufe mit w4 = true), UI_MarketView.lua (1 Aufruf mit w4 = true),
+ AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher/UI_Sniper/Param/ShoppingLists/UI_Overview unverändert.
+(a) JE STELLE ENTSCHIEDEN: Blizzard kommt nur noch, wenn der Aufrufer ausdrücklich { w4 = true } übergibt – das tun nur die Stellen, die Quelle, Alter und Nennung zeigen:
+ Tooltip 358 (Item ohne eigene Preise: Zeile + "Auction data: Blizzard Entertainment"), Tooltip 706 (Zeilenliste + Nennung), Tooltip 822 (Marktwert-Zeile + Nennung),
+ UI_MarketView 1521 (Markt-Detail: Alter · Nennung).
+ OHNE Blizzard (wie vor 857: nil bzw. Startwert):
+  - ShoppingLists.lua 136 (Einkaufsliste: market/marketSrc -> Stückpreis/Kosten) – zeigt keine Nennung, also kein Blizzard-Wert.
+  - Tooltip.lua 932 TT:SaleBase (AH-Verkaufswert im Entzauber-Vergleich) – Betrag daraus wird angezeigt ohne Nennung, also kein Blizzard-Wert.
+  - UI_Overview.lua 124 (nur Filter gegen Mondpreise, nichts angezeigt) – laut Auftrag dürfte er bleiben; ruft aber ohne w4 auf -> bekommt ebenfalls keinen Blizzard-Wert
+    (strenger, Verhalten wie vor 857).
+  - AutoTest.lua 242 (Prüfroutine) – ohne w4.
+(b) TEST s858_w4_nur_mit_nennung (Test-Datei nur im Test): Blend ohne w4 und mit nur { start = true } (= SaleBase) liefert nie "blizzard"; mit w4 "blizzard";
+ Einkaufsliste (Li:GetItems) ohne Blizzard-Wert (market ≠ 777, marketSrc ≠ "blizzard"); Quelltext-Prüfung: jede Datei mit einem Blend-Aufruf "w4 = true" enthält
+ W4.NENNUNG (Tooltip.lua, UI_MarketView.lua). 858 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 857 FAIL 4 (Blend ohne w4 "blizzard", Einkaufsliste 777,
+ keine Aufrufer mit w4). s857_w4_lesen auf w4 = true umgestellt (Anzeige-Weg), 858 PASS, 12 Sprachen 12/12.
+ Hinweis zum Test: die SaleBase-Prüfung (Art ≠ "markt") ist schon auf 857 grün (der Test-Gegenstand hat keinen Entzauberwert, SaleBase endet vorher) – belegt wird
+ SaleBase deshalb über den gleichen Blend-Aufruf { start = true } ohne w4 (Prüfung 2).
+ Dazu: Tooltip/Fremd/AHledger-Tests (s401, s422, s423, s473, s478, s479, s481–s487 in allen Varianten, tt685, u676, s42): 363/363 BESTANDEN.
+Aufrufer A:MarketValueBlend vollständig (grep): Tooltip 358/706/822/932, UI_MarketView 1521, ShoppingLists 136, UI_Overview 124, AutoTest 242, TestRoutine (Prüfungen).
