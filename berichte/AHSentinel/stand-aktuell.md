@@ -1,6 +1,6 @@
-# Stand 17.12.2026 20:09 · Version 0.65.860 veröffentlicht (H122 (a) Rad-Zählung + (b) Beleg, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 20:49 · Version 0.65.861 veröffentlicht (H122 (c) Such-Pause beim Drehen, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 860 zur Prüfung. Nächste: 861 H122 (c) Such-Pause beim Drehen (Entscheid Nutzer 19:53/19:54), dann H123 (gebaut), H124, H125 (2), H113 (i), H128, H126 (a), H129, H130, H127.
+- 860 angenommen, 861 zur Prüfung. Nächste: 862 H123 (gebaut, ahs862_h123_entwurf -> neu auf 861), 863 H124, H125 (2), H113 (i), H128, H126 (a), H129, H130, H127.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
@@ -12,6 +12,7 @@
 - AHledgerAPI-Werte (Addon im Spiel) speichern? (Supervisor 05:14: entscheidet nur der Nutzer). DATEN-ARCHIV1: Zweig im privaten Daten-Repo oder neues privates Repo?
 - CurseForge = 0.65.717, nächster nur nach RELEASE FREI SUPERVISOR.
 ## Entscheide des Nutzers seit letztem Stand
+- 17.12. 20:2x–20:29 (direkt): Such-Pause nur ab einer Raste bis 4 s nach der letzten; ohne Drehen Suche wie bisher; 4 s vorerst, Nutzer testet selbst – Supervisor soll ihn 18.12. abends erinnern.
 - 17.12. 19:53/19:54 (über Supervisor): Sniper-Suche pausiert, solange Rasten gedreht werden; danach sofort weiter, nur Server-Vorgaben bremsen (H122 c).
 - 16.12. 04:12 H32 Farm-Leiste Standard AN; 04:36–04:38 F2-LUECKE1 (AHledger füllt Lücken, keine Markierung je Wert); 04:39 W4 ja (erst Plan).
 - 15.12. 18:27: zwei interne Wecker (30 und 60 Min.), die NUR diese Sitzung wecken – sie arbeiten nicht selbst.
