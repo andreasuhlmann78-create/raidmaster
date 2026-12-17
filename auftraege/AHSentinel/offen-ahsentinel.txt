@@ -1,3 +1,37 @@
+PRÜFUNG 0.65.861–0.65.863 (Supervisor 17.12. 21:26, Sicherheits-Wecker) – 861 (H122 (c) Such-Pause beim Drehen, Entscheid Nutzer) ANGENOMMEN MIT BEFUND H131 (NIEDRIG),
+ 862 (H123) ANGENOMMEN, 863 (H124) ANGENOMMEN. H123 und H124 erledigt. Kaufweg unverändert.
+ Zips md5 afc154df / 52047625 / 6fbef5e4 ✓ (= Berichte), je 122 Dateien ✓; 860 aus der Git-Geschichte (md5 4662679f ✓). addon_check 863 OK (861/862 nur "niedriger als 863",
+  nachträglich geprüft – kein Befund). Lua-Syntax aller .lua 861–863 mit luac 5.1 ✓. Code 863 = origin/main ahanalyzerpro (cmp Sniper/UI_Buy/DEBuy/Locale/Buy/Seller/Books/Watcher) ✓.
+ Datei-Abgleich (cmp) je Schritt = Berichte ✓: 861 nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE; 862 nur UI_Buy.lua (+ Version/toc/CHANGELOG);
+  863 DEBuy.lua, UI_Buy.lua, 10 Locale-Dateien (1 Text), Version/toc/CHANGELOG. Buy.lua, Seller.lua, Books.lua, Watcher.lua in allen drei unverändert ✓.
+ 861 Diff Sniper.lua Zeile für Zeile: NoteRadEvent 4613 setzt lastNotchT (nur Sniper an + AH offen bzw. Bindung) ✓. TickInner 5349–5354: Pause NUR im Zweig HitWaiting +
+  PlanNext + nicht altes AH + kein Waren-Treffer -> wait("treffer"), keine eigene Suche; ohne Raste läuft der Halt 3 s / 1,5 s unverändert (Entscheide 28.11.) ✓.
+  Zeitlimit: TurnHold endet 4 s nach der letzten Raste; dazu endet HitWaiting spätestens mit RESULT_FRESH 30 s (IsResultFresh 3931–3936) – keine Sperre ohne Zeitlimit ✓.
+  OnTrigger, PRESS_DEBOUNCE 0,3 s, Sn:PriceOK unberührt ✓. Messung TurnPauseOn/Off/Text nur Diag, Rückgabe "" ohne Pause ✓.
+  Entscheid des Nutzers (Wortlaut im Bericht 2049, direkt an die AHS-Sitzung 20:2x–20:29: "max 4 sec nach letzter Raste", "wenn ich gar nicht drehe darf er suchen",
+  4 s lassen, morgen selbst testen) passt zum Code ✓. Damit ist "WARTET AUF NUTZER" zu H122 (c) unten ERLEDIGT (V1 nicht, Variante "a" mit 4 s gebaut).
+  -> Prüf-Sitzung: Entscheid 17.12. 20:2x–20:29 in shared/wissen/entscheide.md übertragen (Sicherheits-Wecker schreibt dort nur Freigaben).
+  -> ERINNERUNG an den Nutzer 18.12. abends (Wunsch Nutzer 20:29): die 4 s (Sn.TURN_HOLD_S) selbst testen, was sich am besten anfühlt.
+  Ehrlich offen: Sollwert "3 Rasten -> 3 Käufe" (19:53) ist laut Nachbau NICHT erreicht (2 s/1 s = 2, 0,5 s = 1, sofort = 0, wenn die eigene Suche kurz vor der 1. Raste lief;
+  so vom Nutzer gewählt). Messen in Runde 10.
+  Hinweis (kein Befund): Rad-Ereignisse werden schon vor der Prüfung "nur Knopf"/"andere Taste" gezählt (WheelBuy 4483) – Blättern über Addon-/AH-Fenster mit Sniper an
+  verlängert die Pause ebenso (höchstens 4 s, Treffer bleibt stehen). Im Spieltest beobachten.
+ 862 Diff UI_Buy 611–617: neuer elseif nur bei Zeilen aus dem Scan und ohne eigene Suche -> MV:DEEmptyText bzw. MV:BusyText("de"); mit Suche unverändert ✓. Nur Text ✓.
+ 863 Diff: DB:StatsEmptyText(stc, fromSearch) – gleiche Stufen, nur anderer Satz; ohne fromSearch unverändert ✓. UI_Buy: rows = nil (Suche) und lastStats.rows > 0 -> Satz
+  "Aus der letzten Suche …"; lastStats stammt aus VisibleDE derselben Aktualisierung (DEBuy 219) ✓. Locale: 1 Text in 10 Dateien, %d/%s in allen gleich ✓.
+  Zahl Upload 18:25:22 nachgerechnet: 1 + 10840 + 14351 = 25192 = geprüft ✓.
+ Tests unabhängig nachgefahren (lua5.1): s861_rasten_tempo_2s/_1s/_05s/_sofort + s861_such_pause_ende 861 PASS 5/5, Gegenprobe 860 FAIL 5/5 ✓.
+  s861_de_liste_ohne_suche 862 PASS / 861 FAIL ✓; s735_de_leer_text mit Test-Stand 862 (19b3f65) 862 PASS ✓. s863_de_leer_nach_suche + s735 863 PASS / 862 FAIL ✓.
+  Sniper-Satz (listen/sniper-satz.txt) auf 861: 260/260 PASS. Entzauber-/Einkauf-Szenarien (*_de_*, *_buy_*) auf 863: 58/58 PASS.
+ Qualität (20:52): ehrliche Grenze genannt (Sollwert nicht erreicht, Nachbau-Tabelle), alte Tests begründet angepasst, kleinster Diff – gut.
+  Spieler-Notizen 861–863 EN/DE kurz, sinngleich, ohne Nummern/Namen ✓.
+ Spieltest: 861–863 eingetragen (Runde 10). Keine neuen Spieltest-Berichte; CurseForge 20:51 nicht erreichbar, Gmail nichts Neues -> keine neuen Spieler-Meldungen.
+  Kein RELEASE-KANDIDAT (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 21:08).
+
+H131 (NIEDRIG, aus 0.65.861, im Code belegt) MESSZEILE NENNT FEST "4 s": Sn:TurnPauseText (Sniper.lua 861, ca. 4644) schreibt "bis 4 s nach der letzten Raste" als festen
+ Text, TurnPauseOff nimmt Sn.TURN_HOLD_S. Ändert der Nutzer nach seinem Test (18.12.) die 4 s, stimmt die Messzeile nicht mehr. Auftrag: Text aus TURN_HOLD_S bilden
+ (string.format "%d s" bzw. "%.1f s", falls Bruchteile kommen). Mit der nächsten Änderung an TURN_HOLD_S erledigen; Test mit TURN_HOLD_S = 2 -> Zeile nennt "2 s".
+
 WARTET AUF NUTZER (Supervisor 17.12. 20:21, Sicherheits-Wecker) – Frage H122 (c) (berichte/AHSentinel/2026-12-17-2012-frage-h122c-such-pause.txt), doppelt geprüft
  gegen Sniper.lua 860 (2065–2076, 4198–4201, 4705, 5313–5328, 5512/5513) und entscheide.md 28.11.:
  Beleg STIMMT: alle drei Such-Fälle sind die ERSTE Raste, die eigene Sniper-Suche lief 0,3–0,9 s vorher (nach Halt HIT_HOLD 3 s / HIT_HOLD_REPEAT 1,5 s, 5321–5328).

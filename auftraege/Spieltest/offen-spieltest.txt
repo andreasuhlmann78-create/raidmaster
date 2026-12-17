@@ -17,6 +17,13 @@ ANTWORT RUNDE 8 (Supervisor 17.12. 18:45, Wecker) – Bericht 2026-12-17-1828 (0
  B3: Knopf "Höchstens" schaltet absichtlich weiter (5g/10g/20g/50g/1g) – Fehler der Liste, kein Befund. A9: Warnung Max kommt erst bei der 2. Raste – nächstes Mal 2× drehen.
  B5, C5, C6 bleiben für die nächste Runde.
 
+NEU ZU TESTEN (17.12. 21:26): 0.65.861–0.65.863 angenommen – für Runde 10:
+ 861 Sniper: Während du bei einem Einzel-Treffer drehst, sucht der Sniper nicht und zeigt bis 4 s nach der letzten Raste dieselben Angebote; ohne Drehen sucht er wie bisher.
+  Bitte A1–A3 (3 Rasten in 2 s / 1 s / 0,5 s / sofort) wiederholen, je Serie Käufe und gefühlte Rasten notieren; dazu: fühlen sich die 4 s gut an (Nutzer will das selbst testen)?
+  Auch prüfen: Blättern über dem AH-/Addon-Fenster mit Sniper an hält die Suche ebenfalls bis 4 s an (Treffer bleibt stehen) – stört das?
+ 862 Kaufen › Entzaubern ohne eigene Suche, Markt leer: Text wie Markt › Entzaubern (statt "Erst im Einkauf suchen") – Runde 8 B1 wiederholen.
+ 863 Kaufen › Entzaubern nach eigener Suche ohne lohnende Teile: Satz "Aus der letzten Suche lohnt sich kein Teil (n geprüft): …", Summe der Teile = n – Runde 8 B2 wiederholen.
+
 NEU ZU TESTEN (17.12. 20:21): 0.65.860 angenommen – nur Messung (Rad-/Tasten-Ereignisse am Sniper werden gezählt), im Spiel nichts sichtbar. Bei der Wiederholung
  A1–A3 bitte je Serie notieren, wie oft wirklich gedreht wurde (Rasten gefühlt) – der Upload zeigt dann "Rad-Ereignisse n" daneben. Danach hochladen.
 
