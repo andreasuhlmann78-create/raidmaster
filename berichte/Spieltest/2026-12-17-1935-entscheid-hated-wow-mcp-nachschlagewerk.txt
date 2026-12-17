@@ -1,0 +1,19 @@
+ENTSCHEID DES NUTZERS – Hated WoW MCP als festes Nachschlagewerk
+Stand: 17.12.2026 19:22 (Nutzer, im Chat mit dem externen Prüfer) · weitergegeben vom Prüfer
+Wortlaut: "ok als fixes nachschlage werk nutzen für solche dinge"
+Bezug: berichte/Spieltest/2026-12-17-1930-hated-wow-mcp-vergleich.txt
+
+Bedeutung (so verstanden vom Prüfer):
+- Hated WoW MCP wird fest als Nachschlagewerk benutzt für Fragen wie: Gibt es eine Funktion/ein Event in WoW Forever, welche
+  Signatur hat sie, wie ruft Blizzards eigener Forever-Code sie auf.
+- Nicht als automatische Prüfung im Ablauf (zu viele Fehlalarme); addon_check bleibt die Prüfung.
+
+So benutzt (bewährt am 17.12.):
+- Version fest 0.10.1, nie "latest":  npm pack hated-wow-mcp@0.10.1 && tar xzf hated-wow-mcp-0.10.1.tgz
+- Läuft in der Cloud-Sitzung (kein Server, kein Node auf dem PC – Entscheid Nutzer 18:27/18:31).
+- Ohne Abgleich: data/api-forever.json (Funktionen, Events). Für Blizzard-Code: node dist/sync/index.js ui-source -- forever
+  (lädt Gethe/wow-ui-source@forever, ~4500 Dateien), dann Werkzeug wow_ui_grep.
+- Ergebnisse immer als "laut Werkzeug" kennzeichnen; bei Widerspruch gilt Blizzards Forever-Code bzw. die Messung im Spiel
+  (Beispiel: MakeItemKey/SendSearchQuery – Doku sagt Pflicht-Argumente, Blizzard ruft ohne auf).
+
+Bitte Supervisor: in shared/wissen/entscheide.md übernehmen und festlegen, welche Sitzungen es bekommen.
