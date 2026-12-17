@@ -47,6 +47,81 @@ ALT_ROT = 6 * 3600
 ERNST_HTTP = ("401", "403")
 
 
+# GEHIRN-SPEICHER1 (Supervisor 17.12. 09:20): Der Job lief auf dem Runner "stunde" mit exit 137 (Speicher) ab. Je Lauf: freier Speicher, Grenze der
+# Steuergruppe (cgroup) und Spitze je Schritt ins Protokoll; das Gehirn (letzter Schritt, nach dem Ablegen der Tabelle) bekommt eine eigene Grenze
+# für den Adressraum (jetzt + GEHIRN_ANTEIL × frei). Wird sie erreicht -> MemoryError -> "speicher", rot mit Meldung, statt "Killed".
+GEHIRN_ANTEIL = 0.5
+
+
+def _kb(datei: str, feld: str) -> int | None:
+    try:
+        with open(datei, encoding="ascii") as f:
+            for zeile in f:
+                if zeile.startswith(feld + ":"):
+                    return int(zeile.split()[1])
+    except (OSError, ValueError, IndexError):
+        return None
+    return None
+
+
+def cgroup_grenze_mb() -> int | None:
+    """Speichergrenze der eigenen Steuergruppe (cgroup v2 memory.max bzw. v1 limit_in_bytes), MB; None = keine/unbekannt."""
+    for datei in ("/sys/fs/cgroup/memory.max", "/sys/fs/cgroup/memory/memory.limit_in_bytes"):
+        try:
+            with open(datei, encoding="ascii") as f:
+                w = f.read().strip()
+        except OSError:
+            continue
+        if w.isdigit() and int(w) < 1 << 60:
+            return int(w) // 2**20
+        return None
+    return None
+
+
+def spitze_mb() -> int:
+    try:
+        import resource
+        return int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024)
+    except (ImportError, OSError):
+        return 0
+
+
+def speicher_zeile(wo: str) -> str:
+    frei = _kb("/proc/meminfo", "MemAvailable")
+    cg = cgroup_grenze_mb()
+    return (f"Speicher {wo}: frei {frei // 1024 if frei is not None else '?'} MB, Grenze Steuergruppe {f'{cg} MB' if cg is not None else 'keine'}, "
+            f"Spitze bisher {spitze_mb()} MB.")
+
+
+def gehirn_grenze(log) -> tuple | None:
+    """Adressraum-Grenze fürs Gehirn setzen; Rückgabe: alte Grenze (zum Zurücksetzen) oder None (nicht setzbar)."""
+    try:
+        import resource
+    except ImportError:
+        return None
+    frei, jetzt = _kb("/proc/meminfo", "MemAvailable"), _kb("/proc/self/status", "VmSize")
+    if frei is None or jetzt is None:
+        return None
+    cg = cgroup_grenze_mb()
+    budget_kb = int(frei * GEHIRN_ANTEIL)
+    if cg is not None:
+        budget_kb = min(budget_kb, int(max(0, cg * 1024 - (_kb("/proc/self/status", "VmRSS") or 0)) * GEHIRN_ANTEIL))
+    alt = resource.getrlimit(resource.RLIMIT_AS)
+    try:
+        neu = (jetzt + budget_kb) * 1024
+        if alt[1] != resource.RLIM_INFINITY:
+            neu = min(neu, alt[1])                                            # nie über der harten Grenze (sonst ValueError)
+        if alt[0] != resource.RLIM_INFINITY:
+            neu = min(neu, alt[0])                                            # eine schon engere Grenze bleibt
+        resource.setrlimit(resource.RLIMIT_AS, (neu, alt[1]))
+    except (ValueError, OSError) as e:
+        log(f"Gehirn: Speicher-Grenze nicht setzbar ({type(e).__name__}) – ohne Grenze.")
+        return None
+    log(f"Gehirn: Speicher-Grenze {max(0, neu // 1024 - jetzt) // 1024} MB zusätzlich ({int(GEHIRN_ANTEIL * 100)} % des freien"
+        + (", begrenzt durch bestehende Grenze" if neu < (jetzt + budget_kb) * 1024 else "") + ").")
+    return alt
+
+
 def verworfen_zaehlen(sh, res: str, now: float) -> dict:
     """Zähler im Vermerk des Zweigs "ahledger" (verworfen_folge, verworfen_zuletzt) und Alter der letzten guten Tabelle ("geholt").
     Der Zähler gilt nur, solange seit dem letzten Verwerfen keine gute Tabelle kam (geholt ≤ verworfen_zuletzt); eine gute Tabelle eines Uploaders
@@ -78,6 +153,8 @@ def ausgang(r: str, i: dict) -> tuple[int, list[str]]:
     for teil in ("eigen", "gehirn", "maerkte"):
         if i.get(teil) == "fehler":
             ernst.append(f"{teil}: Fehler")
+    if i.get("gehirn") == "speicher":                                        # GEHIRN-SPEICHER1
+        ernst.append("Gehirn: Speicher-Grenze erreicht – Parameter nicht neu (Tabelle abgelegt)")
     a = i.get("ahl") or {}
     folge, alter = int(a.get("folge") or 0), a.get("alter_s")
     if folge >= VERWORFEN_ROT:
@@ -110,7 +187,7 @@ def http_get(url: str, headers: dict):
         return e.code, dict(e.headers or {}), b""
 
 
-def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=None, info=None) -> str:
+def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=None, info=None, grenze_setzen=True) -> str:
     """info (dict, optional) bekommt "verlauf": Ergebnisse der Verlaufs-Sicherung vor und nach dem Schritt (UP-FREMD-VERLAUF)."""
     env = os.environ if env is None else env
     repo = env.get("DATEN_REPO") or env.get("GITHUB_REPOSITORY") or ""
@@ -176,11 +253,21 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
     except Exception as e:  # noqa: BLE001
         log(f"Eigene Scans: Fehler ({type(e).__name__}: {str(e)[:200]}) – Abruf und Verlauf nicht betroffen.")
         info["eigen"] = "fehler"
+    log(speicher_zeile("vor dem Gehirn"))           # GEHIRN-SPEICHER1: Tabelle, Verlauf, Märkte, eigene Scans sind hier schon abgelegt
+    alt_grenze = gehirn_grenze(log) if grenze_setzen else None
     try:                                              # GEHIRN-PLUS Stufe 1: Parameter aus eigenen Scans + aktueller Tabelle – stoppt nichts
         info["gehirn"] = gehirn.Gehirn(api, log=log, clock=clock).lauf()
+    except MemoryError:
+        log("Gehirn: ABGEBROCHEN – Speicher-Grenze erreicht, nichts geschrieben (Tabelle und Verlauf sind schon abgelegt).")
+        info["gehirn"] = "speicher"
     except Exception as e:  # noqa: BLE001
         log(f"Gehirn: Fehler ({type(e).__name__}: {str(e)[:200]}) – Abruf, Verlauf und Auswertung nicht betroffen.")
         info["gehirn"] = "fehler"
+    finally:
+        if alt_grenze is not None:
+            import resource
+            resource.setrlimit(resource.RLIMIT_AS, alt_grenze)
+    log(speicher_zeile("nach dem Gehirn"))
     return res
 
 

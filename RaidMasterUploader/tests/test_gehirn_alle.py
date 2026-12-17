@@ -77,8 +77,8 @@ class ImJob(unittest.TestCase):
         self.lage(hist1, {i: (150, 150, 1, 150, 150, 10) for i in ids}, T)
         self.assertEqual(self.lauf(T + 60), "gerechnet")
         import gzip
-        j = json.loads(gzip.decompress(self.zweig()[gehirn.JOURNAL]))
-        self.assertEqual(len(j["runden"][str(T)]), 10)
+        j = json.loads(gzip.decompress(self.zweig()[gehirn.runden_pfad(T)]))           # GEHIRN-SPEICHER1: eine Datei je Runde
+        self.assertEqual(len(j), 10)
         hist2 = {i: hist1[i] + [(T + 30 * H, 120)] for i in ids}
         self.lage(hist2, {i: (150, 150, 1, 150, 150, 10) for i in ids}, T + 30 * H)
         self.assertEqual(self.lauf(T + 30 * H + 60), "gerechnet")
