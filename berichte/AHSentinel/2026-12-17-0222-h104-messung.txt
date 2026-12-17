@@ -1,0 +1,9 @@
+AHSentinel 0.65.841 – H104 TEIL 1: MESSUNG POST-LAUFZEIT (nur Messung) – umgesetzt, zur Prüfung
+Zeit 02:22 (Europe/Zurich, 2026-12-17). Auf 0.65.840 aufgebaut. Zip md5 273ca857. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 840: Ledger.lua (neu Le.soldSeen/Le:NotePostDelay + Haken OWN_AUCTION_SOLD, Aufruf beim Buchen der Rechnung), Diag.lua (NODEV "POST-LAUFZEIT"), Version/toc, CHANGELOG.
+MESSUNG: OWN_AUCTION_SOLD (Seller OnSold/Comfort/neues AH, jeder Weg) merkt je Item die Sekundenzeit (höchstens 20 offen). Beim Buchen einer Verkaufs-Rechnung (Ledger, src mail)
+ nimmt Le:NotePostDelay die älteste Meldung dieses Items und schreibt "Item … · Verkaufs-Meldung -> Rechnung im Postfach … s (… Min.)" – arrived aus daysLeft (Ledger 172) –,
+ nur bei −10 Min. … 4 Std. (sonst gehört die Rechnung zu einem anderen Verkauf), höchstens 20 je Sitzung, ohne Entwicklermodus. Le:SaleTime unverändert (−1 Std.) bis Werte da sind.
+TESTS: s841_post_laufzeit (Meldung -> Rechnung nach 120 s -> 1 Zeile; zweite Rechnung ohne Meldung und 6-Std.-Fall -> keine) 841 PASS 5/5, Gegenprobe 840 FAIL 3. 12 Sprachen 12/12.
+ Buchhaltung/Gold/DE (l802) + s841 + smoke_all + s42 + s511 a/b: 105 + 88 + 83 = 276 BESTANDEN.
+Frage H92 V2 liegt im Repo (Bericht 0217): (c) schon erfüllt?, (e) Salvager vs. Entscheid E1.
