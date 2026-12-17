@@ -1,6 +1,6 @@
 {
-  "geprueft": "2026-12-17T11:53:52Z",
-  "commit": "f698c57",
+  "geprueft": "2026-12-17T13:13:47Z",
+  "commit": "33ad92b",
   "ok": true,
   "fehler": null,
   "hinweis": "Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.",
@@ -8,160 +8,147 @@
     {
       "datei": "announce/addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md",
       "kanal": "addon-hilfe",
-      "seit_push_min": 34619,
+      "seit_push_min": 34699,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/ahsentinel__ahsentinel-0-vorstellung-1.8.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 55127,
+      "seit_push_min": 55207,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/ahsentinel__ahsentinel-0.65.858.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 21,
-      "abdeckung": 0.4,
-      "status": "wartet",
-      "fehlende_zeilen": [
-        "## AHSentinel 0.65.858",
-        "- Vorbereitung (Blizzard-Daten): Blizzard-Werte erscheinen nur dort, wo Quelle, Alter und Nennung stehen.",
-        "- Preparation (Blizzard data): Blizzard values will only appear where their source, age and credit are shown."
-      ],
-      "status_eigentlich": "veraltet"
+      "seit_push_min": 101,
+      "abdeckung": 1.0,
+      "status": "ok"
     },
     {
       "datei": "announce/ahsentinel__ahsentinel-hilfe-1.0.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 62324,
+      "seit_push_min": 62404,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/barrow-taktik__uebersicht-1.2.md",
       "kanal": "barrow-taktik",
-      "seit_push_min": 9991,
+      "seit_push_min": 10071,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/buffsentinel__buffsentinel-0-vorstellung-12.md",
       "kanal": "buffsentinel",
-      "seit_push_min": 62274,
+      "seit_push_min": 62354,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/buffsentinel__buffsentinel-0.9.114.md",
       "kanal": "buffsentinel",
-      "seit_push_min": 2,
-      "abdeckung": 0.0,
-      "status": "wartet",
-      "status_eigentlich": "fehlt"
+      "seit_push_min": 82,
+      "abdeckung": 1.0,
+      "status": "ok"
     },
     {
       "datei": "announce/guildsentinel__guildsentinel-0-vorstellung-19.md",
       "kanal": "guildsentinel",
-      "seit_push_min": 50653,
+      "seit_push_min": 50733,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/guildsentinel__guildsentinel-0.9.67.md",
       "kanal": "guildsentinel",
-      "seit_push_min": 12969,
+      "seit_push_min": 13049,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/hyjal-taktik__uebersicht-1.2.md",
       "kanal": "hyjal-taktik",
-      "seit_push_min": 9991,
+      "seit_push_min": 10071,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/levelpilot__levelpilot-3.13.43.md",
       "kanal": "levelpilot",
-      "seit_push_min": 5,
-      "abdeckung": 0.5,
-      "status": "wartet",
-      "fehlende_zeilen": [
-        "📢 **LevelPilot 3.13.43** – EP/Std. und Gold/Std. mit kurzen Pausen",
-        "• **EP/Std. und Gold/Std.:** Kurze Pausen (auch /afk) zählen jetzt mit – wie bei allen GoldSentinel-Addons entschieden. Erst eine Abwesenheit über 30 Minuten be",
-        "• Level-Zeiten und Zeit-Schätzungen rechnen weiter mit der aktiven Zeit."
-      ],
-      "status_eigentlich": "veraltet"
+      "seit_push_min": 85,
+      "abdeckung": 1.0,
+      "status": "ok"
     },
     {
       "datei": "announce/levelpilot__levelpilot-uebersicht-3.12.94.md",
       "kanal": "levelpilot",
-      "seit_push_min": 41931,
+      "seit_push_min": 42011,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/lore__alpine-vanguard-vorstellung-1.0.md",
       "kanal": "lore",
-      "seit_push_min": 66877,
+      "seit_push_min": 66957,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/mc-feuerresi__feuerresi-1.1.md",
       "kanal": "mc-feuerresi",
-      "seit_push_min": 63154,
+      "seit_push_min": 63234,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/onyxia-feuerresi__feuerresi-1.0.md",
       "kanal": "onyxia-feuerresi",
-      "seit_push_min": 72296,
+      "seit_push_min": 72376,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/onyxia-taktik__onyxia-video-1.0.md",
       "kanal": "onyxia-taktik",
-      "seit_push_min": 73720,
+      "seit_push_min": 73800,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/professionsentinel__professionsentinel-0-vorstellung-1.27.md",
       "kanal": "professionsentinel",
-      "seit_push_min": 49403,
+      "seit_push_min": 49483,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
-      "datei": "announce/professionsentinel__professionsentinel-0.9.107.md",
+      "datei": "announce/professionsentinel__professionsentinel-0.9.108.md",
       "kanal": "professionsentinel",
-      "seit_push_min": 12750,
+      "seit_push_min": 35,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/raid-addon__raidmaster-3.0.54.md",
       "kanal": "raid-addon",
-      "seit_push_min": 26910,
+      "seit_push_min": 26990,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/threatsentinel__threatsentinel-0-vorstellung-2.2.md",
       "kanal": "threatsentinel",
-      "seit_push_min": 64583,
+      "seit_push_min": 64663,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/threatsentinel__threatsentinel-2.5.35.md",
       "kanal": "threatsentinel",
-      "seit_push_min": 13019,
+      "seit_push_min": 13099,
       "abdeckung": 1.0,
       "status": "ok"
     }
@@ -172,7 +159,7 @@
       "version": "0.65.717",
       "datei": "download/AHSentinel-0.65.717.zip",
       "kanal": "ahsentinel",
-      "seit_push_min": 3381,
+      "seit_push_min": 3461,
       "status": "ok",
       "gepostet": "2026-12-15 04:03 UTC",
       "anhang": [
@@ -184,7 +171,7 @@
       "version": "3.0.54",
       "datei": "RaidMaster/RaidMaster.toc",
       "kanal": "raid-addon",
-      "seit_push_min": 26910,
+      "seit_push_min": 26990,
       "status": "ok",
       "gepostet": "2026-11-27 09:01 UTC",
       "anhang": [
@@ -381,7 +368,7 @@
     }
   ],
   "server": "Alpine Vanguard",
-  "wartet": true,
+  "wartet": false,
   "bot": [
     {
       "pruefung": "Kanäle aus /raidmaster-einrichten",
