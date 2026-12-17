@@ -1,3 +1,8 @@
+ENTSCHEID NUTZER 17.12. 06:05 – WAECHTER-STILL1: Variante A. Auftrag WAECHTER-A1 (MITTEL): Regel E für Grenzen über 0,50 auf GESAMTGEWINN in der Prüfmenge umstellen
+ (besser UND Anteil "ja" nicht schlechter UND die zusätzlichen Käufe einzeln im Mittel ≥ Mindestgewinn mit Sicherheitsmarge), dazu ein Limit für gebundenes Gold (je Band oder
+ gesamt, Vorschlag mit Zahlen) und die rollende Prüfmenge neben V1. ZUERST NUR MESSUNG (Kandidat, Testumgebung) – nichts ins Spiel ohne Abnahme Supervisor UND Okay des Nutzers.
+ Plan als Bericht, dann Bau auf Prüfzweig, Tests + Gegenproben.
+
 PRÜFUNG GEHIRN-GEDAECHTNIS1 (Supervisor 17.12. 05:30) – ANGENOMMEN. Diff gehirn.py/zentral.py gelesen (nur ergänzen, Kürzung > 14 Tage, Sicherung einmal je Stand nur Runden ≤ stand
  und ≥ jetzt − 14 Tage, Verlust ohne Regel/unlesbar -> rot, nichts geschrieben). Sicherungszweige vorhanden: sicherung-gehirn-journal-2026-12-17 (7000fbf3), sicherung-gehirn-2026-12-08.
  Cherry-pick -x auf main d24a7344; Suite 787 bestanden; Gegenprobe alte 84-Std.-Regel -> test_gedaechtnis 3 rot. Pin ahledger.yml d24a7344 (Rückweg d77e7444).

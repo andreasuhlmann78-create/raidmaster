@@ -1,3 +1,9 @@
+FREIGABE NUTZER 17.12. 06:05 – PLAN H114 (b) (Bericht 2026-12-17-0542-plan-h114b.txt): FREI mit Änderung zu Punkt 1: Max = GÜNSTIGSTES ANGEBOT aus dem letzten Scan
+ (A:GetCurrent), NICHT "lohnt bis" (Nutzer: wie früher). Meldung nennt die Herkunft "Max = günstigstes Angebot (Scan vor …)"; ohne Scan bleibt Max leer. Gilt für den
+ Formular-Weg (OnItemPicked). Prefill aus Markt-Listen ("In den Sniper") bleibt wie heute ("lohnt bis"). Punkte 2–4 wie geplant (getipptes Max nie überschreiben, Menge 20,
+ Budget 5g, Schutz CheckHighMax/LimitWarn/PriceOK unverändert – die Warnung "Max über lohnt bis" kommt also weiter, wenn das günstigste Angebot darüber liegt).
+ Verdacht im Plan (Ware: Menge leer -> heute 1000 statt Budget/Max) beim Bau belegen und mit Menge 20 lösen.
+
 PRÜFUNG 0.65.846 (Supervisor 17.12. 05:40, Wecker) – 846 (H112 (a)+(b) Messung, (c) belegt) ANGENOMMEN MIT BEFUND H118 (NIEDRIG). Kaufweg unverändert.
  Geprüft: Zip md5 846 a2d79f8c = Bericht 0524; 845 (4eb99b91) aus announce/. addon_check 846 OK (kein FEHLER); Lua-Syntax Sniper/Diag/AHAnalyzerPro mit lupa: OK.
  cmp = Bericht: nur Sniper.lua, Diag.lua (SNIPER-RASTEN in NODEV_ORDER), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Buy/Seller/Books/Watcher/UI unverändert.

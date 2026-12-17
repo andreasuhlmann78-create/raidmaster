@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 06:05 AHSentinel H114 (b): Max im Sniper-Formular = günstigstes Angebot aus dem letzten Scan (nicht "lohnt bis"), Menge 20, Budget 5g. Wächter-Training: Variante A (Gesamtgewinn mit Gold-Limit), zuerst nur Messung, Spiel erst nach Okay des Nutzers.
+
 - 04:53 Gehirn: "das Gehirn soll den letzten Stand zurück erhalten, damit das nicht verloren ist" -> GEHIRN-GEDAECHTNIS1 (RaidMaster); Wächter-Training-Stillstand prüfen -> WAECHTER-STILL1.
 
 - 02:15 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS H92 V2 (Bericht 0210) -> (c) keine weitere Live-Prüfung nötig (DB:Next prüft vor jedem Kauf live); (e) Variante (A): Salvager nur als Zusatzangabe, Kaufgrenze ohne Buff (E1/K1 14.12. gelten; korrigiert Auflage (4) vom 00:19). Einzelheiten: offen-ahsentinel.txt oben.
