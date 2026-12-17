@@ -1,3 +1,32 @@
+WARTET AUF NUTZER (Supervisor 17.12. 20:21, Sicherheits-Wecker) – Frage H122 (c) (berichte/AHSentinel/2026-12-17-2012-frage-h122c-such-pause.txt), doppelt geprüft
+ gegen Sniper.lua 860 (2065–2076, 4198–4201, 4705, 5313–5328, 5512/5513) und entscheide.md 28.11.:
+ Beleg STIMMT: alle drei Such-Fälle sind die ERSTE Raste, die eigene Sniper-Suche lief 0,3–0,9 s vorher (nach Halt HIT_HOLD 3 s / HIT_HOLD_REPEAT 1,5 s, 5321–5328).
+  Zwischen zwei Rasten sucht der Sniper schon heute nicht (RASTE_KEEP_S 2,5 s 2076, NR_SEARCH_HOLD_S 3 s 2073). Eine Pause "ab der Raste" erreicht diese Fälle nicht.
+ FREIGABE SUPERVISOR 20:21 (nur Korrektur des eigenen Auftragstexts, kein Nutzer-Wortlaut): Teil "Raste bei nicht bereit merken und ausführen, sobald bereit" ENTFÄLLT –
+  in Forever ist ein Kauf ohne Tastendruck/Rad geblockt (Sn:AutoReserveBlocked 4199 = true, Befund 8. Nov.). Ersatz bleibt das Bestehende: Treffer halten + "bereit –
+  jetzt drehen". PRESS_DEBOUNCE 0,3 s (4705, Kaufweg) bleibt UNVERÄNDERT, bis der nächste Upload "Rad-Ereignisse n" je Raste zeigt (860); Sollwert "sofort -> 3 Käufe"
+  ruht bis dahin.
+ WARTET AUF NUTZER: V1 (keine eigene Suche, solange ein kaufbarer Einzel-Treffer angezeigt wird; Ende: gekauft/weg/Ziel erfüllt/Spieler wechselt/30 s Frische, dann EINE
+  Auffrischung; Waren ausgenommen; dazu die Pause aus (c)) ändert die Entscheide 28.11. (Halt 3 s / 1,5 s, AHS-SN-ROT1) und den Zielwechsel nach ≥ 3 s (28.11. 21:49:
+  andere Ziele werden in der Zeit nicht gesucht) -> nur der Nutzer. V2 = nur (c) wie beauftragt (laut Beleg ohne Wirkung auf die gemessenen Fälle).
+  Bis zur Antwort: (c) NICHT bauen, weiter mit H123, H124, H125 (2), H113 (i) (wie im Bericht vorgeschlagen).
+
+PRÜFUNG 0.65.860 (Supervisor 17.12. 20:21, Sicherheits-Wecker) – 860 (H122 (a) Rad-Zählung + (b) Beleg, nur Messung) ANGENOMMEN. Kein Befund. Auflage 859 ERLEDIGT.
+ Zip md5 4662679f ✓ (= Bericht), 122 Dateien ✓. addon_check OK; Lua-Syntax Sniper.lua mit luac 5.1 ✓. Datei-Abgleich (cmp) gegen 859: nur Sniper.lua, AHAnalyzerPro.lua
+  (nur Version 21), toc, CHANGELOG EN/DE ✓ (= Bericht). Buy.lua, Seller.lua, Books.lua, Watcher.lua, UI_Sniper.lua unverändert ✓. Sniper.lua 860 = origin/main ahanalyzerpro (md5).
+ Diff Sniper.lua Zeile für Zeile: Sn:WheelBuy 4482–4510: Zählung nur bei Sniper an + AH offen (sonst normales Blättern); jeder frühe Ausgang return drop(Grund) gibt
+  weiter false -> Verhalten gleich; Reihenfolge der Prüfungen, OnTrigger, Kaufweg, Sn:PriceOK unberührt ✓. MakeTrigger OnClick 5050: pcall(NoteRadEvent) VOR OnTrigger,
+  Fehler kann den Kauf nicht stören ✓. RadText vor " · Gründe:" in SNIPER-KAUF (3256) und SNIPER-RASTEN (4647), Gründe bleibt am Zeilenende (s846) ✓; self.rad je Zeile neu ✓.
+  RadFlush: nur ohne laufende Serie (pressMeter), Zeitlimit RASTEN_END_S 2 s (+0,1 s Takt) ✓. Leistung: je Rad-Ereignis 1 Tabelle-Zähler + 1 C_Timer (leicht) ✓.
+ Tests unabhängig nachgefahren (lua5.1): s860_rad_ereignisse 860 PASS, Gegenprobe 859 FAIL ✓; Sniper-Satz (99 Szenarien mit sniper/sn/rad/rasten) 99/99 PASS.
+ Beleg (b) 18:16:19 gegen Code: Halt 5321–5328 abgelaufen (Treffer 5,05 s alt > 3 s) -> eigene Suche -> Raste 0,31 s später nicht bereit – schlüssig ✓.
+ Auflage 859: Code und Test stehen auf origin/main ahanalyzerpro (0e74bfe Test s859, da24824 Code) ✓.
+ Hinweis (kein Befund): Drehen über dem Addon-/AH-Fenster ohne Treffer bei Sniper an schreibt je Serie eine Zeile "SNIPER-RASTEN 0 Rasten" – im nächsten Upload ansehen,
+  ob das die Diag füllt; dann zusammenfassen.
+ Qualität (20:52): ehrliche Grenze genannt (Listen verbrauchen das Rad), Test mit Gegenprobe, kleinster Diff – gut. Spieler-Notiz EN/DE kurz, sinngleich, ohne Nummern ✓.
+ Spieltest: 860 eingetragen. Keine neuen Spieltest-Berichte/CurseForge-Meldungen (letzte 16:51: keine neuen Kommentare). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717)
+  -> keine Spieler-Antworten. AHS still: nein (letzter Commit 20:12).
+
 ENTSCHEID NUTZER 17.12. 19:53 – SNIPER: SUCHE PAUSIERT, SOLANGE GEDREHT WIRD (zu H122/H112, ersetzt den 30-s-Vorschlag)
  Wortlaut: "wenn eine Raste gedreht wird, soll die Suche kurz stoppen, solange die Rasten gedreht werden".
  Auftrag H122 (c): Jede Raste (am frühesten Punkt, vor jeder Prüfung) startet eine Such-Pause; der Sniper startet KEINE eigene Suche, solange gedreht wird. Die Pause endet

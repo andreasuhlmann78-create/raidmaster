@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 20:21 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS H122 (c) -> Teil "Raste bei nicht bereit merken und später ausführen" entfällt (Forever blockt Kauf ohne Tastendruck); PRESS_DEBOUNCE 0,3 s bleibt bis zur Messung "Rad-Ereignisse" (860). V1 (keine Sniper-Suche bei angezeigtem Einzel-Treffer, ändert Entscheide 28.11.) WARTET AUF NUTZER. Einzelheiten: offen-ahsentinel.txt oben.
 - 19:53 Sniper: wird eine Raste gedreht, pausiert die Sniper-Suche, solange gedreht wird (Präzisierung 19:54: sobald die Raste freigegeben ist, sofort weitersuchen – nur so schnell, wie der Server es zulässt; keine feste Wartezeit; Höchstdauer als Sicherung). Ergänzt 16.12. 19:36 ("Suchen und Kaufen dürfen sich nicht blockieren"): Kaufen hat beim Drehen Vorrang.
 
 - 19:43 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS H113 Lockangebot bei Rest 1 -> Variante (i): bleibt ohne Treffer, nur Grund "nur Lockangebot (Rest n)" in Diag/Fenster; (ii) Lockangebot kaufen = Kaufweg -> nur der Nutzer. H112-Vorschlag (keine Sniper-Suche bei frischem Einzel-Treffer) WARTET AUF NUTZER (berührt Entscheid 16.12. 19:36). Einzelheiten: offen-ahsentinel.txt oben.
