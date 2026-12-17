@@ -1,0 +1,65 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR
+Geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen" – Lauf 17.12.2026 07:52 MEZ (06:52 UTC)
+Geprüft seit: 16.12.2026 20:57 UTC (letzter Lauf).
+Nichts in auftraege/ geschrieben (Regel Supervisor 14.11.). Kein Befund HOCH. Ein Vorschlag MITTEL (Hardcore/Self-Found).
+Gelesen: Blizzard-News 24319210 (direkt), US-Hotfix-Thread 2403040 #27 (direkt, nur Kopf/Abschnitte), EU-PTR-Notizen 651768
+(direkt); gegengeprüft classicwowforever.com/blue-tracker (Stand 17.12. 02:37 UTC), Wowhead (News 384264, 384272),
+Warcraft Tavern (Hotfixes 16.12.), Bug-Thread 2452040 (Seite 1).
+
+NEUE BLIZZARD-POSTS
+1) Blizzard-News "The World of Warcraft: Forever Hardcore Ruleset Goes Live February 4" – 16.12.2026 ca. 18:00 UTC
+   ANGEKÜNDIGT für 04.02.2027 15:00 PST (= 05.02.2027 00:00 MEZ; deutsche Seite nennt "5. Februar"). PTR hat Hardcore schon (Punkt 3).
+   https://news.blizzard.com/en-us/article/24319210/the-world-of-warcraft-forever-hardcore-ruleset-goes-live-february-4
+   Inhalt (eigene Worte): Tod endgültig (keine Wiederbelebung, Geist bleibt für Gildenübergabe; Transfer des toten Charakters
+   in andere Regelwerke möglich, nicht zurück). Kein automatisches PvP (nur /pvp), Schlachtfelder aus. Alle Dungeons unter
+   Stufe 60 mit mindestens 24 Std. Sperre; 60er dürfen nicht mit <60 in tiefere Dungeons. Duell auf Leben und Tod (/makgora).
+   "Self-Found" (bei Erstellung wählbar, später irreversibel abwählbar bei einem Apprentice Watcher in den Hauptstädten):
+   KEINE Spieler-Post, KEIN Auktionshaus, KEIN Handel (auch keine Verzauberungen über Handel).
+   Gildenbank, Addons, Chat: im Artikel nicht erwähnt.
+2) Kaivax #27 "WoW: Forever Hotfixes – December 16, 2026" – 17.12.2026 01:45 UTC, AKTIV
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27
+   Bestätigt die Raid-Abschwächung (Barrow Deeps, Hyjal, auch Onyxia; Umbrinoth nicht) -> Vormerkung erledigt.
+   Krieger Furor Wutanfall-Fix (Build 71427: 100 % statt 30 % bei Krit), Schneebälle lösen nichts mehr aus,
+   Hyjal-Beeren droppen auch von Hyjal-Bären/Totholz-Furbolgs, Quest "In Dreams" (Westl. Pestländer) repariert.
+   Nichts zu AH, Händler, Post, Berufen, Entzaubern, API, Gilde, Chat, Sperren.
+3) Kaivax "PTR Patch 1.60.2 Development Notes" – 16.12.2026 21:20 UTC (EU 651768), nur PTR
+   https://eu.forums.blizzard.com/en/wow/t/ptr-patch-1602-development-notes/651768
+   Einziger Inhalt: Hardcore-Regelwerk auf dem PTR zum Testen aktiv; frühe Testphase. Keine weiteren Patch-Notizen.
+4) Blue-Antwort #25 "Weekly Raid lockout hasn't reset yet" – 16.12.2026 ca. 23:49 UTC (15:49 PT), AKTIV (Fehler)
+   https://us.forums.blizzard.com/en/wow/t/weekly-raid-lockout-hasnt-reset-yet/2452040 (Blue-Post selbst über Wowhead 384272
+   und classicwowforever gelesen; Seite 1 des Threads ohne Blue)
+   Inhalt: Gruppensuche zeigt bei manchen Spielern Raid-Sperren der Vorwoche; nur Anzeige-Fehler, Raids sind zurückgesetzt.
+   Kein Fix-Termin. Raid-Info zeigte laut Spielern "abgelaufen" (richtig).
+
+VORSCHLÄGE FÜR AUFTRÄGE (Supervisor entscheidet)
+- AHSentinel, ProfessionSentinel: BP-2026-12-17-1 MITTEL (ab 04.02.2027 relevant; jetzt nur vorbereiten/messen)
+  Self-Found-Charaktere dürfen kein AH, keine Post, keinen Handel nutzen. Verdacht, zu messen: Was passiert bei AH-Scan,
+  Einstellen, Post-Auslesen und Einkaufs-/Verkaufsempfehlungen auf so einem Charakter (Lua-Fehler? leere Scans, die als
+  "Markt leer" gewertet werden? Empfehlungen "im AH verkaufen", die der Spieler nicht umsetzen kann?). Auch Hardcore-
+  Charaktere ohne Self-Found: eigenes AH/eigener Markt? (nicht belegt – messen, nicht annehmen). Nichts fest einbauen.
+  Erkennung nur über eine im Client belegte API (Verdacht: C_GameRules o. ä. – auf dem PTR messen), sonst über das
+  Ergebnis (AH-Fenster öffnet nicht). Hardcore-Preisdaten nie mit normalen Regelwerken mischen.
+  Test T-BP-HC-SF: Self-Found-Charakter auf PTR/live einloggen, Addon laden, AH-/Post-Funktionen aufrufen -> kein
+  Lua-Fehler, keine AH-Empfehlung, klare Meldung; Preisdaten des Charakters nicht in die normale Datenbank.
+- LevelPilot: BP-2026-12-17-2 NIEDRIG – Hardcore: Dungeons <60 mit 24 Std. Sperre, keine Schlachtfelder, 60er nicht mit
+  <60 in Dungeons. Routen, die Dungeons mehrfach am Tag oder Schlachtfelder vorschlagen, im Hardcore-Regelwerk nicht
+  anbieten (umschaltbar, erst ab Live-Gang). Test T-BP-HC-LP: Hardcore-Charakter -> kein Dungeon-Doppellauf/BG-Vorschlag.
+- GuildSentinel: BP-2026-12-17-3 NIEDRIG – Tote Hardcore-Charaktere bleiben als Geist (Gildenübergabe ausdrücklich
+  vorgesehen). Verdacht, zu messen: wie tote Charaktere in der Gildenliste erscheinen; Self-Found-Mitglieder können keine
+  Post/Handel -> Gilden-Funktionen mit Post/Handel für sie nicht anbieten. Gildenbank unbekannt -> messen.
+  Test T-BP-HC-GS: Gildenliste mit totem HC-Charakter, kein Fehler, richtige Anzeige.
+- RaidMaster (Addon) / Discord: BP-2026-12-17-4 NIEDRIG, nur Hinweis – Gruppensuche zeigt fälschlich alte Raid-Sperren
+  (Blizzard: reiner Anzeige-Fehler). RaidMaster liest laut Code-Suche keine Sperren aus der Gruppensuche (kein
+  GetSavedInstanceInfo/C_LFGList in RaidMaster/) – kein Addon-Fehler. Für den Gilden-Discord evtl. eine Info an
+  Spieler ("Raids sind zurückgesetzt, Anzeige der Gruppensuche falsch").
+- Alle Addons: BP-2026-12-16-1 (Patch 1.60.2, Interface-Nummer) bleibt wie im Entwurf 16.12. 21:57 vorgeschlagen.
+
+GEHIRN (Vorschlag für Supervisor)
+- shared/wissen/wirtschaft-forever.md: neue Zeile "Hardcore-Regelwerk / Self-Found: kein AH, keine Post, kein Handel –
+  angekündigt für 04.02.2027 15:00 PST (Blizzard-News 24319210)".
+
+ERLEDIGTE VORMERKUNGEN
+- Raid-Abschwächung BD/Hyjal: AKTIV seit 17.12. 01:45 UTC (Kaivax #27).
+WEITER OFFEN
+- Patch 1.60.2 Inhalt/Live-Termin, Hardcore-Start 04.02.2027, Schliesskassetten-Fix, Schurkengifte/Blendungspulver BoE,
+  PvP-Ausrüstung 68/70, Verbrauchsgüter-/Material-Verfügbarkeit (Podcast Januar), Fix Anzeige Raid-Sperren Gruppensuche.
