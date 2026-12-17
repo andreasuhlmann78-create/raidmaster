@@ -1,6 +1,6 @@
-# Stand 17.12.2026 20:49 · Version 0.65.861 veröffentlicht (H122 (c) Such-Pause beim Drehen, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 20:57 · Version 0.65.862 veröffentlicht (H123 Leer-Text Kaufen › Entzaubern, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 860 angenommen, 861 zur Prüfung. Nächste: 862 H123 (gebaut, ahs862_h123_entwurf -> neu auf 861), 863 H124, H125 (2), H113 (i), H128, H126 (a), H129, H130, H127.
+- 861, 862 zur Prüfung. Nächste: 863 H124 (gebaut in ahs863), H125 (2), H113 (i), H128, H126 (a), H129, H130, H127.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
