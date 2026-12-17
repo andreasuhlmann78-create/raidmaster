@@ -187,6 +187,11 @@ Wer Code baut, prüft oder beauftragt, der im Spiel rechnet (Scan, Route, Panel,
 Wer Anzeigen, Empfehlungen oder Meldungen baut, prüft oder beauftragt, liest vorher `shared/wissen/psychologie.md`
 (Nutzen, Verlustaversion, Einzelfall statt Summe, Gier – helfen, nie manipulieren).
 
+## Nachschlagewerk WoW-API (Nutzer 17.12.2026 19:22)
+
+Fragen "gibt es Funktion/Event X in WoW Forever, welche Signatur": Hated WoW MCP 0.10.1 in der eigenen Cloud-Sitzung nachschlagen,
+nicht raten. Anleitung und Regeln: `shared/wissen/nachschlagewerk-wow-api.md`. Kein Ersatz für addon_check.
+
 ## Referenzseite (Pflicht, Nutzer 21.11.2026 15:13)
 
 Für Berufe, Rezepte, Reisen, Leveln, Gold und alles zu WoW Forever ist https://classic.goldgoblin.net/ die Referenz.

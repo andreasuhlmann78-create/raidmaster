@@ -1,3 +1,26 @@
+AUSWERTUNG HATED-WOW-MCP-VERGLEICH (Supervisor 17.12. 17.12. 19:23) – Bericht berichte/Spieltest/2026-12-17-1930-hated-wow-mcp-vergleich.txt (externer Prüfer, 0.65.858).
+ Ergebnis: alle 39 C_AuctionHouse-Funktionen (98 Aufrufe) gibt es in Forever, Argumente stimmen (3 Doku-Abweichungen = Blizzard ruft selbst so auf). Neue Befunde H126, H127.
+ Nachgeprüft: Seller.lua 1531/1542 (858) werten nur ok/err von pcall aus; grep ConfirmPost/POST_WARNING/needsConfirmation im ganzen Addon: 0 Treffer ✓.
+ Neu für alle: shared/wissen/nachschlagewerk-wow-api.md (Entscheid Nutzer 19:22) – API-Fragen dort nachschlagen statt raten.
+
+H126 (MITTEL – Verdacht, zu messen; API-Vergleich Befund 1, im Code belegt) EINSTELL-BESTÄTIGUNG WIRD NICHT AUSGEWERTET: In Forever liefern C_AuctionHouse.PostCommodity/
+ PostItem "needsConfirmation"; Blizzard merkt sich dann den Auftrag, zeigt "Einstellen bestätigen?" und stellt erst mit ConfirmPostCommodity(item, duration, quantity,
+ unitPrice) / ConfirmPostItem(item, duration, quantity, bid, buyout) ein (Event AUCTION_HOUSE_POST_WARNING; Blizzard_AuctionHouseCommoditiesSellFrame.lua 117–139,
+ Blizzard_AuctionHouseFrame.lua 100–117 laut Werkzeug/Blizzard-Code). AHS ignoriert den Rückgabewert (Seller.lua 1531/1542) -> Verdacht: AHS meldet "wird eingestellt"
+ und bucht pendingPost, die Auktion entsteht nicht. Normaler Weg ohne Bestätigung funktioniert (Runde 8 C1/C3).
+ Auftrag: (a) MESSEN zuerst: Rückgabewert von PostCommodity/PostItem in AHS-POST protokollieren (needsConfirmation true/false) und AUCTION_HOUSE_POST_WARNING mitschreiben;
+  im Upload prüfen, ob es Fälle "eingestellt, aber nicht in Meine Auktionen" gibt. (b) Ist needsConfirmation wahr: KEINE stille Buchung; dem Spieler klar sagen
+  ("Blizzard verlangt eine Bestätigung – nochmal auf Einstellen klicken bestätigt") und beim zweiten Klick ConfirmPost* mit denselben Werten aufrufen; pendingPost erst
+  bei AUCTION_HOUSE_AUCTION_CREATED. Signaturen im Nachschlagewerk prüfen. Kaufweg/Sn:PriceOK nicht berührt. Test mit Gegenprobe 858; Spieltest: Ware weit unter
+  Marktwert einstellen (löst Bestätigung evtl. aus).
+
+H127 (NIEDRIG – API-Vergleich c/d, belegt laut Bericht) KLEINIGKEITEN: (1) TestRoutine.lua 3546 GetCVar ohne Rückfall (in Forever nur C_CVar.GetCVar) -> "Rechenzeit je
+ Addon" immer "aus"; Rückfall C_CVar.GetCVar. (2) TestRoutine.lua 5271 Kommentar "C_AddOns.GetAddOnMemoryUsage" falsch (gibt es in Forever nicht) – berichtigen.
+ (3) Characters.lua 414 PLAYERBANKBAGSLOTS_CHANGED gibt es in Forever nicht – BANK_BAG_SLOT_FLAGS_UPDATED prüfen (Nachschlagewerk) oder belegen, dass Bank-Öffnen genügt.
+ (4) Crafting.lua 1701 CRAFT_SHOW/CRAFT_UPDATE/CRAFT_CLOSE/TRADE_SKILL_UPDATE kommen in Forever nie – stehen lassen (alte Clients) oder kommentieren. (5) SniperTest.lua
+ 1489 schreibt A.AH.lastBuyError in die echte C_AuctionHouse-Tabelle (gegen LegacyAH.lua 13–14) – in eine eigene Tabelle legen. (6) TOC: Data\Names_*/Search_* mit
+ Backslash – auf "/" umstellen, falls Forever beides lädt (Verdacht, zu prüfen). Alles ohne Kaufweg. Nach H122–H126.
+
 SPIELTEST RUNDE 8 AUSGEWERTET (Supervisor 17.12. 18:45, Wecker) – Bericht berichte/Spieltest/2026-12-17-1828-ahsentinel-0.65.858-runde8.txt gegen Code 858 und
  Upload 17.12. 18:27 (Protokoll 18:26:52). Keine neue AHS-Version seit 858. Neue Befunde H122 (HOCH), H123, H124, H125 (NIEDRIG). Reihenfolge für AHS: H122, H123, H124, H125,
  dann wie bisher (Masterplan). Kaufweg/Sn:PriceOK nicht berührt – H123–H125 nur Anzeige.
