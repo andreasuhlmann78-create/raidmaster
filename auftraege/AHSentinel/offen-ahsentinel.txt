@@ -1,3 +1,13 @@
+PRÜFUNG 0.65.844 (Supervisor 17.12. 03:14, Sicherheits-Wecker; Haupt-Wecker hatte 844 nicht geprüft) – 844 (H110) ANGENOMMEN.
+ Geprüft: Zip md5 844 42286aeb = Bericht 0248; 843 (b3c5979b) aus announce/. addon_check 844 OK (kein FEHLER); Lua-Syntax AHAnalyzerPro.lua zusätzlich mit lupa geprüft: OK.
+ cmp = Bericht: nur AHAnalyzerPro.lua (Version + A:NoteMVJump), toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher/DEBuy unverändert; Sn:PriceOK unberührt; Kaufweg unverändert.
+ Diff gelesen: A:NoteMVJump (2632–2646) zählt mvJumpN und schreibt die MW-SPRUNG-Zeile jetzt VOR self:MVJumpSum() -> Summenzeile beim Sprung zeigt "Einzelzeilen" richtig
+  (2 Sprünge -> 2) ✓. Grenze 20 bleibt (if mvJumpN < 20; ab dem 21. Sprung-Item keine Einzelzeile, Einzelzeilen bleibt 20) ✓; früher folgte nach dem return nichts mehr
+  -> sonst gleiches Verhalten (mvJumpItems/mvJumpMax/Summe weiter je Sprung) ✓. Testroutine ausgenommen, pcall ✓. Nur Diagnose, kein Einfluss auf Werte. H110 im Code erledigt.
+ Spieler-Notiz EN/DE kurz, sinngleich, ohne Nummern/Namen ✓.
+ Reihenfolge für AHS: laut Bericht warten alle übrigen Punkte auf Upload (H85 1+2, H89 (3), H94, H95, H104 Auswertung, H88 a/b) bzw. Nutzer (H106). Keine neuen
+ Spieltest-Berichte, keine neuen CurseForge-Meldungen, keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT; kein CurseForge-Release seit 0.65.717 -> keine Antworten an Spieler.
+ AHS still: nein (letzter Commit 02:48). Spieltest 844: nichts zu tun (nur Diagnose, mit H109 zusammen beim Upload).
 PRÜFUNG 0.65.841–0.65.843 (Supervisor 17.12. 02:40, Wecker) – 841 (H104 Teil 1 Messung) ANGENOMMEN, 842 (H109) ANGENOMMEN, 843 (H92 V2 (e) Variante A) ANGENOMMEN.
  Befund H110 NIEDRIG (Nebenbefund aus Bericht 0228, im Code bestätigt).
  Geprüft: Zip md5 841 273ca857, 842 e0967fcc, 843 b3c5979b = Berichte; 840 (4701feba) aus Git. addon_check 841/842/843 OK (kein FEHLER).
