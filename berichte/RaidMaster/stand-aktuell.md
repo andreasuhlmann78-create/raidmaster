@@ -6,11 +6,10 @@
   * gehirn-speicher 6462200f (HÖCHSTE STUFE);
   * teilscan a26dacc4;
   * allianz-tabellen 5b03ee66;
-  * prognose3 3e48f758.
-- Bereit nur bei Bedarf: ahl-vorrang 005b2c71.
+  * prognose3 3e48f758; bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
   * 17.12. 12:40 GEHIRN-SPEICHER1 (Spitze 251 statt 357 MB, Journal je Runde, Gehirn-Grenze);
-  * 09:30 WAECHTER-A1 Plan;
+  * 09:14 WAECHTER-A1 Plan;
   * 09:13 Gehirn schrieb nicht;
   * 06:00 / 05:03 / 04:48 / 04:33.
 
@@ -36,7 +35,7 @@
 1. Nach Abnahme gehirn-speicher: cherry-pick -x 6462200f auf main (Diff RaidMasterUploader/ gegen 6462200f leer), Suite, gesicherter Push; dann
    Speicher-Zeile + Gehirn-Ergebnis (≥ 34 Runden, faelle ~3800) prüfen.
 2. teilscan a26dacc4 nach Abnahme; ahl-vorrang nur, wenn wieder "wartet" ohne abruf_von.
-3. WAECHTER-A1 bauen nach Abnahme des Plans (Bericht 2026-12-17-0930): Regel E-A, Gold-Limit 2'000/5'000/10'000 g, rollende Prüfmenge.
+3. WAECHTER-A1 bauen nach Abnahme des Plans (Bericht 2026-12-17-0914): Regel E-A, Gold-Limit 2'000/5'000/10'000 g, rollende Prüfmenge.
 4. MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu; dabei historie.yml-Kommentar AHLEDGER_KEY berichtigen.
 5. Plan c) Gehirn (Bericht 2026-12-15-0437) nur nach Entscheid.
 6. PREIS-DB1 Schritt 3 (preisdb.py, Prüfzweig preisdb1).
