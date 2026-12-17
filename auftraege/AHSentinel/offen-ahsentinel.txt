@@ -1,3 +1,31 @@
+SPIELTEST RUNDE 9 AUSGEWERTET (Supervisor 17.12. 17.12. 19:51) – Messrunde 0.65.858, Bericht berichte/Spieltest/2026-12-17-1948-ahsentinel-0.65.858-runde9.txt, Upload 19:47:17.
+ Gold nachgerechnet: 181g82s37 − 4s71 − 3c + 66c = 181g78s29 = gesehen ✓.
+ H122 – UPLOAD BELEGT (SNIPER-KAUF/-RASTEN 19:31:02–19:34:47): diesmal kamen ALLE Rasten im Addon an (S2 1+2, S3 1+2, S4 3 in 0,2 s). Verloren gehen sie nur an zwei Stellen:
+  (1) "nicht bereit" – 3× (19:31:39, 19:32:10, 19:33:40), je 0.89 s / 1.93 s / 0.79 s nach der EIGENEN Sniper-Suche; die Raste wird verworfen, nicht gemerkt (H89 (2)),
+      und der Spieler sieht keinen Hinweis (Prüfer: 0× "nicht bereit"). (2) "gedrosselt" – S4: 3 Rasten in 0.2 s -> nicht bereit 1, gedrosselt 2 -> 0 Käufe.
+  Ergebnis nach Tempo: 2 s = 3/3, 1 s = 2/3, 0,5 s = 2/3, sofort = 0/3. Entscheid Nutzer 16.12. 19:25 ("schnell drehen = mehrere Käufe") ist damit NICHT erfüllt.
+  -> H122 (a) Zählung ist im Upload jetzt lückenlos genug; Schwerpunkt verschiebt sich auf (b)/(c): eigene Suche blockiert den Kauf. Vorschlag H112 liegt beim Nutzer.
+ H125 – GEMESSEN (Post 19:46): Verkauf 19c -> "erhalten 20c (Gebühr 0c) + Anzahlung zurück 1c"; Feuerstein 47c -> Gebühr 2c. Regel "5 % abgerundet" bestätigt
+  (wirtschaft-forever.md). Einstellen-Vorschau (Seller 1346) RICHTIG, Books.lua 449 (net = floor(Brutto×95 % + 0,5)) FALSCH. Auftrag H125 (2): Books 449 auf
+  Gebühr = floor(Brutto × 5 %), Netto = Brutto − Gebühr; Test 19c -> 0c/19c, 47c -> 2c/45c, 6279c -> 313c; Gegenprobe 858. Keine Messung mehr nötig.
+ H126 – GEMESSEN: 3 Fälle (Ware 1c, Einzel-Item 1c, Ware 21c) ohne Bestätigung, Auktion jeweils wirklich da. Herab auf NIEDRIG: nur (a) Rückgabewert protokollieren;
+  (b) erst, wenn je ein Fall needsConfirmation = true auftaucht.
+ S6 KEIN BEFUND (Fehler der Prüfliste): Sn:Buy 4125–4140 warnt nur, wenn der Stückpreis über dem Max des Ziels liegt (2s34 < Max 3s); die Warnung "Max über lohnt bis"
+  kommt beim Ziel-Setzen (UI_Sniper LimitWarn 738). Bei Rezept-Zutaten zeigt Sn 454–456 bewusst grau "Zutat für deine Rezepte" (SN-B3, Entscheid). So gebaut.
+ Neue Befunde H128 (MITTEL), H129, H130 (NIEDRIG):
+
+H128 (MITTEL – Spieltest Runde 9, Nutzer 19:48 belegt: die 4 liegen auf der Bank) FEHLBESTAND TROTZ BANK: nach /reload 19:47 Chat "Buchhaltung: 4× Leinengürtel als
+ Fehlbestand ausgebucht (nicht in Taschen, Bank, Post, Auktionen …)", Tooltip direkt danach "<Figur> 13 = 9 + 4" (zählt die Bank mit). Buchung falsch: Lagerwert und
+ Kostenbasis der 4 gehen verloren. Auftrag: (a) Ursache belegen – liest die Fehlbestand-Prüfung (Books) beim Login die Bank aus einem anderen/älteren Stand als der Tooltip
+  (Characters-Zählung)? Bank nur bekannt, wenn sie in dieser Sitzung geöffnet war? (Verdacht, zu messen; PLAYERBANKBAGSLOTS_CHANGED gibt es in Forever nicht, H127 (3)).
+ (b) Fehlbestand nur buchen, wenn die Bank in dieser oder der letzten Sitzung WIRKLICH gelesen wurde und dort fehlt; sonst nichts tun. (c) die 4 Leinengürtel
+  zurückbuchen (Weg wie "/ahs fehlbestand … übernehmen" nur mit Nutzer-OK – Supervisor fragt). Test mit Gegenprobe 858; shared/wissen/buchhaltung.md beachten.
+H129 (NIEDRIG – Runde 9 S6) CHAT NENNT ANGEFRAGTEN STATT BEZAHLTEN PREIS: Wollstoff "Gekauft: 1x … für 2s34" und "Ziel erfüllt … 2s34", bezahlt 2s00 (34c zurück, Buchhaltung
+ richtig −2s). Chat/Ziel-Zähler nach dem tatsächlichen Betrag (Gold-Differenz bzw. Kauf-Ereignis), sonst "bis zu 2s34". Kaufweg nicht.
+H130 (NIEDRIG – Runde 9 S7 + Runde 8 A5) TREFFER-ZÄHLER: Chat ≥ 5 Zeilen "Treffer: Kupfererz …" gegen Zähler +4; Zähler sank später 51 -> 50 (Ziele entfernt/gesetzt).
+ Zeilen auch für teurere wiederkehrende Angebote (2s54 nach 2s40). Belegen, was "Treffer" zählt, und dass er nie sinkt; Chat und Zähler aus derselben Stelle.
+ Dazu prüfen (Verdacht): Dauer-Vorgabe Leinenstoff öffnete mit 24 Std., obwohl zuletzt 2 Std. (Leinengürtel 2 Std.) – gegen die gemerkte Laufzeit je Item.
+
 PRÜFUNG 0.65.859 (Supervisor 17.12. 19:43, Wecker) – 859 (H85 Schritt 0 Korrektur, nur Messung) ANGENOMMEN. Kein Befund, eine Auflage (Quellen nachreichen).
  Zip md5 dc0aabcc ✓ (= Bericht). addon_check OK, jetzt auch mit Lua-Syntax (lupa). Datei-Abgleich gegen 858: nur AHAnalyzerPro.lua, toc, CHANGELOG EN/DE ✓ (= Bericht).
  Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua unverändert (cmp) -> Kaufweg und Sn:PriceOK nicht berührt.
