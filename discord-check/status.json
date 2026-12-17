@@ -1,6 +1,6 @@
 {
-  "geprueft": "2026-12-16T23:33:02Z",
-  "commit": "1caae14",
+  "geprueft": "2026-12-17T00:46:20Z",
+  "commit": "697ddf4",
   "ok": true,
   "fehler": null,
   "hinweis": "Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 45 Minuten.",
@@ -8,153 +8,147 @@
     {
       "datei": "announce/addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md",
       "kanal": "addon-hilfe",
-      "seit_push_min": 33878,
+      "seit_push_min": 33952,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/ahsentinel__ahsentinel-0-vorstellung-1.8.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 54386,
+      "seit_push_min": 54459,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
-      "datei": "announce/ahsentinel__ahsentinel-0.65.832.md",
+      "datei": "announce/ahsentinel__ahsentinel-0.65.837.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 5,
-      "abdeckung": 0.4,
-      "status": "wartet",
-      "fehlende_zeilen": [
-        "## AHSentinel 0.65.832",
-        "- Verkaufen: Die Verkaufschance je Laufzeit zählt einen Verkauf nur noch für die Einstellung, deren Laufzeit den Verkauf abdeckt.",
-        "- Selling: the sell chance per listing time now counts a sale only for the listing whose time covered the sale."
-      ],
-      "status_eigentlich": "veraltet"
+      "seit_push_min": 35,
+      "abdeckung": 1.0,
+      "status": "ok"
     },
     {
       "datei": "announce/ahsentinel__ahsentinel-hilfe-1.0.md",
       "kanal": "ahsentinel",
-      "seit_push_min": 61583,
+      "seit_push_min": 61657,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/barrow-taktik__uebersicht-1.2.md",
       "kanal": "barrow-taktik",
-      "seit_push_min": 9250,
+      "seit_push_min": 9323,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/buffsentinel__buffsentinel-0-vorstellung-12.md",
       "kanal": "buffsentinel",
-      "seit_push_min": 61533,
+      "seit_push_min": 61606,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/buffsentinel__buffsentinel-0.9.113.md",
       "kanal": "buffsentinel",
-      "seit_push_min": 12272,
+      "seit_push_min": 12346,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/guildsentinel__guildsentinel-0-vorstellung-19.md",
       "kanal": "guildsentinel",
-      "seit_push_min": 49912,
+      "seit_push_min": 49986,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/guildsentinel__guildsentinel-0.9.67.md",
       "kanal": "guildsentinel",
-      "seit_push_min": 12229,
+      "seit_push_min": 12302,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/hyjal-taktik__uebersicht-1.2.md",
       "kanal": "hyjal-taktik",
-      "seit_push_min": 9250,
+      "seit_push_min": 9323,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/levelpilot__levelpilot-3.13.42.md",
       "kanal": "levelpilot",
-      "seit_push_min": 12078,
+      "seit_push_min": 12152,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/levelpilot__levelpilot-uebersicht-3.12.94.md",
       "kanal": "levelpilot",
-      "seit_push_min": 41190,
+      "seit_push_min": 41263,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/lore__alpine-vanguard-vorstellung-1.0.md",
       "kanal": "lore",
-      "seit_push_min": 66137,
+      "seit_push_min": 66210,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/mc-feuerresi__feuerresi-1.1.md",
       "kanal": "mc-feuerresi",
-      "seit_push_min": 62414,
+      "seit_push_min": 62487,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/onyxia-feuerresi__feuerresi-1.0.md",
       "kanal": "onyxia-feuerresi",
-      "seit_push_min": 71555,
+      "seit_push_min": 71629,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/onyxia-taktik__onyxia-video-1.0.md",
       "kanal": "onyxia-taktik",
-      "seit_push_min": 72980,
+      "seit_push_min": 73053,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/professionsentinel__professionsentinel-0-vorstellung-1.27.md",
       "kanal": "professionsentinel",
-      "seit_push_min": 48662,
+      "seit_push_min": 48735,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/professionsentinel__professionsentinel-0.9.107.md",
       "kanal": "professionsentinel",
-      "seit_push_min": 12009,
+      "seit_push_min": 12082,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/raid-addon__raidmaster-3.0.54.md",
       "kanal": "raid-addon",
-      "seit_push_min": 26169,
+      "seit_push_min": 26242,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/threatsentinel__threatsentinel-0-vorstellung-2.2.md",
       "kanal": "threatsentinel",
-      "seit_push_min": 63842,
+      "seit_push_min": 63915,
       "abdeckung": 1.0,
       "status": "ok"
     },
     {
       "datei": "announce/threatsentinel__threatsentinel-2.5.35.md",
       "kanal": "threatsentinel",
-      "seit_push_min": 12278,
+      "seit_push_min": 12351,
       "abdeckung": 1.0,
       "status": "ok"
     }
@@ -165,7 +159,7 @@
       "version": "0.65.717",
       "datei": "download/AHSentinel-0.65.717.zip",
       "kanal": "ahsentinel",
-      "seit_push_min": 2640,
+      "seit_push_min": 2714,
       "status": "ok",
       "gepostet": "2026-12-15 04:03 UTC",
       "anhang": [
@@ -177,7 +171,7 @@
       "version": "3.0.54",
       "datei": "RaidMaster/RaidMaster.toc",
       "kanal": "raid-addon",
-      "seit_push_min": 26169,
+      "seit_push_min": 26242,
       "status": "ok",
       "gepostet": "2026-11-27 09:01 UTC",
       "anhang": [
@@ -374,7 +368,7 @@
     }
   ],
   "server": "Alpine Vanguard",
-  "wartet": true,
+  "wartet": false,
   "bot": [
     {
       "pruefung": "Kanäle aus /raidmaster-einrichten",
