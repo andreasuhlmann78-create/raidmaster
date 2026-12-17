@@ -1,6 +1,7 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 17.12.2026 05:03 · Uploader 2.3.45 · main 55d120b8 (AHL-MAIL1 b87e4e8e + AHL-STALL1 d77e7444) · Job-Repo: ahledger d77e7444 (17.12. 04:42), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97 · zur Abnahme: gedaechtnis fc6cd564 (HOCH), ahl-vorrang 005b2c71 (Vorschlag), teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758
+## Stand 17.12.2026 06:00 · Uploader 2.3.45 · main d24a7344 (+ AHL-MAIL1, AHL-STALL1, GEHIRN-GEDAECHTNIS1) · Job-Repo: ahledger d24a7344 (17.12. 05:27), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97 · zur Abnahme: teilscan a26dacc4, allianz-tabellen 5b03ee66, prognose3 3e48f758; bereit, nur bei Bedarf: ahl-vorrang 005b2c71
+- 17.12.2026 06:00 Bericht 2026-12-17-0600: Horde-Tabelle wieder frisch (geholt 04:17 von zentral); Verdacht Uploader-Vorlauf nicht bestätigt; Gehirn holt 33 Runden beim nächsten Stand.
 - 17.12.2026 05:03 Berichte 2026-12-17-0503/2026-12-17-0504: GEHIRN-GEDAECHTNIS1 (84-Std.-Regel war Ursache; 33 Runden ohne Lücke gesichert im Zweig sicherung-gehirn-journal-2026-12-17; nur ergänzen, > 14 Tage) und WAECHTER-STILL1 (strukturell: gelernt = heute, Kandidat nie besser je Gold; Vorschlag A).
 - 17.12.2026 04:48 Bericht 2026-12-17-0448: Verdacht Uploader kommt der Zentrale jede Stunde zuvor (alte fremd.py verwirft, setzt abruf); Vorschlag AHL-VORRANG1 auf pruefung/ahl-vorrang 005b2c71.
 - 17.12.2026 04:33 Bericht 2026-12-17-0433: AHL-STALL1 belegt – AHledger liefert seit 14.12. 11 Felder; behoben auf pruefung/ahl-stall 28e42a31 (≥ 9 lesen, mit 9 teilen), rot bei Daten > 6 Std. / Gehirn abgelaufen.
@@ -18,7 +19,7 @@
 - MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu.
 
 ## Nächste Schritte (Reihenfolge)
-1. Nach Abnahme: cherry-pick gedaechtnis fc6cd564, ahl-vorrang 005b2c71 und teilscan a26dacc4 auf main; Uploader 2.3.46 (fremd.py mit 11 Feldern) nur auf Auftrag.
+1. Nach Abnahme: cherry-pick teilscan a26dacc4 auf main; ahl-vorrang 005b2c71 nur, wenn wieder 'wartet' ohne abruf_von; Uploader 2.3.46 (fremd.py mit 11 Feldern) nur auf Auftrag.
 2. MARKT-HORDE-EU1: FEST-Liste, Verlauf, Geschichte; Nachweis "nicht in Training/Prüfmenge/Prüfsteinen"; Platz und Tempo.
 3. Plan c) gemeldet (2026-12-15-0437); Umsetzung nur nach Entscheid.
 4. Teile-Zeiten WT: Median je Teil nach 3 weiteren Läufen.

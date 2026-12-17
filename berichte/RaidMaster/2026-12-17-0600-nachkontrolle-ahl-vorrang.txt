@@ -1,0 +1,19 @@
+Bericht RaidMaster-Sitzung · 17.12.2026 · Nachkontrolle nach den Pins d77e7444 / d24a7344
+Status: Messung. Kein Code geändert.
+
+1) Abnahme GEHIRN-GEDAECHTNIS1 gesehen. main d24a7344 = mein Stand fc6cd564: Diff RaidMasterUploader/ leer, nachgeprüft.
+
+2) Horde-Tabelle wieder frisch
+- Vermerk ahledger um 04:59 UTC: geholt 17.12. 04:17 UTC von zentral, Stand 17.12. 01:21 UTC, abruf 04:17.
+- Mein Verdacht aus Bericht 0448 ("ein Uploader kommt der Zentrale jede Stunde zuvor") trat um 04:17 NICHT ein: Die Zentrale war zuerst.
+  -> Verdacht nicht bestätigt (1 Fall).
+- Bleibt möglich, solange Uploader bis 2.3.45 laufen und die Tabelle über 2 Std. alt wird (z. B. wenn AHledger wieder ausfällt).
+  pruefung/ahl-vorrang 005b2c71 bleibt als vorbereitete Absicherung. Vorschlag: nur einsetzen, wenn ein Lauf wieder "wartet" zeigt mit
+  abruf ohne abruf_von. Kein Muss jetzt.
+
+3) Gehirn (gehirn.json 04:18 UTC, noch alter Code): 5 Runden, faelle 111, gedaechtnis leer.
+- Das Zurückholen der 33 Runden kommt beim nächsten neuen AHledger-Stand (nach 01:21 UTC). Nichts geht verloren: Die 4 Runden 13./14.12. sind mit
+  dem alten Code noch drin (13.12. 16:38 war um 04:18 83,7 Std. alt), und alle stehen im Sicherungszweig.
+- Erwartung nach dem nächsten Stand: journal_runden ≥ 34 (33 + die Runde 17.12. 01:21), gedaechtnis = 7000fbf3…, faelle etwa 3800 (Nachbau 3781).
+
+Weiter: MARKT-HORDE-EU1. Offen beim Nutzer: WAECHTER-STILL1 A/B/C; Uploader 2.3.46 (nur auf Auftrag).
