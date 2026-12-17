@@ -1,0 +1,93 @@
+SPIELTEST AHSENTINEL 0.65.858 · Runde 9 (Messrunde)
+Stand: 17.12.2026 19:30–19:48 · Prüfer: extern (KEIN Name) · Liste: berichte/Supervisor/2026-12-17-1929-spieltest-extern-runde9.md
+OK: 0a, S1, S5, E1, E2, E3, E4 (kein Fall), P3, Z1, Z2
+FEHLER: S2, S3, S4 (Rasten verloren), S6 (keine Warnung, gekauft), S7 (Chat/Zähler)
+TEILWEISE: P1/P2 (Post war schon gesammelt abgeholt – Betrag trotzdem belegt, siehe P2)
+NICHT MÖGLICH: H1 (kein Handelspartner), H2 (keine Zeile Stufe 61 im Markt › Entzaubern)
+ZAHLEN: Gold 0b 181g82s37 -> Ende 181g78s29. Käufe 4s71 (7x Einfache Leinenhose 2s44, 1x Leinengürtel 27c, 1x Wollstoff 2s00),
+        Einstellgebühren 3c, Post +66c. 181g82s37 - 4s71 - 3c + 66c = 181g78s29. Geht auf den Kupfer auf.
+UPLOAD: /reload 17.12. 19:47 (ohne Entwicklermodus), kein Lua-Fehler
+AUFFÄLLIG (ausserhalb der Liste): Wollstoff-Kauf im Chat 2s34, tatsächlich 2s00 (34c zurück); «Treffer»-Zähler sank 51 -> 50;
+        nach /reload «4× Leinengürtel als Fehlbestand ausgebucht», die 4 liegen aber auf der Bank (Nutzer) – FEHLER; Dauer-Vorgabe bei Leinenstoff wieder 24 Std.
+
+Uhrzeiten mit /run print(date("%H:%M:%S")) im Chat (Spieluhr des PCs). belegt = selbst gesehen; Verdacht = zu messen
+
+=== EINZELHEITEN ===
+
+0. VORBEREITUNG
+0a OK  /ahs-Fenster v0.65.858, kein Lua-Fehler.
+0b     Gold 181g 82s 37c (19:30).
+Ziel des Nutzers (Nachtschattenhelm, Max 2g50s52, 1000, Rest 42g70) für den Test entfernt, 19:40 mit denselben Werten wieder gesetzt, Sniper aus.
+
+S. SNIPER – RASTEN (H122)
+Jede Serie neues Ziel, nur 1 Ziel, Sniper an, Treffer abgewartet, dann gedreht. «Server noch nicht bereit» kam in keiner Serie.
+Bei Einzel-Auktionen kein «Reserviert».
+S1 OK    Einfache Leinenhose, Menge 3, Max 35c. 3 Rasten im 2-s-Takt, Start ca. 19:31:03, Ende 19:31:10.
+         -> 3 Käufe (34c, 35c, 35c), «Ziel erfüllt». Gold 181g82s37 -> 181g81s33 (-1s04). Geht auf.
+S2 FEHLER Einfache Leinenhose, Menge 3. 3 Rasten im 1-s-Takt, Start 19:31:37, Ende 19:31:44.
+         -> 2 Käufe (2x 35c), 1 Raste ohne Wirkung, keine Meldung. Gold -> 181g80s63 (-70c).
+S3 FEHLER Einfache Leinenhose, Menge 3. 3 Rasten im 0,5-s-Takt, Start 19:32:08, Ende 19:32:14.
+         -> 2 Käufe (2x 35c). Gold -> 181g79s93 (-70c).
+S4 FEHLER Leinengürtel (9 Angebote 27c), Menge 3, Max 30c. 3 Rasten so schnell wie möglich (direkt hintereinander), Start 19:33:37,
+         Ende 19:33:42. -> 0 KÄUFE, keine Meldung, Gold unverändert.
+         Gegenprobe 19:33:53: 1 einzelne Raste -> sofort 1 Kauf 27c. Gold -> 181g79s66.
+         Ergebnis H122: 2 s Abstand = 3/3, 1 s = 2/3, 0,5 s = 2/3, sofort = 0/3. Je schneller, desto mehr Rasten gehen verloren;
+         ganz schnell geht ALLES verloren (Verdacht: Sperre nach Raste verwirft auch die erste? Bitte SNIPER-RASTEN 19:33:37 prüfen).
+         Braunes Leinenhemd war vorgesehen, hatte aber 0 Angebote (Scan sagte 23c, «Scan vor 1 Std.»).
+S5 OK    In S1–S4: 0x «Server noch nicht bereit», 0x «Reserviert» (Einzel-Auktionen).
+S6 FEHLER Wollstoff, Menge 1, Max 3s (über «lohnt bis» 97c), Treffer 2s34. 19:34:45 1. Raste: «Preis bestätigt: 1x Wollstoff für 2s34 –
+         nochmal Mausrad». 2. Raste ca. 1,5 s später: «Kauf gesendet», «Gekauft: 1x Wollstoff für 2s34», «Ziel erfüllt».
+         Erwartet: Warnung «Max über lohnt bis» statt Kauf. Es kam KEINE Warnung, es wurde gekauft.
+         Hinweis: Beim Ziel setzen stand für Wollstoff diesmal «Zutat für deine Rezepte – Gewinn siehe Gewinn-Fenster» statt der
+         Max-Warnung (Runde 8: «Max 3s liegt über lohnt bis 97c»). Verdacht: Für Rezept-Zutaten ist die Warnung abgeschaltet.
+         Gold: erst 181g77s32 (-2s34), später 181g77s66 (+34c zurück). Buchhaltung › Verlauf: Wollstoff -2s (richtig).
+         -> Der Chat («für 2s34») und «Ziel erfüllt … 1 Stück für 2s34» nennen den angefragten, nicht den bezahlten Preis.
+S7 FEHLER Kupfererz, Menge 1, Max 3s50, Sniper an 19:34:55 – 19:37:34 (aus), nichts gekauft.
+         Kopf «Treffer» vor dem Start 47, nach dem Einschalten 48, am Ende 51 (+4 bzw. +3 seit Einschalten).
+         Chat-Zeilen «Treffer: 1x Kupfererz für …» (Uhrzeit aus den 10-s-Aufnahmen, ±10 s):
+           ~19:35:55 2s50 · ~19:36:15 2s40 · ~19:37:05 2s54 · ~19:37:15 2s40 · ~19:37:25 2s39  (dazu evtl. 2s51 beim Einschalten,
+           vom Handelschat verdrängt). Mindestens 5 Zeilen gegen +4 im Zähler.
+         2s54 kam NACH 2s40 (höherer Preis), danach wieder 2s40 -> Zeilen auch für teurere/wiederkehrende Angebote.
+         Zusatz: Um 19:40 zeigte der Kopf «Heute: 50 Treffer» – der Zähler SANK von 51 auf 50 (zwischendurch Ziele entfernt/gesetzt).
+
+E. EINSTELLEN – BESTÄTIGUNG (H126)
+E1 OK    19:38:28 1x Leinenstoff für 1c, 2 Std. (Vorschau: Gebühr 1c). Chat: «Eingestellt: 1x Leinenstoff für 1c/Stück
+         (Einstellgebühr 1c)», «Auktion erstellt.» KEIN Blizzard-Fenster «Einstellen bestätigen?», kein Hinweis.
+         Sekunden später «Es wurde ein Käufer für Eure Auktion gefunden: Leinenstoff» -> Auktion war wirklich da.
+E2 OK    19:39:21 1x Leinengürtel (Einzel-Item, weiss) für 1c, 2 Std., Gebühr 1c. Chat «Eingestellt … Auktion erstellt.», kein Fenster,
+         sofort verkauft. In der Bildmitte orange «Stopp – tiefer als alle anderen Angebote!» (nach dem Einstellen, nicht davor).
+         Nebenbei: Der erste Versuch ging ins Leere, weil Text im Preisfeld stand – AHS lehnte richtig ab
+         («Bitte einen Preis pro Stück eingeben»).
+E3 OK    19:39:44 1x Leinenstoff für 21c (Marktwert), 2 Std. «Eingestellt», kein Fenster. Meine Auktionen: aktiv 21c, Restzeit «2 Std.».
+E4 OK    Kein Fall «eingestellt, aber nicht da». Ergebnis H126: in diesen 3 Fällen verlangte Forever KEINE Bestätigung.
+         (Ob bei grünen/teureren Teilen eine kommt, nicht getestet – Gebühr wäre über 20c.)
+Dauer-Vorgabe: Leinenstoff öffnete wieder mit «> 24 Stunden <», obwohl zuletzt 2 Std. benutzt (Leinengürtel öffnete mit 2 Std.).
+Meine Auktionen: Kopf «3 verkauft (21c, erhalten 20c)» – stimmt mit 19+1+1 / 19+1+0? siehe P2 (Leinenstoff 19c ohne Gebühr).
+
+P. POST
+P1/P2 TEILWEISE  Als ich um 19:46 am Briefkasten übernahm, war die Post schon gesammelt abgeholt
+         («Post abgeholt: 66c, 22 Sendungen (22 Stück)», «Summe Post: 66c aus 24 Briefen»). Kein Einzel-Abholen, kein Bild vorher.
+         Belegt trotzdem aus der Abrechnung im Chat:
+           «Verkauft: 1× Leinenstoff für 19c – erhalten 20c (Gebühr 0c) + Anzahlung zurück 1c»
+           «Verkauft: 1× Feuerstein und Zunder für 47c – erhalten 46c (Gebühr 2c) + Anzahlung zurück 1c»
+         Gold vorher 181g77s63 (letzte Ablesung 19:39), nachher 181g78s29 = +66c = 20c + 46c. Geht auf.
+         -> H125: Bei 19c beträgt die AH-Gebühr 0c (5 % = 0,95c, abgerundet). Erlös 19c.
+            Einstellen-Vorschau (Runde 8: «AH-Gebühr 0c, Erlös 19c») war RICHTIG.
+            Meine Auktionen › Verkauft (Runde 8: «Gebühr -1c, Netto 18c», Tooltip «= 18c (nach Gebühren)») ist FALSCH (rundet auf).
+            Feuerstein 47c: 5 % = 2,35c -> 2c. Passt zu «abrunden».
+         Buchhaltung › Verlauf 19:46: «Verkauf Leinenstoff 19c, Quelle Post» (richtig).
+P3 OK    Verlauf: jeder Kauf eine Zeile (7x Einfache Leinenhose 19:31–19:32, Leinengürtel 19:33, Wollstoff 19:34 -2s), Einstellgebühren
+         19:38/19:39/19:39 je -1c. Feuerstein-Verkauf nicht oben im Verlauf gesehen (evtl. mit Verkaufszeit früher einsortiert – nicht geprüft).
+
+H. NUR FALLS MÖGLICH
+H1 NICHT MÖGLICH (kein Handelspartner). H2 NICHT MÖGLICH (Markt › Entzaubern ohne Zeile Stufe 61, Runde 8).
+
+Z. ABSCHLUSS
+Z1 OK    siehe ZAHLEN.
+Z2 OK    /reload 19:47, kein Lua-Fehler. Bitte im Upload: SNIPER-RASTEN/-KAUF 19:31:03–19:33:53 (S1–S4), Wollstoff 19:34:45 (S6),
+         SNIPER-TREFFER 19:34:55–19:37:34 (S7), AHS-POST 19:38:28 / 19:39:21 / 19:39:44 (E1–E3).
+AUFFÄLLIG nach /reload (19:47) im Chat: «Buchhaltung: 4× Leinengürtel als Fehlbestand ausgebucht (nicht in Taschen, Bank, Post,
+         Auktionen; zählt nicht als Handelsverlust)». Tooltip Leinengürtel direkt danach: «<Figur> 13 = 9 + 4» (9 in den Taschen,
+         4 an anderer Stelle). Gekauft wurden 7 (Runde 7) + 1 (heute), vorher 2 in der Tasche, 1 verkauft (E2) -> 9 in der Tasche stimmt.
+         FEHLER (belegt durch Nutzer 19:48): Die 4 Leinengürtel liegen auf der BANK. AHS hat sie trotzdem als Fehlbestand
+         («nicht in … Bank …») ausgebucht, obwohl der Tooltip sie mitzählt (13 = 9 + 4).
