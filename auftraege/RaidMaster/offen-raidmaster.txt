@@ -1,3 +1,10 @@
+PRÜFUNG GEHIRN-GEDAECHTNIS1 (Supervisor 17.12. 05:30) – ANGENOMMEN. Diff gehirn.py/zentral.py gelesen (nur ergänzen, Kürzung > 14 Tage, Sicherung einmal je Stand nur Runden ≤ stand
+ und ≥ jetzt − 14 Tage, Verlust ohne Regel/unlesbar -> rot, nichts geschrieben). Sicherungszweige vorhanden: sicherung-gehirn-journal-2026-12-17 (7000fbf3), sicherung-gehirn-2026-12-08.
+ Cherry-pick -x auf main d24a7344; Suite 787 bestanden; Gegenprobe alte 84-Std.-Regel -> test_gedaechtnis 3 rot. Pin ahledger.yml d24a7344 (Rückweg d77e7444).
+ Lauf 04:16 UTC (alter Code): Horde-Tabelle ok (7370 Items), Gehirn neu gerechnet (5 Runden). Probe-Lauf 04:23 UTC (neuer Code): grün, Gehirn "nichts" (Tabelle unverändert) –
+ Zurückholen der 33 Runden kommt beim nächsten Tabellen-Stand. OFFEN: Supervisor prüft danach gehirn.json (journal_runden ≥ 33, gedaechtnis = 7000fbf3, pruefung.faelle).
+ WAECHTER-STILL1: Messung angenommen; Vorschlag A/B/C WARTET AUF NUTZER.
+
 GEHIRN-GEDAECHTNIS1 (HOCH, Nutzer 17.12. 04:53: "das Gehirn soll den letzten Stand zurück erhalten, damit das nicht verloren ist") – GEHIRN VERLIERT SEIN JOURNAL:
  Belegt (Supervisor 04:55): Zweig "verlauf" des Daten-Repos besteht je Lauf aus EINEM Commit ohne Vorgänger (rev-list --count = 1; Commit "Gehirn: Parameter (ohne Vorgänger)").
  gehirn-journal.json.gz: Stand 08.12. 18:17 = 13 Runden (älteste 05.12. 08:09), Stand 17.12. 04:40 = nur 4 Runden (älteste 13.12. 17:38). gehirn.json pruefung.faelle 08.12. 622,
