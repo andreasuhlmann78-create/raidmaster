@@ -68,7 +68,7 @@ def main():
     loc = opt.get('--locales') or os.path.join(os.environ.get('BS_ROOT', '/home/claude/BuffSentinel'), 'Locales.lua')
     L = open(loc, encoding='utf-8').read()
     pats = {}
-    for key in ('TIMER_LOG', 'TIMER_LOG2', 'TIMER_LOG3', 'CDNUM_LOG', 'CDNUM_LOG3', 'CDNUM_INIT', 'GEAR_LOG', 'BB_OVERLAY', 'BLOCKED_LOG'):
+    for key in ('TIMER_LOG', 'TIMER_LOG2', 'TIMER_LOG3', 'CDNUM_LOG', 'CDNUM_LOG3', 'CDNUM_INIT', 'GEAR_LOG', 'BB_OVERLAY', 'BB_CHATWIN', 'BLOCKED_LOG'):
         pats[key] = [fmt_regex(s) for s in lua_strings(L, key)]
     words = {k: lua_strings(L, k) for k in ('GEAR_FIGHT', 'GEAR_OK', 'GEAR_BLOCKED', 'GEAR_PARTIAL')}
     E = entries(load(path))
@@ -152,6 +152,15 @@ def main():
     bb = [e for e in E if e['k'] == 'BANNBAR']
     if bb:
         say('Gruppe: BANNBAR', 'INFO', '%d Zeilen · letzte: %s' % (len(bb), bb[-1]['t'][:160]))
+    cw = [find('BB_CHATWIN', e['t']) for e in E if e['k'] == 'KAMPFLOGFENSTER']
+    cw = [g for g in cw if g]
+    if not cw:
+        say('Gruppe: Kampflog-Fenster', 'KEINE DATEN', 'keine Zeile KAMPFLOGFENSTER (erst ab 0.9.114)')
+    else:
+        lines = sum(int(g[1]) for g in cw); on = sum(int(g[3]) for g in cw); off = sum(int(g[4]) for g in cw); sec = sum(int(g[5]) for g in cw)
+        say('Gruppe: Kampflog-Fenster', 'BELEGT' if on > 0 else 'NICHT BELEGT',
+            'Kämpfe %d · Hook %s · Zeilen %d · betroffen %d · schwindet %d · geschützt %d · Höchstzahl %s' % (
+                len(cw), ','.join(sorted({g[0] for g in cw})), lines, on, off, sec, ','.join(sorted({g[8] for g in cw}))))
     blocked = [e for e in E if e['k'] == 'BLOCKIERT']
     say('Keine Sperre (BLOCKIERT)', 'BELEGT' if not blocked else 'NICHT BELEGT',
         '%d Zeilen%s' % (len(blocked), (' · letzte: ' + blocked[-1]['t'][:100]) if blocked else ''))
