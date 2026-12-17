@@ -1,3 +1,24 @@
+PRÜFUNG 0.65.868 (Supervisor 18.12. 00:44, Wecker) – 868 (H129 Chat/Ziel-Zähler mit bezahltem Betrag) ANGENOMMEN MIT BEFUND H132 (NIEDRIG).
+ H129 erledigt. Kaufweg unverändert: PurchaseSucceeded zählt/bucht wie bisher, nur die Chat-Zeile wartet; Sn:PriceOK, OnTrigger, Budget-Prüfung beim Kauf unberührt.
+ Zip md5 97df142f ✓ (= Bericht), 122 Dateien ✓. addon_check 868 OK (mit Lua-Syntax). Code Sniper.lua/Ledger.lua = origin/main ahanalyzerpro 54d61cc ✓.
+ Datei-Abgleich (cmp) gegen 867 = Bericht ✓: Sniper.lua, Ledger.lua, 10 Locale-Dateien (je 1 Zeile " für bis zu %s"), AHAnalyzerPro.lua (nur Version), toc,
+  CHANGELOG EN/DE. Buy.lua, Seller.lua, Books.lua, Watcher.lua unverändert.
+ Diff Zeile für Zeile: Ledger.lua 2390–2392 Ereignis SNIPER_PURCHASE_MEASURED NACH BookPurchase (Buchung unverändert) ✓. Sniper.lua 4387–4395 Zeile nur zurückgehalten,
+  wenn holdBook (sonst sofort wie bisher) ✓; Zeitlimit 2 s > BUY_GOLD_WAIT 0,6 s ✓; lp lokal im Closure, ein zweiter Kauf überschreibt nichts ✓. FlushPurchaseChat
+  4132–4157: chatPending sofort auf nil -> höchstens einmal ✓; "gemessen" nur bei sauberem Kauf (MeasuredAmount 50–105 %, kein anderer Kauf unterwegs) ✓; t.spent und
+  spentByKey (Quelle 720) um asked − paid berichtigt -> entspricht danach dem echten Gold-Abgang, Budget-Rest (Remaining 541/558/583) damit richtig, im 0,6-s-Fenster
+  vorsichtiger ✓. AfterPurchase: SetArmed(false) weiter sofort ✓.
+ Nachgerechnet Runde 9 S6: angefragt 234c, bezahlt 200c -> delta 34, spent 234 − 34 = 200 = Buchhaltung −2s ✓. Test s868: 90 angefragt, 60 bezahlt -> 60 ✓.
+ Tests unabhängig (lua5.1, Test-Stand origin/main): s868_chat_bezahlt 868 PASS, 867 FAIL ✓ (= Bericht). 153 Sniper-/Kauf-/Buchhaltungs-/Ziel-Szenarien auf 868:
+  153/153 PASS.
+ Hinweis (kein Befund): Bericht "t.spent sinkt nur" stimmt nicht ganz – bezahlt darf bis 105 % + 1c sein, dann steigt spent leicht. Richtig so (spent = bezahlt).
+H132 (NIEDRIG – neu in 868) "%" IM SUCHBEGRIFF LÄSST "ZIEL ERFÜLLT" ABSTÜRZEN: Sniper.lua 4499 baut lines[1] mit TargetName(t) (bei Text-Zielen der freie Suchbegriff,
+ 422 ohne Filter) und 4506 bzw. 4152 rufen string.format(lines[1], …). Enthält der Begriff "%" (z. B. "50% …"), Fehler "invalid option" (lua5.1 nachgestellt).
+ Im Zweig 4506 ungeschützt (auch Einzelkäufe über 754): AfterPurchase bricht ab, "Ziel erfüllt" fehlt, SetArmed(false) bei "Alle Ziele erfüllt" läuft nicht,
+ SNIPER_CHANGED fehlt. Vorher (867) nur Verkettung, kein Fehler. Auftrag: Betrag nicht per string.format in den Namen einsetzen (Verkettung oder Name mit
+ gsub("%%","%%%%") schützen); Test mit Text-Ziel "50% x" (Einzel- und Warenkauf), Gegenprobe 868 FAIL. Kaufweg nicht ändern.
+ Reihenfolge für AHS: H132 mit H130, dann H127; H131 mit der nächsten TURN_HOLD_S-Änderung. H128 (c) wartet auf Nutzer.
+
 PRÜFUNG 0.65.866–0.65.867 (Supervisor 18.12. 00:19, Sicherheits-Wecker) – 866 (H128 (b) Bank-Abbild, kein Fehlbestand aus altem Stand) ANGENOMMEN,
  867 (H126 (a) Einstell-Bestätigung messen) ANGENOMMEN. Kein Befund. H128 (b) erledigt; H128 (c) Rückbuchung wartet weiter auf den Nutzer. H126 (a) erledigt,
  H126 (b) erst, wenn needsConfirmation = true im Upload auftaucht. Kaufweg unverändert, Sn:PriceOK unberührt.
