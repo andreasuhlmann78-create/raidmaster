@@ -1,0 +1,9 @@
+AHSentinel 0.65.850 – H116 RESTZEIT AUFGERUNDET – umgesetzt, zur Prüfung
+Zeit 06:17 (Europe/Zurich, 2026-12-17). Auf 0.65.849 aufgebaut. Zip md5 41648487. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 849: UI_Auctions.lua (FormatTimeLeft), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+URSACHE (Auftrag, im Code bestätigt): FormatTimeLeft (849 UI_Auctions 23–27) rundete mit math.floor ab: 7190 s -> "1 Std.", 3599 s -> "59 Min.", 1790 s -> "29 Min.".
+ÄNDERUNG: Minuten = aufgerundet (mind. 1); ab 60 Minuten Stunden aufgerundet: 7190 -> 2 Std., 7200 -> 2 Std., 3600 -> 1 Std., 3599 -> 1 Std. (nicht "60 Min."),
+ 1790 -> 30 Min., 59 -> 1 Min. Bestehende Texte "%d Std." / "%d Min." (keine neuen Locale-Texte). Einziger Aufrufer: Spalte "Restzeit" (UI_Auctions 164).
+ Die Laufzeit-Prüfung in Z. 256 (hours * 3600 > o.timeLeft) rechnet mit Sekunden und ist unberührt.
+TESTS: s850_restzeit_aufrunden (Spalte "Restzeit" der Auktionen-Tabelle: 7190/7200/3600/3599/59/1790 s): 850 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12),
+ Gegenprobe 849 FAIL 3 ("1 Std.", "59 Min.", "29 Min."). Auktionen-Satz (auc.lst 29) + s850 + s851 auf 851 (UI_Auctions gleich wie 850): 32/32 BESTANDEN.
