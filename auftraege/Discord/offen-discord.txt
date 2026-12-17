@@ -1,18 +1,3 @@
-ZUGANG ZUM BOT-SERVER (Nutzer 17.12. 20:05: "die Sitzung soll ihn benützen"): Die Discord-Sitzung benutzt den SSH-Schlüssel raidmaster_key des Nutzers –
- vom Rechner des Nutzers aus (Ordner Documents/RaidMaster-Server, mit der Sitzung verbinden; nach dem Wechsel auf dem PC). Schlüssel NIE ins Repo, nie anzeigen,
- nie in Berichte; nur über die Verbindung zum Rechner nutzen. Blizzard-Schlüssel bleiben auf dem Server (config.json nie öffnen).
-
-AUFTRAG W4-FOREVER-MESSEN (MITTEL, Supervisor 17.12. 17.12. 19:56 – NUR messen, nichts ausliefern; im Rahmen "W4 ja" 16.12. 04:39)
- Anlass: Messung 05.12. ergab "WoW Forever: kein Namespace" (berichte/Discord/2026-12-05-0441-uebergabe-w4-messen.txt) – W4 deckt darum nur Retail/Progression ab.
- Seither schreiben mehrere Seiten (conquestcapped.com: "Blizzard publishes a snapshot of every WoW Forever Auction House each hour"; Dienste Umbral Market,
- wow-ah-mcp: "official Blizzard Game Data API snapshots"), dass es Forever-AH-Daten über Blizzards API gibt. Verdacht, zu messen.
- Auftrag (auf dem Bot-Server, Werkzeuge blizzard_alle.py / blizzard_api_check.py, Schlüssel nur aus config.json, nie ausgeben):
- (1) Gibt es jetzt einen Forever-Namespace bzw. Forever-Auktionsendpunkte (eu)? Namespace-Namen, Endpunkt, HTTP-Status, Last-Modified.
- (2) Wenn ja: Grösse wie W4 Teil 1 (Items, Bytes roh/verdichtet/gzip) für den Markt PvP Horde EU, Takt über 2–3 Std. (Last-Modified), Felder je Auktion
-     (Stückpreis/Sofortkauf/Menge/Restzeit?).
- (3) Bedingungen: gelten dieselben API-Regeln wie bei W4 (30-Tage-Frist usw.)? Nur aus Blizzard-Quellen.
- Bericht berichte/Discord/<JJJJ-MM-TT>-<HHMM>-w4-forever-messen.txt. Nichts einbauen, nichts im Bot veröffentlichen. Der Nutzer entscheidet danach.
-
 NACHTRAG SCAN-BITTE1 (Supervisor 11.12.2026 20:11): Dasselbe Mitglied nutzt noch AHSentinel 0.65.486 (Bild vom Nutzer 20:11; aktuell 0.65.638).
  In der Nachricht (Kanal + PM) bitte zusätzlich: freundlich auf die neue Version hinweisen (Download-Link aus #ahsentinel bzw. announce), weil alte Versionen
  geschätzte Preise (~) zeigen, die im AH nicht stehen, und weil seine Scans mit der neuen Version mehr nützen. Name weiterhin NIE ins Repo.

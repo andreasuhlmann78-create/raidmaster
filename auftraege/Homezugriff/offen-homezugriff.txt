@@ -1,3 +1,14 @@
+AUFTRAG W4-FOREVER-MESSEN (an Homezugriff, Nutzer 17.12. 20:06) (MITTEL, Supervisor 17.12. 17.12. 19:56 – NUR messen, nichts ausliefern; im Rahmen "W4 ja" 16.12. 04:39)
+ Anlass: Messung 05.12. ergab "WoW Forever: kein Namespace" (berichte/Discord/2026-12-05-0441-uebergabe-w4-messen.txt) – W4 deckt darum nur Retail/Progression ab.
+ Seither schreiben mehrere Seiten (conquestcapped.com: "Blizzard publishes a snapshot of every WoW Forever Auction House each hour"; Dienste Umbral Market,
+ wow-ah-mcp: "official Blizzard Game Data API snapshots"), dass es Forever-AH-Daten über Blizzards API gibt. Verdacht, zu messen.
+ Auftrag (Werkzeuge RaidMasterBot/blizzard_alle.py / blizzard_api_check.py; Zugang wie mit dem Nutzer abgesprochen, nichts davon ins Repo):
+ (1) Gibt es jetzt einen Forever-Namespace bzw. Forever-Auktionsendpunkte (eu)? Namespace-Namen, Endpunkt, HTTP-Status, Last-Modified.
+ (2) Wenn ja: Grösse wie W4 Teil 1 (Items, Bytes roh/verdichtet/gzip) für den Markt PvP Horde EU, Takt über 2–3 Std. (Last-Modified), Felder je Auktion
+     (Stückpreis/Sofortkauf/Menge/Restzeit?).
+ (3) Bedingungen: gelten dieselben API-Regeln wie bei W4 (30-Tage-Frist usw.)? Nur aus Blizzard-Quellen.
+ Bericht berichte/Homezugriff/<JJJJ-MM-TT>-<HHMM>-w4-forever-messen.txt (nur Zahlen, keine Zugangsdaten, keine Adressen). Nichts einbauen, nichts im Bot veröffentlichen. Der Nutzer entscheidet danach.
+
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
 STAND Supervisor 16.12. 19:16 (Sicherheits-Wecker) – zu Bericht 2026-12-16-1845 (Kommentar 47, Spieler C, Handel nicht im "History"): danke, gelesen.
