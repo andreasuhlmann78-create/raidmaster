@@ -1,3 +1,22 @@
+PRÜFUNG 0.65.846 (Supervisor 17.12. 05:40, Wecker) – 846 (H112 (a)+(b) Messung, (c) belegt) ANGENOMMEN MIT BEFUND H118 (NIEDRIG). Kaufweg unverändert.
+ Geprüft: Zip md5 846 a2d79f8c = Bericht 0524; 845 (4eb99b91) aus announce/. addon_check 846 OK (kein FEHLER); Lua-Syntax Sniper/Diag/AHAnalyzerPro mit lupa: OK.
+ cmp = Bericht: nur Sniper.lua, Diag.lua (SNIPER-RASTEN in NODEV_ORDER), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Buy/Seller/Books/Watcher/UI unverändert.
+ Sniper.lua Zeile für Zeile: Sn:PriceOK unberührt. OnTriggerInner (4593–4695): nur "self.nWhy = …;" vor bestehenden return-Zeilen, gleiche Rückgabewerte und Reihenfolge ->
+  Kaufweg unverändert (Buy/Confirm/Reserve nur weiter über HardwareOK = Raste). NoteNotch per pcall NACH dem Kauf (4573) -> ein Fehler der Messung kann keinen Kauf stören.
+  Doppelzählung "Käufe ohne eigene Zeile" selbst nachvollzogen: EndEpisode (1059) zählt nur ohne b.ep; mit b.ep -> MeterEnd mit offenem Treffer schreibt SNIPER-KAUF (kein okN);
+  Treffer schon beendet (ep.ended) -> MeterEnd 3172 zählt einmal und kehrt zurück; Ware: PurchaseSucceeded -> MeterEnd (4258) ✓. Je Kauf genau 1× gezählt ✓.
+  RastenEnd (4536): nur wenn pressMeter noch derselbe Zähler und 2 s ohne Raste; Kauf offen -> 1-s-Nachfrage, endet mit dem Kauf (MeterEnd setzt pressMeter = nil) ✓.
+  (b) Zeiten einheitlich GetTime (lastReqT 860, A.pace.last AHAnalyzerPro 5774) ✓; höchstens 10 je Zeile ✓. Leistung: 1 Timer je Raste, sonst nichts ✓.
+ Zahlen nachgerechnet: Nachbau-Zeile 2 + 2 + 5 = 9 Rasten ✓; + 1 Raste in SNIPER-KAUF = 10 ✓; 1 Kauf mit Zeile + 2 ohne = 3 ✓. (c) 5 Rasten à 0,3 s bei Drossel > 0,43 s:
+  Kauf 0,0 / nicht bereit 0,3 / Kauf 0,6 / nicht bereit 0,9 / Kauf 1,2 = 3 Käufe ✓ (= A1). Begründung (c) angenommen: Kauf aus Zeitgeber ist in Forever blockiert
+  (HardwareOK = inTrigger, Bericht 816) -> Sollwert "5 Rasten à 0,3 s -> 4 Käufe" gilt nicht mehr, neu: so viele Käufe, wie die Drossel nach dem Kauf zulässt, keine
+  Raste ohne Grund im Protokoll. Ob die Drossel vom Kauf selbst oder von einer Suche kommt, zeigt der nächste Upload (SNIPER-RASTEN, "seit Suche/Kauf/Anfrage").
+ H118 (NIEDRIG, Messgenauigkeit, nach H113–H117): (1) Sniper.lua 4569/4572: wirft OnTriggerInner einen Fehler, ist die Raste in mz.n gezählt, aber ohne Grund (NoteNotch läuft
+  nicht) -> "Summe der Gründe = Rasten" geht dann nicht auf. Grund "Fehler" vor dem error() zählen. (2) "abgelehnt" sammelt auch die Gold-Schutz-Warnung von Sn:Buy
+  ("Nochmal Taste/Mausrad = trotzdem kaufen", awk-Zeile 16 in Sn:Buy) und das stille return false,nil,true in Sn:Confirm -> eigener Grund "Warnung Max" bzw. "Kauf offen".
+  Nur Messung, Kaufweg nicht ändern. Test mit Gegenprobe 846.
+ Spieltest: H112 eingetragen (Rasten-Gründe im Upload). Reihenfolge für AHS: H113, H114, H115, dann H116, H117, H118. Keine neuen Spieltest-Berichte, keine FRAGE AN
+ SUPERVISOR / Offen beim Nutzer in 0524, kein RELEASE-KANDIDAT. AHS still: nein (letzter Commit 05:25).
 PRÜFUNG 0.65.845 (Supervisor 17.12. 05:14, Sicherheits-Wecker; Haupt-Wecker hatte 845 nicht geprüft) – 845 (H111 (a)+(b)) ANGENOMMEN. Kein Befund.
  Geprüft: Zip md5 845 4eb99b91 = Bericht 0502; 844 (42286aeb) aus announce/. addon_check 845 OK (kein FEHLER); Lua-Syntax UI_Sniper.lua und AHAnalyzerPro.lua mit lupa: OK.
  cmp = Bericht: nur UI_Sniper.lua (p:UpdateBuy), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Sniper/Buy/Seller/Books/Watcher/DEBuy unverändert; Sn:PriceOK unberührt;
