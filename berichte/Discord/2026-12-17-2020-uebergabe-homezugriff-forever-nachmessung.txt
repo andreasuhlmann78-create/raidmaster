@@ -1,0 +1,33 @@
+Übergabe der Discord-Sitzung an "Homezugriff" – W4-FOREVER Nachmessung (nur lesen) + Gegenprobe ZIP-Werkzeug / Trockenlauf
+Stand 17.12.2026 20:20 (Europe/Zurich). Bezug: berichte/Homezugriff/2026-12-17-2014-w4-forever-messen.txt, Auswertung berichte/Discord/2026-12-17-2020-w4-forever-messen.txt
+
+GRUNDREGELN (unverändert)
+- Zugang wie heute (ssh vom PC des Nutzers). Adresse nie ins Repo. sudo geht ohne Passwort.
+- NUR LESEN/MESSEN. Nichts installieren, löschen oder neu starten, nichts im Bot ändern. Kein --ausfuehren.
+- config.json, frische_token.txt und daten_config.json NIE öffnen. Die Werkzeuge lesen den Zugang selbst und schwärzen ihn.
+- Bei "ABBRUCH" oder "Traceback": nicht reparieren, nur die Ausgabe melden (ohne Geheimnisse).
+
+SCHRITT 1 – Werkzeug frisch holen
+  curl -s -o /tmp/blizzard_alle.py https://raw.githubusercontent.com/andreasuhlmann78-create/raidmaster/main/RaidMasterBot/blizzard_alle.py
+  grep -c "def forever_probe" /tmp/blizzard_alle.py          Erwartet: 1
+
+SCHRITT 2 – Forever-Nachmessung (eu)
+  sudo -n PYTHONPATH=/tmp:/opt/raidmaster /opt/raidmaster/.venv/bin/python /tmp/blizzard_alle.py --forever --regionen eu > /tmp/w4f-nach.txt 2>&1; cat /tmp/w4f-nach.txt
+  Notieren:
+  - die sechs Zeilen "  dynamic-forever-eu …/static-forever-eu … -> <Code>",
+  - "realm/index unter …: <n> Realms" (falls vorhanden),
+  - je Realm "-> Code, Gruppe <id>",
+  - je Gruppe connected-realm, auctions/index und Häuser (Code, KB, Auktionen, Last-Modified),
+  - die Zeile "ERGEBNIS Forever eu: …".
+  Kommen Häuser mit Auktionen: Schritt 2 nach 60 Min. wiederholen (> /tmp/w4f-nach2.txt) und Last-Modified vergleichen (Takt).
+
+SCHRITT 3 – ZIP-Werkzeug: Gegenprobe MIT sudo (/opt/raidmaster ist 750)
+  sudo ls -l /opt/raidmaster/tools/ | grep -E "server_zips|runner_einrichten|sicherung_einrichten"
+  sudo cat /opt/raidmaster/VERSION
+  Ist server_zips_aufraeumen.py da -> Trockenlauf (zeigt nur an):
+  sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/tools/server_zips_aufraeumen.py | grep -E "TROCKENLAUF|ZIPs|Summe"
+  Fehlt sie auch mit sudo: genau so melden, mit der ls-Ausgabe (nur Dateinamen).
+
+SCHRITT 4 – Bericht
+  berichte/Homezugriff/<JJJJ-MM-TT>-<HHMM>-forever-nachmessung.txt (Zeit aus TZ=Europe/Zurich date), mit den Schritten 1–3: Zeiten, Codes, Zahlen.
+  Keine Rohdaten, keine Adresse, keine Geheimnisse.

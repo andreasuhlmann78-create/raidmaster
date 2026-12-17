@@ -232,16 +232,89 @@ def suffix_probe(region: str, tok: str, say, item: int = 2589) -> list[str]:
     return ok
 
 
+FOREVER_NS = "dynamic-forever"
+FOREVER_STATIC = "static-forever"
+
+
+def forever_probe(region: str, tok: str, say, max_realms: int = 40) -> dict:
+    """W4-FOREVER Nachmessung (17.12.2026, Befund Homezugriff: static-forever 200, dynamic-forever 404 statt 403):
+    1) Grund-Endpunkte unter dynamic-forever/static-forever, 2) realm/index -> je Realm connected_realm-Kennung,
+    3) je Gruppe connected-realm/<id>, auctions/index, jedes Haus (gezählt wie stream_count). Nur lesen, nur Zahlen/Codes/Realm-Namen."""
+    out = {"grund": {}, "realms": 0, "gruppen": {}, "haeuser": []}
+    for ns, path in ((FOREVER_NS, "/data/wow/connected-realm/index"), (FOREVER_NS, "/data/wow/realm/index"),
+                     (FOREVER_NS, "/data/wow/region/index"), (FOREVER_STATIC, "/data/wow/realm/index"),
+                     (FOREVER_STATIC, "/data/wow/region/index"), (FOREVER_STATIC, "/data/wow/playable-class/index")):
+        code, body, h = bac.api(region, tok, path, ns)
+        out["grund"][f"{ns} {path}"] = code
+        say(f"  {ns}-{region} {path} -> {code} ({len(body)} B)")
+    realms = []
+    for ns in (FOREVER_NS, FOREVER_STATIC):
+        code, body, _ = bac.api(region, tok, "/data/wow/realm/index", ns)
+        if code == 200:
+            try:
+                realms = json.loads(body).get("realms", [])
+            except ValueError:
+                realms = []
+            if realms:
+                say(f"  realm/index unter {ns}: {len(realms)} Realms")
+                break
+    out["realms"] = len(realms)
+    for r in realms[:max_realms]:
+        slug = r.get("slug") or ""
+        name = r.get("name") if isinstance(r.get("name"), str) else (r.get("name") or {}).get("de_DE", "?")
+        if not slug:
+            continue
+        code, body, _ = bac.api(region, tok, f"/data/wow/realm/{slug}", FOREVER_NS)
+        cr = None
+        if code == 200:
+            try:
+                href = (json.loads(body).get("connected_realm") or {}).get("href", "")
+                cr = urllib.parse.urlparse(href).path.rstrip("/").split("/")[-1] or None
+            except ValueError:
+                cr = None
+        say(f"  Realm {name} ({slug}) -> {code}, Gruppe {cr or '-'}")
+        if cr:
+            out["gruppen"].setdefault(cr, []).append(name)
+    for cr, names in out["gruppen"].items():
+        c1, _, _ = bac.api(region, tok, f"/data/wow/connected-realm/{cr}", FOREVER_NS)
+        c2, b2, _ = bac.api(region, tok, f"/data/wow/connected-realm/{cr}/auctions/index", FOREVER_NS)
+        houses = []
+        if c2 == 200:
+            try:
+                houses = [(x.get("id"), faction(x.get("name"))) for x in json.loads(b2).get("auctions", [])]
+            except ValueError:
+                houses = []
+        say(f"  Gruppe {cr} ({', '.join(names)[:80]}): connected-realm -> {c1}, auctions/index -> {c2}"
+            + (f", Häuser: {', '.join(f'{i}={n}' for i, n in houses)}" if houses else ""))
+        for hid, hname in houses + [(None, "ohne Haus-Kennung")]:
+            path = f"/data/wow/connected-realm/{cr}/auctions" + (f"/{hid}" if hid is not None else "")
+            q = urllib.parse.urlencode({"namespace": f"{FOREVER_NS}-{region}", "locale": "de_DE"})
+            c3, size, n, h3, dt = stream_count(f"https://{region}.api.blizzard.com{path}?{q}", {"Authorization": "Bearer " + tok})
+            out["haeuser"].append({"gruppe": cr, "haus": hname, "code": c3, "anzahl": n, "kb": size // 1024, "lm": hget(h3, "Last-Modified")})
+            say(f"    {hname}: -> {c3}, {size // 1024} KB, {n if n is not None else '-'} Auktionen, Last-Modified {hget(h3, 'Last-Modified')}, {dt:.1f} s")
+    voll = [h for h in out["haeuser"] if h["code"] == 200 and (h["anzahl"] or 0) > 0]
+    say(f"  ERGEBNIS Forever {region}: {len(out['gruppen'])} Gruppen, {len(out['haeuser'])} Abrufe, mit Auktionen: {len(voll)}")
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="MN8b: Blizzard-Auktionsdaten aller Spielversionen messen (nur lesen)")
     ap.add_argument("--regionen", default="eu,us")
     ap.add_argument("--stichprobe", type=int, default=2, help="Realm-Gruppen je Namespace mit Auktionen messen")
     ap.add_argument("--suffixe", action="store_true", help="W4-FOREVER: nur statische Namespaces mit einem Item abtasten")
+    ap.add_argument("--forever", action="store_true", help="W4-FOREVER Nachmessung: Realms/Gruppen/Häuser unter dynamic-forever")
     args = ap.parse_args(argv)
     cid, sec = bac.credentials()
     if not cid or not sec:
         print("Kein Blizzard-Zugang: zuerst mit blizzard_zugang.sh Client-ID und Geheimnis eintragen.")
         return 3
+    if args.forever:
+        for region in [x.strip() for x in args.regionen.split(",") if x.strip()]:
+            tok, code = bac.token(region, cid, sec)
+            print(bac.redact(f"=== {region}: Token -> {code}", cid, sec))
+            if tok:
+                forever_probe(region, tok, lambda ln: print(bac.redact(ln, cid, sec), flush=True))
+        return 0
     if args.suffixe:
         for region in [x.strip() for x in args.regionen.split(",") if x.strip()]:
             tok, code = bac.token(region, cid, sec)

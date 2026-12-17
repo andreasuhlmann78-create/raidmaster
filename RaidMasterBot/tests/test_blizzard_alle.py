@@ -104,6 +104,35 @@ class Alle(unittest.TestCase):
             bac.api = orig
         self.assertEqual(len(calls), len(ba.STATIC_SUFFIXE))
 
+    def test_forever_probe(self):
+        def api(region, tok, path, ns):
+            if ns == "dynamic-forever" and path == "/data/wow/realm/index":
+                return 200, json.dumps({"realms": [{"slug": "r1", "name": "Forever Eins"}, {"slug": "r2", "name": {"de_DE": "Zwei"}}]}).encode(), {}
+            if ns == "dynamic-forever" and path.startswith("/data/wow/realm/r"):
+                return 200, json.dumps({"connected_realm": {"href": "https://eu.api.blizzard.com/data/wow/connected-realm/7001?x"}}).encode(), {}
+            if path == "/data/wow/connected-realm/7001/auctions/index":
+                return 200, json.dumps({"auctions": [{"id": 6, "name": "Horde"}]}).encode(), {}
+            if path == "/data/wow/connected-realm/7001":
+                return 200, b"{}", {}
+            return 404, b"", {}
+        streams = []
+
+        def stream(url, headers, timeout=180):
+            streams.append(url.split("?")[0])
+            return (200, 5000, 12, {"last-modified": "LM"}, 0.1) if url.split("?")[0].endswith("/auctions/6") else (404, 0, None, {}, 0.1)
+        orig = (bac.api, ba.stream_count)
+        bac.api, ba.stream_count = api, stream
+        lines = []
+        try:
+            out = ba.forever_probe("eu", TOK, lines.append)
+        finally:
+            bac.api, ba.stream_count = orig
+        self.assertEqual(out["realms"], 2)
+        self.assertEqual(out["gruppen"], {"7001": ["Forever Eins", "Zwei"]})
+        self.assertEqual([(h["haus"], h["code"], h["anzahl"]) for h in out["haeuser"]], [("Horde", 200, 12), ("ohne Haus-Kennung", 404, None)])
+        self.assertTrue(any("ERGEBNIS Forever eu: 1 Gruppen, 2 Abrufe, mit Auktionen: 1" in x for x in lines))
+        self.assertNotIn(TOK, "\n".join(lines))
+
     def test_ohne_zugang_sauberer_abbruch(self):
         orig = bac.credentials
         bac.credentials = lambda *a: (None, None)
