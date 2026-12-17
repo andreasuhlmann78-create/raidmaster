@@ -3,6 +3,33 @@ AUFTRAG NUTZER 17.12. 09:12: "Wenn nichts mehr zu tun – mit Masterplan." Sind 
  Masterplan-Entscheiden 16.12. 04:38–04:42 (F2-LUECKE1 fertig, DATEN-ARCHIV1 Teil Addon, W4 erst Plan, "kleine KI" nicht bauen). Grosse neue Funktionen: zuerst Plan als
  Bericht, Supervisor gibt frei. Neue Befunde aus Prüfungen/Spieltest haben weiter Vorrang.
 
+FREIGABE SUPERVISOR 17.12. 09:40 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers) – PLAN W4-BAU (Bericht 2026-12-16-0446-w4-bau-plan.txt,
+ FRAGE aus Bericht 2026-12-17-0923-inventur-masterplan.txt): STUFE (1) AHS-Seite OHNE Daten FREI. Keine neue AHS-Version seit 0.65.856 (geprüft 08:15).
+ Doppelt geprüft: (a) entscheide.md 16.12. 04:39 "W4 ja" + offen-ahsentinel.txt FREIGABE NUTZER 04:39 (Auftrag W4-BAU: Plan zuerst, Supervisor prüft, dann Bau) –
+  alle verlangten Plan-Punkte vorhanden: Quelle/Abruf ausserhalb des Spiels (1), Format (2), ≤ 200 KB (3), Alter je Datensatz + Anzeige (4), Aktualisierung je
+  Version (6), Vorrang eigen/AHledger (5), Leistung beim Laden (7), 30-Tage-Grenze (4), keine Schlüssel (1). Zahlen = markt-strategie.md "W4 GEMESSEN" (373 KB /
+  191 KB gzip, ≈ 12 B/Item) ✓. Frage F1–F4: JA, durch den Entscheid 04:39 als bekanntes Risiko vom Nutzer getragen (entscheide.md Zeile "04:39 AHSentinel W4").
+  (b) Code 0.65.856 gelesen: A:MarketValueBlend (Fremd.lua 343) ist der einzige Einstieg für Fremdwerte; Aufrufer nur Anzeige/Empfehlung (Tooltip 358/705/820/929,
+  UI_MarketView 1521, UI_Overview 124, ShoppingLists 136 Anzeige-Kosten). Kaufwege lesen ihn nicht: Listen-Sniper-Ziel ShoppingLists 195 (marketOwn), Li:Limit 261
+  (OwnState), Li:Quote (nur echte Angebote), Watcher/Sniper/Buy/Seller über A:GetMarketValue -> Sn:PriceOK bleibt unberührt, wenn Blizzard nur in Blend kommt.
+ AUFLAGEN für Stufe (1):
+  A1 Rangfolge in A:MarketValueBlend genau so: Gehirn (P:Value) > eigen frisch > gemischt (eigen + AHledger) > eigen alt > AHledger > BLIZZARD > Startwert.
+     Blizzard NUR, wenn weder eigener Marktwert (auch alter) noch gültiger AHledger-Wert da ist; nie mit eigen/AHledger mischen. (Plan 5 "wo beide anderen fehlen
+     oder alt sind" so lesen – ein alter eigener Wert bleibt vor Blizzard, wie heute vor dem Startwert.)
+  A2 A:GetMarketValue, OwnMarketValue, Sniper.lua, Buy.lua, Seller.lua, Watcher.lua, Books.lua unverändert (cmp-Beleg im Bericht). Gehirn/P:Value, Eichung, Preishistorie,
+     Sync, DATEN-ARCHIV1 lesen Blizzard nie (Test: Gehirn-Eingabe mit/ohne Data_W4 gleich).
+  A3 Lesen: Datei fehlt / format ≠ 1 / Markt fehlt / time() − erstellt > 30 × 86400 / kaputte Zeichenkette -> nil, kein Fehler, eine Diag-Zeile (NODEV, ohne Namen).
+     Markt-Wahl nach Client (Retail-Waren vs. Progression-Realm) und Region; Forever/Era/Anniversary: kein Markt -> nil (Verdacht "keine Blizzard-Daten", zu messen).
+  A4 Aufbau in Portionen (A:Pause je ≤ 500 Items, A:PCall), vorher nil; Messung mit einer Test-Datei in echter Grösse (≈ 200 KB): Ladezeit, kein Schritt > 8 ms,
+     Speicher vor/nach – Zahlen in den Bericht.
+  A5 Anzeige: Quelle + Alter ("Blizzard-Daten, vor N"), > 24 Std. orange, Nennung "Auction data: Blizzard Entertainment" sichtbar, 12 Sprachen; keine Blizzard-Marke im Titel.
+  A6 Die Test-Datei liegt nur im Test (TestRoutine/AutoTest), NICHT im Zip; Stufe (1) liefert KEINE Blizzard-Daten aus. Gegenprobe 0.65.856 (Tests FAIL dort).
+ NICHT TEIL DIESER FREIGABE (nicht AHS):
+  (2) addon_check-Regel "Data_W4.lua ≤ 200 KB" und Release-Prüfung "erstellt < 24 Std., sonst OHNE Data_W4.lua (nie still alte Daten)" -> macht die Prüf-Sitzung.
+  (3) Daten-Datei schreiben (blizzard_verdichten.py, Ablage shared/w4/) -> Auftrag an das Discord-Projekt durch die Prüf-Sitzung; Inhalt nur id/Preis/Menge/realmId/
+      Zeiten, keine Namen, keine Auktions-IDs, keine Schlüssel. Erst wenn (2)+(3) geprüft sind, darf ein Zip Data_W4.lua enthalten.
+ Reihenfolge AHS: neue Befunde/Upload (H85 Nachtrag 1)+2) usw.) gehen vor; sonst W4-BAU Stufe (1) als eigene Version, Bericht "umgesetzt, zur Prüfung".
+
 PRÜFUNG 0.65.856 (Supervisor 17.12. 08:15, Sicherheits-Wecker) – 856 (H85 Plan v2 SCHRITT 0, Messung) ANGENOMMEN. Kein Befund.
  Kaufweg unverändert. Geprüft: Zip md5 856 9afff508, 855 5b59a410 = Berichte 0739/0700. addon_check 856 OK (kein FEHLER, Lua-Syntax mit lupa). Version je 1× in
   AHAnalyzerPro.lua und toc.
