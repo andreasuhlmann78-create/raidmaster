@@ -150,6 +150,7 @@ class Maerkte:
                     if str(e) == "leere Tabelle":
                         z["naechster"] = int(t + LEER_WARTEN)
                 else:
+                    body = fremd.neun_felder(body)                             # AHL-STALL1: abgelegt wie bisher mit 9 Feldern
                     neu_tab[k] = body
                     z.update(status="ok", stand=int(stand), geholt=int(t), etag=fremd.header(h, "ETag"), items=len(items),
                              bytes=len(body))

@@ -674,7 +674,7 @@ class Gehirn:
         self.api, self.log, self.clock = api, log, clock
 
     def lauf(self) -> str:
-        """Rückgabe: nichts / kein_scan / keine_tabelle / gerechnet."""
+        """Rückgabe: nichts / kein_scan / keine_tabelle / abgelaufen (AHL-STALL1, zentral -> rot) / gerechnet."""
         vhead = self.api.head(verlauf.BRANCH)
         main = self.api.head("main")
         if not vhead or not main:
@@ -688,6 +688,10 @@ class Gehirn:
         if not tsha:
             return "keine_tabelle"
         stand, table = fremd.parse_table(self.api.blob_text(tsha), self.clock())
+        if stand + GUELTIG <= self.clock():                                   # AHL-STALL1: nie eine schon abgelaufene Datei ablegen
+            self.log(f"Gehirn: AHledger-Tabelle von {time.strftime('%d.%m. %H:%M', time.gmtime(stand))} UTC – Parameter wären schon abgelaufen "
+                     f"(gueltig_bis = Stand + {GUELTIG // 3600} Std.), nichts geschrieben.")
+            return "abgelaufen"
         alt_meta = json.loads(self.api.blob_text(vfiles[META]).decode("utf-8")) if vfiles.get(META) else {}
         b3, b3_von = training_werte(self.api, self.clock(), self.log)          # GEHIRN-VERLAUF1: gelernte Werte oder Startwerte
         if (alt_meta.get("scan_shas") == scan_shas and alt_meta.get("tabelle_stand") == stand and alt_meta.get("stufe") == 4
