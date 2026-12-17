@@ -1,0 +1,14 @@
+AHSentinel 0.65.867 – H126 (a) RÜCKGABE needsConfirmation UND SERVER-WARNUNG MESSEN (NUR MESSUNG) – umgesetzt, zur Prüfung
+Zeit 23:56 (Europe/Zurich, 2026-12-17). Auf 0.65.866 aufgebaut. Zip md5 4aafc464. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 866: Seller.lua, Diag.lua (Art POST-BESTAETIGUNG in NODEV), AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE. Ablauf des Einstellens unverändert.
+API laut Werkzeug (hated-wow-mcp 0.10.1, Stand 20.11.): C_AuctionHouse.PostItem(item, duration, quantity, bid, buyout) und PostCommodity(item, duration, quantity, unitPrice)
+ geben needsConfirmation (bool) zurück; ConfirmPostItem/ConfirmPostCommodity ohne Rückgabe; Ereignisse AUCTION_HOUSE_POST_WARNING und AUCTION_HOUSE_POST_ERROR ohne Daten.
+ÄNDERUNG Seller.lua:
+ - 1532 / 1544: nach erfolgreichem pcall(PostCommodity/PostItem) Se:NotePostAnswer(fn, itemID, 1. Rückgabe) -> Zeile POST-BESTAETIGUNG "PostItem · Item n · needsConfirmation=…"
+   (auch ohne Entwicklermodus, je Art die letzten 10).
+ - 2368/2369 Anmeldung AUCTION_HOUSE_POST_WARNING / _POST_ERROR; 2384 Handler: nur Se:NotePostServerEvent (Abstand zum letzten eigenen Aufruf), return – sonst nichts.
+ - Kein ConfirmPost*, pendingPost wie bisher. (b) erst, wenn needsConfirmation = true im Upload auftaucht (Supervisor 19:51).
+ Hinweis (kein Auftrag): AHSentinel ruft PostCommodity mit 5 Argumenten (stackSize, Forever-Messung der Stapel); die Doku nennt 4. Unverändert gelassen.
+TESTS: s867_post_bestaetigung (PostCommodity mit Rückgabe false -> Zeile "needsConfirmation=false"; Auktion entsteht wie bisher; POST_WARNING -> "3.00 s nach PostCommodity"):
+ 867 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 866 FAIL 2. Verkaufen/Einstellen/Meine-Auktionen-Satz (62 Szenarien: *sell*, *post*, *repost*, auc.lst) 62/62 PASS.
+NÄCHSTE: H129 (Chat nennt angefragten statt bezahlten Preis – Plan: Chat/Zähler nach der Gold-Messung der Buchhaltung, Ledger 2380), H130, H127; H131 mit nächster TURN_HOLD_S-Änderung.
