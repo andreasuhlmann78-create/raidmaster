@@ -1,3 +1,10 @@
+PRÜFUNG AHL-MAIL1 + AHL-STALL1 (Supervisor 17.12. 04:50) – ANGENOMMEN. Diff fremd.py/gehirn.py/maerkte.py/zentral.py gelesen (≥ 9 Felder, jedes Zahl oder leer, erste 9
+ gelesen; neun_felder für geteilte/abgelegte Tabellen; Gehirn legt Abgelaufenes nicht ab). Cherry-pick -x auf main: b87e4e8e (AHL-MAIL1), d77e7444 (AHL-STALL1); Suite
+ 782 bestanden; Gegenprobe "!= 9" -> test_ahl_stall 4 rot. Pin ahledger.yml (goldsentinel-ahledger) auf d77e7444, Rückweg 2457787a. Probe-Lauf 49969399342 (03:39 UTC):
+ Allianz pvp/rppvp "ok, 2 neue Tabellen"; Horde noch "wartet" (Abruf-Sperre 1 Std.); Lauf korrekt ROT ("letzte gute Tabelle 57,4 Std. alt", "Gehirn … nichts ins Spiel gelegt").
+ historie.py nutzt /v1/prices (JSON), nicht betroffen – Pins historie/hist_waechter bleiben. OFFEN: nächster Stunden-Lauf muss die Horde-Tabelle ablegen (Supervisor prüft);
+ Uploader 2.3.46 mit neuer fremd.py: Auftrag folgt, wenn nötig (Uploader lesen die zentrale 9-Felder-Tabelle wieder).
+
 AHL-STALL1 (HOCH, Supervisor 17.12. 04:30) AHLEDGER-HORDE-TABELLE SEIT 14.12. 18:37 NICHT MEHR ERNEUERT -> GEHIRN-PARAMETER ABGELAUFEN:
  Uploader des Nutzers 17.12. 04:13: "Gehirn-Parameter: Datei der Cloud ungültig (abgelaufen) – nicht ins Spiel gelegt". Belegt: Param.lua im Zweig "verlauf" (Commit 17.12. 00:18)
  hat stand = 1797269830 (14.12. 18:37) und gueltig_bis = stand + 1 Tag (15.12. 18:37) – gehirn.py nimmt stand aus der geteilten AHledger-Tabelle (fremd.Shared "gehirn" ->
