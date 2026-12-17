@@ -1,3 +1,26 @@
+SPIELTEST RUNDE 7 (externer Prüfer, 0.65.844, 17.12. 04:16–04:33; Bericht berichte/Spieltest/2026-12-17-0433-ahsentinel-0.65.844-runde7.txt, Upload 04:32) – Auswertung Supervisor 05:00.
+ BESTANDEN: H83 (keine fremden Preise), H89 (2) (0× "nicht bereit"), H91 (kein Spielfenster), H86 Teil (eigene Werte je Item, Seltenheit bleibt), H88 (e) Einstand-Zeile,
+ H88 (c) Gewinn-Rechnung aktive Auktion (47 − 2 = 45; 45 − 135 = −90), H87 Händler-Hinweis (2 Std. keiner, 24 Std. 78c > 55c richtig), H99/H107 Namen auf allen 12 Seiten,
+ Gold auf 1c (181g85s67 −1s84 = 181g83s83). Einstellgebühr 2 Std. 3c / 24 Std. 46c (C5 "Faktor 15") ist RICHTIG: Händler 6 × 13c = 78c × 5 % = 3,9 -> 3c, × 60 % = 46,8 -> 46c
+ (wirtschaft-forever.md Z. 37, belegt) – kein Befund.
+H111 (HÖCHSTE STUFE – Gold-Sicherheit) KNOPF ZEIGT ANDERES ITEM ALS DAS FENSTER: 4 Ware-Ziele, 04:21:45 rechts "Leinenstoff (5 Stück für 90c)", Knopf "Preis anfragen (1x Seidenstoff)";
+ 04:22:00 rechts "Seidenstoff", Knopf "Preis anfragen (1x Wollstoff)". Regel: Was im Fenster steht, wird gekauft – Knopf, Raste und Fenster immer aus DEMSELBEN Treffer (ein Objekt),
+ Wechsel nur gemeinsam. Dazu Nutzer (über den Prüfer): Fenster bleibt stehen, solange gekauft wird; Wechsel erst, wenn die Sorte leergekauft ist oder ~3–4 s nicht gedreht
+ (besten Wert messen); "Fenster wechselt mitten im Kauf zur nächsten Charge" (Nutzer 16.12.). Test mit 2–4 Zielen; Gegenprobe 844 rot. Upload 04:21–04:26 auswerten.
+H112 (HÖCHSTE STUFE) H90 IM SPIEL NICHT ERFÜLLT: 5 Rasten ~0,3 s -> 3 Käufe (soll 4); 3 Rasten im 1-s-Takt -> 2 (soll 3); 10 Rasten in einem Dreh -> 1 Kauf (Einfache Leinenhose,
+ 59 Angebote). Item/Preis/Gold richtig, 0× "nicht bereit". Mit SNIPER-KAUF 04:17–04:20 belegen, wo die Rasten verfallen (Drosselung? Raste während Kauf/Suche?), dann beheben.
+ Abnahme: 5 schnell -> 4 (Menge 4), 3 im 1-s-Takt -> 3, 10 in einem Dreh -> min(10, Menge, Angebote).
+H113 (HOCH) H84 IM SPIEL NICHT ERFÜLLT: 04:21–04:26, 4 Ware-Ziele: Treffer 11 -> 19, "ohne Raste" 0 -> 3 bei stehender Ware ≤ Max; Chat "Wollstoff für 2s10" ≥ 5× dasselbe Angebot,
+ "Seidenstoff für 1s91" ≥ 3×. Mit SNIPER-TREFFER belegen.
+H114 (MITTEL) SNIPER-FORMULAR – H86 Rest + Wünsche des Nutzers (über den Prüfer, 16.12.): (a) Leinengürtel, Menge selbst 7 getippt, dann Wollstoff: Max 50c/Budget 2s des Gürtels
+ bleiben (soll Wollstoff 3s/3s); danach Seidenstoff wieder 50c/2s. (b) Vorgabe Menge 20 und Budget 5g (heute 1000); (c) beim Ziel setzen kommt der Preis des Items gleich ins Feld
+ Max/Stück (war früher so). Test je Punkt.
+H115 (HOCH) H92 IM SPIEL NICHT ERFÜLLT: nach Vollscan 04:26 (7880 Items) Einkauf › Entzauber-Schnäppchen ohne Suche: Liste leer ("Erst im Einkauf suchen …"), auch nach 5 s;
+ Markt › Entzaubern zeigt gleichzeitig 1 Eintrag (Wollcape Stufe 16, 33x, 21 %), Kopfzeile "neuester Preis vor …" fehlt. Einkauf "Rendite ab 20 %" findet das Wollcape nicht.
+ Dazu: Knopf "Höchstens 5g", Liste zeigt ein Teil für 47g97 (Eisenfedergamaschen). Belegen (Bedingung, unter der V1 die Liste füllt) und beheben.
+H116 (NIEDRIG) (a) C5: 24 Std. gewählt -> kein Hinweis "Einzahlung … statt … – bei Rücklauf verloren", keine Zeile "lohnt sich/lohnt nicht", nur "Unter deinem Einkaufspreis …";
+ (b) Restzeit "1 Std." direkt nach Einstellen mit 2 Std. (Anzeige-Rundung? belegen).
+
 AUSWERTUNG SPIELTEST RUNDE 7 (Supervisor 17.12. 04:45, Wecker) – 0.65.844, Bericht berichte/Spieltest/2026-12-17-0433-ahsentinel-0.65.844-runde7.txt, Upload 17.12. 04:31
  (Rechner 1, ohne Entwicklermodus) selbst gelesen. Keine neue AHS-Version seit 844 (geprüft 03:14). Gold geht auf (181g85s67 − 7×22c − 29c − 1c = 181g83s83, selbst nachgerechnet).
  BESTANDEN: H65/H93 ("nicht bereit"-Meldung 0×, Ware 2 Schritte), H83 (keine fremden Preise im Chat, Leinenstoff 18c->15c passend), H91 (Tippen ohne Spielfenster, ~15 Eingaben),
