@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 07:16 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Plan H85 v2 (Bericht 0653) -> Schritt 0 (Messung MW-SPRUNG mit jetzt-Preis und Einstufung, ohne Verhaltensänderung) frei; Schritte 1)+2) erst nach dem Upload mit den Schritt-0-Zahlen.
 - 06:05 AHSentinel H114 (b): Max im Sniper-Formular = günstigstes Angebot aus dem letzten Scan (nicht "lohnt bis"), Menge 20, Budget 5g. Wächter-Training: Variante A (Gesamtgewinn mit Gold-Limit), zuerst nur Messung, Spiel erst nach Okay des Nutzers.
 
 - 04:53 Gehirn: "das Gehirn soll den letzten Stand zurück erhalten, damit das nicht verloren ist" -> GEHIRN-GEDAECHTNIS1 (RaidMaster); Wächter-Training-Stillstand prüfen -> WAECHTER-STILL1.

@@ -1,5 +1,14 @@
 AKTUELL (17.12. 04:20): Runde 7 – berichte/Supervisor/2026-12-17-0420-spieltest-extern-runde7.md (0.65.844). Fasst alle NEU ZU TESTEN seit 0.65.811 zusammen. Ersetzt Runde 6.
 
+NEU ZU TESTEN (gilt für den nächsten Test) seit 0.65.853–0.65.855 (Supervisor 17.12. 07:16, Code geprüft):
+ H119 (0.65.853): Sniper-Ware-Ziel, auf einen Treffer 1× drehen (nicht kaufen), Angebot verschwindet, kommt wieder, verschwindet erneut -> Tageszähler "verpasst" +1,
+  "ohne Raste" +0 (nicht "ohne Raste" beim zweiten Verschwinden).
+ H114 (b) (0.65.854): Sniper-Formular, Item OHNE gemerkte Werte wählen (nach Vollscan) -> Max = günstigstes Angebot, Meldung "Max = günstigstes Angebot (Scan vor …)";
+  Menge leer -> Ziel mit 20 Stück / 5g; liegt das Angebot über "lohnt bis": 1. Klick Warnung, 2. Klick setzt. Selbst getipptes Max bleibt beim Itemwechsel stehen.
+  Item ohne Scan-Preis -> Max bleibt leer.
+ H120 (0.65.855): Einkauf › Entzauber-Schnäppchen mit leerer Liste (nach Scan, ohne lohnende Teile) -> Leer-Text nennt jede Ursache mit Anzahl, Summe = "n geprüft",
+  keine 0-Stufen. Upload: DE-LISTE "über Lohnt bis oder Gewinn unter 10c".
+
 NEU ZU TESTEN (für 15.12. abends bzw. den nächsten Test) seit 0.65.849–0.65.852 (Supervisor 17.12. 06:43, Code geprüft):
  H115 (0.65.849): Runde 7 B1/B3 wiederholen – Vollscan, danach OHNE eigene Suche Einkauf › Entzauber-Schnäppchen öffnen. Erwartet: Teile wie in Markt › Entzaubern
   (Rendite-Grenze des Einkaufs beachten) oder ein Leer-Text mit Grund und Zahlen statt "Erst im Einkauf suchen". Danach /reload + Upload: Zeile DE-LISTE mit Zahlen je Stufe.

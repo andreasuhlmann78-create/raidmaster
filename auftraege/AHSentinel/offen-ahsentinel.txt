@@ -1,3 +1,32 @@
+FREIGABE SUPERVISOR 17.12. 07:16 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers) – PLAN H85 v2 (Bericht 2026-12-17-0653-plan-h85-v2.txt):
+ SCHRITT 0 (Messung) FREI: MW-SPRUNG-Zeile um "jetzt <A:GetCurrent> (Faktor zum Median)" und Einstufung "würde ersetzen / nur markieren", MW-SPRUNG-SUMME um
+ "würde ersetzen n, nur markieren m". Bedingungen: NODEV wie bisher, höchstens 20 Einzelzeilen je Sitzung, ohne Namen, KEINE Verhaltensänderung (A:GetMarketValue und
+ alle Aufrufer unverändert), GetCurrent nur für Sprung-Items (Leistung), Gegenprobe 855. Korrekturen 00:19 (a)+(b) im Plan richtig umgesetzt (nur eigene Daten, kein
+ AHledger/Gehirn; Kaufweg/Verkauf/Wächter/Sync/API bekommen den geprüften Wert nicht).
+ SCHRITTE 1)+2) NOCH NICHT FREI (wie im Plan selbst vorgesehen): nach dem nächsten Upload mit den Schritt-0-Zahlen (Quote "würde ersetzen", Beispiele mit Faktor, jetzt-
+ Preis) die Grenzen (3 / 1,5 / 5 Stunden-Werte) begründen bzw. anpassen -> kurzer Nachtrag zum Plan, dann Freigabe.
+
+PRÜFUNG 0.65.853–0.65.855 (Supervisor 17.12. 07:16, Sicherheits-Wecker) – 853 (H119) ANGENOMMEN, 854 (H114 (b)) ANGENOMMEN, 855 (H120) ANGENOMMEN. Kein Befund.
+ Kaufweg in allen drei unverändert (854 nur Vorgabe-Menge neuer Ziele + Formular-Vorschlag Max, wie freigegeben 06:05).
+ Geprüft: Zip md5 853 c83295bc, 854 8dc3f994, 855 5b59a410 = Berichte 0645/0656/0700; 852 (812e65b5) und 853 aus der Git-Geschichte. addon_check 855 OK (kein FEHLER,
+  Lua-Syntax mit lupa). Version je 1× in AHAnalyzerPro.lua und toc.
+ cmp = Berichte: 853 nur Sniper.lua; 854 Sniper, UI_Sniper, Locale + 9 Sprachen, TestRoutine (T713), SniperTest (T737); 855 DEBuy, UI_Buy, Locale + 9 Sprachen; je dazu
+  Version, toc, CHANGELOG EN/DE. Buy/Seller/Books/Watcher 855 = 852; Sn:PriceOK 855 = 852.
+ 853 Sniper Zeile für Zeile: MeterEnd setzt hsGone.presses = pr (= ep.presses + prevPresses, also die Summe aller Rasten des Treffers). Pausieren (H22) zählt
+  hs.presses += ep.presses, Fortsetzen prevPresses = hs.presses -> Zuweisung (nicht Addition) in MeterEnd zählt nichts doppelt ✓. RestoreGone -> prevPresses = pr ->
+  zweites "weg" ohne neue Raste = "verpasst" ✓. Nur Zähler.
+ 854 Zeile für Zeile: DEF_QTY 20 (NewTargetDefaults einziger Nutzer), Platzhalter "20", Hilfetext in 10 Dateien ersetzt, alter Schlüssel nirgends mehr ✓. OnItemPicked:
+  nur wenn keine gemerkten Werte (FillRemembered false) UND Max leer; Preis = A:GetCurrent Wert 1, Zeit = Wert 3 (Rückgabe price, qty, time – belegt AHAnalyzerPro
+  2273) ✓; pcall, ohne Scan Max leer ✓; noteAuto -> beim Itemwechsel ersetzt, getipptes Max bleibt (keep.max / Max > 0) ✓; Meldung mit A:FormatAgo (ein "vor") ✓.
+  Schutz LimitWarn/CheckHighMax/PriceOK unverändert ✓. Verdacht "Ware: Menge leer -> 1000" im Bericht belegt, mit 20 gelöst ✓.
+ 855 Zeile für Zeile: Judge gibt bei "in Arbeit"/"ohne Wert" nil + Grund als 5. Wert, Urteil gleich; DB:Next (398) und Tests nehmen ≤ 4 Werte bzw. vergleichen den 1. ✓.
+  Zählung je Zeile mit dem Judge-Grund (H120 (1)) ✓. Summe: 1. Durchlauf ohne Preis/älter/übersprungen/Ware/nicht entzauberbar + 2. Durchlauf lohnend/in Arbeit/
+  ohne Wert/über = Zeilen; Leer-Text nur bei nAll = #Candidates = lohnend = 0 -> genannte Stufen > 0 ergeben genau "geprüft" ✓ (Beispiel 12 = 9 + 3). Bezeichnung
+  "über Lohnt bis oder Gewinn unter 10c" (DB.MIN_PROFIT = 10) ✓. 8 neue Texte in allen 10 Locale-Dateien je 1×, Platzhalter %d/%s gleich, alter Text entfernt ✓.
+ Spieler-Notizen 853–855 EN/DE kurz, sinngleich, ohne Nummern/Namen ✓.
+ Spieltest: H119, H114 (b), H120 eingetragen. Keine neuen Spieltest-Berichte / CurseForge-Meldungen, kein RELEASE-KANDIDAT (CurseForge = 0.65.717) -> keine
+ Spieler-Antworten. AHS still: nein (letzter Commit 07:01). Reihenfolge für AHS: H85 Schritt 0 (856, frei), dann laut Stand.
+
 FREIGABE NUTZER 17.12. 06:05 – PLAN H114 (b) (Bericht 2026-12-17-0542-plan-h114b.txt): FREI mit Änderung zu Punkt 1: Max = GÜNSTIGSTES ANGEBOT aus dem letzten Scan
  (A:GetCurrent), NICHT "lohnt bis" (Nutzer: wie früher). Meldung nennt die Herkunft "Max = günstigstes Angebot (Scan vor …)"; ohne Scan bleibt Max leer. Gilt für den
  Formular-Weg (OnItemPicked). Prefill aus Markt-Listen ("In den Sniper") bleibt wie heute ("lohnt bis"). Punkte 2–4 wie geplant (getipptes Max nie überschreiben, Menge 20,
