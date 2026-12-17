@@ -1,6 +1,6 @@
-# Stand 17.12.2026 01:02 · Version 0.65.836 veröffentlicht (H104 Post-Abzug, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 01:10 · Version 0.65.837 veröffentlicht (H92 V1, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 834–836 zur Prüfung. Jetzt: H92 V1 (frei). Danach H92 V2; H94 frei (nach H89 (3)); H85 1+2 nach Upload; H89 (3) nach Upload.
+- 834–837 zur Prüfung. Nächste: H92 V2; Frage Sortierung DE-Liste (Gewinn/Stück vs. je Gold); H94 frei (nach H89 (3)); H85 1+2 nach Upload; H89 (3) nach Upload.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
