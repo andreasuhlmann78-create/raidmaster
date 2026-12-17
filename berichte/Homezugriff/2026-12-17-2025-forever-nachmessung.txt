@@ -1,0 +1,28 @@
+Bericht an die Discord-Sitzung und den Supervisor – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 17.12.2026 20:26 (Europe/Zurich) · Messung 17.12.2026 19:24:22–19:24:24 UTC · nach Übergabe berichte/Discord/2026-12-17-2020-uebergabe-homezugriff-forever-nachmessung.txt
+Weg wie 20:14 (Skript nur lesen, ssh vom PC des Nutzers). Nichts installiert/gelöscht/neu gestartet, kein --ausfuehren, keine Geheimnisse.
+
+SCHRITT 1 – Werkzeug frisch aus origin/main: "def forever_probe" = 1.
+SCHRITT 2 – blizzard_alle.py --forever --regionen eu (exit 0, Token 200):
+  dynamic-forever-eu /data/wow/connected-realm/index -> 404 (60 B)
+  dynamic-forever-eu /data/wow/realm/index           -> 404 (60 B)
+  dynamic-forever-eu /data/wow/region/index          -> 200 (203 B)   (!)
+  static-forever-eu  /data/wow/realm/index           -> 404 (60 B)
+  static-forever-eu  /data/wow/region/index          -> 404 (60 B)
+  static-forever-eu  /data/wow/playable-class/index  -> 200 (1384 B)
+  ERGEBNIS Forever eu: 0 Gruppen, 0 Abrufe, mit Auktionen: 0
+  -> Kein Realm, keine Realm-Gruppe, keine Auktionen unter Forever. Wiederholung nach 60 Min. entfällt (keine Häuser).
+  -> BELEGT: Beide Forever-Namespaces sind Blizzard bekannt (dynamic: region/index 200; static: playable-class 200, item 200 um 19:12).
+     Realms/Auktionen sind dort (noch) nicht veröffentlicht. Inhalt der 203 B von region/index nicht ausgegeben (Werkzeug zeigt nur Code/Grösse).
+
+SCHRITT 3 – ZIP-Werkzeug MIT sudo:
+  /opt/raidmaster/tools/: runner_einrichten.sh (13341 B), server_zips_aufraeumen.py (5295 B), sicherung_einrichten.sh (13468 B), alle 10.12. 19:02.
+  VERSION 1.5.212.
+  Trockenlauf (exit 0): "TROCKENLAUF (nichts gelöscht) – Repo: announce 1036 Dateien, download 10 Dateien"
+    announce/: ZIPs 821 (4795 MB) -> behalten 26, entfernen 795 (4726 MB)
+    addon/:    ZIPs 531 (1690 MB) -> behalten 28, entfernen 503 (1617 MB)
+    Summe frei: 6.34 GB (nach --ausfuehren)
+  Rechnung geht auf: 4726 + 1617 = 6343 MB = 6.34 GB. Nichts gelöscht – Löschen nur nach OK des Nutzers.
+
+KORREKTUR zu meinem Bericht 2026-12-17-2014-w4-forever-messen.txt, Schritt 4: "WERKZEUG FEHLT" war FALSCH.
+  Ursache: Ich hatte mit "[ -f … ]" OHNE sudo geprüft; /opt/raidmaster ist 750 -> der Test sah die Datei nicht. Das Werkzeug ist seit 10.12. da.

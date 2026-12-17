@@ -38,3 +38,6 @@ SCHRITT 4 – Trockenlauf alte ZIPs: "WERKZEUG FEHLT: /opt/raidmaster/tools/serv
   im Repo liegt es unter RaidMasterBot/tools/server_zips_aufraeumen.py). Nichts gelöscht. -> Discord-Sitzung: Werkzeug ausliefern, dann neu.
 
 Hinweis für den Nutzer: Auf dem PC liegen jetzt w4.sh, w4-start.cmd (enthält die Server-Adresse, nur lokal) und w4-ergebnis.txt.
+
+KORREKTUR 17.12.2026 20:26: Schritt 4 "WERKZEUG FEHLT" ist FALSCH (Prüfung ohne sudo, /opt/raidmaster ist 750). Das Werkzeug ist da;
+Trockenlauf siehe berichte/Homezugriff/2026-12-17-2025-forever-nachmessung.txt (Summe frei 6.34 GB, nichts gelöscht).
