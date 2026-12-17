@@ -81,7 +81,43 @@ JOURNAL_ABSTAND = 6 * STUNDE                 # höchstens alle 6 Std. eine Vorhe
 # Einzige Kürzung: Runden älter als JOURNAL_HALTE (feste Regel, Zahl im Protokoll). Gemessen 17.12.: eigene history reicht 33–41 Tage zurück,
 # 33 Runden = 6,1 MB gz / 17 MB JSON, messen 1,8 s.
 JOURNAL_HALTE = 14 * TAG
-GEDAECHTNIS_ZWEIG = "sicherung-gehirn-journal-2026-12-17"   # zusammengeführte Runden 05.–14.12. (Daten-Repo), einmal je Stand eingespielt
+# GEHIRN-SPEICHER1 (Supervisor 17.12. 09:20): Das ganze Journal als EINE Datei (33 Runden = 113 MB Python-Objekte) liess den Job auf dem Runner
+# "stunde" mit exit 137 abbrechen. Jetzt EINE Datei je Runde: auswertung/gehirn-journal/<stand>.json.gz. messen() liest Runde für Runde und gibt sie
+# wieder frei; hochgeladen wird nur die neue Runde; zurückgeholte und behaltene Runden werden nur mit ihrem Prüfwert (sha) weitergereicht.
+JOURNAL_ORDNER = "auswertung/gehirn-journal/"
+GEDAECHTNIS_ZWEIG = "sicherung-gehirn-journal-2026-12-17-runden"   # dieselben 33 Runden 05.–14.12., je Runde eine Datei; einmal je Stand eingespielt
+
+
+def runden_pfad(t: int) -> str:
+    return f"{JOURNAL_ORDNER}{int(t)}.json.gz"
+
+
+def runden_im_baum(files: dict) -> dict[int, str]:
+    """{Rundenzeit: sha} aller Runden-Dateien eines Baums."""
+    out = {}
+    for p, sha in files.items():
+        if p.startswith(JOURNAL_ORDNER) and p.endswith(".json.gz"):
+            try:
+                out[int(p[len(JOURNAL_ORDNER):-len(".json.gz")])] = sha
+            except ValueError:
+                continue
+    return out
+
+
+class JournalUnlesbar(Exception):
+    pass
+
+
+def runden_lesen(api, runden: dict[int, str]):
+    """Runden aufsteigend, eine nach der anderen (Speicher: immer nur eine Runde). Unlesbar -> JournalUnlesbar."""
+    for t in sorted(runden):
+        try:
+            rows = json.loads(gzip.decompress(api.blob_text(runden[t])).decode("utf-8"))
+        except (ValueError, OSError) as e:
+            raise JournalUnlesbar(str(t)) from e
+        if not isinstance(rows, dict):
+            raise JournalUnlesbar(str(t))
+        yield str(t), rows
 K_WAHL = (0.5, 1, 2, 5, 10, 20)
 H_WAHL = (6 * STUNDE, 24 * STUNDE, 72 * STUNDE)
 K_START, H_START = 5, 24 * STUNDE
@@ -481,12 +517,13 @@ def ziel(rows: list[tuple], stand: int) -> int | None:
     return None
 
 
-def messen(journal: dict, hist: dict, jetzt: int) -> dict:
+def messen(journal, hist: dict, jetzt: int) -> dict:
     """Alle gereiften Runden (stand + 24 Std. ≤ jetzt) gegen die eigenen Preise. Fehler |V − Z| ÷ Z, gekappt bei 1.
     Fälle A (3–5 Stundenwerte, alt vorhanden): alt und jedes (k, h); Fälle B (0–2): nur neu je (k, h)."""
     fa, fb = [], []
     alle_f: list[tuple] = []                                          # Entscheid 08:19: ALLE Items mit eigenem Ziel, je Lage
-    for s_txt, rows in sorted(journal.get("runden", {}).items(), key=lambda x: int(x[0])):
+    quelle = sorted(journal.get("runden", {}).items(), key=lambda x: int(x[0])) if isinstance(journal, dict) else journal
+    for s_txt, rows in quelle:                                        # GEHIRN-SPEICHER1: auch Runde für Runde (runden_lesen)
         s = int(s_txt)
         if s + ZIEL_VON > jetzt:
             continue
@@ -705,44 +742,55 @@ class Gehirn:
             return "nichts"                                                   # gleiche Lage -> nichts neu (GEHIRN-SPRUNG1)
         hist = zusammen([lies_history(gzip.decompress(self.api.blob_text(sha))) for sha in scan_shas])
         unpl = set(aktivitaet.unplausibel(table))
-        journal = {"format": 1, "runden": {}}
-        if vfiles.get(JOURNAL):
+        jetzt = max(int(self.clock()), stand)
+        runden = runden_im_baum(vfiles)                                       # GEHIRN-SPEICHER1: eine Datei je Runde
+        neue_blobs: dict[int, str] = {}
+        alt_datei = bool(vfiles.get(JOURNAL))
+        if alt_datei:                                                         # Übergang: bisherige Einzeldatei in Runden-Dateien teilen
             try:
-                journal = json.loads(gzip.decompress(self.api.blob_text(vfiles[JOURNAL])).decode("utf-8"))
+                alt = json.loads(gzip.decompress(self.api.blob_text(vfiles[JOURNAL])).decode("utf-8"))
             except (ValueError, OSError):                                     # GEHIRN-GEDAECHTNIS1: nie still neu beginnen -> rot, nichts schreiben
                 self.log("Gehirn: Journal unlesbar – nichts geschrieben (altes Journal bleibt).")
                 return "journal_unlesbar"
-        jetzt = max(int(self.clock()), stand)
-        vorher = set(journal["runden"])
+            for k, v in alt.get("runden", {}).items():
+                if int(k) not in runden:
+                    neue_blobs[int(k)] = self.api.blob(gzip.compress(json.dumps(v, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
+                    runden[int(k)] = neue_blobs[int(k)]
+            del alt
+        vorher = set(runden)
         gedaechtnis = alt_meta.get("gedaechtnis")
         g_head = self.api.head(GEDAECHTNIS_ZWEIG)
         aus_sicherung = 0
-        if g_head and g_head != gedaechtnis:                                  # GEHIRN-GEDAECHTNIS1: gesicherte Runden einmal zurückholen
-            g_files = {e.get("path"): e.get("sha") for e in self.api.tree(g_head)}
-            if g_files.get(JOURNAL):
-                g = json.loads(gzip.decompress(self.api.blob_text(g_files[JOURNAL])).decode("utf-8"))
-                for k, v in g.get("runden", {}).items():
-                    if k not in journal["runden"] and int(k) >= jetzt - JOURNAL_HALTE and int(k) <= stand:
-                        journal["runden"][k] = v
-                        aus_sicherung += 1
+        if g_head and g_head != gedaechtnis:                                  # GEHIRN-GEDAECHTNIS1: gesicherte Runden einmal zurückholen (nur sha)
+            for t, sha in runden_im_baum({e.get("path"): e.get("sha") for e in self.api.tree(g_head)}).items():
+                if t not in runden and jetzt - JOURNAL_HALTE <= t <= stand:
+                    runden[t] = sha
+                    aus_sicherung += 1
             gedaechtnis = g_head
         m24, dichte24 = median24_und_dichte(self.api, vfiles, stand)         # Stufe 3b: nur Stände ≤ stand
         if b3.get("lagen"):
             b3 = dict(b3, dichte=dichte24)                                   # LERNSTRATEGIE A: Gewichte je Lage brauchen die Dichte je Item
         v24 = vor24(self.api, vfiles, stand)                                  # Stufe 3c: Stand ~24 Std. vorher
-        p = messen(journal, hist, jetzt)                                      # zuerst messen (nur Runden VOR dieser Tabelle) …
-        letzte = max((int(s) for s in journal["runden"]), default=0)
+        try:
+            p = messen(runden_lesen(self.api, runden), hist, jetzt)           # zuerst messen (nur Runden VOR dieser Tabelle), Runde für Runde …
+        except JournalUnlesbar as e:
+            self.log(f"Gehirn: Journal-Runde {e} unlesbar – nichts geschrieben (Journal bleibt).")
+            return "journal_unlesbar"
+        letzte = max(runden, default=0)
         if stand - letzte >= JOURNAL_ABSTAND:                                 # … dann diese Runde speichern (höchstens alle 6 Std.)
-            journal["runden"][str(stand)] = runde(hist, table, stand, unpl, m24, b3, v24, alle_items=True)
-        weg = [s for s in journal["runden"] if int(s) < jetzt - JOURNAL_HALTE]   # einzige Kürzung (feste Regel)
-        for s in weg:
-            del journal["runden"][s]
-        fehlt = vorher - set(journal["runden"]) - set(weg)
+            neu_r = runde(hist, table, stand, unpl, m24, b3, v24, alle_items=True)
+            neue_blobs[stand] = self.api.blob(gzip.compress(json.dumps(neu_r, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
+            runden[stand] = neue_blobs[stand]
+            del neu_r
+        weg = [t for t in runden if t < jetzt - JOURNAL_HALTE]               # einzige Kürzung (feste Regel)
+        for t in weg:
+            del runden[t]
+        fehlt = vorher - set(runden) - set(weg)
         if fehlt:                                                             # darf nie sein: Runde ohne Regel verloren -> rot, nichts schreiben
             self.log(f"Gehirn: Journal würde {len(fehlt)} Runde(n) ohne Regel verlieren – nichts geschrieben.")
             return "journal_verlust"
-        self.log(f"Gehirn: Journal {len(journal['runden'])} Runde(n) (vorher {len(vorher)}, aus Sicherung +{aus_sicherung}, "
-                 f"nach Regel > {JOURNAL_HALTE // TAG} Tage −{len(weg)}).")
+        self.log(f"Gehirn: Journal {len(runden)} Runde(n) (vorher {len(vorher)}, aus Sicherung +{aus_sicherung}, "
+                 f"nach Regel > {JOURNAL_HALTE // TAG} Tage −{len(weg)})" + (", Einzeldatei in Runden-Dateien geteilt" if alt_datei else "") + ".")
         an, modus, grund = entscheid(p)                                       # GEHIRN-BESSER1: immer an, Prüfstein meldet nur
         if alt_meta.get("an") is False:
             self.log(f"Gehirn: Schalter wieder EIN (Entscheid Nutzer 05.12. 17:34: nie mehr automatisch aus) – {grund}.")
@@ -769,7 +817,7 @@ class Gehirn:
                 "history_neueste": max((r[-1][0] for r in hist.values()), default=0), "tabelle_stand": stand, "gerechnet": int(self.clock()),
                 "items": len(items), "bytes": len(text.encode("utf-8")), "an": an, "modus": modus, "an_regel": AN_REGEL, "grund": grund,
                 "pruefung": p,
-                "journal_runden": sorted(int(s) for s in journal["runden"]),
+                "journal_runden": sorted(runden),
                 "gedaechtnis": gedaechtnis, "journal_halte_tage": JOURNAL_HALTE // TAG,
                 "lernquellen": "eigene Scans (history) + AHledger aktuelle Tabelle + Verlauf 24 Std. (Stufe 3b, Entscheid 05.12. 19:03)"}
         entries = dict(vfiles)
@@ -815,13 +863,17 @@ class Gehirn:
         except Exception as e:  # noqa: BLE001
             self.log(f"Prüfstein AHledger: Fehler ({type(e).__name__}: {str(e)[:200]}) – Gehirn-Parameter trotzdem gesichert.")
         entries[META] = self.api.blob(json.dumps(meta, sort_keys=True, separators=(",", ":")).encode("utf-8"))
-        entries[JOURNAL] = self.api.blob(gzip.compress(json.dumps(journal, sort_keys=True, separators=(",", ":")).encode("utf-8"), mtime=0))
+        for pfad in [q for q in entries if q.startswith(JOURNAL_ORDNER)]:   # Runden-Dateien = genau die behaltenen Runden
+            del entries[pfad]
+        for t, sha in runden.items():
+            entries[runden_pfad(t)] = sha
+        entries.pop(JOURNAL, None)                                            # Einzeldatei ist geteilt (alle Runden stehen jetzt einzeln)
         base = self.api.tree_of.get(vhead)
         tree = self.api.make_tree(entries, base=base, old=vfiles if base else None)
         self.api.set_ref(verlauf.BRANCH, self.api.commit("Gehirn: Parameter (ohne Vorgänger)", tree))
         self.log(f"Gehirn: Parameter für {len(items)} Items ({meta['bytes']} Byte), k {k}, h {p['h_std']} Std.; Prüfstein {p.get('faelle', 0)} "
                  f"gereifte Fälle (+{p.get('faelle_ohne_alt', 0)} ohne alt), MdAPE alt {p.get('alt_median')} / neu {p.get('neu_median')}; "
-                 f"Journal {len(journal['runden'])} Runde(n); an = {'ja' if an else 'nein'} ({grund}); Stufe 3b: {p['stufe_3b']['urteil']} "
+                 f"Journal {len(runden)} Runde(n); an = {'ja' if an else 'nein'} ({grund}); Stufe 3b: {p['stufe_3b']['urteil']} "
                  f"({p['stufe_3b']['faelle']} Fälle), 24-Std.-Median für {len(m24)} Items; Werte 3b: a {b3['a']}, unter {b3['unter']}"
                  f"{', Modell 3 w ' + str(b3['w']) + ', eigene Gruppen ' + str(len(b3.get('gruppen') or {})) + ', m7 für ' + str(len(b3.get('m7') or {})) + ' Items' if b3.get('w') else ''}, "
                  f"Klemme {b3['klemme']} ({b3_von}); Stufe 3c: {p['stufe_3c']['urteil']} ({p['stufe_3c']['faelle']} betroffene Fälle), "

@@ -511,7 +511,7 @@ class ImJob(unittest.TestCase):
         meta = json.loads(files[gehirn.META])
         self.assertEqual(meta["items"], gehirn.MAX_ITEMS)
         self.assertLessEqual(meta["bytes"], gehirn.MAX_BYTES)
-        text = (files[gehirn.PARAM] + files[gehirn.META] + gzip.decompress(files[gehirn.JOURNAL])).decode() + "\n".join(self.out)
+        text = (files[gehirn.PARAM] + files[gehirn.META] + b"".join(gzip.decompress(b) for q, b in files.items() if q.startswith(gehirn.JOURNAL_ORDNER))).decode() + "\n".join(self.out)
         for name in ("Testding", "aktuell/R", "/K/"):
             self.assertNotIn(name, text)
 
