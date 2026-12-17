@@ -89,6 +89,8 @@ def ausgang(r: str, i: dict) -> tuple[int, list[str]]:
         ernst.append(f"Horde-Tabelle: Daten von AHledger {st_alter / 3600:.1f} Std. alt (Grenze {ALT_ROT // 3600} Std.)")
     if i.get("gehirn") == "abgelaufen":
         ernst.append("Gehirn: AHledger-Tabelle zu alt – Parameter wären schon abgelaufen, nichts ins Spiel gelegt")
+    if i.get("gehirn") in ("journal_unlesbar", "journal_verlust"):           # GEHIRN-GEDAECHTNIS1
+        ernst.append(f"Gehirn: {i['gehirn'].replace('_', ' ')} – nichts geschrieben, altes Journal bleibt")
     if ernst and a.get("letzter"):
         ernst.append(f"letzter Abruf {time.strftime('%d.%m. %H:%M', time.gmtime(a.get('abruf') or 0))} UTC: {a['letzter']}")
     zeilen = [f"::error::{e}" for e in ernst]
