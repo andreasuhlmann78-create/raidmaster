@@ -1,4 +1,4 @@
-# Stand 17.12.2026 13:10 · Version 0.9.107 (announce), 0.9.101 (download), 0.9.108 in Arbeit
+# Stand 17.12.2026 12:55 · Version 0.9.107 (announce), 0.9.101 (download), 0.9.108 in Arbeit
 
 ## Gerade in Arbeit
 - 0.9.108 (PS-Repo, lokal, noch nicht gepusht): Rezeptdaten-Entwurf 10.12. (Branch entwurf-2026-12-10, e679ab5) per Vorspulen auf main;
