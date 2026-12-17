@@ -1,15 +1,14 @@
 # Stand Discord-Sitzung
 
-## Stand 17.12.2026 20:20 · Bot 1.5.212 · Server Infomaniak 2 vCPU / 3,9 GB / 58 GB (Bot + 2 GitHub-Runner + Sicherung)
+## Stand 17.12.2026 20:35 · Bot 1.5.212 · Server Infomaniak 2 vCPU / 3,9 GB / 58 GB (Bot + 2 GitHub-Runner + Sicherung)
 
 ## Gerade in Arbeit
-- W4-FOREVER: Homezugriff hat gemessen (berichte/Homezugriff/2026-12-17-2014). Es gibt keinen Forever-AH-Endpunkt.
-  Era/Anniversary-Häuser antworten mit 404. static-forever-eu 200, dynamic-forever-eu 404 (Verdacht).
-  Auswertung: berichte/Discord/2026-12-17-2020-w4-forever-messen.txt.
-  Nachmessung: blizzard_alle.py --forever (Realms, Gruppen, Häuser unter dynamic-forever) ist gebaut und getestet (596 OK).
-  Übergabe: 2026-12-17-2020-uebergabe-homezugriff-forever-nachmessung.txt. Danach auswerten und berichten.
-- ZIP-Werkzeug "fehlt" auf dem Server. Verdacht: geprüft ohne sudo (/opt/raidmaster 750). Die Gegenprobe ist in derselben Übergabe.
-  Fehlt es auch mit sudo -> Updater-Befund, beheben. Sonst: Trockenlauf-Liste an den Nutzer, Löschen nur mit OK.
+- W4-FOREVER: Ergebnis NEIN (Bericht 2026-12-17-2035). Die Forever-Namespaces sind bekannt, aber es gibt keine Realms und keine Auktionen.
+  Wartet auf den Supervisor.
+- Alte ZIPs: Werkzeug da (Homezugriff hatte ohne sudo geprüft). Trockenlauf: 795+503 ZIPs entfernen, 6,34 GB frei. WARTET auf OK des Nutzers.
+  Nach OK (durch Homezugriff oder am PC): Vorher df -h / und Anzahl notieren, dann
+  sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/tools/server_zips_aufraeumen.py --ausfuehren
+  Danach df -h / und Anzahl notieren und berichten.
 - SCAN-BITTE1 (+ Nachtrag 11.12.: Hinweis auf neue AHS-Version): Texte am 10.12. gezeigt; wartet auf Name/Kanal/OK des Nutzers.
   Name NIE ins Repo. Kanal-Nachricht als Rokan (Browser), PN über /pn (Bot).
 - PREIS-DB1: Plan angenommen 08.12.; preisdb_einrichten.sh + DB-Sicherung gebaut, WARTEN auf Freigabe (Auflage 4, Bericht 2026-12-10-1944).
@@ -24,12 +23,12 @@
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, git log --oneline -5 -- auftraege/Discord/, offen-discord.txt lesen.
-2. Bericht Forever-Nachmessung auswerten. 3. ZIP-Gegenprobe/Trockenlauf -> Liste an Nutzer. 4. SCAN-BITTE1 senden (nach Name/Kanal/OK).
+2. Supervisor-Antwort zu W4 abwarten (nicht untätig). 3. ZIPs löschen nach OK, Bericht. 4. SCAN-BITTE1 senden (nach Name/Kanal/OK).
 5. Raid-Übersichten 1.2 im Discord prüfen. 6. PREIS-DB1 nach Freigabe: preisdb_einrichten.sh + sicherung_einrichten.sh erneut.
 
 ## Offen beim Nutzer
 - SCAN-BITTE1: Name, Kanal, OK der Texte. Zweck des SSH-Schlüssels "nutzer-wunsch-2026-12-07" (eingetragen 07.12. 08:40; entfernen auf Wunsch).
-- Alte ZIPs löschen (nach Trockenlauf-Liste). Begrüssung aller Neuen über den 31.12. hinaus?
+- Alte ZIPs löschen: OK? (6,34 GB, Frage 17.12. 20:35). Begrüssung aller Neuen über den 31.12. hinaus?
 
 ## Entscheide des Nutzers seit letztem Stand
 - 17.12. 12:33/12:35 (via Supervisor): Laptop-Wecker aus, Projekte am PC neu; weiterarbeiten bis zum Wechsel, stand-aktuell mit Übergabe.
