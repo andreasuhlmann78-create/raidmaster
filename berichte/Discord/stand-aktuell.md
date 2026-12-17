@@ -4,7 +4,8 @@
 
 ## Gerade in Arbeit
 - W4-FOREVER-MESSEN (Auftrag 17.12. 19:56): blizzard_alle.py um Forever-Kandidaten + "--suffixe" (statische Namespaces mit Item 2589)
-  erweitert und getestet; MESSUNG FEHLT (Server nur per ssh vom Laptop erreichbar, Laptop nicht verbunden). Nächster Handgriff siehe unten.
+  erweitert und getestet. Messung + ZIP-Trockenlauf an HOMEZUGRIFF übergeben (Nutzer 20:00): 2026-12-17-2000-uebergabe-homezugriff-w4-forever.txt.
+  Nach dessen Bericht: auswerten, Bericht w4-forever-messen an den Supervisor, ZIP-Liste an den Nutzer.
 - SCAN-BITTE1 (+ Nachtrag 11.12.: Hinweis auf neue AHS-Version): Texte am 10.12. gezeigt; wartet auf Name/Kanal/OK des Nutzers.
   Name NIE ins Repo. Kanal-Nachricht als Rokan (Browser), PN über /pn (Bot).
 - PREIS-DB1: Plan angenommen 08.12.; preisdb_einrichten.sh + DB-Sicherung gebaut, WARTEN auf Freigabe (Auflage 4, Bericht 2026-12-10-1944).

@@ -1,0 +1,42 @@
+Übergabe der Discord-Sitzung an "Homezugriff" – W4-FOREVER-MESSEN (nur lesen) + Trockenlauf alte ZIPs (nur anzeigen)
+Stand 17.12.2026 20:00 (Europe/Zurich). Wunsch des Nutzers 20:00: "lass das Homezugriff machen" (Discord-Sitzung kann nicht an den PC).
+Bezug: auftraege/Discord/offen-discord.txt AUFTRAG W4-FOREVER-MESSEN (Supervisor 17.12. 19:56) und ARBEIT-1150 (alte ZIPs: Liste, Löschen nur mit OK).
+
+GRUNDREGELN
+- Wie am 05./06.12.: in PowerShell am PC  ssh -t ubuntu@<Server-Adresse>  (Adresse kennt der Nutzer; nicht ins Repo). sudo geht ohne Passwort.
+- NUR LESEN/MESSEN. Nichts installieren, nichts löschen, keinen Dienst neu starten, nichts im Bot ändern.
+- config.json, frische_token.txt, daten_config.json NIE öffnen oder anzeigen. Die Werkzeuge lesen den Blizzard-Zugang selbst und schwärzen ihn.
+- Abweichung oder "ABBRUCH"/"Traceback": nicht reparieren, Ausgabe (ohne Geheimnisse) melden.
+
+SCHRITT 0 – Stand
+  date -u; systemctl is-active raidmaster; sudo cat /opt/raidmaster/VERSION; df -h / | tail -1
+  Erwartet: active · 1.5.212 (oder höher) · Platz frei.
+
+SCHRITT 1 – Werkzeug holen (neueste Fassung aus dem Repo; der Bot hat sie evtl. schon)
+  curl -s -o /tmp/blizzard_alle.py https://raw.githubusercontent.com/andreasuhlmann78-create/raidmaster/main/RaidMasterBot/blizzard_alle.py
+  grep -c "def suffix_probe" /tmp/blizzard_alle.py          Erwartet: 1
+
+SCHRITT 2 – Gibt es einen Forever-Namespace? (eu)
+  2a  sudo -n PYTHONPATH=/tmp:/opt/raidmaster /opt/raidmaster/.venv/bin/python /tmp/blizzard_alle.py --suffixe --regionen eu
+      Zeigt je Kandidat "static-<x>-eu /data/wow/item/2589 -> <Code>" und am Ende "-> 200 bei: …". Alles notieren.
+  2b  sudo -n PYTHONPATH=/tmp:/opt/raidmaster /opt/raidmaster/.venv/bin/python /tmp/blizzard_alle.py --regionen eu > /tmp/w4f.txt 2>&1; grep -v "Realms:" /tmp/w4f.txt
+      Wichtig: die Zeilen "dynamic-…-eu (Forever? …): connected-realm/index -> <Code>", "FOREVER-Realms: …" und "FOREVER gefunden: …".
+      Zusätzlich: grep -i "forever" /tmp/w4f.txt | head    (Realm-Namen mit "Forever" in irgendeiner Liste?)
+  ENDE, wenn nirgends 200 für einen Forever-Kandidaten und "FOREVER gefunden: in keinem Namespace" -> Ergebnis "kein Forever-Namespace" melden.
+
+SCHRITT 3 – NUR wenn Schritt 2 einen Forever-Namespace findet (Antwort 200 und Forever-Realms):
+  3a  In /tmp/w4f.txt die Häuser (Allianz/Horde/Schwarzmeerräuber) der Forever-Gruppen ansehen: Code, Anzahl Auktionen, Grösse, Last-Modified.
+  3b  Takt: Schritt 2b nach 60 und nach 120 Min. wiederholen (> /tmp/w4f-2.txt, /tmp/w4f-3.txt) und je Haus Last-Modified vergleichen.
+  3c  Felder je Auktion: die Discord-Sitzung wertet das aus (Grösse/Verdichtung wie W4 Teil 1); dafür reichen die Zahlen aus 3a/3b.
+  Keine Rohdaten ins Repo oder in den Chat, nur Zahlen, Codes, Namespace-Namen und Last-Modified.
+
+SCHRITT 4 – Trockenlauf alte ZIPs (zeigt nur an, löscht NICHTS)
+  sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/tools/server_zips_aufraeumen.py | head -30
+  sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/tools/server_zips_aufraeumen.py | grep -E "ZIPs|Summe"
+  Erwartet: "TROCKENLAUF (nichts gelöscht)", je Ordner announce/ und addon/ "ZIPs … -> behalten …, entfernen … (… MB)", "Summe frei: … GB".
+  Fehlt das Werkzeug (/opt/raidmaster/tools/server_zips_aufraeumen.py): melden. NICHT mit --ausfuehren starten – Löschen nur nach OK des Nutzers.
+
+SCHRITT 5 – Bericht
+  berichte/<eigenes Projekt>/<JJJJ-MM-TT>-<HHMM>-w4-forever-messen.txt (Zeit aus TZ=Europe/Zurich date): Schritt 0–4 mit Zeiten, Codes, Namespace-Namen,
+  Zahlen; keine Schlüssel, keine Server-Adresse, keine Spieler-/Charakternamen (Realm-Namen sind ok). Commit, push, mit git show origin/main:<Datei> prüfen.
+  auftraege/ und die stand-aktuell.md der Discord-Sitzung NICHT ändern. Die Discord-Sitzung wertet aus und meldet dem Supervisor.
