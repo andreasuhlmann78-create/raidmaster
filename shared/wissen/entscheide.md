@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 20:22 STANDARD: Alle Projekt-Sitzungen arbeiten ab jetzt mit INTERNEN Weckern (send_later in der eigenen Sitzung, weckt nur diese Sitzung, stellt sich nach dem Auslösen selbst neu). Belegt 15.12. 18:40:33: sie lösen auch bei schlafendem/offline Laptop aus. Die Laptop-Abschaltung vom 17.12. 12:33 betrifft diese internen Wecker nicht.
+
 - 20:21 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS H122 (c) -> Teil "Raste bei nicht bereit merken und später ausführen" entfällt (Forever blockt Kauf ohne Tastendruck); PRESS_DEBOUNCE 0,3 s bleibt bis zur Messung "Rad-Ereignisse" (860). V1 (keine Sniper-Suche bei angezeigtem Einzel-Treffer, ändert Entscheide 28.11.) WARTET AUF NUTZER. Einzelheiten: offen-ahsentinel.txt oben.
 - 19:53 Sniper: wird eine Raste gedreht, pausiert die Sniper-Suche, solange gedreht wird (Präzisierung 19:54: sobald die Raste freigegeben ist, sofort weitersuchen – nur so schnell, wie der Server es zulässt; keine feste Wartezeit; Höchstdauer als Sicherung). Ergänzt 16.12. 19:36 ("Suchen und Kaufen dürfen sich nicht blockieren"): Kaufen hat beim Drehen Vorrang.
 
