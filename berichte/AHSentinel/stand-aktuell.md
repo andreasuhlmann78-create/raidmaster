@@ -1,6 +1,6 @@
-# Stand 17.12.2026 22:34 · Version 0.65.865 veröffentlicht (H113 (i) Grund Lockangebot, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 23:44 · Version 0.65.866 veröffentlicht (H128 (b) Bank-Abbild, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 864, 865 zur Prüfung. Nächste: 866 H128 (b) (Patch gb/p866.py, Test s866), H126 (a), H129, H130, H127; H131 mit nächster TURN_HOLD_S-Änderung.
+- 864, 865 angenommen; 866 zur Prüfung. Nächste: 867 H126 (a) (Patch gb/p867.py, Test s867), H129, H130, H127; H131 mit nächster TURN_HOLD_S-Änderung. H128 (c) wartet auf Nutzer.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
