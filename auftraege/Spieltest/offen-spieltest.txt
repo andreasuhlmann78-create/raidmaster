@@ -17,6 +17,12 @@ ANTWORT RUNDE 8 (Supervisor 17.12. 18:45, Wecker) – Bericht 2026-12-17-1828 (0
  B3: Knopf "Höchstens" schaltet absichtlich weiter (5g/10g/20g/50g/1g) – Fehler der Liste, kein Befund. A9: Warnung Max kommt erst bei der 2. Raste – nächstes Mal 2× drehen.
  B5, C5, C6 bleiben für die nächste Runde.
 
+NEU ZU TESTEN (Runde 10, Supervisor 18.12. 00:19): 0.65.866–0.65.867 angenommen:
+ 866 Buchhaltung/Bank: bei offener Bank etwas in eine BANKTASCHE (nicht Hauptfach) legen, dann /reload -> KEIN Chat "… als Fehlbestand ausgebucht", Tooltip zählt die Bank.
+  Nach dem Update in der 1. Sitzung bucht der Abgleich erst nach einem Bankbesuch (gewollt). Protokoll: Zeile BANK-ABBILD "gelesen (Banktasche n) …".
+ 867 Einstellen: normal einstellen und 1× weit unter Marktwert -> im Protokoll Zeile POST-BESTAETIGUNG "needsConfirmation=…" notieren; kommt "true" oder eine
+  Bestätigungs-Frage von Blizzard: prüfen, ob die Auktion in Meine Auktionen steht (Ablauf selbst unverändert).
+
 NEU ZU TESTEN (für 15.12. abends bzw. Runde 10, Supervisor 17.12. 22:54): 0.65.864–0.65.865 angenommen:
  864 Buchhaltung: AH-Gebühr beim Verkauf wird abgerundet. Etwas für 19c verkaufen -> Post 19c, Meine Auktionen › Verkauft zeigt Gebühr 0c, erhalten 19c (vorher 18c).
  865 Sniper Ware: nur ein Lockangebot unter Max, kein echtes -> grauer Knopf "Nur ein Lockangebot unter deinem Max (Rest n) – kein Treffer …", nichts gekauft.

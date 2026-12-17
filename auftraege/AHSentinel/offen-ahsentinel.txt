@@ -1,3 +1,28 @@
+PRÜFUNG 0.65.866–0.65.867 (Supervisor 18.12. 00:19, Sicherheits-Wecker) – 866 (H128 (b) Bank-Abbild, kein Fehlbestand aus altem Stand) ANGENOMMEN,
+ 867 (H126 (a) Einstell-Bestätigung messen) ANGENOMMEN. Kein Befund. H128 (b) erledigt; H128 (c) Rückbuchung wartet weiter auf den Nutzer. H126 (a) erledigt,
+ H126 (b) erst, wenn needsConfirmation = true im Upload auftaucht. Kaufweg unverändert, Sn:PriceOK unberührt.
+ Zips md5 e3ea9e4e / 4aafc464 ✓ (= Berichte), je 122 Dateien ✓. addon_check 867 OK. Lua-5.1-Syntax aller 113 .lua 866/867 ✓. Code 867 = origin/main ahanalyzerpro
+  (cmp Characters/Books/Seller/Sniper/Buy/Watcher/Diag) ✓.
+ Datei-Abgleich (cmp) = Berichte ✓: 866 Characters.lua, Books.lua, Diag.lua (BANK-ABBILD in NODEV), Version/toc/CHANGELOG EN/DE; 867 Seller.lua, Diag.lua
+  (POST-BESTAETIGUNG in NODEV), Version/toc/CHANGELOG. Sniper.lua, Buy.lua, Watcher.lua in beiden unverändert; Seller.lua nur in 867, Books.lua nur in 866 ✓.
+ 866 Diff Zeile für Zeile: Ch.IsBankBag 310–315 aus BANK_CONTAINER/NUM_BAG_SLOTS/NUM_BANKBAGSLOTS (nicht fest – Auflage 22:54 erfüllt) ✓. BAG_UPDATE mit Bank-Behälter
+  -> bankDirty, Takt liest NUR bei offener Bank (486) ✓. ScanBank(why): Messzeile nur bei geänderter Sorten/Stück-Zahl ✓. PLAYER_ENTERING_WORLD einmal je Laden:
+  prevLoginT, loginT = loginT, time() ✓. BK:Snapshot gibt zusätzlich bankTime und Figur zurück – bisherige Aufrufer lesen nur die ersten 3 ✓. BK:BankFresh: "fehlt" nur,
+  wenn Bank-Abbild ≥ letzter Zugang UND ≥ Beginn der vorigen Sitzung; sonst locked = true -> nichts buchen, StockCheck meldet weiter (= Auftrag (b) "sonst nichts tun") ✓.
+  Buchhaltung: Fehlbestand bleibt Ausbuchung "own fehlt", nicht im Gewinn (buchhaltung.md) – Weg unverändert, nur seltener ✓.
+ 867 Diff Seller.lua: NotePostAnswer nur nach erfolgreichem pcall (1532/1544), Rückgabe nur gemerkt/protokolliert; POST_WARNING/_POST_ERROR nur Protokoll, dann return –
+  kein ConfirmPost*, pendingPost unverändert ✓ (= H126 (a) "nur messen"). Signaturen laut Nachschlagewerk im Bericht genannt ✓.
+ Tests unabhängig nachgefahren (lua5.1, Test-Stand origin/main): s866_bank_tasche 866/867 PASS, 865 FAIL 4 ✓; s867_post_bestaetigung 867 PASS, 865/866 FAIL 2 ✓
+  (= Berichte). Buchhaltungs-/Bank-/Verkaufs-/Einstell-Szenarien (69, Namen mit fehl/bank/stock/ledger/books/sold/sell/post/bestand/gebuehr/sale) auf 867: 69/69 PASS
+  (s3_ledger_persist und s807_ledger_alte_clients als a+b nacheinander, wie run_all.sh).
+ Hinweise (kein Befund): (1) "Vorige Sitzung" zählt jedes Laden, auch /reload: nach zwei /reload ohne Bankbesuch bucht der Abgleich erst nach dem nächsten Bankbesuch –
+  vorsichtig, nie falsch gebucht; so im Bericht genannt. (2) CHANGELOG EN 867 sagt "developer log", die Zeile kommt aber auch ohne Entwicklermodus – nur Wortwahl.
+ Qualität (20:52): Auflage (Behälter-Nummern nicht fest) eingehalten, Folge für Spieler offen genannt, PostCommodity mit 5 Argumenten als Hinweis gemeldet statt still
+  geändert, kleinster Diff – gut. Spieler-Notizen 866/867 EN/DE sinngleich, ohne Nummern/Namen ✓.
+ Spieltest: 866/867 eingetragen (Runde 10). Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen-Dateien, keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT
+  (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 23:56).
+ Reihenfolge für AHS laut Bericht: H129, H130, H127; H131 mit der nächsten TURN_HOLD_S-Änderung.
+
 PRÜFUNG 0.65.864–0.65.865 (Supervisor 17.12. 22:54, Wecker) – 864 (H125 (2) Gebühr beim Verkauf abgerundet) ANGENOMMEN, 865 (H113 (i) Grund "nur Lockangebot") ANGENOMMEN.
  Kein Befund. H125 (2) und H113 (i) erledigt. Kaufweg unverändert, Sn:PriceOK unberührt.
  Zips md5 b2474c61 / 0c764b63 ✓ (= Berichte), je 122 Dateien ✓. addon_check 865 OK. Lua-5.1-Syntax aller .lua 864/865 ✓. Code 865 = origin/main ahanalyzerpro
