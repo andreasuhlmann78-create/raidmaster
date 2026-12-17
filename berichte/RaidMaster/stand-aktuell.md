@@ -17,7 +17,7 @@
 - Gerade in Arbeit: nichts halb. Alles ist gepusht (main + Prüfzweige).
   Nächster Handgriff: auftraege/RaidMaster/offen-raidmaster.txt lesen (git pull --rebase). Nach Abnahme von gehirn-speicher die Zeile
   "Speicher vor dem Gehirn …" des ersten Laufs mit neuem Pin in den nächsten Bericht (Runner-Grenze belegen).
-- Wecker: keine (Befehl 17.12. 12:35: Wecker bleiben aus; der Nutzer stösst mit "Repo" an).
+- Starttext: berichte/RaidMaster/starttext-nachfolger-pc.txt. Wecker am PC: "RM Wecker 30 Min." und "RM Wecker 60 Min. (weckt diese Sitzung)".
 - Repos/Ordner:
   * raidmaster (dieses Repo, RaidMasterUploader/ + zentral/);
   * privates Daten-Repo goldsentinel-daten (nur lesen; nur Zahlen in Berichte);
