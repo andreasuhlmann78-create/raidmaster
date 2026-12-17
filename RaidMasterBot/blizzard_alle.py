@@ -41,7 +41,17 @@ NAMESPACES = (
     ("dynamic-classic-forever", "Forever?"),
     ("dynamic-classic1x-forever", "Forever?"),
     ("dynamic-classicfr", "Forever? (Kurzform)"),
+    # W4-FOREVER-MESSEN (17.12.2026): weitere Kandidaten – wago.tools nennt den Forever-Client "wowf"; Dienste behaupten stündliche Forever-AH-Daten
+    ("dynamic-wowf", "Forever? (wowf)"),
+    ("dynamic-classicwowf", "Forever? (classicwowf)"),
+    ("dynamic-classicf", "Forever? (classicf)"),
+    ("dynamic-classic1xf", "Forever? (classic1xf)"),
+    ("dynamic-classicfor", "Forever? (classicfor)"),
 )
+# Gegenprobe über statische Namespaces: Ein Item, das es in Forever gibt (2589 Leinenstoff), unter static-<x>-eu. Antwortet ein <x> mit 200,
+# ist <x> die Forever-Kennung und dynamic-<x>-eu der Kandidat für die Auktionen. Aufruf: blizzard_alle.py --suffixe
+STATIC_SUFFIXE = ("classic", "classic1x", "classicann", "forever", "classicforever", "classicfr", "wowf", "classicwowf", "classicf",
+                  "classic1xf", "classicfor")
 LIMIT_HEADERS = ("x-ratelimit", "ratelimit", "retry-after", "x-plan-quota")
 CHUNK = 1 << 20
 
@@ -211,15 +221,35 @@ def summary(rows: list[dict]) -> str:
     return "; ".join(parts)
 
 
+def suffix_probe(region: str, tok: str, say, item: int = 2589) -> list[str]:
+    """W4-FOREVER: /data/wow/item/<item> unter static-<x>-<region> für jedes x in STATIC_SUFFIXE; liefert die x mit Antwort 200."""
+    ok = []
+    for x in STATIC_SUFFIXE:
+        code, _, _ = bac.api(region, tok, f"/data/wow/item/{item}", f"static-{x}")
+        say(f"  static-{x}-{region} /data/wow/item/{item} -> {code}")
+        if code == 200:
+            ok.append(x)
+    return ok
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="MN8b: Blizzard-Auktionsdaten aller Spielversionen messen (nur lesen)")
     ap.add_argument("--regionen", default="eu,us")
     ap.add_argument("--stichprobe", type=int, default=2, help="Realm-Gruppen je Namespace mit Auktionen messen")
+    ap.add_argument("--suffixe", action="store_true", help="W4-FOREVER: nur statische Namespaces mit einem Item abtasten")
     args = ap.parse_args(argv)
     cid, sec = bac.credentials()
     if not cid or not sec:
         print("Kein Blizzard-Zugang: zuerst mit blizzard_zugang.sh Client-ID und Geheimnis eintragen.")
         return 3
+    if args.suffixe:
+        for region in [x.strip() for x in args.regionen.split(",") if x.strip()]:
+            tok, code = bac.token(region, cid, sec)
+            print(bac.redact(f"=== {region}: Token -> {code}", cid, sec))
+            if tok:
+                found = suffix_probe(region, tok, lambda ln: print(bac.redact(ln, cid, sec), flush=True))
+                print(f"  -> 200 bei: {', '.join(found) or 'keinem'}")
+        return 0
     run(cid, sec, lambda line: print(line, flush=True),
         regions=tuple(x.strip() for x in args.regionen.split(",") if x.strip()), sample=args.stichprobe)
     return 0

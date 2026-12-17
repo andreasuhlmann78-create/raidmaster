@@ -90,6 +90,20 @@ class Alle(unittest.TestCase):
         self.assertEqual(ba.signals(leer), [])                 # Index (200 mit 0) und Retail lösen nichts aus
         self.assertIn("dynamic-classic1x-eu 200/3G/", ba.summary(rows))
 
+    def test_suffix_probe(self):
+        calls = []
+
+        def api(region, tok, path, ns):
+            calls.append(ns)
+            return (200 if ns == "static-wowf" else 404), b"{}", {}
+        orig = bac.api
+        bac.api = api
+        try:
+            self.assertEqual(ba.suffix_probe("eu", TOK, lambda x: None), ["wowf"])
+        finally:
+            bac.api = orig
+        self.assertEqual(len(calls), len(ba.STATIC_SUFFIXE))
+
     def test_ohne_zugang_sauberer_abbruch(self):
         orig = bac.credentials
         bac.credentials = lambda *a: (None, None)
