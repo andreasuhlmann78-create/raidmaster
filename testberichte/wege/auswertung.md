@@ -201,7 +201,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Östliche Pestländer (1423)
 
-- Wegstücke 105, Knoten 384, zusammenhängende Teile 14
+- Wegstücke 106, Knoten 384, zusammenhängende Teile 14
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 265 Knoten, Bereich 8–72 / 43–74
   - Teil 2: 29 Knoten, Bereich 5–14 / 44–57
@@ -212,6 +212,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
   - Teil 7: 8 Knoten, Bereich 55–55 / 50–54
   - Teil 8: 8 Knoten, Bereich 59–61 / 68–70
 - **Ausreisser:** Wegstück 102: Sprung 6.4 % von 63.4,44.6 nach 62.9,51.0
+- **Ausreisser:** Wegstück 106: Sprung 4.3 % von 4.9,41.2 nach 5.0,36.9
 
 ## Vorgebirge von Hillsbrad (1424)
 
@@ -456,7 +457,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2580, Knoten 1048, zusammenhängende Teile 4
+- Wegstücke 2582, Knoten 1048, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -482,7 +483,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 2891× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 2900× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
