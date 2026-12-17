@@ -1,0 +1,8 @@
+AHSentinel 0.65.840 – H108 SUMMENZEILE: GEPRÜFTE ITEMS, AUCH BEI 0 SPRÜNGEN – umgesetzt, zur Prüfung
+Zeit 02:09 (Europe/Zurich, 2026-12-17). Auf 0.65.839 aufgebaut. Zip md5 4701feba. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 839: AHAnalyzerPro.lua (OwnMarketValueRaw Zählung, MVJumpSum, PLAYER_LOGOUT, Version), toc, CHANGELOG EN/DE. Keine neuen Texte.
+ÄNDERUNG: "geprüft" = Items je Sitzung (Menge mvJumpCheckedSet, einmal je Item), Testroutine ausgenommen. Beim Ausloggen Summenzeile auch bei 0 Sprüngen, wenn geprüft > 0
+ -> "0 Sprünge" ist von "nicht gelaufen" unterscheidbar. Marktwert unverändert.
+TESTS: s840_sprung_summe_items (3 Durchgänge, 10 Items, 2 Sprünge -> "geprüft 10 · Sprung-Items 2") und s840_sprung_summe_null (0 Sprünge -> Zeile beim Ausloggen) 840 PASS,
+ Gegenprobe 839 FAIL (geprüft 30 bzw. keine Zeile). s835 auf 840 PASS. 12 Sprachen 12/12. smoke_all + s42 + s511 a/b + s831/s835/s840 + buytests + tt685: 230/230 BESTANDEN.
+Nächste: H92 V2 (Live-Prüfung oberste Zeile; Salvager "+1" nur Stufe 61 belegt). H106 wartet auf Nutzer.
