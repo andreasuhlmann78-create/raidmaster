@@ -1,6 +1,6 @@
-# Stand 17.12.2026 06:56 · Version 0.65.854 veröffentlicht (H114 b, Discord) · CurseForge = 0.65.717
+# Stand 17.12.2026 07:00 · Version 0.65.855 veröffentlicht (H120, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- Runde 7: 845–852 angenommen; 853–854 zur Prüfung. 855 H120 fertig getestet. Plan H85 1+2 v2 zur Freigabe (Schritt 0 Messung zuerst).
+- Runde 7 fertig: 845–852 angenommen; 853–855 zur Prüfung. Plan H85 1+2 v2 zur Freigabe. Rest wartet auf Upload/Nutzer (H106).
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.

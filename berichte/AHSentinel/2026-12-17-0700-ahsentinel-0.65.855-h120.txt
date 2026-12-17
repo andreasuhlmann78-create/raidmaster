@@ -1,0 +1,18 @@
+AHSentinel 0.65.855 – H120 LEER-TEXT GEHT AUF, "IN ARBEIT" JE ZEILE, "ÜBER LOHNT BIS ODER GEWINN UNTER 10C" – umgesetzt, zur Prüfung
+Zeit 07:00 (Europe/Zurich, 2026-12-17). Auf 0.65.854 aufgebaut. Zip md5 5b59a410. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 854: DEBuy.lua (Judge: 5. Rückgabe Grund, Candidates zählt danach, StatsEmptyText, StatsText-Bezeichnung), UI_Buy.lua (Leer-Text), Locale*.lua
+ (8 neue Texte, alter Text "Aus dem letzten Scan …: %d geprüft, %d älter …" aus allen 10 Dateien entfernt; "%d ohne Preis" gab es schon), AHAnalyzerPro.lua (Version),
+ toc, CHANGELOG EN/DE. Kauf-Urteil unverändert: Judge liefert dieselben 4 Werte wie vorher, nur dazu "pending"/"novalue" als 5. Wert; einziger anderer Aufrufer
+ DB:Next (DEBuy 383) nimmt 4 Werte -> unverändert.
+LEER-TEXT: "Aus dem letzten Scan lohnt sich zurzeit kein Teil (n geprüft): …" mit ALLEN Stufen > 0 in der Reihenfolge der Kette (älter als 30 Min., übersprungen, Ware,
+ nicht entzauberbar, ohne Preis, Werte noch in Arbeit, ohne Wert, über "Lohnt bis" oder Gewinn unter 10c). Summe der genannten Zahlen = geprüft (Beispiel Befund:
+ "12 geprüft: 9 ohne Wert, 3 über …"). Stufen mit 0 werden nicht genannt.
+(1) "Werte in Arbeit": Grund je Zeile aus Judge selbst (Judge gibt "pending" zurück, wenn Ln:FactorPending bei DIESER Zeile galt) statt einmal vor der Schleife.
+(2) Bezeichnung "über "Lohnt bis" oder Gewinn unter 10c" (Leer-Text) bzw. "über "Lohnt bis" oder Gewinn unter 10c" (DE-LISTE), weil Judge auch profit < MIN_PROFIT
+ (10c) ablehnt.
+TESTS: s855_de_liste_summe ((a) Zahlen 12/9/3 -> Text, Summe = geprüft, keine 0-Stufen; (b) FactorPending wechselt während der Schleife (ab dem 2. Aufruf "in Arbeit"):
+ gezählt in Arbeit = Judge-Aufrufe mit "in Arbeit" (2 = 2)): 855 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 854 FAIL 3 (kein Text; "in Arbeit" 0 statt 3,
+ als "ohne Wert" gezählt). s849_de_liste_grund an den neuen Text angepasst (12 Sprachen 12/12). Entzauber-Einkauf (de.lst 35) + Gold/Kauf (buytests 56) + s837/s838/
+ s849 ×2/s855: 96/96 BESTANDEN.
+Aufrufer: StatsEmptyText <- RefreshDE (Leer-Fall, UI_Buy); Judge <- Candidates (Liste/Nächstes kaufen/Wächter), DB:Next.
+Offen: Plan H85 1+2 v2 zur Freigabe; H106 beim Nutzer; Rest wartet auf Upload (H85 Schritt 0 nach Freigabe, H89 (3), H94, H95, H104, H88 a/b).
