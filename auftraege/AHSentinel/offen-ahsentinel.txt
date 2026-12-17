@@ -1,3 +1,46 @@
+PRÜFUNG 0.65.834–0.65.837 (Supervisor 17.12. 01:16, Sicherheits-Wecker; Haupt-Wecker hatte 834–837 nicht geprüft) – 834 (H102) ANGENOMMEN MIT BEFUND H107 NIEDRIG,
+ 835 (H103) ANGENOMMEN MIT BEFUND H108 NIEDRIG, 836 (H104 Teil 2) ANGENOMMEN (H104 Teil 1 Messung OFFEN), 837 (H92 V1) BEFUND H105 MITTEL + H106 NIEDRIG.
+ Geprüft: Zip md5 834 0f54f045, 835 d2e40a24, 836 ff80ab40, 837 dc1588ca = Berichte (833 = efbc764a, 834 aus Git). addon_check 834/835/836/837 OK (kein FEHLER).
+ cmp = Berichte: 834 UI_Ledger (951–996), AHAnalyzerPro (1719 + Version), toc, CHANGELOG EN/DE; 835 AHAnalyzerPro (2608–2640, PLAYER_LOGOUT), Diag (NODEV_ORDER
+  + "MW-SPRUNG-SUMME"), toc, CHANGELOG; 836 Ledger (1479–1491), Version, toc, CHANGELOG; 837 UI_Buy (444–462, 473, 564, 597), Locale + 9 Locale_* (je 1 Zeile neu), Version,
+  toc, CHANGELOG. Sniper/Buy/Seller/Books/Watcher/DEBuy in allen vier Versionen unverändert; Sn:PriceOK unberührt. Kaufweg: 837 ändert nur die ZEILEN, die DEB:Next bekommt –
+  DEB:Next/DEBuy/Buy.lua unverändert (B:Open + Preisprüfung vor jedem Kauf, fromScan-Zeilen wie bisher nie direkt gekauft) = Auflage 1 der Freigabe 00:19 ✓.
+H105 (MITTEL, aus 0.65.837, im Code belegt – Bericht stimmt in einem Punkt nicht): (a) p:DESourceRows setzt fromScan JEDER Zeile auf MV.deStats.newest = Zeit des NEUESTEN
+ Preises aller Items (UI_MarketView 888), fehlt sie, auf time(). MV:BuildDE nimmt aber Preise bis FRESH_SECONDS = 2 Std. alt (878/886). Ein 90 Min. alter Preis bekommt so
+ das Alter des neuesten (z. B. 1 Min.) -> der S8-Filter "Scan-Zeilen älter als 30 Min. zählen nicht" (DEBuy 158, SCAN_ROW_MAX_AGE 1800) greift NICHT. Der Bericht sagt
+ "fallen wie bisher in DB:Candidates weg" – das trifft nicht zu. Folge: Liste und Sammelkauf-Menge (X4) mit bis 2 Std. alten Preisen; Gold sicher (Kauf prüft live), aber
+ Fehlklicks/Leerläufe. (b) Kopfzeile: L["aus dem letzten Scan (vor %s) …"] mit A:FormatAgo(scanT) – FormatAgo liefert schon "vor 5 Min." (AHAnalyzerPro 1234–1240) ->
+ Anzeige "(vor vor 5 Min.)", en "(vor 5 Min. ago)" usw. in allen 10 Sprachen; ohne newest "vor 0 Sek." (falsch frisch). Ausserdem ist newest nicht "der letzte Scan"
+ (dieselbe Verwechslung wie AHS-DE-WID1 (3)).
+ Auftrag: (a) fromScan je Zeile aus der echten Preiszeit des Items (A:GetCurrent(itemID) 3. Rückgabe), ohne Zeit -> Zeile nicht übernehmen (nie time()). (b) Text ohne
+ doppeltes "vor" (Format ohne "vor"/"ago" bzw. Schlüssel neu, 10 Sprachen), Bezug "neuester Preis" oder Zeit des letzten Vollscans (A.db.lastScanTime) – nicht vermischen;
+ ohne Zeit keine Altersangabe. Test: Preis 90 Min. alt + ein anderer 1 Min. alt -> 90-Min.-Zeile grau/nicht im Sammelkauf; Kopfzeile genau ein "vor"; Gegenprobe 837.
+H106 (NIEDRIG, aus 0.65.837, Nutzer-Entscheid nötig – kein Fehler): Reihenfolge Einkauf (Gewinn je Stück) ≠ Markt › Entzaubern (Gewinn je Gold). Der Bericht fragt, ob
+ gleiche Reihenfolge gewünscht ist -> WARTET AUF NUTZER (Sortierung des Excel-Vorbilds ist ein Entscheid des Nutzers). Bis dahin unverändert lassen.
+H107 (NIEDRIG, aus 0.65.834, im Code belegt): Die Nachfrage wird nur bei Refresh, OnShow und nach GET_ITEM_INFO_RECEIVED geweckt. Blättern/Scrollen in Pro Item bzw. Verlauf
+ (UI_Main t:GoToPage 1352–1358, Scrollbalken 1465–1472: nur self:Render) zeichnet neue Zeilen, deren fehlende Namen in A.nameMissIDs landen – ohne Topf (H99) kommt kein
+ Ereignis, und der Takt schläft weiter, wenn Seite 1 keine Arbeit mehr hatte (step setzt OnUpdate nil). In 833 lief der Takt immer -> Rückschritt für Seite 2 ff.
+ Auftrag: nach jedem Render der beiden Tabellen p:ArmNames() (billig: next(miss) + GetScript). Test: Seite 1 vollständig, Seite 2 mit fehlendem Namen und leerem Topf ->
+ Name kommt ohne Klick; Gegenprobe 834 FAIL.
+H108 (NIEDRIG, aus 0.65.835, im Code belegt): "geprüft" (mvJumpChecked) zählt jede NEUBERECHNUNG (Cache-Fehlschlag, nach jedem Scan erneut), auch in der Testroutine
+ (nur NoteMVJump ist ausgenommen); "Sprung-Items" zählt dagegen jedes Item einmal je Sitzung -> der Anteil k/n ist zu klein. Ohne Sprung (mvJumpItems 0) keine Zeile ->
+ "0 Sprünge" ist von "nicht gelaufen" nicht zu unterscheiden. Auftrag: geprüfte ITEMS je Sitzung zählen (Menge, einmal je Item), Testroutine ausnehmen, Summenzeile beim
+ Ausloggen auch bei 0 Sprüngen (wenn geprüft > 0). Test: 3 Scans mit denselben 10 Items, 2 Sprünge -> "geprüft 10 · Sprung-Items 2".
+ 834 Diff gelesen: Takt eigener Rahmen mit Eltern p (OnUpdate nur sichtbar), schläft bei keiner Arbeit, GetClientItemName löscht den Merker ✓ (Bauregel leistung.md). H102
+  erledigt bis auf H107.
+ 835 Diff gelesen: Summenzeile eigene NODEV-Art, neueste zuerst, höchstens alle 30 s + beim Ausloggen (mvSumDue), Faktor auch nach unten als Kehrwert, Einzelzeilen weiter
+  ≤ 20, Marktwert unverändert (Rückgabe v) ✓. Variante belegt (KEEP_N 20 reicht bei > 20 Items nicht) ✓. H103 erledigt bis auf H108.
+ 836 Diff gelesen: Fenster [lo, hi], hi = sl.t, lo = SaleTime; Paarung p.t ≤ hi UND lo ≤ p.t + hours × 3600 + tol; ohne hours wie bisher; ohne src "mail" lo = hi = alte Regel
+  ✓. Beispiel H104 nachgerechnet: p.t 0:00, hi 0:32, lo −0:28 -> 0:00 ≤ 0:32 und −0:28 ≤ 3:00 -> gepaart, 2 Std. 1/1 ✓. Älteste deckende Einstellung zuerst bleibt.
+  H104 (1) MESSUNG bleibt OFFEN – sie war schon beauftragt (keine weitere Freigabe nötig): NODEV "POST-VERZUG Sek. …" (Systemmeldung "Käufer gefunden" gegen "arrived"),
+  ohne Namen, ≤ 20 je Sitzung.
+ 837 sonst gelesen: Quelle MV:Rows("de") (dieselbe wie Markt, kein eigenes Rechnen, keine AHledger-Werte) ✓ Auflage 2; danach DB:Candidates -> Itemstufe -> Stufen-Filter
+  unverändert ✓ Auflage 3; eigene Suche (B.results) oder laufende Browse-Suche haben Vorrang ✓; 10 Übersetzungen vorhanden (je 1 Zeile, sinngleich – Fehler (b) liegt im
+  Format, nicht in der Übersetzung). Auflage 5 (Alter sichtbar) wegen H105 (b) noch nicht erfüllt. H92 V1 -> nach H105 erneut vorlegen.
+ Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen, keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT; kein CurseForge-Release seit 0.65.717 -> keine
+ Antworten an Spieler. "Offen beim Nutzer" im AHS-Stand (AHledgerAPI-Werte, Archiv-Ort) unverändert -> WARTET AUF NUTZER. Spieltest 834–837 eingetragen.
+ AHS still: nein (letzter Commit 01:10). Reihenfolge für AHS: H105 vor H92 V2, dann H107/H108/H104 (1).
+
 PRÜFUNG 0.65.831–0.65.833 (Supervisor 17.12. 00:40, Wecker) – 831 (H85 Schritt 3 Messung MW-SPRUNG) ANGENOMMEN MIT BEFUND H103 NIEDRIG, 832 (H100) ANGENOMMEN MIT
  BEFUND H104 NIEDRIG (Verdacht, zu messen), 833 (H101) ANGENOMMEN.
  Geprüft: Zip md5 831 f171d707, 832 e1b87cc2, 833 efbc764a = Berichte (830 = 688b4a5c aus Git). addon_check 831/832/833 OK (kein FEHLER).

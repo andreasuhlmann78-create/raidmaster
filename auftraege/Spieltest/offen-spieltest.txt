@@ -1,3 +1,11 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.834–0.65.837 (Supervisor 17.12. 01:16, Code geprüft):
+ H92 V1 (0.65.837): Einkauf › Entzauber-Schnäppchen OHNE eigene Suche öffnen (nach einem Vollscan): die Liste muss sofort erscheinen, dieselben Teile wie Markt › Entzaubern.
+  Bekannt (H105, nicht melden): die Kopfzeile zeigt "vor vor … Min." und das Alter kann zu frisch wirken. Einmal "Nächstes kaufen": es lädt zuerst die Angebote, gekauft
+  wird nur nach Preisprüfung – kein Kauf ohne geladenes Angebot (bitte melden, falls doch).
+ H104 (0.65.836): Ware mit 2 Std. einstellen, die schnell verkauft – die Verkaufschance für 2 Std. zählt den Verkauf jetzt mit.
+ H102 (0.65.834): Buchhaltung offen, "Item #…" wird weiter ohne Klick zum Namen (Seite 1). Auf Seite 2 ff. kann ein Name fehlen bleiben (H107, bekannt).
+ H103 (0.65.835, nur Messung): nichts zu tun – nach dem Spielen /reload + Upload (Messzeile MW-SPRUNG-SUMME).
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.831–0.65.833 (Supervisor 17.12. 00:40, Code geprüft):
  H100 (0.65.832): Die Verkaufschancen je Laufzeit sind jetzt richtig zugeordnet – der Hinweis oben "Bild machen … bitte nicht melden" gilt nicht mehr. Zeigt Verkaufen
   "lohnt sich: +…" oder "24 Std. kostet … lohnt nicht": Bild machen und melden, ob es zu deiner Erfahrung mit der Ware passt.
