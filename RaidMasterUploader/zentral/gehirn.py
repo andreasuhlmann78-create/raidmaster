@@ -76,7 +76,12 @@ BAIT_FACTOR = 0.6
 ZIEL_VON, ZIEL_BIS = 24 * STUNDE, 72 * STUNDE
 WENIG = 5                                    # nur Items mit ≤ 5 eigenen Stundenwerten werden vorhergesagt/geprüft
 JOURNAL_ABSTAND = 6 * STUNDE                 # höchstens alle 6 Std. eine Vorhersage-Runde speichern
-JOURNAL_ALTER = ZIEL_BIS + 12 * STUNDE       # danach kann eine Runde nichts mehr reifen -> nach dem Messen weg
+# GEHIRN-GEDAECHTNIS1 (Nutzer 17.12.2026 04:53): Runden werden NUR ergänzt. Bis 17.12. fiel jede Runde nach 84 Std. weg (JOURNAL_ALTER), obwohl
+# messen() jeden Lauf ALLE Fälle neu zählt -> die Prüfung kannte nur die letzten 3,5 Tage, und ohne neue Tabelle (14.–17.12.) schrumpfte sie auf 4 Runden.
+# Einzige Kürzung: Runden älter als JOURNAL_HALTE (feste Regel, Zahl im Protokoll). Gemessen 17.12.: eigene history reicht 33–41 Tage zurück,
+# 33 Runden = 6,1 MB gz / 17 MB JSON, messen 1,8 s.
+JOURNAL_HALTE = 14 * TAG
+GEDAECHTNIS_ZWEIG = "sicherung-gehirn-journal-2026-12-17"   # zusammengeführte Runden 05.–14.12. (Daten-Repo), einmal je Stand eingespielt
 K_WAHL = (0.5, 1, 2, 5, 10, 20)
 H_WAHL = (6 * STUNDE, 24 * STUNDE, 72 * STUNDE)
 K_START, H_START = 5, 24 * STUNDE
@@ -674,7 +679,8 @@ class Gehirn:
         self.api, self.log, self.clock = api, log, clock
 
     def lauf(self) -> str:
-        """Rückgabe: nichts / kein_scan / keine_tabelle / abgelaufen (AHL-STALL1, zentral -> rot) / gerechnet."""
+        """Rückgabe: nichts / kein_scan / keine_tabelle / abgelaufen (AHL-STALL1) / journal_unlesbar / journal_verlust (GEHIRN-GEDAECHTNIS1;
+        diese drei -> zentral rot) / gerechnet."""
         vhead = self.api.head(verlauf.BRANCH)
         main = self.api.head("main")
         if not vhead or not main:
@@ -703,9 +709,23 @@ class Gehirn:
         if vfiles.get(JOURNAL):
             try:
                 journal = json.loads(gzip.decompress(self.api.blob_text(vfiles[JOURNAL])).decode("utf-8"))
-            except (ValueError, OSError):
-                self.log("Gehirn: Journal unlesbar – neu begonnen.")
+            except (ValueError, OSError):                                     # GEHIRN-GEDAECHTNIS1: nie still neu beginnen -> rot, nichts schreiben
+                self.log("Gehirn: Journal unlesbar – nichts geschrieben (altes Journal bleibt).")
+                return "journal_unlesbar"
         jetzt = max(int(self.clock()), stand)
+        vorher = set(journal["runden"])
+        gedaechtnis = alt_meta.get("gedaechtnis")
+        g_head = self.api.head(GEDAECHTNIS_ZWEIG)
+        aus_sicherung = 0
+        if g_head and g_head != gedaechtnis:                                  # GEHIRN-GEDAECHTNIS1: gesicherte Runden einmal zurückholen
+            g_files = {e.get("path"): e.get("sha") for e in self.api.tree(g_head)}
+            if g_files.get(JOURNAL):
+                g = json.loads(gzip.decompress(self.api.blob_text(g_files[JOURNAL])).decode("utf-8"))
+                for k, v in g.get("runden", {}).items():
+                    if k not in journal["runden"] and int(k) >= jetzt - JOURNAL_HALTE and int(k) <= stand:
+                        journal["runden"][k] = v
+                        aus_sicherung += 1
+            gedaechtnis = g_head
         m24, dichte24 = median24_und_dichte(self.api, vfiles, stand)         # Stufe 3b: nur Stände ≤ stand
         if b3.get("lagen"):
             b3 = dict(b3, dichte=dichte24)                                   # LERNSTRATEGIE A: Gewichte je Lage brauchen die Dichte je Item
@@ -714,8 +734,15 @@ class Gehirn:
         letzte = max((int(s) for s in journal["runden"]), default=0)
         if stand - letzte >= JOURNAL_ABSTAND:                                 # … dann diese Runde speichern (höchstens alle 6 Std.)
             journal["runden"][str(stand)] = runde(hist, table, stand, unpl, m24, b3, v24, alle_items=True)
-        for s in [s for s in journal["runden"] if int(s) < jetzt - JOURNAL_ALTER]:
+        weg = [s for s in journal["runden"] if int(s) < jetzt - JOURNAL_HALTE]   # einzige Kürzung (feste Regel)
+        for s in weg:
             del journal["runden"][s]
+        fehlt = vorher - set(journal["runden"]) - set(weg)
+        if fehlt:                                                             # darf nie sein: Runde ohne Regel verloren -> rot, nichts schreiben
+            self.log(f"Gehirn: Journal würde {len(fehlt)} Runde(n) ohne Regel verlieren – nichts geschrieben.")
+            return "journal_verlust"
+        self.log(f"Gehirn: Journal {len(journal['runden'])} Runde(n) (vorher {len(vorher)}, aus Sicherung +{aus_sicherung}, "
+                 f"nach Regel > {JOURNAL_HALTE // TAG} Tage −{len(weg)}).")
         an, modus, grund = entscheid(p)                                       # GEHIRN-BESSER1: immer an, Prüfstein meldet nur
         if alt_meta.get("an") is False:
             self.log(f"Gehirn: Schalter wieder EIN (Entscheid Nutzer 05.12. 17:34: nie mehr automatisch aus) – {grund}.")
@@ -743,6 +770,7 @@ class Gehirn:
                 "items": len(items), "bytes": len(text.encode("utf-8")), "an": an, "modus": modus, "an_regel": AN_REGEL, "grund": grund,
                 "pruefung": p,
                 "journal_runden": sorted(int(s) for s in journal["runden"]),
+                "gedaechtnis": gedaechtnis, "journal_halte_tage": JOURNAL_HALTE // TAG,
                 "lernquellen": "eigene Scans (history) + AHledger aktuelle Tabelle + Verlauf 24 Std. (Stufe 3b, Entscheid 05.12. 19:03)"}
         entries = dict(vfiles)
         entries[PARAM] = self.api.blob(text.encode("utf-8"))
