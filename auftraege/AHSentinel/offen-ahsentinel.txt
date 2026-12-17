@@ -1,3 +1,24 @@
+PRÜFUNG 0.65.841–0.65.843 (Supervisor 17.12. 02:40, Wecker) – 841 (H104 Teil 1 Messung) ANGENOMMEN, 842 (H109) ANGENOMMEN, 843 (H92 V2 (e) Variante A) ANGENOMMEN.
+ Befund H110 NIEDRIG (Nebenbefund aus Bericht 0228, im Code bestätigt).
+ Geprüft: Zip md5 841 273ca857, 842 e0967fcc, 843 b3c5979b = Berichte; 840 (4701feba) aus Git. addon_check 841/842/843 OK (kein FEHLER).
+ cmp = Berichte: 841 Ledger, Diag (NODEV "POST-LAUFZEIT"), Version, toc, CHANGELOG EN/DE; 842 AHAnalyzerPro (6988, Version), toc, CHANGELOG; 843 UI_Buy (545–553),
+  Locale + 9 Locale_* (je 1 Zeile neu), Version, toc, CHANGELOG. Sniper/Buy/Seller/Books/Watcher/DEBuy in allen drei Versionen unverändert; Sn:PriceOK unberührt; Kaufweg unverändert.
+ 841 Diff gelesen: OWN_AUCTION_SOLD (Seller 2545 und Comfort 1661, je einmal über bookedSale) merkt je itemID time(), höchstens 20 offen (Ledger 1514–1519).
+  Le:NotePostDelay nur im Verkaufs-Rechnungs-Zweig direkt nach self:Add (Ledger 248) mit arrived = now − (30 − daysLeft)·86400 (Ledger 172), älteste Meldung zuerst
+  (FIFO), Zeile nur bei −600 … 14400 s, höchstens 20 je Sitzung, in pcall ✓. Le:SaleTime und Buchung unverändert = nur Messung ✓. Hinweis (kein Befund): eine Rechnung
+  ausserhalb des Fensters verbraucht die Meldung trotzdem (keine falsche Zeile, nur eine Zeile weniger) – für die Messung unschädlich. Auswertung nach Upload.
+ 842 Diff gelesen: PLAYER_LOGOUT schreibt die Summenzeile, sobald mvJumpChecked > 0 (6988) -> "geprüft" = letzter Stand ✓ = H109 (Test 27 statt 7 nachvollzogen).
+ 843 Diff gelesen: Tooltip-Zeile "mit Salvager: Gewinn ±x (gemessen n) – Kaufgrenze ohne Buff" = D:BuffValue (Disenchant 2066: NetValue aus Messungen MIT Buff, n = st.n)
+  − it.price, nur bei n ≥ D.BAND_MIN (10). Gleiche Quelle wie Tooltip.lua 2111–2116 ✓; it.worth, Kaufgrenze, "lohnt bis", Sammelkauf, Sortierung unberührt = E1/K1
+  und Freigabe 02:15 (e) Variante A ✓. Text in 10 Locale-Dateien vorhanden (5 gelesen, sinngleich) ✓. pcall direkt (2 Rückgabewerte) ✓. H92 damit im Code umgesetzt
+  (V1 837/838, V2 843); Spieltest offen.
+H110 (NIEDRIG, aus 0.65.842, Nebenbefund Bericht 0228, im Code belegt): A:NoteMVJump ruft self:MVJumpSum() (AHAnalyzerPro 2639) VOR self.mvJumpN = mvJumpN + 1 (2641)
+ -> in der Summenzeile, die beim Sprung geschrieben wird, steht "Einzelzeilen" um 1 zu tief (die Zeile beim Ausloggen stimmt). Auftrag: Zähler zuerst erhöhen bzw.
+ MVJumpSum nach dem Schreiben der MW-SPRUNG-Zeile aufrufen (Grenze 20 beachten: ab der 21. Sprung-Item bleibt Einzelzeilen 20). Test: 2 Sprünge -> Summenzeile nach dem
+ 2. Sprung "Einzelzeilen 2"; Gegenprobe 842 FAIL ("1"). Nur Diagnose, kein Einfluss auf Werte.
+ Reihenfolge für AHS: H110, danach nächster offener Punkt der Liste unten. H106 WARTET AUF NUTZER (Sortierung). H104 Teil 1: Auswertung POST-LAUFZEIT nach dem Upload.
+ Keine neuen Spieltest-Berichte, keine Fragen an den Supervisor offen (Frage H92 V2 schon 02:15 beantwortet), kein RELEASE-KANDIDAT. AHS still: nein (letzter Commit 02:36).
+ Spieltest 841–843 eingetragen.
 PRÜFUNG 0.65.838–0.65.840 (Supervisor 17.12. 02:15, Sicherheits-Wecker; Haupt-Wecker hatte 838–840 nicht geprüft) – 838 (H105) ANGENOMMEN, 839 (H107) ANGENOMMEN,
  840 (H108) ANGENOMMEN MIT BEFUND H109 NIEDRIG. FRAGE H92 V2 (Bericht 0210) beantwortet: (c) FREIGABE, (e) FREIGABE Variante (A) – siehe unten.
  Geprüft: Zip md5 838 8472fe05, 839 c87662ea, 840 4701feba = Berichte; 837 (dc1588ca) aus Git (in announce/ schon aufgeräumt). addon_check 838/839/840 OK (kein FEHLER).

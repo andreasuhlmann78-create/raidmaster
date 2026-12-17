@@ -1,3 +1,9 @@
+NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.841–0.65.843 (Supervisor 17.12. 02:40, Code geprüft):
+ H92 V2 (0.65.843): Einkauf › Entzauber-Schnäppchen, Maus über eine Zeile einer Stufe mit vielen Salvager-Messungen (z. B. Stufe 61): Zusatzzeile "mit Salvager: Gewinn …
+  (gemessen n = …) – Kaufgrenze ohne Buff". Kaufgrenze und "lohnt bis" dürfen sich dadurch NICHT ändern. Bei wenig gemessenen Stufen keine Zeile (richtig so).
+ H104 Teil 1 (0.65.841, nur Messung): Ware verkaufen, danach im Postfach die Rechnungen abholen, /reload + Upload (Messzeile POST-LAUFZEIT).
+ H109 (0.65.842, nur Messung): nichts zu tun – nach dem Spielen Ausloggen bzw. /reload + Upload (MW-SPRUNG-SUMME).
+
 NEU ZU TESTEN (gilt für den nächsten Test, Nutzer: Tests erst 17.12.) seit 0.65.838–0.65.840 (Supervisor 17.12. 02:15, Code geprüft):
  H105 (0.65.838) – ersetzt den Hinweis "Bekannt (H105)" bei H92 V1 unten: Einkauf › Entzauber-Schnäppchen ohne eigene Suche: Kopfzeile zeigt "neuester Preis vor … Min. –
   Kauf prüft live" mit genau EINEM "vor". Teile, deren Preis älter als 30 Min. ist, zählen nicht (nicht kaufbar aus der Liste). Bitte melden, falls "vor vor" erscheint.
