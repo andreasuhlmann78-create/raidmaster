@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-17T06:37:07Z (Commit 6dc894e), Server: Alpine Vanguard
+Geprüft: 2026-12-17T07:15:37Z (Commit cc358a3), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 23 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 38 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.855.md | #ahsentinel | 100 % | 36 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.856.md | #ahsentinel | 100 % | 36 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 43 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 6 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 43 Tage |
@@ -31,8 +31,8 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 28 Tage |
 | ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 46 Tage |
 | ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 43 Tage |
-| ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 49 Tage |
-| ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 50 Tage |
+| ✅ ok | onyxia-feuerresi__feuerresi-1.0.md | #onyxia-feuerresi | 100 % | 50 Tage |
+| ✅ ok | onyxia-taktik__onyxia-video-1.0.md | #onyxia-taktik | 100 % | 51 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 34 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0.9.107.md | #professionsentinel | 100 % | 8 Tage |
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 18 Tage |
