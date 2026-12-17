@@ -1,0 +1,35 @@
+AHSentinel – PLAN H85 SCHRITTE 1)+2) NEU (mit Korrekturen Supervisor 00:19 und Messzahlen) – zur Freigabe, noch KEIN Code
+Zeit 06:53 (Europe/Zurich, 2026-12-17). Grundlage Code 0.65.855, Upload Rechner 1 17.12. 05:01 (0.65.844, Messzeilen MW-SPRUNG / MW-SPRUNG-SUMME seit 831/835/840/844).
+
+MESSZAHLEN (Upload 05:01, ohne Entwicklermodus):
+ MW-SPRUNG-SUMME je Vollscan: 04:27 geprüft 7645, Sprung-Items 26, grösster Faktor 111,9 · 04:31 geprüft 7677, 42, 111,9 · 05:01 geprüft 7677, 35, 95,1.
+  -> 0,34–0,55 % der Items haben Marktwert > 3 × ungewichteter Median (bzw. < 1/3). Kleine Prüfläufe (29 bzw. 258 Items, Teil-Suchen) je 1 Sprung-Item.
+ 10 Einzelzeilen (04:31:40–41, die letzten 10 je Art): Faktoren 3,0 / 3,1 / 3,2 / 3,2 / 3,3 / 3,5 / 4,7 / 5,0 / 18,8 und einmal 0,3 (nach unten, Item 264085:
+  Marktwert 1288, Median 5025); Stunden-Werte je Item 3 bis 34. Die Fälle mit Faktor 95–112 stehen nicht in den 10 gezeigten Zeilen.
+ FALSCH-POSITIV: aus dem Upload NICHT bestimmbar – die Preisgeschichte (marketData) ist im Upload leer, und die Zeile sagt nicht, wo der Markt JETZT steht. Ein Sprung
+  kann echt sein (Preis wirklich gestiegen) oder ein Ausreisser (einzelner Händler, Runde 5 Fraktionsbanner). Darum Schritt 0 unten.
+
+KORREKTUREN (Supervisor 00:19) eingearbeitet:
+ (a) Referenz NUR aus eigenen Daten: ungewichteter Median der Stunden-Werte der 14 Tage (dieselbe Schleife wie A:OwnMarketValueRaw, Stunden-Bündelung G4), dazu als
+     zweite eigene Grösse der aktuelle eigene Scan-Preis (A:GetCurrent). KEIN AHledger, KEIN Gehirn-Wert (Freigabe 16.12. 07:42).
+ (b) A:GetMarketValue bleibt UNVERÄNDERT. Neu eine eigene Funktion A:MarketValueChecked(itemID) -> Wert, Grund. Nur ausgewählte ANZEIGE-/BEWERTUNGS-Aufrufer
+     bekommen sie (Liste beim Bau Zeile für Zeile im Bericht):
+     BEKOMMEN den geprüften Wert: Vermögen (Extras:InventoryValue, Extras.lua 362 -> Buchhaltung › Vermögen), Übersicht Warenwert (UI_Overview 122),
+      "Heute tun"/Herstellen-Empfehlung (Comfort 1153 und die Gewinnquelle der Zeile "Stelle %dx %s her" – welche Funktion, belege ich beim Bau; Verdacht: Comfort/
+      Crafting über A:RealValue), Tooltip-Zeile Marktwert und Markt-Detail (Tooltip 353, UI_MarketView 1517: Wert grau + "unplausibel (x-fach)").
+     BEKOMMEN IHN NICHT (Kaufweg/Verkauf/Messung unverändert): Sniper (ruft GetMarketValue nicht; Sn:PriceOK nur Max des Spielers), Einkauf (UI_Buy 1204, DEBuy/Judge),
+      Wächter (Watcher 561), Verkaufen/Seller (12 Stellen, A:GuardOwn), Disenchant 1409, Sync-Prüfung (Fremd 355, AHAnalyzerPro 3557), Gehirn/Lernen (Learn 416,
+      Param 479/501), API.lua 281 (Schnittstelle für andere Addons), Gebote (AHAnalyzerPro 1881), Preissturz/Mondpreis (2745, 3317, 4042).
+ (c) Regel mit den Zahlen oben, vorsichtig (lieber zu wenig ersetzen als falsch):
+     Ersetzen NUR wenn ALLE drei gelten: Marktwert > 3 × Median (bzw. < Median/3), Median aus ≥ 5 Stunden-Werten, UND der eigene aktuelle Scan-Preis liegt
+     ≤ 1,5 × Median (der Markt steht JETZT wieder beim Median -> der Marktwert ist der Ausreisser). Steht der aktuelle Preis selbst hoch (echter Sprung möglich):
+     NICHT ersetzen, nur markieren ("Sprung x-fach, unsicher") und keine Herstellen-Empfehlung auf diesem Wert (psychologie.md: keine Gier auf unsicherer Zahl).
+     Ersetzt wird durch den Median; im Vermögen grau mit "statt x".
+
+SCHRITT 0 (Messung vor der Wirkung, eigene Version, ohne Verhaltensänderung): MW-SPRUNG-Zeile um "jetzt <A:GetCurrent> (Faktor zum Median)" und die Einstufung
+ "würde ersetzen / nur markieren" ergänzen, MW-SPRUNG-SUMME um "würde ersetzen n, nur markieren m". Der nächste Upload zeigt dann die echte Quote; die Faktoren-Grenze
+ (3 / 1,5 / 5 Stunden-Werte) passe ich danach mit den Zahlen an, bevor 1)+2) wirken.
+TESTS (für 1+2): Nachbau Fraktionsbanner (10 Tage 0s80–1s40, dann 6 Stunden 49s05, aktueller Scan 1s35) -> Vermögen/Übersicht/Empfehlung mit Median, Tooltip grau;
+ echter Sprung (alle Stunden und der aktuelle Scan 4 Tage lang teurer) -> nicht ersetzt, nur markiert, keine Empfehlung; Sniper/Einkauf/Verkaufen/Wächter bekommen
+ denselben Wert wie vorher (Vergleich je Aufrufer); Gegenprobe 0.65.855. Leistung: Median und Einstufung aus derselben Schleife, Cache wie marketCache.
+Bitte um Freigabe für Schritt 0 (Messung) sofort und Schritte 1)+2) nach dem nächsten Upload.
