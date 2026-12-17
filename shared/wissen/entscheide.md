@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 12:35 Alle Projekte arbeiten weiter bis zum Wechsel an ihre Nachfolger am PC (Wecker bleiben aus; Übergabe über stand-aktuell.md).
+
 - 12:33 Alle Projekte: alle Routinen/Wecker, die auf dem Laptop laufen, sofort aus; heute Abend am PC neu aufsetzen, Projekte neu mit dem PC verbinden (Vorbereitung: nachricht-laptop-wecker-aus-2026-12-17.txt je Projekt).
 
 - 09:40 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Plan W4-BAU (Bericht 2026-12-16-0446) -> Stufe (1) AHS-Leser ohne Daten frei (Blizzard nur in A:MarketValueBlend unter AHledger/eigen alt, Kaufwege nie, 30-Tage-Grenze, keine Daten im Zip); (2) addon_check-Regel und (3) Daten-Datei (Discord-Projekt) nicht Teil, erst danach Data_W4.lua im Zip. F1–F4 = Risiko des Nutzers (16.12. 04:39).

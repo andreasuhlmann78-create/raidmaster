@@ -1,0 +1,15 @@
+BEFEHL DES NUTZERS AN ALLE PROJEKTE (17.12.2026 12:35, weitergegeben vom Supervisor) – ERGÄNZT nachricht-laptop-wecker-aus-2026-12-17.txt
+"Die Projekte können noch weiter arbeiten, bis zum Wechsel an ihre Nachfolger auf dem PC."
+
+DAS GILT AB JETZT (ersetzt Punkt 3 "nichts Neues mehr anfangen" der Nachricht von 12:33):
+ 1. WEITERARBEITEN wie bisher: offene Aufträge in eurer offen-*.txt der Reihe nach umsetzen, committen, pushen, nachprüfen. Kein Stillstand.
+ 2. Wecker bleiben aus: keine neuen Wecker auf dem Laptop stellen, ausgeschaltete NICHT wieder einschalten. Ihr arbeitet, solange eure Sitzung läuft.
+ 3. ÜBERGABE AN DEN NACHFOLGER AM PC vorbereiten: berichte/<Projekt>/stand-aktuell.md nach JEDEM erledigten Schritt ganz neu schreiben, so dass die neue
+    Sitzung am PC ohne Rückfrage weitermacht. Pflicht-Abschnitt "Übergabe an den Nachfolger am PC":
+    - Version und was gerade in Arbeit ist (Datei, Stand, nächster Handgriff)
+    - nächste Schritte in Reihenfolge
+    - welche Wecker der Nachfolger neu stellen muss (Name, Takt, genauer Text)
+    - welche Repos/Ordner er braucht
+    - offen beim Nutzer
+ 4. Halbfertiges nie ungepusht liegen lassen: lieber in kleinen Schritten pushen. Was nicht auf origin/main steht, ist für den Nachfolger verloren.
+ 5. Beim Wechsel: Die alte Sitzung hört auf, sobald der Nachfolger am PC gestartet ist (eine Sitzung je Addon). Der Nachfolger liest zuerst stand-aktuell.md und offen-*.txt.
