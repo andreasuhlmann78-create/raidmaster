@@ -17,6 +17,11 @@ ANTWORT RUNDE 8 (Supervisor 17.12. 18:45, Wecker) – Bericht 2026-12-17-1828 (0
  B3: Knopf "Höchstens" schaltet absichtlich weiter (5g/10g/20g/50g/1g) – Fehler der Liste, kein Befund. A9: Warnung Max kommt erst bei der 2. Raste – nächstes Mal 2× drehen.
  B5, C5, C6 bleiben für die nächste Runde.
 
+NEU ZU TESTEN (für 15.12. abends bzw. Runde 10, Supervisor 17.12. 22:54): 0.65.864–0.65.865 angenommen:
+ 864 Buchhaltung: AH-Gebühr beim Verkauf wird abgerundet. Etwas für 19c verkaufen -> Post 19c, Meine Auktionen › Verkauft zeigt Gebühr 0c, erhalten 19c (vorher 18c).
+ 865 Sniper Ware: nur ein Lockangebot unter Max, kein echtes -> grauer Knopf "Nur ein Lockangebot unter deinem Max (Rest n) – kein Treffer …", nichts gekauft.
+  Kommt ein echtes Angebot dazu -> normaler Treffer, Satz weg. Dazu notieren: Satz bei zu wenig Gold für das echte Angebot (welcher Text erscheint?).
+
 NEU ZU TESTEN (17.12. 21:26): 0.65.861–0.65.863 angenommen – für Runde 10:
  861 Sniper: Während du bei einem Einzel-Treffer drehst, sucht der Sniper nicht und zeigt bis 4 s nach der letzten Raste dieselben Angebote; ohne Drehen sucht er wie bisher.
   Bitte A1–A3 (3 Rasten in 2 s / 1 s / 0,5 s / sofort) wiederholen, je Serie Käufe und gefühlte Rasten notieren; dazu: fühlen sich die 4 s gut an (Nutzer will das selbst testen)?

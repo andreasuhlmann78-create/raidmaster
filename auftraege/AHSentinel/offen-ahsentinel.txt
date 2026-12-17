@@ -1,3 +1,29 @@
+PRÜFUNG 0.65.864–0.65.865 (Supervisor 17.12. 22:54, Wecker) – 864 (H125 (2) Gebühr beim Verkauf abgerundet) ANGENOMMEN, 865 (H113 (i) Grund "nur Lockangebot") ANGENOMMEN.
+ Kein Befund. H125 (2) und H113 (i) erledigt. Kaufweg unverändert, Sn:PriceOK unberührt.
+ Zips md5 b2474c61 / 0c764b63 ✓ (= Berichte), je 122 Dateien ✓. addon_check 865 OK. Lua-5.1-Syntax aller .lua 864/865 ✓. Code 865 = origin/main ahanalyzerpro
+  (cmp Sniper/Books/Buy/Seller/Watcher/Locale) ✓.
+ Datei-Abgleich (cmp) = Berichte ✓: 864 nur Books.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE; 865 Sniper.lua, 10 Locale-Dateien (1 Text), Version/toc/CHANGELOG.
+  Buy.lua, Seller.lua, Watcher.lua in beiden unverändert; Books.lua nur in 864, Sniper.lua nur in 865 ✓.
+ 864 Diff Books.lua 449–453 (BK:PendingSale): g = floor(Brutto), net = g − floor(g × A:CutPct()) – gleiche Regel wie Se:Proceeds (Seller 1346) und A:ForeverAuctionFee
+  (4644); passt zu wirtschaft-forever.md Z. 45 ("Gebühr wird ABGERUNDET", 6279 -> 313) und buchhaltung.md (rev = Netto) ✓. Neutral-AH 15 % über CutPct mit erfasst ✓.
+  Aufrufer (Books 4463 Verkauf bemerkt, 4478 Mail) unverändert; alte Buchungen bleiben ✓.
+  Nachgerechnet (lua 5.1): floor(x×0,05) und floor(x×0,15) = Ganzzahl-Rechnung für ALLE x 0–5 000 000, 0 Abweichungen ✓. 19 -> 19 (alt 18), 47 -> 45, 6279 -> 5966
+  (alt 5965), 10832 -> 10291 (alt 10290), 8214 -> 7804 (alt 7803); s80: alt 10290 + 7803 = 18093, neu 10291 + 7804 = 18095 ✓ – Teständerung begründet.
+ 865 Diff Sniper.lua Zeile für Zeile: PlanNext 4052–4060 – Rückgabe und Regel unverändert (realQty = 0 -> nil), nur baitOnly gemerkt bzw. gelöscht ✓.
+  Sn:BaitOnly 3104–3110 mit Zeitlimit 10 s (BAIT_ONLY_S) – keine Sperre, nur Text ✓. HitDiag 3113 nur Diag-Text; NoHitTip 1211 nur nach den Prüfungen "kein Ziel"/"Sniper aus" ✓.
+  Schreibstellen baitOnly nur PlanNext, Leser nur HitDiag/NoHitTip ✓. Locale: 1 Text in 10 Dateien, je ein %d in Schlüssel und Wert ✓.
+ Tests unabhängig nachgefahren (lua5.1, Test-Stand origin/main): s864_gebuehr_abgerundet 864/865 PASS, 863 FAIL 3 ✓; s80_sold_total 864 PASS, 863 FAIL ✓;
+  s865_nur_lockangebot 865 PASS, 864 FAIL 3 ✓; s9_bait_sniper 863–865 PASS. Sniper-Satz (listen/sniper-satz.txt) auf 865: 261/261 PASS. Buchhaltung/Verkauf/Kauf
+  (sold/ledger/books/gebuehr/sale/_buy_) auf 865: 46/46 PASS.
+ Hinweise (kein Befund): (1) NoHitTip fragt BaitOnly() ohne Ziel – nach Entfernen des Ziels steht der Satz höchstens 10 s weiter. (2) Gibt es echte Angebote unter Max,
+  die nur wegen Gold/Budget nicht passen (Status "zu wenig Gold"/"über Budget"), plus ein Lockangebot, zeigt der Knopf "Nur ein Lockangebot …" statt des Geld-Grunds
+  (vorher ebenso unpassend "Kein Angebot unter deinem Max"). Im Spieltest beobachten; bei Bedarf eigener Auftrag.
+ Qualität (20:52): weitere "+0,5"-Rundungen offen genannt statt still mitgeändert, kleinster Diff, Gegenproben – gut. Spieler-Notizen 864/865 EN/DE sinngleich, ohne Nummern ✓.
+ H128 (a) Ursachen-Bericht 21:32 gelesen: Characters.lua 420/423 bestätigt (BAG_UPDATE setzt nur bagsDirty, Bank nur bei PLAYERBANKSLOTS_CHANGED neu) ✓.
+  Vorschlag (b1)–(b3) passt zu den Aufträgen – bauen wie vorgeschlagen; Auflage: Behälter-Nummern der Bank aus BANK_CONTAINER/NUM_BAG_SLOTS/NUM_BANKBAGSLOTS, nicht fest.
+  H128 (c) Rückbuchung wartet weiter auf den Nutzer.
+ Spieltest: 864/865 eingetragen (Runde 10). Keine neuen Spieltest-Berichte. AHS still: nein (letzter Commit 22:34).
+
 PRÜFUNG 0.65.861–0.65.863 (Supervisor 17.12. 21:26, Sicherheits-Wecker) – 861 (H122 (c) Such-Pause beim Drehen, Entscheid Nutzer) ANGENOMMEN MIT BEFUND H131 (NIEDRIG),
  862 (H123) ANGENOMMEN, 863 (H124) ANGENOMMEN. H123 und H124 erledigt. Kaufweg unverändert.
  Zips md5 afc154df / 52047625 / 6fbef5e4 ✓ (= Berichte), je 122 Dateien ✓; 860 aus der Git-Geschichte (md5 4662679f ✓). addon_check 863 OK (861/862 nur "niedriger als 863",
