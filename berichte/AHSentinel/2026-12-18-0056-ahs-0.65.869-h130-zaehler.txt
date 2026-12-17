@@ -1,0 +1,18 @@
+AHSentinel 0.65.869 – H130 TREFFER-ZÄHLER SINKT NIE + MESSUNG CHAT/ZÄHLER – umgesetzt, zur Prüfung
+Zeit 00:54 (Europe/Zurich, 2026-12-18). Auf 0.65.868 aufgebaut. Zip md5 5ebe523d. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 868: Sniper.lua, TestRoutine.lua (T1047), Diag.lua (Art SNIPER-CHAT in NODEV), AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE. Kaufweg unverändert.
+WAS "TREFFER" ZÄHLT (belegt, Code 868): st.hits +1 nur in Sn:HitNew (3141–3150), aufgerufen aus MeterHit (Ziel vorne) und HitCount (Ziel nicht vorne) – je Angebot einmal
+ (Kennung HitFingerprint; Ware: gleiche/höhere Preisstufe = derselbe Treffer, H66; tieferer Preis = +1 "tieferer Preis"; "wieder da" mit gleicher Kennung = kein +1, H113 b).
+ SINKEN: nur in Sn:ForgetTarget 513–520 (Ziel gelöscht: offener Treffer "zurückgenommen", st.hits − 1) – das ist 51 -> 50 aus Runde 8 A5 / Runde 9 S7.
+ÄNDERUNG (a) Sn:ForgetTarget 513–528: kein st.hits − 1 mehr. Offener Treffer des gelöschten Ziels bekommt seinen Ausgang wie Sn:HitGone (3135) bzw. MeterEnd (3269):
+ Rasten (ep.presses + ep.prevPresses bzw. hs.presses) > 0 -> "verpasst", sonst "ohne Raste". "offen" bleibt richtig (Summe geht auf), Zähler sinkt nie.
+ T1047 (AHS-SN-DEL1 a, Testroutine) prüfte genau das alte Verhalten ("Treffer heute 1 -> 0"): jetzt Soll "1 -> 1 · ohne Raste +1" (sonst unverändert).
+ÄNDERUNG (b) Messung: je Chat-Zeile "Treffer" (Sn:Alert 2484) eine Zeile SNIPER-CHAT (auch ohne Entwicklermodus): Ziel, Kennung, Stückpreis, Tageszähler, Treffer des Ziels –
+ im nächsten Bild geschrieben (Alert läuft in FinishSearch VOR dem Zählen; so steht der Stand nach diesem Treffer da). Damit ist im nächsten Upload je Chat-Zeile belegbar,
+ ob sie gezählt wurde (Chat ≥ 5 gegen +4). Ursache dafür noch NICHT belegt (Verdacht, zu messen): Chat-Merker (printedAt/printedUnit) und Zähler (hitSeen) werden an
+ verschiedenen Stellen geleert (H113 b leert printedUnit bei "weg", 2887; ForgetPrinted nach Kauf). "Chat und Zähler aus derselben Stelle" baue ich erst nach diesem Beleg.
+ Verdacht Dauer-Vorgabe Leinenstoff 24 Std.: noch nicht untersucht (nächster Schritt).
+TESTS: s869_treffer_sinkt_nie (Treffer offen, Ziel entfernt -> Treffer 1 bleibt, ohne Raste +1, offen 0; SNIPER-CHAT "Zähler heute 1 · Treffer des Ziels 1"): 869 PASS
+ (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 868 FAIL 3. Sniper-Satz 869: 261/262 – s42_testroutine_auto rot wegen T1047 (alter Sollwert), nach Anpassung PASS
+ (868 PASS, 869 vor Anpassung FAIL, danach PASS). s349_sncnt1_zaehler ("nach dem Löschen 0 offen") PASS.
+NÄCHSTE: H130 Rest (Chat = Zähler, nach Upload-Beleg; Dauer-Vorgabe 24 Std.), H127; H131 mit nächster TURN_HOLD_S-Änderung.
