@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 18:27 WoW-MCP-Werkzeuge: nur Hated WoW MCP (Addon-Entwicklung) heute Abend am PC testen (Code vorher geprüft). Preis-Dienste (Forever AH, Umbral, wow-ah-mcp), Spieldaten- und Charakter-Werkzeuge NICHT verwenden.
+
 - 12:35 Alle Projekte arbeiten weiter bis zum Wechsel an ihre Nachfolger am PC (Wecker bleiben aus; Übergabe über stand-aktuell.md).
 
 - 12:33 Alle Projekte: alle Routinen/Wecker, die auf dem Laptop laufen, sofort aus; heute Abend am PC neu aufsetzen, Projekte neu mit dem PC verbinden (Vorbereitung: nachricht-laptop-wecker-aus-2026-12-17.txt je Projekt).
