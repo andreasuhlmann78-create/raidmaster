@@ -1,0 +1,6 @@
+AHSentinel 0.65.844 – H110 SUMMENZEILE "EINZELZEILEN" RICHTIG – umgesetzt, zur Prüfung
+Zeit 02:48 (Europe/Zurich, 2026-12-17). Auf 0.65.843 aufgebaut. Zip md5 42286aeb. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 843: AHAnalyzerPro.lua (A:NoteMVJump: erst Einzelzeile + Zähler, dann MVJumpSum; Grenze 20 bleibt; Version), toc, CHANGELOG EN/DE.
+TESTS: s844_summe_einzelzeilen (2 Sprünge, zweiter nach 31 s -> "Einzelzeilen 2") 844 PASS, Gegenprobe 843 FAIL ("Einzelzeilen 1"). 12 Sprachen 12/12.
+ smoke_all + s42 + s511 a/b + s831/s835/s840 (2)/s842/s844 + tt685: 176/176 BESTANDEN.
+Nächster offener Punkt: alle übrigen warten auf Upload (H85 1+2, H89 (3), H94, H95, H104 Auswertung, H88 a/b) bzw. Nutzer (H106).
