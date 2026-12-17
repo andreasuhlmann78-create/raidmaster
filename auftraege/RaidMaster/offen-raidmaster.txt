@@ -1,3 +1,20 @@
+GEHIRN-GEDAECHTNIS1 (HOCH, Nutzer 17.12. 04:53: "das Gehirn soll den letzten Stand zurück erhalten, damit das nicht verloren ist") – GEHIRN VERLIERT SEIN JOURNAL:
+ Belegt (Supervisor 04:55): Zweig "verlauf" des Daten-Repos besteht je Lauf aus EINEM Commit ohne Vorgänger (rev-list --count = 1; Commit "Gehirn: Parameter (ohne Vorgänger)").
+ gehirn-journal.json.gz: Stand 08.12. 18:17 = 13 Runden (älteste 05.12. 08:09), Stand 17.12. 04:40 = nur 4 Runden (älteste 13.12. 17:38). gehirn.json pruefung.faelle 08.12. 622,
+ heute 136 – die gereiften Vorhersagen 05.–13.12. sind weg, das Gehirn lernt mit viel weniger Fällen (k/h-Wahl unsicherer).
+ SICHERUNG (Supervisor): der Stand 08.12. (Commit dc3c49b9, 13 Runden) liegt jetzt im Zweig "sicherung-gehirn-2026-12-08" des Daten-Repos (nur gesichert, nichts geändert).
+ Auftrag: (1) Ursache belegen: wo/warum wird das Journal gekürzt bzw. neu begonnen (Kappung, Grössenregel, Neuanlage bei "ohne Vorgänger", Fehler beim Lesen des alten Journals?).
+ (2) Letzten Stand zurückholen: Runden aus der Sicherung (05.–08.12.) und dem heutigen Journal (13.–17.12.) ohne Doppelte zusammenführen (Schlüssel = Rundenzeit), Regeln
+ "nur Stände ≤ Vorhersagezeit" unverändert; danach gehirn.json pruefung.faelle ≥ 622 + neue. Gibt es Runden 08.–13.12. noch irgendwo (andere Zweige, Läufe, Artefakte): mitnehmen,
+ sonst als Lücke melden. (3) Künftig nie mehr Runden verlieren: Journal wird nur ergänzt; gekürzt höchstens nach fester, dokumentierter Regel (Alter/Grösse) mit Zahl im Protokoll;
+ Lauf rot, wenn das neue Journal weniger Runden hat als das alte ohne diese Regel. (4) Test (Nachbau mit beiden Journalen) + Gegenprobe. Bericht in berichte/RaidMaster/.
+ Nichts im Daten-Repo löschen; der Sicherungszweig bleibt.
+WAECHTER-STILL1 (MITTEL, Nutzer 17.12. 04:53, nur prüfen/messen) WÄCHTER-TRAINING STEHT STILL: waechter_training.json (17.12. 02:39): kennzahlen_verlauf der letzten 10 Läufe
+ anteil_ja 0,7212 -> 0,7222, je_gold 0,3172 unverändert, uebernommen nie (erste_uebernahme null), Grund "Gewinn je Gold nicht ≥ 0.2 Punkte besser". Daten: 7614 Items, lern 381761
+ (davon unbekannt 298300), pruef 79249 (unbekannt 34424), echte Käufe 2847; pruefmenge von/bis 29.11.–03.12. (Teil 2, Version 1) – Verdacht, zu messen: feste, alte Prüfmenge und
+ kein neuer Lernstoff -> immer dasselbe Ergebnis. Auftrag: belegen, ob neue Daten überhaupt einfliessen (Zahlen je Lauf), ob die Prüfmenge mitwandern soll, und ob die Schwelle
+ (0,2 Punkte) bei dieser Datenlage je erreichbar ist. Vorschlag mit Begründung als Bericht; nichts im Spiel ändern ohne Abnahme.
+
 PRÜFUNG AHL-MAIL1 + AHL-STALL1 (Supervisor 17.12. 04:50) – ANGENOMMEN. Diff fremd.py/gehirn.py/maerkte.py/zentral.py gelesen (≥ 9 Felder, jedes Zahl oder leer, erste 9
  gelesen; neun_felder für geteilte/abgelegte Tabellen; Gehirn legt Abgelaufenes nicht ab). Cherry-pick -x auf main: b87e4e8e (AHL-MAIL1), d77e7444 (AHL-STALL1); Suite
  782 bestanden; Gegenprobe "!= 9" -> test_ahl_stall 4 rot. Pin ahledger.yml (goldsentinel-ahledger) auf d77e7444, Rückweg 2457787a. Probe-Lauf 49969399342 (03:39 UTC):

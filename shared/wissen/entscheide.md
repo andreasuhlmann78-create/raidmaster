@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 17.12.2026
 
+- 04:53 Gehirn: "das Gehirn soll den letzten Stand zurück erhalten, damit das nicht verloren ist" -> GEHIRN-GEDAECHTNIS1 (RaidMaster); Wächter-Training-Stillstand prüfen -> WAECHTER-STILL1.
+
 - 02:15 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): Frage AHS H92 V2 (Bericht 0210) -> (c) keine weitere Live-Prüfung nötig (DB:Next prüft vor jedem Kauf live); (e) Variante (A): Salvager nur als Zusatzangabe, Kaufgrenze ohne Buff (E1/K1 14.12. gelten; korrigiert Auflage (4) vom 00:19). Einzelheiten: offen-ahsentinel.txt oben.
 - 00:40 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS Plan H94 (Bericht 0020, Sniper-Fingerabdruck Restlücken) frei, Umsetzung erst nach den Messdaten H89 (3); Kaufweg unverändert, a2 verzögert nur Chat/Zähler. Einzelheiten offen-ahsentinel.txt.
 - 00:19 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS Plan H92 (Bericht 0003) frei – Entzauber-Schnäppchen im Einkauf sofort aus dem Vollscan (gleiche Funktion wie Markt › Entzaubern, ohne AHledger); Kauf nur nach Live-Suche, PriceOK/Max/Budget unverändert. Plan H85 (Bericht 0014): nur Schritt 3 (Messung MW-SPRUNG) frei; 1)+2) neuer Plan mit Messzahlen, Referenz nur eigene Daten. Auflagen in offen-ahsentinel.txt oben.
