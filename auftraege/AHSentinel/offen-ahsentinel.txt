@@ -1,3 +1,37 @@
+PRÜFUNG 0.65.877 (Supervisor 18.12. 08:42, Wecker) – 877 (H106 Entzauber-Schnäppchen: jedes Teil mit Gewinn > 0, Budget-Knopf weg) ANGENOMMEN MIT BEFUND H137 (NIEDRIG).
+ Zip md5 d8e932e7 ✓ (= Bericht 0816), 122 Dateien ✓. addon_check OK, Lua-Syntax mit lupa ✓.
+ Datei-Abgleich (diff -rq) 876->877 = Bericht ✓: DEBuy.lua, UI_Buy.lua, TestRoutine.lua, 10 Locale-Dateien (3 neue Texte je Datei, deDE = Schlüssel), AHAnalyzerPro.lua
+  (Version), toc, CHANGELOG EN/DE. Buy.lua, Sniper.lua, Seller.lua, Books.lua, Watcher.lua unverändert -> Kaufweg unverändert, Sn:PriceOK unberührt.
+ DEBuy.lua Diff Zeile für Zeile gelesen:
+  - Judge (113–137) plain: Gewinn = floor(DealValue − Preis + 0,5), ok = Gewinn > 0 = dieselbe Zahl wie Spalte "Gewinn" (Candidates 220) ✓. Ohne Netto-Wert / Weg
+    Entzaubern aus -> "novalue" (T503) ✓. Wächter (nosort) ruft ohne plain -> weiter "Lohnt bis" ✓.
+  - Candidates 203/213–214: worth aus Judge übernommen, kein zweites DealValue ✓. Sortierung 229–233 weiter nach Gewinn je Stück (gain) = Entscheid 04:30 (2) ✓.
+    %-Spalte bleibt (gainPct) = Entscheid ✓. Zählung ok/pending/noValue/over: Summe unverändert, "over" heisst jetzt "ohne Gewinn" (253) ✓.
+  - AffordFilter 269–272: keine Obergrenze, lastOver 0 -> UI_Buy 625 ("Höchstens"-Text) wird nie mehr erreicht ✓. Next 377–380: kein MaxGold-Stopp = Entscheid 04:31 ✓.
+  - Preisprüfung vor dem Kauf (Entscheid 04:33) BLEIBT: 403 Angebot weg oder l.buyout > top.price -> übersprungen; 408 Judge(plain) auf l.buyout ✓; Kauf nur über B:BuyItem(l) ✓.
+  - MaxGold wirkt nur noch verborgen in der Mengenplanung 192–196 (lastPlanned -> "Lohnt bis"); die Listen-Regel (DealValue) hängt nicht daran ✓ (kein Befund).
+ Aufrufer selbst gesucht (Regel 2, im Bericht fehlend): Judge nur DEBuy 203/408 (Sync.lua S:Judge ist eine andere Funktion), AffordFilter nur UI_Buy 485, CycleMax nur
+  der alte Knopf (jetzt leer), MaxGold DEBuy 106/194 ✓.
+ UI_Buy 495–504/576: Knopf verborgen, kein SetText mehr, Rendite-Knopf links, Tooltip-Zeile neu (EN sinngleich) ✓. CHANGELOG 877 EN/DE sinngleich ✓.
+ Lesart des Berichts (Wortlaut 04:30–04:33) GEPRÜFT gegen entscheide.md und den Eintrag "ENTSCHEID NUTZER 18.12. 04:30" unten: passt (Gewinn > 0 wie angezeigt,
+  kein Filter %, kein Budget-Knopf, Preisprüfung bleibt, Sortierung Gewinn je Stück, %-Spalte bleibt).
+
+H137 (NIEDRIG, aus 0.65.877, im Code belegt) KAUF-MELDUNG NENNT NOCH "KAUFGRENZE": DEBuy.lua 434–435 schreibt "Kauf gesendet: … (erwartet +x = Wert y − Preis;
+ Kaufgrenze %s)" mit value = "Lohnt bis". Seit 877 kauft "Nächstes kaufen" aber bis Gewinn > 0, nicht bis "Lohnt bis": Liegt "Lohnt bis" unter dem Preis, steht z. B.
+ "für 5s … Kaufgrenze 4s"; fehlt "Lohnt bis" (Judge plain setzt value = 0, Zeile 122), steht "Kaufgrenze 0c". Kauf selbst richtig, nur der Text führt in die Irre
+ (psychologie.md: keine widersprüchliche Zahl). Auftrag: in der Kauf-Meldung der Entzauber-Liste "; Kaufgrenze %s" weglassen (oder nur zeigen, wenn value > 0 und
+ >= Preis). Test: Teil mit Lohnt bis < Preis und Gewinn > 0 -> Meldung ohne "Kaufgrenze"; Gegenprobe 877 rot. Mit der nächsten Version, keine eigene Version nötig.
+
+FREIGABE SUPERVISOR 18.12. 08:42 (Frage Bericht 0830 Punkt 3, doppelt geprüft: H131-Text oben + Bericht + entscheide.md 14.12. 20:52 Regel 1/6):
+ H131 NICHT allein als 0.65.878 veröffentlichen – wie beauftragt zusammen mit der Wert-Änderung TURN_HOLD_S nach dem Test des Nutzers (heute Abend). Begründung: solange
+ der Wert 4 s ist, stimmt der feste Text; eine Version nur dafür ändert Sniper.lua (Kern-Datei -> voller Lauf) ohne Nutzen ("lieber eine Version weniger").
+ Bis dahin für AHS: H137 kann mit H131 oder der nächsten Version mitgehen; sonst Wecker weiter, Upload/Nutzer abwarten (H130 Rest, H122 (c), H126 (b)).
+
+WARTET AUF NUTZER (Supervisor 18.12. 08:42) – zu H106/877, nicht eilig, am Abend fragen:
+ (1) Rendite-Knopf ("Rendite ab x %") bleibt in Einkauf › Entzauber-Schnäppchen sichtbar, gilt dort aber nicht mehr (nur für "Lohnt bis" in Markt/Tooltip/Flippen und den
+     Wächter). Soll er dort auch weg (verschoben z. B. nach Einstellungen)? (2) Die Liste nimmt jetzt jedes Teil mit 1c Gewinn ohne Mengen-Abschlag (viele Käufe
+     drücken den Materialpreis) – so gewollt? Verdacht, zu messen: Erlös der nächsten Entzauber-Runde gegen "erwartet".
+
 PRÜFUNG 0.65.876 (Supervisor 18.12. 07:15, Sicherheits-Wecker) – 876 (H136 "Kauf-Schritte" statt "Käufe", nur Messung) ANGENOMMEN. Kein Befund. H136 erledigt.
  Zip md5 5865d271 ✓ (= Bericht 0639), 122 Dateien ✓. addon_check OK, Lua-Syntax mit lupa ✓. Sniper.lua und AHAnalyzerPro.lua = Code-Repo origin/main ✓.
  Datei-Abgleich (diff -rq) 875->876 = Bericht ✓: nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Buy.lua, Seller.lua, Books.lua, Watcher.lua unverändert;

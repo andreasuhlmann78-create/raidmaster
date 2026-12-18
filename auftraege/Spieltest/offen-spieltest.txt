@@ -23,6 +23,11 @@ ANTWORT RUNDE 8 (Supervisor 17.12. 18:45, Wecker) – Bericht 2026-12-17-1828 (0
  B3: Knopf "Höchstens" schaltet absichtlich weiter (5g/10g/20g/50g/1g) – Fehler der Liste, kein Befund. A9: Warnung Max kommt erst bei der 2. Raste – nächstes Mal 2× drehen.
  B5, C5, C6 bleiben für die nächste Runde.
 
+NEU ZU TESTEN (Runde 11, Supervisor 18.12. 08:42): 0.65.877 angenommen:
+ 877 Einkauf › Entzauber-Schnäppchen: Liste zeigt jedes Teil mit Gewinn > 0 (auch +1c), kein Teil mit 0c/Verlust; Knopf "Höchstens" ist weg, "Nächstes kaufen" stoppt
+  nicht mehr an einer Gold-Grenze. Prüfen: Teil kaufen -> Preis im Chat = angezeigter Preis (Preisprüfung bleibt), Gold vor/nach notieren. Leere Liste -> Text "… ohne Gewinn".
+  Bitte notieren, was in der Kauf-Meldung bei "Kaufgrenze" steht (H137).
+
 NEU ZU TESTEN (Runde 11, Supervisor 18.12. 07:15): 0.65.876 angenommen:
  876 nur Diagnose: Upload-Zeilen SNIPER-KAUF/SNIPER-RASTEN heissen jetzt "Kauf-Schritte m (gesendet a, bestätigt b), ohne Kauf k" (m = a + b, Summe m + k = Rasten).
   Ware ohne Vorab-Reservierung: 1 Kauf = gesendet 1 + bestätigt 1; Einzelangebot: 1 Kauf = gesendet 1.
