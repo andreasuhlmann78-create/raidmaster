@@ -63,3 +63,21 @@ hängt? Wächter wieder aus.
 == Gold ==
 181g73s99 − 1c (Einstellgebühr Leinenhose 5c) − 45c (3 Leinenstoff) = 181g73s53, gemessen 00:42:04 181g73s53 – stimmt.
 (+5c aus dem Verkauf der Leinenhose kommt per Post.)
+
+== Nachtrag R11-8: "zu teuer" und Abbrechen mit 1 Leinengürtel (Freigabe Nutzer 00:45 "kannst du machen") ==
+Hinweis: In "Einstellen" war nach dem Neustart des Fensters noch die Einfache Leinenhose mit 5c vorgewählt (Preisfeld behält den
+letzten Preis des Items) – vor dem nächsten Klick auf Leinengürtel gewechselt. Verdacht NIEDRIG: alter Fehlpreis bleibt stehen.
+Leinengürtel Preis prüfen: 54 Angebote, 10 eigene, Vorschlag 24c, Mindestpreis 30c ("Verkauf zurzeit mit Verlust … warten oder Händler").
+R11-B6 MITTEL: Preis 5s (= 23-fach Marktwert 22c, 21-fach günstigstes 24c): KEIN Hinweis "zu teuer" (Regel PriceTooHigh erst ab 100-fach;
+  OverRule 1,5-fach nur im Warnschutz-Dialog, den es seit V1 nicht mehr gibt). Fenster zeigt nur "dein Preis 5s, Vorschlag 24c" und
+  "Verkaufschance 47 % (lernt noch) · ca. 18 Std." – unplausibel bei 23-fachem Preis; "Gewinn erwartet +4s51".
+  00:46:04 eingestellt, "Eingestellt: 1x Leinengürtel für 5s/Stück (Einstellgebühr 1c)", Gold 1817353 -> 1817352 (−1c) stimmt.
+R11-B7 MITTEL: Meine Auktionen Kopf "15 aktiv (Wert 15s36) | 0 unterboten" – gleichzeitig Spalte "Billiger": 5s-Gürtel "44 Stück billiger",
+  4 Leinenhosen "1 Stück billiger". Knopf "Nächste unterbotene abbrechen" grau. Zähler "unterboten" falsch (oder Regel nicht erklärt).
+  Wert 15s36 = 5s + 4 x 1s99 + 10 x 24c – stimmt.
+Abbrechen über X der Zeile (Tooltip "Auktion abbrechen (Einstellgebühr ist verloren)") 00:46:2x: Chat "Auktion abgebrochen.",
+  "Abgebrochen: 1x Leinengürtel (Erstattung wird gemessen)". Gold 00:46:47 1817352 (unverändert, Gebühr verloren) – stimmt.
+  Buchhaltung: 00:46 Einstellgebühr −1c; Gewinn 267g96s47 -> 267g96s46, Gebühren 1g40s98 -> 1g40s99 – stimmt.
+Nicht getestet: "Neu einstellen (0)" (nichts abgelaufen), "Serie: alle mit Preis (5)" (würde 5 Waren des Nutzers einstellen – nur nach
+  eigener Freigabe des Nutzers je Ware).
+Gold Ende 181g73s52.
