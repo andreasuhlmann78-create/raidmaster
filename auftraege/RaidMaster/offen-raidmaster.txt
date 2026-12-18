@@ -1,16 +1,18 @@
 AUFTRAG FOREVER-PREIS1 (Supervisor 18.12. 23:24, HOCH, erst PLAN als Bericht, Supervisor gibt frei) – eigene Preistabelle aus den Blizzard-Daten
 Ziel: aus den stündlichen Forever-Ständen (Bot forever_ah.py, EU) eine Preistabelle je Haus bauen, die dieselben Felder liefert wie die heutige
 Zentral-Tabelle (Marktpreis, günstigster Preis, Menge, Angebote, Absatz-Schätzung je Item), zentral und automatisch wie der Stundenlauf.
-STUFE 1 (dieser Auftrag): PARALLEL-LAUF, nichts wird verwendet.
+STUFE 1 (dieser Auftrag): BAUEN + EINMALIGER ABGLEICH (KEIN wochenlanger Parallel-Lauf – Rohdaten = dieselben Blizzard-Stände wie die Zentral-Tabelle).
+  Danach direkt Stufe 2 (Uploader -> AHSentinel, Zentral-Tabelle nur noch Rückfall), sobald der Abgleich ohne Befund ist.
 - Wer: RaidMaster (zentrale Abläufe) in Abstimmung mit Discord (Bot-Server). Wo gerechnet wird (Bot-Server oder Job im PRIVATEN Daten-Repo),
   schlägt der Plan vor – mit Begründung (Schlüssel bleiben auf dem Server bzw. als Secret, nie im Repo).
 - Ablage: nur die NEUESTE Tabelle je Haus im PRIVATEN Repo goldsentinel-ahledger, eigener Zweig "forever" (nie main, nie öffentlich),
   dazu höchstens 30 Tage Tageswerte (Blizzard-Bedingung 2.18: alles Ältere löschen, im Lauf geprüft). Quelle in jeder Datei: "Daten: Blizzard Entertainment".
 - Absatz-Schätzung: aus verschwundenen Angeboten zwischen zwei Ständen (je Item Menge/Std.), Abbrüche und Ablauf (Laufzeit-Klasse) so weit
   belegbar herausrechnen; Methode im Plan beschreiben, als "Schätzung" kennzeichnen.
-- Vergleich: täglich je Item eigene Werte gegen die bestehende Zentral-Tabelle (gleiches Haus): Abweichung Median/Min/Menge/Absatz in %,
-  Verteilung und Ausreisser – als Datei im selben privaten Zweig. Der Supervisor wertet aus.
-- Nichts davon an Uploader, AHSentinel, Gehirn, Gilde, Discord oder ein Zip, bis der Supervisor Stufe 2 freigibt.
+- Abgleich EINMAL auf demselben Blizzard-Stand (gleiche Stunde, gleiches Haus): je Item Abweichung Median/Min/Menge/Absatz in %, Verteilung und
+  Ausreisser – als Datei im selben privaten Zweig. Zweck: Rechenfehler finden (Rundung, Stückpreis vs. Stapel, Median-Art), nicht die Quelle bewerten.
+  Der Supervisor wertet sofort aus.
+- Bis zur Freigabe nach dem Abgleich nichts an Uploader/AHSentinel/Gehirn/Gilde/Discord. In ein Zip für alle Spieler NIE ohne neue Freigabe.
 - Leistung/Platz: Rechnen in Portionen, Speicher messen; Grösse je Tag im Bericht. Fehler-Wächter wie beim Stundenlauf (3er-Serie -> 1 Meldung).
 
 BEFUND BOT-TESTS-ROT (MITTEL, Supervisor 18.12. 18.12. 05:40, Nutzer bekam Fail-Mail 05:40) – Workflow "Bot-Tests" ist seit 17.12. 03:38 UTC bei JEDEM Push rot (6 Läufe).
