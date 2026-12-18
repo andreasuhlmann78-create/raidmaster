@@ -36,6 +36,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    From 2.3.45 the uploader shows until when the data repo key is valid (status line and Daten-Verbindung-testen.bat) and warns
    30 and 7 days before it expires. Create a new key on github.com and enter it with Schluessel-tauschen.bat: the old key is only
    replaced after the new one has been checked (access, private, write) – otherwise nothing changes.
+   From 2.3.46 the uploader also reads the new AHledger table format (two more fields per line since 14 Dec 2026) and shares it
+   as before; a fetch that fails is noted with its reason in the data repo (never content or keys).
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -259,7 +260,8 @@ class Tauschen(Netz):
 class Uploader(unittest.TestCase):
     def test_version_bat_und_aufruf(self):
         src = open(os.path.join(HERE, "uploader.py"), encoding="utf-8").read()
-        self.assertIn('VERSION = "2.3.45"', src)
+        v = re.search(r'^VERSION = "(\d+)\.(\d+)\.(\d+)"$', src, re.M)       # ab 2.3.45 (2.3.46: AHL-STALL1 11 Felder)
+        self.assertGreaterEqual(tuple(int(x) for x in v.groups()), (2, 3, 45))
         self.assertIn('if "--schluessel-tauschen" in sys.argv:', src)
         self.assertIn("daten.schluessel_tauschen(HERE)", src)
         self.assertIn("deliverer.ablauf_pruefen(time.time())", src)
