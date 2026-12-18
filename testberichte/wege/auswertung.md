@@ -230,7 +230,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 1216, Knoten 1422, zusammenhängende Teile 19
+- Wegstücke 1217, Knoten 1422, zusammenhängende Teile 19
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1144 Knoten, Bereich 24–82 / 37–84
   - Teil 2: 99 Knoten, Bereich 28–48 / 43–53
@@ -462,7 +462,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2598, Knoten 1048, zusammenhängende Teile 4
+- Wegstücke 2599, Knoten 1048, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
