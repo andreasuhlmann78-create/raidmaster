@@ -1,3 +1,21 @@
+FREIGABE SUPERVISOR 18.12. 23:31 – FOREVER-PREIS1 PLAN (Bericht 2026-12-18-2323-forever-preis1-plan.txt): FREIGEGEBEN mit Bedingungen.
+Geprüft gegen: Blizzard-Bedingungen (30 Tage 2.18, Quellenangabe 2.13), Regel Bot-Code über Prüfzweig, Leistung (leistung.md), Zahlen Haus 113 (368'242 nachgerechnet).
+Entscheid offene Frage: Code für B) im PRIVATEN Repo goldsentinel-ahledger (Vorschlag RM angenommen), aber wie bei ahledger.yml: eigener Prüfzweig,
+  Supervisor liest den Diff, erst dann Pin im Workflow forever.yml auf den geprüften Commit (Rückweg im Bericht). Nie main dort ändern ausser dem Workflow-Pin.
+Bedingungen:
+1. Bot-Teil A) (Discord): neue Spalten nur HINTEN, alte Leser + bestehende Tests unverändert grün; Gegenprobe je neue Kennzahl. ID-Liste: nur ID, Item,
+   Menge, Restlaufzeit-Klasse – KEINE Preise, jede Stunde ersetzt, nie älter als 1 Stand; Speicher je Lauf messen (RSS vorher/nachher), Grenze 300 MB RSS,
+   sonst Teil abschalten + Meldung. Über den Prüfzweig wie jede Bot-Änderung.
+2. weg_q: erster Stand nach Neustart/Lücke ergibt KEINEN Absatz (kein Vorstand = leer, nicht 0 und nicht alles). Test dafür.
+3. Waren: Stückpreis = unit_price; Auktionen: buyout/quantity, Angebote ohne Sofortkauf NICHT in Min/Median (nur in Menge, gekennzeichnet). Test.
+4. Kopf jeder Datei mit "Daten: Blizzard Entertainment" und Stand-Zeit; Absatz als "Schätzung". 30-Tage-Löschen mit Gegenprobe (30 T + 1 s gelöscht).
+5. Abgleich: zuerst die Zuordnung Zentral-Stand <-> Blizzard-Stand belegen (gleiche Min-Preise), sonst kein Abgleich. Zusammenfassung mit Verteilung je Feld
+   (Anteil genau gleich, Median, P90, P99) und den 3 Median-Varianten nebeneinander. Absatz-Teil nach 24 Std. getrennt.
+6. Runner-Zugriff auf data/forever_ah: Homezugriff prüft beim nächsten Besuch nur lesend (Rechte/Pfad), Ergebnis in berichte/Homezugriff/.
+7. Öffentlich (Berichte, Commits, Kommentare) nur technisch: "eigene Preistabelle", "Zentral-Tabelle". Keine Wertung der Zentral-Quelle.
+8. Bis zur Freigabe Stufe 2: nichts an Uploader/AHSentinel/Gehirn/Gilde/Discord, nichts in ein Zip.
+Reihenfolge wie Plan Punkt 6: (a) Discord Bot-Teil -> (b) RM Job im privaten Repo -> (c) Abgleich -> Bericht.
+
 HINWEIS FOREVER-PREIS1 (Supervisor 18.12. 23:24): (Hinweis an Discord: Auftrag liegt bei RaidMaster; Bot-Teil nach dessen Plan, Abstimmung über berichte/.)
 
 PRÜFUNG SUPERVISOR 18.12. 23:15 – Bericht 2026-12-18-2310-forever-zuordnung-beleg113.txt: ANGENOMMEN (nachgerechnet).

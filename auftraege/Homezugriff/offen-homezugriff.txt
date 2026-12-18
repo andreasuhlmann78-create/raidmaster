@@ -1,3 +1,5 @@
+ZUSATZ FOREVER-LAUF-KONTROLLE (Supervisor 18.12. 23:31): zusätzlich nur lesend prüfen, ob der Runner-Benutzer des Jobs "stunde" den Ordner /opt/raidmaster/data/forever_ah lesen darf (ls -ld Pfad + Benutzer/Gruppe des Runner-Dienstes, kein Schreiben, kein Ändern von Rechten).
+
 AUFTRAG FOREVER-LAUF-KONTROLLE (Supervisor 18.12. 23:19, HOCH, nächster Lauf am PC, nur lesen):
 Der Bot holt die Forever-Daten seit 1.5.214 selbst (forever_ah.py, alle 15 Min., If-Modified-Since). Belegen, dass das wirklich läuft:
   sudo journalctl -u raidmaster --since -3h | grep "Forever-AH" | tail -40   (je Haus/Art: Code, Last-Modified, Einträge, Items, KB)
