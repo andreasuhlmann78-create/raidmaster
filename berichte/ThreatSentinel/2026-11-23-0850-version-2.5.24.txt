@@ -4,17 +4,17 @@ Status: umgesetzt, zur Prüfung.
 
 1. SYNC 3 (Hinweis 18.11. 15:45) – shared/GoldSentinelSync.lua Version 3 byte-gleich (cmp). testLearn: keine Prüfung braucht es (Bericht 18.11. 15:50, angenommen 16:00).
 
-2. DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR (Entscheid 19.11. 09:06)
+2. DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR
    Als "dev" eingestuft (27 Einträge in ns.COMMANDS, Core.lua): assistent/guide, test, log, log an, log aus, log bericht, log bilder,
    log leeren, testroutine, testroutine halb, sprache, letzte, alles, stop, testroutine a … k und u (12), prüfliste.
-   Für Spieler (6): einstellungen, bedrohung, verschieben, protokoll (Diagnose-Protokoll = Spieler-Funktion nach Entscheid 18.11. 11:10,
+   Für Spieler (6): einstellungen, bedrohung, verschieben, protokoll (Diagnose-Protokoll = Spieler-Funktion,
    damit Spieler Probleme melden können), spenden, sync test.
    Schon vorher gefiltert: Befehlsliste (CmdHint.lua:97), Minimap-Tipp (Options.lua:1092), Anmelde-Meldung (Core.lua:1292), Bereich
    "Entwickler" der Einstellungen (Options.lua:215). Neu T-DEV1 mit Gegenprobe: dev aus -> 6 Befehle, 0 Entwickler, keine Testwörter in
    Befehls- und Einstellungs-Erklärungen, Meldung/Bereich/Minimap-Tipp ohne Test; dev an -> 33 Befehle, 27 Entwickler, alles sichtbar.
    Gegenprobe gemessen: Anmelde-Meldung mit Testbefehl auch für Spieler -> T-DEV1 FEHLER ("Meldung true").
 
-3. TEST ÄNDERT NIE LIVEDATEN (Entscheid 20.11. 08:39)
+3. TEST ÄNDERT NIE LIVEDATEN
    Vorher: Sandbox deckte ThreatSentinelDB ohne gs*-Schlüssel ab. Neu (TestRoutine.lua, R.LiveTables/LiveSnap/LiveCheck): Kopie vor dem
    Lauf von GoldSentinelSync.book (auch wenn es in einer fremden Datenbank liegt), GoldSentinelMarkt.store und jedem gs*-Schlüssel von
    ThreatSentinelDB (ausgenommen gsTest = Ablage des Testberichts selbst). Nach dem Lauf Vergleich: jede Abweichung = FEHLER T-LIVE mit
@@ -25,7 +25,7 @@ Status: umgesetzt, zur Prüfung.
    (TestRoutineTU.lua, hadFT), danach T-LIVE OK.
    Gegenprobe T-LIVE2: absichtlich Eintrag ins echte Adressbuch -> erkannt "GoldSentinelSync.book.<Name>", zurückgesetzt, danach 0 Abweichungen.
 
-4. LESBARKEIT L1–L8 (Entscheid 20.11. 13:44)
+4. LESBARKEIT L1–L8
    Grenzen: L1 Kontrast >= 4,5:1 nach WCAG 2.1, Erfolgskriterium 1.4.3 (AA, normaler Text). Hintergrund = Backdrops des Fensters; deckende
    Fenster (Deckkraft >= 0,9) über Schwarz UND Weiss gerechnet (schlechterer Wert zählt), durchsichtige Anzeigen brauchen Kontur oder Schatten.
    Graue Zahl = Kanäle höchstens 0,10 auseinander und hellster unter 0,75. L8 = mindestens Schriftgrösse von GameFontNormalSmall.

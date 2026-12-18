@@ -20,7 +20,7 @@ Nichts. Kein offener Code-Auftrag. Wechsel Laptop -> PC vorbereitet (17.12.).
 - Entscheid Zeitbudget (siehe oben); später Entscheid über Aggro-Anzeige an Plaketten in Forever.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 17.12. 12:33/12:35: Laptop-Wecker aus, heute Abend am PC neu; Projekte arbeiten weiter bis zum Wechsel, Übergabe über diese Datei.
+- keine
 
 ## Übergabe an den Nachfolger am PC
 - Version 2.5.35 (announce/), download/ 2.5.34. In Arbeit: nichts. Nächster Handgriff: "repo" -> git pull --rebase, offen-threatsentinel.txt

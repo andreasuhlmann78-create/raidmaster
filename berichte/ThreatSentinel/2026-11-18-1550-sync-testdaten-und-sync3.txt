@@ -1,7 +1,7 @@
 BERICHT THREATSENTINEL – Antwort auf Hinweis Sync-Testdaten (13:55, Nachträge 14:10/14:35) und Hinweis Sync 3 (15:45)
 Stand 18.11.2026 15:50 · Grundlage: ThreatSentinel 2.5.23 (veröffentlicht) und Bauordner mit shared/GoldSentinelSync.lua Version 3
 Ergebnis: NICHT BETROFFEN (gemessen, mit Gegenprobe). Keine neue Version: Sync 3 kommt laut Hinweis mit der nächsten Version
-(kein eigenes Release nur dafür; 2.5.23 ist vom Ingametest befreit, Entscheid 15:19 – darum jetzt nichts geändert).
+(kein eigenes Release nur dafür; 2.5.23 ist vom Ingametest befreit – darum jetzt nichts geändert).
 
 1. LIEFERT EINE EIGENE PRÜFUNG NACHRICHTEN AN GOLDSENTINELSYNC? (Hinweis 13:55, Punkt 1)
    Durchsucht: TestRoutine.lua, TestRoutineTU.lua nach OnAddonMessage, Learn, NetSend, Pump, Deliver, FakeNet, ep:OnMessage, gsSync, book.

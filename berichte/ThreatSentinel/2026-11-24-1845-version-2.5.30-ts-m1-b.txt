@@ -1,7 +1,7 @@
 BERICHT ThreatSentinel 2.5.30 – 24.11.2026 18:45
 Projekt: ThreatSentinel · Version 2.5.30 · Status: umgesetzt, zur Prüfung
 Veröffentlicht: Discord (announce/threatsentinel__threatsentinel-2.5.30.*), download/ThreatSentinel-2.5.30.zip. Nicht auf CurseForge.
-Auftrag: TS-M1-b HOCH (Supervisor 14:11, Entscheid des Nutzers 24.11. 14:09: normale Spieler und Offiziere liefern die Daten über den Uploader).
+Auftrag: TS-M1-b HOCH (Supervisor 14:11: normale Spieler und Offiziere liefern die Daten über den Uploader).
 
 1) Umsetzung (Messung.lua, Core.lua, Options.lua, Locales.lua, TestRoutineTU.lua)
    - Die AUTOMATISCHE Messung (nur lesen) läuft bei JEDEM Spieler, ohne Entwicklermodus, Standard EIN. Die Ereignisse werden bei jedem
@@ -30,7 +30,7 @@ Auftrag: TS-M1-b HOCH (Supervisor 14:11, Entscheid des Nutzers 24.11. 14:09: nor
    - sum  = ältere, aus dem Ringpuffer gefallene Durchläufe als Zähler: "art Kampf", "sit=g", "tMe=ja", "Plakette …" -> Anzahl
    - cost = { max (ms), n (Durchläufe), over (Durchläufe > 1 ms) }
    Ausserdem im Diagnose-Protokoll (GSDIAG1) Abschnitt "== Messung TS-M1" (Kopf, Legende, env, neueste 6 Durchläufe, sum).
-   Alte Versionen aussortieren (Entscheid 07:22): jeder Durchlauf trägt v, der Kopf v und Build.
+   Alte Versionen aussortieren: jeder Durchlauf trägt v, der Kopf v und Build.
    Kampf-Durchläufe von 2.5.28/2.5.29 (Tabellen-Form, nur beim Entwickler) werden weiter gelesen und fallen mit der Zeit aus dem Puffer.
 
 3) Keine Namen
