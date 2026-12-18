@@ -91,3 +91,18 @@ Ergebnis Phase 1 Einzel heute: 2 s 2/3, 1 s 3/3, 0,5 s 2/3, schnellstmöglich 1/
 Gold-Kette gesamt: 181g75s71 (00:23:21) - 2c Einstellen - 48 - 72 - 48 - 24 = 181g73s77, gemessen 00:28:57: 181g73s77 – stimmt.
 Ziel des Nutzers (Leinenstoff, Menge 1, Max 30c, Budget 20s) 00:28 wieder gesetzt, Sniper aus.
 Offen: C4 Post am Briefkasten (Einzahlungen zurück? G12), Ware-Serien M1 mit Menge 3.
+
+== Nachtrag 3: C4 Post am Briefkasten (19.12.2026 00:30–00:32) ==
+00:30:59 Gold 181g73s77. Briefkasten geöffnet, AHS holt automatisch ab (Option "Post automatisch abholen: an").
+Chat: 10 x "Ihr erhaltet einen Gegenstand" (8 Leinengürtel aus dem Sniper-Test + Leinenstoff), dann
+  "Verkauft: 2× Leinenstoff für 20c – erhalten 22c (Gebühr 0c) + Anzahlung zurück 2c", "Summe Post: 22c aus 12 Briefen",
+  "Post abgeholt: 22c, 11 Sendungen (11 Stück)".
+00:31:19 Gold 181g73s99 = 181g73s77 + 22c – stimmt auf den Kupfer.
+C4 OK: Buchhaltung › Verlauf je Verkauf eine Zeile (00:31 Verkauf Leinenstoff +19c Post, +1c Post), 8 Kauf-Zeilen 00:26–00:28 je −24c Sniper.
+  Kopf: Verkauft 959g68s38 -> 959g68s58 (+20c), Eingesetzt 608g83s30 -> 608g83s77 (+47c = Einstand der 2 verkauften Leinenstoffe),
+  Gewinn 341g90s23 -> 341g89s96 (−27c = 20 − 47) – stimmt.
+C3/Runde 10 abgeschlossen: Einzahlung kommt beim Verkauf zurück (belegt: "Anzahlung zurück 2c", Gold +22c für Verkauf 20c).
+G12 BELEGT (NIEDRIG): Meine Auktionen › Verkauft "Gold unterwegs: 20c (2 Verkäufe)" war 2c zu wenig – richtig 22c (Einzahlung zurück).
+G15 Verdacht NIEDRIG: Die zurückgezahlte Einzahlung (2c) erscheint im Verlauf nicht als eigene Buchung (Einstellgebühren stehen als −1c);
+  Gebühren im Kopf unverändert 1g77s26. Bitte prüfen, ob die Rückzahlung irgendwo gebucht wird, sonst ist "Gebühren" um 2c zu hoch.
+Gesamt-Gold dieser Prüfung: 181g75s71 (Start) − 2c − 1g92s (8 Gürtel) + 22c Post = 181g73s99 – stimmt.
