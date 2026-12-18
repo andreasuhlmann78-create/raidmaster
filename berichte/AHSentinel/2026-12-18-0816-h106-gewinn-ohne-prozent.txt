@@ -1,0 +1,35 @@
+AHSentinel 0.65.877 – H106 ENTZAUBER-SCHNÄPPCHEN: JEDES TEIL MIT GEWINN > 0, KEIN BUDGET-KNOPF – umgesetzt, zur Prüfung
+Zeit 08:16 (Europe/Zurich, 2026-12-18). Auf 0.65.876 aufgebaut. Zip md5 d8e932e7. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 876: DEBuy.lua, UI_Buy.lua, TestRoutine.lua, Locale*.lua (3 Texte x 11), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+ Buy.lua, Sniper.lua, Watcher.lua, Disenchant.lua, MarketCore.lua, Tooltip.lua unverändert.
+
+GEWÄHLTE LESART (Entscheide Nutzer 18.12. 04:30/04:31/04:33 über Supervisor; meine Rückfragen 1 und 2 unbeantwortet, Nutzer bis abends weg -> Wortlaut):
+ 1) "alle Items, die Gewinn bringen, ohne Prozentsatz" = Gewinn > 0 in ganzen Kupfer, Gewinn = Wert nach Gebühren (D:DealValue, dieselbe Zahl wie Spalte "Wert"
+    und Tooltip) − Preis. Keine Mindestrendite, keine 10c-Grenze (DB.MIN_PROFIT gilt in der Liste nicht mehr).
+ 2) "Budget-Knopf entfällt" = Knopf "Höchstens" verborgen, keine Gold-Obergrenze für Liste und "Nächstes kaufen" (AffordFilter lässt alles durch, Next ohne MaxGold-Stopp).
+    Der Rendite-Knopf bleibt sichtbar (gilt weiter für "Lohnt bis" in Markt/Tooltip/Flippen und für den Wächter), Tooltip sagt das jetzt.
+ Will der Nutzer abends etwas anders (z. B. Rendite-Knopf auch weg, oder Gold-Grenze doch), ist das eine kleine Folgeversion.
+ Unverändert: Preisprüfung direkt vor dem Kauf (Next prüft das geladene Angebot erneut mit derselben Regel, Gewinn > 0); Wächter (Candidates nosort) bleibt bei
+ "Lohnt bis"; Weg Entzaubern abgewählt / keine Figur mit Verzauberkunst / veraltetes Hauptmaterial / keine Daten -> "ohne Wert", nicht in der Liste.
+
+ÄNDERUNG
+ DEBuy.lua 110–133 DB:Judge(itemID, price, nParts, valueFn, plain): plain -> Gewinn = floor(DealValue − Preis + 0,5), ok = Gewinn > 0, 6. Rückgabe = Wert.
+  Fehlt nur "Lohnt bis" (Value liefert nil, aber Netto-Wert als 4. Rückgabe), zählt das Teil trotzdem; ohne Netto-Wert bleibt es "ohne Wert".
+ DEBuy.lua 203/213–214 Candidates: Judge(..., not nosort); Wert aus Judge wird übernommen (kein zweites DealValue je Zeile – WACH-1, T856 8 Rechnungen wie vorher).
+ DEBuy.lua 253/262/268–271 Leer-Text und Diag-Zählung: "%d ohne Gewinn" statt "über Lohnt bis/10c". 377/380 AffordFilter ohne Grenze. 408 Next ohne MaxGold-Stopp,
+  Leer-Text "Nichts mit Gewinn zum Entzaubern in dieser Liste.", Nachprüfung vor dem Kauf mit plain.
+ UI_Buy.lua 495–504/576: deMaxBtn verborgen (kein SetText mehr), deRoiBtn nach links, Tooltip-Zusatzzeile.
+ TestRoutine.lua T230 (neue Regel: 4 Teile +700/+500/+200/+105, 0c/Verlust nicht, Lohnt bis 833 wie vorher), Sammelkauf-Test 7893–7905 (keine Gold-Grenze -> "loading",
+  Taschen voll -> "stop").
+
+EIGENER FEHLER IM BAU (vor Veröffentlichung gefunden, Selbsttest-Routine im Sim): erster Stand setzte bei fehlendem Wert auf 0 -> Teil mit veraltetem Hauptmaterial
+ erschien (T503 rot) und DealValue wurde je Zeile doppelt gerechnet (T856 14 statt 8). Beides behoben (siehe oben), T503/T856 grün.
+
+TESTS
+ s877_de_gewinn_ohne_prozent (neu): +1c erscheint, 0c und Verlust nicht, ohne Netto-Wert nicht ("1 ohne Wert"), nur Lohnt bis fehlt -> erscheint (+100 oben),
+  "2 ohne Gewinn", keine Gold-Grenze bei 1c, Wächter bleibt leer, Knopf Höchstens verborgen, Rendite-Knopf sichtbar: 877 PASS (UI_REAL, 12 Sprachen 12/12),
+  Gegenprobe 876 FAIL 7.
+ Angepasst mit Begründung (prüften die abgeschaffte Regel): s849 (Grenze "Höchstens": ab 877 Zweig H106 "Teil steht in der Liste"), s855/s863 (10c-Betrag stand im
+  Leer-Text; jetzt nur abgezogen, wenn er im Text steht) – alle drei auf 876 UND 877 PASS.
+ DE-/Einkauf-Satz + Selbsttest-Routinen (s42, s42b, s272, s44): 156/156 PASS. Voller Lauf (UI_REAL): 1159 bestanden, 4 fehlgeschlagen = die bekannten (s274 Zeit unter Last, s276_vs_bild, s806_wechsel_c, s808_alte_clients_b).
+OFFEN: H130 Rest (Upload), H131 mit nächster TURN_HOLD_S-Änderung (Nutzer testet 4 s abends), V2 nur auf Wunsch, dann Masterplan.

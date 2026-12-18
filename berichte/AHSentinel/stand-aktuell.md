@@ -1,6 +1,6 @@
-# Stand 18.12.2026 06:39 · Version 0.65.876 veröffentlicht (H136 Kauf-Schritte, Discord) · CurseForge = 0.65.717
+# Stand 18.12.2026 08:16 · Version 0.65.877 veröffentlicht (H106 Entzauber-Schnäppchen Gewinn > 0, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 876 zur Prüfung. Nächste (Auftrag Nutzer 06:31): H106 nach Wortlaut (Lesart im Bericht), übrige offene Punkte, dann Masterplan. Nutzer bis abends weg.
+- 877 zur Prüfung (876 angenommen). Lesart H106 im Bericht (Rückfragen 1/2 offen, Nutzer abends). Nächste: übrige offene Punkte ohne Upload, dann Masterplan.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
