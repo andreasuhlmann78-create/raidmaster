@@ -1,0 +1,82 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR
+Geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen" – Lauf 18.12.2026 07:47 MEZ (06:47 UTC)
+Geprüft seit: 17.12.2026 20:51 UTC (letzter Lauf).
+Nichts in auftraege/ geschrieben (Regel Supervisor 14.11.). Kein Befund HOCH. Vorschläge MITTEL/NIEDRIG unten.
+Gelesen: US-Hotfix-Thread 2403040 #28 (direkt, Abschnitte Berufe/Gegenstände/Quests im Einzelnen), Blizzard-News 24315281
+(Zwischenspeicher 18.12. 02:17 UTC, gleicher Inhalt), warcraft.wiki.gg "Patch 1.60.2/API changes" (Zweitquelle, Stand 16.12.),
+foreverdb.net PTR-Datamine (Zweitquelle, KEIN Blue). Gegengeprüft: Wowhead Blue Tracker (Treffer für EU 639885 / US 2403040),
+forevertracker.net (Zwischenspeicher 17.12. 17:40 UTC, nichts Neueres).
+Einschränkung: Blue-Tracker-Seiten teils nur als Zwischenspeicher lesbar; weitere Blue-Posts nach 01:04 UTC nicht gefunden.
+
+NEUE BLIZZARD-POSTS
+1) Kaivax #28 "WoW: Forever Hotfixes – December 17, 2026" – 18.12.2026 01:04 UTC, AKTIV
+   https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-17-2026/2403040/28
+   https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-17-2026
+   Inhalt (eigene Worte), was Projekte betrifft:
+   a) Kräuter: Pro Kräuterknoten im Schnitt DOPPELT so viele Kräuter (+100 %), ausser knappe und gebiets-/questgebundene.
+   b) Schwarzer Lotus: Hochstufige Kräuter (Gromsblut, Goldener Sansam, Traumblatt, Bergsilbersalbei, Pestblüte, Eiskappe,
+      Schwarzer Lotus, Dämonensalbei, Marefoil) haben 1–3 % Chance auf 1 zusätzlichen Schwarzen Lotus.
+   c) Beute: Gegner mit Essen/Mana-/Heiltrank-Beute lassen Manatränke doppelt so oft fallen, Essen etwas seltener.
+   d) Kochen: 8 Rezepte beim Händler jetzt für 5 Silber und NICHT mehr beim Aufheben gebunden: Soaring Pamplona,
+      Bat Hachee, Savory Turtle Stew, Flank au Poivre, Bear Bruscitti, Swiftstrike Steak, Prehistoric Pulled Raptor,
+      Clam Linguine.
+   e) Verzauberkunst: Formel "Armschiene – Beweglichkeit" nicht mehr beim Aufheben gebunden (also handelbar/AH).
+   f) Schneiderei: Muster "Pants of Conviction" verlangt beim Eintausch eines Seal of Armorsmithing jetzt die Quest
+      "Friendly Advice" (vorher Freischaltung Handschuh-Spezialisierung).
+   g) Darkmoon-Karte: Heldentum – Bonus galt in Städten fälschlich dauernd, behoben.
+   h) Lagerstuhl: Rudelführer und Mondkin-Aura stapeln nicht mehr mit dem Stuhl-Buff.
+   i) Magier Arkan (Arcane Wrath/Gegenzauber mit Arkane Feinheit, Gnom-Volksfähigkeit), Hexenmeister Feuerregen ohne Tempo.
+   j) Barrow Deeps / Hyjal: Teleport für Tote, Begegnungs-Fixes; Abschwächung Wilder König war 40 %, nicht 60 %
+      (Raid-Thema -> Aufgabe "Raids und Taktiken").
+   k) Winterhauch-Hüte jetzt kosmetisch; Venomhide-Raptor ohne Raptorenreiten, 3 Sek. Zauberzeit; Quest-Fix Archmage Xylem.
+
+2) PTR 1.60.2 – Addon-API-Notizen "Forever 1.60.2 PTR Changes 1 (Build 71347)", 15.12.2026 – NUR PTR, ANGEKÜNDIGT
+   Quelle: warcraft.wiki.gg/wiki/Patch_1.60.2/API_changes (Zweitquelle; zitiert eine offizielle Notiz aus einem Discord-Kanal,
+   Original hier nicht lesbar -> Status "Zweitquelle, offizielle Herkunft nicht direkt geprüft"). TOC laut Wiki: 16002.
+   Inhalt (eigene Worte):
+   - UnitFullName und UnitNameUnmodified geben jetzt unter denselben Bedingungen "secret values" zurück wie UnitName.
+   - Secret-Strings mit |T-Texturen auf lose Dateien werden entfernt.
+   - SendAddonMessage über SAY und YELL funktioniert jetzt in allen Clients, auch WoW Forever; neue Prüffunktion
+     C_ChatInfo.IsSendableAddonMessageType(chatType).
+   - Neu u. a.: C_PlayerInfo.IsUnitSelfFound, Ereignis COMMODITY_PRICE_UNAVAILABLE_SELF_FOUND, GetGameType/GetGameFamily.
+   - Entfernt: C_Bank.ShouldUsePlayerBagsInBank, TaxiFrame_OnEvent/OnLoad/OnShow (FrameXML), Minimap:UpdateMouseoverAtPoint.
+   - Taint-Fix nach securecallfunction.
+   Zusätzlich (KEIN Blue, nur Datamine foreverdb.net, Verdacht): Rüstung zerreissen und Rüstung schwächen werden EIN Debuff
+   "Sundered Armor" (max. 5 Stapel, Bedrohung je Rang unverändert); mehr Material für Runenstofftasche, Unsanctified Grenade,
+   Verzauberung Mächtige Zaubermacht (2H).
+
+VORSCHLÄGE FÜR AUFTRÄGE (Supervisor entscheidet)
+- AHSentinel BP-2026-12-18-1 MITTEL (aktiv seit 18.12. 01:04 UTC): Angebot Kräuter verdoppelt, Schwarzer Lotus häufiger,
+  Manatränke häufiger als Beute. Preisverläufe vor 18.12. sind für diese Waren kein Massstab mehr (Bruch). Prüfen: Prognosen,
+  Mittelwerte, "billig/teuer"-Einstufung, Sniper-Schwellen und Herstell-Gewinne (Tränke/Fläschchen) nicht auf alten Daten
+  ohne Bruchstelle rechnen; Verdacht, zu messen: Kräuter- und Lotuspreise fallen. Lösung: Stichtag 18.12. als Marktbruch für
+  Kräuter/Lotus/Manatränke (umschaltbar), Messung der Preise 7 Tage vorher/nachher. Test T-BP-1218-KRAEUTER: Prognose für
+  ein Kraut mit Verlauf über den Stichtag nutzt nur Daten danach (oder gewichtet sichtbar).
+- ProfessionSentinel BP-2026-12-18-1 MITTEL (aktiv): 8 Kochrezepte Händlerpreis 5s und nicht mehr BoP; Formel Armschiene –
+  Beweglichkeit nicht mehr BoP; Pants of Conviction neue Voraussetzung "Friendly Advice". Datei: Data_Forever.lua
+  (Rezeptquellen/Kosten/Bindung). Abgleich der Rezeptdaten ist Sache der Aufgabe "Rezeptdaten-Update" -> dort übergeben.
+  Folge für Gewinnrechnung: Rezeptkosten 5s; Formel jetzt im AH handelbar. Kräuter-Kosten (Alchemie) siehe AHSentinel-Punkt.
+  Test T-BP-1218-REZEPT: die 8 Rezepte zeigen Quelle Händler, 5s, nicht gebunden.
+- Gehirn wirtschaft-forever.md: Abschnitt Angebot/Sammeln: "Kräuter +100 % je Knoten, Lotus-Bonus 1–3 %, Manatränke 2×
+  Beute – aktiv seit 18.12.2026 01:04 UTC (Kaivax #28)"; markt-strategie.md: Erkenntnis "Angebotsschock Kräuter 18.12.,
+  alte Kräuterpreise überholt" (alte Regel Zeile 260 "Raid-Verbrauchsgüter und ihre Kräuter rechtzeitig günstig kaufen"
+  ist ohnehin vergangen, als überholt markieren).
+- Alle Addons NIEDRIG (erst mit Patch 1.60.2 live): Interface 16002 in die .toc aufnehmen, sobald live (heute überall 16001).
+  UnitFullName/UnitNameUnmodified können secret werden: ThreatSentinel Core.lua:514 nutzt UnitFullName("player") (in pcall)
+  für den Realm – Verdacht, zu messen: ob der Rückgabewert dort secret sein kann und später Vergleiche/Verkettung
+  Lua-Fehler werfen. Andere Addons (GuildSentinel, RaidMaster, AHSentinel) nutzen nach Suche in den neuesten ZIPs
+  UnitName, aber nicht UnitFullName/UnitNameUnmodified. Test T-BP-1218-SECRET: Realm-Ermittlung mit secret-Rückgabe
+  (issecretvalue o. ä.) bricht nicht.
+- kommunikation-forever.md: Messauftrag M5 (SAY/YELL gibt heute 4 = InvalidChatType) mit Vermerk "laut PTR-1.60.2-Notizen
+  künftig erlaubt – nach Live-Gang mit IsSendableAddonMessageType nachmessen". Nichts fest einbauen.
+- ThreatSentinel NIEDRIG (nur Datamine, Verdacht): Threat.lua:113 erkennt den Debuff über ns.sunderName. Wird daraus
+  "Sundered Armor", zählt die Rüstung-zerreissen-Anzeige nicht mehr. Auf dem PTR messen (Name, Spell-ID, Stapel), erst
+  bei Blizzard-Bestätigung/Live einbauen.
+- AHSentinel/ProfessionSentinel (Ergänzung zu BP-2026-12-17-1 Self-Found): Erkennung künftig über
+  C_PlayerInfo.IsUnitSelfFound und Ereignis COMMODITY_PRICE_UNAVAILABLE_SELF_FOUND (PTR, Zweitquelle) – auf dem PTR messen.
+- LevelPilot/ProfessionSentinel: nichts Neues; TaxiFrame_On*-Entfernung betrifft keine unserer neuesten ZIPs (gesucht).
+
+VORMERKUNGEN (research/blueposts-stand.md)
+- Patch 1.60.2: weiter kein Live-Termin; bei Live: TOC 16002, secret UnitFullName, SAY/YELL-Addon-Nachrichten nachmessen.
+- Hardcore 04.02.2027, Anzeige Raid-Sperren Gruppensuche (weiter kein Fix-Post), Schliesskassetten-Fix, Schurkengifte BoP,
+  Verbrauchsgüter-Verfügbarkeit (Podcast Januar): unverändert.
