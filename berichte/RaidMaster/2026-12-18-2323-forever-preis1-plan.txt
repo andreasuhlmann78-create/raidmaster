@@ -1,0 +1,59 @@
+Bericht RaidMaster-Sitzung · 18.12.2026 · FOREVER-PREIS1 – PLAN (Stufe 1: bauen + einmaliger Abgleich), zur Freigabe
+Status: PLAN, nichts gebaut. Kein Schlüssel und keine Rohdaten verlassen den Bot-Server.
+
+0) Ausgangslage (belegt aus Repo/Berichten)
+- Der Bot (forever_ah.py, 1.5.214+) holt je Haus und Art (Auktionen, Waren) jeden neuen Blizzard-Stand (etwa stündlich, HH:02–HH:03 UTC) und speichert
+  NUR Kennzahlen je Item: Min-Stückpreis, Median-Stückpreis (je Angebot, ungewichtet, abgerundet), Menge, Angebote.
+  Ablage: data/forever_ah/<Datum>/<Stempel>-<Haus>-<a|w>.csv.gz, nur auf dem Server, höchstens 30 Tage.
+- EU PvP Horde = Haus 113 (Beleg Homezugriff 18.12.: Summe 368'242 Einträge = wowfah genau). Je Stand: 210'725 Auktionen + 157'517 Waren.
+- Lücke: Für die Absatz-Schätzung braucht es die einzelnen Angebote zweier aufeinanderfolgender Stände (ID, Menge, Restlaufzeit). Die Kennzahlen-Dateien
+  haben das nicht. Ein zweiter Median (mengengewichtet) fehlt ebenfalls. Beides kann nur beim Abruf entstehen, also im Bot.
+
+1) Wo gerechnet wird – Vorschlag mit Begründung
+A) Bot-Server, Teil Discord (beim Abruf, Daten schon im Speicher): je Haus/Art/Stand ZUSÄTZLICHE Kennzahlen je Item in derselben CSV (neue Spalten hinten,
+   alte Leser unverändert):
+   - median_stueck: mengengewichteter Median je Stück;
+   - p15: Median der günstigsten 15 % der Stücke;
+   - weg_q: verschwundene Menge seit dem Vorstand, OHNE Angebote mit Restlaufzeit SHORT im Vorstand;
+   - weg_kurz_q: dieselbe Menge NUR für SHORT im Vorstand (Ablauf);
+   - teil_q: bei Waren Mengenabnahme gleicher ID (Teilverkauf).
+   Dazu nur die ID-Liste des letzten Stands je Haus/Art (ID -> Item, Menge, Restlaufzeit-Klasse) als eine Datei, die jede Stunde ersetzt wird
+   (keine Preise, nie älter als 1 Stand). Speicher: Auktionen werden schon gestreamt zerlegt; die ID-Liste von Haus 113 sind etwa 210k Einträge,
+   Verdacht etwa 30–40 MB, zu messen.
+B) Tabelle bauen: Job im PRIVATEN Repo goldsentinel-ahledger (Workflow forever.yml, runs-on: stunde = derselbe Bot-Server), stündlich :20 UTC.
+   - Er liest die CSVs aus data/forever_ah direkt vom Datenträger. Kein Blizzard-Schlüssel nötig.
+   - Er schreibt mit dem eigenen GITHUB_TOKEN des Jobs nur in den Zweig "forever" (nie main).
+   - So bleiben Schlüssel auf dem Server bzw. als Secret, und es gibt keine neue Zugangsdaten-Stelle.
+   Verdacht, zu prüfen (Discord/Homezugriff): Darf der Runner-Benutzer data/forever_ah lesen (Rechte/Pfad)? Falls nicht: Bot legt eine Kopie in einen für
+   den Runner lesbaren Ordner, nur Kennzahlen.
+   Speicher/Leistung: nur Kennzahlen (~10k Items je Haus) -> Verdacht < 50 MB, < 10 s je Lauf. Wird gemessen und mit der Speicher-Zeile wie beim Gehirn
+   protokolliert (Runner "stunde" ist knapp).
+
+2) Inhalt der Tabelle (Zweig "forever", Datei tabelle/<Haus>.txt, nur die neueste; Kopf "GSF1|forever/pvp/horde/eu|<Stand>|<n>|Daten: Blizzard Entertainment")
+   Zeile je Item im selben Aufbau wie die Zentral-Tabelle (9 Felder), damit fremd.parse_table sie ohne Änderung liest:
+     id : günstigster Stückpreis : Marktpreis : Menge : Absatz/Tag ×10 : Median 7 T : Median 30 T : Tief 30 T : Hoch 30 T
+   - günstigster Stückpreis: Minimum über Auktionen (Sofortkauf/Stück) und Waren (Stückpreis).
+   - Marktpreis: Die Rechenart wird im Abgleich bestimmt (Median je Angebot / je Stück / p15). Die Tabelle schreibt die Variante, die im Abgleich am
+     nächsten liegt. Bis dahin werden alle drei in der Abgleich-Datei geführt.
+   - Menge: Summe Stück (Auktionen + Waren).
+   - Absatz/Tag: Summe weg_q + teil_q der letzten 24 Std., als "Schätzung" gekennzeichnet (Kopf + Abgleich-Datei).
+     * Ablauf (SHORT) und Abbrüche sind nicht belegbar getrennt: SHORT wird herausgerechnet; Abbrüche bleiben drin (Überschätzung, im Abgleich messen).
+     * Fehlt ein Stand (Lücke > 90 Min.), zählt diese Stunde nicht. Die Tagessumme wird hochgerechnet mit Anteil der vorhandenen Stunden; < 18 Stunden = leer.
+   - Median 7/30 T, Tief/Hoch 30 T: aus Tageswerten (Median des Marktpreises je Tag) in tage/<JJJJ-MM-TT>/<Haus>.csv.gz.
+   - 30-Tage-Grenze: Jeder Lauf löscht Tageswerte älter als 30 Tage und prüft danach, dass keiner mehr da ist (sonst Fehler).
+   - Fehler-Wächter: 3 Läufe in Folge fehlerhaft -> 1 Meldung (rot), Entwarnung bei Erholung.
+3) EINMALIGER Abgleich (Zweck: Rechenfehler finden)
+   - Derselbe Blizzard-Stand: Zentral-Tabelle (Stand S) gegen eigene Tabelle aus dem Blizzard-Stand mit Last-Modified ≤ S, nächstliegend.
+     Verdacht, zu messen: Die Zentral-Tabelle trägt ihre eigene Stand-Zeit (z. B. 01:21 UTC) – ich prüfe zuerst, welcher Blizzard-Stand (HH:02) darin steckt,
+     über die Zahl der Items und Min-Preise genau gleicher Werte.
+   - Je Item und Feld: Abweichung in %. Verteilung (Median, P90, P99), Anteil genau gleich, Ausreisser-Liste (die 50 grössten je Feld, nur Item-ID und
+     Zahlen) -> abgleich/<Datum>-<Haus>.csv + abgleich/<Datum>-<Haus>-zusammenfassung.txt im Zweig "forever".
+   - Prüft gezielt: Rundung (ab/auf), Stück- gegen Stapelpreis, Median-Art (3 Varianten), Waren+Auktionen zusammen oder getrennt.
+   - Absatz kann erst nach 24 Std. Ständen verglichen werden. Der Abgleich der Preise kommt sofort, der Absatz-Teil nach dem ersten vollen Tag.
+4) Grösse: tabelle ~0,3 MB (wie Zentral-Tabelle), Tageswerte Verdacht ~0,1 MB/Tag gz, ID-Liste nur auf dem Server. Wird nach dem ersten Tag gemessen.
+5) Tests: Kennzahlen aus Attrappen-Ständen (Rundung, Stück/Stapel, gewichteter Median, p15, weg_q mit SHORT/Teilverkauf, Lücke), 30-Tage-Löschen
+   (genau 30 Tage, 30 Tage + 1 s), Format (parse_table liest die Tabelle), Wächter 3er-Serie; Gegenproben je Regel.
+6) Reihenfolge: (a) Discord: A) im Bot; (b) RaidMaster: Job forever.yml + forever.py im privaten Repo, Tests; (c) Abgleich, Bericht an den Supervisor.
+   Bis zur Freigabe nichts an Uploader/AHSentinel/Gehirn/Gilde/Discord, nichts in ein Zip.
+Offen zur Entscheidung: Prüfzweig/Ort des Codes für B) – privates Repo (Vorschlag, damit die Ablage-Logik nicht öffentlich ist) oder raidmaster
+(öffentlich, Job im privaten Repo holt den Code wie die bestehenden Jobs per Pin).

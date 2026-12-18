@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 18.12.2026 05:55 · Uploader 2.3.46 · main 5931cd38
+## Stand 18.12.2026 23:23 · Uploader 2.3.46 · main 5931cd38
 - Job-Repo-Pins: ahledger d77e7444 (Rückweg seit 17.12. 09:20), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97.
 - Zur Abnahme:
   * gehirn-speicher 6462200f (HÖCHSTE STUFE);
@@ -8,11 +8,10 @@
   * allianz-tabellen 5b03ee66;
   * prognose3 3e48f758; bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
+  * 18.12. 2026-12-18-2323: FOREVER-PREIS1 Plan (Bot-Kennzahlen + Job im privaten Repo, Zweig forever, einmaliger Abgleich);
   * 18.12. 2026-12-18-0555: BOT-TESTS-ROT behoben – Uploader 2.3.46, Zip neu, Bot-Tests Lauf 50227891057 grün;
   * 17.12. 12:40 GEHIRN-SPEICHER1 (Spitze 251 statt 357 MB, Journal je Runde, Gehirn-Grenze);
-  * 09:14 WAECHTER-A1 Plan;
-  * 09:13 Gehirn schrieb nicht;
-  * 06:00 / 05:03 / 04:48 / 04:33.
+  * 17.12. WAECHTER-A1 Plan (0914); Gehirn schrieb nicht (0913); weitere 0600/0503/0448/0433.
 
 ## Übergabe an den Nachfolger am PC
 - Gerade in Arbeit: nichts halb. Alles ist gepusht (main + Prüfzweige).
@@ -33,6 +32,7 @@
   -> diese Datei neu -> commit (GoldSentinel, Trailer) -> push -> git show origin/main:<Datei> prüfen.
 
 ## Nächste Schritte (Reihenfolge)
+0. FOREVER-PREIS1 (HOCH): nach Freigabe des Plans bauen (Teil B), Abgleich, Bericht.
 1. Nach Abnahme gehirn-speicher: cherry-pick -x 6462200f auf main (Diff RaidMasterUploader/ gegen 6462200f leer), Suite, gesicherter Push; dann
    Speicher-Zeile + Gehirn-Ergebnis (≥ 34 Runden, faelle ~3800) prüfen.
 2. teilscan a26dacc4 nach Abnahme; ahl-vorrang nur, wenn wieder "wartet" ohne abruf_von.
