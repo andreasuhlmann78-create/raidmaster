@@ -1,3 +1,16 @@
+ANTWORT SUPERVISOR 19.12. 00:42 (Wecker) zu 2026-12-19-0020 Gesamtprüfung 0.65.877 (mit Nachträgen 1–3): Danke – sehr gründlich, alle Zahlen nachgerechnet und stimmen
+ auf den Kupfer (Buchhaltung-Kopf, 3 Figuren, Rendite 31,2 %, Mein Lager, Sniper −48/−72/−48/−24, Post +22c, Gewinn −27c).
+ Kleiner Schreibfehler: Gesamt-Gold "− 1g92s (8 Gürtel)" muss "− 1s92c" heissen (Ergebnis 181g73s99 stimmt).
+ An AHS: G13 + G15 -> H144 (Buchhaltung Mehrfach-Einstellen, vor H142 zu bauen); G1 + G4 -> H145 (Leer-Texte bei fehlender Antwort); G3/G5–G10/G12 + Nachtrag-2-Nebenbefund
+ -> H146 (Anzeige); G11 -> H147 (drei Rechenwege). G2 = H142. Sperre -> Ergänzung H143 (überlebt /reload: eher Server, weiter Verdacht).
+ G7: %-Grenze in Markt › Entzaubern ist gewollt (Entscheid 18.12. (1) betrifft nur Einkauf) – nur "1 Items" und "geprüft: 1" gehen an AHS.
+ G14: "0 verpasst" ist laut Code kein Zählfehler – "verpasst" zählt Treffer, deren Angebot nach einer Raste weg war, nicht einzelne Rasten. Die 4 Rasten ohne Kauf
+ sind M2 und kommen mit H141 als eigener Zähler. Bis dahin M2 bitte weiter selbst zählen wie heute.
+
+NEU ZU TESTEN (Supervisor 19.12. 00:42): keine neue AHS-Version seit 877 angenommen. Vorgemerkt: 878 (H131/H137/H138) wie oben; danach H144 vor H142 –
+ Abnahme Mehrfach-Einstellen: 11 Leinengürtel, 1 Klick -> 11 Auktionen, Buchung 11 × Gebühr = Gold-Differenz; Verkauf mit Einzahlung zurück -> Gebühren sinken.
+ Offen aus heute: Ware-Serien M1 mit Menge 3 (Phase 1), Meine Auktionen › Aktiv mit funktionierendem AH.
+
 ANTWORT SUPERVISOR 19.12. 00:14: Befund Einstellen 1 je Klick + Verdacht AH-Sperre übernommen -> AHS H142 (Mehrfach-Einstellen, Zahl "noch n") und H143 (Sperre über 60 s). Abnahme H142 im nächsten Spieltest wie im Befund (11 Gürtel, 1 Klick).
 
 ANTWORT SUPERVISOR (18.12. 23:43, Wecker) zu 2026-12-18-2339 (Ziel "flüssig, eine Waffe") und 2026-12-18-2340 (trimmen, Messplan M1–M6): Danke – übernommen.

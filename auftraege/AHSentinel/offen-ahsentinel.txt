@@ -1,3 +1,43 @@
+AUSWERTUNG SPIELTEST GESAMTPRÜFUNG 0.65.877 (Supervisor 19.12. 00:42, Wecker) – berichte/Spieltest/2026-12-19-0020-ahsentinel-0.65.877-gesamtpruefung.txt
+ (mit Nachträgen 1–3). Zahlen nachgerechnet: Buchhaltung-Kopf, Gold 3 Figuren, Rendite 31,2 %, Mein Lager, Sniper-Goldkette (−48/−72/−48/−24), Post +22c,
+ Gewinn −27c – alles stimmt auf den Kupfer. Code-Angaben in 877 selbst nachgesehen (unten). Keine neue AHS-Version seit 877. Reihenfolge: H142 erst nach H144.
+
+H144 (MITTEL, Spieltest G13 BELEGT + G15 Verdacht) BUCHHALTUNG MEHRFACH-EINSTELLEN UND RÜCKZAHLUNG EINZAHLUNG:
+ (a) G13: Blizzard-Fenster, Leinengürtel Anzahl 2, 1 Klick -> 2 Auktionen, Gold −2c; Verlauf bucht "Einstellgebühr Menge 2 −1c". Code 877 Seller.lua 2388–2402:
+     Se.externalPost wird beim ERSTEN AUCTION_HOUSE_AUCTION_CREATED auf nil gesetzt, Gold-Differenz 0,5 s danach gemessen (m) -> Verdacht, zu messen: das 2. Event
+     findet kein externalPost mehr und/oder das 2. Gold ist nach 0,5 s noch nicht abgezogen. Ursache belegen (Diag EINSTELLEN zeigt erwartet/abgezogen), dann
+     so bauen, dass jede entstandene Auktion gebucht wird und die Summe = Gold-Differenz (auf den Kupfer). Gilt für AHS-eigenes Mehrfach-Einstellen (H142) genauso:
+     H144 ZUERST, sonst geht die Buchhaltung bei jedem Mehrfach-Einstellen nicht auf.
+ (b) G15: Post 00:31 "Anzahlung zurück 2c" (Gold +22c für Verkauf 20c), Gebühren im Kopf unverändert 1g77s26, keine eigene Zeile im Verlauf. Prüfen: Ledger.lua
+     245/256 (sale.refund aus der Rechnung) und 1032–1045 (fixL1 setzt bei alten Forever-Verkäufen refund = 0). Belegen, ob die 2c als refund gebucht sind
+     (Ledger 1753/1764 ziehen sie von "Gebühren" ab); sonst beheben. Ergebnis mit Zahlen im Bericht.
+ Test mit Gegenprobe (877 rot): fremd 2 Auktionen -> Buchung 2 × Gebühr = Gold; Verkauf mit Einzahlung zurück -> Gebühren sinken um die Einzahlung.
+
+H145 (MITTEL, Spieltest G1 + G4) FALSCHE LEER-TEXTE, WENN DAS AH NICHT ANTWORTET: Bei "nicht bereit" (Sperre 00:09–00:22) zeigte AHS
+ (a) Einkauf "Keine Angebote gefunden." (23:34 waren es 56), (b) Meine Auktionen "0 aktiv – Keine eigenen Auktionen" trotz 12 Einstellungen, (c) Übersicht "Nächster
+ Scan möglich: jetzt". G4: Schnäppchen "nichts billiger … (Preise der letzten 2 Std.)" bei "Scan vor 19 Std.". Auftrag: Leer-Texte unterscheiden "keine Antwort vom AH
+ (nicht bereit seit x s) – später erneut" bzw. "kein Scan in den letzten 2 Std. – scannen" von "wirklich nichts". Nur Anzeige, keine zusätzlichen AH-Anfragen
+ (H143). Locales EN/DE. Test: Sperre nachgestellt -> neuer Text; Gegenprobe 877.
+
+H146 (NIEDRIG, Spieltest G3/G5/G6/G7/G8/G9/G10/G12 + Nachtrag 2) ANZEIGE-SAMMLUNG: G3 Markt › Lücken/Überfüllt/Trends/Unter Ø30: Item-Name vorne in "Was tun";
+ G5 Optionen › Kaufen & Sniper: leeres Kästchen vor Mausrad/vorsichtig/normal/mutig (Zeichen fehlt in der WoW-Schrift); G6 Verkauft: "−0c" -> "0c"; G7/G8
+ "1 Items" -> "1 Item", deDE Prozent mit Komma ("+330,5 %"); G9 Statusleiste "Sync über Gilde: 1 Mitspieler" bricht um; G10 abgeschnittene Texte in Mein Lager/
+ Unter Ø30; G12 Meine Auktionen › Verkauft "Gold unterwegs" ohne zurückkommende Einzahlung (20c statt 22c, BELEGT am Briefkasten); Einkauf: Spalte "Verfügbar"
+ abgeschnitten, Suchfeld nach Reiterwechsel leer. G7 Rest: Markt › Entzaubern behält die %-Grenze – so gewollt (ENTSCHEID 18.12. 04:30 (1), nur Einkauf ohne %),
+ kein Befund; Verdacht, zu messen: warum "geprüft: 1" statt 18 (Runde 10) – mit nächstem Upload belegen.
+
+H147 (NIEDRIG, Spieltest G11, Verdacht, zu messen) DREI ZAHLEN FÜR DASSELBE ITEM: Einfache Leinenhose – Verkaufen-Liste (Marktwert 40c, Günstigstes 2s), Heute
+ ("ca. 2s pro Stück", Gewinn 14s03c für 9 = 1s56/Stk), "Bevor du gehst" (~9s74c je Stück). Die drei Rechenwege im Bericht nebeneinanderstellen (Quelle, Formel);
+ wo ein Weg falsch ist, beheben; gleiche Begriffe = gleiche Zahl.
+
+H143 ERGÄNZUNG (Supervisor 19.12. 00:42, aus Gesamtprüfung): Sperre "nicht bereit" mindestens 00:09:43–00:20:12, übersteht /reload und Neuöffnen, Sniper/Wächter aus;
+ 00:22–00:23 wieder bereit ohne Zutun. Dass sie /reload überlebt, spricht eher für die Server-Seite – bleibt Verdacht, zu messen (Upload: AH-Anfragen von AHS
+ nach dem /reload bis 00:22?). Danach Einkauf, Sniper und Mehrfach-Einstellen (Blizzard) normal.
+
+H141 ERGÄNZUNG (Spieltest G14): "0 verpasst" ist nach Code 877 KEIN Zählfehler: Sniper.lua 3043/3157 zählt "verpasst" je TREFFER (Angebot weg nach einer Raste),
+ nicht je Raste. Die 4 Rasten ohne Wirkung (12 Rasten, 8 Käufe) sind genau M2 -> mit H141 als eigener Zähler "Rasten ohne Kauf" (mit Grund) ins Protokoll und
+ sichtbar neben "verpasst", Begriffe im Tooltip erklären. Phase 1 Einzel 19.12.: 2 s 2/3, 1 s 3/3, 0,5 s 2/3, schnellstmöglich 1/3 (wie Runde 10) – Ziel 3/3 offen.
+
 H142 (HOCH, Meldung des Nutzers 19.12. 00:06 über Spieltest, berichte/Spieltest/2026-12-19-0007-befund-…-einstellen-nur-1-je-klick.txt) MEHRERE EINZEL-ITEMS
  MIT EINEM KLICK EINSTELLEN: Nutzer: "man kann nicht mehr 11 items aufs mal verkaufen … man muss immer den Verkaufsknopf drücken pro Item" – "konnte es das früher?" "ja hat er".
  Im Code belegt (877, Seller.lua ~1536–1545): postQty = 1, pcall(C.PostItem, loc, duration, 1, nil, unitPrice), Rest "noch n: nochmal 'Einstellen' klicken".
