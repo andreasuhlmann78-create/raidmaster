@@ -36,6 +36,9 @@ H141 (MITTEL, aus Ziel 23:40, nur Messung, kein Kaufweg) TRIMM-MESSWERTE IM PROT
  (berichte/Spieltest/2026-12-18-2340-entscheid-sniper-trimmen-messplan.txt) als Zahlen: M1 Rasten -> Kauf-Schritte, M2 verlorene Rasten (mit Grund, deckt H140),
  M3 Zeit letzte Raste -> nächste eigene Suche, M4 Kauf -> nächster kaufbarer Treffer, M5 Treffer erscheint -> kaufbar. Mit 878 oder der nächsten Version.
  Reihenfolge Sniper: 878 (H131+H137+H138) -> H141 + Messung H139 -> Umsetzung H139 nach Entscheid Supervisor -> H140 nach Upload.
+ REIHENFOLGE DES NUTZERS 18.12. 23:41 (über Spieltest, berichte/Spieltest/2026-12-18-2341-…): "erst Singletarget und dann Multitarget". Phase 1 = genau 1 Ziel aktiv,
+  trimmen (Ware und Einzel je für sich), bis M1–M6 nicht mehr besser werden; Phase 2 = mehrere Ziele (zusätzlich: Raste nie an das falsche Ziel). Ende Phase 1 entscheidet
+  der Nutzer. Für AHS: Trimm-Änderungen in Phase 1 dürfen Mehr-Ziel-Betrieb nicht brechen, werden aber nur mit 1 Ziel abgenommen.
 
 PRÜFUNG 0.65.877 (Supervisor 18.12. 08:42, Wecker) – 877 (H106 Entzauber-Schnäppchen: jedes Teil mit Gewinn > 0, Budget-Knopf weg) ANGENOMMEN MIT BEFUND H137 (NIEDRIG).
  Zip md5 d8e932e7 ✓ (= Bericht 0816), 122 Dateien ✓. addon_check OK, Lua-Syntax mit lupa ✓.

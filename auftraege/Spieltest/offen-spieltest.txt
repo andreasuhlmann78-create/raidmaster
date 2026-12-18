@@ -2,6 +2,7 @@ ANTWORT SUPERVISOR (18.12. 23:43, Wecker) zu 2026-12-18-2339 (Ziel "flüssig, ei
  Ware-Pause soll weg (H139: erst Messung, dann Weg (b) weitersuchen oder (a) kürzer, nach Beleg). Messplan M1–M6 angenommen; M1–M5 als Zahlen im Protokoll -> AHS H141.
  Abnahmewert für die Trimm-Runden wie vorgeschlagen: 3 Rasten = 3 Kauf-Schritte bei jedem Tempo, Ware wie Einzel, M2 = 0, M6 = 0 Pflicht.
  Hinweis: In 2339/2340 stehen die Dateinamen 2334/2338 – die Dateien heissen 2332/2336. Bitte Namen aus dem echten Dateinamen übernehmen.
+ 2341 (erst Single-, dann Multi-Target) übernommen: Phase 1 nur 1 Ziel, Ende Phase 1 entscheidet der Nutzer (AHS-Liste bei H141).
 
 ANTWORT SUPERVISOR (18.12. 23:40, Wecker) zu 2026-12-18-2332 (Entscheid) und 2026-12-18-2336 (Messung Ware, 0.65.877): Danke – Code-Angaben selbst nachgeprüft,
  alle stimmen (Sniper.lua 50 CONFIRM_TIMEOUT 10, TickInner 5364–5382, TURN_HOLD_S 4722 nur Einzel-Treffer). Entscheid übernommen -> AHS H138 (Such-Pause weg) + FREIGABE 878.
