@@ -15,7 +15,7 @@ H139 (MITTEL, Spieltest 23:36 P1/P3, im Code belegt 0.65.877) PAUSE BEI WARE = R
  Sn:TickInner 5364–5382: solange self.pending (nicht p.auto) besteht, "return" vor jeder Suche; erst nach Bestätigung oder 10 s ("Reservierter Preis verfallen")
  sucht er wieder. Gemessen P3: ~12–14 s ohne Suche nach EINER Raste. TURN_HOLD_S gilt laut 4721/5452 nur für Einzel-Treffer -> H138 allein ändert bei Ware nichts.
  Beim Sofortkauf (p.auto, ready) sucht der Sniper schon heute weiter (5380–5382).
- Das ist Kaufweg (Waren-Reservierung) -> KEINE Freigabe durch den Supervisor. WARTET AUF NUTZER (siehe unten).
+ Das ist Kaufweg (Waren-Reservierung) -> erst Messung, Weg siehe ENTSCHEID H139 unten.
  Auftrag JETZT nur Messung, ohne Kaufweg-Änderung: in SNIPER-KAUF je Reservierung Dauer bis Bestätigung/Verfall und ob in dieser Zeit eine 2. Raste kam; dazu aus
  vorhandenen Sofortkauf-Daten belegen, ob eine eigene Suche während einer Reservierung (p.auto) die Reservierung/den Preis verändert hat (Verdacht, zu messen).
 
@@ -23,9 +23,19 @@ H140 (NIEDRIG, Spieltest 23:36 P2, Verdacht, zu messen) RASTE BEIM LISTENWECHSEL
  (56 -> 57), Zähler "verpasst" +1. Auftrag: mit dem nächsten Upload in SNIPER-RASTEN/SNIPER-KAUF den Grund dieser Raste belegen (Treffer gewechselt? nicht bereit?).
  Erst bei belegter Ursache bauen; Kaufweg nur nach Entscheid.
 
-WARTET AUF NUTZER (Supervisor 18.12. 23:40) – zu H139: Bei Ware wartet der Sniper nach der 1. Raste bis zu 10 s auf die 2. Raste (Preis reserviert). Soll auch diese
- Pause weg? Möglich (a) Wartezeit kürzer, z. B. 3 s, dann verfällt der reservierte Preis früher; (b) weitersuchen, während der Preis reserviert ist (wie beim Sofortkauf),
- erst nach Messung H139; (c) so lassen. Empfehlung Supervisor: erst Messung H139, dann (b), sonst (a).
+ENTSCHEID H139 (Supervisor 18.12. 23:43, nach Ziel des Nutzers 23:39/23:40 unten – ersetzt die Frage "WARTET AUF NUTZER 23:40"): Die Ware-Pause soll weg
+ (Variante "so lassen" entfällt). Weg: zuerst Messung H139; belegt sie, dass eine eigene Suche während der Reservierung den reservierten Preis/das Angebot nicht ändert ->
+ (b) weitersuchen wie beim Sofortkauf; sonst (a) Wartezeit kürzer. Welcher Weg, entscheidet der Supervisor nach der Messung (Bericht mit Belegen). Bedingungen in jedem
+ Fall: Sn:PriceOK und Max/Budget-Prüfung vor jedem Kauf unverändert, 2. Raste kauft nur das bestätigte Angebot, kein Kauf ohne Raste (Forever blockt ihn ohnehin).
+
+ZIEL DES NUTZERS 18.12. 23:39/23:40 (über Spieltest, berichte/Spieltest/2026-12-18-2339-… und -2340-…): Sniper "flüssiger Kauf und Ablauf", "eine Waffe";
+ "trimmen, bis wir das Maximum rausgeholt haben" = Runden Ändern -> Messen im Spiel -> Ändern. Gilt weiter: Entscheide 16.12. (Mausrad kauft schnell, Raste immer frei
+ zum Kaufen, Fenster bleibt beim Item, zwei Schritte bei Ware normal). Gold-Sicherheit geht immer vor Tempo (M6).
+
+H141 (MITTEL, aus Ziel 23:40, nur Messung, kein Kaufweg) TRIMM-MESSWERTE IM PROTOKOLL: je Rasten-Serie in SNIPER-RASTEN die Kennzahlen des Messplans
+ (berichte/Spieltest/2026-12-18-2340-entscheid-sniper-trimmen-messplan.txt) als Zahlen: M1 Rasten -> Kauf-Schritte, M2 verlorene Rasten (mit Grund, deckt H140),
+ M3 Zeit letzte Raste -> nächste eigene Suche, M4 Kauf -> nächster kaufbarer Treffer, M5 Treffer erscheint -> kaufbar. Mit 878 oder der nächsten Version.
+ Reihenfolge Sniper: 878 (H131+H137+H138) -> H141 + Messung H139 -> Umsetzung H139 nach Entscheid Supervisor -> H140 nach Upload.
 
 PRÜFUNG 0.65.877 (Supervisor 18.12. 08:42, Wecker) – 877 (H106 Entzauber-Schnäppchen: jedes Teil mit Gewinn > 0, Budget-Knopf weg) ANGENOMMEN MIT BEFUND H137 (NIEDRIG).
  Zip md5 d8e932e7 ✓ (= Bericht 0816), 122 Dateien ✓. addon_check OK, Lua-Syntax mit lupa ✓.
