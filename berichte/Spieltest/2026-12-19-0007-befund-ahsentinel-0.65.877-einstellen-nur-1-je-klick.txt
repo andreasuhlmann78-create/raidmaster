@@ -29,3 +29,19 @@ Vorschlag (Prüfer, zu messen vor dem Bau):
   Nachschlagewerk nachsehen); Gebühr = Summe; Gold muss auf den Kupfer aufgehen.
 - Messung im Spiel: 11 Leinengürtel, 1 Klick -> 11 Auktionen in Meine Auktionen, Gebühr 11 x 1c, keine Lua-Fehler.
 Prüfer testet das im nächsten Spieltest.
+
+== Nachtrag Spieltest 19.12.2026 00:07–00:11 (Prüfer im Spiel) ==
+T1 00:07:28  Vorher: 10 Leinengürtel in den Taschen, Gold 181g75s71.
+T2 00:07:34  /run C_AuctionHouse.PostItem(<Leinengürtel>, 1, 2, nil, 24) aus dem Chat -> "Interface-Aktion auf Grund eines
+             Addons fehlgeschlagen", Rückgabe nil. 00:07:47: weiter 10 Gürtel, Gold unverändert. Aus /run ist PostItem
+             gesperrt – kein Beleg für oder gegen Menge > 1 (AHS ruft es aus einem Knopf-Klick auf, das geht).
+T3 00:08–00:10 Blizzards eigenes Verkaufsfenster (AHS kurz ausgeblendet): Leinengürtel, Feld "Anzahl" + Knopf "Maximum"
+             vorhanden, Anzahl 2 x 24c -> Einzahlen 2c, Gesamtpreis 48c. Blizzard bietet also Mehrfach-Einstellen an.
+             Knopf "Auktion erstellen" blieb grau, Tooltip "Ihr macht das zu schnell", rechts "Suche..." ohne Ende.
+             C_AuctionHouse.IsThrottledMessageSystemReady() = false um 00:09:43, 00:09:54, 00:10:15 (nach Schliessen
+             und Neuöffnen des AH) und 00:10:47 -> über 1 Minute nicht bereit. Nicht eingestellt, nichts bezahlt.
+NEUER VERDACHT (zu messen): Die AH-Nachrichtensperre war über 60 s dauernd "nicht bereit", obwohl Sniper und Wächter aus
+waren und auch nach Neuöffnen des AH. Klären, ob AHS im Hintergrund die Sperre belegt (Scan, Preisprüfung, Ruhemodus-
+Aufgaben, Diagnose SERVER-BEREIT/AHS-POST) – das würde auch Blizzards eigenes Fenster und jeden Kauf/Einstellvorgang bremsen.
+Ergebnis bisher: Mehrfach-Einstellen ist in Blizzards Forever-UI vorgesehen (Feld Anzahl, PostItem quantity); der Klick-Test
+mit Menge 2 steht noch aus (Sperre). Gold am Ende unverändert 181g75s71.
