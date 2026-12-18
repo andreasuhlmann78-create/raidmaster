@@ -2,7 +2,8 @@ ENTSCHEID NUTZER 18.12. 04:30 – H106 SORTIERUNG / ENTZAUBER-SCHNÄPPCHEN (erse
  (1) Markt › Entzaubern: bleibt wie heute nach GEWINN JE GOLD (Excel-Vorbild AHledger).
  (2) Einkauf › Entzauber-Schnäppchen: "dort sollen alle Items angezeigt werden, die Gewinn bringen, ohne Prozentsatz Gewinn" -> KEINE Rendite-Mindestgrenze (%) mehr
      als Filter: jedes Teil mit Gewinn > 0 (nach Gebühren, Einstand = Kaufpreis, Materialwert wie bisher) erscheint. Sortierung dort weiter nach Gewinn je Stück.
-     Budget-Knopf ("Höchstens 5g/10g/…") und Gold-Schutz (Sn:PriceOK, Preisprüfung vor dem Kauf) bleiben unverändert. Leer-Text (H120/H124) entsprechend: Ursache
+     NUTZER 04:31: Budget-Knopf ("Höchstens 5g/10g/…") in Einkauf › Entzauber-Schnäppchen ENTFÄLLT (braucht es dort nicht). Preisprüfung vor dem Kauf
+     (Angebot laden, nur zum angezeigten Preis kaufen): WARTET AUF NUTZER (Supervisor hat Rückfrage gestellt) – bis dahin UNVERÄNDERT lassen. Leer-Text (H120/H124) entsprechend: Ursache
      "Rendite unter x %" entfällt. Verdacht, zu klären mit dem Nutzer, falls unklar: ob auch die %-Spalte verschwinden soll – bis dahin Spalte stehen lassen, nur Filter weg.
  Test: Teil mit 1c Gewinn erscheint; Teil mit 0c/negativ nicht; Gegenprobe 871 rot. Kaufweg unverändert.
 
