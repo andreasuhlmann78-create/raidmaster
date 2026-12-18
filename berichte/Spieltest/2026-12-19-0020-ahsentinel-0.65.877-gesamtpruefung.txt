@@ -57,3 +57,16 @@ G12 Verdacht Post: Meine Auktionen › Verkauft zeigt "Gold unterwegs: 20c (2 Ve
 == 3. Offen (braucht ein funktionierendes AH) ==
 Einkauf-Suche, Sniper M1–M6, Mehrfach-Einstellen (Blizzard-Fenster 2 x 24c), Meine Auktionen › Aktiv, C4 Post/Einzahlung.
 Vorschlag an den Nutzer: einmal ab- und wieder anmelden; prüfen, ob die Sperre dann weg ist (das sagt, ob AHS oder Server).
+
+== Nachtrag 19.12.2026 00:22–00:24 (AH antwortet wieder) ==
+00:22 Bild des Nutzers: Blizzard-Verkaufsfenster lädt wieder (58 verfügbar, Liste 24c, eigene mit Häkchen), Knopf aktiv.
+      -> Die Sperre (mind. 00:09:43–00:20:12) hat sich ohne Zutun von AHS-Seite gelöst; Ursache weiter offen (G1 bleibt:
+      die Texte bei fehlender Antwort sind falsch).
+00:23:21 Bereit = true, Gold 181g75s71.
+M-EIN-1 (BELEGT): Blizzard-Fenster, Leinengürtel, Anzahl 2, 24c, 2 Std., EIN Klick auf "Auktion erstellen" (00:23:2x)
+      -> Chat zweimal "Auktion erstellt.", Gold 00:23:34 = 181g75s69 (−2c = 2 x 1c Einzahlung).
+      Forever erlaubt also mehrere Einzel-Auktionen mit einem Klick (PostItem mit quantity). Stützt G2 / Befund 0006.
+G13 MITTEL (BELEGT) Buchhaltung bucht das Mehrfach-Einstellen falsch: Verlauf "19.12. 00:23 · Einstellgebühr · Leinengürtel ·
+      Menge 2 · −1c · Verkaufen" – bezahlt wurden 2c (Gold −2c). Menge richtig erkannt, Betrag nur für 1 Stück.
+      Muss vor dem Bau von G2 behoben sein, sonst geht die Buchhaltung bei jedem Mehrfach-Einstellen nicht auf.
+Lua-Fehler 00:23:09 kam von MEINEM zu langen /run-Befehl (Chat schneidet ab, "'do' expected near '<eof>'"), nicht von AHS.
