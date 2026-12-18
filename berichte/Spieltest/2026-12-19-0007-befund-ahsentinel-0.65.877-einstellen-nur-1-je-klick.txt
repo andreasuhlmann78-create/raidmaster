@@ -1,0 +1,31 @@
+Befund AHSentinel 0.65.877 – Einstellen: Einzel-Items nur noch 1 Stück je Klick (externer Prüfer)
+Stand 19.12.2026 00:07 · Schwere: MITTEL (Bedienung, kein Gold-Risiko) · für den Supervisor -> auftraege/AHSentinel/
+
+Meldung Nutzer 19.12.2026 00:06 (mit Bild, 00:05): "man kann nicht mehr 11 items aufs mal verkaufen...mann muss immer
+den verkausknopf drücken pro item..." – Rückfrage "konnte es das früher?": "ja hat er" (00:06).
+
+Bild des Nutzers (Verkaufen › Einstellen, Leinengürtel, Einzel-Item, nicht Ware):
+- Menge 11 eingetippt, Text darunter "Auktionen à 1 Stück (von 11)", 2 Std., 24c/Stück.
+- Chat zweimal: "Eingestellt: 1x Leinengürtel für 24c/Stück (Einstellgebühr 1c) - noch 14: nochmal 'Einstellen' klicken".
+  (Hinweis: "noch 14" bei Menge 11 im Feld – Zahl bitte prüfen, Verdacht: zählt "noch" aus einer früheren Menge / allen
+  Stücken in den Taschen statt aus der eingegebenen Menge.)
+
+Ursache im Code (0.65.877, Seller.lua ~Z. 1536–1545):
+  postQty = 1
+  ok, err = pcall(C.PostItem, loc, duration, 1, nil, unitPrice)
+  … pendingPost.left = (not commodity) and (qty - 1) or 0  -> Meldung "noch %d: nochmal 'Einstellen' klicken" (Z. 2443)
+Je Klick wird genau 1 Auktion eingestellt. So schon in 0.65.717 (ältere Zips nicht im Repo, der Nutzer sagt, es ging früher).
+
+Blizzard kann es in Forever selbst in einem Aufruf (Blizzard-Code Forever, laut Nachschlagewerk, belegt in der Quelle):
+- C_AuctionHouse.PostItem(item, duration, quantity, bid?, buyout?) -> needsConfirmation (quantity ist ein Parameter).
+- Blizzard_AuctionHouseItemSellFrame.lua: GetPostDetails() gibt self:GetQuantity() weiter, StartPost ruft
+  C_AuctionHouse.PostItem(item, duration, quantity, …); bei Menge > 1 startet AuctionHouseMultisellProgressFrame (Z. 101)
+  – Blizzard stellt also mehrere gleiche Einzel-Items mit EINEM Klick ein (Mehrfachverkauf).
+
+Vorschlag (Prüfer, zu messen vor dem Bau):
+- PostItem mit quantity = eingegebene Menge (gleiche Items, gleicher Preis, gleiche Dauer) in EINEM Klick, wie Blizzard.
+- needsConfirmation/ConfirmPostItem wie Blizzard behandeln (H126 offen).
+- Buchhaltung/Einstellgebühr: je Auktion buchen (AUCTION_MULTISELL_UPDATE / -COMPLETE / -FAILURE beachten, Events im
+  Nachschlagewerk nachsehen); Gebühr = Summe; Gold muss auf den Kupfer aufgehen.
+- Messung im Spiel: 11 Leinengürtel, 1 Klick -> 11 Auktionen in Meine Auktionen, Gebühr 11 x 1c, keine Lua-Fehler.
+Prüfer testet das im nächsten Spieltest.
