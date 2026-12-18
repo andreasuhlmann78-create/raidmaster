@@ -1,11 +1,14 @@
 # Stand Discord-Sitzung
 
-## Stand 18.12.2026 05:27 · Bot 1.5.213 auf main, 1.5.214 auf Prüfzweig pruefung/forever-stuendlich · Server 58 GB, 38 GB frei
+## Stand 18.12.2026 05:40 · Bot 1.5.215 auf main (enthält 1.5.214 FOREVER-STUENDLICH) · Server 58 GB, 38 GB frei
 
 ## Gerade in Arbeit
-- FOREVER-STUENDLICH (Auftrag 18.12. 05:20) ist umgesetzt, zur Prüfung, auf dem Prüfzweig, NICHT main. Der Bot würde es sonst sofort selbst holen.
-  forever_ah.py: alle 15 Min. bedingt abfragen; nur Kennzahlen in data/forever_ah/; höchstens 30 Tage; 2 GB-Grenze; 3 Fehler -> #bot-befehle.
-  Bericht 2026-12-18-0526-forever-stuendlich.txt. Frage an den Supervisor: Mail-Weg (der Server kann keine Mail senden).
+- FOREVER-STUENDLICH (Auftrag 18.12. 05:20): vom Supervisor angenommen, auf main (1.5.214). Der Bot holt es selbst (Update alle 30 Min.).
+  Danach messen lassen: Protokoll "Forever-AH", Dateigrösse je Stand, Ordnergrösse (Verdacht 1,4 GB/30 Tage). Mail-Weg: Frage an den Supervisor offen.
+- Nutzer 05:36–05:38: Inhalt auswerten (Verkauf/Abbruch/Dauer, "was sonst wichtig ist") + Häuser über Blizzard + wowfah zuordnen.
+  Werkzeug --inhalt 113 und --wowfah (Bot 1.5.215) ist umgesetzt, zur Prüfung. Übergabe 2026-12-18-0540-uebergabe-homezugriff-inhalt-zuordnung.txt.
+  Belegt: Blizzard liefert KEIN verkauft/abgebrochen/Verkäufer/Einstellzeit, nur Schnappschüsse -> Ableitung über Angebots-ids.
+  FOREVER-STUENDLICH (1.5.214) vom Supervisor angenommen und auf main (77848f184); der Bot holt es selbst.
 - W4-FOREVER: gemessen 18.12. 04:08 UTC (Homezugriff). 4 Rulesets, 15 Häuser; Haus 113 = PvP Horde wahrscheinlich (BELEG-113 läuft bei Homezugriff).
 - Alte ZIPs: gelöscht 18.12. 04:09 UTC durch Homezugriff (6,47 GB, frei jetzt 38 GB). Erledigt aus Sicht der Discord-Sitzung.
 - SCAN-BITTE1 (+ Nachtrag 11.12.: Hinweis auf neue AHS-Version): Texte am 10.12. gezeigt; wartet auf Name/Kanal/OK des Nutzers.
@@ -17,12 +20,12 @@
   (Zugang zum Server: kennt der Nutzer – nicht im Repo; Messungen am Server macht zurzeit "Homezugriff")
 - Wecker: Diese Sitzung hat KEINE eigenen Wecker/geplanten Aufgaben (Nutzung sparen). Nichts neu zu stellen. (Betreuung "Discord und Zenial"
   gehört zum Projekt Online-Präsenz, nicht hierher.)
-- Nächster Handgriff: Supervisor-Annahme von FOREVER-STUENDLICH abwarten (Zweig pruefung/forever-stuendlich). Danach git cherry-pick des
-  Zweig-Commits auf main, Tests, Push. Der Bot holt 1.5.214 selbst; danach Protokoll "Forever-AH" und Dateigrössen am Server ansehen lassen.
+- Nächster Handgriff: Homezugriff-Ergebnis zu --wowfah/--inhalt (Übergabe 2026-12-18-0540) auswerten; FOREVER-STUENDLICH am Server ansehen lassen
+  (sudo journalctl -u raidmaster --since -2h | grep Forever-AH; sudo du -sh /opt/raidmaster/data/forever_ah).
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, git log --oneline -5 -- auftraege/Discord/, offen-discord.txt lesen.
-2. Nach Annahme FOREVER-STUENDLICH: Prüfzweig auf main (Cherry-pick), danach Protokoll/Dateigrösse am Server messen lassen. 3. Nutzungsrechte: Supervisor. 4. SCAN-BITTE1 senden (nach Name/Kanal/OK).
+2. Zuordnung + Inhalt auswerten (Homezugriff); FOREVER-STUENDLICH-Protokoll am Server prüfen lassen. 3. Nutzungsrechte: Supervisor. 4. SCAN-BITTE1 senden (nach Name/Kanal/OK).
 5. Raid-Übersichten 1.2 im Discord prüfen. 6. PREIS-DB1 nach Freigabe: preisdb_einrichten.sh + sicherung_einrichten.sh erneut.
 
 ## Offen beim Nutzer
@@ -30,6 +33,7 @@
 - Alte ZIPs: OK erteilt, frühestens 18.12. (Homezugriff anstossen). Begrüssung aller Neuen über den 31.12. hinaus?
 
 ## Entscheide des Nutzers seit letztem Stand
+- 18.12. 05:36–05:38: Forever-Daten auswerten (was drin ist, abgebrochen, Verkaufsdauer, was sonst wichtig), Häuser über Blizzard + wowfah identifizieren.
 - 18.12. 05:18 (via Homezugriff/Supervisor): Forever-AH stündlich messen, Nutzungsrechte klären (Auftrag FOREVER-STUENDLICH).
 - 18.12. 05:05 "lösch die alten Daten" (ZIPs, erledigt durch Homezugriff).
 - 17.12. 20:33 alte ZIPs auf dem Server löschen (6,34 GB): "ja aber nicht mehr heute" -> frühestens 18.12.
@@ -46,4 +50,4 @@
 - Öffentliches Repo: keine Spielernamen, Server-Adresse, Tokens; AHledger-Abmachungen nur "Nutzung geklärt".
 - Verboten: #mc-dkp leeren, "Server zurücksetzen", Rolle Mitglied automatisch, config.json/uploader_config.json/daten_config.json/token.txt
   lesen oder ändern, Passwörter tippen.
-- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (602 OK auf main, 608 auf dem Prüfzweig); Befehlsliste: tests/test_befehle_liste.py --schreiben.
+- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (602 OK auf main, 611 auf main); Befehlsliste: tests/test_befehle_liste.py --schreiben.

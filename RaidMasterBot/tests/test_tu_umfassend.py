@@ -425,6 +425,8 @@ REGRESSIONEN = {
     "T-FOREVER-STUENDLICH": ("test_forever_ah", "Forever", "test_T_FOREVER_STUENDLICH_lauf_304_und_datei"),
     "T-FOREVER-30-TAGE": ("test_forever_ah", "Forever", "test_aufbewahrung_30_tage"),
     "T-FOREVER-FEHLER3": ("test_forever_ah", "Forever", "test_drei_fehler_meldung_und_entwarnung"),
+    "T-W4-FOREVER-INHALT": ("test_forever_ruleset", "Inhalt", "test_vergleich"),
+    "T-W4-FOREVER-ZUORDNUNG": ("test_forever_ruleset", "Zuordnung", "test_genau_und_abweichung"),
     "T-W4-FOREVER-WERKZEUG": ("test_forever_ruleset", "Ablauf", "test_ablauf_und_takt"),
     "T-W4-FOREVER-STREAM": ("test_forever_ruleset", "Zerlegen", "test_jede_stueckgroesse_gleiches_ergebnis"),
     "T-W4-MESSEN": ("test_blizzard_verdichten", "Verdichten", "test_T_W4_MESSEN_lauf"),

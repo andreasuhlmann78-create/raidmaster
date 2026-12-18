@@ -522,6 +522,37 @@ def forever_ruleset(region: str, tok: str, say, items=PREIS_ITEMS) -> dict:
     return out
 
 
+def parse_wowfah(text: str) -> dict:
+    """"PvP=233919,225577,36436;Normal=…;RP=…;RP-PvP=…" (Allianz, Horde, Schwarzmeer wie auf wowfah.com) -> {(Ruleset, Fraktion): Anzahl}.
+    Tausender-Trenner ' und . und _ werden entfernt."""
+    out = {}
+    for teil in [t for t in text.split(";") if t.strip()]:
+        name, _, zahlen = teil.partition("=")
+        werte = [int(re.sub(r"[ '._]", "", z)) for z in zahlen.split(",") if z.strip()]
+        if len(werte) != 3:
+            raise ValueError(f"{name.strip()}: 3 Zahlen erwartet (Allianz, Horde, Schwarzmeer)")
+        for fr, n in zip(("Allianz", "Horde", "Schwarzmeer"), werte):
+            out[(name.strip(), fr)] = n
+    return out
+
+
+def zuordnen(summen: dict, wowfah: dict) -> tuple[dict, list[str]]:
+    """Haus-IDs zu wowfah-Feldern über die GENAU gleiche Anzahl Einträge (Auktionen + Waren desselben Stands; geprüft 18.12. an US:
+    Summe 1'568'900 = wowfah). Eindeutig = genau ein Haus mit dieser Zahl. Rückgabe ({Feld: Haus oder None}, Zeilen)."""
+    zuo, lines = {}, []
+    for feld, n in sorted(wowfah.items()):
+        treffer = [h for h, s in summen.items() if s == n]
+        zuo[feld] = treffer[0] if len(treffer) == 1 else None
+        naechst = min(summen.items(), key=lambda hs: abs(hs[1] - n)) if summen else (None, 0)
+        lines.append(f"  Z) wowfah {feld[0]} {feld[1]} {n}: " + (f"= Haus {treffer[0]} (genau)" if len(treffer) == 1 else
+                     (f"mehrdeutig {treffer}" if treffer else f"kein genauer Treffer (nächstes Haus {naechst[0]}: {naechst[1]}, "
+                                                              f"Abweichung {naechst[1] - n:+d} – anderer Stand?)")))
+    eindeutig = sum(1 for v in zuo.values() if v is not None)
+    lines.append(f"  Z) ERGEBNIS Zuordnung: {eindeutig} von {len(wowfah)} Feldern genau einem Haus zugeordnet"
+                 + (" – BELEGT, sofern beide denselben Stand zeigen (wowfah 'Data as of' = Last-Modified)" if eindeutig == len(wowfah) else ""))
+    return zuo, lines
+
+
 def takt(region: str, tok: str, say, abrufe: list[dict]) -> list[dict]:
     """e) Nur Last-Modified je Abruf erneut, mit If-Modified-Since (304 = unverändert). Antwort wird NICHT gelesen."""
     auth = {"Authorization": "Bearer " + tok}
@@ -545,6 +576,118 @@ def takt(region: str, tok: str, say, abrufe: list[dict]) -> list[dict]:
     return res
 
 
+# ---------------------------------------------------------------------------------------------------------------------------
+# W4-FOREVER-INHALT (Wunsch des Nutzers 18.12.2026 05:36/05:37: "was alles drin ist, z. B. abgebrochene Auktionen oder wie lange es geht bis
+# ein Item verkauft war … und was sonst noch wichtig ist"). Blizzard liefert nur SCHNAPPSCHÜSSE der laufenden Angebote (Felder gemessen 18.12.:
+# Auktionen id, item.id, buyout, quantity, time_left; Waren id, item.id, quantity, unit_price, time_left) – kein Verkäufer, kein Einstellzeitpunkt,
+# kein "verkauft"/"abgebrochen". Was sich daraus ableiten lässt, misst dieser Vergleich zweier aufeinanderfolgender Stände EINES Hauses:
+#   neu / weg / geblieben (über die Angebots-id), weg nach time_left im alten Stand (SHORT = vermutlich abgelaufen; länger = vor Ablauf weg =
+#   verkauft ODER abgebrochen – nicht unterscheidbar), Preis-/Mengenänderung bei gleicher id (ist die id stabil?), Verteilung time_left,
+#   Unterbieten (neue Angebote unter dem bisherigen Min-Preis), je Ziel-Item dieselben Zahlen. Nur Zählwerte, nichts gespeichert.
+# ---------------------------------------------------------------------------------------------------------------------------
+def schnappschuss(region: str, tok: str, rid, haus, suffix: str = "", lm_alt: str = "") -> dict:
+    """Ein Stand: {"code", "lm", "a": {id: (item, time_left, stueckpreis, menge)}}. Bei 304 / gleichem Last-Modified ohne Daten."""
+    hdr = {"Authorization": "Bearer " + tok}
+    if lm_alt:
+        hdr["If-Modified-Since"] = lm_alt
+    r, err = _oeffnen(_url(region, f"/data/wow/ruleset/{rid}/auctions/{haus}{suffix}"), hdr)
+    if r is None:
+        return {"code": err[0], "lm": hget(err[1], "Last-Modified", lm_alt if err[0] == 304 else "-"), "a": None}
+    with r:
+        lm = hget(dict(r.headers), "Last-Modified")
+        if lm_alt and lm == lm_alt:
+            return {"code": 304, "lm": lm, "a": None}
+
+        def chunks():
+            while True:
+                c = r.read(CHUNK)
+                if not c:
+                    return
+                yield c
+        a = {}
+        for e in iter_eintraege(chunks()):
+            it = e.get("item") if isinstance(e.get("item"), dict) else {}
+            a[e.get("id")] = (it.get("id"), str(e.get("time_left", "-")), stueckpreis(e), e.get("quantity") if isinstance(e.get("quantity"), int) else 1)
+        return {"code": r.status, "lm": lm, "a": a}
+
+
+def vergleich(alt: dict, neu: dict, items=PREIS_ITEMS) -> dict:
+    """Zählwerte zwischen zwei Ständen (dicts aus schnappschuss()["a"])."""
+    ka, kn = set(alt), set(neu)
+    weg, dazu, blieb = ka - kn, kn - ka, ka & kn
+    tl_alt, weg_tl, tl_wechsel = {}, {}, {}
+    for i, (_, tl, _, _) in alt.items():
+        tl_alt[tl] = tl_alt.get(tl, 0) + 1
+    for i in weg:
+        tl = alt[i][1]
+        weg_tl[tl] = weg_tl.get(tl, 0) + 1
+    preis_anders = sum(1 for i in blieb if alt[i][2] != neu[i][2])
+    menge_anders = sum(1 for i in blieb if alt[i][3] != neu[i][3])
+    item_anders = sum(1 for i in blieb if alt[i][0] != neu[i][0])
+    for i in blieb:
+        k = f"{alt[i][1]}->{neu[i][1]}"
+        tl_wechsel[k] = tl_wechsel.get(k, 0) + 1
+    # Unterbieten: neue Angebote unter dem bisherigen Min-Stückpreis desselben Items
+    min_alt = {}
+    for it, _, p, _ in alt.values():
+        if p is not None and (it not in min_alt or p < min_alt[it]):
+            min_alt[it] = p
+    unter = sum(1 for i in dazu if neu[i][2] is not None and neu[i][0] in min_alt and neu[i][2] < min_alt[neu[i][0]])
+    je_item = {}
+    for iid in items:
+        a_i = {i for i, v in alt.items() if v[0] == iid}
+        n_i = {i for i, v in neu.items() if v[0] == iid}
+        w = a_i - n_i
+        je_item[iid] = {"alt": len(a_i), "neu": len(n_i), "weg": len(w), "dazu": len(n_i - a_i),
+                        "weg_frueh": sum(1 for i in w if alt[i][1] not in ("SHORT",)),
+                        "stueck_weg": sum(alt[i][3] for i in w)}
+    return {"alt": len(alt), "neu": len(neu), "weg": len(weg), "dazu": len(dazu), "blieb": len(blieb), "tl_alt": tl_alt, "weg_tl": weg_tl,
+            "tl_wechsel": tl_wechsel, "preis_anders": preis_anders, "menge_anders": menge_anders, "item_anders": item_anders,
+            "unterboten": unter, "je_item": je_item}
+
+
+def inhalt_messen(region: str, tok_fn, say, haus=113, rid=1, warten_min: int = 90, takt_min: int = 5, schlaf=time.sleep) -> list[dict]:
+    """Stand 1 von Auktionen + Waren eines Hauses, dann alle takt_min Minuten nachsehen, bis beide einen NEUEN Stand haben (höchstens
+    warten_min), Stand 2, Vergleich ausgeben. tok_fn() liefert einen gültigen Token (wird je Abruf neu geholt, falls nötig)."""
+    erg = []
+    for art, suffix in (("Auktionen", ""), ("Waren", "/commodities")):
+        s1 = schnappschuss(region, tok_fn(), rid, haus, suffix)
+        if s1["a"] is None:
+            say(f"  Haus {haus} {art}: Stand 1 -> {s1['code']} – Abbruch für diese Art")
+            continue
+        say(f"  Haus {haus} {art}: Stand 1 Last-Modified {s1['lm']}, {len(s1['a'])} Angebote")
+        erg.append({"art": art, "suffix": suffix, "s1": s1})
+    offen = list(erg)
+    gewartet = 0
+    while offen and gewartet < warten_min:
+        schlaf(takt_min * 60)
+        gewartet += takt_min
+        for e in list(offen):
+            s2 = schnappschuss(region, tok_fn(), rid, haus, e["suffix"], e["s1"]["lm"])
+            if s2["a"] is None:
+                continue
+            e["s2"] = s2
+            offen.remove(e)
+            v = vergleich(e["s1"]["a"], s2["a"])
+            e["v"] = v
+            e["s1"]["a"] = None          # Speicher frei, bevor die nächste Art kommt
+            say(f"  Haus {haus} {e['art']}: Stand 2 Last-Modified {s2['lm']} (nach ~{gewartet} Min.), {v['neu']} Angebote")
+            say(f"    weg {v['weg']} · neu dazu {v['dazu']} · geblieben {v['blieb']}  (Nachrechnung: {v['alt']} - {v['weg']} + {v['dazu']} = "
+                f"{v['alt'] - v['weg'] + v['dazu']}, gemessen {v['neu']})")
+            say(f"    time_left im alten Stand: {', '.join(f'{k} {n}' for k, n in sorted(v['tl_alt'].items()))}")
+            say(f"    weg nach time_left im alten Stand: {', '.join(f'{k} {n}' for k, n in sorted(v['weg_tl'].items())) or '-'}"
+                "  (SHORT = vermutlich abgelaufen; sonst vor Ablauf weg = verkauft ODER abgebrochen)")
+            say(f"    gleiche id, aber anders: Preis {v['preis_anders']}, Menge {v['menge_anders']}, Item {v['item_anders']}")
+            say(f"    time_left-Wechsel bei gebliebenen: {', '.join(f'{k} {n}' for k, n in sorted(v['tl_wechsel'].items()))}")
+            say(f"    neue Angebote unter dem bisherigen Min-Preis (Unterbieten): {v['unterboten']}")
+            for iid, d in v["je_item"].items():
+                say(f"    {PREIS_ITEMS.get(iid, iid)} {iid}: vorher {d['alt']}, nachher {d['neu']}, weg {d['weg']} (davon vor Ablauf {d['weg_frueh']}, "
+                    f"{d['stueck_weg']} Stück), neu {d['dazu']}")
+    for e in offen:
+        say(f"  Haus {haus} {e['art']}: kein neuer Stand innert {warten_min} Min.")
+    return erg
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="MN8b: Blizzard-Auktionsdaten aller Spielversionen messen (nur lesen)")
     ap.add_argument("--regionen", default="eu,us")
@@ -552,12 +695,30 @@ def main(argv=None) -> int:
     ap.add_argument("--suffixe", action="store_true", help="W4-FOREVER: nur statische Namespaces mit einem Item abtasten")
     ap.add_argument("--forever", action="store_true", help="W4-FOREVER Nachmessung: Realms/Gruppen/Häuser unter dynamic-forever")
     ap.add_argument("--forever-ruleset", action="store_true", help="W4-FOREVER-WERKZEUG: Rulesets, Häuser, Auktionen/Waren, Stückpreise")
+    ap.add_argument("--wowfah", default="", metavar="ZAHLEN",
+                    help='mit --forever-ruleset: wowfah-Zahlen desselben Stands, z. B. "PvP=233919,225577,36436;Normal=…;RP=…;RP-PvP=…"')
+    ap.add_argument("--inhalt", type=int, default=0, metavar="HAUS", help="W4-FOREVER-INHALT: zwei Stände eines Hauses vergleichen (z. B. 113)")
     ap.add_argument("--takt", type=int, default=0, metavar="MIN", help="mit --forever-ruleset: nach MIN Minuten Last-Modified erneut")
     args = ap.parse_args(argv)
     cid, sec = bac.credentials()
     if not cid or not sec:
         print("Kein Blizzard-Zugang: zuerst mit blizzard_zugang.sh Client-ID und Geheimnis eintragen.")
         return 3
+    if args.inhalt:
+        region = [x.strip() for x in args.regionen.split(",") if x.strip()][0]
+        say = lambda ln: print(bac.redact(ln, cid, sec), flush=True)  # noqa: E731
+        tk = {"tok": None, "t": 0.0}
+
+        def tok_fn():
+            if not tk["tok"] or time.time() - tk["t"] > 3600:
+                tk["tok"], code = bac.token(region, cid, sec)
+                tk["t"] = time.time()
+                say(f"  Token -> {code}")
+            return tk["tok"] or ""
+        say(f"=== {region}: Inhalt Haus {args.inhalt} · Start {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC")
+        inhalt_messen(region, tok_fn, say, haus=args.inhalt)
+        say(f"=== Ende {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC")
+        return 0
     if args.forever_ruleset:
         for region in [x.strip() for x in args.regionen.split(",") if x.strip()]:
             tok, code = bac.token(region, cid, sec)
@@ -566,6 +727,14 @@ def main(argv=None) -> int:
                 continue
             say = lambda ln: print(bac.redact(ln, cid, sec), flush=True)  # noqa: E731
             out = forever_ruleset(region, tok, say)
+            if args.wowfah:
+                summen = {}
+                for a in out["abrufe"]:
+                    if a["code"] == 200 and a["anzahl"] is not None:
+                        summen[a["haus"]] = summen.get(a["haus"], 0) + a["anzahl"]
+                say("  Z) Summe je Haus (Auktionen + Waren): " + ", ".join(f"{h}={n}" for h, n in sorted(summen.items(), key=lambda x: str(x[0]))))
+                for ln in zuordnen(summen, parse_wowfah(args.wowfah))[1]:
+                    say(ln)
             if args.takt > 0 and out["abrufe"]:
                 say(f"  e) warte {args.takt} Min. (bis {time.strftime('%H:%M', time.gmtime(time.time() + args.takt * 60))} UTC) …")
                 time.sleep(args.takt * 60)

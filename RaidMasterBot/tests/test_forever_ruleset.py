@@ -145,5 +145,58 @@ class Ablauf(unittest.TestCase):
         self.assertIn("ruleset/index -> 404, Rulesets: keine", lines[0])
 
 
+
+class Inhalt(unittest.TestCase):
+    ALT = {1: (2589, "LONG", 100, 10), 2: (2589, "SHORT", 300, 2), 3: (2589, "VERY_LONG", 200, 1), 4: (2770, "MEDIUM", 400, 5),
+           5: (2770, "LONG", 450, 20)}
+    NEU = {1: (2589, "MEDIUM", 100, 10), 4: (2770, "MEDIUM", 390, 5), 6: (2589, "VERY_LONG", 90, 3), 7: (2770, "VERY_LONG", 500, 1)}
+
+    def test_vergleich(self):
+        v = ba.vergleich(self.ALT, self.NEU)
+        self.assertEqual((v["alt"], v["neu"], v["weg"], v["dazu"], v["blieb"]), (5, 4, 3, 2, 2))
+        self.assertEqual(v["weg_tl"], {"SHORT": 1, "VERY_LONG": 1, "LONG": 1})
+        self.assertEqual(v["preis_anders"], 1)                     # id 4: 400 -> 390
+        self.assertEqual(v["tl_wechsel"], {"LONG->MEDIUM": 1, "MEDIUM->MEDIUM": 1})
+        self.assertEqual(v["unterboten"], 1)                       # id 6: 90 < 100; id 7: 500 > 400
+        self.assertEqual(v["je_item"][2589], {"alt": 3, "neu": 2, "weg": 2, "dazu": 1, "weg_frueh": 1, "stueck_weg": 3})
+        self.assertEqual(v["je_item"][2770]["weg_frueh"], 1)
+
+    def test_inhalt_messen_wartet_auf_neuen_stand(self):
+        stände = {"": [("LM1", self.ALT), ("LM1", None), ("LM2", self.NEU)], "/commodities": [("W1", self.ALT), ("W2", self.NEU)]}
+        aufrufe = []
+
+        def schnapp(region, tok, rid, haus, suffix="", lm_alt=""):
+            aufrufe.append((suffix, lm_alt))
+            lm, a = stände[suffix].pop(0)
+            return {"code": 200 if a is not None else 304, "lm": lm, "a": dict(a) if a else None}
+        orig = ba.schnappschuss
+        ba.schnappschuss = schnapp
+        lines, schlaf = [], []
+        try:
+            erg = ba.inhalt_messen("eu", lambda: TOK, lines.append, haus=113, schlaf=schlaf.append)
+        finally:
+            ba.schnappschuss = orig
+        self.assertEqual(len(schlaf), 2)                           # Auktionen erst beim 2. Nachsehen neu
+        self.assertEqual([e["s2"]["lm"] for e in erg], ["LM2", "W2"])
+        self.assertIn(("", "LM1"), aufrufe)
+        text = "\n".join(lines)
+        self.assertIn("Nachrechnung: 5 - 3 + 2 = 4, gemessen 4", text)
+        self.assertNotIn(TOK, text)
+
+
+class Zuordnung(unittest.TestCase):
+    def test_genau_und_abweichung(self):
+        wf = ba.parse_wowfah("PvP=282.850,285'494,44497; Normal=275834,271350,49198")
+        self.assertEqual(wf[("PvP", "Horde")], 285494)
+        summen = {113: 285494, 110: 282850, 116: 44497, 114: 271350, 111: 275834, 117: 49199}
+        zuo, lines = ba.zuordnen(summen, wf)
+        self.assertEqual(zuo[("PvP", "Horde")], 113)
+        self.assertIsNone(zuo[("Normal", "Schwarzmeer")])
+        self.assertIn("kein genauer Treffer (nächstes Haus 117: 49199, Abweichung +1", "\n".join(lines))
+        self.assertIn("5 von 6 Feldern", lines[-1])
+        with self.assertRaises(ValueError):
+            ba.parse_wowfah("PvP=1,2")
+
+
 if __name__ == "__main__":
     unittest.main()
