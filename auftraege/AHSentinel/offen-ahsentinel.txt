@@ -16261,3 +16261,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       je +1 Fall in Journal UND Kern (die neuen Fälle kamen an). Zusammen 215 Journal-Fälle, 153 im Kern (weiter 62 fehlen).
     MININT-M6UO3AL (Stand tage/16.12. = aktuell): gear2:1 1/1 -> 0/0 · misc:5 29/15 -> 28/14 (unverändert, je 1 Fall, Rand-Toleranz ±1).
     Beobachtung (Verdacht, zu messen): Die Lücke wächst nicht weiter – eher einmaliger Verlust um den 15.12. als laufender Fehler.
+
+>>> MT-Prüfung 18.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:37) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-18-0545-markt-tabellen.txt. Tests 22/22, 27/27, 6/6; beide Werkzeuge rc 0 (mit 16-GB-Auslagerung).
+    Neue Fassung lädt (lupa), 12 667 Bytes, keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 52 Zellen (82), p 0..1, n >= 30 – ok.
+    73 Dateien, alle 4 Rechner, keine fehlt (neu: tage/17.12. M6UO3AL und tage/18.12. NVITMSE, beide gepackt).
+    Unter 16.11. weiter 1 Zelle: Entzaubern 2:4:a 1279 -> 1180 (unverändert, fehlen 99 Fälle).
+    Gegen gestern fällt keine Fallzahl der Tabelle (Kaufen darüber 511 -> 513, Verkauf cloth/gear2/misc je +1); keine Gewinn-Änderung > 20 Pp. (Entzaubern unverändert).
+    Wellen: Band 46-55 offen -> durch (Index 0.959 -> 0.963), übrige Zustände gleich.
+
+>>> KERN-ABGLEICH 18.12.2026 – BEFUND (wie 16./17.12., unverändert): Zellen, die nicht aufgehen 17 / 0 / 2 (JD5SLR5, NVITMSE, M6UO3AL; gestern 17 / 0 / 2).
+    Nur Befund, keine Lösung. Einzelheiten: testberichte/markt/kern/2026-12-18.md (Abschnitt "Harte Prüfung seit Kern-Start").
+    DESKTOP-JD5SLR5: kein neuer Stand (aktuell = tage/16.12.), dieselben 17 Zellen "FEHLT IM KERN", 215 Journal-Fälle, 153 im Kern (62 fehlen).
+    MININT-M6UO3AL (neuer Stand tage/17.12. = aktuell): gear2:1 1/1 -> 0/0 · misc:5 29/15 -> 28/14 (unverändert, je 1 Fall, Rand-Toleranz ±1).
+    Beobachtung (Verdacht, zu messen): Teil kern, Weg gilde – einige sell-Zellen haben gegen gestern weniger Fälle (sell:g:misc 413 -> 410, sell:g:consum 193 -> 191,
+    sell:misc:5 118 -> 116, sell:consum:1 67 -> 66, sell:consum:5 47 -> 46). Möglicherweise Fenster/Ring wie beim Weg markt; alle Zellen bleiben n >= 30.
