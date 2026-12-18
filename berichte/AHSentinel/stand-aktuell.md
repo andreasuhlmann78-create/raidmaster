@@ -1,6 +1,6 @@
-# Stand 18.12.2026 01:32 · Version 0.65.871 veröffentlicht (H127 Kleinigkeiten, Discord) · CurseForge = 0.65.717
+# Stand 18.12.2026 01:56 · Version 0.65.871 (bis 871 angenommen) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 869 angenommen; 870, 871 zur Prüfung. Nächste: H130 Rest nach Upload, Dauer-Vorgabe 24 Std. (Verdacht), H131 mit nächster TURN_HOLD_S-Änderung, dann Masterplan. H128 (c) wartet auf Nutzer.
+- H133 begründet zurückgewiesen (Testroutine hinter ST:Lock-Stellvertreter, Wächter-Test s872, Bericht 18.12.). Nächste: H130 Rest nach Upload (SNIPER-CHAT), H131 mit nächster TURN_HOLD_S-Änderung, dann Masterplan (kein Bau-Punkt ohne Nutzer/Upload). H128 (c) wartet auf Nutzer. CHANGELOG-Satz 871 mit nächster Version berichtigen.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
