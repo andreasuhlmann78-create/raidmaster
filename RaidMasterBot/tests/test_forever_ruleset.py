@@ -1,0 +1,149 @@
+"""T-W4-FOREVER-WERKZEUG (Auftrag Supervisor 18.12.2026 04:58): blizzard_alle.py --forever-ruleset ohne Netz.
+Geprüft: gestreamtes Zerlegen über beliebige Stückgrenzen (auch mitten in UTF-8-Zeichen), Stückpreise (Waren unit_price,
+Auktionen buyout/quantity), Median/Min/Stück, Feldnamen ohne Werte, Häuser je Haus-ID nur einmal, Schrägstrich bei auctions/,
+Takt mit If-Modified-Since, kaputtes Format -> Fehler statt falscher Zahl, Token nie in der Ausgabe.
+Start: python3 -I -m unittest discover -s RaidMasterBot/tests"""
+import email.message
+import json
+import os
+import sys
+import unittest
+import urllib.error
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+import blizzard_alle as ba  # noqa: E402
+import blizzard_api_check as bac  # noqa: E402
+
+TOK = "token-forever-geheim"
+
+AUKTIONEN = {"_links": {"self": {"href": "https://eu.api.blizzard.com/data/wow/ruleset/1/auctions/6?namespace=x"}},
+             "auctions": [
+                 {"id": 1, "item": {"id": 2589}, "buyout": 1000, "quantity": 10, "time_left": "LONG"},     # 100 je Stück
+                 {"id": 2, "item": {"id": 2589}, "buyout": 600, "quantity": 2, "time_left": "SHORT"},      # 300
+                 {"id": 3, "item": {"id": 2589}, "bid": 50, "quantity": 1, "time_left": "SHORT"},          # ohne Sofortkauf
+                 {"id": 4, "item": {"id": 2589}, "buyout": 200, "quantity": 1, "time_left": "MEDIUM"},     # 200
+                 {"id": 5, "item": {"id": 9999, "rand": 7}, "buyout": 5000000, "quantity": 1, "time_left": "LONG", "text": "Grüße ä"},
+             ]}
+WAREN = {"auctions": [{"id": 11, "item": {"id": 2770}, "quantity": 20, "unit_price": 450, "time_left": "LONG"},
+                      {"id": 12, "item": {"id": 2770}, "quantity": 5, "unit_price": 350, "time_left": "LONG"}]}
+
+
+def stuecke(data: bytes, n: int):
+    for i in range(0, len(data), n):
+        yield data[i:i + n]
+
+
+class Zerlegen(unittest.TestCase):
+    def test_jede_stueckgroesse_gleiches_ergebnis(self):
+        data = json.dumps(AUKTIONEN, ensure_ascii=False).encode("utf-8")
+        ref = ba.auswerten(ba.iter_eintraege([data]))
+        self.assertEqual(ref["anzahl"], 5)
+        for n in (1, 2, 3, 7, 64, 1000):
+            self.assertEqual(ba.auswerten(ba.iter_eintraege(stuecke(data, n))), ref, n)
+
+    def test_preise(self):
+        r = ba.auswerten(ba.iter_eintraege([json.dumps(AUKTIONEN).encode()]))
+        self.assertEqual(r["preise"][2589], {"median": 200, "min": 100, "angebote": 3, "stueck": 13})
+        self.assertIsNone(r["preise"][2592])
+        w = ba.auswerten(ba.iter_eintraege([json.dumps(WAREN).encode()]))
+        self.assertEqual(w["preise"][2770], {"median": 400, "min": 350, "angebote": 2, "stueck": 25})
+        self.assertEqual(ba.gold(12345), "1g23s45c")
+
+    def test_feldnamen_ohne_werte(self):
+        r = ba.auswerten(ba.iter_eintraege([json.dumps(AUKTIONEN).encode()]))
+        self.assertEqual(r["felder"], ["buyout", "id", "item", "item.id", "quantity", "time_left"])
+
+    def test_leer_und_kaputt(self):
+        self.assertEqual(ba.auswerten(ba.iter_eintraege([b'{"auctions": []}']))["anzahl"], 0)
+        self.assertEqual(ba.auswerten(ba.iter_eintraege([b'{"code": 404}']))["anzahl"], 0)
+        with self.assertRaises(ba.FormatFehler):
+            ba.auswerten(ba.iter_eintraege([b'{"auctions": [{"id": 1}, {"id": 2, "item"']))
+
+
+class FakeResp:
+    def __init__(self, body: bytes, headers: dict, status=200):
+        self._b, self.headers, self.status = body, headers, status
+
+    def read(self, n=-1):
+        if n is None or n < 0:
+            b, self._b = self._b, b""
+            return b
+        b, self._b = self._b[:n], self._b[n:]
+        return b
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+class Ablauf(unittest.TestCase):
+    def setUp(self):
+        self.orig = (bac.api, ba.urllib.request.urlopen, ba.CHUNK)
+        self.api_pfade, self.urls, self.hdrs = [], [], []
+
+        def api(region, tok, path, ns):
+            self.api_pfade.append(path)
+            self.assertEqual(ns, "dynamic-forever")
+            if path == "/data/wow/ruleset/index":
+                return 200, json.dumps({"_links": {}, "rulesets": [{"id": 1, "name": "PvP"}, {"id": 2, "name": {"de_DE": "Normal"}}]}).encode(), {}
+            if path in ("/data/wow/ruleset/1", "/data/wow/ruleset/2"):
+                return 200, json.dumps({"id": 1, "name": "PvP", "status": {"name": "Aktiv"}}).encode(), {}
+            if path in ("/data/wow/ruleset/1/auctions/", "/data/wow/ruleset/2/auctions/"):
+                return 200, json.dumps({"auctions": [{"id": 6, "name": "Horde"}, {"id": 2, "name": "Allianz"}]}).encode(), {}
+            return 404, b"", {}
+
+        def urlopen(req, timeout=0):
+            url = req.full_url
+            self.urls.append(url.split("?")[0])
+            self.hdrs.append(dict(req.header_items()))
+            self.assertIn(TOK, req.get_header("Authorization"))
+            if req.get_header("If-modified-since"):
+                h = email.message.Message()
+                h["Last-Modified"] = "LM1"
+                raise urllib.error.HTTPError(url, 304, "Not Modified", h, None)
+            if url.split("?")[0].endswith("/auctions/6"):
+                return FakeResp(json.dumps(AUKTIONEN).encode(), {"last-modified": "LM1"})
+            if url.split("?")[0].endswith("/auctions/6/commodities"):
+                return FakeResp(json.dumps(WAREN).encode(), {"Last-Modified": "LM2"})
+            raise urllib.error.HTTPError(url, 404, "Not Found", email.message.Message(), None)
+        bac.api, ba.urllib.request.urlopen, ba.CHUNK = api, urlopen, 5
+
+    def tearDown(self):
+        bac.api, ba.urllib.request.urlopen, ba.CHUNK = self.orig
+
+    def test_ablauf_und_takt(self):
+        lines = []
+        out = ba.forever_ruleset("eu", TOK, lines.append)
+        self.assertIn("/data/wow/ruleset/1/auctions/", self.api_pfade)                 # Schrägstrich am Ende
+        self.assertEqual(sorted(out["haeuser"]), [2, 6])                              # je Haus-ID einmal, nicht je Ruleset
+        self.assertEqual(len(self.urls), 4)
+        self.assertTrue(all("/ruleset/1/" in u for u in self.urls))
+        a6 = [a for a in out["abrufe"] if a["haus"] == 6]
+        self.assertEqual([(a["art"], a["code"], a["anzahl"], a["lm"]) for a in a6], [("Auktionen", 200, 5, "LM1"), ("Waren", 200, 2, "LM2")])
+        text = "\n".join(lines)
+        self.assertIn("Rulesets: 1=PvP, 2=Normal", text)
+        self.assertIn("Leinenstoff 2589: Median 0g02s00c je Stück, Min 0g01s00c, 3 Angebote, 13 Stück", text)
+        self.assertIn("Kupfererz 2770: Median 0g04s00c", text)
+        self.assertIn("f) Felder je Eintrag (Auktionen): buyout, id, item, item.id, quantity, time_left", text)
+        self.assertIn("ERGEBNIS Forever-Rulesets eu: 2 Rulesets, 2 Häuser, 4 Abrufe, 200: 2, mit Einträgen: 2, Einträge gesamt: 7", text)
+        self.assertNotIn(TOK, text)
+        self.assertNotIn("Grüße", text)                                               # keine Werte aus Auktionen
+        tl = []
+        res = ba.takt("eu", TOK, tl.append, out["abrufe"])
+        self.assertEqual([(r["code"], r["vorher"]) for r in res], [(304, "LM1"), (304, "LM2")])
+        self.assertEqual(self.hdrs[-1].get("If-modified-since"), "LM2")
+        self.assertTrue(all("unverändert" in x for x in tl))
+        self.assertNotIn(TOK, "\n".join(tl))
+
+    def test_kein_ruleset(self):
+        bac.api = lambda region, tok, path, ns: (404, b"", {})
+        lines = []
+        out = ba.forever_ruleset("eu", TOK, lines.append)
+        self.assertEqual(out["abrufe"], [])
+        self.assertIn("ruleset/index -> 404, Rulesets: keine", lines[0])
+
+
+if __name__ == "__main__":
+    unittest.main()

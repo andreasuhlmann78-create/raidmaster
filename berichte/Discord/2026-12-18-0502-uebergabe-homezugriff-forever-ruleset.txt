@@ -1,0 +1,27 @@
+Übergabe der Discord-Sitzung an "Homezugriff" – W4-FOREVER Messung über Rulesets (nur lesen)
+Bezug: Auftrag W4-FOREVER-WERKZEUG (Supervisor 18.12. 04:58); Werkzeug blizzard_alle.py --forever-ruleset (Bot 1.5.213).
+
+GRUNDREGELN (wie 17.12.)
+- Zugang über den PC des Nutzers. Adresse nie ins Repo. sudo ohne Passwort.
+- NUR LESEN. Nichts installieren, löschen oder neu starten.
+- config.json, frische_token.txt und daten_config.json nie öffnen. Das Werkzeug liest den Zugang selbst und schwärzt ihn.
+- Bei "Traceback": nicht reparieren, nur melden.
+- (Das Löschen der alten ZIPs ist eine EIGENE Übergabe: 2026-12-17-2035-uebergabe-homezugriff-zips-loeschen.txt.)
+
+SCHRITT 1 – Werkzeug frisch holen
+  curl -s -o /tmp/blizzard_alle.py https://raw.githubusercontent.com/andreasuhlmann78-create/raidmaster/main/RaidMasterBot/blizzard_alle.py
+  grep -c "def forever_ruleset" /tmp/blizzard_alle.py          Erwartet: 1
+
+SCHRITT 2 – Messung eu (a–d, f), Dauer etwa 1–3 Min.
+  sudo -n PYTHONPATH=/tmp:/opt/raidmaster /opt/raidmaster/.venv/bin/python /tmp/blizzard_alle.py --forever-ruleset --regionen eu > /tmp/w4r.txt 2>&1; cat /tmp/w4r.txt
+
+SCHRITT 3 – Takt (e): im Hintergrund, Ergebnis nach etwa 65 Min. ansehen
+  sudo -n PYTHONPATH=/tmp:/opt/raidmaster nohup /opt/raidmaster/.venv/bin/python /tmp/blizzard_alle.py --forever-ruleset --regionen eu --takt 60 > /tmp/w4r-takt.txt 2>&1 &
+  Später: grep -E "^  e\)|ERGEBNIS" /tmp/w4r-takt.txt
+
+SCHRITT 4 – optional us (für den Vergleich mit den US-Zuordnungen aus "goldsmith": 110 PvP, 111 Normal, 112 Hardcore, 119 RP, 123 RP-PvP)
+  … --forever-ruleset --regionen us > /tmp/w4r-us.txt 2>&1; grep -E "a\)|b\)|ERGEBNIS" /tmp/w4r-us.txt
+
+SCHRITT 5 – Bericht
+  berichte/Homezugriff/<JJJJ-MM-TT>-<HHMM>-forever-ruleset.txt. Die Ausgabe ist frei von Geheimnissen (nur Codes, Kennungen, Zahlen, Feldnamen)
+  und darf vollständig hinein. Keine Rohdaten, keine Adresse.

@@ -13,13 +13,18 @@ Ausgabe: Text OHNE Client-ID, Geheimnis oder Token (redact). Spieler- oder Chara
 ausgegeben werden nur Realm-Namen, Kennungen und Zahlen.
 
 Aufruf auf dem Server:  sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/blizzard_alle.py [--regionen eu,us] [--stichprobe 3]
+W4-FOREVER-WERKZEUG (18.12.2026): --forever-ruleset [--takt MIN] misst Forever über Rulesets (Forever hat keine Realms):
+  sudo -n PYTHONPATH=/tmp:/opt/raidmaster /opt/raidmaster/.venv/bin/python /tmp/blizzard_alle.py --forever-ruleset --regionen eu [--takt 60]
 Monatlich im Bot (MN8c, Entscheid des Nutzers 04.12.2026 16:54): markt_bot.blizzard_alle_monthly – Bericht nur bei neuem Signal
 (signals: Forever in einer Realm-Liste oder Era/HC/SoD/Anniversary-Haus liefert Auktionen).
 """
 from __future__ import annotations
 
 import argparse
+import codecs
 import json
+import re
+import statistics
 import sys
 import time
 import urllib.error
@@ -297,17 +302,276 @@ def forever_probe(region: str, tok: str, say, max_realms: int = 40) -> dict:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------------------
+# W4-FOREVER-WERKZEUG (Auftrag Supervisor 18.12.2026 04:58; Fund Homezugriff 18.12. 04:55): Forever hat KEINE Realms, sondern Rulesets.
+#   dynamic-forever-<region>: /data/wow/ruleset/index · /ruleset/{id} · /ruleset/{id}/auctions/ (Schrägstrich PFLICHT) ·
+#   /ruleset/{id}/auctions/{haus} · /ruleset/{id}/auctions/{haus}/commodities
+# Nur lesen, nichts speichern, eine Antwort nach der anderen, Auktionen gestreamt zerlegt (nie die ganze Antwort im Speicher).
+# Ausgabe nur Codes, Kennungen, Zahlen und Feld-NAMEN (keine Werte; Classic-Auktionen enthalten ohnehin keine Spielernamen).
+# ---------------------------------------------------------------------------------------------------------------------------
+PREIS_ITEMS = {2589: "Leinenstoff", 2592: "Wollstoff", 2770: "Kupfererz"}
+_LISTE_RE = re.compile(r'"(auctions|commodities)"\s*:\s*\[')
+MAX_PUFFER = 8 << 20          # ein einzelner Eintrag ist wenige hundert Byte; wächst der Puffer darüber, stimmt das Format nicht -> Abbruch
+
+
+class FormatFehler(Exception):
+    pass
+
+
+def iter_eintraege(chunks):
+    """Zerlegt eine Blizzard-Auktionsantwort Stück für Stück: liefert jedes Objekt der Liste "auctions" (oder "commodities") einzeln.
+    Speicher: höchstens ein Stück + ein angefangener Eintrag. Keine Liste gefunden -> nichts. Kaputtes Format -> FormatFehler."""
+    dec = codecs.getincrementaldecoder("utf-8")()
+    jd = json.JSONDecoder()
+    buf, in_liste = "", False
+    for chunk in chunks:
+        buf += dec.decode(chunk)
+        if not in_liste:
+            m = _LISTE_RE.search(buf)
+            if not m:
+                buf = buf[-64:]            # Schlüssel kann über die Stückgrenze gehen
+                continue
+            buf, in_liste = buf[m.end():], True
+        pos = 0
+        while True:
+            while pos < len(buf) and buf[pos] in " \t\r\n,":
+                pos += 1
+            if pos >= len(buf):
+                break
+            if buf[pos] == "]":
+                return
+            try:
+                obj, end = jd.raw_decode(buf, pos)
+            except ValueError:
+                break                      # Eintrag noch unvollständig -> nächstes Stück
+            yield obj
+            pos = end
+        buf = buf[pos:]
+        if len(buf) > MAX_PUFFER:
+            raise FormatFehler("Eintrag grösser als 8 MB – Format unerwartet")
+    buf += dec.decode(b"", final=True)
+    if in_liste and buf.strip():
+        raise FormatFehler("Antwort endet mitten in der Liste")
+
+
+def _feldnamen(obj, prefix="") -> list[str]:
+    """Nur die Schlüssel (verschachtelt mit Punkt), nie die Werte."""
+    out = []
+    if isinstance(obj, dict):
+        for k in sorted(obj):
+            out.append(prefix + k)
+            if isinstance(obj[k], dict):
+                out += _feldnamen(obj[k], prefix + k + ".")
+    return out
+
+
+def stueckpreis(a: dict) -> int | None:
+    """Kupfer je Stück: Waren unit_price; Auktionen buyout/quantity (ohne Sofortkauf: keiner)."""
+    if isinstance(a.get("unit_price"), int):
+        return a["unit_price"]
+    q = a.get("quantity") or 1
+    b = a.get("buyout")
+    if isinstance(b, int) and b > 0 and isinstance(q, int) and q > 0:
+        return b // q
+    return None
+
+
+def auswerten(eintraege, items=PREIS_ITEMS) -> dict:
+    """Anzahl, Feldnamen des ersten Eintrags, Stückpreise der Ziel-Items (Median, Min, Anzahl Angebote, Stück)."""
+    n, felder, preise, stueck = 0, [], {i: [] for i in items}, {i: 0 for i in items}
+    for a in eintraege:
+        n += 1
+        if not felder:
+            felder = _feldnamen(a)
+        it = a.get("item") if isinstance(a.get("item"), dict) else {}
+        iid = it.get("id")
+        if iid in preise:
+            p = stueckpreis(a)
+            if p is not None:
+                preise[iid].append(p)
+                stueck[iid] += a.get("quantity") if isinstance(a.get("quantity"), int) else 1
+    stats = {i: ({"median": int(statistics.median(v)), "min": min(v), "angebote": len(v), "stueck": stueck[i]} if v else None)
+             for i, v in preise.items()}
+    return {"anzahl": n, "felder": felder, "preise": stats}
+
+
+def gold(kupfer: int) -> str:
+    return f"{kupfer // 10000}g{kupfer // 100 % 100:02d}s{kupfer % 100:02d}c"
+
+
+def _oeffnen(url: str, headers: dict, timeout: int = 180):
+    req = urllib.request.Request(url, headers=dict(headers, **{"User-Agent": bac.UA}))
+    try:
+        return urllib.request.urlopen(req, timeout=timeout), None
+    except urllib.error.HTTPError as e:
+        try:
+            e.read()
+        except Exception:
+            pass
+        return None, (e.code, dict(e.headers or {}))
+    except (urllib.error.URLError, TimeoutError, OSError):
+        return None, (0, {})
+
+
+def stream_auswerten(url: str, headers: dict, timeout: int = 180) -> dict:
+    """GET gestreamt: Code, Bytes, Header, Sekunden + auswerten(). Fehlercode -> ohne Auswertung."""
+    t0 = time.time()
+    r, err = _oeffnen(url, headers, timeout)
+    if err:
+        return {"code": err[0], "kb": 0, "h": err[1], "s": time.time() - t0, "aus": None, "fehler": None}
+    size = [0]
+
+    def chunks():
+        while True:
+            c = r.read(CHUNK)
+            if not c:
+                return
+            size[0] += len(c)
+            yield c
+    fehler = None
+    with r:
+        try:
+            aus = auswerten(iter_eintraege(chunks()))
+        except (FormatFehler, OSError, TimeoutError) as e:
+            aus, fehler = None, str(e)[:120]
+        code, h = r.status, dict(r.headers)
+    return {"code": code, "kb": size[0] // 1024, "h": h, "s": time.time() - t0, "aus": aus, "fehler": fehler}
+
+
+def _url(region: str, path: str, ns: str = FOREVER_NS) -> str:
+    q = urllib.parse.urlencode({"namespace": f"{ns}-{region}", "locale": "de_DE"})
+    return f"https://{region}.api.blizzard.com{path}?{q}"
+
+
+def _liste_mit_id(data) -> list[dict]:
+    """Erste Liste von Objekten mit 'id' in der Antwort (Rulesets bzw. Häuser) – Schlüsselname nicht dokumentiert."""
+    if isinstance(data, dict):
+        for k in sorted(data, key=lambda x: (x != "rulesets", x != "auctions", x)):
+            v = data[k]
+            if isinstance(v, list) and v and all(isinstance(x, dict) and "id" in x for x in v):
+                return v
+    return []
+
+
+def _name(x) -> str:
+    n = x.get("name")
+    if isinstance(n, dict):
+        n = n.get("de_DE") or n.get("en_US") or next(iter(n.values()), "")
+    return str(n or "-")
+
+
+def forever_ruleset(region: str, tok: str, say, items=PREIS_ITEMS) -> dict:
+    """a) ruleset/index  b) je Ruleset ruleset/<id> + auctions/ (Häuser)  c) je Haus-ID EINMAL: Auktionen + Waren (Code, KB, Anzahl,
+    Last-Modified, Stückpreise d), Feldnamen f)). Rückgabe für Tests und --takt."""
+    auth = {"Authorization": "Bearer " + tok}
+    out = {"rulesets": [], "haeuser": {}, "abrufe": []}
+    code, body, _ = bac.api(region, tok, "/data/wow/ruleset/index", FOREVER_NS)
+    try:
+        rs = _liste_mit_id(json.loads(body)) if code == 200 else []
+    except ValueError:
+        rs = []
+    say(f"  a) {FOREVER_NS}-{region} /data/wow/ruleset/index -> {code}, Rulesets: "
+        + (", ".join(f"{r['id']}={_name(r)}" for r in rs) or "keine"))
+    for r in rs:
+        rid = r["id"]
+        c1, b1, _ = bac.api(region, tok, f"/data/wow/ruleset/{rid}", FOREVER_NS)
+        info = ""
+        if c1 == 200:
+            try:
+                d = json.loads(b1)
+                info = f", Name {_name(d)}, Status {d.get('status', '-') if not isinstance(d.get('status'), dict) else _name(d['status'])}"
+            except ValueError:
+                info = ", Antwort kein JSON"
+        c2, b2, _ = bac.api(region, tok, f"/data/wow/ruleset/{rid}/auctions/", FOREVER_NS)
+        hs = []
+        if c2 == 200:
+            try:
+                hs = _liste_mit_id(json.loads(b2))
+            except ValueError:
+                hs = []
+        out["rulesets"].append({"id": rid, "name": _name(r), "haeuser": [h["id"] for h in hs]})
+        say(f"  b) Ruleset {rid} ({_name(r)}): ruleset/{rid} -> {c1}{info}; auctions/ -> {c2}, {len(hs)} Häuser: "
+            + ", ".join(f"{h['id']}={faction(h.get('name'))}" for h in hs))
+        for h in hs:
+            out["haeuser"].setdefault(h["id"], {"ruleset": rid, "name": faction(h.get("name"))})
+    felder_gezeigt = set()
+    for hid, hinfo in sorted(out["haeuser"].items(), key=lambda kv: str(kv[0])):
+        rid = hinfo["ruleset"]
+        for art, path in (("Auktionen", f"/data/wow/ruleset/{rid}/auctions/{hid}"),
+                          ("Waren", f"/data/wow/ruleset/{rid}/auctions/{hid}/commodities")):
+            m = stream_auswerten(_url(region, path), auth)
+            aus = m["aus"] or {}
+            lm = hget(m["h"], "Last-Modified")
+            out["abrufe"].append({"haus": hid, "art": art, "code": m["code"], "kb": m["kb"], "anzahl": aus.get("anzahl"),
+                                  "lm": lm, "preise": aus.get("preise"), "ruleset": rid})
+            say(f"  c) Haus {hid} ({hinfo['name']}) {art}: -> {m['code']}, {m['kb']} KB, "
+                f"{aus.get('anzahl', '-') if m['aus'] else '-'} Einträge, Last-Modified {lm}, {m['s']:.1f} s"
+                + (f", FEHLER {m['fehler']}" if m["fehler"] else ""))
+            for iid, st in (aus.get("preise") or {}).items():
+                if st:
+                    say(f"     d) {items.get(iid, iid)} {iid}: Median {gold(st['median'])} je Stück, Min {gold(st['min'])}, "
+                        f"{st['angebote']} Angebote, {st['stueck']} Stück")
+            if aus.get("felder") and art not in felder_gezeigt:
+                felder_gezeigt.add(art)
+                say(f"     f) Felder je Eintrag ({art}): {', '.join(aus['felder'])}")
+    ok = [a for a in out["abrufe"] if a["code"] == 200]
+    voll = [a for a in ok if a["anzahl"]]
+    say(f"  ERGEBNIS Forever-Rulesets {region}: {len(out['rulesets'])} Rulesets, {len(out['haeuser'])} Häuser, "
+        f"{len(out['abrufe'])} Abrufe, 200: {len(ok)}, mit Einträgen: {len(voll)}, "
+        f"Einträge gesamt: {sum(a['anzahl'] for a in voll)}")
+    return out
+
+
+def takt(region: str, tok: str, say, abrufe: list[dict]) -> list[dict]:
+    """e) Nur Last-Modified je Abruf erneut, mit If-Modified-Since (304 = unverändert). Antwort wird NICHT gelesen."""
+    auth = {"Authorization": "Bearer " + tok}
+    res = []
+    for a in abrufe:
+        if a["code"] != 200:
+            continue
+        path = f"/data/wow/ruleset/{a['ruleset']}/auctions/{a['haus']}" + ("/commodities" if a["art"] == "Waren" else "")
+        hdr = dict(auth)
+        if a["lm"] != "-":
+            hdr["If-Modified-Since"] = a["lm"]
+        r, err = _oeffnen(_url(region, path), hdr)
+        if r is not None:
+            with r:
+                code, lm = r.status, hget(dict(r.headers), "Last-Modified")
+        else:
+            code, lm = err[0], hget(err[1], "Last-Modified", a["lm"] if err[0] == 304 else "-")
+        res.append({"haus": a["haus"], "art": a["art"], "code": code, "vorher": a["lm"], "nachher": lm})
+        say(f"  e) Haus {a['haus']} {a['art']}: -> {code}, Last-Modified vorher {a['lm']}, jetzt {lm}"
+            + (" (unverändert)" if code == 304 or lm == a["lm"] else " (NEU)"))
+    return res
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="MN8b: Blizzard-Auktionsdaten aller Spielversionen messen (nur lesen)")
     ap.add_argument("--regionen", default="eu,us")
     ap.add_argument("--stichprobe", type=int, default=2, help="Realm-Gruppen je Namespace mit Auktionen messen")
     ap.add_argument("--suffixe", action="store_true", help="W4-FOREVER: nur statische Namespaces mit einem Item abtasten")
     ap.add_argument("--forever", action="store_true", help="W4-FOREVER Nachmessung: Realms/Gruppen/Häuser unter dynamic-forever")
+    ap.add_argument("--forever-ruleset", action="store_true", help="W4-FOREVER-WERKZEUG: Rulesets, Häuser, Auktionen/Waren, Stückpreise")
+    ap.add_argument("--takt", type=int, default=0, metavar="MIN", help="mit --forever-ruleset: nach MIN Minuten Last-Modified erneut")
     args = ap.parse_args(argv)
     cid, sec = bac.credentials()
     if not cid or not sec:
         print("Kein Blizzard-Zugang: zuerst mit blizzard_zugang.sh Client-ID und Geheimnis eintragen.")
         return 3
+    if args.forever_ruleset:
+        for region in [x.strip() for x in args.regionen.split(",") if x.strip()]:
+            tok, code = bac.token(region, cid, sec)
+            print(bac.redact(f"=== {region}: Token -> {code} · {time.strftime('%Y-%m-%d %H:%M:%S', time.gmtime())} UTC", cid, sec))
+            if not tok:
+                continue
+            say = lambda ln: print(bac.redact(ln, cid, sec), flush=True)  # noqa: E731
+            out = forever_ruleset(region, tok, say)
+            if args.takt > 0 and out["abrufe"]:
+                say(f"  e) warte {args.takt} Min. (bis {time.strftime('%H:%M', time.gmtime(time.time() + args.takt * 60))} UTC) …")
+                time.sleep(args.takt * 60)
+                tok2, _ = bac.token(region, cid, sec)
+                takt(region, tok2 or tok, say, out["abrufe"])
+        return 0
     if args.forever:
         for region in [x.strip() for x in args.regionen.split(",") if x.strip()]:
             tok, code = bac.token(region, cid, sec)

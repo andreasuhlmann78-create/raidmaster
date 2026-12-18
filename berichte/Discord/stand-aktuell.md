@@ -1,10 +1,13 @@
 # Stand Discord-Sitzung
 
-## Stand 17.12.2026 20:36 · Bot 1.5.212 · Server Infomaniak 2 vCPU / 3,9 GB / 58 GB (Bot + 2 GitHub-Runner + Sicherung)
+## Stand 18.12.2026 05:02 · Bot 1.5.213 · Server Infomaniak 2 vCPU / 3,9 GB / 58 GB (Bot + 2 GitHub-Runner + Sicherung)
 
 ## Gerade in Arbeit
-- W4-FOREVER: Ergebnis NEIN (Bericht 2026-12-17-2035). Die Forever-Namespaces sind bekannt, aber es gibt keine Realms und keine Auktionen.
-  Wartet auf den Supervisor.
+- W4-FOREVER-WERKZEUG (Auftrag 18.12. 04:58) ist umgesetzt, zur Prüfung: blizzard_alle.py --forever-ruleset [--takt MIN].
+  Forever hat Rulesets statt Realms (Fund Homezugriff 04:55). Tests 602 OK.
+  Bericht 2026-12-18-0502-w4-forever-werkzeug.txt; Übergabe an Homezugriff: 2026-12-18-0502-uebergabe-homezugriff-forever-ruleset.txt.
+  Nach der Messung: auswerten (EU-Zuordnung Satz -> Ruleset über Preise/Anzahl, Takt, Grösse, Felder), Bericht an den Supervisor.
+  Bedingungen 2(i) klärt der Supervisor vor jedem Einbau.
 - Alte ZIPs: Werkzeug da (Homezugriff hatte ohne sudo geprüft). Trockenlauf: 795+503 ZIPs entfernen, 6,34 GB frei. OK des Nutzers 17.12. 20:33, FRÜHESTENS 18.12.
   Übergabe: 2026-12-17-2035-uebergabe-homezugriff-zips-loeschen.txt (Homezugriff).
   Nach OK (durch Homezugriff oder am PC): Vorher df -h / und Anzahl notieren, dann
@@ -46,4 +49,4 @@
 - Öffentliches Repo: keine Spielernamen, Server-Adresse, Tokens; AHledger-Abmachungen nur "Nutzung geklärt".
 - Verboten: #mc-dkp leeren, "Server zurücksetzen", Rolle Mitglied automatisch, config.json/uploader_config.json/daten_config.json/token.txt
   lesen oder ändern, Passwörter tippen.
-- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (596 OK); Befehlsliste: tests/test_befehle_liste.py --schreiben.
+- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (602 OK); Befehlsliste: tests/test_befehle_liste.py --schreiben.
