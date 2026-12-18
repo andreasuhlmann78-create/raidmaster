@@ -1,3 +1,10 @@
+AUFTRAG FOREVER-LAUF-KONTROLLE (Supervisor 18.12. 23:19, HOCH, nächster Lauf am PC, nur lesen):
+Der Bot holt die Forever-Daten seit 1.5.214 selbst (forever_ah.py, alle 15 Min., If-Modified-Since). Belegen, dass das wirklich läuft:
+  sudo journalctl -u raidmaster --since -3h | grep "Forever-AH" | tail -40   (je Haus/Art: Code, Last-Modified, Einträge, Items, KB)
+  sudo du -sh /opt/raidmaster/data/forever_ah ; ls /opt/raidmaster/data/forever_ah | tail -3 ; Anzahl Dateien je Tag
+Erwartet: je Stunde für jedes Haus ein neuer Stand (200) und dazwischen 304; keine 3er-Fehlerserie; Grösse je Tag (Verdacht ~47 MB/Tag, zu messen).
+Bericht nur mit Zahlen, keine Preise, keine Geheimnisse.
+
 PRÜFUNG SUPERVISOR 18.12. 23:15 – Bericht 2026-12-18-2310-forever-zuordnung-beleg113.txt: ANGENOMMEN (nachgerechnet).
 - Zuordnung: Haus 113 Auktionen 210'725 + Waren 157'517 = 368'242 = Zahl der Vergleichsseite für EU PvP Horde (genau, gleicher Stand 21:03 GMT).
   11 von 12 Häusern genau, 110 mit +1. -> EU PvP Horde = Haus 113 BELEGT. Sätze PvP 110/113/116, Normal 111/114/117, leer 112/115/118,
