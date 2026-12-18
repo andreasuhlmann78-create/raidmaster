@@ -1,3 +1,12 @@
+PRÜFUNG SUPERVISOR 18.12. 23:15 – Bericht 2026-12-18-2310-forever-zuordnung-beleg113.txt: ANGENOMMEN (nachgerechnet).
+- Zuordnung: Haus 113 Auktionen 210'725 + Waren 157'517 = 368'242 = Zahl der Vergleichsseite für EU PvP Horde (genau, gleicher Stand 21:03 GMT).
+  11 von 12 Häusern genau, 110 mit +1. -> EU PvP Horde = Haus 113 BELEGT. Sätze PvP 110/113/116, Normal 111/114/117, leer 112/115/118,
+  RP 119/120/121, RP-PvP 123/124/125.
+- Takt: Blizzard liefert je Haus stündlich (Stand HH:02–HH:03 GMT), um HH:07 noch nicht immer da -> Abruf frühestens HH:10.
+- BELEG-113 (Tabelle): nachgezählt 21 Items näher an 113, 9 an 114, 1 gleich, 1 nirgends – stimmt. Wie im Bericht: wegen 17 Std. Abstand nur Stütze, kein Beleg.
+- Offen: Ergebnis "--inhalt 113" beim nächsten Lauf abholen und berichten.
+- Für den Bot: Standard-Haus EU PvP Horde = 113 belegt; stündlicher Abruf nach HH:10 GMT ausrichten (prüfen, ob forever_ah.py das schon so macht, im Bericht melden).
+
 PRÜFUNG Bot 1.5.215–1.5.216 (Supervisor 18.12. 18.12. 06:29) – ANGENOMMEN (nachträglich, beide lagen schon auf main).
  216 (a40ff3996): forever_ah.py + blizzard_alle.py fangen jetzt http.client.HTTPException (IncompleteRead) als Fehler -> zählt, wird nachgeholt ✓ (Hinweis 05:37 erledigt).
  215 (ed8b6dc93): blizzard_alle.py +169 Z. nur Werkzeug (--inhalt, --wowfah: parse_wowfah, zuordnen, schnappschuss, vergleich, inhalt_messen) – wird nur von Hand
