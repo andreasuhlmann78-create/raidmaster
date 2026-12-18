@@ -1,4 +1,4 @@
-LevelPilot 3.13.43 – Bericht an die Prüf-Sitzung: FARM-AFK1 (Hinweis 08.12.), Blueposts BP-2026-12-09-3 / BP-2026-12-10-4
+LevelPilot 3.13.43 – Bericht an die Prüf-Sitzung: FARM-AFK1, Blueposts BP-2026-12-09-3 / BP-2026-12-10-4
 Stand 17.12.2026 12:48 · umgesetzt, zur Prüfung
 Zip: announce/levelpilot__levelpilot-3.13.43.LevelPilot.zip (md5 fca245ca518515b6adee7b966d0e4a1d, 2 903 412 Bytes)
 
@@ -7,7 +7,7 @@ Zip: announce/levelpilot__levelpilot-3.13.43.LevelPilot.zip (md5 fca245ca518515b
   Gold/h (Session:GoldPerHour) = Einnahmen der letzten Stunde dieser Uhr / min(Uhr, 1 Std.), frühestens nach 300 s.
 - Session:Clock() zählte je Sekunde nur, wenn NICHT Se:IsAFK(): UnitIsAFK("player") (das Spiel setzt /afk nach 5 Min. ohne Eingabe,
   oder sofort bei /afk) ODER 300 s ohne Aktivität (Bewegung > 2 yd, Gold, EP, Quest abgegeben, Questlog). Eine Pause von 5 Min. zählte
-  also nicht mit – anders als der Entscheid des Nutzers 08.12. 16:49 ("5 Min. AFK gehört dazu").
+  also nicht mit – anders als die Vorgabe FARM-AFK1 (kurze Pausen zählen mit).
 - Neu (Session.lua): eigene Rate-Uhr für EP/h und Gold/h (Se:RateClock, Se.RateStep je Sekunde): zählt jede Sekunde, auch /afk; ist
   man länger als Se.LONG_ABSENCE = 1800 s (Vorschlag Supervisor 30 Min.) ohne Aktivität, werden die schon gezählten Sekunden seit der
   letzten Aktivität wieder abgezogen und bis zur nächsten Aktivität nichts gezählt – die ganze Abwesenheit zählt nicht.

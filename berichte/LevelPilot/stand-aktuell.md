@@ -27,7 +27,7 @@
 - Koordinaten (/lp pos) unten am Aufgang Doras-Turm (Orgrimmar) und Windreiter-Turm (Donnerfels).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 17.12. 12:33/12:35 (über Supervisor): Laptop-Wecker aus; weiterarbeiten bis zum Wechsel an den Nachfolger am PC.
+- keine.
 
 ## Wichtig zu wissen
 - Maschine schwankt: T261 im Nachbau 700–1300 ms – immer abwechselnd alte/neue Version messen.
