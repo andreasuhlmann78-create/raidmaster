@@ -1,4 +1,4 @@
-# Stand 17.12.2026 15:03 · Version 0.9.110 (announce), 0.9.101 (download)
+# Stand 18.12.2026 09:35 · Version 0.9.110 (announce), 0.9.101 (download)
 
 ## Gerade in Arbeit
 - Nichts offen im Code. 0.9.108, 0.9.109, 0.9.110 veröffentlicht (nur announce/), Addon-Prüfung je grün, Berichte abgelegt:
@@ -20,13 +20,11 @@
 - 0.9.106/0.9.107: Lesbarkeit, "Die Liste wird berechnet …", "(−126%)" nicht getrennt. Retail: Interface 120107.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 17.12. 12:33/12:35 (über Supervisor): Laptop-Wecker aus, keine neuen Wecker; weiterarbeiten bis zur Übergabe an den Nachfolger am PC;
-  stand-aktuell nach jedem Schritt mit Pflicht-Abschnitt "Übergabe an den Nachfolger am PC"; in kleinen Schritten pushen.
+- keine
 
-## Übergabe an den Nachfolger am PC
+## Übergabe an den Nachfolger
 - Version: 0.9.110 veröffentlicht (announce/), download/ 0.9.101. Kein Code in Arbeit, nichts lokal ungepusht.
-- Nächste Aktion: "repo"-Ablauf – raidmaster git pull --rebase, auftraege/ProfessionSentinel/offen-professionsentinel.txt lesen, umsetzen.
-- Wecker: PS braucht KEINE Wecker (kein Name, kein Abstand, kein Text).
+- Nächste Aktion: Ablauf – raidmaster git pull --rebase, auftraege/ProfessionSentinel/offen-professionsentinel.txt lesen, umsetzen.
 - Repos/Ordner: andreasuhlmann78-create/ProfessionSentinel (Ordner ProfessionSentinel/, tests/, pipeline/), andreasuhlmann78-create/raidmaster
   (auftraege/ProfessionSentinel/, berichte/ProfessionSentinel/, announce/, download/, addon-check/, shared/), AHAnalyzerPro (nur lesen),
   goldsentinel-daten (echte SavedVariables für Messungen).
@@ -41,4 +39,4 @@
 - Client gewinnt: Zutaten (db.clientReagents, r.reagentsData), Fertigkeit/Ruf (db.favor.reqs, ri.reqData); enden von selbst mit neuen Daten.
 - PS-PERF-T302/T313 nur Testaufbau (Bericht 0.9.108); T81-Speicherbereinigung: Verdacht, zu messen.
 - Jobs: kein pcall um J.Yield/J.Hand in Aufgaben (Lua 5.1); Aufräumen über opts.onFail.
-- Rezeptdaten-Entwürfe = Branch entwurf-JJJJ-MM-TT; alte Entwurfs-Branches nur mit OK des Nutzers löschen.
+- Rezeptdaten-Entwürfe = Branch entwurf-JJJJ-MM-TT; alte Entwurfs-Branches nicht löschen.
