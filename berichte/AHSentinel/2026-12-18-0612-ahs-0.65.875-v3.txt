@@ -1,0 +1,12 @@
+AHSentinel 0.65.875 – H122 (d) V3 MESSUNG "KÄUFE / OHNE KAUF" + H135 (b) – umgesetzt, zur Prüfung
+Zeit 06:12 (Europe/Zurich, 2026-12-18). Auf 0.65.874 aufgebaut. Zip md5 3feda679. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 874: Sniper.lua, Books.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kaufweg unverändert (nur Messung).
+V3 (Freigabe Supervisor 05:19): Sniper.lua 4687 Sn:RastenBuyText(mz) -> " · Käufe m, ohne Kauf k" in SNIPER-KAUF und SNIPER-RASTEN (vor RadText/Gründe). m = gesendet + bestätigt,
+ k = alle übrigen Gründe (gedrosselt, nicht bereit, Kauf offen, Kauf läuft, …, einzeln in " · Gründe:"). n = m + k gilt je Zeile, weil NoteNotch jede Raste genau einem
+ Grund zuordnet (s846). Aufrufer: nur die zwei Diag-Zeilen.
+H135 (b): Books.lua 1698–1704 db.repairH128cNo[Figur] – nach einer Suche ohne Fund nie mehr das ganze Protokoll durchsuchen; Diag BUCHHALTUNG einmal mit Anzahl
+ Protokollzeilen und Suchzeit (debugprofilestop).
+TESTS: s875_rasten_kaeufe_summe (Server nach Kauf 0,5 s nicht bereit, 3 Rasten in 0,1 s: SNIPER-KAUF "Rasten 1 · Käufe 1, ohne Kauf 0", SNIPER-RASTEN "2 Rasten … Käufe 0, ohne Kauf 2
+ … Gründe: nicht bereit 2", Summe 3; (b) Merker gesetzt, zweites Laden sucht nicht): 875 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12), Gegenprobe 874 FAIL 4.
+ Sniper-Satz 262/262, Buchhaltungs-/Tooltip-/Bank-Satz + s42 83/83 PASS.
+OFFEN: H106 – zwei Rückfragen an den Nutzer (Gewinn-Abzüge ohne %-Grenze; Obergrenze ohne Budget-Knopf), per Nachricht 05:5x gestellt. Danach H106; H130 Rest nach Upload; H131.

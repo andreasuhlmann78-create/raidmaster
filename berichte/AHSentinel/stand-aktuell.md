@@ -1,6 +1,6 @@
-# Stand 18.12.2026 05:40 · Version 0.65.874 veröffentlicht (H122 d V1 Sperre weg, Discord) · CurseForge = 0.65.717
+# Stand 18.12.2026 06:12 · Version 0.65.875 veröffentlicht (V3 Messung + H135 b, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 872, 873 angenommen; 874 zur Prüfung. Nächste: 875 V3 Messung + H135 (b); H106 wartet auf 2 Rückfragen an den Nutzer (Gewinn-Abzüge, Obergrenze); H130 Rest, H131.
+- 874, 875 zur Prüfung. H106 wartet auf 2 Antworten des Nutzers (Gewinn-Abzüge 1a/1b, Obergrenze 2a/2b). Danach H106; H130 Rest nach Upload; H131.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
