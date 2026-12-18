@@ -1,5 +1,7 @@
 # Blizzard-Blueposts – Stand der Prüfung (für die geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen")
 
+Geprüft bis: 18.12.2026 21:50 MEZ (20:50 UTC, Abendlauf). Neu seit Morgenlauf: nur Kaivax #8 Lagerfeuer-Buffs (18.12. 18:30 UTC, aktiv) und Client-Build 1.60.1.71542 (Zweitquelle). Kein Hotfix-Post #29, nichts zu AH/Einzahlung/Post/Händler/Berufen/API/Gilde/Chat/Sperren. Kein Entwurf.
+
 
 ## Schon bearbeitet
 | Datum | Post | URL | Folge |
@@ -61,6 +63,8 @@
 | 16.12.2026 21:20 UTC | Kaivax "PTR Patch 1.60.2 Development Notes": nur Hardcore-Regelwerk auf dem PTR, frühe Testphase | https://eu.forums.blizzard.com/en/wow/t/ptr-patch-1602-development-notes/651768 | Messung Self-Found auf PTR möglich (Entwurf 17.12.) |
 | 16.12.2026 ca. 23:49 UTC | Blue-Antwort #25 "Weekly Raid lockout hasn't reset yet": Gruppensuche zeigt alte Raid-Sperren, nur Anzeige-Fehler, Raids zurückgesetzt (über Wowhead/classicwowforever gelesen) | https://us.forums.blizzard.com/en/wow/t/weekly-raid-lockout-hasnt-reset-yet/2452040 | BP-2026-12-17-4 NIEDRIG Hinweis RaidMaster/Discord |
 | 17.12.2026 01:45 UTC | Kaivax #27, Hotfixes 16.12.: Raid-Abschwächung BD/Hyjal/Onyxia aktiv (Umbrinoth nicht), Furor-Wutanfall-Fix, Schneebälle, Hyjal-Beeren-Drops, Quest "In Dreams" | https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/27 | keine Addon-Folge |
+| 18.12.2026 18:30 UTC | Kaivax #8 "Please change campfire buffs to not get wiped out by blessing of kings": Hotfix aktiv – Lagerfeuer-Buff (Camping) geht bei ähnlichem Klassen-Buff nicht mehr verloren, fällt auf 0 (z. B. Mana Well 0 mp5 unter Segen der Weisheit) und wirkt wieder, wenn der Klassen-Buff endet (direkt gelesen) | https://us.forums.blizzard.com/en/wow/t/please-change-campfire-buffs-to-not-get-wiped-out-by-blessing-of-kings/2454732 | keine Addon-Folge: BuffSentinel 0.9.104 kennt keine Lagerfeuer-Buffs (grep "camp"/"Mana Well" ohne Treffer) |
+| 18.12.2026 (KEIN Blue) | Client-Build 1.60.1.71542, ohne Blizzard-Notizen; laut Datenvergleich nur 3 Stäbe mit höherer Gegenstandsstufe (nur Zweitquelle) | https://foreverchanges.pro/patch-notes | Hinweis an Aufgabe Rezeptdaten-Update (Build-Abgleich), kein Auftrag |
 ## Vorgemerkte Termine
 - **Patch 1.60.2 live (Stand 18.12.: kein Termin):** dann TOC 16002 aller Addons, secret UnitFullName (ThreatSentinel Core.lua:514), SAY/YELL-Addon-Nachrichten (M5) und "Sundered Armor" (ThreatSentinel, nur Datamine) nachmessen.
 - **Kräuter-Angebotsschock seit 18.12.:** nächste Läufe nach Blue-Korrekturen (z. B. Rücknahme/Anpassung) suchen.
