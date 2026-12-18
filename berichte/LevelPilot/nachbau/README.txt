@@ -17,4 +17,6 @@ Befehle
 - Reise Orgrimmar -> Desolace (M7): ./m7.sh [LevelPilot-Ordner]  (GM/GX/GY = Ziel, KNOWN = bekannte Flugpunkte, NAVEX = Suchtiefe)
 - Zip bauen: cd /home/claude/lp31238 && zip -qr -X <zip> $(cat /home/claude/nb/z24.txt)
 - Offline-Routine: python3 berichte/LevelPilot/offline/run_offline.py <zip>   (40 Läufe)
+Einloggen: mock2.lua setzt Jobs.sync = true – Wegnetz-Laden und Sicherung laufen beim Einloggen am Stück (anders als im Spiel).
+Wie im Spiel (Portionen, Sicherung nach 65 s): ASYNC=1 vor m2e.sh/m2x.sh. In den ersten 60 s laufen dort aber nur wenige Bilder.
 Hinweis: Rechenzeiten im Nachbau schwanken mit der Last der Maschine (T261 700–1300 ms) – immer abwechselnd alte/neue Version messen.
