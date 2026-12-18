@@ -1,3 +1,21 @@
+PRÜFUNG 0.65.869 (Supervisor 18.12. 01:16, Sicherheits-Wecker) – 869 (H130 (a) Treffer-Zähler sinkt nie, (b) Messzeile SNIPER-CHAT) ANGENOMMEN. Kein Befund.
+ H130 (a) erledigt; H130 Rest (Chat = Zähler aus derselben Stelle nach Upload-Beleg, Dauer-Vorgabe Leinenstoff 24 Std.) bleibt offen. Kaufweg unverändert, Sn:PriceOK unberührt.
+ Zip md5 5ebe523d ✓ (= Bericht), 122 Dateien ✓. addon_check 869 OK. Lua-5.1-Syntax aller .lua (luac5.1 -p) ✓. Code Sniper/Diag/TestRoutine/AHAnalyzerPro = origin/main
+  ahanalyzerpro 1d2bfcd ✓.
+ Datei-Abgleich (cmp) gegen 868 = Bericht ✓: Sniper.lua, Diag.lua, TestRoutine.lua, AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE. Buy.lua, Seller.lua, Books.lua,
+  Watcher.lua unverändert.
+ Diff Zeile für Zeile: Sn:ForgetTarget 513–528 – kein st.hits − 1 mehr; offene Episode: Rasten ep.presses + ep.prevPresses > 0 -> missed, sonst idle (= MeterEnd 3290–3299,
+  pr dort gleich gebildet) ✓; pausierter Treffer (hitSeen): hsR.presses > 0 -> missed, sonst idle (= Sn:HitGone 3155) ✓. Kein NoteGone -> kein "wieder da"-Rückbuchen
+  (RestoreGone 3118) für gelöschte Ziele ✓. StatsText: offen = Treffer − Kauf − verpasst − ohne Raste geht weiter auf ✓. Sandbox: Stats() gibt in der Testroutine eine Kopie ✓.
+  Sn:Alert 2496–2508: SNIPER-CHAT nur im Zweig mit Chat-Zeile, per C_Timer.After(0) nach dem Zählen; string.format nur mit festem Format und tostring-Argumenten (kein
+  H132-Muster), Stats und Diag.Add in pcall ✓. Nur eine Zeile je Chat-Treffer -> kein Ruckeln. Diag NODEV_ORDER + "SNIPER-CHAT" ✓. T1047 Sollwert begründet angepasst (1 -> 1, ohne Raste +1) ✓.
+ Tests unabhängig (lua5.1, Test-Stand origin/main): s869_treffer_sinkt_nie 869 PASS, 868 FAIL 3 ✓ (= Bericht); s349_sncnt1_zaehler und s42_testroutine_auto 868/869 PASS ✓.
+  152 Sniper-/Kauf-/Treffer-/Ziel-Szenarien auf 869: 152/152 PASS (s271d_sniper_s6_reload a+b nacheinander).
+ Hinweis (kein Befund): H132 ("%" im Suchbegriff) ist in 869 noch drin (Sniper.lua 4506 unverändert) – wie geplant mit H130-Rest. Spieler-Notiz 869 EN/DE sinngleich, ohne Nummern/Namen ✓.
+ Spieltest: 869 eingetragen (Runde 10). Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen-Dateien, keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT
+  (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 00:59).
+ Reihenfolge für AHS unverändert: H132 mit H130-Rest, dann H127; H131 mit der nächsten TURN_HOLD_S-Änderung. H128 (c) wartet auf Nutzer.
+
 PRÜFUNG 0.65.868 (Supervisor 18.12. 00:44, Wecker) – 868 (H129 Chat/Ziel-Zähler mit bezahltem Betrag) ANGENOMMEN MIT BEFUND H132 (NIEDRIG).
  H129 erledigt. Kaufweg unverändert: PurchaseSucceeded zählt/bucht wie bisher, nur die Chat-Zeile wartet; Sn:PriceOK, OnTrigger, Budget-Prüfung beim Kauf unberührt.
  Zip md5 97df142f ✓ (= Bericht), 122 Dateien ✓. addon_check 868 OK (mit Lua-Syntax). Code Sniper.lua/Ledger.lua = origin/main ahanalyzerpro 54d61cc ✓.

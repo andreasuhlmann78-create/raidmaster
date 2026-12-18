@@ -17,6 +17,10 @@ ANTWORT RUNDE 8 (Supervisor 17.12. 18:45, Wecker) – Bericht 2026-12-17-1828 (0
  B3: Knopf "Höchstens" schaltet absichtlich weiter (5g/10g/20g/50g/1g) – Fehler der Liste, kein Befund. A9: Warnung Max kommt erst bei der 2. Raste – nächstes Mal 2× drehen.
  B5, C5, C6 bleiben für die nächste Runde.
 
+NEU ZU TESTEN (Runde 10, Supervisor 18.12. 01:16): 0.65.869 angenommen:
+ 869 Sniper Tageszähler: ein Ziel mit offenem Treffer (Chat "Treffer: …", nicht kaufen) entfernen -> "Heute: … Treffer" sinkt NICHT, der Treffer steht unter
+  "ohne Raste" (bzw. "verpasst", wenn vorher gedreht). Danach Protokoll: je Chat-Zeile "Treffer" eine Messzeile SNIPER-CHAT mit Zählerstand – nach dem Upload melden.
+
 NEU ZU TESTEN (Runde 10, Supervisor 18.12. 00:44): 0.65.868 angenommen:
  868 Sniper Warenkauf: Ziel mit Höchstpreis über dem günstigsten Angebot kaufen -> Chat "Gekauft … für <bezahlt>" kommt ca. 0,6 s später mit dem BEZAHLTEN Betrag
   (= Buchhaltung, = Gold-Änderung); "Ziel erfüllt … <Betrag>" danach mit demselben Betrag. Ohne Messung steht "für bis zu <Preis>". Sniper geht bei
