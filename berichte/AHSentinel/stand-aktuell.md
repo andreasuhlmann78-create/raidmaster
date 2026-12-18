@@ -1,6 +1,6 @@
-# Stand 18.12.2026 05:14 · Version 0.65.873 veröffentlicht (H134 GetItemCount, Discord) · CurseForge = 0.65.717
+# Stand 18.12.2026 05:40 · Version 0.65.874 veröffentlicht (H122 d V1 Sperre weg, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 872, 873 zur Prüfung. H122 (d): nicht baubar wie beauftragt (Bericht 0509), Frage an Nutzer (Sperre 0,3 s). Nächste: H106 (Entzauber-Schnäppchen), H130 Rest, H131.
+- 872, 873 angenommen; 874 zur Prüfung. Nächste: 875 V3 Messung + H135 (b); H106 wartet auf 2 Rückfragen an den Nutzer (Gewinn-Abzüge, Obergrenze); H130 Rest, H131.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
@@ -12,6 +12,7 @@
 - AHledgerAPI-Werte (Addon im Spiel) speichern? (Supervisor 05:14: entscheidet nur der Nutzer). DATEN-ARCHIV1: Zweig im privaten Daten-Repo oder neues privates Repo?
 - CurseForge = 0.65.717, nächster nur nach RELEASE FREI SUPERVISOR.
 ## Entscheide des Nutzers seit letztem Stand
+- 18.12. ~05:15 (direkt): eigene Rasten-Sperre 0,3 s weg (H122 d V1).
 - 18.12. 04:28 DATEN-ARCHIV1 in neuem privatem Repo; 04:30/04:31/04:33 H106 (keine %-Grenze, kein Budget-Knopf, Preisprüfung bleibt); 04:32 H128 c Rückbuchung + Lagerorte.
 - 17.12. 20:2x–20:29 (direkt): Such-Pause nur ab einer Raste bis 4 s nach der letzten; ohne Drehen Suche wie bisher; 4 s vorerst, Nutzer testet selbst – Supervisor soll ihn 18.12. abends erinnern.
 - 17.12. 19:53/19:54 (über Supervisor): Sniper-Suche pausiert, solange Rasten gedreht werden; danach sofort weiter, nur Server-Vorgaben bremsen (H122 c).
