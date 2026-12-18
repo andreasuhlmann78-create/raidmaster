@@ -1,6 +1,6 @@
-# Stand 18.12.2026 01:15 · Version 0.65.870 veröffentlicht (H132 Prozent im Suchbegriff, Discord) · CurseForge = 0.65.717
+# Stand 18.12.2026 01:32 · Version 0.65.871 veröffentlicht (H127 Kleinigkeiten, Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 868 angenommen; 869, 870 zur Prüfung. Nächste: H127, H130 Rest nach Upload, Dauer-Vorgabe 24 Std. (Verdacht); H131 mit nächster TURN_HOLD_S-Änderung. H128 (c) wartet auf Nutzer.
+- 869 angenommen; 870, 871 zur Prüfung. Nächste: H130 Rest nach Upload, Dauer-Vorgabe 24 Std. (Verdacht), H131 mit nächster TURN_HOLD_S-Änderung, dann Masterplan. H128 (c) wartet auf Nutzer.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
