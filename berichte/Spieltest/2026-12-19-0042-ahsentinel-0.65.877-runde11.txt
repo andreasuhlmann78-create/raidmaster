@@ -1,0 +1,65 @@
+Spieltest AHSentinel 0.65.877 – Runde 11 "alles, was geht" (externer Prüfer, ohne Liste des Supervisors)
+Stand 19.12.2026 00:42 · Orgrimmar, Auktionshaus · Auftrag Nutzer 19.12. 00:34 "ok teste alles was geht". Keine Namen.
+Ergänzt: …-gesamtpruefung.txt (G1–G15). Gold Start 00:31:19 181g73s99, Ende 00:42:04 181g73s53.
+
+== R11-1 Tooltips (00:35) – OK ==
+Leinengürtel: Marktwert 22c, Günstigstes 24c (Scan vor 6 Min.), Einstand 23c, Lagerort Taschen 16 · Bank 4, Figur 20 = 16 + 4. Stimmt.
+Flickwerkgürtel (Vergleich): "Scan alt – vor 19 Std." korrekt gekennzeichnet. Hinweis: "Verkauft sich: schnell (10 Std.)" – 10 Std. als
+"schnell" ist fragwürdig (Leinenstoff: "unter 1 Std."). Zeile "Live-Preis wartet: Server bremst" erschien.
+
+== R11-2 Bevor du gehst (00:35) ==
+"24 Items (Wert 3g75s32) verlieren bis zum nächsten Login", 4 einstellen, 50 dürfen liegen bleiben (Bank 50). G11 (Leinenhose) nicht mehr
+nachprüfbar (inzwischen eingestellt). Erklärung zu G11 aus Verkaufen: Leinenhose Marktwert 40c (Median), Günstigstes 1s98, Einstand 32c ->
+"Heute" rechnet mit dem aktuellen Angebot (1s98·0,95 − 32c = 1s56/Stk, 9 Stk = 14s04 = "14s03"), Marktwert ist veraltet. G11 -> NIEDRIG:
+Marktwert 40c bei 111 Angeboten um 2s (Leiste "495 % Markt") – Marktwert passt nicht zum Markt.
+
+== R11-3 Vollscan (00:35:5x–00:36:30) ==
+Knopf "Markt scannen" -> "Vollscan: wartet auf den Server ..." ~20 s, dann "Scan läuft", Chat "Scan fertig: 387900 Einträge, 7461 verschiedene
+Items (39.9 Sek.)", "23 auffällig billige Waren werden nachgeprüft", "111 Items unter Händlerpreis". "Nächster Scan in 14:08".
+Bildrate (Ticker alle 2 s): vorher 104–111; 00:36:18 76, :20 56, :22 46, :24 46, :26 47, :28 52, :30 58, :32 59, :35 62, :37 65, :39 66, :41 68.
+-> kein Totalstillstand; Abfall auf ~45 fps über ~12 s; eine Lücke 00:36:32 -> 00:36:35 (3 s statt 2 s = ein Hänger ~1 s beim Nachprüfen).
+   Nach dem Scan bleibt die Bildrate ~60–68 statt ~105 (mind. 15 s). Verdacht, zu messen: Nacharbeit nach dem Scan läuft weiter.
+R11-B1 NIEDRIG: Während "Scan läuft" zeigt die Leiste schon "letzter Scan vor 36 Sek." (Zeit ab Start statt "läuft").
+R11-B2 Verdacht: Chat "111 Items unter Händlerpreis", Kaufen › Schnäppchen › Händlerpreis "187 Einträge". Zahlen abgleichen.
+  Dort auch fragwürdig: "Barbarische Schultern" 248 Stk unter Händlerpreis, "Blendungspulver" 7570 Stk, Summe 1g93s69 bei 5c/Stk (passt
+  nicht zu 7570 x 5c) – Spalten "Stk." und "Summe" erklären oder prüfen.
+
+== R11-4 Entzauber-Schnäppchen im Einkauf (H106, neu in 877) – OK ==
+B2: Suche Leinenstoff -> "Aus der letzten Suche lohnt sich kein Teil (2 geprüft): 2 Ware" (Summe = n). Knopf "Höchstens" entfernt.
+Rüstung: Zeilen mit 12–34 % (unter 20 % sichtbar, wie H106). Nachgerechnet: 9s25−7s49 = 1s76, 23 %; 9s25−7s82 = 1s43, 18 %;
+5s27−3s92 = 1s35, 34 %; 9s25−8s00 = 1s25, 16 %; 9s25−8s29 = 96c, 12 %. "Lohnt bis" 7s70 = Wert/1,2 (Rendite-Knopf 20 %). Alles stimmt.
+
+== R11-5 Einstellen mit AHS ==
+Leinenhose Preis prüfen: Vorschlag 1s99 = günstigstes fremdes 2s − 1c (Lockangebot 1s98 übersprungen); Brutto 1s99, AH-Gebühr 9c
+(5 % abgerundet), Erlös 1s90, Gewinn 1s58 (− 32c Einstand) – stimmt.
+R11-B3 HOCH (Gold-Sicherheit, aber laut Code gewollt – ENTSCHEID DES NUTZERS NÖTIG): 00:38:57 Preis 5c (Marktwert 40c, Günstigstes 1s98,
+  Einstand 32c), Klick "Einstellen" -> SOFORT eingestellt, keine Rückfrage. Im Fenster standen vorher nur rot "Händler zahlt 23c – mehr als
+  hier (5c)" und "Unter deinem Einkaufspreis – Verlust". "Stopp – tiefer als alle anderen Angebote!" kam erst NACH dem Klick (Raid-Text).
+  Die Auktion war in Sekunden verkauft ("1 verkauft (5c, erhalten 5c)"): Verlust gegenüber 1s90 ~1s85 (Test des Prüfers).
+  Code UI_Sell.lua p:Post: "V1 (Entscheid des Nutzers 21.11. 08:23–08:28 'nie die Spieler auf irgendeine Art bevormunden'): keine Sperre,
+  keine Bestätigung, kein zweiter Klick mehr". -> kein Programmfehler gegen den Entscheid. ABER:
+  a) Optionen › Verkaufen zeigen "Warnschutz: an" und "Preisschutz beim Einstellen: ab 20 % unter Marktwert" – das verspricht einen
+     Schutz, den es beim Einstellen nicht gibt (irreführend).
+  b) P10 verletzt: "Stopp – tiefer als alle anderen Angebote!" soll beim Verlassen des Preisfelds kommen, kam erst beim Klick
+     (Preisfeld verlassen, 1 s gewartet, Zeile fehlte).
+  Frage an den Nutzer (über Supervisor): Soll bei Preisen weit unter allen Angeboten/Händlerpreis wieder ein zweiter Klick nötig sein?
+R11-B4 NIEDRIG: Text unter Dauer "2 Stunden: du spielst voraussichtlich noch 19 Std. ..." um 00:38 – Spielrhythmus-Schätzung unplausibel.
+Nicht getestet (Waren des Nutzers, ohne Rückfrage nicht): "zu teuer", "Serie: alle mit Preis", "Nächste unterbotene abbrechen", "Neu einstellen".
+Meine Auktionen zeigt jetzt "14 aktiv" (4 Leinenhosen "1 Stück billiger", 10 Leinengürtel "gleich mit 6 Stück") – G1 b war die Server-Sperre.
+
+== R11-6 Sniper Ware (M1, 1-s-Takt) 00:40 ==
+Ziel Leinenstoff Menge 3, Max 30c: "Nächster Kauf: 3 Stück für 45c" (15c). Rasten: 00:40:1x R1 "Preis wird geprüft/bestätigt 45c – nochmal
+Mausrad", R2 (1 s später) ohne Wirkung (Preis noch nicht bestätigt) -> Anzeige "Reserviert – nochmal Mausrad zum Kaufen (6 s)" (Countdown
+gut sichtbar). R3 ~00:40:2x nach Ablauf: "Reservierter Preis verfallen – Kauf abgebrochen", R3 fragt neu an; R4 kauft:
+"Kauf gesendet / Gekauft: 3x Leinenstoff für 45c / Ziel erfüllt / Alle Ziele erfüllt – Sniper aus". Gold 1817398 -> 1817353 (−45c) stimmt.
+-> 4 Rasten für 1 Warenkauf (2 nötig). Zähler danach "1 verpasst" (G14: Einzel zählt nicht, Ware schon?).
+Ziel des Nutzers (Leinenstoff, 1, 30c, 20s) 00:40 wieder gesetzt, Sniper aus.
+
+== R11-7 Wächter 00:41 ==
+Ein: "Wächter sucht ...", Runden 5 -> 11 -> 15, "Letzte Runde: 279 Angebote – 0 unter der Flip-Grenze", Fund "Schweres Leder 1s45, 42 %,
+Menge – , prüft". Kurz Raid-Text oben rechts. R11-B5 NIEDRIG/Verdacht: Zeile blieb > 25 s auf "prüft" (geprüft 1, Schnäppchen 0) – Einzelprüfung
+hängt? Wächter wieder aus.
+
+== Gold ==
+181g73s99 − 1c (Einstellgebühr Leinenhose 5c) − 45c (3 Leinenstoff) = 181g73s53, gemessen 00:42:04 181g73s53 – stimmt.
+(+5c aus dem Verkauf der Leinenhose kommt per Post.)
