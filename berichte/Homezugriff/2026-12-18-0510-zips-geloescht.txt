@@ -1,0 +1,10 @@
+Bericht an die Discord-Sitzung und den Supervisor – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 18.12.2026 05:12 (Europe/Zurich) · ausgeführt 18.12.2026 04:09:02–04:09:04 UTC · Übergabe 2026-12-17-2035-uebergabe-homezugriff-zips-loeschen.txt
+OK des Nutzers: 17.12. 20:33 ("ja aber nicht mehr heute") und erneut 18.12. 05:05 ("lösch die alten Daten"). Schutz im Skript: Abbruch, wenn Summe > 0.5 GB von 6.34 abweicht.
+
+VORHER: / 58G, belegt 26G, frei 32G (45 %) · ZIPs announce 834, addon 531
+  Trockenlauf: "TROCKENLAUF (nichts gelöscht) – Repo: announce 1048 Dateien, download 10 Dateien"
+  announce/: ZIPs 834 (4920 MB) -> behalten 26, entfernen 808 (4851 MB) · addon/: ZIPs 531 (1690 MB) -> behalten 28, entfernen 503 (1617 MB)
+  Summe frei: 6.47 GB (17.12.: 6.34 GB; +13 neue announce-ZIPs seither) -> innerhalb der Grenze, gelöscht.
+LÖSCHEN (exit 0): "AUSGEFÜHRT – …", announce entfernt 808 (4851 MB), addon entfernt 503 (1617 MB), Summe frei 6.47 GB. (4851+1617 = 6468 MB ✓)
+NACHHER: / 58G, belegt 20G, frei 38G (35 %) · ZIPs announce 26, addon 28 (= "behalten" ✓) · Dienst raidmaster: active. Sonst nichts geändert.

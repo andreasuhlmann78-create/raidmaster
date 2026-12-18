@@ -1,0 +1,42 @@
+Bericht an die Discord-Sitzung und den Supervisor – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 18.12.2026 05:12 (Europe/Zurich) · Messung 18.12.2026 04:08:06–04:09:02 UTC · Übergabe 2026-12-18-0502-uebergabe-homezugriff-forever-ruleset.txt
+Weg wie 17.12. (Skript nur lesen, ssh vom PC des Nutzers). Nutzer-OK 05:05 ("ja miss"). Werkzeug frisch aus origin/main, "def forever_ruleset" = 1,
+Server VERSION 1.5.213. Ausgabe frei von Geheimnissen (geprüft: kein Token/Schlüssel).
+
+a) dynamic-forever-eu ruleset/index -> 200: Rulesets 1 (PvP), 2 (Normal), 3 (Rollenspiel), 15 (Rollenspiel (PvP)), alle "Verfügbar".
+b) Jedes Ruleset: auctions/ -> 200, dieselben 15 Häuser:
+   Allianz 110, 111, 112, 119, 123 · Horde 113, 114, 115, 120, 124 · Schwarzmeerräuber 116, 117, 118, 121, 125
+c) je Haus (Snapshot Last-Modified 04:02:22–04:02:32 GMT; Abruf 0.1–0.8 s; alle 30 Abrufe 200):
+   Haus | Auktionen (KB / Einträge) | Waren (KB / Einträge) | Summe Einträge
+   110 A | 16466 / 163690 | 10229 / 119160 | 282850
+   111 A | 16224 / 158894 | 10043 / 116940 | 275834
+   112 A | 0 / 0           | 0 / 0           | 0 (leer)
+   113 H | 16627 / 164952 | 10353 / 120542 | 285494
+   114 H | 15572 / 153216 | 10147 / 118134 | 271350
+   115 H | 0 / 0           | 0 / 0           | 0 (leer)
+   116 S | 1644 / 17205   | 2350 / 27292    | 44497
+   117 S | 1899 / 19762   | 2531 / 29436    | 49198
+   118 S | 0 / 0           | 0 / 0           | 0 (leer)
+   119 A | 2190 / 22423   | 2062 / 23897    | 46320
+   120 H | 1232 / 12801   | 1211 / 14023    | 26824
+   121 S | 46 / 487       | 122 / 1418      | 1905
+   123 A | 1604 / 16352   | 1725 / 20005    | 36357
+   124 H | 1604 / 16259   | 1701 / 19716    | 35975
+   125 S | 37 / 379       | 91 / 1046       | 1425
+   ERGEBNIS eu: 4 Rulesets, 15 Häuser, 30 Abrufe, 200: 30, mit Einträgen 24, Einträge gesamt 1'358'029 (Nachrechnung Tabelle: 1'358'029 ✓).
+d) Beispielpreise (Median/Min je Stück) stehen in der Werkzeug-Ausgabe; z. B. Haus 113: Leinenstoff 25c/20c, Wollstoff 2s28c/2s11c, Kupfererz 2s87c/2s50c;
+   Haus 114: Leinenstoff 24c/20c, Wollstoff 1s90c/1s70c, Kupfererz 1s80c/1s70c. (Haus 124 Leinenstoff Median 25s25c = Ausreisser, wenige Angebote.)
+e) Takt: im Hintergrund gestartet 04:08:16 UTC (--takt 60, PIDs 362770/362772); Ergebnis holt Homezugriff beim nächsten PC-Start (w4d).
+f) Felder je Eintrag: Auktionen = buyout, id, item(.id), quantity, time_left (KEIN Gebot, KEIN unit_price); Waren = id, item(.id), quantity, time_left, unit_price.
+GRÖSSE unseres Markts (wenn 113 = PvP Horde): ca. 27 MB je Stunde roh (16.6 MB Auktionen + 10.4 MB Waren), 285'494 Einträge.
+
+ZUORDNUNG SATZ -> RULESET (EU) – WAHRSCHEINLICH, NICHT BELEGT:
+   Sätze nach ID: {110,113,116} {111,114,117} {112,115,118 = leer, vermutlich Hardcore} {119,120,121} {123,124,125}.
+   Abgleich mit wowfah (Snapshot 03:02 UTC, eine Stunde früher; gleiche Reihenfolge der Grössen):
+     RP: wowfah A 50'371 / H 28'972 / S 2'112  ~ 119/120/121 (46'320 / 26'824 / 1'905)  -> 119-121 = RP
+     RP-PvP: wowfah 39'596 / 38'722 / 1'452    ~ 123/124/125 (36'357 / 35'975 / 1'425)  -> 123-125 = RP-PvP
+     PvP vs Normal: wowfah PvP > Normal bei Allianz (311k > 308k) und Horde (318k > 300k), Normal > PvP bei Schwarzmeer (54k > 49k);
+       wir: 110 > 111, 113 > 114, 117 > 116 -> 110/113/116 = PvP, 111/114/117 = Normal. Passt zu US-Zuordnung "goldsmith" (110 PvP, 111 Normal).
+   => EU PvP Horde = Haus 113 (wahrscheinlich). BELEG noch nötig: einen eindeutigen Preis (seltenes Item) aus Haus 113 gegen einen AHSentinel-Scan
+      bzw. In-Game-Blick im Horde-AH vergleichen.
+us (Vergleich): gleiche 4 Rulesets und 15 Häuser, 30 Abrufe 200, 24 mit Einträgen, gesamt 1'568'900 (= wowfah "Americas 1,568,900" ✓).
