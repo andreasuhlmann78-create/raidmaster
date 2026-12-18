@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-18T04:40:53Z",
+ "ausgewertet": "2026-12-18T11:23:15Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -95,7 +95,7 @@
      "art": "spiel",
      "wo": "Lua",
      "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-     "anzahl": 231931,
+     "anzahl": 230248,
      "versionen": [
       "0.9.66"
      ],
@@ -257,7 +257,7 @@
    "art": "spiel",
    "wo": "Lua",
    "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-   "anzahl": 231931,
+   "anzahl": 230248,
    "versionen": [
     "0.9.66"
    ],
