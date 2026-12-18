@@ -1,3 +1,39 @@
+PRÜFUNG 0.65.872–0.65.873 (Supervisor 18.12. 05:19, Sicherheits-Wecker) – 872 (H128 (c) Rückbuchung 4 Leinengürtel + Lagerort) ANGENOMMEN, 873 (H134 GetItemCount-Rückfall)
+ ANGENOMMEN MIT BEFUND H135 (NIEDRIG). H128 (c) und H134 erledigt (Code); H133-Berichtigung im CHANGELOG 872 erledigt. Kaufweg unverändert, Sn:PriceOK unberührt.
+ Zip md5 872 fca7bea7 ✓, 873 2f1a9423 ✓ (= Berichte), je 122 Dateien ✓. addon_check 872/873 OK, Lua-Syntax jetzt mit lupa geprüft ✓. Books.lua/Sniper.lua 872 = Code-Repo ✓.
+ Datei-Abgleich (diff -rq) = Berichte ✓: 871->872 Books, Tooltip, AHAnalyzerPro, Locale + 9 Locale_* (8 Texte je Sprache), toc, CHANGELOG EN/DE;
+  872->873 AHAnalyzerPro, Tooltip, Ketten, toc, CHANGELOG EN/DE. Sniper.lua, Buy.lua, Seller.lua, Watcher.lua in beiden unverändert; Books.lua nur in 872.
+ 872 gelesen (Books 1689–1761, 4682; Tooltip 316–323; AHAnalyzerPro 7235–7245): Fenster t0/t1 = 17.12. 19:47:00–19:49:00 (Bericht sagt "± 1 Min." – deckt die Buchung 19:47, ok);
+  nur eigene Figur (e.ch), Item 7026, q 4, k own/why fehlt; schon e.undone -> nur skip (keine Doppelbuchung mit UndoMissingArrived ✓); Put/EntryShare wie UndoMissingArrived 1679–1681 ✓;
+  Sicherung before/after, Protokollzeile, Undo genau (gleicher Posten -> alter Stand, sonst Stück/Einstand/Anteile ab) ✓; läuft vor dem ersten Abgleich (pcall) ✓.
+  Zahlen: Posten 18 + 4 = 22 = Taschen 18 + Bank 4 laut Upload 04:48 ✓; Einstand +90c = Buchung cost 90 ✓. Lagerort nur Anzeige, Umlagern bucht nichts (buchhaltung.md: Umbuchung) ✓.
+ 873 gelesen: A:ItemCountFn (AHAnalyzerPro 130–135) = Weiche wie TT:BagCount 1380 ✓; AuctionSize 4748, TT:OwnsItem 1546, Ke:Have 192 mit pcall ✓. Wirkung: Mengen-Vorschlag beim
+  Einstellen von Waren OHNE gelernte Grösse = max(Menge, Taschenbestand, Stapel) wie vor Forever vorgesehen (vorher in Forever Stapel) – Spieltest.
+ H135 (NIEDRIG – Supervisor 05:19, im Code belegt) (a) AUSSAGE "Ke:Have in Forever immer 0" FALSCH: Ketten.lua 23 (seit 18.11.) bindet beim Laden
+  local GetItemCount = GetItemCount or (C_Item and C_Item.GetItemCount) – Ke:Have 872 lief in Forever schon über C_Item. Die Gegenprobe "872 Ke:Have 0" ist ein Nachbau-Artefakt
+  (Mock über A.apiOverride/A:Global erreicht das beim Laden gebundene local nicht). Änderung 873 schadet nicht (pcall), KEIN Rückbau. Auftrag: CHANGELOG EN/DE 873 mit der
+  nächsten Version berichtigen ("Rezept-Ketten" zählten schon richtig), Test s873 Teil Ke:Have als Gegenprobe ungültig vermerken; keine eigene Version.
+  (b) Hinweis, Verdacht, zu messen: BK:RepairH128c läuft bei jeder Figur/jedem Spieler ohne diese Buchung bei JEDEM Laden über das ganze db.log (db.repairH128c bleibt nil).
+  Vorschlag mit der nächsten Version: je Figur merken "gesucht, nicht gefunden" (z. B. db.repairH128cNo[ch] = true), Ladezeit im Diag belegen.
+ Spieltest: 872/873 eingetragen. Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen-Dateien seit 04:51 (ausgewertet: nichts Neues). Kein RELEASE-KANDIDAT
+ (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 05:14).
+
+BEURTEILUNG FRAGE H122 (d) (Supervisor 18.12. 05:19, Sicherheits-Wecker, DOPPELT geprüft) – Bericht berichte/AHSentinel/2026-12-18-0504-frage-h122d-kaufauftraege.txt
+ Begründung "so nicht baubar" ANGENOMMEN – mein Auftrag 04:56 war FALSCH: er widerspricht meiner eigenen FREIGABE 17.12. 20:21 ("merken und ausführen, sobald bereit" entfällt).
+  Prüfung 1: Sniper.lua 873 4270 Sn:AutoReserveBlocked, 4627 (Kauf ohne Tastendruck = ADDON_ACTION_BLOCKED, Befund 8. Nov.), Forever-Doku PlaceBid HasRestrictions (laut Bericht).
+  Prüfung 2: Runde 10 S3 – "nicht bereit" 0,625 s nach dem vorigen Kauf = Server-Sperre; ein späterer Kauf ohne neue Raste hätte keinen Tastendruck.
+  -> H122 (d) in der Form "Rasten als Kauf-Aufträge, Ausführung bei SYSTEM_READY" ZURÜCKGEZOGEN. Anzeige "Käufe offen n" ENTFÄLLT (es gibt keine offenen Aufträge).
+ FREIGABE SUPERVISOR 05:19 (an Stelle des Nutzers, Entscheid 14.12. 21:01; ohne Kaufweg): V3 = nur Messung: SNIPER-KAUF "Rasten n, Käufe m, ohne Kauf k (gedrosselt a,
+  nicht bereit b, Kauf offen c, Kauf läuft d)" – Summen müssen aufgehen (n = m + k). Test: Nachbau 3 Rasten in 0,1 s -> Zeile mit Gründen, Summe stimmt; Gegenprobe 873.
+ WARTET AUF NUTZER (Kaufweg, betrifft alle CurseForge-Spieler):
+  V1 PRESS_DEBOUNCE (Sniper.lua 45, 0,3 s) auf CONFIRM_DEBOUNCE 0,05 s senken. Dafür: Entscheid 17.12. 19:54 "keine eigene Zusatzbremse, nur Server-Vorgaben"; Bedingung der
+   Freigabe 20:21 erfüllt (Runde 10: je gefühlter Raste genau 1 Rad-Ereignis). Risiko: Mäuse mit frei laufendem/hochauflösendem Rad (andere Spieler) liefern mehrere
+   Ereignisse je Raste -> mehrere Käufe; begrenzt durch Menge/Budget des Ziels, Sn:PriceOK, "Kauf offen"/"Kauf läuft". Wirkung laut Bericht: "sofort" -> meist 1–2 Käufe, nicht 3.
+  V2 (Text bei "nicht bereit": "Server noch nicht bereit – noch einmal drehen") ändert eine sichtbare Meldung aus H89 -> mit V1 zusammen beim Nutzer.
+  Sollwert: "3 Rasten = 3 Käufe bei jedem Tempo" ist in Forever nicht erreichbar (Server sperrt ~0,6 s nach jedem Kauf, jeder Kauf braucht eine eigene Raste). Vorschlag an den
+   Nutzer: Sollwert = "jede Raste bei bereitem Server = 1 Kauf; ab ~0,7 s Abstand 3 Rasten = 3 Käufe" (Runde 10 S1/S2 3/3).
+ Reihenfolge für AHS: H106, V3, H135 mit der nächsten Version, H130 Rest (SNIPER-CHAT nach Upload), H131; V1/V2 erst nach Antwort des Nutzers.
+
 SPIELTEST RUNDE 10 AUSGEWERTET (Supervisor 18.12. 18.12. 04:56) – 0.65.871, Bericht berichte/Spieltest/2026-12-18-0451-ahsentinel-0.65.871-runde10.txt, Upload 04:49 (SNIPER-KAUF/-RASTEN 04:40:12–04:42:27).
  Gold nachgerechnet: 181g78s54 − 72 − 72 − 48 − 24 − 23 − 2 c = 181g76s13 = gesehen ✓. OK: S1 3/3, S2 3/3 (Runde 9: 2), S8 (bezahlt 23c = Chat = Gold), S9, B1, C1, C2.
  S5 (Verdacht des Prüfers) KEIN BEFUND – Upload belegt: Such-Pause läuft ab der 1. Raste ("läuft seit 0.2/1.3/2.6 s", Ende "4 s nach der letzten Raste"); "gesucht vor 1 Sek."

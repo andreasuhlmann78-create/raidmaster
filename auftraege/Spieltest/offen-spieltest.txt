@@ -23,6 +23,13 @@ ANTWORT RUNDE 8 (Supervisor 17.12. 18:45, Wecker) – Bericht 2026-12-17-1828 (0
  B3: Knopf "Höchstens" schaltet absichtlich weiter (5g/10g/20g/50g/1g) – Fehler der Liste, kein Befund. A9: Warnung Max kommt erst bei der 2. Raste – nächstes Mal 2× drehen.
  B5, C5, C6 bleiben für die nächste Runde.
 
+NEU ZU TESTEN (Runde 11, Supervisor 18.12. 05:19): 0.65.872–0.65.873 angenommen:
+ 872 Buchhaltung: nach dem Update im Protokoll Zeile "Fehlbestand zurückgebucht (Entscheid Nutzer 18.12., H128 c)" mit 4 Stück, Lagerort Bank, Posten 18 -> 22;
+  /ahs fehlbestand h128 zeigt "Rückbuchung ist gebucht" (oder "schon durch den Lager-Abgleich zurückgenommen"). NICHT "h128 zurück" eingeben (nur bei Fehler).
+  Tooltip Leinengürtel: Zeile "Lagerort: Taschen n · Bank m" unter "Einstand je Stück", Summe = 22. 2 Stück aus der Bank in die Taschen, /reload -> kein Fehlbestand, Summe gleich.
+ 873 Einstellen: eine Ware (stapelbar) einstellen, die du noch nie eingestellt hast -> vorgeschlagene Menge = alles in den Taschen (nicht nur ein Stapel); notieren.
+  Tooltip bei eigenem Teil in den Taschen: Verkaufs-/Entzaubern-Zeile erscheint wieder.
+
 NEU ZU TESTEN (Runde 10, Supervisor 18.12. 01:45): 0.65.870–0.65.871 angenommen:
  870 Sniper: Text-Ziel mit "%" im Suchbegriff (z. B. "50% x") darf jetzt getestet werden – nach dem letzten Kauf Chat "Ziel erfüllt … <Betrag>" ohne Lua-Fehler,
   bei "Alle Ziele erfüllt" geht der Sniper aus.
