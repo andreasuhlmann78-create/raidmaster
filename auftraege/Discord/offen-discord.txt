@@ -1,3 +1,14 @@
+PRÜFUNG FOREVER-STUENDLICH Bot 1.5.214 (Supervisor 18.12. 18.12. 05:37) – ANGENOMMEN, auf main übernommen (Cherry-pick von 6637a7c61, Zweig pruefung/forever-stuendlich).
+ Geprüft: Diff 5 Dateien (forever_ah.py neu 284 Z., bot.py +2, Tests, VERSION). Alle benutzten Hilfen gibt es auf main (stueckpreis, iter_eintraege, _oeffnen, _liste_mit_id,
+ _url, hget, CHUNK, FormatFehler, FOREVER_NS; bac.api/token/redact/credentials; frische_bot._zustand). Tests selbst gelaufen: 608 passed (145 Subtests).
+ Code gelesen: nur Kennzahlen (item;min;median;menge;angebote), Ablage data/forever_ah (updater KEEP enthält "data" ✓), Löschen nur eigene Dateien nach Namensmuster
+ > 30 Tage bzw. .tmp > 1 Std. ✓, Platz-Wächter 2 GB ✓, Token/Geheimnis nur über redact ins Protokoll ✓, If-Modified-Since + gleiches Last-Modified -> nicht lesen ✓,
+ Sperre gegen Überholen ✓, Hintergrund-Thread ✓, keine Verwendung/Weitergabe ✓.
+ Hinweis (NIEDRIG, kein Befund): ein abgebrochener Download (http.client.IncompleteRead ist kein OSError) läuft bis forever_loop durch und wird dort nur protokolliert –
+  Zustand dann nicht gespeichert, nächster Lauf holt nach; beim nächsten Anfassen mit abfangen und zählen.
+ ANTWORT FRAGE Mail-Weg: nicht nötig – die Daten werden noch nicht verwendet; Meldung in #bot-befehle genügt (Nutzer 16.12.: Mail nur bei Ernstem). Kein eigener Auftrag.
+ Nach dem Selbst-Update: Homezugriff bzw. nächster PC-Start nur nachsehen (journalctl … grep Forever-AH, Ordner-Grösse), Messwerte Spitze/Dauer in den Bericht.
+
 AUFTRAG FOREVER-STUENDLICH (HOCH, Supervisor 18.12. 18.12. 05:20 – Entscheid Nutzer 05:18; Bericht berichte/Homezugriff/2026-12-18-0519-entscheid-forever-stuendlich.txt)
  Wortlaut: "ich will, dass die Messungen stündlich wiederholt werden, und es muss abgeklärt werden, wie wir die Daten verwenden dürfen".
  Auftrag (Server, unabhängig vom PC des Nutzers; nach W4-FOREVER-WERKZEUG, Werkzeug blizzard_alle.py --forever-ruleset, Bot 1.5.213):
