@@ -1,0 +1,10 @@
+AHSentinel – H130 Verdacht "Dauer-Vorgabe Leinenstoff öffnete mit 24 Std., obwohl zuletzt 2 Std.": KEIN BEFUND (so gebaut, Entscheide D2 + MR8) – Stand 0.65.871
+1) Eine "gemerkte Laufzeit je Item" gibt es nicht – mit Absicht: UI_Sell.lua 438–440 (D2, Wunsch Nutzer 07:25): jedes neue Item steht auf der Standard-Laufzeit
+   (Optionen, A:StandardDurationStep, Standard 2 Std.); eine Wahl von Hand gilt nur für dieses Einstellen.
+2) Die 24 Std. kommen aus MR8 "Laufzeit zum Spielrhythmus" (UI_Sell 447–455 -> A:RhythmDuration, AHAnalyzerPro.lua 2902–2916): sagt die Spielzeit-Schätzung
+   (Activity:SessionLeft) weniger als 2 Std. Restspielzeit voraus, wählt das Fenster 24 Std. vor, mit Grund im Fenster ("du bist voraussichtlich bis morgen weg");
+   eine eigene Wahl in der Sitzung (p.userDuration) geht vor. Abschaltbar: Optionen rhythmDuration = aus.
+3) Upload 20:18 (Runde 9): alle Einstellungen Leinenstoff/Leinengürtel liefen mit Laufzeit 1 (2 Std.) – 18:25:52, 19:38:28, 19:39:20, 19:39:43 (EINSTELLEN-Zeilen).
+   Der Prüfer hat die Vorwahl also gesehen und auf 2 Std. gestellt; gebucht wurde nichts mit 24 Std.
+Vorschlag (nur falls gewünscht, Entscheid Nutzer): Rhythmus-Vorwahl nur bei Ware mit gemessener Verkaufschance je Laufzeit (wie H87 V2) oder ganz aus als Standard.
+Weiter: H130 Rest (Chat = Zähler) nach dem nächsten Upload mit SNIPER-CHAT (ab 869); H131 mit nächster TURN_HOLD_S-Änderung; dann Masterplan.
