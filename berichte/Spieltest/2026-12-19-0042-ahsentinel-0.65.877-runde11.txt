@@ -81,3 +81,15 @@ Abbrechen über X der Zeile (Tooltip "Auktion abbrechen (Einstellgebühr ist ver
 Nicht getestet: "Neu einstellen (0)" (nichts abgelaufen), "Serie: alle mit Preis (5)" (würde 5 Waren des Nutzers einstellen – nur nach
   eigener Freigabe des Nutzers je Ware).
 Gold Ende 181g73s52.
+
+== Nachtrag R11-9: "Serie: alle mit Preis" (Freigabe Nutzer 00:47 "ja du darfst") – OK ==
+Vorher im Code geprüft (Seller.lua Se:BatchStep): Serie nimmt den frisch geprüften Vorschlag (Se:Suggest nach CheckPrice), nicht den
+gemerkten letzten Preis; überspringt bei Mindestpreis, Händler, Preisschutz, Warnschutz und unter 70 % des letzten Preises.
+00:47:53 Gold 1817352. Start: "Serie: 5 Items. Jeder Klick stellt eine Auktion ein." Knopf "Einstellen: Einfache Leinenhose (1/5)" + X.
+8 Klicks: 8 x "Eingestellt: 1x Einfache Leinenhose für 1s99/Stück (Einstellgebühr 1c)" – richtiger Preis (NICHT die gemerkten 5c).
+Übersprungen mit Grund: Einfaches Holz (Mindestpreis 55c), Leinengürtel (30c), Leinenstoff (26c), Wollstoff (2s53c).
+Chat: "Serie beendet: 8 eingestellt, 4 übersprungen." mit allen Gründen. Einfaches Lagerfeuerset nicht in der Serie (kein gemerkter Preis).
+Gold 00:49:19 1817344 (−8c = 8 x 1c) – stimmt. Verlauf: 8 x 00:48 Einstellgebühr −1c Leinenhose – stimmt.
+Kopf (Gewinn/Gebühren) unverändert – Einstellgebühren offener Auktionen zählen erst bei Verkauf/Ablauf (wie beim Abbruch 00:46 belegt).
+Hinweis: Jede Einzel-Hose ein Klick (G2) – mit Mehrfach-Einstellen wären es 1 Klick statt 8.
+Gold Ende 181g73s44.
