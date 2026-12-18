@@ -1,3 +1,11 @@
+BEFUND BOT-TESTS-ROT (MITTEL, Supervisor 18.12. 18.12. 05:40, Nutzer bekam Fail-Mail 05:40) – Workflow "Bot-Tests" ist seit 17.12. 03:38 UTC bei JEDEM Push rot (6 Läufe).
+ Ursache belegt (Lauf 50226046336, Schritt "Uploader-ZIP passt zum Ordner"): "download/RaidMasterUploader.zip passt nicht zum Ordner: fremd.py (anders)".
+ Erster roter Lauf = Commit AHL-STALL1 (17.12. 04:30), der RaidMasterUploader/zentral/fremd.py änderte – vom Supervisor per Cherry-pick übernommen, OHNE das Uploader-Zip
+ neu zu bauen (Fehler des Supervisors, Prüfregel ergänzt). Die Bot-Tests selbst laufen grün (608 passed); rot ist nur dieser Zip-Abgleich.
+ Auftrag: download/RaidMasterUploader.zip aus dem aktuellen Ordner neu bauen (gleicher Weg wie bisher, Version/Hinweis wie üblich), damit der Abgleich passt; danach
+  Bot-Tests-Lauf grün belegen (Lauf-Nummer im Bericht). Falls zentral/ gar nicht ins Spieler-Zip gehört: begründen und den Abgleich statt des Zips anpassen (zur Prüfung).
+ Keine Änderung am Kaufweg/Gehirn nötig.
+
 AUFTRAG NUTZER 17.12. 12:40 – STARTTEXT FÜR DEN NACHFOLGER AM PC, MIT INTERNEN WECKERN (Pflicht, heute vor dem Wechsel)
 "Wichtig ist: AHS, Supervisor und RM müssen mit internen Weckern arbeiten."
  - Lege berichte/RaidMaster/starttext-nachfolger-pc.txt an (Deutsch, höchstens 40 Zeilen, keine Namen/Tokens). Der Nutzer kopiert ihn heute Abend in den neuen Chat am PC.

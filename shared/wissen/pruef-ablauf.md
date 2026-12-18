@@ -358,3 +358,6 @@ die es dort gibt.
   zählt (Gegenprobe: dieselbe Beschriftung in ASCII gleicher Zeichenzahl) – sonst als "Verdacht, zu messen" formulieren.
 
 - TT-STIMMT1 (Nutzer 12.12. 10:21): Jedes Tooltip-Bild mit Entzauber-/Gewinnzahlen nachrechnen (Zeilen -> Wert -> Gewinn -> lohnt bis). Bei Abweichung erst Quelle der Zeilen klären (gemessen/Pool/Tabelle), dann Befund – nicht vorschnell "Gebühr fehlt" (Fehler Supervisor 09:35).
+
+- E (18.12.2026, Fail-Mail Bot-Tests): Übernimmt der Supervisor Änderungen in RaidMasterUploader/ (Cherry-pick), danach den Workflow "Bot-Tests" abwarten
+  (gh run list --workflow Bot-Tests -L 1) – Schritt "Uploader-ZIP passt zum Ordner" muss grün sein; sonst sofort Auftrag an RaidMaster (Zip neu bauen).
