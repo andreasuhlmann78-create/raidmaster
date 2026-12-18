@@ -1,6 +1,6 @@
 # Stand Discord-Sitzung
 
-## Stand 18.12.2026 05:41 · Bot 1.5.216 auf main (FOREVER-STUENDLICH 1.5.214 + Werkzeug 1.5.215 + IncompleteRead 1.5.216) · Server 58 GB, 38 GB frei
+## Stand 18.12.2026 06:30 · Bot 1.5.216 auf main (FOREVER-STUENDLICH 1.5.214 + Werkzeug 1.5.215 + IncompleteRead 1.5.216) · Server 58 GB, 38 GB frei
 
 ## Gerade in Arbeit
 - FOREVER-STUENDLICH (Auftrag 18.12. 05:20): vom Supervisor angenommen, auf main (1.5.214). Der Bot holt es selbst (Update alle 30 Min.).
@@ -20,7 +20,7 @@
   (Zugang zum Server: kennt der Nutzer – nicht im Repo; Messungen am Server macht zurzeit "Homezugriff")
 - Wecker: Diese Sitzung hat KEINE eigenen Wecker/geplanten Aufgaben (Nutzung sparen). Nichts neu zu stellen. (Betreuung "Discord und Zenial"
   gehört zum Projekt Online-Präsenz, nicht hierher.)
-- Nächster Handgriff: Homezugriff-Ergebnis zu --wowfah/--inhalt (Übergabe 2026-12-18-0540) auswerten; FOREVER-STUENDLICH am Server ansehen lassen
+- Nächster Handgriff (Homezugriff erst abends am PC): Ergebnis zu --wowfah/--inhalt (Übergabe 2026-12-18-0540) auswerten; FOREVER-STUENDLICH am Server ansehen lassen
   (sudo journalctl -u raidmaster --since -2h | grep Forever-AH; sudo du -sh /opt/raidmaster/data/forever_ah).
 
 ## Nächste Schritte (Reihenfolge)
@@ -42,6 +42,8 @@
 - 07.12. 18:03 Interessent + Freunde beim Beitritt per Bot begrüssen (Bot 1.5.211, /begruessung-vip, Name nur im state).
 
 ## Wichtig zu wissen
+- REGEL Supervisor 18.12. 06:29: Code, den der Bot automatisch lädt (bot.py, *_bot.py, forever_ah.py, kern.py …), IMMER zuerst auf einen Prüfzweig;
+  nur reine Werkzeuge/Tests/Berichte direkt auf main. (1.5.216 lag fälschlich direkt auf main – nachträglich angenommen.)
 - Bot-Wächter (frische_bot.py): Frische-Alarm Job-Repo (15 Min.), Wächter-Meldungen hist_waechter, Platte < 8 GB, Preis-DB-Status,
   Sicherung (> 26 Std./Fehler), Runner (echter Speicher/oom_kill), Ablauf Lese-Schlüssel (7/1 Tag vorher; beide bis 06.12.2027).
 - Server-Dienste: raidmaster (Bot), gs-runner-stunde/-lang (GitHub-Runner Job-Repo), gs-runner-aufraeumen.timer, gs-sicherung.timer (03:41 UTC,
