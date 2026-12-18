@@ -1,3 +1,24 @@
+H142 (HOCH, Meldung des Nutzers 19.12. 00:06 über Spieltest, berichte/Spieltest/2026-12-19-0007-befund-…-einstellen-nur-1-je-klick.txt) MEHRERE EINZEL-ITEMS
+ MIT EINEM KLICK EINSTELLEN: Nutzer: "man kann nicht mehr 11 items aufs mal verkaufen … man muss immer den Verkaufsknopf drücken pro Item" – "konnte es das früher?" "ja hat er".
+ Im Code belegt (877, Seller.lua ~1536–1545): postQty = 1, pcall(C.PostItem, loc, duration, 1, nil, unitPrice), Rest "noch n: nochmal 'Einstellen' klicken".
+ Blizzard Forever kann es in einem Aufruf: PostItem(item, duration, quantity, bid, buyout), Blizzard_AuctionHouseItemSellFrame StartPost mit GetQuantity(), bei Menge > 1
+ AuctionHouseMultisellProgressFrame (laut Bericht; im Nachschlagewerk selbst belegen).
+ (a) ZUERST in der eigenen Git-Geschichte belegen: Seit welcher Version 1 je Klick und WARUM (bewusste Änderung? Grund, z. B. Forever-Sperre/Fehler bei quantity > 1?).
+     Ergebnis im Bericht mit Commit/Version. War es eine bewusste Schutz-Änderung: Grund nennen, nicht still zurückbauen.
+ (b) Sonst bauen wie Blizzard: EIN Klick -> PostItem mit quantity = eingegebene Menge (gleiches Item, Preis, Dauer); needsConfirmation/ConfirmPostItem wie Blizzard (deckt H126);
+     Fortschritt über AUCTION_MULTISELL_START/UPDATE/COMPLETE/FAILURE (Namen im Nachschlagewerk belegen), Abbruch sauber. Buchhaltung: jede entstandene Auktion
+     einzeln buchen, Einstellgebühr = Summe, Gold auf den Kupfer. Menge nie grösser als Bestand in den Taschen.
+ (c) Text "noch n": im Bild Menge 11, Chat "noch 14" -> Zahl falsch (Verdacht: rechnet aus allen Stücken in den Taschen oder einer alten Menge). Ursache belegen, beheben.
+ Tests mit Gegenprobe (877 rot): Menge 11 -> 1 Aufruf mit 11; Fehlschlag mitten drin -> Buchung nur für die erstellten; Menge > Bestand -> begrenzt; Waren unverändert.
+ Abnahme im Spiel (Spieltest): 11 Leinengürtel, 1 Klick -> 11 Auktionen, Gebühr 11 × Gebühr, Gold auf den Kupfer, keine Lua-Fehler.
+
+H143 (HOCH, Verdacht, zu messen – Spieltest 19.12. 00:09–00:10) AH-NACHRICHTENSPERRE ÜBER 60 S DAUERND "NICHT BEREIT": IsThrottledMessageSystemReady() = false um
+ 00:09:43, 00:09:54, 00:10:15 (nach Schliessen/Neuöffnen des AH) und 00:10:47; Blizzards eigenes Fenster: "Auktion erstellen" grau, "Ihr macht das zu schnell", "Suche…"
+ ohne Ende – obwohl Sniper und Wächter aus waren. Belegen aus dem nächsten Upload (Diagnose SERVER-BEREIT, AHS-POST, Aufgaben-Liste der Zeit 00:07–00:11):
+ Hat AHS in dieser Zeit selbst AH-Anfragen geschickt (Scan, Preisprüfung, Ruhe-Aufgaben, Item-Schlüssel, Gebote)? Wenn ja: welche, wie viele je Minute, und so
+ umbauen, dass AHS die Sperre nie dauernd belegt (gleiche Regel wie Sniper: Server-Vorgaben, keine Dauerlast) – das bremst sonst Kauf, Einstellen und Blizzards Fenster.
+ Wenn nein: Beleg im Bericht (Server-Seite, nicht AHS). Bis zum Beleg nichts am Kaufweg ändern.
+
 ENTSCHEID NUTZER 18.12. 23:32 (über Spieltest, berichte/Spieltest/2026-12-18-2332-entscheid-sniper-keine-such-pause.txt; Supervisor-Wecker 18.12. 23:40 übernommen):
  Sniper: "Gar keine Pause" nach dem Mausrad. Löst den Entscheid 17.12. ("max 4 sec nach letzter Raste", H122 c) ab. Gilt für die Such-Pause nach einer Raste.
 

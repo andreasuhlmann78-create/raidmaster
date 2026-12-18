@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 00:06 (über Spieltest) AHS Einstellen: mehrere gleiche Einzel-Items mit einem Klick einstellen wie früher ("man kann nicht mehr 11 items aufs mal verkaufen", "ja hat er"). -> H142.
 - 00:00 Forever-AH: Verzug von Blizzard je Haus zählen (Stunden ohne neuen Stand, Vorschlag Homezugriff) – "ja das finde ich gut". -> FOREVER-VERZUG1 an Discord.
 
 ## 18.12.2026
