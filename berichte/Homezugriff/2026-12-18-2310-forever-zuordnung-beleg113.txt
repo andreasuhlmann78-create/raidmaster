@@ -1,0 +1,61 @@
+Bericht an Supervisor und Discord-Sitzung – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 18.12.2026 23:12 (Europe/Zurich) · Messung 18.12.2026 22:07:38–22:08:14 UTC über den PC des Nutzers (Skript nur lesen; ssh wie bisher)
+Aufträge: BELEG-113 (beleg-haus-113-2026-12-18.txt), Übergabe 2026-12-18-0540 (Zuordnung + Inhalt), Takt-Ergebnis vom 18.12. 04:08 UTC.
+Werkzeug frisch aus origin/main ("def zuordnen|inhalt_messen" = 2), Server VERSION 1.5.216. Ausgabe frei von Geheimnissen (geprüft).
+
+1) TAKT (Messung 04:08 UTC, Ende ~05:10 UTC; letzte 20 Zeilen gelesen): alle Häuser 115–125 Auktionen + Waren "NEU": Last-Modified 04:02:2x -> 05:02:2x GMT.
+   -> Blizzard liefert jedes Haus STÜNDLICH neu (Stand jeweils HH:02–HH:03). Beobachtung 22:07 UTC: neuester Stand noch 21:02–21:03 GMT
+      (der 22:02-Stand war 5 Min. nach der vollen Stunde noch nicht da; wowfah zeigte ebenfalls "Data as of 21:03 UTC").
+
+2) ZUORDNUNG – BELEGT (wowfah "Data as of 21:03 UTC", Blizzard Last-Modified 21:02:22–21:03:10 GMT = DERSELBE Stand):
+   Summe je Haus (Auktionen + Waren): 110=366245, 111=368303, 112=0, 113=368242, 114=361948, 115=0, 116=57239, 117=65406, 118=0,
+     119=57848, 120=37669, 121=2325, 123=45129, 124=44643, 125=1617
+   wowfah = Haus (genau): Normal A 368303=111, H 361948=114, S 65406=117 · PvP H 368242=113, S 57239=116 · RP A 57848=119, H 37669=120,
+     S 2325=121 · RP-PvP A 45129=123, H 44643=124, S 1617=125 · PvP A 366244 ~ 110 (366245, +1).  ERGEBNIS: 11 von 12 genau.
+   => EU PvP Horde = HAUS 113 (BELEGT, genaue Übereinstimmung 368'242). PvP Allianz = 110 (Abweichung 1 Eintrag, wohl Zählweise bei wowfah).
+      Sätze: PvP 110/113/116 · Normal 111/114/117 · leer 112/115/118 · RP 119/120/121 · RP-PvP 123/124/125.
+   Haus 113 um 21:03 GMT: Auktionen 210'725 (21'312 KB), Waren 157'517 (13'495 KB).
+
+3) BELEG-113 (32 Items aus dem Vollscan 18.12. 04:13 UTC) gegen Blizzard-Stand 21:03 GMT (17 Std. später – Preise haben sich bewegt):
+   Min-Preis näher am Scan: Haus 113 bei 21 Items, Haus 114 bei 9, gleich 1 (4338), in keinem Haus 1 (2141).
+   Treffer genau: 765 (15c = 15c), 793 (99s99c = 99s99c). Massenwaren meist 113 (z. B. 2592 Scan 2s18 / 113 2s06 / 114 44c; 2770 2s80 / 2s40 / 1s59).
+   Seltenes nur in 113: 2417, 3023 (in 114 nicht angeboten). Bewertung: stützt 113, ist aber wegen 17 Std. Abstand KEIN Beleg – der Beleg ist Punkt 2.
+   Volle Tabelle (Item | Min | Median mengengewichtet | Angebote | Menge) je Haus: siehe Anhang unten.
+
+4) INHALT Haus 113 (--inhalt 113): im Hintergrund gestartet 22:07:54 UTC, Stand 1 = 21:03:10 GMT (210'725 / 157'517); Speicher RSS 131'172 KB
+   (Python) + 6'936 KB (sudo). Ergebnis (/tmp/w4i.txt, bis ~90 Min.) holt Homezugriff beim nächsten Lauf ab.
+
+ANHANG BELEG-113 (Kupfer je Stück)
+Item | Scan | 113 Min/Median/Angebote/Menge | 114 Min/Median/Angebote/Menge
+2589 | 25 | 21/29/704/44328 | 16/35/633/59485
+2592 | 218 | 206/245/776/29998 | 44/183/475/17428
+4306 | 187 | 186/199/545/19645 | 182/210/457/20513
+4338 | 376 | 365/407/557/13690 | 365/422/468/14150
+2770 | 280 | 240/339/266/8293 | 159/180/219/11942
+2771 | 259 | 209/263/327/7851 | 176/206/323/6922
+2772 | 378 | 351/363/345/5404 | 309/359/349/5453
+2775 | 811 | 800/996/141/2490 | 710/820/382/3295
+10940 | 146 | 136/200/166/9687 | 114/150/181/12989
+11083 | 486 | 727/768/234/5715 | 567/613/312/10752
+10938 | 209 | 198/249/46/3862 | 169/179/81/9974
+10939 | 546 | 528/830/93/1696 | 490/1209/285/2479
+765 | 15 | 15/23/250/23052 | 11/26/292/20207
+2447 | 22 | 13/26/285/42484 | 19/27/397/22035
+785 | 41 | 26/43/393/21569 | 20/31/582/19506
+2453 | 72 | 42/69/405/15259 | 34/43/362/13911
+3820 | 241 | 440/843/521/10401 | 161/200/402/5480
+2318 | 243 | 68/93/240/9061 | 29/40/388/19591
+2319 | 147 | 120/215/503/10104 | 96/104/294/10958
+4234 | 332 | 314/332/616/13108 | 209/243/440/14495
+15563 | 6557 | 8399/8399/5/5 | 5900/5900/8/8
+2417 | 34799 | 52099/52099/1/1 | -/-/0/0
+793 | 9999 | 9999/9999/3/3 | 6500/6500/3/3
+3769 | 8999 | 100/100/1/2 | 10000/10000/3/5
+3023 | 1098 | 1200/1200/6/6 | -/-/0/0
+284218 | 25010 | -/-/0/0 | 16613/16613/1/1
+2141 | 15084 | -/-/0/0 | -/-/0/0
+18736 | 1489899 | 3505000/4805000/7/7 | 1479899/1509799/9/9
+2024 | 9799 | 18517/18517/1/1 | 5499/5499/5/5
+286994 | 179911 | 191000/191101/3/3 | 314343/314343/1/1
+854 | 3640 | 11900/11900/3/3 | 5400/5400/3/3
+4798 | 5799 | 5776/5797/3/3 | 4998/4998/2/2
