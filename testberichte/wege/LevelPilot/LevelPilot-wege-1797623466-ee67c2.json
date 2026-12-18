@@ -1,0 +1,2022 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71542",
+  "class": "DRUID",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 53,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 2,
+ "fest": [],
+ "id": "LevelPilot-wege-1797623466-ee67c2",
+ "kind": "wege",
+ "npc": [
+  {
+   "id": 8390,
+   "map": 1458,
+   "new": [
+    48.6,
+    71.1
+   ],
+   "old": [
+    48.7,
+    71.4
+   ],
+   "t": 1797620052
+  },
+  {
+   "id": 8393,
+   "map": 1458,
+   "new": [
+    48.6,
+    71.1
+   ],
+   "old": [
+    49,
+    70.8
+   ],
+   "t": 1797620040
+  },
+  {
+   "id": 10920,
+   "map": 1448,
+   "new": [
+    51.1,
+    81.9
+   ],
+   "old": [
+    51.1,
+    81.8
+   ],
+   "t": 1797621357
+  },
+  {
+   "id": 10921,
+   "map": 1448,
+   "new": [
+    50.9,
+    81.8
+   ],
+   "old": [
+    50.9,
+    81.6
+   ],
+   "t": 1797621361
+  },
+  {
+   "id": 10922,
+   "map": 1448,
+   "new": [
+    51.2,
+    82.3
+   ],
+   "old": [
+    51.2,
+    82.1
+   ],
+   "t": 1797621352
+  },
+  {
+   "id": 11554,
+   "map": 1448,
+   "new": [
+    51,
+    84.9
+   ],
+   "old": [
+    50.9,
+    85
+   ],
+   "t": 1797621332
+  },
+  {
+   "id": 11900,
+   "map": 1448,
+   "new": [
+    34.4,
+    53.9
+   ],
+   "old": [
+    34.4,
+    54
+   ],
+   "t": 1797623025
+  },
+  {
+   "id": 259585,
+   "map": 1448,
+   "new": [
+    51.5,
+    82
+   ],
+   "nopack": true,
+   "t": 1797621381
+  }
+ ],
+ "qo": [
+  {
+   "a": "T",
+   "l": 53,
+   "m": 1458,
+   "q": 3568,
+   "t": 1797620024
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1458,
+   "q": 3569,
+   "t": 1797620039
+  },
+  {
+   "a": "T",
+   "l": 53,
+   "m": 1458,
+   "q": 3569,
+   "t": 1797620043
+  },
+  {
+   "a": "T",
+   "l": 53,
+   "m": 1458,
+   "q": 3570,
+   "t": 1797620054
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1448,
+   "q": 8460,
+   "t": 1797621342
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1448,
+   "q": 5155,
+   "t": 1797621354
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1448,
+   "q": 86577,
+   "t": 1797621358
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1448,
+   "q": 5156,
+   "t": 1797621362
+  },
+  {
+   "a": "T",
+   "l": 53,
+   "m": 1448,
+   "q": 8460,
+   "t": 1797622690
+  },
+  {
+   "a": "A",
+   "l": 53,
+   "m": 1448,
+   "q": 8462,
+   "t": 1797622692
+  }
+ ],
+ "time": 1797623466,
+ "version": "3.13.34",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 4,
+     "p": [
+      58.5,
+      62.1,
+      58.2,
+      61.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|"
+     ],
+     "n": 10,
+     "p": [
+      58.5,
+      62.1,
+      58.1,
+      62.3,
+      57.8,
+      62.4,
+      57.2,
+      62.5,
+      56.8,
+      62.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron",
+      "1420|o|Ruinen von Lordaeron"
+     ],
+     "n": 14,
+     "p": [
+      58.5,
+      62.1,
+      58.9,
+      61.7,
+      59.1,
+      61.6,
+      59.4,
+      61.4,
+      59.6,
+      61.2,
+      60,
+      60.9,
+      60.3,
+      60.5,
+      60.6,
+      61,
+      61,
+      61.1,
+      61.1,
+      62,
+      61,
+      62.5,
+      61.2,
+      62.9,
+      61.4,
+      63.3,
+      61.5,
+      63.7,
+      61.7,
+      64.7,
+      61.9,
+      65
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1420,
+   "name": "Tirisfal"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 3,
+     "p": [
+      71.8,
+      65.2,
+      71.5,
+      64.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "",
+      "1425|o|",
+      "",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      58,
+      50.1,
+      57.8,
+      50.3,
+      57.7,
+      49.9,
+      57.5,
+      50,
+      57.3,
+      49.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 5,
+     "p": [
+      72.4,
+      65.8,
+      72.7,
+      65.7,
+      73,
+      65.4,
+      73.3,
+      65,
+      73.6,
+      64.7,
+      73.9,
+      64.3,
+      74.3,
+      63.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      54.1,
+      51.9,
+      54,
+      51.6,
+      53.7,
+      51.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      53.6,
+      50.9,
+      53.5,
+      50.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk",
+      "1425|o|Revantusk"
+     ],
+     "n": 5,
+     "p": [
+      78.9,
+      80,
+      79.3,
+      80.3,
+      79.6,
+      80.6,
+      79.9,
+      80.9,
+      80.3,
+      81.2,
+      80.6,
+      81.5,
+      80.9,
+      81.7,
+      81.3,
+      82
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      74.6,
+      63.1,
+      74.9,
+      63.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "",
+      "1425|o|Die Aussichtsklippen",
+      "",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 2,
+     "p": [
+      70.1,
+      64,
+      70.4,
+      63.9,
+      70.4,
+      64.3,
+      70.8,
+      64.2,
+      70.8,
+      64.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      64.8,
+      58.7,
+      64.5,
+      58.3,
+      64.3,
+      58.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 4,
+     "p": [
+      68.5,
+      62.1,
+      69.1,
+      62.8,
+      69.4,
+      62.9,
+      69.7,
+      63.2,
+      69.8,
+      63.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 3,
+     "p": [
+      75.4,
+      62.2,
+      75.7,
+      61.9,
+      75.9,
+      61.5,
+      76.2,
+      61.2,
+      76.5,
+      60.9,
+      76.9,
+      60.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      64,
+      57.3,
+      63.6,
+      56.9,
+      63.3,
+      56.4,
+      63,
+      55.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      59.9,
+      52.7,
+      60,
+      53.2,
+      60,
+      53.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      66.8,
+      60.3,
+      67.2,
+      60.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      62.3,
+      55.4,
+      62.1,
+      55.8,
+      61.9,
+      55.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      74.9,
+      63.1,
+      75.4,
+      62.2
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      74.6,
+      63.1,
+      74.3,
+      63.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      51.2,
+      57.3,
+      51.4,
+      56.7,
+      51.5,
+      56.1,
+      51.7,
+      55.5,
+      52,
+      55,
+      52.3,
+      54.5,
+      52.5,
+      53.9,
+      52.8,
+      53.4,
+      53.1,
+      52.9,
+      53.4,
+      52.5,
+      53.7,
+      52,
+      54,
+      51.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "n": 1,
+     "p": [
+      53,
+      45.5,
+      53.1,
+      46,
+      53.6,
+      46.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "1425|o|",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      57.3,
+      49.7,
+      57.4,
+      48.8,
+      57.2,
+      48.2,
+      56.9,
+      47.8,
+      56.5,
+      47.3,
+      56.2,
+      46.9,
+      55.9,
+      46.4,
+      55.6,
+      46,
+      55.3,
+      45.5,
+      55,
+      45,
+      54.6,
+      44.5,
+      54.3,
+      45,
+      54,
+      45.4,
+      53.8,
+      46,
+      53.6,
+      46.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1425|o|",
+      "",
+      "1425|o|",
+      "",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      58.7,
+      51.4,
+      58.8,
+      51,
+      58.5,
+      51.1,
+      58.3,
+      50.6,
+      57.8,
+      50.3,
+      57.5,
+      50
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      58.7,
+      51.4,
+      59.1,
+      51.8,
+      59.6,
+      51.8,
+      59.9,
+      52.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "1425|o|",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      58.7,
+      51.4,
+      58.4,
+      51.8,
+      58,
+      51.7,
+      57.5,
+      51.5,
+      57.1,
+      51.5,
+      56.7,
+      51.3,
+      56.3,
+      51.3,
+      55.8,
+      51.1,
+      55.5,
+      51.3,
+      55.1,
+      51.6,
+      54.7,
+      52,
+      54.4,
+      52.2,
+      54,
+      51.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "",
+      "",
+      "",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      64.8,
+      58.7,
+      65.4,
+      58.8,
+      65.8,
+      59,
+      66.2,
+      59.2,
+      66.7,
+      59.3,
+      66.8,
+      60.3
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "",
+      "",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      71.2,
+      64.4,
+      70.8,
+      64.2,
+      70.4,
+      63.9,
+      69.8,
+      63.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1425|o|Die Aussichtsklippen",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      71.8,
+      65.2,
+      72.4,
+      65.8
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "1425|o|Die Aussichtsklippen"
+     ],
+     "n": 1,
+     "p": [
+      78.8,
+      57.6,
+      78.5,
+      58.1,
+      78.2,
+      58.5,
+      77.9,
+      58.9,
+      77.6,
+      59.4,
+      77.2,
+      59.8,
+      76.9,
+      60.5
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      62.1,
+      55.8,
+      62.5,
+      56,
+      63,
+      55.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "",
+      "1425|o|",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "n": 1,
+     "p": [
+      53.6,
+      46.5,
+      53.6,
+      47.1,
+      53.6,
+      47.5,
+      53.5,
+      48.4,
+      53.7,
+      49,
+      53.8,
+      49.7,
+      54,
+      50.2,
+      54.1,
+      50.8,
+      54,
+      51.6
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 2,
+     "p": [
+      68.5,
+      62.1,
+      68.1,
+      62.2,
+      68.1,
+      61.5,
+      67.5,
+      60.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "",
+      "",
+      "",
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      61.9,
+      55.6,
+      61.4,
+      55.2,
+      61,
+      54.7,
+      60.9,
+      54.1,
+      60.4,
+      54.1,
+      60,
+      53.7
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      54,
+      51.6,
+      53.6,
+      50.9
+     ],
+     "src": "geteilt"
+    },
+    {
+     "lv": [
+      "1425|o|",
+      "1425|o|"
+     ],
+     "n": 1,
+     "p": [
+      64,
+      57.3,
+      64.3,
+      58.1
+     ],
+     "src": "geteilt"
+    }
+   ],
+   "map": 1425,
+   "name": "Hinterland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder",
+      "1440|o|Nightsongwälder"
+     ],
+     "n": 1,
+     "p": [
+      55.6,
+      28.9,
+      55.7,
+      29.4,
+      55.7,
+      29.8,
+      55.8,
+      30.3,
+      55.8,
+      30.7,
+      55.8,
+      31.2,
+      55.9,
+      31.6,
+      55.9,
+      32,
+      56,
+      32.5,
+      56,
+      32.9,
+      56,
+      33.4,
+      56,
+      33.8,
+      56,
+      34.3,
+      56.1,
+      34.7,
+      56.1,
+      35.2,
+      56.3,
+      35.5,
+      56.5,
+      35.9,
+      56.7,
+      36.2,
+      56.9,
+      36.5,
+      57.2,
+      36.7,
+      57.4,
+      37,
+      57.7,
+      37.2,
+      57.9,
+      37.4,
+      58.2,
+      37.7,
+      58.4,
+      37.9,
+      58.7,
+      38.2,
+      58.9,
+      38.5,
+      59.1,
+      38.8,
+      59.3,
+      39.1,
+      59.5,
+      39.4,
+      59.7,
+      39.8,
+      59.8,
+      40.2
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1440,
+   "name": "Ashenvale"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.3,
+      92.3,
+      48.3,
+      92,
+      48.7,
+      91.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.3,
+      92.3,
+      48.1,
+      92.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.3,
+      92.3,
+      48.6,
+      92.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      47.5,
+      93,
+      47.6,
+      93.4,
+      47.7,
+      93.7,
+      47.9,
+      93.5,
+      48.1,
+      93.3,
+      48.3,
+      93.1,
+      48.5,
+      93
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.5,
+      93,
+      48.6,
+      92.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.5,
+      93,
+      48.1,
+      92.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.5,
+      93,
+      48.6,
+      92.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium"
+     ],
+     "n": 1,
+     "p": [
+      51.1,
+      84.1,
+      50.9,
+      84.4,
+      50.9,
+      84.7,
+      51.1,
+      84.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium"
+     ],
+     "n": 3,
+     "p": [
+      51.1,
+      84.1,
+      51.1,
+      83.9,
+      50.9,
+      83.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium"
+     ],
+     "n": 1,
+     "p": [
+      51.1,
+      84.1,
+      51.1,
+      84.5,
+      51.1,
+      84.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran"
+     ],
+     "n": 1,
+     "p": [
+      54.7,
+      92.8,
+      54.7,
+      92.3,
+      54.7,
+      91.9,
+      54.7,
+      91.4,
+      55,
+      91.3,
+      55.3,
+      91.2,
+      55.6,
+      91.2,
+      55.9,
+      91.2,
+      56,
+      90.9,
+      56.3,
+      90.7,
+      56.5,
+      90.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran"
+     ],
+     "n": 1,
+     "p": [
+      56.5,
+      86.8,
+      56.5,
+      86.3,
+      56.6,
+      85.9,
+      56.7,
+      85.5,
+      56.7,
+      85.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran",
+      "1448|o|Morlos'Aran"
+     ],
+     "n": 1,
+     "p": [
+      53.9,
+      84.7,
+      54.1,
+      84.4,
+      54.4,
+      84.3,
+      54.7,
+      84.5,
+      55,
+      84.4,
+      55.2,
+      84.2,
+      55.4,
+      83.9,
+      55.7,
+      83.6,
+      55.9,
+      83.3,
+      56.2,
+      83.4,
+      56.4,
+      83.6,
+      56.8,
+      83.8,
+      56.9,
+      84.2,
+      56.9,
+      84.5,
+      56.8,
+      84.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      51.3,
+      82.2,
+      51,
+      82.4,
+      50.9,
+      82.7,
+      50.7,
+      82.8,
+      50.7,
+      83.1,
+      50.5,
+      83,
+      50.3,
+      83.4,
+      50.2,
+      83.7,
+      50.1,
+      84,
+      49.9,
+      84.3,
+      49.8,
+      84.5,
+      49.6,
+      84.8,
+      49.4,
+      85,
+      49.2,
+      85.2,
+      49.1,
+      85.4,
+      49,
+      85.9,
+      48.8,
+      86.2,
+      48.7,
+      86.5,
+      48.6,
+      86.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium"
+     ],
+     "n": 1,
+     "p": [
+      51.3,
+      82.2,
+      51.5,
+      82
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium"
+     ],
+     "n": 1,
+     "p": [
+      51.3,
+      82.2,
+      51.2,
+      82.1
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.5,
+      89.5,
+      48.6,
+      89.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.7,
+      90.3,
+      48.7,
+      90.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.7,
+      90.3,
+      48.8,
+      90.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 2,
+     "p": [
+      48.7,
+      90.3,
+      48.6,
+      89.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.7,
+      91.8,
+      48.6,
+      92.2
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.7,
+      91.8,
+      48.4,
+      91.6,
+      48.6,
+      91.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 4,
+     "p": [
+      48.7,
+      91.8,
+      48.6,
+      91.5
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 2,
+     "p": [
+      48.6,
+      91.5,
+      48.8,
+      91.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 2,
+     "p": [
+      48.6,
+      91.5,
+      48.6,
+      91.1,
+      48.7,
+      90.7
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.6,
+      92.6,
+      48.8,
+      92.5,
+      49.1,
+      92.5,
+      49,
+      92.2,
+      49,
+      91.8,
+      49.2,
+      91.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 2,
+     "p": [
+      48.6,
+      92.6,
+      48.4,
+      92.6,
+      48.1,
+      92.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.1,
+      92.6,
+      47.7,
+      92.5,
+      47.4,
+      92.4
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.7,
+      90.7,
+      48.8,
+      90.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.7,
+      90.7,
+      48.8,
+      91.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|Das Smaragdrefugium",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      51.1,
+      84.9,
+      50.9,
+      85.1,
+      51,
+      85.7,
+      50.8,
+      86.3,
+      50.7,
+      86.7,
+      50.5,
+      86.9,
+      50.4,
+      87.3,
+      50.2,
+      87.6,
+      50,
+      87.7,
+      49.8,
+      87.6,
+      49.5,
+      87.5,
+      49.3,
+      87.3,
+      49.1,
+      87.2,
+      48.8,
+      87,
+      48.6,
+      86.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 2,
+     "p": [
+      48.6,
+      86.8,
+      48.3,
+      87.1,
+      48.1,
+      87.2,
+      47.9,
+      87.4,
+      47.9,
+      87.7,
+      47.7,
+      88,
+      47.7,
+      88.3,
+      47.8,
+      88.7,
+      47.9,
+      89,
+      48.1,
+      89.2,
+      48.3,
+      89.4,
+      48.6,
+      89.9
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.6,
+      89.9,
+      48.8,
+      90.6
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 1,
+     "p": [
+      48.8,
+      90.6,
+      48.9,
+      90.9,
+      49.2,
+      91.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1448|o|Lager der Totenwaldfelle",
+      "1448|o|Lager der Totenwaldfelle"
+     ],
+     "n": 2,
+     "p": [
+      49.2,
+      91.3,
+      48.8,
+      91.3
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1448,
+   "name": "Teufelswald"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 35,
+     "p": [
+      54.7,
+      63,
+      53.8,
+      64.2,
+      53.2,
+      64.9,
+      52.9,
+      66.1,
+      52.4,
+      67,
+      52.4,
+      65.3
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Das Handwerksviertel",
+      "1458|o|Die Ruinen von Lordaeron",
+      "1458|o|Die Ruinen von Lordaeron"
+     ],
+     "n": 21,
+     "p": [
+      66.5,
+      1.8,
+      65.2,
+      3.3,
+      66.1,
+      7.7,
+      65.4,
+      10.6,
+      65.5,
+      12.7,
+      65.5,
+      15.1,
+      66,
+      17.1,
+      66.3,
+      18.8,
+      65.1,
+      21.4,
+      64.7,
+      23.5,
+      64.9,
+      25.6,
+      66.1,
+      27.7,
+      66.1,
+      29.7,
+      66.1,
+      34.3,
+      66.2,
+      36.6,
+      67.1,
+      38.4,
+      67.9,
+      40.3,
+      66.9,
+      42.1,
+      66.3,
+      44.1,
+      65.9,
+      48.7,
+      65.9,
+      50.7,
+      65.9,
+      52.3
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1458|o|Das Apothekarium",
+      "1458|o|Das Apothekarium",
+      "1458|o|Das Apothekarium"
+     ],
+     "n": 7,
+     "p": [
+      47.3,
+      72.2,
+      48,
+      74.6,
+      48.6,
+      72.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1458,
+   "name": "Undercity"
+  }
+ ]
+}
