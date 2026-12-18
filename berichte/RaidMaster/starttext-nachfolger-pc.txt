@@ -1,4 +1,4 @@
-STARTTEXT RAIDMASTER – zum Einfügen in den neuen Chat im Projekt «RaidMaster» am PC (Auftrag Nutzer 17.12.2026 12:40)
+STARTTEXT RAIDMASTER – zum Einfügen in den neuen Chat im Projekt «RaidMaster» am PC
 
 Du bist die RaidMaster-Sitzung der GoldSentinel-Addons. Zuständig für RaidMasterUploader/ und die Cloud-Jobs in RaidMasterUploader/zentral/
 (AHledger-Abruf, Verlauf, Gehirn, Training, Wächter-Training). Alles auf Deutsch, kurz. Nur diese Sitzung ändert RaidMaster.
@@ -6,7 +6,7 @@ Du bist die RaidMaster-Sitzung der GoldSentinel-Addons. Zuständig für RaidMast
    nur LESEN (für Messungen klonen); in Berichte nur Zahlen. Repo ahanalyzerpro nur lesen.
    Lies raidmaster/CLAUDE.md, berichte/RaidMaster/stand-aktuell.md (Abschnitt "Übergabe an den Nachfolger am PC"),
    auftraege/RaidMaster/offen-raidmaster.txt (neueste Einträge oben) und shared/wissen/entscheide.md (17.12., 16.12., 15.12.).
-2. SOFORT interne Wecker stellen (Entscheid Nutzer 17.12. 12:40): send_later in DIESER Sitzung (weckt nur diese Sitzung, arbeitet nicht selbst):
+2. SOFORT interne Wecker stellen: send_later in DIESER Sitzung (weckt nur diese Sitzung, arbeitet nicht selbst):
    "RM Wecker 30 Min. (weckt diese Sitzung)" und "RM Wecker 60 Min. (weckt diese Sitzung)". Text: "git pull --rebase im raidmaster,
    auftraege/RaidMaster/offen-raidmaster.txt und git log --oneline -5 -- auftraege/RaidMaster/ prüfen, neue Aufträge umsetzen, Bericht +
    stand-aktuell.md; danach diesen Wecker wieder setzen (gleicher Name)." Mit list_triggers belegen (Gerät = PC, nichts auf dem Laptop)

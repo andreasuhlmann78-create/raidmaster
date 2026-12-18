@@ -46,7 +46,6 @@
 - WAECHTER-A1: Gold-Limit (Vorschlag 5'000 g/Tag, > 10g höchstens 50 %).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 17.12. 12:35/12:38 weiterarbeiten bis zum Wechsel an den Nachfolger am PC; Wecker bleiben aus; Übergabe-Abschnitt Pflicht.
 - 17.12. 06:05 WAECHTER-STILL1 Variante A (erst Plan, Messung in Testumgebung).
 - 17.12. 04:53 Gehirn-Gedächtnis zurückholen (GEHIRN-GEDAECHTNIS1); Wächter-Stillstand prüfen.
 - 16.12. 04:50 AHL-MAIL1: keine Fehler-Mail bei verworfener AHledger-Lieferung.
