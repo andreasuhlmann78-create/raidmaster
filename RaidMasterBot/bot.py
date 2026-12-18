@@ -106,6 +106,7 @@ class RaidBot(discord.Client):
         uploader_alt_loop.start()                 # D-UPALT (ab 1.5.193): veralteter Daten-Uploader -> PN an den Besitzer
         frische_loop.start()                      # BOT-RUNNER1 (ab 1.5.205): Frische-Alarm Stundenlauf Job-Repo
         sicherung_loop.start()                    # BOT-RUNNER1 (ab 1.5.206): Sicherungs-Wächter
+        forever_loop.start()                      # FOREVER-STUENDLICH (ab 1.5.214): Forever-AH-Kennzahlen, nur auf dem Server
 
     async def on_guild_join(self, guild):
         """UP-404 (c): nach dem (Wieder-)Einladen Befehle sofort für diesen Server anmelden – ohne Neustart."""
@@ -510,6 +511,7 @@ import einrichten_bot  # noqa: E402,F401 – D-3 Schritt 35: Server-Einrichtung 
 import abwesend_bot  # noqa: E402,F401 – D-N1 (1.5.184): Abwesenheit (meldet /abwesend an)
 from wiederkehrend_bot import recurring_loop  # noqa: E402 – D-N1 W3 (1.5.186): /raid wiederkehrend, Schleife
 from frische_bot import frische_loop, sicherung_loop, write_status  # noqa: E402 – BOT-RUNNER1 (1.5.205): Frische-Alarm, Status-Datei
+from forever_ah import forever_loop  # noqa: E402 – FOREVER-STUENDLICH (1.5.214)
 import datenversand_bot  # noqa: E402,F401 – Auftrag 21.11. (1.5.187): /uploader-daten-senden
 
 # ---------------------------------------------------------------------------
