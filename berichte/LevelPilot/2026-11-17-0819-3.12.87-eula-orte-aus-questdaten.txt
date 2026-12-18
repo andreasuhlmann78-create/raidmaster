@@ -1,7 +1,6 @@
 BERICHT LevelPilot 3.12.87 (Datenpaket 1.6.4) – EULA-Austausch Schritt 1: Orte aus den Questdaten statt aus den Spieldateien
 Projekt: LevelPilot · Datum: 17.11.2026 08:19 (aus date) · Version: 3.12.87 · umgesetzt, zur Prüfung
 
-Bezug: Entscheid 06:22/06:34 (Austausch statt Neubau), Antworten Supervisor 07:00. Messung ohne Kartenrahmen (worlddata.lua entfernt).
 1. ÄNDERUNG
    - Orte.lua neu (gleiche Schnittstelle At/AtWorld/Info/Available): Ort = Häufung der Questgeber/Abgeber der eigenen Fraktion aus
      den Questdaten (Kette ≤ 100 yd, mind. 3 Punkte, Rand +40 yd), Ort-ID = Karte*1000+Nr. (nur je Sitzung). Aufbau einmal je

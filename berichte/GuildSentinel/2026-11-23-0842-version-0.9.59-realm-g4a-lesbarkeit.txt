@@ -24,12 +24,10 @@ B) G-4a SEITE MITGLIEDER (Auftrag 23.11. 07:52)
   Zeilen setzen 1,5–1,7, Zahlen 0,3–0,4); 9 Mitglieder Vorbauen 1,8–2,0 ms, Anwählen 0,6–0,7 ms (je 3 Spielversionen, n = 1 Lauf je Wert).
   Gleiche Zeilen wie ohne Vorbauen; Gegenprobe ohne Vorbauen: Aufbau im ersten Anwählen. Im Spiel bitte /gs protokoll ansehen.
 
-C) PLATZHALTER (Befund Nutzer 19.11. 09:00) – Knopf "Platzhalter (?)" bei Werbung, automatischer Antwort, Begrüssung, Absage; Tooltip
    mit jedem Platzhalter und Bedeutung (12 Texte, 10 Sprachen); "Leer lassen = Standardtext" grau im leeren Werbefeld.
    run_placeholder.lua (13 Läufe): keine Platzhalter-Liste als sichtbare Beschriftung, Tooltips vollständig und übersetzt.
    Gegenprobe: der alte Block wird gefunden.
 
-D) DEV-BEFEHLE NUR IM ENTWICKLERMODUS (Entscheid 19.11. 09:06) – als Entwickler eingestuft: test, testroutine, prüfliste (dev, gesperrt);
    sync test, protokoll, clienttest, debug (devShow: funktionieren, stehen aber nur im Entwicklermodus in Hilfe/Befehlsliste).
    T310: ohne Entwicklermodus keine Dev-Zeile in Hilfe und Befehlsliste, mit Entwicklermodus alle 7. Gegenprobe: "Hilfe nennt debug" -> FEHLER.
 

@@ -2,7 +2,6 @@ BERICHT LevelPilot an die Prüf-Sitzung – 19.11.2026 11:44
 Version 3.13.2 – umgesetzt, zur Prüfung
 Zip: announce/levelpilot__levelpilot-3.13.2.LevelPilot.zip, md5 d3d7bab573ed08dced5e21ec414ba151. Datenpaket 1.6.4 (unverändert). NEUE DATEI: LevelPilot/Luecken.lua
 (Dateiliste sonst wie 3.12.95; in der .toc nach Recorder.lua).
-Anlass: AUFTRAG 19.11. 11:00 (Wegnetz-Lücken) und ENTSCHEID 11:00 (Zustimmung Wegdaten), vom Nutzer 11:17 angestossen ("repo").
 
 ==== ENTSCHEID 11:00: WEGDATEN OPT-OUT MIT EINMALIGER INFORMATION ====
 Befund: Der Schalter "Wegdaten automatisch senden" (LP.db.wegeAuto) ist seit 3.12.12 ab Werk AN (Core DEFAULTS, CHANGELOG 3.12.12 "ab

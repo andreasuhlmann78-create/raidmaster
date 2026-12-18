@@ -4,9 +4,7 @@ BESTAND (belegt im Code):
 - WS zu billig: Se:WarnRule (unter günstigstem fremden Angebot ×0,9 bei voller Leiter / unter 75 % Marktwert / unter Händlerpreis
   netto / unter Einkaufspreis netto / unter Entzauberwert) mit Fenster "Warnschutz" (Preis anpassen / Trotzdem einstellen / Abbrechen,
   Ton + Blinken Se:Alarm), PF-1 (angepasster Preis bestätigt 120 s), POST-WS (Trotzdem 30 s), WS-LOOP1.
-- WS beim KAUF zu teuer (Entscheid 13.11. 08:05 "zu teurer Kauf"): Se:BuyWarning (über Höchstpreis / über "Lohnt bis" / > 25 % über
   Marktwert ohne Aufkauf-Grund) – schon da.
-- SB Budget-Abfrage (Entscheid 13.11. 08:25): vollständig da – Sn:BudgetHit/AskRefill/RefillAnswer, Fenster "Budget auffüllen?" mit
   Enter = auffüllen um den ursprünglichen Betrag (höchstens so weit das Gold reicht), Esc = nein (SB3: dieselbe Abfrage nicht erneut
   für denselben Treffer), kein Kauf aus der Abfrage (SB2); Tests T559 ff., Prüfliste SN-GRENZE (im Spiel OK, Nachtest 09:28).
   -> Für SB keine Lücke, nichts gebaut.

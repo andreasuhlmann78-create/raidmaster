@@ -15,7 +15,6 @@ URSACHE (belegt im Nachbau mit Zeitstempel je Raste, s812): 1 Ziel, 11 Einzel-An
    "einer nach dem anderen" wie bis 811; einmal je Sitzung Diag SNIPER-PARALLEL (ohne Entwicklermodus).
  - CanSearch: RASTE_KEEP_S = 2,5 s nach einer Raste auf einen kaufbaren Treffer startet der Sniper keine neue Suche (Zeitlimit, danach wie bisher) – Suchen und Kaufen
    blockieren sich nicht (Vorgabe Nutzer 19:36).
-ACHTUNG – ÄNDERT EINEN FRÜHEREN STAND: GSL1-1 (c) (GSSniperLog 14:18–14:24: offen ≥ 2 -> 52/110 = 47 % angekommen) hatte "einer zur Zeit" zum Standard gemacht. H90/Entscheid
  Nutzer 19:25 ("schnell drehen = mehrere Käufe, nicht einschränken") verlangt das Gegenteil. Die Sicherung ParallelPoor fängt einen Server ab, der parallele Käufe ablehnt;
  im strengen Modell (T753: Server nimmt nur nacheinander an) 58 % statt 5 % ohne Sicherung. T753/T773 prüfen jetzt die neue Regel (≥ 50 %, höchstens 4 offen, Gold = Zähler,
  nie doppelt; 2. Raste sofort = 2 gesendet). Bitte prüfen/bestätigen.

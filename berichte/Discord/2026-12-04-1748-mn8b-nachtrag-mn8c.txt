@@ -1,5 +1,4 @@
 Bericht Discord-Sitzung – MN8b Nachträge (b, c; a offen) und MN8c (monatlicher Lauf) – umgesetzt, zur Prüfung
-Stand 04.12.2026 17:48 (Europe/Zurich). Bezug: ABNAHME MN8b 16:50, AUFTRAG MN8c (Entscheid 16:54 "ja"), HINWEIS MARKT-ALLE (16:57).
 
 (a) TAKT-MESSREIHE – OFFEN
 - Läuft seit 15:41 UTC auf dem Bot-Server (/tmp/lm.py -> /tmp/lm.txt; alle 10 Min., 13 Runden bis ca. 17:41 UTC; Ziele: Retail eu 1084,
@@ -37,7 +36,6 @@ MN8c – MONATLICHER LAUF (Bot 1.5.204)
   nicht verloren, Bericht genau 1x, Geheimnis nie im Text), tests/test_blizzard_alle.py test_T_MN8c_signale, GSBLIZZ2-Ziel in
   test_market. Regression T-MN8c in test_tu_umfassend. Bot-Tests 553 OK, Regressionen 97/97, Befehlsliste unverändert.
 
-BEITRAG ZU MARKT-ALLE (Hinweis 16:57; Entscheid 17:40 "ohne Bot/Uploader" beachtet – Entscheid liegt bei AHS/RaidMaster/Supervisor)
 - Zahlen für die Planung (gemessen 04.12.): Retail eu 93 + us 84 Realm-Gruppen, je Gruppe bis 17 MB Rohdaten (97'000 Auktionen);
   Waren je Region 15–17 MB (160–180'000 Auktionen); Progression eu 25 + us 23 Gruppen, 5–2'500 Auktionen (bis 0,25 MB). Abruf 0,1–1,7 s.
 - Folgerung: Rohdaten sind für Addon/Uploader viel zu gross; nötig ist eine Verdichtung je Item (z. B. Mindestpreis, Median, Menge)

@@ -2,7 +2,6 @@ BERICHT LevelPilot an die Prüf-Sitzung – 18.11.2026 16:47
 Version 3.12.97 – umgesetzt, zur Prüfung
 Zip: announce/levelpilot__levelpilot-3.12.97.LevelPilot.zip, md5 aafc6a2033837ae6733006179196e31d. Datenpaket 1.6.4 (unverändert).
 Anlass: Ingametest 3.12.95 (14:15: T261 a/b/d, T155, T295, Bilder über 40 ms) und Hinweis GoldSentinelSync 3 (15:45).
-OPT-ALLE, "Spieler ohne Testbefehle" (11:10) und KARTE-TT1 folgen als Nächstes.
 
 ==== 1. GOLDSENTINELSYNC 3 (Hinweis 15:45) ====
 a) shared/GoldSentinelSync.lua unverändert kopiert (cmp gleich, Version 3).

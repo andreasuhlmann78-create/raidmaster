@@ -1,5 +1,4 @@
 AHSentinel – H130 Verdacht "Dauer-Vorgabe Leinenstoff öffnete mit 24 Std., obwohl zuletzt 2 Std.": KEIN BEFUND (so gebaut, Entscheide D2 + MR8) – Stand 0.65.871
-1) Eine "gemerkte Laufzeit je Item" gibt es nicht – mit Absicht: UI_Sell.lua 438–440 (D2, Wunsch Nutzer 07:25): jedes neue Item steht auf der Standard-Laufzeit
    (Optionen, A:StandardDurationStep, Standard 2 Std.); eine Wahl von Hand gilt nur für dieses Einstellen.
 2) Die 24 Std. kommen aus MR8 "Laufzeit zum Spielrhythmus" (UI_Sell 447–455 -> A:RhythmDuration, AHAnalyzerPro.lua 2902–2916): sagt die Spielzeit-Schätzung
    (Activity:SessionLeft) weniger als 2 Std. Restspielzeit voraus, wählt das Fenster 24 Std. vor, mit Grund im Fenster ("du bist voraussichtlich bis morgen weg");

@@ -4,10 +4,8 @@ BS-B1 – QUELLE DER DATEN IM BERICHT 12:03 (Antwort auf den Befund)
 - Ursache der Abweichung belegt: Ich hatte nur Dateien mit der Endung ".lua" gesucht (Muster aktuell/*/forever/*/BuffSentinel.lua). Die Dateien
   des Nutzers liegen als ".lua.gz" vor (Desktop und Laptop des Nutzers) und fehlten dadurch. Gelesen hatte ich die Dateien
   der beiden anderen PCs: aktuell/<anderes Konto 1>/…/BuffSentinel.lua und aktuell/<anderes Konto 2>/…/
-  BuffSentinel.lua (Klon goldsentinel-daten Commit b7e3dff (Laptop des Nutzers, 26.11. 11:16)). Dort stehen die genannten Realms
   tatsächlich (nachgezählt: 3 × bzw. 1 × im Profil-Schlüssel) – nichts verfremdet, nichts erfunden; falsch war nur "PC A / Laptop".
   Diese beiden Dateien gehören zu anderen Konten (Spieler über den Uploader). Ab jetzt schreibe ich Realms nur als <Realm>.
-- NEU NACHGEBAUT mit Commit fa9f073 (Laptop des Nutzers, 26.11. 13:10), alle 4 Forever-Dateien (.lua und .lua.gz entpackt), Lua 5.1,
   GetRealmName = "", je Figur mit Profil ohne Realm (PLAYER_LOGIN als diese Figur). Zählung = Schlüssel in BuffSentinelDB.profiles:
   Desktop des Nutzers: 5 Schlüssel (2 × <Realm>, 3 × <Name>-), keine Sicherung/lastRealm (alte Version).
     Figur A: vorher nur "<Name>-" -> in 0.9.67 blieb der Schlüssel "<Name>-" (nicht zusammengeführt) = BEFUND, jetzt 0.9.68: "<Name>-<Realm>",

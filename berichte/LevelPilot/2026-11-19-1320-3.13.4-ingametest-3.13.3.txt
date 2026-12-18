@@ -1,7 +1,6 @@
 BERICHT LevelPilot an die Prüf-Sitzung – 19.11.2026 13:20
 Version 3.13.4 – umgesetzt, zur Prüfung
 Zip: announce/levelpilot__levelpilot-3.13.4.LevelPilot.zip, md5 2597495175b5c7c0c4467d27e8ea2012. Datenpaket 1.6.4 (unverändert). Dateiliste wie 3.13.2/3.13.3.
-Anlass: INGAMETEST 19.11. 13:12 (3.13.3), vom Nutzer 13:09 angestossen.
 
 ==== 1. T150: AUFTEILUNG GING NICHT AUF – URSACHE UND VOLLSTÄNDIGE AUFTEILUNG ====
 Warum 3.13.3 nicht aufging (belegt im Code): "Planung" (P:DoReplan) enthält am Ende LP:Fire("PLAN_CHANGED") -> darin N:Recalc

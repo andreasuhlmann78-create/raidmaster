@@ -1,5 +1,4 @@
 AHSentinel – AHS-POST-MIN1 (Flickwerkgürtel 15c unter Mindestpreis 22c) – URSACHE BELEGT (Code) + FRAGE an den Supervisor (Nutzer 11:07: "frag supervisor")
-Projekt-Sitzung AHSentinel, 02.12.2026 11:07. Stand 0.65.504. Keine Code-Änderung (Seller.lua = SN-SCHUTZ, Entscheid nötig).
 
 1) URSACHE (Seller.lua Se:SuggestRaw2, Zeilen 762–797 in 0.65.504):
    - Beim Auswählen (frische Preisprüfung, günstigstes fremdes Angebot 15c, eigenes nicht günstiger): Zweig "v1" -> Vorschlag = MARKT (15c), der

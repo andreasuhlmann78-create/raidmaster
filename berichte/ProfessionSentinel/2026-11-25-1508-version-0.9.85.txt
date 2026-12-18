@@ -16,7 +16,6 @@ PS-I8 / T269 (Aufruf aus dem Zwischenspeicher, Regel <= 2 ms; Ingametest 0.9.81 
    liefern neue Zeilen-Tabellen mit gleicher Auswahl; bisheriger Vergleich "Zwischenspeicher = in einem Stück" bleibt.
  - T139 19,8 ms und "Aufgabe heute" 23,3 ms: im Nachbau nicht nachgestellt -> "Ausreisser, Bedienung möglich" (Hinweis 20:01), nicht geändert.
 
-PS-TQ1 (Trefferquote je echtem Weg, Entscheid 25.11. 13:47) – Stand der Vorarbeit, noch nicht eingebaut:
  - Die alten 186 Schneiderei-Fälle lassen sich NICHT neu bewerten: in ns.db.pmHits stehen je Beruf nur die Summen (n=186, h=0); die
    einzelnen Notizen (welches Item, wann) wurden nach 7 Tagen gelöscht (MK.Expire). -> Vorschlag f): mit Sicherung (pmHits.old) zurücksetzen,
    Zahl vorher/nachher im Bericht.

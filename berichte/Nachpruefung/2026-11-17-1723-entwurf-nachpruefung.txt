@@ -135,7 +135,6 @@ IM CLIENT PRÜFEN (wie im Bericht der Sitzung): Rechtsklick als Gildenmeister ->
 - Keine neuen Testläufe (status.md: letzter AHSentinel-Lauf 0.65.315, 12:09 UTC – vom Supervisor 13:20/13:35 ausgewertet).
   MARKT-KERN: keine neuen Zahlen; Stand wie Entwurf 14:29 (kein Weg frei, Ü2 eingehalten).
 - Nur Diagnose-Protokolle 13:54 und 16:46 UTC+1 (AHS 0.65.315, BS 0.9.47, GS 0.9.48, LP 3.12.69/3.12.87, PS 0.9.62, TS 2.5.15):
-  alle "Fehler in dieser Sitzung: 0" bzw. "Lua-Fehler 0". Der Nutzer spielte um 16:30–16:35 noch die alten Versionen.
 - Hinweis AHSentinel (Verdacht, zu messen, NIEDRIG): Diagnose 0.65.315-9898d5667a95: "PD7 geladen: 6637 Items" um 13:19, danach
   16:30/16:34/16:35 "PD7 geladen: 0 Items, 0 Einträge" – trotzdem "Preisverlauf verdichtet 330471 -> 308761" um 16:32. Nichts
   verloren (PD7.lua OnLoad zählt nur gepackte Einträge "hz"), aber beim Ausloggen nach der Sitzung 13:19–13:29 wurde offenbar nicht

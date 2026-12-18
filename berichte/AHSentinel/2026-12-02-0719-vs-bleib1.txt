@@ -1,5 +1,4 @@
 AHSentinel – AHS-VS-BLEIB1 (bleibender Speicher je Vollscan, Nachlauf-Lücke) – Messung und Vorschlag, umgesetzt (Messung), zur Prüfung
-Projekt-Sitzung AHSentinel, 02.12.2026 07:19. Stand 0.65.499. Noch KEINE Code-Änderung (Entscheid nötig, siehe 5).
 
 1) NACHBAU (Spieldaten SV 12:04, 7'630 Items, je Item 33 Angebote = 252'780 Auktionen wie im Spiel 249'936; Ballast 150 MB;
    neues Debug-Szenario dbg_vs2sv: drei Vollscans ohne /reload, je Scan Ende/Boden/Lücke, danach vollständige Bereinigung):

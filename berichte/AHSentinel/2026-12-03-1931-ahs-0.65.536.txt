@@ -11,14 +11,12 @@ BELEG URSACHE (Code 0.65.535 gelesen + Nachbau):
     Zeile, obwohl "Gewinn erwartet −23c". Nachbau s476 auf 0.65.535: Gewinn erwartet −24g87s, Hinweis nur "Vorschlag … − 1c" (keine Verlust-Zeile).
 LÖSUNG (UI_Sell.lua, im Block der Hinweise nach dem lossF-Hinweis): ist final (= dieselbe Zahl wie die Zeile "Gewinn erwartet") < 0 und steht die
   Einkaufs-Zeile nicht schon da -> rote Zeile Rang 1 "Verkauf mit Verlust: Gewinn erwartet −X (Einstand Y aus dem Lager)" bzw. ohne Einstand
-  "Verkauf mit Verlust: Gewinn erwartet −X". Nur Hinweis (Entscheid 02.12. 11:30), nichts gesperrt, Einstellen unverändert. Wortlaut beim Einkauf
   (Leinenstoff, "dein Mindestpreis 42") bleibt wie entschieden. Texte: enUS (Locale.lua), frFR, esES, esMX, itIT, ptBR, ruRU, koKR, zhCN, zhTW.
 DIFF UI_Sell.lua (0.65.535 -> 0.65.536), vollständig:
     649a650,663
     >         -- AHS-POST-HINW1 (Spieltest 03.12. 05:38, MITTEL): "Gewinn erwartet" < 0 zeigte nur dann eine rote Verlust-Zeile, wenn ein EINKAUFSPREIS
     >         -- bekannt war (Se:Suggest lossF, "gekauft Ø") - nicht beim Einstand aus dem Lager (Herstellen, Post, alter Bestand). Jetzt eine Regel mit
     >         -- DERSELBEN Rechnung wie die Zeile "Gewinn erwartet" (final, stockCost aus Se:ExpectedProfit): ist sie negativ und steht die Einkaufs-Zeile
-    >         -- nicht schon da -> rote Zeile mit Betrag und Quelle des Einstands. Nur Hinweis (Entscheid 02.12. 11:30), nichts gesperrt.
     >         -- ebenso die Zeile "Unter deinem Einkaufspreis (Ø …) – Verlust" weiter unten (gleiche Bedingung wie dort) - sonst zwei Verlust-Zeilen im
     >         -- Hinweisfeld (2 Zeilen) und die genauere Einkaufs-Zeile fiele heraus (s3_ledger_buys)
     >         local avgB = A.Ledger and A.Ledger:AverageBuyPrice(id, 30)

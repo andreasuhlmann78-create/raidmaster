@@ -14,5 +14,4 @@ Zeit: 26.11.2026 07:03 (Europe/Zurich) · Stand Code 0.65.403 · Nachbau zz_sp4 
 4) Folge für T459: Die Zahl je Scan kann allein durch diese Puffergrösse um bis zu ~0,6 MB schwanken (netto, kein Abfall).
 5) Echter Abfall in Compare: ~400 KB (Entschlüsseln 181, gone 170, Waren ~45). Selbst ganz weg: Scan 2 bliebe bei ~15,5 MB, Ziel
    10 240 KB nicht erreichbar über Compare.
-6) Nach Entscheid 25.11. 10:59 ist k) jetzt erlaubt (h bringt Scan 2 nicht unter 10 240 KB). Reihenfolge laut Supervisor:
    h) -> AHS-S313 -> k). Ich mache jetzt AHS-S313 (Namen-Aufbau ohne GC unter 6 ms, Gegenprobe), danach k) mit allen Bedingungen.

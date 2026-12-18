@@ -1,6 +1,4 @@
 Analyse Supervisor 27.11.2026 – Was sehen normale Spieler (kein Testmodus) an Text? Grundlage für den Entscheid des Nutzers
-Auftrag: Entscheid des Nutzers 27.11. 08:27 "für alle Addons nur noch Dinge anzeigen, die für die Spieler nützlich sind im Text … aber analysiere
-erst alles und erstatte mir Bericht". Noch KEINE Aufträge an die Projekte – erst nach seinem Entscheid.
 
 Geprüfte Versionen: AHSentinel 0.65.416, BuffSentinel 0.9.68, GuildSentinel 0.9.65, LevelPilot 3.13.24, ProfessionSentinel 0.9.91,
 RaidMaster 3.0.52, ThreatSentinel 2.5.30.
@@ -67,7 +65,6 @@ G. Messwerte in Fenstern (ms, KB, Bilder, Takt, MARKT-NETZ, SYNC, LEISTUNG)
    Protokoll-Fenster (/x protokoll bzw. debug), das Spieler selten öffnen – dort sind sie für die Prüfung nötig.
    In normalen Ansichten keine Messwerte gefunden (Stichprobe: AHS "AUFBAU/LANGSAM"-Texte stehen nur im Spieltest S7, Testmodus).
    Vollständig belegen kann das erst das Textverzeichnis je Projekt (Schritt 2).
-   LevelPilot Protokoll-Fenster 100 KB (Entscheid 08:27 umgesetzt durch LP).
 
 VORSCHLAG – Regeln für alle Addons (Entscheid des Nutzers nötig, einzeln oder ganz)
  R1 Einloggen: keine "geladen"-Zeile mehr. Eine Zeile nur, wenn es etwas Neues gibt (erste Nutzung / neue Version mit kurzem "Neu: …") oder der
@@ -92,12 +89,3 @@ ENTSCHEID DES NUTZERS 27.11. 08:41: "ich will dass man die Addonversion immer no
  -> R1 neu: beim Einloggen bleibt je Addon eine kurze Zeile mit Name und Version (ohne Build/Interface, ohne Zusatztechnik).
  -> R2 entfällt (Hilfe-/Befehlslisten unverändert); R3 (/gsgame /gsdev /gstest) als Befehle ebenfalls unverändert.
  -> Rückfragen an den Nutzer (offen): Tooltips, Bildschirm-Meldungen/Töne, Nachrichten an andere Spieler, Sprachen, "Neu"-Hinweise.
-ENTSCHEID 08:43 Punkt 1 Tooltips: alles behalten, nur Fach- und Lerntexte entfernen oder verständlich umschreiben.
-ENTSCHEID 08:44: "die tooltips der items werden nicht angefasst!" – Gegenstands-Tooltips aller Addons bleiben unverändert (überholt 08:43).
-ENTSCHEID 08:46 Punkt 2: Meldungen in der Bildschirmmitte und Töne unverändert.
-ENTSCHEID 08:48 Punkt 3: Nachrichten an andere Spieler unverändert ("SO LASSEN").
-ENTSCHEIDE 08:49 Punkt 4 Sprachen so belassen; 08:54 Punkt 5: Testmodus sieht alles, Bereinigung nur für normale Spieler.
-ENTSCHEID 09:13 A Einlog-Zeile: so machen (eine kurze Zeile Name+Version+Kurzhinweis; RM ohne Technik; LP 1 Zeile, Hinweise nur erstes Mal; AHS-Tagesbilanz nur wenn etwas da).
-ENTSCHEID 09:18 B Optionen: ja – Schalter bleiben, verständlicher Text, Abschnitt "Mithelfen".
-ENTSCHEID 09:20 C Fehler im Chat: ja – eine Zeile je Sitzung, Einzelheiten ins Protokoll.
-ENTSCHEID 09:21 D Messwerte nur im Protokoll: ja.

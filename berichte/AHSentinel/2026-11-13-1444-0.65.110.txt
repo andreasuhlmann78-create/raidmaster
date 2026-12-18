@@ -3,7 +3,6 @@ Stand: 13.11.2026 · Sitzung: AHSentinel-Sitzung · Version: 0.65.110 ("Ruckeln 
 Nachbildung: Vollauf 244/244 grün. addon_check OK.
 
 ERLEDIGT
-  PD7 (Entscheid 14:04 + Sicherung 14:05) – neue Datei PD7.lua (TOC nach MarketCore.lua):
      Nur das GESPEICHERTE Format ändert sich; beim Laden (ADDON_LOADED, gleich nach InitDB) wird entpackt -> im Spiel ist
      der Preisverlauf identisch (Marktwert, Rhythmus, Trends, Grafik lesen dieselben Tabellen wie vorher).
      Format je Item md[id].hz = "dt,p,q,c,f;…" (Einträge > 48 Std.), dazu hzN (Anzahl) und hzS (Prüfsumme).

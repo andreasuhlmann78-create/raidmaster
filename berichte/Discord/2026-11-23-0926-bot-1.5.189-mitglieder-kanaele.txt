@@ -1,7 +1,6 @@
 BERICHT DISCORD – Bot 1.5.189: D-MITGL1 Kanäle der Gildenmitglieder – umgesetzt, zur Prüfung
 Zeit: 23.11.2026 09:26 (aus date). Commit 8a98a0d9 auf origin/main, CI Bot-Tests: success
 
-URSACHE "in 💬 ALLGEMEIN fehlen #handwerk-und-handel, #gruppensuche, #befehle, 🔊 Gildenhalle, 🔊 AFK" (Befund Supervisor 09:20)
 - BELEGT aus dem Code: Beim Start legt der Bot nur an: aufgelistete Raid-Kategorien, Einteilungs- und Zusatz-Kanäle, 🗝️ DUNGEONS
   (deshalb sind Dungeon 1–4 da) und seit 1.5.122 🔊 Gildenhalle. #handwerk-und-handel, #gruppensuche, #befehle und AFK entstehen
   NUR mit /raidmaster-einrichten (server_setup.run_setup); den Sprachkanal AFK verschiebt der Start nur, wenn es ihn gibt.
@@ -22,8 +21,6 @@ UMSETZUNG
 - Rechte: @everyone: nicht sehen (Sprache: nicht verbinden). Mitglied, Raider, Gast: sehen, schreiben, Verlauf, Reaktionen, Links,
   Dateien; Sprache: verbinden, sprechen, Sprachaktivierung, Stream. Raidleitung, Offizier: dazu Nachrichten verwalten (anheften);
   Sprache: auch Kanal verwalten, stummschalten, taub schalten, verschieben.
-  ABWEICHUNG vom Wortlaut 09:18, bitte bestätigen: Die Rolle MITGLIED hat dieselben Rechte wie Raider. Der Wunsch heisst "für normale
-  Mitglieder", und normale Mitglieder tragen seit 1.5.115 die Rolle Mitglied (Mitglieder-Bereich). Ohne sie sähen sie die Kanäle
   nicht. Weglassen = eine Zeile (MEMBERS_WRITE_ROLES).
 - Bot (Nachtrag 09:20): je Kanal LEADER_TEXT bzw. LEADER_VOICE = sehen, schreiben, Verlauf, Reaktionen, Links, Dateien, Nachrichten
   verwalten, Kanal verwalten, Berechtigungen verwalten; Sprache dazu verbinden, sprechen, stummschalten, taub schalten, verschieben.

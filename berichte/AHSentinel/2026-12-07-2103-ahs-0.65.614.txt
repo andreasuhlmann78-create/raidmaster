@@ -3,12 +3,10 @@ Zeit 21:03 (Europe/Zurich, 07.12.). Projekt-Sitzung AHSentinel. Auf 0.65.612 auf
 Zip md5 70cee3b8. FULL 874/0 (SHAPE_CHECK, 2. Lauf; 1. Lauf 868/6 s. unten); addon_check OK. SN-Dateien (Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller) byte-gleich mit 0.65.612 (cmp).
 Geändert: Fremd.lua, Tooltip.lua, UI_MarketView.lua, UI_Buy.lua, UI_Sell.lua, SelfCheck.lua, MarketCore.lua, TestRoutine.lua, 10 Locales, CHANGELOG (0.65.613 + 0.65.614). Jede Änderung mit Test und Gegenprobe 0.65.612.
 
-QUELLE-TEXT1 (Entscheid 16:38): ohne Entwicklermodus heissen Werte ganz oder teilweise aus AHledger "Marktwert (mit Hilfe von AHledger)" (F:SourceLabel);
   F:ShortAge ohne Alter ("mit Hilfe von AHledger", veraltete Daten bleiben orange) – damit alle Stellen, die ShortAge/RefText nutzen (Tooltip, Markt-Details,
   Unter Ø30, Verkaufen-Fenster, Wächter-Zeile ohne Änderung an UI_Watcher.lua); AHledger-Zeile im Tooltip ohne "Stand vor …" (veraltet bleibt sichtbar);
   Zusammensetzung "Marktwert gemischt: eigener … und AHledger …, je 50 %" und "gemischt, " in den Markt-Details nur im Entwicklermodus. Nennung bleibt.
   Test s605 (12 Sprachen; Gegenprobe 0.65.612 FAIL 5/7). Alle bisherigen Tests laufen mit Entwicklermodus an (unverändert).
-LISTE-GRUPPE1 (Entscheid 16:39): Angebotsliste nach Klick (UI_Buy): gleicher Stückpreis = eine Zeile (Summe Stück, Anzahl Angebote), auch bei Einzelstücken
   (zusammengefasst, sobald zwei Angebote dieselbe Zeile ergäben; Knopf "Einzelne Angebote anzeigen" bleibt). Zum Schlüssel gehört die Variante aus dem Link
   (Verzauberung, Suffix "… des Bären") – verschiedene Ausrüstung fällt nie zusammen. Auswahl je Zeile (g.key statt Stückpreis). Kauf weiter je Angebot
   (Buy.lua unverändert). Test s606 (12 Sprachen; Gegenprobe FAIL), s-Stapelansicht (5606) angepasst.

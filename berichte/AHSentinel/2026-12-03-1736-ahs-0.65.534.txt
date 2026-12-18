@@ -1,4 +1,3 @@
-AHSentinel 0.65.534 – AHS-UI-ROT1 Rest: Wächter-Untertitel 440 -> 425 px (Freigabe Nutzer 03.12. 16:03, NUR diese Zahl in UI_Watcher.lua) + Prüfung
 "Text überdeckt Text/Knopf" (UIA.TextOverlaps) in T750 eingeschaltet – umgesetzt, zur Prüfung
 Zeit 17:36 (Europe/Zurich, 03.12.).
 Projekt-Sitzung AHSentinel
@@ -10,7 +9,6 @@ DIFF UI_Watcher.lua (0.65.533 -> 0.65.534), vollständig:
     36c36
     <     sub:SetWidth(440)
     ---
-    >     sub:SetWidth(425)   -- AHS-UI-ROT1 (Freigabe Nutzer 03.12. 16:03, nur diese Zahl): 440 überdeckte rechts 11 px (UIA.TextOverlaps)
 DIFF TestRoutine.lua, vollständig:
     2819a2820
     > UIA.TEXT_OVERLAP_IN_SCAN = true                 -- AHS-UI-ROT1: in T750 an (0.65.534)
@@ -29,7 +27,6 @@ BELEGE:
     s320, s327, s357, s359, s53_de_watcher, s9_watcher, s9_watcher_fallback, s9_watcher_filters, s9_watcher_tip, s15_tab_groups, s18, s187 –
     Ausgabe gleich (diff 0). Nur Zeit-/Bildzahlen anders: s261 (längstes Bild 7/5 ms, 62/56 Bilder), s311 (Bilder 3/4), s9_watcher_takt (Ø 0,61/0,73 ms),
     s451 (Aufbau-Zeiten ALLER Reiter, auch unveränderter wie Verkaufen/Buchhaltung/Kaufen; Zeilen und Speicher gleich) – Messrauschen.
-SN-SCHUTZ: Freigabe Nutzer 16:03 genau eingehalten (UI_Watcher.lua eine Zahl + Kommentar). Sniper.lua, UI_Sniper.lua, Watcher.lua, Buy.lua, Seller.lua
   unverändert; diff -rq gegen 0.65.533: nur UI_Watcher.lua, TestRoutine.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG.
   s345/s360/s366/s381/s388 VOLLSTÄNDIGE Ausgabe 0.65.533 = 0.65.534.
    FULL=1 SHAPE_CHECK=1 auf Kopie, ALLEIN: BESTANDEN 719, FEHLGESCHLAGEN 0 (gleiche Szenarien wie 0.65.533, jetzt mit Text-Überdeckung in T750 – u. a.

@@ -12,7 +12,6 @@ A) AHS-PL-TEUER (HOCH): POST-WS und POST-TEUER verlangten noch das Fenster "Warn
      zurück -> erledigt ("Hinweis bei 50g gezeigt, Vorschlag setzte x"); ist der Vorschlag selbst „viel zu teuer“ -> Fehler (erkannt). Bewusst trotz
      Hinweis eingestellt (V1 erlaubt) -> ebenfalls erledigt mit Beleg. Anleitung: "NICHT Einstellen".
    - Chat-Liste (TODO_SHORT) gleich angepasst. Fenstertexte nachgerechnet: ≤ 9 Zeilen (T880-Regel), "Wo:"/Schritte/Kosten.
-   - Rest beim Nutzer (aus 10:42): Leinenstoff 50g in „Meine Auktionen“ abbrechen.
 B) AHS-PL-HAENDLER (NIEDRIG): HAENDLER-GOLD-Text: "Ist LevelPilot an: vorher /lp grau (Autoverkauf aus), AHS-Option „Knopf beim Händler“ an …
    danach /lp grau wieder an" (Fenster + Chat-Liste). (Punkt ist inzwischen erledigt, 10:56.)
 C) AHS-PL-TTREZ2 (MITTEL): Diagnosezeile TT-REZEPT (nur Entwicklermodus, je Item einmal je Sitzung), wenn im offenen Berufsfenster (Cr.tsOpen oder

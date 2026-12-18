@@ -21,7 +21,6 @@ ob nachgepostet wird; für die älteren Fassungen lernt die Prüfung dieselbe Re
 - raid-addon-zusammenfassung-3.0.0.md: Entscheid der RaidMaster-Sitzung "nicht nachposten" übernommen (abgelöst durch die
   Vorstellung in #raid-addon). Sie zählte schon bisher nicht für das Ergebnis (nur Info); jetzt mit diesem Grund geführt.
 
-2. Vorfall 24.11. 10:28/10:31 (belegt in #bot-befehle und #guildsentinel, im Browser gelesen)
 - 10:28 nach dem Update auf 1.5.193: "Diese Ankündigungen fehlten im Discord und werden neu gepostet: guildsentinel-0-vorstellung-19,
   -10, -11 … -18". 10:31: der Bot postete sie neu; jede wurde von der nächsten ersetzt (gleicher Titel), stehen blieb -19.
 - Ursache: repair_missing_announcements (bot.py) läuft einmal je Bot-Version und gibt jede gepostete Datei frei, deren erste Nachricht

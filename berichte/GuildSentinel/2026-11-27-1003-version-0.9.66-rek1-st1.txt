@@ -19,7 +19,6 @@ A) GS-REK1 HOCH – Einladungen fremder Gilden wurden als Bewerbung beantwortet 
     bitte selbst prüfen (keine automatische Antwort)." (neuer Text, 10 Sprachen).
   * Wortgrenzen (Rc.HasWord): an ASCII-Kanten darf kein Buchstabe/Ziffer/Umlaut anschliessen ("join" nicht in "joined/rejoin", "gilde" nicht in
     "Gildenbank"); Satzzeichen ¡¿«»–…、。！？ zählen als Grenze. Kleinschreibung auch für Latin-1 und Kyrillisch (Rc.Lower).
-  * Texte der Antwort und der Fragen unverändert (Entscheid 08:49).
 - (c) Rc:CleanInvites: einmal je Gilde (g.rek1Clean) bei GS_GUILD (nicht im Testmodus): Bewerber mit Status "neu", deren gespeicherte
   Nachricht eine Einladung ist, werden entfernt; Diagnose "REKRUT n Einladungen anderer Gilden aus der Bewerberliste entfernt" (keine Namen).
   Selbst gefunden beim Testen: zuerst mit ns:On statt ns:Listen eingehängt – die Bereinigung wäre im Spiel nie gelaufen; Test 5 hat es gezeigt.
@@ -60,6 +59,5 @@ B) ST1 Spieler-Texte (anweisung-spielertexte-2026-11-27.txt)
 
 TESTS (test/run_alle.sh, RO=1): 283 Läufe, 0 rot · 21 946 Einzelprüfungen. Abgleich mit 0.9.65 (274 / 21 757): +189 = run_rek1 3 × 48
 (144) + Gegenprobe 3 × 1 (3) + run_st1 3 × 14 (42). Alle anderen Läufe zusammen gleich.
-Rückmeldungen von Spielern: Rückmeldung erledigt: Hinweis des Nutzers 27.11. 08:49 (Fragen an fremde Werber) – behoben in 0.9.66.
 IM SPIEL ZU PRÜFEN: Einladung einer fremden Gilde anflüstern lassen -> keine Antwort; "ginv?" -> Antwort + Fragen; /gs protokoll:
 "REKRUT n Einladungen anderer Gilden … entfernt" einmal; Einloggen (Testmodus aus, anderes Konto): eine Zeile mit Version.

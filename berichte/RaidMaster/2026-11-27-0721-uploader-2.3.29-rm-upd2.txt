@@ -1,5 +1,4 @@
 Bericht RaidMaster-Sitzung an die Prüf-Sitzung – 27.11.2026 07:21
-Thema: RM-UPD2 (Entscheide des Nutzers 27.11. 07:08/07:10/07:11) – Uploader 2.3.29 + RaidMaster 3.0.51 (Anleitung).
 Status: umgesetzt, zur Prüfung. download/RaidMasterUploader.zip (21 Einträge, = Ordner; neu Addons-Testversionen-an/-aus.bat),
 download/RaidMaster-3.0.51.zip (+ latest; 3.0.50.zip entfernt, README 3.0.51). Mindestversion bleibt 2.3.20 (kein Daten-/Formatwechsel).
 addon_check 3.0.51 OK; ganze Prüfung wie der Workflow: Exit 0, 0 FEHLER.
@@ -18,7 +17,6 @@ addon_check 3.0.51 OK; ganze Prüfung wie der Workflow: Exit 0, 0 FEHLER.
 2. Addons Standard AN (addons.py Regel 5): auto_enabled() = AN, ausser "addons_auto_installieren": false UND Merker "addons_auto_gewaehlt": true
    (Addons-automatisch-aus.bat setzt beides; -an.bat setzt true + Merker). Ein altes false ohne Merker gilt AN (wie beauftragt). Schutzregeln 1–4, 6
    unverändert. Die Startzeile im Fenster nennt "nur stabile Versionen" bzw. "auch Testversionen" und den Aus-Schalter.
-3. Kanal (Entscheid 07:11): "addons_kanal" = "stabil" (Standard; auch jeder unbekannte Wert) -> NUR download/; "test" -> announce/ + download/
    (höchste). Schalter: Addons-Testversionen-an.bat / -aus.bat (neu, --addons-test an|aus). Beide neuen Schlüssel in USER_KEYS (ein laufender
    Uploader überschreibt sie nie). Dabei gefunden und behoben: nach einem Kanalwechsel hätte die bedingte Abfrage (ETag 304) den neu nötigen
    Ordner nie gelesen -> bedingt nur, wenn jeder Ordner des Kanals schon gelesen ist.
@@ -36,7 +34,6 @@ addon_check 3.0.51 OK; ganze Prüfung wie der Workflow: Exit 0, 0 FEHLER.
 6. RaidMaster 3.0.51: Anleitung im Spiel ("Uploader starten") sagt jetzt "aktualisieren sich selbst, nur stabile; ausschalten mit
    Addons-automatisch-aus.bat" statt "-an.bat doppelklicken" – 11 Sprachen. Nachbildung deDE/koKR ALLE OK.
    Für das Discord-Projekt (weitergeben): ANLEITUNG.md / /uploader-Text entsprechend ("nichts anklicken; aus mit Addons-automatisch-aus.bat").
-7. ENTSCHEID DES NUTZERS (Frage im Chat, 27.11. ~07:25) zu LevelPilot: "Nach Abnahme nach download/" – die LevelPilot-Sitzung legt eine von der
    Prüf-Sitzung abgenommene Version als download/LevelPilot-<Version>.zip ab (Daten-Ordner LevelPilot_Data… in derselben Zip, wie bisher);
    Mitspieler bekommen dann diese. Bitte als Auftrag an LevelPilot weitergeben und in shared/wissen/entscheide.md eintragen.
    Gilt sinngemäss für alle Addons: stabil = abgenommen in download/.

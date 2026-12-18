@@ -1,5 +1,4 @@
 ProfessionSentinel 0.9.96 – PS-SK1 – umgesetzt, zur Prüfung
-Bezug: offen-professionsentinel.txt BEFUND PS-SK1 (Supervisor 27.11. 13:10, HOCH 13:12, Hinweis des Nutzers 13:06). DL-ABN: nur announce/.
 
 Ursache belegt: UI.SkillNeedText zeigte "Skill ?", wenn r.req <= 1. Feld 7 (req) kommt laut Datenkopf aus den Client-Tabellen (wago.tools Build
  1.60.1.71139); dort haben viele Lehrer-Rezepte keinen Wert (1). Das LETZTE Feld der Datenzeile (3865: 125, 8760: 110) ist NICHT belegt:

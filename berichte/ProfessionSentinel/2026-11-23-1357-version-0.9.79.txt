@@ -1,7 +1,6 @@
 Bericht ProfessionSentinel 0.9.79 – 23.11.2026 13:57 – umgesetzt, zur Prüfung (HOCH 1 Speicher "Liste recipes")
 
 Release v0.9.79 (Commit 63f3d9c), download/ProfessionSentinel-0.9.79.zip (md5 0c48f9be…), Announce (neue Datei, in announce/ nichts
-gelöscht – Entscheid 11:36). Tests: run_offline forever 252 OK / 0 FEHLER, era 233 / 0, retail 231 / 0, TBC nicht unterstützt –
 kein Lauf; --lua51 forever 252 / 0; yield_check OK; check_actions OK; Smoketest FEHLER-Zahl unverändert (Mock-Grenzen 29/26/26).
 addon_check: OK, keine WARNUNG.
 

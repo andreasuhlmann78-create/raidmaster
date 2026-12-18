@@ -10,4 +10,3 @@ Tests: neu s688 (frisch "kaufbar"; nach 120 s veraltet -> "veraltet", Preis nich
  Abnehmer: ALLE 200 Sniper/Wächter/Listen-Szenarien (3 Teile) PASS (s271d a+b zusammen über run_all), UI-Testroutine-Läufe (4), Testroutine, smoke_all PASS.
  Datei-Abgleich gegen announce 677: UI_Sniper, Locale + 9, CHANGELOG EN/DE, toc, AHAnalyzerPro (Version) – sonst nichts.
 Spieltest: Sniper-Ziel suchen, 2 Min. warten ohne neue Suche -> Zeilen grau "veraltet"; neue Suche -> wieder grün "kaufbar".
-Stand Zweitprüfung: alle Punkte umgesetzt ausser A1 SUCHE-VOLL1 (wartet auf Freigabe Buy.lua, Frage an den Nutzer 08:07).

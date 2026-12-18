@@ -4,7 +4,6 @@ Datei-Abgleich gegen 743: Disenchant.lua (BuffPreview-Zeile, BuffApply Lauf-Numm
  AHAnalyzerPro (nur Version), CHANGELOG EN/DE, toc. Kein Kaufweg berührt.
 (1) BELEG, was "zurück" wiederherstellte: D:BuffUndo (743: Disenchant.lua 2145–2166) nahm JEDEN deLog-Eintrag mit e.bk zurück – alle Läufe seit dem ersten
  (14.12. 19:23), ohne Sicherung zu nutzen (db.deBuffBackup wurde je Lauf angelegt, aber nie gelesen). Upload 18:19 (DESKTOP, Forever) deBuffBackup: 5 Sicherungen
- 14.12. 19:23, 15.12. 16:58, 16:58, 16:59, 16:59 (Lauf des Nutzers + 4 Test-Läufe/Nachhol-Versuche) -> "1501 zurückgenommen" = alle.
 (3) DATEN 18:19 (nach dem Test): deLog ~2000 Einträge, davon 1501 mit e.bk = 1 (b=1: 1397, b=0: 180, inkl. 76 echte Messungen ohne bk). Die 1501 alten Merker
  sind damit WIEDER GESETZT (erneutes "übernehmen" + Nachhol-Versuche nach dem Laden der Item-Daten, H12) – keine Wiederherstellung nötig, nichts gelöscht.
  Die Gruppen-Zahlen (deStats nb/b) folgen den Merkern (zurück −loot, übernehmen +loot) -> stimmen wieder. Aus den Sicherungen wird nichts zurückgeschrieben

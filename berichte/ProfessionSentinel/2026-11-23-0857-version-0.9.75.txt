@@ -33,7 +33,6 @@ qloader-Test OK; addon_check OK (1 WARNUNG: GoldSentinelTakt Version 1 statt 3 �
  bis gemessen), Referenz ohne Datenzeile 16 (129: 4, 185: 4, 356: 3, 393: 5). Je Beruf Daten ohne Referenz: 129: 6, 164: 12,
  165: 13, 171: 14, 182: 22, 185: 18, 186: 9, 197: 9, 202: 11, 333: 2, 356: 7, 393: 9. Era/Retail: keine Referenz, unverändert.
 
-3. Farbstufen Era/Retail (Entscheid 18.11. 16:45): farbstufen.py gilt für alle Versionen. Markiert: Era 2, Retail 251,
  Forever 16 (unverändert). T258 führt sie als bekannte Datenfehler (HINWEIS), neue Verletzung bleibt FEHLER.
 
 4. Lua-Fehler RecipeList SetCraftableCount (Befund Montag) – Verdacht, zu messen

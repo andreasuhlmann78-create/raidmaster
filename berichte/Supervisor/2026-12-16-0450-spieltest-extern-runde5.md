@@ -2,7 +2,6 @@
 
 Stand 16.12.2026 04:50 · externer Prüfer · Orgrimmar, Auktionshaus. Geprüft werden die Korrekturen seit Runde 4 (0.65.740–0.65.784), allen voran die Fehler, die du in Runde 4 gefunden hast.
 
-**Freigabe des Nutzers (14.12. 20:22 und 15.12. 16:41):** Du machst **alle Käufe selbst**: kaufen, verkaufen, einstellen, Post. Ausnahmsweise darfst du herumlaufen (Bank, Briefkasten). Nach jedem Kauf prüfst du Chat, Buchhaltung und Gold.
 **Bitte:** kleine Beträge (je Kauf möglichst unter 1g, zusammen etwa 10g), keine Addon-Dateien ändern, Bilder ohne Namen.
 **Nicht eintippen:** `/ahs salvager zurück` und alle Befehle mit `übernehmen`. Vorschauen ohne `übernehmen` sind erlaubt.
 

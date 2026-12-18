@@ -14,7 +14,6 @@ Keine Namen/Rechnernamen; "Rechner B" = der Eintrag ohne Feld "uploader" in stan
    a) Der Uploader < 2.3.15 kann keine Addons installieren (UP-AUTO1 erst ab 2.3.21, addons.py) und sich nicht selbst aktualisieren
       (Selbst-Update erst ab 2.3.24, selfupdate.py). Ein so alter Uploader bleibt alt, bis er von Hand ersetzt wird.
    b) Auch mit 2.3.30 bekäme B LevelPilot heute NICHT: Mitspieler erhalten nur stabile Versionen aus download/ (addons.py STABLE_FOLDERS
-      = ("download",), Entscheid 27.11. 07:11), und in download/ liegt keine LevelPilot-Zip (LP-DL1 offen, LevelPilot-Sitzung).
    AHSentinel 0.65.423 = CurseForge-Stand, unabhängig vom Uploader.
    Der Verdacht "nur CurseForge-Addons" stimmt nicht; "nur nach Neustart" stimmt nur für Schalter (Kanal/aus), nicht für das Installieren.
 3. Was B tun muss (einmal, dann läuft alles automatisch):

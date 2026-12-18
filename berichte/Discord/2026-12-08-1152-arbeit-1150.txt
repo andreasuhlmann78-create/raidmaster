@@ -24,7 +24,6 @@ Stand 08.12.2026 11:52 (Europe/Zurich). Bezug: auftraege/Discord/offen-discord.t
   announce/ und der grösste Teil von addon/ (~1,4 GB, Verdacht) -> ~3,5–4 GB frei. Genaue Liste = Trockenlauf beim nächsten Server-Zugang:
   sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/tools/server_zips_aufraeumen.py      (Ausgabe in den Nachtrag, dann Bestätigung des Nutzers)
 
-3) SSH-SCHLÜSSEL "nutzer-wunsch-2026-12-07" (bei ubuntu, eingetragen 07.12. 08:40 auf ausdrücklichen Wunsch des Nutzers; Fingerabdruck SHA256:2bbK1kqB…dQoc)
 - Wofür: noch nicht festgehalten – der Nutzer wird gefragt (Antwort kommt in den Stand/Nachtrag). Entfernen nur auf Wunsch des Nutzers (Sicherung der Datei
   vorher: authorized_keys.vor-2026-12-07 auf dem Server).
 Zur Prüfung.

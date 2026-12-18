@@ -1,8 +1,6 @@
 BERICHT LevelPilot 3.12.55 – LW-5 E2 Rückrechnung der Forever-Zonen für Classic Era; ST-5 Era-Strassen aus dem Era-Client
 Projekt: LevelPilot · Datum: 16.11.2026 10:37 (aus date) · Version: 3.12.55 · umgesetzt, zur Prüfung
-Classic Era: vorbereitet, im Era-Client noch NICHT im Spiel geprüft (Verdacht, zu messen) – Era-Client jetzt beim Nutzer (10:36).
 
-Bezug: ENTSCHEID LW-5 (Nutzer 10:08: E1–E4 bauen), HINWEIS 10:32, ST-5 ERA-DATEN 10:36.
 
 1. E2 – RÜCKRECHNUNG (Geo:FromData / Geo:ToData, nur wenn GoldSentinelGame.flavor == "era"; Forever: nichts)
    Rahmen: Datenpaket und eigene Daten liegen in Forever-Kartenkoordinaten; nur 4 Zonen haben andere Grenzen

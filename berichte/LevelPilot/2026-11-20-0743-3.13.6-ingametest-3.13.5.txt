@@ -1,7 +1,6 @@
 BERICHT LevelPilot an die Prüf-Sitzung – 20.11.2026 07:43
 Version 3.13.6 – umgesetzt, zur Prüfung
 Zip: announce/levelpilot__levelpilot-3.13.6.LevelPilot.zip, md5 0a673e7bee4b3161880afe1393415751. Datenpaket 1.6.4 (unverändert). Dateiliste wie 3.13.2–3.13.5.
-Anlass: INGAMETEST 20.11. 07:40 (3.13.5), "T259 zuerst", vom Nutzer 07:36 angestossen.
 
 ==== 1. HOCH – T259 "Spur 0 Punkte" ====
 Ursache belegt: Der Spieler war im Spiel AFK (WoW im Hintergrund, AFK-Markierung). Der Stillstand-Filter von 3.13.5 fragt UnitIsAFK –

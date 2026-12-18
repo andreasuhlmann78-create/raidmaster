@@ -1,7 +1,6 @@
 BERICHT LevelPilot 3.12.54 – NAV-1a /lp navi (umgesetzt, zur Prüfung) – mit Korrektur zum Plan 09:54
 Projekt: LevelPilot · Datum: 16.11.2026 10:13 (aus date) · Version: 3.12.54
 
-Bezug: Plan NAV-1/NAV-2 (Bericht 09:54, Vorschlag "zuerst NAV-1a"); keine Gegenanweisung bis 10:09.
 
 KORREKTUR ZUM PLAN 09:54 (Bestandsaufnahme war unvollständig): Es gab schon "/lp weg X Y" (Wegpunkt in der aktuellen Zone,
 Comfort:SetWaypoint) und "/lp suche <Dienst>" (Comfort:FindNearest, Knöpfe in der Zentrale). NAV-1a baut darauf auf und ist

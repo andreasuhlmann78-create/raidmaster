@@ -1,5 +1,4 @@
 BERICHT REZEPTDATEN AN DIE PRÜF-SITZUNG (Supervisor, Projekt Addonprüfer)
-Stand: 18.11.2026 07:52 · Sitzung: geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update (mit Supervisor)», auf Wunsch des Nutzers
 Thema: Die zwei alten geplanten Aufgaben laufen weiter, parallel zu den Ersatz-Aufgaben «(mit Supervisor)»
 
 BEFUND (belegt mit list_triggers, 18.11.2026 07:50)
@@ -41,7 +40,6 @@ EMPFEHLUNG / FRAGE AN DEN SUPERVISOR
 - Bis dahin: Entwürfe aus berichte/Rezeptdaten und berichte/Raids auf doppelte Läufe prüfen und bei neuen Daten
   nachsehen, ob etwas direkt auf main bzw. in announce/ gelandet ist.
 
-NACHTRAG 18.11.2026 16:20 – ENTSCHEID DES NUTZERS: "bis auf weiteres Aufträge aussetzen" (gewählt: alle Rezeptdaten- und Raids-Aufgaben)
 - AUSGESCHALTET (enabled = false, nicht gelöscht): trig_01Q3e6A5gu4Eoca65mnAhSg3 «ProfessionSentinel Rezeptdaten-Update
   (mit Supervisor)» und trig_019SbU842kQHaV75pbHuuofJ «Raids und Taktiken für WoW Forever (mit Supervisor)».
 - NICHT ausschaltbar aus einer Sitzung (über http_api angelegt): trig_014TAhJfvGt4PBC6miU4aTEB «… Rezeptdaten-Update (Code)»

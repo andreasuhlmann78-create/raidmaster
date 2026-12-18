@@ -86,7 +86,6 @@ Offline test/run_opt.lua (5 Läufe, Sprachen deDE/ruRU/frFR/enUS/zhTW, Forever/E
 schaltet genau das alte Feld und zurück, Gegenprobe (Zeile auf falsches Feld verdrahtet) fällt auf, Suche, Verweise auf Seite+Reiter,
 Optionen-Knöpfe, Standard nur eigener Bereich, Weitere, alte Spielstände.
 
-D) HINWEIS 11:15 "SPIELER OHNE TESTBEFEHLE" – Teil Optionen schon umgesetzt, Rest folgt im nächsten Bericht
 Normale Wege zu den Optionen: /gs optionen (auch options, config, einstellungen, settings; ohne Entwicklermodus), Seite im
 Einstellungsfenster des Spiels (Settings-API, in alten Clients InterfaceOptions) mit Knopf "Optionen öffnen", Fenster > links
 "Einstellungen", Optionen-Knöpfe auf den Seiten. Getestet in run_opt (Forever: Settings-API, Era/TBC: InterfaceOptions).

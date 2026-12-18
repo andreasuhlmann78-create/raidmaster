@@ -16,7 +16,6 @@ Status: umgesetzt, zur Prüfung.
      "[FEHLER] T186 … 1000x SetText während der Flut" – also 1000 vollständige Neuaufbauten für 1000 Fehler bei offenem Fenster.
      Mit 3.0.29: 0x während der Flut, 1x nach der nächsten Sekunde, 0x ohne Änderung.
    VERDACHT, zu messen (nicht belegt):
-   - Ob das Diagnose-Fenster beim Nutzer um 09:30 offen war. Wenn NICHT, bleibt eine zweite mögliche Ursache: unser Fehler-Handler
      liegt oben in der Kette und ruft den vorherigen Handler (BugGrabber, Blizzard, andere GoldSentinel-Addons) auf; deren Laufzeit
      zählt WoW dann dem Addon zu, dessen Funktion zuoberst steht (RaidMaster, Zeile -1 = im C-Aufruf). Dann käme die Fehlerflut aus
      einem anderen Addon (Lage: AHSentinel-Sniper lief) und RaidMaster würde nur angezeigt. Bitte beim Nutzer fragen: War /rm diag

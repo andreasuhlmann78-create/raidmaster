@@ -15,7 +15,6 @@ SN-SCHUTZ: berührt NEIN. Sniper.lua, UI_Sniper.lua, Watcher.lua und UI_Watcher.
    Beispiel s410 (von Hand): weg X1 20@1010, X3 20@1030, X4 20@1040 (X2 kurz ausgenommen); liegen geblieben 1050/1060 nicht billiger;
    neu 5@900, 20@1025, 20@1035 -> X1 20−5 = 15, X3 0, X4 0 -> 15 Stück. Zweites Item 2592: 10@600 weg, 10@500 blieb liegen -> 0.
 2) PD7 – warum jetzt "geladen 20727 Items" (vorher stets 0)
-   Spieldaten 07:44 und 12:04: pd7.state "active" seit 13.11. 13:53 (Version 0.65.110 – dein Entscheid PD7, CHANGELOG 0.65.110), aber
    lastOut jedes Mal 0 Items (06:43, 11:03). Ein Ausloggen schreibt nur Pakete, die in der Sitzung vorher vorbereitet wurden (Aufgabe
    "pd7:prepare", 120 s nach dem Laden bzw. 60 s nach einem Scan; PD7.lua P:OnLogout nimmt nur P.cache). Belegt: keine Code-Änderung an
    PD7 seit 0.65.399. Verdacht, zu messen: die Vorbereitung wurde in diesen Sitzungen nicht fertig (Aufgabe "pd7…" steht in A.QUIET_JOBS

@@ -47,5 +47,4 @@ md5 AHSentinel-0.65.418.zip: d45e4a25664f7fba3144e780d956f0da (nur announce/, ni
    zeigt ab 0.65.418 die Zeile API-LANGSAM ("Testroutine läuft").
 
 4. NÄCHSTER SCHRITT
-   Ingametest Nutzer (Laptop, Schneider-Figur, wie 10:58): einloggen, Berufsfenster, kurz warten, "/ahs protokoll" -> Zeilen API-LANGSAM.
    Danach Ursache am grössten Teil belegen und gezielt beheben (Ziel ≤ 2 ms je Aufruf, Speicher klein). Bis dahin keine Massnahme auf Verdacht.

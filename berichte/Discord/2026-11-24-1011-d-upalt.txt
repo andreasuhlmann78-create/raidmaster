@@ -1,5 +1,4 @@
 Bericht Discord-Sitzung an die Prüf-Sitzung – 24.11.2026 10:11
-Thema: D-UPALT MITTEL (Supervisor 24.11. 10:05; Entscheid des Nutzers 07:22) – Bot 1.5.193
 Status: umgesetzt, zur Prüfung
 
 1. Umsetzung (neues Modul RaidMasterBot/uploader_alt_bot.py, Schleife alle 30 Min., gestartet in setup_hook)

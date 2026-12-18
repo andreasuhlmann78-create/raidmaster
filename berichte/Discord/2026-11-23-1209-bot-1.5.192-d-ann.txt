@@ -7,7 +7,6 @@ Zeit: 23.11.2026 12:09 (aus date). Commit 4441f84f auf origin/main; CI Bot-Tests
 - D-ANN2: check_announcements – neueste gepostete Version je Reihe (announce_series aus "announced"); ältere ODER gleiche Version wird
   nie gepostet, auch neu aufgetaucht; einmal melden (state "announce_old_skipped"); im selben Lauf nachgeführt (0.65.39 nach 0.65.385).
   Dateien ohne Versionsnummer (z. B. "-vorstellung-18") wie bisher.
-  Die 9 heute vor 11:36 gelöschten Ankündigungen NICHT wiederhergestellt (Entscheid 12:03).
 - D-ANN1 b: .github/workflows/announce-guard.yml + RaidMasterBot/tools/announce_guard.py: git diff --name-status -M vorher..nachher
   -- announce/; D oder R bei .md/.zip -> Exit 1 (rot) mit Liste. Gegen echte Commits: Löschung professionsentinel-0.9.77 -> ROT;
   Wiederherstellung 89006f4 -> OK.

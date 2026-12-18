@@ -2,7 +2,6 @@
 
 ## Gerade in Arbeit
 - Nichts halbfertig. GS-Repo sauber, 5f1e33e = origin/main (0.9.67). raidmaster: alles gepusht.
-- Anweisung Nutzer 17.12. 12:33/12:35 gelesen (Laptop-Wecker aus, weiterarbeiten bis Wechsel an den Nachfolger am PC).
   Diese Sitzung stellt KEINEN Wecker mehr (auch keinen Bash-sleep); es ist kein GuildSentinel-Auftrag offen, der Arbeit braucht.
 - Gemeinsame Dateien 17.12. geprüft: alle 7 in GuildSentinel byte-gleich mit raidmaster/shared (cmp). GoldSentinelCmdHint.lua
   (13.11.) ist für GuildSentinel nicht beauftragt.

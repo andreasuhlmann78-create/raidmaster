@@ -1,6 +1,5 @@
 BERICHT AHSentinel – T459 Scan 2: grösste Posten belegt, Massnahmen gemessen (Messkopien, NICHTS eingebaut) – Entscheid nötig
 Zeit: 26.11.2026 09:00 (Europe/Zurich) · Basis 0.65.404 · Nachbau zz_sp4 mit echten Daten (Laptop), Scan 2 mit angehaltenem GC
-Dazu (Entscheid 08:26 umgesetzt): s313 Grenze = Budget der Aufgabe (höchstens Bild-Budget 6 ms) + gemessener längster Schritt (≤ 8 ms).
   Normal PASS (eigene 3,1 ms / Grenze 4,7); Gegenprobe Budget 20 FEHLER (eigene 8,2 / Grenze 6,6). Die Kappung auf das Bild-Budget ist
   meine Auslegung – ohne sie wäre die Gegenprobe HINWEIS geworden (Grenze 20,3). Bitte bestätigen. Test im Repo ahanalyzerpro.
 

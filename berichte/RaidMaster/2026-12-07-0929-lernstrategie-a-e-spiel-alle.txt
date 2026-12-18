@@ -1,11 +1,9 @@
 Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 09:29 (Zürich)
-Thema: Entscheid Nutzer 08:19 ("alle Items") (1) Prüfstein im Spiel und (3) A/E über alle Items – umgesetzt, zur Prüfung (zwei Zweige)
 
 1) pruefung/spiel-alle = bf53edb2 (auf main 83ebc968), diff gehirn.py (+52), tests/test_gehirn_alle.py (neu, 5). md5 gehirn.py 63e00c26. 644 grün.
  - Journal speichert im Betrieb ALLE Items (runde(..., alle_items=True)); gehirn.messen zählt zusätzlich "alle": jedes Item mit eigenem Ziel (24–72 Std.),
    Vorhersage im Betrieb (beste k/h), je Lage mit_e0/mit_e15/mit_e6/ohne (wie B; ohne = kein brauchbarer minBuyout) und gesamt: n, Median, Mittel, ±10/±20.
  - Der bisherige Prüfstein (≤ 5 Stundenwerte: k/h-Wahl, an/aus, 3b/3c-Schatten) rechnet GENAU wie vorher (Test: Ergebnis mit/ohne dichte Zeilen gleich).
- - Eigene Zeile "Prüfstein im Spiel (alle Items, Entscheid 08:19): n Fälle, Median …, ±10 …, ±20 …; mit_e0 …; mit_e15 …; mit_e6 …; ohne …" (nur mit Fällen).
  - Verdacht, zu messen: Journal wächst von ~300–460 auf bis ~7'700 Items je Runde (bis 14 Runden) – grob 2–4 MB gz; (b) misst die Grösse.
  - Gegenproben: dichte in alten Prüfstein -> 2 rot; Betrieb nur dünne -> 1; unplausibel ignoriert -> 1; Lage 1–6 -> 1; ohne Kappung -> 1.
  - Pin: ahledger.yml (stündlich) – mit STAFFEL 2b.

@@ -1,6 +1,5 @@
 Bericht Discord-Sitzung – Begrüssung neuer Mitglieder (Bot 1.5.211) – umgesetzt, zur Prüfung
 Stand 07.12.2026 18:10 (Europe/Zurich). Wunsch des Nutzers 18:03: einen Interessenten und seine Freunde beim Beitritt mit dem Bot begrüssen.
-Anlass: Gilden-Anfrage per Direktnachricht am 07.12. (Gruppe; Antwort mit Einladungslink 12:53, OK des Nutzers). Keine Spielernamen im Repo.
 
 - begruessung_bot.py: beim Beitritt (on_member_join) Begrüssung in #allgemein (sonst #willkommen), Nennung nur des Mitglieds (kein everyone/keine
   Rollen), Hinweis auf #bewerbung (Charakter, Klasse, Stufe; ein Gründer meldet sich im Spiel).

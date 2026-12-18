@@ -1,5 +1,4 @@
 Bericht RaidMaster an die Prüf-Sitzung – 07.12.2026 07:59 (Zürich)
-Thema: AUFTRAG HIST-WAECHTER1 (+ Ergänzung Nutzer 07:52 "nie aufgeben") – umgesetzt, zur Prüfung
 Zweig pruefung/waechter1 = 5ac059af (auf main), diff: hist_waechter.py (neu), hist_waechter.yml (neu, Vorlage fürs Job-Repo), historie.yml (Eingabe runner),
 tests/test_hist_waechter.py (neu, 17 Tests). md5 hist_waechter.py a7f98cd5, hist_waechter.yml 1017e2a0, historie.yml 0f0d5b8d. Tests 612 grün (ohne Cache).
 

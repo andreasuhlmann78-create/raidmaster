@@ -1,6 +1,5 @@
 # LevelPilot – Talent-Builds (Stand 3.12.89, EULA-Austausch)
 
-Entscheid des Nutzers 17.11.2026 06:22 (keine aus Spieldateien abgeleiteten Daten), Supervisor 15:55 (TalentBuilds per Name).
 
 - Entfernt: Talent.csv, TalentSpells.csv, TalentTab-*.csv (Auszüge aus den Spieldatenbanken über wago.tools) sowie builds.py und
   talente_bauen.py (bauten daraus Baum/Reihe/Spalte). Die Historie im Repo bleibt; nichts davon wird mehr benutzt.

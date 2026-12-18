@@ -2,7 +2,6 @@ AHSentinel 0.65.794 – F2-LUECKE1 SCHRITT 2: LÜCKEN FÜLLEN (getrennte Ablage,
 Zeit 07:54 (Europe/Zurich, 2026-12-16). Auf 0.65.793 aufgebaut. Zip md5 37655ec7. addon_check OK. Nur announce/.
 Datei-Abgleich gegen 793: Fremd.lua (neu 682–796: F:AHLFlat, F:FillItem, F:FillHistory, A:GetHistoryDisplay, READY-Aufgabe), UI_Charts.lua (269 Anzeige),
  Tooltip.lua (Points 165–186 Tooltip-Kurve), AHAnalyzerPro.lua (DB_SHAPE "f2Stand=n", Version), toc, CHANGELOG. Keine neuen Texte.
-UMSETZUNG DER AUFLAGEN 07:42 – ENTSCHEIDENDER UNTERSCHIED ZUM PLAN 0445: die AHledger-Punkte liegen NICHT im eigenen Verlauf (entry.hf/history), sondern GETRENNT in
  entry.ahl (Zeichenkette im PD7-Flachformat, je Punkt t, Median, Menge, f = 18 – Format aus 785/787). Dadurch liest KEINE Rechen-Stelle je einen AHledger-Punkt
  (alle lesen nur hf über A:HF/HistFlat/GetHistory) – Auflage (1) "im Zweifel ohne AHledger" ohne Eingriff in 45 Rechen-Stellen erfüllt; alte Clients (784/717) kennen
  entry.ahl nicht (bleibt liegen, belegt im Paar-Test). Die Kennzeichen-Arbeit aus 785/787 wird für das Format von entry.ahl genutzt.

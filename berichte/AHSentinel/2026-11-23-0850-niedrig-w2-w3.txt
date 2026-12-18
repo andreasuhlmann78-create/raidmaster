@@ -6,7 +6,6 @@ W2-E Gebühren-Rückfrage in ALLEN Verkaufswegen – EINE Funktion Se:FeeAsk (Se
   keine Sperre. Liste aller Wege, die eine Auktion einstellen (C.PostItem/C.PostCommodity werden nur an diesen Stellen aufgerufen):
    - Se:Post (Seller.lua:1461 ruft FeeAsk)                                          ja
    - Verkaufen-Fenster, Knopf "Einstellen" (UI_Sell.lua:779 -> Se:Post)            ja – NEU: bisher feeConfirmed = true (Umgehung, V1 21.11.);
-       der Entscheid 23.11. 07:41 gilt vor V1 -> Umgehung entfernt (erster Klick zeigt die Rückfrage im Meldungsfeld, zweiter stellt ein)
    - Serie (Seller.lua:1652 BatchStep -> Se:Post; UI_Sell.lua:79)                   ja (Serie bleibt beim Item, der nächste Klick bestätigt)
    - Neu einstellen (Extras.lua:431 -> BatchStep -> Se:Post)                        ja
    - Heute tun (Today.lua:267 -> Se:Post)                                           ja

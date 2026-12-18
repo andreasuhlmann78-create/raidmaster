@@ -16,7 +16,6 @@ Discord-Text RaidMasterBot/raid_addon_intro.md (Eintrag 3.0.41; Teile 1692/1785 
 - T197 neu: 0 sichtbare Platzhalter-Zeilen auf der Seite, ?-Knopf mit 7 Tooltip-Zeilen, alle 6 Platzhalter.
   Gegenprobe gegen 3.0.40-Pages.lua: FEHLER "kein ?-Knopf".
 
-3. Entwickler-Befehle nur im Entwicklermodus (Entscheid 19.11. 09:06)
 - Befund: schon so gebaut. Als "dev" eingestuft: prüfliste, test, testroutine (Commands.lua, dev = true). Befehlsliste beim
   Tippen filtert sie (CmdHint), Knopf "Test" im Hauptfenster nur mit Entwicklermodus oder laufendem Testmodus, Knopf
   "Testraid leeren" nur im Testmodus, Prüfliste nur für Entwickler. Es gibt keine /rm-Hilfe-Ausgabe; keine Hinweiszeile/kein

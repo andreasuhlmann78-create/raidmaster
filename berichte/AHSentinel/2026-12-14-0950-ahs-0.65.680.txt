@@ -1,6 +1,5 @@
 AHSentinel 0.65.680 – K1c Übernahme alter Messungen (/ahs salvager übernehmen / zurück) – umgesetzt, zur Prüfung · dazu: Zweitprüfung 665 vollständig umgesetzt, Spieltest-Liste 666–680
 Zeit 09:50 (Europe/Zurich, 14.12.). Auf 0.65.679 aufgebaut. Zip md5 42bea31f. addon_check OK. Startdatei unverändert. Nur announce/.
-K1c (Freigabe Nutzer 09:20): Disenchant.lua – Zuordnung als D:BuffMatchList (gleich wie die Vorschau K1b: Zeit ±2 s, gleiches Item, gleiche Beute, nur eindeutig);
  D:BuffPreview nutzt sie (Ausgabe unverändert + Hinweis "Übernehmen: /ahs salvager übernehmen …"). Neu D:BuffApply: eindeutig ohne -> st.nb, mit -> st.b der Gruppe
  (st.n/st.mats unverändert – die alten zählten dort schon), unklar draussen; Merker e.b = 0/1 + e.bk = 1 -> zweiter Lauf findet sie nicht (nie doppelt); vorher Sicherung
  der betroffenen Gruppen (nb/b) in db.deBuffBackup (höchstens 5). Gruppe ohne Zahlen -> unklar (nicht raten). Nur Einträge im deLog. Neu D:BuffUndo: rechnet genau die
@@ -29,4 +28,3 @@ SPIELTEST-LISTE FÜR DEN NUTZER (666–680, je ein kurzer Schritt):
 13 (678 A3) Sniper: Treffer 2 Min. stehen lassen -> Zeilen grau "veraltet"; neue Suche -> grün "kaufbar".
 14 (679 A1) Breite Einkauf-Suche: ohne "vollständig" vom Server orange "Liste unvollständig …"; erneutes Öffnen lädt neu.
 15 (680 K1c) /ahs salvager übernehmen: Meldung x/y/z und Gruppen vorher/nachher; Tooltip-Quelle wechselt bei >= 10 ohne Buff auf "gemessen"; /ahs salvager zurück stellt her.
-Danach (Entscheid 09:20): Montagsprogramm a) Materialpreise beim AH-Öffnen vorab – beginne jetzt.

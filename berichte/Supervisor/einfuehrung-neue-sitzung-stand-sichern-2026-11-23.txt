@@ -6,7 +6,6 @@ Der Nutzer will verhindern, dass Wissen verloren geht, wenn eine Claude-Sitzung 
 - Keine Sitzung kann den Kontext-Füllstand einer ANDEREN Sitzung sehen.
 - Keine Sitzung kann eine andere laufende Sitzung direkt anweisen (Nachrichten-Werkzeug reicht nur innerhalb der eigenen Sitzung;
   geplante Aufgaben starten neue Sitzungen oder melden in die eigene zurück). Projekt-Sitzungen lesen das Repo nur, wenn der Nutzer sie anstösst.
-Darum gilt seit 23.11. 08:13 (Entscheid des Nutzers): JEDE Sitzung sichert ihren Stand SELBST – Regel "STAND JE SITZUNG SICHERN" in
 raidmaster/CLAUDE.md. Jede Sitzung führt genau eine Datei berichte/<Projekt>/stand-aktuell.md, schreibt sie nach jedem erledigten Schritt
 ganz neu (≤ 60 Zeilen, feste Abschnitte) und liest sie beim Start zuerst.
 

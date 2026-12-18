@@ -1,5 +1,4 @@
 ProfessionSentinel 0.9.86 – umgesetzt, zur Prüfung
-Bezug: offen-professionsentinel.txt PS-TQ1 (Entscheid des Nutzers 25.11. 13:47 "Echten Weg verfolgen"; f) freigegeben 15:13).
 
 PS-TQ1 – Trefferquote je echtem Weg (Market.lua, PriceSource.lua):
  a) entzaubert: MK.CheckDisenchanted fragt je Item mit offener Notiz AHSentinel.API.Disenchanted(itemID, since) (AHS-API2, additiv; über

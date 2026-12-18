@@ -8,7 +8,6 @@ Projekt: LevelPilot · Datum: 17.11.2026 15:53 (aus date) · Stand: 3.12.87 ver�
    des Strassennetzes), st1-vergleich-karte0/1.png. Bleiben: Ergebnis-Berichte und Code-Diffs (keine Spieldaten).
    Hinweis: Die Tabellen hatte ursprünglich der Supervisor in meinem Ordner abgelegt (talente/README 15.11. 23:33) – entfernt nach dem
    Entscheid 06:22; falls etwas davon woanders gebraucht wird, liegt es in der Historie.
-2. TALENTBUILDS PER NAME (Entscheid 15:55, a + b + Zwischenstand c) – in der Arbeitskopie, kommt mit der nächsten Version:
    - Data/TalentBuilds.lua: nur noch de-Name, en-Name (Verdacht, LP.TALENT_EN_CHECKED = false), Ränge, Sätze; KEINE Baum/Reihe/Spalte.
      151 Einträge, 138 mit en-Namen, 2 Platzhalter (Krieger "Waffenmeister", Schurke "Niedermetzeln" je Waffenart).
      Ohne sicheren en-Namen (13): Verbesserter Taktiker, Rechtschaffene Schwächung, Göttliche Weisheit, Verbesserte Siegel,

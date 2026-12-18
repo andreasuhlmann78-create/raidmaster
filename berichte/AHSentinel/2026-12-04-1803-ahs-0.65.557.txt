@@ -1,11 +1,9 @@
-AHSentinel 0.65.557 – AHS-WA-KOPF1 (Freigabe Nutzer 04.12. 16:54): Knopf "Wächter: AN" tiefer – umgesetzt, zur Prüfung
 Zeit 18:03 (Europe/Zurich, 04.12.). Selbstlauf bis 19:00.
 Projekt-Sitzung AHSentinel
 
 1. UMSETZUNG – genau EINE Zeile Code in UI_Watcher.lua (nur die Lage des Knopfs, wie freigegeben; Watcher.lua unverändert)
   diff 0.65.556 -> 0.65.557 (UI_Watcher.lua):
   -    p.enableBtn:SetPoint("TOPLEFT", 0, -50)
-  +    -- AHS-WA-KOPF1 (Freigabe Nutzer 04.12. 16:54, NUR diese Lage): Untertitel 3 Zeilen reichte 8 px in den Knopf (gemessen SA8, deDE/en/fr/es/it/pt)
   +    -- -> Knopf 10 px tiefer (−50 -> −60); darunter bleibt bis zur Zeile "Schwelle" (−88) 2 px frei
   +    p.enableBtn:SetPoint("TOPLEFT", 0, -60)
   Sonst geänderte Dateien: AHSentinel.toc/AHAnalyzerPro.lua (Version), CHANGELOG DE/EN, AutoTest.lua (Hinweis Supervisor: SA9 misst in pcall,

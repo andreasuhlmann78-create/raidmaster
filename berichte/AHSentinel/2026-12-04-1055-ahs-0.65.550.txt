@@ -14,7 +14,6 @@ Projekt-Sitzung AHSentinel
        return self.MIN_PROFIT_PCT
    end
   -function Se:CostPerPiece(itemID)
-  +-- AHS-SE-KOST1 (Entscheid Nutzer 04.12. 09:42, Freigabe Seller.lua NUR für diese Stelle; Spieltest Wollstoff: Einstand 2s50, Käufe 30 T. Ø 1s38):
   +-- Kosten je Stück zuerst aus dem Einstand des Bestands dieses Charakters (BK:Position, gleitender Durchschnitt, buchhaltung.md 2. – dieselbe Zahl
   +-- wie "Einstand" im Verkaufen-Kopf und "Gewinn erwartet"), sonst wie bisher der Ø der Käufe der letzten 30 Tage.
   +function Se:BuyCost(itemID)

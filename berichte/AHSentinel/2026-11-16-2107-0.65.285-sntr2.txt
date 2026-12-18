@@ -21,7 +21,6 @@ MESSUNG (Nachbau): Sniper-Reiter 339 -> 120 Neuaufbauten je Minute (5,7 -> 2,0/s
 TESTS: T860 (Drossel: zweiter Aufruf gemerkt, nach der Lücke nachgeholt, direkt sofort; Verdichtung gibt je Item ab) – Gegenprobe
   0.65.284 rot. s266 (≤ 2,5 Neuaufbauten/s) und s264 (kein Bild > 16 ms) – Gegenprobe 0.65.284 rot (5,7/s bzw. 71,7 ms).
 NOCH OFFEN in SN-TR-2 (nicht in dieser Version):
-- S6 (~14 s statt < 5 s) und S8: Verdacht, zu messen – im Protokoll 15:35–15:36 lief der Sniper-Ruhemodus (SN-RUHE1, Entscheid des
   Nutzers: Ziele ohne Treffer seit 10 Min. höchstens alle 30 s). S6 rechnet den Ø Abstand ALLER Suchen + Suchdauer; Pausen und der
   Ruhemodus ziehen den Wert hoch. FRAGE: Soll S6/S8 im Ruhemodus nur die "warmen" Ziele bewerten (Vorschlag: ja, kalte Ziele mit
   eigener Grenze 30 s + Suchdauer), oder soll die Abnahme den Ruhemodus ausschalten?

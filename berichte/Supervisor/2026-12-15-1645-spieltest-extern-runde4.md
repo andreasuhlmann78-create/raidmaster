@@ -2,7 +2,6 @@
 
 Stand 15.12.2026 16:45 · externer Prüfer · Orgrimmar, Auktionshaus. Alles, was seit gestern Abend neu ist, plus der Rest aus Runde 3.
 
-**Freigabe des Nutzers (14.12. 20:22 und 15.12. 16:41):** Du machst **alle Käufe selbst** – kaufen, verkaufen, einstellen, Post, ausnahmsweise herumlaufen (Bank, Briefkasten). Jeder Kauf-Schritt wird wirklich gekauft und danach Chat + Buchhaltung + Gold geprüft.
 **Bitte:** kleine Beträge (je Kauf möglichst unter 1g, zusammen etwa 10g), keine Addon-Dateien ändern, Bilder ohne Namen.
 **Sniper:** mehrere Ziele sind wieder erlaubt (Fehler «fremde Angebote» ist seit 0.65.706 behoben – genau das testen wir in Teil B).
 

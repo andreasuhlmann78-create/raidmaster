@@ -13,7 +13,6 @@ NEU (H11): im Materialblock immer die Zeile "Materialien 88s43 − Gebühren 4s4
 NEU (H2): "Entzaubern: Gewinn x (±n %)" und "Beim Händler: Gewinn x (±n %)" (Tooltip.lua Z. 701–703); Prozent vom Kaufpreis, Rundung wie Einkaufstabelle
  (TT.PctSuffix Z. 1566–1570: math.floor(g / Preis × 100 + 0,5), vorher abgerundet – gilt damit auch für die Gewinn-Zeile aus 685).
 FRAGE AN DEN NUTZER (Gold-Wert, nichts geändert): Entscheid 05:35 (K1) sagt "Stufenbänder mit weniger als 10 Entzauberungen mit dem Standard-Durchschnittswert rechnen".
- Der ältere Entscheid MR1-V (16:28) rechnet ungemessene Gruppen mit dem Faktor aus deinen Ergebnissen hoch (heute ×1,09, höchstens ×1,10) – auch "lohnt bis" ist damit
  bis 10 % höher als mit der reinen Tabelle. Soll unter 10 Messungen (a) die reine Tabelle gelten (Faktor weg, Wert/lohnt bis heute −8 %) oder (b) die Hochrechnung bleiben
  (wie jetzt, mit der neuen Zeile sichtbar)?
 Tests: neu s711 (Bild-Zahlen: brutto 88s43, 84s01, × 1,10 -> 92s41, Zeile im Block, Kopf "Entzaubern: Gewinn −7s77 (−8 %)") PASS 10/10, Gegenprobe 700 FAIL 2;

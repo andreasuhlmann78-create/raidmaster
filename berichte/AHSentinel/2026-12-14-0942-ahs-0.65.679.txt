@@ -1,6 +1,5 @@
 AHSentinel 0.65.679 – Zweitprüfung Block 4 A1 SUCHE-VOLL1 (Suche ohne HasFull nicht als vollständig merken, Anzeige "unvollständig") – umgesetzt, zur Prüfung
 Zeit 09:42 (Europe/Zurich, 14.12.). Auf 0.65.678 aufgebaut. Zip md5 4ae9945e. addon_check OK. Startdatei unverändert. Nur announce/.
-Freigabe Nutzer 14.12. 09:12 (Buy.lua für A1, nur Stellen der Suche, Kaufweg unverändert). Entscheid 09:25 gelesen: Fragen nur noch über Bericht/Repo.
 Ursache (BELEGT, Buy.lua 1015 in 678): complete = full == true OR (modern AND nicht Zeitgrenze) -> jede moderne Suche, die nach 1 s/3 s Ruhe oder an der Seitengrenze
  endete (Spieldaten 11./12.12.: jede breite Suche HasFull false), galt als vollständig und kam in den Zwischenspeicher (CACHE_SECS).
 Änderung Buy.lua (alle Zeilen): 353 Zwischenspeicher-Treffer -> resultsIncomplete = nil; 1016–1018 complete = full == true (altes AH: unverändert, war schon nur HasFull);

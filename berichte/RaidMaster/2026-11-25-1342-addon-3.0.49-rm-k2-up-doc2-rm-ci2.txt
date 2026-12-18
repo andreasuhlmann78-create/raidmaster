@@ -28,9 +28,6 @@ RM-K2 – Ursache BELEGT (nicht a–d aus dem Auftrag, sondern zwei Fehler in me
  Grenze bleibt: öffnet der Spieler das Charakterfenster NACH RaidMaster, bleibt RaidMaster liegen (kein Eingriff in Blizzard-Code).
  Abnahme im Spiel: /reload, Charakterfenster (C) öffnen, dann /rm -> kein Überlappen; /rm testroutine k mit offenem Charakterfenster -> T156 OK.
 
-UP-DOC2 (Entscheid 25.11. 11:39): LIESMICH.txt/README_EN.txt: neuer Installationsschritt 5 "Addons automatisch aktuell halten (empfohlen für
- Offiziere …): Addons-automatisch-an.bat doppelklicken, Uploader neu starten"; der Satz "Nur für die eigenen Test-Rechner – Offiziere lassen es
- aus" ersetzt durch die Empfehlung. Standard bleibt AUS (nichts am Code geändert). Auch die Anleitung im Spiel (Seite "Anleitung", Schritt
  "Uploader starten") hat den Tipp jetzt – in allen 11 Sprachen.
  Für das Discord-Projekt (bitte weitergeben): RaidMasterBot/ANLEITUNG.md Abschnitt Uploader (Schritte 1–4) und die /uploader-Nachricht
  (D-UPCFG1) brauchen denselben Hinweis: "Addons-automatisch-an.bat im Ordner doppelklicken, Uploader neu starten".

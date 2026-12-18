@@ -36,7 +36,6 @@ NACHTRAG 12:45 – BELEG AM LAPTOP
 - 12:39 Ortszeit gestartet: "RaidMaster-Uploader 2.3.2 · Ordner …\RaidMasterUploader · PID 22456" – startet normal
   (die alte Sperre war zu diesem Zeitpunkt älter als 90 s), Abgleich "dieser Rechner aktuell", Hochgeladen 46 KB,
   "Prüfung: zuletzt geliefert 13.11. 09:38 (13 Dateien) · Repo 89,9 MB". _sync.lock erneuert mit PID 22456.
-- Es lief 2.3.2 statt 2.3.4: Der Nutzer hatte um 12:38 die ZIP aus /uploader (Bot) über die eben eingespielte 2.3.4
   entpackt – der Bot verteilt noch RaidMasterUploader 2.3.2 (gleiche Grösse wie die ZIP von 11:01).
   HINWEIS FÜR DISCORD: Bot-Selbst-Update hat download/RaidMasterUploader.zip (2.3.4, Commit 94a08ec) noch nicht
   übernommen; /uploader liefert eine alte Fassung. Bitte im Discord-Projekt prüfen.

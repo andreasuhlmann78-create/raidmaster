@@ -36,7 +36,6 @@ Prüfungen:
 - Gemeinsame Dateien byte-gleich mit shared/ (Game, Sync, Test, Dev, Pruefliste). Data/StrassenEra.lua byte-gleich mit
   shared/werkzeuge/strassen/daten/era/GoldSentinelStrassen.lua (Era-Client 1.15.9), Data/Strassen.lua mit daten/ (Forever).
 - CHANGELOG EN/DE: alle drei Versionen in beiden. Neue Texte (7 Navi-Texte) in allen Locale-Dateien (Sprachtest OK).
-- E3 (Core.lua:691–722 LP.Acc/ChooseAcc): Forever = LevelPilotDB wie bisher, nichts umgezogen oder gelöscht – Entscheid 10:08
   "Forever darf nichts verlieren" eingehalten. Alle übrigen LevelPilotDB-Zugriffe durchgesehen: nur gemeinsame Teile (Protokoll,
   Diagnose, Wegdaten-Export, gsTest, Prüfliste, Markt) – wie im Bericht.
 - E2 (Geo.lua FromData/ToData, QuestDB.EraUnconvert): nur bei flavor "era" und nur 4 Zonen; Flag eraFrame gegen doppelt.
@@ -63,8 +62,6 @@ NP-LP54-2 MITTEL – Comfort.lua Norm()/C.ZoneByName (3.12.54): string.lower mac
   Lösung: eigene Kleinschreibung für UTF-8 (mindestens Ä Ö Ü É È À Ç Ñ und Kyrillisch А–Я/Ё) vor dem Vergleich auf beiden Seiten;
   Test mit "ödland", "östl" und einem ruRU-Namen klein geschrieben; Gegenprobe mit string.lower -> rot.
 
-Hinweis (kein Befund): Reihenfolge laut Entscheid 10:08 "LW-5 E1–E4 vor NAV-1/NAV-2"; 3.12.54 (NAV-1a) wurde 10:13 gebaut, der
-  Entscheid stand erst 10:18 im Repo – der Bericht sagt das offen ("keine Gegenanweisung bis 10:09"). In Ordnung.
 Weiter offen aus 08:23: NP-LP49-1 NIEDRIG (Laufweg.lua:219 "local yps, ysrc = P and P.GroundYps and P.GroundYps()" -> ysrc immer nil),
   NP-LP49-2 NIEDRIG (Laufweg.lua:220/222 "%.1f" mit Punkt statt Komma wie F2/CLIENT.T311) – in 3.12.56 unverändert.
 

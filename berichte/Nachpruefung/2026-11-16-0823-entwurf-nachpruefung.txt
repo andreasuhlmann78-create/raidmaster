@@ -107,7 +107,6 @@ auftraege/RaidMaster/offen-raidmaster.txt – anhängen:
   GuildSentinelDB -> frühere apps/ban bleiben im Text (WoW schreibt das nicht, nur theoretisch); 5000-fach verschachtelt ->
   RecursionError statt FilterError -> dann geht gar keine Datei mehr hoch. Lösung: Doppel -> FilterError; in daten.py beim
   Filtern auch RecursionError/Exception wie FilterError (nur GuildSentinel.lua weglassen). Tests dazu mit Gegenprobe.
-  Frage an den Nutzer (Bericht 07:18): alte Stände tage/ bereinigen? Abgleich sync.py auch filtern?
 
 =====================================================================================================================
 4. STAND / LOG (Vorschlag)

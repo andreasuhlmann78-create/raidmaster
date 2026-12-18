@@ -36,7 +36,6 @@ Behebung:
   Nachbau), Ergebnis gleich wie am Stück, Beitritt und Beförderung im Verlauf, kein Flackern während der Portionen, Vormerken,
   Verwerfen, unter 100 am Stück, Zwischenspeicher.
 
-C) TITELLEISTE OBEN RECHTS (Befund Nutzer 13:46)
 - Schliessen: flacher Knopf 24×24 mit grauem "X", beim Darüberfahren weiss auf dunkelrot (statt rot-goldenem UIPanelCloseButton).
 - Unterstützen: kleines Münz-Symbol (16 px, 55 % deckend, beim Darüberfahren voll) mit Tooltip "Addon unterstützen" + Erklärung,
   öffnet wie bisher nur auf Klick das Fenster (statt grauem Knopf). /gs spenden und Optionen > Allgemein > Weitere bleiben.
@@ -45,7 +44,6 @@ C) TITELLEISTE OBEN RECHTS (Befund Nutzer 13:46)
   eine Mittellinie, Abstand ≥ 6/12, flache Knöpfe, nichts überlappt – Nachbau: "Höhe 24/24, Mitte gleich, Abstand 8/16, flach true".
   Das Aussehen bitte am Bild bestätigen (Prüflisten-Punkt OPT).
 
-D) SPIELER OHNE TESTBEFEHLE (Hinweis 11:15) – Liste und Prüfung
 1. Spieler-Funktionen und ihr normaler Weg:
    - Fenster: Minimap-Knopf Linksklick, /gs; Minimap Rechtsklick = Werbung vorbereiten.
    - 13 Seiten über die Navigation links (Übersicht, Mitglieder, Gruppensuche, Termine, Meine Woche, Brett, Berufe, Fortschritt,

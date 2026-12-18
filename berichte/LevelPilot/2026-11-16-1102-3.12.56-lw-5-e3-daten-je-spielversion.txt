@@ -2,7 +2,6 @@ BERICHT LevelPilot 3.12.56 – LW-5 E3 Daten je Spielversion (Classic Era getren
 Projekt: LevelPilot · Datum: 16.11.2026 11:02 (aus date) · Version: 3.12.56 · umgesetzt, zur Prüfung
 Classic Era: vorbereitet, im Era-Client noch NICHT im Spiel geprüft (Verdacht, zu messen).
 
-Bezug: ENTSCHEID LW-5 (Nutzer 10:08: E1–E4 bauen), Interface Era 11509 (Nutzer 10:43).
 
 1. E3 – GESAMMELTE DATEN JE SPIELVERSION
    Core.lua: LP.IsEraClient() (GoldSentinelGame.flavor == "era"), LP.ChooseAcc(root, era), LP.Acc().

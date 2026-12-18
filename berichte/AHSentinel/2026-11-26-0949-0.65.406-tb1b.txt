@@ -30,7 +30,6 @@ FULL 0.65.405 (Kopie, allein): 355/67, neu rot keine, neu grün keine.
    Test T1036 PASS (synthetische Daten wie beim Nutzer: vorher 957 638 inkl. Doppel, nachher 604 977; Verlauf, Einstand 3/170/5, Fluss −8/7/1, Buchungen,
    Sicherung, Lager, zweiter Lauf 0).
 3) AHS-TB1 Messzeile: Diagnose "GOLD-LOGOUT · GetMoney beim Ausloggen <Wert> · letzter echter Stand <Wert>".
-4) T459 (Entscheid 09:02): M2 (alte Signatur ohne Kopie) und M3 (C-Grenzen ohne Teiltexte, T1035) eingebaut; st.sigs/sold/ladder 2 919 Zeilen alt = neu.
    T459 Scan 2 im Nachbau 15 929 -> 15 519 KB angelegt. T459 im Spiel jetzt mit zwei Werten: Abfall (≤ 30 MB Scan 1 / ≤ 10 MB ab Scan 2) und bleibender
    Zuwachs (≤ 512 KB ab Scan 3, Scan 2 nur HINWEIS), Testhilfe collectgarbage("collect") vor und nach dem Scan (beschriftet).
 Nachbau 0.65.406: s42, s43, s6_chars_a/b, s341 PASS. FULL 0.65.406 folgt.

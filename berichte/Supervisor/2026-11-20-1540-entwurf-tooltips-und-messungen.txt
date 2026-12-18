@@ -1,5 +1,4 @@
 STAND 21.11. 09:20: T1–T3 (+ Preisverlauf) als AUFTRAG TOOLTIP 09:20 an AHS übertragen; für die Prüf-Sitzung bis auf Weiteres erledigt. T4, M5, M6 bleiben Entwurf.
-ENTWURF – NOCH NICHT AN AHS (Nutzer 15:04 "noch nicht posten, wir sind noch nicht fertig"). Wird erst nach dem Check (pruef-ablauf E-Regel
 20.11. 14:05) in EINEM Stück in auftraege/AHSentinel/ übertragen.
 
 T1 Erklär-Tooltips für fremde Spieler: kurz, konkrete Zahlen, kein Theorie-Text. Hauptzeile nur Ergebnis; Rechnung erst beim Darüberfahren
@@ -24,12 +23,10 @@ M5 Absatz Staub: gemessen ~1'330/Tag (Faktor 0,56, 5× unplausibel). Nutzer: "ic
    Messung: 1 Std. alle 15 Min. scannen; Plausibilitätsgrenze prüfen.
 M6 Marktgrösse: je Vollscan Zahl der verschiedenen Verkäufer (nur Anzahl, keine Namen speichern) + Auktionen je Scan als Trend.
    Kein /who-Zählen.
-M1 herabgestuft (Nutzer 15:21): 200 Staub ≈ 3 % von ~5'900 im AH – bewegt den Markt kaum; nur Hinweis Markttiefe beim Verkauf.
 
 V1 VERKAUFSPREIS (Nutzer 21.11. 08:23/08:26) – ersetzt im Entwurf A2/A3/A4 (Bestätigungen) des Verkaufsschutzes:
    - Vorschlag automatisch = günstigstes fremdes Angebot minus 1c.
    - Liegen zum günstigsten Preis nur 1–5 STÜCK: diese Stufe überspringen, nächstgünstigen Preis nehmen (minus 1c).
-   - Ausnahme sehr günstige Items: gleicher Preis statt 1c darunter. Grenze "sehr günstig": günstigstes Angebot unter 20c (Nutzer 08:28).
    - "Nie bevormunden": keine Sperre, keine Bestätigung. Hinweise ("Jetzt nicht verkaufen – besser um 15 Uhr") bleiben als Vorschlag.
    - Setzt der Spieler selbst einen Preis tiefer als die anderen Angebote: SEHR DEUTLICHER Hinweis als Schlachtzugswarnung, ein Satz,
      z. B. "Stopp – tiefer als alle anderen Angebote!" – einstellen bleibt möglich.

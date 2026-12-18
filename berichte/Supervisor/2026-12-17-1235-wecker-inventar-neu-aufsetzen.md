@@ -1,6 +1,5 @@
 # Wecker-Inventar – neu aufsetzen am PC (Supervisor, 17.12.2026)
 
-Anlass: Nutzer 17.12. 12:33 – alle Routinen/Wecker auf dem Laptop sofort aus, heute Abend am PC neu, Projekte neu mit dem PC verbinden.
 
 ## Ausgeschaltet (nicht gelöscht, Verlauf bleibt)
 | Name | Takt | Rechner | Zweck |

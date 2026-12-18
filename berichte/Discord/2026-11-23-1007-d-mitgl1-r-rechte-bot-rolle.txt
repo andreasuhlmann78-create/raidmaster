@@ -1,5 +1,4 @@
 BERICHT DISCORD – D-MITGL1-R: Rechte und Lage der Bot-Rolle gelesen (Discord-Oberfläche, Konto des Eigentümers) – nichts geändert
-Zeit: 23.11.2026 10:07 (aus date). Nutzer hat sich 10:01 im eingebauten Browser angemeldet und 10:07 die Seite der Bot-Rolle geöffnet.
 
 1. ROLLENREIHENFOLGE (Servereinstellungen -> Rollen, oben nach unten, 10 Rollen), gelesen 10:04 und 10:07, unverändert:
    Offizier · Raidleitung · Raider · Gast · Krieger · DISBOARD.org · Server Booster · Mitglied · Raidmaster tool · Hexenmeister
@@ -22,7 +21,6 @@ A. Rang ist das eigentliche Problem: Mit Administrator gelten Kanal-Rechte für 
    Text meiner Warnung ("kann nicht stummschalten oder verschieben") ungenau; richtig wäre "kann diese Rollen nicht vergeben".
    Vorschlag 1.5.190: Warntext auf Rollen-Vergabe umstellen (nach Messung).
 B. "Nachrichten anpinnen" ist bei Discord inzwischen ein EIGENES Recht (Schalter getrennt von "Nachrichten verwalten"). 1.5.189 gibt
-   Raidleitung/Offizier in den Mitglieder-Kanälen nur "Nachrichten verwalten" -> Anheften (Wunsch 09:18 "verwalten/anheften") evtl.
    nicht erlaubt. Verdacht, zu messen (Anheften als Offizier in #mitglieder-chat versuchen). discord.py 2.7.1 kennt pin_messages; auf
    dem Server ist die Version unbekannt (requirements: >=2.5) -> nur mit hasattr-Schutz ergänzen.
 

@@ -2,7 +2,6 @@ AHSentinel 0.65.693 – Montagsprogramm g) Teil 2: FARM (FARM-AFK1 + FARM-EP1) �
 Zeit 14:10 (Europe/Zurich, 14.12.). Auf 0.65.692 aufgebaut. Zip md5 d6d59d94. addon_check OK. Startdatei unverändert. Nur announce/.
 Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua: KEINE Zeile geändert. Datei-Abgleich gegen 692: AHAnalyzerPro (Version), Books (1 Zahl),
  Diag (1 Art), FarmSession, UI_FarmLive, Locale + 9, CHANGELOG EN/DE, toc.
-FARM-AFK1 (Entscheid Nutzer 08.12. 16:49 "5 Minuten AFK … gehört dazu"):
  - FarmSession FS.IDLE_S 300 -> 1800 und BK.FARM_IDLE_S 300 -> 1800: jede Pause bis 30 Min. zählt voll (Sitzung, "Farmen je Gebiet", Gold/Std der Leiste – gleiche Regel).
  - Neu FS.PAUSE_END_S 1800: mehr als 30 Min. ohne jede Aktivität (ohne Kampf) -> alte Sitzung endet beim LETZTEN Ereignis (t1 = last, Grund "Pause > 30 Min."),
    die Pause zählt nicht; die neue Aktivität startet eine neue Sitzung (nur wenn Automatik an, nicht rastend, AH zu). Übrige Enden unverändert.

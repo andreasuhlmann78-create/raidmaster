@@ -43,7 +43,6 @@ Stand zu offen-levelpilot.txt (Ingametest 10:10, HOCH 1/2):
   nur noch "/lp protokoll speicher" bzw. "/lp log mem" mit Hinweis vorher). Projekt bittet um ENTSCHEID (bestätigen/ablehnen).
   Einschätzung: sachlich richtig – UpdateAddOnMemoryUsage ist eine C-Funktion und nicht teilbar, "in Portionen bauen" geht für
   diesen Teil nicht. Bitte vom Supervisor/Nutzer entscheiden.
-- T275 nach Entscheid 10:25 (je Lauf eine Spielversion im Wechsel): UMGESETZT laut Bericht und Test (Nachbau 12,7 ms).
 - T129/T136 (Speicherbereinigung als Ursache): neue Zeile "Bilder über 40 ms, in denen der Speicher fiel" + T349 – wartet auf Ingametest.
 - Zusätzlich gefunden und behoben: (3a) Aufträge während der Testpause wurden verworfen -> jetzt zurückgestellt (Perf.lua:284–305,
   317–319, 344–345; Flush TestRoutine.lua:9666, 9864), T356. (3b) Waffenfertigkeit über LP.API.ItemInfo statt globalem GetItemInfo
@@ -93,7 +92,6 @@ T307d/e (Lage, Zeit ≤ 16 ms).
 - addon_check auf download/RaidMaster-3.0.40.zip und auf dem Ordner RaidMaster/: OK, 0 FEHLER.
 - Diff: persönliche Optionen (Minimap, Item-Tooltip, Erstkill, Marktdaten, Befehlsliste, Unterstützen, Screenshot) access "leader" ->
   "all" (Options.lua:126–156), /rm optionen (Commands.lua:63–65), Seite im Einstellungsfenster des Spiels (Options.lua:851–879; Anmeldung :879,
-  mit pcall, Settings-API zuerst, sonst InterfaceOptions). Passt zum Entscheid 11:10. Kein Befund.
 - Bank-Charakter bleibt "leaderbank" – gewollt (Gildenbank).
 IM CLIENT PRÜFEN: Mitglied ohne Offiziersrang sieht Allgemein mit den 7 Optionen; Knopf im Spiel-Einstellungsfenster (HideUIPanel
 auf SettingsPanel) ohne Taint/"Aktion blockiert", auch direkt nach einem Kampf.

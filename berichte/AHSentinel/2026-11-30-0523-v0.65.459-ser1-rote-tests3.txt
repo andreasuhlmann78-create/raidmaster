@@ -16,7 +16,6 @@ SN-SCHUTZ: berührt NEIN – Sniper.lua, UI_Sniper.lua, Watcher.lua unverändert
      (FULL 0.65.458 mit neuem Nachbau: 435/21, keine neue Rot-Stelle).
    - s47: Einzahlung in Forever aus dem Händlerpreis (Regel 9.11., Friedensblume 24 Std. 6c) -> bei 5s 1 % statt angenommener 20 %; Test rechnet
      den Preis jetzt aus der Einzahlung (25 %) und prüft genau die Zeile "Einstellgebühr … = 25 % vom Preis".
-   - s65: W2-E (Entscheid 23.11. 07:41): Gebühr 2s10 = 105 % vom Preis -> erst der zweite Klick stellt ein; Test prüft die Rückfrage und klickt zweimal.
    - s31: QuickSell unter dem Einkaufspreis -> Warnschutz WS1 stellt nicht ein (mit Grund) – im Test geprüft, danach Warnschutz aus wie s47/s65.
    - s77: TT3/G4 (T.history) und P8 (Befund 21.11. 14:55: Prüfung mit 0 Angeboten -> kein Preis, nie Marktwert ohne Prüfung).
    - s10: SN-SCAN1 (c): nicht angeklickte Preisprüfungen warten im Sniper-Ruhemodus QUIET_WAIT 60 s, dann je QUIET_GAP 30 s (gemessen: 3 Prüfungen

@@ -1,4 +1,3 @@
-AHSentinel 0.65.535 – AHS-GEHIRN-LEDGER L1, Messweg "Zähler im Addon" (Entscheid Nutzer 03.12. 16:03) + Kommentar DepositIsEstimate (angenommen 17:08)
 – umgesetzt, zur Prüfung
 Zeit 18:20 (Europe/Zurich, 03.12.).
 Projekt-Sitzung AHSentinel
@@ -20,7 +19,6 @@ DIFF Vollscan.lua (0.65.534 -> 0.65.535), vollständig:
     1873c1873,1898
     < function VS:VglDiag(items, now)
     ---
-    > -- AHS-GEHIRN-LEDGER L1 (Entscheid Nutzer 03.12. 16:03, Messweg "Zähler im Addon"): je Scan-Paar und Item die Zahlen der VGL-DIAG-Zeile verdichtet
     > -- speichern (db.fullScan.vglCount[itemID]) - KEINE Preise, keine Auktionslisten, kein Verlauf einer AHledger-Tabelle. Summen über alle Paare
     > -- (p Paare, m Minuten, g weg, k davon kurz, s verkauft nach AHledger-Regel, n neu, r umgestellt - alles Stück, q Stück vorher) und die letzten
     > -- VGL_RING Paare einzeln ({ Zeit, Minuten, g, k, s, n, q }, für Streuung/Filter nach Abstand); ältere Paare stecken nur noch in den Summen.
