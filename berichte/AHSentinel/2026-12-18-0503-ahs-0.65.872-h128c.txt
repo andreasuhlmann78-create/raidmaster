@@ -1,0 +1,22 @@
+AHSentinel 0.65.872 – H128 (c) RÜCKBUCHUNG 4 LEINENGÜRTEL + LAGERORT (ENTSCHEID NUTZER 18.12. 04:32) – umgesetzt, zur Prüfung
+Zeit 05:03 (Europe/Zurich, 2026-12-18). Auf 0.65.871 aufgebaut. Zip md5 fca7bea7. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 871: Books.lua, Tooltip.lua, AHAnalyzerPro.lua (Befehl + Version), 10 Locale-Dateien (8 Texte), toc, CHANGELOG EN/DE. Kaufweg unverändert.
+GELESEN: shared/wissen/buchhaltung.md (Umbuchung, nicht Abgang).
+UPLOAD 18.12. 04:48 (Spieler auf 871): Buchung own/fehlt Item 7026 q=4 cost=90 17.12. 19:47 weiter offen; Posten 18; Abbild Taschen 18, Bank 4 (bankTime 18.12. 04:48 frisch).
+ Hinweis: BK:UndoMissingArrived (Ende CorrectStock) hätte sie beim nächsten Abgleich vermutlich selbst zurückgenommen (22 vorhanden > 18 gebucht) – Verdacht; der
+ Abgleich lief im Upload nach dem Bankbesuch nicht mehr (Ausloggen innerhalb 30 s). Der Nutzer will die gezielte Korrektur – gebaut, ohne Doppelbuchung.
+ÄNDERUNG:
+ (1) Books.lua 1689–1754 BK:RepairH128c (einmalig beim Laden, 4682, VOR dem ersten Abgleich): sucht genau diese Buchung (eigene Figur, Item 7026, q 4, Zeitfenster
+     17.12. 19:47 ± 1 Min.; keine Namen im Code). Schon zurückgenommen -> nichts buchen (db.repairH128c.skip). Sonst Put mit altem Einstand (EntryShare wie
+     UndoMissingArrived), e.undone/backWhy "H128c", Sicherung Posten vorher/nachher in db.repairH128c, Protokollzeile (RepairNote) "Fehlbestand zurückgebucht
+     (Entscheid Nutzer 18.12., H128 c)" mit Item, Stück, Einstand, "Lagerort Bank", Posten vorher->nachher, vorhanden laut Taschen/Bank, Buchungszeit; Diag BUCHHALTUNG.
+     Rückgängig: /ahs fehlbestand h128 zurück -> BK:RepairH128cUndo: Posten unverändert seit der Rückbuchung -> alter Stand genau zurück; sonst genau Stück/Einstand/
+     Anteile ab. /ahs fehlbestand h128 = Stand.
+ (2) Lagerorte: der Posten der Buchhaltung hat keinen Ort (war schon so) – Umlagern Taschen <-> Bank bucht nichts; seit 866 liest die Bank Einlagern in Banktaschen neu,
+     Fehlbestand nur mit frischem Abbild (H128 b bleibt). Neu: BK:StockPlaces (Books 1757) und Tooltip-Zeile "Lagerort: Taschen n · Bank m" unter "Einstand je Stück
+     (dein Lager)" (Tooltip 318), nur wenn etwas auf der Bank liegt.
+ CHANGELOG 872 berichtigt den Satz aus 871 (Selbsttests schrieben nie in die AH-Tabelle, H133).
+TESTS: s872_h128c_rueckbuchung ((1) 18->22, Einstand +90, Protokoll "Lagerort Bank", zweiter Lauf 0, zurück -> 18/417 genau, schon zurückgenommen -> nichts doppelt;
+ (2) 4 in die Bank -> Taschen 0 · Bank 4, Posten/Einstand gleich; 2 zurück -> 2 · 2; /reload ohne Bank -> kein Fehlbestand): 872 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12),
+ Gegenprobe 871 FAIL. Tooltip-/Buchhaltungs-/Bank-/Fehlbestand-Szenarien + s42_testroutine_auto: 83/83 PASS.
+NÄCHSTE: H106 (Entzauber-Schnäppchen ohne %-Grenze, ohne Budget-Knopf), dann H130 Rest nach Upload (SNIPER-CHAT), H131.
