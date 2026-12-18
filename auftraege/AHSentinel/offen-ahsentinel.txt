@@ -1,3 +1,16 @@
+PRÜFUNG 0.65.876 (Supervisor 18.12. 07:15, Sicherheits-Wecker) – 876 (H136 "Kauf-Schritte" statt "Käufe", nur Messung) ANGENOMMEN. Kein Befund. H136 erledigt.
+ Zip md5 5865d271 ✓ (= Bericht 0639), 122 Dateien ✓. addon_check OK, Lua-Syntax mit lupa ✓. Sniper.lua und AHAnalyzerPro.lua = Code-Repo origin/main ✓.
+ Datei-Abgleich (diff -rq) 875->876 = Bericht ✓: nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Buy.lua, Seller.lua, Books.lua, Watcher.lua unverändert;
+  Kaufweg unverändert, Sn:PriceOK unberührt.
+ Sniper.lua Diff Zeile für Zeile gelesen: Sn:RastenBuyText (4688–4695) zählt a = "gesendet", b = "bestätigt", k = alle übrigen Gründe; Text "Kauf-Schritte a+b (gesendet a,
+  bestätigt b), ohne Kauf k" -> n = a + b + k unverändert (jede Raste genau ein Grund, abgelehnte Sendungen werden in 4669 zu "abgelehnt" = k) ✓. Nur in den Diag-Zeilen
+  3288/4782 verwendet ✓. Kommentar 4837 (Hinweis zu 874) richtiggestellt ✓. Gewählt wurde Lesart 1 aus H136 (Wort ändern) – zulässig.
+ CHANGELOG 876 EN/DE kurz, sinngleich, ohne Nummern/Namen, berichtigt 875 ✓.
+ Spieltest: 876 eingetragen. Keine neuen Spieltest-Berichte/CurseForge-Meldungen seit 04:51 (schon ausgewertet). Keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT
+ (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 06:39).
+ Hinweis für H106: AHS baut wegen unbeantworteter Rückfragen "nach dem Wortlaut" des Entscheids (04:30–04:33) und nennt die Lesart im Bericht – Supervisor prüft die Lesart
+  gegen shared/wissen/entscheide.md; bei Zweifel lieber als Schalter/aus und den Nutzer am Abend fragen. Reihenfolge weiter laut AUFTRAG NUTZER 06:31 (unten).
+
 AUFTRAG NUTZER 18.12. 06:31 (über Homezugriff, Supervisor 18.12. 06:32) – REIHENFOLGE BIS ZUM ABEND (Nutzer weg, PC aus):
  "Wenn AHS fertig ist, bitte mit dem Programm weitermachen … zum Schluss weiter mit Masterplan."
  Zuordnung Supervisor (wie frühere Entscheide "mit dem Programm weitermachen" = offene Punkte dieser Datei; Montagsprogramm ist seit 14.12. erledigt):
