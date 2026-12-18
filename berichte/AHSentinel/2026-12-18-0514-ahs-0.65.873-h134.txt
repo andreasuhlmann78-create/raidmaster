@@ -1,0 +1,12 @@
+AHSentinel 0.65.873 – H134 GetItemCount MIT RÜCKFALL C_Item.GetItemCount – umgesetzt, zur Prüfung
+Zeit 05:14 (Europe/Zurich, 2026-12-18). Auf 0.65.872 aufgebaut. Zip md5 2f1a9423. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 872: AHAnalyzerPro.lua, Tooltip.lua, Ketten.lua, toc, CHANGELOG EN/DE. Kaufweg unverändert.
+ÄNDERUNG: AHAnalyzerPro.lua 130–135 A:ItemCountFn() = A:Global("GetItemCount") oder C_Item.GetItemCount (dieselbe Weiche wie Tooltip TT:BagCount 1380). Benutzt in:
+ - A:AuctionSize 4748 (Ware ohne gelernte Grösse: Taschenbestand; vorher in Forever have = 0 -> Stapel),
+ - TT:OwnsItem Tooltip 1546 (vorher in Forever immer false),
+ - Ke:Have Ketten 192 (GLEICHE ART, nicht im Befund: GetItemCount ohne Rückfall -> Taschenbestand der Zutaten in Forever immer 0; jetzt mit Weiche und pcall).
+ grep GetItemCount ohne Weiche sonst: Crafting.lua 195 hat schon C_Item zuerst; Books nur Kommentare.
+TESTS: s873_itemcount_rueckfall (GetItemCount = nil, C_Item.GetItemCount = 60: OwnsItem true, AuctionSize 60, Ke:Have 60): 873 PASS (mit/ohne UI_REAL, 12 Sprachen 12/12),
+ Gegenprobe 872 FAIL 3 (false / 20 / 0). Verkaufen-/Einstellen-/Tooltip-/Buchhaltungs-/Ketten-Satz 152 Szenarien: 151 PASS + s444_ttrez3_index_ohne_tafel in der Liste rot,
+ allein auf 873 und 872 PASS (Liste teilt einen Testordner – Wechselwirkung des Nachbaus, nicht 873).
+OFFEN: H122 (d) – Bericht 2026-12-18-0509 "so nicht baubar" (PlaceBid HasRestrictions), Vorschläge V1–V3, Frage an Nutzer (Sperre 0,3 s weg?). Weiter: H106.
