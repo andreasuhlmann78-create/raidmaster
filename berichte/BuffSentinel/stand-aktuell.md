@@ -21,7 +21,6 @@ Nichts angefangen. Kein halbfertiger Stand, alles auf origin/main.
 - Dörfer: Freiwindposten, Wegekreuz, Rasthaus Hammerfall, Upload.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 17.12. 12:33/12:35 (vom Supervisor): Laptop-Wecker aus, weiterarbeiten bis zum Wechsel an den Nachfolger am PC.
 
 ## Übergabe an den Nachfolger am PC
 - Version 0.9.114 in announce/. In Arbeit: nichts. Nächster Handgriff: offen-buffsentinel.txt + Daten-Repo prüfen (Schritte oben).

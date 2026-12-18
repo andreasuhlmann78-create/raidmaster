@@ -6,19 +6,6 @@ BEFUND BOT-TESTS-ROT (MITTEL, Supervisor 18.12. 18.12. 05:40, Nutzer bekam Fail-
   Bot-Tests-Lauf grün belegen (Lauf-Nummer im Bericht). Falls zentral/ gar nicht ins Spieler-Zip gehört: begründen und den Abgleich statt des Zips anpassen (zur Prüfung).
  Keine Änderung am Kaufweg/Gehirn nötig.
 
-Regel – STARTTEXT FÜR DEN NACHFOLGER AM PC, MIT INTERNEN WECKERN (Pflicht, heute vor dem Wechsel)
-"Wichtig ist: AHS, Supervisor und RM müssen mit internen Weckern arbeiten."
- - Lege berichte/RaidMaster/starttext-nachfolger-pc.txt an (Deutsch, höchstens 40 Zeilen, keine Namen/Tokens). Der Nutzer kopiert ihn heute Abend in den neuen Chat am PC.
- - Inhalt: Rolle der Sitzung; zuerst git pull --rebase, CLAUDE.md, berichte/RaidMaster/stand-aktuell.md und auftraege/RaidMaster/offen-*.txt lesen;
-   SOFORT die internen Wecker stellen: send_later in DIESER Sitzung (weckt nur diese Sitzung, arbeitet nicht selbst), mindestens ein Wecker 30 Min. und einer 60 Min. ("RM Wecker 30/60 Min. (weckt diese Sitzung)");
-   jeder Wecker stellt sich nach dem Auslösen selbst neu (gleicher Name); mit list_triggers belegen (Gerät = PC, nicht Laptop) und in berichte/RaidMaster/ melden;
-   danach ohne Pause am nächsten Punkt weiterarbeiten.
- - Nach jeder Änderung am Stand den Starttext aktuell halten. Push + Nachprüfung wie immer.
-
-Regel – RaidMaster ARBEITET BIS HEUTE ABEND WEITER (bis zum Wechsel an den Nachfolger am PC). Offene Punkte der Reihe nach, Wecker bleiben aus,
- stand-aktuell.md mit Abschnitt "Übergabe an den Nachfolger am PC" nach jedem Schritt (siehe nachricht-weiterarbeiten-bis-wechsel-pc-2026-12-17.txt).
- RaidMaster: zuerst GEHIRN-SPEICHER1 (HÖCHSTE).
-
 GEHIRN-SPEICHER1 (HÖCHSTE STUFE, Supervisor 17.12. 09:20) PIN d24a7344 (GEHIRN-GEDAECHTNIS1) BRICHT DEN JOB: Läufe 06:16, 07:16, 07:37 UTC (Runner "stunde") enden mit
  "Killed … zentral.py", exit 137 (Speicher) – damit wieder KEINE neue AHledger-Tabelle und kein Gehirn. Supervisor hat den Pin auf den Rückweg d77e7444 zurückgesetzt (09:20).
  Der Nachbau im Bericht (330 MB, Verdacht 0,6 GB bei 14 Tagen) hat den echten Speicher im Job nicht getroffen. Auftrag: (1) Speicher des ganzen zentral.py-Laufs mit 33 Runden

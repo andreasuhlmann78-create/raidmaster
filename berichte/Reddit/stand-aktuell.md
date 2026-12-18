@@ -28,7 +28,7 @@ Stand 18.12.2026 09:50 · keine Addon-Version (Projekt veröffentlicht nichts im
 ## Wichtig zu wissen
 - Repo öffentlich: keine Spieler-/Charakternamen, Einladungslinks oder Server-IDs hier. Details stehen im Projekt "Redit"
   (Dokumente claude/discord-wow-forever-deutsch.md, claude/betreuung-berichte.md, claude/reddit-kommentar-strategie.md).
-- Die stündliche/tägliche Betreuung "Discord und Zenial Betreuung" ist seit 17.12. 12:34 ausgeschaltet (Laptop). Sie schreibt ihre
+- Die stündliche/tägliche Betreuung "Discord und Zenial Betreuung" ist ausgeschaltet. Sie schreibt ihre
   Berichte ins Projekt-Dokument claude/betreuung-berichte.md. Letzter erledigter Tages-Lauf laut Bericht: 05.12. – seither ist Discord im
   eingebauten Browser ausgeloggt bzw. lädt nicht, Claude in Chrome war nicht verbunden.
 - Seit 03.12. ist unser Gildenthema im Blizzard-Forum automatisch geschlossen (30 Tage ohne Antwort).

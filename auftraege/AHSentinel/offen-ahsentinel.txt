@@ -486,24 +486,6 @@ PRÜFUNG 0.65.858 (Supervisor 17.12. 12:44, Wecker) – 858 (H121 Blizzard-Werte
  unverändert: AHledgerAPI speichern, DATEN-ARCHIV1-Ablage – bleiben WARTET AUF NUTZER), kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 12:32).
  Reihenfolge für AHS: laut BEFEHL 12:38 und Stand/Masterplan weiter; W4 Stufe (3) erst nach (2)/(3) der Prüf-Sitzung bzw. des Discord-Projekts.
 
-Regel – STARTTEXT FÜR DEN NACHFOLGER AM PC, MIT INTERNEN WECKERN (Pflicht, heute vor dem Wechsel)
-"Wichtig ist: AHS, Supervisor und RM müssen mit internen Weckern arbeiten."
- - Lege berichte/AHSentinel/starttext-nachfolger-pc.txt an (Deutsch, höchstens 40 Zeilen, keine Namen/Tokens). Der Nutzer kopiert ihn heute Abend in den neuen Chat am PC.
- - Inhalt: Rolle der Sitzung; zuerst git pull --rebase, CLAUDE.md, berichte/AHSentinel/stand-aktuell.md und auftraege/AHSentinel/offen-*.txt lesen;
-   SOFORT die internen Wecker stellen: send_later in DIESER Sitzung (weckt nur diese Sitzung, arbeitet nicht selbst), zwei Wecker 30 Min. und 60 Min. (wie bisher "AHS Wecker 30/60 Min. (weckt diese Sitzung)");
-   jeder Wecker stellt sich nach dem Auslösen selbst neu (gleicher Name); mit list_triggers belegen (Gerät = PC, nicht Laptop) und in berichte/AHSentinel/ melden;
-   danach ohne Pause am nächsten Punkt weiterarbeiten.
- - Nach jeder Änderung am Stand den Starttext aktuell halten. Push + Nachprüfung wie immer.
-
-Regel – AHSentinel ARBEITET BIS HEUTE ABEND WEITER (bis zum Wechsel an den Nachfolger am PC). Offene Punkte der Reihe nach, Wecker bleiben aus,
- stand-aktuell.md mit Abschnitt "Übergabe an den Nachfolger am PC" nach jedem Schritt (siehe nachricht-weiterarbeiten-bis-wechsel-pc-2026-12-17.txt).
-
-Regel – WEITERARBEITEN bis zum Wechsel an den Nachfolger am PC (siehe nachricht-weiterarbeiten-bis-wechsel-pc-2026-12-17.txt).
- Masterplan/offene Punkte weiter umsetzen, Wecker bleiben aus, stand-aktuell.md mit Abschnitt "Übergabe an den Nachfolger am PC" nach jedem Schritt.
-
-Regel – LAPTOP-WECKER AUS: siehe auftraege/AHSentinel/nachricht-laptop-wecker-aus-2026-12-17.txt. Deine beiden Wecker sind aus. Keine neuen stellen.
- Arbeit sauber abschliessen, stand-aktuell.md mit Abschnitt "Neu aufsetzen am PC" schreiben, dann auf den Neustart am PC heute Abend warten.
-
 PRÜFUNG 0.65.857 (Supervisor 17.12. 12:18, Sicherheits-Wecker) – 857 (W4-BAU Stufe (1), Auflagen A1–A6) ANGENOMMEN MIT BEFUND H121 (NIEDRIG, erst vor Stufe (3)).
  Kaufweg unverändert. Geprüft: Zip md5 857 389bf209 = Bericht 1147, 122 Dateien (856: 121). addon_check 857 OK (kein FEHLER, Lua-Syntax mit lupa). Kein Data_W4.lua im Zip ✓ (A6).
  cmp = Bericht: neu W4.lua (toc nach Fremd.lua), geändert Fremd.lua, Tooltip.lua, UI_MarketView.lua, Diag.lua ("W4" in NODEV_ORDER), Locale.lua + 9 Locale_*, AHAnalyzerPro.lua
@@ -526,7 +508,7 @@ PRÜFUNG 0.65.857 (Supervisor 17.12. 12:18, Sicherheits-Wecker) – 857 (W4-BAU 
  SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 11:48).
  Reihenfolge für AHS: neue Befunde/Upload (H85 Nachtrag) vor; H121 vor Stufe (3); sonst laut Stand/Masterplan.
 
-AUFTRAG NUTZER 17.12. 09:12: "Wenn nichts mehr zu tun – mit Masterplan." Sind alle ausführbaren Punkte erledigt (Rest wartet nur auf Upload oder Nutzer-Entscheid:
+REGEL REIHENFOLGE: Sind alle ausführbaren Punkte erledigt (Rest wartet nur auf Upload oder Nutzer-Entscheid:
  H106, AHledgerAPI speichern, DATEN-ARCHIV1-Ablage), dann ohne Pause am Masterplan weiter (auftraege/AHSentinel/masterplan-ahsentinel.txt), in dessen Reihenfolge und mit den
  Masterplan-Entscheiden 16.12. 04:38–04:42 (F2-LUECKE1 fertig, DATEN-ARCHIV1 Teil Addon, W4 erst Plan, "kleine KI" nicht bauen). Grosse neue Funktionen: zuerst Plan als
  Bericht, Supervisor gibt frei. Neue Befunde aus Prüfungen/Spieltest haben weiter Vorrang.

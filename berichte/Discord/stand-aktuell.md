@@ -36,7 +36,6 @@
 - 18.12. 05:18 (via Homezugriff/Supervisor): Forever-AH stündlich messen, Nutzungsrechte klären (Auftrag FOREVER-STUENDLICH).
 - 18.12. 05:05 "lösch die alten Daten" (ZIPs, erledigt durch Homezugriff).
 - 17.12. 20:33 alte ZIPs auf dem Server löschen (6,34 GB): "ja aber nicht mehr heute" -> frühestens 18.12.
-- 17.12. 12:33/12:35 (via Supervisor): Laptop-Wecker aus, Projekte am PC neu; weiterarbeiten bis zum Wechsel, stand-aktuell mit Übergabe.
 - 16.12. 04:39 (via Supervisor) "W4 ja"; 10.12. 16:14 Scan-Bitte an ein Mitglied (Kanal + PM); 08.12. 12:28 PREIS-DB1 E1 30 Tage Stundenwerte.
 - 07.12. 18:03 Interessent + Freunde beim Beitritt per Bot begrüssen (Bot 1.5.211, /begruessung-vip, Name nur im state).
 

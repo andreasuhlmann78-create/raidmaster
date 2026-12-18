@@ -192,6 +192,21 @@ Wer Anzeigen, Empfehlungen oder Meldungen baut, prüft oder beauftragt, liest vo
 Fragen "gibt es Funktion/Event X in WoW Forever, welche Signatur": Hated WoW MCP 0.10.1 in der eigenen Cloud-Sitzung nachschlagen,
 nicht raten. Anleitung und Regeln: `shared/wissen/nachschlagewerk-wow-api.md`. Kein Ersatz für addon_check.
 
+## Code-Regeln (Kurzfassung – Quelle bleibt die jeweilige Datei)
+
+Für jede Code-Änderung an einem GoldSentinel-Addon. Bei Widerspruch gilt die genannte Quelle.
+- Interface: .toc mit 16001 (WoW Forever) plus die übrigen Clients wie in der Vorlage (`shared/vorlage/README.md`); fehlt 16001 -> `addon_check` warnt.
+- Keine globalen Variablen ausser dem Addon-Namensraum und `<Name>DB`; alles andere `local` bzw. im Namensraum `ns` (`local ADDON, ns = ...`).
+- Nie eine Blizzard-Funktion ersetzen oder überschreiben (`UnitName = …`, `_G.X = …`): das taintet sie bis zum /reload (Vorlage `Core.lua`, `addon_check`).
+- API: unbekannte Funktionen im Nachschlagewerk prüfen (`shared/wissen/nachschlagewerk-wow-api.md`), nicht raten; je Funktion modern zuerst, alt als Rückfall (`API.lua`).
+- SavedVariables: `<Name>DB` mit Standardwerten und Migrationen beim Laden; leere, alte oder kaputte Daten dürfen nie einen Lua-Fehler auslösen.
+- Events: nur anmelden, was gebraucht wird; nach Gebrauch wieder abmelden. Kein dauerhaftes `OnUpdate` ohne Grund – schwere Arbeit in Portionen mit
+  Zeitbudget (`GoldSentinelTakt`, `ns.Job`), kein Bild über 16 ms, nie `collectgarbage("collect")` (`shared/wissen/leistung.md` Abschnitt 4).
+- Aktionen mit Folgen (Kaufen, Einstellen, Abbrechen, Gold) nur über die eine Stelle `ns.Act`; Kampfsperre beachten (`ns.WhenOutOfCombat`).
+- Fehler abfangen und melden (`ns.Try`, Diagnose `ns.Diag`); gemeinsame Dateien aus `shared/` nur unverändert kopieren.
+- Texte über Locales (`L.SCHLUESSEL`): Englisch Standard, Deutsch Pflicht; CHANGELOG EN/DE.
+- Immer komplette Dateien liefern, nie Ausschnitte. Vor jedem Push: `addon_check` ohne FEHLER.
+
 ## Referenzseite (Pflicht, Nutzer 21.11.2026 15:13)
 
 Für Berufe, Rezepte, Reisen, Leveln, Gold und alles zu WoW Forever ist https://classic.goldgoblin.net/ die Referenz.

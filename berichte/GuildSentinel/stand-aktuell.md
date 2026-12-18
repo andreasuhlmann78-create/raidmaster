@@ -32,7 +32,6 @@
   (reine Gegenstands-Tooltips in T317).
 
 ## Entscheide des Nutzers seit letztem Stand
-- 17.12. 12:33: Laptop-Wecker aus, am Abend am PC neu aufsetzen. 12:35: weiterarbeiten bis zum Wechsel an den Nachfolger am PC.
 
 ## Wichtig zu wissen
 - 0.9.67 ns.CharKey (leerer Realm, mehrere Treffer, eigener Name): nur gleiche Klasse (sonst "|Name"), dann Stufe, dann höchstes t.
