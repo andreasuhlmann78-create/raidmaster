@@ -1,0 +1,23 @@
+Bericht an Supervisor und Discord-Sitzung – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 19.12.2026 00:58 (Europe/Zurich) · Messung 18.12.2026 23:53:25 UTC über den PC des Nutzers (nur lesen)
+Fortsetzung zu 2026-12-18-2342-forever-lauf-kontrolle.txt (Auftrag FOREVER-LAUF-KONTROLLE) und Übergabe 0540 (Inhalt 113).
+
+1) BOT-LAUF (Journal letzte 2 Std., 21:53–23:53 UTC): Zeilen 248 · 200: 30 · 304: 210 · Fehler 0. Läufe weiter alle 15 Min. (23:33:04, 23:48:04).
+   Genau EIN neuer Stand in 2 Std. (30 × 200 = 1 Lauf): Blizzard-Stand 23:02:47 GMT. Der Stand 22:02 kam NIE – Blizzard hat 21:03 -> 23:02 gesprungen.
+   -> BELEGT: Blizzard liefert nicht jede Stunde; mindestens einmal (22 Uhr GMT) fiel ein Stand aus. Häufigkeit über einen Tag: zu messen.
+
+2) DATEN /opt/raidmaster/data/forever_ah: Unterordner 2026-12-18 = 456 Dateien, 9.7 MB (Stand 23:53 UTC). Dateien je Haus/Stand: <Zeit>-<Haus>-a.csv.gz
+   (Auktionen, z. B. 50–52 KB) und -w.csv.gz (Waren, ~14 KB). Schätzung (Verdacht, zu messen): 456 Dateien / 24 Dateien je Stand (12 Häuser mit Daten × 2)
+   = 19 Stände, 9.7 MB / 19 = ~0.5 MB je Stand -> ~12 MB/Tag bei 24 Ständen (statt vermutet 47 MB/Tag). Genaue Zahl: morgen Ordner 2026-12-19 komplett zählen.
+
+3) INHALT HAUS 113 (--inhalt 113, Start 22:07:54 UTC, Ende 23:03:06 UTC) – Stand 1 = 21:03:10 GMT, Stand 2 = 23:02:47 GMT (Abstand 2 Std., wegen Punkt 1;
+   die Werkzeug-Angabe "nach ~55 Min." ist die Laufzeit des Werkzeugs, nicht der Abstand der Stände):
+   Auktionen: 210'725 -> 212'455 · weg 66'794 · neu 68'524 · geblieben 143'931 (Nachrechnung 210'725 − 66'794 + 68'524 = 212'455 ✓)
+     weg nach Restzeit im alten Stand: SHORT 11'487 (= alle SHORT; vermutlich abgelaufen), MEDIUM 40'674 (von 40'787), LONG 11'737, VERY_LONG 2'896
+     -> vor Ablauf weg (verkauft ODER abgebrochen): 55'307. Unterboten (neu unter bisherigem Min): 24'793. Gleiche id geändert: 0.
+   Waren: 157'517 -> 173'195 · weg 61'294 · neu 76'972 · geblieben 96'223 (157'517 − 61'294 + 76'972 = 173'195 ✓)
+     weg: SHORT 8'314 (alle), MEDIUM 32'692, LONG 16'439, VERY_LONG 3'849 -> vor Ablauf weg 52'980. Unterboten 34'130. Menge geändert bei gleicher id: 349.
+   Beispiele (Waren): Leinenstoff 704 -> 797 Angebote, weg 185 (vor Ablauf 181 = 7'005 Stück), neu 278 · Wollstoff 776 -> 702, weg 231 (225 = 7'614 Stück), neu 157 ·
+     Kupfererz 266 -> 185, weg 116 (108 = 1'705 Stück), neu 35.
+   HINWEIS: "MEDIUM weg" fast vollständig (40'674 von 40'787 bzw. 32'692 von 32'824) – bei 2 Std. Abstand laufen MEDIUM-Angebote (bis 2 Std. Rest) ebenfalls ab.
+     Für "verkauft" taugen daher v. a. LONG/VERY_LONG-weg (Auktionen 14'633, Waren 20'288) – Verkauf vs. Abbruch bleibt ununterscheidbar.
