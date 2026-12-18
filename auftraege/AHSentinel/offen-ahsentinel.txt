@@ -1,3 +1,24 @@
+SPIELTEST RUNDE 10 AUSGEWERTET (Supervisor 18.12. 18.12. 04:56) – 0.65.871, Bericht berichte/Spieltest/2026-12-18-0451-ahsentinel-0.65.871-runde10.txt, Upload 04:49 (SNIPER-KAUF/-RASTEN 04:40:12–04:42:27).
+ Gold nachgerechnet: 181g78s54 − 72 − 72 − 48 − 24 − 23 − 2 c = 181g76s13 = gesehen ✓. OK: S1 3/3, S2 3/3 (Runde 9: 2), S8 (bezahlt 23c = Chat = Gold), S9, B1, C1, C2.
+ S5 (Verdacht des Prüfers) KEIN BEFUND – Upload belegt: Such-Pause läuft ab der 1. Raste ("läuft seit 0.2/1.3/2.6 s", Ende "4 s nach der letzten Raste"); "gesucht vor 1 Sek."
+  im Kopf ist die Suche VOR dem Drehen. Rad-Ereignisse = gefühlte Rasten in allen Serien (1/1/1, 1+2, 2+1) – keine Raste geht mehr vor dem Addon verloren.
+ H122 – NOCH NICHT ERFÜLLT, Ursache jetzt belegt (Sollwert "3 Rasten = 3 Käufe bei jedem Tempo", Entscheid 16.12. 19:25 + 17.12. 19:54):
+  S3 (0,5 s, 04:41:14–15): 3 Rasten -> 2 Käufe; 04:41:15 "nicht bereit 1", 0,625 s nach dem vorigen Kauf, WÄHREND der Such-Pause -> nicht die eigene Suche, sondern die
+   Server-Sperre nach einem Kauf. Die Raste wird verworfen (nicht gemerkt), obwohl H122 (c) "Raste bei nicht bereit einmal merken und ausführen, sobald bereit" verlangt.
+  S4 (sofort, 04:41:43–45): 3 Rasten in ~0,1 s -> 1 Kauf; "gedrosselt 1" (04:41:43, kürzester Abstand 0.115 s) + "gedrosselt 1" (04:41:45). Das ist eine EIGENE Bremse des
+   Addons – widerspricht der Präzisierung 17.12. 19:54 ("keine eigene Zusatzbremse, nur Server-Vorgaben").
+ AUFTRAG H122 (d) (HOCH): Rasten nicht verwerfen, sondern als KAUF-AUFTRÄGE zählen: jede Raste = 1 Kauf (höchstens bis Menge/Budget des Ziels und Anzahl der Angebote
+  ≤ Max). "nicht bereit" und eigene Drossel verwerfen nichts mehr; offene Aufträge werden ausgeführt, sobald der Server bereit ist
+  (AUCTION_HOUSE_THROTTLED_SYSTEM_READY / IsThrottledMessageSystemReady), je Auftrag Preisprüfung Sn:PriceOK wie bisher (Gold-Schutz unverändert). Offene Aufträge verfallen
+  nach einer Höchstzeit (Vorschlag 5 s ab letzter Raste, Konstante) oder wenn kein Angebot ≤ Max mehr da ist – nie ohne Zeitlimit. Anzeige: "Käufe offen n".
+  Messung SNIPER-KAUF: "Aufträge n, ausgeführt m, verfallen k (Grund)". Test: 3 Rasten in 0,1 s / 0,5 s -> 3 Käufe; Ziel Menge 2 + 3 Rasten -> 2 Käufe, 1 verfallen
+  (Ziel erfüllt); Gegenprobe 871 rot. Kaufweg nur in diesem Punkt.
+H134 (NIEDRIG – Spieltest Runde 10, gemessen 04:50:58: type(GetItemCount) = nil in Forever) GetItemCount OHNE RÜCKFALL: Tooltip.lua 1538 TT:OwnsItem (immer false, res.own zurzeit
+ ungenutzt) und AHAnalyzerPro.lua 4742 A:AuctionSize ("have" immer 0 -> Ware ohne gelernte Grösse: Menge = Stapel statt Taschenbestand, Verdacht, zu messen). Auftrag: dieselbe
+ Weiche wie Tooltip.lua 1374 (C_Item.GetItemCount) an beiden Stellen; Test mit Mock ohne globales GetItemCount; Gegenprobe 871.
+ Korrektur Prüfer: H127 (1) "GetCVar fehlt" war falsch (globales GetCVar gibt es in Forever, gemessen) – der Rückfall in 871 schadet nicht, kein Rückbau nötig.
+ Offen beim Prüfer: C3 (19c-Verkauf: Gebühr 0c / erhalten 19c), C4 (Gold-Post) – Nachtrag folgt.
+
 ENTSCHEID NUTZER 18.12. 04:32 – H128 (c) RÜCKBUCHUNG + LAGERORT (ersetzt "nicht zurückbuchen" von 17.12.)
  (1) Die 4 Leinengürtel, die am 17.12. 19:47 fälschlich als Fehlbestand ausgebucht wurden, ZURÜCKBUCHEN – mit ihrem alten Einstand, Lagerort BANK. Einmalig, mit
      Protokollzeile (wer/wann/was), rückgängig machbar. Nicht über "/ahs fehlbestand … übernehmen" durch den Spieler, sondern als gezielte Korrektur genau dieser Buchung.
