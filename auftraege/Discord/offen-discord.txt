@@ -1,3 +1,10 @@
+PRÜFUNG Bot 1.5.215–1.5.216 (Supervisor 18.12. 18.12. 06:29) – ANGENOMMEN (nachträglich, beide lagen schon auf main).
+ 216 (a40ff3996): forever_ah.py + blizzard_alle.py fangen jetzt http.client.HTTPException (IncompleteRead) als Fehler -> zählt, wird nachgeholt ✓ (Hinweis 05:37 erledigt).
+ 215 (ed8b6dc93): blizzard_alle.py +169 Z. nur Werkzeug (--inhalt, --wowfah: parse_wowfah, zuordnen, schnappschuss, vergleich, inhalt_messen) – wird nur von Hand
+  aufgerufen, kein Schreiben, kein Senden; forever_loop unverändert ✓. Tests selbst gelaufen: 612 passed (147 Subtests).
+ REGEL (bitte einhalten): Code, den der Bot automatisch lädt (bot.py, *_bot.py, forever_ah.py, kern.py …), immer zuerst auf einen Prüfzweig wie bei 1.5.214 –
+  der Bot holt main selbst. Reine Werkzeuge/Tests/Berichte dürfen direkt auf main.
+
 PRÜFUNG FOREVER-STUENDLICH Bot 1.5.214 (Supervisor 18.12. 18.12. 05:37) – ANGENOMMEN, auf main übernommen (Cherry-pick von 6637a7c61, Zweig pruefung/forever-stuendlich).
  Geprüft: Diff 5 Dateien (forever_ah.py neu 284 Z., bot.py +2, Tests, VERSION). Alle benutzten Hilfen gibt es auf main (stueckpreis, iter_eintraege, _oeffnen, _liste_mit_id,
  _url, hget, CHUNK, FormatFehler, FOREVER_NS; bac.api/token/redact/credentials; frische_bot._zustand). Tests selbst gelaufen: 608 passed (145 Subtests).
