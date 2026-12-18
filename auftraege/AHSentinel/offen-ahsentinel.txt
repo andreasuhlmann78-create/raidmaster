@@ -1,3 +1,12 @@
+ENTSCHEID NUTZER 18.12. 04:32 – H128 (c) RÜCKBUCHUNG + LAGERORT (ersetzt "nicht zurückbuchen" von 17.12.)
+ (1) Die 4 Leinengürtel, die am 17.12. 19:47 fälschlich als Fehlbestand ausgebucht wurden, ZURÜCKBUCHEN – mit ihrem alten Einstand, Lagerort BANK. Einmalig, mit
+     Protokollzeile (wer/wann/was), rückgängig machbar. Nicht über "/ahs fehlbestand … übernehmen" durch den Spieler, sondern als gezielte Korrektur genau dieser Buchung.
+ (2) Regel ab jetzt: Bank und Taschen sind nur LAGERORTE derselben Ware. Ware, die vom Spieler auf die Bank gelegt wird, wird in die Bank umgebucht; nimmt er sie wieder
+     in die Taschen, wird sie von der Bank in die Taschen zurückgebucht – Menge und Einstand bleiben, kein Verkauf, kein Fehlbestand, kein Gewinn/Verlust.
+     Fehlbestand nur, wenn die Ware weder in Taschen noch in der (frisch gelesenen) Bank, Post oder Auktionen ist (H128 (b) bleibt).
+ Test: 4 Stück in die Bank -> Lager 4 Bank, Einstand gleich; 2 zurück in die Taschen -> 2 Taschen + 2 Bank; /reload ohne Bank-Öffnen -> kein Fehlbestand; Gegenprobe 871.
+ shared/wissen/buchhaltung.md beachten (Umbuchung, nicht Abgang). Kaufweg unverändert.
+
 ENTSCHEID NUTZER 18.12. 04:30 – H106 SORTIERUNG / ENTZAUBER-SCHNÄPPCHEN (ersetzt "WARTET AUF NUTZER" bei H106)
  (1) Markt › Entzaubern: bleibt wie heute nach GEWINN JE GOLD (Excel-Vorbild AHledger).
  (2) Einkauf › Entzauber-Schnäppchen: "dort sollen alle Items angezeigt werden, die Gewinn bringen, ohne Prozentsatz Gewinn" -> KEINE Rendite-Mindestgrenze (%) mehr

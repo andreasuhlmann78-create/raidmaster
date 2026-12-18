@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 18.12.2026
 
+- 04:32 H128: die 4 Leinengürtel mit altem Einstand in die Bank zurückbuchen. Regel: Bank/Taschen sind Lagerorte – rein in die Bank = Umbuchung in die Bank, wieder heraus = Rückbuchung in die Taschen, Einstand bleibt, kein Fehlbestand.
+
 - 04:30 H106: Markt › Entzaubern bleibt nach Gewinn je Gold. Einkauf › Entzauber-Schnäppchen zeigt alle Teile mit Gewinn, ohne Prozent-Mindestgrenze (Sortierung dort Gewinn je Stück). 04:31: Budget-Knopf dort entfällt.
 
 - 04:28 DATEN-ARCHIV1: Ablage in einem neuen privaten Repo, das der Nutzer heute oder morgen erstellt (nicht im Daten-Repo).
