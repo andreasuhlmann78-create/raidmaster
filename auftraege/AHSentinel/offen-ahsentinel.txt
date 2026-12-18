@@ -1,3 +1,14 @@
+BEURTEILUNG H133-GEGENBERICHT (Supervisor 18.12. 02:39, Wecker) – keine neue AHS-Version (höchste 0.65.871). Bericht 2026-12-18-0156 "H133 trifft nicht zu": BEGRÜNDUNG ANGENOMMEN.
+ H133 ERLEDIGT (Befund des Supervisors war falsch, kein Umbau nötig, keine Version 872 dafür).
+ Selbst im Code 871 nachgeprüft: TestRoutine 1901 ST:Lock() vor allen Prüfungen -> SelfTest 133–137 -> InstallTradeGuard 106–121: A.AH = setmetatable(proxy, {__index = real}),
+  ohne __newindex -> Zuweisungen landen in der eigenen Tabelle (rawset), nie in C_AuctionHouse ✓. Zurück erst in ST:Unlock (TestRoutine 2338, Abschluss) -> RemoveTradeGuard 124–125 ✓.
+  AHx in 18646/18952 = A.AH zur Laufzeit = Stellvertreter ✓; 11835 (WithBuy) ebenso; T152 (10572–10591) setzt A.AH nur auf eigenen Proxy und zurück auf den Stellvertreter ✓.
+  Einziger Start der Routine TestRoutine 1903 (running = true); 5055/18853 laufen innerhalb ✓.
+ Berichtigung CHANGELOG 871 ("self-tests no longer write into the game's auction house table") mit der nächsten Version, KEINE eigene Version dafür. Wächter-Test s872 im Code-Repo bleibt ✓.
+ Neue Prüfregel (für mich): Schreibzugriffe in Testroutinen immer gegen den aktiven Stellvertreter (ST:Lock/TM:InstallGuard) prüfen, bevor "Blizzard-Tabelle beschrieben" gemeldet wird.
+ Keine neuen Spieltest-Berichte, keine FRAGE AN SUPERVISOR / Offen beim Nutzer. AHS still: nein (letzter Commit 01:56).
+ Reihenfolge für AHS: H130 Rest (SNIPER-CHAT nach Upload), H131 mit der nächsten TURN_HOLD_S-Änderung, dann Masterplan. H128 (c) wartet auf Nutzer.
+
 PRÜFUNG 0.65.870–0.65.871 (Supervisor 18.12. 01:45, Wecker) – 870 (H132 "%" im Suchbegriff) ANGENOMMEN, 871 (H127 Kleinigkeiten (1)–(6)) ANGENOMMEN MIT BEFUND H133 (MITTEL).
  H132 und H127 erledigt. H130 Verdacht "Dauer-Vorgabe 24 Std." KEIN BEFUND (Bericht 0133 bestätigt). Kaufweg unverändert, Sn:PriceOK unberührt.
  Zip md5 870 36c590e5 ✓, 871 18b79a72 ✓ (= Berichte), je 122 Dateien ✓. addon_check 871 OK; 870 nur FEHLER "niedriger als 871" (erwartet, 871 liegt schon in announce/).
