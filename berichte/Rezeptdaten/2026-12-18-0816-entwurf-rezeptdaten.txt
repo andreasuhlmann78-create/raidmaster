@@ -1,0 +1,100 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+
+Geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update», Lauf 18.12.2026 07:21 (MEZ)
+Geplante Version: 0.9.111 (höchste veröffentlichte: 0.9.110 – GitHub-Release v0.9.110,
+announce/professionsentinel__professionsentinel-0.9.110.md; 0.9.111 nirgends veröffentlicht, um 08:16 nochmals geprüft)
+Branch: entwurf-2026-12-18 im ProfessionSentinel-Repo, Commit 76a69df, direkt auf main b374213 = 0.9.110 (Nachfahre von main).
+NICHT auf main, kein Release, nichts in announce/ oder download/ (Vorrang-Regel, Entscheid 14.11. 08:55).
+Dieser Entwurf ERSETZT die noch offenen Entwürfe entwurf-2026-12-14, -12-15 und -12-16 (alle als 0.9.108 auf der alten Basis 0.9.107,
+inzwischen von main 0.9.108–0.9.110 überholt – Versionsnummer dort belegt). Er enthält deren Inhalt (dieselben 6 neuen Rezepte, die
+Zutaten-Änderungen, Molkar, Seersa, Farm-Kennzeichen) plus den heutigen Forever-Client. Bitte nur entwurf-2026-12-18 zusammenführen;
+die alten Entwurfs-Branches nur mit Bestätigung des Nutzers löschen.
+ACHTUNG Versionsnummer: Erscheint vor dem Zusammenführen eine 0.9.111 der ProfessionSentinel-Sitzung, muss dieser Entwurf eine
+Nummer höher (nur TOC x4, Core.lua ns.VERSION, CHANGELOG-Überschriften EN/DE).
+
+1. Datenstand dieses Laufs
+- Clients: Forever 1.60.1.71542 (main: 71346), Era 1.15.9.71313 (unverändert), Retail 12.1.7.71535 (main: 71319; kein neuer Patch,
+  Interface 120107 unverändert).
+- QuestieDB: d878530 vom 17.12.2026 (main: Forever/Era cfa65cc vom 10.12., Retail 83878a6 vom 07.12.).
+- report.md: "New recipes (6)" – Dunkeleisenkohlenpfanne, Trommeln des Ruhms, Gesegnetes Mondbrunnenwasser, Tuch der Sterne,
+  Mondguckerlinse, Irrlichtlaterne. CHANGES=6. Client-Rezepte Forever gesamt 2501.
+- Rezepte im Addon: Forever 2322 (main 2316), Era 1267, Retail 10173 (beide unverändert).
+- Die drei Datendateien im Branch sind die unveränderte Pipeline-Ausgabe; pipeline/state/snapshot.json = ~/ps-work/snapshot.json.
+
+2. Inhalt gegenüber main 0.9.110 (per Lua-Vergleich alter/neuer ns.RecipeRows, ns.Items, ns.NPCs vollständig aufgezählt)
+ a) Neue Rezepte Forever 6 (alle Lernstufe 300, Farben 300/315/315/315, Quelle nur Rezeptgegenstand ohne Händler/Drop – unbekannt):
+    1277779 Gesegnetes Mondbrunnenwasser (Alchimie), 1277780 Dunkeleisenkohlenpfanne (Schmiedekunst; Zutaten Incendius' Furor 1,
+    Arkanitbarren 12, Dunkeleisenbarren 8), 1277781 Irrlichtlaterne (Verzauberkunst),
+    1277782 Mondguckerlinse (Ingenieurskunst), 1277783 Trommeln des Ruhms (Lederverarbeitung), 1277784 Tuch der Sterne (Schneiderei).
+    Neu in ns.Items: 6 Rezeptgegenstände (266132–266137), 6 Sonderzutaten (266138–266143), 6 Erzeugnisse (266144–266150).
+    Era 0, Retail 0, entfernt 0.
+ b) Geänderte Zutaten Forever: 217 Rezepte (Schneiderei 101, Lederverarbeitung 35, Schmiedekunst 32, Alchimie 26, Verzauberkunst 18,
+    Ingenieurskunst 5). Gegenüber dem Entwurf 16.12. (191) neu: Alchimie 26 aus Client 71542, z. B. Fläschchen der Titanen
+    Gromsblut 30 -> 20, Steinschuppenöl 10 -> 6; Überragender Manatrank 2+2 -> 1+1; Erheblicher Manatrank 3+2 -> 2+1;
+    Elixier der Schattenmacht 3 -> 2. Weiter z. B. Runenstofftasche ohne die zwei Farbstoffe (249430, 249409).
+ c) Rezeptquellen: 9 Kochrezepte Fertigkeit 275 (1250143–1250158, z. B. Dampfendes Hirschsteak, Muschellinguine) mit Kaufpreis
+    bp=2000 (20 Silber, aus ItemSparse); Dampfendes Hirschsteak vorher bp=100000 (10 Gold), die anderen 8 vorher ohne Preis.
+ d) Kategorie: 23703 Macht der Holzschlundfeste "Lederbrustharnische" -> "Ledergürtel" (Spalte 6 600 -> 900); Fertigkeitsstufen
+    (Spalten 7–10) bei keinem Rezept geändert.
+ e) ns.Items Forever: Hyjalbeeren (249796) Verkaufspreis 150 -> 100 Kupfer; Teufelsblutseelenbeutel (279271) 80000 -> 5000 Kupfer.
+ f) ns.NPCs: Molkar (253140, Forever) Fraktion nil -> "AH"; Seersa Copperpinch (13432, Forever und Era) 39/61.1 -> 43.7/59.2;
+    Satyr/Schurke/Höllenrufer der Legashi (6200–6202, Forever, Azshara) neue Koordinaten (z. B. 66/16.5 -> 58/21.1). Keine NPCs neu/weg.
+ g) ns.Items Spalte 5 (selbst sammelbar) 1 -> 0 (nur Händler laut QuestieDB, wie im Entwurf 16.12. beschrieben):
+    Era: 1179 Eiskalte Milch, 3372 Verbleite Phiole, 4400 Schwerer Griff, 4536 Glänzender roter Apfel;
+    Retail: 1179 Eiskalte Milch, 3927 Feiner alter Cheddar, 4400 Schwerer Griff. Folge auf Preise: Verdacht, zu messen.
+ Zählung: neue Rezepte 6/0/0 (Forever/Era/Retail); neue Quellen 0 (nur 9 Kaufpreise ergänzt bzw. korrigiert); neue Händler 0;
+ neue Drops 0; neue Lehrer 0 (ns.Trainers und Data_TrainerRef.lua unverändert); geänderte Fertigkeitsstufen 0.
+ README "## Features (0.9.68)" belassen (nicht die Vorversion).
+
+3. Prüfungen
+3a) Lua 5.1 (lupa.luajit21, loadstring, ns.RecipeRows): Forever 2322, Era 1267, Retail 10173 Rezepte, kein Einbruch;
+    0 Zeilen gelb > grün oder grün > grau; ns.Trainers[165] Forever 31, Era 30; ns.Crates Forever 30. OK
+3b) python3 -I tests/run_smoketest.py (je Spielversion einzeln gestartet, gleicher Ablauf): Exit 0 mit main 0.9.110 + neuen Daten
+    und mit 0.9.111 (Branch). DEV LOCK/SELFTEST/SELFTEST2/PLAN/NEW070/TODAY/FAVOR/AUTOTEST OK je Version, check_actions OK.
+    Mock-Testroutine (Attrappen-Grenze, in beiden Läufen gleich): forever OK 241 · FEHLER 30 · übersprungen 25 · im Client 9;
+    era OK 228 · FEHLER 27 · übersprungen 46 · im Client 4; retail OK 224 · FEHLER 27 · übersprungen 51 · im Client 3.
+3c) python3 -I tests/run_offline.py ProfessionSentinel: Exit 0 mit 0.9.110 + Daten und mit 0.9.111, beide Läufe gleich.
+    Forever 273/305 · 0 Fehler · 32 nicht prüfbar; Era 254/305 · 0 Fehler · 51; Retail 249/305 · 0 Fehler · 56.
+    Fehlerfenster 0 in allen drei; Sandbox (echte Daten unverändert) OK; Wächter 21 Funktionen, keine Aufrufe – keine echte Aktion.
+    Zeitmessungen (T139–T145) zählen laut Auftrag nicht.
+
+4. CHANGELOG (im Branch)
+EN:
+## 0.9.111
+- WoW Forever: recipe data updated to client 1.60.1.71542 – 6 new recipes (skill 300): Blessed Moonwell Water (Alchemy), Dark Iron Brazier (Blacksmithing), Wisplight Lantern (Enchanting), Moongazer's Lens (Engineering), Drums of Glory (Leatherworking), Shroud of Stars (Tailoring); where the recipes come from is not known yet
+- WoW Forever: reagents changed for 217 recipes (Tailoring 101, Leatherworking 35, Blacksmithing 32, Alchemy 26, Enchanting 18, Engineering 5) – almost always fewer reagents, some dropped completely (e.g. Flask of the Titans 20 Gromsblood and 6 Stonescale Oil instead of 30 and 10, Runecloth Bag without the two dyes); "Might of the Timbermaw" is now listed under leather belts
+- WoW Forever: nine cooking recipes for skill 275 (e.g. Steaming Stag Steak, Clam Linguine) with their vendor price of 20 silver; vendor sell price of Hyjal Berries 1 silver (before 1 silver 50 copper) and Felblood Soul Bag 50 silver (before 8 gold)
+- Vendors: Molkar (WoW Forever, recipe vendor in Desolace) is now marked as friendly to Alliance and Horde; Seersa Copperpinch (Thunder Bluff) and the Legashi satyrs in Azshara at corrected positions
+- Data sources (QuestieDB) as of 17 Dec 2026: Ice Cold Milk and Heavy Stock (Era and Retail), Leaded Vial and Shiny Red Apple (Era), Fine Aged Cheddar (Retail) are vendor goods only and no longer shown as "farm yourself"; Classic Era and Retail recipes unchanged
+DE:
+## 0.9.111
+- WoW Forever: Rezeptdaten auf Client 1.60.1.71542 – 6 neue Rezepte (Fertigkeit 300): Gesegnetes Mondbrunnenwasser (Alchimie), Dunkeleisenkohlenpfanne (Schmiedekunst), Irrlichtlaterne (Verzauberkunst), Mondguckerlinse (Ingenieurskunst), Trommeln des Ruhms (Lederverarbeitung), Tuch der Sterne (Schneiderei); woher die Rezepte kommen, ist noch nicht bekannt
+- WoW Forever: Zutaten bei 217 Rezepten geändert (Schneiderei 101, Lederverarbeitung 35, Schmiedekunst 32, Alchimie 26, Verzauberkunst 18, Ingenieurskunst 5) – fast immer weniger, einige fallen ganz weg (z. B. Fläschchen der Titanen 20 Gromsblut und 6 Steinschuppenöl statt 30 und 10, Runenstofftasche ohne die beiden Farbstoffe); „Macht der Holzschlundfeste“ steht jetzt bei den Ledergürteln
+- WoW Forever: neun Kochrezepte für Fertigkeit 275 (z. B. Dampfendes Hirschsteak, Muschellinguine) mit Händlerpreis 20 Silber; Händler-Verkaufspreis von Hyjalbeeren 1 Silber (vorher 1 Silber 50 Kupfer) und Teufelsblutseelenbeutel 50 Silber (vorher 8 Gold)
+- Händler: Molkar (WoW Forever, Rezepthändler in Desolace) ist jetzt für Allianz und Horde als freundlich markiert; Seersa Copperpinch (Donnerfels) und die Satyrn der Legashi in Azshara an korrigierter Stelle
+- Datenquellen (QuestieDB) vom 17.12.2026: Eiskalte Milch und Schwerer Griff (Era und Retail), Verbleite Phiole und Glänzender roter Apfel (Era), Feiner alter Cheddar (Retail) gibt es nur beim Händler – nicht mehr als „selbst sammeln“ angezeigt; Rezepte in Classic Era und Retail unverändert
+
+5. Vorbereiteter Discord-Beitrag
+📦 **ProfessionSentinel 0.9.111** – neue Forever-Rezepte und weniger Zutaten 📚
+
+• **WoW Forever:** 6 neue Rezepte auf Fertigkeit 300 – Gesegnetes Mondbrunnenwasser (Alchimie), Dunkeleisenkohlenpfanne (Schmiedekunst), Irrlichtlaterne (Verzauberkunst), Mondguckerlinse (Ingenieurskunst), Trommeln des Ruhms (Lederverarbeitung), Tuch der Sterne (Schneiderei). Woher die Rezepte kommen, ist noch nicht bekannt.
+• **WoW Forever:** Neue Zutaten bei 217 Rezepten (vor allem Schneiderei, Lederverarbeitung, Schmiedekunst und Alchimie) – fast überall weniger Material, z. B. Fläschchen der Titanen mit 20 statt 30 Gromsblut. Kosten und Marge rechnen ab sofort damit.
+• **WoW Forever:** Neun Kochrezepte für Fertigkeit 275 zeigen ihren Händlerpreis (20 Silber); Teufelsblutseelenbeutel bringt beim Händler 50 Silber statt 8 Gold.
+• **Händler:** Molkar in Desolace gilt jetzt für Allianz und Horde als freundlich; Seersa Copperpinch in Donnerfels und die Legashi-Satyrn in Azshara stehen an der richtigen Stelle.
+• **Datenquellen** vom 17.12.2026; in Classic Era und Retail zählen fünf reine Händlerwaren (z. B. Eiskalte Milch) nicht mehr als „selbst sammeln“. Rezepte dort unverändert.
+
+**Installation:** ZIP unten herunterladen, entpacken und den Ordner **ProfessionSentinel** in `Interface/AddOns` ersetzen. Deine Einstellungen bleiben erhalten.
+
+6. Datenstand-Absatz (python3 -I pipeline/datenstand.py ~/ps-work/library.json 0.9.111)
+**📊 Datenstand**
+Stand: Client-Build 1.60.1.71542 · Quellen vom 17.12.2026 · Addon-Version 0.9.111
+**2322 Rezepte**, davon **1065 neu in WoW Forever**:
+Lederverarbeitung 550 · Schmiedekunst 470 · Schneiderei 439 · Ingenieurskunst 254 · Verzauberkunst 235 · Alchimie 186 · Kochkunst 128 · Erste Hilfe 32 · Bergbau 18 · Überlebenskunst 1 · Angeln 3 · Kräuterkunde 3 · Kürschnerei 3
+Quellen: 800 Rezepte vom Händler · 531 als Drop/Weltdrop · 76 aus Quests · 438 vom Lehrer · bei **485** ist die Quelle noch nicht erfasst (meist neue Forever-Rezepte)
+
+7. Hinweise
+- Die 217 Zutaten-Änderungen betreffen auch Händlergunst-/Ruf-Rezepte (BP-2026-12-09-1); 0.9.109/0.9.110 lesen Zutaten/Stufe aus dem Spiel –
+  mit diesen Daten sollten weniger Abweichungen auftreten (Verdacht, zu messen).
+- Laufzeit: Pipeline 4:37 min; Smoketest je Spielversion rund 10 min (ein Gesamtlauf mit 10-min-Grenze brach in der Sitzung ab,
+  darum einzeln gestartet – kein Fehler des Tests); Offline-Testroutine rund 5 min.
+- GitHub meldet beim Push "This repository moved" (Gross-/Kleinschreibung); Push hat geklappt (ls-remote zeigt 76a69df).
