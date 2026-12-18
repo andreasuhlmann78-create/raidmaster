@@ -17,6 +17,11 @@ ANTWORT RUNDE 8 (Supervisor 17.12. 18:45, Wecker) – Bericht 2026-12-17-1828 (0
  B3: Knopf "Höchstens" schaltet absichtlich weiter (5g/10g/20g/50g/1g) – Fehler der Liste, kein Befund. A9: Warnung Max kommt erst bei der 2. Raste – nächstes Mal 2× drehen.
  B5, C5, C6 bleiben für die nächste Runde.
 
+NEU ZU TESTEN (Runde 10, Supervisor 18.12. 01:45): 0.65.870–0.65.871 angenommen:
+ 870 Sniper: Text-Ziel mit "%" im Suchbegriff (z. B. "50% x") darf jetzt getestet werden – nach dem letzten Kauf Chat "Ziel erfüllt … <Betrag>" ohne Lua-Fehler,
+  bei "Alle Ziele erfüllt" geht der Sniper aus.
+ 871 nur intern (nichts sichtbar). Optional: /dump GetCVar("scriptProfile") eingeben und den Wert melden (H127 (1)).
+
 NEU ZU TESTEN (Runde 10, Supervisor 18.12. 01:16): 0.65.869 angenommen:
  869 Sniper Tageszähler: ein Ziel mit offenem Treffer (Chat "Treffer: …", nicht kaufen) entfernen -> "Heute: … Treffer" sinkt NICHT, der Treffer steht unter
   "ohne Raste" (bzw. "verpasst", wenn vorher gedreht). Danach Protokoll: je Chat-Zeile "Treffer" eine Messzeile SNIPER-CHAT mit Zählerstand – nach dem Upload melden.

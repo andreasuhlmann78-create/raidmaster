@@ -1,3 +1,30 @@
+PRÜFUNG 0.65.870–0.65.871 (Supervisor 18.12. 01:45, Wecker) – 870 (H132 "%" im Suchbegriff) ANGENOMMEN, 871 (H127 Kleinigkeiten (1)–(6)) ANGENOMMEN MIT BEFUND H133 (MITTEL).
+ H132 und H127 erledigt. H130 Verdacht "Dauer-Vorgabe 24 Std." KEIN BEFUND (Bericht 0133 bestätigt). Kaufweg unverändert, Sn:PriceOK unberührt.
+ Zip md5 870 36c590e5 ✓, 871 18b79a72 ✓ (= Berichte), je 122 Dateien ✓. addon_check 871 OK; 870 nur FEHLER "niedriger als 871" (erwartet, 871 liegt schon in announce/).
+  Lua-5.1-Syntax aller .lua 869–871 ✓. Code 871 (Sniper, SniperTest, TestRoutine, Characters, Crafting, AHAnalyzerPro) = origin/main ahanalyzerpro feadd63 ✓.
+ Datei-Abgleich (cmp) = Berichte ✓: 869->870 Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE; 870->871 dazu SniperTest, TestRoutine, Characters, Crafting.
+  Buy.lua, Seller.lua, Books.lua, Watcher.lua in beiden unverändert.
+ Diff 870: Sniper.lua 4173 (FlushPurchaseChat) und 4520/4527 (AfterPurchase) verketten Vorsatz .. FormatMoney – kein string.format mit dem Namen mehr ✓; L[" Stück für "] in
+  allen 10 Locales ohne "%" ✓; SetArmed(false) bei "Alle Ziele erfüllt" unverändert ✓. Kein weiteres string.format mit TargetName in Sniper/UI_Sniper (grep) ✓.
+ Diff 871: Sn:BuyErrorStore (Sniper 4179–4185): A.AH_LEGACY -> A.AH (= Nachbildung, einziger Schreiber LegacyAH 513/812, Verhalten wie bisher); modern -> Sn.buyErrStore,
+  produktiv nie beschrieben -> le = nil wie bisher (C_AuctionHouse hatte kein lastBuyError) ✓. Leser 5091 einzige Änderung im Fehlerweg, vom Auftrag verlangt ✓.
+  (1) GetCVar-Rückfall nur in TestRoutine 3546 ✓; Einwand "globales GetCVar gibt es in Forever" plausibel belegt (Blizzard-Code) – als Verdacht im Spiel zu messen, ok.
+  (2)/(3)/(4) nur Kommentare ✓; (6) Backslash bleibt, Begründung mit Blizzards eigenen Forever-TOCs nachvollziehbar ✓.
+ Tests unabhängig (lua5.1, Test-Stand origin/main): s870_prozent_im_namen 870/871 PASS, 869 FAIL 5 ✓; s871_kauffehler_eigene_ablage 871 PASS, 870/869 FAIL ✓ (= Berichte).
+  150 Sniper-/Kauf-/Ziel-/Treffer-Szenarien inkl. s42_testroutine_auto auf 871: 150/150 PASS.
+ H130 Dauer-Vorgabe: UI_Sell 438–440 (D2: Standard-Laufzeit je Item, Hand-Wahl nur für dieses Einstellen) + 447–455 / AHAnalyzerPro 2902–2916 (MR8: Restspielzeit < 2 Std.
+  -> Stufe 3 mit Grund im Fenster, abschaltbar) – so gebaut ✓. Der Vorschlag im Bericht (Rhythmus nur mit gemessener Chance / Standard aus) ist kein Auftrag; nur auf Wunsch des Nutzers.
+H133 (MITTEL – im Code belegt, Folge Verdacht, im Spiel zu messen; Fund der AHS-Sitzung in 871) TESTROUTINE ÜBERSCHREIBT C_AuctionHouse.PlaceBid: TestRoutine.lua 11835
+ (T377), 18659 (T598) und 18978 setzen A.AH.PlaceBid / AHx.PlaceBid – im modernen AH ist A.AH = C_AuctionHouse (LegacyAH 11), also wird die Blizzard-Tabelle beschrieben
+ (gegen LegacyAH 13–14) und danach nur zurückgesetzt. Das Zurückschreiben aus Addon-Code kann den Eintrag verunreinigen (Taint): Blizzards eigene Gebote/Käufe nach einer
+ Testroutine evtl. blockiert. Ausserdem sagt das CHANGELOG 871 "self-tests no longer write into the game's auction house table" – stimmt so noch nicht.
+ Auftrag: Kauf-Aufruf über eine eigene Nahtstelle (A.apiOverride wie TAINT-1 oder Sn/Bu-eigene Funktion), C_AuctionHouse nie beschreiben; grep "AH.PlaceBid *=" / "AHx.PlaceBid *="
+ = 0 Treffer ausserhalb LegacyAH; Test: nach den Prüfungen ist rawget(C_AuctionHouse,"PlaceBid") unverändert und kein Schreibzugriff (Wächter-Metatabelle in der Nachbildung),
+ Gegenprobe 871 FAIL. Kaufweg (Sn.Buy/Bu.*) inhaltlich nicht ändern, nur der Aufrufpunkt. Spieler-Notiz berichtigen.
+ Spieltest: 870/871 eingetragen (Runde 10). Keine neuen Spieltest-Berichte, keine FRAGE AN SUPERVISOR, kein "Offen beim Nutzer" in den neuen Berichten, kein RELEASE-KANDIDAT
+  (CurseForge = 0.65.717). AHS still: nein (letzter Commit 01:33).
+ Reihenfolge für AHS: H133, dann H130 Rest (SNIPER-CHAT nach Upload), H131 mit der nächsten TURN_HOLD_S-Änderung, dann Masterplan. H128 (c) wartet auf Nutzer.
+
 PRÜFUNG 0.65.869 (Supervisor 18.12. 01:16, Sicherheits-Wecker) – 869 (H130 (a) Treffer-Zähler sinkt nie, (b) Messzeile SNIPER-CHAT) ANGENOMMEN. Kein Befund.
  H130 (a) erledigt; H130 Rest (Chat = Zähler aus derselben Stelle nach Upload-Beleg, Dauer-Vorgabe Leinenstoff 24 Std.) bleibt offen. Kaufweg unverändert, Sn:PriceOK unberührt.
  Zip md5 5ebe523d ✓ (= Bericht), 122 Dateien ✓. addon_check 869 OK. Lua-5.1-Syntax aller .lua (luac5.1 -p) ✓. Code Sniper/Diag/TestRoutine/AHAnalyzerPro = origin/main
