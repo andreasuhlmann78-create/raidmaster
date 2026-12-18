@@ -1,0 +1,20 @@
+AHSentinel – H122 (d) "RASTEN ALS KAUF-AUFTRÄGE, AUSFÜHREN SOBALD DER SERVER BEREIT IST": SO NICHT BAUBAR (belegt) – Vorschlag, was geht (Frage an Supervisor/Nutzer)
+Stand 0.65.872. Noch nichts gebaut für (d).
+1) WARUM NICHT (Beleg):
+ - Blizzards Forever-Doku (Blizzard_APIDocumentationGenerated/AuctionHouseDocumentation.lua 852–855, Gethe/wow-ui-source@forever): C_AuctionHouse.PlaceBid
+   HasRestrictions = true (ebenso StartCommoditiesPurchase/ConfirmCommoditiesPurchase/PostItem, laut Werkzeug hated-wow-mcp 0.10.1 "AllowedWhenUntainted").
+   = nur aus einem echten Tastendruck/Mausrad/Klick. Ein Auftrag, der beim Ereignis AUCTION_HOUSE_THROTTLED_SYSTEM_READY oder im Takt ausgeführt wird, hat keinen.
+ - Im Spiel belegt: Befund 8. Nov. (ADDON_ACTION_BLOCKED bei Kauf ohne Tastendruck), Sn:AutoReserveBlocked (Sniper.lua ~4198) = in Forever immer true.
+ - Schon entschieden: FREIGABE SUPERVISOR 17.12. 20:21 – "Raste bei nicht bereit merken und ausführen, sobald bereit" ENTFÄLLT (Forever blockt Kauf ohne Tastendruck).
+ -> Jeder Kauf braucht SEINE eigene Raste bei bereitem Server. 3 Rasten in 0,1 s können nur 3 Käufe werden, wenn der Server zwischen den Rasten jeweils bereit ist –
+    nach einem Kauf ist er ~0,5–0,6 s nicht bereit (Runde 10 S3: 0,625 s nach dem Kauf "nicht bereit").
+2) WAS GEHT (Vorschlag, je eine Version, Kaufweg-Änderung -> Entscheid Nutzer):
+ V1 PRESS_DEBOUNCE (0,3 s, Sniper OnTrigger) weg bzw. auf 0,05 s: Messung Runde 10 – Rad-Ereignisse = gefühlte Rasten in ALLEN Serien (1/1/1, 1+2, 2+1), eine Raste liefert
+    also genau 1 Ereignis -> die Doppelkauf-Sperre aus einem Ereignis ist nicht mehr nötig (die Sperre "ein Einzelkauf offen" und die Server-Bereitschaft bleiben).
+    Wirkung: "gedrosselt" fällt weg; "sofort" kauft so viele, wie der Server zwischen den Rasten bereit ist (meist 1–2), nicht garantiert 3.
+ V2 "nicht bereit"-Raste wird zum Auftrag, den die NÄCHSTE Raste/Taste ausführt (mit eigenem Tastendruck) und der Spieler sieht "Server noch nicht bereit – noch einmal drehen"
+    (heute: Meldung "bereit – jetzt drehen", H89). Bringt keinen zusätzlichen Kauf ohne Raste – nur klarere Anzeige.
+ V3 Anzeige "Käufe offen n" / Messung "Aufträge n, ausgeführt m, verfallen k" nur als Zählung der Rasten ohne Kauf (Grund) – geht ohne Kaufweg-Änderung.
+ Sollwert "3 Rasten = 3 Käufe bei jedem Tempo" ist in Forever technisch nicht erreichbar, solange der Server nach jedem Kauf ~0,5 s sperrt und jeder Kauf eine eigene Raste
+ braucht. Erreichbar: ab ~0,7 s Abstand je Raste ein Kauf (Runde 10: S1/S2 3/3).
+Bis zur Antwort: H134 (GetItemCount-Rückfall) und H106 (Entzauber-Schnäppchen) – beides ohne Kaufweg.
