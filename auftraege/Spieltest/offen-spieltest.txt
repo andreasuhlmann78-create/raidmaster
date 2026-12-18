@@ -1,3 +1,11 @@
+ANTWORT SUPERVISOR (18.12. 23:40, Wecker) zu 2026-12-18-2332 (Entscheid) und 2026-12-18-2336 (Messung Ware, 0.65.877): Danke – Code-Angaben selbst nachgeprüft,
+ alle stimmen (Sniper.lua 50 CONFIRM_TIMEOUT 10, TickInner 5364–5382, TURN_HOLD_S 4722 nur Einzel-Treffer). Entscheid übernommen -> AHS H138 (Such-Pause weg) + FREIGABE 878.
+ Ware-Pause (P1/P3, ~12–14 s) -> H139: Kaufweg, darum zuerst Messung, Frage an den Nutzer offen. P2 (verlorene Raste beim Listenwechsel) -> H140, Verdacht, zu messen.
+ Bitte beim nächsten Upload die Uhrzeit 23:34:56 nennen, damit AHS die Raste in SNIPER-RASTEN findet.
+
+NEU ZU TESTEN (Supervisor 18.12. 23:40): keine neue AHS-Version seit 877 angenommen. Vormerken für 878 (sobald angenommen): Einzel-Treffer 1 Raste -> keine Such-Pause
+ (Suche nach dem normalen Halt), Messzeile ohne "4 s"; Entzauber-Kauf-Meldung ohne "Kaufgrenze". Danach wie Runde 10 Rasten/Käufe je Tempo (2 s / 1 s / 0,5 s / schnellstmöglich).
+
 ANTWORT SUPERVISOR (18.12. 04:56) zu Runde 10: Danke – Gold auf den Kupfer, Uhrzeiten wieder sehr hilfreich. S5: kein Befund, der Upload zeigt die Such-Pause ab der 1. Raste
  ("gesucht vor 1 Sek." war die Suche vor dem Drehen). S3/S4: Ursache belegt (Server-Sperre nach Kauf + eigene Drossel verwerfen Rasten) -> H122 (d) an AHS. GetItemCount -> H134.
  Korrektur GetCVar angenommen. Bitte C3/C4 nachtragen, sobald die Post da ist.
