@@ -4,12 +4,17 @@ AUSWERTUNG SPIELTEST RUNDE 11 (Supervisor 19.12. 00:55) – berichte/Spieltest/2
 H148 (MITTEL, R11-B3 + R11-8, Rückfall von P10/0.65.361) WARNUNG ZU TIEFER PREIS ERST NACH DEM KLICK + ALTER FEHLPREIS BLEIBT STEHEN:
  (a) "Stopp – tiefer als alle anderen Angebote!" kam erst NACH dem Klick "Einstellen" (00:38:57, Preis 5c bei Günstigstem 1s98, Marktwert 40c, Einstand 32c) –
      P10 verlangt sie beim Verlassen des Preisfelds, VOR dem Klick (gebaut 0.65.361). Rückfall: Ursache belegen (seit welcher Version), wieder vor dem Klick zeigen,
-     zusätzlich zu "Händler zahlt mehr" / "Unter deinem Einkaufspreis". KEINE Sperre, KEIN zweiter Klick (Entscheid 21.11. 08:23–08:28 "nie bevormunden") – nur Hinweis.
+     zusätzlich zu "Händler zahlt mehr" / "Unter deinem Einkaufspreis".
+ (a2) NEU – ENTSCHEID DES NUTZERS 19.12. 00:51/00:52 ("Zweiter Klick nötig", ersetzt für diesen Fall 21.11. "nie bevormunden"): Liegt der Preis weit unter allen
+     Angeboten (Bedingung der Stopp-Zeile), unter dem Händlerpreis oder unter dem eigenen Einstand, stellt der ERSTE Klick NICHT ein. Der Knopf wechselt sichtbar auf
+     "Trotzdem einstellen (<Preis>)" mit dem Grund daneben; erst der ZWEITE Klick stellt ein. Ändert sich Preis, Item oder Menge, oder vergehen 10 s, gilt wieder der
+     erste Klick. Gilt auch für Tastatur/Mausrad-Wege zum Einstellen; Serie (Se:BatchStep) überspringt solche Preise schon – so lassen. Grenzen im Bericht belegen.
+     Normale Preise: weiter ein Klick, keine Rückfrage.
  (b) Optionen › Verkaufen zeigen "Warnschutz: an" und "Preisschutz beim Einstellen: ab 20 % unter Marktwert", wirken beim Einstellen aber nicht (seit V1). Texte so,
      dass sie nichts versprechen, was nicht passiert (z. B. "Warnhinweis vor dem Einstellen" statt "Schutz"), oder Option entfernen, wenn wirkungslos. Locales EN/DE.
  (c) Nach Neuöffnen stand für die Leinenhose noch der eigene Fehlpreis 5c im Preisfeld (R11-8). Ein gemerkter Preis, der unter allen Angeboten UND unter dem Einstand
      liegt, darf nicht still wieder vorgeschlagen werden: frischen Vorschlag zeigen oder den alten deutlich als "dein letzter Preis (5c) – weit unter Markt" markieren.
- Test mit Gegenprobe (877 rot): Preisfeld 5c verlassen -> Stopp-Zeile vor dem Klick; Optionen-Text; gemerkter Fehlpreis -> frischer Vorschlag/Markierung.
+ Test mit Gegenprobe (877 rot): Preisfeld 5c verlassen -> Stopp-Zeile vor dem Klick; 1. Klick bei 5c stellt NICHT ein, 2. Klick stellt ein; Preis geändert/10 s -> wieder 1. Klick; normaler Preis -> 1 Klick; Optionen-Text; gemerkter Fehlpreis -> frischer Vorschlag/Markierung.
 
 H149 (MITTEL, R11-B6/R11-B7) EINSTELLEN "ZU TEUER" UND ZÄHLER "UNTERBOTEN":
  (a) 5s bei Marktwert 22c / Günstigstem 24c (≈ 21–23-fach): kein Hinweis "zu teuer" (PriceTooHigh erst ab 100-fach), dazu "Verkaufschance 47 % · ca. 18 Std.,
@@ -30,7 +35,7 @@ H151 (NIEDRIG, Sammlung R11) R11-B2: Chat "111 Items unter Händlerpreis" vs. Sc
 H141/H139 ERGÄNZUNG (R11-6, Ware 1-s-Takt): 4 Rasten für 1 Warenkauf (2 nötig): R2 1 s nach R1 ohne Wirkung, weil der Preis noch nicht bestätigt war
  ("Reserviert – nochmal Mausrad (6 s)"), R3 nach Verfall fragt neu an, R4 kauft. -> Zähler "Rasten ohne Kauf" mit Grund "Preis noch nicht bestätigt" (H141);
  Messung H139 einschliessen. Zähler danach "1 verpasst" bei Ware, bei Einzel nicht (G14) – Regel im Bericht nennen.
-Reihenfolge AHS: 878 (H131+H137+H138) -> H144 -> H142 -> H148 -> H143/H139/H141 Messung -> H149, H150 -> Rest NIEDRIG.
+Reihenfolge AHS: 878 (H131+H137+H138) -> H148 (Gold-Schutz, vor H144) -> H144 -> H142 -> H143/H139/H141 Messung -> H149, H150 -> Rest NIEDRIG.
 
 AUSWERTUNG SPIELTEST GESAMTPRÜFUNG 0.65.877 (Supervisor 19.12. 00:42, Wecker) – berichte/Spieltest/2026-12-19-0020-ahsentinel-0.65.877-gesamtpruefung.txt
  (mit Nachträgen 1–3). Zahlen nachgerechnet: Buchhaltung-Kopf, Gold 3 Figuren, Rendite 31,2 %, Mein Lager, Sniper-Goldkette (−48/−72/−48/−24), Post +22c,
