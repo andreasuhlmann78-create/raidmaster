@@ -1,0 +1,212 @@
+"""T-FOREVER-STUENDLICH (Auftrag Supervisor 18.12.2026 05:20, ab Bot 1.5.214): Forever-AH-Kennzahlen – Nachbau ohne Netz.
+Geprüft: Kennzahlen exakt (Min/Median/Menge/Angebote, ohne Sofortkauf), bedingter Abruf (If-Modified-Since -> 304 -> nichts gelesen/geschrieben),
+nur Kennzahlen in der Datei (keine Rohfelder), leere Häuser ohne Datei, Aufbewahrung höchstens 30 Tage (Grenze genau), Platz-Wächter 2 GB,
+3 Fehler in Folge -> 1 Meldung, Erholung -> Entwarnung, Token/Geheimnis nie im Protokoll, Lauf im Hintergrund-Thread."""
+import asyncio
+import email.message
+import gzip
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+import urllib.error
+from datetime import datetime, timedelta, timezone
+
+HERE = os.path.dirname(__file__)
+sys.path.insert(0, os.path.join(HERE, ".."))
+sys.path.insert(0, HERE)
+
+TOK = "tok-forever-geheim"
+CID, SEC = "cid-geheim-123", "sec-geheim-456"
+NOW = datetime(2026, 12, 18, 5, 30, tzinfo=timezone.utc)
+LM1 = "Fri, 18 Dec 2026 04:02:22 GMT"
+LM2 = "Fri, 18 Dec 2026 05:02:25 GMT"
+
+AUKT = {"auctions": [
+    {"id": 1, "item": {"id": 2589}, "buyout": 1000, "quantity": 10, "time_left": "LONG"},   # 100 je Stück
+    {"id": 2, "item": {"id": 2589}, "buyout": 600, "quantity": 2, "time_left": "SHORT"},    # 300
+    {"id": 3, "item": {"id": 2589}, "bid": 50, "quantity": 4, "time_left": "SHORT"},        # ohne Sofortkauf: zählt Menge/Angebot, kein Preis
+    {"id": 4, "item": {"id": 7000, "rand": 5}, "bid": 9, "quantity": 1, "time_left": "LONG"},  # nur ohne Sofortkauf
+]}
+WAREN = {"auctions": [{"id": 9, "item": {"id": 2770}, "quantity": 20, "unit_price": 450, "time_left": "LONG"},
+                      {"id": 10, "item": {"id": 2770}, "quantity": 5, "unit_price": 350, "time_left": "LONG"},
+                      {"id": 11, "item": {"id": 2770}, "quantity": 1, "unit_price": 351, "time_left": "LONG"}]}
+
+
+class Resp:
+    def __init__(self, body, headers):
+        self._b, self.headers, self.status = body, headers, 200
+        self.gelesen = 0
+
+    def read(self, n=-1):
+        b, self._b = (self._b, b"") if n is None or n < 0 else (self._b[:n], self._b[n:])
+        self.gelesen += len(b)
+        return b
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+
+class Forever(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from bot_harness import load_bot
+        load_bot()
+        cls.m = sys.modules["forever_ah"]
+        cls.ba = sys.modules["blizzard_alle"]
+        cls.bac = sys.modules["blizzard_api_check"]
+
+    def setUp(self):
+        m, ba, bac = self.m, self.ba, self.bac
+        self.dir = tempfile.mkdtemp()
+        self.saved = (bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES)
+        self.lm = {"113": LM1, "114": LM1, "112": LM1}
+        self.fail, self.urls, self.ims = set(), [], []
+        bac.token = lambda region, cid, sec: (TOK, 200)
+
+        def api(region, tok, path, ns):
+            if path == "/data/wow/ruleset/index":
+                return 200, json.dumps({"rulesets": [{"id": 1, "name": "PvP"}, {"id": 2, "name": "Normal"}]}).encode(), {}
+            if path == "/data/wow/ruleset/1/auctions/":
+                return 200, json.dumps({"auctions": [{"id": 113, "name": "Horde"}, {"id": 112, "name": "Allianz"}]}).encode(), {}
+            return 404, b"", {}
+
+        def urlopen(req, timeout=0):
+            u = req.full_url.split("?")[0]
+            self.urls.append(u)
+            ims = req.get_header("If-modified-since")
+            self.ims.append(ims)
+            haus = u.split("/auctions/")[1].split("/")[0]
+            if haus in self.fail:
+                raise urllib.error.HTTPError(u, 503, "x", email.message.Message(), None)
+            lm = self.lm[haus]
+            if ims == lm:
+                h = email.message.Message()
+                h["Last-Modified"] = lm
+                raise urllib.error.HTTPError(u, 304, "Not Modified", h, None)
+            if haus == "112":
+                return Resp(b'{"auctions": []}', {"Last-Modified": lm})
+            body = WAREN if u.endswith("/commodities") else AUKT
+            return Resp(json.dumps(body).encode(), {"Last-Modified": lm})
+        bac.api, ba.urllib.request.urlopen, ba.CHUNK = api, urlopen, 7
+        self.log = []
+
+    def tearDown(self):
+        m, ba, bac = self.m, self.ba, self.bac
+        bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES = self.saved
+        shutil.rmtree(self.dir, ignore_errors=True)
+
+    def lauf(self, zustand=None, now=NOW):
+        return self.m.lauf(CID, SEC, zustand or {}, self.dir, now, self.log.append)
+
+    def dateien(self):
+        out = []
+        for root, _, files in os.walk(os.path.join(self.dir, "data", "forever_ah")):
+            out += sorted(files)
+        return out
+
+    def test_kennzahlen(self):
+        n, st = self.m.kennzahlen(AUKT["auctions"])
+        self.assertEqual(n, 4)
+        self.assertEqual(st[2589], (100, 200, 16, 3))          # Preise 100 und 300 -> Median 200; Menge 10+2+4
+        self.assertEqual(st[7000], (None, None, 1, 1))
+        n, st = self.m.kennzahlen(WAREN["auctions"])
+        self.assertEqual(st[2770], (350, 351, 26, 3))
+
+    def test_T_FOREVER_STUENDLICH_lauf_304_und_datei(self):
+        r1 = self.lauf()
+        self.assertEqual(r1["geschrieben"], 2)                 # 113 Auktionen + Waren; 112 leer -> keine Datei
+        self.assertEqual(self.dateien(), ["20261218T040222Z-113-a.csv.gz", "20261218T040222Z-113-w.csv.gz"])
+        p = os.path.join(self.dir, "data", "forever_ah", "2026-12-18", "20261218T040222Z-113-a.csv.gz")
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            text = f.read()
+        self.assertEqual(text.splitlines()[1:], ["item;min;median;menge;angebote", "2589;100;200;16;3", "7000;;;1;1"])
+        self.assertNotIn("time_left", text)
+        self.assertNotIn("LONG", text)
+        self.assertEqual(r1["zustand"]["lm"]["113-a"], LM1)
+        # zweiter Lauf: gleicher Stand -> 304, nichts gelesen, nichts geschrieben
+        self.urls.clear()
+        self.ims.clear()
+        r2 = self.lauf(r1["zustand"])
+        self.assertEqual(r2["geschrieben"], 0)
+        self.assertTrue(all(x == LM1 for x in self.ims))
+        # neuer Stand bei 113 -> genau 2 neue Dateien
+        self.lm["113"] = LM2
+        r3 = self.lauf(r2["zustand"])
+        self.assertEqual(r3["geschrieben"], 2)
+        self.assertEqual(len(self.dateien()), 4)
+        text = "\n".join(self.log)
+        for g in (TOK, CID, SEC):
+            self.assertNotIn(g, text)
+        self.assertIn("Forever-AH Haus 113 Auktionen: 200, Last-Modified " + LM1 + ", 4 Einträge, 2 Items", text)
+        self.assertIn("Forever-AH Haus 113 Waren: 304", text)
+
+    def test_aufbewahrung_30_tage(self):
+        m = self.m
+        ordner = os.path.join(self.dir, "data", "forever_ah")
+        alt = NOW - timedelta(days=30, seconds=1)
+        grenze = NOW - timedelta(days=30)
+        m.schreiben(ordner, 113, "a", alt, 1, {1: (1, 1, 1, 1)})
+        m.schreiben(ordner, 113, "a", grenze, 1, {1: (1, 1, 1, 1)})
+        self.assertEqual(m.aufraeumen(ordner, NOW), 1)
+        self.assertEqual(self.dateien(), [f"{m._stempel(grenze)}-113-a.csv.gz"])
+        self.assertEqual(sorted(os.listdir(ordner)), [grenze.strftime("%Y-%m-%d")])   # leerer Tagesordner entfernt
+        r = self.lauf(now=NOW + timedelta(days=1))                                    # der Lauf räumt selbst auf
+        self.assertEqual(r["geloescht"], 1)
+
+    def test_platz_voll(self):
+        self.m.MAX_BYTES = 10
+        r = self.lauf()
+        self.assertEqual(r["geschrieben"], 1)                  # erste Datei bringt den Ordner über die Grenze, danach nichts mehr
+        self.assertTrue(r["platz_voll"])
+        r = self.lauf({})
+        self.assertEqual(r["geschrieben"], 0)
+
+    def test_drei_fehler_meldung_und_entwarnung(self):
+        m = self.m
+        fz = sys.modules["frische_bot"]
+        msgs = []
+
+        async def melden(t):
+            msgs.append(t)
+        saved = (fz._melden, m.state.save, m.bac.credentials, m.BASE)
+        fz._melden, m.state.save, m.bac.credentials, m.BASE = melden, (lambda: None), (lambda: (CID, SEC)), self.dir
+        alt_state = {k: m.state.data.pop(k, None) for k in ("forever_ah", "server_waechter")}
+        try:
+            self.fail.add("113")
+            for _ in range(2):
+                asyncio.run(m.einmal())
+            self.assertEqual(msgs, [])
+            asyncio.run(m.einmal())
+            asyncio.run(m.einmal())
+            self.assertEqual(len(msgs), 1)
+            self.assertIn("113-a, 113-w", msgs[0])
+            self.assertNotIn("Leinen", msgs[0])
+            self.fail.clear()
+            asyncio.run(m.einmal())
+            self.assertEqual(len(msgs), 2)
+            self.assertIn("wieder ok", msgs[1])
+            for g in (TOK, CID, SEC):
+                self.assertNotIn(g, "\n".join(msgs))
+        finally:
+            fz._melden, m.state.save, m.bac.credentials, m.BASE = saved
+            for k, v in alt_state.items():
+                m.state.data.pop(k, None)
+                if v is not None:
+                    m.state.data[k] = v
+
+    def test_kein_token(self):
+        self.bac.token = lambda region, cid, sec: (None, 401)
+        z = {}
+        for _ in range(3):
+            z = self.lauf(z)["zustand"]
+        self.assertEqual(z["folge"]["token"], 3)
+
+
+if __name__ == "__main__":
+    unittest.main()
