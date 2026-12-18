@@ -230,7 +230,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 1173, Knoten 1383, zusammenhängende Teile 22
+- Wegstücke 1177, Knoten 1383, zusammenhängende Teile 21
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1087 Knoten, Bereich 24–82 / 37–84
   - Teil 2: 99 Knoten, Bereich 28–48 / 43–53
@@ -239,8 +239,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
   - Teil 5: 23 Knoten, Bereich 80–85 / 46–56
   - Teil 6: 17 Knoten, Bereich 18–23 / 54–58
   - Teil 7: 14 Knoten, Bereich 57–58 / 64–69
-  - Teil 8: 11 Knoten, Bereich 56–57 / 84–87
+  - Teil 8: 11 Knoten, Bereich 53–56 / 44–47
 - **Ausreisser:** Wegstück 1169: Sprung 12.5 % von 71.2,64.7 nach 63.9,54.6
+- **Ausreisser:** Wegstück 1177: Sprung 5.9 % von 57.3,49.8 nach 54.6,44.5
 
 ## Dun Morogh (1426)
 
