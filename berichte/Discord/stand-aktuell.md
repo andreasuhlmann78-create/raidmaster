@@ -1,18 +1,13 @@
 # Stand Discord-Sitzung
 
-## Stand 18.12.2026 05:02 · Bot 1.5.213 · Server Infomaniak 2 vCPU / 3,9 GB / 58 GB (Bot + 2 GitHub-Runner + Sicherung)
+## Stand 18.12.2026 05:27 · Bot 1.5.213 auf main, 1.5.214 auf Prüfzweig pruefung/forever-stuendlich · Server 58 GB, 38 GB frei
 
 ## Gerade in Arbeit
-- W4-FOREVER-WERKZEUG (Auftrag 18.12. 04:58) ist umgesetzt, zur Prüfung: blizzard_alle.py --forever-ruleset [--takt MIN].
-  Forever hat Rulesets statt Realms (Fund Homezugriff 04:55). Tests 602 OK.
-  Bericht 2026-12-18-0502-w4-forever-werkzeug.txt; Übergabe an Homezugriff: 2026-12-18-0502-uebergabe-homezugriff-forever-ruleset.txt.
-  Nach der Messung: auswerten (EU-Zuordnung Satz -> Ruleset über Preise/Anzahl, Takt, Grösse, Felder), Bericht an den Supervisor.
-  Bedingungen 2(i) klärt der Supervisor vor jedem Einbau.
-- Alte ZIPs: Werkzeug da (Homezugriff hatte ohne sudo geprüft). Trockenlauf: 795+503 ZIPs entfernen, 6,34 GB frei. OK des Nutzers 17.12. 20:33, FRÜHESTENS 18.12.
-  Übergabe: 2026-12-17-2035-uebergabe-homezugriff-zips-loeschen.txt (Homezugriff).
-  Nach OK (durch Homezugriff oder am PC): Vorher df -h / und Anzahl notieren, dann
-  sudo /opt/raidmaster/.venv/bin/python /opt/raidmaster/tools/server_zips_aufraeumen.py --ausfuehren
-  Danach df -h / und Anzahl notieren und berichten.
+- FOREVER-STUENDLICH (Auftrag 18.12. 05:20) ist umgesetzt, zur Prüfung, auf dem Prüfzweig, NICHT main. Der Bot würde es sonst sofort selbst holen.
+  forever_ah.py: alle 15 Min. bedingt abfragen; nur Kennzahlen in data/forever_ah/; höchstens 30 Tage; 2 GB-Grenze; 3 Fehler -> #bot-befehle.
+  Bericht 2026-12-18-0526-forever-stuendlich.txt. Frage an den Supervisor: Mail-Weg (der Server kann keine Mail senden).
+- W4-FOREVER: gemessen 18.12. 04:08 UTC (Homezugriff). 4 Rulesets, 15 Häuser; Haus 113 = PvP Horde wahrscheinlich (BELEG-113 läuft bei Homezugriff).
+- Alte ZIPs: gelöscht 18.12. 04:09 UTC durch Homezugriff (6,47 GB, frei jetzt 38 GB). Erledigt aus Sicht der Discord-Sitzung.
 - SCAN-BITTE1 (+ Nachtrag 11.12.: Hinweis auf neue AHS-Version): Texte am 10.12. gezeigt; wartet auf Name/Kanal/OK des Nutzers.
   Name NIE ins Repo. Kanal-Nachricht als Rokan (Browser), PN über /pn (Bot).
 - PREIS-DB1: Plan angenommen 08.12.; preisdb_einrichten.sh + DB-Sicherung gebaut, WARTEN auf Freigabe (Auflage 4, Bericht 2026-12-10-1944).
@@ -27,7 +22,7 @@
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, git log --oneline -5 -- auftraege/Discord/, offen-discord.txt lesen.
-2. Supervisor-Antwort zu W4 abwarten (nicht untätig). 3. ZIPs löschen nach OK, Bericht. 4. SCAN-BITTE1 senden (nach Name/Kanal/OK).
+2. Nach Annahme FOREVER-STUENDLICH: Prüfzweig auf main (Cherry-pick), danach Protokoll/Dateigrösse am Server messen lassen. 3. Nutzungsrechte: Supervisor. 4. SCAN-BITTE1 senden (nach Name/Kanal/OK).
 5. Raid-Übersichten 1.2 im Discord prüfen. 6. PREIS-DB1 nach Freigabe: preisdb_einrichten.sh + sicherung_einrichten.sh erneut.
 
 ## Offen beim Nutzer
@@ -35,6 +30,8 @@
 - Alte ZIPs: OK erteilt, frühestens 18.12. (Homezugriff anstossen). Begrüssung aller Neuen über den 31.12. hinaus?
 
 ## Entscheide des Nutzers seit letztem Stand
+- 18.12. 05:18 (via Homezugriff/Supervisor): Forever-AH stündlich messen, Nutzungsrechte klären (Auftrag FOREVER-STUENDLICH).
+- 18.12. 05:05 "lösch die alten Daten" (ZIPs, erledigt durch Homezugriff).
 - 17.12. 20:33 alte ZIPs auf dem Server löschen (6,34 GB): "ja aber nicht mehr heute" -> frühestens 18.12.
 - 17.12. 12:33/12:35 (via Supervisor): Laptop-Wecker aus, Projekte am PC neu; weiterarbeiten bis zum Wechsel, stand-aktuell mit Übergabe.
 - 16.12. 04:39 (via Supervisor) "W4 ja"; 10.12. 16:14 Scan-Bitte an ein Mitglied (Kanal + PM); 08.12. 12:28 PREIS-DB1 E1 30 Tage Stundenwerte.
@@ -49,4 +46,4 @@
 - Öffentliches Repo: keine Spielernamen, Server-Adresse, Tokens; AHledger-Abmachungen nur "Nutzung geklärt".
 - Verboten: #mc-dkp leeren, "Server zurücksetzen", Rolle Mitglied automatisch, config.json/uploader_config.json/daten_config.json/token.txt
   lesen oder ändern, Passwörter tippen.
-- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (602 OK); Befehlsliste: tests/test_befehle_liste.py --schreiben.
+- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (602 OK auf main, 608 auf dem Prüfzweig); Befehlsliste: tests/test_befehle_liste.py --schreiben.
