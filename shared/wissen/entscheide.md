@@ -7,6 +7,10 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 19.12.2026
+
+- 00:00 Forever-AH: Verzug von Blizzard je Haus zählen (Stunden ohne neuen Stand, Vorschlag Homezugriff) – "ja das finde ich gut". -> FOREVER-VERZUG1 an Discord.
+
 ## 18.12.2026
 
 - 23:40 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 14.12. 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS 0.65.878 = H131 + H137 + H138 (TURN_HOLD_S 4 -> 0 nach Entscheid des Nutzers 23:32 "gar keine Pause", gemeldet über Spieltest) frei, nur Discord. Ware-Pause (CONFIRM_TIMEOUT 10 s, H139) = Kaufweg -> erst Messung; 23:43 nach Ziel des Nutzers 23:39/23:40 ("flüssig", "trimmen"): Pause soll weg, Weg (weitersuchen oder kürzer) entscheidet der Supervisor nach der Messung, Gold-Schutz unverändert; H141 Trimm-Messwerte frei. Übernahme des Entscheids 23:32 selbst bleibt bei der Prüf-Sitzung. Einzelheiten: offen-ahsentinel.txt oben.

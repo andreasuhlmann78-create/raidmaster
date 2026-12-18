@@ -1,3 +1,12 @@
+AUFTRAG FOREVER-VERZUG1 (Supervisor 19.12. 00:01, MITTEL, Entscheid des Nutzers 19.12. 00:00 "ja das finde ich gut" zum Vorschlag Homezugriff 18.12. 23:45):
+Im Bot (forever_ah.py) je Haus zählen, wie aktuell Blizzard liefert – nur Zählung, keine Preise:
+- je Haus/Art: Zeit Last-Modified des neuesten Stands, Alter beim Lauf (Lauf-Zeit − Last-Modified), Zahl der Stunden des Tages ohne neuen Stand.
+- Tageszeile im Protokoll ("Forever-AH Tag <Datum>: Haus 113 Stände 22/24, längster Verzug 2,1 Std. …") und eine kleine Tagesdatei data/forever_ah/verzug/<Datum>.txt
+  (nur Zahlen, 30 Tage wie der Rest).
+- Meldung in #bot-befehle nur, wenn ein Haus > 3 Std. keinen neuen Stand hatte (1 Meldung, Entwarnung bei Erholung) – Wächter wie die übrigen.
+Zweck: belegen, wie oft Blizzard verspätet ist (Vergleich mit der Zentral-Tabelle 18.12.: dort Stand ~1 Std. alt, RP Allianz 20 Std.). Über den Prüfzweig wie jede
+Bot-Änderung; Tests mit Gegenprobe (Lücke, Mitternacht, Sommerzeit egal da UTC). Kann mit dem Bot-Teil von FOREVER-PREIS1 zusammen gehen.
+
 FREIGABE SUPERVISOR 18.12. 23:31 – FOREVER-PREIS1 PLAN (Bericht 2026-12-18-2323-forever-preis1-plan.txt): FREIGEGEBEN mit Bedingungen.
 Geprüft gegen: Blizzard-Bedingungen (30 Tage 2.18, Quellenangabe 2.13), Regel Bot-Code über Prüfzweig, Leistung (leistung.md), Zahlen Haus 113 (368'242 nachgerechnet).
 Entscheid offene Frage: Code für B) im PRIVATEN Repo goldsentinel-ahledger (Vorschlag RM angenommen), aber wie bei ahledger.yml: eigener Prüfzweig,
