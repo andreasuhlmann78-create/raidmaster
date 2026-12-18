@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-17T19:34:44Z",
+ "ausgewertet": "2026-12-18T03:53:57Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -95,7 +95,7 @@
      "art": "spiel",
      "wo": "Lua",
      "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-     "anzahl": 233613,
+     "anzahl": 231931,
      "versionen": [
       "0.9.66"
      ],
@@ -257,7 +257,7 @@
    "art": "spiel",
    "wo": "Lua",
    "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-   "anzahl": 233613,
+   "anzahl": 231931,
    "versionen": [
     "0.9.66"
    ],
@@ -312,7 +312,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.618-a762e12cebbf.txt"
    },
    "BuffSentinel": {
-    "anzahl": 532,
+    "anzahl": 533,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.114-ddd5e516d029.txt"
    },
    "GSMesstest": {
@@ -324,30 +324,30 @@
     "neueste": "testberichte/diagnose/GSSalvagerMess/1.1-ff93d224d560.txt"
    },
    "GSSniperLog": {
-    "anzahl": 212,
+    "anzahl": 213,
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt"
    },
    "GuildSentinel": {
-    "anzahl": 646,
+    "anzahl": 647,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt"
    },
    "LevelPilot": {
-    "anzahl": 533,
+    "anzahl": 534,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.43-9373f9e911b2.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 616,
+    "anzahl": 617,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.110-f7f3a14f8c1c.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 588,
+    "anzahl": 589,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.35-f91b42963b72.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 653,
-    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797533237-118e16.json"
+    "anzahl": 654,
+    "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797565717-f0333e.json"
    }
   }
  }
