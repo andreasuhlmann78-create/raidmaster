@@ -17,8 +17,8 @@
   (Zugang zum Server: kennt der Nutzer – nicht im Repo; Messungen am Server macht zurzeit "Homezugriff")
 - Wecker: Diese Sitzung hat KEINE eigenen Wecker/geplanten Aufgaben (Nutzung sparen). Nichts neu zu stellen. (Betreuung "Discord und Zenial"
   gehört zum Projekt Online-Präsenz, nicht hierher.)
-- Nächster Handgriff: die Schritte in 2026-12-17-2020-uebergabe-homezugriff-forever-nachmessung.txt (nur lesen, Werkzeug nach /tmp).
-  Liefert Forever Häuser mit Auktionen: Takt (Last-Modified, 60 Min.), Grösse (blizzard_verdichten.py), Bedingungen (Bericht 2026-12-04-2014).
+- Nächster Handgriff: Supervisor-Annahme von FOREVER-STUENDLICH abwarten (Zweig pruefung/forever-stuendlich). Danach git cherry-pick des
+  Zweig-Commits auf main, Tests, Push. Der Bot holt 1.5.214 selbst; danach Protokoll "Forever-AH" und Dateigrössen am Server ansehen lassen.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, git log --oneline -5 -- auftraege/Discord/, offen-discord.txt lesen.
