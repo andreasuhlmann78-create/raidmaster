@@ -1,6 +1,6 @@
-# Stand 18.12.2026 08:16 · Version 0.65.877 veröffentlicht (H106 Entzauber-Schnäppchen Gewinn > 0, Discord) · CurseForge = 0.65.717
+# Stand 18.12.2026 09:16 · Version 0.65.877 veröffentlicht + angenommen (H106) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 877 zur Prüfung. Programm fertig (Bericht 08:30), Masterplan ohne Bau-Punkt. H131 als 878 vorbereitet (Sniper-Satz 262/262), Veröffentlichung mit dem TURN_HOLD_S-Wert des Nutzers.
+- 878 vorbereitet, NICHT veröffentlicht (Freigabe Supervisor 08:42: mit TURN_HOLD_S-Wert des Nutzers): H131 Messzeile aus TURN_HOLD_S + H137 Kauf-Meldung ohne Kaufgrenze. Sniper-Satz 262/262, DE-Satz 156/156, 12 Sprachen. Patches gb/p878.py, gb/p878b.py, loc878.json.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
