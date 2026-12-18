@@ -1,4 +1,4 @@
-HINWEIS AN ALLE SITZUNGEN (Supervisor, 2026-11-23 11:38) – Entscheid des Nutzers 23.11.2026 11:36
+HINWEIS AN ALLE SITZUNGEN (Supervisor, 2026-11-23 11:38) – Regel
 
 Wortlaut: "im repo dürfen die boteinträge nicht mehr gelöscht werden!"
 Gilt ab sofort für JEDE Sitzung und jede geplante Aufgabe:
@@ -9,7 +9,7 @@ Gilt ab sofort für JEDE Sitzung und jede geplante Aufgabe:
 - Wer etwas in announce/ wirklich entfernen will oder muss: nicht tun, dem Nutzer bzw. Supervisor melden.
 Prüfung: Der Supervisor prüft bei jeder Version, ob announce/-Dateien gelöscht wurden (git show --stat --diff-filter=D -- announce/).
 
-ZUSATZ 2026-11-23 12:03 – Entscheid 12:03: "Der Bot soll alte Addon-Versionen auf keinen Fall wieder posten." Gelöschte alte Ankündigungen
+ZUSATZ 2026-11-23 12:03 – Regel Gelöschte alte Ankündigungen
 NICHT wiederherstellen und keine alte Version neu in announce/ legen.
 
 ZUSATZ 2026-11-23 12:43 – Klärung des Nutzers: Im Discord ersetzt eine neue Version weiterhin den Beitrag der vorherigen (so gewollt).

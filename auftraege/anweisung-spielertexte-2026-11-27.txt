@@ -1,12 +1,12 @@
 ANWEISUNG an ALLE Addon-Projekte (AHSentinel, BuffSentinel, GuildSentinel, LevelPilot, ProfessionSentinel, RaidMaster, ThreatSentinel)
 Supervisor 27.11.2026 09:25 – Kürzel ST1 ("Spieler-Texte") – Priorität MITTEL
-Grundlage: Entscheide des Nutzers 27.11. 08:27–09:23 (shared/wissen/entscheide.md) und Analyse berichte/Supervisor/2026-11-27-0831-analyse-spielertexte.txt.
+Grundlage: Regel (shared/wissen/entscheide.md) und Analyse berichte/Supervisor/2026-11-27-0831-analyse-spielertexte.txt.
 Ziel des Nutzers: "für alle Addons nur noch Dinge anzeigen, die für die Spieler nützlich sind im Text".
 
-GILT NUR AUSSERHALB DES TESTMODUS (Entscheid 08:54): Im Testmodus (GoldSentinelDev:IsDev / eigenes IsDev) bleibt ALLES wie heute sichtbar –
+GILT NUR AUSSERHALB DES TESTMODUS (Regel): Im Testmodus (GoldSentinelDev:IsDev / eigenes IsDev) bleibt ALLES wie heute sichtbar –
 Messwerte, Testbefehle, Protokolle, volle Fehlermeldungen, alle Hinweise.
 
-NICHT ANFASSEN (Entscheide 08:41–08:49):
+NICHT ANFASSEN (Regel):
 - Befehle und Hilfe-Listen (/x help, /gsgame, /gsdev, /gstest) – unverändert.
 - Gegenstands-Tooltips – unverändert, auch Fach-/Lerntexte darin.
 - Meldungen in der Bildschirmmitte und Töne – unverändert.

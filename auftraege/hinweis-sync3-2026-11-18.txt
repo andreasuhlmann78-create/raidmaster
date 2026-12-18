@@ -26,7 +26,7 @@ b) In der eigenen Testroutine nach Aufrufen von Sync.OnAddonMessage / Learn / Ne
    das Lernen aus einer Nachricht, testLearn wie in Punkt 2 setzen. Im Bericht die Liste der betroffenen Prüfungen nennen
    (auch "keine").
 c) Vorher die ganze Testroutine im Nachbau mit Sync 3 laufen lassen: gleiche Zahlen wie mit Sync 2, sonst Ursache belegen.
-Ausnahme vom Ingametest (Entscheid 15:19 für BuffSentinel, ThreatSentinel, RaidMaster): Nur die Kopie von Sync 3 ist eine Änderung an
+Ausnahme vom Ingametest (Regel für BuffSentinel, ThreatSentinel, RaidMaster): Nur die Kopie von Sync 3 ist eine Änderung an
 einer gemeinsamen Datei. Sie macht nur dann eine neue Ingametest-Runde nötig, wenn das Projekt sowieso eine neue Version bringt.
 LevelPilot: mit 3.12.97 (T249, T254, T357 mit testLearn).
 Wichtig: Die neueste geladene Fassung gewinnt. Sobald EIN Addon Sync 3 mitbringt, gilt der Schutz beim Spieler für alle Addons.

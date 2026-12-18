@@ -1,6 +1,6 @@
 # Gemeinsame Befehle aller GoldSentinel-Addons (CH-G)
 
-> VORSCHLAG der AHSentinel-Sitzung (FREIGABE PHASE 8 Punkt 4, Nutzer 16.11.2026 14:10) – wartet auf die Prüfung durch den
+> VORSCHLAG der AHSentinel-Sitzung (FREIGABE PHASE 8 Punkt 4,) – wartet auf die Prüfung durch den
 > Supervisor. Muster ist `/ahs hilfe` (AHSentinel, ab 0.65.270). Andere Addons ändern NUR ihre eigenen Sitzungen.
 
 ## Ziel

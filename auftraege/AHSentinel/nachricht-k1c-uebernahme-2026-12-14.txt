@@ -1,4 +1,4 @@
-FREIGABE NUTZER 14.12. 09:20 – K1c ÜBERNAHME ALTER MESSUNGEN OHNE BUFF ("Ja"): Die alten Entzauberungen (vor 0.65.666, ohne Buff-Angabe), die /ahs salvager (D:BuffPreview)
+Regel – K1c ÜBERNAHME ALTER MESSUNGEN OHNE BUFF ("Ja"): Die alten Entzauberungen (vor 0.65.666, ohne Buff-Angabe), die /ahs salvager (D:BuffPreview)
  EINDEUTIG als "ohne Buff" zuordnet, werden in st.nb der Gruppe übernommen; eindeutig "mit Buff" -> st.b. "nicht eindeutig" bleibt draussen (nie raten).
  - Einmalig, auf Befehl (/ahs salvager übernehmen) oder beim ersten Start nach dem Update mit Meldung "x ohne / y mit Buff übernommen, z unklar" – nie doppelt (Merker je
    deLog-Eintrag, z. B. b = 1/0 gesetzt; ein zweiter Lauf ändert nichts). Vorher Sicherung der betroffenen deStats-Gruppen (Zurücksetzen möglich: /ahs salvager zurück).

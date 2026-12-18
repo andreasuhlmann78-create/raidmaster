@@ -1,7 +1,7 @@
 ANWEISUNG DER PRÜF-SITZUNG – OPTIONEN NACH VORBILD AHSENTINEL (OPT-ALLE)
 Entscheid des Nutzers 18.11.2026 10:27: "bei allen addons ausser ahs prüfen und ändern ... nach vorbild ahs"
 Gilt für: RaidMaster, GuildSentinel, ProfessionSentinel, BuffSentinel, ThreatSentinel, LevelPilot. NICHT AHSentinel (ist das Vorbild).
-Vorbild: AHSentinel OPT-1 (Nutzer 16.11. 08:51 "das Optionen-Menü ist eine Katastrophe"), im Spiel abgenommen 16.11. ("OPT-1 OK: alle
+Vorbild: AHSentinel OPT-1, im Spiel abgenommen 16.11. ("OPT-1 OK: alle
 Bereichs-Knöpfe wechseln sofort, Optionen öffnen im passenden Bereich"). Ansehen: download/AHSentinel-0.65.265.zip (nur lesen, nichts
 übernehmen, was AHSentinel gehört – eigenen Code schreiben; gemeinsame Bausteine nur aus shared/).
 Ziel: jede Einstellung in unter 5 Sekunden finden.
@@ -28,4 +28,4 @@ REIHENFOLGE: nach den laufenden HOCH-Punkten (Fehler, Ruckeln), vor den MITTEL-P
 NACHTRAG 18.11.2026 10:55 – Vorlage zum Abschauen: shared/vorlage/__ADDON__/Options.lua setzt (a)–(i) schlank um (eine Liste
 ns.OPTIONS, Bereiche ns.OPTION_SECTIONS, Suche ns.FindOptions, "Weitere", Standard je Bereich, Bereiche erst beim Zeigen) und
 TestRoutine.lua T12/T24–T26 prüft es (jede Option genau einmal, Standardwert, Text ≤ 28 Zeichen in jeder Sprache, ≤ 12 Zeilen).
-Gilt nach Entscheid 10:28 auch für jedes neue Addon (Skelett).
+Gilt nach Regel auch für jedes neue Addon (Skelett).

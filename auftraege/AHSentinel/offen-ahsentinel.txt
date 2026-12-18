@@ -486,7 +486,7 @@ PRÜFUNG 0.65.858 (Supervisor 17.12. 12:44, Wecker) – 858 (H121 Blizzard-Werte
  unverändert: AHledgerAPI speichern, DATEN-ARCHIV1-Ablage – bleiben WARTET AUF NUTZER), kein RELEASE-KANDIDAT (CurseForge = 0.65.717). AHS still: nein (letzter Commit 12:32).
  Reihenfolge für AHS: laut BEFEHL 12:38 und Stand/Masterplan weiter; W4 Stufe (3) erst nach (2)/(3) der Prüf-Sitzung bzw. des Discord-Projekts.
 
-AUFTRAG NUTZER 17.12. 12:40 – STARTTEXT FÜR DEN NACHFOLGER AM PC, MIT INTERNEN WECKERN (Pflicht, heute vor dem Wechsel)
+Regel – STARTTEXT FÜR DEN NACHFOLGER AM PC, MIT INTERNEN WECKERN (Pflicht, heute vor dem Wechsel)
 "Wichtig ist: AHS, Supervisor und RM müssen mit internen Weckern arbeiten."
  - Lege berichte/AHSentinel/starttext-nachfolger-pc.txt an (Deutsch, höchstens 40 Zeilen, keine Namen/Tokens). Der Nutzer kopiert ihn heute Abend in den neuen Chat am PC.
  - Inhalt: Rolle der Sitzung; zuerst git pull --rebase, CLAUDE.md, berichte/AHSentinel/stand-aktuell.md und auftraege/AHSentinel/offen-*.txt lesen;
@@ -495,13 +495,13 @@ AUFTRAG NUTZER 17.12. 12:40 – STARTTEXT FÜR DEN NACHFOLGER AM PC, MIT INTERNE
    danach ohne Pause am nächsten Punkt weiterarbeiten.
  - Nach jeder Änderung am Stand den Starttext aktuell halten. Push + Nachprüfung wie immer.
 
-BEFEHL NUTZER 17.12. 12:38 – AHSentinel ARBEITET BIS HEUTE ABEND WEITER (bis zum Wechsel an den Nachfolger am PC). Offene Punkte der Reihe nach, Wecker bleiben aus,
+Regel – AHSentinel ARBEITET BIS HEUTE ABEND WEITER (bis zum Wechsel an den Nachfolger am PC). Offene Punkte der Reihe nach, Wecker bleiben aus,
  stand-aktuell.md mit Abschnitt "Übergabe an den Nachfolger am PC" nach jedem Schritt (siehe nachricht-weiterarbeiten-bis-wechsel-pc-2026-12-17.txt).
 
-BEFEHL NUTZER 17.12. 12:35 – WEITERARBEITEN bis zum Wechsel an den Nachfolger am PC (siehe nachricht-weiterarbeiten-bis-wechsel-pc-2026-12-17.txt).
+Regel – WEITERARBEITEN bis zum Wechsel an den Nachfolger am PC (siehe nachricht-weiterarbeiten-bis-wechsel-pc-2026-12-17.txt).
  Masterplan/offene Punkte weiter umsetzen, Wecker bleiben aus, stand-aktuell.md mit Abschnitt "Übergabe an den Nachfolger am PC" nach jedem Schritt.
 
-DRINGLICH NUTZER 17.12. 12:33 – LAPTOP-WECKER AUS: siehe auftraege/AHSentinel/nachricht-laptop-wecker-aus-2026-12-17.txt. Deine beiden Wecker sind aus. Keine neuen stellen.
+Regel – LAPTOP-WECKER AUS: siehe auftraege/AHSentinel/nachricht-laptop-wecker-aus-2026-12-17.txt. Deine beiden Wecker sind aus. Keine neuen stellen.
  Arbeit sauber abschliessen, stand-aktuell.md mit Abschnitt "Neu aufsetzen am PC" schreiben, dann auf den Neustart am PC heute Abend warten.
 
 PRÜFUNG 0.65.857 (Supervisor 17.12. 12:18, Sicherheits-Wecker) – 857 (W4-BAU Stufe (1), Auflagen A1–A6) ANGENOMMEN MIT BEFUND H121 (NIEDRIG, erst vor Stufe (3)).
@@ -531,7 +531,7 @@ AUFTRAG NUTZER 17.12. 09:12: "Wenn nichts mehr zu tun – mit Masterplan." Sind 
  Masterplan-Entscheiden 16.12. 04:38–04:42 (F2-LUECKE1 fertig, DATEN-ARCHIV1 Teil Addon, W4 erst Plan, "kleine KI" nicht bauen). Grosse neue Funktionen: zuerst Plan als
  Bericht, Supervisor gibt frei. Neue Befunde aus Prüfungen/Spieltest haben weiter Vorrang.
 
-FREIGABE SUPERVISOR 17.12. 09:40 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers) – PLAN W4-BAU (Bericht 2026-12-16-0446-w4-bau-plan.txt,
+FREIGABE SUPERVISOR 17.12. 09:40 (an Stelle des Nutzers, Regel, doppelt geprüft – kein Entscheid des Nutzers) – PLAN W4-BAU (Bericht 2026-12-16-0446-w4-bau-plan.txt,
  FRAGE aus Bericht 2026-12-17-0923-inventur-masterplan.txt): STUFE (1) AHS-Seite OHNE Daten FREI. Keine neue AHS-Version seit 0.65.856 (geprüft 08:15).
  Doppelt geprüft: (a) entscheide.md 16.12. 04:39 "W4 ja" + offen-ahsentinel.txt FREIGABE NUTZER 04:39 (Auftrag W4-BAU: Plan zuerst, Supervisor prüft, dann Bau) –
   alle verlangten Plan-Punkte vorhanden: Quelle/Abruf ausserhalb des Spiels (1), Format (2), ≤ 200 KB (3), Alter je Datensatz + Anzeige (4), Aktualisierung je
@@ -575,7 +575,7 @@ PRÜFUNG 0.65.856 (Supervisor 17.12. 08:15, Sicherheits-Wecker) – 856 (H85 Pla
  keine FRAGE AN SUPERVISOR, kein RELEASE-KANDIDAT (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 07:39).
  Reihenfolge für AHS: H85 Nachtrag nach dem nächsten Upload (Schritt-0-Zahlen), dann laut Stand.
 
-FREIGABE SUPERVISOR 17.12. 07:16 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers) – PLAN H85 v2 (Bericht 2026-12-17-0653-plan-h85-v2.txt):
+FREIGABE SUPERVISOR 17.12. 07:16 (an Stelle des Nutzers, Regel, doppelt geprüft – kein Entscheid des Nutzers) – PLAN H85 v2 (Bericht 2026-12-17-0653-plan-h85-v2.txt):
  SCHRITT 0 (Messung) FREI: MW-SPRUNG-Zeile um "jetzt <A:GetCurrent> (Faktor zum Median)" und Einstufung "würde ersetzen / nur markieren", MW-SPRUNG-SUMME um
  "würde ersetzen n, nur markieren m". Bedingungen: NODEV wie bisher, höchstens 20 Einzelzeilen je Sitzung, ohne Namen, KEINE Verhaltensänderung (A:GetMarketValue und
  alle Aufrufer unverändert), GetCurrent nur für Sprung-Items (Leistung), Gegenprobe 855. Korrekturen 00:19 (a)+(b) im Plan richtig umgesetzt (nur eigene Daten, kein
@@ -1305,7 +1305,7 @@ H81 (MITTEL, Daten-Archiv, vor dem Uploader-Teil) Kennung "n" in books.log wird 
  Zähler ausserhalb wäre es eindeutig). Test mit Gegenprobe (808 rot): Buchen, AI.All, Restart, Buchen, AI.All -> keine Kennung doppelt, keine neue Buchung n = 0.
  Kleiner Fix, vor dem Uploader-Teil. Kaufweg nicht anfassen.
 
-FREIGABE SUPERVISOR 16.12. 12:18 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers; Sicherheits-Wecker)
+FREIGABE SUPERVISOR 16.12. 12:18 (an Stelle des Nutzers, Regel, doppelt geprüft – kein Entscheid des Nutzers; Sicherheits-Wecker)
  auf FRAGE AN SUPERVISOR DATEN-ARCHIV1 (1) books LOG_HARD 20000 -> 40000 (Bericht 2026-12-16-1147):
  (c) FREI: LOG_HARD bleibt 20000, nichts bauen. Begründung: jede Anhebung über ~21000 lässt den alten Client beim Rückwechsel über die Grenze 0,4 s (11:19) stocken
      (25000: 1,5–1,6 s; 40000: 8,6–10,2 s) und Buchungen nach dem Stichtag verlieren. Heute 14633 Einträge auf Rechner A -> Grenze erst in ~30 Tagen; bis dahin kann
@@ -1338,7 +1338,7 @@ PRÜFUNG 0.65.805–0.65.806 (Supervisor 16.12. 11:19, Sicherheits-Wecker) – 8
  Spieltest 805–806 eingetragen. AHS still: nein (letzter Commit 11:06). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717), kein CurseForge-Release -> keine Spieler-Antworten.
  Neue CurseForge-Meldungen: keine (Bericht 2026-12-16-1051: 46 Kommentare unverändert). FRAGE AN SUPERVISOR ledger 20000 (Bericht 1106) -> beantwortet unten.
 
-FREIGABE SUPERVISOR 16.12. 11:19 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers; Sicherheits-Wecker)
+FREIGABE SUPERVISOR 16.12. 11:19 (an Stelle des Nutzers, Regel, doppelt geprüft – kein Entscheid des Nutzers; Sicherheits-Wecker)
  auf FRAGE AN SUPERVISOR DATEN-ARCHIV1 (1) ledger 5000 -> 20000 (Bericht 2026-12-16-1106):
  (c) Kappung ledger 5000 -> 10000: FREI MIT AUFLAGEN. Begründung: gleiche Grössenordnung wie die schon angenommene deLog-Anhebung (802, alter Client einmalig ~0,27 s);
      Verschiebe-Arbeit des alten Clients (je table.remove ganze Liste) für 10000 -> 5000 rund ein Fünftel von 20000 -> 5000 (5000 × ~7500 statt 15000 × ~12500
@@ -1478,7 +1478,7 @@ PRÜFUNG 0.65.792 (Supervisor 16.12. 07:42, Wecker) – 792 (H69 Markt › Heute
  Tests laut Bericht (s792 7/7 mit/ohne UI_REAL, 12/12 Sprachen, Gegenprobe 791 FAIL 263/200; Markt/Heute 103/103, Gold 57/57) – Hinweis, keine eigene Freigabe.
  Spieltest H69 eingetragen. AHS still: nein (letzter Commit 07:30). Kein RELEASE-KANDIDAT (CurseForge = 0.65.717). Keine neuen Spieltest-Berichte.
 
-FREIGABE SUPERVISOR 16.12. 07:42 (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers; Wecker)
+FREIGABE SUPERVISOR 16.12. 07:42 (an Stelle des Nutzers, Regel, doppelt geprüft – kein Entscheid des Nutzers; Wecker)
  auf FRAGE AN SUPERVISOR F2-LUECKE1 Lesestellen (Bericht 2026-12-16-0730): Variante a+b FREI, mit Auflagen.
  Geprüft (Code 0.65.792): GetCurrent AHAnalyzerPro 2269–2285 (neuester Eintrag gilt, auch Sync; S3 nur gleiche Stunde) und OwnMarketValueRaw 2519 ff. (Schleife 2536–2546
   nimmt Sync mit, HS-Kennzeichen) – Befund des Berichts stimmt. Fremd.lua 15–17 (F3: Sniper/Wächter/Kauf/Einstellen nur GetMarketValue = eigene Daten; AHledger nur über
@@ -2638,7 +2638,7 @@ PRÜFUNG 0.65.715 + H33 (Test) (Supervisor 15.12. 01:33, Sicherheits-Wecker) –
   (Gegenprobe vor H13) – wie berichtet.
  H38 (MITTEL, Anzeige/Psychologie, VOR DEM RELEASE-KANDIDATEN – die Spieler-Notizen bitten die Spieler, die Ausgabe zu posten) PREISQUELLE ZEIGT INTERNE SCHLÜSSEL:
   Tooltip.lua 671 schreibt "· Quelle: <msrc>" mit dem rohen internen Schlüssel ("eigen", "gemischt", "ahledger", "start", "gehirn") – auch im englischen und den
-  anderen 8 Sprachen ("source: eigen"). Gegen Entscheid Nutzer 05.12. 19:33 (im Spiel nie "Gehirn", Quelle nur im Entwicklermodus) und QUELLE-TEXT1 (07.12. 16:38).
+  anderen 8 Sprachen. Gegen Regel (im Spiel nie, Quelle nur im Entwicklermodus) und QUELLE-TEXT1 (07.12. 16:38).
   Auftrag: Quelle als übersetzter Text (z. B. "eigener Scan" / "eigener Scan + AHledger" / "AHledger" / "Startwert"); "gehirn" ohne Entwicklermodus nur "Marktwert"
   (keine Quelle), roher Schlüssel nur im Entwicklermodus. Ist das Label schon eindeutig (SourceLabel), die Quelle nicht doppelt nennen. Test s726 ergänzen (enUS: kein
   deutsches Wort; Gehirn an: kein "gehirn" ohne Entwicklermodus) + Gegenprobe 715. Kein Gold-Weg.
@@ -3038,7 +3038,7 @@ PRÜFUNG 0.65.697–698 (Supervisor 14.12. 15:42) – ANGENOMMEN.
 
 PRÜFUNG 0.65.693–696 (Supervisor 14.12. 14:55) – ANGENOMMEN. Montagsprogramm a)–g) damit umgesetzt; weiter nach Inventur 14:28 (Masterplan).
  Datei-Abgleich 692->696: Sniper, UI_Sniper, Watcher, UI_Watcher, Buy, Seller unverändert; Books nur BK.FARM_IDLE_S 300 -> 1800. Kein Gold-Weg geändert.
- 693 FARM-AFK1/EP1: Pausen bis 30 Min. zählen voll, > 30 Min. endet die Sitzung beim letzten Ereignis (Pause zählt nicht) – entspricht Entscheid 08.12. 16:49.
+ 693 FARM-AFK1/EP1: Pausen bis 30 Min. zählen voll, > 30 Min. endet die Sitzung beim letzten Ereignis (Pause zählt nicht) – entspricht Regel.
   EP/Std ab 10 Min., Messzeile FARM-EP (Werte "geschützt" erkannt). Angepasste alte Tests prüften die ersetzte 5-Min.-Regel – zulässig.
  694 Lager-Zeile 67 vs. 202: nur Anzeige/Tooltip (Activity, UI_Ledger). Erklärung (fremde Stück + FEHLBESTAND-DE1) schlüssig; Anteile = Verdacht, zu messen (/ahs fehlbestand de).
  695 AHledger: nur Messzeile in Fremd.lua (Namen, nie Werte). Befund "liefert keine Ausbeuten" belegt durch Doku-Stand + Diag 06.12.; nichts zu bauen.
@@ -3263,12 +3263,12 @@ PRÜFUNG 0.65.692 (Supervisor 14.12. 14:08) – ANGENOMMEN. Montagsprogramm g) T
  unberührt ✓ (altes AH: complete war dort schon full == true). K1c BuffApply (nur eindeutig, Merker gegen doppelt, Sicherung/zurück), a) Material-Vorabruf, b) Kauf-Meldung
  im Chat + Rundung Kopf laut Berichte. Angenommen. ZWEITPRÜFUNG 665 DAMIT VOLLSTÄNDIG UMGESETZT (Spieltest-Liste im Bericht 0.65.680). Montagsprogramm läuft (a, b fertig). <<<
 
->>> ENTSCHEID NUTZER 14.12. 09:25 – NUR ÜBER DAS REPO ("Ich habe nichts eingefügt ... alles über Repo"): Der Nutzer fügt KEINE Texte in die AHS-Sitzung ein. AHS liest Aufträge
+>>> Regel – NUR ÜBER DAS REPO: Der Nutzer fügt KEINE Texte in die AHS-Sitzung ein. AHS liest Aufträge
  und Antworten auf eigene Fragen ausschliesslich hier (offen-ahsentinel.txt oben) – bei jedem eigenen Wecker git pull --rebase und diese Datei prüfen. Eine Frage an den
  Nutzer nie im Chat abwarten: in den Bericht schreiben, am nächsten Punkt weiterarbeiten, Antwort kommt über den Supervisor ins Repo. Antworten bis jetzt: 09:12 A1 frei,
  09:20 K1c frei, 09:20 Reihenfolge Montagsprogramm -> Masterplan (alles oben). <<<
 
->>> ENTSCHEID NUTZER 14.12. 09:20 – REIHENFOLGE NACH DER ZWEITPRÜFUNG ("wenn AHS fertig ist, bitte mit dem Montagsprogramm weitermachen ... danach mit Masterplan"):
+>>> Regel – REIHENFOLGE NACH DER ZWEITPRÜFUNG:
  1. Erst fertig: A1 SUCHE-VOLL1 (Freigabe 09:12) und K1c Übernahme alter Messungen (Freigabe 09:20), dann Bericht mit Spieltest-Liste 666–K1c.
  2. MONTAGSPROGRAMM = alles, was am 12.12. auf "nach dem Release / ab Montag" gelegt wurde (in dieser Datei), in dieser Reihenfolge:
     a) Materialpreise beim AH-Öffnen vorab holen, nur benötigte (TT-LIVE1 Rest, Entscheid 12.12. 10:45);
@@ -3283,7 +3283,7 @@ PRÜFUNG 0.65.692 (Supervisor 14.12. 14:08) – ANGENOMMEN. Montagsprogramm g) T
  3. Danach MASTERPLAN (auftraege/AHSentinel/masterplan-ahsentinel.txt, v2 27.11.): ab dem ersten noch offenen Schritt weiter; zuerst den Stand je Schritt gegen
     offen-ahsentinel.txt prüfen (Inventur), im Bericht nennen, wo ihr steht. Entscheide seit 27.11. (entscheide.md) haben Vorrang vor dem Masterplan. <<<
 
->>> FREIGABE NUTZER 14.12. 09:20 – K1c ÜBERNAHME ALTER MESSUNGEN OHNE BUFF ("Ja"): Die alten Entzauberungen (vor 0.65.666, ohne Buff-Angabe), die /ahs salvager (D:BuffPreview)
+>>> Regel – K1c ÜBERNAHME ALTER MESSUNGEN OHNE BUFF ("Ja"): Die alten Entzauberungen (vor 0.65.666, ohne Buff-Angabe), die /ahs salvager (D:BuffPreview)
  EINDEUTIG als "ohne Buff" zuordnet, werden in st.nb der Gruppe übernommen; eindeutig "mit Buff" -> st.b. "nicht eindeutig" bleibt draussen (nie raten).
  - Einmalig, auf Befehl (/ahs salvager übernehmen) oder beim ersten Start nach dem Update mit Meldung "x ohne / y mit Buff übernommen, z unklar" – nie doppelt (Merker je
    deLog-Eintrag, z. B. b = 1/0 gesetzt; ein zweiter Lauf ändert nichts). Vorher Sicherung der betroffenen deStats-Gruppen (Zurücksetzen möglich: /ahs salvager zurück).
@@ -3291,7 +3291,7 @@ PRÜFUNG 0.65.692 (Supervisor 14.12. 14:08) – ANGENOMMEN. Montagsprogramm g) T
  - Danach Tooltip/Liste: Bänder mit >= 10 ohne Buff rechnen gemessen. Im Bericht: je Gruppe vorher/nachher n ohne Buff und Wert eines Beispiel-Items.
  Test mit Gegenprobe: eindeutig/unklar/doppelt ausgeführt/zurück. Nach A1 oder davor – nächster Punkt. <<<
 
->>> FREIGABE NUTZER 14.12. 09:12 – A1 SUCHE-VOLL1 ("Ja ändern"): Buy.lua darf auch für A1 geändert werden (Antwort auf die Frage von 08:07). Nur die Stellen der Suche
+>>> Regel – A1 SUCHE-VOLL1: Buy.lua darf auch für A1 geändert werden (Antwort auf die Frage von 08:07). Nur die Stellen der Suche
  (Ende ohne HasFull, Zwischenspeicher "vollständig", Anzeige "unvollständig"), kleinster Diff, Kaufweg unverändert; 56 Einkauf (Gold) + Such-Szenarien als Abnehmer, Gegenprobe gegen 678.
  Danach: alle Punkte der Zweitprüfung umgesetzt -> Bericht mit der gesammelten Spieltest-Liste (alle Punkte 666–A1) für den Nutzer. <<<
 
@@ -3826,7 +3826,7 @@ ENTSCHEID NUTZER 08.12.2026 18:50: CurseForge HEUTE NICHTS hochladen (download/ 
 ABNAHME 0.65.636 (TON-WEG, VERKAUF-TEXT) – Supervisor 08.12.2026 18:08: CODE ANGENOMMEN. SN-Dateien byte-gleich mit 635 (Seller.lua unverändert). s644 PASS 9/9, Gegenprobe 635 FAIL 6.
  Weiter: GetItemInfo-Rückfall (7 Dateien), FARM-AFK1, FARM-EP1, 633d, 633e.
 
-FARM-EP1 (MITTEL, Wunsch Nutzer 08.12.2026 17:53 "fehlt da nicht XP pro Stunde?" – Supervisor 17:58; Bilder 16:31/16:50/17:32, Leiste Farmen live):
+FARM-EP1 (MITTEL, Regel – Supervisor 17:58; Bilder 16:31/16:50/17:32, Leiste Farmen live):
  Die Leiste zeigt nur "sicher · Beute · Gold/Std", keine EP/Std. EP/Std steht heute nur im Tooltip (Zeile "Erfahrung", erst nach 10 Min. und nur wenn s.xp > 0).
  SOLL: (1) Leiste: nach Gold/Std "· 22 k EP/Std" (nicht auf Höchststufe; vor 10 Min. "EP lernt noch" bzw. weglassen – gleiche Regel wie Gold/Std), Tooltip wie bisher mit
  "Stufe N in etwa …". (2) BELEGEN, dass s.xp im Spiel wirklich zählt (PLAYER_XP_UPDATE, UnitXP in Forever evtl. geschützt – 629 D2): Diag FARM-EP je Sitzung (xp, aktive s,
@@ -3839,7 +3839,7 @@ ABNAHME 0.65.634 (633a, 633b, 633c-Messung) + 0.65.635 (619d) – Supervisor 08.
  Im Spiel zu bestätigen: verkaufte Auktion verlässt "Aktiv" sofort, kein Abbrechen-X; Marktrichtung > 0 Tage (nach Scan). 633d (Unterwegs) mit 633b-Fix mitprüfen.
  Weiter: 0.65.636 TON-WEG, GetItemInfo-Rückfall 7 Dateien, FARM-AFK1, 633e.
 
-FARM-AFK1 (MITTEL, Entscheid Nutzer 08.12.2026 16:49 – Supervisor 16:52): Wortlaut "die Silbermessung muss nicht stoppen, weil man mal 5 Minuten AFK ist … das gehört dazu".
+FARM-AFK1 (MITTEL, Regel – Supervisor 16:52): Wortlaut.
  Heute (FarmSession.lua FS.IDLE_S = 300, FS:Activity): Lücken > 5 Min. zwischen zwei Aktivitäten zählen NICHT als aktive Zeit -> Gold/Std. wird zu hoch.
  SOLL: Pausen gehören zur Sitzung – die ganze Zeit von Start bis Ende zählt (Ende wie bisher: Rasten/Stadt/Gasthaus, AH-Fenster, Ladebildschirm, Abmelden, Stopp von Hand).
  Schutz gegen "Rechner lief über Nacht": erst nach 30 Min. ohne jede Aktivität endet die Sitzung beim letzten Ereignis (Vorschlag Supervisor, dem Nutzer gemeldet – bis zu seiner
@@ -3891,14 +3891,14 @@ ABNAHME 0.65.631 (B2 D:Prior-Zwischenspeicher) – Supervisor 11:35: CODE ANGENO
  s637 PASS 16/16 (Gold-Werte gleich für 7 708/7 708 Items, Abfall 2 438 KB -> 0 KB), Gegenprobe 630 FAIL 1; s487 PASS 14/14. deNever bei jedem Aufruf frisch – gut.
  Weiter: 622a (Freigabe 11:22), AHL-ABSATZ-FILTER1 Weg 1+2.
 
-AUFTRAG AHL-ABSATZ-FILTER1 (MITTEL, Entscheid Nutzer 08.12.2026 11:25 – Supervisor 11:27): prüfen, wo der AHledger-Absatz stimmt – NUR MESSEN, Hauptwert bleibt unverändert
+AUFTRAG AHL-ABSATZ-FILTER1 (MITTEL, Regel – Supervisor 11:27): prüfen, wo der AHledger-Absatz stimmt – NUR MESSEN, Hauptwert bleibt unverändert
  (F2 offen; eigene Messung zuerst, AHledger "geschätzt"). Wortlaut: "Ja mach das so, aber wenn die Zahlen vom Gehirn schlechter werden, bitte aufpassen."
  Weg 1 je Item: wo AHS und AHledger beide einen Absatz haben, Verhältnis AHledger/eigen je Tag; "stimmt", wenn an ≥ 3 Tagen zwischen 0,5 und 2, sonst "unzuverlässig".
  Weg 2 je Gruppe: Verhältnis (Median) je Warengruppe (fcGroups) × Preisband (<1s, 1s–1g, 1g–10g, >10g), nur Zellen mit ≥ 20 Items; daraus Korrekturfaktor.
  Ausgabe: Diag AHL-ABSATZ-FILTER (NODEV, beim Abmelden: je Gruppe/Band n, Median-Verhältnis, Anteil "stimmt") + db.ahlAbsatzFilter (klein, ohne Namen) für den Upload.
  Im Spiel ändert sich NICHTS an Empfehlungen/Mengen/Tooltip, bis der Nutzer F2 mit diesen Zahlen entscheidet. Tests + Gegenprobe; Bericht mit Zahlen aus dem nächsten Upload.
 
-FREIGABE 622a (Nutzer 08.12.2026 11:22 "AHS darf es ändern" – Supervisor 11:23): Sniper.lua NUR Sn:StatsText (Statuszeile "… 0 Stück · Ø - s"). Ohne Wert den Teil
+FREIGABE 622a ( – Supervisor 11:23): Sniper.lua NUR Sn:StatsText (Statuszeile. Ohne Wert den Teil
  weglassen, mit Wert benennen (z. B. "Ø Reaktion 1,4 s"), 12 Sprachen. Keine andere Zeile in Sniper.lua; Diff im Bericht vollständig; eigene Version nur dafür.
  Test + Gegenprobe; übrige SN-Dateien byte-gleich.
 
@@ -4240,7 +4240,7 @@ UPLOAD 16:56 (Supervisor 07.12.2026 16:58; Diag-Export AHS 0.65.610 vom 16:55:59
 TESTROUTINE 0.65.610 Teil haendler (Supervisor 07.12.2026 16:56; Lauf 16:55): 9 OK / 0 FEHLER, Sandbox OK, SK1-a Händler 1/1 stimmig. Keine neuen Befunde
  (TR610a–e gelten unverändert, gleiche Werte). HAENDLER-HAENGT: kein Hängen gemeldet; Messung erst mit dem nächsten Upload auswertbar.
 
-TESTROUTINE 0.65.610 Teil berufe (Supervisor 07.12.2026 16:55; Lauf des Nutzers 16:55 nach /reload, Entwicklermodus an): 11 OK / 0 FEHLER, Sandbox OK.
+TESTROUTINE 0.65.610 Teil berufe (Supervisor 07.12.2026 16:55; Lauf nach /reload, Entwicklermodus an): 11 OK / 0 FEHLER, Sandbox OK.
  Ketten-Nachrechnungen alle 8 nachgerechnet – stimmen (z. B. 2583: 3240+180+380 = 3800, 5279−3800 = +1479 = 39 %). Neue Befunde:
 TR610a (MITTEL, Verdacht, zu messen): Nach dem /reload ist der geteilte Entzauber-Bestand halbiert: deShared 2 -> 1, "geteilte" 248 -> 94, je Gruppe 2:4 88->44,
    2:5 25->12, 2:6 70->25, 2:2 8->4, 2:1 2->1. Zwischen 16:20 und 16:55 kein Sync-Ereignis, das das erklärt. Geht beim Laden/Speichern ein Absender verloren
@@ -4261,7 +4261,7 @@ TR610e (FRAGE, Gold-Rechnung): Ist "verk." in den Ketten der Erlös nach 5 % AH-
 CLIENT-PRÜFUNG Nachtrag (Supervisor 07.12.2026 16:52; Bild 16:52, Händlerin in Undercity offen): /dump GetMerchantItemCostItem -> function => vorhanden.
  610e Zusatz: im selben Bild Derwischgürtel 22/27 viermal 15s60 (1, 2, 4, 1 Stück) als vier Zeilen – deutlicher Fall für die Regel.
 
-BERICHTIGUNG 610b + SICHT-610 Nachtrag 1 (Supervisor 07.12.2026 16:51; Bild des Nutzers 16:50, 0.65.610):
+BERICHTIGUNG 610b + SICHT-610 Nachtrag 1 (Supervisor 07.12.2026 16:51; Bild, 0.65.610):
  610b BERICHTIGT (jetzt NIEDRIG): Die Rechnung geht auf, wenn man die gemessenen Anteile der Gruppe (nicht die gerundeten % der Tabelle) und 5 % AH-Gebühr nimmt.
    Beleg 1 (Bronzene Stulpen, Gruppe 2:4): 1049/1400×1,52×5s59 + 273/1400×1,52×20s41 + 78/1400×70s96 = 1639 × 0,95 = 1557 = "Entzauberwert 15s57" (genau);
    verkaufen 14s10 × 0,95 = 1340 -> "+2s17" genau. Beleg 2 (Ältestenarmschienen, Gruppe 2:5): 1875 × 0,95 = 1781 − 1695 = +86 (Anzeige +87, 1 Kupfer
@@ -4272,17 +4272,17 @@ BERICHTIGUNG 610b + SICHT-610 Nachtrag 1 (Supervisor 07.12.2026 16:51; Bild des 
  Gut im Bild: Fusszeile 16:50 "letzter Scan vor 35 Min." ohne "Versuch ohne Antwort" (zu 610c: der Zusatz verschwindet wieder – trotzdem belegen, woher er kam).
    AHledger-Trend hier stimmig (Ø7 15s19, jetzt −7 %). "Scan alt – vor 35 Min." oben im Tooltip sichtbar.
 
-ENTSCHEID 16:39 zu Frage 3 der AHS-Sitzung (Supervisor 07.12.2026 16:39): LISTE-GRUPPE1 gilt für die Ansicht, die nach einem Klick auf ein Item die Liste
+Regel zu Frage 3 der AHS-Sitzung (Supervisor 07.12.2026 16:39): LISTE-GRUPPE1 gilt für die Ansicht, die nach einem Klick auf ein Item die Liste
  der Angebote zeigt (Nutzer: "ja"). Dort: gleiche Item-ID und gleicher Preis/Stück = eine Zeile (Summe Stück, Anzahl Angebote), verschiedene Preise getrennt.
  Buy.lua bleibt unverändert (Kauf je Angebot wie bisher).
 
-ENTSCHEID 16:38 zu Frage 2 der AHS-Sitzung (Supervisor 07.12.2026 16:39), AUFTRAG QUELLE-TEXT1:
+Regel zu Frage 2 der AHS-Sitzung (Supervisor 07.12.2026 16:39), AUFTRAG QUELLE-TEXT1:
  Nutzer: "markt wert mit hilfe von ahledger oder sowas". Ohne Entwicklermodus steht bei Werten, die ganz oder teilweise aus AHledger kommen, nur noch
  "Marktwert (mit Hilfe von AHledger)" statt "gemischt: eigener Scan vor 21 Std. + AHledger" o. ä. Alter und genaue Zusammensetzung nur im Entwicklermodus.
  Die Credit-Zeile "Prices from AHledger (ahledger.com)" bleibt (Nennung AHledger). Reine eigene Scans: "Marktwert" wie bisher.
  Alle Stellen (Tooltip, Listen, Markt-Reiter), 12 Sprachen. Test: Quelle eigen / AHledger / gemischt -> drei Texte; Entwicklermodus an -> Einzelheiten.
 
-SICHT-610 (Supervisor 07.12.2026 16:39; Bild des Nutzers 16:38, AHS 0.65.610, Entwicklermodus AUS, Auktionshaus Undercity):
+SICHT-610 (Supervisor 07.12.2026 16:39; Bild, AHS 0.65.610, Entwicklermodus AUS, Auktionshaus Undercity):
 ENTSCHEID 16:38 zu 609a/609b (Frage 1 der AHS-Sitzung): Nutzer hat den Entwicklermodus ausgeschaltet ("ohne modus", Chat "Entwickler-Modus: aus").
    Ohne Modus sind "Marktwert: Gehirn (x %)" und das Seitenfenster weg – belegt im Bild. Kein Umbau nötig; 609a/609b damit erledigt.
 610a (HOCH, Gold-Sicherheit, gehört zu 609m): Tooltip Ältestenarmschienen: Marktwert (Median 14 Tage) 16s99, Angebot 16s95, aber AHledger-Trend
@@ -4300,7 +4300,7 @@ ENTSCHEID 16:38 zu 609a/609b (Frage 1 der AHS-Sitzung): Nutzer hat den Entwickle
 610d (NIEDRIG): Fusszeile "Empfangen: 0 Daten von 0 Spielern" neben "Sync über Gilde: 3 Mitspieler" wirkt widersprüchlich. Beschriften, was "Empfangen"
    meint (Markt-Netz) im Unterschied zum Gilden-Sync.
 
-CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Bilder des Nutzers 16:27–16:28, WoW Forever 1.60.1, Undercity):
+CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Regel, WoW Forever 1.60.1, Undercity):
  - /dump select(4, GetBuildInfo()) -> [1]=16001, [2]="", [3]=" "  => Interface 16001 bestätigt (TOC bleibt 16001).
  - /dump GetNumTradeSkills -> nil (empty result)  => alte Berufe-API fehlt in Forever, Weiche "modern" ist richtig.
  - /dump GetMerchantItemCostInfo -> function  => Händler-Kosten sind in Forever lesbar.
@@ -4342,7 +4342,7 @@ Weiter offen (bekannt): TB138-4 Klasse 80–100 % vorhergesagt 97 %, verkauft 36
 
 >>> ENTSCHEID NUTZER 07.12. 05:04: SPARBETRIEB VORBEI. AHS arbeitet wieder mit Weckern: interner Wecker (spätestens alle 15 Min. ins Repo, CLAUDE.md) PLUS eigener zusätzlicher Wecker (stündlich, send_later in der AHS-Sitzung, nach jedem Feuern neu stellen). Reihenfolge: SICHT-600a–600i nach Schwere (600g/600d/600f HOCH zuerst), Daten liegen in daten-sv-upload-1651-2026-12-06.txt. Dem Nutzer kurz melden, dass die Wecker stehen. <<<
 
-NACHTRAG 5 SICHT-609 (Bilder des Nutzers 07.12. 16:13–16:14, 0.65.609 nach /reload, Supervisor 07.12.2026 16:14):
+NACHTRAG 5 SICHT-609 (Regel, 0.65.609 nach /reload, Supervisor 07.12.2026 16:14):
  609m (SEHR HOCH, Gold-Sicherheit, Regel "AHledger nie alleinige Grundlage für Kauf"): Markt › Flippen schlägt Käufe vor, deren Wiederverkaufspreis NUR aus AHledger kommt:
       Tooltip "Kaufe 2x Schmiedehammer bis 28c, einstellen um 1s50 (AHledger, vor 1 Std.) (~27.7/Tag, AHledger (geschätzt))", "Kaufe 1x Unverwüstliche Lederhose bis 3s,
       einstellen um 10s98 (AHledger …)", Detail Kleiner Munitionsbeutel "kaufen bis 12s32 – Wiederverkauf 16s29 aus AHledger". "Sicherheit: niedrig" reicht nicht: ohne
@@ -4354,7 +4354,7 @@ NACHTRAG 5 SICHT-609 (Bilder des Nutzers 07.12. 16:13–16:14, 0.65.609 nach /re
  609l Teilbeleg: Aktualisieren in Markt › Heute setzt "Stand" auf 16:13 (vorher 15:42) – wirkt hier. Restliche Punkte von 609l bleiben.
  Gesehen: Händler-Flip Barbarische Schultern 25s99 -> Händler 26s09, ~10c je Stück, "lernt noch (3 von 20)" – plausibel.
 
-BERICHTIGUNG 609h + TR609a (Supervisor 07.12.2026 16:13, Upload des Nutzers 07.12. 15:49, Diag UNTER30 gelesen):
+BERICHTIGUNG 609h + TR609a (Supervisor 07.12.2026 16:13, Upload, Diag UNTER30 gelesen):
  609h BERICHTIGT – meine Annahme "jetzt-Preis aus AHledger" war FALSCH. Die Diag-Zeilen UNTER30 belegen: der jetzt-Preis kommt aus eigenen Scans/Sync und ist über Stunden
       stabil (z. B. Item 264078: 15:11 Sync 2c×84, 06.12. 18:00 eigen Vollscan 2c×84, 17:17 2c×98; Item 11754: 19c×32050 / 25c×18622 / 10c×18455). "AHledger" bezieht sich
       auf Ø30 (z. B. 1146c bzw. 579c). Echte Ursache, zu messen: Ø30 von AHledger passt für diese Items nicht zum Markt (Mittelwert durch hohe Einzelangebote verzerrt?).
@@ -4363,7 +4363,7 @@ BERICHTIGUNG 609h + TR609a (Supervisor 07.12.2026 16:13, Upload des Nutzers 07.1
  TR609a: Fehler Tooltip.lua:1992 (secret number, tainted) besteht laut Diag seit 06.12. 15:40 (149×) und 15:42 (87×), also nicht erst seit 0.65.609. Bitte trotzdem höchste Dringlichkeit.
  Gesehen: Diag BEUTE und HAENDLER-HAENGT sind in diesem Upload nicht enthalten (kein Händler/Farmen seit 0.65.608) – Messung offen.
 
-BEFUNDE TESTROUTINE IM SPIEL 0.65.609 (Nutzer 07.12. 15:44, Ausgabe nur beim Supervisor – enthält Figurdaten, nicht im Repo; Supervisor 07.12.2026 15:50): 6 FEHLER, 1085 OK.
+BEFUNDE TESTROUTINE IM SPIEL 0.65.609 (, Ausgabe nur beim Supervisor – enthält Figurdaten, nicht im Repo; Supervisor 07.12.2026 15:50): 6 FEHLER, 1085 OK.
  TR609a (SEHR HOCH): T196 Fehlerschleife – 149× Tooltip.lua:1992 "attempt to perform arithmetic on local 'lw' (a secret number value, while execution tainted by
       'AHSentinel')" und 87× "attempt to compare local 'rw' (a secret number value …)". Forever liefert geschützte Werte ("Geschützte Werte: ja"); Tooltip.lua rechnet
       damit -> Lua-Fehler UND Taint. Verdacht, zu messen: dieser Taint kann auch "BuffSentinel wurde geblockt" (BS-BLOCK1) auslösen. Verlangt: vor jeder Rechnung/
@@ -4376,7 +4376,7 @@ BEFUNDE TESTROUTINE IM SPIEL 0.65.609 (Nutzer 07.12. 15:44, Ausgabe nur beim Sup
  TR609f: T000S Sandbox – deShared nach der Routine verändert (wiederhergestellt). Welcher Test schreibt in echte Daten? Belegen und abdichten.
  Bekannt, zum Wissen: Zuverlässigkeit 80–100 % vorhergesagt 97 %/verkauft 36 % (TB138-4); Geldfluss-Lücke 3,3 % (Ziel ≤ 1 %).
 
-BEFUND 609l AKTUALISIEREN (Nutzer 07.12. 15:47: "irgendwie habe ich das Gefühl, dass der Refresh-Knopf nicht wirklich funktioniert", HOCH, Supervisor 07.12.2026 15:47):
+BEFUND 609l AKTUALISIEREN (, HOCH, Supervisor 07.12.2026 15:47):
  Beleg aus den Bildern 15:42–15:44 (0.65.609): Knopf "Aktualisieren" (Tooltip "dieser Reiter, Shift-Klick: alles neu rechnen"). Nach dem Schnell-Vollscan 15:43
  (Fusszeile "letzter Scan vor 33 Sek." -> "vor 1 Min.", 7'189 Items) zeigt Markt weiter "Stand 15:42"; in "Mein Lager" bleibt "Wollstoff Marktwert 2s87, Preis nicht
  geprüft – erneut prüfen", Fusszeile der Liste "Wird berechnet …" (15:43:57 und 15:44:00, nach Klick auf Aktualisieren – Bild 15:43:57 zeigt den Knopf hervorgehoben).
@@ -4390,7 +4390,7 @@ NACHTRAG 4 SICHT-609 (Bilder 15:44, Supervisor 07.12.2026 15:47): 609k erweitert
  Nachgerechnet richtig: "Handel pro Stunde 42s52 bei 102,6 Std." (43g62s76 / 102,6). Farmen-Sitzungen weiter "100 % verkauft – echt 0/Std" (600d offen).
  Gesehen, in Ordnung: Credits (AHledger-Nennung, Startwerte "nur zur Anzeige, nie für Käufe"), Scan 317'599 Einträge / 7'189 Items in 62,5 s, Optionen.
 
-NACHTRAG 3 SICHT-609 (Bilder des Nutzers 07.12. 15:41–15:44, 0.65.609, Rundgang durch alle Reiter, Supervisor 07.12.2026 15:46):
+NACHTRAG 3 SICHT-609 (Regel, 0.65.609, Rundgang durch alle Reiter, Supervisor 07.12.2026 15:46):
  609h (HOCH, Gold-Sicherheit/Anzeige – 593e/ROH-1C weiter offen): Markt › Unter Ø30 zeigt fast nur "jetzt 2c (−100 % zu Ø30 44s06) – AHledger, vor 2 Std.",
       "jetzt 10c (−100 % zu Ø30 87s45)" usw. Die Liste-Erklärung sagt "Dein aktueller Preis (eigener Scan, höchstens 6 Std. alt)", die Zeilen nennen aber AHledger
       als Quelle des jetzt-Preises -> Widerspruch zur eigenen Regel. Ein jetzt-Preis von 1–10 Kupfer gegen Ø30 im Silberbereich ist ein Lockangebot, kein Marktpreis.
@@ -4406,7 +4406,7 @@ NACHTRAG 3 SICHT-609 (Bilder des Nutzers 07.12. 15:41–15:44, 0.65.609, Rundgan
  Gesehen, in Ordnung: Wächter prüft einzeln nach und meldet "nicht gesichert: Weiterverkauf lernt noch"; Sniper "Treffer je Weg"; Heute/Mein Lager/Flippen/Lücken/
       Überfüllt/Händler-Listen laden; Schnell-Vollscan gestartet 15:43 -> Upload abwarten (BEUTE, HAENDLER-HAENGT, UNTER30, Prüfstein).
 
-NACHTRAG 2 SICHT-609 (Bilder des Nutzers 07.12. 15:41–15:42, 0.65.609, Supervisor 07.12.2026 15:45):
+NACHTRAG 2 SICHT-609 (Regel, 0.65.609, Supervisor 07.12.2026 15:45):
  609a erweitert: Wächter-Fenster unten links "Vergleich: Gehirn (Marktwert)" – Wort "Gehirn" auch hier weg (Entscheid 19:33; früherer Auftrag sagte schon
       "ohne Gehirn-Wort ausser im Entwicklermodus").
  609g (klein): Meldung "Entzaubern lohnt: 1 Teile mit über 30 % Rendite …" (Chat UND grosse Bildschirmmitte) – Einzahl fehlt: "1 Teil" / "n Teile"; alle 12 Sprachen.
@@ -4414,7 +4414,7 @@ NACHTRAG 2 SICHT-609 (Bilder des Nutzers 07.12. 15:41–15:42, 0.65.609, Supervi
  Gesehen, in Ordnung: Wächter 1 Runde, 277 Angebote, 7 Kandidaten einzeln nachgeprüft; Sniper "Nichts bis zu deinem Max-Preis (13s90). Günstigstes: 22s90",
       Zeilen "zu teuer", Ruhemodus; Hinweis "Schnäppchen (nicht gesichert: Weiterverkauf lernt noch (0 von 20 Fällen))".
 
-ENTSCHEID NUTZER 07.12. 15:23 + AUFTRAG LISTE-GRUPPE1 (Supervisor 07.12.2026 15:23): Frage "weshalb sind 3 oder 4 Stück des gleichen Items nicht in 1 Zeile?" (Bilder 15:21,
+Regel + AUFTRAG LISTE-GRUPPE1 (Supervisor 07.12.2026 15:23): Frage(Bilder 15:21,
 Kaufen › Einkauf, z. B. mehrere "Bebänderte Armschienen" zu 15s bzw. 16s je in eigener Zeile). Entscheid: "gleiche Item-ID, gleicher Preis, gleiche Zeile".
 Umsetzen: In der Einkaufsliste Angebote mit gleicher Item-ID UND gleichem Preis/Stück zu EINER Zeile zusammenfassen; Spalte "Verfügbar" = Summe der Stück, dazu
 Anzahl Angebote (z. B. "3 (2 Ang.)"). Verschiedene Preise bleiben eigene Zeilen. Item-ID genau (Varianten mit Suffix/Zufallswerten = eigene ID-Kombination, nicht
@@ -4422,7 +4422,7 @@ mischen). Kauf aus der Gruppenzeile kauft die Angebote der Zeile nacheinander, S
 SN-geschützt: nur mit Freigabe ändern – wenn nötig, zuerst Plan und Freigabe anfragen). Gleiches für Sniper/Wächter-Listen nur nach Rückfrage. Tests mit Gegenprobe
 (zwei Angebote gleicher Preis -> 1 Zeile; anderer Preis -> 2 Zeilen; andere ID gleicher Name -> 2 Zeilen). Leistung messen (Liste mit 7'000+ Items).
 
-NACHTRAG SICHT-609 (Bilder des Nutzers 07.12. 15:21, 0.65.609, Supervisor 07.12.2026 15:22):
+NACHTRAG SICHT-609 (Regel, 0.65.609, Supervisor 07.12.2026 15:22):
  609e (HOCH, Gold-Sicherheit): Tooltip Auroraarmschienen – zwei verschiedene Preise für DASSELBE Material im selben Bild: Tabelle "Materialien" zeigt Großer leuchtender
       Splitter Preis 80s99, das Seitenfenster "Rechnung je Entzauberung" rechnet mit 31s26 (0,0544 × 31s26 = 1s70). Dazu die Zeile "Großer leuchtender Splitter-Preis
       seit dem letzten Scan gestiegen". Welcher Preis gilt, belegen; Gewinn "Entzaubern: −3s16" beruht auf 31s26 (mit 80s99 wären es −0s59). Eine Quelle für beide
@@ -4432,7 +4432,7 @@ NACHTRAG SICHT-609 (Bilder des Nutzers 07.12. 15:21, 0.65.609, Supervisor 07.12.
  609c bestätigt: Azurblaue Seidenkapuze wieder "274 Stück · ~1106/Tag"; Auroraarmschienen "33 Stück · ~17/Tag" wirkt plausibel – also Ausreisser je Item, Herkunft belegen.
  609f (klein): Das Seitenfenster überdeckt den Vergleichs-Tooltip "Ausgerüstet" teilweise (Bild 15:21:33) – erledigt sich mit 609b (Fenster nicht zeigen).
 
-BEFUNDE SICHT-609 (Bild des Nutzers 07.12. 15:11, 0.65.609, Kaufen › Einkauf, Tooltip Azurblaue Seidenkapuze, Supervisor 07.12.2026 15:21):
+BEFUNDE SICHT-609 (Bild, 0.65.609, Kaufen › Einkauf, Tooltip Azurblaue Seidenkapuze, Supervisor 07.12.2026 15:21):
  609a (HOCH, Entscheid 05.12. 19:33 – seit 0.65.579 offen): Tooltip zeigt weiter "Marktwert: Gehirn (9 % eigene Preise)". Verlangt: nur "Marktwert", nie "Gehirn" und
       nie "(x % eigene Preise)"; Quelle nur im Protokoll/Entwicklermodus. Test mit Gegenprobe (Textsuche im Tooltip aller Wege: Liste, Taschen, Markt, Händler).
  609b (HOCH, Entscheid 05.12. 17:03): Das Seitenfenster "Rechnung je Entzauberung – Anteile aus 1400 eigenen Entzauberungen" steht weiter NEBEN dem Item-Tooltip.
@@ -5707,11 +5707,11 @@ PLAN ALLES-TRACKEN (3)+(4) (Bericht 0406): A und C angenommen, bauen (Kupfer gen
   wie 555. Selbst nachgeprüft: 393 geänderte Einträge in 9 Sprachdateien, Platzhalter-Folge (%s/%d/%%) bei ALLEN gleich wie im Schlüssel (0 Fehler).
   s42 PASS. Sichtprüfung der Breiten im Spiel über AUTOTEST (SA3) beim nächsten "Test". Offen bleibt WA-KOPF1 (Freigabe 16:54 erteilt).
 
->>> VORANKÜNDIGUNG MARKT-ALLE (Entscheid des Nutzers 04.12. 16:57): AHS soll Marktdaten für jeden Markt jeder unterstützten WoW-Version zeigen (Spieler-Realm/
+>>> VORANKÜNDIGUNG MARKT-ALLE (Regel): AHS soll Marktdaten für jeden Markt jeder unterstützten WoW-Version zeigen (Spieler-Realm/
   Fraktion). Uploader-Teil bei RaidMaster (Plan folgt). AHS bitte schon prüfen und berichten: woher AHS Realm/Region/Regelsatz/Fraktion sicher kennt
   (alle Interface-Versionen der toc), und ob Fremd.lua eine Markt-Kennung braucht. Noch nichts umbauen.
 
->>> FREIGABE UI_Watcher.lua für WA-KOPF1 (Entscheid des Nutzers 04.12. 16:54 "ja") – NUR die Lage des Knopfs "Wächter: AN" (y −50 -> −60, bzw. so
+>>> FREIGABE UI_Watcher.lua für WA-KOPF1 (Regel) – NUR die Lage des Knopfs(y −50 -> −60, bzw. so
   viel tiefer, dass der Untertitel in ALLEN 12 Sprachen frei ist, Messwert im Bericht). Sonst nichts an UI_Watcher.lua; Watcher.lua bleibt gesperrt.
   Nachweis: SA8 im Nachbau grün in 12 Sprachen, Gegenprobe 0.65.555 rot; Sniper/Watcher-Funktionstests unverändert grün.
 
@@ -8335,7 +8335,7 @@ Nachträgen der Prüf-Sitzung im Chat bis 20:12 (SN1951, MN Version 2, LT/LT2). 
 Regel seit 9. Nov.: Nur die AHSentinel-Sitzung ändert und veröffentlicht AHSentinel (raidmaster/CLAUDE.md).
 Gelesene Berichte: berichte/AHSentinel/2026-11-13-1708 (0.65.112), -2016 (0.65.113).
 
-RELEASEPLAN (verbindlich, Entscheid des Nutzers 13.11. 13:15, fortgeschrieben):
+RELEASEPLAN (verbindlich, Regel, fortgeschrieben):
 0.65.109–0.65.113 erledigt (falsche Zahlen, Ruckeln/Zuverlässigkeit, SOFORT S1–S4, TS111/UI1618, SN1951 – siehe "Erledigt").
 0.65.114 ZUERST SN1951-R1 (Geld, siehe unten), dann LT1–LT3 (Live-Tooltip).
 0.65.115 REST (klein, vor 0.66): T373/TS111.1-Rest (Hintergrund-Aufgaben in Portionen) · Tests TS111.2b und T555b
@@ -9410,7 +9410,7 @@ REGEL (Entscheid des Nutzers 13.11. 22:28, CLAUDE.md "Projekte prüfen sich nich
   die Liste im Spiel (Datei in berichte/ zusätzlich, gleicher Inhalt). Hit()-Stellen: Kauf über den Kauf-Knopf, Einstellen nach
   "Trotzdem einstellen", Einkaufsliste erstellt mit Einträgen, Knopf "Max folgt Lohnt bis", Testroutine sniper fertig.
 
->>> ENTSCHEID DES NUTZERS 16.11. 07:10 (Supervisor 07:12): MR4 (Zeile statt Kacheln) und "Markt-Reiter als EINE Seite" entscheidet der Nutzer
+>>> Regel (Supervisor 07:12): MR4 (Zeile statt Kacheln) undentscheidet der Nutzer
   AM BILD im Spiel: beides als je einen Punkt in deine Prüfliste im Spiel (nach den Abnahme-Punkten): "Markt-Reiter Kopfzeile: gefällt die Zeile
   je Stufenband?" (OK/Nicht OK + Notiz) und "Wäre eine Seite (Lage oben, Mein Lager Mitte, Chancen unten) besser?" (OK = ja bauen / Nicht OK =
   nein). Nichts bauen, bis die Antwort da ist.
@@ -9595,7 +9595,7 @@ Reihenfolge: nach SN-RAD-1 und PF-1 (Gold-Sicherheit zuerst), dann OPT-1 vor den
 - CF-Antwort-Entwürfe CF-AHS-2/3/4: lese ich vor dem Posten nach dem Upload.
 >>> WEITER 13:25: seit 10:55 keine Arbeit im Repo. Nächster Punkt: Masterplan in Reihenfolge (Bericht 07:00) – nicht warten.
 
-==== FREIGABE PHASE 8 (Nutzer 16.11.2026 14:10) – alle vier vorgeschlagenen Punkte frei ====
+==== FREIGABE PHASE 8 – alle vier vorgeschlagenen Punkte frei ====
 Reihenfolge (Gold-Sicherheit zuerst), je Punkt eine kleine Version, Bericht "umgesetzt, zur Prüfung", Tests + Gegenprobe:
  1. WS/SB – Warnschutz auch bei ZU TEUER einstellen (Gegenstück zu zu billig, gleiche Bestätigungs-Regeln wie PF-1/POST-WS) und
     Budget-Abfrage SB: zuerst prüfen, was schon umgesetzt ist (Bestand belegen), dann nur die Lücke bauen.
@@ -9867,7 +9867,7 @@ Entzauber-Teil auch OHNE Verzauberkunst sichtbar sind (Info). AB5 verlangt EINEN
 - Für den Nutzer morgen (Supervisor fragt): TU1-PI-Entscheid, Upload mit Testbericht-Texten (T617/T618/T728/T729/T734, UI-BEFUNDE),
   Ingame-Prüfliste.
 
-==== TR-ALLE HOCH (Supervisor 17.11.2026 07:40, Entscheid des Nutzers 07:36) – BEIM WECKEN ZUERST ====
+==== TR-ALLE HOCH (Supervisor 17.11.2026 07:40, Regel) – BEIM WECKEN ZUERST ====
 Regeln: auftraege/hinweis-testroutine-alles-2026-11-17.txt (bitte ganz lesen). Für AHSentinel konkret:
 1. "/ahs testroutine alles": nacheinander automatisch – VOLLSCAN-Messung (zwei Scans mit nötigem Abstand, bleibender Speicher + längste
    Lücke), WAECHTER-LAST (Wächter-Rechnung ein paar Minuten im Hintergrund, eigene Rechenzeit je Bild), WAECHTER-FUND (Hürden-Zeile),
@@ -10042,7 +10042,7 @@ Reihenfolge: 0.65.306 = PL-305-1 + MARKT-V8 + FeedNet-Portionen + NP-MK-1 (a); d
 - 2s34: Rechnung erklärt (Gewinn = Händlerpreis 300 − Angebot 183 = 117, × 2 = 234) – stimmt, meine Rückfrage ist erledigt.
 - Weiter: 0.65.316 Nachbau-Lagen Ausrüstung in ganzen Silbern, dann UI-CLEAN1-B Teil 2.
 
-==== BEFUND HOCH – Ingametest des Nutzers 17.11. 12:24 (0.65.315, /ahs testroutine alles) – TR-RUN-1 ====
+==== BEFUND HOCH – Ingametest (0.65.315, /ahs testroutine alles) – TR-RUN-1 ====
 Lua-Fehler im Spiel (vom Nutzer gemeldet, Namen keine):
   Interface/AddOns/AHSentinel/UI_Main.lua:1298: script ran too long
   Stack: UI_Main.lua:1298 Render <- SelfTest.lua:1371 Refresh <- TestRoutine.lua:673 Row <- :704 Check <- :1481 (TR:Next, Check "T000
@@ -10077,7 +10077,7 @@ Dem Nutzer sage ich: Lauf mit /ahs testroutine stop beenden, /reload, auf 0.65.3
 - TR-RUN-1 als 0.65.317 sofort: einverstanden. Der Nutzer lässt den Lauf mit 0.65.315 gerade zu Ende laufen (die Überwachung T762
   "steht still" führt ihn weiter); sein Testbericht kommt mit dem Upload – bitte darin den Schritt vor dem Abbruch belegen (TR-RUN-1 Punkt 4).
 
-==== INGAMETEST DES NUTZERS 17.11. 13:09 – "/ahs testroutine alles" mit 0.65.315 (Zusammenfassung vom Nutzer, Upload folgt) ====
+==== INGAMETEST – "/ahs testroutine alles" mit 0.65.315 (Zusammenfassung vom Nutzer, Upload folgt) ====
 Ergebnis: 2 von 9 bestanden, 5 FEHLER, 2 nicht prüfbar (Prüfungen 825 OK, 26 FEHLER, 35 übersprungen). Dazu TR-RUN-1 (script ran too
 long, 12:24). Die Einzelheiten der 26 FEHLER kommen mit dem Testbericht (Upload) – bitte sobald da je FEHLER: Ursache belegt, oder
 "Folge von TR-RUN-1 (T000/T762)". Was die Zusammenfassung schon zeigt:
@@ -10147,7 +10147,7 @@ Reihenfolge: 0.65.317 TR-RUN-1 · dann A (Vollscan zuerst, mit Nachbau in echter
   AHSentinel: Berufe, Händler und der VOLLSCAN-Schritt (kein gemessener Scan im Lauf -> vormerken, beim nächsten Scan im Entwicklermodus
   messen). Der Nutzer ist beim Lauf oft nicht am PC (13:54).
 
-==== ENTSCHEID DES NUTZERS 17.11.2026 14:02 ====
+==== Regel ====
 "Alles beheben – vorher mache ich keinen neuen Test." -> Der nächste Ingametest kommt erst, wenn ALLE Punkte aus dem Ingametest 17.11.
 umgesetzt sind: A (Ruckeln im Spiel: Vollscan, T126, Heute, Sniper-Eigenanteil), B (Tests von echten Daten trennen), Wächter (61 ms),
 VOLLSCAN-Schritt (Scan nicht erkannt), TR-ALLE Nachtrag D (nie auf den Nutzer warten, automatisch nachholen), C (ein "Lohnt bis"), E
@@ -10599,7 +10599,7 @@ auftraege/hinweis-nachbau-wie-forever-2026-11-18.txt umsetzen (nackte globale Sp
   die Prüf-Sitzung prüft das selbst, sobald die Zahl je Addon da ist.
 - Beim Nutzer installiert (Laptop, diff 0). CurseForge unverändert nach Plan (18:00 nur, was dafür vorgesehen ist).
 
-==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Entscheid des Nutzers 11:10) ====
+==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Regel) ====
 auftraege/hinweis-spieler-ohne-testbefehle-2026-11-18.txt umsetzen: jede Spieler-Funktion über den normalen Weg erreichbar (Minimap, Fenster, /<befehl>, Einstellungsfenster), nie nur über Test/Entwickler; Liste im nächsten Bericht.
 
 ==== PRÜFUNG Supervisor 18.11.2026 12:10 – 0.65.345 (T458 eigene Arbeit, Takt-Funde) ====
@@ -10658,7 +10658,7 @@ Alte Fälle unverändert (Masterplan): SK1-e Tagesbilanz 14./15.11., SK1-f Lager
 ==== HINWEIS 18.11.2026 15:45 – GoldSentinelSync 3 IN shared/ ====
 auftraege/hinweis-sync3-2026-11-18.txt: mit der nächsten Version Sync 3 kopieren, Testroutine auf Sync-Lernen prüfen (testLearn), Liste im Bericht.
 
-==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Entscheid des Nutzers 16:13) ====
+==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Regel) ====
 auftraege/hinweis-nutzung-sparen-2026-11-18.txt: keine automatischen Runden und Wecker, nur auf Nachricht des Nutzers arbeiten, kurz halten.
 
 ==== PRÜFUNG Supervisor 18.11.2026 16:45 – 0.65.346 (Ingametest 14:40) – KURZ (Nutzung sparen) ====
@@ -10760,20 +10760,20 @@ Prüfliste zeigt erwartungsgemäss den Lauf davor (18.11. 19:49). Reihenfolge wi
 3. Danach SOFORT auf CurseForge, nicht erst um 18:00 (Ausnahme vom Entscheid 15.11. 13:16 für diese Version). Vorher addon_check ohne FEHLER
    und Bericht in berichte/AHSentinel/. Die Prüfung durch den Supervisor kommt danach, wenn der Nutzer schreibt.
 
-==== PRÜFUNG Supervisor 19.11.2026 08:45 – 0.65.350 (CurseForge, Entscheid 06:45) – KURZ ====
+==== PRÜFUNG Supervisor 19.11.2026 08:45 – 0.65.350 (CurseForge, Regel) – KURZ ====
 - addon_check OK, md5 e3284344… (download/ und announce/ gleich). GitHub: Addon-Prüfung success, CurseForge-Upload success (07:38 UTC).
 - Beim Nutzer installiert (Laptop, diff 0). Ob der Vollscan-Speicher (T459) im Spiel unter 10 MB liegt, zeigt der nächste Ingametest.
 
-==== BEFUND SUPERVISOR 19.11.2026 09:10 – BEFEHLSLISTE IM FENSTER (Anzeige, im Sinn von Nutzer 09:00 "hässlich") ====
+==== BEFUND SUPERVISOR 19.11.2026 09:10 – BEFEHLSLISTE IM FENSTER (Anzeige, im Sinn von) ====
 NIEDRIG, NICHT vor CurseForge nötig (Entscheid 06:45): UI_Main.lua:4209 zeigt dauerhaft "Chat-Befehle: /ahs, /ahs scan, /ahs sniper,
-/ahs design, /ahs debug". Spieler sollen nichts über Befehle aufrufen müssen (Entscheid 18.11. 11:10), und "debug" gehört nicht vor
+/ahs design, /ahs debugdebug" gehört nicht vor
 Spieler. Lösung: Zeile entfernen oder ins "?"/Hilfe-Tooltip verschieben, ohne debug. Mit einer späteren Version.
 
 ==== KORREKTUR 19.11.2026 09:06 – BEFUND 09:10 "BEFEHLSLISTE IM FENSTER" ZURÜCKGEZOGEN ====
 Nutzer: "die Spieler sollen das schon sehen, im Chatfenster, dafür ist dies ja". Die Zeile "Chat-Befehle: /ahs …" BLEIBT. Der Entscheid vom
 18.11. 11:10 betrifft nur Testbefehle (Spieler müssen nie über eine Testroutine etwas aufrufen), nicht normale Chat-Befehle. Nichts ändern.
 
-==== ENTSCHEID DES NUTZERS 19.11.2026 09:06 – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
+==== Regel – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
 Hilfe, Befehlslisten, Hinweiszeilen und Tooltips zeigen Entwickler-Befehle (testroutine, prüfliste, debug, Diagnose-Export …) nur bei
 eingeschaltetem Entwicklermodus (/gsdev). Normale Befehle immer. Mit der nächsten Version prüfen und anpassen, Test mit Gegenprobe
 (dev aus: keine Dev-Zeile sichtbar; dev an: alle). Im Bericht die Liste der als "dev" eingestuften Befehle nennen.
@@ -10792,7 +10792,7 @@ OFFEN (bleibt nach Entscheid 06:45, nur wenn wichtig):
 3. Teil 1 und 2: je 1 FEHLER. Im Bericht begründen, ob wichtig ja/nein.
 Auskunft: Längste Lücke beim Vollscan 694 ms, eigene Arbeit höchstens 7 ms. Spiel/Umgebung.
 
-==== ENTSCHEID DES NUTZERS 19.11.2026 10:07 – CurseForge nach Sniper-Behebung ====
+==== Regel – CurseForge nach Sniper-Behebung ====
 "wenn bei ahs nacher mit dem sniper alles in ordung ist...nochmals auf curse pushen": Die Version mit der Sniper-Behebung (INGAMETEST 10:00
 Punkt 1) geht sofort nach CurseForge (Ausnahme zu 18:00 wie Entscheid 06:45). Vorher: Sniper-Teil 0 FEHLER mit eigenem Test belegen;
 die Prüf-Sitzung gibt nach dem Ingametest frei.
@@ -10804,7 +10804,7 @@ Schnitt mit 31 Bildern/s 1 über der Grenze 30 -> bewertet -> FEHLER. Keine Kauf
 ABER: Mit der Toleranz werden die drei Prüfungen wieder SKIP – geprüft sind sie damit nicht. Freigabe für CurseForge (Entscheid 10:07) erst
 nach einem Ingametest mit WoW IM VORDERGRUND (Bildrate nicht begrenzt), in dem T617/T729/T734 bewertet werden und bestehen und T915 OK ist.
 
-==== FREIGABE + AUFTRAG 19.11.2026 10:55 (Nutzer 10:49: "ich lasse wow immer im hintergrund laufen da ich am arbeiten bin") ====
+==== FREIGABE + AUFTRAG 19.11.2026 10:55 ====
 Damit gilt: Ein Test im Vordergrund kommt nicht. Der Vorbehalt von 10:50 entfällt.
 1. FREIGABE CurseForge 0.65.351 (Entscheid 10:07): Alle Kaufentscheid-Prüfungen des Sniper-Teils OK/SKIP wie 06:35, 0.65.351 ändert nur
    die Testroutine. Sofort nach CurseForge hochladen, Upload belegen (Bericht).
@@ -10964,7 +10964,7 @@ NOCH NICHT BESTÄTIGT: T916 (CF-AHS-5) – Einzelbefunde von Teil 1 fehlen im Ch
 ==== EINGANG 20.11.2026 08:30 – AHSentinel 0.65.355 (Bericht 08:12, T913) ====
 addon_check OK (md5 6da068ff11649451bc7d733ee138bbd3). Auf dem Laptop abgelegt. Ingametest am Montag.
 
-==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten (Nutzer 08:39) ====
+==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten ====
 Siehe auftraege/hinweis-test-keine-livedaten-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
 ==== BEFUND 20.11.2026 13:25 – Screenshot Kaufen > Schnäppchen (0.65.355, vom Nutzer) ====
@@ -10979,7 +10979,7 @@ Siehe auftraege/hinweis-test-keine-livedaten-2026-11-20.txt. Mit der nächsten V
 Nicht wichtig (Nutzer 13:24): grosse Meldung in der Bildmitte.
 Screenshot (Namen unkenntlich gemacht): auftraege/AHSentinel/bilder/2026-11-20-1325-schnaeppchen.png – bitte ansehen (Nutzer 13:25).
 
-==== AUFTRAG DARSTELLUNG 20.11.2026 13:30 (Nutzer 13:26/13:27, Bild bilder/2026-11-20-1325-schnaeppchen.png) ====
+==== AUFTRAG DARSTELLUNG 20.11.2026 13:30 (, Bild bilder/2026-11-20-1325-schnaeppchen.png) ====
 Nutzer: "die graue Schrift finde ich schrecklich" und "den Versatz der 3s 48c finde ich nicht toll".
 1. Schnäppchen-Liste: Zahlen, nach denen man entscheidet (Sofortkauf, Entzauberwert, darunter, Gewinn/Stück, Gewinn gesamt), hell
    (weiss/gold), Gewinn grün, Verlust rot. Grau nur für Spaltenköpfe/Nebenhinweise und dann ein helleres Grau mit genug Kontrast.
@@ -10989,7 +10989,7 @@ Nutzer: "die graue Schrift finde ich schrecklich" und "den Versatz der 3s 48c fi
    Preise immer rechtsbündig in derselben Spalte; der Hinweis "Preis frisch gestiegen … unsicher" in eine eigene Zeile darunter.
 Mit UI-Prüfung (T750) und Kontrast-Prüfung (Gegenprobe: dunkelgraue Zahl -> Befund). Nicht dringend, mit der nächsten Version.
 
-==== AUFTRAG TOOLTIP ENTZAUBERN 20.11.2026 13:35 (Nutzer 13:31/13:33, Bild bilder/2026-11-20-1325-schnaeppchen.png) ====
+==== AUFTRAG TOOLTIP ENTZAUBERN 20.11.2026 13:35 (, Bild bilder/2026-11-20-1325-schnaeppchen.png) ====
 1. Wichtigste Zahl zuoberst und gross: durchschnittlicher Gewinn je Kauf (netto nach Gebühren, über alle Entzauber-Ergebnisse) – dieselbe
    Zahl wie in der Schnäppchen-Liste (siehe BEFUND 13:25 Punkt 2).
 2. Spalte "Vorgabe" bleibt. Die Vorgabe-Werte (z. B. 80 % / 20 %) in derselben Farbe wie die Beschriftung "Vorgabe". Spalte "bei dir (765)"
@@ -11008,19 +11008,19 @@ also fast der Verkaufspreis. Vorsicht NUR, wenn der Scan alt ist (z. B. > 1 Std.
 Kaufhinweis ("über 30 % Rendite") geben, bis ein frischer Scan da ist. "Preis frisch gestiegen" am Scan-Abstand messen (Punkt 3).
 Mitzählen, ob der Verkaufspreis beim echten Verkauf gehalten hat (vorhergesagt/erzielt je Material); im Bericht zeigen.
 
-==== AUFTRAG SCAN-WARNUNG 20.11.2026 13:42 (Nutzer 13:38) ====
+==== AUFTRAG SCAN-WARNUNG 20.11.2026 13:42 ====
 Beim Öffnen des Auktionshauses: Sind die Scan-Daten älter als 30 Min., EINMAL eine Schlachtzugswarnung (RaidWarning-Stil, alle Sprachen),
 z. B. deDE "AHSentinel: Daten älter als 30 Min. – bitte zuerst scannen." Nur am Auktionshaus, nie in der Welt, nicht wiederholt (erst beim
 nächsten Öffnen wieder). Dazu im AHS-Fenster ein Knopf "Jetzt scannen" (achtet die Server-Wartezeit des Vollscans; sonst Restzeit zeigen).
 Solange die Daten alt sind: in Liste/Tooltip "Scan alt" und keine Kaufhinweise mit Rendite (siehe ÄNDERUNG 13:40).
 Tests mit Gegenproben: alt + AH auf -> 1 Warnung; zweites Öffnen-Ereignis ohne Schliessen -> keine; frisch -> keine; ausserhalb AH -> keine.
 
-==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine (Nutzer 13:44) ====
+==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine ====
 Siehe auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
 NACHTRAG 13:50 zu AUFTRAG TOOLTIP ENTZAUBERN (Nutzer 13:46): "Marktwert" ist laut Code der Median der letzten 14 Tage (A.MARKET_DAYS = 14), der Preisverlauf zeigt 7 Tage. Im Tooltip je Material beide Zahlen beschriften: "jetzt (Scan hh:mm)" und "Median 14 Tage". Beschriftung "Marktwert" überall um "(Median 14 Tage)" ergänzen.
 
-==== AUFTRAG MARKTWERT UND VERKAUFSSCHUTZ 20.11.2026 13:55 (Nutzer 13:47–13:51) ====
+==== AUFTRAG MARKTWERT UND VERKAUFSSCHUTZ 20.11.2026 13:55 ====
 Vorrang des Nutzers: "Ich will nicht wieder den Fall, dass Spieler beim Verkaufen Gold verlieren" (vgl. CF-AHS-5). Verkaufsschutz geht
 vor jeder Verbesserung der Preise.
 A) VERKAUFSSCHUTZ (Pflicht, Gold):
@@ -11042,7 +11042,7 @@ C) GENAUER RECHNEN (nach B):
  C3 Gewinn je Stunde (Kapitalbindung, Dauer bis Verkauf) als Zusatzzahl neben dem Gewinn je Kauf.
 Reihenfolge: A zuerst (Gold), dann B, dann C. A mit der nächsten Version und sofort CurseForge.
 
-==== PRÜFUNG DER AUFTRÄGE VOM 20.11. DURCH DEN SUPERVISOR – KORREKTUREN 14:00 (Nutzer 13:53 "ganz sicher sein") ====
+==== PRÜFUNG DER AUFTRÄGE VOM 20.11. DURCH DEN SUPERVISOR – KORREKTUREN 14:00 ====
 Die Aufträge 13:25–13:55 wurden gegeneinander und gegen Code/Daten geprüft. Diese Korrekturen gelten VOR dem jeweiligen Text:
 K1 (A1, SCAN-WARNUNG, ÄNDERUNG 13:40): "frisch" heisst: Vollscan ≤ 30 Min. ODER frische Einzelpreis-Prüfung des Items ("Preis prüfen",
    Suche im AH). Sonst könnten Spieler ohne Vollscan (altes AH, Classic Era/TBC, Drosselung) gar nicht mehr verkaufen. Die Warnung
@@ -11976,7 +11976,7 @@ steht, und kann es auf Absprache kaufen und schicken. Nicht bauen, bis der Nutze
     OFFEN: Z1 (Gewinnzeile +2s41 vs. 2s49, NIEDRIG) unverändert – noch keine Version danach.
     Abnahme B/SN = erledigt mit PM1-a (Testlauf T959–T964, T972–T975).
 
->>> ENTSCHEID DES NUTZERS 23.11. 07:41 (eingetragen 07:42, Supervisor) – GILT VOR ÄLTEREN EINTRÄGEN
+>>> Regel (eingetragen 07:42, Supervisor) – GILT VOR ÄLTEREN EINTRÄGEN
  E1 REIHENFOLGE (bestätigt): ST7 -> G2-a -> PM1-a -> PM1-c -> BH3-a -> PM1-b -> NIEDRIG (PM1-d, CF2-a, S6-a, S6-b) -> W2-E -> W3-E. Nur Discord.
  W2-E Gebühren-Rückfrage: Die Rückfrage mit zweitem Klick bei hoher Einstellgebühr gibt es in ALLEN Verkaufswegen (Verkaufen-Fenster, Serie,
       Schnell-Einstellen, Knöpfe in anderen Reitern/Tooltips – jeder Weg, der eine Auktion einstellt), nicht nur im Verkaufsfenster. Gleiche
@@ -12006,7 +12006,7 @@ steht, und kann es auf Absprache kaufen und schicken. Nicht bauen, bis der Nutze
  G17-a NIEDRIG (Messauftrag, Entscheid Supervisor auf die Frage im Bericht 0.65.368): Ja – beim Einstellen die abgezogene Einzahlung je Auktion
       merken (SaleOutcome NotePosted) und mit der Rechnung paaren; Ergebnis nur Testbericht (Beleg Teilverkauf/Erstattung, wirtschaft-forever §1).
 
->>> ENTSCHEID DES NUTZERS 23.11. 07:50 (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
+>>> Regel (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
     Qualität nie vernachlässigen: auftraege/hinweis-nutzung-sparen-2026-11-23.txt lesen.
 
 >>> NEU 23.11. 08:13 (Supervisor 08:14): Stand sichern in berichte/<dein Projekt>/stand-aktuell.md – auftraege/hinweis-stand-sichern-2026-11-23.txt.
@@ -12632,7 +12632,7 @@ steht, und kann es auf Absprache kaufen und schicken. Nicht bauen, bis der Nutze
     (Names.lua bis 228) ohne GC unter 6 ms liegt. Weniger anlegen beim Namen-Aufbau ist damit Teil von AHS-S313 (MITTEL). Grenzen nicht ändern.
     Reihenfolge: h) -> AHS-S313 (Bereinigung mit Gegenprobe + eigener Anteil < 6 ms) -> k) falls nötig.
 
->>> ENTSCHEID DES NUTZERS 25.11. 11:09 (Supervisor 11:10): "wichtig ist, dass die Leute immer auch eine Antwort erhalten."
+>>> Regel (Supervisor 11:10):
     Jeder Kommentar auf CurseForge bekommt eine Antwort. Ablauf: Der Supervisor liest die Kommentare, schreibt die Antworten und postet sie mit Ok des
     Nutzers (veröffentlichen bleibt beim Nutzer/Supervisor). DEIN Teil: Behebt eine Version etwas, das ein Spieler auf CurseForge (oder Discord)
     gemeldet hat, nenne es im Bericht als eigene Zeile "Rückmeldung erledigt: <Spieler> – <Thema> – Version – Changelog-Zeile", damit die Antwort
@@ -12705,7 +12705,7 @@ AHS-SB1 MITTEL (neu): Sandbox-Zeile "FEHLER: 1 Pfade, wiederhergestellt in 2 Dur
     FEHLER, zählt aber nicht in "FEHLER 1" der Zusammenfassung -> Zählung angleichen (ein Sandbox-FEHLER muss in der Summe stehen).
     CurseForge 18:00: Entscheid nach Teil "server" (Supervisor meldet dem Nutzer).
 
->>> AHS-API2 MITTEL (Supervisor 15:13, für PS-TQ1 – Entscheid des Nutzers 25.11. 13:47 "Echten Weg verfolgen"):
+>>> AHS-API2 MITTEL (Supervisor 15:13, für PS-TQ1 – Regel):
     Neue Funktion in der öffentlichen Schnittstelle (API.lua/API.md, nur ADDITIV, Version 1 bleibt unverändert gültig):
     API.Disenchanted(itemID[, since]) -> { n = Anzahl eigener Entzauberungen dieses Items seit since (alle eigenen Charaktere), value = Wert der
     Beute gesamt in Kupfer (verkauftes Material = Erlös netto aus den Buchungen, sonst Marktwert zum Zeitpunkt der Entzauberung), first, last }
@@ -12774,7 +12774,7 @@ AHS-BP1 MITTEL (aus Entwurf Blueposts 26.11. 07:45, übertragen): Blizzard-Hotfi
     BoE, automatisch normal. Messauftrag im Spiel (Nutzer, wenn vorhanden): Blendungspulver und ein Gift im Tooltip "Wird beim Aufheben gebunden"?
     Test mit bindType 1/0/2 + Gegenprobe.
 
->>> BEOBACHTUNG IM SPIEL (26.11. 08:34, Bildschirmfoto des Nutzers 26.11. 06:26, Laptop, PRIEST 10 in Undercity – Bild nicht im Repo, enthält Namen):
+>>> BEOBACHTUNG IM SPIEL (26.11. 08:34, Bildschirmfoto, Laptop, PRIEST 10 in Undercity – Bild nicht im Repo, enthält Namen):
 AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen:
     "[AHSentinel] Tagesbilanz – Gestern: nichts gebucht | 7 Tage: +13g 63s 9c | Gold: 58g 91s 46c (+46g 67s 16c seit gestern)".
     Der Nutzer stolpert darüber: "nichts gebucht", aber +46 g seit gestern – die Zeile sagt nicht, woher das Geld kommt.
@@ -12877,7 +12877,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     seit gestern). Buchhaltung 30 Tage nachgerechnet: Verkauft 175g 63s 15c − Eingesetzt 128g 14s 52c − Gebühren 26s 13c + Entzauber-Ausbeute
     1g 46s 61c = 48g 69s 11c = angezeigter Gewinn – geht auf. Offen nur noch GOLD-LOGOUT (Aus-/Einloggen) und "zweites Laden ohne TB1-B".
 
->>> INGAMETEST Teil 3 (Supervisor 26.11. 10:32, Protokoll 0.65.407 vom Nutzer 10:26): zweites und drittes Laden (10:12:45 v0.65.406, 10:26:33 v0.65.407)
+>>> INGAMETEST Teil 3 (Supervisor 26.11. 10:32, Protokoll 0.65.407): zweites und drittes Laden (10:12:45 v0.65.406, 10:26:33 v0.65.407)
     OHNE neue "TB1-B"-Zeile -> Zusammenführung läuft genau einmal: BESTANDEN. AHS-TB1-b im Spiel abgeschlossen (bis auf Einstand-Verdacht SK1-f).
     GOLD-LOGOUT – zwei Messungen, NICHT gleich:  10:12:38 "GetMoney beim Ausloggen 466716 · letzter echter Stand 466716"  (echter Wert!)
                                                  10:26:19 "GetMoney beim Ausloggen 0 · letzter echter Stand 466716"
@@ -13031,7 +13031,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> PRÜFUNG SUPERVISOR 27.11. 08:30 – FULL 0.65.416 allein (Bericht 07:38): 356/67, gegen 0.65.415 keine neu roten, keine neu grünen – ANGENOMMEN.
     Offen bleiben AHS-W1 (erstes Öffnen), AHS-API1 (WorthUpTo 18,4 ms – PS hat es jetzt gemerkt, schneller machen kann nur AHS), AHS-S216.
 
->>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Entscheide des Nutzers 27.11. 08:27–09:23. Vollständige Regeln, was NICHT angefasst wird
+>>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Regel. Vollständige Regeln, was NICHT angefasst wird
     (Befehle, Tooltips, Bildschirm-Meldungen, Töne, Nachrichten an andere Spieler, Sprachen) und Nachweis: auftraege/anweisung-spielertexte-2026-11-27.txt (lesen!).
     Kurz: A eine Einlog-Zeile mit Version, ohne Technik · B Entwicklungs-Schalter in "Mithelfen", verständlich · C Fehler = 1 Zeile je Sitzung · D Messwerte nur
     im Protokoll · E Tipps nur einmal. Alles nur ausserhalb des Testmodus. Dieses Addon: Heute (Nachbau 0.65.416, Testmodus aus): "[AHSentinel] Version 0.65.416 geladen. Öffnen über den Münz-Button oder /ahs (/ahs help = alle Befehle)" + Tagesbilanz auch bei "nichts gebucht | +0 | Gold 0". Optionen: "Preis-Sync", Hinweis "Kleineres Zeitbudget = länger, aber flüssiger" -> verständlich/Mithelfen.
@@ -13102,7 +13102,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     NIEDRIG (Hinweis): bleibt durch einen Abbruch ein alter D.matCache ohne job liegen, schaltet ownMC die Ersparnis dauerhaft ab (Werte bleiben richtig) – beim nächsten Mal mitnehmen.
     OFFEN: INGAMETEST Nutzer (wie 15:44, mit 0.65.422): erwartet keine Zeile API-LANGSAM über 4 ms, kein "DE Iteminfo ×1000".
 
->>> FREIGABE CURSEFORGE 27.11. (Supervisor 16:58, Frage des Nutzers 16:55): 0.65.422 ist ANGENOMMEN -> darf heute um 18:00 nach download/ (DL-ABN Punkt 2+3).
+>>> FREIGABE CURSEFORGE 27.11. (Supervisor 16:58, Frage): 0.65.422 ist ANGENOMMEN -> darf heute um 18:00 nach download/ (DL-ABN Punkt 2+3).
     Genau die Zip aus announce/ (md5 0acf340ecdf17026a82eb9988b1c4872), AHSentinel-0.65.413.zip dort entfernen, danach Workflow "Addon-Prüfung" grün prüfen
     und CurseForge-Upload nachsehen. Bitte internen Wecker 18:00 stellen (send_later). Ingametest API-LANGSAM bleibt offen (keine Bedingung für CF).
 
@@ -14225,7 +14225,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Rechnungsbox nachgerechnet: 1,137 × 4s82 = 5s48 · 0,297 × 19s = 5s64 · 0,05632 × 56s39 = 3s18 · Summe 14s30 · Gebühr 5 % = 71c (71,5 abgerundet) ·
       Wert 13s59 · −13s79 = −20c – geht auf.
 
->>> SPIELTEST 0.65.460 – Schritt 4 Schnäppchen > Händlerpreis (Supervisor 30.11. 07:15; 5 Bilder des Nutzers 07:12:08–07:12:38, 31 Einträge):
+>>> SPIELTEST 0.65.460 – Schritt 4 Schnäppchen > Händlerpreis (Supervisor 30.11. 07:15; 5 Regel:08–07:12:38, 31 Einträge):
     AHS-PROF-SP1 (2) Seiten: BESTANDEN – Seite 1 = 16 Zeilen, Seite 2 = 15 Zeilen (16 + 15 = 31), keine Zeile doppelt, Sortierung "Gewinn gesamt"
       läuft lückenlos weiter (Seite 1 endet 62c, Seite 2 beginnt 62c).
     AHS-TT-WEG / VEN-GW1 (Fall "Händler lohnt"): BESTANDEN – grün "Beim Händler: Gewinn +13", grau "Entzaubern: Gewinn −17s47" (Hose des Nachtschleichers),
@@ -14242,7 +14242,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     NEU AHS-TT-TXT2 NIEDRIG (Psychologie, Einheitlichkeit): Items ohne Entzaubern zeigen "Gewinn: +1 / Stück · Händler: 50", Items mit Entzaubern
       "Beim Händler: Gewinn +13". Ein Wortlaut für denselben Weg ("Beim Händler: Gewinn +1 / Stück").
 
->>> SPIELTEST 0.65.460 – Schritt 5 Scan + Händler-Zahl (Supervisor 30.11. 07:18; 5 Bilder des Nutzers 07:15:58–07:16:25):
+>>> SPIELTEST 0.65.460 – Schritt 5 Scan + Händler-Zahl (Supervisor 30.11. 07:18; 5 Regel:58–07:16:25):
     Schnell-Vollscan 75,8 s, 7041 Items. Chat "27 Items unter Händlerpreis", Liste danach "27 Einträge" -> AHS-CHAT-PROFIT diesmal GLEICH (Fall 14 vs 22
       nicht nachgestellt). Unmittelbar nach dem Scan (07:14, Bild 1–2) zeigte die offene Liste noch 31 (vorheriger Stand), eine Minute später 27 –
       passt zum Verdacht der Projekt-Sitzung (Nachprüfungen ändern die Zahl nach dem Chat). VENDOR-ZAHL-Zeilen: Protokoll folgt mit Schritt 6.
@@ -14264,7 +14264,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     download/ und CurseForge: 0.65.461 erst nach diesem Sniper-Spieltest (Sniper-Datei geändert).
     Spieltest des Nutzers läuft (Schritte 1–5 oben); Testroutine 0.65.460 lief im Hintergrund – Ergebnis kommt mit dem nächsten Hochladen.
 
->>> TESTROUTINE IM SPIEL 0.65.460 (Nutzer 30.11. 07:17, Priester L10, Auto-Teil, AH zu) – Supervisor 07:25: OK 1079 · FEHLER 4 · übersprungen 32 ·
+>>> TESTROUTINE IM SPIEL 0.65.460 (, Priester L10, Auto-Teil, AH zu) – Supervisor 07:25: OK 1079 · FEHLER 4 · übersprungen 32 ·
     Client 17 · Sandbox OK · 233 s. Letzter voller Auto-Lauf im Spiel war 0.65.400 (1 FEHLER) -> T72, T1046, T560 sind seither neu rot. T126 NICHT
     gelaufen (HALB, AH zu) -> braucht "/ahs testroutine server" mit offenem AH (Spieltest später).
     1) T1046 (AHS-PS-EIG1, Gegenprobe "ohne Feld: Achtung-Zeilen 0 statt 1") – Ursache im Code BELEGT, TESTFEHLER: Sniper.lua 379–383 zeigt bei
@@ -14295,7 +14295,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
        fest und setzt zurück; Gegenprobe "Server nicht bereit -> kein Kauf, Grund im Status". Bestätigung: nächster Lauf "/ahs testroutine server"
        mit offenem AH muss T560 grün zeigen. Sniper-Code NICHT ändern.
 
->>> TESTROUTINE IM SPIEL 0.65.461 Teil "server" (Nutzer 30.11. 07:31, AH offen, im Hintergrund, ~30 Bilder/s) – Supervisor 07:37: OK 66 · FEHLER 2 ·
+>>> TESTROUTINE IM SPIEL 0.65.461 Teil(, AH offen, im Hintergrund, ~30 Bilder/s) – Supervisor 07:37: OK 66 · FEHLER 2 ·
     übersprungen 3 · Sandbox OK. T37/T42/T50/T52 grün (Warenkauf simuliert, Vorab-Reservierung kauft nie ohne Klick, Serie, Unterboten).
     1) T126 (Scan-Auswertung in Portionen) – ROT, diesmal NICHT durch Speicherbereinigung: mittlere der 3 längsten 8,5 ms (Ziel ≤ 8), längste ohne
        Bereinigung 11,2 ms (≤ 16 ok); Verursacher cache:today:10 11 ms, selftest:Suche nach Namen 9 ms, forecast-eval 8 ms; 0 der 3 mit Bereinigung.
@@ -14307,7 +14307,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Vollscan 07:2x (2. der Sitzung): eigene Arbeit je Bild höchstens 7 ms (07:15: 35 ms) – gut; Speicher 609 534 -> 742 531 KB (+133 MB), 0 Bereinigungen.
     SK1-h Verlauf je Scan +143 / +160 / +54 / +17 / +97 MB -> AHS-TSK1h (MITTEL, oben) mit diesen Zahlen belegen.
 
->>> TESTROUTINE IM SPIEL 0.65.461 GANZ, AH offen (Nutzer 30.11. 07:47, im Hintergrund) – Supervisor 07:53: OK 1077 · FEHLER 4 · übersprungen 34 ·
+>>> TESTROUTINE IM SPIEL 0.65.461 GANZ, AH offen (, im Hintergrund) – Supervisor 07:53: OK 1077 · FEHLER 4 · übersprungen 34 ·
     Client 17 · Sandbox OK · 205 s.
     T560 GRÜN (nicht in der Fehlerliste) -> Nachtrag 07:32 BESTÄTIGT: um 07:17 war es der Test (AH zu, Server "nicht bereit"), KEIN Sniper-Rückschritt.
       AHS-T560 bleibt NIEDRIG (Test legt QueryReady fest, damit er nicht vom AH-Zustand abhängt).
@@ -15141,7 +15141,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     Nachlauf längstes Bild 83 ms, Warten auf Server 92 ms). Im Nachbau mit SV 12:04 zwei Vollscans ohne /reload: welche Tabellen bleiben
     (je Bereich KB, wie SV-GROESSE1), Nachlauf-Schritt mit Stelle belegen. Mit T459/SP1 d abgleichen. Lösung mit Gegenprobe.
 
->>> ENTSCHEID NUTZER 02.12. 07:19 + AUFTRAG AHS-PL-AUTO (HOCH, vor Abnahme-Runde 0.66.0):
+>>> Regel + AUFTRAG AHS-PL-AUTO (HOCH, vor Abnahme-Runde 0.66.0):
   "Automatisieren was geht, der Rest mache ich – es muss aber ganz klar sein, was zu machen ist."
   1. Jeder der 14 Punkte wird so weit wie möglich SELBST abgehakt (wie heute SN-RAD-B/POST-WS "erledigt (erkannt)"):
      - automatisch sobald der Anlass eintritt: REITER-SELBST, MEINE-AUKT, MEIN-LAGER, ABBRECHEN-GRAU (Selbstprüfung bei offenem AH-Fenster),
@@ -15167,7 +15167,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   bleibt als Auskunft. b) Ziel bleibt ≤ 10 MB für AHSentinel selbst ab Scan 2 (Nachbau 5,8 MB inkl. zweitem Satz – erreichbar), kein Sonderfall.
   c) Verlauf: keine Änderung. Nachlauf-Lücke: VOLLSCAN-Messzeile aus dem Spiel abwarten (Nutzer liefert /ahs protokoll VOLLSCAN).
 
->>> SPIELTEST 0.65.499 Testroutine (Nutzer 02.12. 07:30, Kopie berichte/Supervisor/2026-12-02-0730-ahs-testroutine-0.65.499.txt): OK 67 · FEHLER 1.
+>>> SPIELTEST 0.65.499 Testroutine (, Kopie berichte/Supervisor/2026-12-02-0730-ahs-testroutine-0.65.499.txt): OK 67 · FEHLER 1.
   GUT: PD7-FERTIG im Spiel bestätigt ("zuletzt gespeichert 14695 Items, 17497 -> 5781 KB · geladen 14694 Items, 0 Fehler"). LOHNT1 weiter gut
   (noladder 6, crash 0). T126 H stark besser (mittlere 10,4 ms statt 20,1; längste 11,1 ≤ 16 ok), aber noch rot (mittlere ≤ 8).
   BEFUND AHS-T126h (HOCH) – URSACHE BELEGT durch die neue Zeile: "Händler-Rechnung zuletzt: (cache:today:10) 63 ms in 1 Bildern … 8129 Pausen,
@@ -15185,7 +15185,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   VOLLSCAN: Nachlauf längster Frame 128 ms (eigene Arbeit 0 ms) – zu VS-BLEIB1/Lücke; 06:46-Scan SK1-h "Lücke 75 ms". Bitte die Messzeile
   der Lücke (eigene Arbeit / Ereignis / Aufgaben / Rest) im Nachlauf auswerten, sobald vorhanden.
 
->>> PROTOKOLL 0.65.499 (Nutzer 02.12. 07:37, Kopie berichte/Supervisor/2026-12-02-0737-ahs-protokoll-0.65.499.txt):
+>>> PROTOKOLL 0.65.499 (, Kopie berichte/Supervisor/2026-12-02-0737-ahs-protokoll-0.65.499.txt):
   - VOLLSCAN-Messzeile (Lücke Nachlauf) NICHT enthalten: die 200 Einträge sind fast nur SNIPER-Zeilen (07:00–07:17). HINWEIS AHS-PROT-FILTER
     (NIEDRIG): "/ahs protokoll <ART>" bzw. die Diagnose-Ausgabe soll die letzten VOLLSCAN-/LANGSAM-/AH-KALT-Zeilen IMMER mitliefern (eigener
     Block), auch wenn Sniper-Zeilen die 200 füllen.
@@ -15194,7 +15194,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   - SNIPER-RUHE Speicher ±22 MB je 60 s (bekannt, T459). LANGSAM names 17 ms "+4100 KB" = Lua-Stringtabelle 2^18 (bekannt, leistung.md).
   - AH-KALT Reiter sniper 1 Bild 5,7 ms (ok, ≤ 12).
 
->>> NUTZER 02.12. 07:48 zur Sniper-Beobachtung: Max für 2592/4338 "ist extra so hoch, um Treffer zu provozieren" (Testzweck). Kein Befund; erledigt.
+>>> zur Sniper-Beobachtung: Max für 2592/4338(Testzweck). Kein Befund; erledigt.
 
 >>> ABNAHME 0.65.500 (AHS-T126h + AHS-KETTE-MOND) – Supervisor 02.12. 08:50: ANGENOMMEN (Code).
   md5 32126b8e52051facf9ac31c30068c0ed = Bericht. diff gegen 0.65.499: AHAnalyzerPro, Ketten, UI_Overview, TestRoutine (+toc/CHANGELOG).
@@ -15206,7 +15206,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   welche Anzeigen/Rechnungen A:RealPrice/PriceInfo ohne Gegenprüfung auf Marktwert nutzen, und mit Nachbau belegen, wo ein Einzel-Ausreisser
   nach oben durchschlägt. Lösung erst mit Abnahme (heisser Pfad).
 
->>> SPIELTEST 0.65.500 Testroutine (Nutzer 02.12. 08:44, Kopie berichte/Supervisor/2026-12-02-0844-ahs-testroutine-0.65.500.txt): OK 67 · FEHLER 1 (T126 H).
+>>> SPIELTEST 0.65.500 Testroutine (, Kopie berichte/Supervisor/2026-12-02-0844-ahs-testroutine-0.65.500.txt): OK 67 · FEHLER 1 (T126 H).
   AUFRUFER BELEGT (neue Zeile wirkt): "Händler-Rechnung zuletzt: (synchron, keine Aufgabe) Wandzeit 67 ms in 1 Bildern … 8123 ohne Erlaubnis ·
   Aufrufer AHAnalyzerPro.lua:4726 < 4723 < 634 < UI_MarketView.lua:313". = MV:BuildVendor -> A:PCall(A.VendorFlipOffers) -> VendorDeals.
   A:PCall läuft ausserhalb einer Aufgabe synchron (pcall). BEFUND AHS-T126i (HOCH): Markt-Reiter "Händler" baut synchron, 67 ms in einem Bild.
@@ -15233,14 +15233,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   SN-SCHUTZ cmp gleich. s436 6/6, s437 7/7, s438 6/6 PASS; Gegenprobe 0.65.502 FAIL 2/3/3. addon_check OK.
   MEIN BEFUND T126i WAR FALSCH (Supervisor): der synchrone Aufrufer UI_MarketView.lua:313 kam aus der Testroutine selbst (TR-Abschluss
   pcall(MV.Report)), nicht aus einem Spiel-Weg – sauber belegt, danke. Echte Ursache act:report = DEStock unter pcall (19× blockiert) – behoben.
->>> SPIELBILDER Nutzer 02.12. 09:57–10:02 (Prüfliste 0.65.503): 5 -> 6 von 14 (neu MEIN-LAGER erledigt; SN-BTN1 OK, SN-RAD-B, POST-WS, MEINE-AUKT,
+>>> SPIELBILDER (Prüfliste 0.65.503): 5 -> 6 von 14 (neu MEIN-LAGER erledigt; SN-BTN1 OK, SN-RAD-B, POST-WS, MEINE-AUKT,
   POST-ALLES erledigt). BEFUND AHS-PL-TTREZ (MITTEL): Nutzer hat Schritt 12 TT-REZEPT gemacht (Schneiderei offen, Maus auf "Große Adeptenrobe"),
   Punkt blieb OFFEN. Ursache im Code belegt: Tooltip.lua ~524 "if buy and buy > 0 and not res.old" – Tooltip zeigte "Scan alt – vor 1 Std." ->
   res.old gesetzt -> kein Vergleich, kein Hit. Die Anleitung sagt davon nichts. AUFTRAG: entweder Anleitung "vorher Markt scannen (Scan jünger
   als 30 Min.)" ODER Hit an how=="craft" unabhängig vom Alter (Beleg: Rezept-Kosten wurden genommen). Chat-Liste/Fenstertext gleich anpassen.
   Dazu HINWEIS NIEDRIG aus 09:05 bleibt: TT-REZEPT-Text erst nach P:On() bauen.
 
->>> SPIELTEST 0.65.503 Testroutine (Nutzer 02.12. 10:30, Kopie berichte/Supervisor/2026-12-02-1030-ahs-testroutine-0.65.503.txt): OK 62 · FEHLER 1 (T126 H) · SKIP 7.
+>>> SPIELTEST 0.65.503 Testroutine (, Kopie berichte/Supervisor/2026-12-02-1030-ahs-testroutine-0.65.503.txt): OK 62 · FEHLER 1 (T126 H) · SKIP 7.
   GUT (0.65.503 im Spiel bestätigt): Händler-Rechnung jetzt immer in Aufgabe ("cache:today:10 … 9 abgegeben, 0 ohne Erlaubnis"); forecast-eval und
   act:report nicht mehr über der Grenze. Vollscan Nachlauf 58 ms (vorher 123). SK1-h, SK1-a, SK1-c, SK1-o stimmig. PD7 21713 Items -> 9900 KB.
   BEFUND AHS-T126j (MITTEL): neue Spitzen "ui:chartlist 12,3 ms (Schritt 11,0 ms bis Names.lua:240, +58 KB)" und "ui:overview-movers 10,9 ms (kein
@@ -15255,7 +15255,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   FREMD: "langsamster Abonnent der Schnittstelle: ProfessionSentinel/PriceSource.lua:795 (scan) 32,2 ms, +1607 KB" (vorher 0,1–0,2 ms) – an
   ProfessionSentinel weitergeleitet (PS-SCAN1).
 
->>> SPIELBILDER Nutzer 02.12. 10:33–10:36 (Prüfliste 0.65.503, 6 von 14):
+>>> SPIELBILDER (Prüfliste 0.65.503, 6 von 14):
   BEFUND AHS-PL-SNRADA (MITTEL, Anleitung): Nutzer: "Sniper nimmt die 1.50s nicht an bei Ziel setzen". Bild 10:36: Felder Leinenstoff / Menge 1 /
   Max "1s 50c" / BUDGET "1s" -> rote Zeile "Das Budget ist kleiner als der Max.-Preis für ein Stück." -> Ziel bleibt bei 50c. Ursache = Budget-Feld
   (vorbelegt/übrig), nicht der Max-Wert. Die Anleitung SN-RAD-A ("Ziel wie eben: Leinenstoff, 1.50s, Ziel setzen") sagt nichts zum Budget.
@@ -15267,14 +15267,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   gebucht. AUFTRAG: nur Messungen ab 0.65.501 (eigener Speicher) werten; alte "nachgeholt"-Notiz verwerfen; Test mit gespeicherter alter Notiz ->
   bleibt offen bzw. neue Messung gewinnt. Gegenprobe 0.65.503.
 
->>> NACHTRAG PL-TTREZ + SN-RAD-A (Bild Nutzer 02.12. 10:38, 7 von 14): SN-RAD-A im Spiel erledigt (Chat "SN-RAD-A erledigt (erkannt) – Mausrad-Raste
+>>> NACHTRAG PL-TTREZ + SN-RAD-A (Bild, 7 von 14): SN-RAD-A im Spiel erledigt (Chat "SN-RAD-A erledigt (erkannt) – Mausrad-Raste
   bei wartendem Treffer gesperrt"). TT-REZEPT zweiter Versuch wieder offen: Tooltip zeigt "Kaufpreis im AH (Scan)" statt "Herstellkosten (Rezept)",
   Scan diesmal frisch (8 Min.). Ursache belegt: TT:InCraftWindow() = Cr.kind ~= nil AND NOT A:IsAHOpen() – das Auktionshaus war offen.
   Bedingungen für den Punkt also: AH zu UND Scan < 30 Min. UND Rezept bekannt (CraftCost). Anleitung nennt "AH zu", aber nicht Scan-Alter und
   Rezept. -> Anleitung: "1. Markt scannen. 2. Auktionshaus schliessen. 3. Innerhalb 30 Min. Beruf öffnen, Maus auf ein Rezept, das du KENNST und
   dessen Ergebnis entzauberbar ist." Oder Hit unabhängig vom Scan-Alter (siehe PL-TTREZ). Nutzer bekommt die Schritte direkt vom Supervisor.
 
->>> BEFUND AHS-PL-TEUER (HOCH, Prüfliste veraltet) – Supervisor 02.12. 10:50, Bild Nutzer 10:42: Nutzer hat POST-TEUER nach Anleitung gemacht
+>>> BEFUND AHS-PL-TEUER (HOCH, Prüfliste veraltet) – Supervisor 02.12. 10:50, Bild: Nutzer hat POST-TEUER nach Anleitung gemacht
   (Leinenstoff, Menge 1, 50g) -> "Eingestellt: 1x Leinenstoff für 50g/Stück", KEIN Fenster "Warnschutz". Code ist richtig nach Entscheid des Nutzers
   21.11. 08:23–08:28 (V1 "nie die Spieler auf irgendeine Art bevormunden": keine Bestätigung, kein zweiter Klick; UI_Sell p:Post), aber die
   Prüfliste POST-TEUER (seit 0.65.305) verlangt noch "Warnschutz: Preis anpassen". Punkt so nie erfüllbar, und er verleitet zu echten Auktionen.
@@ -15283,7 +15283,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   wenn möglich ("nicht auf Einstellen klicken"). Pruefliste.lua + TODO_SHORT. POST-WS ebenso gegen V1 prüfen.
   Rest beim Nutzer: Auktion Leinenstoff 50g in "Meine Auktionen" abbrechen (Gebühr 1c).
 
->>> HINWEIS AHS-PL-HAENDLER (NIEDRIG, Nutzer 02.12. 10:47): HAENDLER-GOLD nicht machbar, weil LevelPilot beim Händler graue Items sofort selbst verkauft
+>>> HINWEIS AHS-PL-HAENDLER (NIEDRIG,): HAENDLER-GOLD nicht machbar, weil LevelPilot beim Händler graue Items sofort selbst verkauft
   (LevelPilot Comfort.lua MERCHANT_SHOW -> C:SellGrey, Option autoSellGrey ab Werk an, "/lp grau") und der AHS-Knopf beim Nutzer aus ist
   (vendorButton=false, Standard hängt an LevelPilot). Anleitung ergänzen: "Ist LevelPilot an: vorher /lp grau (Autoverkauf aus), danach wieder an;
   AHS-Optionen 'Knopf beim Händler' an". Oder Punkt als "nicht nötig – LevelPilot verkauft graue Items" führen, wenn LevelPilot geladen und autoSellGrey an.
@@ -15298,7 +15298,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   kein "craft" (kind, Rezept gefunden, welche Zutat ohne Preis); Nachbau mit Braune Leinenhose + PS-Fenster; Gegenprobe. Bis dahin Punkt nicht
   vom Nutzer wiederholen lassen.
 
->>> BEFUND AHS-POST-MIN1 (HOCH, Gold-Sicherheit) – Supervisor 02.12. 11:00, Bild Nutzer 10:57 (berichte/Supervisor/2026-12-02-1057-ahs-flickwerk-15c.jpg):
+>>> BEFUND AHS-POST-MIN1 (HOCH, Gold-Sicherheit) – Supervisor 02.12. 11:00, Bild (berichte/Supervisor/2026-12-02-1057-ahs-flickwerk-15c.jpg):
   Flickwerkgürtel: Chat "Eingestellt: 1x Flickwerkgürtel für 15c/Stück", Liste zeigt eigenes Angebot 15c. Nutzer hat NICHTS eingetippt (Aussage 10:58).
   Nach dem Einstellen zeigt das Fenster: Preisfeld 22c, "Vorschlag 22 · Verkauf zurzeit mit Verlust: Markt 15 · dein Mindestpreis 22 · warten oder
   Händler (10)", Gewinn erwartet −2c (Einstand 17c). Also wurde UNTER dem Mindestpreis (22c) und unter Einstand eingestellt, ohne Eingabe des Nutzers.
@@ -15312,7 +15312,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> ABNAHME 0.65.504 (AHS-PL-TTREZ, TT-REZEPT auch bei altem Scan) – Supervisor 02.12. 11:35: ANGENOMMEN (Code). md5 e31245f3e415efe50165fb352e36980c = Bericht.
   diff gegen 0.65.503: Tooltip, Pruefliste (+Version/toc/CHANGELOG). SN-SCHUTZ cmp gleich. s439 5/5 PASS, Gegenprobe 0.65.503 FAIL 2. s434 7/7. addon_check OK.
   Offen bleibt AHS-PL-TTREZ2 (dritter Versuch 10:56 mit frischem Scan, AH zu: trotzdem keine Herstellkosten – Diagnosezeile nötig).
->>> ENTSCHEID NUTZER 02.12. 11:30 + FREIGABE AHS-POST-MIN1 (HOCH) – Antwort auf Frage 11:07: Option b) "V1 bleibt", ausdrücklich bestätigt:
+>>> Regel + FREIGABE AHS-POST-MIN1 (HOCH) – Antwort auf Frage 11:07: Option b), ausdrücklich bestätigt:
   unter 20c gleicher Preis wie das günstigste Angebot, ab 20c 1c darunter, bei nur 1–5 Stück am günstigsten Preis die nächste Stufe, nie unter dem
   Händlerpreis; Mindestpreis aus dem Einkauf NUR als Hinweis (gut sichtbar, z. B. "Verkauf mit Verlust: Einkauf 17c – warten oder Händler");
   Vorschlag vor und nach dem Einstellen GLEICH (eine Rechnung, kein Sprung auf den Mindestpreis, auch wenn das eigene Angebot das günstigste ist).
@@ -15324,7 +15324,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
 >>> ABNAHME 0.65.505 (PL-TEUER/POST-WS nach V1, PL-HAENDLER-Text, TTREZ2-Diagnose) – Supervisor 02.12. 11:50: ANGENOMMEN (Code).
   md5 bf678a511a4c41536bb9b90227fa55bd = Bericht. diff gegen 0.65.504: Pruefliste, UI_Sell, Tooltip (+Version/toc/CHANGELOG). SN-SCHUTZ cmp gleich
   (Seller.lua unverändert). s440 8/8 PASS, Gegenprobe 0.65.504 FAIL 3. addon_check OK.
-  HINWEIS: Die Frage POST-MIN1 ist ENTSCHIEDEN (Nutzer 11:30, siehe Eintrag oben "ENTSCHEID NUTZER 02.12. 11:30 + FREIGABE AHS-POST-MIN1") – bitte als
+  HINWEIS: Die Frage POST-MIN1 ist ENTSCHIEDEN (, siehe Eintrag oben – bitte als
   Nächstes umsetzen (eigene Version, nur Seller.lua-Teil + Test).
 >>> ANTWORT AHS-PREIS-HOCH1 (Bericht 09:30) – Supervisor 02.12. 11:50: Vorschlag a) FREIGEGEBEN mit Bestätigungsregel (Prüf-Entscheid, technisch):
   In A:PriceInfo: cur > Median × 3 (OUTLIER_HIGH) UND Median verlässlich -> value = Median (source "market", info.high = cur, unsure), AUSSER der hohe
@@ -15343,7 +15343,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Vorschlag. Bitte gleiche Prüfung. HINWEIS NIEDRIG: im Händler-Fall sagt der Text "dein Mindestpreis <Händler netto>" – das ist kein Mindestpreis,
   sondern "Händler zahlt … (netto …)"; Text anpassen.
 
->>> SPIELTEST 0.65.506 (Bilder Nutzer 02.12. 12:37–12:39): POST-TEUER erledigt (Chat "Hinweis ‚Viel zu teuer' bei 50g gezeigt, ‚Vorschlag' setzte 2s 50c
+>>> SPIELTEST 0.65.506 (Regel): POST-TEUER erledigt (Chat "Hinweis ‚Viel zu teuer' bei 50g gezeigt, ‚Vorschlag' setzte 2s 50c
   (Item 2592)"); Vorschlag 2s50 = günstigstes 2s51 − 1c (Regel ≥ 20c, Entscheid 11:30) – richtig. 1c-Test Schwacher Heiltrank: beide roten Zeilen
   ("Händler zahlt 5c – mehr als hier", "Stopp – tiefer als alle anderen Angebote!") sichtbar; Nutzer hat danach bewusst "Einstellen" geklickt (nicht
   Enter) -> 1c verkauft, gewollt. Enter im Preisfeld stellt NICHT ein (Nutzer bestätigt). Ob POST-WS abgehakt wurde: im nächsten Prüflisten-Bild.
@@ -15369,7 +15369,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   mit Name zeigen (ist so) UND nicht im selben Frame weitere aufrufen. Test: zwei Abonnenten je 30 ms -> zwei Frames, keiner > 35 ms.
   Ausserdem im Protokoll: vollscan:boden 51/83 ms (Ziel ≤ 50), UI_Sell AUCTION_POSTED 18 ms, AH-KALT Verkaufen-Reiter Aufbau 21.2 ms –
   bitte im Bericht zur nächsten Version je mit Ursache (gemessen, nicht vermutet) und Plan.
-  NACHTRAG zu AHS-NACHLAUF1 (Supervisor 02.12. 13:10, Nutzer: "2× Vollscan, Prüfliste trotzdem fehlgeschlagen, obwohl zurückgesetzt"):
+  NACHTRAG zu AHS-NACHLAUF1 (Supervisor 02.12. 13:10,):
   Rechnet richtig – SelfCheck.lua:292 verlangt Lücke ≤ 50 ms, gemessen 71/75 ms -> PL:Fail. Kein Messfehler, das Zurücksetzen wirkt.
   Der Punkt wird erst grün, wenn AHS-NACHLAUF1 (und PS-SCAN1) die Lücke unter 50 ms bringen. Bitte im Prüflisten-Text bei Fehler zusätzlich
   den Verursacher des längsten Frames nennen (z. B. "Lücke 75 ms – davon ProfessionSentinel 44 ms"), damit der Spieler sieht, dass er nichts
@@ -15535,7 +15535,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       Messung eigener Speicher; je Punkt "was tun / was soll man sehen / was schicken", höchstens 10 Punkte, Reihenfolge nach Ort im Spiel.
   Dann stand-aktuell.md ~05:30 wie geplant.
 
->>> ENTSCHEID NUTZER 03.12. 04:45 + FREIGABE SN-T359: "Ja, das darf er … aber nur das. Er soll weitermachen bis 12:00 heute Mittag."
+>>> Regel + FREIGABE SN-T359:
   1. FREIGABE T359 (SN-SCHUTZ gelockert NUR hierfür): EINE Version, die in UI_Sniper.lua NUR Breite und/oder Text der Sniper-Zielzeile ändert,
      damit "50/100 · Budget 5g aufgebraucht" (deDE) bzw. "paused until 23:59 · 10 failed buys" (enUS) und die anderen Sprachen nicht abgeschnitten
      werden. KEINE Logik, kein anderer Sniper-/Wächter-/Kauf-Code. Sniper.lua, Watcher.lua, UI_Watcher.lua, Buy.lua, Seller.lua: cmp gleich.
@@ -15588,7 +15588,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   HINWEIS NIEDRIG: dieselbe Zeile "Speicher +4674 KB" für 25 Rezepte – Verdacht, zu messen: Sprung der Lua-Stringtabelle (leistung.md), nicht
   Remember selbst; nur beobachten (kein Ruckeln, da in 3 Bildern).
 >>> SPIELTEST PREISVORSCHLAG 0.65.521 (Bilder Nutzer 03.12. 05:38:34–05:38:45, Verkaufen > Einstellen, nichts eingestellt) – Supervisor 05:42:
-  Regel Entscheid 02.12. 11:30 (unter 20c gleich wie günstigstes, ab 20c 1c darunter) im Spiel BESTÄTIGT:
+  Regel (unter 20c gleich wie günstigstes, ab 20c 1c darunter) im Spiel BESTÄTIGT:
    Leinenstoff günstigstes 32c (152 St.) -> Vorschlag 31c ✓ · Leinenstoffballen 86c (675) -> 85c ✓ ("= günstigstes fremdes Angebot 86 (675 Stück) − 1c")
    · Ahornsamenkorn 1s99 (450) -> 1s98 ✓ · Scharfer Pfeil 1c (112'958) -> 1c ✓ (unter 20c gleich; Grenzfall 1c, echter Test 2–19c steht noch aus).
   BEFUND AHS-POST-HINW1 (MITTEL, Einheitlichkeit/Psychologie: Verlust klar zeigen): Leinenstoff (Gewinn erwartet −3c, "gekauft Ø 33") zeigt die rote
@@ -15767,7 +15767,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Ausgabe 527 = 528 (diff 0): s10_buy_tab, s208, s73, s397, s345, s381, s388. addon_check OK. BUY-LANG2 damit erledigt.
   Beim Nutzer installiert (Uploader 12:19: 0.65.527 -> 0.65.528).
 >>> BEFUND AHS-BUY-QUAL1 (HOCH, neu 03.12. 12:52, Supervisor) – Einkauf "Rüstung ab Grün": lange Bilder bis 551 ms beim Nachladen der Item-Daten,
-  dazu ein echter Lua-Fehler ab ~8'000 Zeilen. Spieltest des Nutzers 0.65.528, 03.12. 12:46 (Nutzer: "es dauert ca. 2 1/2 s bis die Liste sich aufbaut").
+  dazu ein echter Lua-Fehler ab ~8'000 Zeilen. Spieltest des Nutzers 0.65.528, 03.12. 12:46.
   Protokoll (Auszug): LANGSAM "Einkauf nach Item-Daten" 12:46:15–17: 60/120/91/111/86/70/33 ms; 12:46:34–37: 551/374/95/253/78/251/98/183/73/18 ms
   (offene Qualität 449 bzw. 721, oft "0 Zeilen"); Empfänger Buy.lua:1269 BROWSE_RESULTS 53 ms (3'195 Zeilen) und 19 ms (9'191 Zeilen); buy-partial
   24 ms bis Buy.lua:551. ITEMINFO 12:45:53: neue Item-Anfragen 200, zurückgestellt 1'686 (Drossel aus 0.65.527).
@@ -15809,14 +15809,14 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Seller cmp gleich. Diff gelesen (TR 3528/3540/3825/3845/3847, SC 443) – nur Testroutine/Testbericht. Abfall-Rechnung nachgerechnet: 30'000 − 21'565 − 389
   = 8'046 KB ✓. s471: 531 PASS 16/16, Gegenprobe 530 FAIL 8. Ausgabe 530 = 531: s345, s388, s470, s277. addon_check OK.
   VS-LECK1 offen nur noch (b): Spieltest 3 Vollscans in EINER Sitzung (beim Nutzer).
->>> ENTSCHEID NUTZER 03.12. 15:59 – DURCHARBEITEN bis 04.12. 06:15 (wie 02.12. 17:47/17:51), Spieltests erst am 04.12.
+>>> Regel – DURCHARBEITEN bis 04.12. 06:15 (wie 02.12. 17:47/17:51), Spieltests erst am 04.12.
   Reihenfolge: 1) 0.65.532 AHS-DEP-QUELLE (in Arbeit). 2) 0.65.533 AHS-BUY-QUAL2 (zuerst zeigen, ob der Fehler auf 0.65.530/531 auftritt).
   3) übrige offene Befunde aus dieser Datei (u. a. AHS-POST-HINW1, Hand-OK über gemessenem FEHLER sichtbar, Rest-NIEDRIG). 4) Ist nichts mehr zu tun:
   Masterplan UMSETZEN (je Punkt eine Version, ohne Spiel prüfbar), nicht nur vorbereiten.
   Regeln unverändert: SN-SCHUTZ (Sniper/UI_Sniper/Watcher/UI_Watcher/Seller nur mit Freigabe; Buy.lua/UI_Buy.lua nur im Rahmen der Freigabe 06:20 "eng").
   NICHT ohne Entscheid: UI_Watcher 440 -> 425 (Freigabe offen), GEHIRN-LEDGER L1 Messweg (Entscheid offen). FULL allein, Gegenprobe je Test, Bericht je Version,
   stand-aktuell.md nach jedem Schritt. CurseForge: nichts Neues ohne Abnahme (bleibt 0.65.486, Lesart Supervisor). Supervisor prüft etwa alle 30 Min.
->>> ENTSCHEIDE NUTZER 03.12. 16:03 (Nachtrag zum Durcharbeiten 15:59):
+>>> Regel (Nachtrag zum Durcharbeiten 15:59):
   (1) FREIGABE UI_Watcher.lua: NUR die Breite des Wächter-Untertitels 440 -> 425 px (11 px Überdeckung). Sonst nichts in UI_Watcher.lua/Watcher.lua.
       Eigene Version; diff = genau diese Zahl (+ Kommentar); Wächter-/SN-Tests VOLLSTÄNDIGE Ausgabe vorher = nachher; Text-Überdeckungs-Prüfung zeigt 0.
   (2) AHS-GEHIRN-LEDGER L1 Messweg = "Zähler im Addon": VGL-DIAG je Scan-Paar verdichtet je Item (Minuten, weg, kurz, verkauft nach AHledger-Regel,
@@ -15969,7 +15969,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   B4b LAGERWERT – Antwort Supervisor: Vorschlag ANGENOMMEN – Lagerwert und Ergebnis bleiben unverändert (buchhaltung.md, "jede Zahl geht auf"); zusätzliche
   graue Zeile NUR im Tooltip der Lager-Zahl ("Ohne eigenen Preis: n Sorten, m Stück – im Lagerwert mit Händlerpreis H; nach AHledger (vor N) ≈ X (nicht
   eingerechnet)"). Test: Ergebnis/Lagerwert vorher = nachher.
->>> AUFTRAG AHS-AUTOTEST1 (HOCH, Entscheid des Nutzers 04.12. 14:13) – Supervisor 14:20:
+>>> AUFTRAG AHS-AUTOTEST1 (HOCH, Regel) – Supervisor 14:20:
   Ziel: Der Nutzer klickt im AH nur "Test" (Testroutine) und danach /reload – alle Punkte des Spieltests 04.12. werden im ECHTEN Client automatisch
   geprüft, Ergebnis ins Protokoll (Bereich S/K, je Prüfung OK/FEHLER/offen mit Messwert und Erwartung), Upload -> Supervisor wertet aus.
   Aufnehmen (je eine Prüfung, nur lesen, nichts kaufen/einstellen/bewegen, im Kampf aussetzen):
@@ -16016,7 +16016,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   Ursache MV-DOPPEL1 (Beruf "" beim ersten Öffnen) belegt – gut gefunden. Im Spiel prüfen (Nutzer): Heute tun ohne doppelte Herstell-Zeile; Mein
   Lager Bank-Ware -> Knopf "Aus der Bank holen".
 
->>> ENTSCHEIDE NUTZER 04.12. 09:42 zu 0.65.548 – Supervisor:
+>>> Regel zu 0.65.548 – Supervisor:
   AUFTRAG AHS-MW-WARN1 (HOCH): Warnung "Preis gefallen … jetzt verkaufen" (Ln:LossWarnings/Comfort Stufe 2 L8) NICHT zeigen, wenn AHledger Ø7
     (Daten ≤ 24 Std., nicht alt) ≥ Kauf-Marktwert (mv0). AHledger wirkt nur als BREMSE (unterdrückt eine Verkaufsempfehlung), erzeugt nie eine.
     Test: Kupferrute-Fall (eigen 69c, mv0 1s, AHledger Ø7 1s58) -> keine Zeile; AHledger Ø7 90c -> Zeile wie bisher; ohne/alte AHledger-Daten -> wie bisher.
@@ -16034,7 +16034,7 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
   ENTSCHEIDE DES NUTZERS OFFEN (Supervisor fragt): (a) "Preis gefallen"-Warnung unterdrücken, wenn AHledger Ø7 ≥ Kauf-Marktwert? (b) Freigabe Seller.lua
   für Se:CostPerPiece = zuerst Einstand (BK:Position), sonst 30-Tage-Ø (eine Kostengrundlage im Verkaufen-Fenster). Bis dahin nichts daran bauen.
 
->>> AUFTRAG AHS-CREDITS1 (MITTEL, Entscheid des Nutzers 04.12. 09:23) – Supervisor 09:25:
+>>> AUFTRAG AHS-CREDITS1 (MITTEL, Regel) – Supervisor 09:25:
   1. Neuer Reiter "Credits" (nach "Buchhaltung"; Name in 12 Sprachen, Breite der Reiterleiste messen). Inhalt:
      - AHledger: Dank in eigenen Worten + genau "Prices from AHledger (ahledger.com)" + Hinweis, dass Spieler bei ahledger.com eigene Scans beitragen
        können (Bitte von AHledger, hält die EU-PvP-Horde-Daten frisch). Link nur als Text (WoW kann keine Links öffnen), ggf. Kopierfeld.

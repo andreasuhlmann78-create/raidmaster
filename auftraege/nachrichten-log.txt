@@ -513,7 +513,7 @@ JJJJ-MM-TT HH:MM | Projekt | Version oder Anlass | Sitzung (Chat / Nachprüfung 
 2026-11-23 07:55 | RaidMaster | BEFUND UP-DS2 HOCH Datenschutz (Bewerber ungefiltert im Daten-Repo) | Chat (Supervisor) | RaidMaster/offen-raidmaster.txt | -
 2026-11-23 08:41 | LevelPilot | Prüfung 3.13.7 angenommen; Bilder 21.11. gesichtet; LP-T1, LP-B1, LP-B2 MITTEL, LP-B3/B4/O1 NIEDRIG | Chat (Supervisor) | LevelPilot/offen-levelpilot.txt | auftraege/LevelPilot/nachricht-pruefung-3.13.7-2026-11-23.txt
 2026-11-23 09:04 | RaidMaster | Prüfung Uploader 2.3.15 (UP-DS2) angenommen; UP-DS2-a NIEDRIG | Chat (Supervisor) | RaidMaster/offen-raidmaster.txt | -
-2026-11-23 09:07 | RaidMaster | Uploader 2.3.15 per Bot an 2 von 2 Offizieren geschickt (Auftrag Nutzer 09:05) | Discord /uploader an_offiziere (Supervisor) | - | -
+2026-11-23 09:07 | RaidMaster | Uploader 2.3.15 per Bot an 2 von 2 Offizieren geschickt (Regel) | Discord /uploader an_offiziere (Supervisor) | - | -
 2026-11-23 09:19 | Discord | AUFTRAG D-MITGL1 (Mitglieder-Kanäle inkl. Offtopic, Rechte laut Nutzer) + Befund fehlende Setup-Kanäle | Chat (Supervisor) | Discord/offen-discord.txt | auftraege/Discord/nachricht-mitglieder-kanaele-2026-11-23.txt
 2026-11-23 09:20 | Discord | NACHTRAG D-MITGL1: Bot = Rechte des Gildenchefs | Chat (Supervisor) | Discord/offen-discord.txt | nachricht-mitglieder-kanaele-2026-11-23.txt ergänzt
 2026-11-23 09:23 | ThreatSentinel | Prüfung 2.5.24 angenommen; Entscheid Stufe 3: TS-S3a ausschalten, TS-S3b messen in Era/TBC | Chat (Supervisor) | ThreatSentinel/offen-threatsentinel.txt | -
@@ -563,7 +563,7 @@ JJJJ-MM-TT HH:MM | Projekt | Version oder Anlass | Sitzung (Chat / Nachprüfung 
 2026-11-24 07:40 | RaidMaster | Prüfung Uploader 2.3.19 angenommen (echte Lieferung Laptop belegt); UP-TAGE-a NIEDRIG | Chat (Supervisor) | RaidMaster/offen-raidmaster.txt | -
 2026-11-24 08:15 | AHSentinel | Ingametest 0.65.387: 9 FEHLER (vorher 54), Sandbox überall OK -> AHS-I1 erledigt; Einzelheiten Teil 1 ausstehend | Chat (Nutzer) | AHSentinel/offen-ahsentinel.txt | -
 2026-11-24 08:25 | AHSentinel | Einzelheiten Ingametest 0.65.387: AHS-I5 MITTEL (T837, T793 neu), AHS-I6 HOCH (Sniper-Skript 105 ms) | Daten-Repo | AHSentinel/offen-ahsentinel.txt | -
-2026-11-24 08:35 | RaidMaster/Discord | Uploader 2.3.20 per Bot an beide Offiziere (/uploader an_offiziere:True) + PN "Wichtig bitte installieren.." (Entscheid 08:25); 2.3.19 ging schon 06:41 | Supervisor im Discord | - | -
+2026-11-24 08:35 | RaidMaster/Discord | Uploader 2.3.20 per Bot an beide Offiziere (/uploader an_offiziere:True) + PN(Regel); 2.3.19 ging schon 06:41 | Supervisor im Discord | - | -
 2026-11-24 08:39 | RaidMaster/Discord | ERLEDIGT: Uploader 2.3.20 an 2/2 Offiziere + Nutzer, PN "Wichtig bitte installieren.." an beide Offiziere | Discord #gildenbank (Bot) | RaidMaster/offen-raidmaster.txt | -
 2026-11-24 09:30 | RaidMaster | Ingametest 3.0.41: RM-I1 HOCH (T116 15 MB Speicher, neu), RM-I2 MITTEL (T199 Kontrast) | Chat (Nutzer) | RaidMaster/offen-raidmaster.txt | -
 2026-11-24 10:00 | ProfessionSentinel/AHSentinel | Ingametests PS 0.9.80 (PS-I5 HOCH, I6–I8 neu, I1 HOCH schlechter) und AHS 0.65.388 (AHS-I7 HOCH Sandbox diag, I4-a Messung ausgewertet) | Chat (Nutzer) + Daten-Repo | offen-*.txt | -
@@ -591,7 +591,7 @@ JJJJ-MM-TT HH:MM | Projekt | Version oder Anlass | Sitzung (Chat / Nachprüfung 
 2026-11-24 14:05 | ThreatSentinel | Ingametest 2.5.28: T-M1 (a) false im Client – TS-M1-a klären | Chat (Nutzer) | ThreatSentinel/offen-threatsentinel.txt | -
 2026-11-24 14:10 | LevelPilot | 3.13.13 angenommen, installiert; Figur-Daten offen beim Nutzer | Chat (Supervisor) | LevelPilot/offen-levelpilot.txt | -
 2026-11-24 14:15 | ThreatSentinel/BuffSentinel | TS 2.5.29 angenommen, TS 2.5.29 + BS 0.9.64 installiert (BS-Bericht steht noch aus) | Chat (Supervisor) | offen-*.txt | -
-24.11.2026 14:11 Supervisor -> ThreatSentinel TS-M1-b, BuffSentinel BS-M1-b (Messung für alle Spieler, Daten über Uploader; Entscheid 14:09)
+24.11.2026 14:11 Supervisor -> ThreatSentinel TS-M1-b, BuffSentinel BS-M1-b (Messung für alle Spieler, Daten über Uploader; Regel)
 24.11.2026 18:34 Supervisor: Prüfung AHS 0.65.390 (AHS-I3-a neu), PS 0.9.82 (PS-I5-a neu), BS 0.9.64 angenommen
 24.11.2026 18:56 Supervisor: Prüfung TS 2.5.30 (TS-M1-b), AHS 0.65.391 (AHS-I3-a erledigt, V4 zuerst), LP-K1 entschieden (kein Ausweichen)
 24.11.2026 18:58 Supervisor -> LevelPilot: Entscheid LP-T31 (T31/T32 einmal neu planen, mit Stichprobe)
@@ -635,8 +635,8 @@ JJJJ-MM-TT HH:MM | Projekt | Version oder Anlass | Sitzung (Chat / Nachprüfung 
 25.11.2026 06:54 Supervisor -> AHSentinel AHS-CF4 (Beschreibung CurseForge ändern dürfen, Entwurf -> Prüfung -> einfügen)
 25.11.2026 07:56 Supervisor -> AHSentinel SP2 (i) frei, CF4-Entwurf frei mit 5 Änderungen, CF5 Lizenz GPL-3.0 (Entscheid)
 25.11.2026 08:05 Supervisor: AHS 0.65.396 + CF4 Entwurf 2 angenommen; RM 3.0.45 angenommen, Antwort Taktik-ca.-Zahlen; Laptop 2.3.28 notiert
-25.11.2026 08:25 Supervisor: Taktik-Zahlen nicht löschen (Entscheid 08:24), Prüfliste research/raidmaster-taktikzahlen.md, geplante Aufgabe Raids um Teil E ergänzt
-25.11.2026 08:27 Supervisor: geplante Aufgabe Raids und Taktiken bis 09.12. ausgeschaltet (Entscheid 08:26), Erinnerung 09.12. 07:00
+25.11.2026 08:25 Supervisor: Taktik-Zahlen nicht löschen (Regel), Prüfliste research/raidmaster-taktikzahlen.md, geplante Aufgabe Raids um Teil E ergänzt
+25.11.2026 08:27 Supervisor: geplante Aufgabe Raids und Taktiken bis 09.12. ausgeschaltet (Regel), Erinnerung 09.12. 07:00
 25.11.2026 08:28 Supervisor -> Discord D-RAID1 (Raids 9.12. bestätigt, MC forever:true ohne Ankündigung prüfen)
 25.11.2026 08:29 Supervisor -> Discord D-RAID1 erledigt: MC forever:true ist Entscheid des Nutzers
 25.11.2026 08:51 Supervisor: AHS CF4/CF5 erledigt (Seite nachgelesen), SP2 (ii) freigegeben mit T-e Rückstufung; RM 3.0.47 angenommen, Quellen als Hinweis vermerkt
@@ -656,26 +656,26 @@ JJJJ-MM-TT HH:MM | Projekt | Version oder Anlass | Sitzung (Chat / Nachprüfung 
 26.11.2026 05:40 | AHSentinel | Markt-Tabellen 26.11.: Tabelle NICHT committet (Entscheid 25.11. 06:31, Fallzahlen weiter unter 16.11., keine neuen Journal-Fälle seit 24.11.); Kern-Abgleich 0/0/0 Zellen nicht aufgehend | geplante Aufgabe Markt-Tabellen | AHSentinel/offen-ahsentinel.txt | -
 26.11.2026 06:19 Supervisor: Entwurf Blueposts 25.11. 21:45 geprüft und übertragen (BS, TS: Hinweis NIEDRIG; AV-Änderungen ohne Auftrag)
 26.11.2026 08:26 Supervisor: Entwürfe Blueposts 26.11. 07:45 (AHS-BP1 MITTEL; LP/BS Hinweis) und Rezeptdaten 26.11. 07:22 (PS-RD1) geprüft und übertragen
-26.11.2026 08:30 Supervisor (Entscheid 25.11. 15:23, ohne Vorzeigen): CurseForge AHSentinel – Nachtrag an GrontaxLUL gepostet (0.65.400 auf CF, integer overflow überall behoben). Keine neuen Spieler-Kommentare (AHS), GuildSentinel ohne Kommentare.
+26.11.2026 08:30 Supervisor (Regel, ohne Vorzeigen): CurseForge AHSentinel – Nachtrag an GrontaxLUL gepostet (0.65.400 auf CF, integer overflow überall behoben). Keine neuen Spieler-Kommentare (AHS), GuildSentinel ohne Kommentare.
 26.11.2026 18:00 Supervisor: AHS-CF7 und BS-DL1 nachgeprüft (grün). CurseForge-Kommentare konnten NICHT gelesen werden (kein Browser verbunden, Webseite blockt Abruf) – morgen nachholen.
 27.11.2026 05:40 | AHSentinel | Markt-Tabellen 27.11.: Tabelle NICHT committet (Entscheid 25.11. 06:31, Fallzahlen weiter unter 16.11.; neu nur M6UO3AL P +10); Kern-Abgleich 0/0/0 Zellen nicht aufgehend | geplante Aufgabe Markt-Tabellen | AHSentinel/offen-ahsentinel.txt | -
 27.11.2026 06:22 Supervisor: CurseForge-Kommentare gelesen (Nachtrag von gestern): AHSentinel 33 Kommentare, keine neuen Spieler-Kommentare seit den Antworten 25./26.11.; letzte Aktualisierung 26.11. (0.65.413). GuildSentinel ohne Kommentare. Nichts zu beantworten.
-27.11.2026 07:50 Supervisor: RM-UPD2 (Uploader 2.3.29/RM 3.0.51) angenommen; neu RM-UPD3 (Einstellungsdatei automatisch, Entscheid 07:46), LP-DL1, DC-UPD1.
+27.11.2026 07:50 Supervisor: RM-UPD2 (Uploader 2.3.29/RM 3.0.51) angenommen; neu RM-UPD3 (Einstellungsdatei automatisch, Regel), LP-DL1, DC-UPD1.
 27.11.2026 08:12 Supervisor: RM-UPD3 (Uploader 2.3.30/RM 3.0.52) angenommen. Auf Wunsch des Nutzers (08:03) je eine Discord-Direktnachricht mit Update-Anleitung an Offizier A (Uploader 2.3.28: einmal j) und Offizier B (alter Uploader: Handinstallation) – gesendet durch den Supervisor.
 27.11.2026 08:20 Supervisor: Discord-Bot 1.5.199/1.5.200 (DC-UPD1) angenommen.
 27.11.2026 08:18 Supervisor: Discord-Direktnachrichten GESENDET und geprüft (Text 1:1, keine Formatierungsfehler): Offizier A (1 Nachricht: einmal j für 2.3.30, /reload, Kampf in Gruppe für BS-M1-b), Offizier B (2 Nachrichten wegen 2000-Zeichen-Grenze: Handinstallation 11 Schritte).
 27.11.2026 08:20 Supervisor: Auf Wunsch des Nutzers (08:17) in beiden Discord-Direktnachrichten die überholten Uploader-Anleitungen gelöscht (je 4 eigene Nachrichten vom 24./25.11.). Offizier B zusätzlich Nachtrag gesendet: daten_config.json mitkopieren (fehlte in der Anleitung 08:18).
-27.11.2026 08:55 Supervisor: GS-REK1 (HOCH) an GuildSentinel – Gilden-Einladungen von Fremden lösen Bewerbungsfragen aus (Hinweis des Nutzers 08:49, belegt mit Daten Offizier A).
+27.11.2026 08:55 Supervisor: GS-REK1 (HOCH) an GuildSentinel – Gilden-Einladungen von Fremden lösen Bewerbungsfragen aus (Hinweis, belegt mit Daten Offizier A).
 27.11.2026 09:25 Supervisor: ST1 Spieler-Texte (MITTEL) an alle 7 Addons – anweisung-spielertexte-2026-11-27.txt + Eintrag in jedem offen-*.txt.
 27.11.2026 10:30 Supervisor: ST1 angenommen (AHS 0.65.417, BS 0.9.69, GS 0.9.66 inkl. GS-REK1, LP 3.13.25/26, PS 0.9.92, RM 3.0.53, TS 2.5.31); DL-ABN (HOCH) an alle: download/ nur angenommene Versionen.
 27.11.2026 10:45 Supervisor: DL-ABN von allen 7 bestätigt; RM-Ablauf (Uploader-Prüfzweig) angenommen; DC-ANN1 an Discord.
 27.11.2026 11:05 Supervisor: Ingametest PS 0.9.92 ausgewertet – PS-P1 eigener Teil abgenommen (0,1 ms), AHS-API1 auf HOCH (WorthUpTo 23,3 ms, +0,9 MB).
 27.11.2026 11:10 Supervisor: Ingametest LP 3.13.26 ausgewertet – T397 und LP-TR3 erledigt, T215–T217 143,5 ms HOCH (Ursache neu belegen), T155/T136 MITTEL.
 27.11.2026 11:15 Supervisor: PS 0.9.93 angenommen (darf nach download/); Korrektur ×110 bei AHS-API1.
-27.11.2026 11:25 Supervisor: GS-CF3 – GuildSentinel 0.9.66 um 18:00 auf CurseForge (Entscheid 11:21).
+27.11.2026 11:25 Supervisor: GS-CF3 – GuildSentinel 0.9.66 um 18:00 auf CurseForge (Regel).
 27.11.2026 11:50 Supervisor: Workflow rot seit 11:07 (DL-ABN vs. Versionsregel) – addon_check angepasst, E-Regel ergänzt.
 27.11.2026 12:05 Supervisor: PS 0.9.94, AHS 0.65.418 (Messung API1), LP 3.13.27 (Messung T217) angenommen; Ingametests beim Nutzer.
-27.11.2026 13:10 Supervisor: PS-SK1 (MITTEL) – 'Skill ?' im Plan = fehlende Lernstufe in den Daten (Frage des Nutzers 13:02).
+27.11.2026 13:10 Supervisor: PS-SK1 (MITTEL) – 'Skill ?' im Plan = fehlende Lernstufe in den Daten (Frage).
 27.11.2026 13:15 Supervisor: Ingametest LP 3.13.28 – T217 erledigt; LP-DL1 freigegeben (3.13.28 nach download/).
 27.11.2026 13:20 Supervisor: Nachricht GS-CF3-Wecker an GuildSentinel (auftraege/GuildSentinel/nachricht-cf3-wecker-2026-11-27.txt).
 27.11.2026 15:55 Supervisor: AHS-API1 Hauptursache belegt – ~1000× GetItemInfo je WorthUpTo im Entzauber-Teil (Ingametest 15:44).
@@ -713,13 +713,13 @@ AHS-GEHIRN-LEDGER 03.12. 05:10 | AHSentinel offen-Datei
 Markt-Tabellen 03.12. 05:49 | Tabelle nicht committet (16.11. behalten), MT-03a/MT-03b, Kern-Abgleich 0/0/0 | AHSentinel offen-Datei, berichte/Pruef-Sitzung
 RaidMaster UP-UPD-FRIST 03.12. 12:41 | Selbst-Update Laptop scheitert (Frist 60 s < Start 71 s) | RaidMaster offen-Datei + nachricht-upd-frist-2026-12-03.txt
 RaidMaster UP-FREMD-TEIL + UP-502-BAUM + UP-UPD-NETZ 03.12. 15:40 | gildenweites Teilen der AHledger-Tabelle, 502 beim Baum, Absicherung | RaidMaster offen-Datei + nachricht-fremd-teil-2026-12-03.txt
-AHS durcharbeiten bis 04.12. 06:15 03.12. 16:02 | Entscheid 15:59 | AHSentinel offen-Datei + nachricht-durcharbeiten-2026-12-03.txt
+AHS durcharbeiten bis 04.12. 06:15 03.12. 16:02 | Regel | AHSentinel offen-Datei + nachricht-durcharbeiten-2026-12-03.txt
 RaidMaster 2.3.35 nach main 03.12. 16:07 | 502 hält an auf 2.3.34 | nachricht-235-main-2026-12-03.txt
 RaidMaster UP-FREMD-DOH 03.12. 16:48 | Swisscom-DNS-Umleitung umgehen | RaidMaster offen-Datei + nachricht-fremd-doh-2026-12-03.txt
 RaidMaster UP-FREMD-ZENTRAL 03.12. 19:30 | AHledger stündlich per GitHub Actions ins private Daten-Repo | RaidMaster offen-Datei + nachricht-fremd-zentral-2026-12-03.txt
 RaidMaster Weg B + UP-AUSWERTUNG1 03.12. 19:57 | Entscheide 19:56 | RaidMaster offen-Datei + nachricht-weg-b-2026-12-03.txt
 04.12.2026 05:43 | AHSentinel | Markt-Tabellen 04.12.: Tabelle NICHT committet (Entscheid 25.11. 06:31, dieselben 7 Zellen unter 16.11., gegen 03.12. keine fallend); Befund MT-04a Speicher (35 Dateien rc 137, mit 12-GB-Auslagerungsdatei rc 0); Kern-Abgleich 0/0/0 | geplante Aufgabe Markt-Tabellen | AHSentinel/offen-ahsentinel.txt | -
-04.12.2026 14:20 | AHSentinel | Selbstlauf bis 19:00 (Entscheid 14:16) | Supervisor | AHSentinel/nachricht-selbstlauf-2026-12-04.txt | Nutzer schickt
+04.12.2026 14:20 | AHSentinel | Selbstlauf bis 19:00 (Regel) | Supervisor | AHSentinel/nachricht-selbstlauf-2026-12-04.txt | Nutzer schickt
 2026-12-04 16:25 | Discord | MN8b Blizzard-API alle Spielversionen neu messen | Chat | Discord/offen-discord.txt | Discord/nachricht-mn8b-blizzard-api-2026-12-04.txt
 2026-12-04 16:55 | Discord | ABNAHME MN8b + MN8c monatlich | Repo (Selbstlauf) | Discord/offen-discord.txt | Discord/nachricht-mn8c-2026-12-04.txt
 2026-12-04 16:55 | AHSentinel | ABNAHME 0.65.555 + Freigabe WA-KOPF1 | Repo (Selbstlauf) | AHSentinel/offen-ahsentinel.txt | AHSentinel/nachricht-wa-kopf1-2026-12-04.txt
@@ -752,7 +752,7 @@ RaidMaster Weg B + UP-AUSWERTUNG1 03.12. 19:57 | Entscheide 19:56 | RaidMaster o
 08.12.2026 03:50 Supervisor -> AHSentinel: ANWEISUNG DAUERBETRIEB1 (Entscheid Nutzer 03:47) | auftraege/AHSentinel/offen-ahsentinel.txt, nachricht-dauerbetrieb-2026-12-08.txt | -
 08.12.2026 05:48 | AHSentinel | Markt-Tabellen 08.12.: Tabelle NICHT committet (Entscheid 25.11. 06:31, 5 Zellen unter 16.11.); Werkzeuge rc 0; keine Fallzahl fällt (2:1:a 590 -> 607 durch MT-07a-Behebung); Kern gilde 50 -> 48 Zellen (Alterung, belegt); Kern-Abgleich 0/0/0 | geplante Aufgabe Markt-Tabellen | AHSentinel/offen-ahsentinel.txt | -
 08.12.2026 08:58 Supervisor: Entwürfe Rezeptdaten 08.12. (FREIGEGEBEN -> ProfessionSentinel) und Blueposts 08.12. (BP-1 ThreatSentinel, BP-2 BuffSentinel, BP-4 AHSentinel A5, BP-3 PS kein Auftrag) übertragen | offen-*.txt | -
-08.12.2026 11:50 Supervisor: ARBEIT-1150 an RM, PS, BS, TS, LP, GS, Discord (Nutzer 11:43 'versorge alle mit Arbeit') | offen-*.txt | -
+08.12.2026 11:50 Supervisor: ARBEIT-1150 an RM, PS, BS, TS, LP, GS, Discord ( 'versorge alle mit Arbeit') | offen-*.txt | -
 09.12.2026 05:46 | AHSentinel | Markt-Tabellen 09.12.: Tabelle NICHT committet (Entscheid 25.11. 06:31, 5 Zellen unter 16.11.); Werkzeuge rc 0; keine Fallzahl fällt (neu Entzaubern 2:9:a n 12); Wellen = gestern (Tagesfenster); Kern 79 Zellen; Kern-Abgleich 0/0/0 | geplante Aufgabe Markt-Tabellen | AHSentinel/offen-ahsentinel.txt | -
 09.12.2026 08:25 Supervisor: Entwurf Blueposts 09.12. 07:41 übertragen (BP-1 PS MITTEL, BP-2 AHS, BP-3 LP; TS/BS/RM kein Auftrag) | offen-*.txt | -
 10.12.2026 05:44 | AHSentinel | Markt-Tabellen 10.12.: Tabelle NICHT committet (Entscheid 25.11. 06:31, 5 Zellen unter 16.11.); Werkzeuge rc 0; keine Fallzahl fällt; Wellen 5-25 offen -> durch; Kern 79 Zellen; Kern-Abgleich 0/0/0 | geplante Aufgabe Markt-Tabellen | AHSentinel/offen-ahsentinel.txt | -

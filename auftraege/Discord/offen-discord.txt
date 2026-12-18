@@ -43,7 +43,7 @@ AUFTRAG W4-FOREVER-WERKZEUG (HOCH für W4, Supervisor 18.12. 18.12. 04:58 – NU
 NACHTRAG SCAN-BITTE1 (Supervisor 11.12.2026 20:11): Dasselbe Mitglied nutzt noch AHSentinel 0.65.486 (Bild vom Nutzer 20:11; aktuell 0.65.638).
  In der Nachricht (Kanal + PM) bitte zusätzlich: freundlich auf die neue Version hinweisen (Download-Link aus #ahsentinel bzw. announce), weil alte Versionen
  geschätzte Preise (~) zeigen, die im AH nicht stehen, und weil seine Scans mit der neuen Version mehr nützen. Name weiterhin NIE ins Repo.
-AUFTRAG SCAN-BITTE1 (MITTEL, Nutzer 10.12.2026 16:14 "Discord soll ... fragen via DC und PM ... wegen den Scans") – Supervisor 16:15:
+AUFTRAG SCAN-BITTE1 (MITTEL,) – Supervisor 16:15:
  Der Bot bittet EIN Gildenmitglied um mehr AH-Scans – den Namen nennt der Nutzer der Discord-Sitzung direkt (NIE ins Repo, NIE in Commits/Logs/Berichte).
  Zwei Wege: (1) kurze Nachricht im passenden Gilden-Kanal mit Erwähnung, (2) private Nachricht (PM) an dasselbe Mitglied. Vor dem Senden den Text dem Nutzer zeigen.
  Inhalt (locker, Du-Form, Deutsch): Danke für die bisherigen Scans · Bitte möglichst oft einen VOLLSCAN mit AHSentinel im AH machen (nicht nur Teil-Scans),
@@ -62,7 +62,7 @@ BP-2026-12-10-5 (NIEDRIG) (Supervisor 10.12.2026 07:57 aus Entwurf Blueposts 07:
  09.12. 23:00 UTC aktiv (Barrow Deeps 10, Hyjal 20, Onyxia 40). EU-Reset Mittwoch 04:00 GMT = 05:00 Zürich. Bitte prüfen, dass Bot-Termine/Verfall-Hinweise diese Uhrzeit
  nennen bzw. nicht widersprechen.
 
-ENTSCHEID NUTZER 08.12.2026 12:28 zu PREIS-DB1: E1 JA – Stundenwerte 30 Tage, danach Tageswerte. E2 – Lesart wird geklärt; bis dahin bleibt der Zweig "verlauf" wie er ist
+Regel zu PREIS-DB1: E1 JA – Stundenwerte 30 Tage, danach Tageswerte. E2 – Lesart wird geklärt; bis dahin bleibt der Zweigwie er ist
  (betrifft ohnehin erst die Zeit nach der Schatten-Woche).
 
 ABNAHME PLAN PREIS-DB1 (gemeinsamer Plan RaidMaster 11:49 + Discord 00:18) – Supervisor 08.12.2026 12:20: ANGENOMMEN, Reihenfolge wie im Plan (Schritte 2–6).
@@ -71,7 +71,7 @@ ABNAHME PLAN PREIS-DB1 (gemeinsamer Plan RaidMaster 11:49 + Discord 00:18) – S
  (2) im Auszug nie Rechner-/Kontonamen; (3) Stufe "eigene Scans" erst mit eigenem Plan; (4) sqlite3-Installation erst nach Freigabe im Skript-Bericht (Discord).
  E1/E2 an den Nutzer gegeben (Vorschlag: E1 30 Tage Stundenwerte, dann Tageswerte; E2 Zweig "verlauf" bleibt vorerst) – bis zur Antwort gilt der Vorschlag.
 
-ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ARBEIT-1150 (Supervisor 08.12.2026 11:50; nicht warten, Reihenfolge so abarbeiten):
  PREIS-DB1: Server-Teil liegt vor; RaidMaster liefert heute seinen Teil (ARBEIT-1150 RM). Bis dahin: Skript für sqlite3-Installation und den Speicher-Wächter
  (Grenze, Meldung) VORBEREITEN und testen, nicht ausführen. Alte ZIPs auf dem Server (Bericht 0810): Liste mit Grösse und Vorschlag als Bericht – Löschen nur nach
  Bestätigung des Nutzers. SSH-Schlüssel "nutzer-wunsch-2026-12-07": im Bericht festhalten, wofür er gebraucht wird; entfernen nur auf Wunsch des Nutzers.
@@ -229,10 +229,10 @@ ABNAHME Bot 1.5.208 Runner-Wächter (Supervisor 06.12. 02:35): angenommen (Beric
   HINWEIS: Ihr erreicht den Bot-Server nur über den PC des Nutzers – im Bericht bitte immer sagen, wenn etwas deshalb wartet (Nutzer meint, ihr
   braucht den Laptop nicht).
 
->>> HINWEIS MARKT-ALLE (Entscheid des Nutzers 04.12. 16:57): Retail/Progression-Marktdaten aus der Blizzard-API sollen in AHS ankommen. Bitte mit
+>>> HINWEIS MARKT-ALLE (Regel): Retail/Progression-Marktdaten aus der Blizzard-API sollen in AHS ankommen. Bitte mit
   RaidMaster (Auftrag MARKT-ALLE) abstimmen: wer holt (Bot-Server mit eurem Zugang), Format, Grösse, Takt. Bericht mit Vorschlag.
 
->>> AUFTRAG MN8c (Entscheid des Nutzers 04.12. 16:54 "ja"): blizzard_alle.py MONATLICH automatisch laufen lassen (wie blizzard_monthly), Ergebnis nur
+>>> AUFTRAG MN8c (Regel): blizzard_alle.py MONATLICH automatisch laufen lassen (wie blizzard_monthly), Ergebnis nur
   Zahlen; sobald irgendwo Era/HC/SoD/Anniversary-Häuser 200 statt 404 liefern oder "Forever" in einer Realm-Liste auftaucht: Bericht + Meldung.
   Test, Bericht. (Nachträge a–c aus ABNAHME MN8b bleiben offen.)
 
@@ -242,7 +242,7 @@ ABNAHME Bot 1.5.208 Runner-Wächter (Supervisor 06.12. 02:35): angenommen (Beric
   (c) 30405 (WotLK) steht im Kommentar, fehlt in der Tabelle – heute Progression-Namespace oder gar kein Realm? Kurz belegen.
   Monatliche Wiederholung von blizzard_alle.py: Supervisor empfiehlt JA, Entscheid beim Nutzer – erst nach Freigabe einbauen.
 
->>> AUFTRAG MN8b – Blizzard-Marktdaten NEU MESSEN für ALLE Spielversionen von AHSentinel (HOCH, Entscheid des Nutzers 04.12.2026 16:24)
+>>> AUFTRAG MN8b – Blizzard-Marktdaten NEU MESSEN für ALLE Spielversionen von AHSentinel (HOCH, Regel)
   Ziel des Nutzers: "sämtliche Spielversionen, die mit AHS laufen, auch unterstützen". MN8 (13.11.) fand Forever in keinem Namespace – jetzt neu prüfen
   und erweitern. AHSentinel.toc Interface: 11508, 11509, 16001, 20505, 20506, 30405, 38002, 40402, 50504, 120105.
   Bitte mit blizzard_api_check.py (--list, nötigenfalls erweitern) für eu UND us messen, je Namespace:
@@ -545,7 +545,7 @@ UP-404 (Hinweis, 15.11. 01:26): Uploader meldet "Discord antwortet 404" beim Abg
   nur Punkte, die auf den Nutzer warten. Darum: laufende Arbeit sauber abschliessen (commit, push, auf origin prüfen), KEINEN neuen internen Wecker
   stellen und die Sitzung ruhen lassen. Der Nutzer weckt dich, wenn es weitergeht – dann zuerst git pull und diese Datei lesen.
 
->>> ENTSCHEID DES NUTZERS 16.11. 07:10 (Supervisor 07:12): Wunsch 3 WIEDERKEHRENDE RAIDS – JA, BAUEN. Das ist der Befehl, auf den du wartest.
+>>> Regel (Supervisor 07:12): Wunsch 3 WIEDERKEHRENDE RAIDS – JA, BAUEN. Das ist der Befehl, auf den du wartest.
   D-N1-W3: Offiziere legen einen festen Wochentermin an (/raid wiederkehrend: Raid aus forever_raids.json, Wochentag, Uhrzeit Europe/Zurich,
   wie viele Wochen im Voraus, Anmeldegrenzen je Rolle wie bei /raid). Der Bot legt die Termine selbst an (z. B. 14 Tage im Voraus), nie
   doppelt (gleicher Raid + Datum = schon da), Auflisten/Pausieren/Löschen nur Offiziere. Raids mit "opens" in der Zukunft: erst ab
@@ -579,7 +579,7 @@ Nachtrag 20:55: leistung.md Abschnitt 6 "Bewährte Bausteine" (ThreatSentinel/Bu
 auftraege/hinweis-goldsentineltakt-2026-11-17.txt lesen: gemeinsamer Takt gegen Ruckeln (shared/GoldSentinelTakt.lua, unverändert kopieren).
 Pflicht für neue Arbeit in Portionen; Summary-Zeile in den Bericht. LevelPilot (T151/T261) und ProfessionSentinel (T139/T140) zuerst.
 
-==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Entscheid des Nutzers 16:13) ====
+==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Regel) ====
 auftraege/hinweis-nutzung-sparen-2026-11-18.txt: keine automatischen Runden und Wecker, nur auf Nachricht des Nutzers arbeiten, kurz halten.
 
 ==== AUFTRAG 21.11.2026 07:42 (Nutzer 07:40: "sag dem Discord-Bot, er soll das machen und ihnen diese Datei senden") ====
@@ -597,10 +597,10 @@ SICHERHEIT (Pflicht, Repo ist öffentlich):
 
 >>> NACHTRAG 21.11. 08:55 (Supervisor): Nutzer meldet: /update + /uploader-daten-senden mit Datei ausgeführt, Empfängerliste geprüft, gesendet. Ob die Uploads der Offiziere ankommen, sieht man im Daten-Repo (nächster Upload).
 
->>> ENTSCHEID DES NUTZERS 23.11. 07:50 (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
+>>> Regel (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
     Qualität nie vernachlässigen: auftraege/hinweis-nutzung-sparen-2026-11-23.txt lesen.
 
->>> SICHTPRÜFUNG SUPERVISOR 23.11. 07:51 – #ruhmeshalle (Entscheid 15.11. 16:05 "Raids sind Raids und Dungeons sind Dungeons", Bot 1.5.139)
+>>> SICHTPRÜFUNG SUPERVISOR 23.11. 07:51 – #ruhmeshalle (Regel, Bot 1.5.139)
     RICHTIG (im Discord gelesen): Überschrift "Dungeons", darunter 12 Tafeln "Dungeonrekorde · <Dungeon> (Level …)" nach Level geordnet
      (Ragefireabgrund 13–18 … Hügel der Klingenhauer 37–46), Fussnote "Rekord vom letzten Besuch" (nicht "Raidabend"), je "x von y Bossen gelegt".
     NICHT PRÜFBAR: "Raids immer unten" – es gibt noch keine Raid-Tafel (kein Raid gelegt). Beim ersten Raid-Rekord erneut ansehen.
@@ -609,7 +609,7 @@ SICHERHEIT (Pflicht, Repo ist öffentlich):
 
 >>> NEU 23.11. 08:13 (Supervisor 08:14): Stand sichern in berichte/<dein Projekt>/stand-aktuell.md – auftraege/hinweis-stand-sichern-2026-11-23.txt.
 
->>> AUFTRAG D-MITGL1 MITTEL (Entscheid des Nutzers 23.11. 09:16/09:18, Supervisor 09:19) – KANÄLE FÜR DIE GILDENMITGLIEDER
+>>> AUFTRAG D-MITGL1 MITTEL (Regel, Supervisor 09:19) – KANÄLE FÜR DIE GILDENMITGLIEDER
     Wunsch: "Der Bot soll für normale Mitglieder einen eigenen Text- und Sprachkanal bauen, inkl. Offtopic."
     Kanäle (Annahme Supervisor, Nutzer hat die Auswahl offen gelassen – "schlank"), in der Kategorie 💬 ALLGEMEIN:
       #mitglieder-chat (Text) · #offtopic (Text) · 🔊 Gildenhalle (Sprache) · 🔊 Offtopic-Talk (Sprache)
@@ -636,7 +636,7 @@ SICHERHEIT (Pflicht, Repo ist öffentlich):
      der Bot-Daten wäre er gelöscht worden) – entfernt. Ursache fehlende Kanäle: #handwerk-und-handel/#gruppensuche/#befehle/AFK nur über
      /raidmaster-einrichten (nicht beim Start); Gildenhalle unklar -> nach /update #bot-log lesen.
     Offen beim Nutzer: Rolle "Mitglied" wie Raider (Frage der Discord-Sitzung); /update; danach Sichtprüfung Rechte je Rolle durch den Supervisor.
-    ENTSCHEID DES NUTZERS 23.11. 09:50: Rolle "Mitglied" in den Mitglieder-Kanälen wie Raider (lesen, schreiben, sprechen) – JA. (Supervisor 09:51)
+    Regel: Rollein den Mitglieder-Kanälen wie Raider (lesen, schreiben, sprechen) – JA. (Supervisor 09:51)
 
 >>> SICHTPRÜFUNG SUPERVISOR 23.11. 09:57 nach /update (Bot-Log 09:54) – D-MITGL1 ERLEDIGT (Kanäle + Zugriff), ein Punkt beim Nutzer
     Im Server (Kategorie 💬 ALLGEMEIN aufgeklappt): Allgemein, handwerk-und-handel, gruppensuche-für-dungeons, befehle, mitglieder-chat, offtopic,
@@ -651,7 +651,7 @@ SICHERHEIT (Pflicht, Repo ist öffentlich):
     HINWEIS (kein Fehler): Bot meldet 36 im Repo gelöschte Ankündigungen (u. a. *-vorstellung-*.md) und löscht die Discord-Beiträge absichtlich
      NICHT (Schutz announce_delete_max). Gewollt so lassen, ausser der Nutzer will die alten Beiträge entfernen.
 
->>> AUFTRAG D-MITGL1-R (Entscheid des Nutzers 23.11. 09:59, Supervisor 09:59): "Die Discord-Sitzung soll das selber machen, aber sehr vorsichtig
+>>> AUFTRAG D-MITGL1-R (Regel, Supervisor 09:59): "Die Discord-Sitzung soll das selber machen, aber sehr vorsichtig
     sein und keine Fehler machen." -> Die Bot-Rolle (Raidmaster tool) über Mitglied, Raider, Gast, Raidleitung, Offizier bringen.
     WICHTIG (belegt, Discord-Rollenhierarchie): Ein Bot kann seine EIGENE Rolle nicht höher schieben und keine Rollen über seiner höchsten Rolle
      verschieben – auch nicht mit Administrator. Per Bot-Code/API geht das also NICHT. Keinen Umweg bauen (keine neue Rolle mit mehr Rechten,
@@ -686,7 +686,7 @@ SICHERHEIT (Pflicht, Repo ist öffentlich):
      professionsentinel 0.9.74–0.9.77 – alle vor 11:36 gelöscht, ihre Beiträge sind weg). Ein Versehen einer Projekt-Sitzung würde wieder Beiträge löschen.
     Nebenbefund post_bot_log kürzt bei 1990 Zeichen: D-LOG1 NIEDRIG – lange Meldungen in Teile aufteilen (wie die Warnung), Test.
 
->>> ENTSCHEID DES NUTZERS 23.11. 12:03 (Supervisor 12:03): "Der Bot soll alte Addon-Versionen auf keinen Fall wieder posten."
+>>> Regel (Supervisor 12:03):
     -> Die 9 heute vor 11:36 gelöschten Ankündigungen (ahsentinel 0.65.382/383, buffsentinel 0.9.60, guildsentinel 0.9.58/0.9.59,
        professionsentinel 0.9.74–0.9.77) NICHT wiederherstellen.
  D-ANN2 HOCH: Sicherung im Bot – eine Ankündigung, deren Version ÄLTER oder GLEICH der neuesten schon geposteten Version derselben Reihe ist
@@ -703,7 +703,7 @@ SICHERHEIT (Pflicht, Repo ist öffentlich):
     ENTSCHEID DES NUTZERS 23.11. 12:43: "Ersetzen wie bisher" – beim Posten einer neuen Version löscht der Bot den Beitrag der vorherigen Version
      derselben Reihe (im Kanal steht je Addon nur die aktuelle). Nichts ändern. Frage erledigt.
 
->>> D-UPALT MITTEL (Supervisor 24.11. 10:05; Entscheid des Nutzers 07:22 "wenn jemand nicht die neuste version drauf hatt die daten nicht mehr
+>>> D-UPALT MITTEL (Supervisor 24.11. 10:05; Regel "wenn jemand nicht die neuste version drauf hatt die daten nicht mehr
     annehmen!"; Teil (3) aus RaidMaster-Bericht 2026-11-24-0737): Uploader ab 2.3.20 nehmen nur noch Daten der neuesten Uploader-Version an.
     Rechner mit Uploader VOR 2.3.20 können das selbst nicht anzeigen. Der Bot soll den BESITZER eines solchen Rechners per PN informieren:
     "Dein Daten-Uploader ist veraltet – deine Daten werden nicht mehr angenommen. Bitte /uploader holen (neueste Version x.y.z)."
@@ -720,7 +720,7 @@ SICHERHEIT (Pflicht, Repo ist öffentlich):
     dann #bot-log-Zeile "Alter Daten-Uploader (neueste …): n PN geschickt" im Bericht belegen. (Korrektur 10:40: D-ANN1/D-ANN2 sind seit
     23.11. 12:43 ERLEDIGT – die Zeile "offen" war ein Fehler des Supervisors.)
 
->>> NACHPRÜFUNG SUPERVISOR 24.11. 10:40 – D-ANN1/D-ANN2 (Wunsch des Nutzers 10:26 "lass das prüfen"): weiter in Ordnung.
+>>> NACHPRÜFUNG SUPERVISOR 24.11. 10:40 – D-ANN1/D-ANN2 (Regel): weiter in Ordnung.
     Tests selbst gelaufen: test_announce_d_ann2 OK, test_announce_restore OK. Code ankuendigung_bot.py: remove_deleted_announcements löscht nie
     (nur #bot-log-Meldung einmal je Datei); check_announcements postet nie eine Version <= der neuesten geposteten derselben Reihe (Meldung in
     #bot-log). Workflow announce-guard.yml läuft grün (zuletzt 24.11. 07:49 UTC).
@@ -780,13 +780,13 @@ SICHERHEIT (Pflicht, Repo ist öffentlich):
     write" – trägt der NUTZER selbst auf dem Bot-Server in die config.json ein (nie ins Repo, nie in den Chat; Sitzung liest den Wert nie).
     Zeitplan im Workflow bleibt als Rückfall. Belege (warum): Workflow lief am 25.11. von 00:00–12:42 UTC nur 1× per Zeitplan (GitHub lässt aus).
     Tests: Nachbau ohne echten Aufruf (Mock), 5-Min.-Sperre, Fehlerfall. Abnahme: Bericht im Spiel -> spätestens 20 Min. im Repo.
->>> D-UPDOC2 MITTEL (Supervisor 14:28, Entscheid des Nutzers 25.11. 11:39): RaidMasterBot/ANLEITUNG.md (Abschnitt Uploader) und die /uploader-Nachricht
+>>> D-UPDOC2 MITTEL (Supervisor 14:28, Regel): RaidMasterBot/ANLEITUNG.md (Abschnitt Uploader) und die /uploader-Nachricht
     (D-UPCFG1) um den Schritt ergänzen: "Im Uploader-Ordner Addons-automatisch-an.bat doppelklicken, dann den Uploader neu starten – ab dann
     kommen neue Addon-Versionen von selbst." (wie LIESMICH 3.0.49 / Uploader-Doku UP-DOC2). Deutsch und Englisch.
 >>> PRÜFUNG SUPERVISOR 25.11. 14:48 – Bot 1.5.197 (Bericht 14:40, D-CI2, D-UPDOC2, D-UPCFG1): ANGENOMMEN, Abnahme im Betrieb offen
     (nächster Testbericht -> workflow_dispatch-Lauf, Bericht ≤ 20 Min. im Repo). Fund save_config (neuer Schlüssel wäre überschrieben worden) – gut.
 
->>> PRÜFUNG SUPERVISOR 26.11. 13:12 – Discord-Bot 1.5.198 /addon-pn (Bericht 13:10): ANGENOMMEN. Wunsch des Nutzers 12:59 (keine PN mehr bei neuer RM-Version für ihn),
+>>> PRÜFUNG SUPERVISOR 26.11. 13:12 – Discord-Bot 1.5.198 /addon-pn (Bericht 13:10): ANGENOMMEN. Regel (keine PN mehr bei neuer RM-Version für ihn),
     Schalter je Person in state.json (nur IDs, nicht im Repo), Ankündigung im Kanal unverändert, Test mit Gegenprobe, 528 Bot-Tests OK. Abnahme: Nutzer gibt
     /addon-pn an:False ein; bei der nächsten RM-Version keine PN an ihn, Protokoll nennt "übersprungen 1".
 

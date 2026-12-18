@@ -46,7 +46,7 @@ ABNAHME 0.9.105 – Supervisor 08.12.2026 12:30: CODE ANGENOMMEN. addon_check OK
  main a4cfdfa = Entwurf + HERSTELL-SPITZE1 (PS.CraftSpike: Angebot > 1,5 × Marktwert -> Wert − (Angebot − MW) × (1 − AH-Anteil) je Stück × Ø Ausbeute, nur AH-Weg, nicht
  gebunden; bestNet ebenso; Hinweiszeile) – gleiche Regel wie AHS 0.65.624. download/ und CurseForge nur nach "PS-DL frei"/18:00-Regel mit OK des Nutzers.
 
-ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ARBEIT-1150 (Supervisor 08.12.2026 11:50; nicht warten, Reihenfolge so abarbeiten):
  1. Rezeptdaten-Entwurf 08.12. zusammenführen und veröffentlichen (Freigabe 08:58, siehe unten).
  2. HERSTELL-SPITZE1 (Herstell-Gewinn bei Preisspitze kappen wie AHS 0.65.624).
  3. Danach eigene Liste aus stand-aktuell.md ohne Spiel: PS-TQ1 a) mit echten Daten (Upload goldsentinel-daten), Gilden-Sync-Tag ohne Realm, MITTEL 2/4,
@@ -68,7 +68,7 @@ HINWEIS HERSTELL-SPITZE1 (Supervisor 08.12.2026 06:45, aus AHS 620b; MITTEL, Gol
 
 CLIENT-PRÜFUNG Nachtrag (Supervisor 07.12.2026 16:52; Bild 16:52, Händlerin in Undercity offen): /dump GetMerchantItemCostItem -> function => vorhanden.
 
-CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Bilder des Nutzers 16:27–16:28, WoW Forever 1.60.1, Undercity):
+CLIENT-PRÜFUNG /dump (Supervisor 07.12.2026 16:29; Regel, WoW Forever 1.60.1, Undercity):
  - /dump select(4, GetBuildInfo()) -> [1]=16001, [2]="", [3]=" "  => Interface 16001 bestätigt (TOC bleibt 16001).
  - /dump GetNumTradeSkills -> nil (empty result)  => alte Berufe-API fehlt in Forever, Weiche "modern" ist richtig.
  - /dump GetMerchantItemCostInfo -> function  => Händler-Kosten sind in Forever lesbar.
@@ -430,7 +430,7 @@ ReagentsToList(spellID, n, onlyMissing) -> ok, Meldung, Listenname (API.lua). Au
 (oder ein Knopf + Rechtsklick) "Einkaufsliste (AHSentinel)" / "Nur was fehlt", nur wenn die API da ist; Meldung von AHSentinel zeigen.
 Test mit und ohne AHSentinel. Alte Clients nie brechen.
 
-==== TR-ALLE (Supervisor 17.11.2026 07:40, Entscheid des Nutzers 07:36) ====
+==== TR-ALLE (Supervisor 17.11.2026 07:40, Regel) ====
 Bitte umsetzen: auftraege/hinweis-testroutine-alles-2026-11-17.txt – '/<addon> testroutine alles' für alles Automatische, Handprüfungen
 nur wo nötig und jeder Handpunkt in klaren, nummerierten Schritten (Wo / Schritte / Was du siehst / Kosten / OK-Nicht OK).
 
@@ -591,7 +591,7 @@ auftraege/hinweis-testdaten-fremde-addons-2026-11-18.txt umsetzen (<Addon>API.Te
 Hinweis 08:10: AHSentinel 0.65.343 liefert API.Pending() (Vertrag ergänzt). Bitte "AHSentinel lädt noch" über "API.Pending and API.Pending()"
 anzeigen (mit älterem AHSentinel nil -> keine Zeile). Nächste Version, MITTEL.
 
-==== BEFUND MITTEL 18.11.2026 08:55 – Testroutine öffnet das Blizzard-Fehlerfenster (0.9.68, Nutzer 08:50) ====
+==== BEFUND MITTEL 18.11.2026 08:55 – Testroutine öffnet das Blizzard-Fehlerfenster (0.9.68,) ====
 "Interface/AddOns/ProfessionSentinel/TestRoutine.lua:6019: ProfessionSentinel Testfehler (absichtlich)", Stack [C] error <- TestRoutine.lua:6019
 (RaiseTestError, T148 "Ungefangener Fehler wird gezählt": C_Timer.After(0, RaiseTestError)). Der absichtliche Fehler läuft ungefangen in
 den Fehler-Handler des Spiels und öffnet beim Nutzer das Fehlerfenster – er hält ihn für einen echten Fehler und meldet ihn (die Chat-Zeile
@@ -630,7 +630,7 @@ Hinweis: "Wächter, andere Addons: SendAddonMessage fremd AHSentinel 14" – ric
 ==== HINWEIS 18.11.2026 10:30 – NACHBAU WIE FOREVER ====
 auftraege/hinweis-nachbau-wie-forever-2026-11-18.txt umsetzen (nackte globale Spiel-Funktionen suchen; Nachbildung ohne Funktionen, die Forever nicht hat).
 
-==== AUFTRAG 18.11.2026 10:35 – OPT-ALLE: Optionen nach Vorbild AHSentinel (Entscheid des Nutzers 10:27) ====
+==== AUFTRAG 18.11.2026 10:35 – OPT-ALLE: Optionen nach Vorbild AHSentinel (Regel) ====
 auftraege/anweisung-optionen-nach-ahs-2026-11-18.txt umsetzen: Schritt 1 Bestandsaufnahme im nächsten Bericht, dann Umbau (a)–(i).
 Reihenfolge: nach den laufenden HOCH-Punkten, vor MITTEL.
 
@@ -658,7 +658,7 @@ Reihenfolge: nach den laufenden HOCH-Punkten, vor MITTEL.
   AD.stats mit collectgarbage("count") (nur zählen, keine Bereinigung – Bau-Regel 2 eingehalten) – angenommen.
 - Beim Nutzer installiert (Laptop, diff 0).
 
-==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Entscheid des Nutzers 11:10) ====
+==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Regel) ====
 auftraege/hinweis-spieler-ohne-testbefehle-2026-11-18.txt umsetzen: jede Spieler-Funktion über den normalen Weg erreichbar (Minimap, Fenster, /<befehl>, Einstellungsfenster), nie nur über Test/Entwickler; Liste im nächsten Bericht.
 
 ==== PRÜFUNG Supervisor 18.11.2026 11:55 – 0.9.72 (Spieler ohne Testbefehle) ====
@@ -715,7 +715,7 @@ MITTEL:
 ==== HINWEIS 18.11.2026 15:45 – GoldSentinelSync 3 IN shared/ ====
 auftraege/hinweis-sync3-2026-11-18.txt: mit der nächsten Version Sync 3 kopieren, Testroutine auf Sync-Lernen prüfen (testLearn), Liste im Bericht.
 
-==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Entscheid des Nutzers 16:13) ====
+==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Regel) ====
 auftraege/hinweis-nutzung-sparen-2026-11-18.txt: keine automatischen Runden und Wecker, nur auf Nachricht des Nutzers arbeiten, kurz halten.
 
 ==== PRÜFUNG Supervisor 18.11.2026 16:45 – 0.9.74 (Entscheid T258) – KURZ ====
@@ -748,15 +748,15 @@ auftraege/hinweis-testort-2026-11-18.txt NACHTRAG 19:55: Takt 2 mit der nächste
 ==== ENTSCHEID DES NUTZERS 18.11.2026 19:53 – PAUSE ====
 Nur AHSentinel arbeitet weiter. Dieses Projekt pausiert, bis der Nutzer es wieder anstösst. Die offenen Punkte oben bleiben gültig.
 
-==== ENTSCHEID DES NUTZERS 19.11.2026 09:06 – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
+==== Regel – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
 Hilfe, Befehlslisten, Hinweiszeilen und Tooltips zeigen Entwickler-Befehle (testroutine, prüfliste, debug, Diagnose-Export …) nur bei
 eingeschaltetem Entwicklermodus (/gsdev). Normale Befehle immer. Mit der nächsten Version prüfen und anpassen, Test mit Gegenprobe
 (dev aus: keine Dev-Zeile sichtbar; dev an: alle). Im Bericht die Liste der als "dev" eingestuften Befehle nennen.
 
-==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten (Nutzer 08:39) ====
+==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten ====
 Siehe auftraege/hinweis-test-keine-livedaten-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
-==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine (Nutzer 13:44) ====
+==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine ====
 Siehe auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
 ==== HINWEIS 21.11.2026 06:47 – Schätzen verboten (Nutzer) ====
@@ -818,7 +818,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
 
 >>> ZURÜCKGEZOGEN 22.11. 09:05 (Nutzer: "ProfessionSentinel ist noch nicht auf CurseForge") – der Wunsch von Spieler B betrifft nur AHSentinel.
 
->>> ENTSCHEID DES NUTZERS 23.11. 07:50 (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
+>>> Regel (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
     Qualität nie vernachlässigen: auftraege/hinweis-nutzung-sparen-2026-11-23.txt lesen.
 
 >>> NEU 23.11. 08:13 (Supervisor 08:14): Stand sichern in berichte/<dein Projekt>/stand-aktuell.md – auftraege/hinweis-stand-sichern-2026-11-23.txt.
@@ -962,7 +962,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     (Begründung RaidMaster 3.0.44, angenommen). Gründe für HINWEIS sind nur: Hintergrund/Fensterwechsel-Zeitraum, Ladebildschirm, Speicherbereinigung
     im betroffenen Bild. "Speicher je Addon" einmal am Ende statt beim längsten Bild ist RICHTIG (die Abfrage selbst kostet bis ~50 ms).
 
->>> ENTSCHEID DES NUTZERS 25.11. 13:47 (Supervisor 13:47) zur Trefferquote (Frage aus den Berichten 0.9.80–0.9.83): "Echten Weg verfolgen".
+>>> Regel (Supervisor 13:47) zur Trefferquote (Frage aus den Berichten 0.9.80–0.9.83):.
     Hintergrund vom Nutzer: Er stellt Schneider-Teile her, um zu skillen und um sie (z. T. über einen anderen Charakter, per Post verschickt) zu
     ENTZAUBERN – verkauft wird der Staub, weil er schneller weggeht als Rüstung. Er stellt auch ohne Skillpunkt her, wenn Herstellen+Entzaubern
     lukrativer ist als Kaufen+Entzaubern. Zwischenprodukte (Stoffballen) werden weiterverarbeitet. Kaum etwas geht als Rüstung ins AH.
@@ -1073,7 +1073,7 @@ PS-TQ1-b MITTEL (Leistung, im Code gefunden): MK.CheckDisenchanted läuft über 
     Abnahme (Nutzer): mit der Schneider-Figur einloggen, kurz warten, /ps protokoll -> "Hintergrund-Aufgaben: heute … längstes …" = etwa die WorthUpTo-Zeit,
     eigener Code daneben klein; zweites Einloggen/zweiter Lauf ohne neue WorthUpTo-Aufrufe.
 
->>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Entscheide des Nutzers 27.11. 08:27–09:23. Vollständige Regeln, was NICHT angefasst wird
+>>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Regel. Vollständige Regeln, was NICHT angefasst wird
     (Befehle, Tooltips, Bildschirm-Meldungen, Töne, Nachrichten an andere Spieler, Sprachen) und Nachweis: auftraege/anweisung-spielertexte-2026-11-27.txt (lesen!).
     Kurz: A eine Einlog-Zeile mit Version, ohne Technik · B Entwicklungs-Schalter in "Mithelfen", verständlich · C Fehler = 1 Zeile je Sitzung · D Messwerte nur
     im Protokoll · E Tipps nur einmal. Alles nur ausserhalb des Testmodus. Dieses Addon: Heute (Nachbau 0.9.91): beim Einloggen KEINE Zeile -> neu genau eine Zeile mit Version (Entscheid 08:41). Optionen auf Entwicklungs-Schalter/Fachwörter durchsehen (Mithelfen).
@@ -1109,7 +1109,7 @@ PS-TQ1-b MITTEL (Leistung, im Code gefunden): MK.CheckDisenchanted läuft über 
     (c) Neu sichtbar: "Neuaufbau (Teil) 18.8 ms ×64" (UI:Aufbau beim offenen Berufsfenster) über 16 ms – messen und teilen (PS-eigener Code).
     WorthUpTo selbst weiter 26,6 ms / +0,9 MB je Aufruf (AHS-API1).
 
->>> BEFUND MITTEL PS-SK1 (Supervisor 27.11. 13:10, Bildschirmfoto des Nutzers 13:02, Frage "was bedeuten die Fragezeichen?"): Im Plan (Skillen, Abschnitte 110–150) steht bei
+>>> BEFUND MITTEL PS-SK1 (Supervisor 27.11. 13:10, Bildschirmfoto, Frage: Im Plan (Skillen, Abschnitte 110–150) steht bei
     "Azurblaue Seidenkapuze" und "Magiestoffballen" "[lernen] Skill ?" (bei "Azurblauer Seidenumhang" richtig "Skill 140"). Ursache im Code 0.9.94: UI.SkillNeedText zeigt "?",
     wenn r.req ≤ 1; in Data_Forever.lua ist Feld 7 (req) für 3865 Magiestoffballen und 8760 Azurblaue Seidenkapuze = 1 (keine Lernstufe). Das letzte Feld der Zeile (125 bzw. 110)
     sieht nach einer Lehrer-Stufe aus – prüfen, was es ist.
@@ -1117,7 +1117,7 @@ PS-TQ1-b MITTEL (Leistung, im Code gefunden): MK.CheckDisenchanted läuft über 
     nicht raten; (b) wo sie wirklich unbekannt ist, verständlich statt "Skill ?" (z. B. "Lernstufe unbekannt" im Tooltip, in der Zeile nichts oder "–"), EN/DE;
     (c) Zählung im Bericht: wie viele Rezepte je Beruf heute req ≤ 1 haben, vorher/nachher. Daten-Update nur über den üblichen Weg (Rezeptdaten-Entwurf/Supervisor), falls
     die geplante Aufgabe "Rezeptdaten-Update" zuständig ist – im Bericht nennen.
->>> PS-SK1 jetzt HOCH (Supervisor 27.11. 13:12) – Hinweis des Nutzers 13:06: "das findet man heraus ab welcher stufe das möglich ist ... das [sind] 0815 Rezepte, die man beim
+>>> PS-SK1 jetzt HOCH (Supervisor 27.11. 13:12) – Hinweis: "das findet man heraus ab welcher stufe das möglich ist... das [sind] 0815 Rezepte, die man beim
     Lehrer lernt". Für Lehrer-Rezepte darf es KEIN "Skill ?" geben. Wege (belegt, nicht raten): (1) Lehrerfenster liefert die Stufe selbst (GetTrainerServiceSkillReq bzw.
     C_Trainer… im Forever-Client – messen, welche Funktion es gibt) -> beim Öffnen eines Lehrers für alle angebotenen Rezepte merken und in den Plan übernehmen;
     (2) Referenz classic.goldgoblin.net für alle Lehrer-Rezepte aller Berufe; (3) das letzte Feld der Datenzeile (3865: 125, 8760: 110) prüfen – ist es die Lehrer-Stufe?

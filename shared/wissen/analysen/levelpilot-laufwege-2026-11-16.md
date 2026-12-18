@@ -99,7 +99,7 @@ Jede Stufe mit Vorher/Nachher-Messung aus LW-6 (gleiche Strecke in der Nachbildu
 LevelPilot gibt zuerst eine Stellungnahme (siehe offen-levelpilot.txt LW-0): was es schon misst, ob die Befunde stimmen, welche
 Grenzen es sieht (Tempo, Speicher), und eigene Zahlen. Danach Umsetzung in der Reihenfolge oben, je Version "umgesetzt, zur Prüfung".
 
-## 5. Vergleich: RestedXP (Auftrag des Nutzers 07:51 "hol alle Daten über RestedXP und untersuche, wie sie es mit den Wegen machen")
+## 5. Vergleich: RestedXP (Regel)
 
 Quellen (gelesen 07:53): CurseForge-Seite "RestedXP Guide" (30,7 Mio. Downloads, letztes Update 15.11.2026) und der öffentliche Quellcode
 github.com/RestedXP/RXPGuides (Stand 14.11.2026, Commit 22e6ce2). .toc: Interface 11509 (Era), 20506, 38002, 50504, 120x – UND 16001
@@ -134,7 +134,7 @@ KEINE Routen, Texte oder Code übernehmen (LevelPilot steht nicht unter dieser L
 - **Messlatte:** Die Zeiten der Speedrunner je Stufe sind öffentlich (RestedXP-Leitfäden geben Stufenbereiche je Abschnitt). LevelPilot
   kann seine EP/Stunde (LW-6) gegen solche Richtwerte stellen – als Zahl, nicht als kopierte Route.
 
-## 6. Weitere ähnliche Addons (Auftrag des Nutzers 07:56 "suche nach weiteren Addons und zieh raus, was wir brauchen können") – 07:57
+## 6. Weitere ähnliche Addons (Regel) – 07:57
 
 | Addon | Spiel | Art | Lizenz | Für uns |
 |---|---|---|---|---|

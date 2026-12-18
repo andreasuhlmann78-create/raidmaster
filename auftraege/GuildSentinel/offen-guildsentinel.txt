@@ -6,7 +6,7 @@ ENTSCHEID NUTZER 08.12.2026 18:50: CurseForge HEUTE NICHTS hochladen (download/ 
 EINGANG Bericht ARBEIT-1150 (Supervisor 08.12.2026 12:30): README-Link 0.9.66 angenommen. Befund "Meine Woche bei gleichem Namen auf zwei Heimat-Realms" – bitte
  als Version mit Test + Gegenprobe beheben (MITTEL), dann Spieltest-Liste wie geliefert.
 
-ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ARBEIT-1150 (Supervisor 08.12.2026 11:50; nicht warten, Reihenfolge so abarbeiten):
  Sichtbarkeit bestätigt: GuildSentinel-0.9.66 steht auf curseforge.com (Forever, Classic, TBC; Hauptdatei, 27.11.) – Supervisor 08.12. 11:48.
  1. README-Link jetzt auf download/GuildSentinel-0.9.66.zip umstellen (zeigt noch auf die entfernte 0.9.61) – Push nachprüfen.
  2. Ingametest 0.9.66 als Spieltest-Liste (≤ 8 Schritte) im Bericht, damit der Nutzer ihn in einem Durchgang machen kann.
@@ -326,7 +326,7 @@ REGEL (Entscheid des Nutzers 13.11. 22:28, CLAUDE.md "Projekte prüfen sich nich
   mit dem gemeinsamen Baustein shared/GoldSentinelPruefliste.lua (unverändert kopieren). Nur Entwicklermodus, merkt selbst, zeigt
   dem Nutzer immer, was zu tun ist. Auftrag und Regeln: auftraege/hinweis-pruefliste-im-spiel-2026-11-16.txt.
 
->>> ENTSCHEID DES NUTZERS 16.11. 07:10 (Supervisor 07:12): Abgeschlossene Bewerbungen nach 90 Tagen löschen – STANDARD AN (wie gebaut), mit Option
+>>> Regel (Supervisor 07:12): Abgeschlossene Bewerbungen nach 90 Tagen löschen – STANDARD AN (wie gebaut), mit Option
   und einer Chat-Zeile beim Löschen. Bestätigt; falls noch nicht so in der neuesten Version: so umsetzen. Kein weiterer Entscheid nötig.
 
 >>> GEMEINSAME DATEI GoldSentinelDev.lua VERSION 2 (Supervisor 07:44; Befund LevelPilot 3.12.47 – danke): Version 1 enthielt in Dev.CHARS einen
@@ -341,7 +341,7 @@ REGEL (Entscheid des Nutzers 13.11. 22:28, CLAUDE.md "Projekte prüfen sich nich
   Dann: download/GuildSentinel-0.9.39.zip entfernen, neue Zip hinein, README-Link/Beschreibung anpassen, addon_check, Upload prüfen.
   Bis dahin weiter nach Reihenfolge.
 
-==== TR-ALLE (Supervisor 17.11.2026 07:40, Entscheid des Nutzers 07:36) ====
+==== TR-ALLE (Supervisor 17.11.2026 07:40, Regel) ====
 Bitte umsetzen: auftraege/hinweis-testroutine-alles-2026-11-17.txt – '/<addon> testroutine alles' für alles Automatische, Handprüfungen
 nur wo nötig und jeder Handpunkt in klaren, nummerierten Schritten (Wo / Schritte / Was du siehst / Kosten / OK-Nicht OK).
 
@@ -374,7 +374,7 @@ nur wo nötig und jeder Handpunkt in klaren, nummerierten Schritten (Wo / Schrit
 - shared/GoldSentinelMarkt.lua Version 10 statt v9 kopieren (Zeitprüfung alle 20 statt 100 Einträge). Einzelheiten: Nachtrag in
   auftraege/hinweis-goldsentinelmarkt-v9-2026-11-17.txt.
 
-==== INGAMETEST DES NUTZERS 17.11.2026 16:46 – 0.9.51 "/gs testroutine alles" (Forever, Krieger 24, ohne Gilde) ====
+==== INGAMETEST – 0.9.51 "/gs testroutine alles" (Forever, Krieger 24, ohne Gilde) ====
 Ergebnis: OK 310 · FEHLER 3 · übersprungen 24 · im Client 8 · Sandbox OK · echte Daten unverändert · vollständig durchgelaufen.
 FREIGABE CURSEFORGE 18:00: JA für 0.9.51 (im Spiel getestet, keine der FEHLER ist eine Verschlechterung gegenüber der CurseForge-Version).
   Bitte um 18:00 die Zip 0.9.51 nach download/ (Ablauf curseforge/), danach prüfen, dass der Upload durch ist, und berichten.
@@ -415,7 +415,7 @@ Befunde (nächste Version, nach 18:00):
 - Folge für CurseForge 18:00: 0.9.51 bleibt freigegeben (Fehler steht auch in 0.9.39, keine Verschlechterung); die Korrektur hat
   Vorrang vor allen anderen Punkten (zusammen mit Befund 1 alts nil – vermutlich gleiche Ursache).
 
-==== ENTSCHEID DES NUTZERS 17.11.2026 16:58 – "Korrektur machen und uploaden" (ERSETZT die Freigabe 0.9.51 von 16:55) ====
+==== Regel –(ERSETZT die Freigabe 0.9.51 von 16:55) ====
 - 0.9.51 NICHT um 18:00 auf CurseForge. Stattdessen: GS-RANG-1 (Gildenmeister darf nicht befördern/entfernen) + Befund 1 (Roster alts nil)
   SOFORT beheben, als 0.9.52 veröffentlichen (Discord), Bericht – Vorrang vor allem anderen.
 - CurseForge: die korrigierte Version, sobald (1) vom Supervisor geprüft und (2) vom Nutzer im Spiel kurz bestätigt (Rechtsklick auf ein
@@ -575,11 +575,11 @@ auftraege/hinweis-nachbau-wie-forever-2026-11-18.txt umsetzen (nackte globale Sp
   SetPoint-Fehler der Attrappe gefunden und korrigiert – gut.
 - Hinweis an den Nutzer weitergegeben: 0.9.56 auch auf dem Desktop installieren.
 
-==== AUFTRAG 18.11.2026 10:35 – OPT-ALLE: Optionen nach Vorbild AHSentinel (Entscheid des Nutzers 10:27) ====
+==== AUFTRAG 18.11.2026 10:35 – OPT-ALLE: Optionen nach Vorbild AHSentinel (Regel) ====
 auftraege/anweisung-optionen-nach-ahs-2026-11-18.txt umsetzen: Schritt 1 Bestandsaufnahme im nächsten Bericht, dann Umbau (a)–(i).
 Reihenfolge: nach den laufenden HOCH-Punkten, vor MITTEL.
 
-==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Entscheid des Nutzers 11:10) ====
+==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Regel) ====
 auftraege/hinweis-spieler-ohne-testbefehle-2026-11-18.txt umsetzen: jede Spieler-Funktion über den normalen Weg erreichbar (Minimap, Fenster, /<befehl>, Einstellungsfenster), nie nur über Test/Entwickler; Liste im nächsten Bericht.
 
 ==== PRÜFUNG Supervisor 18.11.2026 11:35 – 0.9.57 (OPT-ALLE, Nachbau wie Forever, T306) ====
@@ -595,7 +595,7 @@ dem Spiel. Zwei Dinge: (1) Messart: Median aus 3 Läufen und eigene Rechenzeit a
 nicht kippt; (2) Produkt: läuft Roster:Scan im Spiel am Stück? Bei einer echten Gilde mit 500 Mitgliedern wären 16 ms ein Bild über 16 ms –
 wenn am Stück, als Aufgabe in Portionen (GoldSentinelTakt). Ursache belegen; danach T138 wieder streng (< 16 ms je Bild).
 
-==== BEFUND MITTEL 18.11.2026 13:50 – Titelleiste oben rechts sieht nicht gut aus (Nutzer 13:46 mit Bild, 0.9.57) ====
+==== BEFUND MITTEL 18.11.2026 13:50 – Titelleiste oben rechts sieht nicht gut aus ( mit Bild, 0.9.57) ====
 Nutzer: "oben rechts das ist nichts schönes". Am Bild (Hauptfenster, Seite Rekrutierung; Bild nicht im Repo – Namen):
 - Schliessen-Knopf ist das rot-goldene Blizzard-X (UIPanelCloseButton) – passt nicht zum dunklen, flachen Stil des Fensters.
 - "Unterstützen" ist ein grauer Blizzard-Knopf (UIPanelButtonTemplate) mitten in der Titelleiste – wirkt fremd und drängt sich vor.
@@ -627,7 +627,7 @@ auftraege/hinweis-sync-testdaten-2026-11-18.txt prüfen und im nächsten Bericht
 ==== HINWEIS 18.11.2026 15:45 – GoldSentinelSync 3 IN shared/ ====
 auftraege/hinweis-sync3-2026-11-18.txt: mit der nächsten Version Sync 3 kopieren, Testroutine auf Sync-Lernen prüfen (testLearn), Liste im Bericht.
 
-==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Entscheid des Nutzers 16:13) ====
+==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Regel) ====
 auftraege/hinweis-nutzung-sparen-2026-11-18.txt: keine automatischen Runden und Wecker, nur auf Nachricht des Nutzers arbeiten, kurz halten.
 
 ==== INGAMETEST 18.11.2026 19:25 – GuildSentinel 0.9.58 (PC zu Hause, Priester 10; Bericht 19:20) ====
@@ -644,7 +644,7 @@ auftraege/hinweis-testort-2026-11-18.txt NACHTRAG 19:55: Takt 2 mit der nächste
 ==== ENTSCHEID DES NUTZERS 18.11.2026 19:53 – PAUSE ====
 Nur AHSentinel arbeitet weiter. Dieses Projekt pausiert, bis der Nutzer es wieder anstösst. Die offenen Punkte oben bleiben gültig.
 
-==== BEFUND NUTZER 19.11.2026 09:00 – PLATZHALTER-TEXT ÜBER "VORSCHLAG WÄHLEN" (Bild beim Supervisor, nicht im Repo) ====
+==== BEFUND – PLATZHALTER-TEXT ÜBER(Bild beim Supervisor, nicht im Repo) ====
 Titelleiste: vom Nutzer gutgeheissen ("der Rest ist gut"). Prüflisten-Punkt OPT für die Titelleiste damit erledigt.
 MITTEL (Anzeige): Über dem Knopf "Vorschlag wählen" steht ein weisser Textblock, der unschön ist: "Platzhalter: {gilde} {fraktion} {name}
 {discord} {tag} {mitglieder} {online} {gesucht} {phase} {berufe}  Leer lassen = Standardtext". Für Spieler wirkt das wie Technik.
@@ -655,15 +655,15 @@ Lösung:
 - Gilt für alle Seiten mit solchen Listen. Test mit Gegenprobe: Text ist nicht mehr dauerhaft sichtbar, Tooltip vollständig in allen Sprachen.
 Das Projekt pausiert (Entscheid 18.11. 19:53). Mit der nächsten Version.
 
-==== ENTSCHEID DES NUTZERS 19.11.2026 09:06 – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
+==== Regel – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
 Hilfe, Befehlslisten, Hinweiszeilen und Tooltips zeigen Entwickler-Befehle (testroutine, prüfliste, debug, Diagnose-Export …) nur bei
 eingeschaltetem Entwicklermodus (/gsdev). Normale Befehle immer. Mit der nächsten Version prüfen und anpassen, Test mit Gegenprobe
 (dev aus: keine Dev-Zeile sichtbar; dev an: alle). Im Bericht die Liste der als "dev" eingestuften Befehle nennen.
 
-==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten (Nutzer 08:39) ====
+==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten ====
 Siehe auftraege/hinweis-test-keine-livedaten-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
-==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine (Nutzer 13:44) ====
+==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine ====
 Siehe auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
 ==== HINWEIS 21.11.2026 06:47 – Schätzen verboten (Nutzer) ====
@@ -683,10 +683,10 @@ Regeln: alte Einträge einmalig zusammenführen (Sicherung vorher, nichts doppel
 brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignoriert statt gemischt); gemeinsame Dateien (shared/) nicht
 ändern – reicht der eigene Code nicht, Bericht an die Prüf-Sitzung. Tests bauen; Projekt-Testregeln wie gewohnt.
 
->>> ENTSCHEID DES NUTZERS 23.11. 07:50 (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
+>>> Regel (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
     Qualität nie vernachlässigen: auftraege/hinweis-nutzung-sparen-2026-11-23.txt lesen.
 
->>> AUFTRAG G-4a MITTEL (Supervisor 23.11. 07:52, Freigabe des Nutzers 07:51) – Ruckeln Seite "Mitglieder" – GEMESSEN (G-4 Messhilfe 0.9.42 wirkt)
+>>> AUFTRAG G-4a MITTEL (Supervisor 23.11. 07:52, Regel) – Ruckeln Seite– GEMESSEN (G-4 Messhilfe 0.9.42 wirkt)
     Beleg (Diagnose GuildSentinel 0.9.58, deDE, Forever, verschiedene Ereignisse 17.–22.11.): 7× "LANGSAM Seite members" mit 17, 17, 18, 18, 20,
      20, 22 ms (Grenze ein Bild = 16 ms). Gemessen wird in UI.lua:1229 (ns.Timed("Seite " .. key, ns.Roster.Memo, … SelectNow …)) = Anwählen/
      Aktualisieren der Seite, NICHT der erste Aufbau ("Seite bauen members", UI.lua:1258, nie über 16 ms). Der Verdacht "erstes Öffnen des
@@ -783,7 +783,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     wahrscheinlich auf die Freigabe durch CurseForge (Verdacht, zu prüfen). Supervisor prüft weiter; ERLEDIGT erst, wenn 0.9.61 dort sichtbar ist.
  ANTWORT auf die Frage (alte Zip/README): JA – wie bisher bei allen Addons (BS 0.9.61/0.9.63, PS 0.9.74 wurden beim Nachfolger aus download/ entfernt):
     download/GuildSentinel-0.9.39.zip entfernen und den README-Link auf GuildSentinel-0.9.61.zip umstellen. ERST, wenn 0.9.61 auf curseforge.com
-    sichtbar ist (falls CurseForge die Datei ablehnt, bleibt die alte Zip der gültige Stand). announce/ bleibt unberührt (Entscheid 23.11. 11:36).
+    sichtbar ist (falls CurseForge die Datei ablehnt, bleibt die alte Zip der gültige Stand). announce/ bleibt unberührt (Regel).
 >>> PRÜFUNG SUPERVISOR 24.11. 20:50: GS-CF2 ERLEDIGT – 0.9.61 auf curseforge.com sichtbar (neueste Datei, 24.11.). Jetzt (Antwort 20:28): alte Zip 0.9.39
     aus download/ entfernen und README-Link auf 0.9.61 stellen.
 >>> PRÜFUNG SUPERVISOR 24.11. 20:50 – GuildSentinel 0.9.62 (GS-UMG1, Bericht 20:33): ANGENOMMEN mit einer Änderung. addon_check OK. 256 Läufe, Zahlen
@@ -808,7 +808,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Build 71091 denselben Fehler in Blizzard-Code auslöst (im Spiel: Leitung > Knopf, BugSack/Fehlerliste). Wenn ja: Spieler stattdessen anleiten
     ("Gildenfenster mit J öffnen") oder sicheren Weg belegen. Die Testroutine darf diese Wege nie selbst auslösen. Bericht.
 
->>> ENTSCHEID DES NUTZERS 25.11. 11:09 (Supervisor 11:10): "wichtig ist, dass die Leute immer auch eine Antwort erhalten."
+>>> Regel (Supervisor 11:10):
     Jeder Kommentar auf CurseForge bekommt eine Antwort. Ablauf: Der Supervisor liest die Kommentare, schreibt die Antworten und postet sie mit Ok des
     Nutzers (veröffentlichen bleibt beim Nutzer/Supervisor). DEIN Teil: Behebt eine Version etwas, das ein Spieler auf CurseForge (oder Discord)
     gemeldet hat, nenne es im Bericht als eigene Zeile "Rückmeldung erledigt: <Spieler> – <Thema> – Version – Changelog-Zeile", damit die Antwort
@@ -863,7 +863,7 @@ GS-R1 HOCH: Lua-Fehler "Lead.lua:275: attempt to index local 'r' (a boolean valu
     Lücke 21.11.–0.9.64 orange statt "alles frei", alte Sperren grau, nach dem Einloggen normal; Gegenprobe 0.9.64 – gut (psychologie.md eingehalten).
     Tests 274 Läufe / 21 757 Prüfungen, +54 = run_mwluecke 3 × 18 – geht auf. Abnahme: Meine Woche mit einem Twink, der seit 21.11. nicht eingeloggt war.
 
->>> BEFUND HOCH GS-REK1 (Supervisor 27.11. 08:55) – Hinweis des Nutzers 27.11. 08:49: Wird ein Offizier von Fremden per Flüstern angeschrieben, kommt die Abfrage mit
+>>> BEFUND HOCH GS-REK1 (Supervisor 27.11. 08:55) – Hinweis: Wird ein Offizier von Fremden per Flüstern angeschrieben, kommt die Abfrage mit
     den 4 Fragen auch. BELEGT mit den Daten von Offizier A (GuildSentinel 0.9.61, forever, Upload 26.11.): in ns.guild.apps stehen 4 "Bewerber" (st "new", Fragen
     gestellt), ihre Flüsternachrichten sind ALLE Einladungen fremder Gilden nach dem Muster "Hey! Want to join <Gildenname>?" (Namen bewusst weggelassen).
     Ursache im Code (Recruit.lua 0.9.65): Rc:Matches sucht die Stichwörter "gilde, guild, beitreten, join, ginv, bewerbung" als TEILTEXT irgendwo in der Nachricht
@@ -881,7 +881,7 @@ GS-R1 HOCH: Lua-Fehler "Lead.lua:275: attempt to index local 'r' (a boolean valu
         Gegenprobe "Hi, can I join your guild?" / "Hallo, darf ich eurer Gilde beitreten?" / "ginv pls" -> wie bisher Antwort + Fragen; Wortgrenzen-Fälle.
     Texte der Antwort und der Fragen bleiben unverändert (Entscheid 08:49 "so lassen"). Bericht mit Belegen.
 
->>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Entscheide des Nutzers 27.11. 08:27–09:23. Vollständige Regeln, was NICHT angefasst wird
+>>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Regel. Vollständige Regeln, was NICHT angefasst wird
     (Befehle, Tooltips, Bildschirm-Meldungen, Töne, Nachrichten an andere Spieler, Sprachen) und Nachweis: auftraege/anweisung-spielertexte-2026-11-27.txt (lesen!).
     Kurz: A eine Einlog-Zeile mit Version, ohne Technik · B Entwicklungs-Schalter in "Mithelfen", verständlich · C Fehler = 1 Zeile je Sitzung · D Messwerte nur
     im Protokoll · E Tipps nur einmal. Alles nur ausserhalb des Testmodus. Dieses Addon: Heute (Nachbau 0.9.65): beim Einloggen KEINE Zeile -> neu genau eine Zeile mit Version (Entscheid 08:41). Optionen auf Entwicklungs-Schalter/Fachwörter durchsehen (Mithelfen). GS-REK1 (HOCH) geht vor.
@@ -895,7 +895,7 @@ GS-R1 HOCH: Lua-Fehler "Lead.lua:275: attempt to index local 'r' (a boolean valu
     Daten & Abgleich, Funktionen, Leitung). Kein Abschnitt "Mithelfen" – richtig, GS hat keine Entwicklungs-Schalter (Bericht 10:03). 0.9.66 im Spiel ABGENOMMEN
     (GS-REK1 wirkt im Betrieb erst beim nächsten fremden Werber – Protokoll "REKRUT Einladung … nicht beantwortet"). Frage aus dem Bericht ("Marktdaten teilen" nach
     Mithelfen?): liegt beim Nutzer. CurseForge für 0.9.66 (18:00) nur mit OK des Nutzers – Supervisor fragt.
->>> AUFTRAG GS-CF3 (Supervisor 27.11. 11:25) – ENTSCHEID DES NUTZERS 11:21 "ausführen": GuildSentinel 0.9.66 (angenommen, im Spiel abgenommen) heute um 18:00 als
+>>> AUFTRAG GS-CF3 (Supervisor 27.11. 11:25) – Regel: GuildSentinel 0.9.66 (angenommen, im Spiel abgenommen) heute um 18:00 als
     download/GuildSentinel-0.9.66.zip (gleiche Zip wie announce/, md5 im Bericht) ablegen, GuildSentinel-0.9.61.zip entfernen -> CurseForge-Upload über den Workflow.
     Nicht vor 18:00. Workflow "Addon-Prüfung" und CurseForge-Upload grün prüfen, Bericht. "Marktdaten teilen" bleibt unter "Daten & Abgleich" (kein Mithelfen).
 

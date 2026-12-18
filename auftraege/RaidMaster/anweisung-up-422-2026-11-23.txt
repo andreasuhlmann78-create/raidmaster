@@ -5,7 +5,7 @@ Vorher: git pull --rebase, CLAUDE.md, offen-raidmaster.txt, berichte/RaidMaster/
 WARUM DRINGEND
 - Der Laptop (AUSPLUSLAPTOP) ist unter der Woche der Hauptrechner des Nutzers (Wochenende: PC DESKTOP-NVITMSE).
 - Sein Uploader liefert heute NICHTS ins Daten-Repo: alle 5 Min. "Prüfung: GitHub antwortet 422 – nichts geliefert";
-  "zuletzt geliefert 20.11. 13:59 (18 Dateien) · Repo 149,2 MB · FEHLER: GitHub antwortet 422" (Bild des Nutzers 23.11. 14:02).
+  (Bild).
 - Abgleich ("Stand 185/186 hochgeladen") und #testberichte (Discord) laufen – nur die Lieferung ins Daten-Repo scheitert.
 - Folge: Die Spieldaten des Laptops fehlen für Markt-Tabellen, Buchhaltung, Auswertungen.
 
@@ -34,5 +34,5 @@ ZU TUN (in dieser Reihenfolge)
 
 REGELN
 - Repo öffentlich: keine Tokens, keine Spielernamen, keine Pfade mit Benutzernamen. config.json/uploader_config.json nie anfassen.
-- announce/: nichts löschen (Entscheid 23.11. 11:36). Projekte prüfen sich nicht selbst: Bericht "umgesetzt, zur Prüfung" mit Belegen in
+- announce/: nichts löschen (Regel). Projekte prüfen sich nicht selbst: Berichtmit Belegen in
   berichte/RaidMaster/<JJJJ-MM-TT>-<HHMM>-up-422.txt; stand-aktuell.md nachführen; nach dem Push auf origin/main nachprüfen.

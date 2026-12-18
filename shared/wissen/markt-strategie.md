@@ -94,7 +94,7 @@ geteilte Daten anderer Spieler (Sync, ohne Namen) als Zweites, Markt-Schätzung 
   Essenz 21,8 % / Splitter 10,6 % (Ø-Menge 1,46 / 1,52 / 1,0) – Splitter klar über den 3–5 % des Forever-Leitfadens.
   Entzauber-Käufe (72): 68 % mit Gewinn, Beute im Median 10 % unter der Vorhersage. Erste "gemessene" Absätze waren
   10–20× zu hoch (Teilkäufe von Waren, Hochrechnung aus 23 Min.) – Messmethode für Waren: Menge je Preisstufe.
-- **Beobachtung des Nutzers 10.11. 16:16 (vermutet, Messung läuft):** Entzauber-Materialien (Staub, Essenzen, Splitter)
+- **Regel (vermutet, Messung läuft):** Entzauber-Materialien (Staub, Essenzen, Splitter)
   verkaufen sich in Forever gewöhnlich innert Minuten – Absatz-Grenzen beim Entzaubern nur als Sicherheitsnetz.
 - **Schein-Flip 10.11. 12:41 (0.65.76):** Heute empfahl "Instabiles Magiepartikel kaufen bis 45s 97c, wieder
   einstellen um 2g 3s" – Marktwert (Median 14 Tage) 2g 3s, aber 855 Stück im AH zu 46–50s. Lehre: Wiederverkaufspreis
@@ -196,7 +196,7 @@ Um zu erfahren, ob ein höherer Preis noch verkauft, gelegentlich leicht höher 
 
 ## 7. Messaufträge (offen)
 
-**MA-ABS-VGL1 (Entscheid des Nutzers 01.12.2026 09:29 "plan das ein, ich will wissen, ob dies so ist") – Absatz AHledger gegen eigene Messung.**
+**MA-ABS-VGL1 (Regel) – Absatz AHledger gegen eigene Messung.**
 Anlass: Leinenstoff 2589 – AHledger "~30'425/Tag (geschätzt)" (Tooltip 0.65.477, 09:27) gegen AHS "gemessen 2'010/Tag" (Testroutine 08:34) = Faktor ~15.
 AHledger-Methode unbelegt (API: sales.method -> Glossar; windowDays 7, coveredHours). Eigene Messung hat einen offenen Fehler (AHS-ABS-PL1). Ablauf:
 1. Voraussetzung: AHS-ABS-PL1 behoben und angenommen (gemessener Absatz stabil zwischen Ladevorgängen).

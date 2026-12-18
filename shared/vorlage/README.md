@@ -33,7 +33,7 @@ Das fertige Addon lädt sofort im Spiel. Mit `/ls test` läuft die eingebaute Te
 | `Locales.lua` | Texte als Schlüssel (`L.TITEL`): Englisch als Standard, Deutsch Pflicht, Blöcke für alle weiteren Sprachen |
 | `Core.lua` | Namensraum, Version aus der .toc, Einstellungen mit Standardwerten und Migrationen, Ereignisse (`ns:On`), Fehler abfangen und melden (`ns.Try`), Kampfsperre (`ns.WhenOutOfCombat`), schwere Arbeit in Portionen (`ns.Job`, `ns.Check`, `ns.PCall` über GoldSentinelTakt), Testdaten-Regel (`<Name>API.TestRunning()`, `ns.ForeignTestRunning(addon)`), Marktdaten-Netz (`ns.AttachMarket`, Schalter „Marktdaten teilen“), Entwicklermodus (`ns.IsDev`), Prüfliste im Spiel (`/<befehl> prüfliste`, nur Entwickler; Punkte OPT und TEST), Befehlsliste beim Tippen (`ns.CMD_LIST`), Befehl `/<befehl>` mit `help`, `config`, `status`, `minimap`, `protokoll`, `test` |
 | `API.lua` | `ns.API`: jede Blizzard-Funktion einmal ausgewählt (modern zuerst, alt als Rückfall), `ns.SafeUnitName` (geschützte Namen), `ns.Act`: einzige Stelle für Aktionen mit Folgen |
-| `Options.lua` | Optionen nach Vorbild AHSentinel OPT-1 (Entscheid 18.11.2026 10:27): eigenes Fenster, links Bereiche, rechts eine Spalte (höchstens 12 Zeilen), Suchfeld über alle Bereiche, „Weitere“ eingeklappt, „Standard“ je Bereich, Erklärung im Tooltip. Alles aus einer Liste `ns.OPTIONS` (jede Option genau einmal) und `ns.OPTION_SECTIONS`. Im Einstellungsfenster des Spiels nur ein Knopf „Optionen öffnen“ |
+| `Options.lua` | Optionen nach Vorbild AHSentinel OPT-1 (Regel): eigenes Fenster, links Bereiche, rechts eine Spalte (höchstens 12 Zeilen), Suchfeld über alle Bereiche,eingeklappt,je Bereich, Erklärung im Tooltip. Alles aus einer Liste `ns.OPTIONS` (jede Option genau einmal) und `ns.OPTION_SECTIONS`. Im Einstellungsfenster des Spiels nur ein Knopf|
 | `UI.lua` | Hauptfenster (verschiebbar, Position gespeichert, Esc schliesst, Inhaltsbereich `ns.content`), Kopierfenster |
 | `Minimap.lua` | Button an der Minimap wie bei allen GoldSentinel-Addons: Linksklick Fenster, Rechtsklick Optionen, Ziehen verschiebt; Option und `/<befehl> minimap` zum Ausblenden |
 | `Diag.lua` | Diagnose-Protokoll wie bei LevelPilot: `ns.Diag(Art, Text, ms)`, `ns.Timed(Name, fn)` (über 16 ms -> LANGSAM), Fehler aus `ns.Try` automatisch als FEHLER (gleiche nur gezählt); `/<befehl> protokoll` zum Kopieren; beim Ausloggen `GSDIAG1`-Zeichenkette in `<Addon>DB.diagExport` für den Uploader; keine Namen. Testfälle T16/T17 |
@@ -93,13 +93,13 @@ Das fertige Addon lädt sofort im Spiel. Mit `/ls test` läuft die eingebaute Te
 
 ## Regeln seit 20.11.2026 (in der Vorlage eingebaut bzw. beim Ausbauen einhalten)
 
-- **Test ändert nie Livedaten** (Entscheid des Nutzers 20.11. 08:39, `auftraege/hinweis-test-keine-livedaten-2026-11-20.txt`):
+- **Test ändert nie Livedaten** (Regel, `auftraege/hinweis-test-keine-livedaten-2026-11-20.txt`):
   Vor dem Lauf eine Kopie der eigenen Daten UND der gemeinsamen Tabellen (Sync-Adressbuch `GoldSentinelSync.book`,
   Marktspeicher `GoldSentinelMarkt.store`, jeder `gs*`-Schlüssel der eigenen Datenbank ausser `gsTest`), danach Vergleich.
   Jede Abweichung = FEHLER mit Tabelle und Feld (Spielernamen als `<Name>`), die Daten werden zurückgesetzt (T63, Zeile
   „Livedaten“ im Bericht). Echter Marktempfang während des Laufs ist ein Hinweis, kein FEHLER. Gegenprobe T64 ändert
   absichtlich echte Felder. Netz/Sync im Test nur über Ersatz (Sync 3 hält das Lernen während eines Tests an).
-- **Lesbarkeit L1–L8** (Entscheid 20.11. 13:44, `auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt`): TK24 misst im Client
+- **Lesbarkeit L1–L8** (Regel, `auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt`): TK24 misst im Client
   Kontrast (>= 4,5:1, WCAG 2.1 AA), graue Zahlen, Geldbeträge rechtsbündig, Klammerzahlen ohne Wort, Schrift >= GameFontNormalSmall;
   TK27 rechnet die Gegenproben überall. Jedem Fenster eine feste Hintergrundfarbe geben (`SetBackdropColor`), sonst rechnet
   die Prüfung mit Weiss. Keine grauen „Disable“-Schriften für Texte, die man lesen soll. L3 (gleiche Zahl überall), L4 (Summen
@@ -114,7 +114,7 @@ Das fertige Addon lädt sofort im Spiel. Mit `/ls test` läuft die eingebaute Te
 - **Gemeinschaftsdaten nie nach Realm trennen** (Entscheid 21.11. 16:21): Gilden-, Server- und Marktdaten unter einem
   gemeinsamen Schlüssel; nur Charakter-Daten bleiben je Charakter.
 - **Entwickler-Befehle nur im Entwicklermodus** sichtbar und ausführbar (Befehlsliste, Hilfe, Minimap-Tipp; `ns.IsDev`).
-- **Spieler-Funktionen nur über normale Wege** (Entscheid 18.11. 11:10): Minimap-Knopf, Hauptfenster, `/<befehl>` und
+- **Spieler-Funktionen nur über normale Wege** (Regel): Minimap-Knopf, Hauptfenster, `/<befehl>` und
   `/<befehl> config`, Knopf im Einstellungsfenster des Spiels – nie nur über Testroutine oder Prüfliste.
 - **Noch nicht in der Vorlage:** die Unterscheidung „eigene Arbeit / äussere Einflüsse“ (UMG1) kommt erst, wenn sie sich in
   den Addons bewährt hat (Entscheid des Nutzers 24.11. 20:06).

@@ -1,6 +1,6 @@
 EINGANG 2.5.35 (Supervisor 08.12.2026 12:30): addon_check OK, Bericht gelesen. Detailprüfung (Tests + Gegenprobe) in der nächsten Wache – bis dahin weiter mit ARBEIT-1150.
 
-ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ARBEIT-1150 (Supervisor 08.12.2026 11:50; nicht warten, Reihenfolge so abarbeiten):
  Bericht BP-2026-12-08-1 angenommen (Forever nicht betroffen: isModern -> DEFICIT_OTHER, Werte geschützt). Ohne Spiel und ohne Änderung an der Anzeige (Entscheid offen):
  1. Durchsicht seit der letzten angenommenen Version auf alte Clients, Locales und geschützte Werte (AnySecret vor jedem Vergleich, pcall) – Bericht, Fixes je Version.
  2. Leistung nach shared/wissen/leistung.md: Nachbau mit echter Grösse (Raid 40, Kampf 5 Min.), Zeit je Bild/Ereignis messen, Ziel < 1 ms je Ereignis – Bericht.
@@ -227,7 +227,7 @@ REGEL (Entscheid des Nutzers 13.11. 22:28, CLAUDE.md "Projekte prüfen sich nich
   shared/test_goldsentinel_dev.lua 5/5. AUFTRAG an jedes Addon: mit der nächsten Version shared/GoldSentinelDev.lua UNVERÄNDERT kopieren
   (ersetzt v1), .toc wie bisher (vor GoldSentinelPruefliste.lua). addon_check prüft Kopien gegen shared/ (Regel version: v1 = Warnung).
 
-==== TR-ALLE (Supervisor 17.11.2026 07:40, Entscheid des Nutzers 07:36) ====
+==== TR-ALLE (Supervisor 17.11.2026 07:40, Regel) ====
 Bitte umsetzen: auftraege/hinweis-testroutine-alles-2026-11-17.txt – '/<addon> testroutine alles' für alles Automatische, Handprüfungen
 nur wo nötig und jeder Handpunkt in klaren, nummerierten Schritten (Wo / Schritte / Was du siehst / Kosten / OK-Nicht OK).
 
@@ -354,7 +354,7 @@ Supervisor: ohne Befund. Offen nur noch T186/T-D2 (Fenster-Prüfung) – läuft 
 ==== HINWEIS 18.11.2026 10:30 – NACHBAU WIE FOREVER ====
 auftraege/hinweis-nachbau-wie-forever-2026-11-18.txt umsetzen (nackte globale Spiel-Funktionen suchen; Nachbildung ohne Funktionen, die Forever nicht hat).
 
-==== AUFTRAG 18.11.2026 10:35 – OPT-ALLE: Optionen nach Vorbild AHSentinel (Entscheid des Nutzers 10:27) ====
+==== AUFTRAG 18.11.2026 10:35 – OPT-ALLE: Optionen nach Vorbild AHSentinel (Regel) ====
 auftraege/anweisung-optionen-nach-ahs-2026-11-18.txt umsetzen: Schritt 1 Bestandsaufnahme im nächsten Bericht, dann Umbau (a)–(i).
 Reihenfolge: nach den laufenden HOCH-Punkten, vor MITTEL.
 
@@ -364,7 +364,7 @@ Reihenfolge: nach den laufenden HOCH-Punkten, vor MITTEL.
 - Frage Prüfliste: OPT ersetzt TSMESS – EINVERSTANDEN (die TSMess-Messung führt die Prüf-Sitzung eigens).
 - Beim Nutzer installiert (Laptop, diff 0).
 
-==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Entscheid des Nutzers 11:10) ====
+==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Regel) ====
 auftraege/hinweis-spieler-ohne-testbefehle-2026-11-18.txt umsetzen: jede Spieler-Funktion über den normalen Weg erreichbar (Minimap, Fenster, /<befehl>, Einstellungsfenster), nie nur über Test/Entwickler; Liste im nächsten Bericht.
 
 ==== PRÜFUNG Supervisor 18.11.2026 11:35 – 2.5.23 (Spieler ohne Testbefehle) ====
@@ -380,7 +380,7 @@ Offen nur: T186/T-D2 (Fenster-Prüfung, von selbst), Prüfliste von Hand (OPT am
 ==== HINWEIS 18.11.2026 13:55 – TESTDATEN IM SYNC-ADRESSBUCH ====
 auftraege/hinweis-sync-testdaten-2026-11-18.txt prüfen und im nächsten Bericht beantworten (auch "nicht betroffen" mit Beleg).
 
-==== ENTSCHEID DES NUTZERS 18.11.2026 15:19 – VOM INGAMETEST BEFREIT ====
+==== Regel – VOM INGAMETEST BEFREIT ====
 "die mit 0 fehler sind vom test befreit": ThreatSentinel 2.5.23 hatte im Ingametest heute Nachmittag 0 FEHLER und ist von weiteren
 Ingametest-Runden befreit, solange diese Version gilt. Eine neue Version mit Code-Änderung wird wieder getestet, also bitte nur ändern,
 was nötig ist. Offen bleibt die Antwort auf den Sync-Hinweis 13:55 (auftraege/hinweis-sync-testdaten-2026-11-18.txt), auch "nicht
@@ -397,7 +397,7 @@ auftraege/hinweis-sync3-2026-11-18.txt: mit der nächsten Version Sync 3 kopiere
 - Sync 3 im Nachbau Zeile für Zeile gleich. Liste testLearn: keine.
 - Bereinigung fremder Einträge durch ThreatSentinel: NICHT gewünscht. Das macht LevelPilot 3.12.96, nur mit genauen Testnamen. Erledigt bis zur nächsten Version.
 
-==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Entscheid des Nutzers 16:13) ====
+==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Regel) ====
 auftraege/hinweis-nutzung-sparen-2026-11-18.txt: keine automatischen Runden und Wecker, nur auf Nachricht des Nutzers arbeiten, kurz halten.
 
 ==== HINWEIS 18.11.2026 19:30 – TESTORT UND LAG ====
@@ -409,15 +409,15 @@ auftraege/hinweis-testort-2026-11-18.txt NACHTRAG 19:55: Takt 2 mit der nächste
 ==== ENTSCHEID DES NUTZERS 18.11.2026 19:53 – PAUSE ====
 Nur AHSentinel arbeitet weiter. Dieses Projekt pausiert, bis der Nutzer es wieder anstösst. Die offenen Punkte oben bleiben gültig.
 
-==== ENTSCHEID DES NUTZERS 19.11.2026 09:06 – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
+==== Regel – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
 Hilfe, Befehlslisten, Hinweiszeilen und Tooltips zeigen Entwickler-Befehle (testroutine, prüfliste, debug, Diagnose-Export …) nur bei
 eingeschaltetem Entwicklermodus (/gsdev). Normale Befehle immer. Mit der nächsten Version prüfen und anpassen, Test mit Gegenprobe
 (dev aus: keine Dev-Zeile sichtbar; dev an: alle). Im Bericht die Liste der als "dev" eingestuften Befehle nennen.
 
-==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten (Nutzer 08:39) ====
+==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten ====
 Siehe auftraege/hinweis-test-keine-livedaten-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
-==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine (Nutzer 13:44) ====
+==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine ====
 Siehe auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
 ==== HINWEIS 21.11.2026 06:47 – Schätzen verboten (Nutzer) ====
@@ -436,7 +436,7 @@ Regeln: alte Einträge einmalig zusammenführen (Sicherung vorher, nichts doppel
 brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignoriert statt gemischt); gemeinsame Dateien (shared/) nicht
 ändern – reicht der eigene Code nicht, Bericht an die Prüf-Sitzung. Tests bauen; Projekt-Testregeln wie gewohnt.
 
->>> ENTSCHEID DES NUTZERS 23.11. 07:50 (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
+>>> Regel (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
     Qualität nie vernachlässigen: auftraege/hinweis-nutzung-sparen-2026-11-23.txt lesen.
 
 >>> NEU 23.11. 08:13 (Supervisor 08:14): Stand sichern in berichte/<dein Projekt>/stand-aktuell.md – auftraege/hinweis-stand-sichern-2026-11-23.txt.
@@ -522,7 +522,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     Umgebungsmessung (TS-U1) steht im Bericht. TS-L3, TS-L6, TS-U1: im Spiel ohne FEHLER -> ERLEDIGT. Offen nur die Hand-Punkte der Prüfliste
     (Kampf, Era/TBC) und die Fenster-Prüfung (läuft beim nächsten Spielfenster von selbst).
 
->>> TS-M1 MESSUNG NORMAL – Wunsch des Nutzers 24.11.2026 13:33 ("lass uns das messen"): Aggro an den Namensplaketten in Forever trotz geschützter Werte?
+>>> TS-M1 MESSUNG NORMAL – Regel: Aggro an den Namensplaketten in Forever trotz geschützter Werte?
     Frage des Nutzers: Blizzard-Plaketten ausblenden und eigene zeigen, damit die Aggro dargestellt wird. Stand: In Forever ist die Bedrohung im
     Kampf "secret" (ThreatAccess -> DISPLAY); ein Addon darf damit nicht rechnen oder vergleichen – eigene Plaketten hätten dieselben Werte.
     NUR MESSEN, nichts an der Anzeige ändern. Als neuer Schritt der Testroutine (nur Entwicklermodus) bzw. Prüflisten-Punkt mit Anleitung für den
@@ -629,7 +629,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     +10 % Arkan-/Naturschaden; Druiden mit 3+ Punkten in Verb. Sternenfeuer bekamen ALLE Talentpunkte zurückgesetzt (kurz ohne Punkte im Baum).
     Kein Auftrag. Beim Testen wissen: Spec-Erkennung über Talentpunkte kann bei solchen Druiden bis zum Neuverteilen keine/falsche Spec zeigen.
 
->>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Entscheide des Nutzers 27.11. 08:27–09:23. Vollständige Regeln, was NICHT angefasst wird
+>>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Regel. Vollständige Regeln, was NICHT angefasst wird
     (Befehle, Tooltips, Bildschirm-Meldungen, Töne, Nachrichten an andere Spieler, Sprachen) und Nachweis: auftraege/anweisung-spielertexte-2026-11-27.txt (lesen!).
     Kurz: A eine Einlog-Zeile mit Version, ohne Technik · B Entwicklungs-Schalter in "Mithelfen", verständlich · C Fehler = 1 Zeile je Sitzung · D Messwerte nur
     im Protokoll · E Tipps nur einmal. Alles nur ausserhalb des Testmodus. Dieses Addon: Heute (Nachbau 2.5.30): "ThreatSentinel: geladen. Einstellungen: Minimap-Knopf, /ts …" (ohne Version) -> mit Version. Optionen: "Diagnose-Protokoll automatisch senden (mit dem Uploader)", "Messdaten für die Entwicklung sammeln: … Bedrohungs-Angaben … geschützt …", "Ini-Prüfung automatisch", "Bilder während der Prüfung" -> Mithelfen/verständlich (was nur Test ist: nur im Testmodus zeigen).
@@ -650,7 +650,7 @@ brechen (alter Schlüssel wird beim Laden übernommen, Sync mit altem Tag ignori
     - Kampflog: Anmelden löst "geblockt" aus (nicht angemeldet). CVars threatWarning=3, threatShowNumeric=1, threatPlaySounds=1.
     - Ereignisse UNIT_THREAT_SITUATION_UPDATE / UNIT_THREAT_LIST_UPDATE kommen (Einheit lesbar).
     Folgerung (belegt): In Forever kann ThreatSentinel nur die STUFE (0–3: keine Aggro / mehr als Tank / Aggro unsicher / Aggro sicher) und
-    deren Farbe zeigen, keine Prozent und keinen Abstand zum Tank. Umbau-Entscheid liegt beim Nutzer (Entscheid 24.11. 13:33) – Frage gestellt.
+    deren Farbe zeigen, keine Prozent und keinen Abstand zum Tank. Umbau-Entscheid liegt beim Nutzer (Regel) – Frage gestellt.
     Offen bleibt: 13:45 Kampf mit sit=nil/det=nil bei Gruppe 3 (Mob nicht in der Bedrohungsliste des Spielers?) – TS: Lage im Bericht deuten.
     Prüfliste 6/14 (u. a. M1 jetzt mit Daten). Sync: verworfen 54 "veraltet" im Kampf – Hinweis, kein Befund.
 

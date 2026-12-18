@@ -47,7 +47,7 @@ weitergegeben. Die Addons haben danach falsche Werte angezeigt. Das darf nicht w
 | Abgelaufene Auktion: Einzahlung verloren | bestätigt durch Quellen | Spielerberichte 6.11. (timesaver.gg), Hearthproof |
 | **Abgebrochene Auktion: Einzahlung verloren** (nichts zurück) | **belegt** | AHSentinel-Protokoll 10.11. 07:12 "ABBRUCH Item 10938 · Menge 43 · Erstattung 0" (gezahlt 1s); dazu Hearthproof, Spielerberichte 6.11. |
 | Neutrales AH (Beutebucht, Gadgetzan, Ewige Warte): 15 % Gebühr, höhere Einzahlung | vermutet (klassisch) | Wiki; in Forever nicht gemessen |
-| **Ausrüstung (Einzelstücke): Preis nur in ganzen Silbern.** 199c -> "Interner Auktion-Fehler" (2×, AHSentinel); 200c -> erstellt (Blizzard-Fenster UND AHSentinel, gleicher Aufruf `PostItem(loc, dauer, 1, nil, 200)`). Waren (stapelbar) gehen mit Kupfer (83c, 84c, 97c). | **fast belegt** (Bestätigung: 1s 99c mit AHSentinel 0.65.63 -> Fehler im Protokoll). **Entscheid des Nutzers 10.11.: AHSentinel bleibt bei ganzen Silbern und "−1 Silber"; die Testroutine misst die genaue Regel (Sofortkauf/Gebot/über 1 Gold).** | Nutzer 9.11. 22:25, 10.11. 06:04–07:00, Protokoll BLIZZARD-POST/AHS-POST |
+| **Ausrüstung (Einzelstücke): Preis nur in ganzen Silbern.** 199c ->(2×, AHSentinel); 200c -> erstellt (Blizzard-Fenster UND AHSentinel, gleicher Aufruf `PostItem(loc, dauer, 1, nil, 200)`). Waren (stapelbar) gehen mit Kupfer (83c, 84c, 97c). | **fast belegt** (Bestätigung: 1s 99c mit AHSentinel 0.65.63 -> Fehler im Protokoll). **Entscheid des Nutzers 10.11.: AHSentinel bleibt bei ganzen Silbern und; die Testroutine misst die genaue Regel (Sofortkauf/Gebot/über 1 Gold).** |, 10.11. 06:04–07:00, Protokoll BLIZZARD-POST/AHS-POST |
 
 **Wichtig wegen der angekündigten Änderung:** Das Minimum NIE fest einbauen. Einzahlung immer zuerst über Blizzard
 (API / "Einzahlen"), Formel nur als Rückfall; das Minimum aus Messungen erkennen (z. B. Einstellung, bei der die
@@ -66,7 +66,7 @@ Kupfer-Niveau).
 ### 1a. Gold und Realm-Name beim Ein-/Ausloggen (BELEGT im Spiel 26.11.2026, AHSentinel 0.65.406–0.65.410)
 - GetMoney() liefert beim Ausloggen ins Charakter-Menü und beim Beenden des Spiels **0** (auch bei PLAYER_LEAVING_WORLD), bei `/reload` den echten Wert.
   Beleg: Protokoll 26.11. 15:47 (je GOLD-LOGOUT + NACHTRAG isReloadingUi). Regel: eine 0 beim Ausloggen nie als Goldstand speichern.
-- GetRealmName() und GetNormalizedRealmName() liefern seit ~21.11.2026 dauerhaft "" (Nutzer im Spiel 26.11. 09:37, lange nach PLAYER_LOGIN).
+- GetRealmName und GetNormalizedRealmName liefern seit ~21.11.2026 dauerhaft "" (Nutzer im Spiel 26.11. 09:37, lange nach PLAYER_LOGIN).
   Bis 20.11. kam "CAMWOW EU4 Realm 6 PvP". Regel: Schlüssel je Figur nie allein vom Realm abhängig machen; gemerkten Realm nehmen, Doppel zusammenführen.
 
 ## 2. Die Verkaufs-Post (Rechnung) in Forever

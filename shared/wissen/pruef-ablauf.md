@@ -272,7 +272,7 @@ nach nackten Aufrufen alter globaler Spiel-Funktionen suchen (GetItemInfo, GetIt
 Weiche des Addons (RM.GetItemInfo, C_Item …) prüfen. Die Nachbildungen der Projekte bilden den Forever-Client nach: nur die Funktionen,
 die es dort gibt.
 
-- E-Regel 20.11.2026 13:44 (Nutzer): Bei jeder Abnahme Screenshots/Berichte auch auf Lesbarkeit prüfen (L1–L8 aus auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt). Fehlt eine dieser Prüfungen in der Testroutine eines Projekts: Befund.
+- E-Regel: Bei jeder Abnahme Screenshots/Berichte auch auf Lesbarkeit prüfen (L1–L8 aus auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt). Fehlt eine dieser Prüfungen in der Testroutine eines Projekts: Befund.
 
 - E-Regel 20.11.2026 14:05 (aus eigenem Fehler der Prüf-Sitzung): Aufträge zu Preisen/Kauf/Verkauf vor dem Eintragen prüfen, nicht danach.
   Am 20.11. wurden 13:25–13:55 Aufträge Stück für Stück aus dem Gespräch eingetragen; drei Prüfrunden fanden danach 19 Lücken (u. a.
@@ -295,7 +295,7 @@ die es dort gibt.
 - E-Regel 23.11.2026 10:42 (Fehler Supervisor, PS 0.9.76): Bei eigenen Nachläufen der Offline-Tests JEDE Lage (forever/era/retail/tbc …) bis zur
   Ergebniszeile lesen – nie mit head abschneiden. Eine Lage ohne Ergebniszeile/Bericht ist kein OK, sondern ein Befund ("kein Lauf"); Zahlen im
   Bericht des Projekts für diese Lage dann als falsch melden. (0.9.76 hatte ich TBC abgeschnitten und den falschen Wert "tbc 251/0" übersehen.)
-- E-Regel 23.11.2026 11:38 (Entscheid 11:36): Bei JEDER Version prüfen, ob announce/-Dateien gelöscht/umbenannt wurden
+- E-Regel 23.11.2026 11:38 (Regel): Bei JEDER Version prüfen, ob announce/-Dateien gelöscht/umbenannt wurden
   (git show --stat --diff-filter=DR <commit> -- announce/). Jede Löschung = Befund HOCH an das Projekt.
 - E-Regel 23.11.2026 15:36 (UP-422b): Daten-Repo-Dateien können als <Addon>.lua.gz liegen (Uploader 2.3.18). Jedes Werkzeug, das SavedVariables
   liest, nutzt sv_lesen bzw. gzip; bei fehlender .lua eines Rechners zuerst nach .lua.gz suchen, nie "Daten fehlen" melden ohne diesen Blick.
@@ -327,10 +327,10 @@ die es dort gibt.
   keine Code-Arbeit und KEINE zusätzliche Ingame-Prüfung dafür verlangen – nur als "Ausreisser, Bedienung möglich" vermerken; bewertet
   wird der nächste reguläre Lauf. Erst wenn der Wert in einem Lauf ohne Eingriff wiederkommt, ist es ein Befund.
 - (25.11.) Sandbox-/Livedaten-Prüfungen, die nur Anzahlen vor/nach vergleichen, auf Wege von AUSSEN prüfen (Empfang über Comm/Sync, Hintergrund-Jobs, Recorder): Code lesen, ob jeder Schreibweg während des Laufs gesperrt oder mit Herkunft gezählt ist. Ein Unterschied ist erst ein Leck, wenn die Quelle belegt ist (Befund LP-SB1).
-- (25.11.) CurseForge-Kommentare bei JEDER Prüfung einer CF-Version und täglich lesen (Seite comments, alle Seiten, Antworten aufklappen). Jeder Kommentar ohne passende Antwort zur aktuellen Version -> Antwort-Entwurf (am CHANGELOG belegt, nie mehr versprechen als belegt), posten (seit 25.11. 15:23 ohne Vorzeigen, Entscheid des Nutzers), im nachrichten-log eintragen, dem Nutzer danach melden (Entscheid Nutzer 25.11. 11:09: "die Leute erhalten immer eine Antwort").
+- (25.11.) CurseForge-Kommentare bei JEDER Prüfung einer CF-Version und täglich lesen (Seite comments, alle Seiten, Antworten aufklappen). Jeder Kommentar ohne passende Antwort zur aktuellen Version -> Antwort-Entwurf (am CHANGELOG belegt, nie mehr versprechen als belegt), posten (seit 25.11. 15:23 ohne Vorzeigen, Entscheid des Nutzers), im nachrichten-log eintragen, dem Nutzer danach melden (Regel).
 
 - E (26.11.2026, Nutzer fand rote Workflow-Mails 06:24–16:46): Eine Prüfung einzelner Zips reicht nicht. Nach JEDER Annahme einer Version den letzten Lauf des Workflows "Addon-Prüfung" ansehen (`gh run list --workflow "Addon-Prüfung" -L 3`); ist er rot: Ursache aus dem Log (`gh run view <id> --log | grep '**FEHLER'`) sofort dem zuständigen Projekt als HOCH auftragen. Alte Zips in download/ (Version niedriger als veröffentlicht) machen jeden Lauf rot.
-- E 27.11.2026 (ST1 Spieler-Texte, Entscheide des Nutzers 08:27–09:23): Bei JEDER Version ohne Testmodus prüfen (Nachbau wie in der
+- E 27.11.2026 (ST1 Spieler-Texte, Regel): Bei JEDER Version ohne Testmodus prüfen (Nachbau wie in der
   Analyse berichte/Supervisor/2026-11-27-0831: addon-check/ladetest.py-Mock, Chat getrennt, Zeitgeber ausgeführt): genau 1 Einlog-Zeile mit Version, keine Technik;
   Fehler im Chat höchstens 1 Zeile ohne Datei/Zeile; Messwerte (ms/KB/Bilder/Takt/Speicher) nur im Protokoll; Tipps nur einmal;
   Entwicklungs-Schalter nur im Abschnitt "Mithelfen" mit verständlichem Text. NICHT beanstanden: Befehle/Hilfe, Gegenstands-Tooltips,

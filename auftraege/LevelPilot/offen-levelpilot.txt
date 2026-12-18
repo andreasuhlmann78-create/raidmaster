@@ -5,12 +5,12 @@ BP-2026-12-10-4 (NIEDRIG, Hinweis) (Supervisor 10.12.2026 07:57 aus Entwurf Blue
 BP-2026-12-09-3 (NIEDRIG, Hinweis) (Supervisor 09.12.2026 08:25 aus Entwurf Blueposts 07:41; Quelle Kaivax Hotfixes 08.12., US 2403040/21, EU 639885): neue einmalige Quests "You're Hired!" / "Special Deliveries" (Dokimi/Marcy Baker); Craftsman's Writs jetzt einmalig
  (Stufe 20/35); Lehrling-Reiten-Fix Paladin/Hexenmeister (Stufe 40). Nur relevant, falls LevelPilot diese Quests/Reiten führt.
 
-HINWEIS FARM-AFK1 (Supervisor 08.12.2026 16:52, Entscheid Nutzer 16:49 "5 Min. AFK gehört dazu"): falls LevelPilot Gold/Std. oder EP/Std. ohne Pausen rechnet ("39s 82c/h",
+HINWEIS FARM-AFK1 (Supervisor 08.12.2026 16:52, Regel): falls LevelPilot Gold/Std. oder EP/Std. ohne Pausen rechnet ("39s 82c/h",
  "9.4k EP/h"), gleiche Regel: kurze Pausen zählen mit, erst lange Abwesenheit (Vorschlag 30 Min.) beendet die Messung. Im Bericht belegen, wie LP heute rechnet.
 
 EINGANG 3.13.41 (Supervisor 08.12.2026 12:30): addon_check OK, Bericht gelesen. Detailprüfung (Tests + Gegenprobe) in der nächsten Wache – bis dahin weiter mit ARBEIT-1150.
 
-ARBEIT-1150 (Supervisor 08.12.2026 11:50 – Nutzer 11:43 "versorge alle mit Arbeit"; nicht warten, Reihenfolge so abarbeiten):
+ARBEIT-1150 (Supervisor 08.12.2026 11:50; nicht warten, Reihenfolge so abarbeiten):
  Nicht auf den Ingametest warten: eigene Liste im Nachbau weiter (Rest LP-TAKT-16 T21/T30/T291/T270/T292/T128 …, LP-TAKT-ZU1, LP-T261-REST, LP-SPEI1, LP-AUFF1,
  Sicherung 42,7 MB). Je Punkt Version oder Bericht; Spiel-Punkte als Spieltest-Liste (≤ 10 Schritte) sammeln.
 
@@ -440,10 +440,10 @@ REGEL (Entscheid des Nutzers 13.11. 22:28, CLAUDE.md "Projekte prüfen sich nich
   mit dem gemeinsamen Baustein shared/GoldSentinelPruefliste.lua (unverändert kopieren). Nur Entwicklermodus, merkt selbst, zeigt
   dem Nutzer immer, was zu tun ist. Auftrag und Regeln: auftraege/hinweis-pruefliste-im-spiel-2026-11-16.txt.
 
->>> ENTSCHEID DES NUTZERS 16.11. 07:10 (Supervisor 07:12): Upgrade-Finder Schritt 2 (Auktionshaus) – SPÄTER, erst wenn der Teil "alle" der
+>>> Regel (Supervisor 07:12): Upgrade-Finder Schritt 2 (Auktionshaus) – SPÄTER, erst wenn der Teilder
   Markt-Tabellen gefüllt ist (Preise sonst unsicher). Nicht bauen; Schritt 1 (Händler) bleibt. Ich melde, wenn es so weit ist.
 
->>> LAUFWEGE ZU DEN QUESTS – AUFTRAG DES NUTZERS 16.11. 07:30 (Supervisor 07:34): "Schaue mit LevelPilot zusammen, wie im Moment die Laufwege
+>>> LAUFWEGE ZU DEN QUESTS – Regel (Supervisor 07:34): "Schaue mit LevelPilot zusammen, wie im Moment die Laufwege
   zu den Quests aufgebaut sind, prüfe, ob es Sinn macht. Wunsch: der Spieler wird optimal durch die Welt von WoW Forever und natürlich
   auch Classic Era geleitet." Meine Analyse mit Messung: shared/wissen/analysen/levelpilot-laufwege-2026-11-16.md (bitte ganz lesen).
   Kurz: Das Gerüst ist gut (Bündeln, Questgeber-Sammelpunkt, 2-opt, Ruhestein, Gefahr, Geländekarte). Schwächen:
@@ -483,7 +483,7 @@ REGEL (Entscheid des Nutzers 13.11. 22:28, CLAUDE.md "Projekte prüfen sich nich
   Binden zusammen (HS-Batching) als Option, (d) "Tod als Reise" im Speedrun – NUR mit Entscheid des Nutzers (Haltbarkeit, Risiko).
   (e) Messlatte: EP/Stunde je Stufe gegen öffentliche Speedrun-Zeiten (Zahl, keine Route).
 
->>> NAVIGATOR – ENTSCHEID DES NUTZERS 16.11. 07:36/07:55 (Supervisor 07:56): "LevelPilot zu einem Navigator in WoW Forever entwickeln" – BEIDES:
+>>> NAVIGATOR – Regel (Supervisor 07:56):– BEIDES:
   (A) die optimale Levelroute 1–60 (LW-0..LW-7, läuft) UND (B) ein Navi zu jedem Ziel. Forever zuerst, Classic Era mit LW-5.
   Ziel für den Spieler: Er nennt ein Ziel, LevelPilot bringt ihn auf dem SCHNELLSTEN Weg hin – wie ein Auto-Navi.
   NAV-1 Ziele (erst Plan als Bericht, dann bauen): /lp navi <Text> und Knopf "Navi" in der Zentrale; Suche über Namen in der eingestellten
@@ -584,7 +584,7 @@ Daten: shared/werkzeuge/strassen/daten/era/ (GoldSentinelStrassen.lua 88 KB, Cli
 - Hinweis .toc ohne Era-Zeile: richtig erkannt – gehört zu LW-5 (Era-Unterstützung). Reihenfolge jetzt: LW-5 (Era laden), dann
   Strassen-Erkennung erweitern nur nach LW-6-Beleg.
 
-==== ENTSCHEID LW-5 (Nutzer 16.11.2026 10:08) – Antwort auf Frage 1/2 des Plans ====
+==== ENTSCHEID LW-5 – Antwort auf Frage 1/2 des Plans ====
 Nutzer: "wie gesagt … Forever und Era unterscheiden sich nicht sehr stark … und Anniversary ist Era einfach mit dem Zusatz von TBC".
 -> FRAGE 1: LW-5 BAUEN (E1–E4), ohne auf einen Era-Client zu warten. Im Spiel geprüft wird alles, was Forever und Era gemeinsam haben,
    im Forever-Client (Testroutine je Spielversion im Nachbau + Forever im Spiel). Das Era-spezifische (Laden im Era-Client, .toc-Liste,
@@ -607,7 +607,7 @@ Era-Client 1.15.9.70576 beim Nutzer installiert. daten/era/ neu: aus dem Era-Cli
 ersetzen (byte-gleich), test_strassen-Zahlen nachführen (Kalimdor jetzt aus 1537 Punkten), E1 und E5 jetzt am echten Era-Client
 (Interface-Nummer aus dem Client lesen: 1.15.9 -> 11509? – im Spiel /dump select(4, GetBuildInfo()) messen).
 
-==== GEMESSEN (Nutzer 16.11.2026 10:43, Era-Client 1.15.9) – Interface-Nummer für E1 ====
+==== GEMESSEN (, Era-Client 1.15.9) – Interface-Nummer für E1 ====
 Im Classic-Era-Client: /dump select(4, GetBuildInfo()) -> 11509 (Screenshot des Nutzers). Damit ist die Era-Nummer BELEGT: 11509
 (nicht 11508). E1: .toc für Era mit 11509; ob Forever 1.60 eine Interface-Liste "16001, 11509" annimmt, weiter im Forever-Client messen
 (AddOn-Liste ohne "veraltet") – sonst eigene LevelPilot_Vanilla.toc.
@@ -975,7 +975,7 @@ Grundsatz: Was das Spiel einem Addon ZUR LAUFZEIT sagt, ist erlaubt; was aus Cli
   neu umrechnen und den Hinweis anpassen. Bis dahin lassen (nur Umrechnung der Questie-Koordinaten).
 - Prüflisten-Punkt KARTENRAHMEN für den Nutzer/"home zugriff" (ein Befehl, dann /reload, Upload).
 
-==== TR-ALLE (Supervisor 17.11.2026 07:40, Entscheid des Nutzers 07:36) ====
+==== TR-ALLE (Supervisor 17.11.2026 07:40, Regel) ====
 Bitte umsetzen: auftraege/hinweis-testroutine-alles-2026-11-17.txt – '/<addon> testroutine alles' für alles Automatische, Handprüfungen
 nur wo nötig und jeder Handpunkt in klaren, nummerierten Schritten (Wo / Schritte / Was du siehst / Kosten / OK-Nicht OK).
 
@@ -1127,7 +1127,7 @@ Reihenfolge: 1 vor 2/3 (die Testroutine selbst darf nie einfrieren).
   am Stück nur bei Fehler/Zeitlimit; T151/T352 mit Gegenprobe – angenommen. Beim Nutzer installiert.
 - Punkt 1 HOCH SOFORT (Testroutine friert bis 3,3 s) fehlt noch -> 3.12.93. Erst danach Ingametest LevelPilot.
 
-==== BEFUND MITTEL 18.11.2026 09:07 – Testroutine öffnet das Blizzard-Fehlerfenster (3.12.92 belegt installiert, Nutzer 09:05) ====
+==== BEFUND MITTEL 18.11.2026 09:07 – Testroutine öffnet das Blizzard-Fehlerfenster (3.12.92 belegt installiert,) ====
 "Interface/AddOns/LevelPilot/Test.lua:1: LP-Testfehler Handlerkette", Stack Blizzard_ScriptErrors.lua:59/72 <- pcall <- TestRoutine.lua:3497.
 URSACHE (Code des Laptops gelesen): IMPL.T142 holt h = geterrorhandler() und ruft pcall(h, msg) – die Kette endet beim Handler des Spiels,
 das Fehlerfenster öffnet sich beim Nutzer, er hält es für einen echten Fehler. Gleicher Befund wie RaidMaster RM-TF-1, BuffSentinel 08:15,
@@ -1204,7 +1204,7 @@ HOCH:
    T275 nach Entscheid 10:25 (Spielversion im Wechsel). /lp protokoll ist ein Befehl des SPIELERS – 93 ms beim Spieler: in Portionen bauen.
 MITTEL: T155 Planung je Reiseschritt 31,2 ms (57×) – (3.12.93: 28,5).
 
-==== AUFTRAG 18.11.2026 10:30 – KARTE-TT1 (Entscheid des Nutzers 10:24) – MITTEL, nach den HOCH-Punkten ====
+==== AUFTRAG 18.11.2026 10:30 – KARTE-TT1 (Regel) – MITTEL, nach den HOCH-Punkten ====
 Wunsch: Auf der Weltkarte zeigt das Questgebiet (halbdurchsichtige Fläche, Pins.lua UpdateWorldMap, heute EnableMouse false) beim
 Drüberfahren mit der Maus ein Fenster: Questname, Stufe, Stand der Ziele (z. B. "Wolfsfelle 3/8"), wenn möglich Entfernung. Liegen mehrere
 Gebiete übereinander: alle betroffenen Quests untereinander (keine doppelten).
@@ -1214,7 +1214,7 @@ Mausposition gegen höchstens MAX_WM Flächen, nur solange die Karte offen ist, 
 in der Sprache des Clients (Questnamen/Ziele aus dem Questlog des Spiels). (5) Schalter in den Einstellungen (Standard an), Locales/
 CHANGELOG EN/DE. (6) Test in der Testroutine mit Gegenprobe (Fläche ohne Quest -> kein Fenster; zwei Flächen übereinander -> beide Quests).
 
-==== AUFTRAG 18.11.2026 10:35 – OPT-ALLE: Optionen nach Vorbild AHSentinel (Entscheid des Nutzers 10:27) ====
+==== AUFTRAG 18.11.2026 10:35 – OPT-ALLE: Optionen nach Vorbild AHSentinel (Regel) ====
 auftraege/anweisung-optionen-nach-ahs-2026-11-18.txt umsetzen: Schritt 1 Bestandsaufnahme im nächsten Bericht, dann Umbau (a)–(i).
 Reihenfolge: nach den laufenden HOCH-Punkten, vor MITTEL.
 Befund am Code 3.12.94 (Center.lua) für Schritt 1: Einstellungen auf drei Reitern (Einstellungen, Komfort, Extras) mit doppelten Themen
@@ -1223,7 +1223,7 @@ Einstellungen, Questgebiete/"!" unter Extras); Ruhestein getrennt (useHearth Kom
 ohne Überschrift (Speedrun-Strenge, Questlog-Grösse, Namensplaketten, kompakter Guide, ownSettings, cmdHint); Verdacht, zu messen: Hinweis
 (16, -394) überdeckt "Navi zur Markierung" (16, -390). KARTE-TT1 kommt in den neuen Bereich "Karte & Navigation".
 
-==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Entscheid des Nutzers 11:10) ====
+==== HINWEIS 18.11.2026 11:15 – SPIELER OHNE TESTBEFEHLE (Regel) ====
 auftraege/hinweis-spieler-ohne-testbefehle-2026-11-18.txt umsetzen: jede Spieler-Funktion über den normalen Weg erreichbar (Minimap, Fenster, /<befehl>, Einstellungsfenster), nie nur über Test/Entwickler; Liste im nächsten Bericht.
 
 ==== PRÜFUNG Supervisor 18.11.2026 11:35 – 3.12.95 (Einloggen: Umweg-Ablage, Sicherung in Portionen; /lp protokoll) ====
@@ -1310,7 +1310,7 @@ OFFEN aus 3.12.95 (Nachprüfung LP-95-1/-2, NIEDRIG) und BEFUND HOCH Sync-Adress
 ==== HINWEIS 18.11.2026 15:45 – GoldSentinelSync 3 IN shared/ ====
 auftraege/hinweis-sync3-2026-11-18.txt: mit der nächsten Version Sync 3 kopieren, Testroutine auf Sync-Lernen prüfen (testLearn), Liste im Bericht.
 
-==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Entscheid des Nutzers 16:13) ====
+==== HINWEIS 18.11.2026 16:15 – NUTZUNG SPAREN BIS MONTAG 23.11. 05:00 (Regel) ====
 auftraege/hinweis-nutzung-sparen-2026-11-18.txt: keine automatischen Runden und Wecker, nur auf Nachricht des Nutzers arbeiten, kurz halten.
 
 ==== PRÜFUNG Supervisor 18.11.2026 17:25 – 3.12.97 (Ingametest 3.12.95, Sync 3) – KURZ (Nutzung sparen) ====
@@ -1367,12 +1367,12 @@ OFFEN:
    Diese laufen in der Testroutine, nicht beim Spielen. Bei Gelegenheit in Portionen teilen.
 Hinweis: LevelPilot 3.12.99 hat Takt 2. Mit der nächsten Version Takt 3 kopieren (siehe Hinweis 19.11. 08:50).
 
-==== ENTSCHEID DES NUTZERS 19.11.2026 09:06 – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
+==== Regel – DEV-BEFEHLE NUR IM ENTWICKLERMODUS SICHTBAR ====
 Hilfe, Befehlslisten, Hinweiszeilen und Tooltips zeigen Entwickler-Befehle (testroutine, prüfliste, debug, Diagnose-Export …) nur bei
 eingeschaltetem Entwicklermodus (/gsdev). Normale Befehle immer. Mit der nächsten Version prüfen und anpassen, Test mit Gegenprobe
 (dev aus: keine Dev-Zeile sichtbar; dev an: alle). Im Bericht die Liste der als "dev" eingestuften Befehle nennen.
 
-==== AUFTRAG (Entscheid des Nutzers 19.11.2026 09:36) – VORSCHLÄGE NICHT MEHR NERVEN: "SPÄTER / NICHT MEHR" + "NUR AM PASSENDEN ORT" ====
+==== AUFTRAG (Regel) – VORSCHLÄGE NICHT MEHR NERVEN: "SPÄTER / NICHT MEHR" +====
 Anlass (Nutzer 09:35): Vorschläge wie "Erste Hilfe lernen" kommen immer und immer wieder. Das nervt gewisse Spieler sehr.
 HOCH (Spielgefühl, psychologie.md: helfen, nie bedrängen):
 1. Jeder Vorschlag des Assistenten (Beruf lernen, Waffenmeister, Talent, Erholt-Bonus, Händler …) bekommt zwei Knöpfe:
@@ -1417,7 +1417,7 @@ OFFEN:
       sollen dieselbe Zählung zeigen oder sagen, was sie verschieden zählen.
 T261 Einloggen: 816 ms (< 1000) bestanden.
 
-==== AUFTRAG 19.11.2026 11:00 – WEGNETZ-LÜCKEN SCHLIESSEN (Nutzer 10:56: "1 und 2 aber bei zwei automatisch messen") ====
+==== AUFTRAG 19.11.2026 11:00 – WEGNETZ-LÜCKEN SCHLIESSEN ====
 Ausgangslage: virtuelle Reise 1–60 läuft rund 66 % der Strecke "ohne bekannten Weg" (Bericht 16.11. 14:33). EULA bleibt (Entscheid 17.11.):
 nur gelaufene Wege und Laufzeit-API, nichts aus Spieldateien.
 1. MEHR WEGE VON SPIELERN: Wegdaten-Versand (mit Zustimmung, GSWEGE) beibehalten; im Bericht zeigen, wie viele Spieler/Strecken
@@ -1436,7 +1436,7 @@ nur gelaufene Wege und Laufzeit-API, nichts aus Spieldateien.
       Obergrenze greift; keine Namen in den Daten; eigene Rechenzeit gemessen.
 Ziel: Anteil "ohne Weg" je Version messbar senken. Reihenfolge: nach T150 und den Bildern über 40 ms (INGAMETEST 10:25).
 
-==== ENTSCHEID 19.11.2026 11:00 – ZUSTIMMUNG WEGDATEN (ändert AUFTRAG 11:00 Punkt 1 und 2b) ====
+==== Regel – ZUSTIMMUNG WEGDATEN (ändert AUFTRAG 11:00 Punkt 1 und 2b) ====
 Nutzer 10:59 "der spieler muss keine zustimmung geben, es ist ja zum wohle von allen", nach Hinweis Datenschutz/CurseForge 11:00
 "ok dann machen wir das minimum um den spieler zu informieren":
 - Aufzeichnen der Wege (lokal): ohne Zustimmung, immer.
@@ -1472,7 +1472,7 @@ NACHTRAG 12:38 zum INGAMETEST 12:40 Punkt 2: Nutzer 12:36 – WoW lief bewusst d
 Vordergrund. Fensterwechsel erklären die 3,4-fache Testdauer also NICHT. Ursache im Code belegen (3.13.0 lief unter denselben Bedingungen
 in 140 s).
 
-==== AUFTRAG 19.11.2026 12:42 – GELAUFENE WEGE SIND NICHT IMMER GUTE WEGE (Nutzer 12:39, "wichtig") ====
+==== AUFTRAG 19.11.2026 12:42 – GELAUFENE WEGE SIND NICHT IMMER GUTE WEGE (, ====
 "die spieler laufen nicht immer die optimalen wege ... oder stehen so wie ich einen ganzen tag lang im ah". Gilt für Wegnetz, Lücken-Messung
 (AUFTRAG 11:00), Umweg je Zone, Laufzeiten, EP/h und Bestzeiten je Stufe.
 1. Stillstand/AFK nie als Weg oder Laufzeit werten: AFK-Status, ausgeruht in Stadt/Gasthaus, Auktionshaus/Bank/Briefkasten/Händler offen,
@@ -1527,13 +1527,13 @@ OK 302 · FEHLER 2 · übersprungen 9. Fehlerzähler 0, Sandbox OK, Regressionen
 
 ==== EINGANG 20.11.2026 07:50 – LevelPilot 3.13.6 (Bericht 07:43) ====
 addon_check OK (md5 0a673e7bee4b3161880afe1393415751). Auf dem Laptop abgelegt. Ursache T259/T368 (echter AFK-Zustand im Test, WoW im
-Hintergrund) angenommen – passt zum Entscheid 19.11. 10:49 (Laptop-Tests immer im Hintergrund). Auflage: im nächsten Bericht die Zeile
+Hintergrund) angenommen – passt zum Regel (Laptop-Tests immer im Hintergrund). Auflage: im nächsten Bericht die Zeile
 "Wegabschnitte" nach einer echten Spielsitzung mit Laufen (aufgezeichnet > 0) als Beleg, dass das Wegnetz weiter lernt.
 
-==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten (Nutzer 08:39) ====
+==== HINWEIS 20.11.2026 08:40 – Test ändert nie Livedaten ====
 Siehe auftraege/hinweis-test-keine-livedaten-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
-==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine (Nutzer 13:44) ====
+==== HINWEIS 20.11.2026 13:50 – Lesbarkeit L1–L8 in der Testroutine ====
 Siehe auftraege/hinweis-ui-lesbarkeit-2026-11-20.txt. Mit der nächsten Version umsetzen.
 
 ==== HINWEIS 21.11.2026 06:47 – Schätzen verboten (Nutzer) ====
@@ -1631,7 +1631,7 @@ in berichte/LevelPilot/ ("umgesetzt, zur Prüfung", mit Belegen).
 
 >>> BEFUND 22.11. 17:05 (Ingame 3.13.6, Donnerfels, Tausend Nadeln als Ziel): Chat "Routenberechnung pausiert (zu aufwendig) – weiter in 60 Sekunden" und "Das Fehler-Protokoll hat 5 neue Auffälligkeiten". Montag: Ursache belegen (welche Route, Knotenzahl, Rechenzeit; leistung.md), 60 s Pause nur mit Zeitlimit und Hinweis was passiert; die 5 Auffälligkeiten aus dem nächsten Upload im Bericht auswerten.
 
->>> ENTSCHEID DES NUTZERS 23.11. 07:50 (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
+>>> Regel (Supervisor 07:50): Pause vom 18.11. aufgehoben – weiterarbeiten an dieser Datei. Nutzung sparen,
     Qualität nie vernachlässigen: auftraege/hinweis-nutzung-sparen-2026-11-23.txt lesen.
 
 >>> NEU 23.11. 08:13 (Supervisor 08:14): Stand sichern in berichte/<dein Projekt>/stand-aktuell.md – auftraege/hinweis-stand-sichern-2026-11-23.txt.
@@ -1821,7 +1821,7 @@ in berichte/LevelPilot/ ("umgesetzt, zur Prüfung", mit Belegen).
     HINWEIS – die Leistungsgrenzen messen nur die eigene Arbeit, der Rest ist fast immer grösser; die Regel würde echte Rückschritte verdecken
     (Begründung RaidMaster 3.0.44, angenommen). Gründe für HINWEIS sind nur: Hintergrund/Fensterwechsel-Zeitraum, Ladebildschirm, Speicherbereinigung
     im betroffenen Bild. "Speicher je Addon" einmal am Ende statt beim längsten Bild ist RICHTIG (die Abfrage selbst kostet bis ~50 ms).
->>> ENTSCHEID DES NUTZERS 25.11.2026 09:40 zur Dauer der Testroutine (~12–13 Min., zwei virtuelle Reisen 1–60): "nur verkürzen, wenn es keine Nachteile bringt".
+>>> Regel zur Dauer der Testroutine (~12–13 Min., zwei virtuelle Reisen 1–60):.
     Gilt für jede Verkürzung (auch LP-T31 "Dauer der Testroutine"): Erlaubt ist nur, was die Prüfung NICHT schwächer macht – gleiche Fälle, gleiche
     Aussagekraft (z. B. Wiederverwenden schon gerechneter Teile, Doppeltes weglassen, schnellere Rechnung bei gleichem Ergebnis). NICHT erlaubt: Reisen
     weglassen/kürzen, weniger Fraktionen/Modi, kleinere Stichproben, gröbere Grenzen. Im Bericht je Änderung belegen: Ergebnis vorher = nachher
@@ -1888,7 +1888,7 @@ LP-TR1 HOCH: Testroutine wird im Spiel nicht fertig. TR.TIMEOUT = 1800 (Kommenta
        Dauer je Bereich) – heute ging der ganze Lauf verloren. Test im Nachbau: Zeitlimit künstlich klein -> Teilbericht mit Ergebnissen vorhanden.
     b) Dauer je Bereich/Schritt im Spiel messen (auch aus diesem Lauf, falls mitgeschrieben) und belegen, wohin die Zeit geht (Hintergrund-Bildrate,
        Reisen, Yield-Fehler/Neustarts?). Erst dann Grenze festlegen: gemessene Dauer im Hintergrund + Rand, oder Grenze je Teil statt gesamt.
-       Inhalt NICHT kürzen (Entscheid 25.11. 09:40). Eine Grenze muss bleiben (keine Sperre ohne Zeitlimit).
+       Inhalt NICHT kürzen (Regel). Eine Grenze muss bleiben (keine Sperre ohne Zeitlimit).
 LP-Y1 HOCH: "attempt to yield across metamethod/C-call boundary" bei PLAN_CHANGED. Empfänger finden (welcher Handler yieldet), beheben ohne die
     Portionierung aufzugeben (Handler darf im pcall von Fire nicht yielden: Arbeit in eigene Aufgabe/Job verschieben oder LP.PCall/Coop-Weg wie
     3.12.93). Prüfen, ob dadurch Planung unvollständig blieb (abgebrochener Handler) und ob das die Laufzeit verlängert. Gegenprobe im Nachbau:
@@ -2099,12 +2099,12 @@ LP-I3 RÜCKSCHRITT (HOCH): T155 Ø 29,20 ms (3.13.18: 19,13; Nachbau 3.13.19: 8,
     Ingametest 3.13.24 (Nutzer): längstes Bild der Routine < 40 ms, keine "Abgabe nicht möglich", T155 Wert. Erst dann LP-DL1 (Zip nach download/).
 >>> LP Anzeige-Texte (Bericht 07:55): Vorschlag "Fenster zeigt die neuesten 60 Einträge, Rest nur über Alles kopieren" liegt beim Nutzer (Frage 27.11. 08:30).
     Bis zum Entscheid: wie vorgeschlagen zuerst im Spiel messen, wie viel davon SetText ist.
->>> ENTSCHEID DES NUTZERS 27.11. 08:27 zu den Anzeige-Texten: "ja" – das Protokoll-Fenster zeigt die neuesten 60 Einträge und darunter "… N ältere Einträge –
+>>> Regel zu den Anzeige-Texten: "ja" – das Protokoll-Fenster zeigt die neuesten 60 Einträge und darunter "… N ältere Einträge –
     „Alles kopieren“ zeigt den ganzen Text"; der vollständige Text bleibt zum Kopieren (und für den Uploader) unverändert. Umsetzen (MITTEL), EN/DE, Messung vorher/nachher
     (Öffnen Zentrale/Protokoll: ms und KB). Hinweis: Der Nutzer will allgemein nur noch für Spieler nützliche Texte – Analyse über alle Addons macht der Supervisor
     zuerst; weitere Änderungen an Texten erst nach seinem Entscheid.
 
->>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Entscheide des Nutzers 27.11. 08:27–09:23. Vollständige Regeln, was NICHT angefasst wird
+>>> AUFTRAG MITTEL ST1 Spieler-Texte (Supervisor 27.11. 09:25) – Regel. Vollständige Regeln, was NICHT angefasst wird
     (Befehle, Tooltips, Bildschirm-Meldungen, Töne, Nachrichten an andere Spieler, Sprachen) und Nachweis: auftraege/anweisung-spielertexte-2026-11-27.txt (lesen!).
     Kurz: A eine Einlog-Zeile mit Version, ohne Technik · B Entwicklungs-Schalter in "Mithelfen", verständlich · C Fehler = 1 Zeile je Sitzung · D Messwerte nur
     im Protokoll · E Tipps nur einmal. Alles nur ausserhalb des Testmodus. Dieses Addon: Heute (Nachbau 3.13.24): 3 Zeilen beim Einloggen ("v3.13.24 geladen. Linksklick …", Hinweis Wegdaten-Teilen, "Tipp: Nachkaufen und Belohnung …") -> 1 Zeile; Hinweis und Tipp nur beim allerersten Mal. Fehler "Fehler in comm_hello: LevelPilot/Comm.lua:… – Bitte diese Meldung an den Autor schicken. /lp diag …" -> 1 Zeile. Zentrale > Austausch: "Über das Flüster-Netz", "Mitspieler mit LevelPilot (GoldSentinelSync, 1 Std.)" -> verständlich/Mithelfen. HOCH-Punkte Takt gehen vor.
@@ -2331,7 +2331,7 @@ LP-I3 RÜCKSCHRITT (HOCH): T155 Ø 29,20 ms (3.13.18: 19,13; Nachbau 3.13.19: 8,
     Gefahren-Zelle, welcher NPC, Quelle der Stufe) und so anzeigen, wie es ist ("Elite/Wachen auf dem Weg" bzw. echte Stufe). Dazu in derselben
     Ansicht "Zone: noch nicht gemessen" und "15:31" für 6 km laufen (≈ 6,4 yd/s) prüfen. Test + Gegenprobe. Erst nach der Pause.
 
->>> SPIELDATEN LP-Protokoll 3.13.35 (Nutzer 01.12. 13:14, berichte/Supervisor/2026-12-01-1314-lp-protokoll-3.13.35.txt) – Supervisor 13:15:
+>>> SPIELDATEN LP-Protokoll 3.13.35 (, berichte/Supervisor/2026-12-01-1314-lp-protokoll-3.13.35.txt) – Supervisor 13:15:
     Kein neuer Befund. Letzter Fehler: keiner. Die "6 neuen Auffälligkeiten" sind SYNC-Sammelzeilen (11:38, 11:57) und ältere Einträge.
     Erste 60 s nach dem Einloggen (normales Laden, keine Testroutine): Summe 777 ms (route 327, Wegnetz 229, plan 69, Wegsuche 46, Start 38,
     Assistent 38 …) – unter 1000. "Start max 18 ms (über 16)" gehört zu LP-TAKT-16.

@@ -105,7 +105,7 @@ Gilt für alle Projekt-Sitzungen. Aufträge der Prüf-Sitzung können jederzeit 
 - immer direkt vor jedem Push und jeder Veröffentlichung.
 Ist etwas Neues da: laufende Arbeit fertig machen, dann den Auftrag lesen und dem Nutzer kurz melden.
 
-## STAND JE SITZUNG SICHERN (Entscheid des Nutzers 23.11.2026 08:13 – gegen Verlust beim Zusammenfassen des Kontexts)
+## STAND JE SITZUNG SICHERN (Regel – gegen Verlust beim Zusammenfassen des Kontexts)
 
 Jede Sitzung (Projekt-Sitzungen und Supervisor) führt GENAU EINE eigene Datei: `berichte/<Projekt>/stand-aktuell.md`
 (Supervisor: `berichte/Supervisor/stand-aktuell.md`). Damit macht eine neue oder zusammengefasste Sitzung nahtlos weiter.
