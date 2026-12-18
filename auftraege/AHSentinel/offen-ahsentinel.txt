@@ -1,3 +1,11 @@
+AUFTRAG NUTZER 18.12. 06:31 (über Homezugriff, Supervisor 18.12. 06:32) – REIHENFOLGE BIS ZUM ABEND (Nutzer weg, PC aus):
+ "Wenn AHS fertig ist, bitte mit dem Programm weitermachen … zum Schluss weiter mit Masterplan."
+ Zuordnung Supervisor (wie frühere Entscheide "mit dem Programm weitermachen" = offene Punkte dieser Datei; Montagsprogramm ist seit 14.12. erledigt):
+  1) laufende Arbeit fertig (H136 usw.), 2) "das Programm" = alle offenen Punkte in dieser Datei in ihrer Reihenfolge, die ohne Upload/Nutzer gehen:
+     H122 (d) HOCH zuerst, dann H106 (neu entschieden 04:30–04:33), H128 (c) Rückbuchung + Lagerort-Regel (04:32), H134, H126 (a), übrige NIEDRIG,
+  3) zum Schluss Masterplan (auftraege/AHSentinel/masterplan-ahsentinel.txt) in dessen Reihenfolge.
+ Warten auf Upload/Nutzer: H130 Rest, Spieltest-Wiederholungen, AHledgerAPI speichern, DATEN-ARCHIV1 (neues privates Repo kommt). Interne Wecker weiter (Standard 17.12. 20:21).
+
 PRÜFUNG 0.65.874–0.65.875 (Supervisor 18.12. 06:16, Sicherheits-Wecker) – 874 (H122 (d) V1 eigene Rasten-Sperre weg + H135 (a)) ANGENOMMEN, 875 (V3 Messung + H135 (b))
  ANGENOMMEN MIT BEFUND H136 (NIEDRIG). H135 (a)+(b) erledigt (Code/CHANGELOG). Sn:PriceOK unberührt; Buy.lua, Seller.lua, Watcher.lua in beiden unverändert.
  Zip md5 874 ea6e0ce6 ✓, 875 3feda679 ✓ (= Berichte), je 122 Dateien ✓. addon_check 875 OK; 874 meldet nur "niedriger als 875" (Folge der Reihenfolge, kein Befund).

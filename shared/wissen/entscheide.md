@@ -9,6 +9,8 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 18.12.2026
 
+- 06:31 (über Homezugriff) AHS: "Wenn AHS fertig ist, bitte mit dem Programm weitermachen … zum Schluss weiter mit Masterplan" – Programm = offene Punkte in offen-ahsentinel.txt (H122 d zuerst), dann Masterplan. Nutzer bis abends weg.
+
 - 05:18 Forever-AH (Blizzard-API, dynamic-forever-eu Rulesets): "ich will, dass die Messungen stündlich wiederholt werden, und es muss abgeklärt werden, wie wir die Daten verwenden dürfen". Stündliche Abfrage auf dem Bot-Server (Discord-Projekt); Verwendung (Gilde, Addons, Discord) erst nach Klärung der Nutzungsrechte (Supervisor). Hinweis: Anfrage an Blizzard-Support bleibt laut 04.12. 20:25 ausgeschlossen; Forumsfrage nur mit Text-OK des Nutzers.
 
 - 05:19 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 14.12. 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS H122 (d) "Rasten als Kauf-Aufträge" zurückgezogen (Forever blockt Kauf ohne Tastendruck, wie 17.12. 20:21); frei nur V3 (Messung Rasten/Käufe/Gründe, ohne Kaufweg). V1 (PRESS_DEBOUNCE 0,3 -> 0,05 s, Kaufweg) und V2 (Text) WARTEN AUF NUTZER. Einzelheiten: offen-ahsentinel.txt oben.
