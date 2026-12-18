@@ -1,3 +1,16 @@
+AUFTRAG W4-FOREVER-WERKZEUG (HOCH für W4, Supervisor 18.12. 18.12. 04:58 – NUR Werkzeug, nur lesen; Anlass berichte/Homezugriff/2026-12-18-0455-forever-ah-schnittstelle-gefunden.txt)
+ Homezugriff hat die Forever-AH-Schnittstelle gefunden: Namespace dynamic-forever-eu, KEINE Realms, sondern RULESETS:
+  /data/wow/ruleset/index · /data/wow/ruleset/{id} · /data/wow/ruleset/{id}/auctions/ (Schrägstrich am Ende PFLICHT) · …/auctions/{houseId} · …/auctions/{houseId}/commodities.
+ Auftrag: RaidMasterBot/blizzard_alle.py um "--forever-ruleset" erweitern (gleiche Art wie forever_probe: Zugang nur über blizzard_api_check.credentials(), redact, nichts speichern,
+  nur Zahlen auf stdout, eine Antwort nach der anderen wegen Speicher):
+  a) ruleset/index (eu, optional us) – Code, Rulesets (id, name)   b) ruleset/<id>/auctions/ je Ruleset – Code, Haus-IDs, Namen, Fraktion
+  c) je Haus (einmal je Haus-ID, nicht je Ruleset doppelt): Auktionen und Commodities – Code, KB (gestreamt), Anzahl, Last-Modified
+  d) Hilfe zur EU-Zuordnung Satz -> Ruleset: je Haus Stückpreis-Median für Leinenstoff 2589, Wollstoff 2592, Kupfererz 2770 (nur Zahlen) – der Supervisor vergleicht mit dem
+     AHSentinel-Scan PvP Horde; dazu Gesamtzahl Auktionen je Haus (Vergleich: wowfah "EU PvP Horde" ~317'730 um 03:02 UTC)
+  e) Option --takt N: nach N Min. nur Last-Modified je Haus nochmals (If-Modified-Since erlaubt)   f) Felder einer Beispiel-Auktion (Schlüssel, ohne Werte von Spielern)
+ Tests ohne Netz (Mock-Antworten) in RaidMasterBot/tests/, Bot-Version erhöhen wie üblich, Bericht "umgesetzt, zur Prüfung". Nichts im Bot einbauen, nichts veröffentlichen.
+ Danach misst Homezugriff über den PC des Nutzers (Zugang wie abgesprochen). Bedingungen (Abschnitt 2(i), Weitergabe von Blizzard-Daten) klärt der Supervisor vor jedem Einbau.
+
 NACHTRAG SCAN-BITTE1 (Supervisor 11.12.2026 20:11): Dasselbe Mitglied nutzt noch AHSentinel 0.65.486 (Bild vom Nutzer 20:11; aktuell 0.65.638).
  In der Nachricht (Kanal + PM) bitte zusätzlich: freundlich auf die neue Version hinweisen (Download-Link aus #ahsentinel bzw. announce), weil alte Versionen
  geschätzte Preise (~) zeigen, die im AH nicht stehen, und weil seine Scans mit der neuen Version mehr nützen. Name weiterhin NIE ins Repo.
