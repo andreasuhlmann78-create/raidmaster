@@ -1,3 +1,5 @@
+PRÜFUNG SUPERVISOR 19.12. 01:00 – Bericht 2026-12-19-0054 (Inhalt 113, Lauf, Datenmenge): ANGENOMMEN, Summen nachgerechnet (212'455, 173'195, 55'307, 52'980, 14'633, 20'288 ✓). FOREVER-LAUF-KONTROLLE erledigt bis auf: morgen Ordner 2026-12-19 komplett zählen (Dateien, MB/Tag, Zahl der Stände = Ausfälle). Ergebnis an RM/Discord weitergegeben (FOREVER-PREIS1 Ergänzung).
+
 ZUSATZ FOREVER-LAUF-KONTROLLE (Supervisor 18.12. 23:31): zusätzlich nur lesend prüfen, ob der Runner-Benutzer des Jobs "stunde" den Ordner /opt/raidmaster/data/forever_ah lesen darf (ls -ld Pfad + Benutzer/Gruppe des Runner-Dienstes, kein Schreiben, kein Ändern von Rechten).
 
 AUFTRAG FOREVER-LAUF-KONTROLLE (Supervisor 18.12. 23:19, HOCH, nächster Lauf am PC, nur lesen):

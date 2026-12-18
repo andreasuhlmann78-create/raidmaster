@@ -1,3 +1,13 @@
+ERGÄNZUNG SUPERVISOR 19.12. 01:00 zu FOREVER-PREIS1 (aus Homezugriff 2026-12-19-0054-forever-inhalt-113.txt, alle Summen nachgerechnet ✓):
+- BELEGT: Blizzard liefert NICHT jede Stunde – Stand 22:02 GMT fiel aus (21:03 -> 23:02). Datenmenge ~0,5 MB je Stand (Verdacht ~12 MB/Tag, statt 47).
+- Absatz-Schätzung (Bedingung 9, ändert Plan Punkt 2): Restlaufzeit-Klassen gegen den TATSÄCHLICHEN Abstand der zwei Stände auswerten, nicht nur SHORT ausnehmen.
+  Gemessen 2 Std. Abstand: MEDIUM fast vollständig weg (Auktionen 40'674 von 40'787, Waren 32'692 von 32'824) = Ablauf, kein Verkauf. Regel: eine Klasse zählt nur,
+  wenn ihre Untergrenze der Restzeit > Abstand der Stände ist (Klassen-Grenzen im Nachschlagewerk belegen, nicht raten). Bei 2 Std. also nur LONG/VERY_LONG
+  (Auktionen 14'633, Waren 20'288 weg). Abbruch bleibt ununterscheidbar -> "Schätzung" bleibt im Kopf.
+- Lücken (ändert Plan "Lücke > 90 Min. zählt nicht"): ein Paar mit grösserem Abstand NICHT verwerfen, sondern über den echten Abstand je Stunde umrechnen (mit der
+  Klassen-Regel oben). Fehlt ein Stand ganz, zählt nur die Zeit ohne Paar als Lücke. Tagessumme hochrechnen nach abgedeckter Zeit; < 18 Std. abgedeckt = leer.
+- Tests mit Gegenprobe: Paar 1 Std. / 2 Std. Abstand mit MEDIUM-Ablauf; ausgefallener Stand.
+
 FREIGABE SUPERVISOR 18.12. 23:31 – FOREVER-PREIS1 PLAN (Bericht 2026-12-18-2323-forever-preis1-plan.txt): FREIGEGEBEN mit Bedingungen.
 Geprüft gegen: Blizzard-Bedingungen (30 Tage 2.18, Quellenangabe 2.13), Regel Bot-Code über Prüfzweig, Leistung (leistung.md), Zahlen Haus 113 (368'242 nachgerechnet).
 Entscheid offene Frage: Code für B) im PRIVATEN Repo goldsentinel-ahledger (Vorschlag RM angenommen), aber wie bei ahledger.yml: eigener Prüfzweig,
