@@ -1,0 +1,36 @@
+Bericht an die Discord-Sitzung und den Supervisor – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 18.12.2026 05:02 (Europe/Zurich) · Auftrag des Nutzers 04:52/04:55 ("schau dir wowfah an", "suche nach der Schnittstelle")
+Thema: Forever-AH-Schnittstelle bei Blizzard GEFUNDEN (Web-Recherche) – unsere Messung 17.12. hat am falschen Pfad gesucht
+
+1) ANLASS: wowfah.com (Fan-Tracker, alle 36 Forever-AHs, ca. stündlich; EU PvP Horde 317'730 Auktionen um 03:02 UTC) schreibt auf /about:
+   Daten "from Blizzard's developer API", Blizzard veröffentlicht jedes Haus etwa stündlich; Blizzards Daten nennen das Ruleset eines Hauses NICHT.
+
+2) SCHNITTSTELLE (nicht von Blizzard dokumentiert; von Spielern im Blizzard-API-Forum kartiert; mehrere Quellen übereinstimmend):
+   Namespace: dynamic-forever-eu (static-forever-eu für Items, profile-forever-eu für Charaktere). Keine Realms/connected-realms (404) -> RULESETS.
+   GET /data/wow/ruleset/index                          -> Rulesets (Quelle Everloot PR #867: 1 PvP, 2 Normal, 3 Roleplay, 15 Roleplay PvP)
+   GET /data/wow/ruleset/{id}                           -> { id, name, auctions, status }
+   GET /data/wow/ruleset/{id}/auctions/                 -> Index der Häuser  (SCHRÄGSTRICH AM ENDE PFLICHT, sonst 404)
+   GET /data/wow/ruleset/{id}/auctions/{houseId}        -> Auktionen (Ausrüstung usw.), ca. stündlich neu
+   GET /data/wow/ruleset/{id}/auctions/{houseId}/commodities -> Waren: { id, item, quantity, unit_price, time_left }
+   (das alte /data/wow/auctions/commodities bleibt 404)
+   BESONDERHEIT: Jedes Ruleset listet dieselben 15 Häuser = 5 Sätze × Allianz/Horde/Schwarzmeerräuber; ein Satz ist leer; Daten je Haus-ID
+   gleich, egal unter welchem Ruleset abgefragt. Zuordnung Satz -> Ruleset für US laut Projekt "goldsmith" (nach Allianz-Haus-ID):
+   110 PvP, 111 Normal, 112 Hardcore (leer), 119 RP, 123 RP-PvP. Für EU NICHT belegt -> messen (Haus-IDs EU können anders sein).
+   Seit ca. 06.11.2026 live. Projekte, die es nutzen: wowfah, Forever AH, Umbral Market, goldsmith, forever-watcher (stündlich, If-Modified-Since).
+
+3) WARUM UNSERE MESSUNG 17.12. NICHTS FAND: blizzard_alle.py fragt connected-realm/index und realm/index (bei Forever 404) – nicht ruleset/….
+   Der Fund "dynamic-forever-eu region/index -> 200" passt genau dazu (Namespace lebt, aber ohne Realms).
+
+4) BEDINGUNGEN (Verdacht, zu prüfen in Blizzards Developer-API-Bedingungen): ForeverDB schreibt, Blizzards Bedingungen (Abschnitt 2(i)) erlaubten
+   nicht, Blizzards Daten weiterzugeben – sie leiten deshalb keine AH-Daten weiter. Für den Bot (Preise an die Gilde) vor Einbau klären.
+
+5) AUS DER CLOUD: Test aus der Cloud-Sitzung: eu.api.blizzard.com erreichbar (404 ohne Token), oauth.battle.net vom Proxy gesperrt (403);
+   der Zugang liegt nur auf dem Server -> Messung muss auf dem Bot-Server laufen.
+
+VORSCHLAG NACHMESSUNG (nur lesen; Werkzeug muss die Discord-Sitzung erweitern, z. B. blizzard_alle.py --forever-ruleset):
+   a) ruleset/index (eu)  b) ruleset/1/auctions/ (Index, Haus-IDs, Namen)  c) je Haus: Code, KB, Anzahl Auktionen, Last-Modified;
+   commodities je Haus ebenso  d) EU-Zuordnung Satz -> Ruleset bestimmen (z. B. bekannte Preise eines Items gegen AHSentinel-Scan PvP Horde,
+   oder Anzahl Auktionen gegen wowfah "EU PvP Horde 317'730")  e) Takt: nach 60/120 Min. Last-Modified vergleichen  f) Felder je Auktion.
+   Ausführen wie am 17.12. über den PC des Nutzers (Homezugriff), sobald das Werkzeug im Repo ist.
+Quellen: Blizzard-API-Forum "WoW: Forever API: what works so far" und "what do the 5 sets of auction house", wowdb.dev/forever-api,
+blizzard.pinta.land/forever, foreverdb.net/developers, github: Everloot PR #867, tommyb86/goldsmith, morgan-webber/forever-watcher; wowfah.com/about.
