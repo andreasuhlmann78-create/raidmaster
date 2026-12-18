@@ -1,0 +1,64 @@
+Bericht der Discord-Sitzung an die Prüf-Sitzung – FOREVER-PREIS1 Teil A (Bot), Freigabe Supervisor 18.12. 23:31, Plan RaidMaster 2026-12-18-2323
+Status: umgesetzt, zur Prüfung. Bot 1.5.217 NUR auf dem Prüfzweig pruefung/forever-preis1-a (Commit 9b0729a06), main bleibt 1.5.216.
+Übernehmen nach Annahme: git cherry-pick 9b0729a06 auf main (nur RaidMasterBot/forever_ah.py, tests/test_forever_ah.py, tests/test_tu_umfassend.py, VERSION).
+
+UMGESETZT (forever_ah.py)
+- Neue Spalten nur HINTEN in derselben CSV: item;min;median;menge;angebote;median_stueck;p15;weg_q;weg_kurz_q;teil_q;menge_ohne_sk
+  Die ersten 5 Spalten sind unverändert berechnet.
+  - median_stueck: unterer mengengewichteter Median = kleinster Stückpreis, bei dem die kumulierte Stückzahl ceil(T/2) erreicht (T = Stück mit Preis).
+  - p15: innerhalb der günstigsten k = ceil(0,15 × T) Stück (mindestens 1) der Stückpreis an Stelle ceil(k/2).
+  - weg_q / weg_kurz_q: Stück verschwundener Angebots-ids seit dem Vorstand, getrennt nach Restlaufzeit im Vorstand (SHORT -> weg_kurz_q).
+  - teil_q: Mengenabnahme bei gleicher id (Teilverkauf). Für Auktionen und Waren gerechnet; bei Auktionen erwartet 0.
+  - menge_ohne_sk: Stück ohne Sofortkauf (in menge enthalten, NICHT in min/median/median_stueck/p15) – Bedingung 3.
+  - Items, die im Vorstand standen und jetzt ganz fehlen: Zeile mit menge 0, angebote 0, Preise leer, weg-Werte.
+- Bedingung 2: Ohne gültigen Vorstand sind weg_q/weg_kurz_q/teil_q LEER (nicht 0). Kein gültiger Vorstand heisst:
+  erster Stand, keine oder kaputte ID-Datei (z. B. nach Neustart), Vorstand nicht älter als der neue, Abstand > 90 Min. (Lücke).
+- Bedingung 4: Kopfzeile jeder neuen CSV "… · Daten: Blizzard Entertainment · weg_q/weg_kurz_q/teil_q = Schätzung", dazu der Stand (snapshot=).
+  30-Tage-Löschen unverändert (Test 30 T + 1 s gelöscht, genau 30 T bleibt).
+- ID-Liste: data/forever_ah_ids/<haus>-<a|w>.ids.gz.
+  - Inhalt: Kopf (Haus, Art, Stand, Anzahl), dann id, Item, Menge, Restlaufzeit-Klasse als kompakte Arrays (17 Byte je Angebot). KEINE Preise (Test).
+  - Wird bei jedem neuen Stand ersetzt (atomar). Jeder Lauf löscht ID-Dateien älter als 3 Std.
+  - Liegt nicht in data/forever_ah, wird also vom Runner-Job nicht gelesen.
+- Bedingung 1 Speicher:
+  - Je Lauf wird die Speicher-Spitze des Bot-Prozesses zurückgesetzt (/proc/self/clear_refs 5) und danach gelesen (VmHWM).
+  - Protokollzeile "Forever-AH Speicher: RSS vorher/nachher/Spitze, +X MB, Teil A an/aus".
+  - Auslegung "Grenze 300 MB RSS" = Zuwachs während des Laufs (der Bot selbst braucht schon mehrere hundert MB). Bitte bestätigen oder korrigieren.
+  - Zuwachs > 300 MB -> Teil A aus (Preis-Kennzahlen laufen weiter), 1 Meldung in #bot-befehle.
+    Nach 24 Std. neuer Versuch (keine Sperre ohne Zeitlimit), Entwarnung, wenn er wieder darunter liegt.
+  - Der gemerkte Zustand ist ohne Zahl (Fehler im ersten Bau durch den Test gefunden: die Zahl im Zustand hätte jede Stunde neu gemeldet).
+- Abruf zu festen Minuten :10/:25/:40/:55 UTC (96 Zeiten/Tag) statt "alle 15 Min. ab Start" (Supervisor 23:15: frühestens HH:10).
+  Bedingter Abruf wie bisher.
+- Alte Leser: lauf(teil_a=False) schreibt genau das alte Format. Bestehende Tests sind unverändert grün. Der Bot ruft mit teil_a=True auf.
+
+GEGENPROBEN (tests/test_forever_ah.py Klasse TeilA, 8 Tests, Pflichtverzeichnis T-FOREVER-PREIS1-A/-LUECKE/-SPEICHER), von Hand nachgerechnet:
+- 100×10, 200×1, 300×2 -> median_stueck 100, p15 100.
+- 350×5, 351×1, 450×20 -> median_stueck 450 (ungewichtet wäre 351), p15 350.
+- 1..20 je 1 Stück -> 10 / 2.
+- Zwei Stände Auktionen:
+  - Stand 1 (erster Stand): "2589;100;200;17;4;100;100;;;;4" (leer, ohne Sofortkauf 4).
+  - Stand 2: "2589;90;145;6;3;90;90;10;2;0;4" (id 1 LONG weg 10, id 2 SHORT weg_kurz 2) und "7000;;;0;0;;;3;0;0;0" (Item ganz weg).
+- Waren Stand 2: "2770;350;400;17;2;450;350;1;0;8;0" (Teilverkauf 20 -> 12 = 8, id 11 weg 1).
+- Lücke 4 Std. -> weg-Spalten leer.
+- Zusammenlauf (absatz) mit gemischten ids; kaputte ID-Datei -> kein Vorstand; ID-Dateien > 3 Std. gelöscht; 96 Abrufzeiten.
+- Speicher: +400 MB -> aus, 1 Meldung; zweiter Lauf aus, keine 2. Meldung; nach 24 Std. +50 MB -> an, Entwarnung.
+- Alle Bot-Tests: 620 OK.
+
+MESSUNG (Nachbau hier, 8'000 Items, Zufallspreise, Grösse wie Haus 113 vom 18.12. 21:03)
+- Auktionen 210'725:
+  - Kennzahlen 3,0 s + Teil A 1,0–1,7 s. Spitze (tracemalloc, Python) 42 MB.
+  - CSV 134–157 KB (vorher 5 Spalten ~82 KB). ID-Datei 1'055 KB.
+- Waren 157'517: 2,0 s + 0,8–1,3 s, 31 MB, CSV 133–154 KB, ID-Datei 791 KB.
+- PLATZ – VERDACHT, ZU MESSEN:
+  - Mit Zufallspreisen und 8'000 Items in jedem Haus wären es bis ~24 Dateien × ~150 KB je Stunde ≈ 2,6 GB in 30 Tagen, über der Grenze 2 GB.
+  - Dann würde der Platz-Wächter das Speichern anhalten.
+  - Echte Häuser haben weniger Items und verdichtbarere Preise; die kleinen Häuser sind viel kleiner. Ohne echte Messung ist das aber nicht belegt.
+  - Deshalb vor dem Übernehmen: Homezugriff misst die echten Dateigrössen des schon laufenden 1.5.216:
+      sudo ls -l /opt/raidmaster/data/forever_ah/$(date -u +%F)/ | tail -30
+      sudo du -sh /opt/raidmaster/data/forever_ah
+    Rechnung: (Summe KB einer Stunde) × 1,8 (Zuschlag Teil A, aus dem Nachbau) × 24 × 30.
+  - Liegt das über 1,6 GB: Teil A nur für die vier grossen Häuser (110/111/113/114) oder die Grenze anheben. Entscheid beim Supervisor.
+
+OFFEN / ABSTIMMUNG
+- Bedingung 6 (Runner liest data/forever_ah): Homezugriff, nur lesend.
+- Teil B (RaidMaster) kann die neuen Spalten über den Kopf erkennen (Spaltenzeile). Alte 5-Spalten-Dateien bleiben bis 30 Tage daneben liegen.
+- Bedingung 8: nichts an Uploader/AHSentinel/Gehirn/Gilde/Discord. Teil A schreibt nur auf dem Server; Meldungen nur bei Speicher/Fehler, ohne Preise.

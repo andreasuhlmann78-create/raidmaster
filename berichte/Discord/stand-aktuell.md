@@ -1,8 +1,11 @@
 # Stand Discord-Sitzung
 
-## Stand 18.12.2026 23:13 · Bot 1.5.216 auf main · Server 58 GB, 38 GB frei
+## Stand 18.12.2026 23:41 · Bot 1.5.216 auf main, 1.5.217 auf Prüfzweig pruefung/forever-preis1-a · Server 58 GB, 38 GB frei
 
 ## Gerade in Arbeit
+- FOREVER-PREIS1 Teil A (Freigabe Supervisor 18.12. 23:31) ist umgesetzt, zur Prüfung: 1.5.217 auf dem Prüfzweig (9b0729a06), NICHT main.
+  Neue Spalten hinten, ID-Liste ohne Preise, Speicher-Wächter, Abruf :10/:25/:40/:55. Bericht 2026-12-18-2341-forever-preis1-teil-a.txt.
+  Vor dem Übernehmen: echte Dateigrössen messen (Platz-Verdacht 2,6 GB bei Zufallsdaten). Teil B = RaidMaster (Job im privaten Repo).
 - FOREVER-STUENDLICH (1.5.214) läuft auf dem Server, VERSION 1.5.216 (Homezugriff 18.12. 22:07 UTC). Noch nicht angesehen:
   Protokoll "Forever-AH", Dateigrösse je Stand, Ordnergrösse. Befehle im Bericht 2026-12-18-2313 Punkt 4.
 - Forever-Zuordnung BELEGT: Haus 113 = EU PvP Horde (wowfah = Blizzard gleicher Stand 21:03, 11/12 genau). Takt stündlich HH:02–03 GMT.
@@ -18,7 +21,7 @@
   (Zugang zum Server: kennt der Nutzer – nicht im Repo; Messungen am Server macht zurzeit "Homezugriff")
 - Wecker: Diese Sitzung hat KEINE eigenen Wecker/geplanten Aufgaben (Nutzung sparen). Nichts neu zu stellen. (Betreuung "Discord und Zenial"
   gehört zum Projekt Online-Präsenz, nicht hierher.)
-- Nächster Handgriff: Ergebnis --inhalt 113 und FOREVER-STUENDLICH-Protokoll (über Homezugriff) auswerten, Bericht an den Supervisor.
+- Nächster Handgriff: Annahme Teil A -> cherry-pick 9b0729a06 auf main. Ergebnis --inhalt 113 und FOREVER-STUENDLICH-Protokoll (über Homezugriff) auswerten, Bericht an den Supervisor.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, git log --oneline -5 -- auftraege/Discord/, offen-discord.txt lesen.
@@ -42,4 +45,4 @@
 - Öffentliches Repo: keine Spielernamen, Server-Adresse, Tokens; AHledger-Abmachungen nur "Nutzung geklärt".
 - Verboten: #mc-dkp leeren, "Server zurücksetzen", Rolle Mitglied automatisch, config.json/uploader_config.json/daten_config.json/token.txt
   lesen oder ändern, Passwörter tippen.
-- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (612 OK auf main); Befehlsliste: tests/test_befehle_liste.py --schreiben.
+- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (612 OK auf main, 620 auf dem Prüfzweig); Befehlsliste: tests/test_befehle_liste.py --schreiben.
