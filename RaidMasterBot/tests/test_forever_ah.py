@@ -200,6 +200,21 @@ class Forever(unittest.TestCase):
                 if v is not None:
                     m.state.data[k] = v
 
+    def test_abgebrochener_download_zaehlt_als_fehler(self):
+        import http.client
+        orig = Resp.read
+
+        def kaputt(self_, n=-1):
+            raise http.client.IncompleteRead(b"", 100)
+        Resp.read = kaputt
+        try:
+            r = self.lauf()
+        finally:
+            Resp.read = orig
+        self.assertEqual(r["zustand"]["folge"]["113-a"], 1)
+        self.assertNotIn("113-a", r["zustand"]["lm"])           # nicht als gelesen gemerkt -> nächster Lauf holt nach
+        self.assertEqual(r["geschrieben"], 0)
+
     def test_kein_token(self):
         self.bac.token = lambda region, cid, sec: (None, 401)
         z = {}

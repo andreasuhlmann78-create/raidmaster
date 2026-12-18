@@ -1,10 +1,10 @@
 # Stand Discord-Sitzung
 
-## Stand 18.12.2026 05:40 · Bot 1.5.215 auf main (enthält 1.5.214 FOREVER-STUENDLICH) · Server 58 GB, 38 GB frei
+## Stand 18.12.2026 05:41 · Bot 1.5.216 auf main (FOREVER-STUENDLICH 1.5.214 + Werkzeug 1.5.215 + IncompleteRead 1.5.216) · Server 58 GB, 38 GB frei
 
 ## Gerade in Arbeit
 - FOREVER-STUENDLICH (Auftrag 18.12. 05:20): vom Supervisor angenommen, auf main (1.5.214). Der Bot holt es selbst (Update alle 30 Min.).
-  Danach messen lassen: Protokoll "Forever-AH", Dateigrösse je Stand, Ordnergrösse (Verdacht 1,4 GB/30 Tage). Mail-Weg: Frage an den Supervisor offen.
+  Danach messen lassen: Protokoll "Forever-AH", Dateigrösse je Stand, Ordnergrösse (Verdacht 1,4 GB/30 Tage). Mail-Weg: Supervisor 05:37 – #bot-befehle genügt.
 - Nutzer 05:36–05:38: Inhalt auswerten (Verkauf/Abbruch/Dauer, "was sonst wichtig ist") + Häuser über Blizzard + wowfah zuordnen.
   Werkzeug --inhalt 113 und --wowfah (Bot 1.5.215) ist umgesetzt, zur Prüfung. Übergabe 2026-12-18-0540-uebergabe-homezugriff-inhalt-zuordnung.txt.
   Belegt: Blizzard liefert KEIN verkauft/abgebrochen/Verkäufer/Einstellzeit, nur Schnappschüsse -> Ableitung über Angebots-ids.

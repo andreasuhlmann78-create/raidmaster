@@ -22,6 +22,7 @@ from __future__ import annotations
 
 import argparse
 import codecs
+import http.client
 import json
 import re
 import statistics
@@ -432,7 +433,7 @@ def stream_auswerten(url: str, headers: dict, timeout: int = 180) -> dict:
     with r:
         try:
             aus = auswerten(iter_eintraege(chunks()))
-        except (FormatFehler, OSError, TimeoutError) as e:
+        except (FormatFehler, OSError, TimeoutError, http.client.HTTPException) as e:
             aus, fehler = None, str(e)[:120]
         code, h = r.status, dict(r.headers)
     return {"code": code, "kb": size[0] // 1024, "h": h, "s": time.time() - t0, "aus": aus, "fehler": fehler}

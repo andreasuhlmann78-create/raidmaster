@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import asyncio
 import gzip
+import http.client
 import json
 import os
 import re
@@ -189,7 +190,7 @@ def abruf(tok: str, rid, haus, suffix: str, lm_alt: str) -> dict:
         try:
             n, stats = kennzahlen(ba.iter_eintraege(chunks()))
             fehler = None
-        except (ba.FormatFehler, OSError, TimeoutError) as e:
+        except (ba.FormatFehler, OSError, TimeoutError, http.client.HTTPException) as e:   # IncompleteRead ist kein OSError (Supervisor 05:37)
             n, stats, fehler = None, None, str(e)[:120]
         return {"code": r.status, "lm": lm, "neu": fehler is None, "n": n, "stats": stats, "kb": size[0] // 1024,
                 "s": time.time() - t0, "fehler": fehler}
