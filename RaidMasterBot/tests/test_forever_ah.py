@@ -223,5 +223,183 @@ class Forever(unittest.TestCase):
         self.assertEqual(z["folge"]["token"], 3)
 
 
+
+LM3 = "Fri, 18 Dec 2026 06:02:25 GMT"      # 1 Std. nach LM2
+LM9 = "Fri, 18 Dec 2026 09:02:25 GMT"      # Lücke 3 Std. nach LM3
+
+A1 = {"auctions": [
+    {"id": 1, "item": {"id": 2589}, "buyout": 1000, "quantity": 10, "time_left": "LONG"},       # 100/St.
+    {"id": 2, "item": {"id": 2589}, "buyout": 600, "quantity": 2, "time_left": "SHORT"},        # 300/St.
+    {"id": 3, "item": {"id": 2589}, "bid": 50, "quantity": 4, "time_left": "VERY_LONG"},        # ohne Sofortkauf
+    {"id": 4, "item": {"id": 2589}, "buyout": 200, "quantity": 1, "time_left": "MEDIUM"},       # 200/St.
+    {"id": 5, "item": {"id": 7000}, "buyout": 900, "quantity": 3, "time_left": "LONG"},         # 300/St., verschwindet ganz
+]}
+A2 = {"auctions": [   # id 1 weg (LONG -> weg_q 10), id 2 weg (SHORT -> weg_kurz_q 2), id 5 weg (Item 7000 ganz weg, weg_q 3), id 6 neu
+    {"id": 3, "item": {"id": 2589}, "bid": 50, "quantity": 4, "time_left": "LONG"},
+    {"id": 4, "item": {"id": 2589}, "buyout": 200, "quantity": 1, "time_left": "MEDIUM"},
+    {"id": 6, "item": {"id": 2589}, "buyout": 90, "quantity": 1, "time_left": "VERY_LONG"},
+]}
+W1 = {"auctions": [{"id": 9, "item": {"id": 2770}, "quantity": 20, "unit_price": 450, "time_left": "LONG"},
+                   {"id": 10, "item": {"id": 2770}, "quantity": 5, "unit_price": 350, "time_left": "LONG"},
+                   {"id": 11, "item": {"id": 2770}, "quantity": 1, "unit_price": 351, "time_left": "LONG"}]}
+W2 = {"auctions": [{"id": 9, "item": {"id": 2770}, "quantity": 12, "unit_price": 450, "time_left": "LONG"},   # Teilverkauf 8
+                   {"id": 10, "item": {"id": 2770}, "quantity": 5, "unit_price": 350, "time_left": "LONG"}]}  # id 11 weg (1)
+
+
+class TeilA(unittest.TestCase):
+    """T-FOREVER-PREIS1-A (Freigabe Supervisor 18.12. 23:31): neue Spalten hinten, Absatz-Schätzung, ID-Liste ohne Preise, Speicher-Wächter.
+    Nutzt den Nachbau von Forever (setUp/tearDown), ohne dessen Tests zu erben."""
+    @classmethod
+    def setUpClass(cls):
+        Forever.setUpClass.__func__(cls)
+
+    lauf = Forever.lauf
+    dateien = Forever.dateien
+
+    def setUp(self):
+        Forever.setUp(self)
+        global AUKT, WAREN
+        self._alt = (AUKT, WAREN)
+        AUKT, WAREN = A1, W1
+
+    def tearDown(self):
+        global AUKT, WAREN
+        AUKT, WAREN = self._alt
+        Forever.tearDown(self)
+
+    def stand(self, zustand, lm, a, w):
+        global AUKT, WAREN
+        AUKT, WAREN = a, w
+        self.lm["113"] = lm
+        return self.m.lauf(CID, SEC, zustand, self.dir, NOW, self.log.append, teil_a=True)
+
+    def zeilen(self, stempel, art):
+        p = os.path.join(self.dir, "data", "forever_ah", "2026-12-18", f"{stempel}-113-{art}.csv.gz")
+        with gzip.open(p, "rt", encoding="utf-8") as f:
+            return f.read().splitlines()
+
+    def test_median_stueck_p15_gegenprobe(self):
+        m = self.m
+        # 100×10, 200×1, 300×2: T=13 -> Stelle 7 -> 100; k=ceil(1,95)=2 -> Stelle 1 -> 100
+        self.assertEqual(m.median_stueck_p15([(100, 10), (300, 2), (200, 1)]), (100, 100))
+        # 350×5, 351×1, 450×20: T=26 -> Stelle 13 -> 450 (ungewichtet wäre es 351); k=ceil(3,9)=4 -> Stelle 2 -> 350
+        self.assertEqual(m.median_stueck_p15([(450, 20), (350, 5), (351, 1)]), (450, 350))
+        # 20 Einzelstücke 1..20: T=20 -> Stelle 10 -> 10; k=3 -> Stelle 2 -> 2
+        self.assertEqual(m.median_stueck_p15([(i, 1) for i in range(20, 0, -1)]), (10, 2))
+        self.assertEqual(m.median_stueck_p15([]), (None, None))
+
+    def test_absatz_gegenprobe(self):
+        m = self.m
+        v, j = m.IdListe(), m.IdListe()
+        for aid, it, q, tl in ((5, 1, 3, "LONG"), (1, 1, 10, "SHORT"), (7, 2, 20, "MEDIUM"), (9, 2, 4, "VERY_LONG")):
+            v.add(aid, it, q, tl)
+        for aid, it, q, tl in ((7, 2, 15, "MEDIUM"), (8, 2, 1, "LONG"), (9, 2, 4, "LONG")):
+            j.add(aid, it, q, tl)
+        self.assertEqual(m.absatz(v.sortiert(), j.sortiert()), ({1: 3}, {1: 10}, {2: 5}))
+
+    def test_T_FOREVER_PREIS1_A_ablauf(self):
+        r1 = self.stand({}, LM1, A1, W1)
+        z = self.zeilen("20261218T040222Z", "a")
+        self.assertIn("Daten: Blizzard Entertainment", z[0])
+        self.assertIn("Schätzung", z[0])
+        self.assertEqual(z[1], "item;min;median;menge;angebote;median_stueck;p15;weg_q;weg_kurz_q;teil_q;menge_ohne_sk")
+        # erster Stand: weg-Spalten LEER; ohne Sofortkauf (id 3, 4 St.) in menge, nicht in min/median (Bedingung 2 + 3)
+        self.assertEqual(z[2:], ["2589;100;200;17;4;100;100;;;;4", "7000;300;300;3;1;300;300;;;;0"])
+        # ID-Liste: keine Preise, nur id/Item/Menge/Klasse
+        ids_p = os.path.join(self.dir, "data", "forever_ah_ids", "113-a.ids.gz")
+        with gzip.open(ids_p, "rb") as f:
+            kopf = json.loads(f.readline())
+            rest = f.read()
+        self.assertEqual(kopf["n"], 5)
+        self.assertEqual(len(rest), 5 * sum(kopf["isz"]))
+        snap, ids = self.m.ids_lesen(os.path.join(self.dir, "data", "forever_ah_ids"), 113, "a")
+        self.assertEqual(list(ids.id), [1, 2, 3, 4, 5])
+        self.assertEqual(list(ids.q), [10, 2, 4, 1, 3])
+        for preis in (1000, 600, 200, 900):
+            self.assertNotIn(preis, list(ids.q) + list(ids.item))
+        # zweiter Stand 1 Std. später
+        self.stand(r1["zustand"], LM2, A2, W2)
+        z = self.zeilen("20261218T050225Z", "a")
+        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;10;2;0;4", "7000;;;0;0;;;3;0;0;0"])
+        w = self.zeilen("20261218T050225Z", "w")
+        self.assertEqual(w[2:], ["2770;350;400;17;2;450;350;1;0;8;0"])
+        self.assertIn("Teil A: Vorstand 20261218T040222Z, weg 13 St., weg_kurz 2 St., teil 0 St.", "\n".join(self.log))
+
+    def test_luecke_ergibt_leer(self):
+        r = self.stand({}, LM2, A1, W1)
+        self.stand(r["zustand"], LM9, A2, W2)        # 4 Std. später -> kein gültiger Vorstand
+        z = self.zeilen("20261218T090225Z", "a")
+        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;;;;4"])
+        self.assertIn("kein gültiger Vorstand", "\n".join(self.log))
+
+    def test_ids_alt_geloescht(self):
+        m = self.m
+        o = os.path.join(self.dir, "ids")
+        os.makedirs(o)
+        for n, alter in (("alt.ids.gz", m.IDS_MAX_ALTER + 1), ("neu.ids.gz", m.IDS_MAX_ALTER - 60)):
+            p = os.path.join(o, n)
+            open(p, "w").close()
+            t = NOW.timestamp() - alter
+            os.utime(p, (t, t))
+        self.assertEqual(m.ids_aufraeumen(o, NOW.timestamp()), 1)
+        self.assertEqual(os.listdir(o), ["neu.ids.gz"])
+
+    def test_kaputte_ids_datei(self):
+        o = os.path.join(self.dir, "data", "forever_ah_ids")
+        os.makedirs(o)
+        with gzip.open(os.path.join(o, "113-a.ids.gz"), "wb") as f:
+            f.write(b'{"v":1,"haus":"113","art":"a","snap":"20261218T040222Z","n":9,"isz":[8,8,8,1]}\nkurz')
+        self.assertEqual(self.m.ids_lesen(o, 113, "a"), (None, None))
+
+    def test_lauf_zeiten(self):
+        zs = self.m.LAUF_ZEITEN
+        self.assertEqual(len(zs), 96)
+        self.assertEqual({t.minute for t in zs}, {10, 25, 40, 55})
+        self.assertEqual(len(self.m.forever_loop.time), 96)
+
+    def test_speicher_waechter(self):
+        m = self.m
+        fz = sys.modules["frische_bot"]
+        msgs, rss = [], {"VmRSS": [800 * 1024, 820 * 1024], "VmHWM": 1200 * 1024}
+
+        async def melden(t):
+            msgs.append(t)
+
+        def rss_kb(feld):
+            return rss["VmHWM"] if feld == "VmHWM" else rss["VmRSS"].pop(0)
+        seen = []
+        orig_lauf = m.lauf
+
+        def lauf(*a):
+            seen.append(a[-1])
+            return orig_lauf(*a)
+        saved = (fz._melden, m.state.save, m.bac.credentials, m.BASE, m._rss_kb, m._spitze_zuruecksetzen, m.lauf)
+        fz._melden, m.state.save, m.bac.credentials, m.BASE = melden, (lambda: None), (lambda: (CID, SEC)), self.dir
+        m._rss_kb, m._spitze_zuruecksetzen, m.lauf = rss_kb, (lambda: True), lauf
+        alt_state = {k: m.state.data.pop(k, None) for k in ("forever_ah", "forever_ah_teil_a", "server_waechter")}
+        try:
+            asyncio.run(m.einmal())                                   # +400 MB -> aus + 1 Meldung
+            self.assertTrue(m.state.data["forever_ah_teil_a"].get("aus_seit"))
+            self.assertEqual(len(msgs), 1, msgs)
+            self.assertIn("+400 MB", msgs[0])
+            rss.update(VmRSS=[800 * 1024, 800 * 1024], VmHWM=810 * 1024)
+            asyncio.run(m.einmal())                                   # innerhalb 24 Std.: Teil A aus, keine 2. Meldung
+            self.assertEqual(seen, [True, False])
+            self.assertEqual(len(msgs), 1)
+            m.state.data["forever_ah_teil_a"]["aus_seit"] -= m.TEIL_A_PAUSE_S + 1
+            rss.update(VmRSS=[800 * 1024, 800 * 1024], VmHWM=850 * 1024)
+            asyncio.run(m.einmal())                                   # nach 24 Std. neuer Versuch, +50 MB -> wieder an, Entwarnung
+            self.assertEqual(seen, [True, False, True])
+            self.assertNotIn("aus_seit", m.state.data["forever_ah_teil_a"])
+            self.assertEqual(len(msgs), 2)
+            self.assertIn("wieder unter der Grenze", msgs[1])
+        finally:
+            fz._melden, m.state.save, m.bac.credentials, m.BASE, m._rss_kb, m._spitze_zuruecksetzen, m.lauf = saved
+            for k, v in alt_state.items():
+                m.state.data.pop(k, None)
+                if v is not None:
+                    m.state.data[k] = v
+
+
 if __name__ == "__main__":
     unittest.main()
