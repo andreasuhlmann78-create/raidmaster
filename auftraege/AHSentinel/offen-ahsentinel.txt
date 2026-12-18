@@ -1,3 +1,26 @@
+PRÜFUNG 0.65.874–0.65.875 (Supervisor 18.12. 06:16, Sicherheits-Wecker) – 874 (H122 (d) V1 eigene Rasten-Sperre weg + H135 (a)) ANGENOMMEN, 875 (V3 Messung + H135 (b))
+ ANGENOMMEN MIT BEFUND H136 (NIEDRIG). H135 (a)+(b) erledigt (Code/CHANGELOG). Sn:PriceOK unberührt; Buy.lua, Seller.lua, Watcher.lua in beiden unverändert.
+ Zip md5 874 ea6e0ce6 ✓, 875 3feda679 ✓ (= Berichte), je 122 Dateien ✓. addon_check 875 OK; 874 meldet nur "niedriger als 875" (Folge der Reihenfolge, kein Befund).
+ Lua-Syntax (lupa) Sniper/Books/TestRoutine 874+875 ✓. Sniper.lua und Books.lua 875 = Code-Repo origin/main ✓.
+ Datei-Abgleich (diff -rq) = Berichte ✓: 873->874 Sniper, TestRoutine, AHAnalyzerPro (Version), toc, CHANGELOG EN/DE; 874->875 Sniper, Books, AHAnalyzerPro, toc, CHANGELOG EN/DE.
+ 874 KAUFWEG GEÄNDERT – gedeckt durch Entscheid des Nutzers 18.12. ~05:15 direkt an AHS ("Ja, Sperre weg"; belegt in berichte/AHSentinel/stand-aktuell.md und Bericht 0540).
+  Der Entscheid fehlt noch in shared/wissen/entscheide.md -> Haupt-Supervisor überträgt ihn (V1 damit vom Nutzer entschieden; V2 Text bleibt offen, nicht gebaut).
+  Gelesen Sniper.lua 45–49, 4825–4838: PRESS_DEBOUNCE = 0, Sperre nur noch bei deb > 0 -> nur Bestätigen 0,05 s. Doppelkauf-Schutz bleibt synchron im selben Aufruf:
+  Ware: Buy setzt pending (waiting) -> nächste Raste "Kauf offen"; inFlight -> "Kauf läuft"; Einzelangebot: ItemGate (ein Einzelkauf offen); Server bereit (A:QueryReady).
+  Test T269 Soll "1/0" -> "1/1" folgt genau dem Entscheid ✓. Kleinigkeit: Kommentar 4826 nennt noch "Reservieren/Kauf-Start 0,3 s" (mit nächster Version richtigstellen).
+ 875 gelesen: Sn:RastenBuyText (4685–4692) nur in den zwei Diag-Zeilen SNIPER-KAUF/SNIPER-RASTEN ✓, n = m + k gilt (Summe über alle Gründe) ✓.
+  Books 1698–1729: db.repairH128cNo[Figur] = time() nach Suche ohne Fund, danach Rücksprung ✓; Buchung liegt im festen Fenster 17.12. 19:47–19:49 -> kann später nicht neu
+  entstehen, Merker sicher ✓; debugprofilestop/t0 abgesichert, Diag einmal je Figur mit Zeilen und ms ✓.
+ H136 (NIEDRIG – Supervisor 06:16, im Code belegt): "Käufe m" zählt Kauf-SCHRITTE, nicht Käufe. Sniper.lua 4855 Bestätigen = "bestätigt", 4950 Kauf-Start = "gesendet";
+  ein Warenkauf ohne Vorab-Reservierung braucht ZWEI Rasten (StartCommoditiesPurchase -> pending, dann Confirm) und zählt so als "Käufe 2". Test s875 prüft nur einen
+  Einzelkauf (1 Raste = 1 Kauf) und sieht das nicht. Auftrag mit der nächsten Version (nur Messung, kein Kaufweg): Wort ändern in "Kauf-Schritte m (gestartet a, bestätigt b),
+  ohne Kauf k" ODER echte Käufe zählen (Einzel "gesendet" + Ware "bestätigt", Waren-Start getrennt als "reserviert"); n = Summe muss weiter aufgehen. Test: Nachbau Ware 2 Rasten
+  (Start + Bestätigen) -> Zeile nennt 1 Kauf bzw. "gestartet 1, bestätigt 1"; Gegenprobe 875 zeigt "Käufe 2". CHANGELOG-Satz 875 "nennt Käufe" dann mit berichtigen.
+ Spieler-Notizen 874/875 EN/DE kurz, sinngleich, ohne Nummern/Namen ✓ (874 "jede Raste kauft": bei Waren genau genommen Start + Bestätigen – für Beta-Notiz hinnehmbar).
+ Spieltest: 874/875 eingetragen. Keine neuen Spieltest-Berichte, keine neuen CurseForge-Meldungen-Dateien seit 05:19. Keine FRAGE AN SUPERVISOR (H106-Rückfragen gehen an den
+ Nutzer), kein RELEASE-KANDIDAT (CurseForge = 0.65.717) -> keine Spieler-Antworten. AHS still: nein (letzter Commit 06:12).
+ Reihenfolge für AHS: H106 (nach Antwort des Nutzers), H130 Rest, H131, H136 mit der nächsten Version.
+
 PRÜFUNG 0.65.872–0.65.873 (Supervisor 18.12. 05:19, Sicherheits-Wecker) – 872 (H128 (c) Rückbuchung 4 Leinengürtel + Lagerort) ANGENOMMEN, 873 (H134 GetItemCount-Rückfall)
  ANGENOMMEN MIT BEFUND H135 (NIEDRIG). H128 (c) und H134 erledigt (Code); H133-Berichtigung im CHANGELOG 872 erledigt. Kaufweg unverändert, Sn:PriceOK unberührt.
  Zip md5 872 fca7bea7 ✓, 873 2f1a9423 ✓ (= Berichte), je 122 Dateien ✓. addon_check 872/873 OK, Lua-Syntax jetzt mit lupa geprüft ✓. Books.lua/Sniper.lua 872 = Code-Repo ✓.

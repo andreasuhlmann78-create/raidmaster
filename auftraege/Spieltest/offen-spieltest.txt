@@ -23,6 +23,12 @@ ANTWORT RUNDE 8 (Supervisor 17.12. 18:45, Wecker) – Bericht 2026-12-17-1828 (0
  B3: Knopf "Höchstens" schaltet absichtlich weiter (5g/10g/20g/50g/1g) – Fehler der Liste, kein Befund. A9: Warnung Max kommt erst bei der 2. Raste – nächstes Mal 2× drehen.
  B5, C5, C6 bleiben für die nächste Runde.
 
+NEU ZU TESTEN (Runde 11, Supervisor 18.12. 06:16): 0.65.874–0.65.875 angenommen:
+ 874 Sniper (Entscheid Nutzer "Sperre weg"): 3 Rasten in normalem Tempo bei bereitem Server -> jede Raste wirkt (keine "gedrosselt"); Ware: Start + Bestätigen je 1 Raste,
+  nie zwei Käufe aus EINER Raste (Gold vor/nach und Chat notieren). Wenn möglich mit einer zweiten Maus mit frei laufendem Rad: zählt eine Raste mehrfach? notieren.
+ 875 nur Diagnose: Upload-Zeilen SNIPER-KAUF/SNIPER-RASTEN tragen "Käufe m, ohne Kauf k" (Summe = Rasten). Bekannt (H136): bei Waren zählt "Käufe" Start und Bestätigen getrennt.
+  Login: Diag BUCHHALTUNG "H128 c: … nicht mehr suchen" höchstens einmal je Figur, beim zweiten /reload nicht mehr.
+
 NEU ZU TESTEN (Runde 11, Supervisor 18.12. 05:19): 0.65.872–0.65.873 angenommen:
  872 Buchhaltung: nach dem Update im Protokoll Zeile "Fehlbestand zurückgebucht (Entscheid Nutzer 18.12., H128 c)" mit 4 Stück, Lagerort Bank, Posten 18 -> 22;
   /ahs fehlbestand h128 zeigt "Rückbuchung ist gebucht" (oder "schon durch den Lager-Abgleich zurückgenommen"). NICHT "h128 zurück" eingeben (nur bei Fehler).
