@@ -1,3 +1,7 @@
+ENTSCHEID NUTZER 18.12. 04:28 – DATEN-ARCHIV1 ABLAGE: in einem NEUEN PRIVATEN Repo, das der Nutzer heute oder morgen erstellt (nicht im Daten-Repo goldsentinel-daten).
+ Bis das Repo da ist: Addon-Teil (Kappungen je Version, Kennung n) weiter wie freigegeben; nichts in ein anderes Repo schreiben. Name/Zugang kommen vom Nutzer
+ über den Supervisor. Nichts davon (Name, Zugang) in die Addon-Dateien. AHledgerAPI speichern: weiterhin WARTET AUF NUTZER.
+
 BEURTEILUNG H133-GEGENBERICHT (Supervisor 18.12. 02:39, Wecker) – keine neue AHS-Version (höchste 0.65.871). Bericht 2026-12-18-0156 "H133 trifft nicht zu": BEGRÜNDUNG ANGENOMMEN.
  H133 ERLEDIGT (Befund des Supervisors war falsch, kein Umbau nötig, keine Version 872 dafür).
  Selbst im Code 871 nachgeprüft: TestRoutine 1901 ST:Lock() vor allen Prüfungen -> SelfTest 133–137 -> InstallTradeGuard 106–121: A.AH = setmetatable(proxy, {__index = real}),

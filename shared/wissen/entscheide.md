@@ -7,6 +7,10 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 18.12.2026
+
+- 04:28 DATEN-ARCHIV1: Ablage in einem neuen privaten Repo, das der Nutzer heute oder morgen erstellt (nicht im Daten-Repo).
+
 ## 17.12.2026
 
 - 20:22 STANDARD: Alle Projekt-Sitzungen arbeiten ab jetzt mit INTERNEN Weckern (send_later in der eigenen Sitzung, weckt nur diese Sitzung, stellt sich nach dem Auslösen selbst neu). Belegt 15.12. 18:40:33: sie lösen auch bei schlafendem/offline Laptop aus. Die Laptop-Abschaltung vom 17.12. 12:33 betrifft diese internen Wecker nicht.
