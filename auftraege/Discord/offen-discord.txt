@@ -1,3 +1,14 @@
+AUFTRAG FOREVER-STUENDLICH (HOCH, Supervisor 18.12. 18.12. 05:20 – Entscheid Nutzer 05:18; Bericht berichte/Homezugriff/2026-12-18-0519-entscheid-forever-stuendlich.txt)
+ Wortlaut: "ich will, dass die Messungen stündlich wiederholt werden, und es muss abgeklärt werden, wie wir die Daten verwenden dürfen".
+ Auftrag (Server, unabhängig vom PC des Nutzers; nach W4-FOREVER-WERKZEUG, Werkzeug blizzard_alle.py --forever-ruleset, Bot 1.5.213):
+  (1) Jede Stunde (Last-Modified / If-Modified-Since; nur neu laden, wenn Blizzard einen neuen Stand hat) alle 15 EU-Häuser abfragen, wie gemessen 05:10.
+  (2) SPEICHERN NUR KENNZAHLEN, keine Rohdaten: je Haus und Item Min-Stückpreis, Median, Menge gesamt, Anzahl Angebote, Snapshot-Zeit. Ablage NUR auf dem Server
+      (nicht im öffentlichen Repo, nicht im Daten-Repo, nicht im Bot-Kanal), mit Aufbewahrungsgrenze (Vorschlag 30 Tage, Konstante) und Platz-Wächter (Grenze z. B. 2 GB).
+  (3) Zählung je Lauf als Zeile im Bot-Protokoll: Haus, Last-Modified, Einträge, Dauer, Fehlercode. Fehler 3× hintereinander -> Meldung an den Nutzer (Mail-Weg wie AHL-MAIL1).
+  (4) KEINE Verwendung/Anzeige/Weitergabe (Gilde, Discord, AHSentinel, Gehirn, Zip) bis der Supervisor die Nutzungsrechte geklärt hat und der Nutzer entschieden hat.
+  (5) Belastung Server: Speicher (2 GB, Bot ~850 MB) – je Haus streamen, eine Antwort nach der anderen; Messwerte (Spitze MB, Dauer) im Bericht.
+ Tests ohne Netz, Version erhöhen, Bericht "umgesetzt, zur Prüfung". Einspielen auf dem Server macht Homezugriff über den PC nach der Prüfung.
+
 AUFTRAG W4-FOREVER-WERKZEUG (HOCH für W4, Supervisor 18.12. 18.12. 04:58 – NUR Werkzeug, nur lesen; Anlass berichte/Homezugriff/2026-12-18-0455-forever-ah-schnittstelle-gefunden.txt)
  Homezugriff hat die Forever-AH-Schnittstelle gefunden: Namespace dynamic-forever-eu, KEINE Realms, sondern RULESETS:
   /data/wow/ruleset/index · /data/wow/ruleset/{id} · /data/wow/ruleset/{id}/auctions/ (Schrägstrich am Ende PFLICHT) · …/auctions/{houseId} · …/auctions/{houseId}/commodities.
