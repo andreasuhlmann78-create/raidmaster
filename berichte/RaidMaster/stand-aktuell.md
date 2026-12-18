@@ -1,6 +1,6 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 17.12.2026 12:40 · Uploader 2.3.45 · main 89f181b7
+## Stand 18.12.2026 05:55 · Uploader 2.3.46 · main 5931cd38
 - Job-Repo-Pins: ahledger d77e7444 (Rückweg seit 17.12. 09:20), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97.
 - Zur Abnahme:
   * gehirn-speicher 6462200f (HÖCHSTE STUFE);
@@ -8,6 +8,7 @@
   * allianz-tabellen 5b03ee66;
   * prognose3 3e48f758; bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
+  * 18.12. 2026-12-18-0555: BOT-TESTS-ROT behoben – Uploader 2.3.46, Zip neu, Bot-Tests Lauf 50227891057 grün;
   * 17.12. 12:40 GEHIRN-SPEICHER1 (Spitze 251 statt 357 MB, Journal je Runde, Gehirn-Grenze);
   * 09:14 WAECHTER-A1 Plan;
   * 09:13 Gehirn schrieb nicht;
@@ -41,7 +42,6 @@
 6. PREIS-DB1 Schritt 3 (preisdb.py, Prüfzweig preisdb1).
 
 ## Offen beim Nutzer
-- Uploader 2.3.46 (fremd.py mit 11 Feldern) – nur auf Auftrag.
 - SCHUTZ-M7-1 lassen bis Plan c) gemessen (Vorschlag) oder Sprung-Regel sofort prüfen (Bericht 2026-12-15-0437).
 - WAECHTER-A1: Gold-Limit (Vorschlag 5'000 g/Tag, > 10g höchstens 50 %).
 
