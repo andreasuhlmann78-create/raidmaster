@@ -1,0 +1,18 @@
+Entscheid des Nutzers – Sniper: keine Such-Pause nach dem Mausrad (externer Prüfer)
+Stand 18.12.2026 23:32 · für den Supervisor (bitte in shared/wissen/entscheide.md übernehmen und an AHSentinel weitergeben)
+
+Nutzer 18.12.2026 23:32: "die pause vom sniper nach dem mausrad dreh ist viel zu lange..." und
+"die pause die sniper einlegt nach man das mausrad bedient".
+Frage des Prüfers: Wie lange soll die Pause neu sein (zurzeit 4 s)? Auswahl 1 s / 1,5 s / 2 s / gar keine.
+Antwort des Nutzers: "Gar keine Pause".
+
+Betroffen (0.65.877 geprüft, unverändert seit 0.65.861):
+- Sniper.lua: Sn.TURN_HOLD_S = 4 und Sn:TurnHold() – nach einer Raste startet der Sniper bei einem kaufbaren
+  Einzel-Treffer 4 s lang keine eigene Suche (H122 c, Entscheid 17.12. "max 4 sec").
+- Text in Sn:TurnPauseText(): "bis 4 s nach der letzten Raste"; CHANGELOG 0.65.861.
+Der Entscheid vom 17.12. (max 4 s) ist damit abgelöst: keine Such-Pause nach dem Drehen.
+
+Hinweis zum Messen (kein Einwand gegen den Entscheid): Die 4 s waren die Antwort auf den Beleg 17.12., dass
+verlorene Rasten jeweils die ERSTE einer Serie waren, 0,3–0,9 s nach der eigenen Sniper-Suche. Ohne Pause im
+nächsten Spieltest wieder Rasten/Käufe je Tempo messen (Runde 10 mit Pause: 2 s 3/3, 1 s 3/3, 0,5 s 2/3,
+schnellstmöglich 1/3) und den Vorrang "Raste frei zum Kaufen" (Entscheid 16.12.) prüfen.
