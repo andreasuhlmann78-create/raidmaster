@@ -1,0 +1,59 @@
+Gesamtprüfung AHSentinel 0.65.877 im Spiel (externer Prüfer)
+Stand 19.12.2026 00:20 · Orgrimmar, Auktionshaus · Auftrag Nutzer 19.12. 00:15: "prüfe das ganze addon genau auf weitere fehler..geh ingame"
+Alle Uhrzeiten aus dem Spiel. Keine Namen. Kein Kauf, kein Einstellen durch den Prüfer, Gold unverändert 181g75s71.
+
+== 0. Rahmen: AH-Server-Sperre dauerhaft "nicht bereit" (WICHTIG) ==
+C_AuctionHouse.IsThrottledMessageSystemReady() = false um 00:09:43, 00:09:54, 00:10:15 (AH geschlossen und neu geöffnet),
+00:10:47, 00:15:48 (vor /reload), 00:16:36 und 00:16:54–00:17:04 alle 2 s (nach /reload + AH neu geöffnet), 00:20:12.
+-> über 10 Minuten, übersteht /reload und Neuöffnen. Sniper und Wächter aus. Folge: keine Suche, kein Einstellen, kein Kauf
+möglich (auch Blizzards eigenes Fenster: "Ihr macht das zu schnell", "Suche..." ohne Ende).
+Ursache offen – Verdacht, zu messen: (a) Server/Verbindung (dann hilft nur Neu-Einloggen), (b) eine Anfrage von AHS, auf die
+keine Antwort kommt, belegt die Sperre (vor 00:04–00:06 hat der Nutzer 12 Auktionen mit AHS eingestellt; der Rasten-Test
+23:34–23:36 lief noch normal). Bitte SERVER-BEREIT / AHS-POST / letzte Anfragen im Upload ansehen.
+Deshalb in dieser Prüfung NICHT testbar: Einkauf-Suche, Sniper, Einstellen (auch Mehrfach-Einstellen), Meine Auktionen › Aktiv.
+
+== 1. Befunde ==
+G1 MITTEL  Falsche Leer-Texte, wenn der Server nicht antwortet (Nutzer glaubt sonst, es gibt nichts):
+           a) Kaufen › Einkauf, Suche "Leinenstoff" 00:17: nach ~20 s "Keine Angebote gefunden." – 23:34 waren es 56 Angebote.
+           b) Verkaufen › Meine Auktionen: "0 aktiv", "Keine eigenen Auktionen. Im Tab Verkaufen Items einstellen." – obwohl
+              Buchhaltung 12 Einstellungen 00:04–00:06 (8 Leinengürtel, 4 Einfache Leinenhosen, 2 Std.) zeigt.
+           c) Übersicht: "Nächster Scan möglich: jetzt" während die Sperre "nicht bereit" meldet.
+           Soll: "Keine Antwort vom Auktionshaus (Server nicht bereit seit x s) – später erneut" statt "nichts gefunden"/"0".
+G2 MITTEL  Einstellen: Einzel-Items nur 1 je Klick (eigener Befund 2026-12-19-0006 mit Nachtrag). Blizzards Forever-Fenster hat
+           Feld "Anzahl" + "Maximum" (Anzahl 2 x 24c -> Einzahlen 2c, Gesamt 48c gesehen).
+G3 NIEDRIG Markt › Lücken, Überfüllt, Trends, Unter Ø30: Spalte "Was tun" ohne Item-Namen (nur "Wenig Angebot (1 statt Ø 6) …",
+           "Nicht einstellen: 356 im Angebot …", "Leveling-Ware fällt: 7 Tage -86 % …"). Name steht erst rechts nach Klick.
+           In "Heute" und "Mein Lager" steht der Name. Soll: Name vorne in jeder Zeile.
+G4 NIEDRIG Kaufen › Schnäppchen: "Zurzeit nichts im Auktionshaus billiger als beim Händler (Preise der letzten 2 Std.)" bei
+           "Stand: Scan vor 19 Std." – es gibt keine Preise der letzten 2 Std.; Soll: "kein Scan in den letzten 2 Std. – scannen".
+G5 NIEDRIG Optionen › Kaufen & Sniper: vor "Mausrad", "vorsichtig", "normal", "mutig" steht ein leeres Kästchen (Zeichen fehlt
+           in der Schrift, vermutlich Häkchen/Punkt-Zeichen). Soll: Zeichen, das die WoW-Schrift kann, oder Farbe allein.
+G6 NIEDRIG Meine Auktionen › Verkauft: Gebühr "−0c" statt "0c" (Werte selbst richtig, siehe C3).
+G7 NIEDRIG Markt › Entzaubern: "geprüft: 1 Items" (Runde 10: 18 Items) – Grammatik "1 Item"; Verdacht, zu messen: warum jetzt
+           nur 1 geprüft. Text nennt weiter "mindestens 20 % Gewinn" – laut 877-CHANGELOG gilt der Rendite-Knopf für Markt weiter;
+           bitte bestätigen, dass das gewollt ist (Einkauf-Liste jetzt ohne %-Grenze).
+G8 NIEDRIG Übersicht: "1 Items beobachtet" (Grammatik). Prozentzahlen mit Punkt ("+330.5%") statt Komma in deDE.
+G9 NIEDRIG Statusleiste: "Sync über Gilde: 1 Mitspieler" bricht um, "Mitspieler" rutscht unter die Leiste.
+G10 NIEDRIG Markt › Mein Lager: Stand-Text abgeschnitten "Band fällt – vor dem…"; Unter Ø30 "(mit Hilfe von AHl…".
+G11 Verdacht Einfache Leinenhose an drei Stellen verschieden: Verkaufen-Liste (Bild Nutzer 00:05) Anzahl 9, Marktwert 40c,
+           Günstigstes 2s; Heute "Verkaufe 9x … (ca. 2s pro Stück)", Gewinn 14s03c (=1s56/Stk); "Bevor du gehst" (23:33)
+           "Einfache Leinenhose ×13 · ~9s74c je Stück" (Zahlen aus dem Bild, zu messen). Bitte die drei Rechenwege abgleichen.
+G12 Verdacht Post: Meine Auktionen › Verkauft zeigt "Gold unterwegs: 20c (2 Verkäufe)". Der Flipping-Rechner sagt "die Einzahlung
+           kommt beim Verkauf zurück" – dann wären es 20c + 2c Einzahlung. Am Briefkasten messen (C4 Runde 10).
+
+== 2. Geprüft, in Ordnung ==
+- Buchhaltung Kopf: 959g68s38 − 608g83s30 − 1g77s26 − 7g17s59 = 341g90s23 (stimmt auf den Kupfer).
+  Rendite 31 % = 190g12s65 ÷ 608g83s30 = 31,2 % (Tooltip); 190g12s65 + 145g20s24 (Herkunft unbekannt) + 6g57s34 (gefarmt) =
+  341g90s23 (stimmt).
+- Buchhaltung › Gold: 3 Figuren 181g75s71 + 12g79s61 + 2g83s23 = 197g38s55 = "Gesamt" (stimmt); aktuelle Figur = Spielgold.
+- Buchhaltung › Verlauf: 8 x Einstellgebühr 1c Leinengürtel, 4 x Leinenhose (00:04–00:06), Käufe 23:30/23:31 je 15c Sniper.
+- C3 (Runde 10): Leinenstoff 19c verkauft 18.12. 05:12 -> Gebühr 0c, Netto 19c (Runde 9 noch falsch, jetzt richtig);
+  1c-Verkauf 04:46 Netto 1c.
+- Markt › Heute: 3 x 48s38 = 1g45s14, 2 x 37s24 = 74s48, 5 x 3s79 = 18s95; Summe der 5 Vorschläge 2g52s94 = "ca. 2g52s".
+  Zahl = Gewinn (Tooltip erklärt es).
+- Mein Lager: 6 x Elixier der großen Stärke 4g67s40 = 6 x 77s90 = 82s x 0,95 (stimmt).
+- Wächter, Flippen, Händler, Optionen (alle Seiten), Credits: keine Fehler gesehen. Keine Lua-Fehler von AHS in der ganzen Prüfung.
+
+== 3. Offen (braucht ein funktionierendes AH) ==
+Einkauf-Suche, Sniper M1–M6, Mehrfach-Einstellen (Blizzard-Fenster 2 x 24c), Meine Auktionen › Aktiv, C4 Post/Einzahlung.
+Vorschlag an den Nutzer: einmal ab- und wieder anmelden; prüfen, ob die Sperre dann weg ist (das sagt, ob AHS oder Server).
