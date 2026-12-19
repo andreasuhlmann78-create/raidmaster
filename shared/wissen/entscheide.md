@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 08:56 AHS Entzauber-Liste: kein Filter "Gewinn ab / Rendite ab" – "alles mit gewinn" (zu H152 a, Vorschlag Spieltest).
 - 08:55 AHS Entzauber-Liste: jedes Teil mit Gewinn > 0 ohne Mengen-Abschlag – "ja weil bei grossen Mengen der Gewinn vermutlich grösser ist %" (Verdacht, wird je Rundengrösse gemessen, MA5).
 - 08:54 AHS: Rendite-Knopf aus Einkauf › Entzauber-Schnäppchen in die Einstellungen, "per default auf 20% wenns das gibt..sonst die tiefste stuffe" (20 % ist die kleinste Stufe). -> H163.
 - 08:47 (über Spieltest) Nachschlagewerk WoW-API: Name des Werkzeugs/Pakets und Download-Befehle dürfen im öffentlichen Repo nicht vorkommen; öffentlich nur "Nachschlagewerk WoW-API". Bereinigt (Supervisor 08:55); Git-Geschichte unverändert (Umschreiben nur mit OK).

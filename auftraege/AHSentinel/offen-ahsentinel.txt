@@ -212,7 +212,7 @@ H152 (NIEDRIG, Spieltest Runde 11 Nachträge R11-10 bis R11-13, im Code 878 bele
  (a) Kaufen › Einkauf mit Entzauber-Schnäppchen: Kopfklick auf "Rendite %", "Preis", "Gewinn" usw. tut nichts. Belegt: UI_Buy.lua 525 ff. p.deTable hat sortKey "gain",
      aber kein cfg.sortValue; UI_Main.lua 1011 "if cfg.sortValue == nil or col.noSort then return end" -> alle Köpfe tot. Auftrag: sortValue wie in der Schnäppchen-
      Tabelle ergänzen (Zahlenwerte, nicht Text), Test mit Gegenprobe 878 (Klick sortiert / sortiert nicht).
-     Ein zusätzlicher Listenfilter "Gewinn ab …"/"Rendite ab …" ist ein WUNSCH (Liste kauft seit H106 bewusst jedes Teil mit Gewinn > 0) -> WARTET AUF NUTZER, nicht bauen.
+     Ein zusätzlicher Listenfilter "Gewinn ab …"/"Rendite ab …": ENTSCHEID NUTZER 19.12. 08:56 "alles mit gewinn" -> KEIN Filter, nicht bauen.
  (b) Einkauf-Suche "Staub" fand nur "Sternenstaubband", nicht "Illusionsstaub"/"Seltsamer Staub" (voller Name findet sie). Verdacht, zu messen: Server-Suche
      (Wortanfang?) oder eigener Filter von AHS – Ursache im Bericht belegen, erst dann ändern. Keine zusätzlichen AH-Anfragen (H143).
  (c) Messlücke: Stufe 61–65 (Band 11, grün, Rüstung) ohne Salvager n = 0 -> Kaufgrenze/Liste beruhen dort nur auf der Classic-Tabelle. Nur Messung: in der Diagnose
