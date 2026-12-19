@@ -1,0 +1,19 @@
+Befund AHSentinel 0.65.884 – Sniper: Anzeige springt jede Sekunde zwischen "veraltet" und "kaufbar", Knopf bleibt "Server noch nicht bereit"
+Stand 19.12.2026 10:09 · externer Prüfer, aus 4 Bildern des Nutzers 19.12. 10:09:02–10:09:05 (je 1 s Abstand). Bilder nicht im Repo (Namen sichtbar).
+Ziel: Gemusterte bronzene Armschienen, Menge 100, Max 7s64, Budget 5g, Stand 22/100, Rest 3g41s50. Sniper an. Angebote 7s25 (100 %) und 7s45 (103 %).
+
+Beobachtung (gleiche Zeilen, gleiche Preise, jede Sekunde ein anderes Bild):
+ 10:09:02  Kopf "gesucht vor 13 Sek." · alle Zeilen "veraltet" · unten "Ergebnis ist veraltet – in dieser Suche gekauft: 0 Stück für 0c · verpasst 1 – neue Suche nötig"
+ 10:09:03  Kopf "gesucht vor 0 Sek." · alle Zeilen "kaufbar" · "Nächster Kauf: 1 Stück für 7s25 (Mausrad)", "Kaufbar jetzt: 29 Stück für 2g14s19 (Ø 7s39)"
+ 10:09:04  Kopf "gesucht vor 15 Sek." · wieder "veraltet" · Status links "wartet: Server noch nicht bereit"
+ 10:09:05  Kopf "gesucht vor 0 Sek." · wieder "kaufbar" · Status "Treffer! Mausrad zum Kaufen"
+ In ALLEN vier Bildern: Kaufknopf grau "Server noch nicht bereit ..." – auch wenn die Liste "kaufbar" und "Nächster Kauf" zeigt.
+R13-B1 HOCH (Kern des Sniper-Ziels "flüssig, eine Waffe"): Die Anzeige wechselt im Sekundentakt zwischen zwei Zuständen (Alter 13–15 s
+  <-> 0 s); Knopf und Liste widersprechen sich ("kaufbar" vs. "Server noch nicht bereit"). Verdacht, zu messen: zwei Quellen schreiben
+  abwechselnd in die Anzeige (gehaltenes altes Ergebnis vs. frische Suche) und der Knopf hängt an der Server-Sperre, die Liste nicht.
+R13-B2 MITTEL: Tageszeile "Heute: 199 Treffer · 189 mit Kauf · 2 verpasst · 1508 Rasten ohne Kauf · 5 ohne Raste · 3 offen · 193 Stück ·
+  Ø Reaktion 1,7 s". 1508 Rasten ohne Kauf bei 189 Käufen = rund 8 von 9 Rasten wirkungslos. Passt zum Bild: Knopf "Server noch nicht bereit",
+  der Spieler dreht weiter. Bitte in SNIPER-RASTEN die Gründe der 1508 aufteilen (Server nicht bereit / Preis nicht bestätigt / kein Treffer).
+Zahlen geprüft: 100 − 22 = 78 ✓; 29 x Ø 7s39 = 2g14s31 vs. angezeigt 2g14s19 (12c Rundung des Ø, Summe plausibel: 27 x 7s25 + 2 x 7s45 =
+  2g14s65?) -> Verdacht, zu messen: "Kaufbar jetzt"-Summe und Ø nachrechnen (genaue Anzahl je Preis aus der Liste nicht sichtbar).
+Bitte Upload des Nutzers für 10:08–10:10 auswerten (SNIPER-RASTEN, SNIPER-KAUF, EIGENE-AUKTIONEN, Server bereit).
