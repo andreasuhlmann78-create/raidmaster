@@ -1,3 +1,17 @@
+ENTSCHEID NUTZER 19.12. 08:33: AHledger-Daten weiter sammeln – alle Märkte, Allianz UND die drei übrigen EU-Horde-Märkte ("wir knüpfen nahtlos an die AHL-Daten an,
+ damit wir ein vollständiges Bild haben"; "wir holen im Moment noch alle Daten über AHL, auch die der Allianz-Märkte"). Die eigene Forever-Tabelle setzt später nahtlos an
+ diese Reihen an (Verlauf/Geschichte ohne Lücke) – bei FOREVER-PREIS1 Stufe 2 so planen.
+PRÜFUNG SUPERVISOR 19.12. 08:36 – MARKT-HORDE-EU1 (pruefung/markt-horde-eu 55f2eb92, Bericht 0824): CODE ANGENOMMEN, auf main übernommen (cherry-pick -x -> dddd3502).
+ Uploader-Tests auf main 810 bestanden; Bot-Tests 626/1 übersprungen (E-Regel Cherry-pick Uploader) ✓. Diff RaidMasterUploader/ dddd3502 gegen 55f2eb92 leer ✓.
+ Gelesen: FEST = ALLIANZ + HORDE_EU, MAX 7+3, unser Markt nie in FEST, Training/Gehirn lesen nur unseren Markt (Tests) ✓.
+ PINS NOCH NICHT GESETZT – BEFUND zum Pin-Vorschlag: ahledger.yml steht mit Absicht auf d77e7444 (RÜCKWEG 17.12. 09:20, weil d24a7344 GEHIRN-GEDAECHTNIS1 den Job 3× mit
+ exit 137 Speicher abbrechen liess). main = d77e7444 + d24a7344 + dddd3502 -> Pin auf main brächte den Speicher-Abbruch zurück. historie.yml (e9ab457) und
+ hist_waechter.yml (5288585) liegen noch weiter zurück (seitdem 8 Commits in zentral/).
+ AUFTRAG PIN-HORDE (HOCH): einen Pin-Stand bauen, der NUR MARKT-HORDE-EU1 dazubringt: Zweig pin/ahledger-horde = d77e7444 + cherry-pick dddd3502 (Konflikte lösen, Tests
+ grün, Diff gegen d77e7444 = genau die MARKT-HORDE-EU1-Dateien) -> Commit nennen. Für historie.yml/hist_waechter.yml: belegen, ob sie maerkte.FEST überhaupt aus dem
+ gepinnten Stand lesen (sonst greift MARKT-HORDE-EU1 dort nicht) und welcher Pin sicher ist (Diff je Datei seit dem heutigen Pin, Speicher). Oder belegen, dass
+ GEHIRN-GEDAECHTNIS1 den Speicher nicht mehr sprengt (Messung) – dann main. Bericht -> Supervisor setzt die Pins.
+
 ENTSCHEID NUTZER 19.12. 08:25 – FOREVER-RUNNER Zugriff: "Eigener Ordner" (Vorschlag Homezugriff 2026-12-19-0821 Variante c).
 AUFTRAG FOREVER-ORDNER1 (Supervisor 19.12. 08:26, HOCH):
  (1) Homezugriff (mit OK des Nutzers für genau diesen Schritt, sudo): Ordner /var/lib/gs-forever anlegen, Eigentümer raidmaster, Gruppe gsrunner, Rechte 2750 (setgid,

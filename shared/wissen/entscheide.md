@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 08:33 AHledger: weiter alle Märkte sammeln (Allianz + drei übrige EU-Horde), "wir knüpfen nahtlos an die AHL-Daten an, damit wir ein vollständiges Bild haben"; die eigene Forever-Tabelle setzt später lückenlos an diese Reihen an. -> MARKT-HORDE-EU1 angenommen, PIN-HORDE.
 - 08:25 Forever-Preistabelle: Zugriff des Jobs über einen "Eigenen Ordner" (/var/lib/gs-forever, nur Kennzahlen, Gruppe gsrunner) statt Rechte im Bot-Ordner. -> FOREVER-ORDNER1.
 - 08:17 Reihenfolge: "wir machen ahs sauber fertig..dann der rest" – zuerst AHSentinel fertig (offene H-Punkte, Abnahmen im Spiel); BuffSentinel, ProfessionSentinel, GuildSentinel, ThreatSentinel, LevelPilot warten ("da warten wir noch"). Eigene Preistabelle (Forever, RM/Discord/Homezugriff) läuft weiter, weil sie AHS dient.
 - 07:49 AHS Sniper: Statuszeile über die volle Breite (Vorschlag AHS, damit lange Sprachen nicht abgeschnitten werden) – "ja". -> H158.
