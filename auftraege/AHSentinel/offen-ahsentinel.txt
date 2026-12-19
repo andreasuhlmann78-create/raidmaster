@@ -1,3 +1,28 @@
+PRÜFUNG 0.65.883 (Supervisor 19.12. 08:18, Sicherheits-Wecker) – H149 (a)(b) und H155 (a)(b)(c) im Code ANGENOMMEN; Abnahme H149 (a) im Spiel offen (H159). Befund H162 MITTEL.
+ Zip md5 70ba9f7b ✓ (= Bericht 0745), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
+ Datei-Abgleich (882/883 je eigener Ordner, diff -rq): genau die Dateien des Berichts (Seller, Today, UI_Sell, UI_Auctions, Locale + 9 Locale-Dateien, AHAnalyzerPro, toc,
+ CHANGELOG EN/DE). Buy.lua, Sniper.lua, Books.lua, Ledger.lua, Watcher.lua byte-gleich -> Kaufweg und Sn:PriceOK unberührt ✓.
+ Seller.lua Zeile für Zeile: Se:OverAllOffers nur bei frischer Preisprüfung und lowestOther > 0, Grenze unit >= 3 × lowestOther, nur Hinweis (kein Sperren) ✓;
+ H155 (a) Vorab-Abschluss in Se:Post erst NACH der Sperre, nur Mehrfach (nicht Ware, expect > 1, created > 0), in pcall; FinishMultiPost prüft pendingPost == p und
+ setzt nil -> der spätere fin()-Timer kehrt zurück, nichts doppelt ✓; (b) onDone in FinishMultiPost vor der Buchung, in pcall ✓; (c) FeeAsk " (je Auktion)" nur bei
+ Einzel-Items mit Menge > 1 ✓. Today.lua: s.posted = s.posted − geplant + entstanden, nie < 0 ✓. UI_Sell 647: ExpectedListings(id, postQty, unit) – Signatur
+ A:ExpectedListings(itemID, qty, price) passt ✓; Hinweis nicht zusätzlich zu "Viel zu teuer" ✓. UI_Auctions: grau "liegen lassen" nur bei status "liegen", rot sonst ✓.
+ Locales: 4 Schlüssel (3 neu + Spalten-Tooltip neu) in allen 10 Dateien ✓, Platzhalter %d/%s je Sprache gleich ✓. (Bericht: Kopf "4 neue Texte", Selbstcheck "3" – der
+ geänderte Tooltip ist der 4.; nur Hinweis.)
+ Nachgerechnet: R11-B6 500c / 24c = 20,8 -> "20-fach" ✓. Zu H159: 80c / 24c = 3,33 (Hinweis erwartet), 2s = 200c / 24c = 8,33 (erwartet), aber 60c / 24c = 2,5 < 3 ->
+ dort ist KEIN Hinweis richtig (60c aus H159 streichen). Weiterer Verdacht zu H159, zu messen: die Hinweise stehen in einer Liste mit höchstens WARN_LINES Zeilen, der Rest
+ im "(i)"-Tooltip – prüfen, ob die orange Zeile dort landete (Upload 08:06 liegt vor).
+ Tests laut Bericht: 5 neue Szenarien 883 PASS mit Gegenprobe 882 FAIL, 12 Sprachen PASS, voller Lauf 1178/4 (die 4 bekannten).
+
+H162 (MITTEL, Prüfung 883, Buchhaltung) MEHRFACH-EINSTELLEN: 10-S-WÄCHTER LÖSCHT DEN AUFTRAG MITTEN IM EINSTELLEN:
+ Seller.lua Takt (OnUpdate, ~2712): "if Se.pendingPost and Now() − Se.pendingPost.time > 10 then Se.pendingPost = nil". p.time ist der Klick und wird beim Mehrfach-Einstellen
+ nicht erneuert (nur p.lastT). Gemessen im Upload 08:06 (EINSTELLEN-MEHRFACH/CREATED): 11 Auktionen von 07:55:17 (zweiter Klick) bis 07:55:23 = ca. 0,55 s je Auktion ->
+ ab ca. 18–19 Auktionen greift der Wächter mitten im Einstellen. Folge laut Code: fin() sieht pendingPost ~= p -> FinishMultiPost läuft nie -> keine der Auktionen gebucht
+ (Fehlerbild B2a), "Heute" (onDone) nicht korrigiert, Sperre "Warte auf die Bestätigung" fällt weg. Ob die Erkennung fremder Einstellungen einspringt: Verdacht, zu messen.
+ (b) Gleiche Art: Se:PostFailed setzt pendingPost = nil ohne FinishMultiPost – bei einem Fehler mitten in einem Mehrfach-Einstellen mit created > 0 bleiben die
+ entstandenen ungebucht. Auftrag: Wächter für Mehrfach an p.lastT koppeln (z. B. > EXT_WAIT_S + 10 s ohne Ereignis) und dann FinishMultiPost statt nil; PostFailed mit
+ created > 0 zuerst FinishMultiPost. Test mit Gegenprobe 883 (rot): 25 Auktionen, CREATED alle 0,55 s -> 25 Einträge gebucht, Gebühr = Gold, "Heute" 25; Fehler nach 5 -> 5 gebucht.
+
 AUSWERTUNG SPIELTEST RUNDE 12 (Supervisor 19.12. 08:11) – berichte/Spieltest/2026-12-19-0801-ahsentinel-0.65.883-runde12.txt (0.65.883).
  Gold nachgerechnet: 181g73s44 − 1 − 11 − 3 − 69 − 69 − 47 − 24 − 54 (Kupfer) = 181g70s66 = gemessen 08:00:31 ✓.
  Abgenommen im Spiel (Messung des Prüfers, keine Freigabe): 879 zweiter Klick (20c/23c, Preisänderung und 10 s setzen zurück) ✓; 881 Mehrfach-Einstellen 11 Stück mit
