@@ -33,3 +33,23 @@ R13-B3 HOCH (Sollwert 08:57 "ab ~0,7 s 3 Rasten = 3 Käufe" NICHT erreicht): 0,7
    Suche/Server-Sperre gehen verloren. Zähler "Rasten ohne Kauf" zählt in 884 alle (vgl. R12-B2 in 883 – dort fehlten welche): ERLEDIGT-Hinweis.
 Das Springen (R13-B1) liess sich nicht nachstellen (bis 0,4-s-Takt, 18 Rasten). Bilder des Nutzers zeigen es nach sehr vielen Rasten
    (1508 ohne Kauf); bitte im Upload 10:08–10:10 suchen.
+
+== Nachtrag 2: Auswertung der Messzeilen nach /reload 10:14 (AHSentinel.lua, Protokoll 10:13:59, nur gelesen) ==
+Belegt durch die eigenen Zeilen von AHS (SNIPER-KAUF/-RASTEN/-SERIE), Ziel Item 2868, Stückpreis 725:
+1. Jede verlorene Raste 10:07–10:12 hat den Grund "nicht bereit" (C_AuctionHouse-Sperre), keine "ohne Wirkung", keine "gedrosselt".
+   Serien des Nutzers: 10:07:43 344 Rasten/55,2 s -> 40 Käufe; 10:08:16 221/23,8 s -> 20; 10:08:48 240/28,0 s -> 22; 10:10:07 37/3,6 s -> 3.
+   Höchster Durchsatz also ~1 Kauf je 1,3 s, egal wie schnell gedreht wird.
+2. M5 "Treffer -> kaufbar" liegt bei jedem Kauf bei 0,7–1,1 s (Median ~0,8 s); M4 "Kauf -> nächster Treffer" 0,00 s.
+   -> Der nächste Treffer ist sofort da, kaufbar wird er erst ~0,8 s nach dem letzten Kauf (Server bereit).
+3. Meine 0,4-s-Serie 10:12:08: 6 Rasten in 2,4 s, alle "nicht bereit"; "seit Suche" 0,35 … 2,73 s, "seit Kauf" 25–27 s.
+   -> Hier war es die EIGENE Suche des Snipers, nach der der Server >2,7 s nicht bereit war (Kopf zeigte "sucht gerade").
+   Diagnose SN-T2: "Antwort des Servers" Max 2,03 s. M3 "letzte Raste -> nächste eigene Suche" 2,5–3,1 s (H-Entscheid "keine Such-Pause" wirkt).
+4. Springen (Bilder 10:09:02–05): Zeile 10:09:06 SNIPER-RASTEN 15 Rasten "kein Treffer", 91 Rad-Ereignisse, davon 76 verworfen
+   "kein Treffer wartet (Fenster blättert)"; SNIPER-SERIE 10:09:08 M5 11,49 s. -> In diesen ~11 s gab es keinen kaufbaren Treffer;
+   die Anzeige wechselte zwischen alter Liste ("veraltet") und neuer Suche ("vor 0 Sek."). Ursache des Wechsels: Verdacht, zu messen,
+   ob die Liste beim Start jeder Suche geleert/als veraltet markiert und bei der Antwort wieder gefüllt wird (Code UI_Buy/Sniper).
+5. SNIPER-WARTET 09:31:00 und 09:45:08: "Sperre buy (search) 20 s – Zeitlimit" (Sperre mit Zeitlimit, korrekt aufgelöst).
+Folgerung (Vorschlag an Supervisor, kein Entscheid): Das Limit ist der Server (~0,8 s nach Kauf, bis ~2,7 s nach eigener Suche).
+   Zu prüfen: (a) eigene Suche nicht starten, solange ein Treffer kaufbar wartet (Suche blockiert den nächsten Kauf);
+   (b) Rasten bei "nicht bereit" nicht verwerfen, sondern EINE Raste vormerken und sofort kaufen, sobald der Server bereit ist
+   (flüssig, "eine Waffe"); (c) Sollwert "0,7 s = 3/3" ist mit ~0,8 s Server-Sperre je Kauf voraussichtlich nicht erreichbar – Verdacht, zu messen.
