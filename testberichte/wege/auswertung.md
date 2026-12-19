@@ -371,9 +371,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Feralas (1444)
 
-- Wegstücke 239, Knoten 429, zusammenhängende Teile 14
+- Wegstücke 244, Knoten 430, zusammenhängende Teile 14
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 370 Knoten, Bereich 45–87 / 2–70
+  - Teil 1: 371 Knoten, Bereich 45–87 / 2–70
   - Teil 2: 15 Knoten, Bereich 78–81 / 34–36
   - Teil 3: 6 Knoten, Bereich 71–72 / 54–55
   - Teil 4: 6 Knoten, Bereich 74–75 / 28–30
@@ -425,16 +425,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Teufelswald (1448)
 
-- Wegstücke 69, Knoten 217, zusammenhängende Teile 18
+- Wegstücke 73, Knoten 304, zusammenhängende Teile 19
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 45 Knoten, Bereich 47–51 / 82–93
-  - Teil 2: 41 Knoten, Bereich 54–58 / 15–28
-  - Teil 3: 30 Knoten, Bereich 40–42 / 42–57
-  - Teil 4: 14 Knoten, Bereich 38–40 / 48–54
-  - Teil 5: 13 Knoten, Bereich 54–57 / 83–87
-  - Teil 6: 13 Knoten, Bereich 49–52 / 30–34
-  - Teil 7: 11 Knoten, Bereich 38–38 / 51–56
-  - Teil 8: 10 Knoten, Bereich 56–57 / 6–12
+  - Teil 1: 82 Knoten, Bereich 51–65 / 8–28
+  - Teil 2: 60 Knoten, Bereich 46–51 / 78–93
+  - Teil 3: 32 Knoten, Bereich 40–52 / 15–23
+  - Teil 4: 30 Knoten, Bereich 40–42 / 42–57
+  - Teil 5: 14 Knoten, Bereich 38–40 / 48–54
+  - Teil 6: 13 Knoten, Bereich 54–57 / 83–87
+  - Teil 7: 13 Knoten, Bereich 49–52 / 30–34
+  - Teil 8: 11 Knoten, Bereich 38–38 / 51–56
 
 ## Un'Goro-Krater (1449)
 
@@ -462,11 +462,14 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Winterspring (1452)
 
-- Wegstücke 5, Knoten 6, zusammenhängende Teile 1
+- Wegstücke 9, Knoten 14, zusammenhängende Teile 2
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 9 Knoten, Bereich 60–62 / 36–39
+  - Teil 2: 5 Knoten, Bereich 31–31 / 46–48
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2622, Knoten 1048, zusammenhängende Teile 4
+- Wegstücke 2626, Knoten 1048, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -492,7 +495,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 3459× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 3512× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
