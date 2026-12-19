@@ -23,3 +23,12 @@ FOLGERUNG:
     nach einem Kauf KEINE Anfrage, solange weitere kaufbare Treffer aus dem letzten Ergebnis vorhanden sind (H169 a sinngemäss auch für das Auffrischen).
     Messvorschlag für AHS: in SNIPER-KAUF je Kauf die Zeiten SENT/RESPONSE/READY mitschreiben (diese drei Ereignisse), dann ist der Rest belegt.
  Bei Ware (Stapel) kauft EIN Kauf beliebig viele Stück – dort gilt die Grenze je Kauf, nicht je Stück.
+
+== Nachtrag 12:58 – Messzeilen AHS 888 nach /reload (Protokoll 12:56:39, nur gelesen) – Punkt 3 (Verdacht) WIDERLEGT
+ SERVER-BEREIT 12:47:19: "Server bereit nach 0.6 s · Klick nach 1.0 s · vorher Sniper-Kauf vor 0.5 s · letzte Anfrage vor 22.9 s".
+ SNIPER-KAUF/-RASTEN 12:46:32–12:47:23: jede Raste ohne Kauf = "nicht bereit"; "nicht bereit seit Suche/Kauf/Anfrage" z. B. 22.88/0.52/22.88, 24.98/1.06/24.98
+ -> letzte eigene Anfrage/Suche jeweils > 20 s her: AHS 888 schickt nach einem Kauf KEINE eigene Anfrage (H169 a wirkt). Die Sperre kommt allein vom Kauf.
+ Server wieder bereit 0,6 s nach dem Kauf (passt zur Gegenprobe 0,60–0,66 s). Rasten mit ≥ 1,1 s Abstand kauften immer (12:47:06/08/09/18: 0,16–0,18 s Raste->gekauft).
+ => AHS 888 fügt keine messbare Pause hinzu. Die Pause zwischen den Käufen = Server-Sperre ~0,6 s + Zeit bis zur nächsten Raste. Mehr Tempo ist nur mit
+    passendem Drehtakt (≥ ~0,65 s) möglich; jede Raste in der Sperre geht verloren (Forever verlangt je Kauf ein Hardware-Ereignis).
+ Vorschlag (Anzeige, kein Muss): Knopf/Statuszeile zeigt die Sperre sichtbar herunterzählend ("bereit in 0,3 s"), damit der Spieler den Takt trifft.
