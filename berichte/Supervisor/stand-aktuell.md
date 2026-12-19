@@ -5,7 +5,7 @@
   * RaidMaster FOREVER-ABGLEICH2 (Bericht 13:01, Commit 80c6096c4) prüfen.
   * Discord Marktbericht-429 (d31bcdd3a, direkt auf main statt Prüfzweig) nachträglich prüfen + Hinweis "Prüfzweig".
   * RaidMaster Pin-Stand preisdb auf 22523772 (78c9727c, Bericht 11:55) – neu auf 439a8055 (PLAN-C1) setzen lassen.
-  * SICHER-UMZUG1 Umstellung: Einzelheiten im privaten Zweig (sicherheit/2026-12-19-pruefung.md, letzter Abschnitt).
+  * SICHER-UMZUG1 Umstellung: Einzelheiten privat.
   * AHS-Prüfung :37 wieder einschalten (pausiert 11:56 wegen Nutzung).
 - RaidMaster PIN-GEHIRN (HÖCHSTE): Pin-Stand = 48b447f5 + GEHIRN-GEDAECHTNIS1 + GEHIRN-SPEICHER1 – beauftragt 11:05; danach Pin setzen und Speicher-Zeile prüfen.
 - RaidMaster teilscan a26dacc4 (Bericht 2026-12-12-0819) – ohne PRÜFUNG-Eintrag -> als Nächstes prüfen.

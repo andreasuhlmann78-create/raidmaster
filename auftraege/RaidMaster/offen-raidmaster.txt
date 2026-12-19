@@ -5,7 +5,7 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
-PRÜFUNG PLAN SICHER-UMZUG1 (Supervisor 19.12. 12:38): ANGENOMMEN – Vergabe und dein Teil (U2) im privaten Zweig notizen, sicherheit/2026-12-19-pruefung.md.
+PRÜFUNG PLAN SICHER-UMZUG1 (Supervisor 19.12. 12:38): ANGENOMMEN – Vergabe und dein Teil (U2) privat.
 
 PRÜFUNG PLAN-C1 (Supervisor 19.12. 12:32) – zu Bericht 2582bee13, 439a8055: ANGENOMMEN, PINS GESETZT ahledger.yml + training.yml (Rückweg 22523772).
  Basis 22523772 (merge-base) ✓, Suite 842 passed ✓. Abweichung "g auf dem Wahl-Teil statt auf V1+rollend" richtig begründet (Prüfmengen bleiben reine Prüfung) – angenommen.
@@ -15,8 +15,7 @@ BEFUND FOREVER-ABGLEICH (Supervisor 12:32, Bericht Homezugriff 44af87524): "kein
  zusätzliche Scans? Zeitpunkt des Schreibens) und abgleich.py danach richten (z. B. Kandidat auch NACH dem Zentral-Stand bis +60 Min., Vergleich je Item mit Toleranz).
  Ziel: belegte Aussage, ob unsere Tabelle die AHledger-Werte trifft. Kurzbericht.
 
-AUFTRAG SICHER-UMZUG1 + SICHER1 (HOCH, Entscheid Nutzer 19.12. 12:27, Supervisor): Einzelheiten NUR im privaten Repo goldsentinel-ahledger, Zweig notizen,
- Datei sicherheit/2026-12-19-pruefung.md (add_repo, nur diesen Zweig lesen, main nie ändern). SICHER-UMZUG1: PLAN ZUERST (Bericht ohne Einzelheiten zu Schwachstellen).
+AUFTRAG SICHER-UMZUG1 + SICHER1 (HOCH, Entscheid Nutzer 19.12. 12:27, Supervisor): Einzelheiten nur privat (Ort kennt die Sitzung aus ihrer Anweisung). SICHER-UMZUG1: PLAN ZUERST (Bericht ohne Einzelheiten zu Schwachstellen).
  SICHER1: dort genannte Punkte für den Uploader/Job-Vorlagen. Öffentlich keine Schwachstellen-Details, bis behoben.
 
 AUFTRAG PLAN-C1 (HOCH, ENTSCHEID NUTZER 19.12. 11:53 "Ja, Plan c bauen", Tempo-Regel) – nach Bericht 2026-12-15-0437 Abschnitt 3:
