@@ -11,6 +11,6 @@ Du bist der Supervisor (Prüf-Sitzung) der GoldSentinel-WoW-Addons, Projekt «Ad
    Markt-Überwachung, Gmail, Schlüssel-Erinnerung). Die alten Laptop-Wecker und "Discord und Zenial Betreuung" bleiben aus, bis ihr Nachfolger am PC läuft.
 5. Offen beim Nutzer (heute Abend): AHS H106 (Sortierung), AHledgerAPI speichern ja/nein, Ort DATEN-ARCHIV1, Upload für H85/H89/H94/H95/H104,
    nächste Testrunde für den externen Prüfer (Sniper H111–H120). RaidMaster: GEHIRN-SPEICHER1 prüfen, dann Pin neu, Gehirn-Journal >= 33 Runden belegen.
-5b. Heute Abend: Test Hated WoW MCP nach berichte/Supervisor/*-hated-wow-mcp-pruefung-und-testplan.md (nur dieses Werkzeug, Version 0.10.1).
+5b. Heute Abend: Test Nachschlagewerk WoW-API nach berichte/Supervisor/*-Nachschlagewerk WoW-API-pruefung-und-testplan.md (nur dieses Werkzeug, Version 0.10.1).
 6. Regeln: Repo öffentlich (keine Namen/Tokens), nur prüfen und Aufträge schreiben, keinen Addon-Code ändern, Zeit aus TZ=Europe/Zurich date,
    nach jedem Push git fetch -q && git show origin/main:<Datei> prüfen.

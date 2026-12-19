@@ -189,7 +189,7 @@ Wer Anzeigen, Empfehlungen oder Meldungen baut, prüft oder beauftragt, liest vo
 
 ## Nachschlagewerk WoW-API (Nutzer 17.12.2026 19:22)
 
-Fragen "gibt es Funktion/Event X in WoW Forever, welche Signatur": Hated WoW MCP 0.10.1 in der eigenen Cloud-Sitzung nachschlagen,
+Fragen "gibt es Funktion/Event X in WoW Forever, welche Signatur": Nachschlagewerk WoW-API 0.10.1 in der eigenen Cloud-Sitzung nachschlagen,
 nicht raten. Anleitung und Regeln: `shared/wissen/nachschlagewerk-wow-api.md`. Kein Ersatz für addon_check.
 
 ## Code-Regeln (Kurzfassung – Quelle bleibt die jeweilige Datei)

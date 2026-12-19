@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 08:47 (über Spieltest) Nachschlagewerk WoW-API: Name des Werkzeugs/Pakets und Download-Befehle dürfen im öffentlichen Repo nicht vorkommen; öffentlich nur "Nachschlagewerk WoW-API". Bereinigt (Supervisor 08:55); Git-Geschichte unverändert (Umschreiben nur mit OK).
 - 08:33 AHledger: weiter alle Märkte sammeln (Allianz + drei übrige EU-Horde), "wir knüpfen nahtlos an die AHL-Daten an, damit wir ein vollständiges Bild haben"; die eigene Forever-Tabelle setzt später lückenlos an diese Reihen an. -> MARKT-HORDE-EU1 angenommen, PIN-HORDE.
 - 08:25 Forever-Preistabelle: Zugriff des Jobs über einen "Eigenen Ordner" (/var/lib/gs-forever, nur Kennzahlen, Gruppe gsrunner) statt Rechte im Bot-Ordner. -> FOREVER-ORDNER1.
 - 08:17 Reihenfolge: "wir machen ahs sauber fertig..dann der rest" – zuerst AHSentinel fertig (offene H-Punkte, Abnahmen im Spiel); BuffSentinel, ProfessionSentinel, GuildSentinel, ThreatSentinel, LevelPilot warten ("da warten wir noch"). Eigene Preistabelle (Forever, RM/Discord/Homezugriff) läuft weiter, weil sie AHS dient.
@@ -43,9 +44,9 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 - 19:53 Sniper: wird eine Raste gedreht, pausiert die Sniper-Suche, solange gedreht wird (Präzisierung 19:54: sobald die Raste freigegeben ist, sofort weitersuchen – nur so schnell, wie der Server es zulässt; keine feste Wartezeit; Höchstdauer als Sicherung). Ergänzt 16.12. 19:36 ("Suchen und Kaufen dürfen sich nicht blockieren"): Kaufen hat beim Drehen Vorrang.
 
 - 19:43 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS H113 Lockangebot bei Rest 1 -> Variante (i): bleibt ohne Treffer, nur Grund "nur Lockangebot (Rest n)" in Diag/Fenster; (ii) Lockangebot kaufen = Kaufweg -> nur der Nutzer. H112-Vorschlag (keine Sniper-Suche bei frischem Einzel-Treffer) WARTET AUF NUTZER (berührt Entscheid 16.12. 19:36). Einzelheiten: offen-ahsentinel.txt oben.
-- 19:22 Hated WoW MCP (0.10.1) fest als Nachschlagewerk für WoW-API-Fragen (Funktionen, Events, Signaturen, Blizzard-Code), nicht als automatische Prüfung; in der Cloud-Sitzung, kein Server, kein Node am PC. Gilt für alle Sitzungen (Supervisor 19:2x): shared/wissen/nachschlagewerk-wow-api.md, Hinweis in CLAUDE.md.
+- 19:22 Nachschlagewerk WoW-API (0.10.1) fest als Nachschlagewerk für WoW-API-Fragen (Funktionen, Events, Signaturen, Blizzard-Code), nicht als automatische Prüfung; in der Cloud-Sitzung, kein Server, kein Node am PC. Gilt für alle Sitzungen (Supervisor 19:2x): shared/wissen/nachschlagewerk-wow-api.md, Hinweis in CLAUDE.md.
 
-- 18:27 WoW-MCP-Werkzeuge: nur Hated WoW MCP (Addon-Entwicklung) heute Abend am PC testen (Code vorher geprüft). Preis-Dienste (Forever AH, Umbral, wow-ah-mcp), Spieldaten- und Charakter-Werkzeuge NICHT verwenden.
+- 18:27 WoW-MCP-Werkzeuge: nur Nachschlagewerk WoW-API (Addon-Entwicklung) heute Abend am PC testen (Code vorher geprüft). Preis-Dienste (Forever AH, Umbral, wow-ah-mcp), Spieldaten- und Charakter-Werkzeuge NICHT verwenden.
 
 
 

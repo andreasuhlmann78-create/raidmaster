@@ -6,7 +6,7 @@ Datei-Abgleich gegen 880: Seller.lua, UI_Sell.lua, UI_Main.lua (H153 Tooltips), 
 (a) GESCHICHTE BELEGT: 1 je Klick seit jeher – "AH Analyzer Pro 5.9" (download/AHAnalyzerPro-5.9.zip im raidmaster, Seller.lua 417–419: postQty = 1,
  PostItem(loc, duration, 1, nil, unitPrice)), Code-Repo ab 0.65.329 unverändert bis 880. Kein Entscheid, Auftrag oder Bericht nennt einen Schutzgrund -> keine bewusste
  Schutz-Änderung; nicht zurückgebaut, sondern neu gebaut. "Konnte es das früher" meint vermutlich Blizzards Fenster (Anzahl n, ein Klick).
-(b) GEBAUT wie Blizzard (laut Werkzeug hated-wow-mcp 0.10.1, Stand 20.11.: PostItem(item, duration, quantity, bid, buyout) -> needsConfirmation; Blizzard_AuctionHouse-
+(b) GEBAUT wie Blizzard (laut Werkzeug Nachschlagewerk WoW-API 0.10.1, Stand 20.11.: PostItem(item, duration, quantity, bid, buyout) -> needsConfirmation; Blizzard_AuctionHouse-
  ItemSellFrame forever 471–498: StartPost(GetPostDetails) = quantity und buyout je Stück; Fortschritt AUCTION_MULTISELL_START/UPDATE/FAILURE):
  Seller 1559–1563: Einzel-Items EIN Aufruf PostItem(loc, duration, Menge, nil, Stückpreis), Menge = min(eingegeben, in den Taschen); altes AH weiter 1.
  1592–1602: Einzahlung je Auktion (CalculateItemDeposit für 1 Stück) × n, pendingPost mit expect = n, created, depOne.

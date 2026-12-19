@@ -1,9 +1,9 @@
-# Hated WoW MCP – Code-Durchsicht und Testplan für heute Abend am PC (Supervisor, 17.12.2026)
+# Nachschlagewerk WoW-API – Code-Durchsicht und Testplan für heute Abend am PC (Supervisor, 17.12.2026)
 
-Entscheid Nutzer 17.12. 18:27: "Ja mach das, den Rest brauchen wir nicht." -> Nur Hated WoW MCP testen. Preis-Dienste (Forever AH, Umbral Market,
+Entscheid Nutzer 17.12. 18:27: "Ja mach das, den Rest brauchen wir nicht." -> Nur Nachschlagewerk WoW-API testen. Preis-Dienste (Forever AH, Umbral Market,
 wow-ah-mcp), Spieldaten- und Charakter-Werkzeuge werden NICHT verbunden oder eingebaut.
 
-## Durchsicht (Paket hated-wow-mcp 0.10.1 von npm, 182 Dateien, 15 MB)
+## Durchsicht (Paket Nachschlagewerk WoW-API 0.10.1 von npm, 182 Dateien, 15 MB)
 - Abhängigkeiten nur 3: @modelcontextprotocol/sdk, fast-xml-parser, zod. Kein preinstall/postinstall-Skript.
 - Netz: nur LESEN beim Abgleich (sync) – GitHub (Gethe/wow-ui-source, Ketho-Ressourcen, wowdev-Listen), wago.tools, Blizzard-Versionsserver.
   Keine POST/PUT-Anfrage, keine Telemetrie, keine Konten, keine Schlüssel nötig.
@@ -16,8 +16,8 @@ wow-ah-mcp), Spieldaten- und Charakter-Werkzeuge werden NICHT verbunden oder ein
 
 ## Test heute Abend (in EINER Sitzung, Vorschlag: AHS-Nachfolger am PC)
 1. Nutzer: Node.js 20+ am PC vorhanden? (node --version). Sonst zuerst installieren.
-2. In Claude Code am PC: claude mcp add wow -- npx -y hated-wow-mcp@0.10.1  (Umgebung WOW_DEFAULT_FLAVOR=forever)
-   Danach einmal: npx -y hated-wow-mcp@0.10.1 sync ui-source -- forever
+(Befehl entfernt – Anleitung bei der Prüf-Sitzung)
+   (Befehl entfernt – Anleitung bei der Prüf-Sitzung)
 3. Prüffragen (Ergebnis mit Belegen in berichte/AHSentinel/):
    a) Signaturen von C_AuctionHouse.SendSearchQuery, PlaceBid, StartCommoditiesPurchase gegen unseren Code (Sniper.lua/Buy.lua) – stimmen alle Aufrufe?
    b) Gibt es in Forever die Funktionen/Events, die AHS heute "vermutet" (Liste aus offen-ahsentinel.txt)?

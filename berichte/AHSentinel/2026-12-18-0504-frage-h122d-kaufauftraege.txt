@@ -2,7 +2,7 @@ AHSentinel – H122 (d) "RASTEN ALS KAUF-AUFTRÄGE, AUSFÜHREN SOBALD DER SERVER
 Stand 0.65.872. Noch nichts gebaut für (d).
 1) WARUM NICHT (Beleg):
  - Blizzards Forever-Doku (Blizzard_APIDocumentationGenerated/AuctionHouseDocumentation.lua 852–855, Gethe/wow-ui-source@forever): C_AuctionHouse.PlaceBid
-   HasRestrictions = true (ebenso StartCommoditiesPurchase/ConfirmCommoditiesPurchase/PostItem, laut Werkzeug hated-wow-mcp 0.10.1 "AllowedWhenUntainted").
+   HasRestrictions = true (ebenso StartCommoditiesPurchase/ConfirmCommoditiesPurchase/PostItem, laut Werkzeug Nachschlagewerk WoW-API 0.10.1 "AllowedWhenUntainted").
    = nur aus einem echten Tastendruck/Mausrad/Klick. Ein Auftrag, der beim Ereignis AUCTION_HOUSE_THROTTLED_SYSTEM_READY oder im Takt ausgeführt wird, hat keinen.
  - Im Spiel belegt: Befund 8. Nov. (ADDON_ACTION_BLOCKED bei Kauf ohne Tastendruck), Sn:AutoReserveBlocked (Sniper.lua ~4198) = in Forever immer true.
  - Schon entschieden: FREIGABE SUPERVISOR 17.12. 20:21 – "Raste bei nicht bereit merken und ausführen, sobald bereit" ENTFÄLLT (Forever blockt Kauf ohne Tastendruck).

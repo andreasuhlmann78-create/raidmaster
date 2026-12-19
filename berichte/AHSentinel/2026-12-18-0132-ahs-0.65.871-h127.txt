@@ -1,7 +1,7 @@
 AHSentinel 0.65.871 – H127 KLEINIGKEITEN (1)–(6) – umgesetzt bzw. begründet, zur Prüfung
 Zeit 01:32 (Europe/Zurich, 2026-12-18). Auf 0.65.870 aufgebaut. Zip md5 18b79a72. 122 Dateien. addon_check OK. Nur announce/.
 Datei-Abgleich gegen 870: TestRoutine.lua, SniperTest.lua, Sniper.lua, Characters.lua (Kommentar), Crafting.lua (Kommentar), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
-Nachgeschlagen (laut Werkzeug hated-wow-mcp 0.10.1, Stand 20.11.) und gegen Blizzards Forever-UI-Code (Gethe/wow-ui-source@forever) geprüft:
+Nachgeschlagen (laut Werkzeug Nachschlagewerk WoW-API 0.10.1, Stand 20.11.) und gegen Blizzards Forever-UI-Code (Gethe/wow-ui-source@forever) geprüft:
  (1) TestRoutine 3546: Rückfall C_CVar.GetCVar eingebaut. ABER Befund-Annahme "in Forever nur C_CVar.GetCVar" stimmt nicht: Blizzards Forever-Code ruft das globale GetCVar
      selbst auf (z. B. GetCVar("colorblindMode")). "Rechenzeit je Addon: aus" heisst darum: scriptProfile = 0 (Standard) – Verdacht, im Spiel zu prüfen (/dump GetCVar("scriptProfile")).
  (2) TestRoutine 5275: Kommentar berichtigt – GetAddOnMemoryUsage/UpdateAddOnMemoryUsage sind in Forever GLOBAL (System PerformanceScript, globals); C_AddOns-Rückfall nur

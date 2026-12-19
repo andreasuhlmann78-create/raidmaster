@@ -783,7 +783,7 @@ WARTET AUF NUTZER (Supervisor 17.12. 19:43) – Vorschlag H112 (Bericht messung-
  Aufgabe des Snipers … Suchen und Kaufen dürfen sich nicht blockieren") – er hält andere Ziele bis 30 s an. Abwägung gegen einen Nutzer-Entscheid -> nicht durch den
  Supervisor. Empfehlung Supervisor: ja, mit Zeitlimit = RESULT_FRESH und nur für Einzel-Treffer, nach der Messung H122 (a). Bis dahin: H122 (a)+(b) wie beauftragt.
 
-AUSWERTUNG HATED-WOW-MCP-VERGLEICH (Supervisor 17.12. 17.12. 19:23) – Bericht berichte/Spieltest/2026-12-17-1930-hated-wow-mcp-vergleich.txt (externer Prüfer, 0.65.858).
+AUSWERTUNG Nachschlagewerk WoW-API-VERGLEICH (Supervisor 17.12. 17.12. 19:23) – Bericht berichte/Spieltest/2026-12-17-1930-Nachschlagewerk WoW-API-vergleich.txt (externer Prüfer, 0.65.858).
  Ergebnis: alle 39 C_AuctionHouse-Funktionen (98 Aufrufe) gibt es in Forever, Argumente stimmen (3 Doku-Abweichungen = Blizzard ruft selbst so auf). Neue Befunde H126, H127.
  Nachgeprüft: Seller.lua 1531/1542 (858) werten nur ok/err von pcall aus; grep ConfirmPost/POST_WARNING/needsConfirmation im ganzen Addon: 0 Treffer ✓.
  Neu für alle: shared/wissen/nachschlagewerk-wow-api.md (Entscheid Nutzer 19:22) – API-Fragen dort nachschlagen statt raten.

@@ -1,15 +1,15 @@
 Nachschlagewerk WoW-API – API-VERGLEICH AHSENTINEL 0.65.858 GEGEN WOW FOREVER
-Stand: 17.12.2026 19:30 · Prüfer: extern (KEIN Name) · Auftrag: auftraege/Spieltest/anweisung-Nachschlagewerk WoW-API-2026-12-17.txt
+Stand: 17.12.2026 19:30 · Prüfer: extern (KEIN Name) · Auftrag: auftraege/Spieltest/anweisung-nachschlagewerk-2026-12-17.txt
 Nicht im Spiel, nur Code gelesen. Nichts am Addon geändert, nichts veröffentlicht.
 belegt = selbst gesehen (Datei:Zeile); Verdacht = zu prüfen
 
 GRUNDLAGE
-- Werkzeug: Nachschlagewerk WoW-API 0.10.1 (npm pack, feste Version), in der Cloud-Sitzung (Node 22). Als MCP-Server über stdio angesprochen
+(Befehl entfernt – Anleitung bei der Prüf-Sitzung)
   (eigenes kleines Skript, kein Eintrag in Claude-Einstellungen). Daten: data/api-forever.json, Stand 20.11.2026
   (Gethe/wow-ui-source@forever): 6624 Funktionen, 1817 Events.
-- Zusätzlich Blizzard-UI-Quellcode Forever geladen (sync ui-source forever, 4494 Dateien) für wow_ui_grep.
+- Zusätzlich Blizzard-UI-Quellcode Forever geladen (sync ui-source forever, 4494 Dateien) für UI-Suche.
 - Addon: announce/ahsentinel__ahsentinel-0.65.858.AHSentinel.zip, 113 Lua-Dateien.
-- Eigenes Vergleichsskript (Python) für a)–c), dazu wow_lua_lint (flavor forever, alle Dateien) und wow_toc_validate.
+- Eigenes Vergleichsskript (Python) für a)–c), dazu Lint (flavor forever, alle Dateien) und TOC-Prüfung.
 
 KURZ
 1. Alle 39 Auktionshaus-Funktionen, die AHS auf Forever aufruft (98 Aufrufe), gibt es in Forever. Anzahl Argumente stimmt bei 35;
@@ -121,7 +121,7 @@ BEFUND 1 (MITTEL, Verdacht, zu prüfen) – Einstell-Bestätigung fehlt
 
 === d) LUA- UND TOC-PRÜFUNG DES WERKZEUGS ===
  addon_check (diese Sitzung, mit lupa/Lua 5.1): «ahsentinel__ahsentinel-0.65.858.AHSentinel.zip: OK», alle Teiltests bestanden.
- wow_lua_lint (forever, 113 Dateien): 11 Fehler, 206 Warnungen, 79 Hinweise. Bewertet:
+ Lint (forever, 113 Dateien): 11 Fehler, 206 Warnungen, 79 Hinweise. Bewertet:
  - 11× «taint/overwrite-api» (log/max): FEHLALARM – es sind Funktions-Parameter (Activity.lua:294, Fremd.lua:85, GoldSentinelTest.lua:74,
    UI_FarmLive.lua:545, Waves.lua:395/552), keine globalen Zuweisungen.
  - 92× «taint/combat-locked» (DEWindow.lua 88×, AHAnalyzerPro.lua 4×): FEHLALARM – DEWindow prüft über A:InCombat() (DEWindow.lua:34,
@@ -130,7 +130,7 @@ BEFUND 1 (MITTEL, Verdacht, zu prüfen) – Einstell-Bestätigung fehlt
  - 10× «api/moved-to-namespace», 2× «api/renamed»: alle mit Rückfall (siehe c). Nichts zu tun.
  - 1× «combat-log-getcombatloginfo» TestRoutine.lua:5060: Fehlalarm (nur IsEventRegistered-Abfrage).
  - Hinweise «onupdate-string-alloc» (z. B. Sniper.lua:5655, :5862): Text/format im OnUpdate. Nur zur Kenntnis (Leistung, leistung.md).
- wow_toc_validate:
+ TOC-Prüfung:
  - Interface-Zeile listet 11508 und 11509, 20505 und 20506, 30405 und 38002: Werkzeug meldet je die ältere Nummer als «veraltet»
    (Info). Unkritisch, die neuen stehen auch drin. 120107 ist neuer als dem Werkzeug bekannt (120105).
  - Data\Names_*.lua / Data\Search_*.lua mit Backslash (TOC Zeile 48 ff.): auf Windows OK, auf macOS würden sie nicht laden. Niedrig.

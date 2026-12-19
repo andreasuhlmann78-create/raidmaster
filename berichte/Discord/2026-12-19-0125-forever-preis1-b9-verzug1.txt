@@ -5,7 +5,7 @@ main bleibt 1.5.216. Nach der Annahme beide Commits auf main übernehmen (cherry
 1) BEDINGUNG 9 – Restlaufzeit-Klassen gegen den ECHTEN Abstand
 - Klassen-Untergrenzen, belegt (warcraft.wiki.gg API GetAuctionItemTimeLeft + C_AuctionHouse.GetTimeLeftBandInfo; wowprogramming GetAuctionItemTimeLeft):
   SHORT < 30 Min., MEDIUM 30 Min.–2 Std., LONG 2–12 Std., VERY_LONG > 12 Std. -> Untergrenzen 0 / 1'800 / 7'200 / 43'200 s.
-  (Für das Hated-WoW-Nachschlagewerk hat diese Sitzung keinen Zugang; die drei Quellen stimmen überein.)
+  (Für das Nachschlagewerk WoW-API hat diese Sitzung keinen Zugang; die drei Quellen stimmen überein.)
 - Regel: Eine Klasse zählt für weg_q nur, wenn ihre Untergrenze > Abstand der zwei Stände (strikt). Alles andere Verschwundene -> neue Spalte weg_ablauf_q
   (ersetzt weg_kurz_q aus 1.5.217; Teil B ist noch nicht gebaut, kein Leser betroffen).
   1 Std. (3'603 s): LONG + VERY_LONG zählen, MEDIUM nicht. Der gemessene Fall 21:03:10 -> 23:02:47 = 7'177 s: LONG + VERY_LONG.
