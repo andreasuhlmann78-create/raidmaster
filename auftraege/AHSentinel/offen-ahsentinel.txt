@@ -1,6 +1,6 @@
-RELEASE-PRÜFPUNKT R1 (HOCH, BESTÄTIGT 16:31: auch nach Warten + Aktualisieren + neuem Scan leer – vor CurseForge, Bild des Nutzers 19.12. 16:29, 0.65.895): Markt › Entzaubern ist LEER ("Gerade nichts in dieser Ansicht", unten "Wird berechnet …"),
- obwohl Kopf "Treffer je Weg: … Entzaubern 94 % (50)", 7930 Items, letzter Scan vor 45 Min. Belegen: bleibt die Liste leer (Berechnung hängt? Filter aus H167/H168/H171 auch auf Markt
- angewandt? Scan zu alt?) – Ursache im Code, Test mit Gegenprobe 894. Ohne Klärung KEINE Release-Freigabe.
+RELEASE-PRÜFPUNKT R1 (Supervisor 16:32, UMGESTUFT auf MITTEL, kein Release-Hindernis): Ursache laut Nutzer 16:32 – in Kaufen › Entzauber-Schnäppchen lief noch die eigene Liste;
+ dadurch blieb Markt › Entzaubern leer ("Wird berechnet …"). Auftrag: beide Ansichten dürfen sich nicht gegenseitig blockieren – Markt zeigt die Liste trotzdem (gemeinsames Ergebnis nutzen)
+ oder mindestens den Hinweis "wird gerade in Kaufen › Entzauber-Schnäppchen berechnet". Zeitlimit statt endlosem "Wird berechnet". Darf nach der Release kommen.
 
 PRÜFUNG 0.65.895 (Supervisor 19.12. 16:15, Sicherheits-Wecker, Diff 894 -> 895) – H181 Punkte 1–4 und 6 ANGENOMMEN (Code); BEFUND H183 NIEDRIG. Release-Kandidat folgt (Bericht "RELEASE-KANDIDAT" noch nicht da).
  Zip md5 fbd9f90e ✓ (= Bericht 1548), 122 Dateien ✓. Datei-Abgleich 894/895 je eigener Ordner (diff -rq): genau Sniper, TestRoutine, AHAnalyzerPro (Version), toc, CHANGELOG EN/DE ✓ (= Bericht).
