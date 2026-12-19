@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 08:17 Reihenfolge: "wir machen ahs sauber fertig..dann der rest" – zuerst AHSentinel fertig (offene H-Punkte, Abnahmen im Spiel); BuffSentinel, ProfessionSentinel, GuildSentinel, ThreatSentinel, LevelPilot warten ("da warten wir noch"). Eigene Preistabelle (Forever, RM/Discord/Homezugriff) läuft weiter, weil sie AHS dient.
 - 07:49 AHS Sniper: Statuszeile über die volle Breite (Vorschlag AHS, damit lange Sprachen nicht abgeschnitten werden) – "ja". -> H158.
 - 07:49 AHS Verlauf: eigene Zeile "Anzahlung zurück", wenn nach einem Verkauf die Einzahlung zurückkommt – "ja" (nur Anzeige, Buchhaltung unverändert). -> H157.
 - 07:49 AHS H148 (a2): Grenze für den zweiten Klick "1 kupfer" – schon 1c unter dem Vorschlag (V1) braucht der Fehlpreis zwei Klicks; keine Mindestgrenze. So wie in 0.65.879 gebaut.
