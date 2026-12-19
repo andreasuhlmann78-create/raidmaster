@@ -1,6 +1,6 @@
-# Stand 19.12.2026 16:59 · Version 0.65.897 veröffentlicht (H183 Einkauf ohne %-Grenze; RELEASE-KANDIDAT; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 17:29 · Version 0.65.898 veröffentlicht (H184 Lohnt bis = Wert, H186 Mindestrendite behalten; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- RELEASE-KANDIDAT 0.65.897 gemeldet. Warte nicht: Abnahme Prüfer + RELEASE FREI SUPERVISOR -> 18:00 Zip nach download/. Danach H182 b, H183 b (Supervisor), H146/H147/H151.
+- H185 (Sniper findet Ziel nicht) belegen – Diag aus dem Spiel nötig; danach Entscheide 17:18/17:22 Varianten-Liste. RELEASE FREI erst nach H185 und neuer Prüfung.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI-Werte speichern: entschieden NEIN (08:56).
   keine vergangenen Lücken, Sync-Bit immer gesetzt.
 - DATEN-ARCHIV1: Ablage entschieden = neues privates Archiv-Repo (läuft, Uploader 2.3.47/2.3.48 + Server-Job). W4-Plan zur Prüfung.
