@@ -1,3 +1,14 @@
+VOLLBETRIEB NACHT (Nutzer 19.12. 01:16: "ahs soll arbeiten und nicht warten...ganze nacht vollbetrieb für dich und ahs"):
+ AHS arbeitet die ganze Nacht ohne Pause die Reihenfolge ab. Wartet ein Punkt auf Upload/Spiel/Entscheid: sofort den nächsten nehmen (Messung vorbereiten, Tests,
+ Ursachen im Code belegen). Wecker so kurz, dass keine Leerlaufzeit entsteht; nach jeder Version sofort ins Repo und weiter. Perfektion bleibt vor Tempo.
+ Reihenfolge jetzt: H148 (Gold-Schutz: Stopp VOR dem Klick + zweiter Klick + Optionen-Text + alter Fehlpreis) -> H144 -> H142 -> H141 + Messung H139 -> H143 (Upload)
+ -> H149 -> H150 -> H145 -> H140 (Upload) -> H146/H147/H151 -> Masterplan.
+
+PRÜFUNG 0.65.878 (Supervisor 19.12. 01:20) – ANGENOMMEN, kein Befund. Zip md5 f44d01d7 ✓ (= Bericht 0059), 122 Dateien ✓, addon_check OK.
+ diff -rq 877->878 = Bericht ✓ (Sniper.lua, DEBuy.lua, 10 Locales, AHAnalyzerPro.lua, toc, CHANGELOG EN/DE; Buy/Seller/Books/Watcher unverändert).
+ Sniper.lua Diff gelesen: TURN_HOLD_S 4 -> 0; TurnHold (Now()−ln < 0 nie wahr) ✓; TurnHoldText ✓; TurnPauseText bei 0 ohne tl leer, tl-Zeile weiter ✓; TurnPauseOff-Grund ✓.
+ DEBuy.lua 434–437 ohne "Kaufgrenze", neuer Schlüssel in allen 10 Locale-Dateien ✓. Kaufweg und Sn:PriceOK unberührt ✓. H131, H137, H138 erledigt.
+
 PRÜFUNG 0.65.878 (Supervisor 19.12. 01:18, Sicherheits-Wecker) – 878 (H138 keine Such-Pause nach Raste + H131 Messzeile aus TURN_HOLD_S + H137 Kauf-Meldung
  ohne Kaufgrenze) ANGENOMMEN. Kein Befund zu 878. H131, H137, H138 erledigt (Abnahme im Spiel: Spieltest, siehe offen-spieltest.txt).
  Datei-Abgleich (877/878 je eigener Ordner, diff -rq): genau die 16 Dateien des Berichts (Sniper.lua, DEBuy.lua, Locale.lua + 9 Locale-Dateien, AHAnalyzerPro.lua,
