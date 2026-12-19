@@ -1,3 +1,35 @@
+PRÜFUNG 0.65.878 (Supervisor 19.12. 01:18, Sicherheits-Wecker) – 878 (H138 keine Such-Pause nach Raste + H131 Messzeile aus TURN_HOLD_S + H137 Kauf-Meldung
+ ohne Kaufgrenze) ANGENOMMEN. Kein Befund zu 878. H131, H137, H138 erledigt (Abnahme im Spiel: Spieltest, siehe offen-spieltest.txt).
+ Datei-Abgleich (877/878 je eigener Ordner, diff -rq): genau die 16 Dateien des Berichts (Sniper.lua, DEBuy.lua, Locale.lua + 9 Locale-Dateien, AHAnalyzerPro.lua,
+ toc, CHANGELOG EN/DE); Buy.lua, Seller.lua, Books.lua, Watcher.lua byte-gleich. 122 Dateien, Zip md5 f44d01d7 ✓. addon_check (mit lupa, Lua 5.1): OK, kein FEHLER.
+ Shared-Dateien byte-gleich mit shared/.
+ Sniper.lua Zeile für Zeile: einzige Wert-Änderung TURN_HOLD_S 4 -> 0 (4724). TurnHold (4727–4731): Now() − ln < 0 nie wahr -> nie "Rasten" -> TurnPauseOn nie gerufen,
+ TickInner 5462–5465 fällt auf den normalen Halt (HIT_HOLD 3 s / HIT_HOLD_REPEAT 1,5 s) wie vor 861 ✓ (Entscheid 18.12. 23:32). TurnPauseOff kehrt ohne tpause sofort
+ zurück -> keine leeren "0,0 s"-Zeilen je Takt ✓. TurnPauseText: bei TURN_HOLD_S <= 0 ohne abgeschlossene Pause leer ✓; Text "bis %d s" jetzt aus TurnHoldText (ganze
+ Zahl "%d s", Bruchteil "%.1f s") ✓ (H131). Kaufweg, Sn:PriceOK, Max/Budget-Prüfung unverändert ✓. Ware unverändert (H139 bleibt offen, wie beauftragt).
+ DEBuy.lua 434–437: Meldung ohne "; Kaufgrenze %s", 4 statt 5 Format-Argumente, Platzhalter passen (%s ×4) ✓; Kauf selbst (Judge, inFlight) unverändert.
+ Locales: 1 neuer Schlüssel in allen 10 Locale-Dateien, Platzhalter-Zahl je Sprache 4 ✓; alter Schlüssel bleibt ungenutzt (harmlos). CHANGELOG EN/DE + Announce
+ EN/DE inhaltlich gleich, ohne Nummern ✓. Tests laut Bericht mit Gegenprobe 877 (s878_*); die 4 geänderten s861_rasten_tempo-Prüfungen sind durch H138 begründet
+ (Prüfung "ab der 1. Raste keine eigene Suche" gilt nur noch bei TURN_HOLD_S > 0) – zulässig, Käufe je Tempo weiter geprüft.
+ Nachgerechnet: Bericht-Beispiel Wert 4s − Preis 3s = +1s ✓.
+
+H152 (NIEDRIG, Spieltest Runde 11 Nachträge R11-10 bis R11-13, im Code 878 belegt) ENTZAUBER-LISTE: SORTIEREN, SUCHE, MESSLÜCKE STUFE 61:
+ (a) Kaufen › Einkauf mit Entzauber-Schnäppchen: Kopfklick auf "Rendite %", "Preis", "Gewinn" usw. tut nichts. Belegt: UI_Buy.lua 525 ff. p.deTable hat sortKey "gain",
+     aber kein cfg.sortValue; UI_Main.lua 1011 "if cfg.sortValue == nil or col.noSort then return end" -> alle Köpfe tot. Auftrag: sortValue wie in der Schnäppchen-
+     Tabelle ergänzen (Zahlenwerte, nicht Text), Test mit Gegenprobe 878 (Klick sortiert / sortiert nicht).
+     Ein zusätzlicher Listenfilter "Gewinn ab …"/"Rendite ab …" ist ein WUNSCH (Liste kauft seit H106 bewusst jedes Teil mit Gewinn > 0) -> WARTET AUF NUTZER, nicht bauen.
+ (b) Einkauf-Suche "Staub" fand nur "Sternenstaubband", nicht "Illusionsstaub"/"Seltsamer Staub" (voller Name findet sie). Verdacht, zu messen: Server-Suche
+     (Wortanfang?) oder eigener Filter von AHS – Ursache im Bericht belegen, erst dann ändern. Keine zusätzlichen AH-Anfragen (H143).
+ (c) Messlücke: Stufe 61–65 (Band 11, grün, Rüstung) ohne Salvager n = 0 -> Kaufgrenze/Liste beruhen dort nur auf der Classic-Tabelle. Nur Messung: in der Diagnose
+     je Band n ohne/mit Buff ausweisen (schon in deStats), damit der Spieltest gezielt ohne Buff entzaubern kann. GSSalvagerMess kennt Item/Stufe nicht ("?:?:?") –
+     belegen, ob AHS die Itemstufe beim Entzaubern mitschreiben kann (dann zuordenbar). Splitter mit Buff 5/224 = 2,2 % statt Tabelle 5 % (erwartet ~11): Verdacht,
+     zu messen, kleine Zahl.
+ Nachgerechnet (Supervisor): Tooltip Kriegsanführer-Schultern 0,75 × 3,5 × 17s60 = 46s20 + 0,20 × 2,5 × 3g22 = 1g61 + 0,05 × 2g07s45 = 10s37 -> 2g17s57, −5 % = 2g06s69 ✓;
+ Gewinn 2g06s69 − 2g53 = −46s31 (−18,3 %) ✓; Salvager aus 224 Messungen (642 Staub, 163 Essenz, 5 Splitter): brutto 2g89s39, −5 % = 2g74s92 (Tooltip 2g74s91, 1c Rundung) ✓,
+ Verhältnis 1,33 ✓, mit Salvager +21s91 (+8,7 %) ✓; live 2g18s47 −5 % = 2g07s55 (Abweichung 0,4 %) ✓.
+ Nebenbefund R11-11 "Liste unvollständig – der Server hat nicht alle Angebote geliefert": Hinweis ist richtig gezeigt (kein Befund), gehört zu H143/H145-Beobachtung.
+ Reihenfolge unverändert: H148 -> H144 -> H142 -> H143/H139/H141 -> H149, H150 -> Rest NIEDRIG (H152 (a) darf mit einer anderen UI-Version mitkommen).
+
 AUSWERTUNG SPIELTEST RUNDE 11 (Supervisor 19.12. 00:55) – berichte/Spieltest/2026-12-19-0042-…-runde11 mit Nachträgen R11-8/R11-9 (0.65.877).
  Gold nachgerechnet: 181g73s99 −1c −45c = 181g73s53 ✓; −1c (5s-Gürtel) = 181g73s52 ✓; −8 × 1c (Serie) = 181g73s44 ✓. Entzauber-Schnäppchen R11-4: 5 Zeilen nachgerechnet ✓.
 
