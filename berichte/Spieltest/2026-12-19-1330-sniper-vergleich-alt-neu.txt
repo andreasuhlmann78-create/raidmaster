@@ -1,0 +1,37 @@
+Sniper-Vergleich alt (0.65.441, 28.11.) gegen neu (0.65.888) – AUFTRAG SNIPER-VERGLEICH-ALT – externer Prüfer
+Zeit: 19.12.2026 13:30 (Europe/Zurich). Auf Wunsch des Nutzers 13:21 ("kannst du das nicht in der Theorie testen..wir haben ja alle Daten") OHNE Downgrade im Spiel:
+Code-Vergleich + vorhandene Messdaten aus dem Repo. Kein Eingriff auf dem PC, kein Gold. Keine Namen.
+
+QUELLEN
+ Code: 0.65.441 aus der Git-Geschichte (7d5639147, Zip md5 1373eb80, 91 Dateien) gegen 0.65.888 (announce, gelesen).
+ Messdaten alt: testberichte/diagnose/AHSentinel/0.65.437–0.65.443 (Git-Geschichte, Sniper-Takt SN-T2) und testberichte/diagnose/GSSniperLog/1.7-* mit
+  AHSentinel 0.65.443/0.65.445 (KAUF-GESENDET/KAUF-OK mit Zeitstempel, 29.11.).
+ Messdaten neu: Runde 13/15 (884/888), Messung 12:51–12:54 (Blizzard-Ereignisse), Vorher-Messung 13:11 (Suchen).
+
+1. KAUFWEG – GLEICH (belegt, Code)
+ Sniper:Buy in 441 und 888 Zeile für Zeile gleich gebaut: Kauf nur, wenn A:QueryReady() (= C_AuctionHouse.IsThrottledMessageSystemReady); sonst Raste still
+ übergehen ("Server noch nicht bereit – Raste wartet"). PlaceBid / StartCommoditiesPurchase identisch. 888 misst nur mehr (NoteNotReady, nWhy).
+ -> Die Server-Sperre nach jedem Kauf traf 441 genauso; eine Raste in der Sperre ging auch in 441 verloren.
+
+2. SUCHE – UNTERSCHIED (belegt, Code + Messdaten)
+ 441: keine Such-Pause (kein TURN_HOLD, kein HIT_WAIT) – Sniper sucht auch während der Spieler dreht.
+  SN-T2 der Diagnosen 0.65.440/441/443: Suchen-Abstand Median 0,70–0,75 s (Min 0,67 s); "Server nicht bereit" je Suche Median 0,41–0,52 s.
+  -> Der Server war in 441 fast ununterbrochen mit Such-Anfragen belegt (jede Suche sperrt ~0,6–0,7 s, Messung 13:11). Jede Raste hatte damit eine hohe Chance,
+     in eine Such-Sperre zu fallen.
+ 888: keine Suche, solange ein kaufbarer Treffer wartet (bis 10 s) -> der Server ist zwischen den Käufen frei (letzte Anfrage > 20 s, SERVER-BEREIT 12:47:19).
+
+3. TATSÄCHLICHE KÄUFE ALT (GSSniperLog, 29.11., AHS 0.65.443/445)
+ Alle vom Sniper gesendeten Käufe: Antwort nach 0,21–0,46 s; kürzester Abstand zweier Käufe 3,3 s (16:04:41,4 -> 16:04:44,7) und 3,9 s (16:05:34,0 -> 16:05:37,9);
+ sonst Minuten. Keine Serie mit Abstand < 3 s in den alten Daten. Rasten ohne Kauf wurden damals nicht gezählt (Zählung gibt es erst seit H90/882).
+ Neu (888): 1-s-Takt 4/6, 0,7-s-Takt 3/6, Käufe im Abstand von 1,1 s (12:47:06 -> 12:47:08 -> 12:47:09), Nutzer-Serien 10:07–10:08 ~1 Kauf je 1,3 s.
+
+ERGEBNIS
+ alt gegen neu je Takt: für 441 gibt es keine Serienmessung; aus Code und Daten folgt:
+  - gleiche Kaufregel und gleiche Server-Sperre je Kauf;
+  - 441 belegte den Server zusätzlich alle ~0,7 s mit einer Suche -> bei schnellem Drehen eher MEHR verlorene Rasten als 888 (Verdacht, aus den Daten gut gestützt);
+  - die alten Daten zeigen nie mehr als 1 Kauf je ~3 s.
+ => Kein Beleg, dass der Sniper am 28.11. pro Raste schneller war. Wahrscheinlich war er langsamer; das Gefühl "gut so" kam vermutlich daher, dass damals
+    einzelne Käufe ohne Serien gemacht wurden (Treffer seltener, Rasten ohne Kauf nicht angezeigt). Verdacht, nicht messbar ohne Downgrade.
+ Auffällig (Verdacht, zu messen): Server-Antwort auf einen Kauf alt 0,21–0,46 s, heute 0,66 s (1 Messung 12:54) – evtl. Server-Last/Uhrzeit. Bei der Abnahme von
+ H176 die Zeit SENT -> RESPONSE je Kauf mehrfach messen (Tageszeit notieren).
+ Empfehlung: kein Downgrade-Test nötig; H176 (Such-Pause an Drehen koppeln) behebt den Stillstand, ohne die Such-Sperren von 441 zurückzubringen.
