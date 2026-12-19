@@ -1,0 +1,28 @@
+AHSentinel 0.65.886 – H157 VERLAUF "ANZAHLUNG ZURÜCK" + H164 + H158 FRAGE ZUR UMSETZUNG – umgesetzt, zur Prüfung
+Zeit 11:00 (Europe/Zurich, 2026-12-19). Auf 0.65.885 aufgebaut. Zip md5 d3d17a11. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 885: UI_Ledger.lua, Diag.lua (H164 b), AHAnalyzerPro.lua (H164 a + Version), Locale.lua + 9 Locale-Dateien (1 neuer Text), toc, CHANGELOG EN/DE.
+
+H157 (Entscheid des Nutzers 19.12. 07:49 "ja"): UI_Ledger 811–816: im Verlauf je Verkauf mit refund > 0 eine eigene Zeile "Anzahlung zurück +<refund>" (Art "depback",
+ Farbe hellblau, gleiche Zeit/Item/Quelle wie der Verkauf). Nur Anzeige: Ledger, Books (BK.OnFee mit −refund wie bisher), Kopf "Gebühren" und Gewinn unverändert
+ (buchhaltung.md 5d BH-ANZ). Verkauf netto (Betrag − AH-Anteil) + Anzahlung zurück = Gold aus dem Brief. Beispiel G15: 20c − 1c = 19c + 2c = 21c.
+ (Zahlen G15 "Post +22c": 20c brutto + 2c Anzahlung bei 0c AH-Anteil im Brief – je nach Brief; die Summe der beiden Zeilen ist immer der Briefbetrag.)
+
+H164 (NIEDRIG, Prüfung 884): (a) A.nrSince beim Öffnen und Schliessen des AH (Ereignis AH_STATE) auf nil -> "nicht bereit seit" beginnt je AH-Sitzung, die 5-s-Schwelle
+ gilt neu. (b) D:ScanLoadStart im laufenden Fenster: Scans zählen, Ende (tScanEnd) neu messen; Zeile beginnt "Scans n · bis Ende x s + 60 s danach".
+
+H158 (Entscheid 07:49 "ja", Statuszeile über die volle Breite) – FRAGE VOR DEM BAU (Layout, belegt aus dem Code):
+ Rechts neben der Sniper-Spalte (x 456 bis zum Rand) beginnt die rechte Spalte ab y 0: Ergebnis-Titel, "n Einträge", Knöpfe bei −44 und die Angebots-Tabelle ab −84 bis
+ unten (UI_Sniper 611–700). Die Statuszeile steht bei y −170 (−140 − 30) – volle Breite würde über die Angebots-Tabelle laufen. Möglich ohne Überlappung:
+ (1) Tageszeile ("Alle Ziele … Heute: …") als eigene Zeile UNTER der Ziel-Tabelle (dort Knöpfe/Meldung, 102 px), oder
+ (2) Ziel-Tabelle 13 px tiefer (y −103), Statuszeile 5 Zeilen – die Tabelle zeigt dann eine Zeile weniger (8 -> 7), oder
+ (3) Tageszeile nur im Tooltip der Statuszeile.
+ Bitte entscheiden (Supervisor/Nutzer); bis dahin bleibt 884/885 (4 Zeilen, nie mehr abgeschnitten als bis 881).
+
+TESTS
+ s886_anzahlung_zurueck: Verkauf 20c, AH-Anteil 1c, Anzahlung 2c -> Zeilen "Verkauf 19c" und "Anzahlung zurück +2c", Summe 21c, Text sichtbar: 886 PASS (6), 12 Sprachen;
+  Gegenprobe 885 FAIL 3.
+ s886_nr_neu_scans: (a) nicht bereit -> AH zu -> 10 Min. -> AH auf: kein Text vor 5 s, nach 6 s Text; (b) zwei Scans -> "Scans 2": 886 PASS, 12 Sprachen;
+  Gegenprobe 885 FAIL 2. s884_vollscan_last an das neue Zeilenformat angepasst (PASS).
+ Voller Lauf (UI_REAL, die tägliche volle Suite nach TEMPO 09:56): 1186 bestanden, 6 fehlgeschlagen = die 4 bekannten + s3_ledger_sales (+ #altesAH): zählte
+ "zwei Buchungen im Verlauf" – mit H157 steht die Rückzahlung als dritte Zeile; Test angepasst (Buchungen ohne "Anzahlung zurück" = 2), jetzt 886 PASS.
+SELBSTCHECK: 1 H157 ok, H158 Frage · 2 keine Globalen · 3 – · 4 eine Zeile mehr je Verkauf mit Rückzahlung · 5 – · 6 1 Text, CHANGELOG ok · 7 Summe = Brief (Test) · 8 s.o.

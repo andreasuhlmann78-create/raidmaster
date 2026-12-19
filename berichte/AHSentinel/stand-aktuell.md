@@ -1,6 +1,6 @@
-# Stand 19.12.2026 09:54 · Version 0.65.885 veröffentlicht (H159–H162, H152; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 11:00 · Version 0.65.886 veröffentlicht (H157 Anzahlung zurück, H164; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 885 zur Prüfung. 886 gebaut: H157 Anzahlung zurück, H164 (voller Lauf folgt). H158: Frage an den Nutzer (volle Breite überlappt rechte Spalte, 3 Varianten). Dann H167 PLAN, H163, H146/H147/H151.
+- 886 zur Prüfung. 887 in Arbeit: H168 Lohnt bis ohne Abschlag (4 Optionen aus), H163 Optionen, H167 Liste nur kaufbar, H158 Variante 2 (betroffene Tests). Dann H169 (HOCH, Sniper).
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
