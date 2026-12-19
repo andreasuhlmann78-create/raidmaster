@@ -1,3 +1,12 @@
+AUFTRAG ARCHIV-REPO1 (Supervisor 19.12. 08:58, HOCH, Entscheid Nutzer 19.12. 08:57: "Homezugriff soll mir helfen, dass ich nur noch die API-Schlüssel einfügen muss"):
+Neues PRIVATES Repo für DATEN-ARCHIV1 (Entscheid 18.12. 04:28) mit dem Nutzer am PC einrichten – der Nutzer gibt nur noch den Schlüssel selbst ein, Homezugriff sieht ihn nie.
+ 1. Vorschlag Name: andreasuhlmann78-create/goldsentinel-archiv (privat, mit README "Archiv GoldSentinel – nur privat, keine Namen"). Mit dem Nutzer bestätigen, dann anlegen
+    (gh repo create … --private, nur wenn gh am PC schon angemeldet ist; sonst Schritt-für-Schritt-Anleitung für github.com/new).
+ 2. Schlüssel vorbereiten: Anleitung für einen FEIN EINGESCHRÄNKTEN Schlüssel (fine-grained token): nur Repo goldsentinel-archiv, nur "Contents: Read and write", Ablauf
+    z. B. 1 Jahr. Der Nutzer erstellt ihn selbst auf github.com und fügt ihn selbst dort ein, wo der Uploader ihn liest (Stelle nennt RaidMaster im Plan ARCHIV-UPLOADER1;
+    uploader_config.json fasst keine Sitzung an – der Nutzer trägt ihn ein bzw. über Schluessel-tauschen.bat, wenn RM das so vorsieht).
+ 3. Belegen (ohne Schlüssel zu sehen): Repo existiert, privat, Sichtbarkeit "private" (gh repo view --json visibility). Bericht ohne Geheimnisse.
+
 ENTSCHEID NUTZER 19.12. 08:25 – FOREVER-RUNNER Zugriff: "Eigener Ordner" (Vorschlag Homezugriff 2026-12-19-0821 Variante c).
 AUFTRAG FOREVER-ORDNER1 (Supervisor 19.12. 08:26, HOCH):
  (1) Homezugriff (mit OK des Nutzers für genau diesen Schritt, sudo): Ordner /var/lib/gs-forever anlegen, Eigentümer raidmaster, Gruppe gsrunner, Rechte 2750 (setgid,

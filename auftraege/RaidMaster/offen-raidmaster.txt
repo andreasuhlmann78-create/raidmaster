@@ -1,3 +1,10 @@
+AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARCHIV1, Plan AHS berichte/AHSentinel/2026-12-16-0514-daten-archiv1-plan.txt):
+ Ablage = NEUES privates Repo (Entscheid 18.12. 04:28), Name voraussichtlich goldsentinel-archiv (legt Homezugriff mit dem Nutzer an, ARCHIV-REPO1).
+ Erst PLAN als Bericht: Uploader liest nach jedem Upload ledger/books.log/deLog/Sniper-/Verkaufs-Ergebnisse aus der AHSentinel-Datei, entfernt/hasht Namen, schreibt nur
+ neue Einträge (Schlüssel laut AHS-Plan, Kennung n) gepackt ins Archiv-Repo, nie ersetzen, Grösse für 1 Jahr. Wo der Uploader den Archiv-Schlüssel liest (eigener Eintrag,
+ der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
+ Supervisor prüft den Plan vor dem Bau.
+
 ENTSCHEID NUTZER 19.12. 08:33: AHledger-Daten weiter sammeln – alle Märkte, Allianz UND die drei übrigen EU-Horde-Märkte ("wir knüpfen nahtlos an die AHL-Daten an,
  damit wir ein vollständiges Bild haben"; "wir holen im Moment noch alle Daten über AHL, auch die der Allianz-Märkte"). Die eigene Forever-Tabelle setzt später nahtlos an
  diese Reihen an (Verlauf/Geschichte ohne Lücke) – bei FOREVER-PREIS1 Stufe 2 so planen.

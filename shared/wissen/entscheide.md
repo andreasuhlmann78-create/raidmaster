@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 08:57 DATEN-ARCHIV1: neues privates Repo noch nicht erstellt – "Homezugriff soll mir helfen, dass ich nur noch die API-Schlüssel einfügen muss". -> ARCHIV-REPO1 (Homezugriff), ARCHIV-UPLOADER1 (RaidMaster, Plan zuerst).
 - 08:56 AHS: Werte des AHledger-Addons im Spiel NICHT speichern – "nein" (eigene Preistabelle kommt).
 - 08:56 AHS Entzauber-Liste: kein Filter "Gewinn ab / Rendite ab" – "alles mit gewinn" (zu H152 a, Vorschlag Spieltest).
 - 08:55 AHS Entzauber-Liste: jedes Teil mit Gewinn > 0 ohne Mengen-Abschlag – "ja weil bei grossen Mengen der Gewinn vermutlich grösser ist %" (Verdacht, wird je Rundengrösse gemessen, MA5).
