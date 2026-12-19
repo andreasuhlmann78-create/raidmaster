@@ -1,0 +1,46 @@
+Spieltest Runde 14 – AHSentinel 0.65.887 (Abnahme NEU ZU TESTEN 885/886/887) – externer Prüfer
+Zeit: 19.12.2026 11:43–11:50 (Europe/Zurich) · Orgrimmar AH · Version im Spiel 0.65.887 (/run GetAddOnMetadata) · keine Namen.
+Vorher gelesen: Nachschlagewerk WoW-API (laut Werkzeug, 0.10.1: C_AuctionHouse.IsThrottledMessageSystemReady/PostItem/PostCommodity/
+StartCommoditiesPurchase/ConfirmCommoditiesPurchase/CancelAuction, C_Container.UseContainerItem, C_Item.GetItemCount; Events
+AUCTION_HOUSE_THROTTLED_SYSTEM_READY/…MESSAGE_DROPPED/AUCTION_CANCELED/AUCTION_HOUSE_AUCTION_CREATED vorhanden; globales GetItemCount nur als
+C_Item.GetItemCount – passt zur Messung im Spiel), wirtschaft-forever.md Abschnitt 0 + 7, entscheide.md 19.12.
+Gold: 11:43:44 1682876 (168g28s76) -> 11:47:29 1682876 – unverändert (nichts gekauft, nichts eingestellt).
+
+ERGEBNISSE
+885-1 Verkaufen 21-fach (Leinengürtel, günstigstes 23c, Preis 4s84): orange "Weit über allen Angeboten (21-fach des günstigsten, 23c) – verkauft sich
+      erst, wenn die billigeren weg sind." sichtbar ✓. "Lade Angebote ..." -> nach der Antwort "geprüft vor 0 Sek.: 45 Angebote" ✓.
+      Zahlen: brutto 4s84, AH-Gebühr 24 (5 % = 24,2) ✓, Erlös 4s60 ✓, Gewinn 4s60 − 23 Einstand − 6 Einstellrisiko = 4s31 ✓.  -> R11-B1/H159 ERLEDIGT-Hinweis.
+885-2 Fehlpreis 23c bei Vorschlag 24c, EIN Klick 11:47:1x: rote Meldung "Nicht eingestellt – der Händler zahlt mehr, unter deinem Einkaufspreis. Nochmal
+      klicken stellt trotzdem ein (10 s)", Knopf "Trotzdem einstellen (23c)"; nach 11 s Meldung weg, Knopf wieder "Einstellen" ✓. Gürtel 15 -> 15, Gold gleich ✓.
+885-4 Entzauber-Schnäppchen sortieren: Preis 1. Klick absteigend, 2. aufsteigend ✓; Gewinn absteigend ✓; Item alphabetisch ✓.
+886-1 Buchhaltung › Verlauf: hellblaue Zeilen "Anzahlung zurü…" direkt nach dem Verkauf (z. B. 12.12. 12:12 Verkauf 12 Geringe Astralessenz 1g27s57 +
+      Anzahlung 1s; Verkauf 114 Seltsamer Staub 2g30s68 + 3s) ✓. Summe gegen den Brief NICHT nachgeprüft (Briefe alt) – bitte aus dem Upload (ledger: net + refund
+      = Post). NIEDRIG: Spalte "Art" schneidet "Anzahlung zurück" ab ("Anzahlung zurü…").
+887-3 Optionen: "Mindestrendite Entzaubern" = "Rendite ab 20 %" (gesetzte Stufe des Spielers übernommen, FREIGABE 10:17 FRAGE 2) ✓; "Mindestrendite Markt ›
+      Entzaubern" 20 % ✓; vier Abschläge (höchstens 90 %, Risiko-Wahl, Preisgrenze je Kaufpreis-Stufe, Halte-Risiko) alle "aus" ✓. Beide Mindestrendite-Zeilen
+      stehen unter "Allgemein" (nicht unter Kaufen/Markt) – Fundort nur über die Suche, NIEDRIG.
+      Liste Entzauber-Schnäppchen (9 Zeilen): alle Preis ≤ Lohnt bis ✓ (H167 a); Rendite-Knopf weg ✓; Liste frischt sich auf (Werte änderten sich zwischen zwei Blicken).
+      Lohnt bis = Wert ÷ 1,2 nachgerechnet: 21s16 -> 17s63 ✓, 5s17 -> 4s30 ✓ – ABER 9s23 -> 7s69 erwartet, angezeigt 7s67; 2s69 -> 2s24, angezeigt 2s23; später 9s22 -> 7s68,
+      angezeigt 7s67. Tooltip derselben Zeile (Doppelt genähte Wollschultern) gleich 7s67 ✓ (eine Zahl), erklärt es aber so:
+      "Lohnt bis 7s69 = Wert 9s23 ÷ (1 + 20 % Mindestrendite) / dazu 2c Sicherheitsabschlag (wenige eigene Messungen, Materialpreis-Risiko) -> 7s67".
+
+BEFUNDE
+R14-B1 (MITTEL, gegen Entscheide 08:55 "ohne Mengen-Abschlag" und 09:43 "ich will keinen abschlag"): Es gibt noch einen Abschlag auf "Lohnt bis".
+   Ursache im Code 887 belegt (nicht vermutet): DEBuy DB:Judge ruft Value(itemID, self.lastPlanned) -> D:PlannedValue -> MK:DELimit(itemID, nParts) nimmt bei
+   nParts > 1 D:BatchNet (Materialpreis für die Menge ALLER geplanten Teile, QtyPrice tiefer im Markt) statt des Einzelwerts -> net kleiner als der angezeigte
+   "Wert". Das ist ein Mengen-Abschlag. Bei 9 Kandidaten hier 1–2c, wächst mit Menge/dünnem Markt. Die Liste zeigt "Wert" (Einzelwert) und "Lohnt bis"
+   (Mengenwert) nebeneinander -> Lohnt bis ≠ Wert ÷ 1,2.
+   Zusätzlich falsche Erklärung: DB:LimitWhy nennt JEDE Differenz "Sicherheitsabschlag (wenige eigene Messungen, Materialpreis-Risiko)" – den gibt es seit H168 (a)
+   nicht mehr; in 887 ist es der Mengenwert. Vorschlag: Mengenwert aus "Lohnt bis" entfernen (Entscheid 08:55) oder dem Nutzer als eigene Option vorlegen;
+   LimitWhy-Text an die echte Ursache binden. Test: 9 geplante Teile, dünner Markt -> Lohnt bis = floor(Wert ÷ (1 + r)); Gegenprobe 887 -> rot.
+R14-B2 (NIEDRIG, Text) Tooltip "Kaufgrenze: Risiko": "Wirkt nur mit 'Abschlag: Risiko-Wahl' an: vorsichtig senkt 'Lohnt bis' um 10 %. Beispiel Wert 10s: vorsichtig
+   8s33 · normal 8s33 · mutig 8s33" – auch mit Risiko-Wahl AN (11:45 getestet, danach wieder aus) bleibt vorsichtig 8s33. Code MK:LimitFromNet:
+   lim = min(Wert ÷ (1 + r), Wert × 0,9) -> bei Mindestrendite ≥ 11,1 % wirkt "vorsichtig" gar nicht (10s ÷ 1,2 = 8s33 < 9s). Der Text "senkt um 10 %" stimmt nicht;
+   gleich bei "höchstens 90 % vom Wert". Vorschlag: Text "Obergrenze 90 % vom Wert (wirkt erst unter 11 % Mindestrendite)" oder Beispiel mit "alles anzeigen".
+R14-B3 (NIEDRIG) Zwei Bedienelemente für dieselbe Sache: "Kaufen & Sniper › Kaufgrenze: Risiko (vorsichtig/normal/mutig)" und "Allgemein › Abschlag: Risiko-Wahl
+   an/aus"; die Wahl wirkt nur mit dem zweiten. Zusammenlegen oder im ersten sichtbar "(aus)" zeigen.
+
+NICHT GETESTET (Grund): 885-3 Mehrfach 25 Einzel-Items (nur 15 Leinengürtel in den Taschen – der Nutzer will sie entzaubern; nicht eingestellt); 885-5 Rasten-Zähler
+(Sniper aus, Nutzer-Ziel nicht verändert); 886-2 "nicht bereit seit x s" (Zustand nicht herbeigeführt); 887 Statuszeile frFR/ruRU (Sprachwechsel nötig);
+Sniper-Max für ein Listen-Item (würde das Ziel des Nutzers ändern). Entzauber-Käufe keine (H170 offen).
+Zustand zurückgesetzt: Risiko-Wahl wieder aus, Entzauber-Schnäppchen wieder aus.
