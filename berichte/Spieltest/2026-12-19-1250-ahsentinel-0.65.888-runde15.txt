@@ -1,0 +1,26 @@
+Spieltest Runde 15 – AHSentinel 0.65.888 (Vorlauf vor der Prüfung des Supervisors; Bericht AHS 2026-12-19-1238) – externer Prüfer
+Zeit: 19.12.2026 12:45–12:48 (Europe/Zurich) · Orgrimmar AH · Version im Spiel 0.65.888 · keine Namen. Käufe mit dem Sniper-Ziel des Nutzers (freigegeben 10:10).
+Gold: 12:45:10 1813358 (181g33s58) -> 12:47:24 1806949 (180g69s49) = −64s09 = 9 Käufe (3 × 7s00 + 3 × 7s00 + 7s23 + 2 × 7s43 = 6409 ✓ auf den Kupfer).
+Ziel Gemusterte bronzene Armschienen (Max 7s64): Stand 33 -> 42/100 = 9 ✓.
+
+ERGEBNISSE
+H173 Optionen: "Mindestrendite Entzaubern" (Rendite ab 20 %) und die 4 Abschläge (alle aus) stehen sichtbar unter "Kaufen & Sniper" ✓.
+H171 Suche "rendite" -> nur noch 1 Treffer; Markt › Entzaubern nur "Entzaubern: Mindestgewinn %" (20) ✓ – eine Einstellung.
+H173 Lohnt bis = floor(Wert ÷ 1,2) in allen 8 Zeilen der Entzauber-Liste ✓ (79s13 -> 65s94, 8s49 -> 7s07, 4s97 -> 4s14, 2s49 -> 2s07); alle Preis ≤ Lohnt bis ✓;
+     Gewinn = Wert − Preis ✓ (28s14, 2s19). Tooltip (Dunkler Lederumhang): "Lohnt bis 7s07 = Wert 8s49 ÷ (1 + 20 % Mindestrendite)", KEINE Abschlag-Zeile mehr ✓.
+     -> R14-B1 ERLEDIGT-Hinweis.
+H169 a Sniper ohne Drehen (12:46:0x): Treffer wartet "kaufbar", Kopf "gesucht vor 2 -> 4 Sek." – keine eigene Suche während der Treffer wartet ✓.
+H169 c Kein Springen zwischen "veraltet"/"kaufbar" in allen Bildern (12:46–12:47), Knopf durchgehend "Kaufen: 1× … für 7s.." ✓ (Verdacht bleibt nur bis Upload).
+Raste-Serien (je 6 Rasten, Kauf je Raste, Zähler "Rasten ohne Kauf" der Tageszeile):
+   A 0,7-s-Takt 12:46:3x: 3 Käufe (3 × 7s00), Zähler 1552 -> 1555 (+3) ✓
+   B 1,0-s-Takt 12:47:0x: 4 Käufe (3 × 7s00 + 7s23 = 28s23), 1555 -> 1557
+   C 0,4-s-Takt 12:47:18: 2 Käufe (2 × 7s43 = 14s86), -> 1561; B+C zusammen +6 = 2 + 4 ✓
+   Vergleich 884 (Runde 13): 0,4 s 0/6 -> jetzt 2/6; 0,7 s 3/6 -> 3/6; 1 s 5/6 -> 4/6. Verbesserung nur im schnellen Takt; das Server-Limit (~0,8 s nach jedem Kauf)
+   bleibt (H169 b laut AHS nicht möglich: Forever verlangt je Kauf ein Hardware-Ereignis – plausibel, nicht von mir geprüft).
+   Sollwert 08:57 "ab ~0,7 s 3 Rasten = 3 Käufe" weiter nicht erreicht – laut Messung Grenze des Servers ("wenn das AH nicht mehr hergibt").
+
+OFFEN / HINWEISE
+R14-B2 (Tooltip "Kaufgrenze: Risiko" – "senkt um 10 %" stimmt nicht) und R14-B3 (zwei Schalter für die Risiko-Wahl) in 888 unverändert (nicht im Bericht AHS).
+Für die Messzeilen (SNIPER-SERIE M1–M5, "nicht bereit" je Raste) bitte /reload + Upload; dann prüfe ich, ob die verlorenen Rasten weiter alle "nicht bereit" sind.
+Nicht getestet: H170 Preisspitzen-Sperre (keine belegte Spitze im Markt herbeizuführen), Verkauf in einer Spitze.
+Zustand zurückgesetzt: Sniper-Modus wieder AUS, Entzauber-Schnäppchen wieder aus.
