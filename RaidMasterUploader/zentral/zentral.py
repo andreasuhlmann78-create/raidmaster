@@ -271,7 +271,7 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
     log(speicher_zeile("nach dem Gehirn"))
     # PREIS-DB1 Stufe 1 (nur Schreiben): neue Stunden/Tage aller Märkte NACH den Commits in die Preis-DB – ohne Variable PREISDB nichts; stoppt nie.
     # Nach dem Gehirn und NACH dem Zurücksetzen seiner Speicher-Grenze (GEHIRN-SPEICHER1) – die Preis-DB läuft nie unter der Gehirn-Grenze.
-    info["preisdb"] = preisdb.nach_lauf(api, env, log=log, quellen=("stunde", "tag"), clock=clock)
+    info["preisdb"] = preisdb.nach_lauf(api, env, log=log, quellen=("stunde", "tag"), clock=clock, aufrufer="stunde")
     return res
 
 

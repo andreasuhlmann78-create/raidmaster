@@ -46,7 +46,10 @@ import verlauf  # noqa: E402
 import verlauf_maerkte as vm  # noqa: E402
 
 SCHEMA_VERSION = 1
-SPERRE_S = 600                     # Datei-Sperre: höchstens 10 Min. warten (Discord c), dann Abbruch mit Meldung
+SPERRE_S = 600                     # Datei-Sperre: höchstens 10 Min. warten (Discord c), dann Abbruch mit Meldung – Obergrenze, je Aufrufer kürzer (BUDGET)
+# PRÜFUNG 19.12. 09:50 P1/P2: Warten und Arbeit je Aufrufer UNTER dessen Job-Zeit (timeout-minutes: ahledger 5, historie 25 bei Lauf ≤ 22 Min., training 10).
+# (Sperre warten s, Arbeit s, höchstens neue Dateien je Markt). Rest holt der nächste Lauf bzw. das Training. Der Stundenjob wartet nie.
+BUDGET = {"stunde": (0, 20, 6), "historie": (15, 45, 30), "training": (30, 120, None)}
 SPERRE_TAKT = 0.5
 BUSY_MS = 30000
 CACHE_KB = 64 * 1024               # cache_size 64 MB (Discord), kein mmap
@@ -398,19 +401,32 @@ def _vergleich(datei: list, db: list, i_mb: int, i_menge: int, stand) -> dict:
 # Abgleich
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 
-def abgleichen(con, api, kennungen=None, quellen=QUELLEN, log=print, clock=time.time) -> dict:
-    """Alle noch nicht eingespielten Dateien (pfad, sha) der Märkte einspielen. Rückgabe Zahlen je Ergebnis. Läuft unter der Sperre (Aufrufer)."""
+def abgleichen(con, api, kennungen=None, quellen=QUELLEN, log=print, clock=time.time, budget_s: float | None = None,
+               je_markt: int | None = None, uhr=time.monotonic) -> dict:
+    """Noch nicht eingespielte Dateien (pfad, sha) der Märkte einspielen. Rückgabe Zahlen je Ergebnis. Läuft unter der Sperre (Aufrufer).
+    Budget (P2): budget_s = Arbeitszeit über alle Märkte (keine neue Datei beginnt danach), je_markt = höchstens so viele neue Dateien je Markt.
+    Mit Budget kommen die Stunden NEUESTE ZUERST (die DB bleibt frisch; Stunden sind voneinander unabhängig); Geschichte immer in der Reihenfolge des Zweigs
+    (neuere gewinnt – nie eine neuere vor einer älteren Datei). "rest" = offene Dateien, die das Budget liegen liess."""
     kennungen = list(kennungen) if kennungen else [fremd.MARKT] + list(maerkte.FEST)
-    erg = {"neu": 0, "offen": 0, "zeilen": 0, "wieder": 0}
+    erg = {"neu": 0, "offen": 0, "zeilen": 0, "wieder": 0, "rest": 0}
     cache: dict = {}
+    start = uhr()
     for k in kennungen:
         mid = markt_id(con, k)
         liste = dateien(api, k, quellen, cache)
         bekannt = {(r[0], r[1]): r[2] for r in con.execute("SELECT pfad, sha, rowid FROM eingespielt WHERE markt=?", (mid,))}
+        if budget_s is not None or je_markt is not None:
+            st = [x for x in liste if x[0] == "stunde"]
+            liste = st[::-1] + [x for x in liste if x[0] != "stunde"]
         neu_bloecke = set()
+        n_markt = 0
         for q, z, p, sha in liste:
             if (p, sha) in bekannt:
                 continue
+            if (je_markt is not None and n_markt >= je_markt) or (budget_s is not None and uhr() - start >= budget_s):
+                erg["rest"] += 1
+                continue
+            n_markt += 1
             if q == "hist" and not p.startswith(hi.NEU):
                 neu_bloecke.add(p)
             try:
@@ -560,8 +576,8 @@ def _meta(con, k, v=None):
 # Einhängen in die Jobs (nur Schreiben – Stufe 1)
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 
-def nach_lauf(api, env=None, log=print, kennungen=None, quellen=QUELLEN, clock=time.time, sperre_s: float = SPERRE_S, sleep=time.sleep,
-              auszug_erlaubt: bool = False) -> str:
+def nach_lauf(api, env=None, log=print, kennungen=None, quellen=QUELLEN, clock=time.time, sperre_s: float | None = None, sleep=time.sleep,
+              auszug_erlaubt: bool = False, aufrufer: str = "stunde", uhr=time.monotonic) -> str:
     """Nach dem Commit des Jobs: neue Dateien einspielen (+ einmal je UTC-Tag Auszug, nachts VACUUM bei Bedarf). Scheitert nie nach aussen.
     Auszug und VACUUM nur mit auszug_erlaubt (Training, gs-lang): Auszug ~21 s / 183 MB (Messung 19.12.) – nicht im Stunden-Job (wenig Speicher).
     Rückgabe: aus / ok / offen / sperre / fehler."""
@@ -569,12 +585,14 @@ def nach_lauf(api, env=None, log=print, kennungen=None, quellen=QUELLEN, clock=t
     pfad = (env.get("PREISDB") or "").strip()
     if not pfad:
         return "aus"
+    warten, budget_s, je_markt = BUDGET[aufrufer]
+    warten = min(SPERRE_S, warten if sperre_s is None else sperre_s)
     try:
-        with Sperre(pfad, sperre_s, sleep=sleep):
+        with Sperre(pfad, warten, clock=uhr, sleep=sleep):
             con = oeffnen(pfad)
             try:
-                t0 = time.monotonic()
-                e = abgleichen(con, api, kennungen, quellen, log=log, clock=clock)
+                t0 = uhr()
+                e = abgleichen(con, api, kennungen, quellen, log=log, clock=clock, budget_s=budget_s, je_markt=je_markt, uhr=uhr)
                 tag = time.strftime("%Y-%m-%d", time.gmtime(clock()))
                 ic = _meta(con, "integrity")
                 if auszug_erlaubt and _meta(con, "auszug_tag") != tag:
@@ -589,7 +607,7 @@ def nach_lauf(api, env=None, log=print, kennungen=None, quellen=QUELLEN, clock=t
                 if env.get("PREISDB_STATUS"):
                     status_schreiben(con, pfad, env["PREISDB_STATUS"], ic, clock)
                 log(f"Preis-DB: {e['neu']} Dateien neu ({e['zeilen']} Zeilen), {e['wieder']} wieder angewendet, {e['offen']} offen, "
-                    f"{time.monotonic() - t0:.1f} s, {db_bytes(pfad) / 1e6:.1f} MB.")
+                    f"{e['rest']} fürs nächste Mal (Budget {aufrufer}), {uhr() - t0:.1f} s, {db_bytes(pfad) / 1e6:.1f} MB.")
                 return "offen" if e["offen"] else "ok"
             finally:
                 con.close()
