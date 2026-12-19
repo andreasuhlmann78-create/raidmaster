@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-19T19:29:08Z (Commit b8c8d70), Server: Alpine Vanguard
+Geprüft: 2026-12-19T20:29:49Z (Commit 7449dc0), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 26 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 40 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.901.md | #ahsentinel | 100 % | 36 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.901.md | #ahsentinel | 100 % | 97 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 45 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 9 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 45 Tage |
@@ -27,7 +27,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 37 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.67.md | #guildsentinel | 100 % | 11 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.2.md | #hyjal-taktik | 100 % | 9 Tage |
-| ✅ ok | levelpilot__levelpilot-3.13.44.md | #levelpilot | 100 % | 34 Std. |
+| ✅ ok | levelpilot__levelpilot-3.13.44.md | #levelpilot | 100 % | 35 Std. |
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 31 Tage |
 | ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 48 Tage |
 | ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 46 Tage |
