@@ -17,6 +17,10 @@ Ablage (privat, nur neueste Tabelle, KEIN Verlauf): eigener Zweig "maerkte" des 
 Ausgabe ins Actions-Protokoll: nur Kennung, Status, Zahl der Items – nie Tabelleninhalt, nie Namen.
 MARKT-ALLIANZ1 (Entscheid Nutzer 05.12. 23:07/23:42, Plan 23:09 angenommen 23:30): die vier EU-Allianz-Märkte (FEST) werden IMMER geholt, auch ohne
   gemeldete Figur; sie stehen vorne in der Liste, gelten damit jeden Lauf als gemeldet und fallen nie aus der Ablage. Ihren Verlauf legt verlauf_maerkte.py ab (eigener Zweig).
+MARKT-HORDE-EU1 (Entscheid Nutzer 10.12. 19:55, Auftrag Supervisor 19:56): die drei übrigen EU-Horde-Märkte genau wie die Allianz-Märkte – FEST = ALLIANZ, dann
+  HORDE_EU (normal, rppvp, rp). Damit gelten Tabelle, Verlauf (verlauf_maerkte.py) und 30-Tage-Geschichte (historie.py, hist_waechter.py: unser Markt, dann FEST)
+  auch für sie. Unser Markt forever.pvp.horde.eu bleibt allein in den Zweigen "ahledger", "verlauf" und "historie" – nur diese liest das Training/Gehirn.
+  MAX_MAERKTE/MAX_JE_LAUF = 7 feste + 3 gemeldete (Gilde erwartet 1–3); 10 Abrufe mit PAUSE 3 s liegen unter der Grenze ohne Schlüssel (30/Min.).
 """
 from __future__ import annotations
 
@@ -29,12 +33,15 @@ import fremd
 ZWEIG = "maerkte"
 META = "maerkte.json"
 KENNUNG = re.compile(r"^forever\.[a-z0-9]{1,20}\.[a-z0-9]{1,20}\.[a-z0-9]{1,20}$")
-MAX_MAERKTE = 8                    # Gilde erwartet 1–3; mehr gemeldete -> die ersten 8 (sortiert), Rest im Protokoll genannt
-MAX_JE_LAUF = 8
+ALLIANZ = ("forever.pvp.alliance.eu", "forever.normal.alliance.eu", "forever.rp.alliance.eu", "forever.rppvp.alliance.eu")  # MARKT-ALLIANZ1
+HORDE_EU = ("forever.normal.horde.eu", "forever.rppvp.horde.eu", "forever.rp.horde.eu")  # MARKT-HORDE-EU1 (Reihenfolge wie Auftrag (a))
+FEST = ALLIANZ + HORDE_EU          # immer geholt, vor den gemeldeten; unser Markt (fremd.MARKT) ist nie darin
+GEMELDET_PLATZ = 3                 # Gilde erwartet 1–3 weitere gemeldete Märkte
+MAX_MAERKTE = len(FEST) + GEMELDET_PLATZ    # mehr -> die ersten (FEST, dann sortiert), Rest im Protokoll genannt
+MAX_JE_LAUF = MAX_MAERKTE
 PAUSE = 3.0
 LEER_WARTEN = 86400                # leer/404: höchstens 1× am Tag nachsehen
 VERGESSEN = 7 * 86400              # 7 Tage nicht mehr gemeldet -> aus der Ablage
-FEST = ("forever.pvp.alliance.eu", "forever.normal.alliance.eu", "forever.rp.alliance.eu", "forever.rppvp.alliance.eu")  # MARKT-ALLIANZ1
 
 
 def gemeldet(stand_doc: dict) -> list[str]:
