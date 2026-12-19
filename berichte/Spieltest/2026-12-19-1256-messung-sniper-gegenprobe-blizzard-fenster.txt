@@ -1,0 +1,25 @@
+Messung – Gegenprobe Kauf-Tempo: Blizzards eigenes AH-Fenster gegen AHS-Sniper (Frage des Nutzers 12:49 "warum pausiert der Sniper so lange") – externer Prüfer
+Zeit: 19.12.2026 12:51–12:54 (Europe/Zurich) · AHS 0.65.888 · Item Gemusterte bronzene Armschienen (Einzel-Auktionen, 7s43) · Käufe freigegeben (Nutzer 12:50).
+Gold: 12:51:30 1806949 -> 12:54:42 1803234 = −37s15 = 5 Käufe × 7s43 ✓ auf den Kupfer.
+
+METHODE: Mess-Rahmen per /run (danach wieder abgemeldet), Zeitstempel GetTimePreciseSec der Blizzard-Ereignisse
+AUCTION_HOUSE_THROTTLED_MESSAGE_SENT / _MESSAGE_RESPONSE_RECEIVED / _SYSTEM_READY (laut Nachschlagewerk WoW-API 0.10.1 in Forever vorhanden).
+Kauf in Blizzards Fenster = 3 Klicks: Zeile, "Sofortkauf", Bestätigung "Annehmen".
+
+ERGEBNIS (belegt, 1 vollständiger erfolgreicher Kauf mit Zeitstempeln + 2 fehlgeschlagene Versuche):
+ Erfolgreicher Kauf 12:54:3x:  SENT 253,137 -> RESPONSE 253,795 (Server antwortet nach 0,66 s, "Ihr habt eine Auktion gewonnen")
+                               -> Blizzards Fenster schickt danach SELBST eine Auffrisch-Anfrage: SENT 254,304 -> RESPONSE 254,431 -> SYSTEM_READY 254,735.
+                               => vom Kaufklick bis "bereit für den nächsten Kauf" 1,60 s in Blizzards eigenem Fenster.
+ 2 Versuche ohne Kauf (Gold gleich): SENT -> RESPONSE 0,10–0,13 s, SYSTEM_READY 0,60–0,64 s nach SENT (Antwort ohne Kauf, vermutlich Angebot schon weg).
+ Schnelle Klickfolge (5 Versuche in ~8 s): 4 Käufe; 6 Klicks in 2,7 s ohne Pause: 0 Käufe.
+ Zum Vergleich AHS 888 (Runde 15): 1 Kauf je ~1,0 s im 1-s-Takt (4/6), 0,7-s-Takt 3/6; Runde 13 Nutzer-Serien ~1 Kauf je 1,3 s.
+
+FOLGERUNG:
+ 1. Der Server braucht für einen Kauf (Einzel-Auktion) selbst ~0,66 s bis zur Antwort – erst danach ist der nächste Kauf möglich. Das ist die harte Grenze
+    (~1,5 Käufe/s im besten Fall); kein Addon kann sie unterschreiten.
+ 2. Blizzards eigenes Fenster ist LANGSAMER als AHS (1,6 s je Kauf, 3 Klicks, eigene Auffrisch-Anfrage). AHS liegt mit ~1,0 s je Kauf schon näher an der Grenze.
+ 3. Rest-Spielraum für AHS (Verdacht, zu messen): zwischen Server-Antwort (0,66 s) und dem erfolgreichen nächsten Kauf liegen bei AHS im Mittel noch ~0,3 s.
+    Prüfen, ob AHS nach einem Kauf eine eigene Anfrage (Auffrischen/Suche) schickt, die – wie bei Blizzard – die Sperre um ~0,4 s verlängert. Wenn ja:
+    nach einem Kauf KEINE Anfrage, solange weitere kaufbare Treffer aus dem letzten Ergebnis vorhanden sind (H169 a sinngemäss auch für das Auffrischen).
+    Messvorschlag für AHS: in SNIPER-KAUF je Kauf die Zeiten SENT/RESPONSE/READY mitschreiben (diese drei Ereignisse), dann ist der Rest belegt.
+ Bei Ware (Stapel) kauft EIN Kauf beliebig viele Stück – dort gilt die Grenze je Kauf, nicht je Stück.
