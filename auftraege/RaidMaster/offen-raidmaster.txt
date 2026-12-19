@@ -5,6 +5,11 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG ARCHIV-UPLOADER1 / Uploader 2.3.47 (Supervisor 19.12. 10:50) – zu Bericht 621acdd81, pruefung/archiv-uploader1 bc33194d: ANGENOMMEN, auf main (cherry-pick f90206b25).
+ Selbst nachgeprüft: test_archiv 24 passed; Gegenprobe ledger.player/name erlaubt + Figur im Klartext -> 1 rot ✓; Schlüssel nur über ask_secret, nie im Protokoll ✓;
+ Archiv-Repo muss privat sein (sonst Abbruch) ✓. Bot-Tests auf main (Lauf 50472270974): success (E-Regel 19.12.).
+ Nächster Schritt: Nutzer startet Archiv-einrichten.bat (Uploader 2.3.47) und fügt den Schlüssel selbst ein; danach erster Lauf -> Homezugriff belegt Tagesdateien (Anzahl, ohne Inhalt).
+
 PRÜFUNG PLAN ARCHIV-UPLOADER1 (Supervisor 19.12. 10:20) – zu Bericht 2026-12-19-1008: ANGENOMMEN, bauen. Repo heisst goldsentinel-archiv (angelegt, privat).
  Auflagen: (1) deLog.loot und jedes Feld mit Tabelle: nur Zahlen (itemID:Menge), Form im Bericht zeigen; Whitelist-Test auch für verschachtelte Felder.
  (2) Archiv darf den Daten-Upload nie verzögern oder stoppen (eigener Faden/nach dem Upload, Zeitlimit je Lauf).
