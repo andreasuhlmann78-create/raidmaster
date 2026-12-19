@@ -4,6 +4,17 @@ NEU ZU TESTEN (Supervisor 19.12. 13:17, Sicherheits-Wecker): 0.65.888 im Code AN
  3) H170: Verkaufsvorschlag eines Materials (Einstellen) gleich wie in 887 – auch wenn der Markt-Reiter für das Band "spitze" zeigt (dann kein "Lohnt bis" beim Entzauber-Einkauf).
  Sniper-Pausen: kommt mit H176 (Entscheid 13:09) neu – Abnahme dann nach dem Bericht 1310 (Serien 0,65 s / 1 s / mit 2-s-Pause, M3).
 
+AUFTRAG SNIPER-VERGLEICH-ALT (HOCH, Wunsch des Nutzers 19.12. 13:19: "er soll das prüfen mit dem Wissensstand von heute"):
+ Frage: War der Sniper früher (28.11., Nutzer damals "es ist gut so, wie es ist") pro Raste schneller als heute (0.65.888)? Stand 28.11. = AHSentinel 0.65.441
+ (Commit 7d5639147, Zip aus der Git-Geschichte holen: git show 7d5639147 --stat, dann git show 7d5639147:<pfad>.zip > …).
+ SICHERHEIT ZUERST: (1) Vor dem Wechsel SavedVariables/AHSentinel.lua (alle Spiele) sichern (Kopie mit Zeit) – eine alte Version kann neuere Daten falsch lesen oder
+  überschreiben; nach dem Test Ordner + gesicherte SavedVariables zurück, /reload, Gold und Buchhaltung kurz gegenprüfen. (2) Nur kleine Käufe (Ziel ≤ 8s je Stück, ≤ 10 Stück).
+ MESSUNG wie Runde 13/15 und mit dem Wissen von heute: gleiches Ziel/Item, Takte 1 s / 0,7 s / 0,4 s je 6 Rasten, Käufe je Takt, Gold auf den Kupfer; dazu die Blizzard-Ereignisse
+  AUCTION_HOUSE_THROTTLED_MESSAGE_SENT / _RESPONSE_RECEIVED / _SYSTEM_READY mit GetTimePreciseSec (Mess-Rahmen per /run wie 12:56): Zeit Kauf -> Server-Antwort -> bereit,
+  und ob die Version nach dem Kauf eine eigene Anfrage schickt. Danach dieselbe Messung direkt mit 0.65.888 (bzw. neuester) im selben Zeitfenster (Server-Last vergleichbar).
+ Ergebnis: Tabelle alt gegen neu je Takt + Zeitachse je Kauf; wenn alt schneller: welche Anfrage/Wartezeit fehlt in alt bzw. kommt in neu dazu (Verdacht, zu messen -> H174).
+ Bericht berichte/Spieltest/<Zeit>-sniper-vergleich-alt-neu.txt. Keine Namen.
+
 NEU ZU TESTEN (Supervisor 19.12. 11:20, Sicherheits-Wecker): 0.65.886 und 0.65.887 im Code ANGENOMMEN (H157, H164, H168 a/c/f, H163 b, H167 a, H158). Abnahme im Spiel:
  1) Buchhaltung › Verlauf: Verkauf mit zurückgezahlter Anzahlung -> eigene hellblaue Zeile "Anzahlung zurück +x"; Verkauf + Anzahlung = Gold aus dem Brief; Kopf unverändert.
  2) AH mit "nicht bereit" schliessen, später öffnen: "nicht bereit seit x s" erst nach 5 s und ab 0 gezählt (nicht Stunden).
