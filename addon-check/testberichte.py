@@ -29,7 +29,10 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT = ROOT / "testberichte"
+# SICHER-UMZUG1 (U2): testberichte/ liegt nach dem Umzug im privaten Betriebs-Repo. BETRIEB_DIR = Pfad dessen Checkouts (Workflow setzt ihn);
+# ohne Variable wie bisher im raidmaster-Checkout (Rückfall, Tests).
+DATEN_ROOT = Path(os.environ["BETRIEB_DIR"]).resolve() if os.environ.get("BETRIEB_DIR") else ROOT
+OUT = DATEN_ROOT / "testberichte"
 STORE = OUT / "berichte"
 PREFIX = "GSTEST1"
 CHANNEL = os.environ.get("TESTBERICHTE_KANAL", "testberichte")
