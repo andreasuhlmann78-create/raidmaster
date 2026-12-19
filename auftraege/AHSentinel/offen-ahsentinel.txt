@@ -15,6 +15,13 @@ PRÜFUNG 0.65.884 (Supervisor 19.12. 09:16, Sicherheits-Wecker) – H150 Schritt
  Tests laut Bericht: 4 neue Szenarien 884 PASS mit Gegenprobe 883 FAIL, 12 Sprachen PASS, voller Lauf 1182/4 (die 4 bekannten). Im Nachbau sind Bildzahlen kein Messwert
  (Takt 100 ms) – Beleg H150 Schritt 2 erst aus dem nächsten Upload mit Vollscan.
 
+TEMPO (ENTSCHEID NUTZER 19.12. 09:56: "können wir es etwas schneller machen..totttesten ist nicht angesagt") – gilt ab sofort für AHS:
+ 1. H167 + H168 OHNE Plan-Runde direkt umsetzen (Supervisor prüft im Code). Unklarheiten nicht fragen, sondern sinnvoll entscheiden und im Bericht nennen.
+ 2. Je Version nur die Tests der geänderten Teile + addon_check + Gold-Sicherheit (Kauf/Einstellen/Gold-Abstimmung). Die volle Suite nur 1× am Tag oder vor CurseForge.
+ 3. Mehrere kleine Punkte in EINE Version bündeln; Bericht kurz (was, Belege in 3–5 Zeilen).
+ 4. Nicht neu fragen, was entschieden ist: AHledger-Werte im Spiel NICHT speichern (08:56); Archiv = neues privates Repo (angelegt, ARCHIV-REPO1).
+ Gilt unter der Perfektions-Direktive nur für den Aufwand: Zahlen müssen weiter aufgehen, nichts am Gold riskieren.
+
 H168 (HOCH, ENTSCHEIDE NUTZER 19.12. 09:37–09:44 – ergänzt H163/H167, PLAN ZUERST zusammen mit H167) "LOHNT BIS" = EINE ZAHL, OHNE ABSCHLAG, IMMER AKTUELL:
  Wortlaut: 09:37 "ja mach das" (Lohnt bis in Einkauf folgt der Stufe aus den Optionen, Bericht berichte/Spieltest/2026-12-19-0937-…-h167-…);
  09:43 "ich will keinen abschlag alles unter 30 messungen soll am anfang die fixen mengen übernehmen und bei entzauberungen auf der stufe wie alle anderen

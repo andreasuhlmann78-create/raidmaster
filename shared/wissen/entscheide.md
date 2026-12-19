@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 09:56 AHSentinel Tempo: "schneller machen, totttesten ist nicht angesagt" – H167/H168 ohne Plan-Runde, je Version nur betroffene Tests + addon_check + Gold-Sicherheit, volle Suite 1× täglich/vor CurseForge, Punkte bündeln.
 - 09:46 AHSentinel: Obergrenze 90 %, Preisgrenze je Kaufpreis-Stufe und Risiko-Wahl je als Option, Standard AUS (dann kein Abschlag) (H168 f).
 - 09:44 AHSentinel "Lohnt bis": Zahlen so aktuell wie nur möglich (sofort nach jeder Entzauberung, jedem Scan, jedem Kauf) (H168).
 - 09:43 AHSentinel "Lohnt bis": kein Sicherheitsabschlag; unter 30 Messungen je Stufe feste Vorgaben als Start, jede Entzauberung macht die Zahl genauer (H168).
