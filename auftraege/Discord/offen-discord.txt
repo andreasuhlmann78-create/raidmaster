@@ -1,3 +1,15 @@
+PRÜFUNG SUPERVISOR 19.12. 01:50 – Bot 1.5.217 + 1.5.218 (Prüfzweig pruefung/forever-preis1-a, Bericht 2026-12-19-0125): ANGENOMMEN, auf main übernommen
+ (cherry-pick -x 9b0729a06 7cd4bdcb7). Bot-Tests auf main danach 624 bestanden. Forever-Tests 33 bestanden; Gegenprobe Klassengrenze ">=" statt ">" -> 2 rot ✓.
+ Geprüft: neue Spalten hinten (alte 5 unverändert), Klassen-Untergrenzen 0/1800/7200/43200 s mit strikt ">" gegen den echten Abstand, Kopf vorstand=/abstand_s=/zaehlt=,
+ leer ohne Vorstand, ID-Liste ohne Preise (id, Item, Menge, Restlaufzeit-Klasse), Speicher-Wächter 300 MB, Verzug je Haus/Art + Tagesdatei + Meldung > 3 Std.
+ Der Bot holt 1.5.218 selbst (Update alle 30 Min.). Danach: erste Zahl MB/Tag mit Teil A messen lassen (Homezugriff, nur lesen).
+SCHNITTSTELLE A -> B FESTGELEGT (Supervisor 19.12. 01:50): Beide Teile wurden unabhängig gebaut und passen NICHT zusammen.
+ Gilt: das Format des Bots (1.5.218, jetzt auf main): Spalten "item;min;median;menge;angebote;median_stueck;p15;weg_q;weg_ablauf_q;teil_q;menge_ohne_sk",
+ Kopf mit "vorstand=… abstand_s=… zaehlt=…". Die Einteilung nach Restlaufzeit-Klassen macht NUR der Bot (gleiche Regel wie in B: Untergrenze > Abstand, strikt).
+ -> RaidMaster: forever.py (Prüfzweig pruefung/forever im privaten Repo) auf diese Spalten umstellen: Absatz je Paar = weg_q + teil_q, Abstand aus abstand_s (nicht aus
+    eigenen Klassen-Spalten), ohne_sofort_q -> menge_ohne_sk; eigene Klassen-Logik in B entfernen oder nur als Prüfung, dass zaehlt= zur Regel passt. Tests anpassen
+    (Attrappen im Bot-Format, am besten mit einer echten Bot-Datei aus dem Bot-Test als Vorlage), Gegenproben wie bisher. Dann Bericht -> Supervisor liest den Diff.
+
 ERGÄNZUNG SUPERVISOR 19.12. 01:00 zu FOREVER-PREIS1 (aus Homezugriff 2026-12-19-0054-forever-inhalt-113.txt, alle Summen nachgerechnet ✓):
 - BELEGT: Blizzard liefert NICHT jede Stunde – Stand 22:02 GMT fiel aus (21:03 -> 23:02). Datenmenge ~0,5 MB je Stand (Verdacht ~12 MB/Tag, statt 47).
 - Absatz-Schätzung (Bedingung 9, ändert Plan Punkt 2): Restlaufzeit-Klassen gegen den TATSÄCHLICHEN Abstand der zwei Stände auswerten, nicht nur SHORT ausnehmen.
