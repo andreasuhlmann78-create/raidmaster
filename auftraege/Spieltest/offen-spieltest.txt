@@ -1,3 +1,12 @@
+NEU ZU TESTEN (Supervisor 19.12. 11:20, Sicherheits-Wecker): 0.65.886 und 0.65.887 im Code ANGENOMMEN (H157, H164, H168 a/c/f, H163 b, H167 a, H158). Abnahme im Spiel:
+ 1) Buchhaltung › Verlauf: Verkauf mit zurückgezahlter Anzahlung -> eigene hellblaue Zeile "Anzahlung zurück +x"; Verkauf + Anzahlung = Gold aus dem Brief; Kopf unverändert.
+ 2) AH mit "nicht bereit" schliessen, später öffnen: "nicht bereit seit x s" erst nach 5 s und ab 0 gezählt (nicht Stunden).
+ 3) Optionen: "Mindestrendite Entzaubern" (Standard "alles anzeigen"), vier Abschläge (Standard aus). Einkauf › Entzauber-Schnäppchen ohne Rendite-Knopf;
+    "Lohnt bis" in Tooltip, Liste und Sniper-Max für dasselbe Angebot gleich; Zeile verschwindet, wenn kein Angebot ≤ Lohnt bis mehr da ist.
+ 4) Sniper: Statuszeile in langen Sprachen (frFR/ruRU) ganz lesbar (5 Zeilen), Ziel-Tabelle darunter ohne Überlappung, Mausrad kauft weiter.
+ ACHTUNG (Befund H170 HOCH): in 887 kauft der Entzauber-Weg auch bei einer Preisspitze der Materialien bis zum vollen Wert – Entzauber-Käufe mit 887 nur klein testen,
+ bis H170 behoben ist. H171: Option "Mindestrendite Markt › Entzaubern" ändert die sichtbare Markt-Liste noch nicht (bekannt, nicht melden).
+
 NEU ZU TESTEN (Supervisor 19.12. 10:17, Sicherheits-Wecker): 0.65.885 im Code ANGENOMMEN (H159, H160, H161, H162, H152 a). Abnahme im Spiel:
  1) Verkaufen, Preis 20-fach getippt: orange "Weit über allen Angeboten …" steht sichtbar im Hinweisfeld; "Preis prüfen" -> "Angebote werden geladen ..." verschwindet nach der Antwort.
  2) Fehlpreis 1c unter dem Vorschlag im Fenster (z. B. Vorschlag 24c, Preis 23c): erster Klick -> rote Meldung "Nicht eingestellt … (10 s)"; 10 s warten -> Meldung weg, Knopf wieder "Einstellen".

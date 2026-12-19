@@ -1,3 +1,47 @@
+PRÜFUNG 0.65.887 (Supervisor 19.12. 11:20, Sicherheits-Wecker) – H168 (a)(c)(f), H163 (b)(c), H167 (a), H158 im Code ANGENOMMEN; BEFUND H170 HOCH, H171 MITTEL, H172 NIEDRIG.
+ Zip md5 c0342f53 ✓ (= Bericht 1107), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK. Datei-Abgleich 886/887 je eigener Ordner (diff -rq): genau die Dateien des
+ Berichts (MarketCore, DEBuy, Disenchant, UI_Main, UI_Buy, UI_Sniper, AHAnalyzerPro, toc, Locale + 9 Locale-Dateien, CHANGELOG EN/DE) ✓.
+ Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua byte-gleich zu 885 ✓ (Kaufweg und Sn:PriceOK unberührt; die Grenze kommt weiter aus MK:LimitFromNet).
+ MK:LimitFromNet Zeile für Zeile: lim = floor(net ÷ (1 + r)); Risiko-Wahl (deRiskOn), Obergrenze 90 % (deCap90), Preisgrenze je Stufe (deStepCap), Halte-Risiko (deHoldOn)
+  nur mit Option, Standard aus (MK:Opt prüft == true -> neue Schlüssel nil = aus = Migration auf AUS) ✓. Lern-Marge/DEB.SAFETY wirken nicht mehr auf "Lohnt bis" ✓.
+  Nachgerechnet: Wert 1000, Stufe 20 % -> 833 ✓; 90 % an -> 900 ✓; vorsichtig an -> min(1000, 900) = 900 ✓; mutig -> AdjustMargin(0) = 0 ✓.
+ DEBuy: DEMinRoi ohne Wahl = 0 ("alles anzeigen"), gesetzte Stufe bleibt (FREIGABE 10:17 FRAGE 2) ✓; Judge (Liste) ok = Gewinn > 0 UND Preis ≤ Lohnt bis ✓ (H167 a);
+  CycleRoi aus 0 zur kleinsten Stufe ✓. UI_Main: Optionen-Zeilen, Knöpfe, Texte ✓; UI_Buy Rendite-Knopf verborgen ✓. UI_Sniper H158: SetMaxLines 5, Tabelle oben 13 px
+  tiefer, Unterkante gleich (FillColumn bottom 102) -> eine Tabellenzeile weniger, keine Überlappung ✓ (Variante 2 von AHS gewählt – deckt "nichts abgeschnitten").
+ Locales: 11 Texte in allen 10 Dateien ✓. Tests laut Bericht: s887_lohnt_bis_optionen PASS, Gegenprobe 886 FAIL 4; 6 Entzauber-Tests an die Entscheide angepasst.
+ H168 (b)(d)(e: 0 Messungen, 29/30) und H167 (b) folgen laut Bericht – bleiben OFFEN.
+
+ H170 (HOCH, Gold-Sicherheit, Prüfung 887) PREISSPITZEN-SPERRE BEI OPTION AUS ENTFALLEN – gegen die Antwort Supervisor 10:17:
+  Dort steht "WARTET AUF NUTZER: Teil Spitze … Bis zum Entscheid bleibt sie wie heute (auch bei Option AUS)". In 887 läuft der ganze RK6-Block in MK:LimitFromNet nur noch
+  mit deHoldOn (Standard aus) -> bei Trend "spitze" (MK:HoldFactor = 0) gibt es jetzt ein "Lohnt bis" = voller Wert ÷ (1 + Stufe); bei Standard "alles anzeigen" kaufen
+  Sniper-Max, Liste und Wächter in einer Preisspitze der Materialien bis zum vollen Wert. Der Bericht nennt es ("wirkt nur mit Option") – das ist nicht, was 10:17 freigab.
+  Auftrag (vor jeder weiteren Entzauber-Arbeit): die Sperre bei "spitze" wirkt unabhängig von deHoldOn (z. B. DEHoldFactor bzw. ItemTrend immer prüfen; nur der
+  Abschlag bei "fällt" hängt an der Option). Test mit Gegenprobe 887: Trend spitze, Option aus -> kein "Lohnt bis", kein Kauf in Liste/Sniper/Wächter; Trend fällt,
+  Option aus -> kein Abschlag; Option an -> Abschlag wie 886. CHANGELOG EN/DE nicht nötig ausser "Kaufsperre bei Preisspitze bleibt".
+
+ H171 (MITTEL, Prüfung 887) MARKT › ENTZAUBERN: ZWEI EINSTELLUNGEN, DIE NEUE STEUERT DIE SICHTBARE LISTE NICHT (H163 a "zuerst belegen, was heute gilt"):
+  Belegt aus dem Code: die Liste Markt › Entzaubern (UI_MarketView MV:DEOffer, unverändert) filtert seit E4b mit der Option "Entzaubern: Mindestgewinn %" (deMinGain,
+  Standard 20 %, 10–50 %) und rechnet "Lohnt bis" mit MK:LimitFromNet OHNE MarketRoi -> ab 887 = DEMinRoi = 0 -> voller Wert. Die neue Option "Mindestrendite Markt ›
+  Entzaubern" (deMarketRoi) wirkt nur in D:FindDeals / D:DealLimit (Heute, API, Selbsttest) -> (1) zwei Optionen für dieselbe Liste, (2) die neue ändert die sichtbare
+  Liste nicht (Text und CHANGELOG versprechen es), (3) Markt-Zeile/Detail (MV) und FindDeals rechnen zwei verschiedene "Lohnt bis" (MK:LimitSources: markt ≠ marktzeile).
+  Auftrag: EINE Einstellung (die bestehende deMinGain bzw. deMarketRoi – eine davon, gesetzte Werte übernehmen), die MV:DEOffer/DEDetailLimit UND FindDeals/DealLimit
+  gleich verwenden; Text/CHANGELOG passend. Test mit Gegenprobe 887: Stufe 30 -> Markt-Liste, Heute und DealLimit gleich; LimitSources ohne Abweichung.
+
+ H172 (NIEDRIG, Prüfung 887, Nebenwirkungen von DEMinRoi = 0):
+  (a) MK:ResolveSnipeDE: Treffer der Messung "snipe" (MARKT-KERN Ü1) = Erlös/Kosten ≥ 1 + MK:MinRoi() – ab 887 ≥ 1 + 0 statt ≥ 1,30 -> Trefferquote nicht mehr vergleichbar,
+      im Bericht nicht genannt. Messgrösse fest lassen (eigene Konstante) oder bewusst ändern und im Bericht/Testbericht nennen.
+  (b) Wächter-Meldung (DEBuy ~529/534): "… Teile mit über 0 % Rendite" bei Standard – bei 0 den Text "mit Gewinn" verwenden.
+  (c) MK-Kopfkommentar (Zeilen ~575) beschreibt noch die alte Formel mit Sicherheitsmarge – nachführen.
+
+PRÜFUNG 0.65.886 (Supervisor 19.12. 11:20, Sicherheits-Wecker) – H157, H164 (a)(b) im Code ANGENOMMEN; H158-Frage durch 887 erledigt (Variante 2).
+ Zip md5 d3d17a11 ✓ (= Bericht 1100), 122 Dateien ✓, addon_check: einziger FEHLER "niedriger als 887" (erwartet, 887 schon da), sonst OK. Datei-Abgleich 885/886: genau
+ UI_Ledger, Diag, AHAnalyzerPro, toc, Locale + 9 Locale-Dateien, CHANGELOG EN/DE ✓. Sniper/Buy/Seller/Books/Watcher byte-gleich ✓.
+ H157: Verlauf fügt je Verkauf mit refund > 0 eine Zeile "depback" (net = refund) hinzu, nur Anzeige – Ledger/Books/Kopf unverändert ✓; refund kommt aus Ledger.lua 245/256
+  (Post), alte Einträge mit fixL1 (refund 0) bekommen keine Zeile ✓. Nachgerechnet G15: 20c − 1c = 19c, + 2c = 21c = Brief ✓. Bezeichnung über L[] ✓ (12 Sprachen).
+ H164 (a): A:On("AH_STATE") setzt nrSince = nil – AH_STATE feuert beim Öffnen und Schliessen (AHAnalyzerPro ~6528) ✓. (b) zweiter Scan im Fenster: scans+1, tScanEnd/tEnd
+  neu -> Ende des letzten Scans ab Start des ersten; Zeile "Scans n · bis Ende x s" ✓ (nur Messung).
+ Tests laut Bericht: 2 neue Szenarien 886 PASS, Gegenprobe 885 FAIL; voller Lauf 1186/6 (4 bekannte + s3_ledger_sales angepasst).
+
 PRÜFUNG 0.65.885 (Supervisor 19.12. 10:17, Sicherheits-Wecker) – H159, H160, H161 (a)(b), H162 (a)(b) und H152 (a) im Code ANGENOMMEN; H152 (b) Auswertung zur Kenntnis.
  Kein neuer Befund.
  Zip md5 bc8fc675 ✓ (= Bericht 0954), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, keine Warnung. Datei-Abgleich (884 aus der Git-Geschichte / 885 je eigener
