@@ -1,4 +1,4 @@
-RELEASE FREI SUPERVISOR 19.12. 17:03 – AHSentinel 0.65.897 für CurseForge (Upload 18:00 wie geregelt, Zip md5 931bdb77 unverändert).
+RELEASE ZURÜCKGESTELLT (Nutzer 17:03: "jetzt noch kein Release ... wir testen es erst ingame") – KEIN Upload um 18:00, Zip NICHT nach download/. Freigabe erst nach Ingame-Test von 897 + neuer RELEASE FREI. Vorherige Prüfung: AHSentinel 0.65.897 für CurseForge (Upload 18:00 wie geregelt, Zip md5 931bdb77 unverändert).
  Geprüft: H183 drin (AHAnalyzerPro.lua 1644: alte Stufe deBuyRoi einmal auf "alles anzeigen", Merker roiMig897); Test s897 a/b PASS, Gegenprobe 896 FAIL ✓.
  Kaufweg seit 893 unverändert (Buy/Seller/Books gleich, Sn:PriceOK-Aufrufe da). Volle Suite auf 895: 1210 bestanden, 7 fehlgeschlagen = 4 bekannte + 3 Testfehler, behoben, auf 897 PASS.
  R1 (Markt blockiert) und R2 (Einkauf leer = Stufe 20 %) sind keine Release-Hindernisse (R2 durch H183 erledigt). Volle Suite auf 897 NICHT nötig (Entscheid 13:15/15:21 Tempo).
