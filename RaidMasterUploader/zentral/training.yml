@@ -2,6 +2,7 @@
 # alle 4 Std. (Entscheid Nutzer 05.12. 21:23).
 # Eigener Ablauf, alle 4 Std. Liest den Zweig "verlauf" (nur lesen) und schreibt NUR den Zweig "training" des PRIVATEN Daten-Repos (training.json)
 # -> nie gleichzeitig schreibend mit dem stündlichen Job. Kein Abruf bei AHledger. Vorlage – der Supervisor setzt sie nach ANGENOMMEN im Job-Repo ein.
+# G-3 (19.12.): timeout-minutes 30 wie im Job-Repo (Staffel 3); Messung lokal 19.12.: Training 232 s, Spitze 710 MB.
 # Dauer gemessen 05.12. (35 Stände, lokal): 0,7 s lesen + 3,9 s rechnen; bei 720 Ständen (30 Tage) Verdacht ~3–6 Min. (Blob-Abrufe) – zu messen.
 # Kosten (GitHub Pro, 3'000 Min./Monat): 6 Läufe/Tag × 30 = 180 Läufe; heute ~10 s (= 1 Min. je Lauf) -> ~180 Min./Monat;
 # bei 30 Tagen Verlauf Verdacht 3–6 Min. je Lauf -> 540–1'080 Min./Monat (zu messen; sonst Takt prüfen).
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   trainieren:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 30
     steps:
       - name: Uploader-Code (fester Stand)
         uses: actions/checkout@v4
