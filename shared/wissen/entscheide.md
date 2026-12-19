@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 08:59 Präzisierung Rendite (zu 08:54/08:56): 20 % Standard gilt nur für Markt › Entzaubern (vermutlich schon drin – belegen); Einkauf › Entzauber-Schnäppchen: Stufe in den Optionen einstellbar, Standard "alles anzeigen" (alle mit Gewinn). "Lohnt bis" Tooltip/Flippen/Wächter unverändert. -> H163 neu gefasst.
 - 08:57 AHS Sniper-Sollwert: "jede Raste bei bereitem Server = 1 Kauf; ab ~0,7 s Abstand 3 Rasten = 3 Käufe" – "ja wenn das AH nicht mehr hergibt" (Bedingung: Server-Grenze belegt, weiter messen).
 - 08:57 DATEN-ARCHIV1: neues privates Repo noch nicht erstellt – "Homezugriff soll mir helfen, dass ich nur noch die API-Schlüssel einfügen muss". -> ARCHIV-REPO1 (Homezugriff), ARCHIV-UPLOADER1 (RaidMaster, Plan zuerst).
 - 08:56 AHS: Werte des AHledger-Addons im Spiel NICHT speichern – "nein" (eigene Preistabelle kommt).

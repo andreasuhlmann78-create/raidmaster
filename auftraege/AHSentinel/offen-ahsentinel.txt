@@ -11,15 +11,19 @@ ENTSCHEID NUTZER 19.12. 08:55 (Frage 18.12. 08:42 (2)): Entzauber-Liste kauft we
  Runde Erlös gegen "erwartet" und Rendite in % nach Rundengrösse (z. B. < 10 / 10–50 / > 50 Teile), im Protokoll und im nächsten Bericht nach einer grossen Runde.
  Fällt der Materialpreis durch eigene Verkäufe messbar, im Bericht melden (dann neue Frage an den Nutzer).
 
-H163 (NIEDRIG, ENTSCHEID NUTZER 19.12. 08:54 – Frage 18.12. 08:42 (1)) RENDITE-KNOPF AUS EINKAUF › ENTZAUBER-SCHNÄPPCHEN IN DIE EINSTELLUNGEN:
- Nutzer: "ja per default auf 20% wenns das gibt..sonst die tiefste stuffe". Der Knopf "Rendite ab x %" (UI_Buy 502/577, p.deRoiBtn) verschwindet aus Einkauf › Entzauber-
- Schnäppchen (wirkt dort seit 877 nicht mehr) und kommt als Einstellung in die Optionen (Bereich Kaufen bzw. Entzaubern, gleiche Stufen ROI_STEPS 20/30/50/100, Tooltip:
- wirkt auf "Lohnt bis" in Markt, Tooltip, Flippen und Wächter). Standardwert 20 % (= kleinste Stufe, DEBuy 29). Eine schon gewählte Stufe des Spielers bleibt
- (Migration nur, wenn nichts gesetzt ist). Locales EN/DE. Test mit Gegenprobe 883: Knopf weg aus der Liste, Option da, Standard 20, gesetzte Stufe bleibt.
- ACHTUNG (Supervisor, Code 883 DEBuy 46–52): Ohne eigene Wahl gilt heute max(MinRoi, DEMinGain je Gruppe bzw. DE_MIN_GAIN 30 %) – also faktisch 30 % (Entscheid DE30
- 13.11. 22:57). Standard 20 % senkt "Lohnt bis" beim Entzaubern für alle Spieler ohne eigene Wahl von 30 auf 20 % (mehr Käufe mit kleinerer Marge). So vom Nutzer gewollt
- (Entscheid 08:54 ersetzt für den Standard DE30); im CHANGELOG EN/DE klar sagen ("Standard-Rendite beim Entzaubern jetzt 20 %, änderbar in den Optionen").
- Frage 18.12. 08:42 (1) damit erledigt.
+H163 (NIEDRIG, ENTSCHEIDE NUTZER 19.12. 08:54 + PRÄZISIERUNG 08:59 – ersetzt die erste Fassung) RENDITE-EINSTELLUNGEN IN DIE OPTIONEN:
+ Nutzer 08:54: Knopf "Rendite ab x %" aus Einkauf › Entzauber-Schnäppchen weg, in die Einstellungen, "per default auf 20% wenns das gibt..sonst die tiefste stuffe".
+ Nutzer 08:59: "das gilt nur für den Markt entzaubern, aber ich glaube das haben wir schon drin ... und beim Kauf und Entzaubern kann man ja in den Optionen das einstellen,
+ default ist aber alles anzeigen".
+ Umsetzen:
+ (a) Markt › Entzaubern: Mindestrendite als Einstellung in den Optionen, Standard 20 % (kleinste Stufe ROI_STEPS). ZUERST belegen, was heute gilt ("haben wir schon drin"?):
+     welcher Wert filtert Markt › Entzaubern in 883 (DEMinRoi ohne eigene Wahl = max(MinRoi, DEMinGain je Gruppe / 30 %)) – ist dort schon 20 % möglich/Standard, nichts bauen
+     ausser der Verlegung in die Optionen. "Lohnt bis" in Tooltip, Flippen, Wächter bleibt UNVERÄNDERT (DE30 gilt dort weiter).
+ (b) Einkauf › Entzauber-Schnäppchen: Knopf aus der Liste weg; in den Optionen eine eigene Einstellung "Mindestrendite Einkaufsliste" mit Standard "alle mit Gewinn" (= heute, H106);
+     wählt der Spieler eine Stufe, zeigt/kauft die Liste nur Teile ab dieser Rendite (Preisprüfung vor dem Kauf bleibt).
+ (c) Gesetzte Stufen der Spieler bleiben (Migration nur bei "nicht gesetzt"). Locales EN/DE, CHANGELOG EN/DE (Optionen-Ort, Standards).
+ Test mit Gegenprobe 883: Knopf weg aus der Liste; Optionen da; Markt › Entzaubern Standard 20 %; Einkaufsliste Standard alle mit Gewinn; Stufe 30 -> nur ab 30 %;
+ Tooltip/Flippen/Wächter-"Lohnt bis" unverändert.
 
 PRÜFUNG 0.65.883 (Supervisor 19.12. 08:18, Sicherheits-Wecker) – H149 (a)(b) und H155 (a)(b)(c) im Code ANGENOMMEN; Abnahme H149 (a) im Spiel offen (H159). Befund H162 MITTEL.
  Zip md5 70ba9f7b ✓ (= Bericht 0745), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
@@ -220,7 +224,7 @@ H152 (NIEDRIG, Spieltest Runde 11 Nachträge R11-10 bis R11-13, im Code 878 bele
  (a) Kaufen › Einkauf mit Entzauber-Schnäppchen: Kopfklick auf "Rendite %", "Preis", "Gewinn" usw. tut nichts. Belegt: UI_Buy.lua 525 ff. p.deTable hat sortKey "gain",
      aber kein cfg.sortValue; UI_Main.lua 1011 "if cfg.sortValue == nil or col.noSort then return end" -> alle Köpfe tot. Auftrag: sortValue wie in der Schnäppchen-
      Tabelle ergänzen (Zahlenwerte, nicht Text), Test mit Gegenprobe 878 (Klick sortiert / sortiert nicht).
-     Ein zusätzlicher Listenfilter "Gewinn ab …"/"Rendite ab …": ENTSCHEID NUTZER 19.12. 08:56 "alles mit gewinn" -> KEIN Filter, nicht bauen.
+     Listenfilter "Gewinn ab …"/"Rendite ab …": ENTSCHEID 08:56 "alles mit gewinn" + PRÄZISIERUNG 08:59 -> Standard alle mit Gewinn; Stufe nur als Option (H163 b).
  (b) Einkauf-Suche "Staub" fand nur "Sternenstaubband", nicht "Illusionsstaub"/"Seltsamer Staub" (voller Name findet sie). Verdacht, zu messen: Server-Suche
      (Wortanfang?) oder eigener Filter von AHS – Ursache im Bericht belegen, erst dann ändern. Keine zusätzlichen AH-Anfragen (H143).
  (c) Messlücke: Stufe 61–65 (Band 11, grün, Rüstung) ohne Salvager n = 0 -> Kaufgrenze/Liste beruhen dort nur auf der Classic-Tabelle. Nur Messung: in der Diagnose
