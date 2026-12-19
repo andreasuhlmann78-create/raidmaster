@@ -122,6 +122,14 @@ Vor jedem Bericht/jeder Abnahme kurz durchgehen – gilt für Prüf-Sitzung UND 
 
 ## E. Prüfregeln aus Fehlern (fortlaufend)
 
+### E-Regel 19.12.2026 11:08 – Keine Abnahme darf liegen bleiben ("solche wichtigen Dinge dürfen nicht mehr durch die Lappen gehen", Nutzer 11:04)
+Anlass: GEHIRN-SPEICHER1 (6462200f, HÖCHSTE STUFE) lag vom 17.12. 12:40 bis 19.12. 11:05 ungeprüft – das Gehirn lief so lange ohne Gedächtnis. Auch teilscan a26dacc4
+(Bericht 12.12.) und prognose3 3e48f758 (06.12.) standen in "Zur Abnahme" von RaidMaster ohne PRÜFUNG-Eintrag.
+Regel: Bei JEDER Wache (jedes "repo", jeder Wecker) zuerst in ALLEN berichte/<Projekt>/stand-aktuell.md die Abschnitte "Zur Abnahme"/"zur Prüfung" lesen und gegen
+die PRÜFUNG-Einträge in auftraege/<Projekt>/offen-*.txt abgleichen. Jeder Punkt ohne PRÜFUNG-Eintrag kommt in berichte/Supervisor/stand-aktuell.md "Abnahme-Liste"
+(Projekt, Stand/Commit, Bericht, seit wann, Stufe). Abarbeiten nach Stufe, HÖCHSTE/HOCH vor allem anderen; nichts älter als 24 Std. ohne Prüfung oder begründete Zurückstellung
+(dann Grund + Datum in die Liste und dem Nutzer melden).
+
 ### E-Regel 19.12.2026 09:05 – Bot-Tests nach JEDER Änderung in RaidMasterUploader/ prüfen (nicht nur nach Cherry-picks)
 Anlass: Die Text-Bereinigung vom 18.12. 08:53 änderte RaidMasterUploader/LIESMICH.txt; das Zip blieb alt -> Bot-Tests ("Uploader-ZIP passt zum Ordner") rot bis 19.12.
 09:03, vier Läufe lang unbemerkt, gemeldet erst durch den Nutzer (Mail). Regel: nach jedem Push, der RaidMasterUploader/ berührt, `gh run list --workflow "Bot-Tests" -L 1`
