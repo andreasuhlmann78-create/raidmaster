@@ -1,3 +1,7 @@
+H185 (MITTEL, Bilder des Nutzers 19.12. 17:11–17:12, 0.65.897): Sniper-Ziel "Blaunebelschärpe" (aus Entzauber-Schnäppchen, Max 46s65) findet bei jeder Suche "0 Angebote",
+ obwohl der Einkauf um 17:11 ein Angebot für 41s98 zeigte. Belegen: weggekauft oder Suche falsch (Name/Variante mit Zusatz "des …", Item-ID, Kategorie)? Diag der Suche zeigen.
+ Dazu wieder H165: ohne Treffer steht zeitweise "wartet: Server noch nicht bereit" (17:12). Gold/Zähler sonst stimmig (461 Treffer = 397 + 13 + 35 + 16).
+
 H184 (HOCH, GOLD, RELEASE-HINDERNIS – Bild des Nutzers 19.12. 17:11, 0.65.897, Einkauf › Entzauber-Schnäppchen › Rüstung): "Lohnt bis" und "Wert" kommen aus VERSCHIEDENEN Quellen:
  - "Wickeltücher der F…" (Stufe 56-80): Wert 2g08s01, Lohnt bis 2g15s79 (= Bandwert der Stufe) -> Lohnt bis LIEGT ÜBER dem Wert; Gewinn +4s03 rechnet mit 2g08s01.
    Folge: Sniper-Max/Kauf bis 2g15s79 möglich, obwohl das Teil nur 2g08s01 wert ist -> Verlust bis 7s78 je Stück.
