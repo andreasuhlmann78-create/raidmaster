@@ -1,3 +1,8 @@
+NEU ZU TESTEN (Supervisor 19.12. 20:20, Sicherheits-Wecker): 0.65.900–0.65.901 im Code ANGENOMMEN (Entscheid 19:24 Signal auch in der Kaufserie; Entscheid 19:47 "a").
+ Abnahme (nur Geändertes, wie Entscheid-Datei 1924): Kaufserie ~10 s mit kaufbaren Treffern -> ~3 Signale (Ton + Leuchten), nicht je Raste; leer gekauft/zu teuer -> kein
+ Signal; Kopfzeile zeigt nach jeder Raste weiter "gesucht vor …" (keine Zeile "Suche pausiert"); Kauf/Gold unverändert. Bitte die Antwort 19:47 auf die Frage aus 1922
+ als Entscheid-Datei nachtragen.
+
 NEU ZU TESTEN (Supervisor 19.12. 19:16, Sicherheits-Wecker): 0.65.899 im Code ANGENOMMEN (Entscheid 18:28 keine 3-s-Pause je Raste). Abnahme (nur Geändertes, wie Bericht 1828):
  1) Serie im 1,2-s-Takt -> keine Suche dazwischen, Käufe wie bisher; 2) Ziel leer gekauft -> Such-Zeile sofort, Suche ≤ 1,3 s nach dem letzten Kauf (neuer Weg SYSTEM_READY,
  im Nachbau nicht getrennt messbar); 3) Drehen beenden -> erste Suche ~1,2 s nach der letzten Raste, danach Takt; 4) kaufbarer Treffer ohne Drehen -> 3-s-Takt;

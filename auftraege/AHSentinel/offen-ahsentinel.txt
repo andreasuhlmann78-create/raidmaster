@@ -1,3 +1,19 @@
+PRÜFUNG 0.65.900–0.65.901 (Supervisor 19.12. 20:20, Sicherheits-Wecker, Diff 899 -> 900 -> 901) – Entscheid 19:24 (Signal auch in der Kaufserie) und Entscheid 19:47 "a"
+ (Zeile "Suche pausiert" weg) im Code ANGENOMMEN; Hinweis H191 NIEDRIG. Keine RELEASE FREI (Entscheid 17:49 gilt weiter). H186-Trennung, H187, H188, H185, H189, H190 bleiben offen.
+ Zip md5 642c1f32 (900) und e3976d05 (901) ✓ (= Berichte 1935/1952), je 122 Dateien ✓. addon_check 901 OK (kein FEHLER; Lua-Syntax hier nicht geprüft, lupa fehlt);
+ 900 meldet nur "Version niedriger als 901" (erwartet, nicht veröffentlichbar, kein Befund). Datei-Abgleich (diff -rq, je eigener Ordner): 899->900 genau Sniper, AHAnalyzerPro
+ (nur Version), toc, CHANGELOG EN/DE ✓; 900->901 genau UI_Sniper, AHAnalyzerPro (nur Version), toc, CHANGELOG EN/DE ✓. Buy/Seller/Books/Watcher/MarketCore/DEBuy byte-gleich
+ zu 899 ✓; Sn:PriceOK unverändert (Kaufweg unberührt) ✓.
+ Zeile für Zeile Sniper.lua 900: Sn:TaktSignal prüft SeriesLeft nicht mehr (nur "kein plan" -> still); Takt-Sperre lastPulse (HIT_HOLD_IDLE − 0,05 s) bleibt -> höchstens
+  1 Signal je ~3 s, nie je Raste ✓. Beide Aufrufer (Alert Z. 2609 nur bei fresh, Takt Z. 5773 nur ohne pending) unverändert ✓. AH zu/Kampf/Option aus weiter in Sn:Pulse ✓.
+  Test s900: 14 Rasten in 7 s -> 2 Signale (Test lässt 2–3 zu; das erste Takt-Signal fällt in die 3,1 s Vorlauf) – Abstand ≥ 2,9 s geprüft ✓, deckt die Abnahme ~3 Signale/10 s.
+ UI_Sniper.lua 901: Kaufserie-Text im Kopf und die Auffrischung alle 0,2 s entfernt; seriesShown/seEl nirgends mehr benutzt ✓. Dadurch ruft die UI SeriesLeft/HitWaiting
+  nicht mehr alle 0,2 s (verkleinert H189; ReadyEvent-Aufruf bleibt -> H189 bleibt offen).
+ CHANGELOG 900/901 EN/DE klar, freundlich, ohne Nummern/Namen ✓.
+H191 (NIEDRIG, Pflege): Locale-Schlüssel "Kaufserie – Suche pausiert (weiter in %s s)" ist seit 901 unbenutzt (Locale.lua + 9 Sprachdateien; in UI_Sniper nur noch im Kommentar). Bei der nächsten Änderung
+ an den Locales entfernen oder als unbenutzt markieren; kein eigenes Release nötig.
+Hinweis Quelle: Entscheid 19:47 "a" steht nur im AHS-Bericht 1952; die Spieltest-Akte hat die Frage (1922 "OFFEN BEIM NUTZER") ohne Antwort-Datei – Spieltest bitte nachtragen.
+
 PRÜFUNG 0.65.899 (Supervisor 19.12. 19:16, Sicherheits-Wecker, Diff 898 -> 899) – Entscheid 18:28 (keine 3-s-Pause je Raste) im Code ANGENOMMEN; Hinweise H189/H190 NIEDRIG.
  Keine RELEASE FREI (Entscheid 17:49 gilt: erst H186-Trennung + H187 + H185-Diag, dann Test). H186-Trennung, H187, H188, H185 bleiben offen.
  Zip md5 dd9e3566 ✓ (= Bericht 1853), 122 Dateien ✓, addon_check OK (kein FEHLER; Lua-Syntax hier nicht geprüft, lupa fehlt). Datei-Abgleich (diff -rq, je eigener Ordner):
