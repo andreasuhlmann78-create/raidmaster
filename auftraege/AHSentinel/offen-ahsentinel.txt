@@ -15,6 +15,22 @@ PRÜFUNG 0.65.884 (Supervisor 19.12. 09:16, Sicherheits-Wecker) – H150 Schritt
  Tests laut Bericht: 4 neue Szenarien 884 PASS mit Gegenprobe 883 FAIL, 12 Sprachen PASS, voller Lauf 1182/4 (die 4 bekannten). Im Nachbau sind Bildzahlen kein Messwert
  (Takt 100 ms) – Beleg H150 Schritt 2 erst aus dem nächsten Upload mit Vollscan.
 
+H168 (HOCH, ENTSCHEIDE NUTZER 19.12. 09:37–09:44 – ergänzt H163/H167, PLAN ZUERST zusammen mit H167) "LOHNT BIS" = EINE ZAHL, OHNE ABSCHLAG, IMMER AKTUELL:
+ Wortlaut: 09:37 "ja mach das" (Lohnt bis in Einkauf folgt der Stufe aus den Optionen, Bericht berichte/Spieltest/2026-12-19-0937-…-h167-…);
+ 09:43 "ich will keinen abschlag alles unter 30 messungen soll am anfang die fixen mengen übernehmen und bei entzauberungen auf der stufe wie alle anderen
+ preisbänder die zahl konkretisieren"; 09:44 "es ist wichtig dass die zahlen so aktuell wie nur möglich sind".
+ a) KEIN Sicherheitsabschlag mehr: weder DEB.SAFETY (unter 10 Entzauberungen) noch die Lern-Marge (MK:BaseMargin/Ln:Margin, mind. 10 %, unter 20 Käufen 20 %)
+    senkt "Lohnt bis". Lohnt bis = Wert ÷ (1 + Stufe aus den Optionen); Standard "alles anzeigen" -> Lohnt bis = Wert (alles mit Gewinn). Die Risiko-Wahl
+    (vorsichtig/normal/mutig, RK5) im Plan behandeln: sie wirkte nur auf die Marge -> Vorschlag, was daraus wird, Frage an Supervisor. DE_MAX_SHARE 0,9 und
+    Kn:BuyShareCap ebenfalls im Plan offenlegen (sind auch Abschläge) – nicht still behalten.
+ b) Unter 30 eigenen Messungen je Stufe/Preisband: Start mit den festen Vorgaben (Tabellen-Mengen/Chancen, z. B. 4–6 Staub 75 %, 1–2 Essenz 20 %, 1 Splitter 5 %);
+    jede Entzauberung auf dieser Stufe macht die Zahl genauer (wie die anderen Preisbänder, gewichtet nach Anzahl Messungen), ab 30 nur Gemessenes. Methode im Plan.
+ c) EINE Funktion für Tooltip, Einkaufsliste, Sniper-Max und Wächter (gleiche Zahl für dasselbe Angebot, erledigt H166). Flippen behält seine eigene Grenze.
+ d) SO AKTUELL WIE MÖGLICH: Wert und Lohnt bis nach jeder Entzauberung, jedem Scan/Sniper-Ergebnis und jedem Kauf sofort neu (kein Zwischenspeicher, der
+    alte Zahlen zeigt – heute batchMargin 60 s, Ln:Margin 30 s, Cache je Aufruf: im Plan nennen, was bleibt und warum); ruckelfrei (leistung.md).
+ e) Tests mit Gegenprobe: Vorgabe bei 0 Messungen, Übergang 29/30, Wert ändert sich nach 1 Entzauberung sofort in Tooltip+Liste+Sniper; kein Abschlag in keinem Weg.
+ Abnahme (Vorschlag Prüfer, übernommen): Auswahl/Scroll bleiben, Maus kauft nie ein anderes Item als angezeigt, kein Bild > 16 ms, Liste = Sniper je Angebot.
+
 H167 (MITTEL, ENTSCHEID NUTZER 19.12. 09:38 – PLAN ZUERST, Supervisor prüft den Plan) Einkaufsliste = nur, was man jetzt lohnend kaufen kann:
  Anlass (Bilder 09:30/09:31): Einkauf › Rüstung zeigt "Helle Stiefel" (7s33, Gewinn +35), im Sniper sind alle 12 Angebote "zu teuer" (Max = Lohnt bis 7s23).
  Wortlaut Nutzer: "wenn das item nicht mehr kaufbar ist soll es aus der liste verschwinden und erst wieder auftauchen wenn es angebote hat die lukrativ sind

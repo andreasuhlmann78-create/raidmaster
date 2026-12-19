@@ -8,6 +8,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 09:44 AHSentinel "Lohnt bis": Zahlen so aktuell wie nur möglich (sofort nach jeder Entzauberung, jedem Scan, jedem Kauf) (H168).
+- 09:43 AHSentinel "Lohnt bis": kein Sicherheitsabschlag; unter 30 Messungen je Stufe feste Vorgaben als Start, jede Entzauberung macht die Zahl genauer (H168).
+- 09:37 AHSentinel Einkaufsliste/Sniper: "Lohnt bis" folgt der Stufe aus den Optionen (Standard "alles anzeigen"); eine Zahl für Tooltip, Liste, Sniper, Wächter; Flippen eigene Grenze (H167/H168).
 - 09:38 AHSentinel Einkaufsliste: nicht (mehr) kaufbare Items verschwinden aus der Liste und erscheinen wieder, sobald es lohnende Angebote gibt (wie Sniper-Max); die Liste frischt sich laufend auf (H167, Plan zuerst).
 
 - 08:59 Präzisierung Rendite (zu 08:54/08:56): 20 % Standard gilt nur für Markt › Entzaubern (vermutlich schon drin – belegen); Einkauf › Entzauber-Schnäppchen: Stufe in den Optionen einstellbar, Standard "alles anzeigen" (alle mit Gewinn). "Lohnt bis" Tooltip/Flippen/Wächter unverändert. -> H163 neu gefasst.
