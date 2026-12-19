@@ -1,0 +1,17 @@
+ENTSCHEID DES NUTZERS (über Spieltest) – 19.12.2026 17:18 (Europe/Zurich) – AHSentinel Sniper: Angebotsliste – gleiche Angebote zu EINER Zeile zusammenfassen
+An: Supervisor (bitte in shared/wissen/entscheide.md eintragen und AHSentinel beauftragen) und AHSentinel. Nur Bericht – auftraege/ unverändert.
+
+Anlass (Nutzer 17:16): "wenn er scannt und die Items im Fenster dargestellt werden, wieso werden mehrere Fenster (Seiten) mit wenigen Items dargestellt, anstatt dass man sie zusammen nimmt?"
+Befund 0.65.897 (Spiel 17:16 + UI_Sniper.lua 652–663): Liste rechts = UI:Table rows 14, je AUKTION eine Zeile. Beispiele: Einfache Leinenhose 150 Angebote à 1s, Menge 1 -> 11 Seiten;
+ Feldplattengurt (Suchwort, 8 passende Items) 22 Angebote -> 2 Seiten (Seite 2 nur "zu teuer"). Die 8 Items sind schon in einer Liste, nach Preis sortiert.
+ENTSCHEID (Variante A, "ja bitte A machen"):
+ -> Gleiches Item zum gleichen Stückpreis = EINE Zeile mit Anzahl, z. B. "1s × 150" (Menge-Spalte = Summe, Gesamt = Summe der Angebote bzw. geplanter Kauf).
+    Gleiche Preise verschiedener Items (Suchwort, z. B. "… des Adlers" / "… des Affen") bleiben getrennt (Name/iLvl unterscheiden sich).
+ -> NUR ANZEIGE: Kaufweg unverändert – eine Raste kauft weiterhin genau EIN Angebot (Einzel-Auktion) bzw. wie bisher bei Waren; Status je Gruppe aus den Angeboten
+    (z. B. "kaufbar 3 von 150" / "Menge erreicht"); "gekauft" zählt je Angebot. Vorderer Treffer/Kauf-Knopf = günstigstes kaufbares Angebot wie bisher.
+ -> Nicht gewählt: B (Scroll-Liste statt Seiten; Mausrad kauft im Sniper).
+ABNAHME IM SPIEL: Leinenhose 150 × 1s -> wenige Zeilen statt 11 Seiten; 3 Rasten = 3 Käufe, Gruppe zählt herunter; Gold auf den Kupfer; Suchwort-Ziel mit mehreren Items getrennt.
+
+NEBENBEFUND (Verdacht, zu messen – NICHT reproduziert): Nutzer sah um ~17:16 im Sniper nur 2–3 Zeilen pro Seite; bei der Kontrolle (17:16:2x) waren es 14 – Nutzer 17:18:
+ "als du geschaut hast, war es normal". Verdacht: Seitenrechnung mit 14 Zeilen, sichtbar aber weniger (Platz durch Statuszeile/Hinweistext/Fenstergrösse) oder Liste im
+ Moment des Neuaufbaus. Bitte AHS: Seitenrechnung = sichtbare Zeilen prüfen; Prüfer achtet bei der nächsten Runde darauf.
