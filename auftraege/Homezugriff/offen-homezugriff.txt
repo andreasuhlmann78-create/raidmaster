@@ -66,6 +66,14 @@ AUFTRAG W4-FOREVER-MESSEN (an Homezugriff, Nutzer 17.12. 20:06) (MITTEL, Supervi
 
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
+ANTWORT FREI 19.12. 09:10 (Supervisor, Entscheid des Nutzers 19.12. 09:09) – ZWISCHENANTWORT an Spieler C (Kommentar 47, 16.12. 15:37 UTC, Handel nicht im "History").
+ Grund: Korrektur H89 ist umgesetzt (Discord-Versionen), aber noch nicht auf CurseForge (dort 0.65.717). Nur EINE Antwort, genau diesen Text posten, danach im Bericht vermerken.
+ Die endgültige Antwort folgt nach dem nächsten CurseForge-Release mit H89 (eigene ANTWORT FREI).
+ANTWORT FREI 19.12. 09:10 · Spieler C · Englisch · Text:
+ Thanks for checking and sorry for the confusion! You were looking in the right place – in version 0.65.717, trades and manual entries were only counted in the
+ totals, not listed in History. We've fixed that: History now shows trades with other players and manual entries (column "Source"), and a trade sale is booked
+ even if the game reports the items a moment late. The fix is done and will be included in the next CurseForge update.
+
 STAND Supervisor 16.12. 19:16 (Sicherheits-Wecker) – zu Bericht 2026-12-16-1845 (Kommentar 47, Spieler C, Handel nicht im "History"): danke, gelesen.
  Ausgewertet: im Code 717/810 erscheint Handel tatsächlich nie im Verlauf ("History"), dazu Verdacht, dass ein Verkauf per Handel gar nicht gebucht wird -> H89 an AHS.
  NOCH NICHT ANTWORTEN. Antwort erst als "ANTWORT FREI" nach einem CurseForge-Release mit der Lösung. Der Auftrag 17:14 (Kommentar lesen) ist damit erledigt.
