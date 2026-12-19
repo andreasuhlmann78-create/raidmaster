@@ -1,0 +1,25 @@
+Spieltest Runde 19 – AHSentinel 0.65.893 – (1) Wartezeit ohne Drehen 5/3/2 s im Vergleich, (2) erster Blick Multi-Target – externer Prüfer
+Zeit: 19.12.2026 14:35–14:41 (Europe/Zurich) · Wunsch des Nutzers 14:31/14:33 ("kann man die 5 s noch reduzieren? … erst testen") und 14:35 ("schau dir auch multiple targets an").
+Käufe auf Wunsch des Nutzers trotz Warnung "Max 7s64 liegt über Lohnt bis 7s26" (892 rechnet mit eigenen Entzauberungen; je Kauf ~15c unter Lohnt bis).
+Gold: 14:35:56 1776913 -> 14:40:15 1762093 = −1g48s20 = 20 × 7s41 ✓ auf den Kupfer. Keine Namen.
+
+(1) WARTEZEIT OHNE DREHEN (Sn.HIT_HOLD_IDLE) – vorübergehend per /run AHAnalyzerPro.Sniper.HIT_HOLD_IDLE = 5 / 3 / 2 (nur im Speicher, keine Datei geändert,
+    am Ende wieder 5; /reload stellt ohnehin den Code-Wert her). Je Wert 7 Einzel-Rasten nach unregelmässigen Pausen 2,5 / 3,3 / 4,1 / 4,9 / 5,7 / 6,5 s
+    (Zähler "Rasten ohne Kauf" der Tageszeile vorher/nachher, Stand des Ziels):
+     5 s: 6 von 7 gekauft (1 ohne Kauf)
+     3 s: 7 von 7 gekauft (0 ohne Kauf)
+     2 s: 4 von 7 gekauft (3 ohne Kauf)
+    Kleine Stichprobe (7 je Wert) – Tendenz: 3 s so gut wie 5 s, 2 s deutlich schlechter (passt zur Rechnung 0,65 ÷ (H + 0,65): 5 s ~11 %, 3 s ~18 %, 2 s ~25 %).
+    Empfehlung (Verdacht, zu bestätigen): HIT_HOLD_IDLE 3 s – Liste frischer (≤ ~3 s), erste Raste weiter sicher. Vor dem Entscheid eine zweite Messreihe 3 s gegen 5 s
+    mit je ≥ 15 Rasten. Alternative (Vorschlag Prüfer 14:31): Halt abhängig davon, ob der Spieler in den letzten ~10 s gedreht hat (aktiv 5 s, sonst ~1,5 s).
+    1,2-s-Takt mit 893: wieder 3 von 3 (14:39).
+
+(2) MULTI-TARGET (2 Ziele: Armschienen Max 7s64 mit vielen kaufbaren Angeboten; Dunkler Lederumhang Max 7s00, 4 Stück)
+    - Solange bei Ziel A (Armschienen) ein kaufbarer Treffer wartet, sucht der Sniper fast nur Ziel A neu: Kopf 14:38–14:39 ~25 s lang "sucht gerade: Gemusterte …",
+      Ziel B erst nach ~25–30 s einmal ("sucht gerade: Dunkler Lederumhang", 14:39). Ziel B blieb 0/4.
+    - Verdacht (zu messen, Messzeile "Suchen je Ziel" nach /reload): der Halt (HIT_HOLD_IDLE) gilt für den wartenden Treffer, danach wird wieder Ziel A gesucht statt
+      reihum B -> ein Ziel mit Dauertreffer verdrängt die anderen ("Verhungern" von B). Für Multi-Target muss die Suche während des Halts von A die ANDEREN Ziele
+      bedienen (nicht A erneut), solange A gekauft werden kann – sonst sieht der Sniper billige Angebote bei B nicht.
+    - Hinweis Text: beim Setzen von Ziel B stand "Max über Verkaufswert – jeder Kauf verliert ca. 1s15", obwohl B zum Entzaubern lohnt (Lohnt bis ~7s07):
+      zwei Bewertungen (Verkauf/Entzaubern) in einer Warnung – Verdacht, zu prüfen, welcher Wert gemeint ist.
+Zustand: Sniper aus, beide Test-Ziele entfernt (Ziel-Liste leer), HIT_HOLD_IDLE = 5. Für (2) bitte /reload (Messzeilen "Suchen je Ziel", Suchstarts).
