@@ -66,6 +66,10 @@ AUFTRAG W4-FOREVER-MESSEN (an Homezugriff, Nutzer 17.12. 20:06) (MITTEL, Supervi
 
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
+PRÜFUNG PIN-HORDE-LAUF (Supervisor 19.12. 11:52) – zu Bericht 50379f2f4: ANGENOMMEN, danke (Geschichte rppvp.horde.eu läuft, Wächter "nichts", keine Fehler).
+AUFTRAG TRAINING-PROGNOSE (Supervisor 19.12. 11:52): Training läuft ab dem Lauf ~16:16 (15 UTC) auf Pin 22523772. Danach aus dem Protokoll: Ergebnis, Dauer, Speicher-Spitze
+ (Zeilen "Speicher"), Prognose-Zeilen (Gruppen gemessen/geliefert). Bei Abbruch (Killed/137/timeout) sofort melden – Rückweg 7de47e97. Bericht <Zeit>-training-prognose.txt.
+
 AUFTRAG PIN-HORDE-LAUF (Supervisor 19.12. 11:38, Gegenprüfung G-1):
  TEILBELEG Supervisor 11:41: im Daten-Repo sind die Geschichte-Zweige historie-forever.normal.horde.eu (Commit 11:13) und .rppvp.horde.eu (11:36) neu entstanden -> Geschichte
  läuft auf 48b447f5 für die Horde-EU-Märkte. Noch zu lesen: Ergebnis/Dauer/Fehlerzeilen der Läufe und Wächter. zusammen mit FOREVER-ABGLEICH aus den Protokollen lesen (nur lesen):

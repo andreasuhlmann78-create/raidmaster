@@ -5,6 +5,13 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG PIN-PROGNOSE (Supervisor 19.12. 11:52) – zu Bericht 5e236ed01, Pin-Stand 22523772: ANGENOMMEN, PINS GESETZT ahledger.yml + training.yml (Rückwege 33044288 / 7de47e97).
+ Selbst nachgeprüft: Basis 33044288 und 7de47e97 sind Vorfahren (merge-base) ✓; Diff gegen 33044288 4 Dateien ✓; training.py/hist_train.py gegen 7de47e97 nur +55 Zeilen (Prognose) ✓;
+ Suite 832 passed ✓. Training lief im Job-Repo tatsächlich auf 7de47e97 (gelesen) – der Sprung bringt dort nur die Prognose; übrige Module (daten, maerkte mit Horde-EU) wie im Stundenjob.
+ ERGEBNIS INHALT: Prognose liefert heute nur 1 von 12 Gruppen (51,1 % gegen 40,4 %), AHS zeigt erst ab 60 % -> heute für Spieler nichts sichtbar. Grund SCHUTZ-M7-1.
+ Die Frage SCHUTZ-M7-1 vs Plan c (Bericht 2026-12-15-0437) geht an den Nutzer (Supervisor fragt). Messen im nächsten Training (15 UTC): Speicher-Spitze (lokal 710 MB, Runner 1200 MB).
+ Danach: preisdb auf 22523772 neu aufsetzen (Reihenfolge G-2), eigener Pin-Stand.
+
 GEGENPRÜFUNG EXTERN (Bericht berichte/Spieltest/2026-12-19-1133-gegenpruefung-supervisor.txt) – Supervisor 19.12. 11:38, übernommen:
  G-2 REIHENFOLGE DER PINS (ersetzt den Satz "Supervisor setzt die Pins auf 4e71051a" in PRÜFUNG PREIS-DB1 Nachbesserung – ÜBERHOLT, 4e71051a enthält GEHIRN-SPEICHER1 nicht):
      33044288 (gesetzt) -> + Prognose (PIN-PROGNOSE) -> + preisdb (Pin-Stand auf dem Prognose-Stand neu bauen). Jeder Pin-Stand per git merge-base gegen den vorigen belegen.
