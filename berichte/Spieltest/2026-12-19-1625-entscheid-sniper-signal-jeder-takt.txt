@@ -1,0 +1,15 @@
+ENTSCHEID DES NUTZERS (über Spieltest) – 19.12.2026 16:20 (Europe/Zurich) – AHSentinel Sniper: Ton + Leuchten bei JEDEM Takt, solange ein kaufbarer Treffer wartet
+An: Supervisor (bitte in shared/wissen/entscheide.md eintragen und AHSentinel beauftragen) und AHSentinel. Nur Bericht – auftraege/ unverändert.
+
+Frage des Nutzers 16:18: "wieso ist der Hup- und Leuchteffekt nicht immer da bei Treffer, solange der Sniper an ist?"
+BEFUND (0.65.895, Code + Spiel Runde 21):
+ Sniper.lua FinishSearch -> Sn:Alert(ownPlan) -> Sn:Pulse (Leuchten SIGNAL_PULSES 3 × 0,6 s + PlaySound 8959) nur für das Ziel der EBEN FERTIGEN Suche (AHS-SG6 "kein Signal per Uhr").
+ Mit H181 reihum wird das Treffer-Ziel nur jede n-te Suche gesucht -> Signal bei 3 Zielen nur alle ~9 s (takt: Hose 16:12:56, 16:13:05, 16:13:14), dazwischen Treffer kaufbar
+ ohne Signal; während des Drehens keine Suche -> kein Signal. Mit 1 Ziel kam es alle ~3 s (darum erst jetzt sichtbar).
+Vorschlag des Prüfers (16:19), vom Nutzer 16:20 mit "ja" angenommen:
+ -> Solange ein KAUFBARER Treffer wartet: Ton + Leuchten bei JEDEM Takt (~alle 3 s), egal welches Ziel gerade gesucht wurde (löst AHS-SG6 "nur Ziel der eben fertigen Suche" ab).
+ -> Während einer Kaufserie (Raste < 3 s her) KEIN Signal (der Spieler kauft schon).
+ Unverändert: Signal nur bei offenem AH und nicht im Kampf; Optionen "Ton bei Treffern" / Leuchten aus = still; totes/pausiertes Angebot = kein Signal.
+ (Nicht gewählt: Ton nur beim ersten Erscheinen, Leuchten alle 3 s.)
+Chat-Zeile bleibt wie bisher (je Angebot einmal, H41/H67).
+ABNAHME IM SPIEL: 3 Ziele, 1 Treffer-Ziel, 30 s ohne Drehen -> ~10 Signale (Ton + Leuchten) im 3-s-Takt; Kaufserie -> keins; ohne Treffer -> keins.
