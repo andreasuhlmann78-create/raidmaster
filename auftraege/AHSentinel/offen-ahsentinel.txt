@@ -1,3 +1,21 @@
+PRÜFUNG 0.65.899 (Supervisor 19.12. 19:16, Sicherheits-Wecker, Diff 898 -> 899) – Entscheid 18:28 (keine 3-s-Pause je Raste) im Code ANGENOMMEN; Hinweise H189/H190 NIEDRIG.
+ Keine RELEASE FREI (Entscheid 17:49 gilt: erst H186-Trennung + H187 + H185-Diag, dann Test). H186-Trennung, H187, H188, H185 bleiben offen.
+ Zip md5 dd9e3566 ✓ (= Bericht 1853), 122 Dateien ✓, addon_check OK (kein FEHLER; Lua-Syntax hier nicht geprüft, lupa fehlt). Datei-Abgleich (diff -rq, je eigener Ordner):
+ genau Sniper, AHAnalyzerPro (nur Version), toc, CHANGELOG EN/DE ✓. Buy/Seller/Books/Watcher/MarketCore/DEBuy byte-gleich zu 898 ✓; Sn:PriceOK 9 = 9 ✓ (Kaufweg unberührt).
+ Zeile für Zeile Sniper.lua 899 (5 Stellen): RASTE_KEEP_S 2,5 -> 1,2 (CanSearch-Sperre nach Raste nur noch, solange PlanNext ein Einzel-Kauf ist) ✓;
+  ReadyEvent: Takt auch in der Dreh-Pause, wenn KEIN kaufbarer Treffer wartet (not (hw and TurnHold)) – Tick selbst prüft TurnHold nur bei HitWaiting -> konsistent ✓;
+  SeriesLeft: bis TURN_HOLD_S statt HIT_HOLD_IDLE, nil wenn kein Treffer wartet (leer gekauft -> Such-Zeile) ✓; "nur vorderes Ziel" bis TURN_HOLD_S ✓;
+  afterTurn: Ausnahme gilt, solange seit der letzten Raste keine eigene Suche gesendet wurde (lastSearch <= lastNotchT, lastSearch = Now() beim Senden, Z. 2320) ->
+  genau eine Suche 1,2 s nach der Raste, danach Halt h2 / HIT_HOLD_IDLE 3 s nur ohne Drehen ✓ (entspricht Punkt 1–3 des Entscheids).
+  Resets lastSearch = -100 (Stop/kein Plan/Vollscan-Ende) machen afterTurn bis 10 s nach der Raste wieder wahr – dort soll ohnehin sofort gesucht werden, kein Befund.
+ CHANGELOG 899 EN/DE klar, freundlich, ohne Nummern/Namen ✓; Announce EN/DE ✓.
+H189 (NIEDRIG, Verdacht, zu messen): HitWaiting() hat eine Nebenwirkung (PromoteHit bei veraltetem vorderem Treffer) und wird seit 899 auch aus ReadyEvent und aus SeriesLeft
+ (UI_Sniper alle 0,2 s) gerufen. Belegen, dass ein Vorne-Wechsel ausserhalb des Takts nichts ändert (gleiches Ergebnis wie im nächsten Tick), sonst eine Abfrage ohne Nebenwirkung nehmen.
+H190 (NIEDRIG, Anzeige, aus Spieltest 1823, Verdacht, zu messen): Ziel-Stand 1/10, Rest-Budget aber schon 2 Käufe tiefer (4g86) – Rest zählt gesendete, noch nicht bestätigte
+ Käufe, der Stand nicht. Gold-sicher (Reserve), aber widersprüchlich: gleiche Grundlage für beide oder "(+n unterwegs)" zeigen. Nur Anzeige, Kaufweg nicht ändern.
+Abnahme im Spiel (Spieltest): siehe offen-spieltest "NEU ZU TESTEN 19:16". Hinweis: dreht der Spieler langsamer als 1,2 s je Raste, darf zwischen zwei Rasten gesucht werden
+ (Entscheid) – messen, ob dann "Server noch nicht bereit" häufiger wird (H90-Grund).
+
 PRÜFUNG 0.65.898 (Supervisor 19.12. 18:15, Sicherheits-Wecker, Diff 897 -> 898) – H184 (Lohnt bis = Wert) im Code ANGENOMMEN; H186 Migration ANGENOMMEN
  (Trennung nach Entscheid 17:49 bleibt offen, s. ENTSCHEIDE 17:49 darunter); BEFUND H187 MITTEL (= Befund 898-1, Ursache im Code), H188 NIEDRIG. Keine RELEASE FREI (Entscheid 17:49).
  Zip md5 0afd05f2 ✓ (= Bericht 1729), 122 Dateien ✓, addon_check OK (kein FEHLER). Datei-Abgleich (diff -rq, je eigener Ordner): genau AHAnalyzerPro (Migration + Version),

@@ -1,3 +1,8 @@
+NEU ZU TESTEN (Supervisor 19.12. 19:16, Sicherheits-Wecker): 0.65.899 im Code ANGENOMMEN (Entscheid 18:28 keine 3-s-Pause je Raste). Abnahme (nur Geändertes, wie Bericht 1828):
+ 1) Serie im 1,2-s-Takt -> keine Suche dazwischen, Käufe wie bisher; 2) Ziel leer gekauft -> Such-Zeile sofort, Suche ≤ 1,3 s nach dem letzten Kauf (neuer Weg SYSTEM_READY,
+ im Nachbau nicht getrennt messbar); 3) Drehen beenden -> erste Suche ~1,2 s nach der letzten Raste, danach Takt; 4) kaufbarer Treffer ohne Drehen -> 3-s-Takt;
+ 5) langsam drehen (> 1,2 s je Raste): wie oft "Server noch nicht bereit"? 6) Gold auf den Kupfer. H190 (Stand vs Rest-Budget) nur beobachten.
+
 NEU ZU TESTEN (Supervisor 19.12. 18:15, Sicherheits-Wecker): 0.65.898 im Code ANGENOMMEN (H184, H186 Migration). Befund 898-1 = H187 (Ursache im Code: Stufen-Filter
  zählt bei vorhandener Scan-Leiter nur die Scan-Menge unter Lohnt bis, nicht das sichtbare Angebot). In der nächsten Version prüfen: Filter "ab 1" -> sichtbares lohnendes
  Angebot steht in der Liste; Leer-Text nennt den Filter nur, wenn er der Grund ist; blaue 56–80-Teile mit Item-Wert wieder sichtbar, soweit Angebot ≤ Lohnt bis.
