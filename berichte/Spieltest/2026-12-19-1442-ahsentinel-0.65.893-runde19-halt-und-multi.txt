@@ -34,3 +34,11 @@ Zustand: Sniper aus, beide Test-Ziele entfernt (Ziel-Liste leer), HIT_HOLD_IDLE 
      mit der Zahl der Ziele (bei n Zielen ~n × 0,65 s je Halt-Zyklus). Vorschlag: Suchen der Ziele über den Halt verteilen (z. B. B bei 2,5 s, A bei 5 s) statt im Paar.
   b) Anzeige: "sucht gerade: <Ziel B>" erscheint kaum, weil die Liste beim gehaltenen Treffer von A bleibt – für Multi-Target eine kleine Zeile "zuletzt gesucht:
      A vor x s · B vor y s" würde zeigen, dass alle Ziele bedient werden.
+
+== Nachtrag 14:50 – Runde 20: zweite Messreihe HIT_HOLD_IDLE 5 s gegen 3 s (Wunsch Nutzer 14:43 "mach das"), 0.65.893, Blöcke abwechselnd 5/3/5/3
+ Je Raste eine Einzel-Raste nach Pausen 2,5–6,5 s (gemischt); Wert per /run nur im Speicher, danach wieder 5 (Datei unverändert).
+  Block A 5 s: 8 von 8 · Block B 3 s: 5 von 8 · Block C 5 s: 7 von 8 · Block D 3 s: 4 von 6 (danach nur noch 2 Angebote ≤ Max).
+ Mit Runde 19 zusammen: 5 s = 21 von 23 (91 %), 3 s = 16 von 21 (76 %). Rasten "nicht bereit seit Suche" < 0,5 s: 14:45:38 (0,10 s), 14:46:53 (0,38 s, 5 s),
+  14:47:20 (0,44 s, 3 s), 14:47:38 (0,08 s, 3 s); übrige Fehlschläge = "weggeschnappt" (Zähler 0 -> 5, andere Käufer) bzw. keine Angebote mehr ≤ Max.
+ -> EMPFEHLUNG: HIT_HOLD_IDLE bei 5 s LASSEN (der Eindruck "3 s so gut" aus Runde 19 war Stichproben-Zufall).
+ Buchhaltung: 24 Sniper-Käufe 14:44–14:48 = 17826 = 1g78s26 (ledger) ✓. Test-Ziel danach entfernt (Ziel-Liste leer). Im Spiel steht inzwischen 0.65.894.
