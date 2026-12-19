@@ -28,6 +28,10 @@ H168 (HOCH, ENTSCHEIDE NUTZER 19.12. 09:37–09:44 – ergänzt H163/H167, PLAN 
  c) EINE Funktion für Tooltip, Einkaufsliste, Sniper-Max und Wächter (gleiche Zahl für dasselbe Angebot, erledigt H166). Flippen behält seine eigene Grenze.
  d) SO AKTUELL WIE MÖGLICH: Wert und Lohnt bis nach jeder Entzauberung, jedem Scan/Sniper-Ergebnis und jedem Kauf sofort neu (kein Zwischenspeicher, der
     alte Zahlen zeigt – heute batchMargin 60 s, Ln:Margin 30 s, Cache je Aufruf: im Plan nennen, was bleibt und warum); ruckelfrei (leistung.md).
+ f) ENTSCHEID NUTZER 09:46 zu den übrigen Abschlägen: "man kann ja unter optionen die 3 ausschalten..dann gilt kein abschlag..per default ist das ausgeschaltet".
+    -> Die drei – (1) Obergrenze 90 % vom Wert (DE_MAX_SHARE), (2) Preisgrenze je Kaufpreis-Stufe (Kn:BuyShareCap), (3) Risiko-Wahl vorsichtig/mutig –
+    werden je eine Option in den Einstellungen, STANDARD AUS. Aus = kein Abschlag (Lohnt bis = Wert ÷ (1 + Stufe)). Ist eine an, wirkt sie in derselben
+    EINEN Funktion (Tooltip/Liste/Sniper/Wächter gleich). Bestehende Einstellungen der Spieler: Migration auf AUS, CHANGELOG nennt es. Locales 12 Sprachen.
  e) Tests mit Gegenprobe: Vorgabe bei 0 Messungen, Übergang 29/30, Wert ändert sich nach 1 Entzauberung sofort in Tooltip+Liste+Sniper; kein Abschlag in keinem Weg.
  Abnahme (Vorschlag Prüfer, übernommen): Auswahl/Scroll bleiben, Maus kauft nie ein anderes Item als angezeigt, kein Bild > 16 ms, Liste = Sniper je Angebot.
 
