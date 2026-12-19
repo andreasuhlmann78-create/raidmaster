@@ -1,18 +1,18 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 19.12.2026 07:52 · Uploader 2.3.46 · main 5931cd38
+## Stand 19.12.2026 08:24 · Uploader 2.3.46 · main 5931cd38
 - Job-Repo-Pins: ahledger d77e7444 (Rückweg seit 17.12. 09:20), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97.
 - Zur Abnahme:
   * gehirn-speicher 6462200f (HÖCHSTE STUFE);
   * teilscan a26dacc4;
   * allianz-tabellen 5b03ee66;
-  * prognose3 3e48f758; bereit nur bei Bedarf: ahl-vorrang 005b2c71.
+  * prognose3 3e48f758; markt-horde-eu 55f2eb92 (MARKT-HORDE-EU1); bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
+  * 19.12. 2026-12-19-0824: MARKT-HORDE-EU1 umgesetzt (pruefung/markt-horde-eu 55f2eb92), zur Prüfung;
   * 19.12. 2026-12-19-0752: FOREVER-PREIS1 Teil B auf Bot-Format 1.5.218 umgestellt (privat pruefung/forever 8ad1fd9e);
   * 19.12. 2026-12-19-0127: FOREVER-PREIS1 Teil B gebaut (privat pruefung/forever 8caf940d), zur Prüfung;
   * 18.12. 2026-12-18-2323: FOREVER-PREIS1 Plan (Bot-Kennzahlen + Job im privaten Repo, Zweig forever, einmaliger Abgleich);
   * 18.12. 2026-12-18-0555: BOT-TESTS-ROT behoben – Uploader 2.3.46, Zip neu, Bot-Tests Lauf 50227891057 grün;
-  * 17.12. 12:40 GEHIRN-SPEICHER1 (Spitze 251 statt 357 MB, Journal je Runde, Gehirn-Grenze);
 
 ## Übergabe an den Nachfolger am PC
 - Gerade in Arbeit: nichts halb. Alles ist gepusht (main + Prüfzweige).
@@ -33,12 +33,12 @@
   -> diese Datei neu -> commit (GoldSentinel, Trailer) -> push -> git show origin/main:<Datei> prüfen.
 
 ## Nächste Schritte (Reihenfolge)
-0. FOREVER-PREIS1 (HOCH): Teil B auf privat pruefung/forever 8ad1fd9e zur Prüfung (Teil A ist auf main); nach Pfad + Pin: Abgleich (abgleich=ja), Bericht.
+0. FOREVER-PREIS1 (HOCH): Teil B 8ad1fd9e angenommen; wartet auf FOREVER-ORDNER1 (Ordner, Bot, Variable) + Pin; dann erster Lauf, Abgleich (abgleich=ja), Bericht.
 1. Nach Abnahme gehirn-speicher: cherry-pick -x 6462200f auf main (Diff RaidMasterUploader/ gegen 6462200f leer), Suite, gesicherter Push; dann
    Speicher-Zeile + Gehirn-Ergebnis (≥ 34 Runden, faelle ~3800) prüfen.
 2. teilscan a26dacc4 nach Abnahme; ahl-vorrang nur, wenn wieder "wartet" ohne abruf_von.
 3. WAECHTER-A1 bauen nach Abnahme des Plans (Bericht 2026-12-17-0914): Regel E-A, Gold-Limit 2'000/5'000/10'000 g, rollende Prüfmenge.
-4. MARKT-HORDE-EU1 (3 EU-Horde-Märkte wie Allianz), Prüfzweig pruefung/markt-horde-eu; dabei historie.yml-Kommentar AHLEDGER_KEY berichtigen.
+4. MARKT-HORDE-EU1 zur Prüfung (55f2eb92); nach Pin: Platz (c) und Tempo (d) nach dem ersten vollen Tag messen, Bericht.
 5. Plan c) Gehirn (Bericht 2026-12-15-0437) nur nach Entscheid.
 6. PREIS-DB1 Schritt 3 (preisdb.py, Prüfzweig preisdb1).
 

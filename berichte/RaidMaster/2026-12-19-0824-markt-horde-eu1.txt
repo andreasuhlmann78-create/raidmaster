@@ -1,0 +1,32 @@
+Bericht RaidMaster-Sitzung · 19.12.2026 08:24 · MARKT-HORDE-EU1 (die drei übrigen EU-Horde-Märkte wie die Allianz) – umgesetzt, zur Prüfung
+Prüfzweig: pruefung/markt-horde-eu 55f2eb92 (Basis main c9719469). Nur RaidMasterUploader/zentral/ und tests/; das Uploader-Zip enthält beides nicht -> kein neues Zip.
+
+(a) Liste: maerkte.FEST = ALLIANZ (wie bisher: pvp, normal, rp, rppvp) + HORDE_EU (forever.normal.horde.eu, forever.rppvp.horde.eu, forever.rp.horde.eu).
+    Tabelle (maerkte.py), Verlauf (verlauf_maerkte.py, Zweig verlauf-maerkte, Ordner je Markt) und Geschichte (historie.py waehle_markt/waehle_nachziehen,
+    hist_waechter.py kette_lage/speicher) laufen schon über (unser Markt,) + FEST -> keine weitere Code-Änderung nötig; Geschichte: nach den vier Allianz-Märkten.
+    Grenzen: MAX_MAERKTE = MAX_JE_LAUF = len(FEST) + 3 = 10 (vorher 8). Mit 8 hätte bei 7 festen nur EIN gemeldeter Markt Platz (Gilde erwartet 1–3).
+    Heute gemeldet (stand.json): nur unser Markt -> 7 Abrufe je Lauf. 10 Abrufe mit 3 s Pause bleiben unter der Grenze ohne Schlüssel (30/Min.).
+    Mehrzeit im Stundenlauf: 3 Abrufe + 3 Pausen à 3 s, Verdacht ~15 s, zu messen im ersten Lauf (Protokollzeilen "Märkte: …").
+(b) Keine Wirkung aufs Lernen – belegt:
+    * Wer lernt, liest nur unseren Markt: Training und feste Prüfmenge V1 (training.py -> hist_train.lies_historie, Zweig "historie"), Wächter-Training
+      (lies_reihen, Zweig "historie"), Gehirn und Prüfsteine (Zweig "verlauf"). historie.zweig_fuer gibt für die drei "historie-<kennung>".
+    * hist_fest "alle Horde-Fälle" = Fälle aus dem Zweig "historie" (nur forever.pvp.horde.eu). Die Allianz-Messung F bekommt im einzigen Aufruf (training.py) None
+      (seit TRAIN-SPEICHER (2)) – Test prüft den Aufruf.
+    * Tests: Zentral-Lauf -> keine Datei der drei im Zweig "verlauf", unser Stand unverändert; Geschichte NORMAL_H -> Zweig "historie" unverändert,
+      lies_historie und lies_reihen lesen 0 Fälle; im Code ruft niemand lies_historie/lies_reihen mit einem anderen Zweig auf; gehirn/training/hist_fest/hist_train/
+      pruefstein_ahl/waechter_training/verlauf importieren maerkte nicht.
+(c) Platz (geschätzt nach den Allianz-Märkten, Daten-Repo heute, nur Zahlen; nach dem ersten vollen Tag messen):
+    Geschichte je Allianz-Markt heute: pvp 38,7 MB, normal 38,5, rppvp 10,1, rp 3,8. Verlauf je Tag (Median 7 Tage): pvp 1,84 MB, normal 1,67, rppvp 0,59, rp 0,17.
+    Schätzung für die drei (nach Items und Abfolge wie Allianz): Geschichte normal ~35–39, rppvp ~7–10, rp ~3–8 -> zusammen ~45–57 MB (Ihre Schätzung 30–60 ✓);
+    Verlauf ~2,5 MB/Tag (normal ~1,7, rppvp ~0,6, rp ~0,2; hängt davon ab, wie oft AHledger die Tabelle erneuert – rp.horde.eu war ~36 Std. alt).
+    Daten-Repo heute 751 MB laut GitHub (am 10.12. 469 MB).
+(d) Tempo Geschichte mit Schlüssel: Allianz 30d am 07.12. je Markt 67 / 51 / 34 / 34 Min. (Kern 95 %) für 7279 / 7332 / 5620 / 5075 Items.
+    Schätzung für die drei (7110 / 4709 / 4067 Items in der Tabelle 10.12.): ~65 + ~35 + ~30 Min. = ~2 bis 2½ Std. Abrufzeit über mehrere Läufe (je Lauf ≤ 22 Min.).
+    Verdacht, zu messen nach dem Lauf (Index "fertig" je Zweig).
+(e) Tests: Suite 810 bestanden (Cache gelöscht). Neu tests/test_markt_horde_eu.py (23 Tests). In drei bestehenden Tests feste Zahlen 4/8 durch len(FEST)/MAX_MAERKTE
+    ersetzt; der Allianz-Test prüft jetzt maerkte.ALLIANZ und dass die Allianz vorne steht.
+    Gegenproben, alle ROT: alte FEST-Liste (nur Allianz); Horde EU vor der Allianz; Reihenfolge normal/rp/rppvp; Grenze 8 Märkte; Grenze 8 Abrufe; Horde EU im Zweig
+    "historie"; feste Menge mit weiteren Fällen; Training liest einen Horde-EU-Zweig; Wächter-Training liest einen Horde-EU-Zweig.
+Nebenbei: HINWEIS KOMMENTAR-SCHLÜSSEL1 – Kommentar AHLEDGER_KEY in der Vorlage historie.yml berichtigt (nur Kommentar).
+Pin-Vorschlag nach Abnahme: ahledger.yml, historie.yml, hist_waechter.yml -> Commit nach cherry-pick auf main (Diff RaidMasterUploader/ gegen 55f2eb92 leer).
+Zu FOREVER-ORDNER1: forever.py liest <FOREVER_DATEN>/<Tag>/<Stempel>-<Haus>-<a|w>.csv.gz – passt, wenn der Bot im neuen Ordner dieselbe Ordnung schreibt. Keine Änderung nötig.
