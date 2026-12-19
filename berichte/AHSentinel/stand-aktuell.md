@@ -1,6 +1,6 @@
-# Stand 19.12.2026 14:37 · Version 0.65.894 veröffentlicht (H179, H180; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 15:48 · Version 0.65.895 veröffentlicht (H181 3 s + reihum, Wartezeiten; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 894 zur Prüfung (888–893 angenommen). Weiter in Reihenfolge Supervisor 14:24: H170-Rest, H174-Rest, H175/H177, H165/H166, H146/H147/H151.
+- Release-Kandidat 0.65.895 (Entscheid 15:21 CurseForge heute): volle Suite läuft, danach Bericht RELEASE-KANDIDAT mit CHANGELOG seit 0.65.717. Keine neuen Funktionen bis zur Release.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI-Werte speichern: entschieden NEIN (08:56).
   keine vergangenen Lücken, Sync-Bit immer gesetzt.
 - DATEN-ARCHIV1: Ablage entschieden = neues privates Archiv-Repo (läuft, Uploader 2.3.47/2.3.48 + Server-Job). W4-Plan zur Prüfung.

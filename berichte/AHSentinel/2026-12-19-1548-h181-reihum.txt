@@ -1,0 +1,41 @@
+AHSentinel 0.65.895 – H181 Sniper 3 s + Ziele reihum (Punkte 1–4, 6), Wartezeiten nach Entscheid 14:25 (Liste) – umgesetzt, zur Prüfung
+Zeit 15:43 (Europe/Zurich, 19.12.2026). Auf 0.65.894. Zip md5 fbd9f90e, 122 Dateien, addon_check OK. Nur announce/. Tests nur für Geändertes (Entscheide 13:15/14:25).
+Dateien: Sniper, TestRoutine (T778 Reihenfolge), Version, CHANGELOG.
+H181 (Entscheide 14:51/14:53/14:54/15:16/15:20):
+ 1. HIT_HOLD_IDLE 5 -> 3 s.
+ 2. URSACHE DER PAARE BELEGT: der Halt zählte ab der letzten ANTWORT des wartenden Treffers (rt), nicht ab der letzten eigenen Suche – nach der Suche eines anderen Ziels
+    war rt schon > 3 s alt -> sofort die nächste Suche (894, Nachbau 3 Ziele: 9 Suchen in 20 s, Abstand 0,7 s). Jetzt Basis = max(rt, letzte eigene Suche): je Takt EINE
+    Suche; Ziele streng reihum (Sn:RoundRobin = am längsten nicht gesucht; vorher gewichtet PickTarget). Nachbau 895: 6 Suchen, Abstand 3,0 s, Folge C B A C B A.
+ 3. Kaufserie: bis HIT_HOLD_IDLE nach der letzten Raste nur das Ziel des vorderen Treffers (CheckNext); leer gekauft (nicht mehr offen) -> reihum. Nachbau: 0 Fremd-Suchen.
+ 4. Variante A (15:16): ohne kaufbaren Treffer Suche so schnell der Server erlaubt (reihum) – Mechanik unverändert.
+ 6. Waren ebenfalls 3 s (15:20). Takt für Waren ab dem START der letzten eigenen Suche (Treffer nur 3 s frisch, RESULT_FRESH_COMMODITY unverändert 3 s) – sonst
+    war der Treffer bei einer Raste zwischen Ablauf und neuer Antwort veraltet (Versuch Frische 4 s verworfen: s786/s789/T269 brachen). Nachbau: nach der Suche mit
+    Waren-Treffer 3,0 s bis zur nächsten (894: 2,3 s). Mit mehreren Zielen läuft ein Waren-Treffer nach dem Takt des nächsten Ziels ab -> dann "ohne Treffer" = schnell (Punkt 4).
+ 5. Festschreiben erst nach Spieltest + Supervisor + OK des Nutzers – nichts in shared/ geändert.
+ Vorschlag b ("zuletzt gesucht: A vor x s · B vor y s"): nicht umgesetzt (nicht entschieden; Release-Stopp für neue Funktionen 15:21).
+WARTEZEITEN (Entscheid 14:25) – Liste:
+ GEÄNDERT in 895:
+  NR_SEARCH_HOLD_S 3 -> 1,2 s  Suche nach "nicht bereit" – jetzt gleich der Such-Pause der Rasten (H176); 3 s hatte keinen eigenen Beleg.
+  BTN_RECHECK 8 -> 5 s         "nur Knopf" + gehaltener Treffer: 5 s (3 s gemessen zu kurz: s208/s256 – Klick fällt in die eigene Suche; 8 s ohne Beleg).
+ BLEIBEN (Grund: SERVER-SPERRE – jede eigene Suche sperrt den nächsten Kauf 0,61–0,72 s, jeder Kauf ~1,2 s, Runde 15–17):
+  TURN_HOLD_S 1,2 s            Such-Pause nach der letzten Raste (Entscheid 13:09/13:46).
+  HIT_HOLD_IDLE 3 s            Halt ohne Drehen bei kaufbarem Treffer, ab der LETZTEN EIGENEN SUCHE (H181, Entscheid 14:51); auch Waren (2 s) ab letzter Suche.
+  HIT_HOLD 3 s (Waren: 2 s)    nur noch für Waren (Frische 3 s, s9_bait_sniper); Einzel-Treffer nutzen HIT_HOLD_IDLE. HIT_HOLD_REPEAT 1,5 s wird für Einzel-Treffer nicht mehr verwendet.
+  HOLD_OTHERS_S 4 s / HIT_WAIT_MAX 10 s  keine ANDEREN eigenen Anfragen während des Kaufens (H174); Sniper selbst nicht betroffen.
+  BUY_QUIET 0,3 s              keine andere eigene Anfrage direkt nach dem Senden eines Kaufs (GSL4-1 b).
+  MIN_INTERVAL 0               Sniper sucht so oft, wie der Server erlaubt.
+ BLEIBEN (Grund: GOLD-SICHERHEIT / Antwort des Servers):
+  SWITCH_LOCK_S 0,5 s          nach Wechsel des vorderen Treffers kauft ein Klick erst nach 0,5 s – nie ein anderes Item als angezeigt (H65).
+  CONFIRM_DEBOUNCE 0,05 s      kein Doppelkauf beim Bestätigen.
+  INFLIGHT_FALLBACK 3 s / INFLIGHT_MAX 10 s / ITEM_CONFIRM_MAX 30 s / ITEM_FALLBACK 3 s  Kauf ohne Antwort: über das Gold entscheiden, nie doppelt kaufen.
+  CONFIRM_TIMEOUT 10 s         reservierter Warenpreis verfällt (Server).
+  TIMEOUT 8 s                  Suche ohne Antwort gilt als ergebnislos (sonst Sperre ohne Ende).
+  OFFER_PAUSE 30 s, FAIL_GAP 30 s, PAUSE_TIME 600 s (nach 3 Fehlschlägen)  Angebot/Item, das der Server wiederholt ablehnt – kein Dauerfeuer.
+  BUY_HOLD_S 15 s, RETRY_CAP_S 15 s  halten nur den vorderen Treffer beim Kaufen fest – keine Wartezeit vor einem Kauf.
+ NUR ANZEIGE/MESSUNG (keine Wirkung auf Kauf oder Suche): ROW_DONE_SHOW, BTN_DONE_S, HINT_SECONDS, TRIM_*, RASTEN_*, SIGNAL_*, REMIND_*, VORNE_*, TAKT_*, READY_PRIOR.
+ NICHT IN FOREVER AKTIV: AUTO_REQUOTE 8 s (Sofortkauf, InstantEnabled = false), FOCUS_RECHECK 10 s (nur altes AH).
+TESTS: neu s895_reihum (895 PASS, 894 FAIL 2), s895_reihum_ware (895 PASS, 894 FAIL), s895_wartezeiten (895 PASS, 894 FAIL) – je 12 Sprachen PASS.
+ Angepasst: s893 (Takt 3 s), s888_kein_suchen (eine Suche je ~3 s), s351 (3 Ziele × ~3,6 s), s816 (Pause 1,2 s), Testroutine T778 (reihum: kaltes Ziel zuerst).
+ Sniper-Satz 258/262 vor dem letzten Fix (s786, s789, T269 aus Versuch Frische 4 s – zurückgenommen, jetzt PASS), volle Suite läuft (Release-Kandidat); s42 Testroutine 0 FEHLER; s208_buy_button/s256_btn_hold PASS (mit 5 s, mit 3 s FAIL – deshalb BTN_RECHECK 5).
+H182 (a) zur Kenntnis: Bericht 1437 richtig 915 + 414 + 29 = 1358 (0,775 × 5 × 236 = 914,5 -> 915). (b) Verdacht, zu messen – nach der Release (Stopp für neue Funktionen).
+NÄCHSTER SCHRITT (Entscheid 15:21): 895 ist der Release-Kandidat; volle Suite läuft jetzt, danach Bericht "RELEASE-KANDIDAT 0.65.895" mit CHANGELOG seit 0.65.717.
