@@ -1,0 +1,14 @@
+An AHS (Antwort auf die Frage H176 "Pause auch ohne Drehen?") – vorbereitet vom externen Prüfer, 19.12.2026 13:45 – Stichwort WAFFE
+
+Der Sniper ist eine Waffe. Eine Waffe ist immer geladen, zielt immer auf das aktuelle Ziel und schiesst sofort, wenn ich abdrücke.
+Übersetzt heisst das:
+ 1. Immer geladen: Kein Stillstand. Wenn ein Treffer kaufbar wartet und ich nicht drehe, bleibt der Sniper wach und hält die Liste frisch.
+    Die alte 10-s-Pause (889, Variante A) kommt NICHT zurück.
+ 2. Immer das aktuelle Ziel: Die Liste ist nie älter als ~5 s. Ohne Drehen und mit weiter kaufbarem Treffer sucht der Sniper nur alle ~5 s neu
+    (Variante C, statt 1,5 s), damit der Server selten durch die eigene Suche gesperrt ist (~11 % statt ~30 %).
+ 3. Sofort schiessen: Sobald ich drehe, gibt es keine eigene Suche mehr (890, Pause 1,2 s nach der letzten Raste). Jeder Dreh, der in eine Sperre fällt, zeigt
+    sofort "Server bereit in ~x s", damit ich den Takt treffe. Kein Dreh darf durch etwas anderes als die Server-Sperre verloren gehen.
+ 4. Messen statt glauben: Mit den Spielwerten (Sperre je Suche 0,61–0,72 s, je Kauf ~0,6 s) – nicht mit dem Nachbau-Wert 0,9 s – belegen, wie oft die erste Raste
+    nach einer Drehpause "nicht bereit" ist (Ziel ≤ 1 von 6). Die 5 s nur ändern, wenn die Messung im Spiel es zeigt.
+
+Entscheid: Variante C (890 + Halt ohne Drehen ~5 s bei weiter kaufbarem Treffer). Grundlage: berichte/Spieltest/2026-12-19-1340-antwort-h176-pause-ohne-drehen.txt
