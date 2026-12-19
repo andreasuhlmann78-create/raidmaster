@@ -35,13 +35,21 @@ from discord.ext import tasks
 
 import blizzard_alle as ba
 import blizzard_api_check as bac
-from kern import BASE, log, state
+from kern import BASE, cfg, log, state
 
 REGION = "eu"
 MAX_TAGE = 30
 MAX_BYTES = 2 * 1024 ** 3
 FEHLER_GRENZE = 3
 ORDNER_NAME = os.path.join("data", "forever_ah")
+# FOREVER-ORDNER1 (Supervisor 19.12. 08:26): Kennzahlen-Dateien in einen eigenen Ordner ausserhalb /opt/raidmaster, den der Runner (Gruppe gsrunner)
+# lesen darf: Eigentümer raidmaster, Gruppe gsrunner, 2750 (setgid -> neue Dateien bekommen Gruppe gsrunner), Dateien 640. Legt Homezugriff an.
+# Einstellung "forever_ordner" in der Bot-Einstellung (nur gelesen), Standard /var/lib/gs-forever. Fehlt der Ordner oder ist er nicht beschreibbar:
+# Rückfall data/forever_ah + 1 Meldung. ID-Liste (data/forever_ah_ids) und Verzug (data/forever_ah/verzug) bleiben in data/ – nicht für den Job.
+# Beim Wechsel werden die vorhandenen Kennzahlen-Dateien aus data/forever_ah in den neuen Ordner übernommen (neu geschrieben, damit sie Gruppe und
+# Rechte des Ordners bekommen, dann alt gelöscht). 30-Tage-Löschen und 2-GB-Wächter gelten für den benutzten Ordner; der alte wird weiter aufgeräumt.
+ORDNER_STANDARD = "/var/lib/gs-forever"
+DATEI_RECHTE = 0o640
 _DATEI_RE = re.compile(r"^(\d{8}T\d{6}Z)-(\w+)-([aw])\.csv\.gz$")
 ARTEN = (("a", "Auktionen", ""), ("w", "Waren", "/commodities"))
 
@@ -262,8 +270,48 @@ def schreiben(ordner: str, haus, art: str, snap: datetime, n: int, stats: dict, 
     tmp = pfad + ".tmp"
     with gzip.open(tmp, "wt", encoding="utf-8", compresslevel=6) as f:
         f.write("\n".join(zeilen) + "\n")
+    os.chmod(tmp, DATEI_RECHTE)
     os.replace(tmp, pfad)
     return pfad, os.path.getsize(pfad)
+
+
+def ziel_ordner(einstellung: str | None) -> tuple[str | None, str]:
+    """(Ordner oder None = Rückfall, Grund). Beschreibbar heisst: Ordner vorhanden, Schreiben + Betreten erlaubt. Der Bot legt ihn NICHT an
+    (Rechte und Gruppe setzt Homezugriff; ein selbst angelegter Ordner hätte die falsche Gruppe)."""
+    p = einstellung or ORDNER_STANDARD
+    if not os.path.isdir(p):
+        return None, f"{p} fehlt"
+    if not os.access(p, os.W_OK | os.X_OK):
+        return None, f"{p} nicht beschreibbar"
+    return p, "ok"
+
+
+def uebernehmen(alt: str, neu: str) -> int:
+    """Kennzahlen-Dateien aus alt in neu übernehmen (neu schreiben -> Gruppe/Rechte des neuen Ordners), dann alt löschen. Nur Dateien mit dem
+    Namensmuster; Verzug und Fremdes bleiben. Rückgabe: Anzahl."""
+    if not os.path.isdir(alt) or os.path.realpath(alt) == os.path.realpath(neu):
+        return 0
+    n = 0
+    for tag in sorted(os.listdir(alt)):
+        tp = os.path.join(alt, tag)
+        if not os.path.isdir(tp):
+            continue
+        for name in sorted(os.listdir(tp)):
+            if _snap_aus_name(name) is None:
+                continue
+            ziel_tag = os.path.join(neu, tag)
+            os.makedirs(ziel_tag, exist_ok=True)
+            ziel = os.path.join(ziel_tag, name)
+            if not os.path.exists(ziel):
+                with open(os.path.join(tp, name), "rb") as fa, open(ziel + ".tmp", "wb") as fb:
+                    fb.write(fa.read())
+                os.chmod(ziel + ".tmp", DATEI_RECHTE)
+                os.replace(ziel + ".tmp", ziel)
+            os.remove(os.path.join(tp, name))
+            n += 1
+        if not os.listdir(tp):
+            os.rmdir(tp)
+    return n
 
 
 def _snap_aus_name(name: str) -> datetime | None:
@@ -451,25 +499,32 @@ def verzug_aufraeumen(ordner: str, now: datetime, max_tage: int = MAX_TAGE) -> i
     return weg
 
 
-def lauf(cid: str, sec: str, zustand: dict, base: str, now: datetime | None = None, say=print, teil_a: bool = False) -> dict:
+def lauf(cid: str, sec: str, zustand: dict, base: str, now: datetime | None = None, say=print, teil_a: bool = False,
+         ziel: str | None = None) -> dict:
     """Ein Lauf (läuft im Hintergrund-Thread). `zustand` = {"lm": {schlüssel: Last-Modified}, "folge": {schlüssel: Fehler in Folge}}
     wird kopiert und neu zurückgegeben. Rückgabe: {"zustand", "fehler3": [schlüssel…], "platz_voll": bool, "geschrieben", "geloescht", "bytes"}."""
     now = now or datetime.now(timezone.utc)
     z = {"lm": dict(zustand.get("lm", {})), "folge": dict(zustand.get("folge", {})),
          "verzug": json.loads(json.dumps(zustand.get("verzug", {}))), "daten": dict(zustand.get("daten", {}))}
     v = z["verzug"]
-    ordner = os.path.join(base, ORDNER_NAME)
-    os.makedirs(ordner, exist_ok=True)
+    data_ordner = os.path.join(base, ORDNER_NAME)          # Verzug (und Rückfall für die Kennzahlen)
+    os.makedirs(data_ordner, exist_ok=True)
+    ordner = ziel or data_ordner                            # Kennzahlen-Dateien (FOREVER-ORDNER1)
+    uebernommen = uebernehmen(data_ordner, ordner) if ordner != data_ordner else 0
+    if uebernommen:
+        say(f"Forever-AH: {uebernommen} Kennzahlen-Dateien aus data/forever_ah in {ordner} übernommen")
     geloescht = aufraeumen(ordner, now)
+    if ordner != data_ordner:
+        geloescht += aufraeumen(data_ordner, now)
     ids_ordner = os.path.join(base, IDS_NAME)
     ids_aufraeumen(ids_ordner)
     heute = now.strftime("%Y-%m-%d")
     if v.get("tag") != heute:
         if v.get("tag"):
-            verzug_tag_abschliessen(v, ordner, say)
+            verzug_tag_abschliessen(v, data_ordner, say)
         v.clear()
         v.update(tag=heute, ab=now.strftime("%H:%M"), h={}, max={})
-    geloescht += verzug_aufraeumen(ordner, now)
+    geloescht += verzug_aufraeumen(data_ordner, now)
     belegt = groesse(ordner)
     platz_voll = belegt > MAX_BYTES
     geschrieben = 0
@@ -531,7 +586,7 @@ def lauf(cid: str, sec: str, zustand: dict, base: str, now: datetime | None = No
     say(f"Forever-AH Lauf: {len(hs)} Häuser, {geschrieben} Stände geschrieben, {geloescht} alte gelöscht, Ordner {belegt / 1024 ** 2:.1f} MB"
         + (", PLATZ VOLL – nichts geschrieben" if platz_voll else ""))
     return {"zustand": z, "fehler3": fehler3, "platz_voll": platz_voll, "geschrieben": geschrieben, "geloescht": geloescht, "bytes": belegt,
-            "verzug3": verzug3}
+            "verzug3": verzug3, "ordner": ordner, "uebernommen": uebernommen}
 
 
 # ------------------------------------------------------------------ Bot-Teil (asynchron) ------------------------------------------------
@@ -583,7 +638,10 @@ async def einmal() -> str:
         teil_a = not aus_seit or time.time() - aus_seit > TEIL_A_PAUSE_S       # nach 24 Std. neuer Versuch (keine Sperre ohne Zeitlimit)
         rss0 = _rss_kb("VmRSS")
         spitze_neu = _spitze_zuruecksetzen()
-        res = await asyncio.to_thread(lauf, cid, sec, alt, BASE, _jetzt(), lambda t: log.info(bac.redact(t, cid, sec)), teil_a)
+        ziel, grund = ziel_ordner(cfg.get("forever_ordner") if isinstance(cfg, dict) else None)
+        res = await asyncio.to_thread(lauf, cid, sec, alt, BASE, _jetzt(), lambda t: log.info(bac.redact(t, cid, sec)), teil_a, ziel)
+        await _zustand("forever_ah_ordner", f"Forever-AH: Ordner für den Job nicht nutzbar ({grund}) – Kennzahlen gehen nach data/forever_ah" if ziel is None else "",
+                       "Forever-AH: Kennzahlen gehen wieder in den Ordner für den Job.")
         rss1, hwm = _rss_kb("VmRSS"), _rss_kb("VmHWM")
         spitze = hwm if spitze_neu and hwm else max(rss0 or 0, rss1 or 0)
         plus_mb = ((spitze or 0) - (rss0 or 0)) / 1024

@@ -425,6 +425,8 @@ REGRESSIONEN = {
     "T-FOREVER-PREIS1-A": ("test_forever_ah", "TeilA", "test_T_FOREVER_PREIS1_A_ablauf"),
     "T-FOREVER-PREIS1-LUECKE": ("test_forever_ah", "TeilA", "test_luecke_4std_nur_very_long"),
     "T-FOREVER-PREIS1-KLASSEN": ("test_forever_ah", "TeilA", "test_klassen_grenzen"),
+    "T-FOREVER-ORDNER1": ("test_forever_ah", "TeilA", "test_T_FOREVER_ORDNER1"),
+    "T-FOREVER-ORDNER1-MELDUNG": ("test_forever_ah", "TeilA", "test_ordner_meldung_einmal"),
     "T-FOREVER-VERZUG1": ("test_forever_ah", "TeilA", "test_T_FOREVER_VERZUG1_tag_und_datei"),
     "T-FOREVER-VERZUG1-MELDUNG": ("test_forever_ah", "TeilA", "test_verzug_meldung_einmal"),
     "T-FOREVER-PREIS1-SPEICHER": ("test_forever_ah", "TeilA", "test_speicher_waechter"),

@@ -64,8 +64,10 @@ class Forever(unittest.TestCase):
     def setUp(self):
         m, ba, bac = self.m, self.ba, self.bac
         self.dir = tempfile.mkdtemp()
-        self.saved = (bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES, m._jetzt)
+        self.saved = (bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES, m._jetzt, m.ORDNER_STANDARD)
         m._jetzt = lambda: NOW                 # feste Lauf-Zeit (FOREVER-VERZUG1: Alter = Lauf-Zeit − Last-Modified)
+        m.ORDNER_STANDARD = os.path.join(self.dir, "gs-forever")      # FOREVER-ORDNER1: Ordner für den Job (im Test beschreibbar)
+        os.makedirs(m.ORDNER_STANDARD)
         self.lm = {"113": LM1, "114": LM1, "112": LM1}
         self.fehl, self.urls, self.ims = set(), [], []
         bac.token = lambda region, cid, sec: (TOK, 200)
@@ -99,7 +101,7 @@ class Forever(unittest.TestCase):
 
     def tearDown(self):
         m, ba, bac = self.m, self.ba, self.bac
-        bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES, m._jetzt = self.saved
+        bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES, m._jetzt, m.ORDNER_STANDARD = self.saved
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def lauf(self, zustand=None, now=NOW):
@@ -437,6 +439,87 @@ class TeilA(unittest.TestCase):
                 if v is not None:
                     m.state.data[k] = v
 
+    def test_T_FOREVER_ORDNER1(self):
+        m = self.m
+        job = m.ORDNER_STANDARD
+        alt = os.path.join(self.dir, "data", "forever_ah")
+        # 1) ohne Ziel (alter Weg): Dateien in data/forever_ah, Rechte 640
+        r = m.lauf(CID, SEC, {}, self.dir, NOW, self.log.append)
+        p_alt = os.path.join(alt, "2026-12-18", "20261218T040222Z-113-a.csv.gz")
+        self.assertEqual(os.stat(p_alt).st_mode & 0o777, 0o640)
+        # 2) mit Ziel: vorhandene Dateien übernommen (neu geschrieben, 640), alt gelöscht, Verzug bleibt in data/, neue Stände nur im Job-Ordner
+        self.lm["113"] = LM2
+        r = m.lauf(CID, SEC, r["zustand"], self.dir, datetime(2026, 12, 19, 0, 10, tzinfo=timezone.utc), self.log.append, ziel=job)
+        self.assertEqual(r["uebernommen"], 2)
+        self.assertEqual(r["ordner"], job)
+        self.assertFalse(os.path.exists(p_alt))
+        self.assertFalse(os.path.exists(os.path.join(alt, "2026-12-18")))
+        p_neu = os.path.join(job, "2026-12-18", "20261218T040222Z-113-a.csv.gz")
+        with gzip.open(p_neu, "rt", encoding="utf-8") as f:
+            self.assertIn("2589;100;200;17;4", f.read())
+        self.assertEqual(os.stat(p_neu).st_mode & 0o777, 0o640)
+        self.assertTrue(os.path.exists(os.path.join(job, "2026-12-18", "20261218T050225Z-113-w.csv.gz")))
+        self.assertTrue(os.path.exists(os.path.join(alt, "verzug", "2026-12-18.txt")))
+        self.assertFalse(os.path.exists(os.path.join(job, "verzug")))
+        self.assertFalse(os.path.exists(os.path.join(job, "..", "gs-forever", "forever_ah_ids")))
+        # 3) 30 Tage gelten im Job-Ordner und weiter im alten
+        os.makedirs(os.path.join(alt, "2026-11-01"))
+        open(os.path.join(alt, "2026-11-01", "20261101T000000Z-113-a.csv.gz"), "w").close()
+        self.assertEqual(m.aufraeumen(job, datetime(2027, 1, 17, tzinfo=timezone.utc)), 0)      # 2 übernommene + 2 neue: noch nicht 30 Tage
+        self.assertEqual(m.aufraeumen(job, datetime(2027, 1, 18, tzinfo=timezone.utc)), 4)
+        r2 = m.lauf(CID, SEC, r["zustand"], self.dir, datetime(2026, 12, 19, 0, 20, tzinfo=timezone.utc), self.log.append, ziel=job)
+        self.assertEqual(r2["geloescht"], 1)                                                    # der Lauf räumt auch den alten Ordner auf
+        self.assertFalse(os.path.exists(os.path.join(alt, "2026-11-01")))
+        # 4) 2-GB-Wächter zählt den Job-Ordner
+        m.MAX_BYTES = 10
+        self.lm["113"] = LM3
+        r = m.lauf(CID, SEC, r["zustand"], self.dir, datetime(2026, 12, 19, 0, 30, tzinfo=timezone.utc), self.log.append, ziel=job)
+        self.assertTrue(r["platz_voll"])
+        self.assertEqual(r["geschrieben"], 1)            # Ordner war leer (alles > 30 T gelöscht): erste Datei bringt ihn über die Grenze, dann Halt
+        self.assertEqual(len(os.listdir(os.path.join(job, "2026-12-18"))), 1)
+
+    def test_ordner_rueckfall_und_meldung(self):
+        m = self.m
+        self.assertEqual(m.ziel_ordner(None), (m.ORDNER_STANDARD, "ok"))
+        self.assertEqual(m.ziel_ordner(os.path.join(self.dir, "fehlt")), (None, os.path.join(self.dir, "fehlt") + " fehlt"))
+        gesperrt = os.path.join(self.dir, "gesperrt")
+        os.makedirs(gesperrt)
+        os.chmod(gesperrt, 0o500)
+        try:
+            if os.access(gesperrt, os.W_OK):              # als root greift chmod nicht – dann nur die anderen Fälle
+                self.skipTest("läuft als root")
+            self.assertEqual(m.ziel_ordner(gesperrt)[0], None)
+        finally:
+            os.chmod(gesperrt, 0o700)
+
+    def test_ordner_meldung_einmal(self):
+        m = self.m
+        fz = sys.modules["frische_bot"]
+        msgs = []
+
+        async def melden(t):
+            msgs.append(t)
+        saved = (fz._melden, m.state.save, m.bac.credentials, m.BASE, m.ORDNER_STANDARD)
+        fz._melden, m.state.save, m.bac.credentials, m.BASE = melden, (lambda: None), (lambda: (CID, SEC)), self.dir
+        alt_state = {k: m.state.data.pop(k, None) for k in ("forever_ah", "forever_ah_teil_a", "server_waechter")}
+        try:
+            m.ORDNER_STANDARD = os.path.join(self.dir, "gibt-es-nicht")
+            asyncio.run(m.einmal())
+            asyncio.run(m.einmal())
+            self.assertEqual(len(msgs), 1, msgs)
+            self.assertIn("nicht nutzbar", msgs[0])
+            self.assertTrue(os.path.exists(os.path.join(self.dir, "data", "forever_ah", "2026-12-18")))    # Rückfall schreibt in data/
+            m.ORDNER_STANDARD = saved[4]
+            asyncio.run(m.einmal())
+            self.assertEqual(len(msgs), 2)
+            self.assertIn("wieder in den Ordner", msgs[1])
+        finally:
+            fz._melden, m.state.save, m.bac.credentials, m.BASE, m.ORDNER_STANDARD = saved
+            for k, v in alt_state.items():
+                m.state.data.pop(k, None)
+                if v is not None:
+                    m.state.data[k] = v
+
     def test_lauf_zeiten(self):
         zs = self.m.LAUF_ZEITEN
         self.assertEqual(len(zs), 96)
@@ -457,7 +540,7 @@ class TeilA(unittest.TestCase):
         orig_lauf = m.lauf
 
         def lauf(*a):
-            seen.append(a[-1])
+            seen.append(a[6])                     # teil_a (danach folgt ziel)
             return orig_lauf(*a)
         saved = (fz._melden, m.state.save, m.bac.credentials, m.BASE, m._rss_kb, m._spitze_zuruecksetzen, m.lauf)
         fz._melden, m.state.save, m.bac.credentials, m.BASE = melden, (lambda: None), (lambda: (CID, SEC)), self.dir
