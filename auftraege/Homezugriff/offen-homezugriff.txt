@@ -1,4 +1,4 @@
-AUFTRAG FOREVER-RUNNER (Supervisor 19.12. 08:30, HOCH, beim nächsten Lauf am PC, nur lesen): Für den Job "Forever-Preis" (privates Repo goldsentinel-ahledger) belegen:
+AUFTRAG FOREVER-RUNNER (Supervisor 19.12. 08:12, HOCH, beim nächsten Lauf am PC, nur lesen): Für den Job "Forever-Preis" (privates Repo goldsentinel-ahledger) belegen:
  Unter welchem Benutzer läuft der Runner "stunde" (systemctl status actions.runner.* / ps), darf er /opt/raidmaster/data/forever_ah lesen (ls -ld, namei -l, sudo -u <runner>
  test -r)? Ergebnis: genauer Pfad für die Variable FOREVER_DATEN. Nichts ändern (keine Rechte, keine Variable) ohne ausdrückliches OK des Nutzers. Bericht nur Zahlen/Pfade, keine Geheimnisse.
 
