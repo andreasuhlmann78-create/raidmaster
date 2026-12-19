@@ -5,6 +5,20 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+AUFTRAG ARCHIV-ZENTRAL1 (HOCH, ENTSCHEID NUTZER 19.12. 10:57 "ich will den job automatisieren wie bei ahl" -> Archiv auf dem Server) – Tempo-Regel wie AHS (kurz, betroffene Tests):
+ Ziel: Das Archiv entsteht automatisch auf dem Server jede Stunde aus den schon hochgeladenen Daten (privates Daten-Repo, AHSentinel.lua je Konto/Spiel) –
+ unabhängig vom Uploader-PC und vom /reload, genau wie der AHledger-Job.
+ a) Eigener Ablauf archiv.yml im privaten Job-Repo, angestossen jede Stunde von ahledger.yml (wie training.yml/forever.yml), Code gepinnt auf geprüften Stand.
+    Runner mit genug Speicher (Messung: Sprung-Leser 265 MB Spitze) – NICHT im Prozess des Stundenjobs; timeout ≤ 10 Min.; eigene Sperre/concurrency.
+ b) Gleiche archiv.py-Logik (Whitelist, Kürzel, Vereinigung, nie löschen, Commit mit Vorgänger) – EINE Quelle für Uploader und Server, kein zweiter Code.
+    Nur Dateien, deren Stand (sha) seit dem letzten Lauf neu ist; ohne Änderung kein Commit.
+ c) Schlüssel: Secret ARCHIV_TOKEN im Job-Repo (der Nutzer fügt ihn selbst ein, Anleitung im Bericht; vorhandenen Archiv-Schlüssel wiederverwenden oder neuen nur für goldsentinel-archiv);
+    Repo als Variable. Keine Sitzung sieht den Schlüssel. Ohne Secret: Lauf grün mit Zeile "Archiv aus".
+ d) Uploader-Archiv (2.3.47) bleibt als Rückfall – beide schreiben dieselbe Vereinigung (gleiche Bytes), Konflikt beim Zweig wie geplant neu versuchen. Im Bericht belegen, dass
+    zwei Schreiber nie doppelte Zeilen oder leere Commits erzeugen.
+ e) Wächter: Meldung, wenn das Archiv > 3 Std. hinter dem Daten-Repo liegt.
+ f) Tests mit Gegenprobe (Whitelist, neue sha, kein Commit ohne Änderung, zwei Schreiber); Messung mit echten Daten (Zeit, Speicher). Danach setzt der Supervisor Pin + Anstoss.
+
 ARCHIV ERSTER LAUF (Supervisor 19.12. 10:58, selbst im Archiv-Repo gelesen): Nutzer hat eingerichtet (geprüft: Zugriff, privat, Schreiben). Commit 10:53 "Archiv: 73 Tagesdatei(en)"
  – 5 Spiele, 1 Konto, books/ledger/deLog, 23'340 Zeilen. NAMEN-PRÜFUNG: Gross-Klein-Wörter nur "qtyField" (Feldname in ledger.inv, 431×) – sonst nur Kürzel/Zahlen, KEINE Namen ✓.
  Offen: zweiter Lauf nach dem nächsten /reload -> nur geänderte Tagesdateien, kein Commit ohne Änderung (Homezugriff bei Gelegenheit, nur Zahlen).

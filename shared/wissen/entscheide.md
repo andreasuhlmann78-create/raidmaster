@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 10:57 Archiv automatisch auf dem Server jede Stunde wie der AHledger-Job (ARCHIV-ZENTRAL1); Uploader-Archiv bleibt als Rückfall.
 - 10:17 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 14.12. 21:01, doppelt geprüft – kein Entscheid des Nutzers): Plan H167/H168 (Bericht 0955) FRAGE 2 -> gesetzte Stufe deBuyRoi bleibt als Option "Mindestrendite Entzaubern", sonst "alles anzeigen"; FRAGE 1 -> RK6 Halte-Risiko als vierte Option, Standard AUS. WARTET AUF NUTZER: Kaufsperre bei Preisspitze (HoldFactor 0 = kein "Lohnt bis") – bleibt bis zum Entscheid. Einzelheiten: offen-ahsentinel.txt oben.
 - 09:56 AHSentinel Tempo: "schneller machen, totttesten ist nicht angesagt" – H167/H168 ohne Plan-Runde, je Version nur betroffene Tests + addon_check + Gold-Sicherheit, volle Suite 1× täglich/vor CurseForge, Punkte bündeln.
 - 09:46 AHSentinel: Obergrenze 90 %, Preisgrenze je Kaufpreis-Stufe und Risiko-Wahl je als Option, Standard AUS (dann kein Abschlag) (H168 f).
