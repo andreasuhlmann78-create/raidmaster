@@ -5,6 +5,11 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG ARCHIV-ZENTRAL1 (Supervisor 19.12. 11:20) – zu Bericht 63751ba7f, 7eca9842: ANGENOMMEN, EINGESETZT.
+ Selbst nachgeprüft: test_archiv + test_archiv_zentral 37 passed; auf main cherry-pick 5434dfcbd, Bot-Tests 50474788942 success.
+ Im Job-Repo: archiv.yml mit Pin 7eca9842, ARCHIV_REPO mit Rückfall auf den Repo-Namen (keine Variable nötig), Anstoss jede Stunde aus ahledger.yml.
+ Fehlt nur das Secret ARCHIV_TOKEN (setzt der Nutzer selbst) – bis dahin "Archiv aus", grün. Wächter von aussen (Alter letzter Archiv-Lauf in hist_waechter): als nächster kleiner Auftrag, Vorschlag angenommen.
+
 PRÜFUNG PIN-GEHIRN (Supervisor 19.12. 11:12) – zu Bericht 61901ad89: ANGENOMMEN, PIN GESETZT. ahledger.yml = 33044288 (Rückweg 48b447f5).
  Selbst nachgeprüft: Basis 48b447f5 ✓; Diff 5 Dateien (431+/22−) ✓; gegen 6462200f nur die 6 Dateien MARKT-HORDE-EU1 ✓; Suite 818 passed ✓.
  Erster Lauf ~11:16: Homezugriff liest die Zeilen "Speicher vor/nach dem Gehirn" und das Gehirn-Ergebnis (Runden, Fälle). Bei "Killed"/exit 137 oder "speicher": Supervisor setzt Rückweg.
