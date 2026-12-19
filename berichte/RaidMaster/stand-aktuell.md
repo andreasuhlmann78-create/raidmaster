@@ -1,17 +1,16 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 19.12.2026 11:49 · Uploader 2.3.47 (2.3.48 auf Prüfzweig) · main 8ccb8935
-- Job-Repo-Pins: ahledger/historie/hist_waechter 48b447f5 (PIN-HORDE, 19.12.; Rückwege d77e7444/e9ab457d/5288585c), waechter_training a2a2b3fd, training 7de47e97.
+## Stand 19.12.2026 11:55 · Uploader 2.3.47 (2.3.48 auf Prüfzweig) · main 8ccb8935
+- Job-Repo-Pins: ahledger + training 22523772 (PIN-PROGNOSE), historie/hist_waechter 48b447f5, archiv 7eca9842, waechter_training a2a2b3fd.
 - Zur Abnahme:
   * gehirn-speicher angenommen -> Pin-Stand pin/ahledger-gehirn (d77e… + HORDE + GEDAECHTNIS + SPEICHER) zur Prüfung;
   * teilscan a26dacc4;
   * allianz-tabellen 5b03ee66;
-  * PIN-PROGNOSE 22523772 (zur Prüfung); preisdb1-pin 4e71051a (angenommen, Einsatz nach Discord Schritt 4); archiv-zentral1 7eca9842 (Uploader 2.3.48, Server-Archiv);
+  * pin/preisdb 78c9727c (auf 22523772, nach Discord Schritt 4); vorlage-training-30 f5aa91cf; preisdb1-pin 4e71051a (angenommen, Einsatz nach Discord Schritt 4); archiv-zentral1 7eca9842 (Uploader 2.3.48, Server-Archiv);
     bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
+  * 19.12. 1154: Pin-Stand preisdb 78c9727c + G-3/G-4/G-5;
   * 19.12. 1149: PIN-PROGNOSE Pin-Stand 22523772 (Prognose mit Betrieb + SCHUTZ-M7-1 gemessen; 1 Gruppe geliefert);
-  * 19.12. PIN-GEHIRN: Pin-Stand gebaut, Spitze lokal 291 MB;
-  * 19.12. 1103: ARCHIV-ZENTRAL1 (Server-Archiv, Anleitung Schlüssel) zur Prüfung;
 
 ## Übergabe an den Nachfolger am PC
 - Gerade in Arbeit: nichts halb. Alles ist gepusht (main + Prüfzweige).
@@ -32,6 +31,7 @@
   -> diese Datei neu -> commit (GoldSentinel, Trailer) -> push -> git show origin/main:<Datei> prüfen.
 
 ## Nächste Schritte (Reihenfolge)
+00. PLAN-C1 (HOCH, Entscheid 11:53): rollende Prüfmenge + m7-Mischung nur bei Sprung, Prüfzweig auf 22523772; dazu G-4 je Zelle, G-5 Meldezeile.
 0. FOREVER-PREIS1 (HOCH): Teil B 8ad1fd9e angenommen; wartet auf FOREVER-ORDNER1 (Ordner, Bot, Variable) + Pin; dann erster Lauf, Abgleich (abgleich=ja), Bericht.
 1. Nach Abnahme gehirn-speicher: cherry-pick -x 6462200f auf main (Diff RaidMasterUploader/ gegen 6462200f leer), Suite, gesicherter Push; dann
    Speicher-Zeile + Gehirn-Ergebnis (≥ 34 Runden, faelle ~3800) prüfen.

@@ -1,0 +1,22 @@
+Bericht RaidMaster-Sitzung · 19.12.2026 11:54 · G-2 Pin-Stand preisdb auf dem Prognose-Stand + G-3/G-4/G-5 (Gegenprüfung extern), zur Prüfung
+G-2 PIN-STAND PREISDB: Zweig pin/preisdb = 78c9727c0a6b2a7c0910cda08589c79f9117d0a2 = 22523772 (gesetzt) + cherry-pick -x 5691e58f + cherry-pick -x 4e71051a.
+ - merge-base(78c9727c, 22523772) = 22523772 ✓; d24a7344 ist Vorfahre über 22523772 (gewollt, GEHIRN-GEDAECHTNIS1/-SPEICHER1 sind gesetzt).
+ - Diff gegen 22523772: 5 Dateien (preisdb.py, test_preisdb.py neu; historie.py +2, training.py, zentral.py +4) = die preisdb-Einhängung, sonst nichts.
+ - Konflikt zentral.py (beide Picks): Einhängung jetzt NACH "Speicher nach dem Gehirn" und NACH dem Zurücksetzen der Gehirn-Grenze (RLIMIT_AS) – die Preis-DB
+   läuft nie unter der Gehirn-Grenze. Aufrufer "stunde" wie in 4e71051a.
+ - Suite 861 bestanden; Gegenproben preisdb alle 21 ROT auch auf diesem Stand. Einsetzen weiter erst nach Discord Schritt 4 (Server, Platz).
+G-3: Vorlage zentral/training.yml timeout-minutes 10 -> 30 wie im Job-Repo: Prüfzweig pruefung/vorlage-training-30 f5aa91cf (nur Vorlage, Suite 847).
+ Stundenjob 3:25 von 5 Min.: im ersten preisdb-Lauf messen. Vorschlag mit Zahl, falls Budget "stunde" (20 s) + Rest > 5 Min.: ahledger.yml timeout 8 Min.
+G-4 GEHIRN "an" auf beiden Prüfsteinen (Zahlen aus auswertung/gehirn.json, Lauf 19.12. 10:17, nur Zahlen):
+ - Eigener Prüfstein: MdAPE alt 0,3656 -> neu 0,2705 (besser).
+ - Prüfstein AHledger gesamt 12,3 % -> 13,1 % (schlechter). Je Tag (Runden des Tages zusammen): 12.12. 11,5 -> 12,4 (schlechter); 13.12. 14,5 -> 13,6 (besser);
+   17.12. 12,0 -> 13,6 (schlechter); 18.12. 11,5 -> 11,8 (schlechter). 14.–16.12. ohne Daten (AHL-STALL). Je Runde: 9 Runden, einzeln nicht im gehirn.json gespeichert.
+ - Je Lage × Band (Median alt -> neu, gewonnen/verloren):
+   mit_e15: 1g-10g 16 -> 22 % (20/52), 1s-1g 19 -> 29 % (11/40), >10g 14 -> 23,5 % (3/15) – deutlich SCHLECHTER.
+   mit_e6 (der grosse Teil, n 61'806): 1g-10g 11 -> 11 % (1507/1605), 1s-1g 12 -> 13 % (2484/3197), <1s 15 -> 19,5 % (170/278), >10g 20 -> 19 % (496/568).
+   ohne (kein alt-Wert): überall besser (z. B. 1s-1g 100 -> 38 %), aber das ist nur "überhaupt ein Wert".
+ - Ergebnis: "an" hält NICHT auf beiden Prüfsteinen. Vorschlag (geht in PLAN-C1 ein): "an" je Zelle Lage × Band nur, wo BEIDE Prüfsteine besser sind; nach heutigen
+   Zahlen nur mit_e6 >10g (und "ohne"). Dafür braucht das Gehirn den eigenen Prüfstein je Zelle – heute nur gesamt/je Lage gespeichert -> Messauftrag in PLAN-C1 (a).
+G-5 Journal "41": die Meldezeile "Journal 40 Runde(n) (vorher 8, aus Sicherung +32 …)" zählt die NEUE Runde dieses Laufs im Total mit, nennt sie aber nicht als
+ eigenen Posten (gehirn.py: runden[stand] = neue Runde vor der Meldung). Im Lauf auf dem Server: 8 + 32 + 1 (diese Runde, ≥ 6 Std. seit der letzten) − 0 = 41.
+ Lokal ohne neue Runde 40. Vorschlag: Meldezeile um "+1 diese Runde" ergänzen (eine Zeile, kommt mit PLAN-C1 auf demselben Prüfzweig).
