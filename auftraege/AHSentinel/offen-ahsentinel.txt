@@ -1,3 +1,19 @@
+PRÜFUNG 0.65.895 (Supervisor 19.12. 16:15, Sicherheits-Wecker, Diff 894 -> 895) – H181 Punkte 1–4 und 6 ANGENOMMEN (Code); BEFUND H183 NIEDRIG. Release-Kandidat folgt (Bericht "RELEASE-KANDIDAT" noch nicht da).
+ Zip md5 fbd9f90e ✓ (= Bericht 1548), 122 Dateien ✓. Datei-Abgleich 894/895 je eigener Ordner (diff -rq): genau Sniper, TestRoutine, AHAnalyzerPro (Version), toc, CHANGELOG EN/DE ✓ (= Bericht).
+ Buy/Seller/Books/Watcher/MarketCore byte-gleich zu 894 ✓; Sn:PriceOK-Aufrufe 16 = 16 ✓ (Kaufweg unberührt).
+ Zeile für Zeile Sniper.lua: HIT_HOLD_IDLE 5 -> 3 ✓ (Punkt 1). Halt-Basis = max(Antwort, letzte eigene Suche) ✓ -> je Takt eine Suche, keine Paare (Punkt 2).
+  Sn:RoundRobin = am längsten nicht gesuchtes Ziel (nie gesucht = zuerst), ersetzt PickTarget; DueTarget (SN-Z1) und Ruhemodus-Filter (WarmTargets) bleiben davor ✓.
+  Kaufserie: < HIT_HOLD_IDLE nach der letzten Raste nur das Ziel des vorderen Treffers, sonst reihum; leer gekauft -> nicht mehr unter den Zielen -> reihum ✓ (Punkt 3).
+  Waren: h2 = HIT_HOLD_IDLE (3 s) ✓ (Punkt 6, Entscheid 15:20), Basis = max(Start letzte Suche, Antwort − 0,4 s). Variante A (Punkt 4): Weg ohne Treffer unverändert ✓.
+  Wartezeiten-Liste (Entscheid 14:25) gegen Code: NR_SEARCH_HOLD_S 3 -> 1,2 ✓, BTN_RECHECK 8 -> 5 ✓ (Begründung s208/s256), übrige Werte unverändert ✓. Testroutine T778 auf reihum angepasst ✓.
+ Nachgerechnet Waren-Takt: Suche t0, Antwort t0+0,3 -> nächste Suche t0+3,0, Antwort ~t0+3,3 = Ablauf Frische (t0+0,3+3) – passt nur, wenn die neue Antwort nicht langsamer ist (siehe H183 b).
+ CHANGELOG EN/DE 895 klar, ohne Nummern und Namen ✓.
+H183 (NIEDRIG, aus Prüfung 895):
+ a) Veraltete Angaben "Waren 2 s": Sniper.lua Kommentare (2 Stellen: "Waren behalten ihren Halt (2 s …)", "Auch bei Waren (Halt 2 s …)") und Bericht 1548 Wartezeiten-Liste
+    ("auch Waren (2 s)", "HIT_HOLD 3 s (Waren: 2 s)") – Code rechnet 3 s. Beim nächsten Anfassen berichtigen (keine neue Version nur dafür).
+ b) Verdacht, zu messen: Waren-Treffer ist 3 s frisch, Takt 3 s ab Start der letzten Suche -> ist die neue Antwort langsamer als die vorige, ist der Treffer kurz veraltet;
+    eine Raste in dieser Lücke geht ins Leere. Im Spieltest messen (Raste kurz vor der neuen Antwort); nur bei Befund ändern.
+
 CURSEFORGE HEUTE (ENTSCHEID NUTZER 19.12. 15:21: "das hat Prio ... ich will heute noch eine Curse-Release machen") – Ablauf, alles andere danach:
  1. SOFORT H181 Punkt 6 (Waren 3 s) als neue Version. 2. Danach KEINE neuen Funktionen mehr bis zur Release; nur Fehler, die der Spieltest findet.
  3. Release-Kandidat spätestens 17:00: volle Suite + addon_check (Pflicht vor CurseForge), CHANGELOG EN/DE mit Spieler-Notiz seit 0.65.717 (u. a. Handel im Verlauf H89,
