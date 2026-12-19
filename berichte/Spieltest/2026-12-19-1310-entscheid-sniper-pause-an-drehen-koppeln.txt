@@ -33,3 +33,6 @@ ENTSCHEID (umsetzen):
  Folgerung für die Schwelle: Eine Suche nach der Drehpause kostet ~0,6–0,7 s Sperre; eine Raste in diesem Fenster geht verloren. Bei 1–1,5 s Drehpause bleibt das
  Risiko klein (Spieler dreht danach meist erst nach > 0,7 s). Vorschlag: Suche nur starten, wenn seit der letzten Raste ≥ 1,2 s vergangen sind UND der Server bereit ist;
  die Messung "Suche verdrängt Kauf" nach der Umsetzung im Spiel (Abnahme).
+ Nachtrag 13:16 (Protokoll 888 13:14:43 nach /reload): SNIPER-SERIE 12:46:45 und 12:47:30 "M3 letzte Raste -> nächste eigene Suche" 9,58 s / 9,40 s –
+ AHS misst den Stillstand selbst: nach der letzten Raste fast 10 s keine Suche. Nach der Umsetzung muss M3 ≈ Schwelle (1–1,5 s) + Server bereit sein (Abnahmewert).
+ Seit 12:47 keine neuen Sniper-Käufe im Protokoll.
