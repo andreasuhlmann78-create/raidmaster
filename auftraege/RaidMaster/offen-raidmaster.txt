@@ -5,6 +5,14 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG PLAN-C1 (Supervisor 19.12. 12:32) – zu Bericht 2582bee13, 439a8055: ANGENOMMEN, PINS GESETZT ahledger.yml + training.yml (Rückweg 22523772).
+ Basis 22523772 (merge-base) ✓, Suite 842 passed ✓. Abweichung "g auf dem Wahl-Teil statt auf V1+rollend" richtig begründet (Prüfmengen bleiben reine Prüfung) – angenommen.
+ Erwartet im Training 15 UTC: 1g-10g und >10g FREI, 1s-1g und <1s Schutz. Danach Prüfstein AHledger je Band beobachten (G-4).
+BEFUND FOREVER-ABGLEICH (Supervisor 12:32, Bericht Homezugriff 44af87524): "keine Zuordnung" – bester Bot-Stand nur 80,3 % gleiche Min-Preise mit der Zentral-Tabelle (Grenze 90 %),
+ Anteil steigt zum jüngsten Stand (34 -> 80 %). AUFTRAG FOREVER-ABGLEICH2 (MITTEL): belegen, woraus die Zentral-Tabelle (AHledger) besteht (Blizzard-Stand? Last-Modified?
+ zusätzliche Scans? Zeitpunkt des Schreibens) und abgleich.py danach richten (z. B. Kandidat auch NACH dem Zentral-Stand bis +60 Min., Vergleich je Item mit Toleranz).
+ Ziel: belegte Aussage, ob unsere Tabelle die AHledger-Werte trifft. Kurzbericht.
+
 AUFTRAG SICHER-UMZUG1 + SICHER1 (HOCH, Entscheid Nutzer 19.12. 12:27, Supervisor): Einzelheiten NUR im privaten Repo goldsentinel-ahledger, Zweig notizen,
  Datei sicherheit/2026-12-19-pruefung.md (add_repo, nur diesen Zweig lesen, main nie ändern). SICHER-UMZUG1: PLAN ZUERST (Bericht ohne Einzelheiten zu Schwachstellen).
  SICHER1: dort genannte Punkte für den Uploader/Job-Vorlagen. Öffentlich keine Schwachstellen-Details, bis behoben.
