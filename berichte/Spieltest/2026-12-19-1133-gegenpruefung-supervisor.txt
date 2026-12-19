@@ -1,0 +1,92 @@
+Gegenprüfung der Supervisor-Prüfungen vom 19.12.2026 09:15–11:35 – externer Prüfer (Spieltest)
+Zeit: 19.12.2026 11:33 (Europe/Zurich) · Auftrag: auftraege/Spieltest/offen-spieltest.txt "ZUR GEGENPRÜFUNG" (Commit ce19c25)
+Methode: Commits/Zweige selbst geholt (git fetch der pin/* und pruefung/*), Diffs, Vorfahren, patch-id, Tests selbst laufen lassen (Worktree), Zahlen nachgerechnet.
+Nicht erreichbar für mich: privates Job-Repo goldsentinel-ahledger (dortige *.yml, Anstösse) und Archiv-Repo – dazu nur "nicht nachprüfbar".
+
+ZUSAMMENFASSUNG: 7 Punkte geprüft. Kern-Aussagen stimmen. 3 Befunde MITTEL, 6 NIEDRIG/Hinweise.
+
+== 1. PIN-HORDE (48b447f5) – BESTÄTIGT, mit Befund G-1 (MITTEL)
+ ✓ d77e7444 Vorfahre, d24a7344 nicht Vorfahre; einziger Commit d77e7444..48b447f5 = MARKT-HORDE-EU1.
+ ✓ Diff = 6 Dateien (179+/9−); patch-id 51417dc8 = dddd3502 (selbst berechnet).
+ G-1 (MITTEL) Aussage "Für historie.yml (e9ab457d -> Pin): historie.py, daten.py, fremd.py unverändert" ist nur für historie.py richtig:
+   git diff --stat e9ab457d 48b447f5: RaidMasterUploader/daten.py +138, fremd.py +23/−5, zentral/gehirn.py +155, zentral.py +81, maerkte.py +14.
+   historie.py importiert daten und fremd (Zeilen 71/72) und zentral (967) -> der Geschichte-Lauf bekommt neuen Code (u. a. daten.py Schlüssel-Ablauf:
+   ablauf_tag/_merke_ablauf/ablauf_pruefen/schluessel_tauschen). Die Korrektur 09:55 nennt nur fremd.py, daten.py fehlt weiter.
+   e9ab457d ist KEIN Vorfahre des Pins (liegt nur auf Zweig pruefung/waechter1) – als Rückweg gültig, aber ein Seitenstand.
+   Ebenso hist_waechter (5288585c -> Pin): Supervisor "nur maerkte.py" – tatsächlich auch fremd.py (+23/−5, AHL-STALL1); hist_waechter.py importiert fremd (Zeile 192).
+   Folge vermutlich gering (Zusatzfunktionen), aber nicht belegt. Offen: Ergebnis "erster Geschichte-Lauf auf 48b447f5" (Dauer, Speicher, grün) steht nirgends.
+   Vorschlag: Homezugriff liest den ersten historie-Lauf seit 09:34 und den ersten hist_waechter-Lauf nach (grün, Dauer, Speicher).
+
+== 2. PREIS-DB1 (5691e58f -> Nachbesserung 4e71051a) – BESTÄTIGT, mit Befund G-2 (MITTEL) und G-3 (NIEDRIG)
+ ✓ 48b447f5 Vorfahre, d24a7344 nicht. P1/P2 im Code: BUDGET {"stunde": (0, 20, 6), "historie": (15, 45, 30), "training": (30, 120, None)}, Stundenjob wartet nie,
+   Stunden neueste zuerst, Rest "fürs nächste Mal" ✓. Selbst gelaufen: test_preisdb 29 passed; Gegenprobe stunde = (600, 20, None) -> 2 rot
+   (test_stundenjob_nimmt_nur_das_budget_neueste_zuerst, test_stundenjob_wartet_nie_auf_die_sperre) ✓ – wie vom Supervisor angegeben.
+ G-2 (MITTEL) Pin-Reihenfolge widersprüchlich: 09:55 "Danach setzt der Supervisor die Pins auf 4e71051a". 4e71051a baut auf 48b447f5, 33044288 (heutiger Pin
+   ahledger.yml, GEHIRN-SPEICHER1) ist NICHT Vorfahre. Pin auf 4e71051a würde Gedächtnis + Speicher-Schutz wieder entfernen (Rückfall auf den Stand ohne
+   Speicher-Grenze). 11:05 sagt "preisdb danach auf diesen Pin-Stand setzen" – aber es gibt keinen Auftrag "preisdb auf 33044288 (bzw. nach PIN-PROGNOSE) neu
+   aufsetzen". Dazu kommt PIN-PROGNOSE (auch auf 33044288). Vorschlag: EINE Reihenfolge festschreiben (33044288 -> + Prognose -> + preisdb) und den 09:55-Satz
+   "Pins auf 4e71051a" als überholt markieren.
+ G-3 (NIEDRIG) Hinweis 09:55 "training.yml hat timeout-minutes 30 (nicht 10)": in raidmaster steht auf 4e71051a, 33044288 und main timeout-minutes: 10
+   (ebenso der Code-Kommentar "training 10"). Falls die 30 aus der Job-Repo-Kopie stammen: Quelle nennen; das Budget (30 + 120 s) passt so oder so.
+ Hinweis: Stundenjob auf 33044288 brauchte 3 Min. 25 s bei timeout 5 Min. (Homezugriff 11:26) – Reserve 1:35; mit preisdb (bis 20 s) noch ausreichend, aber im
+   ersten Lauf mit PREISDB die Dauer messen (Gehirn wächst mit dem Journal).
+
+== 3. GEHIRN-SPEICHER1 + PIN-GEHIRN (33044288) – BESTÄTIGT, mit Befund G-4 (MITTEL) und G-5 (NIEDRIG)
+ ✓ 48b447f5 Vorfahre; Diff 5 Dateien 431+/22− ✓; Uploader-Diff d77e7444..6462200f = dieselben 5 Dateien, 431+/22− ✓; gegen 6462200f in RaidMasterUploader/ nur die
+   6 MARKT-HORDE-EU1-Dateien ✓ (übrige Unterschiede nur Repo-Dateien wie announce/berichte).
+ ✓ Selbst gelaufen (Worktree 33044288): test_gedaechtnis + test_markt_horde_eu + test_gehirn 74 passed/1 skipped; volle Suite 811 passed, 7 skipped
+   (= 818 gesammelt; Supervisor schrieb "818 passed" – bei mir 7 übersprungen, vermutlich fehlende Pakete; ohne Folgen).
+ ✓ Speicher: Spitze 260 MB ≤ 300 MB, frei 2718 -> 2572 MB, Grenze nicht erreicht.
+ G-4 (MITTEL) Gehirn "an = ja" nur mit dem eigenen Prüfstein gewertet: im selben Lauf "Prüfstein AHledger 65616 Fälle, MdAPE alt 12.3 / neu 13.1 %" –
+   der neue Stand ist dort SCHLECHTER (+0,8 Punkte). Die Gegenprüfungs-Bitte nennt nur 0,3656 -> 0,2705. E-Regel 11.12. 18:41 (pruef-ablauf.md) verlangt
+   jede Übernahme zusätzlich auf rollender Prüfmenge und Runden einzeln anzusehen. Vorschlag: Prüfstein AHledger je Runde (letzte 2 Tage) ansehen; begründen,
+   warum 0,2705 gilt und 13,1 % nicht – oder Rückweg prüfen.
+ G-5 (NIEDRIG) "Journal 41 Runde(n) (vorher 8, aus Sicherung +32, nach Regel > 14 Tage −0)": 8 + 32 − 0 = 40, nicht 41. Vermutlich + die Runde dieses Laufs – im
+   Bericht und in der Prüfung nicht erklärt (Regel "jede Zahl geht auf").
+
+== 4. Forever-Preis (8ad1fd9e) – keine Abweichung, 1 Hinweis
+ Erster Lauf 7447 Items, 5,69 s, Spitze 98 MB, Zweig forever ohne Vorgänger – laut Homezugriff (Bericht 1122) übernommen. Anstoss aus dem Stundenjob liegt im
+ privaten Job-Repo -> für mich nicht nachprüfbar (die ahledger.yml in raidmaster hat keinen Anstoss).
+ Hinweis zu "Absatz 0 Items" (Homezugriff: Verdacht): laut Prüfung 08:12 ist der Absatz bei < 18 Std. abgedeckter Zeit absichtlich leer; abgedeckt 539 Min. = 9 Std.
+   -> erwartet, kein Fehler. Erst nach ≥ 18 Std. Daten (ab ~20.12. vormittags) muss Absatz > 0 erscheinen – dann prüfen.
+ Schritt "Zweig forever holen" exit 1 im ersten Lauf: beim zweiten Lauf muss er weg sein (Homezugriff hat es notiert).
+
+== 5. ARCHIV-UPLOADER1 / ARCHIV-ZENTRAL1 – BESTÄTIGT, mit Lücke G-6 (NIEDRIG)
+ Code archiv.py (main) gelesen: Whitelist FELDER je Liste, Arten z/k/s/h/t, ledger.player/name nicht in FELDER, Figur nur als sha256(Konto|Wert)[:8] ✓.
+ G-6 (NIEDRIG) Die Namensprüfung des Supervisors ("nur Gross-Klein-Wörter gesucht, nur qtyField") findet KEINE kleingeschriebenen Namen: KUERZEL = ^[a-z0-9_]{1,12}$
+   und FELDNAME = ^[a-z][A-Za-z0-9_]{0,15}$ (Tabellen-Schlüssel) lassen einen klein geschriebenen Figuren-/Gildennamen durch, wenn AHS ihn je so speichert.
+   Vorschlag: Homezugriff sucht im Archiv-Repo zusätzlich nach den eigenen Figurennamen in Kleinschrift (Liste nur lokal, nichts ins Repo) und meldet nur die Anzahl.
+
+== 6. Abnahme-Liste (teilscan, Prognose) – BESTÄTIGT
+ ✓ Prognose: weder main, 48b447f5 noch 33044288 enthalten eine Datei/Zeile "prognose" (git grep 0); prognose1 95361f0d und prognose2 e5604ca5 sind KEINE Vorfahren
+   von main. Der RaidMaster-Commit ec2aae69c (06.12. 07:37) "prognose2 auf main" war also falsch – Ursache des Liegenbleibens.
+ ✓ 3e48f758 ändert genau 4 Dateien (test_prognose, gehirn, hist_train, training; 257+/8−) – wie im Auftrag PIN-PROGNOSE.
+ ✓ Passt zu AHS: Param.lua (883) liest prognose_felder {"r24","r48","absatz_h"} und prognose_sicher – 3e48f758 schreibt genau diese Felder.
+ ✓ teilscan: Begründung schlüssig (12.12. + 14 Tage = 26.12.); die Aussage "Cloud-Erkennung sieht nur die letzten 10 Scans" habe ich nicht im Code nachgesehen.
+
+== 7. AHS-Aufträge H165–H170 gegen entscheide.md – stimmen im Kern, Befunde G-7 bis G-9 (NIEDRIG)
+ ✓ H170 (Entscheid 11:30): "Sperre immer, nur bei 100 % belegter Spitze, Verkauf ohne Nachteil" -> Auftrag (1) "bei Zweifel KEINE Sperre", (2) nur Einkauf zum
+   Entzaubern, Verkaufsvorschlag nie gesenkt ✓ – deckt den Wortlaut.
+ ✓ H169 gibt meine Belege richtig wieder (0,4 s 0/6, 0,7 s 1/3 und 2/3, 1 s 5/6; Server ~0,8 s, eigene Suche bis 2,7 s).
+ ✓ TEMPO (09:56) im Auftrag wörtlich, Grenze "nichts am Gold riskieren" ✓.
+ G-7 (NIEDRIG) H167 (e)/(f) stehen noch als "OFFEN beim Nutzer" (Sicherheitsabschlag; Tooltip bleibt 20 %), sind aber durch 09:43 ("ich will keinen abschlag") und
+   09:37 (eine Zahl für Tooltip, Liste, Sniper, Wächter) entschieden. Ebenso die Antwort an mich 09:40 "(a)(b) bleiben offen". Gefahr: AHS fragt neu (TEMPO 4).
+   -> als erledigt markieren.
+ G-8 (NIEDRIG) entscheide.md: 08:59 "Lohnt bis Tooltip/Flippen/Wächter unverändert" und 09:38 "Plan zuerst" sind durch 09:37/09:43 bzw. 09:56 (ohne Plan-Runde)
+   überholt, aber nicht als "ÜBERHOLT durch …" markiert (Regel im Kopf von entscheide.md).
+ G-9 (Hinweis) Der Nutzer nannte 09:46 DREI Abschläge als Option; die VIERTE (RK6 Halte-Risiko) kam mit "FREIGABE SUPERVISOR an Stelle des Nutzers" 10:17 dazu.
+   Standard AUS -> im Sinn von 09:43. Ich sehe keinen Widerspruch, nur: dem Nutzer beim nächsten Kontakt nennen.
+
+== E-Regel 11:08 (Abnahme-Liste) – Lücken
+ L-1 Die Regel vergleicht nur "Zur Abnahme" in stand-aktuell.md mit PRÜFUNG-Einträgen. Der Prognose-Fall entstand anders: ein Bericht behauptete "auf main", obwohl
+   es nicht stimmte. Ergänzen: bei jeder Wache für alle "angenommen/eingesetzt" der letzten Tage mit git merge-base --is-ancestor <Commit> <main bzw. Pin> belegen,
+   dass der Stand wirklich drin ist.
+ L-2 Eigene Liste für "angenommen, NOCH NICHT eingesetzt" mit Grund und Bedingung (heute z. B. 4e71051a wartet auf Discord Schritt 4; PIN-PROGNOSE) – sonst
+   liegen sie wie prognose3 wieder.
+ L-3 Pins: bei jedem Pin-Wechsel die Liste aller Pins (ahledger, historie, hist_waechter, training, forever, archiv) mit Basis und "enthält"/"enthält nicht" führen
+   (G-2 zeigt, wie leicht ein späterer Pin Gutes wieder entfernt).
+ L-4 Die Regel gilt "bei jeder Wache"; Berichte ohne stand-aktuell.md (z. B. Homezugriff-Verdachte wie "Absatz 0") fallen nicht darunter.
+
+Kleiner Formfehler: der Block "ZUR GEGENPRÜFUNG" trägt "Supervisor 19.12. 11:38", der Commit ce19c25 ist von 11:27 – Zeit bitte aus `TZ=Europe/Zurich date`.
+
+Belege selbst gelaufen: test_preisdb (4e71051a) 29 passed / Gegenprobe 2 rot; Suite 33044288 811 passed + 7 skipped; patch-id 51417dc8.
