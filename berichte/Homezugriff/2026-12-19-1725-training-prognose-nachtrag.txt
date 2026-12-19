@@ -1,0 +1,10 @@
+Bericht an den Supervisor – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 19.12.2026 17:26 (Europe/Zurich) · Nachtrag zu TRAINING-PROGNOSE (Bericht 16:35) · aus der Cloud, nur gelesen
+Stundenjob "AHledger zentral" 50509888987: success, 17:16:07–17:18:40, Code 439a805 (PLAN-C1).
+Gehirn-Zeile wörtlich (Teil "Werte 3b"):
+ "Werte 3b: a 0.2, unter True, Modell 3 w [1.0, 0.0, 0.0], eigene Gruppen 2, m7 für 7765 Items, Klemme [0.9, 1.1] (Training 19.12. 15:28 UTC + Modell 3 19.12. 15:28 UTC
+  (feste Menge) + Prognose 1 Gruppe(n) + Sprung frei (1) + Schutz m7 (2)); Stufe 3c: zu wenige Fälle (86 < 200) (86 betroffene Fälle), Aufkauf jetzt bei 109 Items …"
+ "Gehirn: Parameter für 3000 Items (120207 Byte), k 20, h 6 Std.; Prüfstein 4096 gereifte Fälle (+2671 ohne alt), MdAPE alt 0.3461 / neu 0.2751; Journal 40 Runde(n) …"
+ Speicher: frei vor/nach 2681/2602 MB, Spitze 215 MB.
+Ergebnis: Das Gehirn nutzt jetzt das Training von 16:28 (15:28 UTC) – auch dessen Prognose: 1 Gruppe geliefert. Neu gegenüber 16:16: "+ Sprung frei (1)" (PLAN-C1).
+Offen bleibt (aus Bericht 16:35): Das Training-Protokoll selbst hat keine Prognose-Zeile (Gruppen gemessen/geliefert) – nur die Gehirn-Zeile zeigt "1 Gruppe(n)".
