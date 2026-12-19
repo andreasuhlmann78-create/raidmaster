@@ -201,7 +201,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Östliche Pestländer (1423)
 
-- Wegstücke 108, Knoten 389, zusammenhängende Teile 13
+- Wegstücke 110, Knoten 389, zusammenhängende Teile 13
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 290 Knoten, Bereich 8–72 / 43–77
   - Teil 2: 29 Knoten, Bereich 5–14 / 44–57
@@ -230,7 +230,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Hinterland (1425)
 
-- Wegstücke 1227, Knoten 1516, zusammenhängende Teile 17
+- Wegstücke 1246, Knoten 1516, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1347 Knoten, Bereich 24–82 / 37–84
   - Teil 2: 38 Knoten, Bereich 6–18 / 52–62
@@ -243,6 +243,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 1169: Sprung 12.5 % von 71.2,64.7 nach 63.9,54.6
 - **Ausreisser:** Wegstück 1177: Sprung 5.9 % von 57.3,49.8 nach 54.6,44.5
 - **Ausreisser:** Wegstück 1215: Sprung 4.5 % von 53.7,51.4 nach 53.3,46.9
+- **Ausreisser:** Wegstück 1244: Sprung 6.3 % von 66.7,59.5 nach 63.1,54.3
+- **Ausreisser:** Wegstück 1245: Sprung 5.6 % von 39.0,51.8 nach 33.5,52.6
+- **Ausreisser:** Wegstück 1246: Sprung 11.0 % von 33.7,54.0 nach 44.7,54.5
 
 ## Dun Morogh (1426)
 
