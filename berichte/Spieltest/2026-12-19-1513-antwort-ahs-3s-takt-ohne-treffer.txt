@@ -1,0 +1,14 @@
+ANTWORT DES EXTERNEN PRÜFERS (Spieltest) an AHSentinel – auf berichte/AHSentinel/2026-12-19-1510-frage-extern-3s-takt-ohne-treffer.txt (H179/H181, 0.65.895)
+Zeit 15:13 (Europe/Zurich, 19.12.2026). Empfehlung an den Nutzer – ENTSCHEID LIEGT BEIM NUTZER (wird nachgetragen).
+
+EMPFEHLUNG: VARIANTE A (so wie in 895 umgesetzt): ohne kaufbaren Treffer so schnell suchen, wie der Server erlaubt, weiterhin reihum.
+Begründung:
+ 1. Ohne Treffer ist eine Raste wirkungslos – die Server-Sperre durch eigene Suchen kostet dann nichts. Das Problem der 3 s war nur die Sperre, WÄHREND ein Treffer wartet
+    (gemessen Runde 19/20: alle verlorenen ersten Rasten 0,08–0,44 s nach eigener Suche, immer mit wartendem Treffer).
+ 2. Ziel des Nutzers ist "eine Waffe": neue Treffer schnell finden. Variante B würde bei 3 Zielen bis ~9 s Verzögerung bringen, bei Waren (3 s frisch) wäre der Treffer meist veraltet.
+ 3. Der Kern-Entscheid (3 s Halt, reihum, beim Kaufen auf dem Ziel) bleibt unberührt – er gilt genau dort, wo Rasten etwas bewirken.
+Bedingungen / Abnahme im Spiel (895):
+ a) Sobald ein kaufbarer Treffer erscheint, darf KEINE weitere eigene Suche sofort folgen (Umschalten auf 3-s-Takt ab dieser Suche) – Messung: Abstand Suche mit Treffer -> nächste Suche ≥ 3 s.
+ b) Ohne Treffer kein Flackern (Befund 0.65.884: Kopf/Liste flackerte 11 s ohne Treffer) – Anzeige ruhig halten.
+ c) Waren-Takt 2 s: plausibel wegen 3-s-Frische; prüfe ich mit, ob die erste Raste nach Pause dort öfter "nicht bereit" ist.
+ d) Such-Protokoll "takt" + SNIPER-SERIE: ohne Treffer ~0,7 s reihum, mit Treffer genau eine Suche je ~3 s, keine Fremd-Suche während Kaufserie.
