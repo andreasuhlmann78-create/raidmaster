@@ -4,7 +4,7 @@ Liste: berichte/Supervisor/2026-12-18-0434-spieltest-extern-runde10.md
 Alle Uhrzeiten aus dem Spiel (/run print(date("%H:%M:%S"))). Ergebnisse sind Messungen im Spiel, keine Freigabe.
 Kurz: Sniper-Rasten besser als in Runde 9 (1 s: 3/3, schnellste Stufe 1/3 statt 0/3), S8/S9/B1/C1/C2 so wie erwartet,
 Gold geht auf den Kupfer auf. Offen: C3/C4 (Verkauf 19c läuft noch, Post kommt erst nach ~1 Std.), Z2-Upload beim Nutzer.
-Neu: KORREKTUR zum Hated-WoW-Bericht (GetCVar) und ein Befund NIEDRIG zu GetItemCount (siehe unten).
+Neu: KORREKTUR zum Nachschlagewerk WoW-API-Bericht (GetCVar) und ein Befund NIEDRIG zu GetItemCount (siehe unten).
 
 == 0. Vorbereitung ==
 0a OK   Version 0.65.871 (Chat beim Laden: "AHSentinel 0.65.871"), kein Lua-Fehler von AHS.
@@ -63,7 +63,7 @@ Z1 OK    Gold 04:50 = 181g76s13. Kette: 181g78s54 - 72 - 72 - 48 - 24 (S1–S4) 
 Z2 halb  /reload 04:49:46 gemacht. Upload (Uploader ohne Entwicklermodus) macht der Nutzer; danach bitte SNIPER-RASTEN,
         SNIPER-CHAT, BANK-ABBILD, POST-BESTAETIGUNG lesen.
 
-== KORREKTUR zum Bericht 2026-12-17-1930-hated-wow-mcp-vergleich.txt ==
+== KORREKTUR zum Bericht 2026-12-17-1930-Nachschlagewerk WoW-API-vergleich.txt ==
 Dort stand: "Ein Rückfall fehlt bei GetCVar (nur Testroutine)." Das ist FALSCH. Gemessen 18.12. ~04:38:
 /dump GetCVar liefert eine Funktion; das globale GetCVar gibt es in Forever. Die Daten des Werkzeugs (api-forever.json)
 führen es nicht – das Werkzeug lag hier falsch. Kein Befund bei AHS. Regel bleibt: Werkzeug = Nachschlagewerk,

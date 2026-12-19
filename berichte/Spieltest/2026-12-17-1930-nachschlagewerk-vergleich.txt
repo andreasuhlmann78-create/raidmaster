@@ -1,10 +1,10 @@
-HATED WOW MCP – API-VERGLEICH AHSENTINEL 0.65.858 GEGEN WOW FOREVER
-Stand: 17.12.2026 19:30 · Prüfer: extern (KEIN Name) · Auftrag: auftraege/Spieltest/anweisung-hated-wow-mcp-2026-12-17.txt
+Nachschlagewerk WoW-API – API-VERGLEICH AHSENTINEL 0.65.858 GEGEN WOW FOREVER
+Stand: 17.12.2026 19:30 · Prüfer: extern (KEIN Name) · Auftrag: auftraege/Spieltest/anweisung-Nachschlagewerk WoW-API-2026-12-17.txt
 Nicht im Spiel, nur Code gelesen. Nichts am Addon geändert, nichts veröffentlicht.
 belegt = selbst gesehen (Datei:Zeile); Verdacht = zu prüfen
 
 GRUNDLAGE
-- Werkzeug: hated-wow-mcp 0.10.1 (npm pack, feste Version), in der Cloud-Sitzung (Node 22). Als MCP-Server über stdio angesprochen
+- Werkzeug: Nachschlagewerk WoW-API 0.10.1 (npm pack, feste Version), in der Cloud-Sitzung (Node 22). Als MCP-Server über stdio angesprochen
   (eigenes kleines Skript, kein Eintrag in Claude-Einstellungen). Daten: data/api-forever.json, Stand 20.11.2026
   (Gethe/wow-ui-source@forever): 6624 Funktionen, 1817 Events.
 - Zusätzlich Blizzard-UI-Quellcode Forever geladen (sync ui-source forever, 4494 Dateien) für wow_ui_grep.

@@ -1,0 +1,23 @@
+Entscheid des Nutzers – Name des Nachschlagewerks darf im öffentlichen Repo nicht vorkommen (externer Prüfer)
+Stand 19.12.2026 08:48 · für den Supervisor (entscheide.md, sofort umsetzen, alle Sitzungen informieren)
+
+Wortlaut Nutzer 19.12.2026 08:47 (Name hier bewusst ersetzt): "<Name des Werkzeugs> darf nicht vorkommen".
+Anlass: Frage des Nutzers 08:46, ob der Entscheid vom 17.12. 19:22 im privaten Repo steht. Antwort: nein, im öffentlichen Repo
+(GitHub-API 19.12. 08:46: private=false, visibility=public).
+
+Bedeutung: Im öffentlichen Repo nur noch "Nachschlagewerk WoW-API" schreiben – kein Werkzeug-/Paketname, kein Download-Befehl.
+Erledigt durch den Prüfer (eigene Dateien, berichte/Spieltest/):
+- 2026-12-17-1930-…-vergleich.txt umbenannt in 2026-12-17-1930-nachschlagewerk-vergleich.txt, Name im Text ersetzt
+- 2026-12-17-1935-entscheid-….txt umbenannt in 2026-12-17-1935-entscheid-nachschlagewerk.txt, Name und Download-Befehl ersetzt
+- 2026-12-18-0451-ahsentinel-0.65.871-runde10.txt: Name ersetzt
+Bitte durch den Supervisor (nicht meine Dateien; Stand 19.12. 08:48, Suche ohne Gross/Klein nach dem Namen, 53 Stellen insgesamt):
+- CLAUDE.md (Abschnitt "Nachschlagewerk WoW-API")
+- shared/wissen/nachschlagewerk-wow-api.md, shared/wissen/entscheide.md
+- auftraege/Spieltest/anweisung-…-2026-12-17.txt (Dateiname enthält den Namen), auftraege/Spieltest/offen-spieltest.txt
+- auftraege/AHSentinel/offen-ahsentinel.txt, auftraege/nachrichten-log.txt (auch Zeilen des Prüfers vom 17./18.12.)
+- berichte/Supervisor/2026-12-17-1828-…-pruefung-und-testplan.md (Dateiname enthält den Namen), berichte/Supervisor/starttext-nachfolger-pc.txt
+- berichte/AHSentinel/2026-12-17-2132-h128-ursache-fehlbestand-bank.txt, …-2356-ahs-0.65.867-h126-messung.txt, 2026-12-18-0132-ahs-0.65.871-h127.txt,
+  …-0504-frage-h122d-kaufauftraege.txt, 2026-12-19-0531-h142-mehrfach-einstellen.txt
+- berichte/Discord/2026-12-19-0125-forever-preis1-b9-verzug1.txt
+Hinweis: Die Git-Geschichte enthält den Namen weiterhin (alte Commits, Dateinamen). Ganz entfernen ginge nur mit Umschreiben der Geschichte und
+Force-Push – das betrifft alle Sitzungen; entscheidet der Nutzer (Frage an ihn gestellt).
