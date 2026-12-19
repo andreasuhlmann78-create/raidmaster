@@ -371,7 +371,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Feralas (1444)
 
-- Wegstücke 236, Knoten 429, zusammenhängende Teile 14
+- Wegstücke 238, Knoten 429, zusammenhängende Teile 14
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 370 Knoten, Bereich 45–87 / 2–70
   - Teil 2: 15 Knoten, Bereich 78–81 / 34–36
@@ -425,16 +425,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Teufelswald (1448)
 
-- Wegstücke 43, Knoten 82, zusammenhängende Teile 8
+- Wegstücke 52, Knoten 118, zusammenhängende Teile 12
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 45 Knoten, Bereich 47–51 / 82–93
-  - Teil 2: 13 Knoten, Bereich 54–57 / 83–87
-  - Teil 3: 7 Knoten, Bereich 55–56 / 91–93
-  - Teil 4: 5 Knoten, Bereich 65–66 / 0–2
-  - Teil 5: 4 Knoten, Bereich 34–34 / 53–54
-  - Teil 6: 4 Knoten, Bereich 40–40 / 44–46
-  - Teil 7: 3 Knoten, Bereich 65–65 / 8–8
-  - Teil 8: 1 Knoten, Bereich 65–65 / 7–7
+  - Teil 2: 14 Knoten, Bereich 38–40 / 48–54
+  - Teil 3: 13 Knoten, Bereich 54–57 / 83–87
+  - Teil 4: 11 Knoten, Bereich 38–38 / 51–56
+  - Teil 5: 7 Knoten, Bereich 55–56 / 91–93
+  - Teil 6: 5 Knoten, Bereich 34–35 / 52–54
+  - Teil 7: 5 Knoten, Bereich 65–66 / 0–2
+  - Teil 8: 5 Knoten, Bereich 34–35 / 48–50
 
 ## Un'Goro-Krater (1449)
 
@@ -451,7 +451,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Moonglade (1450)
 
-- Wegstücke 21, Knoten 127, zusammenhängende Teile 1
+- Wegstücke 22, Knoten 132, zusammenhängende Teile 1
 
 ## Silithus (1451)
 
@@ -497,7 +497,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1242, Knoten 823, zusammenhängende Teile 7
+- Wegstücke 1246, Knoten 823, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 774 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
