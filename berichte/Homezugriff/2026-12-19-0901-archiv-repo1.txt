@@ -8,3 +8,7 @@ Zeit: 19.12.2026 09:06 (Europe/Zurich) · Auftrag ARCHIV-REPO1 (Supervisor 19.12
    Berechtigung Contents: Read and write). GitHub verlangt vorher "Confirm access" (Passwort/2FA) – das macht der Nutzer selbst.
    Der Nutzer wählt "Only select repositories: goldsentinel-archiv", erstellt und kopiert den Schlüssel selbst; Homezugriff sieht ihn nicht
    (keine Bildschirmfotos/kein Auslesen ab "Confirm access"). Wo er eingetragen wird, legt RaidMaster im Plan ARCHIV-UPLOADER1 fest.
+
+NACHTRAG 19.12.2026 09:08: Schlüssel vom Nutzer selbst erzeugt (Formular von Homezugriff vorausgefüllt: nur Repo goldsentinel-archiv, Contents Read and write,
+  Metadata Read-only, Ablauf 19.12.2027). Beleg aus der Schlüssel-Liste (ohne Schlüssel): "goldsentinel-archiv-uploader – Never used – Expires on Sun, Dec 19 2027".
+  Homezugriff hat die Seite mit dem Schlüssel weder gelesen noch fotografiert. Einfügen beim Uploader: nach Plan ARCHIV-UPLOADER1 (RaidMaster).
