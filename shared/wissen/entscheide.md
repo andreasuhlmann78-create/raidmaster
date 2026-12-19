@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 07:49 AHS H148 (a2): Grenze für den zweiten Klick "1 kupfer" – schon 1c unter dem Vorschlag (V1) braucht der Fehlpreis zwei Klicks; keine Mindestgrenze. So wie in 0.65.879 gebaut.
 - 03:44 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 14.12. 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS 0.65.879 H148 (a2) "weit unter allen Angeboten" bleibt = Bedingung der Stopp-Zeile (so nennt es der Entscheid 00:52); eine Mindestgrenze wäre neu -> WARTET AUF NUTZER. Einzelheiten: offen-ahsentinel.txt.
 - 00:52 AHS Einstellen: Preis weit unter allen Angeboten / unter Händlerpreis / unter Einstand -> "Zweiter Klick nötig" (ersetzt für diesen Fall 21.11. 08:23–08:28 "nie bevormunden"; normale Preise weiter 1 Klick). -> H148 (a2).
 - 00:06 (über Spieltest) AHS Einstellen: mehrere gleiche Einzel-Items mit einem Klick einstellen wie früher ("man kann nicht mehr 11 items aufs mal verkaufen", "ja hat er"). -> H142.
