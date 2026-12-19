@@ -1,3 +1,13 @@
+PRÜFUNG SUPERVISOR 19.12. 08:30 – FOREVER-PREIS1 Teil B (privat goldsentinel-ahledger, pruefung/forever 8ad1fd9eed635d11cd161de1190cfb7a57cb7c88, Bericht 2026-12-19-0752):
+ CODE ANGENOMMEN. Tests 25 OK selbst laufen lassen; eigene Gegenprobe zaehlt-Regel ">=" -> rot ✓. Gelesen: Spalten nach Namen (Bot 1.5.218), Absatz = weg_q + teil_q nur
+ aus Ständen der letzten 24 Std., Abstand aus abstand_s, Hochrechnung nach abgedeckter Zeit, < 18 Std. leer ✓; zaehlt= gegen Regel geprüft ✓; ausverkaufte Items stehen
+ im Bot-Format mit (teil_a_rechnen nimmt set(stats)|set(weg)|…) ✓; 30-Tage-Löschen + Nachprüfung ✓; Workflow: Code per festem Pin, sparse forever/, schreibt nur Zweig
+ "forever" als Commit ohne Vorgänger, Abgleich nur von Hand ✓. Zentral-Tabelle für den Abgleich (Daten-Repo Zweig ahledger) ist aktuell (Stand 19.12. 07:16) ✓.
+ VOR DEM BETRIEB (Reihenfolge): (1) Homezugriff: Pfad und Leserecht für den Runner "stunde" auf /opt/raidmaster/data/forever_ah belegen (nur lesen) und dem Nutzer die
+ Variable FOREVER_DATEN im Repo goldsentinel-ahledger nennen (setzt der Nutzer bzw. Homezugriff mit seiner Erlaubnis); (2) danach legt der Supervisor
+ .github/workflows/forever.yml auf main mit Pin 8ad1fd9e… (Rückweg: Datei löschen); (3) erster Lauf von Hand, dann Abgleich (abgleich=ja) -> Bericht RaidMaster.
+ Bis dahin kein Workflow auf main (sonst stündliche Fehlläufe ohne Variable).
+
 PRÜFUNG SUPERVISOR 19.12. 01:50 – Bot 1.5.217 + 1.5.218 (Prüfzweig pruefung/forever-preis1-a, Bericht 2026-12-19-0125): ANGENOMMEN, auf main übernommen
  (cherry-pick -x 9b0729a06 7cd4bdcb7). Bot-Tests auf main danach 624 bestanden. Forever-Tests 33 bestanden; Gegenprobe Klassengrenze ">=" statt ">" -> 2 rot ✓.
  Geprüft: neue Spalten hinten (alte 5 unverändert), Klassen-Untergrenzen 0/1800/7200/43200 s mit strikt ">" gegen den echten Abstand, Kopf vorstand=/abstand_s=/zaehlt=,
