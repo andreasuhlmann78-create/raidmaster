@@ -4,6 +4,9 @@ PRÜFUNG SUPERVISOR 19.12. 08:31 – Bot 1.5.219 (FOREVER-ORDNER1 Teil 2, Berich
  Übernahme der alten Kennzahlen (nur Namensmuster, dann alt gelöscht) ✓; ID-Liste und Verzug bleiben in data/ ✓; 30 Tage/2 GB für den benutzten Ordner ✓.
  Der Bot holt 1.5.219 selbst; bis Homezugriff den Ordner anlegt, läuft der Rückfall (1 Meldung in #bot-befehle – erwartet, kein Fehler).
 
+AUFTRAG SICHER1 (HOCH, Entscheid Nutzer 19.12. 12:27, Supervisor): Einzelheiten NUR im privaten Repo goldsentinel-ahledger, Zweig notizen, Datei
+ sicherheit/2026-12-19-pruefung.md (add_repo, nur diesen Zweig lesen, main nie ändern) – Punkte für Bot und Workflows. Öffentlich keine Schwachstellen-Details, bis behoben.
+
 ENTSCHEID NUTZER 19.12. 08:25 – FOREVER-RUNNER Zugriff: "Eigener Ordner" (Vorschlag Homezugriff 2026-12-19-0821 Variante c).
 AUFTRAG FOREVER-ORDNER1 (Supervisor 19.12. 08:26, HOCH):
  (1) Homezugriff (mit OK des Nutzers für genau diesen Schritt, sudo): Ordner /var/lib/gs-forever anlegen, Eigentümer raidmaster, Gruppe gsrunner, Rechte 2750 (setgid,

@@ -5,6 +5,10 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+AUFTRAG SICHER-UMZUG1 + SICHER1 (HOCH, Entscheid Nutzer 19.12. 12:27, Supervisor): Einzelheiten NUR im privaten Repo goldsentinel-ahledger, Zweig notizen,
+ Datei sicherheit/2026-12-19-pruefung.md (add_repo, nur diesen Zweig lesen, main nie ändern). SICHER-UMZUG1: PLAN ZUERST (Bericht ohne Einzelheiten zu Schwachstellen).
+ SICHER1: dort genannte Punkte für den Uploader/Job-Vorlagen. Öffentlich keine Schwachstellen-Details, bis behoben.
+
 AUFTRAG PLAN-C1 (HOCH, ENTSCHEID NUTZER 19.12. 11:53 "Ja, Plan c bauen", Tempo-Regel) – nach Bericht 2026-12-15-0437 Abschnitt 3:
  (a) Rollende Prüfmenge (Runden der letzten 2 Tage, gereift) zusätzlich zu V1 ins Training; je Training die Lücke V1 gegen rollend ausweisen.
  (b) Kandidat "m7-Mischung nur bei Sprung" (|mb/m7 − 1| > Grenze, Grenze im Training mit V1+rollend bestimmen, nicht von Hand) als zusätzliche Lage; je Band (1g–10g getrennt), mit_e6.
