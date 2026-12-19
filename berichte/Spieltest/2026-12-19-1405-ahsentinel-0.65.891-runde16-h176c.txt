@@ -1,0 +1,33 @@
+Spieltest Runde 16 – AHSentinel 0.65.891 – Abnahme H176 Variante C (NEU ZU TESTEN 891, Prüfung Supervisor 13:53) – externer Prüfer
+Zeit: 19.12.2026 13:55–14:01 (Europe/Zurich) · Version im Spiel 0.65.891 · Ziel Gemusterte bronzene Armschienen (Max 7s64, 18 Stück, gesetzt vom Prüfer; die
+Ziele des Nutzers hatte er vorher selbst entfernt) · keine Namen.
+Gold: 13:54:58 1769262 -> 13:59:06 1763318 = −59s44 = 8 Käufe × 7s43 ✓ auf den Kupfer. Stand 0 -> 8/18.
+Methode: 6 Versuche "Treffer kaufbar, 4 s nicht drehen, dann 3 Rasten im 0,7-s-Takt"; Blizzard-Ereignisse SENT/RESPONSE/READY mit GetTimePreciseSec (Mess-Rahmen per
+/run, danach abgemeldet); Messzeilen AHS 891 nach /reload (Protokoll 14:00:57).
+
+ERGEBNIS: 8 Käufe aus 18 Rasten. Abnahmeziel "erste Raste nach der Pause nicht bereit ≤ 1 von 6" NICHT erreicht: 4 von 6.
+ Je Versuch (SNIPER-KAUF/-RASTEN/-SERIE):
+  13:56:37  erste Raste "nicht bereit", seit eigener Suche 0,29 s   · 1 Kauf
+  13:56:42  erste Raste "nicht bereit", seit eigener Suche 0,37 s   · 1 Kauf
+  13:56:49  erste Raste "nicht bereit", seit eigener Suche 0,05 s   · 1 Kauf
+  13:58:04  erste Raste kauft (0,22 s)                              · 2 Käufe
+  13:58:47  erste Raste kauft                                       · 2 Käufe
+  13:59:01  erste Raste "nicht bereit", seit eigener Suche 0,26 s   · 1 Kauf
+ Leerlauf ohne Drehen und mit wartendem Treffer: eigene Suchen alle 5,5 / 5,2 / 5,1 s (Ereignisse 13:57:38–49) ✓ HIT_HOLD_IDLE wirkt – aber nur dort.
+
+BEFUNDE
+R16-B1 (HOCH) Erste Raste nach einer Drehpause fällt in 4 von 6 Fällen in die EIGENE Suche des Snipers ("nicht bereit seit Suche" 0,05–0,37 s).
+ Ursache laut Messzeilen: nach jeder Dreh-Serie sucht der Sniper 1,2 s nach der letzten Raste (M3 2,5–3,1 s inkl. Bestätigung) – "Suchstarts: Drehpause 1, Ende Halt 1".
+ Das Ergebnis dieser Suche enthält nach einem Kauf NEUE Angebote (andere Kennung) -> Halt für einen NEUEN Treffer 3 s (nicht HIT_HOLD_IDLE 5 s, der nur für den
+ WEITER kaufbaren Treffer gilt) -> "Ende Halt"-Suche ~3 s später, genau dann, wenn der Spieler wieder zu drehen beginnt. Verdacht, gut gestützt (Zeitlage 4/6).
+ Vorschlag: nach einer Dreh-Serie gilt für jeden kaufbaren Treffer desselben Ziels der Halt 5 s (wie Variante C), unabhängig von neuer/alter Kennung; dazu die
+ erste Raste in der Such-Sperre sichtbar machen ("bereit in ~x s" auch nach eigener Suche, nicht nur nach Kauf).
+R16-B2 (HOCH) Nach jedem Kauf schickt Blizzards eigenes AH-Fenster 2–3 Anfragen ("andere Anfragen nach Käufen: Blizzard/fremd 2/3/3/3/2"); M6 Kauf -> Server bereit
+ 1,15–1,71 s statt ~0,6 s (888/12:47: 0,6 s ohne diese Anfragen). Dadurch scheitert die zweite Raste im 0,7–0,8-s-Takt fast immer. Ereignisse 13:58:2x: 4 Anfragen im
+ Abstand ~0,7 s nach einem Kauf.
+ Ursache (Verdacht, zu messen): Blizzards Fenster stand auf der Angebotsliste DESSELBEN Items (vom Prüfer 12:51 über "Im Auktionshaus zeigen" geöffnet) und frischt
+ diese nach jedem gewonnenen Kauf selbst auf. Das kann jedem Spieler passieren, der "Im Auktionshaus zeigen" benutzt.
+ Vorschlag: (a) Gegenmessung mit Blizzards Fenster auf der Startseite; (b) wenn belegt: bei Sniper-Modus AN Blizzards Fenster auf eine Seite ohne Auto-Auffrischen
+ stellen bzw. Hinweis "Blizzard-Angebotsliste offen – bremst den Sniper", und "Im Auktionshaus zeigen" nicht auf die Angebotsliste des Sniper-Ziels.
+OK: Gold auf den Kupfer; Countdown/Kaufweg ohne Fehler; Such-Pause beim Drehen hält (keine eigene Suche während der Rasten, "Such-Pause läuft seit …").
+NÄCHSTER SCHRITT: Gegenmessung R16-B2 (Blizzard-Fenster auf Startseite), danach dieselben 6 Versuche. Upload nicht nötig (Messzeilen schon gelesen).
