@@ -1,6 +1,6 @@
-# Stand 19.12.2026 06:43 · Version 0.65.882 veröffentlicht (H141 Serie M1–M5/Rasten ohne Kauf, H139 Messung, H143, H154; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 07:45 · Version 0.65.883 veröffentlicht (H149 weit über allen/liegen lassen, H155; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 882 zur Prüfung (881 angenommen). 883 gebaut: H149 (a) weit über allen + Verkaufschance mit Preis, (b) billiger/liegen lassen; H155 (Tests grün, voller Lauf folgt). Dann H150 (Messung nötig: Upload ohne BILD/LANGSAM), H145, H140.
+- 883 zur Prüfung (882 angenommen). 884 gebaut: H150 Schritt 1 Messung VOLLSCAN-LAST + Kopf "Scan läuft", H145 Leer-Texte, H156 (Tests grün, voller Lauf folgt). Dann H140, H146/H147/H151/H152.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
