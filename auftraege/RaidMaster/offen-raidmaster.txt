@@ -5,6 +5,13 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG PREIS-DB1 Nachbesserung (Supervisor 19.12. 09:55) – zu Bericht d7cefb046, pruefung/preisdb1-pin 4e71051a: P1–P3 ANGENOMMEN (Stufe 1, nur Schreiben).
+ Selbst nachgeprüft: d24a7344 nicht Vorfahre; Basis 48b447f5; Suite 834 passed; Gegenprobe BUDGET stunde = 600 s warten / ohne Mengen-Deckel -> 2 rot ✓.
+ KORREKTUR meiner Prüfung PIN-HORDE: fremd.py IST geändert (RaidMasterUploader/fremd.py, +23/−5, AHL-STALL1) – der Bericht 0940 war richtig, ich hatte den Pfad zentral/ geprüft. Ohne Folgen.
+ Hinweis: training.yml hat timeout-minutes 30 (nicht 10) – Budget 30/120 s passt so oder so.
+ EINSETZEN noch NICHT: erst Plan Schritt 4 (Discord: Sicherung + Wächter, preisdb_einrichten.sh, Platz auf dem Server ≥ 3 GB + Sicherung prüfen). Danach setzt der Supervisor
+ die Pins auf 4e71051a und die Variable PREISDB kommt über die Runner-Umgebung. Im ersten Lauf Speicher je Job mitschreiben (Verdacht 274 MB zusätzlich in Geschichte/Training).
+
 PRÜFUNG PREIS-DB1 Schritt 3 (Supervisor 19.12. 09:50) – zu Bericht 2026-12-19-0925, pruefung/preisdb1 5691e58f: NACHBESSERN (nicht einsetzen).
  Selbst nachgeprüft: Suite 813 passed; Gegenprobe "Zahlen gleich" aus (_vergleich) -> test_preisdb 1 rot ✓. Einhängepunkte ohne Variable PREISDB = "aus" ✓, Exception -> Job läuft weiter ✓.
  P1 (HOCH) Sperre länger als der Job: nach_lauf wartet bis SPERRE_S = 600 s, der Stundenjob ahledger.yml hat timeout-minutes 5 (hist_waechter 5, historie 25).
