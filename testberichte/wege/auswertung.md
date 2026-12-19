@@ -284,16 +284,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2882, Knoten 1159, zusammenhängende Teile 1
+- Wegstücke 2892, Knoten 1162, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
 - Gesperrte Wegstücke: 2
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 257, Knoten 863, zusammenhängende Teile 10
+- Wegstücke 258, Knoten 864, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 533 Knoten, Bereich 5–88 / 0–75
+  - Teil 1: 534 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
   - Teil 3: 82 Knoten, Bereich 68–88 / 36–50
   - Teil 4: 33 Knoten, Bereich 78–86 / 0–9
