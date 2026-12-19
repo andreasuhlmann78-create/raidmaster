@@ -16,8 +16,8 @@ H160 (MITTEL, R12-B2, 882 M2) "RASTEN OHNE KAUF" ZÄHLT NICHT ALLE: S4 (schnells
 H161 (NIEDRIG, R12) (a) Roter Text "Nicht eingestellt … (10 s)" bleibt nach Ablauf/Preisänderung stehen -> mit dem Zurücksetzen löschen. (b) Bei 23c (1c unter allen 24c)
  fehlte der Grund "tiefer als alle anderen Angebote" (bei 20/21c da). Entscheid 19.12. 07:49 "1 kupfer": schon 1c unter dem Vorschlag zählt. Belegen, welchen Wert
  V1Price hier lieferte (Vorschlag im Fenster 24c, eigene 10 Angebote zu 24c) und ob BelowAllOffers bei unit = Vorschlag − 1c auslöst; sonst so bauen.
-Upload: der Prüfer bittet den Nutzer um einen Upload (SNIPER-SERIE/-RASTEN/-KAUF 07:57–08:00, EINSTELLEN-MEHRFACH 07:55, WARNUNG-TIEF/POST-ZWEITER-KLICK 07:52–07:53,
- EIGENE-AUKTIONEN 07:56).
+UPLOAD LIEGT VOR (Supervisor 19.12. 08:15): Daten-Repo goldsentinel-daten 19.12. 08:06 (nach dem Test, /reload des Nutzers) – enthält SNIPER-SERIE (4 Serien sichtbar,
+ z. B. "Rasten 3 in 1.2 s … M2 ohne Kauf 1 (nicht bereit 1)") und WARNUNG-TIEF/POST-ZWEITER-KLICK/EINSTELLEN-MEHRFACH. H159–H161 daraus belegen.
 
 H158 (NIEDRIG, ENTSCHEID NUTZER 19.12. 07:49 "ja" zum Vorschlag Bericht 0643 H141 (e)) SNIPER-STATUSZEILE ÜBER DIE VOLLE BREITE:
  Die Statuszeile im Sniper-Reiter läuft über die volle Fensterbreite (oder die Tageszeile als eigene Zeile), damit in keiner Sprache etwas abgeschnitten wird
