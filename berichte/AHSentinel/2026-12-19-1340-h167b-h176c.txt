@@ -1,0 +1,17 @@
+AHSentinel 0.65.891 – H167 (b) Einkaufsliste frischt sich laufend auf + H176 Variante C (Halt 5 s ohne Drehen) – umgesetzt, zur Prüfung
+Zeit 13:40 (Europe/Zurich, 19.12.2026). Auf 0.65.890. Zip md5 b7022bae, 122 Dateien, addon_check OK. Nur announce/. Tests nur für Geändertes (Entscheid 13:15).
+Dateien: AHAnalyzerPro (A:NoteLive), Sniper, UI_Buy, Version, CHANGELOG.
+
+H167 (b) URSACHE BELEGT: die Liste Einkauf › Entzauber-Schnäppchen baut ihre Zeilen aus den Scan-Preisen (MV:Rows "de", A:GetCurrent). Ein Live-Preis aus Sniper/
+ Preisprüfung kam dort nicht an: A:VerifyPrice -> A:RecordPrice verwirft einen Preis ≤ 2 Min. neben dem Scan-Eintrag (Doppelte); und nichts löste ein Neuzeichnen aus.
+ Fix: A:NoteLive merkt je Item den letzten live gesehenen günstigsten Preis (aus A:VerifyPrice; false = vollständige Sniper-Suche ohne echtes Angebot, Sniper FinishSearch),
+ höchstens 400 Items; Ereignis LIVE_PRICE (gesammelt, 0,5 s). UI_Buy DESourceRows nimmt den Live-Preis, wenn er neuer ist als der Scan-Preis; false -> Zeile weg.
+ Neuzeichnen bei LIVE_PRICE, SNIPER_PURCHASE_DONE, SCAN_FINISHED, BUY_PURCHASE_RESULT – höchstens 1× je s, nur wenn die Liste sichtbar ist, Scrollposition bleibt
+ (SetData keepOffset), ab 400 Zeilen über UI:RefreshLater. Preisverlauf und Kaufweg unverändert. Grenze: ein Item, das im Scan nicht lohnte und live billig ist, kommt
+ erst mit dem nächsten Scan in die Liste (Liste baut auf den Markt-Zeilen auf).
+H176 VARIANTE C (Antwort externer Prüfer 13:40/13:45 "Waffe", Nutzer 13:35 "repo bitte nachschauen" – als Entscheid übernommen, bitte bestätigen): ohne Drehen und mit
+ WEITER kaufbarem Einzel-Treffer (Wiederholung) Halt Sn.HIT_HOLD_IDLE = 5 s statt 1,5 s; neuer Treffer 3 s und Waren 2 s unverändert; nach dem Drehen weiter 890 (1,2 s,
+ dann sofort bei "bereit"). Nachbau: 20 s ohne Raste 4 Suchen, kürzester Abstand 5,3 s (890: 11 Suchen, 1,8 s).
+TESTS: neu s891_liste_frischt_auf (über Lohnt bis -> weg, darunter -> zurück, kein Angebot -> weg, Scroll bleibt) PASS, 12 Sprachen PASS, Gegenprobe 890 FAIL 2;
+ s888_kein_suchen_bei_treffer auf Variante C umgestellt (891 PASS, 890 FAIL), 12 Sprachen PASS; s351 Grenze 7,1 s. Entzauber-Satz 74/74 PASS; s9_bait_sniper, s816,
+ s882_serie_ware, s888_halt_folgt_neuem_ergebnis, s890_such_pause_standard, s861_rasten_tempo_* (2/2/1/0 wie 890), s668_tooltip_live PASS.
