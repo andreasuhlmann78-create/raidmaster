@@ -1,0 +1,15 @@
+BEFUND (MITTEL) – AHSentinel 0.65.897 Sniper: Ziel mit mehreren Varianten zeigt je Runde nur 2–3 Varianten – Liste wechselt, "wenige Items je Bild"
+Zeit 17:26 (Europe/Zurich, 19.12.2026) – externer Prüfer. Belege: 3 Bilder des Nutzers (17:12:23, 17:20:47, 17:20:50; liegen nicht im Repo, Namen sichtbar) + Code.
+BILDER (1 Ziel aktiv, Nutzer 17:19):
+ 17:20:47 Ziel Brigadeumhang (Max 46s60): "4 Angebote | 8 passende Items" – Liste 49s, 49s, 1g, 1g (alle zu teuer).
+ 17:20:50 (3 s später): gleiche Kopfzeile, Liste 1g00s35, 1g00s35 (zu teuer), 49s, 49s jetzt "weg".
+ 17:12:23 Ziel Blaunebelschärpe: "0 Angebote", Liste leer.
+CODE (Sniper.lua 2376–2420, 2237–2253): Ziel per Name -> bis VARIANT_MAX = 8 Suchschlüssel (Stufe/Suffix); je Runde liest der Sniper nur VARIANT_PER_ROUND = 3 davon
+ (die 2 günstigsten + 1 im Wechsel, AHS-SN-RATE1 gegen Such-Grenze) und ersetzt die Liste durch die Angebote DIESER Schlüssel. Folge: bei 8 Varianten zeigt jedes Bild
+ nur 2–3 Varianten mit wenigen Angeboten, das nächste Bild andere – das ist das, was der Nutzer als "mehrere Fenster mit wenigen Items" sieht (Frage 17:16).
+VERDACHT, ZU MESSEN: (a) "weg" bei 49s nach 3 s = wirklich verkauft oder nur nicht in der neuen Runde gelesen (falsches "weg")? (b) 17:20:47 Preis "1g" gegen 17:20:50 "1g00s35"
+ = anderes Angebot oder gekürzte Anzeige?
+VORSCHLAG (zur Entscheidung durch den Nutzer – NICHT entschieden):
+ -> Liste zeigt die Angebote ALLER bekannten Varianten zusammen (letzter Stand je Variante behalten, nach Preis sortiert; je Runde weiter nur 3 Schlüssel neu lesen,
+    Such-Grenze unverändert). "weg" nur, wenn die Variante gelesen wurde und das Angebot fehlt. Kauf nur aus frisch gelesenen Angeboten (Kaufweg unverändert).
+ -> Zusammen mit Entscheid 17:18 (gleiches Item + Preis = eine Zeile mit Anzahl).
