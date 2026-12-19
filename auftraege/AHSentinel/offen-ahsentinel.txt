@@ -1,3 +1,9 @@
+RELEASE-PRÜFPUNKT R2 (HOCH, vor CurseForge, Nutzer 19.12. 16:37, 0.65.895): Kaufen › Einkauf › Rüstung mit "Entzauber-Schnäppchen: an" findet KEINE Teile mit Gewinn
+ (Suche "15500 geholt, weitere werden geladen", Liste leer). Am Morgen (0.65.884, Bild 09:30) zeigte dieselbe Ansicht viele Treffer (z. B. 7s48 -> Gewinn 1s20). Belegen:
+ echt nichts unter "Lohnt bis" (Stufe 20 %, H167/H168, Blend < 30 Messungen) ODER Fehler (Liste erst am Ende gefüllt, Filter/Wert falsch, Suche bricht ab). Diag-Zeilen der
+ Suche (Anzahl geprüft / mit Wert / unter Lohnt bis) zeigen. Gegenprobe 894 bzw. 884 mit denselben Daten. Ohne Klärung KEINE Release-Freigabe. Auch: Fortschritt anzeigen,
+ Treffer zwischendurch zeigen, Markt › Entzaubern nicht blockieren (R1).
+
 RELEASE-PRÜFPUNKT R1 (Supervisor 16:32, UMGESTUFT auf MITTEL, kein Release-Hindernis): Ursache laut Nutzer 16:32 – in Kaufen › Entzauber-Schnäppchen lief noch die eigene Liste;
  dadurch blieb Markt › Entzaubern leer ("Wird berechnet …"). Auftrag: beide Ansichten dürfen sich nicht gegenseitig blockieren – Markt zeigt die Liste trotzdem (gemeinsames Ergebnis nutzen)
  oder mindestens den Hinweis "wird gerade in Kaufen › Entzauber-Schnäppchen berechnet". Zeitlimit statt endlosem "Wird berechnet". Darf nach der Release kommen.
