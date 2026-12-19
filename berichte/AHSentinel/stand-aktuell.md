@@ -1,6 +1,6 @@
-# Stand 19.12.2026 19:35 · Version 0.65.900 veröffentlicht (Signal auch in der Kaufserie, Entscheid 19:24; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 19:52 · Version 0.65.901 veröffentlicht (Kaufserie-Zeile weg, Entscheid 19:47 Variante A; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- Nächstes: H185 (Diag nötig), Varianten-Liste 17:18/17:22 in die nächste Version. Wecker aus bis Mo 21.12. 05:05 (Nutzer). CurseForge erst nach RELEASE FREI.
+- Nächstes: H186-Trennung (eigener Schlüssel Einkauf-Stufe), H187 Stück-Filter, H188, H185-Diag-Zeile, dann Varianten-Liste. Wecker aus bis Mo 21.12. 05:05.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI-Werte speichern: entschieden NEIN (08:56).
   keine vergangenen Lücken, Sync-Bit immer gesetzt.
 - DATEN-ARCHIV1: Ablage entschieden = neues privates Archiv-Repo (läuft, Uploader 2.3.47/2.3.48 + Server-Job). W4-Plan zur Prüfung.
