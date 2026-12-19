@@ -104,10 +104,10 @@ class ImTraining(unittest.TestCase):
         self.assertTrue(self.logs[-2].startswith("Training Laufzeit (s): Verlauf-Training "))   # HINWEIS TRAIN-LAUFZEIT
         self.assertTrue(self.logs[-1].startswith("Training Speicher-Spitze (MB, bis Ende des Teils): Verlauf-Training "))   # TRAIN-SPEICHER (1)
         self.assertEqual(set(m3["speicher_mb"]), set(m3["laufzeit_s"]))
-        for teil in ("laden_geschichte", "modell3", "verlauf_tor", "klassen", "treffer", "feste_menge", "rest",
+        for teil in ("laden_geschichte", "modell3", "verlauf_tor", "klassen", "treffer", "feste_menge", "plan_c", "rest",
                      "darin feste Menge: teilen", "kandidat_wahl", "messen", "regel_e", "schwachstellen", "gesamt"):
             self.assertIn(teil, self.logs[-2])
-        self.assertEqual(set(m3["laufzeit_s"]), {"laden_geschichte", "modell3", "verlauf_tor", "klassen", "treffer", "feste_menge", "rest"})
+        self.assertEqual(set(m3["laufzeit_s"]), {"laden_geschichte", "modell3", "verlauf_tor", "klassen", "treffer", "feste_menge", "plan_c", "rest"})
 
 
 if __name__ == "__main__":

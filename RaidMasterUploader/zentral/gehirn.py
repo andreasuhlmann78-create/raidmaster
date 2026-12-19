@@ -348,6 +348,7 @@ SCHUTZ_M7 = True   # SCHUTZ-M7-1 (Supervisor 11.12.2026 18:41 auf Bericht RM 182
 #                    Gewichte ohne m7 (duenn [0,1, 0,9, 0], mittel [1, 0, 0], Warengruppen) bleiben. Das Training kann den Schutz NICHT überschreiben (er wirkt
 #                    hier beim Lesen); aufheben nur mit Code-Änderung nach Abnahme von Plan c (rollende Prüfmenge).
 PREIS_BLEIBT = [1.0, 0.0, 0.0]
+SPRUNG_BAENDER = ("<1s", "1s-1g", "1g-10g", ">10g")   # PLAN-C1: Bänder wie hist_train.gruppe / plan_c.BAENDER
 
 
 def schutz_m7(par: dict) -> int:
@@ -424,6 +425,16 @@ def training_werte(api, jetzt: float, log=print) -> tuple[dict, str]:
         von.append(f"Prognose {len(ok_pg)} Gruppe(n)")
     if not von:
         return dict(B3_START), "Startwerte (Training: " + str(d.get("grund") or "nicht übernommen")[:120] + ")"
+    pc = (m3.get("plan_c") or {}).get("frei") if m3.get("uebernommen") else None   # PLAN-C1 (c): Bänder, in denen das Training "Mischung bei Sprung" freigab
+    if SCHUTZ_M7 and par.get("w") and isinstance(pc, dict):
+        frei = {b: float(g) for b, g in pc.items() if b in SPRUNG_BAENDER and isinstance(g, (int, float)) and 0 < g <= 1}
+        if frei:
+            import copy
+            par["sprung"] = frei
+            par["sprung_w"] = {k: copy.deepcopy(par[k]) for k in ("w", "gruppen", "lagen", "klassen") if k in par}
+            log(f"Gehirn: PLAN-C1 – Mischung bei Sprung FREI (Training, auf beiden Prüfmengen besser): "
+                + ", ".join(f"{b} ab |mb/m7 − 1| > {g:.0%}" for b, g in sorted(frei.items())) + "; sonst Schutz wie bisher.")
+            von.append(f"Sprung frei ({len(frei)})")
     if SCHUTZ_M7 and par.get("w"):
         n = schutz_m7(par)
         log(f"Gehirn: SCHUTZ-M7-1 aktiv – {n} Gewicht(e) mit 7-Tage-Median auf \"Preis bleibt\" [1, 0, 0] gesetzt (Training kann das nicht überschreiben).")
@@ -455,9 +466,13 @@ def ahl_3b(t: tuple | None, unpl: set, iid: int, m24: int | None, par: dict | No
         d = (par.get("dichte") or {}).get(iid)                             # LERNSTRATEGIE A: Lage nach Stunden mit minBuyout in 24 Std.
         la = None if d is None else ("duenn" if d <= 3 else "mittel" if d <= 11 else None)
         kc = (par.get("klasse_je_item") or {}).get(iid)                    # REGEL-E-GRUPPEN: Warengruppe des Items (nur betroffene Gruppen)
-        w = ((par.get("lagen") or {}).get(la) or (par.get("klassen") or {}).get(kc) or par.get("gruppen", {}).get(hist_train.gruppe(mb, t[2]))
-             or par["w"])
+        gr = hist_train.gruppe(mb, t[2])
         m7 = par.get("m7", {}).get(iid)
+        quelle = par
+        g = (par.get("sprung") or {}).get(gr.split("|")[0])               # PLAN-C1 (c): im freien Band bei Sprung die gelernten Gewichte (ohne Schutz)
+        if g and m7 and abs(mb / m7 - 1) > g and par.get("sprung_w"):
+            quelle = par["sprung_w"]
+        w = ((quelle.get("lagen") or {}).get(la) or (quelle.get("klassen") or {}).get(kc) or (quelle.get("gruppen") or {}).get(gr) or quelle["w"])
         v = w[0] * mb + w[1] * m24 + w[2] * (m7 if m7 else m24)
     else:
         v = par["a"] * mb + (1 - par["a"]) * m24 if mb is not None else float(m24)
@@ -853,8 +868,8 @@ class Gehirn:
         if fehlt:                                                             # darf nie sein: Runde ohne Regel verloren -> rot, nichts schreiben
             self.log(f"Gehirn: Journal würde {len(fehlt)} Runde(n) ohne Regel verlieren – nichts geschrieben.")
             return "journal_verlust"
-        self.log(f"Gehirn: Journal {len(runden)} Runde(n) (vorher {len(vorher)}, aus Sicherung +{aus_sicherung}, "
-                 f"nach Regel > {JOURNAL_HALTE // TAG} Tage −{len(weg)})" + (", Einzeldatei in Runden-Dateien geteilt" if alt_datei else "") + ".")
+        self.log(f"Gehirn: Journal {len(runden)} Runde(n) (vorher {len(vorher)}, aus Sicherung +{aus_sicherung}, "   # G-5: Summe geht auf
+                 f"diese Runde +{1 if stand in neue_blobs else 0}, nach Regel > {JOURNAL_HALTE // TAG} Tage −{len(weg)})" + (", Einzeldatei in Runden-Dateien geteilt" if alt_datei else "") + ".")
         an, modus, grund = entscheid(p)                                       # GEHIRN-BESSER1: immer an, Prüfstein meldet nur
         if alt_meta.get("an") is False:
             self.log(f"Gehirn: Schalter wieder EIN (Entscheid Nutzer 05.12. 17:34: nie mehr automatisch aus) – {grund}.")

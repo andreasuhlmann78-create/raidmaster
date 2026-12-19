@@ -33,14 +33,16 @@ KLASSE_KLEIN = 10_000                                               # REGEL-E-GR
 H = 3600
 
 
-def teile(faelle: list[tuple], pm: dict = PRUEFMENGE) -> tuple[list, list, list]:
-    """(lern, wahl, pruef) nach A."""
+def teile(faelle: list[tuple], pm: dict = PRUEFMENGE, rf: tuple | None = None) -> tuple[list, list, list]:
+    """(lern, wahl, pruef) nach A. rf = (von, bis) der rollenden Prüfmenge (PLAN-C1 a): auch in sie reichende Fälle werden nie gelernt/gewählt."""
     von, bis = pm["von"], pm["bis"]
     lern, wahl, pruef = [], [], []
     for f in faelle:
         if von <= f[0] < bis:
             if f[6]:
                 pruef.append(f)
+        elif rf and not (f[0] + 25 * H < rf[0] or f[0] > rf[1] + H):
+            continue
         elif f[0] + 25 * H < von or f[0] > bis + H:
             (wahl if f[1] % WAHL_TEIL == 0 else lern).append(f)
     return lern, wahl, pruef
@@ -229,11 +231,12 @@ def schwach_zeile(zeilen: list[dict]) -> str:
                         + (f", eigene {z['eigene_w']} -> {pz(z['eigene_median'])} %" if z.get("eigene_w") else "") for z in zeilen) + ".")
 
 
-def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: list | None = None, pm: dict = PRUEFMENGE) -> dict:
+def lauf(faelle: list, alt_fest: dict | None, kl: dict | None = None, allianz: list | None = None, pm: dict = PRUEFMENGE,
+         rf: tuple | None = None) -> dict:
     """Ein Training auf der festen Menge. alt_fest = "fest" aus dem letzten training.json (Einstellung im Betrieb, zuletzt gute)."""
     alt_fest = alt_fest or {}
     t_teilen = time.monotonic()
-    lern, wahl, pruef = teile(faelle, pm)
+    lern, wahl, pruef = teile(faelle, pm, rf)
     out = {"version": pm["version"], "von": pm["von"], "bis": pm["bis"], "lern": len(lern), "wahl": len(wahl), "pruef": len(pruef)}
     gleiche_menge = alt_fest.get("version") == pm["version"]
     betrieb = alt_fest.get("betrieb") if gleiche_menge and alt_fest.get("betrieb") else dict(START)

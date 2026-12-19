@@ -41,7 +41,7 @@ class Gedaechtnis(unittest.TestCase):
         for k in range(5):                                                   # alle 30 Std. eine Runde, zuletzt 120 Std. nach der ersten
             self.assertEqual(self.schritt(t + k * 30 * H), "gerechnet")
         self.assertEqual(self.runden(), [t + k * 30 * H for k in range(5)])  # bisher: Runde t nach 84 Std. weg
-        self.assertIn("Gehirn: Journal 5 Runde(n) (vorher 4, aus Sicherung +0, nach Regel > 14 Tage −0).", self.out)
+        self.assertIn("Gehirn: Journal 5 Runde(n) (vorher 4, aus Sicherung +0, diese Runde +1, nach Regel > 14 Tage −0).", self.out)
 
     def test_kuerzung_nur_nach_regel(self):
         t = T0 - T0 % H
@@ -49,7 +49,7 @@ class Gedaechtnis(unittest.TestCase):
         self.schritt(t + 30 * H)
         self.assertEqual(self.schritt(t + 14 * TAG + 2 * H), "gerechnet")     # Runde t ist älter als 14 Tage, t + 30 Std. nicht
         self.assertEqual(self.runden(), [t + 30 * H, t + 14 * TAG + 2 * H])
-        self.assertIn("Gehirn: Journal 2 Runde(n) (vorher 2, aus Sicherung +0, nach Regel > 14 Tage −1).", self.out)
+        self.assertIn("Gehirn: Journal 2 Runde(n) (vorher 2, aus Sicherung +0, diese Runde +1, nach Regel > 14 Tage −1).", self.out)
 
     def test_unlesbar_rot_und_nichts_geschrieben(self):
         t = T0 - T0 % H
