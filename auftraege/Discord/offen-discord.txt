@@ -1,4 +1,4 @@
-PRÜFUNG SUPERVISOR 19.12. 08:37 – Bot 1.5.219 (FOREVER-ORDNER1 Teil 2, Bericht 2026-12-19-0828): ANGENOMMEN, auf main übernommen (cherry-pick -x 2c7ef5067).
+PRÜFUNG SUPERVISOR 19.12. 08:31 – Bot 1.5.219 (FOREVER-ORDNER1 Teil 2, Bericht 2026-12-19-0828): ANGENOMMEN, auf main übernommen (cherry-pick -x 2c7ef5067).
  Bot-Tests auf main 626 bestanden, 1 übersprungen (chmod als root nicht prüfbar, begründet). Gegenprobe Dateirechte 644 statt 640 -> rot ✓.
  Gelesen: ziel_ordner (fehlt/nicht beschreibbar -> Rückfall data/ + Meldung, Entwarnung) ✓; Bot legt den Ordner nicht selbst an ✓; Dateien 640 vor dem Umbenennen ✓;
  Übernahme der alten Kennzahlen (nur Namensmuster, dann alt gelöscht) ✓; ID-Liste und Verzug bleiben in data/ ✓; 30 Tage/2 GB für den benutzten Ordner ✓.
