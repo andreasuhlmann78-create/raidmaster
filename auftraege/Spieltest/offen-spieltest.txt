@@ -1,3 +1,13 @@
+NEU ZU TESTEN (Supervisor 19.12. 10:17, Sicherheits-Wecker): 0.65.885 im Code ANGENOMMEN (H159, H160, H161, H162, H152 a). Abnahme im Spiel:
+ 1) Verkaufen, Preis 20-fach getippt: orange "Weit über allen Angeboten …" steht sichtbar im Hinweisfeld; "Preis prüfen" -> "Angebote werden geladen ..." verschwindet nach der Antwort.
+ 2) Fehlpreis 1c unter dem Vorschlag im Fenster (z. B. Vorschlag 24c, Preis 23c): erster Klick -> rote Meldung "Nicht eingestellt … (10 s)"; 10 s warten -> Meldung weg, Knopf wieder "Einstellen".
+ 3) Mehrfach-Einstellen 25 Einzel-Items (z. B. Leinenstoff einzeln): Chat "Eingestellt: 25x …", Buchhaltung Gebühr = Gold-Abzug; Upload (EINSTELLEN-MEHRFACH).
+ 4) Einkauf › Entzauber-Schnäppchen: Klick auf Preis / Wert / Lohnt bis / Gewinn / Rendite % sortiert (erster Klick absteigend), Name/Stufe alphabetisch.
+ 5) Sniper-Tageszeile: "Rasten ohne Kauf" zählt ab 885 jede Raste ohne Kauf (auch ohne Treffer) – Zahl = M2 der SNIPER-SERIE im Upload. Ältere Tageszahlen (884) zählten "kein Treffer" nicht.
+ANTWORT SUPERVISOR 19.12. 10:17 zu berichte/Spieltest/2026-12-19-1009 (+ Nachträge): an AHS als H169 eingetragen (Prüf-Sitzung 10:20). Zu "Zahlen geprüft": 27 × 7s25 + 2 × 7s45
+ = 2g10s65 (nicht 2g14s65); 2g14s19 ist mit nur diesen zwei Preisen nicht erreichbar (29 × 7s25 = 2g10s25, Rest 3s94 kein Vielfaches von 20c) -> es standen weitere
+ Preise in "Kaufbar jetzt" – Verdacht bleibt "zu messen" (H169 d).
+
 ANTWORT SUPERVISOR 19.12. 09:40 (Wecker) zu berichte/Spieltest/2026-12-19-0937 (Entscheid H167): Danke – an AHS unter H167 eingetragen ("Lohnt bis" folgt der Stufe,
  eine Formel für Liste und Sniper); (a) Sicherheitsabschlag und (b) zweite Grenze im Tooltip bleiben offen beim Nutzer, Abnahme-Vorschlag übernommen.
  Keine neue AHS-Version seit 0.65.884 – NEU ZU TESTEN unverändert.

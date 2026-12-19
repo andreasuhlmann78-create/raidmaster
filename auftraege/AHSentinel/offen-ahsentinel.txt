@@ -1,3 +1,34 @@
+PRÜFUNG 0.65.885 (Supervisor 19.12. 10:17, Sicherheits-Wecker) – H159, H160, H161 (a)(b), H162 (a)(b) und H152 (a) im Code ANGENOMMEN; H152 (b) Auswertung zur Kenntnis.
+ Kein neuer Befund.
+ Zip md5 bc8fc675 ✓ (= Bericht 0954), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, keine Warnung. Datei-Abgleich (884 aus der Git-Geschichte / 885 je eigener
+ Ordner, diff -rq): genau die Dateien des Berichts (UI_Buy, UI_Sell, Seller, Sniper, AHAnalyzerPro, toc, Locale + 9 Locale-Dateien, CHANGELOG EN/DE) ✓.
+ Buy.lua, Books.lua, Watcher.lua byte-gleich ✓. Sniper.lua: einzige Änderung NOBUY_SKIP (nur "gesendet"/"bestätigt") + Tooltip-Text -> nur Zähler, Kaufweg und Sn:PriceOK
+ unberührt ✓ (H160: "Rasten ohne Kauf" = M2 der SNIPER-SERIE, jetzt auch "kein Treffer").
+ Seller.lua Zeile für Zeile: H161 (b) Se:BelowAllOffers(itemID, unit, v1Only) – Grenze = Se:Suggest (Vorschlag im Fenster), ohne Vorschlag V1Price; Aufruf aus SuggestRaw
+  mit v1Only = true -> kein Kreis Suggest -> SuggestRaw2 -> SuggestRaw -> BelowAllOffers ✓; Suggest ruft Ln:ExplorePrice (setzt nur explorePending, zählt nicht hoch,
+  Option Standard aus) ✓. Folge nach Entscheid 07:49 "1 kupfer" gewollt: liegt der Vorschlag über dem günstigsten fremden Angebot (eigener Mindestpreis/Händlerpreis),
+  braucht schon "1c unter dem günstigsten" zwei Klicks – Text "tiefer als alle anderen Angebote" stimmt dann wörtlich ✓.
+  H162 (a) Wächter: Mehrfach -> lastT (sonst time) + EXT_WAIT_S 3 + 10 s, dann FinishMultiPost bzw. ohne entstandene löschen; Einzel unverändert 10 s ✓. FinishMultiPost
+  setzt pendingPost als ERSTES auf nil -> auch bei Fehler im pcall keine Dauerschleife (Zeitlimit hält) ✓; spätere fin-Zeitgeber prüfen Se.pendingPost == p -> nie doppelt
+  gebucht ✓. (b) PostFailed: Mehrfach mit created > 0 -> FinishMultiPost vor der Fehlermeldung ✓. Gebühr = Gold-Differenz (p.money − GetMoney), Plausibilitätsgrenze
+  unverändert ✓. Nachgerechnet: 25 × 0,55 s = 13,75 s > alter Wächter 10 s -> ab ~18 Auktionen (18 × 0,55 = 9,9 s) abgebrochen = Ursache ✓.
+ UI_Sell: "Weit über allen"/"Viel zu teuer" Rang 1 (WARN_LINES 2, die grauen Rang-2-Zeilen verdrängen sie nicht mehr) ✓; "Angebote werden geladen ..." nur gelöscht, wenn
+  genau dieser Text steht und der Preis frisch ist ✓; H161 (a) armedMsg nur gelöscht, wenn genau dieser Text noch steht ✓.
+ UI_Buy H152 (a): sortValue je Spalte, Schlüssel = Spalten der deTable (name, band, price, worth, value, gain, gainPct) ✓, je Spalte ein Typ (Text bzw. Zahl) ✓.
+ Locales: 1 Schlüssel in allen 10 Dateien ersetzt, übersetzt (fr geprüft) ✓. CHANGELOG EN/DE und Announce ohne Nummern/Namen, klar ✓.
+ Tests laut Bericht: 4 neue Szenarien 885 PASS mit Gegenprobe 884 FAIL, 12 Sprachen; voller Lauf 1185/5 (die 4 bekannten + s884_vollscan_last, Testmuster, einzeln PASS).
+ Abnahme im Spiel: auftraege/Spieltest/offen-spieltest.txt (NEU ZU TESTEN 10:17).
+ Hinweis H169 (Runde 13, Upload 884): in 884 zählte "Rasten ohne Kauf" "kein Treffer" NICHT -> die 1508 sind Rasten mit Treffer/Kauf ohne Kauf-Schritt (passt zu H169:
+  "nicht bereit"). Ab 885 zählt die Zeile alle Rasten ohne Kauf – Vergleich alter/neuer Tageszahlen nur mit dieser Einschränkung.
+
+ANTWORT SUPERVISOR 19.12. 10:17 (Sicherheits-Wecker, doppelt geprüft) zu PLAN H167 + H168 (Bericht 0955), FRAGE 1 und FRAGE 2 – nach TEMPO 09:56 keine Plan-Runde mehr:
+ FREIGABE SUPERVISOR 10:17: FRAGE 2 wie vorgeschlagen – eine gesetzte Stufe deBuyRoi bleibt als neue Option "Mindestrendite Entzaubern" (Wahl des Spielers), sonst Standard
+  "alles anzeigen"; Markt › Entzaubern eigene Option, Standard 20 % (Entscheide 08:54/08:59/09:37).
+ FREIGABE SUPERVISOR 10:17: FRAGE 1 Teil "Abschlag" – RK6 Halte-Risiko (DEHoldFactor < 1 bei fallendem Trend) wird die VIERTE Option, Standard AUS (Entscheid 09:43
+  "ich will keinen abschlag", gleiche Regel wie 09:46). Migration auf AUS, CHANGELOG nennt es.
+ WARTET AUF NUTZER: FRAGE 1 Teil "Spitze" – MK:HoldFactor gibt bei Trend "spitze" 0 zurück -> heute KEIN "Lohnt bis" (Kaufsperre bei Preisspitze), das ist kein Abschlag,
+  sondern eine Sperre (Gold-Sicherheit). Bis zum Entscheid bleibt sie wie heute (auch bei Option AUS); im Bericht als offen nennen.
+
 PRÜFUNG 0.65.884 (Supervisor 19.12. 09:16, Sicherheits-Wecker) – H150 Schritt 1 (Messung VOLLSCAN-LAST) + R11-B1, H145 (a)(b)(c)(G4) und H156 im Code ANGENOMMEN;
  H140 Ursache (nur Auswertung, Vorschlag Kaufweg wartet auf Entscheid) zur Kenntnis. Befund H164 NIEDRIG (Anzeige/Messung).
  Zip md5 0860d343 ✓ (= Bericht 0847), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, keine Warnung. Shared-Dateien byte-gleich mit shared/ (MarktTabellen mit
