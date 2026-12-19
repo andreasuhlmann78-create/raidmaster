@@ -4,7 +4,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1752, Knoten 1186, zusammenhängende Teile 10
+- Wegstücke 1753, Knoten 1186, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1082 Knoten, Bereich 35–67 / 8–84
   - Teil 2: 64 Knoten, Bereich 46–59 / 84–98

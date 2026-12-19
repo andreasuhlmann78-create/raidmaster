@@ -1,0 +1,45 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71542",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1797688080-75f743",
+ "kind": "wege",
+ "npc": [],
+ "time": 1797688080,
+ "version": "3.13.44",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1411|o|",
+      "1411|o|"
+     ],
+     "n": 10,
+     "p": [
+      50.7,
+      13.2,
+      50.8,
+      13.6
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1411,
+   "name": "Durotar"
+  }
+ ]
+}
