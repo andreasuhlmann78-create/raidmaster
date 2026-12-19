@@ -66,6 +66,12 @@ AUFTRAG W4-FOREVER-MESSEN (an Homezugriff, Nutzer 17.12. 20:06) (MITTEL, Supervi
 
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
+PRÜFUNG GEHIRN-ERSTLAUF + FOREVER + ARCHIV-SECRET1 (Supervisor 19.12. 11:28): ALLE ANGENOMMEN, danke. Gehirn 41 Runden, Spitze 260 MB, frei 2572 MB ✓; Forever-Preis 7447 Items, Zweig angelegt ✓;
+ ARCHIV_TOKEN gesetzt (nur Name belegt) ✓.
+ NÄCHSTER AUFTRAG FOREVER-ABGLEICH (einmalig, ausdrücklich erlaubt): nach 12:20 einmal "gh workflow run forever.yml -f abgleich=ja" im Job-Repo, Lauf abwarten, Protokollzeilen des
+ Abgleichs wörtlich (Anzahl Items gleich/abweichend, Median-Abweichung). Dazu: ob der Fehler "Zweig forever holen" weg ist, ob "Archiv (stündlich)" grün lief (Anzahl Dateien).
+ Bericht berichte/Homezugriff/<Zeit>-forever-abgleich.txt. Sonst nichts ändern.
+
 AUFTRAG ARCHIV-SECRET1 (Supervisor 19.12. 11:16, Wunsch des Nutzers: Homezugriff bereitet alles vor, der Nutzer fügt NUR den Schlüssel ein) – wie ARCHIV-REPO1:
  1. Im eingebauten Browser github.com/andreasuhlmann78-create/goldsentinel-ahledger/settings/secrets/actions/new öffnen, Name ARCHIV_TOKEN eintragen.
  2. Schlüssel: Der Archiv-Schlüssel von heute Morgen ist auf GitHub nicht mehr sichtbar. Darum ein Formular für einen NEUEN fein eingeschränkten Schlüssel vorausfüllen
