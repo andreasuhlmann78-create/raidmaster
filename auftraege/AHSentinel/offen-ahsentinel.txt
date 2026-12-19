@@ -1,3 +1,10 @@
+H163 (NIEDRIG, ENTSCHEID NUTZER 19.12. 08:54 – Frage 18.12. 08:42 (1)) RENDITE-KNOPF AUS EINKAUF › ENTZAUBER-SCHNÄPPCHEN IN DIE EINSTELLUNGEN:
+ Nutzer: "ja per default auf 20% wenns das gibt..sonst die tiefste stuffe". Der Knopf "Rendite ab x %" (UI_Buy 502/577, p.deRoiBtn) verschwindet aus Einkauf › Entzauber-
+ Schnäppchen (wirkt dort seit 877 nicht mehr) und kommt als Einstellung in die Optionen (Bereich Kaufen bzw. Entzaubern, gleiche Stufen ROI_STEPS 20/30/50/100, Tooltip:
+ wirkt auf "Lohnt bis" in Markt, Tooltip, Flippen und Wächter). Standardwert 20 % (= kleinste Stufe, DEBuy 29). Eine schon gewählte Stufe des Spielers bleibt
+ (Migration nur, wenn nichts gesetzt ist). Locales EN/DE. Test mit Gegenprobe 883: Knopf weg aus der Liste, Option da, Standard 20, gesetzte Stufe bleibt.
+ Frage 18.12. 08:42 (1) damit erledigt.
+
 PRÜFUNG 0.65.883 (Supervisor 19.12. 08:18, Sicherheits-Wecker) – H149 (a)(b) und H155 (a)(b)(c) im Code ANGENOMMEN; Abnahme H149 (a) im Spiel offen (H159). Befund H162 MITTEL.
  Zip md5 70ba9f7b ✓ (= Bericht 0745), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
  Datei-Abgleich (882/883 je eigener Ordner, diff -rq): genau die Dateien des Berichts (Seller, Today, UI_Sell, UI_Auctions, Locale + 9 Locale-Dateien, AHAnalyzerPro, toc,
@@ -399,7 +406,7 @@ FREIGABE SUPERVISOR 18.12. 08:42 (Frage Bericht 0830 Punkt 3, doppelt geprüft: 
  Bis dahin für AHS: H137 kann mit H131 oder der nächsten Version mitgehen; sonst Wecker weiter, Upload/Nutzer abwarten (H130 Rest, H122 (c), H126 (b)).
 
 WARTET AUF NUTZER (Supervisor 18.12. 08:42) – zu H106/877, nicht eilig, am Abend fragen:
- (1) Rendite-Knopf ("Rendite ab x %") bleibt in Einkauf › Entzauber-Schnäppchen sichtbar, gilt dort aber nicht mehr (nur für "Lohnt bis" in Markt/Tooltip/Flippen und den
+ (1) [ENTSCHIEDEN 19.12. 08:54 -> H163] Rendite-Knopf ("Rendite ab x %") bleibt in Einkauf › Entzauber-Schnäppchen sichtbar, gilt dort aber nicht mehr (nur für "Lohnt bis" in Markt/Tooltip/Flippen und den
      Wächter). Soll er dort auch weg (verschoben z. B. nach Einstellungen)? (2) Die Liste nimmt jetzt jedes Teil mit 1c Gewinn ohne Mengen-Abschlag (viele Käufe
      drücken den Materialpreis) – so gewollt? Verdacht, zu messen: Erlös der nächsten Entzauber-Runde gegen "erwartet".
 

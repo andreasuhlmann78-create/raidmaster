@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 08:54 AHS: Rendite-Knopf aus Einkauf › Entzauber-Schnäppchen in die Einstellungen, "per default auf 20% wenns das gibt..sonst die tiefste stuffe" (20 % ist die kleinste Stufe). -> H163.
 - 08:47 (über Spieltest) Nachschlagewerk WoW-API: Name des Werkzeugs/Pakets und Download-Befehle dürfen im öffentlichen Repo nicht vorkommen; öffentlich nur "Nachschlagewerk WoW-API". Bereinigt (Supervisor 08:55); Git-Geschichte unverändert (Umschreiben nur mit OK).
 - 08:33 AHledger: weiter alle Märkte sammeln (Allianz + drei übrige EU-Horde), "wir knüpfen nahtlos an die AHL-Daten an, damit wir ein vollständiges Bild haben"; die eigene Forever-Tabelle setzt später lückenlos an diese Reihen an. -> MARKT-HORDE-EU1 angenommen, PIN-HORDE.
 - 08:25 Forever-Preistabelle: Zugriff des Jobs über einen "Eigenen Ordner" (/var/lib/gs-forever, nur Kennzahlen, Gruppe gsrunner) statt Rechte im Bot-Ordner. -> FOREVER-ORDNER1.
