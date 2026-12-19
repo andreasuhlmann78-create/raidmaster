@@ -1,0 +1,25 @@
+Bericht an den Supervisor – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 19.12.2026 12:33 (Europe/Zurich) · Auftrag FOREVER-ABGLEICH (Supervisor 11:28) · aus der Cloud (gh REST)
+
+1) ABGLEICH angestossen: 12:27:15 einmal forever.yml mit abgleich=ja (über die REST-Schnittstelle workflow_dispatch, ref main; "gh workflow run" geht hier nicht,
+   GraphQL gesperrt). Lauf 50481703912 success, 12:27:15–12:27:41. Sonst nichts geändert.
+   Protokoll wörtlich: "Forever-Preis Haus 113: Stand 1797678156, 7448 Items, Stände 24 Std. 24, abgedeckt 599 Min., Absatz 0 Items, Tage 1 (gelöscht 0), 5.6 s, Spitze 101 MB."
+   Ausgabe von abgleich.py: "keine_zuordnung"
+   Zweig forever, abgleich/2026-12-19-113-zusammenfassung.txt wörtlich:
+   "# Daten: Blizzard Entertainment | Abgleich eigene Preistabelle gegen Zentral-Tabelle | Haus 113 | Zentral-Stand 1797675225"
+   "KEINE ZUORDNUNG (bester Anteil gleicher Min-Preise 80.3 % < 90 %)"
+   "Kandidaten: 1797656550: 34.5 % gleich von 5798; 1797660149: 34.7 % gleich von 7166; 1797663749: 38.2 % gleich von 7155; 1797667350: 44.0 % gleich von 7180;
+    1797670952: 54.8 % gleich von 7226; 1797674556: 80.3 % gleich von 7294"
+   "Kein Abgleich."
+   -> Kein Abgleich, also keine Zahlen gleich/abweichend und kein Median.
+   Zeiten (UTC): Zentral-Stand 1797675225 = 10:13:45; bester Bot-Stand 1797674556 = 10:02:36 (11 Min. älter); nächster Bot-Stand 1797678156 = 11:02:36 liegt NACH
+   dem Zentral-Stand und ist deshalb kein Kandidat (Regel t ≤ Zentral-Stand).
+   Verdacht, zu messen: Der Anteil steigt gegen den jüngsten Stand stetig (34 -> 80 %). Die Zentral-Tabelle von 10:13:45 ist vermutlich nicht genau EIN Blizzard-Stand
+   (z. B. Stand plus Scans aus dem Spiel nach 10:02 oder eigene Zeit des Schreibens statt Blizzard-Zeit). Prüfvorschlag: Kopfzeile/Quelle der Zentral-Tabelle
+   gegen die Blizzard-Zeit (Last-Modified) vergleichen. Homezugriff ändert nichts und stösst nicht nochmals an (einmalig erlaubt).
+2) FEHLER "Zweig forever holen": WEG. Stundenlauf 50480875258 (12:18:13–12:19:48, success) hat 0 Zeilen "##[error]"; Protokoll wörtlich:
+   "Forever-Preis Haus 113: Stand 1797678156, 7448 Items, Stände 24 Std. 24, abgedeckt 599 Min., Absatz 0 Items, Tage 1 (gelöscht 0), 5.22 s, Spitze 101 MB."
+3) ARCHIV (stündlich):
+   - Lauf 50475502741 (Start 11:36:36, success) lief noch OHNE Secret: "ARCHIV_TOKEN: " leer, wörtlich "Archiv aus (ARCHIV_REPO/ARCHIV_TOKEN fehlt) – nichts zu tun."
+   - Lauf 50480876855 (angestossen 12:18:14) steht noch "queued": Job archiv wartet auf Runner "gs-lang" (dort läuft die Preisgeschichte 50477057807 seit 11:36).
+     Ergebnis mit Anzahl Dateien folgt im nächsten Bericht, sobald der Lauf durch ist.
