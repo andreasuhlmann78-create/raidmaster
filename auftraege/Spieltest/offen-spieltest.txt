@@ -5,6 +5,13 @@ NEU ZU TESTEN (Supervisor 19.12. 16:15, Sicherheits-Wecker): 0.65.895 im Code AN
  4) Ware als Treffer: nächste Suche ~3 s nach der vorigen; Raste kurz vor der neuen Antwort -> kauft oder "veraltet"? (H183 b, melden mit Zeit seit Suche).
  5) "Server noch nicht bereit": nächste Suche nach ~1,2 s (vorher 3 s); "nur Knopf" mit gehaltenem Treffer: Suche höchstens alle 5 s, Klick nicht in der eigenen Suche.
 
+AUFTRAG RELEASE-TEST 0.65.897 (HÖCHSTE, Nutzer 17:04: "97 ist drin" – Release erst nach diesem Test). Nur das Nötige (Tempo):
+ 1. Optionen: "Mindestrendite Entzaubern" steht nach dem Update auf "alles anzeigen" (Migration H183), alle Abschläge aus, Risiko normal.
+ 2. Einkauf › Entzauber-Schnäppchen (eine Kategorie): Liste zeigt Teile mit kleinem Gewinn (auch +1c…), Lohnt bis = Wert; 2 Zeilen nachrechnen.
+ 3. Sniper: ein Ziel, 3 Rasten im 1,2-s-Takt, Käufe zählen, Gold auf den Kupfer; Countdown "bereit in ~x s" sichtbar.
+ 4. Verkaufen: 1 Teil einstellen (kleiner Preis), Gebühr = Gold. Buchhaltung › Verlauf zeigt den Kauf.
+ 5. Fehler/Lua-Fehler: keine. Ergebnis kurz: berichte/Spieltest/<Zeit>-release-test-897.txt mit "BESTANDEN" oder Befunden (HOCH zuerst).
+
 NEU ZU TESTEN (Supervisor 19.12. 15:20, Sicherheits-Wecker): 0.65.894 im Code ANGENOMMEN (H179 Ø-Spalte, H180). Laut Nutzer 15:13 ist die neue Version im Spiel installiert. Abnahme (nur Geändertes):
  1) Entzauber-Item mit 1–29 eigenen Entzauberungen ohne Buff: Material-Tabelle Kopf "Ø (noch n/30)", Spalte Ø "Anteil % × Menge"; je Material Anteil × Menge × Preis,
     Summe = "Materialien …" der Rechenzeile (auf ±1c Rundung der Anzeige). Ersetzt den Hinweis "Bekannt (H179)" im Eintrag 14:16 – das ist jetzt behoben.
