@@ -989,6 +989,8 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print) -> str
         log(f"Historie: Markt {markt} (unser Markt ist fertig).")
     erg = Historie(api, get or http_get_hist, zentral.uploader_version(), sleep=sleep, clock=clock, log=log,
                    schluessel_wert=key, markt=markt, voll=True, nachziehen=nachziehen).lauf()
+    import preisdb                                                         # PREIS-DB1 Stufe 1: gesicherte Blöcke dieses Markts nachtragen; stoppt nie
+    preisdb.nach_lauf(api, env, log=log, kennungen=(markt,), quellen=("hist",), clock=clock)
     if erg == "fertig":                                                    # Befund HIST-KETTE-MARKTWECHSEL: "fertig" nur, wenn KEIN Markt mehr offen ist
         naechster, _ = waehle_markt(api, rng, clock(), log)
         if naechster is None:
