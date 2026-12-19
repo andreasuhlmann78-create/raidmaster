@@ -1,3 +1,9 @@
+NEU ZU TESTEN (Supervisor 19.12. 15:20, Sicherheits-Wecker): 0.65.894 im Code ANGENOMMEN (H179 Ø-Spalte, H180). Laut Nutzer 15:13 ist die neue Version im Spiel installiert. Abnahme (nur Geändertes):
+ 1) Entzauber-Item mit 1–29 eigenen Entzauberungen ohne Buff: Material-Tabelle Kopf "Ø (noch n/30)", Spalte Ø "Anteil % × Menge"; je Material Anteil × Menge × Preis,
+    Summe = "Materialien …" der Rechenzeile (auf ±1c Rundung der Anzeige). Ersetzt den Hinweis "Bekannt (H179)" im Eintrag 14:16 – das ist jetzt behoben.
+ 2) Material, das nur bei dir fiel, nicht in der Tabelle (falls je gesehen): melden (H182 b).
+ 3) Erste Anmeldung mit 894: CHANGELOG-Hinweis "Kaufgrenze: Risiko prüfen" sichtbar.
+
 NEU ZU TESTEN (Supervisor 19.12. 14:16, Sicherheits-Wecker): 0.65.892 im Code ANGENOMMEN (H168 b/d/e/f, H177). Abnahme im Spiel (nur Geändertes):
  1) Entzauber-Item einer Stufe mit 1–29 eigenen Entzauberungen ohne Buff: Tooltip-Kopf "Wert rechnet mit: Tabelle + n eigene Messungen (Gewicht x %)", Kurzform "(T+n)";
     mit Shift: Zeilen × Preis = Kopfwert (auf den Kupfer).
