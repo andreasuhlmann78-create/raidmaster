@@ -1,3 +1,11 @@
+PRÜFUNG 0.65.889–0.65.891 (Supervisor 19.12. 13:53, auf Wunsch des Nutzers sofort, Diff 888 -> 891) – ANGENOMMEN (Code), kein HOCH-Befund.
+ Geprüft: Sniper.lua (136 Zeilen): TURN_HOLD_S 1,2 (H176), HIT_HOLD_IDLE 5 (Variante C, Entscheid 13:46), Sn:HoldOthers/ThrottleNote/ReadyEvent/ReadyExpected (Vorwert 0,66 s,
+ Median aus höchstens 20 eigenen Messungen), "Server bereit in ~x s". Kaufweg unverändert: alle Aufrufe Sn:PriceOK (1370, 4454, 4520, 5299) bleiben, nur ein Kommentar fiel weg.
+ MarketCore: H175 Risiko-Wahl = EIN Schalter ("Kaufgrenze: Risiko", Standard normal = 0 -> kein Abschlag, vorsichtig −10 %) – passt zu 09:46 (Standard ohne Abschlag).
+ Buy.lua: nur NoteQuery-Quelle. addon_check 891: FEHLER 0.
+ NIEDRIG H177: Wer deRiskOn bisher an hatte und "vorsichtig" gewählt, behält nach der Migration −10 % – im CHANGELOG nennen (Spieler-Notiz), sonst nichts.
+ Spieltest: NEU ZU TESTEN 891 – Abnahme H176 C wie Prüfer 13:40 (6× Treffer da, 3–5 s warten, 3 Rasten im 0,7-s-Takt; erste Raste "nicht bereit" ≤ 1 von 6), Gold auf den Kupfer.
+
 PRÜFUNG 0.65.888 (Supervisor 19.12. 13:17, Sicherheits-Wecker) – H169 (a)(c)(d), H170, H171, H172 (a)(b)(c), H173 und eigene Befunde E1/E2 im Code ANGENOMMEN;
  H169 (a) wird durch den Entscheid 13:09 ersetzt -> neuer Auftrag H176 HOCH (unten). Kein weiterer Befund.
  Zip md5 be2958af ✓ (= Bericht 1238), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK. Datei-Abgleich 887/888 je eigener Ordner (diff -rq): genau die Dateien des
