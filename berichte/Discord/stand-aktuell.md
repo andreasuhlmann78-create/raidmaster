@@ -1,10 +1,10 @@
 # Stand Discord-Sitzung
 
-## Stand 19.12.2026 08:32 · Bot 1.5.219 auf main (FOREVER-ORDNER1 angenommen) · Server 58 GB
+## Stand 19.12.2026 08:53 · Bot 1.5.219 auf main (FOREVER-ORDNER1 angenommen) · Server 58 GB
 
 ## Gerade in Arbeit
-- FOREVER-ORDNER1 Bot-Teil: angenommen, auf main (1.5.219). Bis Homezugriff /var/lib/gs-forever anlegt: Rückfall data/ + 1 Meldung (erwartet).
-  Danach: Übernahme der Dateien + Entwarnung; Supervisor setzt FOREVER_DATEN + Workflow.
+- FOREVER-ORDNER1: Bot 1.5.219 auf main; /var/lib/gs-forever angelegt (Homezugriff 19.12. 07:50 UTC, 2750 raidmaster:gsrunner, Probe ok).
+  Bot setzt 640 selbst (chmod, unabhängig von der umask). Offen: nach dem ersten Lauf stat einer echten Bot-Datei + gsrunner liest (Homezugriff).
 - FOREVER-PREIS1 Teil A + Bedingung 9 + VERZUG1: angenommen, auf main (1.5.218). Schnittstelle A->B = Bot-Format; RaidMaster stellt B um.
 - FOREVER-STUENDLICH (1.5.214) läuft auf dem Server, VERSION 1.5.216 (Homezugriff 18.12. 22:07 UTC). Noch nicht angesehen:
   Protokoll "Forever-AH", Dateigrösse je Stand, Ordnergrösse. Befehle im Bericht 2026-12-18-2313 Punkt 4.
