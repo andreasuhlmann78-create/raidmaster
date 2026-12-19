@@ -1,0 +1,67 @@
+Bericht RaidMaster-Sitzung · 19.12.2026 10:30 · AUFTRAG ARCHIV-UPLOADER1 – PLAN zur Prüfung, NICHTS gebaut (dient AHS DATEN-ARCHIV1, Plan AHS 2026-12-16-0514)
+Ablage: neues PRIVATES Repo (Entscheid 18.12. 04:28; Name laut ARCHIV-REPO1 voraussichtlich goldsentinel-archiv). Nichts davon ins öffentliche Repo.
+
+0) MESSUNG (lokal, grösste Forever-AHSentinel.lua aus dem privaten Daten-Repo, 42,3 MB Text; nur Zahlen)
+- Heute: ledger.entries 5000, books.log 14'333, deLog 2000 (Spannen im Text 1,4 / 2,25 / 0,15 MB = 3,8 MB von 42,3 MB). Ein Feld "n" (feste Kennung, AHS-Plan 4a)
+  gibt es noch nicht -> Schlüssel ohne n (unten), mit n sobald AHS es liefert.
+- Ganze Datei mit dem vorhandenen Lua-Leser (svfilter._Reader): 9,6 s CPU, Spitze 675 MB -> zu schwer für jeden Upload auf dem PC.
+  Prototyp "Sprung": die drei Schlüssel auf Ebene 1 von AHSentinelDB per re (nur Zeichenketten/Klammern/Kommentare) finden, NUR diese drei Teile mit dem
+  vorhandenen Leser lesen: 0,93 s + 0,80 s CPU, Spitze 265 MB (davon der Text selbst). Gleiche Einträge wie das volle Lesen (5000/14'333/2000).
+- Archiv-Format (nur Zahlen/Kürzel, ";"-getrennt, je Tag eine Datei, gzip): books 43 B/Eintrag roh, ~3,0 kB gzip je Tag; ledger 38 B, ~0,9 kB/Tag;
+  deLog 19 B, ~0,8 kB/Tag. Hochrechnung je Konto und Jahr: Dateien ~1,7 MB; Git-Verlauf bei höchstens 1 Archiv-Lauf je Stunde und Konto (heutige Tagesdatei
+  neu geschrieben, ~5 kB) ~45 MB/Jahr. 3 Konten: < 150 MB/Jahr. (Schätzung; nach dem ersten Monat nachmessen.)
+
+1) WAS UND WANN
+- Quelle: die AHSentinel.lua, die der Uploader ohnehin liest (alle Spiele mit AHSentinel, je Konto). Nur ledger.entries, books.log, deLog (AHS-Plan 2).
+  Sniper/Verkaufs-Ergebnisse: stehen laut AHS-Plan schon in books/ledger – kein eigenes Archiv (takt/bargains = Kennzahlen).
+- Wann: nach einem erfolgreichen Daten-Upload, wenn sich die Datei geändert hat UND der letzte Archiv-Lauf dieses Kontos ≥ 60 Min. her ist; dazu einmal beim Start.
+  Läuft im Hintergrund wie der Daten-Upload, ein Fehler stoppt nichts (eine Meldung je Stunde höchstens).
+- Damit nichts verloren geht, bevor das Addon kappt: ledger ~135/Tag bei Kappung 5000 = ~37 Tage Vorlauf; books bis 20'000 ~30 Tage -> stündlich reicht weit.
+
+2) OHNE NAMEN – WHITELIST statt Blacklist
+- Je Liste eine feste Liste erlaubter Felder; alles andere entfällt (zählt nur als "Felder verworfen: n" im Protokoll, ohne Namen/Inhalt). So kann ein neues
+  Textfeld im Addon nie unbemerkt Namen ins Archiv tragen.
+  ledger: t kind itemID qty amount auctions hours src predH predP (+ cut refund inv approx dev old* wenn vorhanden – nur Zahlen/kurze Kürzel).
+  books:  t k a id q cost gross rev fee free st bt tm tmx ti sk hb src + ch als Kürzel.  deLog: t itemID b bk loot.
+- Entfällt immer: ledger.player (andere Spieler), ledger.name (Item-Name; itemID reicht), jeder Text ausser den erlaubten Kürzel-Feldern.
+- books.ch (eigene Figur "Name-Realm") -> Kürzel sha256(Konto-Kennung + "|" + ch)[:8] (wie konto-xxxxxxxx; gleiche Figur = gleiches Kürzel).
+- Werte: Zahl oder Kürzel ^[a-z0-9_]{1,12}$ – sonst leer und gezählt. Test: Datei mit Namen in jedem Feld -> im Archiv kein einziger Name (Gegenprobe).
+
+3) OHNE DOPPELTE, NIE LÖSCHEN (Schlüssel wie AHS-Plan 2)
+- books: k|a|t|id|q (ohne a: k|t|id|q|rev); Zustandswechsel (st p->c, tm gesetzt) = selber Schlüssel -> letzter Stand gilt.
+- ledger: kind|t|itemID|qty|amount, gleiche Werte in derselben Sekunde -> laufende Nummer in Reihenfolge der Datei.
+- deLog: t|itemID|b. Sobald AHS "n" liefert: Schlüssel = n (ältere Einträge ohne n behalten ihren Schlüssel; Test beide Formen).
+- Mischen: Tagesdatei aus dem Archiv lesen + neue Zeilen -> Vereinigung (gleicher Schlüssel: neuerer Stand); Kappung im Addon löscht im Archiv NIE.
+  Ergebnis sortiert nach Schlüssel -> gleiche Eingabe = gleiche Bytes (kein leerer Commit, "nichts Neues").
+
+4) ABLAGE IM ARCHIV-REPO
+- Pfad: <spiel>/<konto-xxxxxxxx>/<liste>/<JJJJ-MM>/<JJJJ-MM-TT>.csv.gz (Tag aus t, UTC). Kopfzeile GSARCHIV1|<liste>|<felder>|<zeilen>.
+- Ein Commit je Lauf mit NUR den geänderten Tagesdateien (Baum auf dem letzten Stand, MIT Vorgänger – nie ersetzen, Verlauf bleibt).
+- Zwei Rechner, dasselbe Konto: Setzen des Zweigs scheitert (nicht vorspulbar) -> neu lesen, neu mischen (Vereinigung ist reihenfolge-unabhängig), höchstens 3
+  Versuche, dann nächster Lauf. Keine Sperre ohne Zeitlimit.
+- archiv/index.json je Konto/Liste: Zahl Einträge je Tag (für den Supervisor-Vergleich mit der Datei; nur Zahlen).
+
+5) SCHLÜSSEL (wo der Uploader ihn liest)
+- Eigene Datei archiv_config.json neben dem Uploader {"repo": "<owner>/<name>", "token": "…"} – wie daten_config.json; uploader_config.json bleibt unberührt.
+- Neues Archiv-einrichten.bat (wie Daten-Repo-einrichten.bat / Schluessel-tauschen.bat ab 2.3.45): fragt Repo und Schlüssel verdeckt ab, prüft VOR dem
+  Speichern: Repo erreichbar, privat (sonst Abbruch), Schreiben erlaubt (Probe-Blob), Ablaufdatum aus dem GitHub-Kopf -> erst dann schreiben. Derselbe Ablauf
+  zum Tauschen eines alten Schlüssels. Der Nutzer fügt ihn selbst ein; keine Sitzung sieht ihn.
+- Ohne archiv_config.json: still überspringen, EIN Hinweis je Start ("Archiv aus – Archiv-einrichten.bat"). Kaputte Datei: ein Hinweis, Upload läuft weiter.
+- Ablauf-Warnung 30/7 Tage wie beim Daten-Schlüssel (2.3.45).
+- Für ARCHIV-REPO1 (Homezugriff): Stelle = archiv_config.json über Archiv-einrichten.bat; Schlüssel fein eingeschränkt nur auf das Archiv-Repo, Contents R/W.
+
+6) TEMPO / SPEICHER AUF DEM PC
+- Lesen per Sprung (0): ~1,7 s CPU, ~265 MB Spitze je Konto-Datei; Mischen + Schreiben: nur heutige/geänderte Tagesdateien (wenige kB) -> wenige Sekunden Netz.
+- Höchstens 1× je Stunde und Konto; im Hintergrund-Takt des Uploaders, nie während das Spiel die Datei schreibt (gleiche Ruhe-Regel wie der Daten-Upload).
+
+7) TESTS + GEGENPROBEN (beim Bau)
+- Sprung-Leser = volles Lesen (gleiche Einträge) auf erfundenen Dateien mit Kommentaren, langen Zeichenketten, Escapes, "}" in Zeichenketten; unsicher -> Abbruch.
+- Namen: kein Name/Text ausser Kürzeln im Archiv; Gegenprobe Whitelist aus -> rot.
+- Doppelte: zweimal derselbe Upload -> kein neuer Commit; Zustandswechsel ersetzt; Kappung im Addon -> Archiv behält.
+- Zwei Rechner gleichzeitig -> Vereinigung, nichts verloren. Ohne Schlüssel -> still + 1 Hinweis. Öffentliches Repo als Ziel -> Abbruch (Privat-Prüfung).
+- Version: Uploader 2.3.47 (Zip neu, Bot-Tests grün), LIESMICH/README_EN-Absatz.
+
+FRAGEN
+- An Supervisor: Tagesdateien statt Monatsdatei (AHS-Plan nannte Monat) – wegen Git-Verlauf (Monatsdatei je Lauf neu ≈ 100 kB statt 5 kB). Einverstanden?
+- An Supervisor/AHS: Whitelist-Felder oben vollständig? Fehlt ein Feld, geht es (ohne Inhalt) nur als Zählung verloren.
+Hinweis an Supervisor (nicht mein Projekt): Bericht berichte/AHSentinel/2026-12-16-0514-daten-archiv1-plan.txt, Zeile 2, nennt einen Rechnernamen.

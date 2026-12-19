@@ -1,17 +1,17 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 19.12.2026 09:45 · Uploader 2.3.46 · main 8ccb8935
+## Stand 19.12.2026 10:07 · Uploader 2.3.46 · main 8ccb8935
 - Job-Repo-Pins: ahledger/historie/hist_waechter 48b447f5 (PIN-HORDE, 19.12.; Rückwege d77e7444/e9ab457d/5288585c), waechter_training a2a2b3fd, training 7de47e97.
 - Zur Abnahme:
   * gehirn-speicher 6462200f (HÖCHSTE STUFE);
   * teilscan a26dacc4;
   * allianz-tabellen 5b03ee66;
-  * prognose3 3e48f758; preisdb1-pin 4e71051a (PREIS-DB1 nachgebessert P1–P3, auf 48b447f5);
+  * prognose3 3e48f758; preisdb1-pin 4e71051a (angenommen, Einsatz nach Discord Schritt 4); Plan ARCHIV-UPLOADER1;
     bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
+  * 19.12. 1030: ARCHIV-UPLOADER1 Plan (archiv_config.json, Archiv-einrichten.bat, Tagesdateien, Whitelist);
   * 19.12. 0945: PREIS-DB1 Nachbesserung P1–P3 (Budget je Aufrufer), Korrektur fremd.py;
   * 19.12. 0940: PIN-HORDE – Pin-Stand 48b447f5 (d77e7444 + MARKT-HORDE-EU1), Vorschlag für 3 Workflows;
-  * 19.12. 0925: PREIS-DB1 Schritt 3 (pruefung/preisdb1 5691e58f), Messung echte Daten;
 
 ## Übergabe an den Nachfolger am PC
 - Gerade in Arbeit: nichts halb. Alles ist gepusht (main + Prüfzweige).
@@ -38,7 +38,7 @@
 2. teilscan a26dacc4 nach Abnahme; ahl-vorrang nur, wenn wieder "wartet" ohne abruf_von.
 3. WAECHTER-A1 bauen nach Abnahme des Plans (Bericht 2026-12-17-0914): Regel E-A, Gold-Limit 2'000/5'000/10'000 g, rollende Prüfmenge.
 4. MARKT-HORDE-EU1 angenommen (main dddd3502); nach Pin 48b447f5: Platz (c) und Tempo (d) nach dem ersten vollen Tag messen, Bericht.
-4b. ARCHIV-UPLOADER1 (HOCH): zuerst PLAN als Bericht (Archiv-Repo, Schlüssel, Namen entfernen, nur neue Einträge).
+4b. ARCHIV-UPLOADER1: Plan 1030 zur Prüfung; nach Freigabe Bau als Uploader 2.3.47 (Prüfzweig archiv-uploader1).
 5. Plan c) Gehirn (Bericht 2026-12-15-0437) nur nach Entscheid.
 6. PREIS-DB1: Schritt 3 zur Prüfung; dann Discord Schritt 4, erste Übernahme auf dem Server (5).
 
