@@ -1,0 +1,31 @@
+Bericht an Supervisor und RaidMaster/Discord – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 19.12.2026 08:26 (Europe/Zurich) · Messung 19.12.2026 07:21:08 UTC über den PC des Nutzers (nur lesen, nichts geändert)
+Aufträge: FOREVER-RUNNER (Supervisor 19.12. 08:12) + Rest FOREVER-LAUF-KONTROLLE (Ordner je Tag zählen).
+
+STAND: VERSION 1.5.218 · raidmaster active.
+
+1) RUNNER
+   gs-runner-stunde.service: active, User=gsrunner, Group=gsrunner, WorkingDirectory=/home/gsrunner/stunde, Listener PID 343045.
+   gs-runner-lang.service:   active, User=gsrunner, Group=gsrunner, WorkingDirectory=/home/gsrunner/lang (lief gerade einen Job: Runner.Worker).
+   gs-runner-aufraeumen / gs-sicherung: inactive (Timer-Dienste, wie vorgesehen).
+   gsrunner: uid=997, gid=987, Gruppen NUR gsrunner (nicht in raidmaster).
+
+2) RECHTE AUF DEN DATEN-PFAD
+   /opt                  drwxr-xr-x root:root
+   /opt/raidmaster       drwxr-x--- raidmaster:raidmaster   (750: "andere" dürfen nicht hinein)
+   /opt/raidmaster/data  … nicht anzeigbar ohne sudo (Permission denied für ubuntu) – Rechte darunter NICHT gemessen (Messlücke, nächster Lauf mit sudo namei -l)
+   Lesetest als gsrunner (sudo -u gsrunner test): forever_ah -r NEIN, -x NEIN, eine Datei aus 2026-12-18 lesen NEIN.
+   ERGEBNIS: Der Runner "stunde" kann /opt/raidmaster/data/forever_ah HEUTE NICHT lesen. Ursache belegt: /opt/raidmaster 750 und gsrunner nicht in Gruppe raidmaster.
+   Pfad für FOREVER_DATEN wäre /opt/raidmaster/data/forever_ah – funktioniert erst nach einer Rechte-Änderung (braucht OK des Nutzers).
+   Möglichkeiten (zur Entscheidung, nichts gemacht):
+     a) gsrunner in Gruppe raidmaster – NICHT empfohlen: öffnet ggf. alles Gruppen-Lesbare unter /opt/raidmaster (auch Einstellungsdateien; Rechte dort ungemessen).
+     b) ACL nur für den Weg: setfacl u:gsrunner:--x auf /opt/raidmaster und /data, u:gsrunner:r-x (rekursiv + default) auf forever_ah – eng, aber Durchgang durch /opt/raidmaster.
+     c) Bot legt die Daten (oder eine Kopie) in einen eigenen Ordner ausserhalb, z. B. /var/lib/gs-forever (Eigentümer raidmaster, Gruppe gsrunner, 750/640) – sauberste Trennung.
+   Empfehlung Homezugriff: c), sonst b). Entscheid beim Nutzer/Supervisor.
+
+3) TAGESZÄHLUNG forever_ah (Ordner = UTC-Tag; Dateien <Zeit>-<Haus>-a|w.csv.gz)
+   2026-12-18: 456 Dateien, 9'840 KB, Stände je Stunde (UTC): 04–21 und 23 je 24 Dateien (12 Häuser × 2) -> 19 Stände; 22 UTC FEHLT (Blizzard-Ausfall, belegt).
+     Beginn 04 UTC = Start der Abrufe. 456 = 19 × 24 ✓. Je Stand ~518 KB.
+   2026-12-19 (bis 07:21 UTC): 192 Dateien, 5'900 KB, Stunden 00–07 je 24 -> 8 Stände, keiner fehlt. 192 = 8 × 24 ✓. Je Stand ~738 KB.
+   Hinweis: "verschiedene Stand-Zeitstempel" 118 bzw. 48 = Sekunden-Abweichungen zwischen den Häusern eines Standes, keine zusätzlichen Stände.
+   Platz: 24 Stände/Tag × 0.52–0.74 MB = ca. 12–18 MB pro Tag (statt vermutet 47 MB). Ausfälle bisher: 1 von 27 Stunden.
