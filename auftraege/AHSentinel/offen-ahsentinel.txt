@@ -1,7 +1,7 @@
 H184 (HOCH, GOLD, RELEASE-HINDERNIS – Bild des Nutzers 19.12. 17:11, 0.65.897, Einkauf › Entzauber-Schnäppchen › Rüstung): "Lohnt bis" und "Wert" kommen aus VERSCHIEDENEN Quellen:
  - "Wickeltücher der F…" (Stufe 56-80): Wert 2g08s01, Lohnt bis 2g15s79 (= Bandwert der Stufe) -> Lohnt bis LIEGT ÜBER dem Wert; Gewinn +4s03 rechnet mit 2g08s01.
    Folge: Sniper-Max/Kauf bis 2g15s79 möglich, obwohl das Teil nur 2g08s01 wert ist -> Verlust bis 7s78 je Stück.
- - "Stirnband des Nac…" (41-45): Wert 46s65, Lohnt bis 46s44 (21c tiefer) – ebenfalls nicht gleich (H183: Lohnt bis = Wert).
+ - "Stirnband" 46s65/46s44 (Bild 17:10) – im Bild 17:11 zeigen alle 41-45-Zeilen Wert = Lohnt bis = 46s65 und der Tooltip rechnet richtig (49s10 − 2s45 = 46s65 ÷ 1,0) -> vermutlich Zwischenstand beim Laden, nur beobachten. Der Fall Wickeltücher (Lohnt bis ÜBER Wert) bleibt HOCH.
  Auftrag: EINE Quelle – Lohnt bis = genau der angezeigte Wert (Item-Wert, gleiche Funktion wie Spalte "Wert" und Tooltip); nie Bandwert, wenn ein Item-Wert da ist.
  Test mit Gegenprobe 897: Item-Wert ≠ Bandwert -> Lohnt bis = Item-Wert in Liste, Tooltip, Sniper-Max. Erst danach neue RELEASE FREI.
 
