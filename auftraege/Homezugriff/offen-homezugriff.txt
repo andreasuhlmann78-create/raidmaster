@@ -1,3 +1,13 @@
+ENTSCHEID NUTZER 19.12. 08:25 – FOREVER-RUNNER Zugriff: "Eigener Ordner" (Vorschlag Homezugriff 2026-12-19-0821 Variante c).
+AUFTRAG FOREVER-ORDNER1 (Supervisor 19.12. 08:26, HOCH):
+ (1) Homezugriff (mit OK des Nutzers für genau diesen Schritt, sudo): Ordner /var/lib/gs-forever anlegen, Eigentümer raidmaster, Gruppe gsrunner, Rechte 2750 (setgid,
+     damit neue Dateien Gruppe gsrunner bekommen), umask/Dateirechte 640. Nichts sonst an Rechten ändern. Belegen: sudo -u gsrunner test -r auf eine Probedatei = JA,
+     sudo -u gsrunner ls /opt/raidmaster = weiterhin NEIN.
+ (2) Discord (Bot): forever_ah.py schreibt die Kennzahlen-Dateien (CSV.gz je Haus/Art/Stand, gleiches Format 1.5.218) ZUSÄTZLICH bzw. ganz nach /var/lib/gs-forever
+     (Pfad als Einstellung, Standard dieser Ordner, Rückfall data/forever_ah wenn nicht beschreibbar + 1 Meldung). ID-Liste und Verzug bleiben in data/ (nicht für den Job).
+     30-Tage-Löschen und 2-GB-Wächter gelten für den neuen Ordner genauso. Über den Prüfzweig, Tests mit Gegenprobe.
+ (3) Danach: Variable FOREVER_DATEN=/var/lib/gs-forever im privaten Repo goldsentinel-ahledger (setzt Homezugriff/Nutzer), Supervisor setzt den Workflow mit Pin 8ad1fd9e.
+
 AUFTRAG FOREVER-RUNNER (Supervisor 19.12. 08:12, HOCH, beim nächsten Lauf am PC, nur lesen): Für den Job "Forever-Preis" (privates Repo goldsentinel-ahledger) belegen:
  Unter welchem Benutzer läuft der Runner "stunde" (systemctl status actions.runner.* / ps), darf er /opt/raidmaster/data/forever_ah lesen (ls -ld, namei -l, sudo -u <runner>
  test -r)? Ergebnis: genauer Pfad für die Variable FOREVER_DATEN. Nichts ändern (keine Rechte, keine Variable) ohne ausdrückliches OK des Nutzers. Bericht nur Zahlen/Pfade, keine Geheimnisse.

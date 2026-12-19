@@ -1,3 +1,13 @@
+ENTSCHEID NUTZER 19.12. 08:25 – FOREVER-RUNNER Zugriff: "Eigener Ordner" (Vorschlag Homezugriff 2026-12-19-0821 Variante c).
+AUFTRAG FOREVER-ORDNER1 (Supervisor 19.12. 08:26, HOCH):
+ (1) Homezugriff (mit OK des Nutzers für genau diesen Schritt, sudo): Ordner /var/lib/gs-forever anlegen, Eigentümer raidmaster, Gruppe gsrunner, Rechte 2750 (setgid,
+     damit neue Dateien Gruppe gsrunner bekommen), umask/Dateirechte 640. Nichts sonst an Rechten ändern. Belegen: sudo -u gsrunner test -r auf eine Probedatei = JA,
+     sudo -u gsrunner ls /opt/raidmaster = weiterhin NEIN.
+ (2) Discord (Bot): forever_ah.py schreibt die Kennzahlen-Dateien (CSV.gz je Haus/Art/Stand, gleiches Format 1.5.218) ZUSÄTZLICH bzw. ganz nach /var/lib/gs-forever
+     (Pfad als Einstellung, Standard dieser Ordner, Rückfall data/forever_ah wenn nicht beschreibbar + 1 Meldung). ID-Liste und Verzug bleiben in data/ (nicht für den Job).
+     30-Tage-Löschen und 2-GB-Wächter gelten für den neuen Ordner genauso. Über den Prüfzweig, Tests mit Gegenprobe.
+ (3) Danach: Variable FOREVER_DATEN=/var/lib/gs-forever im privaten Repo goldsentinel-ahledger (setzt Homezugriff/Nutzer), Supervisor setzt den Workflow mit Pin 8ad1fd9e.
+
 PRÜFUNG SUPERVISOR 19.12. 01:50 – Bot 1.5.217 + 1.5.218 (Prüfzweig pruefung/forever-preis1-a, Bericht 2026-12-19-0125): ANGENOMMEN, auf main übernommen
  (cherry-pick -x 9b0729a06 7cd4bdcb7). Bot-Tests auf main danach 624 bestanden. Forever-Tests 33 bestanden; Gegenprobe Klassengrenze ">=" statt ">" -> 2 rot ✓.
  Geprüft: neue Spalten hinten (alte 5 unverändert), Klassen-Untergrenzen 0/1800/7200/43200 s mit strikt ">" gegen den echten Abstand, Kopf vorstand=/abstand_s=/zaehlt=,
