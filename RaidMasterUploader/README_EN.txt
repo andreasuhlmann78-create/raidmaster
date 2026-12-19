@@ -38,6 +38,10 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    replaced after the new one has been checked (access, private, write) – otherwise nothing changes.
    From 2.3.46 the uploader also reads the new AHledger table format (two more fields per line since 14 Dec 2026) and shares it
    as before; a fetch that fails is noted with its reason in the data repo (never content or keys).
+   From 2.3.47 the uploader can keep the AHSentinel records (ledger, sales and disenchant logs) permanently in a SEPARATE PRIVATE archive
+   repo, so nothing is lost when the addon trims old entries. Optional: run Archiv-einrichten.bat once (asks for repo and key, checks access,
+   private and write, only then saves archiv_config.json; the same file later replaces the key). The archive gets numbers and short codes
+   only – no player, character or item names. At most once per hour and account, in the background; the data upload is never held up.
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 

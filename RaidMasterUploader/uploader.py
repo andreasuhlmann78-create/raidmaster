@@ -75,8 +75,12 @@ import addons  # noqa: E402  (UP-AUTO1: neue Addon-Versionen selbst installieren
 import selfupdate  # noqa: E402  (UP-UPD1: Uploader-Update nur nach Rückfrage "j", ab 2.3.24)
 import einstellungen  # noqa: E402  (UP-CFG1: Einstellungsdateien aus dem Download-Ordner, nur nach "j", ab 2.3.27)
 import fremd  # noqa: E402  (UP-FREMD1: Marktpreise von AHledger für AHSentinel, ab 2.3.31; ohne Ablaufdatum ab 2.3.32)
+try:                     # ARCHIV-UPLOADER1 (2.3.47): fehlt archiv.py/svfilter.py (halbes Update), läuft der Uploader ohne Archiv weiter
+    import archiv  # noqa: E402
+except Exception:  # noqa: BLE001
+    archiv = None
 
-VERSION = "2.3.46"
+VERSION = "2.3.47"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400
@@ -1207,6 +1211,16 @@ def check_downgrade(st: dict, version: str = None, notify=None) -> bool:
     return False
 
 
+def make_archiv(path: str, syncer=None) -> "archiv.Archiv | None":
+    """ARCHIV-UPLOADER1 (2.3.47): Buchungen aus AHSentinel.lua ins private Archiv-Repo – eigener Faden, nie den Daten-Upload aufhalten."""
+    if archiv is None:
+        log("Archiv: archiv.py fehlt im Uploader-Ordner – Archiv aus (Uploader neu entpacken).")
+        return None
+    roots = dict(syncer.roots) if syncer is not None else (
+        sync.find_roots() or {"wow/" + os.path.basename(sync.account_dir(path)): sync.account_dir(path)})
+    return archiv.Archiv(HERE, roots, log)
+
+
 def make_daten(st: dict, path: str, syncer=None) -> "daten.Daten | None":
     """Lieferung an das private Daten-Repo nur, wenn daten_config.json da ist (Daten-Repo-einrichten.bat)."""
     conf, problem = daten.read_config(HERE)
@@ -1274,6 +1288,15 @@ def main():
         return
     if "--daten-einrichten" in sys.argv:
         daten.setup_interactive(HERE)
+        input("Enter zum Beenden ...")
+        return
+    if "--archiv-einrichten" in sys.argv:             # ARCHIV-UPLOADER1 (2.3.47): Archiv-einrichten.bat (einrichten oder Schlüssel tauschen)
+        if sys.platform == "win32":
+            daten.ensure_certifi(print, background=False)
+        if archiv is None:
+            print("archiv.py fehlt im Uploader-Ordner – Uploader neu entpacken.")
+        else:
+            archiv.einrichten(HERE)
         input("Enter zum Beenden ...")
         return
     if "--schluessel-tauschen" in sys.argv:          # UPLOADER-SCHLÜSSEL (2.3.45): Schluessel-tauschen.bat
@@ -1373,6 +1396,11 @@ def main():
             log(f"Abgleich: {e}")
         log("Abgleich läuft automatisch: nach dem Beenden von WoW hoch, neuer Stand vom anderen Rechner sofort.")
     deliverer = make_daten(reporter.st, path, syncer)
+    try:
+        archiver = make_archiv(path, syncer)
+    except Exception as e:  # noqa: BLE001 – ARCHIV-UPLOADER1: das Archiv stoppt nie den Uploader
+        archiver = None
+        log(f"Archiv: nicht gestartet ({type(e).__name__}).")
     if deliverer is not None:
         deliverer.ablauf_pruefen(time.time())        # UPLOADER-SCHLÜSSEL (2.3.45): Warnung 30/7 Tage vor Ablauf schon beim Start (gemerkter Tag)
     # UP-UPD1: diese Version meldet "läuft" (nach einem Update wartet die alte darauf), danach Rückfrage bei neuer Version
@@ -1521,6 +1549,12 @@ def main():
                     daten_text, daten_last = line, time.time()
             except Exception as e:  # noqa: BLE001
                 log(f"Prüfung: {e}")
+        # ARCHIV-UPLOADER1 (2.3.47): NACH dem Daten-Upload; startet höchstens einen Hintergrund-Lauf und kehrt sofort zurück
+        if archiver is not None:
+            try:
+                archiver.tick()
+            except Exception as e:  # noqa: BLE001
+                log(f"Archiv: {e}")
         # UP-UPD1: Rückfrage "j/n" bei neuer Version; nach erfolgreichem Update beendet sich dieser Prozess
         try:
             if updater.tick():
