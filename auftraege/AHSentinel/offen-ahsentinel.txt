@@ -1,3 +1,6 @@
+ENTSCHEID NUTZER 19.12. 14:25: "es gibt ab jetzt nur Wartezeiten, wenn wirklich nötig" – (1) du wartest nie auf Prüfung/Antwort, sondern arbeitest am nächsten Punkt;
+ (2) im Addon jede Pause, Sperre oder Verzögerung nur mit belegtem Grund (Server-Sperre, Gold-Sicherheit) – bei der nächsten Arbeit alle festen Wartezeiten im Sniper/Kaufweg auflisten und begründen oder entfernen.
+
 PRÜFUNG 0.65.892–0.65.893 (Supervisor 19.12. 14:24, Diff 891 -> 893) – ANGENOMMEN (Code), kein Befund.
  H178 a: HIT_HOLD_IDLE gilt jetzt auch für neue Treffer nach einer Dreh-Serie (Sniper.lua, nur bei rt ≤ letzte Raste) ✓; H178 b: Vorwert READY_PRIOR 1,2 s ✓.
  H168 b: D.BAND_MIN 30, D:BlendYield = Tabelle + eigene Messungen gewichtet n/30, Tooltip-Zeile "Tabelle + n eigene Messungen (Gewicht x %)" ✓ (Entscheid 09:43).
