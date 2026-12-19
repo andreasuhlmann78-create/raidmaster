@@ -88,7 +88,8 @@ Neue gemeinsame Datei: Liste `SHARED` (Regel `exact` oder `version`).
 Jedes Addon kopiert `shared/GoldSentinelTest.lua` unverändert (Regel `exact`, in der `.toc` direkt nach
 `GoldSentinelGame.lua`). Damit schreiben die Testroutinen im Spiel ihre Ergebnisse und die abgefangenen Lua-Fehler in
 die SavedVariables. Der RaidMasterUploader schickt sie an Discord #testberichte, der Workflow `testberichte.yml` holt
-sie nach `testberichte/` (Skript `addon-check/testberichte.py`, Tests `addon-check/test_testberichte.py`).
+sie nach `testberichte/` (Skript `addon-check/testberichte.py`, Tests `addon-check/test_testberichte.py`). Ab dem Umzug liegt `testberichte/` im
+privaten Betriebs-Repo; der Workflow setzt dafür `BETRIEB_DIR` (Pfad des Checkouts), ohne Variable gilt wie bisher dieses Repo.
 Fehlt die Datei in einem Addon, meldet die Prüfung eine Warnung. Ändern nur hier, mit höherer `VERSION`, danach
 `python3 -I shared/tests/test_goldsentineltest.py`.
 

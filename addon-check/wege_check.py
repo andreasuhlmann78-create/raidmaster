@@ -9,12 +9,15 @@ Koordinaten sind Prozent der Zonenkarte (0–100). Läuft mit: python3 -I addon-
 """
 import json
 import math
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEGE = ROOT / "testberichte" / "wege"
+# SICHER-UMZUG1 (U2): wie testberichte.py – BETRIEB_DIR = Checkout des privaten Betriebs-Repos, sonst raidmaster (Rückfall).
+DATEN_ROOT = Path(os.environ["BETRIEB_DIR"]).resolve() if os.environ.get("BETRIEB_DIR") else ROOT
+WEGE = DATEN_ROOT / "testberichte" / "wege"
 
 JUMP = 4.0        # Sprung zwischen zwei Punkten eines Wegstücks in Kartenprozent -> Ausreisser
 SNAP = 0.6        # Punkte näher als das gelten als derselbe Knoten (Kartenprozent)
@@ -47,6 +50,14 @@ def dist(a, b):
 
 def key(pt):
     return (round(pt[0] / SNAP), round(pt[1] / SNAP))
+
+
+def _rel(p: Path) -> str:
+    """Pfad für die Ausgabe – relativ zum Daten-Ort (Betriebs-Repo oder raidmaster), nie ein Fehler, wenn er ausserhalb liegt."""
+    try:
+        return p.resolve().relative_to(DATEN_ROOT).as_posix()
+    except ValueError:
+        return p.name
 
 
 def analyse(exports):
@@ -168,7 +179,7 @@ def main():
     rep, npc = analyse(load())
     p = write(rep, npc)
     issues = sum(len(r["outliers"]) + len(r["conflicts"]) + (len(r["parts"]) > 1) for r in rep.values())
-    print(f"Wegdaten: {len(rep)} Zonen, {issues} Auffälligkeiten -> {p.relative_to(ROOT)}")
+    print(f"Wegdaten: {len(rep)} Zonen, {issues} Auffälligkeiten -> {_rel(p)}")
     return 0
 
 

@@ -63,7 +63,7 @@ SHARED = {
     "GoldSentinelSync.lua": "exact",
     "GoldSentinelMarkt.lua": "exact",
     "GoldSentinelCmdHint.lua": "exact",
-    "GoldSentinelTakt.lua": "exact",            # Takt für Arbeit in Portionen (Nutzer 17.11. 20:42), shared/wissen/leistung.md
+    "GoldSentinelTakt.lua": "exact",            # Takt für Arbeit in Portionen (Nutzer 17.11. 20:42), Wissen "leistung" (privates Betriebs-Repo)
     "GoldSentinelDev.lua": "version",
     "GoldSentinelPruefliste.lua": "version",     # Prüfliste im Spiel (Nutzer 16.11. 06:47), shared/pruefliste/README.md
 }
@@ -177,7 +177,7 @@ def secret_name_uses(code):
     return sorted(hits)
 
 
-# Addon-Kommunikation (shared/wissen/kommunikation-forever.md): Addon-Nachrichten über eigene Chat-Kanäle kommen in
+# Addon-Kommunikation (Wissen "kommunikation-forever", privates Betriebs-Repo): Addon-Nachrichten über eigene Chat-Kanäle kommen in
 # WoW Forever nicht an; eigene Kanäle belegen knappe Kanalplätze (max. 10). Nur WARNUNG, bis alle umgestellt haben.
 ADDON_SEND = re.compile(r"\bSendAddonMessage(?:Logged)?\b")
 CHANNEL_LIT = re.compile(r"[\"']CHANNEL[\"']")
