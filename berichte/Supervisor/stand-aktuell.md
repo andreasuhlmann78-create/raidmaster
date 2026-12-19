@@ -1,25 +1,26 @@
-# Stand Supervisor – 15.12.2026 19:44 · AHSentinel 0.65.743 geprüft (CurseForge 0.65.717)
+# Stand Supervisor – 19.12.2026 11:10 · AHSentinel 0.65.885 (CurseForge 0.65.717)
+
+## Abnahme-Liste (E-Regel 19.12. 11:08 – bei jeder Wache abgleichen)
+- RaidMaster PIN-GEHIRN (HÖCHSTE): Pin-Stand = 48b447f5 + GEHIRN-GEDAECHTNIS1 + GEHIRN-SPEICHER1 – beauftragt 11:05; danach Pin setzen und Speicher-Zeile prüfen.
+- RaidMaster teilscan a26dacc4 (Bericht 2026-12-12-0819) – ohne PRÜFUNG-Eintrag -> als Nächstes prüfen.
+- RaidMaster prognose3 3e48f758 (Bericht 2026-12-06-0737) – ohne PRÜFUNG-Eintrag -> prüfen oder begründet zurückstellen.
+- RaidMaster ARCHIV-ZENTRAL1 – beauftragt 11:00. PREIS-DB1 4e71051a angenommen, Einsatz nach Discord Schritt 4 und nach PIN-GEHIRN.
+- AHS 886 ff.: prüfen die Wecker :07/:37 (vorher grep "PRÜFUNG 0.65.x", nichts doppelt).
 
 ## Gerade in Arbeit
-- 19:43 Wecker: 0.65.743 (H41 Sniper-Zähler/Chat) angenommen, kein Befund; Spieltest 743 eingetragen.
-- 19:19 Sicherheits-Wecker: 0.65.741 (H40) und 0.65.742 (H47) angenommen, kein Befund; Spieltest 741–742 eingetragen.
-- Spieltest Runde 4 + eigene Tests des Nutzers ausgewertet; Aufträge H40–H51 an AHS.
+- Forever-Preis: Ablauf mit Pin 8ad1fd9e, Anstoss stündlich mit dem Stundenjob; Homezugriff prüft den ersten Lauf.
+- Archiv: Uploader 2.3.47 auf main, erster Lauf belegt (73 Tagesdateien, keine Namen).
 
 ## Nächste Schritte (Reihenfolge)
-1. AHS-Versionen prüfen/annehmen (Wecker :22/:52 AHS, Prüfung :07/:37).
-2. Morgen: Nutzer holt Gold (Essenz/Staub-Verkauf 17:55–18:10) ab, /reload -> prüfen: Erlös 186g48s66 (Anzeige) vs 186g48s76 (Books rev),
-   Ledger-Käufe 75 (nicht 77 durch Post-Abholen 18:15, H51).
-3. AHS-Reihenfolge (H40/H41/H47/H48 angenommen): H43, H49, H42, H44, H45, H46, H50, H51, dann H18/H19/H24–H28, dann Masterplan.
+1. Abnahme-Liste oben (HÖCHSTE zuerst).
+2. Forever-Preis erster Lauf + Abgleich -> Stufe 2.
+3. AHS: H165–H169 und TEMPO-Regel begleiten; CurseForge-Release mit H89 -> endgültige Antwort Spieler C.
 
 ## Offen beim Nutzer
-- Farm-Leiste Standard beim ersten Start (Vorschlag: aus).
-- Homezugriff: CurseForge-Mails auf "sofort"?
+- Pausierte geplante Aufgaben (CurseForge-Prüfung, Rezeptdaten) – auf Wunsch wieder einschalten.
 
 ## Entscheide des Nutzers seit letztem Stand
-- 15.12. 04:55 Gmail nur noreply@curseforge.com; 17:29 H47 Sniper-Fenster bleibt beim Kauf; 18:17 keine Gekauft-Zeile beim Post-Abholen (H51).
-  Alle in shared/wissen/entscheide.md.
+- Alle in shared/wissen/entscheide.md, Abschnitt 19.12.2026.
 
 ## Wichtig zu wissen
-- Entzaubern-Runde 15.12.: 75 Käufe 180g51s80, 73 entzaubert (175g78s19), Verkauf netto 186g48s66 -> echter Gewinn +10g70 (Bericht 2026-12-15-1805).
-- Salvager-Buff: Obergrenze +1 erneut bestätigt (73 Fälle Stufe 61).
-- Daten: privates Daten-Repo, Zweig "sicherung"; Laptop nie wach, nur Cloud-Wecker.
+- Job-Pins: ahledger/historie/hist_waechter 48b447f5 (Rückwege d77e7444/e9ab457d/5288585c); Forever-Preis 8ad1fd9e.
