@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 16:47 AHSentinel Einkauf (Entzauber-Schnäppchen): keine %-Einschränkung – jedes Angebot mit ≥ 1c Gewinn erscheint; Markt › Entzaubern bleibt bei 20 % (H183).
 - 15:20 AHSentinel Sniper H181: auch bei Waren 3-s-Takt (nicht 2 s wie in 895).
 - 15:16 (über Spieltest) AHSentinel Sniper H181: Variante A – ohne kaufbaren Treffer so schnell suchen wie der Server erlaubt (reihum), mit Treffer 3-s-Takt. 14:57/14:59: Sniper-Regel erst nach Test + Annahme + OK des Nutzers festschreiben.
 - 14:51–14:54 (über Spieltest) AHSentinel Sniper: Halt 3 s statt 5 s (ersetzt 13:46 Variante C 5 s); bei mehreren Zielen reihum suchen; beim Kaufen auf dem Ziel bleiben, danach reihum (Bericht berichte/Spieltest/2026-12-19-1455-entscheid-sniper-3s-reihum.txt; Auftrag H181).
