@@ -35,17 +35,21 @@ assert bot is not None, "betrieb_bot erst nach grund.bot = bot importieren"
 async def tb_cleanup_loop():
     """#testberichte: nur Nachrichten löschen, die die Abholung verarbeitet hat (testberichte/abgeholt.json im Repo)
     und die älter als 1 Stunde sind (ab Bot 1.5.111). Sonst wird dort nichts gelesen, beantwortet oder gepostet."""
-    repo = cfg.get("update_repo")
     guild = bot_guild()
-    if not repo or guild is None:
+    quellen = tb_aufraeumen.quellen(cfg, BASE)          # SICHER-UMZUG1 (1.5.220): erst Betriebs-Repo, dann öffentlich
+    if not quellen or guild is None:
         return
     try:
         import aiohttp
+        ids = None
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20)) as session:
-            async with session.get(tb_aufraeumen.raw_url(repo)) as resp:
-                if resp.status != 200:
-                    return
-                ids = tb_aufraeumen.parse_ids(await resp.text())
+            for url, kopf in quellen:
+                async with session.get(url, headers=kopf) as resp:
+                    if resp.status == 200:
+                        ids = tb_aufraeumen.parse_ids(await resp.text())
+                        break
+        if ids is None:
+            return
         done = state.data.setdefault("tb_deleted", [])
         n, note = await tb_aufraeumen.cleanup(guild, ids, done)
         state.save()

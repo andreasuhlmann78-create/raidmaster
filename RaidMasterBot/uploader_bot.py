@@ -251,7 +251,8 @@ async def uploader_to_officers(inter: discord.Interaction):
                                   "(`/update`) erneut.", ephemeral=True)
         return
     guild = inter.guild or bot_guild()
-    targets = pn.offiziere(guild.members if guild else [], inter.user.id)
+    import offizier_rolle
+    targets = pn.offiziere(guild.members if guild else [], inter.user.id, offizier_rolle.rolle_id(guild))   # SICHER1: über die Rollen-ID
     if not targets:
         await inter.followup.send("Keine Offiziere gefunden (Rolle „Offizier“) – nichts geschickt.", ephemeral=True)
         return

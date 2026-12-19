@@ -41,19 +41,23 @@ jobs:
       - name: Warten, bis der Bot die Änderung abgeholt hat
         env:
           MSG: ${{ github.event.head_commit.message }}
+          WARTEN: ${{ github.event.inputs.warten || '0' }}
         run: |
-          if [ "${{ github.event_name }}" = "push" ]; then M=35; else M="${{ github.event.inputs.warten || '0' }}"; fi
+          # Eingabe nur über die Umgebung, nie direkt ins Skript; nur ganze Zahlen 0–90 (SICHER1)
+          case "$WARTEN" in ''|*[!0-9]*) WARTEN=0 ;; esac
+          if [ "$WARTEN" -gt 90 ]; then WARTEN=90; fi
+          if [ "${{ github.event_name }}" = "push" ]; then M=35; else M="$WARTEN"; fi
           # Commit-Nachricht mit [sofort] (z. B. nach einer Änderung an check.py): nicht warten
           if [ "${{ github.event_name }}" = "push" ] && printf '%s' "$MSG" | grep -q "\[sofort\]"; then M=0; fi
           echo "Warte $M Minuten ..."
           sleep $(( M * 60 ))
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4 (= v4.4.0, SICHER1)
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5 (= v5.6.0, SICHER1)
         with:
           python-version: "3.12"
-      - run: pip install requests
+      - run: pip install --require-hashes -r .github/abhaengigkeiten/requests.txt
       - name: Discord prüfen
         env:
           DISCORD_BOT_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}

@@ -45,7 +45,8 @@ def is_admin(member) -> bool:
         return True
     if is_guild_leader(member):
         return True
-    return any(role.name.lower() == "offizier" for role in member.roles)
+    import offizier_rolle            # SICHER1 Punkt 2 (1.5.220): Rolle über ihre ID, nicht über den Namen
+    return offizier_rolle.ist_offizier(member)
 
 def is_creator(member) -> bool:
     """Raids, Einteilung, Beute-Daten usw. verwalten – seit 1.5.64 wie alles andere nur Gildenchef und Offiziere."""

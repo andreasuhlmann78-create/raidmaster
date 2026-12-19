@@ -76,10 +76,12 @@ def store_config(raw: bytes):
 
 def officers(guild, sender_id: int, again: bool) -> list:
     """Mitglieder mit der Rolle Offizier, ohne Bots und ohne den Absender; ohne "again" nur die, die sie noch nicht haben."""
+    import offizier_rolle
     sent = set(state.data.get("daten_config_sent") or [])
+    rid = offizier_rolle.rolle_id(guild)        # SICHER1 Punkt 2 (1.5.220): über die Rollen-ID, nicht den Namen
     out = []
     for m in guild.members:
-        if m.bot or m.id == sender_id or not any(r.name.lower() == OFFICER_ROLE for r in m.roles):
+        if m.bot or m.id == sender_id or rid is None or not any(r.id == rid for r in m.roles):
             continue
         if not again and str(m.id) in sent:
             continue

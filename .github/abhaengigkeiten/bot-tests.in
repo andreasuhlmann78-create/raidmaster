@@ -1,0 +1,2 @@
+-r ../../RaidMasterBot/requirements.txt
+pyyaml          # nur für die Tests der Workflows (test_workflows_sicher.py)

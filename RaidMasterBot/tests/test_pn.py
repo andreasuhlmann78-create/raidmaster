@@ -233,9 +233,13 @@ class UploaderFuer(unittest.TestCase):
         self.assertEqual(len(i.user.sent), 1)
 
 
+ROLLEN_ID = {"offizier": 501, "mitglied": 502}           # SICHER1 (1.5.220): Offiziersrolle zählt über ihre ID
+
+
 class Rolle:
     def __init__(self, name):
         self.name = name
+        self.id = ROLLEN_ID.get(name.lower(), 900)
 
 
 class UploaderOffiziere(UploaderFuer):
@@ -284,7 +288,7 @@ class UploaderOffiziere(UploaderFuer):
     def test_an_alle_offiziere_nur_zip(self):
         off1, off2, gesperrt, mitglied, bot = self.members()
         i, sent = self.inter()
-        i.guild = types.SimpleNamespace(members=[off1, off2, gesperrt, mitglied, bot, i.user])
+        i.guild = types.SimpleNamespace(members=[off1, off2, gesperrt, mitglied, bot, i.user], roles=[Rolle("Offizier"), Rolle("Mitglied")])
         with self.assertLogs("raidmaster", level="INFO") as cm:
             asyncio.run(self.m.uploader_cmd.callback(i, False, None, True))
         for m in (off1, off2):
@@ -309,7 +313,7 @@ class UploaderOffiziere(UploaderFuer):
         off1 = self.members()[0]
         i, sent = self.inter()
         i.user.roles = [Rolle("Offizier")]
-        i.guild = types.SimpleNamespace(members=[i.user, off1])
+        i.guild = types.SimpleNamespace(members=[i.user, off1], roles=[Rolle("Offizier")])
         asyncio.run(self.m.uploader_cmd.callback(i, False, None, True))
         self.assertEqual(i.user.sent, [])
         self.assertEqual(len(off1.sent), 1)
