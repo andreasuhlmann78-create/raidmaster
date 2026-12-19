@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 13:15 AHS prüft je Version nur, was verändert wurde (volle Suite nur vor CurseForge).
 - 11:53 Gehirn: Plan c bauen (rollende Prüfmenge + Mischung nur bei Sprung); SCHUTZ-M7-1 bleibt, bis belegt besser (PLAN-C1).
 - 11:30 AHSentinel H170: Kaufsperre bei Preisspitze immer (auch Optionen aus), aber nur bei 100 % belegter Spitze; keine negativen Auswirkungen auf den Verkauf eigener Ware.
 - 10:57 Archiv automatisch auf dem Server jede Stunde wie der AHledger-Job (ARCHIV-ZENTRAL1); Uploader-Archiv bleibt als Rückfall.

@@ -11,6 +11,9 @@ PRÜFUNG 0.65.887 (Supervisor 19.12. 11:20, Sicherheits-Wecker) – H168 (a)(c)(
  Locales: 11 Texte in allen 10 Dateien ✓. Tests laut Bericht: s887_lohnt_bis_optionen PASS, Gegenprobe 886 FAIL 4; 6 Entzauber-Tests an die Entscheide angepasst.
  H168 (b)(d)(e: 0 Messungen, 29/30) und H167 (b) folgen laut Bericht – bleiben OFFEN.
 
+ENTSCHEID NUTZER 19.12. 13:15 (verschärft TEMPO 09:56): "er soll nur das prüfen, was verändert wurde". Je Version NUR Tests der geänderten Dateien/Funktionen + addon_check;
+ Gold-Sicherheit nur, wenn der Kaufweg, Einstellen oder Gold berührt ist. Keine volle Suite, keine Gesamt-Testroutine je Version (volle Suite nur vor CurseForge).
+
 SPIELTEST RUNDE 15 + MESSUNG BLIZZARD-FENSTER (0.65.888, Auswertung Supervisor 19.12. 13:06; Berichte berichte/Spieltest/2026-12-19-1250-… und -1256-…):
  BESTANDEN: H173 (Lohnt bis = floor(Wert ÷ 1,2) in Liste+Tooltip, keine Abschlag-Zeile), H171 (eine Einstellung), H169 a/c (keine Suche während Treffer wartet, kein Springen).
  Gold stimmt auf den Kupfer (9 Käufe −64s09; 5 Käufe −37s15). Sniper: 0,4 s 0/6 -> 2/6, 0,7 s 3/6, 1 s 4/6. Blizzards eigenes Fenster braucht 1,6 s je Kauf, AHS ~1,0 s.
