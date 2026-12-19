@@ -1,0 +1,15 @@
+Entscheid des Nutzers – H167 Einkaufsliste: "Lohnt bis" folgt der Stufe in den Optionen (Antwort auf die offene Frage 08:56 vs. 09:38)
+Stand 19.12.2026 09:37 · externer Prüfer, für den Supervisor (entscheide.md, an AHS zu H167/H163)
+
+Frage des Supervisors: 08:56 "alles mit Gewinn" (Entzauber-Liste) vs. 09:38 "nur Items, die der Sniper kaufen würde (unter Lohnt bis)".
+Beispiel aus dem Bild des Nutzers: Wert 8s68, Gewinn 1s20 (Preis 7s48), Lohnt bis 7s23 -> Gewinn vorhanden, aber über Lohnt bis -> nach 09:38 weg.
+Vorschlag des Prüfers (Antwort im Chat 19.12. ~09:36): Lohnt bis in Einkauf › Entzauber-Schnäppchen folgt der Stufe aus den Optionen
+(Entscheid 08:59: Stufe einstellbar, Standard "alles anzeigen"). Dann: Standard -> Lohnt bis ≈ Wert -> "kaufbar" = "hat Gewinn" (08:56 erfüllt);
+Stufe 20 % -> Liste zeigt nur ≥ 20 %, Sniper kauft genau dasselbe (09:38 erfüllt). Liste und Sniper mit EINER Formel (vgl. H166 8s66/8s68).
+Wortlaut Nutzer 19.12.2026 09:37: "ja mach das".
+
+Noch OFFEN beim Nutzer (Prüfer hat darauf hingewiesen, nicht entschieden):
+(a) Sicherheitsabschlag auf Lohnt bis (beobachtet 18.12.: 22s97 -> 17s20 statt 17s67) – gilt er in der Einkaufsliste / beim Sniper-Max?
+(b) Laut 08:59 bleiben Tooltip/Flippen/Wächter bei 20 % -> Tooltip zeigt dann eine andere Grenze als Liste/Sniper (zwei Zahlen für dasselbe Item).
+Abnahme-Vorschlag für H167 (Prüfer): ausgewählte Zeile und Scrollposition bleiben beim Verschwinden/Wiederkommen; Maus über einer Zeile kauft nie
+ein anderes Item als angezeigt; kein Bild über 16 ms beim Auffrischen (leistung.md); Liste und Sniper zeigen für dasselbe Angebot dieselbe Zahl.
