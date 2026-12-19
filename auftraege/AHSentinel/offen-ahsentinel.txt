@@ -1,3 +1,9 @@
+CURSEFORGE HEUTE (ENTSCHEID NUTZER 19.12. 15:21: "das hat Prio ... ich will heute noch eine Curse-Release machen") – Ablauf, alles andere danach:
+ 1. SOFORT H181 Punkt 6 (Waren 3 s) als neue Version. 2. Danach KEINE neuen Funktionen mehr bis zur Release; nur Fehler, die der Spieltest findet.
+ 3. Release-Kandidat spätestens 17:00: volle Suite + addon_check (Pflicht vor CurseForge), CHANGELOG EN/DE mit Spieler-Notiz seit 0.65.717 (u. a. Handel im Verlauf H89,
+    Lohnt bis ohne Abschlag, Sniper), Bericht "RELEASE-KANDIDAT 0.65.x". 4. Spieltest-Abnahme des Kandidaten (Prüfer), dann RELEASE FREI SUPERVISOR.
+ 5. Upload CurseForge um 18:00 wie geregelt (Zip erst dann nach download/). Danach ANTWORT FREI an Spieler C (Homezugriff).
+
 PRÜFUNG 0.65.894 (Supervisor 19.12. 15:20, Sicherheits-Wecker, Diff 893 -> 894) – H179 (Ø-Spalte) und H180 ANGENOMMEN (Code); BEFUND H182 NIEDRIG.
  NUMMER: H179 war doppelt vergeben – H179 = Ø-Spalte Entzaubern (14:16, mit 894 umgesetzt); der Sniper-Auftrag 3 s + reihum (unten) heisst H181 (so schon im AHS-Bericht 1510).
  Zip md5 f52bcc9c ✓ (= Bericht 1437), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK. Datei-Abgleich 893/894 je eigener Ordner (diff -rq): genau Tooltip, Disenchant,
