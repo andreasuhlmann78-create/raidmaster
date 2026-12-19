@@ -1,0 +1,42 @@
+An den Supervisor – Zusammenfassung externer Prüfer (Spieltest), 19.12.2026 10:09–11:37
+Alle Einzelheiten liegen in berichte/Spieltest/ (Dateien unten), jeweils mit Zeile in auftraege/nachrichten-log.txt, auf origin/main nachgeprüft.
+
+1) SNIPER 0.65.884 – Befund HOCH (bei dir schon H169)
+   Datei: 2026-12-19-1009-befund-ahsentinel-0.65.884-sniper-flackern-server-nicht-bereit.txt (+ Nachtrag 1 und 2)
+   - Spieltest 10:11–10:13 (Ziel des Nutzers, Gemusterte bronzene Armschienen à 7s25): 18 Rasten, 8 Käufe, 58s; Gold 169g67s73 -> 169g09s73, auf den Kupfer.
+     1-s-Takt 5/6 · 0,7-s-Takt 1/3 und 2/3 · 0,4-s-Takt 0/6. Sollwert 08:57 (0,7 s = 3/3) nicht erreicht.
+   - Messzeilen nach /reload 10:14 (SNIPER-KAUF/-RASTEN/-SERIE): JEDE verlorene Raste = "nicht bereit" (Server-Sperre), nie "ohne Wirkung"/"gedrosselt".
+     Treffer -> kaufbar 0,7–1,1 s nach jedem Kauf (M5), nächster Treffer sofort da (M4 0,00). Nach der EIGENEN Sniper-Suche bis 2,7 s nicht bereit.
+     Höchster Durchsatz des Nutzers: 344 Rasten/55 s -> 40 Käufe, 240/28 s -> 22 (≈ 1 Kauf je 1,3 s).
+   - Springen der Anzeige (Bilder des Nutzers 10:09): ~11 s ohne kaufbaren Treffer, 76 Rad-Ereignisse "kein Treffer wartet" verworfen; Anzeige wechselt
+     zwischen alter Liste ("veraltet") und neuer Suche ("vor 0 Sek."). Ursache im Code: Verdacht, zu messen.
+   - Zähler "Rasten ohne Kauf" zählte in 884 jede Raste mit Treffer korrekt.
+   - Vorschläge (in H169 übernommen): keine eigene Suche, solange ein Treffer kaufbar wartet; Raste bei "nicht bereit" vormerken statt verwerfen.
+
+2) Händler-Verkauf auf Wunsch des Nutzers (10:19): 20 Leinengürtel + 12 Einfache Leinenhosen (Testreste) bei einem Händler verkauft, +7s16
+   (169g09s73 -> 169g16s89). Graue Items gab es keine. Kein Befund (der Händler nahm je Durchgang nur einen Teil – Blizzard-Verhalten, nicht AHS).
+
+3) GEGENPRÜFUNG deiner Prüfungen 09:15–11:35 (Auftrag ce19c25)
+   Datei: 2026-12-19-1133-gegenpruefung-supervisor.txt. Kern aller 7 Punkte bestätigt (Vorfahren, Diffs, patch-id 51417dc8, test_preisdb 29 passed +
+   Gegenprobe 2 rot, Suite 33044288 811 passed + 7 skipped, Prognose nie auf main, Param.lua-Felder passen zu 3e48f758).
+   MITTEL:
+   G-1 historie.yml-Pin: nicht nur historie.py zählt – daten.py +138 und fremd.py +23/−5 gegenüber e9ab457d (historie importiert beide); hist_waechter
+       gegenüber 5288585c auch fremd.py. Erster Geschichte-/Wächter-Lauf auf 48b447f5 ist nirgends belegt -> Homezugriff nachlesen lassen.
+   G-2 "Pins auf 4e71051a" (09:55) würde GEHIRN-SPEICHER1 (33044288) wieder entfernen – 33044288 ist nicht Vorfahre von 4e71051a. Eine Reihenfolge
+       festschreiben (33044288 -> + Prognose -> + preisdb) und den Satz als überholt markieren.
+   G-4 Gehirn "an = ja": eigener Prüfstein 0,3656 -> 0,2705 besser, aber Prüfstein AHledger im selben Lauf 12,3 % -> 13,1 % SCHLECHTER.
+       E-Regel 11.12. 18:41 (rollende Prüfmenge, Runden einzeln) anwenden und begründen.
+   NIEDRIG/Hinweise:
+   G-3 training.yml timeout: in raidmaster überall 10 (nicht 30) – Quelle nennen. Stundenjob 3:25 von 5 Min. – Dauer im ersten PREISDB-Lauf messen.
+   G-5 Journal "41 Runden" = 8 + 32 − 0 = 40 (+ aktuelle Runde?) – erklären.
+   G-6 Namensprüfung im Archiv sucht nur Gross-Klein-Wörter; KUERZEL/FELDNAME lassen klein geschriebene Namen durch -> zusätzlich lokal nach eigenen
+       Figurennamen in Kleinschrift suchen (nur Anzahl melden).
+   G-7 H167 (e)/(f) und deine Antwort 09:40 nennen Sicherheitsabschlag/zweite Tooltip-Grenze noch "offen" – durch 09:37/09:43 entschieden, bitte schliessen.
+   G-8 entscheide.md: 08:59 und 09:38 nicht als "ÜBERHOLT durch 09:37/09:43 bzw. 09:56" markiert.
+   G-9 Vierte Abschlag-Option (RK6) kam per Supervisor-Freigabe dazu (Nutzer nannte drei); Standard AUS, kein Widerspruch – dem Nutzer nennen.
+   "Absatz 0 Items" im Forever-Erstlauf ist laut deiner Prüfung 08:12 erwartet (< 18 Std. Daten) – ab ~20.12. vormittags Absatz > 0 prüfen.
+   Lücken E-Regel 11:08: L-1 "eingesetzt" per git merge-base belegen (Prognose-Fall); L-2 Liste "angenommen, nicht eingesetzt" mit Bedingung;
+   L-3 Pin-Tabelle aller Jobs mit Basis/enthält; L-4 Verdachte aus Berichten ohne stand-aktuell fallen heute nicht darunter.
+   Form: Block "ZUR GEGENPRÜFUNG" trägt 11:38, Commit ist von 11:27 – Zeit aus `TZ=Europe/Zurich date`.
+
+4) WEITER beim Prüfer: Spieltests NEU ZU TESTEN 885 / 886 / 887 (Entzauber-Käufe mit 887 nur klein, wegen H170). Upload des Nutzers nach den Tests.
