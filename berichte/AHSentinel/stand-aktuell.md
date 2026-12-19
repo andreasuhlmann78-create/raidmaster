@@ -1,6 +1,6 @@
-# Stand 19.12.2026 17:29 · Version 0.65.898 veröffentlicht (H184 Lohnt bis = Wert, H186 Mindestrendite behalten; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 18:53 · Version 0.65.899 veröffentlicht (Sniper keine Pause je Raste, Entscheid 18:28; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- H185 (Sniper findet Ziel nicht) belegen – Diag aus dem Spiel nötig; danach Entscheide 17:18/17:22 Varianten-Liste. RELEASE FREI erst nach H185 und neuer Prüfung.
+- Nächstes: H185 (Diag nötig), Varianten-Liste 17:18/17:22 in die nächste Version. Wecker aus bis Mo 21.12. 05:05 (Nutzer). CurseForge erst nach RELEASE FREI.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI-Werte speichern: entschieden NEIN (08:56).
   keine vergangenen Lücken, Sync-Bit immer gesetzt.
 - DATEN-ARCHIV1: Ablage entschieden = neues privates Archiv-Repo (läuft, Uploader 2.3.47/2.3.48 + Server-Job). W4-Plan zur Prüfung.

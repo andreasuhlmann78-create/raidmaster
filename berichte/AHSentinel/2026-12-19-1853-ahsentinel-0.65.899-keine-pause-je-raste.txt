@@ -1,0 +1,22 @@
+AHSentinel 0.65.899 – Entscheid Nutzer 19.12. 18:28 (Sniper: keine 3-s-Pause nach jeder Raste) umgesetzt, zur Prüfung
+Zeit 18:53 (Europe/Zurich, 19.12.2026). Zip md5 dd9e3566 (dd9e3566e15c92ff1f7361ba8e2e236e), 122 Dateien, addon_check: OK.
+Geänderte Dateien gegenüber 898 (diff -rq): Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kaufweg (Sn:PriceOK, Act, Gold) unverändert.
+
+Ursachen der Pause je Raste (im Code belegt, Nachbau s899_keine_pause_je_raste auf 898: nächste Suche 3,10 s nach der Raste):
+ a) Sn.RASTE_KEEP_S = 2,5: nach JEDER Raste auf kaufbaren Einzel-Treffer 2,5 s keine Suche (CanSearch "Kauf wartet auf Antwort").
+ b) Treffer-Halt: kam eine Antwort NACH der Raste, galt HIT_HOLD_IDLE 3 s ab dieser Antwort (Ausnahme afterTurn nur für Ergebnisse von vor der Raste).
+ c) Kaufserie (Sn:SeriesLeft: Kopfzeile, kein Takt-Signal, nur vorderes Ziel) 3 s nach der letzten Raste.
+Umsetzung:
+ 1. Leer gekauft -> sofort suchen: SYSTEM_READY ruft den Takt jetzt auch innerhalb 1,2 s, wenn KEIN kaufbarer Treffer mehr wartet (vorher gesperrt durch TurnHold).
+    Noch kaufbar -> keine Suche, nächste Raste kauft sofort (unverändert: TurnHold bis 1,2 s nach der letzten Raste).
+ 2. Drehen beendet -> nur TURN_HOLD_S 1,2 s: RASTE_KEEP_S 2,5 -> 1,2; afterTurn gilt, solange seit der letzten Raste keine eigene Suche gesendet wurde (egal wann die
+    Antwort kam) -> genau eine Suche 1,2 s nach der Raste, danach normaler Takt. SeriesLeft und "nur vorderes Ziel" bis TURN_HOLD_S statt HIT_HOLD_IDLE.
+ 3. HIT_HOLD_IDLE 3 s bleibt nur ohne Drehen (kaufbarer Treffer wartet).
+ Anzeige: leer gekauft -> sofort normale Such-Zeile (SeriesLeft nur, solange ein kaufbarer Treffer wartet). Kopfzeile "Kaufserie – Suche pausiert (weiter in x s)" zählt jetzt bis 1,2 s nach der letzten Raste. Text unverändert gelassen (Wortlaut 16:23 des Nutzers,
+ keine neuen Locales); auf "nächste Suche in x s" umstellen nur auf Wunsch.
+Tests (nur Geändertes): s899_keine_pause_je_raste (neu) 899 PASS: Suche 1,20 s nach der Raste, danach Takt 3 s ohne Drehen; Gegenprobe 898 FAIL (3,10 s, Kaufserie 3 s).
+ s899_leer_gekauft_sofort (neu) 899 PASS: Suche 0,30 s nach der Raste – im Nachbau auch auf 898 schon PASS (der normale Takt suchte dort schon); der neue Weg über
+ SYSTEM_READY ist im Nachbau nicht getrennt messbar -> im Spiel prüfen (Verdacht, zu messen).
+ Sniper-Satz 262 Läufe alle PASS; Tests s888–s899 (32) PASS; s895_reihum und s896_signal_takt an die 1,2 s angepasst (vorher 3 s fest im Test); Testroutine ohne FEHLER.
+Hinweis: Sniper-Satz (262) lief vor der letzten kleinen Änderung (SeriesLeft nur mit wartendem Treffer, betrifft Kopfzeile/Signal); danach s895/s896/s899/Testroutine erneut PASS.
+Offen: H187, H188, H186-Trennung (Entscheid 17:49), H185 (Diag aus dem Spiel nötig), Varianten-Liste 17:18/17:22, H186 b (Wächter-Leuchten).
