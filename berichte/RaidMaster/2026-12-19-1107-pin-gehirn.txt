@@ -1,0 +1,10 @@
+Bericht RaidMaster-Sitzung · 19.12.2026 11:07 · AUFTRAG PIN-GEHIRN – Pin-Stand gebaut, zur Prüfung (Pins setzt der Supervisor)
+Pin-Stand: Zweig pin/ahledger-gehirn = 33044288d6fe33c3be3919074c1af52858f06d93
+- = 48b447f5 (gesetzt) + cherry-pick -x d24a7344 (GEHIRN-GEDAECHTNIS1) + cherry-pick -x 6462200f (GEHIRN-SPEICHER1), beide ohne Konflikt, nichts anderes.
+- Diff gegen 48b447f5: 5 Dateien – zentral/gehirn.py, zentral/zentral.py, tests/test_gedaechtnis.py (neu), tests/test_gehirn.py, tests/test_gehirn_alle.py (431+/22−).
+- Diff RaidMasterUploader/ gegen 6462200f = genau die 6 Dateien von MARKT-HORDE-EU1 (sonst gleich).
+- Suite auf dem Pin-Stand: 818 bestanden (Cache gelöscht). Gegenprobe d24a7344/6462200f: gehirn.py auf Stand 48b447f5 zurück -> test_gedaechtnis 9 rot.
+- Speicher lokal (ganzer zentral.py-Lauf gegen die Daten-Repo-Kopie von heute, Schreiben im Speicher, 7 feste Märkte im Märkte-Schritt mit 304):
+  Spitze vor dem Gehirn 162 MB, nach dem Gehirn 291 MB (≤ 300 MB, aber knapp); Journal 40 Runden (8 + 32 aus der Sicherung); Dauer 15,8 s; Exit 0.
+  Verdacht, zu messen: der Runner hat mehr fremde Last; die Zeilen "Speicher vor/nach dem Gehirn" im ersten Lauf zeigen den echten Wert.
+- Rückweg ahledger.yml: 48b447f5. Danach preisdb (4e71051a) auf diesen Pin-Stand setzen (eigener Auftrag, nicht vorher).

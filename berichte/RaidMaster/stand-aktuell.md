@@ -1,17 +1,17 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 19.12.2026 11:04 · Uploader 2.3.47 (2.3.48 auf Prüfzweig) · main 8ccb8935
+## Stand 19.12.2026 11:07 · Uploader 2.3.47 (2.3.48 auf Prüfzweig) · main 8ccb8935
 - Job-Repo-Pins: ahledger/historie/hist_waechter 48b447f5 (PIN-HORDE, 19.12.; Rückwege d77e7444/e9ab457d/5288585c), waechter_training a2a2b3fd, training 7de47e97.
 - Zur Abnahme:
-  * gehirn-speicher 6462200f (HÖCHSTE STUFE);
+  * gehirn-speicher angenommen -> Pin-Stand pin/ahledger-gehirn (d77e… + HORDE + GEDAECHTNIS + SPEICHER) zur Prüfung;
   * teilscan a26dacc4;
   * allianz-tabellen 5b03ee66;
   * prognose3 3e48f758; preisdb1-pin 4e71051a (angenommen, Einsatz nach Discord Schritt 4); archiv-zentral1 7eca9842 (Uploader 2.3.48, Server-Archiv);
     bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
+  * 19.12. PIN-GEHIRN: Pin-Stand gebaut, Spitze lokal 291 MB;
   * 19.12. 1103: ARCHIV-ZENTRAL1 (Server-Archiv, Anleitung Schlüssel) zur Prüfung;
   * 19.12. 1034: ARCHIV-UPLOADER1 gebaut, Uploader 2.3.47 (pruefung/archiv-uploader1 bc33194d);
-  * 19.12. 1008: ARCHIV-UPLOADER1 Plan (archiv_config.json, Archiv-einrichten.bat, Tagesdateien, Whitelist);
 
 ## Übergabe an den Nachfolger am PC
 - Gerade in Arbeit: nichts halb. Alles ist gepusht (main + Prüfzweige).
