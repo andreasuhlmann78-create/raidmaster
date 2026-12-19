@@ -78,7 +78,7 @@ class Allianz(unittest.TestCase):
         finally:
             zentral.uploader_version = orig
         self.assertEqual((r, self.net.calls), ("keine_tabelle", []))
-        self.assertIn("kein offener Markt mit gültiger Tabelle (4 übersprungen)", "\n".join(self.logs))
+        self.assertIn(f"kein offener Markt mit gültiger Tabelle ({len(maerkte.FEST)} übersprungen)", "\n".join(self.logs))   # 4 Allianz + 3 Horde EU
 
     def test_eigener_zweig_eigene_urls_horde_unberuehrt(self):
         self.maerkte_zweig({PVP: tab(PVP)})

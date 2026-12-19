@@ -28,8 +28,9 @@ FREMD = "forever.normal.horde.us"
 
 class Grundlagen(unittest.TestCase):
     def test_fest_genau_die_vier_eu_allianz_maerkte(self):
-        self.assertEqual(maerkte.FEST, (PVP, NORMAL, RP, RPPVP))                    # Entscheid Nutzer 23:42
-        for k in maerkte.FEST:
+        self.assertEqual(maerkte.ALLIANZ, (PVP, NORMAL, RP, RPPVP))                 # Entscheid Nutzer 23:42
+        self.assertEqual(maerkte.FEST[:4], maerkte.ALLIANZ)                          # Allianz zuerst (MARKT-HORDE-EU1: Horde EU danach)
+        for k in maerkte.ALLIANZ:
             self.assertRegex(k, maerkte.KENNUNG)
             self.assertTrue(k.endswith(".alliance.eu"))
         self.assertNotIn(fremd.MARKT, maerkte.FEST)                                  # Horde nie in der Allianz-Liste
@@ -207,7 +208,7 @@ class ImZentralLauf(Basis):
         self.assertEqual(len(verlauf.lies_stunde(hv[stunden[0]])[1]), 4)             # Horde-Stand (4 Items) unverändert
         av = self.files(vm.ZWEIG)
         self.assertTrue(all(p.split("/", 1)[0] in maerkte.FEST for p in av))         # Horde nie im Allianz-Verlauf
-        self.assertEqual(len([p for p in av if "/stunden/" in p]), 4)
+        self.assertEqual(len([p for p in av if "/stunden/" in p]), len(maerkte.FEST))
 
     def test_vorher_sichern_rettet_stand_aus_letztem_lauf(self):
         self.lauf()                                                                  # Stand A im Zweig "maerkte", Sichern damals ausgefallen

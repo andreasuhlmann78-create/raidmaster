@@ -211,7 +211,7 @@ class ImJob(unittest.TestCase):
         self.stand({"a": {"maerkte": viele}})
         self.lauf()
         self.assertEqual(len(self.net.calls), maerkte.MAX_MAERKTE)
-        self.assertIn("nur die ersten 8", "\n".join(self.logs))
+        self.assertIn(f"nur die ersten {maerkte.MAX_MAERKTE}", "\n".join(self.logs))
 
     def test_keine_namen_und_kein_tabelleninhalt_im_protokoll(self):
         self.stand({"PC-NAME": {"maerkte": [RP], "dateien": {"forever/Charname/AHSentinel.lua.gz": {"sha": "x"}}}})

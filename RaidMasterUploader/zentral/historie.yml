@@ -40,7 +40,7 @@ jobs:
         env:
           DATEN_REPO: ${{ vars.DATEN_REPO }}
           DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
-          AHLEDGER_KEY: ${{ secrets.AHLEDGER_KEY }}     # leer, solange der Nutzer keinen Schlüssel angelegt hat -> range 7d
+          AHLEDGER_KEY: ${{ secrets.AHLEDGER_KEY }}     # Schlüssel angelegt (seit 06.12.) -> range 30d, 285/Min.; leer wäre range 7d
         run: python3 rm/RaidMasterUploader/zentral/historie.py
       - name: Nächsten Lauf anstossen (nur bei "weiter")
         if: ${{ success() && steps.lauf.outputs.ergebnis == 'weiter' }}
