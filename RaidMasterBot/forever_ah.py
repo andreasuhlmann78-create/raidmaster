@@ -49,21 +49,33 @@ ARTEN = (("a", "Auktionen", ""), ("w", "Waren", "/commodities"))
 # Zusätzliche Kennzahlen je Item, als NEUE SPALTEN HINTEN in derselben CSV (die ersten 5 Spalten bleiben gleich, alte Leser unverändert):
 #   median_stueck  unterer mengengewichteter Median: kleinster Stückpreis, bei dem die kumulierte Stückzahl >= ceil(T/2) erreicht (T = Stück mit Preis)
 #   p15            dasselbe innerhalb der günstigsten k = ceil(0,15 × T) Stück (mindestens 1): Stückpreis an Stelle ceil(k/2)
-#   weg_q          Stück, deren Angebot seit dem Vorstand verschwunden ist, OHNE Angebote mit Restlaufzeit SHORT im Vorstand  (SCHÄTZUNG)
-#   weg_kurz_q     dieselbe Menge NUR für SHORT im Vorstand (vermutlich Ablauf)                                                 (SCHÄTZUNG)
-#   teil_q         Mengenabnahme bei gleicher Angebots-id (Teilverkauf, v. a. Waren)                                             (SCHÄTZUNG)
+#   weg_q          Stück verschwundener Angebote, deren Restlaufzeit-Klasse im Vorstand nicht ablaufen KONNTE: Untergrenze der Klasse > echter
+#                  Abstand der zwei Stände (Bedingung 9, Supervisor 19.12. 01:00) – also verkauft ODER abgebrochen                    (SCHÄTZUNG)
+#   weg_ablauf_q   Stück verschwundener Angebote der übrigen Klassen (Ablauf möglich)                                                  (SCHÄTZUNG)
+#   teil_q         Mengenabnahme bei gleicher Angebots-id (Teilverkauf, v. a. Waren)                                                  (SCHÄTZUNG)
 #   menge_ohne_sk  Stück ohne Sofortkauf (in "menge" enthalten, NICHT in min/median/median_stueck/p15)
-# Ohne gültigen Vorstand (erster Stand, Neustart ohne ID-Liste, Lücke > 90 Min.) sind weg_q/weg_kurz_q/teil_q LEER (nicht 0).
+# Klassen-Untergrenzen (warcraft.wiki.gg GetAuctionItemTimeLeft / C_AuctionHouse.GetTimeLeftBandInfo; wowprogramming): SHORT < 30 Min.,
+#   MEDIUM 30 Min.–2 Std., LONG 2–12 Std., VERY_LONG > 12 Std. -> Untergrenzen 0 / 30 Min. / 2 Std. / 12 Std.
+#   Bei 1 Std. Abstand zählen LONG + VERY_LONG, bei 2 Std. (Stand ausgefallen) ebenfalls (2 Std. > 1:59:37), ab 12 Std. keine Klasse mehr.
+# Der Abstand steht im Kopf jeder Datei (vorstand=, abstand_s=, zaehlt=), damit Teil B je Stunde umrechnen kann. Ein Paar mit grossem Abstand
+#   wird NICHT verworfen (Bedingung 9). Leer (nicht 0) sind weg_q/weg_ablauf_q/teil_q nur ohne Vorstand (erster Stand, ID-Liste fehlt/kaputt)
+#   oder wenn keine Klasse zählen kann (Abstand >= 12 Std.; dann auch teil_q leer, Paar nicht vergleichbar).
 # Items, die im Vorstand standen und jetzt ganz fehlen, bekommen eine Zeile mit menge 0 und ihren weg-Werten.
 # ID-Liste des letzten Stands je Haus/Art: data/forever_ah_ids/<haus>-<a|w>.ids.gz – nur id, Item, Menge, Restlaufzeit-Klasse, KEINE Preise,
-#   jede Stunde ersetzt; Dateien älter als 3 Std. löscht jeder Lauf ("nie älter als 1 Stand" + Puffer für einen verspäteten Stand).
+#   bei jedem neuen Stand ersetzt (= immer nur der letzte Stand); älter als 13 Std. löscht jeder Lauf (danach zählt keine Klasse mehr).
 IDS_NAME = os.path.join("data", "forever_ah_ids")
-LUECKE_MAX = timedelta(minutes=90)
-IDS_MAX_ALTER = 3 * 3600
+IDS_MAX_ALTER = 13 * 3600
 SPEICHER_GRENZE_MB = 300
 TEIL_A_PAUSE_S = 24 * 3600
 TL_CODE = {"SHORT": 1, "MEDIUM": 2, "LONG": 3, "VERY_LONG": 4}
-SPALTEN_A = "median_stueck;p15;weg_q;weg_kurz_q;teil_q;menge_ohne_sk"
+KLASSE_MIN_S = {0: 0, 1: 0, 2: 30 * 60, 3: 2 * 3600, 4: 12 * 3600}       # Code -> Untergrenze Restzeit in s (0 = unbekannt: zählt nie)
+KLASSE_NAME = {1: "SHORT", 2: "MEDIUM", 3: "LONG", 4: "VERY_LONG"}
+SPALTEN_A = "median_stueck;p15;weg_q;weg_ablauf_q;teil_q;menge_ohne_sk"
+
+
+def zaehlende_klassen(abstand_s: float) -> set:
+    """Klassen-Codes, deren Untergrenze > Abstand ist (können zwischen den Ständen nicht abgelaufen sein)."""
+    return {c for c, u in KLASSE_MIN_S.items() if c and u > abstand_s}
 
 
 def _gew_median(paare: list, pos: int):
@@ -160,8 +172,11 @@ def ids_aufraeumen(ordner: str, jetzt: float | None = None) -> int:
     return weg
 
 
-def absatz(vor: IdListe, jetzt: IdListe) -> tuple[dict, dict, dict]:
-    """Beide nach id sortiert. -> (weg_q, weg_kurz_q, teil_q) je Item. Zusammenlauf in einem Durchgang."""
+def absatz(vor: IdListe, jetzt: IdListe, zaehlt: set | None = None) -> tuple[dict, dict, dict]:
+    """Beide nach id sortiert. -> (weg_q, weg_ablauf_q, teil_q) je Item. Zusammenlauf in einem Durchgang.
+    zaehlt = Klassen-Codes für weg_q (Standard: alle ausser SHORT, nur für Werkzeug-Tests)."""
+    if zaehlt is None:
+        zaehlt = {2, 3, 4}
     weg, kurz, teil = {}, {}, {}
     i = j = 0
     na, nb = len(vor), len(jetzt)
@@ -176,7 +191,7 @@ def absatz(vor: IdListe, jetzt: IdListe) -> tuple[dict, dict, dict]:
                 teil[it] = teil.get(it, 0) + d
             j += 1
         else:
-            ziel = kurz if vor.tl[i] == TL_CODE["SHORT"] else weg
+            ziel = weg if vor.tl[i] in zaehlt else kurz
             ziel[it] = ziel.get(it, 0) + vor.q[i]
         i += 1
     return weg, kurz, teil
@@ -221,9 +236,11 @@ def _stempel(d: datetime) -> str:
     return d.astimezone(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
-def schreiben(ordner: str, haus, art: str, snap: datetime, n: int, stats: dict, teil_a: dict | None = None) -> tuple[str, int]:
+def schreiben(ordner: str, haus, art: str, snap: datetime, n: int, stats: dict, teil_a: dict | None = None,
+              kopf_a: str = "") -> tuple[str, int]:
     """Eine gzip-CSV je Haus/Art/Stand, atomar (erst .tmp, dann umbenennen). Rückgabe (Pfad, Bytes).
-    teil_a = {item: (median_stueck, p15, weg_q, weg_kurz_q, teil_q, menge_ohne_sk)} -> neue Spalten hinten (None = leer)."""
+    teil_a = {item: (median_stueck, p15, weg_q, weg_ablauf_q, teil_q, menge_ohne_sk)} -> neue Spalten hinten (None = leer).
+    kopf_a = Zusatz für die Kopfzeile (Vorstand, Abstand, zählende Klassen)."""
     tag = os.path.join(ordner, snap.astimezone(timezone.utc).strftime("%Y-%m-%d"))
     os.makedirs(tag, exist_ok=True)
     pfad = os.path.join(tag, f"{_stempel(snap)}-{haus}-{art}.csv.gz")
@@ -234,7 +251,7 @@ def schreiben(ordner: str, haus, art: str, snap: datetime, n: int, stats: dict, 
                   "item;min;median;menge;angebote"]
     else:
         zeilen = [f"# forever-ah eu haus={haus} art={art} snapshot={_stempel(snap)} eintraege={n} items={len(set(stats) | set(teil_a))}"
-                  " · Daten: Blizzard Entertainment · weg_q/weg_kurz_q/teil_q = Schätzung",
+                  f"{kopf_a} · Daten: Blizzard Entertainment · weg_q/weg_ablauf_q/teil_q = Schätzung",
                   "item;min;median;menge;angebote;" + SPALTEN_A]
     for iid in sorted(set(stats) | set(teil_a or {})):
         mn, md, mg, an = stats.get(iid, (None, None, 0, 0))
@@ -355,38 +372,108 @@ def abruf(tok: str, rid, haus, suffix: str, lm_alt: str, teil_a: bool = False) -
                 "s": time.time() - t0, "fehler": fehler, "extra": extra if fehler is None else None}
 
 
-def teil_a_rechnen(ids_ordner: str, haus, kz: str, snap: datetime, stats: dict, extra: dict) -> tuple[dict, str]:
-    """Neue Spalten je Item + ID-Liste ersetzen. Rückgabe ({item: 6er-Tupel}, Text fürs Protokoll)."""
+def teil_a_rechnen(ids_ordner: str, haus, kz: str, snap: datetime, stats: dict, extra: dict) -> tuple[dict, str, str]:
+    """Neue Spalten je Item + ID-Liste ersetzen. Rückgabe ({item: 6er-Tupel}, Text fürs Protokoll, Zusatz für den Datei-Kopf)."""
     jetzt = extra["ids"].sortiert()
     extra["ids"] = None
     v_snap, vor = ids_lesen(ids_ordner, haus, kz)
-    gueltig = vor is not None and v_snap < snap and snap - v_snap <= LUECKE_MAX
-    weg, kurz, teil = absatz(vor, jetzt) if gueltig else ({}, {}, {})
+    abstand = (snap - v_snap).total_seconds() if vor is not None else None
+    zaehlt = zaehlende_klassen(abstand) if abstand is not None and abstand > 0 else set()
+    gueltig = bool(zaehlt)
+    weg, ablauf, teil = absatz(vor, jetzt, zaehlt) if gueltig else ({}, {}, {})
     del vor
     ids_schreiben(ids_ordner, haus, kz, snap, jetzt)
     out = {}
-    for iid in set(stats) | set(weg) | set(kurz) | set(teil):
+    for iid in set(stats) | set(weg) | set(ablauf) | set(teil):
         ms, p15 = median_stueck_p15(extra["paare"].get(iid, []))
-        out[iid] = (ms, p15, weg.get(iid, 0) if gueltig else None, kurz.get(iid, 0) if gueltig else None,
+        out[iid] = (ms, p15, weg.get(iid, 0) if gueltig else None, ablauf.get(iid, 0) if gueltig else None,
                     teil.get(iid, 0) if gueltig else None, extra["ohne_sk"].get(iid, 0))
-    txt = (f"Vorstand {_stempel(v_snap)}, weg {sum(weg.values())} St., weg_kurz {sum(kurz.values())} St., teil {sum(teil.values())} St."
-           if gueltig else "kein gültiger Vorstand (weg-Spalten leer)")
-    return out, txt
+    kl = ",".join(KLASSE_NAME[c] for c in sorted(zaehlt)) or "-"
+    if gueltig:
+        kopf = f" vorstand={_stempel(v_snap)} abstand_s={int(abstand)} zaehlt={kl}"
+        txt = (f"Vorstand {_stempel(v_snap)} (Abstand {abstand / 3600:.2f} Std., zählt {kl}), weg {sum(weg.values())} St., "
+               f"weg_ablauf {sum(ablauf.values())} St., teil {sum(teil.values())} St.")
+    elif abstand is None:
+        kopf, txt = " vorstand=- abstand_s=- zaehlt=-", "kein Vorstand (weg-Spalten leer)"
+    else:
+        kopf = f" vorstand={_stempel(v_snap)} abstand_s={int(abstand)} zaehlt=-"
+        txt = f"Vorstand {_stempel(v_snap)}, Abstand {abstand / 3600:.2f} Std. – keine Klasse kann zählen (weg-Spalten leer)"
+    return out, txt, kopf
+
+# ---- FOREVER-VERZUG1 (Supervisor 19.12. 00:01): wie aktuell liefert Blizzard? Nur Zählung, keine Preise ---------------------------------
+# Je Haus/Art: Last-Modified des neuesten Stands, Alter beim Lauf (Lauf-Zeit − Last-Modified), Stunden des UTC-Tages ohne neuen Stand.
+# Tageswechsel (UTC): Tageszeile im Protokoll + data/forever_ah/verzug/<Datum>.txt (nur Zahlen, 30 Tage). Ein Stand zählt zu der Stunde seines
+# Last-Modified. Abgedeckt ist der Tag ab dem ersten Lauf des Tages (Neustart/Bot-Start mitten im Tag -> "ab HH:MM").
+# Meldung: ein Haus/Art, dessen letzter Stand Einträge hatte, ist beim Lauf > 3 Std. alt (1 Meldung, Entwarnung bei Erholung).
+VERZUG_ORDNER = "verzug"
+VERZUG_GRENZE_S = 3 * 3600
+
+
+def verzug_tag_abschliessen(v: dict, ordner: str, say) -> str | None:
+    """Schreibt die Tagesdatei für v["tag"] und gibt die Tageszeile zurück (None, wenn nichts zu schreiben)."""
+    if not v.get("tag") or not v.get("max"):
+        return None
+    ab_h = int(v.get("ab", "00:00")[:2])
+    stunden = 24 - ab_h
+    teile = []
+    zeilen = [f"# forever-ah verzug eu tag={v['tag']} abgedeckt_ab={v.get('ab', '00:00')} UTC · Daten: Blizzard Entertainment",
+              "haus_art;staende;stunden_abgedeckt;stunden_ohne_stand;laengster_verzug_s"]
+    for key in sorted(v["max"], key=lambda k: (len(k), k)):
+        hs = {h for h in v.get("h", {}).get(key, []) if h >= ab_h}
+        ohne = stunden - len(hs)
+        zeilen.append(f"{key};{len(hs)};{stunden};{ohne};{int(v['max'][key])}")
+        teile.append(f"{key} {len(hs)}/{stunden} (längster Verzug {v['max'][key] / 3600:.1f} Std.)")
+    vo = os.path.join(ordner, VERZUG_ORDNER)
+    os.makedirs(vo, exist_ok=True)
+    pfad = os.path.join(vo, f"{v['tag']}.txt")
+    with open(pfad + ".tmp", "w", encoding="utf-8") as f:
+        f.write("\n".join(zeilen) + "\n")
+    os.replace(pfad + ".tmp", pfad)
+    zeile = f"Forever-AH Tag {v['tag']} (ab {v.get('ab', '00:00')} UTC): " + ", ".join(teile)
+    say(zeile)
+    return zeile
+
+
+def verzug_aufraeumen(ordner: str, now: datetime, max_tage: int = MAX_TAGE) -> int:
+    vo = os.path.join(ordner, VERZUG_ORDNER)
+    if not os.path.isdir(vo):
+        return 0
+    grenze = (now - timedelta(days=max_tage)).date()
+    weg = 0
+    for name in os.listdir(vo):
+        try:
+            d = datetime.strptime(name[:10], "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if d < grenze:
+            os.remove(os.path.join(vo, name))
+            weg += 1
+    return weg
 
 
 def lauf(cid: str, sec: str, zustand: dict, base: str, now: datetime | None = None, say=print, teil_a: bool = False) -> dict:
     """Ein Lauf (läuft im Hintergrund-Thread). `zustand` = {"lm": {schlüssel: Last-Modified}, "folge": {schlüssel: Fehler in Folge}}
     wird kopiert und neu zurückgegeben. Rückgabe: {"zustand", "fehler3": [schlüssel…], "platz_voll": bool, "geschrieben", "geloescht", "bytes"}."""
     now = now or datetime.now(timezone.utc)
-    z = {"lm": dict(zustand.get("lm", {})), "folge": dict(zustand.get("folge", {}))}
+    z = {"lm": dict(zustand.get("lm", {})), "folge": dict(zustand.get("folge", {})),
+         "verzug": json.loads(json.dumps(zustand.get("verzug", {}))), "daten": dict(zustand.get("daten", {}))}
+    v = z["verzug"]
     ordner = os.path.join(base, ORDNER_NAME)
     os.makedirs(ordner, exist_ok=True)
     geloescht = aufraeumen(ordner, now)
     ids_ordner = os.path.join(base, IDS_NAME)
     ids_aufraeumen(ids_ordner)
+    heute = now.strftime("%Y-%m-%d")
+    if v.get("tag") != heute:
+        if v.get("tag"):
+            verzug_tag_abschliessen(v, ordner, say)
+        v.clear()
+        v.update(tag=heute, ab=now.strftime("%H:%M"), h={}, max={})
+    geloescht += verzug_aufraeumen(ordner, now)
     belegt = groesse(ordner)
     platz_voll = belegt > MAX_BYTES
     geschrieben = 0
+    alter_jetzt = {}
 
     def fehlschlag(key: str, text: str):
         z["folge"][key] = z["folge"].get(key, 0) + 1
@@ -412,27 +499,39 @@ def lauf(cid: str, sec: str, zustand: dict, base: str, now: datetime | None = No
                 z["folge"][key] = 0
                 if m["neu"]:
                     z["lm"][key] = m["lm"]
+                    z["daten"][key] = bool(m["n"])
                     snap = _lm_zeit(m["lm"]) or now
-                    ta, ta_txt = None, ""
+                    if snap.strftime("%Y-%m-%d") == heute:
+                        hl = v["h"].setdefault(key, [])
+                        if snap.hour not in hl:
+                            hl.append(snap.hour)
+                    ta, ta_txt, ta_kopf = None, "", ""
                     if teil_a and m.get("extra") is not None:
-                        ta, ta_txt = teil_a_rechnen(ids_ordner, haus, kz, snap, m["stats"], m["extra"])
+                        ta, ta_txt, ta_kopf = teil_a_rechnen(ids_ordner, haus, kz, snap, m["stats"], m["extra"])
                         m["extra"] = None
                         ta_txt = " · Teil A: " + ta_txt
                     if (m["n"] or ta) and not platz_voll:
-                        _, b = schreiben(ordner, haus, kz, snap, m["n"] or 0, m["stats"] or {}, ta)
+                        _, b = schreiben(ordner, haus, kz, snap, m["n"] or 0, m["stats"] or {}, ta, ta_kopf)
                         kb_ds = b // 1024
                         belegt += b
                         geschrieben += 1
                         platz_voll = belegt > MAX_BYTES
+                lm_z = _lm_zeit(z["lm"].get(key, ""))
+                if lm_z is not None:
+                    alter = max(0.0, (now - lm_z).total_seconds())
+                    alter_jetzt[key] = alter
+                    v["max"][key] = max(v["max"].get(key, 0), alter)
                 say(f"Forever-AH Haus {haus} {art}: {m['code']}, Last-Modified {m['lm']}, "
                     f"{m['n'] if m['n'] is not None else '-'} Einträge, {len(m['stats']) if m['stats'] else '-'} Items, "
                     f"{m['kb']} KB, {m['s']:.1f} s, geschrieben {kb_ds} KB" + (ta_txt if m["neu"] else ""))
             else:
                 fehlschlag(key, f"Haus {haus} {art}: Code {m['code']}" + (f", {m['fehler']}" if m["fehler"] else ""))
-    fehler3 = sorted(k for k, v in z["folge"].items() if v >= FEHLER_GRENZE)
+    fehler3 = sorted(k for k, n in z["folge"].items() if n >= FEHLER_GRENZE)
+    verzug3 = {k: a for k, a in alter_jetzt.items() if a > VERZUG_GRENZE_S and z["daten"].get(k)}
     say(f"Forever-AH Lauf: {len(hs)} Häuser, {geschrieben} Stände geschrieben, {geloescht} alte gelöscht, Ordner {belegt / 1024 ** 2:.1f} MB"
         + (", PLATZ VOLL – nichts geschrieben" if platz_voll else ""))
-    return {"zustand": z, "fehler3": fehler3, "platz_voll": platz_voll, "geschrieben": geschrieben, "geloescht": geloescht, "bytes": belegt}
+    return {"zustand": z, "fehler3": fehler3, "platz_voll": platz_voll, "geschrieben": geschrieben, "geloescht": geloescht, "bytes": belegt,
+            "verzug3": verzug3}
 
 
 # ------------------------------------------------------------------ Bot-Teil (asynchron) ------------------------------------------------
@@ -463,6 +562,11 @@ LAUF_ZEITEN = [dtime(h, m, tzinfo=timezone.utc) for h in range(24) for m in (10,
 _LAEUFT = asyncio.Lock()
 
 
+def _jetzt() -> datetime:
+    """Lauf-Zeit (UTC); in Tests ersetzbar."""
+    return datetime.now(timezone.utc)
+
+
 async def einmal() -> str:
     """Ein Lauf im Hintergrund-Thread + Meldungen (gleiche Regel wie alle Server-Wächter: neuer Zustand 1×, Entwarnung bei Erholung)."""
     from frische_bot import _zustand
@@ -479,7 +583,7 @@ async def einmal() -> str:
         teil_a = not aus_seit or time.time() - aus_seit > TEIL_A_PAUSE_S       # nach 24 Std. neuer Versuch (keine Sperre ohne Zeitlimit)
         rss0 = _rss_kb("VmRSS")
         spitze_neu = _spitze_zuruecksetzen()
-        res = await asyncio.to_thread(lauf, cid, sec, alt, BASE, None, lambda t: log.info(bac.redact(t, cid, sec)), teil_a)
+        res = await asyncio.to_thread(lauf, cid, sec, alt, BASE, _jetzt(), lambda t: log.info(bac.redact(t, cid, sec)), teil_a)
         rss1, hwm = _rss_kb("VmRSS"), _rss_kb("VmHWM")
         spitze = hwm if spitze_neu and hwm else max(rss0 or 0, rss1 or 0)
         plus_mb = ((spitze or 0) - (rss0 or 0)) / 1024
@@ -504,6 +608,10 @@ async def einmal() -> str:
         platz = (f"Forever-AH-Kennzahlen auf dem Server über {MAX_BYTES // 1024 ** 3} GB – es wird nichts mehr gespeichert, bis Platz frei ist."
                  if res["platz_voll"] else "")
         await _zustand("forever_ah_platz", platz, "Forever-AH-Kennzahlen: Platz wieder ok, es wird wieder gespeichert.")
+        vz = res.get("verzug3") or {}
+        verzug = ("Forever-AH: Blizzard liefert seit über 3 Std. keinen neuen Stand: " + ", ".join(sorted(vz, key=lambda k: (len(k), k)))) if vz else ""
+        await _zustand("forever_ah_verzug", verzug, "Forever-AH: Blizzard liefert wieder neue Stände.",
+                       verzug + " (" + ", ".join(f"{k} {a / 3600:.1f} Std." for k, a in sorted(vz.items())) + ")" if vz else None)
         return "ok"
 
 
