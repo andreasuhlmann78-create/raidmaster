@@ -1,0 +1,43 @@
+AHSentinel 0.65.879 – H148 GOLD-SCHUTZ BEIM EINSTELLEN: STOPP-ZEILE VOR DEM KLICK, ZWEITER KLICK BEI FEHLPREIS, OPTIONEN-TEXT, ALTER FEHLPREIS – umgesetzt, zur Prüfung
+Zeit 03:22 (Europe/Zurich, 2026-12-19). Auf 0.65.878 aufgebaut. Zip md5 1e66f0e9. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 878: UI_Sell.lua, Seller.lua, UI_Main.lua, Diag.lua, Locale.lua + 9 Locale-Dateien (10 neue Texte), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+ Buy.lua, Sniper.lua, Books.lua, Ledger.lua, Watcher.lua unverändert. Kaufweg unverändert.
+
+(a) URSACHE BELEGT (Spieltest R11-B3 "Feld verlassen, 1 s gewartet, Zeile fehlte"): UI_Sell.lua 378 WARN_LINES = 2 (seit 0.65.329); die Stopp-Zeile (P10, 0.65.361) wurde mit
+ Rang 1 ZULETZT hinzugefügt, "Händler zahlt %s – mehr als hier" und "Unter deinem Einkaufspreis" (beide Rang 1, früher) belegten beide Zeilen -> Stopp nur im Tooltip (i).
+ Seit 0.65.361 in genau dieser Kombination (2 andere Rang-1-Zeilen bzw. eine umgebrochene). Behoben: Stopp-Zeile Rang 0 (UI_Sell 894–896), immer zuoberst.
+ Schlachtzugswarnung beim Feld verlassen: im Code nur über UpdateSummary mit "not HasFocus()" -> Verdacht, zu messen: im Forever-Client ist HasFocus() im
+ OnEditFocusLost-Handler noch wahr (Upload hat keine WARNUNG-TIEF-Zeile: nicht NODEV). Jetzt: der Feld-verlassen-Hook (UI_Sell 175–181) ruft die Warnung direkt,
+ WARNUNG-TIEF (mit Anlass "Feld fertig/Feld verlassen/erster Klick") und POST-ZWEITER-KLICK stehen in NODEV -> der nächste Upload belegt den Zeitpunkt.
+(a2) ENTSCHEID 19.12. 00:51/00:52 umgesetzt: UI_Sell 907–924 bestimmt je Aktualisierung die Gefahr: Se:BelowAllOffers (= Bedingung der Stopp-Zeile ohne "von Hand
+ getippt": Preis < günstigstes fremdes UND < V1-Vorschlag; Seller 1140–1149), VendorBeats (= Zeile "Händler zahlt mehr"), Netto/Stück < Einkaufspreis Ø 30 Tage (= Zeile
+ "Unter deinem Einkaufspreis"). p:Post (960–986): Gefahr für genau Item/Preis/Menge -> 1. Klick stellt NICHT ein, Knopf "Trotzdem einstellen (<Preis>)", Grund zuoberst
+ (Rang −1, auch in langen Sprachen sichtbar), Meldung "Nicht eingestellt – <Grund>. Nochmal klicken stellt trotzdem ein (10 s)."; 2. Klick innert ARM_S = 10 s stellt ein.
+ Preis/Item/Menge geändert oder 10 s vorbei -> wieder 1. Klick (Timer setzt den Knopf zurück). Die Bewaffnung bleibt bis zum bestätigten Einstellen (AUCTION_POSTED):
+ sperrt WoW das Einstellen, stellt der nächste Klick innert 10 s ein (s215). Alle Wege im Verkaufen-Fenster laufen über p:Post (Knopf; kein Tastatur-/Mausrad-Weg
+ vorhanden). Serie (BatchStep) und "Heute" unverändert (überspringen bzw. fragen schon). Grenzen: "unter allen Angeboten" = jede Zahl unter dem V1-Vorschlag
+ (so lautet die Bedingung der Stopp-Zeile; der Entscheid nennt sie) – liegt der Vorschlag 1c unter dem günstigsten, löst schon 1c weniger aus. Hinweis an den Supervisor:
+ soll "weit unter" eine Mindestgrenze bekommen (z. B. 20 % unter dem Vorschlag)? Ohne Entscheid so gelassen.
+ Gebühren-Rückfrage (W2-E) bleibt eigener zweiter Klick: Preis unter allen Angeboten UND hohe Gebühr -> 1. Klick Fehlpreis, 2. Klick Gebühren-Rückfrage, 3. Klick stellt ein.
+(b) Optionen › Verkaufen (UI_Main 4235/4441/4447–4449/4539–4540): Zeile "Preisschutz beim Einstellen" heisst "Warnhinweis vor dem Einstellen"; Tooltip sagt: Hinweis im
+ Fenster, Serie überspringt, zweiter Klick nur bei Preis unter allen Angeboten/Händler/Einkaufspreis. "Warnschutz"-Tooltip: Kaufen zweiter Klick; Serie/Neu einstellen/
+ Heute stellen nicht ein. Hinweis-Präfix im Fenster "Hinweis: " statt "Preisschutz: " (856). Seller-Serie behält "Preisschutz: " (dort wird wirklich übersprungen).
+(c) URSACHE BELEGT (R11-8): kein gemerkter Preis, sondern der Vorschlag: Se:SuggestRaw (Seller 1186–1196, vorher 1175) gab das eigene Angebot zurück, sobald es das
+ günstigste ist ("dein Angebot ist schon das günstigste") – nach dem 5c-Einstellen also 5c. Jetzt: liegt das eigene Angebot unter allen anderen (Stopp-Bedingung) UND
+ netto unter dem Einkaufspreis, frischer V1-Vorschlag; Hinweiszeile "Dein Angebot (5c) liegt weit unter allen anderen und unter deinem Einkaufspreis – Vorschlag neu
+ berechnet." (UI_Sell 857–862). Sonst bleibt das eigene günstigste Angebot der Vorschlag.
+
+TESTS
+ s879_zweiter_klick (normaler Preis 1 Klick; Stopp zuoberst trotz Händler-/Einstand-Zeilen; 1. Klick nicht, Knopf "Trotzdem einstellen", Grund; 2. Klick stellt ein;
+  Preis geändert / 10 s -> wieder 1. Klick): 879 PASS (12 Sprachen 12/12), Gegenprobe 878 FAIL 7. s879_optionen_text: 879 PASS, 878 FAIL 4.
+ s879_fehlpreis_vorschlag (eigenes 4s50 unter fremd 9s01, Einstand 27s03 -> Vorschlag 9s; Einstand 1c -> eigenes bleibt): 879 PASS, 878 FAIL 2.
+ Angepasst mit Begründung (prüften V1 "erster Klick stellt ein" bzw. wählten zufällig einen Preis unter allen Angeboten): s95, s12, s215 (neuer Ablauf ausdrücklich geprüft:
+  1. Klick nicht, 2. Klick ja), s2, s400, s47, s617, s65 (prüfen die Gebühren-Rückfrage/Fehler; Hilfe postClick2 klickt bei bewaffnetem Knopf gleich ein zweites Mal) –
+  alle auf 878 und 879 PASS.
+ 12 Sprachen: s879_zweiter_klick 12/12. s215 in 11 Sprachen FAIL – schon auf 878 genauso (der Test sucht das deutsche Wort "nochmal"), kein Rückschritt.
+ Voller Lauf (UI_REAL): 1166 bestanden, 5 fehlgeschlagen = die 4 bekannten (s274, s276_vs_bild, s806_wechsel_c, s808_alte_clients_b) + s880_fremd_mehrfach
+  (Test der nächsten Version H144, auf 879 erwartet rot).
+ Zum HINWEIS SUPERVISOR 02:30: Upload 19.12. 00:56 hat weder WARNUNG-TIEF noch AHS-POST (beide nicht NODEV) -> welcher V1BelowAll-Fall bei der Schlachtzugswarnung
+  vorlag, ist nicht belegbar; die fehlende ROTE ZEILE ist dagegen nachgebaut belegt (s879 auf 878: oberste Zeile "Verkauf zurzeit mit Verlust …", Stopp verdrängt).
+  Ab 879 beide Arten in NODEV (mit Anlass) – der nächste Upload belegt den Zeitpunkt.
+NÄCHSTE: H144 (Buchhaltung Mehrfach-Einstellen) – Ursache (a) im Upload belegt, 880 in Arbeit; (b) kein Fehler (Regel 5d), Zahlen im Bericht 880. Dann H142.
