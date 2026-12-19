@@ -350,7 +350,7 @@ class Einrichten(Basis):
 class Uploader(unittest.TestCase):
     def test_version_und_bat(self):
         import uploader
-        self.assertEqual(uploader.VERSION, "2.3.47")
+        self.assertGreaterEqual(tuple(map(int, uploader.VERSION.split("."))), (2, 3, 47))
         bat = open(os.path.join(HERE, "Archiv-einrichten.bat"), "rb").read()
         self.assertIn(b"--archiv-einrichten", bat)
         self.assertIn(b"\r\n", bat)

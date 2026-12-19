@@ -1,0 +1,33 @@
+# ARCHIV-ZENTRAL1 (Entscheid Nutzer 19.12. 10:57 "ich will den job automatisieren wie bei ahl"): das Archiv entsteht jede Stunde auf dem Server aus den
+# schon hochgeladenen AHSentinel.lua (privates Daten-Repo, nur lesen) und wird ins PRIVATE Archiv-Repo geschrieben (Variable ARCHIV_REPO, Geheimnis
+# ARCHIV_TOKEN: fein eingeschränkter Schlüssel NUR für das Archiv-Repo, "Contents: Read and write" – fügt der Nutzer selbst ein).
+# Angestossen jede Stunde von ahledger.yml (wie training.yml/forever.yml); eigener Prozess, NICHT im Stundenjob (Sprung-Leser bis ~265 MB je Datei).
+# Vorlage aus raidmaster/RaidMasterUploader/zentral/ – der Supervisor setzt sie nach ANGENOMMEN im Job-Repo ein (Pin = geprüfter Commit).
+name: Archiv (stündlich)
+on:
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: archiv
+  cancel-in-progress: false
+jobs:
+  archiv:
+    runs-on: ${{ fromJSON(vars.RUNNER_LANG || '["ubuntu-latest"]') }}
+    timeout-minutes: 10
+    steps:
+      - name: Uploader-Code (fester Stand)
+        uses: actions/checkout@v4
+        with:
+          repository: andreasuhlmann78-create/raidmaster
+          ref: RAIDMASTER_COMMIT          # beim Einsetzen durch den angenommenen Commit ersetzen
+          path: rm
+          sparse-checkout: RaidMasterUploader
+          persist-credentials: false
+      - name: Archiv
+        env:
+          DATEN_REPO: ${{ vars.DATEN_REPO }}
+          DATEN_TOKEN: ${{ secrets.DATEN_TOKEN }}
+          ARCHIV_REPO: ${{ vars.ARCHIV_REPO }}
+          ARCHIV_TOKEN: ${{ secrets.ARCHIV_TOKEN }}
+        run: python3 rm/RaidMasterUploader/zentral/archiv_zentral.py
