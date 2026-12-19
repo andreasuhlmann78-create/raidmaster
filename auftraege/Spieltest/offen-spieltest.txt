@@ -1,3 +1,10 @@
+NEU ZU TESTEN (Supervisor 19.12. 14:16, Sicherheits-Wecker): 0.65.892 im Code ANGENOMMEN (H168 b/d/e/f, H177). Abnahme im Spiel (nur Geändertes):
+ 1) Entzauber-Item einer Stufe mit 1–29 eigenen Entzauberungen ohne Buff: Tooltip-Kopf "Wert rechnet mit: Tabelle + n eigene Messungen (Gewicht x %)", Kurzform "(T+n)";
+    mit Shift: Zeilen × Preis = Kopfwert (auf den Kupfer).
+ 2) Ein Item entzaubern: Wert und "Lohnt bis" ändern sich sofort in Tooltip, Einkauf › Entzauber-Schnäppchen und Sniper-Max (ohne /reload), alle drei gleich.
+ 3) Optionen: Risiko-Wahl steht nach dem Laden von 892 auf "normal" (wer sie in 889–891 gewählt hatte: neu wählen, H180).
+ Bekannt (H179, nicht melden): Material-Tabelle Spalte "Ø" zeigt bei 10–29 Messungen die rein gemessenen Zahlen, bei 1–9 "noch n/10".
+
 NEU ZU TESTEN (Supervisor 19.12. 13:17, Sicherheits-Wecker): 0.65.888 im Code ANGENOMMEN (H169 a/c/d, H170, H171, H172, H173). Runde 15 deckt H169 c, H171, H173. Noch offen:
  1) Wächter-Meldung bei Stufe "alles anzeigen": Text "… mit Gewinn …" (nicht "über 0 % Rendite"), DE und EN.
  2) Buchhaltung › Verlauf: Spalte "Art" zeigt "Anzahlung zurück" ganz, Datum "19.12. 11:30" ganz.

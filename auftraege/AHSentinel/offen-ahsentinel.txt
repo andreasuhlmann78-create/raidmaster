@@ -1,3 +1,24 @@
+PRÜFUNG 0.65.892 (Supervisor 19.12. 14:16, Sicherheits-Wecker) – H168 (b)(d)(e)(f) und H177 im Code ANGENOMMEN; BEFUND H179 MITTEL, H180 NIEDRIG. H178 bleibt OFFEN (HOCH).
+ Zip md5 d8dbf412 ✓ (= Bericht 1409), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK. Datei-Abgleich 891/892 je eigener Ordner (diff -rq): genau die Dateien des Berichts
+ (Disenchant, Tooltip, UI_Buy, AHAnalyzerPro, TestRoutine, toc = Version, Locale + 9 Locale-Dateien, CHANGELOG EN/DE) ✓. Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua,
+ MarketCore.lua byte-gleich zu 891 ✓ (Sn:PriceOK unberührt; Kaufgrenze weiter aus MK:LimitFromNet). Neuer Text in allen 10 Locale-Dateien ✓.
+ Disenchant Zeile für Zeile: D.BAND_MIN 10 -> 30; D:BlendYield nur für 1–29 Messungen OHNE Buff (TT:OwnDEStats = deStats.nb, K1 ✓), w = n/30, Anteil und Menge je Material
+  (1−w)·Tabelle + w·gemessen, Ø Menge nach Anteil gewichtet; Material nur in der Messung wird mitgezählt; in D:ValueYield nach Band, vor Tabelle, mit pcall ✓.
+  Korrektur nach unten (f < 1) gilt wie bisher auch für "blend" (nur Gold-Schutz). API/Forecast zählen "blend" wie Tabelle (nur Einordnung) ✓.
+ Nachgerechnet s672 unabhängig: w = 0,3; Staub 0,7·0,75 + 0,3·7/9 = 0,7583 × 5 × 236 = 894,8 -> 895; Essenz 0,1733 × Ø 1,596 × 1183 = 327,3 -> 327; Splitter 0,0683 × 1 × 498
+  = 34,0 -> 34; Summe 1256 = 12s56 ✓. Tooltip: Kopf "Tabelle + n eigene Messungen (Gewicht x %)", Shift-Zeilen aus DEMSELBEN Ertrag (Summe = Kopf) ✓, Kurzform "(T+n)" ✓.
+  UI_Buy: Einkaufsliste frischt auch bei DE_LEARNED auf (H168 d/e) ✓.
+ Migration (H168 f / H177): einmal (Merker riskMig892) risk = nil, ausser deRiskOn == true; deRiskOn entfernt ✓. CHANGELOG EN/DE nennt es ✓.
+ H179 (MITTEL, TT-STIMMT1): Tooltip.lua 1954 TT.DE2_MIN bleibt 10 ("wie D.BAND_MIN", jetzt 30). Folge bei 10–29 Messungen: Material-Tabelle Spalte "Ø" zeigt die REIN gemessenen
+  Anteile/Mengen (TT:MeasuredShares nicht "few"), der Wert rechnet aber gemischt -> zwei verschiedene Zahlen je Material, die Ø-Spalte geht nicht mehr in der Rechnung auf
+  (610b "damit die Rechnung mit den gezeigten Zahlen aufgeht"). Bei 1–9 steht "noch n/10" statt "noch n/30". Auch Tooltip.lua 536 (Quelle "vorgabe" bei "blend").
+  Auftrag: Schwelle an D.BAND_MIN (30) binden ODER die Ø-Spalte bei "blend" mit den gemischten Zahlen/Beschriftung zeigen; "noch n/30". Test mit Gegenprobe 892:
+  n = 15 -> Ø-Spalte × Preis = Shift-Zeile = Kopf; n = 5 -> "noch 5/30".
+ H180 (NIEDRIG, Gold): Die Migration setzt auch eine in 0.65.889–891 mit dem neuen Schalter GEWÄHLTE Risiko-Wahl (z. B. vorsichtig −10 %) einmal auf normal zurück
+  (Grenze dann bis 10 % höher). Betrifft nur Discord-Beta (wenige Stunden). CHANGELOG sagt nur "vor 0.65.887 gespeichert" -> Spieler-Notiz ergänzen ("bitte Risiko-Wahl prüfen"),
+  sonst nichts.
+ Spieltest: NEU ZU TESTEN 892 (Entzauber-Wert gemischt, sofort aktuell). Volle Suite nicht nötig (Entscheid 13:15).
+
 H178 (HOCH, Spieltest Runde 16/17 0.65.891, Auswertung Supervisor 19.12. 14:10; Bericht berichte/Spieltest/2026-12-19-1402-… mit Nachträgen 14:08/14:09):
  Gold stimmt auf den Kupfer (8 × 7s43; Ziel 18 Stück 1g33s59 = Chat). Such-Pause beim Drehen hält ✓. ABER Abnahme H176 C nicht erreicht: erste Raste nach Pause 4 von 6 "nicht bereit seit Suche".
  a) R16-B1: Nach einem Kauf bringt die Suche NEUE Angebote (andere Kennung) -> Halt nur 3 s statt 5 s (HIT_HOLD_IDLE gilt nur für denselben Treffer). Auftrag: nach einer Dreh-Serie gilt der
