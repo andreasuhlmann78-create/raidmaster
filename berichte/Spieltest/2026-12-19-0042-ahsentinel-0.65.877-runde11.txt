@@ -131,3 +131,16 @@ Mengen/Chancen = hinterlegte Classic-Tabelle für Rüstung iLvl 61–65 (Disench
   ungemessen (Verdacht, zu messen: echte Entzauberungen iLvl 61 ohne Salvager zählen).
 Nebenbefund NIEDRIG: Einkauf-Suche "Staub" fand nur "Sternenstaubband", nicht "Seltsamer Staub"/"Illusionsstaub" (voller Name findet sie).
 Filter danach zurückgesetzt (Suchfeld leer, Qualität Grün, Entzauber-Schnäppchen an).
+
+== Nachtrag R11-13: Salvager-Messdaten Stufe 61 (Nutzer 01:12 "ich habe schon einige lvl 61 items mit salvager gedisst..da gibt es daten") ==
+Quelle: SavedVariables des Nutzers (nur gelesen, 19.12. 01:12): AHSentinel.lua A.db.deStats["2:11:a"] (grün, Band 11 = iLvl 61–65, Rüstung):
+  n = 224, alle mit Buff (b.n = 224), ohne Buff (nb) = keine. Materialien je Entzauberung:
+  Illusionsstaub 16204: 166/224 = 74,1 % x Ø 3,87 (642/166) = 2,866 Stück   (Tabelle ohne Buff: 75 % x 3,5 = 2,625)
+  Große ewige Essenz 16203: 53/224 = 23,7 % x Ø 3,08 (163/53) = 0,728 Stück (Tabelle: 20 % x 2,5 = 0,500)
+  Großer glänzender Splitter 14344: 5/224 = 2,2 % x 1 = 0,022 Stück          (Tabelle: 5 % x 1 = 0,050)
+  Mit den Tooltip-Preisen (17s60 / 3g22 / 2g07s45): brutto 2g89s39, −5 % = 2g74s92 -> Tooltip "mit Salvager: Wert 2g74s91" – stimmt (1c Rundung).
+  Verhältnis zur Tabelle 1,33 -> Tooltip "+33 %" – stimmt.
+GSSalvagerMess.lua (1658 Einträge, Gesamt MIT 1476 / OHNE 181) kennt Item und Itemstufe nicht ("?:?:?"), deshalb keine Zuordnung von "ohne Buff" zu Stufe 61.
+Ergebnis: AHS rechnet die Salvager-Zeile exakt aus den Messungen. Für Stufe 61 OHNE Salvager gibt es weiter 0 Messungen; die Kaufgrenze/Liste
+(ohne Buff, Entscheid E1/K1) beruht dort nur auf der Tabelle. Auffällig (Verdacht, zu messen): Splitter mit Buff 2,2 % statt 5 % (5 von 224,
+erwartet ~11) – kleine Zahl, kann Zufall sein.
