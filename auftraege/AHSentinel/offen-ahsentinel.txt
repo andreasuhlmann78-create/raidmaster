@@ -1,3 +1,8 @@
+ENTSCHEID NUTZER 19.12. 08:55 (Frage 18.12. 08:42 (2)): Entzauber-Liste kauft weiter jedes Teil mit Gewinn > 0, OHNE Mengen-Abschlag – "ja weil bei grossen Mengen der
+ Gewinn vermutlich grösser ist %". Nichts zu bauen. Begründung des Nutzers ist ein Verdacht, zu messen: AHS misst (Messauftrag MA5 Entzauber-Nachkalkulation) je Entzauber-
+ Runde Erlös gegen "erwartet" und Rendite in % nach Rundengrösse (z. B. < 10 / 10–50 / > 50 Teile), im Protokoll und im nächsten Bericht nach einer grossen Runde.
+ Fällt der Materialpreis durch eigene Verkäufe messbar, im Bericht melden (dann neue Frage an den Nutzer).
+
 H163 (NIEDRIG, ENTSCHEID NUTZER 19.12. 08:54 – Frage 18.12. 08:42 (1)) RENDITE-KNOPF AUS EINKAUF › ENTZAUBER-SCHNÄPPCHEN IN DIE EINSTELLUNGEN:
  Nutzer: "ja per default auf 20% wenns das gibt..sonst die tiefste stuffe". Der Knopf "Rendite ab x %" (UI_Buy 502/577, p.deRoiBtn) verschwindet aus Einkauf › Entzauber-
  Schnäppchen (wirkt dort seit 877 nicht mehr) und kommt als Einstellung in die Optionen (Bereich Kaufen bzw. Entzaubern, gleiche Stufen ROI_STEPS 20/30/50/100, Tooltip:
@@ -410,7 +415,7 @@ FREIGABE SUPERVISOR 18.12. 08:42 (Frage Bericht 0830 Punkt 3, doppelt geprüft: 
 
 WARTET AUF NUTZER (Supervisor 18.12. 08:42) – zu H106/877, nicht eilig, am Abend fragen:
  (1) [ENTSCHIEDEN 19.12. 08:54 -> H163] Rendite-Knopf ("Rendite ab x %") bleibt in Einkauf › Entzauber-Schnäppchen sichtbar, gilt dort aber nicht mehr (nur für "Lohnt bis" in Markt/Tooltip/Flippen und den
-     Wächter). Soll er dort auch weg (verschoben z. B. nach Einstellungen)? (2) Die Liste nimmt jetzt jedes Teil mit 1c Gewinn ohne Mengen-Abschlag (viele Käufe
+     Wächter). Soll er dort auch weg (verschoben z. B. nach Einstellungen)? (2) [ENTSCHIEDEN 19.12. 08:55: so gewollt, kein Abschlag – Messung siehe ENTSCHEID oben] Die Liste nimmt jetzt jedes Teil mit 1c Gewinn ohne Mengen-Abschlag (viele Käufe
      drücken den Materialpreis) – so gewollt? Verdacht, zu messen: Erlös der nächsten Entzauber-Runde gegen "erwartet".
 
 PRÜFUNG 0.65.876 (Supervisor 18.12. 07:15, Sicherheits-Wecker) – 876 (H136 "Kauf-Schritte" statt "Käufe", nur Messung) ANGENOMMEN. Kein Befund. H136 erledigt.
