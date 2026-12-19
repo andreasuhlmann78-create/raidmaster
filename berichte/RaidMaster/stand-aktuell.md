@@ -1,17 +1,17 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 19.12.2026 10:35 · Uploader 2.3.46 · main 8ccb8935
+## Stand 19.12.2026 11:04 · Uploader 2.3.47 (2.3.48 auf Prüfzweig) · main 8ccb8935
 - Job-Repo-Pins: ahledger/historie/hist_waechter 48b447f5 (PIN-HORDE, 19.12.; Rückwege d77e7444/e9ab457d/5288585c), waechter_training a2a2b3fd, training 7de47e97.
 - Zur Abnahme:
   * gehirn-speicher 6462200f (HÖCHSTE STUFE);
   * teilscan a26dacc4;
   * allianz-tabellen 5b03ee66;
-  * prognose3 3e48f758; preisdb1-pin 4e71051a (angenommen, Einsatz nach Discord Schritt 4); archiv-uploader1 bc33194d (Uploader 2.3.47);
+  * prognose3 3e48f758; preisdb1-pin 4e71051a (angenommen, Einsatz nach Discord Schritt 4); archiv-zentral1 7eca9842 (Uploader 2.3.48, Server-Archiv);
     bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
+  * 19.12. 1103: ARCHIV-ZENTRAL1 (Server-Archiv, Anleitung Schlüssel) zur Prüfung;
   * 19.12. 1034: ARCHIV-UPLOADER1 gebaut, Uploader 2.3.47 (pruefung/archiv-uploader1 bc33194d);
   * 19.12. 1008: ARCHIV-UPLOADER1 Plan (archiv_config.json, Archiv-einrichten.bat, Tagesdateien, Whitelist);
-  * 19.12. 0945: PREIS-DB1 Nachbesserung P1–P3 (Budget je Aufrufer), Korrektur fremd.py;
 
 ## Übergabe an den Nachfolger am PC
 - Gerade in Arbeit: nichts halb. Alles ist gepusht (main + Prüfzweige).
@@ -38,7 +38,7 @@
 2. teilscan a26dacc4 nach Abnahme; ahl-vorrang nur, wenn wieder "wartet" ohne abruf_von.
 3. WAECHTER-A1 bauen nach Abnahme des Plans (Bericht 2026-12-17-0914): Regel E-A, Gold-Limit 2'000/5'000/10'000 g, rollende Prüfmenge.
 4. MARKT-HORDE-EU1 angenommen (main dddd3502); nach Pin 48b447f5: Platz (c) und Tempo (d) nach dem ersten vollen Tag messen, Bericht.
-4b. ARCHIV-UPLOADER1: 2.3.47 zur Prüfung (bc33194d); nach Übernahme Bot-Tests grün abwarten, erster echter Lauf: Meldezeile 'Archiv: …' prüfen.
+4b. ARCHIV: 2.3.47 auf main (erster Lauf belegt); ARCHIV-ZENTRAL1 zur Prüfung; Nutzer: ARCHIV_TOKEN/ARCHIV_REPO im Job-Repo.
 5. Plan c) Gehirn (Bericht 2026-12-15-0437) nur nach Entscheid.
 6. PREIS-DB1: Schritt 3 zur Prüfung; dann Discord Schritt 4, erste Übernahme auf dem Server (5).
 

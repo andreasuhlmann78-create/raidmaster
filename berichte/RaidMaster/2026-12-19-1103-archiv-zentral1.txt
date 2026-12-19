@@ -1,0 +1,25 @@
+Bericht RaidMaster-Sitzung · 19.12.2026 11:03 · ARCHIV-ZENTRAL1 – Archiv stündlich auf dem Server, umgesetzt, zur Prüfung (kurz)
+Prüfzweig: pruefung/archiv-zentral1 7eca9842779a1b57cff98559a6c75a7e577deee7 (Basis main). Uploader 2.3.48 (nur interne Erweiterung von archiv.py; am PC gleich).
+a) Vorlage zentral/archiv.yml: workflow_dispatch, runs-on RUNNER_LANG (Speicher), timeout 10 Min., concurrency "archiv", Code per Pin, sparse RaidMasterUploader,
+   kein eigener Zeitplan. Anstoss in ahledger.yml (Supervisor) wie für training/forever: Schritt "Archiv anstossen" mit
+   POST …/actions/workflows/archiv.yml/dispatches {"ref":"main"} (actions: write ist dort schon gesetzt).
+b) zentral/archiv_zentral.py ruft archiv.archivieren (EINE Quelle; neu nur: Quelle als Funktion = Bytes aus dem Daten-Repo, und "extra"-Dateien im selben Commit).
+   Quelle: Daten-Repo main, aktuell/<Rechner>/<spiel>/<konto>/AHSentinel.lua.gz. Nur Dateien mit neuer sha (Stand server/stand.json im Archiv-Repo, Pfad nur als
+   sha256-Kürzel – kein Rechnername im Archiv). Ohne neue sha: kein Lesen, kein Commit.
+c) Schlüssel – ANLEITUNG FÜR DEN NUTZER (keine Sitzung sieht ihn):
+   1. github.com -> Settings -> Developer settings -> Fine-grained tokens: den schon für das Archiv angelegten Schlüssel wiederverwenden (nur goldsentinel-archiv,
+      Contents: Read and write) ODER einen neuen genau so anlegen.
+   2. Repo goldsentinel-ahledger -> Settings -> Secrets and variables -> Actions -> "New repository secret": Name ARCHIV_TOKEN, Wert = Schlüssel.
+   3. Reiter "Variables" -> "New repository variable": Name ARCHIV_REPO, Wert = <Besitzer>/goldsentinel-archiv.
+   Fehlt eins: Lauf grün mit "Archiv aus (ARCHIV_REPO/ARCHIV_TOKEN fehlt)". Archiv-Repo nicht privat: rot, nichts geschrieben.
+d) Zwei Schreiber (Server + Uploader 2.3.47/48) – belegt per Test: Uploader zuerst, dann Server -> Tagesdateien bytegleich, Commit nur "0 Tagesdatei(en) + Stand";
+   Server zuerst, dann Uploader -> kein Commit (0 neu); gleichzeitig (Zweig bewegt sich) -> neuer Versuch, beide Einträge, keine Doppelten.
+   Stand-Datei wird nur geschrieben, wenn sie sich ändert (Test: zweimal nichts geschafft -> kein zweiter Commit).
+e) Wächter: bleiben Dateien wegen Zeitlimit offen, merkt server/stand.json "offen_seit"; ab 3 Std. -> rot ("::error::Archiv liegt über 3 Std. hinter …").
+   Läuft der Ablauf gar nicht, sieht das nur ein Wächter von aussen – Vorschlag: hist_waechter.yml prüft das Alter des letzten Archiv-Laufs mit (eigener Auftrag).
+f) Tests: test_archiv_zentral 13, Suite 847 bestanden; Bot-Tests lokal OK, Zip passt (27 Dateien). Gegenproben alle 9 ROT: neue sha nicht geprüft; Lauf ohne neue
+   Daten; Rechnername im Stand; Wächter aus; Rest als gelesen gebucht; öffentliches Archiv erlaubt; ohne Schlüssel nicht grün; Stand-Commit ohne Änderung;
+   ersetzt statt vereinigt.
+   Echte Daten (lokal, Daten-Repo-Klon, Nachbau-Archiv): 12 AHSentinel-Dateien (5 Spiele, 3 Konten), 46'025 Einträge -> 238 Tagesdateien, 6 s, Spitze 273 MB;
+   15'076 Werte ohne Freigabe verworfen. Danach je Stunde nur die geänderten Dateien.
+Danach: Supervisor setzt archiv.yml mit Pin 7eca9842 und den Anstoss; Nutzer fügt ARCHIV_TOKEN/ARCHIV_REPO ein.
