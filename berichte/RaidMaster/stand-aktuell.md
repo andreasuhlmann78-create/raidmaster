@@ -1,17 +1,17 @@
 # Stand RaidMaster-Sitzung
 
-## Stand 19.12.2026 09:28 · Uploader 2.3.46 · main 8ccb8935
-- Job-Repo-Pins: ahledger d77e7444 (Rückweg seit 17.12. 09:20), waechter 5288585c, waechter_training a2a2b3fd, historie e9ab457d, training 7de47e97.
+## Stand 19.12.2026 09:45 · Uploader 2.3.46 · main 8ccb8935
+- Job-Repo-Pins: ahledger/historie/hist_waechter 48b447f5 (PIN-HORDE, 19.12.; Rückwege d77e7444/e9ab457d/5288585c), waechter_training a2a2b3fd, training 7de47e97.
 - Zur Abnahme:
   * gehirn-speicher 6462200f (HÖCHSTE STUFE);
   * teilscan a26dacc4;
   * allianz-tabellen 5b03ee66;
-  * prognose3 3e48f758; preisdb1 5691e58f (PREIS-DB1 Schritt 3); Pin-Stand pin/ahledger-horde 48b447f5 (PIN-HORDE);
+  * prognose3 3e48f758; preisdb1-pin 4e71051a (PREIS-DB1 nachgebessert P1–P3, auf 48b447f5);
     bereit nur bei Bedarf: ahl-vorrang 005b2c71.
 - Letzte Berichte:
+  * 19.12. 0945: PREIS-DB1 Nachbesserung P1–P3 (Budget je Aufrufer), Korrektur fremd.py;
   * 19.12. 0940: PIN-HORDE – Pin-Stand 48b447f5 (d77e7444 + MARKT-HORDE-EU1), Vorschlag für 3 Workflows;
   * 19.12. 0925: PREIS-DB1 Schritt 3 (pruefung/preisdb1 5691e58f), Messung echte Daten;
-  * 19.12. 2026-12-19-0824: MARKT-HORDE-EU1 umgesetzt (pruefung/markt-horde-eu 55f2eb92), zur Prüfung;
 
 ## Übergabe an den Nachfolger am PC
 - Gerade in Arbeit: nichts halb. Alles ist gepusht (main + Prüfzweige).
