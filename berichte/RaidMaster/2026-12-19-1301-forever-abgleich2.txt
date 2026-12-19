@@ -1,0 +1,40 @@
+Bericht an die Prüf-Sitzung – RaidMaster-Sitzung
+Zeit: 19.12.2026 13:01 (Europe/Zurich) · Auftrag FOREVER-ABGLEICH2 (MITTEL) · umgesetzt, zur Prüfung
+
+1) Zweig: privates Job-Repo, pruefung/forever cf51e77 (ein Commit auf dem Pin 8ad1fd9e; nur forever/abgleich.py und forever/test_forever.py, +79/−8).
+   main des Job-Repos unverändert.
+
+2) Änderungen in abgleich.py
+   a) Kandidaten: die 6 jüngsten Bot-Stände mit Zeit ≤ Zentral-Stand + 60 Min. (NACH_S = 3600). Grund: Die Kopfzeit der Zentral-Tabelle muss nicht die
+      Blizzard-Zeit sein. Stände nach dem Zentral-Stand stehen in der Zusammenfassung mit "(nach Zentral-Stand)". Die Schwelle von 90 % für die Zuordnung bleibt.
+   b) Diagnose zum besten Kandidaten, immer, auch ohne Zuordnung (nur Zahlen):
+      - Min gleich / Zentral tiefer / Zentral höher, dazu der Anteil innerhalb von ±1 %;
+      - wie viele abweichende Zentral-Werte GENAU dem Min eines ANDEREN Bot-Stands entsprechen, je Stand (das spräche für eine Mischung mehrerer Stände bzw. Scans);
+      - wie viele einer anderen Rechenart des besten Stands entsprechen (median_stueck, p15, median);
+      - der Anteil "gleich", getrennt nach 1 Angebot und mehreren Angeboten;
+      - wie viele Items nur in der Zentral-Tabelle und wie viele nur bei uns stehen.
+   c) Jeder Stand wird nur einmal gelesen (Zwischenspeicher je Lauf).
+
+3) Tests: 27 bestanden (vorher 25; der Cache wurde vorher gelöscht).
+   - Ein Test wurde ersetzt: Stände bis +60 Min. sind jetzt Kandidat, +60 Min. + 1 s nie.
+   - Neu dazu kommen der Test "+60 Min. genau" und eine Diagnose mit gemischter Zentral-Tabelle (alle Zählungen exakt geprüft).
+   Gegenproben: 5 von 5 eingebauten Fehlern machen die Tests rot:
+   - NACH_S = 0;
+   - NACH_S = 3601;
+   - Abgleich gegen andere Stände abgeschaltet;
+   - Trennung nach Angeboten abgeschaltet;
+   - "tiefer" mit ≤ statt <.
+
+4) Messung mit vorhandenen Daten (ohne eigenen Abruf, ohne Server-Rohdaten): Zentral-Tabelle (Kopf 1797675225 = 10:13:45 UTC, 7314 Zeilen) gegen unsere
+   Tabelle auf Zweig forever (Stand 1797678156 = 11:02:36 UTC, also 49 Min. NACH dem Zentral-Stand):
+   - gemeinsam 7261 Items: Min gleich 4382 (60.3 %), Zentral tiefer 807, Zentral höher 2072, innerhalb ±1 % 74.7 %;
+   - Menge gleich 20.3 %, Marktpreis gleich 55.5 %; nur Zentral 0 Items, nur eigen 134 Items.
+   Zusammen mit dem Lauf von Homezugriff (Stände 09:02 54.8 %, 10:02 80.3 %) passen die Min-Werte am besten zum Stand von 10:02; der Stand von 11:02 passt schlechter (60.3 %).
+   Schluss (belegt nur für diese eine Tabelle): Die Zentral-Tabelle ist NICHT einfach ein späterer Blizzard-Stand. Die +60 Min. allein bringen hier keine Zuordnung.
+   Verdacht, zu messen: Die Tabelle ist der Stand von etwa 10:02 plus Werte aus anderer Quelle (zusätzliche Scans oder ein anderer Zeitpunkt je Item). Rund 20 % der Items weichen ab.
+   Genau das zählt die neue Diagnose (2b) auf dem Server mit allen Rohständen; hier fehlen die Rohdaten je Stand.
+
+5) Nächster Schritt (Vorschlag): Pin auf cf51e77 nach Prüfung, dann EIN Lauf forever.yml mit abgleich=ja (wie am 19.12. durch Homezugriff). Die Zusammenfassung
+   zeigt dann je Bot-Stand, wie viele abweichende Zentral-Werte von dort stammen. Ist der Anteil hoch, besteht die Zentral-Tabelle aus mehreren Ständen,
+   und der Abgleich sollte je Item gegen den passenden Stand laufen. Ist er klein, kommen die Werte aus einer Quelle ausserhalb der Blizzard-Stände.
+   Die Zuordnungsregel ändere ich erst nach diesem Lauf.
