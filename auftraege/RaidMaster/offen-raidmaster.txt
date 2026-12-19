@@ -5,6 +5,16 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+ABNAHME-LISTE (Supervisor 19.12. 11:35, E-Regel 11:08) – zwei liegengebliebene Punkte entschieden:
+ (1) teilscan a26dacc4 (VOLLSCAN-ZU1 Cloud-Filter, Bericht 12.12. 08:19): NICHT EINSETZEN, begründet abgeschlossen. Grund: AHS 0.65.657 speichert Teil-Scans seit 12.12. nicht mehr
+     als vollständig (Prüfung 60cd6e549); die Cloud-Erkennung sieht laut Bericht nur die letzten 10 Scans je Datei (m1d) – die drei Teil-Scans vom 12.12. sind daraus längst
+     verschwunden, der Filter fände heute nichts; die 14-Tage-history läuft bis 26.12. von selbst aus. Ein Umbau auf den neuen Gehirn-Stand lohnt nicht. Zweig darf bleiben.
+ (2) prognose3 3e48f758 (GEHIRN-PROGNOSE1, prognose2 am 06.12. ANGENOMMEN): BEFUND – nie eingesetzt. Weder main noch Pin ahledger (33044288) noch Pin training (7de47e97)
+     enthalten Prognose-Code. AHS "Wann verkaufen"/"Verkaufsdauer" bekommt darum keine Prognose. Fehler des Supervisors (Staffel 07.12. nicht nachgeprüft).
+     AUFTRAG PIN-PROGNOSE (HOCH, Tempo-Regel): Pin-Stand = 33044288 + die 4 Dateien von 3e48f758 (gehirn.py, hist_train.py, training.py, test_prognose.py), Konflikte mit
+     GEHIRN-GEDAECHTNIS1/-SPEICHER1 sauber lösen; Suite, Gegenprobe (Prognose aus -> test_prognose rot), Speicher Stundenjob (≤ 300 MB) und Training lokal mit echten Daten;
+     prognose_sicher-Auflage (Plan 721) belegen. Danach setzt der Supervisor ahledger.yml UND training.yml auf diesen Stand (Rückwege 33044288 / 7de47e97).
+
 PRÜFUNG ARCHIV-ZENTRAL1 (Supervisor 19.12. 11:20) – zu Bericht 63751ba7f, 7eca9842: ANGENOMMEN, EINGESETZT.
  Selbst nachgeprüft: test_archiv + test_archiv_zentral 37 passed; auf main cherry-pick 5434dfcbd, Bot-Tests 50474788942 success.
  Im Job-Repo: archiv.yml mit Pin 7eca9842, ARCHIV_REPO mit Rückfall auf den Repo-Namen (keine Variable nötig), Anstoss jede Stunde aus ahledger.yml.
