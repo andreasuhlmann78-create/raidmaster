@@ -1,0 +1,16 @@
+Spieltest Runde 18 – AHSentinel 0.65.893 – Abnahme H176 (R16-B1 Halt 5 s auch für neue Treffer, Countdown ~1,2 s) – externer Prüfer
+Zeit: 19.12.2026 14:27–14:30 (Europe/Zurich) · Version im Spiel 0.65.893 · Ziel Gemusterte bronzene Armschienen (Max 7s64, 18 Stück, vom Prüfer neu gesetzt) · keine Namen.
+Methode wie Runde 16/17: 6 Versuche "Treffer kaufbar, 4 s nicht drehen, dann 3 Rasten im 0,7-s-Takt" + 1 Serie im 1,2-s-Takt; Messzeilen nach /reload (Protokoll 14:29:46).
+Gold/Buchhaltung: ledger 14:27–14:30 = 13 Sniper-Käufe Item 2868 je 7s41 = 9633 = 96s33 ✓ auf den Kupfer. Stand 0 -> 13/18.
+
+ERGEBNIS – ABNAHME BESTANDEN (Sniper-Teil H176):
+ Versuche 0,7-s-Takt: 10 Käufe aus 18 Rasten (891: 8/18; die ersten 3 Versuche 6 Käufe statt 3).
+ Erste Raste nach der Pause: in allen Versuchen gekauft (SNIPER-KAUF "Rasten 1 · 1. Raste->gekauft 0,22–0,36 s"); KEINE Raste mehr mit "nicht bereit seit Suche"
+  unter 3,7 s (891: 4 von 6 mit 0,04–0,87 s) -> Ziel ≤ 1 von 6: 0 von 6 ✓ (R16-B1 erledigt-Hinweis).
+ Alle Rasten ohne Kauf: "nicht bereit seit Kauf 0,82–1,65 s" = Sperre nach dem eigenen Kauf (M6 Kauf -> Server bereit 1,06–1,66 s, Median ~1,12 s).
+ 1,2-s-Takt (14:29:03/04/06): 3 von 3 gekauft ✓ (Raste->gekauft 0,32/0,34 s).
+ M3 nach Dreh-Serie 5,25 s / 3,03 s; Suchstarts "1,2 s nach der letzten Raste" und "kein wartender Treffer mehr" ✓ wie beschrieben.
+ "andere Anfragen nach Käufen: Blizzard/fremd 1–2" bleibt (Client, siehe Nachtrag Runde 16/17) – deshalb im 0,7-s-Takt nur jede zweite Raste.
+FOLGERUNG FÜR DEN NUTZER: Optimaler Drehtakt ~1,2 s (jede Raste kauft); schneller drehen bringt nichts, weil der Client/Server nach jedem Kauf ~1,1 s sperrt.
+NOCH OFFEN: Countdown-Text "Server bereit in ~x s" im Bild nicht einzeln abgelesen (nächste Runde); 892 (Entzauber T+n, sofortige Änderung) braucht eine Entzauberung
+ durch den Nutzer.
