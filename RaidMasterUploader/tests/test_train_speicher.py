@@ -42,7 +42,9 @@ class Ausduennen(unittest.TestCase):
         duenn = self.faelle(2)
         von, bis = hist_fest.PRUEFMENGE["von"], hist_fest.PRUEFMENGE["bis"]
         ab = int(tht.T + 600) - training.LERN_TAGE * 86400
-        erwartet = [f for f in alle if von <= f[0] < bis or (f[0] >= ab and (f[0] // H) % 2 == 0)]
+        import plan_c
+        r_von, r_bis = plan_c.fenster(tht.T + 600)                                      # PLAN-C1 (a): rollende Menge vollständig wie V1
+        erwartet = [f for f in alle if von <= f[0] < bis or r_von <= f[0] < r_bis or (f[0] >= ab and (f[0] // H) % 2 == 0)]
         self.assertEqual(duenn, erwartet)
         self.assertEqual(len([f for f in duenn if von <= f[0] < bis]), len([f for f in alle if von <= f[0] < bis]))   # feste Menge vollständig
         self.assertLess(len(duenn), len(alle))

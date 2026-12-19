@@ -296,6 +296,9 @@ class Training:
                  f"Dauer Verlauf {t_verlauf:.0f} s, Geschichte {m3.get('dauer_s', 0):.0f} s, gesamt {erg['dauer_s']:.0f} s.")
         if m3.get("treffer"):
             self.log(hist_train.treffer_zeile(m3["treffer"]))
+        if (m3.get("plan_c") or {}).get("baender"):
+            import plan_c
+            self.log(plan_c.zeile(m3["plan_c"]))
         if m3.get("fest"):
             import hist_fest
             self.log(hist_fest.zeile(m3["fest"]))
@@ -310,6 +313,15 @@ class Training:
         self.log("Training Speicher-Spitze (MB, bis Ende des Teils): Verlauf-Training " + f"{t_verlauf_mb}; "
                  + ", ".join(f"{k} {v}" for k, v in spm.items()) + f"; Grenze {SPEICHER_GRENZE_MB[0] or 'keine'}.")
         return "uebernommen" if erg.get("uebernommen") or m3.get("uebernommen") else "gerechnet"
+
+    def _gehirn_json(self) -> dict | None:
+        """PLAN-C1 / G-4: auswertung/gehirn.json aus dem Zweig "verlauf" (Prüfstein AHledger je Lage × Band) – nur lesen; fehlt/kaputt -> None."""
+        try:
+            head = self.api.head(verlauf.BRANCH)
+            sha = next((e.get("sha") for e in self.api.tree(head) if e.get("path") == "auswertung/gehirn.json"), None) if head else None
+            return json.loads(self.api.blob_text(sha).decode("utf-8")) if sha else None
+        except Exception:  # noqa: BLE001
+            return None
 
     def _klassen(self) -> dict[int, str]:
         """ITEM-KLASSE: {id: klasse} aus den aktuellen eigenen Scans (AHSentinelDB.fcGroups, klassen.lies) – leer, wenn keiner sie enthält."""
@@ -377,8 +389,11 @@ class Training:
         # Das tägliche Nachziehen lässt die Geschichte wachsen (Beleg: 7d "fertig" 07.12. 10:29 UTC -> 821'762 -> 1'055'372 Fälle): ausserhalb der
         # festen Menge nur die letzten LERN_TAGE Tage -> die Spitze bleibt beschränkt.
         ab = int(self.clock()) - LERN_TAGE * 86400
+        import plan_c
+        r_von, r_bis = plan_c.fenster(self.clock())                         # PLAN-C1 (a): rollende Prüfmenge vollständig behalten (wie V1)
         faelle_alle, info = hist_train.lies_historie(self.api, self.log, min_werte=1,   # Entscheid 08:19: ALLE Items (ab 1 Punkt im Fenster)
-                                                     behalten=lambda t: von <= t < bis or (t >= ab and (t // 3600) % LERN_SCHRITT == 0))
+                                                     behalten=lambda t: von <= t < bis or r_von <= t < r_bis
+                                                     or (t >= ab and (t // 3600) % LERN_SCHRITT == 0))
         schritt("laden_geschichte")
         faelle_h = [f for f in faelle_alle if f[10] >= hist_train.FENSTER_MIN_WERTE]   # bisherige Rechnung unverändert (dichte Fälle)
         preise = info.pop("preise_je_item", None)                           # TRAIN-TREFFER: nur Messung, nicht ins Ergebnis
@@ -413,7 +428,7 @@ class Training:
             # BEFUND TRAIN-SPEICHER (2): die Allianz-Messung (F, nur gemessen, nie übernommen) ist NICHT mehr im Training – sie brauchte ~370 MB
             # (Messung 07.12.: Spitze 818 MB mit, 447 MB ohne). Ergebnis F steht im Bericht 0753/0929; eine getrennte Messung wäre ein eigener Ablauf.
             schritt("treffer")
-            fest = hist_fest.lauf(faelle_alle, alt.get("fest"), kl, None)
+            fest = hist_fest.lauf(faelle_alle, alt.get("fest"), kl, None, rf=(r_von, r_bis))   # PLAN-C1 (a): rollende Menge nie gelernt
             schritt("feste_menge")
             m3["grund_vorher"] = m3.get("grund")
             if fest.get("uebernommen"):                                      # Verlauf-Tor bleibt als Veto (eigene Scans/Verlauf, Bericht C)
@@ -431,6 +446,14 @@ class Training:
             raise
         except Exception as e:  # noqa: BLE001
             self.log(f"Training: feste Menge – Fehler ({type(e).__name__}: {str(e)[:200]}) – Regel wie bisher.")
+        try:                                                                   # PLAN-C1: rollende Menge + "Mischung bei Sprung" – nur Messung und "frei"
+            m3["plan_c"] = plan_c.lauf(faelle_alle, m3.get("betrieb"), kl, self.clock(), ahl=plan_c.ahl_je_band(self._gehirn_json()))
+        except MemoryError:
+            raise
+        except Exception as e:  # noqa: BLE001
+            self.log(f"Training: PLAN-C1 – Fehler ({type(e).__name__}: {str(e)[:200]}) – Schutz bleibt.")
+            m3["plan_c"] = {"fehler": type(e).__name__, "frei": {}}
+        schritt("plan_c")
         m3["faelle_alle"] = len(faelle_alle)
         del faelle_alle
         m3["wechsel"] = hist_train.wechsel(alt, m3)
