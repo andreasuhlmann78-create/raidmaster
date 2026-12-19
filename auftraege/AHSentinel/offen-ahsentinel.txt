@@ -15,6 +15,18 @@ PRÜFUNG 0.65.884 (Supervisor 19.12. 09:16, Sicherheits-Wecker) – H150 Schritt
  Tests laut Bericht: 4 neue Szenarien 884 PASS mit Gegenprobe 883 FAIL, 12 Sprachen PASS, voller Lauf 1182/4 (die 4 bekannten). Im Nachbau sind Bildzahlen kein Messwert
  (Takt 100 ms) – Beleg H150 Schritt 2 erst aus dem nächsten Upload mit Vollscan.
 
+H167 (MITTEL, ENTSCHEID NUTZER 19.12. 09:38 – PLAN ZUERST, Supervisor prüft den Plan) Einkaufsliste = nur, was man jetzt lohnend kaufen kann:
+ Anlass (Bilder 09:30/09:31): Einkauf › Rüstung zeigt "Helle Stiefel" (7s33, Gewinn +35), im Sniper sind alle 12 Angebote "zu teuer" (Max = Lohnt bis 7s23).
+ Wortlaut Nutzer: "wenn das item nicht mehr kaufbar ist soll es aus der liste verschwinden und erst wieder auftauchen wenn es angebote hat die lukrativ sind
+ ... das Fenster im Kauf muss sich ständig refreshen".
+ a) Eine Zeile steht nur, solange es ein Angebot gibt, das der Sniper auch kaufen würde (Preis ≤ "Lohnt bis" nach der Rendite-Einstellung aus H163, gleiche Rechnung
+    wie Sniper-Max – EINE Quelle, nie zwei Formeln). Sonst verschwindet sie und kommt von selbst zurück, sobald ein solches Angebot da ist.
+ b) Die Liste frischt sich laufend auf (nach jedem Scan, Sniper-Treffer, Kauf, weggeschnappt), ohne Sprung der Auswahl/Scrollposition und ruckelfrei
+    (leistung.md: Portionen, kein Bild > 16 ms, kein OnUpdate ohne Grund).
+ c) Gilt der Entscheid 08:56 "alles mit Gewinn" damit als Standard für die SICHTBARKEIT nicht mehr? Im Plan darlegen, wie H163 (Option Rendite-Stufe,
+    Standard "alle mit Gewinn") und H167 zusammenpassen; bei Widerspruch NICHT selbst entscheiden -> Frage an den Supervisor (geht an den Nutzer).
+ d) Tests mit Gegenprobe: Angebot fällt unter/steigt über Lohnt bis, gekauft, weggeschnappt, Scan ohne Angebot; Sniper und Liste zeigen dasselbe.
+
 NUTZER-BILDER 19.12. 09:30/09:31 (0.65.884, Einkauf › Rüstung mit Tooltip + Sniper "Helle Stiefel") – Auswertung Supervisor 09:35:
  NACHGERECHNET, GEHT AUF (auf 1 Kupfer): Tooltip Entzaubern Materialien 0,683×4,97×1s45 + 0,163×1,59×12s83 + 0,154×1×5s81 = 9s14, − Gebühr 5 % (46) = Wert 8s68;
   Gewinn 8s68 − 7s48 = 1s20 (+16 %); Händler 3s31 − 7s48 = −4s17 (−56 %); Lohnt bis 8s68 ÷ 1,2 = 7s23; Salvager 9s97 − 7s48 = 2s49. Liste: Gewinn/Rendite aller
