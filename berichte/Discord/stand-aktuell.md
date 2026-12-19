@@ -4,7 +4,7 @@
 
 ## Gerade in Arbeit
 - SICHER1 / SICHER-UMZUG1 Teil Discord: angenommen, auf main (1.5.220). Umschalten beim Umzug (Einzelheiten privat).
-- Marktbericht 11:56 UTC rot (Discord 429): Warten/erneut versuchen eingebaut, Bericht 2026-12-19-1304.
+- Marktbericht 11:56 UTC rot (Discord 429): Warten/erneut versuchen eingebaut, Bericht 2026-12-19-1301.
 - FOREVER-ORDNER1: Bot 1.5.219 auf main; /var/lib/gs-forever angelegt (Homezugriff 19.12. 07:50 UTC, 2750 raidmaster:gsrunner, Probe ok).
   Bot setzt 640 selbst (chmod, unabhängig von der umask). Offen: nach dem ersten Lauf stat einer echten Bot-Datei + gsrunner liest (Homezugriff).
 - FOREVER-PREIS1 Teil A + Bedingung 9 + VERZUG1: angenommen, auf main (1.5.218). Schnittstelle A->B = Bot-Format; RaidMaster stellt B um.
