@@ -105,3 +105,15 @@ Kaufen › Einkauf mit "Entzauber-Schnäppchen: an" (Rüstung, 102 Einträge, 00
 Vergleich: Kaufen › Schnäppchen sortiert per Kopfklick (Bester/Stk. v) – funktioniert.
 R11-B8 NIEDRIG/WUNSCH (zur Rückfrage an den Nutzer): Entzauber-Liste nach Rendite/Preis/Gewinn sortierbar machen (sortValue) und ggf. einen
   Listenfilter "Gewinn ab …"/"Rendite ab …" – getrennt vom Knopf für "Lohnt bis" (Entscheid H106: Liste ohne %-Grenze beachten).
+
+== Nachtrag R11-11: Itemstufe 61 beim Entzaubern (Frage Nutzer 01:01 "gibt es keine lvl61 items wenn man sie disst?") ==
+Einkauf, Rüstung, iLvl ab 61, Entzauber-Schnäppchen an (01:01–01:02): "Alle 253 lohnenden Teile liegen ausserhalb der Itemstufe aus den
+Suchfeldern." -> kein Rüstungsteil ab iLvl 61 mit Gewinn > 0.
+Normale Liste (Entzauber aus): 70 Seiten iLvl 61–63 (z. B. Hyperionhelm 63, Kriegsanführer-Schultern 61), günstigste ~2g50–2g54, 85–102 % Markt.
+Tooltip Kriegsanführer-Schultern (iLvl 61, Stufe 56, Preis 2g53): Materialien 2g17s57 − Gebühren 10s88 = Wert 2g06s69 ("Wert rechnet mit:
+Standard (n ohne Buff = 0 < 10)") -> "Entzaubern: Gewinn −46s31 (−18 %)". Zusatzzeile "mit Salvager: Wert 2g74s91 (+33 %, gemessen n = 224)"
+-> mit Salvager wären es +21s91 (+9 %). Rechnung stimmt.
+Ergebnis: iLvl-61-Teile gibt es; ohne Salvager-Buff lohnen sie zurzeit nicht (Entscheid E1/K1: Kaufgrenze und Liste ohne Buff, Salvager nur
+Zusatzangabe). Hinweis: "n ohne Buff = 0 < 10" – für Stufe 61 gibt es keine Messung ohne Buff, Wert = Standardtabelle.
+Nebenbefund: Liste meldet "Liste unvollständig – der Server hat nicht alle Angebote geliefert ('Suchen' lädt neu)".
+Einstellungen danach zurückgesetzt (iLvl ab leer, Entzauber-Schnäppchen an).
