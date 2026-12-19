@@ -5,6 +5,10 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+ARCHIV ERSTER LAUF (Supervisor 19.12. 10:58, selbst im Archiv-Repo gelesen): Nutzer hat eingerichtet (geprüft: Zugriff, privat, Schreiben). Commit 10:53 "Archiv: 73 Tagesdatei(en)"
+ – 5 Spiele, 1 Konto, books/ledger/deLog, 23'340 Zeilen. NAMEN-PRÜFUNG: Gross-Klein-Wörter nur "qtyField" (Feldname in ledger.inv, 431×) – sonst nur Kürzel/Zahlen, KEINE Namen ✓.
+ Offen: zweiter Lauf nach dem nächsten /reload -> nur geänderte Tagesdateien, kein Commit ohne Änderung (Homezugriff bei Gelegenheit, nur Zahlen).
+
 PRÜFUNG ARCHIV-UPLOADER1 / Uploader 2.3.47 (Supervisor 19.12. 10:50) – zu Bericht 621acdd81, pruefung/archiv-uploader1 bc33194d: ANGENOMMEN, auf main (cherry-pick f90206b25).
  Selbst nachgeprüft: test_archiv 24 passed; Gegenprobe ledger.player/name erlaubt + Figur im Klartext -> 1 rot ✓; Schlüssel nur über ask_secret, nie im Protokoll ✓;
  Archiv-Repo muss privat sein (sonst Abbruch) ✓. Bot-Tests auf main (Lauf 50472270974): success (E-Regel 19.12.).
