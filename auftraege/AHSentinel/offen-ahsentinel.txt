@@ -29,6 +29,8 @@ H153 (NIEDRIG, Prüfung 879, Text zu H148 b) WARNSCHUTZ-TOOLTIP NOCH NICHT GANZ 
      ein ("nochmal klicken zum Einstellen") und hängt an der Preisschutz-Schwelle (GuardPercent), nicht am Warnschutz-Schalter. Text so, dass er sagt, was passiert.
  (b) Der neue zweite Klick im Verkaufen-Fenster (H148 a2) hängt an keiner Option (gilt immer, so gewollt). Der Tooltip "Warnhinweis vor dem Einstellen" mit
      "Klick: Schwelle wechseln (aus / …)" kann so gelesen werden, dass "aus" auch den zweiten Klick abschaltet – einen Satz ergänzen ("gilt immer").
+ (c) ERGÄNZUNG Supervisor 19.12. 03:50 (Hinweis, kein Befund): Se:BelowAllOffers verlangt IsPriceFresh – ohne frische Preisprüfung greift der zweite Klick nur über
+     Händler/Einstand, nicht über "unter allen Angeboten". Im Bericht kurz sagen, ob gewollt; sonst im Fenster "Preis nicht geprüft – kein Vergleich mit Angeboten" zeigen.
  Locales EN/DE (+ übrige). Mit der nächsten UI-Version mitnehmen, kein eigener Release.
 
 PRÜFUNG 0.65.878 (Supervisor 19.12. 01:20) – ANGENOMMEN, kein Befund. Zip md5 f44d01d7 ✓ (= Bericht 0059), 122 Dateien ✓, addon_check OK.
