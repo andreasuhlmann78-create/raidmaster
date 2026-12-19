@@ -1,3 +1,23 @@
+PRÜFUNG 0.65.898 (Supervisor 19.12. 18:15, Sicherheits-Wecker, Diff 897 -> 898) – H184 (Lohnt bis = Wert) im Code ANGENOMMEN; H186 Migration ANGENOMMEN
+ (Trennung nach Entscheid 17:49 bleibt offen, s. ENTSCHEIDE 17:49 darunter); BEFUND H187 MITTEL (= Befund 898-1, Ursache im Code), H188 NIEDRIG. Keine RELEASE FREI (Entscheid 17:49).
+ Zip md5 0afd05f2 ✓ (= Bericht 1729), 122 Dateien ✓, addon_check OK (kein FEHLER). Datei-Abgleich (diff -rq, je eigener Ordner): genau AHAnalyzerPro (Migration + Version),
+ DEBuy, toc, CHANGELOG EN/DE ✓. Sniper/Buy/Seller/Books/Watcher/MarketCore/Disenchant byte-gleich zu 897 ✓ (Kaufweg unberührt, Sn:PriceOK unverändert).
+ Zeile für Zeile DEBuy 898: DB:Judge (plain = Liste/"Nächstes kaufen"): Lohnt bis = MK:LimitFromNet(worth aus D:DealValue, n, itemID), min(lim, worth); ohne Lohnt bis
+  (value 0/nil, Spitze -> LimitFromNet nil) bleibt 0 -> nicht in der Liste ✓. Nachgerechnet Wickeltücher: Stufe "alles anzeigen" -> DEMinRoi 0 -> r = 0 -> 20801 = Wert;
+  alter Zwischenwert 21579 -> min = 20801 ✓. Sniper-Max (D:WorthLimit -> PlannedValue -> DealValue-net -> LimitFromNet) = dieselbe Kette ✓ (Spieltest 1745: 8s42 = Liste ✓).
+ DB:MinRoi: deBuyRoi, sonst minRoiKeep, sonst 20 ✓; Migration merkt alte Stufe nur wenn Zahl ≥ 0 und minRoiKeep leer ✓; nil/kaputt -> 20 ✓. CHANGELOG 898 EN/DE klar, ohne Nummern/Namen ✓.
+H187 (MITTEL, Anzeige/Filter – Befund 898-1 Spieltest 1745, Ursache im Code; im Spiel per Diag bestätigen): "ab n Stück je Stufe" blendet sichtbare lohnende Angebote aus,
+ auch bei "ab 1". DB:BandFilter (DEBuy 325–336): gibt es eine Scan-Leiter (ScanQty, Scan ≤ 2 Tage), zählt die Stufe NUR die Scan-Menge unter "Lohnt bis" (b.n + sq) –
+ die gerade gesehene Zeile (Suche/Live-Preis, c.qty) zählt dann nicht. Liegt im Scan kein Stück unter dem (seit H184 tieferen) Lohnt bis, ist sq = 0 -> b.n = 0 < 1 ->
+ ausgeblendet, obwohl das Angebot sichtbar unter Lohnt bis liegt (Wickeltücher 2g05 < 2g08s01). Erklärt auch, warum blaue 56–80-Teile seit 898 fehlen (Verdacht, zu messen).
+ Auftrag: je Item mindestens die sichtbare Menge zählen (z. B. max(sq, Angebote dieser Zeile ≤ Lohnt bis)); Leer-Text nur nennen, wenn der Filter wirklich der Grund ist.
+ Test mit Gegenprobe 898: Scan-Leiter 0 unter Lohnt bis, Live-Zeile 1 Stück darunter, Filter 1 -> Zeile sichtbar; Filter 50 -> Text richtig.
+H188 (NIEDRIG, Verdacht, zu messen): Wächter-Weg (DB:Candidates nosort -> Judge plain = false) nutzt weiter den Zwischenwert des ersten Durchgangs als Lohnt bis –
+ dieselbe Abweichung wie H184 ist dort möglich (nur Hinweis/Tipp). Mit H187 auf dieselbe eine Quelle stellen oder belegen, dass der Wächter danach frisch prüft.
+ANTWORT auf Frage Spieltest 1745 (Options-Knopf deBuyRoi = 0 -> DB:MinRoi 0 % auch für Verkaufen/Markt/API): Code bestätigt (UI_Main 4599 cycleRoi mit 0; nicht neu seit 897).
+ Gehört zum Entscheid 17:49 (1): eigener Schlüssel für die Einkauf-Stufe; Verkaufen-Mindestpreis/Markt-Kaufgrenze/API behalten ihre eigene Stufe und werden durch die
+ Einkauf-Wahl nie 0. Mit H186 in der nächsten Version umsetzen.
+
 ENTSCHEIDE NUTZER 19.12. 17:49 (Supervisor): (1) H186: "Nur Einkauf 0 %, Rest bleibt" – die Einkauf-Stufe (Entzauber-Schnäppchen, Standard "alles anzeigen") ist
  GETRENNT von Verkaufen-Mindestpreis, Markt-Kaufgrenze und API: diese behalten ihre eigenen 20 % (bzw. die bisherige Einstellung) und werden durch roiMig897/"alles anzeigen"
  NIE auf 0 gesetzt. Eigener Schlüssel für die Einkauf-Stufe; Migration so, dass der alte deBuyRoi-Wert für Verkaufen/Markt/API erhalten bleibt. Test mit Gegenprobe 898.

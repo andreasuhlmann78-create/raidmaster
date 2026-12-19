@@ -1,3 +1,8 @@
+NEU ZU TESTEN (Supervisor 19.12. 18:15, Sicherheits-Wecker): 0.65.898 im Code ANGENOMMEN (H184, H186 Migration). Befund 898-1 = H187 (Ursache im Code: Stufen-Filter
+ zählt bei vorhandener Scan-Leiter nur die Scan-Menge unter Lohnt bis, nicht das sichtbare Angebot). In der nächsten Version prüfen: Filter "ab 1" -> sichtbares lohnendes
+ Angebot steht in der Liste; Leer-Text nennt den Filter nur, wenn er der Grund ist; blaue 56–80-Teile mit Item-Wert wieder sichtbar, soweit Angebot ≤ Lohnt bis.
+ Frage 1745 (Options-Knopf 0 % auch für Verkaufen) beantwortet: gehört zum Entscheid 17:49 (eigener Schlüssel), Test mit der nächsten Version.
+
 NEU ZU TESTEN (Supervisor 19.12. 17:16, Sicherheits-Wecker): 0.65.896–0.65.897 im Code ANGENOMMEN (Release-Test 1712 deckt Signal/Kaufserie/Einkauf ab). Zusätzlich, nur wenn ohne Risiko möglich:
  1) H186: vor dem Update auf eine Version mit Migration Stufe "Mindestrendite Entzaubern" 50 % setzen -> nach dem Update: Einkauf "alles anzeigen", aber Verkaufen-Mindestpreis/
     Markt-Kaufgrenze (Tooltip "Lohnt bis" bei Nicht-Entzauber-Ware) mit 50 % oder 20 %? Zahlen mit Bild melden (Gegenprobe zu H186).
