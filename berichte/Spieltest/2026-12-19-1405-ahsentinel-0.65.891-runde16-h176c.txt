@@ -31,3 +31,23 @@ R16-B2 (HOCH) Nach jedem Kauf schickt Blizzards eigenes AH-Fenster 2–3 Anfrage
  stellen bzw. Hinweis "Blizzard-Angebotsliste offen – bremst den Sniper", und "Im Auktionshaus zeigen" nicht auf die Angebotsliste des Sniper-Ziels.
 OK: Gold auf den Kupfer; Countdown/Kaufweg ohne Fehler; Such-Pause beim Drehen hält (keine eigene Suche während der Rasten, "Such-Pause läuft seit …").
 NÄCHSTER SCHRITT: Gegenmessung R16-B2 (Blizzard-Fenster auf Startseite), danach dieselben 6 Versuche. Upload nicht nötig (Messzeilen schon gelesen).
+
+== Nachtrag 14:10 – Gegenmessung R16-B2 (Blizzards Fenster auf der Startseite) + Quelle der Zusatz-Anfragen
+ Runde 17 (14:03–14:04, Blizzard-Fenster auf Startseite "Tipp: …Favoriten", 6 Versuche wie oben): wieder 8 Käufe aus 18 Rasten (Ziel 8 -> 16/18).
+  Messzeilen (Protokoll 14:04:48): erste Raste nach der Pause "nicht bereit seit Suche" 0,04 / 0,40 / 0,87 / 0,30 s in 4 von 6 Versuchen (R16-B1 bestätigt);
+  SNIPER-SERIE weiter "andere Anfragen nach Käufen: Blizzard/fremd 3/3/3/1", M6 Kauf -> bereit 1,10–1,29 s.
+  -> Die Angebotsliste in Blizzards Fenster ist NICHT die Ursache (Verdacht aus R16-B2 widerlegt).
+ Quelle eingegrenzt (14:06–14:08, nur lesende hooksecurefunc auf C_AuctionHouse.SendSearchQuery, SendBrowseQuery, QueryOwnedAuctions, QueryBids,
+  RefreshItemSearchResults, RefreshCommoditySearchResults, RequestMore*, RequestOwnedAuctionBidderInfo, SearchForFavorites, SearchForItemKeys, ReplicateItems,
+  SendSellSearchQuery, PlaceBid; Stapel-Quelle per debugstack):
+  Folge bei einem Kauf: MESSAGE_SENT (s 01) -> "Q PlaceBid AHSentinel" -> Gekauft -> "Ihr habt eine Auktion gewonnen" -> MESSAGE_SENT (s 02) OHNE einen
+  der gehookten Aufrufe. Zwischen den Käufen nur "Q SendSearchQuery AHSentinel" (die gewollte Suche nach der Drehpause) und beim Öffnen "Q QueryBids
+  Blizzard_AuctionHouseUI" / "Q QueryOwnedAuctions AHSentinel".
+  -> Nach jedem gewonnenen Kauf sendet der Client ~1 s später eine Nachricht, die über keine dieser öffentlichen Funktionen läuft (vermutlich intern vom Client
+     bzw. von Blizzard-Code nach dem Kauf, z. B. Abruf der Gegenstand-Infos/Post) – Verdacht, zu messen. AHS ist es nicht (AHS-Aufrufe sind alle markiert).
+  Folge für die Taktung: nach einem Kauf ist der Server erst nach ~1,1–1,3 s wieder bereit (M6), nicht nach 0,6 s. Ein 0,7–0,8-s-Takt verliert darum die
+  zweite Raste regelmässig – das ist (so weit messbar) Client/Server, nicht AHS.
+ Vorschlag an AHS (statt R16-B2 b): Countdown "bereit in ~x s" mit dem gemessenen M6 (Median ~1,2 s) statt 0,66 s; für R16-B1 den Halt 5 s auch für neue Treffer
+  nach einer Dreh-Serie. Abnahmeziel neu: im 1,2-s-Takt 3 von 3, erste Raste nach Pause ≤ 1 von 6.
+ Gold: R17 nicht auf den Kupfer prüfbar (Briefgold kam während der Messung dazu: 1788032 am Ende); 8 Käufe 7s40–7s43 laut Messzeilen/Chat.
+ Zustand: Sniper aus, Ziel 18/18 erfüllt; Beobachter (hooksecurefunc) bleiben bis zum nächsten /reload, ändern nichts.
