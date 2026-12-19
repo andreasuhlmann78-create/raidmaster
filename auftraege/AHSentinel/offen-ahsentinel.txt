@@ -11,6 +11,13 @@ PRÜFUNG 0.65.887 (Supervisor 19.12. 11:20, Sicherheits-Wecker) – H168 (a)(c)(
  Locales: 11 Texte in allen 10 Dateien ✓. Tests laut Bericht: s887_lohnt_bis_optionen PASS, Gegenprobe 886 FAIL 4; 6 Entzauber-Tests an die Entscheide angepasst.
  H168 (b)(d)(e: 0 Messungen, 29/30) und H167 (b) folgen laut Bericht – bleiben OFFEN.
 
+SPIELTEST RUNDE 15 + MESSUNG BLIZZARD-FENSTER (0.65.888, Auswertung Supervisor 19.12. 13:06; Berichte berichte/Spieltest/2026-12-19-1250-… und -1256-…):
+ BESTANDEN: H173 (Lohnt bis = floor(Wert ÷ 1,2) in Liste+Tooltip, keine Abschlag-Zeile), H171 (eine Einstellung), H169 a/c (keine Suche während Treffer wartet, kein Springen).
+ Gold stimmt auf den Kupfer (9 Käufe −64s09; 5 Käufe −37s15). Sniper: 0,4 s 0/6 -> 2/6, 0,7 s 3/6, 1 s 4/6. Blizzards eigenes Fenster braucht 1,6 s je Kauf, AHS ~1,0 s.
+ H174 (MITTEL, Messung) Server antwortet nach ~0,66 s; bei AHS liegen danach im Mittel noch ~0,3 s bis zum nächsten Kauf. Prüfen, ob AHS nach einem Kauf selbst eine
+  Anfrage schickt (Auffrischen/Suche), die die Sperre verlängert – wenn ja, bis zum nächsten Kauf zurückhalten. Messung mit THROTTLED_MESSAGE_SENT/RESPONSE/SYSTEM_READY.
+ OFFEN aus Runde 14: R14-B2 (Tooltip "Kaufgrenze: Risiko – senkt um 10 %" stimmt nicht) und R14-B3 (zwei Schalter für die Risiko-Wahl) – in 888 unverändert -> als H175 NIEDRIG.
+
  H170 ENTSCHEID NUTZER 19.12. 11:30 (geht dem Auftrag unten vor): Sperre bei Preisspitze gilt IMMER (unabhängig von der Option), "aber nur wenn es zu 100 % erwiesen ist,
   dass es sich um eine Preisspitze handelt ... wobei für den Verkauf von Gütern, die man schon hat, darf es keine negativen Auswirkungen haben".
   -> (1) "spitze" nur bei belegtem Fall: strenge Erkennung (z. B. aktueller Preis deutlich über dem Mehrtages-Median UND genug Messpunkte UND Sprung jüngst), im Code/Bericht
