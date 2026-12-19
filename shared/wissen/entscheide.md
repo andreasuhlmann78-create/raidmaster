@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 11:53 Gehirn: Plan c bauen (rollende Prüfmenge + Mischung nur bei Sprung); SCHUTZ-M7-1 bleibt, bis belegt besser (PLAN-C1).
 - 11:30 AHSentinel H170: Kaufsperre bei Preisspitze immer (auch Optionen aus), aber nur bei 100 % belegter Spitze; keine negativen Auswirkungen auf den Verkauf eigener Ware.
 - 10:57 Archiv automatisch auf dem Server jede Stunde wie der AHledger-Job (ARCHIV-ZENTRAL1); Uploader-Archiv bleibt als Rückfall.
 - 10:17 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 14.12. 21:01, doppelt geprüft – kein Entscheid des Nutzers): Plan H167/H168 (Bericht 0955) FRAGE 2 -> gesetzte Stufe deBuyRoi bleibt als Option "Mindestrendite Entzaubern", sonst "alles anzeigen"; FRAGE 1 -> RK6 Halte-Risiko als vierte Option, Standard AUS. WARTET AUF NUTZER: Kaufsperre bei Preisspitze (HoldFactor 0 = kein "Lohnt bis") – bleibt bis zum Entscheid. Einzelheiten: offen-ahsentinel.txt oben.

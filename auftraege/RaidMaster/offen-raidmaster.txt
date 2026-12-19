@@ -5,6 +5,12 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+AUFTRAG PLAN-C1 (HOCH, ENTSCHEID NUTZER 19.12. 11:53 "Ja, Plan c bauen", Tempo-Regel) – nach Bericht 2026-12-15-0437 Abschnitt 3:
+ (a) Rollende Prüfmenge (Runden der letzten 2 Tage, gereift) zusätzlich zu V1 ins Training; je Training die Lücke V1 gegen rollend ausweisen.
+ (b) Kandidat "m7-Mischung nur bei Sprung" (|mb/m7 − 1| > Grenze, Grenze im Training mit V1+rollend bestimmen, nicht von Hand) als zusätzliche Lage; je Band (1g–10g getrennt), mit_e6.
+ (c) SCHUTZ-M7-1 bleibt, bis (a)+(b) auf BEIDEN Mengen besser sind als mb – dann Übernahme automatisch nach Regel E, Meldung im Protokoll.
+ Auch Prüfstein AHledger mitführen (G-4: 12,3 -> 13,1 %). Prüfzweig auf 22523772, Tests mit Gegenprobe, Speicher Training (≤ Runner 1200 MB). Bericht kurz.
+
 PRÜFUNG PIN-PROGNOSE (Supervisor 19.12. 11:52) – zu Bericht 5e236ed01, Pin-Stand 22523772: ANGENOMMEN, PINS GESETZT ahledger.yml + training.yml (Rückwege 33044288 / 7de47e97).
  Selbst nachgeprüft: Basis 33044288 und 7de47e97 sind Vorfahren (merge-base) ✓; Diff gegen 33044288 4 Dateien ✓; training.py/hist_train.py gegen 7de47e97 nur +55 Zeilen (Prognose) ✓;
  Suite 832 passed ✓. Training lief im Job-Repo tatsächlich auf 7de47e97 (gelesen) – der Sprung bringt dort nur die Prognose; übrige Module (daten, maerkte mit Horde-EU) wie im Stundenjob.
