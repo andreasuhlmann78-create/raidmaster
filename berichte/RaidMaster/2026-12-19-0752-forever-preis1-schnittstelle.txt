@@ -1,0 +1,29 @@
+Bericht RaidMaster-Sitzung · 19.12.2026 · FOREVER-PREIS1 Teil B auf die Schnittstelle A -> B (Bot 1.5.218) umgestellt, zur Prüfung
+Status: umgesetzt, zur Prüfung. Privates Repo, Prüfzweig pruefung/forever, Stand 8ad1fd9e (vorher 8caf940d). main dort unverändert (f3765fd6).
+
+Umgestellt nach Vorgabe Supervisor 19.12. 01:50 (Format des Bots gilt):
+- Spalten nach Namen: item;min;median;menge;angebote;median_stueck;p15;weg_q;weg_ablauf_q;teil_q;menge_ohne_sk. Dateien mit nur 5 Spalten bleiben
+  lesbar, der Absatz ist dann leer.
+- Kopf aus der Kommentarzeile: vorstand=, abstand_s=, zaehlt=.
+- Absatz je Datei (= Paar derselben Art) = weg_q + teil_q, Abstand aus abstand_s. weg_ablauf_q zählt nie.
+  * Kein Paar bei vorstand=- oder zaehlt=- (Abstand ≥ 12 Std.): leer, nicht 0.
+  * Je Art eigene abgedeckte Zeit, hochgerechnet auf 24 Std.; < 18 Std. = leer. Item in Auktionen UND Waren: Summe; ist eine beteiligte Art zu dünn -> leer.
+- Klassen-Einteilung macht nur der Bot. In B bleibt nur die Prüfung, dass zaehlt= genau die Klassen mit Untergrenze > abstand_s nennt
+  (strikt; Untergrenzen 0 / 30 Min. / 2 Std. / 12 Std.). Passt es nicht -> Fehler (Wächter zählt).
+- ohne_sofort_q -> menge_ohne_sk (Menge gezählt, nicht in Min/Median).
+Tests: forever/test_forever.py 25 OK.
+- Vorlage: zwei ECHTE Bot-Dateien, erzeugt mit forever_ah.schreiben() aus Bot 1.5.218 über den Bot-Test-Harness: Waren mit Vorstand, Auktionen ohne
+  Vorstand. Liegen unter forever/testdaten/ und werden genau so gelesen.
+- Abgedeckt:
+  * Vorlagen; alte 5-Spalten-Datei; kaputte Zeile; zaehlt passt nicht zur Regel -> Fehler; parse_table liest die Tabellen-Zeilen;
+  * Auktionen+Waren; Marktpreis-Arten; ohne Preis;
+  * kein Vorstand; weg_q+teil_q je Std. (weg_ablauf_q zählt nicht); Ausfall mit abstand_s 7200; zaehlt=- kein Paar; 17/18 Std.; beide Arten je eigene
+    Abdeckung; eine Art zu dünn -> leer;
+  * Tageswerte/Mediane; 30-Tage-Grenze genau/−1 s; Löschen scheitert;
+  * Wächter; anderes Haus;
+  * Abgleich: belegt / keine Zuordnung / spätere Stände nie Kandidat.
+- 13 Gegenproben, alle ROT: Prüfregel >=; zaehlt nicht geprüft; zaehlt=- trotzdem Paar; weg_ablauf_q mitgezählt; teil_q vergessen; Abstand nicht aus Kopf;
+  18-Std.-Regel aus; dünne Art trotzdem gezählt; 30-Tage <; Marktpreis aus kleinerer Art; rot bei jedem Fehler; Nachprüfung 30 Tage aus;
+  menge_ohne_sk nicht gezählt.
+Unverändert offen vor Betrieb: Runner-Zugriff/Pfad -> Variable FOREVER_DATEN (Homezugriff, nur lesen); Supervisor: Diff lesen, Workflow
+(forever/workflow-forever.yml) auf main, Pin. Danach Abgleich (abgleich=ja) und Bericht.
