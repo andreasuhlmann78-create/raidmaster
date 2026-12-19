@@ -1,9 +1,10 @@
 # Stand Discord-Sitzung
 
-## Stand 19.12.2026 12:51 · Bot 1.5.219 auf main, 1.5.220 auf Prüfzweig pruefung/sicher1-discord · Server 58 GB
+## Stand 19.12.2026 13:01 · Bot 1.5.220 auf main · Server 58 GB
 
 ## Gerade in Arbeit
-- AUFTRAG SICHER1 / SICHER-UMZUG1 Teil Discord: umgesetzt, zur Prüfung, Prüfzweig pruefung/sicher1-discord (57d68e14f). Einzelheiten privat.
+- SICHER1 / SICHER-UMZUG1 Teil Discord: angenommen, auf main (1.5.220). Umschalten beim Umzug (Einzelheiten privat).
+- Marktbericht 11:56 UTC rot (Discord 429): Warten/erneut versuchen eingebaut, Bericht 2026-12-19-1304.
 - FOREVER-ORDNER1: Bot 1.5.219 auf main; /var/lib/gs-forever angelegt (Homezugriff 19.12. 07:50 UTC, 2750 raidmaster:gsrunner, Probe ok).
   Bot setzt 640 selbst (chmod, unabhängig von der umask). Offen: nach dem ersten Lauf stat einer echten Bot-Datei + gsrunner liest (Homezugriff).
 - FOREVER-PREIS1 Teil A + Bedingung 9 + VERZUG1: angenommen, auf main (1.5.218). Schnittstelle A->B = Bot-Format; RaidMaster stellt B um.
@@ -22,7 +23,7 @@
   (Zugang zum Server: kennt der Nutzer – nicht im Repo; Messungen am Server macht zurzeit "Homezugriff")
 - Wecker: Diese Sitzung hat KEINE eigenen Wecker/geplanten Aufgaben (Nutzung sparen). Nichts neu zu stellen. (Betreuung "Discord und Zenial"
   gehört zum Projekt Online-Präsenz, nicht hierher.)
-- Nächster Handgriff: Annahme SICHER1-Teil -> cherry-pick 57d68e14f. Danach: nach dem Anlegen des Ordners prüfen lassen (Homezugriff): Gruppe gsrunner, -rw-r-----, gsrunner liest eine Bot-Datei. Nach dem ersten Tag: du -sh forever_ah + Verzug-Tagesdatei ansehen lassen.
+- Nächster Handgriff: nächsten Marktbericht-Lauf (HH:23) prüfen. Danach: nach dem Anlegen des Ordners prüfen lassen (Homezugriff): Gruppe gsrunner, -rw-r-----, gsrunner liest eine Bot-Datei. Nach dem ersten Tag: du -sh forever_ah + Verzug-Tagesdatei ansehen lassen.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, git log --oneline -5 -- auftraege/Discord/, offen-discord.txt lesen.
