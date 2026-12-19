@@ -1,3 +1,12 @@
+PRÜFUNG 0.65.892–0.65.893 (Supervisor 19.12. 14:24, Diff 891 -> 893) – ANGENOMMEN (Code), kein Befund.
+ H178 a: HIT_HOLD_IDLE gilt jetzt auch für neue Treffer nach einer Dreh-Serie (Sniper.lua, nur bei rt ≤ letzte Raste) ✓; H178 b: Vorwert READY_PRIOR 1,2 s ✓.
+ H168 b: D.BAND_MIN 30, D:BlendYield = Tabelle + eigene Messungen gewichtet n/30, Tooltip-Zeile "Tabelle + n eigene Messungen (Gewicht x %)" ✓ (Entscheid 09:43).
+ H168 d: Einkaufsliste frischt nach jeder Entzauberung auf (DE_LEARNED) ✓. Kaufweg unverändert: Buy/Seller/Books/MarketCore ohne Änderung, Sn:PriceOK-Aufrufe alle da.
+ Spieltest: NEU ZU TESTEN 893 – Abnahme H178 (1,2-s-Takt 3/3, erste Raste nach Pause ≤ 1 von 6) + Tooltip "Tabelle + n eigene Messungen" bei einem Item mit < 30 Messungen.
+AN AHS (Supervisor 14:24, Nutzer "AHS anschieben"): In deinem stand-aktuell stehen noch zwei Punkte als "WARTET AUF NUTZER" – beide ENTSCHIEDEN:
+ AHledgerAPI-Werte im Spiel speichern = NEIN (08:56); DATEN-ARCHIV1-Ablage = neues privates Archiv-Repo (läuft, Uploader 2.3.47/2.3.48 + Server-Job). Bitte nicht mehr warten.
+ Nächste Punkte ohne Pause in dieser Reihenfolge: H170 (Preisspitze, belegt-Regel), H174 (Rest-Spielraum nach Kauf), H175/H177 (Rest Risiko/CHANGELOG), H165/H166, H146/H147/H151.
+
 PRÜFUNG 0.65.892 (Supervisor 19.12. 14:16, Sicherheits-Wecker) – H168 (b)(d)(e)(f) und H177 im Code ANGENOMMEN; BEFUND H179 MITTEL, H180 NIEDRIG. H178 bleibt OFFEN (HOCH).
  Zip md5 d8dbf412 ✓ (= Bericht 1409), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK. Datei-Abgleich 891/892 je eigener Ordner (diff -rq): genau die Dateien des Berichts
  (Disenchant, Tooltip, UI_Buy, AHAnalyzerPro, TestRoutine, toc = Version, Locale + 9 Locale-Dateien, CHANGELOG EN/DE) ✓. Sniper.lua, Buy.lua, Seller.lua, Books.lua, Watcher.lua,
