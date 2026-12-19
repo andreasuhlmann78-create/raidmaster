@@ -5,6 +5,15 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+GEGENPRÜFUNG EXTERN (Bericht berichte/Spieltest/2026-12-19-1133-gegenpruefung-supervisor.txt) – Supervisor 19.12. 11:45, übernommen:
+ G-2 REIHENFOLGE DER PINS (ersetzt den Satz "Supervisor setzt die Pins auf 4e71051a" in PRÜFUNG PREIS-DB1 Nachbesserung – ÜBERHOLT, 4e71051a enthält GEHIRN-SPEICHER1 nicht):
+     33044288 (gesetzt) -> + Prognose (PIN-PROGNOSE) -> + preisdb (Pin-Stand auf dem Prognose-Stand neu bauen). Jeder Pin-Stand per git merge-base gegen den vorigen belegen.
+ G-4 Gehirn "an = ja": eigener Prüfstein besser (0,3656 -> 0,2705), Prüfstein AHledger im selben Lauf SCHLECHTER (12,3 % -> 13,1 %). Im Bericht PIN-PROGNOSE mitliefern:
+     rollende Prüfmenge, Runden einzeln (E-Regel 11.12.), ob "an" auf beiden Prüfsteinen hält; sonst Vorschlag (z. B. nur Gruppen, die auf beiden besser sind).
+ G-5 Journal "41 Runden" = 8 + 32 − 0 = 40: im selben Bericht erklären (aktuelle Runde dazu?).
+ G-3 Quelle: training.yml im Job-Repo hat timeout-minutes 30 (Datei .github/workflows/training.yml, Kommentar "Staffel 3"), die Vorlage in raidmaster 10 – Vorlage angleichen.
+     Stundenjob dauerte 3:25 von 5 Min. – im ersten preisdb-Lauf Dauer messen, notfalls timeout erhöhen (Vorschlag mit Zahl).
+
 ABNAHME-LISTE (Supervisor 19.12. 11:35, E-Regel 11:08) – zwei liegengebliebene Punkte entschieden:
  (1) teilscan a26dacc4 (VOLLSCAN-ZU1 Cloud-Filter, Bericht 12.12. 08:19): NICHT EINSETZEN, begründet abgeschlossen. Grund: AHS 0.65.657 speichert Teil-Scans seit 12.12. nicht mehr
      als vollständig (Prüfung 60cd6e549); die Cloud-Erkennung sieht laut Bericht nur die letzten 10 Scans je Datei (m1d) – die drei Teil-Scans vom 12.12. sind daraus längst
