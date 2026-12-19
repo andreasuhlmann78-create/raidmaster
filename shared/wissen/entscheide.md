@@ -9,6 +9,7 @@ markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelt
 
 ## 19.12.2026
 
+- 07:49 AHS Sniper: Statuszeile über die volle Breite (Vorschlag AHS, damit lange Sprachen nicht abgeschnitten werden) – "ja". -> H158.
 - 07:49 AHS Verlauf: eigene Zeile "Anzahlung zurück", wenn nach einem Verkauf die Einzahlung zurückkommt – "ja" (nur Anzeige, Buchhaltung unverändert). -> H157.
 - 07:49 AHS H148 (a2): Grenze für den zweiten Klick "1 kupfer" – schon 1c unter dem Vorschlag (V1) braucht der Fehlpreis zwei Klicks; keine Mindestgrenze. So wie in 0.65.879 gebaut.
 - 03:44 FREIGABE SUPERVISOR (an Stelle des Nutzers, Entscheid 14.12. 21:01, doppelt geprüft – kein Entscheid des Nutzers): AHS 0.65.879 H148 (a2) "weit unter allen Angeboten" bleibt = Bedingung der Stopp-Zeile (so nennt es der Entscheid 00:52); eine Mindestgrenze wäre neu -> WARTET AUF NUTZER. Einzelheiten: offen-ahsentinel.txt.

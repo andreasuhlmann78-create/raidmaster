@@ -1,3 +1,8 @@
+H158 (NIEDRIG, ENTSCHEID NUTZER 19.12. 07:49 "ja" zum Vorschlag Bericht 0643 H141 (e)) SNIPER-STATUSZEILE ÜBER DIE VOLLE BREITE:
+ Die Statuszeile im Sniper-Reiter läuft über die volle Fensterbreite (oder die Tageszeile als eigene Zeile), damit in keiner Sprache etwas abgeschnitten wird
+ (heute frFR/esES/esMX/itIT/ruRU 5 Zeilen bei Grenze 4). Nur Anzeige, nichts am Kaufweg; Mausrad über der Zeile geht weiter an Sn:WheelBuy.
+ Test: längster Status in allen 12 Sprachen ohne Abschneiden (Nachbau-Breiten), keine Überlappung mit der Tabelle; Gegenprobe 883.
+
 H157 (NIEDRIG, ENTSCHEID NUTZER 19.12. 07:49 "ja" – Frage aus Bericht 0423 / PRÜFUNG 880 "WARTET AUF NUTZER") VERLAUF: EIGENE ZEILE "ANZAHLUNG ZURÜCK":
  Kommt nach einem Verkauf die Einzahlung per Post zurück, steht im Verlauf eine eigene Zeile "Anzahlung zurück +<Betrag> <Item>" (Zeit = Post abgeholt bzw. Verkauf).
  Reine Anzeige: Buchhaltung bleibt wie belegt (buchhaltung.md 5d BH-ANZ: zurückgezahlte Anzahlung ist kein Ertrag, Kopf "Gebühren" unverändert), keine Doppelzählung
