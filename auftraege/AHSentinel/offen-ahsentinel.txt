@@ -100,6 +100,18 @@ H144 (MITTEL, Spieltest G13 BELEGT + G15 Verdacht) BUCHHALTUNG MEHRFACH-EINSTELL
      (Ledger 1753/1764 ziehen sie von "Gebühren" ab); sonst beheben. Ergebnis mit Zahlen im Bericht.
  Test mit Gegenprobe (877 rot): fremd 2 Auktionen -> Buchung 2 × Gebühr = Gold; Verkauf mit Einzahlung zurück -> Gebühren sinken um die Einzahlung.
 
+H144 ERGÄNZUNG (Supervisor 19.12. 02:55, Code 878 + Blizzard-Forever-Code gelesen – BELEGT, nicht nur Verdacht):
+ 1. Blizzard PostItem(item, duration, quantity, bid, buyout): buyout ist der Preis JE STÜCK. Beleg Blizzard_AuctionHouseItemSellFrame.lua (forever):
+    GetTotalPrice() = self:GetQuantity() * (buyoutPrice or bidPrice); GetPostDetails() gibt quantity und buyoutPrice getrennt an PostItem. Mehrfach-Einstellen läuft über
+    AUCTION_MULTISELL_START / AUCTION_MULTISELL_UPDATE(numPosted, total) / AUCTION_MULTISELL_FAILURE, Abbruch C_AuctionHouse.CancelSell() (OnHide).
+ 2. AHS 878 Seller.lua 2298 (NoteExternalPost): unit = floor(a5 / a3) -> bei Menge 2 und 24c Stückpreis bucht AHS 12c je Stück. FALSCH: unit = a5 (je Stück).
+ 3. Seller.lua 2392–2395: externalPost wird beim ERSTEN AUCTION_HOUSE_AUCTION_CREATED auf nil gesetzt -> jede weitere Auktion des Mehrfach-Einstellens wird nicht gebucht;
+    Gold-Differenz nach 0,5 s misst nur, was bis dahin abgezogen war (G13: "Menge 2 −1c" bei −2c Gold). auctions = 1 und ListingDeposit(itemID, qty, hours, 1) (2302)
+    rechnen die Einzahlung für EINE Auktion mit Menge qty statt für qty Auktionen à 1.
+ -> H144 (a) so bauen: je AUCTION_HOUSE_AUCTION_CREATED eine Auktion buchen, solange der gemerkte Auftrag noch Rest hat (oder nach AUCTION_MULTISELL_UPDATE zählen),
+    Gold-Abgleich erst nach dem letzten (numPosted == total) bzw. bei FAILURE für die erstellten; Stückpreis = buyout. Dasselbe für H142 (AHS-eigenes PostItem mit
+    quantity > 1: buyout = Stückpreis, NICHT Gesamtpreis). Tests mit Gegenprobe (878 rot): fremd Menge 2 × 24c -> 2 Auktionen à 24c, Gebühr 2 × Gebühr = Gold.
+
 H145 (MITTEL, Spieltest G1 + G4) FALSCHE LEER-TEXTE, WENN DAS AH NICHT ANTWORTET: Bei "nicht bereit" (Sperre 00:09–00:22) zeigte AHS
  (a) Einkauf "Keine Angebote gefunden." (23:34 waren es 56), (b) Meine Auktionen "0 aktiv – Keine eigenen Auktionen" trotz 12 Einstellungen, (c) Übersicht "Nächster
  Scan möglich: jetzt". G4: Schnäppchen "nichts billiger … (Preise der letzten 2 Std.)" bei "Scan vor 19 Std.". Auftrag: Leer-Texte unterscheiden "keine Antwort vom AH
