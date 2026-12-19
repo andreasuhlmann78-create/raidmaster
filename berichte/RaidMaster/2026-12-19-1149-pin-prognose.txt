@@ -1,0 +1,21 @@
+Bericht RaidMaster-Sitzung · 19.12.2026 11:49 · AUFTRAG PIN-PROGNOSE – Pin-Stand gebaut, zur Prüfung (Pins setzt der Supervisor)
+Pin-Stand: Zweig pin/prognose = 22523772641e15068cfc8a701929fd520692862f = 33044288 + cherry-pick -x 3e48f758 (eine Datei mit Konflikt gelöst).
+- Diff gegen 33044288: genau die 4 Dateien (gehirn.py, hist_train.py, training.py, test_prognose.py). gehirn.py und hist_train.py: geänderte Zeilen identisch mit
+  3e48f758 (md5 der +/−-Zeilen gleich). training.py: Konflikt mit LERNSTRATEGIE A/E (nach 06.12. auf main gekommen) – gelöst wie folgt.
+KONFLIKT / ANPASSUNG (wichtig): Prognose 3e48f758 mass mit m3["w"]/m3["gruppen"] (Modell 3 von damals). Seit LERNSTRATEGIE A/E gilt im Betrieb m3["betrieb"] (feste Menge),
+  und das Gehirn ersetzt dazu seit SCHUTZ-M7-1 jedes Gewicht mit 7-Tage-Anteil durch "Preis bleibt" [1,0,0] – auch die Gewichte, mit denen prognose_je_item die
+  Richtung liefert. Damit die gemeldete Trefferquote (prognose_sicher) zu dem passt, was AHS bekommt: neue Funktion training.prognose_gewichte(m3) = Betrieb
+  (sonst Startwerte) + dieselbe Schutzregel wie im Gehirn. Folge: wo der Schutz greift, sagt das Modell "gleich" = "bleibt gleich" -> s24 = s24_null -> nicht geliefert.
+  Tests (+3): Betrieb statt alter Felder, Schutz angewandt, Startwerte; geschützte Gruppe wird nie geliefert.
+Tests: Suite 832 bestanden. Gegenproben ROT: Schutz nicht wie im Gehirn; alte Gewichte statt Betrieb; Prognose aus (Gehirn: par["prognose"] nie gesetzt); Prognose aus
+  (Messung leer -> 5 rot). prognose_sicher-Auflage (Plan): je Gruppe s24, s24_null, s48, s48_null, n -> Param.lua (test_param_lua_alt_und_neu, unverändert grün).
+Messung lokal mit echten Daten (Daten-Repo-Kopie heute, Schreiben im Speicher):
+- Stundenjob (zentral.py ganz, inkl. Gehirn): Spitze 252 MB (≤ 300), 16 s, Exit 0. Das Gehirn liest heute noch kein "prognose" aus training.json (erst nach dem Pin).
+- Training (training.py ganz): 232 s, Spitze 710 MB – die Spitze entsteht schon beim Laden der Geschichte (laden_geschichte 709 MB), die Prognose fügt nichts hinzu.
+  Verdacht, zu messen: 710 MB gegen 447 MB am 07.12. – die Geschichte ist gewachsen (Nachziehen, 935'582 Fälle); Runner RUNNER_LANG hat laut Plan 1200 MB.
+- ERGEBNIS Prognose (Betrieb w [0.2, 0.0, 0.8], SCHUTZ-M7-1 aktiv): 12 Gruppen gemessen, 1 geliefert: "1s-1g|duenn" s24 51,1 % gegen "bleibt gleich" 40,4 %, n 10'379.
+  Die übrigen 11: Modell = "bleibt gleich" (Schutz), also nicht geliefert. AHS zeigt "Wann verkaufen" erst ab s24 ≥ 60 % und n ≥ 500 -> heute würde AHS NICHTS zeigen.
+  Ohne SCHUTZ-M7-1 wäre die Prognose eine andere Grösse (Entscheid SCHUTZ-M7-1 vs Plan c liegt beim Nutzer, Bericht 2026-12-15-0437).
+Pin-Vorschlag: ahledger.yml UND training.yml auf 22523772 (Rückwege 33044288 / 7de47e97). Achtung training.yml: Sprung 7de47e97 -> 22523772 bringt auch alles
+  Training seit 07.12. (LERNSTRATEGIE A/E, feste Menge, TRAIN-SPEICHER, Klassen) – laut Supervisor schon geprüft, aber im Training-Job bisher nicht gepinnt?
+  Bitte vor dem Setzen prüfen, welcher Stand im Job-Repo training.yml heute wirklich läuft (hier ohne Einsicht).
