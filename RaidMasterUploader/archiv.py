@@ -339,8 +339,10 @@ def einrichten(here: str, ask=input, ask_secret=None, log=print, api_cls=None) -
 # Ein Lauf
 # ---------------------------------------------------------------------------------------------------------------------------------------------
 
-def archivieren(api, dateien: list[tuple[str, str, str]], log=print, uhr=time.monotonic, zeitlimit: float = ZEITLIMIT) -> dict:
-    """dateien = [(spiel, konto, Pfad der AHSentinel.lua)]. Ein Commit mit allen geänderten Tagesdateien (mit Vorgänger, nur vorspulen).
+def archivieren(api, dateien: list[tuple], log=print, uhr=time.monotonic, zeitlimit: float = ZEITLIMIT, extra=None) -> dict:
+    """dateien = [(spiel, konto, Quelle)], Quelle = Pfad der AHSentinel.lua ODER Funktion, die ihre Bytes liefert (ARCHIV-ZENTRAL1: Server liest aus dem
+    Daten-Repo – dieselbe Logik, kein zweiter Code). Ein Commit mit allen geänderten Tagesdateien (mit Vorgänger, nur vorspulen).
+    extra(n) -> {Pfad: Bytes}: weitere Dateien für DENSELBEN Commit (Server: Stand der schon gelesenen Quellen; n = Zahl der gelesenen), nur wenn anders.
     Rückgabe Zahlen: konten, eintraege, dateien_neu, verworfen, ohne_t, rest, commit."""
     start = uhr()
     erg = {"konten": 0, "eintraege": 0, "dateien_neu": 0, "verworfen": 0, "ohne_t": 0, "rest": 0, "commit": ""}
@@ -349,8 +351,11 @@ def archivieren(api, dateien: list[tuple[str, str, str]], log=print, uhr=time.mo
         if uhr() - start >= zeitlimit:
             erg["rest"] += 1
             continue
-        with open(pfad, "rb") as f:
-            text = f.read().decode("utf-8", errors="surrogateescape")
+        if callable(pfad):
+            text = pfad().decode("utf-8", errors="surrogateescape")
+        else:
+            with open(pfad, "rb") as f:
+                text = f.read().decode("utf-8", errors="surrogateescape")
         ls = listen(text)
         del text
         erg["konten"] += 1
@@ -362,7 +367,8 @@ def archivieren(api, dateien: list[tuple[str, str, str]], log=print, uhr=time.mo
                 neu_je_pfad.setdefault(p, {}).update(z)
         erg["verworfen"] += zaehler.get("verworfen", 0)
         erg["ohne_t"] += zaehler.get("ohne_t", 0)
-    if not neu_je_pfad:
+    zusatz = extra(erg["konten"]) if extra else {}
+    if not neu_je_pfad and not zusatz:
         return erg
     for versuch in range(1, VERSUCHE + 1):
         head = api.head("main")
@@ -382,11 +388,18 @@ def archivieren(api, dateien: list[tuple[str, str, str]], log=print, uhr=time.mo
             eintraege[p] = api.blob(datei_text(liste, gemischt))
             if eintraege[p] != alt.get(p):
                 geaendert += 1
-        if not geaendert:
+        zusatz_neu = 0
+        for p, data in sorted(zusatz.items()):
+            sha = api.blob(data)
+            if sha != alt.get(p):
+                eintraege[p] = sha
+                zusatz_neu += 1
+        if not geaendert and not zusatz_neu:
             return erg
         tree = api.make_tree(eintraege, base=base, old=alt) if base else api.make_tree(eintraege)
         res = api._req_5xx("POST", f"/repos/{api.repo}/git/commits",
-                           {"message": f"Archiv: {geaendert} Tagesdatei(en)", "tree": tree, "parents": [head]})
+                           {"message": f"Archiv: {geaendert} Tagesdatei(en)" + (" + Stand" if zusatz_neu else ""), "tree": tree,
+                            "parents": [head]})
         c = str((res or {}).get("sha") or "")
         try:
             api._req("PATCH", f"/repos/{api.repo}/git/refs/heads/main", {"sha": c, "force": False})
