@@ -5,6 +5,15 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG PIN-HORDE (Supervisor 19.12. 09:34) – zu Bericht 2026-12-19-0940: ANGENOMMEN, Pins GESETZT.
+ Selbst nachgeprüft: Zweig pin/ahledger-horde = 48b447f5; d77e7444 ist Vorfahre, d24a7344 nicht; Diff d77e7444..48b447f5 = 6 Dateien, patch-id gleich dddd3502 (51417dc8);
+ Suite auf 48b447f5: 805 passed; Gegenprobe FEST = nur Allianz -> test_markt_horde_eu 5 rot. Für historie.yml (e9ab457d -> Pin): historie.py, daten.py, fremd.py unverändert;
+ geändert maerkte.py und zentral.py (nur Import für uploader_version, dessen gehirn.py = Stand d77e7444 wie im laufenden Stundenjob). hist_waechter (5288585c -> Pin): nur maerkte.py.
+ KORREKTUR zum Bericht: fremd.py ist gegenüber e9ab457d/5288585c NICHT geändert (Bericht nannte es geändert) – ohne Folgen.
+ Gesetzt: ahledger.yml, historie.yml, hist_waechter.yml auf 48b447f51f18693cf911b47da7a03c1578b61921. Rückwege d77e7444 / e9ab457d / 5288585c.
+ Messen nach dem ersten Stundenlauf und dem ersten Geschichte-Lauf: Dauer, Speicher-Spitze, 7 Märkte im Stundenjob, Geschichte startet mit normal.horde.eu.
+ PREIS-DB1 Schritt 3 (Bericht 0925): Prüfung folgt; nicht einsetzen vor eigenem Pin-Stand ohne d24a7344.
+
 ENTSCHEID NUTZER 19.12. 08:33: AHledger-Daten weiter sammeln – alle Märkte, Allianz UND die drei übrigen EU-Horde-Märkte ("wir knüpfen nahtlos an die AHL-Daten an,
  damit wir ein vollständiges Bild haben"; "wir holen im Moment noch alle Daten über AHL, auch die der Allianz-Märkte"). Die eigene Forever-Tabelle setzt später nahtlos an
  diese Reihen an (Verlauf/Geschichte ohne Lücke) – bei FOREVER-PREIS1 Stufe 2 so planen.

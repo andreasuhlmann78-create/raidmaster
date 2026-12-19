@@ -15,6 +15,17 @@ PRÜFUNG 0.65.884 (Supervisor 19.12. 09:16, Sicherheits-Wecker) – H150 Schritt
  Tests laut Bericht: 4 neue Szenarien 884 PASS mit Gegenprobe 883 FAIL, 12 Sprachen PASS, voller Lauf 1182/4 (die 4 bekannten). Im Nachbau sind Bildzahlen kein Messwert
  (Takt 100 ms) – Beleg H150 Schritt 2 erst aus dem nächsten Upload mit Vollscan.
 
+NUTZER-BILDER 19.12. 09:30/09:31 (0.65.884, Einkauf › Rüstung mit Tooltip + Sniper "Helle Stiefel") – Auswertung Supervisor 09:35:
+ NACHGERECHNET, GEHT AUF (auf 1 Kupfer): Tooltip Entzaubern Materialien 0,683×4,97×1s45 + 0,163×1,59×12s83 + 0,154×1×5s81 = 9s14, − Gebühr 5 % (46) = Wert 8s68;
+  Gewinn 8s68 − 7s48 = 1s20 (+16 %); Händler 3s31 − 7s48 = −4s17 (−56 %); Lohnt bis 8s68 ÷ 1,2 = 7s23; Salvager 9s97 − 7s48 = 2s49. Liste: Gewinn/Rendite aller
+  geprüften Zeilen stimmen (z. B. 7s66 -> +1s02 = 13 %, 3s99 -> +99 = 25 %). Liste zeigt alle mit Gewinn (Entscheid 08:56) ✓. Sniper-Max 7s23 = "Lohnt bis" ✓,
+  alle 12 Angebote über Max -> "zu teuer", kein Kauf ✓. Zähler: 106 mit Kauf + 1 verpasst + 5 ohne Raste + 2 offen = 114 Treffer ✓.
+ H165 (NIEDRIG, Anzeige) Sniper: Zeile "Kaufen mit: Mausrad – wartet: Server noch nicht bereit" steht, obwohl "Kein Treffer" und nichts unter Max. Ohne Treffer
+  nicht "wartet: Server …" zeigen (gleicher Zustand wie Liste: "sucht weiter"). Erst im Code belegen (welcher Zustand bleibt stehen), dann korrigieren.
+ H166 (NIEDRIG, Verdacht, zu messen) Sniper "% Markt": 7s33 = 85 %, 8s33 = 96 %, 8s44 = 97 %, 8s99 = 104 %, 9s88 = 114 % passt nur zu einem Bezug ~8s66,
+  der Einkauf zeigt für dieselbe Stufe Wert 8s68 (7s33/8s68 = 84 %). Belegen, welcher Wert die Spalte füllt; ist es ein anderer Bezug, in der Kopfzeile nennen.
+ Zur Kenntnis: Knopf "Entzauber-Schnäppchen: an" unten links noch da und "Rendite ab 20 %" im Einkauf – wird mit H163 erledigt (noch offen, kein neuer Befund).
+
 H164 (NIEDRIG, Prüfung 884, Anzeige/Messung):
  (a) A.nrSince wird nie beim Öffnen/Schliessen des AH zurückgesetzt (nur bei einer "bereit"-Antwort). Schliesst der Spieler das AH kurz nach einer Suche (letzter Stand "nicht
      bereit") und öffnet es Stunden später, während der Server noch drosselt (Blizzards Fenster fragt beim Öffnen), zeigt A:AHNoAnswerText sofort "nicht bereit seit
