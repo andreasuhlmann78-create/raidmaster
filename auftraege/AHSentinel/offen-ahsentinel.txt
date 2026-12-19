@@ -1,3 +1,27 @@
+PRÜFUNG 0.65.896–0.65.897 (Supervisor 19.12. 17:16, Sicherheits-Wecker, Diff 895 -> 897) – H183 (Signal je Takt, Kaufserie-Zeile, Einkauf ohne %-Grenze) im Code ANGENOMMEN;
+ BEFUND H186 MITTEL (GOLD, vor der Release klären). H184/H185 (HOCH, Release-Hindernis) bleiben offen – diese Prüfung ersetzt keine neue RELEASE FREI.
+ Zip md5 33a7c681 (896) / 931bdb77 (897) ✓ (= Berichte 1626/1659), je 122 Dateien ✓. Datei-Abgleich je eigener Ordner (diff -rq):
+  895 -> 896 genau Sniper, UI_Sniper, Locale ×10 (1 neuer Text), AHAnalyzerPro (Version), toc, CHANGELOG EN/DE ✓; 896 -> 897 genau AHAnalyzerPro (Migration + Version), toc, CHANGELOG EN/DE ✓.
+ Buy/Seller/Books/Watcher/MarketCore/DEBuy/Disenchant byte-gleich zu 895 ✓; Sn:PriceOK 9 = 9 Stellen in Sniper.lua ✓ (Kaufweg unberührt).
+ Zeile für Zeile Sniper.lua 896: Sn:SeriesLeft = HIT_HOLD_IDLE − (jetzt − letzte Raste), nur bei scharfem Sniper ✓; Sn:TaktSignal: kein Plan oder Kaufserie -> nichts,
+  sonst Pulse höchstens 1× je (HIT_HOLD_IDLE − 0,05 s) über lastPulse.t ✓; Sn:Alert nutzt dieselbe Sperre (kein Doppel-Signal) ✓; Takt-Zweig nur ohne offenen Kauf, in pcall ✓.
+ UI_Sniper: Kopf "Kaufserie – Suche pausiert (weiter in x s)" (deDE mit Komma), Neuaufbau über RefreshAuto ✓; Locale EN-Text ✓.
+ AHAnalyzerPro 897 Z. 1644: einmalig (Merker roiMig897) deBuyRoi = nil -> DB:DEMinRoi = 0 ("alles anzeigen") ✓; danach neu gewählte Stufe wirkt (CycleRoi) ✓.
+ CHANGELOG 897 EN/DE: Zusammenfassung seit 0.65.717 klar, freundlich, ohne Nummern und Namen ✓.
+H186 (MITTEL, GOLD, aus Prüfung 897 – vor der Release klären): Die Migration roiMig897 löscht deBuyRoi. deBuyRoi wird aber NICHT nur vom Einkauf gelesen:
+ DB:MinRoi() (DEBuy.lua 39–42: nil -> 20) speist Se:MinProfitPct (Seller.lua 709–714) -> Mindestpreis beim Verkaufen (Seller 757), Markt-Kaufgrenze
+ (MarketCore 783: net × min(1/(1+r), 1−m)) und AHSentinel.API (API.lua 166). Folge (im Code belegt): Spieler mit gewählter Stufe 30/50/100 % verlieren beim Update still
+ ihre Mindestrendite für Verkaufen/Markt-Kaufgrenze/API -> 20 %. Beispiel Stufe 50 %, Netto 10s, m=0: Kaufgrenze vorher 6s66, nachher 8s33 (+1s67); Mindestpreis aus
+ Kosten 1s × 1,5 -> 1,2 (vor AH-Anteil). Beim Nutzer (Stufe 20 %) keine Änderung – darum im Release-Test nicht sichtbar.
+ Auftrag: Migration nur für den Einkauf wirken lassen (z. B. alten Wert vor dem Löschen in eine eigene Einstellung für MinRoi übernehmen, oder MinRoi liest den alten Wert),
+ oder belegen, dass das gewollt ist (dann CHANGELOG-Satz: "Mindestrendite gilt auch für Verkaufen/Kaufgrenze"). Test: Stufe 50 % gespeichert -> nach Laden Einkauf 0 %,
+ Se:MinProfitPct weiter 0,5; Gegenprobe 897 FAIL.
+ b) NIEDRIG, Verdacht, zu messen: lastPulse wird auch vom Wächter-Tipp gesetzt (Pulse who="watcher") -> ein Wächter-Leuchten < 3 s vor dem Takt unterdrückt das Sniper-Signal
+    dieses Takts. Nur bei Befund im Spiel ändern.
+ c) NIEDRIG, Text: Bericht 1626 "Countdown alle 0,2 s" – der Neuaufbau läuft über RefreshAuto (beim Snipen höchstens alle REFRESH_GAP 0,5 s, ausser direkte Neuaufbauten).
+    Im Release-Test ausreichend (2,9/2,6/1,3 s). Nur Bericht berichtigen.
+ d) Hinweis: H183 ist doppelt vergeben (16:15 Befund NIEDRIG "Waren 2 s"/Takt-Lücke und 16:47 Entscheid Einkauf ohne %-Grenze). Im Bericht je mit Zeit unterscheiden.
+
 H185 (HOCH, RELEASE-HINDERNIS – Nutzer 17:13 "dieser Punkt ist auch wichtig", Bilder des Nutzers 19.12. 17:11–17:12, 0.65.897): Sniper-Ziel "Blaunebelschärpe" (aus Entzauber-Schnäppchen, Max 46s65) findet bei jeder Suche "0 Angebote",
  obwohl der Einkauf um 17:11 ein Angebot für 41s98 zeigte. Belegen: weggekauft oder Suche falsch (Name/Variante mit Zusatz "des …", Item-ID, Kategorie)? Diag der Suche zeigen.
  Dazu wieder H165: ohne Treffer steht zeitweise "wartet: Server noch nicht bereit" (17:12). Gold/Zähler sonst stimmig (461 Treffer = 397 + 13 + 35 + 16).

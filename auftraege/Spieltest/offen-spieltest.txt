@@ -1,3 +1,8 @@
+NEU ZU TESTEN (Supervisor 19.12. 17:16, Sicherheits-Wecker): 0.65.896–0.65.897 im Code ANGENOMMEN (Release-Test 1712 deckt Signal/Kaufserie/Einkauf ab). Zusätzlich, nur wenn ohne Risiko möglich:
+ 1) H186: vor dem Update auf eine Version mit Migration Stufe "Mindestrendite Entzaubern" 50 % setzen -> nach dem Update: Einkauf "alles anzeigen", aber Verkaufen-Mindestpreis/
+    Markt-Kaufgrenze (Tooltip "Lohnt bis" bei Nicht-Entzauber-Ware) mit 50 % oder 20 %? Zahlen mit Bild melden (Gegenprobe zu H186).
+ 2) H186 b: Wächter-Tipp-Leuchten kurz vor einem Sniper-Takt mit wartendem Treffer – fehlt das Sniper-Signal dieses Takts? Nur melden.
+
 NEU ZU TESTEN (Supervisor 19.12. 16:15, Sicherheits-Wecker): 0.65.895 im Code ANGENOMMEN (H181 Sniper 3 s + reihum). Abnahme (nur Geändertes):
  1) 3 Ziele, kaufbarer Einzel-Treffer, ohne Drehen: genau eine Suche je ~3 s, Ziele reihum (A, B, C, A …), keine Paare (zwei Suchen < 1 s).
  2) Beim Kaufen (Rasten): Suchen nur auf dem Ziel des vorderen Treffers; nach dem Leerkaufen bzw. 3 s ohne Raste wieder reihum.
