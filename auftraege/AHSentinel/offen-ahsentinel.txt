@@ -1,3 +1,24 @@
+AUSWERTUNG SPIELTEST RUNDE 12 (Supervisor 19.12. 08:15) – berichte/Spieltest/2026-12-19-0801-ahsentinel-0.65.883-runde12.txt (0.65.883).
+ Gold nachgerechnet: 181g73s44 − 1 − 11 − 3 − 69 − 69 − 47 − 24 − 54 (Kupfer) = 181g70s66 = gemessen 08:00:31 ✓.
+ Abgenommen im Spiel (Messung des Prüfers, keine Freigabe): 879 zweiter Klick (20c/23c, Preisänderung und 10 s setzen zurück) ✓; 881 Mehrfach-Einstellen 11 Stück mit
+ 1 Klick, Gebühr 11c = Gold, Menge 20 bei 3 Stück -> 3 ✓; 882 AH schnell auf/zu ohne "zu schnell" ✓; 878 keine Such-Pause ✓; Sniper Einzel 3/3, 3/3, 2/3, 1/3
+ (wie R10); Ware 1-s-Takt 3 Stück gekauft ohne Verfall ✓ (flüssiger als R11).
+
+H159 (MITTEL, R12-B1, Abnahme 883 NICHT bestanden) "WEIT ÜBER ALLEN ANGEBOTEN" ERSCHEINT NIE: 80c (3,3-fach von 24c), 60c, 2s (8,3-fach) – kein Hinweis, auch direkt nach
+ "Preis prüfen" (geprüft vor 5 Sek., 49 Angebote); Statuszeile blieb "Angebote werden geladen ...", "geprüft vor 5 Sek." zählte nicht weiter.
+ Code 883 Seller 1451–1459 Se:OverAllOffers: nil, wenn not IsPriceFresh oder pr.lowestOther fehlt. Verdacht, zu messen: Preisprüfung bleibt hängen (Ladezustand),
+ oder lowestOther fehlt, weil die günstigsten 24c-Angebote eigene sind. Ursache aus dem Upload (Diag Preisprüfung 07:5x) belegen, beheben; der Hinweis muss bei
+ gleicher Lage erscheinen, und "Angebote werden geladen" darf nicht stehen bleiben. Dazu NIEDRIG: Verkaufschance 14 % auch beim 8-Fachen – sehr hoher Preis
+ sollte nicht dieselbe Chance zeigen wie das 2,5-Fache (Formel im Bericht).
+H160 (MITTEL, R12-B2, 882 M2) "RASTEN OHNE KAUF" ZÄHLT NICHT ALLE: S4 (schnellstmöglich, 3 Rasten in einem Ruck, 1 Kauf) hatte 2 Rasten ohne Kauf, Zähler blieb bei 1
+ (S3 gezählt, S4 nicht). Ware 08:00:00 (4 Rasten, 1 Kauf mit 2 Schritten): ebenfalls nichts gezählt – ob eine Raste vor der Preisbestätigung kam, aus SNIPER-KAUF/-RASTEN/
+ SNIPER-SERIE 07:59:22 und 08:00:00–08:00:04 belegen. Zähler muss = M2 der SNIPER-SERIE sein (gleiche Quelle). Test mit Gegenprobe 883.
+H161 (NIEDRIG, R12) (a) Roter Text "Nicht eingestellt … (10 s)" bleibt nach Ablauf/Preisänderung stehen -> mit dem Zurücksetzen löschen. (b) Bei 23c (1c unter allen 24c)
+ fehlte der Grund "tiefer als alle anderen Angebote" (bei 20/21c da). Entscheid 19.12. 07:49 "1 kupfer": schon 1c unter dem Vorschlag zählt. Belegen, welchen Wert
+ V1Price hier lieferte (Vorschlag im Fenster 24c, eigene 10 Angebote zu 24c) und ob BelowAllOffers bei unit = Vorschlag − 1c auslöst; sonst so bauen.
+Upload: der Prüfer bittet den Nutzer um einen Upload (SNIPER-SERIE/-RASTEN/-KAUF 07:57–08:00, EINSTELLEN-MEHRFACH 07:55, WARNUNG-TIEF/POST-ZWEITER-KLICK 07:52–07:53,
+ EIGENE-AUKTIONEN 07:56).
+
 H158 (NIEDRIG, ENTSCHEID NUTZER 19.12. 07:49 "ja" zum Vorschlag Bericht 0643 H141 (e)) SNIPER-STATUSZEILE ÜBER DIE VOLLE BREITE:
  Die Statuszeile im Sniper-Reiter läuft über die volle Fensterbreite (oder die Tageszeile als eigene Zeile), damit in keiner Sprache etwas abgeschnitten wird
  (heute frFR/esES/esMX/itIT/ruRU 5 Zeilen bei Grenze 4). Nur Anzeige, nichts am Kaufweg; Mausrad über der Zeile geht weiter an Sn:WheelBuy.
