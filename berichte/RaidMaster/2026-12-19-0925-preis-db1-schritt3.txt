@@ -1,0 +1,45 @@
+Bericht RaidMaster-Sitzung · 19.12.2026 09:25 · PREIS-DB1 Schritt 3 (Plan 2026-12-08-1149 Punkt 3) – umgesetzt, zur Prüfung. Stufe 1: nur Schreiben, niemand liest.
+Prüfzweig: pruefung/preisdb1 5691e58f (Basis main c9719469, also MIT d24a7344 – siehe "Pin" unten). Nutzung geklärt.
+
+Gebaut (zentral/preisdb.py, neu):
+- Schema wie Plan (a): markt (feste Nummern: unser Markt 1, dann maerkte.FEST), stunde, tag, hist7, hist30, eingespielt (Buchführung), schema, meta.
+  Je Tabelle genau eine Quelle, jede Zeile mit Markt-Nummer. Geschichte ohne Spaltentyp (5.0 bleibt 5.0 – sonst wäre die Prüfsumme falsch).
+- Abgleich je Datei (pfad, sha) in EINER Transaktion: einspielen -> "Zahlen gleich" (Zeilen, Σ mb/min, Σ Menge, Prüfsumme der sortierten Zeilen, DB gegen Datei)
+  -> erst dann Buchung. Abweichung -> Rollback, Meldung, Datei bleibt offen. Gleicher Stand mit neuem Inhalt -> ersetzt (nie gemischt).
+- Verdichtung: kommt eine Tagesdatei und hat die DB ALLE Stände des Tages, muss verlauf.tages_datei aus den DB-Stunden bytegleich der Datei sein; dann werden
+  die Stunden gelöscht (wie im Zweig, E1). Hat die DB weniger Stände: nur Tageswerte + Meldung.
+- Geschichte: gleicher Zeitpunkt -> neuere Datei gewinnt (wie historie.vereine). Wird ein Block neu eingespielt, werden die schon eingespielten neu-Dateien
+  seines Blocks danach erneut angewendet (sonst überschriebe der ältere Blockinhalt einen neueren Punkt – Test belegt den Fall).
+  Zwei rohe Zeiten mit demselben Schlüssel ("…Z"/"+00:00") -> Abweichung statt still zusammenlegen.
+- Sperre: schreiben.lock (flock, Zeitlimit 10 Min., danach Meldung "sperre") + BEGIN IMMEDIATE + busy_timeout 30 s. WAL, cache 64 MB, kein mmap.
+- Auszug (Plan f) einmal je UTC-Tag in Zweig "preisdb-auszug" (Commit ohne Vorgänger): Zahlen je Markt × Tag × Tabelle, Prüfsumme je Tag, immer 100 Stichproben
+  mit Quelle (Zweig, Pfad, sha), integrity_check, Grösse (DB + WAL). ABWEICHUNG vom Plan: Auszug und VACUUM nur im Training (gs-lang), nicht im Stunden-Job –
+  Auszug braucht ~21 s und 183 MB (Messung), der Stunden-Runner hat wenig Speicher. Training läuft alle 4 Std. -> Auszug zwischen 00:00 und 04:00 UTC.
+- Status-Datei für den Bot-Wächter (Variable PREISDB_STATUS, nur Zahlen, atomar geschrieben).
+- Lese-Schicht (Stufe 2/3, gebaut, noch von niemandem benutzt): stunden(), tage(), reihe7() je Weg "db" und "zweig" in derselben Form; quelle_waehlen() nimmt
+  die DB nur bei Variable + lesbar + Schema + neuester Stand = Zweig, sonst Zweig mit Zeile "Preis-DB fehlt/alt (…) -> Zweige".
+- Eingehängt NACH den Commits (nur Schreiben): zentral.py (Stunden/Tage aller Märkte), historie.py (Geschichte des Markts), training.py (Abgleich aller Märkte
+  am Anfang + Auszug). Ohne Variable PREISDB (Lauf bei GitHub) geschieht nichts. Ein Fehler der DB stoppt keinen Job (Tests mit kaputter DB / fehlendem Ordner).
+  Die Variable kommt über die Runner-Umgebung (Discord-Skript preisdb_einrichten.sh) – keine Änderung an den Workflows.
+
+Tests: Suite 813 bestanden (Cache gelöscht); tests/test_preisdb.py 26 Tests (Testdaten erfunden).
+Gegenproben, alle 16 ROT: Zahlen-gleich aus (Stunden); Zahlen-gleich aus (Geschichte); Punkt-Felder vertauscht; kein Wiederanwenden nach neuem Block;
+ältere Antwort gewinnt; Verdichtung ungeprüft; Stunden nach Verdichtung nicht gelöscht; nicht idempotent; Sperre ohne echtes Zeitlimit; Frische nicht geprüft;
+doppelte Zeit still zusammengelegt; Auszug jeden Lauf; Auszug im Stunden-Job; VACUUM während der Sicherung; Fehler der DB stoppt den Job; gleicher Stand nicht ersetzt.
+
+Messung mit echten Daten (lokal, Klon des Daten-Repos Stand 19.12. ~08:40; nur Zahlen; lokales git statt GitHub-Schnittstelle):
+- Erste Übernahme 5 Märkte: Stunden 576 Dateien, 3'941'812 Zeilen, 54 s, 225 MB; Geschichte 438 Dateien, 10'574'101 Zeilen, 165 s, +426 MB -> DB 651 MB.
+  0 offen, also "Zahlen gleich" für jede Datei. Zweiter Abgleich: 0 neu, 0,4 s.
+- Speicher-Spitze: Stunden 111 MB, Geschichte 275 MB (vorher 456 MB; verkleinert: Punkte beim JSON-Lesen als Tupel, Item für Item eingefügt und gezählt;
+  grösster Block 34 MB roh / 298'574 Punkte). Ziel < 300 MB erreicht. Auszug 21 s, 183 MB, 100 Stichproben, integrity ok.
+- Beide Lesewege bitgleich für alle 5 Märkte: stunden (191/149/133/15/88 Stände) und reihe7 (7614/7705/7707/6618/6695 Items). Lesen aus der DB 0,2–2,9 s gegen
+  0,3–24 s aus dem lokalen Zweig (über die GitHub-Schnittstelle langsamer – Verdacht, zu messen in Stufe 2).
+  Hinweis Stufe 2/3: stunden()/reihe7() geben wie der Zweig-Weg alles auf einmal zurück (Spitze ~480–540 MB für 191 Stände bzw. alle Reihen) – vor Stufe 3
+  stückweise lesen.
+- Hochrechnung mit 8 Märkten (MARKT-HORDE-EU1): Stunden ~0,39 MB je Stand -> 8 × 24 × 30 ≈ 2,2 GB; Geschichte ~85 MB je Markt ≈ 0,7 GB (wächst mit dem
+  täglichen Nachziehen) -> ~3 GB DB statt 2–3 GB im Plan; Sicherung 7 × gzip dazu. Plattenplatz vor Stufe 1 auf dem Server prüfen (Discord-Wächter < 8 GB frei).
+Bekannte Unterschiede (Verdacht, zu messen in der Schatten-Woche): hat eine neuere Antwort KEINE series-Liste, ersetzt historie.vereine die alte ganz, die DB
+behält die alten Punkte. Kam in den Daten bisher nicht vor (alle reihe7 bitgleich).
+Pin: der Zweig enthält d24a7344 (GEHIRN-GEDAECHTNIS1, Speicher-Abbruch im Stunden-Job). Einsetzen also erst zusammen mit GEHIRN-SPEICHER1 oder als eigener
+Pin-Stand nur mit preisdb (wie PIN-HORDE). Vor Stufe 1 auf dem Server: preisdb_einrichten.sh (Discord, Freigabe Auflage 4) und Variable PREISDB.
+Nächster Schritt laut Plan: 4 Discord (Sicherung + Wächter), 5 erste Übernahme auf dem Server + Messung + Auszug -> Supervisor prüft "Zahlen gleich".
