@@ -1,6 +1,6 @@
-# Stand 19.12.2026 11:00 · Version 0.65.886 veröffentlicht (H157 Anzahlung zurück, H164; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 11:07 · Version 0.65.887 veröffentlicht (H168/H163/H167a/H158; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 886 zur Prüfung. 887 in Arbeit: H168 Lohnt bis ohne Abschlag (4 Optionen aus), H163 Optionen, H167 Liste nur kaufbar, H158 Variante 2 (betroffene Tests). Dann H169 (HOCH, Sniper).
+- 887 zur Prüfung. Weiter: H169 (HOCH Sniper: keine eigene Suche bei kaufbarem Treffer, Liste/Kopf/Knopf eine Quelle; b vormerken geht in Forever nicht), H167 b, H168 b/d, H146/H147/H151.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
