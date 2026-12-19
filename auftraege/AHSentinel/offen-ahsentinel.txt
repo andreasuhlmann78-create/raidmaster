@@ -1,3 +1,9 @@
+ENTSCHEIDE NUTZER 19.12. 17:49 (Supervisor): (1) H186: "Nur Einkauf 0 %, Rest bleibt" – die Einkauf-Stufe (Entzauber-Schnäppchen, Standard "alles anzeigen") ist
+ GETRENNT von Verkaufen-Mindestpreis, Markt-Kaufgrenze und API: diese behalten ihre eigenen 20 % (bzw. die bisherige Einstellung) und werden durch roiMig897/"alles anzeigen"
+ NIE auf 0 gesetzt. Eigener Schlüssel für die Einkauf-Stufe; Migration so, dass der alte deBuyRoi-Wert für Verkaufen/Markt/API erhalten bleibt. Test mit Gegenprobe 898.
+ (2) Release: 898 NICHT heute um 18:00 auf CurseForge. Erst H186 + Befund 898-1 (Filter-Text "ab 1 Stück" falsch) + H185-Diag-Zeile, dann Test, dann neue RELEASE FREI.
+ H184 im Spiel bestanden (Prüfer 17:41), H185 nicht reproduziert (Schärpe vermutlich weggekauft) – Diag-Zeile bei "0 Angebote" bauen (Vorschlag Prüfer 17:48).
+
 PRÜFUNG 0.65.896–0.65.897 (Supervisor 19.12. 17:16, Sicherheits-Wecker, Diff 895 -> 897) – H183 (Signal je Takt, Kaufserie-Zeile, Einkauf ohne %-Grenze) im Code ANGENOMMEN;
  BEFUND H186 MITTEL (GOLD, vor der Release klären). H184/H185 (HOCH, Release-Hindernis) bleiben offen – diese Prüfung ersetzt keine neue RELEASE FREI.
  Zip md5 33a7c681 (896) / 931bdb77 (897) ✓ (= Berichte 1626/1659), je 122 Dateien ✓. Datei-Abgleich je eigener Ordner (diff -rq):

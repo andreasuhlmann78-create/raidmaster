@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 17:49 AHSentinel H186: nur die Einkauf-Stufe ist 0 % ("alles anzeigen"); Verkaufen-Mindestpreis, Markt-Kaufgrenze und API behalten 20 %. 898 nicht heute auf CurseForge.
 - 16:47 AHSentinel Einkauf (Entzauber-Schnäppchen): keine %-Einschränkung – jedes Angebot mit ≥ 1c Gewinn erscheint, ausser der Spieler schaltet die Option ausdrücklich ein (übernommene alte Stufe zählt nicht); Markt › Entzaubern bleibt bei 20 % (H183).
 - 15:20 AHSentinel Sniper H181: auch bei Waren 3-s-Takt (nicht 2 s wie in 895).
 - 15:16 (über Spieltest) AHSentinel Sniper H181: Variante A – ohne kaufbaren Treffer so schnell suchen wie der Server erlaubt (reihum), mit Treffer 3-s-Takt. 14:57/14:59: Sniper-Regel erst nach Test + Annahme + OK des Nutzers festschreiben.
