@@ -1,6 +1,6 @@
-# Stand 19.12.2026 13:40 · Version 0.65.891 veröffentlicht (H167 b, H176 Variante C; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 14:09 · Version 0.65.892 veröffentlicht (H168 b/d/e/f, H177; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 889–891 zur Prüfung (888 angenommen). Variante C als Entscheid übernommen (Bestätigung offen). Weiter: H168 b/d, H146/H147/H151.
+- 892 zur Prüfung (888–891 angenommen). Variante C vom Nutzer 13:47 bestätigt; Abnahme 891 im Spiel durch externen Prüfer. Weiter: H146/H147/H151, H165.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.

@@ -1,0 +1,18 @@
+AHSentinel 0.65.892 – H168 (b)(d)(e) Wert unter 30 Messungen gemischt + sofort aktuell, H168 (f)/H177 Migration Risiko-Wahl – umgesetzt, zur Prüfung
+Zeit 14:09 (Europe/Zurich, 19.12.2026). Auf 0.65.891. Zip md5 d8dbf412, 122 Dateien, addon_check OK. Nur announce/. Tests nur für Geändertes (Entscheid 13:15).
+Dateien: Disenchant, Tooltip, UI_Buy, AHAnalyzerPro (Migration), TestRoutine, Locale ×10 (1 neuer Text), Version, CHANGELOG.
+ENTSCHEID NUTZER 13:47 (bestätigt): H176 Variante C ist sein Entscheid (5 s ohne Drehen, 1,2 s nach der letzten Raste, Countdown); 5 s nur nach Messung im Spiel ändern;
+ Messungen mit Spielwerten (Suche 0,61–0,72 s, Kauf ~0,6 s), nicht Nachbau 0,9 s. Reihenfolge: Supervisor prüft, dann Abnahme im Spiel durch den externen Prüfer.
+
+H168 (b) (Entscheid 09:43): D:BlendYield – 1–29 eigene Messungen OHNE Buff (K1) je Gruppe: Anteil und Menge je Material = (1 − w) · Tabelle + w · gemessen, w = n/30
+ (Ø Menge nach Anteil gewichtet); 0 -> Tabelle ("estimate"), ab 30 nur gemessen ("band", D.BAND_MIN 10 -> 30). Grundlage "blend" in D:ValueYield (eine Quelle für
+ Tooltip, Liste, Markt, Lohnt bis, Sniper). Tooltip: "Wert rechnet mit: Tabelle + n eigene Messungen (Gewicht x %)", Kurzform "(T+n)", Shift-Zeilen aus demselben Ertrag
+ (Summe = Kopf, TT-STIMMT1). Nachgerechnet (s672): 9 Messungen, Tabelle 75/20/5 × 5/1,5/1, gemessen 7/9·5, 1/9·2, 1/9·1, Preise 236/1183/498 -> 895 + 327 + 34 = 12s56 ✓.
+ Andere Stellen (API "table", Markt-Ansicht "Tabelle", Forecast "e") zählen "blend" wie Tabelle – nur Anzeige/Einordnung.
+H168 (d)(e): nach EINER Entzauberung sofort neuer Wert/Lohnt bis in Tooltip, Liste, Sniper-Max (s892_wert_sofort: 87s94 -> 99s64; 891: unverändert); Einkaufsliste frischt
+ auch bei DE_LEARNED auf (H167 b Mechanik).
+H168 (f) Migration auf AUS (eigener Befund zu 889): eine vor 887 gespeicherte Risiko-Wahl wirkte seit 889 wieder -> beim Laden einmal auf normal (Merker riskMig892);
+ H177: wer deRiskOn (887/888) an hatte, behält seine Wahl; deRiskOn wird entfernt. CHANGELOG nennt es.
+TESTS: neu s892_wert_sofort, s892_risiko_migration_a–d – PASS, Gegenprobe 891 FAIL (b und wert_sofort); 12 Sprachen PASS (s892_wert_sofort, s672, s676, s269, s891).
+ Angepasst an H168 b: s672 (9 gemischt, 0 Tabelle, 29->30 blend->band), s676 (9 gemischt, 30 gemessen), s269 (83 %/17 %), Testroutine T1057 (29->30), T215 (30).
+ Entzauber-Satz 74/74 PASS, s673_tooltip_stimmt, s17_selftest, s42 Testroutine 0 FEHLER (TestRoutine.lua geändert), s888_kein_restabschlag, s889_risiko_ein_schalter PASS.
