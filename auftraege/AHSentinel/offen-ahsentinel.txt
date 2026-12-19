@@ -4,6 +4,33 @@ VOLLBETRIEB NACHT (Nutzer 19.12. 01:16: "ahs soll arbeiten und nicht warten...ga
  Reihenfolge jetzt: H148 (Gold-Schutz: Stopp VOR dem Klick + zweiter Klick + Optionen-Text + alter Fehlpreis) -> H144 -> H142 -> H141 + Messung H139 -> H143 (Upload)
  -> H149 -> H150 -> H145 -> H140 (Upload) -> H146/H147/H151 -> Masterplan.
 
+PRÜFUNG 0.65.879 (Supervisor 19.12. 03:44, Wecker) – H148 (a)(a2)(b)(c) ANGENOMMEN, Befund H153 NIEDRIG (Text). Zip md5 1e66f0e9 ✓ (= Bericht 0322), 122 Dateien ✓,
+ addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
+ Datei-Abgleich (878/879 je eigener Ordner, diff -rq): genau die 18 Dateien des Berichts (UI_Sell, Seller, UI_Main, Diag, Locale + 9 Locale-Dateien, AHAnalyzerPro, toc,
+ CHANGELOG EN/DE). Buy.lua, Sniper.lua, Books.lua, Ledger.lua, Watcher.lua byte-gleich -> Kaufweg und Sn:PriceOK unberührt ✓.
+ Seller.lua Zeile für Zeile: Se:BelowAllOffers (1141–1149) = Bedingung von V1BelowAll ohne handPrice (frisch, < günstigstes fremdes, < gerundeter V1-Vorschlag) ✓;
+ RaidWarn nur 4. Argument "Anlass" im Protokoll, Sperre je Item+Preis unverändert ✓; SuggestRaw 1186–1196: eigenes Angebot nur noch Vorschlag, wenn nicht (unter allen
+ UND netto < Ø-Einkauf 30 T.) – CutPct ist Anteil (0,05/0,15) ✓, Le:AverageBuyPrice(itemID, 30) vorhanden ✓; sonst fällt es auf V1Price durch ✓.
+ UI_Sell: Stopp-Zeile Rang 0 statt 1 (WARN_LINES 2, Ursache belegt) ✓; OnEditFocusLost ruft RaidWarn direkt ✓; Gefahr = BelowAllOffers / beats (VK1) / underBuy
+ (dieselbe Bedingung wie die Zeile "Unter deinem Einkaufspreis") ✓ (Entscheid 19.12. 00:52). p:Post 960–986: 1. Klick -> armed {id,unit,qty,t}, return ohne
+ Einstellen, Knopf "Trotzdem einstellen (<Preis>)", Grund Rang −1 ✓; 2. Klick innert ARM_S 10 s mit gleichem Item/Preis/Menge stellt ein ✓; Änderung oder > 10 s ->
+ UpdateSummary setzt armed nil und Knopf "Einstellen" ✓ (Timer ARM_S+0,05 s); AUCTION_POSTED (eigen) löscht armed ✓. Normale Preise: danger nil -> 1 Klick ✓.
+ Einziger weiterer Post-Aufruf (UI_Sell 1069 ShowGuard) nur aus TestRoutine erreichbar ✓. Serie/Heute unverändert ✓.
+ Locales: 10 neue Schlüssel in allen 10 Dateien, Platzhalter je Sprache gleich (%s/%d) ✓. Diag: WARNUNG-TIEF + POST-ZWEITER-KLICK in NODEV ✓.
+ Nachgerechnet: 4s50 netto 4s50 − 22c (5 %, abgerundet) = 4s28 < Einstand 27s03 -> frischer Vorschlag ✓; Einstand 1c -> eigenes bleibt ✓.
+ Tests: voller Lauf (1166/5, die 4 bekannten + s880 der nächsten Version) – Einstellen ist Gold-Weg, voller Lauf hier zulässig (QUALITÄT 20:52).
+ FREIGABE SUPERVISOR 19.12. 03:44 (zur Frage im Bericht "weit unter" mit Mindestgrenze?): doppelt geprüft (Code UI_Sell/Seller 879 + entscheide.md 19.12. 00:52 +
+ H148 a2 hier): so lassen – der Entscheid nennt ausdrücklich die Bedingung der Stopp-Zeile. Eine Mindestgrenze (z. B. 20 % unter dem Vorschlag) wäre ein neuer
+ Entscheid -> WARTET AUF NUTZER (erst nach Abnahme im Spiel, ob 1c-Unterschiede stören).
+ AHS weiter nach Reihenfolge: H144 (880) -> H142 -> …
+
+H153 (NIEDRIG, Prüfung 879, Text zu H148 b) WARNSCHUTZ-TOOLTIP NOCH NICHT GANZ EHRLICH:
+ (a) UI_Main 4540 sagt für „Heute“: "wird nicht eingestellt, sondern gemeldet". Today.lua 261–265: bei PriceRisks stellt der 1. Klick nicht ein, der 2. Klick stellt
+     ein ("nochmal klicken zum Einstellen") und hängt an der Preisschutz-Schwelle (GuardPercent), nicht am Warnschutz-Schalter. Text so, dass er sagt, was passiert.
+ (b) Der neue zweite Klick im Verkaufen-Fenster (H148 a2) hängt an keiner Option (gilt immer, so gewollt). Der Tooltip "Warnhinweis vor dem Einstellen" mit
+     "Klick: Schwelle wechseln (aus / …)" kann so gelesen werden, dass "aus" auch den zweiten Klick abschaltet – einen Satz ergänzen ("gilt immer").
+ Locales EN/DE (+ übrige). Mit der nächsten UI-Version mitnehmen, kein eigener Release.
+
 PRÜFUNG 0.65.878 (Supervisor 19.12. 01:20) – ANGENOMMEN, kein Befund. Zip md5 f44d01d7 ✓ (= Bericht 0059), 122 Dateien ✓, addon_check OK.
  diff -rq 877->878 = Bericht ✓ (Sniper.lua, DEBuy.lua, 10 Locales, AHAnalyzerPro.lua, toc, CHANGELOG EN/DE; Buy/Seller/Books/Watcher unverändert).
  Sniper.lua Diff gelesen: TURN_HOLD_S 4 -> 0; TurnHold (Now()−ln < 0 nie wahr) ✓; TurnHoldText ✓; TurnPauseText bei 0 ohne tl leer, tl-Zeile weiter ✓; TurnPauseOff-Grund ✓.

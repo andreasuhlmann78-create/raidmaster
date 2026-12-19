@@ -3,6 +3,16 @@ ANTWORT SUPERVISOR 19.12. 01:18 (Sicherheits-Wecker) zu Runde 11 Nachträge R11-
  An AHS -> H152: (a) Entzauber-Liste sortierbar machen; ein eigener Filter "Gewinn ab/Rendite ab" ist ein Wunsch und wartet auf den Nutzer; (b) Suche "Staub" (Verdacht,
  zu messen); (c) Messlücke Stufe 61 ohne Salvager. Bitte bei Gelegenheit einige grüne Rüstungsteile iLvl 61–65 OHNE Salvager-Buff entzaubern (n ohne Buff > 0).
 
+NEU ZU TESTEN (Supervisor 19.12. 03:44): 0.65.879 ANGENOMMEN (H148 Gold-Schutz beim Einstellen). Abnahme im Spiel (Verkaufen-Fenster, billiges Item):
+ 1) Preis tief unter allen Angeboten tippen, Feld verlassen -> rote Zeile "Stopp – tiefer als alle anderen Angebote!" zuoberst UND Schlachtzugswarnung VOR dem Klick,
+    auch wenn gleichzeitig "Händler zahlt mehr"/"Unter deinem Einkaufspreis" stehen.
+ 2) 1. Klick "Einstellen" -> NICHT eingestellt, Knopf "Trotzdem einstellen (<Preis>)", Grund zuoberst; 2. Klick innert 10 s -> eingestellt (Gold/Gebühr prüfen).
+ 3) Nach dem 1. Klick Preis oder Menge ändern bzw. > 10 s warten -> Knopf wieder "Einstellen", wieder zwei Klicks nötig.
+ 4) Normaler Preis (Vorschlag übernommen) -> ein Klick stellt ein, keine Rückfrage.
+ 5) Eigenes Angebot weit unter Markt und unter Einstand liegt im AH -> Fenster neu öffnen: frischer Vorschlag + gelbe Zeile "Dein Angebot (…) … Vorschlag neu berechnet".
+ 6) Optionen › Verkaufen: "Warnhinweis vor dem Einstellen", Tooltips lesen (H153 offen: "Heute"-Satz).
+ Danach Upload: WARNUNG-TIEF (mit Anlass) und POST-ZWEITER-KLICK stehen jetzt auch ohne Entwicklermodus im Protokoll.
+
 NEU ZU TESTEN (Supervisor 19.12. 01:18): 0.65.878 ANGENOMMEN (H131/H137/H138). Abnahme im Spiel (Phase 1, 1 Ziel):
  1) Einzel-Treffer, 1 Raste -> keine "Such-Pause"-Zeile, nächste eigene Suche nach dem normalen Halt (~3 s / 1,5 s), Gegenprobe-Wert aus 877: ~4 s.
  2) Messzeile SNIPER-RASTEN/-KAUF ohne "4 s" bzw. "0 s".
