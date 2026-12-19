@@ -16621,3 +16621,23 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
     MININT-M6UO3AL (neuer Stand tage/17.12. = aktuell): gear2:1 1/1 -> 0/0 · misc:5 29/15 -> 28/14 (unverändert, je 1 Fall, Rand-Toleranz ±1).
     Beobachtung (Verdacht, zu messen): Teil kern, Weg gilde – einige sell-Zellen haben gegen gestern weniger Fälle (sell:g:misc 413 -> 410, sell:g:consum 193 -> 191,
     sell:misc:5 118 -> 116, sell:consum:1 67 -> 66, sell:consum:5 47 -> 46). Möglicherweise Fenster/Ring wie beim Weg markt; alle Zellen bleiben n >= 30.
+
+>>> MT-Prüfung 19.12.2026 (geplante Aufgabe "Markt-Tabellen täglich", Lauf 05:37) – Tabelle NICHT committet (Entscheid des Nutzers 25.11. 06:31 "16.11. behalten",
+    Fallzahl-Regel gilt). Bericht: berichte/Pruef-Sitzung/2026-12-19-0547-markt-tabellen.txt. Tests 22/22, 27/27, 6/6; beide Werkzeuge rc 0 (mit 16-GB-Auslagerung).
+    Neue Fassung lädt (lupa), 12 679 Bytes, keine Namen, Wellen nur offen/durch, kern markt 30 / gilde 52 Zellen (82), p 0..1, n >= 30 – ok.
+    76 Dateien, alle 4 Rechner, keine fehlt (neu: tage/18.12. JD5SLR5 und M6UO3AL, tage/19.12. NVITMSE, alle gepackt).
+    Unter 16.11. weiter 1 Zelle: Entzaubern 2:4:a 1279 -> 1180 (unverändert, fehlen 99 Fälle).
+    Gegen gestern fällt keine Fallzahl der Tabelle (Kaufen darüber 513 -> 514; Verkauf herb 55 -> 80, cloth/misc/metal je +1–4); keine Gewinn-Änderung > 20 Pp.
+    (Entzaubern unverändert). Wellen: Band 26-35 offen -> durch (Index 1.001 -> 0.978), übrige Zustände gleich.
+
+>>> KERN-ABGLEICH 19.12.2026 – BEFUND (GRÖSSER als 16.–18.12.): Zellen, die nicht aufgehen 17 / 0 / 6 (JD5SLR5, NVITMSE, M6UO3AL; gestern 17 / 0 / 2).
+    Nur Befund, keine Lösung. Einzelheiten: testberichte/markt/kern/2026-12-19.md (Abschnitt "Harte Prüfung seit Kern-Start").
+    MININT-M6UO3AL (neuer Stand tage/18.12. = aktuell) – Journal Fälle/verkauft -> Kern Fälle/verkauft, gestern in Klammern:
+      consum:1 15/9 -> 12/6 (15/9 -> 15/9) · consum:5 3/3 -> 2/2 (3/3 -> 3/3) · gear3:3 1/1 -> 0/0 (1/1 -> 1/1) · misc:1 27/12 -> 25/10 (26/11 -> 26/11) ·
+      misc:5 29/15 -> 23/10 (29/15 -> 28/14) · gear2:1 1/1 -> 0/0 (unverändert).
+      Das Journal dieser Zellen ist gleich geblieben (misc:1 +1), der Kern hat 11 Fälle WENIGER als gestern (Kern gesamt 3319 -> 3310).
+      Verdacht, zu messen: Der Kern verliert Fälle, die er schon hatte (Ring/Ablauf?) – nicht mehr nur Rand-Toleranz ±1.
+    DESKTOP-JD5SLR5 (neuer Stand tage/18.12.): dieselben 17 Zellen "FEHLT IM KERN", 240 Journal-Fälle, 177 im Kern (63 fehlen, gestern 62).
+      Neue Fälle kamen in Journal UND Kern an (herb:1 +12, herb:5 +8, herb:3 +2, herb:2/herb:4/misc:3 je +1); misc:2 Kern 8 -> 7 bei gleichem Journal 12.
+    Beobachtung (Verdacht, zu messen): Teil kern, Weg gilde – sell-Zellen weiter mit weniger Fällen (sell:g:consum 191 -> 184, sell:consum:1 66 -> 58);
+      bewertet n gilde JD5SLR5 1 807 183 -> 1 746 170, M6UO3AL 1 678 532 -> 1 551 607. Alle Zellen bleiben n >= 30.
