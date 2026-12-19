@@ -1,11 +1,12 @@
 # Stand Discord-Sitzung
 
-## Stand 19.12.2026 01:25 · Bot 1.5.216 auf main, 1.5.218 auf Prüfzweig pruefung/forever-preis1-a · Server 58 GB, 38 GB frei
+## Stand 19.12.2026 08:28 · Bot 1.5.218 auf main (Forever Teil A + Verzug angenommen), 1.5.219 auf Prüfzweig pruefung/forever-ordner1 · Server 58 GB
 
 ## Gerade in Arbeit
-- FOREVER-PREIS1 Teil A + Bedingung 9 + FOREVER-VERZUG1 sind umgesetzt, zur Prüfung: Prüfzweig pruefung/forever-preis1-a
-  (9b0729a06 = 1.5.217, 7cd4bdcb7 = 1.5.218), NICHT main. Berichte 2026-12-18-2341 und 2026-12-19-0125.
-  Klassen-Regel (Untergrenze > Abstand), Lücken nicht verwerfen, Kopf abstand_s, Verzug je Haus (Tagesdatei, Meldung > 3 Std.). Platz ~0,65 GB/30 T geschätzt.
+- FOREVER-ORDNER1 (Entscheid Nutzer 19.12. 08:25 "Eigener Ordner", Auftrag 08:26) ist umgesetzt, zur Prüfung: 1.5.219 auf dem Prüfzweig (2c7ef5067).
+  Kennzahlen nach /var/lib/gs-forever (640, Übernahme der vorhandenen), Rückfall data/ + Meldung. Bericht 2026-12-19-0828-forever-ordner1.txt.
+  Ordner legt Homezugriff an (sudo, OK des Nutzers). Danach setzt der Supervisor die Variable FOREVER_DATEN und den Workflow.
+- FOREVER-PREIS1 Teil A + Bedingung 9 + VERZUG1: angenommen, auf main (1.5.218). Schnittstelle A->B = Bot-Format; RaidMaster stellt B um.
 - FOREVER-STUENDLICH (1.5.214) läuft auf dem Server, VERSION 1.5.216 (Homezugriff 18.12. 22:07 UTC). Noch nicht angesehen:
   Protokoll "Forever-AH", Dateigrösse je Stand, Ordnergrösse. Befehle im Bericht 2026-12-18-2313 Punkt 4.
 - Forever-Zuordnung BELEGT: Haus 113 = EU PvP Horde (wowfah = Blizzard gleicher Stand 21:03, 11/12 genau). Takt stündlich HH:02–03 GMT.
@@ -21,7 +22,7 @@
   (Zugang zum Server: kennt der Nutzer – nicht im Repo; Messungen am Server macht zurzeit "Homezugriff")
 - Wecker: Diese Sitzung hat KEINE eigenen Wecker/geplanten Aufgaben (Nutzung sparen). Nichts neu zu stellen. (Betreuung "Discord und Zenial"
   gehört zum Projekt Online-Präsenz, nicht hierher.)
-- Nächster Handgriff: Annahme -> cherry-pick 9b0729a06 7cd4bdcb7 auf main. Nach dem ersten Tag: du -sh forever_ah + Verzug-Tagesdatei ansehen lassen.
+- Nächster Handgriff: Annahme FOREVER-ORDNER1 -> cherry-pick 2c7ef5067 auf main. Nach dem ersten Tag: du -sh forever_ah + Verzug-Tagesdatei ansehen lassen.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, git log --oneline -5 -- auftraege/Discord/, offen-discord.txt lesen.
@@ -32,7 +33,7 @@
 - Begrüssung aller Neuen über den 31.12. hinaus?
 
 ## Entscheide des Nutzers seit letztem Stand
-- keine neuen.
+- 19.12. 08:25: Forever-Daten für den Runner über einen eigenen Ordner (Variante c).
 
 ## Wichtig zu wissen
 - REGEL Supervisor 18.12. 06:29: Code, den der Bot automatisch lädt (bot.py, *_bot.py, forever_ah.py, kern.py …), IMMER zuerst auf einen Prüfzweig;
@@ -45,4 +46,4 @@
 - Öffentliches Repo: keine Spielernamen, Server-Adresse, Tokens; AHledger-Abmachungen nur "Nutzung geklärt".
 - Verboten: #mc-dkp leeren, "Server zurücksetzen", Rolle Mitglied automatisch, config.json/uploader_config.json/daten_config.json/token.txt
   lesen oder ändern, Passwörter tippen.
-- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (612 OK auf main, 624 auf dem Prüfzweig); Befehlsliste: tests/test_befehle_liste.py --schreiben.
+- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (624 OK auf main, 627 auf dem Prüfzweig); Befehlsliste: tests/test_befehle_liste.py --schreiben.
