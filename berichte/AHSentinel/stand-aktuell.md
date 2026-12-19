@@ -1,6 +1,6 @@
-# Stand 18.12.2026 09:16 · Version 0.65.877 veröffentlicht + angenommen (H106) · CurseForge = 0.65.717
+# Stand 19.12.2026 00:59 · Version 0.65.878 veröffentlicht (H138 keine Such-Pause, H131, H137; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 878 vorbereitet, NICHT veröffentlicht (Freigabe Supervisor 08:42: mit TURN_HOLD_S-Wert des Nutzers): H131 Messzeile aus TURN_HOLD_S + H137 Kauf-Meldung ohne Kaufgrenze. Sniper-Satz 262/262, DE-Satz 156/156, 12 Sprachen. Patches gb/p878.py, gb/p878b.py, loc878.json.
+- 878 zur Prüfung. Nächste (Reihenfolge Supervisor): H141 Trimm-Messwerte + Messung H139, dann H139 nach Entscheid, H140 nach Upload; dazu neu H142–H147 lesen und einreihen.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
@@ -12,6 +12,7 @@
 - AHledgerAPI-Werte (Addon im Spiel) speichern? (Supervisor 05:14: entscheidet nur der Nutzer). DATEN-ARCHIV1: Zweig im privaten Daten-Repo oder neues privates Repo?
 - CurseForge = 0.65.717, nächster nur nach RELEASE FREI SUPERVISOR.
 ## Entscheide des Nutzers seit letztem Stand
+- 18.12. 23:32 (über Spieltest/Supervisor): Sniper "gar keine Pause" nach dem Mausrad (H138, TURN_HOLD_S 0, löst H122 c ab); Ziel Sniper trimmen, erst Single-, dann Multi-Target.
 - 18.12. 06:31 (über Supervisor): bis abends offene Punkte abarbeiten, dann Masterplan.
 - 18.12. ~05:15 (direkt): eigene Rasten-Sperre 0,3 s weg (H122 d V1).
 - 18.12. 04:28 DATEN-ARCHIV1 in neuem privatem Repo; 04:30/04:31/04:33 H106 (keine %-Grenze, kein Budget-Knopf, Preisprüfung bleibt); 04:32 H128 c Rückbuchung + Lagerorte.
