@@ -523,8 +523,11 @@ def run(env=None, clock=time.time, log=print, grenze_setzen=True) -> str:
         return "fehler"
     if grenze_setzen:
         speicher_grenze(env, log)
+    api = daten.GitHubAPI(repo, token)
+    import preisdb                                                         # PREIS-DB1 Stufe 1: Abgleich aller Märkte am Anfang (holt Ausfälle nach)
+    preisdb.nach_lauf(api, env, log=log, clock=clock, auszug_erlaubt=True)
     try:
-        return Training(daten.GitHubAPI(repo, token), clock=clock, log=log).lauf()
+        return Training(api, clock=clock, log=log).lauf()
     except MemoryError:
         log(f"Training ABGEBROCHEN: Speicher knapp (Grenze {SPEICHER_GRENZE_MB[0]} MB = {int(SPEICHER_ANTEIL * 100)} % des freien Speichers, "
             f"Spitze {speicher_spitze_mb()} MB) – nichts gespeichert, der Betrieb bleibt beim letzten Training.")
