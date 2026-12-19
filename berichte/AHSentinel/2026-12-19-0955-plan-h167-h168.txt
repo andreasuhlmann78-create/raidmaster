@@ -1,0 +1,45 @@
+AHSentinel – PLAN H167 + H168 ("Lohnt bis" = EINE Zahl ohne Abschlag, immer aktuell; Einkaufsliste nur lohnend Kaufbares) – PLAN ZUR PRÜFUNG, nichts gebaut
+Stand Code 0.65.886. Grundlage: Entscheide des Nutzers 19.12. 08:54/08:59 (H163), 09:37/09:38 (H167), 09:43/09:44/09:46 (H168).
+
+1. HEUTE (belegt, MarketCore.lua 0.65.886)
+ Lohnt bis (Entzaubern) = MK:LimitFromNet(net, n, itemID) 692–719:
+  (1) RK6 Halte-Risiko: net × MK:DEHoldFactor(itemID) 670–690 (< 1, wenn der Trend des Hauptmaterials fällt; Spitze -> kein Wert)
+  (2) Mindestrendite r = MK:MinRoi = DEB:DEMinRoi (eigene Stufe deBuyRoi ≥ 20 %, sonst je Gruppe A:DEMinGain, ohne Item 30 % – DE30/DE30b)
+  (3) Sicherheitsmarge m = MK:SafetyMargin(n) = AdjustMargin(BaseMargin(n), Risiko) 584–612: mit Lernen Ln:Margin("d") (Zwischenspeicher batchMargin 60 s),
+      ohne Lernen DEB.SAFETY 10 % unter 10 Entzauberungen; Risiko vorsichtig +10 Punkte, mutig −5 (nie unter 5 %)
+  (4) Obergrenze share = DE_MAX_SHARE 0,9 (637), gesenkt durch Kn:BuyShareCap(r) (Kaufpreis-Stufe hält den Mindestgewinn nicht)
+  Ergebnis = min(net × share, net ÷ (1 + r) bzw. net × (1 − m), je nachdem, was strenger ist).
+ Die Einkaufsliste rechnet "Gewinn" = DealValue − Preis OHNE (1)–(4) -> Anlass H167: Helle Stiefel 7s33 "Gewinn +35", Lohnt bis 7s23, Sniper: alle "zu teuer".
+
+2. NEU (eine Funktion, gleiche Zahl für Tooltip, Einkaufsliste, Sniper-Max, Wächter; Flippen unverändert MK:FlipLimitFromNet)
+ Lohnt bis = Wert ÷ (1 + Stufe). Stufe = Option "Mindestrendite Entzaubern" (H163/H167): Standard "alles anzeigen" = 0 % -> Lohnt bis = Wert (jedes Teil mit Gewinn);
+  Stufen 20/30/50/100 % (ROI_STEPS). Markt › Entzaubern: eigene Option, Standard 20 % (H163 a – heute ohne Wahl 30 %, mit Knopf-Wahl ≥ 20 %; "schon drin" stimmt nur
+  mit gesetzter Stufe).
+ KEIN Sicherheitsabschlag (H168 a): (3) entfällt ganz (BaseMargin/DEB.SAFETY/Ln:Margin "d" nicht mehr in Lohnt bis; Ln:Margin bleibt als Messwert im Protokoll).
+ Die drei übrigen Abschläge werden je eine Option, STANDARD AUS (Entscheid 09:46): (a) Obergrenze 90 % vom Wert (DE_MAX_SHARE), (b) Preisgrenze je Kaufpreis-Stufe
+  (Kn:BuyShareCap), (c) Risiko-Wahl vorsichtig/mutig (wirkt dann als Abschlag auf den Wert: vorsichtig −10 %, mutig 0 – Vorschlag, da (3) wegfällt).
+  Bestehende Einstellungen: Migration auf AUS (einmalig, Kennung in der DB), CHANGELOG nennt es.
+ FRAGE 1 (an Supervisor/Nutzer): (1) Halte-Risiko RK6 (DEHoldFactor) ist ebenfalls ein Abschlag, in den 3 Optionen nicht genannt. Vorschlag: als vierte Option, Standard aus.
+ FRAGE 2: Bisher gesetzte Stufe deBuyRoi (Knopf) wirkte auf Lohnt bis UND Liste. Vorschlag: sie wird zur neuen Option "Mindestrendite Entzaubern" (bleibt, wenn gesetzt),
+  sonst Standard "alles anzeigen"; Markt › Entzaubern bekommt die eigene Option (Standard 20 %).
+
+3. WERT UNTER 30 MESSUNGEN (H168 b)
+ Je Stufe/Preisband: Wert = gewichtetes Mittel aus fester Vorgabe (Tabellen-Mengen und -Chancen, z. B. 4–6 Staub 75 %, 1–2 Essenz 20 %, 1 Splitter 5 %) und gemessenen
+ Entzauberungen: w = n / 30 (n eigene Messungen auf dieser Stufe), Ertrag = (1 − w) × Vorgabe + w × Messung; ab n ≥ 30 nur Gemessenes. Gilt je Material (Menge und Chance),
+ gleiche Regel wie die übrigen Preisbänder. Belegen im Bericht mit einem Rechenbeispiel aus echten Daten (Upload) vor dem Bau.
+
+4. SO AKTUELL WIE MÖGLICH (H168 d) – heutige Zwischenspeicher: batchMargin 60 s (entfällt mit (3)), Ln:Margin 30 s (entfällt in Lohnt bis), MatCache je Aufruf
+ (WACH-1b, nur innerhalb EINER Kandidaten-Prüfung – bleibt, sonst Ruckeln), SellOutlook-Cache je id:qty:price mit Stempel aus Scan/Preisprüfung (bleibt, wird durch
+ Stempel ungültig). Neu berechnet wird nach: Entzauberung (D Ertrag), Scan-Ende, Sniper-/Preisprüfungs-Antwort, Kauf, Verkauf – über ein Ereignis "WERT_GEAENDERT";
+ Liste und Tooltip lesen es beim nächsten Zeichnen; Liste in Portionen (A:Pause je 20 Zeilen), kein OnUpdate.
+
+5. EINKAUFSLISTE (H167 a/b)
+ Zeile nur, solange es ein Angebot ≤ Lohnt bis (Funktion aus 2.) gibt – dieselbe Prüfung wie Sniper PriceOK/Max; sonst verschwindet sie und kommt nach dem nächsten Ergebnis
+ (Scan, Sniper-Treffer, Preisprüfung) von selbst zurück. Auffrischen auf "WERT_GEAENDERT"/SNIPER_CHANGED/Kauf, Auswahl und Bildlauf bleiben (Schlüssel itemID), Arbeit in
+ Portionen. Preisprüfung vor jedem Kauf bleibt (Entscheid 18.12. 04:33).
+
+6. TESTS (je mit Gegenprobe 886): Lohnt bis = Wert ÷ (1 + Stufe) ohne Abschlag (Standard: = Wert); jede der 3 Optionen an -> genau ihr Abschlag; Tooltip = Liste = Sniper-Max
+ = Wächter für dasselbe Angebot; Angebot fällt unter / steigt über Lohnt bis, gekauft, weggeschnappt, Scan ohne Angebot -> Zeile weg/da; n = 0/15/30 Messungen ->
+ Gewichtung; Migration; Leistung (2000 Zeilen, kein Bild > 16 ms im Nachbau). 12 Sprachen.
+
+7. REIHENFOLGE NACH FREIGABE: (2)+(4) eine Funktion und Optionen -> (5) Liste -> (3) Wert unter 30 Messungen (braucht Beleg aus Upload) -> H163 Rest.
