@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 15:20 AHSentinel Sniper H181: auch bei Waren 3-s-Takt (nicht 2 s wie in 895).
 - 15:16 (über Spieltest) AHSentinel Sniper H181: Variante A – ohne kaufbaren Treffer so schnell suchen wie der Server erlaubt (reihum), mit Treffer 3-s-Takt. 14:57/14:59: Sniper-Regel erst nach Test + Annahme + OK des Nutzers festschreiben.
 - 14:51–14:54 (über Spieltest) AHSentinel Sniper: Halt 3 s statt 5 s (ersetzt 13:46 Variante C 5 s); bei mehreren Zielen reihum suchen; beim Kaufen auf dem Ziel bleiben, danach reihum (Bericht berichte/Spieltest/2026-12-19-1455-entscheid-sniper-3s-reihum.txt; Auftrag H181).
 - 14:25 "es gibt ab jetzt nur Wartezeiten, wenn wirklich nötig" – gilt für alle Sitzungen (nicht auf Antworten/Prüfungen warten, sondern weiterarbeiten) und für AHS im Spiel (jede Pause/Sperre im Addon nur mit belegtem Grund, z. B. Server-Sperre).
