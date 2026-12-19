@@ -11,10 +11,13 @@ H182 (NIEDRIG, aus Prüfung 894):
  b) Verdacht, zu messen: AddMaterialBlock zeigt Zeilen nur für Materialien der Forever-Tabelle (ForeverMats). Ein Material, das nur in den eigenen Messungen vorkommt,
     zählt in D:BlendYield (und damit im Wert) mit, hat aber keine Zeile – dann gilt "Ø × Preis = Wert" nicht. Prüfen, ob das vorkommen kann; wenn ja: Zeile ergänzen oder im Test belegen.
 
-H181 (vorher doppelt als H179 vergeben; HOCH, Prio sehr hoch, ENTSCHEIDE NUTZER 19.12. 14:51/14:53/14:54 über Spieltest, Supervisor 14:57) SNIPER 3 s + ZIELE REIHUM – Berichte berichte/Spieltest/2026-12-19-1453-… und -1454-…:
+H181 (vorher doppelt als H179 vergeben; HOCH, Prio sehr hoch, ENTSCHEIDE NUTZER 19.12. 14:51/14:53/14:54 über Spieltest, Supervisor 14:57) SNIPER 3 s + ZIELE REIHUM – Berichte berichte/Spieltest/2026-12-19-1455-entscheid-sniper-3s-reihum.txt (Nachträge 14:54/14:57/14:59) und -1457-nachricht-ahs-sniper-3s-reihum.txt:
  1. HIT_HOLD_IDLE = 3 s (ersetzt 5 s aus 13:46; Nutzer bewusst trotz Messung 5 s = 91 %, 3 s = 76 % erste Raste).
  2. Mehrere Ziele REIHUM: je Takt EINE Suche, Ziele der Reihe nach (A, B, C, A …), keine Paare/Bündel.
  3. Beim Kaufen (Drehen) auf dem Ziel bleiben; erst danach reihum weiter.
+ 4. ENTSCHEID 15:16 "ja a" (Variante A): OHNE kaufbaren Treffer so schnell suchen, wie der Server erlaubt (reihum); MIT Treffer 3-s-Takt (Abnahme: Suche mit Treffer -> nächste ≥ 3 s, kein Flackern).
+ 5. Nachträge 14:57/14:59: Sniper-Regel erst festschreiben nach Spieltest + Supervisor-Annahme + ausdrücklichem OK des Nutzers.
+ 6. Waren-Takt 2 s (in 895 von AHS gesetzt) ist NICHT entschieden – liegt beim Nutzer; bis dahin nicht als fest betrachten.
  Nur Geändertes testen; Abnahme im Spiel durch den Prüfer.
 
 ENTSCHEID NUTZER 19.12. 14:25: "es gibt ab jetzt nur Wartezeiten, wenn wirklich nötig" – (1) du wartest nie auf Prüfung/Antwort, sondern arbeitest am nächsten Punkt;
