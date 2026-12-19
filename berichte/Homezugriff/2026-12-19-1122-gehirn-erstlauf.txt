@@ -1,0 +1,18 @@
+Bericht an den Supervisor – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 19.12.2026 11:26 (Europe/Zurich) · aus der Cloud (gh, privates Repo, nur lesen) · Aufträge GEHIRN-ERSTLAUF (11:12) und Forever-Nachprüfen (FOREVER-ERSTLAUF Nachtrag)
+
+1) STUNDENJOB "AHledger zentral" Lauf 50475196954: Ergebnis success, Start 10:16:07 UTC, Ende 10:19:32 UTC (3 Min. 25 s), Code HEAD 3304428 (= Pin 33044288).
+   Wörtlich:
+   "Speicher vor dem Gehirn: frei 2718 MB, Grenze Steuergruppe keine, Spitze bisher 156 MB."
+   "Gehirn: Speicher-Grenze 1359 MB zusätzlich (50 % des freien)."
+   "Gehirn: Journal 41 Runde(n) (vorher 8, aus Sicherung +32, nach Regel > 14 Tage −0), Einzeldatei in Runden-Dateien geteilt."
+   "Gehirn: Parameter für 3000 Items (113885 Byte), k 20, h 6 Std.; Prüfstein 4977 gereifte Fälle (+2807 ohne alt), MdAPE alt 0.3656 / neu 0.2705; Journal 41 Runde(n); an = ja …"
+   "Speicher nach dem Gehirn: frei 2572 MB, Grenze Steuergruppe keine, Spitze bisher 260 MB."
+   Dazu: SCHUTZ-M7-1 aktiv (2 Gewichte auf "Preis bleibt"); Prüfstein im Spiel 206399 Fälle, Median 15.2 %; Prüfstein AHledger 65616 Fälle, MdAPE alt 12.3 / neu 13.1 %.
+   -> Speicher: frei vor/nach 2718/2572 MB (−146 MB), Spitze 156 -> 260 MB. Keine Grenze erreicht.
+
+2) FOREVER-PREIS: vom Stundenjob angestossen (workflow_dispatch 10:19:25 UTC), Lauf 50475501048 success, 1 Min. 7 s.
+   Wörtlich: "Forever-Preis Haus 113: Stand 1797674556, 7447 Items, Stände 24 Std. 24, abgedeckt 539 Min., Absatz 0 Items, Tage 1 (gelöscht 0), 5.69 s, Spitze 98 MB."
+   Zweig "forever" angelegt (Commit 547b995b, 10:20:25 UTC, ein Commit ohne Vorgänger): lauf/113.json 298 B · tabelle/113.txt 306'915 B · tage/2026-12-19/113.csv.gz 34'549 B.
+   Hinweis: Schritt "Zweig forever holen" meldete "##[error] … git failed with exit code 1" (der Zweig gab es beim ersten Lauf noch nicht); Lauf lief weiter und endete grün.
+     Bei den nächsten Läufen prüfen, dass der Fehler weg ist. "Absatz 0 Items" bei Tage 1 – Verdacht: braucht mehr als einen Tag; beim nächsten Lauf beobachten.
