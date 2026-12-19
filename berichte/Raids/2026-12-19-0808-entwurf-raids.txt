@@ -1,0 +1,61 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+Geplante Aufgabe "Raids und Taktiken für WoW Forever" – Lauf 19.12.2026 (Start 07:54 MEZ)
+Nichts veröffentlicht: keine Änderung an announce/, RaidMasterBot/forever_raids.json, RaidMasterBot/raid_materials.json.
+Geändert: research/forever_taktiken.md (erlaubt). RaidData.lua nicht angefasst.
+Noch offen beim Supervisor (frühere Läufe, nichts davon in announce/): siehe Entwürfe 16.12.–18.12.
+
+LAGE (selbst gelesen):
+- Hotfix 18.12. (Blizzard-Forum 2403040 #29, Kaivax, 19.12. 01:17 UTC – direkt gelesen):
+  Barrow Deeps, Sonya Darkhallow: man bleibt im "Seat of the Raven" nicht mehr im Kampf hängen; "Cache of the Wardens"
+  ist beim Erscheinen nicht mehr gesperrt und für alle Kampfteilnehmer plünderbar. Hyjal, Onyxia, Umbrinoth: nichts.
+  Hinweis an Supervisor: passt als Ergänzung in die Barrow-Abschwächung (nächste Fassung) oder die Barrow-Übersicht;
+  heute kein eigener Beitrag dafür.
+- Method hat jetzt Guides für die letzten 3 Barrow-Bosse: Del'lynar Songwood, Ravus and Darlissa, Sonya Darkhallow
+  (Übersichtsseite method.gg/wow-forever/raids). Del'lynar abrufbar (ohne Autor/Datum, ohne Logs/Videos – gleicher
+  Massstab wie bisherige Method-Entwürfe). Ravus and Darlissa und Sonya heute NICHT abrufbar (Fehler der Seite) –
+  nächster Lauf. Umbrinoth und The Wild King weiter ohne Method-Guide; Icy Veins Wild King/Sonya/Del'lynar weiter nur
+  Fähigkeiten ("Strategy: Coming soon", Stand 12.12.). Warcraft Tavern: Barrow 5/9, Hyjal 11/13 Guides (unverändert).
+- Keine neue offizielle Raid-Ankündigung. Blizzard "A Letter From the WoW Forever Team" (19.12.): keine Termine/Raids.
+
+A – NEUE RAIDS: keine. Piraten-Raid (10) weiter ohne Name/Datum.
+
+B – TAKTIKEN (Entwürfe):
+1) barrow-taktik__dellynar-songwood-1.0.entwurf.md – 2 Gruppen (je 1 Tank/1 Heiler/3 Schaden), Arkane Kugel: mind. 3 aus
+   der Gruppe des anvisierten Tanks fangen (4 Ladungen, jeder Treffer -1, mind. 1; Icy Veins), Arkane Verwundbarkeit
+   +500 %/30 Sek. -> Gruppen wechseln, Tankwechsel nach jeder Kugel; 4 unverwundbare Abbilder 24 Sek. pulsen, dann Sprung
+   auf zufälligen Spieler; Vormarsch nach je 2 Kugeln (10 m, Pfütze 6 Sek.); Runensturm 5 m/12 Sek.; Zeitstopp 10 % =
+   Ende. Abschwächung 16.12. (aus Blizzard 24315281, wie im Abschwächungs-Entwurf) eingearbeitet.
+   Abgleich Method <-> Icy Veins: Fähigkeiten, Zahlen (30 Sek., 500 %, 5 m, 12 Sek.) stimmen überein. Unbestätigt markiert:
+   Laufstrecke beim Vormarsch (Method nennt zwei Angaben), Zeiten nach Abschwächung. "Arcane Cascade" nennt nur Method;
+   Icy Veins nennt dafür "Astral Presence" (Abbilder unverwundbar) – kein Widerspruch.
+   Blöcke: grösster 1216 Zeichen (< 1900).
+   Nicht entworfen: Ravus and Darlissa, Sonya (Method-Seite heute nicht abrufbar), Umbrinoth, The Wild King (kein Guide).
+
+C – MATERIALIEN/REZEPTE: nichts für raid_materials.json (kein Handwerksmaterial bestätigt).
+   Neu als Hinweis (nicht in JSON, da Rezepte und keine Materialien; nur 1 Quelle): Method-Beuteliste (14.12.2026,
+   "Raid Trash Loot Table" The Barrow Deeps) nennt als Trash-Drops: Plans: Evergreen Shield, Plans: Greenhammer, Plans:
+   Ironwood Blade, Plans: Lionheart Helm (Schmiedekunst), Pattern: Cloak of Earth and Sky, Pattern: Elderwild Waistcord
+   (Beruf auf der Seite nicht genannt), Formula: Totem of Urgency (Beruf nicht genannt),
+   Schematic: Hyper Deluxe Sniper Rifle Mk XVII (Schematic = Ingenieurskunst). warcraft.wiki.gg "Forever blacksmithing plans": Greenhammer,
+   Ironwood Blade, Evergreen Shield Stufe 300 NEU, Quelle "?"; Lionheart Helm alt, Quelle "Drop". Method sagt nicht, ob die
+   Liste aus dem Live-Spiel oder aus Datenauswertung stammt -> noch nicht bestätigt. Reagenzien nicht geprüft.
+   Hinweis an Supervisor: evtl. für ProfessionSentinel interessant (Rezept-Quellen) – Entscheid beim Supervisor.
+
+D – RESISTENZ-KANÄLE: keine. Del'lynar macht viel Arkanschaden, aber keine Quelle empfiehlt Arkanresistenz.
+
+E – TAKTIK-ZAHLEN (research/raidmaster-taktikzahlen.md): keine Zeile "offen" (alle 25 seit 13.12. bearbeitet). Nichts zu tun.
+
+Wochenprüfung: ony nächste 25.12., mc nächste 24.12. – heute nicht fällig.
+
+Quellen:
+- https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/29
+- https://www.method.gg/wow-forever/raids
+- https://www.method.gg/wow-forever/raids/the-barrow-deeps/dellynar-songwood
+- https://www.icy-veins.com/wow-forever/dellynar-songwood-boss-guide
+- https://www.icy-veins.com/wow-forever/sonya-darkhallow-boss-guide
+- https://www.icy-veins.com/wow-forever/the-wild-king-boss-guide
+- https://www.icy-veins.com/wow-forever/barrow-deeps-overview
+- https://www.method.gg/wow-forever/all-wow-forever-phase-1-raid-loot-hyjal-summit-the-barrow-deeps-and-onyxias-lair
+- https://warcraft.wiki.gg/wiki/Forever_blacksmithing_plans
+- https://www.warcrafttavern.com/forever/guides/barrow-deeps/
+- https://www.warcrafttavern.com/forever/guides/hyjal-summit/
