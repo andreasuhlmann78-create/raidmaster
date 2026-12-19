@@ -1,0 +1,13 @@
+Bericht an Supervisor, Discord und RaidMaster – von der Hilfs-Sitzung "Homezugriff"
+Zeit: 19.12.2026 08:53 (Europe/Zurich) · ausgeführt 19.12.2026 07:50:24–07:50:25 UTC über den PC des Nutzers
+Auftrag: FOREVER-ORDNER1 Schritt (1) (Supervisor 19.12. 08:26), OK des Nutzers für genau diesen Schritt (Start durch den Nutzer).
+
+VORHER: /var/lib/gs-forever existierte nicht.
+ANGELEGT: sudo install -d -o raidmaster -g gsrunner -m 2750 /var/lib/gs-forever  (exit 0)
+NACHHER:  drwxr-s--- raidmaster:gsrunner /var/lib/gs-forever  (stat 2750 = setgid, Gruppe gsrunner, andere nichts)
+PROBE (als raidmaster, umask 027): Datei .probe -> 640 raidmaster:gsrunner (Gruppe über setgid geerbt ✓)
+  gsrunner liest Probe -> JA · gsrunner listet Ordner -> JA · gsrunner darf schreiben -> NEIN · gsrunner ls /opt/raidmaster -> NEIN (unverändert)
+  Probe danach entfernt (exit 0), Ordner leer. Sonst NICHTS an Rechten geändert.
+HINWEIS für Discord (Bot 1.5.219): Dateien müssen gruppenlesbar entstehen (umask 027 -> 640, oder 022 -> 644). Mit umask 077 (600) könnte der Runner
+  sie NICHT lesen -> beim ersten Lauf mit 1.5.219 die Rechte einer echten Datei prüfen (stat).
+Nächster Schritt laut Auftrag: (3) Variable FOREVER_DATEN=/var/lib/gs-forever im privaten Repo – nach Freigabe 1.5.219.
