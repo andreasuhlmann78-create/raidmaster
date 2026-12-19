@@ -1,3 +1,30 @@
+PRÜFUNG 0.65.888 (Supervisor 19.12. 13:17, Sicherheits-Wecker) – H169 (a)(c)(d), H170, H171, H172 (a)(b)(c), H173 und eigene Befunde E1/E2 im Code ANGENOMMEN;
+ H169 (a) wird durch den Entscheid 13:09 ersetzt -> neuer Auftrag H176 HOCH (unten). Kein weiterer Befund.
+ Zip md5 be2958af ✓ (= Bericht 1238), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK. Datei-Abgleich 887/888 je eigener Ordner (diff -rq): genau die Dateien des
+ Berichts (Sniper, MarketCore, DEBuy, Disenchant, UI_Main, UI_Ledger, TestRoutine, Locale + 9 Locale-Dateien, AHAnalyzerPro/toc = Version, CHANGELOG EN/DE) ✓.
+ Buy.lua, Seller.lua, Books.lua, Watcher.lua byte-gleich zu 887 ✓; Sn:PriceOK unberührt ✓. Sniper.lua Zeile für Zeile (3 Stellen):
+  H169 (c) FinishSearch: nrHold folgt nur dem neuesten Ergebnis DESSELBEN Ziels (nh0.key == s.targetKey, nicht bei Wächter-Zielen), heldUse mitgeführt; Zeitlimit h.t bleibt ✓
+   (Kaufweg-Änderung vom Auftrag verlangt; Kauf prüft weiter Sn:PriceOK am neuen Ergebnis).
+  H169 (a) keine eigene Suche, solange ein kaufbarer Einzel-Treffer wartet (nicht Waren), höchstens Sn.HIT_WAIT_MAX = 10 s ab der Antwort ✓ – wie beauftragt, aber siehe H176.
+ MarketCore: MK:DESpikeLock = Band belegt (≥ 5 Datentage mit je ≥ 20 Item-Paaren, Waves.lua 226/243) UND Richtung "spitze" UND d3 > 0,15 UND d1 > 0; jede Lücke -> keine Sperre ✓
+  (Zweifel = keine Sperre, wie Entscheid 11:30). Wirkt in MK:LimitFromNet vor allen Optionen ✓. Aufrufer von LimitFromNet/DESpikeLock: DEBuy, Disenchant, Kern, Learn,
+  Comfort, Tooltip, UI_MarketView, Watcher, AHAnalyzerPro – Seller.lua NICHT ✓ (Verkauf eigener Ware unberührt). MK.SNIPE_MIN_ROI = 30 fest für die Messgrösse (H172 a) ✓.
+  MK:MarketRoi liest MV:DEMinPct (eine Einstellung, Rückfall 20) ✓ (H171).
+ Disenchant: "Lohnt bis" ohne Markt-Stufe (eine Zahl je Item), Markt-Liste filtert (Netto − Preis) ÷ Preis ≥ Markt-Stufe ✓. DEBuy: PlannedValue(itemID, 1) -> Liste =
+  Tooltip = Sniper-Max (H173) ✓; Wächter-Text "mit Gewinn" bei Stufe 0 (H172 b) ✓. UI_Ledger: Datum 90 px, Art 120 px (Summe gleich) ✓.
+ Nachgerechnet: H169 (d) 27 × 725 + 2 × 745 = 21065 = 2g10s65, ÷ 29 = 726,4 -> 7s26 ✓; 21419 ÷ 29 = 738,6 -> 7s39 ✓.
+ Tests laut Bericht: 8 neue s888-Tests PASS, Gegenprobe 887 FAIL (ausser kaufbar_jetzt_summe), s42 0 FEHLER, Sniper 262/262, Entzauber 74/74. Den angekündigten vollen Lauf
+  braucht es nach dem Entscheid 13:15 je Version nicht mehr (volle Suite nur vor CurseForge).
+
+H176 (HOCH, HÖCHSTE PRIORITÄT, Entscheid des Nutzers 19.12. 13:09 über den Prüfer; ersetzt H169 (a)) SNIPER: SUCH-PAUSE AN DAS DREHEN KOPPELN – Einzelheiten und Messwerte:
+ berichte/Spieltest/2026-12-19-1310-entscheid-sniper-pause-an-drehen-koppeln.txt (mit Nachtrag M3).
+ (1) Solange der Spieler dreht (Rasten), startet der Sniper KEINE eigene Suche. (2) Nach ca. 1–1,5 s ohne Raste sucht er sofort wieder, sobald der Server bereit ist
+  (AUCTION_HOUSE_THROTTLED_SYSTEM_READY); die feste Pause Sn.HIT_WAIT_MAX (10 s) entfällt. Schwelle messen und im Bericht belegen (Vorschlag Prüfer: ≥ 1,2 s seit der letzten Raste).
+ (3) Die Sperre nach jedem Kauf sichtbar herunterzählen (Knopf/Statuszeile, z. B. "bereit in 0,3 s"), Locales EN/DE + alle Sprachen.
+ (4) Messzeilen: je Kauf SENT/RESPONSE/READY, je Suche "Grund des Starts" (Drehpause/Ende Halt); M3 "letzte Raste -> nächste eigene Suche" muss danach ≈ Schwelle + Server bereit sein
+  (888: 9,4–9,6 s). Kaufweg (Sn:Buy, Sn:PriceOK) nur so weit ändern, wie dafür nötig; H65 (nie ein anderes Ziel kaufen) und H169 (c) bleiben.
+ Test mit Gegenprobe 888: wartender Treffer + 1,5 s ohne Raste -> Suche startet (888: nicht vor 10 s).
+
 PRÜFUNG 0.65.887 (Supervisor 19.12. 11:20, Sicherheits-Wecker) – H168 (a)(c)(f), H163 (b)(c), H167 (a), H158 im Code ANGENOMMEN; BEFUND H170 HOCH, H171 MITTEL, H172 NIEDRIG.
  Zip md5 c0342f53 ✓ (= Bericht 1107), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK. Datei-Abgleich 886/887 je eigener Ordner (diff -rq): genau die Dateien des
  Berichts (MarketCore, DEBuy, Disenchant, UI_Main, UI_Buy, UI_Sniper, AHAnalyzerPro, toc, Locale + 9 Locale-Dateien, CHANGELOG EN/DE) ✓.
