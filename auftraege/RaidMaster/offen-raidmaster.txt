@@ -5,6 +5,18 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG PREIS-DB1 Schritt 3 (Supervisor 19.12. 09:50) – zu Bericht 2026-12-19-0925, pruefung/preisdb1 5691e58f: NACHBESSERN (nicht einsetzen).
+ Selbst nachgeprüft: Suite 813 passed; Gegenprobe "Zahlen gleich" aus (_vergleich) -> test_preisdb 1 rot ✓. Einhängepunkte ohne Variable PREISDB = "aus" ✓, Exception -> Job läuft weiter ✓.
+ P1 (HOCH) Sperre länger als der Job: nach_lauf wartet bis SPERRE_S = 600 s, der Stundenjob ahledger.yml hat timeout-minutes 5 (hist_waechter 5, historie 25).
+   Hält das Training die Sperre (erste Übernahme Geschichte 165 s, Abgleich aller Märkte), wird der Stundenjob von GitHub abgebrochen -> rot, Meldungen.
+   Gefordert: Wartezeit je Aufrufer unter dessen Job-Zeit (Stundenjob kurz, z. B. ≤ 30 s oder gar nicht warten -> "sperre", nächster Lauf holt nach); Test mit Gegenprobe.
+ P2 (HOCH) Kein Rückstau-Deckel im Stundenjob: abgleichen() spielt ALLE offenen Dateien ein. Wird PREISDB gesetzt, bevor das Training übernommen hat, oder nach
+   einem Ausfall, macht der Stundenjob die ganze Übernahme (gemessen Stunden 54 s / 111 MB; dazu die eigene Arbeit des Jobs). Ein Speicher-Abbruch (exit 137)
+   ist keine Exception – der Schutz "stoppt nie" greift dann nicht (genau der Fall GEHIRN-GEDAECHTNIS1). Gefordert: im Stunden-/Geschichte-Job Zeit- und
+   Mengenbudget (z. B. höchstens die neuesten n Dateien je Markt bzw. ≤ 20 s), Rest holt das Training; Test (Rückstau 500 Dateien -> Stundenjob nimmt nur das Budget).
+ P3 Pin: wie im Bericht – einsetzen nur als eigener Pin-Stand auf 48b447f5 (PIN-HORDE, jetzt gesetzt) + preisdb, ohne d24a7344.
+ Rest (Schema, Verdichtung bytegleich, Wiederanwenden, Auszug nur im Training, Lese-Schicht) ohne Befund. Nach Nachbesserung neuer Prüfzweig, nur P1–P3 geändert.
+
 PRÜFUNG PIN-HORDE (Supervisor 19.12. 09:34) – zu Bericht 2026-12-19-0940: ANGENOMMEN, Pins GESETZT.
  Selbst nachgeprüft: Zweig pin/ahledger-horde = 48b447f5; d77e7444 ist Vorfahre, d24a7344 nicht; Diff d77e7444..48b447f5 = 6 Dateien, patch-id gleich dddd3502 (51417dc8);
  Suite auf 48b447f5: 805 passed; Gegenprobe FEST = nur Allianz -> test_markt_horde_eu 5 rot. Für historie.yml (e9ab457d -> Pin): historie.py, daten.py, fremd.py unverändert;
