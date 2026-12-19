@@ -1,0 +1,41 @@
+HINWEIS – KEIN NEUER ENTWURF (geplante Aufgabe «ProfessionSentinel Rezeptdaten-Update», Lauf 19.12.2026 07:21 MEZ)
+
+Ergebnis: Kein neuer Branch, nichts committet im ProfessionSentinel-Repo (git checkout -- .).
+Grund: Die heutige Pipeline-Ausgabe ist inhaltlich identisch mit dem noch offenen Entwurf entwurf-2026-12-18
+(berichte/Rezeptdaten/2026-12-18-0816-entwurf-rezeptdaten.txt, geplant 0.9.111, Commit 76a69df). Ein weiterer Entwurf wäre doppelt.
+Der Entwurf entwurf-2026-12-18 bleibt unverändert gültig und vollständig; main steht weiter auf b374213 = 0.9.110
+(höchste veröffentlichte Version 0.9.110: GitHub-Release v0.9.110, announce/professionsentinel__professionsentinel-0.9.110.md;
+0.9.111 nirgends veröffentlicht, um 08:02 geprüft).
+
+1. Datenstand
+- Clients: Forever 1.60.1.71542 und Era 1.15.9.71313 – gleich wie im Entwurf 18.12.; Retail 12.1.7.71586 (Entwurf: 71535;
+  kein neuer Patch, keine Rezeptänderung, Interface unverändert).
+- QuestieDB: 3ceed63 vom 18.12.2026 (Entwurf: d878530 vom 17.12.) – ohne Auswirkung auf die Daten.
+- report.md: "New recipes (6)" (dieselben 6 wie im Entwurf: Dunkeleisenkohlenpfanne, Trommeln des Ruhms, Gesegnetes Mondbrunnenwasser,
+  Tuch der Sterne, Mondguckerlinse, Irrlichtlaterne), CHANGES=6 – gezählt gegen den snapshot auf main, nicht gegen den Entwurf.
+  Client-Rezepte Forever gesamt 2501.
+- Beleg: git diff origin/entwurf-2026-12-18 für Data_Forever.lua, Data_Era.lua, Data_Retail.lua zeigt je nur die Kopfzeilen
+  (Kommentar "Sources" und ns.DataMeta: generated, questie, bei Retail build). snapshot.json unterscheidet sich nur in
+  builds.wow, builds.generated und builds.questiedb.
+- Gegenprobe gegen main 0.9.110 (Lua-Vergleich ns.RecipeRows/ns.NPCs/ns.Trainers/ns.Crates): 6 neue Rezepte, 0 entfernt,
+  217 Rezepte mit geänderten Zutaten (215 weniger, 1 mehr, 1 gleich viel), 9 Rezeptquellen mit Kaufpreis, 1 Kategorie
+  (Macht der Holzschlundfeste), 0 geänderte Fertigkeitsstufen, 5 NPCs geändert (13432, 6200, 6201, 6202, 253140), Lehrer und Kisten
+  unverändert – deckt sich mit Abschnitt 2 des Entwurfs 18.12.
+
+2. Prüfungen (main 0.9.110 mit den heutigen Daten)
+3a) Lua 5.1 (lupa.luajit21, loadstring, ns.RecipeRows): Forever 2322, Era 1267, Retail 10173 Rezepte, kein Einbruch;
+    0 Zeilen gelb > grün oder grün > grau; ns.Trainers[165] Forever 31, Era 30; ns.Crates Forever 30. OK
+3b) python3 -I tests/run_smoketest.py (je Spielversion einzeln gestartet, gleicher Ablauf; Laufzeit je Version rund 15–20 min):
+    Exit 0 in allen drei. DEV LOCK/SELFTEST/SELFTEST2/GOAL ASK/PLAN/NEW070/TODAY/FAVOR/AUTOTEST OK, check_actions OK.
+    Mock-Testroutine (gleich wie 18.12.): forever OK 241 · FEHLER 30 · übersprungen 25 · im Client 9;
+    era OK 228 · FEHLER 27 · übersprungen 46 · im Client 4; retail OK 224 · FEHLER 27 · übersprungen 51 · im Client 3.
+3c) python3 -I tests/run_offline.py ProfessionSentinel: Exit 0. Forever 273/305 · 0 Fehler · 32 nicht prüfbar;
+    Era 254/305 · 0 Fehler · 51; Retail 250/305 · 0 Fehler · 55 (18.12.: 249 · 56 – Schwankung eines nicht prüfbaren Tests,
+    Verdacht, zu messen; kein Fehler). Fehlerfenster 0 in allen drei, Sandbox (echte Daten unverändert) OK,
+    Wächter 21 Funktionen ohne Aufrufe – keine echte Aktion. Zeitmessungen (T139–T145) zählen laut Auftrag nicht.
+
+3. Hinweis für den Supervisor
+- Beim Zusammenführen von entwurf-2026-12-18 sind die Kopfzeilen (Retail-Build, QuestieDB-Stand) einen Tag alt; der nächste Lauf
+  nach dem Zusammenführen frischt sie auf. Inhaltlich fehlt nichts.
+- Offene Entwurfs-Branches im ProfessionSentinel-Repo: entwurf-2026-12-10, -12-14, -12-15, -12-16 (überholt, siehe Entwurf 18.12.)
+  und entwurf-2026-12-18 (gültig). Löschen nur mit Bestätigung des Nutzers.
