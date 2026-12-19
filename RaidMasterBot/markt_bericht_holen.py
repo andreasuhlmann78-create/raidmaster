@@ -14,6 +14,7 @@ Braucht DISCORD_BOT_TOKEN (Secret) und DISCORD_GUILD_ID (Variable), wie testberi
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 import requests
@@ -45,6 +46,22 @@ def target(filename: str):
     return None
 
 
+def holen(s, url: str, params: dict, versuche: int = 4, schlaf=time.sleep):
+    """GET mit Rücksicht auf Discords Ratenbegrenzung (19.12.2026: Lauf scheiterte mit 429, als Testberichte und Marktbericht
+    gleichzeitig starteten): bei 429 die verlangte Wartezeit (retry_after/Retry-After, höchstens 30 s) abwarten, bis zu 4 Versuche."""
+    for i in range(versuche):
+        r = s.get(url, params=params, timeout=30)
+        if r.status_code != 429 or i == versuche - 1:
+            r.raise_for_status()
+            return r.json()
+        try:
+            w = float((r.json() or {}).get("retry_after") or r.headers.get("Retry-After") or 1)
+        except ValueError:
+            w = float(r.headers.get("Retry-After") or 1)
+        print(f"Discord: 429, warte {min(max(w, 0.5), 30.0):.1f} s (Versuch {i + 1}/{versuche})")
+        schlaf(min(max(w, 0.5), 30.0))
+
+
 def main() -> int:
     tok = os.environ.get("DISCORD_BOT_TOKEN")
     if not tok:
@@ -54,9 +71,7 @@ def main() -> int:
     s.headers["Authorization"] = "Bot " + tok
 
     def get(path, **params):
-        r = s.get(API + path, params=params, timeout=30)
-        r.raise_for_status()
-        return r.json()
+        return holen(s, API + path, params)
 
     me = get("/users/@me")["id"]
     guilds = get("/users/@me/guilds")
