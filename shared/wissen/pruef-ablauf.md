@@ -129,7 +129,7 @@ Regel: Bei JEDER Wache (jedes "repo", jeder Wecker) zuerst in ALLEN berichte/<Pr
 die PRÜFUNG-Einträge in auftraege/<Projekt>/offen-*.txt abgleichen. Jeder Punkt ohne PRÜFUNG-Eintrag kommt in berichte/Supervisor/stand-aktuell.md "Abnahme-Liste"
 (Projekt, Stand/Commit, Bericht, seit wann, Stufe). Abarbeiten nach Stufe, HÖCHSTE/HOCH vor allem anderen; nichts älter als 24 Std. ohne Prüfung oder begründete Zurückstellung
 (dann Grund + Datum in die Liste und dem Nutzer melden).
-Ergänzung 11:45 (Gegenprüfung extern L-1..L-4): (L-1) "eingesetzt" heisst belegt mit git merge-base --is-ancestor <Commit> <Pin> für JEDEN betroffenen Job-Pin;
+Ergänzung 11:38 (Gegenprüfung extern L-1..L-4): (L-1) "eingesetzt" heisst belegt mit git merge-base --is-ancestor <Commit> <Pin> für JEDEN betroffenen Job-Pin;
 (L-2) eigene Liste "angenommen, nicht eingesetzt" mit Bedingung (wartet worauf) in stand-aktuell; (L-3) Pin-Tabelle aller Jobs (Job, Pin, Basis, enthält) in stand-aktuell;
 (L-4) auch "Verdacht, zu messen"-Punkte aus Berichten mit Nachmess-Datum in die Liste. Zeitstempel in Einträgen immer aus TZ=Europe/Zurich date.
 

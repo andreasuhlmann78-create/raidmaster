@@ -5,7 +5,7 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
-GEGENPRÜFUNG EXTERN (Bericht berichte/Spieltest/2026-12-19-1133-gegenpruefung-supervisor.txt) – Supervisor 19.12. 11:45, übernommen:
+GEGENPRÜFUNG EXTERN (Bericht berichte/Spieltest/2026-12-19-1133-gegenpruefung-supervisor.txt) – Supervisor 19.12. 11:38, übernommen:
  G-2 REIHENFOLGE DER PINS (ersetzt den Satz "Supervisor setzt die Pins auf 4e71051a" in PRÜFUNG PREIS-DB1 Nachbesserung – ÜBERHOLT, 4e71051a enthält GEHIRN-SPEICHER1 nicht):
      33044288 (gesetzt) -> + Prognose (PIN-PROGNOSE) -> + preisdb (Pin-Stand auf dem Prognose-Stand neu bauen). Jeder Pin-Stand per git merge-base gegen den vorigen belegen.
  G-4 Gehirn "an = ja": eigener Prüfstein besser (0,3656 -> 0,2705), Prüfstein AHledger im selben Lauf SCHLECHTER (12,3 % -> 13,1 %). Im Bericht PIN-PROGNOSE mitliefern:
