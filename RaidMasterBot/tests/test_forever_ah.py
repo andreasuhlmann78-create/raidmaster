@@ -64,9 +64,10 @@ class Forever(unittest.TestCase):
     def setUp(self):
         m, ba, bac = self.m, self.ba, self.bac
         self.dir = tempfile.mkdtemp()
-        self.saved = (bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES)
+        self.saved = (bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES, m._jetzt)
+        m._jetzt = lambda: NOW                 # feste Lauf-Zeit (FOREVER-VERZUG1: Alter = Lauf-Zeit − Last-Modified)
         self.lm = {"113": LM1, "114": LM1, "112": LM1}
-        self.fail, self.urls, self.ims = set(), [], []
+        self.fehl, self.urls, self.ims = set(), [], []
         bac.token = lambda region, cid, sec: (TOK, 200)
 
         def api(region, tok, path, ns):
@@ -82,7 +83,7 @@ class Forever(unittest.TestCase):
             ims = req.get_header("If-modified-since")
             self.ims.append(ims)
             haus = u.split("/auctions/")[1].split("/")[0]
-            if haus in self.fail:
+            if haus in self.fehl:
                 raise urllib.error.HTTPError(u, 503, "x", email.message.Message(), None)
             lm = self.lm[haus]
             if ims == lm:
@@ -98,7 +99,7 @@ class Forever(unittest.TestCase):
 
     def tearDown(self):
         m, ba, bac = self.m, self.ba, self.bac
-        bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES = self.saved
+        bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES, m._jetzt = self.saved
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def lauf(self, zustand=None, now=NOW):
@@ -178,7 +179,7 @@ class Forever(unittest.TestCase):
         fz._melden, m.state.save, m.bac.credentials, m.BASE = melden, (lambda: None), (lambda: (CID, SEC)), self.dir
         alt_state = {k: m.state.data.pop(k, None) for k in ("forever_ah", "server_waechter")}
         try:
-            self.fail.add("113")
+            self.fehl.add("113")
             for _ in range(2):
                 asyncio.run(m.einmal())
             self.assertEqual(msgs, [])
@@ -187,7 +188,7 @@ class Forever(unittest.TestCase):
             self.assertEqual(len(msgs), 1)
             self.assertIn("113-a, 113-w", msgs[0])
             self.assertNotIn("Leinen", msgs[0])
-            self.fail.clear()
+            self.fehl.clear()
             asyncio.run(m.einmal())
             self.assertEqual(len(msgs), 2)
             self.assertIn("wieder ok", msgs[1])
@@ -302,7 +303,8 @@ class TeilA(unittest.TestCase):
         z = self.zeilen("20261218T040222Z", "a")
         self.assertIn("Daten: Blizzard Entertainment", z[0])
         self.assertIn("Schätzung", z[0])
-        self.assertEqual(z[1], "item;min;median;menge;angebote;median_stueck;p15;weg_q;weg_kurz_q;teil_q;menge_ohne_sk")
+        self.assertEqual(z[1], "item;min;median;menge;angebote;median_stueck;p15;weg_q;weg_ablauf_q;teil_q;menge_ohne_sk")
+        self.assertIn("vorstand=- abstand_s=- zaehlt=-", z[0])
         # erster Stand: weg-Spalten LEER; ohne Sofortkauf (id 3, 4 St.) in menge, nicht in min/median (Bedingung 2 + 3)
         self.assertEqual(z[2:], ["2589;100;200;17;4;100;100;;;;4", "7000;300;300;3;1;300;300;;;;0"])
         # ID-Liste: keine Preise, nur id/Item/Menge/Klasse
@@ -323,14 +325,42 @@ class TeilA(unittest.TestCase):
         self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;10;2;0;4", "7000;;;0;0;;;3;0;0;0"])
         w = self.zeilen("20261218T050225Z", "w")
         self.assertEqual(w[2:], ["2770;350;400;17;2;450;350;1;0;8;0"])
-        self.assertIn("Teil A: Vorstand 20261218T040222Z, weg 13 St., weg_kurz 2 St., teil 0 St.", "\n".join(self.log))
+        self.assertIn("vorstand=20261218T040222Z abstand_s=3603 zaehlt=LONG,VERY_LONG", z[0])
+        self.assertIn("Teil A: Vorstand 20261218T040222Z (Abstand 1.00 Std., zählt LONG,VERY_LONG), weg 13 St., weg_ablauf 2 St., teil 0 St.",
+                      "\n".join(self.log))
 
-    def test_luecke_ergibt_leer(self):
+    def test_luecke_4std_nur_very_long(self):
+        """Bedingung 9: Paar mit 4 Std. Abstand wird NICHT verworfen; es zählt nur VERY_LONG (Untergrenze 12 Std. > 4 Std.).
+        id 1 (LONG 10) und id 5 (LONG 3) können in 4 Std. abgelaufen sein -> weg_ablauf; id 2 (SHORT 2) ebenso."""
         r = self.stand({}, LM2, A1, W1)
-        self.stand(r["zustand"], LM9, A2, W2)        # 4 Std. später -> kein gültiger Vorstand
+        self.stand(r["zustand"], LM9, A2, W2)
         z = self.zeilen("20261218T090225Z", "a")
+        self.assertIn("abstand_s=14400 zaehlt=VERY_LONG", z[0])
+        self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;0;12;0;4", "7000;;;0;0;;;0;3;0;0"])
+        w = self.zeilen("20261218T090225Z", "w")
+        self.assertEqual(w[2:], ["2770;350;400;17;2;450;350;0;1;8;0"])
+
+    def test_abstand_12std_leer(self):
+        r = self.stand({}, LM1, A1, W1)
+        self.stand(r["zustand"], "Fri, 18 Dec 2026 16:02:22 GMT", A2, W2)     # genau 12 Std.: VERY_LONG (> 12 Std.) kann nicht mehr zählen
+        z = self.zeilen("20261218T160222Z", "a")
+        self.assertIn("abstand_s=43200 zaehlt=-", z[0])
         self.assertEqual(z[2:], ["2589;90;145;6;3;90;90;;;;4"])
-        self.assertIn("kein gültiger Vorstand", "\n".join(self.log))
+        self.assertIn("keine Klasse kann zählen", "\n".join(self.log))
+
+    def test_klassen_grenzen(self):
+        m = self.m
+        n = {v: k for k, v in m.KLASSE_NAME.items()}
+        self.assertEqual(m.zaehlende_klassen(1799), {n["MEDIUM"], n["LONG"], n["VERY_LONG"]})
+        self.assertEqual(m.zaehlende_klassen(3603), {n["LONG"], n["VERY_LONG"]})          # 1 Std.: MEDIUM kann abgelaufen sein
+        self.assertEqual(m.zaehlende_klassen(7177), {n["LONG"], n["VERY_LONG"]})          # 21:03:10 -> 23:02:47 (Stand ausgefallen)
+        self.assertEqual(m.zaehlende_klassen(7200), {n["VERY_LONG"]})                     # genau 2 Std.: LONG nicht mehr sicher
+        self.assertEqual(m.zaehlende_klassen(43200), set())
+        # Gegenprobe zum gemessenen Fall (Homezugriff 19.12.): bei 2 Std. fast alle MEDIUM weg -> Ablauf, nicht Absatz
+        v, j = m.IdListe(), m.IdListe()
+        for aid, tl in ((1, "MEDIUM"), (2, "MEDIUM"), (3, "LONG"), (4, "VERY_LONG"), (5, "SHORT")):
+            v.add(aid, 9, 1, tl)
+        self.assertEqual(m.absatz(v.sortiert(), j.sortiert(), m.zaehlende_klassen(7177)), ({9: 2}, {9: 3}, {}))
 
     def test_ids_alt_geloescht(self):
         m = self.m
@@ -350,6 +380,62 @@ class TeilA(unittest.TestCase):
         with gzip.open(os.path.join(o, "113-a.ids.gz"), "wb") as f:
             f.write(b'{"v":1,"haus":"113","art":"a","snap":"20261218T040222Z","n":9,"isz":[8,8,8,1]}\nkurz')
         self.assertEqual(self.m.ids_lesen(o, 113, "a"), (None, None))
+
+    def test_T_FOREVER_VERZUG1_tag_und_datei(self):
+        m = self.m
+        t1 = datetime(2026, 12, 18, 4, 10, tzinfo=timezone.utc)
+        r = m.lauf(CID, SEC, {}, self.dir, t1, self.log.append)                      # Stand 04:02 (113 Daten, 112 leer)
+        self.assertEqual(r["zustand"]["verzug"]["ab"], "04:10")
+        self.lm["113"] = LM2
+        r = m.lauf(CID, SEC, r["zustand"], self.dir, datetime(2026, 12, 18, 5, 40, tzinfo=timezone.utc), self.log.append)
+        self.assertEqual(r["verzug3"], {})
+        # 113 liefert nichts Neues mehr; 08:10 = 3 Std. 8 Min. nach 05:02 -> Meldung nur für 113 (112 hatte keine Einträge)
+        r = m.lauf(CID, SEC, r["zustand"], self.dir, datetime(2026, 12, 18, 8, 10, tzinfo=timezone.utc), self.log.append)
+        self.assertEqual(sorted(r["verzug3"]), ["113-a", "113-w"])
+        self.assertAlmostEqual(r["verzug3"]["113-a"], 3 * 3600 + 7 * 60 + 35)
+        # Tageswechsel: Datei für den 18.12.
+        r = m.lauf(CID, SEC, r["zustand"], self.dir, datetime(2026, 12, 19, 0, 10, tzinfo=timezone.utc), self.log.append)
+        with open(os.path.join(self.dir, "data", "forever_ah", "verzug", "2026-12-18.txt"), encoding="utf-8") as f:
+            zeilen = f.read().splitlines()
+        self.assertIn("abgedeckt_ab=04:10", zeilen[0])
+        self.assertIn("Daten: Blizzard Entertainment", zeilen[0])
+        # 04:10–23:59 = 20 Stunden; 113: Stände 04 und 05 -> 2, ohne 18; längster Verzug 19.12. 00:10 − 05:02:25 ist schon neuer Tag,
+        # am 18.12. zuletzt 08:10 − 05:02:25 = 11'255 s
+        self.assertIn("113-a;2;20;18;11255", zeilen)
+        self.assertIn("112-a;1;20;19;14858", zeilen)      # 112: ein Stand 04:02:22, zuletzt 08:10 -> 4 Std. 7 Min. 38 s
+        self.assertIn("Forever-AH Tag 2026-12-18 (ab 04:10 UTC): ", "\n".join(self.log))
+        self.assertEqual(r["zustand"]["verzug"]["tag"], "2026-12-19")
+        # 30 Tage
+        self.assertEqual(m.verzug_aufraeumen(os.path.join(self.dir, "data", "forever_ah"), datetime(2027, 1, 17, tzinfo=timezone.utc)), 0)
+        self.assertEqual(m.verzug_aufraeumen(os.path.join(self.dir, "data", "forever_ah"), datetime(2027, 1, 18, tzinfo=timezone.utc)), 1)
+
+    def test_verzug_meldung_einmal(self):
+        m = self.m
+        fz = sys.modules["frische_bot"]
+        msgs = []
+
+        async def melden(t):
+            msgs.append(t)
+        saved = (fz._melden, m.state.save, m.bac.credentials, m.BASE, m._jetzt)
+        fz._melden, m.state.save, m.bac.credentials, m.BASE = melden, (lambda: None), (lambda: (CID, SEC)), self.dir
+        alt_state = {k: m.state.data.pop(k, None) for k in ("forever_ah", "forever_ah_teil_a", "server_waechter")}
+        try:
+            for t, n in ((datetime(2026, 12, 18, 4, 10, tzinfo=timezone.utc), 0), (datetime(2026, 12, 18, 7, 10, tzinfo=timezone.utc), 1),
+                         (datetime(2026, 12, 18, 7, 25, tzinfo=timezone.utc), 1)):
+                m._jetzt = lambda t=t: t
+                asyncio.run(m.einmal())
+                self.assertEqual(len([x for x in msgs if "keinen neuen Stand" in x]), n, msgs)
+            self.assertIn("113-a, 113-w", msgs[-1])
+            self.lm["113"] = "Fri, 18 Dec 2026 07:02:22 GMT"
+            m._jetzt = lambda: datetime(2026, 12, 18, 7, 40, tzinfo=timezone.utc)
+            asyncio.run(m.einmal())
+            self.assertIn("wieder neue Stände", msgs[-1])
+        finally:
+            fz._melden, m.state.save, m.bac.credentials, m.BASE, m._jetzt = saved
+            for k, v in alt_state.items():
+                m.state.data.pop(k, None)
+                if v is not None:
+                    m.state.data[k] = v
 
     def test_lauf_zeiten(self):
         zs = self.m.LAUF_ZEITEN
