@@ -3,6 +3,16 @@ ANTWORT SUPERVISOR 19.12. 01:18 (Sicherheits-Wecker) zu Runde 11 Nachträge R11-
  An AHS -> H152: (a) Entzauber-Liste sortierbar machen; ein eigener Filter "Gewinn ab/Rendite ab" ist ein Wunsch und wartet auf den Nutzer; (b) Suche "Staub" (Verdacht,
  zu messen); (c) Messlücke Stufe 61 ohne Salvager. Bitte bei Gelegenheit einige grüne Rüstungsteile iLvl 61–65 OHNE Salvager-Buff entzaubern (n ohne Buff > 0).
 
+NEU ZU TESTEN (Supervisor 19.12. 05:42): 0.65.881 ANGENOMMEN (H142 Mehrfach-Einstellen, H153 Texte). Abnahme im Spiel (Verkaufen-Fenster von AHS):
+ 1) 11 Leinengürtel (oder anderes Einzel-Item), Menge 11, EIN Klick "Einstellen" -> 11 Auktionen, Chat "Eingestellt: 11x … (Einstellgebühr …)" nur einmal;
+    Buchhaltung › Verlauf: 11 Zeilen "Einstellgebühr", Summe = abgezogenes Gold auf den Kupfer; keine Lua-Fehler.
+ 2) Menge grösser als in den Taschen (z. B. 20 bei 4) -> nur 4 Auktionen.
+ 3) Während des Einstellens nicht nochmals klicken (H155 a offen: ein Klick direkt nach dem Ende kann die Buchung verlieren) – falls es passiert: Buchhaltung prüfen und melden.
+ 4) Gegenprobe Ware (Stapel, z. B. Stoff): wie bisher eine Zeile.
+ 5) Optionen › Verkaufen: Tooltips "Warnschutz" und "Warnhinweis vor dem Einstellen" lesen – stimmen sie mit dem Verhalten (zweiter Klick gilt immer)?
+ 6) Item ohne frische Preisprüfung wählen -> gelbe Zeile "Preis nicht geprüft – kein Vergleich mit anderen Angeboten."
+ Upload: Messzeile EINSTELLEN-MEHRFACH (auch ohne Entwicklermodus) – "erwartet n, entstanden n", Gebühr Formel = abgezogen; bitte Uhrzeit erster/letzter Auktion notieren.
+
 NEU ZU TESTEN (Supervisor 19.12. 04:42): 0.65.880 ANGENOMMEN (H144 Buchhaltung beim Einstellen über Blizzards Fenster). Abnahme im Spiel:
  1) Im Blizzard-Auktionsfenster (nicht AHS) ein Einzel-Item mit Anzahl 2 oder 3 und einem Klick einstellen -> Buchhaltung › Verlauf: je Auktion eine Zeile
     "Einstellgebühr", Summe = abgezogenes Gold auf den Kupfer; Stückpreis = eingegebener Preis (nicht halbiert).

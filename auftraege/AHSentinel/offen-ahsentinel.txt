@@ -4,6 +4,34 @@ VOLLBETRIEB NACHT (Nutzer 19.12. 01:16: "ahs soll arbeiten und nicht warten...ga
  Reihenfolge jetzt: H148 (Gold-Schutz: Stopp VOR dem Klick + zweiter Klick + Optionen-Text + alter Fehlpreis) -> H144 -> H142 -> H141 + Messung H139 -> H143 (Upload)
  -> H149 -> H150 -> H145 -> H140 (Upload) -> H146/H147/H151 -> Masterplan.
 
+PRÜFUNG 0.65.881 (Supervisor 19.12. 05:42, Wecker) – H142 (a)(b)(c) und H153 (a)(b)(c) ANGENOMMEN, Befund H155 NIEDRIG. Zip md5 58f002ca ✓ (= Bericht 0531),
+ 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
+ Datei-Abgleich (880/881 je eigener Ordner, diff -rq): genau die Dateien des Berichts (Seller, UI_Sell, UI_Main, Diag, Locale + 9 Locale-Dateien, AHAnalyzerPro, toc,
+ CHANGELOG EN/DE). Buy.lua, Sniper.lua, Books.lua, Ledger.lua, Watcher.lua, Today.lua byte-gleich -> Kaufweg und Sn:PriceOK unberührt ✓.
+ Seller.lua Zeile für Zeile: 1564 postQty = 1 im alten AH, sonst min(Menge, Bestand) ✓; PostItem(loc, duration, postQty, nil, Stückpreis) = buyout je Stück ✓;
+ apiDeposit = CalculateItemDeposit(loc, duration, 1) (1509) -> depOne je Auktion, deposit = depOne × n, auctions = n ✓ (kein n²); left = Menge − postQty ✓.
+ CREATED-Zweig 2526–2535: created/lastT/seq je Ereignis, Abschluss 0,5 s nach der letzten erwarteten, sonst EXT_WAIT_S ✓; MULTISELL_FAILURE 2466–2475 ✓.
+ FinishMultiPost 2327–2366: nur entstandene, je Auktion ein Eintrag (auctions 1, qty 1), Gold-Differenz ganzzahlig verteilt, Plausibilitätsgrenze (≤ 0 oder > Formel×10+1g
+ -> Formel) ✓; Ledger bucht measured or deposit je Eintrag ✓; 0 entstanden -> "Nicht eingestellt" ✓. UI_Sell 1303: eine Meldung beim letzten Teil ✓.
+ Serie: BatchQty Einzel = 1 -> alter Weg ✓. Locales: 6 neue Schlüssel in allen 10 Dateien ✓ (Selbstcheck sagt "9" – Schreibfehler, Bericht oben "6" stimmt).
+ H153: Tooltips sagen jetzt, was passiert (Warnschutz sperrt, zweiter Klick gilt immer) ✓; "Preis nicht geprüft" Rang 2 + fehlendes SetWarnings im Zweig ohne Gefahr ✓.
+ Nachgerechnet: 2310 / 11 = 210 je Auktion ✓; Abbruch 630 / 3 = 210 ✓.
+ Tests laut Bericht: s881_mehrfach_einstellen + s881_h153_texte 881 PASS, Gegenprobe 880 FAIL 7 / 3; 12 Sprachen 12/12; voller Lauf 1167/6 (4 bekannte + Zeitmessung + s2 angepasst).
+ Verdacht, zu messen (Spieltest): Dauer eines Mehrfach-Einstellens in Forever (Diag EINSTELLEN-MEHRFACH, Zeit erste/letzte CREATED) – wichtig für H155 (a).
+ AHS weiter: 882 mit H154 + H155 (beide Seller, kein eigener Release), dann Reihenfolge oben.
+
+H155 (NIEDRIG, Prüfung 881) MEHRFACH-EINSTELLEN: BUCHUNG KANN VERLOREN GEHEN / "HEUTE" ZÄHLT GEPLANTE STATT ENTSTANDENE:
+ (a) Seller.lua 1487: die Sperre gilt nur, solange Now() − time < 5 s ODER noch Auktionen fehlen. Sind alle n entstanden und dauerte das Einstellen > 5 s, ist die Sperre in den
+     0,5 s bis FinishMultiPost offen. Ein neuer Klick (oder Serie/Heute) setzt Se.pendingPost neu -> fin() (2533) sieht pendingPost ~= p und bucht NICHTS -> alle n Auktionen
+     fehlen in der Buchhaltung (Fehlerbild B2a, wie H154). Auftrag: in Se:Post einen noch nicht gebuchten Mehrfach-Auftrag mit created > 0 zuerst abschliessen
+     (FinishMultiPost), erst dann den neuen merken – gleiche Lösung wie H154. Test mit Gegenprobe 881 (rot): Menge 3, time um 6 s zurück, 3 CREATED, sofort neuer Post
+     -> 3 Einträge gebucht + neuer Auftrag eigenständig.
+ (b) Today.lua 271: s.posted += pendingPost.qty (= geplante n). Bricht das Spiel nach 3 von 11 ab, zählt "Heute" 11 als eingestellt, SellCount wird 0 -> 8 Stück in den Taschen
+     gelten als erledigt ("Eingestellt"). Auftrag: s.posted nach dem Abschluss auf die entstandenen korrigieren (z. B. über AUCTION_POSTED mit parts/part oder einen
+     Rückruf aus FinishMultiPost). Test: Abbruch nach 3 von 11 in "Heute" -> "3 eingestellt", Knopf bietet die restlichen 8 an.
+ (c) Hinweis, kein Befund: FeeAsk (1521) rechnet bei Einzel-Items mit 1 Auktion – Anteil stimmt, aber der genannte Betrag ist je Auktion und die 1s-Schwelle (FEE_ASK_MIN)
+     gilt je Auktion. Wenn ohne Aufwand: Text "je Auktion" ergänzen. Mit 882 mitnehmen.
+
 PRÜFUNG 0.65.880 (Supervisor 19.12. 04:42, Wecker) – H144 (a) ANGENOMMEN, (b) "kein Fehler" BESTÄTIGT, Befund H154 NIEDRIG. Zip md5 bfed0411 ✓ (= Bericht 0423),
  122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
  Datei-Abgleich (879/880 je eigener Ordner, diff -rq): genau die 6 Dateien des Berichts (Seller, Diag, AHAnalyzerPro, toc, CHANGELOG EN/DE). Buy.lua, Sniper.lua,
