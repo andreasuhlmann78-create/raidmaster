@@ -44,3 +44,10 @@ NICHT GETESTET (Grund): 885-3 Mehrfach 25 Einzel-Items (nur 15 Leinengürtel in 
 (Sniper aus, Nutzer-Ziel nicht verändert); 886-2 "nicht bereit seit x s" (Zustand nicht herbeigeführt); 887 Statuszeile frFR/ruRU (Sprachwechsel nötig);
 Sniper-Max für ein Listen-Item (würde das Ziel des Nutzers ändern). Entzauber-Käufe keine (H170 offen).
 Zustand zurückgesetzt: Risiko-Wahl wieder aus, Entzauber-Schnäppchen wieder aus.
+
+== Nachtrag 11:53 – 886-1 Summe gegen den Brief (AHSentinel.lua nach /reload 11:50, nur gelesen, mit Lua-Leser ausgewertet)
+Regel: Verlauf "Verkauf" = amount − cut, Zeile "Anzahlung zurück" = refund; Summe muss inv.money (Gold aus dem Brief) sein.
+Beispiele aus dem Spiel nachgerechnet: 12.12. 12:12 Geringe Astralessenz 12: 13428 − 671 = 12757 (Verlauf 1g27s57 ✓) + 1 = 12758 = Brief ✓;
+Seltsamer Staub 114: 24282 − 1214 = 23068 (Verlauf 2g30s68 ✓) + 3 = 23071 = Brief ✓.
+Alle Verkäufe mit refund > 0 in ledger.entries: 376 stimmen auf den Kupfer, 3 weichen ab – alle drei alte Einträge (13.11., 15.11., 29.11.) mit inv.money = 0
+(Brief ohne Betrag gespeichert), also kein Fehler von 886. -> 886-1 ERLEDIGT-Hinweis.
