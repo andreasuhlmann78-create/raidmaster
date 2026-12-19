@@ -7,6 +7,17 @@ NEU ZU TESTEN (Supervisor 19.12. 11:20, Sicherheits-Wecker): 0.65.886 und 0.65.8
  ACHTUNG (Befund H170 HOCH): in 887 kauft der Entzauber-Weg auch bei einer Preisspitze der Materialien bis zum vollen Wert – Entzauber-Käufe mit 887 nur klein testen,
  bis H170 behoben ist. H171: Option "Mindestrendite Markt › Entzaubern" ändert die sichtbare Markt-Liste noch nicht (bekannt, nicht melden).
 
+ZUR GEGENPRÜFUNG (Supervisor 19.12. 11:38, Wunsch des Nutzers 11:27 "wenn du fertig bist lege es dem externen Prüfer vor") – Prüfungen des Supervisors 19.12. 09:15–11:35.
+Bitte unabhängig nachprüfen (Bericht lesen, Zahlen/Commits selbst nachsehen, nicht glauben) und Abweichungen als Befund in berichte/Spieltest/<Zeit>-gegenpruefung-supervisor.txt:
+ 1. PIN-HORDE (offen-raidmaster "PRÜFUNG PIN-HORDE"): Pin 48b447f5 = d77e7444 + MARKT-HORDE-EU1, ohne d24a7344; Fehler des Supervisors zu fremd.py bereits korrigiert.
+ 2. PREIS-DB1 Schritt 3 (nachbessern P1/P2) und Nachbesserung 4e71051a (angenommen, noch nicht eingesetzt): Sperre/Budget je Aufrufer unter der Job-Zeit.
+ 3. GEHIRN-SPEICHER1 + PIN-GEHIRN 33044288 (eingesetzt): erster Lauf laut Homezugriff 41 Runden, Spitze 260 MB, MdAPE 0,3656 -> 0,2705.
+ 4. Forever-Preis (Pin 8ad1fd9e, Anstoss aus dem Stundenjob): erster Lauf 7447 Items; Abgleich mit AHledger folgt (Homezugriff nach 12:20).
+ 5. ARCHIV-UPLOADER1 (Uploader 2.3.47) und ARCHIV-ZENTRAL1 (2.3.48, Pin 7eca9842): Whitelist ohne Namen – Supervisor fand im ersten Lauf nur "qtyField" als Gross-Klein-Wort.
+ 6. Abnahme-Liste: teilscan a26dacc4 begründet nicht eingesetzt; Prognose 3e48f758 nie eingesetzt -> AUFTRAG PIN-PROGNOSE. Stimmt die Begründung?
+ 7. AHS: H165–H169 (Auswertung Bilder/Runde 13), Entscheide H167/H168/H170, TEMPO-Regel – passen die Aufträge zu den Wortlauten in shared/wissen/entscheide.md?
+ Neue E-Regel 19.12. 11:08 (Abnahme-Liste) in shared/wissen/pruef-ablauf.md: Lücken?
+
 NEU ZU TESTEN (Supervisor 19.12. 10:17, Sicherheits-Wecker): 0.65.885 im Code ANGENOMMEN (H159, H160, H161, H162, H152 a). Abnahme im Spiel:
  1) Verkaufen, Preis 20-fach getippt: orange "Weit über allen Angeboten …" steht sichtbar im Hinweisfeld; "Preis prüfen" -> "Angebote werden geladen ..." verschwindet nach der Antwort.
  2) Fehlpreis 1c unter dem Vorschlag im Fenster (z. B. Vorschlag 24c, Preis 23c): erster Klick -> rote Meldung "Nicht eingestellt … (10 s)"; 10 s warten -> Meldung weg, Knopf wieder "Einstellen".
