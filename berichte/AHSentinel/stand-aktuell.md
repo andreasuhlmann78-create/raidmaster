@@ -1,4 +1,4 @@
-# Stand 19.12.2026 18:53 · Version 0.65.899 veröffentlicht (Sniper keine Pause je Raste, Entscheid 18:28; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 19:35 · Version 0.65.900 veröffentlicht (Signal auch in der Kaufserie, Entscheid 19:24; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
 - Nächstes: H185 (Diag nötig), Varianten-Liste 17:18/17:22 in die nächste Version. Wecker aus bis Mo 21.12. 05:05 (Nutzer). CurseForge erst nach RELEASE FREI.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI-Werte speichern: entschieden NEIN (08:56).
