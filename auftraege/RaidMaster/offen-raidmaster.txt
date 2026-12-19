@@ -5,6 +5,12 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG PLAN ARCHIV-UPLOADER1 (Supervisor 19.12. 10:20) – zu Bericht 2026-12-19-1008: ANGENOMMEN, bauen. Repo heisst goldsentinel-archiv (angelegt, privat).
+ Auflagen: (1) deLog.loot und jedes Feld mit Tabelle: nur Zahlen (itemID:Menge), Form im Bericht zeigen; Whitelist-Test auch für verschachtelte Felder.
+ (2) Archiv darf den Daten-Upload nie verzögern oder stoppen (eigener Faden/nach dem Upload, Zeitlimit je Lauf).
+ (3) Nach jeder Änderung in RaidMasterUploader/: Bot-Tests grün abwarten (E-Regel 19.12.), LIESMICH und Zip gleich.
+ (4) Tempo: Tests der geänderten Teile + Gegenproben Whitelist/Doppelte/zwei Rechner; Bericht kurz.
+
 PRÜFUNG PREIS-DB1 Nachbesserung (Supervisor 19.12. 09:55) – zu Bericht d7cefb046, pruefung/preisdb1-pin 4e71051a: P1–P3 ANGENOMMEN (Stufe 1, nur Schreiben).
  Selbst nachgeprüft: d24a7344 nicht Vorfahre; Basis 48b447f5; Suite 834 passed; Gegenprobe BUDGET stunde = 600 s warten / ohne Mengen-Deckel -> 2 rot ✓.
  KORREKTUR meiner Prüfung PIN-HORDE: fremd.py IST geändert (RaidMasterUploader/fremd.py, +23/−5, AHL-STALL1) – der Bericht 0940 war richtig, ich hatte den Pfad zentral/ geprüft. Ohne Folgen.

@@ -15,6 +15,17 @@ PRÜFUNG 0.65.884 (Supervisor 19.12. 09:16, Sicherheits-Wecker) – H150 Schritt
  Tests laut Bericht: 4 neue Szenarien 884 PASS mit Gegenprobe 883 FAIL, 12 Sprachen PASS, voller Lauf 1182/4 (die 4 bekannten). Im Nachbau sind Bildzahlen kein Messwert
  (Takt 100 ms) – Beleg H150 Schritt 2 erst aus dem nächsten Upload mit Vollscan.
 
+H169 (HOCH, Spieltest Runde 13, 0.65.884 – Bericht berichte/Spieltest/2026-12-19-1009-befund-…-sniper-flackern-server-nicht-bereit.txt mit 2 Nachträgen):
+ BELEGT aus eigenen SNIPER-Zeilen: jede verlorene Raste = "nicht bereit" (Server-Sperre); Treffer->kaufbar 0,7–1,1 s nach jedem Kauf; nach der EIGENEN Sniper-Suche
+ bis 2,7 s nicht bereit. 0,4-s-Takt 0/6, 0,7-s-Takt 1/3 und 2/3, 1-s-Takt 5/6. Gold stimmt auf den Kupfer.
+ a) Keine eigene Suche starten, solange ein Treffer kaufbar wartet (die Suche sperrt den nächsten Kauf).
+ b) Raste bei "nicht bereit" nicht verwerfen: EINE Raste vormerken und kaufen, sobald der Server bereit ist (nur derselbe Treffer, Preis unverändert ≤ Max,
+    vorgemerkt höchstens 3 s; Gold-Sicherheit über ns.Act). So kauft jedes Drehen, so schnell der Server erlaubt.
+ c) R13-B1 Springen: Liste/Kopf wechseln im Sekundentakt zwischen alter Liste "veraltet" (vor 13–15 s) und neuer Suche "vor 0 Sek."; Knopf bleibt "Server noch nicht bereit"
+    obwohl Liste "kaufbar". Ursache im Code belegen (Liste beim Suchstart als veraltet markiert?) und EINE Quelle für Liste, Kopf und Knopf (zusammen mit H165).
+ d) "Kaufbar jetzt"-Summe/Ø nachrechnen (29 Stück 2g14s19, Ø 7s39 – Verdacht, zu messen).
+ Sollwert 08:57 ("wenn das AH nicht mehr hergibt"): Ziel = jede Raste kauft, sobald der Server bereit ist; Messung danach im Spiel.
+
 TEMPO (ENTSCHEID NUTZER 19.12. 09:56: "können wir es etwas schneller machen..totttesten ist nicht angesagt") – gilt ab sofort für AHS:
  1. H167 + H168 OHNE Plan-Runde direkt umsetzen (Supervisor prüft im Code). Unklarheiten nicht fragen, sondern sinnvoll entscheiden und im Bericht nennen.
  2. Je Version nur die Tests der geänderten Teile + addon_check + Gold-Sicherheit (Kauf/Einstellen/Gold-Abstimmung). Die volle Suite nur 1× am Tag oder vor CurseForge.
