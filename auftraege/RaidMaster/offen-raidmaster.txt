@@ -5,6 +5,14 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG GEHIRN-SPEICHER1 (Supervisor 19.12. 11:05, VERSPÄTET – lag seit 17.12. 12:40 ungeprüft, Fehler des Supervisors) – zu Bericht 2026-12-17-1240, 6462200f: ANGENOMMEN (Inhalt).
+ Selbst nachgeprüft: Suite 795 passed, test_gedaechtnis 13 passed (enthält Gegenprobe d24a7344). Messung 211 / 357 / 251 MB nachvollziehbar, Tabelle vor dem Gehirn belegt (06:16).
+ Die eigene Grenze macht aus "Killed" einen sauberen Abbruch mit Meldung – das ist der Schutz, der am 17.12. fehlte.
+ EINSETZEN über AUFTRAG PIN-GEHIRN (HÖCHSTE STUFE, Tempo-Regel): 6462200f fehlt MARKT-HORDE-EU1. Pin-Stand bauen = 48b447f5 (heute gesetzt) + die RaidMasterUploader-Änderungen
+  von d24a7344 (GEHIRN-GEDAECHTNIS1) + 6462200f (GEHIRN-SPEICHER1), nichts anderes; Diff gegen 48b447f5 zeigen, Suite, Gegenprobe d24a7344, Speicher lokal mit 8 Märkten
+  (Spitze ≤ 300 MB). Danach setzt der Supervisor NUR ahledger.yml auf den Pin (Rückweg 48b447f5) und prüft die Zeile "Speicher vor/nach dem Gehirn" im ersten Lauf.
+  preisdb (4e71051a) danach auf diesen Pin-Stand setzen, nicht vorher.
+
 AUFTRAG ARCHIV-ZENTRAL1 (HOCH, ENTSCHEID NUTZER 19.12. 10:57 "ich will den job automatisieren wie bei ahl" -> Archiv auf dem Server) – Tempo-Regel wie AHS (kurz, betroffene Tests):
  Ziel: Das Archiv entsteht automatisch auf dem Server jede Stunde aus den schon hochgeladenen Daten (privates Daten-Repo, AHSentinel.lua je Konto/Spiel) –
  unabhängig vom Uploader-PC und vom /reload, genau wie der AHledger-Job.
