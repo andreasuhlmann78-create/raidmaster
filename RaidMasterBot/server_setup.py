@@ -938,6 +938,9 @@ async def run_setup(guild: discord.Guild, invoker: discord.Member, cfg: dict, dk
         roles[name] = role
 
     officer = roles.get("Offizier")
+    if officer is not None:
+        import offizier_rolle
+        offizier_rolle.festlegen(officer)       # SICHER1 Punkt 2: die vom Bot geführte Rolle über ihre ID merken
     if officer and officer not in invoker.roles:
         try:
             await invoker.add_roles(officer, reason=reason)

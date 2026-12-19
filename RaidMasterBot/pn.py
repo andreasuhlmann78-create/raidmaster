@@ -44,14 +44,23 @@ def nachricht(absender: str, text: str, gilde: str | None = None) -> str | None:
     return (kopf + text)[:2000]
 
 
-def offiziere(members, ausser_id: int | None = None) -> list:
-    """Empfänger für /uploader an_offiziere:True (ab 1.5.135): alle Mitglieder mit der Rolle "Offizier" (wie is_admin),
-    keine Bots, ohne den Absender, jedes Mitglied höchstens einmal, nach ID sortiert (feste Reihenfolge)."""
+_NACH_NAME = object()
+
+
+def offiziere(members, ausser_id: int | None = None, rolle_id=_NACH_NAME) -> list:
+    """Empfänger für /uploader an_offiziere:True (ab 1.5.135): alle Mitglieder mit der Offiziersrolle (wie is_admin),
+    keine Bots, ohne den Absender, jedes Mitglied höchstens einmal, nach ID sortiert (feste Reihenfolge).
+    rolle_id (SICHER1, ab 1.5.220): die ID der Offiziersrolle (offizier_rolle.rolle_id); None = keine Offiziersrolle -> niemand.
+    Ohne Angabe über den Namen (nur für ältere Aufrufer/Tests)."""
     out, seen = [], set()
     for m in members or []:
         if getattr(m, "bot", False) or m.id == ausser_id or m.id in seen:
             continue
-        if any(str(getattr(r, "name", "")).lower() == "offizier" for r in getattr(m, "roles", [])):
+        if rolle_id is _NACH_NAME:
+            treffer = any(str(getattr(r, "name", "")).lower() == "offizier" for r in getattr(m, "roles", []))
+        else:
+            treffer = rolle_id is not None and any(getattr(r, "id", None) == rolle_id for r in getattr(m, "roles", []))
+        if treffer:
             seen.add(m.id)
             out.append(m)
     return sorted(out, key=lambda m: m.id)

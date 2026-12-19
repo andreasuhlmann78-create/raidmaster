@@ -20,12 +20,14 @@ sys.path.insert(0, os.path.dirname(__file__))
 
 N = types.SimpleNamespace
 GEHEIM = "ghp_TESTNURFUERTESTS0000000000000000"
+ROLLEN_ID = {"offizier": 501, "mitglied": 502}           # SICHER1 (1.5.220): Offiziersrolle zählt über ihre ID
+SERVER_ROLLEN = [N(name="Offizier", id=501), N(name="Mitglied", id=502)]
 
 
 class Mitglied:
     def __init__(self, uid, name, roles=("Offizier",), bot=False, closed=False):
         self.id, self.display_name, self.bot, self.closed = uid, name, bot, closed
-        self.roles = [N(name=r) for r in roles]
+        self.roles = [N(name=r, id=ROLLEN_ID.get(r.lower(), 900)) for r in roles]
         self.got = []
 
     async def send(self, text, file=None):
@@ -96,7 +98,7 @@ class Versand(unittest.TestCase):
             f.write(raw if raw is not None else json.dumps(data).encode())
 
     def befehl(self, erneut=False, user=None, datei=None):
-        i = N(user=user or self.chef, guild=N(members=self.members), response=Antwort())
+        i = N(user=user or self.chef, guild=N(members=self.members, roles=SERVER_ROLLEN), response=Antwort())
         asyncio.run(self.m.send_daten_config.callback(i, datei, erneut))
         return i.response
 
