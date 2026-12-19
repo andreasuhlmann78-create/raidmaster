@@ -4,6 +4,32 @@ VOLLBETRIEB NACHT (Nutzer 19.12. 01:16: "ahs soll arbeiten und nicht warten...ga
  Reihenfolge jetzt: H148 (Gold-Schutz: Stopp VOR dem Klick + zweiter Klick + Optionen-Text + alter Fehlpreis) -> H144 -> H142 -> H141 + Messung H139 -> H143 (Upload)
  -> H149 -> H150 -> H145 -> H140 (Upload) -> H146/H147/H151 -> Masterplan.
 
+PRÜFUNG 0.65.882 (Supervisor 19.12. 07:16, Sicherheits-Wecker) – H141 (a)–(e), Messung H139, H143 (Umbau eigene Auktionen) und H154 ANGENOMMEN, Befund H156 NIEDRIG (alte Clients).
+ Zip md5 be597269 ✓ (= Bericht 0643), 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
+ Datei-Abgleich (881/882 je eigener Ordner, diff -rq): genau die Dateien des Berichts (Sniper, UI_Sniper, Seller, Diag, Locale + 9 Locale-Dateien, AHAnalyzerPro, toc,
+ CHANGELOG EN/DE). Buy.lua, Books.lua, Ledger.lua, Watcher.lua, Today.lua byte-gleich.
+ Sniper.lua Zeile für Zeile (nur + Zeilen ohne Kommentar gelesen): KAUFWEG UNVERÄNDERT ✓ – in Confirm nur pcall(NoteResEnd) vor den bestehenden return (Ziel weg / über Max)
+ und nach ConfirmCommoditiesPurchase; Sn:PriceOK unverändert und weiter vor dem Kauf ✓; OnTriggerInner nur Text "Preis noch nicht bestätigt" (Bedingung gleich) ✓;
+ OnTrigger nur Zähler pp.nN/nWait ✓; Reserve nur t0/nN/nWait/sN ✓; tReadyAt nur Zeitstempel ✓. "Kauf offen" kommt als Wert nirgends mehr vor (nur Kommentare) ✓.
+ TrimNotch/TrimEnd/TrimBuy/TrimKaufbar/NoteNoBuy/NoteResEnd: alles in pcall, Zeiten einheitlich GetTime (Now = GetTime, lastReqT = GetTime) ✓, Timer mit Grenze
+ (TRIM_MAX_S 60) ✓, Einzelwerte gedeckelt (TRIM_KEEP 12, RES_KEEP 10) ✓, TrimKaufbar je Takt nur bis ep.tKaufbar ✓, Testroutine zählt nie (SANDBOX-SN) ✓.
+ Seller.lua: QueryOwned sendet nur bei QueryReady, sonst OwnedLater (0,5 s Takt, höchstens 30 s, Protokoll EIGENE-AUKTIONEN) ✓; automatische Anlässe < 1 s zusammengefasst,
+ Klick nur "bereit" ✓; alle 6 Aufrufer laufen über QueryOwned ✓. H154: BookExternal = Buchungsteil von book() unverändert (Diff Zeile für Zeile verglichen) + ext.booked;
+ NoteExternalPost bucht offenen Auftrag mit created > 0 zuerst; späterer book()-Timer des alten Auftrags kehrt zurück (externalPost ~= ext) -> nichts doppelt ✓.
+ Locales: 3 neue Schlüssel in allen 10 Dateien ✓, Platzhalter %d je Sprache gleich wie im Schlüssel (geprüft) ✓. Nachgerechnet: Statuszeile 4 × 13 = 52 px ≤ 60 px ✓.
+ Hinweis, kein Befund: nach "aufgegeben" (30 s nicht bereit) wird die Abfrage nicht wiederholt – die Liste eigener Auktionen bleibt bis zum nächsten Anlass alt (Öffnen,
+ Einstellen, Klick). Bei Gelegenheit: nach dem Aufgeben einmal ownedWanted setzen. Offen wie im Bericht (Verdacht, zu messen): späte CREATED des alten Auftrags.
+ Tests laut Bericht: 4 neue Szenarien 882 PASS mit Gegenprobe 881 FAIL, 12 Sprachen PASS, Sniper-Satz 262/262, voller Lauf 1173/4 (die 4 bekannten).
+ AHS weiter: 883 (H149, H155, H156 mitnehmen), dann Reihenfolge oben.
+
+H156 (NIEDRIG, Prüfung 882) EIGENE AUKTIONEN IM ALTEN AH (LegacyAH) WARTEN UNNÖTIG:
+ Se:QueryOwned wartet jetzt auf A:QueryReady. Im alten AH ist das LegacyAH AH.IsThrottledMessageSystemReady (728–731) = CanQuery() und FALSCH, solange ein eigener
+ Scan liest (cur.reading). Die Abfrage dort ist GetOwnerAuctionItems (680–684), nicht die gedrosselte Suche. Folge (Code belegt, im Spiel zu messen): im alten Client
+ wartet die Liste eigener Auktionen nach Einstellen/Öffnen/Klick während eines Scans bis 30 s und wird dann aufgegeben (keine Wiederholung). WoW Forever (modernes AH)
+ nicht betroffen. Auftrag: im alten AH (A.AH_LEGACY, wie in Sn:TrimKaufbar) nicht auf QueryReady warten, nur den 1-s-Abstand behalten; dazu nach "aufgegeben" einmal
+ ownedWanted setzen (Hinweis oben). Test mit Gegenprobe 882 (rot): Legacy-Nachbau, cur.reading = true, Einstellen -> Abfrage sofort (≤ 1 s); modernes AH "nicht bereit"
+ -> wartet wie in 882.
+
 PRÜFUNG 0.65.881 (Supervisor 19.12. 05:42, Wecker) – H142 (a)(b)(c) und H153 (a)(b)(c) ANGENOMMEN, Befund H155 NIEDRIG. Zip md5 58f002ca ✓ (= Bericht 0531),
  122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
  Datei-Abgleich (880/881 je eigener Ordner, diff -rq): genau die Dateien des Berichts (Seller, UI_Sell, UI_Main, Diag, Locale + 9 Locale-Dateien, AHAnalyzerPro, toc,

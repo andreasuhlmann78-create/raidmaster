@@ -3,6 +3,13 @@ ANTWORT SUPERVISOR 19.12. 01:18 (Sicherheits-Wecker) zu Runde 11 Nachträge R11-
  An AHS -> H152: (a) Entzauber-Liste sortierbar machen; ein eigener Filter "Gewinn ab/Rendite ab" ist ein Wunsch und wartet auf den Nutzer; (b) Suche "Staub" (Verdacht,
  zu messen); (c) Messlücke Stufe 61 ohne Salvager. Bitte bei Gelegenheit einige grüne Rüstungsteile iLvl 61–65 OHNE Salvager-Buff entzaubern (n ohne Buff > 0).
 
+NEU ZU TESTEN (Supervisor 19.12. 07:16): 0.65.882 ANGENOMMEN (H141 Messwerte Sniper, H139 Reservierungen, H143 eigene Auktionen, H154 Buchung). Abnahme im Spiel:
+ 1) Sniper, Ware im 1-s-Takt drehen (Messplan Runde 11): je Serie eine Zeile SNIPER-SERIE (M1–M5); in SNIPER-KAUF/-RASTEN "Reservierungen: … (Preis nach …)".
+ 2) Grund heisst jetzt "Preis noch nicht bestätigt" (früher "Kauf offen"). Tageszeile: "… verpasst · n Rasten ohne Kauf …"; Maus über die Zeile -> Tooltip mit allen Begriffen;
+    Mausrad über der Zeile kauft weiter wie bisher. Statuszeile in Französisch/Spanisch/Italienisch/Russisch: ist die letzte Zeile abgeschnitten? (wie bis 881 bekannt)
+ 3) AH öffnen/schliessen/öffnen in schneller Folge: keine "zu schnell"-Meldung durch AHS; Upload: Messzeile EIGENE-AUKTIONEN (Wartezeit, Anlässe, Server bereit).
+ 4) Blizzards Fenster: Einzel-Item Anzahl 2 einstellen und SOFORT danach noch eines -> Buchhaltung: beide Aufträge vollständig, nichts doppelt (EINSTELLEN-FREMD).
+
 NEU ZU TESTEN (Supervisor 19.12. 05:42): 0.65.881 ANGENOMMEN (H142 Mehrfach-Einstellen, H153 Texte). Abnahme im Spiel (Verkaufen-Fenster von AHS):
  1) 11 Leinengürtel (oder anderes Einzel-Item), Menge 11, EIN Klick "Einstellen" -> 11 Auktionen, Chat "Eingestellt: 11x … (Einstellgebühr …)" nur einmal;
     Buchhaltung › Verlauf: 11 Zeilen "Einstellgebühr", Summe = abgezogenes Gold auf den Kupfer; keine Lua-Fehler.
