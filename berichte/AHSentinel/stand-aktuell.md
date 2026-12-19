@@ -1,15 +1,15 @@
-# Stand 19.12.2026 14:17 · Version 0.65.893 veröffentlicht (H178; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 14:37 · Version 0.65.894 veröffentlicht (H179, H180; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 892/893 zur Prüfung. Abnahme H176 C/H178 im Spiel durch externen Prüfer (Ziel 1,2-s-Takt 3/3, erste Raste ≤ 1 von 6). Weiter: H146/H147/H151, H165.
-- F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
-  keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
-- DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
+- 894 zur Prüfung (888–893 angenommen). Weiter in Reihenfolge Supervisor 14:24: H170-Rest, H174-Rest, H175/H177, H165/H166, H146/H147/H151.
+- F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI-Werte speichern: entschieden NEIN (08:56).
+  keine vergangenen Lücken, Sync-Bit immer gesetzt.
+- DATEN-ARCHIV1: Ablage entschieden = neues privates Archiv-Repo (läuft, Uploader 2.3.47/2.3.48 + Server-Job). W4-Plan zur Prüfung.
 ## Nächste Schritte (Reihenfolge)
 1. Neue Aufträge in auftraege/AHSentinel/offen-ahsentinel.txt sofort (HÖCHSTE/HOCH zuerst).
-2. H72, H73, DATEN-ARCHIV1 Kappungen (deLog -> mit H71), W4 nach Prüfung; H45 (A)(2)/H10 Upload.
-3. Danach H18, H19, H24–H28; H10 Altfälle (braucht Upload).
+2. Reihenfolge Supervisor 14:24: H170-Rest (Preisspitze), H174-Rest, H175/H177, H165/H166, H146/H147/H151.
+3. Danach H72, H73, DATEN-ARCHIV1 Kappungen, W4; H18, H19, H24–H28; H10 Altfälle (braucht Upload).
 ## Offen beim Nutzer
-- AHledgerAPI-Werte (Addon im Spiel) speichern? (Supervisor 05:14: entscheidet nur der Nutzer). DATEN-ARCHIV1: Zweig im privaten Daten-Repo oder neues privates Repo?
+- (nichts offen beim Nutzer; AHledgerAPI = NEIN 08:56, Archiv = eigenes privates Repo)
 - CurseForge = 0.65.717, nächster nur nach RELEASE FREI SUPERVISOR.
 ## Entscheide des Nutzers seit letztem Stand
 - 18.12. 23:32 (über Spieltest/Supervisor): Sniper "gar keine Pause" nach dem Mausrad (H138, TURN_HOLD_S 0, löst H122 c ab); Ziel Sniper trimmen, erst Single-, dann Multi-Target.
