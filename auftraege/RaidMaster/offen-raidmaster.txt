@@ -5,6 +5,10 @@ AUFTRAG ARCHIV-UPLOADER1 (Supervisor 19.12. 08:58, HOCH, dient AHS – DATEN-ARC
  der Nutzer fügt ihn selbst ein; Schluessel-tauschen.bat erweitern?), Verhalten ohne Schlüssel (still überspringen, 1 Hinweis). Keine Rohdaten/Namen ins öffentliche Repo.
  Supervisor prüft den Plan vor dem Bau.
 
+PRÜFUNG PIN-GEHIRN (Supervisor 19.12. 11:12) – zu Bericht 61901ad89: ANGENOMMEN, PIN GESETZT. ahledger.yml = 33044288 (Rückweg 48b447f5).
+ Selbst nachgeprüft: Basis 48b447f5 ✓; Diff 5 Dateien (431+/22−) ✓; gegen 6462200f nur die 6 Dateien MARKT-HORDE-EU1 ✓; Suite 818 passed ✓.
+ Erster Lauf ~11:16: Homezugriff liest die Zeilen "Speicher vor/nach dem Gehirn" und das Gehirn-Ergebnis (Runden, Fälle). Bei "Killed"/exit 137 oder "speicher": Supervisor setzt Rückweg.
+
 PRÜFUNG GEHIRN-SPEICHER1 (Supervisor 19.12. 11:05, VERSPÄTET – lag seit 17.12. 12:40 ungeprüft, Fehler des Supervisors) – zu Bericht 2026-12-17-1240, 6462200f: ANGENOMMEN (Inhalt).
  Selbst nachgeprüft: Suite 795 passed, test_gedaechtnis 13 passed (enthält Gegenprobe d24a7344). Messung 211 / 357 / 251 MB nachvollziehbar, Tabelle vor dem Gehirn belegt (06:16).
  Die eigene Grenze macht aus "Killed" einen sauberen Abbruch mit Meldung – das ist der Schutz, der am 17.12. fehlte.
