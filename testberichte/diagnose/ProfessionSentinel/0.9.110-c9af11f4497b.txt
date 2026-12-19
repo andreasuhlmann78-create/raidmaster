@@ -1,0 +1,175 @@
+forever 1.60.1 71542|16001|2026-12-19 15:27
+ProfessionSentinel 0.9.110 – Diagnose-Protokoll · 19.12.2026 15:27
+Client forever 1.60.1 (71542) · Interface 16001 · Sprache deDE
+Sitzungen: 883 (seit 05.11.2026)
+Geänderte Einstellungen: minimapAngle=141.45453888892, panelMode=ranking
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 0 angefragt, 1 ausgeführt
+  Langsamste Wege dieser Sitzung: Aufgabe grundregeln 8.1 ms ×10 · Aufgabe heute 6.5 ms ×143 · Aufgabe alarm 4.0 ms ×1 · Aufgabe rezepte-api 1 2.4 ms ×4 · Alles neu (erster Teil) 0.4 ms ×1 · Neuaufbau (Teil) 0.3 ms ×1 · Aufgabe treffer 0.1 ms ×2 · Rezept-Alarm (Scan-Ereignis) 0.0 ms ×1
+  Hintergrund-Aufgaben: alarm ×1, Teil max 4.0 ms · grundregeln ×1, Teil max 8.1 ms · heute ×5, Teil max 6.5 ms · rezepte-api 1 ×4, Teil max 2.4 ms · treffer ×2, Teil max 0.1 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 1: 33 neu, 0 gemerkt · Lauf 2: 0 neu, 33 gemerkt · Lauf 3: 0 neu, 33 gemerkt · Lauf 4: 3 neu, 30 gemerkt · Lauf 5: 33 neu, 0 gemerkt
+  WorthUpTo vergessen: 15:11:13 ledger (Entzauber-Index fertig) – behalten (33 Antworten) · 15:19:42 scan (33 Antworten) · 15:26:18 ledger (36 Antworten)
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 10
+
+== Einträge (200, neueste zuerst, höchstens 200)
+[19.12. 15:10:44] AUFBAU ×2123, diese Sitzung 1 direkt · 2123 Anfragen · Summe je Aufbau 0.4 ms (höchste), längstes Bild 0.4 ms (letzter Aufbau 1 Bilder) (zuletzt 0.3 ms) (v0.9.110)
+[19.12. 12:40:12] LANGSAM Aufgabe grundregeln · 16.9 ms (v0.9.110)
+[19.12. 10:27:38] AUFBAU Zutaten · 1 Anfragen · Summe je Aufbau 501.4 ms (höchste), längstes Bild 6.0 ms (letzter Aufbau 502 Bilder) (v0.9.110)
+[19.12. 10:27:33] ZUTATEN Rezept 1257479: Daten 3577:14,8343:4,14048:10,249409:6,249427:4,249430:10, Berufsfenster 3577:6,8343:4,14048:6,249409:4,249427:4,249430:6 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257484: Daten 8343:4,11178:14,14048:10,249409:6,249427:4,249430:10, Berufsfenster 8343:4,11178:2,14048:6,249409:4,249427:4,249430:6 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257482: Daten 7971:14,8343:4,14048:10,249409:6,249427:4,249430:10, Berufsfenster 7971:6,8343:4,14048:6,249409:4,249427:4,249430:6 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257480: Daten 7079:14,8343:4,14048:10,249409:6,249427:4,249430:10, Berufsfenster 7079:6,8343:4,14048:6,249409:4,249427:4,249430:6 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257483: Daten 8343:4,13926:14,14048:10,249409:6,249427:4,249430:10, Berufsfenster 8343:4,13926:2,14048:6,249409:4,249427:4,249430:6 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257481: Daten 7077:14,8343:4,14048:10,249409:6,249427:4,249430:10, Berufsfenster 7077:6,8343:4,14048:6,249409:4,249427:4,249430:6 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257420: Daten 2321:3,2842:2,3182:8,4305:14,11082:3,249409:8, Berufsfenster 2321:3,2842:2,3182:8,4305:8,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257422: Daten 1210:8,2321:3,2842:2,4305:14,11082:3,249409:8, Berufsfenster 1210:8,2321:3,2842:2,4305:8,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257423: Daten 2321:3,2842:2,4305:14,5498:8,11082:3,249409:8, Berufsfenster 2321:3,2842:2,4305:8,5498:8,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257419: Daten 2321:3,2842:2,4305:14,11082:3,249409:8,249427:8, Berufsfenster 2321:3,2842:2,4305:8,249409:4,249427:8 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257424: Daten 2321:3,2842:2,4305:14,11082:3,249391:8,249409:8, Berufsfenster 2321:3,2842:2,4305:8,249391:8,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257421: Daten 2321:3,2842:2,4305:14,6371:8,11082:3,249409:8, Berufsfenster 2321:3,2842:2,4305:8,6371:8,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257389: Daten 2321:4,3182:3,4305:8,249409:3, Berufsfenster 2321:4,3182:3,4305:4,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257391: Daten 1210:3,2321:4,4305:8,249409:3, Berufsfenster 1210:3,2321:4,4305:4,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257392: Daten 2321:4,4305:8,5498:3,249409:3, Berufsfenster 2321:4,4305:4,5498:3,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257388: Daten 2321:4,4305:8,249409:3,249427:3, Berufsfenster 2321:4,4305:4,249409:2,249427:3 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257393: Daten 2321:4,4305:8,249391:3,249409:3, Berufsfenster 2321:4,4305:4,249391:3,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257390: Daten 2321:4,4305:8,6371:3,249409:3, Berufsfenster 2321:4,4305:4,6371:3,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257466: Daten 3577:12,8343:4,14048:8,249409:5,249430:8, Berufsfenster 3577:6,8343:4,14048:4,249409:4,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257471: Daten 8343:4,11178:12,14048:8,249409:5,249430:8, Berufsfenster 8343:4,11178:2,14048:4,249409:4,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257469: Daten 7971:12,8343:4,14048:8,249409:5,249430:8, Berufsfenster 7971:6,8343:4,14048:4,249409:4,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257467: Daten 7079:12,8343:4,14048:8,249409:5,249430:8, Berufsfenster 7079:6,8343:4,14048:4,249409:4,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257470: Daten 8343:4,13926:12,14048:8,249409:5,249430:8, Berufsfenster 8343:4,13926:2,14048:4,249409:4,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257468: Daten 7077:12,8343:4,14048:8,249409:5,249430:8, Berufsfenster 7077:6,8343:4,14048:4,249409:4,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257383: Daten 2321:4,2997:6,3182:2,249409:3, Berufsfenster 2321:4,2997:6,3182:2,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257385: Daten 1210:2,2321:4,2997:6,249409:3, Berufsfenster 1210:2,2321:4,2997:6,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257386: Daten 2321:4,2997:6,5498:2,249409:3, Berufsfenster 2321:4,2997:6,5498:2,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257382: Daten 2321:4,2997:6,249409:3,249427:2, Berufsfenster 2321:4,2997:6,249409:2,249427:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257387: Daten 2321:4,2997:6,249391:2,249409:3, Berufsfenster 2321:4,2997:6,249391:2,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257384: Daten 2321:4,2997:6,6371:2,249409:3, Berufsfenster 2321:4,2997:6,6371:2,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257441: Daten 4339:12,8343:4,11178:4,249409:1,249430:2, Berufsfenster 4339:6,8343:4,11178:2,249409:1,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257439: Daten 4339:12,7971:4,8343:4,249409:1,249430:2, Berufsfenster 4339:6,7971:2,8343:4,249409:1,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257437: Daten 4339:12,7079:4,8343:4,249409:1,249430:2, Berufsfenster 4339:6,7079:2,8343:4,249409:1,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257440: Daten 4339:12,8343:4,13926:4,249409:1,249430:2, Berufsfenster 4339:6,8343:4,13926:1,249409:1,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257438: Daten 4339:12,7077:4,8343:4,249409:1,249430:2, Berufsfenster 4339:6,7077:2,8343:4,249409:1,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257457: Daten 4339:18,7079:10,8343:3,11175:4,249409:4,249430:6, Berufsfenster 4339:10,7079:6,8343:3,249409:2,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257459: Daten 4339:18,7971:10,8343:3,11175:4,249409:4,249430:6, Berufsfenster 4339:10,7971:6,8343:3,249409:2,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257461: Daten 4339:18,8343:3,11175:4,11178:10,249409:4,249430:6, Berufsfenster 4339:10,8343:3,11178:2,249409:2,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257460: Daten 4339:18,8343:3,11175:4,13926:10,249409:4,249430:6, Berufsfenster 4339:10,8343:3,13926:1,249409:2,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257456: Daten 3577:10,4339:18,8343:3,11175:4,249409:4,249430:6, Berufsfenster 3577:6,4339:10,8343:3,249409:2,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257458: Daten 4339:18,7077:10,8343:3,11175:4,249409:4,249430:6, Berufsfenster 4339:10,7077:6,8343:3,249409:2,249430:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257407: Daten 2842:2,3182:6,4291:2,4305:12,11082:2,249409:6, Berufsfenster 2842:2,3182:6,4291:2,4305:6,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257409: Daten 1210:6,2842:2,4291:2,4305:12,11082:2,249409:6, Berufsfenster 1210:6,2842:2,4291:2,4305:6,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257410: Daten 2842:2,4291:2,4305:12,5498:6,11082:2,249409:6, Berufsfenster 2842:2,4291:2,4305:6,5498:6,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257406: Daten 2842:2,4291:2,4305:12,11082:2,249409:6,249427:6, Berufsfenster 2842:2,4291:2,4305:6,249409:4,249427:6 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257411: Daten 2842:2,4291:2,4305:12,11082:2,249391:6,249409:6, Berufsfenster 2842:2,4291:2,4305:6,249391:6,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257408: Daten 2842:2,4291:2,4305:12,6371:6,11082:2,249409:6, Berufsfenster 2842:2,4291:2,4305:6,6371:6,249409:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257451: Daten 4339:16,7079:8,8343:3,11175:2,249409:3,249430:4, Berufsfenster 4339:8,7079:4,8343:3,249409:2,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257453: Daten 4339:16,7971:8,8343:3,11175:2,249409:3,249430:4, Berufsfenster 4339:8,7971:4,8343:3,249409:2,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257455: Daten 4339:16,8343:3,11175:2,11178:8,249409:3,249430:4, Berufsfenster 4339:8,8343:3,11178:2,249409:2,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257454: Daten 4339:16,8343:3,11175:2,13926:8,249409:3,249430:4, Berufsfenster 4339:8,8343:3,13926:1,249409:2,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257450: Daten 3577:8,4339:16,8343:3,11175:2,249409:3,249430:4, Berufsfenster 3577:4,4339:8,8343:3,249409:2,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257452: Daten 4339:16,7077:8,8343:3,11175:2,249409:3,249430:4, Berufsfenster 4339:8,7077:4,8343:3,249409:2,249430:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257401: Daten 2842:1,3182:4,4291:2,4305:10,11082:2,249409:4, Berufsfenster 2842:1,3182:4,4291:2,4305:6,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257403: Daten 1210:4,2842:1,4291:2,4305:10,11082:2,249409:4, Berufsfenster 1210:4,2842:1,4291:2,4305:6,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257404: Daten 2842:1,4291:2,4305:10,5498:4,11082:2,249409:4, Berufsfenster 2842:1,4291:2,4305:6,5498:4,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257400: Daten 2842:1,4291:2,4305:10,11082:2,249409:4,249427:4, Berufsfenster 2842:1,4291:2,4305:6,249409:2,249427:4 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257405: Daten 2842:1,4291:2,4305:10,11082:2,249391:4,249409:4, Berufsfenster 2842:1,4291:2,4305:6,249391:4,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257402: Daten 2842:1,4291:2,4305:10,6371:4,11082:2,249409:4, Berufsfenster 2842:1,4291:2,4305:6,6371:4,249409:2 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257443: Daten 4339:4,8343:2,249409:1,249430:1, Berufsfenster 4339:2,8343:2,249409:1,249430:1 (Berufsfenster) – es gilt das Berufsfenster
+[19.12. 10:27:33] ZUTATEN Rezept 1257465: Daten 8170:2,14048:5,14341:1,249431:1, Berufsfenster 8170:2,14048:4,14341:1,249431:1 (Berufsfenster) – es gilt das Berufsfenster
+[16.12. 19:59:21] AUFBAU ×550, diese Sitzung 0 Heute herstellen · 916 Anfragen · Summe je Aufbau 355.7 ms (höchste), längstes Bild 8.8 ms (letzter Aufbau 263 Bilder) (zuletzt 240.4 ms) (v0.9.107)
+[15.12. 17:43:44] AUFBAU ×351, diese Sitzung 0 TRADE_SKILL_SHOW · 1221 Anfragen · Summe je Aufbau 504.6 ms (höchste), längstes Bild 10.9 ms (letzter Aufbau 2 Bilder) (zuletzt 11.3 ms) (v0.9.107)
+[15.12. 17:42:58] AUFBAU ×996, diese Sitzung 0 Herstellen fertig · 2109 Anfragen · Summe je Aufbau 68.0 ms (höchste), längstes Bild 6.1 ms (letzter Aufbau 1 Bilder) (zuletzt 4.0 ms) (v0.9.107)
+[15.12. 17:42:55] AUFBAU ×11348, diese Sitzung 0 TRADE_SKILL_LIST_UPDATE · 20732 Anfragen · Summe je Aufbau 197.4 ms (höchste), längstes Bild 10.9 ms (letzter Aufbau 25 Bilder) (zuletzt 137.5 ms) (v0.9.107)
+[13.12. 08:15:30] AUFBAU ×40, diese Sitzung 0 Gold je Stunde · 69 Anfragen · Summe je Aufbau 55.5 ms (höchste), längstes Bild 5.9 ms (letzter Aufbau 132 Bilder) (v0.9.107)
+[13.12. 08:15:16] KAUF Milde Gewürze · gewünscht 10 · gekauft 10 · 20c
+[13.12. 08:14:41] KAUF Milde Gewürze · gewünscht 16 · gekauft 20 · 40c
+[13.12. 08:14:02] KAUF Milde Gewürze · gewünscht 20 · gekauft 20 · 40c
+[13.12. 08:13:47] AUFBAU ×45, diese Sitzung 0 AHSentinel:ledger · 53 Anfragen · Summe je Aufbau 56.3 ms (höchste), längstes Bild 5.1 ms (letzter Aufbau 132 Bilder) (v0.9.107)
+[13.12. 08:13:34] KAUF Einfaches Holz · gewünscht 20 · gekauft 20 · 7s
+[13.12. 07:08:44] KLICK Barbarische Eisenbrustplatte · Zauber 9813 · RecipeID 9813 · Liste · ausgewählt: ja · 7.2 ms (v0.9.107)
+[13.12. 07:08:43] KLICK ×2 seit 13.12., diese Sitzung 0 Goldene Schuppengamaschen · Zauber 3507 · RecipeID 3507 · Liste · ausgewählt: ja · 9.9 ms (zuletzt 1.4 ms) (v0.9.107)
+[13.12. 07:08:23] KLICK Jadeschlangenklinge · Zauber 3493 · RecipeID 3493 · Liste · ausgewählt: ja · 11.3 ms (v0.9.107)
+[12.12. 20:26:27] AUFBAU ×1906, diese Sitzung 0 Scan · 1972 Anfragen · Summe je Aufbau 244.7 ms (höchste), längstes Bild 11.6 ms (letzter Aufbau 1 Bilder) (zuletzt 5.2 ms) (v0.9.107)
+[12.12. 17:36:57] LANGSAM ×841, diese Sitzung 0 Aufgabe heute · 19.9 ms (zuletzt 19.2 ms) (v0.9.107)
+[12.12. 14:20:45] KAUF ×2, diese Sitzung 0 Einfaches Holz · gewünscht 20 · gekauft 20 · 7s 60c
+[08.12. 18:35:56] KAUF Scharfe Gewürze · gewünscht 27 · gekauft 27 · 9s 72c
+[08.12. 15:41:35] KAUF Feiner Faden · gewünscht 15 · gekauft 15 · 15s
+[08.12. 15:41:17] KAUF Blauer Farbstoff · gewünscht 10 · gekauft 10 · 5s
+[08.12. 15:41:08] KLICK ×2 seit 08.12., diese Sitzung 0 Azurblaue Seidenhose · Zauber 8758 · RecipeID 8758 · Liste · ausgewählt: ja · 7.1 ms (zuletzt 7.0 ms) (v0.9.105)
+[08.12. 15:39:00] LEHRER ×2 seit 08.12., diese Sitzung 0 Lernstufen gelesen 27 (neu 0, geändert 0); im Beruf ohne Lernstufe 39: Seidenes Stirnband, Weißes Schwadroneurshemd, Magiestoffballen, Formelles weißes Hemd, Rotes Schwadroneurshemd, …
+[08.12. 15:38:52] LEHRER ×2, diese Sitzung 0 Lernstufen gelesen 28 (neu 0, geändert 0); im Beruf ohne Lernstufe 39: Seidenes Stirnband, Weißes Schwadroneurshemd, Magiestoffballen, Formelles weißes Hemd, Rotes Schwadroneurshemd, …
+[08.12. 15:37:44] KLICK ×4, diese Sitzung 0 Spinnenseidenstiefel · Zauber 3855 · RecipeID 3855 · Liste · ausgewählt: ja · 6.5 ms (zuletzt 6.0 ms) (v0.9.105)
+[08.12. 15:37:42] KLICK ×16, diese Sitzung 0 Handschuhe der Meditation · Zauber 3852 · RecipeID 3852 · Liste · ausgewählt: ja · 7.6 ms (v0.9.105)
+[08.12. 15:37:39] KLICK ×14, diese Sitzung 0 Geringe Hexerrobe · Zauber 6690 · RecipeID 6690 · Liste · ausgewählt: ja · 6.0 ms (zuletzt 4.6 ms) (v0.9.105)
+[08.12. 15:37:36] KLICK ×3, diese Sitzung 0 Grüne Wollweste · Zauber 2399 · RecipeID 2399 · Liste · ausgewählt: ja · 5.5 ms (v0.9.105)
+[08.12. 15:37:35] KLICK ×6, diese Sitzung 0 Perlenschnallenumhang · Zauber 6521 · RecipeID 6521 · Liste · ausgewählt: ja · 8.1 ms (v0.9.105)
+[08.12. 15:37:33] KLICK ×3, diese Sitzung 0 Wollstiefel · Zauber 2401 · RecipeID 2401 · Liste · ausgewählt: ja · 6.1 ms (v0.9.105)
+[08.12. 15:37:06] KLICK ×6, diese Sitzung 0 Große Adeptenrobe · Zauber 7643 · RecipeID 7643 · Liste · ausgewählt: ja · 6.4 ms (v0.9.105)
+[07.12. 17:46:57] KAUF Scharfe Gewürze · gewünscht 47 · gekauft 47 · 16s 92c
+[07.12. 17:45:06] LEHRER Lernstufen gelesen 1 (neu 0, geändert 0); im Beruf ohne Lernstufe 3: Golddorntee, Spinnenwurst, Geräucherte Wüstenknödel
+[06.12. 14:47:59] LEHRER Lernstufen gelesen 1 (neu 1, geändert 0); im Beruf ohne Lernstufe 3: Golddorntee, Spinnenwurst, Geräucherte Wüstenknödel
+[01.12. 07:40:08] AUFBAU Item-Infos 4 · 1 Anfragen · Summe je Aufbau 23.0 ms (höchste), längstes Bild 5.0 ms (letzter Aufbau 5 Bilder) (v0.9.102)
+[29.11. 18:29:06] KLICK ×3 seit 29.11., diese Sitzung 0 Mithrilkopfforelle · Zauber 20916 · RecipeID 20916 · Liste · ausgewählt: ja · 5.1 ms (v0.9.102)
+[29.11. 14:41:24] LEHRER ×2 seit 29.11., diese Sitzung 0 Lernstufen gelesen 5 (neu 0, geändert 0); im Beruf ohne Lernstufe 3: Schwerer Magiestoffverband, Runenstoffverband, Schwerer Runenstoffverband
+[29.11. 14:41:21] LEHRER Lernstufen gelesen 6 (neu 6, geändert 0); im Beruf ohne Lernstufe 3: Schwerer Magiestoffverband, Runenstoffverband, Schwerer Runenstoffverband
+[28.11. 18:43:36] KLICK Goldene Schuppenschultern · Zauber 3505 · RecipeID 3505 · Liste · ausgewählt: ja · 5.7 ms (v0.9.102)
+[28.11. 11:42:41] AUFBAU Schnäppchen · 1 Anfragen · Summe je Aufbau 4.4 ms (höchste), längstes Bild 4.4 ms (letzter Aufbau 1 Bilder) (v0.9.101)
+[28.11. 10:17:40] LANGSAM ×431, diese Sitzung 0 Neuaufbau (Teil) · 22.0 ms (v0.9.101)
+[28.11. 10:17:40] LANGSAM ×16885, diese Sitzung 0 UI:Aufbau (Teil) · 22.0 ms (v0.9.101)
+[28.11. 10:15:58] AUFBAU ×3, diese Sitzung 0 Rezept-Alarm · 3 Anfragen · Summe je Aufbau 18.9 ms (höchste), längstes Bild 13.9 ms (letzter Aufbau 2 Bilder) (v0.9.101)
+[28.11. 04:47:29] LEHRER Lernstufen gelesen 14 (neu 0, geändert 0)
+[28.11. 04:47:26] LEHRER Lernstufen gelesen 29 (neu 1, geändert 0)
+[28.11. 04:28:19] KLICK ×6 Seidenstoffballen · Zauber 3839 · RecipeID 3839 · Liste · ausgewählt: ja · 4.2 ms (v0.9.98)
+[27.11. 22:01:37] LEHRER ×2 Lernstufen gelesen 28
+[27.11. 13:02:17] LANGSAM ×3 Alles neu (erster Teil) · 24.9 ms (v0.9.94)
+[26.11. 10:26:33] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[22.11. 17:06:20] KAUF Scharfe Gewürze · gewünscht 50 · gekauft 50 · 18s
+[21.11. 19:25:06] KLICK ×8 Bronzene Stiefel mit Versilberung · Zauber 3331 · RecipeID 3331 · Liste · ausgewählt: ja · 10.8 ms (v0.9.74)
+[21.11. 19:20:07] KLICK ×7 Bronzene Stulpen mit Versilberung · Zauber 3333 · RecipeID 3333 · Liste · ausgewählt: ja · 7.5 ms (v0.9.74)
+[21.11. 19:10:15] KLICK Leuchtende silberne Brustplatte · Zauber 2675 · RecipeID 2675 · Liste · ausgewählt: ja · 12.4 ms (v0.9.74)
+[21.11. 19:05:35] KLICK Gemusterte bronzene Armschienen · Zauber 2672 · RecipeID 2672 · Liste · ausgewählt: ja · 4.5 ms (v0.9.74)
+[21.11. 19:05:34] KLICK ×6 Rauer bronzener Kürass · Zauber 2670 · RecipeID 2670 · Liste · ausgewählt: ja · 6.1 ms (v0.9.74)
+[21.11. 19:05:33] KLICK ×8 Raue bronzene Gamaschen · Zauber 2668 · RecipeID 2668 · Liste · ausgewählt: ja · 7.5 ms (zuletzt 5.2 ms) (v0.9.74)
+[21.11. 05:41:01] AUFBAU ×3 AHSentinel:scan · 4 Anfragen · 112.8 ms (v0.9.74)
+[20.11. 21:53:34] KLICK ×19 Stoppelfühlerwels · Zauber 7755 · RecipeID 7755 · Liste · ausgewählt: ja · 3.6 ms (zuletzt 3.2 ms) (v0.9.74)
+[20.11. 21:53:33] KLICK ×2 Pikantes Deviat-Supreme · Zauber 8238 · RecipeID 8238 · Liste · ausgewählt: ja · 3.5 ms (v0.9.74)
+[20.11. 21:53:32] KLICK ×4 Geräucherter Weisenfisch · Zauber 25704 · RecipeID 25704 · Liste · ausgewählt: ja · 3.9 ms (zuletzt 3.5 ms) (v0.9.74)
+[15.11. 09:52:42] KAUF Roter Farbstoff · gewünscht 60 · gekauft 60 · 30s
+[15.11. 09:52:29] KAUF Feiner Faden · gewünscht 60 · gekauft 60 · 60s
+[15.11. 08:52:37] KAUF ×2 Einfaches Holz · gewünscht 30 · gekauft 30 · 11s 40c
+[15.11. 08:35:41] KAUF Einfaches Holz · gewünscht 15 · gekauft 15 · 5s 70c
+[15.11. 08:18:37] KAUF Grober Faden · gewünscht 42 · gekauft 42 · 4s 20c
+[15.11. 07:16:22] KAUF Grober Faden · gewünscht 230 · gekauft 230 · 23s
+[15.11. 00:43:18] KAUF Grober Faden · gewünscht 156 · gekauft 156 · 15s 60c
+[14.11. 17:11:49] KAUF Grober Faden · gewünscht 14 · gekauft 14 · 1s 40c
+[14.11. 17:04:17] KLICK ×21 Verstärktes Leinencape · Zauber 2397 · RecipeID 2397 · Liste · ausgewählt: ja · 6.6 ms (zuletzt 1.2 ms) (v0.9.45)
+[14.11. 16:08:16] KAUF Grober Faden · gewünscht 162 · gekauft 162 · 16s 20c
+[14.11. 14:54:57] KAUF Grober Faden · gewünscht 132 · gekauft 132 · 13s 20c
+[14.11. 14:10:43] KAUF Grober Faden · gewünscht 34 · gekauft 34 · 3s 40c
+[10.11. 15:37:47] LANGSAM ×8247 UI:Refresh · 77.0 ms (zuletzt 16.6 ms) (v0.9.37)
+[10.11. 15:37:47] LANGSAM ×77 UI:UpdateBest · 77.0 ms (zuletzt 16.6 ms) (v0.9.37)
+[10.11. 15:37:47] LANGSAM ×7203 AD.Update · 76.8 ms (zuletzt 16.5 ms) (v0.9.37)
+[10.11. 15:37:01] LANGSAM ×291 UI:Aufbau (Teil 1) · 72.4 ms (zuletzt 25.0 ms) (v0.9.37)
+[10.11. 08:02:15] LANGSAM ×33 UI:Aufbau (Teil 3) · 62.0 ms (zuletzt 46.5 ms) (v0.9.37)
+[10.11. 08:02:15] LANGSAM ×82 UI:Aufbau (Teil 2) · 64.2 ms (zuletzt 48.3 ms) (v0.9.37)
+[10.11. 07:31:36] KAUF Grober Faden · gewünscht 200 · gekauft 200 · 20s
+[10.11. 06:15:31] KAUF Grober Faden · gewünscht 170 · gekauft 170 · 17s
+[09.11. 22:20:31] KAUF Grober Faden · gewünscht 100 · gekauft 100 · 10s
+[09.11. 18:47:18] LANGSAM ×15 UI:Refresh/plan · 61.1 ms (zuletzt 24.1 ms) (v0.9.37)
+[09.11. 18:47:18] LANGSAM ×31 Plan · 57.4 ms (zuletzt 21.2 ms) (v0.9.37)
+[09.11. 18:46:52] LANGSAM ×30 UI:Refresh/recipes · 42.8 ms (zuletzt 19.1 ms) (v0.9.37)
+[09.11. 18:36:44] ÜBERLAPPT ×762 Panel überdeckt AHAnalyzerProCraftPanel
+[09.11. 18:20:25] LANGSAM UI:Aufbau (Teil 4) · 27.2 ms (v0.9.36)
+[09.11. 17:41:59] LANGSAM ×3 UI:Refresh/favor · 31.4 ms
+[09.11. 17:24:44] KAUF Grober Faden · gewünscht 63 · gekauft 63 · 6s 30c
+[09.11. 16:48:57] LANGSAM ×69 UI:Refresh/disenchant · 392.0 ms
+[09.11. 16:02:32] KAUF ×2 Grober Faden · gewünscht 150 · gekauft 150 · 15s
+[09.11. 14:37:53] KAUF Grober Faden · gewünscht 117 · gekauft 117 · 11s 70c
+[09.11. 14:11:53] KAUF Grober Faden · gewünscht 40 · gekauft 40 · 4s
+[09.11. 13:33:44] KAUF Grober Faden · gewünscht 53 · gekauft 53 · 5s 30c
+[09.11. 12:36:46] KAUF Grober Faden · gewünscht 80 · gekauft 80 · 8s
