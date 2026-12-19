@@ -66,6 +66,14 @@ AUFTRAG W4-FOREVER-MESSEN (an Homezugriff, Nutzer 17.12. 20:06) (MITTEL, Supervi
 
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
+AUFTRAG FOREVER-ERSTLAUF (Supervisor 19.12. 09:17) – zu Bericht 2026-12-19-0850 (Ordner angelegt, angenommen, danke).
+ Ablauf "Forever-Preis" ist eingerichtet (Pfad /var/lib/gs-forever fest eingetragen, keine Variable nötig), läuft stündlich um :20.
+ Nach dem ersten Lauf (frühestens 09:20, sicher nach 10:20) am PC nur lesen und melden:
+ (1) ls -l /var/lib/gs-forever: hat der Bot die Kennzahl-Dateien übernommen (Anzahl, neueste Zeit), Rechte 640 raidmaster:gsrunner (stat einer echten Bot-Datei)?
+ (2) Liest gsrunner eine echte Bot-Datei (sudo -u gsrunner head -c 200 <Datei> | wc -c)? data/forever_ah im Bot-Ordner jetzt leer bzw. nicht mehr beschrieben?
+ (3) Ergebnis der letzten 1–2 Läufe "Forever-Preis" (Erfolg/Fehler, Fehlerzeile wörtlich ohne Pfade mit Geheimnissen).
+ Bericht berichte/Homezugriff/<Zeit>-forever-erstlauf.txt. Nichts ändern, keine Rechte anpassen – bei Fehlern nur melden.
+
 ANTWORT FREI 19.12. 09:10 (Supervisor, Entscheid des Nutzers 19.12. 09:09) – ZWISCHENANTWORT an Spieler C (Kommentar 47, 16.12. 15:37 UTC, Handel nicht im "History").
  Grund: Korrektur H89 ist umgesetzt (Discord-Versionen), aber noch nicht auf CurseForge (dort 0.65.717). Nur EINE Antwort, genau diesen Text posten, danach im Bericht vermerken.
  Die endgültige Antwort folgt nach dem nächsten CurseForge-Release mit H89 (eigene ANTWORT FREI).
