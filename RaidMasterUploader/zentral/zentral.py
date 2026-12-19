@@ -181,7 +181,7 @@ def run(env=None, get=None, sleep=time.sleep, clock=time.time, log=print, api=No
         log(f"Gehirn: Fehler ({type(e).__name__}: {str(e)[:200]}) – Abruf, Verlauf und Auswertung nicht betroffen.")
         info["gehirn"] = "fehler"
     # PREIS-DB1 Stufe 1 (nur Schreiben): neue Stunden/Tage aller Märkte NACH den Commits in die Preis-DB – ohne Variable PREISDB nichts; stoppt nie
-    info["preisdb"] = preisdb.nach_lauf(api, env, log=log, quellen=("stunde", "tag"), clock=clock)
+    info["preisdb"] = preisdb.nach_lauf(api, env, log=log, quellen=("stunde", "tag"), clock=clock, aufrufer="stunde")
     return res
 
 

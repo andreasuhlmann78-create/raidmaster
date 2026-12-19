@@ -200,6 +200,67 @@ class Sperren(Basis):
             pass
 
 
+class Budget(Basis):
+    """PRÜFUNG 19.12. 09:50 P1 (Sperre länger als der Job) und P2 (kein Rückstau-Deckel)."""
+
+    def rueckstau(self, n: int):
+        for i in range(n):
+            t = T0 - n * H + i * H + 600
+            self.verlauf_dateien[verlauf.pfad(t)] = verlauf.stunden_datei(t, items(i % 24), "zentral")
+        st = sorted(T0 - n * H + i * H + 600 for i in range(n))
+        self.verlauf_dateien[verlauf.INDEX] = json.dumps({"staende": [[x, "zentral", 0, 4] for x in st]}).encode()
+        self.zweig(verlauf.BRANCH, self.verlauf_dateien)
+        return st
+
+    def test_stundenjob_nimmt_nur_das_budget_neueste_zuerst(self):
+        st = self.rueckstau(500)
+        self.assertEqual(self.lauf(kennungen=(fremd.MARKT,), quellen=("stunde",)), "ok")
+        c = self.con()
+        drin = [t for (t,) in c.execute("SELECT DISTINCT t FROM stunde ORDER BY t")]
+        self.assertEqual(drin, st[-pdb.BUDGET["stunde"][2]:])                        # nur die neuesten 6 – die DB bleibt frisch
+        self.assertIn(f"{500 - 6} fürs nächste Mal (Budget stunde)", self.logs[-1])
+        art, con = pdb.quelle_waehlen(self.api, self.env, fremd.MARKT, self.logs.append)
+        self.assertEqual(art, "db")                                                  # neuester Stand = Zweig
+        con.close()
+        self.assertEqual(self.lauf(aufrufer="training", kennungen=(fremd.MARKT,), quellen=("stunde",)), "ok")   # Training holt den Rest
+        self.assertEqual(c.execute("SELECT COUNT(DISTINCT t) FROM stunde").fetchone()[0], 500)
+
+    def test_zeitbudget(self):
+        self.rueckstau(40)
+        uhr = [0.0]
+
+        def u():                                                                     # jede Abfrage der Uhr = 3 s Arbeit
+            uhr[0] += 3
+            return uhr[0]
+        self.lauf(kennungen=(fremd.MARKT,), quellen=("stunde",), aufrufer="historie", uhr=u)
+        n = self.con().execute("SELECT COUNT(DISTINCT t) FROM stunde").fetchone()[0]
+        self.assertGreater(n, 0)
+        self.assertLess(n, 30)                                                       # Zeit (45 s) vor der Menge (30) erreicht
+        self.assertIn(f"{40 - n} fürs nächste Mal (Budget historie)", self.logs[-1])   # nichts verloren, nichts doppelt
+
+    def test_stundenjob_wartet_nie_auf_die_sperre(self):
+        fd = os.open(os.path.join(self.tmp, "schreiben.lock"), os.O_RDWR | os.O_CREAT)
+        fcntl.flock(fd, fcntl.LOCK_EX)                                               # Training hält die Sperre
+        try:
+            self.stunde(T0 + 600)
+            schlafen = []
+            uhr = [0.0]
+
+            def sl(s):
+                schlafen.append(s)
+                uhr[0] += s
+            self.assertEqual(self.lauf(sleep=sl, uhr=lambda: uhr[0]), "sperre")
+            self.assertEqual(schlafen, [])                                           # Stundenjob: sofort weiter, nächster Lauf holt nach
+            self.assertEqual(self.lauf(sleep=sl, uhr=lambda: uhr[0], aufrufer="historie"), "sperre")
+            self.assertEqual(sum(schlafen), pdb.BUDGET["historie"][0])               # Geschichte: höchstens 15 s
+            for name, (warten, arbeit, _n) in pdb.BUDGET.items():
+                frei = {"stunde": 5 * 60 - 120, "historie": 25 * 60 - 22 * 60 - 60, "training": 10 * 60 - 360}[name]   # Job-Zeit minus eigene Arbeit
+                self.assertLess(warten + arbeit, frei, name)
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+            os.close(fd)
+
+
 class Verdichtung(Basis):
     def tag_bauen(self, markt=fremd.MARKT, aendern=False):
         tag = time.strftime("%Y-%m-%d", time.gmtime(T0))
