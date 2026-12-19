@@ -18,3 +18,11 @@ H186 – im Spiel nicht sichtbar prüfbar (Nutzer hatte 20 %, 897 schon geladen 
  Verkaufen-Mindestpreis/Markt-Kaufgrenze/API (wie vor 897; nicht neu) – Frage an den Supervisor, ob das so gewollt ist.
 H185 (Blaunebelschärpe) – 17:41 NICHT reproduziert: Ziel Blaunebelschärpe (Max 1c, nur Diagnose) -> "3 Angebote" (51s, 51s, 2g40, iLvl 42), 15 s lang stabil.
  Bild des Nutzers 17:12 zeigte "0 Angebote". Diag-Zeilen SNIPER-NAME kommen mit dem nächsten /reload. Ziel danach entfernt.
+
+== Nachtrag 17:48 – Upload nach /reload 17:43 (SavedVariables), zu H185 Blaunebelschärpe (Item 4736):
+ - 17:41:02–17:41:36: 45 Sniper-Suchen i:4736, jede mit z=3 (3 Angebote), Abstand 0,7–1,3 s (kein Treffer -> Variante A, schnell) ✓. Keine Zeile SNIPER-NAME und kein
+   "Suche per Name nicht möglich" – die Suche lief über den Item-Schlüssel und fand die 3 Angebote direkt.
+ - Der Fall des Nutzers (17:12:23, "0 Angebote") ist NICHT mehr im Protokoll: das takt-Protokoll reicht nur bis 17:25:41 zurück (Sniper sucht ~1/s -> ~690 Zeilen ≈ 10–12 Min.).
+   -> H185 mit diesem Upload nicht belegbar. VORSCHLAG an AHS: bei "0 Angebote" für ein Ziel, das vorher/nachher Angebote hat, eine eigene Diag-Zeile (Schlüssel,
+      Stufe/Suffix, Namenssuche ja/nein, Antwort) auch ohne Entwicklermodus, damit der nächste Fall belegt ist.
+ - Erste Zeile 17:41:02 dur 291,83 s ("andere Arbeit: Preisprüfung", o=50,22, r=236,42) = Pause ohne Ziele 17:36–17:41, kein Fehler.
