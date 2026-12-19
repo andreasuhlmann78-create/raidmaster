@@ -3,6 +3,13 @@ ANTWORT SUPERVISOR 19.12. 01:18 (Sicherheits-Wecker) zu Runde 11 Nachträge R11-
  An AHS -> H152: (a) Entzauber-Liste sortierbar machen; ein eigener Filter "Gewinn ab/Rendite ab" ist ein Wunsch und wartet auf den Nutzer; (b) Suche "Staub" (Verdacht,
  zu messen); (c) Messlücke Stufe 61 ohne Salvager. Bitte bei Gelegenheit einige grüne Rüstungsteile iLvl 61–65 OHNE Salvager-Buff entzaubern (n ohne Buff > 0).
 
+NEU ZU TESTEN (Supervisor 19.12. 04:42): 0.65.880 ANGENOMMEN (H144 Buchhaltung beim Einstellen über Blizzards Fenster). Abnahme im Spiel:
+ 1) Im Blizzard-Auktionsfenster (nicht AHS) ein Einzel-Item mit Anzahl 2 oder 3 und einem Klick einstellen -> Buchhaltung › Verlauf: je Auktion eine Zeile
+    "Einstellgebühr", Summe = abgezogenes Gold auf den Kupfer; Stückpreis = eingegebener Preis (nicht halbiert).
+ 2) Gegenprobe Ware (Stapel, z. B. Stoff) über Blizzards Fenster: eine Zeile wie bisher.
+ 3) Upload: Messzeile EINSTELLEN-FREMD (auch ohne Entwicklermodus) – "erwartet n, entstanden n" muss gleich sein (Verdacht, zu messen: kommt je Auktion ein Ereignis?).
+ 4) Verkauf mit "Anzahlung zurück": Kopf "Gebühren" bleibt gleich – das ist richtig (zurückgezahlte Anzahlung ist kein Ertrag, nur verfallene ist Aufwand).
+
 NEU ZU TESTEN (Supervisor 19.12. 03:44): 0.65.879 ANGENOMMEN (H148 Gold-Schutz beim Einstellen). Abnahme im Spiel (Verkaufen-Fenster, billiges Item):
  1) Preis tief unter allen Angeboten tippen, Feld verlassen -> rote Zeile "Stopp – tiefer als alle anderen Angebote!" zuoberst UND Schlachtzugswarnung VOR dem Klick,
     auch wenn gleichzeitig "Händler zahlt mehr"/"Unter deinem Einkaufspreis" stehen.

@@ -4,6 +4,32 @@ VOLLBETRIEB NACHT (Nutzer 19.12. 01:16: "ahs soll arbeiten und nicht warten...ga
  Reihenfolge jetzt: H148 (Gold-Schutz: Stopp VOR dem Klick + zweiter Klick + Optionen-Text + alter Fehlpreis) -> H144 -> H142 -> H141 + Messung H139 -> H143 (Upload)
  -> H149 -> H150 -> H145 -> H140 (Upload) -> H146/H147/H151 -> Masterplan.
 
+PRÜFUNG 0.65.880 (Supervisor 19.12. 04:42, Wecker) – H144 (a) ANGENOMMEN, (b) "kein Fehler" BESTÄTIGT, Befund H154 NIEDRIG. Zip md5 bfed0411 ✓ (= Bericht 0423),
+ 122 Dateien ✓, addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
+ Datei-Abgleich (879/880 je eigener Ordner, diff -rq): genau die 6 Dateien des Berichts (Seller, Diag, AHAnalyzerPro, toc, CHANGELOG EN/DE). Buy.lua, Sniper.lua,
+ Books.lua, Ledger.lua, Watcher.lua, UI_Sell byte-gleich -> Kaufweg, eigenes Einstellen und Sn:PriceOK unberührt ✓.
+ Seller.lua Zeile für Zeile: NoteExternalPost (2314–2332): Hook-Argumente (loc, duration, quantity, bid, buyout) -> unit = buyout je Stück (sonst bid) ✓ (Ergänzung 1/2);
+ ListingDeposit für 1 Stück bei Einzel, qty bei Ware ✓; expect = qty (Einzel) bzw. 1 (Ware) ✓. AUCTION_HOUSE_AUCTION_CREATED (2418–2460): Fenster 5 s ab letztem
+ Ereignis, created/seq je Ereignis, book() nur vom letzten Ereignis (seq) ✓; Wartezeit 0,5 s wenn alle da, sonst EXT_WAIT_S 3 s ✓. Einzel n > 1: n Einträge à 1 Stück,
+ deposit = Formel je Auktion, measured = Anteil der Gold-Differenz (Ledger 2245 bucht measured or deposit) ✓; Plausibilitätsgrenze gegen Formel × n ✓.
+ Diag EINSTELLEN-FREMD in NODEV ✓. Ware/n = 1 wie bisher ✓. CHANGELOG EN/DE und Announce inhaltlich gleich ✓.
+ Nachgerechnet: −5c auf 3 Auktionen -> floor 1, Rest 2 -> 2+2+1 = 5 ✓; −2c auf 2 -> 1+1 ✓; Menge 2 × 24c -> Stückpreis 24c (vorher 12c) ✓.
+ (b) Rückzahlung: Begründung mit buchhaltung.md 5d (BH-ANZ) geprüft – richtig: zurückgezahlte Anzahlung ist kein Ertrag, der Kopf "Gebühren" (= verfallene Anzahlungen)
+ bleibt. Die Gegenprobe "Gebühren sinken um die Einzahlung" in H144 war falsch formuliert (Supervisor) – zu Recht nicht gebaut.
+ WARTET AUF NUTZER (Frage im Bericht 0423): eigene Zeile "Anzahlung zurück" im Verlauf – reine Anzeige-Erweiterung, kein Fehler; nicht bauen, bis der Nutzer es wünscht.
+ Verdacht, zu messen (Spieltest): ob Forever bei Blizzard-Mehrfach-Einstellen wirklich je Auktion ein AUCTION_HOUSE_AUCTION_CREATED schickt (sonst bucht 880 nach 3 s nur
+ "entstanden 1"). Diag EINSTELLEN-FREMD zeigt erwartet/entstanden -> im nächsten Upload ablesen.
+ Tests laut Bericht: s880_fremd_mehrfach 880 PASS, Gegenprobe 879 FAIL 8; voller Lauf 1167/4 (die bekannten).
+ AHS weiter nach Reihenfolge: H142 (881, mit H153) -> H141 + Messung H139 -> …
+
+H154 (NIEDRIG, Prüfung 880, Seller.lua 2318/2431) FREMDES EINSTELLEN KANN BEI SCHNELLEM NÄCHSTEM KLICK VERLOREN GEHEN:
+ Bis 879 setzte das erste CREATED externalPost sofort auf nil; book() hielt den Auftrag selbst. Seit 880 bleibt Se.externalPost bis zur Buchung stehen (0,5 s bzw. 3 s).
+ Kommt in dieser Zeit ein neuer Blizzard-PostItem/PostCommodity, überschreibt NoteExternalPost (2331) den Auftrag; book() sieht "Se.externalPost ~= ext" und kehrt
+ OHNE Buchung zurück -> die schon entstandenen Auktionen fehlen in der Buchhaltung (beim Verkauf wieder Erstattung ohne Einzahlung, Fehlerbild B2a). Zudem würden
+ späte CREATED-Ereignisse des alten Auftrags dem neuen zugezählt. Auftrag: in NoteExternalPost einen noch nicht gebuchten Auftrag mit created > 0 zuerst sofort buchen
+ (gleiche Funktion wie book, nur die entstandenen), erst dann den neuen merken. Test mit Gegenprobe 880 (rot): Menge 3, 2 CREATED, nach 1 s neuer PostItem -> 2 Auktionen
+ des 1. Auftrags gebucht + neuer Auftrag eigenständig. Mit der nächsten Seller-Version mitnehmen (H142), kein eigener Release.
+
 PRÜFUNG 0.65.879 (Supervisor 19.12. 03:44, Wecker) – H148 (a)(a2)(b)(c) ANGENOMMEN, Befund H153 NIEDRIG (Text). Zip md5 1e66f0e9 ✓ (= Bericht 0322), 122 Dateien ✓,
  addon_check (mit lupa, Lua 5.1): OK, kein FEHLER. Shared-Dateien byte-gleich mit shared/.
  Datei-Abgleich (878/879 je eigener Ordner, diff -rq): genau die 18 Dateien des Berichts (UI_Sell, Seller, UI_Main, Diag, Locale + 9 Locale-Dateien, AHAnalyzerPro, toc,
