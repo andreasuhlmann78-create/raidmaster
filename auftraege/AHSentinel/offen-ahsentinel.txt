@@ -48,6 +48,11 @@ H148 (MITTEL, R11-B3 + R11-8, Rückfall von P10/0.65.361) WARNUNG ZU TIEFER PREI
  (a) "Stopp – tiefer als alle anderen Angebote!" kam erst NACH dem Klick "Einstellen" (00:38:57, Preis 5c bei Günstigstem 1s98, Marktwert 40c, Einstand 32c) –
      P10 verlangt sie beim Verlassen des Preisfelds, VOR dem Klick (gebaut 0.65.361). Rückfall: Ursache belegen (seit welcher Version), wieder vor dem Klick zeigen,
      zusätzlich zu "Händler zahlt mehr" / "Unter deinem Einkaufspreis".
+ (a) HINWEIS SUPERVISOR 19.12. 02:30 (Code 878 gelesen, Verdacht, zu messen – nicht als Befund nehmen): Die P10-Wege sind da (UI_Sell 175 OnEditFocusLost ->
+     UpdateSummary 878–889 -> RaidWarn, wenn nicht getippt). Eine Warnung fällt dort still weg, wenn Se:V1BelowAll (Seller 1140) false liefert: IsPriceFresh(id)
+     false, handPrice nicht gesetzt (Zeile angeklickt statt getippt?) oder pr.lowestOther fehlt – und erst p:Post (933) ruft es nach frischer Prüfung erneut.
+     Ausserdem RaidWarn-Sperre je Item+Preis (1154). Im Upload WARNUNG-TIEF/AHS-POST um 00:38:5x nachsehen, welcher Fall es war; die rote Zeile im Fenster
+     (880) hängt an derselben Bedingung.
  (a2) NEU – ENTSCHEID DES NUTZERS 19.12. 00:51/00:52 ("Zweiter Klick nötig", ersetzt für diesen Fall 21.11. "nie bevormunden"): Liegt der Preis weit unter allen
      Angeboten (Bedingung der Stopp-Zeile), unter dem Händlerpreis oder unter dem eigenen Einstand, stellt der ERSTE Klick NICHT ein. Der Knopf wechselt sichtbar auf
      "Trotzdem einstellen (<Preis>)" mit dem Grund daneben; erst der ZWEITE Klick stellt ein. Ändert sich Preis, Item oder Menge, oder vergehen 10 s, gilt wieder der
