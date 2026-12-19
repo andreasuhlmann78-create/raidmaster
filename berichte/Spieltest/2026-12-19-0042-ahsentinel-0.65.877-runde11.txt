@@ -117,3 +117,17 @@ Ergebnis: iLvl-61-Teile gibt es; ohne Salvager-Buff lohnen sie zurzeit nicht (En
 Zusatzangabe). Hinweis: "n ohne Buff = 0 < 10" – für Stufe 61 gibt es keine Messung ohne Buff, Wert = Standardtabelle.
 Nebenbefund: Liste meldet "Liste unvollständig – der Server hat nicht alle Angebote geliefert ('Suchen' lädt neu)".
 Einstellungen danach zurückgesetzt (iLvl ab leer, Entzauber-Schnäppchen an).
+
+== Nachtrag R11-12: Entzauber-Tooltip gegen echte AH-Preise (Nutzer 01:06/01:09 "lvl 61 item und dessen materialien") – OK ==
+Tooltip Kriegsanführer-Schultern (iLvl 61, Platte, Preis 2g53), Zeilen "Materialien":
+  2–5 Illusionsstaub 75 % · Preis 17s60 | 2–3 Große ewige Essenz 20 % · 3g22 | 1 Großer glänzender Splitter 5 % · 2g07s45
+  Nachgerechnet: 0,75 x 3,5 x 17s60 = 46s20; 0,20 x 2,5 x 3g22 = 1g61; 0,05 x 1 x 2g07s45 = 10s37 -> 2g17s57 = Tooltip "Materialien 2g17s57".
+  Gebühren 10s88 = 5 % von 2g17s57 -> Wert 2g06s69 – stimmt.
+AH live 01:09–01:10 (Einkauf-Suche): Illusionsstaub 17s76 (100 % Markt, 11130 Stk), Große ewige Essenz 3g22s99 (101 %, 2867), Großer glänzender
+  Splitter 2g06s94 (112 %, 2457). Mit Live-Preisen: 46s62 + 1g61s50 + 10s35 = 2g18s47, −5 % = Wert 2g07s54 (Tooltip 2g06s69, Abweichung 85c = 0,4 %).
+  -> Tooltip-Preise = Marktwert (nicht exakt Live-Günstigstes), Abweichung klein.
+Mengen/Chancen = hinterlegte Classic-Tabelle für Rüstung iLvl 61–65 (Disenchant.lua Band [11]: a = 0,75/0,20/0,05; Mengen 2–5, 2–3, 1).
+  Eigene Messung ohne Buff für Stufe 61: n = 0 ("Standard (n ohne Buff = 0 < 10)") – ob die Tabelle in Forever stimmt, ist für diese Stufe
+  ungemessen (Verdacht, zu messen: echte Entzauberungen iLvl 61 ohne Salvager zählen).
+Nebenbefund NIEDRIG: Einkauf-Suche "Staub" fand nur "Sternenstaubband", nicht "Seltsamer Staub"/"Illusionsstaub" (voller Name findet sie).
+Filter danach zurückgesetzt (Suchfeld leer, Qualität Grün, Entzauber-Schnäppchen an).
