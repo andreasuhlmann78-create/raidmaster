@@ -66,6 +66,15 @@ AUFTRAG W4-FOREVER-MESSEN (an Homezugriff, Nutzer 17.12. 20:06) (MITTEL, Supervi
 
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
+AUFTRAG ARCHIV-SECRET1 (Supervisor 19.12. 11:16, Wunsch des Nutzers: Homezugriff bereitet alles vor, der Nutzer fügt NUR den Schlüssel ein) – wie ARCHIV-REPO1:
+ 1. Im eingebauten Browser github.com/andreasuhlmann78-create/goldsentinel-ahledger/settings/secrets/actions/new öffnen, Name ARCHIV_TOKEN eintragen.
+ 2. Schlüssel: Der Archiv-Schlüssel von heute Morgen ist auf GitHub nicht mehr sichtbar. Darum ein Formular für einen NEUEN fein eingeschränkten Schlüssel vorausfüllen
+    (Name goldsentinel-archiv-server, nur Repo goldsentinel-archiv, Contents: Read and write, Ablauf 365 Tage). "Confirm access", Erzeugen und Kopieren macht der Nutzer.
+    Nie die Datei archiv_config.json am PC öffnen oder lesen.
+ 3. Der Nutzer fügt den Schlüssel ins Feld "Secret" ein und speichert. Ab "Confirm access" bis zum Speichern: keine Bildschirmfotos, nichts auslesen.
+ 4. Beleg ohne Wert: Secrets-Liste zeigt "ARCHIV_TOKEN" (nur Name + Datum). Danach nach dem nächsten Stundenjob: Lauf "Archiv (stündlich)" grün, Zeile aus dem Protokoll
+    (Anzahl Dateien/Tagesdateien, ohne Inhalte). Bericht berichte/Homezugriff/<Zeit>-archiv-secret1.txt.
+
 AUFTRAG GEHIRN-ERSTLAUF (Supervisor 19.12. 11:12, HÖCHSTE – zusammen mit dem Forever-Nachprüfen nach 11:20): Stundenjob "AHledger" läuft ab ~11:16 mit neuem Pin 33044288.
  Aus dem Lauf-Protokoll (gh run view --log) wörtlich: Zeilen "Speicher vor dem Gehirn …" und "… nach dem Gehirn …", Gehirn-Ergebnis (Runden, Fälle, MdAPE), Exit/Ergebnis, Dauer.
  Dazu ob Forever-Preis angestossen wurde und lief. Bericht berichte/Homezugriff/<Zeit>-gehirn-erstlauf.txt. Nichts ändern.
