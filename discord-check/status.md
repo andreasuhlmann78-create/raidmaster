@@ -1,6 +1,6 @@
 # Discord-Prüfung
 
-Geprüft: 2026-12-19T15:24:20Z (Commit dd1809e), Server: Alpine Vanguard
+Geprüft: 2026-12-19T17:05:18Z (Commit cb216a4), Server: Alpine Vanguard
 
 **Ergebnis: ✅ alles im Discord**
 
@@ -19,7 +19,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 |---|---|---|---|---|
 | ✅ ok | addon-hilfe__ahanalyzerpro-hilfe-0.65.3.md | #addon-hilfe | 100 % | 26 Tage |
 | ✅ ok | ahsentinel__ahsentinel-0-vorstellung-1.8.md | #ahsentinel | 100 % | 40 Tage |
-| ✅ ok | ahsentinel__ahsentinel-0.65.895.md | #ahsentinel | 100 % | 36 Min. |
+| ✅ ok | ahsentinel__ahsentinel-0.65.898.md | #ahsentinel | 100 % | 36 Min. |
 | ✅ ok | ahsentinel__ahsentinel-hilfe-1.0.md | #ahsentinel | 100 % | 45 Tage |
 | ✅ ok | barrow-taktik__uebersicht-1.2.md | #barrow-taktik | 100 % | 9 Tage |
 | ✅ ok | buffsentinel__buffsentinel-0-vorstellung-12.md | #buffsentinel | 100 % | 45 Tage |
@@ -27,7 +27,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | guildsentinel__guildsentinel-0-vorstellung-19.md | #guildsentinel | 100 % | 37 Tage |
 | ✅ ok | guildsentinel__guildsentinel-0.9.67.md | #guildsentinel | 100 % | 11 Tage |
 | ✅ ok | hyjal-taktik__uebersicht-1.2.md | #hyjal-taktik | 100 % | 9 Tage |
-| ✅ ok | levelpilot__levelpilot-3.13.44.md | #levelpilot | 100 % | 30 Std. |
+| ✅ ok | levelpilot__levelpilot-3.13.44.md | #levelpilot | 100 % | 32 Std. |
 | ✅ ok | levelpilot__levelpilot-uebersicht-3.12.94.md | #levelpilot | 100 % | 31 Tage |
 | ✅ ok | lore__alpine-vanguard-vorstellung-1.0.md | #lore | 100 % | 48 Tage |
 | ✅ ok | mc-feuerresi__feuerresi-1.1.md | #mc-feuerresi | 100 % | 46 Tage |
@@ -36,7 +36,7 @@ Der Bot holt Änderungen etwa alle 30 Minuten. 'wartet' = Push ist jünger als 4
 | ✅ ok | professionsentinel__professionsentinel-0-vorstellung-1.27.md | #professionsentinel | 100 % | 36 Tage |
 | ✅ ok | professionsentinel__professionsentinel-0.9.110.md | #professionsentinel | 100 % | 2 Tage |
 | ✅ ok | raid-addon__raidmaster-3.0.54.md | #raid-addon | 100 % | 20 Tage |
-| ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 46 Tage |
+| ✅ ok | threatsentinel__threatsentinel-0-vorstellung-2.2.md | #threatsentinel | 100 % | 47 Tage |
 | ✅ ok | threatsentinel__threatsentinel-2.5.35.md | #threatsentinel | 100 % | 11 Tage |
 
 ## Bot-Funktionen (tut der Bot, was er soll?)
