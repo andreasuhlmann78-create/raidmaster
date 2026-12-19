@@ -80,7 +80,7 @@ try:                     # ARCHIV-UPLOADER1 (2.3.47): fehlt archiv.py/svfilter.p
 except Exception:  # noqa: BLE001
     archiv = None
 
-VERSION = "2.3.48"
+VERSION = "2.3.49"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400
@@ -165,6 +165,7 @@ def save_config(cfg: dict, keep_user_keys: bool = True):
                     cfg.pop(k, None)
     with open(CONFIG, "w", encoding="utf-8") as f:
         json.dump(cfg, f, indent=2, ensure_ascii=False)
+    daten.nur_ich(CONFIG)                                     # SICHER1: Schlüssel-Datei nur für das eigene Konto
 
 
 def addons_toggle(arg: str):
@@ -1395,6 +1396,10 @@ def main():
         except Exception as e:  # noqa: BLE001
             log(f"Abgleich: {e}")
         log("Abgleich läuft automatisch: nach dem Beenden von WoW hoch, neuer Stand vom anderen Rechner sofort.")
+    try:                                                       # SICHER1: vorhandene Schlüssel-Dateien nur für das eigene Konto (einmal beim Start)
+        daten.geheim_einschraenken(HERE, log)
+    except Exception:  # noqa: BLE001
+        pass
     deliverer = make_daten(reporter.st, path, syncer)
     try:
         archiver = make_archiv(path, syncer)

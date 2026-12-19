@@ -278,6 +278,7 @@ def save_config(here: str, repo: str, token: str):
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"repo": repo, "token": token}, f)
     os.replace(tmp, p)
+    daten.nur_ich(p)                                          # SICHER1: nur für das eigene Konto
 
 
 def einrichten(here: str, ask=input, ask_secret=None, log=print, api_cls=None) -> bool:

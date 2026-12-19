@@ -239,12 +239,52 @@ def load_config(here: str) -> dict | None:
     return read_config(here)[0]
 
 
+GEHEIM_DATEIEN = ("uploader_config.json", "daten_config.json", "sync_config.json", "archiv_config.json")
+
+
+def nur_ich(pfad: str, run=subprocess.run, system: str | None = None) -> bool:
+    """SICHER1 (Punkt 3): Datei mit Schlüssel nur für das eigene Benutzerkonto lesbar. Linux/Mac: chmod 600. Windows: icacls ohne geerbte Rechte, nur
+    der angemeldete Benutzer (Vollzugriff) – Aufruf als Liste, ohne Shell. True = eingeschränkt; False = nicht möglich (Datei bleibt, wie sie war)."""
+    if not os.path.isfile(pfad):
+        return False
+    system = system or os.name
+    try:
+        if system == "nt":
+            user = os.environ.get("USERNAME") or ""
+            if not user:
+                return False
+            dom = os.environ.get("USERDOMAIN") or ""
+            wer = f"{dom}\\{user}" if dom else user
+            r = run(["icacls", pfad, "/inheritance:r", "/grant:r", f"{wer}:(F)"], capture_output=True, timeout=15)
+            return getattr(r, "returncode", 1) == 0
+        os.chmod(pfad, 0o600)
+        return True
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return False
+
+
+def geheim_einschraenken(here: str, log=print, run=subprocess.run, system: str | None = None) -> int:
+    """Beim Start: alle vorhandenen Schlüssel-Dateien neben dem Uploader auf "nur ich". Rückgabe: Anzahl eingeschränkt. Eine Zeile, nie Inhalte."""
+    n, fehl = 0, []
+    for name in GEHEIM_DATEIEN:
+        p = os.path.join(here, name)
+        if os.path.isfile(p):
+            if nur_ich(p, run, system):
+                n += 1
+            else:
+                fehl.append(name)
+    if fehl:
+        log("Hinweis: Dateirechte nicht eingeschränkt für " + ", ".join(fehl) + " (bleiben wie bisher).")
+    return n
+
+
 def save_config(here: str, repo: str, token: str):
     path = os.path.join(here, DATEN_CONFIG)
     tmp = path + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump({"repo": repo, "token": token}, f, indent=2)
     os.replace(tmp, path)
+    nur_ich(path)                                             # SICHER1: nach jedem Schreiben (os.replace erbt die Rechte des Ordners)
 
 
 # ---------------------------------------------------------------------------
