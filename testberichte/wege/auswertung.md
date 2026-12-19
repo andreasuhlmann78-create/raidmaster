@@ -455,10 +455,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Silithus (1451)
 
-- Wegstücke 6, Knoten 74, zusammenhängende Teile 2
+- Wegstücke 7, Knoten 76, zusammenhängende Teile 2
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 65 Knoten, Bereich 53–82 / 19–37
-  - Teil 2: 9 Knoten, Bereich 49–52 / 37–40
+  - Teil 2: 11 Knoten, Bereich 49–52 / 37–40
 
 ## Winterspring (1452)
 
