@@ -1,4 +1,6 @@
 H183 (HOCH, RELEASE-RELEVANT, ENTSCHEID NUTZER 19.12. 16:47): "im Kauf sollte es keine %-Einschränkung geben ... dort sollten alle Items, auch die mit +1c Gewinn, drin erscheinen".
+ ERGÄNZUNG NUTZER 16:47 "oder eine Option ist an": Standard = keine %-Grenze; eine Grenze gilt NUR, wenn der Spieler die Option ausdrücklich einschaltet.
+    Die aus alten Einstellungen übernommene Stufe (z. B. 20 %) zählt NICHT als eingeschaltet -> beim Update auf "alles anzeigen" zurücksetzen (CHANGELOG nennen).
  -> Kaufen › Einkauf › Entzauber-Schnäppchen: zeigt JEDES Angebot mit Gewinn ≥ 1c (Lohnt bis = Wert), unabhängig von einer Rendite-Stufe. Die Übernahme der alten Spieler-Stufe
     (FREIGABE 10:17 Frage 2, bei diesem Nutzer 20 %) gilt für den Einkauf NICHT – zurücknehmen bzw. für den Einkauf ignorieren. Markt › Entzaubern behält seine Mindestrendite (20 %, DE30).
  Sniper-Max aus einem Einkauf-Treffer: ebenfalls Wert (≥ 1c Gewinn), damit Liste und Sniper gleich bleiben (H168 c). Test: Teil mit +1c Gewinn erscheint, mit 0c/−1c nicht; Gegenprobe 895.
