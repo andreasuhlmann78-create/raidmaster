@@ -8,6 +8,7 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
 ## 19.12.2026
+- 13:46 (über Spieltest) AHSentinel Sniper H176: Variante C bestätigt (Treffer-Halt ohne Drehen ~5 s nach eigener Suche, dann wieder suchen; kein 10-s-Stillstand) – umgesetzt in 0.65.891.
 - 13:09 (über Spieltest) AHSentinel Sniper höchste Priorität: "wir müssen den Sniper so fixen, dass er eine Waffe ist und beim Snipen ein gutes Gefühl gibt" – Such-Pause an das Drehen koppeln (H176, ersetzt H169 a; Bericht berichte/Spieltest/2026-12-19-1310-…).
 - 13:15 AHS prüft je Version nur, was verändert wurde (volle Suite nur vor CurseForge).
 - 11:53 Gehirn: Plan c bauen (rollende Prüfmenge + Mischung nur bei Sprung); SCHUTZ-M7-1 bleibt, bis belegt besser (PLAN-C1).
