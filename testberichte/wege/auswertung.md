@@ -371,7 +371,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Feralas (1444)
 
-- Wegstücke 238, Knoten 429, zusammenhängende Teile 14
+- Wegstücke 239, Knoten 429, zusammenhängende Teile 14
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 370 Knoten, Bereich 45–87 / 2–70
   - Teil 2: 15 Knoten, Bereich 78–81 / 34–36
@@ -425,16 +425,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Teufelswald (1448)
 
-- Wegstücke 52, Knoten 118, zusammenhängende Teile 12
+- Wegstücke 69, Knoten 217, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 45 Knoten, Bereich 47–51 / 82–93
-  - Teil 2: 14 Knoten, Bereich 38–40 / 48–54
-  - Teil 3: 13 Knoten, Bereich 54–57 / 83–87
-  - Teil 4: 11 Knoten, Bereich 38–38 / 51–56
-  - Teil 5: 7 Knoten, Bereich 55–56 / 91–93
-  - Teil 6: 5 Knoten, Bereich 34–35 / 52–54
-  - Teil 7: 5 Knoten, Bereich 65–66 / 0–2
-  - Teil 8: 5 Knoten, Bereich 34–35 / 48–50
+  - Teil 2: 41 Knoten, Bereich 54–58 / 15–28
+  - Teil 3: 30 Knoten, Bereich 40–42 / 42–57
+  - Teil 4: 14 Knoten, Bereich 38–40 / 48–54
+  - Teil 5: 13 Knoten, Bereich 54–57 / 83–87
+  - Teil 6: 13 Knoten, Bereich 49–52 / 30–34
+  - Teil 7: 11 Knoten, Bereich 38–38 / 51–56
+  - Teil 8: 10 Knoten, Bereich 56–57 / 6–12
 
 ## Un'Goro-Krater (1449)
 
