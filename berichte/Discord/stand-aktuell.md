@@ -1,11 +1,10 @@
 # Stand Discord-Sitzung
 
-## Stand 19.12.2026 08:28 · Bot 1.5.218 auf main (Forever Teil A + Verzug angenommen), 1.5.219 auf Prüfzweig pruefung/forever-ordner1 · Server 58 GB
+## Stand 19.12.2026 08:32 · Bot 1.5.219 auf main (FOREVER-ORDNER1 angenommen) · Server 58 GB
 
 ## Gerade in Arbeit
-- FOREVER-ORDNER1 (Entscheid Nutzer 19.12. 08:25 "Eigener Ordner", Auftrag 08:26) ist umgesetzt, zur Prüfung: 1.5.219 auf dem Prüfzweig (2c7ef5067).
-  Kennzahlen nach /var/lib/gs-forever (640, Übernahme der vorhandenen), Rückfall data/ + Meldung. Bericht 2026-12-19-0828-forever-ordner1.txt.
-  Ordner legt Homezugriff an (sudo, OK des Nutzers). Danach setzt der Supervisor die Variable FOREVER_DATEN und den Workflow.
+- FOREVER-ORDNER1 Bot-Teil: angenommen, auf main (1.5.219). Bis Homezugriff /var/lib/gs-forever anlegt: Rückfall data/ + 1 Meldung (erwartet).
+  Danach: Übernahme der Dateien + Entwarnung; Supervisor setzt FOREVER_DATEN + Workflow.
 - FOREVER-PREIS1 Teil A + Bedingung 9 + VERZUG1: angenommen, auf main (1.5.218). Schnittstelle A->B = Bot-Format; RaidMaster stellt B um.
 - FOREVER-STUENDLICH (1.5.214) läuft auf dem Server, VERSION 1.5.216 (Homezugriff 18.12. 22:07 UTC). Noch nicht angesehen:
   Protokoll "Forever-AH", Dateigrösse je Stand, Ordnergrösse. Befehle im Bericht 2026-12-18-2313 Punkt 4.
@@ -22,7 +21,7 @@
   (Zugang zum Server: kennt der Nutzer – nicht im Repo; Messungen am Server macht zurzeit "Homezugriff")
 - Wecker: Diese Sitzung hat KEINE eigenen Wecker/geplanten Aufgaben (Nutzung sparen). Nichts neu zu stellen. (Betreuung "Discord und Zenial"
   gehört zum Projekt Online-Präsenz, nicht hierher.)
-- Nächster Handgriff: Annahme FOREVER-ORDNER1 -> cherry-pick 2c7ef5067 auf main. Nach dem ersten Tag: du -sh forever_ah + Verzug-Tagesdatei ansehen lassen.
+- Nächster Handgriff: nach dem Anlegen des Ordners prüfen lassen (Homezugriff): Gruppe gsrunner, -rw-r-----, gsrunner liest eine Bot-Datei. Nach dem ersten Tag: du -sh forever_ah + Verzug-Tagesdatei ansehen lassen.
 
 ## Nächste Schritte (Reihenfolge)
 1. Bei jeder Nachricht des Nutzers: git pull --rebase, git log --oneline -5 -- auftraege/Discord/, offen-discord.txt lesen.
@@ -46,4 +45,4 @@
 - Öffentliches Repo: keine Spielernamen, Server-Adresse, Tokens; AHledger-Abmachungen nur "Nutzung geklärt".
 - Verboten: #mc-dkp leeren, "Server zurücksetzen", Rolle Mitglied automatisch, config.json/uploader_config.json/daten_config.json/token.txt
   lesen oder ändern, Passwörter tippen.
-- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (624 OK auf main, 627 auf dem Prüfzweig); Befehlsliste: tests/test_befehle_liste.py --schreiben.
+- Tests: cd RaidMasterBot && python3 -m unittest discover -s tests (626 OK + 1 übersprungen auf main); Befehlsliste: tests/test_befehle_liste.py --schreiben.
