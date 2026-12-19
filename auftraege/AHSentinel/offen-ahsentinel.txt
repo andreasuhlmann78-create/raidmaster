@@ -1,3 +1,11 @@
+H178 (HOCH, Spieltest Runde 16/17 0.65.891, Auswertung Supervisor 19.12. 14:10; Bericht berichte/Spieltest/2026-12-19-1402-… mit Nachträgen 14:08/14:09):
+ Gold stimmt auf den Kupfer (8 × 7s43; Ziel 18 Stück 1g33s59 = Chat). Such-Pause beim Drehen hält ✓. ABER Abnahme H176 C nicht erreicht: erste Raste nach Pause 4 von 6 "nicht bereit seit Suche".
+ a) R16-B1: Nach einem Kauf bringt die Suche NEUE Angebote (andere Kennung) -> Halt nur 3 s statt 5 s (HIT_HOLD_IDLE gilt nur für denselben Treffer). Auftrag: nach einer Dreh-Serie gilt der
+    Halt 5 s für JEDEN kaufbaren Treffer desselben Ziels, unabhängig von der Kennung (Entscheid 13:46 "keine Suche, wenn kaufbar ohne Drehen ~5 s").
+ b) Belegt (Prüfer, Hooks): nach jedem gewonnenen Kauf schickt der Client ~1 s später selbst eine Nachricht (nicht AHS, nicht Blizzards Fenster) -> Server erst nach ~1,1–1,3 s bereit (M6).
+    Auftrag: Countdown "bereit in ~x s" und Vorwert mit dem gemessenen M6 (Median) statt 0,66 s.
+ Abnahmeziel neu (Vorschlag Prüfer, übernommen): im 1,2-s-Takt 3 von 3; erste Raste nach Pause ≤ 1 von 6. Nur Geändertes testen (Entscheid 13:15).
+
 PRÜFUNG 0.65.889–0.65.891 (Supervisor 19.12. 13:53, auf Wunsch des Nutzers sofort, Diff 888 -> 891) – ANGENOMMEN (Code), kein HOCH-Befund.
  Geprüft: Sniper.lua (136 Zeilen): TURN_HOLD_S 1,2 (H176), HIT_HOLD_IDLE 5 (Variante C, Entscheid 13:46), Sn:HoldOthers/ThrottleNote/ReadyEvent/ReadyExpected (Vorwert 0,66 s,
  Median aus höchstens 20 eigenen Messungen), "Server bereit in ~x s". Kaufweg unverändert: alle Aufrufe Sn:PriceOK (1370, 4454, 4520, 5299) bleiben, nur ein Kommentar fiel weg.
