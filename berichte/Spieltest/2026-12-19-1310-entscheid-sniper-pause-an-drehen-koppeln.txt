@@ -23,3 +23,13 @@ ENTSCHEID (umsetzen):
  Messzeilen: je Kauf SENT/RESPONSE/READY (AUCTION_HOUSE_THROTTLED_MESSAGE_SENT/_RESPONSE_RECEIVED/_SYSTEM_READY) und je Suche "Grund des Starts" (Drehpause/Ende Halt).
  Abnahme im Spiel (externer Prüfer): Serien 0,65 s / 1 s / mit 2-s-Pause; Treffer bleibt kaufbar, Kopf "gesucht vor" springt nach der Drehpause auf 0, kein "veraltet",
  Gold auf den Kupfer.
+
+== Vorher-Messung 888 (externer Prüfer, 13:11–13:12, passiv, ohne Kauf, Sniper des Nutzers lief mit 2 Zielen, Treffer kaufbar)
+ Zeitstempel der Blizzard-Ereignisse (GetTimePreciseSec, Mess-Rahmen per /run, danach abgemeldet) für die EIGENEN Suchen des Snipers:
+  Suche 1: SENT 300,077 -> RESPONSE 300,171 (0,09 s) -> SYSTEM_READY 300,684  => Server gesperrt 0,61 s
+  Suche 2: SENT 310,237 -> RESPONSE 310,417 (0,18 s) -> SYSTEM_READY 310,961  => Server gesperrt 0,72 s
+  Abstand der beiden Suchen 10,16 s = HIT_WAIT_MAX 10 s (Stillstand bei wartendem Treffer belegt).
+ Zusammen mit dem Kauf (12:54: SENT -> RESPONSE 0,66 s, READY nach Folgeanfrage) gilt: JEDE Nachricht ans AH sperrt den Server ~0,6–0,7 s.
+ Folgerung für die Schwelle: Eine Suche nach der Drehpause kostet ~0,6–0,7 s Sperre; eine Raste in diesem Fenster geht verloren. Bei 1–1,5 s Drehpause bleibt das
+ Risiko klein (Spieler dreht danach meist erst nach > 0,7 s). Vorschlag: Suche nur starten, wenn seit der letzten Raste ≥ 1,2 s vergangen sind UND der Server bereit ist;
+ die Messung "Suche verdrängt Kauf" nach der Umsetzung im Spiel (Abnahme).
