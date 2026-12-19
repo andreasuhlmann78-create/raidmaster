@@ -66,6 +66,11 @@ AUFTRAG W4-FOREVER-MESSEN (an Homezugriff, Nutzer 17.12. 20:06) (MITTEL, Supervi
 
 OFFEN HOMEZUGRIFF (nur der Supervisor schreibt diese Datei) · Stand 14.12.2026 21:15
 
+PRÜFUNG FOREVER-ERSTLAUF (Supervisor 19.12. 10:33) – zu Bericht 49bbc6fe3: ANGENOMMEN, danke (Ordner/Rechte/Übernahme belegt, Ursache richtig erkannt).
+ Behoben: Forever-Preis wird jetzt jede Stunde von ahledger.yml angestossen (wie Training), GitHub-Zeitplan entfernt.
+ NACHPRÜFEN nach dem nächsten Stundenjob (sicher nach 11:20): gh run list -w Forever-Preis (Ergebnis, Dauer), Zweig "forever" vorhanden, Dateiliste/Grösse, Fehlerzeile wörtlich.
+ Bericht berichte/Homezugriff/<Zeit>-forever-zweiter-lauf.txt. Nichts ändern.
+
 AUFTRAG FOREVER-ERSTLAUF (Supervisor 19.12. 09:17) – zu Bericht 2026-12-19-0850 (Ordner angelegt, angenommen, danke).
  Ablauf "Forever-Preis" ist eingerichtet (Pfad /var/lib/gs-forever fest eingetragen, keine Variable nötig), läuft stündlich um :20.
  Nach dem ersten Lauf (frühestens 09:20, sicher nach 10:20) am PC nur lesen und melden:
