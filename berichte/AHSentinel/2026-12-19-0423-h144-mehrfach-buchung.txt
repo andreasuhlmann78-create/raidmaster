@@ -1,0 +1,28 @@
+AHSentinel 0.65.880 – H144 BUCHHALTUNG FREMDES MEHRFACH-EINSTELLEN (a) + RÜCKZAHLUNG EINZAHLUNG (b, kein Fehler) – umgesetzt, zur Prüfung
+Zeit 04:23 (Europe/Zurich, 2026-12-19). Auf 0.65.879 aufgebaut. Zip md5 bfed0411. 122 Dateien. addon_check OK. Nur announce/.
+Datei-Abgleich gegen 879: Seller.lua, Diag.lua (EINSTELLEN-FREMD in NODEV), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kaufweg und eigenes Einstellen unverändert.
+
+(a) URSACHE BELEGT (Upload 19.12. 00:56, Buchhaltung): 00:23:31 eine Zeile "deposit Item 7026 Menge 2, Auktionen 1, 1c" bei Gold −2c (G13). Code 879:
+ Seller NoteExternalPost (Blizzard PostItem, Menge 2) merkte EINEN Auftrag; das ERSTE AUCTION_HOUSE_AUCTION_CREATED setzte externalPost = nil und buchte nach 0,5 s
+ die ganze Menge mit der bis dahin abgezogenen Einzahlung (1c); das zweite Ereignis fand nichts mehr. Dazu (Supervisor 02:55, Blizzard-Code forever): buyout von
+ PostItem ist der Preis JE STÜCK – AHS teilte durch die Menge (Menge 2 × 24c -> 12c).
+ Behoben (Seller 2311–2326, 2420–2470): NoteExternalPost merkt Ware/Einzel, erwartete Auktionen (Einzel: Menge), Einzahlung je Auktion, Stückpreis = buyout.
+ Jedes CREATED zählt eine Auktion; gebucht wird einmal 0,5 s nach der letzten erwarteten Auktion bzw. EXT_WAIT_S = 3 s nach dem letzten Ereignis (Fehlschlag mitten
+ drin -> nur die entstandenen). Einzel: je Auktion ein AUCTION_POSTED (Menge 1), Einzahlung = gesamte Gold-Differenz ganzzahlig verteilt (Rest auf die ersten),
+ Summe auf den Kupfer; ohne Messung Formel je Auktion. Grund für Einzelzeilen: Books.DepositStatus (1102–1130) führt Einzahlungen je Eintrag, ein Ablauf (depx)
+ lässt genau EINEN Eintrag verfallen – eine Sammelzeile für 2 Auktionen hätte beim Ablauf einer Auktion beide Einzahlungen verfallen lassen. Ware: eine Auktion wie bisher.
+ Diag EINSTELLEN-FREMD (NODEV): erwartet/entstanden/Formel/abgezogen.
+(b) KEIN FEHLER – mit Zahlen: Upload 00:31:04 zwei Verkaufszeilen Item 2589 (19c und 1c), je refund = 1 -> die 2c "Anzahlung zurück" SIND gebucht (Ledger 244).
+ Der Kopf "Gebühren" der Buchhaltung ist Books:Summary s.fees = verfallene Anzahlungen (Books 1080–1082, Regel buchhaltung.md 5d BH-ANZ: Anzahlung beim Einstellen
+ hinterlegt = kein Aufwand, beim Verkauf zurück = kein Ertrag, nur VERFALLEN ist Aufwand). Eine zurückgezahlte Anzahlung ändert den Kopf daher richtigerweise nicht
+ (1g77s26 blieb). Ledger:Summary (alte Zahlen, 1749–1766) zieht refund von den Gebühren ab – dort ändert sie sich. Die verlangte Gegenprobe "Gebühren sinken um die
+ Einzahlung" widerspricht 5d -> nicht gebaut; Frage an den Supervisor, falls im Verlauf eine eigene Zeile "Anzahlung zurück" gewünscht ist.
+
+TESTS
+ s880_fremd_mehrfach (2 CREATED, 2. Gold nach 0,7 s: 2 Buchungen, 2 Auktionen, Summe 2c = Gold, Buchhaltung 2 Zeilen/2c; Fehlschlag 3 erwartet/2 entstanden -> 2;
+  3 Auktionen bei −5c -> 2+2+1; NoteExternalPost Menge 2 × 24c -> Stückpreis 24, 2 erwartet): 880 PASS (12 Sprachen 12/12), Gegenprobe 879 FAIL 8 (1 Zeile 1c, 12c).
+ Voller Lauf (UI_REAL): 1167 bestanden, 4 fehlgeschlagen = die bekannten (s274, s276_vs_bild, s806_wechsel_c, s808_alte_clients_b).
+H142 (a) VORAB BELEGT: AHS stellt Einzel-Items seit jeher 1 je Klick ein – schon "AH Analyzer Pro 5.9" (älteste Zip im Repo, download/AHAnalyzerPro-5.9.zip, Seller.lua
+ 417–419: postQty = 1, PostItem(loc, duration, 1, nil, unitPrice)), Code-Repo seit 0.65.329 unverändert. Keine bewusste Schutz-Änderung gefunden (entscheide.md, Aufträge,
+ Berichte). "Konnte es das früher" meint vermutlich Blizzards Fenster (Anzahl n, ein Klick) oder die Serie. -> (b) wird in 881 gebaut.
+ (c) "noch 14" bei Menge 11: left = Menge − 1 (Seller 1590) -> der Aufruf kam mit Menge 15; Upload hat nur die letzten 10 EINSTELLEN-Zeilen (00:48) -> Verdacht, zu messen.

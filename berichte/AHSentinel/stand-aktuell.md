@@ -1,6 +1,6 @@
-# Stand 19.12.2026 03:22 · Version 0.65.879 veröffentlicht (H148 zweiter Klick bei Fehlpreis; Discord) · CurseForge = 0.65.717
+# Stand 19.12.2026 04:23 · Version 0.65.880 veröffentlicht (H144 Buchung fremdes Mehrfach-Einstellen; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- 879 zur Prüfung (878 angenommen). 880 in Arbeit: H144 (a) Buchung fremdes Mehrfach-Einstellen (Test s880 auf 880 grün); (b) kein Fehler (Regel 5d). Dann H142.
+- 880 zur Prüfung (879 angenommen). 881 in Arbeit: H142 Mehrfach-Einstellen mit einem Klick + H153 Texte (Tests grün, voller Lauf folgt). Dann H141 + Messung H139.
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI speichern: WARTET AUF NUTZER.
   keine vergangenen Lücken, Sync-Bit immer gesetzt. API speichern WARTET AUF NUTZER.
 - DATEN-ARCHIV1: Freigabe 05:42 (Kappungen je Version: deLog, ledger, LOG_HARD; Kennung n). Ablage WARTET AUF NUTZER. W4-Plan zur Prüfung.
