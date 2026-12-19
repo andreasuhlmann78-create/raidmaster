@@ -131,9 +131,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2604, Knoten 1307, zusammenhängende Teile 18
+- Wegstücke 2611, Knoten 1312, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1264 Knoten, Bereich 25–86 / 21–78
+  - Teil 1: 1269 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
   - Teil 3: 7 Knoten, Bereich 58–59 / 81–83
   - Teil 4: 4 Knoten, Bereich 58–60 / 81–82
@@ -191,10 +191,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Westliche Pestländer (1422)
 
-- Wegstücke 32, Knoten 182, zusammenhängende Teile 5
+- Wegstücke 33, Knoten 190, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 142 Knoten, Bereich 40–70 / 44–60
-  - Teil 2: 24 Knoten, Bereich 28–37 / 56–60
+  - Teil 2: 32 Knoten, Bereich 28–37 / 56–60
   - Teil 3: 6 Knoten, Bereich 59–61 / 84–86
   - Teil 4: 5 Knoten, Bereich 62–63 / 84–84
   - Teil 5: 5 Knoten, Bereich 47–49 / 57–57
@@ -465,7 +465,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2605, Knoten 1048, zusammenhängende Teile 4
+- Wegstücke 2606, Knoten 1048, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1041 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -491,7 +491,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 3170× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 3211× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
