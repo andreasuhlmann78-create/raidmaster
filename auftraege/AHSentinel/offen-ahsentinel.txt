@@ -3,6 +3,9 @@ H163 (NIEDRIG, ENTSCHEID NUTZER 19.12. 08:54 – Frage 18.12. 08:42 (1)) RENDITE
  Schnäppchen (wirkt dort seit 877 nicht mehr) und kommt als Einstellung in die Optionen (Bereich Kaufen bzw. Entzaubern, gleiche Stufen ROI_STEPS 20/30/50/100, Tooltip:
  wirkt auf "Lohnt bis" in Markt, Tooltip, Flippen und Wächter). Standardwert 20 % (= kleinste Stufe, DEBuy 29). Eine schon gewählte Stufe des Spielers bleibt
  (Migration nur, wenn nichts gesetzt ist). Locales EN/DE. Test mit Gegenprobe 883: Knopf weg aus der Liste, Option da, Standard 20, gesetzte Stufe bleibt.
+ ACHTUNG (Supervisor, Code 883 DEBuy 46–52): Ohne eigene Wahl gilt heute max(MinRoi, DEMinGain je Gruppe bzw. DE_MIN_GAIN 30 %) – also faktisch 30 % (Entscheid DE30
+ 13.11. 22:57). Standard 20 % senkt "Lohnt bis" beim Entzaubern für alle Spieler ohne eigene Wahl von 30 auf 20 % (mehr Käufe mit kleinerer Marge). So vom Nutzer gewollt
+ (Entscheid 08:54 ersetzt für den Standard DE30); im CHANGELOG EN/DE klar sagen ("Standard-Rendite beim Entzaubern jetzt 20 %, änderbar in den Optionen").
  Frage 18.12. 08:42 (1) damit erledigt.
 
 PRÜFUNG 0.65.883 (Supervisor 19.12. 08:18, Sicherheits-Wecker) – H149 (a)(b) und H155 (a)(b)(c) im Code ANGENOMMEN; Abnahme H149 (a) im Spiel offen (H159). Befund H162 MITTEL.
