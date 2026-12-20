@@ -1,3 +1,11 @@
+H187 (HOCH, GOLD/WERT, ENTSCHEID NUTZER 20.12. 06:29: "AHS soll die Werte korrigieren, Messungen haben wir genug") – Bild 06:28, Azurblaue Seidenhose:
+ Großer gleißender Splitter Vorgabe 5 %, gemessen 0,0 % bei n = 30 -> fällt ganz weg (5 % × 67s76 = 3s39 je Entzauberung) -> Wert 19s09 statt ~22s45 (−15 %).
+ Ursache: 0 Treffer bei seltenem Ergebnis in 30 Messungen ist normal (0,95^30 ≈ 21 %). Auftrag: Werte korrigieren mit den vorhandenen Messungen (wir haben genug, z. B. "alle Stufen: 5173"):
+ seltene Ergebnisse (Splitter/Kristall) aus der GRÖSSEREN gemessenen Menge (gleiche Qualität und Splitter-Stufe über die Bänder zusammen) rechnen statt aus dem 30er-Band;
+ eine gemessene 0 aus kleinem n nie allein; Regel: Band-Anteil nur, wenn n × Vorgabe ≥ 5, sonst gepoolter Messwert. Tooltip zeigt die Quelle ("Splitter: gemessen über n = …").
+ Prüfen auch die 3c-Differenz Materialien (Anzeige 63,3 % × 1,26 × 5s88 + 36,7 % × 1,27 × 32s98 = 20s06, Tooltip 20s09 – Verdacht Rundung der Anzeige).
+ Test mit Gegenprobe: Band n = 30 mit 0 Splittern -> Wert enthält Splitter aus Pool; Pool n = 0 -> Vorgabe. Liste, Tooltip, Sniper-Max gleich (H168 c).
+
 PRÜFUNG 0.65.900–0.65.901 (Supervisor 19.12. 20:20, Sicherheits-Wecker, Diff 899 -> 900 -> 901) – Entscheid 19:24 (Signal auch in der Kaufserie) und Entscheid 19:47 "a"
  (Zeile "Suche pausiert" weg) im Code ANGENOMMEN; Hinweis H191 NIEDRIG. Keine RELEASE FREI (Entscheid 17:49 gilt weiter). H186-Trennung, H187, H188, H185, H189, H190 bleiben offen.
  Zip md5 642c1f32 (900) und e3976d05 (901) ✓ (= Berichte 1935/1952), je 122 Dateien ✓. addon_check 901 OK (kein FEHLER; Lua-Syntax hier nicht geprüft, lupa fehlt);

@@ -7,6 +7,9 @@ Wortlaut kurz, Wirkung und wo er umgesetzt wird (Auftrag/Kürzel). Spätere Änd
 Ältere Entscheide (vor 13.11. abends) stehen in wirtschaft-forever.md (Abschnitte "Entscheid des Nutzers …"),
 markt-strategie.md, buchhaltung.md, projekte.md und in den offen-*.txt; sie gelten weiter.
 
+## 20.12.2026
+- 06:29 AHSentinel H187: Entzauberwerte korrigieren – seltene Ergebnisse (Splitter) aus den vorhandenen Messungen über alle Bänder, keine 0 aus kleinem n ("Messungen haben wir genug").
+
 ## 19.12.2026
 - 17:49 AHSentinel H186: nur die Einkauf-Stufe ist 0 % ("alles anzeigen"); Verkaufen-Mindestpreis, Markt-Kaufgrenze und API behalten 20 %. 898 nicht heute auf CurseForge.
 - 16:47 AHSentinel Einkauf (Entzauber-Schnäppchen): keine %-Einschränkung – jedes Angebot mit ≥ 1c Gewinn erscheint, ausser der Spieler schaltet die Option ausdrücklich ein (übernommene alte Stufe zählt nicht); Markt › Entzaubern bleibt bei 20 % (H183).
