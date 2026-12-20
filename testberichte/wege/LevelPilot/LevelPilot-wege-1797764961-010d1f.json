@@ -1,0 +1,118 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71542",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1797764961-010d1f",
+ "kind": "wege",
+ "npc": [],
+ "time": 1797764961,
+ "version": "3.13.44",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 13,
+     "p": [
+      54.4,
+      68.1,
+      53.4,
+      69.2,
+      52.9,
+      68.1,
+      52.9,
+      66.5,
+      53.4,
+      65.5,
+      53.9,
+      63.9,
+      54.7,
+      63
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 12,
+     "p": [
+      52.6,
+      65.8,
+      52.2,
+      66.8,
+      51.7,
+      68,
+      51.1,
+      69.4,
+      51.9,
+      68,
+      52.5,
+      67,
+      52.6,
+      65.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke"
+     ],
+     "n": 53,
+     "p": [
+      52.6,
+      65.8,
+      53.6,
+      64.4,
+      54.1,
+      63.8,
+      54.9,
+      62.7,
+      54.1,
+      63.8,
+      53.6,
+      64.6,
+      52.6,
+      65.8
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
