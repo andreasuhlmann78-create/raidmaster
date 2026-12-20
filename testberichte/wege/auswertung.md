@@ -116,9 +116,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 804, Knoten 1073, zusammenhängende Teile 17
+- Wegstücke 805, Knoten 1085, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 943 Knoten, Bereich 3–61 / 7–93
+  - Teil 1: 955 Knoten, Bereich 3–61 / 7–93
   - Teil 2: 42 Knoten, Bereich 56–68 / 23–45
   - Teil 3: 23 Knoten, Bereich 58–62 / 49–55
   - Teil 4: 16 Knoten, Bereich 19–27 / 72–77
@@ -260,12 +260,13 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Brennende Steppe (1428)
 
-- Wegstücke 33, Knoten 143, zusammenhängende Teile 4
+- Wegstücke 35, Knoten 194, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 114 Knoten, Bereich 38–70 / 22–51
-  - Teil 2: 20 Knoten, Bereich 26–28 / 19–32
-  - Teil 3: 7 Knoten, Bereich 93–95 / 30–32
-  - Teil 4: 2 Knoten, Bereich 82–82 / 33–33
+  - Teil 1: 119 Knoten, Bereich 38–70 / 22–51
+  - Teil 2: 46 Knoten, Bereich 68–94 / 28–32
+  - Teil 3: 20 Knoten, Bereich 26–28 / 19–32
+  - Teil 4: 7 Knoten, Bereich 93–95 / 30–32
+  - Teil 5: 2 Knoten, Bereich 82–82 / 33–33
 
 ## Wald von Elwynn (1429)
 
@@ -474,7 +475,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2719, Knoten 1056, zusammenhängende Teile 4
+- Wegstücke 2720, Knoten 1056, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1049 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
