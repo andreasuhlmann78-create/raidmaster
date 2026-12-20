@@ -293,16 +293,16 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 290, Knoten 878, zusammenhängende Teile 9
+- Wegstücke 311, Knoten 924, zusammenhängende Teile 8
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 535 Knoten, Bereich 5–88 / 0–75
+  - Teil 1: 700 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
-  - Teil 3: 119 Knoten, Bereich 68–88 / 36–57
-  - Teil 4: 33 Knoten, Bereich 78–86 / 0–9
-  - Teil 5: 18 Knoten, Bereich 65–67 / 46–58
-  - Teil 6: 9 Knoten, Bereich 33–36 / 60–67
-  - Teil 7: 4 Knoten, Bereich 74–75 / 57–59
-  - Teil 8: 3 Knoten, Bereich 45–46 / 38–39
+  - Teil 3: 33 Knoten, Bereich 78–86 / 0–9
+  - Teil 4: 18 Knoten, Bereich 65–67 / 46–58
+  - Teil 5: 9 Knoten, Bereich 33–36 / 60–67
+  - Teil 6: 4 Knoten, Bereich 74–75 / 57–59
+  - Teil 7: 3 Knoten, Bereich 45–46 / 38–39
+  - Teil 8: 2 Knoten, Bereich 72–72 / 60–60
 
 ## Westfall (1436)
 
@@ -473,7 +473,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2702, Knoten 1049, zusammenhängende Teile 4
+- Wegstücke 2705, Knoten 1049, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1042 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -499,7 +499,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 4039× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 4112× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
