@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4248, Knoten 1571, zusammenhängende Teile 27
+- Wegstücke 4249, Knoten 1571, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1503 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -256,16 +256,20 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Sengende Schlucht (1427)
 
-- Wegstücke 2, Knoten 59, zusammenhängende Teile 1
+- Wegstücke 11, Knoten 83, zusammenhängende Teile 2
+- **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
+  - Teil 1: 59 Knoten, Bereich 31–35 / 29–87
+  - Teil 2: 24 Knoten, Bereich 25–29 / 73–87
 
 ## Brennende Steppe (1428)
 
-- Wegstücke 69, Knoten 197, zusammenhängende Teile 4
+- Wegstücke 71, Knoten 209, zusammenhängende Teile 5
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 122 Knoten, Bereich 38–70 / 22–51
   - Teil 2: 53 Knoten, Bereich 68–95 / 28–32
-  - Teil 3: 20 Knoten, Bereich 26–28 / 19–32
-  - Teil 4: 2 Knoten, Bereich 82–82 / 33–33
+  - Teil 3: 29 Knoten, Bereich 24–28 / 19–32
+  - Teil 4: 3 Knoten, Bereich 27–27 / 25–26
+  - Teil 5: 2 Knoten, Bereich 82–82 / 33–33
 
 ## Wald von Elwynn (1429)
 
@@ -288,7 +292,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 3161, Knoten 1176, zusammenhängende Teile 1
+- Wegstücke 3169, Knoten 1176, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 163× gelaufen
 - Gesperrte Wegstücke: 2
@@ -474,7 +478,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2746, Knoten 1067, zusammenhängende Teile 4
+- Wegstücke 2748, Knoten 1067, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1060 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
@@ -500,12 +504,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 - **Ausreisser:** Wegstück 12: Sprung 11.1 % von 51.7,76.7 nach 52.6,87.8
 - **Ausreisser:** Wegstück 14: Sprung 5.9 % von 52.0,68.2 nach 52.0,74.1
 - **Ausreisser:** Wegstück 15: Sprung 5.9 % von 52.0,68.2 nach 54.7,63.0
-- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 4166× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 52.2,64.5, aber 4221× gelaufen
 - Gesperrte Wegstücke: 1
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1263, Knoten 824, zusammenhängende Teile 7
+- Wegstücke 1282, Knoten 824, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 775 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
