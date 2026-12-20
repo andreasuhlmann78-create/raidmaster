@@ -1,6 +1,6 @@
 # Blizzard-Blueposts – Stand der Prüfung (für die geplante Aufgabe "Blizzard-Blueposts für GoldSentinel-Projekte prüfen")
 
-Geprüft bis: 19.12.2026 21:45 MEZ (20:45 UTC, Abendlauf). Kein neuer Blue-Post seit Kaivax "A Letter From the WoW Forever Team" (19.12. 01:26 UTC); Hotfix-Thread heisst weiter "December 18" (Stand Spiegel 18:38 UTC), kein #30. Nachgetragen (KEIN Blue): AH-Ausfall NA 18.12. abends, ohne Blizzard-Erklärung. Kein Entwurf.
+Geprüft bis: 20.12.2026 07:50 MEZ (06:50 UTC, Morgenlauf). Kein neuer Blue-Post seit Kaivax "A Letter From the WoW Forever Team" (19.12. 01:26 UTC); Hotfix-Thread US heisst weiter "December 18", letzter Post #29 (19.12. 01:17 UTC, direkt gelesen), EU #28. Trackers (classicwowforever, theforeverera, foreverdb, wowforeverinfo) zeigen nichts vom 19./20.12. Kein Termin 1.60.2 live, keine Wartung. Kein Entwurf.
 
 
 ## Schon bearbeitet
