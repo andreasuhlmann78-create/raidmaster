@@ -131,7 +131,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2700, Knoten 1316, zusammenhängende Teile 18
+- Wegstücke 2706, Knoten 1316, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1273 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
@@ -286,23 +286,22 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2913, Knoten 1162, zusammenhängende Teile 1
+- Wegstücke 2978, Knoten 1171, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
-- **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 150× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 159× gelaufen
 - Gesperrte Wegstücke: 2
 
 ## Sümpfe des Elends (1435)
 
-- Wegstücke 312, Knoten 931, zusammenhängende Teile 8
+- Wegstücke 333, Knoten 931, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 707 Knoten, Bereich 5–88 / 0–75
+  - Teil 1: 725 Knoten, Bereich 5–88 / 0–75
   - Teil 2: 155 Knoten, Bereich 25–66 / 17–40
   - Teil 3: 33 Knoten, Bereich 78–86 / 0–9
-  - Teil 4: 18 Knoten, Bereich 65–67 / 46–58
-  - Teil 5: 9 Knoten, Bereich 33–36 / 60–67
-  - Teil 6: 4 Knoten, Bereich 74–75 / 57–59
-  - Teil 7: 3 Knoten, Bereich 45–46 / 38–39
-  - Teil 8: 2 Knoten, Bereich 72–72 / 60–60
+  - Teil 4: 9 Knoten, Bereich 33–36 / 60–67
+  - Teil 5: 4 Knoten, Bereich 74–75 / 57–59
+  - Teil 6: 3 Knoten, Bereich 45–46 / 38–39
+  - Teil 7: 2 Knoten, Bereich 72–72 / 60–60
 
 ## Westfall (1436)
 
@@ -373,7 +372,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Feralas (1444)
 
-- Wegstücke 319, Knoten 454, zusammenhängende Teile 16
+- Wegstücke 324, Knoten 456, zusammenhängende Teile 16
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 390 Knoten, Bereich 45–87 / 2–70
   - Teil 2: 15 Knoten, Bereich 78–81 / 34–36
@@ -504,7 +503,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Thunder Bluff (1456)
 
-- Wegstücke 1261, Knoten 824, zusammenhängende Teile 7
+- Wegstücke 1262, Knoten 824, zusammenhängende Teile 7
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 775 Knoten, Bereich 23–78 / 12–87
   - Teil 2: 29 Knoten, Bereich 11–21 / 17–35
@@ -536,9 +535,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3594, Knoten 1333, zusammenhängende Teile 3
+- Wegstücke 3604, Knoten 1334, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1331 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1332 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4
@@ -564,9 +563,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Flusslande (2548)
 
-- Wegstücke 4595, Knoten 2749, zusammenhängende Teile 10
+- Wegstücke 4624, Knoten 2750, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 2699 Knoten, Bereich 16–88 / 15–97
+  - Teil 1: 2700 Knoten, Bereich 16–88 / 15–97
   - Teil 2: 18 Knoten, Bereich 88–89 / 26–32
   - Teil 3: 7 Knoten, Bereich 90–91 / 27–30
   - Teil 4: 6 Knoten, Bereich 58–58 / 32–33
@@ -1577,3 +1576,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 10260 | 1428 | 65.9,21.9 -> 65.9,22.0 | 0.1 % | klein |
 | 16014 | 1446 | 52.5,27.2 -> 52.5,27.3 | 0.1 % | klein |
 | 248196 | 1413 | kein Ort im Datenpaket -> 49.9,29.5 | - | fehlt im Datenpaket |
+| 6491 | 1435 | kein Ort im Datenpaket -> 50.3,62.1 | - | fehlt im Datenpaket |
+| 11188 | 1452 | 60.8,37.8 -> 60.8,37.8 | 0.0 % | klein |
+| 256222 | 2482 | kein Ort im Datenpaket -> 73.3,81.7 | - | fehlt im Datenpaket |
+| 266802 | 2482 | kein Ort im Datenpaket -> 80.1,70.7 | - | fehlt im Datenpaket |
