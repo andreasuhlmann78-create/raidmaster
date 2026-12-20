@@ -4,10 +4,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Durotar (1411)
 
-- Wegstücke 1758, Knoten 1186, zusammenhängende Teile 10
+- Wegstücke 1765, Knoten 1187, zusammenhängende Teile 10
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1082 Knoten, Bereich 35–67 / 8–84
-  - Teil 2: 64 Knoten, Bereich 46–59 / 84–98
+  - Teil 2: 65 Knoten, Bereich 46–60 / 84–99
   - Teil 3: 14 Knoten, Bereich 44–46 / 57–60
   - Teil 4: 8 Knoten, Bereich 34–37 / 42–44
   - Teil 5: 5 Knoten, Bereich 46–48 / 44–44
@@ -58,7 +58,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Das Brachland (1413)
 
-- Wegstücke 4225, Knoten 1571, zusammenhängende Teile 27
+- Wegstücke 4235, Knoten 1571, zusammenhängende Teile 27
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1503 Knoten, Bereich 34–69 / 3–95
   - Teil 2: 12 Knoten, Bereich 52–54 / 52–54
@@ -116,9 +116,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Ödland (1418)
 
-- Wegstücke 796, Knoten 1068, zusammenhängende Teile 17
+- Wegstücke 804, Knoten 1073, zusammenhängende Teile 17
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 938 Knoten, Bereich 3–61 / 7–93
+  - Teil 1: 943 Knoten, Bereich 3–61 / 7–93
   - Teil 2: 42 Knoten, Bereich 56–68 / 23–45
   - Teil 3: 23 Knoten, Bereich 58–62 / 49–55
   - Teil 4: 16 Knoten, Bereich 19–27 / 72–77
@@ -260,10 +260,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Brennende Steppe (1428)
 
-- Wegstücke 2, Knoten 91, zusammenhängende Teile 2
+- Wegstücke 33, Knoten 143, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 71 Knoten, Bereich 38–66 / 22–51
+  - Teil 1: 114 Knoten, Bereich 38–70 / 22–51
   - Teil 2: 20 Knoten, Bereich 26–28 / 19–32
+  - Teil 3: 7 Knoten, Bereich 93–95 / 30–32
+  - Teil 4: 2 Knoten, Bereich 82–82 / 33–33
 
 ## Wald von Elwynn (1429)
 
@@ -286,7 +288,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 3071, Knoten 1176, zusammenhängende Teile 1
+- Wegstücke 3082, Knoten 1176, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
 - **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 163× gelaufen
 - Gesperrte Wegstücke: 2
@@ -472,9 +474,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Orgrimmar (1454)
 
-- Wegstücke 2706, Knoten 1049, zusammenhängende Teile 4
+- Wegstücke 2719, Knoten 1056, zusammenhängende Teile 4
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1042 Knoten, Bereich 22–82 / 19–95
+  - Teil 1: 1049 Knoten, Bereich 22–82 / 19–95
   - Teil 2: 3 Knoten, Bereich 38–40 / 28–30
   - Teil 3: 2 Knoten, Bereich 42–44 / 30–30
   - Teil 4: 2 Knoten, Bereich 80–80 / 31–31
@@ -535,9 +537,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Undercity (1458)
 
-- Wegstücke 3604, Knoten 1334, zusammenhängende Teile 3
+- Wegstücke 3605, Knoten 1348, zusammenhängende Teile 3
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
-  - Teil 1: 1332 Knoten, Bereich 44–86 / 0–98
+  - Teil 1: 1346 Knoten, Bereich 44–86 / 0–98
   - Teil 2: 1 Knoten, Bereich 59–59 / 25–25
   - Teil 3: 1 Knoten, Bereich 76–76 / 32–32
 - **Ausreisser:** Wegstück 1: Sprung 10.6 % von 46.4,72.8 nach 52.8,64.4
@@ -1587,3 +1589,12 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 2497 | 1434 | 32.2,27.7 -> 32.2,27.7 | 0.0 % | klein |
 | 2519 | 1434 | 32.3,27.7 -> 32.3,27.7 | 0.0 % | klein |
 | 269166 | 1434 | kein Ort im Datenpaket -> 32.8,28.4 | - | fehlt im Datenpaket |
+| 737 | 1434 | 27.0,77.1 -> 27.0,77.2 | 0.1 % | klein |
+| 773 | 1434 | 27.0,77.2 -> 27.0,77.2 | 0.0 % | klein |
+| 2490 | 1434 | 28.1,76.2 -> 28.1,76.2 | 0.0 % | klein |
+| 2496 | 1434 | 27.2,76.9 -> 27.2,76.9 | 0.0 % | klein |
+| 2498 | 1434 | 27.1,77.2 -> 27.1,77.3 | 0.1 % | klein |
+| 2500 | 1434 | 26.7,73.6 -> 26.7,73.6 | 0.0 % | klein |
+| 2501 | 1434 | 27.8,77.1 -> 27.8,77.1 | 0.0 % | klein |
+| 2858 | 1434 | 26.9,77.1 -> 26.9,77.1 | 0.0 % | klein |
+| 4631 | 1434 | 26.4,73.6 -> 26.3,73.5 | 0.1 % | klein |
