@@ -17184,3 +17184,18 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       Neue Fälle kamen in Journal UND Kern an (herb:1 +12, herb:5 +8, herb:3 +2, herb:2/herb:4/misc:3 je +1); misc:2 Kern 8 -> 7 bei gleichem Journal 12.
     Beobachtung (Verdacht, zu messen): Teil kern, Weg gilde – sell-Zellen weiter mit weniger Fällen (sell:g:consum 191 -> 184, sell:consum:1 66 -> 58);
       bewertet n gilde JD5SLR5 1 807 183 -> 1 746 170, M6UO3AL 1 678 532 -> 1 551 607. Alle Zellen bleiben n >= 30.
+
+>>> KERN-ABGLEICH 20.12.2026 – BEFUND (GRÖSSER als 19.12.): Zellen, die nicht aufgehen 17 / 0 / 7 (JD5SLR5, NVITMSE, M6UO3AL; gestern 17 / 0 / 6).
+    Nur Befund, keine Lösung. Einzelheiten: testberichte/markt/kern/2026-12-20.md (Abschnitt "Harte Prüfung seit Kern-Start").
+    MININT-M6UO3AL (neuer Stand tage/19.12. = aktuell) – Journal Fälle/verkauft -> Kern Fälle/verkauft, gestern in Klammern:
+      consum:1 15/9 -> 11/5 (15/9 -> 12/6) · misc:4 7/2 -> 6/2 (7/2 -> 7/2, gestern "geht auf") · consum:5 3/3 -> 2/2 · gear3:3 1/1 -> 0/0 ·
+      misc:1 27/12 -> 25/10 · misc:5 29/15 -> 23/10 · gear2:1 1/1 -> 0/0 (diese fünf unverändert).
+      Journal dieser Zellen gleich wie gestern, der Kern hat wieder 2 Fälle WENIGER (consum:1 -1, misc:4 -1); Kern-Summe aller Zellen 187 -> 189
+      (neue Fälle cloth:3 +3, misc:3 +1 kamen an). Verdacht, zu messen (wie 19.12.): Der Kern verliert Fälle, die er schon hatte.
+    DESKTOP-JD5SLR5 (neuer Stand tage/19.12.): dieselben 17 Zellen "FEHLT IM KERN", 259 Journal-Fälle, 196 im Kern (63 fehlen, gestern 63).
+      Neue Fälle kamen in Journal UND Kern an (herb:1 +13, herb:2/herb:3 +1/+2, cloth:3 +2, misc:4 +1).
+    DESKTOP-NVITMSE: 0 Zellen, die nicht aufgehen; "Kern hält ältere Fälle" 34 (gestern 31).
+    Kaufen Kern gegen Tabelle (M6UO3AL): Stufe bis 0.8 Kern 24 Käufe -4.1 % gegen Tabelle 1295 / +54.2 % (-58.3 Pkt.) – Kern zählt nur 30 Tage
+      des eigenen Rechners, Tabelle alle Rechner; nur zur Kenntnis.
+    Hinweis: Die Markt-Tabelle ist heute zum ersten Mal seit 16.11. neu committet – keine Fallzahl liegt mehr unter der Repo-Fassung 16.11.
+      (Entzaubern 2:4:a 1279 -> 1302), Fallzahl-Regel (Entscheid 25.11. 06:31) damit erfüllt. Bericht berichte/Pruef-Sitzung/2026-12-20-0547-markt-tabellen.txt.
