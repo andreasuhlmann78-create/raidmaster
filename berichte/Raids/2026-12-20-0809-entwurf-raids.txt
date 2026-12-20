@@ -1,0 +1,54 @@
+ENTWURF – WARTET AUF PRÜFUNG DURCH DEN SUPERVISOR (Projekt Addonprüfer)
+Geplante Aufgabe "Raids und Taktiken für WoW Forever" – Lauf 20.12.2026 (Start 07:54 MEZ)
+Nichts veröffentlicht: keine Änderung an announce/, RaidMasterBot/forever_raids.json, RaidMasterBot/raid_materials.json.
+Geändert: research/forever_taktiken.md (erlaubt). RaidData.lua nicht angefasst.
+Noch offen beim Supervisor (frühere Läufe, nichts davon in announce/): siehe Entwürfe 16.12.–19.12.
+
+LAGE (selbst gelesen):
+- Keine neuen Hotfixes nach dem 18.12. (Blizzard-Sammelartikel 24315281 oben weiter "December 18, 2026").
+- Keine neue offizielle Raid-Ankündigung. Der Suchtreffer Icy Veins "reveals 2 new raids" ist der alte Artikel vom
+  13.09.2026 (Barrow/Hyjal), nichts Neues.
+- Method: Guides Ravus and Darlissa (ohne Autor/Datum) und Sonya Darkhallow (Celz, Stand 18.12.) jetzt abrufbar.
+  Method-Übersicht: The Wild King und Umbrinoth weiter OHNE Guide. Icy Veins für beide Barrow-Bosse weiter nur
+  Fähigkeiten ("Strategy: Coming soon", Stand 12.12.). Warcraft Tavern Barrow weiter nur 5 Guides.
+
+A – NEUE RAIDS: keine. Piraten-Raid (10) weiter ohne Name/Datum.
+
+B – TAKTIKEN (Entwürfe):
+1) barrow-taktik__ravus-and-darlissa-1.0.entwurf.md – 2 Bosse mit gemeinsamem Leben (Icy Veins "Eternal Bondage"),
+   MT/OT1 an entgegengesetzten Enden (Love Crazed bei Nähe), Ravish auf beide Tanks, Passion Nova 30 m um jeden Boss,
+   Out With a Bang 2 Ziele/~6 Sek./15 m + Pfütze an den Rand, Primal Attraction: entferntester Nicht-Tank läuft zum
+   Boss, befreien durch Schaden auf 50 %, ~40 Sek. (nur Method). Abschwächung 16.12. eingearbeitet.
+   Abgleich Method <-> Icy Veins: Primal Attraction und geteiltes Leben stimmen überein. Unbestätigt markiert:
+   Icy Veins "Ravus Reverer/Darlissa Devotee – Raserei bei 7 Subjects" (Method erwähnt das nicht), Abstand für
+   Love Crazed, 40-Sek.-Takt. Aufstellung 2/2/6 bei Method ohne Beschriftung (als Tank/Heiler/Schaden gelesen).
+2) barrow-taktik__sonya-darkhallow-1.0.entwurf.md – Endboss: Zwischenphasen bei 75/50/25 % (22 Sek.; Umhüllende
+   Schatten, Falle der Nacht 6 Sek. Wurzeln, Schattensperrfeuer 3× mit bleibenden Pfützen), Forceful Kick + Shadow
+   Strike (-95 % Rüstung, -25 % Tempo, 14 Sek. -> Tankwechsel), Blinzeln + Messerfächer, Rabenmal (P2 1, P3 2 Statuen),
+   Phase 4 Avatar of Vengeance (Sonya 5 Sek. betäubt, -99 % Schaden solange Avatar lebt), Schattensphären.
+   Abschwächung 16.12. und Hotfix 18.12. (Seat of the Raven, Cache) eingearbeitet.
+   Abgleich: Fan of Knives, Enveloping Shadows, Shadow Barrage (Icy Veins) und Avatar of Vengeance (Blizzard-Hotfix)
+   bestätigen die Method-Fähigkeiten. Unbestätigt: Dauer Rabenmal, Zielwahl Schattensphären (laut Method
+   uneinheitlich), ob Blizzards "Deepening Shadows" = "Enveloping Shadows", kein Berserker-Timer bekannt.
+   Blöcke: grösster 1200 (Ravus) bzw. 1071 (Sonya) Zeichen (< 1900).
+   Damit hat jeder der 8 regulären Barrow-Bosse einen Entwurf. Nicht entworfen: Umbrinoth, The Wild King (kein Guide).
+
+C – MATERIALIEN/REZEPTE: nichts Neues für raid_materials.json (kein Handwerksmaterial bestätigt).
+
+D – RESISTENZ-KANÄLE: keine. Ravus/Darlissa und Sonya machen viel Schattenschaden, aber keine Quelle empfiehlt
+   Schattenresistenz.
+
+E – TAKTIK-ZAHLEN (research/raidmaster-taktikzahlen.md): keine Zeile "offen" (alle 25 seit 13.12. bearbeitet). Nichts zu tun.
+
+Wochenprüfung: ony nächste 25.12., mc nächste 24.12. – heute nicht fällig.
+
+Quellen:
+- https://www.method.gg/wow-forever/raids
+- https://www.method.gg/wow-forever/raids/the-barrow-deeps/ravus-and-darlissa
+- https://www.method.gg/wow-forever/raids/the-barrow-deeps/sonya-darkhallow
+- https://www.icy-veins.com/wow-forever/ravus-and-darlissa-boss-guide
+- https://www.icy-veins.com/wow-forever/sonya-darkhallow-boss-guide
+- https://warcraft.wiki.gg/wiki/Sonya_Darkhallow
+- https://worldofwarcraft.blizzard.com/en-us/news/24315281
+- https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-18-2026/2403040/29
+- https://www.warcrafttavern.com/forever/guides/barrow-deeps/
