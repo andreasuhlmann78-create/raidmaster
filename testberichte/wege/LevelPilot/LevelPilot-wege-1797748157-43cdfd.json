@@ -1,0 +1,139 @@
+{
+ "addon": "LevelPilot",
+ "blocked": [],
+ "env": {
+  "build": "71542",
+  "class": "PRIEST",
+  "client": "1.60.1",
+  "flavor": "forever",
+  "gsgame": 3,
+  "interface": 16001,
+  "level": 10,
+  "locale": "deDE",
+  "project": 18,
+  "status": "Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja"
+ },
+ "f": 1,
+ "fest": [],
+ "id": "LevelPilot-wege-1797748157-43cdfd",
+ "kind": "wege",
+ "npc": [],
+ "time": 1797748157,
+ "version": "3.13.44",
+ "zones": [
+  {
+   "edges": [
+    {
+     "lv": [
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet",
+      "1413|o|Ratchet"
+     ],
+     "n": 5,
+     "p": [
+      63.1,
+      37.1,
+      63,
+      37.2,
+      62.9,
+      37.3,
+      62.8,
+      37.5,
+      62.8,
+      37.7,
+      62.7,
+      37.9,
+      62.5,
+      38.1,
+      62.5,
+      38.2,
+      62.4,
+      38.4,
+      62.3,
+      38.4,
+      62.2,
+      38.7,
+      62.1,
+      38.7,
+      62.1,
+      38.9
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1413,
+   "name": "Das Brachland"
+  },
+  {
+   "edges": [
+    {
+     "lv": [
+      "1454|d|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 52,
+     "p": [
+      54.4,
+      68.1,
+      53.4,
+      68.7,
+      53,
+      66.9,
+      53.4,
+      65.5,
+      54,
+      64.5,
+      54.7,
+      63,
+      54.1,
+      63.8
+     ],
+     "src": "selbst"
+    },
+    {
+     "lv": [
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|o|Das Tal der Stärke",
+      "1454|d|Das Tal der Stärke"
+     ],
+     "n": 22,
+     "p": [
+      50.9,
+      69.7,
+      51.3,
+      69,
+      52,
+      67.9,
+      52.8,
+      66.3,
+      53.4,
+      64.9,
+      53.9,
+      63.9
+     ],
+     "src": "selbst"
+    }
+   ],
+   "map": 1454,
+   "name": "Orgrimmar"
+  }
+ ]
+}
