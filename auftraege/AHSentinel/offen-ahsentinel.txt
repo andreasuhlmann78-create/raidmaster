@@ -1,3 +1,22 @@
+PRÜFUNG 0.65.902 (Supervisor 20.12. 08:14, Sicherheits-Wecker, Diff 901 -> 902) – H192 (Splitter-Wert) im Code ANGENOMMEN; Hinweis H193 NIEDRIG (Leistung, Verdacht, zu messen).
+ Keine RELEASE FREI (Entscheid 17:49 gilt weiter). H186-Trennung, H187, H188, H185, H189, H190, H191 bleiben offen.
+ Zip md5 0acf335e ✓ (= Bericht 0739), 122 Dateien ✓, addon_check OK (kein FEHLER). Lua-Syntax hier mit Lua 5.5 geprüft: nur Forecast.lua Z. 282 (Zuweisung an
+ Schleifenvariable – in 5.5 verboten, in WoW-Lua 5.1 erlaubt; Datei unverändert seit 901) -> kein Befund. Datei-Abgleich (diff -rq, je eigener Ordner): genau Disenchant,
+ Tooltip, Locale.lua + 9 Sprachdateien (je 3 neue Texte), AHAnalyzerPro (nur Version), toc, CHANGELOG EN/DE ✓. Sniper/Buy/Seller/Books/Watcher/MarketCore/DEBuy
+ byte-gleich zu 901 ✓; Sn:PriceOK unverändert (Kaufweg unberührt; nur der Wert, der Sniper-Max speist, wird wie beauftragt berichtigt).
+ Zeile für Zeile Disenchant.lua: D:RarePool zählt nur Gruppen gleicher Qualität, deren Tabelle das Material enthält (gleiche Splitter-Stufe), Quelle TT:OwnDEStats (ohne Buff, K1) ✓;
+  Faktor = Treffer / Σ n × Vorgabe, Anteil = Vorgabe × Faktor, Ø = Summe / Treffer ✓; D:RareShare: erwartet < 5 -> Gewicht w = erwartet/5, Pool leer -> Vorgabe ✓;
+  Regel greift nur bei Vorgabe ≤ 10 % und n_Band × Vorgabe < 5 ✓; D:RareFix in BandYield (n ≥ 30) und BlendYield (1–29) -> DealValue/Liste/Lohnt bis/Sniper-Max eine Kette ✓.
+  Eine gemessene 0 aus kleinem n allein: nie mehr (Pool, sonst gewichtet zur Vorgabe) ✓. Pool mit ≥ 5 erwarteten und 0 Treffern -> Anteil 0 (Wahrscheinlichkeit ~0,7 %, gewollt).
+ Tooltip.lua: Ø-Spalte zeigt im Band-Fall die gepoolten Zahlen, im Mischfall die von BlendYield (gleiche n) ✓; Quellen-Zeile in 3 Fassungen, pcall-geschützt ✓.
+ Nachgerechnet Bild 06:28: 230 × 5 % = 11,5 erwartet, 10 Treffer -> 0,8696 × 5 % = 4,348 % × 67s76 = 2s95; 20s09 + 2s95 = 23s04 brutto, × 0,95 = 21s89 ✓.
+  Nur eigenes Band (e = 1,5, w = 0,3, 0 Treffer): 5 % × 0,7 = 3,5 % ✓. 3c-Differenz: 24/30 × 588 = 470,4 + 14/30 × 3298 = 1539,1 = 2009 (Tooltip 20s09);
+  Anzeige 0,633 × 1,26 × 588 + 0,367 × 1,27 × 3298 = 2006 -> nur Rundung der Anzeige ✓ (Verdacht widerlegt). Tests laut Bericht (s902 + Gegenprobe 901) – hier nicht ausgeführt.
+ CHANGELOG 902 EN/DE klar, freundlich, ohne Nummern/Namen ✓; Announce EN/DE ✓.
+H193 (NIEDRIG, Leistung, Verdacht, zu messen): D:RarePool rechnet ohne Zwischenspeicher (ausserhalb einer Aufgabe gilt D.matCache nur im selben Bild) bei jedem Aufruf über
+ alle deStats-Gruppen und ruft je Gruppe PriorForKey (neue Tabellen). Messen: Zeit/Abfall je Aufruf von BandYield/BlendYield ausserhalb einer Aufgabe (Tooltip, Sniper-Treffer,
+ Liste) mit echten deStats; bei Bedarf Pool je Gruppe+Material bis zur nächsten neuen Messung speichern. Kein eigenes Release nötig.
+
 H192 (HOCH, GOLD/WERT, Nummer berichtigt – H187 war schon vergeben; ENTSCHEID NUTZER 20.12. 06:29: "AHS soll die Werte korrigieren, Messungen haben wir genug") – Bild 06:28, Azurblaue Seidenhose:
  Großer gleißender Splitter Vorgabe 5 %, gemessen 0,0 % bei n = 30 -> fällt ganz weg (5 % × 67s76 = 3s39 je Entzauberung) -> Wert 19s09 statt ~22s45 (−15 %).
  Ursache: 0 Treffer bei seltenem Ergebnis in 30 Messungen ist normal (0,95^30 ≈ 21 %). Auftrag: Werte korrigieren mit den vorhandenen Messungen (wir haben genug, z. B. "alle Stufen: 5173"):
