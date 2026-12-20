@@ -131,7 +131,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Tirisfal (1420)
 
-- Wegstücke 2706, Knoten 1316, zusammenhängende Teile 18
+- Wegstücke 2707, Knoten 1316, zusammenhängende Teile 18
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 1273 Knoten, Bereich 25–86 / 21–78
   - Teil 2: 8 Knoten, Bereich 56–59 / 41–43
@@ -286,9 +286,9 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Schlingendorntal (1434)
 
-- Wegstücke 2978, Knoten 1171, zusammenhängende Teile 1
+- Wegstücke 3071, Knoten 1176, zusammenhängende Teile 1
 - **Widerspruch:** gesperrt (FEST) bei 39.9,36.9, aber 83× gelaufen
-- **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 159× gelaufen
+- **Widerspruch:** gesperrt (FEST) bei 34.2,14.7, aber 163× gelaufen
 - Gesperrte Wegstücke: 2
 
 ## Sümpfe des Elends (1435)
@@ -372,7 +372,7 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 
 ## Feralas (1444)
 
-- Wegstücke 324, Knoten 456, zusammenhängende Teile 16
+- Wegstücke 326, Knoten 456, zusammenhängende Teile 16
 - **Lücken:** das Netz zerfällt in getrennte Teile (Verbindung fehlt):
   - Teil 1: 390 Knoten, Bereich 45–87 / 2–70
   - Teil 2: 15 Knoten, Bereich 78–81 / 34–36
@@ -1580,3 +1580,10 @@ Erzeugt von addon-check/wege_check.py. Koordinaten in Prozent der Zonenkarte.
 | 11188 | 1452 | 60.8,37.8 -> 60.8,37.8 | 0.0 % | klein |
 | 256222 | 2482 | kein Ort im Datenpaket -> 73.3,81.7 | - | fehlt im Datenpaket |
 | 266802 | 2482 | kein Ort im Datenpaket -> 80.1,70.7 | - | fehlt im Datenpaket |
+| 1148 | 1434 | 32.7,29.2 -> 32.7,29.2 | 0.0 % | klein |
+| 1382 | 1434 | 31.3,28.0 -> 31.4,28.1 | 0.1 % | klein |
+| 2464 | 1434 | 32.2,28.9 -> 32.1,28.9 | 0.1 % | klein |
+| 2465 | 1434 | 32.1,29.2 -> 32.1,29.2 | 0.0 % | klein |
+| 2497 | 1434 | 32.2,27.7 -> 32.2,27.7 | 0.0 % | klein |
+| 2519 | 1434 | 32.3,27.7 -> 32.3,27.7 | 0.0 % | klein |
+| 269166 | 1434 | kein Ort im Datenpaket -> 32.8,28.4 | - | fehlt im Datenpaket |
