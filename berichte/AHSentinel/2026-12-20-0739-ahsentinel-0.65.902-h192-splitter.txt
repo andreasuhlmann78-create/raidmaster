@@ -1,0 +1,21 @@
+AHSentinel 0.65.902 – H192 (HOCH, Entscheid Nutzer 20.12. 06:29 "Werte korrigieren, Messungen haben wir genug") umgesetzt, zur Prüfung
+Zeit 07:39 (Europe/Zurich, 20.12.2026). Zip md5 0acf335e (0acf335e1a122389dad595d6f1ad4104), 122 Dateien, addon_check: OK.
+Geänderte Dateien gegenüber 901 (diff -rq): Disenchant.lua, Tooltip.lua, 10 Locale-Dateien (3 neue Texte), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE.
+Sniper/Buy/Seller/Books/DEBuy/MarketCore unverändert (Kaufweg unberührt).
+
+Regel (Disenchant.lua D:RarePool/D:RareShare/D:RareFix/D:RareInfo):
+ - selten = Vorgabe ≤ 10 % (RARE_SHARE_MAX: Splitter 3–10 %, Nexuskristall 0,5 %). Staub/Essenz bleiben bei H168 b (Band/Mischung).
+ - Band-Anteil nur, wenn n_Band × Vorgabe ≥ 5 (RARE_MIN). Sonst Pool: alle eigenen Messungen ohne Buff (TT:OwnDEStats, K1) derselben Qualität, deren Tabelle
+   dieses Material enthält (gleiche Splitter-Stufe über die Bänder, Rüstung + Waffe). Faktor = Treffer / erwartet (Σ n_k × Vorgabe_k) -> Anteil = Vorgabe × Faktor,
+   Ø Menge = Summe / Treffer. Erwartet im Pool < 5: Gewicht w = erwartet/5 zwischen Vorgabe und Pool; Pool leer -> Vorgabe. Eine gemessene 0 aus kleinem n nie allein.
+ - Gilt in D:BandYield (n ≥ 30) und D:BlendYield (1–29) -> D:ValueYield -> DealValue = Liste = Lohnt bis = Sniper-Max (eine Kette, H168 c/H184).
+ - Tooltip: Ø-Spalte zeigt für das seltene Material die gepoolten Zahlen; neue Zeile "<Splitter>: gemessen über alle Stufen (n = …, … Treffer)" bzw.
+   "Vorgabe + Messungen über alle Stufen (…, Gewicht x %)" bzw. "Vorgabe (noch keine Messungen)". 12 Sprachen.
+ - Zwischenspeicher je Aufgabe (D.matCache.rp, wie Materialpreise) – keine neue Dauerarbeit.
+Nachgerechnet Bild 06:28 (Azurblaue Seidenhose, Band n = 30, 0 Splitter): Nachbau 901 = 20s09 (wie im Bild). 902 mit Pool 230 Messungen / 10 Treffer:
+ Faktor 10/11,5, Anteil 4,348 % × 1 × 67s76 = 2s95 -> 23s04 brutto, 21s89 netto. Nur eigenes Band (e = 1,5): 3,5 % (nie 0).
+3c-Differenz (Anzeige 63,3 % × 1,26 × 5s88 + 36,7 % × 1,27 × 32s98 = 20s06, Tooltip 20s09): belegt Rundung der Anzeige – gerechnet wird ungerundet
+ (19/30 × 24/19 × 588 = 470,4 -> 470; 14/30 × 3298 = 1539,1 -> 1539; Summe 2009). Kein Rechenfehler.
+Tests (nur Geändertes): s902_splitter_pool (neu) 902 PASS in 12 Sprachen, Gegenprobe 901 FAIL (Splitter fehlt, Wert 2009). s672/s676 auf die neue Regel umgestellt
+ (Splitter gepoolt statt aus n = 9 bzw. 30; Rechnung im Test). DE-Satz 74, alle Tests mit Tooltip-Materialblock/Band/Blend (10), s898, Testroutine: ohne FEHLER.
+Offen: H186-Trennung, H187 (Stück-Filter), H188, H185-Diag-Zeile, H189, H190, H191.
