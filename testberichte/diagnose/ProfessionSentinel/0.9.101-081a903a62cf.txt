@@ -1,0 +1,46 @@
+forever 1.60.1 71542|16001|2026-12-19 23:58
+ProfessionSentinel 0.9.101 – Diagnose-Protokoll · 19.12.2026 23:58
+Client forever 1.60.1 (71542) · Interface 16001 · Sprache deDE
+Sitzungen: 174 (seit 06.11.2026)
+Geänderte Einstellungen: minimapAngle=11.201885831801, panelMode=recipes, panelOpen=false
+
+== Diagnose
+  Preisquelle: AHSentinel
+  Panel offen: nein
+  Angedockt an: –
+  Neuaufbauten: 72 angefragt, 88 ausgeführt
+  Langsamste Wege dieser Sitzung: Neuaufbau (Teil) 16.1 ms! ×983 · Aufgabe heute 12.9 ms ×9473 · Aufgabe alarm-preise 6.0 ms ×8 · Alles neu (erster Teil) 5.9 ms ×34 · Aufgabe rezepte-api 1 3.8 ms ×91 · Aufgabe alarm 3.2 ms ×1 · Berufswechsel (sofort) 2.1 ms ×3 · Lebenslinien im Berufsfenster 0.7 ms ×34
+  Hintergrund-Aufgaben: alarm ×1, Teil max 3.2 ms · alarm-preise ×4, Teil max 6.0 ms · heute ×91, Teil max 12.9 ms · rezepte-api 1 ×91, Teil max 3.8 ms · treffer ×1, Teil max 0.0 ms
+  Heute herstellen, WorthUpTo je Lauf: Lauf 86: 120 neu, 1 gemerkt · Lauf 87: 121 neu, 1 gemerkt · Lauf 88: 0 neu, 122 gemerkt · Lauf 89: 0 neu, 122 gemerkt · Lauf 90: 43 neu, 79 gemerkt · Lauf 91: 0 neu, 122 gemerkt
+  WorthUpTo vergessen: 23:51:58 ledger (79 Antworten) · 23:52:01 ledger (121 Antworten) · 23:52:13 ledger (121 Antworten) · 23:52:19 ledger (121 Antworten) · 23:53:14 ledger (121 Antworten) · 23:53:48 ledger (121 Antworten) · 23:54:51 ledger (123 Antworten) · 23:56:17 ledger (254 Antworten)
+  WorthUpTo ohne Antwort (nil, nach 10 Min. neu gefragt): Item 250326, Item 2460, Mojowahnsinn der Gurubashi, Item 215162, Item 213372, Item 250326, Item 2460, Mojowahnsinn der Gurubashi, Item 215162, Item 213372
+  Lua-Fehler des Addons seit dem letzten Bericht: 0
+  Berichte, die noch gemeldet werden: 0
+
+== Einträge (26, neueste zuerst, höchstens 200)
+[19.12. 23:56:53] AUFBAU ×644, diese Sitzung 4 TRADE_SKILL_SHOW · 2091 Anfragen · Summe je Aufbau 174.7 ms (höchste), längstes Bild 23.8 ms (letzter Aufbau 11 Bilder) (zuletzt 54.6 ms) (v0.9.101)
+[19.12. 23:56:52] AUFBAU ×811, diese Sitzung 38 direkt · 811 Anfragen · Summe je Aufbau 191.7 ms (höchste), längstes Bild 19.8 ms (letzter Aufbau 4 Bilder) (zuletzt 23.4 ms) (v0.9.101)
+[19.12. 23:56:25] AUFBAU ×1229, diese Sitzung 11 TRADE_SKILL_LIST_UPDATE · 1928 Anfragen · Summe je Aufbau 101.0 ms (höchste), längstes Bild 23.2 ms (letzter Aufbau 1 Bilder) (zuletzt 6.8 ms) (v0.9.101)
+[19.12. 23:56:21] AUFBAU ×275, diese Sitzung 7 Heute herstellen · 378 Anfragen · Summe je Aufbau 109.4 ms (höchste), längstes Bild 11.8 ms (letzter Aufbau 1 Bilder) (zuletzt 7.6 ms) (v0.9.101)
+[19.12. 23:56:20] AUFBAU ×16, diese Sitzung 1 AHSentinel:ledger · 18 Anfragen · Summe je Aufbau 135.1 ms (höchste), längstes Bild 7.7 ms (letzter Aufbau 181 Bilder) (zuletzt 93.1 ms) (v0.9.101)
+[19.12. 23:56:06] AUFBAU ×490, diese Sitzung 4 Scan · 511 Anfragen · Summe je Aufbau 150.2 ms (höchste), längstes Bild 21.5 ms (letzter Aufbau 1 Bilder) (zuletzt 7.1 ms) (v0.9.101)
+[19.12. 23:55:11] AUFBAU ×54, diese Sitzung 1 Rezept-Alarm · 59 Anfragen · Summe je Aufbau 20.0 ms (höchste), längstes Bild 11.5 ms (letzter Aufbau 1 Bilder) (zuletzt 11.5 ms) (v0.9.101)
+[19.12. 21:58:19] LANGSAM ×17, diese Sitzung 1 Neuaufbau (Teil) · 23.8 ms (zuletzt 16.1 ms) (v0.9.101)
+[19.12. 21:58:19] LANGSAM ×17, diese Sitzung 1 UI:Aufbau (Teil) · 23.8 ms (zuletzt 16.1 ms) (v0.9.101)
+[19.12. 21:58:13] LEHRER ×2 seit 19.12., diese Sitzung 2 Lernstufen gelesen 10 (neu 0, geändert 0); im Beruf ohne Lernstufe 3: Schwerer Magiestoffverband, Runenstoffverband, Schwerer Runenstoffverband
+[19.12. 21:58:11] LEHRER ×7 seit 19.12., diese Sitzung 7 Lernstufen gelesen 11 (neu 0, geändert 0); im Beruf ohne Lernstufe 3: Schwerer Magiestoffverband, Runenstoffverband, Schwerer Runenstoffverband
+[19.12. 21:58:09] LEHRER Lernstufen gelesen 11 (neu 11, geändert 0); im Beruf ohne Lernstufe 3: Schwerer Magiestoffverband, Runenstoffverband, Schwerer Runenstoffverband
+[19.12. 21:46:25] AUFBAU ×51, diese Sitzung 1 Herstellen fertig · 77 Anfragen · Summe je Aufbau 20.3 ms (höchste), längstes Bild 7.5 ms (letzter Aufbau 1 Bilder) (zuletzt 0.0 ms) (v0.9.101)
+[19.12. 16:30:48] AUFBAU ×38, diese Sitzung 0 Gold je Stunde · 45 Anfragen · Summe je Aufbau 7.8 ms (höchste), längstes Bild 5.0 ms (letzter Aufbau 1 Bilder) (zuletzt 1.8 ms) (v0.9.101)
+[13.12. 17:10:46] KAUF ×2 seit 13.12., diese Sitzung 0 Item 17021 · gewünscht 20 · gekauft 20 · 1g 40s
+[12.12. 20:54:44] AUFBAU AHSentinel:scan · 1 Anfragen · Summe je Aufbau 129.1 ms (höchste), längstes Bild 9.6 ms (letzter Aufbau 156 Bilder) (v0.9.101)
+[06.12. 12:00:01] KLICK ×10, diese Sitzung 0 Himmelblauer Farbstoff · Zauber 1249630 · RecipeID 1249630 · Liste · ausgewählt: ja · 1.2 ms (zuletzt 1.0 ms) (v0.9.101)
+[03.12. 21:00:19] AUFBAU Warteschlange · 1 Anfragen · 61.8 ms (v0.9.100)
+[28.11. 22:55:18] KAUF Eiskalte Milch · gewünscht 20 · gekauft 20 · 5s
+[28.11. 22:55:08] KAUF Eiskalte Milch · gewünscht 30 · gekauft 30 · 7s 50c
+[28.11. 22:54:20] KAUF Scharfe Gewürze · gewünscht 9 · gekauft 9 · 3s 60c
+[28.11. 22:54:13] KAUF ×2 Scharfe Gewürze · gewünscht 20 · gekauft 20 · 8s
+[28.11. 21:14:27] KLICK ×4 Elixier der großen Stärke · Zauber 11472 · RecipeID 11472 · Liste · ausgewählt: ja · 5.0 ms (v0.9.100)
+[28.11. 19:41:09] DATEN Figur-Schlüssel zusammengeführt (Realm leer): 2
+[08.11. 19:35:52] AUFBAU ×2 TRADE_SKILL_DATA_SOURCE_CHANGED · 6 Anfragen · 0.5 ms
+[08.11. 19:09:53] LANGSAM ×2 UI:Refresh · 19.5 ms
