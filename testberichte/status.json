@@ -1,5 +1,5 @@
 {
- "ausgewertet": "2026-12-20T09:36:10Z",
+ "ausgewertet": "2026-12-20T10:10:39Z",
  "hinweis": null,
  "addons": {
   "AHSentinel": {
@@ -76,7 +76,7 @@
    "fehler_spiel": []
   },
   "GuildSentinel": {
-   "berichte": 88,
+   "berichte": 89,
    "letzter_test": {
     "id": "GuildSentinel-1795617935-e5abac-1",
     "version": "0.9.63",
@@ -95,7 +95,7 @@
      "art": "spiel",
      "wo": "Lua",
      "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-     "anzahl": 258888,
+     "anzahl": 269885,
      "versionen": [
       "0.9.66"
      ],
@@ -242,7 +242,7 @@
    "art": "spiel",
    "wo": "Lua",
    "msg": "Interface/AddOns/GuildSentinel/Cooldowns.lua:66: attempt to compare a secret number value (execution tainted by 'GuildSentinel')",
-   "anzahl": 258888,
+   "anzahl": 269885,
    "versionen": [
     "0.9.66"
    ],
@@ -283,7 +283,7 @@
     "neueste": "testberichte/diagnose/AHSentinel/0.65.902-edb3012b804d.txt"
    },
    "BuffSentinel": {
-    "anzahl": 578,
+    "anzahl": 579,
     "neueste": "testberichte/diagnose/BuffSentinel/0.9.114-fdd83dfbf007.txt"
    },
    "GSMesstest": {
@@ -299,25 +299,25 @@
     "neueste": "testberichte/diagnose/GSSniperLog/1.7-ff4e59bec49c.txt"
    },
    "GuildSentinel": {
-    "anzahl": 692,
+    "anzahl": 693,
     "neueste": "testberichte/diagnose/GuildSentinel/0.9.67-fffa7a3c0369.txt"
    },
    "LevelPilot": {
-    "anzahl": 578,
+    "anzahl": 579,
     "neueste": "testberichte/diagnose/LevelPilot/3.13.44-fd7d3aa69c3c.txt"
    },
    "ProfessionSentinel": {
-    "anzahl": 662,
+    "anzahl": 663,
     "neueste": "testberichte/diagnose/ProfessionSentinel/0.9.110-f9d6af34410b.txt"
    },
    "ThreatSentinel": {
-    "anzahl": 634,
+    "anzahl": 635,
     "neueste": "testberichte/diagnose/ThreatSentinel/2.5.35-f91b42963b72.txt"
    }
   },
   "wege": {
    "LevelPilot": {
-    "anzahl": 698,
+    "anzahl": 700,
     "neueste": "testberichte/wege/LevelPilot/LevelPilot-wege-1797758434-c15647.json"
    }
   }
