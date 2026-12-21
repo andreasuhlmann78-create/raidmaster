@@ -1,0 +1,12 @@
+AHSentinel 0.65.903 – H187 (MITTEL, Stück-Filter blendet sichtbare Angebote aus) umgesetzt, zur Prüfung
+Zeit 05:16 (Europe/Zurich, 21.12.2026). Zip md5 77c08f19 (77c08f19656b7379732ba429255309ff), 122 Dateien, addon_check: OK.
+Geänderte Dateien gegenüber 902 (diff -rq): DEBuy.lua (DB:BandFilter), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kaufweg unverändert.
+Ursache (im Code belegt, wie im Auftrag): mit Scan-Leiter (ScanQty, Scan ≤ 2 Tage) zählte die Stufe NUR die Scan-Menge unter Lohnt bis; die gesehene Zeile zählte nicht.
+Umsetzung: je Item n = max(Scan-Menge unter Lohnt bis, sichtbare Stück dieser Zeilen mit Preis ≤ Lohnt bis). Zeilen mit qtyIsTotal (Suche: Gesamtmenge über ALLE Preise)
+ zählen als 1 sicher sichtbares Stück (sonst würde "bis zu 326" die genaue Scan-Zahl 44 überschreiben – s699 bleibt bei 44). Ohne Scan wie bisher.
+ Leer-Text: unverändert in UI_Buy – "durch den Filter ausgeblendet" erscheint nur noch, wenn die Stufen wirklich unter n liegen (Kandidaten > 0, keine Gold-Grenze).
+Tests (nur Geändertes): s903_stufe_zaehlt_sichtbare (neu): Scan 0 unter Lohnt bis, Live-Zeile 2g05 < 2g08s01 -> ab 1 sichtbar (n = 1), ab 50 ausgeblendet; Einzelzeilen
+ 2 + 1 unter Lohnt bis -> n = 3. 903 PASS, Gegenprobe 902 FAIL (n = 0). Alle Tests mit BandFilter/BandMin/ScanQty (26), DE-Satz 74, Testroutine: ohne FEHLER.
+ Blaue 56–80-Teile seit 898 (Verdacht im Auftrag): derselbe Weg – im Spiel per Diag DE-UEBERSICHT bestätigen (Verdacht, zu messen).
+Hinweis: interne 30/60-Min.-Wecker konnten heute 05:05 nicht neu gesetzt werden (vom Nutzer zu bestätigen).
+Offen: H186-Trennung, H188, H185-Diag-Zeile, H189, H190, H191, H193.

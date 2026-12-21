@@ -1,6 +1,6 @@
-# Stand 20.12.2026 07:39 · Version 0.65.902 veröffentlicht (H192 Splitter gepoolt; Discord) · CurseForge = 0.65.717
+# Stand 21.12.2026 05:16 · Version 0.65.903 veröffentlicht (H187 Stück-Filter; Discord) · CurseForge = 0.65.717
 ## Gerade in Arbeit
-- Nächstes: H187 Stück-Filter, H186-Trennung, H188, H185-Diag-Zeile. Wecker aus bis Mo 21.12. 05:05 (Nutzer).
+- Nächstes: H186-Trennung (eigener Schlüssel Einkauf-Stufe), H188, H185-Diag-Zeile, H193. Wecker konnten 05:05 nicht neu gesetzt werden (Nutzer bestätigt).
 - F2: 785 Format, 787 Prüfsumme, 794 Füllen (getrennte Ablage entry.ahl, Paar-Test s794 a/b). AHledgerAPI-Werte speichern: entschieden NEIN (08:56).
   keine vergangenen Lücken, Sync-Bit immer gesetzt.
 - DATEN-ARCHIV1: Ablage entschieden = neues privates Archiv-Repo (läuft, Uploader 2.3.47/2.3.48 + Server-Job). W4-Plan zur Prüfung.
