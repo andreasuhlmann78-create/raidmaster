@@ -117,6 +117,33 @@ class Umzug(unittest.TestCase):
         gel, abrufe = self.lauf({}, cfg)
         self.assertEqual(gel, [])
 
+    def test_T_TB_QUELLE_protokoll(self):
+        """ab 1.5.221: eine Zeile, aus welcher Quelle gelesen wurde (nur Art + Code), beim ersten Lauf und bei jedem Wechsel."""
+        bb = self.bb
+        self.token()
+        cfg = {"update_repo": "a/pub", "betrieb_repo": "a/priv"}
+        priv = "https://api.github.com/repos/a/priv/contents/testberichte/abgeholt.json"
+        pub = "https://raw.githubusercontent.com/a/pub/HEAD/testberichte/abgeholt.json"
+        bb._TB_QUELLE["letzte"] = None
+        zeilen = []
+        orig = (bb.log.info, bb.log.warning)
+        bb.log.info = lambda t, *a: zeilen.append(("info", t % a if a else t))
+        bb.log.warning = lambda t, *a: zeilen.append(("warn", t % a if a else t))
+        try:
+            self.lauf({priv: (200, '{"ids": []}')}, cfg)
+            self.lauf({priv: (200, '{"ids": []}')}, cfg)                                  # gleich -> keine zweite Zeile
+            self.lauf({pub: (200, '{"ids": []}')}, cfg)                                   # privat 404 -> Rückfall
+            self.lauf({}, cfg)
+        finally:
+            bb.log.info, bb.log.warning = orig
+        self.assertEqual(zeilen, [
+            ("info", "#testberichte aufräumen: Liste aus dem Betriebs-Repo (privat 200)"),
+            ("info", "#testberichte aufräumen: Liste aus dem öffentlichen Repo (privat 404, öffentlich 200)"),
+            ("warn", "#testberichte aufräumen: keine Liste lesbar (privat 404, öffentlich 404)")])
+        for _, t in zeilen:
+            self.assertNotIn(TOK, t)
+            self.assertNotIn("a/priv", t)
+
     def test_ohne_einrichtung_wie_bisher(self):
         pub = "https://raw.githubusercontent.com/a/pub/HEAD/testberichte/abgeholt.json"
         gel, abrufe = self.lauf({pub: (200, '{"ids": ["123456789012345678"]}')}, {"update_repo": "a/pub"})

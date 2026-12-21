@@ -31,6 +31,17 @@ bot = grund.bot
 assert bot is not None, "betrieb_bot erst nach grund.bot = bot importieren"
 
 
+_TB_QUELLE = {"letzte": None}      # Protokollzeile zur Quelle: beim ersten Lauf nach dem Start und bei jedem Wechsel (ab 1.5.221)
+
+
+def tb_quelle_text(versuche: list) -> str:
+    """versuche = [(art, code)] in Lese-Reihenfolge, art "privat"/"öffentlich", code = HTTP-Code oder "Netz". Nur Art und Code, nie URL/Schlüssel."""
+    gelesen = next((a for a, c in versuche if c == 200), None)
+    teile = ", ".join(f"{a} {c}" for a, c in versuche)
+    return (f"#testberichte aufräumen: Liste aus dem {'Betriebs-Repo' if gelesen == 'privat' else 'öffentlichen Repo'} ({teile})"
+            if gelesen else f"#testberichte aufräumen: keine Liste lesbar ({teile})")
+
+
 @tasks.loop(minutes=30)
 async def tb_cleanup_loop():
     """#testberichte: nur Nachrichten löschen, die die Abholung verarbeitet hat (testberichte/abgeholt.json im Repo)
@@ -42,12 +53,22 @@ async def tb_cleanup_loop():
     try:
         import aiohttp
         ids = None
+        versuche = []
         async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=20)) as session:
             for url, kopf in quellen:
-                async with session.get(url, headers=kopf) as resp:
-                    if resp.status == 200:
-                        ids = tb_aufraeumen.parse_ids(await resp.text())
-                        break
+                art = "privat" if "Authorization" in kopf else "öffentlich"
+                try:
+                    async with session.get(url, headers=kopf) as resp:
+                        versuche.append((art, resp.status))
+                        if resp.status == 200:
+                            ids = tb_aufraeumen.parse_ids(await resp.text())
+                            break
+                except (aiohttp.ClientError, asyncio.TimeoutError):
+                    versuche.append((art, "Netz"))
+        text = tb_quelle_text(versuche)
+        if text != _TB_QUELLE["letzte"]:
+            _TB_QUELLE["letzte"] = text
+            (log.info if ids is not None else log.warning)(text)
         if ids is None:
             return
         done = state.data.setdefault("tb_deleted", [])
