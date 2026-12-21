@@ -1,0 +1,329 @@
+AHSentinel-Protokoll v0.65.903 · 21.12. 08:14:05
+Client deDE · Interface 16001 · Spielversion: WoW Forever (1.60.1, 16001) · API: modern (Kampf-Sperren) · Geschützte Werte: ja
+Sitzungen: 0
+
+== Diagnose
+  Preisquelle: Markt-Scan vor 12 Std., 7948 Items, Preis-Sync an
+  SYNC GoldSentinelSync 3 · Wege: keiner · Mitspieler (1 Std.): AHSentinel 0, BuffSentinel 0, GoldSentinelMarkt 0, GoldSentinelTest 0, GuildSentinel 0, LevelPilot 0, LevelPilotG 0, ThreatSentinel 0
+  SYNC gesendet 110 · empfangen 0 · verworfen: 0 · Warteschlange 0 · Kanal verweigert 0
+  NETZ an · bekannt 5 (mit Sync 2: 5, pausiert 3) · gesendet 15 · weitergegeben 0 · offline 10 · Listen 12 · Warteschlange 0 · gespeichert ja · im Test angehalten 0
+  Fenster offen: Hauptfenster false, Auktionshaus false, Gewinn-Fenster false, Berufsfenster zu
+  Sniper-Takt (SN-T2): 295 Suchen · Abstand Median 3.06 s, Min 0.68 s, Max 2543.14 s
+    Zeitraum 20.12. 10:22–07:43 · minimiert/Hintergrund (unter 15 Bilder/s): 0 % (0 von 300)
+    Server nicht bereit: Median 0.47 s, Min 0.00 s, Max 2.88 s je Suche
+    NAME_WAIT: Median 0.00 s, Min 0.00 s, Max 3.02 s je Suche
+    eigene Bremse/Abstand: Median 0.00 s, Min 0.00 s, Max 0.37 s je Suche
+    Intervall: Median 2.12 s, Min 0.00 s, Max 4.64 s je Suche
+    Antwort des Servers: Median 0.21 s, Min 0.10 s, Max 1.04 s je Suche
+    Nachlauf nach Antwort: Median 0.00 s, Min 0.00 s, Max 1.46 s je Suche
+    Treffer-Halt: Median 0.00 s, Min 0.00 s, Max 175.30 s je Suche
+    andere Arbeit: Median 0.00 s, Min 0.00 s, Max 2509.13 s je Suche
+    bereit (Tick): Median 0.00 s, Min 0.00 s, Max 131.36 s je Suche
+    Suchen je Ziel: Stirnband des Nachtschleichers 34 (11 %) · i:10003 19 (6 %) · i:10008 68 (23 %) · i:13856 28 (9 %) · i:14253 13 (4 %) · i:14754 8 (3 %) · i:4247 10 (3 %) · i:4251 9 (3 %) · i:6398 5 (2 %) · i:6595 8 (3 %) · i:6611 13 (4 %) · i:6612 14 (5 %) · i:7048 57 (19 %) · i:9772 5 (2 %) · t:königliche handschuhe 9 (3 %)
+  Sync-Abweichungen (S6): 200 Fälle, Markt-Tag fremd 0 (alte Version / anderer Markt)
+    7 Tage je Ursache (vollständig): stapel 26, teil 910, bewegt 1, unbekannt 4
+    Stapel- statt Stückpreis: 6 – Item 286979 eigen 4300/fremd 40503 (Alter 313/56 Min., g, Teil, Menge 8); Item 1739 eigen 255/fremd 1060 (Alter 313/56 Min., g, Teil, Menge 5); Item 4415 eigen 14900/fremd 50000 (Alter 385/56 Min., g, Teil, Menge 4); Item 254684 eigen 5089/fremd 12900 (Alter 314/57 Min., g, Teil, Menge 3); Item 4499 eigen 37600/fremd 77500 (Alter 1285/57 Min., g, Teil, Menge 2)
+    Teil-Scan: 189 – Item 248697 eigen 1/fremd 7 (Alter 309/52 Min., g, Teil, Menge 4142); Item 3745 eigen 11/fremd 1 (Alter 309/52 Min., g, Teil, Menge 3991); Item 15423 eigen 2823/fremd 659 (Alter 309/52 Min., g, Teil, Menge 3821); Item 248696 eigen 87/fremd 485 (Alter 309/52 Min., g, Teil, Menge 3323); Item 248687 eigen 150/fremd 48 (Alter 309/52 Min., g, Teil, Menge 3127)
+    Markt hat sich bewegt (Zeitabstand > 6 Std.): 1 – Item 13363 eigen 7300/fremd 3100 (Alter 424/4 Min., g, Voll, Menge 1)
+    unbekannt: 4 – Item 5956 eigen 149/fremd 8033 (Alter 24/4 Min., g, Voll, Menge 15); Item 2568 eigen 348/fremd 170 (Alter 24/4 Min., g, Voll, Menge 6); Item 271671 eigen 31699/fremd 229999 (Alter 24/4 Min., g, Voll, Menge 2); Item 286752 eigen 500/fremd 1500 (Alter 24/5 Min., g, Voll, Menge 1)
+  Einstellungen geändert: cmdHint=true, deBandMin=50, deBuyMax=50000, deWatch=true, fastScan=true, fremdAddon=false, helpSeen=true, learnExplore=true, marketExpert=true, minimapAngle=164.9, priceGuard=20, psHintHidden=true, riskMig892=true, roiMig897=true, saleSoundMig1=true, sniperSignal=true, theme=modern, tooltipDEDetail=true, vendorButton=true, vendorFlipMin=0, vsBudget=8
+  Sprache: Client deDE, Addon deDE
+  Fehler in dieser Sitzung: 0
+
+== Messzeilen (auch ohne Entwicklermodus, je Art die letzten 10)
+[20.12. 19:26:03] DATEN-Z0 Z0: 7494 Items im Scan · mit AHledger 7379 (98 %, davon Addon 0) · Trend 7379 · Band 7368 · mit frischem eigenem Preis 7366: unter Tief 137 (2 %), im Band 7089, über Hoch 140, ungewöhnlich billig 94
+[20.12. 18:12:31] DATEN-Z0 Z0: 7503 Items im Scan · mit AHledger 7349 (98 %, davon Addon 0) · Trend 7349 · Band 7337 · mit frischem eigenem Preis 7328: unter Tief 117 (2 %), im Band 7098, über Hoch 113, ungewöhnlich billig 65
+[20.12. 11:32:38] DATEN-Z0 Z0: 7424 Items im Scan · mit AHledger 7235 (97 %, davon Addon 0) · Trend 7235 · Band 7228 · mit frischem eigenem Preis 7225: unter Tief 122 (2 %), im Band 6982, über Hoch 121, ungewöhnlich billig 68
+[20.12. 10:37:56] DATEN-Z0 Z0: 7386 Items im Scan · mit AHledger 7231 (98 %, davon Addon 0) · Trend 7231 · Band 7223 · mit frischem eigenem Preis 7220: unter Tief 114 (2 %), im Band 6986, über Hoch 120, ungewöhnlich billig 69
+[20.12. 10:05:43] DATEN-Z0 Z0: 7374 Items im Scan · mit AHledger 7218 (98 %, davon Addon 0) · Trend 7218 · Band 7210 · mit frischem eigenem Preis 7207: unter Tief 120 (2 %), im Band 6966, über Hoch 121, ungewöhnlich billig 70
+[20.12. 09:13:29] DATEN-Z0 Z0: 7359 Items im Scan · mit AHledger 7236 (98 %, davon Addon 0) · Trend 7236 · Band 7228 · mit frischem eigenem Preis 7224: unter Tief 116 (2 %), im Band 6999, über Hoch 109, ungewöhnlich billig 67
+[20.12. 07:30:28] DATEN-Z0 Z0: 7385 Items im Scan · mit AHledger 6946 (94 %, davon Addon 0) · Trend 6946 · Band 6942 · mit frischem eigenem Preis 6929: unter Tief 102 (1 %), im Band 6793, über Hoch 34, ungewöhnlich billig 67
+[19.12. 19:21:07] DATEN-Z0 Z0: 7479 Items im Scan · mit AHledger 7157 (96 %, davon Addon 0) · Trend 7157 · Band 7155 · mit frischem eigenem Preis 7155: unter Tief 136 (2 %), im Band 6928, über Hoch 91, ungewöhnlich billig 72
+[19.12. 15:45:01] DATEN-Z0 Z0: 7449 Items im Scan · mit AHledger 7313 (98 %, davon Addon 0) · Trend 7313 · Band 7308 · mit frischem eigenem Preis 7306: unter Tief 116 (2 %), im Band 7081, über Hoch 109, ungewöhnlich billig 67
+[19.12. 15:19:51] DATEN-Z0 Z0: 7445 Items im Scan · mit AHledger 7255 (97 %, davon Addon 0) · Trend 7255 · Band 7249 · mit frischem eigenem Preis 7247: unter Tief 145 (2 %), im Band 7001, über Hoch 101, ungewöhnlich billig 66
+[20.12. 19:20:03] WARNUNG-TIEF Item 11137 (Visionenstaub) · Preis 812 · günstigstes fremdes 813 · Anlass Feld fertig
+[20.12. 13:09:11] WARNUNG-TIEF Item 11174 (Geringe Netheressenz) · Preis 5599 · günstigstes fremdes 5600 · Anlass erster Klick
+[20.12. 11:26:58] WARNUNG-TIEF Item 11083 (Seelenstaub) · Preis 494 · günstigstes fremdes 495 · Anlass erster Klick
+[20.12. 10:08:32] WARNUNG-TIEF Item 11174 (Geringe Netheressenz) · Preis 5698 · günstigstes fremdes 5699 · Anlass erster Klick
+[20.12. 10:08:24] WARNUNG-TIEF Item 11174 (Geringe Netheressenz) · Preis 5598 · günstigstes fremdes 5699 · Anlass Feld fertig
+[20.12. 08:51:53] WARNUNG-TIEF Item 10998 (Geringe Astralessenz) · Preis 961 · günstigstes fremdes 962 · Anlass Feld fertig
+[20.12. 08:51:43] WARNUNG-TIEF Item 10978 (Kleiner gleißender Splitter) · Preis 389 · günstigstes fremdes 390 · Anlass Feld fertig
+[20.12. 08:51:23] WARNUNG-TIEF Item 11083 (Seelenstaub) · Preis 489 · günstigstes fremdes 490 · Anlass erster Klick
+[20.12. 07:28:26] WARNUNG-TIEF Item 11083 (Seelenstaub) · Preis 474 · günstigstes fremdes 475 · Anlass erster Klick
+[19.12. 19:14:33] WARNUNG-TIEF Item 10998 (Geringe Astralessenz) · Preis 1028 · günstigstes fremdes 1029 · Anlass erster Klick
+[20.12. 19:20:07] POST-ZWEITER-KLICK Item 11137 · Preis 812 · Menge 563 · Grund tiefer als alle anderen Angebote · zweiter Klick, wird eingestellt
+[20.12. 19:20:04] POST-ZWEITER-KLICK Item 11137 · Preis 812 · Menge 563 · Grund tiefer als alle anderen Angebote · erster Klick, nicht eingestellt
+[20.12. 13:09:14] POST-ZWEITER-KLICK Item 11174 · Preis 5599 · Menge 21 · Grund tiefer als alle anderen Angebote · zweiter Klick, wird eingestellt
+[20.12. 13:09:11] POST-ZWEITER-KLICK Item 11174 · Preis 5599 · Menge 21 · Grund tiefer als alle anderen Angebote · erster Klick, nicht eingestellt
+[20.12. 13:07:36] POST-ZWEITER-KLICK Item 10940 · Preis 135 · Menge 55 · Grund unter deinem Einkaufspreis · zweiter Klick, wird eingestellt
+[20.12. 13:07:35] POST-ZWEITER-KLICK Item 10940 · Preis 135 · Menge 55 · Grund unter deinem Einkaufspreis · erster Klick, nicht eingestellt
+[20.12. 13:07:11] POST-ZWEITER-KLICK Item 11083 · Preis 499 · Menge 178 · Grund unter deinem Einkaufspreis · zweiter Klick, wird eingestellt
+[20.12. 13:07:10] POST-ZWEITER-KLICK Item 11083 · Preis 499 · Menge 178 · Grund unter deinem Einkaufspreis · erster Klick, nicht eingestellt
+[20.12. 11:26:59] POST-ZWEITER-KLICK Item 11083 · Preis 494 · Menge 115 · Grund tiefer als alle anderen Angebote, unter deinem Einkaufspreis · zweiter Klick, wird eingestellt
+[20.12. 11:26:58] POST-ZWEITER-KLICK Item 11083 · Preis 494 · Menge 115 · Grund tiefer als alle anderen Angebote, unter deinem Einkaufspreis · erster Klick, nicht eingestellt
+[19.12. 07:55:53] EINSTELLEN-MEHRFACH Item 7026 · erwartet 3, entstanden 3 · Gebühr Formel 3, abgezogen 3
+[19.12. 07:55:23] EINSTELLEN-MEHRFACH Item 7026 · erwartet 11, entstanden 11 · Gebühr Formel 11, abgezogen 11
+[20.12. 19:26:02] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 404 Fälle: gestiegen 134 (33 %), gefallen 64, Ø +58 % · oben 187 Fälle: gestiegen 20 (11 %), gefallen 127, Ø +17 % · offen 300 · verfallen 9
+[19.12. 19:21:06] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 404 Fälle: gestiegen 134 (33 %), gefallen 64, Ø +58 % · oben 187 Fälle: gestiegen 20 (11 %), gefallen 127, Ø +17 % · offen 300 · verfallen 6
+[19.12. 10:04:11] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 404 Fälle: gestiegen 134 (33 %), gefallen 64, Ø +58 % · oben 186 Fälle: gestiegen 20 (11 %), gefallen 126, Ø +18 % · offen 300 · verfallen 6
+[19.12. 00:36:40] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 402 Fälle: gestiegen 134 (33 %), gefallen 64, Ø +59 % · oben 182 Fälle: gestiegen 19 (10 %), gefallen 124, Ø +17 % · offen 300 · verfallen 6
+[18.12. 05:13:29] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 402 Fälle: gestiegen 134 (33 %), gefallen 64, Ø +59 % · oben 174 Fälle: gestiegen 19 (11 %), gefallen 117, Ø +21 % · offen 300 · verfallen 6
+[18.12. 04:39:20] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 401 Fälle: gestiegen 134 (33 %), gefallen 63, Ø +59 % · oben 172 Fälle: gestiegen 19 (11 %), gefallen 115, Ø +22 % · offen 300 · verfallen 6
+[17.12. 18:14:04] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 211 Fälle: gestiegen 69 (33 %), gefallen 27, Ø +45 % · oben 83 Fälle: gestiegen 14 (17 %), gefallen 54, Ø +67 % · offen 300 · verfallen 6
+[12.12. 20:02:30] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 211 Fälle: gestiegen 69 (33 %), gefallen 27, Ø +45 % · oben 83 Fälle: gestiegen 14 (17 %), gefallen 54, Ø +67 % · offen 300 · verfallen 0
+[12.12. 17:57:27] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 211 Fälle: gestiegen 69 (33 %), gefallen 27, Ø +45 % · oben 82 Fälle: gestiegen 14 (17 %), gefallen 54, Ø +68 % · offen 300 · verfallen 0
+[12.12. 09:07:37] PRUEFSTEIN Prüfstein 30-Tage-Band (7 Tage): unten 211 Fälle: gestiegen 69 (33 %), gefallen 27, Ø +45 % · oben 81 Fälle: gestiegen 14 (17 %), gefallen 54, Ø +68 % · offen 300 · verfallen 0
+[21.12. 07:22:01] PARAM Gehirn angewendet ja · Grund an = true (Entscheid Nutzer 05.12.; gemessen besser (Median 0.2504 gegen 0.3334, Mittel 0.3688 gegen 0.412)) · Stufe B (Anzeige, Tooltip, Markt-Details, Heute-tun-Gewinne, Lohnt bis in der Anzeige; Sniper, Wächter, Kauf, Verkauf und Heute-tun-Ausführung fest eigen)
+[21.12. 07:22:01] PARAM Gehirn-Parameter: gültig (3 Std.)
+[21.12. 07:22:01] PARAM Gehirn-Parameter: Stand vor 231 Min., gültig noch 1208 Min., 3000 Items, 0 Gruppen
+[20.12. 19:21:32] PARAM Gehirn angewendet ja · Grund an = true (Entscheid Nutzer 05.12.; gemessen besser (Median 0.2553 gegen 0.3335, Mittel 0.3607 gegen 0.4039)) · Stufe B (Anzeige, Tooltip, Markt-Details, Heute-tun-Gewinne, Lohnt bis in der Anzeige; Sniper, Wächter, Kauf, Verkauf und Heute-tun-Ausführung fest eigen)
+[20.12. 19:21:32] PARAM Gehirn-Parameter: gültig (1 Std.)
+[20.12. 19:21:32] PARAM Gehirn-Parameter: Stand vor 81 Min., gültig noch 1358 Min., 3000 Items, 0 Gruppen
+[20.12. 18:44:01] PARAM Gehirn angewendet ja · Grund an = true (Entscheid Nutzer 05.12.; gemessen besser (Median 0.2553 gegen 0.3335, Mittel 0.3607 gegen 0.4039)) · Stufe B (Anzeige, Tooltip, Markt-Details, Heute-tun-Gewinne, Lohnt bis in der Anzeige; Sniper, Wächter, Kauf, Verkauf und Heute-tun-Ausführung fest eigen)
+[20.12. 18:44:01] PARAM Gehirn-Parameter: gültig (43 Min.)
+[20.12. 18:44:01] PARAM Gehirn-Parameter: Stand vor 43 Min., gültig noch 1396 Min., 3000 Items, 0 Gruppen
+[20.12. 18:36:35] PARAM Gehirn angewendet ja · Grund an = true (Entscheid Nutzer 05.12.; gemessen besser (Median 0.2553 gegen 0.3335, Mittel 0.3607 gegen 0.4039)) · Stufe B (Anzeige, Tooltip, Markt-Details, Heute-tun-Gewinne, Lohnt bis in der Anzeige; Sniper, Wächter, Kauf, Verkauf und Heute-tun-Ausführung fest eigen)
+[06.12. 09:02:48] AHLEDGER-API erstes Item: updated 1796543151 (Unixzeit) · snapshot false · market forever/pvp/horde/eu · Alter Addon 0.3 Std. · Cloud-Tabelle 1.0 Std. · je Item gilt die neuere
+[06.12. 09:02:29] AHLEDGER-API AHledgerAPI VERSION 1 · Markt forever/pvp/horde/eu · Bezeichnung PvP Horde (EU) · passt true
+[06.12. 08:59:27] AHLEDGER-API erstes Item: updated 1796543151 (Unixzeit) · snapshot false · market forever/pvp/horde/eu · Alter Addon 0.2 Std. · Cloud-Tabelle 0.9 Std. · je Item gilt die neuere
+[06.12. 08:59:19] AHLEDGER-API AHledgerAPI VERSION 1 · Markt forever/pvp/horde/eu · Bezeichnung PvP Horde (EU) · passt true
+[06.12. 08:53:57] AHLEDGER-API erstes Item: updated 1796543151 (Unixzeit) · snapshot false · market forever/pvp/horde/eu · Alter Addon 0.1 Std. · Cloud-Tabelle 0.8 Std. · je Item gilt die neuere
+[06.12. 08:53:35] AHLEDGER-API AHledgerAPI VERSION 1 · Markt forever/pvp/horde/eu · Bezeichnung PvP Horde (EU) · passt true
+[06.12. 08:46:49] AHLEDGER-API erstes Item: updated 1796543151 (Unixzeit) · snapshot false · market forever/pvp/horde/eu · Alter Addon 0.0 Std. · Cloud-Tabelle 0.7 Std. · je Item gilt die neuere
+[06.12. 08:46:30] AHLEDGER-API AHledgerAPI VERSION 1 · Markt forever/pvp/horde/eu · Bezeichnung PvP Horde (EU) · passt true
+[05.12. 22:27:01] AHLEDGER-API erstes Item: updated 1796358219 (Unixzeit) · snapshot true · market forever/pvp/horde/eu · Alter Addon 41.1 Std. · Cloud-Tabelle 1.3 Std. · je Item gilt die neuere
+[05.12. 22:26:59] AHLEDGER-API AHledgerAPI VERSION 1 · Markt forever/pvp/horde/eu · Bezeichnung PvP Horde (EU) · passt true
+[21.12. 07:35:11] ABBRECHEN AUCTION_CANCELED auctionID 113 (erwartet 740074823) -> fremd (ID passt nicht – eigene Auktionen werden geprüft), nichts geändert · Quelle Spiel · eigene nein
+[21.12. 07:35:10] ABBRECHEN CancelAuction aufgerufen, warte auf AUCTION_CANCELED
+[21.12. 07:35:10] ABBRECHEN Blizzard-Abbruch auctionID 740074823 · Item 11174
+[21.12. 07:35:10] ABBRECHEN Klick: Zeile auctionID 740074823 · Item 11174 · Menge 82 · Status unterboten · Preis 6787
+[20.12. 19:25:43] ABBRECHEN AUCTION_CANCELED auctionID 740080694 (erwartet nil) -> unerwartet, nichts geändert · Quelle Spiel · eigene ja
+[20.12. 19:25:40] ABBRECHEN AUCTION_CANCELED 1× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 737712947–737712947 · davon in eigenen Suchen gesehen 0
+[20.12. 19:25:40] ABBRECHEN AUCTION_CANCELED 1× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 737712930–737712930 · davon in eigenen Suchen gesehen 0
+[20.12. 19:25:40] ABBRECHEN AUCTION_CANCELED 1× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 737712785–737712785 · davon in eigenen Suchen gesehen 0
+[20.12. 19:25:40] ABBRECHEN AUCTION_CANCELED 1× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 737712735–737712735 · davon in eigenen Suchen gesehen 0
+[20.12. 19:25:40] ABBRECHEN AUCTION_CANCELED 1× in 0 s -> unerwartet, nichts geändert · Quelle Spiel · eigene nein · während Vollscan ja · auctionID 737712709–737712709 · davon in eigenen Suchen gesehen 0
+[20.12. 10:37:16] TT-RECHNUNG Item 6267: Selbstprobe: Zeilen 229 ≠ Liste nil
+[20.12. 08:58:54] TT-RECHNUNG Item 3482: Selbstprobe: Zeilen 1764 ≠ Liste nil
+[19.12. 17:11:19] TT-RECHNUNG Item 2580: Selbstprobe: Zeilen 238 ≠ Liste nil
+[19.12. 10:06:27] TT-RECHNUNG Item 2580: Selbstprobe: Zeilen 282 ≠ Liste nil
+[19.12. 10:06:26] TT-RECHNUNG Item 4307: Selbstprobe: Zeilen 282 ≠ Liste nil
+[19.12. 09:30:57] TT-RECHNUNG Item 2580: Selbstprobe: Zeilen 257 ≠ Liste nil
+[19.12. 09:29:36] TT-RECHNUNG Item 4249: Selbstprobe: Zeilen 868 ≠ Liste nil
+[14.12. 19:01:16] TT-RECHNUNG Item 14442: Selbstprobe: Zeilen 8381 ≠ Liste nil
+[14.12. 18:59:25] TT-RECHNUNG Item 4307: Selbstprobe: Zeilen 240 ≠ Liste nil
+[13.12. 19:11:41] TT-RECHNUNG Item 4307: Selbstprobe: Zeilen 265 ≠ Liste nil
+[21.12. 07:34:44] B1-MESSUNG summiert (22 Verkäufe, nicht für B1) · Item 11137 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 44060 s
+[21.12. 07:34:44] B1-MESSUNG summiert (4 Verkäufe, nicht für B1) · Item 11177 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 44049 s
+[21.12. 07:34:44] B1-MESSUNG summiert (2 Verkäufe, nicht für B1) · Item 11174 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 44086 s
+[20.12. 16:41:16] B1-MESSUNG 1:1 · Item 11174 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 4968 s
+[20.12. 15:25:55] B1-MESSUNG 1:1 · Item 4306 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 28476 s
+[20.12. 15:25:54] B1-MESSUNG 1:1 · Item 12184 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 28490 s
+[20.12. 15:18:09] B1-MESSUNG summiert (10 Verkäufe, nicht für B1) · Item 11174 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 4353 s
+[20.12. 15:18:09] B1-MESSUNG 1:1 · Item 11137 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 4595 s
+[20.12. 15:18:09] B1-MESSUNG summiert (11 Verkäufe, nicht für B1) · Item 11082 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 7321 s
+[20.12. 15:18:09] B1-MESSUNG 1:1 · Item 10939 · daysLeft 30.00000 · Feld8 0 · Feld9 0 · Feld10 0 · Ankunft laut Post vor 0 s · Ankunft − Verkauf bemerkt 4571 s
+[21.12. 08:13:04] TON-CHAT Systemmeldung · geschützt nein · Länge 62 · Muster nein
+[21.12. 08:03:05] TON-CHAT Systemmeldung · geschützt nein · Länge 66 · Muster nein
+[21.12. 08:00:04] TON-CHAT Systemmeldung · geschützt nein · Länge 26 · Muster nein
+[21.12. 08:00:04] TON-CHAT Systemmeldung · geschützt nein · Länge 43 · Muster nein
+[21.12. 08:00:04] TON-CHAT Systemmeldung · geschützt nein · Länge 48 · Muster nein
+[21.12. 08:00:04] TON-CHAT Systemmeldung · geschützt nein · Länge 64 · Muster nein
+[21.12. 08:00:04] TON-CHAT Systemmeldung · geschützt nein · Länge 39 · Muster nein
+[21.12. 08:00:04] TON-CHAT Systemmeldung · geschützt nein · Länge 46 · Muster nein
+[21.12. 07:53:04] TON-CHAT Systemmeldung · geschützt nein · Länge 63 · Muster nein
+[21.12. 07:52:02] TON-CHAT Systemmeldung · geschützt nein · Länge 55 · Muster nein
+[21.12. 07:35:48] TON-EREIGNIS OWNED_AUCTIONS_UPDATED · nil · nil · nil · Art verkauft = 4
+[21.12. 07:35:47] TON-EREIGNIS AUCTION_HOUSE_AUCTION_CREATED · Zahl 748483692 · nil · nil · Art verkauft = 4
+[21.12. 07:35:43] TON-EREIGNIS OWNED_AUCTIONS_UPDATED · nil · nil · nil · Art verkauft = 4
+[21.12. 07:35:28] TON-EREIGNIS UPDATE_PENDING_MAIL · nil · nil · nil · Art verkauft = 4
+[21.12. 07:35:12] TON-EREIGNIS OWNED_AUCTIONS_UPDATED · nil · nil · nil · Art verkauft = 4
+[21.12. 07:35:11] TON-EREIGNIS UPDATE_PENDING_MAIL · nil · nil · nil · Art verkauft = 4
+[21.12. 07:35:11] TON-EREIGNIS AUCTION_CANCELED · Zahl 113 · nil · nil · Art verkauft = 4
+[21.12. 07:35:11] TON-EREIGNIS UPDATE_PENDING_MAIL · nil · nil · nil · Art verkauft = 4
+[21.12. 07:35:11] TON-EREIGNIS AUCTION_HOUSE_SHOW_FORMATTED_NOTIFICATION · Zahl 1 · string · Zahl 113 · Art verkauft = 4
+[21.12. 07:35:06] TON-EREIGNIS OWNED_AUCTIONS_UPDATED · nil · nil · nil · Art verkauft = 4
+[20.12. 20:21:21] TON-ZAEHLER Systemmeldungen 22 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 309 (verkauft 23) · Töne 22
+[20.12. 19:21:24] TON-ZAEHLER Systemmeldungen 100 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 1139 (verkauft 5) · Töne 5
+[20.12. 18:43:53] TON-ZAEHLER Systemmeldungen 1 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 3 (verkauft 0) · Töne 0
+[20.12. 18:21:07] TON-ZAEHLER Systemmeldungen 0 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 211 (verkauft 0) · Töne 0
+[20.12. 16:59:20] TON-ZAEHLER Systemmeldungen 10 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 4 (verkauft 0) · Töne 0
+[20.12. 16:40:44] TON-ZAEHLER Systemmeldungen 71 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 6 (verkauft 0) · Töne 0
+[20.12. 15:20:29] TON-ZAEHLER Systemmeldungen 2 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 8 (verkauft 0) · Töne 1
+[20.12. 15:17:49] TON-ZAEHLER Systemmeldungen 83 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 1 (verkauft 0) · Töne 0
+[20.12. 14:12:46] TON-ZAEHLER Systemmeldungen 6 (geschützt 0, Verkauf erkannt 0) · Seller geschützt 0 / lesbar 0 · AH-Ereignisse 101 (verkauft 12) · Töne 13
+[20.12. 13:59:29] TON-ZAEHLER Systemmeldungen 16 (geschützt 4, Verkauf erkannt 0) · Seller geschützt 4 / lesbar 0 · AH-Ereignisse 3 (verkauft 0) · Töne 0
+[12.12. 21:48:40] FEE-ASK Item 5530 · Stückpreis 120 · Menge 140 · Laufzeit 3 · Gebühr 10500 · Preis gesamt 16800 · Anteil 62.5 %
+[12.12. 21:46:24] FEE-ASK Item 5530 · Stückpreis 120 · Menge 420 · Laufzeit 3 · Gebühr 31500 · Preis gesamt 50400 · Anteil 62.5 %
+[12.12. 20:16:56] FEE-ASK Item 5530 · Stückpreis 119 · Menge 190 · Laufzeit 3 · Gebühr 14250 · Preis gesamt 22610 · Anteil 63.0 %
+[12.12. 19:32:29] FEE-ASK Item 5530 · Stückpreis 116 · Menge 240 · Laufzeit 3 · Gebühr 18000 · Preis gesamt 27840 · Anteil 64.7 %
+[12.12. 19:30:46] FEE-ASK Item 5530 · Stückpreis 116 · Menge 224 · Laufzeit 3 · Gebühr 16800 · Preis gesamt 25984 · Anteil 64.7 %
+[12.12. 19:30:10] FEE-ASK Item 5530 · Stückpreis 115 · Menge 224 · Laufzeit 3 · Gebühr 16800 · Preis gesamt 25760 · Anteil 65.2 %
+[19.12. 00:18:42] UNTER30 15 Items ausgeblendet: eigener Median 7 Tage schon unter Ø30 (Ø30 passt nicht zum Markt), z. B. Item 2589 · eigener Median 21c aus 54 Einträgen · Ø30 48c (AHledger)
+[19.12. 00:18:42] UNTER30 Item 11084 · jetzt 7094c · Ø30 7950c (AHledger) · Verlauf: 19.12. 00:03 7094c×3351 eigen   18.12. 23:30 6997c×3583 eigen   18.12. 05:13 6498c×2097 eigen Vollscan
+[13.12. 07:41:08] UNTER30 109 Lockangebote (jetzt unter 10 % von Ø30) ausgeblendet
+[13.12. 07:41:08] UNTER30 3418 Items ausgeblendet: eigener Median 7 Tage schon unter Ø30 (Ø30 passt nicht zum Markt), z. B. Item 85 · eigener Median 7091c aus 49 Einträgen · Ø30 8671c (AHledger)
+[13.12. 07:41:08] UNTER30 Item 278265 · jetzt 6c · Ø30 22c (AHledger) · Verlauf: 13.12. 07:32 6c×29 eigen Vollscan   13.12. 06:47 6c×29 eigen Vollscan   13.12. 06:01 6c×29 eigen Vollscan
+[13.12. 07:41:08] UNTER30 Item 7099 · jetzt 25c · Ø30 100c (AHledger) · Verlauf: 13.12. 07:32 25c×10 eigen Vollscan   13.12. 06:47 100c×3 eigen Vollscan   13.12. 06:01 100c×3 eigen Vollscan
+[13.12. 07:41:08] UNTER30 Item 268417 · jetzt 150c · Ø30 608c (AHledger) · Verlauf: 13.12. 07:32 150c×269 eigen Vollscan   13.12. 06:47 150c×300 eigen Vollscan   13.12. 06:01 130c×348 eigen Vollscan
+[13.12. 07:41:08] UNTER30 Item 4660 · jetzt 400c · Ø30 1655c (AHledger) · Verlauf: 13.12. 06:47 400c×1 eigen Vollscan   13.12. 06:01 400c×1 eigen Vollscan   13.12. 05:37 400c×1 eigen Vollscan
+[13.12. 07:41:08] UNTER30 Item 4659 · jetzt 298c · Ø30 1338c (AHledger) · Verlauf: 13.12. 07:32 298c×6 eigen Vollscan   13.12. 06:47 298c×7 eigen Vollscan   13.12. 06:01 298c×7 eigen Vollscan
+[13.12. 07:41:08] UNTER30 Item 3365 · jetzt 277c · Ø30 1724c (AHledger) · Verlauf: 13.12. 07:32 277c×8 eigen Vollscan   13.12. 06:47 277c×8 eigen Vollscan   13.12. 06:01 277c×7 eigen Vollscan
+[21.12. 07:36:07] AHL-ABSATZ Item 250935 · Absatz 756/Tag · Menge 657 · Ø7 3316 · Stand vor 44 Min.
+[21.12. 07:36:07] AHL-ABSATZ Item 13464 · Absatz 19900/Tag · Menge 8098 · Ø7 2007 · Stand vor 44 Min.
+[21.12. 07:36:07] AHL-ABSATZ Item 3825 · Absatz 952/Tag · Menge 1091 · Ø7 1129 · Stand vor 44 Min.
+[21.12. 07:35:45] AHL-ABSATZ Item 279981 · Absatz 4139/Tag · Menge 8155 · Ø7 91 · Stand vor 44 Min.
+[21.12. 07:35:45] AHL-ABSATZ Item 2589 · Absatz 43762/Tag · Menge 40048 · Ø7 34 · Stand vor 44 Min.
+[21.12. 07:35:45] AHL-ABSATZ Item 4470 · Absatz 2738/Tag · Menge 1693 · Ø7 78 · Stand vor 44 Min.
+[21.12. 07:35:26] AHL-ABSATZ Item 10003 · Absatz 700/Tag · Menge 35 · Ø7 4350 · Stand vor 44 Min.
+[21.12. 07:35:03] AHL-ABSATZ Item 11174 · Absatz 696/Tag · Menge 1278 · Ø7 6858 · Stand vor 43 Min.
+[21.12. 07:34:53] AHL-ABSATZ Item 10051 · Absatz 891/Tag · Menge 428 · Ø7 16310 · Stand vor 43 Min.
+[21.12. 07:22:04] AHL-ABSATZ Item 118 · Absatz 1088/Tag · Menge 414 · Ø7 21 · Stand vor 30 Min.
+[20.12. 16:45:09] FLIP-LERNT 12 Flip-Zeilen nur beobachten (Weg flip 0 von 20 Fällen)
+[13.12. 07:40:21] FLIP-LERNT 7 Flip-Zeilen nur beobachten (Weg flip 0 von 20 Fällen)
+[12.12. 12:19:40] FLIP-LERNT 11 Flip-Zeilen nur beobachten (Weg flip 0 von 20 Fällen)
+[21.12. 07:22:17] MA4 Stufenbänder: 7948 Items, ohne Stufe 2 (0 %) · gespeichert 8285 · zurückgestellt 7406 · 1-25 10 Tage/2440 Items · 26-45 10 Tage/2017 Items · 46-60 10 Tage/1418 Items
+[20.12. 19:21:57] MA4 Stufenbänder: 7948 Items, ohne Stufe 2 (0 %) · gespeichert 8285 · zurückgestellt 7464 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 18:44:15] MA4 Stufenbänder: 7948 Items, ohne Stufe 2 (0 %) · gespeichert 8285 · zurückgestellt 8520 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 18:36:51] MA4 Stufenbänder: 7948 Items, ohne Stufe 2 (0 %) · gespeichert 8285 · zurückgestellt 8640 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 18:27:39] MA4 Stufenbänder: 7948 Items, ohne Stufe 2 (0 %) · gespeichert 8285 · zurückgestellt 7907 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 18:21:30] MA4 Stufenbänder: 7948 Items, ohne Stufe 3 (0 %) · gespeichert 8284 · zurückgestellt 7759 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 18:11:24] MA4 Stufenbänder: 7944 Items, ohne Stufe 7 (0 %) · gespeichert 8277 · zurückgestellt 7373 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 16:41:18] MA4 Stufenbänder: 7942 Items, ohne Stufe 7 (0 %) · gespeichert 8277 · zurückgestellt 21656 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 15:25:33] MA4 Stufenbänder: 7939 Items, ohne Stufe 7 (0 %) · gespeichert 8276 · zurückgestellt 8351 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 15:18:22] MA4 Stufenbänder: 7939 Items, ohne Stufe 7 (0 %) · gespeichert 8276 · zurückgestellt 78821 · 1-25 9 Tage/2434 Items · 26-45 9 Tage/2012 Items · 46-60 9 Tage/1408 Items
+[20.12. 15:13:16] FARM-BEUTE Sitzung 40 · Item 4135 ×1 · Quelle Chat quest · 15:13:16 · aktiv 3414 s
+[20.12. 15:10:47] FARM-BEUTE Sitzung 40 · Item 785 ×1 · Quelle Chat loot · 15:10:47 · aktiv 3265 s
+[20.12. 15:10:18] FARM-BEUTE Sitzung 40 · Item 256037 ×1 · Quelle Chat loot · 15:10:18 · aktiv 3236 s
+[20.12. 15:09:36] FARM-BEUTE Sitzung 40 · Item 256037 ×1 · Quelle Chat loot · 15:09:36 · aktiv 3194 s
+[20.12. 15:07:55] FARM-BEUTE Sitzung 40 · Item 4338 ×1 · Quelle Chat loot · 15:07:55 · aktiv 3093 s
+[20.12. 15:07:54] FARM-BEUTE Sitzung 40 · Item 3901 ×1 · Quelle Chat loot · 15:07:54 · aktiv 3092 s
+[20.12. 15:06:58] FARM-BEUTE Sitzung 40 · Item 3771 ×1 · Quelle Chat loot · 15:06:58 · aktiv 3036 s
+[20.12. 15:04:35] FARM-BEUTE Sitzung 40 · Item 2734 ×1 · Quelle Chat loot · 15:04:35 · aktiv 2893 s
+[20.12. 15:03:15] FARM-BEUTE Sitzung 40 · Item 1708 ×1 · Quelle Chat loot · 15:03:15 · aktiv 2813 s
+[20.12. 15:03:15] FARM-BEUTE Sitzung 40 · Item 3797 ×1 · Quelle Chat loot · 15:03:15 · aktiv 2813 s
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Items mit beiden Werten 1254 · stimmt 233 · unzuverlässig 989 · offen 32 · Zellen ≥ 20 Items: 12 · letzter Lauf 20.12. 19:25 (1244 Items)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle misc/1s-1g · n 270 · Median AHledger/eigen 10.53 · Korrektur 0.09 · stimmt 16 % (von 265 bewertet)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle consum/1s-1g · n 237 · Median AHledger/eigen 10.61 · Korrektur 0.09 · stimmt 23 % (von 226 bewertet)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle gear2/1s-1g · n 232 · Median AHledger/eigen 3.65 · Korrektur 0.27 · stimmt 25 % (von 232 bewertet)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle consum/<1s · n 123 · Median AHledger/eigen 4.60 · Korrektur 0.22 · stimmt 29 % (von 123 bewertet)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle gear2/1g-10g · n 78 · Median AHledger/eigen 8.78 · Korrektur 0.11 · stimmt 17 % (von 70 bewertet)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle misc/<1s · n 60 · Median AHledger/eigen 28.63 · Korrektur 0.03 · stimmt 13 % (von 60 bewertet)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle leather/1s-1g · n 39 · Median AHledger/eigen 34.80 · Korrektur 0.03 · stimmt 0 % (von 39 bewertet)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle misc/1g-10g · n 34 · Median AHledger/eigen 7.70 · Korrektur 0.13 · stimmt 27 % (von 33 bewertet)
+[20.12. 20:21:21] AHL-ABSATZ-FILTER Zelle metal/1s-1g · n 31 · Median AHledger/eigen 48.96 · Korrektur 0.02 · stimmt 0 % (von 31 bewertet)
+[21.12. 07:35:47] EINSTELLEN Item 11174 · Menge 80 · Auktionen 1 · Laufzeit 1 · Preis 5994/Stück, 479520 gesamt · Gebühr erwartet 4, abgezogen 4 (0.00 % vom Preis) · Günstigstes 5995 · Mindestpreis 3091 (cost)
+[21.12. 07:35:47] EINSTELLEN Item 11174 · Menge 80 × 1 Auktion(en) · Laufzeit 1 (2 Std.) · Stückpreis 5994 · Gebühr erwartet 4 · abgezogen nicht gemessen
+[20.12. 19:20:13] EINSTELLEN Item 11177 · Menge 11 · Auktionen 1 · Laufzeit 3 · Preis 11293/Stück, 124223 gesamt · Gebühr erwartet 6, abgezogen 6 (0.00 % vom Preis) · Günstigstes 11294 · Mindestpreis 5520 (cost)
+[20.12. 19:20:13] EINSTELLEN Item 11177 · Menge 11 × 1 Auktion(en) · Laufzeit 3 (24 Std.) · Stückpreis 11293 · Gebühr erwartet 6 · abgezogen nicht gemessen
+[20.12. 19:20:07] EINSTELLEN Item 11137 · Menge 563 · Auktionen 1 · Laufzeit 3 · Preis 812/Stück, 457156 gesamt · Gebühr erwartet 337, abgezogen 337 (0.07 % vom Preis) · Günstigstes 813 · Mindestpreis 1365 (cost)
+[20.12. 19:20:07] EINSTELLEN Item 11137 · Menge 563 × 1 Auktion(en) · Laufzeit 3 (24 Std.) · Stückpreis 812 · Gebühr erwartet 337 · abgezogen nicht gemessen
+[20.12. 19:19:50] EINSTELLEN Item 11174 · Menge 84 · Auktionen 1 · Laufzeit 3 · Preis 6787/Stück, 570108 gesamt · Gebühr erwartet 50, abgezogen 50 (0.01 % vom Preis) · Günstigstes 6788 · Mindestpreis 3091 (cost)
+[20.12. 19:19:50] EINSTELLEN Item 11174 · Menge 84 × 1 Auktion(en) · Laufzeit 3 (24 Std.) · Stückpreis 6787 · Gebühr erwartet 50 · abgezogen nicht gemessen
+[20.12. 14:01:16] EINSTELLEN Item 10939 · Menge 6 · Auktionen 1 · Laufzeit 1 · Preis 588/Stück, 3528 gesamt · Gebühr erwartet 1, abgezogen 1 (0.03 % vom Preis) · Günstigstes 589 · Mindestpreis 180 (cost)
+[20.12. 14:01:16] EINSTELLEN Item 10939 · Menge 6 × 1 Auktion(en) · Laufzeit 1 (2 Std.) · Stückpreis 588 · Gebühr erwartet 1 · abgezogen nicht gemessen
+[20.12. 19:33:04] TON-WEG Ton 120 · Weg erkannt (Post/AH-Liste)
+[20.12. 19:25:43] TON-WEG Ton 120 · Weg benachrichtigung
+[20.12. 19:23:52] TON-WEG Ton 120 · Weg erkannt (Post/AH-Liste)
+[20.12. 19:22:36] TON-WEG Ton 120 · Weg benachrichtigung
+[20.12. 19:22:03] TON-WEG Ton 120 · Weg erkannt (Post/AH-Liste)
+[20.12. 19:21:58] TON-WEG Ton 120 · Weg benachrichtigung
+[20.12. 15:18:28] TON-WEG Ton 120 · Weg erkannt (Post/AH-Liste)
+[20.12. 14:09:32] TON-WEG Ton 120 · Weg benachrichtigung
+[20.12. 14:00:04] TON-WEG Ton 120 · Weg erkannt (Post/AH-Liste)
+[20.12. 13:17:39] TON-WEG Ton 120 · Weg benachrichtigung
+[21.12. 07:37:24] EINKAUF-ZEIT Art Kategorie · 1. Live-Zeile 0.2 s · Scan-Zeile - · Ende 23.0 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 19836, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 39 (Ø 0.5 s) · HasFull true · Grund vollständig · Zeilen Blizzard 19836 · Reihenfolge Preis 9262 Brüche / 19836 · Sortierung 0↑
+[20.12. 19:20:44] EINKAUF-ZEIT Art Name · 1. Live-Zeile 0.2 s · Scan-Zeile - · Ende 0.2 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 2, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 0 (Ø -) · HasFull true · Grund vollständig · Zeilen Blizzard 2 · Reihenfolge Preis aufsteigend · Sortierung 0↑
+[20.12. 18:52:37] EINKAUF-ZEIT Art Name · 1. Live-Zeile 0.8 s · Scan-Zeile - · Ende 0.8 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 2, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 0 (Ø -) · HasFull true · Grund vollständig · Zeilen Blizzard 2 · Reihenfolge Preis aufsteigend · Sortierung 0↑
+[20.12. 13:09:35] EINKAUF-ZEIT Art Kategorie+Qualität · 1. Live-Zeile 0.3 s · Scan-Zeile - · Ende 15.9 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 7000, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 20 (Ø 0.8 s) · HasFull false · Grund Ruhe (keine neue Antwort) · Zeilen Blizzard 10500 · Reihenfolge Preis 4875 Brüche / 10500 · Sortierung 0↑
+[20.12. 12:48:24] EINKAUF-ZEIT Art Kategorie+Qualität · 1. Live-Zeile 0.6 s · Scan-Zeile - · Ende 42.3 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 19500, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 43 (Ø 0.7 s) · HasFull true · Grund vollständig · Zeilen Blizzard 21900 · Reihenfolge Preis 10142 Brüche / 21900 · Sortierung 0↑
+[20.12. 12:45:56] EINKAUF-ZEIT Art Kategorie+Qualität · 1. Live-Zeile 1.8 s · Scan-Zeile - · Ende 38.0 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 18211, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 43 (Ø 0.8 s) · HasFull true · Grund vollständig · Zeilen Blizzard 21881 · Reihenfolge Preis 10142 Brüche / 21881 · Sortierung 0↑
+[20.12. 12:45:14] EINKAUF-ZEIT Art Kategorie · 1. Live-Zeile 0.2 s · Scan-Zeile - · Ende 8.9 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 5500, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 10 (Ø 0.7 s) · HasFull false · Grund Ruhe (keine neue Antwort) · Zeilen Blizzard 5500 · Reihenfolge Preis 2545 Brüche / 5500 · Sortierung 0↑
+[20.12. 11:30:35] EINKAUF-ZEIT Art Kategorie+Qualität · 1. Live-Zeile 0.1 s · Scan-Zeile - · Ende 41.6 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 12500, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 40 (Ø 0.8 s) · HasFull true · Grund vollständig · Zeilen Blizzard 20449 · Reihenfolge Preis 9542 Brüche / 20449 · Sortierung 0↑
+[20.12. 11:25:23] EINKAUF-ZEIT Art Name · 1. Live-Zeile 0.2 s · Scan-Zeile - · Ende 0.2 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 2, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 0 (Ø -) · HasFull true · Grund vollständig · Zeilen Blizzard 2 · Reihenfolge Preis aufsteigend · Sortierung 0↑
+[20.12. 11:25:19] EINKAUF-ZEIT Art Name · 1. Live-Zeile 0.2 s · Scan-Zeile - · Ende 0.2 s (fertig) · Seiten ?/? (abgeschnitten 0) · Ø - je Seite · Angebote 0 von ? · Live-Zeilen 1, Scan-Zeilen 0 · günstigstes auf Seite ? · Seite 0 aufsteigend ? · Sortier-API keine · altes AH nein · modern: Nachlade-Anfragen 0 (Ø -) · HasFull true · Grund vollständig · Zeilen Blizzard 1 · Reihenfolge Preis aufsteigend · Sortierung 0↑
+[21.12. 07:40:47] DE-UEBERSICHT Kandidaten 239 · Stufen 3 (davon 0 mit oberer Schranke) · ab 1: 3 Stufen/239 Teile · ab 3: 3 Stufen/239 Teile · ab 5: 3 Stufen/239 Teile · ab 10: 3 Stufen/239 Teile · ab 20: 3 Stufen/239 Teile · Einstellung ab 50
+[21.12. 07:40:43] DE-UEBERSICHT Kandidaten 235 · Stufen 3 (davon 0 mit oberer Schranke) · ab 1: 3 Stufen/235 Teile · ab 3: 3 Stufen/235 Teile · ab 5: 3 Stufen/235 Teile · ab 10: 3 Stufen/235 Teile · ab 20: 3 Stufen/235 Teile · Einstellung ab 50
+[21.12. 07:40:19] DE-UEBERSICHT Kandidaten 217 · Stufen 3 (davon 0 mit oberer Schranke) · ab 1: 3 Stufen/217 Teile · ab 3: 3 Stufen/217 Teile · ab 5: 3 Stufen/217 Teile · ab 10: 3 Stufen/217 Teile · ab 20: 3 Stufen/217 Teile · Einstellung ab 50
+[21.12. 07:40:15] DE-UEBERSICHT Kandidaten 224 · Stufen 3 (davon 0 mit oberer Schranke) · ab 1: 3 Stufen/224 Teile · ab 3: 3 Stufen/224 Teile · ab 5: 3 Stufen/224 Teile · ab 10: 3 Stufen/224 Teile · ab 20: 3 Stufen/224 Teile · Einstellung ab 50
+[21.12. 07:40:08] DE-UEBERSICHT Kandidaten 223 · Stufen 3 (davon 0 mit oberer Schranke) · ab 1: 3 Stufen/223 Teile · ab 3: 3 Stufen/223 Teile · ab 5: 3 Stufen/223 Teile · ab 10: 3 Stufen/223 Teile · ab 20: 3 Stufen/223 Teile · Einstellung ab 50
+[21.12. 07:38:20] DE-UEBERSICHT Kandidaten 220 · Stufen 3 (davon 0 mit oberer Schranke) · ab 1: 3 Stufen/220 Teile · ab 3: 3 Stufen/220 Teile · ab 5: 3 Stufen/220 Teile · ab 10: 3 Stufen/220 Teile · ab 20: 3 Stufen/220 Teile · Einstellung ab 50
+[21.12. 07:38:17] DE-UEBERSICHT Kandidaten 229 · Stufen 3 (davon 0 mit oberer Schranke) · ab 1: 3 Stufen/229 Teile · ab 3: 3 Stufen/229 Teile · ab 5: 3 Stufen/229 Teile · ab 10: 3 Stufen/229 Teile · ab 20: 3 Stufen/229 Teile · Einstellung ab 50
+[21.12. 07:37:27] DE-UEBERSICHT Kandidaten 228 · Stufen 3 (davon 0 mit oberer Schranke) · ab 1: 3 Stufen/228 Teile · ab 3: 3 Stufen/228 Teile · ab 5: 3 Stufen/228 Teile · ab 10: 3 Stufen/228 Teile · ab 20: 3 Stufen/228 Teile · Einstellung ab 50
+[21.12. 07:37:00] DE-UEBERSICHT Kandidaten 0 · Stufen 0 (davon 0 mit oberer Schranke) · ab 1: 0 Stufen/0 Teile · ab 3: 0 Stufen/0 Teile · ab 5: 0 Stufen/0 Teile · ab 10: 0 Stufen/0 Teile · ab 20: 0 Stufen/0 Teile · Einstellung ab 50
+[20.12. 13:17:11] DE-UEBERSICHT Kandidaten 123 · Stufen 5 (davon 0 mit oberer Schranke) · ab 1: 4 Stufen/122 Teile · ab 3: 4 Stufen/122 Teile · ab 5: 4 Stufen/122 Teile · ab 10: 4 Stufen/122 Teile · ab 20: 4 Stufen/122 Teile · Einstellung ab 50
+[20.12. 11:32:25] DE-WERT-VERGLEICH Item 4251 · Liste 1988 (Modus e, Gehirn false) · Tooltip 1985 (Modus e) · Grundlage band · Korrektur 1 · Entzauberungen 30
+[20.12. 10:20:33] DE-WERT-VERGLEICH Item 7419 · Liste 1995 (Modus e, Gehirn false) · Tooltip 1990 (Modus e) · Grundlage band · Korrektur 1 · Entzauberungen 30
+[13.12. 13:26:42] DE-WERT-VERGLEICH Item 252486 · Liste 803563 (Modus e, Gehirn false) · Tooltip 803561 (Modus g) · Grundlage hochgerechnet · Korrektur 1.020469131048 · Entzauberungen 0
+[20.12. 16:28:31] FARM-EP Sitzung 41 · Start auto · Ende Stadt/Gasthaus · aktiv 3262 s · EP 28592 · Ereignisse 76 · EP/Std 31555 · geschützt nein
+[20.12. 15:17:46] FARM-EP Sitzung 40 · Start auto · Ende Stadt/Gasthaus · aktiv 3414 s · EP 37837 · Ereignisse 144 · EP/Std 39898 · geschützt nein
+[20.12. 13:59:29] FARM-EP Sitzung 39 · Start auto · Ende Abmelden · aktiv 184 s · EP 8 · Ereignisse 1 · EP/Std 157 · geschützt nein
+[20.12. 13:47:59] FARM-EP Sitzung 38 · Start auto · Ende Ladebildschirm · aktiv 1596 s · EP 16782 · Ereignisse 97 · EP/Std 37854 · geschützt nein
+[20.12. 08:14:51] FARM-EP Sitzung 37 · Start auto · Ende Stadt/Gasthaus · aktiv 1 s · EP 0 · Ereignisse 0 · EP/Std 0 · geschützt nein
+[20.12. 08:11:35] FARM-EP Sitzung 36 · Start auto · Ende Ladebildschirm · aktiv 388 s · EP 3410 · Ereignisse 14 · EP/Std 31639 · geschützt nein
+[20.12. 08:03:52] FARM-EP Sitzung 35 · Start auto · Ende Ladebildschirm · aktiv 20 s · EP 0 · Ereignisse 0 · EP/Std 0 · geschützt nein
+[20.12. 08:03:30] FARM-EP Sitzung 34 · Start auto · Ende Ladebildschirm · aktiv 713 s · EP 12184 · Ereignisse 78 · EP/Std 61518 · geschützt nein
+[16.12. 18:56:11] HAENDLERPREIS Item 249796: Tabelle 150 -> Spiel 100 · Client 1.60.1/71427/16001
+[21.12. 07:24:01] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 3 · ungeladen 0 · 3775:0>0 5237:0>0 6947:0>0 6951:0>0 8926:0>0 8984:0>0 10918:0>0 250494:984>984 252027:6>6 252446:843>843 252492:426>426 253903:342>342 253905:345>345 253907:347>347 253909:353>353 253939:650>650 253941:674>674 253943:659>659
+[20.12. 18:29:21] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 3 · ungeladen 18 · 3775:0>? 5237:0>? 6947:0>? 6951:0>? 8926:0>? 8984:0>? 10918:0>? 250494:984>? 252027:6>? 252446:843>? 252492:426>? 253903:342>? 253905:345>? 253907:347>? 253909:353>? 253939:650>? 253941:674>? 253943:659>?
+[20.12. 18:13:08] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 3 · ungeladen 8 · 3775:0>0 5237:0>0 6947:0>0 6951:0>0 8926:0>0 8984:0>0 10918:0>0 250494:984>984 252027:6>6 252446:843>843 252492:426>? 253903:342>? 253905:345>? 253907:347>? 253909:353>? 253939:650>? 253941:674>? 253943:659>?
+[20.12. 16:42:57] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 3 · ungeladen 0 · 3775:0>0 5237:0>0 6947:0>0 6951:0>0 8926:0>0 8984:0>0 10918:0>0 250494:984>984 252027:6>6 252446:843>843 252492:426>426 253903:342>342 253905:345>345 253907:347>347 253909:353>353 253939:650>650 253941:674>674 253943:659>659
+[20.12. 12:45:29] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 3 · ungeladen 18 · 3775:0>? 5237:0>? 6947:0>? 6951:0>? 8926:0>? 8984:0>? 10918:0>? 250494:984>? 252027:6>? 252446:843>? 252492:426>? 253903:342>? 253905:345>? 253907:347>? 253909:353>? 253939:650>? 253941:674>? 253943:659>?
+[20.12. 10:22:49] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 3 · ungeladen 0 · 3775:0>0 5237:0>0 6947:0>0 6951:0>0 8926:0>0 8984:0>0 10918:0>0 250494:984>984 252027:6>6 252446:843>843 252492:426>426 253903:342>342 253905:345>345 253907:347>347 253909:353>353 253939:650>650 253941:674>674 253943:659>659
+[20.12. 07:25:01] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 2 · ungeladen 0 · 3775:0>0 5237:0>0 6947:0>0 6951:0>0 8926:0>0 8984:0>0 10918:0>0 250494:984>984 252027:6>6 252446:843>843 252492:426>426 253903:342>342 253905:345>345 253907:347>347 253909:353>353 253939:650>650 253941:674>674 253943:659>659
+[20.12. 06:27:09] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 3 · ungeladen 0 · 3775:0>0 5237:0>0 6947:0>0 6951:0>0 8926:0>0 8984:0>0 10918:0>0 250494:984>984 252027:6>6 252446:843>843 252492:426>426 253903:342>342 253905:345>345 253907:347>347 253909:353>353 253939:650>650 253941:674>674 253943:659>659
+[19.12. 19:25:08] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 3 · ungeladen 18 · 3775:0>? 5237:0>? 6947:0>? 6951:0>? 8926:0>? 8984:0>? 10918:0>? 250494:984>? 252027:6>? 252446:843>? 252492:426>? 253903:342>? 253905:345>? 253907:347>? 253909:353>? 253939:650>? 253941:674>? 253943:659>?
+[19.12. 19:13:21] HAENDLERPREIS-PRUEF Client 1.60.1/71542/16001 · Versuch 2 · ungeladen 0 · 3775:0>0 5237:0>0 6947:0>0 6951:0>0 8926:0>0 8984:0>0 10918:0>0 250494:984>984 252027:6>6 252446:843>843 252492:426>426 253903:342>342 253905:345>345 253907:347>347 253909:353>353 253939:650>650 253941:674>674 253943:659>659
+[20.12. 18:52:16] SERVER-BEREIT 4 Klicks nötig (3 nicht bereit) · Server bereit nach - · Klick nach 0.3 s · vorher Sniper-Kauf vor 0.3 s · letzte Anfrage vor 47.0 s
+[20.12. 18:52:15] SERVER-BEREIT 9 Klicks nötig (8 nicht bereit) · Server bereit nach - · Klick nach 0.7 s · vorher Sniper-Kauf vor 0.0 s · letzte Anfrage vor 46.0 s
+[20.12. 18:52:14] SERVER-BEREIT 9 Klicks nötig (8 nicht bereit) · Server bereit nach - · Klick nach 0.7 s · vorher Sniper-Kauf vor 0.0 s · letzte Anfrage vor 45.4 s
+[20.12. 18:52:14] SERVER-BEREIT 14 Klicks nötig (13 nicht bereit) · Server bereit nach 1.1 s · Klick nach 1.1 s · vorher Sniper-Kauf vor 0.0 s · letzte Anfrage vor 44.2 s
+[20.12. 18:52:13] SERVER-BEREIT 7 Klicks nötig (6 nicht bereit) · Server bereit nach - · Klick nach 0.7 s · vorher Sniper-Kauf vor 0.0 s · letzte Anfrage vor 43.5 s
+[20.12. 18:52:12] SERVER-BEREIT 21 Klicks nötig (20 nicht bereit) · Server bereit nach 1.8 s · Klick nach 1.8 s · vorher Sniper-Kauf vor 0.0 s · letzte Anfrage vor 41.7 s
+[20.12. 18:52:10] SERVER-BEREIT 9 Klicks nötig (8 nicht bereit) · Server bereit nach - · Klick nach 0.7 s · vorher Sniper-Kauf vor 0.0 s · letzte Anfrage vor 41.0 s
+[20.12. 18:52:09] SERVER-BEREIT 6 Klicks nötig (5 nicht bereit) · Server bereit nach - · Klick nach 0.4 s · vorher Sniper-Kauf vor 0.3 s · letzte Anfrage vor 40.6 s
+[20.12. 18:52:09] SERVER-BEREIT 15 Klicks nötig (14 nicht bereit) · Server bereit nach - · Klick nach 1.1 s · vorher Sniper-Kauf vor 0.0 s · letzte Anfrage vor 39.2 s
+[20.12. 18:52:08] SERVER-BEREIT 22 Klicks nötig (21 nicht bereit) · Server bereit nach 1.7 s · Klick nach 1.8 s · vorher Sniper-Kauf vor 0.3 s · letzte Anfrage vor 37.4 s
+[20.12. 10:49:06] SNIPER-WARTET Sperre buy (search) 20.0 s - Zeitlimit, Sniper sucht weiter
+[20.12. 09:02:21] SNIPER-WARTET Sperre buy (search) 20.1 s - Zeitlimit, Sniper sucht weiter
+[19.12. 19:36:08] SNIPER-WARTET Sperre buy (search) 20.0 s - Zeitlimit, Sniper sucht weiter
+[19.12. 19:28:11] SNIPER-WARTET Sperre buy (search) 20.1 s - Zeitlimit, Sniper sucht weiter
+[19.12. 17:37:57] SNIPER-WARTET Sperre buy (search) 20.0 s - Zeitlimit, Sniper sucht weiter
+[19.12. 17:35:11] SNIPER-WARTET Sperre buy 3.2 s - frei
+[19.12. 17:34:18] SNIPER-WARTET Sperre buy (search) 20.3 s - Zeitlimit, Sniper sucht weiter
+[19.12. 17:19:45] SNIPER-WARTET Sperre buy (search) 20.0 s - Zeitlimit, Sniper sucht weiter
+[19.12. 17:14:22] SNIPER-WARTET Sperre buy (search) 20.1 s - Zeitlimit, Sniper sucht weiter
+[19.12. 16:52:32] SNIPER-WARTET Sperre buy (search) 20.0 s - Zeitlimit, Sniper sucht weiter
+[21.12. 07:40:13] TT-LIVE Anfragen 3 (+5 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 1 · verworfen 1 · Drossel-Pausen 0 · vorab AH offen: 5 geholt, 7 frisch, 21 benötigt · warteten 1 (wartet: Server bremst 1) · Antworten 2 (Ø 0 s, längste 0 s) · noch offen 1 (verfallen 0) · Hintergrund-Liste 3
+[21.12. 07:38:15] TT-LIVE Anfragen 2 (+2 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 0 · verworfen 1 · Drossel-Pausen 0 · vorab AH offen: 5 geholt, 7 frisch, 21 benötigt · warteten 1 (wartet: Server bremst 1) · Antworten 1 (Ø 0 s, längste 0 s) · noch offen 1 (verfallen 0) · Hintergrund-Liste 2
+[21.12. 07:35:45] TT-LIVE Anfragen 1 (+0 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 0 · verworfen 0 · Drossel-Pausen 0 · vorab AH offen: 15 geholt, 1 frisch, 21 benötigt · warteten 1 (wartet: Server bremst 1) · Antworten 0 (Ø - s, längste 0 s) · noch offen 1 (verfallen 0) · Hintergrund-Liste 1
+[20.12. 19:20:23] TT-LIVE Anfragen 1 (+0 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 2, Pause 0 · neu gezeichnet 0 · verworfen 0 · Drossel-Pausen 91 · vorab AH offen: 15 geholt, 0 frisch, 21 benötigt · warteten 1 (wartet: Server bremst 1) · Antworten 0 (Ø - s, längste 0 s) · noch offen 1 (verfallen 0) · Hintergrund-Liste 1
+[20.12. 18:52:16] TT-LIVE Anfragen 0 (+0 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 0 · verworfen 0 · Drossel-Pausen 91 · vorab AH offen: 15 geholt, 2 frisch, 21 benötigt · warteten 0 (-) · Antworten 0 (Ø - s, längste 0 s) · noch offen 0 (verfallen 0) · Hintergrund-Liste 0
+[20.12. 18:52:15] TT-LIVE Anfragen 0 (+0 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 0 · verworfen 0 · Drossel-Pausen 90 · vorab AH offen: 15 geholt, 2 frisch, 21 benötigt · warteten 0 (-) · Antworten 0 (Ø - s, längste 0 s) · noch offen 0 (verfallen 0) · Hintergrund-Liste 0
+[20.12. 18:52:14] TT-LIVE Anfragen 0 (+0 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 0 · verworfen 0 · Drossel-Pausen 89 · vorab AH offen: 15 geholt, 2 frisch, 21 benötigt · warteten 0 (-) · Antworten 0 (Ø - s, längste 0 s) · noch offen 0 (verfallen 0) · Hintergrund-Liste 0
+[20.12. 18:52:13] TT-LIVE Anfragen 0 (+0 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 0 · verworfen 0 · Drossel-Pausen 88 · vorab AH offen: 15 geholt, 2 frisch, 21 benötigt · warteten 0 (-) · Antworten 0 (Ø - s, längste 0 s) · noch offen 0 (verfallen 0) · Hintergrund-Liste 0
+[20.12. 18:52:10] TT-LIVE Anfragen 0 (+0 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 0 · verworfen 0 · Drossel-Pausen 87 · vorab AH offen: 15 geholt, 2 frisch, 21 benötigt · warteten 0 (-) · Antworten 0 (Ø - s, längste 0 s) · noch offen 0 (verfallen 0) · Hintergrund-Liste 0
+[20.12. 18:52:09] TT-LIVE Anfragen 0 (+0 Material, 0 Material schon frisch < 2 Min.) · übersprungen: Drossel 0, Item < 60 s 0, Pause 0 · neu gezeichnet 0 · verworfen 0 · Drossel-Pausen 86 · vorab AH offen: 15 geholt, 2 frisch, 21 benötigt · warteten 0 (-) · Antworten 0 (Ø - s, längste 0 s) · noch offen 0 (verfallen 0) · Hintergrund-Liste 0
+[21.12. 07:43:03] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4367 · Kennung alt - neu i 748500917 · neu
+[20.12. 18:52:17] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736286892 · neu
+[20.12. 18:52:16] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736287028 · neu
+[20.12. 18:52:15] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736287191 · neu
+[20.12. 18:52:14] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736287321 · neu
+[20.12. 18:52:13] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736287454 · neu
+[20.12. 18:52:12] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736287520 · neu
+[20.12. 18:52:11] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736287950 · neu
+[20.12. 18:52:10] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736288106 · neu
+[20.12. 18:52:09] SNIPER-TREFFER Ziel 8176 · Einzel · Stückpreis 4410 · Kennung alt - neu i 736288197 · neu
+[20.12. 18:52:17] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.31 s · 1. Raste->gekauft 0.98 s · Rasten 1 · nicht bereit 0 · ohne Wirkung 0 · seit letztem Kauf: Rasten 12, gedrosselt 0, kürzester Abstand 0.000 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 11 · Rad-Ereignisse 12 (Bindung 0, Fenster 12) · Such-Pause läuft seit 47.0 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 11 · nicht bereit seit Suche/Kauf/Anfrage (s): 47.41/0.03/47.41 47.41/0.03/47.41 47.47/0.08/47.47 47.72/0.34/47.72 47.75/0.37/47.75 47.77/0.39/47.77 47.81/0.42/47.81 48.07/0.69/48.07 48.10/0.72/48.10 48.12/0.74/48.12
+[20.12. 18:52:16] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.24 s · 1. Raste->gekauft 0.40 s · Rasten 4 · nicht bereit 3 · ohne Wirkung 0 · seit letztem Kauf: Rasten 7, gedrosselt 0, kürzester Abstand 0.000 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 6 · Rad-Ereignisse 7 (Bindung 0, Fenster 7) · Such-Pause läuft seit 45.7 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 6 · nicht bereit seit Suche/Kauf/Anfrage (s): 46.67/0.65/46.67 46.69/0.67/46.69 46.71/0.69/46.71 47.04/0.31/47.04 47.04/0.31/47.04 47.07/0.34/47.07
+[20.12. 18:52:15] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.05 s · 1. Raste->gekauft 0.82 s · Rasten 8 · nicht bereit 7 · ohne Wirkung 0 · seit letztem Kauf: Rasten 13, gedrosselt 0, kürzester Abstand 0.018 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 12 · Rad-Ereignisse 13 (Bindung 0, Fenster 13) · Such-Pause läuft seit 45.1 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 12 · nicht bereit seit Suche/Kauf/Anfrage (s): 45.60/0.28/45.60 45.63/0.31/45.63 45.65/0.33/45.65 45.67/0.35/45.67 45.95/0.63/45.95 45.98/0.66/45.98 46.00/0.68/46.00 46.04/0.02/46.04 46.31/0.29/46.31 46.33/0.31/46.33
+[20.12. 18:52:14] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.30 s · 1. Raste->gekauft 0.62 s · Rasten 7 · nicht bereit 6 · ohne Wirkung 0 · seit letztem Kauf: Rasten 8, gedrosselt 0, kürzester Abstand 0.000 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 7 · Rad-Ereignisse 8 (Bindung 0, Fenster 8) · Such-Pause läuft seit 44.2 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 7 · nicht bereit seit Suche/Kauf/Anfrage (s): 44.93/0.70/44.93 44.93/0.70/44.93 44.95/0.73/44.95 44.98/0.75/44.98 45.27/1.05/45.27 45.30/1.08/45.30 45.36/0.03/45.36
+[20.12. 18:52:13] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.07 s · 1. Raste->gekauft 0.66 s · Rasten 2 · nicht bereit 1 · ohne Wirkung 0 · seit letztem Kauf: Rasten 9, gedrosselt 0, kürzester Abstand 0.000 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 8 · Rad-Ereignisse 9 (Bindung 0, Fenster 9) · Such-Pause läuft seit 43.3 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 8 · nicht bereit seit Suche/Kauf/Anfrage (s): 43.96/0.44/43.96 44.25/0.02/44.25 44.27/0.04/44.27 44.29/0.06/44.29 44.56/0.34/44.56 44.60/0.37/44.60 44.60/0.37/44.60 44.63/0.40/44.63
+[20.12. 18:52:12] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.18 s · 1. Raste->gekauft 1.47 s · Rasten 14 · nicht bereit 13 · ohne Wirkung 0 · seit letztem Kauf: Rasten 19, gedrosselt 0, kürzester Abstand 0.000 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 18 · Rad-Ereignisse 19 (Bindung 0, Fenster 19) · Such-Pause läuft seit 42.5 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 18 · nicht bereit seit Suche/Kauf/Anfrage (s): 42.42/0.69/42.42 42.45/0.73/42.45 42.45/0.73/42.45 42.49/0.76/42.49 42.79/1.07/42.79 42.82/1.10/42.82 42.84/1.12/42.84 42.86/1.13/42.86 43.14/1.42/43.14 43.17/1.45/43.17
+[20.12. 18:52:11] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.04 s · 1. Raste->gekauft 0.87 s · Rasten 6 · nicht bereit 5 · ohne Wirkung 0 · seit letztem Kauf: Rasten 13, gedrosselt 0, kürzester Abstand 0.000 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 12 · Rad-Ereignisse 13 (Bindung 0, Fenster 13) · Such-Pause läuft seit 40.9 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 12 · nicht bereit seit Suche/Kauf/Anfrage (s): 41.37/0.34/41.37 41.37/0.34/41.37 41.37/0.34/41.37 41.43/0.40/41.43 41.69/0.66/41.69 41.75/0.02/41.75 41.75/0.02/41.75 41.78/0.06/41.78 42.06/0.34/42.06 42.08/0.36/42.08
+[20.12. 18:52:10] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.16 s · 1. Raste->gekauft 0.68 s · Rasten 6 · nicht bereit 5 · ohne Wirkung 0 · seit letztem Kauf: Rasten 9, gedrosselt 0, kürzester Abstand 0.000 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 8 · Rad-Ereignisse 9 (Bindung 0, Fenster 9) · Such-Pause läuft seit 40.0 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 8 · nicht bereit seit Suche/Kauf/Anfrage (s): 40.64/0.31/40.64 40.67/0.33/40.67 40.68/0.35/40.68 40.71/0.38/40.71 41.00/0.66/41.00 41.02/0.00/41.02 41.07/0.04/41.07 41.09/0.06/41.09
+[20.12. 18:52:09] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.26 s · 1. Raste->gekauft 0.58 s · Rasten 8 · nicht bereit 7 · ohne Wirkung 0 · seit letztem Kauf: Rasten 8, gedrosselt 0, kürzester Abstand 0.019 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 7 · Rad-Ereignisse 8 (Bindung 0, Fenster 8) · Such-Pause läuft seit 39.1 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 7 · nicht bereit seit Suche/Kauf/Anfrage (s): 39.90/0.74/39.90 39.92/0.77/39.92 39.94/0.78/39.94 39.97/0.81/39.97 40.27/1.11/40.27 40.29/1.13/40.29 40.30/1.15/40.30
+[20.12. 18:52:08] SNIPER-KAUF Item 8176 · Treffer->1. Raste 0.09 s · 1. Raste->gekauft 1.20 s · Rasten 9 · nicht bereit 8 · ohne Wirkung 0 · seit letztem Kauf: Rasten 16, gedrosselt 0, kürzester Abstand 0.000 s · Kauf-Schritte 1 (gesendet 1, bestätigt 0), ohne Kauf 15 · Rad-Ereignisse 16 (Bindung 0, Fenster 16) · Such-Pause läuft seit 38.3 s (bis 1.2 s nach der letzten Raste) · Gründe: gesendet 1, nicht bereit 15 · nicht bereit seit Suche/Kauf/Anfrage (s): 38.44/1.35/38.44 38.47/1.38/38.47 38.49/1.40/38.49 38.51/1.42/38.51 38.79/1.70/38.79 38.81/1.72/38.81 38.83/1.74/38.83 38.83/1.74/38.83 39.19/0.03/39.19 39.21/0.05/39.21
+[20.12. 18:52:19] SNIPER-RASTEN 4 Rasten seit der letzten Zeile SNIPER-KAUF in 0.0 s · bestätigte Käufe ohne eigene Zeile 0 · Kauf-Schritte 0 (gesendet 0, bestätigt 0), ohne Kauf 4 · Rad-Ereignisse 4 (Bindung 0, Fenster 4) · Such-Pause 48.3 s, Suche wieder (Grund: 1.2 s nach der letzten Raste) · Gründe: nicht bereit 4 · nicht bereit seit Suche/Kauf/Anfrage (s): 48.42/1.04/48.42 48.44/1.06/48.44 48.46/1.08/48.46 48.46/1.08/48.46
+[20.12. 12:49:46] SNIPER-RASTEN 0 Rasten · Rad-Ereignisse 2 (Bindung 0, Fenster 2) · davon vor der Raste verworfen 2: kein Treffer wartet (Fenster blättert) 2
+[20.12. 12:49:42] SNIPER-RASTEN 0 Rasten · Rad-Ereignisse 4 (Bindung 0, Fenster 4) · davon vor 
