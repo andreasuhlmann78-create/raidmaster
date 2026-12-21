@@ -17226,3 +17226,20 @@ AHS-TB1 MITTEL (Anzeige verständlich, psychologie.md): Chatzeile beim Einloggen
       des eigenen Rechners, Tabelle alle Rechner; nur zur Kenntnis.
     Hinweis: Die Markt-Tabelle ist heute zum ersten Mal seit 16.11. neu committet – keine Fallzahl liegt mehr unter der Repo-Fassung 16.11.
       (Entzaubern 2:4:a 1279 -> 1302), Fallzahl-Regel (Entscheid 25.11. 06:31) damit erfüllt. Bericht berichte/Pruef-Sitzung/2026-12-20-0547-markt-tabellen.txt.
+
+>>> KERN-ABGLEICH 21.12.2026 – BEFUND (GRÖSSER als 20.12.): Zellen, die nicht aufgehen 17 / 0 / 8 (JD5SLR5, NVITMSE, M6UO3AL; gestern 17 / 0 / 7).
+    Nur Befund, keine Lösung. Einzelheiten: testberichte/markt/kern/2026-12-21.md (Abschnitt "Harte Prüfung seit Kern-Start").
+    MININT-M6UO3AL (neuer Stand tage/20.12. = aktuell) – Journal Fälle/verkauft -> Kern Fälle/verkauft, gestern in Klammern:
+      misc:1 28/13 -> 23/10 (27/12 -> 25/10) · misc:2 15/4 -> 14/4 (15/4 -> 15/4, gestern "geht auf") ·
+      consum:1 15/9 -> 11/5 · consum:5 3/3 -> 2/2 · gear2:1 1/1 -> 0/0 · gear3:3 1/1 -> 0/0 · misc:4 7/2 -> 6/2 · misc:5 29/15 -> 23/10 (diese sechs unverändert).
+      Der Kern hat wieder 3 Fälle WENIGER, die er gestern hatte (misc:1 -2, misc:2 -1); der neue verkaufte misc:1-Fall des Journals kam nicht an.
+      Neue Fälle anderer Zellen kamen an (9: cloth:3, consum:2, consum:3, de:2, de:3 +2, de:4, herb:1, misc:3); Kern-Summe 189 -> 195, Journal 205 -> 215.
+      Verdacht, zu messen (wie 19./20.12.): Der Kern verliert Fälle, die er schon hatte.
+    DESKTOP-JD5SLR5 (neuer Stand tage/20.12.): dieselben 17 Zellen "FEHLT IM KERN", 294 Journal-Fälle, 231 im Kern (63 fehlen, gestern 63).
+      Neue Fälle kamen in Journal UND Kern an (herb:1 +19, cloth:3 +7, misc:3 +3, herb:2/herb:3/herb:5/misc:2/misc:4/misc:5 je +1).
+    DESKTOP-NVITMSE (neuer Stand tage/20.12.): 0 Zellen, die nicht aufgehen; "Kern hält ältere Fälle" 36 (gestern 34).
+    Verkauf ausserhalb 95 %: 1 / 2 / 4 (gestern 0 / 1 / 4).
+    Beobachtung (Verdacht, zu messen): Teil kern der Markt-Tabelle – 17 Zellen mit weniger Fällen als gestern (Kern = je Speicher nur der neueste Stand,
+      Fenster/Ring), z. B. gilde markt:gear2:3 234 120 -> 221 650, markt:misc:3 186 838 -> 178 148, markt:g:gear2 835 642 -> 817 169, sell:de:4 31 -> 30,
+      sell:consum:3 38 -> 37; markt gear3:3 9 512 -> 8 818. Bewertet n gilde JD5SLR5 1 816 989 -> 1 779 705. Alle Zellen bleiben n >= 30.
+      Alle Fallzahlen der Tabelle ausserhalb von kern (Entzaubern, Kaufen, Verkauf) sind gestiegen oder gleich -> Tabelle committet.
