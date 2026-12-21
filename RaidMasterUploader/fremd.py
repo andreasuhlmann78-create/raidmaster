@@ -405,21 +405,34 @@ def _num(v) -> str:
     return str(int(v))
 
 
-def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None) -> str:
-    out = ["-- Vom RaidMaster-Uploader geschrieben (UP-FREMD1). Nicht von Hand ändern – wird bis zu einmal je Stunde ersetzt.",
-           "-- " + NENNUNG + ". Nur die neueste Tabelle, nicht als eigener Scan verwenden.",
+def lua_text(stand: int, geholt: int, items: dict[int, tuple] | None, herkunft: dict | None = None) -> str:
+    """herkunft (eigene Preistabelle): {"bits": {iid: Bits}, "forever_stand", "zentral_stand", "forever", "zentral"} oder None (Datei wie bis 2.3.49)."""
+    bits = (herkunft or {}).get("bits") or {}
+    out = ["-- Vom RaidMaster-Uploader geschrieben (UP-FREMD1). Nicht von Hand ändern – wird bis zu einmal je Stunde ersetzt."]
+    if herkunft:                                   # gemischte Datei: ohne Quellennennung
+        out.append("-- Marktdaten, nur die neueste Tabelle. Spalte herkunft = Bits der Felder aus der eigenen Preistabelle (0 = Rückfall-Tabelle).")
+    else:
+        out.append("-- " + NENNUNG + ". Nur die neueste Tabelle, nicht als eigener Scan verwenden.")
+    out += [
            "AHSentinelFremdDB = {",
            "\tformat = 1,",
-           '\tquelle = "AHledger",',
+           f'\tquelle = "{"Marktdaten" if herkunft else "AHledger"}",',
            f'\tmarkt = "{MARKT}",',
-           f'\tnennung = "{NENNUNG}",',
+           f'\tnennung = "{FOREVER_NENNUNG if herkunft else NENNUNG}",',
            f"\tstand = {int(stand)},",
            f"\tgeholt = {int(geholt)},",
-           "\tfelder = { " + ", ".join(f'"{x}"' for x in FELDER) + " },",
+           "\tfelder = { " + ", ".join(f'"{x}"' for x in FELDER + (("herkunft",) if herkunft else ())) + " },",
            "\t-- Kupfer; absatzTag = geschätzt verkaufte Stück je Tag; med7/med30 = Median 7/30 Tage; tief30/hoch30 = Tief/Hoch 30 Tage; nil = unbekannt",
-           "\titems = {"]
+           ]
+    if herkunft:
+        out.append(f"\therkunft = {{ forever_stand = {int(herkunft.get('forever_stand') or 0)}, zentral_stand = {int(herkunft.get('zentral_stand') or 0)}, "
+                   f"forever = {int(herkunft.get('forever') or 0)}, zentral = {int(herkunft.get('zentral') or 0)} }},")
+    out.append("\titems = {")
     for iid in sorted(items or {}):
-        out.append("\t\t" + _item_zeile(iid, items[iid]))
+        z = _item_zeile(iid, items[iid])
+        if herkunft:
+            z = z[:-3] + f", {int(bits.get(iid, 0))} }},"
+        out.append("\t\t" + z)
     out.append("\t},")
     out.append("}")
     return "\n".join(out) + "\n"
@@ -722,6 +735,66 @@ def spread(me: str) -> int:
     return int(me, 16) % 120 if re.fullmatch(r"[0-9a-f]{4}", me or "") else 60
 
 
+# Eigene Preistabelle für Forever (Server-Job forever.yml) im Zweig "forever" des privaten Daten-Repos.
+# Der Uploader MISCHT sie beim Schreiben von Fremd.lua in die Zentral-Tabelle: gleiche Datei, gleiche Felder -> AHSentinel liest ohne Änderung.
+# Zweig "ahledger" (und damit Verlauf/Training/Prüfstein im Server) bleibt rein.
+FOREVER_ZWEIG = "forever"
+FOREVER_TXT, FOREVER_META = "forever.txt", "forever.json"
+FOREVER_MAX = 7200                 # Forever-Stand älter als 2 Std. -> nur Zentral
+FOREVER_PRUEF = 600                # alle 10 Min. nachsehen, ob es einen neuen Forever-Stand gibt (ein Baum-Abruf, kein AHledger-Abruf)
+FOREVER_NENNUNG = "Market data"   # gemischte Datei: Nennung neutral, ohne Quelle
+FOREVER_MED7_TAGE, FOREVER_MED30_TAGE = 7, 30   # med7 bzw. med30/tief30/hoch30 erst aus Forever, wenn die eigene Tabelle so viele Tage hat
+# Bits je Item (Spalte "herkunft" in Fremd.lua; AHS liest nur Felder, die es kennt): 1 minBuyout, 2 median, 4 menge, 8 absatzTag,
+# 16 med7, 32 med30, 64 tief30, 128 hoch30 = Wert aus der Forever-Tabelle; 0 = alles aus der Zentral-Tabelle.
+# Position in parse_table-Tupeln: 0 median, 1 min, 2 menge, 3 med7, 4 med30, 5 tief30, 6 hoch30, 7 absatz x10.
+_BIT_POS = ((1, 1), (2, 0), (4, 2), (8, 7), (16, 3), (32, 4), (64, 5), (128, 6))
+
+
+def forever_parse(body: bytes, now: float) -> tuple[int, dict[int, tuple]]:
+    """Forever-Tabelle (Kommentarzeile, Kopf "GSF1|<markt>|<stand>|<n>", 9 Felder je Zeile) mit DENSELBEN Prüfungen wie parse_table."""
+    text = body.decode("ascii")
+    erste, _, rest = text.partition("\n")
+    if not erste.startswith("#") or not rest.startswith("GSF1|"):
+        raise ValueError("Forever-Kopf ungültig")
+    return parse_table(("AHL1|" + rest[5:]).encode("ascii"), now)
+
+
+def forever_mischen(zentral: dict[int, tuple], forever: dict[int, tuple] | None, meta: dict, now: float) -> tuple[dict, dict, str]:
+    """(Items für Fremd.lua, {iid: Bits}, Grund). Ohne gültige/aktive/frische Forever-Tabelle: Zentral unverändert (Bits leer).
+    Je Item: minBuyout, median, menge aus Forever; med7 ab FOREVER_MED7_TAGE, med30/tief30/hoch30 ab FOREVER_MED30_TAGE Tagen; absatzTag nur mit
+    meta "absatz" = true (Absatz noch nicht abgeglichen). Fehlt ein Forever-Wert (leer), bleibt der Zentral-Wert – nie leerer als die Zentral-Tabelle.
+    Items nur in Forever kommen dazu; Items nur in Zentral bleiben Zentral."""
+    if not forever:
+        return zentral, {}, "keine Forever-Tabelle"
+    if not meta.get("aktiv", False):
+        return zentral, {}, "Forever aus (Umschalter)"
+    if meta.get("markt") != KOPF_MARKT:
+        return zentral, {}, "Forever: anderer Markt"
+    stand = int(meta.get("stand") or 0)
+    if not 0 <= now - stand <= FOREVER_MAX:
+        return zentral, {}, "Forever-Stand älter als 2 Std."
+    tage = int(meta.get("tage") or 0)
+    nimm = {1, 2, 4}
+    if tage >= FOREVER_MED7_TAGE:
+        nimm.add(16)
+    if tage >= FOREVER_MED30_TAGE:
+        nimm |= {32, 64, 128}
+    if meta.get("absatz") is True:
+        nimm.add(8)
+    out, bits = dict(zentral), {}
+    for iid, f in forever.items():
+        z = zentral.get(iid)
+        r = list(z) if z else [None] * 8
+        b = 0
+        for bit, pos in _BIT_POS:
+            if bit in nimm and f[pos] is not None:
+                r[pos] = f[pos]
+                b |= bit
+        out[iid] = tuple(r)
+        bits[iid] = b
+    return out, bits, "gemischt"
+
+
 class Shared:
     """Zugriff auf den Zweig "ahledger" im privaten Daten-Repo über daten.GitHubAPI (Token aus daten_config.json)."""
 
@@ -775,6 +848,7 @@ class Fremd:
         self.clock = clock
         self.s = st.setdefault("fremd", {})
         self.said: set = set()
+        self._fv = None                            # Eigene Preistabelle: (Kennung, Vermerk, Items) der zuletzt gelesenen Forever-Tabelle (nur im Speicher)
 
     def enabled(self) -> bool:
         return enabled(self.cfg)
@@ -793,7 +867,8 @@ class Fremd:
         self.st.setdefault("daten", {})["fremd_status"] = {
             "status": str(self.s.get("status") or "")[:200], "letzter": int(self.s.get("letzter") or 0),
             "ok": int(self.s.get("ok_zeit") or 0), "version": self.version,
-            "weg": str(self.s.get("weg") or "")}                          # UP-FREMD-DOH: system / doh / system+doh
+            "weg": str(self.s.get("weg") or ""),                          # UP-FREMD-DOH: system / doh / system+doh
+            "forever": str(self.s.get("forever_status") or "")[:200]}     # eigene Preistabelle: gemischt / Grund für nur Zentral
         self.save()
 
     def tick(self) -> str | None:
@@ -809,6 +884,11 @@ class Fremd:
             self.maerkte_tick(now)
         except Exception as e:  # noqa: BLE001 – weitere Märkte sind Zusatz: nie den Preisabruf stören
             self._say_once("maerkte", f"Weitere Märkte: nicht lesbar ({net_reason(e)}) – nur unser Markt wie bisher.")
+        try:
+            self.forever_tick(now)
+        except Exception as e:  # noqa: BLE001 – Forever ist Zusatz: nie den Preisabruf stören, Zentral bleibt
+            self.s["forever_status"] = f"nicht lesbar ({net_reason(e)})"
+            self._say_once("forever", f"Eigene Preistabelle: nicht lesbar ({net_reason(e)}) – Preise aus der Zentral-Tabelle wie bisher.")
         if now < float(self.s.get("naechster") or 0):
             return None
         if self.shared is not None:
@@ -896,6 +976,61 @@ class Fremd:
         self.log("Weitere Märkte: " + ("; ".join(teile) + " für AHSentinel bereit" if teile else "keine Tabelle")
                  + (f"; noch ohne Tabelle: {', '.join(sorted(fehlt))}" if fehlt else "") + ".")
         return "geschrieben" if tabellen else "keine"
+
+    # -- Eigene Preistabelle (Forever) ---------------------------------------------------------------------------------------------
+    def _forever_lesen(self, now: float) -> tuple[list, dict, dict | None]:
+        """(Kennung, Vermerk, Items|None) des Zweigs "forever". Liest die Tabelle nur, wenn sich die Kennung geändert hat. Kaputt -> Items None."""
+        api = self.shared.api
+        head = api.head(FOREVER_ZWEIG)
+        if not head:
+            return [], {}, None
+        files = {e.get("path"): e.get("sha") for e in api.tree(head)}
+        if not files.get(FOREVER_TXT) or not files.get(FOREVER_META):
+            return [], {}, None
+        try:
+            meta = json.loads(api.blob_text(files[FOREVER_META]).decode("utf-8"))
+        except (ValueError, UnicodeDecodeError):
+            meta = None
+        if not isinstance(meta, dict):
+            return [files[FOREVER_TXT], None], {}, None
+        sig = [files[FOREVER_TXT], bool(meta.get("aktiv", False)), meta.get("absatz") is True, int(meta.get("tage") or 0)]
+        if self._fv and self._fv[0][0] == sig[0]:
+            return sig, meta, self._fv[2]
+        try:
+            stand, items = forever_parse(api.blob_text(files[FOREVER_TXT]), now)
+            if stand != int(meta.get("stand") or -1):
+                raise ValueError("Stand im Vermerk passt nicht zur Tabelle")
+        except (ValueError, UnicodeDecodeError) as e:
+            self._say_once("forever_kaputt", f"Eigene Preistabelle verworfen ({e}) – Preise aus der Zentral-Tabelle wie bisher.")
+            items = None
+        self._fv = (sig, meta, items)
+        return sig, meta, items
+
+    def forever_tick(self, now: float) -> str | None:
+        """Alle FOREVER_PRUEF Sek.: neuer Forever-Stand oder Umschalter geändert -> Fremd.lua mit der letzten Zentral-Tabelle neu mischen.
+        Rückgabe zum Testen: None/gleich/geschrieben/ohne_zentral."""
+        if self.shared is None or not self.addons_dir or not os.path.isdir(self.addons_dir):
+            return None
+        if now < float(self.s.get("forever_naechster") or 0):
+            return None
+        self.s["forever_naechster"] = int(now + FOREVER_PRUEF + spread(self.shared.me) % FOREVER_PRUEF)
+        sig, _meta, _items = self._forever_lesen(now)
+        alt_frisch = bool(self.s.get("forever_frisch"))
+        frisch = bool(_items) and bool(_meta.get("aktiv")) and 0 <= now - int(_meta.get("stand") or 0) <= FOREVER_MAX
+        if sig == self.s.get("forever_sig") and frisch == alt_frisch:
+            return "gleich"
+        meta_z, tsha = self.shared.read()
+        if not tsha or meta_z.get("markt") != MARKT:
+            self.s["forever_sig"] = sig
+            return "ohne_zentral"
+        body = self.shared.table(tsha)
+        try:
+            stand, items = parse_table(body, now)
+        except ValueError:
+            self.s["forever_sig"] = sig
+            return "ohne_zentral"
+        self._apply(body, stand, items, now, str(self.s.get("quelle") or "zentrale Tabelle"), geholt=int(meta_z.get("geholt") or stand))
+        return "geschrieben"
 
     # -- UP-FREMD-TEIL ------------------------------------------------------------------------------------------------------------
     def _tick_shared(self, now: float) -> str:
@@ -1080,19 +1215,40 @@ class Fremd:
         stat["zeile"] = gsfremd_line(stat)
         stat["quelle"] = quelle
         self.st.setdefault("daten", {})["fremd"] = stat
+        # eigene Forever-Tabelle einmischen (nur mit Daten-Repo); jeder Fehler -> Zentral unverändert
+        lua_stand, lua_items, herkunft, grund = stand, items, None, "ohne Daten-Repo"
+        if self.shared is not None:
+            try:
+                sig, fmeta, fitems = self._forever_lesen(now)
+                lua_items, bits, grund = forever_mischen(items, fitems, fmeta, now)
+                self.s["forever_sig"] = sig
+                if bits:
+                    fst = int(fmeta.get("stand") or 0)
+                    lua_stand = max(int(stand), fst)
+                    herkunft = {"bits": bits, "forever_stand": fst, "zentral_stand": int(stand),
+                                "forever": sum(1 for b in bits.values() if b), "zentral": sum(1 for i in lua_items if not bits.get(i))}
+            except Exception as e:  # noqa: BLE001
+                lua_items, herkunft, grund = items, None, f"nicht lesbar ({net_reason(e)})"
+        self.s["forever_status"] = grund
+        self.s["forever_frisch"] = herkunft is not None
+        if herkunft:
+            self.s.update({"forever_stand": herkunft["forever_stand"], "forever_items": herkunft["forever"]})
         wrote = 0
         if not self.addons_dir or not os.path.isdir(self.addons_dir):
             self._say_once("adir", "Fremdpreise: AddOns-Ordner von Forever unbekannt – Datei für AHSentinel nicht geschrieben "
                                    "(addons_pfad in uploader_config.json eintragen).")
         else:
             try:
-                wrote = write_addon(self.addons_dir, lua_text(stand, geholt, items))
+                wrote = write_addon(self.addons_dir, lua_text(lua_stand, geholt, lua_items, herkunft))
             except OSError as e:
                 self.log(f"Fremdpreise: Datei für AHSentinel nicht geschrieben ({e.__class__.__name__}).")
         self.s.update({"status": "ok" if quelle.startswith("selbst") else f"ok ({quelle})", "stand": int(stand),
                        "items": len(items), "bytes": len(body), "datei_bytes": wrote, "ok_zeit": int(now), "quelle": quelle})
         self._done()
         when = time.strftime('%d.%m. %H:%M', time.localtime(stand))
+        if herkunft:
+            self.log(f"Eigene Preistabelle (Stand {time.strftime('%d.%m. %H:%M', time.localtime(herkunft['forever_stand']))}): "
+                     f"{herkunft['forever']} Items daraus, {herkunft['zentral']} aus der Zentral-Tabelle.")
         if quelle == "zentrale Tabelle":                 # UP-FREMD-ZENTRAL: Wortlaut laut Auftrag
             self.log(f"Fremdpreise: zentrale Tabelle (Stand {when}) übernommen – {len(items)} Items, "
                      f"{'für AHSentinel bereit' if wrote else 'nicht geschrieben'}. Abgleich: {stat['zeile']}")

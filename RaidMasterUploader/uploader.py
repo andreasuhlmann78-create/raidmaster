@@ -80,7 +80,7 @@ try:                     # ARCHIV-UPLOADER1 (2.3.47): fehlt archiv.py/svfilter.p
 except Exception:  # noqa: BLE001
     archiv = None
 
-VERSION = "2.3.48"
+VERSION = "2.3.50"
 SHOT_WINDOW = (-30, 180)          # Bild darf so viele Sekunden vor/nach der gemerkten Zeit entstanden sein
 SHOT_MAX_BYTES = 9 * 1024 * 1024
 SHOT_MAX_AGE = 14 * 86400

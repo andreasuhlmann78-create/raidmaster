@@ -43,6 +43,8 @@ RaidMaster Uploader – sends the RaidMaster data from the raid leader's PC to t
    private and write, only then saves archiv_config.json; the same file later replaces the key). The archive gets numbers and short codes
    only – no player, character or item names. At most once per hour and account, in the background; the data upload is never held up.
    2.3.48: the same archive logic now also runs hourly on the server (from the data repo); nothing changes on the PC.
+   2.3.50: for WoW Forever (Horde, EU) lowest price, market price and quantity come from the server's own price table (checked every
+   10 min.); if an item is missing there or the table is older than 2 hours, the central table is used as before. Other markets unchanged.
    No prices (window: "Abruf nicht möglich")? Double-click Fremdpreise-Diagnose.bat and pass on the text.
    AHledger: https://ahledger.com – you can contribute your own scans there to make the prices better for everyone.
 
