@@ -1,3 +1,14 @@
+PRÜFUNG 0.65.903 (Supervisor 21.12. 06:15, Sicherheits-Wecker, Diff 902 -> 903) – H187 (Stück-Filter blendet sichtbare Angebote aus) im Code ANGENOMMEN. Kein neuer Befund.
+ Keine RELEASE FREI (Entscheid 17:49 gilt weiter: noch H186-Trennung + H185-Diag, dann Test). H186-Trennung, H188, H185, H189, H190, H191, H193 bleiben offen.
+ Zip md5 77c08f19 ✓ (= Bericht 0516), 122 Dateien ✓, addon_check OK (kein FEHLER). DEBuy.lua Syntax mit Lua 5.5 (lupa) OK. Datei-Abgleich (diff -rq, je eigener
+ Ordner): genau DEBuy.lua, AHAnalyzerPro.lua (nur Version), toc, CHANGELOG EN/DE ✓ (= Bericht). Sniper/Buy/Seller/Books/Watcher/MarketCore unverändert – Kaufweg unverändert ✓.
+ DB:BandFilter Zeile für Zeile: Item-Schlüssel je itemID -> gleiche Band-Zuordnung für alle Zeilen ✓; je Item EINMAL max(Scan-Menge, sichtbare Stück unter Lohnt bis)
+ (max statt Summe -> keine Doppelzählung von Scan- und Live-Zeilen) ✓; qtyIsTotal zählt 1 ✓; ohne Scan unverändert ✓; Preis fehlt -> wie 902 ✓.
+ Eigener Nachbau (BandFilter aus beiden Zips, Stubs, Lua 5.5): Wickeltücher-Fall Scan 0 + Zeile unter Lohnt bis, ab 1: 902 n 0 (ausgeblendet) -> 903 n 1 (sichtbar) ✓;
+ s699 (bis zu 326, Scan 44): n 44 in beiden ✓; Zeilen 2 + 1, Scan 0, ab 3: 902 n 0 -> 903 n 3 ✓; ohne Scan 4 Stück, ab 5: ausgeblendet in beiden ✓;
+ zwei Items 1 + 44: n 45 (ab 45 sichtbar, ab 46 ausgeblendet) ✓. CHANGELOG EN/DE klar, freundlich, ohne Nummern/Namen ✓.
+ Verdacht im Auftrag (blaue 56–80-Teile seit 898) bleibt "zu messen": im Spiel per Diag DE-UEBERSICHT bestätigen (Spieltest).
+
 PRÜFUNG 0.65.902 (Supervisor 20.12. 08:14, Sicherheits-Wecker, Diff 901 -> 902) – H192 (Splitter-Wert) im Code ANGENOMMEN; Hinweis H193 NIEDRIG (Leistung, Verdacht, zu messen).
  Keine RELEASE FREI (Entscheid 17:49 gilt weiter). H186-Trennung, H187, H188, H185, H189, H190, H191 bleiben offen.
  Zip md5 0acf335e ✓ (= Bericht 0739), 122 Dateien ✓, addon_check OK (kein FEHLER). Lua-Syntax hier mit Lua 5.5 geprüft: nur Forecast.lua Z. 282 (Zuweisung an

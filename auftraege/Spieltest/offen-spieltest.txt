@@ -1,3 +1,8 @@
+NEU ZU TESTEN (Supervisor 21.12. 06:15, Sicherheits-Wecker): 0.65.903 im Code ANGENOMMEN (H187 Stück-Filter). Abnahme (nur Geändertes):
+ 1) Entzauber-Schnäppchen, Filter "ab 1 Stück je Stufe": ein Angebot unter "Lohnt bis", dessen letzter Vollscan dort keins unter diesem Preis hatte (Fall Wickeltücher),
+ bleibt sichtbar; der Text "durch den Filter ausgeblendet" erscheint nur, wenn eine Stufe wirklich weniger Stück hat. 2) Stufe mit "bis zu n" (Suche, Gesamtmenge) zeigt
+ weiter die genaue Scan-Zahl. 3) Blaue 56–80-Teile: Diag DE-UEBERSICHT – erscheinen sie wieder (Verdacht im Auftrag)? Kauf/Gold unverändert.
+
 NEU ZU TESTEN (Supervisor 20.12. 08:14, Sicherheits-Wecker): 0.65.902 im Code ANGENOMMEN (H192 Splitter-Wert). Abnahme (nur Geändertes):
  1) Item mit Band n = 30 und 0 Splittern (z. B. Azurblaue Seidenhose wie Bild 06:28): Wert enthält jetzt Splitter (~23s04 statt 20s09 bei gleichen Preisen);
  Tooltip-Zeile "<Splitter>: gemessen über alle Stufen (n = …, … Treffer)" bzw. "Vorgabe + Messungen …" / "Vorgabe (noch keine Messungen)"; Ø-Spalte zeigt dieselben Zahlen.
