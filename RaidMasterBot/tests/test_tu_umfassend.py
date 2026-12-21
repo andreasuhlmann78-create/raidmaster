@@ -428,6 +428,7 @@ REGRESSIONEN = {
     "T-SICHER1-ROLLE": ("test_offizier_rolle", "OffizierRolle", "test_T_SICHER1_ROLLE_id_statt_name"),
     "T-SICHER1-WORKFLOWS": ("test_workflows_sicher", "Workflows", "test_T_SICHER1_WORKFLOWS_sha_und_hashes"),
     "T-SICHER-UMZUG1-WORKFLOW": ("test_workflows_sicher", "BetriebsRepo", "test_T_SICHER_UMZUG1_WORKFLOW_privat"),
+    "T-TB-QUELLE": ("test_sicher_umzug", "Umzug", "test_T_TB_QUELLE_protokoll"),
     "T-SICHER-UMZUG1-BOT": ("test_sicher_umzug", "Umzug", "test_T_SICHER_UMZUG1_BOT_privat_zuerst_dann_oeffentlich"),
     "T-FOREVER-ORDNER1": ("test_forever_ah", "TeilA", "test_T_FOREVER_ORDNER1"),
     "T-FOREVER-ORDNER1-MELDUNG": ("test_forever_ah", "TeilA", "test_ordner_meldung_einmal"),
