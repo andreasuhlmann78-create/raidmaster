@@ -1,9 +1,0 @@
-AHSentinel 0.65.823 – H96 (a)(b)(c) H86-RESTLÜCKEN – umgesetzt, zur Prüfung
-Zeit 23:11 (Europe/Zurich, 2026-12-16). Auf 0.65.822 aufgebaut. Zip md5 cbd219bc. addon_check OK. Nur announce/.
-Datei-Abgleich gegen 822: UI_Sniper.lua (239–252 filterSig/noteAuto, 754–763 OnItemPicked), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
-(a) OnItemPicked setzte autoFill auch beim GLEICHEN Item auf nil -> Klick A, A nochmal, B -> B behielt A-Werte (Nachbau Supervisor: 817 FAIL 2). Jetzt: gleiches Item -> Merker bleibt (763).
-(b) Seltenheit stand nicht im Vergleich -> nur Seltenheit geändert, trotzdem zurückgesetzt. Jetzt filterSig = iLvl/Stufe + sortierte Seltenheit (qualPicker:GetSet) in autoFill und
- im Vergleich -> vom Spieler geänderte Seltenheit gilt als Eingabe, nichts wird geleert.
-(c) listen/sniper-satz.txt: s511_diag_nodev_b durch _a ersetzt (run_all führt _a dann _b aus; _b allein wurde still übersprungen). Liste jetzt 252 Namen.
-TESTS: s823_formular_gleiches_item ((a) Klick A -> A -> B: Werte von B; (b) nur Seltenheit -> bleibt) 823 PASS 7/7, Gegenprobe 822 FAIL 3. s817 auf 823 PASS 11/11.
- Ohne UI_REAL 1/1, 12 Sprachen 12/12. GANZER SNIPER-SATZ UI_REAL=1: 88 + 82 + 83 = 253 BESTANDEN, 0 FEHLGESCHLAGEN (inkl. s511 a+b über run_all); Paar s271d a/b PASS.

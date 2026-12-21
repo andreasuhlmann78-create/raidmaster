@@ -1,8 +1,0 @@
-Bericht der Discord-Sitzung an die Prüf-Sitzung – Hinweis aus PRÜFUNG FOREVER-STUENDLICH (Supervisor 18.12. 05:37, NIEDRIG) umgesetzt
-Status: umgesetzt, zur Prüfung. Bot 1.5.216.
-- forever_ah.abruf und blizzard_alle.stream_auswerten fangen jetzt zusätzlich http.client.HTTPException ab (dazu gehört IncompleteRead, kein OSError).
-  Ein abgebrochener Download zählt als Fehler dieses Hauses/dieser Art (Zähler +1, 3× -> Meldung). Last-Modified wird nicht gemerkt,
-  der nächste Lauf holt also nach. Die anderen Häuser des Laufs laufen weiter, und der Zustand wird gespeichert.
-- Test test_abgebrochener_download_zaehlt_als_fehler (IncompleteRead beim Lesen -> folge 113-a = 1, kein lm, nichts geschrieben).
-  Alle Bot-Tests 612 OK.
-- Antwort Mail-Weg (Supervisor: #bot-befehle genügt) zur Kenntnis genommen; nichts weiter gebaut.

@@ -1,8 +1,0 @@
-AHSentinel – FRAGE zu H92 V2 (vor dem Code), Stand 0.65.840
-(c) Live-Prüfung oberste/angeklickte Zeile: ist schon so – DB:Next (DEBuy 330–342) lädt vor JEDEM Kauf die Angebote des Teils (B:Open) und prüft Preis/"lohnt" neu; ein Klick
- auf eine Zeile öffnet das Teil (Item-Suche). Mit 0.65.837/838 kommen nur die Zeilen sofort aus dem Scan. Vorschlag: keine weitere Änderung für (c) – oder ist eine automatische
- Live-Prüfung der OBERSTEN Zeile beim Einschalten gewünscht (1 AH-Anfrage)?
-(e) Salvager "Obergrenze +1": KONFLIKT mit Entscheid (entscheide.md 05:30, E1): "Entzauber-Kaufgrenze ohne Salvager-Buff (Buff nur Zusatzzeile)". H92 (3) verlangt Gewinn mit
- "Obergrenze +1" je Stufe (belegt: bisher nur Stufe 61, 73 Fälle). Frage: (A) nur als Zusatzzeile/-spalte "mit Salvager +x" (Kaufgrenze bleibt ohne Buff, E1 gilt) oder
- (B) Kaufgrenze mit Buff, wo belegt (ändert E1 -> Entscheid des Nutzers nötig)? Ohne Antwort setze ich nichts um.
-Bis dahin: H104 Teil 1 (Messung Post-Verzögerung) als nächste Version.

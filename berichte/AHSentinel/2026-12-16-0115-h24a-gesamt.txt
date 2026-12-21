@@ -1,9 +1,0 @@
-AHSentinel 0.65.773 – H24 (a) SNIPER: "GESAMT" BEI "1 VON N" = KAUF – umgesetzt, zur Prüfung (H24 (b)–(e) folgen je als eigene Version)
-Zeit 01:15 (Europe/Zurich, 2026-12-16). Auf 0.65.772 aufgebaut. Zip md5 099a18f8. addon_check OK. Nur announce/.
-Datei-Abgleich gegen 772: nur UI_Sniper.lua (Zelle "cost" der Angebotsliste), AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kein Kaufweg geändert (nur Anzeige).
-URSACHE (belegt): UI_Sniper 772 Z. 629 cost = l.price × l.qty; die Spalte Menge (626) zeigt bei l.planned < l.qty "planned von qty".
-KORREKTUR: cost = l.price × (planned, wenn planned < qty, sonst qty) – dieselbe Regel wie die Spalte Menge.
-AUFRUFER: cell der Angebotsliste (p.listings, Render).
-TESTS: NEU s773_sniper_gesamt_geplant: 773 PASS 5/5 (mit und ohne UI_REAL; 1 von 20 zu 1s -> 1s, nicht 20s; ohne Plan 4 × 3s = 12s); Gegenprobe 772 FAIL 1 (20s).
- Sniper-Formular-Szenarien + s42 + Gold 91/91. Keine neuen Texte.
-NÄCHSTER PUNKT: H24 (b) Spalte Menge abgeschnitten, (c) "Jetzt suchen" bei AUS, (d) Kopf "Stand" bleibt stehen, (e) "!" vor Zielnamen.

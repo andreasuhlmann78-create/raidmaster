@@ -1,9 +1,0 @@
-AHSentinel 0.65.901 – Entscheid Nutzer 19.12. 19:47 "a" (Frage Spieltest 19:25 Variante A: Zeile "Suche pausiert" weglassen; ändert 16:23) umgesetzt, zur Prüfung
-Zeit 19:52 (Europe/Zurich, 19.12.2026). Zip md5 e3976d05 (e3976d05358f444459cde8c41855ffc8), 122 Dateien, addon_check: OK.
-Geänderte Dateien gegenüber 900 (diff -rq): UI_Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Sniper.lua/Kaufweg unverändert.
-Umsetzung: Kopf ersetzt "gesucht vor …" nicht mehr durch "Kaufserie – Suche pausiert (weiter in x s)"; die Auffrischung des Kopfs alle 0,2 s während der Serie entfällt
- (damit ruft UI_Sniper Sn:SeriesLeft/HitWaiting nicht mehr alle 0,2 s – betrifft H189). Locale-Text bleibt vorerst stehen (unbenutzt, keine Übersetzungs-Änderung).
- Sn:SeriesLeft bleibt intern (nur vorderes Ziel bis 1,2 s nach der Raste). Signal je Takt (900) unverändert.
-Tests (nur Geändertes): s896_signal_takt angepasst (Kopf ohne Kaufserie-Zeile, "gesucht vor …"): 901 PASS, Gegenprobe 900 FAIL. Alle Tests mit resultInfo/Kaufserie (11),
- s899/s900, Testroutine ohne FEHLER.
-Offen: H186-Trennung (Entscheid 17:49), H187, H188, H185-Diag-Zeile, H189, H190, Varianten-Liste 17:18/17:22.

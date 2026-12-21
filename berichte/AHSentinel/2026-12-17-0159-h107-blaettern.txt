@@ -1,7 +1,0 @@
-AHSentinel 0.65.839 – H107 NAMEN-NACHFRAGE NACH BLÄTTERN/SCROLLEN – umgesetzt, zur Prüfung
-Zeit 01:59 (Europe/Zurich, 2026-12-17). Auf 0.65.838 aufgebaut. Zip md5 c87662ea. addon_check OK. Nur announce/.
-Datei-Abgleich gegen 838: UI_Ledger.lua (nach OnShow-Haken: Render von itemTable/logTable umhüllt), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Keine neuen Texte.
-ÄNDERUNG: Nach JEDEM Render der beiden Tabellen (auch GoToPage/Scrollbalken, UI_Main 1353–1358/1465–1472) p:ArmNames() – billig (next(miss) + GetScript). Takt-Logik unverändert.
-TESTS: s839_namen_seite2 (31 Zeilen, Seite 1 vollständig, Takt schläft; Merker erst beim Zeichnen der letzten Seite; Topf leer, dann frei -> Name ohne Klick) 839 PASS 6/6,
- Gegenprobe 838 FAIL 1. Ohne UI_REAL 1/1, 12 Sprachen 12/12. Buchhaltung/Gold/DE (l802) + s820/s825/s829/s834/s839 + smoke_all + s42: 107 + 88 + 83 = 278 BESTANDEN.
-Nächste: H108.

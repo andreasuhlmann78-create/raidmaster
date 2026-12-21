@@ -1,8 +1,0 @@
-ENTSCHEID NUTZER 14.12. 05:30 – ZWEITPRÜFUNG 665 UMSETZEN ("1,2,3 umsetzen und der Rest auch, alles was nötig ist"):
- Strategie berichte/Supervisor/2026-12-14-0520-strategie-zweitpruefung-665.txt ist jetzt AUFTRAG, ganz (Abschnitt B, mit den Korrekturen aus C).
- E1 JA: Entzauber-Kaufgrenze OHNE Salvager-Buff (Buff nur als Zusatzzeile im Tooltip, nie in "lohnt bis"); ersetzt für gebuffte Messungen den Entscheid 12.12. 10:20.
- E2 JA: Buy.lua freigegeben NUR für K4 (Gesamtpreis <= Max × Menge) und K3 (Kauf-Zuordnung per auctionID). Sniper/Wächter/Seller bleiben gesperrt (A3 später).
- E3 JA: Altbuchungen nur als Vorschau (Vorher/Nachher), Korrektur erst nach OK des Nutzers.
- REIHENFOLGE: Block 1 (K1, K2, K3, K4) -> Block 2 (B1, B2, B3) -> Block 3 (S1, S2) -> Block 4 (A1, A2). Je Punkt eine Version, nur announce/ (Discord), NIE download/.
- Je Punkt: Ursache im Code belegen, Test mit Gegenprobe gegen 665, Gold-Tests nie streichen, nur Geändertes testen (Entscheid 12.12. 08:42), Bericht "umgesetzt, zur Prüfung".
- K1-Vorschau der Zuordnung alter Messungen aus GSSalvagerMess und B3-Vorschau: nur anzeigen, nichts übernehmen. CurseForge erst nach Spieltest + OK des Nutzers.

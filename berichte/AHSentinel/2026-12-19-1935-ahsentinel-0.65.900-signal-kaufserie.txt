@@ -1,9 +1,0 @@
-AHSentinel 0.65.900 – Entscheid Nutzer 19.12. 19:24 (ändert 16:20: Signal auch in der Kaufserie) umgesetzt, zur Prüfung
-Zeit 19:35 (Europe/Zurich, 19.12.2026). Zip md5 642c1f32 (642c1f3291add7944d32056a4edbec30), 122 Dateien, addon_check: OK.
-Geänderte Dateien gegenüber 899 (diff -rq): Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kaufweg unverändert.
-Umsetzung: Sn:TaktSignal prüft nicht mehr Sn:SeriesLeft (Kaufserie) – Signal bei jedem Takt, solange PlanNext einen kaufbaren Treffer liefert; Sperre je Takt
- (lastPulse, HIT_HOLD_IDLE − 0,05 s) bleibt -> höchstens ~1 Signal je 3 s, nie je Raste. Still: kein plan (leer gekauft/zu teuer), AH zu, Kampf, Option aus (Sn:Pulse, unverändert).
- Kopfzeile "Kaufserie" (Countdown 1,2 s) unverändert.
-Tests (nur Geändertes): s900_signal_in_kaufserie (neu): 14 Rasten in 7 s -> 2 Signale, Abstand 3,0 s; Gegenprobe 899 FAIL (0 Signale).
- s896_signal_takt angepasst (in der Serie höchstens 1 Signal je Takt statt 0); s899_*, s895_reihum, Testroutine ohne FEHLER.
-Offen: H187, H188, H186-Trennung (Entscheid 17:49), H185-Diag-Zeile, Varianten-Liste 17:18/17:22, H186 b (Wächter-Leuchten).

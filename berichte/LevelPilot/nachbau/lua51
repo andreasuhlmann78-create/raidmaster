@@ -1,2 +1,0 @@
-#!/bin/sh
-exec python3 /home/claude/raidmaster/berichte/LevelPilot/offline/run_offline.py --lupa "$@"

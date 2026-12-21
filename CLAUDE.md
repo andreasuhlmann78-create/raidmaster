@@ -1,5 +1,17 @@
 # Hinweise für Claude-Sitzungen in diesem Repo
 
+## UMZUG – ZUERST LESEN (gilt für jede Sitzung und jede geplante Aufgabe)
+
+Die Ordner `auftraege/`, `berichte/` und `shared/wissen/` liegen nicht mehr hier, sondern im PRIVATEN Repo
+`andreasuhlmann78-create/goldsentinel-betrieb` (mit add_repo access "push" holen; `wissen/` statt `shared/wissen/`). Jeder Pfad unten mit
+`auftraege/`, `berichte/` oder `shared/wissen/` gilt dort. Lesen, Schreiben, Committen und Pushen von Aufträgen, Berichten, Stand-Dateien,
+Entscheiden und Wissen NUR dort – hier nie wieder anlegen. Code, `download/`, `announce/`, `addon-check/`, `shared/` (ohne wissen) bleiben hier.
+
+## Langer Chat
+
+Wird der Chat lang oder sagt der Nutzer "Stand sichern": stand-aktuell.md ganz neu schreiben, committen, pushen, auf origin prüfen und melden
+"Stand gesichert – jetzt /compact möglich". Nach /compact zuerst stand-aktuell.md und offen-*.txt neu lesen. /clear nur bei neuem Thema.
+
 Dieses Repo gehört GoldSentinel. Hier veröffentlichen alle GoldSentinel-Addons (`download/`, `announce/`), und hier liegen
 das Prüfsystem (`addon-check/`, `shared/`, `testberichte/`) und der Discord-Bot (`RaidMasterBot/`).
 

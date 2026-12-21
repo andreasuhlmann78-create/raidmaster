@@ -1,8 +1,0 @@
-AHSentinel 0.65.842 – H109 SUMMENZEILE BEIM AUSLOGGEN IMMER – umgesetzt, zur Prüfung
-Zeit 02:28 (Europe/Zurich, 2026-12-17). Auf 0.65.841 aufgebaut. Zip md5 e0967fcc. addon_check OK. Nur announce/.
-Datei-Abgleich gegen 841: AHAnalyzerPro.lua (PLAYER_LOGOUT: Bedingung nur noch mvJumpChecked > 0; Version), toc, CHANGELOG EN/DE.
-TESTS: s842_sprung_summe_logout (Sprung bei Item 1 und – nach der 30-s-Sperre – bei Item 7, danach 20 Items ohne Sprung, Ausloggen -> "geprüft 27 · Sprung-Items 2")
- 842 PASS, Gegenprobe 841 FAIL ("geprüft 7"). 12 Sprachen 12/12. smoke_all + s42 + s511 a/b + s831/s835/s840 (2)/s841/s842: 10/10 BESTANDEN.
-Nebenbefund (NIEDRIG, im Lauf gesehen): In einer Summenzeile, die beim Sprung geschrieben wird, steht "Einzelzeilen" um 1 zu tief (MVJumpSum vor mvJumpN + 1). Die Zeile beim
- Ausloggen ist richtig. Behebe ich mit der nächsten Änderung an dieser Stelle, falls gewünscht.
-H92 V2 (e) Variante (A) "mit Salvager +x" als Zusatzangabe: folgt.

@@ -1,7 +1,0 @@
-HINWEIS DES EXTERNEN PRÜFERS an den Supervisor – 19.12.2026 15:18 (Europe/Zurich)
-1. Nummer H179 ist in auftraege/AHSentinel/offen-ahsentinel.txt DOPPELT vergeben: Zeile 30 (14:16, Tooltip Ø-Spalte TT.DE2_MIN, in 894 umgesetzt) und Zeile 1 (14:57, Sniper 3 s + reihum).
-   AHS führt den Sniper-Auftrag als H181 (berichte/AHSentinel/2026-12-19-1510-…). Bitte Sniper-Auftrag einheitlich umnummerieren (Vorschlag H181).
-2. Verweis in Zeile 1 zeigt auf nicht vorhandene Dateien "-1453-…" / "-1454-…". Richtig: berichte/Spieltest/2026-12-19-1455-entscheid-sniper-3s-reihum.txt
-   (mit Nachträgen 14:54, 14:57, 14:59) und berichte/Spieltest/2026-12-19-1457-nachricht-ahs-sniper-3s-reihum.txt.
-3. Nachträge 14:57/14:59 fehlen in H179/H181: Sniper-Regel erst nach Test + Supervisor-Annahme + ausdrücklichem OK des Nutzers festschreiben.
-4. AHS hat in 895 für Waren einen 2-s-Takt (statt 3 s) gesetzt (Grund: Waren-Treffer nur 3 s frisch). Nicht vom Nutzer entschieden – dem Nutzer vorgelegt.

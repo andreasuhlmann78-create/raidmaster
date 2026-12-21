@@ -1,7 +1,0 @@
-Regel – K1c ÜBERNAHME ALTER MESSUNGEN OHNE BUFF ("Ja"): Die alten Entzauberungen (vor 0.65.666, ohne Buff-Angabe), die /ahs salvager (D:BuffPreview)
- EINDEUTIG als "ohne Buff" zuordnet, werden in st.nb der Gruppe übernommen; eindeutig "mit Buff" -> st.b. "nicht eindeutig" bleibt draussen (nie raten).
- - Einmalig, auf Befehl (/ahs salvager übernehmen) oder beim ersten Start nach dem Update mit Meldung "x ohne / y mit Buff übernommen, z unklar" – nie doppelt (Merker je
-   deLog-Eintrag, z. B. b = 1/0 gesetzt; ein zweiter Lauf ändert nichts). Vorher Sicherung der betroffenen deStats-Gruppen (Zurücksetzen möglich: /ahs salvager zurück).
- - Nur Einträge, die noch im deLog stehen (letzte 2000) – ältere Messungen ohne Einzelzeile bleiben draussen (Zweitbericht: keine Doppelzählung mit GSSalvagerMess).
- - Danach Tooltip/Liste: Bänder mit >= 10 ohne Buff rechnen gemessen. Im Bericht: je Gruppe vorher/nachher n ohne Buff und Wert eines Beispiel-Items.
- Test mit Gegenprobe: eindeutig/unklar/doppelt ausgeführt/zurück. Nach A1 oder davor – nächster Punkt.

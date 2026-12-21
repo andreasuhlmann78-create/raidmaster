@@ -1,9 +1,0 @@
-AHSentinel 0.65.876 – H136 "KAUF-SCHRITTE" STATT "KÄUFE" (NUR MESSUNG) – umgesetzt, zur Prüfung
-Zeit 06:39 (Europe/Zurich, 2026-12-18). Auf 0.65.875 aufgebaut. Zip md5 5865d271. 122 Dateien. addon_check OK. Nur announce/.
-Datei-Abgleich gegen 875: nur Sniper.lua, AHAnalyzerPro.lua (Version), toc, CHANGELOG EN/DE. Kaufweg unverändert.
-ÄNDERUNG Sniper.lua 4688–4697 Sn:RastenBuyText: " · Kauf-Schritte m (gesendet a, bestätigt b), ohne Kauf k" (m = a + b). Kommentar 4837 (Hinweis Supervisor zu 874):
- "Reservieren/Kauf-Start seit 874 ohne eigene Sperre". CHANGELOG 876 berichtigt 875 ("nennt Käufe").
-TESTS: s876_kauf_schritte (Ware wie s258, Raste 1 Preis anfragen, Raste 2 bestätigen -> "Kauf-Schritte 2 (gesendet 1, bestätigt 1), ohne Kauf 0"): 876 PASS (mit/ohne UI_REAL,
- 12 Sprachen 12/12), Gegenprobe 875 FAIL 2 ("Käufe 2"). s875 (Summe, liest beide Formen) und s846 PASS. Sniper-Satz 262/262 PASS.
-NÄCHSTE (Auftrag Nutzer 06:31): H106 – meine zwei Rückfragen (05:5x) sind unbeantwortet, Nutzer bis abends weg -> ich baue nach dem Wortlaut seines Entscheids und
- sage die gewählte Lesart im Bericht (siehe 877). Dann übrige NIEDRIG, dann Masterplan.

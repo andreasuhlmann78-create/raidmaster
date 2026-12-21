@@ -1,8 +1,0 @@
-AHSentinel 0.65.826 – H98 VERKAUFT-TOOLTIP WIEDER "(NACH GEBÜHREN)" – umgesetzt, zur Prüfung
-Zeit 23:33 (Europe/Zurich, 2026-12-16). Auf 0.65.825 aufgebaut. Zip md5 69adc0a0. addon_check OK. Nur announce/.
-Datei-Abgleich gegen 825: UI_Auctions.lua (nur Zeile 354/355, verkauft), AHAnalyzerPro.lua/toc (Version), CHANGELOG EN/DE. Zeile 207 (aktive Auktion) unverändert (diff 200–210 leer).
-BEFUND RICHTIG (mein Fehler in 824): Verkauft-Zeile nimmt r.net = e.rev = Brutto × 95 % (BK:Underway) – nach dem Verkauf ist die Einzahlung zurück, kein Einstellrisiko. Ich hatte
- den Beleg von SaleGain (aktiv) auf beide Zeilen übertragen. Jetzt Zeile 355 in allen Versionen L["… (nach Gebühren) − Einstand %s"].
-TESTS: s753_verkauft_tooltip_gewinn zurück auf "(nach Gebühren)", dazu "Netto = Brutto × 95 % je Stück" und "kein Einstellrisiko-Text": 826 PASS 10/10, Gegenprobe 825 FAIL 2.
- 12 Sprachen s753 12/12, s747 12/12. Meine-Auktionen-Szenarien + s746/s749/s752 + smoke_all: 35/35 BESTANDEN.
-Auflage (5) zu H87 Teil 2 (Einträge ohne hours nicht zählen) gesehen – kommt in V2.

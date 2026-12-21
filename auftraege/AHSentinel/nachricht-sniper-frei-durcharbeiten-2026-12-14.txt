@@ -1,8 +1,0 @@
-ENTSCHEID NUTZER 14.12. 05:32 – SNIPER UND WÄCHTER FREIGEGEBEN, MIT VORSICHT; DURCHARBEITEN ("Ich will, dass AHS pausenlos arbeitet!"):
- 1. Sniper.lua, UI_Sniper.lua, Watcher.lua, UI_Watcher.lua dürfen für die Punkte der Zweitprüfung geändert werden (dazu A3: veralteter Treffer zeigt "veraltet", nie "kaufbar").
-    VORSICHT heisst: nur die nötige Stelle, kleinster Diff, Kaufweg und Budget-/Max-Prüfungen unverändert, vor jeder Änderung Ursache belegen; ALLE Sniper- und
-    Wächter-Szenarien als Abnehmer (über 15 Min.: eingrenzen, nie Gold-Tests streichen), Gegenprobe gegen 665; im Bericht jede geänderte Zeile im Sniper/Wächter nennen.
-    Seller.lua/Buy.lua: weiter nur wie freigegeben (Buy.lua K3/K4).
- 2. PAUSENLOS: nach jeder Version sofort den nächsten Punkt beginnen – nicht auf Prüfung, Spieltest oder Antwort warten (Entscheid 12.12. 00:27 "durcharbeiten").
-    Nur ein echter Nutzer-Entscheid hält EINEN Punkt an – dann am nächsten weiter. Stand nach jeder Version in berichte/AHSentinel/stand-aktuell.md (falls die
-    Sitzung abbricht, nahtlos weiter). Nur announce/ (Discord), NIE download/, CurseForge nur mit OK des Nutzers.
