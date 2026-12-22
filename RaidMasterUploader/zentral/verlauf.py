@@ -21,8 +21,9 @@ Zentral-Tabelle nur, wenn Forever für diese Stunde fehlt. Weil der Forever-Stan
 Zentral-Stand ("verlauf-wartend/" im Zweig "verlauf"), solange Forever frisch ist: abgelegt wird er, wenn Forever seine Stunde übersprungen hat oder
 nach WARTEN_MAX_S; verworfen, sobald die Stunde einen Forever-Stand hat. Forever aus/fehlt/älter als FOREVER_FRISCH_S -> Zentral sofort wie bisher.
 Feldabbildung nach Position wie fremd.parse_table (Forever: Marktpreis = median_stueck; Absatz leer, da noch nicht abgeglichen). Nie etwas überschreiben.
-BLIZZARD-BEDINGUNG 2.18 (höchstens 30 Tage speichern): Stundendateien mit Blizzard-Daten (von "forever", "nachgetragen-forever") gehen beim Verdichten
-NICHT in die Tageswerte (die bleiben dauerhaft) – sie werden nach STUNDEN_TAGE Tagen nur gelöscht. Tageswerte bestehen weiter nur aus Zentral-Ständen.
+VERLAUF-DB1 (Aufbewahrung Forever-Daten): Blizzard-Stände (von "forever", "nachgetragen-forever") gehen wie Zentral-Stände in die dauerhaften
+Tageswerte. Je Tageswert wird die Quelle vermerkt (letzte Spalte "quelle": f = nur Forever-Stände, z = nur Zentral-Stände, g = gemischt) und im Kopf
+die Zahl der Stände je Art ("quelle=f<n>,z<m>").
 """
 from __future__ import annotations
 
@@ -48,6 +49,7 @@ KOPF = "GSVERLAUF1"
 FELDER = "id:minBuyout:median:menge:absatzx10"
 FELDER9 = FELDER + ":med7:med30:tief30:hoch30"   # AHL-HIST1/Supervisor 05.12. 19:30: ab Fassung 2 ALLE Felder (Nutzer 19:03); neue Werte HINTEN
 TAGE_FELDER = "id:mb_median:mb_min:mb_max:med_median:med_q25:med_q75:menge_letzt:absatzx10_mittel:n"
+TAGE_FELDER_Q = TAGE_FELDER + ":quelle"   # VERLAUF-DB1: mit Quelle je Tageswert (unser Markt); verlauf_maerkte schreibt weiter TAGE_FELDER
 STUNDEN_TAGE = 30                    # so viele Tage bleiben die Stundendateien (danach Tageswerte)
 WARTEND = "verlauf-wartend/"
 HISTORIE = "verlauf-historie/"       # VERLAUF-HISTORIE1: nachgetragene Stände aus der AHledger-Historie – EIGENER Ordner, damit kein bisheriger Leser
@@ -115,13 +117,19 @@ def _rang(vals: list[int], q: float) -> int:
     return s[max(0, math.ceil(q * len(s)) - 1)]                      # nächster Rang wie fremd._quantile
 
 
-def tages_datei(tag: str, stunden: list[tuple[int, dict]]) -> bytes:
-    """Tageswerte aus allen Stundendateien eines Tages (Liste (Stand, Zeilen), beliebige Reihenfolge)."""
+def tages_datei(tag: str, stunden: list[tuple]) -> bytes:
+    """Tageswerte aus allen Stundendateien eines Tages (Liste (Stand, Zeilen) oder (Stand, Zeilen, blizzard: bool), beliebige Reihenfolge).
+    Mit dem dritten Wert (VERLAUF-DB1) kommt je Item die Quelle dazu (f/z/g) und im Kopf "quelle=f<n>,z<m>"; ohne ihn genau wie bisher."""
+    mit_q = bool(stunden) and all(len(x) == 3 for x in stunden)
     stunden = sorted(stunden, key=lambda x: x[0])
-    ids = sorted({i for _s, rows in stunden for i in rows})
-    lines = [f"{KOPF}-TAG|{tag}|{len(ids)}|{TAGE_FELDER}|staende={len(stunden)}"]
+    ids = sorted({i for x in stunden for i in x[1]})
+    if mit_q:
+        nf = sum(1 for x in stunden if x[2])
+        lines = [f"{KOPF}-TAG|{tag}|{len(ids)}|{TAGE_FELDER_Q}|staende={len(stunden)}|quelle=f{nf},z{len(stunden) - nf}"]
+    else:
+        lines = [f"{KOPF}-TAG|{tag}|{len(ids)}|{TAGE_FELDER}|staende={len(stunden)}"]
     for iid in ids:
-        werte = [rows[iid] for _s, rows in stunden if iid in rows]
+        werte = [x[1][iid] for x in stunden if iid in x[1]]
         mb = [w[0] for w in werte if w[0] is not None]
         md = [w[1] for w in werte if w[1] is not None]
         menge = next((w[2] for w in reversed(werte) if w[2] is not None), None)
@@ -129,8 +137,13 @@ def tages_datei(tag: str, stunden: list[tuple[int, dict]]) -> bytes:
         lines.append(":".join([str(iid),
                                _z(_median(mb)) if mb else "", _z(min(mb)) if mb else "", _z(max(mb)) if mb else "",
                                _z(_median(md)) if md else "", _z(_rang(md, 0.25)) if md else "", _z(_rang(md, 0.75)) if md else "",
-                               _z(menge), _z(round(sum(ab) / len(ab))) if ab else "", str(len(werte))]))
+                               _z(menge), _z(round(sum(ab) / len(ab))) if ab else "", str(len(werte))]
+                              + ([_quelle({bool(x[2]) for x in stunden if iid in x[1]})] if mit_q else [])))
     return gzip.compress(("\n".join(lines) + "\n").encode("ascii"), mtime=0)
+
+
+def _quelle(arten: set) -> str:
+    return "g" if len(arten) > 1 else ("f" if True in arten else "z")
 
 
 def luecken(staende: list[int]) -> list[int]:
@@ -429,8 +442,8 @@ class Verlauf:
             stunden = []
             for q in sorted(pfade):
                 data = self.api.blob_text(files[q])
-                if not ist_blizzard(data):                                 # 2.18: Blizzard-Stände nie in die dauerhaften Tageswerte
-                    stunden.append(lies_stunde(data))
+                st, rows = lies_stunde(data)
+                stunden.append((st, rows, ist_blizzard(data)))             # VERLAUF-DB1: alle Stände, Quelle je Tageswert vermerkt
             if stunden:
                 entries[f"{TAGE}{tag}.csv.gz"] = self.api.blob(tages_datei(tag, stunden))
             for q in pfade:

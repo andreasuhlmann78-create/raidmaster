@@ -242,7 +242,7 @@ class Verlauf(unittest.TestCase):
         self.assertEqual(tage[0], f"{verlauf.TAGE}{tag0}.csv.gz")
         self.assertFalse(any(p.startswith(f"verlauf/{tag0}/") for p in files))   # Stundendateien des Tages entfernt
         rows = gzip.decompress(files[tage[0]]).decode().split("\n")
-        self.assertTrue(rows[0].endswith("|staende=24"))
+        self.assertTrue(rows[0].endswith("|staende=24|quelle=f0,z24"), rows[0])        # VERLAUF-DB1: Quelle je Art im Kopf
         # Tag 0: minBuyout 50..73 -> Median der 24 Werte (61+62)/2 = 61,5 -> 62; Min 50; Max 73; median 100..123 -> (111+112)/2 -> 112
         self.assertTrue(rows[1].startswith("2589:62:50:73:112:"), rows[1])
         self.assertIn(tag0, self.index()["verdichtet_tage"])
