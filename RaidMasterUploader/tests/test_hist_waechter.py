@@ -41,7 +41,7 @@ class Entscheide(unittest.TestCase):
     def test_runner_weg_ausweichen(self):
         st = {}
         (a, i), m = hw.entscheide("historie.yml", [run("queued", J - 21 * M, rid=77)], J, st, True, False)
-        self.assertEqual((a, i), ("ausweichen", 77))
+        self.assertEqual((a, i), ("ausweichen", [77]))
         (a, _i), _m = hw.entscheide("historie.yml", [run("queued", J - 21 * M, rid=78)], J + 4 * M, st, True, False)
         self.assertEqual(a, "nichts")                                                  # Pause 5 Min. gilt auch hier
         (a, _i), _m = hw.entscheide("historie.yml", [run("queued", J - 21 * M, rid=78)], J + 20 * M, st, False, False)
@@ -172,6 +172,16 @@ class Lauf(unittest.TestCase):
         job = FakeJob({"historie.yml": [run("queued", J - 25 * M, rid=5)]})
         hw.lauf(job, self.api, "main", "7d", J, self.logs.append)
         self.assertEqual((job.abbruch, job.anstoss[0]), ([5], ("historie.yml", "main", "ubuntu-latest")))
+
+    def test_ausweichen_bricht_alle_wartenden_ab(self):
+        """Befund 22.12.: ein älterer wartender Lauf (05:16 queued) hielt die concurrency-Gruppe, der Ausweich-Lauf blieb "pending" dahinter.
+        Jetzt werden ALLE wartenden Läufe abgebrochen (auch der frühere Ausweich-Lauf in "pending"); laufende bleiben."""
+        job = FakeJob({"ahledger.yml": [run("pending", J - 59 * M, rid=9), run("in_progress", J - 70 * M, rid=8),
+                                        run("queued", J - 2 * 3600, rid=7), run("completed", J - 3 * 3600, J - 3 * 3600, "success", rid=6)]},
+                      {"ahledger.yml": J - 3 * 3600, "training.yml": J})
+        hw.lauf(job, self.api, "main", "7d", J, self.logs.append)
+        self.assertEqual(job.abbruch, [9, 7])                              # pending + queued, nicht in_progress
+        self.assertIn(("ahledger.yml", "main", "ubuntu-latest"), job.anstoss)
 
     def test_markt_fertig_und_alle_fertig_je_1x(self):
         job = FakeJob({"historie.yml": [run("completed", J - 3600, J - 3000, "success")]}, {"ahledger.yml": J, "training.yml": J,

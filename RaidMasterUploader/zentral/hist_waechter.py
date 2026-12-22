@@ -115,7 +115,10 @@ def entscheide(datei: str, runs: list[dict], jetzt: int, st: dict, soll: bool, e
     if offen:
         alt = [r for r in offen if r.get("status") in WARTEND and jetzt - iso(r.get("created_at")) > QUEUE_MAX_MIN * 60]
         if alt and soll and jetzt - int(st.get("letzter_anstoss") or 0) >= pause(int(st.get("stufe") or 0)):
-            return _anstoss(a, st, jetzt, "Lauf wartet > 20 Min. auf einen Runner", meld, ("ausweichen", alt[0].get("id")))
+            # ALLE wartenden Läufe abbrechen (nicht nur den neuesten): ein älterer wartender Lauf hält sonst die concurrency-Gruppe, der neue
+            # Lauf auf ubuntu-latest bleibt "pending" dahinter (Befund 22.12., Server weg: 05:16 queued blockierte den Ausweich-Lauf 06:38).
+            ids = [r.get("id") for r in offen if r.get("status") in WARTEND]
+            return _anstoss(a, st, jetzt, "Lauf wartet > 20 Min. auf einen Runner", meld, ("ausweichen", ids))
         return ("nichts", None), meld
     if not soll:
         if st.get("steht_seit"):
@@ -406,7 +409,8 @@ def lauf(job: GitHubJob, api, ref: str, rng: str, jetzt: int | None = None, log=
                     continue
             (aktion, run_id), meld = entscheide(datei, runs, jetzt, st, soll, erfolg, grund)
             if aktion == "ausweichen":
-                job.abbrechen(run_id)
+                for rid in (run_id if isinstance(run_id, list) else [run_id]):
+                    job.abbrechen(rid)
                 job.anstossen(datei, ref, runner="ubuntu-latest")
             elif aktion == "anstossen":
                 job.anstossen(datei, ref)
