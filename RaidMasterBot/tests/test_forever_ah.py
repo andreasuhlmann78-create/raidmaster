@@ -64,7 +64,9 @@ class Forever(unittest.TestCase):
     def setUp(self):
         m, ba, bac = self.m, self.ba, self.bac
         self.dir = tempfile.mkdtemp()
-        self.saved = (bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES, m._jetzt, m.ORDNER_STANDARD)
+        self.saved = (bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m._frei, m._jetzt, m.ORDNER_STANDARD)
+        self.frei = [100 * 1024 ** 3]          # FOREVER-AUFBEWAHRUNG1: freier Platz im Nachbau (statt der echten Platte)
+        m._frei = lambda pfad: self.frei[0]
         m._jetzt = lambda: NOW                 # feste Lauf-Zeit (FOREVER-VERZUG1: Alter = Lauf-Zeit − Last-Modified)
         m.ORDNER_STANDARD = os.path.join(self.dir, "gs-forever")      # FOREVER-ORDNER1: Ordner für den Job (im Test beschreibbar)
         os.makedirs(m.ORDNER_STANDARD)
@@ -101,7 +103,7 @@ class Forever(unittest.TestCase):
 
     def tearDown(self):
         m, ba, bac = self.m, self.ba, self.bac
-        bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m.MAX_BYTES, m._jetzt, m.ORDNER_STANDARD = self.saved
+        bac.token, bac.api, ba.urllib.request.urlopen, ba.CHUNK, m._frei, m._jetzt, m.ORDNER_STANDARD = self.saved
         shutil.rmtree(self.dir, ignore_errors=True)
 
     def lauf(self, zustand=None, now=NOW):
@@ -149,26 +151,54 @@ class Forever(unittest.TestCase):
         self.assertIn("Forever-AH Haus 113 Auktionen: 200, Last-Modified " + LM1 + ", 4 Einträge, 2 Items", text)
         self.assertIn("Forever-AH Haus 113 Waren: 304", text)
 
-    def test_aufbewahrung_30_tage(self):
+    def test_T_FOREVER_AUFBEWAHRUNG1_keine_altersgrenze(self):
+        """Entscheid 22.12.: Kennzahlen bleiben – auch nach 30 und 400 Tagen. Gelöscht werden nur liegen gebliebene .tmp (> 1 Std.)."""
         m = self.m
         ordner = os.path.join(self.dir, "data", "forever_ah")
-        alt = NOW - timedelta(days=30, seconds=1)
-        grenze = NOW - timedelta(days=30)
+        alt = NOW - timedelta(days=400)
         m.schreiben(ordner, 113, "a", alt, 1, {1: (1, 1, 1, 1)})
-        m.schreiben(ordner, 113, "a", grenze, 1, {1: (1, 1, 1, 1)})
-        self.assertEqual(m.aufraeumen(ordner, NOW), 1)
-        self.assertEqual(self.dateien(), [f"{m._stempel(grenze)}-113-a.csv.gz"])
-        self.assertEqual(sorted(os.listdir(ordner)), [grenze.strftime("%Y-%m-%d")])   # leerer Tagesordner entfernt
-        r = self.lauf(now=NOW + timedelta(days=1))                                    # der Lauf räumt selbst auf
-        self.assertEqual(r["geloescht"], 1)
+        m.schreiben(ordner, 113, "a", NOW - timedelta(days=30, seconds=1), 1, {1: (1, 1, 1, 1)})
+        tmp = os.path.join(ordner, alt.strftime("%Y-%m-%d"), "x.csv.gz.tmp")
+        open(tmp, "w").close()
+        os.utime(tmp, (0, 0))
+        self.assertEqual(m.aufraeumen(ordner, NOW), 1)                               # nur die .tmp
+        self.assertEqual(len(self.dateien()), 2)
+        r = self.lauf(now=NOW + timedelta(days=365))
+        self.assertEqual(r["geloescht"], 0)
+        self.assertEqual(len([d for d in self.dateien() if d.endswith(".csv.gz")]), 4)  # 2 alte + 2 neue Stände
+        self.assertEqual(m.aufraeumen(ordner, NOW, max_tage=30), 2)                   # nach Alter nur mit ausdrücklicher Grenze (400 T + 30 T 1 s)
 
     def test_platz_voll(self):
-        self.m.MAX_BYTES = 10
+        """Halt nach FREIEM Platz: unter FREI_HALT nichts schreiben, nichts löschen; danach weiter."""
+        m = self.m
+        self.frei[0] = m.FREI_HALT - 1
         r = self.lauf()
-        self.assertEqual(r["geschrieben"], 1)                  # erste Datei bringt den Ordner über die Grenze, danach nichts mehr
-        self.assertTrue(r["platz_voll"])
+        self.assertEqual((r["geschrieben"], r["platz_voll"]), (0, True))
+        self.assertIn("PLATZ: frei unter 6 GB – nichts geschrieben", "\n".join(self.log))
+        self.frei[0] = m.FREI_HALT + 1
         r = self.lauf({})
-        self.assertEqual(r["geschrieben"], 0)
+        self.assertEqual((r["geschrieben"], r["platz_voll"]), (2, False))
+        # Platz wird während des Laufs knapp: nach der ersten Datei Halt
+        werte = iter([m.FREI_HALT + 1, m.FREI_HALT - 1])
+        m._frei = lambda pfad: next(werte, m.FREI_HALT - 1)
+        self.lm["113"] = LM2
+        r = self.lauf(r["zustand"])
+        self.assertEqual((r["geschrieben"], r["platz_voll"]), (1, True))
+
+    def test_platz_vorrat_tage(self):
+        """MB/Tag aus vollen Tagen (ohne heute); reicht = (frei − Halt) / MB/Tag."""
+        m = self.m
+        ordner = os.path.join(self.dir, "data", "forever_ah")
+        for tag in ("2026-12-15", "2026-12-16"):
+            os.makedirs(os.path.join(ordner, tag))
+            with open(os.path.join(ordner, tag, "20261215T000000Z-113-a.csv.gz"), "wb") as f:
+                f.write(b"x" * (3 * 1024 ** 2 if tag.endswith("15") else 1024 ** 2))   # 3 MB + 1 MB -> 2 MB/Tag
+        self.assertAlmostEqual(m.mb_je_tag(ordner, "2026-12-18"), 2.0)
+        self.frei[0] = m.FREI_HALT + 50 * 1024 ** 2                                     # 50 MB über dem Halt -> 25 Tage
+        r = self.lauf()
+        self.assertAlmostEqual(r["tage_rest"], 25.0)
+        self.assertIn("2.0 MB/Tag, reicht ~25 Tage", "\n".join(self.log))
+        self.assertIsNone(m.mb_je_tag(os.path.join(self.dir, "leer"), "2026-12-18"))
 
     def test_drei_fehler_meldung_und_entwarnung(self):
         m = self.m
@@ -462,21 +492,22 @@ class TeilA(unittest.TestCase):
         self.assertTrue(os.path.exists(os.path.join(alt, "verzug", "2026-12-18.txt")))
         self.assertFalse(os.path.exists(os.path.join(job, "verzug")))
         self.assertFalse(os.path.exists(os.path.join(job, "..", "gs-forever", "forever_ah_ids")))
-        # 3) 30 Tage gelten im Job-Ordner und weiter im alten
+        # 3) keine Altersgrenze (seit 1.5.222), auch nicht im alten Ordner; liegen gebliebene .tmp im alten Ordner räumt der Lauf weg
         os.makedirs(os.path.join(alt, "2026-11-01"))
-        open(os.path.join(alt, "2026-11-01", "20261101T000000Z-113-a.csv.gz"), "w").close()
-        self.assertEqual(m.aufraeumen(job, datetime(2027, 1, 17, tzinfo=timezone.utc)), 0)      # 2 übernommene + 2 neue: noch nicht 30 Tage
-        self.assertEqual(m.aufraeumen(job, datetime(2027, 1, 18, tzinfo=timezone.utc)), 4)
+        open(os.path.join(alt, "2026-11-01", "x.csv.gz.tmp"), "w").close()
+        os.utime(os.path.join(alt, "2026-11-01", "x.csv.gz.tmp"), (0, 0))
+        self.assertEqual(m.aufraeumen(job, datetime(2028, 1, 18, tzinfo=timezone.utc)), 0)
         r2 = m.lauf(CID, SEC, r["zustand"], self.dir, datetime(2026, 12, 19, 0, 20, tzinfo=timezone.utc), self.log.append, ziel=job)
-        self.assertEqual(r2["geloescht"], 1)                                                    # der Lauf räumt auch den alten Ordner auf
+        self.assertEqual(r2["geloescht"], 1)
         self.assertFalse(os.path.exists(os.path.join(alt, "2026-11-01")))
-        # 4) 2-GB-Wächter zählt den Job-Ordner
-        m.MAX_BYTES = 10
+        # 4) Platz-Wächter fragt den Datenträger des Job-Ordners
+        gefragt = []
+        m._frei = lambda pfad: (gefragt.append(pfad), m.FREI_HALT - 1)[1]
         self.lm["113"] = LM3
         r = m.lauf(CID, SEC, r["zustand"], self.dir, datetime(2026, 12, 19, 0, 30, tzinfo=timezone.utc), self.log.append, ziel=job)
         self.assertTrue(r["platz_voll"])
-        self.assertEqual(r["geschrieben"], 1)            # Ordner war leer (alles > 30 T gelöscht): erste Datei bringt ihn über die Grenze, dann Halt
-        self.assertEqual(len(os.listdir(os.path.join(job, "2026-12-18"))), 1)
+        self.assertEqual(r["geschrieben"], 0)
+        self.assertEqual(set(gefragt), {job})
 
     def test_ordner_rueckfall_und_meldung(self):
         m = self.m
@@ -515,6 +546,43 @@ class TeilA(unittest.TestCase):
             self.assertIn("wieder in den Ordner", msgs[1])
         finally:
             fz._melden, m.state.save, m.bac.credentials, m.BASE, m.ORDNER_STANDARD = saved
+            for k, v in alt_state.items():
+                m.state.data.pop(k, None)
+                if v is not None:
+                    m.state.data[k] = v
+
+    def test_platz_meldungen_einmal(self):
+        m = self.m
+        fz = sys.modules["frische_bot"]
+        msgs = []
+
+        async def melden(t):
+            msgs.append(t)
+        saved = (fz._melden, m.state.save, m.bac.credentials, m.BASE)
+        fz._melden, m.state.save, m.bac.credentials, m.BASE = melden, (lambda: None), (lambda: (CID, SEC)), self.dir
+        alt_state = {k: m.state.data.pop(k, None) for k in ("forever_ah", "forever_ah_teil_a", "server_waechter")}
+        job = m.ORDNER_STANDARD
+        os.makedirs(os.path.join(job, "2026-12-15"))
+        with open(os.path.join(job, "2026-12-15", "20261215T000000Z-113-a.csv.gz"), "wb") as f:
+            f.write(b"x" * (10 * 1024 ** 2))                                                  # 10 MB je voller Tag
+        try:
+            self.frei[0] = m.FREI_HALT + 100 * 1024 ** 2                                        # reicht 10 Tage -> Vorwarnung
+            asyncio.run(m.einmal())
+            asyncio.run(m.einmal())
+            self.assertEqual(len(msgs), 1, msgs)
+            self.assertIn("noch etwa 10 Tage", msgs[0])
+            self.frei[0] = m.FREI_HALT - 1                                                      # Halt: 1 Meldung, keine falsche Entwarnung
+            asyncio.run(m.einmal())
+            self.assertEqual(len(msgs), 2, msgs)
+            self.assertIn("unter 6 GB", msgs[1])
+            self.assertIn("nichts gelöscht", msgs[1])
+            self.frei[0] = 500 * 1024 ** 3                                                      # Platz geschaffen: beide Entwarnungen
+            asyncio.run(m.einmal())
+            self.assertEqual(len(msgs), 4, msgs)
+            self.assertTrue(any("Platz wieder ok" in x for x in msgs[2:]))
+            self.assertTrue(any("reicht wieder über 30 Tage" in x for x in msgs[2:]))
+        finally:
+            fz._melden, m.state.save, m.bac.credentials, m.BASE = saved
             for k, v in alt_state.items():
                 m.state.data.pop(k, None)
                 if v is not None:
