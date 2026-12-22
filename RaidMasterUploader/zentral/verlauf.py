@@ -53,7 +53,8 @@ TAGE_FELDER_Q = TAGE_FELDER + ":quelle"   # VERLAUF-DB1: mit Quelle je Tageswert
 STUNDEN_TAGE = 30                    # so viele Tage bleiben die Stundendateien (danach Tageswerte)
 WARTEND = "verlauf-wartend/"
 HISTORIE = "verlauf-historie/"       # VERLAUF-HISTORIE1: nachgetragene Stände aus der AHledger-Historie – EIGENER Ordner, damit kein bisheriger Leser
-HISTORIE_VON = "nachgetragen-historie"   # (Gehirn, Training, Schiedsrichter, eigen, Aktivität: alle lesen nur "verlauf/") sie ungewollt mitzählt
+HISTORIE_VON = "nachgetragen-historie"
+HISTORIE_TAGE = "verlauf-historie-tage/"   # VERLAUF-DB1 b): Historie-Stände nach 30 Tagen als EIGENE Tageswerte (Quelle h), getrennt wie die Stunden   # (Gehirn, Training, Schiedsrichter, eigen, Aktivität: alle lesen nur "verlauf/") sie ungewollt mitzählt
 FOREVER_FRISCH_S = 3 * 3600          # Forever gilt als laufend, solange sein neuester Stand höchstens so alt ist
 WARTEN_MAX_S = 3 * 3600              # spätestens dann wird ein wartender Zentral-Stand abgelegt
 WARN_BYTES = 150 * 1024 * 1024       # Plan A4: darüber Meldung (Verdichtung auf Wochen erst bei Bedarf bauen)
@@ -117,15 +118,22 @@ def _rang(vals: list[int], q: float) -> int:
     return s[max(0, math.ceil(q * len(s)) - 1)]                      # nächster Rang wie fremd._quantile
 
 
+def _art(x) -> str:
+    """Quelle eines Stands für die Tageswerte: True/"f" = Blizzard (forever), False/"z" = Zentral/Uploader, "h" = AHledger-Historie."""
+    return x if isinstance(x, str) else ("f" if x else "z")
+
+
 def tages_datei(tag: str, stunden: list[tuple]) -> bytes:
-    """Tageswerte aus allen Stundendateien eines Tages (Liste (Stand, Zeilen) oder (Stand, Zeilen, blizzard: bool), beliebige Reihenfolge).
-    Mit dem dritten Wert (VERLAUF-DB1) kommt je Item die Quelle dazu (f/z/g) und im Kopf "quelle=f<n>,z<m>"; ohne ihn genau wie bisher."""
+    """Tageswerte aus allen Stundendateien eines Tages (Liste (Stand, Zeilen) oder (Stand, Zeilen, Quelle), beliebige Reihenfolge).
+    Mit der Quelle (VERLAUF-DB1: bool blizzard oder "f"/"z"/"h") kommt je Item die Quelle dazu (f/z/h, mehrere = g) und im Kopf
+    "quelle=f<n>,z<m>" (Historie-Tageswerte: "quelle=h<k>"); ohne Quelle genau wie bisher."""
     mit_q = bool(stunden) and all(len(x) == 3 for x in stunden)
     stunden = sorted(stunden, key=lambda x: x[0])
     ids = sorted({i for x in stunden for i in x[1]})
     if mit_q:
-        nf = sum(1 for x in stunden if x[2])
-        lines = [f"{KOPF}-TAG|{tag}|{len(ids)}|{TAGE_FELDER_Q}|staende={len(stunden)}|quelle=f{nf},z{len(stunden) - nf}"]
+        zahl = {a: sum(1 for x in stunden if _art(x[2]) == a) for a in ("f", "z", "h")}
+        teil = ",".join(f"{a}{n}" for a, n in zahl.items() if n or a in ("f", "z") and not zahl["h"])
+        lines = [f"{KOPF}-TAG|{tag}|{len(ids)}|{TAGE_FELDER_Q}|staende={len(stunden)}|quelle={teil}"]
     else:
         lines = [f"{KOPF}-TAG|{tag}|{len(ids)}|{TAGE_FELDER}|staende={len(stunden)}"]
     for iid in ids:
@@ -138,12 +146,12 @@ def tages_datei(tag: str, stunden: list[tuple]) -> bytes:
                                _z(_median(mb)) if mb else "", _z(min(mb)) if mb else "", _z(max(mb)) if mb else "",
                                _z(_median(md)) if md else "", _z(_rang(md, 0.25)) if md else "", _z(_rang(md, 0.75)) if md else "",
                                _z(menge), _z(round(sum(ab) / len(ab))) if ab else "", str(len(werte))]
-                              + ([_quelle({bool(x[2]) for x in stunden if iid in x[1]})] if mit_q else [])))
+                              + ([_quelle({_art(x[2]) for x in stunden if iid in x[1]})] if mit_q else [])))
     return gzip.compress(("\n".join(lines) + "\n").encode("ascii"), mtime=0)
 
 
 def _quelle(arten: set) -> str:
-    return "g" if len(arten) > 1 else ("f" if True in arten else "z")
+    return "g" if len(arten) > 1 else next(iter(arten))
 
 
 def luecken(staende: list[int]) -> list[int]:
@@ -449,4 +457,16 @@ class Verlauf:
             for q in pfade:
                 entries.pop(q, None)
             fertig.append(tag)
+        # VERLAUF-DB1 b): Historie-Stände (eigener Ordner) ebenso nach STUNDEN_TAGE Tagen -> eigene Tageswerte mit Quelle "h", nie mit den übrigen gemischt
+        htage: dict[str, list[str]] = {}
+        for f in files:
+            if f.startswith(HISTORIE) and f.endswith(".csv.gz") and f[len(HISTORIE):len(HISTORIE) + 10] < grenze:
+                htage.setdefault(f[len(HISTORIE):len(HISTORIE) + 10], []).append(f)
+        for tag, pfade in sorted(htage.items()):
+            ziel = f"{HISTORIE_TAGE}{tag}.csv.gz"
+            if ziel not in files:                                           # nie überschreiben
+                stunden = [lies_stunde(self.api.blob_text(files[q])) + ("h",) for q in sorted(pfade)]
+                entries[ziel] = self.api.blob(tages_datei(tag, stunden))
+            for q in pfade:
+                entries.pop(q, None)
         return fertig

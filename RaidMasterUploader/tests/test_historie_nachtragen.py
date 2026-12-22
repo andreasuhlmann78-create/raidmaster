@@ -142,5 +142,60 @@ class WeitereMaerkte(Basis):
         self.assertEqual(sum(1 for x in self.out if "kein Verlauf-Index" in x), 8)
 
 
+class Aufbewahrung(Basis):
+    """VERLAUF-DB1 b): Historie-Stände nach 30 Tagen in EIGENE Tageswerte (Quelle h), nie mit den übrigen gemischt, nie überschrieben."""
+
+    def test_unser_markt_historie_tage(self):
+        alt = H0 - 40 * 86400
+        vl = verlauf.Verlauf(self.api, log=self.out.append, clock=lambda: H0)
+        vl.ablegen(alt + 600, {2589: (30, 28, 100, 29, 31, 20, 40, 3060)}, "zentral")
+        self.historie(hn.UNSER, {2589: [(alt + 3600, 12, 6), (alt + 2 * 3600, 14, 7)], 7777: [(alt + 3600, 70, 1)]})
+        self.assertEqual(hn.markt_nachtragen(self.api, hn.UNSER, H0, self.out.append)["neu"], 2)
+        vl.ablegen(H0 + 600, {2589: (30, 28, 100, 29, 31, 20, 40, 3060)}, "zentral")      # neuer Stand -> Verdichtung
+        f = self.files(verlauf.BRANCH)
+        tag = time.strftime("%Y-%m-%d", time.gmtime(alt))
+        self.assertFalse(any(p.startswith(verlauf.HISTORIE) for p in f))                  # Historie-Stunden weg
+        h = gzip.decompress(self.api.blob_text(f[f"{verlauf.HISTORIE_TAGE}{tag}.csv.gz"])).decode().split("\n")
+        self.assertTrue(h[0].endswith("|staende=2|quelle=h2"), h[0])
+        zeilen = {r.split(":")[0]: r.split(":") for r in h[1:] if r}
+        self.assertEqual(zeilen["2589"][1:4] + zeilen["2589"][-2:], ["13", "12", "14", "2", "h"])   # Median 12/14 -> 13 (halbe aufrunden)
+        self.assertEqual(zeilen["2589"][4], "")                                            # median leer
+        z = gzip.decompress(self.api.blob_text(f[f"{verlauf.TAGE}{tag}.csv.gz"])).decode().split("\n")
+        self.assertTrue(z[0].endswith("|staende=1|quelle=f0,z1"), z[0])                  # übrige Tageswerte ohne Historie
+        self.assertNotIn("7777", [r.split(":")[0] for r in z[1:] if r])
+        # Tag ist verdichtet -> ein weiterer Lauf trägt dort nichts mehr nach (nie überschreiben)
+        self.historie(hn.UNSER, {2589: [(alt + 5 * 3600, 99, 1)]})
+        self.assertEqual(hn.markt_nachtragen(self.api, hn.UNSER, H0, self.out.append)["neu"], 0)
+
+    def test_vorhandene_historie_tage_nie_ueberschrieben(self):
+        alt = H0 - 40 * 86400
+        tag = time.strftime("%Y-%m-%d", time.gmtime(alt))
+        vorher = self.api.blob(b"bestehend")
+        stunde = self.api.blob(verlauf.stunden_datei(alt + 3600, {1: (None, 7, 3, None, None, None, None, None)}, hn.VON))
+        files = {f"{verlauf.HISTORIE_TAGE}{tag}.csv.gz": vorher, hn.ziel_pfad(hn.UNSER, alt + 3600): stunde}
+        entries = dict(files)
+        verlauf.Verlauf(self.api)._verdichten(files, entries, H0)
+        self.assertEqual(entries[f"{verlauf.HISTORIE_TAGE}{tag}.csv.gz"], vorher)
+        self.assertNotIn(hn.ziel_pfad(hn.UNSER, alt + 3600), entries)
+
+    def test_weiterer_markt_historie_tage(self):
+        k = "forever.pvp.alliance.eu"
+        alt = H0 - 40 * 86400
+        hz = verlauf.stunden_datei(alt + 3600, {1: (None, 7, 3, None, None, None, None, None)}, hn.VON)
+        files = {f"{k}/historie/" + time.strftime("%Y-%m-%d/%H%M", time.gmtime(alt + 3600)) + ".csv.gz": self.api.blob(hz),
+                 verlauf_maerkte.pfad(k, alt + 600): self.api.blob(verlauf.stunden_datei(alt + 600, {1: (10, 9, 8, None, None, None, None, None)},
+                                                                                        verlauf_maerkte.VON + k))}
+        entries = dict(files)
+        vm = verlauf_maerkte.VerlaufMaerkte(self.api, log=self.out.append)
+        tage = vm._verdichten(k, files, entries, H0)
+        tag = time.strftime("%Y-%m-%d", time.gmtime(alt))
+        self.assertEqual(tage, [tag])
+        self.assertNotIn(f"{k}/historie/" + time.strftime("%Y-%m-%d/%H%M", time.gmtime(alt + 3600)) + ".csv.gz", entries)
+        h = gzip.decompress(self.api.blob_text(entries[verlauf_maerkte.historie_tag_pfad(k, tag)])).decode().split("\n")
+        self.assertTrue(h[0].endswith("|quelle=h1") and h[1].endswith(":1:h"), h[:2])
+        z = gzip.decompress(self.api.blob_text(entries[verlauf_maerkte.tag_pfad(k, tag)])).decode().split("\n")
+        self.assertTrue(z[0].endswith("|staende=1"), z[0])                                # Format der Markt-Tageswerte unverändert
+
+
 if __name__ == "__main__":
     unittest.main()
