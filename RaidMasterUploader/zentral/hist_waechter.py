@@ -275,6 +275,53 @@ def schluessel_meldungen(api, jetzt: int, gemeldet: list) -> list[str]:
     return out
 
 
+# FOREVER-WACHE1 (Teil Bot ohne neuen Kanal): der Bot postet schon die MELDUNG-Zeilen dieses Wächters. Darum prüft er hier von aussen:
+# (1) letzter abgeschlossener Lauf von forever.yml rot -> 1 Meldung je rote Folge, Entwarnung beim ersten grünen;
+# (2) forever.json im Daten-Repo (Zweig forever) älter als FOREVER_ALT_S oder fehlt -> 1 Meldung je Zustand, Entwarnung bei frischem Stand.
+# Nur Zeiten – nie Preise, Namen, Geheimnisse. Ein Fehler hier hält nichts anderes auf.
+FOREVER_WORKFLOW = "forever.yml"
+FOREVER_ZWEIG, FOREVER_META = "forever", "forever.json"
+FOREVER_ALT_S = 3 * 3600
+
+
+def _uhr(t: int) -> str:
+    return time.strftime("%d.%m. %H:%M UTC", time.gmtime(t))
+
+
+def forever_meldungen(job, api, jetzt: int, st: dict) -> list[str]:
+    out: list[str] = []
+    fertig = [r for r in job.runs(FOREVER_WORKFLOW) if r.get("status") == "completed"]
+    if fertig:
+        r = max(fertig, key=lambda x: (iso(x.get("updated_at")), x.get("id") or 0))
+        if r.get("conclusion") == "failure":
+            if not st.get("rot_seit"):
+                st["rot_seit"] = iso(r.get("updated_at"))
+                out.append(f"Forever-Preis: Lauf {_uhr(st['rot_seit'])} rot – Grund steht im Lauf-Protokoll (Schritt Wache); "
+                           "die Uploader nehmen bei veralteter Tabelle die Zentral-Tabelle.")
+        elif r.get("conclusion") == "success" and st.get("rot_seit"):
+            out.append(f"Forever-Preis: wieder grün ({_uhr(iso(r.get('updated_at')))}), rot seit {_uhr(int(st['rot_seit']))}.")
+            st["rot_seit"] = 0
+    stand = 0
+    head = api.head(FOREVER_ZWEIG)
+    if head:
+        sha = next((e.get("sha") for e in api.tree(head) if e.get("path") == FOREVER_META), None)
+        try:
+            v = json.loads(api.blob_text(sha).decode("utf-8")).get("stand") if sha else 0
+            stand = v if isinstance(v, int) and not isinstance(v, bool) and v > 0 else 0
+        except (ValueError, AttributeError, UnicodeDecodeError):
+            stand = 0
+    alt = jetzt - stand > FOREVER_ALT_S
+    if alt and not st.get("alt_gemeldet"):
+        st["alt_gemeldet"] = 1
+        out.append(f"Forever-Preis: Tabelle für die Uploader {'seit ' + _uhr(stand) + ' ohne neuen Stand (vor ' + std(jetzt - stand) + ' Std.)' if stand else 'fehlt oder unlesbar'}"
+                   " – die Uploader nehmen die Zentral-Tabelle.")
+    elif not alt and st.get("alt_gemeldet"):
+        st["alt_gemeldet"] = 0
+        out.append(f"Forever-Preis: Tabelle für die Uploader wieder frisch (Stand {_uhr(stand)}).")
+    st["stand"] = stand
+    return out
+
+
 def lies_zustand(api) -> tuple[dict, str | None]:
     head = api.head(ZWEIG)
     if not head:
@@ -385,6 +432,10 @@ def lauf(job: GitHubJob, api, ref: str, rng: str, jetzt: int | None = None, log=
         z["schluessel_gemeldet"] = z["schluessel_gemeldet"][-50:]
     except Exception as e:  # noqa: BLE001
         log(f"Wächter Schlüssel: Fehler ({type(e).__name__}: {str(e)[:200]}).")
+    try:                                                                   # FOREVER-WACHE1: Lauf rot / Uploader-Tabelle alt
+        neu_meld += forever_meldungen(job, api, jetzt, z.setdefault("forever", {}))
+    except Exception as e:  # noqa: BLE001
+        log(f"Wächter Forever: Fehler ({type(e).__name__}: {str(e)[:200]}).")
     for m in neu_meld:
         log("MELDUNG: " + m)
         z["meldungen"].append({"zeit": jetzt, "text": m})
