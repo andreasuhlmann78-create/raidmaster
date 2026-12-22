@@ -20,7 +20,7 @@ VERLAUF-FOREVER1 (unser Markt): je UTC-Stunde zuerst der Forever-Stand (eigene P
 Zentral-Tabelle nur, wenn Forever für diese Stunde fehlt. Weil der Forever-Stand einer Stunde erst nach dem Stunden-Job ankommt, WARTET ein neuer
 Zentral-Stand ("verlauf-wartend/" im Zweig "verlauf"), solange Forever frisch ist: abgelegt wird er, wenn Forever seine Stunde übersprungen hat oder
 nach WARTEN_MAX_S; verworfen, sobald die Stunde einen Forever-Stand hat. Forever aus/fehlt/älter als FOREVER_FRISCH_S -> Zentral sofort wie bisher.
-Feldabbildung nach Position wie fremd.parse_table (Forever: Marktpreis = median_stueck, Absatz leer). Nie etwas überschreiben.
+Feldabbildung nach Position wie fremd.parse_table (Forever: Marktpreis = median_stueck; Absatz leer, da noch nicht abgeglichen). Nie etwas überschreiben.
 """
 from __future__ import annotations
 
@@ -140,7 +140,8 @@ class Verlauf:
         try:
             fv = self._forever(jetzt)
             if fv and not self._stunde_hat(fv[0], "forever"):
-                self.ablegen(fv[0], fv[1], "forever", fv[0])
+                # Absatz der Forever-Tabelle ist noch nicht abgeglichen (wie im Uploader) -> im Verlauf leer
+                self.ablegen(fv[0], {i: t[:7] + (None,) for i, t in fv[1].items()}, "forever", fv[0])
         except Exception as e:  # noqa: BLE001
             self.log(f"Verlauf Forever: Fehler ({type(e).__name__}: {str(e)[:200]}) – Zentral wie bisher.")
             fv = None
