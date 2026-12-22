@@ -136,14 +136,15 @@ class Lauf(unittest.TestCase):
         self.gh.refs["main"] = "0" * 40
         self.logs = []
         self.lage = {"haupt": True, "nachziehen": False, "fortschritt": 100, "fertig": [], "format": []}
-        self.alt = hw.kette_lage, hw.speicher
+        self.alt = hw.kette_lage, hw.speicher, hw.forever_meldungen
         hw.kette_lage = lambda api, rng, now, log: self.lage
+        hw.forever_meldungen = lambda job, api, jetzt, st: []          # eigener Test: Klasse Forever
         self.sp = {"repo_kb": 1000, "zweige": {"historie": 5 * 1048576}, "groesste": ["historie:h/0001.json.gz", 1048576]}
         hw.speicher = lambda api: self.sp
 
     def tearDown(self):
         daten.urllib.request.urlopen = self.orig
-        hw.kette_lage, hw.speicher = self.alt
+        hw.kette_lage, hw.speicher, hw.forever_meldungen = self.alt
 
     def zustand(self):
         z, _h = hw.lies_zustand(self.api)
@@ -241,6 +242,99 @@ class Lauf(unittest.TestCase):
         hw.schreibe_zustand(self.api, z, None)
         hw.lauf(FakeJob(), self.api, "main", "7d", J, self.logs.append)
         self.assertEqual(len(self.zustand()["meldungen"]), hw.MELDUNGEN_MAX)
+
+
+class Forever(unittest.TestCase):
+    """FOREVER-WACHE1: Lauf rot -> 1 Meldung je Folge + Entwarnung; Uploader-Tabelle > 3 Std. alt/fehlt -> 1 Meldung je Zustand + Entwarnung."""
+
+    def setUp(self):
+        self.gh = FakeGitHub()
+        self.orig = daten.urllib.request.urlopen
+        daten.urllib.request.urlopen = self.gh
+        self.api = daten.GitHubAPI(self.gh.repo, TOKEN)
+        self.gh.refs["main"] = "0" * 40
+        self.st = {}
+
+    def tearDown(self):
+        daten.urllib.request.urlopen = self.orig
+
+    def tabelle(self, stand, roh=None):
+        body = roh if roh is not None else json.dumps({"stand": stand, "aktiv": True}).encode()
+        c = self.api.commit("x", self.api.make_tree({"forever.json": self.api.blob(body), "forever.txt": self.api.blob(b"x")}))
+        if self.api.head("forever"):
+            self.api.set_ref("forever", c)
+        else:
+            self.api.create_ref("forever", c)
+
+    def m(self, runs, jetzt=J):
+        return hw.forever_meldungen(FakeJob({"forever.yml": runs}), self.api, jetzt, self.st)
+
+    def test_gruen_und_frisch_still(self):
+        self.tabelle(J - 1200)
+        self.assertEqual(self.m([run("completed", J - 900, J - 800, "success")]), [])
+
+    def test_rot_einmal_je_folge_dann_entwarnung(self):
+        self.tabelle(J - 1200)
+        m1 = self.m([run("completed", J - 900, J - 800, "failure", rid=2), run("completed", J - 4500, J - 4400, "success", rid=1)])
+        self.assertEqual(len(m1), 1)
+        self.assertIn("Forever-Preis: Lauf ", m1[0])
+        self.assertIn(" rot – Grund steht im Lauf-Protokoll (Schritt Wache)", m1[0])
+        self.assertEqual(self.m([run("completed", J + 2700, J + 2800, "failure", rid=3)], J + 3000), [])          # gleiche Folge: still
+        self.assertEqual(self.m([run("in_progress", J + 6300, rid=4), run("completed", J + 2700, J + 2800, "failure", rid=3)], J + 6400), [])
+        m2 = self.m([run("completed", J + 6300, J + 6400, "success", rid=4)], J + 6500)
+        self.assertEqual(len(m2), 1)
+        self.assertIn("Forever-Preis: wieder grün (", m2[0])
+        self.tabelle(J + 9000)                                         # Tabelle bleibt frisch (nur Lauf-Folge prüfen)
+        self.assertEqual(self.m([run("completed", J + 9900, J + 10000, "success", rid=5)], J + 10100), [])
+
+    def test_abgebrochen_ist_kein_rot(self):
+        self.tabelle(J - 1200)
+        self.assertEqual(self.m([run("completed", J - 900, J - 800, "cancelled")]), [])
+
+    def test_tabelle_alt_1x_dann_entwarnung(self):
+        self.tabelle(J - 3 * 3600 - 1)
+        m1 = self.m([])
+        self.assertEqual(len(m1), 1)
+        self.assertIn("Tabelle für die Uploader seit ", m1[0])
+        self.assertIn("ohne neuen Stand (vor 3,0 Std.)", m1[0])
+        self.assertEqual(self.m([], J + 3600), [])
+        self.tabelle(J + 3000)
+        self.assertEqual(self.m([], J + 3600), [f"Forever-Preis: Tabelle für die Uploader wieder frisch (Stand {hw._uhr(J + 3000)})."])
+
+    def test_genau_3_std_still(self):
+        self.tabelle(J - 3 * 3600)
+        self.assertEqual(self.m([]), [])
+
+    def test_zweig_fehlt_oder_kaputt(self):
+        self.assertIn("fehlt oder unlesbar", self.m([])[0])
+        for roh in (b"{kaputt", b'{"stand": "1"}', b'{"stand": true}'):
+            with self.subTest(roh=roh):
+                self.st = {}
+                self.tabelle(0, roh)
+                self.assertIn("fehlt oder unlesbar", self.m([])[0])
+
+    def test_kein_geheimnis_in_meldungen(self):
+        self.tabelle(J - 5 * 3600)
+        for x in self.m([run("completed", J - 900, J - 800, "failure")]):
+            self.assertNotIn("http", x)
+            self.assertNotIn(TOKEN, x)
+
+    def test_lauf_ruft_forever_und_fehler_haelt_nichts_auf(self):
+        hw.kette_lage, alt_k = (lambda api, rng, now, log: {"haupt": False, "nachziehen": False, "fortschritt": 0, "fertig": [], "format": []}), hw.kette_lage
+        hw.speicher, alt_s = (lambda api: {"repo_kb": 1, "zweige": {}, "groesste": ["x", 1]}), hw.speicher
+        logs = []
+        try:
+            self.tabelle(J - 1200)
+            hw.lauf(FakeJob({"forever.yml": [run("completed", J - 900, J - 800, "failure")]}, {"ahledger.yml": J, "training.yml": J}),
+                    self.api, "main", "30d", J, logs.append)
+            self.assertTrue(any(x.startswith("MELDUNG: Forever-Preis: Lauf ") for x in logs), logs)
+            z, _ = hw.lies_zustand(self.api)
+            self.assertTrue(z["forever"]["rot_seit"])
+            logs.clear()
+            hw.lauf(FakeJob({}, {"ahledger.yml": J, "training.yml": J}, fehler={"forever.yml"}), self.api, "main", "30d", J + 3600, logs.append)
+            self.assertTrue(any(x.startswith("Wächter Forever: Fehler (OSError") for x in logs), logs)
+        finally:
+            hw.kette_lage, hw.speicher = alt_k, alt_s
 
 
 class KetteLage(unittest.TestCase):
