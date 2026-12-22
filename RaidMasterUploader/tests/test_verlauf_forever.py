@@ -20,7 +20,7 @@ from test_daten import TOKEN, FakeGitHub  # noqa: E402
 from test_verlauf import Werte  # noqa: E402
 
 H0 = 1797897600                      # 22.12.2026 00:00 UTC (volle Stunde)
-FROWS = ["2589:33:27:120:34:35:21:41:", "2592:250:205:31:::::", "7777:70:60:5:::::"]
+FROWS = ["2589:33:27:120:34:35:21:41:3060", "2592:250:205:31:::::", "7777:70:60:5:::::"]   # 2589 mit Absatz (wird im Verlauf leer)
 
 
 def ftext(stand, rows=FROWS):

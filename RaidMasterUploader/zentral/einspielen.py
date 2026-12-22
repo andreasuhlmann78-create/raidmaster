@@ -7,6 +7,9 @@ Daten-Repos in den Zweig "verlauf" legen. Lauf NUR EINMAL von Hand (Job-Repo, Vo
   * Ungültige Tabelle oder Zeit im Namen passt nicht zum Kopf -> NICHT abgelegt, Meldung, Zweig "verlauf-import" bleibt stehen (Code 1).
   * Nur wenn alle Dateien abgelegt oder schon vorhanden sind: Zweig "verlauf-import" löschen.
   * Protokoll: nur Zeiten und Zahlen, nie Tabelleninhalt.
+VERLAUF-FOREVER1 Teil C: auch "forever-<Unixzeit>.txt" (Export der Forever-Rohstände, forever/verlauf_export.py im Job-Repo; geprüft mit
+fremd.forever_parse). Diese werden NUR in UTC-Stunden ohne jeden Stand abgelegt (von = "nachgetragen-forever"), Stunden mit Stand -> "vorhanden".
+Am Ende: ausgefallene Stunden je Tag vorher/nachher (nur Zahlen).
 """
 from __future__ import annotations
 
@@ -24,7 +27,19 @@ import verlauf  # noqa: E402
 
 IMPORT = "verlauf-import"
 VON = "nachgetragen"
+VON_FOREVER = "nachgetragen-forever"
 NAME_RE = re.compile(r"^ahledger-(\d{10})\.txt$")
+NAME_FOREVER_RE = re.compile(r"^forever-(\d{10})\.txt$")
+
+
+def luecken_je_tag(api) -> dict[str, int]:
+    """{JJJJ-MM-TT: ausgefallene Stunden} aus verlauf/index.json."""
+    _h, _f, idx = verlauf.Verlauf(api)._index()
+    out: dict[str, int] = {}
+    for t in idx.get("luecken") or []:
+        tag = time.strftime("%Y-%m-%d", time.gmtime(int(t)))
+        out[tag] = out.get(tag, 0) + 1
+    return out
 
 
 def run(env=None, clock=time.time, log=print, api=None) -> str:
@@ -43,11 +58,29 @@ def run(env=None, clock=time.time, log=print, api=None) -> str:
     files = {e.get("path"): e.get("sha") for e in api.tree(head)}
     vl = verlauf.Verlauf(api, log=log, clock=clock)
     zahl = {"gesichert": 0, "vorhanden": 0, "fehler": 0}
+    vorher = luecken_je_tag(api)
     for name in sorted(files):
         m = NAME_RE.match(name)
-        if not m:
-            log(f"Nachtragen: {name} – Name passt nicht (ahledger-<Unixzeit>.txt), übersprungen.")
+        mf = NAME_FOREVER_RE.match(name)
+        if not m and not mf:
+            log(f"Nachtragen: {name} – Name passt nicht (ahledger-<Unixzeit>.txt / forever-<Unixzeit>.txt), übersprungen.")
             zahl["fehler"] += 1
+            continue
+        if mf:
+            try:
+                stand, items = fremd.forever_parse(api.blob_text(files[name]), clock())
+            except (ValueError, UnicodeDecodeError) as e:
+                log(f"Nachtragen: {name} verworfen ({e}).")
+                zahl["fehler"] += 1
+                continue
+            if stand != int(mf.group(1)):
+                log(f"Nachtragen: {name} – Zeit im Namen ≠ Zeit im Kopf ({stand}), nicht abgelegt.")
+                zahl["fehler"] += 1
+                continue
+            if vl._stunde_hat(stand):                                    # nur Stunden ohne jeden Stand füllen, nie überschreiben
+                zahl["vorhanden"] += 1
+                continue
+            zahl[vl.ablegen(stand, items, VON_FOREVER)] += 1
             continue
         try:
             stand, items = fremd.parse_table(api.blob_text(files[name]), clock())
@@ -62,6 +95,11 @@ def run(env=None, clock=time.time, log=print, api=None) -> str:
         r = vl.ablegen(stand, items, VON)
         zahl[r] += 1
     log(f"Nachtragen: Dateien {len(files)}; abgelegt {zahl['gesichert']}, schon vorhanden {zahl['vorhanden']}, Fehler {zahl['fehler']}.")
+    nachher = luecken_je_tag(api)
+    for tag in sorted(set(vorher) | set(nachher)):
+        if vorher.get(tag, 0) != nachher.get(tag, 0):
+            log(f"Nachtragen: ausgefallene Stunden {tag}: vorher {vorher.get(tag, 0)}, nachher {nachher.get(tag, 0)}.")
+    log(f"Nachtragen: ausgefallene Stunden gesamt vorher {sum(vorher.values())}, nachher {sum(nachher.values())}.")
     if zahl["fehler"] or not files:
         log(f"Nachtragen: Zweig \"{IMPORT}\" bleibt stehen (Fehler oder leer) – bitte melden.")
         return "fehler"

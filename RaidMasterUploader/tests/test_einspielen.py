@@ -141,6 +141,45 @@ class Einspielen(unittest.TestCase):
         finally:
             verlauf.STUNDEN_TAGE = orig
 
+    def test_forever_nur_in_leere_stunden(self):
+        """VERLAUF-FOREVER1 Teil C: forever-<t>.txt nur in Stunden ohne Stand; bestehende Zentral-Stunde bleibt; Lücken je Tag vorher/nachher."""
+        h = (int(T0) // 3600 - 6) * 3600
+        self.import_zweig({f"ahledger-{h + 600}.txt": tabelle(h + 600), f"ahledger-{h + 5 * 3600 + 600}.txt": tabelle(h + 5 * 3600 + 600)})
+        self.assertEqual(self.lauf(), "fertig")                                  # Stunden h und h+5 belegt, h+1..h+4 ausgefallen
+        _h, _f, idx = verlauf.Verlauf(self.api)._index()
+        self.assertEqual(idx["luecken_zahl"], 4)
+        frows = ["2589:33:27:120:::::", "2592:250:205:31:::::"]
+
+        def ftext(t):
+            return ("\n".join(["# Kommentar", f"GSF1|forever/pvp/horde/eu|{t}|{len(frows)}"] + frows) + "\n").encode()
+        self.out.clear()
+        self.import_zweig({f"forever-{h + 120}.txt": ftext(h + 120),                    # Stunde h hat Zentral -> vorhanden
+                           f"forever-{h + 3600 + 120}.txt": ftext(h + 3600 + 120),      # Lücke -> abgelegt
+                           f"forever-{h + 3 * 3600 + 120}.txt": ftext(h + 3 * 3600 + 120)})
+        self.assertEqual(self.lauf(), "fertig")
+        _h, files, idx = verlauf.Verlauf(self.api)._index()
+        self.assertEqual(idx["luecken_zahl"], 2)
+        von = {int(s[0]): s[1] for s in idx["staende"]}
+        self.assertEqual(von, {h + 600: "nachgetragen", h + 3600 + 120: "nachgetragen-forever", h + 3 * 3600 + 120: "nachgetragen-forever",
+                               h + 5 * 3600 + 600: "nachgetragen"})
+        self.assertIn("Nachtragen: Dateien 3; abgelegt 2, schon vorhanden 1, Fehler 0.", self.out)
+        self.assertIn("Nachtragen: ausgefallene Stunden gesamt vorher 4, nachher 2.", self.out)
+        tag = time.strftime("%Y-%m-%d", time.gmtime(h + 3600))
+        self.assertTrue(any(x.startswith(f"Nachtragen: ausgefallene Stunden {tag}: vorher ") for x in self.out), self.out)
+        _s, rows = verlauf.lies_stunde(self.api.blob_text(files[verlauf.pfad(h + 3600 + 120)]))
+        self.assertEqual(rows[2589], (27, 33, 120, None))
+
+    def test_forever_kaputt_oder_zeit_falsch(self):
+        frows = ["2589:33:27:120:::::"]
+        t = int(T0) - 3600
+        gut = ("\n".join(["# K", f"GSF1|forever/pvp/horde/eu|{t}|1"] + frows) + "\n").encode()
+        for dateien in ({f"forever-{t + 1}.txt": gut}, {f"forever-{t}.txt": b"GSF1|kaputt\n"}):   # Zeit im Namen falsch / kaputt
+            with self.subTest(d=list(dateien)):
+                self.import_zweig(dateien)
+                self.assertEqual(self.lauf(), "fehler")
+                self.assertIn(einspielen.IMPORT, self.gh.refs)                   # Zweig bleibt stehen
+                self.assertNotIn(verlauf.BRANCH, self.gh.refs)                   # nichts abgelegt
+
     def test_vorlage(self):
         yml = open(os.path.join(HERE, "zentral", "einspielen.yml"), encoding="utf-8").read()
         self.assertIn("workflow_dispatch", yml)
